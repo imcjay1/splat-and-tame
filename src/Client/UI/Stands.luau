@@ -48,7 +48,7 @@ local function buildGui(anchor: Part, standHeight: number): (any, any)
 	local gui = Ui.make("BillboardGui", {
 		-- Size in studs (scale), not pixels: neighbouring stands are 9 studs apart and the board is narrower
 		Name = "StandBoard", Adornee = anchor, Size = UDim2.fromScale(StandBoard.FULL.w, StandBoard.FULL.h),
-		StudsOffsetWorldSpace = Vector3.new(0, StandBoard.centreOffset(standHeight, true), 0), AlwaysOnTop = true, Active = false,
+		StudsOffsetWorldSpace = Vector3.new(0, StandBoard.centreOffset(standHeight, true), 0), AlwaysOnTop = false, Active = false,
 		MaxDistance = StandBoard.MAX_DISTANCE, LightInfluence = 0, ResetOnSpawn = false,
 	}, anchor)
 	-- board: surface gradient, e1 shadow and gloss (spec 5.4); the holder takes punches, the face takes the shake

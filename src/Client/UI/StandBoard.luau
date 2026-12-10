@@ -11,7 +11,7 @@ StandBoard.COMPACT = { w = 5.4, h = 1.4 } -- studs
 StandBoard.MAX_DISTANCE = 32 -- studs from the camera; further stands show nothing
 StandBoard.FOCUS_RANGE = 16 -- studs from the player; beyond this no stand is "the nearest"
 
-StandBoard.GAP = 1.0 -- studs of clear air between the top of the stand and the bottom edge of the card
+StandBoard.GAP = 3.3 -- studs of clear air between the grey-box stand top and the card: the stand art (WorldArt) rises about 2.3 studs above it
 -- Rows of the full card as { y, h } fractions of the card, top to bottom. They never overlap and leave a margin
 -- at the bottom, so the price row is the last thing on the card and always sits fully inside it.
 StandBoard.ROWS = {
