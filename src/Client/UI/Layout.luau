@@ -171,6 +171,14 @@ function Layout.hud(info: Info, buttonCount: number): Hud
 	}
 end
 
+-- Billboard size factor for upgrade stands by camera distance (studs). Screen size shrinks slowly with
+-- distance (square-root falloff) so a board is still readable at 30 studs on a phone. Pure.
+function Layout.standBoardScale(distance: number, touch: boolean): number
+	local d = math.max(distance, 1)
+	local f = math.clamp((12 / d) ^ 0.5, 0.6, 1.15)
+	return f * (if touch then 1.15 else 1)
+end
+
 function Layout.overlaps(a: Rect, b: Rect): boolean
 	return a.x < b.x + b.w and b.x < a.x + a.w and a.y < b.y + b.h and b.y < a.y + a.h
 end

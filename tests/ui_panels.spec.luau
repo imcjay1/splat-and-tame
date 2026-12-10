@@ -112,4 +112,12 @@ t.test("stand fallback formulas match the Upgrades.luau note for every upgrade",
 	end
 end)
 
+t.test("index boost readout counts claimed sets", function()
+	local state: any = { index = {}, indexRewards = { Meadow = true, Candy = true } }
+	local groups = PM.index(state, Creatures :: any, Islands :: any, rarityById)
+	local boost, n = PM.indexBoost(groups, Economy.indexSetBoost)
+	t.eq(n, 2)
+	t.near(boost, 2 * Economy.indexSetBoost, 1e-9)
+end)
+
 return t.finish()

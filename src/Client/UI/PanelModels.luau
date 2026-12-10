@@ -82,6 +82,17 @@ function PanelModels.indexTotals(groups: { IndexGroup }): (number, number)
 	return f, t
 end
 
+-- Income boost from claimed set rewards. boostEach = Config.Economy.indexSetBoost.
+function PanelModels.indexBoost(groups: { IndexGroup }, boostEach: number): (number, number)
+	local claimed = 0
+	for _, g in groups do
+		if g.hasReward and g.claimed then
+			claimed += 1
+		end
+	end
+	return claimed * boostEach, claimed
+end
+
 ------------------------------------------------------------------------ rebirth
 export type CostFns = { rebirthCost: (any, number) -> number, rebirthMultiplier: (any, number) -> number }
 

@@ -4,6 +4,9 @@
 
 local NotifyPrep = {}
 
+-- Every Copy.toasts key this module can return; DevChecks and the tests assert they exist.
+NotifyPrep.toastKeys = { "IslandUnlocked", "IslandLocked", "Locked", "PenFull", "DailyGiftReady" }
+
 export type Action = { kind: string, key: string?, params: { [string]: any }?, panel: string?, args: any? }
 export type Ctx = {
 	islandName: (string) -> string?,

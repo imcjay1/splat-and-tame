@@ -82,4 +82,13 @@ t.test("side buttons wrap to a second column on short screens", function()
 	t.eq(L.fitInColumn(10, 56, 8), 1)
 end)
 
+t.test("stand boards stay readable at 30 studs and never balloon up close", function()
+	local near, far = L.standBoardScale(6, true), L.standBoardScale(30, true)
+	t.ok(far >= 0.6 * 1.15 - 1e-9)
+	t.ok(near <= 1.15 * 1.15 + 1e-9)
+	t.ok(234 * far >= 140, "board still at least 140 px wide at 30 studs")
+	t.ok(L.standBoardScale(12, false) == 1)
+	t.ok(L.standBoardScale(0, false) <= 1.15)
+end)
+
 return t.finish()

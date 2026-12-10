@@ -5,12 +5,14 @@
 
 local CollectionService = game:GetService("CollectionService")
 local RunService = game:GetService("RunService")
+local UserInputService = game:GetService("UserInputService")
 
 local Audio = require(script.Parent.Audio)
 local ClientState = require(script.Parent.ClientState)
 local Copy = require(script.Parent.Copy)
 local Deps = require(script.Parent.Deps)
 local Format = require(script.Parent.Format)
+local Layout = require(script.Parent.Layout)
 local StandInfo = require(script.Parent.StandInfo)
 local Theme = require(script.Parent.Theme)
 local Toasts = require(script.Parent.Toasts)
@@ -19,6 +21,7 @@ local Ui = require(script.Parent.UiKit)
 local Stands = {}
 
 local C = Theme.colours
+local BOARD_W, BOARD_H = 234, 130 -- screen px at the reference distance; scaled by distance each frame
 local Net = Deps.Net
 local Config = Deps.Config
 
@@ -47,7 +50,7 @@ end
 
 local function buildGui(anchor: Part, topOffset: number): (any, any)
 	local gui = Ui.make("BillboardGui", {
-		Name = "StandBoard", Adornee = anchor, Size = UDim2.fromScale(9, 5),
+		Name = "StandBoard", Adornee = anchor, Size = UDim2.fromOffset(BOARD_W, BOARD_H),
 		StudsOffsetWorldSpace = Vector3.new(0, topOffset, 0), AlwaysOnTop = false,
 		MaxDistance = 70, LightInfluence = 0, ResetOnSpawn = false,
 	}, anchor)
@@ -173,6 +176,15 @@ local function attach(inst: Instance)
 	end)
 end
 
+function Stands.getModel(upgradeId: string): Instance?
+	for _, e in entries do
+		if e.upgradeId == upgradeId then
+			return e.model
+		end
+	end
+	return nil
+end
+
 function Stands.setGoalStand(upgradeId: string?)
 	goalUpgradeId = upgradeId
 	for _, e in entries do
@@ -195,6 +207,21 @@ function Stands.init()
 	ClientState.onChanged("penCapacity", function()
 		for _, e in entries do
 			refresh(e)
+		end
+	end)
+	-- distance scaling keeps boards readable at 30 studs on a phone (Layout.standBoardScale, Lune-tested)
+	RunService.RenderStepped:Connect(function()
+		local cam = workspace.CurrentCamera
+		if not cam then
+			return
+		end
+		local touch = UserInputService.TouchEnabled
+		for _, e in entries do
+			local anchor = e.gui.Parent
+			if anchor then
+				local f = Layout.standBoardScale((cam.CFrame.Position - anchor.Position).Magnitude, touch)
+				e.gui.Size = UDim2.fromOffset(math.floor(BOARD_W * f), math.floor(BOARD_H * f))
+			end
 		end
 	end)
 	local acc = 0

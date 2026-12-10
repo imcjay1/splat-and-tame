@@ -10,6 +10,7 @@ local UserInputService = game:GetService("UserInputService")
 local Workspace = game:GetService("Workspace")
 
 local Audio = require(script.Parent.Audio)
+local ClientEvents = require(script.Parent.ClientEvents)
 local BlasterLink = require(script.Parent.BlasterLink)
 local CinematicQueue = require(script.Parent.CinematicQueue)
 local CinematicStyle = require(script.Parent.CinematicStyle)
@@ -237,9 +238,9 @@ local function runOne(item: CinematicQueue.Item)
 		end
 		local secs = string.format("%.1f", watched)
 		if skipped then
-			Net.send("ClientEvent", "CinematicSkipped", result.rarity .. "|" .. secs)
+			Net.send("ClientEvent", "CinematicSkipped", ClientEvents.cinematic(watched, result.rarity))
 		else
-			Net.send("ClientEvent", "CinematicShown", result.rarity .. "|" .. secs)
+			Net.send("ClientEvent", "CinematicShown", ClientEvents.cinematic(watched, result.rarity))
 		end
 		Events.client:emit(Events.Names.CinematicEnded, { rarity = result.rarity, skipped = skipped })
 		finished:Fire()

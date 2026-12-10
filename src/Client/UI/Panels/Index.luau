@@ -1,4 +1,5 @@
 --!strict
+local Format = require(script.Parent.Parent.Format)
 local Copy = require(script.Parent.Parent.Copy)
 local PanelModels = require(script.Parent.Parent.PanelModels)
 local Theme = require(script.Parent.Parent.Theme)
@@ -18,9 +19,13 @@ return {
 		local found, total = PanelModels.indexTotals(groups)
 		local head = Kit.row(content, 30, 0)
 		Kit.label(head, Copy.render(Copy.panels.indexProgress, { found = found, total = total }), 22, C.muted, Enum.TextXAlignment.Center)
+		local each = api.config.Economy.indexSetBoost or 0
+		local boost = PanelModels.indexBoost(groups, each)
+		local boostRow = Kit.row(content, 24, 1)
+		Kit.label(boostRow, Copy.render(Copy.panels.indexBoostTotal, { percent = Format.percent(boost) }), 18, C.good, Enum.TextXAlignment.Center)
 		for gi, g in groups do
 			local header = Kit.row(content, api.minTouch, gi * 10)
-			local title = Ui.text({ text = g.name .. "  " .. g.found .. "/" .. g.total, size = 24, align = Enum.TextXAlignment.Left, Size = UDim2.new(0.6, 0, 1, 0) }, header)
+			local title = Ui.text({ text = g.name .. "  " .. g.found .. "/" .. g.total .. (if g.hasReward and each > 0 then "   " .. Copy.render(Copy.panels.indexBoostEach, { percent = Format.percent(each) }) else ""), size = 24, align = Enum.TextXAlignment.Left, Size = UDim2.new(0.6, 0, 1, 0) }, header)
 			title.TextColor3 = Ui.rgb(C.white)
 			if g.hasReward then
 				local label = if g.claimed then Copy.panels.indexClaimed else Copy.panels.indexClaim

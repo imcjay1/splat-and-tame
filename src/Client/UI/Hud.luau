@@ -172,6 +172,18 @@ function Hud.onGoalChanged(fn: (Goals.Goal) -> ())
 	fn(goal)
 end
 
+-- Three quick pulses on the goal card (first tame: draws the eye to the new goal).
+function Hud.pulseGoal()
+	task.spawn(function()
+		for _ = 1, 3 do
+			Ui.tween(els.goalScale, 0.14, { Scale = 1.15 })
+			task.wait(0.16)
+			Ui.tween(els.goalScale, 0.2, { Scale = 1 }, Enum.EasingStyle.Back)
+			task.wait(0.3)
+		end
+	end)
+end
+
 function Hud.currentGoal(): Goals.Goal
 	return goal
 end
