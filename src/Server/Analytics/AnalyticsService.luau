@@ -106,9 +106,9 @@ local function rawEconomy(player: Player, e: any, sku: string?)
 		local flow = if e.flow == "Source"
 			then (Enum :: any).AnalyticsEconomyFlowType.Source
 			else (Enum :: any).AnalyticsEconomyFlowType.Sink
-		-- Real signature: (player, flowType, currencyType, endingBalance, amount, transactionType, itemSku, customFields).
-		-- Note the contract comment lists amount before endingBalance; the engine's order wins.
-		rbx:LogEconomyEvent(player, flow, Contract.Economy.currency, e.balance, e.amount, e.reason, sku or e.reason)
+		-- Engine signature (Creator Docs, checked 10 Dec 2026): (player, flowType, currencyType, amount, endingBalance,
+		-- transactionType, itemSku, customFields). amount is always positive; flowType carries the direction.
+		rbx:LogEconomyEvent(player, flow, Contract.Economy.currency, math.abs(e.amount), e.balance, e.reason, sku or e.reason)
 	end)
 end
 
