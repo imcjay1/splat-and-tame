@@ -122,12 +122,9 @@ local function typeSize(token: string): number
 	return Theme.type(token, form(), if layoutInfo then layoutInfo.scale else 1)
 end
 
+-- Single-line labels (Ui.text fit) take a new maximum and refit; anything else just gets the size.
 local function setLabelCap(label: any, size: number)
-	local c = label:FindFirstChildOfClass("UITextSizeConstraint")
-	if c then
-		c.MaxTextSize = size
-	end
-	label.TextSize = size
+	Ui.setFitMax(label, size)
 end
 
 local function faceOf(holder: any): any
@@ -154,7 +151,7 @@ local function buildCoins(root: Instance)
 	icon.ZIndex = 6
 	els.coinIcon = icon
 	local amount = Ui.text({
-		Name = "Amount", text = "0", size = 40, font = "display", colour = C.white, scaled = true, strokeThickness = Theme.stroke.thick,
+		Name = "Amount", text = "0", size = 40, font = "display", colour = C.white, fit = true, strokeThickness = Theme.stroke.thick,
 		Size = UDim2.new(1, -66, 1, -8), Position = UDim2.fromOffset(52, 4), ZIndex = 5,
 	}, face)
 	els.amount = amount
@@ -162,7 +159,7 @@ local function buildCoins(root: Instance)
 
 	local iHolder, iFace = Ui.surface({ Name = "Income", radius = Theme.radius.pill, elevation = 1, fill = "good", stroke = Theme.stroke.thin }, blk.inner)
 	els.incomeHolder = iHolder
-	els.income = Ui.text({ Name = "Label", text = "", font = "heavy", size = 15, Size = UDim2.fromScale(1, 1), scaled = true, ZIndex = 5 }, iFace)
+	els.income = Ui.text({ Name = "Label", text = "", font = "heavy", size = 15, Size = UDim2.fromScale(1, 1), fit = true, ZIndex = 5 }, iFace)
 	iHolder.Visible = false
 	iHolder.ZIndex = 4
 end
@@ -196,15 +193,6 @@ local function buildChips(root: Instance)
 	els.flockBlock = fblk
 	local fHolder, fLabel = Ui.chip({ Name = "Chip", text = "", icon = "flock", width = 176, height = 46, stroke = Theme.stroke.thick }, fblk.inner)
 	els.flockHolder, els.flockText = fHolder, fLabel
-	-- one line, shrink to fit ("Golden Flock! 0:19 left" wrapped onto two lines in the 176 px chip)
-	fLabel.TextWrapped = false
-	fLabel.TextScaled = true
-	if not fLabel:FindFirstChildOfClass("UITextSizeConstraint") then
-		local c = Instance.new("UITextSizeConstraint")
-		c.MinTextSize = 10
-		c.MaxTextSize = 16
-		c.Parent = fLabel
-	end
 	els.flockFace = faceOf(fHolder)
 	els.flockIcon = els.flockFace:FindFirstChild("Icon")
 	Ui.tintIcon(els.flockIcon, C.flock)
@@ -247,9 +235,9 @@ local function buildMeter(root: Instance)
 	cHolder.Position = UDim2.fromOffset(0, 1)
 	els.meterChip = cHolder
 	els.meterChipFace = cFace
-	els.meterTier = Ui.text({ Name = "Label", text = "", font = "heavy", size = 14, Size = UDim2.fromScale(1, 1), scaled = true, ZIndex = 5, colour = C.white }, cFace)
+	els.meterTier = Ui.text({ Name = "Label", text = "", font = "heavy", size = 14, Size = UDim2.fromScale(1, 1), fit = true, ZIndex = 5, colour = C.white }, cFace)
 	els.meterName = Ui.text({
-		Name = "Name", text = "", font = "display", type = "heading", align = Enum.TextXAlignment.Left, scaled = true,
+		Name = "Name", text = "", font = "display", type = "heading", align = Enum.TextXAlignment.Left, fit = true,
 		Size = UDim2.new(1, -88, 1, 0), Position = UDim2.fromOffset(88, 0), ZIndex = 3,
 	}, row)
 	els.meterBar = Ui.progress(blk.inner, { height = 18, variant = "rarity:Common", ratio = 0, segments = 1, stroke = Theme.stroke.thick })

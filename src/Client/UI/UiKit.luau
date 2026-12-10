@@ -13,6 +13,7 @@ local Assets = require(script.Parent.Assets)
 local Motion = require(script.Parent.Motion)
 local Theme = require(script.Parent.Theme)
 local CreatureIcon = require(script.Parent.CreatureIcon)
+local IconShapes = require(script.Parent.IconShapes)
 
 local Ui = {}
 
@@ -291,38 +292,113 @@ function Ui.creatureIcon(parent: Instance, icons: { [string]: string }?, id: str
 	return Ui.make("ImageLabel", p, parent)
 end
 
--- Atlas glyph or single image by Assets key. With no uploaded art it draws a filled circle in the tint colour with a
--- 2 px ink stroke (never text), so builders ship before the art lands.
+-- Draws an IconShapes shape into `root` (see IconShapes for the part format). Every part gets an ink copy underneath
+-- first so overlapping parts read as one outlined silhouette. Parts in the tint carry the IconTint attribute so
+-- Ui.tintIcon can recolour them later.
+local function drawShape(root: Frame, parts: { IconShapes.Part }, size: number, tint: number)
+	local out = IconShapes.outline(size)
+	local function place(p: IconShapes.Part, grow: number, name: string): any
+		local w, h = p.w * size + grow, p.h * size + grow
+		if p.kind == "O" then
+			local th = math.max(2, math.floor(size * 0.1))
+			w, h = p.w * size - th + grow * 0.5, p.h * size - th + grow * 0.5
+		end
+		local f = Ui.make("Frame", {
+			Name = name, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(p.x, p.y), Size = UDim2.fromOffset(w, h),
+			Rotation = p.rot or 0, BorderSizePixel = 0, BackgroundTransparency = if p.kind == "O" then 1 else 0, Active = false,
+		}, root)
+		if p.kind == "o" or p.kind == "O" then
+			Ui.pill(f)
+		else
+			Ui.corner(f, math.max(1, math.floor(math.min(w, h) * 0.22)))
+		end
+		return f
+	end
+	for _, p in parts do
+		if p.c ~= "i" then
+			local f = place(p, out * 2, "Outline")
+			f.ZIndex = 1
+			if p.kind == "O" then
+				Ui.make("UIStroke", { Thickness = math.max(2, math.floor(size * 0.1)) + out * 2, Color = Ui.rgb(C.ink), LineJoinMode = Enum.LineJoinMode.Round }, f)
+			else
+				f.BackgroundColor3 = Ui.rgb(C.ink)
+			end
+		end
+	end
+	for _, p in parts do
+		local f = place(p, 0, "Part")
+		f.ZIndex = 2
+		local colour: number = if p.c == "t" or p.c == nil then tint elseif p.c == "w" then C.white elseif p.c == "i" then C.ink else p.c :: number
+		local tinted = p.c == "t" or p.c == nil
+		if p.kind == "O" then
+			local st = Ui.make("UIStroke", { Thickness = math.max(2, math.floor(size * 0.1)), Color = Ui.rgb(colour), LineJoinMode = Enum.LineJoinMode.Round }, f)
+			if tinted then
+				st:SetAttribute("IconTint", true)
+			end
+		else
+			f.BackgroundColor3 = Ui.rgb(colour)
+			if tinted then
+				f:SetAttribute("IconTint", true)
+			end
+		end
+	end
+end
+
+-- Atlas glyph or single image by Assets key. With no uploaded art it draws the glyph's shape fallback (IconShapes:
+-- a few ink-outlined Frames), or a filled disc for a key with no shape. Never text. Full-colour art (coin, chests,
+-- shop images) ignores the tint: ImageColor3 would multiply it. Glyphs are white with an ink outline, so the tint
+-- colours them and leaves the outline dark.
 function Ui.icon(key: string, size: number, tint: number?, parent: Instance?): any
 	local entry = Assets.get(key)
 	if entry and Assets.isReal(entry.id) then
+		local e: any = entry
 		local img = Ui.make("ImageLabel", {
 			Name = "Icon", BackgroundTransparency = 1, BorderSizePixel = 0, Image = entry.id,
-			ImageColor3 = Ui.rgb(tint or C.white), ScaleType = Enum.ScaleType.Fit,
+			ImageColor3 = if e.colour then Color3.new(1, 1, 1) else Ui.rgb(tint or C.white), ScaleType = Enum.ScaleType.Fit,
 			Size = UDim2.fromOffset(size, size), Active = false,
 		}, parent)
-		local e: any = entry
+		if e.colour then
+			img:SetAttribute("FullColour", true)
+		end
 		if e.rect and e.size then
 			img.ImageRectOffset = Vector2.new(e.rect[1], e.rect[2])
 			img.ImageRectSize = Vector2.new(e.size[1], e.size[2])
 		end
 		return img
 	end
-	local f = Ui.make("Frame", {
-		Name = "Icon", BorderSizePixel = 0, Size = UDim2.fromOffset(size, size), Active = false,
-		BackgroundColor3 = Ui.rgb(tint or (Assets.fallbackTint :: any)[key] or C.white),
-	}, parent)
-	Ui.pill(f)
-	Ui.stroke(f, 2, C.ink)
+	local base = tint or (Assets.fallbackTint :: any)[key] or C.white
+	local shape = IconShapes.get(key)
+	local f = Ui.make("Frame", { Name = "Icon", BackgroundTransparency = 1, BorderSizePixel = 0, Size = UDim2.fromOffset(size, size), Active = false }, parent)
 	f:SetAttribute("IconFallback", true)
+	if shape then
+		drawShape(f, shape, size, base)
+	else
+		local d = Ui.make("Frame", {
+			Name = "Part", AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.fromScale(0.78, 0.78),
+			BorderSizePixel = 0, BackgroundColor3 = Ui.rgb(base), Active = false,
+		}, f)
+		d:SetAttribute("IconTint", true)
+		Ui.pill(d)
+		Ui.stroke(d, 2, C.ink)
+	end
 	return f
 end
 
 function Ui.tintIcon(icon: any, hex: number)
 	if icon:IsA("ImageLabel") then
-		icon.ImageColor3 = Ui.rgb(hex)
-	else
-		icon.BackgroundColor3 = Ui.rgb(hex)
+		if not icon:GetAttribute("FullColour") then
+			icon.ImageColor3 = Ui.rgb(hex)
+		end
+		return
+	end
+	for _, d in icon:GetDescendants() do
+		if d:GetAttribute("IconTint") then
+			if d:IsA("UIStroke") then
+				d.Color = Ui.rgb(hex)
+			elseif d:IsA("GuiObject") then
+				d.BackgroundColor3 = Ui.rgb(hex)
+			end
+		end
 	end
 end
 
@@ -387,8 +463,43 @@ function Ui.tintVignette(v: Frame, hex: number, transparency: number)
 end
 
 ------------------------------------------------------------------------ text
+-- One line, always. TextScaled forces wrapping in Roblox (it reads back TextWrapped = true), so single-line labels
+-- pick their size from the width instead (Theme.fitSize) and refit when the text or the box changes. The range lives
+-- in the FitMin / FitMax attributes so layout code can change the cap with Ui.setFitMax.
+function Ui.fitLine(label: any, minSize: number, maxSize: number, fontToken: string?)
+	label.TextScaled = false
+	label.TextWrapped = false
+	label.TextTruncate = Enum.TextTruncate.AtEnd -- belt and braces: a line that cannot fit is cut, never wrapped
+	label:SetAttribute("FitMin", minSize)
+	label:SetAttribute("FitMax", maxSize)
+	local function refit()
+		local w = label.AbsoluteSize.X
+		if w < 1 then
+			return
+		end
+		local size = Theme.fitSize(label.Text, w, label:GetAttribute("FitMin") or minSize, label:GetAttribute("FitMax") or maxSize, fontToken)
+		if label.TextSize ~= size then
+			label.TextSize = size
+		end
+	end
+	label:GetPropertyChangedSignal("Text"):Connect(refit)
+	label:GetPropertyChangedSignal("AbsoluteSize"):Connect(refit)
+	label:GetAttributeChangedSignal("FitMax"):Connect(refit)
+	label.TextSize = maxSize
+	refit()
+end
+
+function Ui.setFitMax(label: any, maxSize: number)
+	if label:GetAttribute("FitMax") then
+		label:SetAttribute("FitMax", maxSize)
+	else
+		label.TextSize = maxSize
+	end
+end
+
 -- Bold outlined text. props.size is in design px; props.type is a Theme.type token (size and font follow the device);
--- props.font is a Theme.fontFaces token. TextScaled is off unless props.scaled, and then gets a size constraint.
+-- props.font is a Theme.fontFaces token. props.fit keeps one line and shrinks to the box (min 10, props.minSize);
+-- TextScaled is off unless props.scaled, and then gets a size constraint (but it wraps: use fit for single lines).
 function Ui.text(props: { [string]: any }, parent: Instance?): any
 	local token: string? = props.type
 	local size: number = props.size or (if token then Theme.type(token, Ui.form(), Ui.scale()) else 22)
@@ -413,7 +524,9 @@ function Ui.text(props: { [string]: any }, parent: Instance?): any
 		RichText = false,
 		Active = false,
 	}, parent)
-	if props.scaled then
+	if props.fit then
+		Ui.fitLine(label, props.minSize or 10, size, fontToken)
+	elseif props.scaled then
 		Ui.make("UITextSizeConstraint", { MaxTextSize = size, MinTextSize = math.min(size, Theme.readableFloor(Ui.scale())) }, label)
 	end
 	-- an ink outline on dark glyphs blots them into a smear, so dark text never gets one
@@ -615,7 +728,7 @@ function Ui.button(props: { [string]: any }, parent: Instance?): any
 		label = Ui.text({
 			Name = "Label", text = labelText, font = "heavy", size = props.labelSize or Theme.type("label", Ui.form(), Ui.scale()),
 			colour = textColour, Size = UDim2.new(1, -8, 0.3, 0), Position = UDim2.fromScale(0.5, 0.8), AnchorPoint = Vector2.new(0.5, 0.5),
-			scaled = true, ZIndex = 5,
+			fit = true, ZIndex = 5,
 		}, face)
 	elseif iconKey then
 		local row = Ui.make("Frame", { Name = "Row", BackgroundTransparency = 1, Size = UDim2.fromScale(1, 1), ZIndex = 5, Active = false }, face)
@@ -628,13 +741,13 @@ function Ui.button(props: { [string]: any }, parent: Instance?): any
 		icon.LayoutOrder = 1
 		label = Ui.text({
 			Name = "Label", text = labelText, size = textSize, colour = textColour, Size = UDim2.new(0, math.max(20, w - iconSize - 26), 1, -8),
-			scaled = true, ZIndex = 5,
+			fit = true, ZIndex = 5,
 		}, row)
 		label.LayoutOrder = 2
 	else
 		label = Ui.text({
 			Name = "Label", text = labelText, size = textSize, colour = textColour, Size = UDim2.new(1, -16, 1, -8),
-			Position = UDim2.fromScale(0.5, 0.5), AnchorPoint = Vector2.new(0.5, 0.5), scaled = true, wrapped = false, ZIndex = 5,
+			Position = UDim2.fromScale(0.5, 0.5), AnchorPoint = Vector2.new(0.5, 0.5), fit = true, ZIndex = 5,
 		}, face)
 	end
 
@@ -729,7 +842,7 @@ function Ui.chip(props: { [string]: any }, parent: Instance?): (any, any)
 	local label = Ui.text({
 		Name = "Label", text = props.text or "", font = "heavy", size = props.size or Theme.type("label", Ui.form(), Ui.scale()),
 		colour = props.colour or Theme.textOn(fill.flat), Size = UDim2.new(1, -(textX + pad), 1, 0), Position = UDim2.fromOffset(textX, 0),
-		align = if props.icon then Enum.TextXAlignment.Left else Enum.TextXAlignment.Center, scaled = true, ZIndex = 5,
+		align = if props.icon then Enum.TextXAlignment.Left else Enum.TextXAlignment.Center, fit = true, ZIndex = 5,
 	}, face)
 	return holder, label
 end
@@ -969,7 +1082,7 @@ function Ui.tabs(parent: Instance, labels: { string }, onSelect: (number) -> ())
 		}, track)
 		local l = Ui.text({
 			Name = "Label", text = text, font = "heavy", size = Theme.type("label", Ui.form(), Ui.scale()) + 2, colour = C.muted,
-			Size = UDim2.new(1, -8, 1, -4), Position = UDim2.fromOffset(4, 2), scaled = true, outline = false, ZIndex = 4,
+			Size = UDim2.new(1, -8, 1, -4), Position = UDim2.fromOffset(4, 2), fit = true, outline = false, ZIndex = 4,
 		}, btn)
 		table.insert(labelsOut, l)
 		btn.Activated:Connect(function()

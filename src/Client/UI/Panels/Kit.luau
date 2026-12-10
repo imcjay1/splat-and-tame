@@ -69,8 +69,7 @@ function Kit.fit(parent: Instance, text: string, size: number, colour: number?, 
 		Size = size2, Position = pos, AnchorPoint = anchor or Vector2.zero, outline = (colour or C.text) ~= C.ink,
 		strokeThickness = Theme.textStroke(size),
 	}, parent)
-	l.TextScaled = true
-	Ui.make("UITextSizeConstraint", { MaxTextSize = size, MinTextSize = 11 }, l)
+	Ui.fitLine(l, 11, size, "display") -- one line, shrinks to the box, never wraps
 	return l
 end
 

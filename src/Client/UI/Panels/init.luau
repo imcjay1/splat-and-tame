@@ -242,7 +242,8 @@ function Panels.resumeRender()
 	end
 end
 
-function Panels.close()
+-- instant: no animation (cinematics call this so the panel is gone on the same frame).
+function Panels.close(instant: boolean?)
 	if not openName then
 		return
 	end
@@ -256,6 +257,12 @@ function Panels.close()
 	BlasterLink.unlock(LOCK)
 	Audio.play("uiClose", 0.6)
 	Motion.cancelAll(content)
+	if instant == true then
+		Motion.closeInstant(window, { backdrop = backdrop, blur = true })
+		rootFrame.Visible = false
+		Kit.clear(content)
+		return
+	end
 	Motion.close(window, function()
 		if token == closeToken and not openName then
 			rootFrame.Visible = false
@@ -402,7 +409,9 @@ function Panels.init(_root: Instance, hooks: { playTame: (any) -> (), coinBurst:
 	backdrop.AnchorPoint = Vector2.new(0.5, 0.5)
 	backdrop.Position = UDim2.fromScale(0.5, 0.5)
 	backdrop.Size = UDim2.fromScale(1.4, 1.4)
-	backdrop.Activated:Connect(Panels.close)
+	backdrop.Activated:Connect(function()
+		Panels.close()
+	 end)
 
 	-- the window is a CanvasGroup (one fade for everything); it is PAD bigger than the face on every side so the
 	-- close button's overhang and the shadow are not clipped
@@ -420,8 +429,7 @@ function Panels.init(_root: Instance, hooks: { playTame: (any) -> (), coinBurst:
 	sink.Active = true
 
 	titleLabel = Ui.text({ text = "", size = Kit.type("title"), Size = UDim2.fromOffset(300, 56), Position = UDim2.fromOffset(66, 0), align = Enum.TextXAlignment.Left, ZIndex = 6, strokeThickness = Theme.stroke.normal }, face)
-	titleLabel.TextScaled = true
-	Ui.make("UITextSizeConstraint", { MaxTextSize = 32, MinTextSize = 14 }, titleLabel)
+	Ui.fitLine(titleLabel, 14, 32, "display")
 
 	tabsRow = Ui.make("Frame", { Name = "TabsRow", BackgroundTransparency = 1, Visible = false, ZIndex = 4 }, face)
 	content = Ui.make("ScrollingFrame", {

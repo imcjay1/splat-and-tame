@@ -810,6 +810,25 @@ function Motion.close(frame: GuiObject, cb: (() -> ())?, opts: { backdrop: GuiOb
 	return g
 end
 
+-- Close with no animation (a cinematic starts and the panel must be gone on this frame). Same end state as close.
+function Motion.closeInstant(frame: GuiObject, opts: { backdrop: GuiObject?, blur: boolean? }?)
+	local o = opts or {}
+	Motion.cancelAll(frame)
+	if frame:IsA("CanvasGroup") then
+		(frame :: any).GroupTransparency = 1
+	end
+	if o.backdrop then
+		Motion.cancelAll(o.backdrop);
+		(o.backdrop :: any).BackgroundTransparency = 1
+	end
+	if o.blur ~= false then
+		blurOwners[frame] = nil
+		local e = blurEffect()
+		Motion.cancelAll(e)
+		e.Size = if next(blurOwners) ~= nil then Curves.blurSize(curForm(), settings.low) else 0
+	end
+end
+
 ------------------------------------------------------------------------ countTo
 function Motion.countTo(label: TextLabel, from: number, to: number, dur: number?, format: ((number) -> string)?): Handle
 	local fmt: (number) -> string = format or (Format.coins :: any)
