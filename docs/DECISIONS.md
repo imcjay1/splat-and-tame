@@ -47,3 +47,6 @@ Cameron's calls, newest first. Builders follow these over any earlier draft.
 - Meadow Gate moved from (63,0,0), which sat on Plot1's bridge, to (48,0,20).
 - StartSpawnZone on every plot rotated 30 degrees about the plot Spawn so the first creature is not hidden behind the avatar.
 - Lighting: Atmosphere tuned for a blue horizon.
+- Island floor scatter (Meadow 400, Candy 399, Crystal 400, Storm 202 boxes, walk-through) and the treasure-chest Daily Gift built in Studio via BuildWorld.floorsAndChests().
+- Sky Ladder pad moved on every plot to the midpoint between the Rebirth and Daily Gift bases (12 studs from the nearest stand), so it no longer sits in front of the Rebirth stand.
+- Audio: Roblox-owned sounds plus Roblox's licensed libraries (APMOfficial music, ProSoundEffects SFX) are allowed; nothing from other creators. Ear check pending.
