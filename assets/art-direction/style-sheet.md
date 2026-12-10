@@ -1,12 +1,13 @@
 # Splat and Tame style sheet (for Cameron's approval)
 
-Status: DRAFT v1, 10 Dec 2026. Nothing is approved until Cameron signs the checklist at the end. Numbers marked (pack) were measured from the pack's `animals.csv`; the rest are proposals.
+Status: v2, 10 Dec 2026 (v1 decisions applied). Creature approvals still need Cameron's sign-off on the checklist at the end. Numbers marked (pack) were measured from the pack's `animals.csv`; the rest are proposals.
 
-## Decisions for Cameron (3)
+## Decisions (made by Cameron, 10 Dec 2026; also in docs/DECISIONS.md)
 
-1. **Creature colours muted, islands bright.** Creatures use the pack's warm, muted palettes (island colours pulled about 15 to 20 percent towards grey and slightly darker); terrain, props, UI and effects use the full island colours. Result: creatures sit in the same set as the pack and still pop against the scenery. Alternative: bright candy creatures everywhere (more thumbnail pop, but less cohesive and closer to a Roblox default look).
-2. **Mythic and Secret may break the size rules.** Mythic up to 35 voxels tall; Secret may be longer than 35 (Tempest Whale about 56 long, Aurora Ray about 50 wingspan, height still 35 or less), with a triangle budget of 8,000. Also: rename Storm Leviathan to Tempest Whale (Snipe has a live Secret called Leviathan) and decide whether Halo Ram stays (Snipe has a Mythic Mountain Ram). My advice: yes to all three; see `rare-creature-study.md`.
-3. **A signature paint dab on every creature.** A 2x2 voxel splat in the island accent colour on the flank or cheek (Common) that grows with rarity. It makes recolours read as ours, not the pack's, and ties to the blaster. Without it, PuffBun is a recoloured Bunny.
+1. **Bright creatures, not muted.** Creature ramps use the full island saturation, with 2 to 3 shades each, per-voxel jitter, and no pure black or white. Cohesion rule: only hues from the island's own palette plus warm neutrals, so brights are never random.
+2. **Mythic and Secret may exceed the 35-voxel rule**, with an 8,000-triangle budget. Storm Leviathan is now **Tempest Whale** (`TempestWhale`). **Halo Ram stays.**
+3. **Signature paint dab on every creature**: 2x2 voxel splat in the island accent colour that grows with rarity (section 3). Added as a modelling step so the rig drives it.
+4. `Rarities.scale` is applied in game with `ScaleTo` on top of the file scale (confirmed).
 
 ## 1. Voxel scale and proportions
 
@@ -25,23 +26,24 @@ Status: DRAFT v1, 10 Dec 2026. Nothing is approved until Cameron signs the check
 
 ## 3. Palette rules
 
-- 3 to 4 colours per creature, each in 2 to 3 shades: base, darker for back/feet/underside (about 20 percent darker), lighter cream for belly/muzzle/chest.
+- 3 to 4 colours per creature, each in 2 to 3 shades: base, darker for back/feet/underside (about 20 percent darker), lighter for belly/muzzle/chest. Colours sit at the island palette's own saturation (bright), not toned down.
 - Per-voxel brightness jitter of plus or minus 3 to 6 percent, seeded so renders are repeatable.
-- Muted island accent as the only saturated area; the paint dab (decision 3) is the one place a creature may use the full island accent.
+- Cohesion: hues come from the island palette (base, secondary, accent) plus warm neutrals (cream `#FFF1D6`, earth `#6B4B3A`). No off-palette brights. Inner ears, noses and mouths use the island accent.
+- The paint dab (decision 3) uses the island's dab colour: Meadow `#7BC96F`, Candy `#FF8FC7` (or `#8FF0D0` on pink bodies), Crystal `#C9B6FF`, Storm `#FFE14D`.
 - No pure black or pure white bodies. Darkest `#1E1F2E`, lightest `#FBF6EC`.
 - Banned words and looks as finishes: Golden, Crystal, Rainbow, Shiny, Diamond, Huge, Titanic.
 
 ### Island palettes
 
-Island colours come from `Islands.luau`; creature ramps below are muted.
+Island colours come from `Islands.luau`. Creature ramps are the same colours, each with a shade (about 20 percent darker, slightly warmer) and a light (about 25 percent lighter).
 
-| Island | Scene colours (full) | Creature ramp (muted) |
-|---|---|---|
-| Home | `#7BC96F` `#F4E3B5` `#6B4B3A` | `#8DBE7E` `#E6D6AE` `#7A5A48` |
-| Meadow (Puffmeadow) | `#7BC96F` `#FFD166` `#FF9F6B` | `#8CBF7C` `#E8C679` `#E39C78` plus earth `#7A5A48` |
-| Candy (Sugar Shelf) | `#FF8FC7` `#8FF0D0` `#FFF1A8` | `#E79BBD` `#9ADBC4` `#EFDF9C` plus cream `#F7EBD9` |
-| Crystal (Glassreach) | `#9AD8FF` `#C9B6FF` `#FFFFFF` | `#9CC6E0` `#BBAEE0` `#EEF3F8` plus slate `#5E6F86` |
-| Storm (Thunderhead) | `#3C4A5C` `#3FE0D0` `#FFE14D` | `#46566A` `#5FC9BD` `#E8CF66` plus deep `#2B3645` |
+| Island | Colour (base / shade / light) |
+|---|---|
+| Home | `#7BC96F` `#4FA24F` `#A9E59A`; `#F4E3B5` `#D9BE82` `#FFF3D6`; `#6B4B3A` `#4A3226` `#8C6A55` |
+| Meadow (Puffmeadow) | `#7BC96F` `#4FA24F` `#A9E59A`; `#FFD166` `#E6A93E` `#FFE9A0`; `#FF9F6B` `#E0764A` `#FFC09A` |
+| Candy (Sugar Shelf) | `#FF8FC7` `#E05FA3` `#FFC0E0`; `#8FF0D0` `#52C9A6` `#C4FFEC`; `#FFF1A8` `#E8CC6A` `#FFF8D6` |
+| Crystal (Glassreach) | `#9AD8FF` `#5DAEE6` `#CDEBFF`; `#C9B6FF` `#9680E0` `#E6DCFF`; `#FFFFFF` `#DCE8F5` (use `#F4F8FF` for bodies) |
+| Storm (Thunderhead) | `#3C4A5C` `#2B3645` `#5B6E86`; `#3FE0D0` `#22B0A5` `#9CF5EC`; `#FFE14D` `#E0B826` `#FFF0A0` |
 
 ### Rarity palette and look
 
@@ -59,6 +61,8 @@ UI and paint colours are from `Rarities.luau`. Creature look escalates by add-on
 
 Glow means Neon-material voxels on a separate part, not a texture, so it survives phone lighting.
 
+**Paint dab growth** (modelled as voxel cubes the size of the creature's own voxel, half buried in the surface, joined to a body part so the rig drives it): Common 2x2; Uncommon 2x2 plus 1 drip voxel; Rare 3x2 plus 1 drip; Epic 3x3 plus 2 drips; Legendary 3x3 plus 3 splatter voxels, glowing; Mythic and Secret 4x3 plus drips, Neon, and designed into the body. Cost: 4 voxels add 48 triangles.
+
 ## 4. Finish looks
 
 Finishes replace the pack's mutations and layer on any rarity. Built on the pack's atlas and Tint workflow.
@@ -74,10 +78,10 @@ Finishes replace the pack's mutations and layer on any rarity. Built on the pack
 ## 5. Lighting and render setup (turntables and hero shots)
 
 - Engine Eevee, view transform **Standard** (not Filmic or AgX, they wash out flat voxel colours), texture interpolation **Closest** (no filtering).
-- Key: sun, colour `#FFB36B`, strength 3.5, elevation 18 degrees, azimuth 40 degrees to the creature's front-right. Warm sunset.
-- Sky: world gradient from `#7FB8FF` at the zenith to `#FFD9A8` at the horizon, strength 0.9, with a few voxel cloud tufts out of focus behind.
+- Key: sun, colour `#FFB36B`, strength 3.0, elevation 18 degrees, azimuth 40 degrees to the creature's front-right. Warm sunset.
+- Sky: world gradient from `#7FB8FF` at the zenith to `#FFD9A8` at the horizon, strength 0.85.
 - Rim: cool area light `#9AD8FF`, back-left, strength 120 W.
-- Floor: a round voxel grass disc, soft contact shadow, no reflections.
+- Floor: a round grass disc `#6FBF5F` (radius about 1.35 times the creature's half-width), soft contact shadow, no reflections.
 - Hero: 3/4 angle, 35 degrees off front, 14 degrees above, 50 mm equivalent, creature fills about 70 percent of frame height, 1024 x 1024 PNG.
 - Turntable: 8 frames, 45 degrees apart, same camera height, 1024 px, plus a contact sheet. Safe margin so ears, tails and effects never clip.
 - Phone check: downscale hero to 40 px; the silhouette must still say what it is.
