@@ -2,6 +2,9 @@
 
 Cameron's calls, newest first. Builders follow these over any earlier draft.
 
+## 10 Dec 2026 (rare creatures)
+- Two rounds of scratch-built Mythic/Secret voxels fell short of the pack's Legendaries. Cameron chose to rebuild the 2 Mythics and 2 Secrets from pack bodies, heavily reworked with our own features (source "rebuilt:<PackId>"); never a plain recolour. Studio now syncs the full Ultimate pack (81 animals).
+
 ## 10 Dec 2026 (Crystal and Storm approvals)
 - Approved: Frostnip, Shardhorn, Glacier, Tundrabell (Crystal); Voltstripe, Nimbusneck, Thunderpaw, Stormmane (Storm). Legendary paint dabs glow (Neon). All 16 species now built as ReplicatedStorage.CreatureModels templates.
 - Image ids: Frostnip 72185398246795, Shardhorn 140491847094102, Glacier 123976473477674, Tundrabell 74005115457143, Voltstripe 73715424051990, Nimbusneck 120595164444579, Thunderpaw 133207027413517, Stormmane 135456132640105.

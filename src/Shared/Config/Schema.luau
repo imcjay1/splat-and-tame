@@ -110,8 +110,10 @@ function Schema.validate(c: Config): { string }
 			if cr.island ~= nil then
 				err("Creatures.%s: Mythic and Secret must have island = nil", cr.id)
 			end
-			if cr.source ~= "original" then
-				err("Creatures.%s: Mythic and Secret must be original, never from the pack", cr.id)
+			-- Cameron, 10 Dec: Mythic and Secret may be heavily rebuilt from a pack body ("rebuilt:<PackId>"),
+			-- never a plain recolour ("pack:<PackId>").
+			if cr.source ~= "original" and string.sub(cr.source, 1, 8) ~= "rebuilt:" then
+				err("Creatures.%s: Mythic and Secret must be original or rebuilt, never a plain pack recolour", cr.id)
 			end
 			if r.id == "Mythic" then
 				mythic += 1
@@ -128,8 +130,8 @@ function Schema.validate(c: Config): { string }
 		if type(cr.modelKey) ~= "string" or cr.modelKey == "" then
 			err("Creatures.%s: modelKey required", cr.id)
 		end
-		if type(cr.source) ~= "string" or not (cr.source == "original" or string.sub(cr.source, 1, 5) == "pack:") then
-			err("Creatures.%s: source must be 'original' or 'pack:<Id>'", cr.id)
+		if type(cr.source) ~= "string" or not (cr.source == "original" or string.sub(cr.source, 1, 5) == "pack:" or string.sub(cr.source, 1, 8) == "rebuilt:") then
+			err("Creatures.%s: source must be 'original', 'pack:<Id>' or 'rebuilt:<Id>'", cr.id)
 		end
 		if string.find(string.lower(cr.displayName), "catching") then
 			err("Creatures.%s: display name must not reference the pack", cr.id)
