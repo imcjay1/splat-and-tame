@@ -14,6 +14,7 @@ local Sounds = {
 		upgradeBuy = "rbxassetid://9040476898",
 		denied = "rbxassetid://15675075163",
 		goalDone = "rbxassetid://9045808250",
+		flockTick = "rbxassetid://15675059323", -- same asset as penIncomeTick (golden flock warning tick)
 		-- cinematic beats
 		splatPop = "rbxassetid://12222152",
 		tameCommon = "rbxassetid://15675055424",

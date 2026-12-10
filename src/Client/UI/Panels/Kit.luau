@@ -109,6 +109,7 @@ function Kit.action(parent: Instance, api: any, text: string, enabled: boolean, 
 		text = text, label = text, width = o.width or 200, height = o.height or api.minTouch, minSize = api.minTouch,
 		size = o.size or Kit.type("heading"), variant = variant, fill = variant, icon = o.icon, elevation = 2,
 		Position = o.Position, AnchorPoint = o.AnchorPoint, ZIndex = o.ZIndex, LayoutOrder = o.order,
+		sound = false, -- Kit plays uiClick / denied itself
 		onClick = function()
 			if enabled then
 				if not o.quiet then
