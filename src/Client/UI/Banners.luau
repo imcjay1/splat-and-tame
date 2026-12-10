@@ -10,6 +10,7 @@ local Audio = require(script.Parent.Audio)
 local AnnounceModel = require(script.Parent.AnnounceModel)
 local ClientState = require(script.Parent.ClientState)
 local Copy = require(script.Parent.Copy)
+local CreatureIcon = require(script.Parent.CreatureIcon)
 local Deps = require(script.Parent.Deps)
 local Format = require(script.Parent.Format)
 local Sky = require(script.Parent.Sky)
@@ -22,10 +23,11 @@ local Config = Deps.Config
 local localPlayer = Players.LocalPlayer
 
 local frame: Frame
+local icon: ImageLabel
 local label: TextLabel
 local accent: Frame
 local current: { priority: number, until_: number }? = nil
-local pending: { { text: string, colour: number, seconds: number, priority: number, sky: any?, waitForCinematic: boolean } } = {}
+local pending: { { text: string, colour: number, seconds: number, priority: number, sky: any?, waitForCinematic: boolean, creatureId: string? } } = {}
 local isCinematicBusy: () -> boolean = function()
 	return false
 end
@@ -39,8 +41,16 @@ local function lowEffects(): boolean
 	return s ~= nil and s.settings ~= nil and s.settings.lowEffects == true
 end
 
-local function display(b: { text: string, colour: number, seconds: number, priority: number, sky: any? })
+local function display(b: { text: string, colour: number, seconds: number, priority: number, sky: any?, creatureId: string? })
 	label.Text = b.text
+	-- creature icon on the left; with no icon (unknown id) the text keeps its normal position
+	local icon_ = CreatureIcon.iconFor(Config.Icons, b.creatureId, true)
+	icon.Visible = icon_ ~= nil
+	if icon_ then
+		icon.Image = icon_.image
+	end
+	label.Position = UDim2.fromOffset(if icon_ then 80 else 26, 4)
+	label.Size = UDim2.new(1, if icon_ then -94 else -40, 1, -8)
 	accent.BackgroundColor3 = Ui.rgb(b.colour)
 	label.TextColor3 = Ui.rgb(Theme.colours.white)
 	frame.Visible = true
@@ -63,8 +73,8 @@ local function hide()
 end
 
 -- Anything shown here is queued by priority; a higher priority replaces the one showing.
-function Banners.showText(text: string, colour: number, seconds: number, priority: number?, sky: any?, waitForCinematic: boolean?)
-	table.insert(pending, { text = text, colour = colour, seconds = seconds, priority = priority or 1, sky = sky, waitForCinematic = waitForCinematic == true })
+function Banners.showText(text: string, colour: number, seconds: number, priority: number?, sky: any?, waitForCinematic: boolean?, creatureId: string?)
+	table.insert(pending, { text = text, colour = colour, seconds = seconds, priority = priority or 1, sky = sky, waitForCinematic = waitForCinematic == true, creatureId = creatureId })
 	table.sort(pending, function(a, b)
 		return a.priority > b.priority
 	end)
@@ -99,7 +109,7 @@ function Banners.announce(kind: string, data: any)
 	local b = AnnounceModel.build(kind, data, ctx)
 	if b then
 		local own = type(data) == "table" and data.userId == localPlayer.UserId
-		Banners.showText(b.text, b.colour, b.seconds, b.priority, b.sky, own and b.sky ~= nil)
+		Banners.showText(b.text, b.colour, b.seconds, b.priority, b.sky, own and b.sky ~= nil, b.creatureId)
 	end
 end
 
@@ -121,6 +131,7 @@ function Banners.init(root: Instance)
 	Ui.stroke(frame, Theme.stroke.thick, Theme.colours.white, 0.6)
 	accent = Ui.frame({ Name = "Accent", Size = UDim2.new(0, 10, 1, -12), Position = UDim2.fromOffset(8, 6), BackgroundColor3 = Ui.rgb(0xFFB31A), ZIndex = 9 }, frame)
 	Ui.pill(accent)
+	icon = Ui.make("ImageLabel", { Name = "Icon", BackgroundTransparency = 1, Size = UDim2.fromOffset(52, 52), AnchorPoint = Vector2.new(0, 0.5), Position = UDim2.new(0, 22, 0.5, 0), ScaleType = Enum.ScaleType.Fit, Visible = false, ZIndex = 9 }, frame)
 	label = Ui.text({ text = "", size = 21, wrapped = true, Size = UDim2.new(1, -40, 1, -8), Position = UDim2.fromOffset(26, 4), ZIndex = 9 }, frame)
 	Ui.make("UITextSizeConstraint", { MaxTextSize = 22, MinTextSize = 12 }, label)
 
