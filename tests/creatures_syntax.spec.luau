@@ -30,6 +30,7 @@ for _, file in {
 	"src/Server/Creatures/Placement.luau",
 	"src/Client/Blaster/AimAssist.luau",
 	"src/Client/Blaster/Smoothing.luau",
+	"src/Client/Blaster/FxMath.luau",
 } do
 	t.test("pure: " .. file, function()
 		local source = fs.readFile(file)
