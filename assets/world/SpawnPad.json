@@ -1,0 +1,252 @@
+{
+ "name": "SpawnPad",
+ "anchor": [
+  0,
+  0,
+  0
+ ],
+ "unit": "studs",
+ "axes": "Roblox: +X right, +Y up, -Z forward; offset is the box CENTRE relative to the anchor",
+ "note": "dresses the 6x6x1 Spawn part; anchor = pad top centre; round paint-splat pad, flat (top 0.5 or less above the pad)",
+ "count": 17,
+ "boxes": [
+  {
+   "offset": [
+    0.0,
+    0.1,
+    -0.75
+   ],
+   "size": [
+    6.0,
+    0.2,
+    0.5
+   ],
+   "colour": "#FF2BD6",
+   "material": "SmoothPlastic"
+  },
+  {
+   "offset": [
+    -0.25,
+    0.1,
+    -1.25
+   ],
+   "size": [
+    4.5,
+    0.2,
+    0.5
+   ],
+   "colour": "#FF2BD6",
+   "material": "SmoothPlastic"
+  },
+  {
+   "offset": [
+    0.0,
+    0.1,
+    0.25
+   ],
+   "size": [
+    5.0,
+    0.2,
+    1.5
+   ],
+   "colour": "#FF2BD6",
+   "material": "SmoothPlastic"
+  },
+  {
+   "offset": [
+    0.0,
+    0.1,
+    1.75
+   ],
+   "size": [
+    4.0,
+    0.2,
+    1.5
+   ],
+   "colour": "#FF2BD6",
+   "material": "SmoothPlastic"
+  },
+  {
+   "offset": [
+    0.0,
+    0.1,
+    -1.75
+   ],
+   "size": [
+    3.0,
+    0.2,
+    0.5
+   ],
+   "colour": "#FF2BD6",
+   "material": "SmoothPlastic"
+  },
+  {
+   "offset": [
+    0.0,
+    0.1,
+    -2.25
+   ],
+   "size": [
+    2.0,
+    0.2,
+    0.5
+   ],
+   "colour": "#FF2BD6",
+   "material": "SmoothPlastic"
+  },
+  {
+   "offset": [
+    0.0,
+    0.1,
+    -2.75
+   ],
+   "size": [
+    1.0,
+    0.2,
+    0.5
+   ],
+   "colour": "#FF2BD6",
+   "material": "SmoothPlastic"
+  },
+  {
+   "offset": [
+    0.0,
+    0.25,
+    0.0
+   ],
+   "size": [
+    3.0,
+    0.1,
+    2.0
+   ],
+   "colour": "#18E0FF",
+   "material": "SmoothPlastic"
+  },
+  {
+   "offset": [
+    0.0,
+    0.25,
+    -1.25
+   ],
+   "size": [
+    2.0,
+    0.1,
+    0.5
+   ],
+   "colour": "#18E0FF",
+   "material": "SmoothPlastic"
+  },
+  {
+   "offset": [
+    0.0,
+    0.25,
+    1.25
+   ],
+   "size": [
+    2.0,
+    0.1,
+    0.5
+   ],
+   "colour": "#18E0FF",
+   "material": "SmoothPlastic"
+  },
+  {
+   "offset": [
+    0.0,
+    0.35,
+    0.0
+   ],
+   "size": [
+    2.0,
+    0.1,
+    1.0
+   ],
+   "colour": "#FFFFFF",
+   "material": "SmoothPlastic"
+  },
+  {
+   "offset": [
+    0.0,
+    0.35,
+    -0.75
+   ],
+   "size": [
+    1.0,
+    0.1,
+    0.5
+   ],
+   "colour": "#FFFFFF",
+   "material": "SmoothPlastic"
+  },
+  {
+   "offset": [
+    0.0,
+    0.35,
+    0.75
+   ],
+   "size": [
+    1.0,
+    0.1,
+    0.5
+   ],
+   "colour": "#FFFFFF",
+   "material": "SmoothPlastic"
+  },
+  {
+   "offset": [
+    2.3,
+    0.35,
+    0
+   ],
+   "size": [
+    0.5,
+    0.3,
+    0.5
+   ],
+   "colour": "#6CCB4A",
+   "material": "SmoothPlastic"
+  },
+  {
+   "offset": [
+    -2.3,
+    0.35,
+    0
+   ],
+   "size": [
+    0.5,
+    0.3,
+    0.5
+   ],
+   "colour": "#FF8FC7",
+   "material": "SmoothPlastic"
+  },
+  {
+   "offset": [
+    0,
+    0.35,
+    2.3
+   ],
+   "size": [
+    0.5,
+    0.3,
+    0.5
+   ],
+   "colour": "#9AD8FF",
+   "material": "SmoothPlastic"
+  },
+  {
+   "offset": [
+    0,
+    0.35,
+    -2.3
+   ],
+   "size": [
+    0.5,
+    0.3,
+    0.5
+   ],
+   "colour": "#FFE14D",
+   "material": "SmoothPlastic"
+  }
+ ]
+}
