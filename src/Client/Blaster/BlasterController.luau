@@ -186,6 +186,9 @@ end
 
 local highlights: { [Model]: Highlight } = {}
 local fleeLast: { [string]: number } = {}
+local pendingHit: { [string]: { at: number, pos: Vector3 } } = {}
+local lastPaintSeen: { [Model]: number } = {}
+local HIT_CONFIRM_WINDOW = 1.0
 
 -- A Highlight tinted with the painter's colour, fading in as the creature fills with paint.
 local function updateHighlight(model: Model)
@@ -220,9 +223,9 @@ local function watchCreature(model: Instance)
 	if not model:IsA("Model") then
 		return
 	end
-	-- flee cry: the animation kit sets Motion = run when a creature bolts (flock members always run)
-	model:GetAttributeChangedSignal("Motion"):Connect(function()
-		if model:GetAttribute("Motion") == "run" and model:GetAttribute(A.IsFlock) ~= true then
+	-- flee cry: the server sets Fleeing when the creature starts fleeing (at most once per 3 s each)
+	model:GetAttributeChangedSignal(A.Fleeing):Connect(function()
+		if model:GetAttribute(A.Fleeing) == true then
 			local uid = model:GetAttribute(A.Uid)
 			local pr = model.PrimaryPart
 			if type(uid) == "string" and pr and SfxLogic.cooldownOk(fleeLast, uid, os.clock(), 3) then
@@ -231,6 +234,17 @@ local function watchCreature(model: Instance)
 		end
 	end)
 	model:GetAttributeChangedSignal(A.Paint):Connect(function()
+		-- confirm a local shot: the server raised this creature's paint shortly after we fired
+		local paintNow = model:GetAttribute(A.Paint)
+		local uidNow = model:GetAttribute(A.Uid)
+		if type(paintNow) == "number" and type(uidNow) == "string" then
+			local pend = pendingHit[uidNow]
+			if pend and os.clock() - pend.at <= HIT_CONFIRM_WINDOW and paintNow > (lastPaintSeen[model] or 0) then
+				pendingHit[uidNow] = nil
+				Sfx.play("paintHit", pend.pos, 0.7, 0.05)
+			end
+			lastPaintSeen[model] = paintNow
+		end
 		updateHighlight(model)
 		if model == aimModel then
 			refreshMeter()
@@ -343,7 +357,8 @@ local function fire()
 	Effects.shoot(origin, hitPos, paintColour())
 	Sfx.play("blasterFire", nil, 0.6, 0.05)
 	if uid then
-		Sfx.play("paintHit", hitPos, 0.7, 0.05) -- immediate feedback for the predicted hit
+		-- the hit sound waits for the server: the target's Paint attribute rising (see watchCreature)
+		pendingHit[uid] = { at = os.clock(), pos = hitPos }
 	end
 end
 
@@ -464,20 +479,10 @@ function BlasterController.start()
 	RunService.RenderStepped:Connect(onRender)
 
 	Net.onEvent("TameResult", onTameResult)
-	Net.onEvent("ShotFx", function(shooterUserId: number, origin: Vector3, hitPos: Vector3, colour: number)
+	Net.onEvent("ShotFx", function(shooterUserId: number, origin: Vector3, hitPos: Vector3, colour: number, hit: boolean)
 		if shooterUserId ~= player.UserId then
 			Effects.shoot(origin, hitPos, colour)
-			-- the server sends the creature's aim point as hitPos on a hit, a ray point on a miss
-			local points: { { number } } = {}
-			for _, inst in CollectionService:GetTagged(World.Tags.LiveCreature) do
-				local m = inst :: Model
-				local pr = m.PrimaryPart
-				if pr then
-					local p = aimPointOf(m, pr)
-					table.insert(points, { p.X, p.Y, p.Z })
-				end
-			end
-			if SfxLogic.isHit(hitPos.X, hitPos.Y, hitPos.Z, points, 1.5) then
+			if hit then
 				Sfx.play("paintHit", hitPos, 0.7, 0.05)
 			end
 		end
