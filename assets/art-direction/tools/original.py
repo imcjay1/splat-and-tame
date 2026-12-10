@@ -21,8 +21,13 @@ class Creature:
     def bone(s, name, parent, pivot, length=2):
         s.bones[name] = dict(parent=parent, pivot=tuple(pivot), length=length)
 
-    def part(s, name, bone, glow=False):
-        s.parts[name] = dict(bone=bone, glow=glow, vox={})
+    def part(s, name, bone, glow=False, glass=False):
+        s.parts[name] = dict(bone=bone, glow=glow, glass=glass, vox={})
+
+    def move(s, src, dst, cond, col):
+        for cell in list(s.parts[src]["vox"].keys()):
+            if cond(*cell):
+                del s.parts[src]["vox"][cell]; s.parts[dst]["vox"][cell] = col(*cell) if callable(col) else col; s.owner[cell] = dst
 
     def put(s, part, cell, col, force=False):
         cell = tuple(int(c) for c in cell)
@@ -201,8 +206,28 @@ class Creature:
         return act
 
     # ---------------------------------------------------------------- stage, render, export, json
-    def stage(s, size=1024, samples=48):
+    def set_pose(s, pose):
+        s.arm.animation_data_create(); s.arm.animation_data.action = None
+        for pb in s.arm.pose.bones: pb.rotation_mode = "XYZ"
+        for bn, d in pose.items():
+            rx, ry, rz = d.get("rot", (0, 0, 0)); pb = s.arm.pose.bones[bn]
+            pb.rotation_euler = (math.radians(rx), math.radians(rz), -math.radians(ry))
+        bpy.context.view_layer.update()
+
+    def clear_pose(s):
+        for pb in s.arm.pose.bones: pb.location = (0, 0, 0); pb.rotation_euler = (0, 0, 0); pb.scale = (1, 1, 1)
+        bpy.context.view_layer.update()
+
+    def stage(s, size=1024, samples=48, pose=None, zoom=1.0, shift=0.0):
+        if pose: s.set_pose(pose)
         s.pivot = build_stage([s.arm] + s.objs, size, samples, sky="blue")
+        if zoom != 1.0:
+            cam = bpy.data.objects["Cam"]; foc = bpy.data.objects["Focus"]
+            cam.location = foc.location + (cam.location - foc.location) * zoom
+        if shift:
+            cam = bpy.data.objects["Cam"]; foc = bpy.data.objects["Focus"]; bpy.context.view_layer.update()
+            right = cam.matrix_world.to_3x3() @ Vector((1, 0, 0)); d = (cam.location - foc.location).length * shift
+            cam.location += right * d; foc.location += right * d
         return s.pivot
 
     def render(s, hero_yaw=0.0):
@@ -235,7 +260,7 @@ class Creature:
         for pn, P in s.parts.items():
             cs = np.array(list(P["vox"].keys())); lo, hi = cs.min(0), cs.max(0) + 1
             cols = list(P["vox"].values())
-            parts.append(dict(name=pn, bone=P["bone"], material="Neon" if P["glow"] else "SmoothPlastic", dominantColour=max(set(cols), key=cols.count),
+            parts.append(dict(name=pn, bone=P["bone"], material="Neon" if P["glow"] else "Glass" if P.get("glass") else "SmoothPlastic", **({"transparency": 0.35} if P.get("glass") else {}), dominantColour=max(set(cols), key=cols.count),
                               centre=s.R((lo + hi) / 2), size=[round(float(hi[0] - lo[0]) * s.v * s.scale, 3), round(float(hi[2] - lo[2]) * s.v * s.scale, 3), round(float(hi[1] - lo[1]) * s.v * s.scale, 3)],
                               voxels=len(P["vox"])))
         bones = [dict(name=n, parent=b["parent"], pivot=s.R(b["pivot"])) for n, b in s.bones.items()]
