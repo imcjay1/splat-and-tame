@@ -26,7 +26,7 @@ export type Params = {
 
 export type Threat = { x: number, z: number }
 
-function Steering.newState(x: number, y: number, z: number, yaw: number): Steering.State
+function Steering.newState(x: number, y: number, z: number, yaw: number): State
 	return { x = x, z = z, y = y, ty = y, yaw = yaw, tx = x, tz = z, mode = "Idle", wait = 0 }
 end
 
