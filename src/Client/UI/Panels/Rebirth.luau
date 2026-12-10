@@ -10,6 +10,10 @@ local Theme = require(script.Parent.Parent.Theme)
 local Kit = require(script.Parent.Kit)
 local Motion = require(script.Parent.Parent.Motion)
 local Ui: any = require(script.Parent.Parent.UiKit)
+-- Required lazily: Celebrations pulls in the HUD, which pulls in the panels.
+local function celebrations(): any
+	return require(script.Parent.Parent.Celebrations)
+end
 
 local C = Theme.colours :: any
 
@@ -152,6 +156,7 @@ return {
 			local function complete()
 				finished = true
 				startedAt = nil
+				celebrations().rebirthStarting()
 				local res = api.net.invoke("Rebirth")
 				if res.ok then
 					local d = res.data or {}
@@ -159,6 +164,7 @@ return {
 					api.close()
 				else
 					finished = false
+					celebrations().rebirthFailed()
 					api.toasts.showCode(res.code)
 					drain()
 					api.resumeRender()

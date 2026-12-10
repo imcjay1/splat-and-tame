@@ -17,6 +17,7 @@ local Layout = require(script.Parent.Layout)
 local Motion = require(script.Parent.Motion)
 local Theme = require(script.Parent.Theme)
 local Ui = require(script.Parent.UiKit)
+local UnlockGate = require(script.Parent.UnlockGate)
 
 local Celebrations = {}
 
@@ -24,6 +25,19 @@ local gui: ScreenGui? = nil
 local root: Frame? = nil
 local scaleObj: UIScale? = nil
 local busyUntil = 0
+local unlockGate = UnlockGate.new()
+
+-- Rebirth panel: the hold completed and the request is going out. Unlocks the reset causes must stay quiet.
+function Celebrations.rebirthStarting()
+	UnlockGate.expectRebirth(unlockGate, os.clock())
+end
+function Celebrations.rebirthFailed()
+	UnlockGate.cancel(unlockGate)
+end
+-- Toasts.show asks before it queues an island-unlocked toast.
+function Celebrations.allowUnlock(): boolean
+	return UnlockGate.allows(unlockGate, os.clock())
+end
 
 local function ensure(): (ScreenGui, Frame)
 	if gui and gui.Parent and root then
@@ -76,6 +90,9 @@ local lastIsland, lastIslandAt = "", -10
 function Celebrations.islandUnlocked(name: string, palette: { number })
 	if name == lastIsland and os.clock() - lastIslandAt < 4 then
 		return -- the gate and the server Notify both report the same unlock
+	end
+	if not Celebrations.allowUnlock() then
+		return -- a rebirth reset re-unlocked it: the REBIRTH celebration owns the screen
 	end
 	lastIsland, lastIslandAt = name, os.clock()
 	local g, r = ensure()
@@ -137,6 +154,7 @@ function Celebrations.rebirth(oldMult: number, newMult: number)
 		return
 	end
 	busyUntil = now + 2.4
+	UnlockGate.rebirthDone(unlockGate, now)
 	local _, _, scale = viewport()
 	local abs = g.AbsoluteSize
 	Hud.setHidden(true)
@@ -188,6 +206,9 @@ end
 
 function Celebrations.onToast(key: string, params: { [string]: any }?)
 	if key == "IslandUnlocked" then
+		if not Celebrations.allowUnlock() then
+			return
+		end
 		local isl = islandFor(params)
 		local name = if params and type(params.island) == "string" then params.island elseif isl then isl.displayName else nil
 		if name then

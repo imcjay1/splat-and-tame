@@ -167,6 +167,10 @@ function Toasts.show(key: string, params: { [string]: any }?)
 		return
 	end
 	local creatureId = if params and type(params.creatureId) == "string" then params.creatureId else nil
+	local okC, Celeb = pcall(require, script.Parent.Celebrations)
+	if key == "IslandUnlocked" and okC and not (Celeb :: any).allowUnlock() then
+		return -- a rebirth re-unlocked it: no toast, no ribbon
+	end
 	Toasts.showText(key, Copy.render(entry.text, params, numberFmt), entry.tone, entry.seconds, creatureId)
 	-- celebrations that ride on a toast key (island ribbon, rebirth): the module sits beside this one
 	local ok, Celebrations = pcall(require, script.Parent.Celebrations)

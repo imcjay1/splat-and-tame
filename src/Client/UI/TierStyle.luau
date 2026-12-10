@@ -69,7 +69,7 @@ end
 -- accent colour is darkened toward black so white text clears 4.5:1 on the lighter (top) stop too. The text colour is
 -- always white or the tier's own light text colour, never a tier `base` (Secret's is near black).
 function TierStyle.infoFace(flat: number): (number, number)
-	return TierStyle.lerp(flat, 0x000000, 0.4), TierStyle.lerp(flat, 0x000000, 0.6)
+	return TierStyle.ensureContrast(TierStyle.lerp(flat, 0x000000, 0.4), 0xFFFFFF, 4.5), TierStyle.ensureContrast(TierStyle.lerp(flat, 0x000000, 0.6), 0xFFFFFF, 4.5)
 end
 
 -- Darkens `fill` toward black in small steps until `text` reads on it at `minRatio` (white on a bright toast tone).
