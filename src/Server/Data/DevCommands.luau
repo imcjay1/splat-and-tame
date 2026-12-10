@@ -2,7 +2,8 @@
 -- Studio-only developer tools. Creates NOTHING outside Studio (start() returns at once on a live server).
 --   Chat (TextChatService): /grant N, /reset, /unlock <IslandId>
 --   ServerStorage.DevHooks.Call (BindableFunction): (userId, action, arg) -> plain table
---     actions: "grant" (arg = coins), "reset", "unlock" (arg = IslandId), "state"
+--     actions: "grant" (arg = coins), "reset", "unlock" (arg = IslandId), "forceRare" (arg = Mythic/Secret
+--     CreatureId; the next tame rolls it, nil clears), "state"
 -- The hook exists because command-bar code gets its own copy of every module, so it cannot require
 -- DataService and see the live profiles.
 
@@ -28,6 +29,10 @@ local function run(player: Player, action: string, arg: any): { [string]: any }
 		if type(arg) ~= "string" or not DataService.devUnlock(player, arg) then
 			return { ok = false, error = "unknown island " .. tostring(arg) }
 		end
+	elseif action == "forceRare" then
+		-- required lazily: CreatureService requires DataService, so a top-level require would be circular
+		local CreatureService = require(script.Parent.Parent.Creatures.CreatureService) :: any
+		CreatureService.setForcedRare(player.UserId, if type(arg) == "string" and arg ~= "" then arg else nil)
 	elseif action ~= "state" then
 		return { ok = false, error = "unknown action " .. tostring(action) }
 	end
@@ -67,6 +72,9 @@ function DevCommands.start()
 	end)
 	addCommand("unlock", function(player, arg)
 		run(player, "unlock", arg)
+	end)
+	addCommand("rare", function(player, arg)
+		run(player, "forceRare", arg)
 	end)
 
 	local folder = Instance.new("Folder")
