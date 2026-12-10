@@ -78,6 +78,7 @@ local function equip(player: Player, character: Model)
 	weld.Part1 = handle
 	weld.Parent = handle
 	model.Parent = character
+	character:SetAttribute("BlasterEquipped", true) -- debug aid: visible in Studio's Explorer
 end
 
 function BlasterRig.start()
