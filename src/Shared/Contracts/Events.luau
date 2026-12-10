@@ -59,7 +59,7 @@ Events.CoinReason = {
 -- Announcement kinds for the Announcement remote: data shape per kind.
 Events.Announcements = {
 	RareTame = "RareTame", -- { userId, displayName, creatureId, rarity, finish, oddsOneIn } for Legendary+
-	SkyTakeover = "SkyTakeover", -- { userId, creatureId, palette: {number}, duration } for Secret
+	SkyTakeover = "SkyTakeover", -- { userId, displayName, creatureId, palette: {number}, duration } for Secret
 	FlockWarning = "FlockWarning", -- { startsAt }
 	FlockStarted = "FlockStarted", -- { endsAt }
 	PaintStorm = "PaintStorm", -- { endsAt, luckMultiplier } server luck event

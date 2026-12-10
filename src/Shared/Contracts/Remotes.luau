@@ -144,7 +144,7 @@ local Remotes: { [string]: RemoteSpec } = {
 		args = { { name = "name", type = "string" }, { name = "value", type = "string?" } },
 		limit = { perSecond = 2, burst = 5 },
 		owner = "Analytics",
-		notes = "UI-only analytics (OfferShown, OfferClicked, CinematicSkipped, IndexOpened, ShopOpened). Server whitelists names flagged clientReported in Analytics.Custom.",
+		notes = "UI-only analytics (OfferShown, OfferClicked, CinematicShown, CinematicSkipped, IndexOpened, ShopOpened). Server whitelists names flagged clientReported in Analytics.Custom. value format: '<number>|<field1>|<field2>|<field3>' = the event's numeric value then its fields in Analytics.Custom order, e.g. '7.0|Mythic' or '9.5|DoubleCoins|PenFull'. Server parses with Analytics.parseClientValue and drops anything malformed.",
 	},
 
 	---------------------------------------------------------------- server -> client
@@ -153,7 +153,7 @@ local Remotes: { [string]: RemoteSpec } = {
 		dir = "S2C",
 		args = { { name = "patches", type = "table" } },
 		owner = "Economy",
-		notes = "List of {path: {string}, value: any}. Applied in order to the client's ClientState copy. Paths use ClientState field names.",
+		notes = "List of {path: {string}, value: any}. Applied in order to the client's ClientState copy. Paths use ClientState field names. Maps (string keys) may be patched per key, e.g. {'upgrades','FireRate'}. Arrays (pen) are NEVER patched per index: always send the whole array at its own path, e.g. {'pen'} = full list.",
 	},
 	CoinsSync = {
 		kind = "Unreliable",

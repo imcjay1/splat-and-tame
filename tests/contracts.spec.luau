@@ -92,4 +92,13 @@ t.test("analytics funnel is ordered and custom events fit 3 fields", function()
 	end
 end)
 
+t.test("analytics client value parsing", function()
+	local v, f = Analytics.parseClientValue("CinematicShown", "7.0|Mythic")
+	t.eq(v, 7); t.eq(f and f[1], "Mythic")
+	t.eq((Analytics.parseClientValue("CinematicShown", "x|Mythic")), nil, "bad number")
+	t.eq((Analytics.parseClientValue("CinematicShown", "7")), nil, "missing field")
+	t.eq((Analytics.parseClientValue("Tame", "1|a|b|c")), nil, "server-only event")
+	t.eq((Analytics.parseClientValue("OfferShown", "9|Double Coins|x")), nil, "space rejected")
+end)
+
 return t.finish()

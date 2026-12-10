@@ -65,6 +65,28 @@ Analytics.Progression = {
 	Rebirth = "Rebirth",
 }
 
+-- Parses a ClientEvent value string ("<number>|f1|f2|f3"). Returns value, fields; nil if malformed.
+function Analytics.parseClientValue(name: string, raw: string?): (number?, { string }?)
+	local spec = Analytics.Custom[name]
+	if not spec or not spec.clientReported or type(raw) ~= "string" or #raw > 64 then
+		return nil, nil
+	end
+	local parts = string.split(raw, "|")
+	local value = tonumber(parts[1])
+	if value == nil or value ~= value or math.abs(value) > 1e9 then
+		return nil, nil
+	end
+	local fields = {}
+	for i = 1, #spec.fields do
+		local f = parts[i + 1]
+		if f == nil or #f > 32 or not string.match(f, "^[%w%._%-]*$") then
+			return nil, nil
+		end
+		fields[i] = f
+	end
+	return value, fields
+end
+
 Analytics.RarityRank = { Common = 1, Uncommon = 2, Rare = 3, Epic = 4, Legendary = 5, Mythic = 6, Secret = 7 }
 
 return Analytics
