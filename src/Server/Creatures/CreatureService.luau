@@ -37,6 +37,7 @@ local PenDisplay = require(script.Parent.PenDisplay)
 local VoxelKitAdapter = require(script.Parent.VoxelKitAdapter)
 local MotionLogic = require(script.Parent.MotionLogic)
 local PathLogic = require(script.Parent.PathLogic)
+local AutoTagLogic = require(script.Parent.AutoTagLogic)
 local Placement = require(script.Parent.Placement)
 
 local A = World.CreatureAttributes
@@ -1308,10 +1309,93 @@ function CreatureService.getFlockState(): { phase: string, phaseEndsAt: number, 
 	return { phase = flock.phase, phaseEndsAt = flock.phaseEndsAt, nextFlockAt = flock.nextFlockAt }
 end
 
+-------------------------------------------------------------------------------- lure queue and AutoTag
+local pendingLure: { [number]: boolean } = {}
+local stillStates: { [Player]: AutoTagLogic.Still } = {}
+
+-- Spawns a queued lure once the player has a character; the flag is cleared first so it can never
+-- spawn twice.
+local function flushLure(player: Player)
+	if not pendingLure[player.UserId] then
+		return
+	end
+	local char = player.Character
+	if char and not rootOf(player) then
+		char:WaitForChild("HumanoidRootPart", 5)
+	end
+	if not player.Parent or AutoTagLogic.lureAction(rootOf(player) ~= nil, true, false) ~= "spawn" then
+		return
+	end
+	pendingLure[player.UserId] = nil
+	CreatureService.spawnReservedNear(player, LURE_WEIGHTS, "Lure")
+end
+
+-- AutoTag pass: a player who has stood still for 1.5 s with the blaster equipped fires at the nearest
+-- visible aimable creature through the normal shot path (same cooldown, range, line of sight).
+local function autoTagLoop()
+	while true do
+		task.wait(0.1)
+		local ok, err = pcall(function()
+			local now = os.clock()
+			for _, p in Players:GetPlayers() do
+				local root = rootOf(p)
+				local char = p.Character
+				local hum = char and char:FindFirstChildOfClass("Humanoid")
+				local has = false
+				if root and hum and hum.Health > 0 and char and char:FindFirstChild("Blaster") then
+					has = DataService.hasPass(p, "AutoTag")
+				end
+				if not has or not root or not hum then
+					stillStates[p] = nil
+				else
+					local pos = root.Position
+					local s = stillStates[p]
+					if not s then
+						s = AutoTagLogic.newStill(now, pos.X, pos.Y, pos.Z)
+						stillStates[p] = s
+					end
+					local still = AutoTagLogic.step(s, now, pos.X, pos.Y, pos.Z, hum.MoveDirection.Magnitude > 0.01)
+					local st = shooters[p]
+					local ready = st == nil or now >= st.tat - COOLDOWN_TOLERANCE
+					if still and ready then
+						buildLosFilter()
+						local origin = pos + Vector3.new(0, 1.5, 0)
+						local range = DataService.getUpgradeValue(p, "BlasterRange")
+						local cands: { AutoTagLogic.Candidate } = {}
+						for _, l in liveList do
+							local reserved = l.reservedFor
+							if not l.tamed and l.model:GetAttribute("Revealed") ~= true and (reserved == 0 or reserved == p.UserId)
+								and DataService.isIslandUnlocked(p, l.islandId) then
+								table.insert(cands, { uid = l.uid, dist = (aimPoint(l) - origin).Magnitude })
+							end
+						end
+						local uid = AutoTagLogic.pickTarget(cands, range, function(u: string): boolean
+							local l = liveByUid[u]
+							return l ~= nil and not blocked(origin, aimPoint(l))
+						end, 6)
+						local target = if uid then liveByUid[uid] else nil
+						if target then
+							onFireShot(p, origin, (aimPoint(target) - origin).Unit, target.uid, serverNow())
+						end
+					end
+				end
+			end
+		end)
+		if not ok then
+			warn("CreatureService: AutoTag error: " .. tostring(err))
+		end
+	end
+end
+
 -------------------------------------------------------------------------------- players
 -- Economy owns PlotIndex, PaintColour and RespawnLocation (set on load, before DataReady). This
 -- module only reads them.
 local function onPlayerAdded(player: Player)
+	player.CharacterAdded:Connect(function()
+		if pendingLure[player.UserId] then
+			task.spawn(flushLure, player)
+		end
+	end)
 	task.spawn(function()
 		broadcastFlock(player)
 		local data = DataService.waitForData(player)
@@ -1329,6 +1413,8 @@ local function onPlayerAdded(player: Player)
 end
 
 local function onPlayerRemoving(player: Player)
+	pendingLure[player.UserId] = nil
+	stillStates[player] = nil
 	shooters[player] = nil
 	playerPos[player.UserId] = nil
 	PenDisplay.clear(player)
@@ -1341,6 +1427,11 @@ local function onPlayerRemoving(player: Player)
 end
 
 local function maintainPlayers(now: number)
+	for _, p in Players:GetPlayers() do
+		if pendingLure[p.UserId] then
+			flushLure(p)
+		end
+	end
 	local every = ECON.pity.legendaryEvery
 	for _, p in Players:GetPlayers() do
 		local data = DataService.get(p)
@@ -1379,8 +1470,14 @@ function CreatureService.start()
 	BlasterRig.start()
 	Net.onEvent("FireShot", onFireShot)
 	Events.server:on(Events.Names.LureRequested, function(payload)
-		CreatureService.spawnReservedNear(payload.player, LURE_WEIGHTS, "Lure")
+		local p = payload.player
+		if AutoTagLogic.lureAction(rootOf(p) ~= nil, false, true) == "spawn" then
+			CreatureService.spawnReservedNear(p, LURE_WEIGHTS, "Lure")
+		else
+			pendingLure[p.UserId] = true -- spawned once when their character is ready
+		end
 	end)
+	task.spawn(autoTagLoop)
 
 	Players.PlayerAdded:Connect(onPlayerAdded)
 	Players.PlayerRemoving:Connect(onPlayerRemoving)
