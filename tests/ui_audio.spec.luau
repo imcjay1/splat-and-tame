@@ -77,13 +77,48 @@ end)
 t.test("Sounds holds every key from sounds.json, with README volumes", function()
 	local json = readFile("assets/audio/sounds.json")
 	local n = 0
-	for key, id in string.gmatch(json, '"(%w+)"%s*:%s*"(rbxassetid://%d+)"') do
+	local seen: { [string]: boolean } = {}
+	-- "" is a key still to source (README "To source"): it must match Sounds.ids too
+	for key, id in string.gmatch(json, '"(%w+)"%s*:%s*"([^"]*)"') do
 		n += 1
+		seen[key] = true
 		t.eq((Sounds.ids :: any)[key], id, key)
+		t.ok(id == "" or string.match(id, "^rbxassetid://%d+$") ~= nil, key .. " is an asset id or empty")
 	end
-	t.eq(n, 30)
+	t.eq(n, 36)
+	local inSounds = 0
+	for key in Sounds.ids do
+		inSounds += 1
+		t.ok(seen[key], key .. " is in Sounds.ids but not sounds.json")
+	end
+	t.eq(inSounds, 36)
 	t.eq(Sounds.volumes.music, 0.3)
 	t.eq(Sounds.volumes.coinTick, 0.35)
+end)
+
+t.test("every key other code plays has an entry, and the still-to-source keys are the two loops", function()
+	for _, key in { "muzzlePop", "bubblePop", "fleePuff", "thunder", "flockSparkle", "rainLoop" } do
+		t.ok((Sounds.ids :: any)[key] ~= nil, key .. " is declared")
+	end
+	local empty = {}
+	for key, id in Sounds.ids do
+		if id == "" then
+			table.insert(empty, key)
+		end
+	end
+	table.sort(empty)
+	t.eq(table.concat(empty, ","), "flockSparkle,rainLoop")
+end)
+
+t.test("profiles name real keys and stay sane", function()
+	for key, p in Sounds.profiles :: any do
+		t.ok((Sounds.ids :: any)[key] ~= nil, key .. " profile has no sound key")
+		t.ok((p.trim or 1) > 0 and (p.trim or 1) <= 1, key .. " trim in (0, 1]")
+		t.ok((p.maxActive or 1) >= 1, key .. " maxActive")
+		t.ok((p.pitchJitter or 0) <= 0.15 and (p.volumeJitter or 0) <= 0.25, key .. " jitter stays subtle")
+		t.ok((p.comboStep or 0) * (p.comboMax or 0) <= 6, key .. " combo climbs at most half an octave")
+	end
+	t.eq(Sounds.mix.duckDepth, 0.4)
 end)
 
 return t.finish()

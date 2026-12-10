@@ -1,7 +1,7 @@
 --!strict
 -- Island music: plays the track of the island the player stands on, crossfading over 2 s when it changes.
 -- Tracks are long library tracks, so each loops with its seam faded out and in (MusicCurve). Sounds live in the
--- music SoundGroup, so the Settings music toggle silences them. Pure rules: IslandPick, MusicCurve. Roblox runtime.
+-- music SoundGroup, so the Settings music toggle silences them; Audio.musicDuck lowers them under cinematics. Pure rules: IslandPick, MusicCurve. Roblox runtime.
 
 local Players = game:GetService("Players")
 local RunService = game:GetService("RunService")
@@ -107,6 +107,7 @@ local function step(dt: number)
 	end
 	fadeElapsed += dt
 	local out, into = MusicCurve.crossfade(MusicCurve.progress(fadeElapsed))
+	local duckLevel = Audio.musicDuck() -- eases down under cinematics and rare reveals, and back after
 	for key, t in tracks do
 		if key == current then
 			t.gain = into
@@ -117,7 +118,7 @@ local function step(dt: number)
 		end
 		local sound = t.sound
 		local loop = MusicCurve.loopGain(sound.TimePosition, sound.TimeLength)
-		sound.Volume = Sounds.volumes.music * t.gain * loop
+		sound.Volume = Sounds.volumes.music * t.gain * loop * duckLevel
 		if t.gain == 0 and sound.Playing and key ~= current then
 			sound:Pause() -- silent tracks stop costing streaming bandwidth; resumed on the next switch
 		elseif t.gain > 0 and not sound.Playing then
