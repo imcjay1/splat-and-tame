@@ -1,61 +1,221 @@
 --!strict
+-- Daily gift: a 7-tile reward track on a dotted path, a claim button, and a ~1.6 s claim celebration whose beats are
+-- PanelModels.DAILY_CELEBRATION. Day 7 is the big chest tile.
 local Copy = require(script.Parent.Parent.Copy)
 local Format = require(script.Parent.Parent.Format)
 local PanelModels = require(script.Parent.Parent.PanelModels)
 local Theme = require(script.Parent.Parent.Theme)
-local Ui = require(script.Parent.Parent.UiKit)
 local Kit = require(script.Parent.Kit)
+local Shim = require(script.Parent.UiShim)
+local Motion = Shim.Motion
+local Ui: any = Shim.Ui
 
-local C = Theme.colours
+local C = Theme.colours :: any
+local celebrating = false -- input on the tile is ignored while the celebration plays
+local TOP_PAD = 10 -- room above the track for the lifted "today" tile
 
-local function describe(d: any, api: any): string
+local function amountText(d: any, api: any): string
 	if d.kind == "Coins" then
-		return Copy.render(Copy.panels.dailyCoins, { coins = Format.coins(d.amount or 0) })
+		return Format.coins(d.amount or 0)
 	elseif d.kind == "LuckBoost" then
-		return Copy.render(Copy.panels.dailyLuck, { minutes = d.minutes or 0 })
+		return Copy.render(Shim.copy("dailyLuckShort", "{minutes} min"), { minutes = d.minutes or 0 })
 	end
 	local egg = if d.eggId then api.config.EggById[d.eggId] else nil
-	return Copy.render(Copy.panels.dailyEgg, { egg = if egg then egg.displayName else "Pod" })
+	return if egg then egg.displayName else "Pod"
+end
+
+local function iconKey(d: any): string
+	if d.day == 7 then
+		return "chest"
+	end
+	return if d.kind == "Coins" then "coin" elseif d.kind == "LuckBoost" then "clover" else "pod"
+end
+
+type TileRef = { holder: GuiObject, icon: GuiObject, tile: any }
+
+local function buildTile(canvas: Instance, api: any, d: any, t: any): TileRef
+	local status: string = d.status
+	local big = d.day == 7
+	local today = status == "today"
+	local y = t.y + TOP_PAD - (if today then 6 else 0)
+	local holder, face = Ui.surface({
+		Name = "Day" .. d.day, Size = UDim2.fromOffset(t.w, t.h), Position = UDim2.fromOffset(t.x, y), ZIndex = 3,
+		fill = if today then "gold" elseif status == "claimed" then "card" else "sunk",
+		radius = Shim.radius("large", 20), elevation = if today then 3 else 1, stroke = Theme.stroke.normal,
+	}, canvas)
+	local ink = today
+	local textColour = if today then C.ink elseif status == "locked" then Shim.colour("faint", 0x8A84B8) else C.white
+	local fade = if status == "claimed" then 0.65 else 0
+	local pad = if big then 6 else 4
+	local lab = Kit.fit(face, Copy.render(Copy.panels.dailyDay, { day = d.day }), Kit.type("label"), textColour, Enum.TextXAlignment.Center, UDim2.new(1, -2 * pad, 0, 18), UDim2.fromOffset(pad, 6))
+	lab.ZIndex = 6
+	lab.TextTransparency = fade
+	local isz = math.min(if big then 56 else 44, t.w - 16, t.h - 58)
+	local icon = Ui.icon(iconKey(d), isz, if status == "claimed" then 0xFFFFFF elseif today then C.ink else C.coin, face)
+	icon.AnchorPoint = Vector2.new(0.5, 0)
+	icon.Position = UDim2.new(0.5, 0, 0, 26)
+	icon.ZIndex = 6
+	if status == "claimed" then
+		-- a green tint over the tile, a big check on top, the reward itself faded back
+		local tint = Ui.frame({ Name = "Tint", Size = UDim2.fromScale(1, 1), BackgroundColor3 = Ui.rgb(Shim.grad("good").bottom), BackgroundTransparency = 0.6, ZIndex = 5, Active = false }, face)
+		Ui.corner(tint, Shim.radius("large", 20))
+		local ck = Ui.icon("check", math.min(48, t.w - 18), Shim.grad("good").top, face)
+		ck.AnchorPoint = Vector2.new(0.5, 0.5)
+		ck.Position = UDim2.new(0.5, 0, 0.45, 0)
+		ck.ZIndex = 8
+	end
+	local amt = Kit.fit(face, amountText(d, api), Kit.type("heading"), textColour, Enum.TextXAlignment.Center, UDim2.new(1, -2 * pad, 0, 24), UDim2.new(0, pad, 1, -30))
+	amt.ZIndex = 6
+	amt.TextTransparency = fade
+	if big then
+		-- day 7 always has a gold border
+		local b = Ui.make("Frame", { Name = "GoldBorder", BackgroundTransparency = 1, Size = UDim2.fromScale(1, 1), ZIndex = 9 }, face)
+		Ui.corner(b, Shim.radius("large", 20))
+		local s = Ui.make("UIStroke", { Thickness = 3, Color = Ui.rgb(0xFFFFFF), ApplyStrokeMode = Enum.ApplyStrokeMode.Border, LineJoinMode = Enum.LineJoinMode.Round }, b)
+		local g = Shim.grad("gold")
+		Ui.make("UIGradient", { Color = ColorSequence.new(Ui.rgb(g.top), Ui.rgb(g.bottom)), Rotation = 90 }, s)
+	end
+	if today then
+		Motion.rays(holder, C.coin)
+		Motion.breathe(holder, { glow = C.coin })
+	end
+	return { holder = holder, icon = icon, tile = t }
+end
+
+local function runCelebration(api: any, m: any, ref: TileRef, dots: { any }, day: any)
+	local cel = PanelModels.DAILY_CELEBRATION
+	celebrating = true
+	api.pauseRender(cel.total + 0.5)
+	local centre = Kit.centre(ref.holder)
+	local function at(id: string, fn: () -> ())
+		for _, b in cel.beats do
+			if b.id == id then
+				task.delay(b.at, fn)
+				return
+			end
+		end
+	end
+	at("pop", function()
+		Motion.punch(ref.holder, 0.25)
+		api.audio.play("bannerRare", 0.6)
+	end)
+	at("lift", function()
+		local p = ref.icon.Position
+		Motion.tween(ref.icon, 0.2, "decel", { Position = p - UDim2.fromOffset(0, 30) })
+	end)
+	at("fly", function()
+		if day.kind == "Coins" or day.kind == "LuckBoost" then
+			local target = api.coinsTarget()
+			if target then
+				Motion.flyTo(Kit.centre(ref.holder), target, if day.kind == "Coins" then "coin" else "luck", 12, {})
+			elseif day.kind == "Coins" then
+				api.coinBurst(12)
+			end
+		else
+			Motion.pop(ref.icon) -- the pod pops; the egg opens through the existing Eggs flow
+		end
+	end)
+	at("confetti", function()
+		Motion.confetti(centre, 36, { C.coin, 0xFFE680, Shim.grad("good").top, 0xFFFFFF }, {})
+	end)
+	at("stamp", function()
+		local stamp = Ui.icon("check", math.min(56, ref.tile.w - 12), Shim.grad("good").top, ref.holder)
+		stamp.AnchorPoint = Vector2.new(0.5, 0.5)
+		stamp.Position = UDim2.fromScale(0.5, 0.5)
+		stamp.ZIndex = 30
+		local sc = Ui.make("UIScale", { Scale = 2.2 }, stamp)
+		Motion.tween(sc, 0.18, "backIn", { Scale = 1 }).finished:Once(function()
+			Motion.shake(ref.holder, { amplitude = 4 })
+			Motion.punch(stamp, 0.15)
+		end)
+	end)
+	at("path", function()
+		-- the path segment leaving today's tile fills over 0.4 s, dot by dot
+		local seg: { any } = {}
+		for _, d in dots do
+			if d.model.segment == day.day then
+				table.insert(seg, d.frame)
+			end
+		end
+		for k, f in seg do
+			Motion.tween(f, 0.12, "decel", { BackgroundColor3 = Ui.rgb(Shim.grad("good").bottom) }, (k - 1) * 0.4 / math.max(#seg, 1))
+		end
+	end)
+	task.delay(cel.total, function()
+		celebrating = false
+	end)
 end
 
 return {
 	title = Copy.panels.dailyTitle,
+	accent = "buttonAlt",
+	icon = "daily",
 	watch = { "daily", "boosts" },
 	render = function(content: Instance, api: any, _args: any)
 		local state = api.state()
 		local m = PanelModels.daily(state, api.config.Economy.dailyGift, os.time(), state.incomePerSecond or 0)
-		-- 7 days as 4 + 3, each row filling the width, so there is no hole and no duplicate "Day N" heading
-		local function dayRow(first: number, last: number, order: number)
-			local n = last - first + 1
-			local rowFrame = Ui.make("Frame", { BackgroundTransparency = 1, Size = UDim2.new(1, 0, 0, 112), LayoutOrder = order }, content)
-			Ui.make("UIListLayout", { FillDirection = Enum.FillDirection.Horizontal, Padding = UDim.new(0, 8), HorizontalAlignment = Enum.HorizontalAlignment.Center, SortOrder = Enum.SortOrder.LayoutOrder }, rowFrame)
-			for i = first, last do
-				local d = m.days[i]
-				if d then
-					local fill = if d.status == "claimed" then 0x2F6B3F elseif d.status == "today" then 0x6B5BFF else C.panelLight
-					local cell = Ui.frame({ BackgroundColor3 = Ui.rgb(fill), LayoutOrder = d.day, Size = UDim2.new(1 / n, -(8 * (n - 1)) / n, 1, 0) }, rowFrame)
-					Ui.corner(cell, 12)
-					Ui.stroke(cell, 3, if d.status == "today" then C.coin else C.ink)
-					Ui.text({ text = Copy.render(Copy.panels.dailyDay, { day = d.day }), size = 18, Size = UDim2.new(1, 0, 0.28, 0), Position = UDim2.fromScale(0, 0.05), colour = if d.status == "today" then C.coin else C.text }, cell)
-					local body = Ui.text({ text = describe(d, api), size = 18, wrapped = true, Size = UDim2.new(1, -8, 0.6, 0), Position = UDim2.new(0, 4, 0.34, 0) }, cell)
-					body.TextScaled = true
-					Ui.make("UITextSizeConstraint", { MaxTextSize = 20, MinTextSize = 9 }, body)
+		local tiles, canvasH = PanelModels.dailyTiles(api.form, api.landscape, api.contentW)
+		local canvas = Ui.make("Frame", { Name = "Track", BackgroundTransparency = 1, Size = UDim2.new(1, 0, 0, canvasH + TOP_PAD + 6), LayoutOrder = 1 }, content)
+		local items: { GuiObject } = {}
+
+		-- dotted path behind the tiles; the part up to the last claimed day is filled
+		local dots: { any } = {}
+		for _, dm in PanelModels.pathDots(tiles) do
+			local filled = PanelModels.segmentFilled(m.days, dm.segment)
+			local f = Ui.frame({ Name = "Dot", AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromOffset(dm.x, dm.y + TOP_PAD), Size = UDim2.fromOffset(4, 4), BackgroundColor3 = Ui.rgb(if filled then Shim.grad("good").bottom else Shim.colour("sunk", 0x1F1A45)), ZIndex = 2 }, canvas)
+			Ui.pill(f)
+			table.insert(dots, { frame = f, model = dm })
+		end
+
+		local todayRef: TileRef? = nil
+		for i, t in tiles do
+			local d = m.days[i]
+			if d then
+				local ref = buildTile(canvas, api, d, t)
+				table.insert(items, ref.holder)
+				if d.status == "today" then
+					todayRef = ref
 				end
 			end
 		end
-		dayRow(1, 4, 2)
-		dayRow(5, 7, 3)
-		local btnRow = Kit.row(content, api.minTouch, 4)
-		local b = Kit.action(btnRow, api, if m.claimable then Copy.panels.dailyReady else Copy.panels.dailyClaimed, m.claimable, function()
-			local res = api.net.invoke("ClaimDailyGift")
-			if res.ok then
-				api.toasts.show("DailyGiftClaimed")
-			else
-				api.toasts.showCode(res.code)
+		Kit.enter(items, api)
+
+		local btnRow = Kit.row(content, math.max(64, api.minTouch + 8), 2)
+		local today = m.days[m.day]
+		local label: string
+		if m.claimable then
+			label = Copy.render(Shim.copy("dailyClaimDay", "Claim day {day}"), { day = m.day })
+		else
+			label = Copy.render(Shim.copy("dailyNext", "Next gift in {time}"), { time = Format.clock(PanelModels.dailyCountdown(os.time())) })
+		end
+		local bw = math.min(300, api.contentW)
+		local b = Kit.action(btnRow, api, label, m.claimable, function()
+			if celebrating then
+				return
 			end
-		end, C.buttonAlt)
-		b.AnchorPoint = Vector2.new(0.5, 0)
-		b.Position = UDim2.fromScale(0.5, 0)
-		b.Size = UDim2.fromOffset(280, api.minTouch)
+			local res = api.net.invoke("ClaimDailyGift")
+			if not res.ok then
+				api.toasts.showCode(res.code)
+				return
+			end
+			api.toasts.show("DailyGiftClaimed")
+			if todayRef then
+				runCelebration(api, m, todayRef, dots, today)
+			end
+		end, { variant = "gold", width = bw, height = 64, AnchorPoint = Vector2.new(0.5, 0), Position = UDim2.fromScale(0.5, 0), breathe = true, size = Kit.type("heading") })
+		if not m.claimable then
+			-- countdown to the next UTC day, once a second; at zero the panel re-reads state and offers the next gift
+			task.spawn(function()
+				while b.Parent do
+					local left = PanelModels.dailyCountdown(os.time())
+					b.Text = Copy.render(Shim.copy("dailyNext", "Next gift in {time}"), { time = Format.clock(left) })
+					if left >= 86399 then
+						api.refresh()
+						return
+					end
+					task.wait(1)
+				end
+			end)
+		end
 	end,
 }
