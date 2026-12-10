@@ -103,7 +103,9 @@ function Ui.text(props: { [string]: any }, parent: Instance?): any
 		RichText = false,
 	}
 	local label = Ui.make("TextLabel", p, parent)
-	if props.outline ~= false then
+	-- an ink outline on ink-coloured (dark) glyphs blots them into a smear, so dark text never gets one
+	local dark = (props.colour or Theme.colours.text) == Theme.colours.ink
+	if props.outline ~= false and not dark then
 		Ui.stroke(label, props.strokeThickness or Theme.stroke.normal, Theme.colours.ink)
 	end
 	return label

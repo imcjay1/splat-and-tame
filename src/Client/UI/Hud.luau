@@ -301,6 +301,11 @@ local function refreshFlock()
 	local fill = if v.mode == "Active" then C.flock elseif v.mode == "Warning" then 0xC8374B else C.panel
 	els.flock.BackgroundColor3 = Ui.rgb(fill)
 	els.flockText.TextColor3 = Ui.rgb(if v.mode == "Active" then C.ink else C.flock)
+	-- ink text on the gold fill must not carry the ink outline, or the glyphs blot together
+	local outline = els.flockText:FindFirstChildOfClass("UIStroke")
+	if outline then
+		outline.Enabled = v.mode ~= "Active"
+	end
 	els.flockMode = v.mode
 end
 
