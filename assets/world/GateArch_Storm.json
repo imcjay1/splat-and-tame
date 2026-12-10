@@ -1,0 +1,420 @@
+{
+ "name": "GateArch_Storm",
+ "anchor": [
+  0,
+  0,
+  0
+ ],
+ "unit": "studs",
+ "axes": "Roblox: +X right, +Y up, -Z forward; offset is the box CENTRE relative to the anchor",
+ "note": "anchor = centre of the 10x10 gate pad at ground level; pillars straddle the pad edges (x=+-4..7), passage runs along Z, front -Z; rotate 90 for gates on the X axis",
+ "count": 29,
+ "boxes": [
+  {
+   "offset": [
+    -6.0,
+    1.0,
+    0.0
+   ],
+   "size": [
+    4,
+    2,
+    6
+   ],
+   "colour": "#3C4A5C",
+   "material": "SmoothPlastic"
+  },
+  {
+   "offset": [
+    6.0,
+    1.0,
+    0.0
+   ],
+   "size": [
+    4,
+    2,
+    6
+   ],
+   "colour": "#3C4A5C",
+   "material": "SmoothPlastic"
+  },
+  {
+   "offset": [
+    -6.0,
+    5.0,
+    0.0
+   ],
+   "size": [
+    2,
+    2,
+    4
+   ],
+   "colour": "#3C4A5C",
+   "material": "SmoothPlastic"
+  },
+  {
+   "offset": [
+    6.0,
+    5.0,
+    0.0
+   ],
+   "size": [
+    2,
+    2,
+    4
+   ],
+   "colour": "#3C4A5C",
+   "material": "SmoothPlastic"
+  },
+  {
+   "offset": [
+    -6.0,
+    9.0,
+    0.0
+   ],
+   "size": [
+    2,
+    2,
+    4
+   ],
+   "colour": "#3C4A5C",
+   "material": "SmoothPlastic"
+  },
+  {
+   "offset": [
+    6.0,
+    9.0,
+    0.0
+   ],
+   "size": [
+    2,
+    2,
+    4
+   ],
+   "colour": "#3C4A5C",
+   "material": "SmoothPlastic"
+  },
+  {
+   "offset": [
+    -6.0,
+    13.0,
+    0.0
+   ],
+   "size": [
+    2,
+    2,
+    4
+   ],
+   "colour": "#3C4A5C",
+   "material": "SmoothPlastic"
+  },
+  {
+   "offset": [
+    6.0,
+    13.0,
+    0.0
+   ],
+   "size": [
+    2,
+    2,
+    4
+   ],
+   "colour": "#3C4A5C",
+   "material": "SmoothPlastic"
+  },
+  {
+   "offset": [
+    -6.0,
+    17.0,
+    0.0
+   ],
+   "size": [
+    2,
+    2,
+    4
+   ],
+   "colour": "#3C4A5C",
+   "material": "SmoothPlastic"
+  },
+  {
+   "offset": [
+    6.0,
+    17.0,
+    0.0
+   ],
+   "size": [
+    2,
+    2,
+    4
+   ],
+   "colour": "#3C4A5C",
+   "material": "SmoothPlastic"
+  },
+  {
+   "offset": [
+    -6.0,
+    3.0,
+    0.0
+   ],
+   "size": [
+    2,
+    2,
+    4
+   ],
+   "colour": "#56687F",
+   "material": "SmoothPlastic"
+  },
+  {
+   "offset": [
+    6.0,
+    3.0,
+    0.0
+   ],
+   "size": [
+    2,
+    2,
+    4
+   ],
+   "colour": "#56687F",
+   "material": "SmoothPlastic"
+  },
+  {
+   "offset": [
+    -6.0,
+    7.0,
+    0.0
+   ],
+   "size": [
+    2,
+    2,
+    4
+   ],
+   "colour": "#56687F",
+   "material": "SmoothPlastic"
+  },
+  {
+   "offset": [
+    6.0,
+    7.0,
+    0.0
+   ],
+   "size": [
+    2,
+    2,
+    4
+   ],
+   "colour": "#56687F",
+   "material": "SmoothPlastic"
+  },
+  {
+   "offset": [
+    -6.0,
+    11.0,
+    0.0
+   ],
+   "size": [
+    2,
+    2,
+    4
+   ],
+   "colour": "#56687F",
+   "material": "SmoothPlastic"
+  },
+  {
+   "offset": [
+    6.0,
+    11.0,
+    0.0
+   ],
+   "size": [
+    2,
+    2,
+    4
+   ],
+   "colour": "#56687F",
+   "material": "SmoothPlastic"
+  },
+  {
+   "offset": [
+    -6.0,
+    15.0,
+    0.0
+   ],
+   "size": [
+    2,
+    2,
+    4
+   ],
+   "colour": "#56687F",
+   "material": "SmoothPlastic"
+  },
+  {
+   "offset": [
+    6.0,
+    15.0,
+    0.0
+   ],
+   "size": [
+    2,
+    2,
+    4
+   ],
+   "colour": "#56687F",
+   "material": "SmoothPlastic"
+  },
+  {
+   "offset": [
+    -7.0,
+    24.5,
+    0.0
+   ],
+   "size": [
+    2,
+    3,
+    4
+   ],
+   "colour": "#56687F",
+   "material": "SmoothPlastic"
+  },
+  {
+   "offset": [
+    7.0,
+    24.5,
+    0.0
+   ],
+   "size": [
+    2,
+    3,
+    4
+   ],
+   "colour": "#56687F",
+   "material": "SmoothPlastic"
+  },
+  {
+   "offset": [
+    -4.5,
+    10.0,
+    0.0
+   ],
+   "size": [
+    1,
+    16,
+    4
+   ],
+   "colour": "#FFE14D",
+   "material": "Neon"
+  },
+  {
+   "offset": [
+    4.5,
+    10.0,
+    0.0
+   ],
+   "size": [
+    1,
+    16,
+    4
+   ],
+   "colour": "#FFE14D",
+   "material": "Neon"
+  },
+  {
+   "offset": [
+    0.0,
+    17.5,
+    0.0
+   ],
+   "size": [
+    8,
+    1,
+    2
+   ],
+   "colour": "#FFE14D",
+   "material": "Neon"
+  },
+  {
+   "offset": [
+    0.0,
+    22.5,
+    0.0
+   ],
+   "size": [
+    16,
+    1,
+    4
+   ],
+   "colour": "#FFE14D",
+   "material": "Neon"
+  },
+  {
+   "offset": [
+    2.0,
+    24.0,
+    0.0
+   ],
+   "size": [
+    2,
+    2,
+    2
+   ],
+   "colour": "#FFE14D",
+   "material": "Neon"
+  },
+  {
+   "offset": [
+    0.0,
+    26.0,
+    0.0
+   ],
+   "size": [
+    2,
+    2,
+    2
+   ],
+   "colour": "#FFE14D",
+   "material": "Neon"
+  },
+  {
+   "offset": [
+    2.0,
+    28.0,
+    0.0
+   ],
+   "size": [
+    2,
+    2,
+    2
+   ],
+   "colour": "#FFE14D",
+   "material": "Neon"
+  },
+  {
+   "offset": [
+    0.0,
+    30.0,
+    0.0
+   ],
+   "size": [
+    2,
+    2,
+    2
+   ],
+   "colour": "#FFE14D",
+   "material": "Neon"
+  },
+  {
+   "offset": [
+    0.0,
+    20.0,
+    0.0
+   ],
+   "size": [
+    16,
+    4,
+    6
+   ],
+   "colour": "#2F3B4B",
+   "material": "SmoothPlastic"
+  }
+ ]
+}

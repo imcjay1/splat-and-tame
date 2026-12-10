@@ -1,0 +1,140 @@
+{
+ "name": "FrostTree",
+ "anchor": [
+  0,
+  0,
+  0
+ ],
+ "unit": "studs",
+ "axes": "Roblox: +X right, +Y up, -Z forward; offset is the box CENTRE relative to the anchor",
+ "note": "base centre on the ground; front -Z",
+ "count": 9,
+ "boxes": [
+  {
+   "offset": [
+    0.0,
+    2.5,
+    0.0
+   ],
+   "size": [
+    2,
+    5,
+    2
+   ],
+   "colour": "#6A5A8A",
+   "material": "SmoothPlastic"
+  },
+  {
+   "offset": [
+    0.0,
+    6.0,
+    0.0
+   ],
+   "size": [
+    12,
+    2,
+    12
+   ],
+   "colour": "#7FD4FF",
+   "material": "SmoothPlastic"
+  },
+  {
+   "offset": [
+    0.0,
+    7.5,
+    0.0
+   ],
+   "size": [
+    12,
+    1,
+    12
+   ],
+   "colour": "#FFFFFF",
+   "material": "SmoothPlastic"
+  },
+  {
+   "offset": [
+    0.0,
+    10.5,
+    0.0
+   ],
+   "size": [
+    10,
+    1,
+    10
+   ],
+   "colour": "#FFFFFF",
+   "material": "SmoothPlastic"
+  },
+  {
+   "offset": [
+    0.0,
+    13.5,
+    0.0
+   ],
+   "size": [
+    6,
+    1,
+    6
+   ],
+   "colour": "#FFFFFF",
+   "material": "SmoothPlastic"
+  },
+  {
+   "offset": [
+    0.0,
+    16.5,
+    0.0
+   ],
+   "size": [
+    2,
+    1,
+    2
+   ],
+   "colour": "#FFFFFF",
+   "material": "SmoothPlastic"
+  },
+  {
+   "offset": [
+    0.0,
+    9.0,
+    0.0
+   ],
+   "size": [
+    10,
+    2,
+    10
+   ],
+   "colour": "#9AD8FF",
+   "material": "SmoothPlastic"
+  },
+  {
+   "offset": [
+    0.0,
+    12.0,
+    0.0
+   ],
+   "size": [
+    6,
+    2,
+    6
+   ],
+   "colour": "#BFE6FF",
+   "material": "SmoothPlastic"
+  },
+  {
+   "offset": [
+    0.0,
+    15.0,
+    0.0
+   ],
+   "size": [
+    2,
+    2,
+    2
+   ],
+   "colour": "#E8F8FF",
+   "material": "SmoothPlastic"
+  }
+ ]
+}

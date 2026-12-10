@@ -1,0 +1,910 @@
+{
+ "name": "FlowerPatch",
+ "anchor": [
+  0,
+  0,
+  0
+ ],
+ "unit": "studs",
+ "axes": "Roblox: +X right, +Y up, -Z forward; offset is the box CENTRE relative to the anchor",
+ "note": "base centre on the ground; front -Z",
+ "count": 64,
+ "boxes": [
+  {
+   "offset": [
+    -7.5,
+    1.0,
+    -7.5
+   ],
+   "size": [
+    1,
+    2,
+    1
+   ],
+   "colour": "#2FA83A",
+   "material": "SmoothPlastic"
+  },
+  {
+   "offset": [
+    -5.5,
+    2.0,
+    -3.5
+   ],
+   "size": [
+    1,
+    4,
+    1
+   ],
+   "colour": "#2FA83A",
+   "material": "SmoothPlastic"
+  },
+  {
+   "offset": [
+    -4.5,
+    1.0,
+    -0.5
+   ],
+   "size": [
+    1,
+    2,
+    1
+   ],
+   "colour": "#2FA83A",
+   "material": "SmoothPlastic"
+  },
+  {
+   "offset": [
+    -4.5,
+    1.5,
+    3.5
+   ],
+   "size": [
+    1,
+    3,
+    1
+   ],
+   "colour": "#2FA83A",
+   "material": "SmoothPlastic"
+  },
+  {
+   "offset": [
+    -2.5,
+    1.0,
+    4.5
+   ],
+   "size": [
+    1,
+    2,
+    1
+   ],
+   "colour": "#2FA83A",
+   "material": "SmoothPlastic"
+  },
+  {
+   "offset": [
+    -1.5,
+    1.0,
+    -2.5
+   ],
+   "size": [
+    1,
+    2,
+    1
+   ],
+   "colour": "#2FA83A",
+   "material": "SmoothPlastic"
+  },
+  {
+   "offset": [
+    -1.5,
+    1.5,
+    5.5
+   ],
+   "size": [
+    1,
+    3,
+    1
+   ],
+   "colour": "#2FA83A",
+   "material": "SmoothPlastic"
+  },
+  {
+   "offset": [
+    -0.5,
+    1.0,
+    -6.5
+   ],
+   "size": [
+    1,
+    2,
+    1
+   ],
+   "colour": "#2FA83A",
+   "material": "SmoothPlastic"
+  },
+  {
+   "offset": [
+    -0.5,
+    2.0,
+    4.5
+   ],
+   "size": [
+    1,
+    4,
+    1
+   ],
+   "colour": "#2FA83A",
+   "material": "SmoothPlastic"
+  },
+  {
+   "offset": [
+    0.5,
+    2.0,
+    3.5
+   ],
+   "size": [
+    1,
+    4,
+    1
+   ],
+   "colour": "#2FA83A",
+   "material": "SmoothPlastic"
+  },
+  {
+   "offset": [
+    6.5,
+    1.0,
+    -3.5
+   ],
+   "size": [
+    1,
+    2,
+    1
+   ],
+   "colour": "#2FA83A",
+   "material": "SmoothPlastic"
+  },
+  {
+   "offset": [
+    8.5,
+    1.5,
+    -7.5
+   ],
+   "size": [
+    1,
+    3,
+    1
+   ],
+   "colour": "#2FA83A",
+   "material": "SmoothPlastic"
+  },
+  {
+   "offset": [
+    -6.5,
+    4.5,
+    -3.5
+   ],
+   "size": [
+    1,
+    1,
+    1
+   ],
+   "colour": "#FF6B8B",
+   "material": "SmoothPlastic"
+  },
+  {
+   "offset": [
+    -5.5,
+    4.5,
+    -4.5
+   ],
+   "size": [
+    1,
+    1,
+    1
+   ],
+   "colour": "#FF6B8B",
+   "material": "SmoothPlastic"
+  },
+  {
+   "offset": [
+    -5.5,
+    4.5,
+    -2.5
+   ],
+   "size": [
+    1,
+    1,
+    1
+   ],
+   "colour": "#FF6B8B",
+   "material": "SmoothPlastic"
+  },
+  {
+   "offset": [
+    -4.5,
+    4.5,
+    -3.5
+   ],
+   "size": [
+    1,
+    1,
+    1
+   ],
+   "colour": "#FF6B8B",
+   "material": "SmoothPlastic"
+  },
+  {
+   "offset": [
+    -1.5,
+    4.5,
+    4.5
+   ],
+   "size": [
+    1,
+    1,
+    1
+   ],
+   "colour": "#FF6B8B",
+   "material": "SmoothPlastic"
+  },
+  {
+   "offset": [
+    -0.5,
+    4.5,
+    3.5
+   ],
+   "size": [
+    1,
+    1,
+    1
+   ],
+   "colour": "#FF6B8B",
+   "material": "SmoothPlastic"
+  },
+  {
+   "offset": [
+    -0.5,
+    4.5,
+    5.5
+   ],
+   "size": [
+    1,
+    1,
+    1
+   ],
+   "colour": "#FF6B8B",
+   "material": "SmoothPlastic"
+  },
+  {
+   "offset": [
+    0.5,
+    4.5,
+    2.5
+   ],
+   "size": [
+    1,
+    1,
+    1
+   ],
+   "colour": "#FF6B8B",
+   "material": "SmoothPlastic"
+  },
+  {
+   "offset": [
+    0.5,
+    4.5,
+    4.5
+   ],
+   "size": [
+    1,
+    1,
+    1
+   ],
+   "colour": "#FF6B8B",
+   "material": "SmoothPlastic"
+  },
+  {
+   "offset": [
+    1.5,
+    4.5,
+    3.5
+   ],
+   "size": [
+    1,
+    1,
+    1
+   ],
+   "colour": "#FF6B8B",
+   "material": "SmoothPlastic"
+  },
+  {
+   "offset": [
+    -7.5,
+    2.5,
+    -7.5
+   ],
+   "size": [
+    1,
+    1,
+    1
+   ],
+   "colour": "#FFD166",
+   "material": "SmoothPlastic"
+  },
+  {
+   "offset": [
+    -4.5,
+    2.5,
+    -0.5
+   ],
+   "size": [
+    3,
+    1,
+    1
+   ],
+   "colour": "#FFD166",
+   "material": "SmoothPlastic"
+  },
+  {
+   "offset": [
+    -4.5,
+    2.5,
+    -1.5
+   ],
+   "size": [
+    1,
+    1,
+    1
+   ],
+   "colour": "#FFD166",
+   "material": "SmoothPlastic"
+  },
+  {
+   "offset": [
+    -4.5,
+    2.5,
+    0.5
+   ],
+   "size": [
+    1,
+    1,
+    1
+   ],
+   "colour": "#FFD166",
+   "material": "SmoothPlastic"
+  },
+  {
+   "offset": [
+    -2.5,
+    2.5,
+    4.5
+   ],
+   "size": [
+    1,
+    1,
+    1
+   ],
+   "colour": "#FFD166",
+   "material": "SmoothPlastic"
+  },
+  {
+   "offset": [
+    -1.5,
+    2.5,
+    -2.5
+   ],
+   "size": [
+    1,
+    1,
+    1
+   ],
+   "colour": "#FFD166",
+   "material": "SmoothPlastic"
+  },
+  {
+   "offset": [
+    -0.5,
+    2.5,
+    -6.5
+   ],
+   "size": [
+    1,
+    1,
+    1
+   ],
+   "colour": "#FFD166",
+   "material": "SmoothPlastic"
+  },
+  {
+   "offset": [
+    6.5,
+    2.5,
+    -3.5
+   ],
+   "size": [
+    3,
+    1,
+    1
+   ],
+   "colour": "#FFD166",
+   "material": "SmoothPlastic"
+  },
+  {
+   "offset": [
+    6.5,
+    2.5,
+    -4.5
+   ],
+   "size": [
+    1,
+    1,
+    1
+   ],
+   "colour": "#FFD166",
+   "material": "SmoothPlastic"
+  },
+  {
+   "offset": [
+    6.5,
+    2.5,
+    -2.5
+   ],
+   "size": [
+    1,
+    1,
+    1
+   ],
+   "colour": "#FFD166",
+   "material": "SmoothPlastic"
+  },
+  {
+   "offset": [
+    -4.5,
+    3.5,
+    3.5
+   ],
+   "size": [
+    1,
+    1,
+    1
+   ],
+   "colour": "#FFD166",
+   "material": "SmoothPlastic"
+  },
+  {
+   "offset": [
+    -1.5,
+    3.5,
+    5.5
+   ],
+   "size": [
+    1,
+    1,
+    1
+   ],
+   "colour": "#FFD166",
+   "material": "SmoothPlastic"
+  },
+  {
+   "offset": [
+    8.5,
+    3.5,
+    -7.5
+   ],
+   "size": [
+    3,
+    1,
+    1
+   ],
+   "colour": "#FFD166",
+   "material": "SmoothPlastic"
+  },
+  {
+   "offset": [
+    8.5,
+    3.5,
+    -8.5
+   ],
+   "size": [
+    1,
+    1,
+    1
+   ],
+   "colour": "#FFD166",
+   "material": "SmoothPlastic"
+  },
+  {
+   "offset": [
+    8.5,
+    3.5,
+    -6.5
+   ],
+   "size": [
+    1,
+    1,
+    1
+   ],
+   "colour": "#FFD166",
+   "material": "SmoothPlastic"
+  },
+  {
+   "offset": [
+    -5.5,
+    4.5,
+    -3.5
+   ],
+   "size": [
+    1,
+    1,
+    1
+   ],
+   "colour": "#FFD166",
+   "material": "SmoothPlastic"
+  },
+  {
+   "offset": [
+    -0.5,
+    4.5,
+    4.5
+   ],
+   "size": [
+    1,
+    1,
+    1
+   ],
+   "colour": "#FFD166",
+   "material": "SmoothPlastic"
+  },
+  {
+   "offset": [
+    0.5,
+    4.5,
+    3.5
+   ],
+   "size": [
+    1,
+    1,
+    1
+   ],
+   "colour": "#FFD166",
+   "material": "SmoothPlastic"
+  },
+  {
+   "offset": [
+    -8.5,
+    2.5,
+    -7.5
+   ],
+   "size": [
+    1,
+    1,
+    1
+   ],
+   "colour": "#FFFFFF",
+   "material": "SmoothPlastic"
+  },
+  {
+   "offset": [
+    -7.5,
+    2.5,
+    -8.5
+   ],
+   "size": [
+    1,
+    1,
+    1
+   ],
+   "colour": "#FFFFFF",
+   "material": "SmoothPlastic"
+  },
+  {
+   "offset": [
+    -7.5,
+    2.5,
+    -6.5
+   ],
+   "size": [
+    1,
+    1,
+    1
+   ],
+   "colour": "#FFFFFF",
+   "material": "SmoothPlastic"
+  },
+  {
+   "offset": [
+    -6.5,
+    2.5,
+    -7.5
+   ],
+   "size": [
+    1,
+    1,
+    1
+   ],
+   "colour": "#FFFFFF",
+   "material": "SmoothPlastic"
+  },
+  {
+   "offset": [
+    -1.5,
+    2.5,
+    -6.5
+   ],
+   "size": [
+    1,
+    1,
+    1
+   ],
+   "colour": "#FFFFFF",
+   "material": "SmoothPlastic"
+  },
+  {
+   "offset": [
+    -0.5,
+    2.5,
+    -7.5
+   ],
+   "size": [
+    1,
+    1,
+    1
+   ],
+   "colour": "#FFFFFF",
+   "material": "SmoothPlastic"
+  },
+  {
+   "offset": [
+    -0.5,
+    2.5,
+    -5.5
+   ],
+   "size": [
+    1,
+    1,
+    1
+   ],
+   "colour": "#FFFFFF",
+   "material": "SmoothPlastic"
+  },
+  {
+   "offset": [
+    0.5,
+    2.5,
+    -6.5
+   ],
+   "size": [
+    1,
+    1,
+    1
+   ],
+   "colour": "#FFFFFF",
+   "material": "SmoothPlastic"
+  },
+  {
+   "offset": [
+    -2.5,
+    3.5,
+    5.5
+   ],
+   "size": [
+    1,
+    1,
+    1
+   ],
+   "colour": "#FFFFFF",
+   "material": "SmoothPlastic"
+  },
+  {
+   "offset": [
+    -1.5,
+    3.5,
+    4.5
+   ],
+   "size": [
+    1,
+    1,
+    1
+   ],
+   "colour": "#FFFFFF",
+   "material": "SmoothPlastic"
+  },
+  {
+   "offset": [
+    -1.5,
+    3.5,
+    6.5
+   ],
+   "size": [
+    1,
+    1,
+    1
+   ],
+   "colour": "#FFFFFF",
+   "material": "SmoothPlastic"
+  },
+  {
+   "offset": [
+    -0.5,
+    3.5,
+    5.5
+   ],
+   "size": [
+    1,
+    1,
+    1
+   ],
+   "colour": "#FFFFFF",
+   "material": "SmoothPlastic"
+  },
+  {
+   "offset": [
+    -3.5,
+    2.5,
+    4.5
+   ],
+   "size": [
+    1,
+    1,
+    1
+   ],
+   "colour": "#C9B6FF",
+   "material": "SmoothPlastic"
+  },
+  {
+   "offset": [
+    -2.5,
+    2.5,
+    -2.5
+   ],
+   "size": [
+    1,
+    1,
+    1
+   ],
+   "colour": "#C9B6FF",
+   "material": "SmoothPlastic"
+  },
+  {
+   "offset": [
+    -2.5,
+    2.5,
+    3.5
+   ],
+   "size": [
+    1,
+    1,
+    1
+   ],
+   "colour": "#C9B6FF",
+   "material": "SmoothPlastic"
+  },
+  {
+   "offset": [
+    -2.5,
+    2.5,
+    5.5
+   ],
+   "size": [
+    1,
+    1,
+    1
+   ],
+   "colour": "#C9B6FF",
+   "material": "SmoothPlastic"
+  },
+  {
+   "offset": [
+    -1.5,
+    2.5,
+    -3.5
+   ],
+   "size": [
+    1,
+    1,
+    1
+   ],
+   "colour": "#C9B6FF",
+   "material": "SmoothPlastic"
+  },
+  {
+   "offset": [
+    -1.5,
+    2.5,
+    -1.5
+   ],
+   "size": [
+    1,
+    1,
+    1
+   ],
+   "colour": "#C9B6FF",
+   "material": "SmoothPlastic"
+  },
+  {
+   "offset": [
+    -1.5,
+    2.5,
+    4.5
+   ],
+   "size": [
+    1,
+    1,
+    1
+   ],
+   "colour": "#C9B6FF",
+   "material": "SmoothPlastic"
+  },
+  {
+   "offset": [
+    -0.5,
+    2.5,
+    -2.5
+   ],
+   "size": [
+    1,
+    1,
+    1
+   ],
+   "colour": "#C9B6FF",
+   "material": "SmoothPlastic"
+  },
+  {
+   "offset": [
+    -5.5,
+    3.5,
+    3.5
+   ],
+   "size": [
+    1,
+    1,
+    1
+   ],
+   "colour": "#C9B6FF",
+   "material": "SmoothPlastic"
+  },
+  {
+   "offset": [
+    -4.5,
+    3.5,
+    2.5
+   ],
+   "size": [
+    1,
+    1,
+    1
+   ],
+   "colour": "#C9B6FF",
+   "material": "SmoothPlastic"
+  },
+  {
+   "offset": [
+    -4.5,
+    3.5,
+    4.5
+   ],
+   "size": [
+    1,
+    1,
+    1
+   ],
+   "colour": "#C9B6FF",
+   "material": "SmoothPlastic"
+  },
+  {
+   "offset": [
+    -3.5,
+    3.5,
+    3.5
+   ],
+   "size": [
+    1,
+    1,
+    1
+   ],
+   "colour": "#C9B6FF",
+   "material": "SmoothPlastic"
+  }
+ ]
+}
