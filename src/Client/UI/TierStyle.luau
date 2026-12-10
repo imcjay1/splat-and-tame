@@ -1,0 +1,78 @@
+--!strict
+-- Pure colour rules for the tier word ("MYTHIC", "SECRET") so it reads on any surface (QA test 2 issue 7: SECRET was
+-- dark text on a dark card). Three layers, per the spec's rarity text treatment: an ink stroke, a bright gradient fill
+-- and a dark backing plate. The row passed in is a Theme.rarity entry; nothing here requires another module.
+
+local TierStyle = {}
+
+local INK = 0x1B1B2F
+local PLATE_BOTTOM = 0x161233
+
+local function split(hex: number): (number, number, number)
+	return bit32.rshift(hex, 16) % 256, bit32.rshift(hex, 8) % 256, hex % 256
+end
+
+function TierStyle.lerp(a: number, b: number, k: number): number
+	local ar, ag, ab = split(a)
+	local br, bg, bb = split(b)
+	local function m(x: number, y: number): number
+		return math.floor(x + (y - x) * k + 0.5)
+	end
+	return m(ar, br) * 65536 + m(ag, bg) * 256 + m(ab, bb)
+end
+
+-- WCAG relative luminance and contrast ratio.
+function TierStyle.luminance(hex: number): number
+	local r, g, b = split(hex)
+	local function c(v: number): number
+		local s = v / 255
+		return if s <= 0.03928 then s / 12.92 else ((s + 0.055) / 1.055) ^ 2.4
+	end
+	return 0.2126 * c(r) + 0.7152 * c(g) + 0.0722 * c(b)
+end
+
+function TierStyle.contrast(a: number, b: number): number
+	local la, lb = TierStyle.luminance(a), TierStyle.luminance(b)
+	local hi, lo = math.max(la, lb), math.min(la, lb)
+	return (hi + 0.05) / (lo + 0.05)
+end
+
+export type Row = { base: number, top: number, bottom: number, glow: number, text: number, animated: string? }
+
+-- Gradient stops { time, hex } for the glyph fill. Mythic and Secret keep their animated look (Motion spins or
+-- sweeps the gradient) but with the dark stops lifted so every stop clears 4.5:1 on the plate.
+function TierStyle.textStops(r: Row): { { number } }
+	if r.animated == "mythic" then
+		return { { 0, 0xFF9AD5 }, { 0.5, 0xFF7CC0 }, { 1, 0xD79BFF } }
+	elseif r.animated == "aurora" then
+		return { { 0, 0xB89BFF }, { 0.33, 0x92EFE6 }, { 0.66, 0xFF9AD0 }, { 1, 0xB89BFF } }
+	end
+	return { { 0, r.text }, { 1, TierStyle.lerp(r.text, r.top, 0.5) } }
+end
+
+-- Backing plate: a near-ink dark pill with a hint of the tier colour at the top, and a light rim in the tier glow.
+function TierStyle.plate(r: Row): { top: number, bottom: number, rim: number }
+	return { top = TierStyle.lerp(INK, r.bottom, 0.22), bottom = PLATE_BOTTOM, rim = r.glow }
+end
+
+-- Ink outline thickness for the glyphs by size (spec 1.2): up to 18 thin, 19 to 32 normal, 33 and up thick.
+function TierStyle.strokeFor(size: number): number
+	if size <= 18 then
+		return 2
+	elseif size <= 32 then
+		return 3
+	end
+	return 4
+end
+
+-- Worst case contrast of the glyph fill against the plate's lightest colour.
+function TierStyle.worstContrast(r: Row): number
+	local plate = TierStyle.plate(r)
+	local worst = math.huge
+	for _, s in TierStyle.textStops(r) do
+		worst = math.min(worst, TierStyle.contrast(s[2], plate.top))
+	end
+	return worst
+end
+
+return TierStyle

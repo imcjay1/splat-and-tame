@@ -10,6 +10,7 @@ local UserInputService = game:GetService("UserInputService")
 local Workspace = game:GetService("Workspace")
 
 local Audio = require(script.Parent.Audio)
+local CameraRig = require(script.Parent.CameraRig)
 local ClientEvents = require(script.Parent.ClientEvents)
 local BlasterLink = require(script.Parent.BlasterLink)
 local CinematicQueue = require(script.Parent.CinematicQueue)
@@ -25,6 +26,7 @@ local Layout = require(script.Parent.Layout)
 local Sky = require(script.Parent.Sky)
 local Sounds = require(script.Parent.Sounds)
 local Theme = require(script.Parent.Theme)
+local TierWord = require(script.Parent.TierWord)
 local Ui = require(script.Parent.UiKit)
 
 local Cinematics = {}
@@ -84,7 +86,9 @@ local function ensureGui()
 	end
 	ui.card = card
 	ui.cardIcon = Ui.make("ImageLabel", { Name = "Icon", BackgroundTransparency = 1, BorderSizePixel = 0, ScaleType = Enum.ScaleType.Fit, Size = UDim2.fromOffset(120, 120), LayoutOrder = 0, Visible = false }, card)
-	ui.tier = row("Tier", 1, 28, 26)
+	-- tier word: ink stroke, gradient fill and a dark plate, so SECRET reads on the dark card (QA test 2 issue 7)
+	ui.tierWord = TierWord.build(card, { Name = "Tier", size = 26, Size = UDim2.new(1, 0, 0, 40), LayoutOrder = 1 })
+	ui.tier = ui.tierWord.label
 	ui.name = row("Name", 2, 44, 40)
 	ui.finish = row("Finish", 3, 24, 22)
 	ui.odds = row("Odds", 4, 38, 34)
@@ -120,13 +124,55 @@ local function findCreature(uid: string): Model?
 	return nil
 end
 
+-- Last known position and size of creatures. A tamed creature is usually gone from Workspace by the time the
+-- TameResult reaches the client, so the reveal orbits the spot it was last seen (QA test 2 issue 6: the camera used
+-- to circle "a point in front of the player"). The blaster's aim target is polled at 10 Hz; play() adds the model
+-- itself if it is still there.
+type Snap = { pos: Vector3, size: Vector3, at: number }
+local snaps: { [string]: Snap } = {}
+local snapOrder: { string } = {}
+local SNAP_KEEP = 24
+local SNAP_MAX_AGE = 20
+
+local function remember(uid: string, model: Model)
+	local ok, cf, size = pcall(function()
+		return model:GetBoundingBox()
+	end)
+	if not ok then
+		return
+	end
+	if snaps[uid] == nil then
+		table.insert(snapOrder, uid)
+		if #snapOrder > SNAP_KEEP then
+			snaps[table.remove(snapOrder, 1) :: string] = nil
+		end
+	end
+	snaps[uid] = { pos = (cf :: CFrame).Position, size = size :: Vector3, at = os.clock() }
+end
+
+local trackAcc = 0
+RunService.Heartbeat:Connect(function(dt)
+	trackAcc += dt
+	if trackAcc < 0.1 then
+		return
+	end
+	trackAcc = 0
+	local m = BlasterLink.getAimTarget()
+	if m then
+		local uid = m:GetAttribute(World.CreatureAttributes.Uid)
+		if type(uid) == "string" then
+			remember(uid, m)
+		end
+	end
+end)
+
 ------------------------------------------------------------------------ one cinematic
 local function setCard(result: any, rarity: any, plan: any, isFirst: boolean)
 	local def = Config.CreatureById[result.creatureId]
 	local finish = Config.FinishById[result.finish]
-	local colour = rarity.colour
-	ui.tier.Text = string.upper(rarity.displayName) .. (if result.isNewToIndex then "  " .. Copy.cinematic.newEntry else "")
-	ui.tier.TextColor3 = Ui.rgb(colour)
+	-- text, borders and particles use the readable tier colour: Secret's own colour is near black
+	local colour = Theme.rarityText(result.rarity)
+	TierWord.set(ui.tierWord, result.rarity, string.upper(rarity.displayName) .. (if result.isNewToIndex then "  " .. Copy.cinematic.newEntry else ""))
 	ui.name.Text = if def then def.displayName else result.creatureId
 	ui.name.TextColor3 = Ui.rgb(Theme.colours.white)
 	if finish and result.finish ~= "None" and finish.displayName ~= "" then
@@ -167,6 +213,51 @@ local function setCard(result: any, rarity: any, plan: any, isFirst: boolean)
 	end
 end
 
+-- Distance from `from` to the first solid thing on the way to `to`, or nil when the way is clear. Skips the player,
+-- creatures, blaster effects and see-through parts (re-casting past them), as the spec asks.
+local function castHitLen(from: Vector3, to: Vector3, model: Model?): number?
+	local total = (to - from).Magnitude
+	if total < 0.1 then
+		return nil
+	end
+	local unit = (to - from).Unit
+	local ex: { Instance } = {}
+	if localPlayer.Character then
+		table.insert(ex, localPlayer.Character)
+	end
+	for _, name in { World.Folders.Creatures, World.Folders.PenCreatures, "BlasterEffects", "SplatGuide" } do
+		local f = Workspace:FindFirstChild(name)
+		if f then
+			table.insert(ex, f)
+		end
+	end
+	if model then
+		table.insert(ex, model)
+	end
+	local params = RaycastParams.new()
+	params.FilterType = Enum.RaycastFilterType.Exclude
+	params.IgnoreWater = true
+	local origin, travelled = from, 0
+	for _ = 1, 6 do
+		params.FilterDescendantsInstances = ex
+		local res = Workspace:Raycast(origin, unit * (total - travelled), params)
+		if not res then
+			return nil
+		end
+		if res.Instance.Transparency >= 0.5 then
+			table.insert(ex, res.Instance)
+			origin = res.Position
+			travelled = (res.Position - from).Magnitude
+			if travelled >= total then
+				return nil
+			end
+		else
+			return (res.Position - from).Magnitude
+		end
+	end
+	return nil
+end
+
 local function runOne(item: CinematicQueue.Item)
 	ensureGui()
 	local g = gui :: ScreenGui
@@ -201,10 +292,19 @@ local function runOne(item: CinematicQueue.Item)
 	local model: Model? = nil
 	local pivot: Vector3
 	local extent = 4
+	local modelSize = Vector3.new(4, 4, 4)
+	local havePivot = false -- true once the pivot is the creature, not the fallback in front of the player
 	do
+		local snap = snaps[result.uid]
+		if snap and os.clock() - snap.at <= SNAP_MAX_AGE then
+			pivot, modelSize, havePivot = snap.pos, snap.size, true
+			extent = math.max(modelSize.X, modelSize.Y, modelSize.Z)
+		end
 		local char = localPlayer.Character
 		local root = if char then char:FindFirstChild("HumanoidRootPart") else nil
-		if root and root:IsA("BasePart") then
+		if havePivot then
+			-- keep the creature's last position
+		elseif root and root:IsA("BasePart") then
 			pivot = root.Position + root.CFrame.LookVector * CinematicStyle.camera.fallbackDistance
 		else
 			pivot = prevCf.Position + prevCf.LookVector * CinematicStyle.camera.fallbackDistance
@@ -214,7 +314,8 @@ local function runOne(item: CinematicQueue.Item)
 	local startOffset = prevCf.Position - pivot
 	local flat = Vector3.new(startOffset.X, 0, startOffset.Z)
 	local baseYaw = if flat.Magnitude > 0.1 then math.atan2(flat.X, flat.Z) else math.atan2(-prevCf.LookVector.X, -prevCf.LookVector.Z)
-	local lookupUntil = os.clock() + 0.6
+	local lookupUntil = os.clock() + (if havePivot then 0.6 else 2.0) -- eggs and lures can spawn the model a moment late
+	local camK: number? = nil -- smoothed pull-in factor (instant in, eased out)
 
 	local finished = Instance.new("BindableEvent")
 	local done = false
@@ -267,13 +368,13 @@ local function runOne(item: CinematicQueue.Item)
 		end
 	end)
 
-	local tierColour = rarity.colour
+	local tierColour = Theme.rarityText(result.rarity)
 	local coinCount = if isFirst then CinematicStyle.coinBurst.first elseif lowEffects then CinematicStyle.coinBurst.low elseif rarity.rank >= 5 then CinematicStyle.coinBurst.first else CinematicStyle.coinBurst.normal
 	local coinAt = if plan.flashEnd then plan.flashEnd else 0.2
 	local coinsFired = false
 	local palette = { tierColour, 0xFF4FA3 }
 
-	local function step()
+	local function step(dt: number)
 		if done then
 			return
 		end
@@ -323,9 +424,14 @@ local function runOne(item: CinematicQueue.Item)
 			model = findCreature(result.uid)
 		end
 		if model and model.Parent then
-			local cf, size = model:GetBoundingBox()
-			pivot = cf.Position
-			extent = math.max(size.X, size.Y, size.Z)
+			-- a pen copy appears elsewhere: only follow it when we have nothing better than the fallback
+			local pens = Workspace:FindFirstChild(World.Folders.PenCreatures)
+			local inPen = pens ~= nil and model:IsDescendantOf(pens)
+			if not (inPen and havePivot) then
+				local cf, size = model:GetBoundingBox()
+				pivot, modelSize, havePivot = cf.Position, size, true
+				extent = math.max(size.X, size.Y, size.Z)
+			end
 		end
 
 		-- splat
@@ -377,16 +483,30 @@ local function runOne(item: CinematicQueue.Item)
 			camera.FieldOfView = prevFov + frame.fovDelta * blend
 			if plan.camera == "Orbit" then
 				camera.CameraType = Enum.CameraType.Scriptable
-				local baseDist = math.max(style.minDistance, extent * style.distanceScale)
-				local dist = baseDist * frame.dolly
-				local yaw = baseYaw + frame.orbit
+				local dist = CameraRig.distance(modelSize.X, modelSize.Y, modelSize.Z, frame.dolly, style)
+				local floor = CameraRig.floorFor(CameraRig.boundingRadius(modelSize.X, modelSize.Y, modelSize.Z))
 				local height = math.max(style.minHeight, extent * style.heightScale)
-				local pos = pivot + Vector3.new(math.sin(yaw) * dist, height, math.cos(yaw) * dist)
+				local look = pivot + Vector3.new(0, extent * style.lookAtHeightScale, 0)
+				local function spot(yaw: number, h: number): Vector3
+					local ox, oz = CameraRig.orbitOffset(yaw, dist)
+					return pivot + Vector3.new(ox, h, oz)
+				end
+				-- wanted spot, then a raycast from the look point: pull in before any wall (spec 5.2)
+				local want = spot(baseYaw + frame.orbit, height)
+				local wantLen = (want - look).Magnitude
+				local len, blocked = CameraRig.pullIn(wantLen, castHitLen(look, want, model), floor)
+				if blocked then
+					-- still no room: back to the opening yaw and four studs higher
+					want = spot(baseYaw, height + CameraRig.RAISE)
+					wantLen = (want - look).Magnitude
+					len = CameraRig.pullIn(wantLen, castHitLen(look, want, model), floor)
+				end
+				camK = CameraRig.smooth(camK, len / math.max(wantLen, 0.001), dt)
+				local pos = look + (want - look) * (camK :: number)
 				local shake = frame.shake * 0.35
 				if shake > 0 then
 					pos += Vector3.new(math.noise(t * 25, 1) * shake, math.noise(t * 25, 2) * shake, math.noise(t * 25, 3) * shake)
 				end
-				local look = pivot + Vector3.new(0, extent * style.lookAtHeightScale, 0)
 				camera.CFrame = prevCf:Lerp(CFrame.lookAt(pos, look), blend)
 			end
 		end
@@ -446,6 +566,11 @@ function Cinematics.play(result: any)
 	local rarity = Config.RarityById[result.rarity]
 	if not rarity then
 		return
+	end
+	-- the model may still be around right now; remember where it is before it is removed
+	local live = findCreature(result.uid)
+	if live then
+		remember(result.uid, live)
 	end
 	if CinematicQueue.push(queue, result.uid, rarity.rank, result) and not running then
 		running = true -- set before spawning so a second play() in the same frame cannot start a second loop

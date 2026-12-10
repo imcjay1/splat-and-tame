@@ -36,4 +36,35 @@ t.test("prompt wording: verbs for actions, no empty objects", function()
 	t.eq(Copy.render(Copy.stand.cost, { cost = "40" }), "40 coins")
 end)
 
+t.test("the card sits wholly above the stand so the price is never hidden (QA test 2 issue 5)", function()
+	for _, h in { 4, 8, 10, 12 } do
+		for _, full in { true, false } do
+			local centre = SB.centreOffset(h, full)
+			local bottom = centre - (if full then SB.FULL.h else SB.COMPACT.h) / 2
+			t.ok(bottom >= h / 2 + SB.GAP - 1e-9, "card bottom clears the stand top for height " .. h)
+		end
+	end
+	-- full and compact share the same bottom edge, so switching mode never slides the card into the stand
+	local fb = SB.centreOffset(8, true) - SB.FULL.h / 2
+	local cb = SB.centreOffset(8, false) - SB.COMPACT.h / 2
+	t.near(fb, cb, 1e-9)
+end)
+
+t.test("card rows stack without overlap and the price row is the last", function()
+	local order = { "name", "level", "stat", "price" }
+	local prevEnd = 0
+	for _, k in order do
+		local row = (SB.ROWS :: any)[k]
+		t.ok(row[1] >= prevEnd - 1e-9, k .. " starts below the previous row")
+		t.ok(row[2] > 0.1, k .. " tall enough to read")
+		prevEnd = row[1] + row[2]
+	end
+	t.ok(prevEnd <= 0.98, "price row ends inside the card")
+end)
+
+t.test("adjacent cards at the stand spacing never overlap", function()
+	t.ok(SB.FULL.w < SB.SPACING, "even two full cards (centres one spacing apart) do not overlap")
+	t.ok(SB.FULL.w / 2 + SB.COMPACT.w / 2 < SB.SPACING - 1, "focus card beside a compact neighbour leaves a gap")
+end)
+
 return t.finish()

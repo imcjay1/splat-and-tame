@@ -96,7 +96,10 @@ function Banners.announce(kind: string, data: any)
 			local r = Config.RarityById[id]
 			return if r then r.displayName else nil
 		end,
-		rarityColour = Deps.rarityColour,
+		-- the readable tier colour, not Config's base: Secret's base is near black and vanished on the banner
+		rarityColour = function(id: string): number?
+			return if Config.RarityById[id] then Theme.rarityText(id) else nil
+		end,
 		finishName = function(id: string): string?
 			local f = Config.FinishById[id]
 			return if f then f.displayName else nil

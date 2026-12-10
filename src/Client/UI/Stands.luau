@@ -36,35 +36,37 @@ type Entry = {
 	busy: boolean,
 	lastKey: string,
 	full: boolean,
+	standHeight: number,
 }
 
 local entries: { [Instance]: Entry } = {}
 local goalUpgradeId: string? = nil
 
-local function buildGui(anchor: Part, topOffset: number): (any, any)
+local function buildGui(anchor: Part, standHeight: number): (any, any)
 	local gui = Ui.make("BillboardGui", {
 		-- Size in studs (scale), not pixels: neighbouring stands are 9 studs apart and the board is narrower
 		Name = "StandBoard", Adornee = anchor, Size = UDim2.fromScale(StandBoard.FULL.w, StandBoard.FULL.h),
-		StudsOffsetWorldSpace = Vector3.new(0, topOffset, 0), AlwaysOnTop = false, Active = false,
+		StudsOffsetWorldSpace = Vector3.new(0, StandBoard.centreOffset(standHeight, true), 0), AlwaysOnTop = false, Active = false,
 		MaxDistance = StandBoard.MAX_DISTANCE, LightInfluence = 0, ResetOnSpawn = false,
 	}, anchor)
 	local card = Ui.frame({ Name = "Card", Size = UDim2.fromScale(1, 1), BackgroundColor3 = Ui.rgb(C.panel) }, gui)
 	Ui.corner(card, 16)
 	Ui.stroke(card, 4, C.ink)
 	local scale = Ui.make("UIScale", { Scale = 1 }, card)
-	local function label(name: string, y: number, h: number, colour: number): any
-		local l = Ui.text({ text = "", Name = name, Size = UDim2.fromScale(0.92, h), Position = UDim2.fromScale(0.04, y), colour = colour, strokeThickness = 3 }, card)
+	local rows = StandBoard.ROWS
+	local function label(name: string, row: { number }, colour: number): any
+		local l = Ui.text({ text = "", Name = name, Size = UDim2.fromScale(0.92, row[2]), Position = UDim2.fromScale(0.04, row[1]), colour = colour, strokeThickness = 3 }, card)
 		l.TextScaled = true
 		return l
 	end
 	local refs: any = {
 		scale = scale,
 		card = card,
-		name = label("Name", 0.04, 0.26, C.white),
-		level = label("Level", 0.30, 0.18, C.muted),
-		value = label("Value", 0.48, 0.18, C.white),
+		name = label("Name", rows.name, C.white),
+		level = label("Level", rows.level, C.muted),
+		value = label("Value", rows.stat, C.white),
 	}
-	local costRow = Ui.make("Frame", { Name = "CostRow", BackgroundTransparency = 1, Size = UDim2.fromScale(0.92, 0.28), Position = UDim2.fromScale(0.04, 0.68) }, card)
+	local costRow = Ui.make("Frame", { Name = "CostRow", BackgroundTransparency = 1, Size = UDim2.fromScale(0.92, rows.price[2]), Position = UDim2.fromScale(0.04, rows.price[1]) }, card)
 	local coin = Ui.coin(40, costRow)
 	coin.Size = UDim2.fromScale(0.2, 0.9)
 	coin.Position = UDim2.fromScale(0.04, 0.05)
@@ -91,12 +93,13 @@ local function setMode(e: Entry, full: boolean)
 	e.full = full
 	local sz = StandBoard.size(full)
 	e.gui.Size = UDim2.fromScale(sz.w, sz.h)
+	e.gui.StudsOffsetWorldSpace = Vector3.new(0, StandBoard.centreOffset(e.standHeight, full), 0)
 	local r = e.refs
 	r.value.Visible = full
 	r.costRow.Visible = full
 	r.level.Visible = full
-	r.name.Position = UDim2.fromScale(0.04, if full then 0.04 else 0.1)
-	r.name.Size = UDim2.fromScale(0.92, if full then 0.26 else 0.8)
+	r.name.Position = UDim2.fromScale(0.04, if full then StandBoard.ROWS.name[1] else 0.1)
+	r.name.Size = UDim2.fromScale(0.92, if full then StandBoard.ROWS.name[2] else 0.8)
 	applyNames(e)
 end
 
@@ -175,9 +178,9 @@ local watching: { [Instance]: boolean } = {}
 
 local function build(inst: Instance, id: string, upgrade: any, cf: CFrame, size: Vector3)
 	local anchor = Ui.anchor(inst, cf.Position, "StandAnchor")
-	local gui, refs = buildGui(anchor, size.Y / 2 + 3.5)
+	local gui, refs = buildGui(anchor, size.Y)
 	local prompt = Ui.prompt(anchor, { action = Copy.stand.prompt, object = upgrade.displayName .. " Lv 1", distance = 12, hold = 0.15 })
-	local e: Entry = { model = inst, upgradeId = id, upgrade = upgrade, gui = gui, refs = refs, prompt = prompt, highlight = nil, busy = false, lastKey = "", full = true }
+	local e: Entry = { model = inst, upgradeId = id, upgrade = upgrade, gui = gui, refs = refs, prompt = prompt, highlight = nil, busy = false, lastKey = "", full = true, standHeight = size.Y }
 	entries[inst] = e
 	prompt.Triggered:Connect(function()
 		buy(e)
@@ -211,7 +214,8 @@ local function attach(inst: Instance)
 			local anchor = e.gui.Parent :: Part?
 			if anchor then
 				anchor.Position = cf.Position
-				e.gui.StudsOffsetWorldSpace = Vector3.new(0, size.Y / 2 + 3.5, 0)
+				e.standHeight = size.Y
+				e.gui.StudsOffsetWorldSpace = Vector3.new(0, StandBoard.centreOffset(size.Y, e.full), 0)
 			end
 		end
 	end)
