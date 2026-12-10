@@ -286,4 +286,19 @@ t.test("forced rare: only Mythic or Secret ids replace the plan", function()
 	t.eq(TameLogic.applyForced(plan, nil, creatures, odds), plan)
 end)
 
+t.test("first tame spot: near edge, 10 to 12 studs out, off the spawn line, inside the zone", function()
+	-- zone 6x6 centred 15 studs ahead of the player, rotated 30 degrees
+	local z = Zones.make(0, 3, -15, 6, 6, 6, math.rad(30))
+	for _, side in { -3, -2, 2, 3 } do
+		local x, w = Zones.firstTamePoint(z, 0, 0, 10, side)
+		t.ok(Zones.contains(z, x, w, 0.4), "inside the zone")
+		local d = math.sqrt(x * x + w * w)
+		t.ok(d >= 9.5 and d <= 13, "distance " .. d)
+		t.ok(math.abs(x) > 0.4, "off the straight line to the zone centre: x " .. x)
+	end
+	local cx, cw = Zones.firstTamePoint(z, 0, -15, 11, 3)
+	t.near(cx, 0, 1e-9)
+	t.near(cw, -15, 1e-9, "player on the zone centre: stays at the centre")
+end)
+
 return t.finish()

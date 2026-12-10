@@ -109,6 +109,20 @@ function Zones.sample(zones: { Zone }, rng: () -> number, margin: number): (numb
 	return x, y, w
 end
 
+-- First-tame spot: about `dist` studs from the player along the line to the zone, shifted `side`
+-- studs sideways (so it is not dead ahead of the spawn), then pulled inside the zone's near part.
+-- With a 6 stud zone 15 studs away this lands on the near edge, 10 to 12 studs from the player.
+function Zones.firstTamePoint(z: Zone, px: number, pz: number, dist: number, side: number): (number, number)
+	local dx, dz = z.cx - px, z.cz - pz
+	local len = math.sqrt(dx * dx + dz * dz)
+	if len < 1e-6 then
+		return z.cx, z.cz
+	end
+	local ux, uz = dx / len, dz / len
+	local x, w = px + ux * dist - uz * side, pz + uz * dist + ux * side
+	return Zones.clamp(z, x, w, 0.5)
+end
+
 function Zones.floorY(z: Zone): number
 	return z.cy - z.hy
 end
