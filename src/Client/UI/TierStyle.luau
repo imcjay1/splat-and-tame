@@ -65,6 +65,34 @@ function TierStyle.strokeFor(size: number): number
 	return 4
 end
 
+-- Banner and toast faces carry white text. Rarity banners use the deep tier tint (Theme "rarityDeep"); any other
+-- accent colour is darkened toward black so white text clears 4.5:1 on the lighter (top) stop too. The text colour is
+-- always white or the tier's own light text colour, never a tier `base` (Secret's is near black).
+function TierStyle.infoFace(flat: number): (number, number)
+	return TierStyle.lerp(flat, 0x000000, 0.4), TierStyle.lerp(flat, 0x000000, 0.6)
+end
+
+-- Darkens `fill` toward black in small steps until `text` reads on it at `minRatio` (white on a bright toast tone).
+function TierStyle.ensureContrast(fill: number, text: number, minRatio: number): number
+	local out = fill
+	for i = 1, 20 do
+		if TierStyle.contrast(text, out) >= minRatio then
+			break
+		end
+		out = TierStyle.lerp(fill, 0x000000, i * 0.04)
+	end
+	return out
+end
+
+-- Ink outline on banner text: none on the dark tier faces (an outline centred on small glyphs eats the white fill and
+-- the text reads as ink on ink, QA 10 Dec issue 2), a hairline on the accent faces.
+function TierStyle.bannerStroke(style: string): number
+	if style == "rarity" or style == "secret" then
+		return 0
+	end
+	return 1
+end
+
 -- Worst case contrast of the glyph fill against the plate's lightest colour.
 function TierStyle.worstContrast(r: Row): number
 	local plate = TierStyle.plate(r)
