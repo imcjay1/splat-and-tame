@@ -81,7 +81,7 @@ t.test("Sounds holds every key from sounds.json, with README volumes", function(
 		n += 1
 		t.eq((Sounds.ids :: any)[key], id, key)
 	end
-	t.eq(n, 29)
+	t.eq(n, 30)
 	t.eq(Sounds.volumes.music, 0.3)
 	t.eq(Sounds.volumes.coinTick, 0.35)
 end)
