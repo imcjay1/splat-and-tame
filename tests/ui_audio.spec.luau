@@ -96,7 +96,7 @@ t.test("Sounds holds every key from sounds.json, with README volumes", function(
 	t.eq(Sounds.volumes.coinTick, 0.35)
 end)
 
-t.test("every key other code plays has an entry, and the still-to-source keys are the two loops", function()
+t.test("every key other code plays has an entry, and the every key has an id", function()
 	for _, key in { "muzzlePop", "bubblePop", "fleePuff", "thunder", "flockSparkle", "rainLoop" } do
 		t.ok((Sounds.ids :: any)[key] ~= nil, key .. " is declared")
 	end
@@ -107,7 +107,7 @@ t.test("every key other code plays has an entry, and the still-to-source keys ar
 		end
 	end
 	table.sort(empty)
-	t.eq(table.concat(empty, ","), "flockSparkle,rainLoop")
+	t.eq(table.concat(empty, ","), "")
 end)
 
 t.test("profiles name real keys and stay sane", function()

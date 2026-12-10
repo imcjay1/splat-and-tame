@@ -233,6 +233,7 @@ local function watchCreature(model: Instance)
 				task.delay(0.15, function()
 					if model.Parent then
 						CreatureHit.fleePuff(model)
+						Sfx.play("fleePuff", pr.Position, 0.6)
 					end
 				end)
 			else
@@ -369,6 +370,7 @@ local function fire()
 	Effects.shoot(origin, hitPos, paintColour(), uid ~= nil)
 	Effects.kick()
 	Sfx.play("blasterFire", nil, 0.6, 0.05)
+	Sfx.play("muzzlePop", nil, 0.6)
 	if uid then
 		-- the hit sound waits for the server: the target's Paint attribute rising (see watchCreature)
 		pendingHit[uid] = { at = os.clock(), pos = hitPos, dir = dir }

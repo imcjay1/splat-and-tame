@@ -43,8 +43,8 @@ Sound keys for Splat and Tame. `sounds.json` maps each key to `rbxassetid://<id>
 | bubblePop | 9112872239 | Small Bubbles Water Surface Float Up Pop 5 (same asset as bubbleLaunch) | ProSoundEffects | 1.2 s | 1.35x speed, so the pop reads as a short burst of bubbles bursting. |
 | fleePuff | 15675012262 | Roblox_UI_Whoosh_04 (same asset as orbitWhoosh) | Roblox | under 1 s | 1.5x speed at half volume: an airy puff for the creature vanishing. |
 | thunder | 9120018172 | Thunder Distant Boom Thud Rapid Hits 20 (same asset as skyRumble) | ProSoundEffects | 4.5 s | 0.95x speed and trimmed to 0.85; one strike per 4 s at most, so it does not need its own asset. |
-| rainLoop | | | | | Not sourced: see To source. Silent until an id is added. |
-| flockSparkle | | | | | Not sourced: see To source. Silent until an id is added. |
+| rainLoop | 9112854469 | Rain On Water 1 (SFX) | ProSoundEffects | 61 s | Outdoor rain on water, loop. Storm island only, volume 0.25. Loaded in Studio. |
+| flockSparkle | 9120750073 | Wind Chimes 3 (SFX) | ProSoundEffects | 41 s | Glass and ceramic clinks, loop under the Golden Flock at 0.2. Loaded in Studio. |
 | **Music** | | | | | |
 | musicMeadow | 1839993539 | Happy Daze (b) | APMOfficial | 141 s | Easy, happy-go-lucky folk with acoustic guitar: sunny meadow. |
 | musicCandy | 1842373862 | A Little Mischief | APMOfficial | 194 s | 'Bouncy, playful theme' from a children's album: sweets and mischief. |

@@ -38,8 +38,8 @@ local Sounds = {
 		bubblePop = "rbxassetid://9112872239", -- bubbleLaunch's asset, pitched up
 		fleePuff = "rbxassetid://15675012262", -- orbitWhoosh's asset, pitched up and quiet
 		thunder = "rbxassetid://9120018172", -- skyRumble's asset, pitched down a touch
-		rainLoop = "", -- loop: to source
-		flockSparkle = "", -- loop: to source
+		rainLoop = "rbxassetid://9112854469", -- loop: Rain On Water 1 (ProSoundEffects, 61 s)
+		flockSparkle = "rbxassetid://9120750073", -- loop: Wind Chimes 3 (ProSoundEffects, 41 s)
 		-- music: one long library track per island, looped with a faded seam (see Music)
 		musicMeadow = "rbxassetid://1839993539",
 		musicCandy = "rbxassetid://1842373862",

@@ -24,6 +24,7 @@ local FxSettings = require(script.Parent.FxSettings)
 local GoldMath = require(script.Parent.GoldMath)
 local SkyTakeover = require(script.Parent.SkyTakeover)
 local VfxMath = require(script.Parent.VfxMath)
+local Sfx = require(script.Parent.Sfx)
 
 local FlockFx = {}
 
@@ -326,8 +327,17 @@ local function ensureMotes()
 	return motes :: any
 end
 
+local sparkleLoop: any = nil
+
 local function stepSky(dt: number)
 	local active = flockPhase == "Active" and not SkyTakeover.isActive()
+	-- sparkle bed while the flock is on (a no-op handle until flockSparkle has an id)
+	if active and not sparkleLoop then
+		sparkleLoop = Sfx.loop("flockSparkle", 0.2)
+	elseif not active and sparkleLoop then
+		sparkleLoop.stop(1.2)
+		sparkleLoop = nil
+	end
 	local target = if active then 1 else 0
 	if skyWeight == target and target == 0 and not skyCC then
 		return
