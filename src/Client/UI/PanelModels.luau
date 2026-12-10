@@ -219,7 +219,7 @@ function PanelModels.eggs(slots: any, eggById: { [string]: any }, coins: number,
 			local egg = if type(s) == "table" then eggById[s.eggId] else nil
 			if egg then
 				table.insert(rows, {
-					slot = i, name = egg.displayName, price = s.price, stock = s.stock,
+					slot = i, name = egg.displayName, island = egg.island, price = s.price, stock = s.stock,
 					soldOut = s.stock <= 0, canAfford = coins >= s.price and s.stock > 0,
 				})
 			end
@@ -565,6 +565,13 @@ function PanelModels.islandHeader(island: { palette: { number }? }?): (number?, 
 		return p[1], p[2]
 	end
 	return nil, nil
+end
+
+-- Tint for a pod icon: the main colour of the island the pod belongs to, so a pod is never a plain white oval.
+function PanelModels.podTint(island: string?, islandById: { [string]: any }, fallback: number): number
+	local isl = if island then islandById[island] else nil
+	local p = if isl and type(isl.palette) == "table" then isl.palette[1] else nil
+	return if type(p) == "number" then p else fallback
 end
 
 -- Short forms so one-line labels never truncate (QA 10 Dec issue 9). Shop titles drop a trailing "(30 min)" (the

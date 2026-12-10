@@ -282,4 +282,11 @@ t.test("short labels: shop titles drop the bracket, pods drop the word Pod", fun
 	t.eq(PM.podShort("Pod"), "Pod")
 end)
 
+t.test("pod icons take their island's colour, never plain white", function()
+	local isl = { Candy = { palette = { 0xFF8FC7, 0x8FF0D0 } } }
+	t.eq(PM.podTint("Candy", isl, 0x123456), 0xFF8FC7)
+	t.eq(PM.podTint("Nowhere", isl, 0x123456), 0x123456)
+	t.eq(PM.podTint(nil, isl, 0x123456), 0x123456)
+end)
+
 return t.finish()

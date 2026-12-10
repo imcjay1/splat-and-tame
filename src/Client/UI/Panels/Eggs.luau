@@ -41,7 +41,7 @@ return {
 			local card = Kit.card(content, h, nil, 10 + i)
 			table.insert(items, Kit.holder(card))
 			local bw = 130
-			local ic = Ui.icon("pod", 44, C.white, card)
+			local ic = Ui.icon("pod", 44, PanelModels.podTint(row.island, api.config.IslandById, Kit.grad("buttonAlt").top), card)
 			ic.AnchorPoint = Vector2.new(0, 0.5)
 			ic.Position = UDim2.new(0, 12, 0.5, 0)
 			ic.ZIndex = 5
