@@ -50,3 +50,4 @@ Cameron's calls, newest first. Builders follow these over any earlier draft.
 - Island floor scatter (Meadow 400, Candy 399, Crystal 400, Storm 202 boxes, walk-through) and the treasure-chest Daily Gift built in Studio via BuildWorld.floorsAndChests().
 - Sky Ladder pad moved on every plot to the midpoint between the Rebirth and Daily Gift bases (12 studs from the nearest stand), so it no longer sits in front of the Rebirth stand.
 - Audio: Roblox-owned sounds plus Roblox's licensed libraries (APMOfficial music, ProSoundEffects SFX) are allowed; nothing from other creators. Ear check pending.
+- Test 2 early run fixes in Studio: HaloRam template had no Body>Head joint (the Neck that held it was removed), so a Head Motor6D was added; all 19 templates checked for loose parts. Index boards rotated 180 on all plots (painted face is the prop's +Z); BuildWorld updated.

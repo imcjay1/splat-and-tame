@@ -198,7 +198,11 @@ local function buildPlot(plot: Model)
 		local base = m and m:FindFirstChild("Base") :: BasePart?
 		if base then
 			local pos = base.Position - Vector3.new(0, base.Size.Y / 2, 0)
-			place(spec[2], facing(pos, centre), f, true)
+			local cf = facing(pos, centre)
+			if spec[2] == "IndexBoard" then
+				cf *= CFrame.Angles(0, math.pi, 0) -- the board's painted face is its +Z side (Test 2 early run)
+			end
+			place(spec[2], cf, f, true)
 			hide(base)
 			hide(m:FindFirstChild("Sign"))
 		end
