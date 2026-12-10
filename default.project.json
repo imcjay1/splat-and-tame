@@ -4,17 +4,26 @@
     "$className": "DataModel",
     "ReplicatedStorage": {
       "$ignoreUnknownInstances": true,
-      "Shared": { "$path": "src/Shared" }
+      "Shared": {
+        "$path": "src/Shared"
+      },
+      "CatchingAnimalsPack": {
+        "$path": "assets/creatures/_pack_kit/CatchingAnimals_WildLandsPack.rbxm"
+      }
     },
     "ServerScriptService": {
       "$ignoreUnknownInstances": true,
-      "Server": { "$path": "src/Server" }
+      "Server": {
+        "$path": "src/Server"
+      }
     },
     "StarterPlayer": {
       "$ignoreUnknownInstances": true,
       "StarterPlayerScripts": {
         "$ignoreUnknownInstances": true,
-        "Client": { "$path": "src/Client" }
+        "Client": {
+          "$path": "src/Client"
+        }
       }
     }
   }
