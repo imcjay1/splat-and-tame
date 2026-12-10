@@ -1,0 +1,187 @@
+--!strict
+-- Interface entry script (one per role). Builds the ScreenGui in code, wires every remote to its UI module.
+-- Rojo: StarterPlayer.StarterPlayerScripts.Client.UI.UI (LocalScript); modules are its siblings.
+-- First three minutes: no menu and no tutorial screen at spawn. The HUD, goal card and stand billboards carry it.
+
+local Players = game:GetService("Players")
+local UserInputService = game:GetService("UserInputService")
+
+local UI = script.Parent
+
+local Audio = require(UI.Audio)
+local Banners = require(UI.Banners)
+local ClientState = require(UI.ClientState)
+local Cinematics = require(UI.Cinematics)
+local Copy = require(UI.Copy)
+local Deps = require(UI.Deps)
+local Hud = require(UI.Hud)
+local Interact = require(UI.Interact)
+local Layout = require(UI.Layout)
+local NotifyPrep = require(UI.NotifyPrep)
+local Offers = require(UI.Offers)
+local PanelModels = require(UI.PanelModels)
+local Panels = require(UI.Panels)
+local Stands = require(UI.Stands)
+local Toasts = require(UI.Toasts)
+local Ui = require(UI.Ui)
+
+local Net = Deps.Net
+local player = Players.LocalPlayer
+
+local gui = Ui.make("ScreenGui", {
+	Name = "SplatUI",
+	ResetOnSpawn = false,
+	IgnoreGuiInset = false,
+	ScreenInsets = Enum.ScreenInsets.CoreUISafeInsets, -- keeps clear of the notch and Roblox's own top bar
+	DisplayOrder = 10,
+	ZIndexBehavior = Enum.ZIndexBehavior.Sibling,
+}, player:WaitForChild("PlayerGui"))
+
+local root = Ui.make("Frame", { Name = "Root", BackgroundTransparency = 1, Size = UDim2.fromScale(1, 1) }, gui)
+local uiScale = Ui.make("UIScale", { Scale = 1 }, root)
+
+Hud.init(root)
+Toasts.init(root)
+Banners.init(root)
+Offers.init(root)
+Panels.init(root, {
+	playTame = Cinematics.play,
+	coinBurst = function(n: number)
+		Hud.coinBurst(n)
+	end,
+})
+Stands.init()
+Interact.init(Panels.open)
+Banners.setCinematicProbe(Cinematics.isPlaying)
+
+------------------------------------------------------------------------ layout
+local function applyLayout()
+	local size = gui.AbsoluteSize
+	if size.X < 10 or size.Y < 10 then
+		return
+	end
+	local info = Layout.compute(size.X, size.Y, UserInputService.TouchEnabled, nil)
+	uiScale.Scale = info.scale
+	root.Size = UDim2.fromScale(1 / info.scale, 1 / info.scale)
+	local rects = Layout.hud(info, Hud.buttonCount())
+	Hud.applyLayout(info, rects)
+	Toasts.applyLayout(rects.toasts, rects.toastRows)
+	Banners.applyLayout(info)
+	Panels.applyLayout(info)
+	Offers.applyLayout(info)
+end
+gui:GetPropertyChangedSignal("AbsoluteSize"):Connect(applyLayout)
+UserInputService:GetPropertyChangedSignal("TouchEnabled"):Connect(applyLayout)
+applyLayout()
+
+------------------------------------------------------------------------ buttons and goal
+for _, id in { "index", "daily", "shop", "rebirth", "settings" } do
+	Hud.onButton(id, function()
+		Panels.open(id)
+	end)
+end
+Hud.onGoalChanged(function(goal)
+	Stands.setGoalStand(goal.standUpgradeId)
+end)
+
+------------------------------------------------------------------------ remotes
+local notifyCtx: NotifyPrep.Ctx = {
+	islandName = function(id: string): string?
+		local island = Deps.Config.IslandById[id]
+		return if island then island.displayName else nil
+	end,
+	copy = Copy,
+	hasToast = function(key: string): boolean
+		return Copy.toast(key) ~= nil
+	end,
+}
+
+Net.onEvent("Notify", function(key: string, params: any)
+	if type(key) ~= "string" then
+		return
+	end
+	local action = NotifyPrep.prepare(key, if type(params) == "table" then params else nil, notifyCtx)
+	if action.kind == "toast" then
+		Toasts.show(action.key :: string, action.params)
+	elseif action.kind == "panel" then
+		Panels.open(action.panel :: string, action.args)
+	end
+end)
+
+Net.onEvent("TameResult", function(result: any)
+	Cinematics.play(result)
+end)
+
+Net.onEvent("Announcement", function(kind: string, data: any)
+	if type(kind) == "string" then
+		Banners.announce(kind, data)
+	end
+end)
+
+local lastFlockPhase: string? = nil
+Net.onEvent("FlockState", function(phase: string, phaseEndsAt: number, nextFlockAt: number)
+	Hud.setFlock(phase, phaseEndsAt, nextFlockAt)
+	if phase ~= lastFlockPhase then
+		if phase == "Warning" then
+			Audio.play("flockWarning", 0.8)
+		elseif phase == "Active" then
+			Audio.play("flockStart", 0.9)
+			Banners.showText(Copy.hud.flockBanner, 0xFFB31A, 4, 1)
+		end
+		lastFlockPhase = phase
+	end
+end)
+
+Net.onEvent("EggShopState", function(slots: any, restockAt: number)
+	Panels.setEggShop(slots, restockAt)
+end)
+
+Net.onEvent("OfferTrigger", function(offerId: string, reason: string)
+	if type(offerId) == "string" and type(reason) == "string" then
+		Offers.show(offerId, reason)
+	end
+end)
+
+------------------------------------------------------------------------ state-driven bits
+task.spawn(function()
+	local state = ClientState.waitForReady()
+	Audio.applySettings(state.settings or {})
+	ClientState.onChanged("settings", function(settings: any)
+		if type(settings) == "table" then
+			Audio.applySettings(settings)
+		end
+	end)
+
+	-- daily gift dot on the button, re-checked every 30 s (the UTC day can roll over mid-session)
+	local toldAboutGift = false
+	local function checkDaily()
+		local s = ClientState.get()
+		if not s then
+			return
+		end
+		local m = PanelModels.daily(s, Deps.Config.Economy.dailyGift, os.time(), s.incomePerSecond or 0)
+		local ready = m.claimable and (s.stats.tames or 0) >= 1
+		Hud.setBadge("daily", ready)
+		if ready and not toldAboutGift and (s.stats.tames or 0) >= 3 then
+			toldAboutGift = true
+			Toasts.show("DailyGiftReady")
+		end
+	end
+	ClientState.onChanged("daily", checkDaily)
+	ClientState.onChanged("stats", checkDaily)
+	checkDaily()
+	task.spawn(function()
+		while true do
+			task.wait(30)
+			checkDaily()
+		end
+	end)
+
+	-- welcome-back popup (pending offline coins are held until claimed)
+	local off = PanelModels.offline(state, Deps.Config.Economy.offlineMinSeconds)
+	if off.show then
+		task.wait(1.5)
+		Panels.open("offline")
+	end
+end)
+

@@ -74,6 +74,9 @@ t.test("daily: streak continues the next UTC day, resets after a gap, locks afte
 	t.eq(done.days[3].status, "claimed"); t.eq(done.days[4].status, "locked")
 	local wrap = PM.daily({ daily = { streak = 7, lastClaimDay = today - 1 } }, Economy.dailyGift, today * DAY, 0)
 	t.eq(wrap.day, 1, "day 8 wraps to day 1")
+	local wrapped = PM.daily({ daily = { streak = 8, lastClaimDay = today } }, Economy.dailyGift, today * DAY, 0)
+	t.eq(wrapped.day, 1, "streak 8 claimed today shows day 1")
+	t.ok(wrapped.claimedToday)
 end)
 
 t.test("offline popup only above the minimum away time", function()

@@ -119,7 +119,7 @@ function PanelModels.daily(state: any, schedule: { any }, nowUnix: number, incom
 	local claimedToday = last == today
 	local day: number
 	if claimedToday then
-		day = math.clamp(streak, 1, #schedule)
+		day = ((math.max(streak, 1) - 1) % #schedule) + 1 -- the server's streak keeps counting past 7; the reward day wraps
 	elseif last == today - 1 and streak > 0 then
 		day = (streak % #schedule) + 1
 	else

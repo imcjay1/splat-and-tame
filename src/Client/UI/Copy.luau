@@ -31,6 +31,7 @@ Copy.toasts = {
 	PurchaseThanks = { text = "Thank you", tone = "good" },
 	NotForSale = { text = "Not on sale yet", tone = "info" },
 	RateLimited = { text = "Slow down a little", tone = "info", seconds = 1.5 },
+	IslandLocked = { text = "{island} needs {needs}", tone = "bad", seconds = 3.5 },
 }
 
 -- ActionResult.code -> toast key, for results of the C2S Functions.
@@ -61,6 +62,13 @@ Copy.goals = {
 	Explore = "Tame rarer creatures to grow your income",
 }
 
+-- Pieces used by NotifyPrep to build the IslandLocked line.
+Copy.needs = {
+	tames = "{n} tames",
+	range = "Range level {n}",
+	join = " and ",
+}
+
 Copy.hud = {
 	pen = "Pen {count}/{cap}",
 	penFull = "Pen full",
@@ -69,6 +77,7 @@ Copy.hud = {
 	flockWarning = "Golden Flock in {seconds}",
 	flockActive = "Golden Flock! {time} left",
 	flockUnknown = "Golden Flock soon",
+	flockBanner = "The Golden Flock is here. Tag them fast.",
 	coinsLabel = "Coins",
 }
 
@@ -147,6 +156,11 @@ Copy.panels = {
 	shopComingSoon = "Coming soon",
 	shopOwned = "Owned",
 	shopPrice = "{price} Robux",
+	unlockTitle = "Unlock island",
+	unlockBody = "Open {island} for {cost} coins?",
+	unlockFree = "Open {island}?",
+	unlockButton = "Unlock",
+	unlockLater = "Not now",
 	offerTitle = "Special offer",
 	offerNoThanks = "Not now",
 }
