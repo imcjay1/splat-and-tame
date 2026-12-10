@@ -42,4 +42,12 @@ function FlockClock.advance(st: State, now: number, cfg: Cfg): { string }
 	return events
 end
 
+-- Dev schedule: the warning is due immediately and the flock arrives `seconds` from now (at least
+-- 1 s, so the warning always lands first). The next advance() call fires "Warning" at once.
+function FlockClock.forceIn(st: State, now: number, seconds: number)
+	st.phase = "Idle"
+	st.nextFlockAt = now + math.max(1, seconds)
+	st.phaseEndsAt = now
+end
+
 return FlockClock
