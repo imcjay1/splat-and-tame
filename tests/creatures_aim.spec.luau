@@ -51,6 +51,10 @@ t.test("smoothing: alpha is frame-rate independent and bounded", function()
 	t.near(one, two, 1e-9)
 	t.ok(Smoothing.alpha(1 / 6, 18) > 0.94, "about 95% of the gap in a sixth of a second")
 	t.eq(Smoothing.alpha(-1, 18), 0, "negative dt ignored")
+	for i = 0, 50 do
+		local v = Smoothing.pulse(i * 0.3, 0.05, 0.55, 3)
+		t.ok(v >= 0.05 - 1e-9 and v <= 0.55 + 1e-9, "pulse stays in range")
+	end
 	t.ok(Smoothing.shouldSnap(25, 20) and not Smoothing.shouldSnap(5, 20))
 end)
 
