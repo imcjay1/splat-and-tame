@@ -1524,4 +1524,94 @@ function Motion.rays(behind: GuiObject, colour: number): Handle
 	return h
 end
 
+------------------------------------------------------------------------ press (buttons)
+-- Wires press, release and hover on a button once (idempotent). Down: scale 0.92 and the face sinks 3 px.
+-- Up: overshoot to 1.04 then settle to 1. Plays opts.sound (default "uiClick") on Activated; "" for none.
+function Motion.press(btn: GuiButton, opts: { face: GuiObject?, sound: string? }?)
+	if btn:GetAttribute("MotionPress") then
+		return
+	end
+	btn:SetAttribute("MotionPress", true)
+	local o = opts or {}
+	local face: GuiObject = o.face or btn
+	local sound = if o.sound == nil then "uiClick" else o.sound
+	local baseY: number? = nil
+	local held, hovering = false, false
+	local function sink(on: boolean)
+		if baseY == nil then
+			baseY = face.Position.Y.Offset
+		end
+		local p = face.Position
+		local y = (baseY :: number) + (if on then 3 else 0)
+		if Motion.isReduced() then
+			face.Position = UDim2.new(p.X.Scale, p.X.Offset, p.Y.Scale, y)
+		else
+			Motion.tween(face, if on then 0.07 else 0.12, if on then "snap" else "back",
+				{ Position = UDim2.new(p.X.Scale, p.X.Offset, p.Y.Scale, y) })
+		end
+	end
+	local function scaleTo(v: number, d: number, e: Ease)
+		local sc = Motion.scaleOf(btn)
+		if Motion.isReduced() then
+			sc.Scale = 1
+			return
+		end
+		Motion.tween(sc, d, e, { Scale = v })
+	end
+	local function release()
+		if not held then
+			return
+		end
+		held = false
+		sink(false)
+		local sc = Motion.scaleOf(btn)
+		if Motion.isReduced() then
+			sc.Scale = 1
+			return
+		end
+		local h = Motion.tween(sc, 0.09, "standard", { Scale = 1.04 })
+		h:onDone(function()
+			if not held then
+				Motion.tween(sc, 0.12, "sine", { Scale = if hovering then 1.03 else 1 })
+			end
+		end)
+	end
+	btn.InputBegan:Connect(function(input: InputObject)
+		local t = input.UserInputType
+		if t == Enum.UserInputType.MouseButton1 or t == Enum.UserInputType.Touch then
+			if btn.Active == false then
+				return
+			end
+			held = true
+			sink(true)
+			scaleTo(0.92, 0.07, "snap")
+		end
+	end)
+	btn.InputEnded:Connect(function(input: InputObject)
+		local t = input.UserInputType
+		if t == Enum.UserInputType.MouseButton1 or t == Enum.UserInputType.Touch then
+			release()
+		end
+	end)
+	btn.MouseEnter:Connect(function()
+		hovering = true
+		if not held then
+			scaleTo(1.03, 0.1, "standard")
+		end
+	end)
+	btn.MouseLeave:Connect(function()
+		hovering = false
+		if held then
+			release()
+		else
+			scaleTo(1, 0.12, "sine")
+		end
+	end)
+	if sound ~= "" then
+		btn.Activated:Connect(function()
+			Audio.play(sound :: string, 0.7)
+		end)
+	end
+end
+
 return Motion
