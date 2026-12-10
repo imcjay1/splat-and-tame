@@ -18,7 +18,9 @@ local function art(name: string): any
 	local m = (ServerStorage:FindFirstChild("WorldArt") or game:GetService("ServerScriptService").Server:FindFirstChild("_WorldArt"))
 	local mod = m and m:FindFirstChild(name)
 	if not mod then
-		warn("[BuildWorld] missing WorldArt." .. name)
+		if not string.find(name, "Floor$") then
+			warn("[BuildWorld] missing WorldArt." .. name)
+		end
 		return nil
 	end
 	return require(mod :: any)
@@ -100,6 +102,9 @@ local function buildIsland(isl: Model)
 	local a = top(ground)
 	place(isl.Name .. "IslandBody", a, f, true)
 	place(isl.Name .. "Dressing", a, f, DRESSING_SOLID)
+	if art(isl.Name .. "Floor") then
+		place(isl.Name .. "Floor", a, f, false) -- low ground scatter, walk-through
+	end
 	-- gates: arch passage runs along the prop's Z; gates sit on the X axis, so face the arch toward the island centre
 	for _, gname in { "Gate", "ReturnGate" } do
 		local g = isl:FindFirstChild(gname) :: BasePart?
