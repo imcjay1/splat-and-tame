@@ -100,6 +100,12 @@ function IntroView.new(playerGui: Instance, kind: string): View
 	local lineBottom = wordmark(fit, Copy.titleBottom, 56, "buttonAlt", 108)
 
 	local studio: any = Ui.text({ Name = "Studio", text = Copy.studio, font = "heavy", size = 14, colour = C.white, Size = UDim2.fromOffset(300, 22), AnchorPoint = Vector2.new(0.5, 0), ZIndex = 5 }, content)
+	do -- a thin outline: the default heavy stroke filled in the letters at this size
+		local st = studio:FindFirstChildOfClass("UIStroke")
+		if st then
+			st.Thickness = 1.5
+		end
+	end
 
 	local bottom: any = Ui.make("Frame", { Name = "Bottom", BackgroundTransparency = 1, AnchorPoint = Vector2.new(0.5, 1), ZIndex = 6, Active = false }, content)
 	local pct: any = Ui.text({ Name = "Percent", text = Copy.loading .. " 0%", font = "heavy", size = 14, colour = C.white, ZIndex = 6 }, bottom)
@@ -230,7 +236,8 @@ function IntroView.new(playerGui: Instance, kind: string): View
 		burst.Size = UDim2.fromOffset(lay.burst, lay.burst)
 		burst.Position = logoPos
 		studio.TextSize = lay.smallSize
-		studio.Position = UDim2.new(0.5, 0, lay.logoY, lay.logoH / 2 + 10)
+		-- below the splat burst, not over it (it was unreadable on the blobs)
+		studio.Position = UDim2.new(0.5, 0, lay.logoY, math.max(lay.logoH, lay.burst) / 2 + 12)
 
 		local small, tipSize = lay.smallSize, lay.tipSize
 		local tipW = math.min(v.X * 0.92, 640)
@@ -326,6 +333,10 @@ function IntroView.new(playerGui: Instance, kind: string): View
 				Motion.fade(d :: any, 1, 0.2)
 			end
 		end
+		-- the progress bar fill does not fade with Motion.fade: hide the whole block once the fade is done
+		task.delay(0.22, function()
+			bottom.Visible = false
+		end)
 		promptHolder.Visible = true
 		tapArea.Visible = true
 		Motion.pop(promptBtn, { peak = 1.12 })
