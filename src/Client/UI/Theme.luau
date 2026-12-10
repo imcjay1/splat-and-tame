@@ -49,6 +49,7 @@ Theme.grad = {
 	neutral = { top = 0x989DC6, bottom = 0x5D628C, shadow = 0x3E4266 },
 	disabled = { top = 0x57527F, bottom = 0x3D3960, shadow = 0x2A2747 },
 	flock = { top = 0xFFE98A, bottom = 0xFFB31A, shadow = 0xB87A00 },
+	white = { top = 0xFFFFFF, bottom = 0xFFFFFF, shadow = 0xC9CED6 },
 	-- surfaces: their shadow is the neutral `shadow` colour, not a darker accent
 	surface = { top = 0x40368A, bottom = 0x2B2457, shadow = 0x0F0D22 },
 	card = { top = 0x4A3F98, bottom = 0x3A3173, shadow = 0x0F0D22 },
