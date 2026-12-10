@@ -15,6 +15,7 @@ export type Prepared = {
 	centreOffset: number, -- model centre height above the pivot (aim point)
 	radius: number,
 	height: number,
+	pivotToRoot: CFrame, -- Root pose in pivot space; Root.CFrame = pivotCF * pivotToRoot
 }
 
 function CreatureModels.colour3(hex: number): Color3
@@ -76,11 +77,11 @@ function CreatureModels.build(def: any, rarity: any, scale: number): Model
 	if not model.PrimaryPart then
 		model.PrimaryPart = model:FindFirstChildWhichIsA("BasePart", true)
 	end
-	if scale ~= 1 then
-		pcall(function()
-			model:ScaleTo(scale)
-		end)
-	end
+	-- always scale, even to 1: pack templates are stored at GetScale() 2.0, so skipping ScaleTo(1)
+	-- would leave them twice their intended size (see Placement)
+	pcall(function()
+		model:ScaleTo(scale)
+	end)
 	for _, d in model:GetDescendants() do
 		if d:IsA("BasePart") then
 			d.Anchored = true -- held still until rigged, so nothing falls before it is placed
@@ -109,6 +110,7 @@ function CreatureModels.measure(model: Model): Prepared
 		centreOffset = bbCF.Position.Y - pivot.Position.Y,
 		radius = math.max(bbSize.X, bbSize.Z) * 0.5,
 		height = bbSize.Y,
+		pivotToRoot = pivot:ToObjectSpace(root.CFrame),
 	}
 end
 
@@ -150,7 +152,8 @@ function CreatureModels.addRing(model: Model, root: BasePart, footOffset: number
 		block.CastShadow = false
 		block.Massless = true
 		block.Anchored = true
-		block.CFrame = root.CFrame * CFrame.new(p.x, -footOffset + 0.2, p.z) * CFrame.Angles(0, p.yaw, 0)
+		-- pivot-relative: the root is not at the feet on pack models
+		block.CFrame = model:GetPivot() * CFrame.new(p.x, -footOffset + 0.2, p.z) * CFrame.Angles(0, p.yaw, 0)
 		block.Parent = ringModel
 		local weld = Instance.new("WeldConstraint")
 		weld.Part0 = root

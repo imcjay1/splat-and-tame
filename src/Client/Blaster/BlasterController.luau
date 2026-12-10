@@ -120,7 +120,8 @@ end
 
 -- Aim point on a creature: its root plus the model's centre height, measured once per model.
 local function aimPointOf(model: Model, root: BasePart): Vector3
-	local off = centreCache[model]
+	local attr = model:GetAttribute("AimHeight")
+	local off = if type(attr) == "number" then attr else centreCache[model]
 	if not off then
 		local ok, cf = pcall(function()
 			local bb = model:GetBoundingBox()
@@ -129,7 +130,8 @@ local function aimPointOf(model: Model, root: BasePart): Vector3
 		off = if ok then cf else 1.5
 		centreCache[model] = off
 	end
-	return root.Position + Vector3.new(0, off, 0)
+	-- from the model pivot (feet on pack templates), not the Root part, which sits elsewhere
+	return model:GetPivot().Position + Vector3.new(0, off, 0)
 end
 
 -------------------------------------------------------------------------------- paint feedback
