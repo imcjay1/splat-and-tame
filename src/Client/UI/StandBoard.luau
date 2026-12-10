@@ -7,7 +7,7 @@ local StandBoard = {}
 
 StandBoard.SPACING = 9 -- studs between neighbouring stands (World layout)
 StandBoard.FULL = { w = 6.8, h = 3.9 } -- studs
-StandBoard.COMPACT = { w = 4.6, h = 1.7 } -- studs
+StandBoard.COMPACT = { w = 5.4, h = 1.4 } -- studs
 StandBoard.MAX_DISTANCE = 32 -- studs from the camera; further stands show nothing
 StandBoard.FOCUS_RANGE = 16 -- studs from the player; beyond this no stand is "the nearest"
 

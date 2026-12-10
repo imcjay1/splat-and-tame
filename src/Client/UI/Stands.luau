@@ -75,7 +75,15 @@ local function buildGui(anchor: Part, topOffset: number): (any, any)
 	return gui, refs
 end
 
--- Full board for the stand the player is nearest to; a compact name and level for the rest.
+-- Compact board: name and level share one line ("Pen Space Lv 1") so nothing needs a second line to fit.
+local function applyNames(e: Entry)
+	local r = e.refs
+	local name: string, level: string = r.plainName or "", r.plainLevel or ""
+	r.name.Text = if e.full then name else (name .. " " .. level)
+	r.level.Text = level
+end
+
+-- Full board for the stand the player is nearest to; a compact one-line name and level for the rest.
 local function setMode(e: Entry, full: boolean)
 	if e.full == full and e.gui.Size.X.Scale > 0 then
 		return
@@ -86,10 +94,10 @@ local function setMode(e: Entry, full: boolean)
 	local r = e.refs
 	r.value.Visible = full
 	r.costRow.Visible = full
-	r.name.Position = UDim2.fromScale(0.04, if full then 0.04 else 0.08)
-	r.name.Size = UDim2.fromScale(0.92, if full then 0.26 else 0.5)
-	r.level.Position = UDim2.fromScale(0.04, if full then 0.30 else 0.58)
-	r.level.Size = UDim2.fromScale(0.92, if full then 0.18 else 0.34)
+	r.level.Visible = full
+	r.name.Position = UDim2.fromScale(0.04, if full then 0.04 else 0.1)
+	r.name.Size = UDim2.fromScale(0.92, if full then 0.26 else 0.8)
+	applyNames(e)
 end
 
 local function refresh(e: Entry)
@@ -107,8 +115,8 @@ local function refresh(e: Entry)
 	local v = StandInfo.compute(e.upgrade, level, coins, Deps.costs, extra)
 	local key = table.concat({ v.level, v.canAfford and 1 or 0, v.cost or 0, v.valueNow }, "|")
 	local r = e.refs
-	r.name.Text = v.name
-	r.level.Text = Copy.render(Copy.stand.level, { level = v.level })
+	r.plainName, r.plainLevel = v.name, Copy.render(Copy.stand.level, { level = v.level })
+	applyNames(e)
 	if v.isMax then
 		r.value.Text = Format.value(v.valueNow) .. " " .. v.unit
 		r.cost.Text = Copy.stand.max
