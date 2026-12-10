@@ -18,6 +18,9 @@ local Shared = ReplicatedStorage:WaitForChild("Shared")
 local World = require(Shared:WaitForChild("Contracts"):WaitForChild("World")) :: any
 local FxMath = require(script.Parent.FxMath)
 local StateView = require(script.Parent.StateView)
+local VfxMath = require(script.Parent.VfxMath)
+local RarityAura = require(script.Parent.RarityAura)
+local Config = require(Shared:WaitForChild("Config")) :: any
 
 local CreatureFx = {}
 
@@ -69,6 +72,10 @@ type Tracked = {
 	halos: { Halo },
 	reveal: Reveal?,
 	scanned: boolean,
+	rarityId: string,
+	rarityActive: boolean?,
+	rarityAura: string, -- Config.Rarities aura kind, "None" for Common to Rare
+	strength: number, -- 1 wild; pen display copies carry AuraStrength (0.25) so rares do not glare in the pen
 }
 
 local tracked: { [Model]: Tracked } = {}
@@ -136,6 +143,7 @@ local function untrack(model: Instance)
 	end
 	tracked[model] = nil
 	activeAuras[t.id] = nil
+	RarityAura.remove(model)
 	-- a model leaving by the tame bubble keeps existing for a moment, so clean our additions
 	local a = t.aura
 	if a then
@@ -183,7 +191,7 @@ local function track(model: Instance)
 	local id = "fx" .. nextId
 	local entry: Tracked = {
 		id = id, model = model, parts = {}, near = false, tier = "Legendary",
-		lastPos = Vector3.zero, moving = false, veins = {}, halos = {}, reveal = nil, scanned = false,
+		lastPos = Vector3.zero, moving = false, veins = {}, halos = {}, reveal = nil, scanned = false, strength = 1, rarityId = "", rarityAura = "None",
 	}
 	tracked[model] = entry
 	model.Destroying:Connect(function()
@@ -372,16 +380,22 @@ local function setAura(t: Tracked, on: boolean, low: boolean)
 	end
 	a.enabled = on
 	local scale = FxMath.rateScale(low, qualityLevel)
-	a.emitter.Enabled = on
+	local strength = t.strength
+	a.emitter.Enabled = on and strength > 0
 	if on then
 		-- the aura already halves for lowEffects; the graphics scale takes the lower of the two
-		a.emitter.Rate = FxMath.auraRate(t.tier, AURA_LIFETIME, false) * scale
+		a.emitter.Rate = FxMath.auraRate(t.tier, AURA_LIFETIME, false) * scale * strength
 	end
 	for _, pf in a.puffs do
-		pf.emitter.Enabled = on
-		pf.emitter.Rate = pf.rate * scale
+		pf.emitter.Enabled = on and strength > 0
+		pf.emitter.Rate = pf.rate * scale * strength
 	end
-	a.light.Enabled = on
+	a.light.Enabled = on and strength > 0
+	a.light.Brightness = 1.2 * strength
+	for _, tr in a.trails do
+		-- thinner trail on a pen copy
+		tr.WidthScale = NumberSequence.new(strength)
+	end
 	if not on or low then
 		for _, tr in a.trails do
 			tr.Enabled = false
@@ -520,8 +534,17 @@ slowPass = function(low: boolean)
 		if root and model.Parent then
 			local dist = (root.Position - camPos).Magnitude
 			t.near = dist <= FxMath.MAX_DISTANCE
+			local inPen = model:GetAttribute(M.InPen)
+			local st = model:GetAttribute(M.AuraStrength)
+			t.strength = VfxMath.auraStrength(inPen == true, if type(st) == "number" then st else nil)
+			local rid = model:GetAttribute("Rarity")
+			if type(rid) == "string" and rid ~= t.rarityId then
+				local def = Config.RarityById[rid]
+				t.rarityId = rid
+				t.rarityAura = if def and def.aura then def.aura else "None"
+			end
 			readReveal(t)
-			if t.auraColour and t.near then
+			if (t.auraColour or t.rarityAura ~= "None") and t.near then
 				table.insert(cands, { id = t.id, dist = dist })
 			end
 		end
@@ -533,6 +556,10 @@ slowPass = function(low: boolean)
 		-- refresh rates every pass so a quality or lowEffects change applies without a respawn
 		if want or active then
 			setAura(t, want, low)
+		end
+		if t.rarityAura ~= "None" and (want or t.rarityActive) then
+			RarityAura.set(t.model, t.rarityId, t.rarityAura, want, t.strength, low, qualityLevel)
+			t.rarityActive = want
 		end
 	end
 	activeAuras = selected
@@ -573,6 +600,7 @@ end
 
 local function step(dt: number)
 	local now = os.clock()
+	RarityAura.step(now)
 	slowAccumulator += dt
 	if slowAccumulator >= SLOW_EVERY then
 		slowAccumulator = 0

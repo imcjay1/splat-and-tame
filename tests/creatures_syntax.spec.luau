@@ -5,7 +5,10 @@ local fs = require("@lune/fs")
 local luau = require("@lune/luau")
 local t = require("./lib/t")
 
-for _, dir in { "src/Server/Creatures", "src/Client/Blaster" } do
+for _, dir in { "src/Server/Creatures", "src/Client/Blaster", "src/Client/Ambient" } do
+	if not fs.isDir(dir) then
+		continue
+	end
 	for _, name in fs.readDir(dir) do
 		if string.match(name, "%.luau$") then
 			t.test("compiles: " .. dir .. "/" .. name, function()
@@ -34,6 +37,10 @@ for _, file in {
 	"src/Client/Blaster/Smoothing.luau",
 	"src/Client/Blaster/FxMath.luau",
 	"src/Client/Blaster/SfxLogic.luau",
+	"src/Client/Blaster/MeterMath.luau",
+	"src/Client/Blaster/GoldMath.luau",
+	"src/Client/Blaster/VfxMath.luau",
+	"src/Client/Ambient/AmbientModel.luau",
 } do
 	t.test("pure: " .. file, function()
 		local source = fs.readFile(file)

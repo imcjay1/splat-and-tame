@@ -25,11 +25,14 @@ local AimAssist = require(script.Parent.AimAssist)
 local StateView = require(script.Parent.StateView)
 local Effects = require(script.Parent.Effects)
 local PoseSmoother = require(script.Parent.PoseSmoother)
+local MeterMath = require(script.Parent.MeterMath)
 local Sfx = require(script.Parent.Sfx)
 local SfxLogic = require(script.Parent.SfxLogic)
 local RingPulse = require(script.Parent.RingPulse)
 local FlockFx = require(script.Parent.FlockFx)
 local CreatureFx = require(script.Parent.CreatureFx)
+local CreatureHit = require(script.Parent.CreatureHit)
+local BubbleFx = require(script.Parent.BubbleFx)
 local SkyTakeover = require(script.Parent.SkyTakeover)
 
 local A = World.CreatureAttributes
@@ -149,7 +152,6 @@ local function ensureMeter()
 	local gui = Instance.new("BillboardGui")
 	gui.Name = "PaintMeter"
 	gui.Size = UDim2.fromOffset(84, 10)
-	gui.StudsOffset = Vector3.new(0, 6, 0)
 	gui.AlwaysOnTop = true
 	gui.ResetOnSpawn = false
 	gui.Enabled = false
@@ -180,43 +182,39 @@ local function refreshMeter()
 	local colour = if painter then painter:GetAttribute(World.PlayerAttributes.PaintColour) else nil
 	fill.BackgroundColor3 = Effects.colour3(if type(colour) == "number" then colour else paintColour())
 	fill.Size = UDim2.fromScale(if type(paint) == "number" then paint else 0, 1)
-	gui.Adornee = aimModel.PrimaryPart
-	gui.Enabled = gui.Adornee ~= nil
+	local root = aimModel.PrimaryPart
+	gui.Adornee = root
+	-- above the head: bounding-box top plus a margin that scales with size (world space, so a turning
+	-- creature never swings the bar round onto the player)
+	local ok, cf, size = pcall(function()
+		local c, s = (aimModel :: Model):GetBoundingBox()
+		return c, s
+	end)
+	if ok and root then
+		gui.StudsOffsetWorldSpace = Vector3.new(0, MeterMath.worldOffsetY(cf.Position.Y, size.Y, root.Position.Y), 0)
+		local w, h = MeterMath.pixelSize(math.max(size.X, size.Y, size.Z))
+		gui.Size = UDim2.fromOffset(w, h)
+	elseif root then
+		gui.StudsOffsetWorldSpace = Vector3.new(0, 6, 0)
+	end
+	gui.Enabled = root ~= nil
 end
 
-local highlights: { [Model]: Highlight } = {}
 local fleeLast: { [string]: number } = {}
-local pendingHit: { [string]: { at: number, pos: Vector3 } } = {}
+local pendingHit: { [string]: { at: number, pos: Vector3, dir: Vector3 } } = {}
 local lastPaintSeen: { [Model]: number } = {}
 local HIT_CONFIRM_WINDOW = 1.0
 
--- A Highlight tinted with the painter's colour, fading in as the creature fills with paint.
-local function updateHighlight(model: Model)
-	local paint = model:GetAttribute(A.Paint)
-	local tier = model:GetAttribute("FxTier")
-	local tint = AimAssist.shouldTint(if type(paint) == "number" then paint else nil, if type(tier) == "string" then tier else nil, model:GetAttribute("Revealed") == true)
-	if not tint or not model.Parent then
-		local h = highlights[model]
-		if h then
-			h:Destroy()
-			highlights[model] = nil
-		end
-		return
-	end
-	local h = highlights[model]
-	if not h then
-		h = Instance.new("Highlight")
-		h.Adornee = model
-		h.OutlineTransparency = 1
-		h.DepthMode = Enum.HighlightDepthMode.Occluded
-		h.Parent = model
-		highlights[model] = h
-	end
+-- The painter's colour for a creature, else ours. CreatureHit paints the fill with it.
+local function paintColourOf(model: Model): Color3
 	local by = model:GetAttribute(A.PaintedBy)
 	local painter = if type(by) == "number" and by ~= 0 then Players:GetPlayerByUserId(by) else nil
 	local colour = if painter then painter:GetAttribute(World.PlayerAttributes.PaintColour) else nil
-	h.FillColor = Effects.colour3(if type(colour) == "number" then colour else paintColour())
-	h.FillTransparency = 1 - 0.65 * paint
+	return Effects.colour3(if type(colour) == "number" then colour else paintColour())
+end
+
+local function updateHighlight(model: Model)
+	CreatureHit.refresh(model)
 end
 
 local function watchCreature(model: Instance)
@@ -230,7 +228,18 @@ local function watchCreature(model: Instance)
 			local pr = model.PrimaryPart
 			if type(uid) == "string" and pr and SfxLogic.cooldownOk(fleeLast, uid, os.clock(), 3) then
 				Sfx.play("creatureFlee", pr.Position, 0.7, 0.05)
+				-- the puff waits a moment so the dust trail can measure which way it is running
+				CreatureHit.setFleeing(model, true)
+				task.delay(0.15, function()
+					if model.Parent then
+						CreatureHit.fleePuff(model)
+					end
+				end)
+			else
+				CreatureHit.setFleeing(model, true)
 			end
+		else
+			CreatureHit.setFleeing(model, false)
 		end
 	end)
 	model:GetAttributeChangedSignal(A.Paint):Connect(function()
@@ -242,6 +251,9 @@ local function watchCreature(model: Instance)
 			if pend and os.clock() - pend.at <= HIT_CONFIRM_WINDOW and paintNow > (lastPaintSeen[model] or 0) then
 				pendingHit[uidNow] = nil
 				Sfx.play("paintHit", pend.pos, 0.7, 0.05)
+				CreatureHit.onHit(model, pend.dir)
+			elseif paintNow > (lastPaintSeen[model] or 0) then
+				CreatureHit.onHit(model, nil) -- someone else's hit: flash only
 			end
 			lastPaintSeen[model] = paintNow
 		end
@@ -354,11 +366,12 @@ local function fire()
 		hitPos = if r then r.Position else origin + dir * range
 	end
 	Net.send("FireShot", origin, dir, uid, Workspace:GetServerTimeNow())
-	Effects.shoot(origin, hitPos, paintColour())
+	Effects.shoot(origin, hitPos, paintColour(), uid ~= nil)
+	Effects.kick()
 	Sfx.play("blasterFire", nil, 0.6, 0.05)
 	if uid then
 		-- the hit sound waits for the server: the target's Paint attribute rising (see watchCreature)
-		pendingHit[uid] = { at = os.clock(), pos = hitPos }
+		pendingHit[uid] = { at = os.clock(), pos = hitPos, dir = dir }
 	end
 end
 
@@ -472,6 +485,9 @@ function BlasterController.start()
 	FlockFx.start()
 	CreatureFx.start()
 	SkyTakeover.start()
+	CreatureHit.setColourResolver(paintColourOf)
+	CreatureHit.start()
+	BubbleFx.start()
 
 	UserInputService.InputBegan:Connect(onInputBegan)
 	UserInputService.InputChanged:Connect(onInputChanged)
@@ -481,7 +497,7 @@ function BlasterController.start()
 	Net.onEvent("TameResult", onTameResult)
 	Net.onEvent("ShotFx", function(shooterUserId: number, origin: Vector3, hitPos: Vector3, colour: number, hit: boolean)
 		if shooterUserId ~= player.UserId then
-			Effects.shoot(origin, hitPos, colour)
+			Effects.shoot(origin, hitPos, colour, hit)
 			if hit then
 				Sfx.play("paintHit", hitPos, 0.7, 0.05)
 			end
@@ -494,11 +510,6 @@ function BlasterController.start()
 	CollectionService:GetInstanceAddedSignal(World.Tags.LiveCreature):Connect(watchCreature)
 	CollectionService:GetInstanceRemovedSignal(World.Tags.LiveCreature):Connect(function(inst)
 		if inst:IsA("Model") then
-			local h = highlights[inst]
-			if h then
-				h:Destroy()
-				highlights[inst] = nil
-			end
 			if inst == aimModel then
 				setAim(nil, nil, nil)
 			end
