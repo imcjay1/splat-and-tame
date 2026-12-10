@@ -25,6 +25,8 @@ local AimAssist = require(script.Parent.AimAssist)
 local StateView = require(script.Parent.StateView)
 local Effects = require(script.Parent.Effects)
 local PoseSmoother = require(script.Parent.PoseSmoother)
+local Sfx = require(script.Parent.Sfx)
+local SfxLogic = require(script.Parent.SfxLogic)
 local RingPulse = require(script.Parent.RingPulse)
 local FlockFx = require(script.Parent.FlockFx)
 local CreatureFx = require(script.Parent.CreatureFx)
@@ -183,6 +185,7 @@ local function refreshMeter()
 end
 
 local highlights: { [Model]: Highlight } = {}
+local fleeLast: { [string]: number } = {}
 
 -- A Highlight tinted with the painter's colour, fading in as the creature fills with paint.
 local function updateHighlight(model: Model)
@@ -217,6 +220,16 @@ local function watchCreature(model: Instance)
 	if not model:IsA("Model") then
 		return
 	end
+	-- flee cry: the animation kit sets Motion = run when a creature bolts (flock members always run)
+	model:GetAttributeChangedSignal("Motion"):Connect(function()
+		if model:GetAttribute("Motion") == "run" and model:GetAttribute(A.IsFlock) ~= true then
+			local uid = model:GetAttribute(A.Uid)
+			local pr = model.PrimaryPart
+			if type(uid) == "string" and pr and SfxLogic.cooldownOk(fleeLast, uid, os.clock(), 3) then
+				Sfx.play("creatureFlee", pr.Position, 0.7, 0.05)
+			end
+		end
+	end)
 	model:GetAttributeChangedSignal(A.Paint):Connect(function()
 		updateHighlight(model)
 		if model == aimModel then
@@ -328,6 +341,10 @@ local function fire()
 	end
 	Net.send("FireShot", origin, dir, uid, Workspace:GetServerTimeNow())
 	Effects.shoot(origin, hitPos, paintColour())
+	Sfx.play("blasterFire", nil, 0.6, 0.05)
+	if uid then
+		Sfx.play("paintHit", hitPos, 0.7, 0.05) -- immediate feedback for the predicted hit
+	end
 end
 
 local function onRender()
@@ -450,6 +467,19 @@ function BlasterController.start()
 	Net.onEvent("ShotFx", function(shooterUserId: number, origin: Vector3, hitPos: Vector3, colour: number)
 		if shooterUserId ~= player.UserId then
 			Effects.shoot(origin, hitPos, colour)
+			-- the server sends the creature's aim point as hitPos on a hit, a ray point on a miss
+			local points: { { number } } = {}
+			for _, inst in CollectionService:GetTagged(World.Tags.LiveCreature) do
+				local m = inst :: Model
+				local pr = m.PrimaryPart
+				if pr then
+					local p = aimPointOf(m, pr)
+					table.insert(points, { p.X, p.Y, p.Z })
+				end
+			end
+			if SfxLogic.isHit(hitPos.X, hitPos.Y, hitPos.Z, points, 1.5) then
+				Sfx.play("paintHit", hitPos, 0.7, 0.05)
+			end
 		end
 	end)
 

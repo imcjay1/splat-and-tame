@@ -7,6 +7,7 @@ local RunService = game:GetService("RunService")
 
 local AimAssist = require(script.Parent.AimAssist)
 local StateView = require(script.Parent.StateView)
+local Sfx = require(script.Parent.Sfx)
 
 local Effects = {}
 
@@ -164,6 +165,7 @@ function Effects.start()
 		local function check(d: Instance)
 			if d:IsA("BasePart") and d.Name == "TameBubble" then
 				sparkle(d)
+				Sfx.play("bubbleLaunch", d.Position, 0.8, 0)
 			end
 		end
 		for _, d in bubbles:GetDescendants() do
