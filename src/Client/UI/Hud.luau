@@ -79,7 +79,10 @@ for _, id in HudModel.sideOrder do
 end
 buttonDefs = orderedDefs
 local buttonHandlers: { [string]: () -> () } = {}
-local dailyBreathe: any = nil
+local badgeOn: { [string]: number } = {} -- side button id -> badge count (0 = no badge)
+local attentionId: string? = nil
+local attentionLoop: any = nil
+local incomeFloat = HudModel.newIncomeFloat()
 local rebirthLoops: { any } = {}
 
 ------------------------------------------------------------------------ helpers
@@ -152,8 +155,8 @@ local function buildCoins(root: Instance)
 	els.coinIcon = icon
 	local amount = Ui.text({
 		Name = "Amount", text = "0", size = 40, font = "display", colour = C.white, fit = true, strokeThickness = Theme.stroke.thick,
-		Size = UDim2.new(1, -66, 1, -8), Position = UDim2.fromOffset(52, 4), ZIndex = 5,
-	}, face)
+		Size = UDim2.new(1, -66, 1, -8), Position = UDim2.new(0.5, 19, 0.5, 0), AnchorPoint = Vector2.new(0.5, 0.5), ZIndex = 5,
+	}, face) -- centre-anchored so the roll-up punch pivots on the middle of the number
 	els.amount = amount
 	els.amountGradient = Ui.textGradient(amount, "coin")
 
@@ -223,6 +226,12 @@ local function buildChips(root: Instance)
 		BorderSizePixel = 0, ZIndex = 0, Active = false,
 	}, els.penFace)
 	Ui.pill(els.penPulseOverlay)
+	-- one white flash when the pen fills up
+	els.penFlash = Ui.make("Frame", {
+		Name = "Flash", Size = UDim2.fromScale(1, 1), BackgroundColor3 = Color3.new(1, 1, 1), BackgroundTransparency = 1,
+		BorderSizePixel = 0, ZIndex = 9, Active = false,
+	}, els.penFace)
+	Ui.pill(els.penFlash)
 end
 
 local function buildMeter(root: Instance)
@@ -342,6 +351,7 @@ local function refreshRebirthButton()
 	end
 	local first = els.rebirthReady == nil
 	els.rebirthReady = ready
+	Hud.setBadge("rebirth", ready)
 	local face = b.button
 	if ready then
 		if first then
@@ -364,6 +374,21 @@ local function refreshRebirthButton()
 	end
 end
 
+-- Number of island sets whose bonus can be claimed right now (the Index button's badge).
+local function refreshIndexBadge()
+	local state = ClientState.get()
+	if not state then
+		return
+	end
+	local n = 0
+	for _, g in PanelModels.index(state, Config.Creatures, Config.Islands, Config.RarityById) do
+		if g.claimable then
+			n += 1
+		end
+	end
+	Hud.setBadge("index", n > 0, n)
+end
+
 function Hud.buttonCount(): number
 	return #buttonDefs
 end
@@ -372,21 +397,42 @@ function Hud.onButton(id: string, fn: () -> ())
 	buttonHandlers[id] = fn
 end
 
--- Badge on a side button. Daily also breathes with a teal glow while it is claimable.
-function Hud.setBadge(id: string, on: boolean)
+-- Only one side button breathes at a time: the one that needs attention (Daily, then Index). Rebirth keeps its own
+-- gold breathe and shine, so it never competes.
+local function applyAttention()
+	local want = HudModel.attention({ daily = (badgeOn.daily or 0) > 0, index = badgeOn.index or 0 })
+	if want == attentionId then
+		return
+	end
+	if attentionLoop then
+		attentionLoop:cancel(false)
+		attentionLoop = nil
+	end
+	attentionId = want
+	local b = if want and els.buttons then els.buttons[want] else nil
+	if b then
+		attentionLoop = Motion.breathe(b.button, { glow = if want == "daily" then C.buttonAlt else C.button })
+	end
+end
+
+-- Notification badge on a side button (Daily ready, a claimable Index set, an affordable rebirth). `count` above 1
+-- shows a number; the badge pops in, and pops again when the count changes.
+function Hud.setBadge(id: string, on: boolean, count: number?)
 	local b = els.buttons and els.buttons[id]
 	if not b then
 		return
 	end
-	b.badge.show(on)
-	if id == "daily" then
-		if on and not dailyBreathe then
-			dailyBreathe = Motion.breathe(b.button, { glow = C.buttonAlt })
-		elseif not on and dailyBreathe then
-			dailyBreathe:cancel(false)
-			dailyBreathe = nil
-		end
+	local n = if on then math.max(1, count or 1) else 0
+	if (badgeOn[id] or 0) == n then
+		return
 	end
+	badgeOn[id] = n
+	if n == 0 then
+		b.badge.show(false)
+	else
+		b.badge.set(if n > 1 then n else nil)
+	end
+	applyAttention()
 end
 
 -- The coins pill's coin icon: where coin flights land and punch (Panels get it through hooks.coinsTarget).
@@ -625,6 +671,11 @@ local function refreshPen()
 		els.penBar.setVariant(if v.full then "bad" else "buttonAlt")
 		setPenPulse(v.full)
 		penShakeAt = os.clock()
+		if v.full and els.penFull ~= nil then
+			els.penFlash.BackgroundTransparency = 0.25
+			Motion.tween(els.penFlash, 0.45, "exit", { BackgroundTransparency = 1 })
+			Motion.punch(els.penHolder, 0.08)
+		end
 	end
 	els.penFull = v.full
 	if lastPenCount ~= nil and v.count > lastPenCount then
@@ -745,6 +796,16 @@ local function startRoll(kind: string, target: number)
 		local p = screenCentre(els.pill)
 		Motion.floatText(p, "-" .. Format.coins(from - target), Theme.grad.bad.top, { down = true })
 	end
+	if kind == "gain" then
+		-- a big haul also kicks the coin icon; a huge one floats the amount too
+		local tier = HudModel.gainTier(target - from, from)
+		if tier ~= "small" then
+			local sc = Motion.scaleOf(els.coinIcon)
+			sc.Scale = if tier == "huge" then 1.45 else 1.28
+			Motion.spring(sc, "Scale", 1, "wobble")
+			Motion.floatText(screenCentre(els.pill), "+" .. Format.coins(target - from), Theme.grad.coin.top, {})
+		end
+	end
 	local h = Motion.countTo(els.amount, from, target, if kind == "spend" then 0.35 else nil, Format.coins)
 	rolling = h
 	h:onDone(function()
@@ -768,8 +829,16 @@ local function updateCoins(dt: number)
 	end
 	local st = ClientState.get()
 	local rate = if st then (st.incomePerSecond or 0) else 0
-	local change = HudModel.classifyCoinChange(prevCoinTarget or target, target, dt, rate)
+	local before = prevCoinTarget or target
+	local change = HudModel.classifyCoinChange(before, target, dt, rate)
 	prevCoinTarget = target
+	if change == "tick" or change == "none" then
+		-- passive pen income: gather the ticks and float a small "+N" over the pill every few seconds
+		local n = HudModel.stepIncomeFloat(incomeFloat, math.max(target - before, 0), dt, 3)
+		if n and not hudHidden and not rolling then
+			Motion.floatText(screenCentre(els.pill) + Vector2.new(0, els.pill.AbsoluteSize.Y * 0.5), "+" .. Format.coins(n), Theme.grad.good.top, {})
+		end
+	end
 	if change == "gain" or change == "spend" then
 		startRoll(change, target)
 	end
@@ -908,6 +977,8 @@ function Hud.init(root: Instance)
 		lastIncome = rate
 	end
 	ClientState.onChanged("incomePerSecond", onState)
+	ClientState.onChanged("index", refreshIndexBadge)
+	ClientState.onChanged("indexRewards", refreshIndexBadge)
 	ClientState.onChanged("pen", refreshPen)
 	ClientState.onChanged("penCapacity", refreshPen)
 	for _, path in { "stats", "upgrades", "islands", "pen" } do
@@ -916,6 +987,7 @@ function Hud.init(root: Instance)
 	task.spawn(function()
 		ClientState.waitForReady()
 		onState()
+		refreshIndexBadge()
 		refreshPen()
 		refreshGoal()
 		refreshFlock()

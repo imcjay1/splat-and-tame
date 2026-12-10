@@ -1,6 +1,7 @@
 --!strict
 -- Daily gift: a 7-tile reward track on a dotted path, a claim button, and a ~1.6 s claim celebration whose beats are
 -- PanelModels.DAILY_CELEBRATION. Day 7 is the big chest tile.
+local Assets = require(script.Parent.Parent.Assets)
 local Copy = require(script.Parent.Parent.Copy)
 local Format = require(script.Parent.Parent.Format)
 local PanelModels = require(script.Parent.Parent.PanelModels)
@@ -25,9 +26,9 @@ end
 
 local function iconKey(d: any): string
 	if d.day == 7 then
-		return "chest"
+		return "chest_daily"
 	end
-	return if d.kind == "Coins" then "coin" elseif d.kind == "LuckBoost" then "clover" else "pod"
+	return if d.kind == "Coins" then "coin_stack" elseif d.kind == "LuckBoost" then "clover" else "pod"
 end
 
 type TileRef = { holder: GuiObject, icon: GuiObject, tile: any }
@@ -50,7 +51,7 @@ local function buildTile(canvas: Instance, api: any, d: any, t: any): TileRef
 	lab.ZIndex = 6
 	lab.TextTransparency = fade
 	local isz = math.min(if big then 56 else 44, t.w - 16, t.h - 58)
-	local icon = Ui.icon(iconKey(d), isz, if status == "claimed" then 0xFFFFFF elseif today then C.ink else C.coin, face)
+	local icon = Ui.icon(iconKey(d), isz, if status == "claimed" then 0xFFFFFF elseif d.kind == "LuckBoost" then C.good elseif d.kind == "Egg" then Kit.grad("buttonAlt").top elseif today then C.ink else C.coin, face)
 	icon.AnchorPoint = Vector2.new(0.5, 0)
 	icon.Position = UDim2.new(0.5, 0, 0, 26)
 	icon.ZIndex = 6
@@ -101,6 +102,13 @@ local function runCelebration(api: any, m: any, ref: TileRef, dots: { any }, day
 	at("lift", function()
 		local p = ref.icon.Position
 		Motion.tween(ref.icon, 0.2, "decel", { Position = p - UDim2.fromOffset(0, 30) })
+		-- day 7: the chest opens as the reward lifts out (art only; the shape fallback stays closed)
+		if day.day == 7 and ref.icon:IsA("ImageLabel") then
+			local open = Assets.get("chest_daily_open")
+			if open and Assets.isReal(open.id) then
+				ref.icon.Image = open.id
+			end
+		end
 	end)
 	at("fly", function()
 		if day.kind == "Coins" or day.kind == "LuckBoost" then

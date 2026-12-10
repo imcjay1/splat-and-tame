@@ -5,6 +5,7 @@ local MarketplaceService = game:GetService("MarketplaceService")
 local Players = game:GetService("Players")
 
 local ClientEvents = require(script.Parent.Parent.ClientEvents)
+local Assets = require(script.Parent.Parent.Assets)
 local Copy = require(script.Parent.Parent.Copy)
 local PanelModels = require(script.Parent.Parent.PanelModels)
 local Theme = require(script.Parent.Parent.Theme)
@@ -15,7 +16,6 @@ local Ui: any = require(script.Parent.Parent.UiKit)
 local C = Theme.colours :: any
 local sessionStart = os.clock()
 
-local ART = { DoubleCoins = "coin", AutoTag = "paint", BiggerPen = "pen", VIP = "crown", LuckyLure = "clover", LuckBoost30 = "clover" }
 
 -- card refs of the last render, keyed by robloxId, so a purchase result can find its card
 local cards: { [number]: { holder: GuiObject, id: string } } = {}
@@ -131,7 +131,10 @@ local function productCard(parent: Instance, api: any, row: any, order: number, 
 	Ui.stroke(tile, Theme.stroke.thin, C.ink).ApplyStrokeMode = Enum.ApplyStrokeMode.Border
 	local glow = Ui.frame({ AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.fromScale(0.8, 0.8), BackgroundColor3 = Ui.rgb(if row.premium then C.coin else Kit.grad("button").top), BackgroundTransparency = 0.78, ZIndex = 4 }, tile)
 	Ui.pill(glow)
-	local art = Ui.icon((ART :: any)[row.id] or "star", math.floor(illo * 0.62), if row.premium then C.coin else 0xFFFFFF, tile)
+	-- the product's own art (full colour, never tinted) once uploaded; until then the matching glyph at 62 percent
+	local artKey = Assets.shopKey(row.id)
+	local hasArt = artKey == "shop_" .. row.id
+	local art = Ui.icon(artKey, math.floor(illo * (if hasArt then 0.88 else 0.62)), if row.premium then C.coin else 0xFFFFFF, tile)
 	art.AnchorPoint = Vector2.new(0.5, 0.5)
 	art.Position = UDim2.fromScale(0.5, 0.5)
 	art.ZIndex = 5

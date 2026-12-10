@@ -74,4 +74,30 @@ t.test("index detail hides the date when unknown and shows a hint when undiscove
 	t.eq(PM.indexDetail(entry(false, 0), nil, labels, function(n: number) return "x" end, Copy.render).hint, Copy.panels.indexHintAny)
 end)
 
+local HM = require("../src/Client/UI/HudModel")
+
+t.test("gain tiers by share of the balance", function()
+	t.eq(HM.gainTier(5, 1000), "small")
+	t.eq(HM.gainTier(100, 1000), "big")
+	t.eq(HM.gainTier(500, 1000), "huge")
+	t.eq(HM.gainTier(5, 0), "huge")
+end)
+
+t.test("income float gathers ticks and fires at most once per interval", function()
+	local f = HM.newIncomeFloat()
+	t.eq(HM.stepIncomeFloat(f, 0.4, 1, 3), nil)
+	t.eq(HM.stepIncomeFloat(f, 0.4, 1, 3), nil)
+	t.eq(HM.stepIncomeFloat(f, 0.4, 1, 3), 1) -- 1.2 coins after 3 s
+	t.eq(HM.stepIncomeFloat(f, 5, 1, 3), nil) -- interval restarted
+	local g = HM.newIncomeFloat()
+	t.eq(HM.stepIncomeFloat(g, 0.1, 5, 3), nil) -- less than a whole coin: wait
+	t.eq(HM.stepIncomeFloat(g, 1, 0.1, 3), 1)
+end)
+
+t.test("attention goes to Daily, then Index, never Rebirth", function()
+	t.eq(HM.attention({ daily = true, index = 2 }), "daily")
+	t.eq(HM.attention({ daily = false, index = 1 }), "index")
+	t.eq(HM.attention({ rebirth = true }), nil)
+end)
+
 return t.finish()

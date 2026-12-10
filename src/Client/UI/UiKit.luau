@@ -366,7 +366,8 @@ function Ui.icon(key: string, size: number, tint: number?, parent: Instance?): a
 		end
 		return img
 	end
-	local base = tint or (Assets.fallbackTint :: any)[key] or C.white
+	-- full-colour art keeps its own colours in the fallback too; glyphs take the tint
+	local base = if entry and (entry :: any).colour then ((Assets.fallbackTint :: any)[key] or C.coin) else (tint or (Assets.fallbackTint :: any)[key] or C.white)
 	local shape = IconShapes.get(key)
 	local f = Ui.make("Frame", { Name = "Icon", BackgroundTransparency = 1, BorderSizePixel = 0, Size = UDim2.fromOffset(size, size), Active = false }, parent)
 	f:SetAttribute("IconFallback", true)
