@@ -9,9 +9,8 @@ local Copy = require(script.Parent.Parent.Copy)
 local PanelModels = require(script.Parent.Parent.PanelModels)
 local Theme = require(script.Parent.Parent.Theme)
 local Kit = require(script.Parent.Kit)
-local Shim = require(script.Parent.UiShim)
-local Motion = Shim.Motion
-local Ui: any = Shim.Ui
+local Motion = require(script.Parent.Parent.Motion)
+local Ui: any = require(script.Parent.Parent.UiKit)
 
 local C = Theme.colours :: any
 local sessionStart = os.clock()
@@ -71,18 +70,18 @@ end
 -- A tilted ribbon at the card's top-right. Static when the product is not buyable.
 local function ribbon(card: Instance, kind: string, animate: boolean, api: any)
 	local best = kind == "best"
-	local text = if best then Shim.copy("bestValue", "BEST VALUE") else Shim.copy("mostPopular", "MOST POPULAR")
+	local text = if best then Copy.panels.bestValue else Copy.panels.mostPopular
 	local f = Ui.frame({
 		Name = "Ribbon", AnchorPoint = Vector2.new(1, 0), Position = UDim2.new(1, 6, 0, 6), Size = UDim2.fromOffset(if best then 104 else 122, 26),
-		Rotation = 10, BackgroundColor3 = Ui.rgb(if best then Shim.grad("bad").bottom else Shim.grad("button").bottom), ZIndex = 20,
+		Rotation = 10, BackgroundColor3 = Ui.rgb(if best then Kit.grad("bad").bottom else Kit.grad("button").bottom), ZIndex = 20,
 	}, card)
 	Ui.corner(f, 6)
 	Ui.stroke(f, Theme.stroke.thin, C.ink).ApplyStrokeMode = Enum.ApplyStrokeMode.Border
 	local top, bottom
 	if best then
-		top, bottom = Shim.grad("bad").top, 0xDB1F78 -- bad to Mythic pink
+		top, bottom = Kit.grad("bad").top, 0xDB1F78 -- bad to Mythic pink
 	else
-		top, bottom = Shim.grad("button").top, Shim.grad("button").bottom
+		top, bottom = Kit.grad("button").top, Kit.grad("button").bottom
 	end
 	Ui.make("UIGradient", { Color = ColorSequence.new(Ui.rgb(top), Ui.rgb(bottom)), Rotation = 0 }, f)
 	f.BackgroundColor3 = Color3.new(1, 1, 1) -- gradients multiply the fill
@@ -109,9 +108,9 @@ end
 
 local function goldBorder(face: Instance)
 	local b = Ui.make("Frame", { Name = "GoldBorder", BackgroundTransparency = 1, Size = UDim2.fromScale(1, 1), ZIndex = 18 }, face)
-	Ui.corner(b, Shim.radius("large", 20))
+	Ui.corner(b, Theme.radius.large)
 	local s = Ui.make("UIStroke", { Thickness = 3, Color = Ui.rgb(0xFFFFFF), LineJoinMode = Enum.LineJoinMode.Round, ApplyStrokeMode = Enum.ApplyStrokeMode.Border }, b)
-	local g = Shim.grad("gold")
+	local g = Kit.grad("gold")
 	Ui.make("UIGradient", { Color = ColorSequence.new(Ui.rgb(g.top), Ui.rgb(g.bottom)), Rotation = 90 }, s)
 end
 
@@ -127,10 +126,10 @@ local function productCard(parent: Instance, api: any, row: any, order: number, 
 	local tileY = if twoCol then 10 else math.floor((h - illo) / 2)
 
 	-- illustration tile: a sunk well, a soft glow, the product art (icon fallback until the art is uploaded)
-	local tile = Ui.frame({ Name = "Art", Position = UDim2.fromOffset(10, tileY), Size = UDim2.fromOffset(illo, illo), BackgroundColor3 = Ui.rgb(Shim.colour("sunk", 0x1F1A45)), ZIndex = 3 }, card)
-	Ui.corner(tile, Shim.radius("normal", 14))
+	local tile = Ui.frame({ Name = "Art", Position = UDim2.fromOffset(10, tileY), Size = UDim2.fromOffset(illo, illo), BackgroundColor3 = Ui.rgb(C.sunk), ZIndex = 3 }, card)
+	Ui.corner(tile, Theme.radius.normal)
 	Ui.stroke(tile, Theme.stroke.thin, C.ink).ApplyStrokeMode = Enum.ApplyStrokeMode.Border
-	local glow = Ui.frame({ AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.fromScale(0.8, 0.8), BackgroundColor3 = Ui.rgb(if row.premium then C.coin else Shim.grad("button").top), BackgroundTransparency = 0.78, ZIndex = 4 }, tile)
+	local glow = Ui.frame({ AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.fromScale(0.8, 0.8), BackgroundColor3 = Ui.rgb(if row.premium then C.coin else Kit.grad("button").top), BackgroundTransparency = 0.78, ZIndex = 4 }, tile)
 	Ui.pill(glow)
 	local art = Ui.icon((ART :: any)[row.id] or "star", math.floor(illo * 0.62), if row.premium then C.coin else 0xFFFFFF, tile)
 	art.AnchorPoint = Vector2.new(0.5, 0.5)
@@ -167,7 +166,7 @@ local function productCard(parent: Instance, api: any, row: any, order: number, 
 		chip.ZIndex = 8
 		-- desaturate the card: a panel-coloured veil, no shine
 		local veil = Ui.frame({ Name = "Veil", Size = UDim2.fromScale(1, 1), BackgroundColor3 = Ui.rgb(C.panel), BackgroundTransparency = 0.85, ZIndex = 16, Active = false }, card)
-		Ui.corner(veil, Shim.radius("large", 20))
+		Ui.corner(veil, Theme.radius.large)
 		if justBought[row.id] then
 			justBought[row.id] = nil
 			-- stamp: lands from 2x with a back-in slam, then a wobble
@@ -178,7 +177,7 @@ local function productCard(parent: Instance, api: any, row: any, order: number, 
 		end
 	elseif row.state == "soon" then
 		-- not on sale yet: the price stays visible above the button as a faint caption
-		Kit.fit(card, Copy.render(Copy.panels.shopPrice, { price = row.price }), Kit.type("label"), Shim.colour("faint", 0x8A84B8), Enum.TextXAlignment.Right, UDim2.fromOffset(110, 16), UDim2.new(1, -12, 0, by - 18), Vector2.new(1, 0)).ZIndex = 8
+		Kit.fit(card, Copy.render(Copy.panels.shopPrice, { price = row.price }), Kit.type("label"), C.faint, Enum.TextXAlignment.Right, UDim2.fromOffset(110, 16), UDim2.new(1, -12, 0, by - 18), Vector2.new(1, 0)).ZIndex = 8
 		Kit.action(card, api, Copy.panels.shopComingSoon, false, function() end, { width = bw, height = btnH, Position = UDim2.fromOffset(bx, by), size = Kit.type("label") + 2, ZIndex = 8 })
 	else
 		Kit.action(card, api, priceText, true, function()
@@ -206,7 +205,7 @@ return {
 	icon = "shop",
 	watch = { "passes" },
 	tabs = function(_api: any): { string }
-		return { Shim.copy("tabPasses", "Passes"), Shim.copy("tabBoosts", "Boosts") }
+		return { Copy.panels.tabPasses, Copy.panels.tabBoosts }
 	end,
 	render = function(content: Instance, api: any, _args: any)
 		hook()

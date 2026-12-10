@@ -8,9 +8,8 @@ local Format = require(script.Parent.Parent.Format)
 local PanelModels = require(script.Parent.Parent.PanelModels)
 local Theme = require(script.Parent.Parent.Theme)
 local Kit = require(script.Parent.Kit)
-local Shim = require(script.Parent.UiShim)
-local Motion = Shim.Motion
-local Ui: any = Shim.Ui
+local Motion = require(script.Parent.Parent.Motion)
+local Ui: any = require(script.Parent.Parent.UiKit)
 
 local C = Theme.colours :: any
 
@@ -23,7 +22,7 @@ local TIGHT = "Keeps creatures and Index. Resets coins, upgrades and islands."
 local function heroCard(parent: Instance, x: number, w: number, h: number, title: string, value: string, after: boolean, api: any): GuiObject
 	local holder, face = Ui.surface({
 		Name = if after then "After" else "Now", Size = UDim2.fromOffset(w, h), Position = UDim2.fromOffset(x, 0),
-		fill = if after then "gold" else "surface", radius = Shim.radius("large", 20), elevation = 1, stroke = Theme.stroke.normal, ZIndex = 3,
+		fill = if after then "gold" else "surface", radius = Theme.radius.large, elevation = 1, stroke = Theme.stroke.normal, ZIndex = 3,
 	}, parent)
 	local ink = after
 	local t = Kit.fit(face, title, Kit.type("label"), if ink then C.ink else C.muted, Enum.TextXAlignment.Center, UDim2.new(1, -12, 0, 18), UDim2.fromOffset(6, 8))
@@ -35,7 +34,7 @@ end
 
 local function listColumn(parent: Instance, x: number, w: number, h: number, title: string, items: { string }, good: boolean, compact: boolean)
 	local col = Ui.make("Frame", { Name = if good then "Keep" else "Lose", BackgroundTransparency = 1, Position = UDim2.fromOffset(x, 0), Size = UDim2.fromOffset(w, h) }, parent)
-	local colour = Shim.grad(if good then "good" else "bad").top
+	local colour = Kit.grad(if good then "good" else "bad").top
 	local titleH = if compact then 20 else 24
 	Kit.fit(col, title, if compact then Kit.type("body") else Kit.type("heading"), colour, Enum.TextXAlignment.Left, UDim2.new(1, 0, 0, titleH), UDim2.new())
 	local rowH = math.floor((h - titleH) / #items)
@@ -100,8 +99,8 @@ return {
 			Kit.label(lists, TIGHT, Kit.type("body"), C.muted, Enum.TextXAlignment.Center, true)
 		else
 			local colW = math.floor((W - 16) / 2)
-			listColumn(lists, 4, colW, r.lists, Shim.copy("rebirthKeepTitle", "You keep"), KEEP, true, r.tier == "compact")
-			listColumn(lists, colW + 16, colW, r.lists, Shim.copy("rebirthLoseTitle", "Resets"), LOSE, false, r.tier == "compact")
+			listColumn(lists, 4, colW, r.lists, Copy.panels.rebirthKeepTitle, KEEP, true, r.tier == "compact")
+			listColumn(lists, colW + 16, colW, r.lists, Copy.panels.rebirthLoseTitle, LOSE, false, r.tier == "compact")
 		end
 		table.insert(items, lists)
 
@@ -111,7 +110,7 @@ return {
 		Ui.make("UIListLayout", { FillDirection = Enum.FillDirection.Horizontal, Padding = UDim.new(0, 6), VerticalAlignment = Enum.VerticalAlignment.Center, HorizontalAlignment = Enum.HorizontalAlignment.Center, SortOrder = Enum.SortOrder.LayoutOrder }, inner)
 		local coin = Ui.coin(math.min(26, r.cost - 2), inner)
 		coin.LayoutOrder = 1
-		local ct = Ui.text({ text = Copy.render(Copy.panels.rebirthCost, { cost = Format.coins(v.cost) }), size = math.min(Kit.type("heading"), r.cost - 2), colour = if v.canAfford then Shim.grad("good").top else Shim.grad("bad").top, Size = UDim2.fromOffset(0, r.cost), strokeThickness = Theme.stroke.normal }, inner)
+		local ct = Ui.text({ text = Copy.render(Copy.panels.rebirthCost, { cost = Format.coins(v.cost) }), size = math.min(Kit.type("heading"), r.cost - 2), colour = if v.canAfford then Kit.grad("good").top else Kit.grad("bad").top, Size = UDim2.fromOffset(0, r.cost), strokeThickness = Theme.stroke.normal }, inner)
 		ct.AutomaticSize = Enum.AutomaticSize.X
 		ct.LayoutOrder = 2
 		table.insert(items, costRow)
@@ -124,17 +123,17 @@ return {
 		local btnRow = Kit.row(content, r.button + 6, 6)
 		local bw = math.min(320, W)
 		if not v.canAfford then
-			Kit.action(btnRow, api, Copy.render(Shim.copy("rebirthNeed", "Need {coins} more"), { coins = Format.coins(PanelModels.rebirthNeed(v.cost, state.coins or 0)) }), false, function() end, {
+			Kit.action(btnRow, api, Copy.render(Copy.panels.rebirthNeed, { coins = Format.coins(PanelModels.rebirthNeed(v.cost, state.coins or 0)) }), false, function() end, {
 				width = bw, height = r.button, AnchorPoint = Vector2.new(0.5, 0), Position = UDim2.fromScale(0.5, 0), size = Kit.type("heading"),
 			})
 		else
-			local btn = Kit.action(btnRow, api, Shim.copy("rebirthHold", "Hold to rebirth"), true, function() end, {
+			local btn = Kit.action(btnRow, api, Copy.panels.rebirthHold, true, function() end, {
 				variant = "gold", width = bw, height = r.button, AnchorPoint = Vector2.new(0.5, 0), Position = UDim2.fromScale(0.5, 0),
 				size = Kit.type("heading"), breathe = true, quiet = true,
 			})
 			-- white fill that sweeps left to right while held; drains in 0.2 s on an early release
 			local overlay = Ui.frame({ Name = "HoldFill", Size = UDim2.fromScale(0, 1), BackgroundColor3 = Ui.rgb(0xFFFFFF), BackgroundTransparency = 0.45, ZIndex = 12, Active = false }, btn)
-			Ui.corner(overlay, Shim.radius("normal", 14))
+			Ui.corner(overlay, Theme.radius.normal)
 			local startedAt: number? = nil
 			local holdId = 0
 			local finished = false

@@ -690,6 +690,7 @@ function Ui.closeButton(parent: Instance, onClick: () -> ()): TextButton
 	local size = math.max(52, Ui.minTouch())
 	local face = Ui.button({
 		Name = "Close", variant = "bad", width = size, height = size, minSize = size, radius = 16, elevation = 2, onClick = onClick,
+		sound = false, -- the host plays uiClose itself (a backdrop tap closes too), so no second click
 	}, parent)
 	for _, rot in { 45, -45 } do
 		local bar = Ui.make("Frame", {

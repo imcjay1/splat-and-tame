@@ -20,9 +20,8 @@ local PanelModels = require(script.Parent.PanelModels)
 local Theme = require(script.Parent.Theme)
 local Toasts = require(script.Parent.Toasts)
 local Kit = require(script.Kit)
-local Shim = require(script.UiShim)
-local Motion = Shim.Motion
-local Ui: any = Shim.Ui
+local Motion = require(script.Parent.Motion)
+local Ui: any = require(script.Parent.UiKit)
 
 local sessionStart = os.clock()
 local Panels = {}
@@ -79,7 +78,7 @@ local api: any
 local function buildHeaderLayer(top: number, bottom: number, h: number): CanvasGroup
 	local layer = Ui.make("CanvasGroup", { Name = "HeaderLayer", BackgroundTransparency = 1, Size = UDim2.new(1, 0, 0, h), ZIndex = 2 }, face)
 	local band = Ui.frame({ Name = "Band", Size = UDim2.new(1, 0, 0, h), BackgroundColor3 = Ui.rgb(bottom) }, layer)
-	Ui.corner(band, Shim.radius("xl", 26))
+	Ui.corner(band, Theme.radius.xl)
 	Ui.make("UIGradient", { Color = ColorSequence.new(Ui.rgb(top), Ui.rgb(bottom)), Rotation = 90 }, band)
 	band.BackgroundColor3 = Color3.new(1, 1, 1) -- gradients multiply the fill
 	local filler = Ui.frame({ Name = "Filler", Position = UDim2.new(0, 0, 0, math.floor(h / 2)), Size = UDim2.new(1, 0, 0, h - math.floor(h / 2)), BackgroundColor3 = Ui.rgb(bottom) }, layer)
@@ -87,7 +86,7 @@ local function buildHeaderLayer(top: number, bottom: number, h: number): CanvasG
 	filler.BackgroundColor3 = Color3.new(1, 1, 1)
 	-- soft highlight along the top, and an ink line under the band
 	local gl = Ui.frame({ Name = "Gloss", BackgroundColor3 = Ui.rgb(0xFFFFFF), Position = UDim2.fromOffset(6, 5), Size = UDim2.new(1, -12, 0, math.floor(h * 0.34)) }, layer)
-	Ui.corner(gl, Shim.radius("normal", 14))
+	Ui.corner(gl, Theme.radius.normal)
 	Ui.make("UIGradient", { Rotation = 90, Transparency = NumberSequence.new({ NumberSequenceKeypoint.new(0, 0.72), NumberSequenceKeypoint.new(1, 1) }) }, gl)
 	Ui.frame({ Name = "Line", Position = UDim2.new(0, 0, 1, -3), Size = UDim2.new(1, 0, 0, 3), BackgroundColor3 = Ui.rgb(C.ink), BackgroundTransparency = 0.35 }, layer)
 	return layer
@@ -101,7 +100,7 @@ local function accentColours(mod: any, args: any): (number, number)
 			return a, b
 		end
 	end
-	local g = Shim.grad(mod.accent or "button")
+	local g = Kit.grad(mod.accent or "button")
 	return g.top, g.bottom
 end
 
@@ -396,7 +395,7 @@ function Panels.init(_root: Instance, hooks: { playTame: (any) -> (), coinBurst:
 	rootScale = Ui.make("UIScale", { Scale = 1 }, rootFrame)
 
 	backdrop = Ui.make("TextButton", {
-		Name = "PanelBackdrop", Size = UDim2.fromScale(1, 1), BackgroundColor3 = Ui.rgb(Shim.colour("scrim", 0x0E0B24)),
+		Name = "PanelBackdrop", Size = UDim2.fromScale(1, 1), BackgroundColor3 = Ui.rgb(C.scrim),
 		BackgroundTransparency = 1, Text = "", AutoButtonColor = false, BorderSizePixel = 0, ZIndex = 1,
 	}, rootFrame)
 	-- the scale root is smaller than the screen when scale > 1; the backdrop must still cover everything
@@ -414,7 +413,7 @@ function Panels.init(_root: Instance, hooks: { playTame: (any) -> (), coinBurst:
 	local holder
 	holder, face = Ui.surface({
 		Name = "Face", Size = UDim2.fromOffset(540, 440), Position = UDim2.fromOffset(PAD, PAD), fill = "surface",
-		radius = Shim.radius("xl", 26), elevation = 3, stroke = (Theme.stroke :: any).heavy or 5, gloss = false,
+		radius = Theme.radius.xl, elevation = 3, stroke = (Theme.stroke :: any).heavy or 5, gloss = false,
 	}, window)
 	-- a window tap must not fall through to the backdrop and close it (first child, so everything else draws above)
 	local sink = Ui.make("TextButton", { Name = "Sink", Size = UDim2.fromScale(1, 1), BackgroundTransparency = 1, Text = "", AutoButtonColor = false, ZIndex = 1 }, face)
@@ -427,7 +426,7 @@ function Panels.init(_root: Instance, hooks: { playTame: (any) -> (), coinBurst:
 	tabsRow = Ui.make("Frame", { Name = "TabsRow", BackgroundTransparency = 1, Visible = false, ZIndex = 4 }, face)
 	content = Ui.make("ScrollingFrame", {
 		Name = "Content", BackgroundTransparency = 1, BorderSizePixel = 0, AutomaticCanvasSize = Enum.AutomaticSize.Y,
-		CanvasSize = UDim2.new(), ScrollBarThickness = 5, ScrollBarImageColor3 = Ui.rgb(Shim.colour("faint", 0x8A84B8)),
+		CanvasSize = UDim2.new(), ScrollBarThickness = 5, ScrollBarImageColor3 = Ui.rgb(C.faint),
 		ScrollingDirection = Enum.ScrollingDirection.Y, ZIndex = 3,
 	}, face)
 	Ui.make("UIListLayout", { Padding = UDim.new(0, 10), SortOrder = Enum.SortOrder.LayoutOrder, HorizontalAlignment = Enum.HorizontalAlignment.Center }, content)

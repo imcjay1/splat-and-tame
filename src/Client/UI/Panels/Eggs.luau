@@ -5,8 +5,7 @@ local Format = require(script.Parent.Parent.Format)
 local PanelModels = require(script.Parent.Parent.PanelModels)
 local Theme = require(script.Parent.Parent.Theme)
 local Kit = require(script.Parent.Kit)
-local Shim = require(script.Parent.UiShim)
-local Ui: any = Shim.Ui
+local Ui: any = require(script.Parent.Parent.UiKit)
 
 local C = Theme.colours :: any
 
@@ -50,8 +49,8 @@ return {
 			local coin = Ui.coin(18, card)
 			coin.Position = UDim2.fromOffset(66, h - 34)
 			coin.ZIndex = 5
-			Kit.fit(card, Format.coins(row.price) .. "   " .. Copy.render(Copy.panels.eggsStock, { stock = row.stock }), Kit.type("body"), if row.canAfford then Shim.grad("good").top else C.muted, Enum.TextXAlignment.Left, UDim2.fromOffset(W - bw - 120, 22), UDim2.fromOffset(90, h - 36)).ZIndex = 5
-			Kit.action(card, api, if row.soldOut then Shim.copy("eggsSoldOut", "Sold out") else Copy.buttons.buy, row.canAfford, function()
+			Kit.fit(card, Format.coins(row.price) .. "   " .. Copy.render(Copy.panels.eggsStock, { stock = row.stock }), Kit.type("body"), if row.canAfford then Kit.grad("good").top else C.muted, Enum.TextXAlignment.Left, UDim2.fromOffset(W - bw - 120, 22), UDim2.fromOffset(90, h - 36)).ZIndex = 5
+			Kit.action(card, api, if row.soldOut then Copy.panels.eggsSoldOut else Copy.buttons.buy, row.canAfford, function()
 				local res = api.net.invoke("BuyEgg", row.slot)
 				if res.ok then
 					api.close()
