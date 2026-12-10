@@ -40,6 +40,7 @@ for _, file in {
 	"src/Client/Blaster/MeterMath.luau",
 	"src/Client/Blaster/GoldMath.luau",
 	"src/Client/Blaster/VfxMath.luau",
+	"src/Client/Ambient/AmbientModel.luau",
 } do
 	t.test("pure: " .. file, function()
 		local source = fs.readFile(file)

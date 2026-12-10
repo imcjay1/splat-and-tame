@@ -96,6 +96,13 @@ function StateView.lowEffects(): boolean
 	return s ~= nil and s.settings ~= nil and s.settings.lowEffects == true
 end
 
+-- Coins per second the pen earns now (0 when unknown).
+function StateView.incomePerSecond(): number
+	local s = current()
+	local v = s and s.incomePerSecond
+	return if type(v) == "number" then v else 0
+end
+
 -- The Settings "Reduce motion" row (settings.reducedMotion once the contract lands). Missing counts as off.
 function StateView.reducedMotion(): boolean
 	local s = current()
