@@ -1,0 +1,226 @@
+--!strict
+local t = require("./lib/t")
+local Rolls = require("../src/Shared/Logic/Rolls")
+local Luck = require("../src/Shared/Logic/Luck")
+local Costs = require("../src/Shared/Logic/Costs")
+local Income = require("../src/Shared/Logic/Income")
+local Prng = require("../src/Shared/Logic/Prng")
+local Rarities = require("../src/Shared/Config/Rarities")
+local Creatures = require("../src/Shared/Config/Creatures")
+local Finishes = require("../src/Shared/Config/Finishes")
+local Upgrades = require("../src/Shared/Config/Upgrades")
+local Economy = require("../src/Shared/Config/Economy")
+
+local rarities = Rarities :: any
+local creatures = Creatures :: any
+local finishes = Finishes :: any
+
+local function byId(list: { any }): { [string]: any }
+	local m = {}
+	for _, v in list do
+		m[v.id] = v
+	end
+	return m
+end
+local upgradeById = byId(Upgrades :: any)
+
+t.test("prng is deterministic and uniform-ish", function()
+	local a, b = Prng.new(42), Prng.new(42)
+	local sum = 0
+	for _ = 1, 20000 do
+		local x = a()
+		t.eq(x, b())
+		t.ok(x >= 0 and x < 1)
+		sum += x
+	end
+	t.near(sum / 20000, 0.5, 0.01)
+	t.ok(Prng.new(1)() ~= Prng.new(2)())
+end)
+
+t.test("spawn rarity distribution matches weights (luck 1, Meadow)", function()
+	local avail = Rolls.availableRarities(rarities, creatures, "Meadow")
+	t.eq(#avail, 4)
+	local rng = Prng.new(7)
+	local n, counts = 100000, {}
+	for _ = 1, n do
+		local r = Rolls.pickSpawnRarity(rarities, avail, 1, rng)
+		counts[r] = (counts[r] or 0) + 1
+	end
+	-- weights 60/25/10/4 over 99
+	t.near(counts.Common / n, 60 / 99, 0.01)
+	t.near(counts.Uncommon / n, 25 / 99, 0.01)
+	t.near(counts.Rare / n, 10 / 99, 0.01)
+	t.near(counts.Epic / n, 4 / 99, 0.006)
+end)
+
+t.test("luck shifts weight to luck-affected rarities only", function()
+	local avail = Rolls.availableRarities(rarities, creatures, "Meadow")
+	local rng = Prng.new(8)
+	local n, counts = 100000, {}
+	for _ = 1, n do
+		local r = Rolls.pickSpawnRarity(rarities, avail, 3, rng)
+		counts[r] = (counts[r] or 0) + 1
+	end
+	local total = 60 + 25 + 30 + 12
+	t.near(counts.Common / n, 60 / total, 0.01)
+	t.near(counts.Epic / n, 12 / total, 0.008)
+end)
+
+t.test("pickSpawnRarity only returns available ids and errors on empty", function()
+	local rng = Prng.new(9)
+	for _ = 1, 500 do
+		local r = Rolls.pickSpawnRarity(rarities, { "Rare", "Legendary" }, 1, rng)
+		t.ok(r == "Rare" or r == "Legendary")
+	end
+	t.ok(not pcall(Rolls.pickSpawnRarity, rarities, {}, 1, rng))
+end)
+
+t.test("availableRarities respects island contents and minRank", function()
+	local crystal = Rolls.availableRarities(rarities, creatures, "Crystal")
+	t.eq(table.concat(crystal, ","), "Uncommon,Rare,Epic,Legendary")
+	t.eq(table.concat(Rolls.availableRarities(rarities, creatures, "Meadow", 3), ","), "Rare,Epic")
+end)
+
+t.test("pickSpecies stays on island and rarity, falls back sanely", function()
+	local rng = Prng.new(3)
+	for _ = 1, 100 do
+		t.eq(Rolls.pickSpecies(creatures, "Candy", "Rare", rng), "Sugarflick")
+	end
+	-- Crystal has no Common: falls back to any Crystal creature
+	local id = Rolls.pickSpecies(creatures, "Crystal", "Common", rng)
+	t.eq(byId(creatures)[id].island, "Crystal")
+	t.ok(not pcall(Rolls.pickSpecies, creatures, "Nowhere", "Common", rng))
+end)
+
+t.test("tame upgrade rate: Mythic 1/5000, Secret 1/250000, luck scales", function()
+	local rng = Prng.new(11)
+	local n, m, s = 2000000, 0, 0
+	for _ = 1, n do
+		local r = Rolls.rollTameUpgrade(rarities, 1, rng)
+		if r == "Mythic" then m += 1 elseif r == "Secret" then s += 1 end
+	end
+	t.near(m / n, 1 / 5000, 0.00006)
+	t.ok(s >= 1 and s <= 25, "secret count " .. s)
+	local pM, pS = Rolls.tameUpgradeChances(rarities, 10)
+	t.near(pM, 10 / 5000, 1e-12)
+	t.near(pS, 10 / 250000, 1e-12)
+end)
+
+t.test("rollTameUpgrade bands: forced rng values", function()
+	t.eq(Rolls.rollTameUpgrade(rarities, 1, function() return 0 end), "Secret")
+	t.eq(Rolls.rollTameUpgrade(rarities, 1, function() return 1 / 250000 + 1e-9 end), "Mythic")
+	t.eq(Rolls.rollTameUpgrade(rarities, 1, function() return 0.5 end), nil)
+end)
+
+t.test("pickRareSpecies picks the right rarity, both Mythics reachable", function()
+	local rng = Prng.new(5)
+	local seen = {}
+	for _ = 1, 200 do
+		seen[Rolls.pickRareSpecies(creatures, "Mythic", rng)] = true
+	end
+	t.ok(seen.RibbonKite and seen.HaloRam)
+	t.ok(not seen.StormLeviathan)
+	t.ok(not pcall(Rolls.pickRareSpecies, creatures, "Common2", rng))
+end)
+
+t.test("finish roll distribution at luck 1", function()
+	local rng = Prng.new(13)
+	local n, c = 400000, {}
+	for _ = 1, n do
+		local f = Rolls.rollFinish(finishes, 1, rng)
+		c[f] = (c[f] or 0) + 1
+	end
+	t.near((c.WetPaint or 0) / n, 1 / 12, 0.004)
+	t.near((c.Prism or 0) / n, 1 / 60, 0.0015)
+	t.near((c.Aurora or 0) / n, 1 / 400, 0.0007)
+	t.ok((c.Stormglass or 0) >= 40 and (c.Stormglass or 0) <= 170)
+	t.near((c.None or 0) / n, 1 - 0.0833 - 0.0166 - 0.0025, 0.01)
+end)
+
+t.test("finish luck never makes None more likely and caps at certainty", function()
+	local always = function() return 0.0 end
+	t.eq(Rolls.rollFinish(finishes, 1, always), "Stormglass")
+	t.eq(Rolls.rollFinish(finishes, 1, function() return 0.999999 end), "None")
+	t.eq(Rolls.rollFinish(finishes, 1e6, function() return 0.9999 end), "Stormglass")
+end)
+
+t.test("oddsOneIn", function()
+	local avail = Rolls.availableRarities(rarities, creatures, "Meadow")
+	t.eq(Rolls.oddsOneIn(rarities, "Common", avail, 1), 2) -- 60/99 = 1 in 1.65 -> 2
+	t.eq(Rolls.oddsOneIn(rarities, "Epic", avail, 1), 25) -- 99/4 = 24.75
+	t.eq(Rolls.oddsOneIn(rarities, "Mythic", avail, 1), 5000)
+	t.eq(Rolls.oddsOneIn(rarities, "Mythic", avail, 2), 2500)
+	t.eq(Rolls.oddsOneIn(rarities, "Secret", avail, 10), 25000)
+	t.eq(Rolls.oddsOneIn(rarities, "Legendary", avail, 1), math.huge, "not on this island")
+	t.ok(Rolls.oddsOneIn(rarities, "Epic", avail, 3) < Rolls.oddsOneIn(rarities, "Epic", avail, 1))
+end)
+
+t.test("luck compute: multiplies, caps, ignores junk extra", function()
+	local none = { vip = false, luckBoost = false, paintStorm = false }
+	t.eq(Luck.compute(none, Economy), 1)
+	t.near(Luck.compute({ vip = true, luckBoost = false, paintStorm = false }, Economy), 1.25, 1e-9)
+	t.near(Luck.compute({ vip = true, luckBoost = true, paintStorm = true }, Economy), 1.25 * 2 * 2, 1e-9)
+	t.eq(Luck.compute({ vip = true, luckBoost = true, paintStorm = true, extra = 100 }, Economy), 10)
+	t.eq(Luck.compute({ vip = false, luckBoost = false, paintStorm = false, extra = 0 / 0 }, Economy), 1)
+	t.eq(Luck.compute({ vip = false, luckBoost = false, paintStorm = false, extra = -5 }, Economy), 1)
+	t.eq(Luck.compute({ vip = false, luckBoost = false, paintStorm = false, extra = 3 }, Economy), 3)
+end)
+
+t.test("cost curves: monotonic, level 2 equals costBase, max level gate", function()
+	for _, u in Upgrades :: any do
+		t.eq(Costs.upgradeValue(u, 1), u.base)
+		t.eq(Costs.upgradeCost(u, 1), 0)
+		t.eq(Costs.upgradeCost(u, 2), u.costBase)
+		t.eq(Costs.upgradeCost(u, u.maxLevel + 1), math.huge)
+		local prev = 0
+		for lv = 2, u.maxLevel do
+			local c = Costs.upgradeCost(u, lv)
+			t.ok(c > prev, u.id .. " cost rises at level " .. lv)
+			prev = c
+			t.ok(Costs.upgradeValue(u, lv) > Costs.upgradeValue(u, lv - 1))
+		end
+		t.eq(Costs.upgradeValue(u, 999), Costs.upgradeValue(u, u.maxLevel), "value clamps")
+	end
+	t.eq(Costs.upgradeCost(upgradeById.PenSpace, 3), 216) -- 120 * 1.8
+	t.near(Costs.upgradeValue(upgradeById.FireRate, 12), 2.5 + 0.4 * 11, 1e-9)
+end)
+
+t.test("pen capacity with and without BiggerPen", function()
+	local u = upgradeById.PenSpace
+	t.eq(Costs.penCapacity(u, 1, false), 8)
+	t.eq(Costs.penCapacity(u, 1, true), 18)
+	t.eq(Costs.penCapacity(u, 12, false), 30)
+end)
+
+t.test("rebirth cost and multiplier", function()
+	t.eq(Costs.rebirthCost(Economy, 0), 1000000)
+	t.eq(Costs.rebirthCost(Economy, 2), 9000000)
+	t.eq(Costs.rebirthMultiplier(Economy, 0), 1)
+	t.eq(Costs.rebirthMultiplier(Economy, 4), 3)
+end)
+
+t.test("income: creature, total, multipliers", function()
+	local cb, fb = byId(creatures), byId(finishes)
+	t.eq(Income.creatureIncome(cb.Emberbrush, fb.Prism), 18)
+	local pen = {
+		{ creatureId = "PuffBun", finish = "None" },
+		{ creatureId = "Emberbrush", finish = "WetPaint" },
+		{ creatureId = "Ghost", finish = "None" }, -- unknown id earns nothing
+	}
+	local base = { rebirth = 1, doubleCoins = false, invite = false, indexBoost = 0 }
+	t.eq(Income.total(pen :: any, cb, fb, base), 1 + 9)
+	t.eq(Income.total(pen :: any, cb, fb, { rebirth = 2, doubleCoins = true, invite = false, indexBoost = 0.1 }), 10 * 2 * 2 * 1.1)
+	t.eq(Income.total({}, cb, fb, base), 0)
+end)
+
+t.test("offline: rate, cap, minimum", function()
+	t.eq(select(1, Income.offline(10, 60, Economy)), 0)
+	local c, s = Income.offline(10, 3600, Economy)
+	t.eq(c, 18000); t.eq(s, 3600)
+	local c2, s2 = Income.offline(10, 30 * 3600, Economy)
+	t.eq(s2, 8 * 3600); t.eq(c2, 10 * 0.5 * 8 * 3600)
+	t.eq(select(1, Income.offline(0, 99999, Economy)), 0)
+	t.eq(select(1, Income.offline(5, -10, Economy)), 0)
+end)
+
+return t.finish()
