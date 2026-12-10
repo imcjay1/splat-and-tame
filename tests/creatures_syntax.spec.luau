@@ -27,6 +27,7 @@ for _, file in {
 	"src/Server/Creatures/SpawnLogic.luau",
 	"src/Server/Creatures/MotionLogic.luau",
 	"src/Server/Creatures/PathLogic.luau",
+	"src/Server/Creatures/Placement.luau",
 	"src/Client/Blaster/AimAssist.luau",
 	"src/Client/Blaster/Smoothing.luau",
 } do

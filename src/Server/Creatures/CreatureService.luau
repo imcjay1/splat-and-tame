@@ -36,6 +36,7 @@ local PenDisplay = require(script.Parent.PenDisplay)
 local VoxelKitAdapter = require(script.Parent.VoxelKitAdapter)
 local MotionLogic = require(script.Parent.MotionLogic)
 local PathLogic = require(script.Parent.PathLogic)
+local Placement = require(script.Parent.Placement)
 
 local A = World.CreatureAttributes
 local ECON = Config.Economy
@@ -104,7 +105,9 @@ type Live = {
 	expireAt: number?,
 	tamed: boolean,
 	available: { string },
-	hoverHeight: number, -- extra lift for Hover creatures; 0 for pack models (their body already hovers)
+	hoverHeight: number, -- extra lift for non-pack Hover creatures (pack models use lift instead)
+	lift: number, -- constant lift of the pivot above the ground (pack RestHover x scale)
+	pivotToRoot: CFrame, -- Root.CFrame = pivotCF * pivotToRoot (see Placement)
 	motion: string?, -- last motion sent to the animation kit
 	motionSpeed: number,
 	outlined: boolean,
@@ -113,7 +116,7 @@ type Live = {
 	pathSpeed: number,
 }
 
-type Flight = { model: Model, root: BasePart, p0: Vector3, p1: Vector3, p2: Vector3, t0: number, dur: number }
+type Flight = { model: Model, root: BasePart, pivotToRoot: CFrame, rot: CFrame, p0: Vector3, p1: Vector3, p2: Vector3, t0: number, dur: number }
 
 -------------------------------------------------------------------------------- state
 local rng = Random.new()
@@ -387,10 +390,12 @@ local function spawnCreature(o: SpawnOpts): Live?
 	end
 	local movement = o.def.movement
 	local packModel = VoxelKitAdapter.isPackModel(model)
-	-- pack models hover by their own RestHover (the body sits above the ground-level root);
-	-- other Hover creatures are lifted by the server
+	-- pack templates have their pivot on the ground and hover by RestHover x scale (stored at scale 1);
+	-- other Hover creatures are lifted a fixed 3 studs with a bob
+	local restHover = model:GetAttribute("RestHover")
+	local lift = if packModel and type(restHover) == "number" then Placement.hoverLift(restHover, modelScale) else 0
 	local hoverHeight = if packModel then 0 else 3
-	local y = ground + prepared.footOffset
+	local y = Placement.pivotY(ground, prepared.footOffset, lift)
 	if movement == "Hover" then
 		y += hoverHeight
 	elseif movement == "Fly" then
@@ -411,6 +416,7 @@ local function spawnCreature(o: SpawnOpts): Live?
 	model:SetAttribute(A.IslandId, o.islandId)
 	model:SetAttribute(A.IsFlock, o.isFlock)
 	model:SetAttribute(A.ReservedFor, o.reservedFor)
+	model:SetAttribute("AimHeight", prepared.centreOffset) -- aim point height above the pivot; the client uses the same number
 
 	local yaw = rand() * math.pi * 2
 	model:PivotTo(CFrame.new(x, y, z) * CFrame.Angles(0, yaw, 0))
@@ -461,6 +467,8 @@ local function spawnCreature(o: SpawnOpts): Live?
 		tamed = false,
 		available = o.available,
 		hoverHeight = hoverHeight,
+		lift = lift,
+		pivotToRoot = prepared.pivotToRoot,
 		motion = nil,
 		motionSpeed = 0,
 		outlined = false,
@@ -621,7 +629,8 @@ local SECRET_PALETTES: { [string]: { number } } = {
 local function launchBubble(live: Live, player: Player)
 	local rarityDef = Config.RarityById[live.speciesRarity]
 	local penPart = getPlotPart(player, World.PlotParts.Pen)
-	local start = live.root.Position
+	local pivotCF = live.root.CFrame * live.pivotToRoot:Inverse()
+	local start = pivotCF.Position
 	local target = if penPart then penPart.Position + Vector3.new(0, penPart.Size.Y * 0.5 + 4, 0) else start + Vector3.new(0, 60, 0)
 	local mid = (start + target) * 0.5 + Vector3.new(0, 25, 0)
 	local dur = 1.1 + (target - start).Magnitude / 220
@@ -639,7 +648,7 @@ local function launchBubble(live: Live, player: Player)
 	bubble.Massless = true
 	bubble:SetAttribute("Colour", rarityDef.colour)
 	bubble:SetAttribute("Rarity", live.speciesRarity)
-	bubble.CFrame = live.root.CFrame * CFrame.new(0, live.centreOffset, 0)
+	bubble.CFrame = pivotCF * CFrame.new(0, live.centreOffset, 0)
 	bubble.Anchored = true
 	bubble.Parent = live.model
 	local weld = Instance.new("WeldConstraint")
@@ -650,7 +659,7 @@ local function launchBubble(live: Live, player: Player)
 
 	live.model:SetAttribute(A.ReservedFor, nil :: any)
 	live.model.Parent = bubblesFolder
-	table.insert(flights, { model = live.model, root = live.root, p0 = start, p1 = mid, p2 = target, t0 = os.clock(), dur = dur })
+	table.insert(flights, { model = live.model, root = live.root, pivotToRoot = live.pivotToRoot, rot = pivotCF.Rotation, p0 = start, p1 = mid, p2 = target, t0 = os.clock(), dur = dur })
 	task.delay(dur + 0.15, function()
 		if player.Parent then
 			local data = DataService.get(player)
@@ -673,7 +682,8 @@ local function stepFlights(now: number)
 		else
 			local e = a * a * (3 - 2 * a) -- smoothstep
 			local pos = f.p0:Lerp(f.p1, e):Lerp(f.p1:Lerp(f.p2, e), e)
-			f.root.CFrame = CFrame.new(pos) * f.root.CFrame.Rotation
+			-- flight positions are pivot positions; convert to the Root pose like every other placement
+			f.root.CFrame = (CFrame.new(pos) * f.rot) * f.pivotToRoot
 			i += 1
 		end
 	end
@@ -770,7 +780,7 @@ end
 
 -------------------------------------------------------------------------------- shots
 local function aimPoint(live: Live): Vector3
-	local p = live.root.Position
+	local p = (live.root.CFrame * live.pivotToRoot:Inverse()).Position
 	return Vector3.new(p.X, p.Y + live.centreOffset, p.Z)
 end
 
@@ -903,6 +913,12 @@ local function onFireShot(player: Player, origin: Vector3, direction: Vector3, t
 end
 
 -------------------------------------------------------------------------------- movement loop
+-- Models are placed by their pivot (feet on pack templates), never by writing the Root at the ground
+-- point; this writes the Root pose that puts the pivot at pivotCF (same result as Model:PivotTo).
+local function place(c: Live, pivotCF: CFrame)
+	c.root.CFrame = pivotCF * c.pivotToRoot
+end
+
 local function updateMotion(c: Live, speed: number)
 	local motion = MotionLogic.motionFor(speed, c.params.walkSpeed)
 	if MotionLogic.needsUpdate(c.motion, c.motionSpeed, motion, speed) then
@@ -921,7 +937,7 @@ local function updatePath(c: Live, dt: number)
 	if dx ~= 0 or dz ~= 0 then
 		st.yaw = Steering.angleLerp(st.yaw, math.atan2(-dx, -dz), 4 * dt)
 	end
-	c.root.CFrame = CFrame.new(x, c.y, z) * CFrame.Angles(0, st.yaw, 0)
+	place(c, CFrame.new(x, c.y, z) * CFrame.Angles(0, st.yaw, 0))
 	updateMotion(c, c.pathSpeed)
 end
 
@@ -974,7 +990,7 @@ local function updateCreature(c: Live, now: number)
 			local zn = c.zones[1]
 			c.groundY = groundAt(st.x, Zones.topY(zn), st.z, Zones.floorY(zn))
 		end
-		local target = c.groundY + c.footOffset
+		local target = Placement.pivotY(c.groundY, c.footOffset, c.lift)
 		if movement == "Hover" and c.hoverHeight > 0 then
 			target += c.hoverHeight + math.sin(now * 2 + c.phase) * 0.5
 			moved = true
@@ -988,7 +1004,7 @@ local function updateCreature(c: Live, now: number)
 	end
 
 	if moved then
-		c.root.CFrame = CFrame.new(st.x, y, st.z) * CFrame.Angles(0, st.yaw, 0)
+		place(c, CFrame.new(st.x, y, st.z) * CFrame.Angles(0, st.yaw, 0))
 	end
 end
 

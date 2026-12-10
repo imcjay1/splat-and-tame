@@ -14,6 +14,7 @@ local Steering = require(script.Parent.Steering)
 local CreatureModels = require(script.Parent.CreatureModels)
 local VoxelKitAdapter = require(script.Parent.VoxelKitAdapter)
 local MotionLogic = require(script.Parent.MotionLogic)
+local Placement = require(script.Parent.Placement)
 
 local MAX_SHOWN = 24
 local BUCKETS = 6 -- each pen creature updates every 6th frame (about 10 Hz)
@@ -32,6 +33,7 @@ type Entity = {
 	zones: { Zones.Zone },
 	baseY: number,
 	footOffset: number,
+	pivotToRoot: CFrame, -- Root.CFrame = pivotCF * pivotToRoot (see Placement)
 	airborne: boolean,
 	phase: number,
 	lastT: number,
@@ -119,7 +121,9 @@ local function add(pen: PlayerPen, owned: any)
 	local x, _, z = Zones.sample(pen.zones, rand, prepared.radius + 1)
 	-- pack models hover by their own RestHover; only other non-walkers are lifted here
 	local airborne = def.movement ~= "Walk" and not VoxelKitAdapter.isPackModel(model)
-	local y = pen.topY + prepared.footOffset + (if airborne then 4 + rand() * 3 else 0.05)
+	local restHover = model:GetAttribute("RestHover")
+	local lift = if VoxelKitAdapter.isPackModel(model) and type(restHover) == "number" then Placement.hoverLift(restHover, scale) else 0
+	local y = Placement.pivotY(pen.topY, prepared.footOffset, lift) + (if airborne then 4 + rand() * 3 else 0.05)
 	model:PivotTo(CFrame.new(x, y, z))
 	model.Parent = pen.folder
 	CreatureModels.rig(model, prepared.root)
@@ -138,6 +142,7 @@ local function add(pen: PlayerPen, owned: any)
 		zones = pen.zones,
 		baseY = y,
 		footOffset = prepared.footOffset,
+		pivotToRoot = prepared.pivotToRoot,
 		airborne = airborne,
 		phase = rand() * 6.28,
 		lastT = os.clock(),
@@ -217,7 +222,8 @@ function PenDisplay.step(frame: number)
 				y += math.sin(now * 1.5 + e.phase) * 0.6
 			end
 			if moved or e.airborne then
-				e.root.CFrame = CFrame.new(e.st.x, y, e.st.z) * CFrame.Angles(0, e.st.yaw, 0)
+				-- placed by pivot, like wild creatures (feet on the pen floor)
+				e.root.CFrame = (CFrame.new(e.st.x, y, e.st.z) * CFrame.Angles(0, e.st.yaw, 0)) * e.pivotToRoot
 			end
 		end
 	end
