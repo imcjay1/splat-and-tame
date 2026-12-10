@@ -54,6 +54,8 @@ Services.DataService = {
 	"setPass(player: Player, productId: string, owned: boolean) -- Commerce tells Economy which passes are owned",
 	"hasPass(player: Player, productId: string) -> boolean",
 	"markReceipt(player: Player, purchaseId: string) -> boolean -- false if already processed",
+	"saveNow(player: Player) -> boolean -- forced save; max one per player per 6 s; throttled calls return false and queue one trailing save",
+	"addRobuxSpent(player: Player, robux: number) -- stats.robuxSpent; ignores non-positive and non-finite",
 	"setFunnelStep(player: Player, step: number) -> boolean -- true if it moved forward",
 	"getIslandStatus(player: Player, islandId: IslandId) -> { unlocked: boolean, requirementsMet: boolean, coins: number? }",
 	"setPaintStorm(active: boolean) -- server-wide luck event switch",
@@ -71,7 +73,7 @@ Services.CreatureService = {
 Services.AnalyticsService = {
 	"funnel(player: Player, stepName: string)",
 	"custom(player: Player, name: string, value: number, fields: { string }?)",
-	"economy(player: Player, reason: CoinReason, amount: number, endingBalance: number, itemSku: string?)",
+	-- economy is logged by AnalyticsService from the CoinsChanged bus event; no direct call
 	"-- Until day 5 this module may not exist: callers must require it inside pcall and no-op if missing.",
 }
 
