@@ -22,7 +22,7 @@ t.test("shipped config is valid", function()
 	end
 end)
 
-t.test("16 species plus 2 Mythic and 2 Secret", function()
+t.test("16 species plus 1 Mythic and 2 Secret", function()
 	local c = load()
 	local counts = {}
 	for _, cr in c.Creatures do
@@ -33,7 +33,7 @@ t.test("16 species plus 2 Mythic and 2 Secret", function()
 		species += counts[r] or 0
 	end
 	t.eq(species, 16, "species")
-	t.eq(counts.Mythic, 2, "mythic")
+	t.eq(counts.Mythic, 1, "mythic (Ribbon Kite post-launch)")
 	t.eq(counts.Secret, 2, "secret")
 end)
 

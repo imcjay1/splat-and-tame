@@ -112,13 +112,13 @@ t.test("rollTameUpgrade bands: forced rng values", function()
 	t.eq(Rolls.rollTameUpgrade(rarities, 1, function() return 0.5 end), nil)
 end)
 
-t.test("pickRareSpecies picks the right rarity, both Mythics reachable", function()
+t.test("pickRareSpecies picks the right rarity, launch Mythic reachable", function()
 	local rng = Prng.new(5)
 	local seen = {}
 	for _ = 1, 200 do
 		seen[Rolls.pickRareSpecies(creatures, "Mythic", rng)] = true
 	end
-	t.ok(seen.RibbonKite and seen.HaloRam)
+	t.ok(seen.HaloRam and not seen.RibbonKite)
 	t.ok(not seen.StormLeviathan)
 	t.ok(not pcall(Rolls.pickRareSpecies, creatures, "Common2", rng))
 end)

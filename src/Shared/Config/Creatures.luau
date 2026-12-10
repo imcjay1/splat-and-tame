@@ -82,9 +82,7 @@ local Creatures: { Creature } = {
 		artBrief = "Mane is a rolling storm cloud with lightning; aura plus trail." },
 
 	-------------------------------------------------- Mythic and Secret (original, bespoke voxel)
-	{ id = "RibbonKite", displayName = "Ribbon Kite", rarity = "Mythic", island = nil, incomePerSecond = 25000,
-		source = "original", modelKey = "RibbonKite", movement = "Fly", walkSpeed = 8, fleeSpeed = 0, fleeRadius = 0,
-		artBrief = "Origami kite-bird, 4 long ribbon-tail Beams, orbiting paint moons, halo. Reads at 40 px." },
+	-- Ribbon Kite (Mythic) is held for a post-launch update (DECISIONS 10 Dec, rares round 5).
 	{ id = "HaloRam", displayName = "Halo Ram", rarity = "Mythic", island = nil, incomePerSecond = 25000,
 		source = "rebuilt:Camel", modelKey = "HaloRam", movement = "Hover", walkSpeed = 6, fleeSpeed = 0, fleeRadius = 0,
 		artBrief = "Cloud-wool ram with a turning paint-halo ring and drip trail; Wet Paint drips by default." },
@@ -92,7 +90,7 @@ local Creatures: { Creature } = {
 		source = "rebuilt:Orca", modelKey = "TempestWhale", movement = "Fly", walkSpeed = 6, fleeSpeed = 0, fleeRadius = 0,
 		artBrief = "Cloud whale, Stormglass body with lightning inside, cloud wake, brings a lightning front." },
 	{ id = "AuroraRay", displayName = "Aurora Ray", rarity = "Secret", island = nil, incomePerSecond = 400000,
-		source = "original", modelKey = "AuroraRay", movement = "Fly", walkSpeed = 7, fleeSpeed = 0, fleeRadius = 0,
+		source = "rebuilt:MantaRay", modelKey = "AuroraRay", movement = "Fly", walkSpeed = 7, fleeSpeed = 0, fleeRadius = 0,
 		artBrief = "Sky manta whose wings trail an aurora sheet; tints the server sky green-violet." },
 }
 

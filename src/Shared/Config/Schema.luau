@@ -137,8 +137,9 @@ function Schema.validate(c: Config): { string }
 			err("Creatures.%s: display name must not reference the pack", cr.id)
 		end
 	end
-	if mythic < 2 then
-		err("Creatures: launch needs 2 Mythic, found %d", mythic)
+	-- Launch: at least 1 Mythic (Ribbon Kite held for post-launch, DECISIONS 10 Dec) and 2 Secrets (Cameron's brief)
+	if mythic < 1 then
+		err("Creatures: launch needs at least 1 Mythic, found %d", mythic)
 	end
 	if secret < 2 then
 		err("Creatures: launch needs 2 Secret, found %d", secret)
