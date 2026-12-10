@@ -445,9 +445,18 @@ def g_arrow_down(d, s): _arrow(d, s, 90)
 def g_clock(d, s):
     ell(d, 64, 64, 46, 46, s); d.line([(64 * s, 64 * s), (64 * s, 34 * s)], fill=0, width=7 * s); d.line([(64 * s, 64 * s), (86 * s, 74 * s)], fill=0, width=7 * s); ell(d, 64, 64, 6, 6, s, 0)
 def g_luck(d, s):
-    for (cx, cy) in ((64, 44), (84, 64), (64, 84), (44, 64)): ell(d, cx, cy, 21, 21, s)
-    thick_line(d, [(72, 84), (86, 110)], 9, s)
-    d.line([(64 * s, 30 * s), (64 * s, 98 * s)], fill=0, width=3 * s); d.line([(30 * s, 64 * s), (98 * s, 64 * s)], fill=0, width=3 * s)
+    """Four-leaf clover: four heart-shaped leaves (tips at the centre, lobes outward), thin ink gaps between them, and a short curved stem
+    leaving through the lower-right gap."""
+    cx, cy = 60, 58; k = 1.3
+    heart = [(16 * math.sin(t) ** 3, 13 * math.cos(t) - 5 * math.cos(2 * t) - 2 * math.cos(3 * t) - math.cos(4 * t)) for t in np.linspace(0, 2 * math.pi, 90)]
+    stem = [(cx + 34 * t + 6 * t * t, cy + 30 * t + 20 * t * t) for t in np.linspace(0, 1, 12)]
+    thick_line(d, stem, 9, s)
+    for ang in (0, 90, 180, 270):
+        a = math.radians(ang); ux, uy = math.cos(a), math.sin(a); px, py = -uy, ux
+        poly(d, [(cx + ux * ((hy + 17) * k + 2) + px * hx * k, cy + uy * ((hy + 17) * k + 2) + py * hx * k) for hx, hy in heart], s)   # tip at the centre
+    for ang in (45, 135, 225, 315):                                                # ink gaps between the leaves
+        a = math.radians(ang); d.line([(cx * s, cy * s), ((cx + 60 * math.cos(a)) * s, (cy + 60 * math.sin(a)) * s)], fill=0, width=4 * s)
+    thick_line(d, stem[4:], 9, s); ell(d, cx, cy, 5, 5, s)
 def g_pod(d, s):
     poly(d, [(64 + 34 * math.sin(t), 70 - (52 if math.cos(t) > 0 else 40) * math.cos(t)) for t in np.linspace(0, 2 * math.pi, 80)], s)
     d.line([(36 * s, 72 * s), (48 * s, 62 * s), (58 * s, 74 * s), (70 * s, 62 * s), (82 * s, 74 * s), (92 * s, 64 * s)], fill=0, width=5 * s)
