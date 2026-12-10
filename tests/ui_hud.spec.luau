@@ -239,4 +239,50 @@ t.test("side buttons run Index, Daily, Shop, Settings, Rebirth with Rebirth last
 	end
 end)
 
+---------------------------------------------------------------- overhaul models
+t.test("coin change: passive ticks roll nothing, jumps roll up, spends roll down", function()
+	t.eq(HM.classifyCoinChange(1000, 1000, 0.016, 10), "none")
+	t.eq(HM.classifyCoinChange(1000, 1000.16, 0.016, 10), "tick")
+	t.eq(HM.classifyCoinChange(1000, 1060, 0.016, 10), "gain")
+	t.eq(HM.classifyCoinChange(1000, 1009, 0.016, 10), "tick", "under 1 percent")
+	t.eq(HM.classifyCoinChange(0, 25, 0.016, 0), "gain")
+	t.eq(HM.classifyCoinChange(1000, 880, 0.016, 10), "spend")
+	t.eq(HM.classifyCoinChange(1000, 999.9, 0.016, 10), "none", "sub-coin dip is noise")
+	t.eq(HM.classifyCoinChange(100, 150, 0.1, 1000), "tick", "a big income frame is not a jump")
+end)
+
+t.test("goal styles cover every goal id with an icon and accent", function()
+	for _, id in { "FirstTame", "Tame3", "BuyUpgrade", "PenSpace", "Ladder", "RangeFor", "SaveFor", "UnlockReady", "Rebirth", "Explore" } do
+		local st = HM.goalStyle(id)
+		t.ok(st.icon ~= "" and st.accent ~= "", id)
+	end
+	t.eq(HM.goalStyle("Rebirth").accent, "gold")
+	t.eq(HM.goalStyle("Tame3").accent, "good")
+	t.eq(HM.goalStyle("nope").icon, HM.goalStyle("Explore").icon)
+end)
+
+t.test("paint meter segments follow hitsToTame and fill whole steps", function()
+	for _, r in Rarities do
+		if type(r) == "table" and r.id then
+			t.eq(HM.segments(r.hitsToTame), r.hitsToTame, r.id)
+		end
+	end
+	t.eq(HM.segments(20), 8)
+	t.eq(HM.segments(0), 1)
+	t.eq(HM.filledSegments(0, 6), 0)
+	t.eq(HM.filledSegments(0.5, 6), 3)
+	t.eq(HM.filledSegments(1 / 6, 6), 1, "exact boundary counts")
+	t.eq(HM.filledSegments(1, 6), 6)
+	t.eq(HM.filledSegments(2, 6), 6)
+end)
+
+t.test("flock chip helpers", function()
+	t.eq(HM.warningPhase(0), 0)
+	t.eq(HM.warningPhase(0.26), 1)
+	t.eq(HM.warningPhase(0.51), 0)
+	t.near(HM.flockRatio(30, 60), 0.5, 1e-9)
+	t.eq(HM.flockRatio(5, 0), 0)
+	t.eq(HM.flockRatio(90, 60), 1)
+end)
+
 return t.finish()

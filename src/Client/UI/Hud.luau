@@ -1,6 +1,9 @@
 --!strict
--- Always-on HUD: coins counter, income, goal card, pen chip, Golden Flock chip, paint meter on the aimed
--- creature, side buttons, coin burst. Roblox runtime; the maths lives in HudModel/Goals/Layout (Lune-tested).
+-- Always-on HUD (spec section 3): coins pill with number roll, income sub-pill, goal card, side buttons, pen chip,
+-- Golden Flock chip and the paint meter. Roblox runtime; the maths lives in HudModel/Goals/Layout (Lune-tested).
+--
+-- Every block is a CanvasGroup (transparent, padded so shadows, badges and glow rings are not clipped) holding an
+-- inner Frame at the block's layout rect. Hud.setHidden fades the groups, which is how cinematics clear the screen.
 
 local RunService = game:GetService("RunService")
 
@@ -12,10 +15,12 @@ local Deps = require(script.Parent.Deps)
 local Format = require(script.Parent.Format)
 local Goals = require(script.Parent.Goals)
 local HudModel = require(script.Parent.HudModel)
-local PanelModels = require(script.Parent.PanelModels)
 local Layout = require(script.Parent.Layout)
+local Motion = require(script.Parent.Motion)
+local PanelModels = require(script.Parent.PanelModels)
 local Sounds = require(script.Parent.Sounds)
 local Theme = require(script.Parent.Theme)
+local Assets = require(script.Parent.Assets)
 local Ui = require(script.Parent.UiKit)
 
 local Hud = {}
@@ -25,8 +30,10 @@ local Net = Deps.Net
 local Config = Deps.Config
 
 type Rect = Layout.Rect
+type Block = { group: any, inner: any, pad: number, base: UDim2, order: number }
 
 local els: any = {}
+local blocks: { Block } = {}
 local layoutInfo: Layout.Info
 local hudRects: Layout.Hud
 local coinDisplay = HudModel.newCoinDisplay()
@@ -34,132 +41,298 @@ local meter = HudModel.newMeter()
 local flock = { phase = nil :: string?, phaseEndsAt = 0, nextFlockAt = 0 }
 local goal: Goals.Goal = { id = "FirstTame" }
 local goalListeners: { (Goals.Goal) -> () } = {}
-local goalShownAt = 0
+local goalInitialised = false
+local goalAnimating = false
 local goalReported = false
+local goalShownAt = 0
 local lastCoinText = ""
 local lastShown = 0
-local REBIRTH_QUIET, REBIRTH_READY = 0x4A4670, 0xFFB31A
-local buttonById = {
-	index = { id = "index", label = Copy.buttons.index, fill = 0x6B5BFF },
-	daily = { id = "daily", label = Copy.buttons.daily, fill = 0x2FC4B2 },
-	shop = { id = "shop", label = Copy.buttons.shop, fill = 0xFF8FC7 },
-	settings = { id = "settings", label = Copy.buttons.settings, fill = 0x7A7FA8 },
-	rebirth = { id = "rebirth", label = Copy.buttons.rebirth, fill = REBIRTH_QUIET }, -- quiet until affordable
+local prevCoinTarget: number? = nil
+local rolling: any = nil
+local hudReady = false
+local hudHidden = false
+local lastIncome = 0
+local lastPenCount: number? = nil
+local flockTotal = 0
+local flockMode = "Unknown"
+local flockSecondsShown = -1
+local flockWarnPhase = -1
+local flockShine: any = nil
+local penPulse: any = nil
+local penShakeAt = 0
+
+local buttonDefs = {
+	{ id = "index", label = Copy.buttons.index, variant = "button", icon = "index" },
+	{ id = "daily", label = Copy.buttons.daily, variant = "buttonAlt", icon = "daily" },
+	{ id = "shop", label = Copy.buttons.shop, variant = "pink", icon = "shop" },
+	{ id = "settings", label = Copy.buttons.settings, variant = "neutral", icon = "settings" },
+	{ id = "rebirth", label = Copy.buttons.rebirth, variant = "disabled", icon = "rebirth" }, -- quiet until affordable
 }
-local buttonDefs = {}
+-- keep the order HudModel defines (tested) while the table above carries the looks
+local orderedDefs: { any } = {}
 for _, id in HudModel.sideOrder do
-	table.insert(buttonDefs, buttonById[id])
+	for _, d in buttonDefs do
+		if d.id == id then
+			table.insert(orderedDefs, d)
+		end
+	end
 end
+buttonDefs = orderedDefs
 local buttonHandlers: { [string]: () -> () } = {}
+local dailyBreathe: any = nil
+local rebirthLoops: { any } = {}
 
-local function place(inst: GuiObject, r: Rect)
-	inst.Position = UDim2.fromOffset(r.x, r.y)
-	inst.Size = UDim2.fromOffset(r.w, r.h)
+------------------------------------------------------------------------ helpers
+-- A padded CanvasGroup block. `order` is its place in the return stagger (coins, goal, chips, side).
+local function newBlock(name: string, root: Instance, pad: number, order: number): Block
+	local group = Ui.make("CanvasGroup", {
+		Name = name, BackgroundTransparency = 1, BorderSizePixel = 0, GroupTransparency = 0, ZIndex = 3, Active = false,
+	}, root)
+	local inner = Ui.make("Frame", {
+		Name = "Inner", BackgroundTransparency = 1, Position = UDim2.fromOffset(pad, pad), Size = UDim2.fromOffset(100, 40), Active = false,
+	}, group)
+	local blk: Block = { group = group, inner = inner, pad = pad, base = UDim2.new(), order = order }
+	table.insert(blocks, blk)
+	return blk
 end
 
-local function panelFrame(name: string, parent: Instance): Frame
-	local f = Ui.frame({ Name = name, BackgroundColor3 = Ui.rgb(C.panel), ZIndex = 2 }, parent)
-	Ui.corner(f, Theme.radius.normal)
-	Ui.stroke(f, Theme.stroke.thick, C.ink)
-	return f
+local function setBlock(blk: Block, r: Rect)
+	blk.base = UDim2.fromOffset(r.x - blk.pad, r.y - blk.pad)
+	blk.group.Position = blk.base
+	blk.group.Size = UDim2.fromOffset(r.w + blk.pad * 2, r.h + blk.pad * 2)
+	blk.inner.Size = UDim2.fromOffset(r.w, r.h)
+end
+
+-- Centre-anchored placement inside a block so scale effects pivot on the middle.
+local function centre(inst: GuiObject, x: number, y: number, w: number, h: number)
+	inst.AnchorPoint = Vector2.new(0.5, 0.5)
+	inst.Position = UDim2.fromOffset(x + w / 2, y + h / 2)
+	inst.Size = UDim2.fromOffset(w, h)
+end
+
+local function screenCentre(obj: GuiObject): Vector2
+	return obj.AbsolutePosition + obj.AbsoluteSize / 2
+end
+
+local function form(): string
+	return if layoutInfo then layoutInfo.form else "phone"
+end
+
+local function typeSize(token: string): number
+	return Theme.type(token, form(), if layoutInfo then layoutInfo.scale else 1)
+end
+
+local function setLabelCap(label: any, size: number)
+	local c = label:FindFirstChildOfClass("UITextSizeConstraint")
+	if c then
+		c.MaxTextSize = size
+	end
+	label.TextSize = size
+end
+
+local function faceOf(holder: any): any
+	return holder:FindFirstChild("Face")
 end
 
 ------------------------------------------------------------------------ build
 local function buildCoins(root: Instance)
-	local f = panelFrame("Coins", root)
-	els.coins = f
-	local icon = Ui.coin(40, f)
-	icon.Position = UDim2.fromOffset(12, 8)
+	local blk = newBlock("Coins", root, 28, 1)
+	els.coinsBlock = blk
+	local holder, face = Ui.surface({ Name = "Pill", radius = Theme.radius.pill, elevation = 2, fill = "coinsPill", stroke = Theme.stroke.thick }, blk.inner)
+	els.pill, els.pillFace = holder, face
+	if Assets.has("glow_soft") then
+		local glow = Ui.icon("glow_soft", 90, C.coin, holder)
+		glow.AnchorPoint = Vector2.new(0.5, 0.5)
+		glow.Position = UDim2.new(0, 18, 0.5, 0)
+		glow.ImageTransparency = 0.7
+		glow.ZIndex = 3
+		els.coinGlow = glow
+	end
+	local icon = Ui.coin(52, holder)
+	icon.AnchorPoint = Vector2.new(0.5, 0.5)
+	icon.Position = UDim2.new(0, 18, 0.5, 0)
+	icon.ZIndex = 6
 	els.coinIcon = icon
-	-- number and income are centred between the coin icon and an equal right margin
-	local amount = Ui.text({ text = "0", size = 36, Size = UDim2.new(1, -116, 0, 44), Position = UDim2.fromOffset(58, 2), align = Enum.TextXAlignment.Center, colour = C.coin, Name = "Amount" }, f)
+	local amount = Ui.text({
+		Name = "Amount", text = "0", size = 40, font = "display", colour = C.white, scaled = true, strokeThickness = Theme.stroke.thick,
+		Size = UDim2.new(1, -66, 1, -8), Position = UDim2.fromOffset(52, 4), ZIndex = 5,
+	}, face)
 	els.amount = amount
-	els.amountScale = Ui.make("UIScale", { Scale = 1 }, amount)
-	els.income = Ui.text({ text = "", size = 20, Size = UDim2.new(1, -116, 0, 24), Position = UDim2.fromOffset(58, 46), align = Enum.TextXAlignment.Center, colour = C.good, Name = "Income" }, f)
+	els.amountGradient = Ui.textGradient(amount, "coin")
+
+	local iHolder, iFace = Ui.surface({ Name = "Income", radius = Theme.radius.pill, elevation = 1, fill = "good", stroke = Theme.stroke.thin }, blk.inner)
+	els.incomeHolder = iHolder
+	els.income = Ui.text({ Name = "Label", text = "", font = "heavy", size = 15, Size = UDim2.fromScale(1, 1), scaled = true, ZIndex = 5 }, iFace)
+	iHolder.Visible = false
+	iHolder.ZIndex = 4
 end
 
 local function buildGoal(root: Instance)
-	local f = panelFrame("Goal", root)
-	els.goal = f
-	f.BackgroundColor3 = Ui.rgb(C.panelLight)
-	els.goalScale = Ui.make("UIScale", { Scale = 1 }, f)
-	els.goalText = Ui.text({ text = "", size = 19, wrapped = true, Size = UDim2.new(1, -16, 1, -18), Position = UDim2.fromOffset(8, 4), Name = "GoalText" }, f)
-	Ui.make("UITextSizeConstraint", { MaxTextSize = 20, MinTextSize = 13 }, els.goalText)
-	local bar = Ui.frame({ Name = "Bar", Size = UDim2.new(1, -20, 0, 8), Position = UDim2.new(0, 10, 1, -14), BackgroundColor3 = Ui.rgb(C.ink) }, f)
-	Ui.pill(bar)
-	local fill = Ui.frame({ Name = "Fill", Size = UDim2.fromScale(0, 1), BackgroundColor3 = Ui.rgb(C.good) }, bar)
-	Ui.pill(fill)
-	els.goalBar, els.goalFill = bar, fill
+	local blk = newBlock("Goal", root, 20, 2)
+	els.goalBlock = blk
+	local holder, face = Ui.surface({ Name = "Card", radius = Theme.radius.large, elevation = 2, fill = "surface", stroke = Theme.stroke.thick }, blk.inner)
+	els.goalHolder, els.goalFace = holder, face
+	els.goalAccent = Ui.frame({ Name = "Accent", Position = UDim2.fromOffset(7, 12), Size = UDim2.new(0, 4, 1, -24), BackgroundColor3 = Ui.rgb(C.good), ZIndex = 4 }, face)
+	Ui.pill(els.goalAccent)
+	local tHolder, tFace = Ui.surface({ Name = "IconTile", Size = UDim2.fromOffset(48, 48), radius = Theme.radius.normal, elevation = 0, fill = "sunk", stroke = 0, gloss = false, ZIndex = 4 }, face)
+	tHolder.AnchorPoint = Vector2.new(0, 0.5)
+	tHolder.Position = UDim2.new(0, 18, 0.5, -4)
+	els.goalTile = tFace
+	els.goalText = Ui.text({
+		Name = "GoalText", text = "", type = "bodyL", wrapped = true, align = Enum.TextXAlignment.Left, ZIndex = 5,
+		Size = UDim2.new(1, -86, 1, -26), Position = UDim2.fromOffset(76, 4),
+	}, face)
+	els.goalText.TextTruncate = Enum.TextTruncate.AtEnd
+	local bar = Ui.progress(face, { height = 10, variant = "good", stripes = true, ratio = 0, stroke = Theme.stroke.thin })
+	bar.frame.AnchorPoint = Vector2.new(0, 1)
+	bar.frame.Position = UDim2.new(0, 76, 1, -9)
+	bar.frame.Size = UDim2.new(1, -90, 0, 10)
+	bar.frame.ZIndex = 5
+	els.goalBar = bar
 end
 
 local function buildChips(root: Instance)
-	local flockChip = panelFrame("Flock", root)
-	els.flock = flockChip
-	els.flockText = Ui.text({ text = "", size = 18, Size = UDim2.new(1, -8, 1, 0), Position = UDim2.fromOffset(4, 0), Name = "FlockText" }, flockChip)
-	Ui.make("UITextSizeConstraint", { MaxTextSize = 18, MinTextSize = 11 }, els.flockText)
-	els.flockScale = Ui.make("UIScale", { Scale = 1 }, flockChip)
+	local fblk = newBlock("Flock", root, 20, 3)
+	els.flockBlock = fblk
+	local fHolder, fLabel = Ui.chip({ Name = "Chip", text = "", icon = "flock", width = 176, height = 46, stroke = Theme.stroke.thick }, fblk.inner)
+	els.flockHolder, els.flockText = fHolder, fLabel
+	els.flockFace = faceOf(fHolder)
+	els.flockIcon = els.flockFace:FindFirstChild("Icon")
+	Ui.tintIcon(els.flockIcon, C.flock)
+	fLabel.TextColor3 = Ui.rgb(C.flock)
+	els.flockBar = Ui.progress(els.flockFace, { height = 6, variant = "white", ratio = 1, stroke = 0 })
+	els.flockBar.frame.AnchorPoint = Vector2.new(0, 1)
+	els.flockBar.frame.Position = UDim2.new(0, 14, 1, -6)
+	els.flockBar.frame.Size = UDim2.new(1, -28, 0, 6)
+	els.flockBar.frame.ZIndex = 5
+	els.flockBar.fill.BackgroundTransparency = 0.3
+	els.flockBar.frame.Visible = false
 
-	local pen = panelFrame("Pen", root)
-	els.pen = pen
-	els.penText = Ui.text({ text = "", size = 18, Size = UDim2.new(1, -8, 1, -8), Position = UDim2.fromOffset(4, 0), Name = "PenText" }, pen)
-	local bar = Ui.frame({ Name = "Bar", Size = UDim2.new(1, -20, 0, 6), Position = UDim2.new(0, 10, 1, -10), BackgroundColor3 = Ui.rgb(C.ink) }, pen)
-	Ui.pill(bar)
-	els.penFill = Ui.frame({ Name = "Fill", Size = UDim2.fromScale(0, 1), BackgroundColor3 = Ui.rgb(C.buttonAlt) }, bar)
-	Ui.pill(els.penFill)
+	local pblk = newBlock("Pen", root, 20, 3)
+	els.penBlock = pblk
+	local pHolder, pLabel = Ui.chip({ Name = "Chip", text = "", icon = "pen", width = 176, height = 46, stroke = Theme.stroke.thick }, pblk.inner)
+	els.penHolder, els.penText = pHolder, pLabel
+	els.penFace = faceOf(pHolder)
+	els.penIcon = els.penFace:FindFirstChild("Icon")
+	pLabel.Size = UDim2.new(1, -64, 1, -12)
+	pLabel.Position = UDim2.fromOffset(44, 0)
+	els.penBar = Ui.progress(els.penFace, { height = 6, variant = "buttonAlt", ratio = 0, stroke = 0 })
+	els.penBar.frame.AnchorPoint = Vector2.new(0, 1)
+	els.penBar.frame.Position = UDim2.new(0, 14, 1, -6)
+	els.penBar.frame.Size = UDim2.new(1, -28, 0, 6)
+	els.penBar.frame.ZIndex = 5
+	els.penPulseOverlay = Ui.make("Frame", {
+		Name = "Pulse", Size = UDim2.fromScale(1, 1), BackgroundColor3 = Ui.rgb(Theme.grad.bad.top), BackgroundTransparency = 1,
+		BorderSizePixel = 0, ZIndex = 0, Active = false,
+	}, els.penFace)
+	Ui.pill(els.penPulseOverlay)
 end
 
 local function buildMeter(root: Instance)
-	local f = Ui.make("Frame", { Name = "PaintMeter", BackgroundTransparency = 1, Visible = false, ZIndex = 3 }, root)
-	els.meter = f
-	els.meterName = Ui.text({ text = "", size = 18, Size = UDim2.new(1, 0, 0, 22), Name = "Name" }, f)
-	local bar = Ui.frame({ Name = "Bar", Size = UDim2.new(1, 0, 0, 16), Position = UDim2.fromOffset(0, 24), BackgroundColor3 = Ui.rgb(C.ink) }, f)
-	Ui.pill(bar)
-	Ui.stroke(bar, Theme.stroke.normal, C.ink)
-	els.meterFill = Ui.frame({ Name = "Fill", Size = UDim2.fromScale(0, 1), BackgroundColor3 = Ui.rgb(C.white) }, bar)
-	Ui.pill(els.meterFill)
+	local blk = newBlock("PaintMeter", root, 20, 5)
+	els.meterBlock = blk
+	blk.group.Visible = false
+	blk.group.GroupTransparency = 1
+	local row = Ui.make("Frame", { Name = "Row", BackgroundTransparency = 1, Size = UDim2.new(1, 0, 0, 26), Active = false }, blk.inner)
+	local cHolder, cFace = Ui.surface({ Name = "Tier", Size = UDim2.fromOffset(80, 24), radius = Theme.radius.pill, elevation = 1, fill = "rarityDeep:Common", stroke = Theme.stroke.thin }, row)
+	cHolder.Position = UDim2.fromOffset(0, 1)
+	els.meterChip = cHolder
+	els.meterChipFace = cFace
+	els.meterTier = Ui.text({ Name = "Label", text = "", font = "heavy", size = 14, Size = UDim2.fromScale(1, 1), scaled = true, ZIndex = 5, colour = C.white }, cFace)
+	els.meterName = Ui.text({
+		Name = "Name", text = "", font = "display", type = "heading", align = Enum.TextXAlignment.Left, scaled = true,
+		Size = UDim2.new(1, -88, 1, 0), Position = UDim2.fromOffset(88, 0), ZIndex = 3,
+	}, row)
+	els.meterBar = Ui.progress(blk.inner, { height = 18, variant = "rarity:Common", ratio = 0, segments = 1, stroke = Theme.stroke.thick })
+	els.meterBar.frame.Position = UDim2.fromOffset(0, 32)
+	els.meterRarity = ""
+	els.meterSegments = 1
+	els.meterFilled = 0
+	els.meterTarget = nil
 end
 
 local function buildSide(root: Instance)
-	local f = Ui.make("Frame", { Name = "Side", BackgroundTransparency = 1, ZIndex = 3 }, root)
-	els.side = f
+	local blk = newBlock("Side", root, 28, 4)
+	els.sideBlock = blk
 	els.buttons = {}
 	for _, def in buttonDefs do
-		local b = Ui.button({
-			Name = def.id, text = def.label, fill = def.fill, size = 16, minSize = 56,
+		local face = Ui.button({
+			Name = def.id, label = def.label, variant = def.variant, icon = def.icon, layout = "stack", width = 60, height = 60, minSize = 56,
+			radius = Theme.radius.normal, elevation = 2,
 			onClick = function()
-				Audio.play("uiClick", 0.7)
 				local h = buttonHandlers[def.id]
 				if h then
 					h()
 				end
 			end,
-		}, f)
-		local dot = Ui.frame({ Name = "Dot", Size = UDim2.fromOffset(16, 16), Position = UDim2.new(1, -4, 0, 4), AnchorPoint = Vector2.new(1, 0), BackgroundColor3 = Ui.rgb(C.bad), Visible = false, ZIndex = 4 }, b)
-		Ui.pill(dot)
-		Ui.stroke(dot, 2, C.ink)
-		els.buttons[def.id] = { button = b, dot = dot }
+		}, blk.inner)
+		local holder = face.Parent
+		holder.AnchorPoint = Vector2.new(0.5, 0.5)
+		local badge = Ui.badge(face)
+		els.buttons[def.id] = { button = face, holder = holder, badge = badge }
 	end
 end
 
 ------------------------------------------------------------------------ layout
 function Hud.applyLayout(info: Layout.Info, rects: Layout.Hud)
 	layoutInfo, hudRects = info, rects
-	place(els.coins, rects.coins)
-	place(els.goal, rects.goal)
-	place(els.flock, rects.flock)
-	place(els.pen, rects.pen)
-	place(els.meter, rects.paint)
-	els.side.Position = UDim2.fromOffset(rects.side.x, rects.side.y)
-	els.side.Size = UDim2.fromOffset(rects.side.w, rects.side.h)
+	local z = Layout.hudSizes(info)
+
+	-- coins: the pill at the block origin, the sub-pill hanging below it
+	setBlock(els.coinsBlock, rects.coins)
+	centre(els.pill, 0, 0, rects.pill.w, rects.pill.h)
+	local coinSize = if info.form == "phone" then 44 else 52
+	els.coinIcon.Size = UDim2.fromOffset(coinSize, coinSize)
+	if els.coinGlow then
+		els.coinGlow.Size = UDim2.fromOffset(coinSize * 1.7, coinSize * 1.7)
+	end
+	setLabelCap(els.amount, typeSize("display"))
+	centre(els.incomeHolder, rects.income.x - rects.coins.x, rects.income.y - rects.coins.y, rects.income.w, rects.income.h)
+	setLabelCap(els.income, if info.form == "phone" then (if info.landscape then 14 else 15) else 16)
+
+	-- goal card
+	setBlock(els.goalBlock, rects.goal)
+	centre(els.goalHolder, 0, 0, rects.goal.w, rects.goal.h)
+	els.goalText.TextSize = typeSize("bodyL")
+
+	-- chips
+	setBlock(els.flockBlock, rects.flock)
+	centre(els.flockHolder, 0, 0, rects.flock.w, rects.flock.h)
+	setLabelCap(els.flockText, if info.form == "phone" then 15 else 16)
+	setBlock(els.penBlock, rects.pen)
+	centre(els.penHolder, 0, 0, rects.pen.w, rects.pen.h)
+	setLabelCap(els.penText, if info.form == "phone" then 15 else 16)
+
+	-- paint meter
+	setBlock(els.meterBlock, rects.paint)
+	els.meterBar.frame.Position = UDim2.fromOffset(0, rects.paint.h - 18)
+	setLabelCap(els.meterName, typeSize("heading"))
+
+	-- side buttons
+	setBlock(els.sideBlock, rects.side)
 	for i, def in buttonDefs do
 		local col, row = Layout.sideCell(i, #buttonDefs, rects.sideCols)
-		local b = els.buttons[def.id].button
-		b.Size = UDim2.fromOffset(rects.sideSize, rects.sideSize)
-		b.Position = UDim2.fromOffset(col * (rects.sideSize + rects.sideGap), row * (rects.sideSize + rects.sideGap))
+		local b = els.buttons[def.id]
+		centre(b.holder, col * (rects.sideSize + rects.sideGap), row * (rects.sideSize + rects.sideGap), rects.sideSize, rects.sideSize)
 	end
+	if hudHidden then
+		Hud.setHidden(true, true)
+	end
+	_ = z
 end
 
--- Rebirth stays muted until the player can afford it, then lights up.
+------------------------------------------------------------------------ side buttons
+local function startRebirthLoops(face: any)
+	for _, h in rebirthLoops do
+		h:cancel(false)
+	end
+	rebirthLoops = {
+		Motion.breathe(face, { glow = C.gold }),
+		Motion.shine(face, { period = 3.3 }),
+	}
+end
+
+-- Rebirth stays grey until the player can afford it, then turns gold, breathes and shines.
 local function refreshRebirthButton()
 	local state = ClientState.get()
 	local b = els.buttons and els.buttons.rebirth
@@ -167,15 +340,30 @@ local function refreshRebirthButton()
 		return
 	end
 	local ready = PanelModels.rebirth(state, Config.Economy, Deps.rebirthCosts).canAfford
-	if els.rebirthReady ~= ready then
-		els.rebirthReady = ready
-		local fill = if ready then REBIRTH_READY else REBIRTH_QUIET
-		b.button.BackgroundColor3 = Ui.rgb(fill)
-		b.button.TextColor3 = Ui.rgb(Theme.textOn(fill))
-		local outline = b.button:FindFirstChildOfClass("UIStroke")
-		if outline then
-			outline.ApplyStrokeMode = if Theme.textOn(fill) == C.ink then Enum.ApplyStrokeMode.Border else Enum.ApplyStrokeMode.Contextual
+	if els.rebirthReady == ready then
+		return
+	end
+	local first = els.rebirthReady == nil
+	els.rebirthReady = ready
+	local face = b.button
+	if ready then
+		if first then
+			Ui.setVariant(face, "gold")
+			startRebirthLoops(face)
+		else
+			Ui.setVariant(face, "gold", 0.3)
+			Motion.pop(face):onDone(function()
+				if els.rebirthReady then
+					startRebirthLoops(face)
+				end
+			end)
 		end
+	else
+		for _, h in rebirthLoops do
+			h:cancel(false)
+		end
+		rebirthLoops = {}
+		Ui.setVariant(face, "disabled")
 	end
 end
 
@@ -187,10 +375,82 @@ function Hud.onButton(id: string, fn: () -> ())
 	buttonHandlers[id] = fn
 end
 
+-- Badge on a side button. Daily also breathes with a teal glow while it is claimable.
 function Hud.setBadge(id: string, on: boolean)
-	local b = els.buttons[id]
-	if b then
-		b.dot.Visible = on
+	local b = els.buttons and els.buttons[id]
+	if not b then
+		return
+	end
+	b.badge.show(on)
+	if id == "daily" then
+		if on and not dailyBreathe then
+			dailyBreathe = Motion.breathe(b.button, { glow = C.buttonAlt })
+		elseif not on and dailyBreathe then
+			dailyBreathe:cancel(false)
+			dailyBreathe = nil
+		end
+	end
+end
+
+-- The coins pill's coin icon: where coin flights land and punch (Panels get it through hooks.coinsTarget).
+function Hud.coinsTarget(): GuiObject?
+	return els.coinIcon
+end
+
+------------------------------------------------------------------------ hide and show
+-- Fades every HUD block out (cinematics) or back in staggered 40 ms: coins, goal, chips, side buttons. The paint
+-- meter simply stays hidden while the HUD is hidden. Side buttons also slide 24 px to the left.
+function Hud.setHidden(hidden: boolean, instant: boolean?)
+	if not els.coinsBlock then
+		return
+	end
+	local was = hudHidden
+	hudHidden = hidden
+	if was == hidden and not instant then
+		return
+	end
+	for _, blk in blocks do
+		if blk ~= els.meterBlock then
+			local g = blk.group
+			local isSide = blk == els.sideBlock
+			local away = UDim2.new(blk.base.X.Scale, blk.base.X.Offset - 24, blk.base.Y.Scale, blk.base.Y.Offset)
+			Motion.cancelAll(g)
+			if hidden then
+				if instant then
+					g.GroupTransparency = 1
+					g.Visible = false
+					if isSide then
+						g.Position = away
+					end
+				else
+					Motion.tween(g, 0.2, "exit", { GroupTransparency = 1 }):onDone(function()
+						if hudHidden then
+							g.Visible = false
+						end
+					end)
+					if isSide then
+						Motion.tween(g, 0.2, "exit", { Position = away })
+					end
+				end
+			else
+				g.Visible = true
+				local delay = (blk.order - 1) * 0.04
+				if instant then
+					g.GroupTransparency = 0
+					g.Position = blk.base
+				else
+					if isSide then
+						g.Position = away
+						Motion.tween(g, 0.24, "decel", { Position = blk.base }, delay)
+					end
+					Motion.tween(g, 0.2, "standard", { GroupTransparency = 0 }, delay)
+				end
+			end
+		end
+	end
+	if hidden then
+		els.meterBlock.group.Visible = false
+		els.meterShown = false
 	end
 end
 
@@ -200,16 +460,23 @@ function Hud.onGoalChanged(fn: (Goals.Goal) -> ())
 	fn(goal)
 end
 
--- Three quick pulses on the goal card (first tame: draws the eye to the new goal).
+-- Three quick punches on the goal card (first tame: draws the eye to the new goal).
 function Hud.pulseGoal()
-	task.spawn(function()
-		for _ = 1, 3 do
-			Ui.tween(els.goalScale, 0.14, { Scale = 1.15 })
-			task.wait(0.16)
-			Ui.tween(els.goalScale, 0.2, { Scale = 1 }, Enum.EasingStyle.Back)
-			task.wait(0.3)
-		end
-	end)
+	local holder = els.goalHolder
+	for i = 0, 2 do
+		task.delay(i * 0.45, function()
+			Motion.punch(holder, 0.1)
+		end)
+	end
+	if Assets.has("glow_ring") then
+		local ring = Ui.glowRing(holder, C.gold, 1.12)
+		local target, prop = Ui.ringTransparency(ring)
+		local t: any = target
+		t[prop] = 0.5
+		task.delay(1.5, function()
+			ring:Destroy()
+		end)
+	end
 end
 
 function Hud.currentGoal(): Goals.Goal
@@ -225,6 +492,71 @@ local function goalCtx(): Goals.Ctx
 	}
 end
 
+local function goalTextFor(g: Goals.Goal): string
+	local template = (Copy.goals :: any)[g.id] or ""
+	return Copy.render(template, g.params, function(_: string, v: any): string
+		if type(v) == "number" then
+			return Format.coins(v)
+		end
+		return tostring(v)
+	end)
+end
+
+-- Icon tile, accent strip, text and progress for a goal.
+local function applyGoalVisuals(g: Goals.Goal)
+	local style = HudModel.goalStyle(g.id)
+	local accent = (Theme.grad :: any)[style.accent]
+	local old = els.goalTile:FindFirstChild("Icon")
+	if old then
+		old:Destroy()
+	end
+	local icon = Ui.icon(style.icon, 34, accent.top, els.goalTile)
+	icon.AnchorPoint = Vector2.new(0.5, 0.5)
+	icon.Position = UDim2.fromScale(0.5, 0.5)
+	icon.ZIndex = 5
+	els.goalAccent.BackgroundColor3 = Ui.rgb(accent.top)
+	els.goalText.Text = goalTextFor(g)
+	if g.progress ~= nil then
+		els.goalBar.frame.Visible = true
+		els.goalBar.set(math.clamp(g.progress, 0, 1), false)
+	else
+		els.goalBar.frame.Visible = false
+	end
+	local check = els.goalTile:FindFirstChild("Check")
+	if check then
+		check:Destroy()
+	end
+end
+
+-- The old goal was finished: flash the bar, pop a check over the tile, burst confetti, then slide the card out
+-- to the left and the new goal in.
+local function playGoalComplete()
+	goalAnimating = true
+	local bar = els.goalBar
+	if bar.frame.Visible then
+		bar.set(1, true)
+		bar.flashSegment(1)
+	end
+	local check = Ui.icon("check", 34, C.good, els.goalTile)
+	check.Name = "Check"
+	check.AnchorPoint = Vector2.new(0.5, 0.5)
+	check.Position = UDim2.fromScale(0.5, 0.5)
+	check.ZIndex = 8
+	Motion.pop(check)
+	Motion.confetti(screenCentre(els.goalFace), 14, { Theme.grad.good.top, Theme.grad.gold.top, C.white })
+	Audio.play("goalDone", 0.6)
+	task.delay(0.6, function()
+		local group = els.goalBlock.group
+		local dist = hudRects.goal.w + 40
+		Motion.slideOut(group, "left", function()
+			group.Position = els.goalBlock.base
+			applyGoalVisuals(goal)
+			Motion.slideIn(group, "left", { distance = dist, dur = 0.32 })
+			goalAnimating = false
+		end, { distance = dist, dur = 0.22 })
+	end)
+end
+
 local function refreshGoal()
 	local state = ClientState.get()
 	if not state then
@@ -232,27 +564,29 @@ local function refreshGoal()
 	end
 	local next = Goals.current(state, goalCtx())
 	local changed = next.id ~= goal.id or (next.params and goal.params and (next.params :: any).island ~= (goal.params :: any).island)
-	local template = (Copy.goals :: any)[next.id] or ""
-	els.goalText.Text = Copy.render(template, next.params, function(name: string, v: any): string
-		if type(v) == "number" then
-			return Format.coins(v)
-		end
-		return tostring(v)
-	end)
-	if next.progress ~= nil then
-		els.goalBar.Visible = true
-		Ui.tween(els.goalFill, 0.2, { Size = UDim2.fromScale(math.clamp(next.progress, 0, 1), 1) })
-	else
-		els.goalBar.Visible = false
-	end
 	goal = next
 	if changed then
+		local firstShow = not goalInitialised
+		goalInitialised = true
 		goalShownAt = os.clock()
-		Ui.tween(els.goalScale, 0.12, { Scale = 1.08 }).Completed:Once(function()
-			Ui.tween(els.goalScale, 0.2, { Scale = 1 }, Enum.EasingStyle.Back)
-		end)
+		if firstShow or goalAnimating or not els.goalBlock.group.Visible then
+			if not goalAnimating then
+				applyGoalVisuals(goal)
+			end
+		else
+			playGoalComplete()
+		end
 		for _, fn in goalListeners do
 			fn(goal)
+		end
+	elseif not goalAnimating then
+		goalInitialised = true
+		els.goalText.Text = goalTextFor(goal)
+		if goal.progress ~= nil then
+			els.goalBar.frame.Visible = true
+			els.goalBar.set(math.clamp(goal.progress, 0, 1), true)
+		else
+			els.goalBar.frame.Visible = false
 		end
 	end
 	-- GoalCardSeen (Analytics.Funnel step 7): once the one-line card has been up for 2 s after income started,
@@ -270,6 +604,17 @@ local function refreshGoal()
 end
 
 ------------------------------------------------------------------------ chips
+local function setPenPulse(on: boolean)
+	if on and not penPulse then
+		els.penPulseOverlay.BackgroundTransparency = 0.75
+		penPulse = Motion.loop(els.penPulseOverlay, 0.5, "sine", { BackgroundTransparency = 0.45 }, true)
+	elseif not on and penPulse then
+		penPulse:cancel(false)
+		penPulse = nil
+		els.penPulseOverlay.BackgroundTransparency = 1
+	end
+end
+
 local function refreshPen()
 	local state = ClientState.get()
 	if not state then
@@ -277,14 +622,59 @@ local function refreshPen()
 	end
 	local v = HudModel.pen(#state.pen, state.penCapacity or 0)
 	els.penText.Text = if v.full then Copy.hud.penFull else Copy.render(Copy.hud.pen, { count = v.count, cap = v.cap })
-	Ui.tween(els.penFill, 0.2, { Size = UDim2.fromScale(v.ratio, 1) })
-	els.penFill.BackgroundColor3 = Ui.rgb(if v.full then C.bad else C.buttonAlt)
-	els.pen.BackgroundColor3 = Ui.rgb(if v.full then 0x7A2236 else C.panel)
+	els.penBar.set(v.ratio, true)
+	if els.penFull ~= v.full then
+		Ui.setVariant(els.penFace, if v.full then "bad" else "surface", 0.2)
+		els.penBar.setVariant(if v.full then "bad" else "buttonAlt")
+		setPenPulse(v.full)
+		penShakeAt = os.clock()
+	end
 	els.penFull = v.full
+	if lastPenCount ~= nil and v.count > lastPenCount then
+		Motion.punch(els.penHolder, 0.1)
+		Motion.floatText(screenCentre(els.penHolder), "+1", Theme.grad.good.top)
+	end
+	lastPenCount = v.count
 end
 
 function Hud.setFlock(phase: string, phaseEndsAt: number, nextFlockAt: number)
 	flock.phase, flock.phaseEndsAt, flock.nextFlockAt = phase, phaseEndsAt, nextFlockAt
+end
+
+local function setFlockMode(mode: string)
+	if mode == flockMode then
+		return
+	end
+	local was = flockMode
+	flockMode = mode
+	local face = els.flockFace
+	if flockShine then
+		flockShine:cancel(false)
+		flockShine = nil
+	end
+	els.flockBar.frame.Visible = mode == "Active"
+	if mode == "Active" then
+		Ui.setVariant(face, "flock")
+		Ui.tintIcon(els.flockIcon, C.inkText)
+		flockTotal = 0
+		flockShine = Motion.shine(face, { period = 2 })
+		Motion.pop(els.flockHolder)
+		Motion.confetti(screenCentre(els.flockHolder), 20, { Theme.grad.flock.top, Theme.grad.gold.top, C.white })
+	elseif mode == "Warning" then
+		flockWarnPhase = -1
+		Ui.tintIcon(els.flockIcon, C.white)
+	else
+		Ui.setVariant(face, "surface")
+		Ui.tintIcon(els.flockIcon, C.flock)
+		els.flockText.TextColor3 = Ui.rgb(C.flock)
+		local st = els.flockText:FindFirstChildOfClass("UIStroke")
+		if st then
+			st.Enabled = true
+		end
+		if was == "Active" then
+			Motion.punch(els.flockHolder, 0.1)
+		end
+	end
 end
 
 local function refreshFlock()
@@ -300,70 +690,127 @@ local function refreshFlock()
 		text = Copy.hud.flockUnknown
 	end
 	els.flockText.Text = text
-	local fill = if v.mode == "Active" then C.flock elseif v.mode == "Warning" then 0xC8374B else C.panel
-	els.flock.BackgroundColor3 = Ui.rgb(fill)
-	els.flockText.TextColor3 = Ui.rgb(if v.mode == "Active" then C.ink else C.flock)
-	-- ink text on the gold fill must not carry the ink outline, or the glyphs blot together
-	local outline = els.flockText:FindFirstChildOfClass("UIStroke")
-	if outline then
-		outline.Enabled = v.mode ~= "Active"
+	setFlockMode(v.mode)
+	if v.mode == "Active" then
+		flockTotal = math.max(flockTotal, v.seconds)
+		els.flockBar.set(HudModel.flockRatio(v.seconds, flockTotal), false)
+	elseif v.mode == "Warning" then
+		-- a shake and a tick every second of the last ten
+		if v.seconds ~= flockSecondsShown then
+			Motion.shake(els.flockIcon, { amplitude = 3, flash = false })
+			Audio.play("flockTick", 0.5)
+		end
 	end
-	els.flockMode = v.mode
+	flockSecondsShown = v.seconds
 end
 
 ------------------------------------------------------------------------ coin burst
--- fx coins fly from a screen fraction (default centre) to the counter.
-function Hud.coinBurst(count: number, fromFraction: Vector2?)
+-- Coins fly from a screen fraction (default centre), or from a screen pixel position when the caller knows it (the
+-- tamed creature), to the coin icon. Each arrival wobbles the icon.
+function Hud.coinBurst(count: number, fromFraction: Vector2?, fromScreenPos: Vector2?)
 	if not layoutInfo then
 		return
 	end
-	local from = fromFraction or Vector2.new(0.5, 0.5)
-	local sx, sy = layoutInfo.viewW * from.X, layoutInfo.viewH * from.Y
-	local target = Vector2.new(hudRects.coins.x + 32, hudRects.coins.y + 28)
-	for i = 1, count do
-		local coin = Ui.coin(26, els.fx)
-		coin.AnchorPoint = Vector2.new(0.5, 0.5)
-		local angle = math.random() * math.pi * 2
-		local radius = 30 + math.random() * 50
-		coin.Position = UDim2.fromOffset(sx, sy)
-		coin.Size = UDim2.fromOffset(4, 4)
-		task.delay((i - 1) * 0.03, function()
-			Ui.tween(coin, 0.22, { Position = UDim2.fromOffset(sx + math.cos(angle) * radius, sy + math.sin(angle) * radius), Size = UDim2.fromOffset(26, 26) }, Enum.EasingStyle.Quad)
-			task.wait(0.26)
-			local tw = Ui.tween(coin, 0.45 + math.random() * 0.15, { Position = UDim2.fromOffset(target.X, target.Y), Size = UDim2.fromOffset(14, 14) }, Enum.EasingStyle.Quad, Enum.EasingDirection.In)
-			tw.Completed:Once(function()
-				coin:Destroy()
-				Ui.tween(els.coinIcon, 0.06, { Size = UDim2.fromOffset(46, 46) }).Completed:Once(function()
-					Ui.tween(els.coinIcon, 0.12, { Size = UDim2.fromOffset(40, 40) })
-				end)
-			end)
-		end)
+	local from = fromScreenPos
+	if not from then
+		local f = fromFraction or Vector2.new(0.5, 0.5)
+		from = Vector2.new(layoutInfo.viewW * layoutInfo.scale * f.X, layoutInfo.viewH * layoutInfo.scale * f.Y)
 	end
+	Motion.flyTo(from :: Vector2, els.coinIcon, "coin", count, {
+		onArrive = function()
+			local sc = Motion.scaleOf(els.coinIcon)
+			sc.Scale = 1.25
+			Motion.spring(sc, "Scale", 1, "wobble")
+		end,
+	})
 	Audio.play("coinBurst", 0.9)
 end
 
 ------------------------------------------------------------------------ per-frame
 local acc = 0
 
-local function frame(dt: number)
-	-- coins counter
-	local shown = HudModel.stepCoins(coinDisplay, ClientState.coinsNow(), dt)
-	local text = Format.coins(shown)
-	if shown > lastShown then
-		local st = ClientState.get()
-		if st and (st.incomePerSecond or 0) > 0 then
-			-- soft tick as income lands; Audio limits it to once every 2 s
-			Audio.play("penIncomeTick", Sounds.volumes.penIncomeTick, 2)
+local function flashAmount(hex: number)
+	els.amountGradient.Enabled = false
+	els.amount.TextColor3 = Ui.rgb(hex)
+	task.delay(0.15, function()
+		els.amount.TextColor3 = Color3.new(1, 1, 1)
+		els.amountGradient.Enabled = true
+	end)
+end
+
+local function startRoll(kind: string, target: number)
+	if rolling then
+		rolling:cancel(false)
+	end
+	local from = coinDisplay.shown
+	if kind == "spend" then
+		flashAmount(Theme.grad.bad.top)
+		local p = screenCentre(els.pill)
+		Motion.floatText(p, "-" .. Format.coins(from - target), Theme.grad.bad.top, { down = true })
+	end
+	local h = Motion.countTo(els.amount, from, target, if kind == "spend" then 0.35 else nil, Format.coins)
+	rolling = h
+	h:onDone(function()
+		if rolling == h then
+			rolling = nil
+			coinDisplay.shown = ClientState.coinsNow()
+			lastCoinText = els.amount.Text
 		end
+	end)
+end
+
+local function updateCoins(dt: number)
+	local target = ClientState.coinsNow()
+	if not hudReady then
+		if not ClientState.isReady() then
+			return
+		end
+		hudReady = true
+		coinDisplay.shown = target
+		prevCoinTarget = target
+	end
+	local st = ClientState.get()
+	local rate = if st then (st.incomePerSecond or 0) else 0
+	local change = HudModel.classifyCoinChange(prevCoinTarget or target, target, dt, rate)
+	prevCoinTarget = target
+	if change == "gain" or change == "spend" then
+		startRoll(change, target)
+	end
+	if rolling then
+		return
+	end
+	local shown = HudModel.stepCoins(coinDisplay, target, dt)
+	local text = Format.coins(shown)
+	if shown > lastShown and rate > 0 then
+		-- soft tick as income lands; Audio limits it to once every 2 s
+		Audio.play("penIncomeTick", Sounds.volumes.penIncomeTick, 2)
 	end
 	lastShown = shown
 	if text ~= lastCoinText then
 		lastCoinText = text
 		els.amount.Text = text
 	end
-	els.amountScale.Scale = 1 + 0.14 * coinDisplay.punch
+end
 
-	-- paint meter on the aimed creature
+local function showMeter(on: boolean)
+	local g = els.meterBlock.group
+	if on == els.meterShown then
+		return
+	end
+	els.meterShown = on
+	if on then
+		g.Visible = true
+		Motion.slideIn(g, "bottom", { distance = 12, dur = 0.18 })
+	else
+		Motion.tween(g, 0.2, "exit", { GroupTransparency = 1 }):onDone(function()
+			if not els.meterShown then
+				g.Visible = false
+			end
+		end)
+	end
+end
+
+local function updateMeter(dt: number)
 	local target = BlasterLink.getAimTarget()
 	local paint: number? = nil
 	if target then
@@ -371,28 +818,61 @@ local function frame(dt: number)
 		paint = if type(p) == "number" then p else 0
 	end
 	HudModel.stepMeter(meter, paint, dt)
-	els.meter.Visible = meter.visible
-	if meter.visible then
-		els.meterFill.Size = UDim2.fromScale(meter.fill, 1)
-		if target then
+	showMeter(meter.visible and not hudHidden)
+	if not meter.visible then
+		els.meterTarget = nil
+		return
+	end
+	if target then
+		if els.meterTarget ~= target then
+			-- a new creature: set its name, tier colours and segments without any hit flash
+			els.meterTarget = target
 			local rarity = target:GetAttribute(Deps.World.CreatureAttributes.Rarity)
-			local colour = Deps.rarityColour(rarity) or C.white
-			els.meterFill.BackgroundColor3 = Ui.rgb(colour)
+			local rid = if type(rarity) == "string" and (Theme.rarity :: any)[rarity] then rarity else "Common"
 			local cid = target:GetAttribute(Deps.World.CreatureAttributes.CreatureId)
 			local def = if type(cid) == "string" then Config.CreatureById[cid] else nil
+			local rdef = Config.RarityById[rid]
 			els.meterName.Text = if def then def.displayName else ""
-			els.meterName.TextColor3 = Ui.rgb(colour)
+			els.meterTier.Text = if rdef then rdef.displayName else rid
+			els.meterTier.TextColor3 = Ui.rgb(Theme.rarityText(rid))
+			Ui.setVariant(els.meterChipFace, "rarityDeep:" .. rid)
+			els.meterTier.TextColor3 = Ui.rgb(Theme.rarityText(rid)) -- setVariant recolours the label for contrast: put the tier colour back
+			els.meterBar.setVariant("rarity:" .. rid)
+			els.meterSegments = HudModel.segments(if rdef then rdef.hitsToTame else 1)
+			els.meterBar.setSegments(els.meterSegments)
+			els.meterFilled = HudModel.filledSegments(meter.fill, els.meterSegments)
+		end
+		local filled = HudModel.filledSegments(paint or 0, els.meterSegments)
+		if filled > els.meterFilled then
+			for i = els.meterFilled + 1, filled do
+				els.meterBar.flashSegment(i)
+			end
+			Motion.punch(els.meterBlock.inner, 0.06)
+			if filled >= els.meterSegments then
+				els.meterBar.flashSegment(els.meterSegments) -- full: the bar flashes white
+			end
+		end
+		els.meterFilled = filled
+	end
+	els.meterBar.set(meter.fill, false)
+end
+
+local function frame(dt: number)
+	updateCoins(dt)
+	updateMeter(dt)
+
+	-- flock warning: alternate bad and gold at 2 Hz
+	if flockMode == "Warning" then
+		local phase = HudModel.warningPhase(os.clock())
+		if phase ~= flockWarnPhase then
+			flockWarnPhase = phase
+			Ui.setVariant(els.flockFace, if phase == 1 then "bad" else "gold")
 		end
 	end
-
-	-- flock pulse
-	if els.flockMode == "Warning" then
-		els.flockScale.Scale = 1 + 0.08 * math.abs(math.sin(os.clock() * 7))
-	elseif els.flockMode == "Active" and els.flockScale.Scale ~= 1 then
-		els.flockScale.Scale = 1
-	end
-	if els.penFull then
-		els.pen.BackgroundColor3 = Ui.rgb(Theme.lerpHex(0x7A2236, 0xB8344F, 0.5 + 0.5 * math.sin(os.clock() * 5)))
+	-- pen full: the icon shakes once every 4 s
+	if els.penFull and os.clock() - penShakeAt >= 4 then
+		penShakeAt = os.clock()
+		Motion.shake(els.penIcon, { amplitude = 4, flash = false })
 	end
 
 	acc += dt
@@ -405,18 +885,30 @@ local function frame(dt: number)
 end
 
 function Hud.init(root: Instance)
-	els.fx = Ui.make("Frame", { Name = "Fx", BackgroundTransparency = 1, Size = UDim2.fromScale(1, 1), ZIndex = 9 }, root)
 	buildCoins(root)
 	buildGoal(root)
 	buildChips(root)
 	buildMeter(root)
 	buildSide(root)
 
+	-- permanent slow shine on the premium entry point; it never breathes, so it does not compete with Daily
+	Motion.shine(els.buttons.shop.button, { period = 5 })
+
 	local function onState()
 		local state = ClientState.get()
-		if state then
-			els.income.Text = if state.incomePerSecond > 0 then Copy.render(Copy.hud.income, { rate = Format.rate(state.incomePerSecond) }) else ""
+		if not state then
+			return
 		end
+		local rate = state.incomePerSecond or 0
+		els.incomeHolder.Visible = rate > 0
+		if rate > 0 then
+			els.income.Text = Copy.render(Copy.hud.incomeShort, { rate = Format.rate(rate) })
+		end
+		if rate > lastIncome and lastIncome > 0 then
+			Motion.punch(els.incomeHolder, 0.12)
+			Motion.floatText(screenCentre(els.incomeHolder), Copy.render(Copy.hud.incomeShort, { rate = Format.rate(rate - lastIncome) }), Theme.grad.good.top)
+		end
+		lastIncome = rate
 	end
 	ClientState.onChanged("incomePerSecond", onState)
 	ClientState.onChanged("pen", refreshPen)

@@ -96,4 +96,65 @@ function HudModel.stepMeter(m: Meter, paint: number?, dt: number): Meter
 	return m
 end
 
+------------------------------------------------------------------------ coin change classification
+-- Tells a discrete jump (tame, daily, sell: roll the counter) from passive income (keep ticking) and from a spend.
+-- A gain counts when it is at least 1 percent of the balance (and 1 coin) and clearly more than a frame of income.
+export type CoinChange = "gain" | "spend" | "tick" | "none"
+function HudModel.classifyCoinChange(prevTarget: number, target: number, dt: number, rate: number): CoinChange
+	local delta = target - prevTarget
+	if delta < 0 then
+		return if -delta >= 1 then "spend" else "none"
+	end
+	if delta == 0 then
+		return "none"
+	end
+	if delta >= math.max(1, prevTarget * 0.01) and delta > math.max(rate, 0) * math.max(dt, 0) * 3 + 0.5 then
+		return "gain"
+	end
+	return "tick"
+end
+
+------------------------------------------------------------------------ goal card
+-- Icon (Assets key) and accent colour token per goal id: tame green, buy violet, unlock teal, rebirth gold.
+HudModel.goalStyles = {
+	FirstTame = { icon = "paint", accent = "good" },
+	Tame3 = { icon = "paint", accent = "good" },
+	BuyUpgrade = { icon = "plus", accent = "button" },
+	PenSpace = { icon = "pen", accent = "button" },
+	Ladder = { icon = "arrow_up", accent = "buttonAlt" },
+	RangeFor = { icon = "blaster", accent = "button" },
+	SaveFor = { icon = "coin_outline", accent = "buttonAlt" },
+	UnlockReady = { icon = "lock", accent = "buttonAlt" },
+	Rebirth = { icon = "rebirth", accent = "gold" },
+	Explore = { icon = "star", accent = "good" },
+} :: { [string]: { icon: string, accent: string } }
+
+function HudModel.goalStyle(id: string): { icon: string, accent: string }
+	return HudModel.goalStyles[id] or HudModel.goalStyles.Explore
+end
+
+------------------------------------------------------------------------ paint meter
+-- Segments = hits to tame (1 to 8). Filled segments for a paint fraction.
+function HudModel.segments(hitsToTame: number?): number
+	return math.clamp(math.floor(hitsToTame or 1), 1, 8)
+end
+
+function HudModel.filledSegments(paint: number, segments: number): number
+	return math.clamp(math.floor(math.clamp(paint, 0, 1) * segments + 1e-6), 0, segments)
+end
+
+------------------------------------------------------------------------ flock chip
+-- Warning colours alternate at 2 Hz: returns 0 or 1.
+function HudModel.warningPhase(now: number): number
+	return math.floor(now * 4) % 2
+end
+
+-- Share of the Golden Flock time left (for the draining bar). `total` is the longest time seen this flock.
+function HudModel.flockRatio(seconds: number, total: number): number
+	if total <= 0 then
+		return 0
+	end
+	return math.clamp(seconds / total, 0, 1)
+end
+
 return HudModel

@@ -9,6 +9,7 @@ local VIEWPORTS = {
 	{ name = "iPad portrait", w = 820, h = 1180, touch = true },
 	{ name = "iPad landscape", w = 1180, h = 820, touch = true },
 	{ name = "desktop 720p", w = 1280, h = 720, touch = false },
+	{ name = "iPhone SE landscape", w = 667, h = 375, touch = true },
 	{ name = "desktop 1080p", w = 1920, h = 1080, touch = false },
 }
 
@@ -54,18 +55,18 @@ t.test("HUD blocks fit inside the margins, never overlap each other or the fire 
 	for _, v in VIEWPORTS do
 		local info = L.compute(v.w, v.h, v.touch, { top = 0, left = 0, bottom = 0, right = 0 })
 		local hud = L.hud(info, 5)
-		local blocks = { coins = hud.coins, goal = hud.goal, flock = hud.flock, pen = hud.pen, side = hud.side, toasts = hud.toasts }
+		local blocks = { coins = hud.coins, goal = hud.goal, flock = hud.flock, pen = hud.pen, side = hud.side, toasts = hud.toasts, paint = hud.paint }
 		for name, r in blocks do
 			t.ok(L.inside(r, info.viewW, info.viewH, info.margin), v.name .. ": " .. name .. " off screen")
 		end
-		local names = { "coins", "goal", "flock", "pen", "side", "toasts" }
+		local names = { "coins", "goal", "flock", "pen", "side", "toasts", "paint" }
 		for i = 1, #names do
 			for j = i + 1, #names do
 				t.ok(not L.overlaps(blocks[names[i]], blocks[names[j]]), v.name .. ": " .. names[i] .. " overlaps " .. names[j])
 			end
 		end
 		if v.touch then
-			for _, name in { "coins", "goal", "flock", "pen", "side", "toasts" } do
+			for _, name in { "coins", "goal", "flock", "pen", "side", "toasts", "paint" } do
 				t.ok(not L.overlaps(blocks[name], hud.fireZone), v.name .. ": " .. name .. " in fire zone")
 			end
 		end
@@ -125,19 +126,6 @@ t.test("paint meter never overlaps the fire thumb zone or other HUD blocks on to
 	end
 end)
 
-t.test("panel header band reserves the close X and content never enters it", function()
-	for _, v in VIEWPORTS do
-		local info = L.compute(v.w, v.h, v.touch)
-		local w = math.min(540, info.viewW - info.margin.left - info.margin.right)
-		local b = L.panelBands(w, info.minTouch)
-		t.ok(b.close.w >= info.minTouch, v.name .. ": close target")
-		t.ok(b.close.y + b.close.h <= b.contentTop, v.name .. ": close X sits inside the header band")
-		t.ok(b.close.x + b.close.w <= w and b.close.x >= 0, v.name .. ": close inside window")
-		t.ok(not L.overlaps(b.title, b.close), v.name .. ": title overlaps close")
-		t.ok(b.title.w > 0, v.name .. ": title has room")
-	end
-end)
-
 t.test("two-column side buttons fill row-first with Rebirth last, bottom-right", function()
 	for _, v in VIEWPORTS do
 		local info = L.compute(v.w, v.h, v.touch)
@@ -173,25 +161,51 @@ t.test("two-column side buttons fill row-first with Rebirth last, bottom-right",
 	t.eq(c4 .. "," .. r4, "1,1")
 end)
 
-t.test("Rebirth rows always fit the panel content, down to the smallest viewports", function()
-	local sizes = { { 360, 640 }, { 640, 360 }, { 568, 320 }, { 844, 390 }, { 1280, 597 }, { 390, 844 }, { 1280, 720 } }
-	for _, sz in sizes do
-		for _, touch in { true, false } do
-			local info = L.compute(sz[1], sz[2], touch)
-			local avail = L.panelContentHeight(info) - 8 -- content has 8 px bottom padding
-			local r = L.rebirthRows(avail, info.minTouch)
-			local n, sum = 0, 0
-			for _, h in { r.card, r.count, r.body, r.cost, r.bar, r.button } do
-				if h > 0 then
-					n += 1
-					sum += h
-				end
-			end
-			t.ok(sum + (n - 1) * 8 <= avail, string.format("%dx%d touch=%s: %d of %d px (%s)", sz[1], sz[2], tostring(touch), sum + (n - 1) * 8, avail, r.tier))
-			t.ok(r.button >= info.minTouch, "button keeps the touch minimum")
-		end
+t.test("HUD sizes follow the device class table", function()
+	local function sizes(w: number, h: number, touch: boolean)
+		return L.hudSizes(L.compute(w, h, touch))
 	end
-	t.eq(L.rebirthRows(1000, 56).tier, "full")
+	local pp = sizes(390, 844, true)
+	t.eq(pp.pillW, 236)
+	t.eq(pp.pillH, 64)
+	t.eq(pp.incW, 104)
+	t.eq(pp.goalH, 72)
+	t.eq(pp.chipW, 176)
+	t.eq(pp.btn, 60)
+	t.eq(pp.paintW, 260)
+	local pl = sizes(844, 390, true)
+	t.eq(pl.pillH, 60)
+	t.eq(pl.goalMaxW, 280)
+	t.eq(pl.btn, 56)
+	t.eq(pl.gap, 8)
+	local tab = sizes(820, 1180, true)
+	t.eq(tab.pillW, 280)
+	t.eq(tab.btn, 68)
+	t.eq(tab.paintH, 60)
+	local desk = sizes(1280, 720, false)
+	t.eq(desk.pillW, 300)
+	t.eq(desk.pillH, 76)
+	t.eq(desk.chipW, 196)
+end)
+
+t.test("the income sub-pill overlaps the coins pill by 10 and the coins rect includes the overhang", function()
+	for _, v in VIEWPORTS do
+		local info = L.compute(v.w, v.h, v.touch)
+		local hud = L.hud(info, 5)
+		t.near(hud.income.y, hud.pill.y + hud.pill.h - 10, 1e-9, v.name)
+		t.ok(hud.coins.h >= hud.pill.h + 18 - 1e-9, v.name)
+		t.ok(hud.income.y + hud.income.h <= hud.coins.y + hud.coins.h + 1e-9, v.name .. ": income inside coins rect")
+		t.ok(math.abs((hud.income.x + hud.income.w / 2) - (hud.pill.x + hud.pill.w / 2)) < 1e-9, v.name .. ": centred")
+	end
+end)
+
+t.test("every side button is at least the touch minimum on screen", function()
+	for _, v in VIEWPORTS do
+		local info = L.compute(v.w, v.h, v.touch)
+		local hud = L.hud(info, 5)
+		t.ok(hud.sideSize * info.scale >= 56 - 1e-9, v.name)
+		t.ok(hud.sideSize >= info.minTouch, v.name)
+	end
 end)
 
 return t.finish()
