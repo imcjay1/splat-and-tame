@@ -112,7 +112,11 @@ function Ui.button(props: { [string]: any }, parent: Instance?): any
 		ZIndex = props.ZIndex or 1,
 	}, parent)
 	Ui.corner(btn, Theme.radius.normal)
-	Ui.stroke(btn, Theme.stroke.thick, Theme.colours.ink)
+	local outline = Ui.stroke(btn, Theme.stroke.thick, Theme.colours.ink)
+	if Theme.textOn(fill) == Theme.colours.ink then
+		-- dark label on a light fill: an ink stroke on the glyphs would blot them out, so outline the border only
+		outline.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+	end
 	if props.size then
 		Ui.make("UITextSizeConstraint", { MaxTextSize = props.size, MinTextSize = math.min(10, props.size) }, btn)
 	end
