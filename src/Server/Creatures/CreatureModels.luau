@@ -14,6 +14,8 @@ export type Prepared = {
 	footOffset: number, -- pivot height above the model's lowest point
 	centreOffset: number, -- model centre height above the pivot (aim point)
 	radius: number,
+	extentX: number, -- oriented bounding box (Model:GetBoundingBox follows the model), studs
+	extentZ: number,
 	height: number,
 	pivotToRoot: CFrame, -- Root pose in pivot space; Root.CFrame = pivotCF * pivotToRoot
 }
@@ -110,6 +112,8 @@ function CreatureModels.measure(model: Model): Prepared
 		footOffset = foot,
 		centreOffset = bbCF.Position.Y - pivot.Position.Y,
 		radius = math.max(bbSize.X, bbSize.Z) * 0.5,
+		extentX = bbSize.X,
+		extentZ = bbSize.Z,
 		height = bbSize.Y,
 		pivotToRoot = pivot:ToObjectSpace(root.CFrame),
 	}

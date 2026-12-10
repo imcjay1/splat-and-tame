@@ -34,6 +34,7 @@ local CreatureFx = require(script.Parent.CreatureFx)
 local CreatureHit = require(script.Parent.CreatureHit)
 local BubbleFx = require(script.Parent.BubbleFx)
 local SkyTakeover = require(script.Parent.SkyTakeover)
+local HeldGuard = require(script.Parent.HeldGuard)
 
 local A = World.CreatureAttributes
 local player = Players.LocalPlayer
@@ -51,6 +52,7 @@ local mouseHeld = false
 local padHeld = false
 local touchInput: InputObject? = nil
 local touchPos = Vector2.zero
+local lastInputAt = os.clock() -- any input event; the touch safety stop reads it
 local lastKind = if UserInputService.TouchEnabled and not UserInputService.KeyboardEnabled then "Touch" else "Mouse"
 local nextFireAt = 0
 local aimUid: string? = nil
@@ -125,6 +127,12 @@ local function wantsToFire(): boolean
 	return mouseHeld or padHeld or touchInput ~= nil
 end
 
+-- Drops every held state. Called for every way a release can be lost: window focus, a text box taking
+-- focus, a GUI swallowing the press, death, reset, or a touch that went quiet.
+local function releaseAll(_reason: string)
+	mouseHeld, padHeld, touchInput = false, false, nil
+end
+
 -- Aim point on a creature: its root plus the model's centre height, measured once per model.
 local function aimPointOf(model: Model, root: BasePart): Vector3
 	local attr = model:GetAttribute("AimHeight")
@@ -177,6 +185,11 @@ local function refreshMeter()
 		return
 	end
 	local paint = aimModel:GetAttribute(A.Paint)
+	-- tamed (full bar), revealed or running away: nothing left to show above its head
+	if (type(paint) == "number" and paint >= 1) or aimModel:GetAttribute("Revealed") == true or aimModel:GetAttribute(A.Fleeing) == true then
+		gui.Enabled = false
+		return
+	end
 	local by = aimModel:GetAttribute(A.PaintedBy)
 	local painter = if type(by) == "number" and by ~= 0 then Players:GetPlayerByUserId(by) else nil
 	local colour = if painter then painter:GetAttribute(World.PlayerAttributes.PaintColour) else nil
@@ -242,6 +255,9 @@ local function watchCreature(model: Instance)
 		else
 			CreatureHit.setFleeing(model, false)
 		end
+		if model == aimModel then
+			refreshMeter()
+		end
 	end)
 	model:GetAttributeChangedSignal(A.Paint):Connect(function()
 		-- confirm a local shot: the server raised this creature's paint shortly after we fired
@@ -265,6 +281,9 @@ local function watchCreature(model: Instance)
 	end)
 	model:GetAttributeChangedSignal("Revealed"):Connect(function()
 		updateHighlight(model)
+		if model == aimModel then
+			refreshMeter()
+		end
 	end)
 	model:GetAttributeChangedSignal(A.PaintedBy):Connect(function()
 		updateHighlight(model)
@@ -381,6 +400,17 @@ local function onRender()
 	if not enabled then
 		return
 	end
+	-- the engine's own button state and the touch object's state beat our flags
+	if mouseHeld and not HeldGuard.mouseStillHeld(mouseHeld, UserInputService:IsMouseButtonPressed(Enum.UserInputType.MouseButton1)) then
+		mouseHeld = false
+	end
+	local ti = touchInput
+	if ti and HeldGuard.stateFinished(ti.UserInputState.Name) then
+		touchInput = nil
+	end
+	if HeldGuard.touchIdleExpired(touchInput ~= nil, lastInputAt, os.clock()) then
+		releaseAll(HeldGuard.Reasons.Idle)
+	end
 	updateAim()
 	if wantsToFire() then
 		local now = os.clock()
@@ -393,7 +423,16 @@ end
 
 -------------------------------------------------------------------------------- input
 local function onInputBegan(input: InputObject, processed: boolean)
-	if processed or not enabled then
+	lastInputAt = os.clock()
+	if processed then
+		-- a GUI took this press (a button, a panel, the jump pad): any hold is over, its release may not reach us
+		local ut = input.UserInputType
+		if (ut == Enum.UserInputType.MouseButton1 or ut == Enum.UserInputType.Touch) and HeldGuard.pressClearsHold(processed) then
+			releaseAll(HeldGuard.Reasons.Gui)
+		end
+		return
+	end
+	if not enabled then
 		return
 	end
 	local t = input.UserInputType
@@ -413,12 +452,14 @@ local function onInputBegan(input: InputObject, processed: boolean)
 end
 
 local function onInputChanged(input: InputObject, _processed: boolean)
+	lastInputAt = os.clock()
 	if input == touchInput then
 		touchPos = Vector2.new(input.Position.X, input.Position.Y) + GuiService:GetGuiInset()
 	end
 end
 
 local function onInputEnded(input: InputObject, _processed: boolean)
+	lastInputAt = os.clock()
 	local t = input.UserInputType
 	if t == Enum.UserInputType.MouseButton1 then
 		mouseHeld = false
@@ -466,13 +507,18 @@ end
 function BlasterController.setEnabled(value: boolean)
 	enabled = value
 	if not value then
-		mouseHeld, padHeld, touchInput = false, false, nil
+		releaseAll(HeldGuard.Reasons.Released)
 		setAim(nil, nil, nil)
 	end
 end
 
 function BlasterController.getAimTarget(): Model?
-	return aimModel
+	-- never hand out a creature that was tamed, destroyed or revealed: the HUD bar would stay up on it
+	local m = aimModel
+	if m and (not m.Parent or not CollectionService:HasTag(m, World.Tags.LiveCreature) or m:GetAttribute("Revealed") == true) then
+		return nil
+	end
+	return m
 end
 
 function BlasterController.start()
@@ -494,6 +540,30 @@ function BlasterController.start()
 	UserInputService.InputBegan:Connect(onInputBegan)
 	UserInputService.InputChanged:Connect(onInputChanged)
 	UserInputService.InputEnded:Connect(onInputEnded)
+	UserInputService.WindowFocusReleased:Connect(function()
+		releaseAll(HeldGuard.Reasons.FocusLost)
+	end)
+	UserInputService.TextBoxFocused:Connect(function()
+		releaseAll(HeldGuard.Reasons.TextBox)
+	end)
+	-- death and reset: a new character means any finger or button held on the old one is over
+	local function watchCharacter(char: Model)
+		releaseAll(HeldGuard.Reasons.Reset)
+		local hum = char:FindFirstChildOfClass("Humanoid") or char:WaitForChild("Humanoid", 10)
+		if hum and hum:IsA("Humanoid") then
+			hum.Died:Connect(function()
+				releaseAll(HeldGuard.Reasons.Died)
+				setAim(nil, nil, nil)
+			end)
+		end
+	end
+	player.CharacterAdded:Connect(watchCharacter)
+	player.CharacterRemoving:Connect(function()
+		releaseAll(HeldGuard.Reasons.Reset)
+	end)
+	if player.Character then
+		task.spawn(watchCharacter, player.Character)
+	end
 	RunService.RenderStepped:Connect(onRender)
 
 	Net.onEvent("TameResult", onTameResult)

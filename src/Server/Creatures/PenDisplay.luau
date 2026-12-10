@@ -121,8 +121,14 @@ local function add(pen: PlayerPen, owned: any)
 	model:SetAttribute("Finish", owned.finish)
 	-- Pen copies only: cap the footprint so a Secret (20 studs wild) does not fill the pen. The wild
 	-- model is a separate clone and keeps full size.
-	local fit = PenFootprint.factor(CreatureModels.measure(model).radius * 2, 0, PenFootprint.MAX_EXTENT)
-	if fit < 1 then
+	-- Measured on the oriented box and capped at its diagonal, so the cap holds at every yaw the pen
+	-- wander turns it to. A second pass catches any rounding or a clamped ScaleTo.
+	for _ = 1, 2 do
+		local m = CreatureModels.measure(model)
+		local fit = PenFootprint.orientedFactor(m.extentX, m.extentZ, PenFootprint.MAX_EXTENT)
+		if fit >= 1 then
+			break
+		end
 		pcall(function()
 			model:ScaleTo(model:GetScale() * fit)
 		end)
@@ -132,7 +138,9 @@ local function add(pen: PlayerPen, owned: any)
 	model:SetAttribute("InPen", true)
 	model:SetAttribute("AuraStrength", PenFootprint.AURA_STRENGTH)
 	local prepared = CreatureModels.measure(model)
-	local x, _, z = Zones.sample(pen.zones, rand, prepared.radius + 1)
+	-- the wander margin and spawn spot use the any-yaw radius, not half the longer side
+	local penRadius = PenFootprint.safeRadius(prepared.extentX, prepared.extentZ)
+	local x, _, z = Zones.sample(pen.zones, rand, penRadius + 1)
 	-- pack models hover by their own RestHover; only other non-walkers are lifted here
 	local airborne = def.movement ~= "Walk" and not VoxelKitAdapter.isPackModel(model)
 	local restHover = model:GetAttribute("RestHover")
@@ -140,7 +148,7 @@ local function add(pen: PlayerPen, owned: any)
 	local y = Placement.pivotY(pen.topY, prepared.footOffset, lift) + (if airborne then 4 + rand() * 3 else 0.05)
 	model:PivotTo(CFrame.new(x, y, z))
 	model:SetAttribute("PenHome", Vector3.new(x, y, z))
-	model:SetAttribute("PenRadius", prepared.radius)
+	model:SetAttribute("PenRadius", penRadius)
 	model:SetAttribute("PenHeight", prepared.height)
 	model:SetAttribute("PenFoot", prepared.footOffset)
 	model:SetAttribute("PenValue", value(owned))
