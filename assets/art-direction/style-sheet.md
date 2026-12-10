@@ -78,11 +78,12 @@ Finishes replace the pack's mutations and layer on any rarity. Built on the pack
 ## 5. Lighting and render setup (turntables and hero shots)
 
 - Engine Eevee, view transform **Standard** (not Filmic or AgX, they wash out flat voxel colours), texture interpolation **Closest** (no filtering).
-- Key: sun, colour `#FFB36B`, strength 3.0, elevation 18 degrees, azimuth 40 degrees to the creature's front-right. Warm sunset.
-- Sky: world gradient from `#7FB8FF` at the zenith to `#FFD9A8` at the horizon, strength 0.85.
+- Key: sun, colour `#FFB36B`, strength 3.6, elevation 18 degrees, azimuth 40 degrees to the creature's front-right. Warm sunset.
+- Sky: default is a pale blue gradient (`blue`) so warm and cream creatures keep contrast; the warm `#7FB8FF` to `#FFD9A8` gradient (`sunset`, strength 0.85) is kept only for Sherbet's approved hero. Decision needed: unify on blue for the shop and hero set.
+- Shading: pale creatures use contrast 0.6 to 0.7 in the recolour ramps and a deeper shade colour (about 20 percent darker); dark fur (Capuchin) is recoloured with the dark_fur option, navy eye pixels stay.
 - Rim: cool area light `#9AD8FF`, back-left, strength 120 W.
 - Floor: a round grass disc `#6FBF5F` (radius about 1.35 times the creature's half-width), soft contact shadow, no reflections.
-- Hero: 3/4 angle, 35 degrees off front, 14 degrees above, 50 mm equivalent, creature fills about 70 percent of frame height, 1024 x 1024 PNG.
+- Hero: 3/4 angle, 35 degrees off front, 14 degrees above, 50 mm equivalent, creature fills about 80 percent of frame height (framing radius uses the xy diagonal x 0.95 so wide ears never clip), 1024 x 1024 PNG.
 - Turntable: 8 frames, 45 degrees apart, same camera height, 1024 px, plus a contact sheet. Safe margin so ears, tails and effects never clip.
 - Phone check: downscale hero to 40 px; the silhouette must still say what it is.
 - Renders that show pack-derived models go in `renders_local/` on the Mac only, never in git.
@@ -93,7 +94,7 @@ Finishes replace the pack's mutations and layer on any rarity. Built on the pack
 - **Folders:** originals in `assets/creatures/original/<Id>/` (in git); anything derived from the pack in `assets/creatures/ours/<Id>/` (git-ignored by `assets/creatures/ours/.gitignore`).
 - **Axes and scale:** Blender +Z up, faces -Y. FBX Y up, faces +Z (as the pack); Roblox faces -Z. Feet on 0, centred on X, pivot under the feet.
 - **Rig:** `Armature`, a root bone `Root` that is never animated, one bone per voxel part, rigid weights 1.0, 30 fps. Part names follow the matching pack rig family so the pack's Voxel Animal Kit drives them.
-- **Clips:** `Idle` (7 to 9 s, loops), `Walk` 0.8 s, `Run` 0.4 s, `Eat` 0.6 to 1.2 s, `Celebrate` 1.0 to 1.5 s, `Spawn` about 0.85 s, plus `Reveal` for Mythic and Secret. Exact names, no prefix.
+- **Clips:** `Idle` (7 to 9 s, loops), `Walk` 0.8 s, `Run` 0.4 s, `Eat` 0.6 to 1.2 s, `Celebrate` 1.0 to 1.5 s, `Spawn` about 0.85 s, plus `Reveal` for Mythic and Secret. Exact names. Blender's FBX export prefixes take names with `Armature|`; strip it on import or accept it in the Kit.
 - **Textures:** 512 px nearest-filter atlas of flat voxel colours, no compression, plus a Tint atlas. Glow parts use Neon material in Roblox; Stormglass uses Transparency. All parts MeshPart (atlas via TextureID or SurfaceAppearance); plain Parts only for effects hosts and the invisible `Root`.
 - **Budgets** (pack medians for reference: Common 3,694, Uncommon 4,386, Rare 4,670, Epic 5,524, Legendary 5,156 tris; parts median 10 to 12). Proposed ceilings, mobile first:
 
