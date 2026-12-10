@@ -77,7 +77,7 @@ local Economy = {
 	},
 
 	-- Offers: nothing paid is shown before BOTH of these are true
-	offers = { minMinutesPlayed = 8, requirePenFull = true, cooldownMinutes = 6 },
+	offers = { minMinutesPlayed = 8, requirePenFull = true, cooldownMinutes = 10 },
 
 	-- Player paint colours, assigned on join (no two players in a server share one)
 	paintColours = { 0xFF4F6D, 0x3DA5FF, 0x5BD46B, 0xFFB31A, 0xB45CFF, 0x3FE0D0, 0xFF8FC7, 0xFF7A1A },
