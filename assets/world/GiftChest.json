@@ -7,75 +7,89 @@
  ],
  "unit": "studs",
  "axes": "Roblox: +X right, +Y up, -Z forward; offset is the box CENTRE relative to the anchor",
- "note": "base centre",
- "count": 15,
+ "note": "dresses 6x6x3 base; base centre; front -Z",
+ "count": 12,
  "boxes": [
   {
    "offset": [
-    -3.5,
-    0.5,
-    0.0
-   ],
-   "size": [
-    1,
-    1,
-    6
-   ],
-   "colour": "#8E5A34",
-   "material": "SmoothPlastic"
-  },
-  {
-   "offset": [
     0.0,
     0.5,
     0.0
    ],
    "size": [
-    4,
+    6,
     1,
     6
    ],
-   "colour": "#8E5A34",
+   "colour": "#5A4634",
    "material": "SmoothPlastic"
   },
   {
    "offset": [
-    3.5,
-    0.5,
+    0.0,
+    1.5,
     0.0
    ],
    "size": [
-    1,
+    6,
     1,
     6
    ],
-   "colour": "#8E5A34",
+   "colour": "#F0EADC",
    "material": "SmoothPlastic"
   },
   {
    "offset": [
-    -2.5,
-    4.0,
-    0.0
-   ],
-   "size": [
-    1,
-    8,
-    6
-   ],
-   "colour": "#FFC93C",
-   "material": "SmoothPlastic"
-  },
-  {
-   "offset": [
+    0.0,
     2.5,
-    4.0,
+    0.5
+   ],
+   "size": [
+    6,
+    1,
+    5
+   ],
+   "colour": "#F0EADC",
+   "material": "SmoothPlastic"
+  },
+  {
+   "offset": [
+    0.0,
+    2.5,
+    -2.5
+   ],
+   "size": [
+    6,
+    1,
+    1
+   ],
+   "colour": "#FFE9A8",
+   "material": "Neon"
+  },
+  {
+   "offset": [
+    -1.5,
+    5.5,
     0.0
    ],
    "size": [
     1,
-    8,
-    6
+    5,
+    4
+   ],
+   "colour": "#FFC93C",
+   "material": "SmoothPlastic"
+  },
+  {
+   "offset": [
+    1.5,
+    5.5,
+    0.0
+   ],
+   "size": [
+    1,
+    5,
+    4
    ],
    "colour": "#FFC93C",
    "material": "SmoothPlastic"
@@ -83,12 +97,12 @@
   {
    "offset": [
     0.0,
-    3.5,
-    -3.5
+    5.0,
+    -2.5
    ],
    "size": [
     2,
-    3,
+    2,
     1
    ],
    "colour": "#FFC93C",
@@ -96,44 +110,16 @@
   },
   {
    "offset": [
-    -3.5,
-    3.0,
-    0.0
-   ],
-   "size": [
-    1,
-    4,
-    6
-   ],
-   "colour": "#B97A4A",
-   "material": "SmoothPlastic"
-  },
-  {
-   "offset": [
     0.0,
-    3.0,
-    0.0
-   ],
-   "size": [
-    4,
-    4,
-    6
-   ],
-   "colour": "#B97A4A",
-   "material": "SmoothPlastic"
-  },
-  {
-   "offset": [
     3.5,
-    3.0,
     0.0
    ],
    "size": [
+    2,
     1,
-    4,
-    6
+    4
    ],
-   "colour": "#B97A4A",
+   "colour": "#8E5A34",
    "material": "SmoothPlastic"
   },
   {
@@ -143,25 +129,11 @@
     0.0
    ],
    "size": [
-    4,
     2,
+    4,
     4
    ],
-   "colour": "#B97A4A",
-   "material": "SmoothPlastic"
-  },
-  {
-   "offset": [
-    0.0,
-    7.5,
-    0.0
-   ],
-   "size": [
-    4,
-    1,
-    2
-   ],
-   "colour": "#B97A4A",
+   "colour": "#C98350",
    "material": "SmoothPlastic"
   },
   {
@@ -204,20 +176,6 @@
     2
    ],
    "colour": "#FFFFFF",
-   "material": "Neon"
-  },
-  {
-   "offset": [
-    0.0,
-    -0.5,
-    0.0
-   ],
-   "size": [
-    12,
-    1,
-    10
-   ],
-   "colour": "#FFE9A8",
    "material": "Neon"
   }
  ]

@@ -1,0 +1,168 @@
+{
+ "name": "Mushroom",
+ "anchor": [
+  0,
+  0,
+  0
+ ],
+ "unit": "studs",
+ "axes": "Roblox: +X right, +Y up, -Z forward; offset is the box CENTRE relative to the anchor",
+ "note": "base centre on the ground; front -Z",
+ "count": 11,
+ "boxes": [
+  {
+   "offset": [
+    0.0,
+    1.5,
+    0.0
+   ],
+   "size": [
+    2,
+    3,
+    2
+   ],
+   "colour": "#FFF1D6",
+   "material": "SmoothPlastic"
+  },
+  {
+   "offset": [
+    0.0,
+    4.0,
+    0.0
+   ],
+   "size": [
+    6,
+    2,
+    6
+   ],
+   "colour": "#FF6B5E",
+   "material": "SmoothPlastic"
+  },
+  {
+   "offset": [
+    -1.0,
+    5.5,
+    -1.5
+   ],
+   "size": [
+    2,
+    1,
+    1
+   ],
+   "colour": "#FF6B5E",
+   "material": "SmoothPlastic"
+  },
+  {
+   "offset": [
+    0.0,
+    5.5,
+    0.5
+   ],
+   "size": [
+    4,
+    1,
+    1
+   ],
+   "colour": "#FF6B5E",
+   "material": "SmoothPlastic"
+  },
+  {
+   "offset": [
+    -0.5,
+    5.5,
+    1.5
+   ],
+   "size": [
+    3,
+    1,
+    1
+   ],
+   "colour": "#FF6B5E",
+   "material": "SmoothPlastic"
+  },
+  {
+   "offset": [
+    0.5,
+    5.5,
+    -0.5
+   ],
+   "size": [
+    3,
+    1,
+    1
+   ],
+   "colour": "#FF6B5E",
+   "material": "SmoothPlastic"
+  },
+  {
+   "offset": [
+    1.5,
+    5.5,
+    -1.5
+   ],
+   "size": [
+    1,
+    1,
+    1
+   ],
+   "colour": "#FF6B5E",
+   "material": "SmoothPlastic"
+  },
+  {
+   "offset": [
+    -1.5,
+    5.5,
+    -0.5
+   ],
+   "size": [
+    1,
+    1,
+    1
+   ],
+   "colour": "#FFFFFF",
+   "material": "SmoothPlastic"
+  },
+  {
+   "offset": [
+    -0.5,
+    5.5,
+    2.5
+   ],
+   "size": [
+    1,
+    1,
+    1
+   ],
+   "colour": "#FFFFFF",
+   "material": "SmoothPlastic"
+  },
+  {
+   "offset": [
+    0.5,
+    5.5,
+    -1.5
+   ],
+   "size": [
+    1,
+    1,
+    1
+   ],
+   "colour": "#FFFFFF",
+   "material": "SmoothPlastic"
+  },
+  {
+   "offset": [
+    1.5,
+    5.5,
+    1.5
+   ],
+   "size": [
+    1,
+    1,
+    1
+   ],
+   "colour": "#FFFFFF",
+   "material": "SmoothPlastic"
+  }
+ ]
+}

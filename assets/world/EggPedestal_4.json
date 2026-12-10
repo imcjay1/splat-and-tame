@@ -1,5 +1,5 @@
 {
- "name": "EggPedestal",
+ "name": "EggPedestal_4",
  "anchor": [
   0,
   0,
@@ -7,8 +7,8 @@
  ],
  "unit": "studs",
  "axes": "Roblox: +X right, +Y up, -Z forward; offset is the box CENTRE relative to the anchor",
- "note": "base centre",
- "count": 24,
+ "note": "base centre; 8x8 footprint; front -Z",
+ "count": 23,
  "boxes": [
   {
    "offset": [
@@ -21,7 +21,7 @@
     1,
     8
    ],
-   "colour": "#E8E2D4",
+   "colour": "#5A4634",
    "material": "SmoothPlastic"
   },
   {
@@ -35,7 +35,7 @@
     3,
     6
    ],
-   "colour": "#E8E2D4",
+   "colour": "#F0EADC",
    "material": "SmoothPlastic"
   },
   {
@@ -49,7 +49,7 @@
     1,
     8
    ],
-   "colour": "#FFD166",
+   "colour": "#B58BFF",
    "material": "SmoothPlastic"
   },
   {
@@ -331,20 +331,6 @@
    ],
    "colour": "#FF8FC7",
    "material": "SmoothPlastic"
-  },
-  {
-   "offset": [
-    0.0,
-    -0.5,
-    0.0
-   ],
-   "size": [
-    10,
-    1,
-    10
-   ],
-   "colour": "#FFD166",
-   "material": "Neon"
   }
  ]
 }

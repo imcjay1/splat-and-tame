@@ -64,39 +64,63 @@ def save(name, boxes, anchor, path, note=""):
     os.makedirs(os.path.dirname(path), exist_ok=True); json.dump(d, open(path, "w"), indent=1)
 
 # ------------------------------------------------------------------ island body
-def island_body(R=80, depth=14, cell=4, top=-4, rock=("#8A6A4A", "#74583E", "#6A6560", "#575250"), seed=3, lip="#6FBF5F", lip2="#5FA853", vines=("#4FA24A", "#6FBF5F"), root="#6B4B3A", seed_vines=24):
-    """Floating-island underside: layered rock stepping in with depth, grass lip ring, dangling vines and roots. Anchor = centre of Ground top surface (y=0). Body starts below y=top."""
-    rnd = random.Random(seed); g = Grid((cell, cell, cell)); n = int(R / cell) + 2
-    def rad(L): return R * (1 - (L / depth) ** 0.85 * 0.9) - 2
+THEMES = dict(
+    meadow=dict(rock=("#A8703F", "#8F5A30", "#7E6A5A", "#665A50"), lip="#6CCB4A", lip2="#4FA83A", vines=("#3FB83A", "#6CCB4A"), root="#8A5A32"),
+    candy=dict(rock=("#FFB0D8", "#FFF1A8", "#C98A5A", "#8E5A3A"), lip="#FF8FC7", lip2="#FFC2E2", vines=("#8FF0D0", "#5FE0B8"), root="#FF5FA8"),
+    crystal=dict(rock=("#BFE6FF", "#8FCBF5", "#9A8FE0", "#6F66C0"), lip="#F2FAFF", lip2="#C9ECFF", vines=("#E8F8FF", "#9AD8FF"), root="#B6A4FF"),
+    storm=dict(rock=("#56687F", "#3C4A5C", "#2F3B4B", "#242E3B"), lip="#6B7F98", lip2="#3FE0D0", vines=("#A9B6C8", "#D5DDE8"), root="#2B3646"),
+    plot=dict(rock=("#A8703F", "#8F5A30", "#7E6A5A", "#665A50"), lip="#6CCB4A", lip2="#4FA83A", vines=("#3FB83A", "#6CCB4A"), root="#8A5A32"),
+)
+
+def ground_square(half, col="#6CCB4A", thick=6):
+    """RENDER-ONLY stand-in for the existing Ground Block (top at y=0, 6 thick). Not exported."""
+    return [dict(offset=[0, -thick / 2, 0], size=[half * 2, thick, half * 2], colour=col, material="SmoothPlastic")]
+
+def island_body(half=75, theme="meadow", depth=12, cell=6, top=-6, seed=3, seed_vines=24, vine_len=(10, 22)):
+    """Floating-island underside for a SQUARE Ground of side 2*half (top at y=0, 6 thick). Rounded-square footprint (corners round off with depth),
+    layered rock tapering to ~12%, grass skirt round the block edge with drips, hanging vines/roots. Anchor = Ground top centre. Body starts below y=top (-6); the Ground itself is NOT included."""
+    T = THEMES[theme]; rock = T["rock"]; rnd = random.Random(seed); g = Grid((cell, cell, cell)); n = int(half / cell) + 3
     for L in range(depth):
-        r = rad(L); j = int(round((top - (L + 1) * cell) / cell)); tier = min(3, L * 4 // depth)
+        s = 1 - (L / depth) ** 0.85 * 0.88; hh = half * s; p = 6 - 4 * (L / depth)
+        j = int(round((top - (L + 1) * cell) / cell)); tier = min(3, L * 4 // depth)
         band = rock[tier]; band2 = rock[min(3, tier + 1)] if L % 2 else rock[tier]
         for i in range(-n, n):
             for k in range(-n, n):
                 x, z = (i + 0.5) * cell, (k + 0.5) * cell
-                ang = math.atan2(z, x); wob = 1 + 0.10 * math.sin(ang * 5 + L) + 0.07 * math.sin(ang * 11 + L * 2) + 0.05 * math.sin(ang * 3 - L)
-                if math.hypot(x, z) <= r * wob:
+                ang = math.atan2(z, x); wob = 1 + 0.06 * math.sin(ang * 5 + L) + 0.04 * math.sin(ang * 11 + L * 2) + 0.03 * math.sin(ang * 3 - L)
+                if (abs(x) / (hh * wob)) ** p + (abs(z) / (hh * wob)) ** p <= 1:
                     g.set(i, j, k, band if ((i // 2) + (k // 2) + L) % 3 else band2)
     for q in range(10):                                           # stalactite chunks under the core
-        a = rnd.random() * 2 * math.pi; rr = rad(depth - 2) * rnd.random() * 0.8; i, k = int(rr * math.cos(a) / cell), int(rr * math.sin(a) / cell)
+        a = rnd.random() * 2 * math.pi; rr = half * 0.12 * rnd.random() * 3; i, k = int(rr * math.cos(a) / cell), int(rr * math.sin(a) / cell)
         for m in range(rnd.randint(1, 3)): g.set(i, int(round((top - (depth + m) * cell) / cell)), k, rock[3])
-    lipg = Grid((4, 4, 4))
-    for i in range(-n - 1, n + 1):
-        for k in range(-n - 1, n + 1):
-            x, z = (i + 0.5) * 4, (k + 0.5) * 4
-            if R <= math.hypot(x, z) < R + 4: lipg.set(i, -1, k, lip if (i + k) % 2 else lip2)
-    vg = Grid((1, 1, 1))
-    for q in range(seed_vines):                                   # thin vines and roots hanging from the rim
-        a = rnd.random() * 2 * math.pi; rr = R * (0.80 + rnd.random() * 0.2); L = rnd.randint(8, 20)
-        x, z = int(round(rr * math.cos(a))), int(round(rr * math.sin(a))); ys = int(top - 6)
+    lgl = []
+    def lgb(x0, x1, y0, y1, z0, z1, col): lgl.append(dict(offset=[round((x0 + x1) / 2, 3), round((y0 + y1) / 2, 3), round((z0 + z1) / 2, 3)], size=[round(x1 - x0, 3), round(y1 - y0, 3), round(z1 - z0, 3)], colour=col, material="SmoothPlastic"))
+    seg = 6
+    for side in range(4):                                         # skirt ring: 2 studs thick, hugging the block edge, alternating tones, with drips
+        for t0 in range(0, int(2 * half), seg):
+            t = -half + t0; t1 = min(t + seg, half)
+            col = T["lip"] if (t0 // seg) % 2 == 0 else T["lip2"]
+            if side == 0: lgb(t, t1, top, 0, -half - 2, -half, col)
+            if side == 1: lgb(t, t1, top, 0, half, half + 2, col)
+            if side == 2: lgb(-half - 2, -half, top, 0, t, t1, col)
+            if side == 3: lgb(half, half + 2, top, 0, t, t1, col)
+    for t in range(-int(half) + 6, int(half) - 6, 14):  # noqa            # drips below the skirt
+        d = 3 + (t // 14) % 3 * 2
+        lgb(t, t + 4, top - d, top, -half - 2, -half, T["lip2"]); lgb(t, t + 4, top - d, top, half, half + 2, T["lip2"])
+        lgb(-half - 2, -half, top - d, top, t, t + 4, T["lip2"]); lgb(half, half + 2, top - d, top, t, t + 4, T["lip2"])
+    vg = Grid((1, 1, 1)); vn = T["vines"]
+    for q in range(seed_vines):                                   # thin vines and roots hanging from just under the skirt
+        side = q % 4; u = rnd.uniform(-half * 0.85, half * 0.85); off = half * rnd.uniform(0.82, 0.96)
+        x, z = {0: (u, -off), 1: (u, off), 2: (-off, u), 3: (off, u)}[side]; x = int(round(x)); z = int(round(z))
+        ys = int(top - 6); L = rnd.randint(*vine_len)
         for t in range(L):
-            vg.set(x, ys - t, z, vines[(t // 2) % 2] if q % 3 else root)
-            if t % 5 == 3 and q % 3: vg.set(x + 1, ys - t, z, vines[1]); vg.set(x - 1, ys - t, z, vines[0])
-        if q % 3: vg.box(x - 1, x + 2, ys - L, ys - L + 1, z, z + 1, vines[1])
-    return merge(g.boxes(), lipg.boxes(), vg.boxes())
+            vg.set(x, ys - t, z, vn[(t // 2) % 2] if q % 3 else T["root"])
+            if t % 5 == 3 and q % 3: vg.set(x + 1, ys - t, z, vn[1]); vg.set(x - 1, ys - t, z, vn[0])
+        if q % 3: vg.box(x - 1, x + 2, ys - L, ys - L + 1, z, z + 1, vn[1])
+    return merge(g.boxes(), lgl, vg.boxes())
 
 # ------------------------------------------------------------------ meadow dressing (each prop anchor = base centre on the ground)
-def tree(trunk="#7A5A3A", leaf=("#4FA24A", "#6FBF5F", "#88D46F")):
+def tree(trunk="#8A5A32", leaf=("#3FB83A", "#6CCB4A", "#9BE35A")):
     g = Grid()
     g.box(-1, 1, 0, 9, -1, 1, trunk)
     for (x0, x1, y0, y1, z0, z1, c) in ((-5, 5, 8, 12, -5, 5, leaf[0]), (-4, 4, 12, 16, -4, 4, leaf[1]), (-2, 2, 16, 19, -2, 2, leaf[2]), (-7, -5, 8, 11, -2, 2, leaf[1]), (5, 7, 8, 11, -2, 2, leaf[1]), (-2, 2, 8, 11, 5, 7, leaf[1])):
@@ -107,7 +131,7 @@ def flower_patch(cols=("#FF6B8B", "#FFD166", "#FFFFFF", "#C9B6FF")):
     g = Grid(); rnd = random.Random(5)
     for q in range(12):
         x, z = rnd.randint(-8, 8), rnd.randint(-8, 8); c = cols[q % 4]; h = rnd.randint(2, 4)
-        g.box(x, x + 1, 0, h, z, z + 1, "#3E9A47"); g.box(x - 1, x + 2, h, h + 1, z, z + 1, c); g.box(x, x + 1, h, h + 1, z - 1, z + 2, c); g.box(x, x + 1, h, h + 1, z, z + 1, "#FFD166")
+        g.box(x, x + 1, 0, h, z, z + 1, "#2FA83A"); g.box(x - 1, x + 2, h, h + 1, z, z + 1, c); g.box(x, x + 1, h, h + 1, z - 1, z + 2, c); g.box(x, x + 1, h, h + 1, z, z + 1, "#FFD166")
     return g.boxes()
 
 def rock_cluster(cols=("#9A958C", "#7F7A72", "#B5B0A6")):
@@ -121,84 +145,77 @@ def mushroom(cap="#FF6B5E", stem="#FFF1D6"):
     for (x, z) in ((-2, -1), (1, 1), (0, -2), (-1, 2)): g.box(x, x + 1, 5, 6, z, z + 1, "#FFFFFF")
     return g.boxes()
 
-# ------------------------------------------------------------------ plot set
-def fence(size=44, gap=8, wood="#C99A63", wood2="#A87A47"):
-    """Square fence ring around the Pen, centred on the pen. Gap on the +z side (front -z stays closed) of `gap` studs. Anchor = pen centre at ground level."""
-    g = Grid(); h = size // 2
-    for t in range(-h, h + 1, 8):
+
+# ------------------------------------------------------------------ plot set (anchor = base centre on the ground, front faces -Z)
+def fence(size=26, wood="#D9A066", wood2="#B07A44", cap="#F2CF98", gap=8):
+    """Fence round the edge of the Pen floor (26x26). Posts every ~4-5 studs, two rails, a gate gap in the FRONT (-Z) side. Anchor = pen centre, ground level."""
+    g = Grid(); h = size // 2; pos = [-h, -8, -4, 0, 4, 8, h]
+    for t in pos:
         for (x, z) in ((t, -h), (t, h), (-h, t), (h, t)):
-            if z == h and abs(t) < gap // 2: continue
-            g.box(x - 1, x + 1, 0, 6, z - 1, z + 1, wood2)
-            g.box(x - 1, x + 1, 6, 7, z - 1, z + 1, "#E8C28A")
-    for z in (-h, h):
-        for y0 in (2, 4):
-            for (a, b) in ((-h, -gap // 2 if z == h else h), (gap // 2 if z == h else -h, h)):
-                if z == h or True: g.box(a, b, y0, y0 + 1, z, z + 1, wood)
-    for x in (-h, h): 
-        for y0 in (2, 4): g.box(x, x + 1, y0, y0 + 1, -h, h, wood)
+            if z == -h and abs(t) < gap // 2: continue
+            g.box(x - 1, x + 1, 0, 6, z - 1, z + 1, wood2); g.box(x - 1, x + 1, 6, 7, z - 1, z + 1, cap)
+    for y0 in (2, 4):
+        g.box(-h, h, y0, y0 + 1, h, h + 1, wood)
+        g.box(-h, -gap // 2, y0, y0 + 1, -h, -h + 1, wood); g.box(gap // 2, h, y0, y0 + 1, -h, -h + 1, wood)
+        g.box(-h, -h + 1, y0, y0 + 1, -h, h, wood); g.box(h - 1, h, y0, y0 + 1, -h, h, wood)
     return g.boxes()
 
-def upgrade_stand(accent="#FFD166", base="#8A6A4A", stone="#E8E2D4", dark="#5A4634"):
+def upgrade_stand(accent="#FFD166", base="#8A6A4A", stone="#F0EADC", dark="#5A4634"):
+    """Dresses the 6x6x3 stand base; a 6x4 sign frame stands behind the gem (z=+2). Gem and cap are Neon."""
     g = Grid()
-    g.box(-4, 4, 0, 1, -4, 4, dark); g.box(-3, 3, 1, 4, -3, 3, stone); g.box(-4, 4, 4, 5, -4, 4, base)
-    g.box(-3, 3, 5, 6, -3, 3, accent)                                         # coloured top pad
-    g.box(-2, 2, 6, 7, -2, 2, "#FFFFFF")                                       # sign plate
-    g.box(-1, 1, 7, 10, -1, 1, accent, "Neon")                                 # glow gem
-    g.box(-2, 2, 10, 11, -2, 2, accent, "Neon")
-    g.box(-1, 1, 11, 12, -1, 1, "#FFFFFF", "Neon")
-    for (x, z) in ((-3, -3), (2, -3), (-3, 2), (2, 2)): g.box(x, x + 1, 5, 8, z, z + 1, dark)
+    g.box(-3, 3, 0, 1, -3, 3, dark); g.box(-3, 3, 1, 3, -3, 3, stone)
+    g.box(-3, 3, 2, 3, -3, -2, accent)
+    g.box(-2, 2, 3, 4, -2, 2, base); g.box(-1, 1, 4, 5, -1, 1, accent)
+    g.box(-1, 1, 5, 8, -1, 1, accent, "Neon"); g.box(-2, 2, 8, 9, -2, 2, accent, "Neon"); g.box(-1, 1, 9, 10, -1, 1, "#FFFFFF", "Neon")
+    g.box(-3, 3, 3, 4, 2, 3, dark); g.box(-3, -2, 4, 8, 2, 3, dark); g.box(2, 3, 4, 8, 2, 3, dark); g.box(-3, 3, 7, 8, 2, 3, dark)
+    g.box(-2, 2, 4, 7, 2, 3, "#FFF6E4")
     return g.boxes()
 
-def gift_chest(wood="#B97A4A", wood2="#8E5A34", gold="#FFC93C", ribbon="#FF4FA3"):
+def gift_chest(wood="#C98350", wood2="#8E5A34", gold="#FFC93C", ribbon="#FF4FA3"):
+    """6x6x3 base then a chest on top. Neon glow rim on the base front."""
     g = Grid()
-    g.box(-4, 4, 0, 1, -3, 3, wood2); g.box(-4, 4, 1, 5, -3, 3, wood)
-    g.box(-3, 3, 5, 7, -2, 2, wood); g.box(-2, 2, 7, 8, -1, 1, wood)          # stepped lid
-    for x in (-3, 2): g.box(x, x + 1, 0, 8, -3, 3, gold)                       # bands
-    g.box(-1, 1, 2, 5, -4, -3, gold)                                           # lock plate
-    g.box(-1, 1, 8, 10, -1, 1, ribbon); g.box(-3, -1, 8, 9, -1, 1, ribbon); g.box(1, 3, 8, 9, -1, 1, ribbon)   # bow
-    g.box(-1, 1, 10, 11, -1, 1, "#FFFFFF", "Neon")
-    g.box(-6, 6, -1, 0, -5, 5, "#FFE9A8", "Neon")                              # glow pad
+    g.box(-3, 3, 0, 1, -3, 3, "#5A4634"); g.box(-3, 3, 1, 3, -3, 3, "#F0EADC"); g.box(-3, 3, 2, 3, -3, -2, "#FFE9A8", "Neon")
+    g.box(-2, 2, 3, 4, -2, 2, wood2); g.box(-2, 2, 4, 7, -2, 2, wood)
+    g.box(-1, 1, 7, 8, -1, 1, wood); g.box(-2, 2, 7, 8, -2, -1, wood); g.box(-2, 2, 7, 8, 1, 2, wood)
+    for x in (-2, 1): g.box(x, x + 1, 3, 8, -2, 2, gold)
+    g.box(-1, 1, 4, 6, -3, -2, gold)
+    g.box(-1, 1, 8, 10, -1, 1, ribbon); g.box(-3, -1, 8, 9, -1, 1, ribbon); g.box(1, 3, 8, 9, -1, 1, ribbon); g.box(-1, 1, 10, 11, -1, 1, "#FFFFFF", "Neon")
     return g.boxes()
 
-def rebirth_shrine(stone="#D9D4EA", dark="#6B5E9A", glow="#C9B6FF"):
+def rebirth_shrine(stone="#E4DFF5", dark="#6B5E9A", glow="#C9B6FF"):
+    """6x6x3 base, then a twin-pillar arch 6 wide with a glowing ring."""
     g = Grid()
-    g.box(-8, 8, 0, 1, -8, 8, dark); g.box(-6, 6, 1, 2, -6, 6, stone); g.box(-4, 4, 2, 3, -4, 4, stone)
-    for x in (-5, 4): g.box(x, x + 1, 3, 14, -1, 1, stone); g.box(x - 1, x + 2, 3, 4, -2, 2, dark); g.box(x - 1, x + 2, 14, 15, -2, 2, dark)
-    g.box(-5, 5, 14, 16, -1, 1, stone); g.box(-3, 3, 16, 17, -1, 1, stone)   # lintel
-    for (x, y) in ((-2, 9), (-1, 10), (0, 11), (1, 10), (2, 9), (-1, 8), (0, 7), (1, 8)): g.box(x, x + 1, y, y + 1, 0, 1, glow, "Neon")   # ring-ish core
+    g.box(-3, 3, 0, 1, -3, 3, dark); g.box(-3, 3, 1, 3, -3, 3, stone); g.box(-3, 3, 2, 3, -3, -2, glow, "Neon")
+    for x in (-3, 2): g.box(x, x + 1, 3, 15, -1, 1, stone)
+    g.box(-3, 3, 15, 17, -1, 1, stone); g.box(-2, 2, 17, 18, -1, 1, dark); g.box(-1, 1, 18, 19, -1, 1, glow, "Neon")
+    for (x, y) in ((-1, 7), (0, 6), (1, 7), (-2, 9), (1, 9), (-2, 11), (1, 11), (-1, 13), (0, 14), (1, 13)): g.box(x, x + 1, y, y + 1, 0, 1, glow, "Neon")
     g.box(-1, 1, 3, 4, -1, 1, "#FFFFFF", "Neon")
-    for (x, z) in ((-7, -7), (6, -7), (-7, 6), (6, 6)): g.box(x, x + 1, 1, 4, z, z + 1, glow, "Neon")
     return g.boxes()
 
-def index_board(wood="#8A6A4A", frame="#5A4634", page="#FFF6E4"):
-    g = Grid(); cols = ["#FF6B5E", "#FFD166", "#7BC96F", "#9AD8FF", "#C9B6FF", "#FF8FC7"]
-    for x in (-6, 5): g.box(x, x + 1, 0, 12, -1, 1, frame)
-    g.box(-7, 7, 4, 12, -1, 0, frame); g.box(-6, 6, 5, 11, 0, 1, page)
+def index_board(wood="#9A6F45", frame="#5A4634", page="#FFF6E4"):
+    """6x6x3 base then a notice board 8 wide on two posts."""
+    g = Grid(); cols = ["#FF5E5E", "#FFC93C", "#4FD14A", "#4FB8FF", "#B58BFF", "#FF7AC0"]
+    g.box(-3, 3, 0, 1, -3, 3, frame); g.box(-3, 3, 1, 3, -3, 3, "#F0EADC")
+    for x in (-3, 2): g.box(x, x + 1, 3, 8, -1, 1, frame)
+    g.box(-4, 4, 8, 15, -1, 0, frame); g.box(-3, 3, 9, 14, 0, 1, page)
     for r in range(2):
-        for c in range(4):
-            g.box(-5 + c * 3, -3 + c * 3, 6 + r * 2, 7 + r * 2, 0, 1, cols[(r * 4 + c) % 6])
-    g.box(-8, 8, 12, 13, -2, 2, frame); g.box(-6, 6, 13, 14, -2, 2, wood); g.box(-1, 1, 14, 15, -1, 1, "#FFD166", "Neon")
-    g.box(-4, 4, 0, 1, -3, 3, "#6A5A46")
+        for c in range(3): g.box(-3 + c * 2, -1 + c * 2, 10 + r * 2, 11 + r * 2, 0, 1, cols[(r * 3 + c) % 6])
+    g.box(-5, 5, 15, 16, -2, 2, frame); g.box(-3, 3, 16, 17, -2, 2, wood); g.box(-1, 1, 17, 18, -1, 1, "#FFD166", "Neon")
     return g.boxes()
 
-def sky_ladder(accent="#9AD8FF", stone="#E8E2D4", height=34):
-    g = Grid(); r = 6
-    for x in range(-r, r):
-        for z in range(-r, r):
-            d = math.hypot(x + .5, z + .5)
-            if d < r: g.set(x, 0, z, stone if d < r - 1.5 else accent, "SmoothPlastic" if d < r - 1.5 else "Neon")
-            if d < r - 1.5: g.set(x, 1, z, "#CFC8B6")
-    for sgn in (-1, 1): g.box(sgn * 2 - (1 if sgn > 0 else 0), sgn * 2 + (1 if sgn < 0 else 0) + (0), 2, height, -1, 1, "#FFFFFF", "Neon") if False else None
+def sky_ladder(accent="#4FB8FF", stone="#F0EADC", height=34):
+    """Dresses the 8x8 SkyLadder pad; stays within 8x8. Glowing ladder rises from the pad centre."""
+    g = Grid()
+    g.box(-4, 4, 0, 1, -4, 4, "#8A8CA0"); g.box(-3, 3, 1, 2, -3, 3, stone)
+    g.box(-4, 4, 1, 2, -4, -3, accent, "Neon"); g.box(-4, 4, 1, 2, 3, 4, accent, "Neon"); g.box(-4, -3, 1, 2, -3, 3, accent, "Neon"); g.box(3, 4, 1, 2, -3, 3, accent, "Neon")
     for sgn in (-2, 1): g.box(sgn, sgn + 1, 2, height, -1, 1, accent, "Neon")
-    for y in range(4, height, 4): g.box(-2, 2, y, y + 1, 0, 1, "#FFFFFF", "Neon")
+    for y in range(4, height, 4): g.box(-2, 2, y, y + 1, -1, 1, "#FFFFFF", "Neon")
     g.box(-3, 3, height, height + 1, -2, 2, accent, "Neon")
     return g.boxes()
 
-def egg_pedestal(shell="#FFF6E4", spot="#FF8FC7", base="#E8E2D4", accent="#FFD166"):
+def egg_pedestal(shell="#FFF6E4", spot="#FF8FC7", base="#F0EADC", accent="#FFD166"):
     g = Grid()
-    g.box(-4, 4, 0, 1, -4, 4, base); g.box(-3, 3, 1, 4, -3, 3, base); g.box(-4, 4, 4, 5, -4, 4, accent)
-    for (x0, x1, y0, y1, c) in ((-2, 2, 5, 6, shell), (-3, 3, 6, 9, shell), (-3, 3, 9, 11, shell), (-2, 2, 11, 13, shell), (-1, 1, 13, 14, shell)):
-        g.box(x0, x1, y0, y1, -x1 if False else x0, x1, c)
+    g.box(-4, 4, 0, 1, -4, 4, "#5A4634"); g.box(-3, 3, 1, 4, -3, 3, base); g.box(-4, 4, 4, 5, -4, 4, accent)
+    for (x0, x1, y0, y1) in ((-2, 2, 5, 6), (-3, 3, 6, 9), (-3, 3, 9, 11), (-2, 2, 11, 13), (-1, 1, 13, 14)): g.box(x0, x1, y0, y1, x0, x1, shell)
     for (x, y, z) in ((-3, 7, -3), (1, 9, -3), (-1, 11, -2), (2, 6, -2)): g.box(x, x + 1, y, y + 1, z, z + 1, spot)
-    g.box(-5, 5, -1, 0, -5, 5, accent, "Neon")
     return g.boxes()

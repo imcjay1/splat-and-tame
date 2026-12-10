@@ -1,0 +1,168 @@
+{
+ "name": "LightningRod",
+ "anchor": [
+  0,
+  0,
+  0
+ ],
+ "unit": "studs",
+ "axes": "Roblox: +X right, +Y up, -Z forward; offset is the box CENTRE relative to the anchor",
+ "note": "base centre on the ground; front -Z",
+ "count": 11,
+ "boxes": [
+  {
+   "offset": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "size": [
+    6,
+    2,
+    6
+   ],
+   "colour": "#2F3B4B",
+   "material": "SmoothPlastic"
+  },
+  {
+   "offset": [
+    0.0,
+    3.0,
+    0.0
+   ],
+   "size": [
+    4,
+    2,
+    4
+   ],
+   "colour": "#56687F",
+   "material": "SmoothPlastic"
+  },
+  {
+   "offset": [
+    0.0,
+    6.0,
+    0.0
+   ],
+   "size": [
+    2,
+    4,
+    2
+   ],
+   "colour": "#A9B6C8",
+   "material": "SmoothPlastic"
+  },
+  {
+   "offset": [
+    0.0,
+    11.5,
+    0.0
+   ],
+   "size": [
+    2,
+    5,
+    2
+   ],
+   "colour": "#A9B6C8",
+   "material": "SmoothPlastic"
+  },
+  {
+   "offset": [
+    0.0,
+    17.5,
+    0.0
+   ],
+   "size": [
+    2,
+    5,
+    2
+   ],
+   "colour": "#A9B6C8",
+   "material": "SmoothPlastic"
+  },
+  {
+   "offset": [
+    0.0,
+    23.5,
+    0.0
+   ],
+   "size": [
+    2,
+    5,
+    2
+   ],
+   "colour": "#A9B6C8",
+   "material": "SmoothPlastic"
+  },
+  {
+   "offset": [
+    0.0,
+    8.5,
+    0.0
+   ],
+   "size": [
+    6,
+    1,
+    2
+   ],
+   "colour": "#3FE0D0",
+   "material": "Neon"
+  },
+  {
+   "offset": [
+    0.0,
+    14.5,
+    0.0
+   ],
+   "size": [
+    6,
+    1,
+    2
+   ],
+   "colour": "#3FE0D0",
+   "material": "Neon"
+  },
+  {
+   "offset": [
+    0.0,
+    20.5,
+    0.0
+   ],
+   "size": [
+    6,
+    1,
+    2
+   ],
+   "colour": "#3FE0D0",
+   "material": "Neon"
+  },
+  {
+   "offset": [
+    0.0,
+    28.0,
+    0.0
+   ],
+   "size": [
+    2,
+    4,
+    2
+   ],
+   "colour": "#FFE14D",
+   "material": "Neon"
+  },
+  {
+   "offset": [
+    0.0,
+    30.5,
+    0.0
+   ],
+   "size": [
+    4,
+    1,
+    4
+   ],
+   "colour": "#FFFFFF",
+   "material": "Neon"
+  }
+ ]
+}
