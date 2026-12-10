@@ -179,6 +179,13 @@ end)
 
 Net.onEvent("TameResult", function(result: any)
 	Cinematics.play(result)
+	local toast = NotifyPrep.tameToast(result, function(id: string): string?
+		local c = Deps.Config.CreatureById[id]
+		return if c then c.displayName else nil
+	end)
+	if toast then
+		Toasts.show(toast.key :: string, toast.params)
+	end
 end)
 
 Net.onEvent("Announcement", function(kind: string, data: any)

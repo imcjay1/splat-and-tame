@@ -5,7 +5,7 @@
 local NotifyPrep = {}
 
 -- Every Copy.toasts key this module can return; DevChecks and the tests assert they exist.
-NotifyPrep.toastKeys = { "IslandUnlocked", "IslandLocked", "Locked", "PenFull", "DailyGiftReady" }
+NotifyPrep.toastKeys = { "Tamed", "IslandUnlocked", "IslandLocked", "Locked", "PenFull", "DailyGiftReady" }
 
 export type Action = { kind: string, key: string?, params: { [string]: any }?, panel: string?, args: any? }
 export type Ctx = {
@@ -16,6 +16,14 @@ export type Ctx = {
 
 local function render(copy: any, template: string, params: { [string]: any }): string
 	return copy.render(template, params)
+end
+
+-- TameResult -> toast (key + params). creatureId rides along so the toast draws the creature icon.
+function NotifyPrep.tameToast(result: any, creatureName: (string) -> string?): Action?
+	if type(result) ~= "table" or type(result.creatureId) ~= "string" then
+		return nil
+	end
+	return { kind = "toast", key = "Tamed", params = { creature = creatureName(result.creatureId) or result.creatureId, creatureId = result.creatureId } }
 end
 
 function NotifyPrep.prepare(key: string, params: { [string]: any }?, ctx: Ctx): Action

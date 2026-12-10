@@ -47,4 +47,21 @@ t.test("rare tame announcement carries the creature id for the banner icon", fun
 	t.eq(b.creatureId, "Glimmerhorn")
 end)
 
+local PM = require("../src/Client/UI/PanelModels")
+local NP = require("../src/Client/UI/NotifyPrep")
+
+t.test("set bonus button state: locked, claimable, claimed", function()
+	t.eq(PM.claimState({ claimed = false, claimable = false }), "locked")
+	t.eq(PM.claimState({ claimed = false, claimable = true }), "claimable")
+	t.eq(PM.claimState({ claimed = true, claimable = false }), "claimed")
+	t.eq(PM.claimState({ claimed = true, claimable = true }), "claimed")
+end)
+
+t.test("tame toast passes the creature id through for the icon", function()
+	local a = NP.tameToast({ creatureId = "PuffBun" }, function(id: string) return "Puff Bun" end) :: any
+	t.eq(a.key, "Tamed"); t.eq(a.params.creatureId, "PuffBun"); t.eq(a.params.creature, "Puff Bun")
+	t.ok(Copy.toast("Tamed") ~= nil)
+	t.eq(NP.tameToast({}, function() return nil end), nil)
+end)
+
 return t.finish()
