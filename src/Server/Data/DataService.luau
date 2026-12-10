@@ -24,6 +24,7 @@ local LogicFolder = Shared:WaitForChild("Logic")
 
 local Engine = require(script.Parent.Engine)
 local Retry = require(script.Parent.Retry)
+local SaveGate = require(script.Parent.SaveGate)
 local SessionLock = require(script.Parent.SessionLock)
 local StoreAdapter = require(script.Parent.StoreAdapter)
 
@@ -135,38 +136,6 @@ local function announceTame(player: Player, result: { [string]: any })
 end
 DataService.announceTame = announceTame
 
--- Economy logging. PenIncome ticks every second, so batched sources are summed and sent once per
--- Analytics.Economy.batchSeconds; everything else goes straight through. No-op until Analytics exists.
-local function logEconomy(player: Player, s: Session, p: { [string]: any })
-	local a = analytics()
-	if a == nil or p.delta == 0 then
-		return
-	end
-	if p.delta > 0 and AnalyticsContract.Economy.batchedSources[p.reason] then
-		s.econAcc[p.reason] = (s.econAcc[p.reason] or 0) + p.delta
-		if s.econLast[p.reason] == nil then
-			s.econLast[p.reason] = os.clock()
-		end
-		return
-	end
-	pcall(a.economy, player, p.reason, math.abs(p.delta), p.coins, nil)
-end
-
-local function flushEconomyBatches(player: Player, s: Session, force: boolean)
-	local a = analytics()
-	if a == nil then
-		return
-	end
-	for reason, sum in s.econAcc do
-		local since = s.econLast[reason] or os.clock()
-		if sum > 0 and (force or os.clock() - since >= AnalyticsContract.Economy.batchSeconds) then
-			s.econAcc[reason] = 0
-			s.econLast[reason] = os.clock()
-			pcall(a.economy, player, reason, sum, s.data.coins, nil)
-		end
-	end
-end
-
 local function pushEggShop(player: Player, s: Session)
 	local state = E.eggShopState(s, makeCtx())
 	s.shopRestockId = Logic.EggShop.restockId(os.time(), Config.Eggs.Shop)
@@ -194,9 +163,6 @@ local function flushQueue(player: Player, s: Session)
 		end
 	end
 	for _, e in events do
-		if e.name == "CoinsChanged" then
-			logEconomy(player, s, e.payload)
-		end
 		if e.name == "IslandUnlocked" or e.name == "Rebirth" or e.name == "EggBought" then
 			s.shopDirty = true
 		end
@@ -420,8 +386,7 @@ local function loadProfile(player: Player)
 	s.player = player
 	s.loaded = false
 	s.heldNotifies = {}
-	s.econAcc = {}
-	s.econLast = {}
+	s.saveGate = SaveGate.new()
 	s.snapshotSent = false
 	s.shopDirty = false
 	sessions[player] = s
@@ -464,7 +429,6 @@ local function onPlayerRemoving(player: Player)
 	if s ~= nil and s.loaded then
 		s.leaving = true
 		Events.server:emit(Events.Names.PlayerDataReleasing, { player = player, data = s.data })
-		flushEconomyBatches(player, s, true)
 		saveSession(player, s, true)
 	end
 	sessions[player] = nil
@@ -535,7 +499,6 @@ function DataService.start()
 				if s.loaded and not s.leaving then
 					E.tick(s, ctx, dt)
 					flushQueue(player, s)
-					flushEconomyBatches(player, s, false)
 					Net.fire("CoinsSync", player, s.data.coins, E.incomePerSecond(s, ctx.now), Workspace:GetServerTimeNow())
 					if s.snapshotSent then
 						if Logic.EggShop.restockId(ctx.now, Config.Eggs.Shop) ~= s.shopRestockId then
@@ -649,6 +612,49 @@ function DataService.addCoins(player: Player, amount: number, reason: string)
 			E.addCoins(sess, ctx, amount, reason)
 		end)
 	end
+end
+
+-- Lifetime Robux spend for stats. Ignores non-positive and non-finite amounts.
+function DataService.addRobuxSpent(player: Player, robux: number)
+	if not SaveGate.validRobux(robux) then
+		return
+	end
+	DataService.act(player, function(s)
+		s.data.stats.robuxSpent += robux
+	end)
+end
+
+-- Forces a save now through the normal store, lock and retry path. true = saved. At most one forced
+-- save starts per player per SaveGate.MIN_INTERVAL: a save already running is awaited and its result
+-- shared; a call that is too soon returns false and queues one trailing save, so a purchase burst
+-- still reaches the store within the window without exceeding DataStore budgets.
+function DataService.saveNow(player: Player): boolean
+	local s = loadedSession(player)
+	if not s or s.leaving or s.lockLost then
+		return false
+	end
+	local gate = s.saveGate
+	local d = SaveGate.decide(gate, os.clock())
+	if d.action == "coalesce" then
+		while gate.pending do
+			task.wait(0.05)
+		end
+		return gate.lastOk
+	elseif d.action == "defer" then
+		if SaveGate.claimTrailing(gate) then
+			task.delay(d.wait, function()
+				SaveGate.clearTrailing(gate)
+				if sessions[player] == s and s.loaded and not s.leaving then
+					DataService.saveNow(player)
+				end
+			end)
+		end
+		return false
+	end
+	SaveGate.begin(gate, os.clock())
+	local ok = saveSession(player, s, false)
+	SaveGate.finish(gate, ok)
+	return ok
 end
 
 function DataService.addBoost(player: Player, boost: string, seconds: number)
