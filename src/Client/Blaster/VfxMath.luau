@@ -242,6 +242,49 @@ function VfxMath.auraRadius(extentX: number, extentZ: number): number
 	return math.max(extentX, extentZ) * 0.6
 end
 
+-- Glow colours per rarity (spec 1.1 table). Secret has no single glow: use auroraColour.
+local GLOW = { Common = 0xFFFFFF, Uncommon = 0x7EF08C, Rare = 0x6CC0FF, Epic = 0xC98BFF, Legendary = 0xFFD25C, Mythic = 0xFF7CC0, Secret = 0xC9B6FF }
+function VfxMath.glow(rarityId: string): number
+	return (GLOW :: any)[rarityId] or 0xFFFFFF
+end
+
+local AURORA = { { 0x7A, 0x3C, 0xFF }, { 0x3F, 0xE0, 0xD0 }, { 0xFF, 0x4F, 0xA3 } }
+-- Aurora stops (0x7A3CFF, 0x3FE0D0, 0xFF4FA3) cycled every `period` seconds. Returns 0..1 r, g, b.
+function VfxMath.auroraColour(t: number, period: number): (number, number, number)
+	local p = ((t / math.max(0.1, period)) % 1) * #AURORA
+	local i = math.floor(p)
+	local f = p - i
+	local a = AURORA[i % #AURORA + 1]
+	local b = AURORA[(i + 1) % #AURORA + 1]
+	return (a[1] + (b[1] - a[1]) * f) / 255, (a[2] + (b[2] - a[2]) * f) / 255, (a[3] + (b[3] - a[3]) * f) / 255
+end
+
+-- Ring transparency after the pen strength is applied (strength 1 keeps it, 0 hides it).
+function VfxMath.fadeByStrength(transparency: number, strength: number): number
+	return 1 - (1 - transparency) * math.clamp(strength, 0, 1)
+end
+
+---------------------------------------------------------------- sky takeover ribbons
+-- 0..1 weight over a fade-in, hold and fade-out (the ribbons fade with the rest of the takeover).
+function VfxMath.phaseWeight(t: number, fadeIn: number, hold: number, fadeOut: number): number
+	if t <= 0 then
+		return 0
+	elseif t < fadeIn then
+		return t / math.max(0.01, fadeIn)
+	elseif t < fadeIn + hold then
+		return 1
+	elseif t < fadeIn + hold + fadeOut then
+		return 1 - (t - fadeIn - hold) / math.max(0.01, fadeOut)
+	end
+	return 0
+end
+
+-- Ribbon transparency: 0.2 at full weight to 0.6 at the quiet end of its wave, fully clear at weight 0.
+function VfxMath.ribbonTransparency(weight: number, wave: number): number
+	local base = 0.2 + 0.4 * math.clamp(wave, 0, 1)
+	return 1 - (1 - base) * math.clamp(weight, 0, 1)
+end
+
 ---------------------------------------------------------------- flee (spec 6.1)
 function VfxMath.fleeCounts(low: boolean): (number, number)
 	return VfxMath.count(12, low), VfxMath.count(3, low)

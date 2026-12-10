@@ -19,6 +19,8 @@ local World = require(Shared:WaitForChild("Contracts"):WaitForChild("World")) ::
 local FxMath = require(script.Parent.FxMath)
 local StateView = require(script.Parent.StateView)
 local VfxMath = require(script.Parent.VfxMath)
+local RarityAura = require(script.Parent.RarityAura)
+local Config = require(Shared:WaitForChild("Config")) :: any
 
 local CreatureFx = {}
 
@@ -70,6 +72,9 @@ type Tracked = {
 	halos: { Halo },
 	reveal: Reveal?,
 	scanned: boolean,
+	rarityId: string,
+	rarityActive: boolean?,
+	rarityAura: string, -- Config.Rarities aura kind, "None" for Common to Rare
 	strength: number, -- 1 wild; pen display copies carry AuraStrength (0.25) so rares do not glare in the pen
 }
 
@@ -138,6 +143,7 @@ local function untrack(model: Instance)
 	end
 	tracked[model] = nil
 	activeAuras[t.id] = nil
+	RarityAura.remove(model)
 	-- a model leaving by the tame bubble keeps existing for a moment, so clean our additions
 	local a = t.aura
 	if a then
@@ -185,7 +191,7 @@ local function track(model: Instance)
 	local id = "fx" .. nextId
 	local entry: Tracked = {
 		id = id, model = model, parts = {}, near = false, tier = "Legendary",
-		lastPos = Vector3.zero, moving = false, veins = {}, halos = {}, reveal = nil, scanned = false, strength = 1,
+		lastPos = Vector3.zero, moving = false, veins = {}, halos = {}, reveal = nil, scanned = false, strength = 1, rarityId = "", rarityAura = "None",
 	}
 	tracked[model] = entry
 	model.Destroying:Connect(function()
@@ -531,8 +537,14 @@ slowPass = function(low: boolean)
 			local inPen = model:GetAttribute(M.InPen)
 			local st = model:GetAttribute(M.AuraStrength)
 			t.strength = VfxMath.auraStrength(inPen == true, if type(st) == "number" then st else nil)
+			local rid = model:GetAttribute("Rarity")
+			if type(rid) == "string" and rid ~= t.rarityId then
+				local def = Config.RarityById[rid]
+				t.rarityId = rid
+				t.rarityAura = if def and def.aura then def.aura else "None"
+			end
 			readReveal(t)
-			if t.auraColour and t.near then
+			if (t.auraColour or t.rarityAura ~= "None") and t.near then
 				table.insert(cands, { id = t.id, dist = dist })
 			end
 		end
@@ -544,6 +556,10 @@ slowPass = function(low: boolean)
 		-- refresh rates every pass so a quality or lowEffects change applies without a respawn
 		if want or active then
 			setAura(t, want, low)
+		end
+		if t.rarityAura ~= "None" and (want or t.rarityActive) then
+			RarityAura.set(t.model, t.rarityId, t.rarityAura, want, t.strength, low, qualityLevel)
+			t.rarityActive = want
 		end
 	end
 	activeAuras = selected
@@ -584,6 +600,7 @@ end
 
 local function step(dt: number)
 	local now = os.clock()
+	RarityAura.step(now)
 	slowAccumulator += dt
 	if slowAccumulator >= SLOW_EVERY then
 		slowAccumulator = 0

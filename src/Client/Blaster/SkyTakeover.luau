@@ -17,6 +17,10 @@ local Net = require(Contracts:WaitForChild("Net")) :: any
 local Events = require(Contracts:WaitForChild("Events")) :: any
 local World = require(Contracts:WaitForChild("World")) :: any
 local FxMath = require(script.Parent.FxMath)
+local FxAssets = require(script.Parent.FxAssets)
+local FxSettings = require(script.Parent.FxSettings)
+local VfxMath = require(script.Parent.VfxMath)
+local RunService = game:GetService("RunService")
 
 local SkyTakeover = {}
 
@@ -30,6 +34,12 @@ type Session = {
 	original: { Color: Color3, Decay: Color3, Density: number, Haze: number, Glare: number },
 	cc: ColorCorrectionEffect,
 	pillarRoot: Part?,
+	ribbonRoots: { Part },
+	ribbonBeams: { Beam },
+	ribbonColours: { Color3 },
+	step: RBXScriptConnection?,
+	t0: number,
+	phases: { number },
 }
 
 local session: Session? = nil
@@ -102,8 +112,87 @@ local function buildPillar(position: Vector3, main: Color3, accent: Color3): Par
 		beam.Transparency = NumberSequence.new({ NumberSequenceKeypoint.new(0, 0.2), NumberSequenceKeypoint.new(1, 0.85) })
 		beam.Parent = root
 	end
+	-- sparkles rising up the pillar
+	local sparks = Instance.new("ParticleEmitter")
+	sparks.Name = "PillarSparks"
+	FxSettings.texture(sparks, FxAssets.sparkle_4pt)
+	sparks.Color = ColorSequence.new(accent:Lerp(Color3.new(1, 1, 1), 0.4))
+	sparks.LightEmission = 1
+	sparks.Lifetime = NumberRange.new(1.5, 2.5)
+	sparks.Speed = NumberRange.new(30)
+	sparks.EmissionDirection = Enum.NormalId.Top
+	sparks.SpreadAngle = Vector2.new(6, 6)
+	sparks.Size = NumberSequence.new({ NumberSequenceKeypoint.new(0, 2.5), NumberSequenceKeypoint.new(1, 0) })
+	sparks.Rate = if FxSettings.low() then 8 else 20
+	sparks.Parent = bottom
 	root.Parent = Workspace
 	return root
+end
+
+-- Three aurora ribbons high in the sky: Beams between two attachments on anchored invisible parts,
+-- 500 to 700 studs up, spanning 1,200 studs, in the creature's palette.
+local function buildRibbons(s: Session, palette: { Color3 })
+	local cam = Workspace.CurrentCamera
+	local centre = if cam then cam.CFrame.Position else Vector3.zero
+	local rng = Random.new()
+	for i = 1, 3 do
+		local part = Instance.new("Part")
+		part.Name = "SkyRibbon" .. i
+		part.Anchored = true
+		part.CanCollide = false
+		part.CanTouch = false
+		part.CanQuery = false
+		part.Transparency = 1
+		part.Size = Vector3.one
+		local ang = (i - 1) / 3 * math.pi * 2 + rng:NextNumber() * 0.5
+		local dist = 200 + rng:NextNumber() * 250
+		part.Position = Vector3.new(centre.X + math.cos(ang) * dist, centre.Y + 500 + rng:NextNumber() * 200, centre.Z + math.sin(ang) * dist)
+		local along = Vector3.new(-math.sin(ang), 0.05 * (i - 2), math.cos(ang)).Unit
+		local a0 = Instance.new("Attachment")
+		a0.Position = -along * 600
+		a0.Parent = part
+		local a1 = Instance.new("Attachment")
+		a1.Position = along * 600
+		a1.Parent = part
+		local beam = Instance.new("Beam")
+		beam.Attachment0 = a0
+		beam.Attachment1 = a1
+		beam.Width0 = 90
+		beam.Width1 = 90
+		beam.CurveSize0 = 120
+		beam.CurveSize1 = -120
+		beam.Segments = 20
+		beam.FaceCamera = true
+		beam.LightEmission = 1
+		beam.LightInfluence = 0
+		beam.TextureSpeed = if FxSettings.reduced() then 0 else 0.15
+		beam.TextureMode = Enum.TextureMode.Stretch
+		if FxAssets.vfx_aurora_ribbon ~= "" then
+			beam.Texture = FxAssets.vfx_aurora_ribbon
+		end
+		local c1 = palette[(i - 1) % #palette + 1]
+		local c2 = palette[i % #palette + 1]
+		beam.Color = ColorSequence.new(c1, c2)
+		beam.Transparency = NumberSequence.new(1)
+		beam.Parent = part
+		part.Parent = Workspace
+		table.insert(s.ribbonRoots, part)
+		table.insert(s.ribbonBeams, beam)
+	end
+end
+
+local function stepRibbons(s: Session)
+	local t = os.clock() - s.t0
+	local w = VfxMath.phaseWeight(t, s.phases[1], s.phases[2], s.phases[3])
+	for i, beam in s.ribbonBeams do
+		local wave = 0.5 + 0.5 * math.sin(t * 0.8 + i * 2.1)
+		local tr = VfxMath.ribbonTransparency(w, wave)
+		beam.Transparency = NumberSequence.new({
+			NumberSequenceKeypoint.new(0, 1),
+			NumberSequenceKeypoint.new(0.5, tr),
+			NumberSequenceKeypoint.new(1, 1),
+		})
+	end
 end
 
 local function restore(s: Session, fadeOut: number)
@@ -117,6 +206,12 @@ end
 local function finish(s: Session)
 	if s.pillarRoot then
 		s.pillarRoot:Destroy()
+	end
+	if s.step then
+		s.step:Disconnect()
+	end
+	for _, r in s.ribbonRoots do
+		r:Destroy()
 	end
 	s.cc:Destroy()
 	if s.createdAtmosphere then
@@ -168,10 +263,30 @@ local function play(data: any)
 		},
 		cc = cc,
 		pillarRoot = nil,
+		ribbonRoots = {},
+		ribbonBeams = {},
+		ribbonColours = {},
+		step = nil,
+		t0 = os.clock(),
+		phases = { 0, 0, 0 },
 	}
 	session = s
 
 	local fadeIn, hold, fadeOut = FxMath.takeoverPhases(duration)
+	s.phases = { fadeIn, hold, fadeOut }
+	local palette: { Color3 } = {}
+	for _, hex in data.palette do
+		if type(hex) == "number" then
+			table.insert(palette, colour(hex))
+		end
+	end
+	if #palette == 0 then
+		palette = { main, accent }
+	end
+	buildRibbons(s, palette)
+	s.step = RunService.RenderStepped:Connect(function()
+		stepRibbons(s)
+	end)
 	tween(s.atmosphere, fadeIn, {
 		Color = main, Decay = accent, Density = math.max(s.original.Density, 0.45), Haze = 2.2, Glare = 0.6,
 	})
