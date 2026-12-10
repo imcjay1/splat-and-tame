@@ -53,6 +53,7 @@ local titleIcon: GuiObject?
 local closeHolder: GuiObject
 local tabsRow: Frame
 local content: ScrollingFrame
+local contentGroup: CanvasGroup -- wraps the scroll area so a tab switch can fade it as one
 local fadeTop: Frame
 local fadeBottom: Frame
 local layoutInfo: Layout.Info
@@ -70,6 +71,8 @@ local closeToken = 0
 local tabIndex = 1
 local tabsApi: any = nil
 local tabsFor: string? = nil
+local tabToken = 0
+local overlay: Frame -- popovers (Index detail) live here, above the content and the close button
 
 local api: any
 
@@ -176,9 +179,9 @@ local function applyBands(hasTabs: boolean)
 	tabsRow.Visible = hasTabs
 	tabsRow.Position = UDim2.fromOffset(14, b.tabsTop)
 	tabsRow.Size = UDim2.fromOffset(winW - 28, b.tabs)
-	content.Position = UDim2.fromOffset(14, b.contentTop)
-	content.Size = UDim2.fromOffset(winW - 28, b.contentH)
-	fadeTop.Position = content.Position
+	contentGroup.Position = UDim2.fromOffset(14, b.contentTop)
+	contentGroup.Size = UDim2.fromOffset(winW - 28, b.contentH)
+	fadeTop.Position = contentGroup.Position
 	fadeTop.Size = UDim2.fromOffset(winW - 28 - 6, 16)
 	fadeBottom.Position = UDim2.fromOffset(14, b.contentTop + b.contentH - 16)
 	fadeBottom.Size = UDim2.fromOffset(winW - 28 - 6, 16)
@@ -204,9 +207,25 @@ local function buildTabs(mod: any)
 	tabsApi = Ui.tabs(tabsRow, labels, function(i: number)
 		tabIndex = i
 		pendingFirst = true
-		content.CanvasPosition = Vector2.zero
 		Audio.play("uiClick", 0.5)
-		render()
+		overlay:ClearAllChildren()
+		-- the old tab fades out (0.08 s), the new one renders and staggers in; a quick second tap just replaces it
+		tabToken += 1
+		local token = tabToken
+		Motion.cancelAll(contentGroup)
+		if Motion.isReduced() then
+			content.CanvasPosition = Vector2.zero
+			render()
+			return
+		end
+		Motion.tween(contentGroup, 0.08, "exit", { GroupTransparency = 1 }):onDone(function()
+			if token ~= tabToken or not openName then
+				return
+			end
+			content.CanvasPosition = Vector2.zero
+			contentGroup.GroupTransparency = 0
+			render()
+		end)
 	end)
 	tabsApi.frame.Size = UDim2.fromScale(1, 1)
 	tabsApi.select(tabIndex, false)
@@ -253,6 +272,7 @@ function Panels.close(instant: boolean?)
 	end
 	openName = nil
 	closeToken += 1
+	overlay:ClearAllChildren()
 	local token = closeToken
 	BlasterLink.unlock(LOCK)
 	Audio.play("uiClose", 0.6)
@@ -290,6 +310,10 @@ function Panels.open(name: string, args: any?)
 	openName = name
 	openArgs = args
 	closeToken += 1
+	tabToken += 1
+	overlay:ClearAllChildren()
+	Motion.cancelAll(contentGroup)
+	contentGroup.GroupTransparency = 0
 	tabIndex = if args and type(args.tab) == "number" then args.tab else 1
 	pendingFirst = true
 	holdUntil = 0
@@ -432,11 +456,12 @@ function Panels.init(_root: Instance, hooks: { playTame: (any) -> (), coinBurst:
 	Ui.fitLine(titleLabel, 14, 32, "display")
 
 	tabsRow = Ui.make("Frame", { Name = "TabsRow", BackgroundTransparency = 1, Visible = false, ZIndex = 4 }, face)
+	contentGroup = Ui.make("CanvasGroup", { Name = "ContentGroup", BackgroundTransparency = 1, BorderSizePixel = 0, ZIndex = 3 }, face)
 	content = Ui.make("ScrollingFrame", {
-		Name = "Content", BackgroundTransparency = 1, BorderSizePixel = 0, AutomaticCanvasSize = Enum.AutomaticSize.Y,
+		Name = "Content", Size = UDim2.fromScale(1, 1), BackgroundTransparency = 1, BorderSizePixel = 0, AutomaticCanvasSize = Enum.AutomaticSize.Y,
 		CanvasSize = UDim2.new(), ScrollBarThickness = 5, ScrollBarImageColor3 = Ui.rgb(C.faint),
 		ScrollingDirection = Enum.ScrollingDirection.Y, ZIndex = 3,
-	}, face)
+	}, contentGroup)
 	Ui.make("UIListLayout", { Padding = UDim.new(0, 10), SortOrder = Enum.SortOrder.LayoutOrder, HorizontalAlignment = Enum.HorizontalAlignment.Center }, content)
 	Ui.make("UIPadding", { PaddingBottom = UDim.new(0, 10), PaddingRight = UDim.new(0, 8), PaddingTop = UDim.new(0, 4) }, content)
 
@@ -460,6 +485,7 @@ function Panels.init(_root: Instance, hooks: { playTame: (any) -> (), coinBurst:
 		closeHolder = face -- fallback for a real UiKit that returns the holder itself
 	end
 	closeHolder.ZIndex = 8
+	overlay = Ui.make("Frame", { Name = "Overlay", BackgroundTransparency = 1, Size = UDim2.fromScale(1, 1), ZIndex = 30, Active = false }, face)
 
 	api = {
 		minTouch = 56,
@@ -471,6 +497,12 @@ function Panels.init(_root: Instance, hooks: { playTame: (any) -> (), coinBurst:
 		rebirthCosts = Deps.rebirthCosts,
 		firstRender = false,
 		tab = 1,
+		overlay = function(): Frame
+			return overlay
+		end,
+		clearOverlay = function()
+			overlay:ClearAllChildren()
+		end,
 		motion = Motion,
 		state = function(): any
 			return ClientState.get() or {}

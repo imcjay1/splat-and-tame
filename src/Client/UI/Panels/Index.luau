@@ -1,6 +1,7 @@
 --!strict
 -- Creature Index: one tab per island plus Rares. Set progress card with the set-bonus claim, then a grid of rarity-framed
 -- cells (found, new, undiscovered). Pure grouping and NEW logic is PanelModels.
+local Assets = require(script.Parent.Parent.Assets)
 local CreatureIcon = require(script.Parent.Parent.CreatureIcon)
 local Copy = require(script.Parent.Parent.Copy)
 local Format = require(script.Parent.Parent.Format)
@@ -124,12 +125,31 @@ local function cell(grid: Instance, api: any, e: PanelModels.IndexEntry, i: numb
 	local outer = Ui.frame({ Name = "Frame", Size = UDim2.fromScale(1, 1), BackgroundColor3 = Ui.rgb(e.colour) }, holder)
 	Ui.corner(outer, radius)
 	Ui.stroke(outer, Theme.stroke.normal, C.ink).ApplyStrokeMode = Enum.ApplyStrokeMode.Border
-	Ui.gradientFor(outer, "rarity:" .. rid) -- Mythic and Secret animate once UiKit and Motion land
+	Ui.gradientFor(outer, "rarity:" .. rid) -- Mythic and Secret animate
+	-- real art: the 9-slice rarity frame (Mythic and Secret have their own) takes over from the flat gradient border
+	local frameKey = if rid == "Mythic" then "rarity_frame_mythic" elseif rid == "Secret" then "rarity_frame_secret" else "rarity_frame_9s"
+	local frameArt = Ui.slice(frameKey, { Name = "RarityFrame", Size = UDim2.fromScale(1, 1), ZIndex = 8 }, outer)
+	if frameArt then
+		Ui.gradientFor(frameArt, "rarity:" .. rid)
+		outer.BackgroundTransparency = 1
+		for _, d in outer:GetChildren() do
+			if d:IsA("UIGradient") or d:IsA("UIStroke") then
+				d:Destroy()
+			end
+		end
+	end
 	local inner = Ui.frame({ Name = "Well", Position = UDim2.fromOffset(4, 4), Size = UDim2.new(1, -8, 1, -8), BackgroundColor3 = Ui.rgb(C.sunk), ZIndex = 2 }, outer)
 	Ui.corner(inner, radius - 4)
 	-- a soft rarity-tinted disc behind the icon stands in for the radial cell background
-	local glow = Ui.frame({ Name = "Glow", AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.new(0.5, 0, 0.5, -6), Size = UDim2.fromOffset(metrics.icon - 6, metrics.icon - 6), BackgroundColor3 = Ui.rgb((Theme.rarity :: any)[rid].glow), BackgroundTransparency = 0.82, ZIndex = 3 }, inner)
-	Ui.pill(glow)
+	local glowSize = UDim2.fromOffset(metrics.icon + 14, metrics.icon + 14)
+	local glow = Ui.slice("cell_bg_radial", {
+		Name = "Glow", AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.new(0.5, 0, 0.5, -6), Size = glowSize,
+		ImageColor3 = Ui.rgb((Theme.rarity :: any)[rid].glow), ImageTransparency = 0.55, ZIndex = 3,
+	}, inner)
+	if not glow then
+		glow = Ui.frame({ Name = "Glow", AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.new(0.5, 0, 0.5, -6), Size = UDim2.fromOffset(metrics.icon - 6, metrics.icon - 6), BackgroundColor3 = Ui.rgb((Theme.rarity :: any)[rid].glow), BackgroundTransparency = 0.82, ZIndex = 3 }, inner)
+		Ui.pill(glow)
+	end
 	Ui.creatureIcon(inner, cfg.Icons, e.id, true, { Size = UDim2.fromOffset(metrics.icon, metrics.icon), Position = UDim2.new(0.5, 0, 0.5, -6), AnchorPoint = Vector2.new(0.5, 0.5), ZIndex = 4 })
 	-- name strip along the bottom
 	local strip = Ui.frame({ Name = "NameStrip", BackgroundColor3 = Ui.rgb(C.ink), BackgroundTransparency = 0.25, Size = UDim2.new(1, 0, 0, metrics.strip), Position = UDim2.new(0, 0, 1, -metrics.strip), ZIndex = 5 }, inner)

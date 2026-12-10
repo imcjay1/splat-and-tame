@@ -402,6 +402,27 @@ function Ui.tintIcon(icon: any, hex: number)
 	end
 end
 
+-- A 9-slice (or plain) image by Assets key, or nil while the art is not uploaded so the caller keeps its shape
+-- fallback. props are applied last (Size, Position, ImageColor3, ImageTransparency, ZIndex...).
+function Ui.slice(key: string, props: { [string]: any }?, parent: Instance?): any
+	local entry = Assets.get(key)
+	if not (entry and Assets.isReal(entry.id)) then
+		return nil
+	end
+	local e: any = entry
+	local p: { [string]: any } = { Name = key, BackgroundTransparency = 1, BorderSizePixel = 0, Image = entry.id, Active = false }
+	if e.slice then
+		p.ScaleType = Enum.ScaleType.Slice
+		p.SliceCenter = Rect.new(e.slice[1], e.slice[2], e.slice[3], e.slice[4])
+	end
+	if props then
+		for k, v in props do
+			p[k] = v
+		end
+	end
+	return Ui.make("ImageLabel", p, parent)
+end
+
 -- The coin image, or the old two-disc shape until coin.png is uploaded.
 function Ui.coin(size: number, parent: Instance?): any
 	local entry = Assets.get("coin")
