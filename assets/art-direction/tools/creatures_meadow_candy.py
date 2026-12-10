@@ -17,6 +17,7 @@ SHAPES = {
     "Uncommon": [(0, 0), (1, 0), (0, 1), (1, 1), (0, -1)],
     "Rare":     [(0, 0), (1, 0), (2, 0), (0, 1), (1, 1), (2, 1), (1, -1)],
     "Epic":     [(i, j) for i in range(3) for j in range(3)] + [(0, -1), (2, -1)],
+    "Legendary": [(i, j) for i in range(3) for j in range(3)] + [(0, -1), (2, -1), (3, 1), (-1, 2)],
 }
 CREATURES = {}
 
@@ -45,7 +46,7 @@ def build(cid, quick=True, clean=True):
     mesh.name = cid; arm.name = "Armature"
     v = voxel_size(mesh); o = grid_origin(mesh, v); info = part_info(mesh); scale = c["game_scale"]
     out = ROOT + "/creatures/ours/" + cid; os.makedirs(out, exist_ok=True)
-    img = recolour_with_pattern(mesh, c["parts"], c["default"], c["accent"], c.get("contrast", 0.9), c.get("pattern"), c.get("dark_groups", ()))
+    img = recolour_with_pattern(mesh, c["parts"], c["default"], c["accent"], c.get("contrast", 0.9), c.get("pattern"), c.get("dark_groups", ()), c.get("glint_groups"), c.get("white_ok", False))
     img.name = cid + "_Base"
     img.filepath_raw = out + "/" + cid + "_Base.png"; img.file_format = "PNG"; img.save()     # Roblox atlas: pack layout, no dab pixels
     arm.data.pose_position = 'REST'
@@ -64,7 +65,7 @@ def build(cid, quick=True, clean=True):
             extra_objs.append(free_cube_addon(a["name"], a["centres"], a["size"], v, o, a["colour"], a["material"], arm, a["parent"]))
             for i, ctr in enumerate(a["centres"]):
                 jparts.append(roblox_part_free("%s_%d" % (a["name"], i + 1), a["parent"], info[a["parent"]][2], ctr, a["size"], v, o, scale,
-                                               a["colours"][i] if a.get("colours") else a["colour"], a["material"], {"motion": a["motion"]}))
+                                               a["colours"][i] if a.get("colours") else a["colour"], a["material"], ({"motion": a["motion"]} if a.get("motion") else ({"note": a["note"]} if a.get("note") else None))))
     d = c["dab"]
     _, centres = add_dab(mesh, arm, d["group"], d["target"], d["axis"], d["colour"], SHAPES[c["rarity"]])
     cells = [tuple(int(math.floor((p[k] - o[k]) / v)) for k in range(3)) for p in centres]
@@ -76,7 +77,7 @@ def build(cid, quick=True, clean=True):
         "id": cid, "templateAnimal": c["src"], "textureFile": cid + "_Base.png", "scaleVsBlender": scale,
         "voxelStuds": round(v * scale, 4),
         "note": "offset is in studs from the parent MeshPart's CFrame (its bounding-box centre) at the template's default size, in Roblox axes (-Z forward, +Y up); sizes are Roblox X,Y,Z studs.",
-        "parts": jparts})
+        "parts": jparts, **c.get("extra_json", {})})
     bpy.ops.wm.save_as_mainfile(filepath=out + "/" + cid + ".blend", copy=True)
     objs = [mesh, arm] + extra_objs
     pivot = build_stage(objs, 512 if quick else 1024, 16 if quick else 48, sky=c.get("sky", "blue"))
