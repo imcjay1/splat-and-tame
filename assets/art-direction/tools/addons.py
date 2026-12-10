@@ -170,7 +170,7 @@ def recolour_with_pattern(mesh, base_by_part, default, accent, contrast, pattern
         a = recolour_pixels(region, base_by_part.get(grp, default), accent, contrast=contrast, keep=prot[mask], dark_fur=grp in dark_groups, protect_hi=(1.1 if white_ok else 0.985))
         for pt, pm in zip(pats, pat_masks):
             if grp in pt["groups"]:
-                bb = recolour_pixels(region, pt["ramp"], pt.get("accent"), contrast=pt.get("contrast", contrast), keep=prot[mask], dark_fur=grp in dark_groups, protect_hi=(1.1 if white_ok else 0.985))
+                bb = recolour_pixels(region, pt["ramp"], pt.get("accent"), contrast=pt.get("contrast", contrast), keep=prot[mask], dark_fur=(2 if pt.get("dark") else (grp in dark_groups)), protect_hi=(1.1 if white_ok else 0.985))
                 a = np.where(pm[mask][:, None], bb, a)
         px[mask, :3] = a
     # pixels that no part rectangle covers (mixed-group faces such as tusks or head fronts) get the default ramp

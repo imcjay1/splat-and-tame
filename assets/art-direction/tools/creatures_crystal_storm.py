@@ -99,3 +99,75 @@ CREATURES["Stormmane"] = dict(src="Lion", biome="Sunset Savanna", game_scale=1.4
     dab=dict(group="Body", target=(1.5, -0.9, 1.3), axis=(1, 0, 0), colour="#FFE14D"),
     extra_json=dict(aura="Legendary aura: a ring of 8 small Neon electric sparks (yellow FFE14D and teal 3FE0D0, 0.3-stud cubes) orbiting the torso at 3.5 studs radius, one revolution per 4 s, each flickering; a dark-grey Cloud ParticleEmitter (rate 6, lifetime 3 s, rises slowly) above the mane; PointLight colour 3FE0D0, brightness 1.4, range 16, flickering with each bolt strobe.",
                     trail="Footstep trail: each footfall leaves a 2-stud scorch ring (flat Neon part, colour 3FE0D0, 0.12 studs thick) that fades over 1.5 s, with a small yellow spark burst (4 cubes flying outward 1 stud and fading). Cloud wisps follow the tail at 0.4 s spacing."))
+
+# ===== Rework round (overrides the definitions above) =====
+def _eyes(xs, ylim, zlo, zhi, glint_z):
+    """Two navy eyes with a 2x2 white glint in the upper outer corner; returns two patterns for the Head."""
+    def navy(P):
+        return (np.abs(P[:, 0]) >= xs[0]) & (np.abs(P[:, 0]) < xs[1]) & (P[:, 1] < ylim) & (P[:, 2] >= zlo) & (P[:, 2] < zhi)
+    def glint(P):
+        return (np.abs(P[:, 0]) >= xs[1] - 2) & (np.abs(P[:, 0]) < xs[1]) & (P[:, 1] < ylim) & (P[:, 2] >= glint_z) & (P[:, 2] < glint_z + 2)
+    return [dict(groups=["Head"], fn=navy, ramp=["#1B2250", "#1B2250", "#2A3470"], contrast=0.05, dark=True),
+            dict(groups=["Head"], fn=glint, ramp=["#FFFFFF", "#F4F4FF", "#FFFFFF"], contrast=0.05, dark=True)]
+
+CREATURES["Shardhorn"] = dict(src="Rhino", dark_groups=("Head",), biome="Sunset Savanna", game_scale=1.5, rarity="Rare", island="Crystal", contrast=0.9, sky="blue", glint_groups=(), white_ok=True,
+    default=["#B6A0F5", "#7F66D0", "#EFE8FF"],
+    parts={"Crystals": ["#8FD4FF", "#4A9AE0", "#F2FAFF"], "Horn": ["#FFFFFF", "#CFC0FF", "#FFFFFF"],
+           "EarL": ["#5A44B0", "#3B2C88", "#8F7AE0"], "EarR": ["#5A44B0", "#3B2C88", "#8F7AE0"],
+           **{k: ["#6A52C0", "#43329A", "#9C88EA"] for k in ("LegFL", "LegFR", "LegBL", "LegBR")}},
+    accent=["#FFFFFF", "#C9B6FF", "#FFFFFF"],
+    pattern=_eyes((5, 9), -15, 19, 23, 21),
+    addons=[dict(name="HornGlow", kind="tip", parent="Horn", axis=2, depth=7, shell=False, colour="#3FE8FF", material="Neon", note="glowing horn tip, Rare"),
+            dict(name="CrystalGlow", kind="tip", parent="Crystals", axis=2, depth=3, shell=False, colour="#7FE6FF", material="Neon", note="glowing crystal tips, Rare")],
+    dab=dict(group="Body", target=(1.6, 0.5, 2.0), axis=(1, 0, 0), colour="#3B2C88"))
+
+_sh = [((-8, 3, 24.5), (3, 3, 8), "#FFFFFF"), ((0, 8, 25.5), (3, 3, 10), "#7FE6FF"), ((8, 3, 24.5), (3, 3, 8), "#FFFFFF"), ((-4, -4, 31.5), (2.5, 2.5, 6), "#7FE6FF"), ((4, -4, 31.5), (2.5, 2.5, 6), "#FFFFFF")]
+CREATURES["Glacier"] = dict(src="PolarBear", biome="Frost Peaks", game_scale=1.5, rarity="Epic", island="Crystal", contrast=0.9, sky="blue", glint_groups=(), white_ok=True,
+    default=["#2F66CC", "#1C3F96", "#8DB8FF"],
+    parts={"EarL": ["#1C3F96", "#122A70", "#5A8AE0"], "EarR": ["#1C3F96", "#122A70", "#5A8AE0"],
+           **{k: ["#1C3F96", "#122A70", "#5A8AE0"] for k in ("LegFL", "LegFR", "LegBL", "LegBR")}},
+    accent=["#E8F4FF", "#8FB8FF", "#FFFFFF"],
+    pattern=[dict(groups=["Head"], fn=lambda P: (np.abs(P[:, 0]) >= 4) & (np.abs(P[:, 0]) < 5) & (P[:, 1] < -12) & (P[:, 2] >= 23) & (P[:, 2] < 24), ramp=["#FFFFFF", "#F4F4FF", "#FFFFFF"], contrast=0.05, dark=True)],
+    addons=[dict(name="IceShard%d" % (i + 1), kind="free", parent="Body", centres=[c], size=sz, colour=col, material="Neon", motion=PULSE) for i, (c, sz, col) in enumerate(_sh)],
+    dab=dict(group="Body", target=(1.5, 0.2, 1.6), axis=(1, 0, 0), colour="#FFFFFF"))
+
+BELL = "Legendary animated part. Bells swing 8 degrees either way about the tusk (hinge at the top) over 1.4 s, sine easing, and chime-flash: Neon brightness 1 to 1.6 and back on each outer swing. Alternate left and right by 0.7 s."
+CREATURES["Tundrabell"] = dict(src="Mammoth", biome="Frost Peaks", game_scale=1.4, rarity="Legendary", island="Crystal", contrast=0.9, sky="blue", glint_groups=(), white_ok=True,
+    dark_groups=("Trunk1", "Trunk2", "Tail", "LegFL", "LegFR", "LegBL", "LegBR"),
+    default=["#F6F2FF", "#B9A6F0", "#FFFFFF"],
+    parts={"Trunk1": ["#A28CEE", "#6E58C0", "#CDBEFF"], "Trunk2": ["#A28CEE", "#6E58C0", "#CDBEFF"],
+           **{k: ["#9C86E8", "#6A54BC", "#C8B8FF"] for k in ("LegFL", "LegFR", "LegBL", "LegBR")},
+           "EarL": ["#C9B6FF", "#8F78E0", "#E8DEFF"], "EarR": ["#C9B6FF", "#8F78E0", "#E8DEFF"]},
+    accent=["#FFFFFF", "#D2C4FF", "#FFFFFF"],
+    pattern=[dict(groups=["Body", "Head"], fn=lambda P: P[:, 2] >= 26, ramp=["#B79CFF", "#7F62E0", "#DCCEFF"])] + _eyes((3, 7), -14, 20, 23, 21),
+    addons=[dict(name="IceBell%d" % (i + 1), kind="free", parent="Head", centres=[c], size=(3, 3, 4), colour="#FFC93C", material="Neon", motion=BELL)
+            for i, c in enumerate([(-12, -21, 19), (12, -21, 19), (-12, -21, 14), (12, -21, 14)])],
+    dab=dict(group="Body", target=(1.83, 0.35, 2.5), axis=(1, 0, 0), colour="#FFC93C", neon=True),
+    extra_json=dict(aura="Legendary aura: a soft gold glow. A PointLight, colour FFC93C, brightness 1.6, range 16, pulsing 1.2 to 1.8 over 3 s; plus 10 small Neon gold motes (0.3-stud cubes, FFC93C and white) drifting upward around the body, each rising 3 studs over 3 s while fading, staggered.",
+                    trail="Footstep trail: each footfall leaves a 1.5-stud lilac frost patch (flat Neon part, colour C9B6FF, 0.15 studs thick) that fades to transparent over 2 s, with 3 gold mote cubes rising 1 stud on every 4th patch."))
+
+# --- Nimbusneck simplified: slate body, six large (2x2+) teal Neon spots, one white cloud puff on the crown
+CREATURES["Nimbusneck"] = dict(src="Giraffe", biome="Sunset Savanna", game_scale=1.2, rarity="Rare", island="Storm", contrast=0.8, sky="blue", glint_groups=("Head",),
+    dark_groups=("Body", "Neck", "LegFL", "LegFR", "LegBL", "LegBR", "Tail1"),
+    default=["#6683A3", "#425B78", "#A9C4DE"],
+    parts={"Cloud": ["#6683A3", "#425B78", "#A9C4DE"], "Tail2": ["#425B78", "#2E4058", "#6683A3"],
+           "EarL": ["#3C4A5C", "#27323F", "#6E86A0"], "EarR": ["#3C4A5C", "#27323F", "#6E86A0"]},
+    accent=["#C7D8E8", "#8EA6BE", "#EAF2FA"],
+    addons=[dict(name="SpotGlow%d" % (i + 1), kind="free", parent=par, centres=[c], size=(1.5, 4, 4), colour="#3FE0D0", material="Neon", note="glowing spot, Rare")
+            for i, (par, c) in enumerate([("Neck", (4.6, -4, 30)), ("Neck", (-4.6, -4, 37)), ("Body", (10.6, 3, 20)), ("Body", (-10.6, 8, 19))])] +
+           [dict(name="CrownCloud1", kind="free", parent="Head", centres=[(0, 0, 68)], size=(9, 9, 6), colour="#FFFFFF", material="SmoothPlastic")],
+    dab=dict(group="Body", target=(1.0, 0.2, 2.0), axis=(1, 0, 0), colour="#3FE0D0"))
+
+# --- Stormmane reworked: lighter slate body, dark mane, bright yellow Neon lightning, teal wings, no white flecks, Neon dab
+_bolt2 = lambda sx: [(sx * 19.8, -10, 46), (sx * 19.8, -6, 41), (sx * 19.8, -10, 36), (sx * 19.8, -6, 31), (sx * 19.8, -10, 26)]
+CREATURES["Stormmane"] = dict(src="Lion", biome="Sunset Savanna", game_scale=1.4, rarity="Legendary", island="Storm", contrast=0.85, sky="blue", glint_groups=("Head",), white_ok=True,
+    dark_groups=("Body", "Head", "Mane", "Jaw", "WingL", "WingR", "Spinner", "Tail1", "LegFL", "LegFR", "LegBL", "LegBR"),
+    default=["#7E9CBE", "#566F94", "#BCD2EA"],
+    parts={"Mane": ["#2E3C54", "#1A2436", "#4C6080"], "Spinner": ["#FFE14D", "#E0B21A", "#FFF29A"],
+           "WingL": ["#3FE0D0", "#1FA898", "#9AF5EA"], "WingR": ["#3FE0D0", "#1FA898", "#9AF5EA"], "Tail1": ["#3FE0D0", "#1FA898", "#9AF5EA"]},
+    accent=["#D6E4F2", "#9AB2CC", "#EEF5FB"],
+    pattern=[dict(groups=["Mane", "Body"], fn=lambda P: P[:, 2] >= 0, ramp=["#2E3C54", "#1A2436", "#4C6080"], contrast=0.5, dark=True) ] if False else None,
+    addons=[dict(name="Lightning%s" % n, kind="free", parent="Mane", centres=_bolt2(sx), size=(3, 3, 4.5), colour="#FFE14D", material="Neon", motion=BOLT)
+            for n, sx in (("L", 1), ("R", -1))],
+    dab=dict(group="Body", target=(1.5, -0.9, 1.3), axis=(1, 0, 0), colour="#FFE14D", neon=True),
+    extra_json=CREATURES["Stormmane"]["extra_json"])

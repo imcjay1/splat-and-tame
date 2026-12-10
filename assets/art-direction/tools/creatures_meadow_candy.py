@@ -70,7 +70,10 @@ def build(cid, quick=True, clean=True):
     _, centres = add_dab(mesh, arm, d["group"], d["target"], d["axis"], d["colour"], SHAPES[c["rarity"]])
     cells = [tuple(int(math.floor((p[k] - o[k]) / v)) for k in range(3)) for p in centres]
     for i, b in enumerate(merge_boxes(cells)):
-        jparts.append(roblox_part_from_box("PaintDab_%d" % (i + 1), d["group"], info[d["group"]][2], b, v, o, scale, d["colour"], "SmoothPlastic"))
+        jparts.append(roblox_part_from_box("PaintDab_%d" % (i + 1), d["group"], info[d["group"]][2], b, v, o, scale, d["colour"], "Neon" if d.get("neon") else "SmoothPlastic"))
+    if d.get("neon"):
+        arm.data.pose_position = 'REST'
+        extra_objs.append(make_addon("PaintDabGlow", cells, v, o, d["colour"], "Neon", arm, d["group"], 1.08))
     arm.data.pose_position = 'POSE'
     img.pack()
     write_json(out + "/" + cid + "_roblox.json", {
