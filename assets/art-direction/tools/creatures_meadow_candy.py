@@ -27,7 +27,7 @@ CREATURES["PuffBun"] = dict(src="Bunny", biome="Sunny Meadow", game_scale=2.0, r
            "Tail": ["#FFF3D0", "#FFD8A0", "#FFFFEE"]},
     accent=["#FF8F6B", "#E0674D", "#FFB59A"],
     dab=dict(group="Head", target=(0.12, -1.0, 0.48), axis=(0, -1, 0), colour="#7BC96F"))
-CREATURES["Sherbet"] = dict(src="Chick", biome="Sunny Meadow", game_scale=2.2, rarity="Common", island="Candy", sky="sunset",
+CREATURES["Sherbet"] = dict(src="Chick", biome="Sunny Meadow", game_scale=2.2, rarity="Common", island="Candy", sky="blue",
     default=["#FFA860", "#E8803F", "#FFD08A"],
     parts={"Shell": ["#8FF0D0", "#52C9A6", "#C4FFEC"], "LegL": ["#FF8FC7", "#E05FA3", "#FFC0E0"], "LegR": ["#FF8FC7", "#E05FA3", "#FFC0E0"],
            "WingL": ["#FF9A55", "#E0763A", "#FFC080"], "WingR": ["#FF9A55", "#E0763A", "#FFC080"]},

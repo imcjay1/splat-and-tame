@@ -138,12 +138,14 @@ def recolour_with_pattern(mesh, base_by_part, default, accent, contrast, pattern
             sub = neutral_all[y0:y1, x0:x1]
             if sub.size and sub.mean() < 0.5:
                 prot[y0:y1, x0:x1] |= sub
-    pat = np.zeros(px.shape[:2], dtype=bool)
-    if pattern:
+    pats = [pattern] if isinstance(pattern, dict) else list(pattern or [])
+    pat_masks = []
+    for pt in pats:
+        pat = np.zeros(px.shape[:2], dtype=bool)
         me = mesh.data; uvl = me.uv_layers.active.data; dg = dominant_groups(mesh)
         for p in me.polygons:
             grp = dg[p.vertices[0]]
-            if grp not in pattern["groups"] or not all(dg[i] == grp for i in p.vertices):
+            if grp not in pt["groups"] or not all(dg[i] == grp for i in p.vertices):
                 continue
             uvs = np.array([[uvl[li].uv[0] * W, uvl[li].uv[1] * H] for li in p.loop_indices])
             pos = np.array([me.vertices[i].co[:] for i in p.vertices])
@@ -156,16 +158,18 @@ def recolour_with_pattern(mesh, base_by_part, default, accent, contrast, pattern
             xyz = T @ M - np.array(p.normal[:]) * 0.5 * v        # step inside the voxel that owns this face
             P = (xyz - o) / v
             P = np.floor(P + 1e-6) + 0.5
-            pat[ys.ravel(), xs.ravel()] = pattern["fn"](P)
+            pat[ys.ravel(), xs.ravel()] = pt["fn"](P)
+        pat_masks.append(pat)
     for grp, rl in rects.items():
         mask = np.zeros(px.shape[:2], dtype=bool)
         for x0, y0, x1, y1 in rl:
             mask[y0:y1, x0:x1] = True
         region = px[mask][:, :3]
         a = recolour_pixels(region, base_by_part.get(grp, default), accent, contrast=contrast, keep=prot[mask], dark_fur=grp in dark_groups)
-        if pattern and grp in pattern["groups"]:
-            b = recolour_pixels(region, pattern["ramp"], pattern.get("accent"), contrast=contrast, keep=prot[mask], dark_fur=grp in dark_groups)
-            a = np.where(pat[mask][:, None], b, a)
+        for pt, pm in zip(pats, pat_masks):
+            if grp in pt["groups"]:
+                bb = recolour_pixels(region, pt["ramp"], pt.get("accent"), contrast=pt.get("contrast", contrast), keep=prot[mask], dark_fur=grp in dark_groups)
+                a = np.where(pm[mask][:, None], bb, a)
         px[mask, :3] = a
     write_px(img, px)
     return img
