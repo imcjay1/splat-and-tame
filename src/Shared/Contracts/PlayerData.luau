@@ -69,7 +69,7 @@ export type Data = {
 		robuxSpent: number,
 	},
 
-	settings: { lowEffects: boolean, music: boolean, sfx: boolean, skipCinematics: boolean },
+	settings: { lowEffects: boolean, music: boolean, sfx: boolean, skipCinematics: boolean, reducedMotion: boolean },
 }
 
 function PlayerData.default(now: number): Data
@@ -103,7 +103,7 @@ function PlayerData.default(now: number): Data
 			secrets = 0,
 			robuxSpent = 0,
 		},
-		settings = { lowEffects = false, music = true, sfx = true, skipCinematics = false },
+		settings = { lowEffects = false, music = true, sfx = true, skipCinematics = false, reducedMotion = false },
 	}
 end
 
@@ -159,7 +159,7 @@ export type ClientState = {
 	boosts: { luckUntil: number, doubleCoinsUntil: number, inviteUntil: number },
 	offline: { pendingCoins: number, pendingSeconds: number },
 	stats: { tames: number, mythics: number, secrets: number },
-	settings: { lowEffects: boolean, music: boolean, sfx: boolean, skipCinematics: boolean },
+	settings: { lowEffects: boolean, music: boolean, sfx: boolean, skipCinematics: boolean, reducedMotion: boolean },
 	-- derived by Economy, not saved:
 	incomePerSecond: number,
 	penCapacity: number,

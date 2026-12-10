@@ -51,3 +51,8 @@ Cameron's calls, newest first. Builders follow these over any earlier draft.
 - Sky Ladder pad moved on every plot to the midpoint between the Rebirth and Daily Gift bases (12 studs from the nearest stand), so it no longer sits in front of the Rebirth stand.
 - Audio: Roblox-owned sounds plus Roblox's licensed libraries (APMOfficial music, ProSoundEffects SFX) are allowed; nothing from other creators. Ear check pending.
 - Test 2 early run fixes in Studio: HaloRam template had no Body>Head joint (the Neck that held it was removed), so a Head Motor6D was added; all 19 templates checked for loose parts. Index boards rotated 180 on all plots (painted face is the prop's +Z); BuildWorld updated.
+
+## 10 Dec 2026 (UI/VFX overhaul)
+- Cameron asked for much higher-quality UI animation and VFX; spec in docs/ui_vfx_spec.md (art director). Four builders split by file: A foundation (Theme, UiKit, Motion, Layout, HUD), B panels, C celebrations/cinematics/toasts/banners/stands, D world VFX (Blaster) + new src/Client/Ambient owner.
+- Orchestrator calls on the spec's open questions (Cameron may override): VIP carries "BEST VALUE", 2x Coins "MOST POPULAR"; Rebirth confirm is hold-to-confirm (1.2 s); the floating paint meter above creatures is removed in favour of the HUD bar.
+- Contracts: settings.reducedMotion added (PlayerData, SetSetting keys); World.ClientModelAttributes.CineTimeScale documented.

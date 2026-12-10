@@ -20,7 +20,7 @@ Engine.Funnel = {
 	SecondIslandUnlocked = 10, FiveMinutesPlayed = 11, PenFull = 12, FirstFlockTame = 13, TenMinutesPlayed = 14,
 }
 
-local SETTINGS: { [string]: boolean } = { lowEffects = true, music = true, sfx = true, skipCinematics = true }
+local SETTINGS: { [string]: boolean } = { lowEffects = true, music = true, sfx = true, skipCinematics = true, reducedMotion = true }
 local BOOST_FIELD: { [string]: string } = { Luck = "luckUntil", DoubleCoins = "doubleCoinsUntil", Invite = "inviteUntil" }
 local LEGENDARY_RANK = 5
 

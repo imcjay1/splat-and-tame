@@ -128,7 +128,7 @@ local Remotes: { [string]: RemoteSpec } = {
 		args = { { name = "key", type = "string" }, { name = "value", type = "boolean" } },
 		limit = { perSecond = 2, burst = 4 },
 		owner = "Economy",
-		notes = "Keys: lowEffects, music, sfx, skipCinematics. Unknown keys ignored.",
+		notes = "Keys: lowEffects, music, sfx, skipCinematics, reducedMotion. Unknown keys ignored.",
 	},
 	TutorialStep = {
 		kind = "Event",

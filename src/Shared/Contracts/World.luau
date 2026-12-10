@@ -80,6 +80,11 @@ World.ModelFxAttributes = {
 	FxTier = "FxTier", -- "Legendary" | "Mythic" | "Secret" (budget: Legendary 60, Mythic 200, Secret 200 live particles)
 }
 
+-- Client-only model attributes (never set by the server; a client may set them on its local view)
+World.ClientModelAttributes = {
+	CineTimeScale = "CineTimeScale", -- number 0..1, slow-motion factor a reveal cinematic applies to a creature's animation and FX
+}
+
 World.MaxPlayers = 8
 
 return World
