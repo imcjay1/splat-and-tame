@@ -58,6 +58,27 @@ World.PlayerAttributes = {
 	DataReady = "DataReady", -- boolean
 }
 
+-- Creature FX, set by the orchestrator on parts and models inside ReplicatedStorage.CreatureModels
+-- templates; animated on each CLIENT by Creatures' client FX module (cosmetic, lowEffects respected).
+-- Part attributes (on add-on parts such as antler motes, ear tufts, ice shards, sparks):
+World.PartFxAttributes = {
+	FxKind = "FxKind", -- "Drift" | "Pulse" | "Stretch" | "Spark"
+	FxPeriod = "FxPeriod", -- seconds per cycle
+	FxOffset = "FxOffset", -- seconds, phase offset (stagger between parts)
+	FxAmount = "FxAmount", -- Drift: studs risen; Pulse: size multiplier peak (e.g. 1.25); Stretch: Y scale peak (e.g. 1.7); Spark: jitter studs
+}
+-- FxKind meanings:
+--   Drift   rise FxAmount studs over FxPeriod while shrinking to 0 and fading out, then reset (antler motes)
+--   Pulse   size and brightness swell to FxAmount and back over FxPeriod (ice shards)
+--   Stretch scale Y to FxAmount with the base fixed over 0.6 s, hold 0.2 s, snap back with Bounce (ear tufts); repeats every FxPeriod
+--   Spark   flicker visibility and jitter position by FxAmount studs, random within FxPeriod (paw sparks)
+-- Model attributes (Legendary and above):
+World.ModelFxAttributes = {
+	AuraColour = "AuraColour", -- Color3: soft particle haze around the body + PointLight
+	TrailColour = "TrailColour", -- Color3: trail while moving
+	FxTier = "FxTier", -- "Legendary" | "Mythic" | "Secret" (budget: Legendary 60, Mythic 200, Secret 200 live particles)
+}
+
 World.MaxPlayers = 8
 
 return World
