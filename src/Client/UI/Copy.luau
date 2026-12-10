@@ -77,6 +77,8 @@ Copy.hud = {
 	flockWarning = "Golden Flock in {seconds}",
 	flockActive = "Golden Flock! {time} left",
 	flockUnknown = "Golden Flock soon",
+	ladderBanner = "Sky Ladder unlocked. Follow the beam.",
+	penFullNudge = "Pen full. Follow the beam to Pen Space.",
 	flockBanner = "The Golden Flock is here. Tag them fast.",
 	coinsLabel = "Coins",
 }
@@ -121,6 +123,8 @@ Copy.panels = {
 	indexTitle = "Creature Index",
 	indexProgress = "{found} of {total} found",
 	indexUnknown = "???",
+	indexBoostTotal = "Set bonuses: +{percent} income",
+	indexBoostEach = "+{percent} income",
 	indexClaim = "Claim set bonus",
 	indexClaimed = "Bonus claimed",
 	indexSeen = "x{count}",

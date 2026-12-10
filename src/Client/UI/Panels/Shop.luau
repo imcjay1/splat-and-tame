@@ -3,6 +3,8 @@
 local MarketplaceService = game:GetService("MarketplaceService")
 local Players = game:GetService("Players")
 
+local ClientEvents = require(script.Parent.Parent.ClientEvents)
+local sessionStart = os.clock()
 local Copy = require(script.Parent.Parent.Copy)
 local PanelModels = require(script.Parent.Parent.PanelModels)
 local Theme = require(script.Parent.Parent.Theme)
@@ -15,7 +17,7 @@ local function prompt(row: any, api: any)
 	if row.robloxId <= 0 then
 		return -- belt and braces: PanelModels already marks these as not buyable
 	end
-	api.net.send("ClientEvent", "OfferClicked", row.id)
+	api.net.send("ClientEvent", "OfferClicked", ClientEvents.offerClicked((os.clock() - sessionStart) / 60, row.id))
 	if row.kind == "Pass" then
 		MarketplaceService:PromptGamePassPurchase(Players.LocalPlayer, row.robloxId)
 	else

@@ -14,6 +14,8 @@ local ClientState = require(UI.ClientState)
 local Cinematics = require(UI.Cinematics)
 local Copy = require(UI.Copy)
 local Deps = require(UI.Deps)
+local DevChecks = require(UI.DevChecks)
+local Guide = require(UI.Guide)
 local Hud = require(UI.Hud)
 local Interact = require(UI.Interact)
 local Layout = require(UI.Layout)
@@ -80,8 +82,75 @@ for _, id in { "index", "daily", "shop", "rebirth", "settings" } do
 		Panels.open(id)
 	end)
 end
+Guide.init()
+DevChecks.run()
+
+local World = Deps.World
+local gold = 0xFFB31A
+local ladderAnnounced = false
+local penNudged = false
+
+local function findLadder(): Instance?
+	local idx = player:GetAttribute(World.PlayerAttributes.PlotIndex)
+	local plots = workspace:FindFirstChild(World.Folders.Plots)
+	local plot = if plots and idx then plots:FindFirstChild("Plot" .. tostring(idx)) else nil
+	return if plot then plot:FindFirstChild(World.PlotParts.LadderToNext) else nil
+end
+
+-- Beam targets: the Sky Ladder once the goal says so, the Pen Space stand while the pen is full.
+local function refreshGuides()
+	local goal = Hud.currentGoal()
+	if goal.id == "Ladder" then
+		local ladder = findLadder()
+		if ladder then
+			if not Guide.has("ladder") then
+				Guide.set("ladder", ladder, gold, 10)
+			end
+		end
+		if not ladderAnnounced then
+			ladderAnnounced = true
+			Banners.showText(Copy.hud.ladderBanner, gold, 5, 2)
+		end
+	else
+		Guide.clear("ladder")
+	end
+	local s = ClientState.get()
+	local full = s ~= nil and #s.pen >= (s.penCapacity or math.huge)
+	local penStand = Stands.getModel("PenSpace")
+	local pen = s and s.upgrades and s.upgrades.PenSpace or 1
+	local maxLevel = Deps.Config.UpgradeById.PenSpace.maxLevel
+	if full and penStand and pen < maxLevel then
+		if not Guide.has("pen") then
+			Guide.set("pen", penStand, 0x3FE0D0, 8)
+		end
+		if not penNudged then
+			penNudged = true
+			Banners.showText(Copy.hud.penFullNudge, 0x3FE0D0, 4, 2)
+		end
+	else
+		Guide.clear("pen")
+		if not full then
+			penNudged = false
+		end
+	end
+end
+
+local firstTamePulsed = false
 Hud.onGoalChanged(function(goal)
 	Stands.setGoalStand(goal.standUpgradeId)
+	if not firstTamePulsed and goal.id ~= "FirstTame" then
+		firstTamePulsed = true
+		Hud.pulseGoal()
+	end
+	refreshGuides()
+end)
+ClientState.onChanged("pen", refreshGuides)
+ClientState.onChanged("upgrades", refreshGuides)
+task.spawn(function()
+	while true do
+		task.wait(1)
+		refreshGuides() -- also catches the stand or ladder streaming in late
+	end
 end)
 
 ------------------------------------------------------------------------ remotes

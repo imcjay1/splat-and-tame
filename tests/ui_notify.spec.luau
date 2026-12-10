@@ -41,4 +41,11 @@ t.test("offline earnings opens the popup instead of a toast; unknown keys are dr
 	t.eq(NP.prepare("SomethingNew", nil, ctx).kind, "none")
 end)
 
+t.test("every toast key NotifyPrep can return exists in Copy", function()
+	for _, key in NP.toastKeys do
+		t.ok(Copy.toast(key) ~= nil, key)
+	end
+	t.ok(Copy.hud.ladderBanner ~= nil and Copy.hud.penFullNudge ~= nil)
+end)
+
 return t.finish()

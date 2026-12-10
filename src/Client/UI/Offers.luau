@@ -7,6 +7,7 @@ local MarketplaceService = game:GetService("MarketplaceService")
 local Players = game:GetService("Players")
 
 local Audio = require(script.Parent.Audio)
+local ClientEvents = require(script.Parent.ClientEvents)
 local ClientState = require(script.Parent.ClientState)
 local Copy = require(script.Parent.Copy)
 local Deps = require(script.Parent.Deps)
@@ -59,7 +60,7 @@ function Offers.show(offerId: string, reason: string)
 	card.Visible = true
 	Ui.tween(card, 0.25, { BackgroundTransparency = 0 })
 	Audio.play("uiOpen", 0.7)
-	Deps.Net.send("ClientEvent", "OfferShown", tostring(math.floor(minutesPlayed())) .. "|" .. offerId .. "|" .. reason)
+	Deps.Net.send("ClientEvent", "OfferShown", ClientEvents.offerShown(minutesPlayed(), offerId, reason))
 	task.delay(20, function()
 		if current == product then
 			hide()
@@ -80,7 +81,7 @@ function Offers.init(root: Instance)
 		onClick = function()
 			local p = current
 			if p and p.robloxId > 0 then
-				Deps.Net.send("ClientEvent", "OfferClicked", p.id)
+				Deps.Net.send("ClientEvent", "OfferClicked", ClientEvents.offerClicked(minutesPlayed(), p.id))
 				if p.kind == "Pass" then
 					MarketplaceService:PromptGamePassPurchase(Players.LocalPlayer, p.robloxId)
 				else

@@ -7,6 +7,8 @@
 local Audio = require(script.Parent.Audio)
 local BlasterLink = require(script.Parent.BlasterLink)
 local ClientState = require(script.Parent.ClientState)
+local ClientEvents = require(script.Parent.ClientEvents)
+local sessionStart = os.clock()
 local Copy = require(script.Parent.Copy)
 local Deps = require(script.Parent.Deps)
 local Layout = require(script.Parent.Layout)
@@ -99,9 +101,9 @@ function Panels.open(name: string, args: any?)
 	content.CanvasPosition = Vector2.zero
 	render()
 	if name == "shop" then
-		Deps.Net.send("ClientEvent", "ShopOpened", "button")
+		Deps.Net.send("ClientEvent", "ShopOpened", ClientEvents.shopOpened((os.clock() - sessionStart) / 60, "button"))
 	elseif name == "index" then
-		Deps.Net.send("ClientEvent", "IndexOpened", "1")
+		Deps.Net.send("ClientEvent", "IndexOpened", ClientEvents.indexOpened(0))
 	end
 end
 

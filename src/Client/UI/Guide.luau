@@ -1,0 +1,108 @@
+--!strict
+-- 3D guidance: a beam from the player to a target plus a bobbing arrow above it. Used for the Sky Ladder
+-- pad and the Pen Space stand. Client-only parts under Workspace.SplatGuide. Roblox runtime.
+
+local Players = game:GetService("Players")
+local RunService = game:GetService("RunService")
+local Workspace = game:GetService("Workspace")
+
+local Theme = require(script.Parent.Theme)
+local Ui = require(script.Parent.UiKit)
+
+local Guide = {}
+
+type Entry = { target: Instance, anchor: Part, beam: Beam, a1: Attachment, arrow: Frame, hideWithin: number }
+local entries: { [string]: Entry } = {}
+local folder: Folder
+local playerAtt: Attachment? = nil
+local playerRoot: BasePart? = nil
+
+local function pivotOf(inst: Instance): Vector3?
+	if inst:IsA("Model") then
+		return inst:GetPivot().Position
+	elseif inst:IsA("BasePart") then
+		return inst.Position
+	end
+	return nil
+end
+
+local function ensurePlayerAttachment(): Attachment?
+	local char = Players.LocalPlayer.Character
+	local root = if char then char:FindFirstChild("HumanoidRootPart") else nil
+	if not root or not root:IsA("BasePart") then
+		return nil
+	end
+	if root ~= playerRoot or not playerAtt or playerAtt.Parent ~= root then
+		playerRoot = root
+		local att = root:FindFirstChild("GuideAttachment")
+		if not att then
+			att = Instance.new("Attachment")
+			att.Name = "GuideAttachment"
+			att.Parent = root
+		end
+		playerAtt = att :: Attachment
+		for _, e in entries do
+			e.beam.Attachment0 = playerAtt
+		end
+	end
+	return playerAtt
+end
+
+function Guide.clear(key: string)
+	local e = entries[key]
+	if e then
+		e.anchor:Destroy()
+		entries[key] = nil
+	end
+end
+
+-- Points at `target` (Model or BasePart). Replaces any existing guide with the same key.
+function Guide.set(key: string, target: Instance, colour: number, hideWithin: number?)
+	Guide.clear(key)
+	local pos = pivotOf(target)
+	if not pos then
+		return
+	end
+	local anchor = Ui.anchor(folder, pos + Vector3.new(0, 2, 0), "Guide_" .. key)
+	local a1 = Instance.new("Attachment")
+	a1.Parent = anchor
+	local beam = Ui.make("Beam", {
+		Attachment0 = ensurePlayerAttachment(), Attachment1 = a1, Width0 = 0.5, Width1 = 0.5,
+		Color = ColorSequence.new(Ui.rgb(colour)), LightEmission = 1, FaceCamera = true,
+		Segments = 1, Transparency = NumberSequence.new(0.25),
+	}, anchor)
+	local gui = Ui.make("BillboardGui", { Size = UDim2.fromOffset(56, 56), StudsOffset = Vector3.new(0, 5, 0), AlwaysOnTop = true, MaxDistance = 400, LightInfluence = 0 }, anchor)
+	local arrow = Ui.frame({ Size = UDim2.fromOffset(30, 30), AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Rotation = 45, BackgroundColor3 = Ui.rgb(colour) }, gui)
+	Ui.corner(arrow, 6)
+	Ui.stroke(arrow, 4, Theme.colours.ink)
+	entries[key] = { target = target, anchor = anchor, beam = beam, a1 = a1, arrow = arrow, hideWithin = hideWithin or 8 }
+end
+
+function Guide.has(key: string): boolean
+	return entries[key] ~= nil
+end
+
+function Guide.init()
+	folder = Instance.new("Folder")
+	folder.Name = "SplatGuide"
+	folder.Parent = Workspace
+	RunService.Heartbeat:Connect(function()
+		local att = ensurePlayerAttachment()
+		local t = os.clock()
+		for key, e in entries do
+			if not e.target.Parent then
+				Guide.clear(key)
+			else
+				local pos = pivotOf(e.target)
+				if pos then
+					e.anchor.Position = pos + Vector3.new(0, 2, 0)
+					local near = playerRoot ~= nil and (playerRoot.Position - pos).Magnitude < e.hideWithin
+					e.beam.Enabled = att ~= nil and not near
+					e.arrow.Position = UDim2.new(0.5, 0, 0.5, math.sin(t * 5) * 6)
+				end
+			end
+		end
+	end)
+end
+
+return Guide
