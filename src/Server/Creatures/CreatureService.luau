@@ -1310,6 +1310,19 @@ local function tickFlock()
 	end
 end
 
+-- Studio only: warn now, flock arrives in `seconds`.
+function CreatureService.devFlockIn(seconds: number)
+	if not RunService:IsStudio() or not started then
+		return
+	end
+	if flock.phase == "Active" then
+		endFlock()
+	end
+	FlockClock.forceIn(flock, serverNow(), seconds)
+	tickFlock()
+	broadcastFlock(nil)
+end
+
 function CreatureService.getFlockState(): { phase: string, phaseEndsAt: number, nextFlockAt: number }
 	return { phase = flock.phase, phaseEndsAt = flock.phaseEndsAt, nextFlockAt = flock.nextFlockAt }
 end
