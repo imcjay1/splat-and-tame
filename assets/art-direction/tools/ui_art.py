@@ -389,6 +389,135 @@ def amb_lightning_bolt():
     core = mask_ss(256, 1024, f); halo = blur(core, 16) * 0.6
     return save(solid(edge_fade(np.maximum(core, halo), 10)), VFX, "amb_lightning_bolt.png", (256, 1024))
 
+
+# ------------------------------------------------------------------ batch 2: icon atlas (white glyphs, 6 px ink outline)
+def _arc_pts(cx, cy, r, a0, a1, n=40):
+    return [(cx + r * math.cos(math.radians(a)), cy + r * math.sin(math.radians(a))) for a in np.linspace(a0, a1, n)]
+
+def _arrow(d, s, ang):
+    c, sn = math.cos(math.radians(ang)), math.sin(math.radians(ang))
+    R = lambda pts: [(64 + x * c - y * sn, 64 + x * sn + y * c) for x, y in pts]
+    poly(d, R([(-40, -11), (6, -11), (6, -30), (42, 0), (6, 30), (6, 11), (-40, 11)]), s)
+
+def g_index(d, s):
+    poly(d, [(18, 34), (60, 40), (60, 100), (18, 92)], s); poly(d, [(110, 34), (68, 40), (68, 100), (110, 92)], s)
+    for y in (54, 66, 78): d.line([(26 * s, y * s), (52 * s, (y + 4) * s)], fill=0, width=4 * s); d.line([(76 * s, (y + 4) * s), (102 * s, y * s)], fill=0, width=4 * s)
+def g_daily(d, s):
+    d.rectangle([26 * s, 56 * s, 102 * s, 106 * s], fill=255); d.rectangle([20 * s, 42 * s, 108 * s, 58 * s], fill=255)
+    for (x0, y0, x1, y1) in ((64, 28, 40, 18), (64, 28, 88, 18)): ell(d, (x0 + x1) / 2, (y0 + y1) / 2 + 6, 15, 10, s)
+    d.line([(64 * s, 42 * s), (64 * s, 106 * s)], fill=0, width=6 * s); d.line([(20 * s, 58 * s), (108 * s, 58 * s)], fill=0, width=4 * s)
+def g_shop(d, s):
+    poly(d, [(26, 46), (102, 46), (108, 106), (20, 106)], s)
+    d.arc([42 * s, 20 * s, 86 * s, 70 * s], 180, 360, fill=255, width=9 * s)
+    for x in (44, 84): ell(d, x, 58, 4, 4, s, 0)
+def g_settings(d, s):
+    for k in range(8):
+        a = k * math.pi / 4; c, sn = math.cos(a), math.sin(a)
+        poly(d, [(64 + c * 30 - sn * 9, 64 + sn * 30 + c * 9), (64 + c * 46 - sn * 7, 64 + sn * 46 + c * 7), (64 + c * 46 + sn * 7, 64 + sn * 46 - c * 7), (64 + c * 30 + sn * 9, 64 + sn * 30 - c * 9)], s)
+    ell(d, 64, 64, 36, 36, s); ell(d, 64, 64, 13, 13, s, 0)
+def g_rebirth(d, s):
+    for a0, a1, tip in ((200, 340, 340), (20, 160, 160)):
+        d.arc([22 * s, 22 * s, 106 * s, 106 * s], a0, a1, fill=255, width=13 * s)
+        t = math.radians(tip); x, y = 64 + 42 * math.cos(t), 64 + 42 * math.sin(t); tx, ty = -math.sin(t), math.cos(t)
+        nx, ny = math.cos(t), math.sin(t)
+        poly(d, [(x + nx * 15, y + ny * 15), (x - nx * 15, y - ny * 15), (x + tx * 18, y + ty * 18)], s)
+def g_pen(d, s):
+    for x in (30, 64, 98): poly(d, [(x - 9, 104), (x - 9, 36), (x, 24), (x + 9, 36), (x + 9, 104)], s)
+    for y in (52, 80): d.rectangle([18 * s, (y - 6) * s, 110 * s, (y + 6) * s], fill=255)
+def g_flock(d, s):
+    ell(d, 64, 76, 24, 15, s); ell(d, 88, 66, 10, 10, s); poly(d, [(96, 64), (110, 68), (96, 72)], s)
+    poly(d, [(52, 72), (26, 26), (64, 66)], s); poly(d, [(62, 70), (64, 22), (80, 68)], s); poly(d, [(42, 80), (18, 86), (44, 90)], s)
+def g_paint(d, s):
+    poly(d, [(64 + 30 * math.cos(a), 74 + 30 * math.sin(a)) for a in np.linspace(-0.25, math.pi + 0.25, 40)] + [(64, 16)], s)
+def g_blaster(d, s):
+    d.rounded_rectangle([20 * s, 46 * s, 88 * s, 72 * s], radius=6 * s, fill=255); d.rectangle([86 * s, 52 * s, 112 * s, 66 * s], fill=255)
+    poly(d, [(34, 70), (52, 70), (46, 104), (28, 104)], s); ell(d, 56, 38, 15, 13, s); d.rectangle([102 * s, 48 * s, 112 * s, 70 * s], fill=255)
+def g_lock(d, s):
+    d.arc([36 * s, 18 * s, 92 * s, 78 * s], 180, 360, fill=255, width=11 * s); d.rectangle([36 * s, 46 * s, 47 * s, 60 * s], fill=255); d.rectangle([81 * s, 46 * s, 92 * s, 60 * s], fill=255)
+    d.rounded_rectangle([24 * s, 56 * s, 104 * s, 108 * s], radius=10 * s, fill=255); ell(d, 64, 76, 7, 7, s, 0); d.rectangle([61 * s, 78 * s, 67 * s, 94 * s], fill=0)
+def g_check(d, s): thick_line(d, [(24, 66), (52, 92), (104, 34)], 18, s)
+def g_close(d, s): thick_line(d, [(30, 30), (98, 98)], 18, s); thick_line(d, [(98, 30), (30, 98)], 18, s)
+def g_star(d, s): poly(d, star_pts(64, 68, 5, 48, 21), s)
+def g_sparkle(d, s): poly(d, star_pts(64, 64, 4, 48, 12), s)
+def g_arrow_up(d, s): _arrow(d, s, -90)
+def g_arrow_right(d, s): _arrow(d, s, 0)
+def g_arrow_down(d, s): _arrow(d, s, 90)
+def g_clock(d, s):
+    ell(d, 64, 64, 46, 46, s); d.line([(64 * s, 64 * s), (64 * s, 34 * s)], fill=0, width=7 * s); d.line([(64 * s, 64 * s), (86 * s, 74 * s)], fill=0, width=7 * s); ell(d, 64, 64, 6, 6, s, 0)
+def g_luck(d, s):
+    for (cx, cy) in ((64, 44), (84, 64), (64, 84), (44, 64)): ell(d, cx, cy, 21, 21, s)
+    thick_line(d, [(72, 84), (86, 110)], 9, s)
+    d.line([(64 * s, 30 * s), (64 * s, 98 * s)], fill=0, width=3 * s); d.line([(30 * s, 64 * s), (98 * s, 64 * s)], fill=0, width=3 * s)
+def g_pod(d, s):
+    poly(d, [(64 + 34 * math.sin(t), 70 - (52 if math.cos(t) > 0 else 40) * math.cos(t)) for t in np.linspace(0, 2 * math.pi, 80)], s)
+    d.line([(36 * s, 72 * s), (48 * s, 62 * s), (58 * s, 74 * s), (70 * s, 62 * s), (82 * s, 74 * s), (92 * s, 64 * s)], fill=0, width=5 * s)
+def g_island(d, s):
+    """Floating island: flat grass top with a tree, stepped rocky underside."""
+    d.rounded_rectangle([14 * s, 58 * s, 114 * s, 72 * s], radius=6 * s, fill=255)
+    poly(d, [(20, 70), (108, 70), (100, 84), (84, 86), (78, 100), (66, 112), (56, 100), (42, 92), (30, 84)], s)
+    d.rectangle([76 * s, 40 * s, 84 * s, 60 * s], fill=255); ell(d, 80, 34, 16, 14, s)
+    d.line([(20 * s, 72 * s), (108 * s, 72 * s)], fill=0, width=4 * s)
+def g_crown(d, s):
+    poly(d, [(20, 96), (24, 40), (46, 66), (64, 30), (82, 66), (104, 40), (108, 96)], s)
+    for (x, y) in ((24, 36), (64, 26), (104, 36)): ell(d, x, y, 7, 7, s)
+    d.line([(26 * s, 84 * s), (102 * s, 84 * s)], fill=0, width=5 * s)
+def g_lightning(d, s): poly(d, [(74, 14), (32, 72), (60, 72), (50, 114), (96, 52), (68, 52), (82, 14)], s)
+def g_robux(d, s):
+    """Original mark: a rounded hexagon ring with a small solid hexagon in the middle (not Roblox's icon)."""
+    hexp = lambda r: [(64 + r * math.cos(math.radians(30 + 60 * k)), 64 + r * math.sin(math.radians(30 + 60 * k))) for k in range(6)]
+    poly(d, hexp(48), s); poly(d, hexp(32), s, 0); poly(d, hexp(16), s)
+def g_info(d, s):
+    ell(d, 64, 64, 46, 46, s); ell(d, 64, 38, 7, 7, s, 0); d.rounded_rectangle([58 * s, 52 * s, 70 * s, 94 * s], radius=3 * s, fill=0)
+def g_warning(d, s):
+    poly(d, [(64, 16), (112, 104), (16, 104)], s); d.rounded_rectangle([58 * s, 44 * s, 70 * s, 80 * s], radius=3 * s, fill=0); ell(d, 64, 91, 6.5, 6.5, s, 0)
+def g_minus(d, s): d.rounded_rectangle([22 * s, 55 * s, 106 * s, 73 * s], radius=5 * s, fill=255)
+def g_plus(d, s): g_minus(d, s); d.rounded_rectangle([55 * s, 22 * s, 73 * s, 106 * s], radius=5 * s, fill=255)
+def g_coin_outline(d, s):
+    ell(d, 64, 64, 46, 46, s); ell(d, 64, 64, 33, 33, s, 0); ell(d, 64, 64, 27, 27, s)
+def g_trophy(d, s):
+    poly(d, [(36, 20), (92, 20), (88, 52)] + _arc_pts(64, 52, 24, 0, 180)[::1] + [(40, 52)], s)
+    for sx in (-1, 1): d.arc([(64 + sx * 32 - 13) * s, 26 * s, (64 + sx * 32 + 13) * s, 54 * s], -90 if sx > 0 else 90, 90 if sx > 0 else 270, fill=255, width=7 * s)
+    d.rectangle([58 * s, 74 * s, 70 * s, 92 * s], fill=255); d.rounded_rectangle([38 * s, 90 * s, 90 * s, 106 * s], radius=4 * s, fill=255)
+def g_heart(d, s):
+    ell(d, 46, 48, 24, 24, s); ell(d, 82, 48, 24, 24, s); poly(d, [(23, 54), (105, 54), (64, 104)], s)
+def g_note(d, s):
+    ell(d, 44, 92, 17, 13, s); ell(d, 88, 82, 17, 13, s); d.rectangle([55 * s, 28 * s, 63 * s, 92 * s], fill=255); d.rectangle([99 * s, 20 * s, 107 * s, 82 * s], fill=255)
+    poly(d, [(55, 28), (107, 18), (107, 34), (55, 44)], s)
+
+GLYPHS = [g_index, g_daily, g_shop, g_settings, g_rebirth, g_pen, g_flock, g_paint,
+          g_blaster, g_lock, g_check, g_close, g_star, g_sparkle, g_arrow_up, g_arrow_right,
+          g_arrow_down, g_clock, g_luck, g_pod, g_island, g_crown, g_lightning, g_robux,
+          g_info, g_warning, g_minus, g_plus, g_coin_outline, g_trophy, g_heart, g_note]
+
+def ink_outline(fill_big, px, out_size):
+    """fill_big: 0..255 mask at SS x. Returns RGBA: white fill, ink outline of px (round), ink RGB under every edge (no light fringe)."""
+    from scipy import ndimage
+    b = fill_big > 127; o = ndimage.distance_transform_edt(~b) <= px * SS
+    F = np.asarray(Image.fromarray(fill_big).resize(out_size, Image.BOX), dtype=np.float32) / 255
+    O = np.asarray(Image.fromarray((o * 255).astype(np.uint8)).resize(out_size, Image.BOX), dtype=np.float32) / 255
+    A = np.maximum(F, O); t = np.where(A > 0, F / np.maximum(A, 1e-6), 0)[..., None]
+    rgb = np.array(INK, np.float32) * (1 - t) + 255 * t
+    return Image.fromarray(np.dstack([np.round(rgb), np.round(A * 255)]).astype(np.uint8), "RGBA")
+
+BAD = []
+def glyphs():
+    """1024 atlas, 8 x 8 cells of 128 px, row-major. Glyphs drawn in a 108 px box (10 px padding) including the 6 px outline."""
+    big = Image.new("L", (1024 * SS, 1024 * SS), 0)
+    for i, fn in enumerate(GLYPHS):
+        cell = Image.new("L", (128 * SS, 128 * SS), 0); fn(ImageDraw.Draw(cell), SS)
+        box = cell.getbbox(); g = cell.crop(box); lim = 94 * SS                    # fit inside 17..111 so fill + 6 px outline keeps 10 px padding
+        k = min(1.0, lim / g.width, lim / g.height)
+        if k < 1.0: g = g.resize((max(1, int(g.width * k)), max(1, int(g.height * k))), Image.LANCZOS)
+        fitted = Image.new("L", cell.size, 0); fitted.paste(g, ((cell.width - g.width) // 2, (cell.height - g.height) // 2))
+        big.paste(fitted, ((i % 8) * 128 * SS, (i // 8) * 128 * SS))
+    img = ink_outline(np.asarray(big), 6, (1024, 1024))
+    a = np.asarray(img)[..., 3]
+    for i in range(len(GLYPHS)):                                                  # padding check: nothing within 10 px of a cell edge
+        cx, cy = (i % 8) * 128, (i // 8) * 128; c = a[cy:cy + 128, cx:cx + 128].copy(); c[10:118, 10:118] = 0
+        if c.max(): BAD.append(GLYPHS[i].__name__)
+    assert not BAD, "glyphs break the 10 px padding: %s" % BAD
+    return save(img, UI, "ui_icons_atlas.png", (1024, 1024))
+
 WHITE = [shadow_soft_9s, glow_soft, glow_ring, rays_12, vignette, rarity_frame_9s, rarity_frame_mythic, rarity_frame_secret, cell_bg_radial,
          confetti_atlas, splat_ui_atlas, stripes_tile, lightning_bolt_ui, badge_ribbon, banner_ribbon_9s, sparkle_4pt, panel_header_pattern,
          vfx_paint_droplet, lambda: splat_decal(1), lambda: splat_decal(2), lambda: splat_decal(3), lambda: splat_decal(4), vfx_splat_burst,
