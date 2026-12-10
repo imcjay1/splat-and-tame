@@ -1,0 +1,50 @@
+--!strict
+-- Config entry point (Roblox only). Lune tests require the individual files directly.
+-- Ownership: written by the orchestrator on day 1; Economy and data owns tuning from then on.
+-- Any new FILE or new FIELD here is a contract change: ask the orchestrator.
+
+local RunService = game:GetService("RunService")
+
+local EggsModule = require(script.Eggs)
+
+local Config = {
+	Rarities = require(script.Rarities),
+	Finishes = require(script.Finishes),
+	Creatures = require(script.Creatures),
+	Islands = require(script.Islands),
+	Upgrades = require(script.Upgrades),
+	Eggs = EggsModule,
+	Economy = require(script.Economy),
+	Products = require(script.Products),
+}
+
+-- Lookups by id (built once)
+local function byId(list: { any }): { [string]: any }
+	local map = {}
+	for _, item in list do
+		map[item.id] = item
+	end
+	return map
+end
+
+Config.RarityById = byId(Config.Rarities)
+Config.FinishById = byId(Config.Finishes)
+Config.CreatureById = byId(Config.Creatures)
+Config.IslandById = byId(Config.Islands)
+Config.UpgradeById = byId(Config.Upgrades)
+Config.EggById = byId(EggsModule.Eggs)
+Config.ProductById = byId(Config.Products)
+
+if RunService:IsServer() then
+	local errors = require(script.Schema).validate(Config :: any)
+	if #errors > 0 then
+		local msg = "Config invalid:\n" .. table.concat(errors, "\n")
+		if RunService:IsStudio() then
+			error(msg)
+		else
+			warn(msg)
+		end
+	end
+end
+
+return table.freeze(Config)

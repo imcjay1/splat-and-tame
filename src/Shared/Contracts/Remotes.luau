@@ -1,0 +1,230 @@
+--!strict
+-- Every client-server message in the game. Orchestrator-owned.
+-- Pure data: safe to require from Lune. The runtime wrapper is Contracts/Net.luau.
+--
+-- kind:
+--   "Event"      RemoteEvent (reliable)
+--   "Unreliable" UnreliableRemoteEvent (cosmetic, may drop; payload under 900 bytes)
+--   "Function"   RemoteFunction (client -> server only; server never invokes a client)
+-- dir: "C2S" client to server, "S2C" server to client
+-- args: ordered list of {name, type}. Types: "number", "integer", "string", "boolean",
+--   "Vector3", "table", and any of these with "?" for optional. The server validates
+--   every C2S argument against this list before the handler runs (Net does it).
+-- limit: token bucket per player, {perSecond, burst}. Calls over the limit are dropped
+--   (Events) or return {ok=false, code="RateLimited"} (Functions). Only C2S has limits.
+-- owner: the role that writes the server handler (or the sender for S2C).
+-- returns: for Functions, the shape of data inside ActionResult.data.
+
+export type ArgSpec = { name: string, type: string }
+export type RemoteSpec = {
+	kind: "Event" | "Unreliable" | "Function",
+	dir: "C2S" | "S2C",
+	args: { ArgSpec },
+	limit: { perSecond: number, burst: number }?,
+	owner: string,
+	returns: string?,
+	notes: string,
+}
+
+local Remotes: { [string]: RemoteSpec } = {
+	---------------------------------------------------------------- client -> server
+	FireShot = {
+		kind = "Event",
+		dir = "C2S",
+		args = {
+			{ name = "origin", type = "Vector3" }, -- blaster muzzle, server checks within 12 studs of character root
+			{ name = "direction", type = "Vector3" }, -- unit aim vector
+			{ name = "targetUid", type = "string?" }, -- client's best guess of the creature hit; server re-checks
+			{ name = "clientTime", type = "number" }, -- workspace:GetServerTimeNow() on the client
+		},
+		limit = { perSecond = 12, burst = 16 }, -- max FireRate is 7/s; headroom for jitter
+		owner = "Creatures",
+		notes = "Server is authoritative: checks fire-rate cooldown from the player's FireRate level, range from BlasterRange, line of sight, and a 6 degree aim cone around targetUid. Applies paint = PaintStrength value per hit.",
+	},
+	BuyUpgrade = {
+		kind = "Function",
+		dir = "C2S",
+		args = { { name = "upgradeId", type = "string" } },
+		limit = { perSecond = 4, burst = 6 },
+		owner = "Economy",
+		returns = "{ upgradeId: UpgradeId, newLevel: integer, coins: number }",
+		notes = "Codes: NotEnoughCoins, MaxLevel, Invalid. Player must be within 14 studs of that upgrade's stand (server checks).",
+	},
+	UnlockIsland = {
+		kind = "Function",
+		dir = "C2S",
+		args = { { name = "islandId", type = "string" } },
+		limit = { perSecond = 2, burst = 3 },
+		owner = "Economy",
+		returns = "{ islandId: IslandId, coins: number }",
+		notes = "Codes: Locked (requirement not met), NotEnoughCoins, Invalid.",
+	},
+	BuyEgg = {
+		kind = "Function",
+		dir = "C2S",
+		args = { { name = "slot", type = "integer" } },
+		limit = { perSecond = 2, burst = 3 },
+		owner = "Economy",
+		returns = "TameResult",
+		notes = "Codes: OutOfStock, NotEnoughCoins, PenFull, Invalid. The reveal plays the paint-splat tame cinematic, not an egg hatch.",
+	},
+	ReleaseCreature = {
+		kind = "Function",
+		dir = "C2S",
+		args = { { name = "uid", type = "string" } },
+		limit = { perSecond = 4, burst = 8 },
+		owner = "Economy",
+		returns = "{ uid: CreatureUid, coinsGained: number }",
+		notes = "Removes from pen, pays Config.Economy.releaseValueSeconds x its income. Index entry stays.",
+	},
+	ClaimDailyGift = {
+		kind = "Function",
+		dir = "C2S",
+		args = {},
+		limit = { perSecond = 1, burst = 2 },
+		owner = "Economy",
+		returns = "{ day: integer, reward: table, nextClaimAt: number }",
+		notes = "Codes: AlreadyClaimed.",
+	},
+	ClaimOfflineEarnings = {
+		kind = "Function",
+		dir = "C2S",
+		args = {},
+		limit = { perSecond = 1, burst = 2 },
+		owner = "Economy",
+		returns = "{ coins: number, seconds: number }",
+		notes = "Pending offline coins are computed on join and held until claimed (or auto-claimed after 60 s). Codes: NotReady when nothing pending.",
+	},
+	ClaimIndexReward = {
+		kind = "Function",
+		dir = "C2S",
+		args = { { name = "islandId", type = "string" } },
+		limit = { perSecond = 2, burst = 3 },
+		owner = "Economy",
+		returns = "{ islandId: IslandId, boost: number }",
+		notes = "Island set complete (all its Common to Legendary creatures in the index) gives a permanent income boost. Codes: NotReady, AlreadyClaimed.",
+	},
+	Rebirth = {
+		kind = "Function",
+		dir = "C2S",
+		args = {},
+		limit = { perSecond = 1, burst = 1 },
+		owner = "Economy",
+		returns = "{ rebirths: integer, multiplier: number }",
+		notes = "Codes: NotEnoughCoins.",
+	},
+	RequestSnapshot = {
+		kind = "Function",
+		dir = "C2S",
+		args = {},
+		limit = { perSecond = 1, burst = 3 },
+		owner = "Economy",
+		returns = "ClientState (see PlayerData.toClientState)",
+		notes = "Client calls once on start, and again after any desync. Codes: NotReady while data is loading.",
+	},
+	SetSetting = {
+		kind = "Event",
+		dir = "C2S",
+		args = { { name = "key", type = "string" }, { name = "value", type = "boolean" } },
+		limit = { perSecond = 2, burst = 4 },
+		owner = "Economy",
+		notes = "Keys: lowEffects, music, sfx, skipCinematics. Unknown keys ignored.",
+	},
+	TutorialStep = {
+		kind = "Event",
+		dir = "C2S",
+		args = { { name = "step", type = "integer" } },
+		limit = { perSecond = 2, burst = 4 },
+		owner = "Analytics",
+		notes = "Client-only funnel steps (e.g. goal card seen). Server accepts only steps flagged clientReported in Analytics.Funnel and only moving forward.",
+	},
+	ClientEvent = {
+		kind = "Event",
+		dir = "C2S",
+		args = { { name = "name", type = "string" }, { name = "value", type = "string?" } },
+		limit = { perSecond = 2, burst = 5 },
+		owner = "Analytics",
+		notes = "UI-only analytics (OfferShown, OfferClicked, CinematicSkipped, IndexOpened, ShopOpened). Server whitelists names flagged clientReported in Analytics.Custom.",
+	},
+
+	---------------------------------------------------------------- server -> client
+	StatePatch = {
+		kind = "Event",
+		dir = "S2C",
+		args = { { name = "patches", type = "table" } },
+		owner = "Economy",
+		notes = "List of {path: {string}, value: any}. Applied in order to the client's ClientState copy. Paths use ClientState field names.",
+	},
+	CoinsSync = {
+		kind = "Unreliable",
+		dir = "S2C",
+		args = {
+			{ name = "coins", type = "number" },
+			{ name = "incomePerSecond", type = "number" },
+			{ name = "serverTime", type = "number" },
+		},
+		owner = "Economy",
+		notes = "Sent once a second. UI interpolates coins between syncs. Authoritative coins also arrive in StatePatch on any spend.",
+	},
+	TameResult = {
+		kind = "Event",
+		dir = "S2C",
+		args = { { name = "result", type = "table" } },
+		owner = "Creatures",
+		notes = "To the tamer only. Payload is Types.TameResult. Client plays the tier cinematic from Config.Rarities[rarity].cinematic.",
+	},
+	ShotFx = {
+		kind = "Unreliable",
+		dir = "S2C",
+		args = {
+			{ name = "shooterUserId", type = "integer" },
+			{ name = "origin", type = "Vector3" },
+			{ name = "hitPos", type = "Vector3" },
+			{ name = "colour", type = "integer" }, -- 0xRRGGBB paint colour
+		},
+		owner = "Creatures",
+		notes = "To all clients except the shooter (who predicts locally). Cosmetic only.",
+	},
+	Announcement = {
+		kind = "Event",
+		dir = "S2C",
+		args = { { name = "kind", type = "string" }, { name = "data", type = "table" } },
+		owner = "Creatures",
+		notes = "To all clients. Kinds and data in Events.Announcements.",
+	},
+	FlockState = {
+		kind = "Event",
+		dir = "S2C",
+		args = {
+			{ name = "phase", type = "string" }, -- "Idle" | "Warning" | "Active"
+			{ name = "phaseEndsAt", type = "number" }, -- server time
+			{ name = "nextFlockAt", type = "number" }, -- server time
+		},
+		owner = "Creatures",
+		notes = "Sent on every phase change and to each player on join.",
+	},
+	EggShopState = {
+		kind = "Event",
+		dir = "S2C",
+		args = { { name = "slots", type = "table" }, { name = "restockAt", type = "number" } },
+		owner = "Economy",
+		notes = "slots: {{eggId: string, stock: integer, price: number}}. Per player (stock is personal).",
+	},
+	Notify = {
+		kind = "Event",
+		dir = "S2C",
+		args = { { name = "key", type = "string" }, { name = "params", type = "table?" } },
+		owner = "any server role",
+		notes = "Toast. key is a string id in UI's copy table (e.g. PenFull, IslandUnlocked, OfflineEarnings). No raw text from the server.",
+	},
+	OfferTrigger = {
+		kind = "Event",
+		dir = "S2C",
+		args = { { name = "offerId", type = "string" }, { name = "reason", type = "string" } },
+		owner = "Commerce",
+		notes = "Server decides when an offer may show (never before the first pen is full). UI decides how.",
+	},
+}
+
+-- Remote instances live in ReplicatedStorage.Remotes, named exactly as the keys above.
+return Remotes

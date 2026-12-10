@@ -1,0 +1,121 @@
+--!strict
+-- In-process event bus. Systems never call each other directly; they emit and listen here.
+-- One bus on the server, one on each client (they do NOT cross the network; use Net for that).
+-- Pure module: Lune-testable.
+--
+-- Server usage:
+--   local Events = require(Shared.Contracts.Events)
+--   Events.server:on(Events.Names.CreatureTamed, function(p) ... end)
+--   Events.server:emit(Events.Names.CreatureTamed, { player = player, result = tameResult })
+
+local Events = {}
+
+-- Name -> who emits it. Payload shapes below. Adding a name = request to the orchestrator.
+Events.Names = {
+	-- server bus
+	PlayerDataLoaded = "PlayerDataLoaded", -- Economy.  { player, data }
+	PlayerDataReleasing = "PlayerDataReleasing", -- Economy.  { player, data } (before final save)
+	CreatureTamed = "CreatureTamed", -- Creatures (tag, flock, lure) or Economy (egg). { player, result: TameResult }
+	CoinsChanged = "CoinsChanged", -- Economy.  { player, coins, delta, reason: CoinReason }
+	UpgradeBought = "UpgradeBought", -- Economy.  { player, upgradeId, newLevel, cost }
+	IslandUnlocked = "IslandUnlocked", -- Economy.  { player, islandId, cost }
+	Rebirth = "Rebirth", -- Economy.  { player, rebirths, multiplier }
+	PenFull = "PenFull", -- Economy.  { player, capacity } (fires once each time the pen becomes full)
+	EggBought = "EggBought", -- Economy.  { player, eggId, price }
+	DailyGiftClaimed = "DailyGiftClaimed", -- Economy.  { player, day }
+	OfflineEarningsClaimed = "OfflineEarningsClaimed", -- Economy.  { player, coins, seconds }
+	IndexRewardClaimed = "IndexRewardClaimed", -- Economy.  { player, islandId }
+	ShotFired = "ShotFired", -- Creatures. { player, hit: boolean, targetUid: string? }
+	CreaturePainted = "CreaturePainted", -- Creatures. { player, uid, paint (0..1) } first hit only
+	FlockWarning = "FlockWarning", -- Creatures. { startsAt }
+	FlockStarted = "FlockStarted", -- Creatures. { endsAt, count }
+	FlockEnded = "FlockEnded", -- Creatures. { tamedBy: { [userId]: number } }
+	PurchaseGranted = "PurchaseGranted", -- Commerce.  { player, productId, robux, kind: "Pass" | "Product" }
+	BoostStarted = "BoostStarted", -- Economy/Commerce. { player, boost: "Luck" | "DoubleCoins" | "Invite", untilTime }
+	LureRequested = "LureRequested", -- Commerce.  { player } -> Creatures spawns a Rare+ creature near them
+
+	-- client bus
+	StateChanged = "StateChanged", -- client state store. { path: {string}, value }
+	CinematicStarted = "CinematicStarted", -- UI/Blaster. { rarity }
+	CinematicEnded = "CinematicEnded", -- UI/Blaster. { rarity, skipped: boolean }
+	AimTargetChanged = "AimTargetChanged", -- Blaster. { uid: string? }
+}
+
+-- CoinReason values for CoinsChanged and analytics economy events.
+Events.CoinReason = {
+	PenIncome = "PenIncome",
+	Offline = "Offline",
+	DailyGift = "DailyGift",
+	Release = "Release",
+	Flock = "Flock",
+	IndexReward = "IndexReward",
+	Purchase = "Purchase",
+	Upgrade = "Upgrade", -- sink
+	Egg = "Egg", -- sink
+	IslandUnlock = "IslandUnlock", -- sink
+	Rebirth = "Rebirth", -- sink (coins reset)
+}
+
+-- Announcement kinds for the Announcement remote: data shape per kind.
+Events.Announcements = {
+	RareTame = "RareTame", -- { userId, displayName, creatureId, rarity, finish, oddsOneIn } for Legendary+
+	SkyTakeover = "SkyTakeover", -- { userId, creatureId, palette: {number}, duration } for Secret
+	FlockWarning = "FlockWarning", -- { startsAt }
+	FlockStarted = "FlockStarted", -- { endsAt }
+	PaintStorm = "PaintStorm", -- { endsAt, luckMultiplier } server luck event
+}
+
+------------------------------------------------------------------- bus implementation
+local Bus = {}
+Bus.__index = Bus
+
+export type Bus = typeof(setmetatable({} :: { handlers: { [string]: { (any) -> () } } }, Bus))
+
+function Bus.new(): Bus
+	return setmetatable({ handlers = {} }, Bus)
+end
+
+local validNames: { [string]: boolean } = {}
+for _, v in Events.Names do
+	validNames[v] = true
+end
+
+-- Returns a disconnect function.
+function Bus.on(self: Bus, name: string, fn: (any) -> ()): () -> ()
+	assert(validNames[name], "Events: unknown event '" .. tostring(name) .. "'")
+	local list = self.handlers[name]
+	if not list then
+		list = {}
+		self.handlers[name] = list
+	end
+	table.insert(list, fn)
+	return function()
+		local l = self.handlers[name]
+		if l then
+			local i = table.find(l, fn)
+			if i then
+				table.remove(l, i)
+			end
+		end
+	end
+end
+
+-- Handlers run synchronously in subscription order. One failing handler never blocks the rest.
+function Bus.emit(self: Bus, name: string, payload: any)
+	assert(validNames[name], "Events: unknown event '" .. tostring(name) .. "'")
+	local list = self.handlers[name]
+	if not list then
+		return
+	end
+	for _, fn in table.clone(list) do
+		local ok, err = pcall(fn, payload)
+		if not ok then
+			warn(string.format("Events: handler for %s failed: %s", name, tostring(err)))
+		end
+	end
+end
+
+Events.Bus = Bus
+Events.server = Bus.new() -- only used on the server
+Events.client = Bus.new() -- only used on the client
+return Events

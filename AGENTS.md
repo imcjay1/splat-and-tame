@@ -26,6 +26,26 @@ Anything you need outside your folders goes to the orchestrator as a written req
 4. The orchestrator merges to `main`, syncs `main` to the Mac folder, and Rojo pushes it into Studio. Builders never touch Studio.
 5. Play-tests happen at milestones (14, 18, 20 Dec), run by the orchestrator and the independent tester.
 
+## Contracts (day 1, orchestrator-owned; change only by request)
+- `src/Shared/Contracts/Types.luau`: shared type names (RarityId, TameResult, ActionResult...).
+- `Remotes.luau`: every remote, its arguments, direction, rate limit and owner. `Net.luau` is the only way to send or handle one; it validates arguments and rate-limits per player for you.
+- `PlayerData.luau`: versioned save shape, `default`, `migrate` (call on every load), `toClientState` (what the client sees; field names are the StatePatch paths).
+- `Events.luau`: in-process bus (`Events.server`, `Events.client`), event names with payloads, coin reasons, announcement kinds.
+- `Analytics.luau`: funnel steps, economy logging rules, custom event names and fields.
+- `World.luau`: Workspace folder names, CollectionService tags, attributes on creatures and players.
+- `src/Shared/Config/*`: all tunable data; `Schema.luau` validates it (server start and tests). Economy and data owns tuning after day 1; new files or fields are contract changes.
+
+## Code rules
+- Pure logic modules never `require` other modules (Roblox and Lune resolve paths differently) and never touch Roblox globals, so Lune can load them by path. Put Roblox wiring in a thin runtime module next to them.
+- Tests: `lune run tests/run.luau` from the repo root runs every `tests/*.spec.luau` (helper in `tests/lib/t.luau`). Name yours `tests/<role>_<thing>.spec.luau`. All tests must pass before you hand work back.
+- Strings the player sees live in `src/Client/UI` copy tables; the server sends keys, never text.
+- Server is authoritative for coins, paint, tames, rolls and purchases. Never trust a client value.
+- Comment the why, not the what. `--!strict` at the top of every file.
+
+## Branches and hand-back
+- Builders work in their own git worktree on their own branch, commit there, and do not push or merge; the orchestrator reviews, merges to `main`, pushes, and syncs to the Mac.
+- Hand back a short report: done, untested, broken, and any contract requests.
+
 ## Standing rules
 - No emojis anywhere in the game. No player-facing "bot" wording.
 - Never publish. Cameron publishes.

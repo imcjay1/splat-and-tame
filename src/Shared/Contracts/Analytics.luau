@@ -1,0 +1,70 @@
+--!strict
+-- Exact analytics names and fields. Orchestrator-owned; Monetisation and analytics implements
+-- the logging in src/Server/Analytics using Roblox AnalyticsService. Pure module.
+--
+-- Mapping to AnalyticsService:
+--   Funnel   -> LogOnboardingFunnelStepEvent(player, step, name)   (each step once per player, in order)
+--   Economy  -> LogEconomyEvent(player, flowType, "Coins", amount, endingBalance, transactionType, itemSku)
+--   Custom   -> LogCustomEvent(player, name, value, customFields)   (max 3 custom fields, Custom01..03)
+--   Progression -> LogProgressionEvent for island reach and rebirth
+-- Nothing personal is logged beyond what AnalyticsService adds itself.
+
+local Analytics = {}
+
+-- Onboarding funnel. Targets come from the plan's first-three-minutes script.
+-- clientReported = the client sends it through the TutorialStep remote; else the server logs it.
+Analytics.Funnel = {
+	{ step = 1, name = "Joined", clientReported = false },
+	{ step = 2, name = "DataLoaded", clientReported = false },
+	{ step = 3, name = "FirstShot", clientReported = false },
+	{ step = 4, name = "FirstHit", clientReported = false },
+	{ step = 5, name = "FirstTame", clientReported = false, targetSeconds = 20 },
+	{ step = 6, name = "FirstIncome", clientReported = false, targetSeconds = 60 },
+	{ step = 7, name = "GoalCardSeen", clientReported = true },
+	{ step = 8, name = "ThirdTame", clientReported = false },
+	{ step = 9, name = "FirstUpgrade", clientReported = false, targetSeconds = 120 },
+	{ step = 10, name = "SecondIslandUnlocked", clientReported = false, targetSeconds = 180 },
+	{ step = 11, name = "FiveMinutesPlayed", clientReported = false, targetSeconds = 300 },
+	{ step = 12, name = "PenFull", clientReported = false },
+	{ step = 13, name = "FirstFlockTame", clientReported = false },
+	{ step = 14, name = "TenMinutesPlayed", clientReported = false },
+}
+
+-- Economy events (flowType Source or Sink, transactionType = Events.CoinReason value).
+Analytics.Economy = {
+	currency = "Coins",
+	-- Source reasons are logged at most once per 60 s per player per reason, summed,
+	-- because PenIncome ticks every second.
+	batchedSources = { PenIncome = true, Offline = false },
+	batchSeconds = 60,
+}
+
+-- Custom events. fields = names of Custom01..03 in order. value = the numeric value field.
+Analytics.Custom = {
+	Tame = { value = "rarityRank", fields = { "creatureId", "rarity", "finish" }, clientReported = false,
+		notes = "Every tame. rarityRank: Common 1 .. Secret 7." },
+	CinematicShown = { value = "seconds", fields = { "rarity" }, clientReported = true },
+	CinematicSkipped = { value = "secondsWatched", fields = { "rarity" }, clientReported = true },
+	OfferShown = { value = "minutesPlayed", fields = { "offerId", "reason" }, clientReported = true },
+	OfferClicked = { value = "minutesPlayed", fields = { "offerId" }, clientReported = true },
+	PurchaseCompleted = { value = "robux", fields = { "productId", "kind" }, clientReported = false },
+	Rebirth = { value = "rebirths", fields = {}, clientReported = false },
+	DailyGiftClaimed = { value = "streakDay", fields = {}, clientReported = false },
+	OfflineClaimed = { value = "coins", fields = { "hoursAway" }, clientReported = false },
+	EggBought = { value = "price", fields = { "eggId" }, clientReported = false },
+	FlockJoined = { value = "tames", fields = {}, clientReported = false, notes = "Logged at FlockEnded if the player tamed at least one." },
+	IndexOpened = { value = "entries", fields = {}, clientReported = true },
+	ShopOpened = { value = "minutesPlayed", fields = { "source" }, clientReported = true },
+	SessionEnd = { value = "minutes", fields = { "tames", "funnelStep" }, clientReported = false },
+	PenFull = { value = "minutesPlayed", fields = { "capacity" }, clientReported = false },
+}
+
+-- Progression: island reached (index = island order) and rebirth count.
+Analytics.Progression = {
+	IslandReached = "IslandReached",
+	Rebirth = "Rebirth",
+}
+
+Analytics.RarityRank = { Common = 1, Uncommon = 2, Rare = 3, Epic = 4, Legendary = 5, Mythic = 6, Secret = 7 }
+
+return Analytics
