@@ -15,6 +15,7 @@ local CreatureModels = require(script.Parent.CreatureModels)
 local VoxelKitAdapter = require(script.Parent.VoxelKitAdapter)
 local MotionLogic = require(script.Parent.MotionLogic)
 local Placement = require(script.Parent.Placement)
+local PenFootprint = require(script.Parent.PenFootprint)
 
 local MAX_SHOWN = 24
 local BUCKETS = 6 -- each pen creature updates every 6th frame (about 10 Hz)
@@ -117,6 +118,18 @@ local function add(pen: PlayerPen, owned: any)
 	model:SetAttribute("PenUid", owned.uid)
 	model:SetAttribute("Rarity", owned.rarity)
 	model:SetAttribute("Finish", owned.finish)
+	-- Pen copies only: cap the footprint so a Secret (20 studs wild) does not fill the pen. The wild
+	-- model is a separate clone and keeps full size.
+	local fit = PenFootprint.factor(CreatureModels.measure(model).radius * 2, 0, PenFootprint.MAX_EXTENT)
+	if fit < 1 then
+		pcall(function()
+			model:ScaleTo(model:GetScale() * fit)
+		end)
+	end
+	-- Client reads these: the aura/FX on a pen rare runs at AuraStrength (about 25%) instead of full.
+	-- Contract request pending, so the names are literal strings for now (see hand-back report).
+	model:SetAttribute("InPen", true)
+	model:SetAttribute("AuraStrength", PenFootprint.AURA_STRENGTH)
 	local prepared = CreatureModels.measure(model)
 	local x, _, z = Zones.sample(pen.zones, rand, prepared.radius + 1)
 	-- pack models hover by their own RestHover; only other non-walkers are lifted here
