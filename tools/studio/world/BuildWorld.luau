@@ -15,7 +15,7 @@ local ISLAND_TOP = { Meadow = "6CCB4A", Candy = "FFB3D1", Crystal = "E6F3FF", St
 local DRESSING_SOLID = false -- dressing rings: walk through small props so players never snag
 
 local function art(name: string): any
-	local m = ServerStorage:FindFirstChild("WorldArt")
+	local m = (ServerStorage:FindFirstChild("WorldArt") or game:GetService("ServerScriptService").Server:FindFirstChild("_WorldArt"))
 	local mod = m and m:FindFirstChild(name)
 	if not mod then
 		warn("[BuildWorld] missing WorldArt." .. name)
