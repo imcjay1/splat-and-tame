@@ -2,7 +2,7 @@
 -- Studio-only developer tools. Creates NOTHING outside Studio (start() returns at once on a live server).
 --   Chat (TextChatService): /grant N, /reset, /unlock <IslandId>
 --   ServerStorage.DevHooks.Call (BindableFunction): (userId, action, arg) -> plain table
---     actions: "grant" (arg = coins), "reset", "unlock" (arg = IslandId), "forceRare" (arg = Mythic/Secret
+--     actions: "grant" (arg = coins), "reset", "unlock" (arg = IslandId), "flock" (arg = seconds until a Golden Flock), "forceRare" (arg = Mythic/Secret
 --     CreatureId; the next tame rolls it, nil clears), "state"
 -- The hook exists because command-bar code gets its own copy of every module, so it cannot require
 -- DataService and see the live profiles.
@@ -33,6 +33,9 @@ local function run(player: Player, action: string, arg: any): { [string]: any }
 		-- required lazily: CreatureService requires DataService, so a top-level require would be circular
 		local CreatureService = require(script.Parent.Parent.Creatures.CreatureService) :: any
 		CreatureService.setForcedRare(player.UserId, if type(arg) == "string" and arg ~= "" then arg else nil)
+	elseif action == "flock" then
+		local CreatureService = require(script.Parent.Parent.Creatures.CreatureService) :: any
+		CreatureService.devFlockIn(tonumber(arg) or 15)
 	elseif action ~= "state" then
 		return { ok = false, error = "unknown action " .. tostring(action) }
 	end
