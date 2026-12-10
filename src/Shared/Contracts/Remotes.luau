@@ -208,7 +208,7 @@ local Remotes: { [string]: RemoteSpec } = {
 		dir = "S2C",
 		args = { { name = "slots", type = "table" }, { name = "restockAt", type = "number" } },
 		owner = "Economy",
-		notes = "slots: {{eggId: string, stock: integer, price: number}}. Per player (stock is personal).",
+		notes = "slots: {{eggId: string, stock: integer, price: number}}. Per player (stock is personal). restockAt is os.time() epoch seconds (the restock clock is global), not GetServerTimeNow.",
 	},
 	Notify = {
 		kind = "Event",

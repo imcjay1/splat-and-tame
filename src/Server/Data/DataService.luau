@@ -1,0 +1,678 @@
+--!strict
+-- ServerScriptService.Server.Data.DataService
+-- Runtime half of Economy and data: loading and saving profiles, replication, the income tick and
+-- the public API other roles call (see Contracts/Services.luau). All rules live in Engine (pure,
+-- tested in Lune); this module only wires them to Players, DataStores, remotes and attributes.
+
+local CollectionService = game:GetService("CollectionService")
+local HttpService = game:GetService("HttpService")
+local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local RunService = game:GetService("RunService")
+local ServerScriptService = game:GetService("ServerScriptService")
+local Workspace = game:GetService("Workspace")
+
+local Shared = ReplicatedStorage:WaitForChild("Shared")
+local Contracts = Shared:WaitForChild("Contracts")
+local Net = require(Contracts:WaitForChild("Net"))
+local Events = require(Contracts:WaitForChild("Events"))
+local PlayerData = require(Contracts:WaitForChild("PlayerData"))
+local World = require(Contracts:WaitForChild("World"))
+local AnalyticsContract = require(Contracts:WaitForChild("Analytics"))
+local Config = require(Shared:WaitForChild("Config"))
+local LogicFolder = Shared:WaitForChild("Logic")
+
+local Engine = require(script.Parent.Engine)
+local Retry = require(script.Parent.Retry)
+local SessionLock = require(script.Parent.SessionLock)
+local StoreAdapter = require(script.Parent.StoreAdapter)
+
+local Logic = {
+	Rolls = require(LogicFolder:WaitForChild("Rolls")),
+	Luck = require(LogicFolder:WaitForChild("Luck")),
+	Costs = require(LogicFolder:WaitForChild("Costs")),
+	Income = require(LogicFolder:WaitForChild("Income")),
+	Pen = require(LogicFolder:WaitForChild("Pen")),
+	Daily = require(LogicFolder:WaitForChild("Daily")),
+	IndexSets = require(LogicFolder:WaitForChild("IndexSets")),
+	EggShop = require(LogicFolder:WaitForChild("EggShop")),
+	Prng = require(LogicFolder:WaitForChild("Prng")),
+}
+
+local E = Engine.create({ Config = Config, Logic = Logic, PlayerData = PlayerData })
+
+local AUTOSAVE_SECONDS = 60
+local LOAD_ATTEMPTS = 6
+local SAVE_ATTEMPTS = 5
+local CLOSE_WAIT_SECONDS = 25
+local KICK_MESSAGE = "We could not load your save, so we stopped you playing on unsaved progress. Nothing was lost. Please rejoin in a minute."
+
+local JOB_ID: string = if game.JobId ~= "" then game.JobId else "studio_" .. HttpService:GenerateGUID(false)
+local JOB_SHORT = string.sub(string.gsub(JOB_ID, "[^%w]", ""), 1, 6)
+
+local DataService = {}
+
+type Session = { [string]: any }
+local sessions: { [Player]: Session } = {}
+local pendingPasses: { [Player]: { [string]: boolean } } = {}
+local loadFailed: { [Player]: boolean } = {}
+local plotTaken: { [number]: Player } = {}
+local colourTaken: { [number]: Player } = {}
+local uidCounter = 0
+local paintStormActive = false
+local started = false
+
+local funnelNames: { [number]: string } = {}
+for _, f in AnalyticsContract.Funnel do
+	funnelNames[f.step] = f.name
+end
+
+------------------------------------------------------------------------------- helpers
+local analyticsModule: any = nil
+local function analytics(): any
+	if analyticsModule ~= nil then
+		return analyticsModule
+	end
+	local folder = ServerScriptService:FindFirstChild("Server")
+	local analyticsFolder = folder and folder:FindFirstChild("Analytics")
+	local mod = analyticsFolder and analyticsFolder:FindFirstChild("AnalyticsService")
+	if mod then
+		local ok, res = pcall(require, mod)
+		if ok then
+			analyticsModule = res
+			return res
+		end
+	end
+	return nil
+end
+
+local function makeCtx(): { [string]: any }
+	return {
+		now = os.time(),
+		rng = math.random,
+		paintStorm = paintStormActive,
+		nextUid = function(): string
+			uidCounter += 1
+			return string.format("c_%s_%d", JOB_SHORT, uidCounter)
+		end,
+	}
+end
+
+local function deepCopy(v: any): any
+	if type(v) ~= "table" then
+		return v
+	end
+	local out = {}
+	for k, x in v do
+		out[k] = deepCopy(x)
+	end
+	return out
+end
+
+local function loadedSession(player: Player): Session?
+	local s = sessions[player]
+	if s ~= nil and s.loaded == true then
+		return s
+	end
+	return nil
+end
+
+local function announceTame(player: Player, result: { [string]: any })
+	local rarity = Config.RarityById[result.rarity]
+	if not rarity or rarity.announce ~= "Server" then
+		return
+	end
+	Net.fireAll("Announcement", Events.Announcements.RareTame, {
+		userId = player.UserId, displayName = player.DisplayName, creatureId = result.creatureId,
+		rarity = result.rarity, finish = result.finish, oddsOneIn = result.oddsOneIn,
+	})
+	if result.rarity == "Secret" then
+		Net.fireAll("Announcement", Events.Announcements.SkyTakeover, {
+			userId = player.UserId, creatureId = result.creatureId,
+			palette = { rarity.colour, 0x3FE0D0 }, duration = rarity.cinematicSeconds,
+		})
+	end
+end
+DataService.announceTame = announceTame
+
+local function pushEggShop(player: Player, s: Session)
+	local state = E.eggShopState(s, makeCtx())
+	s.shopRestockId = Logic.EggShop.restockId(os.time(), Config.Eggs.Shop)
+	local wire = E.eggShopWire(state)
+	Net.fire("EggShopState", player, wire.slots, wire.restockAt)
+end
+
+-- Emits queued events, notifies and funnel steps. Patches are batched by the Heartbeat loop.
+local function flushQueue(player: Player, s: Session)
+	local q = s.queue
+	local events, notifies, funnel = q.events, q.notifies, q.funnel
+	q.events, q.notifies, q.funnel = {}, {}, {}
+	for _, n in notifies do
+		if s.snapshotSent then
+			Net.fire("Notify", player, n.key, n.params)
+		else
+			table.insert(s.heldNotifies, n)
+		end
+	end
+	for _, step in funnel do
+		local a = analytics()
+		local name = funnelNames[step]
+		if a ~= nil and name ~= nil then
+			pcall(a.funnel, player, name)
+		end
+	end
+	for _, e in events do
+		if e.name == "IslandUnlocked" or e.name == "Rebirth" or e.name == "EggBought" then
+			s.shopDirty = true
+		end
+		local payload = e.payload
+		payload.player = player
+		Events.server:emit(e.name, payload)
+	end
+	if s.shopDirty and s.snapshotSent then
+		s.shopDirty = false
+		pushEggShop(player, s)
+	end
+end
+
+-- Runs fn(session, ctx) against a loaded profile, then flushes. Returns fn's result, or an
+-- ActionResult with NotReady when the profile is not loaded.
+function DataService.act(player: Player, fn: (Session, { [string]: any }) -> any): any
+	local s = loadedSession(player)
+	if not s then
+		return { ok = false, code = "NotReady" }
+	end
+	local result = fn(s, makeCtx())
+	flushQueue(player, s)
+	return result
+end
+
+local function mustAct(player: Player, fn: (Session, { [string]: any }) -> any): any
+	local s = loadedSession(player)
+	if not s then
+		error("DataService: no loaded profile for " .. player.Name, 3)
+	end
+	local result = fn(s, makeCtx())
+	flushQueue(player, s)
+	return result
+end
+
+------------------------------------------------------------------------------- plot and colour
+local function assignSlot(player: Player)
+	for i = 1, World.MaxPlayers do
+		if plotTaken[i] == nil then
+			plotTaken[i] = player
+			player:SetAttribute(World.PlayerAttributes.PlotIndex, i)
+			break
+		end
+	end
+	if player:GetAttribute(World.PlayerAttributes.PlotIndex) == nil then
+		warn("DataService: more than " .. World.MaxPlayers .. " players, reusing plot 1 for " .. player.Name)
+		player:SetAttribute(World.PlayerAttributes.PlotIndex, 1)
+	end
+	for i, colour in Config.Economy.paintColours do
+		if colourTaken[i] == nil then
+			colourTaken[i] = player
+			player:SetAttribute(World.PlayerAttributes.PaintColour, colour)
+			break
+		end
+	end
+	if player:GetAttribute(World.PlayerAttributes.PaintColour) == nil then
+		player:SetAttribute(World.PlayerAttributes.PaintColour, Config.Economy.paintColours[1])
+	end
+	player:SetAttribute(World.PlayerAttributes.DataReady, false)
+end
+
+local function setRespawn(player: Player)
+	local idx = player:GetAttribute(World.PlayerAttributes.PlotIndex)
+	local plots = Workspace:FindFirstChild(World.Folders.Plots)
+	local plot = plots and plots:FindFirstChild("Plot" .. tostring(idx))
+	local spawn = plot and plot:FindFirstChild(World.PlotParts.SpawnLocation)
+	if spawn and spawn:IsA("SpawnLocation") then
+		player.RespawnLocation = spawn
+		return
+	end
+	-- The map may still be streaming in: try again shortly, once.
+	task.spawn(function()
+		local p = Workspace:WaitForChild(World.Folders.Plots, 10)
+		local pl = p and p:WaitForChild("Plot" .. tostring(idx), 10)
+		local sp = pl and pl:WaitForChild(World.PlotParts.SpawnLocation, 10)
+		if sp and sp:IsA("SpawnLocation") and player.Parent then
+			player.RespawnLocation = sp
+		end
+	end)
+end
+
+local function freeSlot(player: Player)
+	for i, p in plotTaken do
+		if p == player then
+			plotTaken[i] = nil
+		end
+	end
+	for i, p in colourTaken do
+		if p == player then
+			colourTaken[i] = nil
+		end
+	end
+end
+
+------------------------------------------------------------------------------- save and load
+local function keyFor(player: Player): string
+	return "u_" .. tostring(player.UserId)
+end
+
+-- Writes the profile. release = true clears the session lock (final save). Returns success.
+local function saveSession(player: Player, s: Session, release: boolean): boolean
+	if s.lockLost or s.loaded ~= true then
+		return false
+	end
+	while s.saving do
+		task.wait(0.1)
+	end
+	s.saving = true
+	local data = s.data
+	data.lastOnlineAt = os.time()
+	local snapshot = deepCopy(data)
+	local ok, err = Retry.run(SAVE_ATTEMPTS, 1, task.wait, function()
+		local reason: string? = nil
+		local success, e = StoreAdapter.update(keyFor(player), function(old: any)
+			local rec, why = SessionLock.save(old, snapshot, JOB_ID, os.time(), release)
+			reason = why
+			return rec
+		end)
+		if not success then
+			return false, e
+		end
+		if reason == "LockLost" then
+			return false, "Fatal: lock lost"
+		end
+		return true, nil
+	end)
+	s.saving = false
+	if not ok then
+		warn(string.format("DataService: save failed for %s: %s", player.Name, tostring(err)))
+		if err == "Fatal: lock lost" then
+			s.lockLost = true
+			-- Another server owns this profile now; stop this session so nothing is overwritten.
+			player:Kick("Your save is open on another server. Please rejoin.")
+		end
+	end
+	return ok
+end
+
+local function kickUnloaded(player: Player, why: string)
+	warn(string.format("DataService: could not load %s: %s", player.Name, why))
+	loadFailed[player] = true
+	if player.Parent then
+		player:Kick(KICK_MESSAGE)
+	end
+end
+
+local function releaseLockOnly(player: Player, rec: any)
+	-- Player left or the record was unusable: hand the lock back without touching the data.
+	Retry.run(3, 1, task.wait, function()
+		local success, e = StoreAdapter.update(keyFor(player), function(old: any)
+			if old == nil or old.lockJobId ~= JOB_ID then
+				return nil
+			end
+			local out = table.clone(old)
+			out.lockJobId = nil
+			out.lockTime = nil
+			return out
+		end)
+		return success, e
+	end)
+end
+
+local function startOfflineTimer(player: Player, s: Session)
+	if s.offlineTimer or s.data.offline.pendingCoins <= 0 then
+		return
+	end
+	s.offlineTimer = true
+	task.delay(Config.Economy.offlineAutoClaimSeconds, function()
+		if sessions[player] == s and s.data.offline.pendingCoins > 0 then
+			DataService.act(player, function(sess, ctx)
+				return E.claimOffline(sess, ctx)
+			end)
+		end
+	end)
+end
+
+local function loadProfile(player: Player)
+	local loaded: any = nil
+	local ok, err = Retry.run(LOAD_ATTEMPTS, 1, task.wait, function()
+		if not player.Parent then
+			return false, "Fatal: player left"
+		end
+		local reason: string? = nil
+		local success, e = StoreAdapter.update(keyFor(player), function(old: any)
+			local rec, why = SessionLock.acquire(old, JOB_ID, os.time())
+			reason = why
+			if rec then
+				loaded = rec
+			end
+			return rec
+		end)
+		if not success then
+			return false, e
+		end
+		if reason == "Locked" then
+			return false, "Locked by another server"
+		end
+		return true, loaded
+	end)
+
+	if not ok then
+		if err ~= "Fatal: player left" then
+			kickUnloaded(player, tostring(err))
+		end
+		return
+	end
+	if not player.Parent then
+		releaseLockOnly(player, loaded)
+		return
+	end
+
+	local migrated, data = pcall(PlayerData.migrate, loaded and loaded.data, os.time())
+	if not migrated then
+		-- Typically a profile saved by a NEWER build: never play on it and never overwrite it.
+		releaseLockOnly(player, loaded)
+		kickUnloaded(player, tostring(data))
+		return
+	end
+
+	local s = Engine.newSession(data, player.UserId)
+	s.player = player
+	s.loaded = false
+	s.heldNotifies = {}
+	s.snapshotSent = false
+	s.shopDirty = false
+	sessions[player] = s
+	for productId, owned in pendingPasses[player] or {} do
+		E.setPass(s, productId, owned)
+	end
+	pendingPasses[player] = nil
+
+	local ctx = makeCtx()
+	E.onLoad(s, ctx)
+	s.loaded = true
+	player:SetAttribute(World.PlayerAttributes.DataReady, true)
+	setRespawn(player)
+
+	-- Funnel: Joined belongs to Analytics itself; DataLoaded is ours.
+	E.funnel(s, 1)
+	E.funnel(s, 2)
+	s.lastDailyDay = Logic.Daily.dayOf(ctx.now)
+	if E.dailyStatus(s, ctx.now).claimable then
+		table.insert(s.heldNotifies, { key = "DailyGiftReady" })
+	end
+	if s.data.offline.pendingCoins > 0 then
+		table.insert(s.heldNotifies, {
+			key = "OfflineEarnings",
+			params = { coins = s.data.offline.pendingCoins, seconds = s.data.offline.pendingSeconds },
+		})
+	end
+	flushQueue(player, s)
+	Events.server:emit(Events.Names.PlayerDataLoaded, { player = player, data = s.data })
+end
+
+local function onPlayerAdded(player: Player)
+	assignSlot(player)
+	setRespawn(player)
+	task.spawn(loadProfile, player)
+end
+
+local function onPlayerRemoving(player: Player)
+	local s = sessions[player]
+	if s ~= nil and s.loaded then
+		s.leaving = true
+		Events.server:emit(Events.Names.PlayerDataReleasing, { player = player, data = s.data })
+		saveSession(player, s, true)
+	end
+	sessions[player] = nil
+	pendingPasses[player] = nil
+	loadFailed[player] = nil
+	freeSlot(player)
+end
+
+------------------------------------------------------------------------------- start
+local function snapshotFor(player: Player, s: Session): { [string]: any }
+	return E.clientState(s, os.time())
+end
+
+-- Called by the RequestSnapshot handler. Also releases held toasts and starts the offline timer.
+function DataService.snapshot(player: Player): { [string]: any }?
+	local s = loadedSession(player)
+	if not s then
+		return nil
+	end
+	local cs = snapshotFor(player, s)
+	if not s.snapshotSent then
+		s.snapshotSent = true
+		for _, n in s.heldNotifies do
+			Net.fire("Notify", player, n.key, n.params)
+		end
+		s.heldNotifies = {}
+		pushEggShop(player, s)
+		startOfflineTimer(player, s)
+	end
+	return cs
+end
+
+function DataService.start()
+	if started then
+		return
+	end
+	started = true
+	StoreAdapter.start(PlayerData.DATASTORE_NAME)
+
+	Players.PlayerAdded:Connect(onPlayerAdded)
+	Players.PlayerRemoving:Connect(onPlayerRemoving)
+	for _, p in Players:GetPlayers() do
+		onPlayerAdded(p)
+	end
+
+	-- Patches: batched to once per frame per player.
+	RunService.Heartbeat:Connect(function()
+		for player, s in sessions do
+			if s.loaded and next(s.queue.dirty) ~= nil then
+				local patches = E.takePatches(s, os.time())
+				if #patches > 0 then
+					Net.fire("StatePatch", player, patches)
+				end
+			end
+		end
+	end)
+
+	-- Income tick, coin sync, restock and daily-day rollover checks, once a second.
+	task.spawn(function()
+		local last = os.clock()
+		while true do
+			task.wait(Config.Economy.incomeTickSeconds)
+			local t = os.clock()
+			local dt = math.min(t - last, 5)
+			last = t
+			local ctx = makeCtx()
+			for player, s in sessions do
+				if s.loaded and not s.leaving then
+					E.tick(s, ctx, dt)
+					flushQueue(player, s)
+					Net.fire("CoinsSync", player, s.data.coins, E.incomePerSecond(s, ctx.now), Workspace:GetServerTimeNow())
+					if s.snapshotSent then
+						if Logic.EggShop.restockId(ctx.now, Config.Eggs.Shop) ~= s.shopRestockId then
+							pushEggShop(player, s)
+						end
+						local day = Logic.Daily.dayOf(ctx.now)
+						if day ~= s.lastDailyDay then
+							s.lastDailyDay = day
+							if E.dailyStatus(s, ctx.now).claimable then
+								Net.fire("Notify", player, "DailyGiftReady")
+							end
+						end
+					end
+				end
+			end
+		end
+	end)
+
+	-- Autosave, staggered so one frame never fires every DataStore call.
+	task.spawn(function()
+		while true do
+			task.wait(AUTOSAVE_SECONDS)
+			local list = {}
+			for player, s in sessions do
+				if s.loaded and not s.leaving then
+					table.insert(list, { player, s })
+				end
+			end
+			for _, pair in list do
+				if sessions[pair[1]] == pair[2] and not pair[2].leaving then
+					task.spawn(saveSession, pair[1], pair[2], false)
+					task.wait(0.2)
+				end
+			end
+		end
+	end)
+
+	game:BindToClose(function()
+		local pending = 0
+		for player, s in sessions do
+			if s.loaded and not s.leaving then
+				pending += 1
+				s.leaving = true
+				task.spawn(function()
+					saveSession(player, s, true)
+					pending -= 1
+				end)
+			end
+		end
+		local deadline = os.clock() + CLOSE_WAIT_SECONDS
+		while pending > 0 and os.clock() < deadline do
+			task.wait(0.1)
+		end
+	end)
+end
+
+------------------------------------------------------------------------------- public API (Services.DataService)
+function DataService.waitForData(player: Player): any?
+	while player.Parent ~= nil and not loadFailed[player] do
+		local s = loadedSession(player)
+		if s then
+			return s.data
+		end
+		task.wait(0.1)
+	end
+	return nil
+end
+
+function DataService.get(player: Player): any?
+	local s = loadedSession(player)
+	return if s then s.data else nil
+end
+
+function DataService.getLuck(player: Player, extra: number?): number
+	local s = loadedSession(player)
+	if not s then
+		return 1
+	end
+	return E.luck(s, makeCtx(), extra)
+end
+
+function DataService.getUpgradeValue(player: Player, upgradeId: string): number
+	local s = loadedSession(player)
+	if not s then
+		return Logic.Costs.upgradeValue(Config.UpgradeById[upgradeId], 1)
+	end
+	return E.getUpgradeValue(s, upgradeId)
+end
+
+function DataService.isIslandUnlocked(player: Player, islandId: string): boolean
+	local s = loadedSession(player)
+	return s ~= nil and E.isIslandUnlocked(s, islandId)
+end
+
+-- Extra (not in the contract): requirement status for gates and UI. nil if unknown island/no data.
+function DataService.getIslandStatus(player: Player, islandId: string): { [string]: any }?
+	local s = loadedSession(player)
+	return if s then E.islandStatus(s, islandId) else nil
+end
+
+function DataService.grantTame(player: Player, input: { [string]: any }): { [string]: any }
+	return mustAct(player, function(s, ctx)
+		return E.grantTame(s, ctx, input)
+	end)
+end
+
+function DataService.addCoins(player: Player, amount: number, reason: string)
+	local s = loadedSession(player)
+	if s then
+		DataService.act(player, function(sess, ctx)
+			E.addCoins(sess, ctx, amount, reason)
+		end)
+	end
+end
+
+function DataService.addBoost(player: Player, boost: string, seconds: number)
+	DataService.act(player, function(s, ctx)
+		E.addBoost(s, ctx, boost, seconds)
+	end)
+end
+
+function DataService.recordShot(player: Player, hit: boolean)
+	DataService.act(player, function(s)
+		E.recordShot(s, hit)
+	end)
+end
+
+function DataService.setPass(player: Player, productId: string, owned: boolean)
+	local s = loadedSession(player)
+	if not s then
+		pendingPasses[player] = pendingPasses[player] or {}
+		pendingPasses[player][productId] = owned
+		return
+	end
+	DataService.act(player, function(sess)
+		E.setPass(sess, productId, owned)
+	end)
+end
+
+function DataService.hasPass(player: Player, productId: string): boolean
+	local s = loadedSession(player)
+	if s then
+		return s.passes[productId] == true
+	end
+	local pending = pendingPasses[player]
+	return pending ~= nil and pending[productId] == true
+end
+
+function DataService.markReceipt(player: Player, purchaseId: string): boolean
+	local s = loadedSession(player)
+	if not s then
+		return false
+	end
+	return E.markReceipt(s, makeCtx(), purchaseId)
+end
+
+-- The caller (usually Analytics) logs the step itself, so it is not re-logged here.
+function DataService.setFunnelStep(player: Player, step: number): boolean
+	local s = loadedSession(player)
+	if not s then
+		return false
+	end
+	local moved = E.funnel(s, step)
+	if moved then
+		table.remove(s.queue.funnel)
+	end
+	return moved
+end
+
+-- Extra (not in the contract): Paint Storm is a server-wide luck event owned by whoever runs it.
+function DataService.setPaintStorm(active: boolean)
+	paintStormActive = active
+end
+
+-- Extra: Engine and context for Handlers and Travel (same role, same folder).
+DataService.engine = E
+DataService.makeCtx = makeCtx
+
+return DataService

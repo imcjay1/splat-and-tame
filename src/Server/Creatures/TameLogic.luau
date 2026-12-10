@@ -1,0 +1,47 @@
+--!strict
+-- What a finished tame turns into. Pure: the Rolls functions are injected so Lune tests can
+-- use fakes and the runtime passes ReplicatedStorage.Shared.Logic.Rolls.
+
+local TameLogic = {}
+
+export type Deps = {
+	rarities: { any },
+	creatures: { any },
+	finishes: { any },
+	rollTameUpgrade: (rarities: { any }, luck: number, rng: () -> number) -> string?,
+	pickRareSpecies: (creatures: { any }, rarity: string, rng: () -> number) -> string,
+	rollFinish: (finishes: { any }, luck: number, rng: () -> number) -> string,
+	oddsOneIn: (rarities: { any }, rarity: string, available: { string }, luck: number) -> number,
+}
+
+export type Input = {
+	speciesId: string,
+	speciesRarity: string,
+	available: { string }, -- rarities the island has
+	luck: number,
+	finishLuckMultiplier: number, -- 1, or the flock bonus
+	rng: () -> number,
+}
+
+export type Plan = { creatureId: string, rarity: string, finish: string, oddsOneIn: number, upgraded: boolean }
+
+-- The paint "fights back": Mythic or Secret may replace the species at tame time.
+function TameLogic.resolve(d: Deps, i: Input): Plan
+	local upgrade = d.rollTameUpgrade(d.rarities, i.luck, i.rng)
+	local creatureId, rarity = i.speciesId, i.speciesRarity
+	if upgrade ~= nil then
+		creatureId = d.pickRareSpecies(d.creatures, upgrade, i.rng)
+		rarity = upgrade
+	end
+	local finish = d.rollFinish(d.finishes, i.luck * i.finishLuckMultiplier, i.rng)
+	local odds = d.oddsOneIn(d.rarities, rarity, i.available, i.luck)
+	return {
+		creatureId = creatureId,
+		rarity = rarity,
+		finish = finish,
+		oddsOneIn = math.max(1, math.floor(odds + 0.5)),
+		upgraded = upgrade ~= nil,
+	}
+end
+
+return TameLogic

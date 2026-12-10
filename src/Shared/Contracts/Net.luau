@@ -32,6 +32,11 @@ local handled: { [string]: boolean } = {}
 
 local CLASS = { Event = "RemoteEvent", Unreliable = "UnreliableRemoteEvent", Function = "RemoteFunction" }
 
+-- Typed as any so method calls on the three remote classes type-check without casts.
+local function inst(name: string): any
+	return instances[name]
+end
+
 local function spec(name: string)
 	local s = Remotes[name]
 	assert(s, "Net: unknown remote '" .. name .. "' (add it to Contracts/Remotes via the orchestrator)")
@@ -90,14 +95,14 @@ function Net.onEvent(name: string, handler: (...any) -> ())
 		assert(s.dir == "C2S", "Net.onEvent on server needs a C2S remote: " .. name)
 		assert(not handled[name], "Net: " .. name .. " already has a server handler")
 		handled[name] = true
-		;(instances[name] :: any).OnServerEvent:Connect(function(player: Player, ...)
+		inst(name).OnServerEvent:Connect(function(player: Player, ...)
 			if guard(name, player, ...) then
 				handler(player, ...)
 			end
 		end)
 	else
 		assert(s.dir == "S2C", "Net.onEvent on client needs an S2C remote: " .. name)
-		;(instances[name] :: any).OnClientEvent:Connect(handler)
+		inst(name).OnClientEvent:Connect(handler)
 	end
 end
 
@@ -108,7 +113,7 @@ function Net.onInvoke(name: string, handler: (Player, ...any) -> any)
 	assert(s.kind == "Function" and s.dir == "C2S", "Net.onInvoke needs a C2S Function: " .. name)
 	assert(not handled[name], "Net: " .. name .. " already has a server handler")
 	handled[name] = true
-	;(instances[name] :: RemoteFunction).OnServerInvoke = function(player: Player, ...)
+	inst(name).OnServerInvoke = function(player: Player, ...)
 		local ok, code = guard(name, player, ...)
 		if not ok then
 			return { ok = false, code = code }
@@ -126,13 +131,13 @@ end
 function Net.fire(name: string, player: Player, ...)
 	init()
 	assert(IS_SERVER and spec(name).dir == "S2C", "Net.fire needs an S2C remote on the server: " .. name)
-	;(instances[name] :: any):FireClient(player, ...)
+	inst(name):FireClient(player, ...)
 end
 
 function Net.fireAll(name: string, ...)
 	init()
 	assert(IS_SERVER and spec(name).dir == "S2C", "Net.fireAll needs an S2C remote on the server: " .. name)
-	;(instances[name] :: any):FireAllClients(...)
+	inst(name):FireAllClients(...)
 end
 
 function Net.fireAllExcept(name: string, except: Player, ...)
@@ -140,7 +145,7 @@ function Net.fireAllExcept(name: string, except: Player, ...)
 	assert(IS_SERVER and spec(name).dir == "S2C", "Net.fireAllExcept needs an S2C remote: " .. name)
 	for _, p in Players:GetPlayers() do
 		if p ~= except then
-			;(instances[name] :: any):FireClient(p, ...)
+			inst(name):FireClient(p, ...)
 		end
 	end
 end
@@ -150,7 +155,7 @@ function Net.send(name: string, ...)
 	init()
 	local s = spec(name)
 	assert(not IS_SERVER and s.dir == "C2S" and s.kind ~= "Function", "Net.send needs a C2S Event on the client: " .. name)
-	;(instances[name] :: any):FireServer(...)
+	inst(name):FireServer(...)
 end
 
 function Net.invoke(name: string, ...): any
@@ -159,7 +164,7 @@ function Net.invoke(name: string, ...): any
 	assert(not IS_SERVER and s.kind == "Function", "Net.invoke needs a Function on the client: " .. name)
 	local args = table.pack(...)
 	local ok, result = pcall(function()
-		return (instances[name] :: RemoteFunction):InvokeServer(table.unpack(args, 1, args.n))
+		return inst(name):InvokeServer(table.unpack(args, 1, args.n))
 	end)
 	if not ok or type(result) ~= "table" then
 		return { ok = false, code = "Busy" }

@@ -64,6 +64,9 @@ local Economy = {
 		{ kind = "Egg", eggId = "PrismPod" },
 	},
 
+	-- Collection index: each completed and claimed island set adds this to the income multiplier
+	indexSetBoost = 0.10,
+
 	-- Invite: both players earn double for this long (nothing requires the friend to stay online)
 	inviteDoubleSeconds = 30 * 60,
 

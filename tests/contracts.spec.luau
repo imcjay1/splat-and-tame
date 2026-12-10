@@ -26,6 +26,7 @@ t.test("validate: types, optional, NaN, extra args, long strings", function()
 	t.ok(not (Validate.args(specs, { 1, "x", 3 }, 3)), "extra args rejected")
 	t.ok(not (Validate.args(specs, { 1, string.rep("x", 65) }, 2)), "long string rejected")
 	t.ok(Validate._checkOne(3, "integer") and not Validate._checkOne(3.5, "integer"))
+	t.ok(Validate._checkOne(1765400000.25, "number"), "server clock values pass")
 end)
 
 t.test("every remote spec is well formed", function()

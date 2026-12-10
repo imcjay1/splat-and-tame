@@ -5,7 +5,7 @@
 local Validate = {}
 
 local MAX_STRING = 64
-local MAX_ABS_NUMBER = 1e9
+local MAX_ABS_NUMBER = 1e13 -- above epoch seconds and GetServerTimeNow (~1.8e9), below float precision trouble
 
 local function finite(n: number): boolean
 	return n == n and n > -math.huge and n < math.huge and math.abs(n) <= MAX_ABS_NUMBER

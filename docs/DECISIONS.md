@@ -1,0 +1,15 @@
+# Decisions log
+
+Cameron's calls, newest first. Builders follow these over any earlier draft.
+
+## 10 Dec 2026 (style sheet v1)
+- Creature colours: BRIGHT creatures, not muted. The art lead raises the creature ramps to full island saturation (style sheet section 3 to be revised before renders).
+- Rare names: Storm Leviathan renamed Tempest Whale (id TempestWhale). Halo Ram stays.
+- Every creature gets the signature 2x2 paint dab in its island accent colour, growing with rarity.
+- Mythic and Secret may exceed the 35-voxel rule (Tempest Whale about 56 long, Aurora Ray about 50 wingspan) with an 8,000-triangle budget.
+- Licence: the pack creator's approval of AI look-alikes (10 Dec 2026) exists as a Discord screenshot. Cameron keeps it on the Mac at assets/creatures/_pack_docs/creator-approval-2026-12-10.png (git-ignored).
+
+## 10 Dec 2026 (orchestrator, open to change)
+- Common to Legendary rarity is fixed per species at spawn; Mythic and Secret are rolled at tame time.
+- Offline earnings 50% of income, capped at 8 hours.
+- Full pen: a better new tame replaces the weakest (sold for coins); otherwise the new tame is sold. The index always counts it.
