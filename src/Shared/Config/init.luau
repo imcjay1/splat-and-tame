@@ -16,6 +16,7 @@ local Config = {
 	Eggs = EggsModule,
 	Economy = require(script.Economy),
 	Products = require(script.Products),
+	Icons = require(script.Icons),
 }
 
 -- Lookups by id (built once)

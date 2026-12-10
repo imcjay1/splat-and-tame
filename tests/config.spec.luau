@@ -65,4 +65,13 @@ t.test("first upgrade affordable in under 2 minutes at 3 Commons", function()
 	t.ok(cheapest <= 60, "cheapest upgrade " .. cheapest)
 end)
 
+
+t.test("every launch creature has an icon", function()
+	local Icons = require("../src/Shared/Config/Icons")
+	local Creatures = require("../src/Shared/Config/Creatures")
+	for _, c in Creatures do
+		t.ok(Icons[c.id] ~= nil and string.match(Icons[c.id], "^rbxassetid://%d+$") ~= nil, "icon for " .. c.id)
+	end
+end)
+
 return t.finish()
