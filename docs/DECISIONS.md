@@ -39,3 +39,11 @@ Cameron's calls, newest first. Builders follow these over any earlier draft.
 - Ribbon Kite held for a post-launch update after three failed passes (pale, weak at 40 px). Removed from Config.Creatures so it cannot roll. Launch rares: Halo Ram (Mythic), Tempest Whale and Aurora Ray (Secret).
 - Aurora Ray built in Studio from pack MantaRay (template scale 5.5, matches scaleVsBlender), pack Tail1/Tail2 removed, scaled to 13-stud wingspan (about 52 in-world at Secret x4). Image id 72353871948269 (decal 81216910594701).
 - Tempest Whale texture re-uploaded (first image never loaded): image id 87145255601643 (decal 140300580748594).
+
+## 10 Dec 2026 (Test 1 findings, orchestrator fixes in Studio)
+- Root cause of grey creatures: the Rojo-synced pack rbxm drops MeshContent for 56 of 81 animals, so 10 templates had empty MeshIds (rendered as boxes). Fixed in the place: MeshPart:ApplyMesh from pack parts, and for Orca/MantaRay from mesh ids parsed out of the species rbxm (AssetService:CreateMeshPartAsync). Every template MeshPart also gets a SurfaceAppearance with ColorMap = our atlas. Never rebuild templates from the Rojo-synced pack without checking MeshId.
+- World art built on the grey-box with tools/studio/world/BuildWorld.luau (10,398 parts). Grey-box functional parts are kept (Transparency 1, attribute GreyBoxHidden).
+- Plots and islands use ModelStreamingMode.Persistent so client anchors never read an unstreamed model.
+- Meadow Gate moved from (63,0,0), which sat on Plot1's bridge, to (48,0,20).
+- StartSpawnZone on every plot rotated 30 degrees about the plot Spawn so the first creature is not hidden behind the avatar.
+- Lighting: Atmosphere tuned for a blue horizon.
