@@ -596,6 +596,24 @@ function Engine.create(deps: Deps)
 		emit(s, "CoinsChanged", { coins = 0, delta = 0, reason = "Rebirth" })
 	end
 
+	-- Dev: opens an island for free (all earlier islands too, so the order rule holds).
+	function E.devUnlock(s: Dict, islandId: string): boolean
+		local island = Config.IslandById[islandId]
+		if not island then
+			return false
+		end
+		for _, other in Config.Islands do
+			if other.order <= island.order and not s.data.islands[other.id] then
+				s.data.islands[other.id] = true
+				if other.id ~= "Home" then
+					emit(s, "IslandUnlocked", { islandId = other.id, cost = 0 })
+				end
+			end
+		end
+		touch(s, "islands")
+		return true
+	end
+
 	------------------------------------------------------------------ commerce hooks
 	function E.setPass(s: Dict, productId: string, owned: boolean)
 		local p = Config.ProductById[productId]

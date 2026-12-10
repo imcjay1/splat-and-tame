@@ -730,6 +730,47 @@ function DataService.devReset(player: Player)
 	end)
 end
 
+function DataService.devUnlock(player: Player, islandId: string): boolean
+	if not RunService:IsStudio() then
+		return false
+	end
+	local okUnlock = false
+	DataService.act(player, function(s)
+		okUnlock = E.devUnlock(s, islandId)
+		s.shopDirty = true
+	end)
+	return okUnlock
+end
+
+-- Dev only: plain-table summary for the tester's tooling.
+function DataService.devState(player: Player): { [string]: any }?
+	if not RunService:IsStudio() then
+		return nil
+	end
+	local s = loadedSession(player)
+	if not s then
+		return nil
+	end
+	local islands = {}
+	for id, on in s.data.islands do
+		if on then
+			table.insert(islands, id)
+		end
+	end
+	table.sort(islands)
+	return {
+		coins = s.data.coins,
+		penCount = #s.data.pen,
+		penCapacity = E.penCapacity(s),
+		islands = islands,
+		upgrades = table.clone(s.data.upgrades),
+		funnelStep = s.data.funnelStep,
+		rebirths = s.data.rebirths,
+		tames = s.data.stats.tames,
+		incomePerSecond = E.incomePerSecond(s, os.time()),
+	}
+end
+
 -- Extra: Engine and context for Handlers and Travel (same role, same folder).
 DataService.engine = E
 DataService.makeCtx = makeCtx
