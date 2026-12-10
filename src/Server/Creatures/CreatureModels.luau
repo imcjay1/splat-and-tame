@@ -77,10 +77,11 @@ function CreatureModels.build(def: any, rarity: any, scale: number): Model
 	if not model.PrimaryPart then
 		model.PrimaryPart = model:FindFirstChildWhichIsA("BasePart", true)
 	end
-	-- always scale, even to 1: pack templates are stored at GetScale() 2.0, so skipping ScaleTo(1)
-	-- would leave them twice their intended size (see Placement)
+	-- Pack templates carry their authored size as GetScale() (Bunny 2.0, Chick 2.2). That is the
+	-- per-creature default: final scale = templateScale x `scale` (Rarities.scale x any override),
+	-- so height = RestHeight x templateScale x Rarities.scale. Read once here per clone.
 	pcall(function()
-		model:ScaleTo(scale)
+		model:ScaleTo(model:GetScale() * scale)
 	end)
 	for _, d in model:GetDescendants() do
 		if d:IsA("BasePart") then
