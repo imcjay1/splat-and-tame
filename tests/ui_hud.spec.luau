@@ -1,0 +1,234 @@
+--!strict
+local t = require("./lib/t")
+local Goals = require("../src/Client/UI/Goals")
+local HM = require("../src/Client/UI/HudModel")
+local SI = require("../src/Client/UI/StandInfo")
+local TQ = require("../src/Client/UI/ToastQueue")
+local AM = require("../src/Client/UI/AnnounceModel")
+local Copy = require("../src/Client/UI/Copy")
+local Format = require("../src/Client/UI/Format")
+local Islands = require("../src/Shared/Config/Islands")
+local Upgrades = require("../src/Shared/Config/Upgrades")
+local Rarities = require("../src/Shared/Config/Rarities")
+local Finishes = require("../src/Shared/Config/Finishes")
+local Creatures = require("../src/Shared/Config/Creatures")
+
+local ctx: any = { islands = Islands, upgrades = Upgrades, goalTames = 3 }
+
+local function state(over: any): any
+	local s: any = {
+		coins = 0,
+		stats = { tames = 0 },
+		upgrades = { BlasterRange = 1, FireRate = 1, PaintStrength = 1, PenSpace = 1 },
+		islands = { Home = true, Meadow = true },
+		pen = {},
+		penCapacity = 8,
+	}
+	for k, v in over do
+		s[k] = v
+	end
+	return s
+end
+
+---------------------------------------------------------------- goals
+t.test("goals: first three minutes script in order", function()
+	t.eq(Goals.current(state({}), ctx).id, "FirstTame")
+	t.eq(Goals.current(state({ stats = { tames = 1 } }), ctx).id, "Tame3")
+	local g = Goals.current(state({ stats = { tames = 2 } }), ctx)
+	t.near(g.progress :: number, 2 / 3, 1e-9)
+	local buy = Goals.current(state({ stats = { tames = 3 } }), ctx)
+	t.eq(buy.id, "BuyUpgrade")
+	t.eq(buy.standUpgradeId, "FireRate") -- standOrder 1 is nearest spawn
+	local bought = state({ stats = { tames = 3 }, upgrades = { BlasterRange = 1, FireRate = 2, PaintStrength = 1, PenSpace = 1 } })
+	local ladder = Goals.current(bought, ctx)
+	t.eq(ladder.id, "Ladder")
+	t.eq(ladder.islandId, "Candy")
+	t.eq((ladder.params :: any).island, "Sugar Shelf")
+end)
+
+t.test("goals: later islands ask for range then coins then unlock", function()
+	local base = { stats = { tames = 9 }, islands = { Home = true, Meadow = true, Candy = true },
+		upgrades = { BlasterRange = 2, FireRate = 3, PaintStrength = 1, PenSpace = 1 } }
+	local g = Goals.current(state(base), ctx)
+	t.eq(g.id, "RangeFor")
+	t.eq(g.standUpgradeId, "BlasterRange")
+	base.upgrades.BlasterRange = 4
+	g = Goals.current(state(base), ctx)
+	t.eq(g.id, "SaveFor")
+	t.near(g.progress :: number, 0, 1e-9)
+	g = Goals.current(state(base) :: any, ctx)
+	local rich = state(base)
+	rich.coins = 1500
+	t.eq(Goals.current(rich, ctx).id, "UnlockReady")
+end)
+
+t.test("goals: pen full points at Pen Space, endgame falls through", function()
+	local pen = {}
+	for i = 1, 8 do pen[i] = { uid = tostring(i) } end
+	local s = state({ stats = { tames = 9 }, pen = pen, upgrades = { BlasterRange = 1, FireRate = 2, PaintStrength = 1, PenSpace = 1 } })
+	t.eq(Goals.current(s, ctx).id, "PenSpace")
+	local all = state({ stats = { tames = 50 }, islands = { Home = true, Meadow = true, Candy = true, Crystal = true, Storm = true },
+		upgrades = { BlasterRange = 12, FireRate = 12, PaintStrength = 15, PenSpace = 12 }, coins = 5 })
+	t.eq(Goals.current(all, ctx).id, "Explore")
+	ctx.rebirthCost = 1000000
+	all.coins = 2000000
+	t.eq(Goals.current(all, ctx).id, "Rebirth")
+	ctx.rebirthCost = nil
+end)
+
+t.test("goals: every goal id has copy", function()
+	for _, id in { "FirstTame", "Tame3", "BuyUpgrade", "PenSpace", "Ladder", "RangeFor", "SaveFor", "UnlockReady", "Rebirth", "Explore" } do
+		t.ok((Copy.goals :: any)[id], id)
+	end
+end)
+
+---------------------------------------------------------------- hud model
+t.test("coin display ticks up smoothly and lands exactly", function()
+	local d = HM.newCoinDisplay()
+	local shown = 0
+	for _ = 1, 20 do
+		shown = HM.stepCoins(d, 1000, 1 / 60)
+	end
+	t.ok(shown > 0 and shown < 1000, "mid-way after 20 frames")
+	for _ = 1, 600 do
+		shown = HM.stepCoins(d, 1000, 1 / 60)
+	end
+	t.eq(shown, 1000)
+end)
+
+t.test("coin display drops faster than it rises and punches on big gains", function()
+	local up, down = HM.newCoinDisplay(), HM.newCoinDisplay()
+	up.shown, down.shown = 500, 500
+	HM.stepCoins(up, 1000, 0.1)
+	HM.stepCoins(down, 0, 0.1)
+	t.ok(1000 - up.shown > 0 and (up.shown - 500) < (500 - down.shown))
+	t.eq(up.punch, 1)
+	local steady = HM.newCoinDisplay()
+	steady.shown = 100000
+	HM.stepCoins(steady, 100001, 1 / 60)
+	t.eq(steady.punch, 0)
+end)
+
+t.test("flock view per phase", function()
+	t.eq(HM.flock(nil, 0, 0, 100).mode, "Unknown")
+	local idle = HM.flock("Idle", 0, 700, 100)
+	t.eq(idle.mode, "Idle"); t.eq(idle.seconds, 600)
+	local warn = HM.flock("Warning", 110, 700, 105.2)
+	t.eq(warn.mode, "Warning"); t.eq(warn.seconds, 5); t.ok(warn.urgent)
+	local active = HM.flock("Active", 130, 700, 105)
+	t.eq(active.mode, "Active"); t.eq(active.seconds, 25); t.ok(not active.urgent)
+	t.ok(HM.flock("Active", 130, 700, 125).urgent)
+	t.eq(HM.flock("Idle", 0, 90, 100).mode, "Unknown", "next flock time already passed")
+end)
+
+t.test("pen chip", function()
+	local p = HM.pen(8, 8)
+	t.ok(p.full); t.eq(p.ratio, 1)
+	t.ok(not HM.pen(3, 8).full)
+	t.ok(not HM.pen(0, 0).full)
+end)
+
+t.test("paint meter: shows on aim, lingers, then hides", function()
+	local m = HM.newMeter()
+	HM.stepMeter(m, 0.4, 1 / 60)
+	t.ok(m.visible); t.near(m.fill, 0.4, 1e-9)
+	HM.stepMeter(m, 0.8, 1 / 60)
+	t.ok(m.fill > 0.4 and m.fill < 0.8)
+	for _ = 1, 120 do HM.stepMeter(m, 0.8, 1 / 60) end
+	t.near(m.fill, 0.8, 0.003)
+	HM.stepMeter(m, nil, 0.3)
+	t.ok(m.visible, "still lingering")
+	HM.stepMeter(m, nil, 0.4)
+	t.ok(not m.visible); t.eq(m.fill, 0)
+end)
+
+---------------------------------------------------------------- stand info
+t.test("stand info with the fallback formulas", function()
+	local u: any = Upgrades[2] -- FireRate
+	t.eq(u.id, "FireRate")
+	local v = SI.compute(u, 1, 10, SI.fallbackCosts)
+	t.eq(v.cost, 25) -- costBase 25 * 1.6^0
+	t.near(v.valueNow, 2.5, 1e-9)
+	t.near(v.valueNext :: number, 2.9, 1e-9)
+	t.ok(not v.canAfford); t.eq(v.missing, 15)
+	local v2 = SI.compute(u, 2, 100, SI.fallbackCosts)
+	t.eq(v2.cost, 40) -- 25 * 1.6
+	t.ok(v2.canAfford)
+	local max = SI.compute(u, 12, 1e9, SI.fallbackCosts)
+	t.ok(max.isMax); t.eq(max.cost, nil); t.eq(max.missing, 0)
+end)
+
+t.test("stand info keeps a pass bonus on both values", function()
+	local pen: any = Upgrades[4]
+	t.eq(pen.id, "PenSpace")
+	local v = SI.compute(pen, 1, 0, SI.fallbackCosts, 10)
+	t.eq(v.valueNow, 18)
+	t.eq(v.valueNext, 20)
+end)
+
+---------------------------------------------------------------- toasts
+t.test("toast queue merges repeats and caps rows", function()
+	local q = TQ.new(2)
+	local a, newA = TQ.push(q, "NotEnoughCoins", "Not enough coins yet", "bad", 0)
+	t.ok(newA)
+	local a2, newA2 = TQ.push(q, "NotEnoughCoins", "Not enough coins yet", "bad", 1)
+	t.ok(not newA2); t.eq(a2.count, 2); t.eq(a2.id, a.id)
+	TQ.push(q, "Locked", "Not unlocked yet", "bad", 1.1)
+	TQ.push(q, "Busy", "Busy", "info", 1.2)
+	t.eq(#q.items, 2)
+	t.eq(q.items[1].key, "Locked")
+end)
+
+t.test("toast queue expires by time, restarted by a repeat", function()
+	local q = TQ.new(3, 2)
+	TQ.push(q, "A", "a", "info", 0)
+	TQ.push(q, "B", "b", "info", 1)
+	TQ.push(q, "A", "a", "info", 1.5) -- A restarts: expires at 3.5
+	local gone = TQ.update(q, 2.5)
+	t.eq(#gone, 0)
+	gone = TQ.update(q, 3.1)
+	t.eq(#gone, 1); t.eq(gone[1].key, "B")
+	gone = TQ.update(q, 4)
+	t.eq(#gone, 1); t.eq(#q.items, 0)
+	TQ.push(q, "X", "x", "info", 5); TQ.push(q, "Y", "y", "info", 5); TQ.push(q, "Z", "z", "info", 5)
+	TQ.setMax(q, 1)
+	t.eq(#q.items, 1)
+end)
+
+---------------------------------------------------------------- announcements
+local function byId(list: { any }): { [string]: any }
+	local m = {}
+	for _, x in list do m[x.id] = x end
+	return m
+end
+local rar, fin, cre = byId(Rarities), byId(Finishes), byId(Creatures :: any)
+local amCtx: any = {
+	selfUserId = 1, copy = Copy, format = Format,
+	creatureName = function(id: string) return cre[id] and cre[id].displayName end,
+	rarityName = function(id: string) return rar[id] and rar[id].displayName end,
+	rarityColour = function(id: string) return rar[id] and rar[id].colour end,
+	finishName = function(id: string) return fin[id] and fin[id].displayName end,
+	nameFor = function(id: number) return if id == 7 then "Sam" else nil end,
+}
+
+t.test("announcement: rare tame by someone else", function()
+	local b = AM.build("RareTame", { userId = 2, displayName = "Alex", creatureId = "Glimmerhorn", rarity = "Legendary", finish = "Prism", oddsOneIn = 125 }, amCtx)
+	t.ok(b ~= nil)
+	local banner = b :: any
+	t.eq(banner.text, "Alex tamed a Prism Glimmerhorn (Legendary). 1 in 125")
+	t.eq(banner.colour, rar.Legendary.colour)
+	t.eq(AM.build("RareTame", { userId = 1, displayName = "Me", creatureId = "Glimmerhorn", rarity = "Legendary", finish = "None", oddsOneIn = 125 }, amCtx), nil)
+	local plain = AM.build("RareTame", { userId = 2, displayName = "Alex", creatureId = "Glimmerhorn", rarity = "Legendary", finish = "None", oddsOneIn = 125 }, amCtx) :: any
+	t.eq(plain.text, "Alex tamed a Glimmerhorn (Legendary). 1 in 125")
+end)
+
+t.test("announcement: sky takeover carries the palette", function()
+	local b = AM.build("SkyTakeover", { userId = 7, creatureId = "Glimmerhorn", palette = { 0x112233, 0x445566 }, duration = 10 }, amCtx) :: any
+	t.ok(string.find(b.text, "Sam", 1, true))
+	t.eq(b.sky.palette[2], 0x445566)
+	t.eq(b.priority, 3)
+	t.eq(AM.build("FlockStarted", { endsAt = 1 }, amCtx), nil)
+	t.eq(AM.build("RareTame", nil, amCtx), nil)
+end)
+
+return t.finish()

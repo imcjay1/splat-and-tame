@@ -1,0 +1,36 @@
+--!strict
+-- Per-tier look for the tame cinematics, in one table so the art lead's colours and audio plug in without
+-- touching code. Rarity colours always come from Config.Rarities; this holds the extras. Pure data.
+-- Audio: cue lists live in Sounds.cues, ids in Sounds.ids.
+
+local CinematicStyle = {
+	flashFrom = 0xFFFFFF, -- the flash starts white and ends on the tier colour
+	card = {
+		panel = 0x1B1B2F,
+		panelAlpha = 0.18, -- transparency of the card fill (0 = solid)
+		title = 0xFFFFFF,
+		oddsText = 0xFFE9A8,
+	},
+	camera = {
+		baseFov = 70,
+		-- orbit radius = max(minDistance, creature extent * distanceScale); height as a fraction of extent
+		minDistance = 9,
+		distanceScale = 2.4,
+		heightScale = 0.45,
+		minHeight = 2.5,
+		lookAtHeightScale = 0.4,
+		fallbackDistance = 12,
+	},
+	skyTakeover = {
+		tintStrength = 0.55, -- ColorCorrection tint blend at full strength
+		brightnessDip = -0.08,
+		saturationBoost = 0.25,
+	},
+	-- Particle counts for the splat burst; low effects uses the second column.
+	burst = { full = 28, low = 10 },
+	coinBurst = { first = 18, normal = 8, low = 5 },
+	-- Seconds a tame card needs before the next cinematic may start (queue spacing).
+	gap = 0.15,
+}
+
+return CinematicStyle
