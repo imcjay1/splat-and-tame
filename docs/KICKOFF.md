@@ -4,6 +4,8 @@ Read first:
 1. The build plan doc: https://claude.ai/artifact/YZc6SSD12qwjCgyE8boGJp (read it with the docs tools).
 2. The repo: github.com/imcjay1/splat-and-tame, especially AGENTS.md (roles, folder ownership, rules).
 
+Art style: VOXEL. The licensed Catching Animals voxel pack (81 rigged animals) is on the Mac under assets/creatures/<World>/<Biome>/<Id>/ plus Special/, Helpers/, _pack_kit (kit, showcase), _pack_docs (LICENSE.txt, animals.csv). It is git-ignored and must never be pushed, shared, put on the Creator Store or used to prompt AI look-alikes; editing it (recolour, re-rig) is allowed. New original creatures, Mythics, Secrets, props and islands follow the splat-voxel-creatures skill (also in docs/skills/).
+
 Setup already done: repo scaffold (Rojo default.project.json, src/ folders per role, assets/, qa/, tests/), AGENTS.md. Cameron does on his Mac: creates the new experience in Studio, installs Rokit and Rojo, runs `rojo serve` in the project folder, connects the Rojo plugin.
 
 Where things live:
