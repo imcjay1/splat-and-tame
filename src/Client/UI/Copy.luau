@@ -74,6 +74,7 @@ Copy.hud = {
 	pen = "Pen {count}/{cap}",
 	penFull = "Pen full",
 	income = "+{rate}/s",
+	incomeShort = "+{rate}/s",
 	flockIdle = "Golden Flock in {time}",
 	flockWarning = "Golden Flock in {seconds}",
 	flockActive = "Golden Flock! {time} left",
@@ -183,6 +184,36 @@ Copy.panels = {
 	unlockLater = "Not now",
 	offerTitle = "Special offer",
 	offerNoThanks = "Not now",
+	-- overhaul (spec 7.4 plus Builder B's requests)
+	tabPasses = "Passes",
+	tabBoosts = "Boosts",
+	bestValue = "BEST VALUE",
+	mostPopular = "MOST POPULAR",
+	indexTabRares = "Rares",
+	indexNew = "NEW",
+	indexSetFound = "{found} / {total} found",
+	dailyClaimDay = "Claim day {day}",
+	dailyNext = "Next gift in {time}",
+	dailyLuckShort = "{minutes} min",
+	eggsSoldOut = "Sold out",
+	offlineAway = "You were away for {away}",
+	rebirthHold = "Hold to rebirth",
+	rebirthNeed = "Need {coins} more",
+	rebirthKeepTitle = "You keep",
+	rebirthLoseTitle = "Resets",
+	-- Rebirth keeps the pen: it resets coins, upgrades and islands
+	rebirthKeep = { "Creatures", "Index", "Rebirth bonus" },
+	rebirthLose = { "Coins", "Upgrades", "Islands" },
+	rebirthTight = "Keeps creatures and Index. Resets coins, upgrades and islands.",
+	settingsReducedMotion = "Reduce motion",
+	settingsBuild = "Build {version}",
+}
+
+Copy.celebrate = {
+	rebirth = "REBIRTH",
+	islandUnlocked = "New island unlocked",
+	levelUp = "Lv {level}",
+	flockEnded = "You tagged {count} golden creatures",
 }
 
 -- Fill {placeholders}. fmt(name, value) -> string lets the caller abbreviate numbers per field.

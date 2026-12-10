@@ -179,6 +179,21 @@ local function refreshRebirthButton()
 	end
 end
 
+-- The coins pill's coin icon: where coin flights land and punch (Panels get it through hooks.coinsTarget).
+function Hud.coinsTarget(): GuiObject?
+	return els.coinIcon
+end
+
+-- Hides or shows every HUD block (cinematics call this). Replaced by the animated version in the HUD redesign.
+function Hud.setHidden(hidden: boolean, instant: boolean?)
+	for _, name in { "coins", "goal", "flock", "pen", "side", "meter" } do
+		local f = els[name]
+		if f then
+			f.Visible = not hidden
+		end
+	end
+end
+
 function Hud.buttonCount(): number
 	return #buttonDefs
 end

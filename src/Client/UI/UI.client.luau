@@ -20,12 +20,14 @@ local Guide = require(UI.Guide)
 local Hud = require(UI.Hud)
 local Interact = require(UI.Interact)
 local Layout = require(UI.Layout)
+local Motion = require(UI.Motion)
 local NotifyPrep = require(UI.NotifyPrep)
 local Offers = require(UI.Offers)
 local PanelModels = require(UI.PanelModels)
 local Panels = require(UI.Panels)
 local Stands = require(UI.Stands)
 local Toasts = require(UI.Toasts)
+local Theme = require(UI.Theme)
 local Ui = require(UI.UiKit)
 
 local Net = Deps.Net
@@ -43,6 +45,28 @@ local gui = Ui.make("ScreenGui", {
 local root = Ui.make("Frame", { Name = "Root", BackgroundTransparency = 1, Size = UDim2.fromScale(1, 1) }, gui)
 local uiScale = Ui.make("UIScale", { Scale = 1 }, root)
 
+-- SplatFx: the top-most layer (above panels and the cinematic card). Motion draws flyTo icons, confetti, float text
+-- and flashes on `Fx`; Cinematics, Banners and Toasts get the named layers (Letterbox bars, Vignette, EdgeGlow).
+local fxGui = Ui.make("ScreenGui", {
+	Name = "SplatFx",
+	ResetOnSpawn = false,
+	IgnoreGuiInset = true,
+	DisplayOrder = 40,
+	ZIndexBehavior = Enum.ZIndexBehavior.Sibling,
+}, player:WaitForChild("PlayerGui"))
+local fxLayer = Ui.make("Frame", { Name = "Fx", BackgroundTransparency = 1, Size = UDim2.fromScale(1, 1), Active = false }, fxGui)
+Ui.make("Frame", { Name = "LetterboxTop", BackgroundColor3 = Ui.rgb(Theme.colours.scrim), BorderSizePixel = 0, Active = false, ZIndex = 5,
+	AnchorPoint = Vector2.new(0, 1), Position = UDim2.fromScale(0, 0), Size = UDim2.fromScale(1, 0.09) }, fxGui)
+Ui.make("Frame", { Name = "LetterboxBottom", BackgroundColor3 = Ui.rgb(Theme.colours.scrim), BorderSizePixel = 0, Active = false, ZIndex = 5,
+	AnchorPoint = Vector2.new(0, 0), Position = UDim2.fromScale(0, 1), Size = UDim2.fromScale(1, 0.09) }, fxGui)
+Ui.vignette(fxGui, "Vignette").ZIndex = 2
+Ui.vignette(fxGui, "EdgeGlow").ZIndex = 3
+
+local currentInfo: Layout.Info? = nil
+Motion.init({ fxLayer = fxLayer, getLayout = function(): any
+	return currentInfo
+end })
+
 Hud.init(root)
 Toasts.init(root)
 Banners.init(root)
@@ -52,6 +76,7 @@ Panels.init(root, {
 	coinBurst = function(n: number)
 		Hud.coinBurst(n)
 	end,
+	coinsTarget = Hud.coinsTarget,
 })
 Stands.init()
 Interact.init(Panels.open)
@@ -64,6 +89,8 @@ local function applyLayout()
 		return
 	end
 	local info = Layout.compute(size.X, size.Y, UserInputService.TouchEnabled, nil)
+	currentInfo = info
+	Ui.setLayout(info)
 	uiScale.Scale = info.scale
 	root.Size = UDim2.fromScale(1 / info.scale, 1 / info.scale)
 	local rects = Layout.hud(info, Hud.buttonCount())
@@ -223,11 +250,17 @@ end)
 task.spawn(function()
 	local state = ClientState.waitForReady()
 	Audio.applySettings(state.settings or {})
+	local function applyMotionSettings(st: any)
+		Motion.setReduced(type(st) == "table" and st.reducedMotion == true)
+		Motion.setLowEffects(type(st) == "table" and st.lowEffects == true)
+	end
+	applyMotionSettings(state.settings)
 	Music.start()
 	ClientState.onChanged("settings", function(settings: any)
 		if type(settings) == "table" then
 			Audio.applySettings(settings)
 		end
+		applyMotionSettings(settings)
 	end)
 
 	-- daily gift dot on the button, re-checked every 30 s (the UTC day can roll over mid-session)
