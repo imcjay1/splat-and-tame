@@ -217,9 +217,21 @@ def add_dab(mesh, arm, group, target, axis, colour_hex, shape, seed=7):
     bm = bmesh.new(); bm.from_mesh(me)
     dl = bm.verts.layers.deform.verify(); uvl = bm.loops.layers.uv.active
     gi = mesh.vertex_groups[group].index
+    # the pack's heads and bodies are stepped: find each cell's surface depth, then sit the whole dab on the
+    # outermost one so it reads as one flat splat instead of a staircase
+    cells = []
     for (i, j) in shape:
         c = Vector((0, 0, 0))
-        c[pl[0]] = (cell0[0] + i + 0.5) * v; c[pl[1]] = (cell0[1] + j + 0.5) * v; c[ai] = round(hit[ai] / v) * v
+        c[pl[0]] = (cell0[0] + i + 0.5) * v; c[pl[1]] = (cell0[1] + j + 0.5) * v
+        o = Vector(c); o[ai] = hit[ai] + sgn * 3.0
+        h2, _, _, _ = bvh.ray_cast(o, -axis)
+        if h2 is not None:
+            cells.append((c, h2[ai]))
+    if not cells:
+        raise RuntimeError("dab found no surface")
+    depth = round((max if sgn > 0 else min)(d for _, d in cells) / v) * v
+    for (c, _d) in cells:
+        c[ai] = depth
         res = bmesh.ops.create_cube(bm, size=v, matrix=Matrix.Translation(c))
         sx, sy = spots[rnd.randrange(len(spots))]
         uvp = ((sx + 0.5) / W, (sy + 0.5) / H)
@@ -278,7 +290,7 @@ def build_stage(objs, size=1024, samples=32, grass="#6FBF5F"):
     bg.inputs["Strength"].default_value = 0.85
 
     focus = bpy.data.objects.new("Focus", None); scn.collection.objects.link(focus)
-    focus.location = Vector((centre.x, centre.y, lo.z + h * 0.5))
+    focus.location = Vector((centre.x, centre.y, lo.z + h * 0.46))
     R = max(h, radius * 2) * 3
 
     def light(kind, name, rgb, energy, loc):
@@ -290,7 +302,7 @@ def build_stage(objs, size=1024, samples=32, grass="#6FBF5F"):
     light("SUN", "Key", (1.0, 0.702, 0.42), 3.0, focus.location + Vector((math.sin(az) * R, -math.cos(az) * R, math.sin(el) * R)))
     rim = light("AREA", "Rim", (0.604, 0.847, 1.0), 120 * (R / 3) ** 2 / 9, focus.location + Vector((-R * 0.7, R * 0.7, R * 0.5))); rim.data.size = R * 0.5
 
-    r = max(radius * 1.35, h * 0.62)
+    r = max(radius * 1.2, h * 0.5)
     bpy.ops.mesh.primitive_cylinder_add(vertices=24, radius=r, depth=max(h * 0.08, 0.05), location=(centre.x, centre.y, lo.z - max(h * 0.04, 0.025)))
     disc = bpy.context.active_object; disc.name = "GrassDisc"
     mat = bpy.data.materials.new("GrassDisc"); mat.use_nodes = True
@@ -301,7 +313,7 @@ def build_stage(objs, size=1024, samples=32, grass="#6FBF5F"):
     cam_data = bpy.data.cameras.new("Cam"); cam_data.lens = 50
     cam = bpy.data.objects.new("Cam", cam_data); scn.collection.objects.link(cam); scn.camera = cam
     fov = 2 * math.atan(cam_data.sensor_width / (2 * cam_data.lens))
-    dist = max((h / 0.70) / (2 * math.tan(fov / 2)), radius * 2.6 / (2 * math.tan(fov / 2)))
+    dist = max((h / 0.60) / (2 * math.tan(fov / 2)), radius * 2.8 / (2 * math.tan(fov / 2)))
     a, e = math.radians(35), math.radians(14)
     cam.location = focus.location + Vector((math.sin(a) * math.cos(e) * dist, -math.cos(a) * math.cos(e) * dist, math.sin(e) * dist))
     c = cam.constraints.new("TRACK_TO"); c.target = focus; c.track_axis = "TRACK_NEGATIVE_Z"; c.up_axis = "UP_Y"
