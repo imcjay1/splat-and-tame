@@ -117,7 +117,7 @@ local function rawProgression(player: Player, path: string, level: number, level
 		return
 	end
 	safe("LogProgressionEvent", function()
-		rbx:LogProgressionEvent(player, path, (Enum :: any).AnalyticsProgressionStatus.Complete, level, levelName)
+		rbx:LogProgressionEvent(player, path, (Enum :: any).AnalyticsProgressionType.Complete, level, levelName)
 	end)
 end
 
