@@ -32,6 +32,7 @@ for _, file in {
 	"src/Client/Blaster/AimAssist.luau",
 	"src/Client/Blaster/Smoothing.luau",
 	"src/Client/Blaster/FxMath.luau",
+	"src/Client/Blaster/SfxLogic.luau",
 } do
 	t.test("pure: " .. file, function()
 		local source = fs.readFile(file)
