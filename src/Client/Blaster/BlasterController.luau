@@ -187,7 +187,9 @@ local highlights: { [Model]: Highlight } = {}
 -- A Highlight tinted with the painter's colour, fading in as the creature fills with paint.
 local function updateHighlight(model: Model)
 	local paint = model:GetAttribute(A.Paint)
-	if type(paint) ~= "number" or paint <= 0 or not model.Parent then
+	local tier = model:GetAttribute("FxTier")
+	local tint = AimAssist.shouldTint(if type(paint) == "number" then paint else nil, if type(tier) == "string" then tier else nil, model:GetAttribute("Revealed") == true)
+	if not tint or not model.Parent then
 		local h = highlights[model]
 		if h then
 			h:Destroy()
@@ -220,6 +222,9 @@ local function watchCreature(model: Instance)
 		if model == aimModel then
 			refreshMeter()
 		end
+	end)
+	model:GetAttributeChangedSignal("Revealed"):Connect(function()
+		updateHighlight(model)
 	end)
 	model:GetAttributeChangedSignal(A.PaintedBy):Connect(function()
 		updateHighlight(model)
@@ -257,10 +262,12 @@ local function updateAim()
 		local uid = model:GetAttribute(A.Uid)
 		if primary and type(uid) == "string" then
 			local reserved = model:GetAttribute(A.ReservedFor)
+			local revealed = model:GetAttribute("Revealed") == true
 			local paint = model:GetAttribute(A.Paint)
 			local island = model:GetAttribute(A.IslandId)
 			if
-				(reserved == nil or reserved == 0 or reserved == myId)
+				not revealed
+				and (reserved == nil or reserved == 0 or reserved == myId)
 				and (type(paint) ~= "number" or paint < 1)
 				and (type(island) ~= "string" or StateView.islandUnlocked(island))
 			then

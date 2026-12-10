@@ -690,6 +690,16 @@ local function stepFlights(now: number)
 	end
 end
 
+local forcedRare: { [number]: string } = {}
+
+-- Studio only: the player's next tame becomes this Mythic or Secret creature (full reveal path).
+function CreatureService.setForcedRare(userId: number, creatureId: string?)
+	if not RunService:IsStudio() then
+		return
+	end
+	forcedRare[userId] = creatureId
+end
+
 local warnedMissingTemplate: { [string]: boolean } = {}
 
 -- Replaces the shot model with the rolled Mythic or Secret species at the same pivot, with a 0.3 s
@@ -726,7 +736,8 @@ local function swapToRolled(live: Live, plan: TameLogic.Plan, rarityDef: any): b
 		model:SetAttribute(A.Uid, live.uid)
 		model:SetAttribute(A.CreatureId, def.id)
 		model:SetAttribute(A.Rarity, plan.rarity)
-		model:SetAttribute(A.Paint, 1)
+		model:SetAttribute(A.Paint, 0) -- no paint tint on a revealed rare; Revealed keeps it unaimable
+		model:SetAttribute("Revealed", true)
 		model:SetAttribute(A.PaintedBy, 0)
 		model:SetAttribute(A.IslandId, live.islandId)
 		model:SetAttribute(A.IsFlock, live.isFlock)
@@ -818,7 +829,10 @@ local function tame(player: Player, live: Live)
 		live.paint = 0.9
 		return
 	end
-	local plan = planOrErr :: TameLogic.Plan
+	local plan = TameLogic.applyForced(planOrErr :: TameLogic.Plan, forcedRare[player.UserId], Config.Creatures, function(rarity: string): number
+		return Rolls.oddsOneIn(Config.Rarities, rarity, live.available, luck)
+	end)
+	forcedRare[player.UserId] = nil
 	local source = if live.isFlock then "Flock" elseif live.source == "FirstTame" then "Tag" else live.source
 	local ok2, result = pcall(DataService.grantTame, player, {
 		creatureId = plan.creatureId,
@@ -875,6 +889,8 @@ local function tame(player: Player, live: Live)
 		local window = MotionLogic.revealWindow(rarityDef.cinematicSeconds)
 		swapToRolled(live, plan, rarityDef)
 		live.model:SetAttribute("RevealSeconds", window)
+		live.model:SetAttribute("Revealed", true)
+		live.model:SetAttribute(A.Paint, 0)
 		live.model:SetAttribute("RevealAt", serverNow())
 		-- tagged so every client's FX (aura, trails, accents) tracks the new model; Paint 1 keeps it unaimable
 		CollectionService:AddTag(live.model, World.Tags.LiveCreature)
