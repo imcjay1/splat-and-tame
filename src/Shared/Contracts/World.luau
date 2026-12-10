@@ -78,6 +78,8 @@ World.ModelFxAttributes = {
 	AuraColour = "AuraColour", -- Color3: soft particle haze around the body + PointLight
 	TrailColour = "TrailColour", -- Color3: trail while moving
 	FxTier = "FxTier", -- "Legendary" | "Mythic" | "Secret" (budget: Legendary 60, Mythic 200, Secret 200 live particles)
+	InPen = "InPen", -- boolean: model is a pen display copy (footprint capped to 7 studs)
+	AuraStrength = "AuraStrength", -- number 0..1: scale aura rate, light and trail (pen copies 0.25)
 }
 
 -- Client-only model attributes (never set by the server; a client may set them on its local view)
