@@ -13,11 +13,14 @@ Tag sky creatures with a paint blaster, they live on your island and earn coins,
 | Economy and data | `src/Server/Data`, `src/Shared/Config`, `src/Shared/Logic` (pure shared maths: rolls, luck, costs, income) |
 | Creatures and combat | `src/Server/Creatures`, `src/Client/Blaster` |
 | Interface | `src/Client/UI` |
+| World VFX (overhaul builder D) | `src/Client/Blaster` (shared with Creatures, coordinate via orchestrator), `src/Client/Ambient` |
 | Monetisation and analytics | `src/Server/Commerce`, `src/Server/Analytics` |
 | Art lead | `assets/` |
 | Independent tester | reads everything, writes only `qa/` |
 
 Anything you need outside your folders goes to the orchestrator as a written request. Never edit another role's files.
+
+UI and VFX visual work follows `docs/ui_vfx_spec.md`; all UI motion goes through `src/Client/UI/Motion.luau`.
 
 ## How work flows
 1. Each builder works on its own branch: `econ/...`, `creatures/...`, `ui/...`, `commerce/...`, `art/...`.
