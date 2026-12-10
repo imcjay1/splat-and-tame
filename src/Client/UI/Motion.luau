@@ -1243,6 +1243,9 @@ function Motion.shine(frame: GuiObject, opts: { period: number?, angle: number?,
 		return doneHandle()
 	end
 	local layer: any = Ui().shineLayer(frame)
+	if not layer then
+		return doneHandle() -- no safe place for the overlay (face and parent both lay out children)
+	end
 	local grad: UIGradient = layer.Shine.ShineGradient
 	grad.Rotation = o.angle or Theme.recipes.shine.rotation
 	local from, to = Theme.recipes.shine.from, Theme.recipes.shine.to

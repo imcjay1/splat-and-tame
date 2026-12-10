@@ -160,10 +160,14 @@ local function ensureGui()
 	ui.cardFace = Ui.gradient(card, Theme.colours.surfaceTop, Theme.colours.panel, 90)
 	ui.cardStroke = Ui.stroke(card, Theme.stroke.heavy, Theme.colours.ink)
 	ui.cardStroke.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
-	Ui.make("UIListLayout", { FillDirection = Enum.FillDirection.Vertical, HorizontalAlignment = Enum.HorizontalAlignment.Center, Padding = UDim.new(0, 2), SortOrder = Enum.SortOrder.LayoutOrder }, card)
-	Ui.make("UIPadding", { PaddingTop = UDim.new(0, 12), PaddingBottom = UDim.new(0, 14), PaddingLeft = UDim.new(0, 10), PaddingRight = UDim.new(0, 10) }, card)
+	-- The list layout lives on an inner Content frame, never on the card itself: Ui.shineLayer (and any other overlay)
+	-- parented into a layout container becomes a list row and inflates it (QA 10 Dec issue 1).
+	local content = Ui.make("Frame", { Name = "Content", BackgroundTransparency = 1, BorderSizePixel = 0, AutomaticSize = Enum.AutomaticSize.Y, Size = UDim2.fromScale(1, 0), Active = false }, card)
+	Ui.make("UIListLayout", { FillDirection = Enum.FillDirection.Vertical, HorizontalAlignment = Enum.HorizontalAlignment.Center, Padding = UDim.new(0, 2), SortOrder = Enum.SortOrder.LayoutOrder }, content)
+	Ui.make("UIPadding", { PaddingTop = UDim.new(0, 12), PaddingBottom = UDim.new(0, 14), PaddingLeft = UDim.new(0, 10), PaddingRight = UDim.new(0, 10) }, content)
+	ui.cardContent = content
 	local function row(name: string, order: number, h: number, size: number): TextLabel
-		local l = Ui.text({ text = "", Name = name, size = size, Size = UDim2.new(1, 0, 0, h), strokeThickness = 3 }, card)
+		local l = Ui.text({ text = "", Name = name, size = size, Size = UDim2.new(1, 0, 0, h), strokeThickness = 3 }, content)
 		l.LayoutOrder = order
 		l.TextScaled = true
 		Ui.make("UITextSizeConstraint", { MaxTextSize = size, MinTextSize = 11 }, l)
@@ -171,11 +175,11 @@ local function ensureGui()
 	end
 	ui.card = card
 	-- icon box: the icon sits inside a fixed holder so Motion.pop scales it from its centre
-	local iconBox = Ui.make("Frame", { Name = "IconBox", BackgroundTransparency = 1, Size = UDim2.fromOffset(120, 120), LayoutOrder = 0, Visible = false }, card)
+	local iconBox = Ui.make("Frame", { Name = "IconBox", BackgroundTransparency = 1, Size = UDim2.fromOffset(120, 120), LayoutOrder = 0, Visible = false }, content)
 	ui.cardIconBox = iconBox
 	ui.cardIcon = Ui.make("ImageLabel", { Name = "Icon", BackgroundTransparency = 1, BorderSizePixel = 0, ScaleType = Enum.ScaleType.Fit, Size = UDim2.fromScale(1, 1), AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5) }, iconBox)
 	-- tier word: ink stroke, gradient fill and a dark plate, so SECRET reads on the dark card (QA test 2 issue 7)
-	ui.tierWord = TierWord.build(card, { Name = "Tier", size = 26, Size = UDim2.new(1, 0, 0, 40), LayoutOrder = 1 })
+	ui.tierWord = TierWord.build(content, { Name = "Tier", size = 26, Size = UDim2.new(1, 0, 0, 40), LayoutOrder = 1 })
 	ui.tier = ui.tierWord.label
 	ui.name = row("Name", 2, 44, 40)
 	ui.finish = row("Finish", 3, 24, 22)
@@ -320,6 +324,18 @@ local function confettiPalette(rank: number, rarityId: string): { number }
 	return { Theme.grad.good.top, 0xFFFFFF }
 end
 
+-- Drops every shine layer a previous reveal left on or beside the card, so each reveal starts from a clean card.
+local function resetCardShine()
+	for _, host in { ui.card, ui.cardHolder } do
+		for _, c in host:GetChildren() do
+			if string.sub(c.Name, 1, 10) == "ShineLayer" then
+				c:Destroy()
+			end
+		end
+	end
+	ui.card.Size = UDim2.fromScale(1, 0)
+end
+
 local function setCard(result: any, rarity: any, plan: any, preset: Celebration.Preset)
 	local def = Config.CreatureById[result.creatureId]
 	local finish = Config.FinishById[result.finish]
@@ -393,6 +409,7 @@ local function setCard(result: any, rarity: any, plan: any, preset: Celebration.
 		end
 	end
 	ui.card.GroupTransparency = 0
+	resetCardShine()
 end
 
 local function runOne(item: CinematicQueue.Item)
@@ -580,6 +597,7 @@ local function runOne(item: CinematicQueue.Item)
 			bolt.Visible = false
 		end
 		Motion.cancelAll(ui.card)
+		resetCardShine()
 	end
 	activeCleanup = cleanup
 

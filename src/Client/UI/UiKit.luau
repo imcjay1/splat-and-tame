@@ -14,6 +14,7 @@ local Motion = require(script.Parent.Motion)
 local Theme = require(script.Parent.Theme)
 local CreatureIcon = require(script.Parent.CreatureIcon)
 local IconShapes = require(script.Parent.IconShapes)
+local ShinePlacement = require(script.Parent.ShinePlacement)
 
 local Ui = {}
 
@@ -210,16 +211,36 @@ function Ui.gloss(face: GuiObject, radius: number): Frame
 	return g
 end
 
+local function childClasses(inst: Instance): { string }
+	local out: { string } = {}
+	for _, c in inst:GetChildren() do
+		table.insert(out, c.ClassName)
+	end
+	return out
+end
+
+-- True when `inst` lays out its children (a layout object is among them).
+function Ui.hasLayout(inst: Instance?): boolean
+	return inst ~= nil and ShinePlacement.hasLayout(childClasses(inst))
+end
+
 -- Clipping container holding a white band with the shine gradient. Motion.shine drives ShineGradient.Offset.
 -- Rounded clipping only works inside a CanvasGroup; elsewhere the layer is inset by half the radius.
-function Ui.shineLayer(face: GuiObject): Frame
-	local existing = face:FindFirstChild("ShineLayer")
-	if existing then
+-- A layer parented into a layout container becomes a layout row and inflates it, so a face that lays out its
+-- children gets the layer as a sibling overlay (same box, kept in step), and returns nil if the parent lays out too.
+function Ui.shineLayer(face: GuiObject): Frame?
+	local existing = face:FindFirstChild("ShineLayer") or (if face.Parent then face.Parent:FindFirstChild("ShineLayer_" .. face.Name) else nil)
+	if existing and existing:IsA("GuiObject") then
 		return existing :: Frame
 	end
 	local corner = face:FindFirstChildOfClass("UICorner")
 	local r = if corner and corner.CornerRadius.Offset > 0 then corner.CornerRadius.Offset elseif corner then 12 else 0
 	local inset = if face:IsA("CanvasGroup") then 0 else math.floor(r / 2)
+	local parentInst = face.Parent
+	local where = ShinePlacement.decide(Ui.hasLayout(face), Ui.hasLayout(parentInst))
+	if where == "none" or (where == "sibling" and not (parentInst and parentInst:IsA("GuiObject"))) then
+		return nil
+	end
 	local layer = Ui.make("Frame", {
 		Name = "ShineLayer",
 		BackgroundTransparency = 1,
@@ -228,7 +249,28 @@ function Ui.shineLayer(face: GuiObject): Frame
 		Position = UDim2.fromOffset(inset, inset),
 		Size = UDim2.new(1, -inset * 2, 1, -inset * 2),
 		ZIndex = 3,
-	}, face)
+	}, if where == "inside" then face else nil)
+	if where == "sibling" then
+		local host = parentInst :: GuiObject
+		layer.Name = "ShineLayer_" .. face.Name
+		layer:SetAttribute("ShineFor", face.Name)
+		layer.ZIndex = face.ZIndex + 1
+		local function sync()
+			if not face.Parent then
+				return
+			end
+			local p = face.AbsolutePosition - host.AbsolutePosition
+			layer.Position = UDim2.fromOffset(p.X + inset, p.Y + inset)
+			layer.Size = UDim2.fromOffset(math.max(0, face.AbsoluteSize.X - inset * 2), math.max(0, face.AbsoluteSize.Y - inset * 2))
+		end
+		sync()
+		face:GetPropertyChangedSignal("AbsoluteSize"):Connect(sync)
+		face:GetPropertyChangedSignal("AbsolutePosition"):Connect(sync)
+		face.Destroying:Connect(function()
+			layer:Destroy()
+		end)
+		layer.Parent = host
+	end
 	local band = Ui.make("Frame", {
 		Name = "Shine",
 		Size = UDim2.fromScale(1, 1),
