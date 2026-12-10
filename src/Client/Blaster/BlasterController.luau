@@ -25,6 +25,8 @@ local AimAssist = require(script.Parent.AimAssist)
 local StateView = require(script.Parent.StateView)
 local Effects = require(script.Parent.Effects)
 local PoseSmoother = require(script.Parent.PoseSmoother)
+local RingPulse = require(script.Parent.RingPulse)
+local FlockFx = require(script.Parent.FlockFx)
 
 local A = World.CreatureAttributes
 local player = Players.LocalPlayer
@@ -423,6 +425,8 @@ function BlasterController.start()
 	StateView.start()
 	Effects.start()
 	PoseSmoother.start()
+	RingPulse.start()
+	FlockFx.start()
 
 	UserInputService.InputBegan:Connect(onInputBegan)
 	UserInputService.InputChanged:Connect(onInputChanged)

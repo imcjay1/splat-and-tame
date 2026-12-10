@@ -12,6 +12,8 @@ local World = require(Shared:WaitForChild("Contracts"):WaitForChild("World")) ::
 local Zones = require(script.Parent.Zones)
 local Steering = require(script.Parent.Steering)
 local CreatureModels = require(script.Parent.CreatureModels)
+local VoxelKitAdapter = require(script.Parent.VoxelKitAdapter)
+local MotionLogic = require(script.Parent.MotionLogic)
 
 local MAX_SHOWN = 24
 local BUCKETS = 6 -- each pen creature updates every 6th frame (about 10 Hz)
@@ -33,6 +35,8 @@ type Entity = {
 	airborne: boolean,
 	phase: number,
 	lastT: number,
+	motion: string?,
+	motionSpeed: number,
 }
 
 type PlayerPen = { folder: Folder, entities: { [string]: Entity }, list: { Entity }, zones: { Zones.Zone }, topY: number }
@@ -106,14 +110,15 @@ local function add(pen: PlayerPen, owned: any)
 		return
 	end
 	local rarity = Config.RarityById[owned.rarity] or Config.RarityById[def.rarity]
-	local scale = math.min(PEN_SCALE_CAP, PEN_SCALE * rarity.scale)
+	local scale = math.min(PEN_SCALE_CAP, PEN_SCALE * rarity.scale * VoxelKitAdapter.defaultScale(def.id))
 	local model = CreatureModels.build(def, rarity, scale)
 	model:SetAttribute("PenUid", owned.uid)
 	model:SetAttribute("Rarity", owned.rarity)
 	model:SetAttribute("Finish", owned.finish)
 	local prepared = CreatureModels.measure(model)
 	local x, _, z = Zones.sample(pen.zones, rand, prepared.radius + 1)
-	local airborne = def.movement ~= "Walk"
+	-- pack models hover by their own RestHover; only other non-walkers are lifted here
+	local airborne = def.movement ~= "Walk" and not VoxelKitAdapter.isPackModel(model)
 	local y = pen.topY + prepared.footOffset + (if airborne then 4 + rand() * 3 else 0.05)
 	model:PivotTo(CFrame.new(x, y, z))
 	model.Parent = pen.folder
@@ -136,6 +141,8 @@ local function add(pen: PlayerPen, owned: any)
 		airborne = airborne,
 		phase = rand() * 6.28,
 		lastT = os.clock(),
+		motion = nil,
+		motionSpeed = 0,
 	}
 	e.st.mode = "Idle"
 	e.st.wait = rand() * 2
@@ -194,7 +201,17 @@ function PenDisplay.step(frame: number)
 			i += BUCKETS
 			local dt = math.min(now - e.lastT, 0.5)
 			e.lastT = now
+			local px, pz = e.st.x, e.st.z
 			local moved = Steering.step(e.st, dt, e.params, noThreats, 0, e.zones, rand, Zones)
+			if dt > 0 then
+				local mx, mz = e.st.x - px, e.st.z - pz
+				local speed = math.sqrt(mx * mx + mz * mz) / dt
+				local motion = MotionLogic.motionFor(speed, e.params.walkSpeed)
+				if MotionLogic.needsUpdate(e.motion, e.motionSpeed, motion, speed) then
+					e.motion, e.motionSpeed = motion, speed
+					VoxelKitAdapter.setMotion(e.model, motion, speed)
+				end
+			end
 			local y = e.baseY
 			if e.airborne then
 				y += math.sin(now * 1.5 + e.phase) * 0.6

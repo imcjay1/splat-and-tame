@@ -14,4 +14,9 @@ function Smoothing.shouldSnap(distance: number, snapDistance: number): boolean
 	return distance > snapDistance
 end
 
+-- Gentle 0..1 wave mapped onto [lo, hi]; used for the reserved ring's glow.
+function Smoothing.pulse(t: number, lo: number, hi: number, rate: number): number
+	return lo + (hi - lo) * (0.5 + 0.5 * math.sin(t * rate))
+end
+
 return Smoothing

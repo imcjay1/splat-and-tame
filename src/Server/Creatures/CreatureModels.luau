@@ -4,6 +4,8 @@
 
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
+local MotionLogic = require(script.Parent.MotionLogic)
+
 local CreatureModels = {}
 
 export type Prepared = {
@@ -96,10 +98,14 @@ function CreatureModels.measure(model: Model): Prepared
 	local root = model.PrimaryPart :: BasePart
 	local pivot = model:GetPivot()
 	local bbCF, bbSize = model:GetBoundingBox()
+	local foot = pivot.Position.Y - (bbCF.Position.Y - bbSize.Y * 0.5)
+	if model:HasTag("VoxelAnimal") or model:GetAttribute("RestHover") ~= nil then
+		foot = 0 -- pack templates put the pivot on the ground; a hovering body must not push it down
+	end
 	return {
 		model = model,
 		root = root,
-		footOffset = pivot.Position.Y - (bbCF.Position.Y - bbSize.Y * 0.5),
+		footOffset = foot,
 		centreOffset = bbCF.Position.Y - pivot.Position.Y,
 		radius = math.max(bbSize.X, bbSize.Z) * 0.5,
 		height = bbSize.Y,
@@ -124,27 +130,36 @@ function CreatureModels.rig(model: Model, root: BasePart)
 	root.Anchored = true
 end
 
--- Glowing ring on the ground under a reserved creature (first-tame marker).
-function CreatureModels.addRing(root: BasePart, footOffset: number, colour: Color3, diameter: number)
-	local ring = Instance.new("Part")
-	ring.Name = "ReservedRing"
-	ring.Shape = Enum.PartType.Cylinder
-	ring.Size = Vector3.new(0.25, diameter, diameter)
-	ring.Material = Enum.Material.Neon
-	ring.Color = colour
-	ring.Transparency = 0.3
-	ring.CanCollide = false
-	ring.CanTouch = false
-	ring.CanQuery = false
-	ring.Massless = true
-	ring.Anchored = true
-	ring.CFrame = root.CFrame * CFrame.new(0, -footOffset + 0.15, 0) * CFrame.Angles(0, 0, math.pi / 2)
-	ring.Parent = root.Parent
-	local weld = Instance.new("WeldConstraint")
-	weld.Part0 = root
-	weld.Part1 = ring
-	weld.Parent = ring
-	ring.Anchored = false
+-- Glowing ring under a reserved creature (first-tame marker): a circle of small Neon blocks in the
+-- island accent colour, welded to the root. The model gets attribute ReservedRing = true and the
+-- client pulses the blocks' transparency (see Client/Blaster/RingPulse), so the server never animates it.
+function CreatureModels.addRing(model: Model, root: BasePart, footOffset: number, colour: Color3, radius: number)
+	local ringModel = Instance.new("Model")
+	ringModel.Name = "ReservedRing"
+	local pts = MotionLogic.ringPoints(14, radius)
+	for i, p in pts do
+		local block = Instance.new("Part")
+		block.Name = "RingBlock" .. i
+		block.Size = Vector3.new(1.1, 0.35, 1.1)
+		block.Material = Enum.Material.Neon
+		block.Color = colour
+		block.Transparency = 0.2
+		block.CanCollide = false
+		block.CanTouch = false
+		block.CanQuery = false
+		block.CastShadow = false
+		block.Massless = true
+		block.Anchored = true
+		block.CFrame = root.CFrame * CFrame.new(p.x, -footOffset + 0.2, p.z) * CFrame.Angles(0, p.yaw, 0)
+		block.Parent = ringModel
+		local weld = Instance.new("WeldConstraint")
+		weld.Part0 = root
+		weld.Part1 = block
+		weld.Parent = block
+		block.Anchored = false
+	end
+	ringModel.Parent = model
+	model:SetAttribute("ReservedRing", true)
 end
 
 return CreatureModels

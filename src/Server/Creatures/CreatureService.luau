@@ -33,6 +33,9 @@ local SpawnLogic = require(script.Parent.SpawnLogic)
 local CreatureModels = require(script.Parent.CreatureModels)
 local BlasterRig = require(script.Parent.BlasterRig)
 local PenDisplay = require(script.Parent.PenDisplay)
+local VoxelKitAdapter = require(script.Parent.VoxelKitAdapter)
+local MotionLogic = require(script.Parent.MotionLogic)
+local PathLogic = require(script.Parent.PathLogic)
 
 local A = World.CreatureAttributes
 local ECON = Config.Economy
@@ -52,6 +55,11 @@ local PITY_LIFETIME = 180
 local MAINTAIN_EVERY = 2
 local FLY_VERTICAL_SPEED = 3
 local LURE_WEIGHTS = FLOCK.rarityWeights
+local MAX_OUTLINES = 24 -- Roblox Highlight budget is about 31 per client; the paint tint uses a few
+local FLOCK_SPEED = 16 -- studs per second along the sweep
+local FLOCK_ALTITUDE = 12 -- studs above the highest reference ground
+local FLOCK_HEIGHT_VAR = 8
+local OUTLINE_MIN_RANK = 5 -- Legendary and above
 
 local CreatureService = {}
 
@@ -96,6 +104,13 @@ type Live = {
 	expireAt: number?,
 	tamed: boolean,
 	available: { string },
+	hoverHeight: number, -- extra lift for Hover creatures; 0 for pack models (their body already hovers)
+	motion: string?, -- last motion sent to the animation kit
+	motionSpeed: number,
+	outlined: boolean,
+	path: { PathLogic.Point }?, -- flock flight path
+	walker: PathLogic.Walker?,
+	pathSpeed: number,
 }
 
 type Flight = { model: Model, root: BasePart, p0: Vector3, p1: Vector3, p2: Vector3, t0: number, dur: number }
@@ -117,6 +132,7 @@ local threats: { Steering.Threat } = {}
 local flock: FlockClock.State
 local flockTamed: { [number]: number } = {}
 local counter = 0
+local outlineCount = 0
 local started = false
 local frame = 0
 local lastMaintain = 0
@@ -306,6 +322,8 @@ type SpawnOpts = {
 	lifetime: number?,
 	startX: number?,
 	startZ: number?,
+	path: { PathLogic.Point }?,
+	pathSpeed: number?,
 }
 
 local function addLive(live: Live)
@@ -325,6 +343,13 @@ local function removeLive(live: Live, destroyModel: boolean)
 		liveList[last] = nil
 	end
 	CollectionService:RemoveTag(live.model, World.Tags.LiveCreature)
+	if live.outlined then
+		live.outlined = false
+		outlineCount -= 1
+		if not destroyModel then
+			VoxelKitAdapter.setOutline(live.model, false)
+		end
+	end
 	if live.island then
 		local isl = live.island
 		isl.alive = math.max(0, isl.alive - 1)
@@ -340,7 +365,8 @@ local function spawnCreature(o: SpawnOpts): Live?
 		return nil
 	end
 	local rarityDef = Config.RarityById[o.def.rarity]
-	local model = CreatureModels.build(o.def, rarityDef, rarityDef.scale)
+	local modelScale = rarityDef.scale * VoxelKitAdapter.defaultScale(o.def.id)
+	local model = CreatureModels.build(o.def, rarityDef, modelScale)
 	if not model.PrimaryPart then
 		model:Destroy()
 		return nil
@@ -360,11 +386,20 @@ local function spawnCreature(o: SpawnOpts): Live?
 		end
 	end
 	local movement = o.def.movement
+	local packModel = VoxelKitAdapter.isPackModel(model)
+	-- pack models hover by their own RestHover (the body sits above the ground-level root);
+	-- other Hover creatures are lifted by the server
+	local hoverHeight = if packModel then 0 else 3
 	local y = ground + prepared.footOffset
 	if movement == "Hover" then
-		y += 3
+		y += hoverHeight
 	elseif movement == "Fly" then
 		y = zy
+	end
+	local walker: PathLogic.Walker? = nil
+	if o.path then
+		walker = PathLogic.newWalker(o.path, rand)
+		x, y, z = PathLogic.advance(walker :: PathLogic.Walker, o.path, rand() * 40)
 	end
 
 	local uid = nextUid()
@@ -382,7 +417,10 @@ local function spawnCreature(o: SpawnOpts): Live?
 	model.Parent = creaturesFolder
 	CreatureModels.rig(model, prepared.root)
 	if o.ring then
-		CreatureModels.addRing(prepared.root, prepared.footOffset, CreatureModels.colour3(rarityDef.colour), prepared.radius * 3 + 3)
+		-- island accent colour; the client pulses it (ReservedRing attribute)
+		local island = Config.IslandById[o.islandId]
+		local accent = if island and island.palette[2] then island.palette[2] else rarityDef.colour
+		CreatureModels.addRing(model, prepared.root, prepared.footOffset, CreatureModels.colour3(accent), prepared.radius * 1.6 + 2.2)
 	end
 
 	local now = os.clock()
@@ -422,9 +460,23 @@ local function spawnCreature(o: SpawnOpts): Live?
 		expireAt = if o.lifetime then now + o.lifetime else nil,
 		tamed = false,
 		available = o.available,
+		hoverHeight = hoverHeight,
+		motion = nil,
+		motionSpeed = 0,
+		outlined = false,
+		path = o.path,
+		walker = walker,
+		pathSpeed = o.pathSpeed or FLOCK_SPEED,
 	}
 	CollectionService:AddTag(model, World.Tags.LiveCreature)
 	addLive(live)
+	-- one-off spawn clip, and an outline for the creatures worth spotting (flock, Legendary and up)
+	VoxelKitAdapter.play(model, "Spawn", false)
+	if (o.isFlock or rarityDef.rank >= OUTLINE_MIN_RANK) and outlineCount < MAX_OUTLINES then
+		live.outlined = true
+		outlineCount += 1
+		VoxelKitAdapter.setOutline(model, true)
+	end
 	if o.island then
 		o.island.alive += 1
 	end
@@ -692,6 +744,7 @@ local function tame(player: Player, live: Live)
 		local islandsCfg = Config.IslandById.Storm
 		Net.fireAll("Announcement", Events.Announcements.SkyTakeover, {
 			userId = player.UserId,
+			displayName = player.DisplayName,
 			creatureId = plan.creatureId,
 			palette = SECRET_PALETTES[plan.creatureId] or islandsCfg.palette,
 			duration = rarityDef.cinematicSeconds + 1,
@@ -706,7 +759,13 @@ local function tame(player: Player, live: Live)
 	end
 
 	removeLive(live, false)
-	launchBubble(live, player)
+	-- a short Celebrate clip, then the bubble; without the kit the bubble goes straight away
+	local celebrate = VoxelKitAdapter.play(live.model, "Celebrate", false)
+	if celebrate > 0 then
+		task.delay(math.min(celebrate, 1.0), launchBubble, live, player)
+	else
+		launchBubble(live, player)
+	end
 end
 
 -------------------------------------------------------------------------------- shots
@@ -791,7 +850,7 @@ local function onFireShot(player: Player, origin: Vector3, direction: Vector3, t
 	end
 
 	local target = aimPoint(live)
-	local speed = live.params.walkSpeed
+	local speed = if live.path then live.pathSpeed else live.params.walkSpeed
 	local reason = ShotMath.validate({
 		ox = origin.X, oy = origin.Y, oz = origin.Z,
 		rx = root.Position.X, ry = root.Position.Y, rz = root.Position.Z,
@@ -844,10 +903,37 @@ local function onFireShot(player: Player, origin: Vector3, direction: Vector3, t
 end
 
 -------------------------------------------------------------------------------- movement loop
+local function updateMotion(c: Live, speed: number)
+	local motion = MotionLogic.motionFor(speed, c.params.walkSpeed)
+	if MotionLogic.needsUpdate(c.motion, c.motionSpeed, motion, speed) then
+		c.motion, c.motionSpeed = motion, speed
+		VoxelKitAdapter.setMotion(c.model, motion, speed)
+	end
+end
+
+-- Golden Flock members follow their sweep instead of wandering.
+local function updatePath(c: Live, dt: number)
+	local path, walker = c.path :: { PathLogic.Point }, c.walker :: PathLogic.Walker
+	local st = c.st
+	local x, y, z, dx, dz = PathLogic.advance(walker, path, c.pathSpeed * dt)
+	st.x, st.z = x, z
+	c.y = y + math.sin(os.clock() * 2 + c.phase) * 0.4
+	if dx ~= 0 or dz ~= 0 then
+		st.yaw = Steering.angleLerp(st.yaw, math.atan2(-dx, -dz), 4 * dt)
+	end
+	c.root.CFrame = CFrame.new(x, c.y, z) * CFrame.Angles(0, st.yaw, 0)
+	updateMotion(c, c.pathSpeed)
+end
+
 local function updateCreature(c: Live, now: number)
 	local dt = math.min(now - c.lastT, 0.5)
 	c.lastT = now
 	local st = c.st
+
+	if c.path then
+		updatePath(c, dt)
+		return
+	end
 
 	-- painters near enough to matter become threats
 	local n = 0
@@ -866,7 +952,12 @@ local function updateCreature(c: Live, now: number)
 		end
 	end
 
+	local px, pz = st.x, st.z
 	local moved = Steering.step(st, dt, c.params, threats, n, c.zones, rand, Zones)
+	if dt > 0 then
+		local mx, mz = st.x - px, st.z - pz
+		updateMotion(c, math.sqrt(mx * mx + mz * mz) / dt)
+	end
 
 	local movement = c.def.movement
 	local y = c.y
@@ -884,8 +975,8 @@ local function updateCreature(c: Live, now: number)
 			c.groundY = groundAt(st.x, Zones.topY(zn), st.z, Zones.floorY(zn))
 		end
 		local target = c.groundY + c.footOffset
-		if movement == "Hover" then
-			target += 3 + math.sin(now * 2 + c.phase) * 0.5
+		if movement == "Hover" and c.hoverHeight > 0 then
+			target += c.hoverHeight + math.sin(now * 2 + c.phase) * 0.5
 			moved = true
 		end
 		local newY = y + (target - y) * math.min(1, dt * 8)
@@ -952,6 +1043,33 @@ local function broadcastFlock(to: Player?)
 	end
 end
 
+-- Area the flock sweeps: the Meadow spawn zones plus every plot, so players near their pens and on
+-- the hub all get a flyover. Returns minX, maxX, minZ, maxZ, referenceGroundY (nil without Meadow).
+local function hubBounds(): (number?, number?, number?, number?, number?)
+	local minX, maxX, minZ, maxZ, refY = math.huge, -math.huge, math.huge, -math.huge, -math.huge
+	local function include(pos: Vector3, halfX: number, halfZ: number)
+		minX, maxX = math.min(minX, pos.X - halfX), math.max(maxX, pos.X + halfX)
+		minZ, maxZ = math.min(minZ, pos.Z - halfZ), math.max(maxZ, pos.Z + halfZ)
+		refY = math.max(refY, pos.Y)
+	end
+	local meadow = islands.Meadow
+	if not meadow or #meadow.zones == 0 then
+		return nil, nil, nil, nil, nil
+	end
+	for _, z in meadow.zones do
+		include(Vector3.new(z.cx, Zones.floorY(z), z.cz), z.hx, z.hz)
+	end
+	local plots = Workspace:FindFirstChild(World.Folders.Plots)
+	if plots then
+		for _, plot in plots:GetChildren() do
+			if plot:IsA("Model") then
+				include(plot:GetPivot().Position, 10, 10)
+			end
+		end
+	end
+	return minX - 10, maxX + 10, minZ - 10, maxZ + 10, refY
+end
+
 local function spawnFlock(): number
 	-- islands at least one player can reach; a flock creature on a locked island stays untouchable for others
 	local reachable: { IslandState } = {}
@@ -967,6 +1085,7 @@ local function spawnFlock(): number
 	end
 	local count = SpawnLogic.flockCount(#Players:GetPlayers(), FLOCK.perPlayer, FLOCK.minCount, FLOCK.maxCount)
 	local spawned = 0
+	local hMinX, hMaxX, hMinZ, hMaxZ, hRefY = hubBounds()
 	for _ = 1, count do
 		local weights = table.clone(FLOCK.rarityWeights)
 		local chosen: IslandState? = nil
@@ -991,9 +1110,16 @@ local function spawnFlock(): number
 		if chosen and rarity then
 			local def = Config.CreatureById[Rolls.pickSpecies(Config.Creatures, chosen.id, rarity, rand)]
 			if def then
+				-- they cross the Meadow hub and the plots, so every player can reach them: the lock check
+				-- uses Meadow even when the species belongs to a higher island
+				local path: { PathLogic.Point }? = nil
+				if hMinX and hMaxX and hMinZ and hMaxZ and hRefY then
+					path = PathLogic.sweep(hMinX, hMaxX, hMinZ, hMaxZ, hRefY + FLOCK_ALTITUDE, FLOCK_HEIGHT_VAR, 8, rand() * 6.28, rand() < 0.5)
+				end
 				local live = spawnCreature({
-					def = def, islandId = chosen.id, island = nil, zones = chosen.zones, available = chosen.available,
-					isFlock = true, reservedFor = 0, source = "Flock", speedMul = 1.2, ring = false,
+					def = def, islandId = if path then "Meadow" else chosen.id, island = nil, zones = chosen.zones,
+					available = chosen.available, isFlock = true, reservedFor = 0, source = "Flock", speedMul = 1.2,
+					ring = false, path = path, pathSpeed = FLOCK_SPEED * (0.85 + rand() * 0.3),
 				})
 				if live then
 					spawned += 1
