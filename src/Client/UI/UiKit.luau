@@ -499,7 +499,18 @@ function Ui.fitLine(label: any, minSize: number, maxSize: number, fontToken: str
 		if w < 1 then
 			return
 		end
-		local size = Theme.fitSize(label.Text, w, label:GetAttribute("FitMin") or minSize, label:GetAttribute("FitMax") or maxSize, fontToken)
+		local lo: number = label:GetAttribute("FitMin") or minSize
+		local hi: number = label:GetAttribute("FitMax") or maxSize
+		-- measure the real glyphs: TextBounds and AbsoluteSize are both in screen px, so any UIScale cancels out
+		-- (the per-font estimate alone under-sized labels by about a third in Studio)
+		label.TextSize = hi
+		local tb = label.TextBounds.X
+		local size: number
+		if tb > 0 then
+			size = if tb <= w - 2 then hi else math.clamp(math.floor(hi * (w - 2) / tb), math.min(lo, hi), hi)
+		else
+			size = Theme.fitSize(label.Text, w, lo, hi, fontToken)
+		end
 		if label.TextSize ~= size then
 			label.TextSize = size
 		end
@@ -507,6 +518,7 @@ function Ui.fitLine(label: any, minSize: number, maxSize: number, fontToken: str
 	label:GetPropertyChangedSignal("Text"):Connect(refit)
 	label:GetPropertyChangedSignal("AbsoluteSize"):Connect(refit)
 	label:GetAttributeChangedSignal("FitMax"):Connect(refit)
+	task.delay(1, refit) -- again once the font has streamed in (TextBounds change with the real glyphs)
 	label.TextSize = maxSize
 	refit()
 end

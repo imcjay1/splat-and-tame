@@ -35,7 +35,10 @@ function IntroLoader.list(): { string }
 		local id = (Sounds.ids :: any)[key]
 		if type(id) == "string" and id ~= "" and not seen[id] then
 			seen[id] = true
-			table.insert(out, id)
+			-- a bare id string preloads as an image ("Asset type does not match"): hand over a Sound instance
+			local snd = Instance.new("Sound")
+			snd.SoundId = id
+			table.insert(out, snd :: any)
 		end
 	end
 	return out

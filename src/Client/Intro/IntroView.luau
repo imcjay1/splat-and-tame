@@ -100,11 +100,13 @@ function IntroView.new(playerGui: Instance, kind: string): View
 	local lineBottom = wordmark(fit, Copy.titleBottom, 56, "buttonAlt", 108)
 
 	local studio: any = Ui.text({ Name = "Studio", text = Copy.studio, font = "heavy", size = 14, colour = C.white, Size = UDim2.fromOffset(300, 22), AnchorPoint = Vector2.new(0.5, 0), ZIndex = 5 }, content)
-	do -- a thin outline: the default heavy stroke filled in the letters at this size
+	do -- plain ink text: any outline filled in the letters at this size and they read as a smudge
 		local st = studio:FindFirstChildOfClass("UIStroke")
 		if st then
-			st.Thickness = 1.5
+			st.Enabled = false
 		end
+		studio.TextColor3 = Ui.rgb(C.ink or C.text)
+		studio.FontFace = Ui.fontFace("bodyBold")
 	end
 
 	local bottom: any = Ui.make("Frame", { Name = "Bottom", BackgroundTransparency = 1, AnchorPoint = Vector2.new(0.5, 1), ZIndex = 6, Active = false }, content)
