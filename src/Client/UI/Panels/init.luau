@@ -12,7 +12,7 @@ local Deps = require(script.Parent.Deps)
 local Layout = require(script.Parent.Layout)
 local Theme = require(script.Parent.Theme)
 local Toasts = require(script.Parent.Toasts)
-local Ui = require(script.Parent.Ui)
+local Ui = require(script.Parent.UiKit)
 
 local Panels = {}
 

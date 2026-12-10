@@ -14,7 +14,7 @@ local Format = require(script.Parent.Format)
 local StandInfo = require(script.Parent.StandInfo)
 local Theme = require(script.Parent.Theme)
 local Toasts = require(script.Parent.Toasts)
-local Ui = require(script.Parent.Ui)
+local Ui = require(script.Parent.UiKit)
 
 local Stands = {}
 

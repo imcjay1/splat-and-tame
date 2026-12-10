@@ -2,7 +2,7 @@
 -- Shared builders for panel contents. Roblox runtime.
 
 local Theme = require(script.Parent.Parent.Theme)
-local Ui = require(script.Parent.Parent.Ui)
+local Ui = require(script.Parent.Parent.UiKit)
 
 local Kit = {}
 

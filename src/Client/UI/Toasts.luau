@@ -7,7 +7,7 @@ local Copy = require(script.Parent.Copy)
 local Format = require(script.Parent.Format)
 local Theme = require(script.Parent.Theme)
 local ToastQueue = require(script.Parent.ToastQueue)
-local Ui = require(script.Parent.Ui)
+local Ui = require(script.Parent.UiKit)
 local Audio = require(script.Parent.Audio)
 
 local Toasts = {}

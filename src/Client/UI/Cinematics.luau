@@ -23,7 +23,7 @@ local Layout = require(script.Parent.Layout)
 local Sky = require(script.Parent.Sky)
 local Sounds = require(script.Parent.Sounds)
 local Theme = require(script.Parent.Theme)
-local Ui = require(script.Parent.Ui)
+local Ui = require(script.Parent.UiKit)
 
 local Cinematics = {}
 
@@ -390,7 +390,7 @@ local function runOne(item: CinematicQueue.Item)
 	if not done then
 		finished.Event:Wait()
 	end
-	task.cancel(guard)
+	pcall(task.cancel, guard)
 	skipConn:Disconnect()
 	finished:Destroy()
 end

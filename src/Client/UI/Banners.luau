@@ -14,7 +14,7 @@ local Deps = require(script.Parent.Deps)
 local Format = require(script.Parent.Format)
 local Sky = require(script.Parent.Sky)
 local Theme = require(script.Parent.Theme)
-local Ui = require(script.Parent.Ui)
+local Ui = require(script.Parent.UiKit)
 
 local Banners = {}
 

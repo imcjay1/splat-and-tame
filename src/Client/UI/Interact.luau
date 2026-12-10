@@ -9,7 +9,7 @@ local ClientState = require(script.Parent.ClientState)
 local Copy = require(script.Parent.Copy)
 local Deps = require(script.Parent.Deps)
 local Toasts = require(script.Parent.Toasts)
-local Ui = require(script.Parent.Ui)
+local Ui = require(script.Parent.UiKit)
 
 local Interact = {}
 

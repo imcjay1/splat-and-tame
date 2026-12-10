@@ -11,7 +11,7 @@ local ClientState = require(script.Parent.ClientState)
 local Copy = require(script.Parent.Copy)
 local Deps = require(script.Parent.Deps)
 local Theme = require(script.Parent.Theme)
-local Ui = require(script.Parent.Ui)
+local Ui = require(script.Parent.UiKit)
 
 local Offers = {}
 
@@ -33,8 +33,9 @@ local function hide()
 	current = nil
 end
 
-function Offers.applyLayout(info: any)
-	card.Position = UDim2.fromOffset(info.margin.left, info.viewH - info.margin.bottom - 8)
+function Offers.applyLayout(info: any, sideRect: { x: number, w: number })
+	-- bottom-left, to the right of the side buttons so it never covers them
+	card.Position = UDim2.fromOffset(sideRect.x + sideRect.w + 8, info.viewH - info.margin.bottom - 8)
 	card.Size = UDim2.fromOffset(math.min(300, info.viewW * 0.45), 132)
 	buyButton.Size = UDim2.fromOffset(120, info.minTouch)
 end

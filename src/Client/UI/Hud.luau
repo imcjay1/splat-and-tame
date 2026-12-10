@@ -14,7 +14,7 @@ local Goals = require(script.Parent.Goals)
 local HudModel = require(script.Parent.HudModel)
 local Layout = require(script.Parent.Layout)
 local Theme = require(script.Parent.Theme)
-local Ui = require(script.Parent.Ui)
+local Ui = require(script.Parent.UiKit)
 
 local Hud = {}
 

@@ -23,7 +23,7 @@ local PanelModels = require(UI.PanelModels)
 local Panels = require(UI.Panels)
 local Stands = require(UI.Stands)
 local Toasts = require(UI.Toasts)
-local Ui = require(UI.Ui)
+local Ui = require(UI.UiKit)
 
 local Net = Deps.Net
 local player = Players.LocalPlayer
@@ -68,7 +68,7 @@ local function applyLayout()
 	Toasts.applyLayout(rects.toasts, rects.toastRows)
 	Banners.applyLayout(info)
 	Panels.applyLayout(info)
-	Offers.applyLayout(info)
+	Offers.applyLayout(info, rects.side)
 end
 gui:GetPropertyChangedSignal("AbsoluteSize"):Connect(applyLayout)
 UserInputService:GetPropertyChangedSignal("TouchEnabled"):Connect(applyLayout)

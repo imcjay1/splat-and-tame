@@ -2,7 +2,7 @@
 local Copy = require(script.Parent.Parent.Copy)
 local PanelModels = require(script.Parent.Parent.PanelModels)
 local Theme = require(script.Parent.Parent.Theme)
-local Ui = require(script.Parent.Parent.Ui)
+local Ui = require(script.Parent.Parent.UiKit)
 local Kit = require(script.Parent.Kit)
 
 local C = Theme.colours

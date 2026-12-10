@@ -5,7 +5,7 @@ local Lighting = game:GetService("Lighting")
 
 local CinematicStyle = require(script.Parent.CinematicStyle)
 local Theme = require(script.Parent.Theme)
-local Ui = require(script.Parent.Ui)
+local Ui = require(script.Parent.UiKit)
 
 local Sky = {}
 
