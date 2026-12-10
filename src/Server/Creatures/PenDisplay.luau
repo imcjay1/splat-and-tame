@@ -1,6 +1,15 @@
 --!strict
 -- Shows each player's owned creatures wandering on their pen floor (Workspace.PenCreatures.<userId>).
 -- Display only: the pen contents live in DataService; this reads them and mirrors up to MAX_SHOWN.
+--
+-- Placement only. Models are put at a home position once and left anchored there; the server never
+-- moves them again. All wandering, hopping and arrival effects run on each client (src/Client/Pen)
+-- as a local offset from that home, so there is nothing to replicate per frame and nothing to fight.
+-- The client reads these attributes (set before parenting, so they arrive with the model):
+--   model: PenHome (Vector3, pivot at home), PenRadius, PenHeight, PenFoot (pivot above the lowest
+--          point), PenValue (income per second before global multipliers), PenAirborne,
+--          PenArrivedAt (server time, only for a creature added after the pen first filled)
+--   pen folder: PenCenter (Vector3, floor top centre), PenSize (Vector3), PenYaw, PenValueTotal
 
 local Workspace = game:GetService("Workspace")
 
@@ -10,43 +19,31 @@ local Config = require(Shared:WaitForChild("Config")) :: any
 local World = require(Shared:WaitForChild("Contracts"):WaitForChild("World")) :: any
 
 local Zones = require(script.Parent.Zones)
-local Steering = require(script.Parent.Steering)
 local CreatureModels = require(script.Parent.CreatureModels)
 local VoxelKitAdapter = require(script.Parent.VoxelKitAdapter)
-local MotionLogic = require(script.Parent.MotionLogic)
 local Placement = require(script.Parent.Placement)
 local PenFootprint = require(script.Parent.PenFootprint)
 
 local MAX_SHOWN = 24
-local BUCKETS = 6 -- each pen creature updates every 6th frame (about 10 Hz)
 local ADD_PER_SYNC = 4 -- clone a few per pass so a big pen does not hitch
 local PEN_SCALE = 0.6
 local PEN_SCALE_CAP = 1.6
 
 local PenDisplay = {}
 
-type Entity = {
-	uid: string,
-	model: Model,
-	root: BasePart,
-	st: Steering.State,
-	params: Steering.Params,
-	zones: { Zones.Zone },
-	baseY: number,
-	footOffset: number,
-	pivotToRoot: CFrame, -- Root.CFrame = pivotCF * pivotToRoot (see Placement)
-	airborne: boolean,
-	phase: number,
-	lastT: number,
-	motion: string?,
-	motionSpeed: number,
-}
+type Entity = { uid: string, model: Model }
 
-type PlayerPen = { folder: Folder, entities: { [string]: Entity }, list: { Entity }, zones: { Zones.Zone }, topY: number }
+type PlayerPen = {
+	folder: Folder,
+	entities: { [string]: Entity },
+	list: { Entity },
+	zones: { Zones.Zone },
+	topY: number,
+	primed: boolean, -- true once the first fill has finished; later adds are arrivals
+}
 
 local pens: { [number]: PlayerPen } = {}
 local rng = Random.new()
-local noThreats: { Steering.Threat } = {}
 
 local function rand(): number
 	return rng:NextNumber()
@@ -78,7 +75,11 @@ local function getPen(player: Player, penPart: BasePart): PlayerPen
 		list = {},
 		zones = { Zones.make(penPart.Position.X, top, penPart.Position.Z, penPart.Size.X, 0, penPart.Size.Z, yaw) },
 		topY = top,
+		primed = false,
 	}
+	folder:SetAttribute("PenCenter", Vector3.new(penPart.Position.X, top, penPart.Position.Z))
+	folder:SetAttribute("PenSize", penPart.Size)
+	folder:SetAttribute("PenYaw", yaw)
 	pens[player.UserId] = pen
 	return pen :: PlayerPen
 end
@@ -138,32 +139,19 @@ local function add(pen: PlayerPen, owned: any)
 	local lift = if VoxelKitAdapter.isPackModel(model) and type(restHover) == "number" then Placement.hoverLift(restHover, model:GetScale()) else 0
 	local y = Placement.pivotY(pen.topY, prepared.footOffset, lift) + (if airborne then 4 + rand() * 3 else 0.05)
 	model:PivotTo(CFrame.new(x, y, z))
+	model:SetAttribute("PenHome", Vector3.new(x, y, z))
+	model:SetAttribute("PenRadius", prepared.radius)
+	model:SetAttribute("PenHeight", prepared.height)
+	model:SetAttribute("PenFoot", prepared.footOffset)
+	model:SetAttribute("PenValue", value(owned))
+	model:SetAttribute("PenAirborne", airborne)
+	if pen.primed then
+		model:SetAttribute("PenArrivedAt", Workspace:GetServerTimeNow())
+	end
 	model.Parent = pen.folder
 	CreatureModels.rig(model, prepared.root)
-	local e: Entity = {
-		uid = owned.uid,
-		model = model,
-		root = prepared.root,
-		st = Steering.newState(x, y, z, rand() * math.pi * 2),
-		params = {
-			walkSpeed = def.walkSpeed * 0.5,
-			fleeSpeed = 0,
-			fleeRadius = 0,
-			margin = prepared.radius + 0.5,
-			turnRate = 4,
-		},
-		zones = pen.zones,
-		baseY = y,
-		footOffset = prepared.footOffset,
-		pivotToRoot = prepared.pivotToRoot,
-		airborne = airborne,
-		phase = rand() * 6.28,
-		lastT = os.clock(),
-		motion = nil,
-		motionSpeed = 0,
-	}
-	e.st.mode = "Idle"
-	e.st.wait = rand() * 2
+	VoxelKitAdapter.setMotion(model, "idle", 0) -- the client animates the walk itself; the rig just idles
+	local e: Entity = { uid = owned.uid, model = model }
 	pen.entities[owned.uid] = e
 	table.insert(pen.list, e)
 end
@@ -187,6 +175,11 @@ function PenDisplay.sync(player: Player, penList: { any }, penPart: BasePart?)
 			remove(pen, uid)
 		end
 	end
+	local total = 0
+	for _, owned in penList do
+		total += value(owned)
+	end
+	pen.folder:SetAttribute("PenValueTotal", total)
 	local added = 0
 	for i = 1, math.min(MAX_SHOWN, #ranked) do
 		local owned = ranked[i]
@@ -198,6 +191,9 @@ function PenDisplay.sync(player: Player, penList: { any }, penPart: BasePart?)
 			end
 		end
 	end
+	if added < ADD_PER_SYNC then
+		pen.primed = true
+	end
 end
 
 function PenDisplay.clear(player: Player)
@@ -208,38 +204,8 @@ function PenDisplay.clear(player: Player)
 	end
 end
 
--- Call from the single Heartbeat loop.
-function PenDisplay.step(frame: number)
-	local now = os.clock()
-	for _, pen in pens do
-		local list = pen.list
-		local i = (frame % BUCKETS) + 1
-		while i <= #list do
-			local e = list[i]
-			i += BUCKETS
-			local dt = math.min(now - e.lastT, 0.5)
-			e.lastT = now
-			local px, pz = e.st.x, e.st.z
-			local moved = Steering.step(e.st, dt, e.params, noThreats, 0, e.zones, rand, Zones)
-			if dt > 0 then
-				local mx, mz = e.st.x - px, e.st.z - pz
-				local speed = math.sqrt(mx * mx + mz * mz) / dt
-				local motion = MotionLogic.motionFor(speed, e.params.walkSpeed)
-				if MotionLogic.needsUpdate(e.motion, e.motionSpeed, motion, speed) then
-					e.motion, e.motionSpeed = motion, speed
-					VoxelKitAdapter.setMotion(e.model, motion, speed)
-				end
-			end
-			local y = e.baseY
-			if e.airborne then
-				y += math.sin(now * 1.5 + e.phase) * 0.6
-			end
-			if moved or e.airborne then
-				-- placed by pivot, like wild creatures (feet on the pen floor)
-				e.root.CFrame = (CFrame.new(e.st.x, y, e.st.z) * CFrame.Angles(0, e.st.yaw, 0)) * e.pivotToRoot
-			end
-		end
-	end
-end
+-- Kept so CreatureService's Heartbeat call stays valid. Pen creatures are no longer moved by the
+-- server (see the header), so there is nothing to do per frame.
+function PenDisplay.step(_frame: number) end
 
 return PenDisplay
