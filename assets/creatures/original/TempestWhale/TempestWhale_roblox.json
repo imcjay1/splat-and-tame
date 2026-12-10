@@ -1,0 +1,427 @@
+{
+  "id": "TempestWhale",
+  "rarity": "Secret",
+  "original": true,
+  "textureFile": "TempestWhale_Base.png",
+  "scaleVsBlender": 1.5,
+  "voxelStuds": 0.15,
+  "triangles": 6212,
+  "note": "All positions are Roblox studs (-Z forward, +Y up) relative to the Root bone origin unless stated; offsetFromBone is relative to that bone's pivot. Bone names match the FBX armature; one MeshPart per part, skinned to its bone.",
+  "bones": [
+    {
+      "name": "Root",
+      "parent": null,
+      "pivot": [
+        -0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "Body",
+      "parent": "Root",
+      "pivot": [
+        -0.0,
+        2.1,
+        0.0
+      ]
+    },
+    {
+      "name": "Tail1",
+      "parent": "Body",
+      "pivot": [
+        -0.0,
+        2.1,
+        2.4
+      ]
+    },
+    {
+      "name": "Fluke",
+      "parent": "Tail1",
+      "pivot": [
+        -0.0,
+        4.2,
+        3.9
+      ]
+    },
+    {
+      "name": "FinL",
+      "parent": "Body",
+      "pivot": [
+        -1.35,
+        1.5,
+        -0.75
+      ]
+    },
+    {
+      "name": "FinR",
+      "parent": "Body",
+      "pivot": [
+        1.5,
+        1.5,
+        -0.75
+      ]
+    },
+    {
+      "name": "Cloud",
+      "parent": "Root",
+      "pivot": [
+        -0.0,
+        0.75,
+        5.1
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "name": "Body",
+      "bone": "Body",
+      "material": "SmoothPlastic",
+      "dominantColour": "#4A5C72",
+      "centre": [
+        -0.0,
+        2.25,
+        -0.75
+      ],
+      "size": [
+        3.3,
+        3.6,
+        6.9
+      ],
+      "voxels": 11492
+    },
+    {
+      "name": "Tail1",
+      "bone": "Tail1",
+      "material": "SmoothPlastic",
+      "dominantColour": "#3C4A5C",
+      "centre": [
+        -0.0,
+        2.85,
+        3.15
+      ],
+      "size": [
+        1.8,
+        3.3,
+        1.8
+      ],
+      "voxels": 496
+    },
+    {
+      "name": "Fluke",
+      "bone": "Fluke",
+      "material": "SmoothPlastic",
+      "dominantColour": "#8FA3B8",
+      "centre": [
+        -0.0,
+        4.725,
+        4.275
+      ],
+      "size": [
+        3.9,
+        1.05,
+        1.05
+      ],
+      "voxels": 164
+    },
+    {
+      "name": "FinL",
+      "bone": "FinL",
+      "material": "SmoothPlastic",
+      "dominantColour": "#6F8299",
+      "centre": [
+        -2.1,
+        1.425,
+        -0.6
+      ],
+      "size": [
+        1.5,
+        0.75,
+        0.9
+      ],
+      "voxels": 79
+    },
+    {
+      "name": "FinR",
+      "bone": "FinR",
+      "material": "SmoothPlastic",
+      "dominantColour": "#6F8299",
+      "centre": [
+        2.1,
+        1.425,
+        -0.6
+      ],
+      "size": [
+        1.5,
+        0.75,
+        0.9
+      ],
+      "voxels": 79
+    },
+    {
+      "name": "Cloud",
+      "bone": "Cloud",
+      "material": "SmoothPlastic",
+      "dominantColour": "#B7C4D4",
+      "centre": [
+        -0.075,
+        0.525,
+        3.6
+      ],
+      "size": [
+        2.85,
+        1.65,
+        5.7
+      ],
+      "voxels": 1086
+    },
+    {
+      "name": "Veins",
+      "bone": "Body",
+      "material": "Neon",
+      "dominantColour": "#3FE0D0",
+      "centre": [
+        -0.0,
+        2.325,
+        0.15
+      ],
+      "size": [
+        3.6,
+        2.25,
+        4.2
+      ],
+      "voxels": 151
+    }
+  ],
+  "attachments": [
+    {
+      "name": "AuraCore",
+      "bone": "Body",
+      "offsetFromBone": [
+        -0.0,
+        0.0,
+        0.0
+      ],
+      "type": "ParticleEmitter",
+      "colour": [
+        "3FE0D0",
+        "FFE14D"
+      ],
+      "rate": 14,
+      "lifetime": [
+        0.6,
+        1.2
+      ],
+      "size": [
+        0.8,
+        0
+      ],
+      "speed": [
+        2,
+        5
+      ],
+      "spreadAngle": 180,
+      "lightEmission": 1.0,
+      "note": "Electric motes drifting off the body; rate triples on the tier flash."
+    },
+    {
+      "name": "EyeFlashL",
+      "bone": "Body",
+      "offsetFromBone": [
+        -1.5,
+        0.15,
+        -2.85
+      ],
+      "type": "PointLight",
+      "colour": "3FE0D0",
+      "brightness": 3,
+      "range": 12,
+      "note": "Flashes when lightning runs from the veins to the eye on the tier flash (0.1 s on, 0.3 s fade)."
+    },
+    {
+      "name": "EyeFlashR",
+      "bone": "Body",
+      "offsetFromBone": [
+        1.5,
+        0.15,
+        -2.85
+      ],
+      "type": "PointLight",
+      "colour": "3FE0D0",
+      "brightness": 3,
+      "range": 12,
+      "note": "Same as EyeFlashL."
+    },
+    {
+      "name": "VeinFlickerL",
+      "bone": "Body",
+      "offsetFromBone": [
+        -1.65,
+        0.6,
+        0.0
+      ],
+      "type": "PointLight",
+      "colour": "FFE14D",
+      "brightness": 1.5,
+      "range": 10,
+      "note": "Flickers randomly every 0.05 to 0.25 s. Also flicker the Veins parts Neon transparency 0 to 0.5 in sync."
+    },
+    {
+      "name": "VeinFlickerR",
+      "bone": "Body",
+      "offsetFromBone": [
+        1.65,
+        0.6,
+        0.0
+      ],
+      "type": "PointLight",
+      "colour": "3FE0D0",
+      "brightness": 1.5,
+      "range": 10,
+      "note": "Opposite phase to VeinFlickerL."
+    },
+    {
+      "name": "TrailL0",
+      "bone": "FinL",
+      "offsetFromBone": [
+        -1.35,
+        0.15,
+        0.3
+      ],
+      "type": "Trail",
+      "colour": [
+        "E8EEF5",
+        "B7C4D4"
+      ],
+      "lifetime": 1.2,
+      "lightEmission": 0.3,
+      "widthScale": [
+        1,
+        0
+      ],
+      "note": "Attachment0 of the fin trail."
+    },
+    {
+      "name": "TrailL1",
+      "bone": "FinL",
+      "offsetFromBone": [
+        -1.35,
+        -0.15,
+        0.3
+      ],
+      "type": "Trail",
+      "note": "Attachment1 of the fin trail (pairs with TrailL0)."
+    },
+    {
+      "name": "TrailR0",
+      "bone": "FinR",
+      "offsetFromBone": [
+        1.35,
+        0.15,
+        0.3
+      ],
+      "type": "Trail",
+      "colour": [
+        "E8EEF5",
+        "B7C4D4"
+      ],
+      "lifetime": 1.2,
+      "lightEmission": 0.3,
+      "widthScale": [
+        1,
+        0
+      ],
+      "note": "Attachment0 of the fin trail."
+    },
+    {
+      "name": "TrailR1",
+      "bone": "FinR",
+      "offsetFromBone": [
+        1.35,
+        -0.15,
+        0.3
+      ],
+      "type": "Trail",
+      "note": "Attachment1 of the fin trail (pairs with TrailR0)."
+    },
+    {
+      "name": "WakeEmitter",
+      "bone": "Cloud",
+      "offsetFromBone": [
+        -0.0,
+        0.0,
+        0.0
+      ],
+      "type": "ParticleEmitter",
+      "colour": [
+        "E8EEF5",
+        "B7C4D4"
+      ],
+      "rate": 20,
+      "lifetime": [
+        2.5,
+        3.5
+      ],
+      "size": [
+        3,
+        8
+      ],
+      "transparency": [
+        0.3,
+        1
+      ],
+      "speed": 1,
+      "lightEmission": 0,
+      "texture": "cloud puff",
+      "note": "Cloud wake behind and under the whale."
+    },
+    {
+      "name": "FlukeSpray",
+      "bone": "Fluke",
+      "offsetFromBone": [
+        -0.0,
+        0.15,
+        0.3
+      ],
+      "type": "ParticleEmitter",
+      "colour": [
+        "FFFFFF"
+      ],
+      "rate": 10,
+      "lifetime": [
+        0.8,
+        1.4
+      ],
+      "size": [
+        0.5,
+        0
+      ],
+      "speed": [
+        3,
+        6
+      ],
+      "spreadAngle": 60,
+      "lightEmission": 0.4,
+      "note": "Mist off the raised fluke; burst of 30 on Reveal."
+    },
+    {
+      "name": "WeatherAnchor",
+      "bone": "Root",
+      "offsetFromBone": [
+        -0.0,
+        2.25,
+        0.0
+      ],
+      "type": "Weather",
+      "note": "While the whale is tamed or in view: a lightning front rolls over the island. Tint sky to 3C4A5C at 60 percent for 12 s, thunder loop, a white Neon bolt flash every 2 to 4 s at random sky positions (use the Veins colours), rain emitter above the island at low rate."
+    }
+  ],
+  "reveal": "Reveal clip (2.8 s): slow barrel roll showing the lit belly, then nose down so the fluke rises and holds. Beat: screen darkens, a shadow crosses the camera, the whale breaches through the cloud floor, lightning runs through the body to the eye on the tier flash.",
+  "clips": [
+    "Idle",
+    "Fly",
+    "Celebrate",
+    "Reveal"
+  ],
+  "finish": "Stormglass"
+}
