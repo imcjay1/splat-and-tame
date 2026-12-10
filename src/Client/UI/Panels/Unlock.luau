@@ -1,14 +1,18 @@
 --!strict
 -- Confirm card opened by the server's IslandUnlockOffer notify (player touched a gate they can afford).
+-- The header takes the island's palette.
 local Copy = require(script.Parent.Parent.Copy)
 local Format = require(script.Parent.Parent.Format)
 local Theme = require(script.Parent.Parent.Theme)
 local Kit = require(script.Parent.Kit)
 
-local C = Theme.colours
+local C = Theme.colours :: any
 
 return {
 	title = Copy.panels.unlockTitle,
+	accent = "button",
+	icon = "island",
+	islandHeader = true,
 	watch = {},
 	render = function(content: Instance, api: any, args: any)
 		local island = if args and args.islandId then api.config.IslandById[args.islandId] else nil
@@ -20,10 +24,14 @@ return {
 		local text = if coins > 0
 			then Copy.render(Copy.panels.unlockBody, { island = island.displayName, cost = Format.coins(coins) })
 			else Copy.render(Copy.panels.unlockFree, { island = island.displayName })
-		local body = Kit.row(content, 70, 1)
-		Kit.label(body, text, 24, C.text, Enum.TextXAlignment.Center, true)
-		local btnRow = Kit.row(content, api.minTouch, 2)
-		local yes = Kit.action(btnRow, api, Copy.panels.unlockButton, true, function()
+		local card = Kit.card(content, 96, nil, 1)
+		local l = Kit.label(card, text, Kit.type("heading"), C.text, Enum.TextXAlignment.Center, true)
+		l.Size = UDim2.new(1, -24, 1, 0)
+		l.Position = UDim2.fromOffset(12, 0)
+		l.ZIndex = 5
+		local btnRow = Kit.row(content, math.max(64, api.minTouch + 8), 2)
+		local w = math.min(180, math.floor((api.contentW - 12) / 2))
+		Kit.action(btnRow, api, Copy.panels.unlockButton, true, function()
 			local res = api.net.invoke("UnlockIsland", island.id)
 			if res.ok then
 				api.toasts.show("IslandUnlocked", { island = island.displayName })
@@ -31,12 +39,8 @@ return {
 				api.toasts.showCode(res.code)
 			end
 			api.close()
-		end, C.good)
-		yes.AnchorPoint = Vector2.new(1, 0)
-		yes.Position = UDim2.new(0.5, -6, 0, 0)
-		yes.Size = UDim2.fromOffset(180, api.minTouch)
-		local no = Kit.action(btnRow, api, Copy.panels.unlockLater, true, api.close, 0x7A7FA8)
-		no.Position = UDim2.new(0.5, 6, 0, 0)
-		no.Size = UDim2.fromOffset(180, api.minTouch)
+		end, { variant = "good", width = w, height = api.minTouch, AnchorPoint = Vector2.new(1, 0), Position = UDim2.new(0.5, -6, 0, 0), size = Kit.type("heading"), breathe = true })
+		Kit.action(btnRow, api, Copy.panels.unlockLater, true, api.close, { variant = "neutral", width = w, height = api.minTouch, Position = UDim2.new(0.5, 6, 0, 0), size = Kit.type("heading") })
+		Kit.enter({ Kit.holder(card), btnRow }, api)
 	end,
 }

@@ -1,25 +1,35 @@
 --!strict
--- Panel host: one modal panel at a time (index, rebirth, daily, eggs, offline, settings, shop).
+-- Panel host: one modal panel at a time (index, rebirth, daily, eggs, offline, settings, shop, unlock).
+-- Its own ScreenGui (SplatPanels, above the HUD) holds a backdrop and one window: header band with the panel's
+-- accent, optional segmented tabs, a scroll area with edge fades, and a close button hanging off the top-right corner.
 -- Opening a panel locks the blaster so taps do not fire. Panels live in Panels/<Name>.luau and expose
--- { title, watch = {state paths}, render(content, api, args) }; the host re-renders an open panel when a
--- watched path changes. Roblox runtime.
+-- { title, accent, icon, watch = {state paths}, tabs?, render(content, api, args), onClose? }; the host re-renders an
+-- open panel when a watched path changes. Layout maths is PanelModels (Lune-tested). Roblox runtime.
+
+local GuiService = game:GetService("GuiService")
+local Players = game:GetService("Players")
+local UserInputService = game:GetService("UserInputService")
 
 local Audio = require(script.Parent.Audio)
 local BlasterLink = require(script.Parent.BlasterLink)
-local ClientState = require(script.Parent.ClientState)
 local ClientEvents = require(script.Parent.ClientEvents)
-local sessionStart = os.clock()
-local Copy = require(script.Parent.Copy)
+local ClientState = require(script.Parent.ClientState)
 local Deps = require(script.Parent.Deps)
 local Layout = require(script.Parent.Layout)
+local PanelModels = require(script.Parent.PanelModels)
 local Theme = require(script.Parent.Theme)
 local Toasts = require(script.Parent.Toasts)
-local Ui = require(script.Parent.UiKit)
+local Kit = require(script.Kit)
+local Shim = require(script.UiShim)
+local Motion = Shim.Motion
+local Ui: any = Shim.Ui
 
+local sessionStart = os.clock()
 local Panels = {}
 
-local C = Theme.colours
+local C = Theme.colours :: any
 local LOCK = "panel"
+local PAD = PanelModels.WINDOW_PAD
 
 local modules: { [string]: any } = {
 	index = require(script.Index),
@@ -32,37 +42,178 @@ local modules: { [string]: any } = {
 	unlock = require(script.Unlock),
 }
 
+local gui: ScreenGui
+local rootFrame: Frame
+local rootScale: UIScale
 local backdrop: TextButton
-local window: Frame
+local window: CanvasGroup
+local face: any
+local headerLayer: CanvasGroup?
 local titleLabel: TextLabel
+local titleIcon: GuiObject?
+local closeHolder: GuiObject
+local tabsRow: Frame
 local content: ScrollingFrame
-local closeButton: any
+local fadeTop: Frame
+local fadeBottom: Frame
 local layoutInfo: Layout.Info
+local winW, winH = 540, 440
 local openName: string? = nil
 local openArgs: any = nil
 local eggShop = { slots = {} :: any, restockAt = 0 }
 local playTame: (any) -> () = function() end
 local coinBurst: (number) -> () = function() end
+local coinsTargetHook: (() -> GuiObject?)? = nil
 local dirty = false
+local holdUntil = 0 -- a celebration is playing: watched re-renders wait until it ends
+local pendingFirst = false
+local closeToken = 0
+local tabIndex = 1
+local tabsApi: any = nil
+local tabsFor: string? = nil
 
 local api: any
+
+------------------------------------------------------------------------ header
+-- Header layer: rounded top band plus a square filler over its lower half (so only the top corners are round).
+local function buildHeaderLayer(top: number, bottom: number, h: number): CanvasGroup
+	local layer = Ui.make("CanvasGroup", { Name = "HeaderLayer", BackgroundTransparency = 1, Size = UDim2.new(1, 0, 0, h), ZIndex = 2 }, face)
+	local band = Ui.frame({ Name = "Band", Size = UDim2.new(1, 0, 0, h), BackgroundColor3 = Ui.rgb(bottom) }, layer)
+	Ui.corner(band, Shim.radius("xl", 26))
+	Ui.make("UIGradient", { Color = ColorSequence.new(Ui.rgb(top), Ui.rgb(bottom)), Rotation = 90 }, band)
+	band.BackgroundColor3 = Color3.new(1, 1, 1) -- gradients multiply the fill
+	local filler = Ui.frame({ Name = "Filler", Position = UDim2.new(0, 0, 0, math.floor(h / 2)), Size = UDim2.new(1, 0, 0, h - math.floor(h / 2)), BackgroundColor3 = Ui.rgb(bottom) }, layer)
+	Ui.make("UIGradient", { Color = ColorSequence.new(Ui.rgb(Theme.lerpHex(top, bottom, 0.5)), Ui.rgb(bottom)), Rotation = 90 }, filler)
+	filler.BackgroundColor3 = Color3.new(1, 1, 1)
+	-- soft highlight along the top, and an ink line under the band
+	local gl = Ui.frame({ Name = "Gloss", BackgroundColor3 = Ui.rgb(0xFFFFFF), Position = UDim2.fromOffset(6, 5), Size = UDim2.new(1, -12, 0, math.floor(h * 0.34)) }, layer)
+	Ui.corner(gl, Shim.radius("normal", 14))
+	Ui.make("UIGradient", { Rotation = 90, Transparency = NumberSequence.new({ NumberSequenceKeypoint.new(0, 0.72), NumberSequenceKeypoint.new(1, 1) }) }, gl)
+	Ui.frame({ Name = "Line", Position = UDim2.new(0, 0, 1, -3), Size = UDim2.new(1, 0, 0, 3), BackgroundColor3 = Ui.rgb(C.ink), BackgroundTransparency = 0.35 }, layer)
+	return layer
+end
+
+local function accentColours(mod: any, args: any): (number, number)
+	if mod.islandHeader and args then
+		local island = if args.islandId then api.config.IslandById[args.islandId] else nil
+		local a, b = PanelModels.islandHeader(island)
+		if a and b then
+			return a, b
+		end
+	end
+	local g = Shim.grad(mod.accent or "button")
+	return g.top, g.bottom
+end
+
+local function setHeader(top: number, bottom: number, animate: boolean)
+	local h = PanelModels.frame(winW, winH, layoutInfo.minTouch, false).header
+	local old = headerLayer
+	local new = buildHeaderLayer(top, bottom, h)
+	headerLayer = new
+	if animate and old then
+		new.GroupTransparency = 1
+		Motion.tween(new, 0.18, "standard", { GroupTransparency = 0 }).finished:Once(function()
+			old:Destroy()
+		end)
+	elseif old then
+		old:Destroy()
+	end
+end
+
+local function setTitle(mod: any, dark: boolean)
+	titleLabel.Text = mod.title
+	titleLabel.TextColor3 = Ui.rgb(if dark then C.ink else C.white)
+	local stroke = titleLabel:FindFirstChildOfClass("UIStroke")
+	if stroke then
+		stroke.Enabled = not dark
+	end
+	if titleIcon then
+		titleIcon:Destroy()
+		titleIcon = nil
+	end
+	if mod.icon then
+		local ic = Ui.icon(mod.icon, 40, if dark then C.ink else C.white, face)
+		ic.Position = UDim2.fromOffset(18, math.floor((PanelModels.frame(winW, winH, layoutInfo.minTouch, false).header - 40) / 2))
+		ic.ZIndex = 6
+		titleIcon = ic
+	end
+end
+
+------------------------------------------------------------------------ rendering
+local function updateFades()
+	local pos, canvas, view = content.CanvasPosition.Y, content.AbsoluteCanvasSize.Y, content.AbsoluteSize.Y
+	fadeTop.Visible = pos > 2
+	fadeBottom.Visible = canvas - view - pos > 2
+end
 
 local function render()
 	local mod = if openName then modules[openName] else nil
 	if not mod then
 		return
 	end
+	local first = pendingFirst
+	pendingFirst = false
 	local scroll = content.CanvasPosition
-	require(script.Kit).clear(content)
+	Kit.clear(content)
+	api.firstRender = first
+	api.tab = tabIndex
 	local ok, err = pcall(mod.render, content, api, openArgs)
+	api.firstRender = false
 	if not ok then
 		warn("Panels: " .. tostring(openName) .. " render failed: " .. tostring(err))
 	end
 	task.defer(function()
-		content.CanvasPosition = scroll
+		content.CanvasPosition = if first then Vector2.zero else scroll
+		updateFades()
 	end)
 end
 
+local function applyBands(hasTabs: boolean)
+	local b = PanelModels.frame(winW, winH, layoutInfo.minTouch, hasTabs)
+	titleLabel.Size = UDim2.fromOffset(math.max(40, b.titleW - 48), b.header)
+	titleLabel.Position = UDim2.fromOffset(66, 0)
+	closeHolder.Position = UDim2.fromOffset(b.closeX, b.closeY)
+	closeHolder.Size = UDim2.fromOffset(b.closeSize, b.closeSize)
+	tabsRow.Visible = hasTabs
+	tabsRow.Position = UDim2.fromOffset(14, b.tabsTop)
+	tabsRow.Size = UDim2.fromOffset(winW - 28, b.tabs)
+	content.Position = UDim2.fromOffset(14, b.contentTop)
+	content.Size = UDim2.fromOffset(winW - 28, b.contentH)
+	fadeTop.Position = content.Position
+	fadeTop.Size = UDim2.fromOffset(winW - 28 - 6, 16)
+	fadeBottom.Position = UDim2.fromOffset(14, b.contentTop + b.contentH - 16)
+	fadeBottom.Size = UDim2.fromOffset(winW - 28 - 6, 16)
+	api.minTouch = layoutInfo.minTouch
+	api.contentH = b.contentH
+	api.contentW = winW - 28 - 8 -- the list's width: scroll area minus its right padding (the 5 px bar floats inside it)
+	api.windowW, api.windowH = winW, winH
+	api.form, api.landscape = layoutInfo.form, layoutInfo.landscape
+	Kit.form = layoutInfo.form
+end
+
+local function buildTabs(mod: any)
+	if tabsApi then
+		tabsApi.frame:Destroy()
+		tabsApi = nil
+	end
+	tabsFor = nil
+	local labels = if mod.tabs then mod.tabs(api) else nil
+	if not labels or #labels == 0 then
+		return
+	end
+	tabsFor = openName
+	tabsApi = Ui.tabs(tabsRow, labels, function(i: number)
+		tabIndex = i
+		pendingFirst = true
+		content.CanvasPosition = Vector2.zero
+		Audio.play("uiClick", 0.5)
+		render()
+	end)
+	tabsApi.frame.Size = UDim2.fromScale(1, 1)
+	tabsApi.select(tabIndex, false)
+end
+
+------------------------------------------------------------------------ public
 function Panels.refresh()
 	if openName then
 		render()
@@ -73,14 +224,45 @@ function Panels.isOpen(): boolean
 	return openName ~= nil
 end
 
+-- Re-renders of watched state wait this long (a celebration is on screen). One render happens afterwards.
+function Panels.pauseRender(seconds: number)
+	holdUntil = math.max(holdUntil, os.clock() + seconds)
+	local name = openName
+	task.delay(seconds + 0.02, function()
+		if openName == name and os.clock() >= holdUntil then
+			render()
+		end
+	end)
+end
+
+-- End a pause early (a hold-to-confirm was released) and show the latest state.
+function Panels.resumeRender()
+	holdUntil = 0
+	if openName then
+		render()
+	end
+end
+
 function Panels.close()
 	if not openName then
 		return
 	end
+	local mod = modules[openName]
+	if mod and mod.onClose then
+		pcall(mod.onClose, api)
+	end
 	openName = nil
-	backdrop.Visible = false
+	closeToken += 1
+	local token = closeToken
 	BlasterLink.unlock(LOCK)
 	Audio.play("uiClose", 0.6)
+	Motion.cancelAll(content)
+	Motion.close(window, function()
+		if token == closeToken and not openName then
+			rootFrame.Visible = false
+			Kit.clear(content)
+		end
+	end, { backdrop = backdrop, blur = true })
 end
 
 function Panels.open(name: string, args: any?)
@@ -92,14 +274,45 @@ function Panels.open(name: string, args: any?)
 		Panels.close() -- tapping the same button again closes it
 		return
 	end
+	local switching = openName ~= nil
+	if switching then
+		local prev = modules[openName :: string]
+		if prev and prev.onClose then
+			pcall(prev.onClose, api)
+		end
+	end
 	openName = name
 	openArgs = args
-	titleLabel.Text = mod.title
-	backdrop.Visible = true
-	BlasterLink.lock(LOCK)
-	Audio.play("uiOpen", 0.6)
-	content.CanvasPosition = Vector2.zero
-	render()
+	closeToken += 1
+	tabIndex = if args and type(args.tab) == "number" then args.tab else 1
+	pendingFirst = true
+	holdUntil = 0
+	local top, bottom = accentColours(mod, args)
+	local dark = (mod.accent == "gold")
+	buildTabs(mod)
+	applyBands(tabsApi ~= nil)
+	setTitle(mod, dark)
+	if switching then
+		-- already on screen: cross-fade header colour and content, no re-scale
+		setHeader(top, bottom, true)
+		Audio.play("uiClick", 0.5)
+		content.CanvasPosition = Vector2.zero
+		render()
+	else
+		setHeader(top, bottom, false)
+		rootFrame.Visible = true
+		BlasterLink.lock(LOCK)
+		Audio.play("uiOpen", 0.6)
+		content.CanvasPosition = Vector2.zero
+		Kit.clear(content)
+		Motion.open(window, { backdrop = backdrop, blur = true })
+		-- content staggers in once the window is on its way (0.10 s per the spec)
+		task.delay(0.08, function()
+			if openName == name then
+				render()
+			end
+		end)
+	end
 	if name == "shop" then
 		Deps.Net.send("ClientEvent", "ShopOpened", ClientEvents.shopOpened((os.clock() - sessionStart) / 60, "button"))
 	elseif name == "index" then
@@ -114,48 +327,132 @@ function Panels.setEggShop(slots: any, restockAt: number)
 	end
 end
 
-function Panels.applyLayout(info: Layout.Info)
+-- The host reads its own view size: the panels gui ignores the GUI inset (the backdrop dims the whole screen), so
+-- the HUD's Info is only a trigger. The window still sits inside the safe area, using the real insets as margins.
+function Panels.applyLayout(_hudInfo: Layout.Info?)
+	local size = gui.AbsoluteSize
+	if size.X < 10 or size.Y < 10 then
+		return
+	end
+	local insets = { top = 0, left = 0, bottom = 0, right = 0 }
+	local ok, tl, br = pcall(function()
+		return GuiService:GetGuiInset()
+	end)
+	if ok and tl and br then
+		insets = { top = (tl :: Vector2).Y, left = (tl :: Vector2).X, bottom = (br :: Vector2).Y, right = (br :: Vector2).X }
+	end
+	local info = Layout.compute(size.X, size.Y, UserInputService.TouchEnabled, insets)
 	layoutInfo = info
-	local m = info.margin
-	local w = math.min(540, info.viewW - m.left - m.right)
-	local h = math.min(440, info.viewH - m.top - m.bottom)
-	window.Size = UDim2.fromOffset(w, h)
-	closeButton.Size = UDim2.fromOffset(info.minTouch, info.minTouch)
-	-- header band: the title and the close X live here and nothing from the content ever enters it
-	local bands = Layout.panelBands(w, info.minTouch)
-	titleLabel.Size = UDim2.fromOffset(bands.title.w, bands.title.h)
-	content.Position = UDim2.fromOffset(12, bands.contentTop)
-	content.Size = UDim2.new(1, -24, 1, -(bands.contentTop + 12))
-	api.minTouch = info.minTouch
-	api.contentH = Layout.panelContentHeight(info)
+	rootScale.Scale = info.scale
+	rootFrame.Size = UDim2.fromScale(1 / info.scale, 1 / info.scale)
+	local sideW = math.max(info.minTouch, 56)
+	winW, winH = PanelModels.windowSize(info.form, info.landscape, info.viewW, info.viewH, info.margin, sideW)
+	local hasTabs = tabsApi ~= nil
+	local b = PanelModels.frame(winW, winH, info.minTouch, hasTabs)
+	local x, y = PanelModels.windowOrigin(info.viewW, info.viewH, info.margin, winW, winH, b.closeSize)
+	window.Size = UDim2.fromOffset(winW + 2 * PAD, winH + 2 * PAD)
+	window.Position = UDim2.fromOffset(x + winW / 2, y + winH / 2)
+	local holder = face.Parent :: Frame
+	holder.Size = UDim2.fromOffset(winW, winH)
+	applyBands(hasTabs)
 	if openName then
+		local mod = modules[openName]
+		local top, bottom = accentColours(mod, openArgs)
+		setHeader(top, bottom, false)
+		setTitle(mod, mod.accent == "gold")
 		render()
 	end
 end
 
-function Panels.init(root: Instance, hooks: { playTame: (any) -> (), coinBurst: (number) -> () })
+-- Screen-pixel target for coin flights: the HUD coins pill, found by name (A's Hud owns it).
+function Panels.coinsTarget(): GuiObject?
+	if coinsTargetHook then
+		local t = coinsTargetHook()
+		if t then
+			return t
+		end
+	end
+	local pg = Players.LocalPlayer:FindFirstChild("PlayerGui")
+	local hud = if pg then pg:FindFirstChild("SplatUI") else nil
+	local pill = if hud then hud:FindFirstChild("Coins", true) else nil
+	return if pill and pill:IsA("GuiObject") then pill else nil
+end
+
+local function applySettingsToMotion()
+	local s = (ClientState.get() or {}).settings or {}
+	Motion.setReduced(s.reducedMotion == true)
+	Motion.setLowEffects(s.lowEffects == true)
+end
+
+function Panels.init(_root: Instance, hooks: { playTame: (any) -> (), coinBurst: (number) -> (), coinsTarget: (() -> GuiObject?)? })
 	playTame, coinBurst = hooks.playTame, hooks.coinBurst
+	coinsTargetHook = hooks.coinsTarget
+
+	gui = Ui.make("ScreenGui", {
+		Name = "SplatPanels", ResetOnSpawn = false, IgnoreGuiInset = true, DisplayOrder = 20,
+		ZIndexBehavior = Enum.ZIndexBehavior.Sibling,
+	}, Players.LocalPlayer:WaitForChild("PlayerGui"))
+	rootFrame = Ui.make("Frame", { Name = "Root", BackgroundTransparency = 1, Size = UDim2.fromScale(1, 1), Visible = false }, gui)
+	rootScale = Ui.make("UIScale", { Scale = 1 }, rootFrame)
+
 	backdrop = Ui.make("TextButton", {
-		Name = "PanelBackdrop", Size = UDim2.fromScale(1, 1), BackgroundColor3 = Color3.new(0, 0, 0),
-		BackgroundTransparency = 0.45, Text = "", AutoButtonColor = false, Visible = false, ZIndex = 20,
-	}, root)
+		Name = "PanelBackdrop", Size = UDim2.fromScale(1, 1), BackgroundColor3 = Ui.rgb(Shim.colour("scrim", 0x0E0B24)),
+		BackgroundTransparency = 1, Text = "", AutoButtonColor = false, BorderSizePixel = 0, ZIndex = 1,
+	}, rootFrame)
+	-- the scale root is smaller than the screen when scale > 1; the backdrop must still cover everything
+	backdrop.AnchorPoint = Vector2.new(0.5, 0.5)
+	backdrop.Position = UDim2.fromScale(0.5, 0.5)
+	backdrop.Size = UDim2.fromScale(1.4, 1.4)
 	backdrop.Activated:Connect(Panels.close)
-	window = Ui.frame({ Name = "Window", AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.fromOffset(500, 400), BackgroundColor3 = Ui.rgb(C.panel), ZIndex = 21 }, backdrop)
-	Ui.corner(window, 18)
-	Ui.stroke(window, 5, C.ink)
-	-- a window tap must not fall through to the backdrop and close it
-	local sink = Ui.make("TextButton", { Name = "Sink", Size = UDim2.fromScale(1, 1), BackgroundTransparency = 1, Text = "", ZIndex = 21 }, window)
-	sink.AutoButtonColor = false
-	titleLabel = Ui.text({ text = "", size = 28, Size = UDim2.new(1, -140, 0, 56), Position = UDim2.fromOffset(16, 6), align = Enum.TextXAlignment.Left, ZIndex = 22 }, window)
-	closeButton = Ui.button({ Name = "Close", text = "X", width = 56, height = 56, fill = 0xC8374B, size = 24, AnchorPoint = Vector2.new(1, 0), Position = UDim2.new(1, -8, 0, 6), ZIndex = 23, onClick = Panels.close }, window)
-	content = Ui.make("ScrollingFrame", {
-		Name = "Content", BackgroundTransparency = 1, BorderSizePixel = 0,
-		Position = UDim2.fromOffset(12, 68), Size = UDim2.new(1, -24, 1, -80),
-		AutomaticCanvasSize = Enum.AutomaticSize.Y, CanvasSize = UDim2.new(), ScrollBarThickness = 6,
-		ScrollingDirection = Enum.ScrollingDirection.Y, ZIndex = 22,
+
+	-- the window is a CanvasGroup (one fade for everything); it is PAD bigger than the face on every side so the
+	-- close button's overhang and the shadow are not clipped
+	window = Ui.make("CanvasGroup", {
+		Name = "Window", AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5),
+		Size = UDim2.fromOffset(540 + 2 * PAD, 440 + 2 * PAD), BackgroundTransparency = 1, ZIndex = 2,
+	}, rootFrame)
+	local holder
+	holder, face = Ui.surface({
+		Name = "Face", Size = UDim2.fromOffset(540, 440), Position = UDim2.fromOffset(PAD, PAD), fill = "surface",
+		radius = Shim.radius("xl", 26), elevation = 3, stroke = (Theme.stroke :: any).heavy or 5, gloss = false,
 	}, window)
-	Ui.make("UIListLayout", { Padding = UDim.new(0, 8), SortOrder = Enum.SortOrder.LayoutOrder, HorizontalAlignment = Enum.HorizontalAlignment.Center }, content)
-	Ui.make("UIPadding", { PaddingBottom = UDim.new(0, 8), PaddingRight = UDim.new(0, 8) }, content)
+	-- a window tap must not fall through to the backdrop and close it (first child, so everything else draws above)
+	local sink = Ui.make("TextButton", { Name = "Sink", Size = UDim2.fromScale(1, 1), BackgroundTransparency = 1, Text = "", AutoButtonColor = false, ZIndex = 1 }, face)
+	sink.Active = true
+
+	titleLabel = Ui.text({ text = "", size = Kit.type("title"), Size = UDim2.fromOffset(300, 56), Position = UDim2.fromOffset(66, 0), align = Enum.TextXAlignment.Left, ZIndex = 6, strokeThickness = Theme.stroke.normal }, face)
+	titleLabel.TextScaled = true
+	Ui.make("UITextSizeConstraint", { MaxTextSize = 32, MinTextSize = 14 }, titleLabel)
+
+	tabsRow = Ui.make("Frame", { Name = "TabsRow", BackgroundTransparency = 1, Visible = false, ZIndex = 4 }, face)
+	content = Ui.make("ScrollingFrame", {
+		Name = "Content", BackgroundTransparency = 1, BorderSizePixel = 0, AutomaticCanvasSize = Enum.AutomaticSize.Y,
+		CanvasSize = UDim2.new(), ScrollBarThickness = 5, ScrollBarImageColor3 = Ui.rgb(Shim.colour("faint", 0x8A84B8)),
+		ScrollingDirection = Enum.ScrollingDirection.Y, ZIndex = 3,
+	}, face)
+	Ui.make("UIListLayout", { Padding = UDim.new(0, 10), SortOrder = Enum.SortOrder.LayoutOrder, HorizontalAlignment = Enum.HorizontalAlignment.Center }, content)
+	Ui.make("UIPadding", { PaddingBottom = UDim.new(0, 10), PaddingRight = UDim.new(0, 8), PaddingTop = UDim.new(0, 4) }, content)
+
+	-- edge fades hint at more content above or below
+	local mid = C.panel
+	local function fade(name: string, reverse: boolean): Frame
+		local f = Ui.frame({ Name = name, BackgroundColor3 = Ui.rgb(mid), ZIndex = 5, Visible = false, Active = false }, face)
+		Ui.make("UIGradient", {
+			Rotation = 90,
+			Transparency = NumberSequence.new(if reverse then { NumberSequenceKeypoint.new(0, 1), NumberSequenceKeypoint.new(1, 0) } else { NumberSequenceKeypoint.new(0, 0), NumberSequenceKeypoint.new(1, 1) }),
+		}, f)
+		return f
+	end
+	fadeTop, fadeBottom = fade("FadeTop", false), fade("FadeBottom", true)
+	content:GetPropertyChangedSignal("CanvasPosition"):Connect(updateFades)
+	content:GetPropertyChangedSignal("AbsoluteCanvasSize"):Connect(updateFades)
+
+	-- close button hangs over the top-right corner (the window group is padded so it is not clipped)
+	closeHolder = Ui.closeButton(face, Panels.close).Parent :: GuiObject
+	if closeHolder == face then
+		closeHolder = face -- fallback for a real UiKit that returns the holder itself
+	end
+	closeHolder.ZIndex = 8
 
 	api = {
 		minTouch = 56,
@@ -165,6 +462,9 @@ function Panels.init(root: Instance, hooks: { playTame: (any) -> (), coinBurst: 
 		clientState = ClientState,
 		config = Deps.Config,
 		rebirthCosts = Deps.rebirthCosts,
+		firstRender = false,
+		tab = 1,
+		motion = Motion,
 		state = function(): any
 			return ClientState.get() or {}
 		end,
@@ -179,6 +479,9 @@ function Panels.init(root: Instance, hooks: { playTame: (any) -> (), coinBurst: 
 		end,
 		close = Panels.close,
 		refresh = Panels.refresh,
+		pauseRender = Panels.pauseRender,
+		resumeRender = Panels.resumeRender,
+		coinsTarget = Panels.coinsTarget,
 		playTame = function(r: any)
 			playTame(r)
 		end,
@@ -187,15 +490,24 @@ function Panels.init(root: Instance, hooks: { playTame: (any) -> (), coinBurst: 
 		end,
 	}
 
+	gui:GetPropertyChangedSignal("AbsoluteSize"):Connect(function()
+		Panels.applyLayout(nil)
+	end)
+	Panels.applyLayout(nil)
+
+	-- Reduced motion and low effects drive Motion; the server value is the source of truth once state arrives.
+	applySettingsToMotion()
+	ClientState.onChanged("settings", applySettingsToMotion)
+
 	-- re-render an open panel when something it watches changes (debounced to one render per 0.25 s)
 	for name, mod in modules do
 		for _, path in mod.watch do
 			ClientState.onChanged(path, function()
 				if openName == name and not dirty then
 					dirty = true
-					task.delay(0.25, function()
+					task.delay(math.max(0.25, holdUntil - os.clock()), function()
 						dirty = false
-						if openName == name then
+						if openName == name and os.clock() >= holdUntil then
 							render()
 						end
 					end)

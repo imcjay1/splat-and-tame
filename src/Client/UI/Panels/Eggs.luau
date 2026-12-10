@@ -1,33 +1,57 @@
 --!strict
+-- Pod shop: one raised card per slot with price, stock and a buy button. Restock timer counts down live.
 local Copy = require(script.Parent.Parent.Copy)
 local Format = require(script.Parent.Parent.Format)
 local PanelModels = require(script.Parent.Parent.PanelModels)
 local Theme = require(script.Parent.Parent.Theme)
-local Ui = require(script.Parent.Parent.UiKit)
 local Kit = require(script.Parent.Kit)
+local Shim = require(script.Parent.UiShim)
+local Ui: any = Shim.Ui
 
-local C = Theme.colours
+local C = Theme.colours :: any
 
 return {
 	title = Copy.panels.eggsTitle,
+	accent = "button",
+	icon = "pod",
 	watch = { "coins" },
 	render = function(content: Instance, api: any, _args: any)
 		local shop = api.eggShop()
 		local m = PanelModels.eggs(shop.slots, api.config.EggById, api.coins(), shop.restockAt, os.time()) -- restockAt is epoch seconds (EggShopState contract note)
+		local items: { GuiObject } = {}
 		local head = Kit.row(content, 26, 1)
-		Kit.label(head, if shop.restockAt > 0 then Copy.render(Copy.panels.eggsRestock, { time = Format.clock(m.restockIn) }) else "", 20, C.muted, Enum.TextXAlignment.Center)
+		local restock = Kit.label(head, if shop.restockAt > 0 then Copy.render(Copy.panels.eggsRestock, { time = Format.clock(m.restockIn) }) else "", Kit.type("body"), C.muted, Enum.TextXAlignment.Center)
+		if shop.restockAt > 0 then
+			task.spawn(function()
+				while restock.Parent do
+					task.wait(1)
+					if restock.Parent then
+						restock.Text = Copy.render(Copy.panels.eggsRestock, { time = Format.clock(math.max(0, shop.restockAt - os.time())) })
+					end
+				end
+			end)
+		end
 		if #m.rows == 0 then
 			local r = Kit.row(content, 40, 2)
-			Kit.label(r, Copy.panels.eggsEmpty, 22, C.muted, Enum.TextXAlignment.Center)
+			Kit.label(r, Copy.panels.eggsEmpty, Kit.type("heading"), C.muted, Enum.TextXAlignment.Center)
 			return
 		end
+		local h = math.max(76, api.minTouch + 20)
+		local W = api.contentW
 		for i, row in m.rows do
-			local card = Kit.card(content, math.max(72, api.minTouch + 16), nil, 10 + i)
-			local name = Ui.text({ text = row.name, size = 24, align = Enum.TextXAlignment.Left, Size = UDim2.new(0.5, 0, 0.5, 0), Position = UDim2.new(0, 12, 0, 4) }, card)
-			name.TextScaled = true
-			Ui.make("UITextSizeConstraint", { MaxTextSize = 24, MinTextSize = 12 }, name)
-			Ui.text({ text = Format.coins(row.price) .. "   " .. Copy.render(Copy.panels.eggsStock, { stock = row.stock }), size = 18, align = Enum.TextXAlignment.Left, colour = if row.canAfford then C.good else C.muted, Size = UDim2.new(0.5, 0, 0.4, 0), Position = UDim2.new(0, 12, 0.55, 0) }, card)
-			local b = Kit.action(card, api, Copy.buttons.buy, row.canAfford, function()
+			local card = Kit.card(content, h, nil, 10 + i)
+			table.insert(items, Kit.holder(card))
+			local bw = 130
+			local ic = Ui.icon("pod", 44, C.white, card)
+			ic.AnchorPoint = Vector2.new(0, 0.5)
+			ic.Position = UDim2.new(0, 12, 0.5, 0)
+			ic.ZIndex = 5
+			Kit.fit(card, row.name, Kit.type("title") - 2, C.white, Enum.TextXAlignment.Left, UDim2.fromOffset(W - bw - 90, 30), UDim2.fromOffset(66, 10)).ZIndex = 5
+			local coin = Ui.coin(18, card)
+			coin.Position = UDim2.fromOffset(66, h - 34)
+			coin.ZIndex = 5
+			Kit.fit(card, Format.coins(row.price) .. "   " .. Copy.render(Copy.panels.eggsStock, { stock = row.stock }), Kit.type("body"), if row.canAfford then Shim.grad("good").top else C.muted, Enum.TextXAlignment.Left, UDim2.fromOffset(W - bw - 120, 22), UDim2.fromOffset(90, h - 36)).ZIndex = 5
+			Kit.action(card, api, if row.soldOut then Shim.copy("eggsSoldOut", "Sold out") else Copy.buttons.buy, row.canAfford, function()
 				local res = api.net.invoke("BuyEgg", row.slot)
 				if res.ok then
 					api.close()
@@ -35,10 +59,8 @@ return {
 				else
 					api.toasts.showCode(res.code)
 				end
-			end, C.good)
-			b.AnchorPoint = Vector2.new(1, 0.5)
-			b.Position = UDim2.new(1, -10, 0.5, 0)
-			b.Size = UDim2.fromOffset(130, api.minTouch)
+			end, { variant = "good", width = bw, height = api.minTouch, AnchorPoint = Vector2.new(1, 0.5), Position = UDim2.new(1, -12, 0.5, 0), size = Kit.type("heading"), ZIndex = 8 })
 		end
+		Kit.enter(items, api)
 	end,
 }

@@ -5,7 +5,7 @@
 local PanelModels = {}
 
 ------------------------------------------------------------------------ index
-export type IndexEntry = { id: string, name: string, rarity: string, rank: number, colour: number, found: boolean, count: number, finishes: number }
+export type IndexEntry = { id: string, name: string, rarity: string, rank: number, colour: number, found: boolean, count: number, finishes: number, firstAt: number }
 export type IndexGroup = {
 	id: string, name: string, entries: { IndexEntry }, found: number, total: number,
 	complete: boolean, claimed: boolean, claimable: boolean, hasReward: boolean,
@@ -42,7 +42,7 @@ function PanelModels.index(state: any, creatures: { any }, islands: { any }, rar
 					nFin += 1
 				end
 			end
-			table.insert(g.entries, { id = c.id, name = c.displayName, rarity = c.rarity, rank = r.rank, colour = r.colour, found = rec ~= nil, count = count, finishes = nFin })
+			table.insert(g.entries, { id = c.id, name = c.displayName, rarity = c.rarity, rank = r.rank, colour = r.colour, found = rec ~= nil, count = count, finishes = nFin, firstAt = if rec then rec.firstAt or 0 else 0 })
 		end
 	end
 	table.insert(groups, special)
@@ -177,7 +177,17 @@ function PanelModels.offline(state: any, minSeconds: number)
 end
 
 ------------------------------------------------------------------------ shop
-export type ShopRow = { id: string, name: string, kind: string, price: number, buyable: boolean, owned: boolean, robloxId: number, blurb: string }
+export type ShopRow = {
+	id: string, name: string, kind: string, price: number, buyable: boolean, owned: boolean, robloxId: number, blurb: string,
+	state: string, -- "owned" | "soon" (robloxId 0) | "buy"
+	ribbon: string?, -- "best" | "popular"
+	premium: boolean, -- passes get the gold border and the shine
+}
+
+-- Presentation choices, not tuning: which product wears which ribbon.
+PanelModels.SHOP_BEST_VALUE = "VIP"
+PanelModels.SHOP_MOST_POPULAR = "DoubleCoins"
+
 
 -- blurbs: player-facing copy keyed by product id (Copy.shopBlurbs). Products.grants is a spec for Commerce and is
 -- never shown; a product without copy shows no blurb.
@@ -185,9 +195,13 @@ function PanelModels.shop(products: { any }, passes: { [string]: boolean }?, blu
 	local rows: { ShopRow } = {}
 	for _, p in products do
 		local owned = p.kind == "Pass" and passes ~= nil and passes[p.id] == true
+		local buyable = p.robloxId > 0 and not owned
 		table.insert(rows, {
 			id = p.id, name = p.displayName, kind = p.kind, price = p.priceRobux, robloxId = p.robloxId,
-			owned = owned, buyable = p.robloxId > 0 and not owned, blurb = if blurbs and blurbs[p.id] then blurbs[p.id] else "",
+			owned = owned, buyable = buyable, blurb = if blurbs and blurbs[p.id] then blurbs[p.id] else "",
+			state = if owned then "owned" elseif p.robloxId <= 0 then "soon" else "buy",
+			ribbon = if p.id == PanelModels.SHOP_BEST_VALUE then "best" elseif p.id == PanelModels.SHOP_MOST_POPULAR then "popular" else nil,
+			premium = p.kind == "Pass",
 		})
 	end
 	return rows
@@ -209,6 +223,317 @@ function PanelModels.eggs(slots: any, eggById: { [string]: any }, coins: number,
 		end
 	end
 	return { rows = rows, restockIn = math.max(0, restockAt - serverNow) }
+end
+
+------------------------------------------------------------------------ shared frame
+export type Margin = { top: number, left: number, bottom: number, right: number }
+PanelModels.OVERHANG = 12 -- the close button sticks out of the window's top-right corner by this much
+PanelModels.WINDOW_PAD = 20 -- the window CanvasGroup is this much bigger on every side, so the overhang and shadow are not clipped
+
+-- Window size per device (ui_vfx_spec 4.1). View sizes are design px; sideW is the HUD side button width.
+function PanelModels.windowSize(form: string, landscape: boolean, viewW: number, viewH: number, margin: Margin, sideW: number): (number, number)
+	local mw, mh = margin.left + margin.right, margin.top + margin.bottom
+	local w, h
+	if form == "phone" and not landscape then
+		w, h = viewW - mw - 8, math.min(640, viewH - mh - 24)
+	elseif form == "phone" then
+		w, h = math.min(620, viewW - mw - 2 * sideW - 24), viewH - mh - 8
+	elseif form == "tablet" then
+		w, h = 620, math.min(600, viewH - mh - 40)
+	else
+		w, h = 640, math.min(540, viewH - mh - 40)
+	end
+	return math.max(240, math.floor(w)), math.max(220, math.floor(h))
+end
+
+-- Window origin inside the view (design px): centred in the safe area, then nudged so the close button's overhang
+-- (its real size, not just 12 px, since the button grows with minTouch) stays on screen.
+function PanelModels.windowOrigin(viewW: number, viewH: number, margin: Margin, w: number, h: number, closeSize: number): (number, number)
+	local overhang = math.max(PanelModels.OVERHANG, closeSize / 2 - 14)
+	local x = margin.left + ((viewW - margin.left - margin.right) - w) / 2
+	local y = margin.top + ((viewH - margin.top - margin.bottom) - h) / 2
+	x = math.min(x, viewW - w - overhang)
+	y = math.max(y, overhang)
+	return math.max(0, x), y
+end
+
+export type Bands = { header: number, tabsTop: number, tabs: number, contentTop: number, contentH: number, closeX: number, closeY: number, closeSize: number, titleW: number }
+-- Header band, optional tab row and scroll area inside a window of w x h. Close button centre is (w - 14, 14).
+function PanelModels.frame(w: number, h: number, minTouch: number, hasTabs: boolean): Bands
+	local header = minTouch + 18
+	local close = math.max(52, minTouch)
+	local tabsTop = header + 8
+	local tabs = if hasTabs then minTouch else 0
+	local contentTop = if hasTabs then tabsTop + tabs + 8 else header + 6
+	return {
+		header = header, tabsTop = tabsTop, tabs = tabs, contentTop = contentTop, contentH = h - contentTop - 8,
+		closeX = w - 14 - close / 2, closeY = 14 - close / 2, closeSize = close,
+		-- the title stops short of the close button's left edge, so a long title can never sit under it
+		titleW = math.max(0, w - 14 - close - 12 - 18),
+	}
+end
+
+------------------------------------------------------------------------ index (cells, tabs, new)
+export type IndexTab = { id: string, label: string, found: number, total: number }
+function PanelModels.indexTabs(groups: { IndexGroup }, raresLabel: string): { IndexTab }
+	local out: { IndexTab } = {}
+	for _, g in groups do
+		table.insert(out, { id = g.id, label = if g.id == "Special" then raresLabel else g.name, found = g.found, total = g.total })
+	end
+	return out
+end
+
+-- 104 x 124 cells (phone 92 x 112); icon 84 (phone 74); name strip 24.
+function PanelModels.indexCell(form: string): { w: number, h: number, icon: number, strip: number, pad: number }
+	if form == "phone" then
+		return { w = 92, h = 112, icon = 74, strip = 24, pad = 10 }
+	end
+	return { w = 104, h = 124, icon = 84, strip = 24, pad = 10 }
+end
+
+function PanelModels.gridColumns(innerW: number, cellW: number, pad: number): number
+	return math.max(1, math.floor((innerW + pad) / (cellW + pad)))
+end
+
+-- Creatures found since the player last looked: found, not in `seen`, and first found this session (firstAt is
+-- unix seconds). seen is the per-session set of ids already shown; nil means nothing seen yet.
+function PanelModels.newlyFound(seen: { [string]: boolean }?, g: IndexGroup, sessionStart: number): { [string]: boolean }
+	local out: { [string]: boolean } = {}
+	for _, e in g.entries do
+		if e.found and not (seen and seen[e.id]) and e.firstAt >= sessionStart then
+			out[e.id] = true
+		end
+	end
+	return out
+end
+
+function PanelModels.markSeen(seen: { [string]: boolean }, groups: { IndexGroup })
+	for _, g in groups do
+		for _, e in g.entries do
+			if e.found then
+				seen[e.id] = true
+			end
+		end
+	end
+end
+
+export type SetProgress = { found: number, total: number, ratio: number, state: string, needed: number }
+function PanelModels.setProgress(g: IndexGroup): SetProgress
+	return {
+		found = g.found, total = g.total, ratio = if g.total > 0 then g.found / g.total else 0,
+		state = if not g.hasReward then "none" else PanelModels.claimState(g), needed = g.setTotal or g.total,
+	}
+end
+
+------------------------------------------------------------------------ shop layout
+function PanelModels.shopKinds(): { string }
+	return { "Pass", "Product" }
+end
+
+function PanelModels.shopFilter(rows: { ShopRow }, tab: number): { ShopRow }
+	local kind = PanelModels.shopKinds()[tab] or "Pass"
+	local out: { ShopRow } = {}
+	for _, r in rows do
+		if r.kind == kind then
+			table.insert(out, r)
+		end
+	end
+	return out
+end
+
+-- Two columns on tablet, desktop and phone landscape; one on phone portrait. Heights: 140 (1 col) or 196 (2 col).
+function PanelModels.shopCards(form: string, landscape: boolean): { cols: number, h: number, illo: number }
+	if form == "phone" and not landscape then
+		return { cols = 1, h = 140, illo = 104 }
+	end
+	return { cols = 2, h = 196, illo = 104 }
+end
+
+------------------------------------------------------------------------ daily layout and celebration
+export type DailyTile = { day: number, x: number, y: number, w: number, h: number, cx: number, cy: number }
+-- Tiles inside a canvas of innerW wide. One row on landscape, tablet and desktop (days 1 to 6 at 76 x 100, day 7 at
+-- 100 x 124, scaled down to fit); phone portrait is 4 + 3 rows with day 7 bigger. Returns tiles and the canvas height.
+function PanelModels.dailyTiles(form: string, landscape: boolean, innerW: number): ({ DailyTile }, number)
+	local gap = 8
+	local tiles: { DailyTile } = {}
+	local function put(day: number, x: number, y: number, w: number, h: number)
+		table.insert(tiles, { day = day, x = x, y = y, w = w, h = h, cx = x + w / 2, cy = y + h / 2 })
+	end
+	if form == "phone" and not landscape then
+		local w = math.floor((innerW - 3 * gap) / 4)
+		local h = math.floor(w * 1.32)
+		for i = 1, 4 do
+			put(i, (i - 1) * (w + gap), 0, w, h)
+		end
+		-- second row: days 5, 6 and a bigger day 7, centred
+		local big = math.min(math.floor(w * 1.5), innerW - 2 * w - 2 * gap)
+		local rowW = 2 * w + big + 2 * gap
+		local x0 = math.floor((innerW - rowW) / 2)
+		local y2 = h + gap + 8
+		local bh = math.floor(h * 1.24)
+		put(5, x0, y2 + (bh - h), w, h)
+		put(6, x0 + w + gap, y2 + (bh - h), w, h)
+		put(7, x0 + 2 * (w + gap), y2, big, bh)
+		return tiles, y2 + bh
+	end
+	local scale = 1
+	local need = 6 * 76 + 100 + 6 * gap
+	if need > innerW then
+		scale = innerW / need
+	end
+	local w, h = math.floor(76 * scale), math.floor(100 * scale)
+	local bw, bh = math.floor(100 * scale), math.floor(124 * scale)
+	local total = 6 * w + bw + 6 * gap
+	local x = math.floor((innerW - total) / 2)
+	for i = 1, 6 do
+		put(i, x, bh - h, w, h)
+		x += w + gap
+	end
+	put(7, x, 0, bw, bh)
+	return tiles, bh
+end
+
+export type PathDot = { x: number, y: number, segment: number, order: number } -- segment i links day i to day i+1
+-- Dotted path (4 px dots, 10 px apart) between tile centres, only inside a row (rows wrap on phone portrait).
+function PanelModels.pathDots(tiles: { DailyTile }): { PathDot }
+	local dots: { PathDot } = {}
+	for i = 1, #tiles - 1 do
+		local a, b = tiles[i], tiles[i + 1]
+		if math.abs(a.cy - b.cy) < 1 or math.abs((a.y + a.h) - (b.y + b.h)) < 1 then
+			local ax, ay = a.x + a.w, a.y + a.h / 2
+			local bx, by = b.x, b.y + b.h / 2
+			-- the tiles in a row share a baseline, not a centre line, so the path runs along the lower tile's middle
+			local y = math.min(math.max(ay, by), math.min(a.y + a.h, b.y + b.h) - 8)
+			local len = bx - ax
+			local n = math.max(1, math.floor(len / 10))
+			for k = 1, n do
+				table.insert(dots, { x = ax + (k - 0.5) * len / n, y = y, segment = i, order = k })
+			end
+		end
+	end
+	return dots
+end
+
+-- A segment is filled once the day it leaves from has been claimed.
+function PanelModels.segmentFilled(days: { DailyDay }, segment: number): boolean
+	local d = days[segment]
+	return d ~= nil and d.status == "claimed"
+end
+
+-- Seconds until the next UTC day (the daily reset the server uses).
+function PanelModels.dailyCountdown(nowUnix: number): number
+	return 86400 - (nowUnix % 86400)
+end
+
+export type Beat = { at: number, id: string }
+-- The claim celebration, as beats (seconds from the tap). Panels/Daily runs them; input on the tile is ignored until `total`.
+PanelModels.DAILY_CELEBRATION = {
+	total = 1.6,
+	beats = {
+		{ at = 0.00, id = "pop" }, -- tile pops, rays, sting
+		{ at = 0.15, id = "lift" }, -- reward icon lifts out of the tile
+		{ at = 0.35, id = "fly" }, -- coins fly, luck flies, pod pops
+		{ at = 0.40, id = "confetti" },
+		{ at = 0.55, id = "stamp" }, -- check stamp slams on
+		{ at = 0.80, id = "path" }, -- path fills to the next tile, button becomes the countdown
+	} :: { Beat },
+}
+
+------------------------------------------------------------------------ rebirth (hold to confirm, layout)
+PanelModels.HOLD_SECONDS = 1.2
+PanelModels.HOLD_TICK = 0.2
+PanelModels.HOLD_DRAIN = 0.2
+
+-- startedAt nil means not holding. Progress is linear; complete when the full time has been held.
+function PanelModels.holdProgress(startedAt: number?, now: number, duration: number?): (number, boolean)
+	if startedAt == nil then
+		return 0, false
+	end
+	local d = duration or PanelModels.HOLD_SECONDS
+	if now - startedAt >= d - 1e-9 then
+		return 1, true
+	end
+	return math.clamp((now - startedAt) / d, 0, 1), false
+end
+
+-- Tick times (seconds into the hold) and a rising volume for each, one tick per 0.2 s.
+function PanelModels.holdTicks(duration: number?): { { at: number, volume: number } }
+	local d = duration or PanelModels.HOLD_SECONDS
+	local n = math.floor(d / PanelModels.HOLD_TICK + 1e-6)
+	local out = {}
+	for i = 1, n do
+		table.insert(out, { at = i * PanelModels.HOLD_TICK, volume = 0.3 + 0.6 * (i / n) })
+	end
+	return out
+end
+
+function PanelModels.rebirthNeed(cost: number, coins: number): number
+	return math.max(0, math.ceil(cost - coins))
+end
+
+export type RebirthLayout = { tier: string, hero: number, lists: number, cost: number, bar: number, button: number, count: number }
+-- Row heights from the room there is, so the hold button never leaves the window. Tiers: full (hero at least 120),
+-- compact (shorter hero, lists kept), tight (one-line keep/lose note).
+function PanelModels.rebirthLayout(avail: number, minTouch: number): RebirthLayout
+	local gap = 8
+	local btn = math.max(68, minTouch + 8)
+	local tiers: { RebirthLayout } = {
+		{ tier = "full", hero = 132, lists = 84, cost = 32, bar = 16, button = btn, count = 22 },
+		{ tier = "compact", hero = 92, lists = 68, cost = 28, bar = 14, button = math.max(minTouch, 60), count = 0 },
+		{ tier = "tight", hero = 64, lists = 34, cost = 24, bar = 12, button = minTouch, count = 0 },
+	}
+	for _, r in tiers do
+		local n, sum = 0, 0
+		for _, h in { r.hero, r.lists, r.cost, r.bar, r.button, r.count } do
+			if h > 0 then
+				n += 1
+				sum += h
+			end
+		end
+		if sum + (n - 1) * gap <= avail then
+			return r
+		end
+	end
+	return tiers[3]
+end
+
+------------------------------------------------------------------------ settings
+export type SettingRow = { key: string, copy: string, on: boolean }
+local SETTING_ROWS = {
+	{ key = "lowEffects", copy = "settingsLowEffects" },
+	{ key = "reducedMotion", copy = "settingsReducedMotion" },
+	{ key = "music", copy = "settingsMusic" },
+	{ key = "sfx", copy = "settingsSfx" },
+	{ key = "skipCinematics", copy = "settingsSkip" },
+}
+function PanelModels.settingsRows(settings: { [string]: any }?): { SettingRow }
+	local out: { SettingRow } = {}
+	for _, r in SETTING_ROWS do
+		-- music and sfx default to on in PlayerData; everything else defaults to off
+		local default = r.key == "music" or r.key == "sfx"
+		local v = if settings then settings[r.key] else nil
+		table.insert(out, { key = r.key, copy = r.copy, on = if v == nil then default else v == true })
+	end
+	return out
+end
+
+function PanelModels.settingsRowHeight(minTouch: number): number
+	return math.max(64, minTouch + 8)
+end
+
+-- Toggle: track 64 x 34, knob 28; knob x is 3 (off) or 33 (on).
+PanelModels.TOGGLE = { w = 64, h = 34, knob = 28, offX = 3, onX = 33 }
+function PanelModels.knobX(on: boolean): number
+	return if on then PanelModels.TOGGLE.onX else PanelModels.TOGGLE.offX
+end
+
+------------------------------------------------------------------------ unlock
+function PanelModels.islandHeader(island: { palette: { number }? }?): (number?, number?)
+	local p = if island then island.palette else nil
+	if p and p[1] and p[2] then
+		return p[1], p[2]
+	end
+	return nil, nil
 end
 
 return PanelModels
