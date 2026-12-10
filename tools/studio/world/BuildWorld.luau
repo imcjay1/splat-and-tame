@@ -113,9 +113,10 @@ local function buildIsland(isl: Model)
 	local shop = isl:FindFirstChild("EggShop")
 	if shop then
 		local stands = {}
-		for _, d in shop:GetDescendants() do
-			if d:IsA("BasePart") and string.find(d.Name, "Egg") then
-				table.insert(stands, d)
+		for _, slot in shop:GetChildren() do
+			local b = slot:FindFirstChild("Base")
+			if b and b:IsA("BasePart") then
+				table.insert(stands, b)
 			end
 		end
 		table.sort(stands, function(x, y)
@@ -127,6 +128,7 @@ local function buildIsland(isl: Model)
 			local base = s.CFrame * CFrame.new(0, -s.Size.Y / 2, 0)
 			place("EggPedestal_" .. ((i - 1) % 4 + 1), facing(base.Position, ground.Position), f, true)
 			hide(s)
+			hide((s.Parent :: Instance):FindFirstChild("Sign"))
 		end
 		if #stands > 0 then
 			local c = sum / #stands
