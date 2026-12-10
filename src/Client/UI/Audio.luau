@@ -4,10 +4,12 @@
 
 local SoundService = game:GetService("SoundService")
 
+local SoundLimit = require(script.Parent.SoundLimit)
 local Sounds = require(script.Parent.Sounds)
 
 local Audio = {}
 
+local limiter = SoundLimit.new() -- no key plays more than 8 times a second
 local sfxGroup: SoundGroup
 local musicGroup: SoundGroup
 
@@ -36,9 +38,19 @@ function Audio.applySettings(settings: { sfx: boolean?, music: boolean? })
 	musicGroup.Volume = if settings.music == false then 0 else 1
 end
 
-function Audio.play(key: string, volume: number?): Sound?
+-- The music group, for the Music module (obeys the music setting).
+function Audio.musicGroup(): SoundGroup
+	ensure()
+	return musicGroup
+end
+
+-- minGap: optional minimum seconds between plays of this key (the pen income tick uses 2).
+function Audio.play(key: string, volume: number?, minGap: number?): Sound?
 	local id = (Sounds.ids :: any)[key]
 	if type(id) ~= "string" or id == "" then
+		return nil
+	end
+	if not SoundLimit.allow(limiter, key, os.clock(), minGap) then
 		return nil
 	end
 	ensure()

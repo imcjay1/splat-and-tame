@@ -9,6 +9,7 @@ local UserInputService = game:GetService("UserInputService")
 local UI = script.Parent
 
 local Audio = require(UI.Audio)
+local Music = require(UI.Music)
 local Banners = require(UI.Banners)
 local ClientState = require(UI.ClientState)
 local Cinematics = require(UI.Cinematics)
@@ -222,6 +223,7 @@ end)
 task.spawn(function()
 	local state = ClientState.waitForReady()
 	Audio.applySettings(state.settings or {})
+	Music.start()
 	ClientState.onChanged("settings", function(settings: any)
 		if type(settings) == "table" then
 			Audio.applySettings(settings)
