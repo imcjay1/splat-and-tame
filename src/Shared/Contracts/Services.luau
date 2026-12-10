@@ -45,7 +45,7 @@ Services.DataService = {
 	"getLuck(player: Player, extra: number?) -> number -- all luck sources, capped",
 	"getUpgradeValue(player: Player, upgradeId: UpgradeId) -> number",
 	"isIslandUnlocked(player: Player, islandId: IslandId) -> boolean",
-	"grantTame(player: Player, input: { creatureId: CreatureId, rarity: RarityId, finish: FinishId, islandId: IslandId, source: string, oddsOneIn: number, luck: number }) -> TameResult",
+	"grantTame(player: Player, input: { uid: CreatureUid?, creatureId: CreatureId, rarity: RarityId, finish: FinishId, islandId: IslandId, source: string, oddsOneIn: number, luck: number }) -> TameResult",
 	"   -- adds to pen (penFullPolicy), index, pity, stats; fires StatePatch; emits Events CreatureTamed; returns the full TameResult",
 	"   -- caller (Creatures) then sends TameResult to the client and Announcement if Legendary+",
 	"addCoins(player: Player, amount: number, reason: CoinReason)",
@@ -55,6 +55,10 @@ Services.DataService = {
 	"hasPass(player: Player, productId: string) -> boolean",
 	"markReceipt(player: Player, purchaseId: string) -> boolean -- false if already processed",
 	"setFunnelStep(player: Player, step: number) -> boolean -- true if it moved forward",
+	"getIslandStatus(player: Player, islandId: IslandId) -> { unlocked: boolean, requirementsMet: boolean, coins: number? }",
+	"setPaintStorm(active: boolean) -- server-wide luck event switch",
+	"snapshot(player: Player) -> ClientState?",
+	"-- Islands unlock strictly in order. grantTame generates a uid when none is given.",
 }
 
 -- ServerScriptService.Server.Creatures.CreatureService (owner: Creatures and combat)
