@@ -115,6 +115,7 @@ local function updateDrip(s: State, paint: number)
 		local att = centreAttachment(model, root)
 		s.dripAtt = att
 		local e = Instance.new("ParticleEmitter")
+		e:SetAttribute("FxOwned", true) -- not a baked template effect: CreatureFx leaves it alone
 		e.Name = "PaintDrip"
 		FxSettings.texture(e, FxAssets.vfx_paint_droplet)
 		e.Lifetime = NumberRange.new(0.6)
@@ -284,6 +285,7 @@ function CreatureHit.setFleeing(model: Model, on: boolean)
 		active[model] = true
 		if not s.flee and fleeCount < MAX_FLEE_EMITTERS and model.PrimaryPart then
 			local e = Instance.new("ParticleEmitter")
+			e:SetAttribute("FxOwned", true) -- not a baked template effect: CreatureFx leaves it alone
 			e.Name = "FleeDust"
 			FxSettings.texture(e, FxAssets.vfx_smoke_puff)
 			e.Color = ColorSequence.new(Color3.fromRGB(0xF4, 0xF1, 0xFF))

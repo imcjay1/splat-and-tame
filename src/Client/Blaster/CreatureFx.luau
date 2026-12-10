@@ -6,7 +6,8 @@
 --     while moving, inside a shared budget: at most 6 auras active per client, nearest first, with
 --     live-particle budgets per FxTier (Legendary 60, Mythic 200, Secret 200).
 -- Covers wild creatures (tag LiveCreature) and pen creatures (Workspace.PenCreatures). One
--- RenderStepped loop; models beyond 120 studs are skipped. lowEffects halves rates and drops trails.
+-- RenderStepped loop; models beyond 120 studs are skipped. lowEffects scales every emitter
+-- (including the ones baked into the templates) to 0.3x, dims lights and drops trails.
 -- Everything is cosmetic: nothing here is replicated or trusted.
 
 local Workspace = game:GetService("Workspace")
@@ -20,6 +21,7 @@ local FxMath = require(script.Parent.FxMath)
 local StateView = require(script.Parent.StateView)
 local VfxMath = require(script.Parent.VfxMath)
 local RarityAura = require(script.Parent.RarityAura)
+local EmitterBudget = require(script.Parent.EmitterBudget)
 local Config = require(Shared:WaitForChild("Config")) :: any
 
 local CreatureFx = {}
@@ -28,6 +30,10 @@ local P = World.PartFxAttributes
 local M = World.ModelFxAttributes
 local AURA_LIFETIME = 2.0 -- average haze particle life in seconds (rate = budget / this)
 local SLOW_EVERY = 0.25 -- distance checks and aura selection
+local BASE_RATE = "FxBaseRate" -- authored Rate of a baked emitter, so scaling is always base * scale
+local BASE_BRIGHT = "FxBaseBrightness"
+local BASE_ENABLED = "FxBaseEnabled"
+local OWNED = "FxOwned" -- set on effects built at runtime (ours or other client modules): never rescaled here
 
 type FxPart = {
 	part: BasePart,
@@ -75,6 +81,9 @@ type Tracked = {
 	rarityId: string,
 	rarityActive: boolean?,
 	rarityAura: string, -- Config.Rarities aura kind, "None" for Common to Rare
+	baked: { emitters: { ParticleEmitter }, lights: { Light }, trails: { Trail }, seen: { [Instance]: boolean } },
+	bakedSig: string?,
+	bakedConn: RBXScriptConnection?,
 	strength: number, -- 1 wild; pen display copies carry AuraStrength (0.25) so rares do not glare in the pen
 }
 
@@ -143,6 +152,9 @@ local function untrack(model: Instance)
 	end
 	tracked[model] = nil
 	activeAuras[t.id] = nil
+	if t.bakedConn then
+		t.bakedConn:Disconnect()
+	end
 	RarityAura.remove(model)
 	-- a model leaving by the tame bubble keeps existing for a moment, so clean our additions
 	local a = t.aura
@@ -183,6 +195,74 @@ local function untrack(model: Instance)
 	end
 end
 
+---------------------------------------------------------------- baked effects (templates)
+-- Emitters, lights and trails that came with the model. Each stores its authored value in an attribute
+-- the first time it is seen, and every later write is base * budget, so repeated scans never compound.
+local function registerBaked(t: Tracked, inst: Instance)
+	if t.baked.seen[inst] or inst:GetAttribute(OWNED) == true then
+		return
+	end
+	if inst:IsA("ParticleEmitter") then
+		t.baked.seen[inst] = true
+		if inst:GetAttribute(BASE_RATE) == nil then
+			inst:SetAttribute(BASE_RATE, inst.Rate)
+		end
+		table.insert(t.baked.emitters, inst)
+		t.bakedSig = nil
+	elseif inst:IsA("Light") then
+		t.baked.seen[inst] = true
+		if inst:GetAttribute(BASE_BRIGHT) == nil then
+			inst:SetAttribute(BASE_BRIGHT, inst.Brightness)
+			inst:SetAttribute(BASE_ENABLED, inst.Enabled)
+		end
+		table.insert(t.baked.lights, inst)
+		t.bakedSig = nil
+	elseif inst:IsA("Trail") then
+		t.baked.seen[inst] = true
+		if inst:GetAttribute(BASE_ENABLED) == nil then
+			inst:SetAttribute(BASE_ENABLED, inst.Enabled)
+		end
+		table.insert(t.baked.trails, inst)
+		t.bakedSig = nil
+	end
+end
+
+local function registerAllBaked(t: Tracked)
+	for _, d in t.model:GetDescendants() do
+		registerBaked(t, d)
+	end
+end
+
+-- Writes the budget onto every baked effect, only when the budget (or the set of effects) changed.
+local function applyBaked(t: Tracked, low: boolean)
+	local sig = EmitterBudget.signature(low, qualityLevel, t.strength)
+	if sig == t.bakedSig then
+		return
+	end
+	t.bakedSig = sig
+	local scale = EmitterBudget.scale(low, qualityLevel, t.strength)
+	for _, e in t.baked.emitters do
+		local base = e:GetAttribute(BASE_RATE)
+		if e.Parent and type(base) == "number" then
+			e.Rate = EmitterBudget.rate(base, scale)
+		end
+	end
+	local lightScale = EmitterBudget.lightScale(low)
+	for _, l in t.baked.lights do
+		local base = l:GetAttribute(BASE_BRIGHT)
+		if l.Parent and type(base) == "number" then
+			l.Brightness = base * lightScale
+			l.Enabled = l:GetAttribute(BASE_ENABLED) ~= false and t.strength > 0
+		end
+	end
+	local trailsOn = EmitterBudget.trailsOn(low, t.strength)
+	for _, tr in t.baked.trails do
+		if tr.Parent then
+			tr.Enabled = trailsOn and tr:GetAttribute(BASE_ENABLED) ~= false
+		end
+	end
+end
+
 local function track(model: Instance)
 	if not model:IsA("Model") or tracked[model] then
 		return
@@ -191,9 +271,13 @@ local function track(model: Instance)
 	local id = "fx" .. nextId
 	local entry: Tracked = {
 		id = id, model = model, parts = {}, near = false, tier = "Legendary",
-		lastPos = Vector3.zero, moving = false, veins = {}, halos = {}, reveal = nil, scanned = false, strength = 1, rarityId = "", rarityAura = "None",
+		lastPos = Vector3.zero, moving = false, baked = { emitters = {}, lights = {}, trails = {}, seen = {} }, veins = {}, halos = {}, reveal = nil, scanned = false, strength = 1, rarityId = "", rarityAura = "None",
 	}
 	tracked[model] = entry
+	entry.bakedConn = model.DescendantAdded:Connect(function(d)
+		registerBaked(entry, d)
+	end)
+	registerAllBaked(entry)
 	model.Destroying:Connect(function()
 		untrack(model)
 	end)
@@ -210,6 +294,7 @@ local function track(model: Instance)
 			return
 		end
 		for pass = 1, 2 do
+			registerAllBaked(entry)
 			entry.parts = scanParts(model)
 			local aura = model:GetAttribute(M.AuraColour)
 			local trail = model:GetAttribute(M.TrailColour)
@@ -255,6 +340,7 @@ end
 local function makeTrail(a0: Attachment, a1: Attachment, colour: Color3, lifetime: number): Trail
 	local trail = Instance.new("Trail")
 	trail.Name = "AuraTrail"
+	trail:SetAttribute(OWNED, true)
 	trail.Attachment0 = a0
 	trail.Attachment1 = a1
 	trail.Lifetime = lifetime
@@ -270,6 +356,7 @@ end
 
 local function softPuff(parent: Attachment, colour: Color3, size: number, life: number): ParticleEmitter
 	local e = Instance.new("ParticleEmitter")
+	e:SetAttribute(OWNED, true)
 	e.Color = ColorSequence.new(colour)
 	e.LightEmission = 0.3
 	e.Lifetime = NumberRange.new(life * 0.7, life * 1.3)
@@ -305,6 +392,7 @@ local function buildAura(t: Tracked): Aura?
 
 	local emitter = Instance.new("ParticleEmitter")
 	emitter.Name = "AuraHaze"
+	emitter:SetAttribute(OWNED, true)
 	emitter.Color = ColorSequence.new(colour)
 	emitter.LightEmission = 0.6
 	emitter.Lifetime = NumberRange.new(AURA_LIFETIME - 0.4, AURA_LIFETIME + 0.4)
@@ -319,6 +407,7 @@ local function buildAura(t: Tracked): Aura?
 
 	local light = Instance.new("PointLight")
 	light.Name = "AuraLight"
+	light:SetAttribute(OWNED, true)
 	light.Color = colour
 	light.Range = 8 + height
 	light.Brightness = 1.2
@@ -458,6 +547,7 @@ scanAccents = function(t: Tracked)
 		if string.sub(n, 1, 8) == "EyeFlash" then
 			local l = Instance.new("PointLight")
 			l.Name = "RevealEyeLight"
+			l:SetAttribute(OWNED, true)
 			l.Color = t.auraColour or Color3.new(1, 1, 1)
 			l.Range = 14
 			l.Brightness = 0
@@ -548,6 +638,11 @@ slowPass = function(low: boolean)
 				table.insert(cands, { id = t.id, dist = dist })
 			end
 		end
+	end
+	-- baked template effects follow the budget for every tracked model, near or far, so nothing keeps
+	-- full rate after Low effects goes on and new streamed-in models start at the right rate
+	for _, t in tracked do
+		applyBaked(t, low)
 	end
 	local selected = FxMath.selectAuras(cands, FxMath.MAX_AURAS, FxMath.MAX_DISTANCE, activeAuras)
 	for _, t in tracked do

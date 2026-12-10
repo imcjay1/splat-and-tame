@@ -76,6 +76,7 @@ end
 
 local function emitter(parent: Instance, tex: string): ParticleEmitter
 	local e = Instance.new("ParticleEmitter")
+	e:SetAttribute("FxOwned", true) -- not a baked template effect: CreatureFx leaves it alone
 	e.Rate = 0
 	e.Enabled = false
 	FxSettings.texture(e, tex)
