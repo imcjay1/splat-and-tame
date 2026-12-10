@@ -9,6 +9,7 @@ export type IndexEntry = { id: string, name: string, rarity: string, rank: numbe
 export type IndexGroup = {
 	id: string, name: string, entries: { IndexEntry }, found: number, total: number,
 	complete: boolean, claimed: boolean, claimable: boolean, hasReward: boolean,
+	setTotal: number?, -- creatures that count towards the set bonus
 }
 
 local REWARD_MAX_RANK = 5 -- Common to Legendary count towards the island set reward
@@ -69,8 +70,20 @@ function PanelModels.index(state: any, creatures: { any }, islands: { any }, rar
 		g.complete = g.total > 0 and g.found == g.total
 		g.claimed = (state.indexRewards and state.indexRewards[g.id]) == true
 		g.claimable = g.hasReward and setTotal > 0 and setComplete and not g.claimed
+		g.setTotal = setTotal
 	end
 	return groups
+end
+
+-- Which state the set-bonus button shows: "claimed" (tick), "claimable" (bright, pulses) or "locked"
+-- (muted, not interactive, "Find all N").
+function PanelModels.claimState(g: { claimed: boolean, claimable: boolean }): string
+	if g.claimed then
+		return "claimed"
+	elseif g.claimable then
+		return "claimable"
+	end
+	return "locked"
 end
 
 function PanelModels.indexTotals(groups: { IndexGroup }): (number, number)

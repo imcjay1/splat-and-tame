@@ -29,8 +29,9 @@ return {
 			local title = Ui.text({ text = g.name .. "  " .. g.found .. "/" .. g.total .. (if g.hasReward and each > 0 then "   " .. Copy.render(Copy.panels.indexBoostEach, { percent = Format.percent(each) }) else ""), size = 24, align = Enum.TextXAlignment.Left, Size = UDim2.new(0.6, 0, 1, 0) }, header)
 			title.TextColor3 = Ui.rgb(C.white)
 			if g.hasReward then
-				local label = if g.claimed then Copy.panels.indexClaimed else Copy.panels.indexClaim
-				local b = Kit.action(header, api, label, g.claimable, function()
+				local state = PanelModels.claimState(g)
+				local label = if state == "claimed" then Copy.panels.indexClaimed elseif state == "claimable" then Copy.panels.indexClaim else Copy.render(Copy.panels.indexFindAll, { n = g.setTotal or g.total })
+				local b = Kit.action(header, api, label, state == "claimable", function()
 					local res = api.net.invoke("ClaimIndexReward", g.id)
 					if res.ok then
 						api.toasts.show("IndexRewardClaimed")
@@ -38,6 +39,16 @@ return {
 						api.toasts.showCode(res.code)
 					end
 				end, C.good)
+				if state == "locked" then
+					b.Active = false -- muted and not interactive until the set is complete
+					b.AutoButtonColor = false
+					b.TextTransparency = 0.25
+				elseif state == "claimed" then
+					b.BackgroundColor3 = Ui.rgb(0x2E7D4A)
+				else
+					-- small pulse to draw the eye to a claimable bonus
+					Ui.tween(b, 0.7, { Size = UDim2.fromOffset(202, api.minTouch + 4) }, Enum.EasingStyle.Sine, Enum.EasingDirection.InOut, -1, true)
+				end
 				b.AnchorPoint = Vector2.new(1, 0.5)
 				b.Position = UDim2.new(1, 0, 0.5, 0)
 				b.Size = UDim2.fromOffset(190, api.minTouch)
@@ -49,17 +60,17 @@ return {
 				local cell = Ui.frame({ BackgroundColor3 = Ui.rgb(if e.found then e.colour else 0x2A2850), LayoutOrder = i }, grid)
 				Ui.corner(cell, 12)
 				Ui.stroke(cell, 3, C.ink)
-				-- icon sits behind the name and count; unfound creatures show as a black silhouette
-				local icon = Ui.creatureIcon(cell, cfg.Icons, e.id, e.found, { Size = UDim2.new(1, -20, 0.64, 0), Position = UDim2.new(0.5, 0, 0.3, 0), AnchorPoint = Vector2.new(0.5, 0), ZIndex = 1 })
+				-- icon fills the tile (about 85% of its height); the name sits in a dark strip along the bottom
+				Ui.creatureIcon(cell, cfg.Icons, e.id, e.found, { Size = UDim2.fromOffset(78, 78), Position = UDim2.new(0.5, 0, 0.5, 0), AnchorPoint = Vector2.new(0.5, 0.5), ZIndex = 1 })
+				local strip = Ui.frame({ Name = "NameStrip", BackgroundColor3 = Ui.rgb(C.ink), BackgroundTransparency = 0.3, Size = UDim2.new(1, 0, 0, 24), Position = UDim2.new(0, 0, 1, 0), AnchorPoint = Vector2.new(0, 1), ZIndex = 2 }, cell)
+				Ui.corner(strip, 12)
 				local nameText = CreatureIcon.tileName(e.found, e.name, Copy.panels.indexUnknown)
-				local n = Ui.text({ text = nameText, size = 16, wrapped = true, Size = UDim2.new(1, -8, 0.55, 0), Position = UDim2.fromOffset(4, 4), colour = if e.found then Theme.textOn(e.colour) else C.muted, outline = e.found == false or icon ~= nil, ZIndex = 2 }, cell)
-				if e.found or icon then
-					n.TextColor3 = Ui.rgb(C.white) -- readable over the icon or its black silhouette
-				end
+				local n = Ui.text({ text = nameText, size = 16, wrapped = false, Size = UDim2.new(1, -6, 1, 0), Position = UDim2.fromOffset(3, 0), outline = false, ZIndex = 3 }, strip)
+				n.TextColor3 = Ui.rgb(C.white)
 				n.TextScaled = true
-				Ui.make("UITextSizeConstraint", { MaxTextSize = 18, MinTextSize = 9 }, n)
+				Ui.make("UITextSizeConstraint", { MaxTextSize = 16, MinTextSize = 8 }, n)
 				if e.found then
-					local count = Ui.text({ text = Copy.render(Copy.panels.indexSeen, { count = e.count }), size = 15, Size = UDim2.new(1, -8, 0.25, 0), Position = UDim2.new(0, 4, 0.7, 0), ZIndex = 2 }, cell)
+					local count = Ui.text({ text = Copy.render(Copy.panels.indexSeen, { count = e.count }), size = 15, Size = UDim2.new(1, -8, 0, 18), Position = UDim2.fromOffset(4, 2), align = Enum.TextXAlignment.Right, ZIndex = 2 }, cell)
 					count.TextColor3 = Ui.rgb(C.white)
 				end
 			end
