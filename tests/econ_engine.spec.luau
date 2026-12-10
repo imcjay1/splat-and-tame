@@ -495,4 +495,20 @@ t.test("retry backs off exponentially and stops on Fatal", function()
 	t.eq(calls, 1)
 end)
 
+t.test("devReset returns a profile to brand new and marks everything dirty", function()
+	local s, ctx = newSession(), ctxAt(NOW)
+	for _ = 1, 3 do tame(s, ctx, "PuffBun") end
+	s.data.coins = 500
+	local ref = s.data
+	E.devReset(s, NOW)
+	t.ok(ref == s.data, "same table")
+	t.eq(#s.data.pen, 0); t.eq(s.data.coins, 0); t.eq(s.data.islands.Candy, nil); t.eq(s.data.stats.tames, 0)
+	t.ok(s.queue.dirty.pen and s.queue.dirty.islands)
+end)
+
+t.test("index boost comes from Config.Economy.indexSetBoost", function()
+	t.eq(Config.Economy.indexSetBoost, 0.1)
+	t.eq(Logic.IndexSets.totalBoost({ Meadow = true, Candy = true, Crystal = false }, 0.25), 0.5)
+end)
+
 return t.finish()

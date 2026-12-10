@@ -1,12 +1,10 @@
 --!strict
 -- Index set rewards: finishing an island's Common..Legendary creatures gives a permanent income
--- boost. Pure. BOOST_PER_ISLAND is not in Config yet (see report: contract request).
+-- boost. Pure. The boost per island is Config.Economy.indexSetBoost, passed in.
 
 export type Creature = { id: string, rarity: string, island: string? }
 
 local IndexSets = {}
-
-IndexSets.BOOST_PER_ISLAND = 0.10 -- +10% income per completed and claimed island set
 
 local SET_RARITIES: { [string]: boolean } = { Common = true, Uncommon = true, Rare = true, Epic = true, Legendary = true }
 
@@ -35,14 +33,14 @@ function IndexSets.isComplete(creatures: { Creature }, islandId: string, index: 
 	return true
 end
 
-function IndexSets.totalBoost(indexRewards: { [string]: boolean }): number
+function IndexSets.totalBoost(indexRewards: { [string]: boolean }, perIsland: number): number
 	local n = 0
 	for _, claimed in indexRewards do
 		if claimed then
 			n += 1
 		end
 	end
-	return n * IndexSets.BOOST_PER_ISLAND
+	return n * perIsland
 end
 
 return IndexSets

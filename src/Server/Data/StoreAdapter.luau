@@ -17,7 +17,11 @@ local started = false
 local function useMemory(reason: string)
 	if memory == nil then
 		memory = MemoryStore.new()
-		warn("StoreAdapter: using an in-memory store, progress will NOT persist (" .. reason .. ")")
+		warn("==============================================================================")
+		warn("StoreAdapter: IN-MEMORY STORE IN USE. Progress will NOT persist after this session.")
+		warn("Reason: " .. reason)
+		warn("Fix: Game Settings > Security > Enable Studio Access to API Services, and publish the place.")
+		warn("==============================================================================")
 	end
 end
 
