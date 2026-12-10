@@ -101,8 +101,18 @@ Copy.buttons = {
 Copy.stand = {
 	level = "Lv {level}",
 	max = "MAX LEVEL",
-	cost = "{cost}",
+	cost = "{cost} coins",
 	prompt = "Buy",
+}
+
+-- Walk-up prompt wording: the action is a verb and the object is never empty.
+Copy.prompts = {
+	daily = { action = "Claim", object = "Daily Gift" },
+	rebirth = { action = "Rebirth", object = "Rebirth" },
+	index = { action = "Open", object = "Creature Index" },
+	eggs = { action = "Open", object = "Pods" },
+	unlock = { action = "Unlock" }, -- object is the island name
+	stand = { action = "Buy", object = "{upgrade} Lv {level}" },
 }
 
 Copy.cinematic = {

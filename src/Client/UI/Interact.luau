@@ -46,28 +46,27 @@ local function hook(tag: string, build: (Instance, Part) -> (), parts: { string 
 end
 
 function Interact.init(openPanel: (string, any?) -> ())
-	local P = Copy.buttons
 	hook(Tags.EggStand, function(inst, anchor)
-		local prompt = Ui.prompt(anchor, { action = P.eggs, object = "", distance = 12 })
+		local prompt = Ui.prompt(anchor, { action = Copy.prompts.eggs.action, object = Copy.prompts.eggs.object, distance = 12 })
 		prompt.Triggered:Connect(function()
 			Audio.play("uiOpen", 0.7)
 			openPanel("eggs", { slot = inst:GetAttribute("Slot") })
 		end)
 	end)
 	hook(Tags.DailyGiftChest, function(_, anchor)
-		local prompt = Ui.prompt(anchor, { action = P.daily, object = Copy.panels.dailyTitle, distance = 12 })
+		local prompt = Ui.prompt(anchor, { action = Copy.prompts.daily.action, object = Copy.prompts.daily.object, distance = 12 })
 		prompt.Triggered:Connect(function()
 			openPanel("daily")
 		end)
 	end)
 	hook(Tags.RebirthStand, function(_, anchor)
-		local prompt = Ui.prompt(anchor, { action = P.rebirth, object = "", distance = 12 })
+		local prompt = Ui.prompt(anchor, { action = Copy.prompts.rebirth.action, object = Copy.prompts.rebirth.object, distance = 12 })
 		prompt.Triggered:Connect(function()
 			openPanel("rebirth")
 		end)
 	end)
 	hook(Tags.IndexBoard, function(_, anchor)
-		local prompt = Ui.prompt(anchor, { action = P.index, object = "", distance = 12 })
+		local prompt = Ui.prompt(anchor, { action = Copy.prompts.index.action, object = Copy.prompts.index.object, distance = 12 })
 		prompt.Triggered:Connect(function()
 			openPanel("index")
 		end)
@@ -78,7 +77,7 @@ function Interact.init(openPanel: (string, any?) -> ())
 		if not island then
 			return
 		end
-		local prompt = Ui.prompt(anchor, { action = "Unlock", object = island.displayName, distance = 14 })
+		local prompt = Ui.prompt(anchor, { action = Copy.prompts.unlock.action, object = island.displayName, distance = 14 })
 		local busy = false
 		prompt.Triggered:Connect(function()
 			if busy then

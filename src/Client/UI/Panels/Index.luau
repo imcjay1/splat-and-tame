@@ -31,6 +31,20 @@ return {
 			if g.hasReward then
 				local state = PanelModels.claimState(g)
 				local label = if state == "claimed" then Copy.panels.indexClaimed elseif state == "claimable" then Copy.panels.indexClaim else Copy.render(Copy.panels.indexFindAll, { n = g.setTotal or g.total })
+				if state == "locked" then
+					-- not a button: no fill, no stroke, muted text and a small lock drawn from shapes
+					local tag = Ui.make("Frame", { Name = "LockedLabel", BackgroundTransparency = 1, AnchorPoint = Vector2.new(1, 0.5), Position = UDim2.new(1, 0, 0.5, 0), Size = UDim2.fromOffset(150, api.minTouch) }, header)
+					local lockW, lockH = 16, 12
+					local lock = Ui.make("Frame", { Name = "Lock", BackgroundTransparency = 1, AnchorPoint = Vector2.new(0, 0.5), Position = UDim2.new(0, 4, 0.5, 0), Size = UDim2.fromOffset(lockW, lockH + 10) }, tag)
+					local shackle = Ui.frame({ Name = "Shackle", BackgroundTransparency = 1, Size = UDim2.fromOffset(10, 12), Position = UDim2.fromOffset(3, 0) }, lock)
+					Ui.corner(shackle, 5)
+					Ui.stroke(shackle, 2, C.muted).ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+					local body = Ui.frame({ Name = "Body", BackgroundColor3 = Ui.rgb(C.muted), Size = UDim2.fromOffset(lockW, lockH), Position = UDim2.fromOffset(0, 10) }, lock)
+					Ui.corner(body, 3)
+					local t = Ui.text({ text = label, size = 16, colour = C.muted, outline = false, align = Enum.TextXAlignment.Left, Size = UDim2.new(1, -28, 1, 0), Position = UDim2.fromOffset(28, 0) }, tag)
+					t.TextTransparency = 0.1
+				end
+				if state ~= "locked" then
 				local b = Kit.action(header, api, label, state == "claimable", function()
 					local res = api.net.invoke("ClaimIndexReward", g.id)
 					if res.ok then
@@ -39,11 +53,7 @@ return {
 						api.toasts.showCode(res.code)
 					end
 				end, C.good)
-				if state == "locked" then
-					b.Active = false -- muted and not interactive until the set is complete
-					b.AutoButtonColor = false
-					b.TextTransparency = 0.25
-				elseif state == "claimed" then
+				if state == "claimed" then
 					b.BackgroundColor3 = Ui.rgb(0x2E7D4A)
 				else
 					-- small pulse to draw the eye to a claimable bonus
@@ -53,6 +63,7 @@ return {
 				b.Position = UDim2.new(1, 0, 0.5, 0)
 				b.Size = UDim2.fromOffset(190, api.minTouch)
 				b.TextSize = 16
+				end
 			end
 			local grid = Ui.make("Frame", { BackgroundTransparency = 1, Size = UDim2.new(1, 0, 0, 0), AutomaticSize = Enum.AutomaticSize.Y, LayoutOrder = gi * 10 + 1 }, content)
 			Ui.make("UIGridLayout", { CellSize = UDim2.fromOffset(92, 92), CellPadding = UDim2.fromOffset(8, 8), SortOrder = Enum.SortOrder.LayoutOrder }, grid)

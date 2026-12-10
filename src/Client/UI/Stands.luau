@@ -5,7 +5,7 @@
 
 local CollectionService = game:GetService("CollectionService")
 local RunService = game:GetService("RunService")
-local UserInputService = game:GetService("UserInputService")
+local Players = game:GetService("Players")
 
 local Audio = require(script.Parent.Audio)
 local AnchorTrack = require(script.Parent.AnchorTrack)
@@ -13,7 +13,7 @@ local ClientState = require(script.Parent.ClientState)
 local Copy = require(script.Parent.Copy)
 local Deps = require(script.Parent.Deps)
 local Format = require(script.Parent.Format)
-local Layout = require(script.Parent.Layout)
+local StandBoard = require(script.Parent.StandBoard)
 local StandInfo = require(script.Parent.StandInfo)
 local Theme = require(script.Parent.Theme)
 local Toasts = require(script.Parent.Toasts)
@@ -22,7 +22,6 @@ local Ui = require(script.Parent.UiKit)
 local Stands = {}
 
 local C = Theme.colours
-local BOARD_W, BOARD_H = 234, 130 -- screen px at the reference distance; scaled by distance each frame
 local Net = Deps.Net
 local Config = Deps.Config
 
@@ -36,6 +35,7 @@ type Entry = {
 	highlight: any?,
 	busy: boolean,
 	lastKey: string,
+	full: boolean,
 }
 
 local entries: { [Instance]: Entry } = {}
@@ -43,9 +43,10 @@ local goalUpgradeId: string? = nil
 
 local function buildGui(anchor: Part, topOffset: number): (any, any)
 	local gui = Ui.make("BillboardGui", {
-		Name = "StandBoard", Adornee = anchor, Size = UDim2.fromOffset(BOARD_W, BOARD_H),
-		StudsOffsetWorldSpace = Vector3.new(0, topOffset, 0), AlwaysOnTop = false,
-		MaxDistance = 70, LightInfluence = 0, ResetOnSpawn = false,
+		-- Size in studs (scale), not pixels: neighbouring stands are 9 studs apart and the board is narrower
+		Name = "StandBoard", Adornee = anchor, Size = UDim2.fromScale(StandBoard.FULL.w, StandBoard.FULL.h),
+		StudsOffsetWorldSpace = Vector3.new(0, topOffset, 0), AlwaysOnTop = false, Active = false,
+		MaxDistance = StandBoard.MAX_DISTANCE, LightInfluence = 0, ResetOnSpawn = false,
 	}, anchor)
 	local card = Ui.frame({ Name = "Card", Size = UDim2.fromScale(1, 1), BackgroundColor3 = Ui.rgb(C.panel) }, gui)
 	Ui.corner(card, 16)
@@ -70,8 +71,25 @@ local function buildGui(anchor: Part, topOffset: number): (any, any)
 	Ui.make("UIAspectRatioConstraint", { AspectRatio = 1 }, coin)
 	local cost = Ui.text({ text = "", Name = "Cost", Size = UDim2.fromScale(0.7, 1), Position = UDim2.fromScale(0.3, 0), align = Enum.TextXAlignment.Left, colour = C.good }, costRow)
 	cost.TextScaled = true
-	refs.coin, refs.cost = coin, cost
+	refs.coin, refs.cost, refs.costRow = coin, cost, costRow
 	return gui, refs
+end
+
+-- Full board for the stand the player is nearest to; a compact name and level for the rest.
+local function setMode(e: Entry, full: boolean)
+	if e.full == full and e.gui.Size.X.Scale > 0 then
+		return
+	end
+	e.full = full
+	local sz = StandBoard.size(full)
+	e.gui.Size = UDim2.fromScale(sz.w, sz.h)
+	local r = e.refs
+	r.value.Visible = full
+	r.costRow.Visible = full
+	r.name.Position = UDim2.fromScale(0.04, if full then 0.04 else 0.08)
+	r.name.Size = UDim2.fromScale(0.92, if full then 0.26 else 0.5)
+	r.level.Position = UDim2.fromScale(0.04, if full then 0.30 else 0.58)
+	r.level.Size = UDim2.fromScale(0.92, if full then 0.18 else 0.34)
 end
 
 local function refresh(e: Entry)
@@ -98,13 +116,15 @@ local function refresh(e: Entry)
 		r.coin.Visible = false
 	else
 		r.value.Text = Format.value(v.valueNow) .. " > " .. Format.value(v.valueNext :: number) .. " " .. v.unit
-		r.cost.Text = Format.coins(v.cost :: number)
+		r.cost.Text = Copy.render(Copy.stand.cost, { cost = Format.coins(v.cost :: number) })
 		r.cost.TextColor3 = Ui.rgb(if v.canAfford then C.good else C.bad)
 		r.coin.Visible = true
 	end
 	r.card.BackgroundColor3 = Ui.rgb(if v.canAfford then 0x2F6B3F else C.panel)
 	e.prompt.Enabled = not v.isMax
-	e.prompt.ObjectText = v.name .. (if v.cost then "  " .. Format.coins(v.cost) else "")
+	e.prompt.ActionText = Copy.prompts.stand.action
+	e.prompt.ObjectText = Copy.render(Copy.prompts.stand.object, { upgrade = v.name, level = v.level })
+		.. (if v.cost then " - " .. Copy.render(Copy.stand.cost, { cost = Format.coins(v.cost) }) else "")
 	e.lastKey = key
 end
 
@@ -148,8 +168,8 @@ local watching: { [Instance]: boolean } = {}
 local function build(inst: Instance, id: string, upgrade: any, cf: CFrame, size: Vector3)
 	local anchor = Ui.anchor(inst, cf.Position, "StandAnchor")
 	local gui, refs = buildGui(anchor, size.Y / 2 + 3.5)
-	local prompt = Ui.prompt(anchor, { action = Copy.stand.prompt, object = upgrade.displayName, distance = 12, hold = 0.15 })
-	local e: Entry = { model = inst, upgradeId = id, upgrade = upgrade, gui = gui, refs = refs, prompt = prompt, highlight = nil, busy = false, lastKey = "" }
+	local prompt = Ui.prompt(anchor, { action = Copy.stand.prompt, object = upgrade.displayName .. " Lv 1", distance = 12, hold = 0.15 })
+	local e: Entry = { model = inst, upgradeId = id, upgrade = upgrade, gui = gui, refs = refs, prompt = prompt, highlight = nil, busy = false, lastKey = "", full = true }
 	entries[inst] = e
 	prompt.Triggered:Connect(function()
 		buy(e)
@@ -222,19 +242,35 @@ function Stands.init()
 			refresh(e)
 		end
 	end)
-	-- distance scaling keeps boards readable at 30 studs on a phone (Layout.standBoardScale, Lune-tested)
-	RunService.RenderStepped:Connect(function()
-		local cam = workspace.CurrentCamera
-		if not cam then
+	-- Focus: the stand nearest the player gets the full board; boards are world-sized so nothing needs per-frame
+	-- scaling. Pure rules in StandBoard (Lune-tested).
+	local lp = Players.LocalPlayer
+	local focusAcc = 0
+	RunService.Heartbeat:Connect(function(dt)
+		focusAcc += dt
+		if focusAcc < 0.15 then
 			return
 		end
-		local touch = UserInputService.TouchEnabled
+		focusAcc = 0
+		local char = lp and lp.Character
+		local root = char and char:FindFirstChild("HumanoidRootPart")
+		local from: Vector3? = if root and root:IsA("BasePart") then root.Position else nil
+		if not from and workspace.CurrentCamera then
+			from = workspace.CurrentCamera.CFrame.Position
+		end
+		if not from then
+			return
+		end
+		local dists: { [Entry]: number } = {}
 		for _, e in entries do
-			local anchor = e.gui.Parent
+			local anchor = e.gui.Parent :: Part?
 			if anchor then
-				local f = Layout.standBoardScale((cam.CFrame.Position - anchor.Position).Magnitude, touch)
-				e.gui.Size = UDim2.fromOffset(math.floor(BOARD_W * f), math.floor(BOARD_H * f))
+				dists[e] = (anchor.Position - from).Magnitude
 			end
+		end
+		local focus = StandBoard.pickFocus(dists)
+		for _, e in entries do
+			setMode(e, e == focus)
 		end
 	end)
 	local acc = 0

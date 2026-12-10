@@ -150,8 +150,7 @@ function Hud.applyLayout(info: Layout.Info, rects: Layout.Hud)
 	els.side.Position = UDim2.fromOffset(rects.side.x, rects.side.y)
 	els.side.Size = UDim2.fromOffset(rects.side.w, rects.side.h)
 	for i, def in buttonDefs do
-		local col = (i - 1) // rects.sideRows
-		local row = (i - 1) % rects.sideRows
+		local col, row = Layout.sideCell(i, #buttonDefs, rects.sideCols)
 		local b = els.buttons[def.id].button
 		b.Size = UDim2.fromOffset(rects.sideSize, rects.sideSize)
 		b.Position = UDim2.fromOffset(col * (rects.sideSize + rects.sideGap), row * (rects.sideSize + rects.sideGap))
