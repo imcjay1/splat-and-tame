@@ -267,4 +267,11 @@ t.test("spawn logic: weighted pick, filter, shouldSpawn, flock count", function(
 	t.eq(SpawnLogic.flockCount(5, 2, 4, 12), 10)
 end)
 
+t.test("reveal model: rolled template when present, shot model as the fallback", function()
+	t.eq(TameLogic.chooseRevealModel(true, "TempestWhale", "Mudlet", true), "Rolled")
+	t.eq(TameLogic.chooseRevealModel(true, "AuroraRay", "Mudlet", false), "Shot", "template not built yet")
+	t.eq(TameLogic.chooseRevealModel(false, "Mudlet", "Mudlet", true), "Shot", "no upgrade rolled")
+	t.eq(TameLogic.chooseRevealModel(true, "Mudlet", "Mudlet", true), "Shot", "same species")
+end)
+
 return t.finish()

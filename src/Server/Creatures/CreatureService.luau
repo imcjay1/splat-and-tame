@@ -10,6 +10,7 @@ local Players = game:GetService("Players")
 local Workspace = game:GetService("Workspace")
 local RunService = game:GetService("RunService")
 local CollectionService = game:GetService("CollectionService")
+local TweenService = game:GetService("TweenService")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local ServerScriptService = game:GetService("ServerScriptService")
 
@@ -689,6 +690,103 @@ local function stepFlights(now: number)
 	end
 end
 
+local warnedMissingTemplate: { [string]: boolean } = {}
+
+-- Replaces the shot model with the rolled Mythic or Secret species at the same pivot, with a 0.3 s
+-- scale-up from 0.6 and a Neon burst in the aura colour. Returns false (leaving the shot model) when
+-- the template is missing or anything fails.
+local function swapToRolled(live: Live, plan: TameLogic.Plan, rarityDef: any): boolean
+	local def = Config.CreatureById[plan.creatureId]
+	if not def then
+		return false
+	end
+	local folder = ReplicatedStorage:FindFirstChild("CreatureModels")
+	local template = folder and folder:FindFirstChild(def.modelKey)
+	local choice = TameLogic.chooseRevealModel(plan.upgraded, plan.creatureId, live.def.id, template ~= nil and template:IsA("Model"))
+	if choice ~= "Rolled" then
+		if plan.upgraded and not warnedMissingTemplate[plan.creatureId] then
+			warnedMissingTemplate[plan.creatureId] = true
+			warn("CreatureService: no template for " .. plan.creatureId .. ", revealing the shot model instead")
+		end
+		return false
+	end
+	local ok, err = pcall(function()
+		local old = live.model
+		local pivotCF = live.root.CFrame * live.pivotToRoot:Inverse()
+		local finalScale = rarityDef.scale * VoxelKitAdapter.defaultScale(def.id)
+		local model = CreatureModels.build(def, rarityDef, finalScale)
+		if not model.PrimaryPart then
+			model:Destroy()
+			error("template has no PrimaryPart")
+		end
+		local prepared = CreatureModels.measure(model)
+		local restHover = model:GetAttribute("RestHover")
+		local newLift = if VoxelKitAdapter.isPackModel(model) and type(restHover) == "number" then Placement.hoverLift(restHover, model:GetScale()) else 0
+		local at = CFrame.new(pivotCF.Position + Vector3.new(0, newLift - live.lift, 0)) * pivotCF.Rotation
+		model:SetAttribute(A.Uid, live.uid)
+		model:SetAttribute(A.CreatureId, def.id)
+		model:SetAttribute(A.Rarity, plan.rarity)
+		model:SetAttribute(A.Paint, 1)
+		model:SetAttribute(A.PaintedBy, 0)
+		model:SetAttribute(A.IslandId, live.islandId)
+		model:SetAttribute(A.IsFlock, live.isFlock)
+		model:SetAttribute(A.ReservedFor, 0)
+		model:SetAttribute("AimHeight", prepared.centreOffset)
+		model:PivotTo(at)
+		-- start small, grow to full size over 0.3 s (ScaleTo keeps the pivot, so the feet stay put)
+		local full = model:GetScale()
+		pcall(function()
+			model:ScaleTo(full * 0.6)
+		end)
+		model.Parent = creaturesFolder
+		CreatureModels.rig(model, prepared.root)
+		old:Destroy()
+		live.model, live.root, live.pivotToRoot = model, prepared.root, prepared.pivotToRoot
+		live.radius, live.centreOffset, live.def = prepared.radius, prepared.centreOffset, def
+		live.speciesRarity, live.lift = plan.rarity, newLift
+		task.spawn(function()
+			local t0 = os.clock()
+			while model.Parent do
+				local a = math.min(1, (os.clock() - t0) / 0.3)
+				pcall(function()
+					model:ScaleTo(full * (0.6 + 0.4 * a))
+				end)
+				if a >= 1 then
+					break
+				end
+				RunService.Heartbeat:Wait()
+			end
+		end)
+		-- Neon burst in the aura colour
+		local aura = model:GetAttribute("AuraColour")
+		local burst = Instance.new("Part")
+		burst.Name = "RevealBurst"
+		burst.Shape = Enum.PartType.Ball
+		burst.Material = Enum.Material.Neon
+		burst.Color = if typeof(aura) == "Color3" then aura else CreatureModels.colour3(rarityDef.colour)
+		burst.Size = Vector3.one * prepared.radius
+		burst.Transparency = 0.2
+		burst.Anchored = true
+		burst.CanCollide = false
+		burst.CanTouch = false
+		burst.CanQuery = false
+		burst.CFrame = at * CFrame.new(0, prepared.centreOffset, 0)
+		burst.Parent = bubblesFolder
+		TweenService:Create(burst, TweenInfo.new(0.3, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
+			Size = Vector3.one * prepared.radius * 4, Transparency = 1,
+		}):Play()
+		task.delay(0.4, function()
+			burst:Destroy()
+		end)
+		VoxelKitAdapter.setMotion(model, "idle", 0)
+	end)
+	if not ok then
+		warn("CreatureService: reveal swap failed: " .. tostring(err))
+		return false
+	end
+	return true
+end
+
 local function tame(player: Player, live: Live)
 	live.tamed = true
 	local data = DataService.get(player)
@@ -775,8 +873,11 @@ local function tame(player: Player, live: Live)
 		-- (5 to 10 s); the client reads RevealAt to flash the eyes on the tier beat. The server-wide
 		-- banner is the Announcement above and is not repeated here.
 		local window = MotionLogic.revealWindow(rarityDef.cinematicSeconds)
+		swapToRolled(live, plan, rarityDef)
 		live.model:SetAttribute("RevealSeconds", window)
 		live.model:SetAttribute("RevealAt", serverNow())
+		-- tagged so every client's FX (aura, trails, accents) tracks the new model; Paint 1 keeps it unaimable
+		CollectionService:AddTag(live.model, World.Tags.LiveCreature)
 		VoxelKitAdapter.play(live.model, "Spawn", false)
 		task.delay(window, launchBubble, live, player)
 		return
