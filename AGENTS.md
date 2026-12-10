@@ -10,7 +10,7 @@ Tag sky creatures with a paint blaster, they live on your island and earn coins,
 | Role | Owns |
 | --- | --- |
 | Orchestrator | `src/Shared/Contracts`, `default.project.json`, `AGENTS.md`, Studio, asset uploads |
-| Economy and data | `src/Server/Data`, `src/Shared/Config` |
+| Economy and data | `src/Server/Data`, `src/Shared/Config`, `src/Shared/Logic` (pure shared maths: rolls, luck, costs, income) |
 | Creatures and combat | `src/Server/Creatures`, `src/Client/Blaster` |
 | Interface | `src/Client/UI` |
 | Monetisation and analytics | `src/Server/Commerce`, `src/Server/Analytics` |
@@ -32,6 +32,7 @@ Anything you need outside your folders goes to the orchestrator as a written req
 - `PlayerData.luau`: versioned save shape, `default`, `migrate` (call on every load), `toClientState` (what the client sees; field names are the StatePatch paths).
 - `Events.luau`: in-process bus (`Events.server`, `Events.client`), event names with payloads, coin reasons, announcement kinds.
 - `Analytics.luau`: funnel steps, economy logging rules, custom event names and fields.
+- `Services.luau`: the module APIs roles call on each other (DataService, CreatureService, AnalyticsService, ClientState, BlasterController, Cinematics, Shared/Logic) and the one-entry-script-per-role layout.
 - `World.luau`: Workspace folder names, CollectionService tags, attributes on creatures and players.
 - `src/Shared/Config/*`: all tunable data; `Schema.luau` validates it (server start and tests). Economy and data owns tuning after day 1; new files or fields are contract changes.
 
