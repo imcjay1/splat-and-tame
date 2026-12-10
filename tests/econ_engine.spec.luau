@@ -1,0 +1,498 @@
+--!strict
+local serde = require("@lune/serde")
+local t = require("./lib/t")
+local Engine = require("../src/Server/Data/Engine")
+local SessionLock = require("../src/Server/Data/SessionLock")
+local MemoryStore = require("../src/Server/Data/MemoryStore")
+local Retry = require("../src/Server/Data/Retry")
+local PlayerData = require("../src/Shared/Contracts/PlayerData")
+local Prng = require("../src/Shared/Logic/Prng")
+
+local function byId(list: { any }): { [string]: any }
+	local m = {}
+	for _, v in list do
+		m[v.id] = v
+	end
+	return m
+end
+
+local EggsCfg = require("../src/Shared/Config/Eggs") :: any
+local Config: any = {
+	Rarities = require("../src/Shared/Config/Rarities"),
+	Finishes = require("../src/Shared/Config/Finishes"),
+	Creatures = require("../src/Shared/Config/Creatures"),
+	Islands = require("../src/Shared/Config/Islands"),
+	Upgrades = require("../src/Shared/Config/Upgrades"),
+	Eggs = EggsCfg,
+	Economy = require("../src/Shared/Config/Economy"),
+	Products = require("../src/Shared/Config/Products"),
+}
+Config.RarityById = byId(Config.Rarities)
+Config.FinishById = byId(Config.Finishes)
+Config.CreatureById = byId(Config.Creatures)
+Config.IslandById = byId(Config.Islands)
+Config.UpgradeById = byId(Config.Upgrades)
+Config.EggById = byId(EggsCfg.Eggs)
+Config.ProductById = byId(Config.Products)
+
+local Logic: any = {
+	Rolls = require("../src/Shared/Logic/Rolls"),
+	Luck = require("../src/Shared/Logic/Luck"),
+	Costs = require("../src/Shared/Logic/Costs"),
+	Income = require("../src/Shared/Logic/Income"),
+	Pen = require("../src/Shared/Logic/Pen"),
+	Daily = require("../src/Shared/Logic/Daily"),
+	IndexSets = require("../src/Shared/Logic/IndexSets"),
+	EggShop = require("../src/Shared/Logic/EggShop"),
+	Prng = Prng,
+}
+
+local E = Engine.create({ Config = Config, Logic = Logic, PlayerData = PlayerData })
+local NOW = 1_800_000_000
+
+local function newSession(now: number?, userId: number?): any
+	local s = Engine.newSession(PlayerData.default(now or NOW) :: any, userId or 1001)
+	return s
+end
+local counter = 0
+local function ctxAt(now: number, seed: number?): any
+	local rng = Prng.new(seed or 1)
+	return { now = now, rng = rng, paintStorm = false, nextUid = function() counter += 1; return "c_t_" .. counter end }
+end
+local function tame(s: any, ctx: any, id: string, finish: string?, source: string?): any
+	local c = Config.CreatureById[id]
+	return E.grantTame(s, ctx, { creatureId = id, rarity = c.rarity, finish = finish or "None", islandId = c.island or "Meadow",
+		source = source or "Tag", oddsOneIn = 2, luck = 1 })
+end
+local function eventNames(s: any): { string }
+	local out = {}
+	for _, e in s.queue.events do table.insert(out, e.name) end
+	return out
+end
+
+t.test("grantTame: pen, index, pity, stats, result shape, events", function()
+	local s, ctx = newSession(), ctxAt(NOW)
+	local r = tame(s, ctx, "PuffBun")
+	t.eq(r.creatureId, "PuffBun"); t.eq(r.penFull, false); t.eq(r.isNewToIndex, true)
+	t.eq(r.incomePerSecond, 1); t.eq(r.source, "Tag"); t.ok(r.uid ~= nil)
+	t.eq(#s.data.pen, 1); t.eq(s.data.index.PuffBun.count, 1); t.eq(s.data.stats.tames, 1)
+	t.eq(s.data.pity.sinceLegendary, 1)
+	t.eq(tame(s, ctx, "PuffBun").isNewToIndex, false)
+	t.eq(s.data.index.PuffBun.count, 2)
+	tame(s, ctx, "Tundrabell")
+	t.eq(s.data.pity.sinceLegendary, 0)
+	tame(s, ctx, "RibbonKite")
+	t.eq(s.data.stats.mythics, 1)
+	tame(s, ctx, "AuroraRay")
+	t.eq(s.data.stats.secrets, 1)
+	local names = table.concat(eventNames(s), ",")
+	t.ok(string.find(names, "CreatureTamed") ~= nil)
+	t.ok(s.data.funnelStep >= Engine.Funnel.ThirdTame)
+end)
+
+t.test("grantTame rejects unknown ids", function()
+	local s, ctx = newSession(), ctxAt(NOW)
+	t.ok(not pcall(E.grantTame, s, ctx, { creatureId = "Nope", rarity = "Common", finish = "None", islandId = "Meadow", source = "Tag", oddsOneIn = 1, luck = 1 }))
+	t.ok(not pcall(E.grantTame, s, ctx, { creatureId = "PuffBun", rarity = "Common", finish = "Rainbow", islandId = "Meadow", source = "Tag", oddsOneIn = 1, luck = 1 }))
+	t.eq(#s.data.pen, 0)
+end)
+
+t.test("pen full: ReplaceWeakest swaps up, auto-releases down, notifies once on becoming full", function()
+	local s, ctx = newSession(), ctxAt(NOW)
+	for _ = 1, 8 do tame(s, ctx, "PuffBun") end
+	t.eq(#s.data.pen, 8)
+	local fullNotifies = 0
+	for _, n in s.queue.notifies do if n.key == "PenFull" then fullNotifies += 1 end end
+	t.eq(fullNotifies, 1)
+	local coinsBefore = s.data.coins
+	local worse = tame(s, ctx, "PuffBun") -- equal income: new one is released, not kept
+	t.eq(worse.penFull, true); t.eq(#s.data.pen, 8); t.eq(worse.incomePerSecond, 0)
+	t.eq(s.data.coins - coinsBefore, 30) -- 30 s x 1 coin/s
+	local better = tame(s, ctx, "Emberbrush")
+	t.eq(better.penFull, false); t.eq(#s.data.pen, 8)
+	t.eq(s.data.index.Emberbrush.count, 1, "index counts it either way")
+	t.eq(s.data.coins - coinsBefore, 60)
+	local hasEmber = false
+	for _, o in s.data.pen do if o.creatureId == "Emberbrush" then hasEmber = true end end
+	t.ok(hasEmber)
+end)
+
+t.test("pen over capacity after rebirth never deletes, never grows", function()
+	local s, ctx = newSession(), ctxAt(NOW)
+	for _ = 1, 8 do tame(s, ctx, "PuffBun") end
+	s.data.upgrades.PenSpace = 1
+	s.passes.BiggerPen = true
+	t.eq(E.penCapacity(s), 18)
+	s.passes.BiggerPen = nil
+	for i = 1, 3 do s.data.pen[#s.data.pen + 1] = { uid = "x" .. i, creatureId = "PuffBun", rarity = "Common", finish = "None", tamedAt = 0, islandId = "Meadow" } end
+	t.eq(#s.data.pen, 11)
+	tame(s, ctx, "Emberbrush")
+	t.eq(#s.data.pen, 11)
+end)
+
+t.test("income: multipliers, passes and boosts", function()
+	local s, ctx = newSession(), ctxAt(NOW)
+	tame(s, ctx, "Emberbrush", "Prism") -- 6 x 3 = 18
+	t.eq(E.incomePerSecond(s, NOW), 18)
+	E.setPass(s, "DoubleCoins", true)
+	t.eq(E.incomePerSecond(s, NOW), 36)
+	E.addBoost(s, ctx, "Invite", 1800)
+	t.eq(E.incomePerSecond(s, NOW), 72)
+	t.eq(E.incomePerSecond(s, NOW + 1801), 36, "invite expires")
+	s.data.rebirths = 2
+	t.eq(E.incomePerSecond(s, NOW + 1801), 72)
+	s.data.indexRewards.Meadow = true
+	t.near(E.incomePerSecond(s, NOW + 1801), 79.2, 1e-9)
+	E.setPass(s, "Nonsense", true)
+	E.setPass(s, "LuckyLure", true) -- a Product, not a pass
+	t.eq(s.passes.Nonsense, nil); t.eq(s.passes.LuckyLure, nil)
+end)
+
+t.test("luck sources: vip, boost, storm, cap", function()
+	local s, ctx = newSession(), ctxAt(NOW)
+	t.eq(E.luck(s, ctx), 1)
+	E.setPass(s, "VIP", true)
+	E.addBoost(s, ctx, "Luck", 600)
+	t.near(E.luck(s, ctx), 2.5, 1e-9)
+	ctx.paintStorm = true
+	t.near(E.luck(s, ctx), 5, 1e-9)
+	t.eq(E.luck(s, ctx, 100), 10)
+	local later = ctxAt(NOW + 601)
+	t.near(E.luck(s, later), 1.25, 1e-9)
+end)
+
+t.test("addBoost stacks time and validates", function()
+	local s, ctx = newSession(), ctxAt(NOW)
+	E.addBoost(s, ctx, "Luck", 100)
+	E.addBoost(s, ctx, "Luck", 100)
+	t.eq(s.data.boosts.luckUntil, NOW + 200)
+	t.ok(not pcall(E.addBoost, s, ctx, "Bogus", 10))
+	t.ok(not pcall(E.addBoost, s, ctx, "Luck", -5))
+end)
+
+t.test("tick pays pen income silently and moves funnel", function()
+	local s, ctx = newSession(), ctxAt(NOW)
+	t.eq(E.tick(s, ctx, 1), 0)
+	tame(s, ctx, "PuffBun")
+	s.queue.dirty = {}
+	t.eq(E.tick(s, ctx, 1), 1)
+	t.eq(s.data.coins, 1); t.eq(s.data.lifetimeCoins, 1)
+	t.eq(s.queue.dirty.coins, nil, "no per-second coin patch")
+	t.eq(s.data.funnelStep, Engine.Funnel.FirstIncome)
+	t.eq(s.data.stats.playSeconds, 2)
+end)
+
+t.test("buyUpgrade: invalid, coins, success, max level", function()
+	local s, ctx = newSession(), ctxAt(NOW)
+	t.eq(E.buyUpgrade(s, ctx, "Bogus").code, "Invalid")
+	t.eq(E.buyUpgrade(s, ctx, "FireRate").code, "NotEnoughCoins")
+	s.data.coins = 25
+	local r = E.buyUpgrade(s, ctx, "FireRate")
+	t.ok(r.ok); t.eq(r.data.newLevel, 2); t.eq(r.data.coins, 0); t.eq(s.data.upgrades.FireRate, 2)
+	t.eq(s.data.funnelStep, Engine.Funnel.FirstUpgrade)
+	t.near(E.getUpgradeValue(s, "FireRate"), 2.9, 1e-9)
+	s.data.coins = 1e12
+	for _ = 1, 20 do E.buyUpgrade(s, ctx, "FireRate") end
+	t.eq(s.data.upgrades.FireRate, 12)
+	t.eq(E.buyUpgrade(s, ctx, "FireRate").code, "MaxLevel")
+end)
+
+t.test("Candy opens free after 3 tames, with notify and event", function()
+	local s, ctx = newSession(), ctxAt(NOW)
+	tame(s, ctx, "PuffBun"); tame(s, ctx, "PuffBun")
+	t.ok(not E.isIslandUnlocked(s, "Candy"))
+	tame(s, ctx, "PuffBun")
+	t.ok(E.isIslandUnlocked(s, "Candy"))
+	local got = false
+	for _, n in s.queue.notifies do if n.key == "IslandUnlocked" and n.params.islandId == "Candy" then got = true end end
+	t.ok(got)
+	t.eq(s.data.funnelStep, Engine.Funnel.SecondIslandUnlocked)
+	t.eq(E.unlockIsland(s, ctx, "Candy").code, "Invalid", "already unlocked")
+end)
+
+t.test("unlockIsland: needs previous island, range, coins", function()
+	local s, ctx = newSession(), ctxAt(NOW)
+	t.eq(E.unlockIsland(s, ctx, "Crystal").code, "Locked", "Candy first")
+	s.data.stats.tames = 3; E.autoUnlock(s)
+	t.eq(E.unlockIsland(s, ctx, "Crystal").code, "Locked", "range 4 needed")
+	s.data.upgrades.BlasterRange = 4
+	local st = E.islandStatus(s, "Crystal")
+	t.ok(st and st.requirementsMet and st.coins == 1500)
+	t.eq(E.unlockIsland(s, ctx, "Crystal").code, "NotEnoughCoins")
+	s.data.coins = 2000
+	local r = E.unlockIsland(s, ctx, "Crystal")
+	t.ok(r.ok); t.eq(s.data.coins, 500)
+	t.eq(E.unlockIsland(s, ctx, "Home").code, "Invalid")
+	t.eq(E.unlockIsland(s, ctx, "Atlantis").code, "Invalid")
+	t.eq(E.unlockIsland(s, ctx, "Storm").code, "Locked")
+end)
+
+t.test("release pays 30 s of income and removes from pen, index stays", function()
+	local s, ctx = newSession(), ctxAt(NOW)
+	local r = tame(s, ctx, "Emberbrush")
+	local out = E.release(s, ctx, r.uid)
+	t.ok(out.ok); t.eq(out.data.coinsGained, 180); t.eq(s.data.coins, 180); t.eq(#s.data.pen, 0)
+	t.eq(s.data.index.Emberbrush.count, 1)
+	t.eq(E.release(s, ctx, r.uid).code, "Invalid")
+end)
+
+t.test("egg shop: deterministic, stock, restock reset, rare slot price", function()
+	local s, ctx = newSession(), ctxAt(NOW)
+	local a = E.eggShopState(s, ctx)
+	local b = E.eggShopState(s, ctx)
+	t.eq(#a.slots, 4)
+	for i = 1, 4 do t.eq(a.slots[i].eggId, b.slots[i].eggId) end
+	t.eq(a.slots[1].eggId, "MeadowPod"); t.eq(a.slots[4].eggId, "PrismPod"); t.eq(a.slots[4].price, 750)
+	t.eq(a.slots[1].stock, 3); t.eq(a.slots[4].stock, 1)
+	t.eq(a.restockAt, (math.floor(NOW / 900) + 1) * 900)
+	s.data.coins = 100000
+	t.ok(E.buyEgg(s, ctx, 1).ok)
+	t.eq(E.eggShopState(s, ctx).slots[1].stock, 2)
+	t.ok(E.buyEgg(s, ctx, 4).ok)
+	t.eq(E.buyEgg(s, ctx, 4).code, "OutOfStock")
+	t.eq(E.buyEgg(s, ctx, 9).code, "Invalid")
+	t.eq(E.buyEgg(s, ctx, 0).code, "Invalid")
+	local later = ctxAt(NOW + 901)
+	t.eq(E.eggShopState(s, later).slots[4].stock, 1, "restock resets")
+	local w = E.eggShopWire(E.eggShopState(s, later))
+	t.eq(w.slots[1].poolIsland, nil)
+end)
+
+t.test("egg shop: unlocked islands change the pool, rare slot scales", function()
+	local s, ctx = newSession(), ctxAt(NOW)
+	s.data.islands.Candy = true; s.data.islands.Crystal = true
+	local st = E.eggShopState(s, ctx)
+	for i = 1, 3 do t.ok(st.slots[i].eggId == "MeadowPod" or st.slots[i].eggId == "CandyPod" or st.slots[i].eggId == "CrystalPod") end
+	t.eq(st.slots[4].price, 60000 * 5)
+	t.eq(st.slots[4].poolIsland, "Crystal")
+end)
+
+t.test("buyEgg: not enough coins leaves everything untouched; rare slot never below Rare", function()
+	local s, ctx = newSession(), ctxAt(NOW)
+	s.data.coins = 149
+	t.eq(E.buyEgg(s, ctx, 1).code, "NotEnoughCoins")
+	t.eq(s.data.coins, 149); t.eq(#s.data.pen, 0)
+	s.data.coins = 1e9
+	for seed = 1, 60 do
+		local s2 = newSession(NOW, 5000 + seed)
+		s2.data.coins = 1e9
+		local r = E.buyEgg(s2, ctxAt(NOW, seed), 4)
+		t.ok(r.ok)
+		local rank = Config.RarityById[r.data.rarity].rank
+		t.ok(rank >= 3, "rare slot gave " .. r.data.rarity)
+		t.eq(r.data.source, "Egg")
+	end
+end)
+
+t.test("egg luck: odds and rarity stay consistent over many Meadow pods", function()
+	local counts = { Common = 0, Uncommon = 0, Rare = 0, Epic = 0 }
+	local n = 6000
+	for i = 1, n do
+		local s = newSession(NOW, 1)
+		s.data.coins = 1e9
+		local r = E.buyEgg(s, ctxAt(NOW, i), 1)
+		t.ok(r.ok)
+		counts[r.data.rarity] = (counts[r.data.rarity] or 0) + 1
+	end
+	t.near(counts.Common / n, 60 / 99, 0.03)
+	t.near(counts.Epic / n, 4 / 99, 0.015)
+end)
+
+t.test("daily gift: streak, reset, cycle, rewards", function()
+	local s = newSession()
+	local day0 = 20000
+	local c0 = ctxAt(day0 * 86400 + 100)
+	local r1 = E.claimDaily(s, c0)
+	t.ok(r1.ok); t.eq(r1.data.day, 1); t.eq(r1.data.reward.coins, 100)
+	t.eq(r1.data.nextClaimAt, (day0 + 1) * 86400)
+	t.eq(E.claimDaily(s, ctxAt(day0 * 86400 + 80000)).code, "AlreadyClaimed")
+	local r2 = E.claimDaily(s, ctxAt((day0 + 1) * 86400 + 5))
+	t.eq(r2.data.day, 2); t.eq(r2.data.reward.kind, "LuckBoost")
+	t.ok(s.data.boosts.luckUntil > 0)
+	local r3 = E.claimDaily(s, ctxAt((day0 + 2) * 86400))
+	t.eq(r3.data.day, 3)
+	local r4 = E.claimDaily(s, ctxAt((day0 + 3) * 86400))
+	t.eq(r4.data.reward.kind, "Egg"); t.ok(r4.data.reward.tame ~= nil); t.eq(r4.data.reward.tame.source, "Egg")
+	-- miss a day: back to day 1
+	local r5 = E.claimDaily(s, ctxAt((day0 + 5) * 86400))
+	t.eq(r5.data.day, 1)
+	-- full cycle wraps
+	local d = day0 + 5
+	for i = 1, 6 do E.claimDaily(s, ctxAt((d + i) * 86400)) end
+	t.eq(s.data.daily.streak, 7)
+	t.eq(E.claimDaily(s, ctxAt((d + 7) * 86400)).data.day, 1)
+end)
+
+t.test("daily gift coins scale with income, min applies", function()
+	local s = newSession()
+	for _ = 1, 5 do tame(s, ctxAt(NOW), "Emberbrush") end -- 30/s -> 600 s = 18000
+	local r = E.claimDaily(s, ctxAt(NOW))
+	t.eq(r.data.reward.coins, 18000)
+end)
+
+t.test("offline: computed on load, capped, claimable once", function()
+	local s, ctx = newSession(), ctxAt(NOW)
+	for _ = 1, 4 do tame(s, ctx, "PuffBun") end -- 4/s
+	s.data.lastOnlineAt = NOW - 3600
+	E.onLoad(s, ctx)
+	t.eq(s.data.offline.pendingCoins, 4 * 0.5 * 3600)
+	t.eq(s.data.offline.pendingSeconds, 3600)
+	t.eq(s.data.stats.sessions, 1)
+	local c = E.claimOffline(s, ctx)
+	t.ok(c.ok); t.eq(c.data.coins, 7200); t.eq(s.data.coins, 7200)
+	t.eq(E.claimOffline(s, ctx).code, "NotReady")
+	-- cap
+	s.data.lastOnlineAt = NOW - 100 * 3600
+	E.onLoad(s, ctx)
+	t.eq(s.data.offline.pendingSeconds, 8 * 3600)
+	t.eq(s.data.offline.pendingCoins, 4 * 0.5 * 8 * 3600)
+	-- brand new player: nothing
+	local fresh = newSession()
+	E.onLoad(fresh, ctx)
+	t.eq(fresh.data.offline.pendingCoins, 0)
+	-- clock going backwards never pays
+	local back = newSession(); back.data.lastOnlineAt = NOW + 5000
+	tame(back, ctx, "PuffBun"); E.onLoad(back, ctx)
+	t.eq(back.data.offline.pendingCoins, 0)
+end)
+
+t.test("index reward: needs full set, once, boosts income", function()
+	local s, ctx = newSession(), ctxAt(NOW)
+	t.eq(E.claimIndexReward(s, ctx, "Meadow").code, "NotReady")
+	t.eq(E.claimIndexReward(s, ctx, "Home").code, "Invalid")
+	t.eq(E.claimIndexReward(s, ctx, "Narnia").code, "Invalid")
+	for _, id in { "PuffBun", "Mudlet", "Emberbrush", "Glimmerhorn" } do tame(s, ctx, id) end
+	local before = E.incomePerSecond(s, NOW)
+	local r = E.claimIndexReward(s, ctx, "Meadow")
+	t.ok(r.ok); t.eq(r.data.boost, 0.1)
+	t.near(E.incomePerSecond(s, NOW), before * 1.1, 1e-9)
+	t.eq(E.claimIndexReward(s, ctx, "Meadow").code, "AlreadyClaimed")
+end)
+
+t.test("rebirth: cost, resets, keeps pen/index/rewards, multiplier", function()
+	local s, ctx = newSession(), ctxAt(NOW)
+	for _ = 1, 3 do tame(s, ctx, "PuffBun") end
+	s.data.upgrades.FireRate = 5
+	s.data.islands.Crystal = true
+	s.data.indexRewards.Meadow = true
+	t.eq(E.rebirth(s, ctx).code, "NotEnoughCoins")
+	s.data.coins = 1000000
+	local r = E.rebirth(s, ctx)
+	t.ok(r.ok); t.eq(r.data.rebirths, 1); t.eq(r.data.multiplier, 1.5)
+	t.eq(s.data.coins, 0); t.eq(s.data.upgrades.FireRate, 1); t.eq(#s.data.pen, 3)
+	t.ok(s.data.islands.Meadow and s.data.islands.Home); t.ok(not s.data.islands.Crystal)
+	t.ok(s.data.islands.Candy, "free island reopens from lifetime tames")
+	t.ok(s.data.indexRewards.Meadow); t.eq(s.data.index.PuffBun.count, 3)
+	t.eq(s.data.lifetimeCoins, 0)
+	s.data.coins = 2999999
+	t.eq(E.rebirth(s, ctx).code, "NotEnoughCoins", "second costs 3,000,000")
+	s.data.coins = 3000000
+	t.ok(E.rebirth(s, ctx).ok)
+end)
+
+t.test("settings whitelist", function()
+	local s = newSession()
+	E.setSetting(s, "music", false)
+	t.eq(s.data.settings.music, false)
+	E.setSetting(s, "coins", true)
+	t.eq((s.data.settings :: any).coins, nil)
+	E.setSetting(s, "sfx", "yes" :: any)
+	t.eq(s.data.settings.sfx, true)
+end)
+
+t.test("receipts: dedupe and prune to 100", function()
+	local s = newSession()
+	t.ok(E.markReceipt(s, ctxAt(NOW), "a"))
+	t.ok(not E.markReceipt(s, ctxAt(NOW + 1), "a"))
+	for i = 1, 120 do E.markReceipt(s, ctxAt(NOW + 10 + i), "r" .. i) end
+	local n = 0
+	for _ in s.data.receipts do n += 1 end
+	t.eq(n, 100)
+	t.ok(s.data.receipts.r120 ~= nil and s.data.receipts.a == nil)
+end)
+
+t.test("funnel only moves forward; recordShot", function()
+	local s = newSession()
+	E.recordShot(s, false)
+	t.eq(s.data.funnelStep, 3)
+	E.recordShot(s, true)
+	t.eq(s.data.funnelStep, 4); t.eq(s.data.stats.shots, 2); t.eq(s.data.stats.hits, 1)
+	t.ok(E.funnel(s, 9)); t.ok(not E.funnel(s, 5))
+	t.eq(#s.queue.funnel, 3)
+end)
+
+t.test("takePatches: dirty paths become client state patches, derived fields follow", function()
+	local s, ctx = newSession(), ctxAt(NOW)
+	tame(s, ctx, "PuffBun")
+	local patches = E.takePatches(s, NOW)
+	local seen = {}
+	for _, p in patches do seen[p.path[1]] = p.value end
+	t.eq(#seen.pen, 1); t.eq(seen.incomePerSecond, 1); t.eq(seen.penCapacity, 8); t.eq(seen.stats.tames, 1)
+	t.eq(#E.takePatches(s, NOW), 0, "cleared")
+	E.setSetting(s, "music", false)
+	t.eq(E.takePatches(s, NOW)[1].path[1], "settings")
+end)
+
+t.test("save round trip through JSON and migrate keeps everything", function()
+	local s, ctx = newSession(), ctxAt(NOW)
+	for _, id in { "PuffBun", "Emberbrush", "Tundrabell" } do tame(s, ctx, id, "Aurora") end
+	s.data.coins = 1234.5
+	local json = serde.encode("json", s.data :: any)
+	local back = PlayerData.migrate(serde.decode("json", json), NOW + 5)
+	local s2 = Engine.newSession(back :: any, 1001)
+	t.eq(#s2.data.pen, 3); t.eq(s2.data.coins, 1234.5); t.eq(s2.data.index.Emberbrush.finishes.Aurora, true)
+	t.eq(E.incomePerSecond(s2, NOW), E.incomePerSecond(s, NOW))
+	t.ok(not pcall(PlayerData.migrate, { version = 99 }, NOW))
+end)
+
+t.test("session lock: acquire, steal stale, refuse live, lost lock", function()
+	local rec, why = SessionLock.acquire(nil, "A", 1000)
+	t.ok(rec ~= nil and rec.lockJobId == "A", tostring(why))
+	local r2, w2 = SessionLock.acquire(rec, "B", 1000 + 60)
+	t.eq(r2, nil); t.eq(w2, "Locked")
+	local r3 = SessionLock.acquire(rec, "B", 1000 + 15 * 60)
+	t.ok(r3 ~= nil and (r3 :: any).lockJobId == "B", "stale lock stolen at 15 min")
+	local same = SessionLock.acquire(rec, "A", 1100)
+	t.ok(same ~= nil, "own lock reacquired")
+	local saved, w4 = SessionLock.save(r3, { coins = 1 }, "A", 2000, false)
+	t.eq(saved, nil); t.eq(w4, "LockLost")
+	local ok1 = SessionLock.save(r3, { coins = 1 }, "B", 2000, true)
+	t.ok(ok1 ~= nil and (ok1 :: any).lockJobId == nil and (ok1 :: any).data.coins == 1)
+	t.ok(SessionLock.acquire(ok1, "C", 2001) ~= nil, "released lock free at once")
+end)
+
+t.test("memory store + lock end to end across two servers", function()
+	local store = MemoryStore.new()
+	local function acquire(job: string, now: number): (any, string?)
+		local why: string? = nil
+		local res = store:update("u_1", function(old)
+			local rec, reason = SessionLock.acquire(old, job, now)
+			why = reason
+			return rec
+		end)
+		return res, why
+	end
+	local _, w1 = acquire("A", 100); t.eq(w1, nil)
+	local _, w2 = acquire("B", 200); t.eq(w2, "Locked")
+	store:update("u_1", function(old) return SessionLock.save(old, { coins = 7 }, "A", 300, true) end)
+	local res, w3 = acquire("B", 301)
+	t.eq(w3, nil); t.eq(res.data.coins, 7); t.eq(res.lockJobId, "B")
+end)
+
+t.test("retry backs off exponentially and stops on Fatal", function()
+	local waits: { number } = {}
+	local n = 0
+	local ok1, v = Retry.run(4, 1, function(s) table.insert(waits, s) end, function()
+		n += 1
+		return n == 3, "v" .. n
+	end)
+	t.ok(ok1); t.eq(v, "v3"); t.eq(table.concat(waits, ","), "1,2")
+	waits = {}
+	local ok2, e = Retry.run(3, 1, function(s) table.insert(waits, s) end, function() return false, "boom" end)
+	t.ok(not ok2); t.eq(e, "boom"); t.eq(#waits, 2)
+	local calls = 0
+	Retry.run(5, 1, function() end, function() calls += 1; return false, "Fatal: bad" end)
+	t.eq(calls, 1)
+end)
+
+return t.finish()
