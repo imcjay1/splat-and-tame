@@ -183,6 +183,13 @@ function StateStore.setLocal(store: Store, path: string, value: any)
 	applyOne(store, { path = StateStore.split(path), value = value })
 end
 
+-- Notify listeners about a path that was changed silently (CoinsSync writes coins without re-anchoring).
+function StateStore.touch(store: Store, path: string)
+	if store.state ~= nil then
+		notify(store, StateStore.split(path))
+	end
+end
+
 function StateStore.onChanged(store: Store, path: string, fn: (any) -> ()): () -> ()
 	store.nextId += 1
 	local id = store.nextId
