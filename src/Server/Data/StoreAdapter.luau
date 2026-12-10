@@ -20,7 +20,7 @@ local function useMemory(reason: string)
 		warn("==============================================================================")
 		warn("StoreAdapter: IN-MEMORY STORE IN USE. Progress will NOT persist after this session.")
 		warn("Reason: " .. reason)
-		warn("Fix: Game Settings > Security > Enable Studio Access to API Services, and publish the place.")
+		warn("Fix: Experience Settings > Security > Enable Studio Access to API Services.")
 		warn("==============================================================================")
 	end
 end
