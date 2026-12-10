@@ -518,6 +518,72 @@ def glyphs():
     assert not BAD, "glyphs break the 10 px padding: %s" % BAD
     return save(img, UI, "ui_icons_atlas.png", (1024, 1024))
 
+# ------------------------------------------------------------------ batch 3: full-colour images
+RAW_DIR = os.environ.get("UI_RAW", "/mnt/user-data/uploads/SplatAndTame/assets/art-direction/store_local/_ui_raw")
+
+def _hex(h): h = h.lstrip("#"); return tuple(int(h[i:i + 2], 16) for i in (0, 2, 4))
+
+def outline_rgba(img, px, out_size, glow=None):
+    """img: RGBA at k x the output size. Adds a round ink outline of px OUTPUT pixels behind the art, optional soft glow (RGBA, same size)
+    behind that, then box-downsamples premultiplied (no dark or light fringes)."""
+    from scipy import ndimage
+    k = img.width / out_size[0]; a = np.asarray(img)[..., 3] > 127
+    o = ndimage.distance_transform_edt(~a) <= px * k
+    ink = Image.new("RGBA", img.size, INK + (0,)); ink.putalpha(Image.fromarray((o * 255).astype(np.uint8)))
+    base = glow.copy() if glow is not None else Image.new("RGBA", img.size, (0, 0, 0, 0))
+    base.alpha_composite(ink); base.alpha_composite(img)
+    return base.convert("RGBa").resize(out_size, Image.BOX).convert("RGBA")
+
+def _coin_layer(size, cx, cy, r, seed=1):
+    """Face-on coin drawn into an RGBA layer: lower edge, face, rim highlight, paint-splat emboss."""
+    L = Image.new("RGBA", size, (0, 0, 0, 0)); d = ImageDraw.Draw(L)
+    d.ellipse([cx - r, cy - r + r * 0.12, cx + r, cy + r + r * 0.12], fill=_hex("C28A10"))     # lower edge / thickness
+    d.ellipse([cx - r, cy - r, cx + r, cy + r], fill=_hex("FFC93C"))
+    d.arc([cx - r * 0.9, cy - r * 0.9, cx + r * 0.9, cy + r * 0.9], 150, 300, fill=_hex("FFE79A"), width=int(r * 0.13))
+    d.ellipse([cx - r * 0.72, cy - r * 0.72, cx + r * 0.72, cy + r * 0.72], outline=_hex("E8A820"), width=max(1, int(r * 0.05)))
+    sp = splat_pts(cx, cy, r * 0.42, seed, lobes=7, spike=0.35, wob=0.06)
+    d.polygon([(x + r * 0.03, y + r * 0.04) for x, y in sp], fill=_hex("C28A10"))             # emboss shadow
+    d.polygon(sp, fill=_hex("FFD95A"))
+    d.polygon([(cx + (x - cx) * 0.55 - r * 0.08, cy + (y - cy) * 0.55 - r * 0.08) for x, y in sp], fill=_hex("FFE79A"))
+    return L
+
+def coin():
+    S = 128 * SS; L = _coin_layer((S, S), S / 2, S / 2 - 3 * SS, 52 * SS)
+    return save(outline_rgba(L, 6, (128, 128)), UI, "coin.png", (128, 128))
+
+def _stack_coin(d, cx, cy, rx, ry, th):
+    d.ellipse([cx - rx, cy - ry + th, cx + rx, cy + ry + th], fill=_hex("C28A10")); d.rectangle([cx - rx, cy, cx + rx, cy + th], fill=_hex("C28A10"))
+    for k in range(1, 4): x = cx - rx + 2 * rx * k / 4; d.line([(x, cy + ry * 0.6), (x, cy + th + ry * 0.6)], fill=_hex("A87508"), width=max(1, int(rx * 0.03)))
+    d.ellipse([cx - rx, cy - ry, cx + rx, cy + ry], fill=_hex("FFC93C")); d.ellipse([cx - rx * 0.72, cy - ry * 0.72, cx + rx * 0.72, cy + ry * 0.72], outline=_hex("E8A820"), width=max(1, int(rx * 0.04)))
+    d.arc([cx - rx * 0.9, cy - ry * 0.9, cx + rx * 0.9, cy + ry * 0.9], 180, 300, fill=_hex("FFE79A"), width=max(1, int(ry * 0.14)))
+
+def coin_stack():
+    S = 256 * SS; L = Image.new("RGBA", (S, S), (0, 0, 0, 0)); d = ImageDraw.Draw(L); u = SS
+    for i in range(3): _stack_coin(d, 104 * u, (170 - i * 26) * u, 70 * u, 26 * u, 22 * u)
+    L.alpha_composite(_coin_layer((S, S), 188 * u, 168 * u, 46 * u, 3))                        # loose coins in front
+    L.alpha_composite(_coin_layer((S, S), 70 * u, 196 * u, 34 * u, 5))
+    return save(outline_rgba(L, 6, (256, 256)), UI, "coin_stack.png", (256, 256))
+
+def _raw(name):
+    im = Image.open(os.path.join(RAW_DIR, name + ".png")).convert("RGBA")
+    bb = im.getbbox(); pad = int(im.width * 0.06)                                 # re-centre and fit with padding for the outline
+    c = im.crop(bb); k = min((im.width - 2 * pad) / c.width, (im.height - 2 * pad) / c.height)
+    c = c.resize((int(c.width * k), int(c.height * k)), Image.LANCZOS)
+    out = Image.new("RGBA", im.size, (0, 0, 0, 0)); out.paste(c, ((im.width - c.width) // 2, (im.height - c.height) // 2)); return out
+
+def colour_raw(name, outline=6, glow=False):
+    im = _raw(name); g = None
+    if glow:                                                                       # warm light from the open chest
+        w = im.width; x, y = grid(w, w, w * 0.5, w * 0.42); r = np.hypot(x, y / 1.2)
+        a = edge_fade(np.exp(-(r / (w * 0.26)) ** 2) * 0.75, w * 0.08)
+        g = Image.fromarray(np.dstack([np.full((w, w), 255), np.full((w, w), 236), np.full((w, w), 150), np.round(a * 255)]).astype(np.uint8), "RGBA")
+    return save(outline_rgba(im, outline, (256, 256), g), UI, name + ".png", (256, 256))
+
+def colour():
+    coin(); coin_stack()
+    colour_raw("chest_daily"); colour_raw("chest_daily_open", glow=True)
+    for k in ("DoubleCoins", "AutoTag", "BiggerPen", "VIP", "LuckyLure", "LuckBoost30"): colour_raw("shop_" + k, outline=5)
+
 WHITE = [shadow_soft_9s, glow_soft, glow_ring, rays_12, vignette, rarity_frame_9s, rarity_frame_mythic, rarity_frame_secret, cell_bg_radial,
          confetti_atlas, splat_ui_atlas, stripes_tile, lightning_bolt_ui, badge_ribbon, banner_ribbon_9s, sparkle_4pt, panel_header_pattern,
          vfx_paint_droplet, lambda: splat_decal(1), lambda: splat_decal(2), lambda: splat_decal(3), lambda: splat_decal(4), vfx_splat_burst,
