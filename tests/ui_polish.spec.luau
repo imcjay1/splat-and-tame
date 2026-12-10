@@ -42,4 +42,36 @@ t.test("shop key falls back to the glyph until art exists", function()
 	t.eq(Assets.shopKey("VIP"), "crown")
 end)
 
+local PM = require("../src/Client/UI/PanelModels")
+local Copy = require("../src/Client/UI/Copy")
+local labels: any = {
+	island = "Island", caught = "Caught", first = "First caught", income = "Earns", anyIsland = "Any island",
+	hintIsland = Copy.panels.indexHintIsland, hintAny = Copy.panels.indexHintAny, unknown = "???",
+}
+local function entry(found: boolean, firstAt: number): any
+	return { id = "PuffBun", name = "Puff Bun", rarity = "Common", rank = 1, colour = 0, found = found, count = 3, finishes = 0, firstAt = firstAt, income = 2.5, island = "Meadow" }
+end
+
+t.test("index detail for a found creature lists island, caught, first date, income", function()
+	local d = PM.indexDetail(entry(true, 1765324800), "Puffmeadow", labels, function(n: number) return tostring(n) .. "/s" end, Copy.render)
+	t.eq(d.found, true)
+	t.eq(d.title, "Puff Bun")
+	t.eq(#d.rows, 4)
+	t.eq(d.rows[1].value, "Puffmeadow")
+	t.eq(d.rows[2].value, "x3")
+	t.eq(d.rows[3].label, "First caught")
+	t.eq(d.rows[3].value, "10 Dec 2025")
+	t.eq(d.rows[4].value, "2.5/s")
+end)
+
+t.test("index detail hides the date when unknown and shows a hint when undiscovered", function()
+	local d = PM.indexDetail(entry(true, 0), nil, labels, function(n: number) return "x" end, Copy.render)
+	t.eq(#d.rows, 3)
+	t.eq(d.rows[1].value, "Any island")
+	local u = PM.indexDetail(entry(false, 0), "Puffmeadow", labels, function(n: number) return "x" end, Copy.render)
+	t.eq(u.found, false); t.eq(u.title, "???"); t.eq(#u.rows, 0)
+	t.ok(string.find(u.hint :: string, "Puffmeadow", 1, true) ~= nil)
+	t.eq(PM.indexDetail(entry(false, 0), nil, labels, function(n: number) return "x" end, Copy.render).hint, Copy.panels.indexHintAny)
+end)
+
 return t.finish()

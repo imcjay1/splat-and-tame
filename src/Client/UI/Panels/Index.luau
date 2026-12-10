@@ -104,7 +104,7 @@ local function setCard(content: Instance, api: any, g: PanelModels.IndexGroup, o
 	return Kit.holder(card)
 end
 
-local function cell(grid: Instance, api: any, e: PanelModels.IndexEntry, i: number, metrics: any, isNew: boolean, rank: number): GuiObject
+local function buildCell(grid: Instance, api: any, e: PanelModels.IndexEntry, i: number, metrics: any, isNew: boolean, rank: number): GuiObject
 	local cfg = api.config
 	local holder = Ui.make("Frame", { Name = "Cell", BackgroundTransparency = 1, LayoutOrder = i }, grid)
 	local radius = Theme.radius.large
@@ -174,6 +174,123 @@ local function cell(grid: Instance, api: any, e: PanelModels.IndexEntry, i: numb
 	if rank >= 5 and api.firstRender then
 		Motion.shine(outer, { once = true })
 	end
+	return holder
+end
+
+------------------------------------------------------------------------ detail popover
+-- Tap a cell: a card pops from it with the big icon, tier word, island, times caught, first-caught date and income.
+-- An undiscovered creature shows its silhouette and a hint. A tap anywhere closes it. Lives in the host overlay.
+local function closeDetail(api: any, backdrop: GuiObject, holder: GuiObject)
+	if backdrop:GetAttribute("Closing") then
+		return
+	end
+	backdrop:SetAttribute("Closing", true)
+	Motion.tween(Motion.scaleOf(holder), 0.12, "exit", { Scale = 0.9 })
+	Motion.tween(backdrop, 0.12, "exit", { BackgroundTransparency = 1 }):onDone(function()
+		backdrop:Destroy()
+	end)
+	api.audio.play("uiClose", 0.4)
+end
+
+local function openDetail(api: any, e: PanelModels.IndexEntry)
+	local overlay: Frame = api.overlay()
+	api.clearOverlay()
+	local cfg = api.config
+	local isl = if e.island then cfg.IslandById[e.island] else nil
+	local labels: PanelModels.DetailLabels = {
+		island = Copy.panels.indexDetailIsland, caught = Copy.panels.indexDetailCaught, first = Copy.panels.indexDetailFirst,
+		income = Copy.panels.indexDetailIncome, anyIsland = Copy.panels.indexDetailAnyIsland, hintIsland = Copy.panels.indexHintIsland,
+		hintAny = Copy.panels.indexHintAny, unknown = Copy.panels.indexUnknown,
+	}
+	local d = PanelModels.indexDetail(e, if isl then isl.displayName else nil, labels, function(n: number): string
+		return Format.rate(n) .. "/s"
+	end, Copy.render)
+	local rid = e.rarity
+	local rdef = cfg.RarityById[rid]
+
+	local backdrop = Ui.make("TextButton", {
+		Name = "DetailBackdrop", Size = UDim2.fromScale(1, 1), BackgroundColor3 = Ui.rgb(C.scrim), BackgroundTransparency = 1,
+		Text = "", AutoButtonColor = false, BorderSizePixel = 0, ZIndex = 1,
+	}, overlay)
+	Motion.tween(backdrop, 0.15, "standard", { BackgroundTransparency = 0.45 })
+
+	local W = math.min(280, api.windowW - 32)
+	local rowH = 24
+	local rowsH = #d.rows * rowH
+	local iconSize = if api.windowH < 330 then 96 else 120
+	local H = math.min(api.windowH - 24, 28 + iconSize + (if d.found then rowsH + 16 else 64))
+	local holder, face = Ui.surface({
+		Name = "Detail", Size = UDim2.fromOffset(W, H), AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5),
+		fill = "card", radius = Theme.radius.large, elevation = 3, stroke = Theme.stroke.heavy, ZIndex = 2,
+	}, backdrop)
+	-- a tap on the card closes too (the card must not let the tap fall through to the content below)
+	local sink = Ui.make("TextButton", { Name = "Sink", Size = UDim2.fromScale(1, 1), BackgroundTransparency = 1, Text = "", AutoButtonColor = false, ZIndex = 20 }, face)
+	sink.Activated:Connect(function()
+		closeDetail(api, backdrop, holder)
+	end)
+	backdrop.Activated:Connect(function()
+		closeDetail(api, backdrop, holder)
+	end)
+
+	-- icon tile with a rarity glow (or a dark well for an undiscovered creature)
+	local tile = Ui.frame({
+		Name = "Tile", Position = UDim2.fromOffset(14, 14), Size = UDim2.fromOffset(iconSize, iconSize),
+		BackgroundColor3 = Ui.rgb(if d.found then C.sunk else C.sunkDeep), ZIndex = 3,
+	}, face)
+	Ui.corner(tile, Theme.radius.large)
+	Ui.stroke(tile, Theme.stroke.normal, if d.found then C.ink else C.faint).ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+	if d.found then
+		local glow = Ui.slice("cell_bg_radial", {
+			AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.fromScale(1, 1),
+			ImageColor3 = Ui.rgb((Theme.rarity :: any)[rid].glow), ImageTransparency = 0.45, ZIndex = 3,
+		}, tile)
+		if not glow then
+			local disc = Ui.frame({ AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.fromScale(0.8, 0.8), BackgroundColor3 = Ui.rgb((Theme.rarity :: any)[rid].glow), BackgroundTransparency = 0.8, ZIndex = 3 }, tile)
+			Ui.pill(disc)
+		end
+	end
+	local ic = Ui.creatureIcon(tile, cfg.Icons, e.id, d.found, {
+		Size = UDim2.fromScale(0.86, 0.86), Position = UDim2.fromScale(0.5, 0.5), AnchorPoint = Vector2.new(0.5, 0.5), ZIndex = 4,
+	})
+	if ic and not d.found then
+		ic.ImageTransparency = 0.2
+	end
+
+	-- tier word (rarity gradient) and name beside the icon
+	local textX = 14 + iconSize + 12
+	local textW = W - textX - 12
+	if d.found then
+		local tier = Ui.text({
+			text = if rdef then rdef.displayName else rid, size = Kit.type("heading"), font = "display", colour = C.white, fit = true,
+			align = Enum.TextXAlignment.Left, Size = UDim2.fromOffset(textW, 30), Position = UDim2.fromOffset(textX, 18), ZIndex = 6,
+		}, face)
+		Ui.textGradient(tier, "rarity:" .. rid)
+	end
+	Kit.fit(face, d.title, Kit.type("title"), C.white, Enum.TextXAlignment.Left, UDim2.fromOffset(textW, 34), UDim2.fromOffset(textX, if d.found then 52 else 18)).ZIndex = 6
+	if d.hint then
+		local hint = Ui.text({
+			text = d.hint, size = Kit.type("body"), colour = C.muted, outline = false, wrapped = true, align = Enum.TextXAlignment.Left,
+			alignY = Enum.TextYAlignment.Top, Size = UDim2.fromOffset(textW, iconSize - 36), Position = UDim2.fromOffset(textX, 56), ZIndex = 6,
+		}, face)
+		hint.TextTruncate = Enum.TextTruncate.AtEnd
+	end
+	-- label / value rows
+	for i, row in d.rows do
+		local y = 14 + iconSize + 10 + (i - 1) * rowH
+		Kit.fit(face, row.label, Kit.type("body"), C.muted, Enum.TextXAlignment.Left, UDim2.fromOffset(math.floor(W * 0.42), rowH), UDim2.fromOffset(16, y)).ZIndex = 6
+		Kit.fit(face, row.value, Kit.type("body"), C.white, Enum.TextXAlignment.Right, UDim2.fromOffset(math.floor(W * 0.5) - 8, rowH), UDim2.fromOffset(W - 16 - (math.floor(W * 0.5) - 8), y)).ZIndex = 6
+	end
+	Motion.pop(holder, { peak = 1.06 })
+end
+
+local function cell(grid: Instance, api: any, e: PanelModels.IndexEntry, i: number, metrics: any, isNew: boolean, rank: number): GuiObject
+	local holder = buildCell(grid, api, e, i, metrics, isNew, rank)
+	-- the whole cell is the hit area (cells are 92 to 104 px, well above the touch minimum)
+	local hit = Ui.make("TextButton", { Name = "Hit", Size = UDim2.fromScale(1, 1), BackgroundTransparency = 1, Text = "", AutoButtonColor = false, ZIndex = 12 }, holder)
+	hit.Activated:Connect(function()
+		api.audio.play("uiClick", 0.5)
+		openDetail(api, e)
+	end)
 	return holder
 end
 
