@@ -1,55 +1,122 @@
 """Build recoloured Splat and Tame creatures from pack bases (Blender, via MCP). Mac-only output (git-ignored).
 
-    exec(open(TOOLS + "/turntable.py").read()); exec(open(TOOLS + "/creatures_meadow_candy.py").read())
-    build("PuffBun")                # builds, saves .blend + atlas to assets/creatures/ours/PuffBun/, builds the stage
-    # then look through the camera; when happy:
-    final("PuffBun")                # hero + 8 turntable frames + sheet into art-direction/renders_local/PuffBun/
+    T = ".../assets/art-direction/tools/"
+    exec(open(T + "turntable.py").read()); exec(open(T + "addons.py").read()); exec(open(T + "creatures_meadow_candy.py").read())
+    build("Mudlet")      # purge, recolour, patterns, dab, add-ons, atlas, .blend, roblox.json, stage
+    # look through the camera, tweak the config, rebuild; then:
+    finish("Mudlet")     # hero + 8 turntable frames + sheet to renders_local, then FBX with the six clips
 """
 import os
 ROOT = "/Users/cam77/Documents/Roblox/SplatAndTame/assets"
-PACK = ROOT + "/creatures/Wild Lands/Sunny Meadow/"
+WL = ROOT + "/creatures/Wild Lands/"
 
 # ramp = [base, shade, light]; accent recolours the saturated pixels (inner ears, nose, mouth)
-CREATURES = {
-    "PuffBun": dict(src="Bunny", rarity="Common", island="Meadow",
-        default=["#FFEBC4", "#F9CFA0", "#FFF8E6"],
-        parts={**{k: ["#FFD9A8", "#F5B07C", "#FFEBC4"] for k in ("LegFL", "LegFR", "LegBL", "LegBR")},
-               "EarL": ["#FFB080", "#F28A60", "#FFD0AA"], "EarR": ["#FFB080", "#F28A60", "#FFD0AA"],
-               "Tail": ["#FFF8E6", "#FFE8C4", "#FFFFF2"]},
-        accent=["#FF8F6B", "#E0674D", "#FFB59A"],
-        dab=dict(group="Head", target=(0.12, -1.0, 0.48), axis=(0, -1, 0), colour="#7BC96F")),
+# dab shapes by rarity (cell offsets in the surface plane; negative j = drips below)
+SHAPES = {
+    "Common":   [(0, 0), (1, 0), (0, 1), (1, 1)],
+    "Uncommon": [(0, 0), (1, 0), (0, 1), (1, 1), (0, -1)],
+    "Rare":     [(0, 0), (1, 0), (2, 0), (0, 1), (1, 1), (2, 1), (1, -1)],
+    "Epic":     [(i, j) for i in range(3) for j in range(3)] + [(0, -1), (2, -1)],
 }
-CREATURES["Sherbet"] = dict(src="Chick", rarity="Common", island="Candy",
+CREATURES = {}
+
+CREATURES["PuffBun"] = dict(src="Bunny", biome="Sunny Meadow", game_scale=2.0, rarity="Common", island="Meadow", contrast=0.6, sky="blue",
+    default=["#FFE2A8", "#EFA574", "#FFF3D0"],
+    parts={**{k: ["#FFC890", "#E8905A", "#FFE2B0"] for k in ("LegFL", "LegFR", "LegBL", "LegBR")},
+           "EarL": ["#FFA870", "#E67848", "#FFC8A0"], "EarR": ["#FFA870", "#E67848", "#FFC8A0"],
+           "Tail": ["#FFF3D0", "#FFD8A0", "#FFFFEE"]},
+    accent=["#FF8F6B", "#E0674D", "#FFB59A"],
+    dab=dict(group="Head", target=(0.12, -1.0, 0.48), axis=(0, -1, 0), colour="#7BC96F"))
+CREATURES["Sherbet"] = dict(src="Chick", biome="Sunny Meadow", game_scale=2.2, rarity="Common", island="Candy", sky="sunset",
     default=["#FFA860", "#E8803F", "#FFD08A"],
     parts={"Shell": ["#8FF0D0", "#52C9A6", "#C4FFEC"], "LegL": ["#FF8FC7", "#E05FA3", "#FFC0E0"], "LegR": ["#FF8FC7", "#E05FA3", "#FFC0E0"],
            "WingL": ["#FF9A55", "#E0763A", "#FFC080"], "WingR": ["#FF9A55", "#E0763A", "#FFC080"]},
     accent=["#FF8FC7", "#E05FA3", "#FFC0E0"],
     dab=dict(group="Body", target=(0.3, -1.2, 0.38), axis=(0, -1, 0), colour="#8FF0D0"))
-SHAPES = {"Common": [(0, 0), (1, 0), (0, 1), (1, 1)]}
 
-def build(cid, quick=True):
+def _src(c):
+    return "%s%s/%s/%s.blend" % (WL, c["biome"], c["src"], c["src"])
+
+def build(cid, quick=True, clean=True):
     c = CREATURES[cid]
-    sc, mesh, arm = load_blend(PACK + "%s/%s.blend" % (c["src"], c["src"]), cid)
+    if clean:
+        purge_all()
+    sc, mesh, arm = load_blend(_src(c), cid)
     mesh.name = cid; arm.name = "Armature"
-    recolour_parts(mesh, c["parts"], c["default"], c["accent"])
-    d = c["dab"]
+    v = voxel_size(mesh); o = grid_origin(mesh, v); info = part_info(mesh); scale = c["game_scale"]
+    out = ROOT + "/creatures/ours/" + cid; os.makedirs(out, exist_ok=True)
+    img = recolour_with_pattern(mesh, c["parts"], c["default"], c["accent"], c.get("contrast", 0.9), c.get("pattern"), c.get("dark_groups", ()))
+    img.name = cid + "_Base"
+    img.filepath_raw = out + "/" + cid + "_Base.png"; img.file_format = "PNG"; img.save()     # Roblox atlas: pack layout, no dab pixels
     arm.data.pose_position = 'REST'
-    add_dab(mesh, arm, d["group"], d["target"], d["axis"], d["colour"], SHAPES[c["rarity"]])
+    jparts = []; extra_objs = []
+    # separate add-on parts first (trim, motes, tufts), parented to their bone
+    for a in c.get("addons", []):
+        if a["kind"] == "tip":
+            cells = tip_cells(mesh, a["parent"], v, o, a["axis"], a["depth"], a.get("sign", 1), a.get("shell", True))
+            extra_objs.append(make_addon(a["name"], cells, v, o, a["colour"], a["material"], arm, a["parent"], a.get("grow", 1.06)))
+            for i, b in enumerate(merge_boxes(cells)):
+                jparts.append(roblox_part_from_box("%s_%d" % (a["name"], i + 1), a["parent"], info[a["parent"]][2], b, v, o, scale, a["colour"], a["material"],
+                                                   {"note": a.get("note", "")} if a.get("note") else None))
+            for p in jparts[-len(merge_boxes(cells)):]:
+                p["size"] = [round(s + 0.08 * v * scale, 3) for s in p["size"]]       # slight overhang so it does not z-fight the template
+        elif a["kind"] == "free":
+            extra_objs.append(free_cube_addon(a["name"], a["centres"], a["size"], v, o, a["colour"], a["material"], arm, a["parent"]))
+            for i, ctr in enumerate(a["centres"]):
+                jparts.append(roblox_part_free("%s_%d" % (a["name"], i + 1), a["parent"], info[a["parent"]][2], ctr, a["size"], v, o, scale,
+                                               a["colours"][i] if a.get("colours") else a["colour"], a["material"], {"motion": a["motion"]}))
+    d = c["dab"]
+    _, centres = add_dab(mesh, arm, d["group"], d["target"], d["axis"], d["colour"], SHAPES[c["rarity"]])
+    cells = [tuple(int(math.floor((p[k] - o[k]) / v)) for k in range(3)) for p in centres]
+    for i, b in enumerate(merge_boxes(cells)):
+        jparts.append(roblox_part_from_box("PaintDab_%d" % (i + 1), d["group"], info[d["group"]][2], b, v, o, scale, d["colour"], "SmoothPlastic"))
     arm.data.pose_position = 'POSE'
-    img = atlas_of(mesh); img.name = cid + "_Base"
-    out = ROOT + "/creatures/ours/" + cid
-    os.makedirs(out, exist_ok=True)
-    img.filepath_raw = out + "/" + cid + "_Base.png"; img.file_format = "PNG"; img.save()
+    img.pack()
+    write_json(out + "/" + cid + "_roblox.json", {
+        "id": cid, "templateAnimal": c["src"], "textureFile": cid + "_Base.png", "scaleVsBlender": scale,
+        "voxelStuds": round(v * scale, 4),
+        "note": "offset is in studs from the parent MeshPart's CFrame (its bounding-box centre) at the template's default size, in Roblox axes (-Z forward, +Y up); sizes are Roblox X,Y,Z studs.",
+        "parts": jparts})
     bpy.ops.wm.save_as_mainfile(filepath=out + "/" + cid + ".blend", copy=True)
-    pivot = build_stage([mesh, arm], 512 if quick else 1024, 16 if quick else 48)
-    print(cid, "tris", sum(len(p.vertices) - 2 for p in mesh.data.polygons))
+    objs = [mesh, arm] + extra_objs
+    pivot = build_stage(objs, 512 if quick else 1024, 16 if quick else 48, sky=c.get("sky", "blue"))
+    print(cid, "tris", sum(len(p.vertices) - 2 for p in mesh.data.polygons), "roblox parts", len(jparts))
     return pivot
 
-def final(cid, size=1024, samples=48):
-    sc = bpy.data.scenes["SAT_" + cid]; bpy.context.window.scene = sc
+def finish(cid, size=1024, samples=32):
+    c = CREATURES[cid]
+    sc = bpy.data.scenes["SAT_" + cid] if ("SAT_" + cid) in bpy.data.scenes else bpy.context.scene
+    bpy.context.window.scene = sc
     sc.render.resolution_x = sc.render.resolution_y = size
-    sc.eevee.taa_render_samples = samples
-    pivot = next(o for o in sc.objects if o.name.startswith("TurnPivot"))   # names are global: pick this scene's own
+    try:
+        sc.eevee.taa_render_samples = samples
+    except Exception:
+        pass
+    pivot = next(o for o in sc.objects if o.name.startswith("TurnPivot"))
     out = ROOT + "/art-direction/renders_local/" + cid
-    licence_guard(PACK, out)
-    return render_set(pivot, cid, out, size)
+    licence_guard(WL, out)
+    files = render_set(pivot, cid, out, size)
+    export_fbx(cid, sc)
+    return files
+
+def export_fbx(cid, sc):
+    arm = next(o for o in sc.objects if o.type == "ARMATURE")
+    mine = {}
+    for t in arm.animation_data.nla_tracks:
+        for s in t.strips:
+            mine[s.action] = t.name
+    for a in [a for a in bpy.data.actions if a not in mine]:
+        bpy.data.actions.remove(a)
+    for a, n in mine.items():
+        a.name = n
+    for o in sc.objects:
+        o.select_set(False)
+    for o in sc.objects:
+        if o.type == "MESH" and o.name not in ("GrassDisc",) and not o.name.startswith("GrassDisc"):
+            o.select_set(True)
+    arm.select_set(True); sc.view_layers[0].objects.active = arm; sc.render.fps = 30
+    bpy.ops.export_scene.fbx(filepath=ROOT + "/creatures/ours/%s/%s.fbx" % (cid, cid), use_selection=True, object_types={'ARMATURE', 'MESH'},
+                             axis_forward='Z', axis_up='Y', add_leaf_bones=False, bake_anim=True, bake_anim_use_all_actions=True,
+                             bake_anim_use_nla_strips=False, path_mode='COPY', embed_textures=True, mesh_smooth_type='FACE')
+    for a, n in mine.items():
+        a.name = cid + "_" + n

@@ -58,13 +58,13 @@ def hsv_to_rgb(hsv):
 def lum(c):
     return c[..., 0] * 0.2126 + c[..., 1] * 0.7152 + c[..., 2] * 0.0722
 
-def _ramp_apply(flat, l, mask, ramp):
+def _ramp_apply(flat, l, mask, ramp, contrast=0.9):
     base, shade, light = ramp
     med = np.median(l[mask]); spread = max(np.percentile(l[mask], 95) - np.percentile(l[mask], 5), 1e-3)
-    t = np.clip((l[mask] - med) / (spread * 0.9), -1, 1)[:, None]
+    t = np.clip((l[mask] - med) / (spread * contrast), -1, 1)[:, None]
     return np.clip(np.where(t < 0, base + (shade - base) * (-t), base + (light - base) * t), 0, 1)
 
-def recolour_pixels(rgb, ramp_hex, accent_hex=None, protect_lo=0.14, protect_hi=0.985):
+def recolour_pixels(rgb, ramp_hex, accent_hex=None, protect_lo=0.14, protect_hi=0.985, contrast=0.9, keep=None, dark_fur=False):
     """Recolour a region of atlas pixels to a target ramp, keeping the pack's baked shading and per-voxel jitter.
 
     ramp_hex = [base, shade, light]: each pixel lands on the base->shade or base->light axis by its own brightness
@@ -74,7 +74,11 @@ def recolour_pixels(rgb, ramp_hex, accent_hex=None, protect_lo=0.14, protect_hi=
     """
     flat = rgb.reshape(-1, 3).astype(np.float32)
     l = lum(flat)
-    move = (l > protect_lo) & (l < protect_hi) & (flat.max(1) > 0.35)   # navy eyes and outlines stay
+    neutral = keep if keep is not None else np.zeros(len(flat), dtype=bool)   # the pack's white eye glints stay white
+    move = (l > protect_lo) & (l < protect_hi) & (flat.max(1) > 0.35) & ~neutral   # navy eyes and outlines stay
+    if dark_fur:   # dark brown fur is recoloured; only navy (blue-dominant) eye pixels and the very darkest outlines stay
+        navy = (flat[:, 2] > flat[:, 0] + 0.03) & (flat.max(1) < 0.45)
+        move = (l > 0.03) & (l < protect_hi) & ~neutral & ~navy
     if not move.any():
         return rgb
     res = flat.copy()
@@ -83,10 +87,10 @@ def recolour_pixels(rgb, ramp_hex, accent_hex=None, protect_lo=0.14, protect_hi=
         sat = rgb_to_hsv(flat)[:, 1]
         acc = move & (sat > np.median(sat[move]) + 0.15)
         if acc.any():
-            res[acc] = _ramp_apply(flat, l, acc, [hex_to_rgb(h) for h in accent_hex])
+            res[acc] = _ramp_apply(flat, l, acc, [hex_to_rgb(h) for h in accent_hex], contrast)
     main = move & ~acc
     if main.any():
-        res[main] = _ramp_apply(flat, l, main, [hex_to_rgb(h) for h in ramp_hex])
+        res[main] = _ramp_apply(flat, l, main, [hex_to_rgb(h) for h in ramp_hex], contrast)
     return res.reshape(rgb.shape)
 
 # ----------------------------------------------------------------------------- blender helpers
@@ -136,13 +140,15 @@ def write_px(img, px):
     img.update()
 
 def voxel_size(mesh):
-    from collections import Counter
-    c = Counter()
+    from collections import defaultdict
+    d = defaultdict(list)
     me = mesh.data
     for e in me.edges:
         a, b = (me.vertices[i].co for i in e.vertices)
-        c[round((a - b).length, 3)] += 1
-    return min(k for k, n in c.items() if n >= 4 and k > 0.01)
+        L = (a - b).length
+        d[round(L, 3)].append(L)
+    k = min(k for k, n in d.items() if len(n) >= 4 and k > 0.01)
+    return sum(d[k]) / len(d[k])
 
 def part_pixel_rects(mesh):
     """Map each vertex group (part) to the atlas pixel rectangles its faces use. Returns {group: [(x0,y0,x1,y1)]} in pixel coords, y from bottom."""
@@ -163,17 +169,25 @@ def part_pixel_rects(mesh):
         rects.setdefault(grp, []).append(r)
     return rects
 
-def recolour_parts(mesh, part_ramps, default_ramp, accent=None):
+def recolour_parts(mesh, part_ramps, default_ramp, accent=None, contrast=0.9):
     """part_ramps: {group: [base, shade, light]}; groups not listed use default_ramp. Recolours the atlas in place."""
     img = atlas_of(mesh); px = read_px(img)
     rects = part_pixel_rects(mesh)
+    # eye glints: near-white neutral texels on faces that are mostly NOT white (a mostly-white face is body colour)
+    prot = np.zeros(px.shape[:2], dtype=bool)
+    hsv_all = rgb_to_hsv(px[..., :3]); neutral_all = (hsv_all[..., 1] < 0.03) & (lum(px[..., :3]) > 0.88) & (px[..., 3] > 0.5)
+    for rl in rects.values():
+        for x0, y0, x1, y1 in rl:
+            sub = neutral_all[y0:y1, x0:x1]
+            if sub.size and sub.mean() < 0.5:
+                prot[y0:y1, x0:x1] |= sub
     for grp, rl in rects.items():
         ramp = part_ramps.get(grp, default_ramp)
         mask = np.zeros(px.shape[:2], dtype=bool)
         for x0, y0, x1, y1 in rl:
             mask[y0:y1, x0:x1] = True
         region = px[mask][:, :3]
-        px[mask, :3] = recolour_pixels(region, ramp, accent)
+        px[mask, :3] = recolour_pixels(region, ramp, accent, contrast=contrast, keep=prot[mask])
     write_px(img, px)
     return img
 
@@ -242,7 +256,7 @@ def add_dab(mesh, arm, group, target, axis, colour_hex, shape, seed=7):
             for l in f.loops:
                 l[uvl].uv = uvp
     bm.to_mesh(me); bm.free(); me.update()
-    return v
+    return v, [c.copy() for c, _d in cells]
 
 # ----------------------------------------------------------------------------- stage and render
 
@@ -257,11 +271,11 @@ def bounds(objs):
     hi = Vector((max(p.x for p in pts), max(p.y for p in pts), max(p.z for p in pts)))
     return lo, hi
 
-def build_stage(objs, size=1024, samples=32, grass="#6FBF5F"):
+def build_stage(objs, size=1024, samples=32, grass="#6FBF5F", sky="blue"):
     scn = bpy.context.scene
     lo, hi = bounds(objs)
     centre = (lo + hi) / 2; h = hi.z - lo.z
-    radius = max(hi.x - lo.x, hi.y - lo.y) / 2
+    radius = math.hypot(hi.x - lo.x, hi.y - lo.y) / 2 * 0.95   # wide ears, wings and tails must not clip at 3/4 angles
     scn.render.resolution_x = scn.render.resolution_y = size
     scn.render.film_transparent = False
     scn.render.engine = "BLENDER_EEVEE"
@@ -282,15 +296,20 @@ def build_stage(objs, size=1024, samples=32, grass="#6FBF5F"):
     nt = w.node_tree; nt.nodes.clear()
     coord = nt.nodes.new("ShaderNodeTexCoord"); sep = nt.nodes.new("ShaderNodeSeparateXYZ"); ramp = nt.nodes.new("ShaderNodeValToRGB")
     bg = nt.nodes.new("ShaderNodeBackground"); outn = nt.nodes.new("ShaderNodeOutputWorld")
-    nt.links.new(coord.outputs["Window"], sep.inputs[0]) if False else None
-    nt.links.new(coord.outputs["Generated"], sep.inputs[0]); nt.links.new(sep.outputs["Z"], ramp.inputs[0])
+    mad = nt.nodes.new("ShaderNodeMath"); mad.operation = "MULTIPLY_ADD"; mad.use_clamp = True
+    mad.inputs[1].default_value = 1.25; mad.inputs[2].default_value = 0.5
+    nt.links.new(coord.outputs["Generated"], sep.inputs[0]); nt.links.new(sep.outputs["Z"], mad.inputs[0]); nt.links.new(mad.outputs[0], ramp.inputs[0])
     nt.links.new(ramp.outputs[0], bg.inputs["Color"]); nt.links.new(bg.outputs[0], outn.inputs[0])
-    ramp.color_ramp.elements[0].position = 0.45; ramp.color_ramp.elements[0].color = (1.0, 0.851, 0.659, 1)
-    ramp.color_ramp.elements[1].position = 1.0; ramp.color_ramp.elements[1].color = (0.498, 0.722, 1.0, 1)
+    if sky == "blue":   # pale sky blue so cream creatures pop
+        ramp.color_ramp.elements[0].position = 0.3; ramp.color_ramp.elements[0].color = (0.62, 0.84, 0.97, 1)
+        ramp.color_ramp.elements[1].position = 0.9; ramp.color_ramp.elements[1].color = (0.30, 0.55, 0.95, 1)
+    else:               # original warm sunset backdrop (Sherbet's approved board)
+        ramp.color_ramp.elements[0].position = 0.45; ramp.color_ramp.elements[0].color = (1.0, 0.851, 0.659, 1)
+        ramp.color_ramp.elements[1].position = 1.0; ramp.color_ramp.elements[1].color = (0.498, 0.722, 1.0, 1)
     bg.inputs["Strength"].default_value = 0.85
 
     focus = bpy.data.objects.new("Focus", None); scn.collection.objects.link(focus)
-    focus.location = Vector((centre.x, centre.y, lo.z + h * 0.46))
+    focus.location = Vector((centre.x, centre.y, lo.z + h * 0.42))
     R = max(h, radius * 2) * 3
 
     def light(kind, name, rgb, energy, loc):
@@ -299,10 +318,10 @@ def build_stage(objs, size=1024, samples=32, grass="#6FBF5F"):
         c = o.constraints.new("TRACK_TO"); c.target = focus; c.track_axis = "TRACK_NEGATIVE_Z"; c.up_axis = "UP_Y"
         return o
     az, el = math.radians(40), math.radians(18)
-    light("SUN", "Key", (1.0, 0.702, 0.42), 3.0, focus.location + Vector((math.sin(az) * R, -math.cos(az) * R, math.sin(el) * R)))
+    light("SUN", "Key", (1.0, 0.702, 0.42), 3.6, focus.location + Vector((math.sin(az) * R, -math.cos(az) * R, math.sin(el) * R)))
     rim = light("AREA", "Rim", (0.604, 0.847, 1.0), 120 * (R / 3) ** 2 / 9, focus.location + Vector((-R * 0.7, R * 0.7, R * 0.5))); rim.data.size = R * 0.5
 
-    r = max(radius * 1.2, h * 0.5)
+    r = max(radius * 1.0, h * 0.42)
     bpy.ops.mesh.primitive_cylinder_add(vertices=24, radius=r, depth=max(h * 0.08, 0.05), location=(centre.x, centre.y, lo.z - max(h * 0.04, 0.025)))
     disc = bpy.context.active_object; disc.name = "GrassDisc"
     mat = bpy.data.materials.new("GrassDisc"); mat.use_nodes = True
@@ -313,7 +332,7 @@ def build_stage(objs, size=1024, samples=32, grass="#6FBF5F"):
     cam_data = bpy.data.cameras.new("Cam"); cam_data.lens = 50
     cam = bpy.data.objects.new("Cam", cam_data); scn.collection.objects.link(cam); scn.camera = cam
     fov = 2 * math.atan(cam_data.sensor_width / (2 * cam_data.lens))
-    dist = max((h / 0.60) / (2 * math.tan(fov / 2)), radius * 2.8 / (2 * math.tan(fov / 2)))
+    dist = max((h / 0.69) / (2 * math.tan(fov / 2)), radius * 2.43 / (2 * math.tan(fov / 2)))
     a, e = math.radians(35), math.radians(14)
     cam.location = focus.location + Vector((math.sin(a) * math.cos(e) * dist, -math.cos(a) * math.cos(e) * dist, math.sin(e) * dist))
     c = cam.constraints.new("TRACK_TO"); c.target = focus; c.track_axis = "TRACK_NEGATIVE_Z"; c.up_axis = "UP_Y"
