@@ -96,6 +96,10 @@ def build(cid, quick=True, clean=True):
     pivot = build_stage(objs, 512 if quick else 1024, 16 if quick else 48, sky=c.get("sky", "blue"))
     if h and h.get("zoom", 1.0) != 1.0:
         cam = bpy.data.objects["Cam"]; foc = bpy.data.objects["Focus"]; cam.location = foc.location + (cam.location - foc.location) * h["zoom"]
+    if h and h.get("elev"):
+        cam = bpy.data.objects["Cam"]; foc = bpy.data.objects["Focus"]
+        dd = (cam.location - foc.location).length; a_, e_ = math.radians(h.get("az", 25)), math.radians(h["elev"])
+        cam.location = foc.location + Vector((math.sin(a_) * math.cos(e_) * dd, -math.cos(a_) * math.cos(e_) * dd, math.sin(e_) * dd))
     if h and h.get("shift"):
         cam = bpy.data.objects["Cam"]; foc = bpy.data.objects["Focus"]; bpy.context.view_layer.update()
         right = cam.matrix_world.to_3x3() @ Vector((1, 0, 0)); dd = (cam.location - foc.location).length * h["shift"]
