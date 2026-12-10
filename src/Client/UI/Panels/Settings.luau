@@ -11,7 +11,7 @@ local Ui: any = require(script.Parent.Parent.UiKit)
 
 local C = Theme.colours :: any
 
-local ICONS = { lowEffects = "lightning", reducedMotion = "minus", music = "music", sfx = "sparkle", skipCinematics = "arrowRight" }
+local ICONS = { lowEffects = "lightning", reducedMotion = "clock", music = "note", sfx = "sparkle", skipCinematics = "arrowRight" }
 local LABELS: { [string]: string } = {
 	settingsLowEffects = Copy.panels.settingsLowEffects, settingsMusic = Copy.panels.settingsMusic,
 	settingsSfx = Copy.panels.settingsSfx, settingsSkip = Copy.panels.settingsSkip,

@@ -100,4 +100,29 @@ t.test("attention goes to Daily, then Index, never Rebirth", function()
 	t.eq(HM.attention({ rebirth = true }), nil)
 end)
 
+-- Every icon key written as a literal in the UI must be a real Assets key, or a missing glyph silently draws a disc.
+local fs = require("@lune/fs")
+t.test("every literal icon key in src/Client/UI is an Assets key", function()
+	local function walk(dir: string)
+		for _, name in fs.readDir(dir) do
+			local path = dir .. "/" .. name
+			if fs.isDir(path) then
+				walk(path)
+			elseif string.match(name, "%.luau$") then
+				local src = fs.readFile(path)
+				for key in string.gmatch(src, 'icon = "([%w_]+)"') do
+					t.ok(Assets.images[key] ~= nil, path .. ": unknown icon key " .. key)
+				end
+				for key in string.gmatch(src, 'Ui%.icon%("([%w_]+)"') do
+					t.ok(Assets.images[key] ~= nil, path .. ": unknown icon key " .. key)
+				end
+			end
+		end
+	end
+	walk("src/Client/UI")
+	for _, k in { "note", "clock", "sparkle", "lightning", "arrowRight" } do
+		t.ok(Assets.images[k] ~= nil, k)
+	end
+end)
+
 return t.finish()
