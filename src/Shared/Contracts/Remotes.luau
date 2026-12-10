@@ -181,6 +181,7 @@ local Remotes: { [string]: RemoteSpec } = {
 			{ name = "origin", type = "Vector3" },
 			{ name = "hitPos", type = "Vector3" },
 			{ name = "colour", type = "integer" }, -- 0xRRGGBB paint colour
+			{ name = "hit", type = "boolean" }, -- true when the shot painted a creature (drives the hit sound/splat)
 		},
 		owner = "Creatures",
 		notes = "To all clients except the shooter (who predicts locally). Cosmetic only.",

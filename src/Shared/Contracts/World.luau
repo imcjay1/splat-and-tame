@@ -49,6 +49,7 @@ World.CreatureAttributes = {
 	IslandId = "IslandId", -- string
 	IsFlock = "IsFlock", -- boolean, part of a Golden Flock
 	ReservedFor = "ReservedFor", -- integer userId; 0 = anyone may tag (first-tame and Lucky Lure spawns are reserved)
+	Fleeing = "Fleeing", -- boolean, server sets while the creature is in its flee state (client flee cry, FX)
 }
 
 -- Player attributes (server sets on the Player instance, for quick reads by any script)
