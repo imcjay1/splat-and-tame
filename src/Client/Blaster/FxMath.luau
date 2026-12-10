@@ -121,6 +121,120 @@ function FxMath.selectAuras(cands: { AuraCandidate }, maxActive: number, maxDist
 	return out
 end
 
+---------------------------------------------------------------- rare accents (Mythic, Secret)
+-- Particle rate scale: 25% on low graphics quality (Roblox levels 1..3), 50% with the lowEffects
+-- setting, whichever is lower. qualityLevel 0 or nil (unknown) counts as normal.
+function FxMath.rateScale(lowEffects: boolean, qualityLevel: number?): number
+	local scale = 1
+	if lowEffects then
+		scale = 0.5
+	end
+	if qualityLevel and qualityLevel >= 1 and qualityLevel <= 3 then
+		scale = math.min(scale, 0.25)
+	end
+	return scale
+end
+
+export type Flicker = { nextAt: number, dipUntil: number, dim: boolean }
+
+function FxMath.newFlicker(): Flicker
+	return { nextAt = 0, dipUntil = 0, dim = false }
+end
+
+-- Random brightness dips of 0.1 to 0.3 s separated by 0.4 to 1.6 s. Returns the brightness
+-- (1 normal, 0.2 dipped) and whether it changed this call, so callers only write on change.
+function FxMath.flickerStep(f: Flicker, now: number, rng: () -> number): (number, boolean)
+	if f.dim then
+		if now >= f.dipUntil then
+			f.dim = false
+			f.nextAt = now + 0.4 + rng() * 1.2
+			return 1, true
+		end
+		return 0.2, false
+	end
+	if now >= f.nextAt then
+		f.dim = true
+		f.dipUntil = now + 0.1 + rng() * 0.2
+		return 0.2, true
+	end
+	return 1, false
+end
+
+-- One revolution per `period` seconds (default 4), in radians 0..2pi.
+function FxMath.haloAngle(t: number, period: number?): number
+	local p = math.max(0.1, period or 4)
+	return (t % p) / p * TWO_PI
+end
+
+-- Parts a ring attachment drives: "<Name>_*" parts (HaloRing_3) and "<Prefix>Core" (HaloCore),
+-- where the attachment is "<Prefix>Ring". Nothing is species specific.
+function FxMath.ringPartMatches(attName: string, partName: string): boolean
+	if string.sub(attName, -4) ~= "Ring" then
+		return false
+	end
+	local prefix = string.sub(attName, 1, -5)
+	return string.sub(partName, 1, #attName + 1) == attName .. "_" or string.sub(partName, 1, #prefix + 4) == prefix .. "Core"
+end
+
+export type TrailPlan = { pairs: { { string } }, singles: { string } }
+
+-- Trail attachments by name: "<Base>0" with "<Base>1" make a pair; a name containing "Trail" with no
+-- digit suffix is a single (short trail).
+function FxMath.trailPlan(names: { string }): TrailPlan
+	local set: { [string]: boolean } = {}
+	for _, n in names do
+		set[n] = true
+	end
+	local sorted = table.clone(names)
+	table.sort(sorted)
+	local plan: TrailPlan = { pairs = {}, singles = {} }
+	for _, n in sorted do
+		if string.find(n, "Trail", 1, true) then
+			local base = string.match(n, "^(.-)0$")
+			if base and set[base .. "1"] then
+				table.insert(plan.pairs, { n, base .. "1" })
+			elseif not string.match(n, "%d$") then
+				table.insert(plan.singles, n)
+			end
+		end
+	end
+	return plan
+end
+
+-- Index of the anchor nearest to a point (1-based), nil when there are no anchors.
+function FxMath.nearestIndex(px: number, py: number, pz: number, anchors: { { number } }): number?
+	local best, bestD: number? = nil, math.huge
+	for i, a in anchors do
+		local dx, dy, dz = a[1] - px, a[2] - py, a[3] - pz
+		local d = dx * dx + dy * dy + dz * dz
+		if d < bestD then
+			best, bestD = i, d
+		end
+	end
+	return best
+end
+
+-- Reveal beats as seconds after the reveal starts: Mythic one, Secret two (the second lands with the
+-- sky takeover), always inside the window.
+function FxMath.revealBeats(tier: string, window: number): { number }
+	if tier == "Secret" then
+		return { window * 0.4, window * 0.65 }
+	end
+	return { window * 0.4 }
+end
+
+-- Eye flash intensity 0..1 at time t after reveal start: instant rise, fast decay over 0.5 s.
+function FxMath.flashIntensity(t: number, beats: { number }): number
+	local best = 0
+	for _, b in beats do
+		local dt = t - b
+		if dt >= 0 and dt < 0.5 then
+			best = math.max(best, math.exp(-dt * 8))
+		end
+	end
+	return best
+end
+
 ---------------------------------------------------------------- sky takeover
 -- Fade in, hold, fade out, all inside `duration` seconds.
 function FxMath.takeoverPhases(duration: number): (number, number, number)

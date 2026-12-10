@@ -770,6 +770,17 @@ local function tame(player: Player, live: Live)
 
 	removeLive(live, false)
 	-- a short Celebrate clip, then the bubble; without the kit the bubble goes straight away
+	if rarityDef.rank >= 6 then
+		-- Mythic and Secret: the pack Spawn clip plays as the Reveal while the client cinematic runs
+		-- (5 to 10 s); the client reads RevealAt to flash the eyes on the tier beat. The server-wide
+		-- banner is the Announcement above and is not repeated here.
+		local window = MotionLogic.revealWindow(rarityDef.cinematicSeconds)
+		live.model:SetAttribute("RevealSeconds", window)
+		live.model:SetAttribute("RevealAt", serverNow())
+		VoxelKitAdapter.play(live.model, "Spawn", false)
+		task.delay(window, launchBubble, live, player)
+		return
+	end
 	local celebrate = VoxelKitAdapter.play(live.model, "Celebrate", false)
 	if celebrate > 0 then
 		task.delay(math.min(celebrate, 1.0), launchBubble, live, player)

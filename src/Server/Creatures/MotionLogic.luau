@@ -39,4 +39,9 @@ function MotionLogic.ringPoints(n: number, radius: number): { { x: number, z: nu
 	return pts
 end
 
+-- The reveal for Mythic and Secret tames plays inside the cinematic window, 5 to 10 s.
+function MotionLogic.revealWindow(cinematicSeconds: number): number
+	return math.clamp(cinematicSeconds, 5, 10)
+end
+
 return MotionLogic

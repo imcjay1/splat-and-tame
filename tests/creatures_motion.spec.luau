@@ -68,4 +68,11 @@ t.test("walker advances at the asked distance and ping-pongs", function()
 	t.ok(w2.seg >= 1 and w2.seg <= #pts - 1)
 end)
 
+t.test("reveal window stays inside 5 to 10 s", function()
+	t.eq(MotionLogic.revealWindow(7), 7)
+	t.eq(MotionLogic.revealWindow(9), 9)
+	t.eq(MotionLogic.revealWindow(2), 5)
+	t.eq(MotionLogic.revealWindow(30), 10)
+end)
+
 return t.finish()

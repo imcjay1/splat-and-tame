@@ -44,11 +44,15 @@ type Aura = {
 	attachment: Attachment,
 	emitter: ParticleEmitter,
 	light: PointLight,
-	trail: Trail?,
-	a0: Attachment?,
-	a1: Attachment?,
+	trails: { Trail },
+	puffs: { { emitter: ParticleEmitter, rate: number } }, -- wake and cloud emitters, rate at scale 1
+	extras: { Instance }, -- helper attachments to clean up
 	enabled: boolean,
 }
+
+type VeinGroup = { parts: { BasePart }, colours: { Color3 }, flicker: FxMath.Flicker }
+type Halo = { joint: any, base: CFrame, pivot: Vector3 }
+type Reveal = { startAt: number, window: number, beats: { number }, lights: { PointLight } }
 
 type Tracked = {
 	id: string,
@@ -61,13 +65,19 @@ type Tracked = {
 	aura: Aura?,
 	lastPos: Vector3,
 	moving: boolean,
+	veins: { VeinGroup },
+	halos: { Halo },
+	reveal: Reveal?,
+	scanned: boolean,
 }
 
 local tracked: { [Model]: Tracked } = {}
 local activeAuras: { [string]: boolean } = {}
 local nextId = 0
+local qualityLevel: number? = nil
 local started = false
 local slowAccumulator = 0
+local lowNow = false
 local rng = Random.new()
 
 local function rand(): number
@@ -113,6 +123,9 @@ local function scanParts(model: Model): { FxPart }
 	return list
 end
 
+local scanAccents: (Tracked) -> ()
+local slowPass: (boolean) -> ()
+
 local function untrack(model: Instance)
 	if not model:IsA("Model") then
 		return
@@ -128,15 +141,28 @@ local function untrack(model: Instance)
 	if a then
 		a.emitter:Destroy()
 		a.light:Destroy()
-		a.attachment:Destroy()
-		if a.trail then
-			a.trail:Destroy()
+		for _, tr in a.trails do
+			tr:Destroy()
 		end
-		if a.a0 then
-			a.a0:Destroy()
+		for _, pf in a.puffs do
+			pf.emitter:Destroy()
 		end
-		if a.a1 then
-			a.a1:Destroy()
+		for _, x in a.extras do
+			x:Destroy()
+		end
+		-- the AuraCore attachment belongs to the template; only ours is removed
+		if a.attachment.Name == "AuraAttachment" then
+			a.attachment:Destroy()
+		end
+	end
+	if t.reveal then
+		for _, l in t.reveal.lights do
+			l:Destroy()
+		end
+	end
+	for _, h in t.halos do
+		if h.joint.Parent then
+			h.joint.C0 = h.base
 		end
 	end
 	for _, fp in t.parts do
@@ -157,7 +183,7 @@ local function track(model: Instance)
 	local id = "fx" .. nextId
 	local entry: Tracked = {
 		id = id, model = model, parts = {}, near = false, tier = "Legendary",
-		lastPos = Vector3.zero, moving = false,
+		lastPos = Vector3.zero, moving = false, veins = {}, halos = {}, reveal = nil, scanned = false,
 	}
 	tracked[model] = entry
 	model.Destroying:Connect(function()
@@ -186,6 +212,9 @@ local function track(model: Instance)
 			if model.PrimaryPart then
 				entry.lastPos = model.PrimaryPart.Position
 			end
+			if pass == 2 or entry.tier ~= "Legendary" then
+				scanAccents(entry)
+			end
 			if pass == 1 then
 				task.wait(1.5)
 				if not model.Parent or tracked[model] ~= entry then
@@ -197,6 +226,57 @@ local function track(model: Instance)
 end
 
 ---------------------------------------------------------------- aura objects
+local function attachmentsOf(model: Model): { [string]: Attachment }
+	local map: { [string]: Attachment } = {}
+	for _, d in model:GetDescendants() do
+		if d:IsA("Attachment") and map[d.Name] == nil then
+			map[d.Name] = d
+		end
+	end
+	return map
+end
+
+local function names(map: { [string]: Attachment }): { string }
+	local list = {}
+	for n in map do
+		table.insert(list, n)
+	end
+	return list
+end
+
+local function makeTrail(a0: Attachment, a1: Attachment, colour: Color3, lifetime: number): Trail
+	local trail = Instance.new("Trail")
+	trail.Name = "AuraTrail"
+	trail.Attachment0 = a0
+	trail.Attachment1 = a1
+	trail.Lifetime = lifetime
+	trail.MinLength = 0.1
+	trail.LightEmission = 0.7
+	trail.FaceCamera = true
+	trail.Color = ColorSequence.new(colour)
+	trail.Transparency = NumberSequence.new({ NumberSequenceKeypoint.new(0, 0.2), NumberSequenceKeypoint.new(1, 1) })
+	trail.Enabled = false
+	trail.Parent = a0.Parent
+	return trail
+end
+
+local function softPuff(parent: Attachment, colour: Color3, size: number, life: number): ParticleEmitter
+	local e = Instance.new("ParticleEmitter")
+	e.Color = ColorSequence.new(colour)
+	e.LightEmission = 0.3
+	e.Lifetime = NumberRange.new(life * 0.7, life * 1.3)
+	e.Speed = NumberRange.new(0.5, 2)
+	e.SpreadAngle = Vector2.new(60, 60)
+	e.Rotation = NumberRange.new(0, 360)
+	e.Size = NumberSequence.new({ NumberSequenceKeypoint.new(0, size * 0.5), NumberSequenceKeypoint.new(1, size) })
+	e.Transparency = NumberSequence.new({ NumberSequenceKeypoint.new(0, 0.6), NumberSequenceKeypoint.new(1, 1) })
+	e.Rate = 0
+	e.Enabled = false
+	e.Parent = parent
+	return e
+end
+
+-- Everything is found by attachment name (AuraCore, Trail*, *Wake*, *Cloud*), never by species.
 local function buildAura(t: Tracked): Aura?
 	local root = t.model.PrimaryPart
 	local colour = t.auraColour
@@ -205,12 +285,15 @@ local function buildAura(t: Tracked): Aura?
 	end
 	local bbCF, bbSize = t.model:GetBoundingBox()
 	local height = math.max(1, bbSize.Y)
-	local centre = root.CFrame:PointToObjectSpace(bbCF.Position)
+	local atts = attachmentsOf(t.model)
 
-	local attachment = Instance.new("Attachment")
-	attachment.Name = "AuraAttachment"
-	attachment.Position = centre
-	attachment.Parent = root
+	local attachment = atts.AuraCore
+	if not attachment then
+		attachment = Instance.new("Attachment")
+		attachment.Name = "AuraAttachment"
+		attachment.Position = root.CFrame:PointToObjectSpace(bbCF.Position)
+		attachment.Parent = root
+	end
 
 	local emitter = Instance.new("ParticleEmitter")
 	emitter.Name = "AuraHaze"
@@ -235,32 +318,48 @@ local function buildAura(t: Tracked): Aura?
 	light.Enabled = false
 	light.Parent = attachment
 
-	local trail: Trail? = nil
-	local a0: Attachment? = nil
-	local a1: Attachment? = nil
-	if t.trailColour then
-		a0 = Instance.new("Attachment")
-		a0.Name = "AuraTrailTop"
-		a0.Position = centre + Vector3.new(0, height * 0.25, 0)
-		a0.Parent = root
-		a1 = Instance.new("Attachment")
-		a1.Name = "AuraTrailBottom"
-		a1.Position = centre - Vector3.new(0, height * 0.25, 0)
-		a1.Parent = root
-		trail = Instance.new("Trail")
-		trail.Name = "AuraTrail"
-		trail.Attachment0 = a0
-		trail.Attachment1 = a1
-		trail.Lifetime = 0.7
-		trail.MinLength = 0.1
-		trail.LightEmission = 0.7
-		trail.FaceCamera = true
-		trail.Color = ColorSequence.new(t.trailColour)
-		trail.Transparency = NumberSequence.new({ NumberSequenceKeypoint.new(0, 0.2), NumberSequenceKeypoint.new(1, 1) })
-		trail.Enabled = false
-		trail.Parent = root
+	local trails: { Trail } = {}
+	local extras: { Instance } = {}
+	local puffs: { { emitter: ParticleEmitter, rate: number } } = {}
+	local tc = t.trailColour
+	if tc then
+		local plan = FxMath.trailPlan(names(atts))
+		for _, pair in plan.pairs do
+			table.insert(trails, makeTrail(atts[pair[1]], atts[pair[2]], tc, 0.7))
+		end
+		for _, n in plan.singles do
+			-- a single point: pair it with a helper attachment just above for a short trail
+			local base = atts[n]
+			local helper = Instance.new("Attachment")
+			helper.Name = "AuraTrailHelper"
+			helper.Position = base.Position + Vector3.new(0, 0.6, 0)
+			helper.Parent = base.Parent
+			table.insert(extras, helper)
+			table.insert(trails, makeTrail(base, helper, tc, 0.35))
+		end
+		if #trails == 0 then
+			local a0 = Instance.new("Attachment")
+			a0.Name = "AuraTrailTop"
+			a0.Position = attachment.Position + Vector3.new(0, height * 0.25, 0)
+			a0.Parent = root
+			local a1 = Instance.new("Attachment")
+			a1.Name = "AuraTrailBottom"
+			a1.Position = attachment.Position - Vector3.new(0, height * 0.25, 0)
+			a1.Parent = root
+			table.insert(extras, a0)
+			table.insert(extras, a1)
+			table.insert(trails, makeTrail(a0, a1, tc, 0.7))
+		end
 	end
-	return { attachment = attachment, emitter = emitter, light = light, trail = trail, a0 = a0, a1 = a1, enabled = false }
+	-- soft white puffs: wake (moving water or cloud) and cloud (fleece)
+	for n, att in atts do
+		if string.find(n, "Wake", 1, true) then
+			table.insert(puffs, { emitter = softPuff(att, Color3.new(1, 1, 1), math.max(2, height * 0.3), 1.6), rate = 7 })
+		elseif string.find(n, "Cloud", 1, true) then
+			table.insert(puffs, { emitter = softPuff(att, Color3.new(1, 1, 1), math.max(1.2, height * 0.2), 1.8), rate = 2 })
+		end
+	end
+	return { attachment = attachment, emitter = emitter, light = light, trails = trails, puffs = puffs, extras = extras, enabled = false }
 end
 
 local function setAura(t: Tracked, on: boolean, low: boolean)
@@ -272,40 +371,167 @@ local function setAura(t: Tracked, on: boolean, low: boolean)
 		return
 	end
 	a.enabled = on
+	local scale = FxMath.rateScale(low, qualityLevel)
 	a.emitter.Enabled = on
 	if on then
-		a.emitter.Rate = FxMath.auraRate(t.tier, AURA_LIFETIME, low)
+		-- the aura already halves for lowEffects; the graphics scale takes the lower of the two
+		a.emitter.Rate = FxMath.auraRate(t.tier, AURA_LIFETIME, false) * scale
+	end
+	for _, pf in a.puffs do
+		pf.emitter.Enabled = on
+		pf.emitter.Rate = pf.rate * scale
 	end
 	a.light.Enabled = on
-	if a.trail and (not on or low) then
-		a.trail.Enabled = false
+	if not on or low then
+		for _, tr in a.trails do
+			tr.Enabled = false
+		end
 	end
 end
 
----------------------------------------------------------------- loops
-local function slowPass(low: boolean)
+---------------------------------------------------------------- accents
+scanAccents = function(t: Tracked)
+	local model = t.model
+	if t.scanned or not model.PrimaryPart then
+		return
+	end
+	local atts = attachmentsOf(model)
+	-- veins: Veins* parts flicker with the nearest VeinFlicker* attachment
+	local flickerNames: { string } = {}
+	local anchors: { { number } } = {}
+	for n, att in atts do
+		if string.sub(n, 1, 11) == "VeinFlicker" then
+			table.insert(flickerNames, n)
+		end
+	end
+	table.sort(flickerNames)
+	for _, n in flickerNames do
+		local p = atts[n].WorldPosition
+		table.insert(anchors, { p.X, p.Y, p.Z })
+	end
+	if #anchors > 0 then
+		local groups: { VeinGroup } = {}
+		for i = 1, #anchors do
+			table.insert(groups, { parts = {}, colours = {}, flicker = FxMath.newFlicker() })
+		end
+		for _, d in model:GetDescendants() do
+			if d:IsA("BasePart") and string.sub(d.Name, 1, 5) == "Veins" then
+				local i = FxMath.nearestIndex(d.Position.X, d.Position.Y, d.Position.Z, anchors)
+				if i then
+					table.insert(groups[i].parts, d)
+					table.insert(groups[i].colours, d.Color)
+				end
+			end
+		end
+		t.veins = groups
+	end
+	-- ring: parts named by the "<X>Ring" attachment rotate about its Y axis through their weld C0
+	for n, att in atts do
+		if string.sub(n, -4) == "Ring" and att.Parent and att.Parent:IsA("BasePart") then
+			for _, d in model:GetDescendants() do
+				if d:IsA("BasePart") and FxMath.ringPartMatches(n, d.Name) then
+					local joint = d:FindFirstChild("FxWeld")
+					if joint and joint:IsA("JointInstance") and joint.Part0 == att.Parent then
+						table.insert(t.halos, { joint = joint, base = joint.C0, pivot = att.Position })
+					end
+				end
+			end
+		end
+	end
+	-- reveal: eye flash lights on EyeFlash* attachments, driven by RevealAt (set by the server)
+	local lights: { PointLight } = {}
+	for n, att in atts do
+		if string.sub(n, 1, 8) == "EyeFlash" then
+			local l = Instance.new("PointLight")
+			l.Name = "RevealEyeLight"
+			l.Color = t.auraColour or Color3.new(1, 1, 1)
+			l.Range = 14
+			l.Brightness = 0
+			l.Shadows = false
+			l.Enabled = false
+			l.Parent = att
+			table.insert(lights, l)
+		end
+	end
+	t.reveal = { startAt = -1, window = 0, beats = {}, lights = lights }
+	t.scanned = true
+end
+
+local function readReveal(t: Tracked)
+	local r = t.reveal
+	if not r then
+		return
+	end
+	local at = t.model:GetAttribute("RevealAt")
+	local window = t.model:GetAttribute("RevealSeconds")
+	if type(at) == "number" and type(window) == "number" and r.startAt ~= at then
+		r.startAt, r.window = at, window
+		r.beats = FxMath.revealBeats(t.tier, window)
+	end
+end
+
+local function animateAccents(t: Tracked, now: number, low: boolean)
+	for _, g in t.veins do
+		local b, changed = FxMath.flickerStep(g.flicker, now, rand)
+		if changed then
+			for i, part in g.parts do
+				part.Color = g.colours[i]:Lerp(Color3.new(0, 0, 0), 1 - b)
+			end
+		end
+	end
+	if #t.halos > 0 then
+		local ang = FxMath.haloAngle(now, 4)
+		local rot = CFrame.Angles(0, ang, 0)
+		for _, h in t.halos do
+			local pivot = CFrame.new(h.pivot)
+			h.joint.C0 = pivot * rot * pivot:Inverse() * h.base
+		end
+	end
+	local r = t.reveal
+	if r and #r.lights > 0 then
+		local intensity = 0
+		if r.startAt >= 0 then
+			intensity = FxMath.flashIntensity(Workspace:GetServerTimeNow() - r.startAt, r.beats)
+		end
+		for _, l in r.lights do
+			l.Enabled = intensity > 0.01
+			l.Brightness = intensity * (if low then 3 else 6)
+		end
+	end
+end
+
+local function readQuality(): number?
+	local ok, level = pcall(function()
+		return (settings() :: any).Rendering.QualityLevel.Value
+	end)
+	return if ok and type(level) == "number" then level else nil
+end
+
+slowPass = function(low: boolean)
 	local cam = Workspace.CurrentCamera
 	if not cam then
 		return
 	end
+	qualityLevel = readQuality()
 	local camPos = cam.CFrame.Position
 	local cands: { FxMath.AuraCandidate } = {}
-	local byId: { [string]: Tracked } = {}
 	for model, t in tracked do
 		local root = model.PrimaryPart
 		if root and model.Parent then
 			local dist = (root.Position - camPos).Magnitude
 			t.near = dist <= FxMath.MAX_DISTANCE
+			readReveal(t)
 			if t.auraColour and t.near then
 				table.insert(cands, { id = t.id, dist = dist })
-				byId[t.id] = t
 			end
 		end
 	end
 	local selected = FxMath.selectAuras(cands, FxMath.MAX_AURAS, FxMath.MAX_DISTANCE, activeAuras)
 	for _, t in tracked do
 		local want = selected[t.id] == true
-		if want ~= (t.aura ~= nil and t.aura.enabled) or (want and t.aura and t.aura.enabled) then
+		local active = t.aura ~= nil and t.aura.enabled
+		-- refresh rates every pass so a quality or lowEffects change applies without a respawn
+		if want or active then
 			setAura(t, want, low)
 		end
 	end
@@ -348,11 +574,10 @@ end
 local function step(dt: number)
 	local now = os.clock()
 	slowAccumulator += dt
-	local low = false
 	if slowAccumulator >= SLOW_EVERY then
 		slowAccumulator = 0
-		low = StateView.lowEffects()
-		slowPass(low)
+		lowNow = StateView.lowEffects()
+		slowPass(lowNow)
 	end
 	for model, t in tracked do
 		if t.near then
@@ -362,11 +587,19 @@ local function step(dt: number)
 			-- trails only while moving, and only on creatures that hold an aura slot
 			local a = t.aura
 			local root = model.PrimaryPart
-			if a and a.enabled and a.trail and root then
+			if a and a.enabled and #a.trails > 0 and root then
 				local p = root.Position
 				local moving = (p - t.lastPos).Magnitude > 0.02
 				t.lastPos = p
-				a.trail.Enabled = moving and not StateView.lowEffects()
+				local on = moving and not lowNow
+				for _, tr in a.trails do
+					if tr.Enabled ~= on then
+						tr.Enabled = on
+					end
+				end
+			end
+			if t.scanned then
+				animateAccents(t, now, lowNow)
 			end
 		end
 	end
@@ -381,7 +614,15 @@ function CreatureFx.start()
 		track(inst)
 	end
 	CollectionService:GetInstanceAddedSignal(World.Tags.LiveCreature):Connect(track)
-	CollectionService:GetInstanceRemovedSignal(World.Tags.LiveCreature):Connect(untrack)
+	-- a tamed Mythic or Secret leaves the tag at once but stays for its reveal (RevealAt is set by the
+	-- server); it is released when the model is destroyed, otherwise shortly after losing the tag
+	CollectionService:GetInstanceRemovedSignal(World.Tags.LiveCreature):Connect(function(inst)
+		task.delay(0.6, function()
+			if inst:GetAttribute("RevealAt") == nil then
+				untrack(inst)
+			end
+		end)
+	end)
 
 	-- pen creatures live under Workspace.PenCreatures.<userId>; the server sets PenUid before parenting
 	task.spawn(function()
