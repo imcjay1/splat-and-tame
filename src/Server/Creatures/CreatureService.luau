@@ -110,6 +110,7 @@ type Live = {
 	hoverHeight: number, -- extra lift for non-pack Hover creatures (pack models use lift instead)
 	lift: number, -- constant lift of the pivot above the ground (pack RestHover x scale)
 	pivotToRoot: CFrame, -- Root.CFrame = pivotCF * pivotToRoot (see Placement)
+	fleeing: boolean, -- mirrors the Fleeing attribute
 	motion: string?, -- last motion sent to the animation kit
 	motionSpeed: number,
 	outlined: boolean,
@@ -418,6 +419,7 @@ local function spawnCreature(o: SpawnOpts): Live?
 	model:SetAttribute(A.IslandId, o.islandId)
 	model:SetAttribute(A.IsFlock, o.isFlock)
 	model:SetAttribute(A.ReservedFor, o.reservedFor)
+	model:SetAttribute(A.Fleeing, false)
 	model:SetAttribute("AimHeight", prepared.centreOffset) -- aim point height above the pivot; the client uses the same number
 
 	local yaw = rand() * math.pi * 2
@@ -471,6 +473,7 @@ local function spawnCreature(o: SpawnOpts): Live?
 		hoverHeight = hoverHeight,
 		lift = lift,
 		pivotToRoot = prepared.pivotToRoot,
+		fleeing = false,
 		motion = nil,
 		motionSpeed = 0,
 		outlined = false,
@@ -982,7 +985,7 @@ local function onFireShot(player: Player, origin: Vector3, direction: Vector3, t
 		DataService.recordShot(player, false)
 		Events.server:emit(Events.Names.ShotFired, { player = player, hit = false, targetUid = targetUid })
 		local to = missPoint(origin, dir, range)
-		Net.fireAllExcept("ShotFx", player, player.UserId, origin, to, colour)
+		Net.fireAllExcept("ShotFx", player, player.UserId, origin, to, colour, false)
 	end
 
 	if not live or live.tamed then
@@ -1029,7 +1032,7 @@ local function onFireShot(player: Player, origin: Vector3, direction: Vector3, t
 	-- a valid hit
 	DataService.recordShot(player, true)
 	Events.server:emit(Events.Names.ShotFired, { player = player, hit = true, targetUid = live.uid })
-	Net.fireAllExcept("ShotFx", player, player.UserId, origin, target, colour)
+	Net.fireAllExcept("ShotFx", player, player.UserId, origin, target, colour, true)
 
 	local perHit = ShotMath.paintPerHit(DataService.getUpgradeValue(player, "PaintStrength"), live.hitsNeeded, 1)
 	local first = next(live.painters) == nil
@@ -1107,6 +1110,11 @@ local function updateCreature(c: Live, now: number)
 	if dt > 0 then
 		local mx, mz = st.x - px, st.z - pz
 		updateMotion(c, math.sqrt(mx * mx + mz * mz) / dt)
+	end
+	local fleeingNow = st.mode == "Flee"
+	if fleeingNow ~= c.fleeing then
+		c.fleeing = fleeingNow
+		c.model:SetAttribute(A.Fleeing, fleeingNow) -- written only on change
 	end
 
 	local movement = c.def.movement
