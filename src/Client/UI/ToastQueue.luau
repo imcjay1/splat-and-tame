@@ -3,6 +3,35 @@
 
 local ToastQueue = {}
 
+ToastQueue.ROW_H = 52 -- two lines fit (spec 5.4)
+ToastQueue.ROW_GAP = 6
+-- Tone gradients { top, bottom } (spec 5.4)
+ToastQueue.TONES = {
+	good = { 0x3FC45A, 0x248A3D },
+	bad = { 0xE0485A, 0xA82536 },
+	info = { 0x5A52B0, 0x3E3787 },
+	warn = { 0xF0A020, 0xC07400 },
+}
+
+function ToastQueue.slotY(index: number): number
+	return (index - 1) * (ToastQueue.ROW_H + ToastQueue.ROW_GAP)
+end
+
+-- Toasts raised while a big reveal plays wait here and show when it ends (oldest first, capped, repeats merged).
+export type Held = { key: string, text: string, tone: string, seconds: number?, creatureId: string?, count: number }
+function ToastQueue.hold(held: { Held }, h: Held, cap: number)
+	for _, o in held do
+		if o.key == h.key and o.text == h.text then
+			o.count += 1
+			return
+		end
+	end
+	table.insert(held, h)
+	while #held > cap do
+		table.remove(held, 1)
+	end
+end
+
 export type Item = { id: number, key: string, text: string, tone: string, count: number, born: number, expires: number, seconds: number }
 export type Queue = { items: { Item }, nextId: number, maxVisible: number, defaultSeconds: number }
 

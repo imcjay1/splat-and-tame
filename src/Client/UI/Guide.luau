@@ -11,7 +11,7 @@ local Ui = require(script.Parent.UiKit)
 
 local Guide = {}
 
-type Entry = { target: Instance, anchor: Part, beam: Beam, a1: Attachment, arrow: Frame, hideWithin: number }
+type Entry = { target: Instance, anchor: Part, beam: Beam, glow: Beam, a1: Attachment, arrow: GuiObject, hideWithin: number }
 local entries: { [string]: Entry } = {}
 local folder: Folder
 local playerAtt: Attachment? = nil
@@ -43,6 +43,7 @@ local function ensurePlayerAttachment(): Attachment?
 		playerAtt = att :: Attachment
 		for _, e in entries do
 			e.beam.Attachment0 = playerAtt
+			e.glow.Attachment0 = playerAtt
 		end
 	end
 	return playerAtt
@@ -71,11 +72,18 @@ function Guide.set(key: string, target: Instance, colour: number, hideWithin: nu
 		Color = ColorSequence.new(Ui.rgb(colour)), LightEmission = 1, FaceCamera = true,
 		Segments = 1, Transparency = NumberSequence.new(0.25),
 	}, anchor)
-	local gui = Ui.make("BillboardGui", { Size = UDim2.fromOffset(56, 56), StudsOffset = Vector3.new(0, 5, 0), AlwaysOnTop = true, MaxDistance = 400, LightInfluence = 0 }, anchor)
-	local arrow = Ui.frame({ Size = UDim2.fromOffset(30, 30), AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Rotation = 45, BackgroundColor3 = Ui.rgb(colour) }, gui)
-	Ui.corner(arrow, 6)
-	Ui.stroke(arrow, 4, Theme.colours.ink)
-	entries[key] = { target = target, anchor = anchor, beam = beam, a1 = a1, arrow = arrow, hideWithin = hideWithin or 8 }
+	-- soft wide glow beam under the crisp one, so the line reads against bright sky and grass
+	local glow = Ui.make("Beam", {
+		Attachment0 = ensurePlayerAttachment(), Attachment1 = a1, Width0 = 1.6, Width1 = 1.6,
+		Color = ColorSequence.new(Ui.rgb(colour)), LightEmission = 1, FaceCamera = true,
+		Segments = 1, Transparency = NumberSequence.new(0.75),
+	}, anchor)
+	local gui = Ui.make("BillboardGui", { Size = UDim2.fromOffset(64, 64), StudsOffset = Vector3.new(0, 5, 0), AlwaysOnTop = true, MaxDistance = 400, LightInfluence = 0 }, anchor)
+	-- ink-outlined arrow glyph in the accent colour; the bob runs from Heartbeat so it follows the anchor
+	local arrow = Ui.icon("arrowDown", 56, colour, gui)
+	arrow.AnchorPoint = Vector2.new(0.5, 0.5)
+	arrow.Position = UDim2.fromScale(0.5, 0.5)
+	entries[key] = { target = target, anchor = anchor, beam = beam, glow = glow, a1 = a1, arrow = arrow, hideWithin = hideWithin or 8 }
 end
 
 function Guide.has(key: string): boolean
@@ -98,7 +106,11 @@ function Guide.init()
 					e.anchor.Position = pos + Vector3.new(0, 2, 0)
 					local near = playerRoot ~= nil and (playerRoot.Position - pos).Magnitude < e.hideWithin
 					e.beam.Enabled = att ~= nil and not near
-					e.arrow.Position = UDim2.new(0.5, 0, 0.5, math.sin(t * 5) * 6)
+					e.glow.Enabled = e.beam.Enabled
+					-- 0.6 s sine bob, 8 px; the glow beam breathes in step
+					local ph = math.sin(t * (2 * math.pi / 1.2))
+					e.arrow.Position = UDim2.new(0.5, 0, 0.5, ph * 8)
+					e.glow.Transparency = NumberSequence.new(0.75 + ph * 0.08)
 				end
 			end
 		end

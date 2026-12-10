@@ -285,4 +285,32 @@ t.test("flock chip helpers", function()
 	t.eq(HM.flockRatio(90, 60), 1)
 end)
 
+
+t.test("announcement: style and rarity drive the banner look", function()
+	local rare = AM.build("RareTame", { userId = 2, displayName = "Alex", creatureId = "Glimmerhorn", rarity = "Legendary", finish = "None", oddsOneIn = 125 }, amCtx) :: any
+	t.eq(rare.style, "rarity")
+	t.eq(rare.rarity, "Legendary")
+	local secret = AM.build("RareTame", { userId = 2, displayName = "Alex", creatureId = "Glimmerhorn", rarity = "Secret", finish = "None", oddsOneIn = 5000 }, amCtx) :: any
+	t.eq(secret.style, "secret")
+	local sky = AM.build("SkyTakeover", { userId = 7, creatureId = "Glimmerhorn", palette = { 1 }, duration = 10 }, amCtx) :: any
+	t.eq(sky.style, "secret")
+end)
+
+t.test("toast queue: tones, slots and held toasts", function()
+	for _, k in { "good", "bad", "info", "warn" } do
+		t.ok((TQ.TONES :: any)[k] ~= nil)
+	end
+	t.eq(TQ.slotY(1), 0)
+	t.eq(TQ.slotY(3), 2 * (TQ.ROW_H + TQ.ROW_GAP))
+	local held: { any } = {}
+	TQ.hold(held, { key = "a", text = "x", tone = "info", count = 1 }, 2)
+	TQ.hold(held, { key = "a", text = "x", tone = "info", count = 1 }, 2)
+	t.eq(#held, 1)
+	t.eq(held[1].count, 2)
+	TQ.hold(held, { key = "b", text = "y", tone = "info", count = 1 }, 2)
+	TQ.hold(held, { key = "c", text = "z", tone = "info", count = 1 }, 2)
+	t.eq(#held, 2)
+	t.eq(held[1].key, "b")
+end)
+
 return t.finish()

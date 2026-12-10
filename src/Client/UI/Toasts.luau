@@ -1,10 +1,14 @@
 --!strict
 -- Toast system: Notify keys -> Copy.toasts -> rows at the top-centre. Roblox runtime.
+-- Lives in its own ScreenGui (DisplayOrder 25: above the panels at 20, below the cinematic card at 30) so a toast
+-- raised with a panel open no longer hides under the scrim. Rows are CanvasGroups that slide and fade (spec 2.3, 5.4).
 
+local Players = game:GetService("Players")
 local RunService = game:GetService("RunService")
 
 local Copy = require(script.Parent.Copy)
 local Format = require(script.Parent.Format)
+local Motion = require(script.Parent.Motion)
 local Theme = require(script.Parent.Theme)
 local ToastQueue = require(script.Parent.ToastQueue)
 local Ui = require(script.Parent.UiKit)
@@ -13,17 +17,18 @@ local Deps = require(script.Parent.Deps)
 
 local Toasts = {}
 
-local ROW_H, ROW_GAP = 44, 6
-local TONE: { [string]: number } = {
-	good = 0x2E9E4F,
-	bad = 0xC8374B,
-	info = 0x4B4690,
-	warn = 0xD98E0B,
-}
+local ROW_H = ToastQueue.ROW_H
+local ICON_GLYPH: { [string]: string } = { good = "check", bad = "close", info = "info", warn = "warning" }
 
 local queue = ToastQueue.new(3)
+local gui: ScreenGui
+local uiScale: UIScale
+local rootFrame: Frame
 local container: Frame
-local views: { [number]: { frame: Frame, count: TextLabel, label: TextLabel } } = {}
+type View = { holder: Frame, face: CanvasGroup, count: TextLabel, countPill: Frame, label: TextLabel }
+local views: { [number]: View } = {}
+local paused = false
+local held: { ToastQueue.Held } = {}
 
 local function numberFmt(_: string, v: any): string
 	if type(v) == "number" then
@@ -36,7 +41,7 @@ local function layoutRows()
 	for i, it in queue.items do
 		local v = views[it.id]
 		if v then
-			Ui.tween(v.frame, 0.15, { Position = UDim2.fromOffset(0, (i - 1) * (ROW_H + ROW_GAP)) })
+			Motion.tween(v.holder, Motion.dur.base, "decel", { Position = UDim2.fromOffset(0, ToastQueue.slotY(i)) })
 		end
 	end
 end
@@ -45,31 +50,33 @@ end
 local iconFor: { [number]: string } = {}
 
 local function build(item: ToastQueue.Item)
-	local frame = Ui.frame({
-		Name = "Toast", Size = UDim2.new(1, 0, 0, ROW_H),
-		Position = UDim2.fromOffset(0, -ROW_H), BackgroundColor3 = Ui.rgb(TONE[item.tone] or TONE.info),
-		BackgroundTransparency = 1,
+	local tone = ToastQueue.TONES[item.tone] or ToastQueue.TONES.info
+	local holder, face = Ui.surface({
+		Name = "Toast", Size = UDim2.new(1, 0, 0, ROW_H), Position = UDim2.fromOffset(0, ToastQueue.slotY(#queue.items) - 16),
+		radius = Theme.radius.pill, elevation = 1, fill = tone[2], stroke = Theme.stroke.normal, canvas = true,
 	}, container)
-	Ui.corner(frame, Theme.radius.normal)
-	local stroke = Ui.stroke(frame, Theme.stroke.thick, Theme.colours.ink)
-	stroke.Transparency = 1
-	local icon = Ui.creatureIcon(frame, Deps.Config.Icons, iconFor[item.id], true, { Size = UDim2.fromOffset(ROW_H - 8, ROW_H - 8), Position = UDim2.fromOffset(6, 4), ImageTransparency = 1 })
-	iconFor[item.id] = nil
-	local textX = if icon then ROW_H + 2 else 10
-	local label = Ui.text({ text = item.text, size = 20, Size = UDim2.new(1, -(textX + 46), 1, 0), Position = UDim2.fromOffset(textX, 0), align = Enum.TextXAlignment.Left }, frame)
-	label.TextTransparency = 1
-	-- long text wraps to two lines and shrinks to fit the row instead of being cut off
-	label.TextWrapped = true
-	label.TextScaled = true
-	Ui.make("UITextSizeConstraint", { MaxTextSize = 20, MinTextSize = 11 }, label)
-	local count = Ui.text({ text = "", size = 20, Size = UDim2.fromOffset(44, ROW_H), Position = UDim2.new(1, -48, 0, 0), colour = Theme.colours.coin }, frame)
-	views[item.id] = { frame = frame, count = count, label = label }
-	Ui.tween(frame, 0.18, { BackgroundTransparency = 0 }, Enum.EasingStyle.Back)
-	Ui.tween(stroke, 0.18, { Transparency = 0 })
-	Ui.tween(label, 0.18, { TextTransparency = 0 })
-	if icon then
-		Ui.tween(icon, 0.18, { ImageTransparency = 0 })
+	Ui.gradient(face, tone[1], tone[2], 90).Name = "ToneGradient"
+	face.GroupTransparency = 1
+	local creatureIcon = Ui.creatureIcon(face, Deps.Config.Icons, iconFor[item.id], true, { Size = UDim2.fromOffset(ROW_H - 10, ROW_H - 10), Position = UDim2.fromOffset(8, 5), ZIndex = 5 })
+	if not creatureIcon then
+		local glyph = Ui.icon(ICON_GLYPH[item.tone] or "info", 32, Theme.colours.white, face)
+		glyph.Position = UDim2.fromOffset(12, (ROW_H - 32) / 2)
+		glyph.ZIndex = 5
 	end
+	iconFor[item.id] = nil
+	local textX = ROW_H + 6
+	local label = Ui.text({
+		text = item.text, type = "bodyL", Size = UDim2.new(1, -(textX + 58), 1, -6), Position = UDim2.fromOffset(textX, 3),
+		align = Enum.TextXAlignment.Left, wrapped = true, scaled = true, ZIndex = 5,
+	}, face)
+	label.Name = "Label"
+	local pill = Ui.surface({ Name = "CountPill", Size = UDim2.fromOffset(46, 28), Position = UDim2.new(1, -54, 0.5, -14), radius = 999, elevation = 0, fill = "sunk", stroke = 0, ZIndex = 5 }, face)
+	pill.Visible = item.count > 1
+	local count = Ui.text({ text = "x" .. item.count, type = "label", colour = Theme.colours.coin, Size = UDim2.fromScale(1, 1), ZIndex = 6 }, pill)
+	views[item.id] = { holder = holder, face = face, count = count, countPill = pill, label = label }
+	-- slide in from 16 px above with a little overshoot
+	Motion.tween(holder, 0.24, "back", { Position = UDim2.fromOffset(0, ToastQueue.slotY(#queue.items)) })
+	Motion.tween(face, 0.2, "standard", { GroupTransparency = 0 })
 end
 
 local function remove(item: ToastQueue.Item)
@@ -78,22 +85,14 @@ local function remove(item: ToastQueue.Item)
 	if not v then
 		return
 	end
-	Ui.tween(v.frame, 0.2, { BackgroundTransparency = 1, Position = v.frame.Position - UDim2.fromOffset(0, 10) })
-	for _, d in v.frame:GetDescendants() do
-		if d:IsA("TextLabel") then
-			Ui.tween(d, 0.2, { TextTransparency = 1 })
-		elseif d:IsA("ImageLabel") then
-			Ui.tween(d, 0.2, { ImageTransparency = 1 })
-		elseif d:IsA("UIStroke") then
-			Ui.tween(d, 0.2, { Transparency = 1 })
-		end
-	end
-	task.delay(0.25, function()
-		v.frame:Destroy()
+	Motion.cancelAll(v.holder)
+	Motion.tween(v.holder, 0.18, "exit", { Position = v.holder.Position - UDim2.fromOffset(0, 10) })
+	Motion.tween(v.face, 0.18, "exit", { GroupTransparency = 1 }):onDone(function()
+		v.holder:Destroy()
 	end)
 end
 
-function Toasts.showText(key: string, text: string, tone: string, seconds: number?, creatureId: string?)
+local function reallyShow(key: string, text: string, tone: string, seconds: number?, creatureId: string?, bump: number)
 	local item, isNew = ToastQueue.push(queue, key, text, tone, os.clock(), seconds)
 	if isNew then
 		if creatureId then
@@ -110,7 +109,8 @@ function Toasts.showText(key: string, text: string, tone: string, seconds: numbe
 			end
 			if not alive then
 				views[id] = nil
-				v.frame:Destroy()
+				Motion.cancelAll(v.holder)
+				v.holder:Destroy()
 			end
 		end
 		build(item)
@@ -119,12 +119,43 @@ function Toasts.showText(key: string, text: string, tone: string, seconds: numbe
 		local v = views[item.id]
 		if v then
 			v.count.Text = "x" .. item.count
-			Ui.tween(v.frame, 0.08, { Size = UDim2.new(1, 6, 0, ROW_H + 4) }).Completed:Once(function()
-				Ui.tween(v.frame, 0.12, { Size = UDim2.new(1, 0, 0, ROW_H) })
-			end)
+			v.countPill.Visible = true
+			Motion.punch(v.countPill, 0.3)
+			Motion.punch(v.holder, 0.04)
+		end
+	end
+	for _ = 2, bump do
+		local it = ToastQueue.push(queue, key, text, tone, os.clock(), seconds)
+		local v = views[it.id]
+		if v then
+			v.count.Text = "x" .. it.count
+			v.countPill.Visible = true
 		end
 	end
 	layoutRows()
+end
+
+function Toasts.showText(key: string, text: string, tone: string, seconds: number?, creatureId: string?)
+	if paused then
+		ToastQueue.hold(held, { key = key, text = text, tone = tone, seconds = seconds, creatureId = creatureId, count = 1 }, 6)
+		return
+	end
+	reallyShow(key, text, tone, seconds, creatureId, 1)
+end
+
+-- Big reveals pause the toasts (queued, not shown) and flush them afterwards.
+function Toasts.setPaused(on: boolean)
+	if paused == on then
+		return
+	end
+	paused = on
+	if not on then
+		local list = held
+		held = {}
+		for _, h in list do
+			reallyShow(h.key, h.text, h.tone, h.seconds, h.creatureId, h.count)
+		end
+	end
 end
 
 -- Notify remote entry point: unknown keys are dropped, never shown raw.
@@ -136,6 +167,11 @@ function Toasts.show(key: string, params: { [string]: any }?)
 	end
 	local creatureId = if params and type(params.creatureId) == "string" then params.creatureId else nil
 	Toasts.showText(key, Copy.render(entry.text, params, numberFmt), entry.tone, entry.seconds, creatureId)
+	-- celebrations that ride on a toast key (island ribbon, rebirth): the module sits beside this one
+	local ok, Celebrations = pcall(require, script.Parent.Celebrations)
+	if ok then
+		(Celebrations :: any).onToast(key, params)
+	end
 end
 
 -- Result code of a failed C2S Function -> toast.
@@ -147,15 +183,29 @@ function Toasts.showCode(code: string)
 end
 
 function Toasts.applyLayout(rect: { x: number, y: number, w: number, h: number }, rows: number)
+	uiScale.Scale = Ui.scale()
+	rootFrame.Size = UDim2.fromScale(1 / uiScale.Scale, 1 / uiScale.Scale)
+	gui.Enabled = true
 	container.Position = UDim2.fromOffset(rect.x, rect.y)
 	container.Size = UDim2.fromOffset(rect.w, rect.h)
 	ToastQueue.setMax(queue, rows)
 	layoutRows()
 end
 
-function Toasts.init(root: Instance)
-	container = Ui.make("Frame", { Name = "Toasts", BackgroundTransparency = 1, Size = UDim2.fromOffset(300, 144), ZIndex = 5 }, root)
+-- `_root` is the SplatUI root; toasts get their own higher ScreenGui instead (same insets and scale).
+function Toasts.init(_root: Instance)
+	gui = Ui.make("ScreenGui", {
+		Name = "SplatNotify", ResetOnSpawn = false, IgnoreGuiInset = false, ScreenInsets = Enum.ScreenInsets.CoreUISafeInsets,
+		DisplayOrder = 25, ZIndexBehavior = Enum.ZIndexBehavior.Sibling,
+	}, Players.LocalPlayer:WaitForChild("PlayerGui"))
+	local root = Ui.make("Frame", { Name = "Root", BackgroundTransparency = 1, Size = UDim2.fromScale(1, 1), Active = false }, gui)
+	uiScale = Ui.make("UIScale", { Scale = 1 }, root)
+	rootFrame = root
+	container = Ui.make("Frame", { Name = "Toasts", BackgroundTransparency = 1, Size = UDim2.fromOffset(300, 144), ZIndex = 5, Active = false }, root)
 	RunService.Heartbeat:Connect(function()
+		if paused then
+			return
+		end
 		local gone = ToastQueue.update(queue, os.clock())
 		for _, it in gone do
 			remove(it)
