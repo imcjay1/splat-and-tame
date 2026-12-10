@@ -68,7 +68,11 @@ return {
 		local cw = math.floor((W - gapW) / 2)
 		local now = heroCard(heroRow, 0, cw, r.hero, Copy.panels.rebirthNowLabel, Copy.render(Copy.panels.rebirthTimes, { value = Format.value(v.multiplier) }), false, api)
 		local after = heroCard(heroRow, cw + gapW, cw, r.hero, Copy.panels.rebirthAfterLabel, Copy.render(Copy.panels.rebirthTimes, { value = Format.value(v.nextMultiplier) }), true, api)
-		Motion.rays(after, C.coin)
+		-- rays sit on the card face inside a clipping frame, so they never spill past the card or the panel (QA 10 Dec issue 13)
+		local afterFace = after:FindFirstChild("Face") or after
+		local rayClip = Ui.make("Frame", { Name = "RayClip", BackgroundTransparency = 1, ClipsDescendants = true, Size = UDim2.fromScale(1, 1), ZIndex = 3, Active = false }, afterFace)
+		Ui.corner(rayClip, Theme.radius.large)
+		Motion.rays(rayClip, C.coin)
 		Motion.shine(after, { period = 3 })
 		local arrow = Ui.icon("arrowRight", 40, 0xFFFFFF, heroRow)
 		arrow.AnchorPoint = Vector2.new(0.5, 0.5)
@@ -150,8 +154,14 @@ return {
 				end
 				startedAt = nil
 				holdId += 1
+				local id = holdId
 				drain()
-				api.resumeRender()
+				-- rebuilding now would snap the fill to 0 and hide the drain: wait for it, unless a new hold began
+				task.delay(PanelModels.HOLD_DRAIN + 0.05, function()
+					if holdId == id and startedAt == nil then
+						api.resumeRender()
+					end
+				end)
 			end
 			local function complete()
 				finished = true
@@ -167,7 +177,11 @@ return {
 					celebrations().rebirthFailed()
 					api.toasts.showCode(res.code)
 					drain()
-					api.resumeRender()
+					task.delay(PanelModels.HOLD_DRAIN + 0.05, function()
+						if startedAt == nil then
+							api.resumeRender()
+						end
+					end)
 				end
 			end
 			local function start()

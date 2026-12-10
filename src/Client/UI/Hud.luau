@@ -626,7 +626,7 @@ local function refreshGoal()
 		return
 	end
 	local next = Goals.current(state, goalCtx())
-	local changed = next.id ~= goal.id or (next.params and goal.params and (next.params :: any).island ~= (goal.params :: any).island)
+	local changed = not goalInitialised or next.id ~= goal.id or (next.params and goal.params and (next.params :: any).island ~= (goal.params :: any).island)
 	goal = next
 	if changed then
 		local firstShow = not goalInitialised
