@@ -25,6 +25,18 @@
           "$path": "src/Client"
         }
       }
+    },
+    "ServerStorage": {
+      "$ignoreUnknownInstances": true,
+      "WorldArt": {
+        "$path": "assets/world"
+      },
+      "WorldTools": {
+        "$path": "tools/studio/world"
+      }
     }
-  }
+  },
+  "globIgnorePaths": [
+    "assets/world/*.md"
+  ]
 }
