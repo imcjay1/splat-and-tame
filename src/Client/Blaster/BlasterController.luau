@@ -27,6 +27,8 @@ local Effects = require(script.Parent.Effects)
 local PoseSmoother = require(script.Parent.PoseSmoother)
 local RingPulse = require(script.Parent.RingPulse)
 local FlockFx = require(script.Parent.FlockFx)
+local CreatureFx = require(script.Parent.CreatureFx)
+local SkyTakeover = require(script.Parent.SkyTakeover)
 
 local A = World.CreatureAttributes
 local player = Players.LocalPlayer
@@ -429,6 +431,8 @@ function BlasterController.start()
 	PoseSmoother.start()
 	RingPulse.start()
 	FlockFx.start()
+	CreatureFx.start()
+	SkyTakeover.start()
 
 	UserInputService.InputBegan:Connect(onInputBegan)
 	UserInputService.InputChanged:Connect(onInputChanged)
