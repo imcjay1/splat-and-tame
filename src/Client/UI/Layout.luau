@@ -135,16 +135,27 @@ function Layout.hud(info: Info, buttonCount: number): Hud
 	local avail = H - m.bottom - sideTop
 	local perCol = Layout.fitInColumn(avail, btn, gap)
 	local cols = math.max(1, math.ceil(buttonCount / perCol))
-	local rows = math.min(buttonCount, perCol)
+	local sideRows = math.min(buttonCount, perCol)
 	local side: Rect = {
 		x = m.left,
 		y = sideTop,
 		w = cols * btn + (cols - 1) * gap,
-		h = rows * btn + (rows - 1) * gap,
+		h = sideRows * btn + (sideRows - 1) * gap,
 	}
 
+	-- Thumb zone for firing: bottom-right on touch layouts.
+	local fireZone: Rect = { x = W * 0.62, y = H * 0.50, w = W * 0.38, h = H * 0.50 }
+
+	-- Paint meter: centred on desktop; on touch it sits in the free band between the side buttons and the
+	-- fire thumb zone so a thumb on the fire button never covers it.
 	local paintW = math.min(240, W - m.left - m.right)
 	local paint: Rect = { x = (W - paintW) / 2, y = H * 0.58, w = paintW, h = 44 }
+	if info.form ~= "desktop" then
+		local freeL = side.x + side.w + gap
+		local freeR = fireZone.x - gap
+		paintW = math.max(100, math.min(240, freeR - freeL))
+		paint = { x = freeL + math.max(0, (freeR - freeL - paintW) / 2), y = H * 0.58, w = paintW, h = 44 }
+	end
 
 	-- Toasts sit under the topmost centre block so they never cover the goal card or chips.
 	local toastW = math.min(340, W - m.left - m.right)
@@ -153,26 +164,34 @@ function Layout.hud(info: Info, buttonCount: number): Hud
 		-- push the side buttons clear of the toast column in portrait by keeping them at the left edge
 		toastW = math.min(toastW, W - side.x - side.w - gap - m.right)
 	end
-	-- Thumb zone for firing: bottom-right on touch layouts.
-	local fireZone: Rect = { x = W * 0.62, y = H * 0.50, w = W * 0.38, h = H * 0.50 }
-
 	-- Toast rows are 44 px with 6 px gaps; fewer rows on short screens so the stack stops above the fire zone.
 	local toastX = if info.landscape then (W - toastW) / 2 else (W - toastW) / 2 + (side.w + gap) / 2
-	local rows = 3
+	local toastRows = 3 -- not `rows`: that name used to shadow the side-button row count
 	if toastX + toastW > fireZone.x then
-		rows = math.clamp(math.floor((fireZone.y - toastTop - gap + 6) / 50), 1, 3)
+		toastRows = math.clamp(math.floor((fireZone.y - toastTop - gap + 6) / 50), 1, 3)
 	end
-	local toasts: Rect = { x = toastX, y = toastTop, w = toastW, h = rows * 44 + (rows - 1) * 6 }
+	local toasts: Rect = { x = toastX, y = toastTop, w = toastW, h = toastRows * 44 + (toastRows - 1) * 6 }
 
 	return {
 		coins = coins, goal = goal, flock = flock, pen = pen, side = side,
-		sideCols = cols, sideRows = rows, sideSize = btn, sideGap = gap,
-		paint = paint, toasts = toasts, toastRows = rows, fireZone = fireZone,
+		sideCols = cols, sideRows = sideRows, sideSize = btn, sideGap = gap,
+		paint = paint, toasts = toasts, toastRows = toastRows, fireZone = fireZone,
 	}
 end
 
 -- Billboard size factor for upgrade stands by camera distance (studs). Screen size shrinks slowly with
 -- distance (square-root falloff) so a board is still readable at 30 studs on a phone. Pure.
+-- Panel header band: the title and the close X live in it and panel content starts below it, so the X can never
+-- sit on top of content. Heights are in design pixels (same units as minTouch).
+export type PanelBands = { header: number, close: Rect, title: Rect, contentTop: number }
+function Layout.panelBands(windowW: number, minTouch: number): PanelBands
+	local pad = 8
+	local header = minTouch + 14
+	local close: Rect = { x = windowW - pad - minTouch, y = 6, w = minTouch, h = minTouch }
+	local title: Rect = { x = 16, y = 6, w = math.max(0, close.x - 16 - pad), h = minTouch }
+	return { header = header, close = close, title = title, contentTop = header }
+end
+
 function Layout.standBoardScale(distance: number, touch: boolean): number
 	local d = math.max(distance, 1)
 	local f = math.clamp((12 / d) ^ 0.5, 0.6, 1.15)

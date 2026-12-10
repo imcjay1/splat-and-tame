@@ -8,6 +8,7 @@ local RunService = game:GetService("RunService")
 local UserInputService = game:GetService("UserInputService")
 
 local Audio = require(script.Parent.Audio)
+local AnchorTrack = require(script.Parent.AnchorTrack)
 local ClientState = require(script.Parent.ClientState)
 local Copy = require(script.Parent.Copy)
 local Deps = require(script.Parent.Deps)
@@ -39,14 +40,6 @@ type Entry = {
 
 local entries: { [Instance]: Entry } = {}
 local goalUpgradeId: string? = nil
-
-local function boundsOf(inst: Instance): (CFrame, Vector3)
-	if inst:IsA("Model") then
-		return inst:GetBoundingBox()
-	end
-	local part = inst :: any
-	return part.CFrame, part.Size
-end
 
 local function buildGui(anchor: Part, topOffset: number): (any, any)
 	local gui = Ui.make("BillboardGui", {
@@ -150,21 +143,13 @@ local function updateHighlight(e: Entry, on: boolean)
 	end
 end
 
-local function attach(inst: Instance)
-	if entries[inst] or not (inst:IsA("Model") or inst:IsA("BasePart")) then
-		return
-	end
-	local id = inst:GetAttribute("UpgradeId")
-	local upgrade = if type(id) == "string" then Config.UpgradeById[id] else nil
-	if not upgrade then
-		warn("Stands: UpgradeStand without a valid UpgradeId attribute: " .. inst:GetFullName())
-		return
-	end
-	local cf, size = boundsOf(inst)
+local watching: { [Instance]: boolean } = {}
+
+local function build(inst: Instance, id: string, upgrade: any, cf: CFrame, size: Vector3)
 	local anchor = Ui.anchor(inst, cf.Position, "StandAnchor")
 	local gui, refs = buildGui(anchor, size.Y / 2 + 3.5)
 	local prompt = Ui.prompt(anchor, { action = Copy.stand.prompt, object = upgrade.displayName, distance = 12, hold = 0.15 })
-	local e: Entry = { model = inst, upgradeId = id :: string, upgrade = upgrade, gui = gui, refs = refs, prompt = prompt, highlight = nil, busy = false, lastKey = "" }
+	local e: Entry = { model = inst, upgradeId = id, upgrade = upgrade, gui = gui, refs = refs, prompt = prompt, highlight = nil, busy = false, lastKey = "" }
 	entries[inst] = e
 	prompt.Triggered:Connect(function()
 		buy(e)
@@ -173,6 +158,34 @@ local function attach(inst: Instance)
 	updateHighlight(e, goalUpgradeId ~= nil and goalUpgradeId == e.upgradeId)
 	inst.Destroying:Once(function()
 		entries[inst] = nil
+		watching[inst] = nil
+	end)
+end
+
+-- The anchor is only placed once the model's parts have streamed in (never at the origin), and moves if more
+-- parts arrive later. Base and Sign are the stand's known parts; invisible ones count too.
+local function attach(inst: Instance)
+	if watching[inst] or not (inst:IsA("Model") or inst:IsA("BasePart")) then
+		return
+	end
+	local id = inst:GetAttribute("UpgradeId")
+	local upgrade = if type(id) == "string" then Config.UpgradeById[id] else nil
+	if not upgrade then
+		warn("Stands: UpgradeStand without a valid UpgradeId attribute: " .. inst:GetFullName())
+		return
+	end
+	watching[inst] = true
+	AnchorTrack.watch(inst, if inst:IsA("Model") then { "Base", "Sign" } else nil, function(cf, size, first)
+		local e = entries[inst]
+		if first or not e then
+			build(inst, id :: string, upgrade, cf, size)
+		else
+			local anchor = e.gui.Parent :: Part?
+			if anchor then
+				anchor.Position = cf.Position
+				e.gui.StudsOffsetWorldSpace = Vector3.new(0, size.Y / 2 + 3.5, 0)
+			end
+		end
 	end)
 end
 

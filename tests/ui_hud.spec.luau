@@ -231,4 +231,12 @@ t.test("announcement: sky takeover carries the palette", function()
 	t.eq(AM.build("RareTame", nil, amCtx), nil)
 end)
 
+t.test("side buttons run Index, Daily, Shop, Settings, Rebirth with Rebirth last", function()
+	local want = { "index", "daily", "shop", "settings", "rebirth" }
+	t.eq(#HM.sideOrder, #want)
+	for i, id in want do
+		t.eq(HM.sideOrder[i], id)
+	end
+end)
+
 return t.finish()

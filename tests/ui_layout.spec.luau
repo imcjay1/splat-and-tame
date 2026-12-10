@@ -91,4 +91,51 @@ t.test("stand boards stay readable at 30 studs and never balloon up close", func
 	t.ok(L.standBoardScale(0, false) <= 1.15)
 end)
 
+t.test("side button rows and columns at PC, iPhone 14 and iPad", function()
+	-- sideRows used to come back as the toast row count (a shadowed local); pin the real values
+	local cases = {
+		{ "PC", 1280, 720, false, 5, 1 },
+		{ "iPhone 14 portrait", 390, 844, true, 5, 1 },
+		{ "iPhone 14 landscape", 844, 390, true, 4, 2 },
+		{ "iPad portrait", 820, 1180, true, 5, 1 },
+		{ "iPad landscape", 1180, 820, true, 5, 1 },
+	}
+	for _, c in cases do
+		local hud = L.hud(L.compute(c[2], c[3], c[4]), 5)
+		t.eq(hud.sideRows, c[5], c[1] .. " rows")
+		t.eq(hud.sideCols, c[6], c[1] .. " cols")
+		t.ok(hud.sideRows * hud.sideCols >= 5, c[1] .. " holds every button")
+		t.eq(hud.toastRows >= 1 and hud.toastRows <= 3, true, c[1] .. " toast rows")
+	end
+	local pc = L.hud(L.compute(1280, 720, false), 5)
+	t.eq(pc.sideCols, 1, "PC is one column")
+	t.eq(pc.sideRows, 5, "PC rows are not the toast row count")
+end)
+
+t.test("paint meter never overlaps the fire thumb zone or other HUD blocks on touch", function()
+	for _, v in VIEWPORTS do
+		local info = L.compute(v.w, v.h, v.touch, { top = 0, left = 0, bottom = 0, right = 0 })
+		local hud = L.hud(info, 5)
+		t.ok(L.inside(hud.paint, info.viewW, info.viewH, info.margin), v.name .. ": paint off screen")
+		t.ok(not L.overlaps(hud.paint, hud.side), v.name .. ": paint overlaps side buttons")
+		t.ok(not L.overlaps(hud.paint, hud.toasts), v.name .. ": paint overlaps toasts")
+		if v.touch then
+			t.ok(not L.overlaps(hud.paint, hud.fireZone), v.name .. ": paint overlaps fire zone")
+		end
+	end
+end)
+
+t.test("panel header band reserves the close X and content never enters it", function()
+	for _, v in VIEWPORTS do
+		local info = L.compute(v.w, v.h, v.touch)
+		local w = math.min(540, info.viewW - info.margin.left - info.margin.right)
+		local b = L.panelBands(w, info.minTouch)
+		t.ok(b.close.w >= info.minTouch, v.name .. ": close target")
+		t.ok(b.close.y + b.close.h <= b.contentTop, v.name .. ": close X sits inside the header band")
+		t.ok(b.close.x + b.close.w <= w and b.close.x >= 0, v.name .. ": close inside window")
+		t.ok(not L.overlaps(b.title, b.close), v.name .. ": title overlaps close")
+		t.ok(b.title.w > 0, v.name .. ": title has room")
+	end
+end)
+
 return t.finish()

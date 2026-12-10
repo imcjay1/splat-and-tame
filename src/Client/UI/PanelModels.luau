@@ -179,13 +179,15 @@ end
 ------------------------------------------------------------------------ shop
 export type ShopRow = { id: string, name: string, kind: string, price: number, buyable: boolean, owned: boolean, robloxId: number, blurb: string }
 
-function PanelModels.shop(products: { any }, passes: { [string]: boolean }?): { ShopRow }
+-- blurbs: player-facing copy keyed by product id (Copy.shopBlurbs). Products.grants is a spec for Commerce and is
+-- never shown; a product without copy shows no blurb.
+function PanelModels.shop(products: { any }, passes: { [string]: boolean }?, blurbs: { [string]: string }?): { ShopRow }
 	local rows: { ShopRow } = {}
 	for _, p in products do
 		local owned = p.kind == "Pass" and passes ~= nil and passes[p.id] == true
 		table.insert(rows, {
 			id = p.id, name = p.displayName, kind = p.kind, price = p.priceRobux, robloxId = p.robloxId,
-			owned = owned, buyable = p.robloxId > 0 and not owned, blurb = p.grants,
+			owned = owned, buyable = p.robloxId > 0 and not owned, blurb = if blurbs and blurbs[p.id] then blurbs[p.id] else "",
 		})
 	end
 	return rows
