@@ -412,6 +412,17 @@ local function stepPen(now: number, camPos: Vector3)
 end
 
 -------------------------------------------------------------------------------- loop
+local rainLoop: any = nil
+local function stepRain()
+	local storm = (weights.Storm or 0) > 0.5
+	if storm and not rainLoop then
+		rainLoop = Sfx.loop("rainLoop", 0.25)
+	elseif not storm and rainLoop then
+		rainLoop.stop(2)
+		rainLoop = nil
+	end
+end
+
 local function step(dt: number)
 	local cam = Workspace.CurrentCamera
 	if not cam then
@@ -428,6 +439,7 @@ local function step(dt: number)
 		box.CFrame = CFrame.new(camPos + Vector3.new(0, 12, 0))
 		AmbientModel.stepWeights(weights, activeIsland, step10, FADE)
 		applyRates()
+		stepRain()
 		stepPen(now, camPos)
 	end
 	if islandAcc >= 0.5 then

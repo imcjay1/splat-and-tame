@@ -38,11 +38,39 @@ Sound keys for Splat and Tame. `sounds.json` maps each key to `rbxassetid://<id>
 | creatureFlee | 9119198140 | Slide Whistle 4 | ProSoundEffects | 1.4 s | Classic cartoon slide-whistle riff for a creature bolting away. |
 | bubbleLaunch | 9112872239 | Small Bubbles Water Surface Float Up Pop 5 | ProSoundEffects | 1.2 s | Bubbles floating up and popping: the creature leaving in a bubble. |
 | penIncomeTick | 15675059323 | Roblox_UI_Bright_Click | Roblox | under 1 s | Very short bright tick for the pen's steady income; quieter than coinTick so it can repeat. |
+| **World FX** (reuse proven assets; pitch and trim live in `Sounds.profiles`) | | | | | |
+| muzzlePop | 15675055424 | Roblox_UI_Cute_Pop (same asset as tameCommon) | Roblox | about 1 to 3 s | Played at 1.6x speed and half volume as a tiny pop under blasterFire. Unheard: if it is too cute or too long, swap it (see To source). |
+| bubblePop | 9112872239 | Small Bubbles Water Surface Float Up Pop 5 (same asset as bubbleLaunch) | ProSoundEffects | 1.2 s | 1.35x speed, so the pop reads as a short burst of bubbles bursting. |
+| fleePuff | 15675012262 | Roblox_UI_Whoosh_04 (same asset as orbitWhoosh) | Roblox | under 1 s | 1.5x speed at half volume: an airy puff for the creature vanishing. |
+| thunder | 9120018172 | Thunder Distant Boom Thud Rapid Hits 20 (same asset as skyRumble) | ProSoundEffects | 4.5 s | 0.95x speed and trimmed to 0.85; one strike per 4 s at most, so it does not need its own asset. |
+| rainLoop | 9112854469 | Rain On Water 1 (SFX) | ProSoundEffects | 61 s | Outdoor rain on water, loop. Storm island only, volume 0.25. Loaded in Studio. |
+| flockSparkle | 9120750073 | Wind Chimes 3 (SFX) | ProSoundEffects | 41 s | Glass and ceramic clinks, loop under the Golden Flock at 0.2. Loaded in Studio. |
 | **Music** | | | | | |
 | musicMeadow | 1839993539 | Happy Daze (b) | APMOfficial | 141 s | Easy, happy-go-lucky folk with acoustic guitar: sunny meadow. |
 | musicCandy | 1842373862 | A Little Mischief | APMOfficial | 194 s | 'Bouncy, playful theme' from a children's album: sweets and mischief. |
 | musicCrystal | 9046743045 | Dancing Snowflakes | APMOfficial | 90 s or more (search filter; no listed duration) | Light winter title; fits the ice island. |
 | musicStorm | 9039705206 | Flashing Sparks - No Strings | APMOfficial | 90 s or more (search filter; no listed duration) | Electric title for the Storm island; the no-strings mix should be lighter. |
+
+## To source
+Both are loops, so the clip must be seamless (no click or level change at the seam). Roblox-owned, APMOfficial or ProSoundEffects only. Put the id in `Sounds.ids` and `sounds.json` (same change) and add a row above; nothing else needs touching, because `Audio.loop` already handles them and is a silent no-op while the id is "".
+
+- **rainLoop** (Thunderhead rain bed, played at 0.25 with a 1.5 s fade): 10 s or longer, steady medium rain on foliage or a roof with no thunder, no voices, no dog or car in it, soft enough to sit under music. Search: "rain loop", "rain medium steady", "rain ambience", "light rain on leaves", "rain on roof loop". Avoid anything labelled "storm" (it has thunder in it) or "heavy rain" (too loud and harsh at phone speakers).
+- **flockSparkle** (golden flock bed, played at 0.2 while the golden flock is on screen): 3 to 6 s loop of soft magical shimmer: high airy glints and chimes, sparse and gentle, no melody and no strong beat, steady level with no big transient. Search: "magic shimmer loop", "sparkle loop", "fairy dust ambience", "chime twinkle loop", "wind chimes soft loop". Avoid risers, impacts and anything that sounds like a coin (the coin ticks play at the same time).
+
+Optional upgrades if the reused sounds disappoint in Studio (each is a one-id change): **muzzlePop** wants a tiny dry cork or bubble pop, 0.1 to 0.3 s ("pop small", "cork pop", "bubble pop short"); **fleePuff** wants a soft smoke puff or poof, 0.3 to 0.6 s ("poof", "smoke puff", "cartoon vanish"); **thunder** is fine if skyRumble sounds right in the Storm.
+
+## Mix and variation
+All of this lives in `Sounds.profiles` and `Sounds.mix` (one place to tune), driven by the pure `AudioMix` and `SoundLimit` modules (tests: `tests/ui_audio_mix.spec.luau`).
+- Variation: blasterFire, paintHit, coinTick, uiClick, penIncomeTick, creatureFlee, bubblePop and fleePuff get a random pitch (up to 8 percent) and volume dip (up to 15 percent) per play. A jittered play is never louder than the level the caller chose.
+- Rising pitch: coinTick climbs half a semitone per tick while ticks arrive less than 0.4 s apart (a roll-up), up to nine steps (about 1.3x, the README range below), then drops back after a gap. paintHit climbs the same way over a streak of hits (window 1.1 s, six steps).
+- Ducking: the music drops 40 percent (to 0.6) for the whole of a cinematic (CinematicStarted to CinematicEnded plus a 0.4 s tail) and for rare reveals (bannerRare, riser, impact, freezeSuck, skyRumble hold it for their length). It drops in about 0.2 s and returns over about 0.8 s. Overlapping holds do not stack. Nothing ducks while sound effects are off.
+- Concurrency: each key has a `maxActive` cap (one for big cinematic sounds, two to four for repeats), on top of the 8-per-second limit. A sound that never ends cannot lock its key for more than 10 s.
+- Trims: impact 0.8, skyRumble 0.75, riser 0.85, coinBurst and upgradeBuy 0.85, flockWarning 0.8 and so on multiply whatever volume the caller passes. They are guesses from the descriptions; nobody has listened. Turn any key that is loud in Studio down by editing its `trim`.
+
+## API (client)
+- `Audio.play(key, volume?, minGap?)`: one-shot with the key's variation, trim, combo and cap.
+- `Audio.loop(key, volume?, fadeIn?)`: returns a handle `{ stop(fadeTime?), setVolume(volume, fadeTime?), isPlaying() }` (fields, call with a dot). Fades in over 1.5 s, stops with a 1.5 s fade, pauses while the sfx setting is off, and is a no-op handle while the key has no id. Mirrored as `Sfx.loop(key, volume?, fadeIn?)` for the Blaster code.
+- `Audio.duckMusic(seconds, depth?)`, `Audio.comboReset(key)`, `Audio.musicDuck()` (Music reads this every frame).
 
 ## Notes for wiring
 - The music is full library tracks, not seamless loops. Set `Looped = true` and fade at the seam, or crossfade on loop.
