@@ -26,3 +26,9 @@ Cameron's calls, newest first. Builders follow these over any earlier draft.
 - Common to Legendary rarity is fixed per species at spawn; Mythic and Secret are rolled at tame time.
 - Offline earnings 50% of income, capped at 8 hours.
 - Full pen: a better new tame replaces the weakest (sold for coins); otherwise the new tame is sold. The index always counts it.
+
+## 10 Dec 2026 (rares round 4)
+- Cameron: Tempest Whale and Halo Ram go in-game; Aurora Ray and Ribbon Kite get a new concept pass.
+- Built in Studio as CreatureModels templates (rebuilt from pack Orca and Camel). Image ids: TempestWhale 80928314645064 (decal 119701314167532), HaloRam 138822898054853 (decal 119971441990272).
+- Add-on offsets in the art lead's JSON are studs at scaleVsBlender. Studio templates differ (Orca 12.14 vs 6.0, Camel 1.36 vs 2.4), so the build multiplies offsets and sizes by templateScale / scaleVsBlender. Future build scripts must do the same.
+- Template sizes: Tempest Whale scaled to 12.5 studs long (about 50 in-world at Secret x4); Halo Ram 6 studs tall (about 15 at Mythic x2.5).
