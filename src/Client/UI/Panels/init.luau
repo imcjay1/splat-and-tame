@@ -127,6 +127,7 @@ function Panels.applyLayout(info: Layout.Info)
 	content.Position = UDim2.fromOffset(12, bands.contentTop)
 	content.Size = UDim2.new(1, -24, 1, -(bands.contentTop + 12))
 	api.minTouch = info.minTouch
+	api.contentH = Layout.panelContentHeight(info)
 	if openName then
 		render()
 	end

@@ -135,7 +135,8 @@ function Layout.hud(info: Info, buttonCount: number): Hud
 	local avail = H - m.bottom - sideTop
 	local perCol = Layout.fitInColumn(avail, btn, gap)
 	local cols = math.max(1, math.ceil(buttonCount / perCol))
-	local sideRows = math.min(buttonCount, perCol)
+	-- Row-first fill (see sideCell), so the real row count is ceil(count / cols), not the column capacity.
+	local sideRows = math.ceil(buttonCount / cols)
 	local side: Rect = {
 		x = m.left,
 		y = sideTop,
@@ -190,6 +191,54 @@ function Layout.panelBands(windowW: number, minTouch: number): PanelBands
 	local close: Rect = { x = windowW - pad - minTouch, y = 6, w = minTouch, h = minTouch }
 	local title: Rect = { x = 16, y = 6, w = math.max(0, close.x - 16 - pad), h = minTouch }
 	return { header = header, close = close, title = title, contentTop = header }
+end
+
+-- Grid cell of side button i (1-based). One column: straight down. Several columns: fill row by row, and push the
+-- short last row to the right, so the last button (Rebirth) ends bottom-right and Index/Rebirth never sit side by side.
+function Layout.sideCell(i: number, count: number, cols: number): (number, number)
+	if cols <= 1 then
+		return 0, i - 1
+	end
+	local row = (i - 1) // cols
+	local inRow = (i - 1) % cols
+	local lastRow = (count - 1) // cols
+	local lastCount = count - lastRow * cols
+	if row == lastRow then
+		return inRow + (cols - lastCount), row
+	end
+	return inRow, row
+end
+
+-- Height of a panel's content area below the header band (design px), mirroring Panels.applyLayout.
+function Layout.panelContentHeight(info: Info): number
+	local m = info.margin
+	local h = math.min(440, info.viewH - m.top - m.bottom)
+	return h - (info.minTouch + 14) - 12
+end
+
+-- Rebirth panel row heights sized from the room there is, so the button is never pushed off the bottom.
+-- Tiers: full, compact, tight. Rows with height 0 are omitted. `gap` is the list padding between rows.
+export type RebirthRows = { tier: string, card: number, count: number, body: number, cost: number, bar: number, button: number }
+function Layout.rebirthRows(avail: number, minTouch: number): RebirthRows
+	local gap = 8
+	local tiers: { RebirthRows } = {
+		{ tier = "full", card = 104, count = 24, body = 64, cost = 34, bar = 22, button = minTouch + 8 },
+		{ tier = "compact", card = 72, count = 0, body = 48, cost = 28, bar = 14, button = minTouch },
+		{ tier = "tight", card = 56, count = 0, body = 36, cost = 24, bar = 12, button = minTouch },
+	}
+	for _, r in tiers do
+		local n, sum = 0, 0
+		for _, h in { r.card, r.count, r.body, r.cost, r.bar, r.button } do
+			if h > 0 then
+				n += 1
+				sum += h
+			end
+		end
+		if sum + (n - 1) * gap <= avail then
+			return r
+		end
+	end
+	return tiers[3]
 end
 
 function Layout.standBoardScale(distance: number, touch: boolean): number

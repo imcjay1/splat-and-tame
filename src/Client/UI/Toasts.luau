@@ -58,7 +58,10 @@ local function build(item: ToastQueue.Item)
 	local textX = if icon then ROW_H + 2 else 10
 	local label = Ui.text({ text = item.text, size = 20, Size = UDim2.new(1, -(textX + 46), 1, 0), Position = UDim2.fromOffset(textX, 0), align = Enum.TextXAlignment.Left }, frame)
 	label.TextTransparency = 1
-	label.TextTruncate = Enum.TextTruncate.AtEnd
+	-- long text wraps to two lines and shrinks to fit the row instead of being cut off
+	label.TextWrapped = true
+	label.TextScaled = true
+	Ui.make("UITextSizeConstraint", { MaxTextSize = 20, MinTextSize = 11 }, label)
 	local count = Ui.text({ text = "", size = 20, Size = UDim2.fromOffset(44, ROW_H), Position = UDim2.new(1, -48, 0, 0), colour = Theme.colours.coin }, frame)
 	views[item.id] = { frame = frame, count = count, label = label }
 	Ui.tween(frame, 0.18, { BackgroundTransparency = 0 }, Enum.EasingStyle.Back)

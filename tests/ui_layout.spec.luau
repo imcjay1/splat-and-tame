@@ -96,7 +96,7 @@ t.test("side button rows and columns at PC, iPhone 14 and iPad", function()
 	local cases = {
 		{ "PC", 1280, 720, false, 5, 1 },
 		{ "iPhone 14 portrait", 390, 844, true, 5, 1 },
-		{ "iPhone 14 landscape", 844, 390, true, 4, 2 },
+		{ "iPhone 14 landscape", 844, 390, true, 3, 2 },
 		{ "iPad portrait", 820, 1180, true, 5, 1 },
 		{ "iPad landscape", 1180, 820, true, 5, 1 },
 	}
@@ -136,6 +136,62 @@ t.test("panel header band reserves the close X and content never enters it", fun
 		t.ok(not L.overlaps(b.title, b.close), v.name .. ": title overlaps close")
 		t.ok(b.title.w > 0, v.name .. ": title has room")
 	end
+end)
+
+t.test("two-column side buttons fill row-first with Rebirth last, bottom-right", function()
+	for _, v in VIEWPORTS do
+		local info = L.compute(v.w, v.h, v.touch)
+		local hud = L.hud(info, 5)
+		local seen: { [string]: boolean } = {}
+		local lastCol, lastRow, firstCol, firstRow = 0, 0, 0, 0
+		local maxRow, maxCol = 0, 0
+		for i = 1, 5 do
+			local col, row = L.sideCell(i, 5, hud.sideCols)
+			t.ok(col >= 0 and col < hud.sideCols, v.name .. ": col in range")
+			t.ok(row >= 0 and row < hud.sideRows, v.name .. ": row in range")
+			t.ok(not seen[col .. "," .. row], v.name .. ": cell reused")
+			seen[col .. "," .. row] = true
+			maxRow, maxCol = math.max(maxRow, row), math.max(maxCol, col)
+			if i == 1 then
+				firstCol, firstRow = col, row
+			end
+			if i == 5 then
+				lastCol, lastRow = col, row
+			end
+		end
+		t.eq(lastRow, maxRow, v.name .. ": Rebirth on the bottom row")
+		t.eq(lastCol, maxCol, v.name .. ": Rebirth in the right-most column")
+		t.ok(not (lastRow == firstRow and lastCol ~= firstCol), v.name .. ": Rebirth not beside Index")
+	end
+	-- explicit two-column case
+	local c1, r1 = L.sideCell(1, 5, 2)
+	local c5, r5 = L.sideCell(5, 5, 2)
+	t.eq(c1 .. "," .. r1, "0,0")
+	t.eq(c5 .. "," .. r5, "1,2")
+	-- Settings comes before Rebirth in reading order
+	local c4, r4 = L.sideCell(4, 5, 2)
+	t.eq(c4 .. "," .. r4, "1,1")
+end)
+
+t.test("Rebirth rows always fit the panel content, down to the smallest viewports", function()
+	local sizes = { { 360, 640 }, { 640, 360 }, { 568, 320 }, { 844, 390 }, { 1280, 597 }, { 390, 844 }, { 1280, 720 } }
+	for _, sz in sizes do
+		for _, touch in { true, false } do
+			local info = L.compute(sz[1], sz[2], touch)
+			local avail = L.panelContentHeight(info) - 8 -- content has 8 px bottom padding
+			local r = L.rebirthRows(avail, info.minTouch)
+			local n, sum = 0, 0
+			for _, h in { r.card, r.count, r.body, r.cost, r.bar, r.button } do
+				if h > 0 then
+					n += 1
+					sum += h
+				end
+			end
+			t.ok(sum + (n - 1) * 8 <= avail, string.format("%dx%d touch=%s: %d of %d px (%s)", sz[1], sz[2], tostring(touch), sum + (n - 1) * 8, avail, r.tier))
+			t.ok(r.button >= info.minTouch, "button keeps the touch minimum")
+		end
+	end
+	t.eq(L.rebirthRows(1000, 56).tier, "full")
 end)
 
 return t.finish()
