@@ -44,4 +44,13 @@ function TameLogic.resolve(d: Deps, i: Input): Plan
 	}
 end
 
+-- Which model the reveal shows: the rolled Mythic or Secret species when it was rolled and its
+-- template exists, otherwise the model the player shot (a missing template never blocks a tame).
+function TameLogic.chooseRevealModel(upgraded: boolean, rolledId: string, shotId: string, templateExists: boolean): string
+	if upgraded and rolledId ~= shotId and templateExists then
+		return "Rolled"
+	end
+	return "Shot"
+end
+
 return TameLogic

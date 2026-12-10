@@ -94,4 +94,79 @@ t.test("takeover phases add up to the duration", function()
 	t.eq(r, 0x3F); t.eq(g, 0xE0); t.eq(b, 0xD0)
 end)
 
+t.test("rate scale: 25% on low graphics, 50% lowEffects, lowest wins", function()
+	t.eq(FxMath.rateScale(false, 8), 1)
+	t.eq(FxMath.rateScale(false, 0), 1)
+	t.eq(FxMath.rateScale(false, nil), 1)
+	t.eq(FxMath.rateScale(true, 8), 0.5)
+	t.eq(FxMath.rateScale(false, 2), 0.25)
+	t.eq(FxMath.rateScale(true, 1), 0.25)
+end)
+
+t.test("flicker: dips last 0.1 to 0.3 s and only report changes", function()
+	local rng = seeded(21)
+	local f = FxMath.newFlicker()
+	local dipStart, dips, changes = 0, 0, 0
+	local dim = false
+	for i = 0, 2000 do
+		local now = i * 0.01
+		local b, changed = FxMath.flickerStep(f, now, rng)
+		if changed then
+			changes += 1
+			if b < 1 then
+				dipStart, dim = now, true
+			else
+				local len = now - dipStart
+				t.ok(len >= 0.1 - 1e-6 and len <= 0.32, "dip length " .. len)
+				dips += 1
+				dim = false
+			end
+		end
+		t.eq(b, if f.dim then 0.2 else 1)
+	end
+	t.ok(dips > 5, "dips happen: " .. dips)
+	t.ok(changes >= dips * 2 - 1)
+end)
+
+t.test("halo: one revolution per 4 s", function()
+	t.near(FxMath.haloAngle(0), 0, 1e-9)
+	t.near(FxMath.haloAngle(1), math.pi / 2, 1e-9)
+	t.near(FxMath.haloAngle(2), math.pi, 1e-9)
+	t.near(FxMath.haloAngle(4.0001), 0, 0.001)
+	t.near(FxMath.haloAngle(1, 2), math.pi, 1e-9)
+end)
+
+t.test("ring parts matched by attachment name only", function()
+	t.ok(FxMath.ringPartMatches("HaloRing", "HaloRing_7"))
+	t.ok(FxMath.ringPartMatches("HaloRing", "HaloCore_1"))
+	t.ok(not FxMath.ringPartMatches("HaloRing", "HaloDrips_1"))
+	t.ok(not FxMath.ringPartMatches("AuraCore", "HaloRing_1"))
+end)
+
+t.test("trail plan: pairs and singles from names", function()
+	local whale = FxMath.trailPlan({ "AuraCore", "TrailR1", "TrailL0", "TrailL1", "TrailR0", "WakeEmitter" })
+	t.eq(#whale.pairs, 2)
+	t.eq(whale.pairs[1][1], "TrailL0"); t.eq(whale.pairs[1][2], "TrailL1")
+	t.eq(whale.pairs[2][1], "TrailR0")
+	t.eq(#whale.singles, 0)
+	local ram = FxMath.trailPlan({ "AuraCore", "HoofTrailL", "HaloRing" })
+	t.eq(#ram.pairs, 0)
+	t.eq(ram.singles[1], "HoofTrailL")
+	t.eq(#FxMath.trailPlan({ "TrailX0" }).pairs, 0, "unpaired numbered name is ignored")
+end)
+
+t.test("nearest anchor and reveal flash", function()
+	t.eq(FxMath.nearestIndex(-9, 0, 0, { { -10, 0, 0 }, { 10, 0, 0 } }), 1)
+	t.eq(FxMath.nearestIndex(9, 0, 0, { { -10, 0, 0 }, { 10, 0, 0 } }), 2)
+	t.eq(FxMath.nearestIndex(0, 0, 0, {}), nil)
+	local b = FxMath.revealBeats("Secret", 9)
+	t.eq(#b, 2)
+	t.ok(b[2] < 9)
+	t.eq(#FxMath.revealBeats("Mythic", 7), 1)
+	t.near(FxMath.flashIntensity(2.8, { 2.8 }), 1, 1e-9)
+	t.ok(FxMath.flashIntensity(3.0, { 2.8 }) < 0.3)
+	t.eq(FxMath.flashIntensity(3.4, { 2.8 }), 0)
+	t.eq(FxMath.flashIntensity(1, { 2.8 }), 0)
+end)
+
 return t.finish()
