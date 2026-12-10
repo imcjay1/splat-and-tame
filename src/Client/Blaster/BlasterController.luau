@@ -25,6 +25,7 @@ local AimAssist = require(script.Parent.AimAssist)
 local StateView = require(script.Parent.StateView)
 local Effects = require(script.Parent.Effects)
 local PoseSmoother = require(script.Parent.PoseSmoother)
+local MeterMath = require(script.Parent.MeterMath)
 local Sfx = require(script.Parent.Sfx)
 local SfxLogic = require(script.Parent.SfxLogic)
 local RingPulse = require(script.Parent.RingPulse)
@@ -149,7 +150,6 @@ local function ensureMeter()
 	local gui = Instance.new("BillboardGui")
 	gui.Name = "PaintMeter"
 	gui.Size = UDim2.fromOffset(84, 10)
-	gui.StudsOffset = Vector3.new(0, 6, 0)
 	gui.AlwaysOnTop = true
 	gui.ResetOnSpawn = false
 	gui.Enabled = false
@@ -180,8 +180,22 @@ local function refreshMeter()
 	local colour = if painter then painter:GetAttribute(World.PlayerAttributes.PaintColour) else nil
 	fill.BackgroundColor3 = Effects.colour3(if type(colour) == "number" then colour else paintColour())
 	fill.Size = UDim2.fromScale(if type(paint) == "number" then paint else 0, 1)
-	gui.Adornee = aimModel.PrimaryPart
-	gui.Enabled = gui.Adornee ~= nil
+	local root = aimModel.PrimaryPart
+	gui.Adornee = root
+	-- above the head: bounding-box top plus a margin that scales with size (world space, so a turning
+	-- creature never swings the bar round onto the player)
+	local ok, cf, size = pcall(function()
+		local c, s = (aimModel :: Model):GetBoundingBox()
+		return c, s
+	end)
+	if ok and root then
+		gui.StudsOffsetWorldSpace = Vector3.new(0, MeterMath.worldOffsetY(cf.Position.Y, size.Y, root.Position.Y), 0)
+		local w, h = MeterMath.pixelSize(math.max(size.X, size.Y, size.Z))
+		gui.Size = UDim2.fromOffset(w, h)
+	elseif root then
+		gui.StudsOffsetWorldSpace = Vector3.new(0, 6, 0)
+	end
+	gui.Enabled = root ~= nil
 end
 
 local highlights: { [Model]: Highlight } = {}

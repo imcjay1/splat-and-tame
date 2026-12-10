@@ -96,6 +96,12 @@ function StateView.lowEffects(): boolean
 	return s ~= nil and s.settings ~= nil and s.settings.lowEffects == true
 end
 
+-- The Settings "Reduce motion" row (settings.reducedMotion once the contract lands). Missing counts as off.
+function StateView.reducedMotion(): boolean
+	local s = current()
+	return s ~= nil and s.settings ~= nil and s.settings.reducedMotion == true
+end
+
 -- Unknown state counts as unlocked: the server is the real gate, this only hides pointless aiming.
 function StateView.islandUnlocked(id: string): boolean
 	local s = current()

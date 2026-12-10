@@ -194,6 +194,11 @@ local function play(data: any)
 	end)
 end
 
+-- True while a takeover is running (the Golden Flock tint stands aside for it).
+function SkyTakeover.isActive(): boolean
+	return session ~= nil
+end
+
 function SkyTakeover.start()
 	if started then
 		return
