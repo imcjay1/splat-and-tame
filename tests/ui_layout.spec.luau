@@ -208,4 +208,14 @@ t.test("every side button is at least the touch minimum on screen", function()
 	end
 end)
 
+t.test("celebrations clear the coins pill, its income sub-pill and the first two toast rows", function()
+	for _, v in { { 1482, 655, false }, { 844, 390, true }, { 390, 844, true } } do
+		local info = L.compute(v[1], v[2], v[3])
+		local h = L.hud(info, 5)
+		local top = L.celebrationTop(h, 2)
+		t.ok(top >= h.coins.y + h.coins.h, "below the coins block")
+		t.ok(top >= h.toasts.y + math.min(2, h.toastRows) * 52, "below the first toast rows")
+	end
+end)
+
 return t.finish()

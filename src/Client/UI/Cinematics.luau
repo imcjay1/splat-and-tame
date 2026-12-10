@@ -430,6 +430,13 @@ local function runOne(item: CinematicQueue.Item)
 		repeatTame = result.isNewToIndex == false, skipSetting = settings.skipCinematics == true,
 		lowEffects = lowEffects, quick = item.quick, reduced = reduced,
 	})
+	-- celebrations draw below the coins pill and the first toast rows
+	local safeTop = 0
+	do
+		local sz = g.AbsoluteSize
+		local info = Layout.compute(sz.X, sz.Y, UserInputService.TouchEnabled, nil)
+		safeTop = Layout.celebrationTop(Layout.hud(info, Hud.buttonCount()), 2)
+	end
 	local preset = Celebration.forRank(rarity.rank, { lowEffects = lowEffects, reduced = reduced, isFirst = isFirst })
 	if plan.id == "Card" then
 		-- skip setting or a backed-up queue: the short card only, no extras
@@ -930,7 +937,8 @@ local function runOne(item: CinematicQueue.Item)
 		ui.cardScale.Scale = pose.scale
 		local cw = Layout.cardWidth(screen.X, screen.Y) / scale
 		ui.cardHolder.Size = UDim2.fromOffset(cw, 0)
-		ui.cardHolder.Position = UDim2.new(0.5, 0, if big then 0.70 else 0.30, pose.dy)
+		local centreY = if big then 0.70 * vh else math.max(0.30 * vh, safeTop + ui.cardHolder.AbsoluteSize.Y / scale / 2 + 4)
+		ui.cardHolder.Position = UDim2.fromOffset(vw / 2, centreY + pose.dy)
 		-- tier word slam on the card (Legendary) and the row stagger (Mythic, Secret: 60 ms apart)
 		if slamStart and preset.tierSlam and not (plan.id == "Mythic" or plan.id == "Secret") then
 			local sc, shake = CinematicFx.slam(t - slamStart, 2, 0.18, preset.slamShake, reduced)

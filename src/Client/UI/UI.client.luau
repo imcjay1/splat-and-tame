@@ -54,6 +54,16 @@ local fxGui = Ui.make("ScreenGui", {
 	DisplayOrder = 40,
 	ZIndexBehavior = Enum.ZIndexBehavior.Sibling,
 }, player:WaitForChild("PlayerGui"))
+-- SplatHudFx: HUD float text ("+N" coins). Above the HUD (10), under the panels (20) and toasts (25), so an open
+-- panel is never drawn over by a float.
+local hudFxGui = Ui.make("ScreenGui", {
+	Name = "SplatHudFx",
+	ResetOnSpawn = false,
+	IgnoreGuiInset = true,
+	DisplayOrder = 15,
+	ZIndexBehavior = Enum.ZIndexBehavior.Sibling,
+}, player:WaitForChild("PlayerGui"))
+local hudFxLayer = Ui.make("Frame", { Name = "HudFx", BackgroundTransparency = 1, Size = UDim2.fromScale(1, 1), Active = false }, hudFxGui)
 local fxLayer = Ui.make("Frame", { Name = "Fx", BackgroundTransparency = 1, Size = UDim2.fromScale(1, 1), Active = false }, fxGui)
 Ui.make("Frame", { Name = "LetterboxTop", BackgroundColor3 = Ui.rgb(Theme.colours.scrim), BorderSizePixel = 0, Active = false, ZIndex = 5,
 	AnchorPoint = Vector2.new(0, 1), Position = UDim2.fromScale(0, 0), Size = UDim2.fromScale(1, 0.09) }, fxGui)
@@ -63,7 +73,7 @@ Ui.vignette(fxGui, "Vignette").ZIndex = 2
 Ui.vignette(fxGui, "EdgeGlow").ZIndex = 3
 
 local currentInfo: Layout.Info? = nil
-Motion.init({ fxLayer = fxLayer, getLayout = function(): any
+Motion.init({ fxLayer = fxLayer, hudFxLayer = hudFxLayer, getLayout = function(): any
 	return currentInfo
 end })
 

@@ -99,9 +99,13 @@ function Celebrations.islandUnlocked(name: string, palette: { number })
 	local vw, vh = viewport()
 	local c1, c2 = palette[1] or 0x6B5BFF, palette[2] or palette[1] or 0xFFC93C
 	local width = math.min(vw - 24, 620)
+	-- ribbon centre: 28 percent down, but never above the safe area under the coins pill and first toast rows
+	local sz = g.AbsoluteSize
+	local info = Layout.compute(sz.X, sz.Y, UserInputService.TouchEnabled, nil)
+	local centreY = math.max(0.28 * vh, Layout.celebrationTop(Layout.hud(info, Hud.buttonCount()), 2) + 48 + 4)
 	local holder, face = Ui.surface({
 		Name = "UnlockRibbon", Size = UDim2.fromOffset(width, 96), AnchorPoint = Vector2.new(0.5, 0.5),
-		Position = UDim2.new(0.5, 0, 0.28, -140), radius = Theme.radius.large, elevation = 3, fill = c1, canvas = true, ZIndex = 5,
+		Position = UDim2.new(0.5, 0, 0, centreY - 140), radius = Theme.radius.large, elevation = 3, fill = c1, canvas = true, ZIndex = 5,
 	}, r)
 	for _, ch in face:GetChildren() do
 		if ch:IsA("UIGradient") then
@@ -118,7 +122,7 @@ function Celebrations.islandUnlocked(name: string, palette: { number })
 	icon.AnchorPoint = Vector2.new(0.5, 0.5)
 	icon.Position = UDim2.fromOffset(48, 48)
 	icon.ZIndex = 9
-	Motion.tween(holder, 0.4, "back", { Position = UDim2.new(0.5, 0, 0.28, 0) })
+	Motion.tween(holder, 0.4, "back", { Position = UDim2.new(0.5, 0, 0, centreY) })
 	Motion.pop(icon, { delay = 0.15, peak = 1.3 })
 	local rays: any = nil
 	task.delay(0.6, function()
@@ -126,7 +130,7 @@ function Celebrations.islandUnlocked(name: string, palette: { number })
 	end)
 	local abs = g.AbsoluteSize
 	task.delay(0.5, function()
-		Motion.confetti(Vector2.new(abs.X / 2, abs.Y * 0.28), 50, { c1, c2, palette[3] or 0xFFFFFF, 0xFFFFFF })
+		Motion.confetti(Vector2.new(abs.X / 2, centreY * abs.Y / vh), 50, { c1, c2, palette[3] or 0xFFFFFF, 0xFFFFFF })
 	end)
 	if not lowEffects() then
 		FxScreen.fadeEdge(c1, 0.6, 0.3)
@@ -139,7 +143,7 @@ function Celebrations.islandUnlocked(name: string, palette: { number })
 		if rays then
 			rays:cancel(false)
 		end
-		Motion.tween(holder, 0.25, "exit", { Position = UDim2.new(0.5, 0, 0.28, -160) }):onDone(function()
+		Motion.tween(holder, 0.25, "exit", { Position = UDim2.new(0.5, 0, 0, centreY - 160) }):onDone(function()
 			Motion.cancelAll(holder)
 			holder:Destroy()
 		end)
