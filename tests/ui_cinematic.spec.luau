@@ -164,4 +164,14 @@ t.test("queue: seen set is bounded", function()
 	t.ok(not Q.push(q, "u100", 1, "dup"))
 end)
 
+
+t.test("reduced motion: no orbit or shake, card still visible for a second", function()
+	for _, r in { { "Reveal", 4, 5 }, { "Mythic", 7, 6 }, { "Secret", 9, 7 } } do
+		local plan = TL.plan(opts({ cinematic = r[1], seconds = r[2], rank = r[3], reduced = true }))
+		t.eq(#plan.tracks.orbit, 0)
+		t.eq(#plan.tracks.shake, 0)
+		t.ok(plan.cardEnd - plan.cardStart >= 1.0)
+	end
+end)
+
 return t.finish()
