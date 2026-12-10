@@ -26,7 +26,7 @@ _tealC = []
 _crestC = [(0, -22 + 4.2 * i, 33.5 + 2.2 * math.sin(i * 0.9)) for i in range(9)]
 _crestS = [(6.0, 5.2, 4.6)] * 9
 _wakeC, _wakeS = puffs([(0, 42, 31, 4.2), (3, 51, 29, 4.4), (-2, 60, 26, 3.8)])
-CREATURES["TempestWhale"] = dict(src="Orca", world="Deep Blue", biome="Kelp Forest", game_scale=6.0, rarity="Secret", island="Storm", contrast=0.9, sky="blue", glint_groups=("Head",),
+CREATURES["TempestWhale"] = dict(src="Orca", world="Deep Blue", biome="Kelp Forest", game_scale=12.143, rarity="Secret", island="Storm", contrast=0.9, sky="blue", glint_groups=("Head",),
     dark_groups=("Body", "Head", "Jaw", "Tail1", "Tail2", "Dorsal"),
     default=["#4A5C72", "#2B3645", "#C9D8E8"],
     parts={"FinL": ["#8FB0CF", "#4A5C72", "#E8F2FA"], "FinR": ["#8FB0CF", "#4A5C72", "#E8F2FA"], "Tail3": ["#8FB0CF", "#4A5C72", "#E8F2FA"],
@@ -82,19 +82,16 @@ for _k, _nm in zip("GTVP", ("Green", "Teal", "Violet", "Pink")):
 _tailC = [(0, 30, 49), (0.5, 31.5, 50.5), (1, 33, 51.5), (1.5, 35, 52.5), (2, 37, 53.5), (2.5, 39, 54.5)]
 _stars = [(-22, -6, 24), (24, 2, 27), (-16, 10, 30), (18, -10, 29), (-8, -14, 34), (9, 6, 36)]
 
-CREATURES["AuroraRay"] = dict(src="MantaRay", world="Deep Blue", biome="Coral Reef", game_scale=2.2, rarity="Secret", island="Storm", contrast=0.5, sky="blue", glint_groups=("Body",),
-    dark_groups=(), white_ok=True,
-    default=["#5A55D8", "#3A3BA8", "#E6FBF4"],
-    parts={"Body": ["#9C8CFF", "#6FA8F0", "#E6FBF4"], "WingL": ["#7B63F0", "#4A45BC", "#B8A8FF"], "WingR": ["#7B63F0", "#4A45BC", "#B8A8FF"], "Tail1": ["#5A55D8", "#3A3BA8", "#B8A8FF"], "Tail2": ["#3FE0D0", "#2BA8A0", "#B6FFF2"]},
-    pattern=dict(groups=["WingL", "WingR"], fn=lambda P: np.abs(P[:, 0]) > 19, ramp=["#3FD8C8", "#25A89C", "#A8FFF0"]),
-    accent=["#28213C", "#1B1740", "#3A3260"],
+CREATURES["AuroraRay"] = dict(src="MantaRay", world="Deep Blue", biome="Coral Reef", game_scale=5.5, rarity="Secret", island="Storm", contrast=0.5, sky="blue", glint_groups=("Body",),
+    dark_groups=(), white_ok=True, remove=("Tail1", "Tail2"),
+    default=["#B79CFF", "#8A78F0", "#E6FBF4"],
+    parts={"Body": ["#B79CFF", "#8A78F0", "#E6FBF4"], "WingL": ["#9C84FF", "#6F5CE0", "#C9B8FF"], "WingR": ["#9C84FF", "#6F5CE0", "#C9B8FF"]},
+    pattern=[dict(groups=["WingL", "WingR"], fn=lambda P: np.abs(P[:, 0]) > 19, ramp=["#3FE0D0", "#2DB8AC", "#A8FFF0"]), dict(groups=["Body"], fn=lambda P: P[:, 1] > -2, ramp=["#6FC8E8", "#5B9CD8", "#B8FFF0"]), dict(groups=["Body"], fn=lambda P: P[:, 1] > 8, ramp=["#3FE0D0", "#2DB8AC", "#A8FFF0"])],
+    accent=["#5B4BB0", "#5B4BB0", "#8A78F0"],
     addons=_aurora_addons + [
-        dict(name="TailGlowA", kind="free", parent="Tail2", centres=_tailC[:2], size=[(3.4, 3.4, 3.6), (3.2, 3.2, 3.4)], colour="#52F2A0", material="Neon", note="Long glowing tail, green section."),
-        dict(name="TailGlowB", kind="free", parent="Tail2", centres=_tailC[2:4], size=[(3.0, 3.0, 3.2), (2.7, 2.7, 3.0)], colour="#9B6BFF", material="Neon", note="Long glowing tail, violet section."),
-        dict(name="TailGlowC", kind="free", parent="Tail2", centres=_tailC[4:], size=[(2.4, 2.4, 2.8), (2.0, 2.0, 2.6)], colour="#FF6BD6", material="Neon", note="Long glowing tail, pink tip; sparkle emitter at the tip."),
         dict(name="WingExtL", kind="free", parent="WingL", centres=[(33.5, 6, 14), (37, 8.5, 15.5), (40, 11, 17)], size=[(5, 12, 3), (4.5, 10, 2.6), (3.5, 8, 2.2)], colour="#3A3D9A", material="SmoothPlastic", note="Longer swept wing tip."),
         dict(name="WingExtR", kind="free", parent="WingR", centres=[(-33.5, 6, 14), (-37, 8.5, 15.5), (-40, 11, 17)], size=[(5, 12, 3), (4.5, 10, 2.6), (3.5, 8, 2.2)], colour="#3A3D9A", material="SmoothPlastic", note="Longer swept wing tip."),
-        dict(name="SpineLine", kind="free", parent="Body", centres=[(0, -6 + 4 * i, 33.2) for i in range(7)], size=(2.6, 4.2, 1.6), colour="#B8FFF0", material="Neon", note="Pale Neon dorsal spine line."),
+        dict(name="FlatTail", kind="free", parent="Body", centres=[(0, 21, 12), (0, 27, 11.5), (0, 32, 11)], size=[(5, 8, 3), (3.6, 6, 2.6), (2.4, 5, 2.2)], colour="#3FE0D0", material="Neon", note="Short flat tail lying behind the body."),
         dict(name="EyeRidges", kind="free", parent="Body", centres=[(6, -22.8, 21), (-6, -22.8, 21)], size=(6, 1.4, 1.6), colour="#52F2A0", material="Neon", note="Glowing eye ridges."),
         dict(name="StarFlecks", kind="free", parent="Body", centres=_stars, size=(2.2, 2.2, 2.2), colour="#FFF6C8", material="Neon", note="Star-fleck motes drifting around the body; twinkle 1 to 0.3 brightness on staggered 1.5 s sines."),
     ],
@@ -121,30 +118,28 @@ def ring(cx, cy, cz, r, n, size):
 
 # ======================================================================= RIBBON KITE (Mythic) from pack Quetzalcoatlus
 _hc, _hs = ring(0, -12, 52, 11, 24, (3.8, 3.8, 3.2))
+_rimc, _rims = ring(0, -12, 51, 13, 28, (2.4, 2.4, 2.0))
 _RB = [("Coral", "#FF6B5E", -8), ("Gold", "#FFC93C", -2.7), ("Mint", "#6FE0B8", 2.7), ("Pink", "#FF4FA3", 8)]
 _ribs = []
 for _i, (_n, _c, _x) in enumerate(_RB):
-    _cc = [(_x + 3.2 * math.sin(k * 0.9 + _i * 0.8), 10 + 4.0 * k, 20 + 1.2 * math.sin(k * 0.7 + _i)) for k in range(6)]
+    _cc = [(_x * 1.5 + 3.0 * math.sin(k * 0.9 + _i * 0.8), 9 + 3.4 * k, 15 - 2.2 * k) for k in range(6)]
     _ribs.append(dict(name="Ribbon" + _n, kind="free", parent="Body", centres=_cc, size=[(4.2, 4.2, 3.6)] * 6, colour=_c, material="SmoothPlastic", note="Thick ribbon tail (3 voxels wide) trailing behind, gentle S-curve; waves 12 degrees on a 1.4 s sine, staggered."))
-    _ribs.append(dict(name="RibbonTip" + _n, kind="free", parent="Body", centres=[(_x + 3.2 * math.sin(6 * 0.9 + _i * 0.8), 34.5, 20)], size=(4.6, 4.6, 4.0), colour=_c, material="Neon", note="Neon ribbon tip; sparkle emitter here."))
+    _ribs.append(dict(name="RibbonTip" + _n, kind="free", parent="Body", centres=[(_x * 1.5 + 3.0 * math.sin(6 * 0.9 + _i * 0.8), 29.5, 2)], size=(4.6, 4.6, 4.0), colour=_c, material="Neon", note="Neon ribbon tip; sparkle emitter here."))
 
 
 def _origami():
     out = []
-    # 3 stepped panels per wing; each panel is two shades split at a fold line, coral rim on the tip panel, neon edge on the outer panel
-    P = [(6, 19, 30, 17, 0), (25, 17, 25, 14, 3), (42, 15, 19, 11, 6)]   # (x start, span, chord, thickness-z, zoff) per panel
     for side, bone, nm in ((1, "WingL", "L"), (-1, "WingR", "R")):
-        for k, (x0, span, chord, hz, zo) in enumerate(P):
-            xc = side * (x0 + span / 2 - 0.0); zc = 30 + zo * 0.4
-            hi = ["#FFF6E4", "#FFEFD2", "#FFE6BC"][k]; lo = ["#F4A58A", "#FF8A78", "#FF5A4E"][k]
-            out.append(dict(name="Wing%d%sHi" % (k + 1, nm), kind="free", parent=bone, centres=[(xc, 2, zc + hz * 0.25)], size=[(span, 3.0, hz * 0.6)], colour=hi, material="SmoothPlastic", note="Origami wing panel %d, light half of the fold." % (k + 1)))
-            out.append(dict(name="Wing%d%sLo" % (k + 1, nm), kind="free", parent=bone, centres=[(xc, 2, zc - hz * 0.25)], size=[(span, 3.0, hz * 0.45)], colour=lo, material="SmoothPlastic", note="Origami wing panel %d, shaded half of the fold." % (k + 1)))
-        out.append(dict(name="WingRim" + nm, kind="free", parent=bone, centres=[(side * 28, 2, 36.5), (side * 47, 2, 36.2)], size=[(44, 3.2, 1.8), (10, 3.2, 1.8)], colour="#FF6B5E", material="SmoothPlastic", note="Coral rim along the top edge."))
-        out.append(dict(name="WingEdge" + nm, kind="free", parent=bone, centres=[(side * 57.5, 2, 33)], size=[(1.8, 3.4, 17)], colour="#FFE9A8", material="Neon", note="Thin Neon edge on the outer panel."))
-        out.append(dict(name="WingMass" + nm, kind="free", parent=bone, centres=[(side * 20, 2.2, 22.5)], size=[(28, 2.6, 5)], colour="#2EC4B6", material="SmoothPlastic", note="Teal underside band to carry colour at 40 px."))
+        for k, (yc, col, zc) in enumerate(((-3, "#FFF6E4", 27), (4, "#FFC9A8", 24.5), (11, "#FF7A6B", 22))):
+            out.append(dict(name="Wing%d%s" % (k + 1, nm), kind="free", parent=bone, centres=[(side * 22, yc, zc)], size=[(24, 7, 3.0)], colour=col, material="SmoothPlastic", note="Origami wing panel %d (cream front, peach middle, coral rear), stepped down and back." % (k + 1)))
+        out.append(dict(name="WingEdge" + nm, kind="free", parent=bone, centres=[(side * 22, -7.6, 27)], size=[(24, 2, 4)], colour="#3FE0D0", material="SmoothPlastic", note="Teal leading edge, 2 voxels thick."))
+        out.append(dict(name="WingGlow" + nm, kind="free", parent=bone, centres=[(side * 34.5, 4, 24.5)], size=[(1.6, 22, 7)], colour="#FFE9A8", material="Neon", note="Thin Neon tip edge."))
+    out.append(dict(name="BodyShell", kind="free", parent="Body", centres=[(0, -3, 23)], size=[(21, 22, 22)], colour="#FFE3C0", material="SmoothPlastic", note="Chunky kite body (about 1.4x pack body)."))
+    out.append(dict(name="Chest", kind="free", parent="Body", centres=[(0, -14.2, 18)], size=[(17, 1.6, 12)], colour="#FF7A6B", material="SmoothPlastic", note="Coral chest."))
+    out.append(dict(name="HaloRim", kind="free", parent="Body", centres=_rimc, size=_rims, colour="#FFC93C", material="Neon", note="Gold halo rim."))
     return out
 
-CREATURES["RibbonKite"] = dict(src="Quetzalcoatlus", world="Dino Valley", biome="Amber Cliffs", game_scale=1.6, rarity="Mythic", island="Sunset", contrast=0.3, sky="blue", glint_groups=(),
+CREATURES["RibbonKite"] = dict(src="Quetzalcoatlus", world="Dino Valley", biome="Amber Cliffs", game_scale=5.5, rarity="Mythic", island="Sunset", contrast=0.3, sky="blue", glint_groups=(),
     remove=("Head", "Jaw", "Eyes", "Neck1", "Neck2", "LegL", "LegR", "CrystalsL", "CrystalsR", "WingL", "WingR", "WingTipL", "WingTipR"), white_ok=True,
     default=["#FFF1D6", "#EBCFA0", "#FFFFFF"],
     parts={"WingTipL": ["#FF6B5E", "#D94C42", "#FF9A8E"], "WingTipR": ["#FF6B5E", "#D94C42", "#FF9A8E"], "Body": ["#FFE27A", "#FFC93C", "#FFF3C0"]},
@@ -165,7 +160,7 @@ CREATURES["RibbonKite"] = dict(src="Quetzalcoatlus", world="Dino Valley", biome=
         dict(name="DropC", kind="free", parent="Body", centres=[(9, -24, 60)], size=(3.6, 3.6, 3.6), colour="#FFC93C", material="Neon", note="Orbiting paint droplet."),
     ] + _ribs,
     dab=dict(group="Body", target=(1.0, -0.2, 2.0), axis=(1, 0, 0), colour="#FF4FA3", neon=True),
-    hero=dict(rot=(0, 0, 0), zoom=0.85, elev=40, az=35),
+    hero=dict(rot=(0, 0, 0), zoom=1.1, elev=36, az=28),
     attach=[
         dict(name="AuraCore", bone="Body", pos=(0, 0, 24), spec=dict(type="ParticleEmitter", colour=["FF4FA3", "FFC93C", "6FE0B8", "FF6B5E"], rate=12, lifetime=[1.0, 1.8], size=[0.6, 0], speed=[1, 3], spreadAngle=180, lightEmission=1.0, note="Paint flecks off the whole body; add Highlight, OutlineColor FFE9A8.")),
         dict(name="HaloRing", bone="Body", pos=(0, -12, 52), spec=dict(type="PointLight", colour="FFE9A8", brightness=2.2, range=18, note="Halo is the light source; pulse 1.6 to 2.6 over 3 s.")),
@@ -173,7 +168,7 @@ CREATURES["RibbonKite"] = dict(src="Quetzalcoatlus", world="Dino Valley", biome=
         dict(name="TrailL1", bone="WingL", pos=(35, -1, 20), spec=dict(type="Trail", note="Pairs with TrailL0.")),
         dict(name="TrailR0", bone="WingR", pos=(-35, -1, 36), spec=dict(type="Trail", colour=["FF4FA3", "FFC93C"], lifetime=1.4, lightEmission=0.8, widthScale=[1, 0])),
         dict(name="TrailR1", bone="WingR", pos=(-35, -1, 20), spec=dict(type="Trail", note="Pairs with TrailR0.")),
-        dict(name="RibbonSparkle", bone="Body", pos=(0, 34.5, 20), spec=dict(type="ParticleEmitter", colour=["FF6B5E", "FFC93C", "6FE0B8", "FF4FA3"], rate=8, lifetime=[0.8, 1.2], size=[0.4, 0], speed=[1, 2], lightEmission=1.0, note="At the Neon ribbon tips.")),
+        dict(name="RibbonSparkle", bone="Body", pos=(0, 29.5, 2), spec=dict(type="ParticleEmitter", colour=["FF6B5E", "FFC93C", "6FE0B8", "FF4FA3"], rate=8, lifetime=[0.8, 1.2], size=[0.4, 0], speed=[1, 2], lightEmission=1.0, note="At the Neon ribbon tips.")),
         dict(name="WeatherAnchor", bone="Body", pos=(0, 0, 24), spec=dict(type="Weather", note="Mythic: warm sunset tint and drifting paint-petal particles for 8 s while in view.")),
     ],
     extra_json=dict(finish="Wet Paint", reveal="Reveal clip: loop-the-loop that ends hovering, ribbons spiralling.", note="Quetzalcoatlus head, neck, legs, crystals removed; round head with small coral beak, halo, ribbons added; pack wings recoloured as folded origami."))
@@ -187,7 +182,7 @@ def _horn(side):
 _hLc, _hLs = _horn(1); _hRc, _hRs = _horn(-1)
 _rc, _rs = ring(0, -19, 52, 8, 18, (4.2, 4.2, 3.0))
 
-CREATURES["HaloRam"] = dict(src="Camel", world="Wild Lands", biome="Sunbaked Dunes", game_scale=2.4, rarity="Mythic", island="Sunset", contrast=0.8, sky="blue", glint_groups=("Head",),
+CREATURES["HaloRam"] = dict(src="Camel", world="Wild Lands", biome="Sunbaked Dunes", game_scale=1.36, rarity="Mythic", island="Sunset", contrast=0.8, sky="blue", glint_groups=("Head",),
     remove=("Neck", "SaddleRug", "Tail"), white_ok=True,
     default=["#F4F1EC", "#D9DEE8", "#FFFFFF"],
     parts={"Head": ["#F3D3BC", "#D9AE95", "#FFE8D8"], **{k: ["#4A4F6B", "#2F3350", "#6E7396"] for k in ("LegFL", "LegFR", "LegBL", "LegBR")}},
