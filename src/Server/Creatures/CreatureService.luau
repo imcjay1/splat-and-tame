@@ -583,8 +583,8 @@ function CreatureService.spawnReservedNear(player: Player, rarityWeights: { [str
 		-- near edge of the zone, 10 to 12 studs out and off the spawn line (side flips per player)
 		local zone = zoneFromPart(part)
 		local spawnPos = root.Position
-		local side = (if player.UserId % 2 == 0 then 1 else -1) * (2.5 + rand() * 1.5)
-		local sx, sz = Zones.firstTamePoint(zone, spawnPos.X, spawnPos.Z, 11, side)
+		local side = (if player.UserId % 2 == 0 then 1 else -1) * (2 + rand())
+		local sx, sz = Zones.firstTamePoint(zone, spawnPos.X, spawnPos.Z, 10, side)
 		spawnCreature({
 			def = def, islandId = "Meadow", island = nil, zones = { zone }, available = isl.available,
 			isFlock = false, reservedFor = player.UserId, source = "FirstTame", speedMul = RESERVED_SPEED_MUL,
