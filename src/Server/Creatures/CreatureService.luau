@@ -393,7 +393,7 @@ local function spawnCreature(o: SpawnOpts): Live?
 	-- pack templates have their pivot on the ground and hover by RestHover x scale (stored at scale 1);
 	-- other Hover creatures are lifted a fixed 3 studs with a bob
 	local restHover = model:GetAttribute("RestHover")
-	local lift = if packModel and type(restHover) == "number" then Placement.hoverLift(restHover, modelScale) else 0
+	local lift = if packModel and type(restHover) == "number" then Placement.hoverLift(restHover, model:GetScale()) else 0
 	local hoverHeight = if packModel then 0 else 3
 	local y = Placement.pivotY(ground, prepared.footOffset, lift)
 	if movement == "Hover" then

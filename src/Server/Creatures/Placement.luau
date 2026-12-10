@@ -7,9 +7,9 @@
 --     keeps pivotToRoot, the fixed Root pose in pivot space, and writes
 --     Root.CFrame = pivotCF * pivotToRoot, which is exactly what Model:PivotTo(pivotCF) does but
 --     moves one part (the rest follow through their joints).
---  2. In-world size comes from one formula: scale = Rarities.scale x per-creature default, applied
---     with Model:ScaleTo(scale), where scale 1 is the template's RestHeight (its height in studs at
---     scale 1; pack templates are stored at GetScale() 2.0, so ScaleTo must always be called, even for 1).
+--  2. In-world size: final scale = templateScale (the template's authored GetScale(), e.g. 2.0 Bunny)
+--     x Rarities.scale x any override, applied with Model:ScaleTo. RestHeight is the height in studs at
+--     scale 1, so height = RestHeight x templateScale x Rarities.scale. RestHover scales the same way.
 
 local Placement = {}
 

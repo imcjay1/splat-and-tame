@@ -122,7 +122,7 @@ local function add(pen: PlayerPen, owned: any)
 	-- pack models hover by their own RestHover; only other non-walkers are lifted here
 	local airborne = def.movement ~= "Walk" and not VoxelKitAdapter.isPackModel(model)
 	local restHover = model:GetAttribute("RestHover")
-	local lift = if VoxelKitAdapter.isPackModel(model) and type(restHover) == "number" then Placement.hoverLift(restHover, scale) else 0
+	local lift = if VoxelKitAdapter.isPackModel(model) and type(restHover) == "number" then Placement.hoverLift(restHover, model:GetScale()) else 0
 	local y = Placement.pivotY(pen.topY, prepared.footOffset, lift) + (if airborne then 4 + rand() * 3 else 0.05)
 	model:PivotTo(CFrame.new(x, y, z))
 	model.Parent = pen.folder

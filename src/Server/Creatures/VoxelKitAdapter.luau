@@ -15,8 +15,8 @@ local MotionLogic = require(script.Parent.MotionLogic)
 
 local VoxelKitAdapter = {}
 
--- Per-creature size tweak on top of Config.Rarities scale (pack animals differ in native height).
--- Art tuning lives here, so it changes with no other code. Missing id = 1.
+-- Optional per-creature size OVERRIDE multiplier, on top of the template's authored GetScale() and
+-- Config.Rarities scale. Empty by default; missing id = 1.
 local DEFAULT_SCALE: { [string]: number } = {}
 
 local RETRY_SECONDS = 10
