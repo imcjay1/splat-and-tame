@@ -160,6 +160,10 @@ Copy.panels = {
 	shopPass = "Pass",
 	shopProduct = "Product",
 	shopComingSoon = "Coming soon",
+	rebirthNowLabel = "Income now",
+	rebirthAfterLabel = "After rebirth",
+	rebirthTimes = "x{value}",
+	rebirthCount = "Rebirths so far: {count}",
 	shopOwned = "Owned",
 	shopPrice = "{price} Robux",
 	unlockTitle = "Unlock island",
@@ -210,5 +214,16 @@ function Copy.all(): { string }
 	walk(Copy)
 	return out
 end
+
+-- Player-facing product blurbs, keyed by Config.Products id. Written to the player ("you"), never copied from
+-- Products.grants, which is a spec for Commerce.
+Copy.shopBlurbs = {
+	DoubleCoins = "Doubles the coins you earn, for good.",
+	AutoTag = "Tags the nearest creature while you stand still.",
+	BiggerPen = "Adds 10 slots to your pen.",
+	VIP = "A gold chat tag, a gold paint colour and a little extra luck.",
+	LuckyLure = "Calls in a Rare or better creature that only you can tag.",
+	LuckBoost30 = "Doubles your luck for 30 minutes. Extra time adds on.",
+}
 
 return Copy

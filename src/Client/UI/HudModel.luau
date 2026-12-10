@@ -3,6 +3,9 @@
 
 local HudModel = {}
 
+-- Side button order, top to bottom on PC. Rebirth is last: it is the quietest until the player can afford it.
+HudModel.sideOrder = { "index", "daily", "shop", "settings", "rebirth" }
+
 ------------------------------------------------------------------------ smoothing
 -- Exponential approach; snaps when within `snap` so counters land exactly.
 function HudModel.approach(current: number, target: number, dt: number, rate: number, snap: number?): number

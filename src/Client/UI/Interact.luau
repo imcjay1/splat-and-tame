@@ -4,6 +4,7 @@
 
 local CollectionService = game:GetService("CollectionService")
 
+local AnchorTrack = require(script.Parent.AnchorTrack)
 local Audio = require(script.Parent.Audio)
 local ClientState = require(script.Parent.ClientState)
 local Copy = require(script.Parent.Copy)
@@ -16,22 +17,27 @@ local Interact = {}
 local Net = Deps.Net
 local Tags = Deps.World.Tags
 
-local function anchorFor(inst: Instance): Part?
-	if inst:IsA("Model") then
-		local cf = inst:GetBoundingBox()
-		return Ui.anchor(inst, cf.Position, "InteractAnchor")
-	elseif inst:IsA("BasePart") then
-		return Ui.anchor(inst, inst.Position, "InteractAnchor")
-	end
-	return nil
-end
-
-local function hook(tag: string, build: (Instance, Part) -> ())
+-- Anchors wait for the model's parts to stream in and follow it if more arrive (never placed at the origin).
+-- `parts`: names a Model should have first (Pad for the Sky Ladder); nil means any part will do.
+local function hook(tag: string, build: (Instance, Part) -> (), parts: { string }?)
+	local watching: { [Instance]: boolean } = {}
 	local function attach(inst: Instance)
-		local a = anchorFor(inst)
-		if a then
-			build(inst, a)
+		if watching[inst] or not (inst:IsA("Model") or inst:IsA("BasePart")) then
+			return
 		end
+		watching[inst] = true
+		local anchor: Part? = nil
+		AnchorTrack.watch(inst, if inst:IsA("Model") then parts else nil, function(cf, _size, first)
+			if first or not anchor then
+				anchor = Ui.anchor(inst, cf.Position, "InteractAnchor")
+				build(inst, anchor :: Part)
+			else
+				anchor.Position = cf.Position
+			end
+		end)
+		inst.Destroying:Once(function()
+			watching[inst] = nil
+		end)
 	end
 	for _, inst in CollectionService:GetTagged(tag) do
 		attach(inst)
@@ -96,7 +102,7 @@ function Interact.init(openPanel: (string, any?) -> ())
 			ClientState.waitForReady()
 			sync()
 		end)
-	end)
+	end, { "Pad" })
 end
 
 return Interact

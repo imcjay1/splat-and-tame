@@ -121,6 +121,11 @@ function Panels.applyLayout(info: Layout.Info)
 	local h = math.min(440, info.viewH - m.top - m.bottom)
 	window.Size = UDim2.fromOffset(w, h)
 	closeButton.Size = UDim2.fromOffset(info.minTouch, info.minTouch)
+	-- header band: the title and the close X live here and nothing from the content ever enters it
+	local bands = Layout.panelBands(w, info.minTouch)
+	titleLabel.Size = UDim2.fromOffset(bands.title.w, bands.title.h)
+	content.Position = UDim2.fromOffset(12, bands.contentTop)
+	content.Size = UDim2.new(1, -24, 1, -(bands.contentTop + 12))
 	api.minTouch = info.minTouch
 	if openName then
 		render()

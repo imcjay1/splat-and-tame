@@ -12,6 +12,7 @@ local Deps = require(script.Parent.Deps)
 local Format = require(script.Parent.Format)
 local Goals = require(script.Parent.Goals)
 local HudModel = require(script.Parent.HudModel)
+local PanelModels = require(script.Parent.PanelModels)
 local Layout = require(script.Parent.Layout)
 local Theme = require(script.Parent.Theme)
 local Ui = require(script.Parent.UiKit)
@@ -35,13 +36,18 @@ local goalListeners: { (Goals.Goal) -> () } = {}
 local goalShownAt = 0
 local goalReported = false
 local lastCoinText = ""
-local buttonDefs = {
-	{ id = "index", label = Copy.buttons.index, fill = 0x6B5BFF },
-	{ id = "daily", label = Copy.buttons.daily, fill = 0x2FC4B2 },
-	{ id = "shop", label = Copy.buttons.shop, fill = 0xFF8FC7 },
-	{ id = "rebirth", label = Copy.buttons.rebirth, fill = 0xFFB31A },
-	{ id = "settings", label = Copy.buttons.settings, fill = 0x7A7FA8 },
+local REBIRTH_QUIET, REBIRTH_READY = 0x4A4670, 0xFFB31A
+local buttonById = {
+	index = { id = "index", label = Copy.buttons.index, fill = 0x6B5BFF },
+	daily = { id = "daily", label = Copy.buttons.daily, fill = 0x2FC4B2 },
+	shop = { id = "shop", label = Copy.buttons.shop, fill = 0xFF8FC7 },
+	settings = { id = "settings", label = Copy.buttons.settings, fill = 0x7A7FA8 },
+	rebirth = { id = "rebirth", label = Copy.buttons.rebirth, fill = REBIRTH_QUIET }, -- quiet until affordable
 }
+local buttonDefs = {}
+for _, id in HudModel.sideOrder do
+	table.insert(buttonDefs, buttonById[id])
+end
 local buttonHandlers: { [string]: () -> () } = {}
 
 local function place(inst: GuiObject, r: Rect)
@@ -63,10 +69,11 @@ local function buildCoins(root: Instance)
 	local icon = Ui.coin(40, f)
 	icon.Position = UDim2.fromOffset(12, 8)
 	els.coinIcon = icon
-	local amount = Ui.text({ text = "0", size = 36, Size = UDim2.new(1, -66, 0, 44), Position = UDim2.fromOffset(58, 2), align = Enum.TextXAlignment.Left, colour = C.coin, Name = "Amount" }, f)
+	-- number and income are centred between the coin icon and an equal right margin
+	local amount = Ui.text({ text = "0", size = 36, Size = UDim2.new(1, -116, 0, 44), Position = UDim2.fromOffset(58, 2), align = Enum.TextXAlignment.Center, colour = C.coin, Name = "Amount" }, f)
 	els.amount = amount
 	els.amountScale = Ui.make("UIScale", { Scale = 1 }, amount)
-	els.income = Ui.text({ text = "", size = 20, Size = UDim2.new(1, -66, 0, 24), Position = UDim2.fromOffset(58, 46), align = Enum.TextXAlignment.Left, colour = C.good, Name = "Income" }, f)
+	els.income = Ui.text({ text = "", size = 20, Size = UDim2.new(1, -116, 0, 24), Position = UDim2.fromOffset(58, 46), align = Enum.TextXAlignment.Center, colour = C.good, Name = "Income" }, f)
 end
 
 local function buildGoal(root: Instance)
@@ -148,6 +155,26 @@ function Hud.applyLayout(info: Layout.Info, rects: Layout.Hud)
 		local b = els.buttons[def.id].button
 		b.Size = UDim2.fromOffset(rects.sideSize, rects.sideSize)
 		b.Position = UDim2.fromOffset(col * (rects.sideSize + rects.sideGap), row * (rects.sideSize + rects.sideGap))
+	end
+end
+
+-- Rebirth stays muted until the player can afford it, then lights up.
+local function refreshRebirthButton()
+	local state = ClientState.get()
+	local b = els.buttons and els.buttons.rebirth
+	if not state or not b then
+		return
+	end
+	local ready = PanelModels.rebirth(state, Config.Economy, Deps.rebirthCosts).canAfford
+	if els.rebirthReady ~= ready then
+		els.rebirthReady = ready
+		local fill = if ready then REBIRTH_READY else REBIRTH_QUIET
+		b.button.BackgroundColor3 = Ui.rgb(fill)
+		b.button.TextColor3 = Ui.rgb(Theme.textOn(fill))
+		local outline = b.button:FindFirstChildOfClass("UIStroke")
+		if outline then
+			outline.ApplyStrokeMode = if Theme.textOn(fill) == C.ink then Enum.ApplyStrokeMode.Border else Enum.ApplyStrokeMode.Contextual
+		end
 	end
 end
 
@@ -359,6 +386,7 @@ local function frame(dt: number)
 		acc = 0
 		refreshFlock()
 		refreshGoal()
+		refreshRebirthButton()
 	end
 end
 

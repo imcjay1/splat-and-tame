@@ -29,9 +29,9 @@ return {
 	title = Copy.panels.shopTitle,
 	watch = { "passes" },
 	render = function(content: Instance, api: any, _args: any)
-		local rows = PanelModels.shop(api.config.Products, api.state().passes)
+		local rows = PanelModels.shop(api.config.Products, api.state().passes, Copy.shopBlurbs)
 		for i, row in rows do
-			local card = Kit.card(content, math.max(84, api.minTouch + 28), nil, i)
+			local card = Kit.card(content, api.minTouch + 36, nil, i)
 			local name = Ui.text({ text = row.name, size = 24, align = Enum.TextXAlignment.Left, Size = UDim2.new(0.55, 0, 0.4, 0), Position = UDim2.new(0, 12, 0, 6) }, card)
 			name.TextScaled = true
 			Ui.make("UITextSizeConstraint", { MaxTextSize = 24, MinTextSize = 12 }, name)
@@ -42,8 +42,13 @@ return {
 			local b = Kit.action(card, api, label, row.buyable, function()
 				prompt(row, api)
 			end, C.good)
-			b.AnchorPoint = Vector2.new(1, 0.5)
-			b.Position = UDim2.new(1, -10, 0.5, 0)
+			b.AnchorPoint = Vector2.new(1, 1)
+			b.Position = UDim2.new(1, -10, 1, -8)
+			if not row.buyable and not row.owned then
+				-- not on sale yet: the price still shows above the button
+				local price = Ui.text({ text = Copy.render(Copy.panels.shopPrice, { price = row.price }), size = 16, align = Enum.TextXAlignment.Right, colour = C.muted, outline = false, Size = UDim2.fromOffset(150, 20), Position = UDim2.new(1, -10, 0, 6), AnchorPoint = Vector2.new(1, 0) }, card)
+				price.TextTransparency = 0.1
+			end
 			b.Size = UDim2.fromOffset(150, api.minTouch)
 			b.TextSize = 18
 		end
