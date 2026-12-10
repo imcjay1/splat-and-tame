@@ -9,6 +9,7 @@ local Theme = require(script.Parent.Theme)
 local ToastQueue = require(script.Parent.ToastQueue)
 local Ui = require(script.Parent.UiKit)
 local Audio = require(script.Parent.Audio)
+local Deps = require(script.Parent.Deps)
 
 local Toasts = {}
 
@@ -40,6 +41,9 @@ local function layoutRows()
 	end
 end
 
+-- Creature id for a toast that is about one creature (a tame); the icon is drawn on the left of the row.
+local iconFor: { [number]: string } = {}
+
 local function build(item: ToastQueue.Item)
 	local frame = Ui.frame({
 		Name = "Toast", Size = UDim2.new(1, 0, 0, ROW_H),
@@ -49,7 +53,10 @@ local function build(item: ToastQueue.Item)
 	Ui.corner(frame, Theme.radius.normal)
 	local stroke = Ui.stroke(frame, Theme.stroke.thick, Theme.colours.ink)
 	stroke.Transparency = 1
-	local label = Ui.text({ text = item.text, size = 20, Size = UDim2.new(1, -56, 1, 0), Position = UDim2.fromOffset(10, 0), align = Enum.TextXAlignment.Left }, frame)
+	local icon = Ui.creatureIcon(frame, Deps.Config.Icons, iconFor[item.id], true, { Size = UDim2.fromOffset(ROW_H - 8, ROW_H - 8), Position = UDim2.fromOffset(6, 4), ImageTransparency = 1 })
+	iconFor[item.id] = nil
+	local textX = if icon then ROW_H + 2 else 10
+	local label = Ui.text({ text = item.text, size = 20, Size = UDim2.new(1, -(textX + 46), 1, 0), Position = UDim2.fromOffset(textX, 0), align = Enum.TextXAlignment.Left }, frame)
 	label.TextTransparency = 1
 	label.TextTruncate = Enum.TextTruncate.AtEnd
 	local count = Ui.text({ text = "", size = 20, Size = UDim2.fromOffset(44, ROW_H), Position = UDim2.new(1, -48, 0, 0), colour = Theme.colours.coin }, frame)
@@ -57,6 +64,9 @@ local function build(item: ToastQueue.Item)
 	Ui.tween(frame, 0.18, { BackgroundTransparency = 0 }, Enum.EasingStyle.Back)
 	Ui.tween(stroke, 0.18, { Transparency = 0 })
 	Ui.tween(label, 0.18, { TextTransparency = 0 })
+	if icon then
+		Ui.tween(icon, 0.18, { ImageTransparency = 0 })
+	end
 end
 
 local function remove(item: ToastQueue.Item)
@@ -69,6 +79,8 @@ local function remove(item: ToastQueue.Item)
 	for _, d in v.frame:GetDescendants() do
 		if d:IsA("TextLabel") then
 			Ui.tween(d, 0.2, { TextTransparency = 1 })
+		elseif d:IsA("ImageLabel") then
+			Ui.tween(d, 0.2, { ImageTransparency = 1 })
 		elseif d:IsA("UIStroke") then
 			Ui.tween(d, 0.2, { Transparency = 1 })
 		end
@@ -78,9 +90,12 @@ local function remove(item: ToastQueue.Item)
 	end)
 end
 
-function Toasts.showText(key: string, text: string, tone: string, seconds: number?)
+function Toasts.showText(key: string, text: string, tone: string, seconds: number?, creatureId: string?)
 	local item, isNew = ToastQueue.push(queue, key, text, tone, os.clock(), seconds)
 	if isNew then
+		if creatureId then
+			iconFor[item.id] = creatureId
+		end
 		-- the queue may have dropped its oldest row
 		for id, v in views do
 			local alive = false
@@ -116,7 +131,8 @@ function Toasts.show(key: string, params: { [string]: any }?)
 		warn("Toasts: no copy for Notify key '" .. tostring(key) .. "'")
 		return
 	end
-	Toasts.showText(key, Copy.render(entry.text, params, numberFmt), entry.tone, entry.seconds)
+	local creatureId = if params and type(params.creatureId) == "string" then params.creatureId else nil
+	Toasts.showText(key, Copy.render(entry.text, params, numberFmt), entry.tone, entry.seconds, creatureId)
 end
 
 -- Result code of a failed C2S Function -> toast.

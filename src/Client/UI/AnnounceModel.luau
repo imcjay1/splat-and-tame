@@ -20,6 +20,7 @@ export type Banner = {
 	seconds: number,
 	priority: number, -- higher replaces lower
 	sky: { palette: { number }, duration: number }?,
+	creatureId: string?, -- the banner draws this creature's icon on the left
 }
 
 function AnnounceModel.build(kind: string, data: any, ctx: Ctx): Banner?
@@ -39,7 +40,7 @@ function AnnounceModel.build(kind: string, data: any, ctx: Ctx): Banner?
 			finishPrefix = if finish and finish ~= "" then finish .. " " else "",
 			odds = format.odds(data.oddsOneIn or 1),
 		})
-		return { text = text, colour = ctx.rarityColour(data.rarity) or 0xFFB31A, seconds = 5, priority = 2 }
+		return { text = text, colour = ctx.rarityColour(data.rarity) or 0xFFB31A, seconds = 5, priority = 2, creatureId = data.creatureId }
 	elseif kind == "SkyTakeover" then
 		local name = data.displayName or ctx.nameFor(data.userId) or "Someone"
 		if data.userId == ctx.selfUserId then
@@ -57,6 +58,7 @@ function AnnounceModel.build(kind: string, data: any, ctx: Ctx): Banner?
 			seconds = math.clamp(duration, 4, 12),
 			priority = 3,
 			sky = { palette = palette, duration = duration },
+			creatureId = data.creatureId,
 		}
 	elseif kind == "PaintStorm" then
 		local now = data.now or 0

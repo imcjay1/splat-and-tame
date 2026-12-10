@@ -4,6 +4,7 @@
 local TweenService = game:GetService("TweenService")
 
 local Theme = require(script.Parent.Theme)
+local CreatureIcon = require(script.Parent.CreatureIcon)
 
 local Ui = {}
 
@@ -62,6 +63,24 @@ function Ui.frame(props: { [string]: any }, parent: Instance?): any
 		p[k] = v
 	end
 	return Ui.make("Frame", p, parent)
+end
+
+-- Creature icon image (transparent PNG, drawn square). Returns nil, and creates nothing, when there is no icon.
+function Ui.creatureIcon(parent: Instance, icons: { [string]: string }?, id: string?, found: boolean, props: { [string]: any }?): ImageLabel?
+	local icon = CreatureIcon.iconFor(icons, id, found)
+	if not icon then
+		return nil
+	end
+	local p: { [string]: any } = {
+		Name = "Icon", BackgroundTransparency = 1, BorderSizePixel = 0, Image = icon.image,
+		ImageColor3 = Ui.rgb(icon.colour), ScaleType = Enum.ScaleType.Fit,
+	}
+	if props then
+		for k, v in props do
+			p[k] = v
+		end
+	end
+	return Ui.make("ImageLabel", p, parent)
 end
 
 -- Bold outlined text. props.size is the text size in design px.

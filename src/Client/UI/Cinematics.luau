@@ -16,6 +16,7 @@ local CinematicQueue = require(script.Parent.CinematicQueue)
 local CinematicStyle = require(script.Parent.CinematicStyle)
 local CinematicTimeline = require(script.Parent.CinematicTimeline)
 local ClientState = require(script.Parent.ClientState)
+local CreatureIcon = require(script.Parent.CreatureIcon)
 local Copy = require(script.Parent.Copy)
 local Deps = require(script.Parent.Deps)
 local Format = require(script.Parent.Format)
@@ -63,9 +64,10 @@ local function ensureGui()
 		Ui.pill(b)
 		ui.burst[i] = { frame = b, angle = (i / 28) * math.pi * 2 + math.random() * 0.3, speed = 0.6 + math.random() * 0.4 }
 	end
-	ui.splat = Ui.frame({ Name = "Splat", Size = UDim2.fromOffset(150, 150), AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.42), Visible = false, ZIndex = 3 }, root)
-	Ui.pill(ui.splat)
-	Ui.stroke(ui.splat, 6, Theme.colours.ink)
+	-- Centre-screen creature icon. This replaces the plain tier-coloured disc that used to sit here (it read as
+	-- a placeholder: a large coral circle mid-reveal). With no icon for the creature nothing is drawn.
+	ui.splat = Ui.make("ImageLabel", { Name = "Splat", BackgroundTransparency = 1, BorderSizePixel = 0, ScaleType = Enum.ScaleType.Fit, Size = UDim2.fromOffset(150, 150), AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.42), Visible = false, ZIndex = 3 }, root)
+	ui.hasIcon = false
 
 	local card = Ui.make("CanvasGroup", { Name = "Card", BackgroundColor3 = Ui.rgb(CinematicStyle.card.panel), BackgroundTransparency = CinematicStyle.card.panelAlpha, BorderSizePixel = 0, AnchorPoint = Vector2.new(0.5, 0.5), AutomaticSize = Enum.AutomaticSize.Y, Size = UDim2.fromOffset(300, 0), Visible = false, ZIndex = 5 }, root)
 	Ui.corner(card, 18)
@@ -81,6 +83,7 @@ local function ensureGui()
 		return l
 	end
 	ui.card = card
+	ui.cardIcon = Ui.make("ImageLabel", { Name = "Icon", BackgroundTransparency = 1, BorderSizePixel = 0, ScaleType = Enum.ScaleType.Fit, Size = UDim2.fromOffset(120, 120), LayoutOrder = 0, Visible = false }, card)
 	ui.tier = row("Tier", 1, 28, 26)
 	ui.name = row("Name", 2, 44, 40)
 	ui.finish = row("Finish", 3, 24, 22)
@@ -151,6 +154,17 @@ local function setCard(result: any, rarity: any, plan: any, isFirst: boolean)
 	ui.meta.Text = meta
 	ui.meta.TextColor3 = Ui.rgb(if result.penFull then Theme.colours.warn else Theme.colours.muted)
 	ui.cardStroke.Color = Ui.rgb(colour)
+	-- icon: small flourish centre-screen for every tame, large in the card for Mythic and Secret
+	local icon = CreatureIcon.iconFor(Config.Icons, result.creatureId, true)
+	ui.hasIcon = icon ~= nil
+	if icon then
+		ui.splat.Image = icon.image
+	end
+	ui.cardIcon.Visible = icon ~= nil and rarity.rank >= 6
+	if icon then
+		ui.cardIcon.Image = icon.image
+		ui.cardIcon.ImageColor3 = Ui.rgb(CreatureIcon.NORMAL)
+	end
 end
 
 local function runOne(item: CinematicQueue.Item)
@@ -315,10 +329,11 @@ local function runOne(item: CinematicQueue.Item)
 		end
 
 		-- splat
-		ui.splat.Visible = frame.splat.visible and fade > 0
+		ui.splat.Visible = ui.hasIcon and frame.splat.visible and fade > 0
 		if ui.splat.Visible then
-			local colour = CinematicTimeline.splatColour(plan, frame, tierColour, Deps.rarityColour, Theme.lerpHex)
-			ui.splat.BackgroundColor3 = Ui.rgb(colour)
+			-- Mythic and Secret stay a black silhouette through the fake-out so the reveal still lands
+			local hidden = plan.flashStart ~= nil and (plan.id == "Mythic" or plan.id == "Secret") and t < plan.flashStart
+			ui.splat.ImageColor3 = Ui.rgb(if hidden then CreatureIcon.SILHOUETTE else CreatureIcon.NORMAL)
 			local s = 150 * frame.splat.scale
 			ui.splat.Size = UDim2.fromOffset(s, s)
 			ui.splat.Position = UDim2.new(0.5, 0, 0.42, if frame.phase == "Freeze" then math.sin(t * 9) * 3 else 0)
