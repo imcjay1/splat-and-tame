@@ -14,6 +14,7 @@ local Goals = require(script.Parent.Goals)
 local HudModel = require(script.Parent.HudModel)
 local PanelModels = require(script.Parent.PanelModels)
 local Layout = require(script.Parent.Layout)
+local Sounds = require(script.Parent.Sounds)
 local Theme = require(script.Parent.Theme)
 local Ui = require(script.Parent.UiKit)
 
@@ -36,6 +37,7 @@ local goalListeners: { (Goals.Goal) -> () } = {}
 local goalShownAt = 0
 local goalReported = false
 local lastCoinText = ""
+local lastShown = 0
 local REBIRTH_QUIET, REBIRTH_READY = 0x4A4670, 0xFFB31A
 local buttonById = {
 	index = { id = "index", label = Copy.buttons.index, fill = 0x6B5BFF },
@@ -347,6 +349,14 @@ local function frame(dt: number)
 	-- coins counter
 	local shown = HudModel.stepCoins(coinDisplay, ClientState.coinsNow(), dt)
 	local text = Format.coins(shown)
+	if shown > lastShown then
+		local st = ClientState.get()
+		if st and (st.incomePerSecond or 0) > 0 then
+			-- soft tick as income lands; Audio limits it to once every 2 s
+			Audio.play("penIncomeTick", Sounds.volumes.penIncomeTick, 2)
+		end
+	end
+	lastShown = shown
 	if text ~= lastCoinText then
 		lastCoinText = text
 		els.amount.Text = text
