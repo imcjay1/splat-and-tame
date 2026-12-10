@@ -437,7 +437,7 @@ local function runOne(item: CinematicQueue.Item)
 
 	-- big reveals clear the stage: panels closed, toasts held back, HUD faded out (events), grade effect for the freeze
 	if bigReveal then
-		Panels.close()
+		Panels.close(true)
 		Toasts.setPaused(true)
 	end
 	local grade: ColorCorrectionEffect? = nil
