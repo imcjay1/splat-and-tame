@@ -905,7 +905,7 @@ function Ui.chip(props: { [string]: any }, parent: Instance?): (any, any)
 		stroke = props.stroke or Theme.stroke.normal,
 	}, "Frame", parent)
 	local fill = resolveFill(variant)
-	local pad = 10
+	local pad: number = props.pad or 10
 	local textX = pad
 	if props.icon then
 		local iconSize = props.iconSize or math.min(28, h - 10)

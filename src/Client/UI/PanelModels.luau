@@ -385,7 +385,7 @@ export type DailyTile = { day: number, x: number, y: number, w: number, h: numbe
 -- Tiles inside a canvas of innerW wide. One row on landscape, tablet and desktop (days 1 to 6 at 76 x 100, day 7 at
 -- 100 x 124, scaled down to fit); phone portrait is 4 + 3 rows with day 7 bigger. Returns tiles and the canvas height.
 function PanelModels.dailyTiles(form: string, landscape: boolean, innerW: number): ({ DailyTile }, number)
-	local gap = 8
+	local gap = 14 -- wide enough for a visible dotted path between tiles (QA 10 Dec issue 12)
 	local tiles: { DailyTile } = {}
 	local function put(day: number, x: number, y: number, w: number, h: number)
 		table.insert(tiles, { day = day, x = x, y = y, w = w, h = h, cx = x + w / 2, cy = y + h / 2 })
@@ -408,9 +408,9 @@ function PanelModels.dailyTiles(form: string, landscape: boolean, innerW: number
 		return tiles, y2 + bh
 	end
 	local scale = 1
-	local need = 6 * 76 + 100 + 6 * gap
-	if need > innerW then
-		scale = innerW / need
+	local need = 6 * 76 + 100
+	if need + 6 * gap > innerW then
+		scale = (innerW - 6 * gap) / need -- the gaps do not shrink, only the tiles
 	end
 	local w, h = math.floor(76 * scale), math.floor(100 * scale)
 	local bw, bh = math.floor(100 * scale), math.floor(124 * scale)
@@ -425,7 +425,7 @@ function PanelModels.dailyTiles(form: string, landscape: boolean, innerW: number
 end
 
 export type PathDot = { x: number, y: number, segment: number, order: number } -- segment i links day i to day i+1
--- Dotted path (4 px dots, 10 px apart) between tile centres, only inside a row (rows wrap on phone portrait).
+-- Dotted path (5 px dots, 7 px apart) between tile centres, only inside a row (rows wrap on phone portrait).
 function PanelModels.pathDots(tiles: { DailyTile }): { PathDot }
 	local dots: { PathDot } = {}
 	for i = 1, #tiles - 1 do
@@ -436,7 +436,7 @@ function PanelModels.pathDots(tiles: { DailyTile }): { PathDot }
 			-- the tiles in a row share a baseline, not a centre line, so the path runs along the lower tile's middle
 			local y = math.min(math.max(ay, by), math.min(a.y + a.h, b.y + b.h) - 8)
 			local len = bx - ax
-			local n = math.max(1, math.floor(len / 10))
+			local n = math.max(2, math.floor(len / 7))
 			for k = 1, n do
 				table.insert(dots, { x = ax + (k - 0.5) * len / n, y = y, segment = i, order = k })
 			end
@@ -565,6 +565,19 @@ function PanelModels.islandHeader(island: { palette: { number }? }?): (number?, 
 		return p[1], p[2]
 	end
 	return nil, nil
+end
+
+-- Short forms so one-line labels never truncate (QA 10 Dec issue 9). Shop titles drop a trailing "(30 min)" (the
+-- blurb already says it); pod names drop the word "Pod" (the tile or row shows a pod icon).
+function PanelModels.shortTitle(name: string): string
+	local out = string.gsub(name, "%s*%b()", "")
+	out = string.gsub(out, "%s+$", "")
+	return if out == "" then name else out
+end
+
+function PanelModels.podShort(name: string): string
+	local out = string.gsub(name, "%s+Pod$", "")
+	return if out == "" then name else out
 end
 
 return PanelModels

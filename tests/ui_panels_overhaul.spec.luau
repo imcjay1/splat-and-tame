@@ -274,4 +274,12 @@ t.test("island header uses the first two palette colours", function()
 	t.eq((PM.islandHeader(nil)), nil)
 end)
 
+t.test("short labels: shop titles drop the bracket, pods drop the word Pod", function()
+	t.eq(PM.shortTitle("Luck Boost (30 min)"), "Luck Boost")
+	t.eq(PM.shortTitle("2x Coins"), "2x Coins")
+	t.eq(PM.podShort("Candy Pod"), "Candy")
+	t.eq(PM.podShort("Prism Pod"), "Prism")
+	t.eq(PM.podShort("Pod"), "Pod")
+end)
+
 return t.finish()
