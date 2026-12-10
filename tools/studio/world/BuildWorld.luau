@@ -29,7 +29,7 @@ end
 local counts = { parts = 0 }
 
 -- Place one JSON prop at an anchor CFrame (front -Z of the prop faces the anchor's -Z).
-local function place(name: string, anchor: CFrame, parent: Instance, solid: boolean): Model?
+local function place(name: string, anchor: CFrame, parent: Instance, solid: boolean | (any) -> boolean): Model?
 	local data = art(name)
 	if not data then
 		return nil
@@ -44,9 +44,13 @@ local function place(name: string, anchor: CFrame, parent: Instance, solid: bool
 		p.CFrame = anchor * CFrame.new(b.offset[1], b.offset[2], b.offset[3])
 		p.Color = Color3.fromHex(string.sub(b.colour, 2))
 		p.Material = if b.material == "Neon" then Enum.Material.Neon else Enum.Material.SmoothPlastic
+		-- big Neon tops on the upgrade stands bloom out the screen up close (Test 1): keep Neon for small accents only
+		if b.material == "Neon" and string.find(name, "^UpgradeStand") and b.size[1] * b.size[3] >= 4 then
+			p.Material = Enum.Material.SmoothPlastic
+		end
 		p.TopSurface = Enum.SurfaceType.Smooth
 		p.BottomSurface = Enum.SurfaceType.Smooth
-		p.CanCollide = solid
+		p.CanCollide = if type(solid) == "function" then solid(b) else solid
 		p.CanTouch = false
 		p.CanQuery = false -- shots, spawn raycasts and aim never hit art
 		p.CastShadow = b.size[1] * b.size[2] * b.size[3] > 1
@@ -157,7 +161,8 @@ local function buildPlot(plot: Model)
 
 	local pen = plot:FindFirstChild("Pen") :: BasePart?
 	if pen then
-		place("PenFence", facing(pen.Position - Vector3.new(0, pen.Size.Y / 2, 0), centre), f, true)
+		-- walk-through fence: its corner sits on the spawn-to-bridge walk and snagged players (Test 1 re-test)
+		place("PenFence", facing(pen.Position - Vector3.new(0, pen.Size.Y / 2, 0), centre), f, false)
 	end
 	local bridge = plot:FindFirstChild("Bridge") :: BasePart?
 	if bridge then
@@ -166,7 +171,10 @@ local function buildPlot(plot: Model)
 		if bridge.Size.X > bridge.Size.Z then
 			cf *= CFrame.Angles(0, math.rad(90), 0)
 		end
-		place("Bridge", cf, f, true)
+		-- planks stay solid, rails and posts are walk-through so nobody sticks on a post; the grey-box deck still holds you
+		place("Bridge", cf, f, function(b)
+			return b.size[2] <= 1.2
+		end)
 	end
 	local stands = plot:FindFirstChild("Stands")
 	if stands then
@@ -235,6 +243,39 @@ function Build.run(): string
 	end
 	buildClouds()
 	return "BuildWorld: " .. counts.parts .. " parts"
+end
+
+-- Incremental: (re)place only the island floor scatter and the Daily Gift chests, leaving the rest of the Art alone.
+function Build.floorsAndChests(): string
+	assert(not RunService:IsRunning(), "BuildWorld runs in Edit mode only")
+	counts.parts = 0
+	for _, isl in workspace.Islands:GetChildren() do
+		local ground = isl:FindFirstChild("Ground") :: BasePart?
+		local f = isl:FindFirstChild("Art")
+		if ground and f then
+			local old = f:FindFirstChild(isl.Name .. "Floor")
+			if old then
+				old:Destroy()
+			end
+			if art(isl.Name .. "Floor") then
+				place(isl.Name .. "Floor", top(ground), f, false)
+			end
+		end
+	end
+	for _, plot in workspace.Plots:GetChildren() do
+		local f = plot:FindFirstChild("Art")
+		local ground = plot:FindFirstChild("Ground") :: BasePart?
+		local gift = plot:FindFirstChild("DailyGift")
+		local base = gift and gift:FindFirstChild("Base") :: BasePart?
+		if f and ground and base then
+			local old = f:FindFirstChild("GiftChest")
+			if old then
+				old:Destroy()
+			end
+			place("GiftChest", facing(base.Position - Vector3.new(0, base.Size.Y / 2, 0), ground.Position), f, true)
+		end
+	end
+	return "floors and chests: " .. counts.parts .. " parts"
 end
 
 function Build.clear(): string
