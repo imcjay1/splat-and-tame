@@ -171,15 +171,28 @@ def upgrade_stand(accent="#FFD166", base="#8A6A4A", stone="#F0EADC", dark="#5A46
     g.box(-2, 2, 4, 7, 2, 3, "#FFF6E4")
     return g.boxes()
 
-def gift_chest(wood="#C98350", wood2="#8E5A34", gold="#FFC93C", ribbon="#FF4FA3"):
-    """6x6x3 base then a chest on top. Neon glow rim on the base front."""
-    g = Grid()
-    g.box(-3, 3, 0, 1, -3, 3, "#5A4634"); g.box(-3, 3, 1, 3, -3, 3, "#F0EADC"); g.box(-3, 3, 2, 3, -3, -2, "#FFE9A8", "Neon")
-    g.box(-2, 2, 3, 4, -2, 2, wood2); g.box(-2, 2, 4, 7, -2, 2, wood)
-    g.box(-1, 1, 7, 8, -1, 1, wood); g.box(-2, 2, 7, 8, -2, -1, wood); g.box(-2, 2, 7, 8, 1, 2, wood)
-    for x in (-2, 1): g.box(x, x + 1, 3, 8, -2, 2, gold)
-    g.box(-1, 1, 4, 6, -3, -2, gold)
-    g.box(-1, 1, 8, 10, -1, 1, ribbon); g.box(-3, -1, 8, 9, -1, 1, ribbon); g.box(1, 3, 8, 9, -1, 1, ribbon); g.box(-1, 1, 10, 11, -1, 1, "#FFFFFF", "Neon")
+def gift_chest(wood="#B8733F", wood2="#E89A00", gold="#FFC93C", gold2="#E89A00", lid="#D9783A"):
+    """6x6x3 base then a treasure chest on top (front -Z): wooden body, barrel-domed lid hinged at the back, two gold bands over body and lid,
+    a gold plinth and rim, a gold lock plate with a keyhole on the front, and a few coins on the base. Half-stud grid."""
+    g = Grid((0.5, 0.5, 0.5))
+    g.box(-3, 3, 0, 1, -3, 3, "#5A4634"); g.box(-3, 3, 1, 3, -3, 3, "#F0EADC"); g.box(-3, 3, 2, 3, -3, -2.5, "#FFE9A8", "Neon")
+    # body and plinth
+    g.box(-2.5, 2.5, 3, 3.5, -2, 2, wood2); g.box(-2.5, 2.5, 3.5, 6, -2, 2, wood)
+    # domed lid: stepped barrel profile in Y-Z, running along X
+    for (y0, y1, zh) in ((6, 6.5, 2.0), (6.5, 7.5, 2.0), (7.5, 8.0, 1.5), (8.0, 8.5, 1.0)):
+        g.box(-2.5, 2.5, y0, y1, -zh, zh, lid if y0 > 6 else gold)               # y 6..6.5 is the gold rim where lid meets body
+    # gold bands: wrap the body and the dome, standing half a stud proud
+    for x0 in (-2.0, 1.5):
+        g.box(x0, x0 + 0.5, 3.5, 6, -2.5, -2, gold); g.box(x0, x0 + 0.5, 3.5, 6, 2, 2.5, gold)
+        for (y0, y1, zh) in ((6, 7.5, 2.5), (7.5, 8.0, 2.0), (8.0, 8.5, 1.5), (8.5, 9.0, 1.0)):
+            g.box(x0, x0 + 0.5, y0, y1, -zh, -zh + 0.5, gold); g.box(x0, x0 + 0.5, y0, y1, zh - 0.5, zh, gold)
+        g.box(x0, x0 + 0.5, 8.5, 9.0, -1.0, 1.0, gold)
+    # lock: plate on the front of the body and lid edge, keyhole, small hasp
+    g.box(-0.5, 0.5, 5, 7, -2.5, -2, gold)
+    g.box(-1.0, 1.0, 5.5, 6.5, -3.0, -2.5, gold2); g.box(-0.5, 0.0, 5.5, 6.0, -3.0, -2.5, "#2A1A10")
+    # coins on the base
+    for (x, z) in ((-3.0, -3.0), (2.0, -3.0), (2.0, 2.0)): g.box(x, x + 1.0, 3, 3.5, z, z + 1.0, gold)
+    g.box(-1, 1, 8.5, 9, -0.5, 0.5, "#FFF6D0", "Neon")                         # glint along the top of the dome
     return g.boxes()
 
 def rebirth_shrine(stone="#E4DFF5", dark="#6B5E9A", glow="#C9B6FF"):
