@@ -122,12 +122,12 @@ function FxMath.selectAuras(cands: { AuraCandidate }, maxActive: number, maxDist
 end
 
 ---------------------------------------------------------------- rare accents (Mythic, Secret)
--- Particle rate scale: 25% on low graphics quality (Roblox levels 1..3), 50% with the lowEffects
--- setting, whichever is lower. qualityLevel 0 or nil (unknown) counts as normal.
+-- Particle rate scale: 25% on low graphics quality (Roblox levels 1..3), 30% with the lowEffects
+-- setting (EmitterBudget.LOW_SCALE; the checklist asks for 40% or less), whichever is lower. qualityLevel 0 or nil (unknown) counts as normal.
 function FxMath.rateScale(lowEffects: boolean, qualityLevel: number?): number
 	local scale = 1
 	if lowEffects then
-		scale = 0.5
+		scale = 0.3
 	end
 	if qualityLevel and qualityLevel >= 1 and qualityLevel <= 3 then
 		scale = math.min(scale, 0.25)

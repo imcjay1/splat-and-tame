@@ -59,6 +59,7 @@ local function build(part: Part)
 	local size = math.max(part.Size.X, 1)
 	-- slow swirl locked to the bubble
 	local swirl = Instance.new("ParticleEmitter")
+	swirl:SetAttribute("FxOwned", true) -- not a baked template effect: CreatureFx leaves it alone
 	swirl.Name = "BubbleSwirl"
 	FxSettings.texture(swirl, FxAssets.vfx_bubble_swirl)
 	swirl.Rate = 3
@@ -72,6 +73,7 @@ local function build(part: Part)
 
 	-- rim sparkle
 	local rim = Instance.new("ParticleEmitter")
+	rim:SetAttribute("FxOwned", true) -- not a baked template effect: CreatureFx leaves it alone
 	rim.Name = "BubbleRimSparkle"
 	FxSettings.texture(rim, FxAssets.sparkle_4pt)
 	rim.Rate = if low then 8 else 20
@@ -86,6 +88,7 @@ local function build(part: Part)
 
 	-- suck-in: a one-off ring of sparkles on the bubble surface drawn inward to the creature
 	local suck = Instance.new("ParticleEmitter")
+	suck:SetAttribute("FxOwned", true) -- not a baked template effect: CreatureFx leaves it alone
 	suck.Name = "BubbleSuckIn"
 	FxSettings.texture(suck, FxAssets.sparkle_4pt)
 	suck.Rate = 0
@@ -109,6 +112,7 @@ local function build(part: Part)
 		a1.Position = Vector3.new(0, -size * 0.3, 0)
 		a1.Parent = part
 		local tr = Instance.new("Trail")
+		tr:SetAttribute("FxOwned", true) -- not a baked template effect: CreatureFx leaves it alone
 		tr.Name = "BubbleTrail"
 		tr.Attachment0 = a0
 		tr.Attachment1 = a1
@@ -122,6 +126,7 @@ local function build(part: Part)
 		b.trail = tr
 	end
 	local stream = Instance.new("ParticleEmitter")
+	stream:SetAttribute("FxOwned", true) -- not a baked template effect: CreatureFx leaves it alone
 	stream.Name = "BubbleStream"
 	FxSettings.texture(stream, FxAssets.sparkle_4pt)
 	stream.Rate = if low then 12 else 30
