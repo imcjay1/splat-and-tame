@@ -186,10 +186,17 @@ def recolour_with_pattern(mesh, base_by_part, default, accent, contrast, pattern
 
 # ------------------------------------------------------------------ add-on objects
 
+def material_kind(name):
+    return "Glass" if ("Glass" in name) else ""
+
 def _material(name, hexcol, neon):
     m = bpy.data.materials.new(name); m.use_nodes = True
     b = m.node_tree.nodes["Principled BSDF"]; c = (*hex_to_rgb(hexcol), 1.0)
     b.inputs["Base Color"].default_value = c; b.inputs["Roughness"].default_value = 0.7 if not neon else 0.4
+    if hexcol and material_kind(name) == "Glass":
+        b.inputs["Alpha"].default_value = 0.65
+        try: m.surface_render_method = "BLENDED"
+        except Exception: pass
     if neon:
         dk = tuple(x*0.55 for x in c[:3]) + (1.0,)  # dim base so emission does not blow out to white
         b.inputs["Base Color"].default_value = dk
@@ -213,8 +220,9 @@ def make_addon(name, cells, v, o, colour, material, arm, parent_group, size_mul=
 def free_cube_addon(name, centres_vox, size_vox, v, o, colour, material, arm, parent_group):
     """Cubes that are not on the grid (floating motes, thin tufts). centres_vox: [(x,y,z)] voxel units; size_vox: (sx,sy,sz)."""
     bm = bmesh.new()
-    for cx, cy, cz in centres_vox:
-        bmesh.ops.create_cube(bm, size=1.0, matrix=Matrix.Translation((cx * v + o[0], cy * v + o[1], cz * v + o[2])) @ Matrix.Diagonal((size_vox[0] * v, size_vox[1] * v, size_vox[2] * v, 1.0)))
+    for i, (cx, cy, cz) in enumerate(centres_vox):
+        sz = size_vox[i] if isinstance(size_vox[0], (tuple, list)) else size_vox
+        bmesh.ops.create_cube(bm, size=1.0, matrix=Matrix.Translation((cx * v + o[0], cy * v + o[1], cz * v + o[2])) @ Matrix.Diagonal((sz[0] * v, sz[1] * v, sz[2] * v, 1.0)))
     me = bpy.data.meshes.new(name); bm.to_mesh(me); bm.free()
     obj = bpy.data.objects.new(name, me); bpy.context.scene.collection.objects.link(obj)
     me.materials.append(_material(name + "_mat", colour, material == "Neon"))
