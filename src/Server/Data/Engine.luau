@@ -78,7 +78,7 @@ function Engine.create(deps: Deps)
 			rebirth = L.Costs.rebirthMultiplier(Config.Economy, d.rebirths),
 			doubleCoins = s.passes.DoubleCoins == true,
 			invite = d.boosts.inviteUntil > now,
-			indexBoost = L.IndexSets.totalBoost(d.indexRewards),
+			indexBoost = L.IndexSets.totalBoost(d.indexRewards, Config.Economy.indexSetBoost),
 		}
 	end
 
@@ -545,7 +545,7 @@ function Engine.create(deps: Deps)
 		s.data.indexRewards[islandId] = true
 		touch(s, "indexRewards")
 		emit(s, "IndexRewardClaimed", { islandId = islandId })
-		return ok({ islandId = islandId, boost = L.IndexSets.BOOST_PER_ISLAND })
+		return ok({ islandId = islandId, boost = Config.Economy.indexSetBoost })
 	end
 
 	function E.rebirth(s: Dict, ctx: Dict): ActionResult
@@ -577,6 +577,23 @@ function Engine.create(deps: Deps)
 			s.data.settings[key] = value
 			touch(s, "settings")
 		end
+	end
+
+	------------------------------------------------------------------ dev (Studio only, gated by the runtime)
+	-- Resets a profile in place to a brand-new one (keeps the table identity other roles may hold).
+	function E.devReset(s: Dict, now: number)
+		local fresh = PlayerData.default(now)
+		for k in s.data do
+			s.data[k] = nil
+		end
+		for k, v in fresh do
+			s.data[k] = v
+		end
+		for _, path in { "coins", "rebirths", "upgrades", "islands", "indexRewards", "pen", "index", "pity", "daily", "boosts", "offline", "stats", "settings" } do
+			touch(s, path)
+		end
+		s.shopRestockId = -1
+		emit(s, "CoinsChanged", { coins = 0, delta = 0, reason = "Rebirth" })
 	end
 
 	------------------------------------------------------------------ commerce hooks

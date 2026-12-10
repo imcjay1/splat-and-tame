@@ -135,6 +135,38 @@ local function announceTame(player: Player, result: { [string]: any })
 end
 DataService.announceTame = announceTame
 
+-- Economy logging. PenIncome ticks every second, so batched sources are summed and sent once per
+-- Analytics.Economy.batchSeconds; everything else goes straight through. No-op until Analytics exists.
+local function logEconomy(player: Player, s: Session, p: { [string]: any })
+	local a = analytics()
+	if a == nil or p.delta == 0 then
+		return
+	end
+	if p.delta > 0 and AnalyticsContract.Economy.batchedSources[p.reason] then
+		s.econAcc[p.reason] = (s.econAcc[p.reason] or 0) + p.delta
+		if s.econLast[p.reason] == nil then
+			s.econLast[p.reason] = os.clock()
+		end
+		return
+	end
+	pcall(a.economy, player, p.reason, math.abs(p.delta), p.coins, nil)
+end
+
+local function flushEconomyBatches(player: Player, s: Session, force: boolean)
+	local a = analytics()
+	if a == nil then
+		return
+	end
+	for reason, sum in s.econAcc do
+		local since = s.econLast[reason] or os.clock()
+		if sum > 0 and (force or os.clock() - since >= AnalyticsContract.Economy.batchSeconds) then
+			s.econAcc[reason] = 0
+			s.econLast[reason] = os.clock()
+			pcall(a.economy, player, reason, sum, s.data.coins, nil)
+		end
+	end
+end
+
 local function pushEggShop(player: Player, s: Session)
 	local state = E.eggShopState(s, makeCtx())
 	s.shopRestockId = Logic.EggShop.restockId(os.time(), Config.Eggs.Shop)
@@ -162,6 +194,9 @@ local function flushQueue(player: Player, s: Session)
 		end
 	end
 	for _, e in events do
+		if e.name == "CoinsChanged" then
+			logEconomy(player, s, e.payload)
+		end
 		if e.name == "IslandUnlocked" or e.name == "Rebirth" or e.name == "EggBought" then
 			s.shopDirty = true
 		end
@@ -385,6 +420,8 @@ local function loadProfile(player: Player)
 	s.player = player
 	s.loaded = false
 	s.heldNotifies = {}
+	s.econAcc = {}
+	s.econLast = {}
 	s.snapshotSent = false
 	s.shopDirty = false
 	sessions[player] = s
@@ -427,6 +464,7 @@ local function onPlayerRemoving(player: Player)
 	if s ~= nil and s.loaded then
 		s.leaving = true
 		Events.server:emit(Events.Names.PlayerDataReleasing, { player = player, data = s.data })
+		flushEconomyBatches(player, s, true)
 		saveSession(player, s, true)
 	end
 	sessions[player] = nil
@@ -497,6 +535,7 @@ function DataService.start()
 				if s.loaded and not s.leaving then
 					E.tick(s, ctx, dt)
 					flushQueue(player, s)
+					flushEconomyBatches(player, s, false)
 					Net.fire("CoinsSync", player, s.data.coins, E.incomePerSecond(s, ctx.now), Workspace:GetServerTimeNow())
 					if s.snapshotSent then
 						if Logic.EggShop.restockId(ctx.now, Config.Eggs.Shop) ~= s.shopRestockId then
@@ -669,6 +708,26 @@ end
 -- Extra (not in the contract): Paint Storm is a server-wide luck event owned by whoever runs it.
 function DataService.setPaintStorm(active: boolean)
 	paintStormActive = active
+end
+
+-- Dev only (Studio). Both refuse to run on a live server.
+function DataService.devGrant(player: Player, coins: number)
+	if not RunService:IsStudio() then
+		return
+	end
+	DataService.act(player, function(s, ctx)
+		E.addCoins(s, ctx, coins, "Purchase")
+	end)
+end
+
+function DataService.devReset(player: Player)
+	if not RunService:IsStudio() then
+		return
+	end
+	DataService.act(player, function(s, ctx)
+		E.devReset(s, ctx.now)
+		s.shopDirty = true
+	end)
 end
 
 -- Extra: Engine and context for Handlers and Travel (same role, same folder).
