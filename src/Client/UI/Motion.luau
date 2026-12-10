@@ -1556,12 +1556,15 @@ function Motion.press(btn: GuiButton, opts: { face: GuiObject?, sound: string? }
 	local sound = if o.sound == nil then "uiClick" else o.sound
 	local baseY: number? = nil
 	local held, hovering = false, false
+	-- hover is for a mouse only: on touch a MouseEnter fires on tap and would leave the button lifted
+	local mouseOnly = UserInputService.MouseEnabled and not UserInputService.TouchEnabled
 	local function sink(on: boolean)
 		if baseY == nil then
 			baseY = face.Position.Y.Offset
 		end
 		local p = face.Position
-		local y = (baseY :: number) + (if on then 3 else 0)
+		local lift = if on then 3 elseif hovering and mouseOnly then -2 else 0
+		local y = (baseY :: number) + lift
 		if Motion.isReduced() then
 			face.Position = UDim2.new(p.X.Scale, p.X.Offset, p.Y.Scale, y)
 		else
@@ -1591,7 +1594,7 @@ function Motion.press(btn: GuiButton, opts: { face: GuiObject?, sound: string? }
 		local h = Motion.tween(sc, 0.09, "standard", { Scale = 1.04 })
 		h:onDone(function()
 			if not held then
-				Motion.tween(sc, 0.12, "sine", { Scale = if hovering then 1.03 else 1 })
+				Motion.tween(sc, 0.12, "sine", { Scale = if hovering and mouseOnly then 1.05 else 1 })
 			end
 		end)
 	end
@@ -1613,17 +1616,25 @@ function Motion.press(btn: GuiButton, opts: { face: GuiObject?, sound: string? }
 		end
 	end)
 	btn.MouseEnter:Connect(function()
+		if not mouseOnly then
+			return
+		end
 		hovering = true
 		if not held then
-			scaleTo(1.03, 0.1, "standard")
+			scaleTo(1.05, 0.12, "standard")
+			sink(false)
 		end
 	end)
 	btn.MouseLeave:Connect(function()
+		if not mouseOnly then
+			return
+		end
 		hovering = false
 		if held then
 			release()
 		else
-			scaleTo(1, 0.12, "sine")
+			scaleTo(1, 0.14, "standard")
+			sink(false)
 		end
 	end)
 	if sound ~= "" then

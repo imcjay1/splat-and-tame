@@ -87,6 +87,11 @@ local function buildHeaderLayer(top: number, bottom: number, h: number): CanvasG
 	local filler = Ui.frame({ Name = "Filler", Position = UDim2.new(0, 0, 0, math.floor(h / 2)), Size = UDim2.new(1, 0, 0, h - math.floor(h / 2)), BackgroundColor3 = Ui.rgb(bottom) }, layer)
 	Ui.make("UIGradient", { Color = ColorSequence.new(Ui.rgb(Theme.lerpHex(top, bottom, 0.5)), Ui.rgb(bottom)), Rotation = 90 }, filler)
 	filler.BackgroundColor3 = Color3.new(1, 1, 1)
+	-- paint-drip pattern tiled over the band (art only)
+	local pattern = Ui.slice("panel_header_pattern", { Name = "Pattern", Size = UDim2.new(1, 0, 0, h), ImageTransparency = 0.88, ScaleType = Enum.ScaleType.Tile, TileSize = UDim2.fromOffset(128, 32), ZIndex = 2 }, layer)
+	if pattern then
+		Ui.corner(pattern, Theme.radius.xl)
+	end
 	-- soft highlight along the top, and an ink line under the band
 	local gl = Ui.frame({ Name = "Gloss", BackgroundColor3 = Ui.rgb(0xFFFFFF), Position = UDim2.fromOffset(6, 5), Size = UDim2.new(1, -12, 0, math.floor(h * 0.34)) }, layer)
 	Ui.corner(gl, Theme.radius.normal)

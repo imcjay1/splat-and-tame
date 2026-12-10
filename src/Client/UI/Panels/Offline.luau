@@ -21,7 +21,7 @@ return {
 		Kit.fit(card, Copy.render(Copy.panels.offlineAway, { away = Format.away(m.seconds) }), Kit.type("bodyL"), C.muted, Enum.TextXAlignment.Center, UDim2.new(1, -24, 0, 26), UDim2.fromOffset(12, 14)).ZIndex = 5
 		local row = Ui.make("Frame", { Name = "Amount", BackgroundTransparency = 1, AnchorPoint = Vector2.new(0.5, 0), Position = UDim2.new(0.5, 0, 0, 50), Size = UDim2.fromOffset(0, 60), AutomaticSize = Enum.AutomaticSize.X, ZIndex = 5 }, card)
 		Ui.make("UIListLayout", { FillDirection = Enum.FillDirection.Horizontal, Padding = UDim.new(0, 10), VerticalAlignment = Enum.VerticalAlignment.Center, SortOrder = Enum.SortOrder.LayoutOrder }, row)
-		local coin = Ui.coin(46, row)
+		local coin = Ui.icon("coin_stack", 60, nil, row) -- the stack art (a coin shape until it is uploaded)
 		coin.LayoutOrder = 1
 		local amount = Ui.text({ text = Format.coins(if api.firstRender then 0 else m.coins), size = Kit.type("display"), colour = C.coin, Size = UDim2.fromOffset(0, 60), strokeThickness = Theme.stroke.thick }, row)
 		amount.AutomaticSize = Enum.AutomaticSize.X

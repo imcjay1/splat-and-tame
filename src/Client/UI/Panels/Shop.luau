@@ -83,8 +83,19 @@ local function ribbon(card: Instance, kind: string, animate: boolean, api: any)
 	else
 		top, bottom = Kit.grad("button").top, Kit.grad("button").bottom
 	end
-	Ui.make("UIGradient", { Color = ColorSequence.new(Ui.rgb(top), Ui.rgb(bottom)), Rotation = 0 }, f)
+	local grad = Ui.make("UIGradient", { Color = ColorSequence.new(Ui.rgb(top), Ui.rgb(bottom)), Rotation = 0 }, f)
 	f.BackgroundColor3 = Color3.new(1, 1, 1) -- gradients multiply the fill
+	-- real art: the ribbon image carries the shape and the gradient tints it; the flat rounded rect is dropped
+	local art = Ui.slice("badge_ribbon", { Name = "RibbonArt", Size = UDim2.fromScale(1.2, 1.5), Position = UDim2.fromScale(-0.1, -0.25), ZIndex = 19 }, f)
+	if art then
+		f.BackgroundTransparency = 1
+		for _, d in f:GetChildren() do
+			if d:IsA("UIStroke") or d:IsA("UICorner") then
+				d:Destroy()
+			end
+		end
+		grad.Parent = art
+	end
 	local t = Kit.fit(f, text, Kit.type("label"), C.white, Enum.TextXAlignment.Center, UDim2.new(1, -8, 1, 0), UDim2.fromOffset(4, 0))
 	t.ZIndex = 21
 	if animate and api.firstRender then
