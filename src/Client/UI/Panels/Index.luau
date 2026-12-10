@@ -164,7 +164,7 @@ local function buildCell(grid: Instance, api: any, e: PanelModels.IndexEntry, i:
 	Ui.pill(pip)
 	Ui.stroke(pip, 2, C.ink)
 	if isNew then
-		local nf = Ui.chip({ text = Copy.panels.indexNew, variant = "bad", width = 40, height = 18 }, holder)
+		local nf = Ui.chip({ text = Copy.panels.indexNew, variant = "bad", width = 48, height = 20, pad = 5, size = 12 }, holder)
 		nf.Position = UDim2.fromOffset(-4, -6)
 		nf.ZIndex = 10
 		if api.firstRender then

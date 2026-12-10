@@ -52,16 +52,11 @@ function Goals.current(state: any, ctx: Ctx): Goal
 		return { id = "Tame3", progress = tames / ctx.goalTames }
 	end
 
-	-- first upgrade: every level still at its starting value
-	local bought = false
-	for _, u in upgradesList do
-		if ((state.upgrades and state.upgrades[u.id]) or 1) > 1 then
-			bought = true
-			break
-		end
-	end
+	-- first upgrade: the goal names one stand (the glowing one), so only that upgrade completes it. Buying another
+	-- upgrade first used to tick "Buy Fire Rate" off (QA 10 Dec issue 14).
+	local first = upgradesList[1]
+	local bought = ((state.upgrades and state.upgrades[first.id]) or 1) > 1
 	if not bought then
-		local first = upgradesList[1]
 		return { id = "BuyUpgrade", params = { upgrade = first.displayName }, standUpgradeId = first.id }
 	end
 

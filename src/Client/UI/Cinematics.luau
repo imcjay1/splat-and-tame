@@ -160,10 +160,14 @@ local function ensureGui()
 	ui.cardFace = Ui.gradient(card, Theme.colours.surfaceTop, Theme.colours.panel, 90)
 	ui.cardStroke = Ui.stroke(card, Theme.stroke.heavy, Theme.colours.ink)
 	ui.cardStroke.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
-	Ui.make("UIListLayout", { FillDirection = Enum.FillDirection.Vertical, HorizontalAlignment = Enum.HorizontalAlignment.Center, Padding = UDim.new(0, 2), SortOrder = Enum.SortOrder.LayoutOrder }, card)
-	Ui.make("UIPadding", { PaddingTop = UDim.new(0, 12), PaddingBottom = UDim.new(0, 14), PaddingLeft = UDim.new(0, 10), PaddingRight = UDim.new(0, 10) }, card)
+	-- The list layout lives on an inner Content frame, never on the card itself: Ui.shineLayer (and any other overlay)
+	-- parented into a layout container becomes a list row and inflates it (QA 10 Dec issue 1).
+	local content = Ui.make("Frame", { Name = "Content", BackgroundTransparency = 1, BorderSizePixel = 0, AutomaticSize = Enum.AutomaticSize.Y, Size = UDim2.fromScale(1, 0), Active = false }, card)
+	Ui.make("UIListLayout", { FillDirection = Enum.FillDirection.Vertical, HorizontalAlignment = Enum.HorizontalAlignment.Center, Padding = UDim.new(0, 2), SortOrder = Enum.SortOrder.LayoutOrder }, content)
+	Ui.make("UIPadding", { PaddingTop = UDim.new(0, 12), PaddingBottom = UDim.new(0, 14), PaddingLeft = UDim.new(0, 10), PaddingRight = UDim.new(0, 10) }, content)
+	ui.cardContent = content
 	local function row(name: string, order: number, h: number, size: number): TextLabel
-		local l = Ui.text({ text = "", Name = name, size = size, Size = UDim2.new(1, 0, 0, h), strokeThickness = 3 }, card)
+		local l = Ui.text({ text = "", Name = name, size = size, Size = UDim2.new(1, 0, 0, h), strokeThickness = 3 }, content)
 		l.LayoutOrder = order
 		l.TextScaled = true
 		Ui.make("UITextSizeConstraint", { MaxTextSize = size, MinTextSize = 11 }, l)
@@ -171,11 +175,11 @@ local function ensureGui()
 	end
 	ui.card = card
 	-- icon box: the icon sits inside a fixed holder so Motion.pop scales it from its centre
-	local iconBox = Ui.make("Frame", { Name = "IconBox", BackgroundTransparency = 1, Size = UDim2.fromOffset(120, 120), LayoutOrder = 0, Visible = false }, card)
+	local iconBox = Ui.make("Frame", { Name = "IconBox", BackgroundTransparency = 1, Size = UDim2.fromOffset(120, 120), LayoutOrder = 0, Visible = false }, content)
 	ui.cardIconBox = iconBox
 	ui.cardIcon = Ui.make("ImageLabel", { Name = "Icon", BackgroundTransparency = 1, BorderSizePixel = 0, ScaleType = Enum.ScaleType.Fit, Size = UDim2.fromScale(1, 1), AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5) }, iconBox)
 	-- tier word: ink stroke, gradient fill and a dark plate, so SECRET reads on the dark card (QA test 2 issue 7)
-	ui.tierWord = TierWord.build(card, { Name = "Tier", size = 26, Size = UDim2.new(1, 0, 0, 40), LayoutOrder = 1 })
+	ui.tierWord = TierWord.build(content, { Name = "Tier", size = 26, Size = UDim2.new(1, 0, 0, 40), LayoutOrder = 1 })
 	ui.tier = ui.tierWord.label
 	ui.name = row("Name", 2, 44, 40)
 	ui.finish = row("Finish", 3, 24, 22)
@@ -320,6 +324,18 @@ local function confettiPalette(rank: number, rarityId: string): { number }
 	return { Theme.grad.good.top, 0xFFFFFF }
 end
 
+-- Drops every shine layer a previous reveal left on or beside the card, so each reveal starts from a clean card.
+local function resetCardShine()
+	for _, host in { ui.card, ui.cardHolder } do
+		for _, c in host:GetChildren() do
+			if string.sub(c.Name, 1, 10) == "ShineLayer" then
+				c:Destroy()
+			end
+		end
+	end
+	ui.card.Size = UDim2.fromScale(1, 0)
+end
+
 local function setCard(result: any, rarity: any, plan: any, preset: Celebration.Preset)
 	local def = Config.CreatureById[result.creatureId]
 	local finish = Config.FinishById[result.finish]
@@ -393,6 +409,7 @@ local function setCard(result: any, rarity: any, plan: any, preset: Celebration.
 		end
 	end
 	ui.card.GroupTransparency = 0
+	resetCardShine()
 end
 
 local function runOne(item: CinematicQueue.Item)
@@ -413,6 +430,13 @@ local function runOne(item: CinematicQueue.Item)
 		repeatTame = result.isNewToIndex == false, skipSetting = settings.skipCinematics == true,
 		lowEffects = lowEffects, quick = item.quick, reduced = reduced,
 	})
+	-- celebrations draw below the coins pill and the first toast rows
+	local safeTop = 0
+	do
+		local sz = g.AbsoluteSize
+		local info = Layout.compute(sz.X, sz.Y, UserInputService.TouchEnabled, nil)
+		safeTop = Layout.celebrationTop(Layout.hud(info, Hud.buttonCount()), 2)
+	end
 	local preset = Celebration.forRank(rarity.rank, { lowEffects = lowEffects, reduced = reduced, isFirst = isFirst })
 	if plan.id == "Card" then
 		-- skip setting or a backed-up queue: the short card only, no extras
@@ -580,6 +604,7 @@ local function runOne(item: CinematicQueue.Item)
 			bolt.Visible = false
 		end
 		Motion.cancelAll(ui.card)
+		resetCardShine()
 	end
 	activeCleanup = cleanup
 
@@ -732,10 +757,16 @@ local function runOne(item: CinematicQueue.Item)
 			-- a pen copy appears elsewhere: only follow it when we have nothing better than the fallback
 			local pens = Workspace:FindFirstChild(World.Folders.PenCreatures)
 			local inPen = pens ~= nil and model:IsDescendantOf(pens)
+			local cf, size = model:GetBoundingBox()
 			if not (inPen and havePivot) then
-				local cf, size = model:GetBoundingBox()
 				pivot, modelSize, havePivot = cf.Position, size, true
 				extent = math.max(size.X, size.Y, size.Z)
+			elseif inPen then
+				-- The pen copy is the revealed creature; the snapshot was whatever stood in the aim (a Puff Bun for a
+				-- Halo Ram). Keep the pivot, but frame from the revealed model's own box (QA 10 Dec issue 5).
+				local sx, sy, sz = CameraRig.revealedSize(modelSize.X, modelSize.Y, modelSize.Z, size.X, size.Y, size.Z)
+				modelSize = Vector3.new(sx, sy, sz)
+				extent = math.max(sx, sy, sz)
 			end
 		end
 		-- slow motion for the creature's own animation and FX (spec 6.6); none in reduced motion
@@ -912,7 +943,8 @@ local function runOne(item: CinematicQueue.Item)
 		ui.cardScale.Scale = pose.scale
 		local cw = Layout.cardWidth(screen.X, screen.Y) / scale
 		ui.cardHolder.Size = UDim2.fromOffset(cw, 0)
-		ui.cardHolder.Position = UDim2.new(0.5, 0, if big then 0.70 else 0.30, pose.dy)
+		local centreY = if big then 0.70 * vh else math.max(0.30 * vh, safeTop + ui.cardHolder.AbsoluteSize.Y / scale / 2 + 4)
+		ui.cardHolder.Position = UDim2.fromOffset(vw / 2, centreY + pose.dy)
 		-- tier word slam on the card (Legendary) and the row stagger (Mythic, Secret: 60 ms apart)
 		if slamStart and preset.tierSlam and not (plan.id == "Mythic" or plan.id == "Secret") then
 			local sc, shake = CinematicFx.slam(t - slamStart, 2, 0.18, preset.slamShake, reduced)

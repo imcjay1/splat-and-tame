@@ -12,7 +12,8 @@ local Ui: any = require(script.Parent.Parent.UiKit)
 
 local C = Theme.colours :: any
 local celebrating = false -- input on the tile is ignored while the celebration plays
-local TOP_PAD = 10 -- room above the track for the lifted "today" tile
+local TOP_PAD = 20 -- room above the track for the lifted "today" tile and its glow ring
+local SIDE_PAD = 20 -- room left and right so the ring is not clipped by the content edge (QA 10 Dec issue 12)
 
 local function amountText(d: any, api: any): string
 	if d.kind == "Coins" then
@@ -21,7 +22,7 @@ local function amountText(d: any, api: any): string
 		return Copy.render(Copy.panels.dailyLuckShort, { minutes = d.minutes or 0 })
 	end
 	local egg = if d.eggId then api.config.EggById[d.eggId] else nil
-	return if egg then egg.displayName else "Pod"
+	return if egg then PanelModels.podShort(egg.displayName) else "Pod"
 end
 
 local function iconKey(d: any): string
@@ -39,7 +40,7 @@ local function buildTile(canvas: Instance, api: any, d: any, t: any): TileRef
 	local today = status == "today"
 	local y = t.y + TOP_PAD - (if today then 6 else 0)
 	local holder, face = Ui.surface({
-		Name = "Day" .. d.day, Size = UDim2.fromOffset(t.w, t.h), Position = UDim2.fromOffset(t.x, y), ZIndex = 3,
+		Name = "Day" .. d.day, Size = UDim2.fromOffset(t.w, t.h), Position = UDim2.fromOffset(t.x + SIDE_PAD, y), ZIndex = 3,
 		fill = if today then "gold" elseif status == "claimed" then "card" else "sunk",
 		radius = Theme.radius.large, elevation = if today then 3 else 1, stroke = Theme.stroke.normal,
 	}, canvas)
@@ -161,15 +162,15 @@ return {
 	render = function(content: Instance, api: any, _args: any)
 		local state = api.state()
 		local m = PanelModels.daily(state, api.config.Economy.dailyGift, os.time(), state.incomePerSecond or 0)
-		local tiles, canvasH = PanelModels.dailyTiles(api.form, api.landscape, api.contentW)
-		local canvas = Ui.make("Frame", { Name = "Track", BackgroundTransparency = 1, Size = UDim2.new(1, 0, 0, canvasH + TOP_PAD + 6), LayoutOrder = 1 }, content)
+		local tiles, canvasH = PanelModels.dailyTiles(api.form, api.landscape, api.contentW - 2 * SIDE_PAD)
+		local canvas = Ui.make("Frame", { Name = "Track", BackgroundTransparency = 1, Size = UDim2.new(1, 0, 0, canvasH + TOP_PAD + 16), LayoutOrder = 1, ClipsDescendants = false }, content)
 		local items: { GuiObject } = {}
 
 		-- dotted path behind the tiles; the part up to the last claimed day is filled
 		local dots: { any } = {}
 		for _, dm in PanelModels.pathDots(tiles) do
 			local filled = PanelModels.segmentFilled(m.days, dm.segment)
-			local f = Ui.frame({ Name = "Dot", AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromOffset(dm.x, dm.y + TOP_PAD), Size = UDim2.fromOffset(4, 4), BackgroundColor3 = Ui.rgb(if filled then Kit.grad("good").bottom else C.sunk), ZIndex = 2 }, canvas)
+			local f = Ui.frame({ Name = "Dot", AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromOffset(dm.x + SIDE_PAD, dm.y + TOP_PAD), Size = UDim2.fromOffset(5, 5), BackgroundColor3 = Ui.rgb(if filled then Kit.grad("good").bottom else C.sunk), ZIndex = 2 }, canvas)
 			Ui.pill(f)
 			table.insert(dots, { frame = f, model = dm })
 		end

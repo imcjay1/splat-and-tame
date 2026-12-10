@@ -117,6 +117,26 @@ local function screenCentre(obj: GuiObject): Vector2
 	return obj.AbsolutePosition + obj.AbsoluteSize / 2
 end
 
+-- HUD float text: on the HUD float layer (under open panels) and never while the HUD is hidden (cinematics).
+local function hudFloat(at: Vector2, text: string, colour: number, down: boolean?)
+	if hudHidden then
+		return
+	end
+	Motion.floatText(at, text, colour, { hud = true, down = down })
+end
+
+-- Where coin floats spawn: just under the coins pill (or under the income sub-pill when it shows), clear of the
+-- amount, drifting down. Never over the number (QA 10 Dec issue 7).
+local function belowCoins(): Vector2
+	local pill = els.pill
+	local bottom = pill.AbsolutePosition.Y + pill.AbsoluteSize.Y
+	local inc = els.incomeHolder
+	if inc and inc.Visible then
+		bottom = math.max(bottom, inc.AbsolutePosition.Y + inc.AbsoluteSize.Y)
+	end
+	return Vector2.new(pill.AbsolutePosition.X + pill.AbsoluteSize.X / 2, bottom + 14)
+end
+
 local function form(): string
 	return if layoutInfo then layoutInfo.form else "phone"
 end
@@ -606,7 +626,7 @@ local function refreshGoal()
 		return
 	end
 	local next = Goals.current(state, goalCtx())
-	local changed = next.id ~= goal.id or (next.params and goal.params and (next.params :: any).island ~= (goal.params :: any).island)
+	local changed = not goalInitialised or next.id ~= goal.id or (next.params and goal.params and (next.params :: any).island ~= (goal.params :: any).island)
 	goal = next
 	if changed then
 		local firstShow = not goalInitialised
@@ -680,7 +700,7 @@ local function refreshPen()
 	els.penFull = v.full
 	if lastPenCount ~= nil and v.count > lastPenCount then
 		Motion.punch(els.penHolder, 0.1)
-		Motion.floatText(screenCentre(els.penHolder), "+1", Theme.grad.good.top)
+		hudFloat(screenCentre(els.penHolder), "+1", Theme.grad.good.top)
 	end
 	lastPenCount = v.count
 end
@@ -793,8 +813,7 @@ local function startRoll(kind: string, target: number)
 	local from = coinDisplay.shown
 	if kind == "spend" then
 		flashAmount(Theme.grad.bad.top)
-		local p = screenCentre(els.pill)
-		Motion.floatText(p, "-" .. Format.coins(from - target), Theme.grad.bad.top, { down = true })
+		hudFloat(belowCoins(), "-" .. Format.coins(from - target), Theme.grad.bad.top, true)
 	end
 	if kind == "gain" then
 		-- a big haul also kicks the coin icon; a huge one floats the amount too
@@ -803,7 +822,7 @@ local function startRoll(kind: string, target: number)
 			local sc = Motion.scaleOf(els.coinIcon)
 			sc.Scale = if tier == "huge" then 1.45 else 1.28
 			Motion.spring(sc, "Scale", 1, "wobble")
-			Motion.floatText(screenCentre(els.pill), "+" .. Format.coins(target - from), Theme.grad.coin.top, {})
+			hudFloat(belowCoins(), "+" .. Format.coins(target - from), Theme.grad.coin.top, true)
 		end
 	end
 	local h = Motion.countTo(els.amount, from, target, if kind == "spend" then 0.35 else nil, Format.coins)
@@ -836,7 +855,7 @@ local function updateCoins(dt: number)
 		-- passive pen income: gather the ticks and float a small "+N" over the pill every few seconds
 		local n = HudModel.stepIncomeFloat(incomeFloat, math.max(target - before, 0), dt, 3)
 		if n and not hudHidden and not rolling then
-			Motion.floatText(screenCentre(els.pill) + Vector2.new(0, els.pill.AbsoluteSize.Y * 0.5), "+" .. Format.coins(n), Theme.grad.good.top, {})
+			hudFloat(belowCoins(), "+" .. Format.coins(n), Theme.grad.good.top, true)
 		end
 	end
 	if change == "gain" or change == "spend" then
@@ -876,7 +895,19 @@ local function showMeter(on: boolean)
 	end
 end
 
+-- The creature's head billboard shows paint progress, so the HUD bar (which sat across the avatar's torso, QA 10 Dec
+-- issue 6) is retired. The block stays built, hidden, so the layout and tests keep their shape.
+Hud.PAINT_METER = false
+
 local function updateMeter(dt: number)
+	if not Hud.PAINT_METER then
+		if els.meterShown then
+			showMeter(false)
+		end
+		els.meterBlock.group.Visible = false
+		els.meterTarget = nil
+		return
+	end
 	local target = BlasterLink.getAimTarget()
 	local paint: number? = nil
 	if target then
@@ -972,7 +1003,7 @@ function Hud.init(root: Instance)
 		end
 		if rate > lastIncome and lastIncome > 0 then
 			Motion.punch(els.incomeHolder, 0.12)
-			Motion.floatText(screenCentre(els.incomeHolder), Copy.render(Copy.hud.incomeShort, { rate = Format.rate(rate - lastIncome) }), Theme.grad.good.top)
+			hudFloat(belowCoins(), Copy.render(Copy.hud.incomeShort, { rate = Format.rate(rate - lastIncome) }), Theme.grad.good.top, true)
 		end
 		lastIncome = rate
 	end

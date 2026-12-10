@@ -63,4 +63,13 @@ t.test("orbit offset is on a circle of the given radius", function()
 	end
 end)
 
+t.test("framing uses the revealed creature's box, not the one it replaced", function()
+	local CR = require("../src/Client/UI/CameraRig")
+	local x, y, z = CR.revealedSize(1, 1, 1, 4.9, 8.9, 7)
+	t.eq(x, 4.9); t.eq(y, 8.9); t.eq(z, 7)
+	local a, b, c = CR.revealedSize(1, 1, 1, nil, nil, nil)
+	t.eq(a, 1); t.eq(b, 1); t.eq(c, 1)
+	t.eq((CR.revealedSize(2, 2, 2, 0, 5, 5)), 2)
+end)
+
 return t.finish()

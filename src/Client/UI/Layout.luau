@@ -209,6 +209,14 @@ function Layout.hud(info: Info, buttonCount: number): Hud
 	}
 end
 
+-- Safe area for celebrations (tier card, unlock ribbon): the design-px y below which they may draw. Clears the coins
+-- pill with its income sub-pill and the first `toastRows` toast rows (QA 10 Dec issue 8). Pure.
+function Layout.celebrationTop(h: Hud, toastRows: number?): number
+	local rows = math.clamp(toastRows or 2, 0, h.toastRows)
+	local toastsBottom = h.toasts.y + (if rows > 0 then rows * 52 + (rows - 1) * 6 else 0)
+	return math.max(h.coins.y + h.coins.h + 10, if rows > 0 then toastsBottom + 8 else 0)
+end
+
 -- Billboard size factor for upgrade stands by camera distance (studs). Screen size shrinks slowly with
 -- distance (square-root falloff) so a board is still readable at 30 studs on a phone. Pure.
 -- Grid cell of side button i (1-based). One column: straight down. Several columns: fill row by row, and push the

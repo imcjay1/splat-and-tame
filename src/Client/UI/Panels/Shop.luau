@@ -155,7 +155,7 @@ local function productCard(parent: Instance, api: any, row: any, order: number, 
 	-- the ribbon sits at the top-right: keep the name clear of it
 	local ribbonW = if row.ribbon then (if row.ribbon == "best" then 100 else 118) else 0
 	local nameSize = if twoCol then Kit.type("heading") else Kit.type("title")
-	local n = Kit.fit(card, row.name, nameSize, C.white, Enum.TextXAlignment.Left, UDim2.fromOffset(math.max(60, textW), 30), UDim2.fromOffset(textX, if twoCol then 12 else 10))
+	local n = Kit.fit(card, PanelModels.shortTitle(row.name), nameSize, C.white, Enum.TextXAlignment.Left, UDim2.fromOffset(math.max(60, textW), 30), UDim2.fromOffset(textX, if twoCol then 12 else 10))
 	n.ZIndex = 6
 	if row.ribbon and not twoCol then
 		n.Size = UDim2.fromOffset(math.max(60, textW - ribbonW), 30)

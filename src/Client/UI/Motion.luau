@@ -59,10 +59,12 @@ end
 ------------------------------------------------------------------------ settings
 local settings = { reduced = false, low = false }
 local fxLayer: GuiObject? = nil
+local hudFxLayer: GuiObject? = nil -- HUD floats live here: above the HUD, under open panels, toasts and cinematics
 local getLayout: (() -> any)? = nil
 
-function Motion.init(opts: { fxLayer: GuiObject, getLayout: () -> any })
+function Motion.init(opts: { fxLayer: GuiObject, hudFxLayer: GuiObject?, getLayout: () -> any })
 	fxLayer = opts.fxLayer
+	hudFxLayer = opts.hudFxLayer
 	getLayout = opts.getLayout
 end
 
@@ -1059,8 +1061,9 @@ local floatPool: { TextLabel } = {}
 local floatBusy = 0
 local FLOAT_MAX = 8
 
-function Motion.floatText(at: Vector2, text: string, colour: number, opts: { size: number?, down: boolean? }?)
-	local fx = fxLayer
+-- opts.hud draws on the HUD float layer (under panels) instead of the top-most fx layer.
+function Motion.floatText(at: Vector2, text: string, colour: number, opts: { size: number?, down: boolean?, hud: boolean? }?)
+	local fx = if opts and opts.hud and hudFxLayer then hudFxLayer else fxLayer
 	if not fx or floatBusy >= FLOAT_MAX then
 		return
 	end
@@ -1088,7 +1091,7 @@ function Motion.floatText(at: Vector2, text: string, colour: number, opts: { siz
 	label.TextTransparency = 0
 	local stroke: UIStroke = label:FindFirstChildOfClass("UIStroke") :: UIStroke
 	stroke.Transparency = 0
-	local p = fxLocal(at)
+	local p = at - fx.AbsolutePosition
 	label.Position = UDim2.fromOffset(p.X, p.Y)
 	label.Parent = fx
 	local h = newHandle(nil, true)
@@ -1243,6 +1246,9 @@ function Motion.shine(frame: GuiObject, opts: { period: number?, angle: number?,
 		return doneHandle()
 	end
 	local layer: any = Ui().shineLayer(frame)
+	if not layer then
+		return doneHandle() -- no safe place for the overlay (face and parent both lay out children)
+	end
 	local grad: UIGradient = layer.Shine.ShineGradient
 	grad.Rotation = o.angle or Theme.recipes.shine.rotation
 	local from, to = Theme.recipes.shine.from, Theme.recipes.shine.to

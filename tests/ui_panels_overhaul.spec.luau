@@ -274,4 +274,19 @@ t.test("island header uses the first two palette colours", function()
 	t.eq((PM.islandHeader(nil)), nil)
 end)
 
+t.test("short labels: shop titles drop the bracket, pods drop the word Pod", function()
+	t.eq(PM.shortTitle("Luck Boost (30 min)"), "Luck Boost")
+	t.eq(PM.shortTitle("2x Coins"), "2x Coins")
+	t.eq(PM.podShort("Candy Pod"), "Candy")
+	t.eq(PM.podShort("Prism Pod"), "Prism")
+	t.eq(PM.podShort("Pod"), "Pod")
+end)
+
+t.test("pod icons take their island's colour, never plain white", function()
+	local isl = { Candy = { palette = { 0xFF8FC7, 0x8FF0D0 } } }
+	t.eq(PM.podTint("Candy", isl, 0x123456), 0xFF8FC7)
+	t.eq(PM.podTint("Nowhere", isl, 0x123456), 0x123456)
+	t.eq(PM.podTint(nil, isl, 0x123456), 0x123456)
+end)
+
 return t.finish()

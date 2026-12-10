@@ -19,6 +19,7 @@ local FxScreen = require(script.Parent.FxScreen)
 local Motion = require(script.Parent.Motion)
 local Sky = require(script.Parent.Sky)
 local Theme = require(script.Parent.Theme)
+local TierStyle = require(script.Parent.TierStyle)
 local Ui = require(script.Parent.UiKit)
 
 local Banners = {}
@@ -73,8 +74,8 @@ local function skin(b: Pending)
 		oldStroke:Destroy()
 	end
 	faceStroke.Color = Ui.rgb(Theme.colours.ink)
-	local textColour = Theme.colours.white
-	local strokeText = true
+	local textColour = Theme.colours.white -- never a tier `base`: Secret's is near black
+	local strokeText = TierStyle.bannerStroke(b.style) > 0
 	if b.style == "flock" then
 		Ui.gradient(face, Theme.grad.flock.top, Theme.grad.flock.bottom, 90)
 		textColour, strokeText = Theme.colours.inkText, false
@@ -89,7 +90,8 @@ local function skin(b: Pending)
 		shadow.BackgroundColor3 = Ui.rgb(Theme.colours.shadow)
 	else
 		local flat = b.colour
-		Ui.gradient(face, Theme.lerpHex(flat, 0xFFFFFF, 0.1), Theme.darken(flat, 0.55), 90)
+		local top, bottom = TierStyle.infoFace(flat)
+		Ui.gradient(face, top, bottom, 90)
 		faceStroke.Color = Ui.rgb(Theme.darken(flat, 0.4))
 		shadow.BackgroundColor3 = Ui.rgb(Theme.colours.shadow)
 	end
@@ -97,6 +99,7 @@ local function skin(b: Pending)
 	local st = label:FindFirstChildOfClass("UIStroke")
 	if st then
 		st.Enabled = strokeText
+		st.Thickness = math.max(1, TierStyle.bannerStroke(b.style))
 	end
 	iconGlow.BackgroundColor3 = Ui.rgb(if b.rarity then Theme.rarityText(b.rarity) else b.colour)
 end

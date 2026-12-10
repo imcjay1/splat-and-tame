@@ -46,6 +46,13 @@ t.test("goals: first three minutes script in order", function()
 	t.eq((ladder.params :: any).island, "Sugar Shelf")
 end)
 
+t.test("goals: Buy Fire Rate is not completed by buying a different upgrade", function()
+	local other = state({ stats = { tames = 3 }, upgrades = { BlasterRange = 2, FireRate = 1, PaintStrength = 1, PenSpace = 1 } })
+	local g = Goals.current(other, ctx)
+	t.eq(g.id, "BuyUpgrade")
+	t.eq(g.standUpgradeId, "FireRate")
+end)
+
 t.test("goals: later islands ask for range then coins then unlock", function()
 	local base = { stats = { tames = 9 }, islands = { Home = true, Meadow = true, Candy = true },
 		upgrades = { BlasterRange = 2, FireRate = 3, PaintStrength = 1, PenSpace = 1 } }

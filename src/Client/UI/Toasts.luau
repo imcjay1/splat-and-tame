@@ -10,6 +10,7 @@ local Copy = require(script.Parent.Copy)
 local Format = require(script.Parent.Format)
 local Motion = require(script.Parent.Motion)
 local Theme = require(script.Parent.Theme)
+local TierStyle = require(script.Parent.TierStyle)
 local ToastQueue = require(script.Parent.ToastQueue)
 local Ui = require(script.Parent.UiKit)
 local Audio = require(script.Parent.Audio)
@@ -55,7 +56,7 @@ local function build(item: ToastQueue.Item)
 		Name = "Toast", Size = UDim2.new(1, 0, 0, ROW_H), Position = UDim2.fromOffset(0, ToastQueue.slotY(#queue.items) - 16),
 		radius = Theme.radius.pill, elevation = 1, fill = tone[2], stroke = Theme.stroke.normal, canvas = true,
 	}, container)
-	Ui.gradient(face, tone[1], tone[2], 90).Name = "ToneGradient"
+	Ui.gradient(face, TierStyle.ensureContrast(tone[1], 0xFFFFFF, 4.5), TierStyle.ensureContrast(tone[2], 0xFFFFFF, 4.5), 90).Name = "ToneGradient"
 	face.GroupTransparency = 1
 	local creatureIcon = Ui.creatureIcon(face, Deps.Config.Icons, iconFor[item.id], true, { Size = UDim2.fromOffset(ROW_H - 10, ROW_H - 10), Position = UDim2.fromOffset(8, 5), ZIndex = 5 })
 	if not creatureIcon then
@@ -166,6 +167,10 @@ function Toasts.show(key: string, params: { [string]: any }?)
 		return
 	end
 	local creatureId = if params and type(params.creatureId) == "string" then params.creatureId else nil
+	local okC, Celeb = pcall(require, script.Parent.Celebrations)
+	if key == "IslandUnlocked" and okC and not (Celeb :: any).allowUnlock() then
+		return -- a rebirth re-unlocked it: no toast, no ribbon
+	end
 	Toasts.showText(key, Copy.render(entry.text, params, numberFmt), entry.tone, entry.seconds, creatureId)
 	-- celebrations that ride on a toast key (island ribbon, rebirth): the module sits beside this one
 	local ok, Celebrations = pcall(require, script.Parent.Celebrations)
