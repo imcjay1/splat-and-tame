@@ -4,3 +4,15 @@ sourcemap.json
 *.lock
 .DS_Store
 assets/**/*.blend1
+
+# Licensed third-party pack: never commit or share (licence forbids redistribution)
+assets/creatures/Wild Lands/
+assets/creatures/Deep Blue/
+assets/creatures/Dino Valley/
+assets/creatures/Helpers/
+assets/creatures/Special/
+assets/creatures/_pack_kit/
+assets/creatures/_pack_docs/
+assets/store/_pack_reference/
+assets/_pack_extract/
+assets/*.zip
