@@ -12,6 +12,20 @@ local RS = game:GetService("ReplicatedStorage")
 type PartSpec = { name: string, parentPart: string, offset: { number }, size: { number }, colour: string, material: string }
 type Spec = { id: string, animal: string, texture: string?, parts: { PartSpec } }
 
+-- Texture ids are IMAGE ids (resolved from the uploaded decals with InsertService:LoadAsset; a decal id
+-- will not work as a TextureID). Uploaded 10 Dec 2026 to Cameron's account (the experience owner).
+local IMAGE_IDS = {
+	PuffBun = 123774415930552, Mudlet = 109597875539534, Emberbrush = 86883402032397, Glimmerhorn = 101086187297274,
+	Sherbet = 71962360206495, Gumdrop = 131897056919569, Sugarflick = 125627143994323, Taffycat = 138069919008308,
+}
+-- Pack template per creature (Meadow and Candy, approved 10 Dec). Add-on parts come from the art lead's
+-- <Id>_roblox.json on the Mac; paste them into SPECS below when rebuilding.
+local SOURCE_ANIMAL = {
+	PuffBun = "Bunny", Mudlet = "Piglet", Emberbrush = "Fox", Glimmerhorn = "Stag",
+	Sherbet = "Chick", Gumdrop = "Capuchin", Sugarflick = "FennecFox", Taffycat = "Caracal",
+}
+local _ = IMAGE_IDS, SOURCE_ANIMAL
+
 local SPECS: { Spec } = {
 	{ id = "PuffBun", animal = "Bunny", texture = nil, parts = {
 		{ name = "PaintDab_1", parentPart = "Head", offset = { -0.268, -0.469, -0.536 }, size = { 0.268, 0.268, 0.134 }, colour = "#7BC96F", material = "SmoothPlastic" },

@@ -5,7 +5,8 @@ Cameron's calls, newest first. Builders follow these over any earlier draft.
 ## 10 Dec 2026 (creature approvals)
 - Approved for the game: PuffBun, Mudlet, Emberbrush, Glimmerhorn (Meadow); Sherbet, Gumdrop, Sugarflick, Taffycat (Candy). Blue sky backdrop for every render. Gumdrop over the Uncommon triangle budget (pack mesh) accepted.
 - In-world size: height = pack RestHeight x template authored scale x Rarities.scale (PuffBun about 3.2 studs).
-- Atlas upload: orchestrator imports the 8 recoloured atlases through Studio's Asset Manager on Cameron's Mac (Cameron approved screen control).
+- Server size set to 8 on Creator Hub (Place > Access, Maximum Visitor Count), 10 Dec. Studio still reports MaxPlayers 60 in play-tests; that is a known Studio display quirk.
+- Atlas upload: done through Creator Hub (decals on Cameron's account), image ids in tools/studio/build_creature_templates.luau. Orchestrator originally planned to import the 8 recoloured atlases through Studio's Asset Manager on Cameron's Mac (Cameron approved screen control).
 
 ## 10 Dec 2026 (style sheet v1)
 - Creature colours: BRIGHT creatures, not muted. The art lead raises the creature ramps to full island saturation (style sheet section 3 to be revised before renders).
