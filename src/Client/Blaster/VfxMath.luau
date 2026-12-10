@@ -40,6 +40,15 @@ function VfxMath.stickerCap(form: string, low: boolean): number
 	return (STICKER_CAP :: any)[form] or 30
 end
 
+-- Concurrent one-shot burst parts (muzzle, impact, flee puffs). Beyond this the oldest is recycled at once.
+function VfxMath.burstCap(form: string, low: boolean): number
+	local base = if form == "phone" then 10 elseif form == "tablet" then 16 else 24
+	if low then
+		return math.max(4, math.floor(base * LOW_SCALE))
+	end
+	return base
+end
+
 function VfxMath.maxTrails(form: string): number
 	return if form == "phone" then 6 else 12
 end
