@@ -53,4 +53,24 @@ function TameLogic.chooseRevealModel(upgraded: boolean, rolledId: string, shotId
 	return "Shot"
 end
 
+-- Studio dev hook: replace the rolled plan with a chosen Mythic or Secret species. Anything else
+-- (unknown id, a lower rarity) leaves the plan untouched. oddsFn(rarity) gives the banner odds.
+function TameLogic.applyForced(plan: Plan, forcedId: string?, creatures: { any }, oddsFn: (string) -> number): Plan
+	if not forcedId then
+		return plan
+	end
+	for _, c in creatures do
+		if c.id == forcedId and (c.rarity == "Mythic" or c.rarity == "Secret") then
+			return {
+				creatureId = c.id,
+				rarity = c.rarity,
+				finish = plan.finish,
+				oddsOneIn = math.max(1, math.floor(oddsFn(c.rarity) + 0.5)),
+				upgraded = true,
+			}
+		end
+	end
+	return plan
+end
+
 return TameLogic

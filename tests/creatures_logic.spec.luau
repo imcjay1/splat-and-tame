@@ -274,4 +274,16 @@ t.test("reveal model: rolled template when present, shot model as the fallback",
 	t.eq(TameLogic.chooseRevealModel(true, "Mudlet", "Mudlet", true), "Shot", "same species")
 end)
 
+t.test("forced rare: only Mythic or Secret ids replace the plan", function()
+	local creatures = { { id = "Mudlet", rarity = "Uncommon" }, { id = "HaloRam", rarity = "Mythic" }, { id = "TempestWhale", rarity = "Secret" } }
+	local plan: TameLogic.Plan = { creatureId = "Mudlet", rarity = "Uncommon", finish = "Prism", oddsOneIn = 4, upgraded = false }
+	local odds = function(r: string): number return if r == "Secret" then 250000.4 else 5000 end
+	local p = TameLogic.applyForced(plan, "TempestWhale", creatures, odds)
+	t.eq(p.creatureId, "TempestWhale"); t.eq(p.rarity, "Secret"); t.ok(p.upgraded)
+	t.eq(p.finish, "Prism", "finish roll kept"); t.eq(p.oddsOneIn, 250000)
+	t.eq(TameLogic.applyForced(plan, "Mudlet", creatures, odds), plan, "lower rarity ignored")
+	t.eq(TameLogic.applyForced(plan, "Nope", creatures, odds), plan, "unknown id ignored")
+	t.eq(TameLogic.applyForced(plan, nil, creatures, odds), plan)
+end)
+
 return t.finish()

@@ -54,4 +54,13 @@ function AimAssist.particleCount(base: number, lowEffects: boolean): number
 	return if lowEffects then math.max(1, math.ceil(base / 2)) else base
 end
 
+-- Paint tint (the painter-coloured Highlight) only belongs on creatures still being painted. A revealed
+-- Mythic or Secret, or any model flagged Revealed, must show its real colours.
+function AimAssist.shouldTint(paint: number?, fxTier: string?, revealed: boolean?): boolean
+	if revealed == true or fxTier == "Mythic" or fxTier == "Secret" then
+		return false
+	end
+	return paint ~= nil and paint > 0
+end
+
 return AimAssist
