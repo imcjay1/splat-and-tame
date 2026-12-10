@@ -195,6 +195,18 @@ function Theme.textStroke(size: number, hex: number?): number
 	return Theme.stroke.thick
 end
 
+-- Average glyph width as a share of the font size, per font token (measured generously: a line that is a little
+-- small is fine, a line that wraps is not). Used by Ui.fitLine so chips and button labels stay on one line.
+Theme.glyphWidth = { display = 0.58, bodyBold = 0.58, body = 0.55, heavy = 0.62 } :: { [string]: number }
+
+-- Largest size in [minSize, maxSize] at which `text` fits `width` px on one line. Pure; never below minSize.
+function Theme.fitSize(text: string, width: number, minSize: number, maxSize: number, fontToken: string?): number
+	local len = math.max(utf8.len(text) or #text, 1)
+	local factor = (Theme.glyphWidth :: any)[fontToken or "display"] or 0.58
+	local size = math.floor((math.max(width, 0) - 4) / (len * factor))
+	return math.clamp(size, math.min(minSize, maxSize), maxSize)
+end
+
 function Theme.rarityText(id: string?): number
 	local r = if id then (Theme.rarity :: any)[id] else nil
 	return if r then r.text else Theme.colours.text

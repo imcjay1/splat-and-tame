@@ -14,6 +14,7 @@ export type Entry = {
 	size: { number }?, -- ImageRectSize w, h
 	slice: { number }?, -- SliceCenter left, top, right, bottom (the 9-slice rect is x0, y0, x1, y1 in image px)
 	tile: { number }?,
+	colour: boolean?, -- full-colour art: never tinted (a tint multiplies it)
 	atlas: string?, -- which atlas image this entry is cut from
 }
 
@@ -57,8 +58,8 @@ local function single(key: string, extra: { [string]: any }?)
 	Assets.images[key] = e :: Entry
 end
 
-single("coin")
-single("coin_stack")
+single("coin", { colour = true })
+single("coin_stack", { colour = true })
 single("shadow_soft_9s", { slice = { 48, 48, 80, 80 } })
 single("glow_soft")
 single("glow_ring")
@@ -72,8 +73,8 @@ single("stripes_tile", { tile = { 24, 24 } })
 single("lightning_bolt_ui")
 single("badge_ribbon")
 single("banner_ribbon_9s", { slice = { 120, 0, 392, 128 } })
-single("chest_daily")
-single("chest_daily_open")
+single("chest_daily", { colour = true })
+single("chest_daily_open", { colour = true })
 single("sparkle_4pt")
 single("panel_header_pattern", { tile = { 128, 32 } })
 
@@ -93,13 +94,16 @@ Assets.splat = { id = "", cell = 256, cols = 2, count = 4 }
 
 -- Shop product art, keyed by Config.Products id (fallback: the matching atlas icon at 64 px).
 Assets.shop = {
-	DoubleCoins = { id = "" },
-	AutoTag = { id = "" },
-	BiggerPen = { id = "" },
-	VIP = { id = "" },
-	LuckyLure = { id = "" },
-	LuckBoost30 = { id = "" },
+	DoubleCoins = { id = "", colour = true },
+	AutoTag = { id = "", colour = true },
+	BiggerPen = { id = "", colour = true },
+	VIP = { id = "", colour = true },
+	LuckyLure = { id = "", colour = true },
+	LuckBoost30 = { id = "", colour = true },
 } :: { [string]: Entry }
+for id, e in Assets.shop do
+	Assets.images["shop_" .. id] = e -- Ui.icon("shop_VIP", ...) works like any other key
+end
 Assets.shopFallbackIcon = {
 	DoubleCoins = "coin_outline",
 	AutoTag = "blaster",
@@ -109,6 +113,15 @@ Assets.shopFallbackIcon = {
 	LuckBoost30 = "clock",
 } :: { [string]: string }
 
+-- The Assets key to draw for a shop product: its own art once uploaded, else the matching glyph.
+function Assets.shopKey(productId: string): string
+	local key = "shop_" .. productId
+	if Assets.has(key) then
+		return key
+	end
+	return Assets.shopFallbackIcon[productId] or "star"
+end
+
 -- Atlas glyphs have no id of their own: they take the atlas id.
 function Assets.get(key: string): Entry?
 	local e = Assets.images[key]
@@ -116,7 +129,7 @@ function Assets.get(key: string): Entry?
 		return nil
 	end
 	if e.atlas and e.id == "" then
-		return { id = Assets.ATLAS_ID, rect = e.rect, size = e.size, slice = e.slice, tile = e.tile, atlas = e.atlas }
+		return { id = Assets.ATLAS_ID, rect = e.rect, size = e.size, slice = e.slice, tile = e.tile, atlas = e.atlas, colour = e.colour }
 	end
 	return e
 end

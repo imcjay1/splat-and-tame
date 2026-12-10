@@ -36,6 +36,37 @@ function HudModel.stepCoins(d: CoinDisplay, target: number, dt: number): number
 	return d.shown
 end
 
+-- How hard a discrete gain should hit: "big" from 10 percent of the balance, "huge" from 50 percent.
+function HudModel.gainTier(delta: number, prevBalance: number): string
+	local ratio = delta / math.max(prevBalance, 1)
+	if ratio >= 0.5 then
+		return "huge"
+	elseif ratio >= 0.1 then
+		return "big"
+	end
+	return "small"
+end
+
+-- Passive pen income arrives as many tiny ticks. This gathers them and says when to float a "+N" over the pill:
+-- at most once per `interval` seconds, only when at least 1 whole coin has gathered.
+export type IncomeFloat = { acc: number, t: number }
+function HudModel.newIncomeFloat(): IncomeFloat
+	return { acc = 0, t = 0 }
+end
+function HudModel.stepIncomeFloat(f: IncomeFloat, gained: number, dt: number, interval: number?): number?
+	f.acc += math.max(gained, 0)
+	f.t += math.max(dt, 0)
+	if f.t >= (interval or 3) then
+		local whole = math.floor(f.acc + 1e-6)
+		if whole >= 1 then
+			f.acc, f.t = 0, 0
+			return whole
+		end
+		f.t = interval or 3 -- keep waiting without letting t grow unbounded
+	end
+	return nil
+end
+
 ------------------------------------------------------------------------ flock
 export type FlockView = { mode: string, seconds: number, urgent: boolean }
 
@@ -147,6 +178,17 @@ end
 -- Warning colours alternate at 2 Hz: returns 0 or 1.
 function HudModel.warningPhase(now: number): number
 	return math.floor(now * 4) % 2
+end
+
+-- Side button badge state: which button breathes for attention. Daily beats Index; Rebirth has its own gold loop.
+-- ready = { daily = boolean, index = number (claimable sets), rebirth = boolean }
+function HudModel.attention(ready: { daily: boolean?, index: number?, rebirth: boolean? }): string?
+	if ready.daily then
+		return "daily"
+	elseif (ready.index or 0) > 0 then
+		return "index"
+	end
+	return nil
 end
 
 -- Share of the Golden Flock time left (for the draining bar). `total` is the longest time seen this flock.

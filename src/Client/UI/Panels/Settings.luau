@@ -6,20 +6,19 @@ local Format = require(script.Parent.Parent.Format)
 local PanelModels = require(script.Parent.Parent.PanelModels)
 local Theme = require(script.Parent.Parent.Theme)
 local Kit = require(script.Parent.Kit)
-local Shim = require(script.Parent.UiShim)
-local Motion = Shim.Motion
-local Ui: any = Shim.Ui
+local Motion = require(script.Parent.Parent.Motion)
+local Ui: any = require(script.Parent.Parent.UiKit)
 
 local C = Theme.colours :: any
 
-local ICONS = { lowEffects = "lightning", reducedMotion = "minus", music = "music", sfx = "sparkle", skipCinematics = "arrowRight" }
+local ICONS = { lowEffects = "lightning", reducedMotion = "clock", music = "note", sfx = "sparkle", skipCinematics = "arrowRight" }
 local LABELS: { [string]: string } = {
 	settingsLowEffects = Copy.panels.settingsLowEffects, settingsMusic = Copy.panels.settingsMusic,
 	settingsSfx = Copy.panels.settingsSfx, settingsSkip = Copy.panels.settingsSkip,
 }
 
 local function labelFor(copyKey: string): string
-	return LABELS[copyKey] or Shim.copy(copyKey, "Reduce motion")
+	return LABELS[copyKey] or (Copy.panels :: any)[copyKey]
 end
 
 return {
@@ -64,7 +63,7 @@ return {
 		local version = game.PlaceVersion
 		if version > 0 then
 			local foot = Kit.row(content, 22, #rows + 1)
-			Kit.label(foot, Copy.render(Shim.copy("settingsBuild", "Build {version}"), { version = Format.withCommas(version) }), Kit.type("micro"), Shim.colour("faint", 0x8A84B8), Enum.TextXAlignment.Center)
+			Kit.label(foot, Copy.render(Copy.panels.settingsBuild, { version = Format.withCommas(version) }), Kit.type("micro"), C.faint, Enum.TextXAlignment.Center)
 		end
 		Kit.enter(items, api)
 	end,

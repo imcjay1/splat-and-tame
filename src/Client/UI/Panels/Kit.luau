@@ -1,12 +1,11 @@
 --!strict
--- Shared builders for panel contents, on top of UiKit (through UiShim until Builder A's additions land). Roblox runtime.
+-- Shared builders for panel contents, on top of UiKit. Roblox runtime.
 -- Every builder takes sizes and positions at creation: buttons and cards are holder > shadow + face, so setting
 -- Size or Position on the returned face afterwards would split it from its shadow.
 
 local Theme = require(script.Parent.Parent.Theme)
-local Shim = require(script.Parent.UiShim)
-local Motion = Shim.Motion
-local Ui: any = Shim.Ui
+local Motion = require(script.Parent.Parent.Motion)
+local Ui: any = require(script.Parent.Parent.UiKit)
 
 local Kit = {}
 
@@ -16,18 +15,18 @@ Kit.form = "desktop" -- set by the host on every layout
 Kit.Motion = Motion
 Kit.Ui = Ui
 
--- Type scale (docs/ui_vfx_spec.md 1.4): phone, tablet, desktop.
-local TYPE: { [string]: { number } } = {
-	hero = { 64, 72, 76 }, display = { 40, 44, 46 }, title = { 28, 30, 32 }, heading = { 22, 24, 24 },
-	bodyL = { 18, 19, 20 }, body = { 16, 16, 17 }, label = { 14, 14, 15 }, micro = { 12, 12, 13 },
-}
 function Kit.type(token: string): number
-	local real = (Theme :: any).type
-	if real then
-		return real(token, Kit.form)
+	return Theme.type(token, Kit.form)
+end
+
+-- { top, bottom, shadow } for a Theme.grad key, "rarity:<id>" or a flat colour key; never nil.
+function Kit.grad(key: string): { top: number, bottom: number, shadow: number }
+	local g = Theme.gradFor(key)
+	if g then
+		return g
 	end
-	local row = TYPE[token] or TYPE.body
-	return if Kit.form == "phone" then row[1] elseif Kit.form == "tablet" then row[2] else row[3]
+	local flat = Theme.flatFor(key)
+	return { top = flat, bottom = flat, shadow = Theme.darken(flat, 0.45) }
 end
 
 function Kit.clear(content: Instance)
@@ -47,7 +46,7 @@ end
 -- Raised card (e1, large radius, card gradient, gloss). Returns the face; its Parent is the sized holder.
 function Kit.card(content: Instance, height: number, fill: string?, order: number?, strokeThickness: number?): any
 	local holder, face = Ui.surface({
-		Name = "Card", Size = UDim2.new(1, 0, 0, height), fill = fill or "card", radius = Shim.radius("large", 20),
+		Name = "Card", Size = UDim2.new(1, 0, 0, height), fill = fill or "card", radius = Theme.radius.large,
 		elevation = 1, stroke = strokeThickness or Theme.stroke.normal, LayoutOrder = order or 0,
 	}, content)
 	-- room under the card for its 3 px shadow
@@ -59,7 +58,7 @@ function Kit.label(parent: Instance, text: string, size: number, colour: number?
 	local dark = (colour or C.text) == C.ink
 	return Ui.text({
 		text = text, size = size, colour = colour or C.text, align = align or Enum.TextXAlignment.Left, wrapped = wrapped,
-		Size = UDim2.fromScale(1, 1), outline = not dark, strokeThickness = Shim.strokeFor(size),
+		Size = UDim2.fromScale(1, 1), outline = not dark, strokeThickness = Theme.textStroke(size),
 	}, parent)
 end
 
@@ -68,10 +67,9 @@ function Kit.fit(parent: Instance, text: string, size: number, colour: number?, 
 	local l = Ui.text({
 		text = text, size = size, colour = colour or C.text, align = align or Enum.TextXAlignment.Left, wrapped = false,
 		Size = size2, Position = pos, AnchorPoint = anchor or Vector2.zero, outline = (colour or C.text) ~= C.ink,
-		strokeThickness = Shim.strokeFor(size),
+		strokeThickness = Theme.textStroke(size),
 	}, parent)
-	l.TextScaled = true
-	Ui.make("UITextSizeConstraint", { MaxTextSize = size, MinTextSize = 11 }, l)
+	Ui.fitLine(l, 11, size, "display") -- one line, shrinks to the box, never wraps
 	return l
 end
 
@@ -109,12 +107,10 @@ function Kit.action(parent: Instance, api: any, text: string, enabled: boolean, 
 		text = text, label = text, width = o.width or 200, height = o.height or api.minTouch, minSize = api.minTouch,
 		size = o.size or Kit.type("heading"), variant = variant, fill = variant, icon = o.icon, elevation = 2,
 		Position = o.Position, AnchorPoint = o.AnchorPoint, ZIndex = o.ZIndex, LayoutOrder = o.order,
-		sound = false, -- Kit plays uiClick / denied itself
+		-- Ui.button plays uiClick once per tap; a disabled button is silent there and plays `denied` instead
+		sound = if enabled then (if o.quiet then false else nil) else false,
 		onClick = function()
 			if enabled then
-				if not o.quiet then
-					api.audio.play("uiClick", 0.7)
-				end
 				onClick()
 			else
 				api.audio.play("denied", 0.5)
@@ -124,7 +120,7 @@ function Kit.action(parent: Instance, api: any, text: string, enabled: boolean, 
 		end,
 	}, parent)
 	if enabled and o.breathe then
-		Motion.breathe(btn.Parent or btn, { glow = (Shim.grad(variant)).bottom })
+		Motion.breathe(btn.Parent or btn, { glow = (Kit.grad(variant)).bottom })
 	end
 	if enabled and o.shine then
 		Motion.shine(btn, { period = 3.3 })

@@ -20,9 +20,8 @@ local PanelModels = require(script.Parent.PanelModels)
 local Theme = require(script.Parent.Theme)
 local Toasts = require(script.Parent.Toasts)
 local Kit = require(script.Kit)
-local Shim = require(script.UiShim)
-local Motion = Shim.Motion
-local Ui: any = Shim.Ui
+local Motion = require(script.Parent.Motion)
+local Ui: any = require(script.Parent.UiKit)
 
 local sessionStart = os.clock()
 local Panels = {}
@@ -54,6 +53,7 @@ local titleIcon: GuiObject?
 local closeHolder: GuiObject
 local tabsRow: Frame
 local content: ScrollingFrame
+local contentGroup: CanvasGroup -- wraps the scroll area so a tab switch can fade it as one
 local fadeTop: Frame
 local fadeBottom: Frame
 local layoutInfo: Layout.Info
@@ -71,6 +71,8 @@ local closeToken = 0
 local tabIndex = 1
 local tabsApi: any = nil
 local tabsFor: string? = nil
+local tabToken = 0
+local overlay: Frame -- popovers (Index detail) live here, above the content and the close button
 
 local api: any
 
@@ -79,15 +81,20 @@ local api: any
 local function buildHeaderLayer(top: number, bottom: number, h: number): CanvasGroup
 	local layer = Ui.make("CanvasGroup", { Name = "HeaderLayer", BackgroundTransparency = 1, Size = UDim2.new(1, 0, 0, h), ZIndex = 2 }, face)
 	local band = Ui.frame({ Name = "Band", Size = UDim2.new(1, 0, 0, h), BackgroundColor3 = Ui.rgb(bottom) }, layer)
-	Ui.corner(band, Shim.radius("xl", 26))
+	Ui.corner(band, Theme.radius.xl)
 	Ui.make("UIGradient", { Color = ColorSequence.new(Ui.rgb(top), Ui.rgb(bottom)), Rotation = 90 }, band)
 	band.BackgroundColor3 = Color3.new(1, 1, 1) -- gradients multiply the fill
 	local filler = Ui.frame({ Name = "Filler", Position = UDim2.new(0, 0, 0, math.floor(h / 2)), Size = UDim2.new(1, 0, 0, h - math.floor(h / 2)), BackgroundColor3 = Ui.rgb(bottom) }, layer)
 	Ui.make("UIGradient", { Color = ColorSequence.new(Ui.rgb(Theme.lerpHex(top, bottom, 0.5)), Ui.rgb(bottom)), Rotation = 90 }, filler)
 	filler.BackgroundColor3 = Color3.new(1, 1, 1)
+	-- paint-drip pattern tiled over the band (art only)
+	local pattern = Ui.slice("panel_header_pattern", { Name = "Pattern", Size = UDim2.new(1, 0, 0, h), ImageTransparency = 0.88, ScaleType = Enum.ScaleType.Tile, TileSize = UDim2.fromOffset(128, 32), ZIndex = 2 }, layer)
+	if pattern then
+		Ui.corner(pattern, Theme.radius.xl)
+	end
 	-- soft highlight along the top, and an ink line under the band
 	local gl = Ui.frame({ Name = "Gloss", BackgroundColor3 = Ui.rgb(0xFFFFFF), Position = UDim2.fromOffset(6, 5), Size = UDim2.new(1, -12, 0, math.floor(h * 0.34)) }, layer)
-	Ui.corner(gl, Shim.radius("normal", 14))
+	Ui.corner(gl, Theme.radius.normal)
 	Ui.make("UIGradient", { Rotation = 90, Transparency = NumberSequence.new({ NumberSequenceKeypoint.new(0, 0.72), NumberSequenceKeypoint.new(1, 1) }) }, gl)
 	Ui.frame({ Name = "Line", Position = UDim2.new(0, 0, 1, -3), Size = UDim2.new(1, 0, 0, 3), BackgroundColor3 = Ui.rgb(C.ink), BackgroundTransparency = 0.35 }, layer)
 	return layer
@@ -101,7 +108,7 @@ local function accentColours(mod: any, args: any): (number, number)
 			return a, b
 		end
 	end
-	local g = Shim.grad(mod.accent or "button")
+	local g = Kit.grad(mod.accent or "button")
 	return g.top, g.bottom
 end
 
@@ -177,9 +184,9 @@ local function applyBands(hasTabs: boolean)
 	tabsRow.Visible = hasTabs
 	tabsRow.Position = UDim2.fromOffset(14, b.tabsTop)
 	tabsRow.Size = UDim2.fromOffset(winW - 28, b.tabs)
-	content.Position = UDim2.fromOffset(14, b.contentTop)
-	content.Size = UDim2.fromOffset(winW - 28, b.contentH)
-	fadeTop.Position = content.Position
+	contentGroup.Position = UDim2.fromOffset(14, b.contentTop)
+	contentGroup.Size = UDim2.fromOffset(winW - 28, b.contentH)
+	fadeTop.Position = contentGroup.Position
 	fadeTop.Size = UDim2.fromOffset(winW - 28 - 6, 16)
 	fadeBottom.Position = UDim2.fromOffset(14, b.contentTop + b.contentH - 16)
 	fadeBottom.Size = UDim2.fromOffset(winW - 28 - 6, 16)
@@ -205,9 +212,25 @@ local function buildTabs(mod: any)
 	tabsApi = Ui.tabs(tabsRow, labels, function(i: number)
 		tabIndex = i
 		pendingFirst = true
-		content.CanvasPosition = Vector2.zero
 		Audio.play("uiClick", 0.5)
-		render()
+		overlay:ClearAllChildren()
+		-- the old tab fades out (0.08 s), the new one renders and staggers in; a quick second tap just replaces it
+		tabToken += 1
+		local token = tabToken
+		Motion.cancelAll(contentGroup)
+		if Motion.isReduced() then
+			content.CanvasPosition = Vector2.zero
+			render()
+			return
+		end
+		Motion.tween(contentGroup, 0.08, "exit", { GroupTransparency = 1 }):onDone(function()
+			if token ~= tabToken or not openName then
+				return
+			end
+			content.CanvasPosition = Vector2.zero
+			contentGroup.GroupTransparency = 0
+			render()
+		end)
 	end)
 	tabsApi.frame.Size = UDim2.fromScale(1, 1)
 	tabsApi.select(tabIndex, false)
@@ -243,7 +266,8 @@ function Panels.resumeRender()
 	end
 end
 
-function Panels.close()
+-- instant: no animation (cinematics call this so the panel is gone on the same frame).
+function Panels.close(instant: boolean?)
 	if not openName then
 		return
 	end
@@ -253,10 +277,17 @@ function Panels.close()
 	end
 	openName = nil
 	closeToken += 1
+	overlay:ClearAllChildren()
 	local token = closeToken
 	BlasterLink.unlock(LOCK)
 	Audio.play("uiClose", 0.6)
 	Motion.cancelAll(content)
+	if instant == true then
+		Motion.closeInstant(window, { backdrop = backdrop, blur = true })
+		rootFrame.Visible = false
+		Kit.clear(content)
+		return
+	end
 	Motion.close(window, function()
 		if token == closeToken and not openName then
 			rootFrame.Visible = false
@@ -284,6 +315,10 @@ function Panels.open(name: string, args: any?)
 	openName = name
 	openArgs = args
 	closeToken += 1
+	tabToken += 1
+	overlay:ClearAllChildren()
+	Motion.cancelAll(contentGroup)
+	contentGroup.GroupTransparency = 0
 	tabIndex = if args and type(args.tab) == "number" then args.tab else 1
 	pendingFirst = true
 	holdUntil = 0
@@ -396,14 +431,16 @@ function Panels.init(_root: Instance, hooks: { playTame: (any) -> (), coinBurst:
 	rootScale = Ui.make("UIScale", { Scale = 1 }, rootFrame)
 
 	backdrop = Ui.make("TextButton", {
-		Name = "PanelBackdrop", Size = UDim2.fromScale(1, 1), BackgroundColor3 = Ui.rgb(Shim.colour("scrim", 0x0E0B24)),
+		Name = "PanelBackdrop", Size = UDim2.fromScale(1, 1), BackgroundColor3 = Ui.rgb(C.scrim),
 		BackgroundTransparency = 1, Text = "", AutoButtonColor = false, BorderSizePixel = 0, ZIndex = 1,
 	}, rootFrame)
 	-- the scale root is smaller than the screen when scale > 1; the backdrop must still cover everything
 	backdrop.AnchorPoint = Vector2.new(0.5, 0.5)
 	backdrop.Position = UDim2.fromScale(0.5, 0.5)
 	backdrop.Size = UDim2.fromScale(1.4, 1.4)
-	backdrop.Activated:Connect(Panels.close)
+	backdrop.Activated:Connect(function()
+		Panels.close()
+	 end)
 
 	-- the window is a CanvasGroup (one fade for everything); it is PAD bigger than the face on every side so the
 	-- close button's overhang and the shadow are not clipped
@@ -414,22 +451,22 @@ function Panels.init(_root: Instance, hooks: { playTame: (any) -> (), coinBurst:
 	local holder
 	holder, face = Ui.surface({
 		Name = "Face", Size = UDim2.fromOffset(540, 440), Position = UDim2.fromOffset(PAD, PAD), fill = "surface",
-		radius = Shim.radius("xl", 26), elevation = 3, stroke = (Theme.stroke :: any).heavy or 5, gloss = false,
+		radius = Theme.radius.xl, elevation = 3, stroke = (Theme.stroke :: any).heavy or 5, gloss = false,
 	}, window)
 	-- a window tap must not fall through to the backdrop and close it (first child, so everything else draws above)
 	local sink = Ui.make("TextButton", { Name = "Sink", Size = UDim2.fromScale(1, 1), BackgroundTransparency = 1, Text = "", AutoButtonColor = false, ZIndex = 1 }, face)
 	sink.Active = true
 
 	titleLabel = Ui.text({ text = "", size = Kit.type("title"), Size = UDim2.fromOffset(300, 56), Position = UDim2.fromOffset(66, 0), align = Enum.TextXAlignment.Left, ZIndex = 6, strokeThickness = Theme.stroke.normal }, face)
-	titleLabel.TextScaled = true
-	Ui.make("UITextSizeConstraint", { MaxTextSize = 32, MinTextSize = 14 }, titleLabel)
+	Ui.fitLine(titleLabel, 14, 32, "display")
 
 	tabsRow = Ui.make("Frame", { Name = "TabsRow", BackgroundTransparency = 1, Visible = false, ZIndex = 4 }, face)
+	contentGroup = Ui.make("CanvasGroup", { Name = "ContentGroup", BackgroundTransparency = 1, BorderSizePixel = 0, ZIndex = 3 }, face)
 	content = Ui.make("ScrollingFrame", {
-		Name = "Content", BackgroundTransparency = 1, BorderSizePixel = 0, AutomaticCanvasSize = Enum.AutomaticSize.Y,
-		CanvasSize = UDim2.new(), ScrollBarThickness = 5, ScrollBarImageColor3 = Ui.rgb(Shim.colour("faint", 0x8A84B8)),
+		Name = "Content", Size = UDim2.fromScale(1, 1), BackgroundTransparency = 1, BorderSizePixel = 0, AutomaticCanvasSize = Enum.AutomaticSize.Y,
+		CanvasSize = UDim2.new(), ScrollBarThickness = 5, ScrollBarImageColor3 = Ui.rgb(C.faint),
 		ScrollingDirection = Enum.ScrollingDirection.Y, ZIndex = 3,
-	}, face)
+	}, contentGroup)
 	Ui.make("UIListLayout", { Padding = UDim.new(0, 10), SortOrder = Enum.SortOrder.LayoutOrder, HorizontalAlignment = Enum.HorizontalAlignment.Center }, content)
 	Ui.make("UIPadding", { PaddingBottom = UDim.new(0, 10), PaddingRight = UDim.new(0, 8), PaddingTop = UDim.new(0, 4) }, content)
 
@@ -453,6 +490,7 @@ function Panels.init(_root: Instance, hooks: { playTame: (any) -> (), coinBurst:
 		closeHolder = face -- fallback for a real UiKit that returns the holder itself
 	end
 	closeHolder.ZIndex = 8
+	overlay = Ui.make("Frame", { Name = "Overlay", BackgroundTransparency = 1, Size = UDim2.fromScale(1, 1), ZIndex = 30, Active = false }, face)
 
 	api = {
 		minTouch = 56,
@@ -464,6 +502,12 @@ function Panels.init(_root: Instance, hooks: { playTame: (any) -> (), coinBurst:
 		rebirthCosts = Deps.rebirthCosts,
 		firstRender = false,
 		tab = 1,
+		overlay = function(): Frame
+			return overlay
+		end,
+		clearOverlay = function()
+			overlay:ClearAllChildren()
+		end,
 		motion = Motion,
 		state = function(): any
 			return ClientState.get() or {}

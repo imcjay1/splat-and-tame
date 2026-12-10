@@ -207,6 +207,14 @@ Copy.panels = {
 	rebirthTight = "Keeps creatures and Index. Resets coins, upgrades and islands.",
 	settingsReducedMotion = "Reduce motion",
 	settingsBuild = "Build {version}",
+	-- Index detail popover (second polish pass)
+	indexDetailIsland = "Island",
+	indexDetailCaught = "Caught",
+	indexDetailFirst = "First caught",
+	indexDetailIncome = "Earns",
+	indexDetailAnyIsland = "Any island",
+	indexHintIsland = "Not found yet. Look for it on {island}.",
+	indexHintAny = "Not found yet. It can turn up on any island if you are lucky.",
 }
 
 Copy.celebrate = {
