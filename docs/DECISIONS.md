@@ -2,6 +2,10 @@
 
 Cameron's calls, newest first. Builders follow these over any earlier draft.
 
+## 10 Dec 2026 (Crystal and Storm approvals)
+- Approved: Frostnip, Shardhorn, Glacier, Tundrabell (Crystal); Voltstripe, Nimbusneck, Thunderpaw, Stormmane (Storm). Legendary paint dabs glow (Neon). All 16 species now built as ReplicatedStorage.CreatureModels templates.
+- Image ids: Frostnip 72185398246795, Shardhorn 140491847094102, Glacier 123976473477674, Tundrabell 74005115457143, Voltstripe 73715424051990, Nimbusneck 120595164444579, Thunderpaw 133207027413517, Stormmane 135456132640105.
+
 ## 10 Dec 2026 (creature approvals)
 - Approved for the game: PuffBun, Mudlet, Emberbrush, Glimmerhorn (Meadow); Sherbet, Gumdrop, Sugarflick, Taffycat (Candy). Blue sky backdrop for every render. Gumdrop over the Uncommon triangle budget (pack mesh) accepted.
 - In-world size: height = pack RestHeight x template authored scale x Rarities.scale (PuffBun about 3.2 studs).
