@@ -1,0 +1,209 @@
+--!strict
+-- One-off celebrations that ride on a toast key (spec 5.3): the island-unlocked ribbon and the rebirth sequence.
+-- Toasts.show calls Celebrations.onToast(key, params) after it queues its own toast; the toast still shows.
+-- Own ScreenGui (DisplayOrder 27: above the panels, below the cinematic card and SplatFx). Roblox runtime.
+
+local Players = game:GetService("Players")
+local UserInputService = game:GetService("UserInputService")
+
+local Audio = require(script.Parent.Audio)
+local ClientState = require(script.Parent.ClientState)
+local Copy = require(script.Parent.Copy)
+local Deps = require(script.Parent.Deps)
+local Format = require(script.Parent.Format)
+local FxScreen = require(script.Parent.FxScreen)
+local Hud = require(script.Parent.Hud)
+local Layout = require(script.Parent.Layout)
+local Motion = require(script.Parent.Motion)
+local Theme = require(script.Parent.Theme)
+local Ui = require(script.Parent.UiKit)
+
+local Celebrations = {}
+
+local gui: ScreenGui? = nil
+local root: Frame? = nil
+local scaleObj: UIScale? = nil
+local busyUntil = 0
+
+local function ensure(): (ScreenGui, Frame)
+	if gui and gui.Parent and root then
+		return gui, root
+	end
+	local g = Ui.make("ScreenGui", {
+		Name = "SplatCelebrate", ResetOnSpawn = false, IgnoreGuiInset = true, DisplayOrder = 27,
+		ZIndexBehavior = Enum.ZIndexBehavior.Sibling,
+	}, Players.LocalPlayer:WaitForChild("PlayerGui"))
+	gui = g
+	root = Ui.make("Frame", { Name = "Root", BackgroundTransparency = 1, Size = UDim2.fromScale(1, 1), Active = false }, g)
+	scaleObj = Ui.make("UIScale", { Scale = 1 }, root)
+	return g, root :: Frame
+end
+
+-- design-px size of the screen at the current scale
+local function viewport(): (number, number, number)
+	local g, r = ensure()
+	local a = g.AbsoluteSize
+	local scale = select(2, Layout.scaleFor(a.X, a.Y, UserInputService.TouchEnabled))
+	;(scaleObj :: UIScale).Scale = scale
+	r.Size = UDim2.fromScale(1 / scale, 1 / scale)
+	return a.X / scale, a.Y / scale, scale
+end
+
+local function lowEffects(): boolean
+	local s = ClientState.get()
+	return s ~= nil and s.settings ~= nil and s.settings.lowEffects == true
+end
+
+local function islandFor(params: { [string]: any }?): any?
+	if not params then
+		return nil
+	end
+	local id = params.islandId
+	if type(id) == "string" and Deps.Config.IslandById[id] then
+		return Deps.Config.IslandById[id]
+	end
+	for _, isl in Deps.Config.Islands do
+		if isl.displayName == params.island then
+			return isl
+		end
+	end
+	return nil
+end
+
+-- Full-width ribbon 28 percent from the top: drops in 0.4 s back, rays behind the name, 50 confetti in the island palette,
+-- edge glow, holds 2.6 s, slides up 0.25 s.
+local lastIsland, lastIslandAt = "", -10
+function Celebrations.islandUnlocked(name: string, palette: { number })
+	if name == lastIsland and os.clock() - lastIslandAt < 4 then
+		return -- the gate and the server Notify both report the same unlock
+	end
+	lastIsland, lastIslandAt = name, os.clock()
+	local g, r = ensure()
+	local vw, vh = viewport()
+	local c1, c2 = palette[1] or 0x6B5BFF, palette[2] or palette[1] or 0xFFC93C
+	local width = math.min(vw - 24, 620)
+	local holder, face = Ui.surface({
+		Name = "UnlockRibbon", Size = UDim2.fromOffset(width, 96), AnchorPoint = Vector2.new(0.5, 0.5),
+		Position = UDim2.new(0.5, 0, 0.28, -140), radius = Theme.radius.large, elevation = 3, fill = c1, canvas = true, ZIndex = 5,
+	}, r)
+	for _, ch in face:GetChildren() do
+		if ch:IsA("UIGradient") then
+			ch:Destroy()
+		end
+	end
+	Ui.gradient(face, Theme.lerpHex(c1, 0xFFFFFF, 0.12), c2, 0).Name = "FaceGradient"
+	local rayHost = Ui.make("Frame", { Name = "RayHost", BackgroundTransparency = 1, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromOffset(width / 2, 48), Size = UDim2.fromOffset(120, 120), ZIndex = 3, Active = false }, holder)
+	local sub = Ui.text({ text = Copy.celebrate.islandUnlocked, type = "body", colour = Theme.colours.white, Size = UDim2.new(1, -120, 0, 24), Position = UDim2.fromOffset(100, 12), align = Enum.TextXAlignment.Left, ZIndex = 8 }, face)
+	sub.Name = "Sub"
+	local title = Ui.text({ text = name, type = "title", colour = Theme.colours.white, Size = UDim2.new(1, -120, 0, 44), Position = UDim2.fromOffset(100, 38), align = Enum.TextXAlignment.Left, scaled = true, ZIndex = 8 }, face)
+	title.Name = "IslandName"
+	local icon = Ui.icon("island", 56, Theme.colours.white, holder)
+	icon.AnchorPoint = Vector2.new(0.5, 0.5)
+	icon.Position = UDim2.fromOffset(48, 48)
+	icon.ZIndex = 9
+	Motion.tween(holder, 0.4, "back", { Position = UDim2.new(0.5, 0, 0.28, 0) })
+	Motion.pop(icon, { delay = 0.15, peak = 1.3 })
+	local rays: any = nil
+	task.delay(0.6, function()
+		rays = Motion.rays(rayHost, c2)
+	end)
+	local abs = g.AbsoluteSize
+	task.delay(0.5, function()
+		Motion.confetti(Vector2.new(abs.X / 2, abs.Y * 0.28), 50, { c1, c2, palette[3] or 0xFFFFFF, 0xFFFFFF })
+	end)
+	if not lowEffects() then
+		FxScreen.fadeEdge(c1, 0.6, 0.3)
+		task.delay(1.0, function()
+			FxScreen.fadeEdge(c1, 0, 0.5)
+		end)
+	end
+	Audio.play("goalDone", 0.9)
+	task.delay(0.4 + 2.6, function()
+		if rays then
+			rays:cancel(false)
+		end
+		Motion.tween(holder, 0.25, "exit", { Position = UDim2.new(0.5, 0, 0.28, -160) }):onDone(function()
+			Motion.cancelAll(holder)
+			holder:Destroy()
+		end)
+	end)
+end
+
+-- Rebirth, 2.2 s, not skippable (spec 5.3). `oldMult` and `newMult` are the income multipliers.
+function Celebrations.rebirth(oldMult: number, newMult: number)
+	local g, r = ensure()
+	local now = os.clock()
+	if now < busyUntil then
+		return
+	end
+	busyUntil = now + 2.4
+	local _, _, scale = viewport()
+	local abs = g.AbsoluteSize
+	Hud.setHidden(true)
+	Motion.flash(0xFFFFFF, 0.8, 0.5) -- capped at 0.35 in reduced motion by Motion
+	if not lowEffects() then
+		FxScreen.fadeEdge(Theme.grad.gold.top, 0.5, 0.3)
+	end
+	local stack = Ui.make("Frame", { Name = "RebirthStack", BackgroundTransparency = 1, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.42), Size = UDim2.fromOffset(420, 190), ZIndex = 6, Active = false }, r)
+	local sc = Ui.make("UIScale", { Scale = 2 }, stack)
+	local rayHost = Ui.make("Frame", { Name = "RayHost", BackgroundTransparency = 1, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.fromOffset(300, 300), ZIndex = 3, Active = false }, stack)
+	local word = Ui.text({ text = Copy.celebrate.rebirth, type = "hero", colour = Theme.colours.white, Size = UDim2.new(1, 0, 0, 84), Position = UDim2.fromOffset(0, 10), ZIndex = 7 }, stack)
+	Ui.textGradient(word, "gold")
+	local mult = Ui.text({ text = "x" .. Format.value(oldMult), type = "display", colour = Theme.colours.white, Size = UDim2.new(1, 0, 0, 60), Position = UDim2.fromOffset(0, 100), ZIndex = 7 }, stack)
+	Ui.textGradient(mult, "coin")
+	word.TextTransparency = 1
+	mult.TextTransparency = 1
+	task.delay(0.2, function()
+		word.TextTransparency = 0
+		mult.TextTransparency = 0
+		Motion.tween(sc, 0.18, "backIn", { Scale = 1 })
+		Motion.rays(rayHost, Theme.grad.gold.top)
+		Audio.play("flashStinger", 0.9)
+	end)
+	task.delay(0.5, function()
+		Motion.countTo(mult, oldMult, newMult, 0.4, function(v: number): string
+			return "x" .. Format.value(v)
+		end)
+		local palette = { Theme.grad.gold.top, 0xFFFFFF, Theme.grad.gold.bottom }
+		Motion.confetti(Vector2.new(abs.X * 0.08, abs.Y * 0.95), 30, palette)
+		Motion.confetti(Vector2.new(abs.X * 0.92, abs.Y * 0.95), 30, palette)
+	end)
+	task.delay(1.6, function()
+		local target = Hud.coinsTarget()
+		local toPos = UDim2.fromScale(0.5, 0.1)
+		if target then
+			local c = (target.AbsolutePosition + target.AbsoluteSize / 2) / scale
+			toPos = UDim2.fromOffset(c.X, c.Y)
+		end
+		Motion.tween(sc, 0.3, "exit", { Scale = 0.15 })
+		Motion.tween(stack, 0.3, "exit", { Position = toPos })
+		FxScreen.fadeEdge(Theme.grad.gold.top, 0, 0.4)
+		Hud.setHidden(false)
+		task.delay(0.35, function()
+			Motion.cancelAll(stack)
+			stack:Destroy()
+		end)
+	end)
+end
+
+function Celebrations.onToast(key: string, params: { [string]: any }?)
+	if key == "IslandUnlocked" then
+		local isl = islandFor(params)
+		local name = if params and type(params.island) == "string" then params.island elseif isl then isl.displayName else nil
+		if name then
+			Celebrations.islandUnlocked(name, if isl then isl.palette else {})
+		end
+	elseif key == "RebirthDone" and params then
+		local n = tonumber(params.rebirths)
+		local new = tonumber(params.multiplier)
+		if n and new then
+			local old = Deps.rebirthCosts.rebirthMultiplier(Deps.Config.Economy, math.max(0, n - 1))
+			Celebrations.rebirth(old, new)
+		end
+	end
+end
+
+-- Kept for the entry modules: nothing to wire up, the toast path drives everything.
+function Celebrations.init() end
+
+return Celebrations

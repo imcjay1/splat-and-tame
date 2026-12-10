@@ -11,6 +11,23 @@ StandBoard.COMPACT = { w = 5.4, h = 1.4 } -- studs
 StandBoard.MAX_DISTANCE = 32 -- studs from the camera; further stands show nothing
 StandBoard.FOCUS_RANGE = 16 -- studs from the player; beyond this no stand is "the nearest"
 
+StandBoard.GAP = 1.0 -- studs of clear air between the top of the stand and the bottom edge of the card
+-- Rows of the full card as { y, h } fractions of the card, top to bottom. They never overlap and leave a margin
+-- at the bottom, so the price row is the last thing on the card and always sits fully inside it.
+StandBoard.ROWS = {
+	name = { 0.05, 0.25 },
+	level = { 0.31, 0.14 },
+	stat = { 0.46, 0.18 },
+	price = { 0.67, 0.28 },
+}
+
+-- Studs from the stand's bounding-box centre up to the card centre. QA test 2 issue 5: with no offset the 8-stud sign
+-- frame cut through the card and hid the price. The card now sits wholly above the top of the stand, in either mode.
+function StandBoard.centreOffset(standHeight: number, full: boolean): number
+	local h = if full then StandBoard.FULL.h else StandBoard.COMPACT.h
+	return standHeight / 2 + StandBoard.GAP + h / 2
+end
+
 -- dists: key -> distance from the player. Returns the nearest key within FOCUS_RANGE, or nil.
 function StandBoard.pickFocus<K>(dists: { [K]: number }): K?
 	local best: K? = nil

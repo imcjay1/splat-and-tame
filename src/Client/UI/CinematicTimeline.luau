@@ -16,6 +16,7 @@ export type Phase = { name: string, t0: number, t1: number }
 export type Key = { number } -- { time, value }
 export type Plan = {
 	id: string, -- Pop | Flash | Reveal | Mythic | Secret | Card
+	rank: number?, -- Config.Rarities rank (1 Common .. 7 Secret); CinematicFx reads it to escalate the celebration
 	total: number,
 	phases: { Phase },
 	cardStart: number,
@@ -104,6 +105,7 @@ export type Opts = {
 	skipSetting: boolean, -- settings.skipCinematics
 	lowEffects: boolean,
 	quick: boolean?, -- queue is backed up: play the shortest card
+	reduced: boolean?, -- reduced motion: shorter fake-out, no orbit
 }
 
 local function cardOnly(opts: Opts): Plan
@@ -112,7 +114,7 @@ local function cardOnly(opts: Opts): Plan
 		id = "Card", total = total,
 		phases = { { name = "Splat", t0 = 0, t1 = 0.15 }, { name = "Card", t0 = 0.15, t1 = total - 0.25 }, { name = "Out", t0 = total - 0.25, t1 = total } },
 		cardStart = 0.08, cardEnd = total, skipFrom = nil, camera = "None", fakeOut = {},
-		sky = false, lowEffects = opts.lowEffects, tracks = noTracks(),
+		sky = false, lowEffects = opts.lowEffects, tracks = noTracks(), rank = opts.rank,
 	}
 end
 
@@ -148,15 +150,18 @@ function CinematicTimeline.plan(opts: Opts): Plan
 			tracks = {
 				fov = { { 0, 0 }, { 1.4, -8 }, { 2.2, -10 }, { 2.35, 4 }, { total, -2 } },
 				dolly = { { 0, 1 }, { 1.4, 0.55 }, { total, 0.5 } },
-				orbit = { { 0, 0 }, { 2.2, 0.1 }, { total, 0.7 } },
-				shake = { { 0, 0 }, { 2.2, 0.2 }, { 2.4, 0.7 }, { 3.0, 0 } },
+				orbit = if opts.reduced then {} else { { 0, 0 }, { 2.2, 0.1 }, { total, 0.7 } },
+				shake = if opts.reduced then {} else { { 0, 0 }, { 2.2, 0.2 }, { 2.4, 0.7 }, { 3.0, 0 } },
 			},
 		}
 	elseif id == "Mythic" or id == "Secret" then
 		local secret = id == "Secret"
 		local fakeEnd = if secret then 3.4 else 3.0
+		if opts.reduced then
+			fakeEnd = if secret then 2.4 else 2.0 -- shorter: the colour fake-out is the long part
+		end
 		local flashEnd = fakeEnd + 1.0
-		local total = math.max(opts.seconds, flashEnd + 2.2)
+		local total = if opts.reduced then flashEnd + 2.0 else math.max(opts.seconds, flashEnd + 2.2)
 		local cardStart = if secret then 5.4 else 4.6
 		cardStart = math.min(cardStart, total - 1.6)
 		plan = {
@@ -172,8 +177,8 @@ function CinematicTimeline.plan(opts: Opts): Plan
 			tracks = {
 				fov = { { 0, 0 }, { 1.0, -4 }, { fakeEnd, -14 }, { fakeEnd + 0.25, 6 }, { flashEnd, -6 }, { total, -3 } },
 				dolly = { { 0, 1 }, { 1.0, 0.9 }, { fakeEnd, 0.7 }, { flashEnd, 0.8 }, { total - 0.4, 0.55 } },
-				orbit = { { 0, 0 }, { flashEnd, 0 }, { total - 0.4, math.pi } },
-				shake = { { 0, 0 }, { 1.0, 0.1 }, { fakeEnd, 1 }, { fakeEnd + 0.4, 0.5 }, { flashEnd, 0 } },
+				orbit = if opts.reduced then {} else { { 0, 0 }, { flashEnd, 0 }, { total - 0.4, math.pi } }, -- reduced: hold the framing
+				shake = if opts.reduced then {} else { { 0, 0 }, { 1.0, 0.1 }, { fakeEnd, 1 }, { fakeEnd + 0.4, 0.5 }, { flashEnd, 0 } },
 			},
 		}
 	else -- Pop and anything unknown
@@ -188,6 +193,7 @@ function CinematicTimeline.plan(opts: Opts): Plan
 			sky = false, lowEffects = opts.lowEffects, tracks = noTracks(),
 		}
 	end
+	plan.rank = opts.rank
 	-- skip: always offered on repeats after 1 s; a first-time reveal can only be skipped once its card is up
 	if plan.total > 1.6 then
 		local from = if opts.repeatTame then 1.0 else plan.cardStart

@@ -21,6 +21,8 @@ export type Banner = {
 	priority: number, -- higher replaces lower
 	sky: { palette: { number }, duration: number }?,
 	creatureId: string?, -- the banner draws this creature's icon on the left
+	style: string, -- "rarity" | "secret" | "info" | "flock": which treatment Banners uses
+	rarity: string?, -- RarityId for the rarity and secret styles
 }
 
 function AnnounceModel.build(kind: string, data: any, ctx: Ctx): Banner?
@@ -40,7 +42,7 @@ function AnnounceModel.build(kind: string, data: any, ctx: Ctx): Banner?
 			finishPrefix = if finish and finish ~= "" then finish .. " " else "",
 			odds = format.odds(data.oddsOneIn or 1),
 		})
-		return { text = text, colour = ctx.rarityColour(data.rarity) or 0xFFB31A, seconds = 5, priority = 2, creatureId = data.creatureId }
+		return { text = text, colour = ctx.rarityColour(data.rarity) or 0xFFB31A, seconds = 5, priority = 2, creatureId = data.creatureId, style = if data.rarity == "Secret" then "secret" else "rarity", rarity = data.rarity }
 	elseif kind == "SkyTakeover" then
 		local name = data.displayName or ctx.nameFor(data.userId) or "Someone"
 		if data.userId == ctx.selfUserId then
@@ -59,6 +61,8 @@ function AnnounceModel.build(kind: string, data: any, ctx: Ctx): Banner?
 			priority = 3,
 			sky = { palette = palette, duration = duration },
 			creatureId = data.creatureId,
+			style = "secret",
+			rarity = "Secret",
 		}
 	elseif kind == "PaintStorm" then
 		local now = data.now or 0
@@ -67,7 +71,7 @@ function AnnounceModel.build(kind: string, data: any, ctx: Ctx): Banner?
 			luck = data.luckMultiplier or 2,
 			time = format.clock(left),
 		})
-		return { text = text, colour = 0x3FE0D0, seconds = 5, priority = 1 }
+		return { text = text, colour = 0x3FE0D0, seconds = 5, priority = 1, style = "info" }
 	end
 	return nil -- FlockWarning and FlockStarted are covered by FlockState and the HUD chip
 end

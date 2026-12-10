@@ -9,10 +9,17 @@ local Audio = require(script.Parent.Audio)
 local ClientState = require(script.Parent.ClientState)
 local Copy = require(script.Parent.Copy)
 local Deps = require(script.Parent.Deps)
+local PromptUi = require(script.Parent.PromptUi)
 local Toasts = require(script.Parent.Toasts)
 local Ui = require(script.Parent.UiKit)
 
 local Interact = {}
+
+local function makePrompt(anchor: Part, props: { action: string, object: string?, distance: number?, hold: number? }): ProximityPrompt
+	local p = Ui.prompt(anchor, props)
+	PromptUi.style(p)
+	return p
+end
 
 local Net = Deps.Net
 local Tags = Deps.World.Tags
@@ -47,26 +54,26 @@ end
 
 function Interact.init(openPanel: (string, any?) -> ())
 	hook(Tags.EggStand, function(inst, anchor)
-		local prompt = Ui.prompt(anchor, { action = Copy.prompts.eggs.action, object = Copy.prompts.eggs.object, distance = 12 })
+		local prompt = makePrompt(anchor, { action = Copy.prompts.eggs.action, object = Copy.prompts.eggs.object, distance = 12 })
 		prompt.Triggered:Connect(function()
 			Audio.play("uiOpen", 0.7)
 			openPanel("eggs", { slot = inst:GetAttribute("Slot") })
 		end)
 	end)
 	hook(Tags.DailyGiftChest, function(_, anchor)
-		local prompt = Ui.prompt(anchor, { action = Copy.prompts.daily.action, object = Copy.prompts.daily.object, distance = 12 })
+		local prompt = makePrompt(anchor, { action = Copy.prompts.daily.action, object = Copy.prompts.daily.object, distance = 12 })
 		prompt.Triggered:Connect(function()
 			openPanel("daily")
 		end)
 	end)
 	hook(Tags.RebirthStand, function(_, anchor)
-		local prompt = Ui.prompt(anchor, { action = Copy.prompts.rebirth.action, object = Copy.prompts.rebirth.object, distance = 12 })
+		local prompt = makePrompt(anchor, { action = Copy.prompts.rebirth.action, object = Copy.prompts.rebirth.object, distance = 12 })
 		prompt.Triggered:Connect(function()
 			openPanel("rebirth")
 		end)
 	end)
 	hook(Tags.IndexBoard, function(_, anchor)
-		local prompt = Ui.prompt(anchor, { action = Copy.prompts.index.action, object = Copy.prompts.index.object, distance = 12 })
+		local prompt = makePrompt(anchor, { action = Copy.prompts.index.action, object = Copy.prompts.index.object, distance = 12 })
 		prompt.Triggered:Connect(function()
 			openPanel("index")
 		end)
@@ -77,7 +84,7 @@ function Interact.init(openPanel: (string, any?) -> ())
 		if not island then
 			return
 		end
-		local prompt = Ui.prompt(anchor, { action = Copy.prompts.unlock.action, object = island.displayName, distance = 14 })
+		local prompt = makePrompt(anchor, { action = Copy.prompts.unlock.action, object = island.displayName, distance = 14 })
 		local busy = false
 		prompt.Triggered:Connect(function()
 			if busy then

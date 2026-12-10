@@ -13,6 +13,8 @@ local ClientState = require(script.Parent.ClientState)
 local Copy = require(script.Parent.Copy)
 local Deps = require(script.Parent.Deps)
 local Format = require(script.Parent.Format)
+local Motion = require(script.Parent.Motion)
+local PromptUi = require(script.Parent.PromptUi)
 local StandBoard = require(script.Parent.StandBoard)
 local StandInfo = require(script.Parent.StandInfo)
 local Theme = require(script.Parent.Theme)
@@ -36,42 +38,61 @@ type Entry = {
 	busy: boolean,
 	lastKey: string,
 	full: boolean,
+	standHeight: number,
 }
 
 local entries: { [Instance]: Entry } = {}
 local goalUpgradeId: string? = nil
 
-local function buildGui(anchor: Part, topOffset: number): (any, any)
+local function buildGui(anchor: Part, standHeight: number): (any, any)
 	local gui = Ui.make("BillboardGui", {
 		-- Size in studs (scale), not pixels: neighbouring stands are 9 studs apart and the board is narrower
 		Name = "StandBoard", Adornee = anchor, Size = UDim2.fromScale(StandBoard.FULL.w, StandBoard.FULL.h),
-		StudsOffsetWorldSpace = Vector3.new(0, topOffset, 0), AlwaysOnTop = false, Active = false,
+		StudsOffsetWorldSpace = Vector3.new(0, StandBoard.centreOffset(standHeight, true), 0), AlwaysOnTop = false, Active = false,
 		MaxDistance = StandBoard.MAX_DISTANCE, LightInfluence = 0, ResetOnSpawn = false,
 	}, anchor)
-	local card = Ui.frame({ Name = "Card", Size = UDim2.fromScale(1, 1), BackgroundColor3 = Ui.rgb(C.panel) }, gui)
-	Ui.corner(card, 16)
-	Ui.stroke(card, 4, C.ink)
-	local scale = Ui.make("UIScale", { Scale = 1 }, card)
-	local function label(name: string, y: number, h: number, colour: number): any
-		local l = Ui.text({ text = "", Name = name, Size = UDim2.fromScale(0.92, h), Position = UDim2.fromScale(0.04, y), colour = colour, strokeThickness = 3 }, card)
+	-- board: surface gradient, e1 shadow and gloss (spec 5.4); the holder takes punches, the face takes the shake
+	local holder, card = Ui.surface({ Name = "Card", Size = UDim2.fromScale(1, 1), AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), radius = 16, elevation = 1, fill = "surface", stroke = 4 }, gui)
+	local stroke = card:FindFirstChildOfClass("UIStroke") :: UIStroke
+	local scale = Motion.scaleOf(holder)
+	local rows = StandBoard.ROWS
+	local function label(name: string, row: { number }, colour: number): any
+		local l = Ui.text({ text = "", Name = name, Size = UDim2.fromScale(0.92, row[2]), Position = UDim2.fromScale(0.04, row[1]), colour = colour, strokeThickness = 3, ZIndex = 5 }, card)
 		l.TextScaled = true
 		return l
 	end
 	local refs: any = {
 		scale = scale,
+		holder = holder,
 		card = card,
-		name = label("Name", 0.04, 0.26, C.white),
-		level = label("Level", 0.30, 0.18, C.muted),
-		value = label("Value", 0.48, 0.18, C.white),
+		stroke = stroke,
+		name = label("Name", rows.name, C.white),
+		level = label("Level", rows.level, C.muted),
+		value = label("Value", rows.stat, C.white),
 	}
-	local costRow = Ui.make("Frame", { Name = "CostRow", BackgroundTransparency = 1, Size = UDim2.fromScale(0.92, 0.28), Position = UDim2.fromScale(0.04, 0.68) }, card)
+	refs.levelScale = Ui.make("UIScale", { Scale = 1 }, refs.level)
+	-- price: a sunk pill with the coin on the left; it breathes while the upgrade is affordable
+	local costRow = Ui.make("Frame", { Name = "CostRow", AnchorPoint = Vector2.new(0.5, 0), BackgroundColor3 = Ui.rgb(C.sunk), BorderSizePixel = 0, Size = UDim2.fromScale(0.92, rows.price[2]), Position = UDim2.fromScale(0.5, rows.price[1]), ZIndex = 4 }, card)
+	Ui.pill(costRow)
 	local coin = Ui.coin(40, costRow)
-	coin.Size = UDim2.fromScale(0.2, 0.9)
-	coin.Position = UDim2.fromScale(0.04, 0.05)
+	coin.AnchorPoint = Vector2.new(0, 0.5)
+	coin.Size = UDim2.fromScale(0.2, 0.84)
+	coin.Position = UDim2.fromScale(0.04, 0.5)
+	coin.ZIndex = 5
 	Ui.make("UIAspectRatioConstraint", { AspectRatio = 1 }, coin)
-	local cost = Ui.text({ text = "", Name = "Cost", Size = UDim2.fromScale(0.7, 1), Position = UDim2.fromScale(0.3, 0), align = Enum.TextXAlignment.Left, colour = C.good }, costRow)
+	local cost = Ui.text({ text = "", Name = "Cost", Size = UDim2.fromScale(0.68, 0.9), Position = UDim2.fromScale(0.3, 0.05), align = Enum.TextXAlignment.Left, colour = C.good, ZIndex = 5 }, costRow)
 	cost.TextScaled = true
 	refs.coin, refs.cost, refs.costRow = coin, cost, costRow
+	-- goal marker: a gold arrow bobbing above the board (only while the goal card points here)
+	local arrowGui = Ui.make("BillboardGui", {
+		Name = "GoalArrow", Adornee = anchor, Size = UDim2.fromScale(1.6, 1.6), StudsOffsetWorldSpace = Vector3.new(0, StandBoard.centreOffset(standHeight, true) + StandBoard.FULL.h / 2 + 1.2, 0),
+		AlwaysOnTop = true, Enabled = false, MaxDistance = 80, LightInfluence = 0, ResetOnSpawn = false,
+	}, anchor)
+	local arrow = Ui.icon("arrowDown", 64, C.gold, arrowGui)
+	arrow.AnchorPoint = Vector2.new(0.5, 0.5)
+	arrow.Size = UDim2.fromScale(1, 1)
+	arrow.Position = UDim2.fromScale(0.5, 0.5)
+	refs.arrowGui, refs.arrow = arrowGui, arrow
 	return gui, refs
 end
 
@@ -91,12 +112,13 @@ local function setMode(e: Entry, full: boolean)
 	e.full = full
 	local sz = StandBoard.size(full)
 	e.gui.Size = UDim2.fromScale(sz.w, sz.h)
+	e.gui.StudsOffsetWorldSpace = Vector3.new(0, StandBoard.centreOffset(e.standHeight, full), 0)
 	local r = e.refs
 	r.value.Visible = full
 	r.costRow.Visible = full
 	r.level.Visible = full
-	r.name.Position = UDim2.fromScale(0.04, if full then 0.04 else 0.1)
-	r.name.Size = UDim2.fromScale(0.92, if full then 0.26 else 0.8)
+	r.name.Position = UDim2.fromScale(0.04, if full then StandBoard.ROWS.name[1] else 0.1)
+	r.name.Size = UDim2.fromScale(0.92, if full then StandBoard.ROWS.name[2] else 0.8)
 	applyNames(e)
 end
 
@@ -117,6 +139,23 @@ local function refresh(e: Entry)
 	local r = e.refs
 	r.plainName, r.plainLevel = v.name, Copy.render(Copy.stand.level, { level = v.level })
 	applyNames(e)
+	local costFmt = function(n: number): string
+		return Copy.render(Copy.stand.cost, { cost = Format.coins(math.floor(n + 0.5)) })
+	end
+	local rolling = r.rolling ~= nil and not r.rolling.done
+	if r.lastLevel and v.level > r.lastLevel then
+		-- bought: the level stamps in (1.8 to 1, backIn) and the price rolls up to the next cost
+		r.levelScale.Scale = 1.8
+		Motion.tween(r.levelScale, 0.16, "backIn", { Scale = 1 })
+		Motion.shine(r.card, { once = true })
+		if v.cost and r.lastCost then
+			if r.rolling then
+				r.rolling:cancel(false)
+			end
+			r.rolling = Motion.countTo(r.cost, r.lastCost, v.cost, 0.5, costFmt)
+			rolling = true
+		end
+	end
 	if v.isMax then
 		r.value.Text = Format.value(v.valueNow) .. " " .. v.unit
 		r.cost.Text = Copy.stand.max
@@ -124,16 +163,78 @@ local function refresh(e: Entry)
 		r.coin.Visible = false
 	else
 		r.value.Text = Format.value(v.valueNow) .. " > " .. Format.value(v.valueNext :: number) .. " " .. v.unit
-		r.cost.Text = Copy.render(Copy.stand.cost, { cost = Format.coins(v.cost :: number) })
-		r.cost.TextColor3 = Ui.rgb(if v.canAfford then C.good else C.bad)
+		if not rolling then
+			r.cost.Text = costFmt(v.cost :: number)
+		end
 		r.coin.Visible = true
+		-- the price reads green (breathing) when you can buy, red when you cannot
+		if not (r.flashingBad and os.clock() < r.flashingBad) then
+			r.cost.TextColor3 = Ui.rgb(if v.canAfford then C.good else C.bad)
+		end
 	end
-	r.card.BackgroundColor3 = Ui.rgb(if v.canAfford then 0x2F6B3F else C.panel)
+	r.lastLevel, r.lastCost = v.level, v.cost
+	-- affordability pulse: a slow breathe on the price pill (UIScale 1 to 1.04), off when unaffordable or maxed
+	local wantPulse = v.canAfford and not v.isMax
+	if wantPulse and not r.pulse then
+		r.costRow.AnchorPoint = Vector2.new(0.5, 0.5)
+		r.costRow.Position = UDim2.fromScale(0.5, StandBoard.ROWS.price[1] + StandBoard.ROWS.price[2] / 2)
+		r.pulse = Motion.breathe(r.costRow, { peak = 1.04, period = 1.4 })
+	elseif not wantPulse and r.pulse then
+		r.pulse:cancel(false)
+		r.pulse = nil
+	end
+	r.stroke.Color = Ui.rgb(if e.highlight then C.gold else C.ink)
+	r.costRow.BackgroundColor3 = Ui.rgb(if v.canAfford and not v.isMax then 0x1E4A2B else C.sunk)
 	e.prompt.Enabled = not v.isMax
 	e.prompt.ActionText = Copy.prompts.stand.action
 	e.prompt.ObjectText = Copy.render(Copy.prompts.stand.object, { upgrade = v.name, level = v.level })
 		.. (if v.cost then " - " .. Copy.render(Copy.stand.cost, { cost = Format.coins(v.cost) }) else "")
 	e.lastKey = key
+end
+
+-- One-shot world feedback at the stand: sparkles in the accent colour and a ground ring (spec 5.3). Cosmetic, client only.
+local function worldPop(e: Entry, low: boolean)
+	local anchor = e.gui.Parent :: Part?
+	if not anchor then
+		return
+	end
+	local base = anchor.Position - Vector3.new(0, e.standHeight / 2, 0)
+	local att = Instance.new("Attachment")
+	att.Position = Vector3.new(0, -e.standHeight / 2 + 1, 0)
+	att.Parent = anchor
+	local em = Instance.new("ParticleEmitter")
+	em.Texture = "rbxasset://textures/particles/sparkles_main.dds"
+	em.Color = ColorSequence.new(Ui.rgb(Theme.grad.gold.top))
+	em.LightEmission = 1
+	em.Lifetime = NumberRange.new(0.5, 0.6)
+	em.Speed = NumberRange.new(4, 8)
+	em.SpreadAngle = Vector2.new(30, 30)
+	em.EmissionDirection = Enum.NormalId.Top
+	em.Size = NumberSequence.new({ NumberSequenceKeypoint.new(0, 0.9), NumberSequenceKeypoint.new(1, 0) })
+	em.Rate = 0
+	em.Enabled = false
+	em.Parent = att
+	em:Emit(if low then 8 else 16)
+	task.delay(1, function()
+		att:Destroy()
+	end)
+	if not low then
+		local ring = Instance.new("Part")
+		ring.Name = "StandRing"
+		ring.Shape = Enum.PartType.Cylinder
+		ring.Anchored, ring.CanCollide, ring.CanQuery, ring.CanTouch = true, false, false, false
+		ring.Material = Enum.Material.Neon
+		ring.Color = Ui.rgb(Theme.grad.gold.top)
+		ring.Transparency = 0.3
+		ring.Size = Vector3.new(0.2, 2, 2)
+		ring.CFrame = CFrame.new(base + Vector3.new(0, 0.2, 0)) * CFrame.Angles(0, 0, math.pi / 2)
+		ring.Parent = workspace
+		local tw = game:GetService("TweenService"):Create(ring, TweenInfo.new(0.5, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), { Size = Vector3.new(0.2, 8, 8), Transparency = 1 })
+		tw:Play()
+		tw.Completed:Once(function()
+			ring:Destroy()
+		end)
+	end
 end
 
 local function buy(e: Entry)
@@ -148,10 +249,24 @@ local function buy(e: Entry)
 			local data = res.data or {}
 			Toasts.show("UpgradeBought", { upgrade = e.upgrade.displayName, level = data.newLevel or "" })
 			Audio.play("upgradeBuy", 0.9)
-			Ui.tween(e.refs.scale, 0.1, { Scale = 1.18 }).Completed:Once(function()
-				Ui.tween(e.refs.scale, 0.25, { Scale = 1 }, Enum.EasingStyle.Back)
-			end)
+			Motion.punch(e.refs.holder, 0.18)
+			worldPop(e, Motion.isLowEffects())
+			-- coins count down in the HUD and a float text drifts from the board
+			local cam = workspace.CurrentCamera
+			local anchor = e.gui.Parent :: Part?
+			if cam and anchor and e.refs.lastCost then
+				local v, on = cam:WorldToViewportPoint(anchor.Position + e.gui.StudsOffsetWorldSpace)
+				if on then
+					Motion.floatText(Vector2.new(v.X, v.Y), "-" .. Format.coins(e.refs.lastCost), Theme.grad.bad.top)
+				end
+			end
 		else
+			if res.code == "NotEnoughCoins" then
+				-- can't afford: the board shakes and the price flashes red (Toasts.showCode plays denied)
+				Motion.shake(e.refs.card, { amplitude = 6, flash = false })
+				e.refs.flashingBad = os.clock() + 0.4
+				e.refs.cost.TextColor3 = Ui.rgb(Theme.grad.bad.top)
+			end
 			Toasts.showCode(res.code)
 		end
 		refresh(e)
@@ -165,19 +280,28 @@ local function updateHighlight(e: Entry, on: boolean)
 			FillTransparency = 0.6, OutlineTransparency = 0, DepthMode = Enum.HighlightDepthMode.Occluded,
 		}, e.model)
 		e.highlight = h
+		e.refs.arrowGui.Enabled = true
+		e.refs.bob = Motion.loop(e.refs.arrow, 0.6, "sine", { Position = UDim2.new(0.5, 0, 0.5, -8) }, true)
 	elseif not on and e.highlight then
 		e.highlight:Destroy()
 		e.highlight = nil
+		e.refs.arrowGui.Enabled = false
+		if e.refs.bob then
+			e.refs.bob:cancel(false)
+			e.refs.bob = nil
+		end
 	end
+	e.refs.stroke.Color = Ui.rgb(if on then C.gold else C.ink)
 end
 
 local watching: { [Instance]: boolean } = {}
 
 local function build(inst: Instance, id: string, upgrade: any, cf: CFrame, size: Vector3)
 	local anchor = Ui.anchor(inst, cf.Position, "StandAnchor")
-	local gui, refs = buildGui(anchor, size.Y / 2 + 3.5)
+	local gui, refs = buildGui(anchor, size.Y)
 	local prompt = Ui.prompt(anchor, { action = Copy.stand.prompt, object = upgrade.displayName .. " Lv 1", distance = 12, hold = 0.15 })
-	local e: Entry = { model = inst, upgradeId = id, upgrade = upgrade, gui = gui, refs = refs, prompt = prompt, highlight = nil, busy = false, lastKey = "", full = true }
+	PromptUi.style(prompt)
+	local e: Entry = { model = inst, upgradeId = id, upgrade = upgrade, gui = gui, refs = refs, prompt = prompt, highlight = nil, busy = false, lastKey = "", full = true, standHeight = size.Y }
 	entries[inst] = e
 	prompt.Triggered:Connect(function()
 		buy(e)
@@ -211,7 +335,9 @@ local function attach(inst: Instance)
 			local anchor = e.gui.Parent :: Part?
 			if anchor then
 				anchor.Position = cf.Position
-				e.gui.StudsOffsetWorldSpace = Vector3.new(0, size.Y / 2 + 3.5, 0)
+				e.standHeight = size.Y
+				e.gui.StudsOffsetWorldSpace = Vector3.new(0, StandBoard.centreOffset(size.Y, e.full), 0)
+				e.refs.arrowGui.StudsOffsetWorldSpace = Vector3.new(0, StandBoard.centreOffset(size.Y, true) + StandBoard.FULL.h / 2 + 1.2, 0)
 			end
 		end
 	end)
