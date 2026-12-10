@@ -278,6 +278,53 @@ function Build.floorsAndChests(): string
 	return "floors and chests: " .. counts.parts .. " parts"
 end
 
+-- Incremental: spawn pads, pen floors and gate rune pads (the last grey-box leftovers), plus a fresh island floor pass.
+function Build.leftovers(): string
+	assert(not RunService:IsRunning(), "BuildWorld runs in Edit mode only")
+	counts.parts = 0
+	local function replace(f: Instance, name: string)
+		for _, c in f:GetChildren() do
+			if c.Name == name then
+				c:Destroy()
+			end
+		end
+	end
+	for _, plot in workspace.Plots:GetChildren() do
+		local f = plot:FindFirstChild("Art")
+		local ground = plot:FindFirstChild("Ground") :: BasePart?
+		if f and ground then
+			local spawn = plot:FindFirstChild("Spawn") :: BasePart?
+			if spawn then
+				replace(f, "SpawnPad")
+				place("SpawnPad", facing(top(spawn).Position, ground.Position), f, false)
+			end
+			local pen = plot:FindFirstChild("Pen") :: BasePart?
+			if pen then
+				replace(f, "PenFloor")
+				place("PenFloor", facing(top(pen).Position, ground.Position), f, false)
+			end
+		end
+	end
+	for _, isl in workspace.Islands:GetChildren() do
+		local f = isl:FindFirstChild("Art")
+		local ground = isl:FindFirstChild("Ground") :: BasePart?
+		if f and ground then
+			replace(f, "GatePad_" .. isl.Name)
+			for _, gname in { "Gate", "ReturnGate" } do
+				local g = isl:FindFirstChild(gname) :: BasePart?
+				if g then
+					place("GatePad_" .. isl.Name, facing(top(g).Position, ground.Position), f, false)
+				end
+			end
+			replace(f, isl.Name .. "Floor")
+			if art(isl.Name .. "Floor") then
+				place(isl.Name .. "Floor", top(ground), f, false)
+			end
+		end
+	end
+	return "leftovers: " .. counts.parts .. " parts"
+end
+
 function Build.clear(): string
 	assert(not RunService:IsRunning(), "BuildWorld runs in Edit mode only")
 	local n = 0
