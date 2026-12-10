@@ -196,6 +196,15 @@ local function buildChips(root: Instance)
 	els.flockBlock = fblk
 	local fHolder, fLabel = Ui.chip({ Name = "Chip", text = "", icon = "flock", width = 176, height = 46, stroke = Theme.stroke.thick }, fblk.inner)
 	els.flockHolder, els.flockText = fHolder, fLabel
+	-- one line, shrink to fit ("Golden Flock! 0:19 left" wrapped onto two lines in the 176 px chip)
+	fLabel.TextWrapped = false
+	fLabel.TextScaled = true
+	if not fLabel:FindFirstChildOfClass("UITextSizeConstraint") then
+		local c = Instance.new("UITextSizeConstraint")
+		c.MinTextSize = 10
+		c.MaxTextSize = 16
+		c.Parent = fLabel
+	end
 	els.flockFace = faceOf(fHolder)
 	els.flockIcon = els.flockFace:FindFirstChild("Icon")
 	Ui.tintIcon(els.flockIcon, C.flock)
