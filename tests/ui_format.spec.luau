@@ -1,0 +1,103 @@
+--!strict
+local t = require("./lib/t")
+local F = require("../src/Client/UI/Format")
+local Copy = require("../src/Client/UI/Copy")
+local Theme = require("../src/Client/UI/Theme")
+
+t.test("abbreviate: small numbers", function()
+	t.eq(F.abbreviate(0), "0")
+	t.eq(F.abbreviate(7), "7")
+	t.eq(F.abbreviate(999), "999")
+	t.eq(F.abbreviate(12.9), "12")
+	t.eq(F.abbreviate(0 / 0), "0")
+end)
+
+t.test("abbreviate: the spec examples", function()
+	t.eq(F.abbreviate(1200), "1.2K")
+	t.eq(F.abbreviate(3.4e6), "3.4M")
+	t.eq(F.abbreviate(5.6e9), "5.6B")
+end)
+
+t.test("abbreviate: boundaries truncate, never round up", function()
+	t.eq(F.abbreviate(1000), "1K")
+	t.eq(F.abbreviate(1999), "1.9K")
+	t.eq(F.abbreviate(12345), "12.3K")
+	t.eq(F.abbreviate(123456), "123K")
+	t.eq(F.abbreviate(999999), "999K")
+	t.eq(F.abbreviate(1e6), "1M")
+	t.eq(F.abbreviate(1e12), "1T")
+	t.eq(F.abbreviate(2.5e15), "2.5Qa")
+	t.eq(F.abbreviate(-1500), "-1.5K")
+	t.eq(F.abbreviate(1e21), "1000Qi")
+end)
+
+t.test("coins floors and rate keeps one decimal", function()
+	t.eq(F.coins(12.9), "12")
+	t.eq(F.rate(2.5), "2.5")
+	t.eq(F.rate(12.5), "12")
+	t.eq(F.rate(0.4), "0.4")
+	t.eq(F.rate(1500), "1.5K")
+end)
+
+t.test("commas and odds", function()
+	t.eq(F.withCommas(250000), "250,000")
+	t.eq(F.withCommas(999), "999")
+	t.eq(F.withCommas(1234567), "1,234,567")
+	t.eq(F.odds(250000), "1 in 250,000")
+	t.eq(F.odds(0), "1 in 1")
+end)
+
+t.test("clock rounds up and rolls hours", function()
+	t.eq(F.clock(0), "0:00")
+	t.eq(F.clock(0.2), "0:01")
+	t.eq(F.clock(65), "1:05")
+	t.eq(F.clock(600), "10:00")
+	t.eq(F.clock(3725), "1:02:05")
+	t.eq(F.clock(-3), "0:00")
+end)
+
+t.test("away, percent, value", function()
+	t.eq(F.away(30), "1m")
+	t.eq(F.away(45 * 60), "45m")
+	t.eq(F.away(3 * 3600 + 20 * 60), "3h 20m")
+	t.eq(F.away(2 * 3600), "2h")
+	t.eq(F.percent(0.456), "46%")
+	t.eq(F.percent(2), "100%")
+	t.eq(F.value(40), "40")
+	t.eq(F.value(2.9), "2.9")
+	t.eq(F.value(1.35), "1.35")
+	t.eq(F.value(1000), "1,000")
+end)
+
+t.test("copy: ASCII only, no emojis, never the word bot", function()
+	for _, s in Copy.all() do
+		t.ok(not string.find(s, "[\128-\255]"), "non-ASCII in: " .. s)
+		t.ok(not string.find(string.lower(s), "%f[%a]bots?%f[%A]"), "banned word in: " .. s)
+	end
+end)
+
+t.test("copy: render fills placeholders and leaves unknown ones", function()
+	t.eq(Copy.render("{a} and {b}", { a = 1 }), "1 and {b}")
+	t.eq(Copy.render("{n} coins", { n = 5000 }, function(_, v) return F.coins(v) end), "5K coins")
+	t.eq(Copy.render("plain", nil), "plain")
+end)
+
+t.test("copy: every code maps to a real toast", function()
+	for code, key in Copy.codeToKey do
+		t.ok(Copy.toast(key) ~= nil, code .. " -> " .. key)
+	end
+	t.eq(Copy.toast("NoSuchKey"), nil)
+	for key, e in Copy.toasts do
+		t.ok(({ good = true, bad = true, info = true, warn = true })[e.tone], key .. " tone")
+	end
+end)
+
+t.test("theme colour helpers", function()
+	local r, g, b = Theme.toRgb(0xFFB31A)
+	t.eq(r, 255); t.eq(g, 179); t.eq(b, 26)
+	t.eq(Theme.lerpHex(0x000000, 0xFFFFFF, 0.5), 0x808080)
+	t.eq(Theme.textOn(0xFFFFFF), Theme.colours.ink)
+	t.eq(Theme.textOn(0x1B1B2F), Theme.colours.white)
+end)
+
+return t.finish()

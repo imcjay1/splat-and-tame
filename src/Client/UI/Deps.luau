@@ -1,0 +1,45 @@
+--!strict
+-- One place that resolves the shared modules the UI needs (Roblox runtime only).
+-- Contracts: ReplicatedStorage.Shared.Contracts.<Name>; Config: ReplicatedStorage.Shared.Config.
+
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+
+local shared = ReplicatedStorage:WaitForChild("Shared")
+local contracts = shared:WaitForChild("Contracts")
+
+local StandInfo = require(script.Parent.StandInfo)
+local PanelModels = require(script.Parent.PanelModels)
+
+local Deps = {}
+
+Deps.Net = require(contracts:WaitForChild("Net")) :: any
+Deps.Events = require(contracts:WaitForChild("Events")) :: any
+Deps.World = require(contracts:WaitForChild("World")) :: any
+Deps.Analytics = require(contracts:WaitForChild("Analytics")) :: any
+Deps.Config = require(shared:WaitForChild("Config")) :: any
+
+-- Shared/Logic/Costs is owned by Economy and may not exist yet: fall back to the documented formulas.
+local costs: any = StandInfo.fallbackCosts
+local rebirthCosts: any = PanelModels.fallbackRebirth
+local logic = shared:FindFirstChild("Logic")
+if logic then
+	local costsModule = logic:FindFirstChild("Costs")
+	if costsModule then
+		local ok, mod = pcall(require, costsModule)
+		if ok and type(mod) == "table" and mod.upgradeValue and mod.upgradeCost then
+			costs = mod
+			if mod.rebirthCost and mod.rebirthMultiplier then
+				rebirthCosts = mod
+			end
+		end
+	end
+end
+Deps.costs = costs :: StandInfo.Costs
+Deps.rebirthCosts = rebirthCosts :: PanelModels.CostFns
+
+function Deps.rarityColour(id: string): number?
+	local r = Deps.Config.RarityById[id]
+	return if r then r.colour else nil
+end
+
+return Deps

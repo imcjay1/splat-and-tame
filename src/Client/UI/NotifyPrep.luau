@@ -1,0 +1,49 @@
+--!strict
+-- Maps a server Notify (key + params) to what the UI should do. Pure: lookups are passed in.
+-- Server params carry ids (islandId), never text, so names are resolved here from Config.
+
+local NotifyPrep = {}
+
+export type Action = { kind: string, key: string?, params: { [string]: any }?, panel: string?, args: any? }
+export type Ctx = {
+	islandName: (string) -> string?,
+	copy: any, -- Copy
+	hasToast: (string) -> boolean,
+}
+
+local function render(copy: any, template: string, params: { [string]: any }): string
+	return copy.render(template, params)
+end
+
+function NotifyPrep.prepare(key: string, params: { [string]: any }?, ctx: Ctx): Action
+	local p: { [string]: any } = if params then table.clone(params) else {}
+	local islandId = p.islandId
+	if type(islandId) == "string" then
+		p.island = ctx.islandName(islandId) or islandId
+	end
+
+	if key == "IslandUnlockOffer" then
+		return { kind = "panel", panel = "unlock", args = { islandId = islandId, coins = p.coins } }
+	elseif key == "OfflineEarnings" then
+		return { kind = "panel", panel = "offline" } -- the popup reads the pending amount from state
+	elseif key == "IslandLocked" then
+		local needs: { string } = {}
+		if type(p.tames) == "number" and p.tames > 0 then
+			table.insert(needs, render(ctx.copy, ctx.copy.needs.tames, { n = p.tames }))
+		end
+		if type(p.blasterRangeLevel) == "number" and p.blasterRangeLevel > 1 then
+			table.insert(needs, render(ctx.copy, ctx.copy.needs.range, { n = p.blasterRangeLevel }))
+		end
+		if #needs == 0 then
+			return { kind = "toast", key = "Locked" }
+		end
+		p.needs = table.concat(needs, ctx.copy.needs.join)
+		return { kind = "toast", key = key, params = p }
+	end
+	if ctx.hasToast(key) then
+		return { kind = "toast", key = key, params = p }
+	end
+	return { kind = "none" }
+end
+
+return NotifyPrep
