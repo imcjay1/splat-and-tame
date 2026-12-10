@@ -28,6 +28,7 @@ for _, file in {
 	"src/Server/Creatures/MotionLogic.luau",
 	"src/Server/Creatures/PathLogic.luau",
 	"src/Server/Creatures/Placement.luau",
+	"src/Server/Creatures/AutoTagLogic.luau",
 	"src/Client/Blaster/AimAssist.luau",
 	"src/Client/Blaster/Smoothing.luau",
 	"src/Client/Blaster/FxMath.luau",
