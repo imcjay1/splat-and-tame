@@ -77,21 +77,38 @@ local function call(fnName: string, ...): any
 	return result
 end
 
+-- Only real templates carry AnimalId; grey-box stand-ins skip the kit entirely (it warns on them).
+local function isKitModel(model: Model): boolean
+	return model:GetAttribute("AnimalId") ~= nil
+end
+
 function VoxelKitAdapter.setMotion(model: Model, motion: string, studsPerSecond: number)
+	if not isKitModel(model) then
+		return
+	end
 	call("setMotion", model, motion, studsPerSecond)
 end
 
 -- Returns the clip length in seconds (0 when there is no kit or no such clip).
 function VoxelKitAdapter.play(model: Model, clip: string, looped: boolean?): number
+	if not isKitModel(model) then
+		return 0
+	end
 	local seconds = call("play", model, MotionLogic.cleanClip(clip), { looped = looped == true })
 	return if type(seconds) == "number" then seconds else 0
 end
 
 function VoxelKitAdapter.stop(model: Model)
+	if not isKitModel(model) then
+		return
+	end
 	call("stop", model)
 end
 
 function VoxelKitAdapter.setOutline(model: Model, on: boolean)
+	if not isKitModel(model) then
+		return
+	end
 	call("setOutline", model, on)
 end
 
