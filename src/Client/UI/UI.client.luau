@@ -249,6 +249,7 @@ end)
 ------------------------------------------------------------------------ state-driven bits
 task.spawn(function()
 	local state = ClientState.waitForReady()
+	require(UI.Parent.Intro.IntroSignal).waitDone(30) -- music and the offline popup wait for the intro
 	Audio.applySettings(state.settings or {})
 	local function applyMotionSettings(st: any)
 		Motion.setReduced(type(st) == "table" and st.reducedMotion == true)
