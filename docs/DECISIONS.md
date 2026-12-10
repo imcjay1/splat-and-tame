@@ -37,3 +37,5 @@ Cameron's calls, newest first. Builders follow these over any earlier draft.
 - Cameron left the rare art call to the orchestrator ("if you're happy with the models, so am I, as long as they look good").
 - Aurora Ray approved after round 3 (lavender-to-teal back, flat Neon tail, aurora fins); goes in-game, source rebuilt:MantaRay.
 - Ribbon Kite held for a post-launch update after three failed passes (pale, weak at 40 px). Removed from Config.Creatures so it cannot roll. Launch rares: Halo Ram (Mythic), Tempest Whale and Aurora Ray (Secret).
+- Aurora Ray built in Studio from pack MantaRay (template scale 5.5, matches scaleVsBlender), pack Tail1/Tail2 removed, scaled to 13-stud wingspan (about 52 in-world at Secret x4). Image id 72353871948269 (decal 81216910594701).
+- Tempest Whale texture re-uploaded (first image never loaded): image id 87145255601643 (decal 140300580748594).
