@@ -2,6 +2,8 @@
 -- Server announcement banners (RareTame, SkyTakeover, PaintStorm) and any one-off banner text.
 -- Banners about the local player's own Secret wait until their cinematic has finished so the sky tint
 -- never spoils the reveal. Roblox runtime; wording comes from AnnounceModel + Copy.
+-- Own ScreenGui (DisplayOrder 26, above the panels at 20) so a banner never hides under a panel scrim.
+-- Look (spec 5.4): 80 px high, e3, tier gradient, 64 px icon overhanging the left edge, white heading text.
 
 local Players = game:GetService("Players")
 local RunService = game:GetService("RunService")
@@ -13,6 +15,8 @@ local Copy = require(script.Parent.Copy)
 local CreatureIcon = require(script.Parent.CreatureIcon)
 local Deps = require(script.Parent.Deps)
 local Format = require(script.Parent.Format)
+local FxScreen = require(script.Parent.FxScreen)
+local Motion = require(script.Parent.Motion)
 local Sky = require(script.Parent.Sky)
 local Theme = require(script.Parent.Theme)
 local Ui = require(script.Parent.UiKit)
@@ -22,12 +26,25 @@ local Banners = {}
 local Config = Deps.Config
 local localPlayer = Players.LocalPlayer
 
-local frame: Frame
+local BANNER_H = 80
+local gui: ScreenGui
+local uiScale: UIScale
+local rootFrame: Frame
+local holder: Frame
+local face: CanvasGroup
+local faceGradient: UIGradient? = nil
+local faceStroke: UIStroke
+local shadow: Frame
 local icon: ImageLabel
+local iconGlow: Frame
 local label: TextLabel
-local accent: Frame
 local current: { priority: number, until_: number }? = nil
-local pending: { { text: string, colour: number, seconds: number, priority: number, sky: any?, waitForCinematic: boolean, creatureId: string? } } = {}
+local shineHandle: any = nil
+local hideToken = 0
+local bottomMargin = 12
+local lastFlockAt = -10
+type Pending = { text: string, colour: number, seconds: number, priority: number, sky: any?, waitForCinematic: boolean, creatureId: string?, style: string, rarity: string? }
+local pending: { Pending } = {}
 local isCinematicBusy: () -> boolean = function()
 	return false
 end
@@ -41,21 +58,104 @@ local function lowEffects(): boolean
 	return s ~= nil and s.settings ~= nil and s.settings.lowEffects == true
 end
 
-local function display(b: { text: string, colour: number, seconds: number, priority: number, sky: any?, creatureId: string? })
+-- Paint the banner for a style: rarity banners use the deep tier tint with a bright tier rim (white text reads on it),
+-- Secret adds the aurora rim, the flock uses the gold flock gradient with ink text, everything else its accent colour.
+local function skin(b: Pending)
+	for _, c in face:GetChildren() do
+		if c:IsA("UIGradient") then
+			Motion.cancelAll(c)
+			c:Destroy()
+		end
+	end
+	local oldStroke = faceStroke:FindFirstChild("RimGradient")
+	if oldStroke then
+		Motion.cancelAll(oldStroke)
+		oldStroke:Destroy()
+	end
+	faceStroke.Color = Ui.rgb(Theme.colours.ink)
+	local textColour = Theme.colours.white
+	local strokeText = true
+	if b.style == "flock" then
+		Ui.gradient(face, Theme.grad.flock.top, Theme.grad.flock.bottom, 90)
+		textColour, strokeText = Theme.colours.inkText, false
+		faceStroke.Color = Ui.rgb(Theme.grad.flock.shadow)
+		shadow.BackgroundColor3 = Ui.rgb(Theme.grad.flock.shadow)
+	elseif (b.style == "rarity" or b.style == "secret") and b.rarity and (Theme.rarity :: any)[b.rarity] then
+		local g = Theme.gradFor("rarityDeep:" .. b.rarity) :: any
+		Ui.gradient(face, g.top, g.bottom, 90)
+		faceStroke.Color = Color3.new(1, 1, 1)
+		local rim = Ui.gradientFor(faceStroke, "rarity:" .. b.rarity) -- Mythic spins, Secret sweeps the aurora
+		rim.Name = "RimGradient"
+		shadow.BackgroundColor3 = Ui.rgb(Theme.colours.shadow)
+	else
+		local flat = b.colour
+		Ui.gradient(face, Theme.lerpHex(flat, 0xFFFFFF, 0.1), Theme.darken(flat, 0.55), 90)
+		faceStroke.Color = Ui.rgb(Theme.darken(flat, 0.4))
+		shadow.BackgroundColor3 = Ui.rgb(Theme.colours.shadow)
+	end
+	label.TextColor3 = Ui.rgb(textColour)
+	local st = label:FindFirstChildOfClass("UIStroke")
+	if st then
+		st.Enabled = strokeText
+	end
+	iconGlow.BackgroundColor3 = Ui.rgb(if b.rarity then Theme.rarityText(b.rarity) else b.colour)
+end
+
+local function restPosition(): UDim2
+	return UDim2.new(0.5, 0, 1, -bottomMargin)
+end
+
+local function display(b: Pending)
+	hideToken += 1
+	Motion.cancelAll(holder)
+	if shineHandle then
+		shineHandle:cancel(false)
+		shineHandle = nil
+	end
+	skin(b)
 	label.Text = b.text
 	-- creature icon on the left; with no icon (unknown id) the text keeps its normal position
 	local icon_ = CreatureIcon.iconFor(Config.Icons, b.creatureId, true)
 	icon.Visible = icon_ ~= nil
+	iconGlow.Visible = icon_ ~= nil
 	if icon_ then
 		icon.Image = icon_.image
 	end
-	label.Position = UDim2.fromOffset(if icon_ then 80 else 26, 4)
-	label.Size = UDim2.new(1, if icon_ then -94 else -40, 1, -8)
-	accent.BackgroundColor3 = Ui.rgb(b.colour)
-	label.TextColor3 = Ui.rgb(Theme.colours.white)
-	frame.Visible = true
-	frame.Position = UDim2.new(0.5, 0, 1, 40)
-	Ui.tween(frame, 0.3, { Position = UDim2.new(0.5, 0, 1, -frame:GetAttribute("BottomMargin")) }, Enum.EasingStyle.Back)
+	label.Position = UDim2.fromOffset(if icon_ then 70 else 22, 4)
+	label.Size = UDim2.new(1, if icon_ then -86 else -38, 1, -8)
+	holder.Visible = true
+	face.GroupTransparency = 0
+	holder.Position = UDim2.new(0.5, 0, 1, BANNER_H + 40)
+	Motion.tween(holder, 0.36, "back", { Position = restPosition() })
+	if icon_ then
+		Motion.pop(icon, { delay = 0.1, peak = 1.25 })
+	end
+	if b.style == "flock" then
+		shineHandle = Motion.shine(face, { period = 1.2 })
+		if os.clock() - lastFlockAt > 5 then
+			lastFlockAt = os.clock()
+			-- gold edge glow pulsing for 3 s, then off; 30 gold confetti from the chip area
+			if not lowEffects() then
+				FxScreen.fadeEdge(Theme.grad.flock.top, 0.45, 0.3)
+				for i = 1, 3 do
+					task.delay(i - 0.5, function()
+						FxScreen.fadeEdge(Theme.grad.flock.top, if i % 2 == 1 then 0.7 else 0.45, 0.5)
+					end)
+				end
+				task.delay(3, function()
+					FxScreen.fadeEdge(Theme.grad.flock.top, 0, 0.5)
+				end)
+			end
+			local abs = gui.AbsoluteSize
+			Motion.confetti(Vector2.new(abs.X * 0.82, abs.Y * 0.08), 30, { Theme.grad.flock.top, 0xFFFFFF, Theme.grad.gold.bottom })
+		end
+	elseif (b.style == "rarity" or b.style == "secret") and b.rarity and b.rarity ~= "Common" then
+		task.delay(0.3, function()
+			if shineHandle == nil then
+				shineHandle = Motion.shine(face, { once = true })
+			end
+		end)
+	end
 	current = { priority = b.priority, until_ = os.clock() + b.seconds }
 	Audio.play("bannerRare", 0.8)
 	if b.sky then
@@ -64,17 +164,30 @@ local function display(b: { text: string, colour: number, seconds: number, prior
 end
 
 local function hide()
-	Ui.tween(frame, 0.25, { Position = UDim2.new(0.5, 0, 1, 40) }).Completed:Once(function()
-		if current == nil then
-			frame.Visible = false
+	hideToken += 1
+	local token = hideToken
+	if shineHandle then
+		shineHandle:cancel(false)
+		shineHandle = nil
+	end
+	current = nil
+	Motion.tween(holder, 0.22, "exit", { Position = UDim2.new(0.5, 0, 1, BANNER_H + 40) }):onDone(function()
+		if token == hideToken and current == nil then
+			holder.Visible = false
 		end
 	end)
-	current = nil
 end
 
 -- Anything shown here is queued by priority; a higher priority replaces the one showing.
-function Banners.showText(text: string, colour: number, seconds: number, priority: number?, sky: any?, waitForCinematic: boolean?, creatureId: string?)
-	table.insert(pending, { text = text, colour = colour, seconds = seconds, priority = priority or 1, sky = sky, waitForCinematic = waitForCinematic == true, creatureId = creatureId })
+-- A second call with the same text within 2 s is dropped (UI.client and an announcement may both ask for the flock).
+function Banners.showText(text: string, colour: number, seconds: number, priority: number?, sky: any?, waitForCinematic: boolean?, creatureId: string?, style: string?, rarity: string?)
+	for _, p in pending do
+		if p.text == text then
+			return
+		end
+	end
+	local st = style or (if text == Copy.hud.flockBanner then "flock" else "info")
+	table.insert(pending, { text = text, colour = colour, seconds = seconds, priority = priority or 1, sky = sky, waitForCinematic = waitForCinematic == true, creatureId = creatureId, style = st, rarity = rarity })
 	table.sort(pending, function(a, b)
 		return a.priority > b.priority
 	end)
@@ -112,31 +225,40 @@ function Banners.announce(kind: string, data: any)
 	local b = AnnounceModel.build(kind, data, ctx)
 	if b then
 		local own = type(data) == "table" and data.userId == localPlayer.UserId
-		Banners.showText(b.text, b.colour, b.seconds, b.priority, b.sky, own and b.sky ~= nil, b.creatureId)
+		Banners.showText(b.text, b.colour, b.seconds, b.priority, b.sky, own and b.sky ~= nil, b.creatureId, b.style, b.rarity)
 	end
 end
 
 function Banners.applyLayout(info: any)
-	frame:SetAttribute("BottomMargin", info.margin.bottom + 4)
-	frame.Size = UDim2.fromOffset(math.min(560, info.viewW - info.margin.left - info.margin.right), 64)
+	uiScale.Scale = info.scale
+	rootFrame.Size = UDim2.fromScale(1 / info.scale, 1 / info.scale)
+	bottomMargin = info.margin.bottom + 4
+	holder.Size = UDim2.fromOffset(math.min(560, info.viewW - info.margin.left - info.margin.right - 16), BANNER_H)
 	if current then
-		frame.Position = UDim2.new(0.5, 0, 1, -(info.margin.bottom + 4))
+		holder.Position = restPosition()
 	end
 end
 
-function Banners.init(root: Instance)
-	frame = Ui.frame({
-		Name = "Banner", AnchorPoint = Vector2.new(0.5, 1), Position = UDim2.new(0.5, 0, 1, 40),
-		Size = UDim2.fromOffset(520, 64), BackgroundColor3 = Ui.rgb(Theme.colours.ink), Visible = false, ZIndex = 8,
-	}, root)
-	frame:SetAttribute("BottomMargin", 12)
-	Ui.corner(frame, Theme.radius.normal)
-	Ui.stroke(frame, Theme.stroke.thick, Theme.colours.white, 0.6)
-	accent = Ui.frame({ Name = "Accent", Size = UDim2.new(0, 10, 1, -12), Position = UDim2.fromOffset(8, 6), BackgroundColor3 = Ui.rgb(0xFFB31A), ZIndex = 9 }, frame)
-	Ui.pill(accent)
-	icon = Ui.make("ImageLabel", { Name = "Icon", BackgroundTransparency = 1, Size = UDim2.fromOffset(52, 52), AnchorPoint = Vector2.new(0, 0.5), Position = UDim2.new(0, 22, 0.5, 0), ScaleType = Enum.ScaleType.Fit, Visible = false, ZIndex = 9 }, frame)
-	label = Ui.text({ text = "", size = 21, wrapped = true, Size = UDim2.new(1, -40, 1, -8), Position = UDim2.fromOffset(26, 4), ZIndex = 9 }, frame)
-	Ui.make("UITextSizeConstraint", { MaxTextSize = 22, MinTextSize = 12 }, label)
+function Banners.init(_root: Instance)
+	gui = Ui.make("ScreenGui", {
+		Name = "SplatBanner", ResetOnSpawn = false, IgnoreGuiInset = false, ScreenInsets = Enum.ScreenInsets.CoreUISafeInsets,
+		DisplayOrder = 26, ZIndexBehavior = Enum.ZIndexBehavior.Sibling,
+	}, localPlayer:WaitForChild("PlayerGui"))
+	rootFrame = Ui.make("Frame", { Name = "Root", BackgroundTransparency = 1, Size = UDim2.fromScale(1, 1), Active = false }, gui)
+	uiScale = Ui.make("UIScale", { Scale = 1 }, rootFrame)
+	local h, f = Ui.surface({
+		Name = "Banner", AnchorPoint = Vector2.new(0.5, 1), Position = UDim2.new(0.5, 0, 1, BANNER_H + 40), Size = UDim2.fromOffset(520, BANNER_H),
+		radius = Theme.radius.large, elevation = 3, fill = "panel", canvas = true, ZIndex = 8,
+	}, rootFrame)
+	holder, face = h, f :: CanvasGroup
+	holder.Visible = false
+	shadow = holder:FindFirstChild("Shadow") :: Frame
+	faceStroke = face:FindFirstChildOfClass("UIStroke") :: UIStroke
+	-- icon overhangs the left edge by 12 px, with a soft glow behind it
+	iconGlow = Ui.frame({ Name = "IconGlow", Size = UDim2.fromOffset(76, 76), AnchorPoint = Vector2.new(0, 0.5), Position = UDim2.new(0, -18, 0.5, 0), BackgroundColor3 = Ui.rgb(0xFFFFFF), BackgroundTransparency = 0.78, ZIndex = 9, Visible = false, Active = false }, holder)
+	Ui.pill(iconGlow)
+	icon = Ui.make("ImageLabel", { Name = "Icon", BackgroundTransparency = 1, Size = UDim2.fromOffset(64, 64), AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.new(0, 20, 0.5, 0), ScaleType = Enum.ScaleType.Fit, Visible = false, ZIndex = 10 }, holder)
+	label = Ui.text({ text = "", type = "heading", wrapped = true, scaled = true, Size = UDim2.new(1, -40, 1, -8), Position = UDim2.fromOffset(22, 4), ZIndex = 11, align = Enum.TextXAlignment.Left }, face)
 
 	RunService.Heartbeat:Connect(function()
 		local now = os.clock()
