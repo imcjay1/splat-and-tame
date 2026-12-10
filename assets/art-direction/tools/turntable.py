@@ -77,8 +77,8 @@ def recolour_pixels(rgb, ramp_hex, accent_hex=None, protect_lo=0.14, protect_hi=
     neutral = keep if keep is not None else np.zeros(len(flat), dtype=bool)   # the pack's white eye glints stay white
     move = (l > protect_lo) & (l < protect_hi) & (flat.max(1) > 0.35) & ~neutral   # navy eyes and outlines stay
     if dark_fur:   # dark brown fur is recoloured; only navy (blue-dominant) eye pixels and the very darkest outlines stay
-        navy = (flat[:, 2] > flat[:, 0] + 0.03) & (flat.max(1) < 0.45)
-        move = (l > 0.03) & (l < protect_hi) & ~neutral & ~navy
+        navy = (flat[:, 2] > flat[:, 0] * 1.8 + 0.04) & (flat.max(1) < 0.45)
+        move = (l > 0.003) & (l < protect_hi) & ~neutral & ~navy
     if not move.any():
         return rgb
     res = flat.copy()

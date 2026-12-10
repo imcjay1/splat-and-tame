@@ -126,14 +126,16 @@ def stripes(axis, period, width, phase=0):
         return ((np.floor(P[:, axis]) - phase) % period) < width
     return fn
 
-def recolour_with_pattern(mesh, base_by_part, default, accent, contrast, pattern=None, dark_groups=()):
+def recolour_with_pattern(mesh, base_by_part, default, accent, contrast, pattern=None, dark_groups=(), glint_groups=None, white_ok=False):
     """Like recolour_parts, plus a pattern: {'groups': [...], 'fn': fn, 'ramp': [...], 'accent': [...]|None}."""
     img = atlas_of(mesh); px = read_px(img); W, H = img.size
     v = voxel_size(mesh); o = grid_origin(mesh, v)
     rects = part_pixel_rects(mesh)
     hsv_all = rgb_to_hsv(px[..., :3]); neutral_all = (hsv_all[..., 1] < 0.03) & (lum(px[..., :3]) > 0.88) & (px[..., 3] > 0.5)
     prot = np.zeros(px.shape[:2], dtype=bool)
-    for rl in rects.values():
+    for gname, rl in rects.items():
+        if glint_groups is not None and gname not in glint_groups:
+            continue
         for x0, y0, x1, y1 in rl:
             sub = neutral_all[y0:y1, x0:x1]
             if sub.size and sub.mean() < 0.5:
@@ -165,12 +167,20 @@ def recolour_with_pattern(mesh, base_by_part, default, accent, contrast, pattern
         for x0, y0, x1, y1 in rl:
             mask[y0:y1, x0:x1] = True
         region = px[mask][:, :3]
-        a = recolour_pixels(region, base_by_part.get(grp, default), accent, contrast=contrast, keep=prot[mask], dark_fur=grp in dark_groups)
+        a = recolour_pixels(region, base_by_part.get(grp, default), accent, contrast=contrast, keep=prot[mask], dark_fur=grp in dark_groups, protect_hi=(1.1 if white_ok else 0.985))
         for pt, pm in zip(pats, pat_masks):
             if grp in pt["groups"]:
-                bb = recolour_pixels(region, pt["ramp"], pt.get("accent"), contrast=pt.get("contrast", contrast), keep=prot[mask], dark_fur=grp in dark_groups)
+                bb = recolour_pixels(region, pt["ramp"], pt.get("accent"), contrast=pt.get("contrast", contrast), keep=prot[mask], dark_fur=grp in dark_groups, protect_hi=(1.1 if white_ok else 0.985))
                 a = np.where(pm[mask][:, None], bb, a)
         px[mask, :3] = a
+    # pixels that no part rectangle covers (mixed-group faces such as tusks or head fronts) get the default ramp
+    covered = np.zeros(px.shape[:2], dtype=bool)
+    for rl in rects.values():
+        for x0, y0, x1, y1 in rl:
+            covered[y0:y1, x0:x1] = True
+    left = (~covered) & (px[..., 3] > 0.5)
+    if left.any():
+        px[left, :3] = recolour_pixels(px[left][:, :3], default, accent, contrast=contrast, keep=None, dark_fur=bool(dark_groups), protect_hi=(1.1 if white_ok else 0.985))
     write_px(img, px)
     return img
 
