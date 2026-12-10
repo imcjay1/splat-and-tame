@@ -48,6 +48,10 @@ def build(cid, quick=True, clean=True):
     mesh.name = cid; arm.name = "Armature"
     v = voxel_size(mesh); o = grid_origin(mesh, v); info = part_info(mesh); scale = c["game_scale"]
     out = ROOT + "/creatures/ours/" + cid; os.makedirs(out, exist_ok=True)
+    if c.get("remove"):
+        dg = dominant_groups(mesh); bm = bmesh.new(); bm.from_mesh(mesh.data); bm.faces.ensure_lookup_table(); bm.verts.ensure_lookup_table()
+        dead = [f for f in bm.faces if all(dg[v.index] in c["remove"] for v in f.verts)]
+        bmesh.ops.delete(bm, geom=dead, context="FACES"); bm.to_mesh(mesh.data); bm.free(); mesh.data.update()
     img = recolour_with_pattern(mesh, c["parts"], c["default"], c["accent"], c.get("contrast", 0.9), c.get("pattern"), c.get("dark_groups", ()), c.get("glint_groups"), c.get("white_ok", False))
     img.name = cid + "_Base"
     img.filepath_raw = out + "/" + cid + "_Base.png"; img.file_format = "PNG"; img.save()     # Roblox atlas: pack layout, no dab pixels
