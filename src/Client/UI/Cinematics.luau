@@ -757,10 +757,16 @@ local function runOne(item: CinematicQueue.Item)
 			-- a pen copy appears elsewhere: only follow it when we have nothing better than the fallback
 			local pens = Workspace:FindFirstChild(World.Folders.PenCreatures)
 			local inPen = pens ~= nil and model:IsDescendantOf(pens)
+			local cf, size = model:GetBoundingBox()
 			if not (inPen and havePivot) then
-				local cf, size = model:GetBoundingBox()
 				pivot, modelSize, havePivot = cf.Position, size, true
 				extent = math.max(size.X, size.Y, size.Z)
+			elseif inPen then
+				-- The pen copy is the revealed creature; the snapshot was whatever stood in the aim (a Puff Bun for a
+				-- Halo Ram). Keep the pivot, but frame from the revealed model's own box (QA 10 Dec issue 5).
+				local sx, sy, sz = CameraRig.revealedSize(modelSize.X, modelSize.Y, modelSize.Z, size.X, size.Y, size.Z)
+				modelSize = Vector3.new(sx, sy, sz)
+				extent = math.max(sx, sy, sz)
 			end
 		end
 		-- slow motion for the creature's own animation and FX (spec 6.6); none in reduced motion

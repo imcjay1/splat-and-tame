@@ -37,6 +37,15 @@ function CameraRig.distance(sx: number, sy: number, sz: number, dolly: number, s
 	return math.max(want, CameraRig.floorFor(CameraRig.boundingRadius(sx, sy, sz)))
 end
 
+-- Framing size: the revealed creature's own bounding box when we have it, else the last-seen snapshot (which may be
+-- a different, smaller creature that the reveal replaced). Zero or missing sizes fall back to the snapshot.
+function CameraRig.revealedSize(snapX: number, snapY: number, snapZ: number, revX: number?, revY: number?, revZ: number?): (number, number, number)
+	if revX and revY and revZ and revX > 0 and revY > 0 and revZ > 0 then
+		return revX, revY, revZ
+	end
+	return snapX, snapY, snapZ
+end
+
 -- wantedLen: length of the ray from the look point to the wanted camera spot. hitLen: distance to the first solid
 -- hit along it, or nil. Returns the length to use and whether the pulled-in spot fell below `floor` (blocked).
 function CameraRig.pullIn(wantedLen: number, hitLen: number?, floor: number?): (number, boolean)
