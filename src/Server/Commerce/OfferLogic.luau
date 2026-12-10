@@ -3,8 +3,9 @@
 -- No requires, no Roblox globals. Times are seconds from any monotonic clock (os.clock on the server).
 --
 -- Rules:
---   * nothing in the first minSecondsPlayed of a player's session (default 300 = 5 minutes)
---   * at most one offer per cooldownSeconds per player (default 600 = 10 minutes)
+--   * nothing in the first minSecondsPlayed of a player's session
+--   * at most one offer per cooldownSeconds per player
+--   (live values come from Config.Economy.offers via fromEconomy; defaults below are only for tests)
 --   * never before the pen has been full once (Remotes.OfferTrigger contract), when requirePenFull
 --   * only products that are for sale (robloxId > 0) and, for passes, not already owned
 
@@ -30,6 +31,17 @@ OfferLogic.defaultConfig = {
 	requirePenFull = true,
 	dryStreakTames = 20,
 } :: Config
+
+-- Builds the config from Config.Economy.offers ({ minMinutesPlayed, requirePenFull, cooldownMinutes }).
+-- Timing is owned by Economy; the dry-streak length is the only value that stays here.
+function OfferLogic.fromEconomy(offers: { minMinutesPlayed: number, requirePenFull: boolean, cooldownMinutes: number }): Config
+	return {
+		minSecondsPlayed = offers.minMinutesPlayed * 60,
+		cooldownSeconds = offers.cooldownMinutes * 60,
+		requirePenFull = offers.requirePenFull,
+		dryStreakTames = OfferLogic.defaultConfig.dryStreakTames,
+	}
+end
 
 local RARE_RANK = 3
 

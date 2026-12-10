@@ -33,7 +33,7 @@ local started = false
 local dataService: any = nil
 local receipts = ReceiptLogic.new()
 local offerStates: { [number]: any } = {}
-local offerConfig = OfferLogic.defaultConfig
+local offerConfig = OfferLogic.fromEconomy((Config :: any).Economy.offers)
 
 local products: { any } = (Config :: any).Products
 local productById: { [string]: any } = {}
@@ -149,6 +149,9 @@ local function onPassPurchaseFinished(player: Player, gamePassId: number, wasPur
 		warnOnce("setPass:" .. p.id, "setPass failed for " .. p.id)
 		return
 	end
+	if ds.addRobuxSpent ~= nil then
+		pcall(ds.addRobuxSpent, player, p.priceRobux)
+	end
 	Events.server:emit(Events.Names.PurchaseGranted, {
 		player = player, productId = p.id, robux = p.priceRobux, kind = "Pass",
 	})
@@ -243,8 +246,12 @@ local function processReceipt(info: any): Enum.ProductPurchaseDecision
 	if ds.saveNow ~= nil then
 		pcall(ds.saveNow, player)
 	end
+	local robux = info.CurrencySpentInRobux or product.priceRobux
+	if ds.addRobuxSpent ~= nil then
+		pcall(ds.addRobuxSpent, player, robux)
+	end
 	Events.server:emit(Events.Names.PurchaseGranted, {
-		player = player, productId = product.id, robux = info.CurrencySpentInRobux or product.priceRobux, kind = "Product",
+		player = player, productId = product.id, robux = robux, kind = "Product",
 	})
 	return Granted
 end
