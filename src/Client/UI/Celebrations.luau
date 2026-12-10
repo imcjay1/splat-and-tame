@@ -72,7 +72,12 @@ end
 
 -- Full-width ribbon 28 percent from the top: drops in 0.4 s back, rays behind the name, 50 confetti in the island palette,
 -- edge glow, holds 2.6 s, slides up 0.25 s.
+local lastIsland, lastIslandAt = "", -10
 function Celebrations.islandUnlocked(name: string, palette: { number })
+	if name == lastIsland and os.clock() - lastIslandAt < 4 then
+		return -- the gate and the server Notify both report the same unlock
+	end
+	lastIsland, lastIslandAt = name, os.clock()
 	local g, r = ensure()
 	local vw, vh = viewport()
 	local c1, c2 = palette[1] or 0x6B5BFF, palette[2] or palette[1] or 0xFFC93C
