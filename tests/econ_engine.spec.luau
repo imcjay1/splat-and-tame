@@ -506,6 +506,13 @@ t.test("devReset returns a profile to brand new and marks everything dirty", fun
 	t.ok(s.queue.dirty.pen and s.queue.dirty.islands)
 end)
 
+t.test("devUnlock opens an island and all earlier ones", function()
+	local s = newSession()
+	t.ok(E.devUnlock(s, "Storm"))
+	t.ok(s.data.islands.Candy and s.data.islands.Crystal and s.data.islands.Storm)
+	t.ok(not E.devUnlock(s, "Nowhere"))
+end)
+
 t.test("index boost comes from Config.Economy.indexSetBoost", function()
 	t.eq(Config.Economy.indexSetBoost, 0.1)
 	t.eq(Logic.IndexSets.totalBoost({ Meadow = true, Candy = true, Crystal = false }, 0.25), 0.5)
