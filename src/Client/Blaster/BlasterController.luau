@@ -24,6 +24,7 @@ local Config = require(Shared:WaitForChild("Config")) :: any
 local AimAssist = require(script.Parent.AimAssist)
 local StateView = require(script.Parent.StateView)
 local Effects = require(script.Parent.Effects)
+local PoseSmoother = require(script.Parent.PoseSmoother)
 
 local A = World.CreatureAttributes
 local player = Players.LocalPlayer
@@ -421,6 +422,7 @@ function BlasterController.start()
 	started = true
 	StateView.start()
 	Effects.start()
+	PoseSmoother.start()
 
 	UserInputService.InputBegan:Connect(onInputBegan)
 	UserInputService.InputChanged:Connect(onInputChanged)

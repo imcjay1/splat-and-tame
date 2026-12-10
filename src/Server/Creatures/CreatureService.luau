@@ -120,6 +120,9 @@ local counter = 0
 local started = false
 local frame = 0
 local lastMaintain = 0
+local DEBUG_STATS = RunService:IsStudio() -- CreatureStepMs only exists in Studio
+local stepMs = 0
+local lastStatAt = 0
 
 local jobShort = string.sub(game.JobId, 1, 4)
 if jobShort == "" then
@@ -901,6 +904,7 @@ end
 local function onHeartbeat(_dt: number)
 	frame += 1
 	local now = os.clock()
+	local stepStart = now
 
 	for _, p in Players:GetPlayers() do
 		local r = rootOf(p)
@@ -927,6 +931,16 @@ local function onHeartbeat(_dt: number)
 
 	stepFlights(now)
 	PenDisplay.step(frame)
+
+	if DEBUG_STATS then
+		-- rolling average of the whole per-frame creature cost, in ms, readable from Studio
+		stepMs += ((os.clock() - stepStart) * 1000 - stepMs) * 0.02
+		if now - lastStatAt >= 1 then
+			lastStatAt = now
+			Workspace:SetAttribute("CreatureStepMs", math.floor(stepMs * 1000 + 0.5) / 1000)
+			Workspace:SetAttribute("CreatureLiveCount", #liveList)
+		end
+	end
 end
 
 -------------------------------------------------------------------------------- golden flock
@@ -1025,46 +1039,8 @@ function CreatureService.getFlockState(): { phase: string, phaseEndsAt: number, 
 end
 
 -------------------------------------------------------------------------------- players
--- Plot and paint colour are expected from the Economy/orchestrator side. If nothing has set them
--- shortly after the data loads, claim the lowest free plot so the game still runs.
-local function ensurePlot(player: Player)
-	local attr = World.PlayerAttributes
-	local waited = 0
-	while player.Parent and player:GetAttribute(attr.PlotIndex) == nil and waited < 3 do
-		task.wait(0.25)
-		waited += 0.25
-	end
-	if not player.Parent then
-		return
-	end
-	if player:GetAttribute(attr.PlotIndex) == nil then
-		local taken: { [number]: boolean } = {}
-		for _, p in Players:GetPlayers() do
-			local i = p:GetAttribute(attr.PlotIndex)
-			if type(i) == "number" then
-				taken[i] = true
-			end
-		end
-		for i = 1, World.MaxPlayers do
-			if not taken[i] then
-				player:SetAttribute(attr.PlotIndex, i)
-				break
-			end
-		end
-	end
-	if player:GetAttribute(attr.PaintColour) == nil then
-		player:SetAttribute(attr.PaintColour, paintColourOf(player))
-	end
-	local spawn = getPlotPart(player, World.PlotParts.SpawnLocation)
-	if spawn and spawn:IsA("SpawnLocation") and player.RespawnLocation == nil then
-		player.RespawnLocation = spawn
-		local root = rootOf(player)
-		if root and (root.Position - spawn.Position).Magnitude > 150 then
-			(player.Character :: Model):PivotTo(spawn.CFrame + Vector3.new(0, 4, 0))
-		end
-	end
-end
-
+-- Economy owns PlotIndex, PaintColour and RespawnLocation (set on load, before DataReady). This
+-- module only reads them.
 local function onPlayerAdded(player: Player)
 	task.spawn(function()
 		broadcastFlock(player)
@@ -1072,7 +1048,6 @@ local function onPlayerAdded(player: Player)
 		if not data then
 			return
 		end
-		ensurePlot(player)
 		-- the first send can beat the client's listeners, so repeat it once things are loaded
 		broadcastFlock(player)
 		task.delay(6, function()

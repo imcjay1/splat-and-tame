@@ -26,6 +26,7 @@ for _, file in {
 	"src/Server/Creatures/TameLogic.luau",
 	"src/Server/Creatures/SpawnLogic.luau",
 	"src/Client/Blaster/AimAssist.luau",
+	"src/Client/Blaster/Smoothing.luau",
 } do
 	t.test("pure: " .. file, function()
 		local source = fs.readFile(file)

@@ -1,6 +1,7 @@
 --!strict
 local t = require("./lib/t")
 local AimAssist = require("../src/Client/Blaster/AimAssist")
+local Smoothing = require("../src/Client/Blaster/Smoothing")
 
 local function c(uid: string, sx: number, sy: number, dist: number): AimAssist.Candidate
 	return { uid = uid, sx = sx, sy = sy, dist = dist }
@@ -39,6 +40,18 @@ t.test("aim assist: radius per device, upgrade value, fire interval, particle ha
 	t.eq(AimAssist.particleCount(12, true), 6)
 	t.eq(AimAssist.particleCount(12, false), 12)
 	t.eq(AimAssist.particleCount(1, true), 1)
+end)
+
+t.test("smoothing: alpha is frame-rate independent and bounded", function()
+	t.near(Smoothing.alpha(0, 18), 0, 1e-9)
+	t.ok(Smoothing.alpha(1 / 60, 18) > 0 and Smoothing.alpha(1 / 60, 18) < 1)
+	-- two half-steps close the same gap as one full step
+	local one = 1 - Smoothing.alpha(1 / 30, 18)
+	local two = (1 - Smoothing.alpha(1 / 60, 18)) ^ 2
+	t.near(one, two, 1e-9)
+	t.ok(Smoothing.alpha(1 / 6, 18) > 0.94, "about 95% of the gap in a sixth of a second")
+	t.eq(Smoothing.alpha(-1, 18), 0, "negative dt ignored")
+	t.ok(Smoothing.shouldSnap(25, 20) and not Smoothing.shouldSnap(5, 20))
 end)
 
 return t.finish()
