@@ -39,7 +39,7 @@ def clear_stray(sc):
     for o in list(sc.objects):
         if o.name.startswith(("Cube", "Camera", "Light")) and o.parent is None and o.type in ("MESH", "CAMERA", "LIGHT"): bpy.data.objects.remove(o, do_unlink=True)
 
-def stage(sc, W, H, samples=48, sky=((0.30, 0.68, 1.0), (0.06, 0.34, 0.95)), exposure=-0.45, key=4.2, key_col=(1.0, 0.95, 0.85), key_dir=(0.5, -0.6, 0.65), rim_col=(0.6, 0.85, 1.0), strength=0.8):
+def stage(sc, W, H, samples=48, sky=((0.30, 0.68, 1.0), (0.06, 0.34, 0.95)), exposure=-0.45, key=4.2, key_col=(1.0, 0.95, 0.85), key_dir=(0.5, -0.6, 0.65), rim_col=(0.6, 0.85, 1.0), strength=0.8, fill=0.92):
     sc.render.resolution_x, sc.render.resolution_y, sc.render.resolution_percentage = W, H, 100
     sc.render.engine = "BLENDER_EEVEE"
     try: sc.eevee.taa_render_samples = samples
@@ -50,7 +50,7 @@ def stage(sc, W, H, samples=48, sky=((0.30, 0.68, 1.0), (0.06, 0.34, 0.95)), exp
     coord = nt.nodes.new("ShaderNodeTexCoord"); sep = nt.nodes.new("ShaderNodeSeparateXYZ"); ramp = nt.nodes.new("ShaderNodeValToRGB")
     bg = nt.nodes.new("ShaderNodeBackground"); outn = nt.nodes.new("ShaderNodeOutputWorld"); mad = nt.nodes.new("ShaderNodeMath"); mad.operation = "MULTIPLY_ADD"; mad.use_clamp = True
     mad.inputs[1].default_value = 1.25; mad.inputs[2].default_value = 0.5
-    lp = nt.nodes.new("ShaderNodeLightPath"); mx = nt.nodes.new("ShaderNodeMixRGB"); mx.inputs[1].default_value = (0.92, 0.92, 0.92, 1)
+    lp = nt.nodes.new("ShaderNodeLightPath"); mx = nt.nodes.new("ShaderNodeMixRGB"); mx.inputs[1].default_value = (fill, fill, fill, 1)   # world light seen by surfaces; the camera sees the sky ramp
     nt.links.new(coord.outputs["Generated"], sep.inputs[0]); nt.links.new(sep.outputs["Z"], mad.inputs[0]); nt.links.new(mad.outputs[0], ramp.inputs[0])
     nt.links.new(lp.outputs["Is Camera Ray"], mx.inputs[0]); nt.links.new(ramp.outputs[0], mx.inputs[2]); nt.links.new(mx.outputs[0], bg.inputs["Color"]); nt.links.new(bg.outputs[0], outn.inputs[0])
     ramp.color_ramp.elements[0].position = 0.3; ramp.color_ramp.elements[0].color = (*sky[0], 1)
@@ -189,7 +189,7 @@ def burst3d(sc, centre, R=2.0, cols=(MAG, CYAN), seed=5, spikes=30, drops=30, st
         d = Vector((rnd.gauss(0, 1), rnd.gauss(0, 1), rnd.gauss(0, 1))).normalized(); dd = R * rnd.uniform(1.3, 2.4); col = cols[(i + 1) % 2]
         q = d.to_track_quat("X", "Z"); sphere(sc, R * rnd.uniform(0.04, 0.1), Vector(centre) + d * dd, mat(col, strength, 0.2), scale=(1.8, 1, 1), rot=q.to_euler(), seg=8)
 
-def sparkles(sc, centre, R, n=24, col=GOLD, seed=2, size=0.12, emit=6.0):
+def sparkles(sc, centre, R, n=24, col=GOLD, seed=2, size=0.12, emit=2.2):   # higher emission clips to white and reads as paper
     rnd = random.Random(seed); m = mat(col, emit, 0.3)
     for i in range(n):
         d = Vector((rnd.gauss(0, 1), rnd.gauss(0, 1), rnd.gauss(0, 0.7))).normalized(); p = Vector(centre) + d * R * rnd.uniform(0.6, 1.2)
@@ -208,36 +208,90 @@ def coin(sc, loc, r=0.55, rot=(0, 0, 0)):
     cube(sc, (r * 0.16, r * 0.3, r * 0.62), (0, -r * 0.14, 0), mat("#FFF3B0", 2.0, 0.3), (0, 0, 0), em); cube(sc, (r * 0.16, r * 0.3, r * 0.62), (0, -r * 0.14, 0), mat("#FFF3B0", 2.0, 0.3), (0, math.pi / 2, 0), em)
     return em
 
-def bolt(sc, a, b, col="#FFE14D", w=0.35, seed=1, segs=9, emit=8.0):
+def bolt(sc, a, b, col="#FFF27A", w=0.35, seed=1, segs=9, emit=1.7, glow="#18E0FF", glow2="#FFD21A"):
+    """Lightning: pale yellow core, a yellow inner glow tube and a wider cyan outer glow tube (both soft-edged)."""
     rnd = random.Random(seed); a = Vector(a); b = Vector(b); pts = [a]
-    for i in range(1, segs): pts.append(a.lerp(b, i / segs) + Vector((rnd.uniform(-1, 1), rnd.uniform(-1, 1), rnd.uniform(-1, 1))) * (b - a).length * 0.06)
-    pts.append(b); m = mat(col, emit, 0.3)
+    for i in range(1, segs): pts.append(a.lerp(b, i / segs) + Vector((rnd.uniform(-1, 1), rnd.uniform(-1, 1), rnd.uniform(-1, 1))) * (b - a).length * 0.09)
+    pts.append(b); m = mat(col, emit, 0.3); g2 = glow_mat(glow2, 1.8, 0.6, 1.0); g1 = glow_mat(glow, 2.6, 0.9, 0.7)   # low strengths keep the hues from clipping to white
     for p, q in zip(pts[:-1], pts[1:]):
-        d = q - p; cyl(sc, w, d.length, (p + q) / 2, m, d.to_track_quat("Z", "Y").to_euler(), 6)
+        d = q - p; e = d.to_track_quat("Z", "Y").to_euler()
+        cyl(sc, w, d.length, (p + q) / 2, m, e, 8); cyl(sc, w * 2.2, d.length * 1.04, (p + q) / 2, g2, e, 12); cyl(sc, w * 4.2, d.length * 1.06, (p + q) / 2, g1, e, 14)
+        sphere(sc, w * 1.05, q, m, seg=8)
 
-# ---------------------------------------------------------------- player avatar (original blocky figure)
-def avatar(sc, loc, face=(1, 0), s=1.0, aim=(1, 0, 0.25)):
-    """Simple blocky paintballer (R6-style proportions, 1 stud = K BU, scaled by s) with a paint marker aimed along `aim`. Front faces -Y before the yaw."""
-    em = bpy.data.objects.new("avatar", None); sc.collection.objects.link(em); em.location = loc; em.scale = (s, s, s)
-    u = K; skin, shirt, pants, hat = "#F4C48F", "#18C8FF", "#2B2F6B", "#FF2BD6"
-    def P(size, pos, col, e=0.0, parent=em, rot=(0, 0, 0)): return cube(sc, (size[0] * u, size[1] * u, size[2] * u), (pos[0] * u, pos[1] * u, pos[2] * u), mat(col, e, 0.6), rot, parent)
-    P((1, 1, 2), (-0.5, 0, 1), pants); P((1, 1, 2), (0.5, 0, 1), pants)                              # legs
-    P((2, 1, 2), (0, 0, 3), shirt); P((2.05, 1.05, 0.4), (0, 0, 2.1), "#FFFFFF")                      # torso + belt
-    P((1.25, 1.25, 1.25), (0, 0, 4.7), skin); P((1.35, 1.35, 0.45), (0, 0, 5.45), hat); P((1.35, 0.5, 0.2), (0, -0.85, 5.3), hat)   # head + cap + peak
-    P((1.1, 0.1, 0.38), (0, -0.68, 4.85), "#18E0FF", 1.5)                                              # goggle band
-    P((0.14, 0.05, 0.14), (-0.3, -0.64, 4.45), "#222222"); P((0.14, 0.05, 0.14), (0.3, -0.64, 4.45), "#222222")
-    P((1, 1, 2), (-1.5, 0, 3), shirt)                                                                  # off arm
-    # aiming arm: pivot at shoulder, pointing along aim (in front-facing local space +X is the avatar's right; marker points to local +X/forward blend)
-    sh = Vector((1.5, 0, 3.9)); d = Vector(aim).normalized(); q = d.to_track_quat("Z", "Y")
-    arm = bpy.data.objects.new("arm", None); sc.collection.objects.link(arm); arm.parent = em; arm.location = sh * u; arm.rotation_euler = q.to_euler()
-    P((1, 1, 2), (0, 0, 1.0), skin if False else shirt, parent=arm)
-    P((0.9, 0.9, 0.5), (0, 0, 2.1), skin, parent=arm)
-    gun = bpy.data.objects.new("gun", None); sc.collection.objects.link(gun); gun.parent = arm; gun.location = (0, 0, 2.3 * u)
-    P((0.45, 0.45, 2.2), (0, 0, 0.8), "#2A2A3A", parent=gun); P((0.28, 0.28, 1.4), (0, 0, 2.3), "#8A8AA0", parent=gun)
-    P((0.6, 0.6, 0.4), (0, 0, 1.0), MAG, 1.0, parent=gun)
-    sphere(sc, 0.5 * u, (0, 0, 1.45 * u), mat(MAG, 1.2, 0.2), parent=gun)                              # hopper
+# ---------------------------------------------------------------- player avatar (original blocky R15-style figure)
+def _bev(ob, w=0.06, seg=2):
+    b = ob.modifiers.new("bev", "BEVEL"); b.width = w; b.segments = seg; b.limit_method = "ANGLE"; return ob
+
+def limb(sc, a, b, w, col, parent=None, depth=None, e=0.0, bev=0.08):
+    """Bevelled box of cross-section w x depth running from point a to point b (parent-local space)."""
+    a = Vector(a); b = Vector(b); d = b - a; q = d.to_track_quat("Z", "Y")
+    return _bev(cube(sc, (w, depth or w, d.length), (a + b) / 2, mat(col, e, 0.5), q.to_euler(), parent), bev)
+
+def avatar(sc, loc, face=(1, 0), s=1.0, head_yaw=0.0, jacket="#18C8FF", trim="#FF2BD6", pants="#FFD21A", skin="#F4C48F", hat="#FF2BD6"):
+    """Original Roblox-style avatar with R15 proportions: bevelled head, upper/lower torso, upper/lower arms, hands, upper/lower legs and shoes.
+    Bright jacket, cap with goggles pushed up on the brim, paint tank on the back with a hose to a chunky two-handed paint blaster.
+    Front faces -Y before the yaw; head_yaw (degrees, + = turns to its left) turns the head. Units: studs (1 stud = K BU) scaled by s.
+    Child empty 'muzzle' marks the barrel tip."""
+    em = bpy.data.objects.new("avatar", None); sc.collection.objects.link(em); em.location = loc; em.scale = (s * K, s * K, s * K)
+    def P(size, pos, col, e=0.0, parent=em, rot=(0, 0, 0), bev=0.07, rough=0.5):
+        return _bev(cube(sc, size, pos, mat(col, e, rough), rot, parent), bev)
+    # legs: slight stride, right leg forward; upper leg, lower leg, chunky trainers
+    for sx, fy in ((0.5, -0.35), (-0.5, 0.3)):
+        knee = (sx, fy * 0.5, 1.15)
+        limb(sc, (sx, 0, 2.3), knee, 0.96, pants, em); limb(sc, knee, (sx, fy, 0.3), 0.92, pants, em)
+        P((1.0, 1.35, 0.42), (sx, fy - 0.15, 0.21), "#FFFFFF", bev=0.12); P((1.02, 0.55, 0.2), (sx, fy - 0.7, 0.14), trim, bev=0.05)
+    # lower torso (belt) and upper torso (jacket with zip and trim band)
+    P((2.0, 1.0, 0.75), (0, 0, 2.55), pants); P((2.04, 1.04, 0.22), (0, 0, 2.95), "#1E2350", bev=0.04)
+    P((2.0, 1.0, 1.45), (0, 0, 3.75), jacket, bev=0.1); P((2.04, 1.04, 0.26), (0, 0, 4.2), trim, bev=0.04)
+    P((0.18, 0.06, 1.3), (0, -0.52, 3.72), "#FFFFFF", bev=0.02)
+    # back: paint tank with magenta paint, cyan caps, hose to the blaster
+    cyl(sc, 0.4, 1.35, (0, 0.85, 3.7), mat(MAG, 0.5, 0.15), (0, 0, 0), 20, em)                            # tank full of paint
+    cyl(sc, 0.42, 0.2, (0, 0.85, 4.42), mat(CYAN, 0.9, 0.3), (0, 0, 0), 20, em); cyl(sc, 0.42, 0.2, (0, 0.85, 2.98), mat(CYAN, 0.9, 0.3), (0, 0, 0), 20, em)
+    P((0.12, 0.2, 1.0), (0.0, 1.2, 3.7), "#FFFFFF", 1.0, bev=0.03)                                       # gauge stripe
+    P((1.7, 0.16, 0.18), (0, 0.55, 4.35), "#1E2350", bev=0.03); P((1.7, 0.16, 0.18), (0, 0.55, 3.1), "#1E2350", bev=0.03)
+    # arms: right hand on the grip, left hand cupping the barrel; elbows bent
+    shR, elR, haR = (1.45, 0, 4.25), (1.55, -0.55, 3.25), (0.75, -1.25, 3.35)
+    shL, elL, haL = (-1.45, 0, 4.25), (-1.35, -0.9, 3.45), (0.15, -2.25, 3.6)
+    for sh, el, ha in ((shR, elR, haR), (shL, elL, haL)):
+        limb(sc, sh, el, 0.92, jacket, em, bev=0.1); limb(sc, el, ha, 0.84, jacket, em, bev=0.1)
+        P((0.92, 0.92, 0.2), el, trim, bev=0.04); P((0.62, 0.62, 0.62), ha, skin, bev=0.12)
+    # head (rounded box), face, cap with peak, goggles pushed up onto the brim
+    hd = bpy.data.objects.new("head", None); sc.collection.objects.link(hd); hd.parent = em; hd.location = (0, 0, 5.15); hd.rotation_euler = (0, 0, math.radians(head_yaw))
+    P((1.3, 1.25, 1.3), (0, 0, 0), skin, parent=hd, bev=0.22)
+    for ex in (-0.28, 0.28): P((0.16, 0.06, 0.26), (ex, -0.63, 0.02), "#1A1A2A", parent=hd, bev=0.03); P((0.06, 0.03, 0.08), (ex + 0.03, -0.665, 0.09), "#FFFFFF", parent=hd, bev=0.0)
+    P((0.46, 0.05, 0.08), (0, -0.635, -0.3), "#7A2A3A", parent=hd, bev=0.02); P((0.08, 0.05, 0.1), (-0.24, -0.635, -0.25), "#7A2A3A", parent=hd, bev=0.0); P((0.08, 0.05, 0.1), (0.24, -0.635, -0.25), "#7A2A3A", parent=hd, bev=0.0)
+    P((1.38, 1.33, 0.5), (0, 0.02, 0.62), hat, parent=hd, bev=0.14); P((1.3, 0.75, 0.12), (0, -0.9, 0.42), hat, parent=hd, bev=0.05); P((0.3, 0.3, 0.12), (0, 0.02, 0.92), CYAN, 0.8, parent=hd, bev=0.05)
+    P((1.42, 1.37, 0.18), (0, 0, 0.47), "#1E2350", parent=hd, bev=0.03)                                   # goggle strap
+    for gx in (-0.3, 0.3):
+        P((0.5, 0.2, 0.36), (gx, -0.7, 0.5), "#1E2350", parent=hd, bev=0.06); P((0.38, 0.06, 0.26), (gx, -0.81, 0.5), CYAN, 2.5, parent=hd, bev=0.04)
+    # chunky blaster held across the body, pointing forward (-Y)
+    gx, gz = 0.45, 3.85
+    P((0.78, 2.5, 0.85), (gx, -1.75, gz), "#2B2F6B", bev=0.12)                                             # body
+    P((0.84, 1.1, 0.3), (gx, -1.5, gz + 0.32), trim, 0.4, bev=0.06); P((0.84, 0.25, 0.9), (gx, -2.6, gz), CYAN, 1.2, bev=0.05)
+    P((0.55, 0.55, 0.95), (gx + 0.05, -1.05, gz - 0.75), "#1A1A2A", rot=(math.radians(-15), 0, 0), bev=0.1)  # grip
+    P((0.5, 1.0, 0.45), (gx, -2.45, gz - 0.55), "#2B2F6B", bev=0.1)                                         # fore-grip
+    cyl(sc, 0.4, 0.5, (gx, -1.75, gz + 0.6), mat(CYAN, 0.8, 0.3), (0, 0, 0), 16, em); sphere(sc, 0.46, (gx, -1.75, gz + 0.85), mat(MAG, 0.7, 0.15), (1, 1, 0.8), parent=em, seg=18)   # paint hopper
+    cyl(sc, 0.32, 2.0, (gx, -3.95, gz + 0.05), mat("#9A9AB8", 0, 0.3), (math.pi / 2, 0, 0), 16, em)        # barrel
+    cyl(sc, 0.44, 0.34, (gx, -4.9, gz + 0.05), mat(MAG, 2.5, 0.3), (math.pi / 2, 0, 0), 16, em); P((0.2, 0.5, 0.3), (gx, -4.4, gz + 0.45), CYAN, 1.0, bev=0.04)            # glowing muzzle ring
+    hose = [Vector((0.55, 0.7, 3.0)), Vector((1.2, 0.2, 2.75)), Vector((1.05, -0.8, 3.15)), Vector((gx + 0.2, -1.4, gz - 0.1))]
+    for p, q in zip(hose[:-1], hose[1:]):
+        d = q - p; cyl(sc, 0.12, d.length, (p + q) / 2, mat(MAG, 0.6, 0.3), d.to_track_quat("Z", "Y").to_euler(), 10, em)
+    mz = bpy.data.objects.new("muzzle", None); sc.collection.objects.link(mz); mz.parent = em; mz.location = (gx, -5.1, gz + 0.05)
     em.rotation_euler = (0, 0, math.atan2(face[0], -face[1]))
     return em
+
+def ring(sc, centre, R, col, tube=0.12, rot=(0, 0, 0), emit=6.0):
+    bm = bmesh.new(); N, M = 48, 8
+    for i in range(N):
+        a = 2 * math.pi * i / N
+        for j in range(M):
+            b = 2 * math.pi * j / M; r = R + tube * math.cos(b); bm.verts.new((r * math.cos(a), r * math.sin(a), tube * math.sin(b)))
+    bm.verts.ensure_lookup_table()
+    for i in range(N):
+        for j in range(M):
+            a = bm.verts[i * M + j]; b = bm.verts[((i + 1) % N) * M + j]; c = bm.verts[((i + 1) % N) * M + (j + 1) % M]; d = bm.verts[i * M + (j + 1) % M]; bm.faces.new((a, b, c, d))
+    me = bpy.data.meshes.new("ring"); bm.to_mesh(me); bm.free()
+    return _link(sc, me, "ring", mat(col, emit, 0.3), None, centre, rot)
 
 def halo(sc, centre, R, col, strength=2.4, toward=(0, -1, 0)):
     """Soft glowing disc (radial gradient, emissive) standing behind a creature and facing the camera."""
