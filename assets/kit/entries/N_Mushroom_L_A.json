@@ -10,6 +10,7 @@
   "island": "any",
   "palettes": [
     "meadow",
+    "meadow_d",
     "candy"
   ],
   "voxelSize": 0.5,
@@ -67,20 +68,23 @@
   "geometryHash": "85a87f8f868c2b1f",
   "textureHash": {
     "meadow": "a01837d6511e7d22",
+    "meadow_d": "1323540be253e9f6",
     "candy": "89287f22dd775f3a"
   },
   "files": {
     "glb": "assets/kit/meshes/N_Mushroom_L_A.glb",
     "texture:meadow": "assets/kit/textures/N_Mushroom_L_A__meadow.png",
     "preview:meadow": "assets/kit/previews/N_Mushroom_L_A__meadow.png",
+    "texture:meadow_d": "assets/kit/textures/N_Mushroom_L_A__meadow_d.png",
+    "preview:meadow_d": "assets/kit/previews/N_Mushroom_L_A__meadow_d.png",
     "texture:candy": "assets/kit/textures/N_Mushroom_L_A__candy.png",
     "preview:candy": "assets/kit/previews/N_Mushroom_L_A__candy.png"
   },
   "timings": {
     "build": 0.001,
     "mesh": 0.001,
-    "bake": 0.021,
-    "render": 0.29
+    "bake": 0.231,
+    "render": 2.308
   },
   "roblox": {
     "model": null,

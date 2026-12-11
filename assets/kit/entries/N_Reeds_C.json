@@ -10,35 +10,36 @@
   "island": "any",
   "palettes": [
     "meadow",
+    "meadow_d",
     "candy"
   ],
   "voxelSize": 0.25,
   "voxels": [
-    12,
-    18,
-    12
+    14,
+    24,
+    14
   ],
   "footprintStuds": [
-    3.0,
-    4.5,
-    3.0
+    3.5,
+    6.0,
+    3.5
   ],
   "meshSizeStuds": [
-    3.0,
-    3.0,
-    3.0
+    2.75,
+    4.25,
+    2.75
   ],
   "pivotOffset": [
-    -0.0,
-    -1.5,
-    -0.0
+    -0.125,
+    -2.125,
+    -0.125
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 168,
-  "budget": 250,
+  "tris": 360,
+  "budget": 650,
   "overBudget": false,
-  "voxelCount": 56,
+  "voxelCount": 136,
   "atlas": {
     "width": 128,
     "height": 128,
@@ -49,38 +50,41 @@
       "name": "N_Reeds_C",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 168,
+      "tris": 360,
       "size": [
-        3.0,
-        3.0,
-        3.0
+        2.75,
+        4.25,
+        2.75
       ],
       "centre": [
-        0.0,
-        1.5,
-        0.0
+        0.125,
+        2.125,
+        0.125
       ],
       "transparency": 0.0,
       "colour": null
     }
   ],
-  "geometryHash": "b9649adc750b615e",
+  "geometryHash": "129c03dbe4ed9e82",
   "textureHash": {
-    "meadow": "9d6a3cd77eda3e10",
-    "candy": "408be9be603dd800"
+    "meadow": "b20682813880ecdc",
+    "meadow_d": "6366638f10d91a58",
+    "candy": "a079c252ea6b510e"
   },
   "files": {
     "glb": "assets/kit/meshes/N_Reeds_C.glb",
     "texture:meadow": "assets/kit/textures/N_Reeds_C__meadow.png",
     "preview:meadow": "assets/kit/previews/N_Reeds_C__meadow.png",
+    "texture:meadow_d": "assets/kit/textures/N_Reeds_C__meadow_d.png",
+    "preview:meadow_d": "assets/kit/previews/N_Reeds_C__meadow_d.png",
     "texture:candy": "assets/kit/textures/N_Reeds_C__candy.png",
     "preview:candy": "assets/kit/previews/N_Reeds_C__candy.png"
   },
   "timings": {
-    "build": 0.0,
+    "build": 0.001,
     "mesh": 0.001,
-    "bake": 0.01,
-    "render": 0.205
+    "bake": 0.087,
+    "render": 1.09
   },
   "roblox": {
     "model": null,

@@ -1,0 +1,94 @@
+{
+  "name": "N_Hedge_Corner_C",
+  "def": "tools/voxel/defs/nature/N_Hedge_Corner.py",
+  "variant": "C",
+  "category": "foliage",
+  "tags": [
+    "decor",
+    "solid"
+  ],
+  "island": "any",
+  "palettes": [
+    "meadow",
+    "meadow_d",
+    "candy"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    16,
+    18,
+    16
+  ],
+  "footprintStuds": [
+    8.0,
+    9.0,
+    8.0
+  ],
+  "meshSizeStuds": [
+    8.0,
+    7.5,
+    8.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -3.75,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 268,
+  "budget": 1800,
+  "overBudget": false,
+  "voxelCount": 1359,
+  "atlas": {
+    "width": 256,
+    "height": 128,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "N_Hedge_Corner_C",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 268,
+      "size": [
+        8.0,
+        7.5,
+        8.0
+      ],
+      "centre": [
+        0.0,
+        3.75,
+        0.0
+      ],
+      "transparency": 0.0,
+      "colour": null
+    }
+  ],
+  "geometryHash": "a3bd8f3a1e2fd67e",
+  "textureHash": {
+    "meadow": "c1f7546b300c19ef",
+    "meadow_d": "29c34b668d2bb800",
+    "candy": "7f02029d9ba7ca8a"
+  },
+  "files": {
+    "glb": "assets/kit/meshes/N_Hedge_Corner_C.glb",
+    "texture:meadow": "assets/kit/textures/N_Hedge_Corner_C__meadow.png",
+    "preview:meadow": "assets/kit/previews/N_Hedge_Corner_C__meadow.png",
+    "texture:meadow_d": "assets/kit/textures/N_Hedge_Corner_C__meadow_d.png",
+    "preview:meadow_d": "assets/kit/previews/N_Hedge_Corner_C__meadow_d.png",
+    "texture:candy": "assets/kit/textures/N_Hedge_Corner_C__candy.png",
+    "preview:candy": "assets/kit/previews/N_Hedge_Corner_C__candy.png"
+  },
+  "timings": {
+    "build": 0.002,
+    "mesh": 0.001,
+    "bake": 0.074,
+    "render": 1.4
+  },
+  "roblox": {
+    "model": null,
+    "textures": {}
+  },
+  "spec": {}
+}

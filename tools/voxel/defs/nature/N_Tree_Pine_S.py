@@ -1,0 +1,14 @@
+"""Pine S: stacked octagon skirts on a short trunk (A tall, B narrow, C leaning broad)."""
+import os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from _extras import *  # noqa
+
+META = {
+    "name": "N_Tree_Pine_S", "category": "foliage", "tags": ["tree", "solid"], "island": "any",
+    "islands": ["meadow", "meadow_d", "candy"], "size": (14, 22, 14), "budget": 4000, "tier": "S",
+    "variants": {"A": {}, "B": {}, "C": {}},
+}
+
+
+def build(g, ctx):
+    pine(g, "S", ctx.params["variant"])

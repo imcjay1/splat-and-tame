@@ -5,7 +5,7 @@ from _misc import *  # noqa
 
 META = {
     "name": "N_Hedge_Wall_8", "category": "foliage", "tags": ["plant", "decor"], "island": "any",
-    "islands": ["meadow", "candy"], "size": (16, 10, 6), "budget": 450, "tier": "S", "voxel": 0.5,
+    "islands": ["meadow", "meadow_d", "candy"], "size": (16, 10, 6), "budget": 450, "tier": "S", "voxel": 0.5,
     "variants": {"A": {}, "B": {}, "C": {}},
 }
 

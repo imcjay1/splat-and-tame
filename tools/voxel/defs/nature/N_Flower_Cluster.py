@@ -5,7 +5,7 @@ from _misc import *  # noqa
 
 META = {
     "name": "N_Flower_Cluster", "category": "foliage", "tags": ["plant", "decor"], "island": "any",
-    "islands": ["meadow", "candy"], "size": (24, 30, 24), "budget": 1500, "tier": "F", "voxel": 0.25,
+    "islands": ["meadow", "meadow_d", "candy"], "size": (24, 30, 24), "budget": 1500, "tier": "F", "voxel": 0.25,
     "variants": {"A": {}, "B": {}, "C": {}},
 }
 

@@ -10,6 +10,7 @@
   "island": "any",
   "palettes": [
     "meadow",
+    "meadow_d",
     "candy"
   ],
   "voxelSize": 0.5,
@@ -30,7 +31,7 @@
   ],
   "pivotOffset": [
     -0.25,
-    -4.5,
+    4.5,
     -0.0
   ],
   "groundY": null,
@@ -67,24 +68,28 @@
   "geometryHash": "6ec753310906d7cc",
   "textureHash": {
     "meadow": "91cf222d019a6648",
+    "meadow_d": "8e15af7062d7f4a1",
     "candy": "847f1fe75e4e69f9"
   },
   "files": {
     "glb": "assets/kit/meshes/N_Vine_Hang_A.glb",
     "texture:meadow": "assets/kit/textures/N_Vine_Hang_A__meadow.png",
     "preview:meadow": "assets/kit/previews/N_Vine_Hang_A__meadow.png",
+    "texture:meadow_d": "assets/kit/textures/N_Vine_Hang_A__meadow_d.png",
+    "preview:meadow_d": "assets/kit/previews/N_Vine_Hang_A__meadow_d.png",
     "texture:candy": "assets/kit/textures/N_Vine_Hang_A__candy.png",
     "preview:candy": "assets/kit/previews/N_Vine_Hang_A__candy.png"
   },
   "timings": {
-    "build": 0.0,
+    "build": 0.001,
     "mesh": 0.001,
-    "bake": 0.01,
-    "render": 0.462
+    "bake": 0.014,
+    "render": 0.464
   },
   "roblox": {
     "model": null,
     "textures": {}
   },
-  "spec": {}
+  "spec": {},
+  "pivot": "top"
 }

@@ -10,27 +10,28 @@
   "island": "any",
   "palettes": [
     "meadow",
+    "meadow_d",
     "candy"
   ],
   "voxelSize": 0.25,
   "voxels": [
-    12,
-    20,
-    12
+    14,
+    26,
+    14
   ],
   "footprintStuds": [
-    3.0,
-    5.0,
-    3.0
+    3.5,
+    6.5,
+    3.5
   ],
   "meshSizeStuds": [
     2.75,
-    5.0,
+    5.5,
     2.25
   ],
   "pivotOffset": [
     -0.125,
-    -2.5,
+    -2.75,
     -0.125
   ],
   "groundY": null,
@@ -38,7 +39,7 @@
   "tris": 206,
   "budget": 350,
   "overBudget": false,
-  "voxelCount": 157,
+  "voxelCount": 168,
   "atlas": {
     "width": 128,
     "height": 128,
@@ -52,35 +53,38 @@
       "tris": 206,
       "size": [
         2.75,
-        5.0,
+        5.5,
         2.25
       ],
       "centre": [
         0.125,
-        2.5,
+        2.75,
         0.125
       ],
       "transparency": 0.0,
       "colour": null
     }
   ],
-  "geometryHash": "3ca73935ee575b7e",
+  "geometryHash": "0a06c4040e5392af",
   "textureHash": {
-    "meadow": "df7ca22ab15a3ed8",
-    "candy": "49e7eb301be9ed1e"
+    "meadow": "22f9d4a6522f029e",
+    "meadow_d": "7f35be993cdfc519",
+    "candy": "cf1d507cee1dbb69"
   },
   "files": {
     "glb": "assets/kit/meshes/N_Flower_Spike_A.glb",
     "texture:meadow": "assets/kit/textures/N_Flower_Spike_A__meadow.png",
     "preview:meadow": "assets/kit/previews/N_Flower_Spike_A__meadow.png",
+    "texture:meadow_d": "assets/kit/textures/N_Flower_Spike_A__meadow_d.png",
+    "preview:meadow_d": "assets/kit/previews/N_Flower_Spike_A__meadow_d.png",
     "texture:candy": "assets/kit/textures/N_Flower_Spike_A__candy.png",
     "preview:candy": "assets/kit/previews/N_Flower_Spike_A__candy.png"
   },
   "timings": {
-    "build": 0.0,
+    "build": 0.001,
     "mesh": 0.001,
-    "bake": 0.023,
-    "render": 0.399
+    "bake": 0.019,
+    "render": 0.377
   },
   "roblox": {
     "model": null,

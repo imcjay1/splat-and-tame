@@ -10,6 +10,7 @@
   "island": "any",
   "palettes": [
     "meadow",
+    "meadow_d",
     "candy"
   ],
   "voxelSize": 0.25,
@@ -67,20 +68,23 @@
   "geometryHash": "9ece02eb7e47bd48",
   "textureHash": {
     "meadow": "ee41d6b026a31c5b",
+    "meadow_d": "edb0557bc0213419",
     "candy": "db6ca1b8034bddaa"
   },
   "files": {
     "glb": "assets/kit/meshes/N_Flower_Cluster_A.glb",
     "texture:meadow": "assets/kit/textures/N_Flower_Cluster_A__meadow.png",
     "preview:meadow": "assets/kit/previews/N_Flower_Cluster_A__meadow.png",
+    "texture:meadow_d": "assets/kit/textures/N_Flower_Cluster_A__meadow_d.png",
+    "preview:meadow_d": "assets/kit/previews/N_Flower_Cluster_A__meadow_d.png",
     "texture:candy": "assets/kit/textures/N_Flower_Cluster_A__candy.png",
     "preview:candy": "assets/kit/previews/N_Flower_Cluster_A__candy.png"
   },
   "timings": {
     "build": 0.001,
-    "mesh": 0.011,
-    "bake": 0.159,
-    "render": 0.756
+    "mesh": 0.023,
+    "bake": 0.259,
+    "render": 1.834
   },
   "roblox": {
     "model": null,

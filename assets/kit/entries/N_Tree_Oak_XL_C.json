@@ -11,6 +11,7 @@
   "island": "any",
   "palettes": [
     "meadow",
+    "meadow_d",
     "candy"
   ],
   "voxelSize": 1.0,
@@ -39,7 +40,7 @@
   "tris": 5098,
   "budget": 8000,
   "overBudget": false,
-  "voxelCount": 36109,
+  "voxelCount": 36116,
   "atlas": {
     "width": 1024,
     "height": 512,
@@ -65,23 +66,26 @@
       "colour": null
     }
   ],
-  "geometryHash": "a28808d1ef344d2c",
+  "geometryHash": "bca9980947545b6a",
   "textureHash": {
-    "meadow": "cc4c80b1ad8f7b85",
-    "candy": "0745810bd4d4d686"
+    "meadow": "6c208e566f243814",
+    "meadow_d": "f27a64e2d3e6b954",
+    "candy": "1553750331cdff73"
   },
   "files": {
     "glb": "assets/kit/meshes/N_Tree_Oak_XL_C.glb",
     "texture:meadow": "assets/kit/textures/N_Tree_Oak_XL_C__meadow.png",
     "preview:meadow": "assets/kit/previews/N_Tree_Oak_XL_C__meadow.png",
+    "texture:meadow_d": "assets/kit/textures/N_Tree_Oak_XL_C__meadow_d.png",
+    "preview:meadow_d": "assets/kit/previews/N_Tree_Oak_XL_C__meadow_d.png",
     "texture:candy": "assets/kit/textures/N_Tree_Oak_XL_C__candy.png",
     "preview:candy": "assets/kit/previews/N_Tree_Oak_XL_C__candy.png"
   },
   "timings": {
-    "build": 0.087,
-    "mesh": 0.029,
-    "bake": 0.557,
-    "render": 1.907
+    "build": 0.146,
+    "mesh": 0.046,
+    "bake": 0.96,
+    "render": 2.778
   },
   "roblox": {
     "model": null,

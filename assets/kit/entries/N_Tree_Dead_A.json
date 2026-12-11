@@ -1,0 +1,98 @@
+{
+  "name": "N_Tree_Dead_A",
+  "def": "tools/voxel/defs/nature/N_Tree_Dead.py",
+  "variant": "A",
+  "category": "foliage",
+  "tags": [
+    "tree",
+    "solid"
+  ],
+  "island": "any",
+  "palettes": [
+    "meadow",
+    "meadow_d",
+    "candy",
+    "storm"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    30,
+    44,
+    24
+  ],
+  "footprintStuds": [
+    15.0,
+    22.0,
+    12.0
+  ],
+  "meshSizeStuds": [
+    11.0,
+    20.0,
+    9.0
+  ],
+  "pivotOffset": [
+    1.0,
+    -10.0,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 570,
+  "budget": 2500,
+  "overBudget": false,
+  "voxelCount": 1133,
+  "atlas": {
+    "width": 256,
+    "height": 256,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "N_Tree_Dead_A",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 570,
+      "size": [
+        11.0,
+        20.0,
+        9.0
+      ],
+      "centre": [
+        -1.0,
+        10.0,
+        0.0
+      ],
+      "transparency": 0.0,
+      "colour": null
+    }
+  ],
+  "geometryHash": "1863e45f9989f5d2",
+  "textureHash": {
+    "meadow": "07fbc705b31e9f51",
+    "meadow_d": "a2513296baea514a",
+    "candy": "4175d6932d5cc66e",
+    "storm": "b71a9277fad10792"
+  },
+  "files": {
+    "glb": "assets/kit/meshes/N_Tree_Dead_A.glb",
+    "texture:meadow": "assets/kit/textures/N_Tree_Dead_A__meadow.png",
+    "preview:meadow": "assets/kit/previews/N_Tree_Dead_A__meadow.png",
+    "texture:meadow_d": "assets/kit/textures/N_Tree_Dead_A__meadow_d.png",
+    "preview:meadow_d": "assets/kit/previews/N_Tree_Dead_A__meadow_d.png",
+    "texture:candy": "assets/kit/textures/N_Tree_Dead_A__candy.png",
+    "preview:candy": "assets/kit/previews/N_Tree_Dead_A__candy.png",
+    "texture:storm": "assets/kit/textures/N_Tree_Dead_A__storm.png",
+    "preview:storm": "assets/kit/previews/N_Tree_Dead_A__storm.png"
+  },
+  "timings": {
+    "build": 0.004,
+    "mesh": 0.023,
+    "bake": 0.238,
+    "render": 1.409
+  },
+  "roblox": {
+    "model": null,
+    "textures": {}
+  },
+  "spec": {}
+}

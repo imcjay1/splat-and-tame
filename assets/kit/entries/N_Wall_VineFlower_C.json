@@ -1,0 +1,94 @@
+{
+  "name": "N_Wall_VineFlower_C",
+  "def": "tools/voxel/defs/nature/N_Wall_VineFlower.py",
+  "variant": "C",
+  "category": "foliage",
+  "tags": [
+    "decor",
+    "solid"
+  ],
+  "island": "any",
+  "palettes": [
+    "meadow",
+    "meadow_d",
+    "candy"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    20,
+    14,
+    6
+  ],
+  "footprintStuds": [
+    10.0,
+    7.0,
+    3.0
+  ],
+  "meshSizeStuds": [
+    10.0,
+    6.5,
+    3.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -3.25,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 546,
+  "budget": 1800,
+  "overBudget": false,
+  "voxelCount": 1146,
+  "atlas": {
+    "width": 256,
+    "height": 256,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "N_Wall_VineFlower_C",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 546,
+      "size": [
+        10.0,
+        6.5,
+        3.0
+      ],
+      "centre": [
+        0.0,
+        3.25,
+        0.0
+      ],
+      "transparency": 0.0,
+      "colour": null
+    }
+  ],
+  "geometryHash": "7aa12db42b78914d",
+  "textureHash": {
+    "meadow": "d8c60c855dfa4d0d",
+    "meadow_d": "cb56a3fef45ef597",
+    "candy": "a3daca0d13dcb59e"
+  },
+  "files": {
+    "glb": "assets/kit/meshes/N_Wall_VineFlower_C.glb",
+    "texture:meadow": "assets/kit/textures/N_Wall_VineFlower_C__meadow.png",
+    "preview:meadow": "assets/kit/previews/N_Wall_VineFlower_C__meadow.png",
+    "texture:meadow_d": "assets/kit/textures/N_Wall_VineFlower_C__meadow_d.png",
+    "preview:meadow_d": "assets/kit/previews/N_Wall_VineFlower_C__meadow_d.png",
+    "texture:candy": "assets/kit/textures/N_Wall_VineFlower_C__candy.png",
+    "preview:candy": "assets/kit/previews/N_Wall_VineFlower_C__candy.png"
+  },
+  "timings": {
+    "build": 0.013,
+    "mesh": 0.002,
+    "bake": 0.093,
+    "render": 0.962
+  },
+  "roblox": {
+    "model": null,
+    "textures": {}
+  },
+  "spec": {}
+}

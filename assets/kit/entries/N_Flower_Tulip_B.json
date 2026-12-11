@@ -10,35 +10,36 @@
   "island": "any",
   "palettes": [
     "meadow",
+    "meadow_d",
     "candy"
   ],
   "voxelSize": 0.25,
   "voxels": [
-    10,
-    18,
-    10
+    14,
+    19,
+    14
   ],
   "footprintStuds": [
-    2.5,
-    4.5,
-    2.5
+    3.5,
+    4.75,
+    3.5
   ],
   "meshSizeStuds": [
-    2.25,
-    4.25,
-    1.0
+    2.75,
+    4.0,
+    1.5
   ],
   "pivotOffset": [
     -0.125,
-    -2.125,
+    -2.0,
     -0.0
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 180,
-  "budget": 200,
+  "tris": 196,
+  "budget": 350,
   "overBudget": false,
-  "voxelCount": 72,
+  "voxelCount": 82,
   "atlas": {
     "width": 128,
     "height": 128,
@@ -49,38 +50,41 @@
       "name": "N_Flower_Tulip_B",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 180,
+      "tris": 196,
       "size": [
-        2.25,
-        4.25,
-        1.0
+        2.75,
+        4.0,
+        1.5
       ],
       "centre": [
         0.125,
-        2.125,
+        2.0,
         0.0
       ],
       "transparency": 0.0,
       "colour": null
     }
   ],
-  "geometryHash": "db329d9203d9dff9",
+  "geometryHash": "b56f4c957d74a2a5",
   "textureHash": {
-    "meadow": "20ee466778998355",
-    "candy": "60366ca3535bd871"
+    "meadow": "56cb79a7e5f15562",
+    "meadow_d": "2d9316ead49475b3",
+    "candy": "080e94f38a932049"
   },
   "files": {
     "glb": "assets/kit/meshes/N_Flower_Tulip_B.glb",
     "texture:meadow": "assets/kit/textures/N_Flower_Tulip_B__meadow.png",
     "preview:meadow": "assets/kit/previews/N_Flower_Tulip_B__meadow.png",
+    "texture:meadow_d": "assets/kit/textures/N_Flower_Tulip_B__meadow_d.png",
+    "preview:meadow_d": "assets/kit/previews/N_Flower_Tulip_B__meadow_d.png",
     "texture:candy": "assets/kit/textures/N_Flower_Tulip_B__candy.png",
     "preview:candy": "assets/kit/previews/N_Flower_Tulip_B__candy.png"
   },
   "timings": {
     "build": 0.001,
     "mesh": 0.001,
-    "bake": 0.017,
-    "render": 0.355
+    "bake": 0.065,
+    "render": 1.009
   },
   "roblox": {
     "model": null,

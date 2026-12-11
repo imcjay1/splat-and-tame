@@ -5,7 +5,7 @@ from _flowers import *  # noqa
 
 META = {
     "name": "N_LilyPad", "category": "foliage", "tags": ["plant", "decor"], "island": "any",
-    "islands": ["meadow", "candy"], "size": lambda p, t: (12, 3 if p['variant'] == 'B' else 1, 12), "budget": 250, "tier": "F", "voxel": 0.25,
+    "islands": ["meadow", "meadow_d", "candy"], "size": lambda p, t: (12, 3 if p['variant'] == 'B' else 1, 12), "budget": 250, "tier": "F", "voxel": 0.25,
     "variants": {"A": {}, "B": {}, "C": {}},
 }
 

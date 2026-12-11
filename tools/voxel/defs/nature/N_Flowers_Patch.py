@@ -5,7 +5,7 @@ from _flowers import *  # noqa
 
 META = {
     "name": "N_Flowers_Patch", "category": "foliage", "tags": ["plant", "decor"], "island": "any",
-    "islands": ["meadow", "candy"], "size": (16, 8, 16), "budget": 900, "tier": "F", "voxel": 0.25,
+    "islands": ["meadow", "meadow_d", "candy"], "size": (16, 8, 16), "budget": 900, "tier": "F", "voxel": 0.25,
     "variants": {"A": {}, "B": {}, "C": {}, "D": {}},
 }
 

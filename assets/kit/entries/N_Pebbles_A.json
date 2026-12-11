@@ -1,0 +1,102 @@
+{
+  "name": "N_Pebbles_A",
+  "def": "tools/voxel/defs/nature/N_Pebbles.py",
+  "variant": "A",
+  "category": "rock",
+  "tags": [
+    "rock",
+    "decor"
+  ],
+  "island": "any",
+  "palettes": [
+    "meadow",
+    "meadow_d",
+    "candy",
+    "crystal",
+    "storm"
+  ],
+  "voxelSize": 0.25,
+  "voxels": [
+    24,
+    4,
+    24
+  ],
+  "footprintStuds": [
+    6.0,
+    1.0,
+    6.0
+  ],
+  "meshSizeStuds": [
+    4.75,
+    0.25,
+    4.5
+  ],
+  "pivotOffset": [
+    -0.125,
+    -0.125,
+    0.25
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 180,
+  "budget": 900,
+  "overBudget": false,
+  "voxelCount": 34,
+  "atlas": {
+    "width": 128,
+    "height": 64,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "N_Pebbles_A",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 180,
+      "size": [
+        4.75,
+        0.25,
+        4.5
+      ],
+      "centre": [
+        0.125,
+        0.125,
+        -0.25
+      ],
+      "transparency": 0.0,
+      "colour": null
+    }
+  ],
+  "geometryHash": "38ad8eeda5d95fc1",
+  "textureHash": {
+    "meadow": "f1b47b398f4c1726",
+    "meadow_d": "ce016ee41ff04604",
+    "candy": "9b3eb03b4dc785f1",
+    "crystal": "a6c8ec2f2d91c645",
+    "storm": "4f8f1570420b1c31"
+  },
+  "files": {
+    "glb": "assets/kit/meshes/N_Pebbles_A.glb",
+    "texture:meadow": "assets/kit/textures/N_Pebbles_A__meadow.png",
+    "preview:meadow": "assets/kit/previews/N_Pebbles_A__meadow.png",
+    "texture:meadow_d": "assets/kit/textures/N_Pebbles_A__meadow_d.png",
+    "preview:meadow_d": "assets/kit/previews/N_Pebbles_A__meadow_d.png",
+    "texture:candy": "assets/kit/textures/N_Pebbles_A__candy.png",
+    "preview:candy": "assets/kit/previews/N_Pebbles_A__candy.png",
+    "texture:crystal": "assets/kit/textures/N_Pebbles_A__crystal.png",
+    "preview:crystal": "assets/kit/previews/N_Pebbles_A__crystal.png",
+    "texture:storm": "assets/kit/textures/N_Pebbles_A__storm.png",
+    "preview:storm": "assets/kit/previews/N_Pebbles_A__storm.png"
+  },
+  "timings": {
+    "build": 0.008,
+    "mesh": 0.001,
+    "bake": 0.099,
+    "render": 1.272
+  },
+  "roblox": {
+    "model": null,
+    "textures": {}
+  },
+  "spec": {}
+}

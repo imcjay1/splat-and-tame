@@ -88,46 +88,44 @@ def puff_tree(g, size, variant, kind="puff", fruit=None, flip=False):
     if kind in ("puff", "fruit"):
         shade_foliage(g, m, "leaf", "leaf.light", "leaf.shade", clump=3.5 + k, seed=variant.__hash__() % 7)
     else:
-        shade_foliage(g, m, BLOSSOM, BLOSSOM_LIGHT, BLOSSOM_SHADE, clump=3.5 + k, seed=3)
+        shade_foliage(g, m, "leaf", "leaf.light", "leaf.shade", clump=3.5 + k, seed=3)
         _blossom_details(g, m, cx, cz, k, variant)
     if fruit:
         role, spots = fruit
-        fruit_dots(g, m, (cx, cz), role, [(a, round((y + LIFT) * k)) for a, y in spots])
+        fruit_dots(g, m, (cx, cz), role, [(a, round((y + LIFT) * k)) for a, y in spots], size=3)
     return m
 
 
 def _blossom_details(g, m, cx, cz, k, variant):
-    """Hanging blossom clumps under the lowest tier and a few white petals on top: reads as cherry, not a recolour."""
+    """Blossom drifts: big clumps of flower_a.light (white-pink in Blossom areas, peach in Spring) over a canopy that
+    keeps its LEAF roles, so palettes re-hue it per area. Hanging 3 x 3 x 3 clumps under the lowest tier and a few
+    3 x 3 petal pads on top read from every angle."""
+    from voxkit import noise
+    n3 = noise.value3d(g.shape, 4.5, g.seed + 77, octaves=1)
+    g.paint(m & (n3 > 0.56), "flower_a.light")
+    g.paint(m & (n3 > 0.74), "flower_a")
+    top = g.exposed_top() & m
+    g.paint(top & (noise.value2d(g.W, g.D, 5.0, g.seed + 78)[:, None, :] > 0.5), "flower_a.light")
     hang = {"A": [(30, 0), (120, 1), (200, 0), (300, 1)], "B": [(60, 1), (150, 0), (250, 1), (330, 0)],
             "C": [(0, 1), (90, 0), (180, 1), (270, 0)]}[variant]
-    bottoms = np.where(m.any(axis=(0, 2)))[0]
-    ylow = int(bottoms.min())
     for ang, j in hang:
         a = math.radians(ang)
         r = 9.5 * k - j * 2
-        x, z = int(cx + math.sin(a) * r), int(cz - math.cos(a) * r)
-        # find the lowest canopy voxel in this column and hang a 2 x 2 x 2 clump below it
-        ys = np.where(m[x, :, z])[0]
+        x, z = int(cx + math.sin(a) * r) - 1, int(cz - math.cos(a) * r) - 1
+        ys = np.where(m[x + 1, :, z + 1])[0]
         if len(ys):
             y0 = int(ys.min())
-            for dx in (0, 1):
-                for dz in (0, 1):
-                    g.set(x + dx, y0 - 1, z + dz, BLOSSOM)
-                    g.set(x + dx, y0 - 2, z + dz, BLOSSOM_SHADE)
-            g.set(x, y0 - 3, z, BLOSSOM_SHADE)
-    top = g.exposed_top() & m
-    r = np.random.default_rng(g.seed + 5)
-    idx = np.argwhere(top)
-    if len(idx):
-        pick = idx[r.choice(len(idx), size=max(3, int(5 * k)), replace=False)]
-        for x, y, z in pick:  # 2 x 1 white petal pairs: placed on top surfaces, few and bigger than a voxel
-            g.set(int(x), int(y), int(z), "trim")
-            g.set(int(x) + 1, int(y), int(z), "trim")
+            for dy, role in ((1, "flower_a.light"), (2, "flower_a"), (3, "flower_a.shade")):
+                for dx in range(3):
+                    for dz in range(3):
+                        if dy == 3 and (dx != 1 or dz != 1):
+                            continue
+                        g.set(x + dx, y0 - dy, z + dz, role)
 
 
 # fruit spots: (angle from front, height in M units)
-APPLES = [(10, 15), (42, 19), (70, 14), (95, 20), (25, 24), (62, 25), (350, 19), (322, 15), (130, 16), (205, 18), (255, 15), (300, 21)]
-PEARS = [(0, 16), (30, 22), (58, 15), (88, 20), (340, 20), (310, 15), (120, 19), (220, 16), (265, 21), (170, 15)]
+APPLES = [(10, 15), (48, 19), (80, 14), (28, 24), (345, 20), (315, 15), (120, 17), (205, 18), (255, 15), (300, 22)]
+PEARS = [(0, 16), (35, 22), (68, 15), (330, 21), (305, 15), (110, 19), (220, 16), (270, 21)]
 
 
 def oak_xl(g, variant):
@@ -161,12 +159,24 @@ def oak_xl(g, variant):
     for dx, cy, dz, rx, ry, rz in lobes:
         m |= pmask(g, cx + dx, cy, cz + dz, rx, ry, rz, p=2.7)
     m &= g.Y >= top - 3
-    # limbs: stepped diagonal boxes from the trunk top up into the crown
-    for sx, _, step in branches:
-        for i in range(8):
-            x = int(cx + sx * (hw - 2 + i * 2)) - (0 if sx > 0 else 3)
-            y = top - 3 + i * 2
-            g.box(x, y, int(cz - 2), x + 3, y + 3, int(cz + 2), "bark")
+    # limbs: thick stepped diagonal columns from the trunk top up into the crown (5 to 6 studs thick)
+    def limb(x0, z0, y0, steps, dx2, dz2, w):
+        """Column w wide that moves one stud sideways every dx2 / dz2 steps of height (0 = straight)."""
+        for i in range(steps):
+            x = int(x0 + (i // dx2 if dx2 > 0 else (i // -dx2) * -1 if dx2 < 0 else 0))
+            z = int(z0 + (i // dz2 if dz2 > 0 else (i // -dz2) * -1 if dz2 < 0 else 0))
+            g.box(x - w // 2, y0 + i, z - w // 2, x - w // 2 + w, y0 + i + 1, z - w // 2 + w, "bark")
+    if variant == "A":     # three heavy limbs fanning out under the crown
+        limb(cx - 2, cz, top - 4, 16, -2, 0, 5)
+        limb(cx + 2, cz, top - 4, 16, 2, 0, 5)
+        limb(cx, cz - 2, top - 2, 12, 0, -2, 4)
+    elif variant == "B":   # a true fork: the trunk splits in two 6 stud limbs that lean apart into twin crowns
+        limb(cx - 3, cz, top - 6, 24, -2, 0, 7)
+        limb(cx + 3, cz, top - 6, 22, 2, 0, 7)
+        g.box(int(cx - hw - 1), top - 8, int(cz - hw), int(cx + hw + 1), top - 2, int(cz + hw), "bark")   # the crotch
+    else:
+        limb(cx - 2, cz, top - 3, 14, -2, 0, 5)
+        limb(cx + 2, cz, top - 3, 14, 2, 0, 5)
     shade_foliage(g, m, "leaf", "leaf.light", "leaf.shade", clump=6.0, seed=11, under=3)
     if variant == "C":  # hollow: a dark arched door with a bark frame on the front, and a big stub with a leaf tuft
         z0 = int(cz - hw - 3)

@@ -5,7 +5,7 @@ from _plants import *  # noqa
 
 META = {
     "name": "N_Bush_S", "category": "foliage", "tags": ["plant", "decor"], "island": "any",
-    "islands": ["meadow", "candy", "crystal", "storm"], "size": (16, 15, 16), "budget": 450, "tier": "F", "voxel": 0.25,
+    "islands": ["meadow", "meadow_d", "candy", "crystal", "storm"], "size": (16, 15, 16), "budget": 450, "tier": "F", "voxel": 0.25,
     "variants": {"A": {}, "B": {}, "C": {}},
 }
 

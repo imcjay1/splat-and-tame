@@ -1,0 +1,94 @@
+{
+  "name": "N_Tree_PalmPuff_A",
+  "def": "tools/voxel/defs/nature/N_Tree_PalmPuff.py",
+  "variant": "A",
+  "category": "foliage",
+  "tags": [
+    "tree",
+    "solid"
+  ],
+  "island": "any",
+  "palettes": [
+    "meadow",
+    "meadow_d",
+    "candy"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    36,
+    36,
+    28
+  ],
+  "footprintStuds": [
+    18.0,
+    18.0,
+    14.0
+  ],
+  "meshSizeStuds": [
+    14.0,
+    14.0,
+    14.0
+  ],
+  "pivotOffset": [
+    0.5,
+    -7.0,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 1442,
+  "budget": 3000,
+  "overBudget": false,
+  "voxelCount": 1240,
+  "atlas": {
+    "width": 256,
+    "height": 256,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "N_Tree_PalmPuff_A",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 1442,
+      "size": [
+        14.0,
+        14.0,
+        14.0
+      ],
+      "centre": [
+        -0.5,
+        7.0,
+        0.0
+      ],
+      "transparency": 0.0,
+      "colour": null
+    }
+  ],
+  "geometryHash": "51f2e6ecafeb4187",
+  "textureHash": {
+    "meadow": "3368f83f58e47288",
+    "meadow_d": "6c85e8a0229f611d",
+    "candy": "df7be26dc6106806"
+  },
+  "files": {
+    "glb": "assets/kit/meshes/N_Tree_PalmPuff_A.glb",
+    "texture:meadow": "assets/kit/textures/N_Tree_PalmPuff_A__meadow.png",
+    "preview:meadow": "assets/kit/previews/N_Tree_PalmPuff_A__meadow.png",
+    "texture:meadow_d": "assets/kit/textures/N_Tree_PalmPuff_A__meadow_d.png",
+    "preview:meadow_d": "assets/kit/previews/N_Tree_PalmPuff_A__meadow_d.png",
+    "texture:candy": "assets/kit/textures/N_Tree_PalmPuff_A__candy.png",
+    "preview:candy": "assets/kit/previews/N_Tree_PalmPuff_A__candy.png"
+  },
+  "timings": {
+    "build": 0.003,
+    "mesh": 0.013,
+    "bake": 0.313,
+    "render": 1.564
+  },
+  "roblox": {
+    "model": null,
+    "textures": {}
+  },
+  "spec": {}
+}
