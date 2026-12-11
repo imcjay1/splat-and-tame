@@ -8,6 +8,8 @@
   "example": false,
   "tier": "S",
   "texture": "unique",
+  "textureReason": "area atlas costs over 1.5x the triangles",
+  "sharedTris": 1026,
   "tags": [
     "ground",
     "walkable",
@@ -103,6 +105,8 @@
       ]
     }
   ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
   "geometryHash": "9440cba472bad7be",
   "glbHash": "7d4afd170cb98e69",
   "textureHash": {
@@ -143,10 +147,10 @@
     "preview:crystal_eb": "assets/kit/previews/X_IcePlate_A__crystal_eb.png"
   },
   "timings": {
-    "build": 0.002,
-    "mesh": 0.005,
-    "bake": 0.176,
-    "render": 2.491
+    "build": 0.008,
+    "mesh": 0.015,
+    "bake": 0.223,
+    "render": 2.448
   },
   "roblox": {
     "model": null,

@@ -8,6 +8,8 @@
   "example": false,
   "tier": "S",
   "texture": "unique",
+  "textureReason": "area atlas costs over 1.5x the triangles",
+  "sharedTris": 2160,
   "tags": [
     "ground",
     "walkable",
@@ -135,6 +137,8 @@
       ]
     }
   ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
   "geometryHash": "23b4f14c4014a4cb",
   "glbHash": "7381089e6eff8732",
   "textureHash": {
@@ -175,10 +179,10 @@
     "preview:storm_eb": "assets/kit/previews/St_CloudShelf_16_C__storm_eb.png"
   },
   "timings": {
-    "build": 0.002,
-    "mesh": 0.013,
-    "bake": 0.644,
-    "render": 4.027
+    "build": 0.003,
+    "mesh": 0.023,
+    "bake": 0.727,
+    "render": 4.448
   },
   "roblox": {
     "model": null,

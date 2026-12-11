@@ -8,6 +8,8 @@
   "example": false,
   "tier": "S",
   "texture": "unique",
+  "textureReason": "over budget with the area atlas",
+  "sharedTris": 1204,
   "tags": [
     "terrain",
     "ground",
@@ -109,6 +111,8 @@
       ]
     }
   ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
   "geometryHash": "b45fd8a6be0e9322",
   "glbHash": "444bee5806419538",
   "textureHash": {
@@ -149,9 +153,9 @@
     "preview:storm_eb": "assets/kit/previews/St_Ground_Scorch_32_C__storm_eb.png"
   },
   "timings": {
-    "build": 0.003,
-    "mesh": 0.008,
-    "bake": 0.278,
-    "render": 3.486
+    "build": 0.004,
+    "mesh": 0.012,
+    "bake": 0.113,
+    "render": 1.562
   }
 }

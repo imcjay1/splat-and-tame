@@ -8,6 +8,8 @@
   "example": false,
   "tier": "S",
   "texture": "unique",
+  "textureReason": "area atlas costs over 1.5x the triangles",
+  "sharedTris": 222,
   "tags": [
     "stand",
     "interactable",
@@ -190,6 +192,8 @@
       ]
     }
   ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
   "geometryHash": "0f43dde230e80e9b",
   "glbHash": "6c66c7acddc619df",
   "textureHash": {
@@ -246,8 +250,8 @@
   },
   "timings": {
     "build": 0.001,
-    "mesh": 0.001,
-    "bake": 0.389,
-    "render": 7.506
+    "mesh": 0.008,
+    "bake": 0.168,
+    "render": 2.934
   }
 }

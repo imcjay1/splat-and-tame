@@ -8,6 +8,8 @@
   "example": false,
   "tier": "S",
   "texture": "unique",
+  "textureReason": "area atlas costs over 1.5x the triangles",
+  "sharedTris": 1528,
   "tags": [
     "building",
     "decor",
@@ -211,6 +213,8 @@
       ]
     }
   ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
   "geometryHash": "8c53e43b7276a9ca",
   "glbHash": "e1f846074ab6fe25",
   "textureHash": {
@@ -251,10 +255,10 @@
     "preview:crystal_eb": "assets/kit/previews/X_QuarryCrane_B__crystal_eb.png"
   },
   "timings": {
-    "build": 0.015,
-    "mesh": 0.034,
-    "bake": 0.899,
-    "render": 4.304
+    "build": 0.008,
+    "mesh": 0.02,
+    "bake": 0.269,
+    "render": 1.329
   },
   "roblox": {
     "model": null,

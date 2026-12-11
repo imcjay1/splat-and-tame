@@ -6,8 +6,9 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from _crystal_helpers import *  # noqa: E402,F403
 
+# exempt-span: hero set-piece, S-tier detail needed at eye level
 META = {
-    "name": "X_GlassTree_L", "category": "foliage", "tags": ["tree", "crystal", "decor", "solid-trunk"], "island": "crystal",
+    "name": "X_GlassTree_L", "category": "foliage", "tags": ["exempt-span", "tree", "crystal", "decor", "solid-trunk"], "island": "crystal",
     "islands": ["crystal_a", "crystal_ab", "crystal_b", "crystal_bb", "crystal_c", "crystal_cb", "crystal_d", "crystal_db", "crystal_e", "crystal_eb"], "size": (56, 84, 56), "budget": 4500,
     "variants": {"A": {"roles": ["leaf", "leaf_alt"]}, "B": {"roles": ["leaf_alt", "leaf"]}},
 }

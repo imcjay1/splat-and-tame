@@ -8,7 +8,10 @@
   "example": false,
   "tier": "S",
   "texture": "unique",
+  "textureReason": "over budget with the area atlas",
+  "sharedTris": 11900,
   "tags": [
+    "exempt-span",
     "building",
     "storm",
     "solid",
@@ -189,6 +192,8 @@
       ]
     }
   ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
   "geometryHash": "93f248ecb889c1d8",
   "glbHash": "af72e870782fb47f",
   "textureHash": {
@@ -229,9 +234,9 @@
     "preview:storm_eb": "assets/kit/previews/St_Observatory_B__storm_eb.png"
   },
   "timings": {
-    "build": 4.178,
-    "mesh": 0.201,
-    "bake": 5.452,
-    "render": 19.194
+    "build": 1.426,
+    "mesh": 0.291,
+    "bake": 3.348,
+    "render": 6.235
   }
 }

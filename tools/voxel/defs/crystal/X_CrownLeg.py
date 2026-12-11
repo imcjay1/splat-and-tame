@@ -7,8 +7,9 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from _crystal_helpers import *  # noqa: E402,F403
 
+# exempt-span: hero set-piece, S-tier detail needed at eye level
 META = {
-    "name": "X_CrownLeg", "category": "cliff", "tags": ["cliff", "crystal", "solid", "landmark"], "island": "crystal",
+    "name": "X_CrownLeg", "category": "cliff", "tags": ["exempt-span", "cliff", "crystal", "solid", "landmark"], "island": "crystal",
     "islands": ["crystal_a", "crystal_ab", "crystal_b", "crystal_bb", "crystal_c", "crystal_cb", "crystal_d", "crystal_db", "crystal_e", "crystal_eb"], "size": (44, 92, 44), "budget": 4500,
     "variants": {"A": {"role": "leaf", "fork": False}, "B": {"role": "leaf_alt", "fork": False}, "C": {"role": "leaf", "fork": True}},
 }

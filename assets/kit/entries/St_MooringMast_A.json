@@ -8,6 +8,8 @@
   "example": false,
   "tier": "S",
   "texture": "unique",
+  "textureReason": "area atlas costs over 1.5x the triangles",
+  "sharedTris": 1026,
   "tags": [
     "prop",
     "storm",
@@ -202,6 +204,8 @@
       ]
     }
   ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
   "geometryHash": "f69cfc12cdc1f641",
   "glbHash": "11daaae38529db4f",
   "textureHash": {
@@ -242,9 +246,9 @@
     "preview:storm_eb": "assets/kit/previews/St_MooringMast_A__storm_eb.png"
   },
   "timings": {
-    "build": 0.027,
-    "mesh": 0.016,
-    "bake": 0.861,
-    "render": 5.439
+    "build": 0.012,
+    "mesh": 0.015,
+    "bake": 0.411,
+    "render": 2.074
   }
 }

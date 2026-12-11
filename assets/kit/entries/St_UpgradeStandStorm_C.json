@@ -8,6 +8,8 @@
   "example": false,
   "tier": "S",
   "texture": "unique",
+  "textureReason": "area atlas costs over 1.5x the triangles",
+  "sharedTris": 222,
   "tags": [
     "stand",
     "interactable",
@@ -190,6 +192,8 @@
       ]
     }
   ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
   "geometryHash": "0f43dde230e80e9b",
   "glbHash": "a353a53e33cec281",
   "textureHash": {
@@ -245,9 +249,9 @@
     "preview:storm_eb": "assets/kit/previews/St_UpgradeStandStorm_C__storm_eb.png"
   },
   "timings": {
-    "build": 0.001,
-    "mesh": 0.001,
-    "bake": 0.361,
-    "render": 7.917
+    "build": 0.002,
+    "mesh": 0.007,
+    "bake": 0.176,
+    "render": 3.234
   }
 }

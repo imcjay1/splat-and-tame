@@ -7,7 +7,9 @@
   "category": "prop",
   "example": false,
   "tier": "S",
-  "texture": "unique",
+  "texture": "shared",
+  "textureReason": "default",
+  "sharedTris": 2618,
   "tags": [
     "storm",
     "decor",
@@ -51,7 +53,7 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 2214,
+  "tris": 2618,
   "budget": 3800,
   "overBudget": false,
   "voxelCount": 7953,
@@ -64,8 +66,8 @@
     "stone.light"
   ],
   "atlas": {
-    "width": 512,
-    "height": 512,
+    "width": 1024,
+    "height": 1024,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -73,7 +75,7 @@
       "name": "St_CycloneRing_A",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 1904,
+      "tris": 2308,
       "transparency": 0.0,
       "role": null,
       "size": [
@@ -217,34 +219,15 @@
       ]
     }
   ],
-  "geometryHash": "2214ec6db6ea0c98",
-  "glbHash": "2611577c18d110fc",
-  "textureHash": {
-    "storm_a": "b95da58ddbf2c493",
-    "storm_ab": "b95da58ddbf2c493",
-    "storm_b": "d2d634a6a6d962a8",
-    "storm_bb": "d2d634a6a6d962a8",
-    "storm_c": "b10b48d3fdbe475f",
-    "storm_cb": "b10b48d3fdbe475f",
-    "storm_d": "ab026eb521a1e479",
-    "storm_db": "ab026eb521a1e479",
-    "storm_e": "27c288cb75850620",
-    "storm_eb": "27c288cb75850620"
-  },
+  "collisionMode": "kit",
+  "collisionLimit": 12,
+  "geometryHash": "b69a305f60393474",
+  "glbHash": "3f8c5833745a69dc",
+  "textureHash": {},
   "spec": {},
   "sockets": null,
   "files": {
     "glb": "assets/kit/meshes/St_CycloneRing_A.glb",
-    "texture:storm_a": "assets/kit/textures/St_CycloneRing_A__storm_a.png",
-    "texture:storm_ab": "assets/kit/textures/St_CycloneRing_A__storm_ab.png",
-    "texture:storm_b": "assets/kit/textures/St_CycloneRing_A__storm_b.png",
-    "texture:storm_bb": "assets/kit/textures/St_CycloneRing_A__storm_bb.png",
-    "texture:storm_c": "assets/kit/textures/St_CycloneRing_A__storm_c.png",
-    "texture:storm_cb": "assets/kit/textures/St_CycloneRing_A__storm_cb.png",
-    "texture:storm_d": "assets/kit/textures/St_CycloneRing_A__storm_d.png",
-    "texture:storm_db": "assets/kit/textures/St_CycloneRing_A__storm_db.png",
-    "texture:storm_e": "assets/kit/textures/St_CycloneRing_A__storm_e.png",
-    "texture:storm_eb": "assets/kit/textures/St_CycloneRing_A__storm_eb.png",
     "preview:storm_a": "assets/kit/previews/St_CycloneRing_A__storm_a.png",
     "preview:storm_ab": "assets/kit/previews/St_CycloneRing_A__storm_ab.png",
     "preview:storm_b": "assets/kit/previews/St_CycloneRing_A__storm_b.png",
@@ -257,10 +240,10 @@
     "preview:storm_eb": "assets/kit/previews/St_CycloneRing_A__storm_eb.png"
   },
   "timings": {
-    "build": 0.043,
-    "mesh": 0.023,
-    "bake": 1.095,
-    "render": 6.449
+    "build": 0.045,
+    "mesh": 0.041,
+    "bake": 0.0,
+    "render": 6.233
   },
   "roblox": {
     "model": null,

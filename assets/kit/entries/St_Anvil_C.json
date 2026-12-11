@@ -8,6 +8,8 @@
   "example": false,
   "tier": "S",
   "texture": "unique",
+  "textureReason": "area atlas costs over 1.5x the triangles",
+  "sharedTris": 762,
   "tags": [
     "storm",
     "decor",
@@ -245,6 +247,8 @@
       ]
     }
   ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
   "geometryHash": "3b59a009a55a4691",
   "glbHash": "6283bf31044551d8",
   "textureHash": {
@@ -285,10 +289,10 @@
     "preview:storm_eb": "assets/kit/previews/St_Anvil_C__storm_eb.png"
   },
   "timings": {
-    "build": 0.02,
-    "mesh": 0.016,
-    "bake": 0.435,
-    "render": 5.114
+    "build": 0.003,
+    "mesh": 0.008,
+    "bake": 0.152,
+    "render": 2.286
   },
   "roblox": {
     "model": null,

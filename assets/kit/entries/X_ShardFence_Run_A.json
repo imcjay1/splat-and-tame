@@ -8,6 +8,8 @@
   "example": false,
   "tier": "S",
   "texture": "unique",
+  "textureReason": "area atlas costs over 1.5x the triangles",
+  "sharedTris": 446,
   "tags": [
     "fence",
     "boundary",
@@ -119,6 +121,8 @@
       ]
     }
   ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
   "geometryHash": "92ba6c9f5f0895f8",
   "glbHash": "cb8e794e4f727461",
   "textureHash": {
@@ -160,9 +164,9 @@
   },
   "timings": {
     "build": 0.001,
-    "mesh": 0.01,
-    "bake": 0.233,
-    "render": 1.969
+    "mesh": 0.002,
+    "bake": 0.067,
+    "render": 0.983
   },
   "roblox": {
     "model": null,

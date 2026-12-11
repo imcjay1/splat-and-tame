@@ -8,6 +8,8 @@
   "example": false,
   "tier": "S",
   "texture": "unique",
+  "textureReason": "over budget with the area atlas",
+  "sharedTris": 3994,
   "tags": [
     "crystal",
     "decor",
@@ -172,6 +174,8 @@
       ]
     }
   ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
   "geometryHash": "fd363ef9697502d3",
   "glbHash": "576c4988417dea1d",
   "textureHash": {
@@ -212,10 +216,10 @@
     "preview:crystal_eb": "assets/kit/previews/X_Crystal_L_A__crystal_eb.png"
   },
   "timings": {
-    "build": 0.071,
-    "mesh": 0.126,
-    "bake": 3.934,
-    "render": 9.862
+    "build": 0.038,
+    "mesh": 0.115,
+    "bake": 1.167,
+    "render": 2.62
   },
   "roblox": {
     "model": null,

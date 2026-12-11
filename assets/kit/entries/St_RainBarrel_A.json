@@ -8,6 +8,8 @@
   "example": false,
   "tier": "S",
   "texture": "unique",
+  "textureReason": "area atlas costs over 1.5x the triangles",
+  "sharedTris": 474,
   "tags": [
     "storm",
     "decor",
@@ -133,6 +135,8 @@
       ]
     }
   ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
   "geometryHash": "7262ccc2f1394129",
   "glbHash": "aaf2474fc5e8f974",
   "textureHash": {
@@ -173,10 +177,10 @@
     "preview:storm_eb": "assets/kit/previews/St_RainBarrel_A__storm_eb.png"
   },
   "timings": {
-    "build": 0.011,
-    "mesh": 0.002,
-    "bake": 0.397,
-    "render": 7.252
+    "build": 0.002,
+    "mesh": 0.004,
+    "bake": 0.075,
+    "render": 1.367
   },
   "roblox": {
     "model": null,

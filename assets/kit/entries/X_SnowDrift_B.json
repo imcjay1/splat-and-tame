@@ -7,7 +7,9 @@
   "category": "prop",
   "example": false,
   "tier": "S",
-  "texture": "unique",
+  "texture": "shared",
+  "textureReason": "default",
+  "sharedTris": 798,
   "tags": [
     "crystal",
     "decor",
@@ -51,7 +53,7 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 582,
+  "tris": 798,
   "budget": 1500,
   "overBudget": false,
   "voxelCount": 2950,
@@ -62,8 +64,8 @@
     "snow.light"
   ],
   "atlas": {
-    "width": 512,
-    "height": 256,
+    "width": 1024,
+    "height": 1024,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -71,7 +73,7 @@
       "name": "X_SnowDrift_B",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 582,
+      "tris": 798,
       "transparency": 0.0,
       "role": null,
       "size": [
@@ -161,34 +163,15 @@
       ]
     }
   ],
-  "geometryHash": "fe472a36dd09217b",
-  "glbHash": "77e6003dd793eb6c",
-  "textureHash": {
-    "crystal_a": "af933e07b385c375",
-    "crystal_ab": "af933e07b385c375",
-    "crystal_b": "c93c69ba2764b73e",
-    "crystal_bb": "c93c69ba2764b73e",
-    "crystal_c": "672449c202fd818d",
-    "crystal_cb": "672449c202fd818d",
-    "crystal_d": "1b2804d28d2552e2",
-    "crystal_db": "1b2804d28d2552e2",
-    "crystal_e": "502512eeea1bbc23",
-    "crystal_eb": "502512eeea1bbc23"
-  },
+  "collisionMode": "kit",
+  "collisionLimit": 12,
+  "geometryHash": "4bc6b20536f167d5",
+  "glbHash": "876ac5f3e31ce3ea",
+  "textureHash": {},
   "spec": {},
   "sockets": null,
   "files": {
     "glb": "assets/kit/meshes/X_SnowDrift_B.glb",
-    "texture:crystal_a": "assets/kit/textures/X_SnowDrift_B__crystal_a.png",
-    "texture:crystal_ab": "assets/kit/textures/X_SnowDrift_B__crystal_ab.png",
-    "texture:crystal_b": "assets/kit/textures/X_SnowDrift_B__crystal_b.png",
-    "texture:crystal_bb": "assets/kit/textures/X_SnowDrift_B__crystal_bb.png",
-    "texture:crystal_c": "assets/kit/textures/X_SnowDrift_B__crystal_c.png",
-    "texture:crystal_cb": "assets/kit/textures/X_SnowDrift_B__crystal_cb.png",
-    "texture:crystal_d": "assets/kit/textures/X_SnowDrift_B__crystal_d.png",
-    "texture:crystal_db": "assets/kit/textures/X_SnowDrift_B__crystal_db.png",
-    "texture:crystal_e": "assets/kit/textures/X_SnowDrift_B__crystal_e.png",
-    "texture:crystal_eb": "assets/kit/textures/X_SnowDrift_B__crystal_eb.png",
     "preview:crystal_a": "assets/kit/previews/X_SnowDrift_B__crystal_a.png",
     "preview:crystal_ab": "assets/kit/previews/X_SnowDrift_B__crystal_ab.png",
     "preview:crystal_b": "assets/kit/previews/X_SnowDrift_B__crystal_b.png",
@@ -201,10 +184,10 @@
     "preview:crystal_eb": "assets/kit/previews/X_SnowDrift_B__crystal_eb.png"
   },
   "timings": {
-    "build": 0.002,
-    "mesh": 0.008,
-    "bake": 0.606,
-    "render": 6.124
+    "build": 0.001,
+    "mesh": 0.003,
+    "bake": 0.0,
+    "render": 1.637
   },
   "roblox": {
     "model": null,

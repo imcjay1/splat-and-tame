@@ -8,6 +8,8 @@
   "example": false,
   "tier": "S",
   "texture": "unique",
+  "textureReason": "over budget with the area atlas",
+  "sharedTris": 6560,
   "tags": [
     "prop",
     "storm",
@@ -199,6 +201,8 @@
       ]
     }
   ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
   "geometryHash": "659ce90c1b26e06f",
   "glbHash": "85f5afe1c90e829c",
   "textureHash": {
@@ -239,9 +243,9 @@
     "preview:storm_eb": "assets/kit/previews/St_CrashEnvelope_A__storm_eb.png"
   },
   "timings": {
-    "build": 0.203,
-    "mesh": 0.051,
-    "bake": 2.572,
-    "render": 7.026
+    "build": 0.104,
+    "mesh": 0.049,
+    "bake": 1.386,
+    "render": 3.738
   }
 }

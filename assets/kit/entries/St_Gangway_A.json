@@ -7,7 +7,9 @@
   "category": "prop",
   "example": false,
   "tier": "S",
-  "texture": "unique",
+  "texture": "shared",
+  "textureReason": "default",
+  "sharedTris": 922,
   "tags": [
     "prop",
     "storm",
@@ -53,7 +55,7 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 644,
+  "tris": 922,
   "budget": 1500,
   "overBudget": false,
   "voxelCount": 4332,
@@ -66,8 +68,8 @@
     "wood.light"
   ],
   "atlas": {
-    "width": 512,
-    "height": 256,
+    "width": 1024,
+    "height": 1024,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -75,7 +77,7 @@
       "name": "St_Gangway_A",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 644,
+      "tris": 922,
       "transparency": 0.0,
       "role": null,
       "size": [
@@ -237,34 +239,15 @@
       ]
     }
   ],
-  "geometryHash": "50480035926d1a2d",
-  "glbHash": "3ea1acbfb3ae054d",
-  "textureHash": {
-    "storm_a": "9c60555295a00d4a",
-    "storm_ab": "9c60555295a00d4a",
-    "storm_b": "6f9b270567124b3b",
-    "storm_bb": "6f9b270567124b3b",
-    "storm_c": "3439bdfa637293f4",
-    "storm_cb": "3439bdfa637293f4",
-    "storm_d": "a5e52b8304dd0247",
-    "storm_db": "a5e52b8304dd0247",
-    "storm_e": "3243b28661dc20e0",
-    "storm_eb": "3243b28661dc20e0"
-  },
+  "collisionMode": "kit",
+  "collisionLimit": 12,
+  "geometryHash": "21ec10ae8401f4ab",
+  "glbHash": "7dcb8cae79817a0e",
+  "textureHash": {},
   "spec": {},
   "sockets": null,
   "files": {
     "glb": "assets/kit/meshes/St_Gangway_A.glb",
-    "texture:storm_a": "assets/kit/textures/St_Gangway_A__storm_a.png",
-    "texture:storm_ab": "assets/kit/textures/St_Gangway_A__storm_ab.png",
-    "texture:storm_b": "assets/kit/textures/St_Gangway_A__storm_b.png",
-    "texture:storm_bb": "assets/kit/textures/St_Gangway_A__storm_bb.png",
-    "texture:storm_c": "assets/kit/textures/St_Gangway_A__storm_c.png",
-    "texture:storm_cb": "assets/kit/textures/St_Gangway_A__storm_cb.png",
-    "texture:storm_d": "assets/kit/textures/St_Gangway_A__storm_d.png",
-    "texture:storm_db": "assets/kit/textures/St_Gangway_A__storm_db.png",
-    "texture:storm_e": "assets/kit/textures/St_Gangway_A__storm_e.png",
-    "texture:storm_eb": "assets/kit/textures/St_Gangway_A__storm_eb.png",
     "preview:storm_a": "assets/kit/previews/St_Gangway_A__storm_a.png",
     "preview:storm_ab": "assets/kit/previews/St_Gangway_A__storm_ab.png",
     "preview:storm_b": "assets/kit/previews/St_Gangway_A__storm_b.png",
@@ -277,9 +260,9 @@
     "preview:storm_eb": "assets/kit/previews/St_Gangway_A__storm_eb.png"
   },
   "timings": {
-    "build": 0.002,
-    "mesh": 0.012,
-    "bake": 0.721,
-    "render": 2.771
+    "build": 0.001,
+    "mesh": 0.011,
+    "bake": 0.0,
+    "render": 2.82
   }
 }

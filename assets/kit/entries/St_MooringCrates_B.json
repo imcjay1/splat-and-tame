@@ -8,6 +8,8 @@
   "example": false,
   "tier": "S",
   "texture": "unique",
+  "textureReason": "area atlas costs over 1.5x the triangles",
+  "sharedTris": 340,
   "tags": [
     "prop",
     "storm",
@@ -200,6 +202,8 @@
       ]
     }
   ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
   "geometryHash": "a9ad68e5b7c5de5d",
   "glbHash": "3739d4c46e6dfb14",
   "textureHash": {
@@ -240,9 +244,9 @@
     "preview:storm_eb": "assets/kit/previews/St_MooringCrates_B__storm_eb.png"
   },
   "timings": {
-    "build": 0.001,
-    "mesh": 0.001,
-    "bake": 0.27,
-    "render": 4.841
+    "build": 0.006,
+    "mesh": 0.007,
+    "bake": 0.115,
+    "render": 2.087
   }
 }

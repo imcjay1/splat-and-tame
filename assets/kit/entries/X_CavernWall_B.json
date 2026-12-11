@@ -8,6 +8,8 @@
   "example": false,
   "tier": "S",
   "texture": "unique",
+  "textureReason": "area atlas costs over 1.5x the triangles",
+  "sharedTris": 1196,
   "tags": [
     "cliff",
     "crystal",
@@ -182,6 +184,8 @@
       ]
     }
   ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
   "geometryHash": "b854eb8120335fe5",
   "glbHash": "12c20a3ea6e6ab24",
   "textureHash": {
@@ -222,10 +226,10 @@
     "preview:crystal_eb": "assets/kit/previews/X_CavernWall_B__crystal_eb.png"
   },
   "timings": {
-    "build": 0.002,
-    "mesh": 0.01,
-    "bake": 0.511,
-    "render": 4.307
+    "build": 0.003,
+    "mesh": 0.006,
+    "bake": 0.143,
+    "render": 1.507
   },
   "roblox": {
     "model": null,

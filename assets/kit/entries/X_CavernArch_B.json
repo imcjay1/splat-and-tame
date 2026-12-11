@@ -8,6 +8,8 @@
   "example": false,
   "tier": "S",
   "texture": "unique",
+  "textureReason": "over budget with the area atlas",
+  "sharedTris": 3992,
   "tags": [
     "cliff",
     "crystal",
@@ -171,6 +173,8 @@
       ]
     }
   ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
   "geometryHash": "f4487e2495855480",
   "glbHash": "b6c37d5d9e7010a2",
   "textureHash": {
@@ -211,10 +215,10 @@
     "preview:crystal_eb": "assets/kit/previews/X_CavernArch_B__crystal_eb.png"
   },
   "timings": {
-    "build": 0.006,
-    "mesh": 0.015,
-    "bake": 1.383,
-    "render": 7.798
+    "build": 0.007,
+    "mesh": 0.017,
+    "bake": 0.441,
+    "render": 2.812
   },
   "roblox": {
     "model": null,

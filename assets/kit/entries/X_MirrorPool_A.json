@@ -8,6 +8,8 @@
   "example": false,
   "tier": "S",
   "texture": "unique",
+  "textureReason": "over budget with the area atlas",
+  "sharedTris": 1612,
   "tags": [
     "ground",
     "water",
@@ -182,6 +184,8 @@
       ]
     }
   ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
   "geometryHash": "66e95887c71ad9a1",
   "glbHash": "3e2fac020d1ccc8e",
   "textureHash": {
@@ -222,10 +226,10 @@
     "preview:crystal_eb": "assets/kit/previews/X_MirrorPool_A__crystal_eb.png"
   },
   "timings": {
-    "build": 0.005,
-    "mesh": 0.004,
-    "bake": 0.221,
-    "render": 4.411
+    "build": 0.004,
+    "mesh": 0.005,
+    "bake": 0.109,
+    "render": 2.152
   },
   "roblox": {
     "model": null,

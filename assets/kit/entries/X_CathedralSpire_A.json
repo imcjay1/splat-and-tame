@@ -8,7 +8,10 @@
   "example": false,
   "tier": "S",
   "texture": "unique",
+  "textureReason": "area atlas costs over 1.5x the triangles",
+  "sharedTris": 4808,
   "tags": [
+    "exempt-span",
     "building",
     "crystal",
     "solid",
@@ -254,6 +257,8 @@
       ]
     }
   ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
   "geometryHash": "4ba57e123796b0c4",
   "glbHash": "8e8233ee88ccb8d5",
   "textureHash": {
@@ -294,9 +299,9 @@
     "preview:crystal_eb": "assets/kit/previews/X_CathedralSpire_A__crystal_eb.png"
   },
   "timings": {
-    "build": 0.061,
-    "mesh": 0.083,
-    "bake": 1.731,
-    "render": 4.469
+    "build": 0.024,
+    "mesh": 0.081,
+    "bake": 0.8,
+    "render": 2.458
   }
 }

@@ -8,6 +8,8 @@
   "example": false,
   "tier": "S",
   "texture": "unique",
+  "textureReason": "over budget with the area atlas",
+  "sharedTris": 1490,
   "tags": [
     "terrain",
     "ground",
@@ -109,6 +111,8 @@
       ]
     }
   ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
   "geometryHash": "4b1768257c7cd411",
   "glbHash": "0a8c724f5b5b80a4",
   "textureHash": {
@@ -149,9 +153,9 @@
     "preview:storm_eb": "assets/kit/previews/St_CloudFloor_CornerOut_16_B__storm_eb.png"
   },
   "timings": {
-    "build": 0.011,
-    "mesh": 0.003,
-    "bake": 0.844,
-    "render": 4.694
+    "build": 0.003,
+    "mesh": 0.013,
+    "bake": 0.582,
+    "render": 3.075
   }
 }

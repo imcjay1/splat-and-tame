@@ -8,6 +8,8 @@
   "example": false,
   "tier": "S",
   "texture": "unique",
+  "textureReason": "over budget with the area atlas",
+  "sharedTris": 7516,
   "tags": [
     "building",
     "storm",
@@ -192,6 +194,8 @@
       ]
     }
   ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
   "geometryHash": "0d755e51933be1d7",
   "glbHash": "ccd22fe56b5edde6",
   "textureHash": {
@@ -232,10 +236,10 @@
     "preview:storm_eb": "assets/kit/previews/St_RuinTower_B__storm_eb.png"
   },
   "timings": {
-    "build": 0.065,
-    "mesh": 0.053,
-    "bake": 5.918,
-    "render": 22.009
+    "build": 0.04,
+    "mesh": 0.034,
+    "bake": 0.753,
+    "render": 2.723
   },
   "roblox": {
     "model": null,

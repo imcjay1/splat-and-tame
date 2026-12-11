@@ -8,6 +8,8 @@
   "example": false,
   "tier": "S",
   "texture": "unique",
+  "textureReason": "area atlas costs over 1.5x the triangles",
+  "sharedTris": 560,
   "tags": [
     "tile",
     "walkable",
@@ -102,6 +104,8 @@
       ]
     }
   ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
   "geometryHash": "a4884bc7a53e5d3f",
   "glbHash": "dcea80f418e7db88",
   "textureHash": {
@@ -142,10 +146,10 @@
     "preview:storm_eb": "assets/kit/previews/St_CloudTerrace_A__storm_eb.png"
   },
   "timings": {
-    "build": 0.006,
-    "mesh": 0.003,
-    "bake": 0.192,
-    "render": 3.743
+    "build": 0.001,
+    "mesh": 0.004,
+    "bake": 0.222,
+    "render": 3.96
   },
   "roblox": {
     "model": null,

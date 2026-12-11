@@ -8,6 +8,8 @@
   "example": false,
   "tier": "S",
   "texture": "unique",
+  "textureReason": "area atlas costs over 1.5x the triangles",
+  "sharedTris": 1734,
   "tags": [
     "crystal",
     "landmark",
@@ -163,6 +165,8 @@
       ]
     }
   ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
   "geometryHash": "c61e77f2a59e5448",
   "glbHash": "3959c05f7202aa63",
   "textureHash": {
@@ -203,10 +207,10 @@
     "preview:crystal_eb": "assets/kit/previews/X_IceSpire_L_B__crystal_eb.png"
   },
   "timings": {
-    "build": 0.011,
-    "mesh": 0.019,
-    "bake": 0.95,
-    "render": 2.596
+    "build": 0.007,
+    "mesh": 0.041,
+    "bake": 0.533,
+    "render": 2.409
   },
   "roblox": {
     "model": null,

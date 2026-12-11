@@ -8,6 +8,8 @@
   "example": false,
   "tier": "S",
   "texture": "unique",
+  "textureReason": "area atlas costs over 1.5x the triangles",
+  "sharedTris": 204,
   "tags": [
     "path",
     "walkable",
@@ -133,6 +135,8 @@
       ]
     }
   ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
   "geometryHash": "b510ef15fef3409f",
   "glbHash": "05d51a79db1674c5",
   "textureHash": {
@@ -173,10 +177,10 @@
     "preview:storm_eb": "assets/kit/previews/St_LightningLane_C__storm_eb.png"
   },
   "timings": {
-    "build": 0.005,
-    "mesh": 0.001,
-    "bake": 0.168,
-    "render": 3.592
+    "build": 0.001,
+    "mesh": 0.007,
+    "bake": 0.09,
+    "render": 2.263
   },
   "roblox": {
     "model": null,

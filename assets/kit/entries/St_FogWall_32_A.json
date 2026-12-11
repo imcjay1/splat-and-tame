@@ -8,6 +8,8 @@
   "example": false,
   "tier": "S",
   "texture": "unique",
+  "textureReason": "over budget with the area atlas",
+  "sharedTris": 6524,
   "tags": [
     "prop",
     "storm",
@@ -103,6 +105,8 @@
       ]
     }
   ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
   "geometryHash": "d3d92b75d25c5de1",
   "glbHash": "3a30c7d091402dac",
   "textureHash": {
@@ -143,9 +147,9 @@
     "preview:storm_eb": "assets/kit/previews/St_FogWall_32_A__storm_eb.png"
   },
   "timings": {
-    "build": 0.015,
-    "mesh": 0.033,
-    "bake": 3.381,
-    "render": 8.093
+    "build": 0.011,
+    "mesh": 0.049,
+    "bake": 3.327,
+    "render": 8.614
   }
 }

@@ -69,6 +69,8 @@ def scene(setname, placements, size_studs=(64, 40, 64), ground=None, out="scene.
         d, params = index[asset]
         g = build_grid(d, asset, params)
         data = g.data.copy()
+        if asset.startswith('X_CrownFloor'):
+            data = np.repeat(np.repeat(np.repeat(data, 2, 0), 2, 1), 2, 2)
         k = (int(yaw) // 90) % 4
         # rotate about Y: np.rot90 on the (x, z) axes
         data = np.rot90(data, k=k, axes=(0, 2)) if k else data

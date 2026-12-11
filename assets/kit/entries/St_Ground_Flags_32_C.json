@@ -8,6 +8,8 @@
   "example": false,
   "tier": "S",
   "texture": "unique",
+  "textureReason": "area atlas costs over 1.5x the triangles",
+  "sharedTris": 804,
   "tags": [
     "terrain",
     "ground",
@@ -109,6 +111,8 @@
       ]
     }
   ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
   "geometryHash": "5287acf626127f55",
   "glbHash": "b8d1ff7fa6b4b3f6",
   "textureHash": {
@@ -149,9 +153,9 @@
     "preview:storm_eb": "assets/kit/previews/St_Ground_Flags_32_C__storm_eb.png"
   },
   "timings": {
-    "build": 0.003,
-    "mesh": 0.008,
-    "bake": 0.254,
-    "render": 2.942
+    "build": 0.005,
+    "mesh": 0.013,
+    "bake": 0.167,
+    "render": 1.447
   }
 }

@@ -8,7 +8,10 @@
   "example": false,
   "tier": "S",
   "texture": "unique",
+  "textureReason": "over budget with the area atlas",
+  "sharedTris": 15872,
   "tags": [
+    "exempt-span",
     "building",
     "storm",
     "solid",
@@ -204,6 +207,8 @@
       ]
     }
   ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
   "geometryHash": "2417e1a41f67b096",
   "glbHash": "ca9c8cbce155a629",
   "textureHash": {
@@ -244,9 +249,9 @@
     "preview:storm_eb": "assets/kit/previews/St_TurbineFarm_A__storm_eb.png"
   },
   "timings": {
-    "build": 51.584,
-    "mesh": 0.899,
-    "bake": 18.065,
-    "render": 34.077
+    "build": 16.013,
+    "mesh": 0.632,
+    "bake": 6.985,
+    "render": 17.068
   }
 }

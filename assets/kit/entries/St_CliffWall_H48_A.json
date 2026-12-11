@@ -8,7 +8,10 @@
   "example": false,
   "tier": "S",
   "texture": "unique",
+  "textureReason": "area atlas costs over 1.5x the triangles",
+  "sharedTris": 366,
   "tags": [
+    "exempt-span",
     "terrain",
     "cliff",
     "solid"
@@ -239,6 +242,8 @@
       ]
     }
   ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
   "geometryHash": "dcf6d1e2fbe0003b",
   "glbHash": "441ed73886a52037",
   "textureHash": {
@@ -280,8 +285,8 @@
   },
   "timings": {
     "build": 0.002,
-    "mesh": 0.013,
-    "bake": 0.288,
-    "render": 7.594
+    "mesh": 0.022,
+    "bake": 0.145,
+    "render": 4.358
   }
 }

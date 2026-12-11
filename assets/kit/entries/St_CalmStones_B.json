@@ -7,7 +7,9 @@
   "category": "prop",
   "example": false,
   "tier": "S",
-  "texture": "unique",
+  "texture": "shared",
+  "textureReason": "default",
+  "sharedTris": 824,
   "tags": [
     "storm",
     "decor",
@@ -51,7 +53,7 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 636,
+  "tris": 824,
   "budget": 2200,
   "overBudget": false,
   "voxelCount": 3388,
@@ -61,8 +63,8 @@
     "stone.light"
   ],
   "atlas": {
-    "width": 512,
-    "height": 256,
+    "width": 1024,
+    "height": 1024,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -70,7 +72,7 @@
       "name": "St_CalmStones_B",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 626,
+      "tris": 814,
       "transparency": 0.0,
       "role": null,
       "size": [
@@ -214,34 +216,15 @@
       ]
     }
   ],
-  "geometryHash": "faf724e66efc01db",
-  "glbHash": "c02ed1afb350f068",
-  "textureHash": {
-    "storm_a": "3cc7d6301fb6c28a",
-    "storm_ab": "3cc7d6301fb6c28a",
-    "storm_b": "3cc7d6301fb6c28a",
-    "storm_bb": "3cc7d6301fb6c28a",
-    "storm_c": "3cc7d6301fb6c28a",
-    "storm_cb": "3cc7d6301fb6c28a",
-    "storm_d": "3cc7d6301fb6c28a",
-    "storm_db": "3cc7d6301fb6c28a",
-    "storm_e": "3cc7d6301fb6c28a",
-    "storm_eb": "3cc7d6301fb6c28a"
-  },
+  "collisionMode": "kit",
+  "collisionLimit": 12,
+  "geometryHash": "7774e49236fecb94",
+  "glbHash": "9b2d9c2713273837",
+  "textureHash": {},
   "spec": {},
   "sockets": null,
   "files": {
     "glb": "assets/kit/meshes/St_CalmStones_B.glb",
-    "texture:storm_a": "assets/kit/textures/St_CalmStones_B__storm_a.png",
-    "texture:storm_ab": "assets/kit/textures/St_CalmStones_B__storm_ab.png",
-    "texture:storm_b": "assets/kit/textures/St_CalmStones_B__storm_b.png",
-    "texture:storm_bb": "assets/kit/textures/St_CalmStones_B__storm_bb.png",
-    "texture:storm_c": "assets/kit/textures/St_CalmStones_B__storm_c.png",
-    "texture:storm_cb": "assets/kit/textures/St_CalmStones_B__storm_cb.png",
-    "texture:storm_d": "assets/kit/textures/St_CalmStones_B__storm_d.png",
-    "texture:storm_db": "assets/kit/textures/St_CalmStones_B__storm_db.png",
-    "texture:storm_e": "assets/kit/textures/St_CalmStones_B__storm_e.png",
-    "texture:storm_eb": "assets/kit/textures/St_CalmStones_B__storm_eb.png",
     "preview:storm_a": "assets/kit/previews/St_CalmStones_B__storm_a.png",
     "preview:storm_ab": "assets/kit/previews/St_CalmStones_B__storm_ab.png",
     "preview:storm_b": "assets/kit/previews/St_CalmStones_B__storm_b.png",
@@ -255,9 +238,9 @@
   },
   "timings": {
     "build": 0.003,
-    "mesh": 0.004,
-    "bake": 0.176,
-    "render": 1.995
+    "mesh": 0.009,
+    "bake": 0.0,
+    "render": 1.958
   },
   "roblox": {
     "model": null,

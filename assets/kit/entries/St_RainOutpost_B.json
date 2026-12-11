@@ -8,6 +8,8 @@
   "example": false,
   "tier": "S",
   "texture": "unique",
+  "textureReason": "area atlas costs over 1.5x the triangles",
+  "sharedTris": 3160,
   "tags": [
     "building",
     "storm",
@@ -200,6 +202,8 @@
       ]
     }
   ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
   "geometryHash": "83665deeb05e33ff",
   "glbHash": "bac61070c5fe48e6",
   "textureHash": {
@@ -240,10 +244,10 @@
     "preview:storm_eb": "assets/kit/previews/St_RainOutpost_B__storm_eb.png"
   },
   "timings": {
-    "build": 0.19,
-    "mesh": 0.074,
-    "bake": 2.656,
-    "render": 19.398
+    "build": 0.018,
+    "mesh": 0.028,
+    "bake": 0.367,
+    "render": 3.318
   },
   "roblox": {
     "model": null,

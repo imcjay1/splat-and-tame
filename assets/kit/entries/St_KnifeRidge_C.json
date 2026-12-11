@@ -8,6 +8,8 @@
   "example": false,
   "tier": "S",
   "texture": "unique",
+  "textureReason": "over budget with the area atlas",
+  "sharedTris": 4566,
   "tags": [
     "cliff",
     "storm",
@@ -150,6 +152,8 @@
       ]
     }
   ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
   "geometryHash": "1d696d562dacf589",
   "glbHash": "c7e0e119b78b85df",
   "textureHash": {
@@ -190,10 +194,10 @@
     "preview:storm_eb": "assets/kit/previews/St_KnifeRidge_C__storm_eb.png"
   },
   "timings": {
-    "build": 0.002,
-    "mesh": 0.036,
-    "bake": 2.58,
-    "render": 11.877
+    "build": 0.003,
+    "mesh": 0.038,
+    "bake": 1.724,
+    "render": 6.665
   },
   "roblox": {
     "model": null,

@@ -8,6 +8,8 @@
   "example": false,
   "tier": "S",
   "texture": "unique",
+  "textureReason": "area atlas costs over 1.5x the triangles",
+  "sharedTris": 2932,
   "tags": [
     "crystal",
     "landmark",
@@ -165,6 +167,8 @@
       ]
     }
   ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
   "geometryHash": "1ee5d4088c726a57",
   "glbHash": "830e3a0270b303d4",
   "textureHash": {
@@ -205,10 +209,10 @@
     "preview:crystal_eb": "assets/kit/previews/X_Geode_Split_A__crystal_eb.png"
   },
   "timings": {
-    "build": 0.027,
-    "mesh": 0.023,
-    "bake": 1.432,
-    "render": 9.31
+    "build": 0.015,
+    "mesh": 0.014,
+    "bake": 0.453,
+    "render": 3.079
   },
   "roblox": {
     "model": null,

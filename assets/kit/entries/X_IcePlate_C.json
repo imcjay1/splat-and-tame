@@ -8,6 +8,8 @@
   "example": false,
   "tier": "S",
   "texture": "unique",
+  "textureReason": "over budget with the area atlas",
+  "sharedTris": 1230,
   "tags": [
     "ground",
     "walkable",
@@ -136,6 +138,8 @@
       ]
     }
   ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
   "geometryHash": "7acce19046bb75cd",
   "glbHash": "544fae8d4ac70f31",
   "textureHash": {
@@ -176,10 +180,10 @@
     "preview:crystal_eb": "assets/kit/previews/X_IcePlate_C__crystal_eb.png"
   },
   "timings": {
-    "build": 0.003,
-    "mesh": 0.002,
-    "bake": 0.184,
-    "render": 3.109
+    "build": 0.009,
+    "mesh": 0.004,
+    "bake": 0.165,
+    "render": 3.241
   },
   "roblox": {
     "model": null,

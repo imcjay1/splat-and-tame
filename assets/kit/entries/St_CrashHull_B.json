@@ -8,7 +8,10 @@
   "example": false,
   "tier": "S",
   "texture": "unique",
+  "textureReason": "area atlas costs over 1.5x the triangles",
+  "sharedTris": 5132,
   "tags": [
+    "exempt-span",
     "building",
     "storm",
     "solid",
@@ -135,6 +138,8 @@
       ]
     }
   ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
   "geometryHash": "c85d4dfa3f8fa157",
   "glbHash": "4c3096cf1cbd657a",
   "textureHash": {
@@ -175,9 +180,9 @@
     "preview:storm_eb": "assets/kit/previews/St_CrashHull_B__storm_eb.png"
   },
   "timings": {
-    "build": 0.06,
-    "mesh": 0.059,
-    "bake": 2.286,
-    "render": 6.089
+    "build": 0.026,
+    "mesh": 0.053,
+    "bake": 0.985,
+    "render": 3.452
   }
 }

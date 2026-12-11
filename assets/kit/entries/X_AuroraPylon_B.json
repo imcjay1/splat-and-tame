@@ -8,7 +8,10 @@
   "example": false,
   "tier": "S",
   "texture": "unique",
+  "textureReason": "area atlas costs over 1.5x the triangles",
+  "sharedTris": 2484,
   "tags": [
+    "exempt-span",
     "prop",
     "crystal",
     "solid",
@@ -172,6 +175,8 @@
       ]
     }
   ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
   "geometryHash": "0489fe216babfc0b",
   "glbHash": "999e1834014ab2e5",
   "textureHash": {
@@ -212,9 +217,9 @@
     "preview:crystal_eb": "assets/kit/previews/X_AuroraPylon_B__crystal_eb.png"
   },
   "timings": {
-    "build": 0.105,
-    "mesh": 0.04,
-    "bake": 1.042,
-    "render": 3.638
+    "build": 0.051,
+    "mesh": 0.041,
+    "bake": 0.538,
+    "render": 1.84
   }
 }

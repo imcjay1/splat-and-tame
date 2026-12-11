@@ -8,6 +8,8 @@
   "example": false,
   "tier": "S",
   "texture": "unique",
+  "textureReason": "area atlas costs over 1.5x the triangles",
+  "sharedTris": 226,
   "tags": [
     "path",
     "walkable",
@@ -102,6 +104,8 @@
       ]
     }
   ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
   "geometryHash": "b0b1f1cfdd3c38a7",
   "glbHash": "ee5949cf42d6c82b",
   "textureHash": {
@@ -143,8 +147,8 @@
   },
   "timings": {
     "build": 0.001,
-    "mesh": 0.001,
-    "bake": 0.093,
-    "render": 3.81
+    "mesh": 0.006,
+    "bake": 0.096,
+    "render": 2.253
   }
 }

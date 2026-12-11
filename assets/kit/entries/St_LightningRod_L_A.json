@@ -8,7 +8,10 @@
   "example": false,
   "tier": "S",
   "texture": "unique",
+  "textureReason": "area atlas costs over 1.5x the triangles",
+  "sharedTris": 1646,
   "tags": [
+    "exempt-span",
     "storm",
     "landmark",
     "solid"
@@ -258,6 +261,8 @@
       ]
     }
   ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
   "geometryHash": "8073d16314c0f8b9",
   "glbHash": "f9814da56721e9b7",
   "textureHash": {
@@ -298,10 +303,10 @@
     "preview:storm_eb": "assets/kit/previews/St_LightningRod_L_A__storm_eb.png"
   },
   "timings": {
-    "build": 0.029,
-    "mesh": 0.048,
-    "bake": 1.387,
-    "render": 4.249
+    "build": 0.04,
+    "mesh": 0.052,
+    "bake": 0.663,
+    "render": 2.167
   },
   "roblox": {
     "model": null,

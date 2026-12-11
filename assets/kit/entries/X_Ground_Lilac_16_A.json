@@ -8,6 +8,8 @@
   "example": false,
   "tier": "S",
   "texture": "unique",
+  "textureReason": "area atlas costs over 1.5x the triangles",
+  "sharedTris": 434,
   "tags": [
     "terrain",
     "ground",
@@ -108,6 +110,8 @@
       ]
     }
   ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
   "geometryHash": "8882e0f6f48c5071",
   "glbHash": "3fe79c99c5709924",
   "textureHash": {
@@ -148,9 +152,9 @@
     "preview:crystal_eb": "assets/kit/previews/X_Ground_Lilac_16_A__crystal_eb.png"
   },
   "timings": {
-    "build": 0.004,
+    "build": 0.002,
     "mesh": 0.007,
-    "bake": 0.068,
-    "render": 2.052
+    "bake": 0.063,
+    "render": 1.889
   }
 }

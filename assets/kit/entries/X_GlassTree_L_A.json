@@ -8,7 +8,10 @@
   "example": false,
   "tier": "S",
   "texture": "unique",
+  "textureReason": "over budget with the area atlas",
+  "sharedTris": 4784,
   "tags": [
+    "exempt-span",
     "tree",
     "crystal",
     "decor",
@@ -200,6 +203,8 @@
       ]
     }
   ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
   "geometryHash": "6d8b981de2510fb6",
   "glbHash": "df6dd27b52bf4f7f",
   "textureHash": {
@@ -240,10 +245,10 @@
     "preview:crystal_eb": "assets/kit/previews/X_GlassTree_L_A__crystal_eb.png"
   },
   "timings": {
-    "build": 0.09,
-    "mesh": 0.117,
-    "bake": 3.305,
-    "render": 7.621
+    "build": 0.063,
+    "mesh": 0.176,
+    "bake": 2.326,
+    "render": 2.639
   },
   "roblox": {
     "model": null,

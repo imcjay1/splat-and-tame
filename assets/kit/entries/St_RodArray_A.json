@@ -8,7 +8,10 @@
   "example": false,
   "tier": "S",
   "texture": "unique",
+  "textureReason": "over budget with the area atlas",
+  "sharedTris": 7670,
   "tags": [
+    "exempt-span",
     "building",
     "storm",
     "solid",
@@ -236,6 +239,8 @@
       ]
     }
   ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
   "geometryHash": "ec2b322c02d02dde",
   "glbHash": "b60506e41d3fa0ea",
   "textureHash": {
@@ -276,9 +281,9 @@
     "preview:storm_eb": "assets/kit/previews/St_RodArray_A__storm_eb.png"
   },
   "timings": {
-    "build": 1.55,
-    "mesh": 0.36,
-    "bake": 8.286,
-    "render": 25.475
+    "build": 0.225,
+    "mesh": 0.138,
+    "bake": 1.617,
+    "render": 4.213
   }
 }

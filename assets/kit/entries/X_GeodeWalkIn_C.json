@@ -8,6 +8,8 @@
   "example": false,
   "tier": "S",
   "texture": "unique",
+  "textureReason": "over budget with the area atlas",
+  "sharedTris": 15164,
   "tags": [
     "cliff",
     "crystal",
@@ -191,6 +193,8 @@
       ]
     }
   ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
   "geometryHash": "ed61d308d80ddb86",
   "glbHash": "ab5bbc1f063f6eb2",
   "textureHash": {
@@ -231,9 +235,9 @@
     "preview:crystal_eb": "assets/kit/previews/X_GeodeWalkIn_C__crystal_eb.png"
   },
   "timings": {
-    "build": 0.27,
-    "mesh": 0.139,
-    "bake": 3.92,
-    "render": 10.847
+    "build": 0.116,
+    "mesh": 0.214,
+    "bake": 3.442,
+    "render": 6.112
   }
 }

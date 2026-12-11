@@ -8,6 +8,8 @@
   "example": false,
   "tier": "S",
   "texture": "unique",
+  "textureReason": "area atlas costs over 1.5x the triangles",
+  "sharedTris": 1118,
   "tags": [
     "cliff",
     "crystal",
@@ -133,6 +135,8 @@
       ]
     }
   ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
   "geometryHash": "304937542b3ebe0c",
   "glbHash": "6479b3d2c34431d1",
   "textureHash": {
@@ -174,9 +178,9 @@
   },
   "timings": {
     "build": 0.002,
-    "mesh": 0.011,
-    "bake": 0.386,
-    "render": 5.161
+    "mesh": 0.005,
+    "bake": 0.117,
+    "render": 1.853
   },
   "roblox": {
     "model": null,

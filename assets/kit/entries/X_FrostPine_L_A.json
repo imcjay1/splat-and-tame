@@ -8,6 +8,8 @@
   "example": false,
   "tier": "S",
   "texture": "unique",
+  "textureReason": "over budget with the area atlas",
+  "sharedTris": 6820,
   "tags": [
     "tree",
     "crystal",
@@ -141,6 +143,8 @@
       ]
     }
   ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
   "geometryHash": "e532cfdb3afa9b08",
   "glbHash": "2cf1407715e7c6d0",
   "textureHash": {
@@ -181,10 +185,10 @@
     "preview:crystal_eb": "assets/kit/previews/X_FrostPine_L_A__crystal_eb.png"
   },
   "timings": {
-    "build": 0.114,
-    "mesh": 0.011,
-    "bake": 1.299,
-    "render": 4.326
+    "build": 0.058,
+    "mesh": 0.016,
+    "bake": 0.681,
+    "render": 2.215
   },
   "roblox": {
     "model": null,

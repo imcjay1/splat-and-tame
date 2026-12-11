@@ -8,6 +8,8 @@
   "example": false,
   "tier": "S",
   "texture": "unique",
+  "textureReason": "area atlas costs over 1.5x the triangles",
+  "sharedTris": 556,
   "tags": [
     "storm",
     "decor",
@@ -164,6 +166,8 @@
       ]
     }
   ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
   "geometryHash": "e90fb4bae589f999",
   "glbHash": "0b9f17520a67cb48",
   "textureHash": {
@@ -204,10 +208,10 @@
     "preview:storm_eb": "assets/kit/previews/St_TurbineSmall_B__storm_eb.png"
   },
   "timings": {
-    "build": 0.068,
-    "mesh": 0.003,
-    "bake": 0.84,
-    "render": 6.878
+    "build": 0.017,
+    "mesh": 0.009,
+    "bake": 0.253,
+    "render": 2.027
   },
   "roblox": {
     "model": null,

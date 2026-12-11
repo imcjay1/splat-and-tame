@@ -8,6 +8,8 @@
   "example": false,
   "tier": "S",
   "texture": "unique",
+  "textureReason": "area atlas costs over 1.5x the triangles",
+  "sharedTris": 268,
   "tags": [
     "storm",
     "decor",
@@ -189,6 +191,8 @@
       ]
     }
   ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
   "geometryHash": "6a6fd9ccb55dbffe",
   "glbHash": "05df2e158d9e333f",
   "textureHash": {
@@ -229,10 +233,10 @@
     "preview:storm_eb": "assets/kit/previews/St_AirshipProp_B__storm_eb.png"
   },
   "timings": {
-    "build": 0.001,
-    "mesh": 0.001,
-    "bake": 0.153,
-    "render": 4.009
+    "build": 0.002,
+    "mesh": 0.003,
+    "bake": 0.059,
+    "render": 1.328
   },
   "roblox": {
     "model": null,

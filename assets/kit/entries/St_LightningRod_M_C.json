@@ -7,7 +7,9 @@
   "category": "prop",
   "example": false,
   "tier": "S",
-  "texture": "unique",
+  "texture": "shared",
+  "textureReason": "default",
+  "sharedTris": 448,
   "tags": [
     "storm",
     "decor",
@@ -51,7 +53,7 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 332,
+  "tris": 448,
   "budget": 1500,
   "overBudget": false,
   "voxelCount": 711,
@@ -69,8 +71,8 @@
     "stone"
   ],
   "atlas": {
-    "width": 256,
-    "height": 256,
+    "width": 1024,
+    "height": 1024,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -78,7 +80,7 @@
       "name": "St_LightningRod_M_C",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 298,
+      "tris": 414,
       "transparency": 0.0,
       "role": null,
       "size": [
@@ -258,34 +260,15 @@
       ]
     }
   ],
-  "geometryHash": "16318fa948a96916",
-  "glbHash": "796e5bd09ec465d3",
-  "textureHash": {
-    "storm_a": "9027ca5dc3f4817f",
-    "storm_ab": "46340029947bd39d",
-    "storm_b": "3ecc108ecb920916",
-    "storm_bb": "dc5a424bec110cd8",
-    "storm_c": "68be95ee44e027a3",
-    "storm_cb": "6321a64f267a8427",
-    "storm_d": "daffff8ffaf4180e",
-    "storm_db": "a8d07b5c543e0888",
-    "storm_e": "c38173ece4f84d1a",
-    "storm_eb": "b419597ccaf5213b"
-  },
+  "collisionMode": "kit",
+  "collisionLimit": 12,
+  "geometryHash": "6deb1eaee6487ebc",
+  "glbHash": "bc9ca4a54a98b3ad",
+  "textureHash": {},
   "spec": {},
   "sockets": null,
   "files": {
     "glb": "assets/kit/meshes/St_LightningRod_M_C.glb",
-    "texture:storm_a": "assets/kit/textures/St_LightningRod_M_C__storm_a.png",
-    "texture:storm_ab": "assets/kit/textures/St_LightningRod_M_C__storm_ab.png",
-    "texture:storm_b": "assets/kit/textures/St_LightningRod_M_C__storm_b.png",
-    "texture:storm_bb": "assets/kit/textures/St_LightningRod_M_C__storm_bb.png",
-    "texture:storm_c": "assets/kit/textures/St_LightningRod_M_C__storm_c.png",
-    "texture:storm_cb": "assets/kit/textures/St_LightningRod_M_C__storm_cb.png",
-    "texture:storm_d": "assets/kit/textures/St_LightningRod_M_C__storm_d.png",
-    "texture:storm_db": "assets/kit/textures/St_LightningRod_M_C__storm_db.png",
-    "texture:storm_e": "assets/kit/textures/St_LightningRod_M_C__storm_e.png",
-    "texture:storm_eb": "assets/kit/textures/St_LightningRod_M_C__storm_eb.png",
     "preview:storm_a": "assets/kit/previews/St_LightningRod_M_C__storm_a.png",
     "preview:storm_ab": "assets/kit/previews/St_LightningRod_M_C__storm_ab.png",
     "preview:storm_b": "assets/kit/previews/St_LightningRod_M_C__storm_b.png",
@@ -298,10 +281,10 @@
     "preview:storm_eb": "assets/kit/previews/St_LightningRod_M_C__storm_eb.png"
   },
   "timings": {
-    "build": 0.002,
-    "mesh": 0.011,
-    "bake": 0.301,
-    "render": 2.605
+    "build": 0.003,
+    "mesh": 0.015,
+    "bake": 0.0,
+    "render": 1.914
   },
   "roblox": {
     "model": null,

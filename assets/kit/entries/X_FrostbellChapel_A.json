@@ -8,6 +8,8 @@
   "example": false,
   "tier": "S",
   "texture": "unique",
+  "textureReason": "over budget with the area atlas",
+  "sharedTris": 10710,
   "tags": [
     "building",
     "landmark",
@@ -208,6 +210,8 @@
       ]
     }
   ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
   "geometryHash": "b6f3fba46713288d",
   "glbHash": "4724ba9902640366",
   "textureHash": {
@@ -248,10 +252,10 @@
     "preview:crystal_eb": "assets/kit/previews/X_FrostbellChapel_A__crystal_eb.png"
   },
   "timings": {
-    "build": 0.331,
-    "mesh": 0.109,
-    "bake": 2.874,
-    "render": 14.111
+    "build": 0.071,
+    "mesh": 0.067,
+    "bake": 0.895,
+    "render": 3.858
   },
   "roblox": {
     "model": null,

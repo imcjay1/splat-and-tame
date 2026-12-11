@@ -7,7 +7,9 @@
   "category": "rock",
   "example": false,
   "tier": "S",
-  "texture": "unique",
+  "texture": "shared",
+  "textureReason": "default",
+  "sharedTris": 700,
   "tags": [
     "rock",
     "storm",
@@ -51,7 +53,7 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 514,
+  "tris": 700,
   "budget": 1000,
   "overBudget": false,
   "voxelCount": 682,
@@ -67,8 +69,8 @@
     "stone.light"
   ],
   "atlas": {
-    "width": 256,
-    "height": 128,
+    "width": 1024,
+    "height": 1024,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -76,7 +78,7 @@
       "name": "St_ChargedRock_B",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 498,
+      "tris": 684,
       "transparency": 0.0,
       "role": null,
       "size": [
@@ -184,34 +186,15 @@
       ]
     }
   ],
-  "geometryHash": "1eb7d2a6b2209605",
-  "glbHash": "0abd7e065082ef79",
-  "textureHash": {
-    "storm_a": "6ac6f266b388382e",
-    "storm_ab": "1b076f1ac2e4077c",
-    "storm_b": "d529d2cbc4210c9e",
-    "storm_bb": "7d0714b72e36fdb4",
-    "storm_c": "094942747311c0ed",
-    "storm_cb": "2fbad1f5dc18eac2",
-    "storm_d": "42112ef534e83c84",
-    "storm_db": "a5aee08135c13c91",
-    "storm_e": "50e0cfe70af54185",
-    "storm_eb": "e355a6966bac478a"
-  },
+  "collisionMode": "kit",
+  "collisionLimit": 12,
+  "geometryHash": "cb4d50c06a72dc52",
+  "glbHash": "3d3eb268697d489d",
+  "textureHash": {},
   "spec": {},
   "sockets": null,
   "files": {
     "glb": "assets/kit/meshes/St_ChargedRock_B.glb",
-    "texture:storm_a": "assets/kit/textures/St_ChargedRock_B__storm_a.png",
-    "texture:storm_ab": "assets/kit/textures/St_ChargedRock_B__storm_ab.png",
-    "texture:storm_b": "assets/kit/textures/St_ChargedRock_B__storm_b.png",
-    "texture:storm_bb": "assets/kit/textures/St_ChargedRock_B__storm_bb.png",
-    "texture:storm_c": "assets/kit/textures/St_ChargedRock_B__storm_c.png",
-    "texture:storm_cb": "assets/kit/textures/St_ChargedRock_B__storm_cb.png",
-    "texture:storm_d": "assets/kit/textures/St_ChargedRock_B__storm_d.png",
-    "texture:storm_db": "assets/kit/textures/St_ChargedRock_B__storm_db.png",
-    "texture:storm_e": "assets/kit/textures/St_ChargedRock_B__storm_e.png",
-    "texture:storm_eb": "assets/kit/textures/St_ChargedRock_B__storm_eb.png",
     "preview:storm_a": "assets/kit/previews/St_ChargedRock_B__storm_a.png",
     "preview:storm_ab": "assets/kit/previews/St_ChargedRock_B__storm_ab.png",
     "preview:storm_b": "assets/kit/previews/St_ChargedRock_B__storm_b.png",
@@ -224,10 +207,10 @@
     "preview:storm_eb": "assets/kit/previews/St_ChargedRock_B__storm_eb.png"
   },
   "timings": {
-    "build": 0.016,
-    "mesh": 0.007,
-    "bake": 0.281,
-    "render": 2.739
+    "build": 0.005,
+    "mesh": 0.003,
+    "bake": 0.0,
+    "render": 1.712
   },
   "roblox": {
     "model": null,

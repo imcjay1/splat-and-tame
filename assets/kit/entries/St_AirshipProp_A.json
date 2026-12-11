@@ -8,6 +8,8 @@
   "example": false,
   "tier": "S",
   "texture": "unique",
+  "textureReason": "area atlas costs over 1.5x the triangles",
+  "sharedTris": 370,
   "tags": [
     "storm",
     "decor",
@@ -214,6 +216,8 @@
       ]
     }
   ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
   "geometryHash": "2e49e09d1ac7fd21",
   "glbHash": "20d1646b1c53ca1e",
   "textureHash": {
@@ -255,9 +259,9 @@
   },
   "timings": {
     "build": 0.002,
-    "mesh": 0.01,
-    "bake": 0.201,
-    "render": 2.787
+    "mesh": 0.003,
+    "bake": 0.056,
+    "render": 1.02
   },
   "roblox": {
     "model": null,

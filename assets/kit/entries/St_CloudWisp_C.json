@@ -7,7 +7,9 @@
   "category": "prop",
   "example": false,
   "tier": "S",
-  "texture": "unique",
+  "texture": "shared",
+  "textureReason": "default",
+  "sharedTris": 520,
   "tags": [
     "storm",
     "decor",
@@ -51,7 +53,7 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 466,
+  "tris": 520,
   "budget": 1400,
   "overBudget": false,
   "voxelCount": 786,
@@ -65,8 +67,8 @@
     "leaf.light"
   ],
   "atlas": {
-    "width": 256,
-    "height": 128,
+    "width": 1024,
+    "height": 1024,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -74,7 +76,7 @@
       "name": "St_CloudWisp_C",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 466,
+      "tris": 520,
       "transparency": 0.0,
       "role": null,
       "size": [
@@ -152,34 +154,15 @@
       ]
     }
   ],
-  "geometryHash": "6bdfd201c78b2973",
-  "glbHash": "adbb8a80b5d01679",
-  "textureHash": {
-    "storm_a": "8058c252b20cd8cd",
-    "storm_ab": "eed603d14772f012",
-    "storm_b": "837ba174a1d8eab2",
-    "storm_bb": "65bd822dec3eead7",
-    "storm_c": "1a4a61c7cd55bbfa",
-    "storm_cb": "42a35de38c523f70",
-    "storm_d": "e3a8e48059469a5c",
-    "storm_db": "1d4a56349448ed46",
-    "storm_e": "8058c252b20cd8cd",
-    "storm_eb": "eed603d14772f012"
-  },
+  "collisionMode": "kit",
+  "collisionLimit": 12,
+  "geometryHash": "ecc79726996b5905",
+  "glbHash": "f3cbc15b3fccd89d",
+  "textureHash": {},
   "spec": {},
   "sockets": null,
   "files": {
     "glb": "assets/kit/meshes/St_CloudWisp_C.glb",
-    "texture:storm_a": "assets/kit/textures/St_CloudWisp_C__storm_a.png",
-    "texture:storm_ab": "assets/kit/textures/St_CloudWisp_C__storm_ab.png",
-    "texture:storm_b": "assets/kit/textures/St_CloudWisp_C__storm_b.png",
-    "texture:storm_bb": "assets/kit/textures/St_CloudWisp_C__storm_bb.png",
-    "texture:storm_c": "assets/kit/textures/St_CloudWisp_C__storm_c.png",
-    "texture:storm_cb": "assets/kit/textures/St_CloudWisp_C__storm_cb.png",
-    "texture:storm_d": "assets/kit/textures/St_CloudWisp_C__storm_d.png",
-    "texture:storm_db": "assets/kit/textures/St_CloudWisp_C__storm_db.png",
-    "texture:storm_e": "assets/kit/textures/St_CloudWisp_C__storm_e.png",
-    "texture:storm_eb": "assets/kit/textures/St_CloudWisp_C__storm_eb.png",
     "preview:storm_a": "assets/kit/previews/St_CloudWisp_C__storm_a.png",
     "preview:storm_ab": "assets/kit/previews/St_CloudWisp_C__storm_ab.png",
     "preview:storm_b": "assets/kit/previews/St_CloudWisp_C__storm_b.png",
@@ -193,9 +176,9 @@
   },
   "timings": {
     "build": 0.001,
-    "mesh": 0.006,
-    "bake": 0.265,
-    "render": 3.247
+    "mesh": 0.003,
+    "bake": 0.0,
+    "render": 2.437
   },
   "roblox": {
     "model": null,

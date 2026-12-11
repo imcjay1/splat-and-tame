@@ -8,6 +8,8 @@
   "example": false,
   "tier": "S",
   "texture": "unique",
+  "textureReason": "area atlas costs over 1.5x the triangles",
+  "sharedTris": 518,
   "tags": [
     "terrain",
     "ground",
@@ -109,6 +111,8 @@
       ]
     }
   ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
   "geometryHash": "b0da92e1a034757b",
   "glbHash": "9ff1718ea8d5fc2b",
   "textureHash": {
@@ -149,9 +153,9 @@
     "preview:crystal_eb": "assets/kit/previews/X_Ground_Cracked_16_C__crystal_eb.png"
   },
   "timings": {
-    "build": 0.014,
-    "mesh": 0.015,
-    "bake": 0.237,
-    "render": 6.793
+    "build": 0.002,
+    "mesh": 0.004,
+    "bake": 0.04,
+    "render": 1.434
   }
 }

@@ -7,8 +7,11 @@
   "category": "cliff",
   "example": false,
   "tier": "S",
-  "texture": "unique",
+  "texture": "shared",
+  "textureReason": "default",
+  "sharedTris": 4284,
   "tags": [
+    "exempt-span",
     "cliff",
     "crystal",
     "solid",
@@ -52,7 +55,7 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 3046,
+  "tris": 4284,
   "budget": 4500,
   "overBudget": false,
   "voxelCount": 55703,
@@ -71,7 +74,7 @@
   ],
   "atlas": {
     "width": 1024,
-    "height": 512,
+    "height": 1024,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -79,7 +82,7 @@
       "name": "X_CrownLeg_A",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 3040,
+      "tris": 4278,
       "transparency": 0.0,
       "role": null,
       "size": [
@@ -199,34 +202,15 @@
       ]
     }
   ],
-  "geometryHash": "a358e71846ef5e5e",
-  "glbHash": "f9f6aaf0c20d3ce9",
-  "textureHash": {
-    "crystal_a": "cb397bab6b4552d2",
-    "crystal_ab": "03a7fbc39a065b4e",
-    "crystal_b": "9f49b86c9754a792",
-    "crystal_bb": "48d5eb6bdf900280",
-    "crystal_c": "e1631824e78483ae",
-    "crystal_cb": "d18e2e65b60eba5a",
-    "crystal_d": "76ad0b5235d0a3e0",
-    "crystal_db": "b660849ea79f27ec",
-    "crystal_e": "ace2380968da741d",
-    "crystal_eb": "bddbef13b191a2e4"
-  },
+  "collisionMode": "kit",
+  "collisionLimit": 12,
+  "geometryHash": "d1a2a6604e200823",
+  "glbHash": "6288f8778e4ee6a3",
+  "textureHash": {},
   "spec": {},
   "sockets": null,
   "files": {
     "glb": "assets/kit/meshes/X_CrownLeg_A.glb",
-    "texture:crystal_a": "assets/kit/textures/X_CrownLeg_A__crystal_a.png",
-    "texture:crystal_ab": "assets/kit/textures/X_CrownLeg_A__crystal_ab.png",
-    "texture:crystal_b": "assets/kit/textures/X_CrownLeg_A__crystal_b.png",
-    "texture:crystal_bb": "assets/kit/textures/X_CrownLeg_A__crystal_bb.png",
-    "texture:crystal_c": "assets/kit/textures/X_CrownLeg_A__crystal_c.png",
-    "texture:crystal_cb": "assets/kit/textures/X_CrownLeg_A__crystal_cb.png",
-    "texture:crystal_d": "assets/kit/textures/X_CrownLeg_A__crystal_d.png",
-    "texture:crystal_db": "assets/kit/textures/X_CrownLeg_A__crystal_db.png",
-    "texture:crystal_e": "assets/kit/textures/X_CrownLeg_A__crystal_e.png",
-    "texture:crystal_eb": "assets/kit/textures/X_CrownLeg_A__crystal_eb.png",
     "preview:crystal_a": "assets/kit/previews/X_CrownLeg_A__crystal_a.png",
     "preview:crystal_ab": "assets/kit/previews/X_CrownLeg_A__crystal_ab.png",
     "preview:crystal_b": "assets/kit/previews/X_CrownLeg_A__crystal_b.png",
@@ -239,9 +223,9 @@
     "preview:crystal_eb": "assets/kit/previews/X_CrownLeg_A__crystal_eb.png"
   },
   "timings": {
-    "build": 0.061,
-    "mesh": 0.143,
-    "bake": 4.152,
-    "render": 8.815
+    "build": 0.013,
+    "mesh": 0.06,
+    "bake": 0.333,
+    "render": 3.855
   }
 }

@@ -8,6 +8,8 @@
   "example": false,
   "tier": "S",
   "texture": "unique",
+  "textureReason": "over budget with the area atlas",
+  "sharedTris": 1768,
   "tags": [
     "terrain",
     "ground",
@@ -108,6 +110,8 @@
       ]
     }
   ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
   "geometryHash": "de898256a2884781",
   "glbHash": "6af53f19157f5b6b",
   "textureHash": {
@@ -148,9 +152,9 @@
     "preview:crystal_eb": "assets/kit/previews/X_Ground_Lilac_32_C__crystal_eb.png"
   },
   "timings": {
-    "build": 0.007,
-    "mesh": 0.012,
-    "bake": 0.405,
-    "render": 4.424
+    "build": 0.009,
+    "mesh": 0.036,
+    "bake": 0.308,
+    "render": 2.742
   }
 }

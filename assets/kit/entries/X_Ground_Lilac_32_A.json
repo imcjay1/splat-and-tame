@@ -8,6 +8,8 @@
   "example": false,
   "tier": "S",
   "texture": "unique",
+  "textureReason": "over budget with the area atlas",
+  "sharedTris": 1734,
   "tags": [
     "terrain",
     "ground",
@@ -108,6 +110,8 @@
       ]
     }
   ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
   "geometryHash": "1dee94eb231646fd",
   "glbHash": "51bb3751df798a1a",
   "textureHash": {
@@ -149,8 +153,8 @@
   },
   "timings": {
     "build": 0.003,
-    "mesh": 0.012,
-    "bake": 0.377,
-    "render": 4.028
+    "mesh": 0.022,
+    "bake": 0.288,
+    "render": 2.518
   }
 }

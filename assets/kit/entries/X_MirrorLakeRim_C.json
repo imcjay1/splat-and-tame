@@ -8,7 +8,10 @@
   "example": false,
   "tier": "S",
   "texture": "unique",
+  "textureReason": "area atlas costs over 1.5x the triangles",
+  "sharedTris": 6440,
   "tags": [
+    "exempt-span",
     "prop",
     "crystal",
     "solid",
@@ -257,6 +260,8 @@
       ]
     }
   ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
   "geometryHash": "8a5e4b5c7c6a0393",
   "glbHash": "1373e9e50d11c100",
   "textureHash": {
@@ -297,9 +302,9 @@
     "preview:crystal_eb": "assets/kit/previews/X_MirrorLakeRim_C__crystal_eb.png"
   },
   "timings": {
-    "build": 0.048,
-    "mesh": 0.172,
-    "bake": 2.597,
-    "render": 7.771
+    "build": 0.031,
+    "mesh": 0.271,
+    "bake": 1.287,
+    "render": 4.191
   }
 }

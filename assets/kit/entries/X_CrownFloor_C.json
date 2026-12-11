@@ -6,8 +6,10 @@
   "group": "crystal",
   "category": "tile",
   "example": false,
-  "tier": "S",
+  "tier": "T",
   "texture": "unique",
+  "textureReason": "over budget with the area atlas",
+  "sharedTris": 4912,
   "tags": [
     "terrain",
     "ground",
@@ -28,70 +30,69 @@
     "crystal_e",
     "crystal_eb"
   ],
-  "voxelSize": 0.5,
+  "voxelSize": 1.0,
   "voxels": [
-    160,
-    10,
-    160
+    80,
+    8,
+    80
   ],
-  "span": 160,
+  "span": 80,
   "footprintStuds": [
     80.0,
-    5.0,
+    8.0,
     80.0
   ],
   "meshSizeStuds": [
     80.0,
-    5.0,
+    8.0,
     80.0
   ],
   "pivotOffset": [
     -0.0,
-    -2.5,
+    -4.0,
     -0.0
   ],
   "groundY": 4.0,
   "closedSides": [],
-  "tris": 1308,
+  "tris": 944,
   "budget": 3500,
   "overBudget": false,
-  "voxelCount": 173632,
+  "voxelCount": 21712,
   "roles": [
     "grass",
     "ice",
     "ice.light",
     "ice.shade",
-    "leaf",
     "leaf.light",
     "leaf.shade",
-    "leaf_alt",
     "leaf_alt.light",
     "leaf_alt.shade",
     "rock",
     "snow",
-    "stone.light"
+    "stone.light",
+    "trim"
   ],
   "atlas": {
     "width": 1024,
-    "height": 1024,
-    "texelsPerVoxel": 3
+    "height": 512,
+    "texelsPerVoxel": 4
   },
   "parts": [
     {
       "name": "X_CrownFloor_C",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 1308,
+      "tris": 944,
       "transparency": 0.0,
       "role": null,
       "size": [
         80.0,
-        5.0,
+        8.0,
         80.0
       ],
       "centre": [
         0.0,
-        2.5,
+        4.0,
         0.0
       ],
       "colour": null
@@ -111,19 +112,21 @@
       ]
     }
   ],
-  "geometryHash": "47f69b66b84452f1",
-  "glbHash": "39862a1d0403815a",
+  "collisionMode": "kit",
+  "collisionLimit": 12,
+  "geometryHash": "d3378c08d2887ae5",
+  "glbHash": "5ae09d2ecfbe8c18",
   "textureHash": {
-    "crystal_a": "34c5a17552da3e70",
-    "crystal_ab": "08572d7598aca14f",
-    "crystal_b": "14bc5ba7ab6fae61",
-    "crystal_bb": "f50eaa8bf07f034f",
-    "crystal_c": "28bf4bf7279ecd82",
-    "crystal_cb": "2d4352fb02500050",
-    "crystal_d": "ecbfcbf6379cfc4c",
-    "crystal_db": "bc88783ce9a18125",
-    "crystal_e": "7185bb77bdc08325",
-    "crystal_eb": "447fbaa5884e8177"
+    "crystal_a": "aaf1b0041f1f2266",
+    "crystal_ab": "2c6eddaa6600d65b",
+    "crystal_b": "bf1ceb2558aa9378",
+    "crystal_bb": "b9837c77bc1088be",
+    "crystal_c": "4360f4f35a8ab0b2",
+    "crystal_cb": "00bd34a000a8d381",
+    "crystal_d": "1aa8aaf7aea9c9fb",
+    "crystal_db": "09b342b40ef99626",
+    "crystal_e": "d512dce621088e33",
+    "crystal_eb": "6ca32845ae996f17"
   },
   "spec": {},
   "sockets": null,
@@ -151,9 +154,9 @@
     "preview:crystal_eb": "assets/kit/previews/X_CrownFloor_C__crystal_eb.png"
   },
   "timings": {
-    "build": 0.214,
-    "mesh": 0.137,
-    "bake": 3.556,
-    "render": 28.054
+    "build": 0.008,
+    "mesh": 0.012,
+    "bake": 0.372,
+    "render": 5.419
   }
 }

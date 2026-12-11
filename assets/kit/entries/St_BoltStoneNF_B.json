@@ -7,7 +7,9 @@
   "category": "rock",
   "example": false,
   "tier": "S",
-  "texture": "unique",
+  "texture": "shared",
+  "textureReason": "default",
+  "sharedTris": 1698,
   "tags": [
     "rock",
     "storm",
@@ -51,7 +53,7 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 1208,
+  "tris": 1698,
   "budget": 2000,
   "overBudget": false,
   "voxelCount": 2914,
@@ -66,8 +68,8 @@
     "stone.light"
   ],
   "atlas": {
-    "width": 256,
-    "height": 256,
+    "width": 1024,
+    "height": 1024,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -75,7 +77,7 @@
       "name": "St_BoltStoneNF_B",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 1208,
+      "tris": 1698,
       "transparency": 0.0,
       "role": null,
       "size": [
@@ -237,34 +239,15 @@
       ]
     }
   ],
-  "geometryHash": "57ec21aa2cc13454",
-  "glbHash": "c84b0c41c5b377f7",
-  "textureHash": {
-    "storm_a": "bb0665d6ae8f3400",
-    "storm_ab": "6a6f499994e17fad",
-    "storm_b": "c0a929f3d700cc52",
-    "storm_bb": "f0433575f2cdd07d",
-    "storm_c": "69907b9591051f5b",
-    "storm_cb": "f6052f56377e5f06",
-    "storm_d": "406221bcc70807cd",
-    "storm_db": "223ff8d3c07d9e85",
-    "storm_e": "5a4de54a505a546c",
-    "storm_eb": "7f75d6961e4b2bf4"
-  },
+  "collisionMode": "kit",
+  "collisionLimit": 12,
+  "geometryHash": "bac3039cdd6a9edc",
+  "glbHash": "114b165096f84cf4",
+  "textureHash": {},
   "spec": {},
   "sockets": null,
   "files": {
     "glb": "assets/kit/meshes/St_BoltStoneNF_B.glb",
-    "texture:storm_a": "assets/kit/textures/St_BoltStoneNF_B__storm_a.png",
-    "texture:storm_ab": "assets/kit/textures/St_BoltStoneNF_B__storm_ab.png",
-    "texture:storm_b": "assets/kit/textures/St_BoltStoneNF_B__storm_b.png",
-    "texture:storm_bb": "assets/kit/textures/St_BoltStoneNF_B__storm_bb.png",
-    "texture:storm_c": "assets/kit/textures/St_BoltStoneNF_B__storm_c.png",
-    "texture:storm_cb": "assets/kit/textures/St_BoltStoneNF_B__storm_cb.png",
-    "texture:storm_d": "assets/kit/textures/St_BoltStoneNF_B__storm_d.png",
-    "texture:storm_db": "assets/kit/textures/St_BoltStoneNF_B__storm_db.png",
-    "texture:storm_e": "assets/kit/textures/St_BoltStoneNF_B__storm_e.png",
-    "texture:storm_eb": "assets/kit/textures/St_BoltStoneNF_B__storm_eb.png",
     "preview:storm_a": "assets/kit/previews/St_BoltStoneNF_B__storm_a.png",
     "preview:storm_ab": "assets/kit/previews/St_BoltStoneNF_B__storm_ab.png",
     "preview:storm_b": "assets/kit/previews/St_BoltStoneNF_B__storm_b.png",
@@ -277,9 +260,9 @@
     "preview:storm_eb": "assets/kit/previews/St_BoltStoneNF_B__storm_eb.png"
   },
   "timings": {
-    "build": 0.018,
-    "mesh": 0.007,
-    "bake": 0.567,
-    "render": 6.891
+    "build": 0.028,
+    "mesh": 0.01,
+    "bake": 0.0,
+    "render": 5.103
   }
 }

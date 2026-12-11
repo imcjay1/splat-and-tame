@@ -8,6 +8,8 @@
   "example": false,
   "tier": "S",
   "texture": "unique",
+  "textureReason": "over budget with the area atlas",
+  "sharedTris": 7124,
   "tags": [
     "crystal",
     "landmark",
@@ -225,6 +227,8 @@
       ]
     }
   ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
   "geometryHash": "85c1dcb9b8692d30",
   "glbHash": "7fcbb0ce05a61412",
   "textureHash": {
@@ -265,10 +269,10 @@
     "preview:crystal_eb": "assets/kit/previews/X_Geode_Split_C__crystal_eb.png"
   },
   "timings": {
-    "build": 0.264,
-    "mesh": 0.079,
-    "bake": 5.266,
-    "render": 16.337
+    "build": 0.061,
+    "mesh": 0.039,
+    "bake": 1.515,
+    "render": 9.088
   },
   "roblox": {
     "model": null,

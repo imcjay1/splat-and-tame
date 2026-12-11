@@ -7,7 +7,9 @@
   "category": "prop",
   "example": false,
   "tier": "S",
-  "texture": "unique",
+  "texture": "shared",
+  "textureReason": "default",
+  "sharedTris": 472,
   "tags": [
     "crystal",
     "decor"
@@ -50,7 +52,7 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 468,
+  "tris": 472,
   "budget": 1000,
   "overBudget": false,
   "voxelCount": 301,
@@ -65,8 +67,8 @@
     "trim"
   ],
   "atlas": {
-    "width": 256,
-    "height": 128,
+    "width": 1024,
+    "height": 1024,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -74,7 +76,7 @@
       "name": "X_CrystalFlower_A",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 454,
+      "tris": 458,
       "transparency": 0.0,
       "role": null,
       "size": [
@@ -158,34 +160,15 @@
       ]
     }
   ],
-  "geometryHash": "c71bdbf45578c896",
-  "glbHash": "0a141e1d7ab59f15",
-  "textureHash": {
-    "crystal_a": "b523c7742b72177f",
-    "crystal_ab": "fe0383c3e8c417a5",
-    "crystal_b": "7a434f987645646b",
-    "crystal_bb": "7c0bc5e0d18d32fb",
-    "crystal_c": "7f16aaa137d8fa0d",
-    "crystal_cb": "e576c1fa8603ca3c",
-    "crystal_d": "77df32dc2c8b8903",
-    "crystal_db": "cf4a5f5ee7280d97",
-    "crystal_e": "f0713475465220bb",
-    "crystal_eb": "759cf46a1b87e439"
-  },
+  "collisionMode": "kit",
+  "collisionLimit": 12,
+  "geometryHash": "236252a3ca52dc15",
+  "glbHash": "bc7572bef9c6c5af",
+  "textureHash": {},
   "spec": {},
   "sockets": null,
   "files": {
     "glb": "assets/kit/meshes/X_CrystalFlower_A.glb",
-    "texture:crystal_a": "assets/kit/textures/X_CrystalFlower_A__crystal_a.png",
-    "texture:crystal_ab": "assets/kit/textures/X_CrystalFlower_A__crystal_ab.png",
-    "texture:crystal_b": "assets/kit/textures/X_CrystalFlower_A__crystal_b.png",
-    "texture:crystal_bb": "assets/kit/textures/X_CrystalFlower_A__crystal_bb.png",
-    "texture:crystal_c": "assets/kit/textures/X_CrystalFlower_A__crystal_c.png",
-    "texture:crystal_cb": "assets/kit/textures/X_CrystalFlower_A__crystal_cb.png",
-    "texture:crystal_d": "assets/kit/textures/X_CrystalFlower_A__crystal_d.png",
-    "texture:crystal_db": "assets/kit/textures/X_CrystalFlower_A__crystal_db.png",
-    "texture:crystal_e": "assets/kit/textures/X_CrystalFlower_A__crystal_e.png",
-    "texture:crystal_eb": "assets/kit/textures/X_CrystalFlower_A__crystal_eb.png",
     "preview:crystal_a": "assets/kit/previews/X_CrystalFlower_A__crystal_a.png",
     "preview:crystal_ab": "assets/kit/previews/X_CrystalFlower_A__crystal_ab.png",
     "preview:crystal_b": "assets/kit/previews/X_CrystalFlower_A__crystal_b.png",
@@ -199,9 +182,9 @@
   },
   "timings": {
     "build": 0.001,
-    "mesh": 0.002,
-    "bake": 0.442,
-    "render": 3.598
+    "mesh": 0.004,
+    "bake": 0.0,
+    "render": 1.142
   },
   "roblox": {
     "model": null,

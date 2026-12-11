@@ -8,6 +8,8 @@
   "example": false,
   "tier": "S",
   "texture": "unique",
+  "textureReason": "over budget with the area atlas",
+  "sharedTris": 2168,
   "tags": [
     "crystal",
     "rock",
@@ -143,6 +145,8 @@
       ]
     }
   ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
   "geometryHash": "0fc2c4a7b399f6b1",
   "glbHash": "d08a9bc67d1cf81d",
   "textureHash": {
@@ -183,10 +187,10 @@
     "preview:crystal_eb": "assets/kit/previews/X_IceBoulder_C__crystal_eb.png"
   },
   "timings": {
-    "build": 0.027,
-    "mesh": 0.011,
-    "bake": 1.039,
-    "render": 3.701
+    "build": 0.024,
+    "mesh": 0.009,
+    "bake": 0.646,
+    "render": 3.524
   },
   "roblox": {
     "model": null,

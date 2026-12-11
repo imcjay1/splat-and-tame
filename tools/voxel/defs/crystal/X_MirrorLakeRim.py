@@ -7,8 +7,9 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from _crystal_helpers import *  # noqa: E402,F403
 
+# exempt-span: hero set-piece, S-tier detail needed at eye level
 META = {
-    "name": "X_MirrorLakeRim", "category": "prop", "tags": ["prop", "crystal", "solid", "landmark"], "island": "crystal",
+    "name": "X_MirrorLakeRim", "category": "prop", "tags": ["exempt-span", "prop", "crystal", "solid", "landmark"], "island": "crystal",
     "islands": ["crystal_a", "crystal_ab", "crystal_b", "crystal_bb", "crystal_c", "crystal_cb", "crystal_d", "crystal_db", "crystal_e", "crystal_eb"], "size": (88, 60, 72), "budget": 6500,
     "variants": {"A": {"roles": ["leaf", "ice"], "arch": "ice.light"}, "B": {"roles": ["leaf_alt", "leaf_alt"], "arch": "leaf_alt.light"}, "C": {"roles": ["leaf", "leaf_alt"], "arch": "glass.light"}},
 }

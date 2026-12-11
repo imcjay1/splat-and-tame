@@ -8,6 +8,8 @@
   "example": false,
   "tier": "S",
   "texture": "unique",
+  "textureReason": "area atlas costs over 1.5x the triangles",
+  "sharedTris": 346,
   "tags": [
     "terrain",
     "cliff",
@@ -215,6 +217,8 @@
       ]
     }
   ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
   "geometryHash": "100c14369e4fcb05",
   "glbHash": "4d10827ab165b2f7",
   "textureHash": {
@@ -255,9 +259,9 @@
     "preview:storm_eb": "assets/kit/previews/St_CliffWall_H32_A__storm_eb.png"
   },
   "timings": {
-    "build": 0.002,
-    "mesh": 0.012,
-    "bake": 0.212,
-    "render": 7.878
+    "build": 0.001,
+    "mesh": 0.007,
+    "bake": 0.081,
+    "render": 3.083
   }
 }

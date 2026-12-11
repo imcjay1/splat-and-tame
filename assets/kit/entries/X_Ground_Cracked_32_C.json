@@ -8,6 +8,8 @@
   "example": false,
   "tier": "S",
   "texture": "unique",
+  "textureReason": "over budget with the area atlas",
+  "sharedTris": 2124,
   "tags": [
     "terrain",
     "ground",
@@ -109,6 +111,8 @@
       ]
     }
   ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
   "geometryHash": "4316450e3b589d36",
   "glbHash": "042e94aaf4b567ee",
   "textureHash": {
@@ -149,9 +153,9 @@
     "preview:crystal_eb": "assets/kit/previews/X_Ground_Cracked_32_C__crystal_eb.png"
   },
   "timings": {
-    "build": 0.016,
-    "mesh": 0.017,
-    "bake": 0.506,
-    "render": 4.366
+    "build": 0.005,
+    "mesh": 0.011,
+    "bake": 0.143,
+    "render": 2.28
   }
 }

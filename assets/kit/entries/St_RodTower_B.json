@@ -8,6 +8,8 @@
   "example": false,
   "tier": "S",
   "texture": "unique",
+  "textureReason": "area atlas costs over 1.5x the triangles",
+  "sharedTris": 2084,
   "tags": [
     "storm",
     "landmark",
@@ -152,6 +154,8 @@
       ]
     }
   ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
   "geometryHash": "d96ec9c79b0a84ab",
   "glbHash": "0731acb0086f451b",
   "textureHash": {
@@ -192,10 +196,10 @@
     "preview:storm_eb": "assets/kit/previews/St_RodTower_B__storm_eb.png"
   },
   "timings": {
-    "build": 0.042,
-    "mesh": 0.089,
-    "bake": 2.513,
-    "render": 12.158
+    "build": 0.017,
+    "mesh": 0.054,
+    "bake": 0.895,
+    "render": 2.545
   },
   "roblox": {
     "model": null,

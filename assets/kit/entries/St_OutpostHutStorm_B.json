@@ -8,6 +8,8 @@
   "example": false,
   "tier": "S",
   "texture": "unique",
+  "textureReason": "area atlas costs over 1.5x the triangles",
+  "sharedTris": 1056,
   "tags": [
     "building",
     "storm",
@@ -170,6 +172,8 @@
       ]
     }
   ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
   "geometryHash": "2d50818e5ba941e9",
   "glbHash": "0d98d6577e6028df",
   "textureHash": {
@@ -217,9 +221,9 @@
     "preview:storm_eb": "assets/kit/previews/St_OutpostHutStorm_B__storm_eb.png"
   },
   "timings": {
-    "build": 0.001,
-    "mesh": 0.016,
-    "bake": 0.601,
-    "render": 20.844
+    "build": 0.002,
+    "mesh": 0.006,
+    "bake": 0.107,
+    "render": 2.673
   }
 }

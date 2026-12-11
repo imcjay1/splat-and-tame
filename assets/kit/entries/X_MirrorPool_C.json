@@ -8,6 +8,8 @@
   "example": false,
   "tier": "S",
   "texture": "unique",
+  "textureReason": "over budget with the area atlas",
+  "sharedTris": 1960,
   "tags": [
     "ground",
     "water",
@@ -199,6 +201,8 @@
       ]
     }
   ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
   "geometryHash": "d537d09d880b22c5",
   "glbHash": "1b98e0fdd60aa5be",
   "textureHash": {
@@ -240,9 +244,9 @@
   },
   "timings": {
     "build": 0.002,
-    "mesh": 0.002,
-    "bake": 0.228,
-    "render": 2.059
+    "mesh": 0.005,
+    "bake": 0.159,
+    "render": 2.279
   },
   "roblox": {
     "model": null,

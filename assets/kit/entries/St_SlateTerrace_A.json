@@ -8,6 +8,8 @@
   "example": false,
   "tier": "S",
   "texture": "unique",
+  "textureReason": "area atlas costs over 1.5x the triangles",
+  "sharedTris": 526,
   "tags": [
     "tile",
     "walkable",
@@ -131,6 +133,8 @@
       ]
     }
   ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
   "geometryHash": "97f74209d77b6aee",
   "glbHash": "b2997663a271215b",
   "textureHash": {
@@ -171,10 +175,10 @@
     "preview:storm_eb": "assets/kit/previews/St_SlateTerrace_A__storm_eb.png"
   },
   "timings": {
-    "build": 0.002,
-    "mesh": 0.027,
-    "bake": 0.39,
-    "render": 12.179
+    "build": 0.003,
+    "mesh": 0.014,
+    "bake": 0.142,
+    "render": 5.331
   },
   "roblox": {
     "model": null,

@@ -8,6 +8,8 @@
   "example": false,
   "tier": "S",
   "texture": "unique",
+  "textureReason": "area atlas costs over 1.5x the triangles",
+  "sharedTris": 2004,
   "tags": [
     "building",
     "walkable",
@@ -137,6 +139,8 @@
       ]
     }
   ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
   "geometryHash": "98dc1b443d7fa83a",
   "glbHash": "0ecbd57e63ab7f91",
   "textureHash": {
@@ -177,10 +181,10 @@
     "preview:storm_eb": "assets/kit/previews/St_Dock_B__storm_eb.png"
   },
   "timings": {
-    "build": 0.024,
-    "mesh": 0.025,
-    "bake": 0.72,
-    "render": 4.056
+    "build": 0.013,
+    "mesh": 0.04,
+    "bake": 0.498,
+    "render": 3.49
   },
   "roblox": {
     "model": null,

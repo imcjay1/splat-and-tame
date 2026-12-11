@@ -8,6 +8,8 @@
   "example": false,
   "tier": "S",
   "texture": "unique",
+  "textureReason": "area atlas costs over 1.5x the triangles",
+  "sharedTris": 414,
   "tags": [
     "terrain",
     "ground",
@@ -108,6 +110,8 @@
       ]
     }
   ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
   "geometryHash": "41ae451fb3bbbbd5",
   "glbHash": "a0154101b23aa205",
   "textureHash": {
@@ -149,8 +153,8 @@
   },
   "timings": {
     "build": 0.002,
-    "mesh": 0.006,
-    "bake": 0.075,
-    "render": 3.218
+    "mesh": 0.003,
+    "bake": 0.041,
+    "render": 2.565
   }
 }

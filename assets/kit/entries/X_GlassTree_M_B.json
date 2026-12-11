@@ -8,6 +8,8 @@
   "example": false,
   "tier": "S",
   "texture": "unique",
+  "textureReason": "area atlas costs over 1.5x the triangles",
+  "sharedTris": 2098,
   "tags": [
     "tree",
     "crystal",
@@ -140,6 +142,8 @@
       ]
     }
   ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
   "geometryHash": "db602e8934bb7329",
   "glbHash": "caf11d9ae46c40b3",
   "textureHash": {
@@ -180,10 +184,10 @@
     "preview:crystal_eb": "assets/kit/previews/X_GlassTree_M_B__crystal_eb.png"
   },
   "timings": {
-    "build": 0.033,
-    "mesh": 0.049,
-    "bake": 1.537,
-    "render": 6.559
+    "build": 0.01,
+    "mesh": 0.025,
+    "bake": 0.405,
+    "render": 1.74
   },
   "roblox": {
     "model": null,

@@ -8,6 +8,8 @@
   "example": false,
   "tier": "S",
   "texture": "unique",
+  "textureReason": "area atlas costs over 1.5x the triangles",
+  "sharedTris": 1232,
   "tags": [
     "rock",
     "storm",
@@ -231,6 +233,8 @@
       ]
     }
   ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
   "geometryHash": "768bfb2adbf7accb",
   "glbHash": "a24b25d1bf1f9142",
   "textureHash": {
@@ -271,10 +275,10 @@
     "preview:storm_eb": "assets/kit/previews/St_SlateSpire_A__storm_eb.png"
   },
   "timings": {
-    "build": 0.062,
-    "mesh": 0.055,
-    "bake": 1.385,
-    "render": 7.275
+    "build": 0.01,
+    "mesh": 0.014,
+    "bake": 0.171,
+    "render": 0.944
   },
   "roblox": {
     "model": null,

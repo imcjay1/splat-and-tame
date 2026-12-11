@@ -8,8 +8,9 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from _storm_helpers import *  # noqa: E402,F403
 
+# exempt-span: hero set-piece, S-tier detail needed at eye level
 META = {
-    "name": "St_CrashHull", "category": "building", "tags": ["building", "storm", "solid", "landmark"], "island": "storm",
+    "name": "St_CrashHull", "category": "building", "tags": ["exempt-span", "building", "storm", "solid", "landmark"], "island": "storm",
     "islands": ["storm_a", "storm_ab", "storm_b", "storm_bb", "storm_c", "storm_cb", "storm_d", "storm_db", "storm_e", "storm_eb"], "size": (96, 72, 48), "budget": 7000,
     "variants": {"A": {"tilt": 0.40, "seed": 1}, "B": {"tilt": 0.30, "seed": 2}, "C": {"tilt": 0.50, "seed": 3}},
 }

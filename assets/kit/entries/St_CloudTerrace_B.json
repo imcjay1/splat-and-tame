@@ -8,6 +8,8 @@
   "example": false,
   "tier": "S",
   "texture": "unique",
+  "textureReason": "area atlas costs over 1.5x the triangles",
+  "sharedTris": 560,
   "tags": [
     "tile",
     "walkable",
@@ -102,6 +104,8 @@
       ]
     }
   ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
   "geometryHash": "70d76a81611742c4",
   "glbHash": "65d0d2b4bc9612db",
   "textureHash": {
@@ -143,9 +147,9 @@
   },
   "timings": {
     "build": 0.001,
-    "mesh": 0.006,
-    "bake": 0.201,
-    "render": 4.272
+    "mesh": 0.009,
+    "bake": 0.232,
+    "render": 4.749
   },
   "roblox": {
     "model": null,

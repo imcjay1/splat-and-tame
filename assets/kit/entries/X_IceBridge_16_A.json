@@ -8,6 +8,8 @@
   "example": false,
   "tier": "S",
   "texture": "unique",
+  "textureReason": "area atlas costs over 1.5x the triangles",
+  "sharedTris": 868,
   "tags": [
     "crystal",
     "bridge",
@@ -106,6 +108,8 @@
       ]
     }
   ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
   "geometryHash": "7900e2d5a700864e",
   "glbHash": "08db429bf1265c43",
   "textureHash": {
@@ -147,9 +151,9 @@
   },
   "timings": {
     "build": 0.001,
-    "mesh": 0.002,
-    "bake": 0.288,
-    "render": 3.472
+    "mesh": 0.013,
+    "bake": 0.328,
+    "render": 3.589
   },
   "roblox": {
     "model": null,

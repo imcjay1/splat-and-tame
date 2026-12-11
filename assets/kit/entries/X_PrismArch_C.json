@@ -7,7 +7,9 @@
   "category": "gate",
   "example": false,
   "tier": "S",
-  "texture": "unique",
+  "texture": "shared",
+  "textureReason": "default",
+  "sharedTris": 2648,
   "tags": [
     "crystal",
     "gate",
@@ -52,7 +54,7 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 1928,
+  "tris": 2648,
   "budget": 4000,
   "overBudget": false,
   "voxelCount": 6927,
@@ -72,8 +74,8 @@
     "trim"
   ],
   "atlas": {
-    "width": 512,
-    "height": 512,
+    "width": 1024,
+    "height": 1024,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -81,7 +83,7 @@
       "name": "X_PrismArch_C",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 1928,
+      "tris": 2648,
       "transparency": 0.0,
       "role": null,
       "size": [
@@ -147,34 +149,15 @@
       ]
     }
   ],
-  "geometryHash": "2e3108f74553430e",
-  "glbHash": "e9c5daa3adefdf93",
-  "textureHash": {
-    "crystal_a": "311be2e774391d65",
-    "crystal_ab": "7a269fae1d1dd54b",
-    "crystal_b": "5df43e0b7c3b8c99",
-    "crystal_bb": "c5d129d52637e646",
-    "crystal_c": "faa8465dac9b0064",
-    "crystal_cb": "a84fe70ed6715845",
-    "crystal_d": "0715d55c10eecde9",
-    "crystal_db": "7f77b2a1b3f4247e",
-    "crystal_e": "31b263fb52dbf6b1",
-    "crystal_eb": "bf987d5af6bf9892"
-  },
+  "collisionMode": "kit",
+  "collisionLimit": 12,
+  "geometryHash": "3a61580b4907a362",
+  "glbHash": "93a76be7efdd0995",
+  "textureHash": {},
   "spec": {},
   "sockets": null,
   "files": {
     "glb": "assets/kit/meshes/X_PrismArch_C.glb",
-    "texture:crystal_a": "assets/kit/textures/X_PrismArch_C__crystal_a.png",
-    "texture:crystal_ab": "assets/kit/textures/X_PrismArch_C__crystal_ab.png",
-    "texture:crystal_b": "assets/kit/textures/X_PrismArch_C__crystal_b.png",
-    "texture:crystal_bb": "assets/kit/textures/X_PrismArch_C__crystal_bb.png",
-    "texture:crystal_c": "assets/kit/textures/X_PrismArch_C__crystal_c.png",
-    "texture:crystal_cb": "assets/kit/textures/X_PrismArch_C__crystal_cb.png",
-    "texture:crystal_d": "assets/kit/textures/X_PrismArch_C__crystal_d.png",
-    "texture:crystal_db": "assets/kit/textures/X_PrismArch_C__crystal_db.png",
-    "texture:crystal_e": "assets/kit/textures/X_PrismArch_C__crystal_e.png",
-    "texture:crystal_eb": "assets/kit/textures/X_PrismArch_C__crystal_eb.png",
     "preview:crystal_a": "assets/kit/previews/X_PrismArch_C__crystal_a.png",
     "preview:crystal_ab": "assets/kit/previews/X_PrismArch_C__crystal_ab.png",
     "preview:crystal_b": "assets/kit/previews/X_PrismArch_C__crystal_b.png",
@@ -187,10 +170,10 @@
     "preview:crystal_eb": "assets/kit/previews/X_PrismArch_C__crystal_eb.png"
   },
   "timings": {
-    "build": 0.006,
-    "mesh": 0.009,
-    "bake": 0.501,
-    "render": 1.988
+    "build": 0.007,
+    "mesh": 0.016,
+    "bake": 0.0,
+    "render": 2.265
   },
   "roblox": {
     "model": null,

@@ -8,6 +8,8 @@
   "example": false,
   "tier": "S",
   "texture": "unique",
+  "textureReason": "area atlas costs over 1.5x the triangles",
+  "sharedTris": 184,
   "tags": [
     "fence",
     "boundary",
@@ -164,6 +166,8 @@
       ]
     }
   ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
   "geometryHash": "fa7441d804a104b6",
   "glbHash": "663e82fe3a4de8f3",
   "textureHash": {
@@ -204,10 +208,10 @@
     "preview:crystal_eb": "assets/kit/previews/X_ShardFence_Post_A__crystal_eb.png"
   },
   "timings": {
-    "build": 0.005,
-    "mesh": 0.001,
-    "bake": 0.093,
-    "render": 2.558
+    "build": 0.001,
+    "mesh": 0.002,
+    "bake": 0.032,
+    "render": 0.818
   },
   "roblox": {
     "model": null,

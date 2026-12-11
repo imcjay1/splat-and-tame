@@ -8,6 +8,8 @@
   "example": false,
   "tier": "S",
   "texture": "unique",
+  "textureReason": "over budget with the area atlas",
+  "sharedTris": 5288,
   "tags": [
     "cliff",
     "crystal",
@@ -224,6 +226,8 @@
       ]
     }
   ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
   "geometryHash": "9432f96a23418d97",
   "glbHash": "c768cba0adf0b3b0",
   "textureHash": {
@@ -264,9 +268,9 @@
     "preview:crystal_eb": "assets/kit/previews/X_FrozenFallWall_C__crystal_eb.png"
   },
   "timings": {
-    "build": 0.383,
-    "mesh": 0.073,
-    "bake": 2.039,
-    "render": 7.531
+    "build": 0.254,
+    "mesh": 0.104,
+    "bake": 1.025,
+    "render": 2.608
   }
 }

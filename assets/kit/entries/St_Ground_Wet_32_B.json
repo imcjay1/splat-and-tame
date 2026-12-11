@@ -8,6 +8,8 @@
   "example": false,
   "tier": "S",
   "texture": "unique",
+  "textureReason": "over budget with the area atlas",
+  "sharedTris": 1352,
   "tags": [
     "terrain",
     "ground",
@@ -138,6 +140,8 @@
       ]
     }
   ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
   "geometryHash": "8987dd33319b8465",
   "glbHash": "7cb2a045da89d429",
   "textureHash": {
@@ -178,9 +182,9 @@
     "preview:storm_eb": "assets/kit/previews/St_Ground_Wet_32_B__storm_eb.png"
   },
   "timings": {
-    "build": 0.017,
-    "mesh": 0.025,
-    "bake": 0.737,
-    "render": 6.917
+    "build": 0.008,
+    "mesh": 0.032,
+    "bake": 0.335,
+    "render": 4.373
   }
 }

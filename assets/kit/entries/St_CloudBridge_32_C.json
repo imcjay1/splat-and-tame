@@ -7,7 +7,9 @@
   "category": "path",
   "example": false,
   "tier": "S",
-  "texture": "unique",
+  "texture": "shared",
+  "textureReason": "default",
+  "sharedTris": 2666,
   "tags": [
     "path",
     "walkable",
@@ -52,7 +54,7 @@
   ],
   "groundY": 5.0,
   "closedSides": [],
-  "tris": 1874,
+  "tris": 2666,
   "budget": 3500,
   "overBudget": false,
   "voxelCount": 10245,
@@ -68,8 +70,8 @@
     "leaf_alt"
   ],
   "atlas": {
-    "width": 512,
-    "height": 512,
+    "width": 1024,
+    "height": 1024,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -77,7 +79,7 @@
       "name": "St_CloudBridge_32_C",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 1874,
+      "tris": 2666,
       "transparency": 0.0,
       "role": null,
       "size": [
@@ -107,34 +109,15 @@
       ]
     }
   ],
-  "geometryHash": "378e824ffdae236c",
-  "glbHash": "057943f7faaf122f",
-  "textureHash": {
-    "storm_a": "02a994dd2b7ef257",
-    "storm_ab": "34d2f0f66ec4b55f",
-    "storm_b": "8d9aa5ee78f93941",
-    "storm_bb": "4837ef0cdbc536dc",
-    "storm_c": "13bfdaa95d8cfb1c",
-    "storm_cb": "e025ddc568052e44",
-    "storm_d": "36a69e2e103f7ba3",
-    "storm_db": "5335edf1be0b9c58",
-    "storm_e": "02a994dd2b7ef257",
-    "storm_eb": "34d2f0f66ec4b55f"
-  },
+  "collisionMode": "kit",
+  "collisionLimit": 12,
+  "geometryHash": "13b538a5c44619ef",
+  "glbHash": "95c863719cd51143",
+  "textureHash": {},
   "spec": {},
   "sockets": null,
   "files": {
     "glb": "assets/kit/meshes/St_CloudBridge_32_C.glb",
-    "texture:storm_a": "assets/kit/textures/St_CloudBridge_32_C__storm_a.png",
-    "texture:storm_ab": "assets/kit/textures/St_CloudBridge_32_C__storm_ab.png",
-    "texture:storm_b": "assets/kit/textures/St_CloudBridge_32_C__storm_b.png",
-    "texture:storm_bb": "assets/kit/textures/St_CloudBridge_32_C__storm_bb.png",
-    "texture:storm_c": "assets/kit/textures/St_CloudBridge_32_C__storm_c.png",
-    "texture:storm_cb": "assets/kit/textures/St_CloudBridge_32_C__storm_cb.png",
-    "texture:storm_d": "assets/kit/textures/St_CloudBridge_32_C__storm_d.png",
-    "texture:storm_db": "assets/kit/textures/St_CloudBridge_32_C__storm_db.png",
-    "texture:storm_e": "assets/kit/textures/St_CloudBridge_32_C__storm_e.png",
-    "texture:storm_eb": "assets/kit/textures/St_CloudBridge_32_C__storm_eb.png",
     "preview:storm_a": "assets/kit/previews/St_CloudBridge_32_C__storm_a.png",
     "preview:storm_ab": "assets/kit/previews/St_CloudBridge_32_C__storm_ab.png",
     "preview:storm_b": "assets/kit/previews/St_CloudBridge_32_C__storm_b.png",
@@ -147,9 +130,9 @@
     "preview:storm_eb": "assets/kit/previews/St_CloudBridge_32_C__storm_eb.png"
   },
   "timings": {
-    "build": 0.006,
-    "mesh": 0.023,
-    "bake": 1.61,
-    "render": 7.413
+    "build": 0.002,
+    "mesh": 0.01,
+    "bake": 0.0,
+    "render": 2.274
   }
 }

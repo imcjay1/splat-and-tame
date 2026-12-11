@@ -8,6 +8,8 @@
   "example": false,
   "tier": "S",
   "texture": "unique",
+  "textureReason": "area atlas costs over 1.5x the triangles",
+  "sharedTris": 1052,
   "tags": [
     "storm",
     "decor",
@@ -197,6 +199,8 @@
       ]
     }
   ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
   "geometryHash": "f6c35748ad18aa8e",
   "glbHash": "d0710277277a1b53",
   "textureHash": {
@@ -237,10 +241,10 @@
     "preview:storm_eb": "assets/kit/previews/St_TeslaCoil_A__storm_eb.png"
   },
   "timings": {
-    "build": 0.1,
-    "mesh": 0.026,
-    "bake": 0.806,
-    "render": 8.003
+    "build": 0.021,
+    "mesh": 0.029,
+    "bake": 0.299,
+    "render": 2.222
   },
   "roblox": {
     "model": null,

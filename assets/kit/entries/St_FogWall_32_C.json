@@ -7,7 +7,9 @@
   "category": "prop",
   "example": false,
   "tier": "S",
-  "texture": "unique",
+  "texture": "shared",
+  "textureReason": "default",
+  "sharedTris": 6464,
   "tags": [
     "prop",
     "storm",
@@ -52,7 +54,7 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 5728,
+  "tris": 6464,
   "budget": 6500,
   "overBudget": false,
   "voxelCount": 43226,
@@ -73,7 +75,7 @@
       "name": "St_FogWall_32_C",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 5728,
+      "tris": 6464,
       "transparency": 0.0,
       "role": null,
       "size": [
@@ -103,34 +105,15 @@
       ]
     }
   ],
-  "geometryHash": "f4ea633ce8658261",
-  "glbHash": "a1382691ce2c853c",
-  "textureHash": {
-    "storm_a": "762ad1f185af1a82",
-    "storm_ab": "762ad1f185af1a82",
-    "storm_b": "762ad1f185af1a82",
-    "storm_bb": "762ad1f185af1a82",
-    "storm_c": "762ad1f185af1a82",
-    "storm_cb": "762ad1f185af1a82",
-    "storm_d": "762ad1f185af1a82",
-    "storm_db": "762ad1f185af1a82",
-    "storm_e": "762ad1f185af1a82",
-    "storm_eb": "762ad1f185af1a82"
-  },
+  "collisionMode": "kit",
+  "collisionLimit": 12,
+  "geometryHash": "d50ef88f3cc2d1ca",
+  "glbHash": "1955fc8c3a9114de",
+  "textureHash": {},
   "spec": {},
   "sockets": null,
   "files": {
     "glb": "assets/kit/meshes/St_FogWall_32_C.glb",
-    "texture:storm_a": "assets/kit/textures/St_FogWall_32_C__storm_a.png",
-    "texture:storm_ab": "assets/kit/textures/St_FogWall_32_C__storm_ab.png",
-    "texture:storm_b": "assets/kit/textures/St_FogWall_32_C__storm_b.png",
-    "texture:storm_bb": "assets/kit/textures/St_FogWall_32_C__storm_bb.png",
-    "texture:storm_c": "assets/kit/textures/St_FogWall_32_C__storm_c.png",
-    "texture:storm_cb": "assets/kit/textures/St_FogWall_32_C__storm_cb.png",
-    "texture:storm_d": "assets/kit/textures/St_FogWall_32_C__storm_d.png",
-    "texture:storm_db": "assets/kit/textures/St_FogWall_32_C__storm_db.png",
-    "texture:storm_e": "assets/kit/textures/St_FogWall_32_C__storm_e.png",
-    "texture:storm_eb": "assets/kit/textures/St_FogWall_32_C__storm_eb.png",
     "preview:storm_a": "assets/kit/previews/St_FogWall_32_C__storm_a.png",
     "preview:storm_ab": "assets/kit/previews/St_FogWall_32_C__storm_ab.png",
     "preview:storm_b": "assets/kit/previews/St_FogWall_32_C__storm_b.png",
@@ -144,8 +127,8 @@
   },
   "timings": {
     "build": 0.011,
-    "mesh": 0.027,
-    "bake": 3.868,
-    "render": 7.626
+    "mesh": 0.074,
+    "bake": 0.0,
+    "render": 9.251
   }
 }

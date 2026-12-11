@@ -110,6 +110,22 @@ GROUPS3 = {
 }
 
 
+GROUPS = {
+    "crystal": {
+        "clusters": "Crystal_S Crystal_M Crystal_L Crystal_XL IceSpire_L CrystalBush CrystalFlower StarSparkle",
+        "trees_rocks": "GlassTree_M GlassTree_L FrostPine_M FrostPine_L IceBoulder Geode_Split SnowDrift",
+        "terrain": "GeodeCliff CavernArch CavernWall GlacierStep FrozenFall IcePlate MirrorPool GlintPool IcicleRow IceBridge_16",
+        "structures_props": "PrismPillar PrismArch LightPillar ShardFence_Run ShardFence_Post FrostbellChapel FrostBell QuarryCrane MineCart CrystalLamp Sledge",
+    },
+    "storm": {
+        "rods_machines": "LightningRod_M LightningRod_L RodTower TeslaCoil Turbine TurbineSmall WeatherVane WindSock",
+        "rocks_terrain": "SlateSpire BoltStone ChargedRock HailMound KnifeRidge RuinTower SlateTerrace LightningLane CycloneRing CalmStones",
+        "cloud_plants": "CloudShelf_16 CloudTree_M CloudTree_L CloudTerrace CloudWisp StormFlower MarshReeds Puddle StaticPool BounceVent",
+        "airship_buildings": "Dock AirshipHull AirshipBalloon AirshipProp Anvil AnvilForge RainBarrel RainOutpost",
+    },
+}
+
+
 def run(setname, names=()):
     todo = [(n, pl, g, "v2") for n, pl in SCENES[setname] for g in [None]] + [(n, pl, g, "v3") for n, pl, g in SCENES3[setname]]
     for n, pl, gr, ver in todo:

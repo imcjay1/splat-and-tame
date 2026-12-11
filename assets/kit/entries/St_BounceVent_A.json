@@ -8,6 +8,8 @@
   "example": false,
   "tier": "S",
   "texture": "unique",
+  "textureReason": "area atlas costs over 1.5x the triangles",
+  "sharedTris": 996,
   "tags": [
     "storm",
     "decor",
@@ -186,6 +188,8 @@
       ]
     }
   ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
   "geometryHash": "750ad8440a494b89",
   "glbHash": "5c31ac7ca076bf2e",
   "textureHash": {
@@ -226,10 +230,10 @@
     "preview:storm_eb": "assets/kit/previews/St_BounceVent_A__storm_eb.png"
   },
   "timings": {
-    "build": 0.002,
+    "build": 0.006,
     "mesh": 0.011,
-    "bake": 0.409,
-    "render": 5.744
+    "bake": 0.313,
+    "render": 3.612
   },
   "roblox": {
     "model": null,

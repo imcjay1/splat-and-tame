@@ -8,6 +8,8 @@
   "example": false,
   "tier": "S",
   "texture": "unique",
+  "textureReason": "area atlas costs over 1.5x the triangles",
+  "sharedTris": 1076,
   "tags": [
     "terrain",
     "ground",
@@ -110,6 +112,8 @@
       ]
     }
   ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
   "geometryHash": "e4efc758bc54787f",
   "glbHash": "7b5c6042d6fd97d1",
   "textureHash": {
@@ -150,9 +154,9 @@
     "preview:storm_eb": "assets/kit/previews/St_CloudFloor_Edge_16_A__storm_eb.png"
   },
   "timings": {
-    "build": 0.005,
+    "build": 0.002,
     "mesh": 0.009,
-    "bake": 0.52,
-    "render": 4.29
+    "bake": 0.319,
+    "render": 2.649
   }
 }

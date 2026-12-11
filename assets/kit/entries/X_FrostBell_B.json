@@ -8,6 +8,8 @@
   "example": false,
   "tier": "S",
   "texture": "unique",
+  "textureReason": "area atlas costs over 1.5x the triangles",
+  "sharedTris": 814,
   "tags": [
     "crystal",
     "decor",
@@ -212,6 +214,8 @@
       ]
     }
   ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
   "geometryHash": "eda1c5ddc637e2af",
   "glbHash": "301843da3827a720",
   "textureHash": {
@@ -253,9 +257,9 @@
   },
   "timings": {
     "build": 0.001,
-    "mesh": 0.007,
-    "bake": 0.281,
-    "render": 2.494
+    "mesh": 0.005,
+    "bake": 0.129,
+    "render": 1.311
   },
   "roblox": {
     "model": null,

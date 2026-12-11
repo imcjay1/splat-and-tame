@@ -8,6 +8,8 @@
   "example": false,
   "tier": "S",
   "texture": "unique",
+  "textureReason": "area atlas costs over 1.5x the triangles",
+  "sharedTris": 1056,
   "tags": [
     "building",
     "storm",
@@ -170,6 +172,8 @@
       ]
     }
   ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
   "geometryHash": "2d50818e5ba941e9",
   "glbHash": "1a4c67e5b033a8cf",
   "textureHash": {
@@ -218,8 +222,8 @@
   },
   "timings": {
     "build": 0.002,
-    "mesh": 0.027,
-    "bake": 1.031,
-    "render": 17.274
+    "mesh": 0.005,
+    "bake": 0.108,
+    "render": 2.726
   }
 }

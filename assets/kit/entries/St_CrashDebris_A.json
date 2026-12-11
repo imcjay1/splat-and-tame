@@ -8,6 +8,8 @@
   "example": false,
   "tier": "S",
   "texture": "unique",
+  "textureReason": "area atlas costs over 1.5x the triangles",
+  "sharedTris": 1492,
   "tags": [
     "prop",
     "storm",
@@ -150,6 +152,8 @@
       ]
     }
   ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
   "geometryHash": "1b3ca71b2881db04",
   "glbHash": "28395d06e07f7ff8",
   "textureHash": {
@@ -190,9 +194,9 @@
     "preview:storm_eb": "assets/kit/previews/St_CrashDebris_A__storm_eb.png"
   },
   "timings": {
-    "build": 0.017,
-    "mesh": 0.025,
-    "bake": 0.745,
-    "render": 4.506
+    "build": 0.013,
+    "mesh": 0.032,
+    "bake": 0.791,
+    "render": 4.409
   }
 }
