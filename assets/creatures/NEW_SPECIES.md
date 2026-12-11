@@ -1,14 +1,15 @@
-# New species for the 80-stage world (v1, 11 Dec 2026)
+# New species for the 80-stage world (11 Dec 2026)
 
-Owner: Art lead (creature art). Covers the 17 species in world spec 4.3 plus the Mudlet v2 lift. All are recolours of the licensed voxel pack, built with the existing recolour pipeline. Status: **awaiting Cameron's turntable approval**. Nothing is uploaded; the orchestrator uploads after approval.
+Owner: Art lead (creature art). Covers the 17 species in world spec 4.3, the Mudlet v2 lift, and the approved value fixes for Emberbrush, Voltstripe, Nimbusneck and Thunderpaw. All are recolours of the licensed voxel pack.
 
-Contact sheets (in git, our finished creatures only):
-- `assets/creatures/previews/new_species_meadow_v1.png` (5 species plus Mudlet v1 against v2)
-- `assets/creatures/previews/new_species_candy_v1.png`
-- `assets/creatures/previews/new_species_crystal_v1.png`
-- `assets/creatures/previews/new_species_storm_v1.png`
+Status:
+- Cameron approved all 17 species and Mudlet v2 on 11 Dec 2026. The orchestrator uploaded those 18 atlases and built them into `ReplicatedStorage.CreatureModels` (place v65).
+- The four value fixes (Emberbrush, Voltstripe, Nimbusneck, Thunderpaw v2) are approved; their atlases are ready to upload.
+- No previews are in git (the repo is public). The contact sheets and the before/after sheet stay on the Mac in `art-direction/renders_local/_sheets/`.
 
-Build script: `assets/art-direction/tools/creatures_new_species.py` (configs only, no pack data). Run it in Blender after `turntable.py`, `addons.py` and the three `creatures_*.py` files; see its docstring. It never calls `purge_all()` and restores the active scene, because the live Blender is shared with other agents.
+Build scripts (configs only, no pack data):
+- `assets/art-direction/tools/creatures_new_species.py`. Run it in Blender after `turntable.py`, `addons.py` and the three `creatures_*.py` files; see its docstring. It never calls `purge_all()` and restores the active scene, because the live Blender is shared with other agents.
+- `assets/art-direction/tools/atlas_value_remap.py`, for the Emberbrush and Voltstripe v2 atlases (see "Approved value fixes").
 
 ## Files on the Mac (git-ignored, never pushed)
 
@@ -20,9 +21,10 @@ Root: `/Users/cam77/Documents/Roblox/SplatAndTame/assets/`
 | Add-on parts and template scale | `creatures/ours/<Id>/<Id>_roblox.json` |
 | Blender scene copy | `creatures/ours/<Id>/<Id>.blend` |
 | Turntable frames, hero, per-creature sheet (1024 px) | `art-direction/renders_local/<Id>/<Id>_turn_0..7.png`, `_hero.png`, `_sheet.png` |
-| Island sheet sources and the script that makes them | `art-direction/renders_local/_sheets/` |
+| Island contact sheets, before/after sheet and their scripts | `art-direction/renders_local/_sheets/` (`new_species_<island>_v1.png`, `recolours_v2.png`) |
 | Mudlet v2 | `creatures/ours/Mudlet/v2/Mudlet_Base.png`, `Mudlet_roblox.json`, `Mudlet_v2.blend` |
 | Mudlet v1 backup (unchanged originals) | `creatures/ours/Mudlet_v1_backup/` |
+| Value-fix v2s | `creatures/ours/<Id>/v2/<Id>_Base.png` and `<Id>_roblox.json` for Emberbrush, Voltstripe, Nimbusneck and Thunderpaw |
 
 No FBX was exported: the Roblox route clones the pack template and swaps the atlas, so it is not needed, and the old `finish()` export deletes every action in the shared Blender session.
 
@@ -35,6 +37,19 @@ Each `<Id>_roblox.json` has `id`, `templateAnimal`, `textureFile`, `scaleVsBlend
 - `brief`, `island`, `rarity`; Legendaries also carry `aura` and `trail` text.
 
 `scaleVsBlender` is the CSV `game_scale`. Some older JSONs use a different value (for example Rhino 1.5 against 1.81 in the CSV, and Lion 1.4 against 3.103). The orchestrator should check those offsets against the templates in Studio.
+
+## Index and shop icons
+
+These are made the same way as the existing icons (`icons.py` and `icons_post.py`): a transparent hero render, 512 x 512, a 6 px ink outline (`#1B1B2F`), plus a black locked silhouette. Thunderback gets the storm-yellow accent rim, and the v2s keep the rims that Thunderpaw and Voltstripe already had. One icon serves the Index, toasts, the reveal card and the shop, as in `Config/Icons.luau`.
+
+The icons are pack-derived, so they stay on the Mac and are never committed.
+- New species: `creatures/ours/<Id>/<Id>_Icon.png`, with copies at `creatures/icons_local/Icon_<Id>.png` and `Icon_<Id>_Locked.png`.
+- v2 value fixes: `creatures/ours/<Id>/v2/<Id>_Icon.png` for Emberbrush, Voltstripe, Nimbusneck and Thunderpaw, with copies at `creatures/icons_local/Icon_<Id>V2.png`.
+- Contact sheets: `creatures/icons_local/contact_sheet_new_64.png` and `contact_sheet_new_160.png`.
+
+Scripts:
+- Rendered by `icon_raw_new()` in `creatures_new_species.py`, which rebuilds each species from its config because the saved `.blend` copies hold the whole shared session. Rebuilds are deterministic: a rebuilt atlas is pixel-identical to the uploaded one (checked).
+- Outlined by `assets/art-direction/tools/icons_post_new.py`.
 
 ## Readability (palettes.md R1)
 
@@ -169,11 +184,32 @@ Colour lists are base / shade / light. The paint dab grows with rarity as in the
 
 - v1 body `#FFA3A8` (L* 76.2) was only 9.8 L* from the lawn on its stages (a HUE pass).
 - v2 body is `#FFCAD3` (L* 86.1), with the same piglet and the same moss patches. The patches were deepened to `#5DB35A` / `#3F8A3F` / `#8FD67F` so they still read on the paler pink. The gap is now 19.6: a strict PASS on every stage from 2 to 14.
-- The v2 files are in `ours/Mudlet/v2/`, with the id and texture name set to Mudlet. The approved v1 files in `ours/Mudlet/` are untouched, because the live Blender session links v1's `.blend`. After approval, upload `v2/Mudlet_Base.png` and paste the v2 dab parts.
-- Finding: the Mudlet lift alone does not make Puffmeadow fully strict. Emberbrush (L* 55.3) is still a HUE pass at a gap of 8.8 on stages 3 to 16. On stages 5 to 16 a strict lawn would have to be both at least 70.3 (for Emberbrush) and at most 67.6 (for Glimmerhorn, L* 82.6), which is impossible.
-- The clean fix is to darken Emberbrush's base to about `#C4401E` (L* 46.3). Today's lawns (64.1 to 67.2) then clear it by 17.8 or more, and nothing else has to move. I can do that atlas as v2 too if Cameron agrees.
+- The v2 files are in `ours/Mudlet/v2/`, with the id and texture name set to Mudlet. The v1 files in `ours/Mudlet/` were kept. Approved and uploaded.
+- The Mudlet lift alone did not make Puffmeadow fully strict. Emberbrush (L* 55) was a hue-only pass on stages 3 to 16, and no single lawn value could clear both Emberbrush and Glimmerhorn (L* 82.6) on stages 5 to 16. That was fixed by darkening Emberbrush (next section).
 
-## Proposal: a lighter Thunderhead lawn
+## Approved value fixes (v2 atlases, add-on parts unchanged)
+
+Approved by Cameron on 11 Dec 2026. Each v2 is atlas-only: its `<Id>_roblox.json` parts are byte-for-byte the same as v1's (checked), so only the TextureID changes. v1 files stay in `ours/<Id>/`.
+
+| Id | v1 body (atlas median) | v2 body (atlas median) | Lawn | Gap v1 to v2 | How it was made |
+| --- | --- | --- | --- | --- | --- |
+| Emberbrush | `#E4582A`, L* 55.7 | `#C1461B`, L* 46.7 (target `#C4401E`) | Meadow 64.1-66.5 | 8.4 (hue only) to 17.4 PASS | uploaded v1 atlas, red-orange family remapped |
+| Voltstripe | `#546984`, L* 43.7 | `#9FB0C9`, L* 71.3 (target `#9DB3CC`) | Storm today 20.4-25.1; proposed about 45 | at L* 45: 1.3 to 26.3; today: 46.2 | uploaded v1 atlas, slate family remapped |
+| Nimbusneck | `#6683A3`, L* 53.7 | `#A6BCD6`, L* 75.4 | Storm today 20.4-26.1 | at L* 45: 8.7 to 30.4; today: 49.3 | config rebuild (identical to v1 apart from the ramps) |
+| Thunderpaw | `#4E6480`, L* 41.7 | `#93AACB`, L* 68.9 (the light option) | Storm today 20.4-26.1 | at L* 45: 3.3 to 23.9; today: 42.8 | config rebuild (identical to v1 apart from the ramps) |
+
+Stormmane stays as it is (L* 63.3, a gap of 18.3 at a L* 45 lawn).
+
+Details:
+- Emberbrush and Voltstripe come from the uploaded atlas rather than a rebuild. Today's configs do not reproduce their uploaded v1 atlases: about 27 percent of texels differ, so the approved v1s were built from an earlier tuning.
+  - `atlas_value_remap.py` changes only the body-colour family, texel by texel, keeping the per-voxel jitter.
+  - Emberbrush: a per-channel gain that takes `#E8512E` to `#C4401E`, weighted by saturation, so the cream belly, peach accents and dark patches stay put.
+  - Voltstripe: slate hues lifted in value (0.55 to 0.80) and saturation cut to 0.6. The yellow stripes, teal mane and navy eyes fall outside the hue window.
+  - Nimbusneck and Thunderpaw rebuild exactly to their v1 atlases (zero difference), so their v2s are config rebuilds with new body, ear, leg and cloud ramps.
+- Emberbrush v2 is a real change on the atlas: the median red channel drops from 228 to 193. In the warm-lit Blender turntable, though, the red channel clips, so v1 and v2 look almost the same there. Judge it in Studio under Puffmeadow lighting.
+- Unused `*_v2_config_rebuild_UNUSED.blend` files sit in `ours/Emberbrush/v2/` and `ours/Voltstripe/v2/` (deleting is not allowed from here). Ignore them.
+
+## Thunderhead lawn: from proposal to plan
 
 The new storm bodies are L* 77 to 91. A storm lawn at about L* 45 (for example a mid slate-teal) would need every storm creature at L* 60 or above, or 30 or below:
 
@@ -185,8 +221,8 @@ The new storm bodies are L* 77 to 91. A storm lawn at about L* 45 (for example a
 | Nimbusneck | `#6683A3` | 53.7 | 8.7 | lighten to `#A6BCD6` (L* 75.4); the teal spots stay |
 | Thunderpaw | `#4E6480` | 41.7 | 3.3 | lighten to `#93AACB` (L* 68.9), or go dark at `#2E3A4E` (L* 24.2, a gap of 20.8) |
 
-So yes, the existing storm species can be lightened. These are atlas-only recolours: the same pipeline, about 10 minutes each.
-- The lawn change and the three recolours must ship together. Lightened Voltstripe, Nimbusneck and Thunderpaw also pass on today's dark lawns (gaps of about 43 or more; the dark Thunderpaw option would not), but the old colours fail on a L* 45 lawn.
+Cameron approved the three recolours (light Thunderpaw option); see the table above.
+- The v2 recolours also pass on today's dark lawns (gaps of 42.8 or more), so they can ship before the lawn is lifted. The lawn lift must not ship before them, because the v1 colours fail on a L* 45 lawn.
 - The palette owner would raise the storm `grass` band in `validate.py` (R2, now 18 to 28) to about 40 to 48.
 - The best lawn is L* 42 to 46: the lowest light body (Stormmane, 63.3) caps it at 48.3.
 
@@ -196,4 +232,3 @@ So yes, the existing storm species can be lightened. These are atlas-only recolo
 - Rumblecrab's eyes read as grey goggles rather than navy dots. Thunderback's back bolts read as scattered sparks in stills; they are meant to strobe in game.
 - Glow parts are lit dimly in Blender; Neon in Roblox is much brighter. Check them under the island lighting presets in Studio.
 - Thunderback and Bloomtrunk are very pale overall. They pass readability, but they sit close to the cloud and halo colours they carry.
-- Previews in git: the style sheet (section 5) says renders of pack-derived models stay in `renders_local/` only. The orchestrator asked for the contact sheets under `assets/creatures/previews/`, so the four island sheets are committed. The per-creature frames stay Mac-only. If that rule should win, drop the four PNGs before merging.

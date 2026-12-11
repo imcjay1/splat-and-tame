@@ -456,7 +456,7 @@ def safe_build(cid, quick=True):
     safe_cleanup()
     before = _snapshot()
     c = CREATURES[cid]
-    if c["world"] == "Helpers":   # _src() in build() assumes world/biome/src; Helpers has no biome level
+    if c.get("world") == "Helpers":   # _src() in build() assumes world/biome/src; Helpers has no biome level
         c["biome"] = ""
     try:
         pivot = build(cid, quick=quick, clean=False)
@@ -525,3 +525,63 @@ def safe_cleanup():
     _MINE.clear()
     if prev is not None:
         bpy.context.window.scene = prev
+
+# ---------------------------------------------------------------- approved value fixes (11 Dec 2026), atlas-only v2s
+# Same configs as v1 (same game_scale, add-ons and dab, so the v1 add-on parts stay valid); only the body ramps move.
+# Built as <Id>V2 so the v1 files stay untouched, then moved to ours/<Id>/v2/ with the id set back (see NEW_SPECIES.md).
+V2_IDS = ["EmberbrushV2", "VoltstripeV2", "NimbusneckV2", "ThunderpawV2"]
+_SLATE_EAR = _ramp("#7F93AE", "#5B6E86", "#A9BCD4")
+# Emberbrush: L* 55 -> 46 so Puffmeadow lawns (64-67) clear it strictly; same fox, a deeper ember red
+CREATURES["EmberbrushV2"] = dict(CREATURES["Emberbrush"], default=_ramp("#C4401E", "#8C2A12", "#FFE8D0"),
+    parts=dict(CREATURES["Emberbrush"]["parts"], EarL=_ramp("#C4401E", "#8C2A12", "#E87048"), EarR=_ramp("#C4401E", "#8C2A12", "#E87048")))
+# Storm: light bodies (L* 69-75) so the Thunderhead lawn can rise to about L* 45
+CREATURES["VoltstripeV2"] = dict(CREATURES["Voltstripe"], default=_ramp("#9DB3CC", "#6F86A2", "#CCDAE8"),
+    parts=dict(CREATURES["Voltstripe"]["parts"], EarL=_SLATE_EAR, EarR=_SLATE_EAR))
+CREATURES["NimbusneckV2"] = dict(CREATURES["Nimbusneck"], default=_ramp("#A6BCD6", "#7890B0", "#D2DEEC"),
+    parts=dict(CREATURES["Nimbusneck"]["parts"], Cloud=_ramp("#A6BCD6", "#7890B0", "#D2DEEC"), Tail2=_ramp("#7890B0", "#5B6E86", "#A6BCD6"), EarL=_SLATE_EAR, EarR=_SLATE_EAR))
+CREATURES["ThunderpawV2"] = dict(CREATURES["Thunderpaw"], default=_ramp("#93AACB", "#6880A4", "#C4D4E8"),
+    parts=dict(CREATURES["Thunderpaw"]["parts"], **{k: _ramp("#7C94B6", "#5B6E86", "#AFC2DA") for k in ("LegFL", "LegFR", "LegBL", "LegBR")}))
+
+# ---------------------------------------------------------------- Index icons (same look as icons.py + icons_post.py)
+# icons.py loads ours/<Id>/<Id>.blend, but the copies saved by build() hold the whole shared session, so the new
+# species are rebuilt from their configs instead (same model, same add-ons) and rendered with a transparent film.
+ICON_NEW_VIEW = {"Zapwing": dict(az=30, elev=30), "Gustfin": dict(az=55, elev=16), "Geodeback": dict(az=35, elev=24),
+                 "Rumblecrab": dict(az=30, elev=18), "Pebblit": dict(az=40, elev=18), "Mallowseal": dict(az=35, elev=18)}
+
+def icon_raw_new(cid, size=768, atlas=None, name=None, view=None):
+    """Transparent hero render to creatures/icons_local/_raw/<name>.png. atlas: optional PNG swapped into the
+    atlas after the build (used for the v2 value fixes that were remapped from an uploaded atlas)."""
+    name = name or cid
+    raw = ROOT + "/creatures/icons_local/_raw"
+    os.makedirs(raw, exist_ok=True)
+    safe_build(cid)
+    prev = bpy.context.window.scene
+    sc = bpy.data.scenes["SAT_" + cid]
+    bpy.context.window.scene = sc
+    try:
+        if atlas:
+            mesh = next(o for o in sc.objects if o.type == "MESH" and o.name == cid)
+            img = atlas_of(mesh); px = read_px(img)
+            f = bpy.data.images.load(atlas); fp = read_px(f)
+            m = fp[..., 3] > 0.01
+            px[m] = fp[m]; write_px(img, px); bpy.data.images.remove(f)
+        for o in list(sc.objects):
+            if o.name.startswith("GrassDisc"):
+                bpy.data.objects.remove(o, do_unlink=True)
+        sc.render.film_transparent = True
+        sc.render.resolution_x = sc.render.resolution_y = size
+        try:
+            sc.eevee.taa_render_samples = 16
+        except Exception:
+            pass
+        h = dict(view or ICON_NEW_VIEW.get(name.replace("V2", ""), {}))
+        # the scene's own camera and its track target: bpy.data.objects["Cam"] can be another scene's camera
+        cam = sc.camera; foc = next(c.target for c in cam.constraints if c.type == "TRACK_TO")
+        if h.get("elev"):
+            dd = (cam.location - foc.location).length; a_, e_ = math.radians(h.get("az", 25)), math.radians(h["elev"])
+            cam.location = foc.location + Vector((math.sin(a_) * math.cos(e_) * dd, -math.cos(a_) * math.cos(e_) * dd, math.sin(e_) * dd))
+        # icons_local/ is git-ignored (assets/**/icons_local/), like the existing pack-derived icons
+        render_to(raw + "/%s.png" % name)
+    finally:
+        bpy.context.window.scene = prev
+        safe_cleanup()
