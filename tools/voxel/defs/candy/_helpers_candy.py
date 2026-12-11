@@ -13,22 +13,25 @@ import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
 from voxkit import noise  # noqa: E402,F401
 
-# ---- sweet colours -> existing palette roles --------------------------------------------------------------------
-PINK, MINT, LEMON, LILAC = "roof", "leaf", "cloth.shade", "flower_b"   # lemon is the bold yellow
-ICING = "grass"            # pink icing (a touch lighter than PINK)
+# ---- sweet colours -> palette roles (palettes v2: candy_a..e) -------------------------------------------------
+# Identity colours follow the area palette (roof = the area's main sweet colour, leaf = its soft partner, leaf_alt =
+# its contrast colour), so one mesh re-skins: pink on A, mint on B, cocoa on C, lemon on D, lilac on E. Food browns are
+# fixed on purpose (chocolate = bark, wafer = wood, caramel = soil), so rocks stay chocolate and cookies stay biscuit.
+PINK, MINT, LEMON, LILAC = "roof", "leaf", "cloth.shade", "leaf_alt"
+ICING = "leaf"             # soft frosting: the area's pastel partner colour (pink-light, mint, caramel, lime, lilac)
 CREAM = "trim"             # whipped cream, marshmallow, sugar
-SUGAR = "stone"            # cream with a warm shade
+SUGAR = "stone"
 ORANGE = "wood.shade"      # tangerine
-BLUE = "snow.shade"        # blueberry / sky periwinkle
-CHOC = "soil.shade.dark"   # dark chocolate (#613E28)
-MILK = "soil.shade"        # milk chocolate (#9C6440)
-CARAMEL = "soil"           # caramel / sponge (#C98A5A)
-TOFFEE = "bark"            # toffee
-BISCUIT = "rock"           # biscuit (#E8B98A)
-WAFER = "wood"             # wafer (#F2C58A)
-LIC = "ink"                # licorice (#2A2340)
+BLUE = "snow.shade"        # blueberry periwinkle (fixed)
+CHOC = "bark"              # dark chocolate (#7A4630)
+MILK = "bark.light"        # milk chocolate
+CARAMEL = "soil.shade"     # golden caramel
+TOFFEE = "soil.shade.dark" # toffee brown
+BISCUIT = "soil"           # biscuit / sponge
+WAFER = "wood"             # wafer
+LIC = "ink"                # licorice
 JELLY = "water"            # translucent (Glass part)
-GLOW = "glow"              # Neon mint, used sparingly
+GLOW = "glow"              # Neon, used sparingly
 SWEETS = [PINK, MINT, LEMON, LILAC, BLUE, ORANGE]
 
 

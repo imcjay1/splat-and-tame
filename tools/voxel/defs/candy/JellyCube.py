@@ -8,7 +8,7 @@ META = {
     "category": "prop",
     "tags": ["candy", "decor", "solid"],
     "island": "candy",
-    "islands": ["candy"],
+    "islands": ["candy_a", "candy_b", "candy_c", "candy_d", "candy_e"],
     "size": lambda p, tile: ((14, 16, 14) if p["size"] == "M" else (22, 24, 22)),
     "variants": {f"{s}_{k}": {"size": s, "look": k} for s in ("M", "L") for k in "ABC"},
 }

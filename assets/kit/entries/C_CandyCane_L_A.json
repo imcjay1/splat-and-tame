@@ -11,7 +11,11 @@
   ],
   "island": "candy",
   "palettes": [
-    "candy"
+    "candy_a",
+    "candy_b",
+    "candy_c",
+    "candy_d",
+    "candy_e"
   ],
   "voxelSize": 0.5,
   "voxels": [
@@ -67,18 +71,30 @@
   ],
   "geometryHash": "fd40866e6e1d8db2",
   "textureHash": {
-    "candy": "d339163d0bbcfbbc"
+    "candy_a": "a8fbb7df5fee9603",
+    "candy_b": "fbb4df9c6024ab4d",
+    "candy_c": "c5da92cb74b1131f",
+    "candy_d": "e9619e22c1165066",
+    "candy_e": "cee74a1cc19f9588"
   },
   "files": {
     "glb": "assets/kit/meshes/C_CandyCane_L_A.glb",
-    "texture:candy": "assets/kit/textures/C_CandyCane_L_A__candy.png",
-    "preview:candy": "assets/kit/previews/C_CandyCane_L_A__candy.png"
+    "texture:candy_a": "assets/kit/textures/C_CandyCane_L_A__candy_a.png",
+    "preview:candy_a": "assets/kit/previews/C_CandyCane_L_A__candy_a.png",
+    "texture:candy_b": "assets/kit/textures/C_CandyCane_L_A__candy_b.png",
+    "preview:candy_b": "assets/kit/previews/C_CandyCane_L_A__candy_b.png",
+    "texture:candy_c": "assets/kit/textures/C_CandyCane_L_A__candy_c.png",
+    "preview:candy_c": "assets/kit/previews/C_CandyCane_L_A__candy_c.png",
+    "texture:candy_d": "assets/kit/textures/C_CandyCane_L_A__candy_d.png",
+    "preview:candy_d": "assets/kit/previews/C_CandyCane_L_A__candy_d.png",
+    "texture:candy_e": "assets/kit/textures/C_CandyCane_L_A__candy_e.png",
+    "preview:candy_e": "assets/kit/previews/C_CandyCane_L_A__candy_e.png"
   },
   "timings": {
-    "build": 0.003,
-    "mesh": 0.002,
-    "bake": 0.018,
-    "render": 0.214
+    "build": 0.012,
+    "mesh": 0.003,
+    "bake": 0.182,
+    "render": 1.661
   },
   "roblox": {
     "model": null,

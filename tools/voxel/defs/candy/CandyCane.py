@@ -11,7 +11,7 @@ META = {
     "category": "foliage",
     "tags": ["candy", "tree", "decor", "solid-trunk"],
     "island": "candy",
-    "islands": ["candy"],
+    "islands": ["candy_a", "candy_b", "candy_c", "candy_d", "candy_e"],
     "size": lambda p, tile: (2 * (SIZES[p["size"]]["t"] // 2 + 2 * SIZES[p["size"]]["hr"] + SIZES[p["size"]]["t"] + 2),
                              SIZES[p["size"]]["h"] + SIZES[p["size"]]["hr"] + SIZES[p["size"]]["t"] // 2 + 3,
                              max(SIZES[p["size"]]["t"] + 4, 10)),

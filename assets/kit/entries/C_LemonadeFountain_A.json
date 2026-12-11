@@ -11,7 +11,11 @@
   ],
   "island": "candy",
   "palettes": [
-    "candy"
+    "candy_a",
+    "candy_b",
+    "candy_c",
+    "candy_d",
+    "candy_e"
   ],
   "voxelSize": 0.5,
   "voxels": [
@@ -81,24 +85,40 @@
       ],
       "transparency": 0.35,
       "colour": {
-        "candy": "#6EC8F0"
+        "candy_a": "#7FD6F2",
+        "candy_b": "#7FD6F2",
+        "candy_c": "#7FD6F2",
+        "candy_d": "#7FD6F2",
+        "candy_e": "#7FD6F2"
       }
     }
   ],
   "geometryHash": "e4be56d08e2bb7e5",
   "textureHash": {
-    "candy": "a8a1910fdd052338"
+    "candy_a": "3b73f226572b4d7c",
+    "candy_b": "8740f1633f04a450",
+    "candy_c": "ea31fb19c8e3677c",
+    "candy_d": "a2d017f04e0f4cef",
+    "candy_e": "dc28d282b0e851e1"
   },
   "files": {
     "glb": "assets/kit/meshes/C_LemonadeFountain_A.glb",
-    "texture:candy": "assets/kit/textures/C_LemonadeFountain_A__candy.png",
-    "preview:candy": "assets/kit/previews/C_LemonadeFountain_A__candy.png"
+    "texture:candy_a": "assets/kit/textures/C_LemonadeFountain_A__candy_a.png",
+    "preview:candy_a": "assets/kit/previews/C_LemonadeFountain_A__candy_a.png",
+    "texture:candy_b": "assets/kit/textures/C_LemonadeFountain_A__candy_b.png",
+    "preview:candy_b": "assets/kit/previews/C_LemonadeFountain_A__candy_b.png",
+    "texture:candy_c": "assets/kit/textures/C_LemonadeFountain_A__candy_c.png",
+    "preview:candy_c": "assets/kit/previews/C_LemonadeFountain_A__candy_c.png",
+    "texture:candy_d": "assets/kit/textures/C_LemonadeFountain_A__candy_d.png",
+    "preview:candy_d": "assets/kit/previews/C_LemonadeFountain_A__candy_d.png",
+    "texture:candy_e": "assets/kit/textures/C_LemonadeFountain_A__candy_e.png",
+    "preview:candy_e": "assets/kit/previews/C_LemonadeFountain_A__candy_e.png"
   },
   "timings": {
-    "build": 0.02,
-    "mesh": 0.038,
-    "bake": 0.093,
-    "render": 0.405
+    "build": 0.079,
+    "mesh": 0.13,
+    "bake": 3.46,
+    "render": 17.61
   },
   "roblox": {
     "model": null,

@@ -10,7 +10,7 @@ META = {
     "category": "prop",
     "tags": ["candy", "decor", "stall"],
     "island": "candy",
-    "islands": ["candy"],
+    "islands": ["candy_a", "candy_b", "candy_c", "candy_d", "candy_e"],
     "size": (12, 18, 12),
     "variants": {"A": {}, "B": {}, "C": {}},
 }

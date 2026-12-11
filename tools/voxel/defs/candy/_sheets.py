@@ -42,7 +42,7 @@ def sheets():
         seen.add(d)
         hero.append(byname[HERO[d]] if d in HERO else e)
     def tile(e):
-        f = e["files"]["preview:candy"]
+        f = e["files"]["preview:candy_a"]
         return (f"{e['name']}  {e['tris']} tris  {e['footprintStuds'][0]:g}x{e['footprintStuds'][2]:g}x{e['footprintStuds'][1]:g} studs",
                 Image.open(os.path.join(kit.REPO, f)))
     out = os.path.join(kit.KIT, "previews")

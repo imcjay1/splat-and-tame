@@ -10,7 +10,7 @@ META = {
     "category": "tile",
     "tags": ["candy", "raft", "walkable"],
     "island": "candy",
-    "islands": ["candy"],
+    "islands": ["candy_a", "candy_b", "candy_c", "candy_d", "candy_e"],
     "size": (22, 4, 22),
     "ground_y": 3,
     "variants": {"A": {}, "B": {}, "C": {}},

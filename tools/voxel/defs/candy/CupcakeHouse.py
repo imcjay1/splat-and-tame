@@ -11,7 +11,7 @@ META = {
     "category": "building",
     "tags": ["candy", "building", "outpost", "solid"],
     "island": "candy",
-    "islands": ["candy"],
+    "islands": ["candy_a", "candy_b", "candy_c", "candy_d", "candy_e"],
     "size": lambda p, tile: ((30, 40, 30) if p["kind"] == "House" else (20, 28, 20)),
         "variants": {"House_A": {"kind": "House", "look": "A"}, "House_B": {"kind": "House", "look": "B"},
                  "House_C": {"kind": "House", "look": "C"}, "Treat_A": {"kind": "Treat", "look": "A"},

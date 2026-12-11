@@ -11,7 +11,7 @@ META = {
     "category": "foliage",
     "tags": ["candy", "bush", "decor", "solid"],
     "island": "candy",
-    "islands": ["candy"],
+    "islands": ["candy_a", "candy_b", "candy_c", "candy_d", "candy_e"],
     "size": (16, 36, 16),
     "variants": {"A": {}, "B": {}, "C": {"tall": 1}},
 }

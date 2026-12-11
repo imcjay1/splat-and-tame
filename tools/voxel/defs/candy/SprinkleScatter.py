@@ -8,7 +8,7 @@ META = {
     "category": "prop",
     "tags": ["candy", "decor", "decal"],
     "island": "candy",
-    "islands": ["candy"],
+    "islands": ["candy_a", "candy_b", "candy_c", "candy_d", "candy_e"],
     "size": (24, 2, 24),
     "variants": {"A": {"n": 20, "pearl": 0}, "B": {"n": 40, "pearl": 0}, "C": {"n": 16, "pearl": 7}},
 }

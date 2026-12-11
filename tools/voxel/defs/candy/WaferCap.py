@@ -8,7 +8,7 @@ META = {
     "category": "tile",
     "tags": ["candy", "rim", "cap", "tileable"],
     "island": "candy",
-    "islands": ["candy"],
+    "islands": ["candy_a", "candy_b", "candy_c", "candy_d", "candy_e"],
     "size": (32, 6, 16),
     "ground_y": 6,
     "closed": ["+x", "-x"],

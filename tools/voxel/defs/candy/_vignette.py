@@ -20,14 +20,7 @@ palette_for = {}
 
 
 def mint_ground():
-    """Candy_B Mint Garden ground (spec 2.3: GroundTop #A9F2DA, soil biscuit) for the vignette, so props do not vanish into
-    pink: candy palette with grass swapped to mint. Built in memory; palettes/ is not touched."""
-    base = palmod.load('candy')
-    roles = {r: palmod.rgb_to_hex(base.rgb(r)) for r in base.roles() if not r.startswith('grass.')}
-    roles['grass'] = '#A9F2DA'
-    roles['flower_a'] = '#FFF1A8'
-    roles['flower_b'] = '#FF9FCF'
-    return palmod.Palette('candy_mint_ground', roles, base.materials, base.jitter)
+    return palmod.load('candy_b')   # Mint Garden ground so props do not vanish into the pink
 
 
 palette_for['GrassTile'] = mint_ground()
@@ -49,7 +42,7 @@ def prep(def_name, asset, params=None, defs=HERE, closed_open=True):
         mod.build(g, kit.Ctx(asset, params, kit.CONFIG["voxelSize"], kit.CONFIG["tileVoxels"], np.random.default_rng(seed), seed))
     finally:
         kit.DEFS = old
-    pal = palmod.load(palette_for.get(def_name, "candy")) if isinstance(palette_for.get(def_name, "candy"), str) else palette_for[def_name]
+    pal = palmod.load(palette_for.get(def_name, "candy_a")) if isinstance(palette_for.get(def_name, "candy_a"), str) else palette_for[def_name]
     res = mesher.mesh(g, pal.materials, kit.CONFIG["voxelSize"], closed=(), k=kit.CONFIG["texelsPerVoxel"], name=asset)
     atl = mesher.bake(g, res, pal, ao=True)
     _cache[key] = (res, atl)
@@ -109,7 +102,7 @@ def scene():
         for j in range(-3, 3):
             add("GrassTile", "GrassTile", i * 16 + 8, j * 16 + 8, 0, 0.0, MAIN_DEFS)
     for j in range(-3, 3):
-        add("WaferTile", "C_WaferTile_A" if j % 2 == 0 else "WaferTile_C", 0, j * 16 + 8, 0, 0.0)
+        add("WaferTile", "C_WaferTile_A" if j % 2 == 0 else "C_WaferTile_C", 0, j * 16 + 8, 0, 0.0)
     # the arch over the road
     add("DonutArch", "C_DonutArch_A", 0, -30, 0)
     # back row
@@ -164,7 +157,7 @@ def main():
     S = [s for s in S if s]
     res, atl = compose(S)
     print(f"vignette: {len(S)} instances, {res.tris} tris, composed in {time.perf_counter() - t0:.1f} s")
-    pal = palmod.load("candy")
+    pal = palmod.load("candy_a")
     out = os.path.join(kit.KIT, "previews")
     img = render.render(res, pal, atl, size=2600, ssaa=1, az=32, el=32, figure=False, label=None)
     # crop to the scene (anything that is not the sky gradient), then add a caption strip

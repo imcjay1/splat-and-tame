@@ -9,7 +9,7 @@ META = {
     "category": "prop",
     "tags": ["candy", "decor", "solid"],
     "island": "candy",
-    "islands": ["candy"],
+    "islands": ["candy_a", "candy_b", "candy_c", "candy_d", "candy_e"],
     "size": lambda p, tile: ((16, 12, 16) if p["kind"] == "Stool" else (24, 15, 24)),
     "variants": {"Stool_A": {"kind": "Stool", "look": "A"}, "Stool_B": {"kind": "Stool", "look": "B"},
                  "Stool_C": {"kind": "Stool", "look": "C"}, "Table_A": {"kind": "Table", "look": "A"},

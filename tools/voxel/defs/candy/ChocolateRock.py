@@ -16,7 +16,7 @@ META = {
     "category": "rock",
     "tags": ["candy", "rock", "decor", "solid"],
     "island": "candy",
-    "islands": ["candy"],
+    "islands": ["candy_a", "candy_b", "candy_c", "candy_d", "candy_e"],
     "size": lambda p, tile: (LUMPS[p["size"]][0][0], {"S": 8, "M": 12, "L": 21}[p["size"]], LUMPS[p["size"]][0][1]),
     "variants": {f"{s}_{k}": {"size": s, "look": k} for s in LUMPS for k in "ABC"},
 }

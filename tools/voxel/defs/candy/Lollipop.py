@@ -18,7 +18,7 @@ META = {
     "category": "foliage",
     "tags": ["candy", "tree", "decor", "solid-trunk"],
     "island": "candy",
-    "islands": ["candy"],
+    "islands": ["candy_a", "candy_b", "candy_c", "candy_d", "candy_e"],
     "size": lambda p, tile: (SIZES[p["size"]]["W"], SIZES[p["size"]]["h"] + 2, SIZES[p["size"]]["W"] // 2 if p["size"] != "M" else 8),
     "variants": {f"{s}_{k}": {"size": s, "look": k} for s in ("M", "L", "XL") for k in ("A", "B", "C")
                  if not (s == "XL" and k == "C")},

@@ -11,7 +11,11 @@
   ],
   "island": "candy",
   "palettes": [
-    "candy"
+    "candy_a",
+    "candy_b",
+    "candy_c",
+    "candy_d",
+    "candy_e"
   ],
   "voxelSize": 0.5,
   "voxels": [
@@ -81,24 +85,40 @@
       ],
       "transparency": 0.0,
       "colour": {
-        "candy": "#8FF0D0"
+        "candy_a": "#8FF0D0",
+        "candy_b": "#8FF0D0",
+        "candy_c": "#8FF0D0",
+        "candy_d": "#8FF0D0",
+        "candy_e": "#C4FFEC"
       }
     }
   ],
   "geometryHash": "7f8648625a5003c8",
   "textureHash": {
-    "candy": "558f014bf17bbb34"
+    "candy_a": "2559c6e8bb64d9e4",
+    "candy_b": "06bbca40623fc66b",
+    "candy_c": "772466e0061c26a7",
+    "candy_d": "44fe8d084d8856cb",
+    "candy_e": "f86389e3c2b21a3a"
   },
   "files": {
     "glb": "assets/kit/meshes/C_SphinxStatue_A.glb",
-    "texture:candy": "assets/kit/textures/C_SphinxStatue_A__candy.png",
-    "preview:candy": "assets/kit/previews/C_SphinxStatue_A__candy.png"
+    "texture:candy_a": "assets/kit/textures/C_SphinxStatue_A__candy_a.png",
+    "preview:candy_a": "assets/kit/previews/C_SphinxStatue_A__candy_a.png",
+    "texture:candy_b": "assets/kit/textures/C_SphinxStatue_A__candy_b.png",
+    "preview:candy_b": "assets/kit/previews/C_SphinxStatue_A__candy_b.png",
+    "texture:candy_c": "assets/kit/textures/C_SphinxStatue_A__candy_c.png",
+    "preview:candy_c": "assets/kit/previews/C_SphinxStatue_A__candy_c.png",
+    "texture:candy_d": "assets/kit/textures/C_SphinxStatue_A__candy_d.png",
+    "preview:candy_d": "assets/kit/previews/C_SphinxStatue_A__candy_d.png",
+    "texture:candy_e": "assets/kit/textures/C_SphinxStatue_A__candy_e.png",
+    "preview:candy_e": "assets/kit/previews/C_SphinxStatue_A__candy_e.png"
   },
   "timings": {
-    "build": 0.213,
-    "mesh": 0.078,
-    "bake": 0.172,
-    "render": 1.305
+    "build": 0.555,
+    "mesh": 0.166,
+    "bake": 2.964,
+    "render": 18.04
   },
   "roblox": {
     "model": null,

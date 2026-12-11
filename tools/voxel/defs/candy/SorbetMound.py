@@ -10,7 +10,7 @@ META = {
     "category": "cliff",
     "tags": ["candy", "slope", "walkable", "solid"],
     "island": "candy",
-    "islands": ["candy"],
+    "islands": ["candy_a", "candy_b", "candy_c", "candy_d", "candy_e"],
     "size": (48, 22, 40),
     "variants": {"A": {}, "B": {}},
 }

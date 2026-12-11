@@ -10,7 +10,11 @@
   ],
   "island": "candy",
   "palettes": [
-    "candy"
+    "candy_a",
+    "candy_b",
+    "candy_c",
+    "candy_d",
+    "candy_e"
   ],
   "voxelSize": 0.5,
   "voxels": [
@@ -66,18 +70,30 @@
   ],
   "geometryHash": "e8a3a24ca43b1e5d",
   "textureHash": {
-    "candy": "e673622bf2018692"
+    "candy_a": "7e825e7ec6b58bc0",
+    "candy_b": "ac377052aa3a2930",
+    "candy_c": "ed0572f1b2afa4b5",
+    "candy_d": "8cd49136df0f30fc",
+    "candy_e": "dcb2d5eaaa083d66"
   },
   "files": {
     "glb": "assets/kit/meshes/C_MacaronStool_Stool_A.glb",
-    "texture:candy": "assets/kit/textures/C_MacaronStool_Stool_A__candy.png",
-    "preview:candy": "assets/kit/previews/C_MacaronStool_Stool_A__candy.png"
+    "texture:candy_a": "assets/kit/textures/C_MacaronStool_Stool_A__candy_a.png",
+    "preview:candy_a": "assets/kit/previews/C_MacaronStool_Stool_A__candy_a.png",
+    "texture:candy_b": "assets/kit/textures/C_MacaronStool_Stool_A__candy_b.png",
+    "preview:candy_b": "assets/kit/previews/C_MacaronStool_Stool_A__candy_b.png",
+    "texture:candy_c": "assets/kit/textures/C_MacaronStool_Stool_A__candy_c.png",
+    "preview:candy_c": "assets/kit/previews/C_MacaronStool_Stool_A__candy_c.png",
+    "texture:candy_d": "assets/kit/textures/C_MacaronStool_Stool_A__candy_d.png",
+    "preview:candy_d": "assets/kit/previews/C_MacaronStool_Stool_A__candy_d.png",
+    "texture:candy_e": "assets/kit/textures/C_MacaronStool_Stool_A__candy_e.png",
+    "preview:candy_e": "assets/kit/previews/C_MacaronStool_Stool_A__candy_e.png"
   },
   "timings": {
-    "build": 0.001,
+    "build": 0.004,
     "mesh": 0.001,
-    "bake": 0.013,
-    "render": 0.197
+    "bake": 0.493,
+    "render": 10.227
   },
   "roblox": {
     "model": null,
