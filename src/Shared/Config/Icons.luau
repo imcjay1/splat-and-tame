@@ -37,6 +37,7 @@ local Icons: { [string]: string } = {
 	Spiralshell = "rbxassetid://78474107774774",
 	Lanternfin = "rbxassetid://139271448977754",
 	Geodeback = "rbxassetid://112145001897284",
+	Zapwing = "rbxassetid://91911665059620",
 	Rumblecrab = "rbxassetid://84580169815467",
 	Gustfin = "rbxassetid://102659853900109",
 	Thunderback = "rbxassetid://85855275962383",
