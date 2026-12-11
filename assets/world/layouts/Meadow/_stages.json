@@ -3,11 +3,7 @@
  "massif": [
   [
    1,
-   3
-  ],
-  [
-   2,
-   3
+   1
   ],
   [
    1,
@@ -15,10 +11,14 @@
   ],
   [
    1,
-   1
+   3
+  ],
+  [
+   2,
+   3
   ]
  ],
- "note": "Kept in step with src/Shared/Config/Stages.luau (cell, floorY, palette, mechanics) by the Puffmeadow layout builder. Meadow_20 also covers cell (2,2). Massif cells are built from _island.json. Stage JSONs here are hand-pass output (layoutgen v1 baseline replaced; see README.md).",
+ "note": "Kept in step with src/Shared/Config/Stages.luau (cell, floorY, palette, mechanics). Meadow_20 also covers cell (2,2). Layouts are built by tools/voxel/compose (python3 tools/voxel/compose/cli.py Meadow).",
  "theme": {
   "gate": "G_GateArch_{island}",
   "waypoint": "O_WaypointPad_A",
@@ -96,7 +96,7 @@
     "Spotlight"
    ],
    "outpost": false,
-   "setPiece": "T_Waterfall_8x32_B"
+   "setPiece": "K_SkyRock_M_A"
   },
   "Meadow_05": {
    "order": 5,
@@ -331,7 +331,7 @@
     "Chest"
    ],
    "outpost": false,
-   "setPiece": "G_GateArch_Meadow"
+   "setPiece": "T_Cliff_Straight_H32_A"
   },
   "Meadow_18": {
    "order": 18,
