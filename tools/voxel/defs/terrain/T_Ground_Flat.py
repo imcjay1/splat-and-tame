@@ -1,27 +1,30 @@
-"""Ground tile: 16 x 16 studs, 4 thick, walkable top at 4 studs. Two-voxel grass cap over soil, soft tone patches that
-wrap at the tile edge, and a few half-stud dips as micro-relief (variants A to D differ in dip layout and dressing; D has
-none, so it is the one to lay under PathTile overlays). All four sides are closed: neighbours hide them."""
+"""Ground tile: 16 x 16 studs, 4 thick, walkable top at 4 studs (fine row 8); low bumps rise one half-stud above that.
+Two-voxel grass cap over soil with layered soft value patches (light, shade and clover tones that wrap at the tile edge),
+flower specks from the flower roles and, on some variants, a few rounded half-stud bumps that catch the light. There are
+no dips (they read as dark specks). Eight variants A to H so a 3x3 patch never repeats visibly; D is relief-free and
+flower-free, the one to lay under path overlays. All four sides closed: neighbours hide them."""
 import os, sys
+import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from _helpers_terrain import carve_dips, grass_flecks, paint_dots
+from _helpers_terrain import build_ground
 
 META = {
     "name": "T_Ground_Flat", "category": "tile", "tags": ["terrain", "ground", "walkable", "tileable"],
     "island": "any", "islands": ["meadow", "storm"],
-    "size": (32, 8, 32), "ground_y": 8, "closed": ["+x", "-x", "+z", "-z"],
+    "size": (32, 9, 32), "ground_y": 8, "closed": ["+x", "-x", "+z", "-z"],
     "preview_tile": (3, 3), "budget": 500,
-    "variants": {"A": {"dips": 3}, "B": {"dips": 5}, "C": {"dips": 2, "flowers": 5}, "D": {"dips": 0}},
+    "variants": {
+        "A": {"bumps": 3, "flowers": 5, "tone": "mixed"},
+        "B": {"bumps": 4, "flowers": 0, "tone": "shade"},
+        "C": {"bumps": 0, "flowers": 14, "tone": "light", "clusters": 3},
+        "D": {"bumps": 0, "flowers": 0, "tone": "mixed"},
+        "E": {"bumps": 2, "flowers": 3, "tone": "clover"},
+        "F": {"bumps": 3, "flowers": 8, "tone": "light", "clusters": 2},
+        "G": {"bumps": 5, "flowers": 0, "tone": "mixed"},
+        "H": {"bumps": 1, "flowers": 6, "tone": "shade", "clusters": 2},
+    },
 }
 
 
 def build(g, ctx):
-    p = ctx.params
-    g.box(0, 0, 0, 32, 6, 32, "soil")
-    g.box(0, 6, 0, 32, 8, 32, "grass")
-    g.box(0, 0, 0, 32, 2, 32, "soil.shade")
-    rng = ctx.rng
-    carve_dips(g, 8, rng, p.get("dips", 0), margin=3)
-    grass_flecks(g, period=32, seed=ctx.seed % 97)
-    if p.get("flowers"):
-        paint_dots(g, rng, 8, p["flowers"], ["flower_a", "flower_b"])
-    paint_dots(g, rng, 8, 3, ["grass.light"])
+    build_ground(g, ctx, **{k: v for k, v in ctx.params.items() if k != "variant"})

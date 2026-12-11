@@ -26,20 +26,20 @@
   ],
   "meshSizeStuds": [
     32.0,
-    30.0,
+    32.0,
     32.0
   ],
   "pivotOffset": [
     -0.0,
-    -15.0,
+    -16.0,
     -0.0
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 838,
+  "tris": 1536,
   "budget": 2500,
   "overBudget": false,
-  "voxelCount": 150226,
+  "voxelCount": 154968,
   "atlas": {
     "width": 1024,
     "height": 512,
@@ -50,25 +50,25 @@
       "name": "T_Massif_Block_32_A",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 838,
+      "tris": 1536,
       "size": [
         32.0,
-        30.0,
+        32.0,
         32.0
       ],
       "centre": [
         0.0,
-        15.0,
+        16.0,
         0.0
       ],
       "transparency": 0.0,
       "colour": null
     }
   ],
-  "geometryHash": "f315e6f73b8228d6",
+  "geometryHash": "d84d578c46e2fca8",
   "textureHash": {
-    "meadow": "87fd8a398b4794d3",
-    "storm": "56adef4e01d51000"
+    "meadow": "4b69973eb77d6ac5",
+    "storm": "f265b6dbfa51fc1c"
   },
   "files": {
     "glb": "assets/kit/meshes/T_Massif_Block_32_A.glb",
@@ -78,10 +78,10 @@
     "preview:storm": "assets/kit/previews/T_Massif_Block_32_A__storm.png"
   },
   "timings": {
-    "build": 0.324,
-    "mesh": 0.165,
-    "bake": 0.841,
-    "render": 8.161
+    "build": 0.19,
+    "mesh": 0.125,
+    "bake": 0.73,
+    "render": 6.32
   },
   "roblox": {
     "model": null,

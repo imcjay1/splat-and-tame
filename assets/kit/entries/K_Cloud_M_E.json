@@ -10,8 +10,8 @@
   ],
   "island": "any",
   "palettes": [
-    "meadow",
-    "storm"
+    "meadow_a",
+    "storm_b"
   ],
   "voxelSize": 0.5,
   "voxels": [
@@ -67,21 +67,21 @@
   ],
   "geometryHash": "caaa9013a928213e",
   "textureHash": {
-    "meadow": "e7620439f052e8f9",
-    "storm": "c24056c8efd70d8e"
+    "meadow_a": "0bbe1a8ed9d6b76b",
+    "storm_b": "21fa6baaf085276a"
   },
   "files": {
     "glb": "assets/kit/meshes/K_Cloud_M_E.glb",
-    "texture:meadow": "assets/kit/textures/K_Cloud_M_E__meadow.png",
-    "preview:meadow": "assets/kit/previews/K_Cloud_M_E__meadow.png",
-    "texture:storm": "assets/kit/textures/K_Cloud_M_E__storm.png",
-    "preview:storm": "assets/kit/previews/K_Cloud_M_E__storm.png"
+    "texture:meadow_a": "assets/kit/textures/K_Cloud_M_E__meadow_a.png",
+    "preview:meadow_a": "assets/kit/previews/K_Cloud_M_E__meadow_a.png",
+    "texture:storm_b": "assets/kit/textures/K_Cloud_M_E__storm_b.png",
+    "preview:storm_b": "assets/kit/previews/K_Cloud_M_E__storm_b.png"
   },
   "timings": {
-    "build": 0.002,
+    "build": 0.017,
     "mesh": 0.011,
-    "bake": 0.122,
-    "render": 0.675
+    "bake": 0.156,
+    "render": 1.053
   },
   "roblox": {
     "model": null,

@@ -17,22 +17,22 @@
   "voxelSize": 0.5,
   "voxels": [
     32,
-    8,
+    9,
     32
   ],
   "footprintStuds": [
     16.0,
-    4.0,
+    4.5,
     16.0
   ],
   "meshSizeStuds": [
     16.0,
-    4.0,
+    4.5,
     16.0
   ],
   "pivotOffset": [
     -0.0,
-    -2.0,
+    -2.25,
     -0.0
   ],
   "groundY": 4.0,
@@ -42,10 +42,10 @@
     "+z",
     "-z"
   ],
-  "tris": 52,
+  "tris": 174,
   "budget": 500,
   "overBudget": false,
-  "voxelCount": 8159,
+  "voxelCount": 8310,
   "atlas": {
     "width": 256,
     "height": 256,
@@ -56,25 +56,25 @@
       "name": "T_Ground_Flat_A",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 52,
+      "tris": 174,
       "size": [
         16.0,
-        4.0,
+        4.5,
         16.0
       ],
       "centre": [
         0.0,
-        2.0,
+        2.25,
         0.0
       ],
       "transparency": 0.0,
       "colour": null
     }
   ],
-  "geometryHash": "72b22ebf670f0850",
+  "geometryHash": "af6dda47d560c7d4",
   "textureHash": {
-    "meadow": "69d7b8596a815ca9",
-    "storm": "46cb9e67a593b23a"
+    "meadow": "426ca1805fdb67cb",
+    "storm": "861b27dc1b9acfda"
   },
   "files": {
     "glb": "assets/kit/meshes/T_Ground_Flat_A.glb",
@@ -84,10 +84,10 @@
     "preview:storm": "assets/kit/previews/T_Ground_Flat_A__storm.png"
   },
   "timings": {
-    "build": 0.002,
+    "build": 0.003,
     "mesh": 0.002,
-    "bake": 0.114,
-    "render": 1.994
+    "bake": 0.047,
+    "render": 1.91
   },
   "roblox": {
     "model": null,

@@ -2,8 +2,8 @@
 """Contact sheet for the terrain and sky kit: composed test scenes (3x3 ground patch, cliff rings with corners, rim
 island, paths, pond and stream, underside stack, massif, sky) plus a catalogue of every KitId (variant A).
 
-  python3 tools/voxel/defs/terrain/_contact.py meadow              # assets/kit/previews/contact_terrain_v1.png
-  python3 tools/voxel/defs/terrain/_contact.py storm --out assets/kit/previews/contact_terrain_v1_storm.png
+  python3 tools/voxel/defs/terrain/_contact.py meadow              # assets/kit/previews/contact_terrain_v2.png
+  python3 tools/voxel/defs/terrain/_contact.py storm --out assets/kit/previews/contact_terrain_v2_storm.png
 """
 import argparse
 import json
@@ -30,7 +30,7 @@ def ground(cx0, cx1, cz0, cz1, y, skip=()):
         for cz in range(cz0, cz1):
             if (cx, cz) in skip:
                 continue
-            out.append((f"T_Ground_Flat_{'ABCD'[(cx * 3 + cz * 5 + k) % 4]}", cell(cx, cz, y), 0))
+            out.append((f"T_Ground_Flat_{'ABCDEFGH'[(cx * 3 + cz * 5 + k * 3) % 8]}", cell(cx, cz, y), 0))
             k += 1
     return out
 
@@ -39,7 +39,7 @@ def p_ground():
     items = ground(0, 3, 0, 3, 0)
     for i in range(4):
         items.append((f"T_GapFill_8_{'AB'[i % 2]}", (52, 0, 8 + 16 * i - 8), 0))
-    return items, dict(label="ground: 3x3 flat tiles A-D mixed, GapFill strip")
+    return items, dict(label="ground: 3x3 flat tiles A-H mixed (patches, flowers, hummocks), GapFill strip")
 
 
 def p_cliff_ring(H=16):
@@ -81,10 +81,10 @@ def p_cliff_notch(H=24):
 def p_rim():
     top = 14
     E = "T_Ground_Edge_"
-    items = [(E + "CornerOut_A", cell(0, 0), 0), (E + "Straight_A", cell(1, 0), 0), (E + "CornerOut_B", cell(2, 0), 270),
+    items = [(E + "CornerOut_A", cell(0, 0), 0), (E + "Straight_D", cell(1, 0), 0), (E + "CornerOut_B", cell(2, 0), 270),
              (E + "Straight_B", cell(0, 1), 90), (E + "CornerIn_A", cell(2, 1), 0), (E + "CornerOut_A", cell(3, 1), 270),
              (E + "Straight_C", cell(0, 2), 90), (E + "Straight_A", cell(3, 2), 270),
-             (E + "CornerOut_B", cell(0, 3), 90), (E + "Straight_B", cell(1, 3), 180), (E + "Straight_C", cell(2, 3), 180),
+             (E + "CornerOut_B", cell(0, 3), 90), (E + "Straight_F", cell(1, 3), 180), (E + "Straight_E", cell(2, 3), 180),
              (E + "CornerOut_A", cell(3, 3), 180)]
     for c in ((1, 1), (1, 2), (2, 2)):
         items.append((f"T_Ground_Flat_{'ABC'[c[0] + c[1] - 2]}", cell(*c, y=top - 4), 0))
@@ -158,7 +158,42 @@ def p_sky():
     return items, dict(label="sky: clouds S/M/L and sky rocks", az=20, el=20)
 
 
-PANELS = [p_ground, p_cliff_ring, p_cliff_notch, p_rim, p_paths, p_water, p_underside, p_massif, p_misc, p_sky]
+def stack(cx, cz, n, tone="A"):
+    """n ground tiles stacked (a plain earth block n x 4 studs high) with the top one a lawn variant."""
+    return [(f"T_Ground_Flat_{tone if i == n - 1 else 'D'}", cell(cx, cz, y=4 * i), 0) for i in range(n)]
+
+
+def p_slopes():
+    items = []
+    # hill of 1:4 slopes (rise 4): centre plateau, four straights turned toward it, four hill corners
+    for cx in range(3):
+        for cz in range(3):
+            if (cx, cz) == (1, 1):
+                items += stack(1, 1, 2, "C")
+    items += [("T_Slope_1in4_A", cell(1, 0), 0), ("T_Slope_1in4_B", cell(1, 2), 180),
+              ("T_Slope_1in4_B", cell(0, 1), 90), ("T_Slope_1in4_A", cell(2, 1), 270),
+              ("T_Slope_1in4_CornerOut_A", cell(0, 0), 0), ("T_Slope_1in4_CornerOut_B", cell(2, 0), 270),
+              ("T_Slope_1in4_CornerOut_A", cell(2, 2), 180), ("T_Slope_1in4_CornerOut_B", cell(0, 2), 90)]
+    # a valley corner of 1:2 slopes (rise 8): plateau of three blocks, two straights and the inner corner
+    ox = 4
+    for (cx, cz) in ((6, 1), (5, 2), (6, 2)):
+        items += stack(cx, cz, 3, "E")
+    items += [("T_Slope_1in2_CornerIn_A", cell(5, 1), 0), ("T_Slope_1in2_A", cell(4, 1), 0), ("T_Slope_1in2_B", cell(5, 0), 90)]
+    items += [("T_Ground_Flat_B", cell(4, 0), 0), ("T_Ground_Flat_F", cell(6, 0), 0), ("T_Ground_Flat_G", cell(4, 2), 0)]
+    return items, dict(label="slopes: 1:4 hill with corners, 1:2 valley corner", az=35, el=30)
+
+
+def p_cave_arch():
+    items = [("T_Ground_Flat_A", cell(i, 1, y=0), 0) for i in range(3)]
+    items += [("T_Cliff_Straight_H16_A", cell(0, 0), 0), ("T_Cliff_CaveMouth_H16_A", cell(1, 0), 0),
+              ("T_Cliff_Straight_H16_B", cell(2, 0), 0), ("T_Cliff_CaveMouth_H16_B", cell(3, 0), 0)]
+    items += [("T_Arch_Bridge_Rock_A", (96, 0, 40), 0), ("T_Arch_Bridge_Rock_B", (96, 0, 72), 0)]
+    items += [("T_Islet_Step_S_A", (20, 10, 70), 0), ("T_Islet_Step_S_C", (44, 16, 82), 0), ("T_Islet_Step_M_B", (24, 20, 100), 0),
+              ("T_Islet_Step_M_D", (58, 26, 108), 0)]
+    return items, dict(label="cave mouths in H16 cliff, rock arch bridge, stepping islets", az=32, el=24)
+
+
+PANELS = [p_ground, p_cliff_ring, p_cliff_notch, p_rim, p_paths, p_water, p_underside, p_massif, p_slopes, p_cave_arch, p_misc, p_sky]
 
 
 def catalogue(pal, cell_px=320, cols=8):
@@ -190,7 +225,7 @@ def main():
     ap.add_argument("--size", type=int, default=900)
     ap.add_argument("--only", nargs="*", default=None)
     a = ap.parse_args()
-    out = a.out or ("assets/kit/previews/contact_terrain_v1.png" if a.palette == "meadow" else f"assets/kit/previews/contact_terrain_v1_{a.palette}.png")
+    out = a.out or ("assets/kit/previews/contact_terrain_v2.png" if a.palette == "meadow" else f"assets/kit/previews/contact_terrain_v2_{a.palette}.png")
     panels = []
     for fn in PANELS:
         if a.only and fn.__name__ not in a.only:
@@ -210,7 +245,7 @@ def main():
         tf = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 34)
     except OSError:
         tf = ImageFont.load_default()
-    dr.text((20, 16), f"Splat and Tame kit: terrain and sky v1 ({a.palette}). Test scenes, then every KitId (variant A; tris are the min-max over variants).", fill=(255, 255, 255), font=tf)
+    dr.text((20, 16), f"Splat and Tame kit: terrain and sky v2 ({a.palette}). Test scenes, then every KitId (variant A; tris are the min-max over variants).", fill=(255, 255, 255), font=tf)
     for i, im in enumerate(panels):
         sheet.paste(im, ((i % cols) * a.size, 70 + (i // cols) * a.size))
     sheet.paste(cat, (0, 70 + rows * a.size))

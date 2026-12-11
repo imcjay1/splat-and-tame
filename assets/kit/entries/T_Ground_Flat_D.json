@@ -17,12 +17,12 @@
   "voxelSize": 0.5,
   "voxels": [
     32,
-    8,
+    9,
     32
   ],
   "footprintStuds": [
     16.0,
-    4.0,
+    4.5,
     16.0
   ],
   "meshSizeStuds": [
@@ -71,10 +71,10 @@
       "colour": null
     }
   ],
-  "geometryHash": "719dc67ffec44ad0",
+  "geometryHash": "8882e0f6f48c5071",
   "textureHash": {
-    "meadow": "595c8f674d3f5d7e",
-    "storm": "26b678ab796f5226"
+    "meadow": "fc4b20ec9688193f",
+    "storm": "3e97ea6b5a92e162"
   },
   "files": {
     "glb": "assets/kit/meshes/T_Ground_Flat_D.glb",
@@ -84,10 +84,10 @@
     "preview:storm": "assets/kit/previews/T_Ground_Flat_D__storm.png"
   },
   "timings": {
-    "build": 0.017,
-    "mesh": 0.001,
-    "bake": 0.034,
-    "render": 1.619
+    "build": 0.002,
+    "mesh": 0.002,
+    "bake": 0.023,
+    "render": 0.836
   },
   "roblox": {
     "model": null,

@@ -38,10 +38,12 @@ def jitter_depth(g: VoxelGrid, amt: float = 1.0, seed: int = 0):
     return np.round((r - 0.5) * 2 * amt).astype(int)
 
 
-def strata_from_top(g: VoxelGrid, top: int, bands, exclude=GRASS, under=None, dither=0.75, seed=0):
+def strata_from_top(g: VoxelGrid, top: int, bands, exclude=GRASS, under=None, dither=0.75, seed=0, wander=None):
     """Repaint solid (non-grass) cells by depth below fine row `top` (exclusive top face).
     bands = [(depth_end_fine, role), ...] top-down; the last role runs to the bottom. Edges are dithered by +-1 fine voxel."""
     depth = (top - 1 - g.Y) + jitter_depth(g, dither, seed)
+    if wander is not None:  # (W, D) integer offsets: band edges drift along the wall instead of running dead level
+        depth = depth + wander[:, None, :]
     m = g.solid & ~g.is_any(*exclude)
     if under is not None:
         m &= g.is_any(*under)
@@ -266,6 +268,25 @@ def course_faces(W: int, H: int, seed: int, p_deeper: float, p_proud: float, seg
     return F
 
 
+def moss_drips(g: VoxelGrid, seed: int, chance=0.010, length=(2, 5)):
+    """Thin moss streaks (grass.shade) hanging from exposed rock faces; colour only."""
+    side = g.exposed_side() & g.is_any("rock", "stone", "rock.shade") & ~g.is_any(*GRASS)
+    start = side & (noise.hash3(g.X, g.Y, g.Z, g.seed + 91 + seed) < chance)
+    cur = start
+    L = noise.hash3(g.X, 0 * g.Y, g.Z, g.seed + 93 + seed)
+    ln = length[0] + np.floor(L * (length[1] - length[0] + 1)).astype(int)
+    paint = start.copy()
+    for i in range(1, length[1]):
+        nxt = np.zeros(g.shape, bool)
+        nxt[:, :-1, :] = cur[:, 1:, :]
+        # the streak continues downwards while it is still on an exposed rock cell and shorter than its length
+        cur = nxt & side
+        grow = cur & (ln > i)
+        paint |= grow
+        cur = grow
+    g.fill(paint, "grass.shade")
+
+
 def finish_wall(g: VoxelGrid, c: VoxelGrid, H: int, drip: int, chance: float, seed: int, period=None, closed=()):
     lip, foot, courses = wall_courses(H)
     grass_top_and_drips(c, H - 1, drip, chance, seed)
@@ -276,9 +297,15 @@ def finish_wall(g: VoxelGrid, c: VoxelGrid, H: int, drip: int, chance: float, se
     for (a, b), r in zip(courses, roles):
         bands.append((2 * b, r))
     bands.append((2 * H, "rock"))
-    strata_from_top(g, 2 * H, bands, seed=seed, dither=0.75)
+    wander = np.round((noise.value2d(g.W, g.D, 7.0, g.seed + 61, period=g.W) - 0.5) * 3.2).astype(int)
+    strata_from_top(g, 2 * H, bands, seed=seed, dither=0.75, wander=wander)
     rock_flecks(g, seed=seed)
-    top_faces_light(g, seed=seed, chance=0.5)
+    top_faces_light(g, seed=seed, chance=0.35)
+    # plinth foot: dark rock, never the light stone that read as sand; a few mid-rock flecks only
+    foot_m = g.solid & (g.Y < 2 * foot) & ~g.is_any(*GRASS)
+    g.fill(foot_m, "rock.shade")
+    g.speckle(foot_m & g.is_("rock.shade"), "rock", 0.18, seed=seed + 8)
+    moss_drips(g, seed)
     grass_flecks(g, period=period, seed=seed)
 
 
@@ -423,9 +450,58 @@ def paint_dots(g: VoxelGrid, rng, top: int, n: int, roles, margin=3):
 
 
 # ---- island rim (T_Ground_Edge_*) ------------------------------------------------------------------------------------
+def build_ground(g: VoxelGrid, ctx, bumps=0, flowers=0, tone="mixed", clusters=0):
+    """T_Ground_Flat body: soil under a 2-voxel grass cap on rows 0..8; rounded half-stud bumps (row 8) on the grass; layered
+    soft patches; flower specks, some in small clusters. All patterns wrap at x and z so tiles join invisibly."""
+    rng = ctx.rng
+    W, H, D = g.shape
+    g.box(0, 0, 0, W, 6, D, "soil")
+    g.box(0, 6, 0, W, 8, D, "grass")
+    g.box(0, 0, 0, W, 2, D, "soil.shade")
+    # relief: rounded half-stud bumps, kept 4 voxels off the border
+    placed = []
+    tries = 0
+    while len(placed) < bumps and tries < 100:
+        tries += 1
+        rx, rz = int(rng.integers(3, 6)), int(rng.integers(3, 6))
+        cx, cz = int(rng.integers(5 + rx, W - 5 - rx)), int(rng.integers(5 + rz, D - 5 - rz))
+        if any(abs(cx - a) < rx + ra + 3 and abs(cz - b) < rz + rb + 3 for a, b, ra, rb in placed):
+            continue
+        placed.append((cx, cz, rx, rz))
+        m = ((g.X - cx) / (rx + 0.3)) ** 2 + ((g.Z - cz) / (rz + 0.3)) ** 2 <= 1.0
+        g.fill(m & (g.Y == 8), "grass")
+    top = g.exposed_top() & g.is_any("grass")
+    per = g.W
+    # value patches: a broad light layer, a smaller shade layer, plus tone-specific clover or extra light
+    seed = ctx.seed % 97
+    g.patches(top, "grass.light", scale=14, threshold={"light": 0.52, "shade": 0.68}.get(tone, 0.6), period=per, seed=seed)
+    g.patches(top, "grass.shade", scale=18, threshold={"shade": 0.6, "light": 0.8}.get(tone, 0.72), period=per, seed=seed + 5)
+    if tone == "clover":
+        g.patches(top, "grass.shade", scale=6, threshold=0.66, period=per, seed=seed + 9)
+    # bump tops catch the light
+    for cx, cz, rx, rz in placed:
+        m = ((g.X - cx) / (rx + 0.3)) ** 2 + ((g.Z - cz) / (rz + 0.3)) ** 2 <= 1.0
+        g.paint(m & (g.Y == 8), "grass.light")
+    g.speckle(top, "grass.light", 0.012, seed=seed + 2)
+    # flowers: single specks, and a few clusters of 3 to 5
+    pts = []
+    for _ in range(flowers):
+        pts.append((int(rng.integers(2, W - 2)), int(rng.integers(2, D - 2))))
+    for _ in range(clusters):
+        cx, cz = int(rng.integers(5, W - 5)), int(rng.integers(5, D - 5))
+        for _ in range(int(rng.integers(3, 6))):
+            pts.append((cx + int(rng.integers(-2, 3)), cz + int(rng.integers(-2, 3))))
+    for i, (x, z) in enumerate(pts):
+        y = 8 if g.data[x, 8, z] else 7
+        g.set(x, y, z, "flower_a" if rng.random() < 0.55 else "flower_b")
+
+
 RIM_H = 14
 RIM_Q = np.array([0, 0, 1, 1, 2, 3, 3, 4, 5, 5, 6, 7, 8, 8])  # setback per row t; last two rows flush with an underside chunk wall
 RIM_GROUPS = [(2, 5), (5, 8), (8, 12)]
+# (x0, x1, setback), coarse studs on a 16-wide tile, kept inside 1..14 so the ends match: D one shallow bite, E two of 3 and 5, F a stepped bay 2, 4, 6, 4, 2
+RIM_NOTCH = {"D": [(5, 10, 2)], "E": [(2, 6, 3), (9, 14, 5)],
+             "F": [(2, 4, 2), (4, 6, 4), (6, 10, 6), (10, 12, 4), (12, 14, 2)]}
 RIM_BANDS = [(8, "soil"), (18, "stone"), (24, "rock"), (28, "rock.shade")]
 
 
@@ -450,8 +526,17 @@ def build_rim(g: VoxelGrid, ctx, kind: str, closed=()):
     W, Hc, D = c.shape
     seed = ctx.seed
     if kind == "straight":
-        rough = {"A": (0.22, 0.14), "B": (0.34, 0.24), "C": (0.18, 0.30)}[var]
+        rough = {"A": (0.22, 0.14), "B": (0.34, 0.24), "C": (0.18, 0.30), "D": (0.2, 0.1), "E": (0.2, 0.1),
+                 "F": (0.15, 0.1)}[var]
         F = rim_faces(W, seed, *rough)
+        # skyline variants D to F: the lip is bitten back 1 to 6 studs in runs (nprof, zero at both tile ends so the tiles
+        # join), and the taper below follows it: a row's face is whichever is deeper, the notch or the canonical setback
+        nprof = RIM_NOTCH.get(var)
+        if nprof is not None:
+            n = np.zeros(W, int)
+            for x0, x1, depth in nprof:
+                n[x0:x1] = depth
+            F = np.maximum(F, n[:, None])
         t = Hc - 1 - np.arange(Hc)
         s = np.arange(D)[None, None, :] >= F[:, t][:, :, None]
     elif kind == "outer":
@@ -782,23 +867,84 @@ def build_underside_tip(g: VoxelGrid, ctx):
     top_faces_light(g, seed=ctx.seed, chance=0.3)
 
 
+def _lumps(W, D, rng, k, spread=0.22):
+    """k anisotropic, rotated gaussian lumps (positions kept off the border): irregular hills, not a concentric cone."""
+    x = (np.arange(W)[:, None] + 0.5) / W
+    z = (np.arange(D)[None, :] + 0.5) / D
+    s = np.zeros((W, D))
+    for i in range(k):
+        cx, cz = rng.uniform(0.28, 0.72, 2)
+        th = rng.uniform(0, np.pi)
+        rx, rz = rng.uniform(0.17, 0.30), rng.uniform(0.10, 0.17)
+        u = (x - cx) * np.cos(th) + (z - cz) * np.sin(th)
+        v = -(x - cx) * np.sin(th) + (z - cz) * np.cos(th)
+        s = np.maximum(s, rng.uniform(0.55, 1.0) * np.exp(-((u / rx) ** 2 + (v / rz) ** 2)))
+    return s
+
+
 def build_massif(g: VoxelGrid, ctx):
-    """Central massif block, 32 x 32 x 32 studs: a terraced rock mound, 14 studs high on every border (blocks join), rising
-    in 4-stud terraces to 32. Grass caps the terraces and drips down their faces; walls are stone and rock courses."""
+    """Central massif block, 32 x 32 x 32 studs. Irregular hills (rotated lumps, warped), terraces whose edges wander with
+    noise so they never form concentric rings, a 1-stud slump on the downhill rims, and stone outcrops poking through the
+    grass. Height is exactly hb on every border (14 for A, B and 22 for C, D), so same-class blocks join."""
     var = ctx.params.get("variant", "A")
+    rng = np.random.default_rng(ctx.seed)
     c = coarse_grid(g)
     W, H, D = c.shape
     hb = {"A": 14, "B": 14, "C": 22, "D": 22}[var]
-    s = mound(W, D, ctx.seed, var, soft=12.0)
-    h = quantise(hb + (32 - hb) * s, hb, 4)
-    h = np.clip(h, hb, 32)
+    top = 32
+    # a few mesa-like rock masses (rounded, rotated, eroded edges) at different heights, each with a one or two step skirt
+    # of different width, overlapping so the skyline is irregular and terraces never form concentric rings
+    X = (np.arange(W)[:, None] + 0.5)
+    Z = (np.arange(D)[None, :] + 0.5)
+    nmass = {"A": 3, "B": 3, "C": 3, "D": 4}[var]
+    h = np.full((W, D), hb, int)
+    rough = noise.value2d(W, D, 6.0, ctx.seed + 11)
+    for i in range(nmass):
+        cx, cz = rng.uniform(0.3, 0.7) * W, rng.uniform(0.3, 0.7) * D
+        th = rng.uniform(0, np.pi)
+        rx, rz = rng.uniform(5.0, 8.5), rng.uniform(3.5, 6.0)
+        topk = int(hb + (top - hb) * rng.uniform(0.55, 1.0) if i else top)
+        u = (X - cx) * np.cos(th) + (Z - cz) * np.sin(th)
+        v = -(X - cx) * np.sin(th) + (Z - cz) * np.cos(th)
+        d = (np.abs(u / rx) ** 2.6 + np.abs(v / rz) ** 2.6) ** (1 / 2.6) * (1.0 + (rough - 0.5) * 0.45)
+        sk1, sk2 = rng.uniform(1.25, 1.5), rng.uniform(1.6, 1.95)
+        hk = np.where(d < 1, topk, np.where(d < sk1, topk - 4, np.where(d < sk2, topk - 8, 0)))
+        h = np.maximum(h, hk)
+    h = np.clip(h, hb, top)
+    s = (h - hb) / max(1, top - hb)
+    win = window(W, D, 6.0)
+    h = np.where(win > 0.99, h, hb)
+    # outcrops
+    out = np.zeros((W, D), bool)
+    add = np.zeros((W, D), int)
+    tries = 0
+    n_out = {"A": 2, "B": 2, "C": 3, "D": 3}[var]
+    while n_out > 0 and tries < 200:
+        tries += 1
+        x0, z0 = rng.integers(8, W - 11), rng.integers(8, D - 11)
+        if s[x0 + 1, z0 + 1] < 0.25:
+            continue
+        w, d = rng.integers(3, 5), rng.integers(3, 5)
+        hh = int(rng.integers(2, 4))
+        base = int(h[x0:x0 + w, z0:z0 + d].max())
+        out[x0:x0 + w, z0:z0 + d] = True
+        add[x0:x0 + w, z0:z0 + d] = base + hh - h[x0:x0 + w, z0:z0 + d]
+        # a smaller second block on top for a stepped crown
+        out[x0 + 1:x0 + w - 1, z0 + 1:z0 + d - 1] = True
+        add[x0 + 1:x0 + w - 1, z0 + 1:z0 + d - 1] += 2
+        n_out -= 1
+    h2 = h + np.where(out, add, 0)
     Y = np.arange(H)[None, :, None]
-    c.fill(Y < h[:, None, :], "rock")
-    c.grass_cap("grass", depth=1, drip=2, drip_chance=0.55, period=W)
+    c.fill(Y < np.clip(h2, 1, H)[:, None, :], "rock")
+    outm = out[:, None, :] & (Y >= h[:, None, :])
+    c.fill(outm, "stone")
+    c.grass_cap("grass", depth=1, drip=2, drip_chance=0.5, under=("rock",), period=W)
     upscale(c, g)
     bevel(g, c, closed=(), vertical=True, top=True)
-    strata_from_bottom(g, 0, [(8, "rock.shade"), (30, "rock"), (46, "stone"), (64, "stone")], seed=ctx.seed, dither=0.75)
+    strata_from_bottom(g, 0, [(8, "rock.shade"), (24, "rock"), (44, "stone"), (64, "rock")], seed=ctx.seed, dither=0.9)
     rock_flecks(g, seed=ctx.seed)
+    fine_out = np.repeat(np.repeat(np.repeat(outm, Q, 0), Q, 1), Q, 2)
+    g.fill(fine_out & g.solid & ~g.is_any(*GRASS), "stone")
     top_faces_light(g, seed=ctx.seed, chance=0.3)
     grass_flecks(g, period=g.W, seed=ctx.seed)
 
@@ -819,21 +965,24 @@ def cloud_puffs(c: VoxelGrid, ctx, n: int, base_y: int = 0):
         cz = D / 2 + zsign[i] * float(rng.uniform(0.0, 0.14)) * D
         cy = base_y + ry * 0.5
         d2 = ((c.X + 0.5 - xs[i]) / r) ** 2 + ((c.Y + 0.5 - cy) / ry) ** 2 + ((c.Z + 0.5 - cz) / rzv) ** 2
-        c.fill((d2 <= 1.0) & (c.Y >= base_y), "snow")
+        c.fill((d2 <= 1.0) & (c.Y >= base_y), "cloud")
 
 
 def build_cloud(g: VoxelGrid, ctx, n: int, side_bevel: bool, q: int = 2):
-    """K_Cloud: flat-bottomed row of stepped spheres on a 1-stud grid, warm shade underneath. Painted with `snow` over a
-    `stone.light` underside, so each island palette tints the shadow (warm grey, slate) from the same mesh."""
+    """K_Cloud: flat-bottomed row of stepped spheres. Roles come from palettes v3: `cloud` body with a `cloud.light` top
+    and a `cloud_grey` underside; variants E and F are the overcast cut (`cloud_grey` body, `cloud_dark` underside)."""
+    var = ctx.params.get("variant", "A")
+    grey = var in ("E", "F")
     c = coarse_grid(g, q=q)
     cloud_puffs(c, ctx, n)
     upscale(c, g, q)
     bevel(g, c, closed=(), vertical=side_bevel, top=True, bottom=False, q=q, bw=q // 2)
+    body, under = ("cloud_grey", "cloud_dark") if grey else ("cloud", "cloud_grey")
     solid = g.solid
-    ymin = 0
-    g.paint(solid & (g.Y < 2), "stone.light")
-    g.paint(solid & (g.Y == 2) & (noise.hash3(g.X, g.Y, g.Z, g.seed + 3) < 0.5), "stone.light")
-    g.patches(g.exposed_top() & g.is_("snow"), "snow.light", scale=8, threshold=0.6, seed=2)
+    g.paint(solid, body)
+    g.paint(solid & (g.Y < 2), under)
+    g.paint(solid & (g.Y == 2) & (noise.hash3(g.X, g.Y, g.Z, g.seed + 3) < 0.5), under)
+    g.patches(g.exposed_top() & g.is_(body), body + ".light", scale=8, threshold=0.6, seed=2)
 
 
 def build_skyrock(g: VoxelGrid, ctx, R: float, Hs: int, hold: int = 3):
@@ -864,3 +1013,168 @@ def build_skyrock(g: VoxelGrid, ctx, R: float, Hs: int, hold: int = 3):
     rock_flecks(g, seed=ctx.seed)
     top_faces_light(g, seed=ctx.seed, chance=0.3)
     grass_flecks(g, seed=ctx.seed)
+
+
+# ---- v2: slopes, cave mouth, rock arch, stepping islets ---------------------------------------------------------------
+SLOPE_BASE = 8  # fine rows: the walkable top of T_Ground_Flat (4 studs); a slope starts flush with it
+
+
+def build_slope(g: VoxelGrid, ctx, rise: int, kind: str):
+    """Grass slope tile 16 x 16 studs. The low edge is flush with the ground tile (4 studs); the surface climbs `rise` studs
+    over 16 (rise 8 is 1:2, rise 4 is 1:4) in 1-stud steps, which the physics collider smooths into a wedge. kind:
+      straight   rises along +Z
+      outer      hill corner: low on -X and -Z, ramps on +X and +Z      h = floor(rise * min(x, z) / 16)
+      inner      valley corner: ramps on -X and -Z, high on +X and +Z   h = floor(rise * max(x, z) / 16)
+    so a corner's ramp edges carry exactly the straight's profile and tiles join. Variant B wobbles the step lines in the
+    interior and scatters stones."""
+    var = ctx.params.get("variant", "A")
+    c = coarse_grid(g)
+    W, Hc, D = c.shape
+    L = W
+    x = np.arange(W)[:, None]
+    z = np.arange(D)[None, :]
+    base = SLOPE_BASE // Q
+    if kind == "straight":
+        a = z + 1 + 0 * x
+    elif kind == "outer":
+        a = np.minimum(x + 1, z + 1)
+    else:
+        a = np.maximum(x + 1, z + 1)
+    a = a.astype(float)
+    if var == "B":
+        rng = np.random.default_rng(ctx.seed)
+        j = np.zeros(W)
+        xx = 2
+        while xx < W - 2:
+            w = int(rng.integers(3, 6))
+            j[xx:xx + w] = rng.integers(-1, 2)
+            xx += w
+        interior = (z >= 1) & (z <= D - 2) & (x >= 1) & (x <= W - 2)
+        a = a + np.where(interior, j[:, None], 0)
+    h = base + np.floor(rise * a / L).astype(int)
+    h = np.clip(h, base, base + rise)
+    Y = np.arange(Hc)[None, :, None]
+    c.fill(Y < h[:, None, :], "soil")
+    c.grass_cap("grass", depth=1, drip=2, drip_chance=0.3, under=("soil",), period=W)
+    upscale(c, g)
+    bevel(g, c, closed=("-x", "+x") if kind == "straight" else ("+x", "+z") if kind == "outer" else ("-x", "-z"),
+          vertical=False, top=True)
+    strata_from_top(g, 2 * (base + rise), [(6, "soil"), (2 * rise + 16, "stone"), (10 ** 4, "rock")], exclude=GRASS, dither=0.75, seed=ctx.seed)
+    g.fill(g.solid & (g.Y < 2) & ~g.is_any(*GRASS), "soil.shade")
+    rock_flecks(g, seed=ctx.seed)
+    seed = ctx.seed % 97
+    top = g.exposed_top() & g.is_("grass")
+    g.patches(top, "grass.light", scale=12, threshold=0.58, seed=seed)
+    g.patches(top, "grass.shade", scale=15, threshold=0.74, seed=seed + 5)
+    g.speckle(top, "grass.light", 0.012, seed=seed + 2)
+    if var == "B":
+        g.speckle(top, "stone", 0.012, seed=seed + 7)
+    else:
+        g.speckle(top, "flower_a", 0.004, seed=seed + 8)
+        g.speckle(top, "flower_b", 0.004, seed=seed + 9)
+
+
+def build_cave_mouth(g: VoxelGrid, ctx, H: int):
+    """A cliff straight with an arched cave mouth cut into the face: a stepped arch of stone voussoirs around a dark
+    recess. Same canonical wall as T_Cliff_Straight, so it joins the straights either side. Variant B is off-centre
+    with fallen rock at the foot."""
+    var = ctx.params.get("variant", "A")
+    depth = WALL_DEPTH[H]
+    P = canonical_faces(H)
+    c = coarse_grid(g)
+    W, Hc, D = c.shape
+    rng = np.random.default_rng(ctx.seed)
+    F = course_faces(W, Hc, ctx.seed, **VARIANT_ROUGH[var])
+    t = Hc - 1 - np.arange(Hc)
+    s = np.arange(D)[None, None, :] >= F[:, t][:, :, None]
+    # the arch: a stepped round-top opening, 7 studs wide and 7 high, 4 studs deep
+    cx = W // 2 if var == "A" else W // 2 - 4
+    half = [3, 3, 3, 3, 3, 2, 2, 1]  # half-width per row above the cliff foot (row 2 upwards), a stepped dome
+    foot = wall_courses(H)[1]
+    cav = np.zeros((W, Hc, D), bool)
+    for i, hw in enumerate(half):
+        y = foot + i
+        if y < Hc - 3:
+            front = 0
+            cav[cx - hw:cx + hw + 1, y, front:D - 1] = True
+    cav &= s
+    frame = np.zeros((W, Hc, D), bool)
+    for i, hw in enumerate(half):
+        y = foot + i
+        frame[cx - hw - 1:cx + hw + 2, y, :] |= True
+    frame[cx - 2:cx + 3, foot + len(half), :] = True
+    frame[cx - 1:cx + 2, foot + len(half) + 1, :] = True
+    frame &= s & ~cav
+    # a low sill step at the mouth
+    c.fill(s & ~cav, "rock")
+    finish_wall(g, c, H, drip=3, chance=0.6, seed=ctx.seed, period=g.W, closed=("+x", "-x", "+z"))
+    up = lambda m: np.repeat(np.repeat(np.repeat(m, Q, 0), Q, 1), Q, 2)
+    fcav = up(cav)
+    # dilate the cavity one fine voxel to find the recess lining
+    d = fcav.copy()
+    for ax in (0, 1, 2):
+        for sh in (-1, 1):
+            d |= np.roll(fcav, sh, axis=ax)
+    ring = d & g.solid
+    g.fill(up(frame) & g.solid & ~g.is_any(*GRASS), "stone")
+    g.speckle(up(frame) & g.is_("stone"), "stone.light", 0.18, seed=3)
+    g.fill(ring, "rock.shade")
+    back = np.roll(fcav, 1, axis=2) & ~fcav & g.solid
+    g.fill(back, "ink")
+    if var == "B":
+        # fallen rocks at the foot, outside the mouth: two chunky blocks sitting on the plinth
+        for bx, bw, bh in ((cx + 5, 3, 2), (cx + 8, 2, 1)):
+            z0 = int(F[min(bx, W - 2), t[foot]]) - 1
+            c2 = np.zeros((W, Hc, D), bool)
+            c2[bx:bx + bw, foot - 1:foot - 1 + bh + 1, max(0, z0 - 1):z0] = False
+        g.speckle(g.exposed_top() & g.is_any("rock", "stone"), "stone.light", 0.1, seed=5)
+
+
+def build_arch_bridge(g: VoxelGrid, ctx):
+    """Natural rock arch: 32 studs long (X), 8 wide, deck 12 studs up (flush with a Cliff_H8 top). Piers 4 studs deep at each
+    end carry a stepped elliptical arch; the deck is grass over 3 studs of rock at the crown, with a hanging fringe and
+    stalactite chips on the soffit. Variant B shifts the crown and ragged-edges the soffit."""
+    var = ctx.params.get("variant", "A")
+    c = coarse_grid(g)
+    W, Hc, D = c.shape
+    rng = np.random.default_rng(ctx.seed)
+    X = np.arange(W)[:, None, None] + 0.5
+    Y = np.arange(Hc)[None, :, None] + 0.5
+    Z = np.arange(D)[None, None, :] + 0.5
+    cx = W / 2 + (0 if var == "A" else -2.0)
+    rx, ry = (11.5, 8.5) if var == "A" else (12.0, 8.0)
+    arch = ((X - cx) / rx) ** 2 + (Y / ry) ** 2 < 1.0
+    solid = np.broadcast_to(~arch, (W, Hc, D)).copy()
+    # slim the deck sides: an irregular outer skin one stud in on the soffit, in runs
+    edge = (Z < 1) | (Z > D - 1)
+    soffit = ~arch & (Y < Hc - 1) & (np.abs(X - cx) < rx + 1)
+    nz = noise.hash3(c.X // 2, 0 * c.Y, c.Z, ctx.seed + 4)
+    solid &= ~(edge & soffit & (nz < 0.45) & (Y > 3))
+    # piers get a splayed foot one stud wider at the base
+    c.fill(solid, "rock")
+    # hanging stalactite chips on the soffit centre
+    for _ in range(4):
+        sx = int(rng.integers(int(cx) - 6, int(cx) + 6))
+        sz = int(rng.integers(1, D - 1))
+        top = int(ry * np.sqrt(max(0.0, 1 - ((sx + 0.5 - cx) / rx) ** 2)))
+        for k in range(int(rng.integers(1, 3))):
+            if 0 <= top - 1 - k < Hc:
+                c.data[sx, top - 1 - k, sz] = c.role("rock")
+    c.grass_cap("grass", depth=1, drip=2, drip_chance=0.5, under=("rock",), period=None)
+    upscale(c, g)
+    bevel(g, c, closed=(), vertical=True, top=True)
+    strata_from_top(g, 2 * Hc, [(4, "soil"), (12, "stone"), (22, "rock"), (40, "stone"), (10 ** 4, "rock.shade")],
+                    seed=ctx.seed, dither=0.8)
+    # soffit shade: undersides read darker
+    und = g.solid & ~np.pad(g.solid, ((0, 0), (1, 0), (0, 0)))[:, :-1, :]
+    g.fill(und & ~g.is_any(*GRASS), "rock.shade")
+    rock_flecks(g, seed=ctx.seed)
+    top_faces_light(g, seed=ctx.seed, chance=0.3)
+    grass_flecks(g, seed=ctx.seed)
+    moss_drips(g, ctx.seed, chance=0.01)
+
+
+def build_islet(g: VoxelGrid, ctx, R: float, Hs: int):
+    """Stepping islet: flat grass top of radius R studs over a short stepped cone, walkable. Same builder as the sky rocks
+    with a squat profile; top surface at fine row 2*Hs."""
+    build_skyrock(g, ctx, R, Hs, hold=2)

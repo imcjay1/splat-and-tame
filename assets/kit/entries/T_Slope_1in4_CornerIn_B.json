@@ -1,0 +1,93 @@
+{
+  "name": "T_Slope_1in4_CornerIn_B",
+  "def": "tools/voxel/defs/T_Slope_1in4_CornerIn.py",
+  "variant": "B",
+  "category": "tile",
+  "tags": [
+    "terrain",
+    "slope",
+    "walkable"
+  ],
+  "island": "any",
+  "palettes": [
+    "meadow",
+    "storm"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    32,
+    16,
+    32
+  ],
+  "footprintStuds": [
+    16.0,
+    8.0,
+    16.0
+  ],
+  "meshSizeStuds": [
+    16.0,
+    8.0,
+    16.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -4.0,
+    -0.0
+  ],
+  "groundY": 8.0,
+  "closedSides": [
+    "-x",
+    "-z"
+  ],
+  "tris": 284,
+  "budget": 900,
+  "overBudget": false,
+  "voxelCount": 12942,
+  "atlas": {
+    "width": 512,
+    "height": 256,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "T_Slope_1in4_CornerIn_B",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 284,
+      "size": [
+        16.0,
+        8.0,
+        16.0
+      ],
+      "centre": [
+        0.0,
+        4.0,
+        0.0
+      ],
+      "transparency": 0.0,
+      "colour": null
+    }
+  ],
+  "geometryHash": "9cd534ca63f8f4ec",
+  "textureHash": {
+    "meadow": "0a24a5c00c92ef46",
+    "storm": "b5fa1695d68ebc01"
+  },
+  "files": {
+    "glb": "assets/kit/meshes/T_Slope_1in4_CornerIn_B.glb",
+    "texture:meadow": "assets/kit/textures/T_Slope_1in4_CornerIn_B__meadow.png",
+    "preview:meadow": "assets/kit/previews/T_Slope_1in4_CornerIn_B__meadow.png",
+    "texture:storm": "assets/kit/textures/T_Slope_1in4_CornerIn_B__storm.png",
+    "preview:storm": "assets/kit/previews/T_Slope_1in4_CornerIn_B__storm.png"
+  },
+  "timings": {
+    "build": 0.003,
+    "mesh": 0.019,
+    "bake": 0.133,
+    "render": 2.263
+  },
+  "roblox": {
+    "model": null,
+    "textures": {}
+  }
+}

@@ -17,12 +17,12 @@
   "voxelSize": 0.5,
   "voxels": [
     32,
-    8,
+    9,
     32
   ],
   "footprintStuds": [
     16.0,
-    4.0,
+    4.5,
     16.0
   ],
   "meshSizeStuds": [
@@ -42,12 +42,12 @@
     "+z",
     "-z"
   ],
-  "tris": 34,
+  "tris": 4,
   "budget": 500,
   "overBudget": false,
-  "voxelCount": 8171,
+  "voxelCount": 8192,
   "atlas": {
-    "width": 256,
+    "width": 512,
     "height": 256,
     "texelsPerVoxel": 4
   },
@@ -56,7 +56,7 @@
       "name": "T_Ground_Flat_C",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 34,
+      "tris": 4,
       "size": [
         16.0,
         4.0,
@@ -71,10 +71,10 @@
       "colour": null
     }
   ],
-  "geometryHash": "df6eff5419f416e1",
+  "geometryHash": "8882e0f6f48c5071",
   "textureHash": {
-    "meadow": "3d1f0475b0b010c6",
-    "storm": "9fde87d0dcdcb728"
+    "meadow": "ad2fe7f1d1cbc008",
+    "storm": "d26112a8a83165f5"
   },
   "files": {
     "glb": "assets/kit/meshes/T_Ground_Flat_C.glb",
@@ -85,9 +85,9 @@
   },
   "timings": {
     "build": 0.002,
-    "mesh": 0.026,
-    "bake": 0.051,
-    "render": 2.05
+    "mesh": 0.006,
+    "bake": 0.024,
+    "render": 0.833
   },
   "roblox": {
     "model": null,

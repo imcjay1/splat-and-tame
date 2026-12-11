@@ -1,0 +1,91 @@
+{
+  "name": "T_Islet_Step_M_A",
+  "def": "tools/voxel/defs/T_Islet_Step_M.py",
+  "variant": "A",
+  "category": "rock",
+  "tags": [
+    "terrain",
+    "islet",
+    "walkable",
+    "sky"
+  ],
+  "island": "any",
+  "palettes": [
+    "meadow",
+    "storm"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    28,
+    20,
+    28
+  ],
+  "footprintStuds": [
+    14.0,
+    10.0,
+    14.0
+  ],
+  "meshSizeStuds": [
+    12.0,
+    10.0,
+    12.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -5.0,
+    -0.0
+  ],
+  "groundY": 10.0,
+  "closedSides": [],
+  "tris": 432,
+  "budget": 700,
+  "overBudget": false,
+  "voxelCount": 4400,
+  "atlas": {
+    "width": 256,
+    "height": 256,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "T_Islet_Step_M_A",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 432,
+      "size": [
+        12.0,
+        10.0,
+        12.0
+      ],
+      "centre": [
+        0.0,
+        5.0,
+        0.0
+      ],
+      "transparency": 0.0,
+      "colour": null
+    }
+  ],
+  "geometryHash": "7b2557a76f3872c0",
+  "textureHash": {
+    "meadow": "30a718d0a458b06a",
+    "storm": "500abd811bf4f59b"
+  },
+  "files": {
+    "glb": "assets/kit/meshes/T_Islet_Step_M_A.glb",
+    "texture:meadow": "assets/kit/textures/T_Islet_Step_M_A__meadow.png",
+    "preview:meadow": "assets/kit/previews/T_Islet_Step_M_A__meadow.png",
+    "texture:storm": "assets/kit/textures/T_Islet_Step_M_A__storm.png",
+    "preview:storm": "assets/kit/previews/T_Islet_Step_M_A__storm.png"
+  },
+  "timings": {
+    "build": 0.003,
+    "mesh": 0.014,
+    "bake": 0.125,
+    "render": 1.69
+  },
+  "roblox": {
+    "model": null,
+    "textures": {}
+  }
+}
