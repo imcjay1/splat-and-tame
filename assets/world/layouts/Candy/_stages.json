@@ -1,0 +1,382 @@
+{
+ "island": "Candy",
+ "massif": [
+  [
+   1,
+   1
+  ],
+  [
+   1,
+   2
+  ],
+  [
+   1,
+   3
+  ],
+  [
+   2,
+   3
+  ]
+ ],
+ "theme": {
+  "XL": [
+   "C_CottonCandyTree_L_A",
+   "C_CottonCandyTree_L_B",
+   "C_Lollipop_L_A",
+   "C_Lollipop_L_B",
+   "C_CandyCane_L_A"
+  ],
+  "L": [
+   "C_CottonCandyTree_M_A",
+   "C_Lollipop_M_A",
+   "C_CandyCane_M_A",
+   "C_ChocolateRock_L_A",
+   "C_MarshmallowStack_A"
+  ],
+  "M": [
+   "C_GumdropBush_M_A",
+   "C_GumdropBush_M_B",
+   "C_JellyCube_M_A",
+   "C_WaferBlock_A",
+   "C_ChocolateRock_M_A"
+  ],
+  "S": [
+   "C_SprinkleScatter_A",
+   "C_ChocolateRock_S_A",
+   "C_GumdropBush_S_A"
+  ],
+  "ground": [
+   "T_Ground_Flat_A",
+   "T_Ground_Flat_B",
+   "T_Ground_Flat_C",
+   "T_Ground_Flat_D"
+  ],
+  "edge": [
+   "T_Ground_Edge_Straight_A",
+   "T_Ground_Edge_Straight_B"
+  ],
+  "gate": "G_GateArch_Meadow",
+  "outpost": "C_CupcakeHouse_House_A",
+  "setPiece": "C_TaffyMachine_A"
+ },
+ "stages": {
+  "Candy_01": {
+   "order": 21,
+   "cell": [
+    2,
+    4
+   ],
+   "floorY": 0,
+   "palette": "Candy_A",
+   "prev": null,
+   "next": "Candy_02",
+   "outpost": true,
+   "entryEdge": "S",
+   "alpha": false,
+   "theme": {
+    "stairs": "T_Ramp_Stairs_H5_A"
+   }
+  },
+  "Candy_02": {
+   "order": 22,
+   "cell": [
+    1,
+    4
+   ],
+   "floorY": 5,
+   "palette": "Candy_Ab",
+   "prev": "Candy_01",
+   "next": "Candy_03",
+   "outpost": false,
+   "alpha": false,
+   "theme": {
+    "stairs": "T_Ramp_Stairs_H5_A"
+   }
+  },
+  "Candy_03": {
+   "order": 23,
+   "cell": [
+    0,
+    4
+   ],
+   "floorY": 10,
+   "palette": "Candy_A",
+   "prev": "Candy_02",
+   "next": "Candy_04",
+   "outpost": false,
+   "alpha": false,
+   "theme": {
+    "stairs": "T_Ramp_Stairs_H5_A"
+   }
+  },
+  "Candy_04": {
+   "order": 24,
+   "cell": [
+    0,
+    3
+   ],
+   "floorY": 15,
+   "palette": "Candy_Ab",
+   "prev": "Candy_03",
+   "next": "Candy_05",
+   "outpost": false,
+   "alpha": false,
+   "theme": {
+    "stairs": "T_Ramp_Stairs_H5_A"
+   }
+  },
+  "Candy_05": {
+   "order": 25,
+   "cell": [
+    0,
+    2
+   ],
+   "floorY": 20,
+   "palette": "Candy_B",
+   "prev": "Candy_04",
+   "next": "Candy_06",
+   "outpost": true,
+   "alpha": false,
+   "theme": {
+    "stairs": "T_Ramp_Stairs_H5_A"
+   }
+  },
+  "Candy_06": {
+   "order": 26,
+   "cell": [
+    0,
+    1
+   ],
+   "floorY": 25,
+   "palette": "Candy_Bb",
+   "prev": "Candy_05",
+   "next": "Candy_07",
+   "outpost": false,
+   "alpha": false,
+   "theme": {
+    "stairs": "T_Ramp_Stairs_H5_A"
+   }
+  },
+  "Candy_07": {
+   "order": 27,
+   "cell": [
+    0,
+    0
+   ],
+   "floorY": 30,
+   "palette": "Candy_B",
+   "prev": "Candy_06",
+   "next": "Candy_08",
+   "outpost": false,
+   "alpha": false,
+   "theme": {
+    "stairs": "T_Ramp_Stairs_H5_A"
+   }
+  },
+  "Candy_08": {
+   "order": 28,
+   "cell": [
+    1,
+    0
+   ],
+   "floorY": 35,
+   "palette": "Candy_Bb",
+   "prev": "Candy_07",
+   "next": "Candy_09",
+   "outpost": false,
+   "alpha": false,
+   "theme": {
+    "stairs": "T_Ramp_Stairs_H5_A"
+   }
+  },
+  "Candy_09": {
+   "order": 29,
+   "cell": [
+    2,
+    0
+   ],
+   "floorY": 40,
+   "palette": "Candy_C",
+   "prev": "Candy_08",
+   "next": "Candy_10",
+   "outpost": false,
+   "alpha": false,
+   "theme": {
+    "stairs": "T_Ramp_Stairs_H5_A"
+   }
+  },
+  "Candy_10": {
+   "order": 30,
+   "cell": [
+    3,
+    0
+   ],
+   "floorY": 45,
+   "palette": "Candy_Cb",
+   "prev": "Candy_09",
+   "next": "Candy_11",
+   "outpost": true,
+   "alpha": true,
+   "theme": {
+    "stairs": "T_Ramp_Stairs_H5_A"
+   }
+  },
+  "Candy_11": {
+   "order": 31,
+   "cell": [
+    4,
+    0
+   ],
+   "floorY": 50,
+   "palette": "Candy_C",
+   "prev": "Candy_10",
+   "next": "Candy_12",
+   "outpost": false,
+   "alpha": false,
+   "theme": {
+    "stairs": "T_Ramp_Stairs_H5_A"
+   }
+  },
+  "Candy_12": {
+   "order": 32,
+   "cell": [
+    4,
+    1
+   ],
+   "floorY": 55,
+   "palette": "Candy_Cb",
+   "prev": "Candy_11",
+   "next": "Candy_13",
+   "outpost": false,
+   "alpha": false,
+   "theme": {
+    "stairs": "T_Ramp_Stairs_H5_A"
+   }
+  },
+  "Candy_13": {
+   "order": 33,
+   "cell": [
+    4,
+    2
+   ],
+   "floorY": 60,
+   "palette": "Candy_D",
+   "prev": "Candy_12",
+   "next": "Candy_14",
+   "outpost": false,
+   "alpha": false,
+   "theme": {
+    "stairs": "T_Ramp_Stairs_H5_A"
+   }
+  },
+  "Candy_14": {
+   "order": 34,
+   "cell": [
+    4,
+    3
+   ],
+   "floorY": 65,
+   "palette": "Candy_Db",
+   "prev": "Candy_13",
+   "next": "Candy_15",
+   "outpost": false,
+   "alpha": false,
+   "theme": {
+    "stairs": "T_Ramp_Stairs_H5_A"
+   }
+  },
+  "Candy_15": {
+   "order": 35,
+   "cell": [
+    4,
+    4
+   ],
+   "floorY": 70,
+   "palette": "Candy_D",
+   "prev": "Candy_14",
+   "next": "Candy_16",
+   "outpost": true,
+   "alpha": false,
+   "theme": {
+    "stairs": "T_Ramp_Stairs_H5_A"
+   }
+  },
+  "Candy_16": {
+   "order": 36,
+   "cell": [
+    3,
+    4
+   ],
+   "floorY": 75,
+   "palette": "Candy_Db",
+   "prev": "Candy_15",
+   "next": "Candy_17",
+   "outpost": false,
+   "alpha": false,
+   "theme": {
+    "stairs": "T_Ramp_Stairs_H15_A"
+   }
+  },
+  "Candy_17": {
+   "order": 37,
+   "cell": [
+    3,
+    3
+   ],
+   "floorY": 90,
+   "palette": "Candy_E",
+   "prev": "Candy_16",
+   "next": "Candy_18",
+   "outpost": false,
+   "alpha": false,
+   "theme": {
+    "stairs": "T_Ramp_Stairs_H10_A"
+   }
+  },
+  "Candy_18": {
+   "order": 38,
+   "cell": [
+    3,
+    2
+   ],
+   "floorY": 100,
+   "palette": "Candy_Eb",
+   "prev": "Candy_17",
+   "next": "Candy_19",
+   "outpost": false,
+   "alpha": false,
+   "theme": {
+    "stairs": "T_Ramp_Stairs_H10_A"
+   }
+  },
+  "Candy_19": {
+   "order": 39,
+   "cell": [
+    3,
+    1
+   ],
+   "floorY": 110,
+   "palette": "Candy_E",
+   "prev": "Candy_18",
+   "next": "Candy_20",
+   "outpost": false,
+   "alpha": false,
+   "theme": {
+    "stairs": "T_Ramp_Stairs_H15_A"
+   }
+  },
+  "Candy_20": {
+   "order": 40,
+   "cell": [
+    2,
+    1
+   ],
+   "floorY": 125,
+   "palette": "Candy_Eb",
+   "prev": "Candy_19",
+   "next": null,
+   "outpost": true,
+   "alpha": true
+  }
+ }
+}
