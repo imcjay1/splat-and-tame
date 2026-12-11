@@ -673,7 +673,7 @@ Files (all D):
 - Test: `tests/creatures_ambient.spec.luau` (named for the owning role).
 
 Runtime:
-- One invisible anchored Part `AmbientBox` (60 x 30 x 60 studs) follows the camera, positioned at the camera plus 12 studs up, every 0.1 s. Its emitters use `Shape = Box` and `ShapeStyle = Volume`.
+- One invisible anchored Part `AmbientBox` (60 x 30 x 48 studs, depth along the camera's flat heading) follows the camera every 0.1 s, 12 studs up and centred 30 studs ahead along the heading, so its nearest face is 6 studs from the camera and no particle spawns on the lens (`AmbientModel.spawnCentre`). Its emitters use `Shape = Box` and `ShapeStyle = Volume`.
 - Island detection: the camera is inside the expanded bounding box (+40 studs) of `Workspace.Islands.<Id>`, checked every 0.5 s. Outside every island means Home.
 - Changing island crossfades the rates: the old emitters go to 0 and the new ones to target over 2.0 s.
 
@@ -682,8 +682,8 @@ Runtime:
 | Home | pollen: `glow_soft` 0xFFF3B0, size 0.15 to 0.3, life 5 to 8, speed 0.3, LightEmission 0.5 | 4 / 6 / 8 |
 | Meadow | petals: `amb_petal`, colours 0xFFC09A, 0xFFE9A0, 0xFFFFFF (ColorSequence picks per particle via 3 emitters or a stepped sequence), size 0.35 to 0.6, life 6 to 9, speed 1 to 2, Acceleration (0.6, -0.5, 0.3), Rotation 0 to 360, RotSpeed -90 to 90, plus Meadow pollen as Home | petals 6 / 10 / 14; pollen 4 / 6 / 8 |
 | Candy | sprinkles: `amb_sprinkle`, colours 0xFF8FC7, 0x8FF0D0, 0xFFF1A8, 0x9AD8FF, size 0.25 to 0.4, life 4 to 6, Acceleration (0, -3, 0), RotSpeed -180 to 180; twinkles: `sparkle_4pt` white, size 0.3 to 0, life 0.6, LightEmission 1 | sprinkles 10 / 16 / 22; twinkles 2 / 3 / 4 |
-| Crystal | snow: `amb_snowflake` 0xF4F8FF, LightEmission 0.3, size 0.2 to 0.45, life 6 to 9, speed 1.5, Acceleration (0.3, -1.2, 0), RotSpeed -45 to 45; ice glints: `sparkle_4pt` 0xC9B6FF, LightEmission 1, size 0.5 to 0, life 0.5 | snow 14 / 22 / 30; glints 2 / 3 / 4 |
-| Storm | rain: `amb_rain_streak` 0x9CB6D0, Transparency 0.45, size 0.08 (width; Orientation VelocityParallel, Squash -3 so it stretches), speed 60 to 70 down with a slight wind (Acceleration (4, 0, 0)), life 0.55; lightning (below) | rain 60 / 100 / 160 (lowEffects 25) |
+| Crystal | snow: `amb_snowflake` 0x8FBFF5 (cool blue, so it shows on Crystal's pale floor), LightEmission 0, size 0.25 to 0.5, life 6 to 9, speed 1.5, Acceleration (0.3, -1.2, 0), RotSpeed -45 to 45; ice glints: `sparkle_4pt` 0xC9B6FF, LightEmission 1, size 0.5 to 0, life 0.5 | snow 14 / 22 / 30; glints 2 / 3 / 4 |
+| Storm | rain: `amb_rain_streak` 0x9CB6D0, Transparency 0.4, size 0.2 (Orientation VelocityParallel, Squash +3: in Roblox a POSITIVE Squash makes a particle narrower and taller, a negative one wider and shorter, so rain needs a positive value to stretch into a streak), speed 60 to 70 down with a slight wind (Acceleration (4, 0, 0)), life 0.55; lightning (below) | rain 60 / 100 / 160 (lowEffects 25) |
 
 Storm lightning:
 - The interval is random 6 to 14 s while the camera is on Storm (`AmbientModel.nextStrike(rng)`).

@@ -112,6 +112,33 @@ function AmbientModel.fitBudget(rates: { [string]: number }, budget: number): { 
 	return out
 end
 
+---------------------------------------------------------------- spawn volume and rain shape
+-- The ambient box used to sit on the camera, so a petal could spawn a stud from the lens and blur a quarter of the
+-- screen (QA 11 Dec retest 2 issue 11). It now sits ahead of the camera, starting MIN_SPAWN_DIST studs away along the
+-- camera's flat heading, so no particle is born nearer than that. `prevHx, prevHz` is the last heading, kept when
+-- the camera looks straight up or down and its flat heading is undefined. Returns centre x, y, z and the heading.
+AmbientModel.MIN_SPAWN_DIST = 6
+AmbientModel.BOX_HALF_DEPTH = 24
+
+function AmbientModel.spawnCentre(cx: number, cy: number, cz: number, lookX: number, lookZ: number, prevHx: number, prevHz: number, up: number): (number, number, number, number, number)
+	local len = math.sqrt(lookX * lookX + lookZ * lookZ)
+	local hx, hz
+	if len >= 0.2 then
+		hx, hz = lookX / len, lookZ / len
+	elseif prevHx ~= 0 or prevHz ~= 0 then
+		hx, hz = prevHx, prevHz
+	else
+		hx, hz = 0, -1
+	end
+	local d = AmbientModel.MIN_SPAWN_DIST + AmbientModel.BOX_HALF_DEPTH
+	return cx + hx * d, cy + up, cz + hz * d, hx, hz
+end
+
+-- Storm rain streak. Roblox ParticleEmitter.Squash: a NEGATIVE value makes a particle wider and shorter, a POSITIVE one
+-- narrower and taller. Rain needs thin tall streaks, so Squash is positive (the first build used -3 and drew
+-- 0.08 stud flat blips that nobody could see, QA 11 Dec retest 2 issue 4).
+AmbientModel.RAIN = { size = 0.2, squash = 3, transparency = 0.4 }
+
 ---------------------------------------------------------------- crossfade
 -- Moves each island weight towards 1 for the active island and 0 for the rest, taking `fade` seconds for a
 -- full change (spec: 2.0 s). Mutates and returns the table.
