@@ -23,6 +23,12 @@ Island file, after normalise_island():
   massif[]  island-local pieces streamed as one Atomic chunk per 128-stud cell (massif blocks and crowns)
   chunks[]  {id, origin (island-local, cell centre at baseY), palette, pieces (chunk-local), collision (chunk-local)}:
             built like a stage without a StageZone
+Hub file (assets/world/layouts/Hub/hub.json), after normalise_hub(): hub, palette, pieces[] (plaza art, hub-local =
+  world), collision[], functional {portals[], eggShop {p, yaw, eggStands[] {slot, p, yaw}}, leaderboard, flockRing,
+  puffBridge, fallBarriers[]}, shell[], plots {PlotN: {centre, yaw, spawn, dailyGift, rebirth, index, pen,
+  startSpawnZone, stands[] {slot, p, yaw, kit, upgradeId?}, pieces[] (that plot's art, hub-local)}}
+Every piece may carry its own `palette` (a PaletteId such as Meadow_B); without one it takes its stage, chunk, island
+or hub palette. placements() lists the (KitId, palette) pairs that result: build bakes them, upload sends them.
 """
 from __future__ import annotations
 
@@ -95,6 +101,27 @@ def _piece(pc: dict) -> dict:
     return q
 
 
+def _split_gap(fb: dict) -> list[dict]:
+    """A fall barrier with gap {x: [a, b]} or {z: [a, b]} (a bridge passes) as the one or two boxes either side."""
+    gap = fb.get("gap")
+    if not gap:
+        return [fb]
+    out = []
+    for axis, i in (("x", 0), ("z", 2)):
+        if axis in gap:
+            a, b = sorted(gap[axis])
+            lo, hi = fb["c"][i] - fb["s"][i] / 2, fb["c"][i] + fb["s"][i] / 2
+            for s0, s1 in ((lo, min(a, hi)), (max(b, lo), hi)):
+                if s1 - s0 > 0.01:
+                    c, sz = list(fb["c"]), list(fb["s"])
+                    c[i], sz[i] = (s0 + s1) / 2, s1 - s0
+                    q = {k: v for k, v in fb.items() if k != "gap"}
+                    q["c"], q["s"] = c, sz
+                    out.append(q)
+            return out
+    return [{k: v for k, v in fb.items() if k != "gap"}]
+
+
 def _functional(f: dict) -> dict:
     f = dict(f or {})
     for old, new in ALIASES.items():
@@ -115,6 +142,8 @@ def _functional(f: dict) -> dict:
         pads.append(b)
     if pads:
         f["bouncePads"] = pads
+    if f.get("fallBarriers"):
+        f["fallBarriers"] = [b for fb in f["fallBarriers"] for b in _split_gap(fb)]
     for k in ("stands", "spawnZones", "bouncePads", "fallBarriers"):
         if f.get(k) is None:
             f.pop(k, None)
@@ -205,6 +234,70 @@ def load_island(island: str) -> tuple[dict, dict]:
     isl = normalise_island(raw_isl, stages)
     isl["island"] = isl["island"] or island
     return isl, stages
+
+
+def normalise_hub(H: dict) -> dict:
+    """Canonical hub file (see module note): plot pieces (field `plot`) move under their plot."""
+    f = dict(H.get("functional") or {})
+    out = {"hub": H.get("hubId") or "Hub", "palette": H.get("palette") or "Hub", "pieces": [], "plots": {},
+           "collision": [slab(c) for c in (H.get("collision") or [])]
+                        + [slab(c) for c in (H.get("collisionSlabs") or [])]
+                        + [slab(c) for c in (f.pop("collisionSlabs", None) or [])],
+           "shell": []}
+    plots = f.pop("plots", None) or {}
+    out["functional"] = _functional(f)
+    for pid, pl in sorted(plots.items()):
+        q = copy.deepcopy(pl)
+        q["plotId"] = q.get("plotId") or pid
+        q["pieces"] = []
+        out["plots"][pid] = q
+    for pc in H.get("pieces") or []:
+        q = _piece(pc)
+        pid = pc.get("plot")
+        if pid and pid in out["plots"]:
+            out["plots"][pid]["pieces"].append(q)
+        else:
+            out["pieces"].append(q)
+    sh = H.get("shell")
+    for pc in (sh.get("pieces") if isinstance(sh, dict) else sh) or []:
+        q = _piece(pc)
+        q["solid"], q["boxes"] = False, False
+        out["shell"].append(q)
+    return out
+
+
+def load_hub() -> dict | None:
+    p = os.path.join(LAYOUTS, "Hub", "hub.json")
+    return normalise_hub(json.load(open(p))) if os.path.exists(p) else None
+
+
+def placements(path: str) -> list[tuple[str, str]]:
+    """(KitId, palette) for every piece a layout file places, the palette lower-case: the piece's own `palette`, else
+    its chunk's, else the file's (a stage's palette; _island.json: the island palette or the first stage's; hub.json:
+    the hub palette). Landmark-assembly pieces are left out (the assembly bakes its own palette)."""
+    raw = json.load(open(path))
+    base = str(raw.get("palette") or "")
+    name = os.path.basename(path)
+    if not base and name == "_island.json":
+        first = os.path.join(os.path.dirname(path), f"{os.path.basename(os.path.dirname(path))}_01.json")
+        base = str(json.load(open(first)).get("palette") or "") if os.path.exists(first) else ""
+    out = []
+
+    def add(pcs, pal):
+        for pc in pcs or []:
+            if isinstance(pc, dict) and pc.get("kit") and not (pc.get("skipBuild") or pc.get("landmarkAssembly")
+                                                               or pc.get("role") == "landmarkAssembly"):
+                out.append((pc["kit"], str(pc.get("palette") or pal or "").lower()))
+
+    add(raw.get("pieces"), base)
+    sh = raw.get("shell")
+    if isinstance(sh, dict):
+        add(sh.get("pieces"), sh.get("palette") or base)
+    elif isinstance(sh, list):
+        add(sh, base)
+    for ch in raw.get("chunks") or []:
+        add(ch.get("pieces"), ch.get("palette") or base)
+    return [(k, p) for k, p in out if p]
 
 
 def islands() -> list[str]:

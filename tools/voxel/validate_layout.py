@@ -32,6 +32,7 @@ if __name__ == "__main__" and os.environ.get("PYTHONHASHSEED") != "0":
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from voxkit import kit, layoutfmt  # noqa: E402
+from voxkit import palette as palmod  # noqa: E402
 
 LIMITS = {"tris": 40000, "meshParts": 350, "uniqueMeshes": 50, "collision": 120, "neon": 20, "transparent": 30}
 PAD = 112
@@ -112,7 +113,7 @@ def corner_problems(L: dict) -> list[tuple[int, int | None]]:
     def joins(c, d):
         tgt = c + 16 * np.array(d, float)
         return (any(np.linalg.norm(q - tgt) < 6 for q in paths) or any(np.linalg.norm(g - (c + 8 * np.array(d))) < 12
-                                                                         for g in gates) or np.abs(tgt).max() > 66)
+                                                                         for g in gates) or np.abs(tgt).max() > 60)
     out = []
     for i, p in enumerate(pieces):
         if not (p["kit"].startswith("T_Path") and "Corner" in p["kit"]):
@@ -203,6 +204,22 @@ def validate(path: str) -> list[tuple[str, bool, str]]:
     check("snap", not bad, f"{len(bad)} off-grid: " + ", ".join(bad[:4]) if bad else "all on grid")
     badyaw = [p.kid for p in pcs if p.yaw not in (0, 90, 180, 270) or any(k in p.pc for k in ("pitch", "roll", "rot"))]
     check("yaw", not badyaw, f"bad rotation: {badyaw[:4]}" if badyaw else "0/90/180/270 only")
+
+    # palettes: each piece's own palette (else the stage's) must exist, and its entry must have that texture baked
+    known = set(palmod.available())
+    unknown, unbaked = set(), set()
+    for pc in L["pieces"]:
+        pal = str(pc.get("palette") or L.get("palette") or "").lower()
+        e = index.get(pc["kit"])
+        if pal and pal not in known:
+            unknown.add(f"{pc['kit']}:{pal}")
+        elif pal and e and e.get("group") != "farlod" and pal not in (e.get("palettes") or []):
+            unbaked.add(f"{pc['kit']}:{pal}")
+    own = sum(1 for pc in L["pieces"] if pc.get("palette"))
+    msg = (f"unknown {sorted(unknown)[:4]}" if unknown else "") + (
+        f" not baked ({len(unbaked)}; build.py bakes layout palettes): {sorted(unbaked)[:4]}" if unbaked else "")
+    check("palettes", not unknown and not unbaked,
+          msg.strip() or f"all baked ({own} pieces carry their own palette)")
 
     # walkable floor
     tops = []

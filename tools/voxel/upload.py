@@ -35,6 +35,7 @@ if __name__ == "__main__" and os.environ.get("PYTHONHASHSEED") != "0":
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from voxkit import kit  # noqa: E402
+from voxkit import layoutfmt  # noqa: E402
 
 USER_ID = "442654982"
 STAGE = "/mnt/user-data/outputs/kit_upload"
@@ -71,16 +72,12 @@ def layout_selection(paths) -> tuple[set[str], set[str], set[tuple[str, str]]]:
     for f in files:
         lay = json.load(open(f))
         island = str(lay.get("island") or lay.get("stageId", "")).split("_")[0]
-        pal = str(lay.get("palette") or "").lower()
-        if not pal and os.path.basename(f) == "_island.json":
-            first = os.path.join(os.path.dirname(f), f"{island}_01.json")
-            pal = str(json.load(open(first)).get("palette") or "").lower() if os.path.exists(first) else ""
-        placed = {pc["kit"] for pc in lay.get("pieces", []) if isinstance(pc, dict) and pc.get("kit")}
-        kids |= placed
-        if pal:
-            pals.add(pal)
-            pairs |= {(k, pal) for k in placed}
-        islands.add(island.lower())
+        placed = layoutfmt.placements(f)  # each piece's own palette, else its chunk's or the file's
+        kids |= {k for k, _ in placed}
+        pals |= {p for _, p in placed}
+        pairs |= set(placed)
+        if island:
+            islands.add(island.lower())
         if island:
             far = f"FarLod_{island[0].upper()}{island[1:]}"  # build.py farlod: the island's far LOD and its texture
             kids.add(far)

@@ -114,8 +114,8 @@ shared and 274 unique, and the kit is 1.5 times its unique triangle count. Stage
 `layoutgen.py` hold fewer props for the same 40k.
 
 Every build also bakes each piece for every palette the committed layouts place it with (`bakeLayoutPalettes`,
-scanned from `assets/world/layouts/`), so unique pieces always have their stage's texture; `build.py --all` writes
-every palette's atlas.
+scanned from `assets/world/layouts/` by `layoutfmt.placements()`: a piece's own `palette`, else its chunk's or its
+file's), so unique pieces always have their stage's or area's texture; `build.py --all` writes every palette's atlas.
 
 ## Upload (one upload agent, batches of up to 50)
 
@@ -175,8 +175,8 @@ SmoothPlastic, `variants` holds only the primary palette, `collision` is a flat 
 
 `BuildStages` (Edit mode command tool; header comment lists the calls): `buildStage(id)` rebuilds one stage,
 `buildIsland(island)` every stage plus Shell, Landmark and FarLod, `buildShell`, `buildLandmark`, `buildFarLod`,
-`buildAll`, `swapPlaceholders()` after an upload batch, `clearStage`/`clearIsland` (only what it built, attribute
-`BuiltBy = "BuildStages"`), `setStreaming()`. Output follows `src/Shared/Contracts/World.luau`:
+`buildAll`, `buildHub`/`clearHub`, `swapPlaceholders()` after an upload batch, `clearStage`/`clearIsland` (only what
+it built, attribute `BuiltBy = "BuildStages"`), `setStreaming()`. Output follows `src/Shared/Contracts/World.luau`:
 - `Islands.<Island>.Stages.<StageId>` (attributes StageId, Order, IslandId, Palette): `Art` (quadrant Models NW,
   NE, SW, SE, Atomic; a piece outside the cell goes to the quadrant on its side), `Collision` (merged manifest boxes
   of pieces with `boxes`, the layout's `collision` list, fall barriers) and `Functional` (Persistent: StageZone,
@@ -188,6 +188,17 @@ SmoothPlastic, `variants` holds only the primary palette, `collision` is a flat 
   like a stage without a StageZone.
 - `Islands.<Island>.Landmark` (Atomic) and `LandmarkFar` (Persistent) from the landmark assembly.
 - `Islands.<Island>.FarLod` (Persistent, tag IslandFarLod, attribute IslandId): see "Island far LOD".
+- `Workspace.Hub` (`buildHub`, from `Kit.Layouts.Hub`; hub-local = world): `Art` quadrants (Atomic), `Collision`
+  (collisionSlabs, fall barriers split at the Puff Bridge gap), `Underside` (Persistent) and `Functional`
+  (Persistent): `Portals.Portal_<Island>` (arch + `Pad` 10 x 17 x 2 in the passage, tag IslandGate, IslandId: the
+  Travel.luau gate), `EggShop` (shop art + `EggSlot1..4` Models, tag EggStand, Slot, with a Prompt anchor part),
+  `Leaderboard` (attribute Board = HighestStage), `Fountain` with `FlockRing` (Radius), `PuffBridge` (ToStage).
+- `Workspace.Plots.Plot1..8` (`buildHub`), per World.PlotParts: `Art.Plot` (Atomic), `Spawn` (SpawnLocation on the
+  pad top, Neutral, invisible), `Pen` (invisible, top at the pen floor), `StartSpawnZone`, `Stands` (one Model per
+  stand, named `<UpgradeId>Stand`, tag UpgradeStand, attributes UpgradeId, Slot, Kit; the kit piece inside),
+  `DailyGift`, `Rebirth`, `Index` (tags DailyGiftChest, RebirthStand, IndexBoard; art + Prompt anchor). A stand's
+  UpgradeId is the layout's `upgradeId`, else by distance to the spawn pad in `Config.Upgrades` standOrder (nearest
+  = 1). An existing PlotN that BuildStages did not build (the legacy grey-box plots) is skipped with a warning.
 It yields every 20 pieces and returns per-stage budget counts.
 
 ### Island far LOD
@@ -199,7 +210,7 @@ cells (4 studs, doubling to 8, 16, 32 until the mesh is within the triangle targ
 quads, closes every drop with a skirt (24 studs at the edges), and bakes one texture (top colours, plus a shaded copy
 for the walls). It writes the kit entry `FarLod_<Island>` (island-local, anchor = the island origin, unique texture
 in the island's first palette), so the manifest, `upload.py` (a `--layouts` batch includes it) and KitLoader treat it
-like any piece. Re-run it after layout changes. Today: Candy 5,668 tris, Crystal 3,498, Meadow 4,482, Storm 3,960, all
+like any piece. Re-run it after layout changes. Today: Candy 5,676 tris, Crystal 3,498, Meadow 4,776, Storm 3,960, all
 at 16-stud cells.
 
 Client swap (World systems, `src/Client/World`; the same shape as the landmark far swap): for each island, show
@@ -224,7 +235,7 @@ magenta in previews. Then hand pass, `validate_layout.py`, `preview.py --stage`.
 ### Layout format (the single reference)
 
 Every island's layouts go through one normaliser, `voxkit/layoutfmt.py` (`normalise`, `normalise_island`,
-`load_island`), used by `validate_layout.py`, `preview.py`, `build.py farlod` and the Studio layout modules that
+`load_island`, `normalise_hub`, `placements`), used by `validate_layout.py`, `preview.py`, `build.py farlod` and the Studio layout modules that
 BuildStages reads. The table lists what a layout may say; "becomes" is the normalised form. Layout builders can keep
 the spelling they used in v1: the aliases are accepted, but new files should use the normalised names.
 
@@ -236,6 +247,7 @@ Stage files `assets/world/layouts/<Island>/<StageId>.json`. Stage-local studs: o
 | --- | --- |
 | `stageId`, `name`, `palette`, `cell` [col, row], `floorY`, `generator`, `notes` | as world_spec 7.3 (`palette` as in Config, e.g. `Meadow_Ab`) |
 | `pieces[]` | `{kit, p, yaw, solid, class}` plus optional `role`, `est` [w, h, d], `palette`, `colliderInLayout`, `skipBuild`, `landmarkAssembly`, `assembly`, and free flags (`terrace`, `rim`, `bluff`, `inlay`, `water`, `fringe`, `note`) |
+| `pieces[].palette` | optional PaletteId (Config spelling, e.g. `Meadow_B`) for this piece only, in any file (stage, `_island.json` pieces, shell, chunks, hub): area colours on shell parts, a neighbour's colours on a border. Without it a piece takes its chunk's, stage's, island's or hub's palette. Build bakes every (KitId, palette) pair the layouts place, `upload.py --layouts` sends them, `validate_layout.py` checks them (`palettes`) |
 | `pieces[].solid` | false: the piece takes no manifest collision boxes. Normalised `boxes` = solid and not `colliderInLayout` |
 | `pieces[].colliderInLayout` | its collider is in the stage `collision` list: no manifest boxes, but it still counts as an obstacle for the validator |
 | `pieces[].skipBuild`, `landmarkAssembly`, `assembly`, role `landmarkAssembly`, or a kit of the island's landmark assembly | preview and validation only: becomes `landmarkPieces`; BuildStages never spawns it (the island Landmark holds it) |
@@ -272,6 +284,21 @@ Island file `assets/world/layouts/<Island>/_island.json`. Island-local studs: or
 | `shell {origin, palette, pieces}` | becomes `shell` (pieces offset by `origin`, each keeps its own `palette`) |
 | `chunks[]` | `{id, origin, palette, pieces, collision}`: massif cells laid out like stages (chunk-local pieces and collision), built under Shell |
 | anything else (`massif`, `budgets`, `notes`, `schemaExtensions`) | descriptive only |
+
+Hub file `assets/world/layouts/Hub/hub.json` (`normalise_hub`, written to `assets/kit/Layouts/Hub.luau`). Hub-local
+studs = world studs: (0, 0, 0) is the plaza floor centre, -Z north.
+
+| Key | Meaning |
+| --- | --- |
+| `hubId`, `palette` | `Hub`, the hub palette |
+| `pieces[]` | as stage pieces; a `plot` field (`Plot1`..`Plot8`) moves the piece into that plot's art. Roles: `fountain`, `portal`, `eggShop`, `eggStand`, `leaderboard`, `bridge`, `pier`; in plots `spawn`, `stand1`..`stand4`, `dailyGift`, `rebirth`, `index`, `penFence` |
+| `collisionSlabs[]` | as in stage files (floor, bridge and pier decks, one box per prop) |
+| `functional.plots.PlotN` | `{centre, yaw, front, spawn {p, yaw}, dailyGift, rebirth, index, pen {p, size} (p = pen floor top centre), startSpawnZone {p, size} (p = zone centre), stands[] {slot, p, yaw, kit, upgradeId?}}` |
+| `functional.portals[]` | `{islandId, p, yaw}`: arch piece (role `portal`) and the IslandGate Pad |
+| `functional.eggShop` | `{p, yaw, eggStands[] {slot, p, yaw}}` |
+| `functional.leaderboard`, `flockRing {p, radius}`, `puffBridge {from, to, toStage}` | as named |
+| `functional.fallBarriers[]` | `{c, s, gap?}`: `gap {x: [a, b]}` or `{z: [a, b]}` leaves an opening (the Puff Bridge); normalised into the boxes either side |
+| `shell {streaming, pieces}` | hub underside and keel: Persistent, no collision |
 
 ## Known limits
 

@@ -129,7 +129,7 @@ def _pack(pieces, tables) -> list:
     return out
 
 
-UNPACK = '''
+UNPACK_FN = '''
 local function un(t)
 	local out = table.create(#t // 10)
 	for i = 1, #t, 10 do
@@ -141,7 +141,9 @@ local function un(t)
 	end
 	return out
 end
-for _, st in D.stages do st.pieces = un(st.pieces) end
+'''
+
+UNPACK = UNPACK_FN + '''for _, st in D.stages do st.pieces = un(st.pieces) end
 for _, ch in D.chunks do ch.pieces = un(ch.pieces) end
 D.shell = un(D.shell)
 D.massif = un(D.massif)
@@ -149,6 +151,33 @@ return D
 '''
 
 HINTS = ("vista", "outpost", "landmark", "note", "notes")
+
+UNPACK_HUB = UNPACK_FN + '''D.pieces = un(D.pieces)
+D.shell = un(D.shell)
+for _, pl in D.plots do pl.pieces = un(pl.pieces) end
+return D
+'''
+
+
+def write_hub(path: str, hub: dict):
+    """assets/kit/Layouts/Hub.luau: the normalised hub layout (layoutfmt.normalise_hub) for BuildStages.buildHub."""
+    tables = ([], [], [], [], [])
+    plots = {}
+    for pid, pl in sorted(hub["plots"].items()):
+        q = {k: v for k, v in pl.items() if k not in ("pieces", "note", "notes")}
+        q["pieces"] = _pack(pl["pieces"], tables)
+        plots[pid] = q
+    data = {"hub": hub["hub"], "palette": hub["palette"],
+            "functional": {k: v for k, v in hub["functional"].items() if k not in HINTS},
+            "collision": hub["collision"] or None, "pieces": _pack(hub["pieces"], tables),
+            "shell": _pack(hub["shell"], tables), "plots": plots}
+    K, R, C, E, P = tables
+    head = ["--!nocheck  -- generated data (tools/voxel/build.py --manifest-only from assets/world/layouts/Hub); do not edit",
+            "-- Hub: normalised hub layout (tools/voxel/README.md \"Layout format\") for BuildStages.buildHub.",
+            f"local K = {lit(K)}", f"local R = {lit(R)}", f"local C = {lit(C)}",
+            f"local E = {lit([list(e) for e in E])}", f"local P = {lit(P)}", f"local D = {lit(data)}"]
+    with open(path, "w") as fh:
+        fh.write("\n".join(head) + UNPACK_HUB)
 
 
 def write_layouts(path: str, isl: dict, stages: dict):

@@ -7,7 +7,8 @@
 --   Workspace.Islands.<IslandId>.Shell    Underside (Persistent), one Atomic Model per massif cell, and the island's
 --     chunks (massif cells laid out like stages: Art quadrants and Collision, no StageZone);
 --   Workspace.Islands.<IslandId>.Landmark (Atomic) and LandmarkFar (Persistent) from the landmark assembly;
---   Workspace.Islands.<IslandId>.FarLod   (Persistent) the island's coarse far mesh (build.py farlod <Island>).
+--   Workspace.Islands.<IslandId>.FarLod   (Persistent) the island's coarse far mesh (build.py farlod <Island>);
+--   Workspace.Hub and Workspace.Plots.Plot1..8 from Kit.Layouts.Hub (buildHub; legacy plots are left alone).
 --
 -- Inputs (Rojo, default.project.json): ServerStorage.Kit.Manifest (assets/kit/Manifest.luau), ServerStorage.Kit.
 -- Layouts.<Island> (assets/kit/Layouts/<Island>.luau: every layout of the island already normalised by
@@ -19,6 +20,7 @@
 --   B.buildStage("Meadow_07")        -- (re)build one stage; nothing else is touched
 --   B.buildIsland("Meadow")          -- every stage, then Shell, Landmark and FarLod
 --   B.buildShell("Meadow") / B.buildLandmark("Meadow") / B.buildFarLod("Meadow") / B.buildAll()
+--   B.buildHub() / B.clearHub()      -- plaza, portals, egg shop, leaderboard, fountain and the 8 plots
 --   B.swapPlaceholders()             -- after uploads: real meshes for every KitPlaceholder box
 --   B.clearStage("Meadow_07") / B.clearIsland("Meadow")
 --   B.setStreaming()                 -- Workspace streaming per World.Streaming and world_spec 3.4
@@ -46,6 +48,8 @@ local ORIGINS: { [string]: Vector3 } = {
 	Crystal = Vector3.new(-1120, 80, -1360),
 	Storm = Vector3.new(-320, 140, -1840),
 }
+-- World.PlotParts (src/Shared/Contracts/World.luau)
+local World_PlotParts = { SpawnLocation = "Spawn", Pen = "Pen", StartSpawnZone = "StartSpawnZone", Stands = "Stands" }
 local DEFAULT_KIT = {
 	sign = "G_Sign_Stage_A",
 	chest = "O_PaintChest_A",
@@ -73,6 +77,8 @@ type Sources = {
 	kitLoader: any,
 	world: any,
 	islandData: { [string]: any }, -- island -> assets/kit/Layouts/<Island>.luau
+	hubData: any, -- assets/kit/Layouts/Hub.luau (buildHub)
+	upgrades: { string }, -- Config.Upgrades ids by standOrder (1 = nearest the plot spawn)
 	assemblies: { [string]: any }, -- landmark name -> assembly
 	islands: { [string]: { origin: Vector3, cellSize: number } },
 	stages: { [string]: any }, -- stageId -> Config.Stages entry (order)
@@ -98,7 +104,10 @@ local function kitFolder(): Instance?
 end
 
 local function emptySources(): Sources
-	return { manifest = nil, kitLoader = nil, world = nil, islandData = {}, assemblies = {}, islands = {}, stages = {} } :: any
+	return {
+		manifest = nil, kitLoader = nil, world = nil, islandData = {}, hubData = nil, assemblies = {}, islands = {}, stages = {},
+		upgrades = { "FireRate", "BlasterRange", "PaintStrength", "PenSpace" },
+	} :: any
 end
 
 local function defaultSources(): Sources
@@ -115,7 +124,9 @@ local function defaultSources(): Sources
 	s.world = requireIf(contracts and contracts:FindFirstChild("World"))
 	local lay = kit:FindFirstChild("Layouts")
 	for _, m in if lay then lay:GetChildren() else {} do
-		if m:IsA("ModuleScript") then
+		if m:IsA("ModuleScript") and m.Name == "Hub" then
+			s.hubData = require(m)
+		elseif m:IsA("ModuleScript") then
 			s.islandData[m.Name] = require(m)
 		end
 	end
@@ -129,6 +140,24 @@ local function defaultSources(): Sources
 	if okI and islands then
 		for _, isl in islands do
 			s.islands[isl.id] = { origin = Vector3.new(isl.origin.x, isl.origin.y, isl.origin.z), cellSize = isl.cellSize }
+		end
+	end
+	local okU, upgrades = pcall(requireIf, config and config:FindFirstChild("Upgrades"))
+	if okU and type(upgrades) == "table" then
+		local list = {}
+		for i, u in upgrades :: any do
+			if type(u) == "table" and type(u.id) == "string" then
+				table.insert(list, { id = u.id, order = u.standOrder or i })
+			end
+		end
+		table.sort(list, function(a, b)
+			return a.order < b.order
+		end)
+		if #list > 0 then
+			s.upgrades = {}
+			for _, u in list do
+				table.insert(s.upgrades, u.id)
+			end
 		end
 	end
 	local okS, stages = pcall(requireIf, config and config:FindFirstChild("Stages"))
@@ -159,7 +188,7 @@ end
 
 local function W(): any
 	return S().world
-		or { Folders = { Islands = "Islands", Stages = "Stages" }, Streaming = { minRadius = 128, targetRadius = 448 } }
+		or { Folders = { Islands = "Islands", Stages = "Stages", Plots = "Plots" }, Streaming = { minRadius = 128, targetRadius = 448 } }
 end
 
 -- ---------------------------------------------------------------- helpers
@@ -920,6 +949,300 @@ function BuildStages.buildFarLod(islandId: string, force: boolean?): (Model?, an
 	m.WorldPivot = anchor
 	tag(m, "IslandFarLod", { IslandId = islandId })
 	return m, stats
+end
+
+-- ---------------------------------------------------------------- hub and plots
+
+local function PP(): any
+	return W().PlotParts or World_PlotParts
+end
+
+local function hubFolderName(): string
+	local f = W().Folders
+	return f.Hub or "Hub"
+end
+
+-- move a placed role piece (matched by position) into a functional container
+local function adopt(placed: { [string]: { any } }, role: string, p: { number }?, into: Instance): any
+	local r = rolePiece(placed, role, p)
+	if r then
+		r.model.Parent = into
+	end
+	return r
+end
+
+local function promptOn(model: Model, at: CFrame, size: Vector3)
+	local part = invisiblePart("Prompt", size, at * CFrame.new(0, size.Y / 2, 0), model)
+	model.PrimaryPart = part
+	model.WorldPivot = at
+	return part
+end
+
+-- Workspace.Plots.PlotN (World.PlotParts): Art (one Atomic Model), Spawn (SpawnLocation on the pad top), Pen,
+-- StartSpawnZone, Stands (UpgradeStand Models carrying their kit piece), DailyGift, Rebirth, Index.
+local function buildPlot(plotsFolder: Instance, pl: any, pal: string?, stats: any): Model?
+	local pid = pl.plotId
+	local old = plotsFolder:FindFirstChild(pid)
+	if old and old:GetAttribute("BuiltBy") ~= BUILT_BY then
+		table.insert(stats.warnings, pid .. " exists and was not built by this tool (legacy plot); left alone")
+		stats.plotsSkipped += 1
+		return nil
+	elseif old then
+		old:Destroy()
+	end
+	local c = v3(pl.centre)
+	local plotCF = CFrame.new(c) * CFrame.Angles(0, math.rad(pl.yaw or 0), 0)
+	local plot = Instance.new("Model")
+	plot.Name = pid
+	mark(plot)
+	plot:SetAttribute("PlotIndex", tonumber(string.match(pid, "%d+")))
+	plot.WorldPivot = plotCF
+	local function at(p: { number }, yaw: number?): CFrame
+		return CFrame.new(v3(p)) * CFrame.Angles(0, math.rad(yaw or 0), 0)
+	end
+
+	-- art: plot-local pieces in one Atomic Model (Art.Plot), role pieces adopted below
+	local art = newFolder("Art", plot)
+	local artModel = newModel("Plot", art, Enum.ModelStreamingMode.Atomic)
+	artModel.WorldPivot = plotCF
+	local placed: { [string]: { any } } = {}
+	for i, pc in pl.pieces or {} do
+		local m = spawnPiece(pc.kit, paletteKey(pc.palette) or pal, at(pc.p, pc.yaw), artModel, pc.est, pc.class)
+		if pc.role then
+			m:SetAttribute("Role", pc.role)
+			placed[pc.role] = placed[pc.role] or {}
+			table.insert(placed[pc.role], { pc = pc, model = m })
+		end
+		stats.pieces += 1
+		if i % YIELD_EVERY == 0 then
+			task.wait()
+		end
+	end
+
+	-- Spawn: SpawnLocation whose top is the spawn pad top
+	if pl.spawn then
+		local r = rolePiece(placed, "spawn", pl.spawn.p)
+		local a = asset(if r then r.pc.kit else "P_SpawnPad_A")
+		local h = if a then (a.groundY or a.sizeStuds[2]) else 1
+		local sp = Instance.new("SpawnLocation")
+		sp.Name = PP().SpawnLocation
+		sp.Anchored = true
+		sp.Size = Vector3.new(6, 1, 6)
+		sp.CFrame = at(pl.spawn.p, pl.spawn.yaw) * CFrame.new(0, h - 0.5, 0)
+		sp.Transparency = 1
+		sp.CanCollide = false
+		sp.CanQuery = false
+		sp.CastShadow = false
+		sp.Neutral = true
+		sp.Duration = 0
+		for _, d in sp:GetChildren() do
+			if d:IsA("Decal") then
+				d:Destroy()
+			end
+		end
+		sp.Parent = plot
+	end
+	-- Pen: the fenced lawn, top at the pen p (creatures stand on it)
+	if pl.pen then
+		local size = v3(pl.pen.size or { 22, 1, 22 })
+		local pen = invisiblePart(PP().Pen, size, at(pl.pen.p, pl.pen.yaw) * CFrame.new(0, -size.Y / 2, 0), plot)
+		pen.CanQuery = false
+	end
+	-- StartSpawnZone: p is the zone centre (hub.json), axis-aligned
+	if pl.startSpawnZone then
+		invisiblePart(PP().StartSpawnZone, v3(pl.startSpawnZone.size), CFrame.new(v3(pl.startSpawnZone.p)), plot)
+	end
+	-- Stands: upgradeId from the layout, else by distance to the spawn (Config.Upgrades standOrder 1 = nearest)
+	local standsF = newFolder(PP().Stands, plot)
+	local order = table.clone(pl.stands or {})
+	local sp = if pl.spawn then v3(pl.spawn.p) else c
+	table.sort(order, function(a, b)
+		local da = math.floor((v3(a.p) - sp).Magnitude * 2 + 0.5)
+		local db = math.floor((v3(b.p) - sp).Magnitude * 2 + 0.5)
+		if da ~= db then
+			return da < db
+		end
+		return (a.slot or 0) < (b.slot or 0)
+	end)
+	local free = table.clone(S().upgrades)
+	for _, st in order do
+		if st.upgradeId then
+			local k = table.find(free, st.upgradeId)
+			if k then
+				table.remove(free, k)
+			end
+		end
+	end
+	for _, st in order do
+		local id = st.upgradeId or table.remove(free, 1)
+		local m = newModel((id or ("Slot" .. tostring(st.slot))) .. "Stand", standsF)
+		local r = adopt(placed, "stand" .. tostring(st.slot), st.p, m)
+		if not r then
+			spawnPiece(st.kit or string.format(DEFAULT_KIT.stand, math.clamp(st.slot or 1, 1, 4)), pal, at(st.p, st.yaw), m, { 4, 8, 2 }, "func")
+		end
+		m.WorldPivot = at(st.p, st.yaw)
+		tag(m, "UpgradeStand", { UpgradeId = id, Slot = st.slot, Kit = st.kit })
+	end
+	-- DailyGift, Rebirth, Index: Model with the World tag, its role piece as art, a Prompt part as anchor
+	for _, spec in {
+		{ "DailyGift", pl.dailyGift, "dailyGift", "DailyGiftChest", "P_GiftChest_A" },
+		{ "Rebirth", pl.rebirth, "rebirth", "RebirthStand", "P_RebirthShrine_A" },
+		{ "Index", pl.index, "index", "IndexBoard", "P_IndexBoard_A" },
+	} do
+		local name, pose, role, tagName, kit = spec[1], spec[2], spec[3], spec[4], spec[5]
+		if pose then
+			local m = newModel(name, plot)
+			if not adopt(placed, role, pose.p, m) then
+				spawnPiece(kit, pal, at(pose.p, pose.yaw), m, { 6, 6, 6 }, "func")
+			end
+			promptOn(m, at(pose.p, pose.yaw), Vector3.new(6, 3, 6))
+			tag(m, tagName)
+		end
+	end
+	plot.Parent = plotsFolder
+	return plot
+end
+
+-- Workspace.Hub (plaza: Art quadrants Atomic, Collision, Underside Persistent, Functional Persistent with Portals
+-- (IslandGate Pads), EggShop (EggStand slots), Leaderboard, Fountain and FlockRing, PuffBridge) and
+-- Workspace.Plots.Plot1..8 from Kit.Layouts.Hub. Legacy plots (not BuiltBy) are never touched: their PlotN is
+-- skipped with a warning (stats.plotsSkipped).
+function BuildStages.buildHub(force: boolean?): (Model?, any)
+	assert(RunService:IsEdit() or not RunService:IsRunning(), "BuildStages runs in Edit mode only")
+	local d = S().hubData
+	local stats = newStats("Hub")
+	stats.plots, stats.plotsSkipped = 0, 0
+	if not d then
+		table.insert(stats.warnings, "no hub layout module (assets/kit/Layouts/Hub.luau; run build.py --manifest-only)")
+		return nil, stats
+	end
+	ensureCollisionGroups(stats)
+	local pal = paletteKey(d.palette)
+	local name = hubFolderName()
+	local old = workspace:FindFirstChild(name)
+	if old and old:GetAttribute("BuiltBy") ~= BUILT_BY and not force then
+		warn("BuildStages: Workspace." .. name .. " exists and was not built by this tool; pass force to replace it")
+		return nil, stats
+	elseif old then
+		old:Destroy()
+	end
+	local hubCF = CFrame.new() -- hub-local = world (hub.json frame)
+	local hub = Instance.new("Model")
+	hub.Name = name
+	mark(hub)
+	hub:SetAttribute("IslandId", "Hub")
+	hub:SetAttribute("Palette", d.palette or "")
+	hub.WorldPivot = hubCF
+	local f = d.functional or {}
+	local func = newModel("Functional", hub, Enum.ModelStreamingMode.Persistent)
+	local placed = buildArea(hub, hubCF, d.pieces or {}, d.collision, pal, stats, nil)
+	for _, b in f.fallBarriers or {} do
+		collisionPart(hub:FindFirstChild("Collision") :: Instance, stats, "FallBarrier", "box", v3(b.s), CFrame.new(v3(b.c)), "WorldGround", false)
+	end
+	task.wait()
+	if #(d.shell or {}) > 0 then
+		local under = newModel("Underside", hub, Enum.ModelStreamingMode.Persistent)
+		for _, pc in d.shell do
+			spawnPiece(pc.kit, paletteKey(pc.palette) or pal, CFrame.new(v3(pc.p)) * CFrame.Angles(0, math.rad(pc.yaw or 0), 0), under, pc.est, "shell")
+			stats.pieces += 1
+		end
+	end
+	local function at(p: { number }, yaw: number?): CFrame
+		return CFrame.new(v3(p)) * CFrame.Angles(0, math.rad(yaw or 0), 0)
+	end
+	-- portals: the arch piece plus a Pad Part in the passage tagged IslandGate (Travel.luau)
+	local portals = newFolder("Portals", func)
+	for _, po in f.portals or {} do
+		local m = newModel("Portal_" .. tostring(po.islandId), portals)
+		adopt(placed, "portal", po.p, m)
+		local pad = invisiblePart("Pad", Vector3.new(10, 17, 2), at(po.p, po.yaw) * CFrame.new(0, 8.5, 0), m)
+		pad.CanTouch = true
+		tag(pad, "IslandGate", { IslandId = po.islandId })
+		m.WorldPivot = at(po.p, po.yaw)
+	end
+	-- egg shop: the shop piece and one EggSlotN Model per egg stand (EggStand, attribute Slot)
+	if f.eggShop then
+		local shop = newModel("EggShop", func)
+		adopt(placed, "eggShop", f.eggShop.p, shop)
+		shop.WorldPivot = at(f.eggShop.p, f.eggShop.yaw)
+		for _, es in f.eggShop.eggStands or {} do
+			local m = newModel("EggSlot" .. tostring(es.slot), shop)
+			if not adopt(placed, "eggStand", es.p, m) then
+				spawnPiece(DEFAULT_KIT.eggAltar, pal, at(es.p, es.yaw), m, { 6, 6, 6 }, "func")
+			end
+			promptOn(m, at(es.p, es.yaw), Vector3.new(5, 4, 5))
+			tag(m, "EggStand", { Slot = es.slot })
+		end
+	end
+	-- leaderboard (no World tag yet: attribute Board), fountain and the Golden Flock ring
+	if f.leaderboard then
+		local m = newModel("Leaderboard", func)
+		adopt(placed, "leaderboard", f.leaderboard.p, m)
+		m.WorldPivot = at(f.leaderboard.p, f.leaderboard.yaw)
+		m:SetAttribute("Board", "HighestStage")
+	end
+	local fountain = rolePiece(placed, "fountain", nil)
+	if fountain or f.flockRing then
+		local m = newModel("Fountain", func)
+		if fountain then
+			fountain.model.Parent = m
+			m.WorldPivot = at(fountain.pc.p, fountain.pc.yaw)
+		end
+		if f.flockRing then
+			local ring = invisiblePart("FlockRing", Vector3.new(4, 1, 4), at(f.flockRing.p) * CFrame.new(0, 0.5, 0), m)
+			ring:SetAttribute("Radius", f.flockRing.radius)
+		end
+	end
+	if f.puffBridge then
+		local e = invisiblePart("PuffBridge", Vector3.new(4, 1, 4), at(f.puffBridge.to) * CFrame.new(0, 0.5, 0), func)
+		e:SetAttribute("ToStage", f.puffBridge.toStage)
+		e:SetAttribute("From", v3(f.puffBridge.from))
+	end
+	hub.Parent = workspace
+
+	-- plots
+	local plotsName = W().Folders.Plots or "Plots"
+	local plotsFolder = workspace:FindFirstChild(plotsName)
+	if not plotsFolder then
+		plotsFolder = newFolder(plotsName, workspace)
+	end
+	local ids = {}
+	for pid in d.plots or {} do
+		table.insert(ids, pid)
+	end
+	table.sort(ids)
+	for _, pid in ids do
+		if buildPlot(plotsFolder :: Instance, d.plots[pid], pal, stats) then
+			stats.plots += 1
+		end
+		task.wait()
+	end
+	for _, x in func:GetDescendants() do
+		if x:IsA("BasePart") then
+			stats.functionalParts += 1
+		end
+	end
+	finishStats(hub, stats, false)
+	return hub, stats
+end
+
+-- Removes the built hub and the plots this tool built (legacy plots stay).
+function BuildStages.clearHub()
+	local hub = workspace:FindFirstChild(hubFolderName())
+	if hub and hub:GetAttribute("BuiltBy") == BUILT_BY then
+		hub:Destroy()
+	end
+	local plots = workspace:FindFirstChild(W().Folders.Plots or "Plots")
+	if plots then
+		for _, p in plots:GetChildren() do
+			if p:GetAttribute("BuiltBy") == BUILT_BY then
+				p:Destroy()
+			end
+		end
+		if plots:GetAttribute("BuiltBy") == BUILT_BY and #plots:GetChildren() == 0 then
+			plots:Destroy()
+		end
+	end
 end
 
 function BuildStages.buildIsland(islandId: string): { any }
