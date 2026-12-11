@@ -1,0 +1,111 @@
+{
+  "name": "H_EggShop_A",
+  "def": "tools/voxel/defs/hub/H_EggShop.py",
+  "variant": "A",
+  "category": "building",
+  "tags": [
+    "shop",
+    "hub",
+    "solid"
+  ],
+  "island": "meadow",
+  "palettes": [
+    "meadow",
+    "candy"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    52,
+    44,
+    44
+  ],
+  "footprintStuds": [
+    26.0,
+    22.0,
+    22.0
+  ],
+  "meshSizeStuds": [
+    26.0,
+    20.5,
+    22.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -10.25,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 956,
+  "budget": 3500,
+  "overBudget": false,
+  "voxelCount": 33360,
+  "atlas": {
+    "width": 1024,
+    "height": 512,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "H_EggShop_A",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 944,
+      "size": [
+        26.0,
+        20.5,
+        22.0
+      ],
+      "centre": [
+        0.0,
+        10.25,
+        0.0
+      ],
+      "transparency": 0.0,
+      "colour": null
+    },
+    {
+      "name": "H_EggShop_A_Glow",
+      "material": "Neon",
+      "textured": false,
+      "tris": 12,
+      "size": [
+        25.0,
+        1.0,
+        1.0
+      ],
+      "centre": [
+        0.0,
+        7.5,
+        -8.5
+      ],
+      "transparency": 0.0,
+      "colour": {
+        "meadow": "#FFE9A0",
+        "candy": "#8FF0D0"
+      }
+    }
+  ],
+  "geometryHash": "32a936662dfb91e5",
+  "textureHash": {
+    "meadow": "22165f90c67a7f49",
+    "candy": "0c954bb82f6f3b86"
+  },
+  "files": {
+    "glb": "assets/kit/meshes/H_EggShop_A.glb",
+    "texture:meadow": "assets/kit/textures/H_EggShop_A__meadow.png",
+    "preview:meadow": "assets/kit/previews/H_EggShop_A__meadow.png",
+    "texture:candy": "assets/kit/textures/H_EggShop_A__candy.png",
+    "preview:candy": "assets/kit/previews/H_EggShop_A__candy.png"
+  },
+  "timings": {
+    "build": 0.414,
+    "mesh": 0.145,
+    "bake": 0.97,
+    "render": 11.399
+  },
+  "roblox": {
+    "model": null,
+    "textures": {}
+  }
+}

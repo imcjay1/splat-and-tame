@@ -1,0 +1,253 @@
+{
+ "B_Bridge_16_A": {
+  "deckTopStuds": 2,
+  "lengthStuds": 16,
+  "widthStuds": 8,
+  "joint": "x faces, whole post across the joint"
+ },
+ "B_Bridge_16_B": {
+  "deckTopStuds": 2,
+  "lengthStuds": 16,
+  "widthStuds": 8,
+  "joint": "x faces, whole post across the joint"
+ },
+ "B_Bridge_16_C": {
+  "deckTopStuds": 2,
+  "lengthStuds": 16,
+  "widthStuds": 8,
+  "joint": "x faces, whole post across the joint"
+ },
+ "B_Bridge_End_A": {
+  "deckTopStuds": 2,
+  "mouthFace": "+X"
+ },
+ "B_Bridge_End_B": {
+  "deckTopStuds": 2,
+  "mouthFace": "+X"
+ },
+ "B_Bridge_End_C": {
+  "deckTopStuds": 2,
+  "mouthFace": "+X"
+ },
+ "G_GateArch_Meadow": {
+  "passage": {
+   "widthStuds": 16,
+   "heightStuds": 20,
+   "centre": [
+    0,
+    0,
+    0
+   ],
+   "axis": "Z"
+  },
+  "barrier": "G_GateBarrier is 16 x 20 studs and sits in the passage centre, y 0..20",
+  "neonParts": [
+   "G_GateArch_Meadow_Glow"
+  ]
+ },
+ "G_Sign_Stage_A": {
+  "plateFront": {
+   "face": "Front",
+   "sizeStuds": [
+    7,
+    4.5
+   ],
+   "centreStuds": [
+    0,
+    6.75,
+    -1.25
+   ],
+   "note": "flush with the front bounding face; SurfaceGui Face = Front on the MeshPart"
+  }
+ },
+ "G_Sign_Stage_B": {
+  "plateFront": {
+   "face": "Front",
+   "sizeStuds": [
+    7,
+    4.5
+   ],
+   "centreStuds": [
+    1.5,
+    6.25,
+    -1.25
+   ],
+   "note": "flush with the front bounding face; SurfaceGui Face = Front on the MeshPart"
+  }
+ },
+ "O_OutpostHut_A": {
+  "door": {
+   "faceStuds": "-Z",
+   "widthStuds": 3,
+   "heightStuds": 4.5
+  },
+  "standsInFront": true
+ },
+ "O_UpgradeStand_1": {
+  "plateBack": {
+   "face": "Back",
+   "sizeStuds": [
+    7,
+    4
+   ],
+   "centreStuds": [
+    0,
+    7,
+    3.0
+   ],
+   "note": "plate flush with the +Z bounding face; SurfaceGui Face = Back"
+  },
+  "standOn": "the 6 x 6 stud plinth, centred; the plinth top is 3 studs up"
+ },
+ "O_UpgradeStand_2": {
+  "plateBack": {
+   "face": "Back",
+   "sizeStuds": [
+    7,
+    4
+   ],
+   "centreStuds": [
+    0,
+    7,
+    3.0
+   ],
+   "note": "plate flush with the +Z bounding face; SurfaceGui Face = Back"
+  },
+  "standOn": "the 6 x 6 stud plinth, centred; the plinth top is 3 studs up"
+ },
+ "O_UpgradeStand_3": {
+  "plateBack": {
+   "face": "Back",
+   "sizeStuds": [
+    7,
+    4
+   ],
+   "centreStuds": [
+    0,
+    7,
+    3.0
+   ],
+   "note": "plate flush with the +Z bounding face; SurfaceGui Face = Back"
+  },
+  "standOn": "the 6 x 6 stud plinth, centred; the plinth top is 3 studs up"
+ },
+ "O_UpgradeStand_4": {
+  "plateBack": {
+   "face": "Back",
+   "sizeStuds": [
+    7,
+    4
+   ],
+   "centreStuds": [
+    0,
+    7,
+    3.0
+   ],
+   "note": "plate flush with the +Z bounding face; SurfaceGui Face = Back"
+  },
+  "standOn": "the 6 x 6 stud plinth, centred; the plinth top is 3 studs up"
+ },
+ "O_WaypointPad_A": {
+  "standHere": [
+   0,
+   1,
+   0
+  ],
+  "note": "functional pad snaps to the same grid; art never relies on it"
+ },
+ "H_EggShop_A": {
+  "plateFront": {
+   "face": "Front",
+   "sizeStuds": [
+    10,
+    2.5
+   ],
+   "centreStuds": [
+    0,
+    8.75,
+    -11
+   ],
+   "note": "fascia board, flush with front bounding face"
+  }
+ },
+ "H_Leaderboard_A": {
+  "plateFront": {
+   "face": "Front",
+   "sizeStuds": [
+    11,
+    6.5
+   ],
+   "centreStuds": [
+    0,
+    4.75,
+    -1.5
+   ],
+   "note": "flush with the front bounding face; SurfaceGui Face = Front"
+  }
+ },
+ "H_Portal_Meadow": {
+  "passage": {
+   "widthStuds": 10,
+   "heightStuds": 17,
+   "axis": "Z"
+  },
+  "nameplateFront": {
+   "face": "Front",
+   "sizeStuds": [
+    12,
+    3
+   ],
+   "centreStuds": [
+    0,
+    25,
+    -3
+   ],
+   "note": "flush with the front bounding face; SurfaceGui Face = Front"
+  },
+  "portalPane": "H_Portal_<Island>_Water is the Glass pane; set Transparency 0.9 locked, 0.35 lit",
+  "glowParts": "H_Portal_<Island>_Glow: tiny studs and gem; dim or recolour when locked"
+ },
+ "H_Portal_Candy": {
+  "passage": {
+   "widthStuds": 10,
+   "heightStuds": 17,
+   "axis": "Z"
+  },
+  "nameplateFront": {
+   "face": "Front",
+   "sizeStuds": [
+    12,
+    3
+   ],
+   "centreStuds": [
+    0,
+    25,
+    -3
+   ],
+   "note": "flush with the front bounding face; SurfaceGui Face = Front"
+  },
+  "portalPane": "H_Portal_<Island>_Water is the Glass pane; set Transparency 0.9 locked, 0.35 lit",
+  "glowParts": "H_Portal_<Island>_Glow: tiny studs and gem; dim or recolour when locked"
+ },
+ "P_IndexBoard_A": {
+  "plateFront": {
+   "face": "Front",
+   "sizeStuds": [
+    8,
+    5
+   ],
+   "centreStuds": [
+    0,
+    8.5,
+    -3
+   ],
+   "note": "flush with the front bounding face; SurfaceGui Face = Front"
+  }
+ },
+ "P_PenFence_A": {
+  "gateGapFront": {
+   "widthStuds": 8,
+   "centreX": 0
+  }
+ }
+}

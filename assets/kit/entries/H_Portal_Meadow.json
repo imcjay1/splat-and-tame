@@ -1,0 +1,144 @@
+{
+  "name": "H_Portal_Meadow",
+  "def": "tools/voxel/defs/hub/H_Portal.py",
+  "variant": "Meadow",
+  "category": "gate",
+  "tags": [
+    "portal",
+    "hub",
+    "solid"
+  ],
+  "island": "meadow",
+  "palettes": [
+    "meadow",
+    "candy",
+    "crystal",
+    "storm"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    48,
+    58,
+    12
+  ],
+  "footprintStuds": [
+    24.0,
+    29.0,
+    6.0
+  ],
+  "meshSizeStuds": [
+    24.0,
+    29.0,
+    6.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -14.5,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 1132,
+  "budget": 3000,
+  "overBudget": false,
+  "voxelCount": 19649,
+  "atlas": {
+    "width": 512,
+    "height": 512,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "H_Portal_Meadow",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 876,
+      "size": [
+        24.0,
+        29.0,
+        6.0
+      ],
+      "centre": [
+        0.0,
+        14.5,
+        0.0
+      ],
+      "transparency": 0.0,
+      "colour": null
+    },
+    {
+      "name": "H_Portal_Meadow_Water",
+      "material": "Glass",
+      "textured": false,
+      "tris": 28,
+      "size": [
+        10.0,
+        22.0,
+        0.5
+      ],
+      "centre": [
+        0.0,
+        12.0,
+        -0.25
+      ],
+      "transparency": 0.35,
+      "colour": {
+        "meadow": "#6EC8F0",
+        "candy": "#6EC8F0",
+        "crystal": "#6EC8F0",
+        "storm": "#6EC8F0"
+      }
+    },
+    {
+      "name": "H_Portal_Meadow_Glow",
+      "material": "Neon",
+      "textured": false,
+      "tris": 228,
+      "size": [
+        11.0,
+        20.5,
+        6.0
+      ],
+      "centre": [
+        0.0,
+        14.25,
+        0.0
+      ],
+      "transparency": 0.0,
+      "colour": {
+        "meadow": "#FFE9A0",
+        "candy": "#8FF0D0",
+        "crystal": "#9AD8FF",
+        "storm": "#3FE0D0"
+      }
+    }
+  ],
+  "geometryHash": "14e33938e7149fcf",
+  "textureHash": {
+    "meadow": "63290c6b8c065c09",
+    "candy": "c069c43aa21d9c2b",
+    "crystal": "90e17d79b63c36d1",
+    "storm": "3e9b911b9962bc2e"
+  },
+  "files": {
+    "glb": "assets/kit/meshes/H_Portal_Meadow.glb",
+    "texture:meadow": "assets/kit/textures/H_Portal_Meadow__meadow.png",
+    "preview:meadow": "assets/kit/previews/H_Portal_Meadow__meadow.png",
+    "texture:candy": "assets/kit/textures/H_Portal_Meadow__candy.png",
+    "preview:candy": "assets/kit/previews/H_Portal_Meadow__candy.png",
+    "texture:crystal": "assets/kit/textures/H_Portal_Meadow__crystal.png",
+    "preview:crystal": "assets/kit/previews/H_Portal_Meadow__crystal.png",
+    "texture:storm": "assets/kit/textures/H_Portal_Meadow__storm.png",
+    "preview:storm": "assets/kit/previews/H_Portal_Meadow__storm.png"
+  },
+  "timings": {
+    "build": 0.393,
+    "mesh": 0.083,
+    "bake": 1.138,
+    "render": 5.594
+  },
+  "roblox": {
+    "model": null,
+    "textures": {}
+  }
+}

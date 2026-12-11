@@ -1,0 +1,111 @@
+{
+  "name": "P_IndexBoard_A",
+  "def": "tools/voxel/defs/hub/P_IndexBoard.py",
+  "variant": "A",
+  "category": "prop",
+  "tags": [
+    "board",
+    "plot",
+    "solid"
+  ],
+  "island": "meadow",
+  "palettes": [
+    "meadow",
+    "candy"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    20,
+    36,
+    12
+  ],
+  "footprintStuds": [
+    10.0,
+    18.0,
+    6.0
+  ],
+  "meshSizeStuds": [
+    10.0,
+    17.0,
+    6.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -8.5,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 412,
+  "budget": 1000,
+  "overBudget": false,
+  "voxelCount": 3018,
+  "atlas": {
+    "width": 512,
+    "height": 256,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "P_IndexBoard_A",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 396,
+      "size": [
+        10.0,
+        17.0,
+        6.0
+      ],
+      "centre": [
+        0.0,
+        8.5,
+        0.0
+      ],
+      "transparency": 0.0,
+      "colour": null
+    },
+    {
+      "name": "P_IndexBoard_A_Glow",
+      "material": "Neon",
+      "textured": false,
+      "tris": 16,
+      "size": [
+        9.0,
+        1.0,
+        1.0
+      ],
+      "centre": [
+        0.0,
+        14.5,
+        -1.5
+      ],
+      "transparency": 0.0,
+      "colour": {
+        "meadow": "#FFE9A0",
+        "candy": "#8FF0D0"
+      }
+    }
+  ],
+  "geometryHash": "d904712114ddfce2",
+  "textureHash": {
+    "meadow": "67e5c13ba7400279",
+    "candy": "c0f0de9723cdee08"
+  },
+  "files": {
+    "glb": "assets/kit/meshes/P_IndexBoard_A.glb",
+    "texture:meadow": "assets/kit/textures/P_IndexBoard_A__meadow.png",
+    "preview:meadow": "assets/kit/previews/P_IndexBoard_A__meadow.png",
+    "texture:candy": "assets/kit/textures/P_IndexBoard_A__candy.png",
+    "preview:candy": "assets/kit/previews/P_IndexBoard_A__candy.png"
+  },
+  "timings": {
+    "build": 0.002,
+    "mesh": 0.019,
+    "bake": 0.126,
+    "render": 1.952
+  },
+  "roblox": {
+    "model": null,
+    "textures": {}
+  }
+}

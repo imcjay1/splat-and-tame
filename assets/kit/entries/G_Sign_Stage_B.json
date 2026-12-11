@@ -37,10 +37,10 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 226,
+  "tris": 206,
   "budget": 300,
   "overBudget": false,
-  "voxelCount": 567,
+  "voxelCount": 583,
   "atlas": {
     "width": 256,
     "height": 256,
@@ -51,7 +51,7 @@
       "name": "G_Sign_Stage_B",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 226,
+      "tris": 198,
       "size": [
         11.5,
         10.0,
@@ -64,14 +64,37 @@
       ],
       "transparency": 0.0,
       "colour": null
+    },
+    {
+      "name": "G_Sign_Stage_B_Glow",
+      "material": "Neon",
+      "textured": false,
+      "tris": 8,
+      "size": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "centre": [
+        5.0,
+        7.5,
+        -0.25
+      ],
+      "transparency": 0.0,
+      "colour": {
+        "meadow": "#FFE9A0",
+        "candy": "#8FF0D0",
+        "crystal": "#9AD8FF",
+        "storm": "#3FE0D0"
+      }
     }
   ],
-  "geometryHash": "ca8cf7503ccf621e",
+  "geometryHash": "85bb623bc4909b32",
   "textureHash": {
-    "meadow": "a6ec05e14ef70cda",
-    "candy": "0f24b306d7d529f9",
-    "crystal": "160a309aa92ad56b",
-    "storm": "ee2a8588aeb74d20"
+    "meadow": "d6940b0accee4b67",
+    "candy": "61221062f0ffd0fb",
+    "crystal": "ccf9861f998d970e",
+    "storm": "8f91df7efacfc363"
   },
   "files": {
     "glb": "assets/kit/meshes/G_Sign_Stage_B.glb",
@@ -87,8 +110,8 @@
   "timings": {
     "build": 0.001,
     "mesh": 0.001,
-    "bake": 0.039,
-    "render": 0.638
+    "bake": 0.243,
+    "render": 5.478
   },
   "roblox": {
     "model": null,

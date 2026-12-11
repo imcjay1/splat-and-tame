@@ -1,0 +1,101 @@
+{
+  "name": "H_PlazaTile_B",
+  "def": "tools/voxel/defs/hub/H_PlazaTile.py",
+  "variant": "B",
+  "category": "tile",
+  "tags": [
+    "plaza",
+    "walkable"
+  ],
+  "island": "meadow",
+  "palettes": [
+    "meadow",
+    "candy",
+    "crystal",
+    "storm"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    32,
+    8,
+    32
+  ],
+  "footprintStuds": [
+    16.0,
+    4.0,
+    16.0
+  ],
+  "meshSizeStuds": [
+    16.0,
+    4.0,
+    16.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -2.0,
+    -0.0
+  ],
+  "groundY": 2.0,
+  "closedSides": [
+    "-x",
+    "+z",
+    "-z"
+  ],
+  "tris": 112,
+  "budget": 450,
+  "overBudget": false,
+  "voxelCount": 4448,
+  "atlas": {
+    "width": 256,
+    "height": 256,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "H_PlazaTile_B",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 112,
+      "size": [
+        16.0,
+        4.0,
+        16.0
+      ],
+      "centre": [
+        0.0,
+        2.0,
+        0.0
+      ],
+      "transparency": 0.0,
+      "colour": null
+    }
+  ],
+  "geometryHash": "6c4dd461f7703998",
+  "textureHash": {
+    "meadow": "30fd4eb7fcb8db0b",
+    "candy": "2f63a49587692e51",
+    "crystal": "96792fc8d6a6d8fc",
+    "storm": "73277ac90f8a203e"
+  },
+  "files": {
+    "glb": "assets/kit/meshes/H_PlazaTile_B.glb",
+    "texture:meadow": "assets/kit/textures/H_PlazaTile_B__meadow.png",
+    "preview:meadow": "assets/kit/previews/H_PlazaTile_B__meadow.png",
+    "texture:candy": "assets/kit/textures/H_PlazaTile_B__candy.png",
+    "preview:candy": "assets/kit/previews/H_PlazaTile_B__candy.png",
+    "texture:crystal": "assets/kit/textures/H_PlazaTile_B__crystal.png",
+    "preview:crystal": "assets/kit/previews/H_PlazaTile_B__crystal.png",
+    "texture:storm": "assets/kit/textures/H_PlazaTile_B__storm.png",
+    "preview:storm": "assets/kit/previews/H_PlazaTile_B__storm.png"
+  },
+  "timings": {
+    "build": 0.002,
+    "mesh": 0.022,
+    "bake": 0.169,
+    "render": 5.389
+  },
+  "roblox": {
+    "model": null,
+    "textures": {}
+  }
+}
