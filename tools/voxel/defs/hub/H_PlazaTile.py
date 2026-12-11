@@ -66,7 +66,7 @@ def build(g, ctx):
     if v == "C":
         # quarter ring centred on the +X +Z corner: gold band, inner dot ring
         c = np.sqrt((g.X + 0.5 - N) ** 2 + (g.Z + 0.5 - N) ** 2)
-        top_f = g.Y >= 3
+        top_f = g.Y >= top - 1
         g.paint(p & top_f & (c > 25.0) & (c <= 27.5), "gold")
         g.paint(p & top_f & (c > 25.0) & (c <= 27.5) & (H(g, g.X, g.Z, 0, 106) < 0.2), "gold.light")
         g.paint(p & top_f & (c > 23.5) & (c <= 25.0), "path.shade")

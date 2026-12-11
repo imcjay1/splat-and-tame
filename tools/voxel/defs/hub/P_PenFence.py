@@ -15,7 +15,7 @@ META = {
     "tags": ["pen", "fence", "plot"],
     "island": "meadow",
     "islands": ["meadow", "candy"],
-    "size": (56, 18, 56),
+    "size": (56, 22, 56),
     "budget": 1500,
     "variants": {"A": {}},
     "sockets": {"gateGapFront": {"widthStuds": 8, "centreX": 0}},
@@ -47,12 +47,36 @@ def build(g, ctx):
     for (a, b) in ((4, 17), (21, 35), (39, 52)):
         _fence.rails(g, a, b, 1, along="z")
         _fence.rails(g, a, b, S - 3, along="z")
-    # tall gateposts: extend and add lanterns
+    # gate: tall gateposts with a lintel carrying a blank sign plate (flush with the front face, SurfaceGui Front)
     for p in (16, 36):
-        g.box(p, 8, 0, p + 4, 11, 4, "wood")
-        g.box(p, 11, 0, p + 4, 12, 4, "wood.light")
-        g.paint(region(g, p, 8, 0, p + 4, 11, 4) & g.is_("wood"), "wood")
-        g.box(p + 1, 12, 1, p + 3, 13, 3, "metal")
-        lantern(g, p + 1, 13, 1, size=2)
-    # a bit of turf at the post feet
+        g.box(p, 0, 0, p + 4, 14, 4, "wood")
+        g.box(p - 1, 13, 0, p + 5, 14, 4, "wood.light") if False else None
+    boards_y(g, g.is_("wood") & (g.X >= 16) & (g.X < 40) & (g.Y >= 8) & (g.Z < 4), width=1, seed=9, grain=0.0)
+    g.box(16, 14, 0, 40, 19, 4, "bark")                                     # lintel
+    g.box(21, 15, 0, 35, 18, 1, "trim")                                     # blank plate, flush z = 0
+    g.paint(region(g, 20, 14, 0, 36, 19, 1) & ~region(g, 21, 15, 0, 35, 18, 1), "bark.light")
+    for (x, y) in ((21, 15), (34, 15), (21, 17), (34, 17)):
+        g.set(x, y, 0, "gold")
+    for p in (16, 38):
+        lantern(g, p, 19, 1, size=2)
+    # flower boxes inside the rails (both sides of the gateway, back, left, right)
+    def planter(x0, z0, x1, z1, seed):
+        g.box(x0, 0, z0, x1, 3, z1, "wood")
+        g.paint(region(g, x0, 0, z0, x1, 3, z1) & (g.Y < 1), "bark")
+        g.paint(region(g, x0, 2, z0, x1, 3, z1), "wood.light")
+        g.box(x0 + 1, 3, z0 + 1, x1 - 1, 4, z1 - 1, "leaf")
+        rr = H(g, g.X, g.Y, g.Z, seed)
+        top = region(g, x0 + 1, 3, z0 + 1, x1 - 1, 4, z1 - 1)
+        g.paint(top & (rr > 0.55), "flower_a")
+        g.paint(top & (rr < 0.2), "flower_b")
+        fl = top & (rr > 0.8) | (top & (rr < 0.06))
+        g.fill(np.roll(fl, 1, axis=1) & (g.Y == 4) & (g.is_any("flower_a", "flower_b") | True) & ~g.occupied() if hasattr(g, "occupied") else fl & False, "leaf")
+    for (a, b) in ((6, 15), (41, 50)):
+        planter(a, 5, b, 8, 71)
+    for (a, b) in ((6, 16), (22, 34), (40, 50)):
+        planter(a, S - 8, b, S - 5, 72)
+    for (a, b) in ((10, 24), (30, 46)):
+        planter(5, a, 8, b, 73)
+        planter(S - 8, a, S - 5, b, 74)
+    # turf at the post feet
     moss(g, g.is_any("wood", "wood.shade") & (g.Y < 2), role="grass", chance=0.3, seed=5)

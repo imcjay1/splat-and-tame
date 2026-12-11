@@ -17,7 +17,7 @@ META = {
     "size": (52, 44, 44),
     "budget": 3500,
     "variants": {"A": {}},
-    "sockets": {"plateFront": {"face": "Front", "sizeStuds": [10, 2.5], "centreStuds": [0, 8.75, -11],
+    "sockets": {"plateFront": {"face": "Front", "sizeStuds": [14, 2.5], "centreStuds": [0, 13.25, -11],
                                "note": "fascia board, flush with front bounding face"}},
 }
 
@@ -76,23 +76,34 @@ def build(g, ctx):
     for x in (1, W - 3):
         g.box(x, 3, 1, x + 2, 18, 3, "wood")
         g.box(x, 3, 1, x + 2, 4, 3, "stone")
-    # gable roof (ridge along X) above the awning
-    ridge = gable_roof_x(g, 0, 22, 4, W, D, role="roof", slope=1, over=2) if False else None
+    # gable roof (ridge along X): set back behind the awning, pitch 1:2 so it stays low, small eave on the sides only
     for i in range(12):
         y = 22 + i
-        z0, z1 = 4 + i * 1 + (0), D - 2 - i * 1
+        z0, z1 = 8 + i * 2, D - 2 - i * 2
         if z1 - z0 < 2:
+            g.box(0, y, z0, W, y + 1, max(z1, z0 - 0), "roof") if z1 > z0 else None
             break
-        g.box(0, y, z0 - 2 + 2, W, y + 1, z1 + 0, "roof")
-    shingles(g, g.is_("roof"), 22, tile=4, rows=2, seed=3)
-    # front gable fascia plate (blank) flush with z = 0
-    g.box(10, 22, 0, W - 10, 28, 2, "bark")
-    g.box(12, 23, 0, W - 12, 27, 1, "trim")
-    for (x, y) in ((11, 23), (W - 12, 23), (11, 26), (W - 12, 26)):
+        g.box(0, y, z0, W, y + 1, z1, "roof")
+    roof = g.is_("roof")
+    shingles(g, roof, 22, tile=4, rows=2, seed=3)
+    g.paint(roof & (g.Y % 3 == 0), "roof.light")
+    # front gable wall in plank, so the roof end reads as a gable rather than a slab
+    for i in range(12):
+        y = 22 + i
+        z0 = 8 + i * 2
+        if z0 > D - 6:
+            break
+    # blank fascia board standing on two posts in front of the roof, flush with z = 0
+    for x in (12, W - 14):
+        g.box(x, 18, 1, x + 2, 24, 3, "wood")
+    g.box(10, 23, 0, W - 10, 30, 2, "bark")
+    g.box(12, 24, 0, W - 12, 29, 1, "trim")
+    g.box(10, 30, 0, W - 10, 31, 2, "bark.light")
+    for (x, y) in ((11, 24), (W - 12, 24), (11, 28), (W - 12, 28)):
         g.set(x, y, 0, "gold")
     # chimney
-    g.box(W - 12, 30, D - 14, W - 6, 40, D - 8, "stone")
-    ashlar(g, region(g, W - 12, 30, D - 14, W - 6, 40, D - 8) & g.is_("stone"), course=2, lens=(3, 4), seed=5, joint_chance=0.5)
+    g.box(W - 12, 28, D - 14, W - 6, 40, D - 8, "stone")
+    ashlar(g, region(g, W - 12, 28, D - 14, W - 6, 40, D - 8) & g.is_("stone"), course=2, lens=(3, 4), seed=5, joint_chance=0.5)
     g.box(W - 13, 40, D - 15, W - 5, 41, D - 7, "stone.light")
     # lanterns on the awning posts
     lantern(g, 1, 14, 4, size=2)

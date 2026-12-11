@@ -29,6 +29,24 @@ def build(g, ctx):
     g.paint(base & (n < 0.3), "cloth.shade")
     g.paint(base & (r > 0.88), "path.light")
     g.paint(base & (r < 0.07), "path.shade")
+    # floor patterning (colour only): woven border, chevron ring, centre diamond, corner rosettes
+    X, Z = g.X, g.Z
+    d = np.minimum(np.minimum(X, W - 1 - X), np.minimum(Z, D - 1 - Z))
+    flat0 = g.Y == 0
+    g.paint(flat0 & (d < 2), "wood")
+    g.paint(flat0 & (d == 2), "wood.shade")
+    g.paint(flat0 & (d >= 3) & (d < 5) & (((X + Z) // 2) % 2 == 0), "path.light")
+    g.paint(flat0 & (d >= 3) & (d < 5) & (((X + Z) // 2) % 2 == 1), "path.shade")
+    cxm, czm = (W - 1) / 2.0, (D - 1) / 2.0
+    dia = np.abs(X - cxm) + np.abs(Z - czm)
+    g.paint(flat0 & (dia > 17) & (dia < 19.5) & (d > 6), "path.shade")
+    g.paint(flat0 & (dia > 19.5) & (dia < 21) & (d > 6), "path.light")
+    g.paint(flat0 & (dia < 9) & (dia > 7), "path.shade")
+    g.paint(flat0 & (dia <= 7) & (((X + Z) % 4) < 2), "path.light")
+    for (qx, qz) in ((8, 8), (W - 9, 8), (8, D - 9), (W - 9, D - 9)):
+        rr = np.sqrt((X - qx) ** 2 + (Z - qz) ** 2)
+        g.paint(flat0 & (rr < 3.2) & (d > 5), "accent.light")
+        g.paint(flat0 & (rr < 1.6) & (d > 5), "gold")
     # straw strands: short light lines
     g.paint(base & (((g.X * 3 + g.Z) % 7 == 0) & (r > 0.5)), "path.light")
     edge = (g.X < 7) | (g.X >= W - 7) | (g.Z < 7) | (g.Z >= D - 7)

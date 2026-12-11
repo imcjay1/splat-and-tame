@@ -38,10 +38,10 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 332,
+  "tris": 398,
   "budget": 1100,
   "overBudget": false,
-  "voxelCount": 1454,
+  "voxelCount": 1840,
   "atlas": {
     "width": 256,
     "height": 256,
@@ -52,7 +52,7 @@
       "name": "O_UpgradeStand_2",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 332,
+      "tris": 398,
       "size": [
         8.0,
         12.0,
@@ -67,12 +67,12 @@
       "colour": null
     }
   ],
-  "geometryHash": "69a1c3052e18edac",
+  "geometryHash": "87f61c949ca8f35f",
   "textureHash": {
-    "meadow": "be7e15c1ffca0dce",
-    "candy": "f6bc77e2bdf900b6",
-    "crystal": "bf966bf1ef5cd4d5",
-    "storm": "288674f7cdf64b05"
+    "meadow": "04bae2f91dfe211e",
+    "candy": "dc3e2b8c382cf7de",
+    "crystal": "918c96758c5e6d14",
+    "storm": "78d825c91b8d552a"
   },
   "files": {
     "glb": "assets/kit/meshes/O_UpgradeStand_2.glb",
@@ -86,10 +86,10 @@
     "preview:storm": "assets/kit/previews/O_UpgradeStand_2__storm.png"
   },
   "timings": {
-    "build": 0.003,
-    "mesh": 0.026,
-    "bake": 0.338,
-    "render": 3.56
+    "build": 0.062,
+    "mesh": 0.017,
+    "bake": 0.283,
+    "render": 3.81
   },
   "roblox": {
     "model": null,

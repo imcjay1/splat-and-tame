@@ -18,7 +18,7 @@ META = {
     "islands": ["meadow", "candy", "crystal", "storm"],
     "size": (48, 58, 12),
     "budget": 3000,
-    "variants": {"Meadow": {}, "Candy": {}},
+    "variants": {"Meadow": {}, "Candy": {}, "Crystal": {}, "Storm": {}},
     "sockets": {
         "passage": {"widthStuds": 10, "heightStuds": 17, "axis": "Z"},
         "nameplateFront": {"face": "Front", "sizeStuds": [12, 3], "centreStuds": [0, 25, -3],
@@ -34,7 +34,13 @@ PL, PR, SPRING, RISE = 14, 34, 34, 12
 def build(g, ctx):
     W, Hh, D = g.shape
     cx = W // 2
-    candy = ctx.params["variant"] == "Candy"
+    var = ctx.params["variant"]
+    candy = False
+    if var != "Meadow":
+        import _portals
+        getattr(_portals, var.lower())(g, W, D)
+        _finish(g, W, Hh, D, cx)
+        return
     corner = 4 if candy else 2
     # plinth, shaft, capital (left), mirrored
     g.chamfer_box(0, 0, 0, PL, 4, D, "stone", corner=2)
@@ -130,3 +136,17 @@ def build(g, ctx):
             g.paint(g.is_(role) & (g.Y >= 56) & (H(g, g.X, g.Y, g.Z, 35) < 0.25), role + ".light")
         g.set(cx, 61, D // 2, "roof")                                       # cherry
         g.box(cx - 1, 60, D // 2 - 1, cx + 2, 62, D // 2 + 2, "roof")
+
+
+def _finish(g, W, Hh, D, cx):
+    """Glass pane and glow studs shared by the non-meadow shells."""
+    prof = stepped_arch_profile((PR - PL) // 2, RISE)
+    for y in range(2, SPRING):
+        g.box(PL, y, 5, PR, y + 1, 6, "water")
+    for i, hw in enumerate(prof):
+        g.box(cx - hw, SPRING + i, 5, cx + hw, SPRING + i + 1, 6, "water")
+    for yy in range(8, SPRING - 1, 6):
+        for xx in (PL - 1, PR):
+            g.set(xx, yy, 0, "glow")
+            g.set(xx, yy, D - 1, "glow")
+    g.box(cx - 1, SPRING + RISE + 1, 0, cx + 1, SPRING + RISE + 2, 1, "glow")
