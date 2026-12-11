@@ -22,16 +22,8 @@
     "candy",
     "crystal",
     "storm",
-    "storm_a",
-    "storm_ab",
-    "storm_b",
-    "storm_bb",
-    "storm_c",
-    "storm_cb",
-    "storm_d",
-    "storm_db",
-    "storm_e",
-    "storm_eb"
+    "meadow_ab",
+    "meadow_e"
   ],
   "voxelSize": 0.25,
   "voxels": [
@@ -103,13 +95,18 @@
   "spec": {},
   "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/N_Pebbles_A.glb"
+    "glb": "assets/kit/meshes/N_Pebbles_A.glb",
+    "preview:meadow": "assets/kit/previews/N_Pebbles_A__meadow.png",
+    "preview:meadow_d": "assets/kit/previews/N_Pebbles_A__meadow_d.png",
+    "preview:candy": "assets/kit/previews/N_Pebbles_A__candy.png",
+    "preview:crystal": "assets/kit/previews/N_Pebbles_A__crystal.png",
+    "preview:storm": "assets/kit/previews/N_Pebbles_A__storm.png"
   },
   "timings": {
-    "build": 0.008,
-    "mesh": 0.001,
-    "bake": 0.157,
-    "render": 0.0
+    "build": 0.005,
+    "mesh": 0.002,
+    "bake": 0.072,
+    "render": 0.416
   },
   "roblox": {
     "model": null,

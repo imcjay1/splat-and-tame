@@ -25,6 +25,7 @@
     "crystal_c",
     "meadow_a",
     "meadow_db",
+    "storm_b",
     "storm_c"
   ],
   "voxelSize": 0.25,
@@ -117,6 +118,7 @@
     "crystal_c": "1939842697d2a5ed",
     "meadow_a": "8ec4834b5d13d1e5",
     "meadow_db": "4f71d2c609c1f1ce",
+    "storm_b": "989611d4a8a1f1b8",
     "storm_c": "989611d4a8a1f1b8"
   },
   "spec": {},
@@ -131,6 +133,7 @@
     "texture:crystal_c": "assets/kit/textures/O_BouncePad_A__crystal_c.png",
     "texture:meadow_a": "assets/kit/textures/O_BouncePad_A__meadow_a.png",
     "texture:meadow_db": "assets/kit/textures/O_BouncePad_A__meadow_db.png",
+    "texture:storm_b": "assets/kit/textures/O_BouncePad_A__storm_b.png",
     "texture:storm_c": "assets/kit/textures/O_BouncePad_A__storm_c.png",
     "preview:meadow": "assets/kit/previews/O_BouncePad_A__meadow.png",
     "preview:candy": "assets/kit/previews/O_BouncePad_A__candy.png",
@@ -138,10 +141,10 @@
     "preview:storm": "assets/kit/previews/O_BouncePad_A__storm.png"
   },
   "timings": {
-    "build": 0.004,
+    "build": 0.001,
     "mesh": 0.002,
-    "bake": 0.172,
-    "render": 2.069
+    "bake": 0.053,
+    "render": 0.548
   },
   "roblox": {
     "model": null,

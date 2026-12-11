@@ -7,8 +7,8 @@
   "category": "prop",
   "example": false,
   "tier": "S",
-  "texture": "shared",
-  "textureReason": "default",
+  "texture": "unique",
+  "textureReason": "area atlas costs over 1.5x the triangles",
   "sharedTris": 690,
   "tags": [
     "decor",
@@ -22,7 +22,8 @@
     "candy_a",
     "crystal_a",
     "storm_a",
-    "hub"
+    "hub",
+    "meadow_eb"
   ],
   "voxelSize": 0.5,
   "voxels": [
@@ -48,7 +49,7 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 690,
+  "tris": 260,
   "budget": 2000,
   "overBudget": false,
   "voxelCount": 860,
@@ -62,8 +63,8 @@
     "stone.shade"
   ],
   "atlas": {
-    "width": 1024,
-    "height": 1024,
+    "width": 256,
+    "height": 128,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -71,7 +72,7 @@
       "name": "D_StoneLantern_A",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 682,
+      "tris": 252,
       "transparency": 0.0,
       "role": null,
       "size": [
@@ -108,7 +109,8 @@
         "candy_a": "#8FF0D0",
         "crystal_a": "#9AD8FF",
         "storm_a": "#3FE0D0",
-        "hub": "#FFE9A0"
+        "hub": "#FFE9A0",
+        "meadow_eb": "#FFE18A"
       }
     }
   ],
@@ -212,19 +214,37 @@
   ],
   "collisionMode": "kit",
   "collisionLimit": 12,
-  "geometryHash": "645913d8f9f22a62",
-  "glbHash": "7ec0cba24ef3b8ad",
-  "textureHash": {},
+  "geometryHash": "35b04d77bedcc5af",
+  "glbHash": "3e1a4360877d3d29",
+  "textureHash": {
+    "meadow_a": "80f3d5de3d0f9899",
+    "candy_a": "89f4cb58b8728ceb",
+    "crystal_a": "3e99d623d44f06ab",
+    "storm_a": "b57779dbdcab5bb7",
+    "hub": "ec4abb2e99af818a",
+    "meadow_eb": "0c90ca8da94bd7ba"
+  },
   "spec": {},
   "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/D_StoneLantern_A.glb"
+    "glb": "assets/kit/meshes/D_StoneLantern_A.glb",
+    "texture:meadow_a": "assets/kit/textures/D_StoneLantern_A__meadow_a.png",
+    "texture:candy_a": "assets/kit/textures/D_StoneLantern_A__candy_a.png",
+    "texture:crystal_a": "assets/kit/textures/D_StoneLantern_A__crystal_a.png",
+    "texture:storm_a": "assets/kit/textures/D_StoneLantern_A__storm_a.png",
+    "texture:hub": "assets/kit/textures/D_StoneLantern_A__hub.png",
+    "texture:meadow_eb": "assets/kit/textures/D_StoneLantern_A__meadow_eb.png",
+    "preview:meadow_a": "assets/kit/previews/D_StoneLantern_A__meadow_a.png",
+    "preview:candy_a": "assets/kit/previews/D_StoneLantern_A__candy_a.png",
+    "preview:crystal_a": "assets/kit/previews/D_StoneLantern_A__crystal_a.png",
+    "preview:storm_a": "assets/kit/previews/D_StoneLantern_A__storm_a.png",
+    "preview:hub": "assets/kit/previews/D_StoneLantern_A__hub.png"
   },
   "timings": {
-    "build": 0.001,
-    "mesh": 0.001,
-    "bake": 0.0,
-    "render": 0.0
+    "build": 0.002,
+    "mesh": 0.003,
+    "bake": 0.048,
+    "render": 0.539
   },
   "roblox": {
     "model": null,

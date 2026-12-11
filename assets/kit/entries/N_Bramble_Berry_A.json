@@ -19,7 +19,8 @@
   "palettes": [
     "meadow",
     "meadow_d",
-    "candy"
+    "candy",
+    "meadow_bb"
   ],
   "voxelSize": 0.5,
   "voxels": [
@@ -200,13 +201,16 @@
   "spec": {},
   "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/N_Bramble_Berry_A.glb"
+    "glb": "assets/kit/meshes/N_Bramble_Berry_A.glb",
+    "preview:meadow": "assets/kit/previews/N_Bramble_Berry_A__meadow.png",
+    "preview:meadow_d": "assets/kit/previews/N_Bramble_Berry_A__meadow_d.png",
+    "preview:candy": "assets/kit/previews/N_Bramble_Berry_A__candy.png"
   },
   "timings": {
     "build": 0.003,
-    "mesh": 0.002,
-    "bake": 0.0,
-    "render": 0.0
+    "mesh": 0.004,
+    "bake": 0.064,
+    "render": 0.562
   },
   "roblox": {
     "model": null,

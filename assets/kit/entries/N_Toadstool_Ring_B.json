@@ -7,8 +7,8 @@
   "category": "foliage",
   "example": false,
   "tier": "F",
-  "texture": "shared",
-  "textureReason": "default",
+  "texture": "unique",
+  "textureReason": "area atlas costs over 1.5x the triangles",
   "sharedTris": 1752,
   "tags": [
     "plant",
@@ -19,7 +19,8 @@
   "palettes": [
     "meadow",
     "meadow_d",
-    "candy"
+    "candy",
+    "meadow_a"
   ],
   "voxelSize": 0.25,
   "voxels": [
@@ -45,7 +46,7 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 1752,
+  "tris": 770,
   "budget": 1800,
   "overBudget": false,
   "voxelCount": 808,
@@ -59,8 +60,8 @@
     "trim"
   ],
   "atlas": {
-    "width": 1024,
-    "height": 1024,
+    "width": 256,
+    "height": 256,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -68,7 +69,7 @@
       "name": "N_Toadstool_Ring_B",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 1752,
+      "tris": 770,
       "transparency": 0.0,
       "role": null,
       "size": [
@@ -172,19 +173,31 @@
   ],
   "collisionMode": "kit",
   "collisionLimit": 12,
-  "geometryHash": "3a35d039ad9d3af6",
-  "glbHash": "02066fa383c79c57",
-  "textureHash": {},
+  "geometryHash": "80ec3ff54355f6ce",
+  "glbHash": "70148e8f592ab315",
+  "textureHash": {
+    "meadow": "c1afcd0aec62fa2b",
+    "meadow_d": "88d9e01f97e5354e",
+    "candy": "74d5a47caca3dbd0",
+    "meadow_a": "31420f3d891c454a"
+  },
   "spec": {},
   "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/N_Toadstool_Ring_B.glb"
+    "glb": "assets/kit/meshes/N_Toadstool_Ring_B.glb",
+    "texture:meadow": "assets/kit/textures/N_Toadstool_Ring_B__meadow.png",
+    "texture:meadow_d": "assets/kit/textures/N_Toadstool_Ring_B__meadow_d.png",
+    "texture:candy": "assets/kit/textures/N_Toadstool_Ring_B__candy.png",
+    "texture:meadow_a": "assets/kit/textures/N_Toadstool_Ring_B__meadow_a.png",
+    "preview:meadow": "assets/kit/previews/N_Toadstool_Ring_B__meadow.png",
+    "preview:meadow_d": "assets/kit/previews/N_Toadstool_Ring_B__meadow_d.png",
+    "preview:candy": "assets/kit/previews/N_Toadstool_Ring_B__candy.png"
   },
   "timings": {
-    "build": 0.001,
-    "mesh": 0.002,
-    "bake": 0.0,
-    "render": 0.0
+    "build": 0.002,
+    "mesh": 0.004,
+    "bake": 0.078,
+    "render": 0.451
   },
   "roblox": {
     "model": null,

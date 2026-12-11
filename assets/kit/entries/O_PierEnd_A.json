@@ -22,8 +22,7 @@
     "candy",
     "crystal",
     "storm",
-    "hub",
-    "storm_c"
+    "hub"
   ],
   "voxelSize": 0.5,
   "voxels": [
@@ -110,8 +109,7 @@
         "candy": "#8FF0D0",
         "crystal": "#9AD8FF",
         "storm": "#3FE0D0",
-        "hub": "#FFE9A0",
-        "storm_c": "#3FE0D0"
+        "hub": "#FFE9A0"
       }
     }
   ],
@@ -138,8 +136,7 @@
     "candy": "83ec8a725c4b5e80",
     "crystal": "d8efac924cc67277",
     "storm": "fd34b4ed4c264825",
-    "hub": "f7453a4075ecbfae",
-    "storm_c": "639f408cc3f3fc22"
+    "hub": "f7453a4075ecbfae"
   },
   "spec": {},
   "sockets": null,
@@ -150,17 +147,16 @@
     "texture:crystal": "assets/kit/textures/O_PierEnd_A__crystal.png",
     "texture:storm": "assets/kit/textures/O_PierEnd_A__storm.png",
     "texture:hub": "assets/kit/textures/O_PierEnd_A__hub.png",
-    "texture:storm_c": "assets/kit/textures/O_PierEnd_A__storm_c.png",
     "preview:meadow": "assets/kit/previews/O_PierEnd_A__meadow.png",
     "preview:candy": "assets/kit/previews/O_PierEnd_A__candy.png",
     "preview:crystal": "assets/kit/previews/O_PierEnd_A__crystal.png",
     "preview:storm": "assets/kit/previews/O_PierEnd_A__storm.png"
   },
   "timings": {
-    "build": 0.003,
+    "build": 0.001,
     "mesh": 0.003,
-    "bake": 0.208,
-    "render": 2.789
+    "bake": 0.051,
+    "render": 0.801
   },
   "roblox": {
     "model": null,

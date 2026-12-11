@@ -19,7 +19,8 @@
   "palettes": [
     "meadow",
     "meadow_d",
-    "candy"
+    "candy",
+    "meadow_ab"
   ],
   "voxelSize": 0.25,
   "voxels": [
@@ -129,13 +130,16 @@
   "spec": {},
   "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/N_Clover_Patch_B.glb"
+    "glb": "assets/kit/meshes/N_Clover_Patch_B.glb",
+    "preview:meadow": "assets/kit/previews/N_Clover_Patch_B__meadow.png",
+    "preview:meadow_d": "assets/kit/previews/N_Clover_Patch_B__meadow_d.png",
+    "preview:candy": "assets/kit/previews/N_Clover_Patch_B__candy.png"
   },
   "timings": {
     "build": 0.001,
-    "mesh": 0.001,
+    "mesh": 0.002,
     "bake": 0.0,
-    "render": 0.0
+    "render": 0.43
   },
   "roblox": {
     "model": null,

@@ -23,7 +23,8 @@
     "crystal_a",
     "storm_a",
     "hub",
-    "candy_db"
+    "candy_db",
+    "meadow_cb"
   ],
   "voxelSize": 0.5,
   "voxels": [
@@ -181,13 +182,18 @@
   "spec": {},
   "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/D_Crates_C.glb"
+    "glb": "assets/kit/meshes/D_Crates_C.glb",
+    "preview:meadow_a": "assets/kit/previews/D_Crates_C__meadow_a.png",
+    "preview:candy_a": "assets/kit/previews/D_Crates_C__candy_a.png",
+    "preview:crystal_a": "assets/kit/previews/D_Crates_C__crystal_a.png",
+    "preview:storm_a": "assets/kit/previews/D_Crates_C__storm_a.png",
+    "preview:hub": "assets/kit/previews/D_Crates_C__hub.png"
   },
   "timings": {
     "build": 0.001,
-    "mesh": 0.001,
-    "bake": 0.0,
-    "render": 0.0
+    "mesh": 0.002,
+    "bake": 0.034,
+    "render": 0.814
   },
   "roblox": {
     "model": null,

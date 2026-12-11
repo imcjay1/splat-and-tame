@@ -7,8 +7,8 @@
   "category": "foliage",
   "example": false,
   "tier": "S",
-  "texture": "shared",
-  "textureReason": "default",
+  "texture": "unique",
+  "textureReason": "area atlas costs over 1.5x the triangles",
   "sharedTris": 762,
   "tags": [
     "tree",
@@ -45,7 +45,7 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 762,
+  "tris": 424,
   "budget": 4000,
   "overBudget": false,
   "voxelCount": 1019,
@@ -58,8 +58,8 @@
     "leaf.shade"
   ],
   "atlas": {
-    "width": 1024,
-    "height": 1024,
+    "width": 256,
+    "height": 128,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -67,7 +67,7 @@
       "name": "N_Tree_Pine_S_C",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 762,
+      "tris": 424,
       "transparency": 0.0,
       "role": null,
       "size": [
@@ -123,19 +123,29 @@
   ],
   "collisionMode": "kit",
   "collisionLimit": 12,
-  "geometryHash": "0f8e3e0bb52cbdf8",
-  "glbHash": "b66b9dddca1ba38a",
-  "textureHash": {},
+  "geometryHash": "8ca80aca2d5fed15",
+  "glbHash": "0328bef87204eae2",
+  "textureHash": {
+    "meadow": "b97f7c379ecc8d30",
+    "meadow_d": "92edc5cee1a037ac",
+    "candy": "47fd30139cfa8990"
+  },
   "spec": {},
   "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/N_Tree_Pine_S_C.glb"
+    "glb": "assets/kit/meshes/N_Tree_Pine_S_C.glb",
+    "texture:meadow": "assets/kit/textures/N_Tree_Pine_S_C__meadow.png",
+    "texture:meadow_d": "assets/kit/textures/N_Tree_Pine_S_C__meadow_d.png",
+    "texture:candy": "assets/kit/textures/N_Tree_Pine_S_C__candy.png",
+    "preview:meadow": "assets/kit/previews/N_Tree_Pine_S_C__meadow.png",
+    "preview:meadow_d": "assets/kit/previews/N_Tree_Pine_S_C__meadow_d.png",
+    "preview:candy": "assets/kit/previews/N_Tree_Pine_S_C__candy.png"
   },
   "timings": {
     "build": 0.002,
     "mesh": 0.002,
-    "bake": 0.0,
-    "render": 0.0
+    "bake": 0.037,
+    "render": 0.44
   },
   "roblox": {
     "model": null,

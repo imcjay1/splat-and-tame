@@ -147,13 +147,18 @@
   "spec": {},
   "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/D_FlowerPot_B.glb"
+    "glb": "assets/kit/meshes/D_FlowerPot_B.glb",
+    "preview:meadow_a": "assets/kit/previews/D_FlowerPot_B__meadow_a.png",
+    "preview:candy_a": "assets/kit/previews/D_FlowerPot_B__candy_a.png",
+    "preview:crystal_a": "assets/kit/previews/D_FlowerPot_B__crystal_a.png",
+    "preview:storm_a": "assets/kit/previews/D_FlowerPot_B__storm_a.png",
+    "preview:hub": "assets/kit/previews/D_FlowerPot_B__hub.png"
   },
   "timings": {
-    "build": 0.002,
-    "mesh": 0.001,
+    "build": 0.003,
+    "mesh": 0.003,
     "bake": 0.0,
-    "render": 0.0
+    "render": 0.717
   },
   "roblox": {
     "model": null,

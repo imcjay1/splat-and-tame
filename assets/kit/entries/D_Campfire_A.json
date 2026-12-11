@@ -7,8 +7,8 @@
   "category": "prop",
   "example": false,
   "tier": "S",
-  "texture": "shared",
-  "textureReason": "default",
+  "texture": "unique",
+  "textureReason": "area atlas costs over 1.5x the triangles",
   "sharedTris": 660,
   "tags": [
     "decor",
@@ -49,7 +49,7 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 660,
+  "tris": 400,
   "budget": 2000,
   "overBudget": false,
   "voxelCount": 573,
@@ -67,8 +67,8 @@
     "wood.light"
   ],
   "atlas": {
-    "width": 1024,
-    "height": 1024,
+    "width": 256,
+    "height": 128,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -76,7 +76,7 @@
       "name": "D_Campfire_A",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 652,
+      "tris": 392,
       "transparency": 0.0,
       "role": null,
       "size": [
@@ -145,19 +145,35 @@
   ],
   "collisionMode": "kit",
   "collisionLimit": 12,
-  "geometryHash": "051c7989208f2e6c",
-  "glbHash": "8b2d774f3914bec0",
-  "textureHash": {},
+  "geometryHash": "0e0be0a038177517",
+  "glbHash": "b41f513d4742b973",
+  "textureHash": {
+    "meadow_a": "e87fb83693ce2fa5",
+    "candy_a": "2d45453e9664f6ae",
+    "crystal_a": "98ff1802de82e4d0",
+    "storm_a": "ab7aec2411a81b59",
+    "hub": "61f49f24587b9dfe"
+  },
   "spec": {},
   "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/D_Campfire_A.glb"
+    "glb": "assets/kit/meshes/D_Campfire_A.glb",
+    "texture:meadow_a": "assets/kit/textures/D_Campfire_A__meadow_a.png",
+    "texture:candy_a": "assets/kit/textures/D_Campfire_A__candy_a.png",
+    "texture:crystal_a": "assets/kit/textures/D_Campfire_A__crystal_a.png",
+    "texture:storm_a": "assets/kit/textures/D_Campfire_A__storm_a.png",
+    "texture:hub": "assets/kit/textures/D_Campfire_A__hub.png",
+    "preview:meadow_a": "assets/kit/previews/D_Campfire_A__meadow_a.png",
+    "preview:candy_a": "assets/kit/previews/D_Campfire_A__candy_a.png",
+    "preview:crystal_a": "assets/kit/previews/D_Campfire_A__crystal_a.png",
+    "preview:storm_a": "assets/kit/previews/D_Campfire_A__storm_a.png",
+    "preview:hub": "assets/kit/previews/D_Campfire_A__hub.png"
   },
   "timings": {
     "build": 0.001,
-    "mesh": 0.002,
-    "bake": 0.0,
-    "render": 0.0
+    "mesh": 0.005,
+    "bake": 0.057,
+    "render": 0.767
   },
   "roblox": {
     "model": null,

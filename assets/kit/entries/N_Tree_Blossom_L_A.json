@@ -175,13 +175,16 @@
     "glb": "assets/kit/meshes/N_Tree_Blossom_L_A.glb",
     "texture:meadow": "assets/kit/textures/N_Tree_Blossom_L_A__meadow.png",
     "texture:meadow_d": "assets/kit/textures/N_Tree_Blossom_L_A__meadow_d.png",
-    "texture:candy": "assets/kit/textures/N_Tree_Blossom_L_A__candy.png"
+    "texture:candy": "assets/kit/textures/N_Tree_Blossom_L_A__candy.png",
+    "preview:meadow": "assets/kit/previews/N_Tree_Blossom_L_A__meadow.png",
+    "preview:meadow_d": "assets/kit/previews/N_Tree_Blossom_L_A__meadow_d.png",
+    "preview:candy": "assets/kit/previews/N_Tree_Blossom_L_A__candy.png"
   },
   "timings": {
-    "build": 0.121,
-    "mesh": 0.039,
-    "bake": 0.367,
-    "render": 0.0
+    "build": 0.059,
+    "mesh": 0.02,
+    "bake": 0.161,
+    "render": 0.654
   },
   "roblox": {
     "model": null,

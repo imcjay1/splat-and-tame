@@ -20,8 +20,7 @@
     "meadow",
     "candy",
     "crystal",
-    "storm",
-    "storm_a"
+    "storm"
   ],
   "voxelSize": 0.5,
   "voxels": [
@@ -95,8 +94,7 @@
     "meadow": "f1009f139882196b",
     "candy": "db0b13eef95ccdce",
     "crystal": "3d4e74cd99c97a17",
-    "storm": "cc1490b46c977ac9",
-    "storm_a": "bd330e237a3d2adc"
+    "storm": "cc1490b46c977ac9"
   },
   "spec": {},
   "sockets": null,
@@ -106,13 +104,16 @@
     "texture:candy": "assets/kit/textures/T_Underside_Tip_A__candy.png",
     "texture:crystal": "assets/kit/textures/T_Underside_Tip_A__crystal.png",
     "texture:storm": "assets/kit/textures/T_Underside_Tip_A__storm.png",
-    "texture:storm_a": "assets/kit/textures/T_Underside_Tip_A__storm_a.png"
+    "preview:meadow": "assets/kit/previews/T_Underside_Tip_A__meadow.png",
+    "preview:candy": "assets/kit/previews/T_Underside_Tip_A__candy.png",
+    "preview:crystal": "assets/kit/previews/T_Underside_Tip_A__crystal.png",
+    "preview:storm": "assets/kit/previews/T_Underside_Tip_A__storm.png"
   },
   "timings": {
-    "build": 0.023,
-    "mesh": 0.063,
-    "bake": 0.694,
-    "render": 0.0
+    "build": 0.009,
+    "mesh": 0.02,
+    "bake": 0.171,
+    "render": 0.445
   },
   "roblox": {
     "model": null,

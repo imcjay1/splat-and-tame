@@ -7,8 +7,8 @@
   "category": "cliff",
   "example": false,
   "tier": "S",
-  "texture": "shared",
-  "textureReason": "default",
+  "texture": "unique",
+  "textureReason": "area atlas costs over 1.5x the triangles",
   "sharedTris": 652,
   "tags": [
     "terrain",
@@ -21,7 +21,18 @@
     "meadow",
     "candy",
     "crystal",
-    "storm"
+    "storm",
+    "candy_db",
+    "candy_e",
+    "candy_eb",
+    "crystal_db",
+    "crystal_e",
+    "crystal_eb",
+    "meadow_db",
+    "meadow_e",
+    "storm_db",
+    "storm_e",
+    "storm_eb"
   ],
   "voxelSize": 0.5,
   "voxels": [
@@ -50,7 +61,7 @@
     "+x",
     "+z"
   ],
-  "tris": 652,
+  "tris": 240,
   "budget": 1000,
   "overBudget": false,
   "voxelCount": 2012,
@@ -65,8 +76,8 @@
     "stone.light"
   ],
   "atlas": {
-    "width": 1024,
-    "height": 1024,
+    "width": 256,
+    "height": 256,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -74,7 +85,7 @@
       "name": "T_Cliff_CornerOut_H16_A",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 652,
+      "tris": 240,
       "transparency": 0.0,
       "role": null,
       "size": [
@@ -190,19 +201,50 @@
   ],
   "collisionMode": "kit",
   "collisionLimit": 12,
-  "geometryHash": "f0ef8469c4dd6917",
-  "glbHash": "fea8fb897454b22f",
-  "textureHash": {},
+  "geometryHash": "fdfb84f9aab8c7a0",
+  "glbHash": "d384ccb61f62307d",
+  "textureHash": {
+    "meadow": "a13f714cbeea4cbb",
+    "candy": "6962af013a47a370",
+    "crystal": "b21b163940b12f01",
+    "storm": "e3bb3dc6ad2015b1",
+    "candy_db": "5c14e2b8d1253c70",
+    "candy_e": "3f8ad89d3c522a01",
+    "candy_eb": "82764b654c10d91a",
+    "crystal_db": "fc305950fbf24961",
+    "crystal_e": "8b080521d7965600",
+    "crystal_eb": "98dc98ebf95ed311",
+    "meadow_db": "daf6864371614267",
+    "meadow_e": "f087c29d9dfb0a66",
+    "storm_db": "da183352b0ebeff3",
+    "storm_e": "ffe1f956c4be81c4",
+    "storm_eb": "22a676fa54bf82c8"
+  },
   "spec": {},
   "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/T_Cliff_CornerOut_H16_A.glb"
+    "glb": "assets/kit/meshes/T_Cliff_CornerOut_H16_A.glb",
+    "texture:meadow": "assets/kit/textures/T_Cliff_CornerOut_H16_A__meadow.png",
+    "texture:candy": "assets/kit/textures/T_Cliff_CornerOut_H16_A__candy.png",
+    "texture:crystal": "assets/kit/textures/T_Cliff_CornerOut_H16_A__crystal.png",
+    "texture:storm": "assets/kit/textures/T_Cliff_CornerOut_H16_A__storm.png",
+    "texture:candy_db": "assets/kit/textures/T_Cliff_CornerOut_H16_A__candy_db.png",
+    "texture:candy_e": "assets/kit/textures/T_Cliff_CornerOut_H16_A__candy_e.png",
+    "texture:candy_eb": "assets/kit/textures/T_Cliff_CornerOut_H16_A__candy_eb.png",
+    "texture:crystal_db": "assets/kit/textures/T_Cliff_CornerOut_H16_A__crystal_db.png",
+    "texture:crystal_e": "assets/kit/textures/T_Cliff_CornerOut_H16_A__crystal_e.png",
+    "texture:crystal_eb": "assets/kit/textures/T_Cliff_CornerOut_H16_A__crystal_eb.png",
+    "texture:meadow_db": "assets/kit/textures/T_Cliff_CornerOut_H16_A__meadow_db.png",
+    "texture:meadow_e": "assets/kit/textures/T_Cliff_CornerOut_H16_A__meadow_e.png",
+    "texture:storm_db": "assets/kit/textures/T_Cliff_CornerOut_H16_A__storm_db.png",
+    "texture:storm_e": "assets/kit/textures/T_Cliff_CornerOut_H16_A__storm_e.png",
+    "texture:storm_eb": "assets/kit/textures/T_Cliff_CornerOut_H16_A__storm_eb.png"
   },
   "timings": {
-    "build": 0.006,
-    "mesh": 0.001,
-    "bake": 0.0,
-    "render": 0.004
+    "build": 0.002,
+    "mesh": 0.002,
+    "bake": 0.101,
+    "render": 0.0
   },
   "roblox": {
     "model": null,

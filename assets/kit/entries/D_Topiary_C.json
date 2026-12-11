@@ -7,8 +7,8 @@
   "category": "prop",
   "example": false,
   "tier": "S",
-  "texture": "shared",
-  "textureReason": "default",
+  "texture": "unique",
+  "textureReason": "area atlas costs over 1.5x the triangles",
   "sharedTris": 1000,
   "tags": [
     "decor",
@@ -47,7 +47,7 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 1000,
+  "tris": 656,
   "budget": 2000,
   "overBudget": false,
   "voxelCount": 1038,
@@ -64,8 +64,8 @@
     "soil.shade"
   ],
   "atlas": {
-    "width": 1024,
-    "height": 1024,
+    "width": 256,
+    "height": 256,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -73,7 +73,7 @@
       "name": "D_Topiary_C",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 1000,
+      "tris": 656,
       "transparency": 0.0,
       "role": null,
       "size": [
@@ -141,19 +141,35 @@
   ],
   "collisionMode": "kit",
   "collisionLimit": 12,
-  "geometryHash": "f2125467a8dcfe7d",
-  "glbHash": "0a4ab32b31f21047",
-  "textureHash": {},
+  "geometryHash": "6db646b6ecb16ee0",
+  "glbHash": "6d4ff3921c7fd19b",
+  "textureHash": {
+    "meadow_a": "9b6c1c14a0fadbb4",
+    "candy_a": "01055ec61c05bcd6",
+    "crystal_a": "d84d37d5146518ec",
+    "storm_a": "74b3a171cbbef8c5",
+    "hub": "46dea0b9d11b7be4"
+  },
   "spec": {},
   "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/D_Topiary_C.glb"
+    "glb": "assets/kit/meshes/D_Topiary_C.glb",
+    "texture:meadow_a": "assets/kit/textures/D_Topiary_C__meadow_a.png",
+    "texture:candy_a": "assets/kit/textures/D_Topiary_C__candy_a.png",
+    "texture:crystal_a": "assets/kit/textures/D_Topiary_C__crystal_a.png",
+    "texture:storm_a": "assets/kit/textures/D_Topiary_C__storm_a.png",
+    "texture:hub": "assets/kit/textures/D_Topiary_C__hub.png",
+    "preview:meadow_a": "assets/kit/previews/D_Topiary_C__meadow_a.png",
+    "preview:candy_a": "assets/kit/previews/D_Topiary_C__candy_a.png",
+    "preview:crystal_a": "assets/kit/previews/D_Topiary_C__crystal_a.png",
+    "preview:storm_a": "assets/kit/previews/D_Topiary_C__storm_a.png",
+    "preview:hub": "assets/kit/previews/D_Topiary_C__hub.png"
   },
   "timings": {
     "build": 0.001,
-    "mesh": 0.001,
-    "bake": 0.0,
-    "render": 0.0
+    "mesh": 0.003,
+    "bake": 0.076,
+    "render": 0.559
   },
   "roblox": {
     "model": null,

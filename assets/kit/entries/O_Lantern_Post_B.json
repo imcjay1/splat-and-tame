@@ -22,7 +22,9 @@
     "candy",
     "crystal",
     "storm",
-    "storm_c"
+    "storm_bb",
+    "storm_c",
+    "storm_cb"
   ],
   "voxelSize": 0.5,
   "voxels": [
@@ -106,7 +108,9 @@
         "candy": "#8FF0D0",
         "crystal": "#9AD8FF",
         "storm": "#3FE0D0",
-        "storm_c": "#3FE0D0"
+        "storm_bb": "#3FE0D0",
+        "storm_c": "#3FE0D0",
+        "storm_cb": "#3FE0D0"
       }
     }
   ],
@@ -201,8 +205,8 @@
   "timings": {
     "build": 0.001,
     "mesh": 0.002,
-    "bake": 0.112,
-    "render": 1.319
+    "bake": 0.0,
+    "render": 0.372
   },
   "roblox": {
     "model": null,

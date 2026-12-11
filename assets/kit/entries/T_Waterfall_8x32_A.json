@@ -7,8 +7,8 @@
   "category": "tile",
   "example": false,
   "tier": "S",
-  "texture": "shared",
-  "textureReason": "default",
+  "texture": "unique",
+  "textureReason": "area atlas costs over 1.5x the triangles",
   "sharedTris": 1286,
   "tags": [
     "terrain",
@@ -21,7 +21,13 @@
     "meadow",
     "candy",
     "crystal",
-    "storm"
+    "storm",
+    "crystal_b",
+    "crystal_bb",
+    "meadow_a",
+    "meadow_ab",
+    "meadow_c",
+    "meadow_db"
   ],
   "voxelSize": 0.5,
   "voxels": [
@@ -49,7 +55,7 @@
   "closedSides": [
     "+y"
   ],
-  "tris": 1286,
+  "tris": 146,
   "budget": 1500,
   "overBudget": false,
   "voxelCount": 6060,
@@ -64,8 +70,8 @@
     "water"
   ],
   "atlas": {
-    "width": 1024,
-    "height": 1024,
+    "width": 512,
+    "height": 512,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -73,7 +79,7 @@
       "name": "T_Waterfall_8x32_A",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 1244,
+      "tris": 114,
       "transparency": 0.0,
       "role": null,
       "size": [
@@ -91,8 +97,8 @@
     {
       "name": "T_Waterfall_8x32_A_Water",
       "material": "Glass",
-      "textured": true,
-      "tris": 42,
+      "textured": false,
+      "tris": 32,
       "transparency": 0.35,
       "role": "water",
       "size": [
@@ -105,7 +111,18 @@
         16.0,
         -0.75
       ],
-      "colour": null
+      "colour": {
+        "meadow": "#6EC8F0",
+        "candy": "#6EC8F0",
+        "crystal": "#6EC8F0",
+        "storm": "#6EC8F0",
+        "crystal_b": "#7AD3EE",
+        "crystal_bb": "#7AD3EE",
+        "meadow_a": "#5FBDEB",
+        "meadow_ab": "#5FBDEB",
+        "meadow_c": "#5FBDEB",
+        "meadow_db": "#5FBDEB"
+      }
     }
   ],
   "collision": [
@@ -208,19 +225,40 @@
   ],
   "collisionMode": "kit",
   "collisionLimit": 12,
-  "geometryHash": "809aa3643b4a3ace",
-  "glbHash": "22b3b4e419a90cc2",
-  "textureHash": {},
+  "geometryHash": "52c70b26c54762e5",
+  "glbHash": "af9ab7913f12e576",
+  "textureHash": {
+    "meadow": "e2e9ff95fcdfc253",
+    "candy": "b053877bd384786f",
+    "crystal": "4186e888c6be4696",
+    "storm": "043e52cc65805d81",
+    "crystal_b": "44902a7b7af19ac9",
+    "crystal_bb": "f77c1e7b12352923",
+    "meadow_a": "345cfa26693db48b",
+    "meadow_ab": "4065dfa3909833b8",
+    "meadow_c": "b5007cb4a62b5502",
+    "meadow_db": "d37207ff97022d4a"
+  },
   "spec": {},
   "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/T_Waterfall_8x32_A.glb"
+    "glb": "assets/kit/meshes/T_Waterfall_8x32_A.glb",
+    "texture:meadow": "assets/kit/textures/T_Waterfall_8x32_A__meadow.png",
+    "texture:candy": "assets/kit/textures/T_Waterfall_8x32_A__candy.png",
+    "texture:crystal": "assets/kit/textures/T_Waterfall_8x32_A__crystal.png",
+    "texture:storm": "assets/kit/textures/T_Waterfall_8x32_A__storm.png",
+    "texture:crystal_b": "assets/kit/textures/T_Waterfall_8x32_A__crystal_b.png",
+    "texture:crystal_bb": "assets/kit/textures/T_Waterfall_8x32_A__crystal_bb.png",
+    "texture:meadow_a": "assets/kit/textures/T_Waterfall_8x32_A__meadow_a.png",
+    "texture:meadow_ab": "assets/kit/textures/T_Waterfall_8x32_A__meadow_ab.png",
+    "texture:meadow_c": "assets/kit/textures/T_Waterfall_8x32_A__meadow_c.png",
+    "texture:meadow_db": "assets/kit/textures/T_Waterfall_8x32_A__meadow_db.png"
   },
   "timings": {
     "build": 0.001,
-    "mesh": 0.011,
-    "bake": 0.0,
-    "render": 0.009
+    "mesh": 0.004,
+    "bake": 0.061,
+    "render": 0.071
   },
   "roblox": {
     "model": null,

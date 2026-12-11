@@ -7,8 +7,8 @@
   "category": "foliage",
   "example": false,
   "tier": "S",
-  "texture": "shared",
-  "textureReason": "default",
+  "texture": "unique",
+  "textureReason": "area atlas costs over 1.5x the triangles",
   "sharedTris": 2578,
   "tags": [
     "tree",
@@ -19,7 +19,8 @@
   "palettes": [
     "meadow",
     "meadow_d",
-    "candy"
+    "candy",
+    "meadow_c"
   ],
   "voxelSize": 0.5,
   "voxels": [
@@ -45,7 +46,7 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 2578,
+  "tris": 864,
   "budget": 3500,
   "overBudget": false,
   "voxelCount": 9732,
@@ -57,8 +58,8 @@
     "leaf.shade"
   ],
   "atlas": {
-    "width": 1024,
-    "height": 1024,
+    "width": 512,
+    "height": 512,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -66,7 +67,7 @@
       "name": "N_Tree_Willow_A",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 2578,
+      "tris": 864,
       "transparency": 0.0,
       "role": null,
       "size": [
@@ -146,19 +147,31 @@
   ],
   "collisionMode": "kit",
   "collisionLimit": 12,
-  "geometryHash": "6c1942528b572b3a",
-  "glbHash": "d04ef6c74c8690f3",
-  "textureHash": {},
+  "geometryHash": "b8e7fab331505ace",
+  "glbHash": "193b43ecc8350f02",
+  "textureHash": {
+    "meadow": "faff9a7c8615a2da",
+    "meadow_d": "f734c08c36737df1",
+    "candy": "c4c8359faa7ea36f",
+    "meadow_c": "f4f90035e67503b9"
+  },
   "spec": {},
   "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/N_Tree_Willow_A.glb"
+    "glb": "assets/kit/meshes/N_Tree_Willow_A.glb",
+    "texture:meadow": "assets/kit/textures/N_Tree_Willow_A__meadow.png",
+    "texture:meadow_d": "assets/kit/textures/N_Tree_Willow_A__meadow_d.png",
+    "texture:candy": "assets/kit/textures/N_Tree_Willow_A__candy.png",
+    "texture:meadow_c": "assets/kit/textures/N_Tree_Willow_A__meadow_c.png",
+    "preview:meadow": "assets/kit/previews/N_Tree_Willow_A__meadow.png",
+    "preview:meadow_d": "assets/kit/previews/N_Tree_Willow_A__meadow_d.png",
+    "preview:candy": "assets/kit/previews/N_Tree_Willow_A__candy.png"
   },
   "timings": {
-    "build": 0.036,
-    "mesh": 0.012,
-    "bake": 0.0,
-    "render": 0.0
+    "build": 0.013,
+    "mesh": 0.009,
+    "bake": 0.13,
+    "render": 0.505
   },
   "roblox": {
     "model": null,

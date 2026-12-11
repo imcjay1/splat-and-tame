@@ -7,8 +7,8 @@
   "category": "prop",
   "example": false,
   "tier": "S",
-  "texture": "shared",
-  "textureReason": "default",
+  "texture": "unique",
+  "textureReason": "area atlas costs over 1.5x the triangles",
   "sharedTris": 1076,
   "tags": [
     "decor",
@@ -21,7 +21,9 @@
     "candy_a",
     "crystal_a",
     "storm_a",
-    "hub"
+    "hub",
+    "meadow_bb",
+    "meadow_d"
   ],
   "voxelSize": 0.5,
   "voxels": [
@@ -47,7 +49,7 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 1076,
+  "tris": 660,
   "budget": 2000,
   "overBudget": false,
   "voxelCount": 1300,
@@ -63,8 +65,8 @@
     "soil.shade"
   ],
   "atlas": {
-    "width": 1024,
-    "height": 1024,
+    "width": 256,
+    "height": 128,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -72,7 +74,7 @@
       "name": "D_Topiary_A",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 1076,
+      "tris": 660,
       "transparency": 0.0,
       "role": null,
       "size": [
@@ -188,19 +190,39 @@
   ],
   "collisionMode": "kit",
   "collisionLimit": 12,
-  "geometryHash": "547d4d84cb735353",
-  "glbHash": "58bdb22e4206ae84",
-  "textureHash": {},
+  "geometryHash": "5ddcb7f7fc56e04c",
+  "glbHash": "786b888f0f0f6bff",
+  "textureHash": {
+    "meadow_a": "00b7b8d98b6cbba3",
+    "candy_a": "c6a20168a03c9e55",
+    "crystal_a": "207aa8df8765eb9f",
+    "storm_a": "123844fc5ef113f2",
+    "hub": "05f6b15330fb3689",
+    "meadow_bb": "fca25b50f49d4f11",
+    "meadow_d": "68fdc05d2e347a44"
+  },
   "spec": {},
   "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/D_Topiary_A.glb"
+    "glb": "assets/kit/meshes/D_Topiary_A.glb",
+    "texture:meadow_a": "assets/kit/textures/D_Topiary_A__meadow_a.png",
+    "texture:candy_a": "assets/kit/textures/D_Topiary_A__candy_a.png",
+    "texture:crystal_a": "assets/kit/textures/D_Topiary_A__crystal_a.png",
+    "texture:storm_a": "assets/kit/textures/D_Topiary_A__storm_a.png",
+    "texture:hub": "assets/kit/textures/D_Topiary_A__hub.png",
+    "texture:meadow_bb": "assets/kit/textures/D_Topiary_A__meadow_bb.png",
+    "texture:meadow_d": "assets/kit/textures/D_Topiary_A__meadow_d.png",
+    "preview:meadow_a": "assets/kit/previews/D_Topiary_A__meadow_a.png",
+    "preview:candy_a": "assets/kit/previews/D_Topiary_A__candy_a.png",
+    "preview:crystal_a": "assets/kit/previews/D_Topiary_A__crystal_a.png",
+    "preview:storm_a": "assets/kit/previews/D_Topiary_A__storm_a.png",
+    "preview:hub": "assets/kit/previews/D_Topiary_A__hub.png"
   },
   "timings": {
     "build": 0.001,
-    "mesh": 0.001,
-    "bake": 0.0,
-    "render": 0.0
+    "mesh": 0.003,
+    "bake": 0.101,
+    "render": 0.618
   },
   "roblox": {
     "model": null,

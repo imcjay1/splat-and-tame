@@ -7,8 +7,8 @@
   "category": "foliage",
   "example": false,
   "tier": "S",
-  "texture": "shared",
-  "textureReason": "default",
+  "texture": "unique",
+  "textureReason": "area atlas costs over 1.5x the triangles",
   "sharedTris": 684,
   "tags": [
     "plant",
@@ -45,7 +45,7 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 684,
+  "tris": 370,
   "budget": 1200,
   "overBudget": false,
   "voxelCount": 1461,
@@ -59,8 +59,8 @@
     "trim.shade"
   ],
   "atlas": {
-    "width": 1024,
-    "height": 1024,
+    "width": 256,
+    "height": 128,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -68,7 +68,7 @@
       "name": "N_Mushroom_L_B",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 684,
+      "tris": 370,
       "transparency": 0.0,
       "role": null,
       "size": [
@@ -148,19 +148,29 @@
   ],
   "collisionMode": "kit",
   "collisionLimit": 12,
-  "geometryHash": "c5d1159c45f2f61c",
-  "glbHash": "084ef9075bdb1b88",
-  "textureHash": {},
+  "geometryHash": "1db22afc3fdb51dd",
+  "glbHash": "c5030b9323a32b00",
+  "textureHash": {
+    "meadow": "cd1124e017e817dd",
+    "meadow_d": "a0a473ad62440fe7",
+    "candy": "2741ab22ae180527"
+  },
   "spec": {},
   "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/N_Mushroom_L_B.glb"
+    "glb": "assets/kit/meshes/N_Mushroom_L_B.glb",
+    "texture:meadow": "assets/kit/textures/N_Mushroom_L_B__meadow.png",
+    "texture:meadow_d": "assets/kit/textures/N_Mushroom_L_B__meadow_d.png",
+    "texture:candy": "assets/kit/textures/N_Mushroom_L_B__candy.png",
+    "preview:meadow": "assets/kit/previews/N_Mushroom_L_B__meadow.png",
+    "preview:meadow_d": "assets/kit/previews/N_Mushroom_L_B__meadow_d.png",
+    "preview:candy": "assets/kit/previews/N_Mushroom_L_B__candy.png"
   },
   "timings": {
     "build": 0.001,
-    "mesh": 0.001,
-    "bake": 0.0,
-    "render": 0.0
+    "mesh": 0.003,
+    "bake": 0.03,
+    "render": 0.411
   },
   "roblox": {
     "model": null,

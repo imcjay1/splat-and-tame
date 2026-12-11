@@ -23,7 +23,8 @@
     "meadow",
     "candy",
     "crystal",
-    "storm"
+    "storm",
+    "meadow_ab"
   ],
   "voxelSize": 1.0,
   "voxels": [
@@ -116,7 +117,8 @@
         "meadow": "#6EC8F0",
         "candy": "#6EC8F0",
         "crystal": "#6EC8F0",
-        "storm": "#6EC8F0"
+        "storm": "#6EC8F0",
+        "meadow_ab": "#5FBDEB"
       }
     }
   ],
@@ -178,7 +180,8 @@
     "meadow": "3467b869b946135c",
     "candy": "5bb1f67918571143",
     "crystal": "f90671e21e24149b",
-    "storm": "64a6f4c193e5cf49"
+    "storm": "64a6f4c193e5cf49",
+    "meadow_ab": "3b545463992f21eb"
   },
   "spec": {},
   "sockets": null,
@@ -187,12 +190,17 @@
     "texture:meadow": "assets/kit/textures/T_Waterfall_Lip_H8_A__meadow.png",
     "texture:candy": "assets/kit/textures/T_Waterfall_Lip_H8_A__candy.png",
     "texture:crystal": "assets/kit/textures/T_Waterfall_Lip_H8_A__crystal.png",
-    "texture:storm": "assets/kit/textures/T_Waterfall_Lip_H8_A__storm.png"
+    "texture:storm": "assets/kit/textures/T_Waterfall_Lip_H8_A__storm.png",
+    "texture:meadow_ab": "assets/kit/textures/T_Waterfall_Lip_H8_A__meadow_ab.png",
+    "preview:meadow": "assets/kit/previews/T_Waterfall_Lip_H8_A__meadow.png",
+    "preview:candy": "assets/kit/previews/T_Waterfall_Lip_H8_A__candy.png",
+    "preview:crystal": "assets/kit/previews/T_Waterfall_Lip_H8_A__crystal.png",
+    "preview:storm": "assets/kit/previews/T_Waterfall_Lip_H8_A__storm.png"
   },
   "timings": {
     "build": 0.001,
-    "mesh": 0.001,
-    "bake": 0.051,
-    "render": 0.0
+    "mesh": 0.002,
+    "bake": 0.008,
+    "render": 0.606
   }
 }

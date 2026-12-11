@@ -7,8 +7,8 @@
   "category": "prop",
   "example": false,
   "tier": "S",
-  "texture": "shared",
-  "textureReason": "default",
+  "texture": "unique",
+  "textureReason": "area atlas costs over 1.5x the triangles",
   "sharedTris": 902,
   "tags": [
     "decor",
@@ -48,7 +48,7 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 902,
+  "tris": 492,
   "budget": 2000,
   "overBudget": false,
   "voxelCount": 1915,
@@ -65,8 +65,8 @@
     "wood.light"
   ],
   "atlas": {
-    "width": 1024,
-    "height": 1024,
+    "width": 256,
+    "height": 256,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -74,7 +74,7 @@
       "name": "D_Well_C",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 888,
+      "tris": 478,
       "transparency": 0.0,
       "role": null,
       "size": [
@@ -92,7 +92,7 @@
     {
       "name": "D_Well_C_Water",
       "material": "Glass",
-      "textured": true,
+      "textured": false,
       "tris": 14,
       "transparency": 0.35,
       "role": "water",
@@ -106,7 +106,13 @@
         3.25,
         0.0
       ],
-      "colour": null
+      "colour": {
+        "meadow_a": "#5FBDEB",
+        "candy_a": "#7FD6F2",
+        "crystal_a": "#7AD3EE",
+        "storm_a": "#3A9AB8",
+        "hub": "#5FBDEB"
+      }
     }
   ],
   "collision": [
@@ -197,19 +203,35 @@
   ],
   "collisionMode": "kit",
   "collisionLimit": 12,
-  "geometryHash": "e0f9f417eea7bfb5",
-  "glbHash": "d04255975720aae3",
-  "textureHash": {},
+  "geometryHash": "102fa74be54fb38a",
+  "glbHash": "8479c9a86df0cf04",
+  "textureHash": {
+    "meadow_a": "747eb026f2e5a9f3",
+    "candy_a": "9a498a08fff0b3a6",
+    "crystal_a": "8fe41ef8f4577174",
+    "storm_a": "623f1db4e4b887e5",
+    "hub": "191ff997fe5d68c7"
+  },
   "spec": {},
   "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/D_Well_C.glb"
+    "glb": "assets/kit/meshes/D_Well_C.glb",
+    "texture:meadow_a": "assets/kit/textures/D_Well_C__meadow_a.png",
+    "texture:candy_a": "assets/kit/textures/D_Well_C__candy_a.png",
+    "texture:crystal_a": "assets/kit/textures/D_Well_C__crystal_a.png",
+    "texture:storm_a": "assets/kit/textures/D_Well_C__storm_a.png",
+    "texture:hub": "assets/kit/textures/D_Well_C__hub.png",
+    "preview:meadow_a": "assets/kit/previews/D_Well_C__meadow_a.png",
+    "preview:candy_a": "assets/kit/previews/D_Well_C__candy_a.png",
+    "preview:crystal_a": "assets/kit/previews/D_Well_C__crystal_a.png",
+    "preview:storm_a": "assets/kit/previews/D_Well_C__storm_a.png",
+    "preview:hub": "assets/kit/previews/D_Well_C__hub.png"
   },
   "timings": {
-    "build": 0.014,
-    "mesh": 0.003,
-    "bake": 0.0,
-    "render": 0.0
+    "build": 0.003,
+    "mesh": 0.006,
+    "bake": 0.067,
+    "render": 0.719
   },
   "roblox": {
     "model": null,

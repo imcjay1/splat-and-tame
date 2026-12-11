@@ -21,8 +21,7 @@
     "meadow_a",
     "candy_a",
     "crystal_a",
-    "storm_b",
-    "storm_e"
+    "storm_b"
   ],
   "voxelSize": 0.5,
   "voxels": [
@@ -129,13 +128,17 @@
   "spec": {},
   "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/K_Cloud_S_E.glb"
+    "glb": "assets/kit/meshes/K_Cloud_S_E.glb",
+    "preview:meadow_a": "assets/kit/previews/K_Cloud_S_E__meadow_a.png",
+    "preview:candy_a": "assets/kit/previews/K_Cloud_S_E__candy_a.png",
+    "preview:crystal_a": "assets/kit/previews/K_Cloud_S_E__crystal_a.png",
+    "preview:storm_b": "assets/kit/previews/K_Cloud_S_E__storm_b.png"
   },
   "timings": {
     "build": 0.001,
-    "mesh": 0.004,
+    "mesh": 0.003,
     "bake": 0.0,
-    "render": 0.0
+    "render": 0.577
   },
   "roblox": {
     "model": null,

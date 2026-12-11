@@ -7,8 +7,8 @@
   "category": "prop",
   "example": false,
   "tier": "S",
-  "texture": "shared",
-  "textureReason": "default",
+  "texture": "unique",
+  "textureReason": "area atlas costs over 1.5x the triangles",
   "sharedTris": 340,
   "tags": [
     "decor",
@@ -48,7 +48,7 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 340,
+  "tris": 206,
   "budget": 2000,
   "overBudget": false,
   "voxelCount": 1240,
@@ -64,8 +64,8 @@
     "wood.light"
   ],
   "atlas": {
-    "width": 1024,
-    "height": 1024,
+    "width": 256,
+    "height": 256,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -73,7 +73,7 @@
       "name": "D_Easel_B",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 340,
+      "tris": 206,
       "transparency": 0.0,
       "role": null,
       "size": [
@@ -105,19 +105,35 @@
   ],
   "collisionMode": "kit",
   "collisionLimit": 12,
-  "geometryHash": "ec7cdea63f52b8c6",
-  "glbHash": "dfbafaec46426629",
-  "textureHash": {},
+  "geometryHash": "eef735cbd93ece04",
+  "glbHash": "d1c0de37bc9d451b",
+  "textureHash": {
+    "meadow_a": "912005a4f1dad236",
+    "candy_a": "ab73acbd2cc29c96",
+    "crystal_a": "a7c904cb69fb59f1",
+    "storm_a": "6641c06ae9237720",
+    "hub": "257bd2946925bf20"
+  },
   "spec": {},
   "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/D_Easel_B.glb"
+    "glb": "assets/kit/meshes/D_Easel_B.glb",
+    "texture:meadow_a": "assets/kit/textures/D_Easel_B__meadow_a.png",
+    "texture:candy_a": "assets/kit/textures/D_Easel_B__candy_a.png",
+    "texture:crystal_a": "assets/kit/textures/D_Easel_B__crystal_a.png",
+    "texture:storm_a": "assets/kit/textures/D_Easel_B__storm_a.png",
+    "texture:hub": "assets/kit/textures/D_Easel_B__hub.png",
+    "preview:meadow_a": "assets/kit/previews/D_Easel_B__meadow_a.png",
+    "preview:candy_a": "assets/kit/previews/D_Easel_B__candy_a.png",
+    "preview:crystal_a": "assets/kit/previews/D_Easel_B__crystal_a.png",
+    "preview:storm_a": "assets/kit/previews/D_Easel_B__storm_a.png",
+    "preview:hub": "assets/kit/previews/D_Easel_B__hub.png"
   },
   "timings": {
     "build": 0.001,
-    "mesh": 0.011,
-    "bake": 0.0,
-    "render": 0.0
+    "mesh": 0.003,
+    "bake": 0.037,
+    "render": 0.539
   },
   "roblox": {
     "model": null,

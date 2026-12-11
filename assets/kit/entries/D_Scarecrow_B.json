@@ -22,7 +22,8 @@
     "candy_a",
     "crystal_a",
     "storm_a",
-    "hub"
+    "hub",
+    "meadow_bb"
   ],
   "voxelSize": 0.5,
   "voxels": [
@@ -114,7 +115,8 @@
         "candy_a": "#8FF0D0",
         "crystal_a": "#9AD8FF",
         "storm_a": "#3FE0D0",
-        "hub": "#FFE9A0"
+        "hub": "#FFE9A0",
+        "meadow_bb": "#FFE9A0"
       }
     }
   ],
@@ -200,13 +202,18 @@
   "spec": {},
   "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/D_Scarecrow_B.glb"
+    "glb": "assets/kit/meshes/D_Scarecrow_B.glb",
+    "preview:meadow_a": "assets/kit/previews/D_Scarecrow_B__meadow_a.png",
+    "preview:candy_a": "assets/kit/previews/D_Scarecrow_B__candy_a.png",
+    "preview:crystal_a": "assets/kit/previews/D_Scarecrow_B__crystal_a.png",
+    "preview:storm_a": "assets/kit/previews/D_Scarecrow_B__storm_a.png",
+    "preview:hub": "assets/kit/previews/D_Scarecrow_B__hub.png"
   },
   "timings": {
     "build": 0.001,
-    "mesh": 0.002,
+    "mesh": 0.005,
     "bake": 0.0,
-    "render": 0.0
+    "render": 0.555
   },
   "roblox": {
     "model": null,

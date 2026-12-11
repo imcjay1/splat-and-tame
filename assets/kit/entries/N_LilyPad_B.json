@@ -7,8 +7,8 @@
   "category": "foliage",
   "example": false,
   "tier": "F",
-  "texture": "shared",
-  "textureReason": "default",
+  "texture": "unique",
+  "textureReason": "area atlas costs over 1.5x the triangles",
   "sharedTris": 220,
   "tags": [
     "plant",
@@ -45,7 +45,7 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 220,
+  "tris": 122,
   "budget": 250,
   "overBudget": false,
   "voxelCount": 88,
@@ -58,8 +58,8 @@
     "trim"
   ],
   "atlas": {
-    "width": 1024,
-    "height": 1024,
+    "width": 128,
+    "height": 64,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -67,7 +67,7 @@
       "name": "N_LilyPad_B",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 220,
+      "tris": 122,
       "transparency": 0.0,
       "role": null,
       "size": [
@@ -99,19 +99,29 @@
   ],
   "collisionMode": "kit",
   "collisionLimit": 12,
-  "geometryHash": "b9e0df30e3406034",
-  "glbHash": "1f4261f0e937fced",
-  "textureHash": {},
+  "geometryHash": "06bf55f896d46b29",
+  "glbHash": "268fa394b2ac30b7",
+  "textureHash": {
+    "meadow": "22ebafc96fdbc8e1",
+    "meadow_d": "2eea0d45d4912e77",
+    "candy": "1ce9c46f5ac5c451"
+  },
   "spec": {},
   "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/N_LilyPad_B.glb"
+    "glb": "assets/kit/meshes/N_LilyPad_B.glb",
+    "texture:meadow": "assets/kit/textures/N_LilyPad_B__meadow.png",
+    "texture:meadow_d": "assets/kit/textures/N_LilyPad_B__meadow_d.png",
+    "texture:candy": "assets/kit/textures/N_LilyPad_B__candy.png",
+    "preview:meadow": "assets/kit/previews/N_LilyPad_B__meadow.png",
+    "preview:meadow_d": "assets/kit/previews/N_LilyPad_B__meadow_d.png",
+    "preview:candy": "assets/kit/previews/N_LilyPad_B__candy.png"
   },
   "timings": {
     "build": 0.001,
     "mesh": 0.001,
-    "bake": 0.0,
-    "render": 0.0
+    "bake": 0.011,
+    "render": 0.345
   },
   "roblox": {
     "model": null,

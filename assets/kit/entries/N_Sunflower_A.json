@@ -19,7 +19,8 @@
   "palettes": [
     "meadow",
     "meadow_d",
-    "candy"
+    "candy",
+    "meadow_b"
   ],
   "voxelSize": 0.5,
   "voxels": [
@@ -154,13 +155,16 @@
   "spec": {},
   "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/N_Sunflower_A.glb"
+    "glb": "assets/kit/meshes/N_Sunflower_A.glb",
+    "preview:meadow": "assets/kit/previews/N_Sunflower_A__meadow.png",
+    "preview:meadow_d": "assets/kit/previews/N_Sunflower_A__meadow_d.png",
+    "preview:candy": "assets/kit/previews/N_Sunflower_A__candy.png"
   },
   "timings": {
     "build": 0.001,
-    "mesh": 0.001,
+    "mesh": 0.002,
     "bake": 0.0,
-    "render": 0.0
+    "render": 0.269
   },
   "roblox": {
     "model": null,

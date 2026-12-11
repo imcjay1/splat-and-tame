@@ -7,8 +7,8 @@
   "category": "foliage",
   "example": false,
   "tier": "S",
-  "texture": "shared",
-  "textureReason": "default",
+  "texture": "unique",
+  "textureReason": "area atlas costs over 1.5x the triangles",
   "sharedTris": 1710,
   "tags": [
     "tree",
@@ -46,7 +46,7 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 1710,
+  "tris": 610,
   "budget": 1800,
   "overBudget": false,
   "voxelCount": 7000,
@@ -61,8 +61,8 @@
     "leaf.shade"
   ],
   "atlas": {
-    "width": 1024,
-    "height": 1024,
+    "width": 512,
+    "height": 256,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -70,7 +70,7 @@
       "name": "N_Tree_Blossom_M_C",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 1710,
+      "tris": 610,
       "transparency": 0.0,
       "role": null,
       "size": [
@@ -162,19 +162,29 @@
   ],
   "collisionMode": "kit",
   "collisionLimit": 12,
-  "geometryHash": "f452318122e7dbaa",
-  "glbHash": "51574f7e842a15f1",
-  "textureHash": {},
+  "geometryHash": "d00ff01a2bc1bb00",
+  "glbHash": "5ec79e486eec1649",
+  "textureHash": {
+    "meadow": "5567f177272ce6da",
+    "meadow_d": "385a3ef363afc971",
+    "candy": "24643349064cf60d"
+  },
   "spec": {},
   "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/N_Tree_Blossom_M_C.glb"
+    "glb": "assets/kit/meshes/N_Tree_Blossom_M_C.glb",
+    "texture:meadow": "assets/kit/textures/N_Tree_Blossom_M_C__meadow.png",
+    "texture:meadow_d": "assets/kit/textures/N_Tree_Blossom_M_C__meadow_d.png",
+    "texture:candy": "assets/kit/textures/N_Tree_Blossom_M_C__candy.png",
+    "preview:meadow": "assets/kit/previews/N_Tree_Blossom_M_C__meadow.png",
+    "preview:meadow_d": "assets/kit/previews/N_Tree_Blossom_M_C__meadow_d.png",
+    "preview:candy": "assets/kit/previews/N_Tree_Blossom_M_C__candy.png"
   },
   "timings": {
-    "build": 0.026,
-    "mesh": 0.011,
-    "bake": 0.0,
-    "render": 0.0
+    "build": 0.011,
+    "mesh": 0.006,
+    "bake": 0.055,
+    "render": 0.385
   },
   "roblox": {
     "model": null,

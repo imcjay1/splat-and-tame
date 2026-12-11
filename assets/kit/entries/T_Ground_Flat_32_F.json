@@ -7,8 +7,8 @@
   "category": "tile",
   "example": false,
   "tier": "S",
-  "texture": "shared",
-  "textureReason": "default",
+  "texture": "unique",
+  "textureReason": "area atlas costs over 1.5x the triangles",
   "sharedTris": 1474,
   "tags": [
     "terrain",
@@ -53,7 +53,7 @@
     "+z",
     "-z"
   ],
-  "tris": 1474,
+  "tris": 714,
   "budget": 1500,
   "overBudget": false,
   "voxelCount": 33309,
@@ -66,8 +66,8 @@
     "soil.shade"
   ],
   "atlas": {
-    "width": 1024,
-    "height": 1024,
+    "width": 512,
+    "height": 512,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -75,7 +75,7 @@
       "name": "T_Ground_Flat_32_F",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 1474,
+      "tris": 714,
       "transparency": 0.0,
       "role": null,
       "size": [
@@ -107,18 +107,31 @@
   ],
   "collisionMode": "kit",
   "collisionLimit": 12,
-  "geometryHash": "2d353279ee175f38",
-  "glbHash": "fc710100a91e5cea",
-  "textureHash": {},
+  "geometryHash": "b09c9761a7f6b413",
+  "glbHash": "62d2a04d5c6dbc54",
+  "textureHash": {
+    "meadow": "642ffe182483837c",
+    "candy": "90024f46a0a390df",
+    "crystal": "5e515f4820470097",
+    "storm": "9fd174b771f98f77"
+  },
   "spec": {},
   "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/T_Ground_Flat_32_F.glb"
+    "glb": "assets/kit/meshes/T_Ground_Flat_32_F.glb",
+    "texture:meadow": "assets/kit/textures/T_Ground_Flat_32_F__meadow.png",
+    "texture:candy": "assets/kit/textures/T_Ground_Flat_32_F__candy.png",
+    "texture:crystal": "assets/kit/textures/T_Ground_Flat_32_F__crystal.png",
+    "texture:storm": "assets/kit/textures/T_Ground_Flat_32_F__storm.png",
+    "preview:meadow": "assets/kit/previews/T_Ground_Flat_32_F__meadow.png",
+    "preview:candy": "assets/kit/previews/T_Ground_Flat_32_F__candy.png",
+    "preview:crystal": "assets/kit/previews/T_Ground_Flat_32_F__crystal.png",
+    "preview:storm": "assets/kit/previews/T_Ground_Flat_32_F__storm.png"
   },
   "timings": {
-    "build": 0.01,
-    "mesh": 0.013,
-    "bake": 0.0,
-    "render": 0.009
+    "build": 0.007,
+    "mesh": 0.011,
+    "bake": 0.122,
+    "render": 1.45
   }
 }

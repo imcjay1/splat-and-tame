@@ -7,8 +7,8 @@
   "category": "prop",
   "example": false,
   "tier": "S",
-  "texture": "shared",
-  "textureReason": "default",
+  "texture": "unique",
+  "textureReason": "area atlas costs over 1.5x the triangles",
   "sharedTris": 248,
   "tags": [
     "decor",
@@ -48,7 +48,7 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 248,
+  "tris": 136,
   "budget": 2000,
   "overBudget": false,
   "voxelCount": 226,
@@ -62,8 +62,8 @@
     "stone.shade"
   ],
   "atlas": {
-    "width": 1024,
-    "height": 1024,
+    "width": 256,
+    "height": 128,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -71,7 +71,7 @@
       "name": "D_LanternCrook_C",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 240,
+      "tris": 128,
       "transparency": 0.0,
       "role": null,
       "size": [
@@ -212,19 +212,35 @@
   ],
   "collisionMode": "kit",
   "collisionLimit": 12,
-  "geometryHash": "e10b312c4598a53c",
-  "glbHash": "4b5ed3092e21d562",
-  "textureHash": {},
+  "geometryHash": "b61a54db7c4fa570",
+  "glbHash": "c457fcbed3615a95",
+  "textureHash": {
+    "meadow_a": "87d116b6c06da39e",
+    "candy_a": "d68723b36073b4b5",
+    "crystal_a": "0603f2290a07f993",
+    "storm_a": "e534ac8043e79f17",
+    "hub": "6182d1839624ad04"
+  },
   "spec": {},
   "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/D_LanternCrook_C.glb"
+    "glb": "assets/kit/meshes/D_LanternCrook_C.glb",
+    "texture:meadow_a": "assets/kit/textures/D_LanternCrook_C__meadow_a.png",
+    "texture:candy_a": "assets/kit/textures/D_LanternCrook_C__candy_a.png",
+    "texture:crystal_a": "assets/kit/textures/D_LanternCrook_C__crystal_a.png",
+    "texture:storm_a": "assets/kit/textures/D_LanternCrook_C__storm_a.png",
+    "texture:hub": "assets/kit/textures/D_LanternCrook_C__hub.png",
+    "preview:meadow_a": "assets/kit/previews/D_LanternCrook_C__meadow_a.png",
+    "preview:candy_a": "assets/kit/previews/D_LanternCrook_C__candy_a.png",
+    "preview:crystal_a": "assets/kit/previews/D_LanternCrook_C__crystal_a.png",
+    "preview:storm_a": "assets/kit/previews/D_LanternCrook_C__storm_a.png",
+    "preview:hub": "assets/kit/previews/D_LanternCrook_C__hub.png"
   },
   "timings": {
     "build": 0.001,
-    "mesh": 0.001,
-    "bake": 0.0,
-    "render": 0.0
+    "mesh": 0.002,
+    "bake": 0.019,
+    "render": 0.376
   },
   "roblox": {
     "model": null,

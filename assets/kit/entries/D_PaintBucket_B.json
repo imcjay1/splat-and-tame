@@ -7,8 +7,8 @@
   "category": "prop",
   "example": false,
   "tier": "S",
-  "texture": "shared",
-  "textureReason": "default",
+  "texture": "unique",
+  "textureReason": "area atlas costs over 1.5x the triangles",
   "sharedTris": 580,
   "tags": [
     "decor",
@@ -47,7 +47,7 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 580,
+  "tris": 290,
   "budget": 2000,
   "overBudget": false,
   "voxelCount": 1078,
@@ -60,8 +60,8 @@
     "trim.shade"
   ],
   "atlas": {
-    "width": 1024,
-    "height": 1024,
+    "width": 256,
+    "height": 128,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -69,7 +69,7 @@
       "name": "D_PaintBucket_B",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 580,
+      "tris": 290,
       "transparency": 0.0,
       "role": null,
       "size": [
@@ -101,19 +101,35 @@
   ],
   "collisionMode": "kit",
   "collisionLimit": 12,
-  "geometryHash": "dfee79cf8c987c1c",
-  "glbHash": "cb1a2acee3ab3a9d",
-  "textureHash": {},
+  "geometryHash": "64567e80f56fd6b2",
+  "glbHash": "aa014936ae42fa76",
+  "textureHash": {
+    "meadow_a": "9496d6f697701e58",
+    "candy_a": "d31bf961d282a18d",
+    "crystal_a": "cd110362b0f6716b",
+    "storm_a": "d3e76b09c2b86dbf",
+    "hub": "227ef168a1d59ccd"
+  },
   "spec": {},
   "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/D_PaintBucket_B.glb"
+    "glb": "assets/kit/meshes/D_PaintBucket_B.glb",
+    "texture:meadow_a": "assets/kit/textures/D_PaintBucket_B__meadow_a.png",
+    "texture:candy_a": "assets/kit/textures/D_PaintBucket_B__candy_a.png",
+    "texture:crystal_a": "assets/kit/textures/D_PaintBucket_B__crystal_a.png",
+    "texture:storm_a": "assets/kit/textures/D_PaintBucket_B__storm_a.png",
+    "texture:hub": "assets/kit/textures/D_PaintBucket_B__hub.png",
+    "preview:meadow_a": "assets/kit/previews/D_PaintBucket_B__meadow_a.png",
+    "preview:candy_a": "assets/kit/previews/D_PaintBucket_B__candy_a.png",
+    "preview:crystal_a": "assets/kit/previews/D_PaintBucket_B__crystal_a.png",
+    "preview:storm_a": "assets/kit/previews/D_PaintBucket_B__storm_a.png",
+    "preview:hub": "assets/kit/previews/D_PaintBucket_B__hub.png"
   },
   "timings": {
     "build": 0.001,
-    "mesh": 0.01,
-    "bake": 0.0,
-    "render": 0.0
+    "mesh": 0.003,
+    "bake": 0.045,
+    "render": 0.761
   },
   "roblox": {
     "model": null,

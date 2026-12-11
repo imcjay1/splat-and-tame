@@ -20,6 +20,7 @@
     "meadow",
     "meadow_d",
     "candy",
+    "meadow_a",
     "meadow_c",
     "meadow_eb"
   ],
@@ -131,6 +132,7 @@
     "meadow": "95f6806ecd42249a",
     "meadow_d": "f1be69108ded0b90",
     "candy": "dd28f89d8bd25825",
+    "meadow_a": "772d5561b68b1557",
     "meadow_c": "e23793cc6dde3f5c",
     "meadow_eb": "0d6c43d24964d6f7"
   },
@@ -141,6 +143,7 @@
     "texture:meadow": "assets/kit/textures/N_Tree_Pine_M_A__meadow.png",
     "texture:meadow_d": "assets/kit/textures/N_Tree_Pine_M_A__meadow_d.png",
     "texture:candy": "assets/kit/textures/N_Tree_Pine_M_A__candy.png",
+    "texture:meadow_a": "assets/kit/textures/N_Tree_Pine_M_A__meadow_a.png",
     "texture:meadow_c": "assets/kit/textures/N_Tree_Pine_M_A__meadow_c.png",
     "texture:meadow_eb": "assets/kit/textures/N_Tree_Pine_M_A__meadow_eb.png",
     "preview:meadow": "assets/kit/previews/N_Tree_Pine_M_A__meadow.png",
@@ -148,10 +151,10 @@
     "preview:candy": "assets/kit/previews/N_Tree_Pine_M_A__candy.png"
   },
   "timings": {
-    "build": 0.029,
-    "mesh": 0.054,
-    "bake": 1.258,
-    "render": 4.703
+    "build": 0.007,
+    "mesh": 0.006,
+    "bake": 0.209,
+    "render": 0.584
   },
   "roblox": {
     "model": null,

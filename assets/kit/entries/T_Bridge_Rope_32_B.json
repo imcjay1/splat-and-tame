@@ -117,12 +117,16 @@
     "texture:meadow": "assets/kit/textures/T_Bridge_Rope_32_B__meadow.png",
     "texture:candy": "assets/kit/textures/T_Bridge_Rope_32_B__candy.png",
     "texture:crystal": "assets/kit/textures/T_Bridge_Rope_32_B__crystal.png",
-    "texture:storm": "assets/kit/textures/T_Bridge_Rope_32_B__storm.png"
+    "texture:storm": "assets/kit/textures/T_Bridge_Rope_32_B__storm.png",
+    "preview:meadow": "assets/kit/previews/T_Bridge_Rope_32_B__meadow.png",
+    "preview:candy": "assets/kit/previews/T_Bridge_Rope_32_B__candy.png",
+    "preview:crystal": "assets/kit/previews/T_Bridge_Rope_32_B__crystal.png",
+    "preview:storm": "assets/kit/previews/T_Bridge_Rope_32_B__storm.png"
   },
   "timings": {
-    "build": 0.001,
-    "mesh": 0.01,
-    "bake": 0.201,
-    "render": 0.0
+    "build": 0.002,
+    "mesh": 0.006,
+    "bake": 0.099,
+    "render": 0.446
   }
 }

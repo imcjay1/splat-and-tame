@@ -7,8 +7,8 @@
   "category": "foliage",
   "example": false,
   "tier": "S",
-  "texture": "shared",
-  "textureReason": "default",
+  "texture": "unique",
+  "textureReason": "area atlas costs over 1.5x the triangles",
   "sharedTris": 838,
   "tags": [
     "decor",
@@ -19,7 +19,9 @@
   "palettes": [
     "meadow",
     "meadow_d",
-    "candy"
+    "candy",
+    "meadow_c",
+    "meadow_e"
   ],
   "voxelSize": 0.5,
   "voxels": [
@@ -45,7 +47,7 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 838,
+  "tris": 200,
   "budget": 1200,
   "overBudget": false,
   "voxelCount": 1216,
@@ -62,8 +64,8 @@
     "wood.light"
   ],
   "atlas": {
-    "width": 1024,
-    "height": 1024,
+    "width": 256,
+    "height": 256,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -71,7 +73,7 @@
       "name": "N_Log_B",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 838,
+      "tris": 200,
       "transparency": 0.0,
       "role": null,
       "size": [
@@ -187,19 +189,33 @@
   ],
   "collisionMode": "kit",
   "collisionLimit": 12,
-  "geometryHash": "d87513fb8d0c890b",
-  "glbHash": "709bb641eecf74bc",
-  "textureHash": {},
+  "geometryHash": "376128d3ad091a9e",
+  "glbHash": "97d26861e81d5e7b",
+  "textureHash": {
+    "meadow": "23e32b3a828a5d3f",
+    "meadow_d": "e025cf04a11c9855",
+    "candy": "4ca522c45d6d813e",
+    "meadow_c": "fda40910d93e4b19",
+    "meadow_e": "8135085b3d991baa"
+  },
   "spec": {},
   "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/N_Log_B.glb"
+    "glb": "assets/kit/meshes/N_Log_B.glb",
+    "texture:meadow": "assets/kit/textures/N_Log_B__meadow.png",
+    "texture:meadow_d": "assets/kit/textures/N_Log_B__meadow_d.png",
+    "texture:candy": "assets/kit/textures/N_Log_B__candy.png",
+    "texture:meadow_c": "assets/kit/textures/N_Log_B__meadow_c.png",
+    "texture:meadow_e": "assets/kit/textures/N_Log_B__meadow_e.png",
+    "preview:meadow": "assets/kit/previews/N_Log_B__meadow.png",
+    "preview:meadow_d": "assets/kit/previews/N_Log_B__meadow_d.png",
+    "preview:candy": "assets/kit/previews/N_Log_B__candy.png"
   },
   "timings": {
-    "build": 0.001,
-    "mesh": 0.001,
-    "bake": 0.0,
-    "render": 0.0
+    "build": 0.002,
+    "mesh": 0.003,
+    "bake": 0.039,
+    "render": 0.827
   },
   "roblox": {
     "model": null,

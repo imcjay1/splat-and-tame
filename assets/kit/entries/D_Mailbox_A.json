@@ -7,8 +7,8 @@
   "category": "prop",
   "example": false,
   "tier": "S",
-  "texture": "shared",
-  "textureReason": "default",
+  "texture": "unique",
+  "textureReason": "area atlas costs over 1.5x the triangles",
   "sharedTris": 278,
   "tags": [
     "decor",
@@ -47,7 +47,7 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 278,
+  "tris": 136,
   "budget": 2000,
   "overBudget": false,
   "voxelCount": 535,
@@ -66,8 +66,8 @@
     "stone.shade"
   ],
   "atlas": {
-    "width": 1024,
-    "height": 1024,
+    "width": 256,
+    "height": 128,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -75,7 +75,7 @@
       "name": "D_Mailbox_A",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 278,
+      "tris": 136,
       "transparency": 0.0,
       "role": null,
       "size": [
@@ -227,19 +227,35 @@
   ],
   "collisionMode": "kit",
   "collisionLimit": 12,
-  "geometryHash": "b53d25105c68ebea",
-  "glbHash": "53832cc77ecd87d2",
-  "textureHash": {},
+  "geometryHash": "bd868e5990a48399",
+  "glbHash": "d494538543741b76",
+  "textureHash": {
+    "meadow_a": "59e9c61b27e0614a",
+    "candy_a": "620a5a30ddbbc74a",
+    "crystal_a": "7b26f7e00e4a20fd",
+    "storm_a": "d23777aa045a0259",
+    "hub": "02f66f02a78c4a11"
+  },
   "spec": {},
   "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/D_Mailbox_A.glb"
+    "glb": "assets/kit/meshes/D_Mailbox_A.glb",
+    "texture:meadow_a": "assets/kit/textures/D_Mailbox_A__meadow_a.png",
+    "texture:candy_a": "assets/kit/textures/D_Mailbox_A__candy_a.png",
+    "texture:crystal_a": "assets/kit/textures/D_Mailbox_A__crystal_a.png",
+    "texture:storm_a": "assets/kit/textures/D_Mailbox_A__storm_a.png",
+    "texture:hub": "assets/kit/textures/D_Mailbox_A__hub.png",
+    "preview:meadow_a": "assets/kit/previews/D_Mailbox_A__meadow_a.png",
+    "preview:candy_a": "assets/kit/previews/D_Mailbox_A__candy_a.png",
+    "preview:crystal_a": "assets/kit/previews/D_Mailbox_A__crystal_a.png",
+    "preview:storm_a": "assets/kit/previews/D_Mailbox_A__storm_a.png",
+    "preview:hub": "assets/kit/previews/D_Mailbox_A__hub.png"
   },
   "timings": {
-    "build": 0.004,
-    "mesh": 0.001,
-    "bake": 0.0,
-    "render": 0.0
+    "build": 0.001,
+    "mesh": 0.002,
+    "bake": 0.021,
+    "render": 0.456
   },
   "roblox": {
     "model": null,

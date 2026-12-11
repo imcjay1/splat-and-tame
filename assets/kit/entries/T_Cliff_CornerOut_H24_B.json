@@ -7,8 +7,8 @@
   "category": "cliff",
   "example": false,
   "tier": "S",
-  "texture": "shared",
-  "textureReason": "default",
+  "texture": "unique",
+  "textureReason": "area atlas costs over 1.5x the triangles",
   "sharedTris": 612,
   "tags": [
     "terrain",
@@ -50,7 +50,7 @@
     "+x",
     "+z"
   ],
-  "tris": 612,
+  "tris": 160,
   "budget": 1000,
   "overBudget": false,
   "voxelCount": 3032,
@@ -66,8 +66,8 @@
     "stone.light"
   ],
   "atlas": {
-    "width": 1024,
-    "height": 1024,
+    "width": 256,
+    "height": 256,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -75,7 +75,7 @@
       "name": "T_Cliff_CornerOut_H24_B",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 612,
+      "tris": 160,
       "transparency": 0.0,
       "role": null,
       "size": [
@@ -227,19 +227,32 @@
   ],
   "collisionMode": "kit",
   "collisionLimit": 12,
-  "geometryHash": "91c4c43ce093f6f5",
-  "glbHash": "2e105951fe24bc7e",
-  "textureHash": {},
+  "geometryHash": "788b6a8241e814a1",
+  "glbHash": "a9f5e2302449ed23",
+  "textureHash": {
+    "meadow": "3fdb404328b93dca",
+    "candy": "695170eb6d2ebea9",
+    "crystal": "a257b1ddc1333f23",
+    "storm": "ff8fe349d41423f0"
+  },
   "spec": {},
   "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/T_Cliff_CornerOut_H24_B.glb"
+    "glb": "assets/kit/meshes/T_Cliff_CornerOut_H24_B.glb",
+    "texture:meadow": "assets/kit/textures/T_Cliff_CornerOut_H24_B__meadow.png",
+    "texture:candy": "assets/kit/textures/T_Cliff_CornerOut_H24_B__candy.png",
+    "texture:crystal": "assets/kit/textures/T_Cliff_CornerOut_H24_B__crystal.png",
+    "texture:storm": "assets/kit/textures/T_Cliff_CornerOut_H24_B__storm.png",
+    "preview:meadow": "assets/kit/previews/T_Cliff_CornerOut_H24_B__meadow.png",
+    "preview:candy": "assets/kit/previews/T_Cliff_CornerOut_H24_B__candy.png",
+    "preview:crystal": "assets/kit/previews/T_Cliff_CornerOut_H24_B__crystal.png",
+    "preview:storm": "assets/kit/previews/T_Cliff_CornerOut_H24_B__storm.png"
   },
   "timings": {
-    "build": 0.007,
-    "mesh": 0.001,
-    "bake": 0.0,
-    "render": 0.0
+    "build": 0.003,
+    "mesh": 0.003,
+    "bake": 0.024,
+    "render": 0.291
   },
   "roblox": {
     "model": null,

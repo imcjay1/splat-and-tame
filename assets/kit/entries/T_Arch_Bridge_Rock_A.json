@@ -22,7 +22,8 @@
     "meadow",
     "candy",
     "crystal",
-    "storm"
+    "storm",
+    "meadow_e"
   ],
   "voxelSize": 0.5,
   "voxels": [
@@ -111,7 +112,8 @@
     "meadow": "293ec6109bb46f6b",
     "candy": "4ae58cdb0bf8569a",
     "crystal": "d9d9343fbae2a663",
-    "storm": "35815b9b11087bb5"
+    "storm": "35815b9b11087bb5",
+    "meadow_e": "96f902331529d003"
   },
   "spec": {},
   "sockets": null,
@@ -121,16 +123,17 @@
     "texture:candy": "assets/kit/textures/T_Arch_Bridge_Rock_A__candy.png",
     "texture:crystal": "assets/kit/textures/T_Arch_Bridge_Rock_A__crystal.png",
     "texture:storm": "assets/kit/textures/T_Arch_Bridge_Rock_A__storm.png",
+    "texture:meadow_e": "assets/kit/textures/T_Arch_Bridge_Rock_A__meadow_e.png",
     "preview:meadow": "assets/kit/previews/T_Arch_Bridge_Rock_A__meadow.png",
     "preview:candy": "assets/kit/previews/T_Arch_Bridge_Rock_A__candy.png",
     "preview:crystal": "assets/kit/previews/T_Arch_Bridge_Rock_A__crystal.png",
     "preview:storm": "assets/kit/previews/T_Arch_Bridge_Rock_A__storm.png"
   },
   "timings": {
-    "build": 0.188,
-    "mesh": 0.052,
-    "bake": 0.61,
-    "render": 6.474
+    "build": 0.005,
+    "mesh": 0.008,
+    "bake": 0.095,
+    "render": 0.828
   },
   "roblox": {
     "model": null,

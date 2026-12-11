@@ -7,8 +7,8 @@
   "category": "prop",
   "example": false,
   "tier": "S",
-  "texture": "shared",
-  "textureReason": "default",
+  "texture": "unique",
+  "textureReason": "area atlas costs over 1.5x the triangles",
   "sharedTris": 482,
   "tags": [
     "decor",
@@ -51,7 +51,7 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 482,
+  "tris": 312,
   "budget": 2000,
   "overBudget": false,
   "voxelCount": 1167,
@@ -66,8 +66,8 @@
     "stone.shade"
   ],
   "atlas": {
-    "width": 1024,
-    "height": 1024,
+    "width": 256,
+    "height": 256,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -75,7 +75,7 @@
       "name": "D_CrystalShards_B",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 474,
+      "tris": 304,
       "transparency": 0.0,
       "role": null,
       "size": [
@@ -134,19 +134,39 @@
   ],
   "collisionMode": "kit",
   "collisionLimit": 12,
-  "geometryHash": "186abc20d31c7bc4",
-  "glbHash": "30a41b61a957cf79",
-  "textureHash": {},
+  "geometryHash": "fd42fd986a9ecde2",
+  "glbHash": "6897357db9e85efb",
+  "textureHash": {
+    "meadow_a": "c3ab8cebfccb74fc",
+    "candy_a": "967a5e40cffcee30",
+    "crystal_a": "7a17f434e7605fd3",
+    "storm_a": "febd7718b3daac20",
+    "hub": "7deba69ef18b002b",
+    "crystal_e": "0d466c417271ba33",
+    "crystal_eb": "0d466c417271ba33"
+  },
   "spec": {},
   "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/D_CrystalShards_B.glb"
+    "glb": "assets/kit/meshes/D_CrystalShards_B.glb",
+    "texture:meadow_a": "assets/kit/textures/D_CrystalShards_B__meadow_a.png",
+    "texture:candy_a": "assets/kit/textures/D_CrystalShards_B__candy_a.png",
+    "texture:crystal_a": "assets/kit/textures/D_CrystalShards_B__crystal_a.png",
+    "texture:storm_a": "assets/kit/textures/D_CrystalShards_B__storm_a.png",
+    "texture:hub": "assets/kit/textures/D_CrystalShards_B__hub.png",
+    "texture:crystal_e": "assets/kit/textures/D_CrystalShards_B__crystal_e.png",
+    "texture:crystal_eb": "assets/kit/textures/D_CrystalShards_B__crystal_eb.png",
+    "preview:meadow_a": "assets/kit/previews/D_CrystalShards_B__meadow_a.png",
+    "preview:candy_a": "assets/kit/previews/D_CrystalShards_B__candy_a.png",
+    "preview:crystal_a": "assets/kit/previews/D_CrystalShards_B__crystal_a.png",
+    "preview:storm_a": "assets/kit/previews/D_CrystalShards_B__storm_a.png",
+    "preview:hub": "assets/kit/previews/D_CrystalShards_B__hub.png"
   },
   "timings": {
     "build": 0.001,
-    "mesh": 0.014,
-    "bake": 0.0,
-    "render": 0.0
+    "mesh": 0.004,
+    "bake": 0.066,
+    "render": 0.508
   },
   "roblox": {
     "model": null,

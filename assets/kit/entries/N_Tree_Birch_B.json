@@ -7,8 +7,8 @@
   "category": "foliage",
   "example": false,
   "tier": "S",
-  "texture": "shared",
-  "textureReason": "default",
+  "texture": "unique",
+  "textureReason": "area atlas costs over 1.5x the triangles",
   "sharedTris": 904,
   "tags": [
     "tree",
@@ -19,7 +19,8 @@
   "palettes": [
     "meadow",
     "meadow_d",
-    "candy"
+    "candy",
+    "meadow_ab"
   ],
   "voxelSize": 0.5,
   "voxels": [
@@ -45,7 +46,7 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 904,
+  "tris": 556,
   "budget": 2500,
   "overBudget": false,
   "voxelCount": 1812,
@@ -57,8 +58,8 @@
     "trim"
   ],
   "atlas": {
-    "width": 1024,
-    "height": 1024,
+    "width": 256,
+    "height": 256,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -66,7 +67,7 @@
       "name": "N_Tree_Birch_B",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 904,
+      "tris": 556,
       "transparency": 0.0,
       "role": null,
       "size": [
@@ -230,19 +231,31 @@
   ],
   "collisionMode": "kit",
   "collisionLimit": 12,
-  "geometryHash": "6eaa1d2f3a14f447",
-  "glbHash": "6a24c7b8c65db345",
-  "textureHash": {},
+  "geometryHash": "c67197aec2c90c72",
+  "glbHash": "e87c3c986c83664a",
+  "textureHash": {
+    "meadow": "3e0e841586959dce",
+    "meadow_d": "6c61efb3bac6816b",
+    "candy": "76ac62e63ad0deef",
+    "meadow_ab": "cba0b39025e02e48"
+  },
   "spec": {},
   "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/N_Tree_Birch_B.glb"
+    "glb": "assets/kit/meshes/N_Tree_Birch_B.glb",
+    "texture:meadow": "assets/kit/textures/N_Tree_Birch_B__meadow.png",
+    "texture:meadow_d": "assets/kit/textures/N_Tree_Birch_B__meadow_d.png",
+    "texture:candy": "assets/kit/textures/N_Tree_Birch_B__candy.png",
+    "texture:meadow_ab": "assets/kit/textures/N_Tree_Birch_B__meadow_ab.png",
+    "preview:meadow": "assets/kit/previews/N_Tree_Birch_B__meadow.png",
+    "preview:meadow_d": "assets/kit/previews/N_Tree_Birch_B__meadow_d.png",
+    "preview:candy": "assets/kit/previews/N_Tree_Birch_B__candy.png"
   },
   "timings": {
-    "build": 0.014,
+    "build": 0.011,
     "mesh": 0.007,
-    "bake": 0.0,
-    "render": 0.0
+    "bake": 0.077,
+    "render": 0.32
   },
   "roblox": {
     "model": null,

@@ -7,8 +7,8 @@
   "category": "prop",
   "example": false,
   "tier": "S",
-  "texture": "shared",
-  "textureReason": "default",
+  "texture": "unique",
+  "textureReason": "area atlas costs over 1.5x the triangles",
   "sharedTris": 1104,
   "tags": [
     "decor",
@@ -48,7 +48,7 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 1104,
+  "tris": 350,
   "budget": 2000,
   "overBudget": false,
   "voxelCount": 1002,
@@ -62,8 +62,8 @@
     "stone.shade"
   ],
   "atlas": {
-    "width": 1024,
-    "height": 1024,
+    "width": 256,
+    "height": 256,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -71,7 +71,7 @@
       "name": "D_GardenArch_C",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 1104,
+      "tris": 350,
       "transparency": 0.0,
       "role": null,
       "size": [
@@ -175,19 +175,35 @@
   ],
   "collisionMode": "kit",
   "collisionLimit": 12,
-  "geometryHash": "31143e1dd51a214f",
-  "glbHash": "9fb49d96e16d0a9c",
-  "textureHash": {},
+  "geometryHash": "2b10e48bda6b3d8d",
+  "glbHash": "7ad67aefe2716847",
+  "textureHash": {
+    "meadow_a": "72fc89db2a4525ff",
+    "candy_a": "9221fd046b3d18ce",
+    "crystal_a": "16732fc63d1da072",
+    "storm_a": "a0d26a7d9f7db937",
+    "hub": "ae9ea818ce99865c"
+  },
   "spec": {},
   "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/D_GardenArch_C.glb"
+    "glb": "assets/kit/meshes/D_GardenArch_C.glb",
+    "texture:meadow_a": "assets/kit/textures/D_GardenArch_C__meadow_a.png",
+    "texture:candy_a": "assets/kit/textures/D_GardenArch_C__candy_a.png",
+    "texture:crystal_a": "assets/kit/textures/D_GardenArch_C__crystal_a.png",
+    "texture:storm_a": "assets/kit/textures/D_GardenArch_C__storm_a.png",
+    "texture:hub": "assets/kit/textures/D_GardenArch_C__hub.png",
+    "preview:meadow_a": "assets/kit/previews/D_GardenArch_C__meadow_a.png",
+    "preview:candy_a": "assets/kit/previews/D_GardenArch_C__candy_a.png",
+    "preview:crystal_a": "assets/kit/previews/D_GardenArch_C__crystal_a.png",
+    "preview:storm_a": "assets/kit/previews/D_GardenArch_C__storm_a.png",
+    "preview:hub": "assets/kit/previews/D_GardenArch_C__hub.png"
   },
   "timings": {
     "build": 0.001,
-    "mesh": 0.001,
-    "bake": 0.0,
-    "render": 0.0
+    "mesh": 0.003,
+    "bake": 0.049,
+    "render": 0.625
   },
   "roblox": {
     "model": null,

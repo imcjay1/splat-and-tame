@@ -7,8 +7,8 @@
   "category": "prop",
   "example": false,
   "tier": "S",
-  "texture": "shared",
-  "textureReason": "default",
+  "texture": "unique",
+  "textureReason": "area atlas costs over 1.5x the triangles",
   "sharedTris": 1440,
   "tags": [
     "decor",
@@ -22,7 +22,8 @@
     "candy_a",
     "crystal_a",
     "storm_a",
-    "hub"
+    "hub",
+    "meadow_bb"
   ],
   "voxelSize": 0.5,
   "voxels": [
@@ -48,7 +49,7 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 1440,
+  "tris": 630,
   "budget": 2000,
   "overBudget": false,
   "voxelCount": 1120,
@@ -62,8 +63,8 @@
     "wood.shade"
   ],
   "atlas": {
-    "width": 1024,
-    "height": 1024,
+    "width": 256,
+    "height": 256,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -71,7 +72,7 @@
       "name": "D_GardenArch_A",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 1440,
+      "tris": 630,
       "transparency": 0.0,
       "role": null,
       "size": [
@@ -223,19 +224,37 @@
   ],
   "collisionMode": "kit",
   "collisionLimit": 12,
-  "geometryHash": "a80046437c2b1134",
-  "glbHash": "4c8c1448a8e92273",
-  "textureHash": {},
+  "geometryHash": "4da68a668be5e891",
+  "glbHash": "30f421feb77e7357",
+  "textureHash": {
+    "meadow_a": "b4a3cc75ccd73de8",
+    "candy_a": "7a3488d7e1217444",
+    "crystal_a": "bd5d0542eeec2b20",
+    "storm_a": "34ab2fe38fe299b4",
+    "hub": "b09a542709ff481d",
+    "meadow_bb": "3af8a3ae7a1c5fc9"
+  },
   "spec": {},
   "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/D_GardenArch_A.glb"
+    "glb": "assets/kit/meshes/D_GardenArch_A.glb",
+    "texture:meadow_a": "assets/kit/textures/D_GardenArch_A__meadow_a.png",
+    "texture:candy_a": "assets/kit/textures/D_GardenArch_A__candy_a.png",
+    "texture:crystal_a": "assets/kit/textures/D_GardenArch_A__crystal_a.png",
+    "texture:storm_a": "assets/kit/textures/D_GardenArch_A__storm_a.png",
+    "texture:hub": "assets/kit/textures/D_GardenArch_A__hub.png",
+    "texture:meadow_bb": "assets/kit/textures/D_GardenArch_A__meadow_bb.png",
+    "preview:meadow_a": "assets/kit/previews/D_GardenArch_A__meadow_a.png",
+    "preview:candy_a": "assets/kit/previews/D_GardenArch_A__candy_a.png",
+    "preview:crystal_a": "assets/kit/previews/D_GardenArch_A__crystal_a.png",
+    "preview:storm_a": "assets/kit/previews/D_GardenArch_A__storm_a.png",
+    "preview:hub": "assets/kit/previews/D_GardenArch_A__hub.png"
   },
   "timings": {
-    "build": 0.03,
-    "mesh": 0.001,
-    "bake": 0.0,
-    "render": 0.0
+    "build": 0.011,
+    "mesh": 0.003,
+    "bake": 0.12,
+    "render": 0.668
   },
   "roblox": {
     "model": null,

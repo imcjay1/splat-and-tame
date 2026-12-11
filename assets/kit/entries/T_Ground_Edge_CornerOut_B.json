@@ -122,13 +122,17 @@
     "texture:meadow": "assets/kit/textures/T_Ground_Edge_CornerOut_B__meadow.png",
     "texture:candy": "assets/kit/textures/T_Ground_Edge_CornerOut_B__candy.png",
     "texture:crystal": "assets/kit/textures/T_Ground_Edge_CornerOut_B__crystal.png",
-    "texture:storm": "assets/kit/textures/T_Ground_Edge_CornerOut_B__storm.png"
+    "texture:storm": "assets/kit/textures/T_Ground_Edge_CornerOut_B__storm.png",
+    "preview:meadow": "assets/kit/previews/T_Ground_Edge_CornerOut_B__meadow.png",
+    "preview:candy": "assets/kit/previews/T_Ground_Edge_CornerOut_B__candy.png",
+    "preview:crystal": "assets/kit/previews/T_Ground_Edge_CornerOut_B__crystal.png",
+    "preview:storm": "assets/kit/previews/T_Ground_Edge_CornerOut_B__storm.png"
   },
   "timings": {
-    "build": 0.008,
-    "mesh": 0.024,
-    "bake": 0.263,
-    "render": 0.0
+    "build": 0.004,
+    "mesh": 0.008,
+    "bake": 0.081,
+    "render": 0.614
   },
   "roblox": {
     "model": null,

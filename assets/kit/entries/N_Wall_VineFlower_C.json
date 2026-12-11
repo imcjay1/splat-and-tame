@@ -7,8 +7,8 @@
   "category": "foliage",
   "example": false,
   "tier": "S",
-  "texture": "shared",
-  "textureReason": "default",
+  "texture": "unique",
+  "textureReason": "area atlas costs over 1.5x the triangles",
   "sharedTris": 940,
   "tags": [
     "decor",
@@ -45,7 +45,7 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 940,
+  "tris": 546,
   "budget": 1800,
   "overBudget": false,
   "voxelCount": 1146,
@@ -59,8 +59,8 @@
     "stone.shade"
   ],
   "atlas": {
-    "width": 1024,
-    "height": 1024,
+    "width": 256,
+    "height": 256,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -68,7 +68,7 @@
       "name": "N_Wall_VineFlower_C",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 940,
+      "tris": 546,
       "transparency": 0.0,
       "role": null,
       "size": [
@@ -196,19 +196,29 @@
   ],
   "collisionMode": "kit",
   "collisionLimit": 12,
-  "geometryHash": "e76e809f64f5e855",
-  "glbHash": "2cf247cac485efb2",
-  "textureHash": {},
+  "geometryHash": "7aa12db42b78914d",
+  "glbHash": "da3ae94498ff898e",
+  "textureHash": {
+    "meadow": "d8c60c855dfa4d0d",
+    "meadow_d": "cb56a3fef45ef597",
+    "candy": "a3daca0d13dcb59e"
+  },
   "spec": {},
   "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/N_Wall_VineFlower_C.glb"
+    "glb": "assets/kit/meshes/N_Wall_VineFlower_C.glb",
+    "texture:meadow": "assets/kit/textures/N_Wall_VineFlower_C__meadow.png",
+    "texture:meadow_d": "assets/kit/textures/N_Wall_VineFlower_C__meadow_d.png",
+    "texture:candy": "assets/kit/textures/N_Wall_VineFlower_C__candy.png",
+    "preview:meadow": "assets/kit/previews/N_Wall_VineFlower_C__meadow.png",
+    "preview:meadow_d": "assets/kit/previews/N_Wall_VineFlower_C__meadow_d.png",
+    "preview:candy": "assets/kit/previews/N_Wall_VineFlower_C__candy.png"
   },
   "timings": {
-    "build": 0.012,
-    "mesh": 0.001,
-    "bake": 0.0,
-    "render": 0.0
+    "build": 0.004,
+    "mesh": 0.002,
+    "bake": 0.04,
+    "render": 0.485
   },
   "roblox": {
     "model": null,

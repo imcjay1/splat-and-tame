@@ -7,8 +7,8 @@
   "category": "prop",
   "example": false,
   "tier": "S",
-  "texture": "shared",
-  "textureReason": "default",
+  "texture": "unique",
+  "textureReason": "area atlas costs over 1.5x the triangles",
   "sharedTris": 480,
   "tags": [
     "decor",
@@ -23,7 +23,9 @@
     "candy_a",
     "crystal_a",
     "storm_a",
-    "hub"
+    "hub",
+    "candy_d",
+    "meadow_d"
   ],
   "voxelSize": 0.5,
   "voxels": [
@@ -49,7 +51,7 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 480,
+  "tris": 104,
   "budget": 2000,
   "overBudget": false,
   "voxelCount": 576,
@@ -61,8 +63,8 @@
     "wood.shade"
   ],
   "atlas": {
-    "width": 1024,
-    "height": 1024,
+    "width": 256,
+    "height": 256,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -70,7 +72,7 @@
       "name": "D_Bench_A",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 480,
+      "tris": 104,
       "transparency": 0.0,
       "role": null,
       "size": [
@@ -174,18 +176,33 @@
   ],
   "collisionMode": "kit",
   "collisionLimit": 12,
-  "geometryHash": "372f96a9e640d324",
-  "glbHash": "0b3b77a9239ddf03",
-  "textureHash": {},
+  "geometryHash": "ae553e1d32bb012c",
+  "glbHash": "acf7b67a13a94791",
+  "textureHash": {
+    "meadow_a": "8417e3436d2c07cf",
+    "candy_a": "41120929db37aa29",
+    "crystal_a": "bf7746f60fd2bb75",
+    "storm_a": "84f82985ea1601da",
+    "hub": "8417e3436d2c07cf",
+    "candy_d": "347fb27c5a745bc7",
+    "meadow_d": "75cd54c8ed417a4c"
+  },
   "spec": {},
   "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/D_Bench_A.glb"
+    "glb": "assets/kit/meshes/D_Bench_A.glb",
+    "texture:meadow_a": "assets/kit/textures/D_Bench_A__meadow_a.png",
+    "texture:candy_a": "assets/kit/textures/D_Bench_A__candy_a.png",
+    "texture:crystal_a": "assets/kit/textures/D_Bench_A__crystal_a.png",
+    "texture:storm_a": "assets/kit/textures/D_Bench_A__storm_a.png",
+    "texture:hub": "assets/kit/textures/D_Bench_A__hub.png",
+    "texture:candy_d": "assets/kit/textures/D_Bench_A__candy_d.png",
+    "texture:meadow_d": "assets/kit/textures/D_Bench_A__meadow_d.png"
   },
   "timings": {
-    "build": 0.004,
-    "mesh": 0.001,
-    "bake": 0.0,
+    "build": 0.027,
+    "mesh": 0.005,
+    "bake": 0.034,
     "render": 0.0
   },
   "roblox": {

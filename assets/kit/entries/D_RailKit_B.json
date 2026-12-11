@@ -7,8 +7,8 @@
   "category": "fence",
   "example": false,
   "tier": "S",
-  "texture": "shared",
-  "textureReason": "default",
+  "texture": "unique",
+  "textureReason": "area atlas costs over 1.5x the triangles",
   "sharedTris": 20,
   "tags": [
     "decor",
@@ -49,7 +49,7 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 20,
+  "tris": 12,
   "budget": 800,
   "overBudget": false,
   "voxelCount": 224,
@@ -58,8 +58,8 @@
     "bark.light"
   ],
   "atlas": {
-    "width": 1024,
-    "height": 1024,
+    "width": 128,
+    "height": 128,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -67,7 +67,7 @@
       "name": "D_RailKit_B",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 20,
+      "tris": 12,
       "transparency": 0.0,
       "role": null,
       "size": [
@@ -99,19 +99,35 @@
   ],
   "collisionMode": "kit",
   "collisionLimit": 12,
-  "geometryHash": "0af777134ef8d480",
-  "glbHash": "dd10d2a82d44c859",
-  "textureHash": {},
+  "geometryHash": "495271e4732ef145",
+  "glbHash": "54494f73a7407d71",
+  "textureHash": {
+    "meadow_a": "98aef46e8618dd6d",
+    "candy_a": "f898132b62e669ee",
+    "crystal_a": "b1dfdc30ddc28b7c",
+    "storm_a": "68997f39fe0890d3",
+    "hub": "98aef46e8618dd6d"
+  },
   "spec": {},
   "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/D_RailKit_B.glb"
+    "glb": "assets/kit/meshes/D_RailKit_B.glb",
+    "texture:meadow_a": "assets/kit/textures/D_RailKit_B__meadow_a.png",
+    "texture:candy_a": "assets/kit/textures/D_RailKit_B__candy_a.png",
+    "texture:crystal_a": "assets/kit/textures/D_RailKit_B__crystal_a.png",
+    "texture:storm_a": "assets/kit/textures/D_RailKit_B__storm_a.png",
+    "texture:hub": "assets/kit/textures/D_RailKit_B__hub.png",
+    "preview:meadow_a": "assets/kit/previews/D_RailKit_B__meadow_a.png",
+    "preview:candy_a": "assets/kit/previews/D_RailKit_B__candy_a.png",
+    "preview:crystal_a": "assets/kit/previews/D_RailKit_B__crystal_a.png",
+    "preview:storm_a": "assets/kit/previews/D_RailKit_B__storm_a.png",
+    "preview:hub": "assets/kit/previews/D_RailKit_B__hub.png"
   },
   "timings": {
-    "build": 0.0,
+    "build": 0.001,
     "mesh": 0.001,
-    "bake": 0.0,
-    "render": 0.0
+    "bake": 0.005,
+    "render": 0.43
   },
   "roblox": {
     "model": null,

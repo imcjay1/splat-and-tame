@@ -22,8 +22,7 @@
     "candy",
     "crystal",
     "storm",
-    "candy_a",
-    "storm_a"
+    "candy_a"
   ],
   "voxelSize": 0.5,
   "voxels": [
@@ -184,8 +183,7 @@
     "candy": "542d022794c84dee",
     "crystal": "5a915c77f8811143",
     "storm": "c6b363c2c227c4f1",
-    "candy_a": "b5625f4f6a4274d4",
-    "storm_a": "742d2006175759ea"
+    "candy_a": "b5625f4f6a4274d4"
   },
   "spec": {},
   "sockets": null,
@@ -196,13 +194,16 @@
     "texture:crystal": "assets/kit/textures/T_Massif_Block_32_C__crystal.png",
     "texture:storm": "assets/kit/textures/T_Massif_Block_32_C__storm.png",
     "texture:candy_a": "assets/kit/textures/T_Massif_Block_32_C__candy_a.png",
-    "texture:storm_a": "assets/kit/textures/T_Massif_Block_32_C__storm_a.png"
+    "preview:meadow": "assets/kit/previews/T_Massif_Block_32_C__meadow.png",
+    "preview:candy": "assets/kit/previews/T_Massif_Block_32_C__candy.png",
+    "preview:crystal": "assets/kit/previews/T_Massif_Block_32_C__crystal.png",
+    "preview:storm": "assets/kit/previews/T_Massif_Block_32_C__storm.png"
   },
   "timings": {
-    "build": 0.089,
-    "mesh": 0.12,
-    "bake": 1.268,
-    "render": 1.455
+    "build": 0.051,
+    "mesh": 0.057,
+    "bake": 0.451,
+    "render": 2.584
   },
   "roblox": {
     "model": null,

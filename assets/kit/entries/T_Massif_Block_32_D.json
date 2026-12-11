@@ -205,13 +205,17 @@
     "texture:candy": "assets/kit/textures/T_Massif_Block_32_D__candy.png",
     "texture:crystal": "assets/kit/textures/T_Massif_Block_32_D__crystal.png",
     "texture:storm": "assets/kit/textures/T_Massif_Block_32_D__storm.png",
-    "texture:candy_a": "assets/kit/textures/T_Massif_Block_32_D__candy_a.png"
+    "texture:candy_a": "assets/kit/textures/T_Massif_Block_32_D__candy_a.png",
+    "preview:meadow": "assets/kit/previews/T_Massif_Block_32_D__meadow.png",
+    "preview:candy": "assets/kit/previews/T_Massif_Block_32_D__candy.png",
+    "preview:crystal": "assets/kit/previews/T_Massif_Block_32_D__crystal.png",
+    "preview:storm": "assets/kit/previews/T_Massif_Block_32_D__storm.png"
   },
   "timings": {
-    "build": 0.083,
-    "mesh": 0.126,
-    "bake": 1.064,
-    "render": 1.203
+    "build": 0.053,
+    "mesh": 0.06,
+    "bake": 0.453,
+    "render": 2.629
   },
   "roblox": {
     "model": null,

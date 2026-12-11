@@ -7,8 +7,8 @@
   "category": "prop",
   "example": false,
   "tier": "S",
-  "texture": "shared",
-  "textureReason": "default",
+  "texture": "unique",
+  "textureReason": "area atlas costs over 1.5x the triangles",
   "sharedTris": 1170,
   "tags": [
     "decor",
@@ -49,7 +49,7 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 1170,
+  "tris": 400,
   "budget": 2000,
   "overBudget": false,
   "voxelCount": 1304,
@@ -60,8 +60,8 @@
     "wood.shade"
   ],
   "atlas": {
-    "width": 1024,
-    "height": 1024,
+    "width": 256,
+    "height": 128,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -69,7 +69,7 @@
       "name": "D_Barrels_A",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 1170,
+      "tris": 400,
       "transparency": 0.0,
       "role": null,
       "size": [
@@ -185,19 +185,37 @@
   ],
   "collisionMode": "kit",
   "collisionLimit": 12,
-  "geometryHash": "65419a0491b1b606",
-  "glbHash": "2a13b0c9dd9fe920",
-  "textureHash": {},
+  "geometryHash": "5cca88420294a869",
+  "glbHash": "7d3c4c16e28dd6a0",
+  "textureHash": {
+    "meadow_a": "2ad575450ad45df1",
+    "candy_a": "407ef3072b387bab",
+    "crystal_a": "d6889e465d4c4970",
+    "storm_a": "c3ae4b250af66c1d",
+    "hub": "2ad575450ad45df1",
+    "storm_cb": "c3ae4b250af66c1d"
+  },
   "spec": {},
   "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/D_Barrels_A.glb"
+    "glb": "assets/kit/meshes/D_Barrels_A.glb",
+    "texture:meadow_a": "assets/kit/textures/D_Barrels_A__meadow_a.png",
+    "texture:candy_a": "assets/kit/textures/D_Barrels_A__candy_a.png",
+    "texture:crystal_a": "assets/kit/textures/D_Barrels_A__crystal_a.png",
+    "texture:storm_a": "assets/kit/textures/D_Barrels_A__storm_a.png",
+    "texture:hub": "assets/kit/textures/D_Barrels_A__hub.png",
+    "texture:storm_cb": "assets/kit/textures/D_Barrels_A__storm_cb.png",
+    "preview:meadow_a": "assets/kit/previews/D_Barrels_A__meadow_a.png",
+    "preview:candy_a": "assets/kit/previews/D_Barrels_A__candy_a.png",
+    "preview:crystal_a": "assets/kit/previews/D_Barrels_A__crystal_a.png",
+    "preview:storm_a": "assets/kit/previews/D_Barrels_A__storm_a.png",
+    "preview:hub": "assets/kit/previews/D_Barrels_A__hub.png"
   },
   "timings": {
-    "build": 0.008,
-    "mesh": 0.01,
-    "bake": 0.122,
-    "render": 0.0
+    "build": 0.003,
+    "mesh": 0.003,
+    "bake": 0.075,
+    "render": 0.645
   },
   "roblox": {
     "model": null,

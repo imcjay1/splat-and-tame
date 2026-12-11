@@ -7,8 +7,8 @@
   "category": "foliage",
   "example": false,
   "tier": "S",
-  "texture": "shared",
-  "textureReason": "default",
+  "texture": "unique",
+  "textureReason": "area atlas costs over 1.5x the triangles",
   "sharedTris": 1424,
   "tags": [
     "tree",
@@ -20,7 +20,8 @@
   "palettes": [
     "meadow",
     "meadow_d",
-    "candy"
+    "candy",
+    "meadow_cb"
   ],
   "voxelSize": 0.5,
   "voxels": [
@@ -46,7 +47,7 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 1424,
+  "tris": 618,
   "budget": 1800,
   "overBudget": false,
   "voxelCount": 7648,
@@ -58,8 +59,8 @@
     "leaf.shade"
   ],
   "atlas": {
-    "width": 1024,
-    "height": 1024,
+    "width": 512,
+    "height": 256,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -67,7 +68,7 @@
       "name": "N_Tree_Puff_M_C",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 1424,
+      "tris": 618,
       "transparency": 0.0,
       "role": null,
       "size": [
@@ -195,19 +196,31 @@
   ],
   "collisionMode": "kit",
   "collisionLimit": 12,
-  "geometryHash": "872868515386b0bf",
-  "glbHash": "82ccf232bf3a7ba3",
-  "textureHash": {},
+  "geometryHash": "cb74d1cc608e9d14",
+  "glbHash": "b3357fad53e022e3",
+  "textureHash": {
+    "meadow": "a6fe1519bdadab04",
+    "meadow_d": "10a406a0f09a98c4",
+    "candy": "70707b3254f71043",
+    "meadow_cb": "0671b42189ef9dea"
+  },
   "spec": {},
   "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/N_Tree_Puff_M_C.glb"
+    "glb": "assets/kit/meshes/N_Tree_Puff_M_C.glb",
+    "texture:meadow": "assets/kit/textures/N_Tree_Puff_M_C__meadow.png",
+    "texture:meadow_d": "assets/kit/textures/N_Tree_Puff_M_C__meadow_d.png",
+    "texture:candy": "assets/kit/textures/N_Tree_Puff_M_C__candy.png",
+    "texture:meadow_cb": "assets/kit/textures/N_Tree_Puff_M_C__meadow_cb.png",
+    "preview:meadow": "assets/kit/previews/N_Tree_Puff_M_C__meadow.png",
+    "preview:meadow_d": "assets/kit/previews/N_Tree_Puff_M_C__meadow_d.png",
+    "preview:candy": "assets/kit/previews/N_Tree_Puff_M_C__candy.png"
   },
   "timings": {
-    "build": 0.015,
-    "mesh": 0.011,
-    "bake": 0.0,
-    "render": 0.0
+    "build": 0.008,
+    "mesh": 0.006,
+    "bake": 0.074,
+    "render": 0.42
   },
   "roblox": {
     "model": null,

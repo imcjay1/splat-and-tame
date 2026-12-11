@@ -7,8 +7,8 @@
   "category": "foliage",
   "example": false,
   "tier": "F",
-  "texture": "shared",
-  "textureReason": "default",
+  "texture": "unique",
+  "textureReason": "area atlas costs over 1.5x the triangles",
   "sharedTris": 770,
   "tags": [
     "plant",
@@ -45,7 +45,7 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 770,
+  "tris": 478,
   "budget": 1500,
   "overBudget": false,
   "voxelCount": 342,
@@ -58,8 +58,8 @@
     "trim"
   ],
   "atlas": {
-    "width": 1024,
-    "height": 1024,
+    "width": 256,
+    "height": 128,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -67,7 +67,7 @@
       "name": "N_LilyPad_Cluster_C",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 770,
+      "tris": 478,
       "transparency": 0.0,
       "role": null,
       "size": [
@@ -86,19 +86,29 @@
   "collision": [],
   "collisionMode": "kit",
   "collisionLimit": 12,
-  "geometryHash": "a35ee5aa5d5141f1",
-  "glbHash": "9ecb2ca5dee1b5e7",
-  "textureHash": {},
+  "geometryHash": "46c919a6a1499383",
+  "glbHash": "d93e1f00e6871d82",
+  "textureHash": {
+    "meadow": "c95898b6fe3f62a7",
+    "meadow_d": "a75da0451b98f69d",
+    "candy": "4ce4fd45f2aad26a"
+  },
   "spec": {},
   "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/N_LilyPad_Cluster_C.glb"
+    "glb": "assets/kit/meshes/N_LilyPad_Cluster_C.glb",
+    "texture:meadow": "assets/kit/textures/N_LilyPad_Cluster_C__meadow.png",
+    "texture:meadow_d": "assets/kit/textures/N_LilyPad_Cluster_C__meadow_d.png",
+    "texture:candy": "assets/kit/textures/N_LilyPad_Cluster_C__candy.png",
+    "preview:meadow": "assets/kit/previews/N_LilyPad_Cluster_C__meadow.png",
+    "preview:meadow_d": "assets/kit/previews/N_LilyPad_Cluster_C__meadow_d.png",
+    "preview:candy": "assets/kit/previews/N_LilyPad_Cluster_C__candy.png"
   },
   "timings": {
     "build": 0.001,
-    "mesh": 0.001,
-    "bake": 0.0,
-    "render": 0.0
+    "mesh": 0.003,
+    "bake": 0.039,
+    "render": 0.334
   },
   "roblox": {
     "model": null,

@@ -22,6 +22,7 @@
     "candy",
     "crystal",
     "storm",
+    "candy_a",
     "hub",
     "meadow_a"
   ],
@@ -176,6 +177,7 @@
     "candy": "958ebdf2dfad23ff",
     "crystal": "928c4344c0335818",
     "storm": "a00535b520544b1c",
+    "candy_a": "f131ed36430901f4",
     "hub": "8cedfac8e9ce5db8",
     "meadow_a": "cbf8255794a00d73"
   },
@@ -205,18 +207,15 @@
     "texture:candy": "assets/kit/textures/G_WelcomeArch_A__candy.png",
     "texture:crystal": "assets/kit/textures/G_WelcomeArch_A__crystal.png",
     "texture:storm": "assets/kit/textures/G_WelcomeArch_A__storm.png",
+    "texture:candy_a": "assets/kit/textures/G_WelcomeArch_A__candy_a.png",
     "texture:hub": "assets/kit/textures/G_WelcomeArch_A__hub.png",
-    "texture:meadow_a": "assets/kit/textures/G_WelcomeArch_A__meadow_a.png",
-    "preview:meadow": "assets/kit/previews/G_WelcomeArch_A__meadow.png",
-    "preview:candy": "assets/kit/previews/G_WelcomeArch_A__candy.png",
-    "preview:crystal": "assets/kit/previews/G_WelcomeArch_A__crystal.png",
-    "preview:storm": "assets/kit/previews/G_WelcomeArch_A__storm.png"
+    "texture:meadow_a": "assets/kit/textures/G_WelcomeArch_A__meadow_a.png"
   },
   "timings": {
     "build": 0.006,
-    "mesh": 0.025,
-    "bake": 0.247,
-    "render": 1.647
+    "mesh": 0.005,
+    "bake": 0.093,
+    "render": 0.0
   },
   "roblox": {
     "model": null,

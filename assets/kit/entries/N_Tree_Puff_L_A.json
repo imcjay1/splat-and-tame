@@ -20,7 +20,9 @@
   "palettes": [
     "meadow",
     "meadow_d",
-    "candy"
+    "candy",
+    "meadow_a",
+    "meadow_ab"
   ],
   "voxelSize": 0.5,
   "voxels": [
@@ -152,7 +154,9 @@
   "textureHash": {
     "meadow": "cadca7ec5e12f0b8",
     "meadow_d": "f7a963ae174b1289",
-    "candy": "97e3be19109f5093"
+    "candy": "97e3be19109f5093",
+    "meadow_a": "844531a1fe9ee5ac",
+    "meadow_ab": "e0617b44366fd6ae"
   },
   "spec": {},
   "sockets": null,
@@ -160,13 +164,18 @@
     "glb": "assets/kit/meshes/N_Tree_Puff_L_A.glb",
     "texture:meadow": "assets/kit/textures/N_Tree_Puff_L_A__meadow.png",
     "texture:meadow_d": "assets/kit/textures/N_Tree_Puff_L_A__meadow_d.png",
-    "texture:candy": "assets/kit/textures/N_Tree_Puff_L_A__candy.png"
+    "texture:candy": "assets/kit/textures/N_Tree_Puff_L_A__candy.png",
+    "texture:meadow_a": "assets/kit/textures/N_Tree_Puff_L_A__meadow_a.png",
+    "texture:meadow_ab": "assets/kit/textures/N_Tree_Puff_L_A__meadow_ab.png",
+    "preview:meadow": "assets/kit/previews/N_Tree_Puff_L_A__meadow.png",
+    "preview:meadow_d": "assets/kit/previews/N_Tree_Puff_L_A__meadow_d.png",
+    "preview:candy": "assets/kit/previews/N_Tree_Puff_L_A__candy.png"
   },
   "timings": {
-    "build": 0.149,
-    "mesh": 0.069,
-    "bake": 0.423,
-    "render": 0.0
+    "build": 0.046,
+    "mesh": 0.02,
+    "bake": 0.257,
+    "render": 0.569
   },
   "roblox": {
     "model": null,

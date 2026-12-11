@@ -7,8 +7,8 @@
   "category": "foliage",
   "example": false,
   "tier": "S",
-  "texture": "shared",
-  "textureReason": "default",
+  "texture": "unique",
+  "textureReason": "area atlas costs over 1.5x the triangles",
   "sharedTris": 1134,
   "tags": [
     "plant",
@@ -21,7 +21,9 @@
     "meadow_d",
     "candy",
     "crystal",
-    "storm"
+    "storm",
+    "meadow_db",
+    "meadow_eb"
   ],
   "voxelSize": 0.5,
   "voxels": [
@@ -47,7 +49,7 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 1134,
+  "tris": 380,
   "budget": 1200,
   "overBudget": false,
   "voxelCount": 8480,
@@ -57,8 +59,8 @@
     "leaf.shade"
   ],
   "atlas": {
-    "width": 1024,
-    "height": 1024,
+    "width": 512,
+    "height": 256,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -66,7 +68,7 @@
       "name": "N_Bush_L_A",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 1134,
+      "tris": 380,
       "transparency": 0.0,
       "role": null,
       "size": [
@@ -158,19 +160,39 @@
   ],
   "collisionMode": "kit",
   "collisionLimit": 12,
-  "geometryHash": "5d17f025c0bb0576",
-  "glbHash": "d1ea9f1f9b9219a5",
-  "textureHash": {},
+  "geometryHash": "4daddc9d533e366b",
+  "glbHash": "c1e23d77f6e02a26",
+  "textureHash": {
+    "meadow": "02d0f0b3e8aab217",
+    "meadow_d": "87a5b046e265f9d2",
+    "candy": "ac09dea4871b3f60",
+    "crystal": "d58e17ae56c99c4a",
+    "storm": "49aa5170f0418beb",
+    "meadow_db": "feb5a86e5151e465",
+    "meadow_eb": "67c28329e5ddaf73"
+  },
   "spec": {},
   "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/N_Bush_L_A.glb"
+    "glb": "assets/kit/meshes/N_Bush_L_A.glb",
+    "texture:meadow": "assets/kit/textures/N_Bush_L_A__meadow.png",
+    "texture:meadow_d": "assets/kit/textures/N_Bush_L_A__meadow_d.png",
+    "texture:candy": "assets/kit/textures/N_Bush_L_A__candy.png",
+    "texture:crystal": "assets/kit/textures/N_Bush_L_A__crystal.png",
+    "texture:storm": "assets/kit/textures/N_Bush_L_A__storm.png",
+    "texture:meadow_db": "assets/kit/textures/N_Bush_L_A__meadow_db.png",
+    "texture:meadow_eb": "assets/kit/textures/N_Bush_L_A__meadow_eb.png",
+    "preview:meadow": "assets/kit/previews/N_Bush_L_A__meadow.png",
+    "preview:meadow_d": "assets/kit/previews/N_Bush_L_A__meadow_d.png",
+    "preview:candy": "assets/kit/previews/N_Bush_L_A__candy.png",
+    "preview:crystal": "assets/kit/previews/N_Bush_L_A__crystal.png",
+    "preview:storm": "assets/kit/previews/N_Bush_L_A__storm.png"
   },
   "timings": {
-    "build": 0.005,
-    "mesh": 0.007,
-    "bake": 0.0,
-    "render": 0.0
+    "build": 0.006,
+    "mesh": 0.006,
+    "bake": 0.096,
+    "render": 0.865
   },
   "roblox": {
     "model": null,

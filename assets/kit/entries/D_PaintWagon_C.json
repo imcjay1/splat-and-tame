@@ -7,8 +7,8 @@
   "category": "prop",
   "example": false,
   "tier": "S",
-  "texture": "shared",
-  "textureReason": "default",
+  "texture": "unique",
+  "textureReason": "area atlas costs over 1.5x the triangles",
   "sharedTris": 1424,
   "tags": [
     "decor",
@@ -49,7 +49,7 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 1424,
+  "tris": 696,
   "budget": 2000,
   "overBudget": false,
   "voxelCount": 1871,
@@ -68,8 +68,8 @@
     "wood.shade"
   ],
   "atlas": {
-    "width": 1024,
-    "height": 1024,
+    "width": 256,
+    "height": 256,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -77,7 +77,7 @@
       "name": "D_PaintWagon_C",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 1424,
+      "tris": 696,
       "transparency": 0.0,
       "role": null,
       "size": [
@@ -193,19 +193,35 @@
   ],
   "collisionMode": "kit",
   "collisionLimit": 12,
-  "geometryHash": "5ec64ecaf353c5f3",
-  "glbHash": "cca43303564e4418",
-  "textureHash": {},
+  "geometryHash": "c4319e8b16f1eaf9",
+  "glbHash": "c3c0fdedf354a0d6",
+  "textureHash": {
+    "meadow_a": "298ea5cd02aa9119",
+    "candy_a": "5afeaae9cf62573c",
+    "crystal_a": "89afe1daf4ca6afd",
+    "storm_a": "80b9c4e2b32996de",
+    "hub": "d27e13c74cd4865a"
+  },
   "spec": {},
   "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/D_PaintWagon_C.glb"
+    "glb": "assets/kit/meshes/D_PaintWagon_C.glb",
+    "texture:meadow_a": "assets/kit/textures/D_PaintWagon_C__meadow_a.png",
+    "texture:candy_a": "assets/kit/textures/D_PaintWagon_C__candy_a.png",
+    "texture:crystal_a": "assets/kit/textures/D_PaintWagon_C__crystal_a.png",
+    "texture:storm_a": "assets/kit/textures/D_PaintWagon_C__storm_a.png",
+    "texture:hub": "assets/kit/textures/D_PaintWagon_C__hub.png",
+    "preview:meadow_a": "assets/kit/previews/D_PaintWagon_C__meadow_a.png",
+    "preview:candy_a": "assets/kit/previews/D_PaintWagon_C__candy_a.png",
+    "preview:crystal_a": "assets/kit/previews/D_PaintWagon_C__crystal_a.png",
+    "preview:storm_a": "assets/kit/previews/D_PaintWagon_C__storm_a.png",
+    "preview:hub": "assets/kit/previews/D_PaintWagon_C__hub.png"
   },
   "timings": {
-    "build": 0.003,
+    "build": 0.004,
     "mesh": 0.006,
-    "bake": 0.0,
-    "render": 0.0
+    "bake": 0.101,
+    "render": 0.924
   },
   "roblox": {
     "model": null,

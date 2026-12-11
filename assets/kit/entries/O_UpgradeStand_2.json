@@ -30,16 +30,12 @@
     "crystal_a",
     "crystal_b",
     "crystal_cb",
-    "hub",
+    "crystal_d",
+    "crystal_eb",
     "meadow_b",
     "meadow_cb",
     "meadow_d",
-    "meadow_eb",
-    "storm_a",
-    "storm_b",
-    "storm_cb",
-    "storm_d",
-    "storm_eb"
+    "meadow_eb"
   ],
   "voxelSize": 0.5,
   "voxels": [
@@ -225,16 +221,12 @@
     "crystal_a": "c32941d638d72e7f",
     "crystal_b": "c32941d638d72e7f",
     "crystal_cb": "c32941d638d72e7f",
-    "hub": "434de42f81ea57d9",
+    "crystal_d": "c32941d638d72e7f",
+    "crystal_eb": "c32941d638d72e7f",
     "meadow_b": "ee47cc0442de3e75",
     "meadow_cb": "215aa91c26c4ced7",
     "meadow_d": "875da749c6ecbb4f",
-    "meadow_eb": "eaf5391f06b8fbac",
-    "storm_a": "1aef542e762e8566",
-    "storm_b": "1aef542e762e8566",
-    "storm_cb": "1aef542e762e8566",
-    "storm_d": "1aef542e762e8566",
-    "storm_eb": "1aef542e762e8566"
+    "meadow_eb": "eaf5391f06b8fbac"
   },
   "spec": {},
   "sockets": {
@@ -267,26 +259,18 @@
     "texture:crystal_a": "assets/kit/textures/O_UpgradeStand_2__crystal_a.png",
     "texture:crystal_b": "assets/kit/textures/O_UpgradeStand_2__crystal_b.png",
     "texture:crystal_cb": "assets/kit/textures/O_UpgradeStand_2__crystal_cb.png",
-    "texture:hub": "assets/kit/textures/O_UpgradeStand_2__hub.png",
+    "texture:crystal_d": "assets/kit/textures/O_UpgradeStand_2__crystal_d.png",
+    "texture:crystal_eb": "assets/kit/textures/O_UpgradeStand_2__crystal_eb.png",
     "texture:meadow_b": "assets/kit/textures/O_UpgradeStand_2__meadow_b.png",
     "texture:meadow_cb": "assets/kit/textures/O_UpgradeStand_2__meadow_cb.png",
     "texture:meadow_d": "assets/kit/textures/O_UpgradeStand_2__meadow_d.png",
-    "texture:meadow_eb": "assets/kit/textures/O_UpgradeStand_2__meadow_eb.png",
-    "texture:storm_a": "assets/kit/textures/O_UpgradeStand_2__storm_a.png",
-    "texture:storm_b": "assets/kit/textures/O_UpgradeStand_2__storm_b.png",
-    "texture:storm_cb": "assets/kit/textures/O_UpgradeStand_2__storm_cb.png",
-    "texture:storm_d": "assets/kit/textures/O_UpgradeStand_2__storm_d.png",
-    "texture:storm_eb": "assets/kit/textures/O_UpgradeStand_2__storm_eb.png",
-    "preview:meadow": "assets/kit/previews/O_UpgradeStand_2__meadow.png",
-    "preview:candy": "assets/kit/previews/O_UpgradeStand_2__candy.png",
-    "preview:crystal": "assets/kit/previews/O_UpgradeStand_2__crystal.png",
-    "preview:storm": "assets/kit/previews/O_UpgradeStand_2__storm.png"
+    "texture:meadow_eb": "assets/kit/textures/O_UpgradeStand_2__meadow_eb.png"
   },
   "timings": {
     "build": 0.003,
-    "mesh": 0.017,
-    "bake": 0.917,
-    "render": 1.776
+    "mesh": 0.002,
+    "bake": 0.198,
+    "render": 0.0
   },
   "roblox": {
     "model": null,

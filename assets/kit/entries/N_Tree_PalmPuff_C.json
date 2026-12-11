@@ -124,13 +124,16 @@
     "glb": "assets/kit/meshes/N_Tree_PalmPuff_C.glb",
     "texture:meadow": "assets/kit/textures/N_Tree_PalmPuff_C__meadow.png",
     "texture:meadow_d": "assets/kit/textures/N_Tree_PalmPuff_C__meadow_d.png",
-    "texture:candy": "assets/kit/textures/N_Tree_PalmPuff_C__candy.png"
+    "texture:candy": "assets/kit/textures/N_Tree_PalmPuff_C__candy.png",
+    "preview:meadow": "assets/kit/previews/N_Tree_PalmPuff_C__meadow.png",
+    "preview:meadow_d": "assets/kit/previews/N_Tree_PalmPuff_C__meadow_d.png",
+    "preview:candy": "assets/kit/previews/N_Tree_PalmPuff_C__candy.png"
   },
   "timings": {
-    "build": 0.009,
-    "mesh": 0.034,
-    "bake": 0.54,
-    "render": 0.0
+    "build": 0.005,
+    "mesh": 0.01,
+    "bake": 0.207,
+    "render": 0.642
   },
   "roblox": {
     "model": null,

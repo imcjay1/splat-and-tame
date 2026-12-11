@@ -7,8 +7,8 @@
   "category": "prop",
   "example": false,
   "tier": "S",
-  "texture": "shared",
-  "textureReason": "default",
+  "texture": "unique",
+  "textureReason": "area atlas costs over 1.5x the triangles",
   "sharedTris": 430,
   "tags": [
     "sky",
@@ -21,7 +21,8 @@
     "meadow_a",
     "candy_a",
     "crystal_a",
-    "storm_b"
+    "storm_b",
+    "storm_e"
   ],
   "voxelSize": 0.5,
   "voxels": [
@@ -47,7 +48,7 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 430,
+  "tris": 274,
   "budget": 600,
   "overBudget": false,
   "voxelCount": 588,
@@ -57,8 +58,8 @@
     "cloud_grey"
   ],
   "atlas": {
-    "width": 1024,
-    "height": 1024,
+    "width": 256,
+    "height": 128,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -66,7 +67,7 @@
       "name": "K_Cloud_S_A",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 430,
+      "tris": 274,
       "transparency": 0.0,
       "role": null,
       "size": [
@@ -230,19 +231,34 @@
   ],
   "collisionMode": "kit",
   "collisionLimit": 12,
-  "geometryHash": "aa8e9fb2383f3038",
-  "glbHash": "93c884bfbc6dbff4",
-  "textureHash": {},
+  "geometryHash": "a8a3aed902e737b0",
+  "glbHash": "a2c0c5f5ae32cf26",
+  "textureHash": {
+    "meadow_a": "3b92c77808ff010e",
+    "candy_a": "5c85a340300487c5",
+    "crystal_a": "c0cf4c75a30508de",
+    "storm_b": "42407e7a4a725388",
+    "storm_e": "42407e7a4a725388"
+  },
   "spec": {},
   "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/K_Cloud_S_A.glb"
+    "glb": "assets/kit/meshes/K_Cloud_S_A.glb",
+    "texture:meadow_a": "assets/kit/textures/K_Cloud_S_A__meadow_a.png",
+    "texture:candy_a": "assets/kit/textures/K_Cloud_S_A__candy_a.png",
+    "texture:crystal_a": "assets/kit/textures/K_Cloud_S_A__crystal_a.png",
+    "texture:storm_b": "assets/kit/textures/K_Cloud_S_A__storm_b.png",
+    "texture:storm_e": "assets/kit/textures/K_Cloud_S_A__storm_e.png",
+    "preview:meadow_a": "assets/kit/previews/K_Cloud_S_A__meadow_a.png",
+    "preview:candy_a": "assets/kit/previews/K_Cloud_S_A__candy_a.png",
+    "preview:crystal_a": "assets/kit/previews/K_Cloud_S_A__crystal_a.png",
+    "preview:storm_b": "assets/kit/previews/K_Cloud_S_A__storm_b.png"
   },
   "timings": {
-    "build": 0.001,
-    "mesh": 0.001,
-    "bake": 0.0,
-    "render": 0.0
+    "build": 0.002,
+    "mesh": 0.002,
+    "bake": 0.038,
+    "render": 0.453
   },
   "roblox": {
     "model": null,

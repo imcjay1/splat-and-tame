@@ -18,7 +18,8 @@
   "island": "meadow",
   "palettes": [
     "meadow",
-    "candy"
+    "candy",
+    "hub"
   ],
   "voxelSize": 0.5,
   "voxels": [
@@ -172,7 +173,8 @@
   "glbHash": "b8b4b89016312d3f",
   "textureHash": {
     "meadow": "4f66606e930cf158",
-    "candy": "bc5a115e7fe86d70"
+    "candy": "bc5a115e7fe86d70",
+    "hub": "158452507b405f90"
   },
   "spec": {},
   "sockets": null,
@@ -180,14 +182,15 @@
     "glb": "assets/kit/meshes/F_FenceGate_A.glb",
     "texture:meadow": "assets/kit/textures/F_FenceGate_A__meadow.png",
     "texture:candy": "assets/kit/textures/F_FenceGate_A__candy.png",
+    "texture:hub": "assets/kit/textures/F_FenceGate_A__hub.png",
     "preview:meadow": "assets/kit/previews/F_FenceGate_A__meadow.png",
     "preview:candy": "assets/kit/previews/F_FenceGate_A__candy.png"
   },
   "timings": {
-    "build": 0.001,
+    "build": 0.002,
     "mesh": 0.001,
-    "bake": 0.028,
-    "render": 0.733
+    "bake": 0.012,
+    "render": 0.206
   },
   "roblox": {
     "model": null,

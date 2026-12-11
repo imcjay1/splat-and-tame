@@ -7,8 +7,8 @@
   "category": "foliage",
   "example": false,
   "tier": "S",
-  "texture": "shared",
-  "textureReason": "default",
+  "texture": "unique",
+  "textureReason": "area atlas costs over 1.5x the triangles",
   "sharedTris": 1370,
   "tags": [
     "tree",
@@ -20,7 +20,9 @@
   "palettes": [
     "meadow",
     "meadow_d",
-    "candy"
+    "candy",
+    "meadow_b",
+    "meadow_cb"
   ],
   "voxelSize": 0.5,
   "voxels": [
@@ -46,7 +48,7 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 1370,
+  "tris": 630,
   "budget": 1500,
   "overBudget": false,
   "voxelCount": 5922,
@@ -59,8 +61,8 @@
     "leaf_alt"
   ],
   "atlas": {
-    "width": 1024,
-    "height": 1024,
+    "width": 512,
+    "height": 256,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -68,7 +70,7 @@
       "name": "N_Tree_Fruit_M_B",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 1370,
+      "tris": 630,
       "transparency": 0.0,
       "role": null,
       "size": [
@@ -172,19 +174,33 @@
   ],
   "collisionMode": "kit",
   "collisionLimit": 12,
-  "geometryHash": "81e5099b9b843494",
-  "glbHash": "7386242d6892c366",
-  "textureHash": {},
+  "geometryHash": "9ff7b4af476afa23",
+  "glbHash": "e939744ec3e2187e",
+  "textureHash": {
+    "meadow": "9add01580725bf55",
+    "meadow_d": "f56d803c44a91413",
+    "candy": "33eb0b40023bdd57",
+    "meadow_b": "5144431dd38d57f0",
+    "meadow_cb": "09e3f349dd7bdb9f"
+  },
   "spec": {},
   "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/N_Tree_Fruit_M_B.glb"
+    "glb": "assets/kit/meshes/N_Tree_Fruit_M_B.glb",
+    "texture:meadow": "assets/kit/textures/N_Tree_Fruit_M_B__meadow.png",
+    "texture:meadow_d": "assets/kit/textures/N_Tree_Fruit_M_B__meadow_d.png",
+    "texture:candy": "assets/kit/textures/N_Tree_Fruit_M_B__candy.png",
+    "texture:meadow_b": "assets/kit/textures/N_Tree_Fruit_M_B__meadow_b.png",
+    "texture:meadow_cb": "assets/kit/textures/N_Tree_Fruit_M_B__meadow_cb.png",
+    "preview:meadow": "assets/kit/previews/N_Tree_Fruit_M_B__meadow.png",
+    "preview:meadow_d": "assets/kit/previews/N_Tree_Fruit_M_B__meadow_d.png",
+    "preview:candy": "assets/kit/previews/N_Tree_Fruit_M_B__candy.png"
   },
   "timings": {
-    "build": 0.022,
-    "mesh": 0.002,
-    "bake": 0.0,
-    "render": 0.0
+    "build": 0.007,
+    "mesh": 0.006,
+    "bake": 0.115,
+    "render": 0.448
   },
   "roblox": {
     "model": null,

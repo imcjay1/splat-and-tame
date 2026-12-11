@@ -7,8 +7,8 @@
   "category": "path",
   "example": false,
   "tier": "S",
-  "texture": "shared",
-  "textureReason": "default",
+  "texture": "unique",
+  "textureReason": "area atlas costs over 1.5x the triangles",
   "sharedTris": 370,
   "tags": [
     "terrain",
@@ -21,7 +21,20 @@
     "meadow",
     "candy",
     "crystal",
-    "storm"
+    "storm",
+    "candy_ab",
+    "candy_b",
+    "candy_bb",
+    "candy_cb",
+    "candy_eb",
+    "crystal_eb",
+    "meadow_b",
+    "meadow_bb",
+    "meadow_c",
+    "meadow_cb",
+    "meadow_d",
+    "meadow_e",
+    "meadow_eb"
   ],
   "voxelSize": 0.5,
   "voxels": [
@@ -51,7 +64,7 @@
     "+x",
     "-y"
   ],
-  "tris": 370,
+  "tris": 36,
   "budget": 400,
   "overBudget": false,
   "voxelCount": 512,
@@ -63,8 +76,8 @@
     "stone.light"
   ],
   "atlas": {
-    "width": 1024,
-    "height": 1024,
+    "width": 256,
+    "height": 128,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -72,7 +85,7 @@
       "name": "T_Path_Corner_B",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 370,
+      "tris": 36,
       "transparency": 0.0,
       "role": null,
       "size": [
@@ -140,18 +153,53 @@
   ],
   "collisionMode": "kit",
   "collisionLimit": 12,
-  "geometryHash": "99a797f49e0a720d",
-  "glbHash": "0b3fe66a7f5f166b",
-  "textureHash": {},
+  "geometryHash": "22bc5bea230d1475",
+  "glbHash": "1314d777a4242ab2",
+  "textureHash": {
+    "meadow": "d82a6c69607000e8",
+    "candy": "2ed0d02c0b8ce900",
+    "crystal": "a92f4cda8f262992",
+    "storm": "32a345091833daad",
+    "candy_ab": "7f408ecdebb463f8",
+    "candy_b": "1c4018c8412dcab8",
+    "candy_bb": "1c4018c8412dcab8",
+    "candy_cb": "41288669f0eae5a3",
+    "candy_eb": "332654ef73b027a1",
+    "crystal_eb": "8b22ba96590be05c",
+    "meadow_b": "7f181f30d568f8aa",
+    "meadow_bb": "7f181f30d568f8aa",
+    "meadow_c": "5f8152b42b3ec6c0",
+    "meadow_cb": "5f8152b42b3ec6c0",
+    "meadow_d": "574b20c03e514700",
+    "meadow_e": "733f86ad81453354",
+    "meadow_eb": "733f86ad81453354"
+  },
   "spec": {},
   "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/T_Path_Corner_B.glb"
+    "glb": "assets/kit/meshes/T_Path_Corner_B.glb",
+    "texture:meadow": "assets/kit/textures/T_Path_Corner_B__meadow.png",
+    "texture:candy": "assets/kit/textures/T_Path_Corner_B__candy.png",
+    "texture:crystal": "assets/kit/textures/T_Path_Corner_B__crystal.png",
+    "texture:storm": "assets/kit/textures/T_Path_Corner_B__storm.png",
+    "texture:candy_ab": "assets/kit/textures/T_Path_Corner_B__candy_ab.png",
+    "texture:candy_b": "assets/kit/textures/T_Path_Corner_B__candy_b.png",
+    "texture:candy_bb": "assets/kit/textures/T_Path_Corner_B__candy_bb.png",
+    "texture:candy_cb": "assets/kit/textures/T_Path_Corner_B__candy_cb.png",
+    "texture:candy_eb": "assets/kit/textures/T_Path_Corner_B__candy_eb.png",
+    "texture:crystal_eb": "assets/kit/textures/T_Path_Corner_B__crystal_eb.png",
+    "texture:meadow_b": "assets/kit/textures/T_Path_Corner_B__meadow_b.png",
+    "texture:meadow_bb": "assets/kit/textures/T_Path_Corner_B__meadow_bb.png",
+    "texture:meadow_c": "assets/kit/textures/T_Path_Corner_B__meadow_c.png",
+    "texture:meadow_cb": "assets/kit/textures/T_Path_Corner_B__meadow_cb.png",
+    "texture:meadow_d": "assets/kit/textures/T_Path_Corner_B__meadow_d.png",
+    "texture:meadow_e": "assets/kit/textures/T_Path_Corner_B__meadow_e.png",
+    "texture:meadow_eb": "assets/kit/textures/T_Path_Corner_B__meadow_eb.png"
   },
   "timings": {
     "build": 0.001,
     "mesh": 0.001,
-    "bake": 0.0,
+    "bake": 0.028,
     "render": 0.0
   },
   "roblox": {

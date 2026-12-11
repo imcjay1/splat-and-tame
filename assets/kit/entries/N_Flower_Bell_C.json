@@ -19,7 +19,16 @@
   "palettes": [
     "meadow",
     "meadow_d",
-    "candy"
+    "candy",
+    "meadow_a",
+    "meadow_ab",
+    "meadow_b",
+    "meadow_bb",
+    "meadow_c",
+    "meadow_cb",
+    "meadow_db",
+    "meadow_e",
+    "meadow_eb"
   ],
   "voxelSize": 0.25,
   "voxels": [
@@ -103,13 +112,16 @@
   "spec": {},
   "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/N_Flower_Bell_C.glb"
+    "glb": "assets/kit/meshes/N_Flower_Bell_C.glb",
+    "preview:meadow": "assets/kit/previews/N_Flower_Bell_C__meadow.png",
+    "preview:meadow_d": "assets/kit/previews/N_Flower_Bell_C__meadow_d.png",
+    "preview:candy": "assets/kit/previews/N_Flower_Bell_C__candy.png"
   },
   "timings": {
     "build": 0.001,
-    "mesh": 0.001,
-    "bake": 0.0,
-    "render": 0.0
+    "mesh": 0.002,
+    "bake": 0.032,
+    "render": 0.379
   },
   "roblox": {
     "model": null,

@@ -7,8 +7,8 @@
   "category": "cliff",
   "example": false,
   "tier": "S",
-  "texture": "shared",
-  "textureReason": "default",
+  "texture": "unique",
+  "textureReason": "area atlas costs over 1.5x the triangles",
   "sharedTris": 200,
   "tags": [
     "terrain",
@@ -50,7 +50,7 @@
     "+x",
     "+z"
   ],
-  "tris": 200,
+  "tris": 124,
   "budget": 400,
   "overBudget": false,
   "voxelCount": 328,
@@ -64,8 +64,8 @@
     "stone.light"
   ],
   "atlas": {
-    "width": 1024,
-    "height": 1024,
+    "width": 128,
+    "height": 128,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -73,7 +73,7 @@
       "name": "T_Terrace_CornerOut_B",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 200,
+      "tris": 124,
       "transparency": 0.0,
       "role": null,
       "size": [
@@ -177,19 +177,32 @@
   ],
   "collisionMode": "kit",
   "collisionLimit": 12,
-  "geometryHash": "6c0fdf001855b06d",
-  "glbHash": "0a91a0170b8d982e",
-  "textureHash": {},
+  "geometryHash": "5c715e7b0c2c9ef3",
+  "glbHash": "9d8455c2ce59da12",
+  "textureHash": {
+    "meadow": "b26c50c0202decdf",
+    "candy": "bfb484a16d428027",
+    "crystal": "aa5771db78304242",
+    "storm": "c0d2075603442e9e"
+  },
   "spec": {},
   "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/T_Terrace_CornerOut_B.glb"
+    "glb": "assets/kit/meshes/T_Terrace_CornerOut_B.glb",
+    "texture:meadow": "assets/kit/textures/T_Terrace_CornerOut_B__meadow.png",
+    "texture:candy": "assets/kit/textures/T_Terrace_CornerOut_B__candy.png",
+    "texture:crystal": "assets/kit/textures/T_Terrace_CornerOut_B__crystal.png",
+    "texture:storm": "assets/kit/textures/T_Terrace_CornerOut_B__storm.png",
+    "preview:meadow": "assets/kit/previews/T_Terrace_CornerOut_B__meadow.png",
+    "preview:candy": "assets/kit/previews/T_Terrace_CornerOut_B__candy.png",
+    "preview:crystal": "assets/kit/previews/T_Terrace_CornerOut_B__crystal.png",
+    "preview:storm": "assets/kit/previews/T_Terrace_CornerOut_B__storm.png"
   },
   "timings": {
     "build": 0.002,
     "mesh": 0.001,
-    "bake": 0.0,
-    "render": 0.0
+    "bake": 0.014,
+    "render": 0.472
   },
   "roblox": {
     "model": null,

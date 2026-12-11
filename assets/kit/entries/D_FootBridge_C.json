@@ -7,8 +7,8 @@
   "category": "prop",
   "example": false,
   "tier": "S",
-  "texture": "shared",
-  "textureReason": "default",
+  "texture": "unique",
+  "textureReason": "area atlas costs over 1.5x the triangles",
   "sharedTris": 1018,
   "tags": [
     "decor",
@@ -49,7 +49,7 @@
   ],
   "groundY": 1.5,
   "closedSides": [],
-  "tris": 1018,
+  "tris": 340,
   "budget": 2000,
   "overBudget": false,
   "voxelCount": 1004,
@@ -66,8 +66,8 @@
     "wood.shade"
   ],
   "atlas": {
-    "width": 1024,
-    "height": 1024,
+    "width": 256,
+    "height": 256,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -75,7 +75,7 @@
       "name": "D_FootBridge_C",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 978,
+      "tris": 300,
       "transparency": 0.0,
       "role": null,
       "size": [
@@ -132,19 +132,35 @@
   ],
   "collisionMode": "kit",
   "collisionLimit": 12,
-  "geometryHash": "a1a8405bc0b2c78d",
-  "glbHash": "6dd750d2be57d42f",
-  "textureHash": {},
+  "geometryHash": "78f6a7b7a0532377",
+  "glbHash": "0ebcdbadf83eab83",
+  "textureHash": {
+    "meadow_a": "f0c6825a9f6036f0",
+    "candy_a": "20be3648625c00bb",
+    "crystal_a": "23c1d2bfb491e00d",
+    "storm_a": "2859b17f6effb5ff",
+    "hub": "522d9bd8bcfb47b9"
+  },
   "spec": {},
   "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/D_FootBridge_C.glb"
+    "glb": "assets/kit/meshes/D_FootBridge_C.glb",
+    "texture:meadow_a": "assets/kit/textures/D_FootBridge_C__meadow_a.png",
+    "texture:candy_a": "assets/kit/textures/D_FootBridge_C__candy_a.png",
+    "texture:crystal_a": "assets/kit/textures/D_FootBridge_C__crystal_a.png",
+    "texture:storm_a": "assets/kit/textures/D_FootBridge_C__storm_a.png",
+    "texture:hub": "assets/kit/textures/D_FootBridge_C__hub.png",
+    "preview:meadow_a": "assets/kit/previews/D_FootBridge_C__meadow_a.png",
+    "preview:candy_a": "assets/kit/previews/D_FootBridge_C__candy_a.png",
+    "preview:crystal_a": "assets/kit/previews/D_FootBridge_C__crystal_a.png",
+    "preview:storm_a": "assets/kit/previews/D_FootBridge_C__storm_a.png",
+    "preview:hub": "assets/kit/previews/D_FootBridge_C__hub.png"
   },
   "timings": {
     "build": 0.001,
-    "mesh": 0.002,
-    "bake": 0.0,
-    "render": 0.0
+    "mesh": 0.004,
+    "bake": 0.047,
+    "render": 0.964
   },
   "roblox": {
     "model": null,

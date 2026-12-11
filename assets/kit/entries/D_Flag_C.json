@@ -7,8 +7,8 @@
   "category": "prop",
   "example": false,
   "tier": "S",
-  "texture": "shared",
-  "textureReason": "default",
+  "texture": "unique",
+  "textureReason": "area atlas costs over 1.5x the triangles",
   "sharedTris": 276,
   "tags": [
     "decor",
@@ -47,7 +47,7 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 276,
+  "tris": 104,
   "budget": 2000,
   "overBudget": false,
   "voxelCount": 282,
@@ -65,8 +65,8 @@
     "stone.shade"
   ],
   "atlas": {
-    "width": 1024,
-    "height": 1024,
+    "width": 256,
+    "height": 128,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -74,7 +74,7 @@
       "name": "D_Flag_C",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 276,
+      "tris": 104,
       "transparency": 0.0,
       "role": null,
       "size": [
@@ -178,19 +178,35 @@
   ],
   "collisionMode": "kit",
   "collisionLimit": 12,
-  "geometryHash": "523dc74a8c7043d0",
-  "glbHash": "080386abae006fd0",
-  "textureHash": {},
+  "geometryHash": "edc151cacbbea4b5",
+  "glbHash": "e8aa27450265b24e",
+  "textureHash": {
+    "meadow_a": "30ee9b456c4c85c2",
+    "candy_a": "1d03c387b17071a6",
+    "crystal_a": "3ea79f26140ea505",
+    "storm_a": "1dbd3d7aa9c0fcaa",
+    "hub": "51902a166f3633c2"
+  },
   "spec": {},
   "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/D_Flag_C.glb"
+    "glb": "assets/kit/meshes/D_Flag_C.glb",
+    "texture:meadow_a": "assets/kit/textures/D_Flag_C__meadow_a.png",
+    "texture:candy_a": "assets/kit/textures/D_Flag_C__candy_a.png",
+    "texture:crystal_a": "assets/kit/textures/D_Flag_C__crystal_a.png",
+    "texture:storm_a": "assets/kit/textures/D_Flag_C__storm_a.png",
+    "texture:hub": "assets/kit/textures/D_Flag_C__hub.png",
+    "preview:meadow_a": "assets/kit/previews/D_Flag_C__meadow_a.png",
+    "preview:candy_a": "assets/kit/previews/D_Flag_C__candy_a.png",
+    "preview:crystal_a": "assets/kit/previews/D_Flag_C__crystal_a.png",
+    "preview:storm_a": "assets/kit/previews/D_Flag_C__storm_a.png",
+    "preview:hub": "assets/kit/previews/D_Flag_C__hub.png"
   },
   "timings": {
     "build": 0.001,
-    "mesh": 0.001,
-    "bake": 0.0,
-    "render": 0.0
+    "mesh": 0.002,
+    "bake": 0.017,
+    "render": 0.471
   },
   "roblox": {
     "model": null,

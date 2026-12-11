@@ -7,8 +7,8 @@
   "category": "cliff",
   "example": false,
   "tier": "S",
-  "texture": "shared",
-  "textureReason": "default",
+  "texture": "unique",
+  "textureReason": "area atlas costs over 1.5x the triangles",
   "sharedTris": 460,
   "tags": [
     "terrain",
@@ -21,7 +21,18 @@
     "meadow",
     "candy",
     "crystal",
-    "storm"
+    "storm",
+    "candy_a",
+    "candy_ab",
+    "candy_b",
+    "candy_bb",
+    "candy_db",
+    "candy_e",
+    "crystal_ab",
+    "crystal_e",
+    "meadow_a",
+    "meadow_ab",
+    "meadow_d"
   ],
   "voxelSize": 0.5,
   "voxels": [
@@ -51,7 +62,7 @@
     "-x",
     "+z"
   ],
-  "tris": 460,
+  "tris": 76,
   "budget": 500,
   "overBudget": false,
   "voxelCount": 1776,
@@ -67,8 +78,8 @@
     "stone.light"
   ],
   "atlas": {
-    "width": 1024,
-    "height": 1024,
+    "width": 256,
+    "height": 256,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -76,7 +87,7 @@
       "name": "T_Terrace_Edge_Straight_B",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 460,
+      "tris": 76,
       "transparency": 0.0,
       "role": null,
       "size": [
@@ -192,19 +203,50 @@
   ],
   "collisionMode": "kit",
   "collisionLimit": 12,
-  "geometryHash": "37f2be584c950ff5",
-  "glbHash": "c43bc2830e512102",
-  "textureHash": {},
+  "geometryHash": "3f34922b0409bf45",
+  "glbHash": "a047fcc18374345d",
+  "textureHash": {
+    "meadow": "e93fb4eb5b82670e",
+    "candy": "cc048127ed3e62a9",
+    "crystal": "3b595454ee6ac239",
+    "storm": "7a20d1bfb741e349",
+    "candy_a": "a8da1d29af8067c6",
+    "candy_ab": "fcb4a6b528040911",
+    "candy_b": "b3cc821431fad980",
+    "candy_bb": "ea6ed8dd9ba77850",
+    "candy_db": "19e4eca9de940ac7",
+    "candy_e": "841f6b4879298e3e",
+    "crystal_ab": "db246d0932856d3a",
+    "crystal_e": "9b340f8cb028d4d2",
+    "meadow_a": "775cf4e84b384ef5",
+    "meadow_ab": "0725d20024f40568",
+    "meadow_d": "3b8b2a85efdd60bc"
+  },
   "spec": {},
   "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/T_Terrace_Edge_Straight_B.glb"
+    "glb": "assets/kit/meshes/T_Terrace_Edge_Straight_B.glb",
+    "texture:meadow": "assets/kit/textures/T_Terrace_Edge_Straight_B__meadow.png",
+    "texture:candy": "assets/kit/textures/T_Terrace_Edge_Straight_B__candy.png",
+    "texture:crystal": "assets/kit/textures/T_Terrace_Edge_Straight_B__crystal.png",
+    "texture:storm": "assets/kit/textures/T_Terrace_Edge_Straight_B__storm.png",
+    "texture:candy_a": "assets/kit/textures/T_Terrace_Edge_Straight_B__candy_a.png",
+    "texture:candy_ab": "assets/kit/textures/T_Terrace_Edge_Straight_B__candy_ab.png",
+    "texture:candy_b": "assets/kit/textures/T_Terrace_Edge_Straight_B__candy_b.png",
+    "texture:candy_bb": "assets/kit/textures/T_Terrace_Edge_Straight_B__candy_bb.png",
+    "texture:candy_db": "assets/kit/textures/T_Terrace_Edge_Straight_B__candy_db.png",
+    "texture:candy_e": "assets/kit/textures/T_Terrace_Edge_Straight_B__candy_e.png",
+    "texture:crystal_ab": "assets/kit/textures/T_Terrace_Edge_Straight_B__crystal_ab.png",
+    "texture:crystal_e": "assets/kit/textures/T_Terrace_Edge_Straight_B__crystal_e.png",
+    "texture:meadow_a": "assets/kit/textures/T_Terrace_Edge_Straight_B__meadow_a.png",
+    "texture:meadow_ab": "assets/kit/textures/T_Terrace_Edge_Straight_B__meadow_ab.png",
+    "texture:meadow_d": "assets/kit/textures/T_Terrace_Edge_Straight_B__meadow_d.png"
   },
   "timings": {
     "build": 0.002,
     "mesh": 0.001,
-    "bake": 0.0,
-    "render": 0.001
+    "bake": 0.046,
+    "render": 0.052
   },
   "roblox": {
     "model": null,

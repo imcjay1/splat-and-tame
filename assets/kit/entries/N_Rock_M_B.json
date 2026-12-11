@@ -7,8 +7,8 @@
   "category": "rock",
   "example": false,
   "tier": "F",
-  "texture": "shared",
-  "textureReason": "default",
+  "texture": "unique",
+  "textureReason": "area atlas costs over 1.5x the triangles",
   "sharedTris": 714,
   "tags": [
     "rock",
@@ -23,14 +23,15 @@
     "candy",
     "crystal",
     "storm",
+    "storm_a",
     "storm_ab",
     "storm_b",
-    "storm_bb",
     "storm_c",
     "storm_cb",
     "storm_d",
     "storm_db",
-    "storm_e"
+    "storm_e",
+    "storm_eb"
   ],
   "voxelSize": 0.25,
   "voxels": [
@@ -56,7 +57,7 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 714,
+  "tris": 232,
   "budget": 900,
   "overBudget": false,
   "voxelCount": 7570,
@@ -67,8 +68,8 @@
     "stone.light"
   ],
   "atlas": {
-    "width": 1024,
-    "height": 1024,
+    "width": 512,
+    "height": 256,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -76,7 +77,7 @@
       "name": "N_Rock_M_B",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 714,
+      "tris": 232,
       "transparency": 0.0,
       "role": null,
       "size": [
@@ -228,19 +229,53 @@
   ],
   "collisionMode": "kit",
   "collisionLimit": 12,
-  "geometryHash": "083f903dcc6c35ac",
-  "glbHash": "79a02fee0fb25262",
-  "textureHash": {},
+  "geometryHash": "605d3fbde6ebe152",
+  "glbHash": "a6fe4edc3bb23bcb",
+  "textureHash": {
+    "meadow": "902db01dea2c7989",
+    "meadow_d": "01dd7207a0cde47e",
+    "candy": "2f62602b1180e186",
+    "crystal": "90d3a5dcbb60e11c",
+    "storm": "2ec0e6d4e874152d",
+    "storm_a": "5ab3ece1c6c36f4c",
+    "storm_ab": "5ab3ece1c6c36f4c",
+    "storm_b": "8f074bdc9771b877",
+    "storm_c": "b27fc5220388ed92",
+    "storm_cb": "b27fc5220388ed92",
+    "storm_d": "2ebddde1d9be80cf",
+    "storm_db": "2ebddde1d9be80cf",
+    "storm_e": "f9b97f49dce0fa46",
+    "storm_eb": "f9b97f49dce0fa46"
+  },
   "spec": {},
   "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/N_Rock_M_B.glb"
+    "glb": "assets/kit/meshes/N_Rock_M_B.glb",
+    "texture:meadow": "assets/kit/textures/N_Rock_M_B__meadow.png",
+    "texture:meadow_d": "assets/kit/textures/N_Rock_M_B__meadow_d.png",
+    "texture:candy": "assets/kit/textures/N_Rock_M_B__candy.png",
+    "texture:crystal": "assets/kit/textures/N_Rock_M_B__crystal.png",
+    "texture:storm": "assets/kit/textures/N_Rock_M_B__storm.png",
+    "texture:storm_a": "assets/kit/textures/N_Rock_M_B__storm_a.png",
+    "texture:storm_ab": "assets/kit/textures/N_Rock_M_B__storm_ab.png",
+    "texture:storm_b": "assets/kit/textures/N_Rock_M_B__storm_b.png",
+    "texture:storm_c": "assets/kit/textures/N_Rock_M_B__storm_c.png",
+    "texture:storm_cb": "assets/kit/textures/N_Rock_M_B__storm_cb.png",
+    "texture:storm_d": "assets/kit/textures/N_Rock_M_B__storm_d.png",
+    "texture:storm_db": "assets/kit/textures/N_Rock_M_B__storm_db.png",
+    "texture:storm_e": "assets/kit/textures/N_Rock_M_B__storm_e.png",
+    "texture:storm_eb": "assets/kit/textures/N_Rock_M_B__storm_eb.png",
+    "preview:meadow": "assets/kit/previews/N_Rock_M_B__meadow.png",
+    "preview:meadow_d": "assets/kit/previews/N_Rock_M_B__meadow_d.png",
+    "preview:candy": "assets/kit/previews/N_Rock_M_B__candy.png",
+    "preview:crystal": "assets/kit/previews/N_Rock_M_B__crystal.png",
+    "preview:storm": "assets/kit/previews/N_Rock_M_B__storm.png"
   },
   "timings": {
     "build": 0.003,
-    "mesh": 0.006,
-    "bake": 0.0,
-    "render": 0.0
+    "mesh": 0.005,
+    "bake": 0.141,
+    "render": 0.801
   },
   "roblox": {
     "model": null,

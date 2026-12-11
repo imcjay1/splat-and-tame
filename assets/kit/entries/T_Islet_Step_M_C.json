@@ -22,7 +22,8 @@
     "meadow",
     "candy",
     "crystal",
-    "storm"
+    "storm",
+    "meadow_db"
   ],
   "voxelSize": 0.5,
   "voxels": [
@@ -109,7 +110,8 @@
     "meadow": "648e0cd28e24aa67",
     "candy": "36b83c754243142a",
     "crystal": "438e51189d961528",
-    "storm": "4e9c6885f729e4f6"
+    "storm": "4e9c6885f729e4f6",
+    "meadow_db": "220166543b307373"
   },
   "spec": {},
   "sockets": null,
@@ -119,6 +121,7 @@
     "texture:candy": "assets/kit/textures/T_Islet_Step_M_C__candy.png",
     "texture:crystal": "assets/kit/textures/T_Islet_Step_M_C__crystal.png",
     "texture:storm": "assets/kit/textures/T_Islet_Step_M_C__storm.png",
+    "texture:meadow_db": "assets/kit/textures/T_Islet_Step_M_C__meadow_db.png",
     "preview:meadow": "assets/kit/previews/T_Islet_Step_M_C__meadow.png",
     "preview:candy": "assets/kit/previews/T_Islet_Step_M_C__candy.png",
     "preview:crystal": "assets/kit/previews/T_Islet_Step_M_C__crystal.png",
@@ -126,9 +129,9 @@
   },
   "timings": {
     "build": 0.003,
-    "mesh": 0.04,
-    "bake": 0.345,
-    "render": 4.937
+    "mesh": 0.005,
+    "bake": 0.054,
+    "render": 0.607
   },
   "roblox": {
     "model": null,

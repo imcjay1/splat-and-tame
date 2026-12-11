@@ -122,13 +122,16 @@
     "glb": "assets/kit/meshes/N_Flower_Spike_C.glb",
     "texture:meadow": "assets/kit/textures/N_Flower_Spike_C__meadow.png",
     "texture:meadow_d": "assets/kit/textures/N_Flower_Spike_C__meadow_d.png",
-    "texture:candy": "assets/kit/textures/N_Flower_Spike_C__candy.png"
+    "texture:candy": "assets/kit/textures/N_Flower_Spike_C__candy.png",
+    "preview:meadow": "assets/kit/previews/N_Flower_Spike_C__meadow.png",
+    "preview:meadow_d": "assets/kit/previews/N_Flower_Spike_C__meadow_d.png",
+    "preview:candy": "assets/kit/previews/N_Flower_Spike_C__candy.png"
   },
   "timings": {
     "build": 0.001,
     "mesh": 0.002,
-    "bake": 0.05,
-    "render": 0.0
+    "bake": 0.022,
+    "render": 0.243
   },
   "roblox": {
     "model": null,

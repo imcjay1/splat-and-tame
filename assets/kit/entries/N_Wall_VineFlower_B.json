@@ -7,8 +7,8 @@
   "category": "foliage",
   "example": false,
   "tier": "S",
-  "texture": "shared",
-  "textureReason": "default",
+  "texture": "unique",
+  "textureReason": "area atlas costs over 1.5x the triangles",
   "sharedTris": 974,
   "tags": [
     "decor",
@@ -45,7 +45,7 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 974,
+  "tris": 612,
   "budget": 1800,
   "overBudget": false,
   "voxelCount": 1219,
@@ -60,8 +60,8 @@
     "stone.shade"
   ],
   "atlas": {
-    "width": 1024,
-    "height": 1024,
+    "width": 256,
+    "height": 256,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -69,7 +69,7 @@
       "name": "N_Wall_VineFlower_B",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 974,
+      "tris": 612,
       "transparency": 0.0,
       "role": null,
       "size": [
@@ -173,19 +173,29 @@
   ],
   "collisionMode": "kit",
   "collisionLimit": 12,
-  "geometryHash": "3f02b4bd242d27fe",
-  "glbHash": "c550aec22f1a1c2b",
-  "textureHash": {},
+  "geometryHash": "825a03ff4ee4aca7",
+  "glbHash": "1b539ad9cbb1b230",
+  "textureHash": {
+    "meadow": "1890b7defb529d52",
+    "meadow_d": "1ba83c2d2f2a1758",
+    "candy": "5fa52fe83b11f3b3"
+  },
   "spec": {},
   "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/N_Wall_VineFlower_B.glb"
+    "glb": "assets/kit/meshes/N_Wall_VineFlower_B.glb",
+    "texture:meadow": "assets/kit/textures/N_Wall_VineFlower_B__meadow.png",
+    "texture:meadow_d": "assets/kit/textures/N_Wall_VineFlower_B__meadow_d.png",
+    "texture:candy": "assets/kit/textures/N_Wall_VineFlower_B__candy.png",
+    "preview:meadow": "assets/kit/previews/N_Wall_VineFlower_B__meadow.png",
+    "preview:meadow_d": "assets/kit/previews/N_Wall_VineFlower_B__meadow_d.png",
+    "preview:candy": "assets/kit/previews/N_Wall_VineFlower_B__candy.png"
   },
   "timings": {
     "build": 0.003,
-    "mesh": 0.001,
-    "bake": 0.0,
-    "render": 0.0
+    "mesh": 0.002,
+    "bake": 0.041,
+    "render": 0.453
   },
   "roblox": {
     "model": null,

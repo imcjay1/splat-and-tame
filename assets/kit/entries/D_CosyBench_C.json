@@ -7,8 +7,8 @@
   "category": "prop",
   "example": false,
   "tier": "S",
-  "texture": "shared",
-  "textureReason": "default",
+  "texture": "unique",
+  "textureReason": "area atlas costs over 1.5x the triangles",
   "sharedTris": 964,
   "tags": [
     "decor",
@@ -50,7 +50,7 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 964,
+  "tris": 636,
   "budget": 2000,
   "overBudget": false,
   "voxelCount": 960,
@@ -72,8 +72,8 @@
     "wood.shade"
   ],
   "atlas": {
-    "width": 1024,
-    "height": 1024,
+    "width": 256,
+    "height": 256,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -81,7 +81,7 @@
       "name": "D_CosyBench_C",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 964,
+      "tris": 636,
       "transparency": 0.0,
       "role": null,
       "size": [
@@ -233,19 +233,35 @@
   ],
   "collisionMode": "kit",
   "collisionLimit": 12,
-  "geometryHash": "048fa1d7fb8b2d6c",
-  "glbHash": "da757f4bfeeef817",
-  "textureHash": {},
+  "geometryHash": "f519e58762cf92be",
+  "glbHash": "a1171a5299e96129",
+  "textureHash": {
+    "meadow_a": "6bd68434e80327b1",
+    "candy_a": "b4c9d35ecb94a7f7",
+    "crystal_a": "344257c82c68358f",
+    "storm_a": "48a203f6ab27f1a4",
+    "hub": "c81042a0a61fc963"
+  },
   "spec": {},
   "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/D_CosyBench_C.glb"
+    "glb": "assets/kit/meshes/D_CosyBench_C.glb",
+    "texture:meadow_a": "assets/kit/textures/D_CosyBench_C__meadow_a.png",
+    "texture:candy_a": "assets/kit/textures/D_CosyBench_C__candy_a.png",
+    "texture:crystal_a": "assets/kit/textures/D_CosyBench_C__crystal_a.png",
+    "texture:storm_a": "assets/kit/textures/D_CosyBench_C__storm_a.png",
+    "texture:hub": "assets/kit/textures/D_CosyBench_C__hub.png",
+    "preview:meadow_a": "assets/kit/previews/D_CosyBench_C__meadow_a.png",
+    "preview:candy_a": "assets/kit/previews/D_CosyBench_C__candy_a.png",
+    "preview:crystal_a": "assets/kit/previews/D_CosyBench_C__crystal_a.png",
+    "preview:storm_a": "assets/kit/previews/D_CosyBench_C__storm_a.png",
+    "preview:hub": "assets/kit/previews/D_CosyBench_C__hub.png"
   },
   "timings": {
     "build": 0.001,
-    "mesh": 0.001,
-    "bake": 0.0,
-    "render": 0.0
+    "mesh": 0.004,
+    "bake": 0.084,
+    "render": 0.919
   },
   "roblox": {
     "model": null,

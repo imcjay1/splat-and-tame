@@ -7,8 +7,8 @@
   "category": "cliff",
   "example": false,
   "tier": "S",
-  "texture": "shared",
-  "textureReason": "default",
+  "texture": "unique",
+  "textureReason": "area atlas costs over 1.5x the triangles",
   "sharedTris": 558,
   "tags": [
     "terrain",
@@ -21,7 +21,8 @@
     "meadow",
     "candy",
     "crystal",
-    "storm"
+    "storm",
+    "hub"
   ],
   "voxelSize": 0.5,
   "voxels": [
@@ -50,7 +51,7 @@
     "+x",
     "+z"
   ],
-  "tris": 558,
+  "tris": 240,
   "budget": 1000,
   "overBudget": false,
   "voxelCount": 1420,
@@ -66,8 +67,8 @@
     "stone.light"
   ],
   "atlas": {
-    "width": 1024,
-    "height": 1024,
+    "width": 256,
+    "height": 128,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -75,7 +76,7 @@
       "name": "T_Cliff_CornerOut_H8_A",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 558,
+      "tris": 240,
       "transparency": 0.0,
       "role": null,
       "size": [
@@ -191,19 +192,34 @@
   ],
   "collisionMode": "kit",
   "collisionLimit": 12,
-  "geometryHash": "b4920c0e5713d56d",
-  "glbHash": "fdeb5cb05e37a057",
-  "textureHash": {},
+  "geometryHash": "71ee633d0205c754",
+  "glbHash": "75f482489e880f22",
+  "textureHash": {
+    "meadow": "c027a1b2c92537af",
+    "candy": "b9cd385679b67cf8",
+    "crystal": "02fb441c6a52108c",
+    "storm": "0f953521beee33c5",
+    "hub": "0adfbeca9804e8c9"
+  },
   "spec": {},
   "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/T_Cliff_CornerOut_H8_A.glb"
+    "glb": "assets/kit/meshes/T_Cliff_CornerOut_H8_A.glb",
+    "texture:meadow": "assets/kit/textures/T_Cliff_CornerOut_H8_A__meadow.png",
+    "texture:candy": "assets/kit/textures/T_Cliff_CornerOut_H8_A__candy.png",
+    "texture:crystal": "assets/kit/textures/T_Cliff_CornerOut_H8_A__crystal.png",
+    "texture:storm": "assets/kit/textures/T_Cliff_CornerOut_H8_A__storm.png",
+    "texture:hub": "assets/kit/textures/T_Cliff_CornerOut_H8_A__hub.png",
+    "preview:meadow": "assets/kit/previews/T_Cliff_CornerOut_H8_A__meadow.png",
+    "preview:candy": "assets/kit/previews/T_Cliff_CornerOut_H8_A__candy.png",
+    "preview:crystal": "assets/kit/previews/T_Cliff_CornerOut_H8_A__crystal.png",
+    "preview:storm": "assets/kit/previews/T_Cliff_CornerOut_H8_A__storm.png"
   },
   "timings": {
     "build": 0.003,
-    "mesh": 0.004,
-    "bake": 0.0,
-    "render": 0.0
+    "mesh": 0.002,
+    "bake": 0.031,
+    "render": 0.476
   },
   "roblox": {
     "model": null,

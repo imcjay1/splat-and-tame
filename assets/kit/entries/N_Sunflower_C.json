@@ -7,8 +7,8 @@
   "category": "foliage",
   "example": false,
   "tier": "S",
-  "texture": "shared",
-  "textureReason": "default",
+  "texture": "unique",
+  "textureReason": "area atlas costs over 1.5x the triangles",
   "sharedTris": 356,
   "tags": [
     "plant",
@@ -19,7 +19,8 @@
   "palettes": [
     "meadow",
     "meadow_d",
-    "candy"
+    "candy",
+    "meadow_bb"
   ],
   "voxelSize": 0.5,
   "voxels": [
@@ -45,7 +46,7 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 356,
+  "tris": 236,
   "budget": 800,
   "overBudget": false,
   "voxelCount": 306,
@@ -59,8 +60,8 @@
     "leaf_alt.light"
   ],
   "atlas": {
-    "width": 1024,
-    "height": 1024,
+    "width": 256,
+    "height": 256,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -68,7 +69,7 @@
       "name": "N_Sunflower_C",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 356,
+      "tris": 236,
       "transparency": 0.0,
       "role": null,
       "size": [
@@ -148,19 +149,31 @@
   ],
   "collisionMode": "kit",
   "collisionLimit": 12,
-  "geometryHash": "edb4c7abc2ee7a29",
-  "glbHash": "4233815f0a785104",
-  "textureHash": {},
+  "geometryHash": "76514e41a6b053c9",
+  "glbHash": "bf961f644ece1cf5",
+  "textureHash": {
+    "meadow": "6f1feab69fbeb56e",
+    "meadow_d": "099465111f6cba08",
+    "candy": "be373ee75ddb4a2b",
+    "meadow_bb": "dd0d271b1dc0d107"
+  },
   "spec": {},
   "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/N_Sunflower_C.glb"
+    "glb": "assets/kit/meshes/N_Sunflower_C.glb",
+    "texture:meadow": "assets/kit/textures/N_Sunflower_C__meadow.png",
+    "texture:meadow_d": "assets/kit/textures/N_Sunflower_C__meadow_d.png",
+    "texture:candy": "assets/kit/textures/N_Sunflower_C__candy.png",
+    "texture:meadow_bb": "assets/kit/textures/N_Sunflower_C__meadow_bb.png",
+    "preview:meadow": "assets/kit/previews/N_Sunflower_C__meadow.png",
+    "preview:meadow_d": "assets/kit/previews/N_Sunflower_C__meadow_d.png",
+    "preview:candy": "assets/kit/previews/N_Sunflower_C__candy.png"
   },
   "timings": {
-    "build": 0.0,
-    "mesh": 0.001,
-    "bake": 0.0,
-    "render": 0.0
+    "build": 0.001,
+    "mesh": 0.003,
+    "bake": 0.035,
+    "render": 0.232
   },
   "roblox": {
     "model": null,

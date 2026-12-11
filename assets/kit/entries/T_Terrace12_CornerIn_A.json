@@ -7,9 +7,9 @@
   "category": "cliff",
   "example": false,
   "tier": "T",
-  "texture": "shared",
-  "textureReason": "default",
-  "sharedTris": 486,
+  "texture": "unique",
+  "textureReason": "area atlas costs over 1.5x the triangles",
+  "sharedTris": 570,
   "tags": [
     "terrain",
     "terrace",
@@ -51,7 +51,7 @@
     "+x",
     "-z"
   ],
-  "tris": 486,
+  "tris": 78,
   "budget": 900,
   "overBudget": false,
   "voxelCount": 1904,
@@ -67,8 +67,8 @@
     "stone.light"
   ],
   "atlas": {
-    "width": 1024,
-    "height": 1024,
+    "width": 256,
+    "height": 128,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -76,7 +76,7 @@
       "name": "T_Terrace12_CornerIn_A",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 486,
+      "tris": 78,
       "transparency": 0.0,
       "role": null,
       "size": [
@@ -108,18 +108,31 @@
   ],
   "collisionMode": "kit",
   "collisionLimit": 12,
-  "geometryHash": "e92f424f3873e75d",
-  "glbHash": "43e93f96919e92f9",
-  "textureHash": {},
+  "geometryHash": "d220b4d023801b0d",
+  "glbHash": "5992ab0579a0853a",
+  "textureHash": {
+    "meadow": "69c3c25c192a1123",
+    "candy": "5a729370b96f87af",
+    "crystal": "cda334ec0fe653f5",
+    "storm": "99617c26335981e9"
+  },
   "spec": {},
   "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/T_Terrace12_CornerIn_A.glb"
+    "glb": "assets/kit/meshes/T_Terrace12_CornerIn_A.glb",
+    "texture:meadow": "assets/kit/textures/T_Terrace12_CornerIn_A__meadow.png",
+    "texture:candy": "assets/kit/textures/T_Terrace12_CornerIn_A__candy.png",
+    "texture:crystal": "assets/kit/textures/T_Terrace12_CornerIn_A__crystal.png",
+    "texture:storm": "assets/kit/textures/T_Terrace12_CornerIn_A__storm.png",
+    "preview:meadow": "assets/kit/previews/T_Terrace12_CornerIn_A__meadow.png",
+    "preview:candy": "assets/kit/previews/T_Terrace12_CornerIn_A__candy.png",
+    "preview:crystal": "assets/kit/previews/T_Terrace12_CornerIn_A__crystal.png",
+    "preview:storm": "assets/kit/previews/T_Terrace12_CornerIn_A__storm.png"
   },
   "timings": {
     "build": 0.002,
-    "mesh": 0.001,
-    "bake": 0.0,
-    "render": 0.0
+    "mesh": 0.002,
+    "bake": 0.013,
+    "render": 0.535
   }
 }

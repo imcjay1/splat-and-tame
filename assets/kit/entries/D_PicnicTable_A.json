@@ -7,8 +7,8 @@
   "category": "prop",
   "example": false,
   "tier": "S",
-  "texture": "shared",
-  "textureReason": "default",
+  "texture": "unique",
+  "textureReason": "area atlas costs over 1.5x the triangles",
   "sharedTris": 670,
   "tags": [
     "decor",
@@ -49,7 +49,7 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 670,
+  "tris": 182,
   "budget": 2000,
   "overBudget": false,
   "voxelCount": 1152,
@@ -61,8 +61,8 @@
     "wood.shade"
   ],
   "atlas": {
-    "width": 1024,
-    "height": 1024,
+    "width": 256,
+    "height": 256,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -70,7 +70,7 @@
       "name": "D_PicnicTable_A",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 670,
+      "tris": 182,
       "transparency": 0.0,
       "role": null,
       "size": [
@@ -210,19 +210,35 @@
   ],
   "collisionMode": "kit",
   "collisionLimit": 12,
-  "geometryHash": "b87156792d93d037",
-  "glbHash": "ed1624c10b2976c7",
-  "textureHash": {},
+  "geometryHash": "c201a4f88c2ca73a",
+  "glbHash": "c0836e3b7a38b6da",
+  "textureHash": {
+    "meadow_a": "486fd7ec635ac582",
+    "candy_a": "517c444620ec1439",
+    "crystal_a": "d82ec71614e45a45",
+    "storm_a": "e5d815d5026ff1ba",
+    "hub": "486fd7ec635ac582"
+  },
   "spec": {},
   "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/D_PicnicTable_A.glb"
+    "glb": "assets/kit/meshes/D_PicnicTable_A.glb",
+    "texture:meadow_a": "assets/kit/textures/D_PicnicTable_A__meadow_a.png",
+    "texture:candy_a": "assets/kit/textures/D_PicnicTable_A__candy_a.png",
+    "texture:crystal_a": "assets/kit/textures/D_PicnicTable_A__crystal_a.png",
+    "texture:storm_a": "assets/kit/textures/D_PicnicTable_A__storm_a.png",
+    "texture:hub": "assets/kit/textures/D_PicnicTable_A__hub.png",
+    "preview:meadow_a": "assets/kit/previews/D_PicnicTable_A__meadow_a.png",
+    "preview:candy_a": "assets/kit/previews/D_PicnicTable_A__candy_a.png",
+    "preview:crystal_a": "assets/kit/previews/D_PicnicTable_A__crystal_a.png",
+    "preview:storm_a": "assets/kit/previews/D_PicnicTable_A__storm_a.png",
+    "preview:hub": "assets/kit/previews/D_PicnicTable_A__hub.png"
   },
   "timings": {
     "build": 0.003,
-    "mesh": 0.002,
-    "bake": 0.0,
-    "render": 0.0
+    "mesh": 0.004,
+    "bake": 0.039,
+    "render": 0.822
   },
   "roblox": {
     "model": null,

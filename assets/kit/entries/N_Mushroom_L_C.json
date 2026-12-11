@@ -7,8 +7,8 @@
   "category": "foliage",
   "example": false,
   "tier": "S",
-  "texture": "shared",
-  "textureReason": "default",
+  "texture": "unique",
+  "textureReason": "area atlas costs over 1.5x the triangles",
   "sharedTris": 800,
   "tags": [
     "plant",
@@ -19,7 +19,8 @@
   "palettes": [
     "meadow",
     "meadow_d",
-    "candy"
+    "candy",
+    "meadow_a"
   ],
   "voxelSize": 0.5,
   "voxels": [
@@ -45,7 +46,7 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 800,
+  "tris": 436,
   "budget": 1200,
   "overBudget": false,
   "voxelCount": 1612,
@@ -59,8 +60,8 @@
     "wood.light"
   ],
   "atlas": {
-    "width": 1024,
-    "height": 1024,
+    "width": 256,
+    "height": 256,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -68,7 +69,7 @@
       "name": "N_Mushroom_L_C",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 800,
+      "tris": 436,
       "transparency": 0.0,
       "role": null,
       "size": [
@@ -148,19 +149,31 @@
   ],
   "collisionMode": "kit",
   "collisionLimit": 12,
-  "geometryHash": "4b6f7e6d491aeb5d",
-  "glbHash": "3351d9f6f062ca70",
-  "textureHash": {},
+  "geometryHash": "52c136223b4e9593",
+  "glbHash": "d67c1d7ebd12b15a",
+  "textureHash": {
+    "meadow": "90a51d45500bdfbd",
+    "meadow_d": "419392742bba927f",
+    "candy": "4d6bda3ff6246f77",
+    "meadow_a": "0c7b7cf111e24a3c"
+  },
   "spec": {},
   "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/N_Mushroom_L_C.glb"
+    "glb": "assets/kit/meshes/N_Mushroom_L_C.glb",
+    "texture:meadow": "assets/kit/textures/N_Mushroom_L_C__meadow.png",
+    "texture:meadow_d": "assets/kit/textures/N_Mushroom_L_C__meadow_d.png",
+    "texture:candy": "assets/kit/textures/N_Mushroom_L_C__candy.png",
+    "texture:meadow_a": "assets/kit/textures/N_Mushroom_L_C__meadow_a.png",
+    "preview:meadow": "assets/kit/previews/N_Mushroom_L_C__meadow.png",
+    "preview:meadow_d": "assets/kit/previews/N_Mushroom_L_C__meadow_d.png",
+    "preview:candy": "assets/kit/previews/N_Mushroom_L_C__candy.png"
   },
   "timings": {
     "build": 0.001,
-    "mesh": 0.001,
-    "bake": 0.0,
-    "render": 0.0
+    "mesh": 0.003,
+    "bake": 0.046,
+    "render": 0.401
   },
   "roblox": {
     "model": null,

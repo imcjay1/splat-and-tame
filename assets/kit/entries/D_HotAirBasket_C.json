@@ -193,13 +193,18 @@
     "texture:candy_a": "assets/kit/textures/D_HotAirBasket_C__candy_a.png",
     "texture:crystal_a": "assets/kit/textures/D_HotAirBasket_C__crystal_a.png",
     "texture:storm_a": "assets/kit/textures/D_HotAirBasket_C__storm_a.png",
-    "texture:hub": "assets/kit/textures/D_HotAirBasket_C__hub.png"
+    "texture:hub": "assets/kit/textures/D_HotAirBasket_C__hub.png",
+    "preview:meadow_a": "assets/kit/previews/D_HotAirBasket_C__meadow_a.png",
+    "preview:candy_a": "assets/kit/previews/D_HotAirBasket_C__candy_a.png",
+    "preview:crystal_a": "assets/kit/previews/D_HotAirBasket_C__crystal_a.png",
+    "preview:storm_a": "assets/kit/previews/D_HotAirBasket_C__storm_a.png",
+    "preview:hub": "assets/kit/previews/D_HotAirBasket_C__hub.png"
   },
   "timings": {
-    "build": 0.018,
-    "mesh": 0.03,
-    "bake": 0.711,
-    "render": 0.0
+    "build": 0.004,
+    "mesh": 0.007,
+    "bake": 0.178,
+    "render": 0.948
   },
   "roblox": {
     "model": null,

@@ -7,8 +7,8 @@
   "category": "cliff",
   "example": false,
   "tier": "T",
-  "texture": "shared",
-  "textureReason": "default",
+  "texture": "unique",
+  "textureReason": "area atlas costs over 1.5x the triangles",
   "sharedTris": 554,
   "tags": [
     "terrain",
@@ -21,7 +21,22 @@
     "meadow",
     "candy",
     "crystal",
-    "storm"
+    "storm",
+    "candy_a",
+    "crystal_a",
+    "crystal_b",
+    "crystal_bb",
+    "crystal_c",
+    "crystal_cb",
+    "crystal_db",
+    "crystal_eb",
+    "meadow_a",
+    "meadow_b",
+    "meadow_bb",
+    "meadow_c",
+    "meadow_db",
+    "meadow_e",
+    "meadow_eb"
   ],
   "voxelSize": 1.0,
   "voxels": [
@@ -51,7 +66,7 @@
     "-x",
     "+z"
   ],
-  "tris": 554,
+  "tris": 104,
   "budget": 2500,
   "overBudget": false,
   "voxelCount": 2791,
@@ -66,8 +81,8 @@
     "stone.light"
   ],
   "atlas": {
-    "width": 1024,
-    "height": 1024,
+    "width": 256,
+    "height": 128,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -75,7 +90,7 @@
       "name": "T_Cliff_Straight_H32_A",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 554,
+      "tris": 104,
       "transparency": 0.0,
       "role": null,
       "size": [
@@ -227,18 +242,57 @@
   ],
   "collisionMode": "kit",
   "collisionLimit": 12,
-  "geometryHash": "c5f9dd6a917bc685",
-  "glbHash": "dc5468edbbb1318d",
-  "textureHash": {},
+  "geometryHash": "17f2a75b14a56537",
+  "glbHash": "28a47f47543e50a2",
+  "textureHash": {
+    "meadow": "6117734aa02ff6dc",
+    "candy": "ff88310886aae066",
+    "crystal": "0ef57ecc7dce5137",
+    "storm": "b953f0652bb72d54",
+    "candy_a": "e034486960b99499",
+    "crystal_a": "5b392dc7b84cb44f",
+    "crystal_b": "b77058ae449ffb08",
+    "crystal_bb": "de12a88c5865171c",
+    "crystal_c": "425dd52cc577319d",
+    "crystal_cb": "f969e0e3791b9b05",
+    "crystal_db": "fe3b04451403f4db",
+    "crystal_eb": "06b54c971e306545",
+    "meadow_a": "f521c9c50c3b44dc",
+    "meadow_b": "2994f7fcdd0bbd0f",
+    "meadow_bb": "f076e13d77ce704b",
+    "meadow_c": "3cf50e8388a93bfc",
+    "meadow_db": "ad5d843a270c4b27",
+    "meadow_e": "8fd2c2b557dd84a3",
+    "meadow_eb": "48d02c5079c7e988"
+  },
   "spec": {},
   "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/T_Cliff_Straight_H32_A.glb"
+    "glb": "assets/kit/meshes/T_Cliff_Straight_H32_A.glb",
+    "texture:meadow": "assets/kit/textures/T_Cliff_Straight_H32_A__meadow.png",
+    "texture:candy": "assets/kit/textures/T_Cliff_Straight_H32_A__candy.png",
+    "texture:crystal": "assets/kit/textures/T_Cliff_Straight_H32_A__crystal.png",
+    "texture:storm": "assets/kit/textures/T_Cliff_Straight_H32_A__storm.png",
+    "texture:candy_a": "assets/kit/textures/T_Cliff_Straight_H32_A__candy_a.png",
+    "texture:crystal_a": "assets/kit/textures/T_Cliff_Straight_H32_A__crystal_a.png",
+    "texture:crystal_b": "assets/kit/textures/T_Cliff_Straight_H32_A__crystal_b.png",
+    "texture:crystal_bb": "assets/kit/textures/T_Cliff_Straight_H32_A__crystal_bb.png",
+    "texture:crystal_c": "assets/kit/textures/T_Cliff_Straight_H32_A__crystal_c.png",
+    "texture:crystal_cb": "assets/kit/textures/T_Cliff_Straight_H32_A__crystal_cb.png",
+    "texture:crystal_db": "assets/kit/textures/T_Cliff_Straight_H32_A__crystal_db.png",
+    "texture:crystal_eb": "assets/kit/textures/T_Cliff_Straight_H32_A__crystal_eb.png",
+    "texture:meadow_a": "assets/kit/textures/T_Cliff_Straight_H32_A__meadow_a.png",
+    "texture:meadow_b": "assets/kit/textures/T_Cliff_Straight_H32_A__meadow_b.png",
+    "texture:meadow_bb": "assets/kit/textures/T_Cliff_Straight_H32_A__meadow_bb.png",
+    "texture:meadow_c": "assets/kit/textures/T_Cliff_Straight_H32_A__meadow_c.png",
+    "texture:meadow_db": "assets/kit/textures/T_Cliff_Straight_H32_A__meadow_db.png",
+    "texture:meadow_e": "assets/kit/textures/T_Cliff_Straight_H32_A__meadow_e.png",
+    "texture:meadow_eb": "assets/kit/textures/T_Cliff_Straight_H32_A__meadow_eb.png"
   },
   "timings": {
-    "build": 0.007,
-    "mesh": 0.001,
-    "bake": 0.0,
+    "build": 0.002,
+    "mesh": 0.002,
+    "bake": 0.064,
     "render": 0.0
   }
 }

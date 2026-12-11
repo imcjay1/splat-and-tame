@@ -21,7 +21,17 @@
     "meadow",
     "candy",
     "crystal",
-    "storm"
+    "storm",
+    "crystal_a",
+    "crystal_ab",
+    "crystal_b",
+    "crystal_bb",
+    "crystal_c",
+    "crystal_cb",
+    "crystal_d",
+    "crystal_db",
+    "crystal_e",
+    "crystal_eb"
   ],
   "voxelSize": 0.5,
   "voxels": [
@@ -105,7 +115,17 @@
         "meadow": "#FFE9A0",
         "candy": "#8FF0D0",
         "crystal": "#9AD8FF",
-        "storm": "#3FE0D0"
+        "storm": "#3FE0D0",
+        "crystal_a": "#9AD8FF",
+        "crystal_ab": "#9AD8FF",
+        "crystal_b": "#9AD8FF",
+        "crystal_bb": "#9AD8FF",
+        "crystal_c": "#9AD8FF",
+        "crystal_cb": "#9AD8FF",
+        "crystal_d": "#9AD8FF",
+        "crystal_db": "#9AD8FF",
+        "crystal_e": "#C9E8FF",
+        "crystal_eb": "#C9E8FF"
       }
     }
   ],
@@ -191,7 +211,17 @@
     "meadow": "d0ed45f1a0c17746",
     "candy": "c8ef625dcdfe9b7f",
     "crystal": "30c0958112385869",
-    "storm": "c6ba8a32c8585c94"
+    "storm": "c6ba8a32c8585c94",
+    "crystal_a": "4f2e1b47850bc901",
+    "crystal_ab": "4f2e1b47850bc901",
+    "crystal_b": "2cf5e4a071ef2b06",
+    "crystal_bb": "2cf5e4a071ef2b06",
+    "crystal_c": "65ceb28d79566763",
+    "crystal_cb": "65ceb28d79566763",
+    "crystal_d": "d1d09d847b87d3a4",
+    "crystal_db": "d1d09d847b87d3a4",
+    "crystal_e": "1fea81877c4704d7",
+    "crystal_eb": "1fea81877c4704d7"
   },
   "spec": {},
   "sockets": {
@@ -216,15 +246,21 @@
     "texture:candy": "assets/kit/textures/G_GateArch_Crystal__candy.png",
     "texture:crystal": "assets/kit/textures/G_GateArch_Crystal__crystal.png",
     "texture:storm": "assets/kit/textures/G_GateArch_Crystal__storm.png",
-    "preview:meadow": "assets/kit/previews/G_GateArch_Crystal__meadow.png",
-    "preview:candy": "assets/kit/previews/G_GateArch_Crystal__candy.png",
-    "preview:crystal": "assets/kit/previews/G_GateArch_Crystal__crystal.png",
-    "preview:storm": "assets/kit/previews/G_GateArch_Crystal__storm.png"
+    "texture:crystal_a": "assets/kit/textures/G_GateArch_Crystal__crystal_a.png",
+    "texture:crystal_ab": "assets/kit/textures/G_GateArch_Crystal__crystal_ab.png",
+    "texture:crystal_b": "assets/kit/textures/G_GateArch_Crystal__crystal_b.png",
+    "texture:crystal_bb": "assets/kit/textures/G_GateArch_Crystal__crystal_bb.png",
+    "texture:crystal_c": "assets/kit/textures/G_GateArch_Crystal__crystal_c.png",
+    "texture:crystal_cb": "assets/kit/textures/G_GateArch_Crystal__crystal_cb.png",
+    "texture:crystal_d": "assets/kit/textures/G_GateArch_Crystal__crystal_d.png",
+    "texture:crystal_db": "assets/kit/textures/G_GateArch_Crystal__crystal_db.png",
+    "texture:crystal_e": "assets/kit/textures/G_GateArch_Crystal__crystal_e.png",
+    "texture:crystal_eb": "assets/kit/textures/G_GateArch_Crystal__crystal_eb.png"
   },
   "timings": {
-    "build": 0.09,
-    "mesh": 0.062,
-    "bake": 0.708,
-    "render": 2.759
+    "build": 0.025,
+    "mesh": 0.016,
+    "bake": 0.63,
+    "render": 0.0
   }
 }

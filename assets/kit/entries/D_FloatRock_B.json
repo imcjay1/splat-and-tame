@@ -163,13 +163,18 @@
   "spec": {},
   "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/D_FloatRock_B.glb"
+    "glb": "assets/kit/meshes/D_FloatRock_B.glb",
+    "preview:meadow_a": "assets/kit/previews/D_FloatRock_B__meadow_a.png",
+    "preview:candy_a": "assets/kit/previews/D_FloatRock_B__candy_a.png",
+    "preview:crystal_a": "assets/kit/previews/D_FloatRock_B__crystal_a.png",
+    "preview:storm_a": "assets/kit/previews/D_FloatRock_B__storm_a.png",
+    "preview:hub": "assets/kit/previews/D_FloatRock_B__hub.png"
   },
   "timings": {
-    "build": 0.071,
-    "mesh": 0.003,
+    "build": 0.014,
+    "mesh": 0.008,
     "bake": 0.0,
-    "render": 0.0
+    "render": 0.897
   },
   "roblox": {
     "model": null,

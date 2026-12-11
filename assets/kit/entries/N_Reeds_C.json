@@ -91,13 +91,16 @@
   "spec": {},
   "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/N_Reeds_C.glb"
+    "glb": "assets/kit/meshes/N_Reeds_C.glb",
+    "preview:meadow": "assets/kit/previews/N_Reeds_C__meadow.png",
+    "preview:meadow_d": "assets/kit/previews/N_Reeds_C__meadow_d.png",
+    "preview:candy": "assets/kit/previews/N_Reeds_C__candy.png"
   },
   "timings": {
-    "build": 0.0,
-    "mesh": 0.001,
+    "build": 0.001,
+    "mesh": 0.002,
     "bake": 0.0,
-    "render": 0.0
+    "render": 0.36
   },
   "roblox": {
     "model": null,

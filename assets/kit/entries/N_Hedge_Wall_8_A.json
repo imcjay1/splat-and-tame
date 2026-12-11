@@ -7,8 +7,8 @@
   "category": "foliage",
   "example": false,
   "tier": "S",
-  "texture": "shared",
-  "textureReason": "default",
+  "texture": "unique",
+  "textureReason": "area atlas costs over 1.5x the triangles",
   "sharedTris": 304,
   "tags": [
     "plant",
@@ -19,7 +19,8 @@
   "palettes": [
     "meadow",
     "meadow_d",
-    "candy"
+    "candy",
+    "meadow_bb"
   ],
   "voxelSize": 0.5,
   "voxels": [
@@ -45,7 +46,7 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 304,
+  "tris": 144,
   "budget": 450,
   "overBudget": false,
   "voxelCount": 792,
@@ -55,8 +56,8 @@
     "leaf.shade"
   ],
   "atlas": {
-    "width": 1024,
-    "height": 1024,
+    "width": 256,
+    "height": 128,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -64,7 +65,7 @@
       "name": "N_Hedge_Wall_8_A",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 304,
+      "tris": 144,
       "transparency": 0.0,
       "role": null,
       "size": [
@@ -192,19 +193,31 @@
   ],
   "collisionMode": "kit",
   "collisionLimit": 12,
-  "geometryHash": "541bad3f08e15051",
-  "glbHash": "e40854408f8cb9e8",
-  "textureHash": {},
+  "geometryHash": "0c70a80a2043d8cc",
+  "glbHash": "d749c69285cff22a",
+  "textureHash": {
+    "meadow": "118b3ffde0bc3abd",
+    "meadow_d": "1a0de51ff29e0974",
+    "candy": "0a58f2e6a9fe0ae9",
+    "meadow_bb": "248e8baf67ac3dcb"
+  },
   "spec": {},
   "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/N_Hedge_Wall_8_A.glb"
+    "glb": "assets/kit/meshes/N_Hedge_Wall_8_A.glb",
+    "texture:meadow": "assets/kit/textures/N_Hedge_Wall_8_A__meadow.png",
+    "texture:meadow_d": "assets/kit/textures/N_Hedge_Wall_8_A__meadow_d.png",
+    "texture:candy": "assets/kit/textures/N_Hedge_Wall_8_A__candy.png",
+    "texture:meadow_bb": "assets/kit/textures/N_Hedge_Wall_8_A__meadow_bb.png",
+    "preview:meadow": "assets/kit/previews/N_Hedge_Wall_8_A__meadow.png",
+    "preview:meadow_d": "assets/kit/previews/N_Hedge_Wall_8_A__meadow_d.png",
+    "preview:candy": "assets/kit/previews/N_Hedge_Wall_8_A__candy.png"
   },
   "timings": {
-    "build": 0.001,
+    "build": 0.002,
     "mesh": 0.001,
-    "bake": 0.0,
-    "render": 0.0
+    "bake": 0.019,
+    "render": 0.388
   },
   "roblox": {
     "model": null,

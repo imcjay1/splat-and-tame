@@ -7,8 +7,8 @@
   "category": "rock",
   "example": false,
   "tier": "S",
-  "texture": "shared",
-  "textureReason": "default",
+  "texture": "unique",
+  "textureReason": "area atlas costs over 1.5x the triangles",
   "sharedTris": 730,
   "tags": [
     "rock",
@@ -48,7 +48,7 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 730,
+  "tris": 212,
   "budget": 900,
   "overBudget": false,
   "voxelCount": 3582,
@@ -61,8 +61,8 @@
     "stone.light"
   ],
   "atlas": {
-    "width": 1024,
-    "height": 1024,
+    "width": 256,
+    "height": 256,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -70,7 +70,7 @@
       "name": "N_Rock_L_C",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 730,
+      "tris": 212,
       "transparency": 0.0,
       "role": null,
       "size": [
@@ -198,19 +198,35 @@
   ],
   "collisionMode": "kit",
   "collisionLimit": 12,
-  "geometryHash": "137d7eeb103c6fad",
-  "glbHash": "04c1cb223428c198",
-  "textureHash": {},
+  "geometryHash": "c3d38749831b16a6",
+  "glbHash": "6703902128f158f1",
+  "textureHash": {
+    "meadow": "f12eec154ffbf352",
+    "meadow_d": "74b8031ed601fd67",
+    "candy": "0ea79a81213549f1",
+    "crystal": "78405db461664459",
+    "storm": "181bb83d3e1950cc"
+  },
   "spec": {},
   "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/N_Rock_L_C.glb"
+    "glb": "assets/kit/meshes/N_Rock_L_C.glb",
+    "texture:meadow": "assets/kit/textures/N_Rock_L_C__meadow.png",
+    "texture:meadow_d": "assets/kit/textures/N_Rock_L_C__meadow_d.png",
+    "texture:candy": "assets/kit/textures/N_Rock_L_C__candy.png",
+    "texture:crystal": "assets/kit/textures/N_Rock_L_C__crystal.png",
+    "texture:storm": "assets/kit/textures/N_Rock_L_C__storm.png",
+    "preview:meadow": "assets/kit/previews/N_Rock_L_C__meadow.png",
+    "preview:meadow_d": "assets/kit/previews/N_Rock_L_C__meadow_d.png",
+    "preview:candy": "assets/kit/previews/N_Rock_L_C__candy.png",
+    "preview:crystal": "assets/kit/previews/N_Rock_L_C__crystal.png",
+    "preview:storm": "assets/kit/previews/N_Rock_L_C__storm.png"
   },
   "timings": {
-    "build": 0.005,
-    "mesh": 0.006,
-    "bake": 0.0,
-    "render": 0.0
+    "build": 0.003,
+    "mesh": 0.004,
+    "bake": 0.039,
+    "render": 0.756
   },
   "roblox": {
     "model": null,

@@ -7,8 +7,8 @@
   "category": "foliage",
   "example": false,
   "tier": "S",
-  "texture": "shared",
-  "textureReason": "default",
+  "texture": "unique",
+  "textureReason": "area atlas costs over 1.5x the triangles",
   "sharedTris": 612,
   "tags": [
     "decor",
@@ -45,7 +45,7 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 612,
+  "tris": 268,
   "budget": 1800,
   "overBudget": false,
   "voxelCount": 1359,
@@ -55,8 +55,8 @@
     "leaf.shade"
   ],
   "atlas": {
-    "width": 1024,
-    "height": 1024,
+    "width": 256,
+    "height": 128,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -64,7 +64,7 @@
       "name": "N_Hedge_Corner_C",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 612,
+      "tris": 268,
       "transparency": 0.0,
       "role": null,
       "size": [
@@ -144,19 +144,29 @@
   ],
   "collisionMode": "kit",
   "collisionLimit": 12,
-  "geometryHash": "1e228f76967bfd97",
-  "glbHash": "6a88ee3a46e2ae4d",
-  "textureHash": {},
+  "geometryHash": "a3bd8f3a1e2fd67e",
+  "glbHash": "e0b2bedb138357e7",
+  "textureHash": {
+    "meadow": "c1f7546b300c19ef",
+    "meadow_d": "29c34b668d2bb800",
+    "candy": "7f02029d9ba7ca8a"
+  },
   "spec": {},
   "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/N_Hedge_Corner_C.glb"
+    "glb": "assets/kit/meshes/N_Hedge_Corner_C.glb",
+    "texture:meadow": "assets/kit/textures/N_Hedge_Corner_C__meadow.png",
+    "texture:meadow_d": "assets/kit/textures/N_Hedge_Corner_C__meadow_d.png",
+    "texture:candy": "assets/kit/textures/N_Hedge_Corner_C__candy.png",
+    "preview:meadow": "assets/kit/previews/N_Hedge_Corner_C__meadow.png",
+    "preview:meadow_d": "assets/kit/previews/N_Hedge_Corner_C__meadow_d.png",
+    "preview:candy": "assets/kit/previews/N_Hedge_Corner_C__candy.png"
   },
   "timings": {
-    "build": 0.002,
-    "mesh": 0.001,
-    "bake": 0.0,
-    "render": 0.0
+    "build": 0.003,
+    "mesh": 0.002,
+    "bake": 0.027,
+    "render": 0.493
   },
   "roblox": {
     "model": null,

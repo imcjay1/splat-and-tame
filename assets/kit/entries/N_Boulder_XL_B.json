@@ -7,8 +7,8 @@
   "category": "rock",
   "example": false,
   "tier": "T",
-  "texture": "shared",
-  "textureReason": "default",
+  "texture": "unique",
+  "textureReason": "area atlas costs over 1.5x the triangles",
   "sharedTris": 676,
   "tags": [
     "rock",
@@ -22,8 +22,7 @@
     "meadow_d",
     "candy",
     "crystal",
-    "storm",
-    "storm_ab"
+    "storm"
   ],
   "voxelSize": 1.0,
   "voxels": [
@@ -49,7 +48,7 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 676,
+  "tris": 224,
   "budget": 900,
   "overBudget": false,
   "voxelCount": 2831,
@@ -60,8 +59,8 @@
     "stone.light"
   ],
   "atlas": {
-    "width": 1024,
-    "height": 1024,
+    "width": 256,
+    "height": 256,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -69,7 +68,7 @@
       "name": "N_Boulder_XL_B",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 676,
+      "tris": 224,
       "transparency": 0.0,
       "role": null,
       "size": [
@@ -233,19 +232,35 @@
   ],
   "collisionMode": "kit",
   "collisionLimit": 12,
-  "geometryHash": "78c15eab4ac01e15",
-  "glbHash": "55f477d8554cfadd",
-  "textureHash": {},
+  "geometryHash": "a9db7d0dcefedad8",
+  "glbHash": "3c2141e821132672",
+  "textureHash": {
+    "meadow": "4ac741f32f147a0b",
+    "meadow_d": "075b1aa1a4241def",
+    "candy": "008cd5292125c024",
+    "crystal": "7ac0bcf75cedd3d7",
+    "storm": "aa822aa2d3a1c58e"
+  },
   "spec": {},
   "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/N_Boulder_XL_B.glb"
+    "glb": "assets/kit/meshes/N_Boulder_XL_B.glb",
+    "texture:meadow": "assets/kit/textures/N_Boulder_XL_B__meadow.png",
+    "texture:meadow_d": "assets/kit/textures/N_Boulder_XL_B__meadow_d.png",
+    "texture:candy": "assets/kit/textures/N_Boulder_XL_B__candy.png",
+    "texture:crystal": "assets/kit/textures/N_Boulder_XL_B__crystal.png",
+    "texture:storm": "assets/kit/textures/N_Boulder_XL_B__storm.png",
+    "preview:meadow": "assets/kit/previews/N_Boulder_XL_B__meadow.png",
+    "preview:meadow_d": "assets/kit/previews/N_Boulder_XL_B__meadow_d.png",
+    "preview:candy": "assets/kit/previews/N_Boulder_XL_B__candy.png",
+    "preview:crystal": "assets/kit/previews/N_Boulder_XL_B__crystal.png",
+    "preview:storm": "assets/kit/previews/N_Boulder_XL_B__storm.png"
   },
   "timings": {
     "build": 0.002,
-    "mesh": 0.001,
-    "bake": 0.0,
-    "render": 0.0
+    "mesh": 0.003,
+    "bake": 0.036,
+    "render": 0.76
   },
   "roblox": {
     "model": null,

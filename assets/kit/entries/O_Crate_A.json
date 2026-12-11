@@ -19,9 +19,7 @@
   "island": "meadow",
   "palettes": [
     "meadow",
-    "candy",
-    "storm_c",
-    "storm_cb"
+    "candy"
   ],
   "voxelSize": 0.25,
   "voxels": [
@@ -106,9 +104,7 @@
   "glbHash": "b050615816e46de2",
   "textureHash": {
     "meadow": "a562307ad5032268",
-    "candy": "64891d29262be3e2",
-    "storm_c": "978ba6cce7a1e46a",
-    "storm_cb": "978ba6cce7a1e46a"
+    "candy": "64891d29262be3e2"
   },
   "spec": {},
   "sockets": null,
@@ -116,16 +112,14 @@
     "glb": "assets/kit/meshes/O_Crate_A.glb",
     "texture:meadow": "assets/kit/textures/O_Crate_A__meadow.png",
     "texture:candy": "assets/kit/textures/O_Crate_A__candy.png",
-    "texture:storm_c": "assets/kit/textures/O_Crate_A__storm_c.png",
-    "texture:storm_cb": "assets/kit/textures/O_Crate_A__storm_cb.png",
     "preview:meadow": "assets/kit/previews/O_Crate_A__meadow.png",
     "preview:candy": "assets/kit/previews/O_Crate_A__candy.png"
   },
   "timings": {
-    "build": 0.008,
+    "build": 0.002,
     "mesh": 0.002,
-    "bake": 0.038,
-    "render": 0.934
+    "bake": 0.005,
+    "render": 0.263
   },
   "roblox": {
     "model": null,

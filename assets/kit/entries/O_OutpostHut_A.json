@@ -25,13 +25,12 @@
     "crystal_a",
     "crystal_b",
     "crystal_cb",
+    "crystal_d",
+    "crystal_eb",
     "meadow_b",
     "meadow_cb",
     "meadow_d",
-    "meadow_eb",
-    "storm_a",
-    "storm_d",
-    "storm_eb"
+    "meadow_eb"
   ],
   "voxelSize": 0.5,
   "voxels": [
@@ -134,13 +133,12 @@
         "crystal_a": "#9AD8FF",
         "crystal_b": "#9AD8FF",
         "crystal_cb": "#9AD8FF",
+        "crystal_d": "#9AD8FF",
+        "crystal_eb": "#C9E8FF",
         "meadow_b": "#FFE9A0",
         "meadow_cb": "#FFE9A0",
         "meadow_d": "#FFE9A0",
-        "meadow_eb": "#FFE18A",
-        "storm_a": "#3FE0D0",
-        "storm_d": "#3FE0D0",
-        "storm_eb": "#3FE0D0"
+        "meadow_eb": "#FFE18A"
       }
     }
   ],
@@ -230,13 +228,12 @@
     "crystal_a": "8fd01d57ba99398b",
     "crystal_b": "7ae4a0fb5b6ac1c4",
     "crystal_cb": "872d6c57ad1f1a8b",
+    "crystal_d": "89de025ba2a9579a",
+    "crystal_eb": "24879671d0b80e5f",
     "meadow_b": "5adf375dba4c077d",
     "meadow_cb": "fbccffa8da8875a0",
     "meadow_d": "2379093e06418782",
-    "meadow_eb": "bf19835082db05fe",
-    "storm_a": "9772c0e1c169eaa3",
-    "storm_d": "ed5d11f211b891a7",
-    "storm_eb": "2e5605ce6dcb4dd5"
+    "meadow_eb": "bf19835082db05fe"
   },
   "spec": {},
   "sockets": {
@@ -256,23 +253,18 @@
     "texture:crystal_a": "assets/kit/textures/O_OutpostHut_A__crystal_a.png",
     "texture:crystal_b": "assets/kit/textures/O_OutpostHut_A__crystal_b.png",
     "texture:crystal_cb": "assets/kit/textures/O_OutpostHut_A__crystal_cb.png",
+    "texture:crystal_d": "assets/kit/textures/O_OutpostHut_A__crystal_d.png",
+    "texture:crystal_eb": "assets/kit/textures/O_OutpostHut_A__crystal_eb.png",
     "texture:meadow_b": "assets/kit/textures/O_OutpostHut_A__meadow_b.png",
     "texture:meadow_cb": "assets/kit/textures/O_OutpostHut_A__meadow_cb.png",
     "texture:meadow_d": "assets/kit/textures/O_OutpostHut_A__meadow_d.png",
-    "texture:meadow_eb": "assets/kit/textures/O_OutpostHut_A__meadow_eb.png",
-    "texture:storm_a": "assets/kit/textures/O_OutpostHut_A__storm_a.png",
-    "texture:storm_d": "assets/kit/textures/O_OutpostHut_A__storm_d.png",
-    "texture:storm_eb": "assets/kit/textures/O_OutpostHut_A__storm_eb.png",
-    "preview:meadow": "assets/kit/previews/O_OutpostHut_A__meadow.png",
-    "preview:candy": "assets/kit/previews/O_OutpostHut_A__candy.png",
-    "preview:crystal": "assets/kit/previews/O_OutpostHut_A__crystal.png",
-    "preview:storm": "assets/kit/previews/O_OutpostHut_A__storm.png"
+    "texture:meadow_eb": "assets/kit/textures/O_OutpostHut_A__meadow_eb.png"
   },
   "timings": {
-    "build": 0.026,
-    "mesh": 0.041,
-    "bake": 1.138,
-    "render": 3.698
+    "build": 0.01,
+    "mesh": 0.008,
+    "bake": 0.32,
+    "render": 0.0
   },
   "roblox": {
     "model": null,

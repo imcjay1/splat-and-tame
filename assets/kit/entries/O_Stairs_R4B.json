@@ -22,10 +22,17 @@
     "candy",
     "crystal",
     "storm",
+    "candy_ab",
+    "candy_b",
+    "candy_bb",
+    "candy_db",
+    "candy_e",
+    "crystal_ab",
     "meadow_a",
     "meadow_ab",
-    "meadow_d",
-    "meadow_db"
+    "storm_a",
+    "storm_ab",
+    "storm_b"
   ],
   "voxelSize": 0.5,
   "voxels": [
@@ -208,10 +215,17 @@
     "candy": "2fd8cb13756fc3b8",
     "crystal": "6813444cd7050995",
     "storm": "1e0e8e487d92c264",
+    "candy_ab": "7205c3d06c069c4f",
+    "candy_b": "3d4075c407376787",
+    "candy_bb": "3d4075c407376787",
+    "candy_db": "ff852f0d53a44081",
+    "candy_e": "7205c3d06c069c4f",
+    "crystal_ab": "b68d9d592be9e3ec",
     "meadow_a": "17edf0ba34bf1a66",
     "meadow_ab": "17edf0ba34bf1a66",
-    "meadow_d": "142f250ce2a016dd",
-    "meadow_db": "142f250ce2a016dd"
+    "storm_a": "24ebfe23ec8998af",
+    "storm_ab": "24ebfe23ec8998af",
+    "storm_b": "24ebfe23ec8998af"
   },
   "spec": {},
   "sockets": null,
@@ -221,20 +235,23 @@
     "texture:candy": "assets/kit/textures/O_Stairs_R4B__candy.png",
     "texture:crystal": "assets/kit/textures/O_Stairs_R4B__crystal.png",
     "texture:storm": "assets/kit/textures/O_Stairs_R4B__storm.png",
+    "texture:candy_ab": "assets/kit/textures/O_Stairs_R4B__candy_ab.png",
+    "texture:candy_b": "assets/kit/textures/O_Stairs_R4B__candy_b.png",
+    "texture:candy_bb": "assets/kit/textures/O_Stairs_R4B__candy_bb.png",
+    "texture:candy_db": "assets/kit/textures/O_Stairs_R4B__candy_db.png",
+    "texture:candy_e": "assets/kit/textures/O_Stairs_R4B__candy_e.png",
+    "texture:crystal_ab": "assets/kit/textures/O_Stairs_R4B__crystal_ab.png",
     "texture:meadow_a": "assets/kit/textures/O_Stairs_R4B__meadow_a.png",
     "texture:meadow_ab": "assets/kit/textures/O_Stairs_R4B__meadow_ab.png",
-    "texture:meadow_d": "assets/kit/textures/O_Stairs_R4B__meadow_d.png",
-    "texture:meadow_db": "assets/kit/textures/O_Stairs_R4B__meadow_db.png",
-    "preview:meadow": "assets/kit/previews/O_Stairs_R4B__meadow.png",
-    "preview:candy": "assets/kit/previews/O_Stairs_R4B__candy.png",
-    "preview:crystal": "assets/kit/previews/O_Stairs_R4B__crystal.png",
-    "preview:storm": "assets/kit/previews/O_Stairs_R4B__storm.png"
+    "texture:storm_a": "assets/kit/textures/O_Stairs_R4B__storm_a.png",
+    "texture:storm_ab": "assets/kit/textures/O_Stairs_R4B__storm_ab.png",
+    "texture:storm_b": "assets/kit/textures/O_Stairs_R4B__storm_b.png"
   },
   "timings": {
     "build": 0.001,
     "mesh": 0.002,
-    "bake": 0.115,
-    "render": 1.881
+    "bake": 0.051,
+    "render": 0.0
   },
   "roblox": {
     "model": null,

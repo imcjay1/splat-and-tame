@@ -7,8 +7,8 @@
   "category": "prop",
   "example": false,
   "tier": "S",
-  "texture": "shared",
-  "textureReason": "default",
+  "texture": "unique",
+  "textureReason": "area atlas costs over 1.5x the triangles",
   "sharedTris": 1088,
   "tags": [
     "decor",
@@ -22,7 +22,9 @@
     "candy_a",
     "crystal_a",
     "storm_a",
-    "hub"
+    "hub",
+    "candy_eb",
+    "meadow_eb"
   ],
   "voxelSize": 0.5,
   "voxels": [
@@ -48,7 +50,7 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 1088,
+  "tris": 692,
   "budget": 2000,
   "overBudget": false,
   "voxelCount": 1292,
@@ -61,8 +63,8 @@
     "stone.shade"
   ],
   "atlas": {
-    "width": 1024,
-    "height": 1024,
+    "width": 256,
+    "height": 256,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -70,7 +72,7 @@
       "name": "D_StatueCreature_B",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 1088,
+      "tris": 692,
       "transparency": 0.0,
       "role": null,
       "size": [
@@ -162,18 +164,33 @@
   ],
   "collisionMode": "kit",
   "collisionLimit": 12,
-  "geometryHash": "6315d9fd909d61ac",
-  "glbHash": "6fc8673a81e37385",
-  "textureHash": {},
+  "geometryHash": "2d1de482e1fa3069",
+  "glbHash": "4dc64d1e4e0f6959",
+  "textureHash": {
+    "meadow_a": "aec33aee91bc6584",
+    "candy_a": "a712088e609f4a05",
+    "crystal_a": "ced5700b7eae5f70",
+    "storm_a": "df14770370af0df2",
+    "hub": "b6f808e6ad2b7f9b",
+    "candy_eb": "377da4eed55acc31",
+    "meadow_eb": "ac168ea085bc1798"
+  },
   "spec": {},
   "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/D_StatueCreature_B.glb"
+    "glb": "assets/kit/meshes/D_StatueCreature_B.glb",
+    "texture:meadow_a": "assets/kit/textures/D_StatueCreature_B__meadow_a.png",
+    "texture:candy_a": "assets/kit/textures/D_StatueCreature_B__candy_a.png",
+    "texture:crystal_a": "assets/kit/textures/D_StatueCreature_B__crystal_a.png",
+    "texture:storm_a": "assets/kit/textures/D_StatueCreature_B__storm_a.png",
+    "texture:hub": "assets/kit/textures/D_StatueCreature_B__hub.png",
+    "texture:candy_eb": "assets/kit/textures/D_StatueCreature_B__candy_eb.png",
+    "texture:meadow_eb": "assets/kit/textures/D_StatueCreature_B__meadow_eb.png"
   },
   "timings": {
     "build": 0.001,
-    "mesh": 0.001,
-    "bake": 0.0,
+    "mesh": 0.003,
+    "bake": 0.11,
     "render": 0.0
   },
   "roblox": {

@@ -203,13 +203,17 @@
     "texture:meadow": "assets/kit/textures/T_Path_Tee_A__meadow.png",
     "texture:candy": "assets/kit/textures/T_Path_Tee_A__candy.png",
     "texture:crystal": "assets/kit/textures/T_Path_Tee_A__crystal.png",
-    "texture:storm": "assets/kit/textures/T_Path_Tee_A__storm.png"
+    "texture:storm": "assets/kit/textures/T_Path_Tee_A__storm.png",
+    "preview:meadow": "assets/kit/previews/T_Path_Tee_A__meadow.png",
+    "preview:candy": "assets/kit/previews/T_Path_Tee_A__candy.png",
+    "preview:crystal": "assets/kit/previews/T_Path_Tee_A__crystal.png",
+    "preview:storm": "assets/kit/previews/T_Path_Tee_A__storm.png"
   },
   "timings": {
     "build": 0.001,
     "mesh": 0.001,
-    "bake": 0.011,
-    "render": 0.0
+    "bake": 0.012,
+    "render": 0.421
   },
   "roblox": {
     "model": null,

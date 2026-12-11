@@ -90,13 +90,16 @@
   "spec": {},
   "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/N_Flower_Daisy_B.glb"
+    "glb": "assets/kit/meshes/N_Flower_Daisy_B.glb",
+    "preview:meadow": "assets/kit/previews/N_Flower_Daisy_B__meadow.png",
+    "preview:meadow_d": "assets/kit/previews/N_Flower_Daisy_B__meadow_d.png",
+    "preview:candy": "assets/kit/previews/N_Flower_Daisy_B__candy.png"
   },
   "timings": {
     "build": 0.001,
-    "mesh": 0.001,
+    "mesh": 0.003,
     "bake": 0.0,
-    "render": 0.0
+    "render": 0.309
   },
   "roblox": {
     "model": null,

@@ -201,13 +201,16 @@
   "spec": {},
   "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/N_Tree_PalmPuff_A.glb"
+    "glb": "assets/kit/meshes/N_Tree_PalmPuff_A.glb",
+    "preview:meadow": "assets/kit/previews/N_Tree_PalmPuff_A__meadow.png",
+    "preview:meadow_d": "assets/kit/previews/N_Tree_PalmPuff_A__meadow_d.png",
+    "preview:candy": "assets/kit/previews/N_Tree_PalmPuff_A__candy.png"
   },
   "timings": {
-    "build": 0.007,
-    "mesh": 0.004,
+    "build": 0.004,
+    "mesh": 0.008,
     "bake": 0.0,
-    "render": 0.0
+    "render": 0.482
   },
   "roblox": {
     "model": null,

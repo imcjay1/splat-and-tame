@@ -21,7 +21,8 @@
     "meadow",
     "candy",
     "crystal",
-    "storm"
+    "storm",
+    "storm_eb"
   ],
   "voxelSize": 1.0,
   "voxels": [
@@ -216,7 +217,8 @@
     "meadow": "a16dc751f0c3d848",
     "candy": "e994713aeff2e60e",
     "crystal": "62b543fd125ecc12",
-    "storm": "aad640f62bcf7ebc"
+    "storm": "aad640f62bcf7ebc",
+    "storm_eb": "0613335d7f017318"
   },
   "spec": {},
   "sockets": null,
@@ -225,12 +227,17 @@
     "texture:meadow": "assets/kit/textures/T_Massif_Mass_64_C__meadow.png",
     "texture:candy": "assets/kit/textures/T_Massif_Mass_64_C__candy.png",
     "texture:crystal": "assets/kit/textures/T_Massif_Mass_64_C__crystal.png",
-    "texture:storm": "assets/kit/textures/T_Massif_Mass_64_C__storm.png"
+    "texture:storm": "assets/kit/textures/T_Massif_Mass_64_C__storm.png",
+    "texture:storm_eb": "assets/kit/textures/T_Massif_Mass_64_C__storm_eb.png",
+    "preview:meadow": "assets/kit/previews/T_Massif_Mass_64_C__meadow.png",
+    "preview:candy": "assets/kit/previews/T_Massif_Mass_64_C__candy.png",
+    "preview:crystal": "assets/kit/previews/T_Massif_Mass_64_C__crystal.png",
+    "preview:storm": "assets/kit/previews/T_Massif_Mass_64_C__storm.png"
   },
   "timings": {
-    "build": 0.089,
-    "mesh": 0.096,
-    "bake": 0.401,
-    "render": 0.454
+    "build": 0.042,
+    "mesh": 0.05,
+    "bake": 0.266,
+    "render": 1.601
   }
 }

@@ -7,9 +7,9 @@
   "category": "cliff",
   "example": false,
   "tier": "T",
-  "texture": "shared",
-  "textureReason": "default",
-  "sharedTris": 146,
+  "texture": "unique",
+  "textureReason": "area atlas costs over 1.5x the triangles",
+  "sharedTris": 130,
   "tags": [
     "terrain",
     "terrace",
@@ -51,7 +51,7 @@
     "+x",
     "+z"
   ],
-  "tris": 146,
+  "tris": 48,
   "budget": 900,
   "overBudget": false,
   "voxelCount": 453,
@@ -67,8 +67,8 @@
     "stone.light"
   ],
   "atlas": {
-    "width": 1024,
-    "height": 1024,
+    "width": 128,
+    "height": 64,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -76,7 +76,7 @@
       "name": "T_Terrace12_CornerOut_B",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 146,
+      "tris": 48,
       "transparency": 0.0,
       "role": null,
       "size": [
@@ -108,18 +108,31 @@
   ],
   "collisionMode": "kit",
   "collisionLimit": 12,
-  "geometryHash": "f8cf400404545238",
-  "glbHash": "1b0aa95f14b0600b",
-  "textureHash": {},
+  "geometryHash": "a6b990b9afcf7997",
+  "glbHash": "656ca67ed96dcaee",
+  "textureHash": {
+    "meadow": "6a1715e00204cbd2",
+    "candy": "90ccb9fbee275559",
+    "crystal": "9922849dc6a393ee",
+    "storm": "08cbe35e1bdb8073"
+  },
   "spec": {},
   "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/T_Terrace12_CornerOut_B.glb"
+    "glb": "assets/kit/meshes/T_Terrace12_CornerOut_B.glb",
+    "texture:meadow": "assets/kit/textures/T_Terrace12_CornerOut_B__meadow.png",
+    "texture:candy": "assets/kit/textures/T_Terrace12_CornerOut_B__candy.png",
+    "texture:crystal": "assets/kit/textures/T_Terrace12_CornerOut_B__crystal.png",
+    "texture:storm": "assets/kit/textures/T_Terrace12_CornerOut_B__storm.png",
+    "preview:meadow": "assets/kit/previews/T_Terrace12_CornerOut_B__meadow.png",
+    "preview:candy": "assets/kit/previews/T_Terrace12_CornerOut_B__candy.png",
+    "preview:crystal": "assets/kit/previews/T_Terrace12_CornerOut_B__crystal.png",
+    "preview:storm": "assets/kit/previews/T_Terrace12_CornerOut_B__storm.png"
   },
   "timings": {
     "build": 0.001,
-    "mesh": 0.0,
-    "bake": 0.0,
-    "render": 0.0
+    "mesh": 0.001,
+    "bake": 0.006,
+    "render": 0.379
   }
 }

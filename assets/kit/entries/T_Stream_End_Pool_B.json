@@ -7,8 +7,8 @@
   "category": "tile",
   "example": false,
   "tier": "S",
-  "texture": "shared",
-  "textureReason": "default",
+  "texture": "unique",
+  "textureReason": "area atlas costs over 1.5x the triangles",
   "sharedTris": 804,
   "tags": [
     "terrain",
@@ -50,7 +50,7 @@
     "+x",
     "-x"
   ],
-  "tris": 804,
+  "tris": 80,
   "budget": 900,
   "overBudget": false,
   "voxelCount": 5324,
@@ -65,8 +65,8 @@
     "water"
   ],
   "atlas": {
-    "width": 1024,
-    "height": 1024,
+    "width": 512,
+    "height": 256,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -74,7 +74,7 @@
       "name": "T_Stream_End_Pool_B",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 780,
+      "tris": 68,
       "transparency": 0.0,
       "role": null,
       "size": [
@@ -92,8 +92,8 @@
     {
       "name": "T_Stream_End_Pool_B_Water",
       "material": "Glass",
-      "textured": true,
-      "tris": 24,
+      "textured": false,
+      "tris": 12,
       "transparency": 0.35,
       "role": "water",
       "size": [
@@ -106,7 +106,12 @@
         2.0,
         0.0
       ],
-      "colour": null
+      "colour": {
+        "meadow": "#6EC8F0",
+        "candy": "#6EC8F0",
+        "crystal": "#6EC8F0",
+        "storm": "#6EC8F0"
+      }
     }
   ],
   "collision": [
@@ -149,18 +154,31 @@
   ],
   "collisionMode": "kit",
   "collisionLimit": 12,
-  "geometryHash": "a6a1fdd80096a456",
-  "glbHash": "07181a646526006f",
-  "textureHash": {},
+  "geometryHash": "32bc136e3f3f6a21",
+  "glbHash": "3b03d7b2da588ba8",
+  "textureHash": {
+    "meadow": "9daab0d3a2b57ef7",
+    "candy": "45462c30338734d8",
+    "crystal": "23ef8861f32a851e",
+    "storm": "f6df7e0e67b1eda3"
+  },
   "spec": {},
   "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/T_Stream_End_Pool_B.glb"
+    "glb": "assets/kit/meshes/T_Stream_End_Pool_B.glb",
+    "texture:meadow": "assets/kit/textures/T_Stream_End_Pool_B__meadow.png",
+    "texture:candy": "assets/kit/textures/T_Stream_End_Pool_B__candy.png",
+    "texture:crystal": "assets/kit/textures/T_Stream_End_Pool_B__crystal.png",
+    "texture:storm": "assets/kit/textures/T_Stream_End_Pool_B__storm.png",
+    "preview:meadow": "assets/kit/previews/T_Stream_End_Pool_B__meadow.png",
+    "preview:candy": "assets/kit/previews/T_Stream_End_Pool_B__candy.png",
+    "preview:crystal": "assets/kit/previews/T_Stream_End_Pool_B__crystal.png",
+    "preview:storm": "assets/kit/previews/T_Stream_End_Pool_B__storm.png"
   },
   "timings": {
     "build": 0.002,
-    "mesh": 0.003,
-    "bake": 0.0,
-    "render": 0.002
+    "mesh": 0.005,
+    "bake": 0.022,
+    "render": 0.456
   }
 }

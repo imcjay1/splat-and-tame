@@ -230,13 +230,17 @@
     "texture:meadow": "assets/kit/textures/T_Water_Pool_Corner_B__meadow.png",
     "texture:candy": "assets/kit/textures/T_Water_Pool_Corner_B__candy.png",
     "texture:crystal": "assets/kit/textures/T_Water_Pool_Corner_B__crystal.png",
-    "texture:storm": "assets/kit/textures/T_Water_Pool_Corner_B__storm.png"
+    "texture:storm": "assets/kit/textures/T_Water_Pool_Corner_B__storm.png",
+    "preview:meadow": "assets/kit/previews/T_Water_Pool_Corner_B__meadow.png",
+    "preview:candy": "assets/kit/previews/T_Water_Pool_Corner_B__candy.png",
+    "preview:crystal": "assets/kit/previews/T_Water_Pool_Corner_B__crystal.png",
+    "preview:storm": "assets/kit/previews/T_Water_Pool_Corner_B__storm.png"
   },
   "timings": {
     "build": 0.002,
-    "mesh": 0.022,
-    "bake": 0.11,
-    "render": 0.0
+    "mesh": 0.005,
+    "bake": 0.034,
+    "render": 0.641
   },
   "roblox": {
     "model": null,

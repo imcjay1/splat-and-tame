@@ -7,8 +7,8 @@
   "category": "cliff",
   "example": false,
   "tier": "T",
-  "texture": "shared",
-  "textureReason": "default",
+  "texture": "unique",
+  "textureReason": "area atlas costs over 1.5x the triangles",
   "sharedTris": 256,
   "tags": [
     "terrain",
@@ -53,7 +53,7 @@
     "-x",
     "+z"
   ],
-  "tris": 256,
+  "tris": 90,
   "budget": 900,
   "overBudget": false,
   "voxelCount": 1136,
@@ -71,8 +71,8 @@
     "water"
   ],
   "atlas": {
-    "width": 1024,
-    "height": 1024,
+    "width": 128,
+    "height": 128,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -80,7 +80,7 @@
       "name": "T_Waterfall_Lip_H12_B",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 240,
+      "tris": 74,
       "transparency": 0.0,
       "role": null,
       "size": [
@@ -98,7 +98,7 @@
     {
       "name": "T_Waterfall_Lip_H12_B_Water",
       "material": "Glass",
-      "textured": true,
+      "textured": false,
       "tris": 16,
       "transparency": 0.35,
       "role": "water",
@@ -112,7 +112,12 @@
         9.0,
         1.0
       ],
-      "colour": null
+      "colour": {
+        "meadow": "#6EC8F0",
+        "candy": "#6EC8F0",
+        "crystal": "#6EC8F0",
+        "storm": "#6EC8F0"
+      }
     }
   ],
   "collision": [
@@ -191,18 +196,31 @@
   ],
   "collisionMode": "kit",
   "collisionLimit": 12,
-  "geometryHash": "bb217a237bb9ba0b",
-  "glbHash": "0561fb1ca2c7b423",
-  "textureHash": {},
+  "geometryHash": "1068c869c7750d29",
+  "glbHash": "6ccd1dadad03df3b",
+  "textureHash": {
+    "meadow": "ce97a085cfacbb90",
+    "candy": "91b5b162be87031f",
+    "crystal": "ab1c9ca6068e447f",
+    "storm": "bb8fba5dc5f209e6"
+  },
   "spec": {},
   "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/T_Waterfall_Lip_H12_B.glb"
+    "glb": "assets/kit/meshes/T_Waterfall_Lip_H12_B.glb",
+    "texture:meadow": "assets/kit/textures/T_Waterfall_Lip_H12_B__meadow.png",
+    "texture:candy": "assets/kit/textures/T_Waterfall_Lip_H12_B__candy.png",
+    "texture:crystal": "assets/kit/textures/T_Waterfall_Lip_H12_B__crystal.png",
+    "texture:storm": "assets/kit/textures/T_Waterfall_Lip_H12_B__storm.png",
+    "preview:meadow": "assets/kit/previews/T_Waterfall_Lip_H12_B__meadow.png",
+    "preview:candy": "assets/kit/previews/T_Waterfall_Lip_H12_B__candy.png",
+    "preview:crystal": "assets/kit/previews/T_Waterfall_Lip_H12_B__crystal.png",
+    "preview:storm": "assets/kit/previews/T_Waterfall_Lip_H12_B__storm.png"
   },
   "timings": {
     "build": 0.001,
-    "mesh": 0.005,
-    "bake": 0.0,
-    "render": 0.0
+    "mesh": 0.002,
+    "bake": 0.01,
+    "render": 0.645
   }
 }

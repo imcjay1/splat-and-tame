@@ -7,8 +7,8 @@
   "category": "prop",
   "example": false,
   "tier": "S",
-  "texture": "shared",
-  "textureReason": "default",
+  "texture": "unique",
+  "textureReason": "area atlas costs over 1.5x the triangles",
   "sharedTris": 1194,
   "tags": [
     "decor",
@@ -49,7 +49,7 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 1194,
+  "tris": 742,
   "budget": 2000,
   "overBudget": false,
   "voxelCount": 1710,
@@ -65,8 +65,8 @@
     "wood.shade"
   ],
   "atlas": {
-    "width": 1024,
-    "height": 1024,
+    "width": 256,
+    "height": 256,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -74,7 +74,7 @@
       "name": "D_HotAirBasket_B",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 1184,
+      "tris": 732,
       "transparency": 0.0,
       "role": null,
       "size": [
@@ -191,19 +191,35 @@
   ],
   "collisionMode": "kit",
   "collisionLimit": 12,
-  "geometryHash": "b56886b69ab2d0c7",
-  "glbHash": "84da501380b691e7",
-  "textureHash": {},
+  "geometryHash": "4ba4bbfd5dddf0e4",
+  "glbHash": "e75f0e6881dbde11",
+  "textureHash": {
+    "meadow_a": "772fc91e5d995dbd",
+    "candy_a": "02a18634721ea20a",
+    "crystal_a": "5fb6baf818c1e156",
+    "storm_a": "57e8e8dd1f65462d",
+    "hub": "2a6a8eced008235b"
+  },
   "spec": {},
   "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/D_HotAirBasket_B.glb"
+    "glb": "assets/kit/meshes/D_HotAirBasket_B.glb",
+    "texture:meadow_a": "assets/kit/textures/D_HotAirBasket_B__meadow_a.png",
+    "texture:candy_a": "assets/kit/textures/D_HotAirBasket_B__candy_a.png",
+    "texture:crystal_a": "assets/kit/textures/D_HotAirBasket_B__crystal_a.png",
+    "texture:storm_a": "assets/kit/textures/D_HotAirBasket_B__storm_a.png",
+    "texture:hub": "assets/kit/textures/D_HotAirBasket_B__hub.png",
+    "preview:meadow_a": "assets/kit/previews/D_HotAirBasket_B__meadow_a.png",
+    "preview:candy_a": "assets/kit/previews/D_HotAirBasket_B__candy_a.png",
+    "preview:crystal_a": "assets/kit/previews/D_HotAirBasket_B__crystal_a.png",
+    "preview:storm_a": "assets/kit/previews/D_HotAirBasket_B__storm_a.png",
+    "preview:hub": "assets/kit/previews/D_HotAirBasket_B__hub.png"
   },
   "timings": {
     "build": 0.001,
-    "mesh": 0.011,
-    "bake": 0.0,
-    "render": 0.0
+    "mesh": 0.005,
+    "bake": 0.088,
+    "render": 0.806
   },
   "roblox": {
     "model": null,

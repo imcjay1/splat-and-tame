@@ -7,8 +7,8 @@
   "category": "tile",
   "example": false,
   "tier": "S",
-  "texture": "shared",
-  "textureReason": "default",
+  "texture": "unique",
+  "textureReason": "area atlas costs over 1.5x the triangles",
   "sharedTris": 388,
   "tags": [
     "terrain",
@@ -66,7 +66,7 @@
     "+z",
     "-z"
   ],
-  "tris": 388,
+  "tris": 168,
   "budget": 500,
   "overBudget": false,
   "voxelCount": 8310,
@@ -80,8 +80,8 @@
     "soil.shade"
   ],
   "atlas": {
-    "width": 1024,
-    "height": 1024,
+    "width": 256,
+    "height": 256,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -89,7 +89,7 @@
       "name": "T_Ground_Flat_E",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 388,
+      "tris": 168,
       "transparency": 0.0,
       "role": null,
       "size": [
@@ -121,19 +121,58 @@
   ],
   "collisionMode": "kit",
   "collisionLimit": 12,
-  "geometryHash": "4348a9c88ba839a5",
-  "glbHash": "1ca328dae10bde47",
-  "textureHash": {},
+  "geometryHash": "9899b2c7e8fa7c00",
+  "glbHash": "4012867a9e6ed402",
+  "textureHash": {
+    "meadow": "4e1765965adc0afd",
+    "candy": "39fc387343092fa3",
+    "crystal": "85856004033a0e27",
+    "storm": "5c1b4bb8b9eb7c99",
+    "candy_a": "9a4a877540269634",
+    "candy_cb": "222ef182ca3b466e",
+    "candy_db": "82e284dcfd89580c",
+    "crystal_a": "dbb69fa282d67f9a",
+    "crystal_ab": "2301abf38f91bcb9",
+    "crystal_b": "baf1508f912cd499",
+    "crystal_bb": "f080c6849818c70e",
+    "crystal_c": "bec1ecc682d9ac98",
+    "crystal_cb": "b9f701212438fce0",
+    "crystal_d": "a77902675ff9e193",
+    "crystal_db": "6b9b8fbc5993f55b",
+    "crystal_e": "9bd6f116ab8f7ebe",
+    "crystal_eb": "ea823b8d8e68b199"
+  },
   "spec": {},
   "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/T_Ground_Flat_E.glb"
+    "glb": "assets/kit/meshes/T_Ground_Flat_E.glb",
+    "texture:meadow": "assets/kit/textures/T_Ground_Flat_E__meadow.png",
+    "texture:candy": "assets/kit/textures/T_Ground_Flat_E__candy.png",
+    "texture:crystal": "assets/kit/textures/T_Ground_Flat_E__crystal.png",
+    "texture:storm": "assets/kit/textures/T_Ground_Flat_E__storm.png",
+    "texture:candy_a": "assets/kit/textures/T_Ground_Flat_E__candy_a.png",
+    "texture:candy_cb": "assets/kit/textures/T_Ground_Flat_E__candy_cb.png",
+    "texture:candy_db": "assets/kit/textures/T_Ground_Flat_E__candy_db.png",
+    "texture:crystal_a": "assets/kit/textures/T_Ground_Flat_E__crystal_a.png",
+    "texture:crystal_ab": "assets/kit/textures/T_Ground_Flat_E__crystal_ab.png",
+    "texture:crystal_b": "assets/kit/textures/T_Ground_Flat_E__crystal_b.png",
+    "texture:crystal_bb": "assets/kit/textures/T_Ground_Flat_E__crystal_bb.png",
+    "texture:crystal_c": "assets/kit/textures/T_Ground_Flat_E__crystal_c.png",
+    "texture:crystal_cb": "assets/kit/textures/T_Ground_Flat_E__crystal_cb.png",
+    "texture:crystal_d": "assets/kit/textures/T_Ground_Flat_E__crystal_d.png",
+    "texture:crystal_db": "assets/kit/textures/T_Ground_Flat_E__crystal_db.png",
+    "texture:crystal_e": "assets/kit/textures/T_Ground_Flat_E__crystal_e.png",
+    "texture:crystal_eb": "assets/kit/textures/T_Ground_Flat_E__crystal_eb.png",
+    "preview:meadow": "assets/kit/previews/T_Ground_Flat_E__meadow.png",
+    "preview:candy": "assets/kit/previews/T_Ground_Flat_E__candy.png",
+    "preview:crystal": "assets/kit/previews/T_Ground_Flat_E__crystal.png",
+    "preview:storm": "assets/kit/previews/T_Ground_Flat_E__storm.png"
   },
   "timings": {
     "build": 0.002,
-    "mesh": 0.002,
-    "bake": 0.0,
-    "render": 0.002
+    "mesh": 0.003,
+    "bake": 0.103,
+    "render": 0.936
   },
   "roblox": {
     "model": null,

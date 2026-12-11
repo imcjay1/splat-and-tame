@@ -7,8 +7,8 @@
   "category": "prop",
   "example": false,
   "tier": "S",
-  "texture": "shared",
-  "textureReason": "default",
+  "texture": "unique",
+  "textureReason": "area atlas costs over 1.5x the triangles",
   "sharedTris": 274,
   "tags": [
     "decor",
@@ -21,7 +21,12 @@
     "candy_a",
     "crystal_a",
     "storm_a",
-    "hub"
+    "hub",
+    "candy_db",
+    "candy_eb",
+    "meadow_db",
+    "meadow_eb",
+    "storm_eb"
   ],
   "voxelSize": 0.5,
   "voxels": [
@@ -47,7 +52,7 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 274,
+  "tris": 132,
   "budget": 2000,
   "overBudget": false,
   "voxelCount": 220,
@@ -65,8 +70,8 @@
     "stone.shade"
   ],
   "atlas": {
-    "width": 1024,
-    "height": 1024,
+    "width": 128,
+    "height": 128,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -74,7 +79,7 @@
       "name": "D_Flag_A",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 274,
+      "tris": 132,
       "transparency": 0.0,
       "role": null,
       "size": [
@@ -202,18 +207,39 @@
   ],
   "collisionMode": "kit",
   "collisionLimit": 12,
-  "geometryHash": "12033e3263e059e0",
-  "glbHash": "9a21970a467e2270",
-  "textureHash": {},
+  "geometryHash": "85f0a83bb8788be7",
+  "glbHash": "f1c62b22c5f9ad5b",
+  "textureHash": {
+    "meadow_a": "6ae15782cbbb2be6",
+    "candy_a": "32542c9a4d209bcf",
+    "crystal_a": "f5050377d9929708",
+    "storm_a": "705c248aec46b2e4",
+    "hub": "b33bb036221a6a62",
+    "candy_db": "be313b7b73479c9b",
+    "candy_eb": "1057e3aa38cf9f4e",
+    "meadow_db": "ef09990004a03abe",
+    "meadow_eb": "b9c9f1f652a6960d",
+    "storm_eb": "14ffd0bedc2241a0"
+  },
   "spec": {},
   "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/D_Flag_A.glb"
+    "glb": "assets/kit/meshes/D_Flag_A.glb",
+    "texture:meadow_a": "assets/kit/textures/D_Flag_A__meadow_a.png",
+    "texture:candy_a": "assets/kit/textures/D_Flag_A__candy_a.png",
+    "texture:crystal_a": "assets/kit/textures/D_Flag_A__crystal_a.png",
+    "texture:storm_a": "assets/kit/textures/D_Flag_A__storm_a.png",
+    "texture:hub": "assets/kit/textures/D_Flag_A__hub.png",
+    "texture:candy_db": "assets/kit/textures/D_Flag_A__candy_db.png",
+    "texture:candy_eb": "assets/kit/textures/D_Flag_A__candy_eb.png",
+    "texture:meadow_db": "assets/kit/textures/D_Flag_A__meadow_db.png",
+    "texture:meadow_eb": "assets/kit/textures/D_Flag_A__meadow_eb.png",
+    "texture:storm_eb": "assets/kit/textures/D_Flag_A__storm_eb.png"
   },
   "timings": {
-    "build": 0.002,
-    "mesh": 0.001,
-    "bake": 0.0,
+    "build": 0.001,
+    "mesh": 0.002,
+    "bake": 0.04,
     "render": 0.0
   },
   "roblox": {

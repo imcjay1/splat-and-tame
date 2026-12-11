@@ -7,9 +7,9 @@
   "category": "cliff",
   "example": false,
   "tier": "T",
-  "texture": "shared",
-  "textureReason": "default",
-  "sharedTris": 110,
+  "texture": "unique",
+  "textureReason": "area atlas costs over 1.5x the triangles",
+  "sharedTris": 122,
   "tags": [
     "terrain",
     "terrace",
@@ -22,7 +22,12 @@
     "meadow",
     "candy",
     "crystal",
-    "storm"
+    "storm",
+    "candy_c",
+    "candy_eb",
+    "crystal_a",
+    "meadow_e",
+    "meadow_eb"
   ],
   "voxelSize": 1.0,
   "voxels": [
@@ -51,7 +56,7 @@
     "+x",
     "+z"
   ],
-  "tris": 110,
+  "tris": 48,
   "budget": 900,
   "overBudget": false,
   "voxelCount": 453,
@@ -67,8 +72,8 @@
     "stone.light"
   ],
   "atlas": {
-    "width": 1024,
-    "height": 1024,
+    "width": 128,
+    "height": 64,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -76,7 +81,7 @@
       "name": "T_Terrace12_CornerOut_A",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 110,
+      "tris": 48,
       "transparency": 0.0,
       "role": null,
       "size": [
@@ -108,18 +113,37 @@
   ],
   "collisionMode": "kit",
   "collisionLimit": 12,
-  "geometryHash": "81d62086e8263adb",
-  "glbHash": "cdc4e77fcfbef63d",
-  "textureHash": {},
+  "geometryHash": "a6b990b9afcf7997",
+  "glbHash": "fa546bbae33f9fcb",
+  "textureHash": {
+    "meadow": "64d45923b5fbf338",
+    "candy": "c12844203863111b",
+    "crystal": "dbac60b981ce6a74",
+    "storm": "4f0c14d112bf286b",
+    "candy_c": "19b7748f5b9d2cd5",
+    "candy_eb": "c17bcf26d8dc6e54",
+    "crystal_a": "1fa759dd0f4c6923",
+    "meadow_e": "1cf5b65f261c18f2",
+    "meadow_eb": "2ea312eb90195254"
+  },
   "spec": {},
   "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/T_Terrace12_CornerOut_A.glb"
+    "glb": "assets/kit/meshes/T_Terrace12_CornerOut_A.glb",
+    "texture:meadow": "assets/kit/textures/T_Terrace12_CornerOut_A__meadow.png",
+    "texture:candy": "assets/kit/textures/T_Terrace12_CornerOut_A__candy.png",
+    "texture:crystal": "assets/kit/textures/T_Terrace12_CornerOut_A__crystal.png",
+    "texture:storm": "assets/kit/textures/T_Terrace12_CornerOut_A__storm.png",
+    "texture:candy_c": "assets/kit/textures/T_Terrace12_CornerOut_A__candy_c.png",
+    "texture:candy_eb": "assets/kit/textures/T_Terrace12_CornerOut_A__candy_eb.png",
+    "texture:crystal_a": "assets/kit/textures/T_Terrace12_CornerOut_A__crystal_a.png",
+    "texture:meadow_e": "assets/kit/textures/T_Terrace12_CornerOut_A__meadow_e.png",
+    "texture:meadow_eb": "assets/kit/textures/T_Terrace12_CornerOut_A__meadow_eb.png"
   },
   "timings": {
     "build": 0.001,
-    "mesh": 0.0,
-    "bake": 0.0,
+    "mesh": 0.001,
+    "bake": 0.014,
     "render": 0.0
   }
 }

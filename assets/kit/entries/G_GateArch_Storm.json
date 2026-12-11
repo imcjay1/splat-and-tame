@@ -21,7 +21,17 @@
     "meadow",
     "candy",
     "crystal",
-    "storm"
+    "storm",
+    "storm_a",
+    "storm_ab",
+    "storm_b",
+    "storm_bb",
+    "storm_c",
+    "storm_cb",
+    "storm_d",
+    "storm_db",
+    "storm_e",
+    "storm_eb"
   ],
   "voxelSize": 0.5,
   "voxels": [
@@ -108,7 +118,17 @@
         "meadow": "#FFE9A0",
         "candy": "#8FF0D0",
         "crystal": "#9AD8FF",
-        "storm": "#3FE0D0"
+        "storm": "#3FE0D0",
+        "storm_a": "#3FE0D0",
+        "storm_ab": "#3FE0D0",
+        "storm_b": "#3FE0D0",
+        "storm_bb": "#3FE0D0",
+        "storm_c": "#3FE0D0",
+        "storm_cb": "#3FE0D0",
+        "storm_d": "#3FE0D0",
+        "storm_db": "#3FE0D0",
+        "storm_e": "#3FE0D0",
+        "storm_eb": "#3FE0D0"
       }
     }
   ],
@@ -230,7 +250,17 @@
     "meadow": "da9120627be8f814",
     "candy": "41cb48b78de1d73a",
     "crystal": "0644059f47602820",
-    "storm": "4e26aad1e2d2fd05"
+    "storm": "4e26aad1e2d2fd05",
+    "storm_a": "48dc183cb35cfc37",
+    "storm_ab": "48dc183cb35cfc37",
+    "storm_b": "17193894ef273faf",
+    "storm_bb": "17193894ef273faf",
+    "storm_c": "35a3cd2b255e181d",
+    "storm_cb": "35a3cd2b255e181d",
+    "storm_d": "13cfeacb55ae3d82",
+    "storm_db": "13cfeacb55ae3d82",
+    "storm_e": "e372221cd89905a1",
+    "storm_eb": "e372221cd89905a1"
   },
   "spec": {},
   "sockets": {
@@ -255,15 +285,25 @@
     "texture:candy": "assets/kit/textures/G_GateArch_Storm__candy.png",
     "texture:crystal": "assets/kit/textures/G_GateArch_Storm__crystal.png",
     "texture:storm": "assets/kit/textures/G_GateArch_Storm__storm.png",
+    "texture:storm_a": "assets/kit/textures/G_GateArch_Storm__storm_a.png",
+    "texture:storm_ab": "assets/kit/textures/G_GateArch_Storm__storm_ab.png",
+    "texture:storm_b": "assets/kit/textures/G_GateArch_Storm__storm_b.png",
+    "texture:storm_bb": "assets/kit/textures/G_GateArch_Storm__storm_bb.png",
+    "texture:storm_c": "assets/kit/textures/G_GateArch_Storm__storm_c.png",
+    "texture:storm_cb": "assets/kit/textures/G_GateArch_Storm__storm_cb.png",
+    "texture:storm_d": "assets/kit/textures/G_GateArch_Storm__storm_d.png",
+    "texture:storm_db": "assets/kit/textures/G_GateArch_Storm__storm_db.png",
+    "texture:storm_e": "assets/kit/textures/G_GateArch_Storm__storm_e.png",
+    "texture:storm_eb": "assets/kit/textures/G_GateArch_Storm__storm_eb.png",
     "preview:meadow": "assets/kit/previews/G_GateArch_Storm__meadow.png",
     "preview:candy": "assets/kit/previews/G_GateArch_Storm__candy.png",
     "preview:crystal": "assets/kit/previews/G_GateArch_Storm__crystal.png",
     "preview:storm": "assets/kit/previews/G_GateArch_Storm__storm.png"
   },
   "timings": {
-    "build": 0.177,
-    "mesh": 0.068,
-    "bake": 0.852,
-    "render": 2.925
+    "build": 0.044,
+    "mesh": 0.017,
+    "bake": 0.711,
+    "render": 0.787
   }
 }

@@ -7,8 +7,8 @@
   "category": "prop",
   "example": false,
   "tier": "S",
-  "texture": "shared",
-  "textureReason": "default",
+  "texture": "unique",
+  "textureReason": "area atlas costs over 1.5x the triangles",
   "sharedTris": 738,
   "tags": [
     "decor",
@@ -23,7 +23,8 @@
     "candy_a",
     "crystal_a",
     "storm_a",
-    "hub"
+    "hub",
+    "meadow_c"
   ],
   "voxelSize": 0.5,
   "voxels": [
@@ -49,7 +50,7 @@
   ],
   "groundY": 9.0,
   "closedSides": [],
-  "tris": 738,
+  "tris": 384,
   "budget": 2000,
   "overBudget": false,
   "voxelCount": 2208,
@@ -66,8 +67,8 @@
     "wood.shade"
   ],
   "atlas": {
-    "width": 1024,
-    "height": 1024,
+    "width": 512,
+    "height": 256,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -75,7 +76,7 @@
       "name": "D_SkyJetty_A",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 712,
+      "tris": 358,
       "transparency": 0.0,
       "role": null,
       "size": [
@@ -93,7 +94,7 @@
     {
       "name": "D_SkyJetty_A_Water",
       "material": "Glass",
-      "textured": true,
+      "textured": false,
       "tris": 10,
       "transparency": 0.35,
       "role": "water",
@@ -107,7 +108,14 @@
         11.25,
         -5.5
       ],
-      "colour": null
+      "colour": {
+        "meadow_a": "#5FBDEB",
+        "candy_a": "#7FD6F2",
+        "crystal_a": "#7AD3EE",
+        "storm_a": "#3A9AB8",
+        "hub": "#5FBDEB",
+        "meadow_c": "#5FBDEB"
+      }
     },
     {
       "name": "D_SkyJetty_A_Glow",
@@ -131,7 +139,8 @@
         "candy_a": "#8FF0D0",
         "crystal_a": "#9AD8FF",
         "storm_a": "#3FE0D0",
-        "hub": "#FFE9A0"
+        "hub": "#FFE9A0",
+        "meadow_c": "#FFE9A0"
       }
     }
   ],
@@ -151,19 +160,37 @@
   ],
   "collisionMode": "kit",
   "collisionLimit": 12,
-  "geometryHash": "1f8626f4b2b161a2",
-  "glbHash": "3053bacc15880a70",
-  "textureHash": {},
+  "geometryHash": "453dde8826f14b0a",
+  "glbHash": "563b447260ad2015",
+  "textureHash": {
+    "meadow_a": "1c323e621fd8192e",
+    "candy_a": "1b3c16e6d753c7f4",
+    "crystal_a": "4276f5be714fb457",
+    "storm_a": "1e7657ca161e9f7a",
+    "hub": "6a5a1c7dc0fb3e64",
+    "meadow_c": "74b7c816a8381464"
+  },
   "spec": {},
   "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/D_SkyJetty_A.glb"
+    "glb": "assets/kit/meshes/D_SkyJetty_A.glb",
+    "texture:meadow_a": "assets/kit/textures/D_SkyJetty_A__meadow_a.png",
+    "texture:candy_a": "assets/kit/textures/D_SkyJetty_A__candy_a.png",
+    "texture:crystal_a": "assets/kit/textures/D_SkyJetty_A__crystal_a.png",
+    "texture:storm_a": "assets/kit/textures/D_SkyJetty_A__storm_a.png",
+    "texture:hub": "assets/kit/textures/D_SkyJetty_A__hub.png",
+    "texture:meadow_c": "assets/kit/textures/D_SkyJetty_A__meadow_c.png",
+    "preview:meadow_a": "assets/kit/previews/D_SkyJetty_A__meadow_a.png",
+    "preview:candy_a": "assets/kit/previews/D_SkyJetty_A__candy_a.png",
+    "preview:crystal_a": "assets/kit/previews/D_SkyJetty_A__crystal_a.png",
+    "preview:storm_a": "assets/kit/previews/D_SkyJetty_A__storm_a.png",
+    "preview:hub": "assets/kit/previews/D_SkyJetty_A__hub.png"
   },
   "timings": {
-    "build": 0.015,
-    "mesh": 0.03,
-    "bake": 0.0,
-    "render": 0.0
+    "build": 0.005,
+    "mesh": 0.011,
+    "bake": 0.082,
+    "render": 0.67
   },
   "roblox": {
     "model": null,

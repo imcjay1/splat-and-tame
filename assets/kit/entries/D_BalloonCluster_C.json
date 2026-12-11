@@ -141,13 +141,18 @@
   "spec": {},
   "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/D_BalloonCluster_C.glb"
+    "glb": "assets/kit/meshes/D_BalloonCluster_C.glb",
+    "preview:meadow_a": "assets/kit/previews/D_BalloonCluster_C__meadow_a.png",
+    "preview:candy_a": "assets/kit/previews/D_BalloonCluster_C__candy_a.png",
+    "preview:crystal_a": "assets/kit/previews/D_BalloonCluster_C__crystal_a.png",
+    "preview:storm_a": "assets/kit/previews/D_BalloonCluster_C__storm_a.png",
+    "preview:hub": "assets/kit/previews/D_BalloonCluster_C__hub.png"
   },
   "timings": {
     "build": 0.001,
-    "mesh": 0.001,
-    "bake": 0.315,
-    "render": 0.0
+    "mesh": 0.003,
+    "bake": 0.0,
+    "render": 0.745
   },
   "roblox": {
     "model": null,

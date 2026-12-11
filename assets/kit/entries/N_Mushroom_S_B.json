@@ -19,7 +19,9 @@
   "palettes": [
     "meadow",
     "meadow_d",
-    "candy"
+    "candy",
+    "meadow_a",
+    "meadow_c"
   ],
   "voxelSize": 0.25,
   "voxels": [
@@ -153,7 +155,9 @@
   "textureHash": {
     "meadow": "8dd20bdf2c6ec6c6",
     "meadow_d": "13c25576f7edc36c",
-    "candy": "d5757d9ca6eb4aaa"
+    "candy": "d5757d9ca6eb4aaa",
+    "meadow_a": "29a041a4543d75d7",
+    "meadow_c": "7b15ca2d14018312"
   },
   "spec": {},
   "sockets": null,
@@ -161,13 +165,18 @@
     "glb": "assets/kit/meshes/N_Mushroom_S_B.glb",
     "texture:meadow": "assets/kit/textures/N_Mushroom_S_B__meadow.png",
     "texture:meadow_d": "assets/kit/textures/N_Mushroom_S_B__meadow_d.png",
-    "texture:candy": "assets/kit/textures/N_Mushroom_S_B__candy.png"
+    "texture:candy": "assets/kit/textures/N_Mushroom_S_B__candy.png",
+    "texture:meadow_a": "assets/kit/textures/N_Mushroom_S_B__meadow_a.png",
+    "texture:meadow_c": "assets/kit/textures/N_Mushroom_S_B__meadow_c.png",
+    "preview:meadow": "assets/kit/previews/N_Mushroom_S_B__meadow.png",
+    "preview:meadow_d": "assets/kit/previews/N_Mushroom_S_B__meadow_d.png",
+    "preview:candy": "assets/kit/previews/N_Mushroom_S_B__candy.png"
   },
   "timings": {
     "build": 0.001,
-    "mesh": 0.002,
-    "bake": 0.058,
-    "render": 0.0
+    "mesh": 0.003,
+    "bake": 0.053,
+    "render": 0.45
   },
   "roblox": {
     "model": null,

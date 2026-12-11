@@ -7,8 +7,8 @@
   "category": "foliage",
   "example": false,
   "tier": "S",
-  "texture": "shared",
-  "textureReason": "default",
+  "texture": "unique",
+  "textureReason": "area atlas costs over 1.5x the triangles",
   "sharedTris": 2060,
   "tags": [
     "tree",
@@ -45,7 +45,7 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 2060,
+  "tris": 694,
   "budget": 3500,
   "overBudget": false,
   "voxelCount": 7388,
@@ -57,8 +57,8 @@
     "leaf.shade"
   ],
   "atlas": {
-    "width": 1024,
-    "height": 1024,
+    "width": 512,
+    "height": 512,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -66,7 +66,7 @@
       "name": "N_Tree_Willow_C",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 2060,
+      "tris": 694,
       "transparency": 0.0,
       "role": null,
       "size": [
@@ -170,19 +170,29 @@
   ],
   "collisionMode": "kit",
   "collisionLimit": 12,
-  "geometryHash": "94bd9322af83e484",
-  "glbHash": "6202e1d9e8ee9cf2",
-  "textureHash": {},
+  "geometryHash": "4d4f5196e2a3d0b6",
+  "glbHash": "aa025e3ec2b246f1",
+  "textureHash": {
+    "meadow": "5bf7ad90a48c9b61",
+    "meadow_d": "40e420736fa44319",
+    "candy": "e4a023648dcb9ad4"
+  },
   "spec": {},
   "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/N_Tree_Willow_C.glb"
+    "glb": "assets/kit/meshes/N_Tree_Willow_C.glb",
+    "texture:meadow": "assets/kit/textures/N_Tree_Willow_C__meadow.png",
+    "texture:meadow_d": "assets/kit/textures/N_Tree_Willow_C__meadow_d.png",
+    "texture:candy": "assets/kit/textures/N_Tree_Willow_C__candy.png",
+    "preview:meadow": "assets/kit/previews/N_Tree_Willow_C__meadow.png",
+    "preview:meadow_d": "assets/kit/previews/N_Tree_Willow_C__meadow_d.png",
+    "preview:candy": "assets/kit/previews/N_Tree_Willow_C__candy.png"
   },
   "timings": {
-    "build": 0.035,
-    "mesh": 0.012,
-    "bake": 0.0,
-    "render": 0.0
+    "build": 0.013,
+    "mesh": 0.01,
+    "bake": 0.095,
+    "render": 0.436
   },
   "roblox": {
     "model": null,

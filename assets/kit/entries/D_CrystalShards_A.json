@@ -24,12 +24,7 @@
     "crystal_a",
     "storm_a",
     "hub",
-    "crystal_b",
-    "crystal_bb",
-    "crystal_cb",
-    "crystal_d",
-    "crystal_e",
-    "crystal_eb"
+    "candy_cb"
   ],
   "voxelSize": 0.5,
   "voxels": [
@@ -189,9 +184,9 @@
     "glb": "assets/kit/meshes/D_CrystalShards_A.glb"
   },
   "timings": {
-    "build": 0.004,
-    "mesh": 0.002,
-    "bake": 0.0,
+    "build": 0.001,
+    "mesh": 0.004,
+    "bake": 0.29,
     "render": 0.0
   },
   "roblox": {

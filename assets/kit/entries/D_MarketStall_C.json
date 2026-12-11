@@ -7,8 +7,8 @@
   "category": "building",
   "example": false,
   "tier": "S",
-  "texture": "shared",
-  "textureReason": "default",
+  "texture": "unique",
+  "textureReason": "area atlas costs over 1.5x the triangles",
   "sharedTris": 1242,
   "tags": [
     "decor",
@@ -48,7 +48,7 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 1242,
+  "tris": 370,
   "budget": 6000,
   "overBudget": false,
   "voxelCount": 2180,
@@ -69,8 +69,8 @@
     "wood.shade"
   ],
   "atlas": {
-    "width": 1024,
-    "height": 1024,
+    "width": 512,
+    "height": 256,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -78,7 +78,7 @@
       "name": "D_MarketStall_C",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 1242,
+      "tris": 370,
       "transparency": 0.0,
       "role": null,
       "size": [
@@ -134,19 +134,35 @@
   ],
   "collisionMode": "kit",
   "collisionLimit": 12,
-  "geometryHash": "81c64092848a26f2",
-  "glbHash": "9f0b6a4d6c8023b0",
-  "textureHash": {},
+  "geometryHash": "ada0adb2c4b6f118",
+  "glbHash": "f38d52f7e3aaf9ec",
+  "textureHash": {
+    "meadow_a": "3afef34cc7bccec5",
+    "candy_a": "95059556773689a4",
+    "crystal_a": "3e7168e709d9410a",
+    "storm_a": "d5015b1b49087330",
+    "hub": "52e88a6600b16c06"
+  },
   "spec": {},
   "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/D_MarketStall_C.glb"
+    "glb": "assets/kit/meshes/D_MarketStall_C.glb",
+    "texture:meadow_a": "assets/kit/textures/D_MarketStall_C__meadow_a.png",
+    "texture:candy_a": "assets/kit/textures/D_MarketStall_C__candy_a.png",
+    "texture:crystal_a": "assets/kit/textures/D_MarketStall_C__crystal_a.png",
+    "texture:storm_a": "assets/kit/textures/D_MarketStall_C__storm_a.png",
+    "texture:hub": "assets/kit/textures/D_MarketStall_C__hub.png",
+    "preview:meadow_a": "assets/kit/previews/D_MarketStall_C__meadow_a.png",
+    "preview:candy_a": "assets/kit/previews/D_MarketStall_C__candy_a.png",
+    "preview:crystal_a": "assets/kit/previews/D_MarketStall_C__crystal_a.png",
+    "preview:storm_a": "assets/kit/previews/D_MarketStall_C__storm_a.png",
+    "preview:hub": "assets/kit/previews/D_MarketStall_C__hub.png"
   },
   "timings": {
     "build": 0.001,
-    "mesh": 0.01,
-    "bake": 0.0,
-    "render": 0.0
+    "mesh": 0.004,
+    "bake": 0.064,
+    "render": 1.1
   },
   "roblox": {
     "model": null,

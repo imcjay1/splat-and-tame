@@ -7,8 +7,8 @@
   "category": "fence",
   "example": false,
   "tier": "S",
-  "texture": "shared",
-  "textureReason": "default",
+  "texture": "unique",
+  "textureReason": "area atlas costs over 1.5x the triangles",
   "sharedTris": 650,
   "tags": [
     "decor",
@@ -49,7 +49,7 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 650,
+  "tris": 336,
   "budget": 800,
   "overBudget": false,
   "voxelCount": 807,
@@ -68,8 +68,8 @@
     "wood.shade"
   ],
   "atlas": {
-    "width": 1024,
-    "height": 1024,
+    "width": 256,
+    "height": 256,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -77,7 +77,7 @@
       "name": "D_PaintFence_C",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 650,
+      "tris": 336,
       "transparency": 0.0,
       "role": null,
       "size": [
@@ -229,19 +229,35 @@
   ],
   "collisionMode": "kit",
   "collisionLimit": 12,
-  "geometryHash": "d08771d878ee9988",
-  "glbHash": "e54b924af98cbbf3",
-  "textureHash": {},
+  "geometryHash": "d3eb74960842509e",
+  "glbHash": "98f58a00db10309d",
+  "textureHash": {
+    "meadow_a": "7fdeedbffca4c3db",
+    "candy_a": "26c50bbd3b2f7e14",
+    "crystal_a": "61d028a715c90f2e",
+    "storm_a": "b30652ed3de1768d",
+    "hub": "cc2ebae5e19df813"
+  },
   "spec": {},
   "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/D_PaintFence_C.glb"
+    "glb": "assets/kit/meshes/D_PaintFence_C.glb",
+    "texture:meadow_a": "assets/kit/textures/D_PaintFence_C__meadow_a.png",
+    "texture:candy_a": "assets/kit/textures/D_PaintFence_C__candy_a.png",
+    "texture:crystal_a": "assets/kit/textures/D_PaintFence_C__crystal_a.png",
+    "texture:storm_a": "assets/kit/textures/D_PaintFence_C__storm_a.png",
+    "texture:hub": "assets/kit/textures/D_PaintFence_C__hub.png",
+    "preview:meadow_a": "assets/kit/previews/D_PaintFence_C__meadow_a.png",
+    "preview:candy_a": "assets/kit/previews/D_PaintFence_C__candy_a.png",
+    "preview:crystal_a": "assets/kit/previews/D_PaintFence_C__crystal_a.png",
+    "preview:storm_a": "assets/kit/previews/D_PaintFence_C__storm_a.png",
+    "preview:hub": "assets/kit/previews/D_PaintFence_C__hub.png"
   },
   "timings": {
     "build": 0.001,
-    "mesh": 0.001,
-    "bake": 0.0,
-    "render": 0.0
+    "mesh": 0.002,
+    "bake": 0.041,
+    "render": 0.597
   },
   "roblox": {
     "model": null,

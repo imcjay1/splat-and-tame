@@ -7,8 +7,8 @@
   "category": "prop",
   "example": false,
   "tier": "S",
-  "texture": "shared",
-  "textureReason": "default",
+  "texture": "unique",
+  "textureReason": "area atlas costs over 1.5x the triangles",
   "sharedTris": 398,
   "tags": [
     "decor",
@@ -48,7 +48,7 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 398,
+  "tris": 234,
   "budget": 2000,
   "overBudget": false,
   "voxelCount": 485,
@@ -65,8 +65,8 @@
     "trim"
   ],
   "atlas": {
-    "width": 1024,
-    "height": 1024,
+    "width": 128,
+    "height": 128,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -74,7 +74,7 @@
       "name": "D_FlowerPot_C",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 398,
+      "tris": 234,
       "transparency": 0.0,
       "role": null,
       "size": [
@@ -226,19 +226,35 @@
   ],
   "collisionMode": "kit",
   "collisionLimit": 12,
-  "geometryHash": "3c4c879bec753414",
-  "glbHash": "e153b8b8ea5efae5",
-  "textureHash": {},
+  "geometryHash": "22f6a4162fbef64c",
+  "glbHash": "477a91a4698fb103",
+  "textureHash": {
+    "meadow_a": "b0ce66b8a6fca8ef",
+    "candy_a": "a3712e7ed57ba6d1",
+    "crystal_a": "584c32c82c50212a",
+    "storm_a": "da368f68173c4ad4",
+    "hub": "7c6a4da37341a65b"
+  },
   "spec": {},
   "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/D_FlowerPot_C.glb"
+    "glb": "assets/kit/meshes/D_FlowerPot_C.glb",
+    "texture:meadow_a": "assets/kit/textures/D_FlowerPot_C__meadow_a.png",
+    "texture:candy_a": "assets/kit/textures/D_FlowerPot_C__candy_a.png",
+    "texture:crystal_a": "assets/kit/textures/D_FlowerPot_C__crystal_a.png",
+    "texture:storm_a": "assets/kit/textures/D_FlowerPot_C__storm_a.png",
+    "texture:hub": "assets/kit/textures/D_FlowerPot_C__hub.png",
+    "preview:meadow_a": "assets/kit/previews/D_FlowerPot_C__meadow_a.png",
+    "preview:candy_a": "assets/kit/previews/D_FlowerPot_C__candy_a.png",
+    "preview:crystal_a": "assets/kit/previews/D_FlowerPot_C__crystal_a.png",
+    "preview:storm_a": "assets/kit/previews/D_FlowerPot_C__storm_a.png",
+    "preview:hub": "assets/kit/previews/D_FlowerPot_C__hub.png"
   },
   "timings": {
     "build": 0.001,
-    "mesh": 0.001,
-    "bake": 0.0,
-    "render": 0.0
+    "mesh": 0.002,
+    "bake": 0.03,
+    "render": 0.489
   },
   "roblox": {
     "model": null,
