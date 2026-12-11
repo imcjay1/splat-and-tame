@@ -9,6 +9,8 @@ local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Contracts = Shared:WaitForChild("Contracts")
 local Net = require(Contracts:WaitForChild("Net"))
 local World = require(Contracts:WaitForChild("World"))
+local Config = require(Shared:WaitForChild("Config"))
+local Gates = require(Shared:WaitForChild("Logic"):WaitForChild("Gates"))
 
 local DataService = require(script.Parent.DataService)
 local E = DataService.engine
@@ -28,11 +30,43 @@ local function distanceToInstance(inst: Instance, pos: Vector3): number?
 	else
 		return nil
 	end
-	-- Distance to the box surface, so a big stand model is not judged from its centre.
+	-- Distance to the box surface, so a big stand model is not judged from its centre (rule in Logic/Gates).
 	local rel = cf:PointToObjectSpace(pos)
 	local half = size / 2
-	local outside = Vector3.new(math.max(math.abs(rel.X) - half.X, 0), math.max(math.abs(rel.Y) - half.Y, 0), math.max(math.abs(rel.Z) - half.Z, 0))
-	return outside.Magnitude
+	return Gates.distanceToBox({ x = rel.X, y = rel.Y, z = rel.Z }, { x = half.X, y = half.Y, z = half.Z })
+end
+
+local function rootPosition(player: Player): Vector3?
+	local char = player.Character
+	local root = char and char:FindFirstChild("HumanoidRootPart")
+	return if root and root:IsA("BasePart") then root.Position else nil
+end
+
+-- True if the player is within `radius` studs of the tagged instance for that stage (StageGate or EggAltar,
+-- attribute StageId). With NO such instance in the world at all (grey-box map, BuildStages not run yet) the
+-- check is skipped with one warning per stage, like the upgrade stands; a stage that has instances but none
+-- in range fails closed.
+local warnedNoTagged: { [string]: boolean } = {}
+local function nearStageTagged(player: Player, tag: string, stageId: string, radius: number): boolean
+	local pos = rootPosition(player)
+	local any = false
+	for _, inst in CollectionService:GetTagged(tag) do
+		if inst:GetAttribute(World.StageAttributes.StageId) == stageId then
+			any = true
+			if pos ~= nil and Gates.withinRange(distanceToInstance(inst, pos), radius) then
+				return true
+			end
+		end
+	end
+	if not any then
+		local key = tag .. ":" .. stageId
+		if not warnedNoTagged[key] then
+			warnedNoTagged[key] = true
+			warn("Economy: no " .. tag .. " tagged for " .. stageId .. ", skipping the distance check")
+		end
+		return true
+	end
+	return false
 end
 
 -- True if the player may use the stand for upgradeId. Any plot's stand counts. With no stand for
@@ -76,10 +110,45 @@ function Handlers.start()
 		end)
 	end)
 
+	-- Retired: islands open through UnlockStage on their stage 1. Answers Invalid so an old client sees a clear no.
 	Net.onInvoke("UnlockIsland", function(player: Player, islandId: string)
-		return DataService.act(player, function(s, ctx)
-			return E.unlockIsland(s, ctx, islandId)
-		end)
+		return { ok = false, code = "Invalid" }
+	end)
+
+	Net.onInvoke("UnlockStage", function(player: Player, stageId: string)
+		local data = DataService.get(player)
+		if data == nil then
+			return { ok = false, code = "NotReady" }
+		end
+		if Config.StageById[stageId] == nil or data.stages[stageId] == true then
+			return { ok = false, code = "Invalid" }
+		end
+		if not nearStageTagged(player, World.Tags.StageGate, stageId, Config.Economy.stage.gateRadius) then
+			return { ok = false, code = "TooFar" }
+		end
+		return DataService.unlockStage(player, stageId)
+	end)
+
+	Net.onInvoke("BuyStageEgg", function(player: Player, stageId: string)
+		local data = DataService.get(player)
+		if data == nil then
+			return { ok = false, code = "NotReady" }
+		end
+		local stage = Config.StageById[stageId]
+		if stage == nil or stage.eggId == nil then
+			return { ok = false, code = "Invalid" }
+		end
+		if data.stages[stageId] ~= true then
+			return { ok = false, code = "Locked" }
+		end
+		if not nearStageTagged(player, World.Tags.EggAltar, stageId, Config.Eggs.StageShop.altarRadius) then
+			return { ok = false, code = "TooFar" }
+		end
+		local result = DataService.buyStageEgg(player, stageId)
+		if result.ok then
+			withTameAnnounce(player, result.data)
+		end
+		return result
 	end)
 
 	Net.onInvoke("BuyEgg", function(player: Player, slot: number)

@@ -91,6 +91,97 @@ function Rolls.pickSpecies(creatures: { Creature }, islandId: string, rarity: st
 	return pool[math.min(#pool, math.floor(rng() * #pool) + 1)]
 end
 
+-- Stage rolls (world spec 4.1 and 4.5.7). A stage has its own rarity weights and species list, so
+-- altar eggs and free first-entry eggs roll from those instead of the island pool. Luck multiplies the
+-- luckAffected rarities, as in pickSpawnRarity.
+local function stageWeightList(rarities: { Rarity }, weights: { [string]: number }, luck: number): ({ { id: string, w: number } }, number)
+	local list = {}
+	local total = 0
+	for _, r in rarities do
+		local base = weights[r.id]
+		if r.spawnWeight ~= nil and base ~= nil and base > 0 then
+			local w = base * (if r.luckAffected then luck else 1)
+			table.insert(list, { id = r.id, w = w })
+			total += w
+		end
+	end
+	return list, total
+end
+
+function Rolls.pickStageRarity(rarities: { Rarity }, weights: { [string]: number }, luck: number, rng: Rng): string
+	local list, total = stageWeightList(rarities, weights, luck)
+	if #list == 0 or total <= 0 then
+		error("Rolls.pickStageRarity: the stage has no spawnable rarity")
+	end
+	local x = rng() * total
+	for _, e in list do
+		x -= e.w
+		if x < 0 then
+			return e.id
+		end
+	end
+	return list[#list].id
+end
+
+-- A species of `rarity` from the stage's own list; the spotlight species counts triple within its rarity.
+function Rolls.pickStageSpecies(creatures: { Creature }, species: { string }, rarity: string, spotlight: string?, rng: Rng): string
+	local rarityOf: { [string]: string } = {}
+	for _, c in creatures do
+		rarityOf[c.id] = c.rarity
+	end
+	local pool: { string } = {}
+	local weights: { number } = {}
+	local total = 0
+	for _, id in species do
+		if rarityOf[id] == rarity then
+			local w = if id == spotlight then 3 else 1
+			table.insert(pool, id)
+			table.insert(weights, w)
+			total += w
+		end
+	end
+	if #pool == 0 then
+		error("Rolls.pickStageSpecies: no " .. rarity .. " species in the stage list")
+	end
+	local x = rng() * total
+	for i, id in pool do
+		x -= weights[i]
+		if x < 0 then
+			return id
+		end
+	end
+	return pool[#pool]
+end
+
+-- "1 in N" for a stage roll: Common..Legendary from the stage weights, Mythic/Secret from tameOneIn.
+function Rolls.stageOddsOneIn(rarities: { Rarity }, weights: { [string]: number }, rarity: string, luck: number): number
+	local r: Rarity? = nil
+	for _, x in rarities do
+		if x.id == rarity then
+			r = x
+		end
+	end
+	if r == nil then
+		return math.huge
+	end
+	local p: number
+	if r.tameOneIn ~= nil then
+		p = math.min(1, (if r.luckAffected then luck else 1) / r.tameOneIn)
+	else
+		local list, total = stageWeightList(rarities, weights, luck)
+		p = 0
+		for _, e in list do
+			if e.id == rarity and total > 0 then
+				p = e.w / total
+			end
+		end
+	end
+	if p <= 0 then
+		return math.huge
+	end
+	return math.max(1, math.floor(1 / p + 0.5))
+end
+
 local function rarityById(rarities: { Rarity }, id: string): Rarity?
 	for _, r in rarities do
 		if r.id == id then

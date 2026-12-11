@@ -15,10 +15,12 @@ export type ActionResult = { ok: boolean, code: string, data: any? }
 
 local Engine = {}
 
+-- Step 10 is Stage3Unlocked since world spec 7.5 (it was "second island unlocked"): it fires when Meadow_03 opens.
 Engine.Funnel = {
 	FirstShot = 3, FirstHit = 4, FirstTame = 5, FirstIncome = 6, ThirdTame = 8, FirstUpgrade = 9,
-	SecondIslandUnlocked = 10, FiveMinutesPlayed = 11, PenFull = 12, FirstFlockTame = 13, TenMinutesPlayed = 14,
+	Stage3Unlocked = 10, FiveMinutesPlayed = 11, PenFull = 12, FirstFlockTame = 13, TenMinutesPlayed = 14,
 }
+local STAGE3_ORDER = 3
 
 local SETTINGS: { [string]: boolean } = { lowEffects = true, music = true, sfx = true, skipCinematics = true, reducedMotion = true }
 local BOOST_FIELD: { [string]: string } = { Luck = "luckUntil", DoubleCoins = "doubleCoinsUntil", Invite = "inviteUntil" }
@@ -39,12 +41,25 @@ function Engine.newSession(data: Dict, userId: number): Dict
 		queue = { dirty = {}, events = {}, notifies = {}, funnel = {} },
 		sessionSeconds = 0,
 		shopRestockId = -1,
+		-- Transient, never saved: equipped-pet buffs after caps (Pets hands them over; Engine also derives them
+		-- itself on load, equip and level-up) and the StageId the player stands in (World reports it).
+		petBuffs = { Paint = 0, Coins = 0, Luck = 0, Speed = 0, Reach = 0 },
+		currentStage = nil,
 	}
 end
 
 function Engine.create(deps: Deps)
 	local Config, L, PlayerData = deps.Config, deps.Logic, deps.PlayerData
 	local E = {}
+	local incomeGrowth: number = Config.Economy.stage.incomeGrowth
+	local stageCount: number = #Config.Stages
+	-- StageId -> IslandId and stages per island, for the all-chests island bonus.
+	local stageIsland: { [string]: string } = {}
+	local islandStageCount: { [string]: number } = {}
+	for _, st in Config.Stages do
+		stageIsland[st.id] = st.island
+		islandStageCount[st.island] = (islandStageCount[st.island] or 0) + 1
+	end
 
 	local function touch(s: Dict, path: string)
 		s.queue.dirty[path] = true
@@ -72,6 +87,24 @@ function Engine.create(deps: Deps)
 		return L.Costs.penCapacity(Config.UpgradeById.PenSpace, level, s.passes.BiggerPen == true)
 	end
 
+	-- Island -> extra income fraction once all of its Paint Chests are open (Economy.chest.islandSetBonus).
+	local function islandBonuses(s: Dict): { [string]: number }
+		local opened: { [string]: number } = {}
+		for stageId, isOpen in s.data.chests do
+			local island = stageIsland[stageId]
+			if isOpen == true and island ~= nil then
+				opened[island] = (opened[island] or 0) + 1
+			end
+		end
+		local out: { [string]: number } = {}
+		for island, n in opened do
+			if n >= (islandStageCount[island] or math.huge) then
+				out[island] = Config.Economy.chest.islandSetBonus
+			end
+		end
+		return out
+	end
+
 	function E.multipliers(s: Dict, now: number): Dict
 		local d = s.data
 		return {
@@ -79,11 +112,14 @@ function Engine.create(deps: Deps)
 			doubleCoins = s.passes.DoubleCoins == true,
 			invite = d.boosts.inviteUntil > now,
 			indexBoost = L.IndexSets.totalBoost(d.indexRewards, Config.Economy.indexSetBoost),
+			petCoins = s.petBuffs.Coins,
+			islandBonus = islandBonuses(s),
 		}
 	end
 
+	-- Income = rarity rung x 1.16 ^ (stageOrder - 1) x finish x multipliers (world spec 4.5.1).
 	function E.incomePerSecond(s: Dict, now: number): number
-		return L.Income.total(s.data.pen, Config.CreatureById, Config.FinishById, E.multipliers(s, now))
+		return L.Income.total(s.data.pen, Config.CreatureById, Config.FinishById, E.multipliers(s, now), incomeGrowth)
 	end
 
 	function E.luck(s: Dict, ctx: Dict, extra: number?): number
@@ -92,16 +128,26 @@ function Engine.create(deps: Deps)
 			luckBoost = s.data.boosts.luckUntil > ctx.now,
 			paintStorm = ctx.paintStorm == true,
 			extra = extra,
+			pet = s.petBuffs.Luck,
 		}, Config.Economy)
 	end
 
 	-- Income an owned creature adds to the pen right now (with all multipliers).
 	local function contribution(s: Dict, owned: Dict, now: number): number
-		return L.Income.total({ owned }, Config.CreatureById, Config.FinishById, E.multipliers(s, now))
+		return L.Income.total({ owned }, Config.CreatureById, Config.FinishById, E.multipliers(s, now), incomeGrowth)
+	end
+
+	-- Equipped pets are protected from auto-replace (world spec 5.1).
+	local function equippedSet(s: Dict): { [string]: boolean }
+		local set = {}
+		for _, uid in s.data.pets.equipped do
+			set[uid] = true
+		end
+		return set
 	end
 
 	function E.clientState(s: Dict, now: number): Dict
-		return PlayerData.toClientState(s.data, E.incomePerSecond(s, now), E.penCapacity(s), s.passes)
+		return PlayerData.toClientState(s.data, E.incomePerSecond(s, now), E.penCapacity(s), s.passes, s.petBuffs)
 	end
 
 	-- Turns the dirty set into StatePatch entries {path, value} and clears it.
@@ -111,7 +157,8 @@ function Engine.create(deps: Deps)
 			return {}
 		end
 		local cs = E.clientState(s, now)
-		if dirty.pen or dirty.upgrades or dirty.rebirths or dirty.boosts or dirty.indexRewards or dirty.passes then
+		if dirty.pen or dirty.upgrades or dirty.rebirths or dirty.boosts or dirty.indexRewards or dirty.passes
+			or dirty.chests or dirty.petBuffs then
 			dirty.incomePerSecond = true
 			dirty.penCapacity = true
 		end
@@ -187,75 +234,128 @@ function Engine.create(deps: Deps)
 		end
 	end
 
-	------------------------------------------------------------------ islands
+	------------------------------------------------------------------ islands and stages
+	-- An island is unlocked when its <id>_01 stage is (world spec 4.5.6). Config.Islands.unlock is empty;
+	-- `islands` stays in the save so readers written before stages (Creatures, Travel) keep working.
 	function E.isIslandUnlocked(s: Dict, islandId: string): boolean
 		return s.data.islands[islandId] == true
 	end
 
-	-- What stands between the player and an island, for the unlock handler and the gates.
+	-- Brings `islands` in line with `stages`; true if anything changed.
+	function E.syncIslands(s: Dict): boolean
+		local changed = false
+		local d = s.data
+		for _, island in Config.Islands do
+			if island.id ~= "Home" and island.id ~= "Meadow" then
+				local open = d.stages[island.id .. "_01"] == true
+				if open and d.islands[island.id] ~= true then
+					d.islands[island.id] = true
+					changed = true
+				end
+			end
+		end
+		if changed then
+			touch(s, "islands")
+		end
+		return changed
+	end
+
+	local function playerView(s: Dict): Dict
+		local d = s.data
+		return {
+			coins = d.coins, tames = d.stats.tames, rebirths = d.rebirths, upgrades = d.upgrades,
+			index = d.index, stages = d.stages,
+		}
+	end
+
+	-- Status of a stage gate for this player (pure rules in Logic/Gates). nil for an unknown stage id.
+	function E.stageStatus(s: Dict, stageId: string): Dict?
+		local stage = Config.StageById[stageId]
+		if not stage then
+			return nil
+		end
+		local prev = Config.Stages[stage.order - 1]
+		local st = L.Gates.status(stage, if prev then prev.id else nil, playerView(s), Config.Creatures)
+		return {
+			unlocked = s.data.stages[stageId] == true,
+			visited = s.data.stageVisited[stageId] == true,
+			requirementsMet = st.requirementsMet,
+			coinCost = st.coinCost,
+			missing = st.missing,
+			previousUnlocked = st.previousUnlocked,
+		}
+	end
+
+	-- What stands between the player and an island: its first stage's gate (UnlockIsland is gone).
 	function E.islandStatus(s: Dict, islandId: string): Dict?
 		local island = Config.IslandById[islandId]
 		if not island then
 			return nil
 		end
-		local d, u = s.data, island.unlock
-		local prev: Dict? = nil
-		for _, other in Config.Islands do
-			if other.order == island.order - 1 then
-				prev = other
-			end
+		if islandId == "Home" then
+			return { unlocked = true, requirementsMet = true, coins = 0 }
 		end
-		local prevOk = prev == nil or prev.id == "Home" or d.islands[prev.id] == true
-		local tamesOk = u.tames == nil or d.stats.tames >= u.tames
-		local rangeOk = u.blasterRangeLevel == nil or (d.upgrades.BlasterRange or 1) >= u.blasterRangeLevel
-		return {
-			unlocked = d.islands[islandId] == true,
-			requirementsMet = prevOk and tamesOk and rangeOk,
-			coins = u.coins or 0,
-			tames = u.tames,
-			blasterRangeLevel = u.blasterRangeLevel,
-		}
+		local st = E.stageStatus(s, islandId .. "_01")
+		if not st then
+			return nil
+		end
+		return { unlocked = s.data.islands[islandId] == true, requirementsMet = st.requirementsMet, coins = st.coinCost }
 	end
 
-	local function grantIsland(s: Dict, islandId: string, cost: number)
-		s.data.islands[islandId] = true
-		touch(s, "islands")
-		emit(s, "IslandUnlocked", { islandId = islandId, cost = cost })
-		notify(s, "IslandUnlocked", { islandId = islandId })
-		local island = Config.IslandById[islandId]
-		if island.order >= 2 then
-			E.funnel(s, Engine.Funnel.SecondIslandUnlocked)
-		end
-	end
-
-	-- Islands that cost no coins open by themselves the moment their requirements are met.
-	function E.autoUnlock(s: Dict)
-		for _, island in Config.Islands do
-			if not s.data.islands[island.id] and (island.unlock.coins or 0) == 0 and island.id ~= "Home" then
-				local st = E.islandStatus(s, island.id)
-				if st and st.requirementsMet then
-					grantIsland(s, island.id, 0)
-				end
-			end
-		end
-	end
-
+	-- The UnlockIsland remote is retired: islands open through their stage gate (UnlockStage).
 	function E.unlockIsland(s: Dict, ctx: Dict, islandId: string): ActionResult
-		local st = E.islandStatus(s, islandId)
-		if not st or islandId == "Home" or st.unlocked then
+		return fail("Invalid")
+	end
+
+	-- Opens a stage's gate: previous stage unlocked, every requirement held, coins spent. Codes follow the
+	-- remote: Invalid (unknown or already open), Locked (a requirement unmet; data.missing lists them, and
+	-- data.previousLocked is true when the stage before is still shut), NotEnoughCoins.
+	function E.unlockStage(s: Dict, ctx: Dict, stageId: string): ActionResult
+		local stage = Config.StageById[stageId]
+		if not stage or s.data.stages[stageId] == true then
 			return fail("Invalid")
 		end
+		local st = E.stageStatus(s, stageId) :: Dict
 		if not st.requirementsMet then
-			return fail("Locked")
+			return { ok = false, code = "Locked", data = { missing = st.missing, previousLocked = not st.previousUnlocked } }
 		end
-		if s.data.coins < st.coins then
+		if s.data.coins < st.coinCost then
 			return fail("NotEnoughCoins")
 		end
-		if st.coins > 0 then
-			spend(s, st.coins, "IslandUnlock")
+		if st.coinCost > 0 then
+			spend(s, st.coinCost, "StageUnlock")
 		end
-		grantIsland(s, islandId, st.coins)
-		return ok({ islandId = islandId, coins = s.data.coins })
+		local d = s.data
+		d.stages[stageId] = true
+		d.highestStage = math.max(d.highestStage, stage.order)
+		touch(s, "stages")
+		touch(s, "highestStage")
+		emit(s, "StageUnlocked", { stageId = stageId, order = stage.order, cost = st.coinCost })
+		notify(s, "StageUnlocked", { stageId = stageId })
+		if stage.order >= STAGE3_ORDER then
+			E.funnel(s, Engine.Funnel.Stage3Unlocked)
+		end
+		if stage.index == 1 and E.syncIslands(s) then
+			-- Legacy listeners (egg shop pools, the island toast) still key off island unlocks.
+			emit(s, "IslandUnlocked", { islandId = stage.island, cost = st.coinCost })
+			notify(s, "IslandUnlocked", { islandId = stage.island })
+		end
+		return ok({ stageId = stageId, coins = d.coins })
+	end
+
+	-- World reports the stage the player's root is in (nil at the hub). Only an unlocked stage is kept: a
+	-- player caught in a locked one is about to be moved back, so it must not become their "Continue" stage.
+	function E.setCurrentStage(s: Dict, stageId: string?)
+		local stage = if stageId ~= nil then Config.StageById[stageId] else nil
+		if stage == nil or s.data.stages[stage.id] ~= true then
+			s.currentStage = nil
+			return
+		end
+		s.currentStage = stage.id
+		if s.data.lastStage ~= stage.id then
+			s.data.lastStage = stage.id
+			touch(s, "lastStage")
+		end
 	end
 
 	------------------------------------------------------------------ upgrades
@@ -264,7 +364,13 @@ function Engine.create(deps: Deps)
 		if not u then
 			error("Engine.getUpgradeValue: unknown upgrade " .. tostring(upgradeId))
 		end
-		return L.Costs.upgradeValue(u, s.data.upgrades[upgradeId] or 1)
+		local value = L.Costs.upgradeValue(u, s.data.upgrades[upgradeId] or 1)
+		if upgradeId == "PaintStrength" then
+			-- The pet Paint trait is "paint per hit" (Config.Pets): it multiplies the paint a hit applies, so
+			-- every caller that asks for the live PaintStrength value gets it. Callers must not apply it again.
+			value *= 1 + s.petBuffs.Paint
+		end
+		return value
 	end
 
 	function E.buyUpgrade(s: Dict, ctx: Dict, upgradeId: string): ActionResult
@@ -289,6 +395,15 @@ function Engine.create(deps: Deps)
 	end
 
 	------------------------------------------------------------------ tames
+	-- Stage the tame counts for (world spec 4.5.1): the caller's stageOrder when it is a real stage, else a
+	-- hub egg: the player's highest stage minus Economy.stage.hubEggStageOffset, never below stage 1.
+	local function tameStageOrder(s: Dict, requested: any): number
+		if type(requested) == "number" and requested == requested and requested ~= math.huge and requested ~= -math.huge then
+			return math.max(1, math.min(stageCount, math.floor(requested)))
+		end
+		return math.max(1, s.data.highestStage - Config.Economy.stage.hubEggStageOffset)
+	end
+
 	function E.grantTame(s: Dict, ctx: Dict, input: Dict): Dict
 		local creature = Config.CreatureById[input.creatureId]
 		assert(creature, "grantTame: unknown creatureId " .. tostring(input.creatureId))
@@ -304,6 +419,8 @@ function Engine.create(deps: Deps)
 			finish = input.finish,
 			tamedAt = now,
 			islandId = input.islandId,
+			stageOrder = tameStageOrder(s, input.stageOrder),
+			petXp = 0,
 		}
 
 		local entry = d.index[owned.creatureId]
@@ -334,16 +451,15 @@ function Engine.create(deps: Deps)
 
 		local capacity = E.penCapacity(s)
 		local wasFull = #d.pen >= capacity
+		-- Stage-scaled income decides who is "weakest"; equipped pets are never replaced.
 		local res = L.Pen.add(d.pen, owned, capacity, function(o: Dict): number
-			return L.Income.ownedIncome(o, Config.CreatureById, Config.FinishById)
-		end, Config.Economy.releaseValueSeconds)
+			return L.Income.ownedIncome(o, Config.CreatureById, Config.FinishById, incomeGrowth)
+		end, Config.Economy.releaseValueSeconds, equippedSet(s))
 		touch(s, "pen")
 
 		if res.releaseCoins > 0 then
 			-- Release pays on the multiplied income, matching the ReleaseCreature remote.
-			local mult = E.multipliers(s, now)
-			local m = mult.rebirth * (1 + mult.indexBoost) * (if mult.doubleCoins then 2 else 1) * (if mult.invite then 2 else 1)
-			E.addCoins(s, ctx, res.releaseCoins * m, "Release")
+			E.addCoins(s, ctx, res.releaseCoins * L.Income.multiplier(E.multipliers(s, now)), "Release")
 		end
 		if res.becameFull then
 			E.funnel(s, Engine.Funnel.PenFull)
@@ -375,11 +491,14 @@ function Engine.create(deps: Deps)
 			E.funnel(s, Engine.Funnel.FirstFlockTame)
 		end
 		emit(s, "CreatureTamed", { result = result })
-		E.autoUnlock(s)
 		return result
 	end
 
 	function E.release(s: Dict, ctx: Dict, uid: string): ActionResult
+		if equippedSet(s)[uid] then
+			-- An equipped pet is never released by accident: unequip it first (it keeps its levels).
+			return fail("Locked")
+		end
 		local owned = L.Pen.remove(s.data.pen, uid)
 		if not owned then
 			return fail("Invalid")
@@ -392,13 +511,19 @@ function Engine.create(deps: Deps)
 	end
 
 	------------------------------------------------------------------ egg shop
+	-- Both the hub shop and the stage altars restock on the same global clock: a new window clears `bought`.
+	local function refreshRestock(s: Dict, ctx: Dict): number
+		local rid = L.EggShop.restockId(ctx.now, Config.Eggs.Shop)
+		if s.data.eggShop.restockId ~= rid then
+			s.data.eggShop = { restockId = rid, bought = {} }
+		end
+		return rid
+	end
+
 	function E.eggShopState(s: Dict, ctx: Dict): Dict
 		local shop = Config.Eggs.Shop
-		local rid = L.EggShop.restockId(ctx.now, shop)
+		local rid = refreshRestock(s, ctx)
 		local d = s.data
-		if d.eggShop.restockId ~= rid then
-			d.eggShop = { restockId = rid, bought = {} }
-		end
 		local rng = L.Prng.new(L.Prng.seed(s.userId, rid))
 		local slots = L.EggShop.build(shop, Config.Eggs.Eggs, Config.Islands, d.islands, rng)
 		for _, slot in slots do
@@ -467,6 +592,279 @@ function Engine.create(deps: Deps)
 		return ok(E.grantTame(s, ctx, input))
 	end
 
+	-- A roll from a stage's own species list and weights (altar eggs and first-entry pods), then the normal
+	-- Mythic/Secret upgrade and finish rolls. luckBonus multiplies the player's luck (cap applies).
+	local function rollStageEgg(s: Dict, ctx: Dict, stage: Dict, luckBonus: number): Dict
+		local luck = E.luck(s, ctx, luckBonus)
+		local rarity = L.Rolls.pickStageRarity(Config.Rarities, stage.rarityWeights, luck, ctx.rng)
+		local creatureId = L.Rolls.pickStageSpecies(Config.Creatures, stage.species, rarity, stage.spotlight, ctx.rng)
+		local upgrade = L.Rolls.rollTameUpgrade(Config.Rarities, luck, ctx.rng)
+		if upgrade then
+			rarity = upgrade
+			creatureId = L.Rolls.pickRareSpecies(Config.Creatures, upgrade, ctx.rng)
+		end
+		return {
+			creatureId = creatureId,
+			rarity = rarity,
+			finish = L.Rolls.rollFinish(Config.Finishes, luck, ctx.rng),
+			islandId = stage.island,
+			stageOrder = stage.order,
+			source = "Egg",
+			oddsOneIn = L.Rolls.stageOddsOneIn(Config.Rarities, stage.rarityWeights, rarity, luck),
+			luck = luck,
+		}
+	end
+
+	-- Egg ids come from two lists: Eggs.StageEggs (priced at 0.4 x the gate, rolled from the stage) and the
+	-- island pods in Eggs.Eggs (stage-1 altars; rolled from the island pool). stage = where it is bought or won.
+	local function rollEggAt(s: Dict, ctx: Dict, eggId: string, stage: Dict): Dict?
+		local stageEgg = Config.StageEggById[eggId]
+		if stageEgg ~= nil then
+			return rollStageEgg(s, ctx, Config.StageById[stageEgg.stageId] or stage, stageEgg.luckBonus)
+		end
+		local egg = Config.EggById[eggId]
+		if egg == nil then
+			return nil
+		end
+		local input = rollEgg(s, ctx, egg.island, egg.luckBonus, egg.minRarity)
+		if input then
+			input.stageOrder = stage.order
+		end
+		return input
+	end
+
+	-- Altar egg on an Outpost or Summit stage (BuyStageEgg). Stock is personal and restocks with the hub shop.
+	-- The distance check to the EggAltar is the runtime's job (Handlers); everything else is here.
+	function E.buyStageEgg(s: Dict, ctx: Dict, stageId: string): ActionResult
+		local stage = Config.StageById[stageId]
+		if not stage or stage.eggId == nil then
+			return fail("Invalid")
+		end
+		if s.data.stages[stageId] ~= true then
+			return fail("Locked")
+		end
+		local eggId: string = stage.eggId
+		local stageEgg = Config.StageEggById[eggId]
+		local podEgg = Config.EggById[eggId]
+		local price: number = if stageEgg then stageEgg.price elseif podEgg then podEgg.price else math.huge
+		if price == math.huge then
+			return fail("Invalid")
+		end
+		refreshRestock(s, ctx)
+		local key = "stage:" .. stageId
+		local bought = s.data.eggShop.bought[key] or 0
+		if bought >= Config.Eggs.StageShop.stockPerRestock then
+			return fail("OutOfStock")
+		end
+		if s.data.coins < price then
+			return fail("NotEnoughCoins")
+		end
+		local input = rollEggAt(s, ctx, eggId, stage)
+		if not input then
+			return fail("Invalid")
+		end
+		spend(s, price, "StageEgg")
+		s.data.eggShop.bought[key] = bought + 1
+		emit(s, "EggBought", { eggId = eggId, price = price })
+		return ok(E.grantTame(s, ctx, input))
+	end
+
+	-- Seconds-of-income coin payouts (first entry, chests): never below the reward's minimum.
+	local function incomePayout(s: Dict, ctx: Dict, incomeSeconds: number, minimum: number): number
+		return math.max(minimum, math.floor(E.incomePerSecond(s, ctx.now) * incomeSeconds))
+	end
+
+	------------------------------------------------------------------ first entry, chests
+	-- World calls this the first time a character's root enters a stage. Grants Config.Stages[..].firstEntry
+	-- once (stageVisited is also "waypoint attuned"). Returns { firstVisit, reward }; reward lists what was
+	-- granted: coins, egg (the eggId; the TameResult is in `tame`), luckMinutes, petSlot, alpha (creatureId,
+	-- for Creatures to spawn) and badge (a Config.Badges key for the runtime to award).
+	function E.markStageVisited(s: Dict, ctx: Dict, stageId: string): Dict
+		local stage = Config.StageById[stageId]
+		local d = s.data
+		if not stage or d.stages[stageId] ~= true or d.stageVisited[stageId] == true then
+			return { firstVisit = false }
+		end
+		d.stageVisited[stageId] = true
+		touch(s, "stageVisited")
+		local reward: Dict = {}
+		for _, r in stage.firstEntry do
+			if r.kind == "Coins" then
+				local coins = incomePayout(s, ctx, r.incomeSeconds, r.min)
+				E.addCoins(s, ctx, coins, "StageReward")
+				reward.coins = (reward.coins or 0) + coins
+			elseif r.kind == "Egg" then
+				local input = rollEggAt(s, ctx, r.eggId, stage)
+				if input then
+					reward.egg = r.eggId
+					reward.tame = E.grantTame(s, ctx, input)
+				end
+			elseif r.kind == "LuckBoost" then
+				E.addBoost(s, ctx, "Luck", r.minutes * 60)
+				reward.luckMinutes = r.minutes
+			elseif r.kind == "PetSlot" then
+				-- Derived from the stages visited, so it can never drift or double count.
+				local earned = L.PetMath.slotsEarned(d.stageVisited, Config.Stages, Config.Pets)
+				if earned > d.pets.slots then
+					d.pets.slots = earned
+					touch(s, "pets")
+					notify(s, "PetSlotGained", { slots = earned })
+				end
+				reward.petSlot = true
+			elseif r.kind == "Alpha" then
+				reward.alpha = r.creatureId
+			elseif r.kind == "Badge" then
+				reward.badge = r.badgeKey
+			end
+		end
+		notify(s, "StageFirstEntry", { stageId = stageId })
+		return { firstVisit = true, reward = reward }
+	end
+
+	-- Paint Chest (world spec 4.1): the first open pays chest.incomeSeconds of current income, never below
+	-- chest.min. One per stage for good: rebirth keeps `chests` (PlayerData.resetForRebirth). All 20 of an
+	-- island add chest.islandSetBonus to that island's creatures (see islandBonuses). World checks proximity.
+	function E.claimChest(s: Dict, ctx: Dict, stageId: string): ActionResult
+		local stage = Config.StageById[stageId]
+		if not stage then
+			return fail("Invalid")
+		end
+		if s.data.stages[stageId] ~= true then
+			return fail("Locked")
+		end
+		if s.data.chests[stageId] == true then
+			return fail("AlreadyClaimed")
+		end
+		local c = Config.Economy.chest
+		local coins = incomePayout(s, ctx, c.incomeSeconds, c.min)
+		s.data.chests[stageId] = true
+		touch(s, "chests")
+		E.addCoins(s, ctx, coins, "Chest")
+		notify(s, "ChestFound", { stageId = stageId, coins = coins })
+		return ok({ stageId = stageId, coins = coins })
+	end
+
+	-- Creatures reports an Alpha tame so it is not offered again (kept across rebirth, like stage progress).
+	-- data.alphasTamed belongs to PlayerData v2; until the contract adds the default ({}), it is created here.
+	function E.markAlphaTamed(s: Dict, stageId: string)
+		if Config.StageById[stageId] == nil then
+			return
+		end
+		local tamed = s.data.alphasTamed
+		if tamed == nil then
+			tamed = {}
+			s.data.alphasTamed = tamed
+		end
+		if tamed[stageId] ~= true then
+			tamed[stageId] = true
+			touch(s, "alphasTamed")
+		end
+	end
+
+	function E.isAlphaTamed(s: Dict, stageId: string): boolean
+		local tamed = s.data.alphasTamed
+		return tamed ~= nil and tamed[stageId] == true
+	end
+
+	------------------------------------------------------------------ pets
+	local function petLevel(owned: Dict): number
+		return L.PetMath.levelOf(owned.petXp, Config.Pets)
+	end
+
+	-- Buffs of the equipped pets from the save itself (Logic/PetMath), capped per trait.
+	function E.computePetBuffs(s: Dict): { [string]: number }
+		local byUid: { [string]: Dict } = {}
+		for _, o in s.data.pen do
+			byUid[o.uid] = o
+		end
+		local entries = {}
+		for _, uid in s.data.pets.equipped do
+			local owned = byUid[uid]
+			local creature = if owned then Config.CreatureById[owned.creatureId] else nil
+			if owned and creature then
+				table.insert(entries, { trait = creature.petTrait, rarity = owned.rarity, finish = owned.finish, level = petLevel(owned) })
+			end
+		end
+		return L.PetMath.sumPets(entries, Config.Pets)
+	end
+
+	local function applyPetBuffs(s: Dict, buffs: { [string]: number })
+		s.petBuffs = buffs
+		touch(s, "petBuffs")
+	end
+
+	function E.getPetBuffs(s: Dict): { [string]: number }
+		return table.clone(s.petBuffs)
+	end
+
+	-- Pets hands over the summed buffs; they are sanitised and capped again here (never trust a hand-over).
+	function E.setPetBuffs(s: Dict, buffs: any)
+		applyPetBuffs(s, L.PetMath.sanitiseBuffs(buffs, Config.Pets))
+	end
+
+	-- Equipped uids, in order. Every uid must be in the pen, appear once and fit the slot limit
+	-- (stage slots + the PetSlots pass). Persists and re-derives the buffs.
+	function E.setPetEquipped(s: Dict, ctx: Dict, uids: any): ActionResult
+		if type(uids) ~= "table" then
+			return fail("Invalid")
+		end
+		local inPen: { [string]: boolean } = {}
+		for _, o in s.data.pen do
+			inPen[o.uid] = true
+		end
+		local seen: { [string]: boolean } = {}
+		local list: { string } = {}
+		for _, uid in uids do
+			if type(uid) ~= "string" or not inPen[uid] or seen[uid] then
+				return fail("Invalid")
+			end
+			seen[uid] = true
+			table.insert(list, uid)
+		end
+		local limit = L.PetMath.slotLimit(s.data.pets.slots, s.passes[Config.Pets.passProductId] == true, Config.Pets)
+		if #list > limit then
+			return fail("NoSlot")
+		end
+		s.data.pets.equipped = list
+		touch(s, "pets")
+		applyPetBuffs(s, E.computePetBuffs(s))
+		return ok({ equipped = table.clone(list) })
+	end
+
+	-- Every equipped pet gains `amount` XP (Pets calls it with the tamed creature's rarity rank). Returns the
+	-- level-ups [{ uid, level }] so Pets can emit PetLevelUp; Economy also queues the PetLevelUp toast.
+	function E.addPetXp(s: Dict, ctx: Dict, amount: any): { Dict }
+		local ups: { Dict } = {}
+		local equipped = s.data.pets.equipped
+		if type(amount) ~= "number" then
+			return ups
+		end
+		local each = L.PetMath.splitXp(math.min(amount, 100), #equipped)
+		if each <= 0 then
+			return ups
+		end
+		local byUid: { [string]: Dict } = {}
+		for _, o in s.data.pen do
+			byUid[o.uid] = o
+		end
+		for _, uid in equipped do
+			local owned = byUid[uid]
+			if owned then
+				local xp, oldLevel, newLevel = L.PetMath.addXp(owned.petXp, each, Config.Pets)
+				owned.petXp = xp
+				if newLevel > oldLevel then
+					table.insert(ups, { uid = uid, level = newLevel })
+					notify(s, "PetLevelUp", { uid = uid, level = newLevel })
+				end
+			end
+		end
+		touch(s, "pen")
+		if #ups > 0 then
+			applyPetBuffs(s, E.computePetBuffs(s))
+		end
+		return ups
+	end
+
 	------------------------------------------------------------------ daily gift, offline, index, rebirth
 	function E.dailyStatus(s: Dict, now: number): Dict
 		return L.Daily.status(s.data.daily, L.Daily.dayOf(now))
@@ -507,6 +905,14 @@ function Engine.create(deps: Deps)
 	function E.onLoad(s: Dict, ctx: Dict)
 		local d = s.data
 		d.stats.sessions += 1
+		-- Pet buffs first, so the Coins buff counts in the offline earnings below ("including offline").
+		s.petBuffs = E.computePetBuffs(s)
+		E.syncIslands(s)
+		-- Slots are derived from the stages visited; this also repairs any save where they drifted.
+		local earned = L.PetMath.slotsEarned(d.stageVisited, Config.Stages, Config.Pets)
+		if earned > d.pets.slots then
+			d.pets.slots = earned
+		end
 		if d.lastOnlineAt > 0 then
 			local away = math.max(0, ctx.now - d.lastOnlineAt)
 			local coins, seconds = L.Income.offline(E.incomePerSecond(s, ctx.now), away, Config.Economy)
@@ -515,7 +921,6 @@ function Engine.create(deps: Deps)
 				d.offline.pendingSeconds = math.min(d.offline.pendingSeconds + seconds, Config.Economy.offlineCapSeconds)
 			end
 		end
-		E.autoUnlock(s)
 	end
 
 	function E.claimOffline(s: Dict, ctx: Dict): ActionResult
@@ -548,27 +953,26 @@ function Engine.create(deps: Deps)
 		return ok({ islandId = islandId, boost = Config.Economy.indexSetBoost })
 	end
 
+	-- Rebirth opens at highestStage >= Economy.rebirth.minHighestStage (40) and resets coins and upgrade levels
+	-- ONLY (PlayerData.resetForRebirth): stages, waypoints, chests, pen, index and pets are kept (Cameron, 11 Dec).
 	function E.rebirth(s: Dict, ctx: Dict): ActionResult
 		local d = s.data
+		if d.highestStage < Config.Economy.rebirth.minHighestStage then
+			return fail("Locked")
+		end
 		local cost = L.Costs.rebirthCost(Config.Economy, d.rebirths)
 		if d.coins < cost then
 			return fail("NotEnoughCoins")
 		end
 		local before = d.coins
-		d.coins = Config.Economy.startCoins
-		for id in d.upgrades do
-			d.upgrades[id] = 1
+		for _, path in PlayerData.resetForRebirth(d, Config.Economy.startCoins) do
+			touch(s, path)
 		end
-		d.islands = { Home = true, Meadow = true }
 		d.rebirths += 1
-		touch(s, "coins")
-		touch(s, "upgrades")
-		touch(s, "islands")
 		touch(s, "rebirths")
 		emit(s, "CoinsChanged", { coins = d.coins, delta = d.coins - before, reason = "Rebirth" })
 		local mult = L.Costs.rebirthMultiplier(Config.Economy, d.rebirths)
 		emit(s, "Rebirth", { rebirths = d.rebirths, multiplier = mult })
-		E.autoUnlock(s)
 		return ok({ rebirths = d.rebirths, multiplier = mult })
 	end
 
@@ -589,28 +993,43 @@ function Engine.create(deps: Deps)
 		for k, v in fresh do
 			s.data[k] = v
 		end
-		for _, path in { "coins", "rebirths", "upgrades", "islands", "indexRewards", "pen", "index", "pity", "daily", "boosts", "offline", "stats", "settings" } do
+		-- Every path a v2 client mirrors, so stage progress and pets reset on screen too.
+		for _, path in {
+			"coins", "rebirths", "upgrades", "islands", "indexRewards", "stages", "stageVisited", "chests",
+			"highestStage", "lastStage", "pets", "pen", "index", "pity", "daily", "boosts", "offline", "stats",
+			"settings", "petBuffs",
+		} do
 			touch(s, path)
 		end
+		s.petBuffs = { Paint = 0, Coins = 0, Luck = 0, Speed = 0, Reach = 0 }
+		s.currentStage = nil
 		s.shopRestockId = -1
 		emit(s, "CoinsChanged", { coins = 0, delta = 0, reason = "Rebirth" })
 	end
 
-	-- Dev: opens an island for free (all earlier islands too, so the order rule holds).
-	function E.devUnlock(s: Dict, islandId: string): boolean
-		local island = Config.IslandById[islandId]
-		if not island then
+	-- Dev: opens every stage up to the target (a StageId, or an IslandId = through that island's stage 1), free.
+	-- Earlier stages open too so the order rule holds. Returns false for an unknown target.
+	function E.devUnlock(s: Dict, target: string): boolean
+		local stage = Config.StageById[target] or Config.StageById[target .. "_01"]
+		if not stage then
 			return false
 		end
-		for _, other in Config.Islands do
-			if other.order <= island.order and not s.data.islands[other.id] then
-				s.data.islands[other.id] = true
-				if other.id ~= "Home" then
-					emit(s, "IslandUnlocked", { islandId = other.id, cost = 0 })
-				end
+		local d = s.data
+		for _, st in Config.Stages do
+			if st.order <= stage.order and d.stages[st.id] ~= true then
+				d.stages[st.id] = true
 			end
 		end
-		touch(s, "islands")
+		d.highestStage = math.max(d.highestStage, stage.order)
+		touch(s, "stages")
+		touch(s, "highestStage")
+		local before: { [string]: boolean } = table.clone(d.islands)
+		E.syncIslands(s)
+		for id in d.islands do
+			if before[id] ~= true and id ~= "Home" then
+				emit(s, "IslandUnlocked", { islandId = id, cost = 0 })
+			end
+		end
 		return true
 	end
 

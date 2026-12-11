@@ -4,6 +4,7 @@
 -- Policy "ReplaceWeakest": when the pen is full, a new creature that earns MORE than the weakest
 -- one swaps in, and the weakest is auto-released for releaseValueSeconds x its income. Otherwise
 -- the new creature itself is auto-released (penFull = true) and the pen is untouched.
+-- Protected uids (equipped pets, world spec 5.1) are never the creature that gets replaced.
 -- A pen can be over capacity (rebirth resets PenSpace but keeps the pen): then nothing is added,
 -- swaps still work, and nothing is ever deleted silently.
 
@@ -18,23 +19,30 @@ export type AddResult = {
 
 local Pen = {}
 
-function Pen.weakestIndex(pen: { Owned }, incomeOf: (Owned) -> number): number?
+function Pen.weakestIndex(pen: { Owned }, incomeOf: (Owned) -> number, protected: { [string]: boolean }?): number?
 	local idx, best = nil, math.huge
 	for i, o in pen do
 		local v = incomeOf(o)
-		if v < best then
+		if v < best and not (protected ~= nil and protected[o.uid] == true) then
 			idx, best = i, v
 		end
 	end
 	return idx
 end
 
-function Pen.add(pen: { Owned }, new: Owned, capacity: number, incomeOf: (Owned) -> number, releaseSeconds: number): AddResult
+function Pen.add(
+	pen: { Owned },
+	new: Owned,
+	capacity: number,
+	incomeOf: (Owned) -> number,
+	releaseSeconds: number,
+	protected: { [string]: boolean }?
+): AddResult
 	if #pen < capacity then
 		table.insert(pen, new)
 		return { added = true, penFull = false, released = nil, releaseCoins = 0, becameFull = #pen >= capacity }
 	end
-	local wi = Pen.weakestIndex(pen, incomeOf)
+	local wi = Pen.weakestIndex(pen, incomeOf, protected)
 	if wi ~= nil then
 		local weakest = pen[wi]
 		local weakestIncome = incomeOf(weakest)

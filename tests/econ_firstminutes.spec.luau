@@ -3,32 +3,10 @@
 -- Player model (deliberately unhurried): blaster in hand at t=0, first tame at 15 s (reserved Common),
 -- then one tame every 12 s on Meadow, buys the cheapest affordable upgrade as soon as it can.
 local t = require("./lib/t")
-local Engine = require("../src/Server/Data/Engine")
+local Env = require("./lib/econ_env")
+local Engine, Config, Logic, E, NOW = Env.Engine, Env.Config, Env.Logic, Env.E, Env.NOW
 local PlayerData = require("../src/Shared/Contracts/PlayerData")
 local Prng = require("../src/Shared/Logic/Prng")
-
-local function byId(list: { any }): { [string]: any }
-	local m = {}
-	for _, v in list do m[v.id] = v end
-	return m
-end
-local EggsCfg = require("../src/Shared/Config/Eggs") :: any
-local Config: any = {
-	Rarities = require("../src/Shared/Config/Rarities"), Finishes = require("../src/Shared/Config/Finishes"),
-	Creatures = require("../src/Shared/Config/Creatures"), Islands = require("../src/Shared/Config/Islands"),
-	Upgrades = require("../src/Shared/Config/Upgrades"), Eggs = EggsCfg,
-	Economy = require("../src/Shared/Config/Economy"), Products = require("../src/Shared/Config/Products"),
-}
-Config.RarityById = byId(Config.Rarities); Config.FinishById = byId(Config.Finishes)
-Config.CreatureById = byId(Config.Creatures); Config.IslandById = byId(Config.Islands)
-Config.UpgradeById = byId(Config.Upgrades); Config.EggById = byId(EggsCfg.Eggs); Config.ProductById = byId(Config.Products)
-local Logic: any = {
-	Rolls = require("../src/Shared/Logic/Rolls"), Luck = require("../src/Shared/Logic/Luck"), Costs = require("../src/Shared/Logic/Costs"),
-	Income = require("../src/Shared/Logic/Income"), Pen = require("../src/Shared/Logic/Pen"), Daily = require("../src/Shared/Logic/Daily"),
-	IndexSets = require("../src/Shared/Logic/IndexSets"), EggShop = require("../src/Shared/Logic/EggShop"), Prng = Prng,
-}
-local E = Engine.create({ Config = Config, Logic = Logic, PlayerData = PlayerData })
-local NOW = 1_800_000_000
 
 local function simulate(seed: number, tameEvery: number)
 	local rng = Prng.new(seed)
@@ -36,7 +14,7 @@ local function simulate(seed: number, tameEvery: number)
 	local ctx: any = { now = NOW, rng = rng, paintStorm = false, nextUid = function() n += 1; return "u" .. n end }
 	local s: any = Engine.newSession(PlayerData.default(NOW) :: any, 1)
 	local avail = Logic.Rolls.availableRarities(Config.Rarities, Config.Creatures, "Meadow")
-	local out = { firstTame = 0, firstIncome = 0, thirdTame = 0, firstUpgrade = 0, candy = 0 }
+	local out = { firstTame = 0, firstIncome = 0, thirdTame = 0, firstUpgrade = 0, stage2 = 0, stage3 = 0 }
 	local nextTame = 15
 	for sec = 1, 180 do
 		ctx.now = NOW + sec
@@ -55,7 +33,12 @@ local function simulate(seed: number, tameEvery: number)
 				if E.buyUpgrade(s, ctx, u).ok then out.firstUpgrade = sec break end
 			end
 		end
-		if out.candy == 0 and s.data.islands.Candy then out.candy = sec end
+		-- A player who opens each gate the moment they can afford it (the funnel's Stage3Unlocked step).
+		for _, id in { "Meadow_02", "Meadow_03" } do
+			if not s.data.stages[id] and E.unlockStage(s, ctx, id).ok then
+				if id == "Meadow_02" then out.stage2 = sec else out.stage3 = sec end
+			end
+		end
 	end
 	return out
 end
@@ -76,14 +59,16 @@ t.test("first upgrade under 2 minutes for 200 seeded players at a slow 12 s cade
 	t.ok(worst < 120, "slowest first upgrade at " .. worst .. " s")
 end)
 
-t.test("Candy opens by 3 tames: within 2 to 3 minutes even at a very slow 40 s cadence", function()
-	local o = simulate(3, 40)
-	t.ok(o.candy > 0 and o.candy <= 180, "candy at " .. o.candy)
+t.test("Stage3Unlocked (funnel 10): a 12 s cadence player opens Mushroom Hollow inside 3 minutes", function()
+	local o = simulate(3, 12)
+	t.ok(o.stage2 > 0 and o.stage3 > 0, string.format("stage 2 at %d, stage 3 at %d", o.stage2, o.stage3))
+	t.ok(o.stage3 <= 180, "stage 3 at " .. o.stage3)
+	t.ok(o.stage3 >= 3 * 12, "needs 3 tames first")
 end)
 
-t.test("a quick player: 8 s cadence opens Candy well inside 3 minutes", function()
+t.test("a quick player: 8 s cadence opens Mushroom Hollow well inside 3 minutes", function()
 	local o = simulate(4, 8)
-	t.ok(o.candy <= 45, "candy at " .. o.candy)
+	t.ok(o.stage3 > 0 and o.stage3 <= 150, "stage 3 at " .. o.stage3)
 end)
 
 t.test("progression sanity: Crystal gate, pen space and rebirth costs are in sensible ratio", function()
@@ -91,9 +76,7 @@ t.test("progression sanity: Crystal gate, pen space and rebirth costs are in sen
 	local rangeTo4 = 0
 	for lv = 2, 4 do rangeTo4 += C.upgradeCost(Config.UpgradeById.BlasterRange, lv) end
 	t.ok(rangeTo4 < 300, "range 4 costs " .. rangeTo4)
-	local candyIncome = 5 * 3 + 12 * 3 -- a modest Candy pen of 6 low creatures
-	t.ok(1500 / candyIncome < 120, "Crystal coins reachable in under 2 min of candy income")
-	t.ok(C.rebirthCost(Config.Economy, 0) > 40000, "rebirth is after Storm")
+	t.ok(C.rebirthCost(Config.Economy, 0) >= 2e8, "rebirth is after Candy_20")
 end)
 
 return t.finish()

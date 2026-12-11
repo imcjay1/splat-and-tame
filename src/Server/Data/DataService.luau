@@ -8,6 +8,7 @@ local CollectionService = game:GetService("CollectionService")
 local HttpService = game:GetService("HttpService")
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local BadgeService = game:GetService("BadgeService")
 local RunService = game:GetService("RunService")
 local ServerScriptService = game:GetService("ServerScriptService")
 local Workspace = game:GetService("Workspace")
@@ -38,6 +39,8 @@ local Logic = {
 	IndexSets = require(LogicFolder:WaitForChild("IndexSets")),
 	EggShop = require(LogicFolder:WaitForChild("EggShop")),
 	Prng = require(LogicFolder:WaitForChild("Prng")),
+	Gates = require(LogicFolder:WaitForChild("Gates")),
+	PetMath = require(LogicFolder:WaitForChild("PetMath")),
 }
 
 local E = Engine.create({ Config = Config, Logic = Logic, PlayerData = PlayerData })
@@ -146,6 +149,8 @@ end
 -- Emits queued events, notifies and funnel steps. Patches are batched by the Heartbeat loop.
 local function flushQueue(player: Player, s: Session)
 	local q = s.queue
+	-- Attribute for quick reads by World and others (PlayerData.highestStage); setting an equal value is free.
+	player:SetAttribute(World.PlayerAttributes.HighestStage, s.data.highestStage)
 	local events, notifies, funnel = q.events, q.notifies, q.funnel
 	q.events, q.notifies, q.funnel = {}, {}, {}
 	for _, n in notifies do
@@ -163,7 +168,7 @@ local function flushQueue(player: Player, s: Session)
 		end
 	end
 	for _, e in events do
-		if e.name == "IslandUnlocked" or e.name == "Rebirth" or e.name == "EggBought" then
+		if e.name == "IslandUnlocked" or e.name == "StageUnlocked" or e.name == "Rebirth" or e.name == "EggBought" then
 			s.shopDirty = true
 		end
 		local payload = e.payload
@@ -593,7 +598,7 @@ function DataService.isIslandUnlocked(player: Player, islandId: string): boolean
 	return s ~= nil and E.isIslandUnlocked(s, islandId)
 end
 
--- Extra (not in the contract): requirement status for gates and UI. nil if unknown island/no data.
+-- Island status (kept for older callers): unlocked when its <id>_01 stage is; coins = that gate's cost.
 function DataService.getIslandStatus(player: Player, islandId: string): { [string]: any }?
 	local s = loadedSession(player)
 	return if s then E.islandStatus(s, islandId) else nil
@@ -698,6 +703,116 @@ function DataService.markReceipt(player: Player, purchaseId: string): boolean
 	return E.markReceipt(s, makeCtx(), purchaseId)
 end
 
+------------------------------------------------------------------------------- stages and pets (Services.DataService v2)
+local EMPTY_STATUS = { unlocked = false, visited = false, requirementsMet = false, coinCost = 0, missing = {} }
+
+function DataService.getStageStatus(player: Player, stageId: string): { [string]: any }
+	local s = loadedSession(player)
+	local st = if s then E.stageStatus(s, stageId) else nil
+	if not st then
+		return table.clone(EMPTY_STATUS)
+	end
+	return {
+		unlocked = st.unlocked, visited = st.visited, requirementsMet = st.requirementsMet,
+		coinCost = st.coinCost, missing = st.missing,
+	}
+end
+
+-- Same rules as the UnlockStage remote minus the distance check (the remote handler adds it).
+function DataService.unlockStage(player: Player, stageId: string): { [string]: any }
+	return DataService.act(player, function(s, ctx)
+		return E.unlockStage(s, ctx, stageId)
+	end)
+end
+
+-- World calls this on a character's first entry. Besides the grant itself, the runtime sends the TameResult of
+-- a free pod to the client (like ClaimDailyGift) and awards the Roblox badge when Config.Badges has an id.
+function DataService.markStageVisited(player: Player, stageId: string): { [string]: any }
+	local out = DataService.act(player, function(s, ctx)
+		return E.markStageVisited(s, ctx, stageId)
+	end)
+	if out == nil or out.firstVisit ~= true then
+		return { firstVisit = false }
+	end
+	local reward = out.reward
+	if reward.tame then
+		Net.fire("TameResult", player, reward.tame)
+		announceTame(player, reward.tame)
+	end
+	local badge = if reward.badge then Config.BadgeById[reward.badge] else nil
+	if badge and badge.robloxId ~= 0 then
+		task.spawn(function()
+			local ok, err = pcall(BadgeService.AwardBadge, BadgeService, player.UserId, badge.robloxId)
+			if not ok then
+				warn("DataService: badge " .. badge.id .. " not awarded: " .. tostring(err))
+			end
+		end)
+	end
+	return { firstVisit = true, reward = reward }
+end
+
+function DataService.setCurrentStage(player: Player, stageId: string?)
+	local s = loadedSession(player)
+	if s then
+		DataService.act(player, function(sess)
+			E.setCurrentStage(sess, stageId)
+		end)
+	end
+end
+
+function DataService.claimChest(player: Player, stageId: string): { [string]: any }
+	return DataService.act(player, function(s, ctx)
+		return E.claimChest(s, ctx, stageId)
+	end)
+end
+
+function DataService.buyStageEgg(player: Player, stageId: string): { [string]: any }
+	return DataService.act(player, function(s, ctx)
+		return E.buyStageEgg(s, ctx, stageId)
+	end)
+end
+
+function DataService.setPetEquipped(player: Player, uids: { string }): { [string]: any }
+	return DataService.act(player, function(s, ctx)
+		return E.setPetEquipped(s, ctx, uids)
+	end)
+end
+
+-- Returns the level-ups [{ uid, level }] (an extra over the contract) so Pets can emit PetLevelUp.
+function DataService.addPetXp(player: Player, amount: number): { { [string]: any } }
+	local ups = DataService.act(player, function(s, ctx)
+		return E.addPetXp(s, ctx, amount)
+	end)
+	return if ups ~= nil and ups.ok == nil then ups else {}
+end
+
+function DataService.markAlphaTamed(player: Player, stageId: string)
+	if loadedSession(player) then
+		DataService.act(player, function(s)
+			E.markAlphaTamed(s, stageId)
+		end)
+	end
+end
+
+function DataService.isAlphaTamed(player: Player, stageId: string): boolean
+	local s = loadedSession(player)
+	return s ~= nil and E.isAlphaTamed(s, stageId)
+end
+
+function DataService.setPetBuffs(player: Player, buffs: { [string]: number })
+	local s = loadedSession(player)
+	if s then
+		DataService.act(player, function(sess)
+			E.setPetBuffs(sess, buffs)
+		end)
+	end
+end
+
+function DataService.getPetBuffs(player: Player): { [string]: number }
+	local s = loadedSession(player)
+	return if s then E.getPetBuffs(s) else { Paint = 0, Coins = 0, Luck = 0, Speed = 0, Reach = 0 }
+end
+
 -- The caller (usually Analytics) logs the step itself, so it is not re-logged here.
 function DataService.setFunnelStep(player: Player, step: number): boolean
 	local s = loadedSession(player)
@@ -736,13 +851,14 @@ function DataService.devReset(player: Player)
 	end)
 end
 
-function DataService.devUnlock(player: Player, islandId: string): boolean
+-- target: a StageId (opens every stage up to it) or an IslandId (up to that island's stage 1).
+function DataService.devUnlock(player: Player, target: string): boolean
 	if not RunService:IsStudio() then
 		return false
 	end
 	local okUnlock = false
 	DataService.act(player, function(s)
-		okUnlock = E.devUnlock(s, islandId)
+		okUnlock = E.devUnlock(s, target)
 		s.shopDirty = true
 	end)
 	return okUnlock
@@ -769,6 +885,9 @@ function DataService.devState(player: Player): { [string]: any }?
 		penCount = #s.data.pen,
 		penCapacity = E.penCapacity(s),
 		islands = islands,
+		highestStage = s.data.highestStage,
+		lastStage = s.data.lastStage,
+		petSlots = s.data.pets.slots,
 		upgrades = table.clone(s.data.upgrades),
 		funnelStep = s.data.funnelStep,
 		rebirths = s.data.rebirths,

@@ -44,7 +44,7 @@ local Economy = {
 	},
 
 	-- Alpha: reserved creature on stages 10 and 20 of each island, first entry only
-	alpha = { scale = 1.6, hitsMultiplier = 3 },
+	alpha = { scale = 1.6, hitsMultiplier = 3, respawnSeconds = 45 }, -- respawnSeconds: a lost Alpha comes back after this long
 
 	-- Luck: all sources multiply together, then cap
 	luck = {

@@ -2,8 +2,7 @@
 -- Island travel, server-authoritative. Parts tagged "IslandGate" carry an IslandId attribute (the
 -- destination). Touching one moves the character to that island's ArrivalPoint if the island is
 -- unlocked; "Home" returns the player to their own plot Spawn. Otherwise a toast key explains why:
---   IslandUnlockOffer { islandId, coins }  requirements met, coins needed (use UnlockIsland)
---   IslandLocked      { islandId, tames?, blasterRangeLevel? }  requirements not met
+--   IslandLocked      { islandId }  the island's stage 1 gate is still shut (UnlockStage opens it)
 
 local CollectionService = game:GetService("CollectionService")
 local Players = game:GetService("Players")
@@ -80,17 +79,12 @@ local function onGateTouched(gate: Instance, hit: BasePart)
 		end
 		moveTo(player, target)
 	else
+		-- Islands open by walking to their stage 1 gate (UnlockStage), so there is no coin offer here any more.
 		local st = DataService.getIslandStatus(player, islandId)
 		if not st then
 			return
 		end
-		if st.requirementsMet then
-			Net.fire("Notify", player, "IslandUnlockOffer", { islandId = islandId, coins = st.coins })
-		else
-			Net.fire("Notify", player, "IslandLocked", {
-				islandId = islandId, tames = st.tames, blasterRangeLevel = st.blasterRangeLevel,
-			})
-		end
+		Net.fire("Notify", player, "IslandLocked", { islandId = islandId })
 	end
 end
 
