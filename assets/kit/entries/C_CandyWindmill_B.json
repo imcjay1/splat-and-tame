@@ -1,0 +1,278 @@
+{
+  "name": "C_CandyWindmill_B",
+  "kitId": "C_CandyWindmill_B",
+  "def": "tools/voxel/defs/candy/C_CandyWindmill.py",
+  "variant": "B",
+  "group": "candy",
+  "category": "building",
+  "example": false,
+  "tier": "S",
+  "texture": "unique",
+  "textureReason": "area atlas costs over 1.5x the triangles",
+  "sharedTris": 4230,
+  "tags": [
+    "candy",
+    "setpiece",
+    "tall",
+    "solid",
+    "windmill"
+  ],
+  "solid": true,
+  "island": "candy",
+  "palettes": [
+    "candy_a",
+    "candy_ab",
+    "candy_b",
+    "candy_bb",
+    "candy_c",
+    "candy_cb",
+    "candy_d",
+    "candy_db",
+    "candy_e",
+    "candy_eb"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    36,
+    52,
+    36
+  ],
+  "span": 52,
+  "footprintStuds": [
+    18.0,
+    26.0,
+    18.0
+  ],
+  "meshSizeStuds": [
+    16.0,
+    26.0,
+    16.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -13.0,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 2256,
+  "budget": 6000,
+  "overBudget": false,
+  "voxelCount": 16576,
+  "roles": [
+    "choc",
+    "cloth.shade",
+    "gold",
+    "gold.light",
+    "leaf",
+    "leaf_alt",
+    "roof",
+    "roof.light",
+    "trim",
+    "trim.shade"
+  ],
+  "atlas": {
+    "width": 512,
+    "height": 512,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "C_CandyWindmill_B",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 2256,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        16.0,
+        26.0,
+        16.0
+      ],
+      "centre": [
+        0.0,
+        13.0,
+        0.0
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [
+    {
+      "c": [
+        -1.0,
+        2.0,
+        1.0
+      ],
+      "s": [
+        16.0,
+        4.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        -1.0,
+        2.0,
+        -5.0
+      ],
+      "s": [
+        8.0,
+        4.0,
+        8.0
+      ]
+    },
+    {
+      "c": [
+        1.0,
+        2.0,
+        5.0
+      ],
+      "s": [
+        12.0,
+        4.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        5.0,
+        4.0,
+        -3.0
+      ],
+      "s": [
+        4.0,
+        8.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        -1.0,
+        6.0,
+        1.0
+      ],
+      "s": [
+        8.0,
+        4.0,
+        12.0
+      ]
+    },
+    {
+      "c": [
+        5.0,
+        8.0,
+        1.0
+      ],
+      "s": [
+        4.0,
+        8.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        -1.0,
+        14.0,
+        -1.0
+      ],
+      "s": [
+        8.0,
+        12.0,
+        8.0
+      ]
+    },
+    {
+      "c": [
+        1.0,
+        10.0,
+        5.0
+      ],
+      "s": [
+        4.0,
+        4.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        -1.0,
+        22.0,
+        1.0
+      ],
+      "s": [
+        8.0,
+        4.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        1.0,
+        22.0,
+        -3.0
+      ],
+      "s": [
+        4.0,
+        4.0,
+        4.0
+      ]
+    }
+  ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
+  "geometryHash": "3444ab891281b38a",
+  "glbHash": "a29166a51c3e689c",
+  "textureHash": {
+    "candy_a": "ff2ce599386bd092",
+    "candy_ab": "041bed6e40ab0545",
+    "candy_b": "62a8d6ae8498fbb0",
+    "candy_bb": "8fc5bc88fe10391b",
+    "candy_c": "1eec13b7c683ccac",
+    "candy_cb": "6b7156f2bae27b37",
+    "candy_d": "d874c1648fa06752",
+    "candy_db": "7116dc7c3e5ae064",
+    "candy_e": "1d2345fbf5d2b2a4",
+    "candy_eb": "d23672062b2784e9"
+  },
+  "spec": {},
+  "sockets": {
+    "sailHub": {
+      "studs": [
+        0,
+        15,
+        -8.5
+      ],
+      "note": "spin C_CandyWindmill_Sails about its own hub (axis Z) here"
+    }
+  },
+  "files": {
+    "glb": "assets/kit/meshes/C_CandyWindmill_B.glb",
+    "texture:candy_a": "assets/kit/textures/C_CandyWindmill_B__candy_a.png",
+    "texture:candy_ab": "assets/kit/textures/C_CandyWindmill_B__candy_ab.png",
+    "texture:candy_b": "assets/kit/textures/C_CandyWindmill_B__candy_b.png",
+    "texture:candy_bb": "assets/kit/textures/C_CandyWindmill_B__candy_bb.png",
+    "texture:candy_c": "assets/kit/textures/C_CandyWindmill_B__candy_c.png",
+    "texture:candy_cb": "assets/kit/textures/C_CandyWindmill_B__candy_cb.png",
+    "texture:candy_d": "assets/kit/textures/C_CandyWindmill_B__candy_d.png",
+    "texture:candy_db": "assets/kit/textures/C_CandyWindmill_B__candy_db.png",
+    "texture:candy_e": "assets/kit/textures/C_CandyWindmill_B__candy_e.png",
+    "texture:candy_eb": "assets/kit/textures/C_CandyWindmill_B__candy_eb.png",
+    "preview:candy_a": "assets/kit/previews/C_CandyWindmill_B__candy_a.png",
+    "preview:candy_ab": "assets/kit/previews/C_CandyWindmill_B__candy_ab.png",
+    "preview:candy_b": "assets/kit/previews/C_CandyWindmill_B__candy_b.png",
+    "preview:candy_bb": "assets/kit/previews/C_CandyWindmill_B__candy_bb.png",
+    "preview:candy_c": "assets/kit/previews/C_CandyWindmill_B__candy_c.png",
+    "preview:candy_cb": "assets/kit/previews/C_CandyWindmill_B__candy_cb.png",
+    "preview:candy_d": "assets/kit/previews/C_CandyWindmill_B__candy_d.png",
+    "preview:candy_db": "assets/kit/previews/C_CandyWindmill_B__candy_db.png",
+    "preview:candy_e": "assets/kit/previews/C_CandyWindmill_B__candy_e.png",
+    "preview:candy_eb": "assets/kit/previews/C_CandyWindmill_B__candy_eb.png"
+  },
+  "timings": {
+    "build": 0.025,
+    "mesh": 0.052,
+    "bake": 1.9,
+    "render": 7.835
+  }
+}

@@ -1,0 +1,151 @@
+{
+  "name": "C_CupcakeTower_C",
+  "kitId": "C_CupcakeTower_C",
+  "def": "tools/voxel/defs/candy/C_CupcakeTower.py",
+  "variant": "C",
+  "group": "candy",
+  "category": "building",
+  "example": false,
+  "tier": "S",
+  "texture": "shared",
+  "textureReason": "default",
+  "sharedTris": 5866,
+  "tags": [
+    "candy",
+    "setpiece",
+    "tall",
+    "solid"
+  ],
+  "solid": true,
+  "island": "candy",
+  "palettes": [
+    "candy_a",
+    "candy_ab",
+    "candy_b",
+    "candy_bb",
+    "candy_c",
+    "candy_cb",
+    "candy_d",
+    "candy_db",
+    "candy_e",
+    "candy_eb"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    36,
+    68,
+    36
+  ],
+  "span": 68,
+  "footprintStuds": [
+    18.0,
+    34.0,
+    18.0
+  ],
+  "meshSizeStuds": [
+    16.0,
+    31.0,
+    16.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -15.5,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 5866,
+  "budget": 6000,
+  "overBudget": false,
+  "voxelCount": 18236,
+  "roles": [
+    "berry",
+    "choc",
+    "choc.light",
+    "choc.light.light",
+    "cloth.shade",
+    "leaf",
+    "leaf_alt",
+    "roof",
+    "trim",
+    "trim.shade"
+  ],
+  "atlas": {
+    "width": 1024,
+    "height": 1024,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "C_CupcakeTower_C",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 5866,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        16.0,
+        31.0,
+        16.0
+      ],
+      "centre": [
+        0.0,
+        15.5,
+        0.0
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [
+    {
+      "c": [
+        -1.0,
+        4.0,
+        -1.0
+      ],
+      "s": [
+        16.0,
+        8.0,
+        16.0
+      ]
+    },
+    {
+      "c": [
+        3.0,
+        12.0,
+        3.0
+      ],
+      "s": [
+        8.0,
+        8.0,
+        8.0
+      ]
+    }
+  ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
+  "geometryHash": "6c8379e6436c62c2",
+  "glbHash": "51eb7883b50f7c08",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/C_CupcakeTower_C.glb",
+    "preview:candy_a": "assets/kit/previews/C_CupcakeTower_C__candy_a.png",
+    "preview:candy_ab": "assets/kit/previews/C_CupcakeTower_C__candy_ab.png",
+    "preview:candy_b": "assets/kit/previews/C_CupcakeTower_C__candy_b.png",
+    "preview:candy_bb": "assets/kit/previews/C_CupcakeTower_C__candy_bb.png",
+    "preview:candy_c": "assets/kit/previews/C_CupcakeTower_C__candy_c.png",
+    "preview:candy_cb": "assets/kit/previews/C_CupcakeTower_C__candy_cb.png",
+    "preview:candy_d": "assets/kit/previews/C_CupcakeTower_C__candy_d.png",
+    "preview:candy_db": "assets/kit/previews/C_CupcakeTower_C__candy_db.png",
+    "preview:candy_e": "assets/kit/previews/C_CupcakeTower_C__candy_e.png",
+    "preview:candy_eb": "assets/kit/previews/C_CupcakeTower_C__candy_eb.png"
+  },
+  "timings": {
+    "build": 0.037,
+    "mesh": 0.041,
+    "bake": 0.0,
+    "render": 6.855
+  }
+}

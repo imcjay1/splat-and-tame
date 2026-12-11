@@ -1,7 +1,7 @@
 {
   "name": "C_CupcakeHouse_Treat_B",
   "kitId": "C_CupcakeHouse_Treat_B",
-  "def": "tools/voxel/defs/candy/CupcakeHouse.py",
+  "def": "tools/voxel/defs/candy/C_CupcakeHouse.py",
   "variant": "Treat_B",
   "group": "candy",
   "category": "building",
@@ -131,13 +131,23 @@
   "spec": {},
   "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/C_CupcakeHouse_Treat_B.glb"
+    "glb": "assets/kit/meshes/C_CupcakeHouse_Treat_B.glb",
+    "preview:candy_a": "assets/kit/previews/C_CupcakeHouse_Treat_B__candy_a.png",
+    "preview:candy_ab": "assets/kit/previews/C_CupcakeHouse_Treat_B__candy_ab.png",
+    "preview:candy_b": "assets/kit/previews/C_CupcakeHouse_Treat_B__candy_b.png",
+    "preview:candy_bb": "assets/kit/previews/C_CupcakeHouse_Treat_B__candy_bb.png",
+    "preview:candy_c": "assets/kit/previews/C_CupcakeHouse_Treat_B__candy_c.png",
+    "preview:candy_cb": "assets/kit/previews/C_CupcakeHouse_Treat_B__candy_cb.png",
+    "preview:candy_d": "assets/kit/previews/C_CupcakeHouse_Treat_B__candy_d.png",
+    "preview:candy_db": "assets/kit/previews/C_CupcakeHouse_Treat_B__candy_db.png",
+    "preview:candy_e": "assets/kit/previews/C_CupcakeHouse_Treat_B__candy_e.png",
+    "preview:candy_eb": "assets/kit/previews/C_CupcakeHouse_Treat_B__candy_eb.png"
   },
   "timings": {
     "build": 0.002,
-    "mesh": 0.006,
+    "mesh": 0.013,
     "bake": 0.0,
-    "render": 0.0
+    "render": 3.924
   },
   "roblox": {
     "model": null,

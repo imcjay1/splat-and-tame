@@ -1,7 +1,7 @@
 {
   "name": "C_LemonadeFountain_A",
   "kitId": "C_LemonadeFountain_A",
-  "def": "tools/voxel/defs/candy/LemonadeFountain.py",
+  "def": "tools/voxel/defs/candy/C_LemonadeFountain.py",
   "variant": "A",
   "group": "candy",
   "category": "building",
@@ -257,13 +257,23 @@
   "spec": {},
   "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/C_LemonadeFountain_A.glb"
+    "glb": "assets/kit/meshes/C_LemonadeFountain_A.glb",
+    "preview:candy_a": "assets/kit/previews/C_LemonadeFountain_A__candy_a.png",
+    "preview:candy_ab": "assets/kit/previews/C_LemonadeFountain_A__candy_ab.png",
+    "preview:candy_b": "assets/kit/previews/C_LemonadeFountain_A__candy_b.png",
+    "preview:candy_bb": "assets/kit/previews/C_LemonadeFountain_A__candy_bb.png",
+    "preview:candy_c": "assets/kit/previews/C_LemonadeFountain_A__candy_c.png",
+    "preview:candy_cb": "assets/kit/previews/C_LemonadeFountain_A__candy_cb.png",
+    "preview:candy_d": "assets/kit/previews/C_LemonadeFountain_A__candy_d.png",
+    "preview:candy_db": "assets/kit/previews/C_LemonadeFountain_A__candy_db.png",
+    "preview:candy_e": "assets/kit/previews/C_LemonadeFountain_A__candy_e.png",
+    "preview:candy_eb": "assets/kit/previews/C_LemonadeFountain_A__candy_eb.png"
   },
   "timings": {
-    "build": 0.016,
-    "mesh": 0.029,
+    "build": 0.062,
+    "mesh": 0.159,
     "bake": 0.0,
-    "render": 0.0
+    "render": 16.446
   },
   "roblox": {
     "model": null,

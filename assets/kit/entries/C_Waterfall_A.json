@@ -1,0 +1,242 @@
+{
+  "name": "C_Waterfall_A",
+  "kitId": "C_Waterfall_A",
+  "def": "tools/voxel/defs/candy/C_Waterfall.py",
+  "variant": "A",
+  "group": "candy",
+  "category": "building",
+  "example": false,
+  "tier": "S",
+  "texture": "shared",
+  "textureReason": "default",
+  "sharedTris": 894,
+  "tags": [
+    "candy",
+    "water",
+    "setpiece"
+  ],
+  "solid": false,
+  "island": "candy",
+  "palettes": [
+    "candy_a",
+    "candy_ab",
+    "candy_b",
+    "candy_bb",
+    "candy_c",
+    "candy_cb",
+    "candy_d",
+    "candy_db",
+    "candy_e",
+    "candy_eb"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    32,
+    24,
+    32
+  ],
+  "span": 32,
+  "footprintStuds": [
+    16.0,
+    12.0,
+    16.0
+  ],
+  "meshSizeStuds": [
+    16.0,
+    6.0,
+    16.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -3.0,
+    -0.0
+  ],
+  "groundY": 6.0,
+  "closedSides": [
+    "-x",
+    "+x",
+    "+z"
+  ],
+  "tris": 894,
+  "budget": 2400,
+  "overBudget": false,
+  "voxelCount": 8634,
+  "roles": [
+    "grass",
+    "grass.light",
+    "soil",
+    "soil.shade",
+    "trim",
+    "trim.light",
+    "water"
+  ],
+  "atlas": {
+    "width": 1024,
+    "height": 1024,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "C_Waterfall_A",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 802,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        16.0,
+        6.0,
+        16.0
+      ],
+      "centre": [
+        0.0,
+        3.0,
+        0.0
+      ],
+      "colour": null
+    },
+    {
+      "name": "C_Waterfall_A_Water",
+      "material": "Glass",
+      "textured": true,
+      "tris": 92,
+      "transparency": 0.35,
+      "role": "water",
+      "size": [
+        13.0,
+        4.5,
+        16.0
+      ],
+      "centre": [
+        0.0,
+        3.25,
+        0.0
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [
+    {
+      "c": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "s": [
+        16.0,
+        2.0,
+        16.0
+      ]
+    },
+    {
+      "c": [
+        -7.0,
+        3.0,
+        0.0
+      ],
+      "s": [
+        2.0,
+        2.0,
+        16.0
+      ]
+    },
+    {
+      "c": [
+        1.0,
+        4.0,
+        4.0
+      ],
+      "s": [
+        14.0,
+        4.0,
+        8.0
+      ]
+    },
+    {
+      "c": [
+        -2.0,
+        3.0,
+        -2.0
+      ],
+      "s": [
+        4.0,
+        2.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        2.0,
+        3.0,
+        -1.0
+      ],
+      "s": [
+        4.0,
+        2.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        7.0,
+        3.0,
+        -4.0
+      ],
+      "s": [
+        2.0,
+        2.0,
+        8.0
+      ]
+    },
+    {
+      "c": [
+        -7.0,
+        5.0,
+        4.0
+      ],
+      "s": [
+        2.0,
+        2.0,
+        8.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        5.0,
+        -1.0
+      ],
+      "s": [
+        4.0,
+        2.0,
+        2.0
+      ]
+    }
+  ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
+  "geometryHash": "27a22e083c6c5e85",
+  "glbHash": "16bcd009147d9e41",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/C_Waterfall_A.glb",
+    "preview:candy_a": "assets/kit/previews/C_Waterfall_A__candy_a.png",
+    "preview:candy_ab": "assets/kit/previews/C_Waterfall_A__candy_ab.png",
+    "preview:candy_b": "assets/kit/previews/C_Waterfall_A__candy_b.png",
+    "preview:candy_bb": "assets/kit/previews/C_Waterfall_A__candy_bb.png",
+    "preview:candy_c": "assets/kit/previews/C_Waterfall_A__candy_c.png",
+    "preview:candy_cb": "assets/kit/previews/C_Waterfall_A__candy_cb.png",
+    "preview:candy_d": "assets/kit/previews/C_Waterfall_A__candy_d.png",
+    "preview:candy_db": "assets/kit/previews/C_Waterfall_A__candy_db.png",
+    "preview:candy_e": "assets/kit/previews/C_Waterfall_A__candy_e.png",
+    "preview:candy_eb": "assets/kit/previews/C_Waterfall_A__candy_eb.png"
+  },
+  "timings": {
+    "build": 0.006,
+    "mesh": 0.091,
+    "bake": 0.0,
+    "render": 15.446
+  }
+}

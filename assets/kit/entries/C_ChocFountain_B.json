@@ -1,0 +1,198 @@
+{
+  "name": "C_ChocFountain_B",
+  "kitId": "C_ChocFountain_B",
+  "def": "tools/voxel/defs/candy/C_ChocFountain.py",
+  "variant": "B",
+  "group": "candy",
+  "category": "building",
+  "example": false,
+  "tier": "S",
+  "texture": "shared",
+  "textureReason": "default",
+  "sharedTris": 3002,
+  "tags": [
+    "candy",
+    "setpiece",
+    "tall",
+    "solid"
+  ],
+  "solid": true,
+  "island": "candy",
+  "palettes": [
+    "candy_a",
+    "candy_ab",
+    "candy_b",
+    "candy_bb",
+    "candy_c",
+    "candy_cb",
+    "candy_d",
+    "candy_db",
+    "candy_e",
+    "candy_eb"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    40,
+    66,
+    40
+  ],
+  "span": 66,
+  "footprintStuds": [
+    20.0,
+    33.0,
+    20.0
+  ],
+  "meshSizeStuds": [
+    20.0,
+    32.5,
+    19.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -16.25,
+    0.5
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 3002,
+  "budget": 6000,
+  "overBudget": false,
+  "voxelCount": 9066,
+  "roles": [
+    "berry",
+    "cloth.shade",
+    "gold",
+    "gold.light",
+    "leaf",
+    "leaf_alt",
+    "orange",
+    "roof",
+    "trim"
+  ],
+  "atlas": {
+    "width": 1024,
+    "height": 1024,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "C_ChocFountain_B",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 3002,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        20.0,
+        32.5,
+        19.0
+      ],
+      "centre": [
+        0.0,
+        16.25,
+        -0.5
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [
+    {
+      "c": [
+        0.0,
+        2.0,
+        -2.0
+      ],
+      "s": [
+        20.0,
+        4.0,
+        8.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        2.0,
+        -8.0
+      ],
+      "s": [
+        12.0,
+        4.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        2.0,
+        4.0
+      ],
+      "s": [
+        12.0,
+        4.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        2.0,
+        8.0
+      ],
+      "s": [
+        4.0,
+        4.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        14.0,
+        0.0
+      ],
+      "s": [
+        4.0,
+        20.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        30.0,
+        0.0
+      ],
+      "s": [
+        4.0,
+        4.0,
+        4.0
+      ]
+    }
+  ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
+  "geometryHash": "dceae2838b92817a",
+  "glbHash": "003c61151593bbe6",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/C_ChocFountain_B.glb",
+    "preview:candy_a": "assets/kit/previews/C_ChocFountain_B__candy_a.png",
+    "preview:candy_ab": "assets/kit/previews/C_ChocFountain_B__candy_ab.png",
+    "preview:candy_b": "assets/kit/previews/C_ChocFountain_B__candy_b.png",
+    "preview:candy_bb": "assets/kit/previews/C_ChocFountain_B__candy_bb.png",
+    "preview:candy_c": "assets/kit/previews/C_ChocFountain_B__candy_c.png",
+    "preview:candy_cb": "assets/kit/previews/C_ChocFountain_B__candy_cb.png",
+    "preview:candy_d": "assets/kit/previews/C_ChocFountain_B__candy_d.png",
+    "preview:candy_db": "assets/kit/previews/C_ChocFountain_B__candy_db.png",
+    "preview:candy_e": "assets/kit/previews/C_ChocFountain_B__candy_e.png",
+    "preview:candy_eb": "assets/kit/previews/C_ChocFountain_B__candy_eb.png"
+  },
+  "timings": {
+    "build": 0.058,
+    "mesh": 0.065,
+    "bake": 0.868,
+    "render": 5.473
+  }
+}

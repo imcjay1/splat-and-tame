@@ -1,0 +1,160 @@
+{
+  "name": "C_LicoriceBridge_16_C",
+  "kitId": "C_LicoriceBridge_16_C",
+  "def": "tools/voxel/defs/candy/C_LicoriceBridge_16.py",
+  "variant": "C",
+  "group": "candy",
+  "category": "prop",
+  "example": false,
+  "tier": "S",
+  "texture": "unique",
+  "textureReason": "area atlas costs over 1.5x the triangles",
+  "sharedTris": 1340,
+  "tags": [
+    "candy",
+    "bridge",
+    "walkable",
+    "floating"
+  ],
+  "solid": false,
+  "island": "candy",
+  "palettes": [
+    "candy_a",
+    "candy_ab",
+    "candy_b",
+    "candy_bb",
+    "candy_c",
+    "candy_cb",
+    "candy_d",
+    "candy_db",
+    "candy_e",
+    "candy_eb"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    32,
+    14,
+    16
+  ],
+  "span": 32,
+  "footprintStuds": [
+    16.0,
+    7.0,
+    8.0
+  ],
+  "meshSizeStuds": [
+    16.0,
+    5.0,
+    8.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -3.5,
+    -0.0
+  ],
+  "groundY": 2.0,
+  "closedSides": [],
+  "tris": 448,
+  "budget": 1400,
+  "overBudget": false,
+  "voxelCount": 966,
+  "roles": [
+    "cloth.shade",
+    "cloth.shade.light",
+    "gold.light",
+    "leaf",
+    "trim"
+  ],
+  "atlas": {
+    "width": 512,
+    "height": 256,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "C_LicoriceBridge_16_C",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 448,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        16.0,
+        5.0,
+        8.0
+      ],
+      "centre": [
+        0.0,
+        3.5,
+        0.0
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [
+    {
+      "c": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "s": [
+        16.0,
+        2.0,
+        8.0
+      ]
+    }
+  ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
+  "geometryHash": "727d5881b0faecc6",
+  "glbHash": "4f840a8e54d01f69",
+  "textureHash": {
+    "candy_a": "9e91a00d439311b5",
+    "candy_ab": "5016b7eda530fdec",
+    "candy_b": "70cad142abb32023",
+    "candy_bb": "4d18ee4cc489306c",
+    "candy_c": "6d55b96f1aeb614a",
+    "candy_cb": "05dea380199c8795",
+    "candy_d": "04c7963f0d4d11e8",
+    "candy_db": "288780d1360543b0",
+    "candy_e": "1e5386fa439a02f2",
+    "candy_eb": "a8d85c59341eb4c1"
+  },
+  "spec": {},
+  "sockets": {
+    "deckTopStuds": 2,
+    "lengthStuds": 16,
+    "widthStuds": 8,
+    "joint": "x faces, whole post across the joint"
+  },
+  "files": {
+    "glb": "assets/kit/meshes/C_LicoriceBridge_16_C.glb",
+    "texture:candy_a": "assets/kit/textures/C_LicoriceBridge_16_C__candy_a.png",
+    "texture:candy_ab": "assets/kit/textures/C_LicoriceBridge_16_C__candy_ab.png",
+    "texture:candy_b": "assets/kit/textures/C_LicoriceBridge_16_C__candy_b.png",
+    "texture:candy_bb": "assets/kit/textures/C_LicoriceBridge_16_C__candy_bb.png",
+    "texture:candy_c": "assets/kit/textures/C_LicoriceBridge_16_C__candy_c.png",
+    "texture:candy_cb": "assets/kit/textures/C_LicoriceBridge_16_C__candy_cb.png",
+    "texture:candy_d": "assets/kit/textures/C_LicoriceBridge_16_C__candy_d.png",
+    "texture:candy_db": "assets/kit/textures/C_LicoriceBridge_16_C__candy_db.png",
+    "texture:candy_e": "assets/kit/textures/C_LicoriceBridge_16_C__candy_e.png",
+    "texture:candy_eb": "assets/kit/textures/C_LicoriceBridge_16_C__candy_eb.png",
+    "preview:candy_a": "assets/kit/previews/C_LicoriceBridge_16_C__candy_a.png",
+    "preview:candy_ab": "assets/kit/previews/C_LicoriceBridge_16_C__candy_ab.png",
+    "preview:candy_b": "assets/kit/previews/C_LicoriceBridge_16_C__candy_b.png",
+    "preview:candy_bb": "assets/kit/previews/C_LicoriceBridge_16_C__candy_bb.png",
+    "preview:candy_c": "assets/kit/previews/C_LicoriceBridge_16_C__candy_c.png",
+    "preview:candy_cb": "assets/kit/previews/C_LicoriceBridge_16_C__candy_cb.png",
+    "preview:candy_d": "assets/kit/previews/C_LicoriceBridge_16_C__candy_d.png",
+    "preview:candy_db": "assets/kit/previews/C_LicoriceBridge_16_C__candy_db.png",
+    "preview:candy_e": "assets/kit/previews/C_LicoriceBridge_16_C__candy_e.png",
+    "preview:candy_eb": "assets/kit/previews/C_LicoriceBridge_16_C__candy_eb.png"
+  },
+  "timings": {
+    "build": 0.022,
+    "mesh": 0.016,
+    "bake": 0.663,
+    "render": 6.604
+  }
+}

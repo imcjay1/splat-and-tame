@@ -1,0 +1,201 @@
+{
+  "name": "C_DonutStack_C",
+  "kitId": "C_DonutStack_C",
+  "def": "tools/voxel/defs/candy/C_DonutStack.py",
+  "variant": "C",
+  "group": "candy",
+  "category": "building",
+  "example": false,
+  "tier": "S",
+  "texture": "unique",
+  "textureReason": "over budget with the area atlas",
+  "sharedTris": 7444,
+  "tags": [
+    "candy",
+    "setpiece",
+    "tall",
+    "solid"
+  ],
+  "solid": true,
+  "island": "candy",
+  "palettes": [
+    "candy_a",
+    "candy_ab",
+    "candy_b",
+    "candy_bb",
+    "candy_c",
+    "candy_cb",
+    "candy_d",
+    "candy_db",
+    "candy_e",
+    "candy_eb"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    40,
+    64,
+    40
+  ],
+  "span": 64,
+  "footprintStuds": [
+    20.0,
+    32.0,
+    20.0
+  ],
+  "meshSizeStuds": [
+    20.0,
+    24.5,
+    20.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -12.25,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 3872,
+  "budget": 6000,
+  "overBudget": false,
+  "voxelCount": 31465,
+  "roles": [
+    "berry",
+    "choc",
+    "choc.light",
+    "choc.light.light",
+    "cloth.shade",
+    "cloth.shade.light",
+    "leaf",
+    "leaf.light",
+    "leaf_alt",
+    "leaf_alt.light",
+    "roof",
+    "roof.light",
+    "soil",
+    "soil.shade",
+    "trim"
+  ],
+  "atlas": {
+    "width": 1024,
+    "height": 512,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "C_DonutStack_C",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 3872,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        20.0,
+        24.5,
+        20.0
+      ],
+      "centre": [
+        0.0,
+        12.25,
+        0.0
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [
+    {
+      "c": [
+        -2.0,
+        8.0,
+        -2.0
+      ],
+      "s": [
+        16.0,
+        16.0,
+        16.0
+      ]
+    },
+    {
+      "c": [
+        2.0,
+        4.0,
+        8.0
+      ],
+      "s": [
+        8.0,
+        8.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        8.0,
+        4.0,
+        2.0
+      ],
+      "s": [
+        4.0,
+        8.0,
+        8.0
+      ]
+    },
+    {
+      "c": [
+        2.0,
+        20.0,
+        2.0
+      ],
+      "s": [
+        8.0,
+        8.0,
+        8.0
+      ]
+    }
+  ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
+  "geometryHash": "8cee30d607fd92dd",
+  "glbHash": "8c9c17aee55ea62d",
+  "textureHash": {
+    "candy_a": "39bdf24be3c42111",
+    "candy_ab": "c238218c1f1e71d9",
+    "candy_b": "32f574b6352cf561",
+    "candy_bb": "4560a2ed72fd1035",
+    "candy_c": "0d6a3b05c701636d",
+    "candy_cb": "f32f3e023296f486",
+    "candy_d": "66b38658e4e056a1",
+    "candy_db": "2c512b7ea3dfc649",
+    "candy_e": "3aca44e161ba71f4",
+    "candy_eb": "c2c01706286b69f1"
+  },
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/C_DonutStack_C.glb",
+    "texture:candy_a": "assets/kit/textures/C_DonutStack_C__candy_a.png",
+    "texture:candy_ab": "assets/kit/textures/C_DonutStack_C__candy_ab.png",
+    "texture:candy_b": "assets/kit/textures/C_DonutStack_C__candy_b.png",
+    "texture:candy_bb": "assets/kit/textures/C_DonutStack_C__candy_bb.png",
+    "texture:candy_c": "assets/kit/textures/C_DonutStack_C__candy_c.png",
+    "texture:candy_cb": "assets/kit/textures/C_DonutStack_C__candy_cb.png",
+    "texture:candy_d": "assets/kit/textures/C_DonutStack_C__candy_d.png",
+    "texture:candy_db": "assets/kit/textures/C_DonutStack_C__candy_db.png",
+    "texture:candy_e": "assets/kit/textures/C_DonutStack_C__candy_e.png",
+    "texture:candy_eb": "assets/kit/textures/C_DonutStack_C__candy_eb.png",
+    "preview:candy_a": "assets/kit/previews/C_DonutStack_C__candy_a.png",
+    "preview:candy_ab": "assets/kit/previews/C_DonutStack_C__candy_ab.png",
+    "preview:candy_b": "assets/kit/previews/C_DonutStack_C__candy_b.png",
+    "preview:candy_bb": "assets/kit/previews/C_DonutStack_C__candy_bb.png",
+    "preview:candy_c": "assets/kit/previews/C_DonutStack_C__candy_c.png",
+    "preview:candy_cb": "assets/kit/previews/C_DonutStack_C__candy_cb.png",
+    "preview:candy_d": "assets/kit/previews/C_DonutStack_C__candy_d.png",
+    "preview:candy_db": "assets/kit/previews/C_DonutStack_C__candy_db.png",
+    "preview:candy_e": "assets/kit/previews/C_DonutStack_C__candy_e.png",
+    "preview:candy_eb": "assets/kit/previews/C_DonutStack_C__candy_eb.png"
+  },
+  "timings": {
+    "build": 0.073,
+    "mesh": 0.047,
+    "bake": 2.411,
+    "render": 7.463
+  }
+}

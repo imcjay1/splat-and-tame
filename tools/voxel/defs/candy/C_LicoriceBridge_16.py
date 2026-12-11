@@ -12,7 +12,7 @@ LOOK = {"A": dict(rope=[LIC, "grass.dark"], post=["grass", CREAM], deck=WAFER),
 META = {
     "name": "C_LicoriceBridge_16",
     "category": "prop",
-    "tags": ["candy", "bridge", "walkable"],
+    "tags": ["candy", "bridge", "walkable", "floating"],
     "island": "candy",
     "size": (32, 14, 16), "ground_y": 4,
     "islands": ISLANDS,

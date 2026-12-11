@@ -1,7 +1,7 @@
 {
   "name": "C_DonutArch_A",
   "kitId": "C_DonutArch_A",
-  "def": "tools/voxel/defs/candy/DonutArch.py",
+  "def": "tools/voxel/defs/candy/C_DonutArch.py",
   "variant": "A",
   "group": "candy",
   "category": "gate",
@@ -9,7 +9,7 @@
   "tier": "S",
   "texture": "unique",
   "textureReason": "over budget with the area atlas",
-  "sharedTris": 4122,
+  "sharedTris": 1504,
   "tags": [
     "candy",
     "arch",
@@ -54,10 +54,10 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 3648,
+  "tris": 1016,
   "budget": 1500,
-  "overBudget": true,
-  "voxelCount": 11520,
+  "overBudget": false,
+  "voxelCount": 11108,
   "roles": [
     "cloth.shade",
     "leaf",
@@ -70,7 +70,7 @@
   ],
   "atlas": {
     "width": 512,
-    "height": 512,
+    "height": 256,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -78,7 +78,7 @@
       "name": "C_DonutArch_A",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 3648,
+      "tris": 1016,
       "transparency": 0.0,
       "role": null,
       "size": [
@@ -117,6 +117,18 @@
         8.0,
         8.0,
         8.0
+      ]
+    },
+    {
+      "c": [
+        12.0,
+        2.0,
+        1.5
+      ],
+      "s": [
+        2.0,
+        4.0,
+        4.0
       ]
     },
     {
@@ -170,19 +182,19 @@
   ],
   "collisionMode": "kit",
   "collisionLimit": 12,
-  "geometryHash": "df850e14a99c1c16",
-  "glbHash": "468011003455b8f6",
+  "geometryHash": "1aea12aa9abfc89b",
+  "glbHash": "f82314dffd667a83",
   "textureHash": {
-    "candy_a": "b26bd50167bed598",
-    "candy_ab": "e90292547a281cce",
-    "candy_b": "3714c296d51063ed",
-    "candy_bb": "3ae729c0181472ac",
-    "candy_c": "bb4154e771fc93bf",
-    "candy_cb": "cda2cdf883e05932",
-    "candy_d": "7938ef8430deb911",
-    "candy_db": "cdb15f5ef0607413",
-    "candy_e": "f28cbcc92a642007",
-    "candy_eb": "d3cf2e4118eba2ca"
+    "candy_a": "6959aa08a2bcc0c5",
+    "candy_ab": "feeb88d01a6494a3",
+    "candy_b": "c5280fa26981d19b",
+    "candy_bb": "9321b595995297f7",
+    "candy_c": "6ed404f0873b729e",
+    "candy_cb": "907bc145c3f92a03",
+    "candy_d": "e0ee696247a7fccd",
+    "candy_db": "5b0e6be44e67184a",
+    "candy_e": "b14db12735a54db1",
+    "candy_eb": "b3619009468e7e80"
   },
   "spec": {},
   "sockets": null,
@@ -197,13 +209,23 @@
     "texture:candy_d": "assets/kit/textures/C_DonutArch_A__candy_d.png",
     "texture:candy_db": "assets/kit/textures/C_DonutArch_A__candy_db.png",
     "texture:candy_e": "assets/kit/textures/C_DonutArch_A__candy_e.png",
-    "texture:candy_eb": "assets/kit/textures/C_DonutArch_A__candy_eb.png"
+    "texture:candy_eb": "assets/kit/textures/C_DonutArch_A__candy_eb.png",
+    "preview:candy_a": "assets/kit/previews/C_DonutArch_A__candy_a.png",
+    "preview:candy_ab": "assets/kit/previews/C_DonutArch_A__candy_ab.png",
+    "preview:candy_b": "assets/kit/previews/C_DonutArch_A__candy_b.png",
+    "preview:candy_bb": "assets/kit/previews/C_DonutArch_A__candy_bb.png",
+    "preview:candy_c": "assets/kit/previews/C_DonutArch_A__candy_c.png",
+    "preview:candy_cb": "assets/kit/previews/C_DonutArch_A__candy_cb.png",
+    "preview:candy_d": "assets/kit/previews/C_DonutArch_A__candy_d.png",
+    "preview:candy_db": "assets/kit/previews/C_DonutArch_A__candy_db.png",
+    "preview:candy_e": "assets/kit/previews/C_DonutArch_A__candy_e.png",
+    "preview:candy_eb": "assets/kit/previews/C_DonutArch_A__candy_eb.png"
   },
   "timings": {
-    "build": 0.008,
-    "mesh": 0.018,
-    "bake": 1.614,
-    "render": 0.0
+    "build": 0.009,
+    "mesh": 0.016,
+    "bake": 0.622,
+    "render": 3.818
   },
   "roblox": {
     "model": null,

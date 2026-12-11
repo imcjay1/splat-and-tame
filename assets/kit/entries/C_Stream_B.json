@@ -1,0 +1,320 @@
+{
+  "name": "C_Stream_B",
+  "kitId": "C_Stream_B",
+  "def": "tools/voxel/defs/candy/C_Stream.py",
+  "variant": "B",
+  "group": "candy",
+  "category": "tile",
+  "example": false,
+  "tier": "S",
+  "texture": "unique",
+  "textureReason": "area atlas costs over 1.5x the triangles",
+  "sharedTris": 628,
+  "tags": [
+    "candy",
+    "water",
+    "tileable"
+  ],
+  "solid": false,
+  "island": "candy",
+  "palettes": [
+    "candy_a",
+    "candy_ab",
+    "candy_b",
+    "candy_bb",
+    "candy_c",
+    "candy_cb",
+    "candy_d",
+    "candy_db",
+    "candy_e",
+    "candy_eb"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    32,
+    8,
+    32
+  ],
+  "span": 32,
+  "footprintStuds": [
+    16.0,
+    4.0,
+    16.0
+  ],
+  "meshSizeStuds": [
+    16.0,
+    4.0,
+    16.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -2.0,
+    -0.0
+  ],
+  "groundY": 4.0,
+  "closedSides": [
+    "-x",
+    "+x"
+  ],
+  "tris": 370,
+  "budget": 1200,
+  "overBudget": false,
+  "voxelCount": 7040,
+  "roles": [
+    "grass",
+    "grass.light",
+    "soil",
+    "soil.shade",
+    "trim",
+    "water"
+  ],
+  "atlas": {
+    "width": 512,
+    "height": 256,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "C_Stream_B",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 340,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        16.0,
+        4.0,
+        16.0
+      ],
+      "centre": [
+        0.0,
+        2.0,
+        0.0
+      ],
+      "colour": null
+    },
+    {
+      "name": "C_Stream_B_Water",
+      "material": "Glass",
+      "textured": false,
+      "tris": 30,
+      "transparency": 0.35,
+      "role": "water",
+      "size": [
+        10.0,
+        1.5,
+        16.0
+      ],
+      "centre": [
+        0.0,
+        2.25,
+        0.0
+      ],
+      "colour": {
+        "candy_a": "#7FD6F2",
+        "candy_ab": "#7FD6F2",
+        "candy_b": "#7FD6F2",
+        "candy_bb": "#7FD6F2",
+        "candy_c": "#6B3B26",
+        "candy_cb": "#6B3B26",
+        "candy_d": "#FFF08A",
+        "candy_db": "#FFF08A",
+        "candy_e": "#7FD6F2",
+        "candy_eb": "#7FD6F2"
+      }
+    }
+  ],
+  "collision": [
+    {
+      "c": [
+        0.0,
+        1.5,
+        0.0
+      ],
+      "s": [
+        16.0,
+        3.0,
+        16.0
+      ]
+    },
+    {
+      "c": [
+        -6.0,
+        3.5,
+        -4.0
+      ],
+      "s": [
+        4.0,
+        1.0,
+        8.0
+      ]
+    },
+    {
+      "c": [
+        -6.5,
+        3.5,
+        1.0
+      ],
+      "s": [
+        3.0,
+        1.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        -7.0,
+        3.5,
+        5.0
+      ],
+      "s": [
+        2.0,
+        1.0,
+        6.0
+      ]
+    },
+    {
+      "c": [
+        -5.5,
+        3.5,
+        7.0
+      ],
+      "s": [
+        1.0,
+        1.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        -3.5,
+        3.5,
+        -4.0
+      ],
+      "s": [
+        1.0,
+        1.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        5.5,
+        3.5,
+        4.0
+      ],
+      "s": [
+        5.0,
+        1.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        6.0,
+        3.5,
+        1.0
+      ],
+      "s": [
+        4.0,
+        1.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        6.0,
+        3.5,
+        7.0
+      ],
+      "s": [
+        4.0,
+        1.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        6.5,
+        3.5,
+        -7.0
+      ],
+      "s": [
+        3.0,
+        1.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        6.5,
+        3.5,
+        -1.0
+      ],
+      "s": [
+        3.0,
+        1.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        7.0,
+        3.5,
+        -4.0
+      ],
+      "s": [
+        2.0,
+        1.0,
+        4.0
+      ]
+    }
+  ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
+  "geometryHash": "e4fd2d4163d51cae",
+  "glbHash": "71517eab6504ced6",
+  "textureHash": {
+    "candy_a": "c2b32b766dcdcbc6",
+    "candy_ab": "fd631554ff46413e",
+    "candy_b": "1bfb5311676f4b79",
+    "candy_bb": "9de4eff46a01553f",
+    "candy_c": "254419d049f8cc02",
+    "candy_cb": "1d8ae9c1d84aef38",
+    "candy_d": "7f1cde56111c63e4",
+    "candy_db": "c657ff52cf61a555",
+    "candy_e": "e6cd06d2296555d3",
+    "candy_eb": "749c2877dc91cb29"
+  },
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/C_Stream_B.glb",
+    "texture:candy_a": "assets/kit/textures/C_Stream_B__candy_a.png",
+    "texture:candy_ab": "assets/kit/textures/C_Stream_B__candy_ab.png",
+    "texture:candy_b": "assets/kit/textures/C_Stream_B__candy_b.png",
+    "texture:candy_bb": "assets/kit/textures/C_Stream_B__candy_bb.png",
+    "texture:candy_c": "assets/kit/textures/C_Stream_B__candy_c.png",
+    "texture:candy_cb": "assets/kit/textures/C_Stream_B__candy_cb.png",
+    "texture:candy_d": "assets/kit/textures/C_Stream_B__candy_d.png",
+    "texture:candy_db": "assets/kit/textures/C_Stream_B__candy_db.png",
+    "texture:candy_e": "assets/kit/textures/C_Stream_B__candy_e.png",
+    "texture:candy_eb": "assets/kit/textures/C_Stream_B__candy_eb.png",
+    "preview:candy_a": "assets/kit/previews/C_Stream_B__candy_a.png",
+    "preview:candy_ab": "assets/kit/previews/C_Stream_B__candy_ab.png",
+    "preview:candy_b": "assets/kit/previews/C_Stream_B__candy_b.png",
+    "preview:candy_bb": "assets/kit/previews/C_Stream_B__candy_bb.png",
+    "preview:candy_c": "assets/kit/previews/C_Stream_B__candy_c.png",
+    "preview:candy_cb": "assets/kit/previews/C_Stream_B__candy_cb.png",
+    "preview:candy_d": "assets/kit/previews/C_Stream_B__candy_d.png",
+    "preview:candy_db": "assets/kit/previews/C_Stream_B__candy_db.png",
+    "preview:candy_e": "assets/kit/previews/C_Stream_B__candy_e.png",
+    "preview:candy_eb": "assets/kit/previews/C_Stream_B__candy_eb.png"
+  },
+  "timings": {
+    "build": 0.017,
+    "mesh": 0.03,
+    "bake": 0.967,
+    "render": 11.709
+  }
+}

@@ -1,0 +1,201 @@
+{
+  "name": "C_GingerbreadHouse_A",
+  "kitId": "C_GingerbreadHouse_A",
+  "def": "tools/voxel/defs/candy/C_GingerbreadHouse.py",
+  "variant": "A",
+  "group": "candy",
+  "category": "building",
+  "example": false,
+  "tier": "S",
+  "texture": "unique",
+  "textureReason": "area atlas costs over 1.5x the triangles",
+  "sharedTris": 3954,
+  "tags": [
+    "candy",
+    "setpiece",
+    "tall",
+    "solid",
+    "house"
+  ],
+  "solid": true,
+  "island": "candy",
+  "palettes": [
+    "candy_a",
+    "candy_ab",
+    "candy_b",
+    "candy_bb",
+    "candy_c",
+    "candy_cb",
+    "candy_d",
+    "candy_db",
+    "candy_e",
+    "candy_eb"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    56,
+    60,
+    48
+  ],
+  "span": 60,
+  "footprintStuds": [
+    28.0,
+    30.0,
+    24.0
+  ],
+  "meshSizeStuds": [
+    23.0,
+    30.0,
+    19.5
+  ],
+  "pivotOffset": [
+    -0.0,
+    -15.0,
+    0.25
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 918,
+  "budget": 6000,
+  "overBudget": false,
+  "voxelCount": 46232,
+  "roles": [
+    "choc",
+    "choc.light",
+    "cloth.shade",
+    "cloth.shade.light",
+    "gold",
+    "grass",
+    "leaf",
+    "leaf_alt",
+    "roof",
+    "roof.shade",
+    "soil.shade",
+    "soil.shade.light",
+    "soil.shade.shade",
+    "trim"
+  ],
+  "atlas": {
+    "width": 1024,
+    "height": 512,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "C_GingerbreadHouse_A",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 918,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        23.0,
+        30.0,
+        19.5
+      ],
+      "centre": [
+        0.0,
+        15.0,
+        -0.25
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [
+    {
+      "c": [
+        0.0,
+        8.0,
+        0.0
+      ],
+      "s": [
+        20.0,
+        16.0,
+        16.0
+      ]
+    },
+    {
+      "c": [
+        -12.0,
+        14.0,
+        0.0
+      ],
+      "s": [
+        4.0,
+        4.0,
+        8.0
+      ]
+    },
+    {
+      "c": [
+        12.0,
+        14.0,
+        0.0
+      ],
+      "s": [
+        4.0,
+        4.0,
+        8.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        18.0,
+        0.0
+      ],
+      "s": [
+        20.0,
+        4.0,
+        8.0
+      ]
+    }
+  ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
+  "geometryHash": "fe893783630dc7ad",
+  "glbHash": "2d6a0f37edd5c825",
+  "textureHash": {
+    "candy_a": "404ab6d8fa99a744",
+    "candy_ab": "b3b59e2ef9972d33",
+    "candy_b": "ba7805d5b2515535",
+    "candy_bb": "a47c4d9296e56b0a",
+    "candy_c": "75287b2d77f19800",
+    "candy_cb": "f66b69aac8fd114c",
+    "candy_d": "c021cec257bfbf19",
+    "candy_db": "537b59b2af777735",
+    "candy_e": "4120e52bbb53fffd",
+    "candy_eb": "f12657798e950adc"
+  },
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/C_GingerbreadHouse_A.glb",
+    "texture:candy_a": "assets/kit/textures/C_GingerbreadHouse_A__candy_a.png",
+    "texture:candy_ab": "assets/kit/textures/C_GingerbreadHouse_A__candy_ab.png",
+    "texture:candy_b": "assets/kit/textures/C_GingerbreadHouse_A__candy_b.png",
+    "texture:candy_bb": "assets/kit/textures/C_GingerbreadHouse_A__candy_bb.png",
+    "texture:candy_c": "assets/kit/textures/C_GingerbreadHouse_A__candy_c.png",
+    "texture:candy_cb": "assets/kit/textures/C_GingerbreadHouse_A__candy_cb.png",
+    "texture:candy_d": "assets/kit/textures/C_GingerbreadHouse_A__candy_d.png",
+    "texture:candy_db": "assets/kit/textures/C_GingerbreadHouse_A__candy_db.png",
+    "texture:candy_e": "assets/kit/textures/C_GingerbreadHouse_A__candy_e.png",
+    "texture:candy_eb": "assets/kit/textures/C_GingerbreadHouse_A__candy_eb.png",
+    "preview:candy_a": "assets/kit/previews/C_GingerbreadHouse_A__candy_a.png",
+    "preview:candy_ab": "assets/kit/previews/C_GingerbreadHouse_A__candy_ab.png",
+    "preview:candy_b": "assets/kit/previews/C_GingerbreadHouse_A__candy_b.png",
+    "preview:candy_bb": "assets/kit/previews/C_GingerbreadHouse_A__candy_bb.png",
+    "preview:candy_c": "assets/kit/previews/C_GingerbreadHouse_A__candy_c.png",
+    "preview:candy_cb": "assets/kit/previews/C_GingerbreadHouse_A__candy_cb.png",
+    "preview:candy_d": "assets/kit/previews/C_GingerbreadHouse_A__candy_d.png",
+    "preview:candy_db": "assets/kit/previews/C_GingerbreadHouse_A__candy_db.png",
+    "preview:candy_e": "assets/kit/previews/C_GingerbreadHouse_A__candy_e.png",
+    "preview:candy_eb": "assets/kit/previews/C_GingerbreadHouse_A__candy_eb.png"
+  },
+  "timings": {
+    "build": 0.073,
+    "mesh": 0.071,
+    "bake": 1.009,
+    "render": 10.469
+  }
+}

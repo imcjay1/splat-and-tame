@@ -1,0 +1,285 @@
+{
+  "name": "C_GumdropTower_B",
+  "kitId": "C_GumdropTower_B",
+  "def": "tools/voxel/defs/candy/C_GumdropTower.py",
+  "variant": "B",
+  "group": "candy",
+  "category": "building",
+  "example": false,
+  "tier": "S",
+  "texture": "unique",
+  "textureReason": "over budget with the area atlas",
+  "sharedTris": 6950,
+  "tags": [
+    "candy",
+    "setpiece",
+    "tall",
+    "solid"
+  ],
+  "solid": true,
+  "island": "candy",
+  "palettes": [
+    "candy_a",
+    "candy_ab",
+    "candy_b",
+    "candy_bb",
+    "candy_c",
+    "candy_cb",
+    "candy_d",
+    "candy_db",
+    "candy_e",
+    "candy_eb"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    36,
+    62,
+    36
+  ],
+  "span": 62,
+  "footprintStuds": [
+    18.0,
+    31.0,
+    18.0
+  ],
+  "meshSizeStuds": [
+    15.0,
+    29.0,
+    15.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -14.5,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 3414,
+  "budget": 6000,
+  "overBudget": false,
+  "voxelCount": 16634,
+  "roles": [
+    "cloth.shade",
+    "cloth.shade.light",
+    "cloth.shade.shade",
+    "leaf",
+    "leaf.light",
+    "leaf.shade",
+    "leaf_alt",
+    "leaf_alt.light",
+    "roof",
+    "roof.light",
+    "roof.shade",
+    "sky",
+    "sky.light",
+    "sky.shade",
+    "trim"
+  ],
+  "atlas": {
+    "width": 512,
+    "height": 512,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "C_GumdropTower_B",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 3414,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        15.0,
+        29.0,
+        15.0
+      ],
+      "centre": [
+        0.0,
+        14.5,
+        0.0
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [
+    {
+      "c": [
+        -1.0,
+        2.0,
+        -1.0
+      ],
+      "s": [
+        16.0,
+        4.0,
+        8.0
+      ]
+    },
+    {
+      "c": [
+        -1.0,
+        2.0,
+        -7.0
+      ],
+      "s": [
+        8.0,
+        4.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        1.0,
+        2.0,
+        5.0
+      ],
+      "s": [
+        12.0,
+        4.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        1.0,
+        8.0,
+        -1.0
+      ],
+      "s": [
+        12.0,
+        8.0,
+        8.0
+      ]
+    },
+    {
+      "c": [
+        -1.0,
+        6.0,
+        5.0
+      ],
+      "s": [
+        8.0,
+        4.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        1.0,
+        12.0,
+        5.0
+      ],
+      "s": [
+        4.0,
+        8.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        -1.0,
+        14.0,
+        -1.0
+      ],
+      "s": [
+        8.0,
+        4.0,
+        8.0
+      ]
+    },
+    {
+      "c": [
+        -3.0,
+        14.0,
+        5.0
+      ],
+      "s": [
+        4.0,
+        4.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        -1.0,
+        20.0,
+        1.0
+      ],
+      "s": [
+        8.0,
+        8.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        1.0,
+        20.0,
+        -3.0
+      ],
+      "s": [
+        4.0,
+        8.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        1.0,
+        26.0,
+        1.0
+      ],
+      "s": [
+        4.0,
+        4.0,
+        4.0
+      ]
+    }
+  ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
+  "geometryHash": "c1d9952888f897eb",
+  "glbHash": "859243c7c643c879",
+  "textureHash": {
+    "candy_a": "34ca2ae04731a55f",
+    "candy_ab": "57ef76b226ff9c75",
+    "candy_b": "b4f1b0dbcc433641",
+    "candy_bb": "4440f257f63aca59",
+    "candy_c": "3411e05224c81c36",
+    "candy_cb": "41f60f621f3fe4f6",
+    "candy_d": "d83145b43fd845b7",
+    "candy_db": "760618369e3b7be5",
+    "candy_e": "6e442d3550c12ced",
+    "candy_eb": "0622fd31bb2ba6b0"
+  },
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/C_GumdropTower_B.glb",
+    "texture:candy_a": "assets/kit/textures/C_GumdropTower_B__candy_a.png",
+    "texture:candy_ab": "assets/kit/textures/C_GumdropTower_B__candy_ab.png",
+    "texture:candy_b": "assets/kit/textures/C_GumdropTower_B__candy_b.png",
+    "texture:candy_bb": "assets/kit/textures/C_GumdropTower_B__candy_bb.png",
+    "texture:candy_c": "assets/kit/textures/C_GumdropTower_B__candy_c.png",
+    "texture:candy_cb": "assets/kit/textures/C_GumdropTower_B__candy_cb.png",
+    "texture:candy_d": "assets/kit/textures/C_GumdropTower_B__candy_d.png",
+    "texture:candy_db": "assets/kit/textures/C_GumdropTower_B__candy_db.png",
+    "texture:candy_e": "assets/kit/textures/C_GumdropTower_B__candy_e.png",
+    "texture:candy_eb": "assets/kit/textures/C_GumdropTower_B__candy_eb.png",
+    "preview:candy_a": "assets/kit/previews/C_GumdropTower_B__candy_a.png",
+    "preview:candy_ab": "assets/kit/previews/C_GumdropTower_B__candy_ab.png",
+    "preview:candy_b": "assets/kit/previews/C_GumdropTower_B__candy_b.png",
+    "preview:candy_bb": "assets/kit/previews/C_GumdropTower_B__candy_bb.png",
+    "preview:candy_c": "assets/kit/previews/C_GumdropTower_B__candy_c.png",
+    "preview:candy_cb": "assets/kit/previews/C_GumdropTower_B__candy_cb.png",
+    "preview:candy_d": "assets/kit/previews/C_GumdropTower_B__candy_d.png",
+    "preview:candy_db": "assets/kit/previews/C_GumdropTower_B__candy_db.png",
+    "preview:candy_e": "assets/kit/previews/C_GumdropTower_B__candy_e.png",
+    "preview:candy_eb": "assets/kit/previews/C_GumdropTower_B__candy_eb.png"
+  },
+  "timings": {
+    "build": 0.049,
+    "mesh": 0.066,
+    "bake": 2.312,
+    "render": 8.624
+  }
+}

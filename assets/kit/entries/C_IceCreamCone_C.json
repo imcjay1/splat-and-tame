@@ -1,0 +1,246 @@
+{
+  "name": "C_IceCreamCone_C",
+  "kitId": "C_IceCreamCone_C",
+  "def": "tools/voxel/defs/candy/C_IceCreamCone.py",
+  "variant": "C",
+  "group": "candy",
+  "category": "building",
+  "example": false,
+  "tier": "S",
+  "texture": "unique",
+  "textureReason": "over budget with the area atlas",
+  "sharedTris": 6112,
+  "tags": [
+    "candy",
+    "setpiece",
+    "tall",
+    "solid"
+  ],
+  "solid": true,
+  "island": "candy",
+  "palettes": [
+    "candy_a",
+    "candy_ab",
+    "candy_b",
+    "candy_bb",
+    "candy_c",
+    "candy_cb",
+    "candy_d",
+    "candy_db",
+    "candy_e",
+    "candy_eb"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    28,
+    76,
+    28
+  ],
+  "span": 76,
+  "footprintStuds": [
+    14.0,
+    38.0,
+    14.0
+  ],
+  "meshSizeStuds": [
+    13.5,
+    37.5,
+    13.5
+  ],
+  "pivotOffset": [
+    0.25,
+    -18.75,
+    0.25
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 3766,
+  "budget": 6000,
+  "overBudget": false,
+  "voxelCount": 17557,
+  "roles": [
+    "berry",
+    "choc",
+    "cloth.shade",
+    "cloth.shade.light",
+    "cloth.shade.shade",
+    "leaf",
+    "leaf_alt",
+    "roof",
+    "roof.light",
+    "trim",
+    "wood",
+    "wood.shade"
+  ],
+  "atlas": {
+    "width": 512,
+    "height": 512,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "C_IceCreamCone_C",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 3766,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        13.5,
+        37.5,
+        13.5
+      ],
+      "centre": [
+        -0.25,
+        18.75,
+        -0.25
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [
+    {
+      "c": [
+        -1.0,
+        16.0,
+        -1.0
+      ],
+      "s": [
+        4.0,
+        32.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        -1.0,
+        20.0,
+        3.0
+      ],
+      "s": [
+        4.0,
+        24.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        3.0,
+        20.0,
+        -1.0
+      ],
+      "s": [
+        4.0,
+        24.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        -5.0,
+        20.0,
+        -1.0
+      ],
+      "s": [
+        4.0,
+        16.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        -1.0,
+        20.0,
+        -5.0
+      ],
+      "s": [
+        4.0,
+        16.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        3.0,
+        22.0,
+        3.0
+      ],
+      "s": [
+        4.0,
+        20.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        -5.0,
+        20.0,
+        3.0
+      ],
+      "s": [
+        4.0,
+        8.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        3.0,
+        20.0,
+        -5.0
+      ],
+      "s": [
+        4.0,
+        8.0,
+        4.0
+      ]
+    }
+  ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
+  "geometryHash": "768841f88ef1161f",
+  "glbHash": "c962cecf97c3970d",
+  "textureHash": {
+    "candy_a": "7b43a433832d92a4",
+    "candy_ab": "7fc93797c5e76271",
+    "candy_b": "60ad25ab92e62bbe",
+    "candy_bb": "f02751658964d820",
+    "candy_c": "c6d206ea510c876a",
+    "candy_cb": "246c8e7777a03b46",
+    "candy_d": "5daeb42e34fb5a2f",
+    "candy_db": "f4ce0de8fa28397f",
+    "candy_e": "5d9f35b9468ae94a",
+    "candy_eb": "16dfe19a50815cc4"
+  },
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/C_IceCreamCone_C.glb",
+    "texture:candy_a": "assets/kit/textures/C_IceCreamCone_C__candy_a.png",
+    "texture:candy_ab": "assets/kit/textures/C_IceCreamCone_C__candy_ab.png",
+    "texture:candy_b": "assets/kit/textures/C_IceCreamCone_C__candy_b.png",
+    "texture:candy_bb": "assets/kit/textures/C_IceCreamCone_C__candy_bb.png",
+    "texture:candy_c": "assets/kit/textures/C_IceCreamCone_C__candy_c.png",
+    "texture:candy_cb": "assets/kit/textures/C_IceCreamCone_C__candy_cb.png",
+    "texture:candy_d": "assets/kit/textures/C_IceCreamCone_C__candy_d.png",
+    "texture:candy_db": "assets/kit/textures/C_IceCreamCone_C__candy_db.png",
+    "texture:candy_e": "assets/kit/textures/C_IceCreamCone_C__candy_e.png",
+    "texture:candy_eb": "assets/kit/textures/C_IceCreamCone_C__candy_eb.png",
+    "preview:candy_a": "assets/kit/previews/C_IceCreamCone_C__candy_a.png",
+    "preview:candy_ab": "assets/kit/previews/C_IceCreamCone_C__candy_ab.png",
+    "preview:candy_b": "assets/kit/previews/C_IceCreamCone_C__candy_b.png",
+    "preview:candy_bb": "assets/kit/previews/C_IceCreamCone_C__candy_bb.png",
+    "preview:candy_c": "assets/kit/previews/C_IceCreamCone_C__candy_c.png",
+    "preview:candy_cb": "assets/kit/previews/C_IceCreamCone_C__candy_cb.png",
+    "preview:candy_d": "assets/kit/previews/C_IceCreamCone_C__candy_d.png",
+    "preview:candy_db": "assets/kit/previews/C_IceCreamCone_C__candy_db.png",
+    "preview:candy_e": "assets/kit/previews/C_IceCreamCone_C__candy_e.png",
+    "preview:candy_eb": "assets/kit/previews/C_IceCreamCone_C__candy_eb.png"
+  },
+  "timings": {
+    "build": 0.025,
+    "mesh": 0.043,
+    "bake": 2.859,
+    "render": 9.915
+  }
+}

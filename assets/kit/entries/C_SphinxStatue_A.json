@@ -1,14 +1,14 @@
 {
   "name": "C_SphinxStatue_A",
   "kitId": "C_SphinxStatue_A",
-  "def": "tools/voxel/defs/candy/SphinxStatue.py",
+  "def": "tools/voxel/defs/candy/C_SphinxStatue.py",
   "variant": "A",
   "group": "candy",
   "category": "building",
   "example": false,
   "tier": "S",
-  "texture": "shared",
-  "textureReason": "default",
+  "texture": "unique",
+  "textureReason": "area atlas costs over 1.5x the triangles",
   "sharedTris": 5932,
   "tags": [
     "candy",
@@ -54,7 +54,7 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 5932,
+  "tris": 1366,
   "budget": 6000,
   "overBudget": false,
   "voxelCount": 47391,
@@ -77,7 +77,7 @@
   ],
   "atlas": {
     "width": 1024,
-    "height": 1024,
+    "height": 512,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -85,7 +85,7 @@
       "name": "C_SphinxStatue_A",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 5922,
+      "tris": 1356,
       "transparency": 0.0,
       "role": null,
       "size": [
@@ -183,19 +183,50 @@
   ],
   "collisionMode": "kit",
   "collisionLimit": 12,
-  "geometryHash": "f86854d30cced168",
-  "glbHash": "d555946532b9f1ad",
-  "textureHash": {},
+  "geometryHash": "d8562923e06665ee",
+  "glbHash": "dee05f5a9e1e41c2",
+  "textureHash": {
+    "candy_a": "0bbccceff2722c77",
+    "candy_ab": "0bbccceff2722c77",
+    "candy_b": "0df76cecceaf5181",
+    "candy_bb": "0df76cecceaf5181",
+    "candy_c": "02b8a636459b1d08",
+    "candy_cb": "02b8a636459b1d08",
+    "candy_d": "6d868f38749746af",
+    "candy_db": "6d868f38749746af",
+    "candy_e": "85f62a345bc1d4a6",
+    "candy_eb": "85f62a345bc1d4a6"
+  },
   "spec": {},
   "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/C_SphinxStatue_A.glb"
+    "glb": "assets/kit/meshes/C_SphinxStatue_A.glb",
+    "texture:candy_a": "assets/kit/textures/C_SphinxStatue_A__candy_a.png",
+    "texture:candy_ab": "assets/kit/textures/C_SphinxStatue_A__candy_ab.png",
+    "texture:candy_b": "assets/kit/textures/C_SphinxStatue_A__candy_b.png",
+    "texture:candy_bb": "assets/kit/textures/C_SphinxStatue_A__candy_bb.png",
+    "texture:candy_c": "assets/kit/textures/C_SphinxStatue_A__candy_c.png",
+    "texture:candy_cb": "assets/kit/textures/C_SphinxStatue_A__candy_cb.png",
+    "texture:candy_d": "assets/kit/textures/C_SphinxStatue_A__candy_d.png",
+    "texture:candy_db": "assets/kit/textures/C_SphinxStatue_A__candy_db.png",
+    "texture:candy_e": "assets/kit/textures/C_SphinxStatue_A__candy_e.png",
+    "texture:candy_eb": "assets/kit/textures/C_SphinxStatue_A__candy_eb.png",
+    "preview:candy_a": "assets/kit/previews/C_SphinxStatue_A__candy_a.png",
+    "preview:candy_ab": "assets/kit/previews/C_SphinxStatue_A__candy_ab.png",
+    "preview:candy_b": "assets/kit/previews/C_SphinxStatue_A__candy_b.png",
+    "preview:candy_bb": "assets/kit/previews/C_SphinxStatue_A__candy_bb.png",
+    "preview:candy_c": "assets/kit/previews/C_SphinxStatue_A__candy_c.png",
+    "preview:candy_cb": "assets/kit/previews/C_SphinxStatue_A__candy_cb.png",
+    "preview:candy_d": "assets/kit/previews/C_SphinxStatue_A__candy_d.png",
+    "preview:candy_db": "assets/kit/previews/C_SphinxStatue_A__candy_db.png",
+    "preview:candy_e": "assets/kit/previews/C_SphinxStatue_A__candy_e.png",
+    "preview:candy_eb": "assets/kit/previews/C_SphinxStatue_A__candy_eb.png"
   },
   "timings": {
-    "build": 0.105,
-    "mesh": 0.05,
-    "bake": 0.0,
-    "render": 0.0
+    "build": 0.591,
+    "mesh": 0.345,
+    "bake": 4.756,
+    "render": 26.799
   },
   "roblox": {
     "model": null,

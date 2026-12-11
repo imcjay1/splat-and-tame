@@ -8,7 +8,7 @@ PANEL = {"A": PINK, "B": MINT, "C": LEMON}
 META = {
     "name": "C_CandyWindmill_Sails",
     "category": "prop",
-    "tags": ["candy", "windmill", "spin"],
+    "tags": ["candy", "windmill", "spin", "floating"],
     "island": "candy",
     "islands": ISLANDS,
     "size": (48, 48, 4),

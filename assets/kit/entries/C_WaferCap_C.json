@@ -1,14 +1,14 @@
 {
   "name": "C_WaferCap_C",
   "kitId": "C_WaferCap_C",
-  "def": "tools/voxel/defs/candy/WaferCap.py",
+  "def": "tools/voxel/defs/candy/C_WaferCap.py",
   "variant": "C",
   "group": "candy",
   "category": "tile",
   "example": false,
   "tier": "S",
-  "texture": "shared",
-  "textureReason": "default",
+  "texture": "unique",
+  "textureReason": "area atlas costs over 1.5x the triangles",
   "sharedTris": 356,
   "tags": [
     "candy",
@@ -57,7 +57,7 @@
     "+x",
     "-x"
   ],
-  "tris": 356,
+  "tris": 92,
   "budget": 600,
   "overBudget": false,
   "voxelCount": 2917,
@@ -69,8 +69,8 @@
     "wood.shade"
   ],
   "atlas": {
-    "width": 1024,
-    "height": 1024,
+    "width": 256,
+    "height": 256,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -78,7 +78,7 @@
       "name": "C_WaferCap_C",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 356,
+      "tris": 92,
       "transparency": 0.0,
       "role": null,
       "size": [
@@ -194,19 +194,50 @@
   ],
   "collisionMode": "kit",
   "collisionLimit": 12,
-  "geometryHash": "06f2b3ff1865fdee",
-  "glbHash": "7699f720b38c8e0b",
-  "textureHash": {},
+  "geometryHash": "81a7c14dd3d65f2b",
+  "glbHash": "fbad7198700f82f8",
+  "textureHash": {
+    "candy_a": "d8fea4ab739c8695",
+    "candy_ab": "d8fea4ab739c8695",
+    "candy_b": "857933734b66715b",
+    "candy_bb": "857933734b66715b",
+    "candy_c": "83f96c36c0d9120e",
+    "candy_cb": "83f96c36c0d9120e",
+    "candy_d": "19fdb88998fcac9c",
+    "candy_db": "19fdb88998fcac9c",
+    "candy_e": "dbb7f000bd520586",
+    "candy_eb": "dbb7f000bd520586"
+  },
   "spec": {},
   "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/C_WaferCap_C.glb"
+    "glb": "assets/kit/meshes/C_WaferCap_C.glb",
+    "texture:candy_a": "assets/kit/textures/C_WaferCap_C__candy_a.png",
+    "texture:candy_ab": "assets/kit/textures/C_WaferCap_C__candy_ab.png",
+    "texture:candy_b": "assets/kit/textures/C_WaferCap_C__candy_b.png",
+    "texture:candy_bb": "assets/kit/textures/C_WaferCap_C__candy_bb.png",
+    "texture:candy_c": "assets/kit/textures/C_WaferCap_C__candy_c.png",
+    "texture:candy_cb": "assets/kit/textures/C_WaferCap_C__candy_cb.png",
+    "texture:candy_d": "assets/kit/textures/C_WaferCap_C__candy_d.png",
+    "texture:candy_db": "assets/kit/textures/C_WaferCap_C__candy_db.png",
+    "texture:candy_e": "assets/kit/textures/C_WaferCap_C__candy_e.png",
+    "texture:candy_eb": "assets/kit/textures/C_WaferCap_C__candy_eb.png",
+    "preview:candy_a": "assets/kit/previews/C_WaferCap_C__candy_a.png",
+    "preview:candy_ab": "assets/kit/previews/C_WaferCap_C__candy_ab.png",
+    "preview:candy_b": "assets/kit/previews/C_WaferCap_C__candy_b.png",
+    "preview:candy_bb": "assets/kit/previews/C_WaferCap_C__candy_bb.png",
+    "preview:candy_c": "assets/kit/previews/C_WaferCap_C__candy_c.png",
+    "preview:candy_cb": "assets/kit/previews/C_WaferCap_C__candy_cb.png",
+    "preview:candy_d": "assets/kit/previews/C_WaferCap_C__candy_d.png",
+    "preview:candy_db": "assets/kit/previews/C_WaferCap_C__candy_db.png",
+    "preview:candy_e": "assets/kit/previews/C_WaferCap_C__candy_e.png",
+    "preview:candy_eb": "assets/kit/previews/C_WaferCap_C__candy_eb.png"
   },
   "timings": {
     "build": 0.001,
-    "mesh": 0.001,
-    "bake": 0.0,
-    "render": 0.001
+    "mesh": 0.002,
+    "bake": 0.383,
+    "render": 6.147
   },
   "roblox": {
     "model": null,
