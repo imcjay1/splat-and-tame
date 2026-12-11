@@ -8,7 +8,7 @@ from _crystal_helpers import *  # noqa: E402,F403
 
 META = {
     "name": "X_CrystalFlower", "category": "prop", "tags": ["crystal", "decor"], "island": "crystal",
-    "islands": ["crystal"], "size": (16, 22, 16), "budget": 900,
+    "islands": ["crystal"], "size": (16, 22, 16), "budget": 1000,
     "variants": {"A": {"roles": ["leaf_alt"], "n": 1}, "B": {"roles": ["leaf"], "n": 1}, "C": {"roles": ["leaf_alt", "leaf"], "n": 3}},
 }
 

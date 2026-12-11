@@ -8,8 +8,8 @@ from _crystal_helpers import *  # noqa: E402,F403
 
 META = {
     "name": "X_Crystal_L", "category": "rock", "tags": ["crystal", "decor", "solid"], "island": "crystal",
-    "islands": ["crystal"], "size": (40, 56, 40), "budget": 2500,
-    "variants": {"A": {"roles": ["leaf"] * 5, "n": 6}, "B": {"roles": ["leaf_alt"] * 5, "n": 7}, "C": {"roles": ["leaf", "leaf_alt", "leaf", "leaf_alt", "leaf"], "n": 6}},
+    "islands": ["crystal"], "size": (40, 56, 40), "budget": 3000,
+    "variants": {"A": {"roles": ["leaf"] * 5, "n": 5}, "B": {"roles": ["leaf_alt"] * 5, "n": 6}, "C": {"roles": ["leaf", "leaf_alt", "leaf", "leaf_alt", "leaf"], "n": 5}},
 }
 
 
