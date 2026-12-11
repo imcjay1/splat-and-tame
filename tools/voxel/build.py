@@ -14,7 +14,10 @@
   python3 tools/voxel/build.py --manifest-only          # merge entries + uploaded_ids.json into assets/kit/manifest.json
   python3 tools/voxel/build.py --all                    # everything, every group, plus the group drivers' extras:
                                                         # what the uploader runs, since meshes, textures and
-                                                        # per-piece previews are not in git (assets/kit/.gitignore)
+                                                        # per-piece previews are not in git (assets/kit/.gitignore);
+                                                        # also every palette's area atlas
+Every build also bakes each piece for the palettes the committed layouts place it with (assets/world/layouts/, the
+stage palette; kit_config bakeLayoutPalettes), so a stage never needs an ad-hoc local bake.
 Files starting with "_" (and folders starting with "_") are helpers and never built. Each def's voxel size comes from
 META["voxel"] (0.25 / 0.5 / 1.0) or META["tier"] (F / S / T). Exit code 1 if anything fails, is over budget, or (with
 --validate) fails validation.
@@ -145,6 +148,8 @@ def main():
     print(f"{len(results)} pieces in {wall:.1f} s wall")
     if a.all and not a.check:
         bad += run_group_extras(results)
+        atl = kit.write_atlases()
+        print(f"area atlases: {len(atl)} palettes -> assets/kit/textures/atlas__<palette>.png")
     if not a.check and not a.examples:
         m = kit.manifest()
         print(f"manifest: {len(m['assets'])} pieces -> assets/kit/manifest.json")

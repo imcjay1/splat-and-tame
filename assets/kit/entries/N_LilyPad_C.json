@@ -1,12 +1,20 @@
 {
   "name": "N_LilyPad_C",
+  "kitId": "N_LilyPad_C",
   "def": "tools/voxel/defs/nature/N_LilyPad.py",
   "variant": "C",
+  "group": "nature",
   "category": "foliage",
+  "example": false,
+  "tier": "F",
+  "texture": "shared",
+  "textureReason": "default",
+  "sharedTris": 136,
   "tags": [
     "plant",
     "decor"
   ],
+  "solid": false,
   "island": "any",
   "palettes": [
     "meadow",
@@ -19,6 +27,7 @@
     1,
     12
   ],
+  "span": 12,
   "footprintStuds": [
     3.0,
     0.25,
@@ -36,13 +45,18 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 96,
+  "tris": 136,
   "budget": 250,
   "overBudget": false,
   "voxelCount": 72,
+  "roles": [
+    "leaf",
+    "leaf.light",
+    "leaf.shade"
+  ],
   "atlas": {
-    "width": 128,
-    "height": 64,
+    "width": 1024,
+    "height": 1024,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -50,7 +64,9 @@
       "name": "N_LilyPad_C",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 96,
+      "tris": 136,
+      "transparency": 0.0,
+      "role": null,
       "size": [
         3.0,
         0.25,
@@ -61,34 +77,28 @@
         0.125,
         0.0
       ],
-      "transparency": 0.0,
       "colour": null
     }
   ],
-  "geometryHash": "a818f0000bc8b944",
-  "textureHash": {
-    "meadow": "a797a86719be3e7c",
-    "meadow_d": "cea354ea28a4d706",
-    "candy": "d6af4d86abda6e13"
-  },
+  "collision": [],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
+  "geometryHash": "6927dd317b75c28b",
+  "glbHash": "1185baee0cb89b73",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/N_LilyPad_C.glb",
-    "texture:meadow": "assets/kit/textures/N_LilyPad_C__meadow.png",
-    "preview:meadow": "assets/kit/previews/N_LilyPad_C__meadow.png",
-    "texture:meadow_d": "assets/kit/textures/N_LilyPad_C__meadow_d.png",
-    "preview:meadow_d": "assets/kit/previews/N_LilyPad_C__meadow_d.png",
-    "texture:candy": "assets/kit/textures/N_LilyPad_C__candy.png",
-    "preview:candy": "assets/kit/previews/N_LilyPad_C__candy.png"
+    "glb": "assets/kit/meshes/N_LilyPad_C.glb"
   },
   "timings": {
     "build": 0.0,
     "mesh": 0.001,
-    "bake": 0.034,
-    "render": 1.206
+    "bake": 0.0,
+    "render": 0.0
   },
   "roblox": {
     "model": null,
     "textures": {}
-  },
-  "spec": {}
+  }
 }

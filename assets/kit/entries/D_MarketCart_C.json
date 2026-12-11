@@ -1,14 +1,22 @@
 {
   "name": "D_MarketCart_C",
-  "def": "tools/voxel/defs/D_MarketCart.py",
+  "kitId": "D_MarketCart_C",
+  "def": "tools/voxel/defs/decor/D_MarketCart.py",
   "variant": "C",
+  "group": "decor",
   "category": "prop",
+  "example": false,
+  "tier": "S",
+  "texture": "shared",
+  "textureReason": "default",
+  "sharedTris": 1246,
   "tags": [
     "decor",
     "cart",
     "market",
     "solid"
   ],
+  "solid": true,
   "island": "any",
   "palettes": [
     "meadow_a",
@@ -23,6 +31,7 @@
     14,
     16
   ],
+  "span": 28,
   "footprintStuds": [
     14.0,
     7.0,
@@ -40,13 +49,25 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 830,
+  "tris": 1246,
   "budget": 2000,
   "overBudget": false,
   "voxelCount": 1333,
+  "roles": [
+    "bark",
+    "bark.light",
+    "cloth2",
+    "gold",
+    "leaf",
+    "metal",
+    "roof",
+    "wood",
+    "wood.light",
+    "wood.shade"
+  ],
   "atlas": {
-    "width": 256,
-    "height": 256,
+    "width": 1024,
+    "height": 1024,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -54,7 +75,9 @@
       "name": "D_MarketCart_C",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 830,
+      "tris": 1246,
+      "transparency": 0.0,
+      "role": null,
       "size": [
         12.5,
         7.0,
@@ -65,36 +88,110 @@
         3.5,
         0.0
       ],
-      "transparency": 0.0,
       "colour": null
     }
   ],
-  "geometryHash": "9b699d771a1ef037",
-  "textureHash": {
-    "meadow_a": "ca33d1e8b4c55d5e",
-    "candy_a": "f32773e8e9d6259d",
-    "crystal_a": "c6dc72b0c289ea3f",
-    "storm_a": "a736f45002281af0",
-    "hub": "37befd455b9f8e88"
-  },
+  "collision": [
+    {
+      "c": [
+        -2.0,
+        3.0,
+        -3.0
+      ],
+      "s": [
+        2.0,
+        6.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        -2.0,
+        3.0,
+        3.0
+      ],
+      "s": [
+        2.0,
+        6.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        -4.0,
+        3.0,
+        0.0
+      ],
+      "s": [
+        2.0,
+        2.0,
+        8.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        4.0,
+        0.0
+      ],
+      "s": [
+        6.0,
+        4.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        3.0,
+        -3.0
+      ],
+      "s": [
+        2.0,
+        2.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        3.0,
+        3.0
+      ],
+      "s": [
+        2.0,
+        2.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        -5.0,
+        5.0,
+        0.0
+      ],
+      "s": [
+        4.0,
+        2.0,
+        4.0
+      ]
+    }
+  ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
+  "geometryHash": "3317080e24a7b3c9",
+  "glbHash": "081f5d0e52d683de",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/D_MarketCart_C.glb",
-    "texture:meadow_a": "assets/kit/textures/D_MarketCart_C__meadow_a.png",
-    "preview:meadow_a": "assets/kit/previews/D_MarketCart_C__meadow_a.png",
-    "texture:candy_a": "assets/kit/textures/D_MarketCart_C__candy_a.png",
-    "preview:candy_a": "assets/kit/previews/D_MarketCart_C__candy_a.png",
-    "texture:crystal_a": "assets/kit/textures/D_MarketCart_C__crystal_a.png",
-    "preview:crystal_a": "assets/kit/previews/D_MarketCart_C__crystal_a.png",
-    "texture:storm_a": "assets/kit/textures/D_MarketCart_C__storm_a.png",
-    "preview:storm_a": "assets/kit/previews/D_MarketCart_C__storm_a.png",
-    "texture:hub": "assets/kit/textures/D_MarketCart_C__hub.png",
-    "preview:hub": "assets/kit/previews/D_MarketCart_C__hub.png"
+    "glb": "assets/kit/meshes/D_MarketCart_C.glb"
   },
   "timings": {
-    "build": 0.003,
-    "mesh": 0.015,
-    "bake": 1.148,
-    "render": 6.508
+    "build": 0.002,
+    "mesh": 0.001,
+    "bake": 0.0,
+    "render": 0.0
   },
   "roblox": {
     "model": null,

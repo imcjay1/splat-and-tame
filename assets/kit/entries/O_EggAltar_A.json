@@ -1,19 +1,40 @@
 {
   "name": "O_EggAltar_A",
+  "kitId": "O_EggAltar_A",
   "def": "tools/voxel/defs/structures/O_EggAltar.py",
   "variant": "A",
+  "group": "structures",
   "category": "prop",
+  "example": false,
+  "tier": "S",
+  "texture": "shared",
+  "textureReason": "default",
+  "sharedTris": 794,
   "tags": [
     "altar",
     "interactable",
     "solid"
   ],
+  "solid": true,
   "island": "meadow",
   "palettes": [
     "meadow",
     "candy",
     "crystal",
-    "storm"
+    "storm",
+    "candy_a",
+    "candy_b",
+    "candy_cb",
+    "candy_d",
+    "crystal_a",
+    "crystal_b",
+    "crystal_cb",
+    "crystal_eb",
+    "storm_a",
+    "storm_b",
+    "storm_cb",
+    "storm_d",
+    "storm_eb"
   ],
   "voxelSize": 0.5,
   "voxels": [
@@ -21,6 +42,7 @@
     18,
     12
   ],
+  "span": 18,
   "footprintStuds": [
     6.0,
     9.0,
@@ -38,13 +60,26 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 472,
+  "tris": 794,
   "budget": 900,
   "overBudget": false,
   "voxelCount": 656,
+  "roles": [
+    "accent",
+    "accent.light",
+    "cloth",
+    "flower_a",
+    "glow",
+    "path",
+    "path.shade",
+    "stone",
+    "stone.light",
+    "stone.shade",
+    "trim"
+  ],
   "atlas": {
-    "width": 256,
-    "height": 128,
+    "width": 1024,
+    "height": 1024,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -52,7 +87,9 @@
       "name": "O_EggAltar_A",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 464,
+      "tris": 786,
+      "transparency": 0.0,
+      "role": null,
       "size": [
         6.0,
         7.5,
@@ -63,7 +100,6 @@
         3.75,
         0.0
       ],
-      "transparency": 0.0,
       "colour": null
     },
     {
@@ -71,6 +107,8 @@
       "material": "Neon",
       "textured": false,
       "tris": 8,
+      "transparency": 0.0,
+      "role": "glow",
       "size": [
         3.0,
         0.5,
@@ -81,38 +119,68 @@
         1.75,
         -1.0
       ],
-      "transparency": 0.0,
       "colour": {
         "meadow": "#FFE9A0",
         "candy": "#8FF0D0",
         "crystal": "#9AD8FF",
-        "storm": "#3FE0D0"
+        "storm": "#3FE0D0",
+        "candy_a": "#8FF0D0",
+        "candy_b": "#8FF0D0",
+        "candy_cb": "#8FF0D0",
+        "candy_d": "#8FF0D0",
+        "crystal_a": "#9AD8FF",
+        "crystal_b": "#9AD8FF",
+        "crystal_cb": "#9AD8FF",
+        "crystal_eb": "#C9E8FF",
+        "storm_a": "#3FE0D0",
+        "storm_b": "#3FE0D0",
+        "storm_cb": "#3FE0D0",
+        "storm_d": "#3FE0D0",
+        "storm_eb": "#3FE0D0"
       }
     }
   ],
-  "geometryHash": "538ba043ad8b1d5e",
-  "textureHash": {
-    "meadow": "5b2f31696a5221be",
-    "candy": "71ce95d6745e03f8",
-    "crystal": "45833d83d4e61514",
-    "storm": "4cc7063ae53a4e9e"
-  },
+  "collision": [
+    {
+      "c": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "s": [
+        6.0,
+        2.0,
+        6.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        5.0,
+        0.0
+      ],
+      "s": [
+        2.0,
+        6.0,
+        2.0
+      ]
+    }
+  ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
+  "geometryHash": "d7c35036e3519196",
+  "glbHash": "cb68478589ce76b4",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/O_EggAltar_A.glb",
-    "texture:meadow": "assets/kit/textures/O_EggAltar_A__meadow.png",
-    "preview:meadow": "assets/kit/previews/O_EggAltar_A__meadow.png",
-    "texture:candy": "assets/kit/textures/O_EggAltar_A__candy.png",
-    "preview:candy": "assets/kit/previews/O_EggAltar_A__candy.png",
-    "texture:crystal": "assets/kit/textures/O_EggAltar_A__crystal.png",
-    "preview:crystal": "assets/kit/previews/O_EggAltar_A__crystal.png",
-    "texture:storm": "assets/kit/textures/O_EggAltar_A__storm.png",
-    "preview:storm": "assets/kit/previews/O_EggAltar_A__storm.png"
+    "glb": "assets/kit/meshes/O_EggAltar_A.glb"
   },
   "timings": {
-    "build": 0.001,
-    "mesh": 0.026,
-    "bake": 0.368,
-    "render": 3.178
+    "build": 0.002,
+    "mesh": 0.003,
+    "bake": 0.0,
+    "render": 0.0
   },
   "roblox": {
     "model": null,

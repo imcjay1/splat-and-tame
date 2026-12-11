@@ -8,6 +8,8 @@
   "example": false,
   "tier": "S",
   "texture": "unique",
+  "textureReason": "over budget with the area atlas",
+  "sharedTris": 1956,
   "tags": [
     "sky",
     "cloud",
@@ -142,6 +144,8 @@
       ]
     }
   ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
   "geometryHash": "c2f4cb2ef79aa9d2",
   "glbHash": "09a08a1d7ae49233",
   "textureHash": {
@@ -161,8 +165,8 @@
   },
   "timings": {
     "build": 0.002,
-    "mesh": 0.016,
-    "bake": 1.001,
+    "mesh": 0.015,
+    "bake": 0.461,
     "render": 0.0
   },
   "roblox": {

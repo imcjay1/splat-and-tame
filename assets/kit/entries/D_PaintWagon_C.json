@@ -1,14 +1,22 @@
 {
   "name": "D_PaintWagon_C",
-  "def": "tools/voxel/defs/D_PaintWagon.py",
+  "kitId": "D_PaintWagon_C",
+  "def": "tools/voxel/defs/decor/D_PaintWagon.py",
   "variant": "C",
+  "group": "decor",
   "category": "prop",
+  "example": false,
+  "tier": "S",
+  "texture": "shared",
+  "textureReason": "default",
+  "sharedTris": 1424,
   "tags": [
     "decor",
     "wagon",
     "paint",
     "solid"
   ],
+  "solid": true,
   "island": "any",
   "palettes": [
     "meadow_a",
@@ -23,6 +31,7 @@
     20,
     32
   ],
+  "span": 32,
   "footprintStuds": [
     11.0,
     10.0,
@@ -40,13 +49,27 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 696,
+  "tris": 1424,
   "budget": 2000,
   "overBudget": false,
   "voxelCount": 1871,
+  "roles": [
+    "bark",
+    "bark.light",
+    "cloth",
+    "flower_a",
+    "flower_b",
+    "gold",
+    "leaf",
+    "leaf.light",
+    "roof",
+    "wood",
+    "wood.light",
+    "wood.shade"
+  ],
   "atlas": {
-    "width": 256,
-    "height": 256,
+    "width": 1024,
+    "height": 1024,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -54,7 +77,9 @@
       "name": "D_PaintWagon_C",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 696,
+      "tris": 1424,
+      "transparency": 0.0,
+      "role": null,
       "size": [
         10.5,
         7.0,
@@ -65,36 +90,122 @@
         3.5,
         -0.75
       ],
-      "transparency": 0.0,
       "colour": null
     }
   ],
-  "geometryHash": "c4319e8b16f1eaf9",
-  "textureHash": {
-    "meadow_a": "298ea5cd02aa9119",
-    "candy_a": "f0bdba8e966186ad",
-    "crystal_a": "96290d836267d369",
-    "storm_a": "5463aa4ba063a6d4",
-    "hub": "d27e13c74cd4865a"
-  },
+  "collision": [
+    {
+      "c": [
+        -4.5,
+        3.0,
+        0.0
+      ],
+      "s": [
+        2.0,
+        6.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        5.0,
+        2.0,
+        0.0
+      ],
+      "s": [
+        1.0,
+        4.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        0.5,
+        3.0,
+        1.0
+      ],
+      "s": [
+        8.0,
+        2.0,
+        10.0
+      ]
+    },
+    {
+      "c": [
+        0.5,
+        5.0,
+        -3.0
+      ],
+      "s": [
+        8.0,
+        2.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        -2.5,
+        5.0,
+        -1.0
+      ],
+      "s": [
+        2.0,
+        2.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        0.5,
+        5.0,
+        5.0
+      ],
+      "s": [
+        8.0,
+        2.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        2.5,
+        5.0,
+        -1.0
+      ],
+      "s": [
+        4.0,
+        2.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        3.5,
+        5.0,
+        2.0
+      ],
+      "s": [
+        2.0,
+        2.0,
+        4.0
+      ]
+    }
+  ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
+  "geometryHash": "5ec64ecaf353c5f3",
+  "glbHash": "cca43303564e4418",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/D_PaintWagon_C.glb",
-    "texture:meadow_a": "assets/kit/textures/D_PaintWagon_C__meadow_a.png",
-    "preview:meadow_a": "assets/kit/previews/D_PaintWagon_C__meadow_a.png",
-    "texture:candy_a": "assets/kit/textures/D_PaintWagon_C__candy_a.png",
-    "preview:candy_a": "assets/kit/previews/D_PaintWagon_C__candy_a.png",
-    "texture:crystal_a": "assets/kit/textures/D_PaintWagon_C__crystal_a.png",
-    "preview:crystal_a": "assets/kit/previews/D_PaintWagon_C__crystal_a.png",
-    "texture:storm_a": "assets/kit/textures/D_PaintWagon_C__storm_a.png",
-    "preview:storm_a": "assets/kit/previews/D_PaintWagon_C__storm_a.png",
-    "texture:hub": "assets/kit/textures/D_PaintWagon_C__hub.png",
-    "preview:hub": "assets/kit/previews/D_PaintWagon_C__hub.png"
+    "glb": "assets/kit/meshes/D_PaintWagon_C.glb"
   },
   "timings": {
-    "build": 0.021,
-    "mesh": 0.023,
-    "bake": 0.623,
-    "render": 3.986
+    "build": 0.003,
+    "mesh": 0.006,
+    "bake": 0.0,
+    "render": 0.0
   },
   "roblox": {
     "model": null,

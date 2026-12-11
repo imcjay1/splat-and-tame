@@ -7,7 +7,9 @@
   "category": "tile",
   "example": false,
   "tier": "S",
-  "texture": "unique",
+  "texture": "shared",
+  "textureReason": "default",
+  "sharedTris": 90,
   "tags": [
     "terrain",
     "rim",
@@ -19,7 +21,17 @@
     "meadow",
     "candy",
     "crystal",
-    "storm"
+    "storm",
+    "crystal_a",
+    "crystal_ab",
+    "crystal_b",
+    "crystal_bb",
+    "crystal_c",
+    "crystal_cb",
+    "crystal_d",
+    "crystal_db",
+    "crystal_e",
+    "crystal_eb"
   ],
   "voxelSize": 0.5,
   "voxels": [
@@ -48,7 +60,7 @@
     "+x",
     "-x"
   ],
-  "tris": 60,
+  "tris": 90,
   "budget": 300,
   "overBudget": false,
   "voxelCount": 592,
@@ -58,8 +70,8 @@
     "stone.shade"
   ],
   "atlas": {
-    "width": 256,
-    "height": 256,
+    "width": 1024,
+    "height": 1024,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -67,7 +79,7 @@
       "name": "T_Rim_Parapet_16_B",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 60,
+      "tris": 90,
       "transparency": 0.0,
       "role": null,
       "size": [
@@ -157,28 +169,21 @@
       ]
     }
   ],
-  "geometryHash": "7f805a2af69e6ff6",
-  "glbHash": "3dab724a705453ec",
-  "textureHash": {
-    "meadow": "754bda3b99ee2414",
-    "candy": "1640ceb97e27a34d",
-    "crystal": "e3a6a20be6f58305",
-    "storm": "9be74d04d4b348c4"
-  },
+  "collisionMode": "kit",
+  "collisionLimit": 12,
+  "geometryHash": "f36f90307296ae3a",
+  "glbHash": "6393b034640d7c20",
+  "textureHash": {},
   "spec": {},
   "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/T_Rim_Parapet_16_B.glb",
-    "texture:meadow": "assets/kit/textures/T_Rim_Parapet_16_B__meadow.png",
-    "texture:candy": "assets/kit/textures/T_Rim_Parapet_16_B__candy.png",
-    "texture:crystal": "assets/kit/textures/T_Rim_Parapet_16_B__crystal.png",
-    "texture:storm": "assets/kit/textures/T_Rim_Parapet_16_B__storm.png"
+    "glb": "assets/kit/meshes/T_Rim_Parapet_16_B.glb"
   },
   "timings": {
-    "build": 0.0,
+    "build": 0.001,
     "mesh": 0.001,
-    "bake": 0.055,
-    "render": 0.055
+    "bake": 0.0,
+    "render": 0.001
   },
   "roblox": {
     "model": null,

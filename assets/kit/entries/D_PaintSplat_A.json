@@ -1,14 +1,22 @@
 {
   "name": "D_PaintSplat_A",
-  "def": "tools/voxel/defs/D_PaintSplat.py",
+  "kitId": "D_PaintSplat_A",
+  "def": "tools/voxel/defs/decor/D_PaintSplat.py",
   "variant": "A",
+  "group": "decor",
   "category": "prop",
+  "example": false,
+  "tier": "S",
+  "texture": "shared",
+  "textureReason": "default",
+  "sharedTris": 412,
   "tags": [
     "decor",
     "paint",
     "decal",
     "sink0.5"
   ],
+  "solid": false,
   "island": "any",
   "palettes": [
     "meadow_a",
@@ -23,6 +31,7 @@
     3,
     20
   ],
+  "span": 20,
   "footprintStuds": [
     10.0,
     1.5,
@@ -40,13 +49,18 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 196,
+  "tris": 412,
   "budget": 2000,
   "overBudget": false,
   "voxelCount": 270,
+  "roles": [
+    "flower_a",
+    "flower_a.light",
+    "flower_a.shade"
+  ],
   "atlas": {
-    "width": 128,
-    "height": 128,
+    "width": 1024,
+    "height": 1024,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -54,7 +68,9 @@
       "name": "D_PaintSplat_A",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 196,
+      "tris": 412,
+      "transparency": 0.0,
+      "role": null,
       "size": [
         9.5,
         1.0,
@@ -65,36 +81,170 @@
         0.5,
         0.25
       ],
-      "transparency": 0.0,
       "colour": null
     }
   ],
-  "geometryHash": "b2fbfc760ae50cda",
-  "textureHash": {
-    "meadow_a": "cee9ca8df5cc38e9",
-    "candy_a": "04c98c7ed004cac4",
-    "crystal_a": "02f4d37d4287ec8b",
-    "storm_a": "9399bb9e13678863",
-    "hub": "f4525f26c3cffed6"
-  },
+  "collision": [
+    {
+      "c": [
+        -4.0,
+        0.5,
+        -2.5
+      ],
+      "s": [
+        2.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        -4.5,
+        0.5,
+        1.5
+      ],
+      "s": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        -3.5,
+        0.5,
+        3.0
+      ],
+      "s": [
+        1.0,
+        1.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        -0.5,
+        0.5,
+        -1.0
+      ],
+      "s": [
+        5.0,
+        1.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        -1.5,
+        0.5,
+        -3.0
+      ],
+      "s": [
+        1.0,
+        1.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        0.5,
+        0.5,
+        1.0
+      ],
+      "s": [
+        5.0,
+        1.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        0.5,
+        0.5,
+        -2.5
+      ],
+      "s": [
+        3.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        1.0,
+        0.5,
+        2.5
+      ],
+      "s": [
+        4.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        0.5,
+        3.5
+      ],
+      "s": [
+        2.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        -0.5,
+        0.5,
+        4.5
+      ],
+      "s": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        1.0,
+        0.5,
+        -3.5
+      ],
+      "s": [
+        2.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        3.5,
+        0.5,
+        -0.5
+      ],
+      "s": [
+        3.0,
+        1.0,
+        1.0
+      ]
+    }
+  ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
+  "geometryHash": "47e837fb9f6c942d",
+  "glbHash": "0216fb285fa416b6",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/D_PaintSplat_A.glb",
-    "texture:meadow_a": "assets/kit/textures/D_PaintSplat_A__meadow_a.png",
-    "preview:meadow_a": "assets/kit/previews/D_PaintSplat_A__meadow_a.png",
-    "texture:candy_a": "assets/kit/textures/D_PaintSplat_A__candy_a.png",
-    "preview:candy_a": "assets/kit/previews/D_PaintSplat_A__candy_a.png",
-    "texture:crystal_a": "assets/kit/textures/D_PaintSplat_A__crystal_a.png",
-    "preview:crystal_a": "assets/kit/previews/D_PaintSplat_A__crystal_a.png",
-    "texture:storm_a": "assets/kit/textures/D_PaintSplat_A__storm_a.png",
-    "preview:storm_a": "assets/kit/previews/D_PaintSplat_A__storm_a.png",
-    "texture:hub": "assets/kit/textures/D_PaintSplat_A__hub.png",
-    "preview:hub": "assets/kit/previews/D_PaintSplat_A__hub.png"
+    "glb": "assets/kit/meshes/D_PaintSplat_A.glb"
   },
   "timings": {
     "build": 0.001,
     "mesh": 0.001,
-    "bake": 0.202,
-    "render": 2.213
+    "bake": 0.0,
+    "render": 0.0
   },
   "roblox": {
     "model": null,

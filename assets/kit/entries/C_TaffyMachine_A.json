@@ -1,14 +1,22 @@
 {
   "name": "C_TaffyMachine_A",
+  "kitId": "C_TaffyMachine_A",
   "def": "tools/voxel/defs/candy/TaffyMachine.py",
   "variant": "A",
+  "group": "candy",
   "category": "building",
+  "example": false,
+  "tier": "S",
+  "texture": "shared",
+  "textureReason": "default",
+  "sharedTris": 1728,
   "tags": [
     "candy",
     "setpiece",
     "building",
     "solid"
   ],
+  "solid": true,
   "island": "candy",
   "palettes": [
     "candy_a",
@@ -28,6 +36,7 @@
     50,
     36
   ],
+  "span": 50,
   "footprintStuds": [
     22.0,
     25.0,
@@ -45,13 +54,28 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 608,
+  "tris": 1728,
   "budget": 6000,
   "overBudget": false,
   "voxelCount": 25306,
+  "roles": [
+    "cloth.shade",
+    "gold",
+    "gold.light",
+    "leaf",
+    "leaf.light",
+    "leaf_alt",
+    "metal",
+    "roof",
+    "roof.light",
+    "trim",
+    "trim.shade",
+    "window",
+    "window.light"
+  ],
   "atlas": {
-    "width": 512,
-    "height": 512,
+    "width": 1024,
+    "height": 1024,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -59,7 +83,9 @@
       "name": "C_TaffyMachine_A",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 608,
+      "tris": 1728,
+      "transparency": 0.0,
+      "role": null,
       "size": [
         22.0,
         21.5,
@@ -70,51 +96,170 @@
         10.75,
         0.0
       ],
-      "transparency": 0.0,
       "colour": null
     }
   ],
-  "geometryHash": "ce077119b682b687",
-  "textureHash": {
-    "candy_a": "c5311aafb81794e2",
-    "candy_ab": "506574d5f3db74b0",
-    "candy_b": "93fdf237b8b9aa34",
-    "candy_bb": "43345d05f6c2d3d4",
-    "candy_c": "fc2e57f465bc0411",
-    "candy_cb": "dafe5dc656ae89de",
-    "candy_d": "3d5897f9f9096304",
-    "candy_db": "58bf0400a7efdea8",
-    "candy_e": "62894b193c140d2e",
-    "candy_eb": "49d75d71328c8fc8"
-  },
+  "collision": [
+    {
+      "c": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "s": [
+        22.0,
+        2.0,
+        18.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        5.0,
+        0.0
+      ],
+      "s": [
+        18.0,
+        6.0,
+        14.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        3.0,
+        -8.0
+      ],
+      "s": [
+        10.0,
+        2.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        9.0,
+        1.0
+      ],
+      "s": [
+        18.0,
+        2.0,
+        12.0
+      ]
+    },
+    {
+      "c": [
+        -7.0,
+        16.0,
+        0.0
+      ],
+      "s": [
+        4.0,
+        12.0,
+        6.0
+      ]
+    },
+    {
+      "c": [
+        7.0,
+        16.0,
+        0.0
+      ],
+      "s": [
+        4.0,
+        12.0,
+        6.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        16.0,
+        0.0
+      ],
+      "s": [
+        6.0,
+        4.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        17.0,
+        -2.0
+      ],
+      "s": [
+        10.0,
+        2.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        -4.0,
+        18.0,
+        0.0
+      ],
+      "s": [
+        2.0,
+        4.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        4.0,
+        18.0,
+        0.0
+      ],
+      "s": [
+        2.0,
+        4.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        -4.0,
+        19.0,
+        -2.0
+      ],
+      "s": [
+        2.0,
+        2.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        4.0,
+        19.0,
+        -2.0
+      ],
+      "s": [
+        2.0,
+        2.0,
+        2.0
+      ]
+    }
+  ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
+  "geometryHash": "9f4e03d951057326",
+  "glbHash": "6c704fdf1f86ea6b",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/C_TaffyMachine_A.glb",
-    "texture:candy_a": "assets/kit/textures/C_TaffyMachine_A__candy_a.png",
-    "preview:candy_a": "assets/kit/previews/C_TaffyMachine_A__candy_a.png",
-    "texture:candy_ab": "assets/kit/textures/C_TaffyMachine_A__candy_ab.png",
-    "preview:candy_ab": "assets/kit/previews/C_TaffyMachine_A__candy_ab.png",
-    "texture:candy_b": "assets/kit/textures/C_TaffyMachine_A__candy_b.png",
-    "preview:candy_b": "assets/kit/previews/C_TaffyMachine_A__candy_b.png",
-    "texture:candy_bb": "assets/kit/textures/C_TaffyMachine_A__candy_bb.png",
-    "preview:candy_bb": "assets/kit/previews/C_TaffyMachine_A__candy_bb.png",
-    "texture:candy_c": "assets/kit/textures/C_TaffyMachine_A__candy_c.png",
-    "preview:candy_c": "assets/kit/previews/C_TaffyMachine_A__candy_c.png",
-    "texture:candy_cb": "assets/kit/textures/C_TaffyMachine_A__candy_cb.png",
-    "preview:candy_cb": "assets/kit/previews/C_TaffyMachine_A__candy_cb.png",
-    "texture:candy_d": "assets/kit/textures/C_TaffyMachine_A__candy_d.png",
-    "preview:candy_d": "assets/kit/previews/C_TaffyMachine_A__candy_d.png",
-    "texture:candy_db": "assets/kit/textures/C_TaffyMachine_A__candy_db.png",
-    "preview:candy_db": "assets/kit/previews/C_TaffyMachine_A__candy_db.png",
-    "texture:candy_e": "assets/kit/textures/C_TaffyMachine_A__candy_e.png",
-    "preview:candy_e": "assets/kit/previews/C_TaffyMachine_A__candy_e.png",
-    "texture:candy_eb": "assets/kit/textures/C_TaffyMachine_A__candy_eb.png",
-    "preview:candy_eb": "assets/kit/previews/C_TaffyMachine_A__candy_eb.png"
+    "glb": "assets/kit/meshes/C_TaffyMachine_A.glb"
   },
   "timings": {
-    "build": 0.077,
-    "mesh": 0.033,
-    "bake": 1.284,
-    "render": 10.182
+    "build": 0.022,
+    "mesh": 0.016,
+    "bake": 0.0,
+    "render": 0.0
   },
   "roblox": {
     "model": null,

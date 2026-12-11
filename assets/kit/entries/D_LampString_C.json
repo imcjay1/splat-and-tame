@@ -1,14 +1,22 @@
 {
   "name": "D_LampString_C",
-  "def": "tools/voxel/defs/D_LampString.py",
+  "kitId": "D_LampString_C",
+  "def": "tools/voxel/defs/decor/D_LampString.py",
   "variant": "C",
+  "group": "decor",
   "category": "prop",
+  "example": false,
+  "tier": "S",
+  "texture": "shared",
+  "textureReason": "default",
+  "sharedTris": 422,
   "tags": [
     "decor",
     "lamps",
     "glow",
     "string"
   ],
+  "solid": false,
   "island": "any",
   "palettes": [
     "meadow_a",
@@ -23,6 +31,7 @@
     18,
     4
   ],
+  "span": 32,
   "footprintStuds": [
     16.0,
     9.0,
@@ -40,13 +49,22 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 376,
+  "tris": 422,
   "budget": 2000,
   "overBudget": false,
   "voxelCount": 252,
+  "roles": [
+    "bark",
+    "bark.light",
+    "bark.shade",
+    "cloth",
+    "flower_a",
+    "glow",
+    "metal"
+  ],
   "atlas": {
-    "width": 256,
-    "height": 128,
+    "width": 1024,
+    "height": 1024,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -54,7 +72,9 @@
       "name": "D_LampString_C",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 264,
+      "tris": 310,
+      "transparency": 0.0,
+      "role": null,
       "size": [
         16.0,
         9.0,
@@ -65,7 +85,6 @@
         4.5,
         0.0
       ],
-      "transparency": 0.0,
       "colour": null
     },
     {
@@ -73,6 +92,8 @@
       "material": "Neon",
       "textured": false,
       "tris": 112,
+      "transparency": 0.0,
+      "role": "glow",
       "size": [
         10.0,
         2.0,
@@ -83,7 +104,6 @@
         5.0,
         0.0
       ],
-      "transparency": 0.0,
       "colour": {
         "meadow_a": "#FFE9A0",
         "candy_a": "#8FF0D0",
@@ -93,32 +113,155 @@
       }
     }
   ],
-  "geometryHash": "e9b0ef7e7d73445e",
-  "textureHash": {
-    "meadow_a": "b167345c72285523",
-    "candy_a": "b1eeadeefb1ed031",
-    "crystal_a": "ed452c88952929cc",
-    "storm_a": "b78a94d61731a9a1",
-    "hub": "d5ca0abd0099f696"
-  },
+  "collision": [
+    {
+      "c": [
+        -7.5,
+        4.5,
+        0.0
+      ],
+      "s": [
+        1.0,
+        9.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        7.5,
+        4.5,
+        0.0
+      ],
+      "s": [
+        1.0,
+        9.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        -1.5,
+        4.5,
+        -0.5
+      ],
+      "s": [
+        3.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        -1.0,
+        4.5,
+        0.5
+      ],
+      "s": [
+        2.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        1.5,
+        5.0,
+        -0.5
+      ],
+      "s": [
+        1.0,
+        2.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        -5.0,
+        5.5,
+        0.0
+      ],
+      "s": [
+        2.0,
+        1.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        -2.5,
+        5.5,
+        -0.5
+      ],
+      "s": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        3.0,
+        5.5,
+        0.0
+      ],
+      "s": [
+        2.0,
+        1.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        5.5,
+        6.0,
+        -0.5
+      ],
+      "s": [
+        1.0,
+        2.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        -4.5,
+        6.5,
+        -0.5
+      ],
+      "s": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        4.0,
+        6.5,
+        -0.5
+      ],
+      "s": [
+        2.0,
+        1.0,
+        1.0
+      ]
+    }
+  ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
+  "geometryHash": "1531a77aa25f626f",
+  "glbHash": "be83d6e3b6036996",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/D_LampString_C.glb",
-    "texture:meadow_a": "assets/kit/textures/D_LampString_C__meadow_a.png",
-    "preview:meadow_a": "assets/kit/previews/D_LampString_C__meadow_a.png",
-    "texture:candy_a": "assets/kit/textures/D_LampString_C__candy_a.png",
-    "preview:candy_a": "assets/kit/previews/D_LampString_C__candy_a.png",
-    "texture:crystal_a": "assets/kit/textures/D_LampString_C__crystal_a.png",
-    "preview:crystal_a": "assets/kit/previews/D_LampString_C__crystal_a.png",
-    "texture:storm_a": "assets/kit/textures/D_LampString_C__storm_a.png",
-    "preview:storm_a": "assets/kit/previews/D_LampString_C__storm_a.png",
-    "texture:hub": "assets/kit/textures/D_LampString_C__hub.png",
-    "preview:hub": "assets/kit/previews/D_LampString_C__hub.png"
+    "glb": "assets/kit/meshes/D_LampString_C.glb"
   },
   "timings": {
     "build": 0.001,
-    "mesh": 0.018,
-    "bake": 0.356,
-    "render": 1.752
+    "mesh": 0.001,
+    "bake": 0.0,
+    "render": 0.0
   },
   "roblox": {
     "model": null,

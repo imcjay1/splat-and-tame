@@ -1,13 +1,21 @@
 {
   "name": "H_House_A",
+  "kitId": "H_House_A",
   "def": "tools/voxel/defs/hub/H_House.py",
   "variant": "A",
+  "group": "hub",
   "category": "building",
+  "example": false,
+  "tier": "S",
+  "texture": "shared",
+  "textureReason": "default",
+  "sharedTris": 2342,
   "tags": [
     "house",
     "hub",
     "solid"
   ],
+  "solid": true,
   "island": "hub",
   "palettes": [
     "meadow",
@@ -21,6 +29,7 @@
     28,
     22
   ],
+  "span": 28,
   "footprintStuds": [
     12.0,
     14.0,
@@ -38,13 +47,30 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 492,
+  "tris": 2342,
   "budget": 2500,
   "overBudget": false,
   "voxelCount": 8810,
+  "roles": [
+    "bark",
+    "flower_a",
+    "gold",
+    "leaf",
+    "roof",
+    "roof.light",
+    "roof.shade",
+    "stone",
+    "stone.light",
+    "stone.shade",
+    "trim",
+    "window",
+    "wood",
+    "wood.light",
+    "wood.shade"
+  ],
   "atlas": {
-    "width": 512,
-    "height": 256,
+    "width": 1024,
+    "height": 1024,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -52,7 +78,9 @@
       "name": "H_House_A",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 492,
+      "tris": 2342,
+      "transparency": 0.0,
+      "role": null,
       "size": [
         12.0,
         13.0,
@@ -63,33 +91,122 @@
         6.5,
         0.0
       ],
-      "transparency": 0.0,
       "colour": null
     }
   ],
-  "geometryHash": "7261b84e03ad3287",
-  "textureHash": {
-    "meadow": "2b9c12f4975d1fbb",
-    "candy": "281498d7895e682e",
-    "crystal": "827c8f559ac26a31",
-    "storm": "2c2b228b18ce5836"
-  },
+  "collision": [
+    {
+      "c": [
+        0.0,
+        1.0,
+        -0.5
+      ],
+      "s": [
+        12.0,
+        2.0,
+        10.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        1.0,
+        5.0
+      ],
+      "s": [
+        8.0,
+        2.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        6.0,
+        0.5
+      ],
+      "s": [
+        12.0,
+        8.0,
+        8.0
+      ]
+    },
+    {
+      "c": [
+        2.0,
+        3.0,
+        -4.5
+      ],
+      "s": [
+        4.0,
+        2.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        1.0,
+        7.0,
+        -4.5
+      ],
+      "s": [
+        2.0,
+        6.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        -3.0,
+        8.0,
+        -4.5
+      ],
+      "s": [
+        6.0,
+        4.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        4.0,
+        8.0,
+        -4.5
+      ],
+      "s": [
+        4.0,
+        4.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        11.0,
+        -0.5
+      ],
+      "s": [
+        12.0,
+        2.0,
+        6.0
+      ]
+    }
+  ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
+  "geometryHash": "7aa6ebd6d154ee9f",
+  "glbHash": "da21540c716000e4",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/H_House_A.glb",
-    "texture:meadow": "assets/kit/textures/H_House_A__meadow.png",
-    "preview:meadow": "assets/kit/previews/H_House_A__meadow.png",
-    "texture:candy": "assets/kit/textures/H_House_A__candy.png",
-    "preview:candy": "assets/kit/previews/H_House_A__candy.png",
-    "texture:crystal": "assets/kit/textures/H_House_A__crystal.png",
-    "preview:crystal": "assets/kit/previews/H_House_A__crystal.png",
-    "texture:storm": "assets/kit/textures/H_House_A__storm.png",
-    "preview:storm": "assets/kit/previews/H_House_A__storm.png"
+    "glb": "assets/kit/meshes/H_House_A.glb"
   },
   "timings": {
-    "build": 0.021,
-    "mesh": 0.019,
-    "bake": 0.34,
-    "render": 9.149
+    "build": 0.02,
+    "mesh": 0.002,
+    "bake": 0.472,
+    "render": 0.0
   },
   "roblox": {
     "model": null,

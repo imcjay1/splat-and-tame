@@ -1,13 +1,21 @@
 {
   "name": "D_Scarecrow_B",
-  "def": "tools/voxel/defs/D_Scarecrow.py",
+  "kitId": "D_Scarecrow_B",
+  "def": "tools/voxel/defs/decor/D_Scarecrow.py",
   "variant": "B",
+  "group": "decor",
   "category": "prop",
+  "example": false,
+  "tier": "S",
+  "texture": "shared",
+  "textureReason": "default",
+  "sharedTris": 578,
   "tags": [
     "decor",
     "scarecrow",
     "solid"
   ],
+  "solid": true,
   "island": "any",
   "palettes": [
     "meadow_a",
@@ -22,6 +30,7 @@
     36,
     10
   ],
+  "span": 36,
   "footprintStuds": [
     11.0,
     18.0,
@@ -39,13 +48,28 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 468,
+  "tris": 578,
   "budget": 2000,
   "overBudget": false,
   "voxelCount": 1018,
+  "roles": [
+    "bark",
+    "cloth",
+    "flower_a",
+    "flower_b",
+    "flower_b.light",
+    "flower_b.shade",
+    "glow",
+    "gold",
+    "leaf",
+    "path",
+    "roof",
+    "roof.shade",
+    "soil"
+  ],
   "atlas": {
-    "width": 256,
-    "height": 256,
+    "width": 1024,
+    "height": 1024,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -53,7 +77,9 @@
       "name": "D_Scarecrow_B",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 444,
+      "tris": 554,
+      "transparency": 0.0,
+      "role": null,
       "size": [
         11.0,
         15.5,
@@ -64,7 +90,6 @@
         7.75,
         0.0
       ],
-      "transparency": 0.0,
       "colour": null
     },
     {
@@ -72,6 +97,8 @@
       "material": "Neon",
       "textured": false,
       "tris": 24,
+      "transparency": 0.0,
+      "role": "glow",
       "size": [
         3.0,
         2.5,
@@ -82,7 +109,6 @@
         12.25,
         -1.75
       ],
-      "transparency": 0.0,
       "colour": {
         "meadow_a": "#FFE9A0",
         "candy_a": "#8FF0D0",
@@ -92,32 +118,95 @@
       }
     }
   ],
-  "geometryHash": "0177d9bfa2f0fb38",
-  "textureHash": {
-    "meadow_a": "bbf436bb5e0b054f",
-    "candy_a": "8b9b07bb7673753f",
-    "crystal_a": "360a7e8b1d6ce3b9",
-    "storm_a": "bf10c117113fa291",
-    "hub": "346807ae473d9b5f"
-  },
+  "collision": [
+    {
+      "c": [
+        -0.5,
+        7.0,
+        0.5
+      ],
+      "s": [
+        2.0,
+        14.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        1.5,
+        9.0,
+        0.5
+      ],
+      "s": [
+        2.0,
+        10.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        -3.5,
+        9.0,
+        0.5
+      ],
+      "s": [
+        4.0,
+        2.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        3.5,
+        9.0,
+        0.5
+      ],
+      "s": [
+        2.0,
+        2.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        -0.5,
+        12.0,
+        -1.5
+      ],
+      "s": [
+        2.0,
+        4.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        1.5,
+        13.0,
+        -1.5
+      ],
+      "s": [
+        2.0,
+        2.0,
+        2.0
+      ]
+    }
+  ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
+  "geometryHash": "3d89c5c64e2196a0",
+  "glbHash": "8b634944f912d7d1",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/D_Scarecrow_B.glb",
-    "texture:meadow_a": "assets/kit/textures/D_Scarecrow_B__meadow_a.png",
-    "preview:meadow_a": "assets/kit/previews/D_Scarecrow_B__meadow_a.png",
-    "texture:candy_a": "assets/kit/textures/D_Scarecrow_B__candy_a.png",
-    "preview:candy_a": "assets/kit/previews/D_Scarecrow_B__candy_a.png",
-    "texture:crystal_a": "assets/kit/textures/D_Scarecrow_B__crystal_a.png",
-    "preview:crystal_a": "assets/kit/previews/D_Scarecrow_B__crystal_a.png",
-    "texture:storm_a": "assets/kit/textures/D_Scarecrow_B__storm_a.png",
-    "preview:storm_a": "assets/kit/previews/D_Scarecrow_B__storm_a.png",
-    "texture:hub": "assets/kit/textures/D_Scarecrow_B__hub.png",
-    "preview:hub": "assets/kit/previews/D_Scarecrow_B__hub.png"
+    "glb": "assets/kit/meshes/D_Scarecrow_B.glb"
   },
   "timings": {
-    "build": 0.013,
+    "build": 0.001,
     "mesh": 0.002,
-    "bake": 0.293,
-    "render": 1.574
+    "bake": 0.0,
+    "render": 0.0
   },
   "roblox": {
     "model": null,

@@ -1,12 +1,20 @@
 {
   "name": "N_GrassTuft_C",
+  "kitId": "N_GrassTuft_C",
   "def": "tools/voxel/defs/nature/N_GrassTuft.py",
   "variant": "C",
+  "group": "nature",
   "category": "foliage",
+  "example": false,
+  "tier": "F",
+  "texture": "shared",
+  "textureReason": "default",
+  "sharedTris": 230,
   "tags": [
     "plant",
     "decor"
   ],
+  "solid": false,
   "island": "any",
   "palettes": [
     "meadow",
@@ -21,6 +29,7 @@
     16,
     16
   ],
+  "span": 16,
   "footprintStuds": [
     4.0,
     4.0,
@@ -38,13 +47,20 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 100,
+  "tris": 230,
   "budget": 550,
   "overBudget": false,
   "voxelCount": 99,
+  "roles": [
+    "leaf",
+    "leaf.light",
+    "leaf.shade",
+    "leaf_alt",
+    "leaf_alt.light"
+  ],
   "atlas": {
-    "width": 128,
-    "height": 128,
+    "width": 1024,
+    "height": 1024,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -52,7 +68,9 @@
       "name": "N_GrassTuft_C",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 100,
+      "tris": 230,
+      "transparency": 0.0,
+      "role": null,
       "size": [
         1.75,
         4.0,
@@ -63,40 +81,28 @@
         2.0,
         0.25
       ],
-      "transparency": 0.0,
       "colour": null
     }
   ],
-  "geometryHash": "40fdcadcda5915cd",
-  "textureHash": {
-    "meadow": "1fcbe4ea6f289405",
-    "meadow_d": "bb2fbc748e7d8a73",
-    "candy": "6c9f88413f464f21",
-    "crystal": "6944b2463574fcd5",
-    "storm": "c7b25ba762ac1009"
-  },
+  "collision": [],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
+  "geometryHash": "0b34c1a29124617d",
+  "glbHash": "ae28297db202a357",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/N_GrassTuft_C.glb",
-    "texture:meadow": "assets/kit/textures/N_GrassTuft_C__meadow.png",
-    "preview:meadow": "assets/kit/previews/N_GrassTuft_C__meadow.png",
-    "texture:meadow_d": "assets/kit/textures/N_GrassTuft_C__meadow_d.png",
-    "preview:meadow_d": "assets/kit/previews/N_GrassTuft_C__meadow_d.png",
-    "texture:candy": "assets/kit/textures/N_GrassTuft_C__candy.png",
-    "preview:candy": "assets/kit/previews/N_GrassTuft_C__candy.png",
-    "texture:crystal": "assets/kit/textures/N_GrassTuft_C__crystal.png",
-    "preview:crystal": "assets/kit/previews/N_GrassTuft_C__crystal.png",
-    "texture:storm": "assets/kit/textures/N_GrassTuft_C__storm.png",
-    "preview:storm": "assets/kit/previews/N_GrassTuft_C__storm.png"
+    "glb": "assets/kit/meshes/N_GrassTuft_C.glb"
   },
   "timings": {
     "build": 0.001,
     "mesh": 0.001,
-    "bake": 0.093,
-    "render": 2.545
+    "bake": 0.0,
+    "render": 0.0
   },
   "roblox": {
     "model": null,
     "textures": {}
-  },
-  "spec": {}
+  }
 }

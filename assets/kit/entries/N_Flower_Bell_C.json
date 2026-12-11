@@ -1,12 +1,20 @@
 {
   "name": "N_Flower_Bell_C",
+  "kitId": "N_Flower_Bell_C",
   "def": "tools/voxel/defs/nature/N_Flower_Bell.py",
   "variant": "C",
+  "group": "nature",
   "category": "foliage",
+  "example": false,
+  "tier": "F",
+  "texture": "shared",
+  "textureReason": "default",
+  "sharedTris": 114,
   "tags": [
     "plant",
     "decor"
   ],
+  "solid": false,
   "island": "any",
   "palettes": [
     "meadow",
@@ -19,6 +27,7 @@
     17,
     14
   ],
+  "span": 17,
   "footprintStuds": [
     4.0,
     4.25,
@@ -36,13 +45,19 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 96,
+  "tris": 114,
   "budget": 350,
   "overBudget": false,
   "voxelCount": 169,
+  "roles": [
+    "leaf",
+    "leaf_alt",
+    "leaf_alt.light",
+    "leaf_alt.shade"
+  ],
   "atlas": {
-    "width": 128,
-    "height": 128,
+    "width": 1024,
+    "height": 1024,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -50,7 +65,9 @@
       "name": "N_Flower_Bell_C",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 96,
+      "tris": 114,
+      "transparency": 0.0,
+      "role": null,
       "size": [
         2.5,
         4.0,
@@ -61,34 +78,41 @@
         2.0,
         0.0
       ],
-      "transparency": 0.0,
       "colour": null
     }
   ],
-  "geometryHash": "14cb25372c6370d8",
-  "textureHash": {
-    "meadow": "b0e843bcc1c9ab07",
-    "meadow_d": "dcfac956211a5a1c",
-    "candy": "f545ebd61c53edce"
-  },
+  "collision": [
+    {
+      "c": [
+        0.5,
+        2.5,
+        -0.25
+      ],
+      "s": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    }
+  ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
+  "geometryHash": "0515f00083524421",
+  "glbHash": "fd266d91c92d68de",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/N_Flower_Bell_C.glb",
-    "texture:meadow": "assets/kit/textures/N_Flower_Bell_C__meadow.png",
-    "preview:meadow": "assets/kit/previews/N_Flower_Bell_C__meadow.png",
-    "texture:meadow_d": "assets/kit/textures/N_Flower_Bell_C__meadow_d.png",
-    "preview:meadow_d": "assets/kit/previews/N_Flower_Bell_C__meadow_d.png",
-    "texture:candy": "assets/kit/textures/N_Flower_Bell_C__candy.png",
-    "preview:candy": "assets/kit/previews/N_Flower_Bell_C__candy.png"
+    "glb": "assets/kit/meshes/N_Flower_Bell_C.glb"
   },
   "timings": {
     "build": 0.001,
     "mesh": 0.001,
-    "bake": 0.044,
-    "render": 1.363
+    "bake": 0.0,
+    "render": 0.0
   },
   "roblox": {
     "model": null,
     "textures": {}
-  },
-  "spec": {}
+  }
 }

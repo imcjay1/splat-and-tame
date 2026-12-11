@@ -1,13 +1,21 @@
 {
   "name": "O_RailingCorner_B",
+  "kitId": "O_RailingCorner_B",
   "def": "tools/voxel/defs/structures/O_RailingCorner.py",
   "variant": "B",
+  "group": "structures",
   "category": "fence",
+  "example": false,
+  "tier": "S",
+  "texture": "unique",
+  "textureReason": "over budget with the area atlas",
+  "sharedTris": 378,
   "tags": [
     "railing",
     "edge",
     "solid"
   ],
+  "solid": true,
   "island": "meadow",
   "palettes": [
     "meadow",
@@ -21,6 +29,7 @@
     8,
     16
   ],
+  "span": 16,
   "footprintStuds": [
     8.0,
     4.0,
@@ -42,6 +51,12 @@
   "budget": 300,
   "overBudget": false,
   "voxelCount": 568,
+  "roles": [
+    "accent",
+    "stone",
+    "stone.light",
+    "stone.shade"
+  ],
   "atlas": {
     "width": 256,
     "height": 128,
@@ -53,6 +68,8 @@
       "material": "SmoothPlastic",
       "textured": true,
       "tris": 198,
+      "transparency": 0.0,
+      "role": null,
       "size": [
         8.0,
         4.0,
@@ -63,33 +80,119 @@
         2.0,
         0.0
       ],
-      "transparency": 0.0,
       "colour": null
     }
   ],
+  "collision": [
+    {
+      "c": [
+        0.0,
+        0.5,
+        -3.0
+      ],
+      "s": [
+        8.0,
+        1.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        -3.0,
+        0.5,
+        1.0
+      ],
+      "s": [
+        2.0,
+        1.0,
+        6.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        2.5,
+        -3.5
+      ],
+      "s": [
+        8.0,
+        3.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        -3.0,
+        2.5,
+        -2.5
+      ],
+      "s": [
+        2.0,
+        3.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        -3.5,
+        2.5,
+        1.0
+      ],
+      "s": [
+        1.0,
+        3.0,
+        6.0
+      ]
+    },
+    {
+      "c": [
+        -2.5,
+        3.0,
+        1.0
+      ],
+      "s": [
+        1.0,
+        2.0,
+        6.0
+      ]
+    },
+    {
+      "c": [
+        1.0,
+        3.0,
+        -2.5
+      ],
+      "s": [
+        6.0,
+        2.0,
+        1.0
+      ]
+    }
+  ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
   "geometryHash": "830f98d14926809a",
+  "glbHash": "102b5e944ad27da0",
   "textureHash": {
     "meadow": "93a64fcee7df7e19",
     "candy": "f5f452cdbd442f95",
     "crystal": "eeaef664d450348a",
     "storm": "7d4d3a1d34ace2ca"
   },
+  "spec": {},
+  "sockets": null,
   "files": {
     "glb": "assets/kit/meshes/O_RailingCorner_B.glb",
     "texture:meadow": "assets/kit/textures/O_RailingCorner_B__meadow.png",
-    "preview:meadow": "assets/kit/previews/O_RailingCorner_B__meadow.png",
     "texture:candy": "assets/kit/textures/O_RailingCorner_B__candy.png",
-    "preview:candy": "assets/kit/previews/O_RailingCorner_B__candy.png",
     "texture:crystal": "assets/kit/textures/O_RailingCorner_B__crystal.png",
-    "preview:crystal": "assets/kit/previews/O_RailingCorner_B__crystal.png",
-    "texture:storm": "assets/kit/textures/O_RailingCorner_B__storm.png",
-    "preview:storm": "assets/kit/previews/O_RailingCorner_B__storm.png"
+    "texture:storm": "assets/kit/textures/O_RailingCorner_B__storm.png"
   },
   "timings": {
-    "build": 0.002,
-    "mesh": 0.001,
-    "bake": 0.144,
-    "render": 4.248
+    "build": 0.001,
+    "mesh": 0.006,
+    "bake": 0.08,
+    "render": 0.0
   },
   "roblox": {
     "model": null,

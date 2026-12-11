@@ -1,13 +1,21 @@
 {
   "name": "C_CookieStone_C",
+  "kitId": "C_CookieStone_C",
   "def": "tools/voxel/defs/candy/CookieStone.py",
   "variant": "C",
+  "group": "candy",
   "category": "tile",
+  "example": false,
+  "tier": "S",
+  "texture": "shared",
+  "textureReason": "default",
+  "sharedTris": 332,
   "tags": [
     "candy",
     "ground",
     "walkable"
   ],
+  "solid": false,
   "island": "candy",
   "palettes": [
     "candy_a",
@@ -27,6 +35,7 @@
     4,
     16
   ],
+  "span": 16,
   "footprintStuds": [
     8.0,
     2.0,
@@ -44,13 +53,20 @@
   ],
   "groundY": 1.5,
   "closedSides": [],
-  "tris": 192,
+  "tris": 332,
   "budget": 600,
   "overBudget": false,
   "voxelCount": 580,
+  "roles": [
+    "roof",
+    "roof.shade",
+    "soil",
+    "soil.light",
+    "soil.shade"
+  ],
   "atlas": {
-    "width": 256,
-    "height": 64,
+    "width": 1024,
+    "height": 1024,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -58,7 +74,9 @@
       "name": "C_CookieStone_C",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 192,
+      "tris": 332,
+      "transparency": 0.0,
+      "role": null,
       "size": [
         8.0,
         1.5,
@@ -69,51 +87,38 @@
         0.75,
         0.0
       ],
-      "transparency": 0.0,
       "colour": null
     }
   ],
-  "geometryHash": "5e3a412a07905cd1",
-  "textureHash": {
-    "candy_a": "a9260fc908bbb84f",
-    "candy_ab": "a9260fc908bbb84f",
-    "candy_b": "c78680503cf3ae6d",
-    "candy_bb": "c78680503cf3ae6d",
-    "candy_c": "877a44a0c339bd5d",
-    "candy_cb": "877a44a0c339bd5d",
-    "candy_d": "88fcf62a52e7b3b4",
-    "candy_db": "88fcf62a52e7b3b4",
-    "candy_e": "c16d6f9256b30edf",
-    "candy_eb": "c16d6f9256b30edf"
-  },
+  "collision": [
+    {
+      "c": [
+        0.0,
+        0.75,
+        0.0
+      ],
+      "s": [
+        8.0,
+        1.5,
+        8.0
+      ]
+    }
+  ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
+  "geometryHash": "1aa462dd3d01bb64",
+  "glbHash": "e6b97463df62fc29",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/C_CookieStone_C.glb",
-    "texture:candy_a": "assets/kit/textures/C_CookieStone_C__candy_a.png",
-    "preview:candy_a": "assets/kit/previews/C_CookieStone_C__candy_a.png",
-    "texture:candy_ab": "assets/kit/textures/C_CookieStone_C__candy_ab.png",
-    "preview:candy_ab": "assets/kit/previews/C_CookieStone_C__candy_ab.png",
-    "texture:candy_b": "assets/kit/textures/C_CookieStone_C__candy_b.png",
-    "preview:candy_b": "assets/kit/previews/C_CookieStone_C__candy_b.png",
-    "texture:candy_bb": "assets/kit/textures/C_CookieStone_C__candy_bb.png",
-    "preview:candy_bb": "assets/kit/previews/C_CookieStone_C__candy_bb.png",
-    "texture:candy_c": "assets/kit/textures/C_CookieStone_C__candy_c.png",
-    "preview:candy_c": "assets/kit/previews/C_CookieStone_C__candy_c.png",
-    "texture:candy_cb": "assets/kit/textures/C_CookieStone_C__candy_cb.png",
-    "preview:candy_cb": "assets/kit/previews/C_CookieStone_C__candy_cb.png",
-    "texture:candy_d": "assets/kit/textures/C_CookieStone_C__candy_d.png",
-    "preview:candy_d": "assets/kit/previews/C_CookieStone_C__candy_d.png",
-    "texture:candy_db": "assets/kit/textures/C_CookieStone_C__candy_db.png",
-    "preview:candy_db": "assets/kit/previews/C_CookieStone_C__candy_db.png",
-    "texture:candy_e": "assets/kit/textures/C_CookieStone_C__candy_e.png",
-    "preview:candy_e": "assets/kit/previews/C_CookieStone_C__candy_e.png",
-    "texture:candy_eb": "assets/kit/textures/C_CookieStone_C__candy_eb.png",
-    "preview:candy_eb": "assets/kit/previews/C_CookieStone_C__candy_eb.png"
+    "glb": "assets/kit/meshes/C_CookieStone_C.glb"
   },
   "timings": {
     "build": 0.001,
     "mesh": 0.001,
-    "bake": 0.213,
-    "render": 7.275
+    "bake": 0.0,
+    "render": 0.0
   },
   "roblox": {
     "model": null,

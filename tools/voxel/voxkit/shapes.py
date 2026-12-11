@@ -340,6 +340,64 @@ def carve_glyph(g, x: int, y: int, z: int, glyph: str | list[str], stroke: str =
     return strokes
 
 
+def bevel(g, mask: np.ndarray | None = None, depth: int = 1, top: bool = True, bottom: bool = False,
+          vertical: bool = False, y_min: int = 0, role: str | None = None, closed: tuple[str, ...] = ()) -> np.ndarray:
+    """Stepped bevel for any tier (made for T, 1 stud per voxel): removes the voxels on the exposed edges of `mask`
+    (default: every solid voxel), `depth` steps deep, so a block's top rim reads as a chamfer instead of a hard box
+    corner. top: edges between the top face and a side; bottom: between the underside and a side; vertical: the
+    upright corners between two sides. Only voxels at y >= y_min change. Sides listed in `closed` ("+x", "-x", "+z",
+    "-z") count as covered (a tile seam stays flush). role=None clears the voxels; a role repaints them instead (a
+    darker rim). Returns the mask of changed voxels."""
+    m = (g.solid if mask is None else (mask & g.solid)).copy()
+    changed = np.zeros(g.shape, bool)
+    covered = {"+x": False, "-x": False, "+z": False, "-z": False}
+    for c in closed:
+        covered[c] = True
+
+    def exposed(a: np.ndarray, axis: int, step: int, edge_covered: bool) -> np.ndarray:
+        n = np.zeros_like(a)  # neighbour occupancy
+        if step > 0:
+            sl_dst = [slice(None)] * 3
+            sl_src = [slice(None)] * 3
+            sl_dst[axis] = slice(0, -1)
+            sl_src[axis] = slice(1, None)
+        else:
+            sl_dst = [slice(None)] * 3
+            sl_src = [slice(None)] * 3
+            sl_dst[axis] = slice(1, None)
+            sl_src[axis] = slice(0, -1)
+        n[tuple(sl_dst)] = a[tuple(sl_src)]
+        if edge_covered:  # outside the grid on this side counts as solid
+            border = [slice(None)] * 3
+            border[axis] = slice(-1, None) if step > 0 else slice(0, 1)
+            n[tuple(border)] = True
+        return a & ~n
+
+    for _ in range(max(1, depth)):
+        solid = m if role is not None else (m & g.solid)
+        sx = exposed(solid, 0, 1, covered["+x"]) | exposed(solid, 0, -1, covered["-x"])
+        sz = exposed(solid, 2, 1, covered["+z"]) | exposed(solid, 2, -1, covered["-z"])
+        side = sx | sz
+        edge = np.zeros(g.shape, bool)
+        if top:
+            edge |= exposed(solid, 1, 1, False) & side
+        if bottom:
+            edge |= exposed(solid, 1, -1, False) & side
+        if vertical:
+            edge |= sx & sz
+        edge &= g.Y >= y_min
+        edge &= ~changed
+        if not edge.any():
+            break
+        changed |= edge
+        m &= ~edge
+        if role is None:
+            g.data[edge] = 0
+    if role is not None:
+        g.data[changed] = g.role(role)
+    return changed
+
+
 # ---- placement -------------------------------------------------------------------------------------------------------
 
 

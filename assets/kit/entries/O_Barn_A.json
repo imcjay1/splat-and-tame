@@ -1,13 +1,21 @@
 {
   "name": "O_Barn_A",
+  "kitId": "O_Barn_A",
   "def": "tools/voxel/defs/structures/O_Barn.py",
   "variant": "A",
+  "group": "structures",
   "category": "building",
+  "example": false,
+  "tier": "S",
+  "texture": "shared",
+  "textureReason": "default",
+  "sharedTris": 3976,
   "tags": [
     "barn",
     "farm",
     "solid"
   ],
+  "solid": true,
   "island": "meadow",
   "palettes": [
     "meadow",
@@ -19,6 +27,7 @@
     44,
     36
   ],
+  "span": 44,
   "footprintStuds": [
     14.0,
     22.0,
@@ -36,13 +45,36 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 632,
+  "tris": 3976,
   "budget": 4500,
   "overBudget": false,
   "voxelCount": 22084,
+  "roles": [
+    "bark",
+    "cloth.shade",
+    "glow",
+    "gold",
+    "grass",
+    "grass.shade",
+    "path",
+    "path.light",
+    "path.shade",
+    "rock",
+    "rock.shade",
+    "roof",
+    "roof.light",
+    "roof.shade",
+    "stone",
+    "stone.shade",
+    "trim",
+    "window",
+    "wood",
+    "wood.light",
+    "wood.shade"
+  ],
   "atlas": {
-    "width": 512,
-    "height": 512,
+    "width": 1024,
+    "height": 1024,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -50,7 +82,9 @@
       "name": "O_Barn_A",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 630,
+      "tris": 3974,
+      "transparency": 0.0,
+      "role": null,
       "size": [
         14.0,
         21.5,
@@ -61,7 +95,6 @@
         10.75,
         0.0
       ],
-      "transparency": 0.0,
       "colour": null
     },
     {
@@ -69,6 +102,8 @@
       "material": "Neon",
       "textured": false,
       "tris": 2,
+      "transparency": 0.0,
+      "role": "glow",
       "size": [
         1.0,
         1.0,
@@ -79,30 +114,125 @@
         7.5,
         -9.0
       ],
-      "transparency": 0.0,
       "colour": {
         "meadow": "#FFE9A0",
         "candy": "#8FF0D0"
       }
     }
   ],
-  "geometryHash": "93cb760e9f89e4b0",
-  "textureHash": {
-    "meadow": "60a230fd6f160321",
-    "candy": "a4bba14742febf16"
-  },
+  "collision": [
+    {
+      "c": [
+        0.0,
+        5.0,
+        0.0
+      ],
+      "s": [
+        14.0,
+        10.0,
+        18.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        11.0,
+        0.0
+      ],
+      "s": [
+        10.0,
+        2.0,
+        18.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        13.0,
+        0.0
+      ],
+      "s": [
+        2.0,
+        2.0,
+        18.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        17.0,
+        0.0
+      ],
+      "s": [
+        2.0,
+        6.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        -2.0,
+        17.0,
+        0.0
+      ],
+      "s": [
+        2.0,
+        2.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        17.0,
+        -2.0
+      ],
+      "s": [
+        2.0,
+        2.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        17.0,
+        2.0
+      ],
+      "s": [
+        2.0,
+        2.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        2.0,
+        17.0,
+        0.0
+      ],
+      "s": [
+        2.0,
+        2.0,
+        2.0
+      ]
+    }
+  ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
+  "geometryHash": "5ca240e4a317dc15",
+  "glbHash": "797445b2d5508252",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/O_Barn_A.glb",
-    "texture:meadow": "assets/kit/textures/O_Barn_A__meadow.png",
-    "preview:meadow": "assets/kit/previews/O_Barn_A__meadow.png",
-    "texture:candy": "assets/kit/textures/O_Barn_A__candy.png",
-    "preview:candy": "assets/kit/previews/O_Barn_A__candy.png"
+    "glb": "assets/kit/meshes/O_Barn_A.glb"
   },
   "timings": {
-    "build": 0.128,
-    "mesh": 0.039,
-    "bake": 0.256,
-    "render": 5.11
+    "build": 0.063,
+    "mesh": 0.033,
+    "bake": 0.0,
+    "render": 0.0
   },
   "roblox": {
     "model": null,

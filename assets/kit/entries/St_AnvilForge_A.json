@@ -1,14 +1,22 @@
 {
   "name": "St_AnvilForge_A",
+  "kitId": "St_AnvilForge_A",
   "def": "tools/voxel/defs/storm/St_AnvilForge.py",
   "variant": "A",
+  "group": "storm",
   "category": "building",
+  "example": false,
+  "tier": "S",
+  "texture": "shared",
+  "textureReason": "default",
+  "sharedTris": 4342,
   "tags": [
     "building",
     "landmark",
     "solid",
     "storm"
   ],
+  "solid": true,
   "island": "storm",
   "palettes": [
     "storm_a",
@@ -28,6 +36,7 @@
     60,
     40
   ],
+  "span": 60,
   "footprintStuds": [
     22.0,
     30.0,
@@ -45,13 +54,34 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 1120,
+  "tris": 4342,
   "budget": 6000,
   "overBudget": false,
   "voxelCount": 17721,
+  "roles": [
+    "accent",
+    "cloud",
+    "cloud_grey.light",
+    "glow",
+    "grass",
+    "grass.light",
+    "grass.shade",
+    "metal",
+    "metal.light",
+    "rock",
+    "rock.shade",
+    "roof",
+    "roof.light",
+    "stone",
+    "stone.light",
+    "water",
+    "wood",
+    "wood.light",
+    "wood.shade"
+  ],
   "atlas": {
     "width": 1024,
-    "height": 512,
+    "height": 1024,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -59,7 +89,9 @@
       "name": "St_AnvilForge_A",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 1090,
+      "tris": 4312,
+      "transparency": 0.0,
+      "role": null,
       "size": [
         22.0,
         29.5,
@@ -70,7 +102,25 @@
         14.75,
         0.0
       ],
-      "transparency": 0.0,
+      "colour": null
+    },
+    {
+      "name": "St_AnvilForge_A_Water",
+      "material": "Glass",
+      "textured": true,
+      "tris": 2,
+      "transparency": 0.35,
+      "role": "water",
+      "size": [
+        2.5,
+        0.0,
+        2.0
+      ],
+      "centre": [
+        -4.25,
+        6.0,
+        -4.5
+      ],
       "colour": null
     },
     {
@@ -78,6 +128,8 @@
       "material": "Neon",
       "textured": false,
       "tris": 28,
+      "transparency": 0.0,
+      "role": "glow",
       "size": [
         18.0,
         0.5,
@@ -88,7 +140,6 @@
         20.25,
         -0.5
       ],
-      "transparency": 0.0,
       "colour": {
         "storm_a": "#3FE0D0",
         "storm_ab": "#3FE0D0",
@@ -101,78 +152,97 @@
         "storm_e": "#3FE0D0",
         "storm_eb": "#3FE0D0"
       }
-    },
-    {
-      "name": "St_AnvilForge_A_Water",
-      "material": "Glass",
-      "textured": false,
-      "tris": 2,
-      "size": [
-        2.5,
-        0.0,
-        2.0
-      ],
-      "centre": [
-        -4.25,
-        6.0,
-        -4.5
-      ],
-      "transparency": 0.35,
-      "colour": {
-        "storm_a": "#3A9AB8",
-        "storm_ab": "#3A9AB8",
-        "storm_b": "#3A9AB8",
-        "storm_bb": "#3A9AB8",
-        "storm_c": "#3A9AB8",
-        "storm_cb": "#3A9AB8",
-        "storm_d": "#3A9AB8",
-        "storm_db": "#3A9AB8",
-        "storm_e": "#3A9AB8",
-        "storm_eb": "#3A9AB8"
-      }
     }
   ],
-  "geometryHash": "4add6b8a8be0ed50",
-  "textureHash": {
-    "storm_a": "ad508e3e97541b2f",
-    "storm_ab": "6caa9656dfbc984d",
-    "storm_b": "f0488310aae8f93a",
-    "storm_bb": "3aaa740029466504",
-    "storm_c": "09917c06403abb08",
-    "storm_cb": "d33617f73e6eda90",
-    "storm_d": "78f4fd190b48e245",
-    "storm_db": "b0d152232c7891b3",
-    "storm_e": "8b2e502c09fa10ff",
-    "storm_eb": "a5b2196b9cf85d0f"
-  },
+  "collision": [
+    {
+      "c": [
+        -1.0,
+        2.0,
+        2.0
+      ],
+      "s": [
+        20.0,
+        4.0,
+        16.0
+      ]
+    },
+    {
+      "c": [
+        3.0,
+        2.0,
+        -8.0
+      ],
+      "s": [
+        12.0,
+        4.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        -9.0,
+        8.0,
+        2.0
+      ],
+      "s": [
+        4.0,
+        8.0,
+        8.0
+      ]
+    },
+    {
+      "c": [
+        5.0,
+        12.0,
+        2.0
+      ],
+      "s": [
+        8.0,
+        16.0,
+        8.0
+      ]
+    },
+    {
+      "c": [
+        7.0,
+        6.0,
+        -4.0
+      ],
+      "s": [
+        4.0,
+        4.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        7.0,
+        8.0,
+        8.0
+      ],
+      "s": [
+        4.0,
+        8.0,
+        4.0
+      ]
+    }
+  ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
+  "geometryHash": "ad0b9d875d2ead67",
+  "glbHash": "87807193e45730f6",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/St_AnvilForge_A.glb",
-    "texture:storm_a": "assets/kit/textures/St_AnvilForge_A__storm_a.png",
-    "preview:storm_a": "assets/kit/previews/St_AnvilForge_A__storm_a.png",
-    "texture:storm_ab": "assets/kit/textures/St_AnvilForge_A__storm_ab.png",
-    "preview:storm_ab": "assets/kit/previews/St_AnvilForge_A__storm_ab.png",
-    "texture:storm_b": "assets/kit/textures/St_AnvilForge_A__storm_b.png",
-    "preview:storm_b": "assets/kit/previews/St_AnvilForge_A__storm_b.png",
-    "texture:storm_bb": "assets/kit/textures/St_AnvilForge_A__storm_bb.png",
-    "preview:storm_bb": "assets/kit/previews/St_AnvilForge_A__storm_bb.png",
-    "texture:storm_c": "assets/kit/textures/St_AnvilForge_A__storm_c.png",
-    "preview:storm_c": "assets/kit/previews/St_AnvilForge_A__storm_c.png",
-    "texture:storm_cb": "assets/kit/textures/St_AnvilForge_A__storm_cb.png",
-    "preview:storm_cb": "assets/kit/previews/St_AnvilForge_A__storm_cb.png",
-    "texture:storm_d": "assets/kit/textures/St_AnvilForge_A__storm_d.png",
-    "preview:storm_d": "assets/kit/previews/St_AnvilForge_A__storm_d.png",
-    "texture:storm_db": "assets/kit/textures/St_AnvilForge_A__storm_db.png",
-    "preview:storm_db": "assets/kit/previews/St_AnvilForge_A__storm_db.png",
-    "texture:storm_e": "assets/kit/textures/St_AnvilForge_A__storm_e.png",
-    "preview:storm_e": "assets/kit/previews/St_AnvilForge_A__storm_e.png",
-    "texture:storm_eb": "assets/kit/textures/St_AnvilForge_A__storm_eb.png",
-    "preview:storm_eb": "assets/kit/previews/St_AnvilForge_A__storm_eb.png"
+    "glb": "assets/kit/meshes/St_AnvilForge_A.glb"
   },
   "timings": {
-    "build": 0.092,
-    "mesh": 0.105,
-    "bake": 2.129,
-    "render": 14.798
+    "build": 0.049,
+    "mesh": 0.078,
+    "bake": 0.0,
+    "render": 0.0
   },
   "roblox": {
     "model": null,

@@ -1,19 +1,29 @@
 {
   "name": "D_Wheelbarrow_A",
-  "def": "tools/voxel/defs/D_Wheelbarrow.py",
+  "kitId": "D_Wheelbarrow_A",
+  "def": "tools/voxel/defs/decor/D_Wheelbarrow.py",
   "variant": "A",
+  "group": "decor",
   "category": "prop",
+  "example": false,
+  "tier": "S",
+  "texture": "shared",
+  "textureReason": "default",
+  "sharedTris": 304,
   "tags": [
     "decor",
     "wheelbarrow"
   ],
+  "solid": false,
   "island": "any",
   "palettes": [
     "meadow_a",
     "candy_a",
     "crystal_a",
     "storm_a",
-    "hub"
+    "hub",
+    "storm_c",
+    "storm_cb"
   ],
   "voxelSize": 0.5,
   "voxels": [
@@ -21,6 +31,7 @@
     14,
     24
   ],
+  "span": 24,
   "footprintStuds": [
     6.0,
     7.0,
@@ -38,13 +49,21 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 206,
+  "tris": 304,
   "budget": 2000,
   "overBudget": false,
   "voxelCount": 480,
+  "roles": [
+    "bark",
+    "bark.shade",
+    "metal",
+    "wood",
+    "wood.light",
+    "wood.shade"
+  ],
   "atlas": {
-    "width": 256,
-    "height": 256,
+    "width": 1024,
+    "height": 1024,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -52,7 +71,9 @@
       "name": "D_Wheelbarrow_A",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 206,
+      "tris": 304,
+      "transparency": 0.0,
+      "role": null,
       "size": [
         6.0,
         4.5,
@@ -63,36 +84,134 @@
         2.25,
         0.25
       ],
-      "transparency": 0.0,
       "colour": null
     }
   ],
-  "geometryHash": "264e53b109cbc602",
-  "textureHash": {
-    "meadow_a": "ae47121f1e1cc02c",
-    "candy_a": "081f628fa7677b85",
-    "crystal_a": "01303bff3e4554b3",
-    "storm_a": "f7c2de868e9d6148",
-    "hub": "ae47121f1e1cc02c"
-  },
+  "collision": [
+    {
+      "c": [
+        0.0,
+        1.5,
+        -5.0
+      ],
+      "s": [
+        2.0,
+        3.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        -1.5,
+        2.5,
+        -4.5
+      ],
+      "s": [
+        1.0,
+        3.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        1.5,
+        2.5,
+        -4.5
+      ],
+      "s": [
+        1.0,
+        3.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        2.5,
+        -0.5
+      ],
+      "s": [
+        4.0,
+        1.0,
+        7.0
+      ]
+    },
+    {
+      "c": [
+        -2.0,
+        3.5,
+        -1.0
+      ],
+      "s": [
+        2.0,
+        1.0,
+        6.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        3.5,
+        2.5
+      ],
+      "s": [
+        4.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        3.5,
+        -4.5
+      ],
+      "s": [
+        2.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        2.5,
+        4.0,
+        -1.0
+      ],
+      "s": [
+        1.0,
+        2.0,
+        6.0
+      ]
+    },
+    {
+      "c": [
+        -2.5,
+        4.5,
+        -1.0
+      ],
+      "s": [
+        1.0,
+        1.0,
+        6.0
+      ]
+    }
+  ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
+  "geometryHash": "8a42e6c5ad3378ec",
+  "glbHash": "bc537a9f0807d8e6",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/D_Wheelbarrow_A.glb",
-    "texture:meadow_a": "assets/kit/textures/D_Wheelbarrow_A__meadow_a.png",
-    "preview:meadow_a": "assets/kit/previews/D_Wheelbarrow_A__meadow_a.png",
-    "texture:candy_a": "assets/kit/textures/D_Wheelbarrow_A__candy_a.png",
-    "preview:candy_a": "assets/kit/previews/D_Wheelbarrow_A__candy_a.png",
-    "texture:crystal_a": "assets/kit/textures/D_Wheelbarrow_A__crystal_a.png",
-    "preview:crystal_a": "assets/kit/previews/D_Wheelbarrow_A__crystal_a.png",
-    "texture:storm_a": "assets/kit/textures/D_Wheelbarrow_A__storm_a.png",
-    "preview:storm_a": "assets/kit/previews/D_Wheelbarrow_A__storm_a.png",
-    "texture:hub": "assets/kit/textures/D_Wheelbarrow_A__hub.png",
-    "preview:hub": "assets/kit/previews/D_Wheelbarrow_A__hub.png"
+    "glb": "assets/kit/meshes/D_Wheelbarrow_A.glb"
   },
   "timings": {
     "build": 0.001,
     "mesh": 0.001,
-    "bake": 0.195,
-    "render": 3.819
+    "bake": 0.0,
+    "render": 0.0
   },
   "roblox": {
     "model": null,

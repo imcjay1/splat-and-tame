@@ -43,11 +43,17 @@ Rules the validator enforces (spec 2.1, 2.2, 2.7):
 - Triangles within the budget: `META["budget"]`, else the spec ceiling for your KitId (`kit_config.json`).
 - Paint with palette roles only (`grass`, `leaf.light`, `rock.shade` ... see `docs/palettes.md`). Every role you
   use must exist in every palette you list. Neon (`glow`) faces at most 4 x 4 studs.
+- Textures: pieces use the shared area atlas by default (README "Textures"): each colour role is its own merge, so
+  mottling with many ramp roles costs triangles. A piece over budget only because of that gets a per-piece texture
+  automatically; ask the toolsmith before setting `META["texture"]`. A role no palette lists gets a new atlas slot in
+  `tools/voxel/atlas_slots.json` on your first build: commit that file with your entries and, on a merge conflict,
+  keep every line from both sides (append only).
 - Deterministic: use `ctx.rng`, `g.seed` or `voxkit.noise`; never Python's `hash()` or `random`, never iterate a
   set. (The tools run with a fixed hash seed, but your def must not depend on one.)
 
 Shape helpers (stable, additive): `voxkit/shapes.py` (puff canopies, chunky trunks and branches, faceted boulders,
-fruit clusters, tufts, flowers, moss caps, cracks, carved glowing runes, Poisson placement) and the `VoxelGrid`
+fruit clusters, tufts, flowers, moss caps, cracks, carved glowing runes, stepped bevels for T-tier edges, Poisson
+placement) and the `VoxelGrid`
 methods in `voxkit/grid.py` (box, chamfer_box, ellipsoid, cylinder, stepped_frustum, heightfield, grass_cap, strata,
 bricks, planks, speckle, patches, mirror_x, paste). Reference pieces using them: `tools/voxel/examples/`
 (sheet: `tools/voxel/examples/examples_sheet.png`).

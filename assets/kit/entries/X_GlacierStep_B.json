@@ -1,14 +1,22 @@
 {
   "name": "X_GlacierStep_B",
+  "kitId": "X_GlacierStep_B",
   "def": "tools/voxel/defs/crystal/X_GlacierStep.py",
   "variant": "B",
+  "group": "crystal",
   "category": "cliff",
+  "example": false,
+  "tier": "S",
+  "texture": "shared",
+  "textureReason": "default",
+  "sharedTris": 2112,
   "tags": [
     "cliff",
     "crystal",
     "solid",
     "landmark"
   ],
+  "solid": true,
   "island": "crystal",
   "palettes": [
     "crystal_a",
@@ -28,6 +36,7 @@
     56,
     48
   ],
+  "span": 64,
   "footprintStuds": [
     32.0,
     28.0,
@@ -45,13 +54,25 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 880,
+  "tris": 2112,
   "budget": 4500,
   "overBudget": false,
   "voxelCount": 57389,
+  "roles": [
+    "glow",
+    "ice",
+    "ice.light",
+    "ice.shade",
+    "leaf_alt",
+    "leaf_alt.light",
+    "leaf_alt.shade",
+    "snow",
+    "snow.light",
+    "trim"
+  ],
   "atlas": {
     "width": 1024,
-    "height": 512,
+    "height": 1024,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -59,7 +80,9 @@
       "name": "X_GlacierStep_B",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 868,
+      "tris": 2100,
+      "transparency": 0.0,
+      "role": null,
       "size": [
         29.0,
         28.0,
@@ -70,7 +93,6 @@
         14.0,
         0.0
       ],
-      "transparency": 0.0,
       "colour": null
     },
     {
@@ -78,6 +100,8 @@
       "material": "Neon",
       "textured": false,
       "tris": 12,
+      "transparency": 0.0,
+      "role": "glow",
       "size": [
         12.0,
         24.5,
@@ -88,7 +112,6 @@
         15.75,
         0.25
       ],
-      "transparency": 0.0,
       "colour": {
         "crystal_a": "#9AD8FF",
         "crystal_ab": "#9AD8FF",
@@ -103,47 +126,71 @@
       }
     }
   ],
-  "geometryHash": "bb7e4396d49a3167",
-  "textureHash": {
-    "crystal_a": "4b023eba4a95ba23",
-    "crystal_ab": "4b023eba4a95ba23",
-    "crystal_b": "45ce9a9d89baaa92",
-    "crystal_bb": "45ce9a9d89baaa92",
-    "crystal_c": "38ec6f0c5dff611b",
-    "crystal_cb": "38ec6f0c5dff611b",
-    "crystal_d": "402b1f3a5b1b114e",
-    "crystal_db": "402b1f3a5b1b114e",
-    "crystal_e": "1892fd33e65c577d",
-    "crystal_eb": "1892fd33e65c577d"
-  },
+  "collision": [
+    {
+      "c": [
+        0.0,
+        4.0,
+        -4.0
+      ],
+      "s": [
+        32.0,
+        8.0,
+        16.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        8.0,
+        8.0
+      ],
+      "s": [
+        16.0,
+        16.0,
+        8.0
+      ]
+    },
+    {
+      "c": [
+        -4.0,
+        12.0,
+        0.0
+      ],
+      "s": [
+        24.0,
+        8.0,
+        8.0
+      ]
+    },
+    {
+      "c": [
+        -4.0,
+        20.0,
+        4.0
+      ],
+      "s": [
+        8.0,
+        8.0,
+        16.0
+      ]
+    }
+  ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
+  "geometryHash": "026f050762d2272f",
+  "glbHash": "de41e3b1bed82281",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/X_GlacierStep_B.glb",
-    "texture:crystal_a": "assets/kit/textures/X_GlacierStep_B__crystal_a.png",
-    "preview:crystal_a": "assets/kit/previews/X_GlacierStep_B__crystal_a.png",
-    "texture:crystal_ab": "assets/kit/textures/X_GlacierStep_B__crystal_ab.png",
-    "preview:crystal_ab": "assets/kit/previews/X_GlacierStep_B__crystal_ab.png",
-    "texture:crystal_b": "assets/kit/textures/X_GlacierStep_B__crystal_b.png",
-    "preview:crystal_b": "assets/kit/previews/X_GlacierStep_B__crystal_b.png",
-    "texture:crystal_bb": "assets/kit/textures/X_GlacierStep_B__crystal_bb.png",
-    "preview:crystal_bb": "assets/kit/previews/X_GlacierStep_B__crystal_bb.png",
-    "texture:crystal_c": "assets/kit/textures/X_GlacierStep_B__crystal_c.png",
-    "preview:crystal_c": "assets/kit/previews/X_GlacierStep_B__crystal_c.png",
-    "texture:crystal_cb": "assets/kit/textures/X_GlacierStep_B__crystal_cb.png",
-    "preview:crystal_cb": "assets/kit/previews/X_GlacierStep_B__crystal_cb.png",
-    "texture:crystal_d": "assets/kit/textures/X_GlacierStep_B__crystal_d.png",
-    "preview:crystal_d": "assets/kit/previews/X_GlacierStep_B__crystal_d.png",
-    "texture:crystal_db": "assets/kit/textures/X_GlacierStep_B__crystal_db.png",
-    "preview:crystal_db": "assets/kit/previews/X_GlacierStep_B__crystal_db.png",
-    "texture:crystal_e": "assets/kit/textures/X_GlacierStep_B__crystal_e.png",
-    "preview:crystal_e": "assets/kit/previews/X_GlacierStep_B__crystal_e.png",
-    "texture:crystal_eb": "assets/kit/textures/X_GlacierStep_B__crystal_eb.png",
-    "preview:crystal_eb": "assets/kit/previews/X_GlacierStep_B__crystal_eb.png"
+    "glb": "assets/kit/meshes/X_GlacierStep_B.glb"
   },
   "timings": {
-    "build": 0.024,
-    "mesh": 0.028,
-    "bake": 0.574,
-    "render": 2.567
+    "build": 0.051,
+    "mesh": 0.119,
+    "bake": 0.0,
+    "render": 0.0
   },
   "roblox": {
     "model": null,

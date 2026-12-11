@@ -1,13 +1,21 @@
 {
   "name": "St_Puddle_A",
+  "kitId": "St_Puddle_A",
   "def": "tools/voxel/defs/storm/St_Puddle.py",
   "variant": "A",
+  "group": "storm",
   "category": "prop",
+  "example": false,
+  "tier": "S",
+  "texture": "unique",
+  "textureReason": "over budget with the area atlas",
+  "sharedTris": 1066,
   "tags": [
     "storm",
     "decor",
     "water"
   ],
+  "solid": false,
   "island": "storm",
   "palettes": [
     "storm_a",
@@ -27,6 +35,7 @@
     4,
     24
   ],
+  "span": 24,
   "footprintStuds": [
     12.0,
     2.0,
@@ -48,6 +57,12 @@
   "budget": 1000,
   "overBudget": false,
   "voxelCount": 794,
+  "roles": [
+    "soil",
+    "soil.shade",
+    "trim",
+    "water"
+  ],
   "atlas": {
     "width": 256,
     "height": 256,
@@ -59,6 +74,8 @@
       "material": "SmoothPlastic",
       "textured": true,
       "tris": 660,
+      "transparency": 0.0,
+      "role": null,
       "size": [
         12.0,
         1.0,
@@ -69,7 +86,6 @@
         0.5,
         0.0
       ],
-      "transparency": 0.0,
       "colour": null
     },
     {
@@ -77,6 +93,8 @@
       "material": "Glass",
       "textured": false,
       "tris": 216,
+      "transparency": 0.35,
+      "role": "water",
       "size": [
         10.0,
         0.5,
@@ -87,7 +105,6 @@
         0.75,
         0.0
       ],
-      "transparency": 0.35,
       "colour": {
         "storm_a": "#3A9AB8",
         "storm_ab": "#3A9AB8",
@@ -102,47 +119,152 @@
       }
     }
   ],
-  "geometryHash": "1b7d671661aaa3f8",
+  "collision": [
+    {
+      "c": [
+        -0.5,
+        0.5,
+        -1.0
+      ],
+      "s": [
+        11.0,
+        1.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        0.5,
+        -3.5
+      ],
+      "s": [
+        10.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        0.5,
+        0.5,
+        2.0
+      ],
+      "s": [
+        11.0,
+        1.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        0.5,
+        3.5
+      ],
+      "s": [
+        10.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        0.5,
+        -4.5
+      ],
+      "s": [
+        8.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        0.5,
+        4.5
+      ],
+      "s": [
+        8.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        -1.0,
+        0.5,
+        -5.5
+      ],
+      "s": [
+        4.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        -0.5,
+        0.5,
+        5.5
+      ],
+      "s": [
+        5.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        5.5,
+        0.5,
+        0.0
+      ],
+      "s": [
+        1.0,
+        1.0,
+        2.0
+      ]
+    }
+  ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
+  "geometryHash": "fb0be1c2f9b66307",
+  "glbHash": "b018b4fdd788d9ee",
   "textureHash": {
-    "storm_a": "7e3da25de8578cf0",
-    "storm_ab": "7e3da25de8578cf0",
-    "storm_b": "34c781b82fe144d1",
-    "storm_bb": "34c781b82fe144d1",
-    "storm_c": "d799b60f6ab52ace",
-    "storm_cb": "d799b60f6ab52ace",
-    "storm_d": "57d772aa783d8b48",
-    "storm_db": "57d772aa783d8b48",
-    "storm_e": "9deaa5b4dc1f970e",
-    "storm_eb": "9deaa5b4dc1f970e"
+    "storm_a": "6493dd1d9a8191de",
+    "storm_ab": "6493dd1d9a8191de",
+    "storm_b": "322693b2be2b2b65",
+    "storm_bb": "322693b2be2b2b65",
+    "storm_c": "0373980f7c923ec5",
+    "storm_cb": "0373980f7c923ec5",
+    "storm_d": "e2dabddb8e775b3e",
+    "storm_db": "e2dabddb8e775b3e",
+    "storm_e": "cc1a46808a5b3c2f",
+    "storm_eb": "cc1a46808a5b3c2f"
   },
+  "spec": {},
+  "sockets": null,
   "files": {
     "glb": "assets/kit/meshes/St_Puddle_A.glb",
     "texture:storm_a": "assets/kit/textures/St_Puddle_A__storm_a.png",
-    "preview:storm_a": "assets/kit/previews/St_Puddle_A__storm_a.png",
     "texture:storm_ab": "assets/kit/textures/St_Puddle_A__storm_ab.png",
-    "preview:storm_ab": "assets/kit/previews/St_Puddle_A__storm_ab.png",
     "texture:storm_b": "assets/kit/textures/St_Puddle_A__storm_b.png",
-    "preview:storm_b": "assets/kit/previews/St_Puddle_A__storm_b.png",
     "texture:storm_bb": "assets/kit/textures/St_Puddle_A__storm_bb.png",
-    "preview:storm_bb": "assets/kit/previews/St_Puddle_A__storm_bb.png",
     "texture:storm_c": "assets/kit/textures/St_Puddle_A__storm_c.png",
-    "preview:storm_c": "assets/kit/previews/St_Puddle_A__storm_c.png",
     "texture:storm_cb": "assets/kit/textures/St_Puddle_A__storm_cb.png",
-    "preview:storm_cb": "assets/kit/previews/St_Puddle_A__storm_cb.png",
     "texture:storm_d": "assets/kit/textures/St_Puddle_A__storm_d.png",
-    "preview:storm_d": "assets/kit/previews/St_Puddle_A__storm_d.png",
     "texture:storm_db": "assets/kit/textures/St_Puddle_A__storm_db.png",
-    "preview:storm_db": "assets/kit/previews/St_Puddle_A__storm_db.png",
     "texture:storm_e": "assets/kit/textures/St_Puddle_A__storm_e.png",
-    "preview:storm_e": "assets/kit/previews/St_Puddle_A__storm_e.png",
-    "texture:storm_eb": "assets/kit/textures/St_Puddle_A__storm_eb.png",
-    "preview:storm_eb": "assets/kit/previews/St_Puddle_A__storm_eb.png"
+    "texture:storm_eb": "assets/kit/textures/St_Puddle_A__storm_eb.png"
   },
   "timings": {
-    "build": 0.005,
-    "mesh": 0.002,
-    "bake": 1.158,
-    "render": 14.109
+    "build": 0.002,
+    "mesh": 0.011,
+    "bake": 0.51,
+    "render": 0.0
   },
   "roblox": {
     "model": null,

@@ -65,8 +65,12 @@ Group drivers: assembly pieces without `META["size"]` (landmarks) are built by t
 `after_build(results)` for extra outputs (sheets, sockets); `META["sockets"]` is copied into the entry.
 
 `ctx`: `params` (variant dict, with `variant`), `voxel`, `tier`, `tile` (voxels per 16 studs), `rng`, `seed`,
-`studs(n)`. Other META keys: `budget`, `ground_y`, `closed`, `preview_tile` (nx, nz), `texture` ("unique" or
-"shared"), `max_col_boxes`, `category`, `spec`.
+`studs(n)`. Other META keys: `budget`, `ground_y`, `closed`, `preview_tile` (nx, nz), `texture` ("shared", the
+default, or "unique"; see Textures), `max_col_boxes`, `collision` ("layout": the layout's collisionSlabs own this
+piece's collision, for large walkable tiles; "none": never collides; a list is a note only), `category`, `spec`.
+Collision box limits: `max_col_boxes`, else `kit_config.json` `collisionBoxLimits` by KitId prefix (`T_Massif_` 24),
+else 12; `noCollisionPrefixes` (`T_Underside_`, which covers the keel) get no boxes. The entry records
+`collisionMode` and `collisionLimit`.
 
 Paint with palette roles (`docs/palettes.md`): `grass`, `soil`, `rock`, `stone`, `path`, `wood`, `bark`, `leaf`,
 `leaf_alt`, `roof`, `cloth`, `cloth2`, `metal`, `gold`, `trim`, `accent`, `accent2`, `glow`, `water`, `snow`,
@@ -79,25 +83,39 @@ mirror_x, grass_cap, strata, bricks, planks, speckle, patches, exposed_top/side)
 `disc_mask`, `stepped_sphere_mask`, `puff` (stepped dome, lit crown, shaded underside), `paint_lit_and_shaded`,
 `trunk` (chunky, chamfered, stepped root flare, root stubs), `branch`, `fruit`, `fruit_cluster`, `tuft`, `flower`,
 `boulder` (stacked faceted slabs), `crack`, `moss_cap`, `carve_glyph` (rune grooves with Neon backs, `RUNES`),
-`poisson`. These APIs only ever gain parameters.
+`bevel` (stepped chamfer of exposed top, bottom or upright edges, any depth; `closed` keeps tile seams flush; clears
+or repaints with a rim role; made for T-tier shell pieces), `poisson`. These APIs only ever gain parameters.
 
 Reference pieces: `tools/voxel/examples/` (terrain tiles, rim edge, path, fence, gate arch, outpost hut), built with
 `build.py --examples` into `examples/_build/` (git-ignored), sheet in `examples/examples_sheet.png`. They never enter
 `assets/kit` or the manifest; a modeller may copy one into their group as a starting point.
 
-## Textures: unique (default) and shared
+## Textures: shared area atlas (default) and unique (opt-in)
 
-- **unique**: faces merge by shape only; each quad gets its own block in a per-piece atlas (4 texels per voxel,
-  power of two, at most 1024) with per-voxel jitter, a slight directional shade and corner AO. Fewest triangles,
-  richest look. Cost: one texture per piece per palette (memory on phones, and one Image upload each).
-- **shared** (`META["texture"] = "shared"`, world_spec 2.3): pieces UV into one 512 px area atlas per palette
-  (8 x 8 swatches, one per role slot, `voxkit/roles.py`; `Palette.atlas()` renders it). Merges are per role and capped
-  at 16 x 16 on a 16-voxel lattice, so jitter survives. More triangles, but one texture per area for every piece and
-  palette swaps are a TextureID change. Only roles with an atlas slot can be used.
+- **shared** (the default for every def, world_spec 2.3 and 2.4): pieces UV into one area atlas per palette, so a
+  palette swap is a TextureID change and every piece in an area shares one texture. The atlas is 1024 px: 16 x 16
+  swatches of 64 px (256 role slots), each 16 x 16 cells of 4 px with seeded jitter (`Palette.atlas()`). The spec's
+  512 px, 64-slot table is too small (the defs paint with 108 roles, ramps such as `leaf.light.light` and candy roles
+  such as `choc`), so slots 0 to 63 keep the spec and kit numbers (`voxkit/roles.py`) and slots 64 and up are given
+  out on first use, append only, in `tools/voxel/atlas_slots.json` (commit it with your entries; never edit or
+  reorder it). Merges are per role, capped at 16 x 16 on a 16-voxel lattice, so the jitter survives. Shared GLBs
+  carry UVs but no image: `upload.py` uploads each palette's atlas once (`assets/kit/textures/atlas__<palette>.png`)
+  and KitLoader sets `TextureID = atlases[palette]`, so a palette edit never re-uploads a mesh.
+- **unique**: faces merge by shape only; each quad gets its own block in a per-piece atlas (4 texels per voxel, at
+  most 1024) with jitter, directional shade and corner AO. Fewest triangles; one texture per piece per palette.
+  A piece gets it when its def sets `META["texture"] = "unique"`, when its KitId matches a `kit_config.json`
+  `textureUnique` prefix (empty today), or automatically when it is over its triangle budget only with the atlas
+  (`uniqueWhenOverBudget`, on). The entry records `texture`, `textureReason` and `sharedTris`.
+  `uniqueWhenTrisRatio` (off) also switches a piece whose atlas mesh costs more than that many times the triangles.
 
-Decision for the orchestrator: with unique textures, Puffmeadow's 10 palettes x about 100 pieces is about 1,000 Image
-uploads and up to 50 distinct textures in view per stage. Shared is the spec's design and scales; unique is what the
-merged nature kit uses today. Both work end to end.
+Cost of the atlas, measured on 873 pieces: hand-painted mottling (grass.light clumps, cliff strata) becomes geometry,
+so triangles are 2.25 times the unique total (terrain tiles 3 to 9 times). With the budget fallback, 599 pieces are
+shared and 274 unique, and the kit is 1.5 times its unique triangle count. Stages built by the budget-aware
+`layoutgen.py` hold fewer props for the same 40k.
+
+Every build also bakes each piece for every palette the committed layouts place it with (`bakeLayoutPalettes`,
+scanned from `assets/world/layouts/`), so unique pieces always have their stage's texture; `build.py --all` writes
+every palette's atlas.
 
 ## Upload (one upload agent, batches of up to 50)
 
@@ -106,10 +124,12 @@ Uploads go through the Studio MCP tool `open_cloud_invoke`, only for files insid
 
 0. `python3 tools/voxel/build.py --all --jobs 2 --no-preview` (binaries are not in git; this recreates them).
 1. `python3 tools/voxel/upload.py batch --limit 50 --stage --out /tmp/batch.json`
-   Lists every piece whose Model or palette texture is new or changed (by geometry, GLB and texture hashes) and
-   copies the files to `/mnt/user-data/outputs/kit_upload/`. Each job has `key`, `kind`, `staged`, `device`,
-   `contentType` and the exact `body`. The primary palette's texture rides inside the Model (the importer uploads
-   it), so it is not a separate job.
+   Lists every piece whose Model or palette texture is new or changed (by geometry, GLB and texture hashes), the
+   area atlas of every palette those pieces use (`atlas|<palette>` jobs, first), and copies the files to
+   `/mnt/user-data/outputs/kit_upload/`. Each job has `key`, `kind`, `staged`, `device`, `contentType` and the exact
+   `body`. A unique piece's primary texture rides inside its Model (the importer uploads it), so it is not a job.
+   Per island, upload only what is placed: `upload.py batch --layouts assets/world/layouts/Candy` takes the pieces
+   those layouts place, their palettes' atlases and the island's landmark assembly.
 2. `device_commit_files` the staged files to their `device` paths (`force: true`, up to 50 per call).
 3. `list_roblox_studios`, take the "Splat & Tame (placeId: 131029268201094)" id (it changes when Studio restarts),
    then per job: `open_cloud_invoke(POST, /assets/v1/assets, body = job.body, files = [{name: "fileContent", path:
@@ -122,35 +142,85 @@ Uploads go through the Studio MCP tool `open_cloud_invoke`, only for files insid
    `python3 tools/voxel/upload.py rbxm-batch /tmp/rbxm` records every part's mesh id and the importer's texture id.
 6. `python3 tools/voxel/build.py --manifest-only` (record commands already do this). `upload.py status` summarises.
 
-`assets/kit/uploaded_ids.json` keeps `geometryHash`, `glbHash` and per-palette `textureHash`; the manifest drops
-any id whose art has changed, and `batch` queues it again.
+`assets/kit/uploaded_ids.json` keeps `geometryHash`, `glbHash` and per-palette `textureHash` per piece, and
+`images.<palette>` (`imageId`, `atlasHash`) per area atlas; the manifest drops any id whose art has changed, and
+`batch` queues it again. `upload.py record <palette> atlas <assetId>` records one atlas by hand.
 
 ## Into Studio
 
-`studio/KitLoader.luau`: `KitLoader.spawn(manifest, kitId, palette, anchor, parent)`.
+Rojo (`default.project.json`) maps `ServerStorage.Kit`: `KitLoader` (`tools/voxel/studio/KitLoader.luau`),
+`BuildStages` (`tools/studio/BuildStages.luau`), `Manifest` (`assets/kit/Manifest.luau`) and `Assemblies`
+(`assets/kit/assemblies/*.json`). Layouts arrive as `ServerStorage.WorldArt.layouts.<Island>.<StageId>`.
+`Manifest.luau` is the compact form of `manifest.json` that `build.py` writes next to it (about 340 KB instead of
+1.3 MB): ids, sizes, pivots, sockets, collision, materials and tags, with flat-part colours in one
+`colours[palette][role]` table. Short forms: a part with no `name` is named after the KitId, no `material` means
+SmoothPlastic, `variants` holds only the primary palette, `collision` is a flat `{cx, cy, cz, sx, sy, sz, ...}`.
+`KitLoader.asset()` expands them, so KitLoader and BuildStages read either form.
+
+`KitLoader.spawn(manifest, kitId, palette, anchor, parent, opts)`:
 - Per part: `AssetService:CreateMeshPartAsync(Content.fromUri("rbxassetid://" .. meshId))` once per mesh, cloned;
   `Size` from the manifest (flat Neon inlays keep the imported size), placed at `anchor * CFrame.new(part.centre)`.
-- Textured part: `TextureID` = the palette's texture (unique) or `atlases[palette]` (shared); TextureID is
-  scriptable at runtime, SurfaceAppearance is not.
-- Neon and other special parts: `Material` and `Color` from the manifest. The importer leaves them Plastic, so a
+- Textured part: `TextureID` = `atlases[palette]` (shared) or the palette's texture (unique); grey with attribute
+  `NeedsTexture` while that atlas is not uploaded. TextureID is scriptable at runtime, SurfaceAppearance is not.
+- Neon and other flat parts: `Material` and `Color` from the manifest. The importer leaves them Plastic, so a
   Model dragged in with `InsertService:LoadAsset` needs this step.
+- `opts.placeholder`: a piece with no mesh yet becomes boxes of its parts' real sizes, tagged `KitPlaceholder`.
+  `opts.collision = false` leaves collision to the caller (`KitLoader.collisionBoxes`).
 - Art: CanCollide, CanQuery, CanTouch false (spec 2.4); collision from the manifest's boxes as invisible Parts
-  (`CanQuery` only on walkable ground).
+  (`CanQuery` only on walkable ground). Tag `KitPiece`, attributes `KitId` and `Palette`.
 - `model.WorldPivot = anchor`, so `PivotTo` snaps the footprint's bottom centre.
 
-Checked in the Edit place on 11 Dec with G_GateArch_Meadow (model 121168691050753): meadow_a and candy_a skins
-textured, runes Neon and on the front face; test instances deleted, place not saved.
+`BuildStages` (Edit mode command tool; header comment lists the calls): `buildStage(id)` rebuilds one stage,
+`buildIsland(island)` every layout plus Shell and Landmark, `buildLandmark`, `buildShell`, `buildAll`,
+`swapPlaceholders()` after an upload batch, `clearStage`/`clearIsland` (only what it built, attribute
+`BuiltBy = "BuildStages"`), `setStreaming()`. Output follows `src/Shared/Contracts/World.luau`:
+`Islands.<Island>.Stages.<StageId>` (attributes StageId, Order, IslandId, Palette) with `Art` (quadrant Models NW,
+NE, SW, SE, Atomic), `Collision` (merged piece boxes plus the layout's slabs; WorldGround or WorldProp) and
+`Functional` (Persistent: StageZone, SpawnZone, Waypoint, Gate with Barrier and Sign + SurfaceGui, Chest and
+EggAltar with a ProximityPrompt, Stands, BouncePad, GliderPad, AlphaSpot, FlockNest); `Islands.<Island>.Shell`,
+`Landmark` (Atomic) and `LandmarkFar` (Persistent). It yields every 20 pieces and prints per-stage budget counts.
 
 ## Layouts
 
 `_stages.json` per island (layout builders; `layoutgen.py --example` prints one): island, massif cells, theme pools
 (XL, L, M, S, ground, edge, path, cliff, stairs, parapet, gate, waypoint, chest, outpost, setPiece) and per stage:
 `cell`, `floorY`, `palette` (`meadow_a` style), `prev`/`next` (or `entryEdge`/`exitEdge`), `setPiece`, `outpost`.
-`layoutgen.py` writes the spec 7.3 JSON: 8 x 8 ground tiles with up to 2 terraces, rim parapets, cliffs toward higher
-neighbours, stairs in the gate passages, a path on the half-tile node grid from gate to gate, the set-piece in the
-entry cone (warns if it cannot fit), vista opening, chest, waypoint, outpost, Poisson scatter by class with a running
-40k triangle budget and an open-floor fill pass. KitIds that are not built yet get an `est` size and show magenta in
-previews. Then hand pass, `validate_layout.py`, `preview.py --stage`.
+`layoutgen.py` writes the layout JSON below: 8 x 8 ground tiles with up to 2 terraces, rim parapets, cliffs toward
+higher neighbours, stairs in the gate passages, a path on the half-tile node grid from gate to gate, the set-piece in
+the entry cone (warns if it cannot fit), vista opening, chest, waypoint, outpost, Poisson scatter by class with a
+running 40k triangle budget and an open-floor fill pass. KitIds that are not built yet get an `est` size and show
+magenta in previews. Then hand pass, `validate_layout.py`, `preview.py --stage`.
+
+### Layout format (official)
+
+`assets/world/layouts/<Island>/<StageId>.json`, read by `validate_layout.py`, `preview.py` and BuildStages through
+one normaliser (`voxkit/layoutfmt.py`, mirrored in BuildStages). Stage-local studs: origin at the cell centre at
+`floorY`, -Z north, +Y up; every `p` is a bottom centre; `yaw` in degrees, 0/90/180/270.
+
+| Key | Meaning |
+| --- | --- |
+| `stageId`, `palette`, `cell` [col, row], `floorY`, `generator`, `notes` | as world_spec 7.3 (`palette` as in Config, e.g. `Candy_Ab`) |
+| `pieces[]` | `{kit, p, yaw, solid, class}` plus optional `role`, `est` [w, h, d], `terrace`, `rim`, `inlay`, `water`, `fringe`, `landmarkAssembly` |
+| `pieces[].solid` | false: no collision from this piece (ground, border and path tiles that rely on slabs) |
+| `pieces[].role` | `gateIn`, `waypoint`, `chest`, `eggAltar`, `stand`, `bouncePad`, `gliderPad`, `gliderLanding`, `flockNest`, `setPiece`, `outpost`; functional roles are adopted by their functional model |
+| `pieces[].landmarkAssembly` | true (or role `landmarkAssembly`, or a kit of the island's landmark assembly): preview and validation only; BuildStages skips it, the island Landmark holds it |
+| `collisionSlabs[]` | top level, or `functional.collisionSlabs` (accepted for now). `{c, s}` (c = box centre) or `{tag, p, size}` (p = bottom centre). Built as invisible anchored Parts in Collision, WorldGround, or WorldProp when `tag` contains "prop" |
+| `functional.gateIn` / `gateOut` | `{p, yaw}`; the stage builds its gateIn (the next stage builds gateOut) |
+| `functional.waypoint` | [x, y, z]; the Waypoint Part sits on the role `waypoint` pad's top |
+| `functional.spawnZones[]` | `{p, size}` |
+| `functional.chest`, `eggAltar` | `{p, yaw}` or null; the role piece at that spot is the art, else the default kit |
+| `functional.stands[]` | `{p, yaw, kit?, upgradeId?}`; adopts the role `stand` piece within 1.5 studs |
+| `functional.bouncePads[]` | `{p, yaw?, launch [x, y, z]}` -> BouncePad Part with LaunchVelocity; role `bouncePad` pieces without an entry get launch (0, 70, 0) |
+| `functional.gliderPad` (or `glider`) | `{p, yaw?}` -> GliderPad Part; a role `gliderPad` piece alone also makes one |
+| `functional.alphaSpot` (or `alpha`) | `{p, ring?}` -> AlphaSpot Part (tag AlphaSpot, attributes StageId, Ring) |
+| `functional.flockNest` | `{p}` (or a role `flockNest` piece) -> FlockNest Part (tag FlockNest) |
+| `functional.outpost`, `vista`, `stageZone` | outpost and vista are layout hints; `stageZone {p, size}` overrides the default 112 x 60 x 112 zone |
+
+`_island.json` (island-local: origin at the island's NW corner at `Islands.<Island>.origin.y`): `palette` (else the
+island's `_01` palette), `stageOrigins` {StageId: [x, y, z]} (overrides cell maths when present), `landmark`,
+`pieces[] {kit, p, yaw, role}` with role `underside` (Persistent `Shell.Underside`) or anything else (`massif`,
+rim; Atomic `Shell.Chunk_<col>_<row>` per 128-stud cell, merged WorldGround collision). An `_island.json` with no
+`pieces` builds no Shell.
 
 ## Known limits
 

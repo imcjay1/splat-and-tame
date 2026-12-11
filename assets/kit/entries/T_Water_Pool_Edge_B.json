@@ -8,6 +8,8 @@
   "example": false,
   "tier": "S",
   "texture": "unique",
+  "textureReason": "over budget with the area atlas",
+  "sharedTris": 688,
   "tags": [
     "terrain",
     "water",
@@ -175,6 +177,8 @@
       ]
     }
   ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
   "geometryHash": "eb15b3e52d102b1d",
   "glbHash": "fb537415c3ce21ad",
   "textureHash": {
@@ -193,10 +197,10 @@
     "texture:storm": "assets/kit/textures/T_Water_Pool_Edge_B__storm.png"
   },
   "timings": {
-    "build": 0.002,
-    "mesh": 0.006,
-    "bake": 0.039,
-    "render": 0.057
+    "build": 0.004,
+    "mesh": 0.013,
+    "bake": 0.048,
+    "render": 0.083
   },
   "roblox": {
     "model": null,

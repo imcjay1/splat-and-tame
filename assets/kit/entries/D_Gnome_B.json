@@ -1,13 +1,21 @@
 {
   "name": "D_Gnome_B",
-  "def": "tools/voxel/defs/D_Gnome.py",
+  "kitId": "D_Gnome_B",
+  "def": "tools/voxel/defs/decor/D_Gnome.py",
   "variant": "B",
+  "group": "decor",
   "category": "prop",
+  "example": false,
+  "tier": "S",
+  "texture": "shared",
+  "textureReason": "default",
+  "sharedTris": 550,
   "tags": [
     "decor",
     "gnome",
     "solid"
   ],
+  "solid": true,
   "island": "any",
   "palettes": [
     "meadow_a",
@@ -22,6 +30,7 @@
     26,
     12
   ],
+  "span": 26,
   "footprintStuds": [
     8.0,
     13.0,
@@ -39,13 +48,27 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 488,
+  "tris": 550,
   "budget": 2000,
   "overBudget": false,
   "voxelCount": 864,
+  "roles": [
+    "bark",
+    "cloth",
+    "cloth2",
+    "flower_a",
+    "flower_a.light",
+    "flower_a.shade",
+    "gold",
+    "ink",
+    "leaf",
+    "metal",
+    "metal.light",
+    "trim"
+  ],
   "atlas": {
-    "width": 256,
-    "height": 128,
+    "width": 1024,
+    "height": 1024,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -53,7 +76,9 @@
       "name": "D_Gnome_B",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 488,
+      "tris": 550,
+      "transparency": 0.0,
+      "role": null,
       "size": [
         6.5,
         12.0,
@@ -64,36 +89,86 @@
         6.0,
         0.0
       ],
-      "transparency": 0.0,
       "colour": null
     }
   ],
-  "geometryHash": "92ad8d982cc3cf59",
-  "textureHash": {
-    "meadow_a": "c8ade0af5629486c",
-    "candy_a": "9b532c2a73971a56",
-    "crystal_a": "14399ca897e921c1",
-    "storm_a": "535e8c29f853a481",
-    "hub": "9002e64d5364786c"
-  },
+  "collision": [
+    {
+      "c": [
+        1.0,
+        1.0,
+        0.0
+      ],
+      "s": [
+        6.0,
+        2.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        6.0,
+        0.0
+      ],
+      "s": [
+        4.0,
+        8.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        7.0,
+        -2.0
+      ],
+      "s": [
+        4.0,
+        2.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        7.0,
+        2.0
+      ],
+      "s": [
+        4.0,
+        2.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        1.0,
+        11.0,
+        0.0
+      ],
+      "s": [
+        2.0,
+        2.0,
+        2.0
+      ]
+    }
+  ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
+  "geometryHash": "d9a1475b4e233974",
+  "glbHash": "cbc928740d054a81",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/D_Gnome_B.glb",
-    "texture:meadow_a": "assets/kit/textures/D_Gnome_B__meadow_a.png",
-    "preview:meadow_a": "assets/kit/previews/D_Gnome_B__meadow_a.png",
-    "texture:candy_a": "assets/kit/textures/D_Gnome_B__candy_a.png",
-    "preview:candy_a": "assets/kit/previews/D_Gnome_B__candy_a.png",
-    "texture:crystal_a": "assets/kit/textures/D_Gnome_B__crystal_a.png",
-    "preview:crystal_a": "assets/kit/previews/D_Gnome_B__crystal_a.png",
-    "texture:storm_a": "assets/kit/textures/D_Gnome_B__storm_a.png",
-    "preview:storm_a": "assets/kit/previews/D_Gnome_B__storm_a.png",
-    "texture:hub": "assets/kit/textures/D_Gnome_B__hub.png",
-    "preview:hub": "assets/kit/previews/D_Gnome_B__hub.png"
+    "glb": "assets/kit/meshes/D_Gnome_B.glb"
   },
   "timings": {
-    "build": 0.014,
+    "build": 0.001,
     "mesh": 0.001,
-    "bake": 0.499,
-    "render": 2.895
+    "bake": 0.0,
+    "render": 0.0
   },
   "roblox": {
     "model": null,

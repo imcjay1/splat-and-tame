@@ -1,20 +1,33 @@
 {
   "name": "N_Rock_L_B",
+  "kitId": "N_Rock_L_B",
   "def": "tools/voxel/defs/nature/N_Rock_L.py",
   "variant": "B",
+  "group": "nature",
   "category": "rock",
+  "example": false,
+  "tier": "S",
+  "texture": "shared",
+  "textureReason": "default",
+  "sharedTris": 704,
   "tags": [
     "rock",
     "decor",
     "solid"
   ],
+  "solid": true,
   "island": "any",
   "palettes": [
     "meadow",
     "meadow_d",
     "candy",
     "crystal",
-    "storm"
+    "storm",
+    "crystal_d",
+    "storm_a",
+    "storm_b",
+    "storm_c",
+    "storm_e"
   ],
   "voxelSize": 0.5,
   "voxels": [
@@ -22,6 +35,7 @@
     18,
     24
   ],
+  "span": 24,
   "footprintStuds": [
     12.0,
     9.0,
@@ -39,13 +53,19 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 230,
+  "tris": 704,
   "budget": 900,
   "overBudget": false,
   "voxelCount": 5086,
+  "roles": [
+    "rock",
+    "rock.shade",
+    "stone",
+    "stone.light"
+  ],
   "atlas": {
-    "width": 256,
-    "height": 256,
+    "width": 1024,
+    "height": 1024,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -53,7 +73,9 @@
       "name": "N_Rock_L_B",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 230,
+      "tris": 704,
+      "transparency": 0.0,
+      "role": null,
       "size": [
         11.0,
         9.0,
@@ -64,40 +86,149 @@
         4.5,
         -0.25
       ],
-      "transparency": 0.0,
       "colour": null
     }
   ],
-  "geometryHash": "6834ab9d6c4b9459",
-  "textureHash": {
-    "meadow": "c60a7c0fd1213997",
-    "meadow_d": "4711ab0f1bb96289",
-    "candy": "61aa68ea0e91bc80",
-    "crystal": "0e5c72317389cb80",
-    "storm": "c72865705bab210b"
-  },
+  "collision": [
+    {
+      "c": [
+        0.0,
+        2.0,
+        -2.0
+      ],
+      "s": [
+        12.0,
+        4.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        -1.0,
+        1.0,
+        2.0
+      ],
+      "s": [
+        10.0,
+        2.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        -2.0,
+        3.0,
+        5.0
+      ],
+      "s": [
+        4.0,
+        6.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        2.0,
+        2.0,
+        -5.0
+      ],
+      "s": [
+        4.0,
+        4.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        -1.0,
+        3.0,
+        1.0
+      ],
+      "s": [
+        10.0,
+        2.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        -2.0,
+        5.0,
+        3.0
+      ],
+      "s": [
+        8.0,
+        6.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        -1.0,
+        5.0,
+        -2.0
+      ],
+      "s": [
+        10.0,
+        2.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        -2.0,
+        6.0,
+        1.0
+      ],
+      "s": [
+        8.0,
+        4.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        -2.0,
+        7.0,
+        -2.0
+      ],
+      "s": [
+        8.0,
+        2.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        -2.0,
+        8.5,
+        0.0
+      ],
+      "s": [
+        4.0,
+        1.0,
+        4.0
+      ]
+    }
+  ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
+  "geometryHash": "fa2da70ef72f060f",
+  "glbHash": "a88375960ed57732",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/N_Rock_L_B.glb",
-    "texture:meadow": "assets/kit/textures/N_Rock_L_B__meadow.png",
-    "preview:meadow": "assets/kit/previews/N_Rock_L_B__meadow.png",
-    "texture:meadow_d": "assets/kit/textures/N_Rock_L_B__meadow_d.png",
-    "preview:meadow_d": "assets/kit/previews/N_Rock_L_B__meadow_d.png",
-    "texture:candy": "assets/kit/textures/N_Rock_L_B__candy.png",
-    "preview:candy": "assets/kit/previews/N_Rock_L_B__candy.png",
-    "texture:crystal": "assets/kit/textures/N_Rock_L_B__crystal.png",
-    "preview:crystal": "assets/kit/previews/N_Rock_L_B__crystal.png",
-    "texture:storm": "assets/kit/textures/N_Rock_L_B__storm.png",
-    "preview:storm": "assets/kit/previews/N_Rock_L_B__storm.png"
+    "glb": "assets/kit/meshes/N_Rock_L_B.glb"
   },
   "timings": {
-    "build": 0.008,
-    "mesh": 0.003,
-    "bake": 0.147,
-    "render": 1.978
+    "build": 0.002,
+    "mesh": 0.002,
+    "bake": 0.0,
+    "render": 0.0
   },
   "roblox": {
     "model": null,
     "textures": {}
-  },
-  "spec": {}
+  }
 }

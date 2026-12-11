@@ -1,13 +1,21 @@
 {
   "name": "D_BirdBath_C",
-  "def": "tools/voxel/defs/D_BirdBath.py",
+  "kitId": "D_BirdBath_C",
+  "def": "tools/voxel/defs/decor/D_BirdBath.py",
   "variant": "C",
+  "group": "decor",
   "category": "prop",
+  "example": false,
+  "tier": "S",
+  "texture": "shared",
+  "textureReason": "default",
+  "sharedTris": 1122,
   "tags": [
     "decor",
     "water",
     "solid"
   ],
+  "solid": true,
   "island": "any",
   "palettes": [
     "meadow_a",
@@ -22,6 +30,7 @@
     24,
     16
   ],
+  "span": 24,
   "footprintStuds": [
     8.0,
     12.0,
@@ -39,13 +48,20 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 670,
+  "tris": 1122,
   "budget": 2000,
   "overBudget": false,
   "voxelCount": 914,
+  "roles": [
+    "leaf",
+    "stone",
+    "stone.light",
+    "stone.shade",
+    "water"
+  ],
   "atlas": {
-    "width": 256,
-    "height": 256,
+    "width": 1024,
+    "height": 1024,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -53,7 +69,9 @@
       "name": "D_BirdBath_C",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 584,
+      "tris": 1036,
+      "transparency": 0.0,
+      "role": null,
       "size": [
         7.0,
         9.0,
@@ -64,14 +82,15 @@
         4.5,
         0.0
       ],
-      "transparency": 0.0,
       "colour": null
     },
     {
       "name": "D_BirdBath_C_Water",
       "material": "Glass",
-      "textured": false,
+      "textured": true,
       "tris": 86,
+      "transparency": 0.35,
+      "role": "water",
       "size": [
         5.0,
         5.5,
@@ -82,42 +101,86 @@
         8.25,
         0.0
       ],
-      "transparency": 0.35,
-      "colour": {
-        "meadow_a": "#5FBDEB",
-        "candy_a": "#7FD6F2",
-        "crystal_a": "#6EC8F5",
-        "storm_a": "#3FA8C8",
-        "hub": "#5FBDEB"
-      }
+      "colour": null
     }
   ],
-  "geometryHash": "42f6012acf714224",
-  "textureHash": {
-    "meadow_a": "a6188a94c1fdd48c",
-    "candy_a": "0c6b59f5225e3660",
-    "crystal_a": "37c6a9b0209f37d2",
-    "storm_a": "2e1ae75e9b3226af",
-    "hub": "e82b572226d1dd1b"
-  },
+  "collision": [
+    {
+      "c": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "s": [
+        4.0,
+        2.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        5.0,
+        0.0
+      ],
+      "s": [
+        8.0,
+        2.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        5.0,
+        -3.0
+      ],
+      "s": [
+        4.0,
+        2.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        5.0,
+        3.0
+      ],
+      "s": [
+        4.0,
+        2.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        9.0,
+        0.0
+      ],
+      "s": [
+        4.0,
+        2.0,
+        4.0
+      ]
+    }
+  ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
+  "geometryHash": "5b58bacb234391f3",
+  "glbHash": "42f2008832b18a1d",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/D_BirdBath_C.glb",
-    "texture:meadow_a": "assets/kit/textures/D_BirdBath_C__meadow_a.png",
-    "preview:meadow_a": "assets/kit/previews/D_BirdBath_C__meadow_a.png",
-    "texture:candy_a": "assets/kit/textures/D_BirdBath_C__candy_a.png",
-    "preview:candy_a": "assets/kit/previews/D_BirdBath_C__candy_a.png",
-    "texture:crystal_a": "assets/kit/textures/D_BirdBath_C__crystal_a.png",
-    "preview:crystal_a": "assets/kit/previews/D_BirdBath_C__crystal_a.png",
-    "texture:storm_a": "assets/kit/textures/D_BirdBath_C__storm_a.png",
-    "preview:storm_a": "assets/kit/previews/D_BirdBath_C__storm_a.png",
-    "texture:hub": "assets/kit/textures/D_BirdBath_C__hub.png",
-    "preview:hub": "assets/kit/previews/D_BirdBath_C__hub.png"
+    "glb": "assets/kit/meshes/D_BirdBath_C.glb"
   },
   "timings": {
-    "build": 0.002,
-    "mesh": 0.035,
-    "bake": 0.648,
-    "render": 4.564
+    "build": 0.001,
+    "mesh": 0.002,
+    "bake": 0.012,
+    "render": 0.0
   },
   "roblox": {
     "model": null,

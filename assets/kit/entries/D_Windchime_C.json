@@ -1,13 +1,21 @@
 {
   "name": "D_Windchime_C",
-  "def": "tools/voxel/defs/D_Windchime.py",
+  "kitId": "D_Windchime_C",
+  "def": "tools/voxel/defs/decor/D_Windchime.py",
   "variant": "C",
+  "group": "decor",
   "category": "prop",
+  "example": false,
+  "tier": "S",
+  "texture": "shared",
+  "textureReason": "default",
+  "sharedTris": 244,
   "tags": [
     "decor",
     "chime",
     "windy"
   ],
+  "solid": false,
   "island": "any",
   "palettes": [
     "meadow_a",
@@ -22,6 +30,7 @@
     18,
     16
   ],
+  "span": 18,
   "footprintStuds": [
     8.0,
     9.0,
@@ -39,13 +48,26 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 220,
+  "tris": 244,
   "budget": 2000,
   "overBudget": false,
   "voxelCount": 255,
+  "roles": [
+    "accent2",
+    "bark",
+    "bark.light",
+    "bark.shade",
+    "cloth",
+    "cloth2",
+    "flower_a",
+    "gold",
+    "snow",
+    "soil",
+    "wood"
+  ],
   "atlas": {
-    "width": 256,
-    "height": 128,
+    "width": 1024,
+    "height": 1024,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -53,7 +75,9 @@
       "name": "D_Windchime_C",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 220,
+      "tris": 244,
+      "transparency": 0.0,
+      "role": null,
       "size": [
         5.0,
         8.5,
@@ -64,36 +88,146 @@
         4.25,
         0.25
       ],
-      "transparency": 0.0,
       "colour": null
     }
   ],
-  "geometryHash": "a2f457078f5a9265",
-  "textureHash": {
-    "meadow_a": "5258c9819c46730a",
-    "candy_a": "cc92f2b6be6da72c",
-    "crystal_a": "64dfef148524db75",
-    "storm_a": "ce78d86d37059bb4",
-    "hub": "bc18c2afe3bc6f0c"
-  },
+  "collision": [
+    {
+      "c": [
+        0.0,
+        0.5,
+        0.0
+      ],
+      "s": [
+        2.0,
+        1.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        2.5,
+        2.5,
+        -0.5
+      ],
+      "s": [
+        1.0,
+        1.0,
+        3.0
+      ]
+    },
+    {
+      "c": [
+        3.5,
+        3.0,
+        0.0
+      ],
+      "s": [
+        1.0,
+        2.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        2.5,
+        3.5,
+        0.5
+      ],
+      "s": [
+        1.0,
+        1.0,
+        3.0
+      ]
+    },
+    {
+      "c": [
+        3.5,
+        4.5,
+        1.5
+      ],
+      "s": [
+        1.0,
+        3.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        3.0,
+        5.0,
+        0.5
+      ],
+      "s": [
+        2.0,
+        2.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        2.5,
+        5.0,
+        1.5
+      ],
+      "s": [
+        1.0,
+        2.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        3.0,
+        5.5,
+        -0.5
+      ],
+      "s": [
+        2.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        0.5,
+        7.5,
+        0.0
+      ],
+      "s": [
+        1.0,
+        1.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        2.5,
+        7.5,
+        0.0
+      ],
+      "s": [
+        1.0,
+        1.0,
+        2.0
+      ]
+    }
+  ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
+  "geometryHash": "c621c27326d53677",
+  "glbHash": "497b023f52bc98d2",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/D_Windchime_C.glb",
-    "texture:meadow_a": "assets/kit/textures/D_Windchime_C__meadow_a.png",
-    "preview:meadow_a": "assets/kit/previews/D_Windchime_C__meadow_a.png",
-    "texture:candy_a": "assets/kit/textures/D_Windchime_C__candy_a.png",
-    "preview:candy_a": "assets/kit/previews/D_Windchime_C__candy_a.png",
-    "texture:crystal_a": "assets/kit/textures/D_Windchime_C__crystal_a.png",
-    "preview:crystal_a": "assets/kit/previews/D_Windchime_C__crystal_a.png",
-    "texture:storm_a": "assets/kit/textures/D_Windchime_C__storm_a.png",
-    "preview:storm_a": "assets/kit/previews/D_Windchime_C__storm_a.png",
-    "texture:hub": "assets/kit/textures/D_Windchime_C__hub.png",
-    "preview:hub": "assets/kit/previews/D_Windchime_C__hub.png"
+    "glb": "assets/kit/meshes/D_Windchime_C.glb"
   },
   "timings": {
     "build": 0.001,
-    "mesh": 0.01,
-    "bake": 0.128,
-    "render": 0.916
+    "mesh": 0.001,
+    "bake": 0.0,
+    "render": 0.0
   },
   "roblox": {
     "model": null,

@@ -1,14 +1,22 @@
 {
   "name": "C_FrostingDrip_A",
+  "kitId": "C_FrostingDrip_A",
   "def": "tools/voxel/defs/candy/FrostingDrip.py",
   "variant": "A",
+  "group": "candy",
   "category": "tile",
+  "example": false,
+  "tier": "S",
+  "texture": "shared",
+  "textureReason": "default",
+  "sharedTris": 260,
   "tags": [
     "candy",
     "rim",
     "cap",
     "tileable"
   ],
+  "solid": false,
   "island": "candy",
   "palettes": [
     "candy_a",
@@ -28,6 +36,7 @@
     14,
     10
   ],
+  "span": 32,
   "footprintStuds": [
     16.0,
     7.0,
@@ -48,13 +57,18 @@
     "+x",
     "-x"
   ],
-  "tris": 124,
+  "tris": 260,
   "budget": 600,
   "overBudget": false,
   "voxelCount": 1886,
+  "roles": [
+    "leaf",
+    "leaf.light",
+    "leaf.shade"
+  ],
   "atlas": {
-    "width": 256,
-    "height": 256,
+    "width": 1024,
+    "height": 1024,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -62,7 +76,9 @@
       "name": "C_FrostingDrip_A",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 124,
+      "tris": 260,
+      "transparency": 0.0,
+      "role": null,
       "size": [
         16.0,
         7.0,
@@ -73,51 +89,122 @@
         3.5,
         0.0
       ],
-      "transparency": 0.0,
       "colour": null
     }
   ],
-  "geometryHash": "62bc5a863c2939e6",
-  "textureHash": {
-    "candy_a": "505965a400fd8f72",
-    "candy_ab": "da8d1b8ac20a2704",
-    "candy_b": "95aef18189e26329",
-    "candy_bb": "7ab7b87242588cec",
-    "candy_c": "86249c3d2493f00a",
-    "candy_cb": "966b15d4fc179c9f",
-    "candy_d": "17e84f1fc9f2ed9f",
-    "candy_db": "5a44b871f4071a60",
-    "candy_e": "2446593156e356e0",
-    "candy_eb": "9ae209861ecc0522"
-  },
+  "collision": [
+    {
+      "c": [
+        -5.0,
+        3.5,
+        -1.5
+      ],
+      "s": [
+        2.0,
+        7.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        -1.0,
+        3.5,
+        -1.5
+      ],
+      "s": [
+        2.0,
+        7.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        4.0,
+        3.5,
+        -1.5
+      ],
+      "s": [
+        4.0,
+        7.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        -7.0,
+        4.5,
+        -1.5
+      ],
+      "s": [
+        2.0,
+        5.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        7.0,
+        4.5,
+        -1.5
+      ],
+      "s": [
+        2.0,
+        5.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        5.5,
+        0.5
+      ],
+      "s": [
+        16.0,
+        3.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        -3.0,
+        5.5,
+        -1.5
+      ],
+      "s": [
+        2.0,
+        3.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        1.0,
+        5.5,
+        -1.5
+      ],
+      "s": [
+        2.0,
+        3.0,
+        2.0
+      ]
+    }
+  ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
+  "geometryHash": "e5eff86262ddf731",
+  "glbHash": "2b229e5116b96c5a",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/C_FrostingDrip_A.glb",
-    "texture:candy_a": "assets/kit/textures/C_FrostingDrip_A__candy_a.png",
-    "preview:candy_a": "assets/kit/previews/C_FrostingDrip_A__candy_a.png",
-    "texture:candy_ab": "assets/kit/textures/C_FrostingDrip_A__candy_ab.png",
-    "preview:candy_ab": "assets/kit/previews/C_FrostingDrip_A__candy_ab.png",
-    "texture:candy_b": "assets/kit/textures/C_FrostingDrip_A__candy_b.png",
-    "preview:candy_b": "assets/kit/previews/C_FrostingDrip_A__candy_b.png",
-    "texture:candy_bb": "assets/kit/textures/C_FrostingDrip_A__candy_bb.png",
-    "preview:candy_bb": "assets/kit/previews/C_FrostingDrip_A__candy_bb.png",
-    "texture:candy_c": "assets/kit/textures/C_FrostingDrip_A__candy_c.png",
-    "preview:candy_c": "assets/kit/previews/C_FrostingDrip_A__candy_c.png",
-    "texture:candy_cb": "assets/kit/textures/C_FrostingDrip_A__candy_cb.png",
-    "preview:candy_cb": "assets/kit/previews/C_FrostingDrip_A__candy_cb.png",
-    "texture:candy_d": "assets/kit/textures/C_FrostingDrip_A__candy_d.png",
-    "preview:candy_d": "assets/kit/previews/C_FrostingDrip_A__candy_d.png",
-    "texture:candy_db": "assets/kit/textures/C_FrostingDrip_A__candy_db.png",
-    "preview:candy_db": "assets/kit/previews/C_FrostingDrip_A__candy_db.png",
-    "texture:candy_e": "assets/kit/textures/C_FrostingDrip_A__candy_e.png",
-    "preview:candy_e": "assets/kit/previews/C_FrostingDrip_A__candy_e.png",
-    "texture:candy_eb": "assets/kit/textures/C_FrostingDrip_A__candy_eb.png",
-    "preview:candy_eb": "assets/kit/previews/C_FrostingDrip_A__candy_eb.png"
+    "glb": "assets/kit/meshes/C_FrostingDrip_A.glb"
   },
   "timings": {
-    "build": 0.004,
+    "build": 0.001,
     "mesh": 0.001,
-    "bake": 0.242,
-    "render": 5.079
+    "bake": 0.0,
+    "render": 0.001
   },
   "roblox": {
     "model": null,

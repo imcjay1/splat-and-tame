@@ -1,13 +1,21 @@
 {
   "name": "P_RebirthShrine_A",
+  "kitId": "P_RebirthShrine_A",
   "def": "tools/voxel/defs/hub/P_RebirthShrine.py",
   "variant": "A",
+  "group": "hub",
   "category": "prop",
+  "example": false,
+  "tier": "S",
+  "texture": "shared",
+  "textureReason": "default",
+  "sharedTris": 1380,
   "tags": [
     "shrine",
     "plot",
     "solid"
   ],
+  "solid": true,
   "island": "meadow",
   "palettes": [
     "meadow",
@@ -21,6 +29,7 @@
     40,
     12
   ],
+  "span": 40,
   "footprintStuds": [
     6.0,
     20.0,
@@ -38,13 +47,24 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 654,
+  "tris": 1380,
   "budget": 1500,
   "overBudget": false,
   "voxelCount": 1832,
+  "roles": [
+    "glow",
+    "gold",
+    "gold.shade",
+    "roof",
+    "roof.light",
+    "roof.shade",
+    "stone",
+    "stone.light",
+    "stone.shade"
+  ],
   "atlas": {
-    "width": 256,
-    "height": 256,
+    "width": 1024,
+    "height": 1024,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -52,7 +72,9 @@
       "name": "P_RebirthShrine_A",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 610,
+      "tris": 1336,
+      "transparency": 0.0,
+      "role": null,
       "size": [
         6.0,
         20.0,
@@ -63,7 +85,6 @@
         10.0,
         0.0
       ],
-      "transparency": 0.0,
       "colour": null
     },
     {
@@ -71,6 +92,8 @@
       "material": "Neon",
       "textured": false,
       "tris": 44,
+      "transparency": 0.0,
+      "role": "glow",
       "size": [
         3.0,
         8.5,
@@ -81,7 +104,6 @@
         6.75,
         0.0
       ],
-      "transparency": 0.0,
       "colour": {
         "meadow": "#FFE9A0",
         "candy": "#8FF0D0",
@@ -90,29 +112,71 @@
       }
     }
   ],
-  "geometryHash": "4c424fa26d4a058d",
-  "textureHash": {
-    "meadow": "e73da78344beb829",
-    "candy": "a0cd9853d37c784a",
-    "crystal": "fe73866cfee1d509",
-    "storm": "a3b59dd2bbb4d732"
-  },
+  "collision": [
+    {
+      "c": [
+        0.0,
+        2.0,
+        0.0
+      ],
+      "s": [
+        6.0,
+        4.0,
+        6.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        8.0,
+        0.0
+      ],
+      "s": [
+        2.0,
+        8.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        15.0,
+        0.0
+      ],
+      "s": [
+        6.0,
+        2.0,
+        6.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        17.0,
+        0.0
+      ],
+      "s": [
+        2.0,
+        2.0,
+        2.0
+      ]
+    }
+  ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
+  "geometryHash": "a63e77b0ee966d6a",
+  "glbHash": "bdf25dbf9232ab98",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/P_RebirthShrine_A.glb",
-    "texture:meadow": "assets/kit/textures/P_RebirthShrine_A__meadow.png",
-    "preview:meadow": "assets/kit/previews/P_RebirthShrine_A__meadow.png",
-    "texture:candy": "assets/kit/textures/P_RebirthShrine_A__candy.png",
-    "preview:candy": "assets/kit/previews/P_RebirthShrine_A__candy.png",
-    "texture:crystal": "assets/kit/textures/P_RebirthShrine_A__crystal.png",
-    "preview:crystal": "assets/kit/previews/P_RebirthShrine_A__crystal.png",
-    "texture:storm": "assets/kit/textures/P_RebirthShrine_A__storm.png",
-    "preview:storm": "assets/kit/previews/P_RebirthShrine_A__storm.png"
+    "glb": "assets/kit/meshes/P_RebirthShrine_A.glb"
   },
   "timings": {
-    "build": 0.005,
+    "build": 0.002,
     "mesh": 0.002,
-    "bake": 0.648,
-    "render": 3.094
+    "bake": 0.0,
+    "render": 0.0
   },
   "roblox": {
     "model": null,

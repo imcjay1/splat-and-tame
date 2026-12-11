@@ -8,6 +8,8 @@
   "example": false,
   "tier": "S",
   "texture": "unique",
+  "textureReason": "over budget with the area atlas",
+  "sharedTris": 5102,
   "tags": [
     "windmill",
     "landmark",
@@ -244,6 +246,8 @@
       ]
     }
   ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
   "geometryHash": "842ded191fed4fb5",
   "glbHash": "fab8979acd6f7c2e",
   "textureHash": {
@@ -265,14 +269,12 @@
   "files": {
     "glb": "assets/kit/meshes/O_Windmill_Candy.glb",
     "texture:meadow": "assets/kit/textures/O_Windmill_Candy__meadow.png",
-    "texture:candy": "assets/kit/textures/O_Windmill_Candy__candy.png",
-    "preview:meadow": "assets/kit/previews/O_Windmill_Candy__meadow.png",
-    "preview:candy": "assets/kit/previews/O_Windmill_Candy__candy.png"
+    "texture:candy": "assets/kit/textures/O_Windmill_Candy__candy.png"
   },
   "timings": {
-    "build": 0.049,
-    "mesh": 0.019,
-    "bake": 0.237,
-    "render": 1.014
+    "build": 0.046,
+    "mesh": 0.052,
+    "bake": 0.265,
+    "render": 0.0
   }
 }

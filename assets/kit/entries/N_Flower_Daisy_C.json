@@ -1,12 +1,20 @@
 {
   "name": "N_Flower_Daisy_C",
+  "kitId": "N_Flower_Daisy_C",
   "def": "tools/voxel/defs/nature/N_Flower_Daisy.py",
   "variant": "C",
+  "group": "nature",
   "category": "foliage",
+  "example": false,
+  "tier": "F",
+  "texture": "shared",
+  "textureReason": "default",
+  "sharedTris": 156,
   "tags": [
     "plant",
     "decor"
   ],
+  "solid": false,
   "island": "any",
   "palettes": [
     "meadow",
@@ -19,6 +27,7 @@
     19,
     14
   ],
+  "span": 19,
   "footprintStuds": [
     3.5,
     4.75,
@@ -36,13 +45,19 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 154,
+  "tris": 156,
   "budget": 350,
   "overBudget": false,
   "voxelCount": 77,
+  "roles": [
+    "bark",
+    "leaf",
+    "leaf.light",
+    "leaf_alt.light"
+  ],
   "atlas": {
-    "width": 128,
-    "height": 128,
+    "width": 1024,
+    "height": 1024,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -50,7 +65,9 @@
       "name": "N_Flower_Daisy_C",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 154,
+      "tris": 156,
+      "transparency": 0.0,
+      "role": null,
       "size": [
         2.75,
         3.75,
@@ -61,34 +78,28 @@
         1.875,
         0.125
       ],
-      "transparency": 0.0,
       "colour": null
     }
   ],
-  "geometryHash": "c8ea48d8641f091d",
-  "textureHash": {
-    "meadow": "a840302a29db5521",
-    "meadow_d": "1029a7697e1a100b",
-    "candy": "fb8b0ef2105ec479"
-  },
+  "collision": [],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
+  "geometryHash": "715b6f317848835b",
+  "glbHash": "ff99209a71961028",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/N_Flower_Daisy_C.glb",
-    "texture:meadow": "assets/kit/textures/N_Flower_Daisy_C__meadow.png",
-    "preview:meadow": "assets/kit/previews/N_Flower_Daisy_C__meadow.png",
-    "texture:meadow_d": "assets/kit/textures/N_Flower_Daisy_C__meadow_d.png",
-    "preview:meadow_d": "assets/kit/previews/N_Flower_Daisy_C__meadow_d.png",
-    "texture:candy": "assets/kit/textures/N_Flower_Daisy_C__candy.png",
-    "preview:candy": "assets/kit/previews/N_Flower_Daisy_C__candy.png"
+    "glb": "assets/kit/meshes/N_Flower_Daisy_C.glb"
   },
   "timings": {
     "build": 0.001,
     "mesh": 0.001,
-    "bake": 0.106,
-    "render": 1.842
+    "bake": 0.0,
+    "render": 0.0
   },
   "roblox": {
     "model": null,
     "textures": {}
-  },
-  "spec": {}
+  }
 }

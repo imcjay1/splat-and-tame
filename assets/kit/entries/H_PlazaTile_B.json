@@ -1,12 +1,20 @@
 {
   "name": "H_PlazaTile_B",
+  "kitId": "H_PlazaTile_B",
   "def": "tools/voxel/defs/hub/H_PlazaTile.py",
   "variant": "B",
+  "group": "hub",
   "category": "tile",
+  "example": false,
+  "tier": "S",
+  "texture": "unique",
+  "textureReason": "over budget with the area atlas",
+  "sharedTris": 666,
   "tags": [
     "plaza",
     "walkable"
   ],
+  "solid": false,
   "island": "meadow",
   "palettes": [
     "meadow",
@@ -20,6 +28,7 @@
     8,
     32
   ],
+  "span": 32,
   "footprintStuds": [
     16.0,
     4.0,
@@ -45,6 +54,14 @@
   "budget": 450,
   "overBudget": false,
   "voxelCount": 4448,
+  "roles": [
+    "path",
+    "path.light",
+    "path.shade",
+    "stone",
+    "stone.light",
+    "stone.shade"
+  ],
   "atlas": {
     "width": 256,
     "height": 256,
@@ -56,6 +73,8 @@
       "material": "SmoothPlastic",
       "textured": true,
       "tris": 112,
+      "transparency": 0.0,
+      "role": null,
       "size": [
         16.0,
         4.0,
@@ -66,33 +85,47 @@
         2.0,
         0.0
       ],
-      "transparency": 0.0,
       "colour": null
     }
   ],
+  "collision": [
+    {
+      "c": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "s": [
+        16.0,
+        2.0,
+        16.0
+      ]
+    }
+  ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
   "geometryHash": "6c4dd461f7703998",
+  "glbHash": "f1fc477058be1a9f",
   "textureHash": {
     "meadow": "30fd4eb7fcb8db0b",
     "candy": "2f63a49587692e51",
     "crystal": "96792fc8d6a6d8fc",
     "storm": "73277ac90f8a203e"
   },
+  "spec": {},
+  "sockets": null,
   "files": {
     "glb": "assets/kit/meshes/H_PlazaTile_B.glb",
     "texture:meadow": "assets/kit/textures/H_PlazaTile_B__meadow.png",
-    "preview:meadow": "assets/kit/previews/H_PlazaTile_B__meadow.png",
     "texture:candy": "assets/kit/textures/H_PlazaTile_B__candy.png",
-    "preview:candy": "assets/kit/previews/H_PlazaTile_B__candy.png",
     "texture:crystal": "assets/kit/textures/H_PlazaTile_B__crystal.png",
-    "preview:crystal": "assets/kit/previews/H_PlazaTile_B__crystal.png",
-    "texture:storm": "assets/kit/textures/H_PlazaTile_B__storm.png",
-    "preview:storm": "assets/kit/previews/H_PlazaTile_B__storm.png"
+    "texture:storm": "assets/kit/textures/H_PlazaTile_B__storm.png"
   },
   "timings": {
-    "build": 0.008,
-    "mesh": 0.002,
-    "bake": 0.171,
-    "render": 3.462
+    "build": 0.007,
+    "mesh": 0.016,
+    "bake": 0.098,
+    "render": 0.12
   },
   "roblox": {
     "model": null,

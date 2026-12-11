@@ -1,13 +1,21 @@
 {
   "name": "D_CloudStick_C",
-  "def": "tools/voxel/defs/D_CloudStick.py",
+  "kitId": "D_CloudStick_C",
+  "def": "tools/voxel/defs/decor/D_CloudStick.py",
   "variant": "C",
+  "group": "decor",
   "category": "prop",
+  "example": false,
+  "tier": "S",
+  "texture": "shared",
+  "textureReason": "default",
+  "sharedTris": 1690,
   "tags": [
     "decor",
     "sky",
     "cloud"
   ],
+  "solid": false,
   "island": "any",
   "palettes": [
     "meadow_a",
@@ -22,6 +30,7 @@
     36,
     14
   ],
+  "span": 36,
   "footprintStuds": [
     12.0,
     18.0,
@@ -39,13 +48,23 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 1342,
+  "tris": 1690,
   "budget": 2000,
   "overBudget": false,
   "voxelCount": 2271,
+  "roles": [
+    "bark",
+    "bark.shade",
+    "grass",
+    "metal",
+    "metal.light",
+    "metal.shade",
+    "soil",
+    "water"
+  ],
   "atlas": {
-    "width": 256,
-    "height": 256,
+    "width": 1024,
+    "height": 1024,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -53,7 +72,9 @@
       "name": "D_CloudStick_C",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 1284,
+      "tris": 1624,
+      "transparency": 0.0,
+      "role": null,
       "size": [
         12.0,
         17.0,
@@ -64,14 +85,15 @@
         8.5,
         0.0
       ],
-      "transparency": 0.0,
       "colour": null
     },
     {
       "name": "D_CloudStick_C_Water",
       "material": "Glass",
-      "textured": false,
-      "tris": 58,
+      "textured": true,
+      "tris": 66,
+      "transparency": 0.35,
+      "role": "water",
       "size": [
         5.5,
         5.5,
@@ -82,42 +104,170 @@
         8.25,
         -0.25
       ],
-      "transparency": 0.35,
-      "colour": {
-        "meadow_a": "#5FBDEB",
-        "candy_a": "#7FD6F2",
-        "crystal_a": "#6EC8F5",
-        "storm_a": "#3FA8C8",
-        "hub": "#5FBDEB"
-      }
+      "colour": null
     }
   ],
-  "geometryHash": "0de5e26e46721161",
-  "textureHash": {
-    "meadow_a": "cf474f25be011667",
-    "candy_a": "fca624c6d8ac5a54",
-    "crystal_a": "ac511d227ddd7e54",
-    "storm_a": "a57379c6c8675f6e",
-    "hub": "b5a4fb4a454ad921"
-  },
+  "collision": [
+    {
+      "c": [
+        0.0,
+        1.0,
+        0.5
+      ],
+      "s": [
+        4.0,
+        2.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        1.0,
+        12.0,
+        -0.5
+      ],
+      "s": [
+        10.0,
+        4.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        -1.0,
+        13.0,
+        1.5
+      ],
+      "s": [
+        6.0,
+        6.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        -1.0,
+        13.0,
+        -2.5
+      ],
+      "s": [
+        2.0,
+        6.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        -5.0,
+        13.0,
+        0.5
+      ],
+      "s": [
+        2.0,
+        2.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        -3.0,
+        13.0,
+        -2.5
+      ],
+      "s": [
+        2.0,
+        2.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        13.0,
+        3.0
+      ],
+      "s": [
+        4.0,
+        2.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        3.0,
+        13.0,
+        -2.5
+      ],
+      "s": [
+        6.0,
+        2.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        4.0,
+        13.0,
+        1.5
+      ],
+      "s": [
+        4.0,
+        2.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        15.0,
+        -0.5
+      ],
+      "s": [
+        8.0,
+        2.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        1.0,
+        15.0,
+        -2.5
+      ],
+      "s": [
+        2.0,
+        2.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        3.0,
+        15.0,
+        1.5
+      ],
+      "s": [
+        2.0,
+        2.0,
+        2.0
+      ]
+    }
+  ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
+  "geometryHash": "9d25cbab6b5fbabf",
+  "glbHash": "d9a673a15f677a1b",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/D_CloudStick_C.glb",
-    "texture:meadow_a": "assets/kit/textures/D_CloudStick_C__meadow_a.png",
-    "preview:meadow_a": "assets/kit/previews/D_CloudStick_C__meadow_a.png",
-    "texture:candy_a": "assets/kit/textures/D_CloudStick_C__candy_a.png",
-    "preview:candy_a": "assets/kit/previews/D_CloudStick_C__candy_a.png",
-    "texture:crystal_a": "assets/kit/textures/D_CloudStick_C__crystal_a.png",
-    "preview:crystal_a": "assets/kit/previews/D_CloudStick_C__crystal_a.png",
-    "texture:storm_a": "assets/kit/textures/D_CloudStick_C__storm_a.png",
-    "preview:storm_a": "assets/kit/previews/D_CloudStick_C__storm_a.png",
-    "texture:hub": "assets/kit/textures/D_CloudStick_C__hub.png",
-    "preview:hub": "assets/kit/previews/D_CloudStick_C__hub.png"
+    "glb": "assets/kit/meshes/D_CloudStick_C.glb"
   },
   "timings": {
-    "build": 0.003,
-    "mesh": 0.07,
-    "bake": 2.141,
-    "render": 5.818
+    "build": 0.004,
+    "mesh": 0.003,
+    "bake": 0.014,
+    "render": 0.0
   },
   "roblox": {
     "model": null,

@@ -1,12 +1,20 @@
 {
   "name": "N_TallGrass_B",
+  "kitId": "N_TallGrass_B",
   "def": "tools/voxel/defs/nature/N_TallGrass.py",
   "variant": "B",
+  "group": "nature",
   "category": "foliage",
+  "example": false,
+  "tier": "F",
+  "texture": "shared",
+  "textureReason": "default",
+  "sharedTris": 996,
   "tags": [
     "plant",
     "decor"
   ],
+  "solid": false,
   "island": "any",
   "palettes": [
     "meadow",
@@ -21,6 +29,7 @@
     30,
     20
   ],
+  "span": 30,
   "footprintStuds": [
     5.0,
     7.5,
@@ -38,13 +47,20 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 452,
+  "tris": 996,
   "budget": 1000,
   "overBudget": false,
   "voxelCount": 398,
+  "roles": [
+    "leaf",
+    "leaf.light",
+    "leaf.shade",
+    "leaf_alt",
+    "leaf_alt.light"
+  ],
   "atlas": {
-    "width": 512,
-    "height": 256,
+    "width": 1024,
+    "height": 1024,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -52,7 +68,9 @@
       "name": "N_TallGrass_B",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 452,
+      "tris": 996,
+      "transparency": 0.0,
+      "role": null,
       "size": [
         4.25,
         7.25,
@@ -63,40 +81,28 @@
         3.625,
         0.125
       ],
-      "transparency": 0.0,
       "colour": null
     }
   ],
-  "geometryHash": "fd7fd32d58b66f52",
-  "textureHash": {
-    "meadow": "03be4f8a983a3093",
-    "meadow_d": "138dded20e4fec56",
-    "candy": "8ed4a71069d924be",
-    "crystal": "9dac5e4925fcce37",
-    "storm": "39d2743b9d1aa98c"
-  },
+  "collision": [],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
+  "geometryHash": "5fcba6b231a24c83",
+  "glbHash": "5a69232d9d8c97e8",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/N_TallGrass_B.glb",
-    "texture:meadow": "assets/kit/textures/N_TallGrass_B__meadow.png",
-    "preview:meadow": "assets/kit/previews/N_TallGrass_B__meadow.png",
-    "texture:meadow_d": "assets/kit/textures/N_TallGrass_B__meadow_d.png",
-    "preview:meadow_d": "assets/kit/previews/N_TallGrass_B__meadow_d.png",
-    "texture:candy": "assets/kit/textures/N_TallGrass_B__candy.png",
-    "preview:candy": "assets/kit/previews/N_TallGrass_B__candy.png",
-    "texture:crystal": "assets/kit/textures/N_TallGrass_B__crystal.png",
-    "preview:crystal": "assets/kit/previews/N_TallGrass_B__crystal.png",
-    "texture:storm": "assets/kit/textures/N_TallGrass_B__storm.png",
-    "preview:storm": "assets/kit/previews/N_TallGrass_B__storm.png"
+    "glb": "assets/kit/meshes/N_TallGrass_B.glb"
   },
   "timings": {
     "build": 0.001,
     "mesh": 0.002,
-    "bake": 0.215,
-    "render": 1.827
+    "bake": 0.0,
+    "render": 0.0
   },
   "roblox": {
     "model": null,
     "textures": {}
-  },
-  "spec": {}
+  }
 }

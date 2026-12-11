@@ -1,14 +1,22 @@
 {
   "name": "X_GlassTree_M_A",
+  "kitId": "X_GlassTree_M_A",
   "def": "tools/voxel/defs/crystal/X_GlassTree_M.py",
   "variant": "A",
+  "group": "crystal",
   "category": "foliage",
+  "example": false,
+  "tier": "S",
+  "texture": "shared",
+  "textureReason": "default",
+  "sharedTris": 2154,
   "tags": [
     "tree",
     "crystal",
     "decor",
     "solid-trunk"
   ],
+  "solid": true,
   "island": "crystal",
   "palettes": [
     "crystal_a",
@@ -28,6 +36,7 @@
     56,
     36
   ],
+  "span": 56,
   "footprintStuds": [
     18.0,
     28.0,
@@ -45,13 +54,27 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 1354,
+  "tris": 2154,
   "budget": 2800,
   "overBudget": false,
   "voxelCount": 1943,
+  "roles": [
+    "glow",
+    "grass",
+    "grass.light",
+    "grass.shade",
+    "leaf",
+    "leaf.light",
+    "leaf.shade",
+    "leaf_alt",
+    "leaf_alt.light",
+    "leaf_alt.shade",
+    "rock",
+    "trim"
+  ],
   "atlas": {
-    "width": 512,
-    "height": 256,
+    "width": 1024,
+    "height": 1024,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -59,7 +82,9 @@
       "name": "X_GlassTree_M_A",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 1334,
+      "tris": 2134,
+      "transparency": 0.0,
+      "role": null,
       "size": [
         11.5,
         17.0,
@@ -70,7 +95,6 @@
         8.5,
         0.5
       ],
-      "transparency": 0.0,
       "colour": null
     },
     {
@@ -78,6 +102,8 @@
       "material": "Neon",
       "textured": false,
       "tris": 20,
+      "transparency": 0.0,
+      "role": "glow",
       "size": [
         4.5,
         3.0,
@@ -88,7 +114,6 @@
         13.5,
         -0.75
       ],
-      "transparency": 0.0,
       "colour": {
         "crystal_a": "#9AD8FF",
         "crystal_ab": "#9AD8FF",
@@ -103,47 +128,167 @@
       }
     }
   ],
-  "geometryHash": "60fa69902187caac",
-  "textureHash": {
-    "crystal_a": "edf6d10766f339fd",
-    "crystal_ab": "16441b9719afa41b",
-    "crystal_b": "b2861832c8241b4e",
-    "crystal_bb": "5044fc6a307b9c0f",
-    "crystal_c": "aefead3bcc2bcf78",
-    "crystal_cb": "7fdcce8a0675a321",
-    "crystal_d": "bd3556a9565bb867",
-    "crystal_db": "70075d5b54340013",
-    "crystal_e": "9197c14d5729584f",
-    "crystal_eb": "76b63bc034ce18f8"
-  },
+  "collision": [
+    {
+      "c": [
+        0.0,
+        1.0,
+        -1.0
+      ],
+      "s": [
+        6.0,
+        2.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        -1.0,
+        1.0,
+        2.0
+      ],
+      "s": [
+        4.0,
+        2.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        9.0,
+        0.0
+      ],
+      "s": [
+        2.0,
+        14.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        2.0,
+        9.0,
+        0.0
+      ],
+      "s": [
+        2.0,
+        10.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        11.0,
+        2.0
+      ],
+      "s": [
+        2.0,
+        10.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        -1.0,
+        12.0,
+        4.0
+      ],
+      "s": [
+        4.0,
+        4.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        13.0,
+        -2.0
+      ],
+      "s": [
+        2.0,
+        6.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        3.0,
+        11.0,
+        2.0
+      ],
+      "s": [
+        4.0,
+        2.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        5.0,
+        11.0,
+        0.0
+      ],
+      "s": [
+        4.0,
+        2.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        4.0,
+        13.0,
+        0.0
+      ],
+      "s": [
+        2.0,
+        2.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        6.0,
+        13.0,
+        2.0
+      ],
+      "s": [
+        2.0,
+        2.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        6.0,
+        15.0,
+        0.0
+      ],
+      "s": [
+        2.0,
+        2.0,
+        2.0
+      ]
+    }
+  ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
+  "geometryHash": "3f0373d937677ddc",
+  "glbHash": "f85181ddb757c1d5",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/X_GlassTree_M_A.glb",
-    "texture:crystal_a": "assets/kit/textures/X_GlassTree_M_A__crystal_a.png",
-    "preview:crystal_a": "assets/kit/previews/X_GlassTree_M_A__crystal_a.png",
-    "texture:crystal_ab": "assets/kit/textures/X_GlassTree_M_A__crystal_ab.png",
-    "preview:crystal_ab": "assets/kit/previews/X_GlassTree_M_A__crystal_ab.png",
-    "texture:crystal_b": "assets/kit/textures/X_GlassTree_M_A__crystal_b.png",
-    "preview:crystal_b": "assets/kit/previews/X_GlassTree_M_A__crystal_b.png",
-    "texture:crystal_bb": "assets/kit/textures/X_GlassTree_M_A__crystal_bb.png",
-    "preview:crystal_bb": "assets/kit/previews/X_GlassTree_M_A__crystal_bb.png",
-    "texture:crystal_c": "assets/kit/textures/X_GlassTree_M_A__crystal_c.png",
-    "preview:crystal_c": "assets/kit/previews/X_GlassTree_M_A__crystal_c.png",
-    "texture:crystal_cb": "assets/kit/textures/X_GlassTree_M_A__crystal_cb.png",
-    "preview:crystal_cb": "assets/kit/previews/X_GlassTree_M_A__crystal_cb.png",
-    "texture:crystal_d": "assets/kit/textures/X_GlassTree_M_A__crystal_d.png",
-    "preview:crystal_d": "assets/kit/previews/X_GlassTree_M_A__crystal_d.png",
-    "texture:crystal_db": "assets/kit/textures/X_GlassTree_M_A__crystal_db.png",
-    "preview:crystal_db": "assets/kit/previews/X_GlassTree_M_A__crystal_db.png",
-    "texture:crystal_e": "assets/kit/textures/X_GlassTree_M_A__crystal_e.png",
-    "preview:crystal_e": "assets/kit/previews/X_GlassTree_M_A__crystal_e.png",
-    "texture:crystal_eb": "assets/kit/textures/X_GlassTree_M_A__crystal_eb.png",
-    "preview:crystal_eb": "assets/kit/previews/X_GlassTree_M_A__crystal_eb.png"
+    "glb": "assets/kit/meshes/X_GlassTree_M_A.glb"
   },
   "timings": {
-    "build": 0.008,
-    "mesh": 0.012,
-    "bake": 0.414,
-    "render": 2.124
+    "build": 0.03,
+    "mesh": 0.059,
+    "bake": 0.0,
+    "render": 0.0
   },
   "roblox": {
     "model": null,

@@ -1,13 +1,21 @@
 {
   "name": "O_ViewPlatform_A",
+  "kitId": "O_ViewPlatform_A",
   "def": "tools/voxel/defs/structures/O_ViewPlatform.py",
   "variant": "A",
+  "group": "structures",
   "category": "prop",
+  "example": false,
+  "tier": "S",
+  "texture": "shared",
+  "textureReason": "default",
+  "sharedTris": 2008,
   "tags": [
     "platform",
     "walkable",
     "viewpoint"
   ],
+  "solid": false,
   "island": "meadow",
   "palettes": [
     "meadow",
@@ -21,6 +29,7 @@
     22,
     28
   ],
+  "span": 28,
   "footprintStuds": [
     14.0,
     11.0,
@@ -38,13 +47,26 @@
   ],
   "groundY": 2.0,
   "closedSides": [],
-  "tris": 868,
+  "tris": 2008,
   "budget": 3200,
   "overBudget": false,
   "voxelCount": 2950,
+  "roles": [
+    "bark",
+    "flower_a",
+    "flower_b",
+    "glow",
+    "gold",
+    "leaf",
+    "metal",
+    "window",
+    "wood",
+    "wood.light",
+    "wood.shade"
+  ],
   "atlas": {
-    "width": 512,
-    "height": 512,
+    "width": 1024,
+    "height": 1024,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -52,7 +74,9 @@
       "name": "O_ViewPlatform_A",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 852,
+      "tris": 1992,
+      "transparency": 0.0,
+      "role": null,
       "size": [
         14.0,
         8.0,
@@ -63,7 +87,6 @@
         4.0,
         0.0
       ],
-      "transparency": 0.0,
       "colour": null
     },
     {
@@ -71,6 +94,8 @@
       "material": "Neon",
       "textured": false,
       "tris": 16,
+      "transparency": 0.0,
+      "role": "glow",
       "size": [
         14.0,
         1.0,
@@ -81,7 +106,6 @@
         6.5,
         6.5
       ],
-      "transparency": 0.0,
       "colour": {
         "meadow": "#FFE9A0",
         "candy": "#8FF0D0",
@@ -90,29 +114,35 @@
       }
     }
   ],
-  "geometryHash": "3d2ecc77197e7682",
-  "textureHash": {
-    "meadow": "128a76a3dd70834a",
-    "candy": "411220cca4c2c816",
-    "crystal": "e9ccf18da5eb539a",
-    "storm": "2f3f18f1741a67ed"
-  },
+  "collision": [
+    {
+      "c": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "s": [
+        14.0,
+        2.0,
+        14.0
+      ]
+    }
+  ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
+  "geometryHash": "301c0bebcd47092b",
+  "glbHash": "a595bdd5477ee3c0",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/O_ViewPlatform_A.glb",
-    "texture:meadow": "assets/kit/textures/O_ViewPlatform_A__meadow.png",
-    "preview:meadow": "assets/kit/previews/O_ViewPlatform_A__meadow.png",
-    "texture:candy": "assets/kit/textures/O_ViewPlatform_A__candy.png",
-    "preview:candy": "assets/kit/previews/O_ViewPlatform_A__candy.png",
-    "texture:crystal": "assets/kit/textures/O_ViewPlatform_A__crystal.png",
-    "preview:crystal": "assets/kit/previews/O_ViewPlatform_A__crystal.png",
-    "texture:storm": "assets/kit/textures/O_ViewPlatform_A__storm.png",
-    "preview:storm": "assets/kit/previews/O_ViewPlatform_A__storm.png"
+    "glb": "assets/kit/meshes/O_ViewPlatform_A.glb"
   },
   "timings": {
     "build": 0.002,
-    "mesh": 0.017,
-    "bake": 0.362,
-    "render": 3.554
+    "mesh": 0.013,
+    "bake": 0.0,
+    "render": 0.0
   },
   "roblox": {
     "model": null,

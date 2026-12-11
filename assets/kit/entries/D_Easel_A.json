@@ -1,13 +1,21 @@
 {
   "name": "D_Easel_A",
-  "def": "tools/voxel/defs/D_Easel.py",
+  "kitId": "D_Easel_A",
+  "def": "tools/voxel/defs/decor/D_Easel.py",
   "variant": "A",
+  "group": "decor",
   "category": "prop",
+  "example": false,
+  "tier": "S",
+  "texture": "shared",
+  "textureReason": "default",
+  "sharedTris": 428,
   "tags": [
     "decor",
     "easel",
     "paint"
   ],
+  "solid": false,
   "island": "any",
   "palettes": [
     "meadow_a",
@@ -22,6 +30,7 @@
     32,
     16
   ],
+  "span": 32,
   "footprintStuds": [
     10.0,
     16.0,
@@ -39,13 +48,25 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 206,
+  "tris": 428,
   "budget": 2000,
   "overBudget": false,
   "voxelCount": 1240,
+  "roles": [
+    "bark",
+    "bark.shade",
+    "cloth",
+    "flower_a",
+    "flower_b",
+    "leaf",
+    "roof",
+    "trim",
+    "wood",
+    "wood.light"
+  ],
   "atlas": {
-    "width": 256,
-    "height": 256,
+    "width": 1024,
+    "height": 1024,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -53,7 +74,9 @@
       "name": "D_Easel_A",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 206,
+      "tris": 428,
+      "transparency": 0.0,
+      "role": null,
       "size": [
         8.0,
         15.0,
@@ -64,36 +87,38 @@
         7.5,
         0.0
       ],
-      "transparency": 0.0,
       "colour": null
     }
   ],
-  "geometryHash": "eef735cbd93ece04",
-  "textureHash": {
-    "meadow_a": "cf63e74bb06c3ee6",
-    "candy_a": "f3b45b92ff89b2f4",
-    "crystal_a": "2ddeca7528221bc0",
-    "storm_a": "28810028f26bd917",
-    "hub": "ac24cffad81bd449"
-  },
+  "collision": [
+    {
+      "c": [
+        0.0,
+        9.0,
+        -3.0
+      ],
+      "s": [
+        6.0,
+        10.0,
+        2.0
+      ]
+    }
+  ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
+  "geometryHash": "205e3975ac53ff65",
+  "glbHash": "1e35224c39a90f1a",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/D_Easel_A.glb",
-    "texture:meadow_a": "assets/kit/textures/D_Easel_A__meadow_a.png",
-    "preview:meadow_a": "assets/kit/previews/D_Easel_A__meadow_a.png",
-    "texture:candy_a": "assets/kit/textures/D_Easel_A__candy_a.png",
-    "preview:candy_a": "assets/kit/previews/D_Easel_A__candy_a.png",
-    "texture:crystal_a": "assets/kit/textures/D_Easel_A__crystal_a.png",
-    "preview:crystal_a": "assets/kit/previews/D_Easel_A__crystal_a.png",
-    "texture:storm_a": "assets/kit/textures/D_Easel_A__storm_a.png",
-    "preview:storm_a": "assets/kit/previews/D_Easel_A__storm_a.png",
-    "texture:hub": "assets/kit/textures/D_Easel_A__hub.png",
-    "preview:hub": "assets/kit/previews/D_Easel_A__hub.png"
+    "glb": "assets/kit/meshes/D_Easel_A.glb"
   },
   "timings": {
-    "build": 0.008,
-    "mesh": 0.002,
-    "bake": 0.513,
-    "render": 3.357
+    "build": 0.001,
+    "mesh": 0.001,
+    "bake": 0.0,
+    "render": 0.0
   },
   "roblox": {
     "model": null,

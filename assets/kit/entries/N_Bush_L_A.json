@@ -1,12 +1,20 @@
 {
   "name": "N_Bush_L_A",
+  "kitId": "N_Bush_L_A",
   "def": "tools/voxel/defs/nature/N_Bush_L.py",
   "variant": "A",
+  "group": "nature",
   "category": "foliage",
+  "example": false,
+  "tier": "S",
+  "texture": "shared",
+  "textureReason": "default",
+  "sharedTris": 1134,
   "tags": [
     "plant",
     "decor"
   ],
+  "solid": false,
   "island": "any",
   "palettes": [
     "meadow",
@@ -21,6 +29,7 @@
     26,
     28
   ],
+  "span": 28,
   "footprintStuds": [
     14.0,
     13.0,
@@ -38,13 +47,18 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 380,
+  "tris": 1134,
   "budget": 1200,
   "overBudget": false,
   "voxelCount": 8480,
+  "roles": [
+    "leaf",
+    "leaf.light",
+    "leaf.shade"
+  ],
   "atlas": {
-    "width": 512,
-    "height": 256,
+    "width": 1024,
+    "height": 1024,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -52,7 +66,9 @@
       "name": "N_Bush_L_A",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 380,
+      "tris": 1134,
+      "transparency": 0.0,
+      "role": null,
       "size": [
         14.0,
         10.0,
@@ -63,40 +79,101 @@
         5.0,
         0.0
       ],
-      "transparency": 0.0,
       "colour": null
     }
   ],
-  "geometryHash": "4daddc9d533e366b",
-  "textureHash": {
-    "meadow": "02d0f0b3e8aab217",
-    "meadow_d": "87a5b046e265f9d2",
-    "candy": "ac09dea4871b3f60",
-    "crystal": "d58e17ae56c99c4a",
-    "storm": "49aa5170f0418beb"
-  },
+  "collision": [
+    {
+      "c": [
+        0.0,
+        4.0,
+        -1.0
+      ],
+      "s": [
+        14.0,
+        8.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        -1.0,
+        4.0,
+        3.0
+      ],
+      "s": [
+        12.0,
+        8.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        -1.0,
+        4.0,
+        -5.0
+      ],
+      "s": [
+        4.0,
+        8.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        3.0,
+        6.0,
+        -5.0
+      ],
+      "s": [
+        4.0,
+        4.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        1.0,
+        10.0,
+        -1.0
+      ],
+      "s": [
+        8.0,
+        4.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        -1.0,
+        10.0,
+        3.0
+      ],
+      "s": [
+        4.0,
+        4.0,
+        4.0
+      ]
+    }
+  ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
+  "geometryHash": "5d17f025c0bb0576",
+  "glbHash": "d1ea9f1f9b9219a5",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/N_Bush_L_A.glb",
-    "texture:meadow": "assets/kit/textures/N_Bush_L_A__meadow.png",
-    "preview:meadow": "assets/kit/previews/N_Bush_L_A__meadow.png",
-    "texture:meadow_d": "assets/kit/textures/N_Bush_L_A__meadow_d.png",
-    "preview:meadow_d": "assets/kit/previews/N_Bush_L_A__meadow_d.png",
-    "texture:candy": "assets/kit/textures/N_Bush_L_A__candy.png",
-    "preview:candy": "assets/kit/previews/N_Bush_L_A__candy.png",
-    "texture:crystal": "assets/kit/textures/N_Bush_L_A__crystal.png",
-    "preview:crystal": "assets/kit/previews/N_Bush_L_A__crystal.png",
-    "texture:storm": "assets/kit/textures/N_Bush_L_A__storm.png",
-    "preview:storm": "assets/kit/previews/N_Bush_L_A__storm.png"
+    "glb": "assets/kit/meshes/N_Bush_L_A.glb"
   },
   "timings": {
-    "build": 0.018,
-    "mesh": 0.011,
-    "bake": 0.306,
-    "render": 3.119
+    "build": 0.005,
+    "mesh": 0.007,
+    "bake": 0.0,
+    "render": 0.0
   },
   "roblox": {
     "model": null,
     "textures": {}
-  },
-  "spec": {}
+  }
 }

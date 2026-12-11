@@ -8,6 +8,7 @@ Lobe = (dx, cy, dz, rx, ry, rz) in M-size voxel units; `k` scales to S (0.62) an
 from __future__ import annotations
 
 import math
+import zlib
 
 import numpy as np
 
@@ -86,7 +87,7 @@ def puff_tree(g, size, variant, kind="puff", fruit=None, flip=False):
     m = _canopy_mask(g, spec, k, cx, cz, extra, flip)
     m &= g.Y >= max(0, top - round(3 * k))
     if kind in ("puff", "fruit"):
-        shade_foliage(g, m, "leaf", "leaf.light", "leaf.shade", clump=3.5 + k, seed=variant.__hash__() % 7)
+        shade_foliage(g, m, "leaf", "leaf.light", "leaf.shade", clump=3.5 + k, seed=zlib.crc32(variant.encode()) % 7)  # stable across runs (str hash is per-process)
     else:
         shade_foliage(g, m, "leaf", "leaf.light", "leaf.shade", clump=3.5 + k, seed=3)
         _blossom_details(g, m, cx, cz, k, variant)

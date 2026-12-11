@@ -1,13 +1,21 @@
 {
   "name": "D_CloudStick_A",
-  "def": "tools/voxel/defs/D_CloudStick.py",
+  "kitId": "D_CloudStick_A",
+  "def": "tools/voxel/defs/decor/D_CloudStick.py",
   "variant": "A",
+  "group": "decor",
   "category": "prop",
+  "example": false,
+  "tier": "S",
+  "texture": "shared",
+  "textureReason": "default",
+  "sharedTris": 1600,
   "tags": [
     "decor",
     "sky",
     "cloud"
   ],
+  "solid": false,
   "island": "any",
   "palettes": [
     "meadow_a",
@@ -22,6 +30,7 @@
     36,
     14
   ],
+  "span": 36,
   "footprintStuds": [
     12.0,
     18.0,
@@ -39,13 +48,22 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 1256,
+  "tris": 1600,
   "budget": 2000,
   "overBudget": false,
   "voxelCount": 2258,
+  "roles": [
+    "bark",
+    "bark.shade",
+    "grass",
+    "snow",
+    "snow.light",
+    "snow.shade",
+    "soil"
+  ],
   "atlas": {
-    "width": 256,
-    "height": 256,
+    "width": 1024,
+    "height": 1024,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -53,7 +71,9 @@
       "name": "D_CloudStick_A",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 1256,
+      "tris": 1600,
+      "transparency": 0.0,
+      "role": null,
       "size": [
         12.0,
         17.0,
@@ -64,36 +84,170 @@
         8.5,
         0.0
       ],
-      "transparency": 0.0,
       "colour": null
     }
   ],
-  "geometryHash": "8a977e70ede9e640",
-  "textureHash": {
-    "meadow_a": "d0a97f3eecfb698a",
-    "candy_a": "a8852dc84fc3a5c6",
-    "crystal_a": "c1a035aa0488299c",
-    "storm_a": "e57392bed1213eb4",
-    "hub": "52d7d88319de1ffa"
-  },
+  "collision": [
+    {
+      "c": [
+        0.0,
+        1.0,
+        0.5
+      ],
+      "s": [
+        4.0,
+        2.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        1.0,
+        12.0,
+        -0.5
+      ],
+      "s": [
+        10.0,
+        4.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        -1.0,
+        13.0,
+        1.5
+      ],
+      "s": [
+        6.0,
+        6.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        -1.0,
+        13.0,
+        -2.5
+      ],
+      "s": [
+        2.0,
+        6.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        -5.0,
+        13.0,
+        0.5
+      ],
+      "s": [
+        2.0,
+        2.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        -3.0,
+        13.0,
+        -2.5
+      ],
+      "s": [
+        2.0,
+        2.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        13.0,
+        3.0
+      ],
+      "s": [
+        4.0,
+        2.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        3.0,
+        13.0,
+        -2.5
+      ],
+      "s": [
+        6.0,
+        2.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        4.0,
+        13.0,
+        1.5
+      ],
+      "s": [
+        4.0,
+        2.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        15.0,
+        -0.5
+      ],
+      "s": [
+        8.0,
+        2.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        1.0,
+        15.0,
+        -2.5
+      ],
+      "s": [
+        2.0,
+        2.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        3.0,
+        15.0,
+        1.5
+      ],
+      "s": [
+        2.0,
+        2.0,
+        2.0
+      ]
+    }
+  ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
+  "geometryHash": "3277101befca4ba8",
+  "glbHash": "9a74d3eef3da0f95",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/D_CloudStick_A.glb",
-    "texture:meadow_a": "assets/kit/textures/D_CloudStick_A__meadow_a.png",
-    "preview:meadow_a": "assets/kit/previews/D_CloudStick_A__meadow_a.png",
-    "texture:candy_a": "assets/kit/textures/D_CloudStick_A__candy_a.png",
-    "preview:candy_a": "assets/kit/previews/D_CloudStick_A__candy_a.png",
-    "texture:crystal_a": "assets/kit/textures/D_CloudStick_A__crystal_a.png",
-    "preview:crystal_a": "assets/kit/previews/D_CloudStick_A__crystal_a.png",
-    "texture:storm_a": "assets/kit/textures/D_CloudStick_A__storm_a.png",
-    "preview:storm_a": "assets/kit/previews/D_CloudStick_A__storm_a.png",
-    "texture:hub": "assets/kit/textures/D_CloudStick_A__hub.png",
-    "preview:hub": "assets/kit/previews/D_CloudStick_A__hub.png"
+    "glb": "assets/kit/meshes/D_CloudStick_A.glb"
   },
   "timings": {
-    "build": 0.002,
+    "build": 0.006,
     "mesh": 0.002,
-    "bake": 1.259,
-    "render": 3.355
+    "bake": 0.0,
+    "render": 0.0
   },
   "roblox": {
     "model": null,

@@ -1,12 +1,20 @@
 {
   "name": "N_Mushroom_S_A",
+  "kitId": "N_Mushroom_S_A",
   "def": "tools/voxel/defs/nature/N_Mushroom_S.py",
   "variant": "A",
+  "group": "nature",
   "category": "foliage",
+  "example": false,
+  "tier": "F",
+  "texture": "unique",
+  "textureReason": "over budget with the area atlas",
+  "sharedTris": 742,
   "tags": [
     "plant",
     "decor"
   ],
+  "solid": false,
   "island": "any",
   "palettes": [
     "meadow",
@@ -19,6 +27,7 @@
     20,
     16
   ],
+  "span": 20,
   "footprintStuds": [
     4.0,
     5.0,
@@ -40,6 +49,15 @@
   "budget": 500,
   "overBudget": false,
   "voxelCount": 1629,
+  "roles": [
+    "roof",
+    "roof.light",
+    "roof.shade",
+    "stone",
+    "stone.light",
+    "trim",
+    "trim.shade"
+  ],
   "atlas": {
     "width": 256,
     "height": 128,
@@ -51,6 +69,8 @@
       "material": "SmoothPlastic",
       "textured": true,
       "tris": 418,
+      "transparency": 0.0,
+      "role": null,
       "size": [
         4.0,
         5.0,
@@ -61,34 +81,96 @@
         2.5,
         0.0
       ],
-      "transparency": 0.0,
       "colour": null
     }
   ],
+  "collision": [
+    {
+      "c": [
+        0.0,
+        2.5,
+        0.0
+      ],
+      "s": [
+        2.0,
+        5.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        -1.5,
+        3.5,
+        0.0
+      ],
+      "s": [
+        1.0,
+        1.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        3.5,
+        -1.5
+      ],
+      "s": [
+        2.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        3.5,
+        1.5
+      ],
+      "s": [
+        2.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        1.5,
+        3.5,
+        0.0
+      ],
+      "s": [
+        1.0,
+        1.0,
+        2.0
+      ]
+    }
+  ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
   "geometryHash": "48c58ce078d3833b",
+  "glbHash": "07fc63921ab8026a",
   "textureHash": {
     "meadow": "0132a464e0adeadd",
     "meadow_d": "db69f5b94c18d994",
     "candy": "e83aca1746b14c50"
   },
+  "spec": {},
+  "sockets": null,
   "files": {
     "glb": "assets/kit/meshes/N_Mushroom_S_A.glb",
     "texture:meadow": "assets/kit/textures/N_Mushroom_S_A__meadow.png",
-    "preview:meadow": "assets/kit/previews/N_Mushroom_S_A__meadow.png",
     "texture:meadow_d": "assets/kit/textures/N_Mushroom_S_A__meadow_d.png",
-    "preview:meadow_d": "assets/kit/previews/N_Mushroom_S_A__meadow_d.png",
-    "texture:candy": "assets/kit/textures/N_Mushroom_S_A__candy.png",
-    "preview:candy": "assets/kit/previews/N_Mushroom_S_A__candy.png"
+    "texture:candy": "assets/kit/textures/N_Mushroom_S_A__candy.png"
   },
   "timings": {
     "build": 0.001,
-    "mesh": 0.001,
-    "bake": 0.11,
-    "render": 1.421
+    "mesh": 0.007,
+    "bake": 0.066,
+    "render": 0.0
   },
   "roblox": {
     "model": null,
     "textures": {}
-  },
-  "spec": {}
+  }
 }

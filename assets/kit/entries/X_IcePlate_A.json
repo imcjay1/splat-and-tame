@@ -1,13 +1,21 @@
 {
   "name": "X_IcePlate_A",
+  "kitId": "X_IcePlate_A",
   "def": "tools/voxel/defs/crystal/X_IcePlate.py",
   "variant": "A",
+  "group": "crystal",
   "category": "tile",
+  "example": false,
+  "tier": "S",
+  "texture": "shared",
+  "textureReason": "default",
+  "sharedTris": 1026,
   "tags": [
     "ground",
     "walkable",
     "crystal"
   ],
+  "solid": false,
   "island": "crystal",
   "palettes": [
     "crystal_a",
@@ -27,6 +35,7 @@
     6,
     32
   ],
+  "span": 32,
   "footprintStuds": [
     16.0,
     3.0,
@@ -44,13 +53,21 @@
   ],
   "groundY": 2.0,
   "closedSides": [],
-  "tris": 274,
+  "tris": 1026,
   "budget": 1200,
   "overBudget": false,
   "voxelCount": 2892,
+  "roles": [
+    "grass",
+    "grass.light",
+    "leaf_alt",
+    "leaf_alt.light",
+    "stone.shade",
+    "wood"
+  ],
   "atlas": {
-    "width": 512,
-    "height": 256,
+    "width": 1024,
+    "height": 1024,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -58,7 +75,9 @@
       "name": "X_IcePlate_A",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 274,
+      "tris": 1026,
+      "transparency": 0.0,
+      "role": null,
       "size": [
         16.0,
         2.0,
@@ -69,51 +88,38 @@
         1.0,
         0.0
       ],
-      "transparency": 0.0,
       "colour": null
     }
   ],
-  "geometryHash": "9440cba472bad7be",
-  "textureHash": {
-    "crystal_a": "b505e6384e5ecb7d",
-    "crystal_ab": "5087fdf1dba90c5f",
-    "crystal_b": "7badb4f60ff104cf",
-    "crystal_bb": "be630d34a82dd7f0",
-    "crystal_c": "d426b1a2778729bb",
-    "crystal_cb": "f2dd4eb457bb370f",
-    "crystal_d": "300cd367fcd126e1",
-    "crystal_db": "0d7dedefb375dcf3",
-    "crystal_e": "44daf3270fc8c3a6",
-    "crystal_eb": "d1729c784200a978"
-  },
+  "collision": [
+    {
+      "c": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "s": [
+        16.0,
+        2.0,
+        16.0
+      ]
+    }
+  ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
+  "geometryHash": "e1ac7e6571ebec21",
+  "glbHash": "5baf8082570ad953",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/X_IcePlate_A.glb",
-    "texture:crystal_a": "assets/kit/textures/X_IcePlate_A__crystal_a.png",
-    "preview:crystal_a": "assets/kit/previews/X_IcePlate_A__crystal_a.png",
-    "texture:crystal_ab": "assets/kit/textures/X_IcePlate_A__crystal_ab.png",
-    "preview:crystal_ab": "assets/kit/previews/X_IcePlate_A__crystal_ab.png",
-    "texture:crystal_b": "assets/kit/textures/X_IcePlate_A__crystal_b.png",
-    "preview:crystal_b": "assets/kit/previews/X_IcePlate_A__crystal_b.png",
-    "texture:crystal_bb": "assets/kit/textures/X_IcePlate_A__crystal_bb.png",
-    "preview:crystal_bb": "assets/kit/previews/X_IcePlate_A__crystal_bb.png",
-    "texture:crystal_c": "assets/kit/textures/X_IcePlate_A__crystal_c.png",
-    "preview:crystal_c": "assets/kit/previews/X_IcePlate_A__crystal_c.png",
-    "texture:crystal_cb": "assets/kit/textures/X_IcePlate_A__crystal_cb.png",
-    "preview:crystal_cb": "assets/kit/previews/X_IcePlate_A__crystal_cb.png",
-    "texture:crystal_d": "assets/kit/textures/X_IcePlate_A__crystal_d.png",
-    "preview:crystal_d": "assets/kit/previews/X_IcePlate_A__crystal_d.png",
-    "texture:crystal_db": "assets/kit/textures/X_IcePlate_A__crystal_db.png",
-    "preview:crystal_db": "assets/kit/previews/X_IcePlate_A__crystal_db.png",
-    "texture:crystal_e": "assets/kit/textures/X_IcePlate_A__crystal_e.png",
-    "preview:crystal_e": "assets/kit/previews/X_IcePlate_A__crystal_e.png",
-    "texture:crystal_eb": "assets/kit/textures/X_IcePlate_A__crystal_eb.png",
-    "preview:crystal_eb": "assets/kit/previews/X_IcePlate_A__crystal_eb.png"
+    "glb": "assets/kit/meshes/X_IcePlate_A.glb"
   },
   "timings": {
-    "build": 0.003,
+    "build": 0.004,
     "mesh": 0.002,
-    "bake": 0.109,
-    "render": 1.763
+    "bake": 0.0,
+    "render": 0.0
   },
   "roblox": {
     "model": null,

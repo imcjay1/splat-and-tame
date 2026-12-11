@@ -1,13 +1,21 @@
 {
   "name": "O_Pier_8_B",
+  "kitId": "O_Pier_8_B",
   "def": "tools/voxel/defs/structures/O_Pier_8.py",
   "variant": "B",
+  "group": "structures",
   "category": "prop",
+  "example": false,
+  "tier": "S",
+  "texture": "shared",
+  "textureReason": "default",
+  "sharedTris": 366,
   "tags": [
     "pier",
     "walkable",
     "hub"
   ],
+  "solid": false,
   "island": "hub",
   "palettes": [
     "meadow",
@@ -21,6 +29,7 @@
     17,
     12
   ],
+  "span": 17,
   "footprintStuds": [
     8.0,
     8.5,
@@ -38,13 +47,22 @@
   ],
   "groundY": 2.0,
   "closedSides": [],
-  "tris": 160,
+  "tris": 366,
   "budget": 900,
   "overBudget": false,
   "voxelCount": 722,
+  "roles": [
+    "accent",
+    "bark",
+    "glow",
+    "trim",
+    "wood",
+    "wood.light",
+    "wood.shade"
+  ],
   "atlas": {
-    "width": 256,
-    "height": 256,
+    "width": 1024,
+    "height": 1024,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -52,7 +70,9 @@
       "name": "O_Pier_8_B",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 152,
+      "tris": 358,
+      "transparency": 0.0,
+      "role": null,
       "size": [
         8.0,
         8.0,
@@ -63,7 +83,6 @@
         4.0,
         0.0
       ],
-      "transparency": 0.0,
       "colour": null
     },
     {
@@ -71,6 +90,8 @@
       "material": "Neon",
       "textured": false,
       "tris": 8,
+      "transparency": 0.0,
+      "role": "glow",
       "size": [
         1.0,
         1.0,
@@ -81,7 +102,6 @@
         6.5,
         2.5
       ],
-      "transparency": 0.0,
       "colour": {
         "meadow": "#FFE9A0",
         "candy": "#8FF0D0",
@@ -90,29 +110,35 @@
       }
     }
   ],
-  "geometryHash": "a3f75cbda88a4d8c",
-  "textureHash": {
-    "meadow": "ab99a9f3459adc9a",
-    "candy": "1afb973eb45a4ad6",
-    "crystal": "f5124a7493b343ae",
-    "storm": "efc0fab053d5df0a"
-  },
+  "collision": [
+    {
+      "c": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "s": [
+        8.0,
+        2.0,
+        6.0
+      ]
+    }
+  ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
+  "geometryHash": "9d7a46faa3216ed5",
+  "glbHash": "a932e77805c7c47f",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/O_Pier_8_B.glb",
-    "texture:meadow": "assets/kit/textures/O_Pier_8_B__meadow.png",
-    "preview:meadow": "assets/kit/previews/O_Pier_8_B__meadow.png",
-    "texture:candy": "assets/kit/textures/O_Pier_8_B__candy.png",
-    "preview:candy": "assets/kit/previews/O_Pier_8_B__candy.png",
-    "texture:crystal": "assets/kit/textures/O_Pier_8_B__crystal.png",
-    "preview:crystal": "assets/kit/previews/O_Pier_8_B__crystal.png",
-    "texture:storm": "assets/kit/textures/O_Pier_8_B__storm.png",
-    "preview:storm": "assets/kit/previews/O_Pier_8_B__storm.png"
+    "glb": "assets/kit/meshes/O_Pier_8_B.glb"
   },
   "timings": {
-    "build": 0.015,
-    "mesh": 0.002,
-    "bake": 0.227,
-    "render": 4.905
+    "build": 0.001,
+    "mesh": 0.001,
+    "bake": 0.0,
+    "render": 0.0
   },
   "roblox": {
     "model": null,

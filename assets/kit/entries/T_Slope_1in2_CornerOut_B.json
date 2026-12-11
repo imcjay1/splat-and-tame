@@ -8,6 +8,8 @@
   "example": false,
   "tier": "S",
   "texture": "unique",
+  "textureReason": "over budget with the area atlas",
+  "sharedTris": 1186,
   "tags": [
     "terrain",
     "slope",
@@ -101,6 +103,8 @@
       ]
     }
   ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
   "geometryHash": "356f1f510a864649",
   "glbHash": "76ddd7f6e0f7565e",
   "textureHash": {
@@ -119,10 +123,10 @@
     "texture:storm": "assets/kit/textures/T_Slope_1in2_CornerOut_B__storm.png"
   },
   "timings": {
-    "build": 0.012,
-    "mesh": 0.003,
-    "bake": 0.213,
-    "render": 0.245
+    "build": 0.003,
+    "mesh": 0.006,
+    "bake": 0.062,
+    "render": 0.071
   },
   "roblox": {
     "model": null,

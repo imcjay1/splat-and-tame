@@ -1,20 +1,29 @@
 {
   "name": "D_Barrels_C",
-  "def": "tools/voxel/defs/D_Barrels.py",
+  "kitId": "D_Barrels_C",
+  "def": "tools/voxel/defs/decor/D_Barrels.py",
   "variant": "C",
+  "group": "decor",
   "category": "prop",
+  "example": false,
+  "tier": "S",
+  "texture": "shared",
+  "textureReason": "default",
+  "sharedTris": 1080,
   "tags": [
     "decor",
     "barrel",
     "solid"
   ],
+  "solid": true,
   "island": "any",
   "palettes": [
     "meadow_a",
     "candy_a",
     "crystal_a",
     "storm_a",
-    "hub"
+    "hub",
+    "candy_c"
   ],
   "voxelSize": 0.5,
   "voxels": [
@@ -22,6 +31,7 @@
     24,
     16
   ],
+  "span": 24,
   "footprintStuds": [
     10.0,
     12.0,
@@ -39,13 +49,21 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 460,
+  "tris": 1080,
   "budget": 2000,
   "overBudget": false,
   "voxelCount": 1085,
+  "roles": [
+    "flower_a",
+    "flower_a.light",
+    "metal",
+    "wood",
+    "wood.light",
+    "wood.shade"
+  ],
   "atlas": {
-    "width": 256,
-    "height": 128,
+    "width": 1024,
+    "height": 1024,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -53,7 +71,9 @@
       "name": "D_Barrels_C",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 460,
+      "tris": 1080,
+      "transparency": 0.0,
+      "role": null,
       "size": [
         9.5,
         5.5,
@@ -64,36 +84,146 @@
         2.75,
         -0.25
       ],
-      "transparency": 0.0,
       "colour": null
     }
   ],
-  "geometryHash": "7e3bb9073e5670a2",
-  "textureHash": {
-    "meadow_a": "c64cc33ea89c52a7",
-    "candy_a": "bbbd3bcc32178bf5",
-    "crystal_a": "0cc843fc50a43129",
-    "storm_a": "3e708a5e29929144",
-    "hub": "d197d772b1b0ca5c"
-  },
+  "collision": [
+    {
+      "c": [
+        -1.0,
+        2.0,
+        1.0
+      ],
+      "s": [
+        8.0,
+        4.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        -2.0,
+        2.0,
+        3.0
+      ],
+      "s": [
+        2.0,
+        4.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        2.0,
+        2.0,
+        -1.0
+      ],
+      "s": [
+        2.0,
+        4.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        2.0,
+        2.0,
+        3.0
+      ],
+      "s": [
+        2.0,
+        4.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        -4.0,
+        3.0,
+        3.0
+      ],
+      "s": [
+        2.0,
+        2.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        3.0,
+        -1.0
+      ],
+      "s": [
+        2.0,
+        2.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        3.0,
+        3.0
+      ],
+      "s": [
+        2.0,
+        2.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        4.0,
+        3.0,
+        1.0
+      ],
+      "s": [
+        2.0,
+        2.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        -2.0,
+        5.0,
+        1.0
+      ],
+      "s": [
+        2.0,
+        2.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        2.0,
+        5.0,
+        1.0
+      ],
+      "s": [
+        2.0,
+        2.0,
+        2.0
+      ]
+    }
+  ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
+  "geometryHash": "c86660e2f7b0ceae",
+  "glbHash": "adf9e1e4544f3b10",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/D_Barrels_C.glb",
-    "texture:meadow_a": "assets/kit/textures/D_Barrels_C__meadow_a.png",
-    "preview:meadow_a": "assets/kit/previews/D_Barrels_C__meadow_a.png",
-    "texture:candy_a": "assets/kit/textures/D_Barrels_C__candy_a.png",
-    "preview:candy_a": "assets/kit/previews/D_Barrels_C__candy_a.png",
-    "texture:crystal_a": "assets/kit/textures/D_Barrels_C__crystal_a.png",
-    "preview:crystal_a": "assets/kit/previews/D_Barrels_C__crystal_a.png",
-    "texture:storm_a": "assets/kit/textures/D_Barrels_C__storm_a.png",
-    "preview:storm_a": "assets/kit/previews/D_Barrels_C__storm_a.png",
-    "texture:hub": "assets/kit/textures/D_Barrels_C__hub.png",
-    "preview:hub": "assets/kit/previews/D_Barrels_C__hub.png"
+    "glb": "assets/kit/meshes/D_Barrels_C.glb"
   },
   "timings": {
-    "build": 0.015,
-    "mesh": 0.002,
-    "bake": 0.268,
-    "render": 1.736
+    "build": 0.002,
+    "mesh": 0.014,
+    "bake": 0.0,
+    "render": 0.0
   },
   "roblox": {
     "model": null,

@@ -1,12 +1,20 @@
 {
   "name": "X_Sledge_A",
+  "kitId": "X_Sledge_A",
   "def": "tools/voxel/defs/crystal/X_Sledge.py",
   "variant": "A",
+  "group": "crystal",
   "category": "prop",
+  "example": false,
+  "tier": "S",
+  "texture": "shared",
+  "textureReason": "default",
+  "sharedTris": 328,
   "tags": [
     "decor",
     "crystal"
   ],
+  "solid": false,
   "island": "crystal",
   "palettes": [
     "crystal_a",
@@ -26,6 +34,7 @@
     14,
     28
   ],
+  "span": 28,
   "footprintStuds": [
     10.0,
     7.0,
@@ -43,13 +52,20 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 236,
+  "tris": 328,
   "budget": 900,
   "overBudget": false,
   "voxelCount": 756,
+  "roles": [
+    "bark",
+    "cloth",
+    "metal",
+    "metal.light",
+    "wood.shade"
+  ],
   "atlas": {
-    "width": 256,
-    "height": 256,
+    "width": 1024,
+    "height": 1024,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -57,7 +73,9 @@
       "name": "X_Sledge_A",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 236,
+      "tris": 328,
+      "transparency": 0.0,
+      "role": null,
       "size": [
         7.0,
         6.0,
@@ -68,51 +86,62 @@
         3.0,
         -0.25
       ],
-      "transparency": 0.0,
       "colour": null
     }
   ],
-  "geometryHash": "834b7f6c3812ae2a",
-  "textureHash": {
-    "crystal_a": "0c7a1e1fab9d5121",
-    "crystal_ab": "0c7a1e1fab9d5121",
-    "crystal_b": "0c7a1e1fab9d5121",
-    "crystal_bb": "0c7a1e1fab9d5121",
-    "crystal_c": "0c7a1e1fab9d5121",
-    "crystal_cb": "0c7a1e1fab9d5121",
-    "crystal_d": "0c7a1e1fab9d5121",
-    "crystal_db": "0c7a1e1fab9d5121",
-    "crystal_e": "0c7a1e1fab9d5121",
-    "crystal_eb": "0c7a1e1fab9d5121"
-  },
+  "collision": [
+    {
+      "c": [
+        0.0,
+        3.0,
+        1.0
+      ],
+      "s": [
+        6.0,
+        2.0,
+        12.0
+      ]
+    },
+    {
+      "c": [
+        -2.0,
+        5.0,
+        6.0
+      ],
+      "s": [
+        2.0,
+        2.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        2.0,
+        5.0,
+        6.0
+      ],
+      "s": [
+        2.0,
+        2.0,
+        2.0
+      ]
+    }
+  ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
+  "geometryHash": "2c43fc6cec97ab50",
+  "glbHash": "729004b900357f2c",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/X_Sledge_A.glb",
-    "texture:crystal_a": "assets/kit/textures/X_Sledge_A__crystal_a.png",
-    "preview:crystal_a": "assets/kit/previews/X_Sledge_A__crystal_a.png",
-    "texture:crystal_ab": "assets/kit/textures/X_Sledge_A__crystal_ab.png",
-    "preview:crystal_ab": "assets/kit/previews/X_Sledge_A__crystal_ab.png",
-    "texture:crystal_b": "assets/kit/textures/X_Sledge_A__crystal_b.png",
-    "preview:crystal_b": "assets/kit/previews/X_Sledge_A__crystal_b.png",
-    "texture:crystal_bb": "assets/kit/textures/X_Sledge_A__crystal_bb.png",
-    "preview:crystal_bb": "assets/kit/previews/X_Sledge_A__crystal_bb.png",
-    "texture:crystal_c": "assets/kit/textures/X_Sledge_A__crystal_c.png",
-    "preview:crystal_c": "assets/kit/previews/X_Sledge_A__crystal_c.png",
-    "texture:crystal_cb": "assets/kit/textures/X_Sledge_A__crystal_cb.png",
-    "preview:crystal_cb": "assets/kit/previews/X_Sledge_A__crystal_cb.png",
-    "texture:crystal_d": "assets/kit/textures/X_Sledge_A__crystal_d.png",
-    "preview:crystal_d": "assets/kit/previews/X_Sledge_A__crystal_d.png",
-    "texture:crystal_db": "assets/kit/textures/X_Sledge_A__crystal_db.png",
-    "preview:crystal_db": "assets/kit/previews/X_Sledge_A__crystal_db.png",
-    "texture:crystal_e": "assets/kit/textures/X_Sledge_A__crystal_e.png",
-    "preview:crystal_e": "assets/kit/previews/X_Sledge_A__crystal_e.png",
-    "texture:crystal_eb": "assets/kit/textures/X_Sledge_A__crystal_eb.png",
-    "preview:crystal_eb": "assets/kit/previews/X_Sledge_A__crystal_eb.png"
+    "glb": "assets/kit/meshes/X_Sledge_A.glb"
   },
   "timings": {
-    "build": 0.008,
-    "mesh": 0.002,
-    "bake": 0.355,
-    "render": 9.374
+    "build": 0.001,
+    "mesh": 0.001,
+    "bake": 0.0,
+    "render": 0.0
   },
   "roblox": {
     "model": null,

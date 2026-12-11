@@ -8,6 +8,8 @@
   "example": false,
   "tier": "S",
   "texture": "unique",
+  "textureReason": "over budget with the area atlas",
+  "sharedTris": 10108,
   "tags": [
     "terrain",
     "underside"
@@ -86,116 +88,9 @@
       "colour": null
     }
   ],
-  "collision": [
-    {
-      "c": [
-        0.0,
-        44.0,
-        0.0
-      ],
-      "s": [
-        16.0,
-        56.0,
-        16.0
-      ]
-    },
-    {
-      "c": [
-        -12.0,
-        56.0,
-        0.0
-      ],
-      "s": [
-        8.0,
-        32.0,
-        16.0
-      ]
-    },
-    {
-      "c": [
-        0.0,
-        56.0,
-        -12.0
-      ],
-      "s": [
-        16.0,
-        32.0,
-        8.0
-      ]
-    },
-    {
-      "c": [
-        0.0,
-        56.0,
-        12.0
-      ],
-      "s": [
-        16.0,
-        32.0,
-        8.0
-      ]
-    },
-    {
-      "c": [
-        12.0,
-        56.0,
-        0.0
-      ],
-      "s": [
-        8.0,
-        32.0,
-        16.0
-      ]
-    },
-    {
-      "c": [
-        -12.0,
-        60.0,
-        -12.0
-      ],
-      "s": [
-        8.0,
-        24.0,
-        8.0
-      ]
-    },
-    {
-      "c": [
-        -12.0,
-        60.0,
-        12.0
-      ],
-      "s": [
-        8.0,
-        24.0,
-        8.0
-      ]
-    },
-    {
-      "c": [
-        12.0,
-        60.0,
-        -12.0
-      ],
-      "s": [
-        8.0,
-        24.0,
-        8.0
-      ]
-    },
-    {
-      "c": [
-        12.0,
-        60.0,
-        12.0
-      ],
-      "s": [
-        8.0,
-        24.0,
-        8.0
-      ]
-    }
-  ],
+  "collision": [],
+  "collisionMode": "none",
+  "collisionLimit": 12,
   "geometryHash": "df62530980d2ebf5",
   "glbHash": "4d629a46896fcc2d",
   "textureHash": {
@@ -214,9 +109,9 @@
     "texture:storm": "assets/kit/textures/T_Underside_Chunk_32_H72_D__storm.png"
   },
   "timings": {
-    "build": 0.165,
-    "mesh": 0.137,
-    "bake": 1.324,
+    "build": 0.149,
+    "mesh": 0.227,
+    "bake": 0.953,
     "render": 0.0
   },
   "roblox": {

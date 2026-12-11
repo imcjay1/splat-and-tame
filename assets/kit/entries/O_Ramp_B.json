@@ -1,13 +1,21 @@
 {
   "name": "O_Ramp_B",
+  "kitId": "O_Ramp_B",
   "def": "tools/voxel/defs/structures/O_Ramp.py",
   "variant": "B",
+  "group": "structures",
   "category": "prop",
+  "example": false,
+  "tier": "S",
+  "texture": "shared",
+  "textureReason": "default",
+  "sharedTris": 512,
   "tags": [
     "ramp",
     "walkable",
     "solid"
   ],
+  "solid": true,
   "island": "meadow",
   "palettes": [
     "meadow",
@@ -21,6 +29,7 @@
     10,
     12
   ],
+  "span": 32,
   "footprintStuds": [
     16.0,
     5.0,
@@ -38,13 +47,20 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 272,
+  "tris": 512,
   "budget": 900,
   "overBudget": false,
   "voxelCount": 672,
+  "roles": [
+    "bark",
+    "metal",
+    "wood",
+    "wood.light",
+    "wood.shade"
+  ],
   "atlas": {
-    "width": 256,
-    "height": 256,
+    "width": 1024,
+    "height": 1024,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -52,7 +68,9 @@
       "name": "O_Ramp_B",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 272,
+      "tris": 512,
+      "transparency": 0.0,
+      "role": null,
       "size": [
         16.0,
         4.5,
@@ -63,33 +81,74 @@
         2.25,
         0.0
       ],
-      "transparency": 0.0,
       "colour": null
     }
   ],
-  "geometryHash": "a0f986a8b8cec05a",
-  "textureHash": {
-    "meadow": "4cec8268d072dca8",
-    "candy": "1773fccdf05cd95f",
-    "crystal": "062ed203c996f429",
-    "storm": "f3043f6243d976c1"
-  },
+  "collision": [
+    {
+      "c": [
+        -4.0,
+        1.0,
+        -2.0
+      ],
+      "s": [
+        4.0,
+        2.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        -4.0,
+        1.0,
+        2.0
+      ],
+      "s": [
+        4.0,
+        2.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        4.0,
+        3.0,
+        -2.0
+      ],
+      "s": [
+        4.0,
+        2.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        4.0,
+        3.0,
+        2.0
+      ],
+      "s": [
+        4.0,
+        2.0,
+        2.0
+      ]
+    }
+  ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
+  "geometryHash": "14798a340ab11d47",
+  "glbHash": "610a47efc16691c2",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/O_Ramp_B.glb",
-    "texture:meadow": "assets/kit/textures/O_Ramp_B__meadow.png",
-    "preview:meadow": "assets/kit/previews/O_Ramp_B__meadow.png",
-    "texture:candy": "assets/kit/textures/O_Ramp_B__candy.png",
-    "preview:candy": "assets/kit/previews/O_Ramp_B__candy.png",
-    "texture:crystal": "assets/kit/textures/O_Ramp_B__crystal.png",
-    "preview:crystal": "assets/kit/previews/O_Ramp_B__crystal.png",
-    "texture:storm": "assets/kit/textures/O_Ramp_B__storm.png",
-    "preview:storm": "assets/kit/previews/O_Ramp_B__storm.png"
+    "glb": "assets/kit/meshes/O_Ramp_B.glb"
   },
   "timings": {
     "build": 0.001,
     "mesh": 0.001,
-    "bake": 0.094,
-    "render": 1.378
+    "bake": 0.0,
+    "render": 0.0
   },
   "roblox": {
     "model": null,

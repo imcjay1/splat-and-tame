@@ -1,12 +1,20 @@
 {
   "name": "N_Hedge_Wall_8_C",
+  "kitId": "N_Hedge_Wall_8_C",
   "def": "tools/voxel/defs/nature/N_Hedge_Wall_8.py",
   "variant": "C",
+  "group": "nature",
   "category": "foliage",
+  "example": false,
+  "tier": "S",
+  "texture": "shared",
+  "textureReason": "default",
+  "sharedTris": 326,
   "tags": [
     "plant",
     "decor"
   ],
+  "solid": false,
   "island": "any",
   "palettes": [
     "meadow",
@@ -19,6 +27,7 @@
     10,
     6
   ],
+  "span": 16,
   "footprintStuds": [
     8.0,
     5.0,
@@ -36,13 +45,18 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 156,
+  "tris": 326,
   "budget": 450,
   "overBudget": false,
   "voxelCount": 748,
+  "roles": [
+    "leaf",
+    "leaf.light",
+    "leaf.shade"
+  ],
   "atlas": {
-    "width": 256,
-    "height": 128,
+    "width": 1024,
+    "height": 1024,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -50,7 +64,9 @@
       "name": "N_Hedge_Wall_8_C",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 156,
+      "tris": 326,
+      "transparency": 0.0,
+      "role": null,
       "size": [
         8.0,
         5.0,
@@ -61,34 +77,77 @@
         2.5,
         0.0
       ],
-      "transparency": 0.0,
       "colour": null
     }
   ],
-  "geometryHash": "9272e605247657fc",
-  "textureHash": {
-    "meadow": "8b8e2add37e85d47",
-    "meadow_d": "9ce636abfa9c0741",
-    "candy": "01f91e88cf87af83"
-  },
+  "collision": [
+    {
+      "c": [
+        0.0,
+        2.0,
+        0.0
+      ],
+      "s": [
+        8.0,
+        4.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        2.0,
+        -1.0
+      ],
+      "s": [
+        6.0,
+        4.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        2.0,
+        1.0
+      ],
+      "s": [
+        6.0,
+        4.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        4.5,
+        0.0
+      ],
+      "s": [
+        4.0,
+        1.0,
+        3.0
+      ]
+    }
+  ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
+  "geometryHash": "29558939bf92ea4d",
+  "glbHash": "0d6a4372b55333cb",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/N_Hedge_Wall_8_C.glb",
-    "texture:meadow": "assets/kit/textures/N_Hedge_Wall_8_C__meadow.png",
-    "preview:meadow": "assets/kit/previews/N_Hedge_Wall_8_C__meadow.png",
-    "texture:meadow_d": "assets/kit/textures/N_Hedge_Wall_8_C__meadow_d.png",
-    "preview:meadow_d": "assets/kit/previews/N_Hedge_Wall_8_C__meadow_d.png",
-    "texture:candy": "assets/kit/textures/N_Hedge_Wall_8_C__candy.png",
-    "preview:candy": "assets/kit/previews/N_Hedge_Wall_8_C__candy.png"
+    "glb": "assets/kit/meshes/N_Hedge_Wall_8_C.glb"
   },
   "timings": {
-    "build": 0.004,
+    "build": 0.001,
     "mesh": 0.001,
-    "bake": 0.093,
-    "render": 2.128
+    "bake": 0.0,
+    "render": 0.0
   },
   "roblox": {
     "model": null,
     "textures": {}
-  },
-  "spec": {}
+  }
 }

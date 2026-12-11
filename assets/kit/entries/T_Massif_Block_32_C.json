@@ -8,6 +8,8 @@
   "example": false,
   "tier": "S",
   "texture": "unique",
+  "textureReason": "over budget with the area atlas",
+  "sharedTris": 7472,
   "tags": [
     "terrain",
     "massif",
@@ -19,7 +21,9 @@
     "meadow",
     "candy",
     "crystal",
-    "storm"
+    "storm",
+    "candy_a",
+    "storm_a"
   ],
   "voxelSize": 0.5,
   "voxels": [
@@ -171,13 +175,17 @@
       ]
     }
   ],
+  "collisionMode": "kit",
+  "collisionLimit": 24,
   "geometryHash": "f37aa7121e8d4c3e",
   "glbHash": "8a8e12a4fdff06b8",
   "textureHash": {
     "meadow": "d1f853f647fa396c",
     "candy": "542d022794c84dee",
     "crystal": "5a915c77f8811143",
-    "storm": "c6b363c2c227c4f1"
+    "storm": "c6b363c2c227c4f1",
+    "candy_a": "b5625f4f6a4274d4",
+    "storm_a": "742d2006175759ea"
   },
   "spec": {},
   "sockets": null,
@@ -186,13 +194,15 @@
     "texture:meadow": "assets/kit/textures/T_Massif_Block_32_C__meadow.png",
     "texture:candy": "assets/kit/textures/T_Massif_Block_32_C__candy.png",
     "texture:crystal": "assets/kit/textures/T_Massif_Block_32_C__crystal.png",
-    "texture:storm": "assets/kit/textures/T_Massif_Block_32_C__storm.png"
+    "texture:storm": "assets/kit/textures/T_Massif_Block_32_C__storm.png",
+    "texture:candy_a": "assets/kit/textures/T_Massif_Block_32_C__candy_a.png",
+    "texture:storm_a": "assets/kit/textures/T_Massif_Block_32_C__storm_a.png"
   },
   "timings": {
-    "build": 0.248,
-    "mesh": 0.179,
-    "bake": 2.277,
-    "render": 2.916
+    "build": 0.089,
+    "mesh": 0.12,
+    "bake": 1.268,
+    "render": 1.455
   },
   "roblox": {
     "model": null,

@@ -1,19 +1,57 @@
 {
   "name": "O_PaintChest_A",
+  "kitId": "O_PaintChest_A",
   "def": "tools/voxel/defs/structures/O_PaintChest.py",
   "variant": "A",
+  "group": "structures",
   "category": "prop",
+  "example": false,
+  "tier": "F",
+  "texture": "unique",
+  "textureReason": "over budget with the area atlas",
+  "sharedTris": 754,
   "tags": [
     "chest",
     "interactable",
     "solid"
   ],
+  "solid": true,
   "island": "meadow",
   "palettes": [
     "meadow",
     "candy",
     "crystal",
-    "storm"
+    "storm",
+    "candy_a",
+    "candy_ab",
+    "candy_b",
+    "candy_bb",
+    "candy_c",
+    "candy_cb",
+    "candy_d",
+    "candy_db",
+    "candy_e",
+    "candy_eb",
+    "crystal_a",
+    "crystal_ab",
+    "crystal_b",
+    "crystal_bb",
+    "crystal_c",
+    "crystal_cb",
+    "crystal_d",
+    "crystal_db",
+    "crystal_e",
+    "crystal_eb",
+    "storm_a",
+    "storm_ab",
+    "storm_b",
+    "storm_bb",
+    "storm_c",
+    "storm_cb",
+    "storm_d",
+    "storm_db",
+    "storm_e",
+    "storm_eb"
   ],
   "voxelSize": 0.25,
   "voxels": [
@@ -21,6 +59,7 @@
     18,
     14
   ],
+  "span": 18,
   "footprintStuds": [
     4.5,
     4.5,
@@ -42,6 +81,15 @@
   "budget": 500,
   "overBudget": false,
   "voxelCount": 3100,
+  "roles": [
+    "gold",
+    "gold.shade",
+    "metal",
+    "metal.shade",
+    "wood",
+    "wood.light",
+    "wood.shade"
+  ],
   "atlas": {
     "width": 256,
     "height": 256,
@@ -53,6 +101,8 @@
       "material": "SmoothPlastic",
       "textured": true,
       "tris": 104,
+      "transparency": 0.0,
+      "role": null,
       "size": [
         4.5,
         3.5,
@@ -63,33 +113,155 @@
         1.75,
         0.0
       ],
-      "transparency": 0.0,
       "colour": null
     }
   ],
+  "collision": [
+    {
+      "c": [
+        0.0,
+        1.0,
+        -0.25
+      ],
+      "s": [
+        4.5,
+        2.0,
+        3.0
+      ]
+    },
+    {
+      "c": [
+        -0.25,
+        1.5,
+        1.5
+      ],
+      "s": [
+        4.0,
+        3.0,
+        0.5
+      ]
+    },
+    {
+      "c": [
+        -0.25,
+        2.5,
+        -0.25
+      ],
+      "s": [
+        4.0,
+        1.0,
+        3.0
+      ]
+    },
+    {
+      "c": [
+        -0.25,
+        3.5,
+        0.25
+      ],
+      "s": [
+        2.0,
+        1.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        0.25,
+        3.5,
+        -1.25
+      ],
+      "s": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    }
+  ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
   "geometryHash": "587314ff8ecc4f06",
+  "glbHash": "9ea2c7466279926b",
   "textureHash": {
     "meadow": "b5de61df934e7f41",
     "candy": "7ce48a9e2a278268",
     "crystal": "aa8ebe4f3753fb0c",
-    "storm": "be49e3c89a59a511"
+    "storm": "be49e3c89a59a511",
+    "candy_a": "75404d2e87c08485",
+    "candy_ab": "75404d2e87c08485",
+    "candy_b": "8036be136ddddf81",
+    "candy_bb": "8036be136ddddf81",
+    "candy_c": "f3453785042e369e",
+    "candy_cb": "f3453785042e369e",
+    "candy_d": "c1071babaa0ea3ce",
+    "candy_db": "c1071babaa0ea3ce",
+    "candy_e": "75404d2e87c08485",
+    "candy_eb": "75404d2e87c08485",
+    "crystal_a": "1cc8eff8f72f395f",
+    "crystal_ab": "1cc8eff8f72f395f",
+    "crystal_b": "1cc8eff8f72f395f",
+    "crystal_bb": "1cc8eff8f72f395f",
+    "crystal_c": "1cc8eff8f72f395f",
+    "crystal_cb": "1cc8eff8f72f395f",
+    "crystal_d": "1cc8eff8f72f395f",
+    "crystal_db": "1cc8eff8f72f395f",
+    "crystal_e": "1cc8eff8f72f395f",
+    "crystal_eb": "1cc8eff8f72f395f",
+    "storm_a": "e83438efc05e06a6",
+    "storm_ab": "e83438efc05e06a6",
+    "storm_b": "e83438efc05e06a6",
+    "storm_bb": "e83438efc05e06a6",
+    "storm_c": "e83438efc05e06a6",
+    "storm_cb": "e83438efc05e06a6",
+    "storm_d": "e83438efc05e06a6",
+    "storm_db": "e83438efc05e06a6",
+    "storm_e": "e83438efc05e06a6",
+    "storm_eb": "e83438efc05e06a6"
   },
+  "spec": {},
+  "sockets": null,
   "files": {
     "glb": "assets/kit/meshes/O_PaintChest_A.glb",
     "texture:meadow": "assets/kit/textures/O_PaintChest_A__meadow.png",
-    "preview:meadow": "assets/kit/previews/O_PaintChest_A__meadow.png",
     "texture:candy": "assets/kit/textures/O_PaintChest_A__candy.png",
-    "preview:candy": "assets/kit/previews/O_PaintChest_A__candy.png",
     "texture:crystal": "assets/kit/textures/O_PaintChest_A__crystal.png",
-    "preview:crystal": "assets/kit/previews/O_PaintChest_A__crystal.png",
     "texture:storm": "assets/kit/textures/O_PaintChest_A__storm.png",
-    "preview:storm": "assets/kit/previews/O_PaintChest_A__storm.png"
+    "texture:candy_a": "assets/kit/textures/O_PaintChest_A__candy_a.png",
+    "texture:candy_ab": "assets/kit/textures/O_PaintChest_A__candy_ab.png",
+    "texture:candy_b": "assets/kit/textures/O_PaintChest_A__candy_b.png",
+    "texture:candy_bb": "assets/kit/textures/O_PaintChest_A__candy_bb.png",
+    "texture:candy_c": "assets/kit/textures/O_PaintChest_A__candy_c.png",
+    "texture:candy_cb": "assets/kit/textures/O_PaintChest_A__candy_cb.png",
+    "texture:candy_d": "assets/kit/textures/O_PaintChest_A__candy_d.png",
+    "texture:candy_db": "assets/kit/textures/O_PaintChest_A__candy_db.png",
+    "texture:candy_e": "assets/kit/textures/O_PaintChest_A__candy_e.png",
+    "texture:candy_eb": "assets/kit/textures/O_PaintChest_A__candy_eb.png",
+    "texture:crystal_a": "assets/kit/textures/O_PaintChest_A__crystal_a.png",
+    "texture:crystal_ab": "assets/kit/textures/O_PaintChest_A__crystal_ab.png",
+    "texture:crystal_b": "assets/kit/textures/O_PaintChest_A__crystal_b.png",
+    "texture:crystal_bb": "assets/kit/textures/O_PaintChest_A__crystal_bb.png",
+    "texture:crystal_c": "assets/kit/textures/O_PaintChest_A__crystal_c.png",
+    "texture:crystal_cb": "assets/kit/textures/O_PaintChest_A__crystal_cb.png",
+    "texture:crystal_d": "assets/kit/textures/O_PaintChest_A__crystal_d.png",
+    "texture:crystal_db": "assets/kit/textures/O_PaintChest_A__crystal_db.png",
+    "texture:crystal_e": "assets/kit/textures/O_PaintChest_A__crystal_e.png",
+    "texture:crystal_eb": "assets/kit/textures/O_PaintChest_A__crystal_eb.png",
+    "texture:storm_a": "assets/kit/textures/O_PaintChest_A__storm_a.png",
+    "texture:storm_ab": "assets/kit/textures/O_PaintChest_A__storm_ab.png",
+    "texture:storm_b": "assets/kit/textures/O_PaintChest_A__storm_b.png",
+    "texture:storm_bb": "assets/kit/textures/O_PaintChest_A__storm_bb.png",
+    "texture:storm_c": "assets/kit/textures/O_PaintChest_A__storm_c.png",
+    "texture:storm_cb": "assets/kit/textures/O_PaintChest_A__storm_cb.png",
+    "texture:storm_d": "assets/kit/textures/O_PaintChest_A__storm_d.png",
+    "texture:storm_db": "assets/kit/textures/O_PaintChest_A__storm_db.png",
+    "texture:storm_e": "assets/kit/textures/O_PaintChest_A__storm_e.png",
+    "texture:storm_eb": "assets/kit/textures/O_PaintChest_A__storm_eb.png"
   },
   "timings": {
     "build": 0.002,
-    "mesh": 0.01,
-    "bake": 0.129,
-    "render": 3.772
+    "mesh": 0.006,
+    "bake": 0.543,
+    "render": 0.0
   },
   "roblox": {
     "model": null,

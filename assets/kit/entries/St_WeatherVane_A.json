@@ -1,13 +1,21 @@
 {
   "name": "St_WeatherVane_A",
+  "kitId": "St_WeatherVane_A",
   "def": "tools/voxel/defs/storm/St_WeatherVane.py",
   "variant": "A",
+  "group": "storm",
   "category": "prop",
+  "example": false,
+  "tier": "S",
+  "texture": "shared",
+  "textureReason": "default",
+  "sharedTris": 556,
   "tags": [
     "storm",
     "decor",
     "solid"
   ],
+  "solid": true,
   "island": "storm",
   "palettes": [
     "storm_a",
@@ -27,6 +35,7 @@
     44,
     24
   ],
+  "span": 44,
   "footprintStuds": [
     12.0,
     22.0,
@@ -44,13 +53,26 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 382,
+  "tris": 556,
   "budget": 1200,
   "overBudget": false,
   "voxelCount": 1024,
+  "roles": [
+    "accent",
+    "accent.light",
+    "accent.shade",
+    "gold",
+    "grass",
+    "grass.light",
+    "grass.shade",
+    "metal",
+    "metal.light",
+    "rock",
+    "stone"
+  ],
   "atlas": {
-    "width": 256,
-    "height": 256,
+    "width": 1024,
+    "height": 1024,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -58,7 +80,9 @@
       "name": "St_WeatherVane_A",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 382,
+      "tris": 556,
+      "transparency": 0.0,
+      "role": null,
       "size": [
         12.0,
         21.0,
@@ -69,51 +93,50 @@
         10.5,
         0.0
       ],
-      "transparency": 0.0,
       "colour": null
     }
   ],
-  "geometryHash": "b048841f1dd4eba0",
-  "textureHash": {
-    "storm_a": "597924a968bc2933",
-    "storm_ab": "e89944eedc3bb022",
-    "storm_b": "cb536c0c387bf78b",
-    "storm_bb": "5f3d1a78e8efe77d",
-    "storm_c": "0ef4d17cded56f05",
-    "storm_cb": "b0eac6e441f18573",
-    "storm_d": "5c372c0c63c99fab",
-    "storm_db": "ff90b9dbad137fac",
-    "storm_e": "da8c41f835095c88",
-    "storm_eb": "6c2f860dd2e2b3f7"
-  },
+  "collision": [
+    {
+      "c": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "s": [
+        4.0,
+        2.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        5.0,
+        20.0,
+        0.0
+      ],
+      "s": [
+        2.0,
+        4.0,
+        4.0
+      ]
+    }
+  ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
+  "geometryHash": "9f81fb86cabeebfd",
+  "glbHash": "336e5576a0a9beff",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/St_WeatherVane_A.glb",
-    "texture:storm_a": "assets/kit/textures/St_WeatherVane_A__storm_a.png",
-    "preview:storm_a": "assets/kit/previews/St_WeatherVane_A__storm_a.png",
-    "texture:storm_ab": "assets/kit/textures/St_WeatherVane_A__storm_ab.png",
-    "preview:storm_ab": "assets/kit/previews/St_WeatherVane_A__storm_ab.png",
-    "texture:storm_b": "assets/kit/textures/St_WeatherVane_A__storm_b.png",
-    "preview:storm_b": "assets/kit/previews/St_WeatherVane_A__storm_b.png",
-    "texture:storm_bb": "assets/kit/textures/St_WeatherVane_A__storm_bb.png",
-    "preview:storm_bb": "assets/kit/previews/St_WeatherVane_A__storm_bb.png",
-    "texture:storm_c": "assets/kit/textures/St_WeatherVane_A__storm_c.png",
-    "preview:storm_c": "assets/kit/previews/St_WeatherVane_A__storm_c.png",
-    "texture:storm_cb": "assets/kit/textures/St_WeatherVane_A__storm_cb.png",
-    "preview:storm_cb": "assets/kit/previews/St_WeatherVane_A__storm_cb.png",
-    "texture:storm_d": "assets/kit/textures/St_WeatherVane_A__storm_d.png",
-    "preview:storm_d": "assets/kit/previews/St_WeatherVane_A__storm_d.png",
-    "texture:storm_db": "assets/kit/textures/St_WeatherVane_A__storm_db.png",
-    "preview:storm_db": "assets/kit/previews/St_WeatherVane_A__storm_db.png",
-    "texture:storm_e": "assets/kit/textures/St_WeatherVane_A__storm_e.png",
-    "preview:storm_e": "assets/kit/previews/St_WeatherVane_A__storm_e.png",
-    "texture:storm_eb": "assets/kit/textures/St_WeatherVane_A__storm_eb.png",
-    "preview:storm_eb": "assets/kit/previews/St_WeatherVane_A__storm_eb.png"
+    "glb": "assets/kit/meshes/St_WeatherVane_A.glb"
   },
   "timings": {
-    "build": 0.013,
-    "mesh": 0.009,
-    "bake": 0.606,
-    "render": 4.839
+    "build": 0.01,
+    "mesh": 0.003,
+    "bake": 0.0,
+    "render": 0.0
   },
   "roblox": {
     "model": null,

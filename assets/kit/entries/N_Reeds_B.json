@@ -1,12 +1,20 @@
 {
   "name": "N_Reeds_B",
+  "kitId": "N_Reeds_B",
   "def": "tools/voxel/defs/nature/N_Reeds.py",
   "variant": "B",
+  "group": "nature",
   "category": "foliage",
+  "example": false,
+  "tier": "F",
+  "texture": "unique",
+  "textureReason": "over budget with the area atlas",
+  "sharedTris": 656,
   "tags": [
     "plant",
     "decor"
   ],
+  "solid": false,
   "island": "any",
   "palettes": [
     "meadow",
@@ -19,6 +27,7 @@
     24,
     14
   ],
+  "span": 24,
   "footprintStuds": [
     3.5,
     6.0,
@@ -40,6 +49,11 @@
   "budget": 650,
   "overBudget": false,
   "voxelCount": 132,
+  "roles": [
+    "leaf",
+    "leaf.light",
+    "leaf.shade"
+  ],
   "atlas": {
     "width": 256,
     "height": 256,
@@ -51,6 +65,8 @@
       "material": "SmoothPlastic",
       "textured": true,
       "tris": 608,
+      "transparency": 0.0,
+      "role": null,
       "size": [
         3.25,
         5.5,
@@ -61,34 +77,35 @@
         2.75,
         0.375
       ],
-      "transparency": 0.0,
       "colour": null
     }
   ],
+  "collision": [],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
   "geometryHash": "f58fd8b5cd87fa90",
+  "glbHash": "18cb4920d7419dd0",
   "textureHash": {
     "meadow": "aba6f85be0b891a1",
     "meadow_d": "ed433ec6f245ba83",
     "candy": "b2d8f5e64d955e3e"
   },
+  "spec": {},
+  "sockets": null,
   "files": {
     "glb": "assets/kit/meshes/N_Reeds_B.glb",
     "texture:meadow": "assets/kit/textures/N_Reeds_B__meadow.png",
-    "preview:meadow": "assets/kit/previews/N_Reeds_B__meadow.png",
     "texture:meadow_d": "assets/kit/textures/N_Reeds_B__meadow_d.png",
-    "preview:meadow_d": "assets/kit/previews/N_Reeds_B__meadow_d.png",
-    "texture:candy": "assets/kit/textures/N_Reeds_B__candy.png",
-    "preview:candy": "assets/kit/previews/N_Reeds_B__candy.png"
+    "texture:candy": "assets/kit/textures/N_Reeds_B__candy.png"
   },
   "timings": {
     "build": 0.001,
     "mesh": 0.002,
-    "bake": 0.176,
-    "render": 1.209
+    "bake": 0.087,
+    "render": 0.0
   },
   "roblox": {
     "model": null,
     "textures": {}
-  },
-  "spec": {}
+  }
 }

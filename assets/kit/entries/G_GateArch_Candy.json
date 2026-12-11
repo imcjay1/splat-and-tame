@@ -8,6 +8,8 @@
   "example": false,
   "tier": "S",
   "texture": "unique",
+  "textureReason": "over budget with the area atlas",
+  "sharedTris": 4156,
   "tags": [
     "gate",
     "landmark",
@@ -139,6 +141,8 @@
       ]
     }
   ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
   "geometryHash": "80f86e63d2a83410",
   "glbHash": "611bfe1e59e504c2",
   "textureHash": {
@@ -169,16 +173,12 @@
     "texture:meadow": "assets/kit/textures/G_GateArch_Candy__meadow.png",
     "texture:candy": "assets/kit/textures/G_GateArch_Candy__candy.png",
     "texture:crystal": "assets/kit/textures/G_GateArch_Candy__crystal.png",
-    "texture:storm": "assets/kit/textures/G_GateArch_Candy__storm.png",
-    "preview:meadow": "assets/kit/previews/G_GateArch_Candy__meadow.png",
-    "preview:candy": "assets/kit/previews/G_GateArch_Candy__candy.png",
-    "preview:crystal": "assets/kit/previews/G_GateArch_Candy__crystal.png",
-    "preview:storm": "assets/kit/previews/G_GateArch_Candy__storm.png"
+    "texture:storm": "assets/kit/textures/G_GateArch_Candy__storm.png"
   },
   "timings": {
-    "build": 0.026,
-    "mesh": 0.009,
-    "bake": 0.185,
-    "render": 1.029
+    "build": 0.081,
+    "mesh": 0.05,
+    "bake": 0.694,
+    "render": 0.0
   }
 }

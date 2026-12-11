@@ -7,7 +7,9 @@
   "category": "cliff",
   "example": false,
   "tier": "S",
-  "texture": "unique",
+  "texture": "shared",
+  "textureReason": "default",
+  "sharedTris": 656,
   "tags": [
     "terrain",
     "cliff-corner",
@@ -48,7 +50,7 @@
     "+x",
     "+z"
   ],
-  "tris": 160,
+  "tris": 656,
   "budget": 1000,
   "overBudget": false,
   "voxelCount": 2296,
@@ -64,8 +66,8 @@
     "stone.light"
   ],
   "atlas": {
-    "width": 256,
-    "height": 256,
+    "width": 1024,
+    "height": 1024,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -73,7 +75,7 @@
       "name": "T_Cliff_CornerOut_H16_B",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 160,
+      "tris": 656,
       "transparency": 0.0,
       "role": null,
       "size": [
@@ -223,27 +225,20 @@
       ]
     }
   ],
-  "geometryHash": "a2b17b0e9e83da99",
-  "glbHash": "fa05b61ad0de249a",
-  "textureHash": {
-    "meadow": "d7f653359d0576b7",
-    "candy": "9bee19096d1acfb2",
-    "crystal": "2f94e88643f40e3e",
-    "storm": "7846136c4df8b1df"
-  },
+  "collisionMode": "kit",
+  "collisionLimit": 12,
+  "geometryHash": "283783a56f3fa387",
+  "glbHash": "7087160c05183f51",
+  "textureHash": {},
   "spec": {},
   "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/T_Cliff_CornerOut_H16_B.glb",
-    "texture:meadow": "assets/kit/textures/T_Cliff_CornerOut_H16_B__meadow.png",
-    "texture:candy": "assets/kit/textures/T_Cliff_CornerOut_H16_B__candy.png",
-    "texture:crystal": "assets/kit/textures/T_Cliff_CornerOut_H16_B__crystal.png",
-    "texture:storm": "assets/kit/textures/T_Cliff_CornerOut_H16_B__storm.png"
+    "glb": "assets/kit/meshes/T_Cliff_CornerOut_H16_B.glb"
   },
   "timings": {
-    "build": 0.009,
+    "build": 0.007,
     "mesh": 0.001,
-    "bake": 0.13,
+    "bake": 0.0,
     "render": 0.0
   },
   "roblox": {

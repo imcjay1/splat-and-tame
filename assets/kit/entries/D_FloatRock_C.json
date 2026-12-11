@@ -1,13 +1,21 @@
 {
   "name": "D_FloatRock_C",
-  "def": "tools/voxel/defs/D_FloatRock.py",
+  "kitId": "D_FloatRock_C",
+  "def": "tools/voxel/defs/decor/D_FloatRock.py",
   "variant": "C",
+  "group": "decor",
   "category": "rock",
+  "example": false,
+  "tier": "S",
+  "texture": "shared",
+  "textureReason": "default",
+  "sharedTris": 1808,
   "tags": [
     "decor",
     "sky",
     "islet"
   ],
+  "solid": false,
   "island": "any",
   "palettes": [
     "meadow_a",
@@ -22,6 +30,7 @@
     38,
     24
   ],
+  "span": 38,
   "footprintStuds": [
     12.0,
     19.0,
@@ -39,13 +48,30 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 1368,
+  "tris": 1808,
   "budget": 2500,
   "overBudget": false,
   "voxelCount": 3580,
+  "roles": [
+    "flower_a",
+    "glow",
+    "grass",
+    "grass.light",
+    "grass.shade",
+    "leaf",
+    "leaf.light",
+    "leaf.light.light",
+    "leaf.light.shade",
+    "leaf.shade",
+    "rock",
+    "rock.light",
+    "rock.shade",
+    "soil",
+    "soil.shade"
+  ],
   "atlas": {
-    "width": 256,
-    "height": 256,
+    "width": 1024,
+    "height": 1024,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -53,7 +79,9 @@
       "name": "D_FloatRock_C",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 1366,
+      "tris": 1806,
+      "transparency": 0.0,
+      "role": null,
       "size": [
         10.5,
         16.0,
@@ -64,7 +92,6 @@
         8.0,
         0.25
       ],
-      "transparency": 0.0,
       "colour": null
     },
     {
@@ -72,6 +99,8 @@
       "material": "Neon",
       "textured": false,
       "tris": 2,
+      "transparency": 0.0,
+      "role": "glow",
       "size": [
         0.5,
         0.0,
@@ -82,7 +111,6 @@
         14.0,
         0.75
       ],
-      "transparency": 0.0,
       "colour": {
         "meadow_a": "#FFE9A0",
         "candy_a": "#8FF0D0",
@@ -92,32 +120,83 @@
       }
     }
   ],
-  "geometryHash": "a7241e0201e631f5",
-  "textureHash": {
-    "meadow_a": "dcf211aa0c7f35b1",
-    "candy_a": "df98f3c7bc87ce31",
-    "crystal_a": "fb94455b2d597f93",
-    "storm_a": "35e5e8d0c190df79",
-    "hub": "a64c0d5ba37206de"
-  },
+  "collision": [
+    {
+      "c": [
+        0.0,
+        6.0,
+        0.0
+      ],
+      "s": [
+        4.0,
+        12.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        -4.0,
+        8.0,
+        0.0
+      ],
+      "s": [
+        4.0,
+        8.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        8.0,
+        -4.0
+      ],
+      "s": [
+        4.0,
+        8.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        8.0,
+        4.0
+      ],
+      "s": [
+        4.0,
+        8.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        4.0,
+        8.0,
+        0.0
+      ],
+      "s": [
+        4.0,
+        8.0,
+        4.0
+      ]
+    }
+  ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
+  "geometryHash": "66380598b637285e",
+  "glbHash": "4148fbc024a52129",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/D_FloatRock_C.glb",
-    "texture:meadow_a": "assets/kit/textures/D_FloatRock_C__meadow_a.png",
-    "preview:meadow_a": "assets/kit/previews/D_FloatRock_C__meadow_a.png",
-    "texture:candy_a": "assets/kit/textures/D_FloatRock_C__candy_a.png",
-    "preview:candy_a": "assets/kit/previews/D_FloatRock_C__candy_a.png",
-    "texture:crystal_a": "assets/kit/textures/D_FloatRock_C__crystal_a.png",
-    "preview:crystal_a": "assets/kit/previews/D_FloatRock_C__crystal_a.png",
-    "texture:storm_a": "assets/kit/textures/D_FloatRock_C__storm_a.png",
-    "preview:storm_a": "assets/kit/previews/D_FloatRock_C__storm_a.png",
-    "texture:hub": "assets/kit/textures/D_FloatRock_C__hub.png",
-    "preview:hub": "assets/kit/previews/D_FloatRock_C__hub.png"
+    "glb": "assets/kit/meshes/D_FloatRock_C.glb"
   },
   "timings": {
-    "build": 0.03,
-    "mesh": 0.075,
-    "bake": 1.52,
-    "render": 4.918
+    "build": 0.016,
+    "mesh": 0.01,
+    "bake": 0.0,
+    "render": 0.0
   },
   "roblox": {
     "model": null,

@@ -1,8 +1,15 @@
 {
   "name": "D_PaintTarget_A",
-  "def": "tools/voxel/defs/D_PaintTarget.py",
+  "kitId": "D_PaintTarget_A",
+  "def": "tools/voxel/defs/decor/D_PaintTarget.py",
   "variant": "A",
+  "group": "decor",
   "category": "prop",
+  "example": false,
+  "tier": "S",
+  "texture": "shared",
+  "textureReason": "default",
+  "sharedTris": 344,
   "tags": [
     "decor",
     "target",
@@ -10,6 +17,7 @@
     "game",
     "solid"
   ],
+  "solid": true,
   "island": "any",
   "palettes": [
     "meadow_a",
@@ -24,6 +32,7 @@
     26,
     12
   ],
+  "span": 26,
   "footprintStuds": [
     10.0,
     13.0,
@@ -41,13 +50,21 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 224,
+  "tris": 344,
   "budget": 2000,
   "overBudget": false,
   "voxelCount": 688,
+  "roles": [
+    "bark",
+    "cloth",
+    "flower_a",
+    "gold",
+    "trim",
+    "wood"
+  ],
   "atlas": {
-    "width": 256,
-    "height": 128,
+    "width": 1024,
+    "height": 1024,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -55,7 +72,9 @@
       "name": "D_PaintTarget_A",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 224,
+      "tris": 344,
+      "transparency": 0.0,
+      "role": null,
       "size": [
         8.0,
         12.0,
@@ -66,36 +85,170 @@
         6.0,
         -0.75
       ],
-      "transparency": 0.0,
       "colour": null
     }
   ],
-  "geometryHash": "d45678acadca96c0",
-  "textureHash": {
-    "meadow_a": "e0985a116ce8dd2d",
-    "candy_a": "05566004be5ff2f9",
-    "crystal_a": "396f809fdac5bec6",
-    "storm_a": "92983d42250b5095",
-    "hub": "05823c9d8b45c062"
-  },
+  "collision": [
+    {
+      "c": [
+        3.5,
+        1.0,
+        -1.0
+      ],
+      "s": [
+        1.0,
+        2.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        -2.5,
+        3.0,
+        -1.0
+      ],
+      "s": [
+        1.0,
+        2.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        4.5,
+        0.0
+      ],
+      "s": [
+        2.0,
+        5.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        0.5,
+        7.5,
+        -1.5
+      ],
+      "s": [
+        5.0,
+        7.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        -1.5,
+        8.0,
+        -0.5
+      ],
+      "s": [
+        1.0,
+        8.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        2.0,
+        7.5,
+        -0.5
+      ],
+      "s": [
+        2.0,
+        7.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        -2.5,
+        8.0,
+        -1.0
+      ],
+      "s": [
+        1.0,
+        6.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        -3.5,
+        8.0,
+        -1.0
+      ],
+      "s": [
+        1.0,
+        4.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        3.5,
+        8.0,
+        -1.0
+      ],
+      "s": [
+        1.0,
+        4.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        9.5,
+        -0.5
+      ],
+      "s": [
+        2.0,
+        5.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        11.5,
+        -1.5
+      ],
+      "s": [
+        4.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        1.5,
+        11.5,
+        -0.5
+      ],
+      "s": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    }
+  ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
+  "geometryHash": "180878627bb05ff5",
+  "glbHash": "556d3fa41ce212ce",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/D_PaintTarget_A.glb",
-    "texture:meadow_a": "assets/kit/textures/D_PaintTarget_A__meadow_a.png",
-    "preview:meadow_a": "assets/kit/previews/D_PaintTarget_A__meadow_a.png",
-    "texture:candy_a": "assets/kit/textures/D_PaintTarget_A__candy_a.png",
-    "preview:candy_a": "assets/kit/previews/D_PaintTarget_A__candy_a.png",
-    "texture:crystal_a": "assets/kit/textures/D_PaintTarget_A__crystal_a.png",
-    "preview:crystal_a": "assets/kit/previews/D_PaintTarget_A__crystal_a.png",
-    "texture:storm_a": "assets/kit/textures/D_PaintTarget_A__storm_a.png",
-    "preview:storm_a": "assets/kit/previews/D_PaintTarget_A__storm_a.png",
-    "texture:hub": "assets/kit/textures/D_PaintTarget_A__hub.png",
-    "preview:hub": "assets/kit/previews/D_PaintTarget_A__hub.png"
+    "glb": "assets/kit/meshes/D_PaintTarget_A.glb"
   },
   "timings": {
     "build": 0.001,
-    "mesh": 0.002,
-    "bake": 0.429,
-    "render": 2.797
+    "mesh": 0.001,
+    "bake": 0.0,
+    "render": 0.0
   },
   "roblox": {
     "model": null,

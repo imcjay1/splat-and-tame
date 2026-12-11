@@ -1,20 +1,29 @@
 {
   "name": "N_Rock_Arch_A",
+  "kitId": "N_Rock_Arch_A",
   "def": "tools/voxel/defs/nature/N_Rock_Arch.py",
   "variant": "A",
+  "group": "nature",
   "category": "rock",
+  "example": false,
+  "tier": "S",
+  "texture": "shared",
+  "textureReason": "default",
+  "sharedTris": 1212,
   "tags": [
     "rock",
     "decor",
     "solid"
   ],
+  "solid": true,
   "island": "any",
   "palettes": [
     "meadow",
     "meadow_d",
     "candy",
     "crystal",
-    "storm"
+    "storm",
+    "storm_ab"
   ],
   "voxelSize": 0.5,
   "voxels": [
@@ -22,6 +31,7 @@
     20,
     14
   ],
+  "span": 28,
   "footprintStuds": [
     14.0,
     10.0,
@@ -39,13 +49,23 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 196,
+  "tris": 1212,
   "budget": 2500,
   "overBudget": false,
   "voxelCount": 7280,
+  "roles": [
+    "flower_b",
+    "grass",
+    "grass.light",
+    "leaf",
+    "rock",
+    "rock.dark",
+    "rock.light",
+    "rock.shade"
+  ],
   "atlas": {
-    "width": 512,
-    "height": 256,
+    "width": 1024,
+    "height": 1024,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -53,7 +73,9 @@
       "name": "N_Rock_Arch_A",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 196,
+      "tris": 1212,
+      "transparency": 0.0,
+      "role": null,
       "size": [
         14.0,
         10.0,
@@ -64,40 +86,77 @@
         5.0,
         0.0
       ],
-      "transparency": 0.0,
       "colour": null
     }
   ],
-  "geometryHash": "1f1604e60b4b83c0",
-  "textureHash": {
-    "meadow": "8d48fc696195f1cc",
-    "meadow_d": "ed6466dfd232618a",
-    "candy": "99e3eba295e36bf7",
-    "crystal": "b23a63d052dda0f5",
-    "storm": "d4d06f9dc161934c"
-  },
+  "collision": [
+    {
+      "c": [
+        0.0,
+        4.5,
+        0.0
+      ],
+      "s": [
+        14.0,
+        9.0,
+        5.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        4.5,
+        -3.0
+      ],
+      "s": [
+        12.0,
+        9.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        4.5,
+        3.0
+      ],
+      "s": [
+        12.0,
+        9.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        9.5,
+        0.0
+      ],
+      "s": [
+        10.0,
+        1.0,
+        5.0
+      ]
+    }
+  ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
+  "geometryHash": "3521f2b256c62392",
+  "glbHash": "deaf9c6284019475",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/N_Rock_Arch_A.glb",
-    "texture:meadow": "assets/kit/textures/N_Rock_Arch_A__meadow.png",
-    "preview:meadow": "assets/kit/previews/N_Rock_Arch_A__meadow.png",
-    "texture:meadow_d": "assets/kit/textures/N_Rock_Arch_A__meadow_d.png",
-    "preview:meadow_d": "assets/kit/previews/N_Rock_Arch_A__meadow_d.png",
-    "texture:candy": "assets/kit/textures/N_Rock_Arch_A__candy.png",
-    "preview:candy": "assets/kit/previews/N_Rock_Arch_A__candy.png",
-    "texture:crystal": "assets/kit/textures/N_Rock_Arch_A__crystal.png",
-    "preview:crystal": "assets/kit/previews/N_Rock_Arch_A__crystal.png",
-    "texture:storm": "assets/kit/textures/N_Rock_Arch_A__storm.png",
-    "preview:storm": "assets/kit/previews/N_Rock_Arch_A__storm.png"
+    "glb": "assets/kit/meshes/N_Rock_Arch_A.glb"
   },
   "timings": {
-    "build": 0.012,
-    "mesh": 0.002,
-    "bake": 0.164,
-    "render": 3.09
+    "build": 0.003,
+    "mesh": 0.006,
+    "bake": 0.0,
+    "render": 0.0
   },
   "roblox": {
     "model": null,
     "textures": {}
-  },
-  "spec": {}
+  }
 }

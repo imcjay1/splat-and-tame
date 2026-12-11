@@ -1,12 +1,20 @@
 {
   "name": "N_Tree_PalmPuff_C",
+  "kitId": "N_Tree_PalmPuff_C",
   "def": "tools/voxel/defs/nature/N_Tree_PalmPuff.py",
   "variant": "C",
+  "group": "nature",
   "category": "foliage",
+  "example": false,
+  "tier": "S",
+  "texture": "unique",
+  "textureReason": "over budget with the area atlas",
+  "sharedTris": 3044,
   "tags": [
     "tree",
     "solid"
   ],
+  "solid": true,
   "island": "any",
   "palettes": [
     "meadow",
@@ -19,6 +27,7 @@
     36,
     28
   ],
+  "span": 36,
   "footprintStuds": [
     18.0,
     18.0,
@@ -40,6 +49,14 @@
   "budget": 3000,
   "overBudget": false,
   "voxelCount": 2312,
+  "roles": [
+    "bark",
+    "bark.dark",
+    "bark.shade",
+    "leaf",
+    "leaf.light",
+    "leaf.shade"
+  ],
   "atlas": {
     "width": 512,
     "height": 256,
@@ -51,6 +68,8 @@
       "material": "SmoothPlastic",
       "textured": true,
       "tris": 2460,
+      "transparency": 0.0,
+      "role": null,
       "size": [
         18.0,
         15.5,
@@ -61,34 +80,60 @@
         7.75,
         0.0
       ],
-      "transparency": 0.0,
       "colour": null
     }
   ],
+  "collision": [
+    {
+      "c": [
+        -3.0,
+        10.0,
+        -1.0
+      ],
+      "s": [
+        4.0,
+        4.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        5.0,
+        14.0,
+        1.0
+      ],
+      "s": [
+        4.0,
+        4.0,
+        8.0
+      ]
+    }
+  ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
   "geometryHash": "366cb1c56444002b",
+  "glbHash": "14b2e459444c8ead",
   "textureHash": {
     "meadow": "d0e39d43c403e144",
     "meadow_d": "2be4b214f70df87f",
     "candy": "8ba76e2ce7b7a481"
   },
+  "spec": {},
+  "sockets": null,
   "files": {
     "glb": "assets/kit/meshes/N_Tree_PalmPuff_C.glb",
     "texture:meadow": "assets/kit/textures/N_Tree_PalmPuff_C__meadow.png",
-    "preview:meadow": "assets/kit/previews/N_Tree_PalmPuff_C__meadow.png",
     "texture:meadow_d": "assets/kit/textures/N_Tree_PalmPuff_C__meadow_d.png",
-    "preview:meadow_d": "assets/kit/previews/N_Tree_PalmPuff_C__meadow_d.png",
-    "texture:candy": "assets/kit/textures/N_Tree_PalmPuff_C__candy.png",
-    "preview:candy": "assets/kit/previews/N_Tree_PalmPuff_C__candy.png"
+    "texture:candy": "assets/kit/textures/N_Tree_PalmPuff_C__candy.png"
   },
   "timings": {
     "build": 0.009,
-    "mesh": 0.015,
-    "bake": 0.661,
-    "render": 1.638
+    "mesh": 0.034,
+    "bake": 0.54,
+    "render": 0.0
   },
   "roblox": {
     "model": null,
     "textures": {}
-  },
-  "spec": {}
+  }
 }

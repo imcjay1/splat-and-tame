@@ -1,12 +1,20 @@
 {
   "name": "D_BirdBox_C",
-  "def": "tools/voxel/defs/D_BirdBox.py",
+  "kitId": "D_BirdBox_C",
+  "def": "tools/voxel/defs/decor/D_BirdBox.py",
   "variant": "C",
+  "group": "decor",
   "category": "prop",
+  "example": false,
+  "tier": "S",
+  "texture": "shared",
+  "textureReason": "default",
+  "sharedTris": 338,
   "tags": [
     "decor",
     "birds"
   ],
+  "solid": false,
   "island": "any",
   "palettes": [
     "meadow_a",
@@ -21,6 +29,7 @@
     28,
     12
   ],
+  "span": 28,
   "footprintStuds": [
     8.0,
     14.0,
@@ -38,13 +47,27 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 228,
+  "tris": 338,
   "budget": 2000,
   "overBudget": false,
   "voxelCount": 1140,
+  "roles": [
+    "bark",
+    "cloth",
+    "cloth.shade",
+    "ink",
+    "roof",
+    "roof.light",
+    "stone",
+    "stone.light",
+    "trim",
+    "wood",
+    "wood.light",
+    "wood.shade"
+  ],
   "atlas": {
-    "width": 256,
-    "height": 128,
+    "width": 1024,
+    "height": 1024,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -52,7 +75,9 @@
       "name": "D_BirdBox_C",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 228,
+      "tris": 338,
+      "transparency": 0.0,
+      "role": null,
       "size": [
         6.0,
         13.0,
@@ -63,36 +88,98 @@
         6.5,
         0.0
       ],
-      "transparency": 0.0,
       "colour": null
     }
   ],
-  "geometryHash": "16536a71c7763f08",
-  "textureHash": {
-    "meadow_a": "9038066d21234202",
-    "candy_a": "8087fa9caa96fabe",
-    "crystal_a": "2d8cacf2e241a818",
-    "storm_a": "c4ad8c46cd35b734",
-    "hub": "696729c225d88b0f"
-  },
+  "collision": [
+    {
+      "c": [
+        0.0,
+        0.5,
+        0.0
+      ],
+      "s": [
+        2.0,
+        1.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        7.0,
+        0.0
+      ],
+      "s": [
+        4.0,
+        6.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        -2.5,
+        7.5,
+        0.0
+      ],
+      "s": [
+        1.0,
+        5.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        2.5,
+        7.5,
+        0.0
+      ],
+      "s": [
+        1.0,
+        5.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        10.5,
+        0.0
+      ],
+      "s": [
+        6.0,
+        1.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        12.0,
+        0.0
+      ],
+      "s": [
+        2.0,
+        2.0,
+        2.0
+      ]
+    }
+  ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
+  "geometryHash": "18aa976723c3c844",
+  "glbHash": "95d51741082c77dc",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/D_BirdBox_C.glb",
-    "texture:meadow_a": "assets/kit/textures/D_BirdBox_C__meadow_a.png",
-    "preview:meadow_a": "assets/kit/previews/D_BirdBox_C__meadow_a.png",
-    "texture:candy_a": "assets/kit/textures/D_BirdBox_C__candy_a.png",
-    "preview:candy_a": "assets/kit/previews/D_BirdBox_C__candy_a.png",
-    "texture:crystal_a": "assets/kit/textures/D_BirdBox_C__crystal_a.png",
-    "preview:crystal_a": "assets/kit/previews/D_BirdBox_C__crystal_a.png",
-    "texture:storm_a": "assets/kit/textures/D_BirdBox_C__storm_a.png",
-    "preview:storm_a": "assets/kit/previews/D_BirdBox_C__storm_a.png",
-    "texture:hub": "assets/kit/textures/D_BirdBox_C__hub.png",
-    "preview:hub": "assets/kit/previews/D_BirdBox_C__hub.png"
+    "glb": "assets/kit/meshes/D_BirdBox_C.glb"
   },
   "timings": {
     "build": 0.001,
-    "mesh": 0.021,
-    "bake": 0.27,
-    "render": 2.61
+    "mesh": 0.001,
+    "bake": 0.0,
+    "render": 0.0
   },
   "roblox": {
     "model": null,

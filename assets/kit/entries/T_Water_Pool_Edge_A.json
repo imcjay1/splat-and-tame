@@ -8,6 +8,8 @@
   "example": false,
   "tier": "S",
   "texture": "unique",
+  "textureReason": "over budget with the area atlas",
+  "sharedTris": 626,
   "tags": [
     "terrain",
     "water",
@@ -19,7 +21,13 @@
     "meadow",
     "candy",
     "crystal",
-    "storm"
+    "storm",
+    "candy_ab",
+    "candy_cb",
+    "candy_d",
+    "storm_a",
+    "storm_bb",
+    "storm_c"
   ],
   "voxelSize": 0.5,
   "voxels": [
@@ -109,7 +117,13 @@
         "meadow": "#6EC8F0",
         "candy": "#6EC8F0",
         "crystal": "#6EC8F0",
-        "storm": "#6EC8F0"
+        "storm": "#6EC8F0",
+        "candy_ab": "#7FD6F2",
+        "candy_cb": "#6B3B26",
+        "candy_d": "#FFF08A",
+        "storm_a": "#3A9AB8",
+        "storm_bb": "#3A9AB8",
+        "storm_c": "#3A9AB8"
       }
     }
   ],
@@ -139,13 +153,21 @@
       ]
     }
   ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
   "geometryHash": "fd6e216567e5e8a8",
   "glbHash": "afe78bb2acb22190",
   "textureHash": {
     "meadow": "fce3aa5c9a158e5f",
     "candy": "0b1253f5b5cae671",
     "crystal": "818438affb846905",
-    "storm": "1ab58650966e0392"
+    "storm": "1ab58650966e0392",
+    "candy_ab": "ac4e34773edb9abb",
+    "candy_cb": "a199cb909f15c4d6",
+    "candy_d": "ced2b030adf2f4a0",
+    "storm_a": "0f621db456a8cce1",
+    "storm_bb": "64912b5d3dd5de33",
+    "storm_c": "337a9bed7fd270ef"
   },
   "spec": {},
   "sockets": null,
@@ -154,13 +176,19 @@
     "texture:meadow": "assets/kit/textures/T_Water_Pool_Edge_A__meadow.png",
     "texture:candy": "assets/kit/textures/T_Water_Pool_Edge_A__candy.png",
     "texture:crystal": "assets/kit/textures/T_Water_Pool_Edge_A__crystal.png",
-    "texture:storm": "assets/kit/textures/T_Water_Pool_Edge_A__storm.png"
+    "texture:storm": "assets/kit/textures/T_Water_Pool_Edge_A__storm.png",
+    "texture:candy_ab": "assets/kit/textures/T_Water_Pool_Edge_A__candy_ab.png",
+    "texture:candy_cb": "assets/kit/textures/T_Water_Pool_Edge_A__candy_cb.png",
+    "texture:candy_d": "assets/kit/textures/T_Water_Pool_Edge_A__candy_d.png",
+    "texture:storm_a": "assets/kit/textures/T_Water_Pool_Edge_A__storm_a.png",
+    "texture:storm_bb": "assets/kit/textures/T_Water_Pool_Edge_A__storm_bb.png",
+    "texture:storm_c": "assets/kit/textures/T_Water_Pool_Edge_A__storm_c.png"
   },
   "timings": {
     "build": 0.002,
-    "mesh": 0.002,
-    "bake": 0.031,
-    "render": 0.041
+    "mesh": 0.012,
+    "bake": 0.122,
+    "render": 0.151
   },
   "roblox": {
     "model": null,

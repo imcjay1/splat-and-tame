@@ -1,13 +1,21 @@
 {
   "name": "C_JellyCube_M_B",
+  "kitId": "C_JellyCube_M_B",
   "def": "tools/voxel/defs/candy/JellyCube.py",
   "variant": "M_B",
+  "group": "candy",
   "category": "prop",
+  "example": false,
+  "tier": "S",
+  "texture": "shared",
+  "textureReason": "default",
+  "sharedTris": 422,
   "tags": [
     "candy",
     "decor",
     "solid"
   ],
+  "solid": true,
   "island": "candy",
   "palettes": [
     "candy_a",
@@ -27,6 +35,7 @@
     16,
     14
   ],
+  "span": 16,
   "footprintStuds": [
     7.0,
     8.0,
@@ -44,13 +53,19 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 630,
-  "budget": 2000,
-  "overBudget": false,
+  "tris": 422,
+  "budget": 150,
+  "overBudget": true,
   "voxelCount": 1360,
+  "roles": [
+    "jelly_lime",
+    "jelly_lime.light",
+    "roof.shade",
+    "trim"
+  ],
   "atlas": {
-    "width": 256,
-    "height": 128,
+    "width": 1024,
+    "height": 1024,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -59,6 +74,8 @@
       "material": "SmoothPlastic",
       "textured": true,
       "tris": 124,
+      "transparency": 0.0,
+      "role": null,
       "size": [
         7.0,
         8.0,
@@ -69,43 +86,15 @@
         4.0,
         0.0
       ],
-      "transparency": 0.0,
       "colour": null
     },
     {
       "name": "C_JellyCube_M_B_JellyLime",
       "material": "Glass",
-      "textured": false,
-      "tris": 172,
-      "size": [
-        6.0,
-        3.5,
-        6.0
-      ],
-      "centre": [
-        0.0,
-        2.75,
-        0.0
-      ],
+      "textured": true,
+      "tris": 298,
       "transparency": 0.25,
-      "colour": {
-        "candy_a": "#8BE06A",
-        "candy_ab": "#8BE06A",
-        "candy_b": "#8BE06A",
-        "candy_bb": "#8BE06A",
-        "candy_c": "#8BE06A",
-        "candy_cb": "#8BE06A",
-        "candy_d": "#8BE06A",
-        "candy_db": "#8BE06A",
-        "candy_e": "#8BE06A",
-        "candy_eb": "#8BE06A"
-      }
-    },
-    {
-      "name": "C_JellyCube_M_B_JellyLimeLight",
-      "material": "Glass",
-      "textured": false,
-      "tris": 334,
+      "role": "jelly_lime",
       "size": [
         6.0,
         4.0,
@@ -116,62 +105,110 @@
         3.0,
         0.0
       ],
-      "transparency": 0.25,
-      "colour": {
-        "candy_a": "#C1EDB0",
-        "candy_ab": "#C1EDB0",
-        "candy_b": "#C1EDB0",
-        "candy_bb": "#C1EDB0",
-        "candy_c": "#C1EDB0",
-        "candy_cb": "#C1EDB0",
-        "candy_d": "#C1EDB0",
-        "candy_db": "#C1EDB0",
-        "candy_e": "#C1EDB0",
-        "candy_eb": "#C1EDB0"
-      }
+      "colour": null
     }
   ],
-  "geometryHash": "71839bafdaf486e9",
-  "textureHash": {
-    "candy_a": "786b6dc3593e3349",
-    "candy_ab": "786b6dc3593e3349",
-    "candy_b": "cbdc14efe40fc140",
-    "candy_bb": "cbdc14efe40fc140",
-    "candy_c": "76078e5bfb9161f7",
-    "candy_cb": "76078e5bfb9161f7",
-    "candy_d": "829d9df173c15ac6",
-    "candy_db": "829d9df173c15ac6",
-    "candy_e": "6e288012007852c4",
-    "candy_eb": "6e288012007852c4"
-  },
+  "collision": [
+    {
+      "c": [
+        -0.5,
+        1.0,
+        -0.5
+      ],
+      "s": [
+        6.0,
+        2.0,
+        6.0
+      ]
+    },
+    {
+      "c": [
+        0.5,
+        1.0,
+        3.0
+      ],
+      "s": [
+        4.0,
+        2.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        3.0,
+        1.0,
+        0.5
+      ],
+      "s": [
+        1.0,
+        2.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        -0.5,
+        3.0,
+        0.5
+      ],
+      "s": [
+        6.0,
+        2.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        0.5,
+        3.0,
+        -2.5
+      ],
+      "s": [
+        4.0,
+        2.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        0.5,
+        5.0,
+        0.5
+      ],
+      "s": [
+        4.0,
+        2.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        -0.5,
+        7.0,
+        -0.5
+      ],
+      "s": [
+        2.0,
+        2.0,
+        2.0
+      ]
+    }
+  ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
+  "geometryHash": "523a9b190ecbf032",
+  "glbHash": "ea34cad6f8e6bb1c",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/C_JellyCube_M_B.glb",
-    "texture:candy_a": "assets/kit/textures/C_JellyCube_M_B__candy_a.png",
-    "preview:candy_a": "assets/kit/previews/C_JellyCube_M_B__candy_a.png",
-    "texture:candy_ab": "assets/kit/textures/C_JellyCube_M_B__candy_ab.png",
-    "preview:candy_ab": "assets/kit/previews/C_JellyCube_M_B__candy_ab.png",
-    "texture:candy_b": "assets/kit/textures/C_JellyCube_M_B__candy_b.png",
-    "preview:candy_b": "assets/kit/previews/C_JellyCube_M_B__candy_b.png",
-    "texture:candy_bb": "assets/kit/textures/C_JellyCube_M_B__candy_bb.png",
-    "preview:candy_bb": "assets/kit/previews/C_JellyCube_M_B__candy_bb.png",
-    "texture:candy_c": "assets/kit/textures/C_JellyCube_M_B__candy_c.png",
-    "preview:candy_c": "assets/kit/previews/C_JellyCube_M_B__candy_c.png",
-    "texture:candy_cb": "assets/kit/textures/C_JellyCube_M_B__candy_cb.png",
-    "preview:candy_cb": "assets/kit/previews/C_JellyCube_M_B__candy_cb.png",
-    "texture:candy_d": "assets/kit/textures/C_JellyCube_M_B__candy_d.png",
-    "preview:candy_d": "assets/kit/previews/C_JellyCube_M_B__candy_d.png",
-    "texture:candy_db": "assets/kit/textures/C_JellyCube_M_B__candy_db.png",
-    "preview:candy_db": "assets/kit/previews/C_JellyCube_M_B__candy_db.png",
-    "texture:candy_e": "assets/kit/textures/C_JellyCube_M_B__candy_e.png",
-    "preview:candy_e": "assets/kit/previews/C_JellyCube_M_B__candy_e.png",
-    "texture:candy_eb": "assets/kit/textures/C_JellyCube_M_B__candy_eb.png",
-    "preview:candy_eb": "assets/kit/previews/C_JellyCube_M_B__candy_eb.png"
+    "glb": "assets/kit/meshes/C_JellyCube_M_B.glb"
   },
   "timings": {
-    "build": 0.007,
-    "mesh": 0.002,
-    "bake": 0.216,
-    "render": 10.786
+    "build": 0.001,
+    "mesh": 0.003,
+    "bake": 0.0,
+    "render": 0.0
   },
   "roblox": {
     "model": null,

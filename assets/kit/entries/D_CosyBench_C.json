@@ -1,8 +1,15 @@
 {
   "name": "D_CosyBench_C",
-  "def": "tools/voxel/defs/D_CosyBench.py",
+  "kitId": "D_CosyBench_C",
+  "def": "tools/voxel/defs/decor/D_CosyBench.py",
   "variant": "C",
+  "group": "decor",
   "category": "prop",
+  "example": false,
+  "tier": "S",
+  "texture": "shared",
+  "textureReason": "default",
+  "sharedTris": 964,
   "tags": [
     "decor",
     "bench",
@@ -10,6 +17,7 @@
     "seat",
     "solid"
   ],
+  "solid": true,
   "island": "any",
   "palettes": [
     "meadow_a",
@@ -24,6 +32,7 @@
     18,
     10
   ],
+  "span": 24,
   "footprintStuds": [
     12.0,
     9.0,
@@ -41,13 +50,30 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 636,
+  "tris": 964,
   "budget": 2000,
   "overBudget": false,
   "voxelCount": 960,
+  "roles": [
+    "accent2",
+    "bark",
+    "bark.light",
+    "bark.shade",
+    "cloth",
+    "cloth2",
+    "flower_a",
+    "gold",
+    "leaf",
+    "leaf.light",
+    "leaf.shade",
+    "soil",
+    "wood",
+    "wood.light",
+    "wood.shade"
+  ],
   "atlas": {
-    "width": 256,
-    "height": 256,
+    "width": 1024,
+    "height": 1024,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -55,7 +81,9 @@
       "name": "D_CosyBench_C",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 636,
+      "tris": 964,
+      "transparency": 0.0,
+      "role": null,
       "size": [
         11.0,
         6.5,
@@ -66,36 +94,158 @@
         3.25,
         0.25
       ],
-      "transparency": 0.0,
       "colour": null
     }
   ],
-  "geometryHash": "f519e58762cf92be",
-  "textureHash": {
-    "meadow_a": "6bd68434e80327b1",
-    "candy_a": "427d4383ed6dd794",
-    "crystal_a": "d7588778ded68dcb",
-    "storm_a": "e9fa89d087803b82",
-    "hub": "c81042a0a61fc963"
-  },
+  "collision": [
+    {
+      "c": [
+        0.0,
+        1.0,
+        1.5
+      ],
+      "s": [
+        12.0,
+        2.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        -4.0,
+        2.5,
+        -0.5
+      ],
+      "s": [
+        2.0,
+        5.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        4.0,
+        2.5,
+        -0.5
+      ],
+      "s": [
+        2.0,
+        5.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        2.5,
+        1.5
+      ],
+      "s": [
+        10.0,
+        1.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        -1.0,
+        4.0,
+        1.0
+      ],
+      "s": [
+        8.0,
+        2.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        4.0,
+        -0.5
+      ],
+      "s": [
+        6.0,
+        2.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        3.5,
+        4.5,
+        1.0
+      ],
+      "s": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        -4.0,
+        5.5,
+        1.0
+      ],
+      "s": [
+        2.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        -0.5,
+        5.5,
+        -0.5
+      ],
+      "s": [
+        3.0,
+        1.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        -0.5,
+        5.5,
+        1.0
+      ],
+      "s": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        1.5,
+        5.5,
+        1.0
+      ],
+      "s": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    }
+  ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
+  "geometryHash": "048fa1d7fb8b2d6c",
+  "glbHash": "da757f4bfeeef817",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/D_CosyBench_C.glb",
-    "texture:meadow_a": "assets/kit/textures/D_CosyBench_C__meadow_a.png",
-    "preview:meadow_a": "assets/kit/previews/D_CosyBench_C__meadow_a.png",
-    "texture:candy_a": "assets/kit/textures/D_CosyBench_C__candy_a.png",
-    "preview:candy_a": "assets/kit/previews/D_CosyBench_C__candy_a.png",
-    "texture:crystal_a": "assets/kit/textures/D_CosyBench_C__crystal_a.png",
-    "preview:crystal_a": "assets/kit/previews/D_CosyBench_C__crystal_a.png",
-    "texture:storm_a": "assets/kit/textures/D_CosyBench_C__storm_a.png",
-    "preview:storm_a": "assets/kit/previews/D_CosyBench_C__storm_a.png",
-    "texture:hub": "assets/kit/textures/D_CosyBench_C__hub.png",
-    "preview:hub": "assets/kit/previews/D_CosyBench_C__hub.png"
+    "glb": "assets/kit/meshes/D_CosyBench_C.glb"
   },
   "timings": {
-    "build": 0.002,
-    "mesh": 0.002,
-    "bake": 1.038,
-    "render": 5.104
+    "build": 0.001,
+    "mesh": 0.001,
+    "bake": 0.0,
+    "render": 0.0
   },
   "roblox": {
     "model": null,

@@ -1,12 +1,20 @@
 {
   "name": "N_Stump_C",
+  "kitId": "N_Stump_C",
   "def": "tools/voxel/defs/nature/N_Stump.py",
   "variant": "C",
+  "group": "nature",
   "category": "foliage",
+  "example": false,
+  "tier": "F",
+  "texture": "unique",
+  "textureReason": "over budget with the area atlas",
+  "sharedTris": 554,
   "tags": [
     "decor",
     "solid"
   ],
+  "solid": true,
   "island": "any",
   "palettes": [
     "meadow",
@@ -19,6 +27,7 @@
     12,
     16
   ],
+  "span": 16,
   "footprintStuds": [
     4.0,
     3.0,
@@ -40,6 +49,13 @@
   "budget": 450,
   "overBudget": false,
   "voxelCount": 1840,
+  "roles": [
+    "bark",
+    "bark.shade",
+    "leaf",
+    "wood",
+    "wood.light"
+  ],
   "atlas": {
     "width": 256,
     "height": 128,
@@ -51,6 +67,8 @@
       "material": "SmoothPlastic",
       "textured": true,
       "tris": 176,
+      "transparency": 0.0,
+      "role": null,
       "size": [
         4.0,
         3.0,
@@ -61,34 +79,84 @@
         1.5,
         0.0
       ],
-      "transparency": 0.0,
       "colour": null
     }
   ],
+  "collision": [
+    {
+      "c": [
+        0.0,
+        0.5,
+        0.0
+      ],
+      "s": [
+        4.0,
+        1.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        2.0,
+        0.0
+      ],
+      "s": [
+        4.0,
+        2.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        2.0,
+        -1.5
+      ],
+      "s": [
+        2.0,
+        2.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        2.0,
+        1.5
+      ],
+      "s": [
+        2.0,
+        2.0,
+        1.0
+      ]
+    }
+  ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
   "geometryHash": "fa70e66d077866c6",
+  "glbHash": "d5af6d71f80bb947",
   "textureHash": {
     "meadow": "4391b0be91f6c1f1",
     "meadow_d": "56c73a98cca9e518",
     "candy": "39b38bfd50a4bb95"
   },
+  "spec": {},
+  "sockets": null,
   "files": {
     "glb": "assets/kit/meshes/N_Stump_C.glb",
     "texture:meadow": "assets/kit/textures/N_Stump_C__meadow.png",
-    "preview:meadow": "assets/kit/previews/N_Stump_C__meadow.png",
     "texture:meadow_d": "assets/kit/textures/N_Stump_C__meadow_d.png",
-    "preview:meadow_d": "assets/kit/previews/N_Stump_C__meadow_d.png",
-    "texture:candy": "assets/kit/textures/N_Stump_C__candy.png",
-    "preview:candy": "assets/kit/previews/N_Stump_C__candy.png"
+    "texture:candy": "assets/kit/textures/N_Stump_C__candy.png"
   },
   "timings": {
     "build": 0.001,
-    "mesh": 0.001,
-    "bake": 0.064,
-    "render": 1.539
+    "mesh": 0.002,
+    "bake": 0.037,
+    "render": 0.0
   },
   "roblox": {
     "model": null,
     "textures": {}
-  },
-  "spec": {}
+  }
 }

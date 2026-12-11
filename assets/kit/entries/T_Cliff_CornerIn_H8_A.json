@@ -8,6 +8,8 @@
   "example": false,
   "tier": "S",
   "texture": "unique",
+  "textureReason": "over budget with the area atlas",
+  "sharedTris": 1872,
   "tags": [
     "terrain",
     "cliff-corner",
@@ -199,6 +201,8 @@
       ]
     }
   ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
   "geometryHash": "57888e87768d9a9a",
   "glbHash": "26e9023e91fe666e",
   "textureHash": {
@@ -217,9 +221,9 @@
     "texture:storm": "assets/kit/textures/T_Cliff_CornerIn_H8_A__storm.png"
   },
   "timings": {
-    "build": 0.009,
-    "mesh": 0.002,
-    "bake": 0.125,
+    "build": 0.004,
+    "mesh": 0.005,
+    "bake": 0.023,
     "render": 0.0
   },
   "roblox": {

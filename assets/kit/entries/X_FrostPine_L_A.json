@@ -1,14 +1,22 @@
 {
   "name": "X_FrostPine_L_A",
+  "kitId": "X_FrostPine_L_A",
   "def": "tools/voxel/defs/crystal/X_FrostPine_L.py",
   "variant": "A",
+  "group": "crystal",
   "category": "foliage",
+  "example": false,
+  "tier": "S",
+  "texture": "unique",
+  "textureReason": "over budget with the area atlas",
+  "sharedTris": 6820,
   "tags": [
     "tree",
     "crystal",
     "decor",
     "solid-trunk"
   ],
+  "solid": true,
   "island": "crystal",
   "palettes": [
     "crystal_a",
@@ -28,6 +36,7 @@
     62,
     32
   ],
+  "span": 62,
   "footprintStuds": [
     16.0,
     31.0,
@@ -49,6 +58,15 @@
   "budget": 3000,
   "overBudget": false,
   "voxelCount": 11308,
+  "roles": [
+    "bark",
+    "bark.shade",
+    "grass",
+    "grass.light",
+    "leaf",
+    "leaf.shade",
+    "wood"
+  ],
   "atlas": {
     "width": 512,
     "height": 512,
@@ -60,6 +78,8 @@
       "material": "SmoothPlastic",
       "textured": true,
       "tris": 2492,
+      "transparency": 0.0,
+      "role": null,
       "size": [
         15.0,
         31.0,
@@ -70,11 +90,63 @@
         15.5,
         0.0
       ],
-      "transparency": 0.0,
       "colour": null
     }
   ],
+  "collision": [
+    {
+      "c": [
+        0.0,
+        6.0,
+        0.0
+      ],
+      "s": [
+        16.0,
+        4.0,
+        8.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        6.0,
+        -6.0
+      ],
+      "s": [
+        8.0,
+        4.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        6.0,
+        6.0
+      ],
+      "s": [
+        8.0,
+        4.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        16.0,
+        0.0
+      ],
+      "s": [
+        8.0,
+        16.0,
+        8.0
+      ]
+    }
+  ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
   "geometryHash": "e532cfdb3afa9b08",
+  "glbHash": "2cf1407715e7c6d0",
   "textureHash": {
     "crystal_a": "4e0805687df02258",
     "crystal_ab": "0a8a6a054bb1094f",
@@ -87,34 +159,26 @@
     "crystal_e": "bc225aae5e3ef7a7",
     "crystal_eb": "1a7e9b4ba74c2f68"
   },
+  "spec": {},
+  "sockets": null,
   "files": {
     "glb": "assets/kit/meshes/X_FrostPine_L_A.glb",
     "texture:crystal_a": "assets/kit/textures/X_FrostPine_L_A__crystal_a.png",
-    "preview:crystal_a": "assets/kit/previews/X_FrostPine_L_A__crystal_a.png",
     "texture:crystal_ab": "assets/kit/textures/X_FrostPine_L_A__crystal_ab.png",
-    "preview:crystal_ab": "assets/kit/previews/X_FrostPine_L_A__crystal_ab.png",
     "texture:crystal_b": "assets/kit/textures/X_FrostPine_L_A__crystal_b.png",
-    "preview:crystal_b": "assets/kit/previews/X_FrostPine_L_A__crystal_b.png",
     "texture:crystal_bb": "assets/kit/textures/X_FrostPine_L_A__crystal_bb.png",
-    "preview:crystal_bb": "assets/kit/previews/X_FrostPine_L_A__crystal_bb.png",
     "texture:crystal_c": "assets/kit/textures/X_FrostPine_L_A__crystal_c.png",
-    "preview:crystal_c": "assets/kit/previews/X_FrostPine_L_A__crystal_c.png",
     "texture:crystal_cb": "assets/kit/textures/X_FrostPine_L_A__crystal_cb.png",
-    "preview:crystal_cb": "assets/kit/previews/X_FrostPine_L_A__crystal_cb.png",
     "texture:crystal_d": "assets/kit/textures/X_FrostPine_L_A__crystal_d.png",
-    "preview:crystal_d": "assets/kit/previews/X_FrostPine_L_A__crystal_d.png",
     "texture:crystal_db": "assets/kit/textures/X_FrostPine_L_A__crystal_db.png",
-    "preview:crystal_db": "assets/kit/previews/X_FrostPine_L_A__crystal_db.png",
     "texture:crystal_e": "assets/kit/textures/X_FrostPine_L_A__crystal_e.png",
-    "preview:crystal_e": "assets/kit/previews/X_FrostPine_L_A__crystal_e.png",
-    "texture:crystal_eb": "assets/kit/textures/X_FrostPine_L_A__crystal_eb.png",
-    "preview:crystal_eb": "assets/kit/previews/X_FrostPine_L_A__crystal_eb.png"
+    "texture:crystal_eb": "assets/kit/textures/X_FrostPine_L_A__crystal_eb.png"
   },
   "timings": {
-    "build": 0.112,
-    "mesh": 0.015,
-    "bake": 1.589,
-    "render": 3.598
+    "build": 0.183,
+    "mesh": 0.045,
+    "bake": 2.065,
+    "render": 0.0
   },
   "roblox": {
     "model": null,

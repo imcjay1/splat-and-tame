@@ -71,11 +71,11 @@ def check(ref, asset, params) -> bool:
     ok = fc == fp == exp
     pals = meta.get("palettes") or meta.get("islands") or ["meadow"]
     pal = palette.load(pals[0])
-    mode = meta.get("texture", "unique")
-    res = mesher.mesh(g, pal, voxel, closed=tuple(meta.get("closed", ())), mode=mode, name=asset)
+    budget = kit.budget_for(asset, meta, ref.group)
+    res, mode, _, _ = kit.mesh_piece(g, meta, asset, pal, voxel, budget)
     atl = mesher.texture(g, res, pal)
     with tempfile.NamedTemporaryFile(suffix=".glb") as f:
-        export.write_glb(f.name, res, pal, atl, asset)
+        export.write_glb(f.name, res, pal, atl, asset, embed=mode == "unique")
         b = open(f.name, "rb").read()
     magic, ver, total = struct.unpack("<III", b[:12])
     jl = struct.unpack("<I", b[12:16])[0]
@@ -87,10 +87,9 @@ def check(ref, asset, params) -> bool:
         same = (g.solid[0] == g.solid[-1]).mean()
         seam = f" x-seam neighbour similarity {same:.0%}"
         ok &= same > 0.97
-    budget = kit.budget_for(asset, meta, ref.group)
     ok &= res.tris <= budget
     print(f"{'PASS' if ok else 'FAIL'} {ref.group:10} {asset:26} {tier} faces {len(exp):6} quads {len(q_c):5} "
-          f"(py {len(q_py)}) tris {res.tris:5}/{budget}{seam}")
+          f"(py {len(q_py)}) tris {res.tris:5}/{budget} {mode}{seam}")
     return ok
 
 
@@ -99,6 +98,8 @@ def main():
     refs = kit.list_defs(include_examples="--examples" in sys.argv)
     fails = 0
     for ref in refs:
+        if "size" not in kit.load_def(ref).META:  # assembly defs (landmarks): built by their group driver
+            continue
         for asset, params in kit.expand(ref):
             if names and ref.group not in names and ref not in names and asset not in names:
                 continue

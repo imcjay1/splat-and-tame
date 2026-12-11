@@ -1,13 +1,21 @@
 {
   "name": "N_Tree_Puff_S_B",
+  "kitId": "N_Tree_Puff_S_B",
   "def": "tools/voxel/defs/nature/N_Tree_Puff_S.py",
   "variant": "B",
+  "group": "nature",
   "category": "foliage",
+  "example": false,
+  "tier": "S",
+  "texture": "shared",
+  "textureReason": "default",
+  "sharedTris": 638,
   "tags": [
     "tree",
     "decor",
     "solid-trunk"
   ],
+  "solid": true,
   "island": "any",
   "palettes": [
     "meadow",
@@ -20,6 +28,7 @@
     24,
     16
   ],
+  "span": 24,
   "footprintStuds": [
     8.0,
     12.0,
@@ -37,13 +46,20 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 380,
+  "tris": 638,
   "budget": 900,
   "overBudget": false,
   "voxelCount": 1732,
+  "roles": [
+    "bark",
+    "bark.shade",
+    "leaf",
+    "leaf.light",
+    "leaf.shade"
+  ],
   "atlas": {
-    "width": 256,
-    "height": 128,
+    "width": 1024,
+    "height": 1024,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -51,7 +67,9 @@
       "name": "N_Tree_Puff_S_B",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 380,
+      "tris": 638,
+      "transparency": 0.0,
+      "role": null,
       "size": [
         8.0,
         11.0,
@@ -62,34 +80,137 @@
         5.5,
         0.0
       ],
-      "transparency": 0.0,
       "colour": null
     }
   ],
-  "geometryHash": "3f75e610498af34b",
-  "textureHash": {
-    "meadow": "5ec78b1267751b42",
-    "meadow_d": "589d184f0d9c02a3",
-    "candy": "dc16f4c9d0eb2c46"
-  },
+  "collision": [
+    {
+      "c": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "s": [
+        4.0,
+        2.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        6.0,
+        0.0
+      ],
+      "s": [
+        8.0,
+        4.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        -1.0,
+        6.0,
+        -3.0
+      ],
+      "s": [
+        2.0,
+        4.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        -1.0,
+        6.0,
+        3.0
+      ],
+      "s": [
+        2.0,
+        4.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        1.0,
+        7.0,
+        -3.0
+      ],
+      "s": [
+        2.0,
+        2.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        1.0,
+        7.0,
+        3.0
+      ],
+      "s": [
+        2.0,
+        2.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        -1.0,
+        9.0,
+        1.0
+      ],
+      "s": [
+        6.0,
+        2.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        9.0,
+        -1.0
+      ],
+      "s": [
+        4.0,
+        2.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        1.0,
+        11.0,
+        -1.0
+      ],
+      "s": [
+        2.0,
+        2.0,
+        2.0
+      ]
+    }
+  ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
+  "geometryHash": "81019dedb351b07c",
+  "glbHash": "7f1154bb3d86d5e2",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/N_Tree_Puff_S_B.glb",
-    "texture:meadow": "assets/kit/textures/N_Tree_Puff_S_B__meadow.png",
-    "preview:meadow": "assets/kit/previews/N_Tree_Puff_S_B__meadow.png",
-    "texture:meadow_d": "assets/kit/textures/N_Tree_Puff_S_B__meadow_d.png",
-    "preview:meadow_d": "assets/kit/previews/N_Tree_Puff_S_B__meadow_d.png",
-    "texture:candy": "assets/kit/textures/N_Tree_Puff_S_B__candy.png",
-    "preview:candy": "assets/kit/previews/N_Tree_Puff_S_B__candy.png"
+    "glb": "assets/kit/meshes/N_Tree_Puff_S_B.glb"
   },
   "timings": {
-    "build": 0.011,
-    "mesh": 0.002,
-    "bake": 0.107,
-    "render": 0.846
+    "build": 0.002,
+    "mesh": 0.001,
+    "bake": 0.0,
+    "render": 0.0
   },
   "roblox": {
     "model": null,
     "textures": {}
-  },
-  "spec": {}
+  }
 }

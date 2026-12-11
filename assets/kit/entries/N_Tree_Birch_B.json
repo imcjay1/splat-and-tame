@@ -1,12 +1,20 @@
 {
   "name": "N_Tree_Birch_B",
+  "kitId": "N_Tree_Birch_B",
   "def": "tools/voxel/defs/nature/N_Tree_Birch.py",
   "variant": "B",
+  "group": "nature",
   "category": "foliage",
+  "example": false,
+  "tier": "S",
+  "texture": "shared",
+  "textureReason": "default",
+  "sharedTris": 904,
   "tags": [
     "tree",
     "solid"
   ],
+  "solid": true,
   "island": "any",
   "palettes": [
     "meadow",
@@ -19,6 +27,7 @@
     46,
     24
   ],
+  "span": 46,
   "footprintStuds": [
     14.0,
     23.0,
@@ -36,13 +45,20 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 556,
+  "tris": 904,
   "budget": 2500,
   "overBudget": false,
   "voxelCount": 1812,
+  "roles": [
+    "bark.dark",
+    "leaf",
+    "leaf.light",
+    "leaf.shade",
+    "trim"
+  ],
   "atlas": {
-    "width": 256,
-    "height": 256,
+    "width": 1024,
+    "height": 1024,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -50,7 +66,9 @@
       "name": "N_Tree_Birch_B",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 556,
+      "tris": 904,
+      "transparency": 0.0,
+      "role": null,
       "size": [
         8.0,
         22.0,
@@ -61,34 +79,173 @@
         11.0,
         0.0
       ],
-      "transparency": 0.0,
       "colour": null
     }
   ],
-  "geometryHash": "c67197aec2c90c72",
-  "textureHash": {
-    "meadow": "3e0e841586959dce",
-    "meadow_d": "6c61efb3bac6816b",
-    "candy": "76ac62e63ad0deef"
-  },
+  "collision": [
+    {
+      "c": [
+        0.0,
+        11.0,
+        1.0
+      ],
+      "s": [
+        2.0,
+        22.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        -2.0,
+        16.0,
+        1.0
+      ],
+      "s": [
+        2.0,
+        8.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        2.0,
+        16.0,
+        -1.0
+      ],
+      "s": [
+        2.0,
+        8.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        -4.0,
+        15.0,
+        1.0
+      ],
+      "s": [
+        2.0,
+        2.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        -1.0,
+        17.0,
+        -1.0
+      ],
+      "s": [
+        4.0,
+        6.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        -2.0,
+        15.0,
+        3.0
+      ],
+      "s": [
+        2.0,
+        2.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        2.0,
+        17.0,
+        1.0
+      ],
+      "s": [
+        2.0,
+        6.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        4.0,
+        15.0,
+        -1.0
+      ],
+      "s": [
+        2.0,
+        2.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        17.0,
+        -3.0
+      ],
+      "s": [
+        2.0,
+        2.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        17.0,
+        3.0
+      ],
+      "s": [
+        2.0,
+        2.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        2.0,
+        19.0,
+        3.0
+      ],
+      "s": [
+        2.0,
+        2.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        21.0,
+        -1.0
+      ],
+      "s": [
+        2.0,
+        2.0,
+        2.0
+      ]
+    }
+  ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
+  "geometryHash": "6eaa1d2f3a14f447",
+  "glbHash": "6a24c7b8c65db345",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/N_Tree_Birch_B.glb",
-    "texture:meadow": "assets/kit/textures/N_Tree_Birch_B__meadow.png",
-    "preview:meadow": "assets/kit/previews/N_Tree_Birch_B__meadow.png",
-    "texture:meadow_d": "assets/kit/textures/N_Tree_Birch_B__meadow_d.png",
-    "preview:meadow_d": "assets/kit/previews/N_Tree_Birch_B__meadow_d.png",
-    "texture:candy": "assets/kit/textures/N_Tree_Birch_B__candy.png",
-    "preview:candy": "assets/kit/previews/N_Tree_Birch_B__candy.png"
+    "glb": "assets/kit/meshes/N_Tree_Birch_B.glb"
   },
   "timings": {
-    "build": 0.052,
-    "mesh": 0.02,
-    "bake": 0.227,
-    "render": 1.541
+    "build": 0.014,
+    "mesh": 0.007,
+    "bake": 0.0,
+    "render": 0.0
   },
   "roblox": {
     "model": null,
     "textures": {}
-  },
-  "spec": {}
+  }
 }

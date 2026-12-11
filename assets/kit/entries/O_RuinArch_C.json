@@ -1,13 +1,21 @@
 {
   "name": "O_RuinArch_C",
+  "kitId": "O_RuinArch_C",
   "def": "tools/voxel/defs/structures/O_RuinArch.py",
   "variant": "C",
+  "group": "structures",
   "category": "gate",
+  "example": false,
+  "tier": "S",
+  "texture": "shared",
+  "textureReason": "default",
+  "sharedTris": 1184,
   "tags": [
     "ruin",
     "decor",
     "solid"
   ],
+  "solid": true,
   "island": "meadow",
   "palettes": [
     "meadow",
@@ -21,6 +29,7 @@
     28,
     8
   ],
+  "span": 28,
   "footprintStuds": [
     12.0,
     14.0,
@@ -38,13 +47,23 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 576,
+  "tris": 1184,
   "budget": 1500,
   "overBudget": false,
   "voxelCount": 808,
+  "roles": [
+    "grass",
+    "grass.light",
+    "grass.shade",
+    "leaf",
+    "leaf.shade",
+    "stone",
+    "stone.light",
+    "stone.shade"
+  ],
   "atlas": {
-    "width": 256,
-    "height": 256,
+    "width": 1024,
+    "height": 1024,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -52,7 +71,9 @@
       "name": "O_RuinArch_C",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 576,
+      "tris": 1184,
+      "transparency": 0.0,
+      "role": null,
       "size": [
         12.0,
         6.0,
@@ -63,33 +84,170 @@
         3.0,
         0.0
       ],
-      "transparency": 0.0,
       "colour": null
     }
   ],
-  "geometryHash": "702c34ff56990e26",
-  "textureHash": {
-    "meadow": "4809aeb67ee5ced5",
-    "candy": "9c8576ac6fe04635",
-    "crystal": "33a1dbf05ac5c1a1",
-    "storm": "57c0d338c43fa596"
-  },
+  "collision": [
+    {
+      "c": [
+        -4.5,
+        2.5,
+        0.0
+      ],
+      "s": [
+        3.0,
+        5.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        -1.5,
+        0.5,
+        0.0
+      ],
+      "s": [
+        3.0,
+        1.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        0.5,
+        -1.5
+      ],
+      "s": [
+        2.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        3.5,
+        0.5,
+        -0.5
+      ],
+      "s": [
+        5.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        1.5,
+        0.5,
+        0.5
+      ],
+      "s": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        4.0,
+        0.5,
+        -1.5
+      ],
+      "s": [
+        4.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        4.5,
+        1.5,
+        1.0
+      ],
+      "s": [
+        3.0,
+        3.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        4.5,
+        2.0,
+        -1.0
+      ],
+      "s": [
+        3.0,
+        2.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        4.0,
+        3.5,
+        0.0
+      ],
+      "s": [
+        2.0,
+        1.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        5.5,
+        3.5,
+        -0.5
+      ],
+      "s": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        -4.0,
+        5.5,
+        -0.5
+      ],
+      "s": [
+        2.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        -4.5,
+        5.5,
+        0.5
+      ],
+      "s": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    }
+  ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
+  "geometryHash": "96631979ca2568f8",
+  "glbHash": "6741b8e2c535a890",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/O_RuinArch_C.glb",
-    "texture:meadow": "assets/kit/textures/O_RuinArch_C__meadow.png",
-    "preview:meadow": "assets/kit/previews/O_RuinArch_C__meadow.png",
-    "texture:candy": "assets/kit/textures/O_RuinArch_C__candy.png",
-    "preview:candy": "assets/kit/previews/O_RuinArch_C__candy.png",
-    "texture:crystal": "assets/kit/textures/O_RuinArch_C__crystal.png",
-    "preview:crystal": "assets/kit/previews/O_RuinArch_C__crystal.png",
-    "texture:storm": "assets/kit/textures/O_RuinArch_C__storm.png",
-    "preview:storm": "assets/kit/previews/O_RuinArch_C__storm.png"
+    "glb": "assets/kit/meshes/O_RuinArch_C.glb"
   },
   "timings": {
-    "build": 0.011,
-    "mesh": 0.002,
-    "bake": 0.218,
-    "render": 1.934
+    "build": 0.013,
+    "mesh": 0.001,
+    "bake": 0.0,
+    "render": 0.0
   },
   "roblox": {
     "model": null,

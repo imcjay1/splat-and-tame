@@ -7,7 +7,9 @@
   "category": "cliff",
   "example": false,
   "tier": "S",
-  "texture": "unique",
+  "texture": "shared",
+  "textureReason": "default",
+  "sharedTris": 452,
   "tags": [
     "terrain",
     "cliff",
@@ -19,7 +21,10 @@
     "meadow",
     "candy",
     "crystal",
-    "storm"
+    "storm",
+    "crystal_ab",
+    "storm_c",
+    "storm_d"
   ],
   "voxelSize": 0.5,
   "voxels": [
@@ -49,7 +54,7 @@
     "-x",
     "+z"
   ],
-  "tris": 46,
+  "tris": 452,
   "budget": 500,
   "overBudget": false,
   "voxelCount": 1656,
@@ -65,8 +70,8 @@
     "stone.light"
   ],
   "atlas": {
-    "width": 256,
-    "height": 256,
+    "width": 1024,
+    "height": 1024,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -74,7 +79,7 @@
       "name": "T_Terrace_Edge_Straight_A",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 46,
+      "tris": 452,
       "transparency": 0.0,
       "role": null,
       "size": [
@@ -164,28 +169,21 @@
       ]
     }
   ],
-  "geometryHash": "a059b849d6c92d44",
-  "glbHash": "97249dbd302ad180",
-  "textureHash": {
-    "meadow": "9ce600589ddf3d2a",
-    "candy": "956a968f2d268bc0",
-    "crystal": "8570dc82982ebb7f",
-    "storm": "9e574865776967c6"
-  },
+  "collisionMode": "kit",
+  "collisionLimit": 12,
+  "geometryHash": "5711cce883653012",
+  "glbHash": "6d69508b564e56e9",
+  "textureHash": {},
   "spec": {},
   "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/T_Terrace_Edge_Straight_A.glb",
-    "texture:meadow": "assets/kit/textures/T_Terrace_Edge_Straight_A__meadow.png",
-    "texture:candy": "assets/kit/textures/T_Terrace_Edge_Straight_A__candy.png",
-    "texture:crystal": "assets/kit/textures/T_Terrace_Edge_Straight_A__crystal.png",
-    "texture:storm": "assets/kit/textures/T_Terrace_Edge_Straight_A__storm.png"
+    "glb": "assets/kit/meshes/T_Terrace_Edge_Straight_A.glb"
   },
   "timings": {
-    "build": 0.011,
-    "mesh": 0.001,
-    "bake": 0.075,
-    "render": 0.057
+    "build": 0.002,
+    "mesh": 0.005,
+    "bake": 0.0,
+    "render": 0.001
   },
   "roblox": {
     "model": null,

@@ -1,12 +1,20 @@
 {
   "name": "B_Bridge_End_A",
+  "kitId": "B_Bridge_End_A",
   "def": "tools/voxel/defs/structures/B_Bridge_End.py",
   "variant": "A",
+  "group": "structures",
   "category": "prop",
+  "example": false,
+  "tier": "S",
+  "texture": "unique",
+  "textureReason": "over budget with the area atlas",
+  "sharedTris": 1394,
   "tags": [
     "bridge",
     "walkable"
   ],
+  "solid": false,
   "island": "meadow",
   "palettes": [
     "meadow",
@@ -18,6 +26,7 @@
     18,
     16
   ],
+  "span": 32,
   "footprintStuds": [
     16.0,
     9.0,
@@ -39,6 +48,22 @@
   "budget": 1100,
   "overBudget": false,
   "voxelCount": 2312,
+  "roles": [
+    "bark",
+    "bark.shade",
+    "glow",
+    "grass.shade",
+    "metal",
+    "path",
+    "path.shade",
+    "stone",
+    "stone.light",
+    "stone.shade",
+    "trim",
+    "wood",
+    "wood.light",
+    "wood.shade"
+  ],
   "atlas": {
     "width": 512,
     "height": 256,
@@ -50,6 +75,8 @@
       "material": "SmoothPlastic",
       "textured": true,
       "tris": 430,
+      "transparency": 0.0,
+      "role": null,
       "size": [
         16.0,
         9.0,
@@ -60,7 +87,6 @@
         4.5,
         0.0
       ],
-      "transparency": 0.0,
       "colour": null
     },
     {
@@ -68,6 +94,8 @@
       "material": "Neon",
       "textured": false,
       "tris": 16,
+      "transparency": 0.0,
+      "role": "glow",
       "size": [
         1.0,
         1.0,
@@ -78,30 +106,49 @@
         7.5,
         0.0
       ],
-      "transparency": 0.0,
       "colour": {
         "meadow": "#FFE9A0",
         "candy": "#8FF0D0"
       }
     }
   ],
-  "geometryHash": "d203f09f93c88900",
+  "collision": [
+    {
+      "c": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "s": [
+        16.0,
+        2.0,
+        8.0
+      ]
+    }
+  ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
+  "geometryHash": "3e2d999f11850908",
+  "glbHash": "320ad84d7e164306",
   "textureHash": {
     "meadow": "26fdcfa5d5ae669b",
     "candy": "cb8f9fa042870059"
   },
+  "spec": {},
+  "sockets": {
+    "deckTopStuds": 2,
+    "mouthFace": "+X"
+  },
   "files": {
     "glb": "assets/kit/meshes/B_Bridge_End_A.glb",
     "texture:meadow": "assets/kit/textures/B_Bridge_End_A__meadow.png",
-    "preview:meadow": "assets/kit/previews/B_Bridge_End_A__meadow.png",
-    "texture:candy": "assets/kit/textures/B_Bridge_End_A__candy.png",
-    "preview:candy": "assets/kit/previews/B_Bridge_End_A__candy.png"
+    "texture:candy": "assets/kit/textures/B_Bridge_End_A__candy.png"
   },
   "timings": {
-    "build": 0.077,
-    "mesh": 0.002,
-    "bake": 0.307,
-    "render": 3.909
+    "build": 0.016,
+    "mesh": 0.021,
+    "bake": 0.115,
+    "render": 0.0
   },
   "roblox": {
     "model": null,

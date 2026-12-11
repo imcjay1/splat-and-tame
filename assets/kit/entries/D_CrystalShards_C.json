@@ -1,21 +1,33 @@
 {
   "name": "D_CrystalShards_C",
-  "def": "tools/voxel/defs/D_CrystalShards.py",
+  "kitId": "D_CrystalShards_C",
+  "def": "tools/voxel/defs/decor/D_CrystalShards.py",
   "variant": "C",
+  "group": "decor",
   "category": "prop",
+  "example": false,
+  "tier": "S",
+  "texture": "shared",
+  "textureReason": "default",
+  "sharedTris": 512,
   "tags": [
     "decor",
     "crystal",
     "glow",
     "solid"
   ],
+  "solid": true,
   "island": "any",
   "palettes": [
     "meadow_a",
     "candy_a",
     "crystal_a",
     "storm_a",
-    "hub"
+    "hub",
+    "crystal_b",
+    "crystal_bb",
+    "crystal_d",
+    "crystal_e"
   ],
   "voxelSize": 0.5,
   "voxels": [
@@ -23,6 +35,7 @@
     30,
     16
   ],
+  "span": 30,
   "footprintStuds": [
     8.0,
     15.0,
@@ -40,13 +53,20 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 362,
+  "tris": 512,
   "budget": 2000,
   "overBudget": false,
   "voxelCount": 1060,
+  "roles": [
+    "cloth2",
+    "cloth2.light",
+    "glow",
+    "rock",
+    "rock.light"
+  ],
   "atlas": {
-    "width": 256,
-    "height": 256,
+    "width": 1024,
+    "height": 1024,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -54,7 +74,9 @@
       "name": "D_CrystalShards_C",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 362,
+      "tris": 512,
+      "transparency": 0.0,
+      "role": null,
       "size": [
         7.0,
         15.0,
@@ -65,36 +87,86 @@
         7.5,
         0.0
       ],
-      "transparency": 0.0,
       "colour": null
     }
   ],
-  "geometryHash": "5791bd1f02bd7b9d",
-  "textureHash": {
-    "meadow_a": "08e4556a32b24b2b",
-    "candy_a": "4fb3cd1f1b37ac81",
-    "crystal_a": "28701a8aac049882",
-    "storm_a": "6885fc28ade306df",
-    "hub": "a236deb7f57cbf46"
-  },
+  "collision": [
+    {
+      "c": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "s": [
+        8.0,
+        2.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        -2.0,
+        4.0,
+        0.0
+      ],
+      "s": [
+        4.0,
+        4.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        2.0,
+        4.0,
+        1.0
+      ],
+      "s": [
+        4.0,
+        4.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        -2.0,
+        7.0,
+        1.0
+      ],
+      "s": [
+        4.0,
+        2.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        -1.0,
+        7.0,
+        -1.0
+      ],
+      "s": [
+        2.0,
+        2.0,
+        2.0
+      ]
+    }
+  ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
+  "geometryHash": "b129d37d9e170bf7",
+  "glbHash": "41113be28cb70e06",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/D_CrystalShards_C.glb",
-    "texture:meadow_a": "assets/kit/textures/D_CrystalShards_C__meadow_a.png",
-    "preview:meadow_a": "assets/kit/previews/D_CrystalShards_C__meadow_a.png",
-    "texture:candy_a": "assets/kit/textures/D_CrystalShards_C__candy_a.png",
-    "preview:candy_a": "assets/kit/previews/D_CrystalShards_C__candy_a.png",
-    "texture:crystal_a": "assets/kit/textures/D_CrystalShards_C__crystal_a.png",
-    "preview:crystal_a": "assets/kit/previews/D_CrystalShards_C__crystal_a.png",
-    "texture:storm_a": "assets/kit/textures/D_CrystalShards_C__storm_a.png",
-    "preview:storm_a": "assets/kit/previews/D_CrystalShards_C__storm_a.png",
-    "texture:hub": "assets/kit/textures/D_CrystalShards_C__hub.png",
-    "preview:hub": "assets/kit/previews/D_CrystalShards_C__hub.png"
+    "glb": "assets/kit/meshes/D_CrystalShards_C.glb"
   },
   "timings": {
-    "build": 0.017,
-    "mesh": 0.02,
-    "bake": 0.555,
-    "render": 2.952
+    "build": 0.001,
+    "mesh": 0.014,
+    "bake": 0.0,
+    "render": 0.0
   },
   "roblox": {
     "model": null,

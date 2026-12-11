@@ -1,13 +1,21 @@
 {
   "name": "D_FlowerPot_A",
-  "def": "tools/voxel/defs/D_FlowerPot.py",
+  "kitId": "D_FlowerPot_A",
+  "def": "tools/voxel/defs/decor/D_FlowerPot.py",
   "variant": "A",
+  "group": "decor",
   "category": "prop",
+  "example": false,
+  "tier": "S",
+  "texture": "shared",
+  "textureReason": "default",
+  "sharedTris": 528,
   "tags": [
     "decor",
     "pot",
     "flowers"
   ],
+  "solid": false,
   "island": "any",
   "palettes": [
     "meadow_a",
@@ -22,6 +30,7 @@
     18,
     12
   ],
+  "span": 18,
   "footprintStuds": [
     6.0,
     9.0,
@@ -39,13 +48,30 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 476,
+  "tris": 528,
   "budget": 2000,
   "overBudget": false,
   "voxelCount": 490,
+  "roles": [
+    "accent",
+    "accent.light",
+    "flower_a",
+    "flower_a.light",
+    "flower_b",
+    "flower_b.light",
+    "leaf",
+    "leaf.light",
+    "leaf.shade",
+    "leaf.shade.light",
+    "leaf.shade.shade",
+    "roof",
+    "roof.light",
+    "roof.shade",
+    "soil.shade"
+  ],
   "atlas": {
-    "width": 256,
-    "height": 128,
+    "width": 1024,
+    "height": 1024,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -53,7 +79,9 @@
       "name": "D_FlowerPot_A",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 476,
+      "tris": 528,
+      "transparency": 0.0,
+      "role": null,
       "size": [
         5.0,
         8.0,
@@ -64,36 +92,170 @@
         4.0,
         0.0
       ],
-      "transparency": 0.0,
       "colour": null
     }
   ],
-  "geometryHash": "688cd548d4b2522d",
-  "textureHash": {
-    "meadow_a": "f05040f2b12befa4",
-    "candy_a": "b283d196e9c7d1ce",
-    "crystal_a": "d2c4169b5243e12b",
-    "storm_a": "8ab3ecd31702008a",
-    "hub": "bd5ac6cd5bb0a34d"
-  },
+  "collision": [
+    {
+      "c": [
+        0.0,
+        2.0,
+        0.0
+      ],
+      "s": [
+        4.0,
+        4.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        2.0,
+        -1.5
+      ],
+      "s": [
+        2.0,
+        4.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        2.0,
+        1.5
+      ],
+      "s": [
+        2.0,
+        4.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        -1.5,
+        3.0,
+        -1.5
+      ],
+      "s": [
+        1.0,
+        2.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        -1.5,
+        3.0,
+        1.5
+      ],
+      "s": [
+        1.0,
+        2.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        1.5,
+        3.0,
+        -1.5
+      ],
+      "s": [
+        1.0,
+        2.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        1.5,
+        3.0,
+        1.5
+      ],
+      "s": [
+        1.0,
+        2.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        -0.5,
+        5.5,
+        -0.5
+      ],
+      "s": [
+        1.0,
+        3.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        0.5,
+        5.0,
+        0.5
+      ],
+      "s": [
+        1.0,
+        2.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        -0.5,
+        5.5,
+        0.5
+      ],
+      "s": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        0.5,
+        5.5,
+        1.5
+      ],
+      "s": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        0.5,
+        7.0,
+        -0.5
+      ],
+      "s": [
+        1.0,
+        2.0,
+        1.0
+      ]
+    }
+  ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
+  "geometryHash": "d32d39ced0db5e88",
+  "glbHash": "ff69b8279081e6fc",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/D_FlowerPot_A.glb",
-    "texture:meadow_a": "assets/kit/textures/D_FlowerPot_A__meadow_a.png",
-    "preview:meadow_a": "assets/kit/previews/D_FlowerPot_A__meadow_a.png",
-    "texture:candy_a": "assets/kit/textures/D_FlowerPot_A__candy_a.png",
-    "preview:candy_a": "assets/kit/previews/D_FlowerPot_A__candy_a.png",
-    "texture:crystal_a": "assets/kit/textures/D_FlowerPot_A__crystal_a.png",
-    "preview:crystal_a": "assets/kit/previews/D_FlowerPot_A__crystal_a.png",
-    "texture:storm_a": "assets/kit/textures/D_FlowerPot_A__storm_a.png",
-    "preview:storm_a": "assets/kit/previews/D_FlowerPot_A__storm_a.png",
-    "texture:hub": "assets/kit/textures/D_FlowerPot_A__hub.png",
-    "preview:hub": "assets/kit/previews/D_FlowerPot_A__hub.png"
+    "glb": "assets/kit/meshes/D_FlowerPot_A.glb"
   },
   "timings": {
-    "build": 0.001,
+    "build": 0.004,
     "mesh": 0.001,
-    "bake": 0.505,
-    "render": 4.044
+    "bake": 0.0,
+    "render": 0.0
   },
   "roblox": {
     "model": null,

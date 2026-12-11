@@ -33,10 +33,27 @@
       },
       "WorldTools": {
         "$path": "tools/studio/world"
+      },
+      "Kit": {
+        "$className": "Folder",
+        "KitLoader": {
+          "$path": "tools/voxel/studio/KitLoader.luau"
+        },
+        "BuildStages": {
+          "$path": "tools/studio/BuildStages.luau"
+        },
+        "Manifest": {
+          "$path": "assets/kit/Manifest.luau"
+        },
+        "Assemblies": {
+          "$path": "assets/kit/assemblies"
+        }
       }
     }
   },
   "globIgnorePaths": [
-    "assets/world/*.md"
+    "assets/world/*.md",
+    "assets/world/**/*.md",
+    "assets/world/**/*.png"
   ]
 }

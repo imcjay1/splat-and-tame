@@ -7,7 +7,9 @@
   "category": "rock",
   "example": false,
   "tier": "S",
-  "texture": "unique",
+  "texture": "shared",
+  "textureReason": "default",
+  "sharedTris": 594,
   "tags": [
     "terrain",
     "islet",
@@ -46,7 +48,7 @@
   ],
   "groundY": 8.0,
   "closedSides": [],
-  "tris": 216,
+  "tris": 594,
   "budget": 700,
   "overBudget": false,
   "voxelCount": 2188,
@@ -60,8 +62,8 @@
     "soil.shade"
   ],
   "atlas": {
-    "width": 256,
-    "height": 256,
+    "width": 1024,
+    "height": 1024,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -69,7 +71,7 @@
       "name": "T_Islet_Step_S_C",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 216,
+      "tris": 594,
       "transparency": 0.0,
       "role": null,
       "size": [
@@ -99,27 +101,20 @@
       ]
     }
   ],
-  "geometryHash": "f634a1ec9b7d3f96",
-  "glbHash": "ad192153f7925ee6",
-  "textureHash": {
-    "meadow": "6eb6a27e527b4755",
-    "candy": "676e74fe0413a576",
-    "crystal": "f846a531671c2151",
-    "storm": "c1274fd8678072cf"
-  },
+  "collisionMode": "kit",
+  "collisionLimit": 12,
+  "geometryHash": "364800d1f057fd50",
+  "glbHash": "0d439889b45c1b6f",
+  "textureHash": {},
   "spec": {},
   "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/T_Islet_Step_S_C.glb",
-    "texture:meadow": "assets/kit/textures/T_Islet_Step_S_C__meadow.png",
-    "texture:candy": "assets/kit/textures/T_Islet_Step_S_C__candy.png",
-    "texture:crystal": "assets/kit/textures/T_Islet_Step_S_C__crystal.png",
-    "texture:storm": "assets/kit/textures/T_Islet_Step_S_C__storm.png"
+    "glb": "assets/kit/meshes/T_Islet_Step_S_C.glb"
   },
   "timings": {
     "build": 0.002,
-    "mesh": 0.01,
-    "bake": 0.138,
+    "mesh": 0.001,
+    "bake": 0.0,
     "render": 0.0
   },
   "roblox": {

@@ -1,13 +1,21 @@
 {
   "name": "P_PlotBorder_B",
+  "kitId": "P_PlotBorder_B",
   "def": "tools/voxel/defs/hub/P_PlotBorder.py",
   "variant": "B",
+  "group": "hub",
   "category": "fence",
+  "example": false,
+  "tier": "S",
+  "texture": "shared",
+  "textureReason": "default",
+  "sharedTris": 258,
   "tags": [
     "plot",
     "border",
     "solid"
   ],
+  "solid": true,
   "island": "meadow",
   "palettes": [
     "meadow",
@@ -19,6 +27,7 @@
     14,
     6
   ],
+  "span": 14,
   "footprintStuds": [
     3.0,
     7.0,
@@ -36,13 +45,20 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 96,
+  "tris": 258,
   "budget": 300,
   "overBudget": false,
   "voxelCount": 332,
+  "roles": [
+    "bark",
+    "glow",
+    "stone",
+    "stone.light",
+    "stone.shade"
+  ],
   "atlas": {
-    "width": 128,
-    "height": 128,
+    "width": 1024,
+    "height": 1024,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -50,7 +66,9 @@
       "name": "P_PlotBorder_B",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 88,
+      "tris": 250,
+      "transparency": 0.0,
+      "role": null,
       "size": [
         3.0,
         7.0,
@@ -61,7 +79,6 @@
         3.5,
         0.0
       ],
-      "transparency": 0.0,
       "colour": null
     },
     {
@@ -69,6 +86,8 @@
       "material": "Neon",
       "textured": false,
       "tris": 8,
+      "transparency": 0.0,
+      "role": "glow",
       "size": [
         1.0,
         1.0,
@@ -79,30 +98,53 @@
         5.5,
         0.0
       ],
-      "transparency": 0.0,
       "colour": {
         "meadow": "#FFE9A0",
         "candy": "#8FF0D0"
       }
     }
   ],
-  "geometryHash": "beecc382ef02178f",
-  "textureHash": {
-    "meadow": "8599ac17190c11ff",
-    "candy": "c990ab661f0d4a8d"
-  },
+  "collision": [
+    {
+      "c": [
+        0.0,
+        2.5,
+        0.0
+      ],
+      "s": [
+        3.0,
+        5.0,
+        3.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        6.0,
+        0.0
+      ],
+      "s": [
+        1.0,
+        2.0,
+        1.0
+      ]
+    }
+  ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
+  "geometryHash": "e6c306d71446b752",
+  "glbHash": "64bd56d03d86de73",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/P_PlotBorder_B.glb",
-    "texture:meadow": "assets/kit/textures/P_PlotBorder_B__meadow.png",
-    "preview:meadow": "assets/kit/previews/P_PlotBorder_B__meadow.png",
-    "texture:candy": "assets/kit/textures/P_PlotBorder_B__candy.png",
-    "preview:candy": "assets/kit/previews/P_PlotBorder_B__candy.png"
+    "glb": "assets/kit/meshes/P_PlotBorder_B.glb"
   },
   "timings": {
     "build": 0.001,
     "mesh": 0.001,
-    "bake": 0.083,
-    "render": 2.171
+    "bake": 0.0,
+    "render": 0.0
   },
   "roblox": {
     "model": null,

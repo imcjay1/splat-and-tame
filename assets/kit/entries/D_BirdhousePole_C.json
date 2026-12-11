@@ -1,13 +1,21 @@
 {
   "name": "D_BirdhousePole_C",
-  "def": "tools/voxel/defs/D_BirdhousePole.py",
+  "kitId": "D_BirdhousePole_C",
+  "def": "tools/voxel/defs/decor/D_BirdhousePole.py",
   "variant": "C",
+  "group": "decor",
   "category": "prop",
+  "example": false,
+  "tier": "S",
+  "texture": "shared",
+  "textureReason": "default",
+  "sharedTris": 314,
   "tags": [
     "decor",
     "birdhouse",
     "pole"
   ],
+  "solid": false,
   "island": "any",
   "palettes": [
     "meadow_a",
@@ -22,6 +30,7 @@
     18,
     16
   ],
+  "span": 24,
   "footprintStuds": [
     12.0,
     9.0,
@@ -39,13 +48,26 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 260,
+  "tris": 314,
   "budget": 2000,
   "overBudget": false,
   "voxelCount": 434,
+  "roles": [
+    "accent2",
+    "bark",
+    "bark.light",
+    "cloth2",
+    "flower_a",
+    "ink",
+    "roof",
+    "roof.light",
+    "soil",
+    "wood",
+    "wood.shade"
+  ],
   "atlas": {
-    "width": 256,
-    "height": 128,
+    "width": 1024,
+    "height": 1024,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -53,7 +75,9 @@
       "name": "D_BirdhousePole_C",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 260,
+      "tris": 314,
+      "transparency": 0.0,
+      "role": null,
       "size": [
         9.0,
         9.0,
@@ -64,36 +88,158 @@
         4.5,
         0.25
       ],
-      "transparency": 0.0,
       "colour": null
     }
   ],
-  "geometryHash": "235a1195612a448f",
-  "textureHash": {
-    "meadow_a": "d7ca4e31f43c8e11",
-    "candy_a": "2de5f269efcdd155",
-    "crystal_a": "c7135e1f4153e359",
-    "storm_a": "8259db60f9c3b371",
-    "hub": "babe743ba77c4316"
-  },
+  "collision": [
+    {
+      "c": [
+        -2.0,
+        0.5,
+        0.5
+      ],
+      "s": [
+        4.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        -2.0,
+        0.5,
+        -0.5
+      ],
+      "s": [
+        2.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        -2.0,
+        0.5,
+        1.5
+      ],
+      "s": [
+        2.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        -4.0,
+        4.0,
+        0.5
+      ],
+      "s": [
+        2.0,
+        6.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        4.0,
+        4.0,
+        0.5
+      ],
+      "s": [
+        2.0,
+        6.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        6.5,
+        0.5
+      ],
+      "s": [
+        6.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        2.0,
+        7.5,
+        -0.5
+      ],
+      "s": [
+        2.0,
+        3.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        2.0,
+        7.5,
+        1.5
+      ],
+      "s": [
+        2.0,
+        3.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        -2.0,
+        8.0,
+        0.5
+      ],
+      "s": [
+        2.0,
+        2.0,
+        3.0
+      ]
+    },
+    {
+      "c": [
+        2.5,
+        7.5,
+        0.5
+      ],
+      "s": [
+        3.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        2.0,
+        8.5,
+        0.5
+      ],
+      "s": [
+        2.0,
+        1.0,
+        1.0
+      ]
+    }
+  ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
+  "geometryHash": "e3e0537c6b02247e",
+  "glbHash": "797f2e28d849ce06",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/D_BirdhousePole_C.glb",
-    "texture:meadow_a": "assets/kit/textures/D_BirdhousePole_C__meadow_a.png",
-    "preview:meadow_a": "assets/kit/previews/D_BirdhousePole_C__meadow_a.png",
-    "texture:candy_a": "assets/kit/textures/D_BirdhousePole_C__candy_a.png",
-    "preview:candy_a": "assets/kit/previews/D_BirdhousePole_C__candy_a.png",
-    "texture:crystal_a": "assets/kit/textures/D_BirdhousePole_C__crystal_a.png",
-    "preview:crystal_a": "assets/kit/previews/D_BirdhousePole_C__crystal_a.png",
-    "texture:storm_a": "assets/kit/textures/D_BirdhousePole_C__storm_a.png",
-    "preview:storm_a": "assets/kit/previews/D_BirdhousePole_C__storm_a.png",
-    "texture:hub": "assets/kit/textures/D_BirdhousePole_C__hub.png",
-    "preview:hub": "assets/kit/previews/D_BirdhousePole_C__hub.png"
+    "glb": "assets/kit/meshes/D_BirdhousePole_C.glb"
   },
   "timings": {
-    "build": 0.001,
-    "mesh": 0.011,
-    "bake": 0.342,
-    "render": 2.332
+    "build": 0.004,
+    "mesh": 0.004,
+    "bake": 0.0,
+    "render": 0.0
   },
   "roblox": {
     "model": null,

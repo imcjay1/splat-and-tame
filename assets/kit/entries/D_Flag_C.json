@@ -1,12 +1,20 @@
 {
   "name": "D_Flag_C",
-  "def": "tools/voxel/defs/D_Flag.py",
+  "kitId": "D_Flag_C",
+  "def": "tools/voxel/defs/decor/D_Flag.py",
   "variant": "C",
+  "group": "decor",
   "category": "prop",
+  "example": false,
+  "tier": "S",
+  "texture": "shared",
+  "textureReason": "default",
+  "sharedTris": 276,
   "tags": [
     "decor",
     "flag"
   ],
+  "solid": false,
   "island": "any",
   "palettes": [
     "meadow_a",
@@ -21,6 +29,7 @@
     19,
     6
   ],
+  "span": 20,
   "footprintStuds": [
     10.0,
     9.5,
@@ -38,13 +47,26 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 104,
+  "tris": 276,
   "budget": 2000,
   "overBudget": false,
   "voxelCount": 282,
+  "roles": [
+    "bark",
+    "bark.light",
+    "cloth",
+    "cloth.light",
+    "flower_a",
+    "flower_a.light",
+    "gold",
+    "gold.light",
+    "stone",
+    "stone.light",
+    "stone.shade"
+  ],
   "atlas": {
-    "width": 256,
-    "height": 128,
+    "width": 1024,
+    "height": 1024,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -52,7 +74,9 @@
       "name": "D_Flag_C",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 104,
+      "tris": 276,
+      "transparency": 0.0,
+      "role": null,
       "size": [
         8.5,
         9.5,
@@ -63,36 +87,110 @@
         4.75,
         0.0
       ],
-      "transparency": 0.0,
       "colour": null
     }
   ],
-  "geometryHash": "edc151cacbbea4b5",
-  "textureHash": {
-    "meadow_a": "30ee9b456c4c85c2",
-    "candy_a": "3a3540c487a67ee9",
-    "crystal_a": "ec6cdad593a4144f",
-    "storm_a": "1f72a3d25510f64d",
-    "hub": "51902a166f3633c2"
-  },
+  "collision": [
+    {
+      "c": [
+        -3.5,
+        0.5,
+        0.0
+      ],
+      "s": [
+        3.0,
+        1.0,
+        3.0
+      ]
+    },
+    {
+      "c": [
+        -3.5,
+        5.0,
+        0.0
+      ],
+      "s": [
+        1.0,
+        8.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        6.0,
+        0.0
+      ],
+      "s": [
+        6.0,
+        4.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        -4.5,
+        8.5,
+        0.0
+      ],
+      "s": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        -3.5,
+        8.5,
+        -1.0
+      ],
+      "s": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        -3.5,
+        8.5,
+        1.0
+      ],
+      "s": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        -2.5,
+        8.5,
+        0.0
+      ],
+      "s": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    }
+  ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
+  "geometryHash": "523dc74a8c7043d0",
+  "glbHash": "080386abae006fd0",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/D_Flag_C.glb",
-    "texture:meadow_a": "assets/kit/textures/D_Flag_C__meadow_a.png",
-    "preview:meadow_a": "assets/kit/previews/D_Flag_C__meadow_a.png",
-    "texture:candy_a": "assets/kit/textures/D_Flag_C__candy_a.png",
-    "preview:candy_a": "assets/kit/previews/D_Flag_C__candy_a.png",
-    "texture:crystal_a": "assets/kit/textures/D_Flag_C__crystal_a.png",
-    "preview:crystal_a": "assets/kit/previews/D_Flag_C__crystal_a.png",
-    "texture:storm_a": "assets/kit/textures/D_Flag_C__storm_a.png",
-    "preview:storm_a": "assets/kit/previews/D_Flag_C__storm_a.png",
-    "texture:hub": "assets/kit/textures/D_Flag_C__hub.png",
-    "preview:hub": "assets/kit/previews/D_Flag_C__hub.png"
+    "glb": "assets/kit/meshes/D_Flag_C.glb"
   },
   "timings": {
     "build": 0.001,
-    "mesh": 0.038,
-    "bake": 0.267,
-    "render": 2.229
+    "mesh": 0.001,
+    "bake": 0.0,
+    "render": 0.0
   },
   "roblox": {
     "model": null,

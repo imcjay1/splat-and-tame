@@ -7,7 +7,9 @@
   "category": "cliff",
   "example": false,
   "tier": "T",
-  "texture": "unique",
+  "texture": "shared",
+  "textureReason": "default",
+  "sharedTris": 426,
   "tags": [
     "terrain",
     "terrace",
@@ -49,7 +51,7 @@
     "+x",
     "-z"
   ],
-  "tris": 54,
+  "tris": 426,
   "budget": 900,
   "overBudget": false,
   "voxelCount": 1344,
@@ -65,8 +67,8 @@
     "stone.light"
   ],
   "atlas": {
-    "width": 256,
-    "height": 128,
+    "width": 1024,
+    "height": 1024,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -74,7 +76,7 @@
       "name": "T_Terrace8_CornerIn_A",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 54,
+      "tris": 426,
       "transparency": 0.0,
       "role": null,
       "size": [
@@ -104,27 +106,20 @@
       ]
     }
   ],
-  "geometryHash": "722b8c0e3995a8c8",
-  "glbHash": "8eddff4daab2924f",
-  "textureHash": {
-    "meadow": "9131662daa856db2",
-    "candy": "fab324036a3aaa12",
-    "crystal": "c3d8e65ebb4a6a01",
-    "storm": "cffc075f39966cfc"
-  },
+  "collisionMode": "kit",
+  "collisionLimit": 12,
+  "geometryHash": "d6d9684728a736bb",
+  "glbHash": "1ae16d8ed8f00ef1",
+  "textureHash": {},
   "spec": {},
   "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/T_Terrace8_CornerIn_A.glb",
-    "texture:meadow": "assets/kit/textures/T_Terrace8_CornerIn_A__meadow.png",
-    "texture:candy": "assets/kit/textures/T_Terrace8_CornerIn_A__candy.png",
-    "texture:crystal": "assets/kit/textures/T_Terrace8_CornerIn_A__crystal.png",
-    "texture:storm": "assets/kit/textures/T_Terrace8_CornerIn_A__storm.png"
+    "glb": "assets/kit/meshes/T_Terrace8_CornerIn_A.glb"
   },
   "timings": {
     "build": 0.001,
     "mesh": 0.001,
-    "bake": 0.035,
+    "bake": 0.0,
     "render": 0.0
   }
 }

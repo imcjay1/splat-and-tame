@@ -7,7 +7,9 @@
   "category": "tile",
   "example": false,
   "tier": "S",
-  "texture": "unique",
+  "texture": "shared",
+  "textureReason": "default",
+  "sharedTris": 140,
   "tags": [
     "terrain",
     "ground",
@@ -51,7 +53,7 @@
     "+z",
     "-z"
   ],
-  "tris": 20,
+  "tris": 140,
   "budget": 400,
   "overBudget": false,
   "voxelCount": 4108,
@@ -65,8 +67,8 @@
     "stone.light"
   ],
   "atlas": {
-    "width": 256,
-    "height": 128,
+    "width": 1024,
+    "height": 1024,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -74,7 +76,7 @@
       "name": "T_GapFill_8_A",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 20,
+      "tris": 140,
       "transparency": 0.0,
       "role": null,
       "size": [
@@ -104,28 +106,21 @@
       ]
     }
   ],
-  "geometryHash": "1c5d64f3fd01b749",
-  "glbHash": "4682c101b0436252",
-  "textureHash": {
-    "meadow": "ad27102cd5608c7c",
-    "candy": "704168a07d6f55a1",
-    "crystal": "1ed61985dcbd4fe1",
-    "storm": "662ccdf4e8bb40e7"
-  },
+  "collisionMode": "kit",
+  "collisionLimit": 12,
+  "geometryHash": "d89ca5541b8bd39c",
+  "glbHash": "24433ec5806386b7",
+  "textureHash": {},
   "spec": {},
   "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/T_GapFill_8_A.glb",
-    "texture:meadow": "assets/kit/textures/T_GapFill_8_A__meadow.png",
-    "texture:candy": "assets/kit/textures/T_GapFill_8_A__candy.png",
-    "texture:crystal": "assets/kit/textures/T_GapFill_8_A__crystal.png",
-    "texture:storm": "assets/kit/textures/T_GapFill_8_A__storm.png"
+    "glb": "assets/kit/meshes/T_GapFill_8_A.glb"
   },
   "timings": {
     "build": 0.001,
-    "mesh": 0.001,
-    "bake": 0.045,
-    "render": 0.078
+    "mesh": 0.005,
+    "bake": 0.0,
+    "render": 0.002
   },
   "roblox": {
     "model": null,

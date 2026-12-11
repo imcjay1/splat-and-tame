@@ -1,14 +1,22 @@
 {
   "name": "D_Signpost_C",
-  "def": "tools/voxel/defs/D_Signpost.py",
+  "kitId": "D_Signpost_C",
+  "def": "tools/voxel/defs/decor/D_Signpost.py",
   "variant": "C",
+  "group": "decor",
   "category": "prop",
+  "example": false,
+  "tier": "S",
+  "texture": "shared",
+  "textureReason": "default",
+  "sharedTris": 532,
   "tags": [
     "decor",
     "sign",
     "surfacegui",
     "solid"
   ],
+  "solid": true,
   "island": "any",
   "palettes": [
     "meadow_a",
@@ -23,6 +31,7 @@
     28,
     8
   ],
+  "span": 28,
   "footprintStuds": [
     14.0,
     14.0,
@@ -40,13 +49,29 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 408,
+  "tris": 532,
   "budget": 2000,
   "overBudget": false,
   "voxelCount": 1120,
+  "roles": [
+    "bark",
+    "bark.light",
+    "cloth2",
+    "flower_a",
+    "flower_b",
+    "gold",
+    "leaf",
+    "leaf.light",
+    "leaf.shade",
+    "metal",
+    "stone",
+    "wood",
+    "wood.light",
+    "wood.shade"
+  ],
   "atlas": {
-    "width": 256,
-    "height": 256,
+    "width": 1024,
+    "height": 1024,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -54,7 +79,9 @@
       "name": "D_Signpost_C",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 408,
+      "tris": 532,
+      "transparency": 0.0,
+      "role": null,
       "size": [
         13.0,
         13.0,
@@ -65,36 +92,50 @@
         6.5,
         -0.25
       ],
-      "transparency": 0.0,
       "colour": null
     }
   ],
-  "geometryHash": "fec710bf0c6d08e7",
-  "textureHash": {
-    "meadow_a": "4235cfcf134e7d5d",
-    "candy_a": "915e312686249f5f",
-    "crystal_a": "64ee57e32a39910f",
-    "storm_a": "8989f42bf72221be",
-    "hub": "5dd74aeb30bb6679"
-  },
+  "collision": [
+    {
+      "c": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "s": [
+        2.0,
+        2.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        9.0,
+        -1.0
+      ],
+      "s": [
+        10.0,
+        6.0,
+        2.0
+      ]
+    }
+  ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
+  "geometryHash": "78cd777865355934",
+  "glbHash": "de88cdadab2c5f22",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/D_Signpost_C.glb",
-    "texture:meadow_a": "assets/kit/textures/D_Signpost_C__meadow_a.png",
-    "preview:meadow_a": "assets/kit/previews/D_Signpost_C__meadow_a.png",
-    "texture:candy_a": "assets/kit/textures/D_Signpost_C__candy_a.png",
-    "preview:candy_a": "assets/kit/previews/D_Signpost_C__candy_a.png",
-    "texture:crystal_a": "assets/kit/textures/D_Signpost_C__crystal_a.png",
-    "preview:crystal_a": "assets/kit/previews/D_Signpost_C__crystal_a.png",
-    "texture:storm_a": "assets/kit/textures/D_Signpost_C__storm_a.png",
-    "preview:storm_a": "assets/kit/previews/D_Signpost_C__storm_a.png",
-    "texture:hub": "assets/kit/textures/D_Signpost_C__hub.png",
-    "preview:hub": "assets/kit/previews/D_Signpost_C__hub.png"
+    "glb": "assets/kit/meshes/D_Signpost_C.glb"
   },
   "timings": {
     "build": 0.001,
-    "mesh": 0.01,
-    "bake": 0.388,
-    "render": 1.842
+    "mesh": 0.002,
+    "bake": 0.0,
+    "render": 0.0
   },
   "roblox": {
     "model": null,

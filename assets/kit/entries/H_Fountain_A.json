@@ -1,14 +1,22 @@
 {
   "name": "H_Fountain_A",
+  "kitId": "H_Fountain_A",
   "def": "tools/voxel/defs/hub/H_Fountain.py",
   "variant": "A",
+  "group": "hub",
   "category": "prop",
+  "example": false,
+  "tier": "S",
+  "texture": "unique",
+  "textureReason": "over budget with the area atlas",
+  "sharedTris": 3974,
   "tags": [
     "fountain",
     "hub",
     "walkable",
     "solid"
   ],
+  "solid": true,
   "island": "meadow",
   "palettes": [
     "meadow",
@@ -20,6 +28,7 @@
     30,
     48
   ],
+  "span": 48,
   "footprintStuds": [
     24.0,
     15.0,
@@ -41,6 +50,21 @@
   "budget": 3000,
   "overBudget": false,
   "voxelCount": 5274,
+  "roles": [
+    "cloth",
+    "glow",
+    "gold",
+    "gold.light",
+    "gold.shade",
+    "ink",
+    "path",
+    "path.light",
+    "path.shade",
+    "stone",
+    "stone.light",
+    "stone.shade",
+    "water"
+  ],
   "atlas": {
     "width": 512,
     "height": 512,
@@ -52,6 +76,8 @@
       "material": "SmoothPlastic",
       "textured": true,
       "tris": 1528,
+      "transparency": 0.0,
+      "role": null,
       "size": [
         24.0,
         13.0,
@@ -62,7 +88,6 @@
         6.5,
         0.0
       ],
-      "transparency": 0.0,
       "colour": null
     },
     {
@@ -70,6 +95,8 @@
       "material": "Glass",
       "textured": false,
       "tris": 152,
+      "transparency": 0.35,
+      "role": "water",
       "size": [
         10.0,
         5.0,
@@ -80,7 +107,6 @@
         4.0,
         0.0
       ],
-      "transparency": 0.35,
       "colour": {
         "meadow": "#6EC8F0",
         "candy": "#6EC8F0"
@@ -91,6 +117,8 @@
       "material": "Neon",
       "textured": false,
       "tris": 6,
+      "transparency": 0.0,
+      "role": "glow",
       "size": [
         0.5,
         0.5,
@@ -101,30 +129,46 @@
         12.75,
         0.25
       ],
-      "transparency": 0.0,
       "colour": {
         "meadow": "#FFE9A0",
         "candy": "#8FF0D0"
       }
     }
   ],
-  "geometryHash": "1e01a0971d5e5e3a",
+  "collision": [
+    {
+      "c": [
+        0.0,
+        0.5,
+        0.0
+      ],
+      "s": [
+        24.0,
+        1.0,
+        24.0
+      ]
+    }
+  ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
+  "geometryHash": "ebad74e86be136a4",
+  "glbHash": "07c6e6ff312c8fd3",
   "textureHash": {
     "meadow": "eba677278062d412",
     "candy": "56896879183b5b1d"
   },
+  "spec": {},
+  "sockets": null,
   "files": {
     "glb": "assets/kit/meshes/H_Fountain_A.glb",
     "texture:meadow": "assets/kit/textures/H_Fountain_A__meadow.png",
-    "preview:meadow": "assets/kit/previews/H_Fountain_A__meadow.png",
-    "texture:candy": "assets/kit/textures/H_Fountain_A__candy.png",
-    "preview:candy": "assets/kit/previews/H_Fountain_A__candy.png"
+    "texture:candy": "assets/kit/textures/H_Fountain_A__candy.png"
   },
   "timings": {
-    "build": 0.116,
-    "mesh": 0.08,
-    "bake": 0.479,
-    "render": 3.57
+    "build": 0.097,
+    "mesh": 0.126,
+    "bake": 0.353,
+    "render": 0.0
   },
   "roblox": {
     "model": null,

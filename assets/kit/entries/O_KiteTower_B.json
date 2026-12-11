@@ -1,17 +1,26 @@
 {
   "name": "O_KiteTower_B",
+  "kitId": "O_KiteTower_B",
   "def": "tools/voxel/defs/structures/O_KiteTower.py",
   "variant": "B",
+  "group": "structures",
   "category": "building",
+  "example": false,
+  "tier": "S",
+  "texture": "unique",
+  "textureReason": "over budget with the area atlas",
+  "sharedTris": 3016,
   "tags": [
     "tower",
     "landmark",
     "solid"
   ],
+  "solid": true,
   "island": "meadow",
   "palettes": [
     "meadow",
-    "candy"
+    "candy",
+    "candy_a"
   ],
   "voxelSize": 0.5,
   "voxels": [
@@ -19,6 +28,7 @@
     62,
     24
   ],
+  "span": 62,
   "footprintStuds": [
     14.0,
     31.0,
@@ -40,6 +50,25 @@
   "budget": 3000,
   "overBudget": false,
   "voxelCount": 9310,
+  "roles": [
+    "accent",
+    "bark",
+    "flower_a",
+    "flower_b",
+    "glow",
+    "gold",
+    "grass.shade",
+    "roof",
+    "roof.light",
+    "stone",
+    "stone.light",
+    "stone.shade",
+    "trim",
+    "window",
+    "wood",
+    "wood.light",
+    "wood.shade"
+  ],
   "atlas": {
     "width": 512,
     "height": 512,
@@ -51,6 +80,8 @@
       "material": "SmoothPlastic",
       "textured": true,
       "tris": 1420,
+      "transparency": 0.0,
+      "role": null,
       "size": [
         10.0,
         31.0,
@@ -61,7 +92,6 @@
         15.5,
         0.0
       ],
-      "transparency": 0.0,
       "colour": null
     },
     {
@@ -69,6 +99,8 @@
       "material": "Neon",
       "textured": false,
       "tris": 6,
+      "transparency": 0.0,
+      "role": "glow",
       "size": [
         1.0,
         1.0,
@@ -79,30 +111,85 @@
         4.5,
         -4.0
       ],
-      "transparency": 0.0,
       "colour": {
         "meadow": "#FFE9A0",
-        "candy": "#8FF0D0"
+        "candy": "#8FF0D0",
+        "candy_a": "#8FF0D0"
       }
     }
   ],
-  "geometryHash": "582228a56b5aa2eb",
+  "collision": [
+    {
+      "c": [
+        -1.0,
+        8.0,
+        0.0
+      ],
+      "s": [
+        12.0,
+        16.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        -1.0,
+        8.0,
+        -4.0
+      ],
+      "s": [
+        4.0,
+        16.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        -1.0,
+        8.0,
+        4.0
+      ],
+      "s": [
+        4.0,
+        16.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        -1.0,
+        20.0,
+        0.0
+      ],
+      "s": [
+        4.0,
+        8.0,
+        4.0
+      ]
+    }
+  ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
+  "geometryHash": "412003963daf2211",
+  "glbHash": "bb65fda0c54b731b",
   "textureHash": {
     "meadow": "69e42d6bc7eeac2a",
-    "candy": "99be6a99ef022fd0"
+    "candy": "99be6a99ef022fd0",
+    "candy_a": "4c8f23a4ca23ccbf"
   },
+  "spec": {},
+  "sockets": null,
   "files": {
     "glb": "assets/kit/meshes/O_KiteTower_B.glb",
     "texture:meadow": "assets/kit/textures/O_KiteTower_B__meadow.png",
-    "preview:meadow": "assets/kit/previews/O_KiteTower_B__meadow.png",
     "texture:candy": "assets/kit/textures/O_KiteTower_B__candy.png",
-    "preview:candy": "assets/kit/previews/O_KiteTower_B__candy.png"
+    "texture:candy_a": "assets/kit/textures/O_KiteTower_B__candy_a.png"
   },
   "timings": {
-    "build": 0.26,
-    "mesh": 0.034,
-    "bake": 0.583,
-    "render": 2.044
+    "build": 0.124,
+    "mesh": 0.048,
+    "bake": 0.393,
+    "render": 0.0
   },
   "roblox": {
     "model": null,

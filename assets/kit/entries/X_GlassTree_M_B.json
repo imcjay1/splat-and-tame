@@ -1,14 +1,22 @@
 {
   "name": "X_GlassTree_M_B",
+  "kitId": "X_GlassTree_M_B",
   "def": "tools/voxel/defs/crystal/X_GlassTree_M.py",
   "variant": "B",
+  "group": "crystal",
   "category": "foliage",
+  "example": false,
+  "tier": "S",
+  "texture": "shared",
+  "textureReason": "default",
+  "sharedTris": 2098,
   "tags": [
     "tree",
     "crystal",
     "decor",
     "solid-trunk"
   ],
+  "solid": true,
   "island": "crystal",
   "palettes": [
     "crystal_a",
@@ -28,6 +36,7 @@
     56,
     36
   ],
+  "span": 56,
   "footprintStuds": [
     18.0,
     28.0,
@@ -45,13 +54,27 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 1322,
+  "tris": 2098,
   "budget": 2800,
   "overBudget": false,
   "voxelCount": 1965,
+  "roles": [
+    "glow",
+    "grass",
+    "grass.light",
+    "grass.shade",
+    "leaf",
+    "leaf.light",
+    "leaf.shade",
+    "leaf_alt",
+    "leaf_alt.light",
+    "leaf_alt.shade",
+    "rock",
+    "trim"
+  ],
   "atlas": {
-    "width": 512,
-    "height": 256,
+    "width": 1024,
+    "height": 1024,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -59,7 +82,9 @@
       "name": "X_GlassTree_M_B",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 1306,
+      "tris": 2082,
+      "transparency": 0.0,
+      "role": null,
       "size": [
         12.5,
         17.0,
@@ -70,7 +95,6 @@
         8.5,
         0.0
       ],
-      "transparency": 0.0,
       "colour": null
     },
     {
@@ -78,6 +102,8 @@
       "material": "Neon",
       "textured": false,
       "tris": 16,
+      "transparency": 0.0,
+      "role": "glow",
       "size": [
         8.5,
         4.5,
@@ -88,7 +114,6 @@
         14.25,
         -0.25
       ],
-      "transparency": 0.0,
       "colour": {
         "crystal_a": "#9AD8FF",
         "crystal_ab": "#9AD8FF",
@@ -103,47 +128,35 @@
       }
     }
   ],
-  "geometryHash": "0735dcd2497be192",
-  "textureHash": {
-    "crystal_a": "f9343025ffa6f80f",
-    "crystal_ab": "ffcd1ff65db05306",
-    "crystal_b": "06cef6b24a5039f9",
-    "crystal_bb": "10c6e0e38438787a",
-    "crystal_c": "c23f6d734b730ed8",
-    "crystal_cb": "eb4b4c6e5549e10c",
-    "crystal_d": "d71f9d1b8ac6047d",
-    "crystal_db": "4d2325e6e03b552e",
-    "crystal_e": "15cf4867ff7d979e",
-    "crystal_eb": "e60e791e5c8e4b73"
-  },
+  "collision": [
+    {
+      "c": [
+        1.0,
+        8.0,
+        1.0
+      ],
+      "s": [
+        4.0,
+        16.0,
+        4.0
+      ]
+    }
+  ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
+  "geometryHash": "23aa16398fbd3d88",
+  "glbHash": "97bb2fbaa70a1e2b",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/X_GlassTree_M_B.glb",
-    "texture:crystal_a": "assets/kit/textures/X_GlassTree_M_B__crystal_a.png",
-    "preview:crystal_a": "assets/kit/previews/X_GlassTree_M_B__crystal_a.png",
-    "texture:crystal_ab": "assets/kit/textures/X_GlassTree_M_B__crystal_ab.png",
-    "preview:crystal_ab": "assets/kit/previews/X_GlassTree_M_B__crystal_ab.png",
-    "texture:crystal_b": "assets/kit/textures/X_GlassTree_M_B__crystal_b.png",
-    "preview:crystal_b": "assets/kit/previews/X_GlassTree_M_B__crystal_b.png",
-    "texture:crystal_bb": "assets/kit/textures/X_GlassTree_M_B__crystal_bb.png",
-    "preview:crystal_bb": "assets/kit/previews/X_GlassTree_M_B__crystal_bb.png",
-    "texture:crystal_c": "assets/kit/textures/X_GlassTree_M_B__crystal_c.png",
-    "preview:crystal_c": "assets/kit/previews/X_GlassTree_M_B__crystal_c.png",
-    "texture:crystal_cb": "assets/kit/textures/X_GlassTree_M_B__crystal_cb.png",
-    "preview:crystal_cb": "assets/kit/previews/X_GlassTree_M_B__crystal_cb.png",
-    "texture:crystal_d": "assets/kit/textures/X_GlassTree_M_B__crystal_d.png",
-    "preview:crystal_d": "assets/kit/previews/X_GlassTree_M_B__crystal_d.png",
-    "texture:crystal_db": "assets/kit/textures/X_GlassTree_M_B__crystal_db.png",
-    "preview:crystal_db": "assets/kit/previews/X_GlassTree_M_B__crystal_db.png",
-    "texture:crystal_e": "assets/kit/textures/X_GlassTree_M_B__crystal_e.png",
-    "preview:crystal_e": "assets/kit/previews/X_GlassTree_M_B__crystal_e.png",
-    "texture:crystal_eb": "assets/kit/textures/X_GlassTree_M_B__crystal_eb.png",
-    "preview:crystal_eb": "assets/kit/previews/X_GlassTree_M_B__crystal_eb.png"
+    "glb": "assets/kit/meshes/X_GlassTree_M_B.glb"
   },
   "timings": {
-    "build": 0.008,
-    "mesh": 0.012,
-    "bake": 0.363,
-    "render": 2.422
+    "build": 0.02,
+    "mesh": 0.025,
+    "bake": 0.0,
+    "render": 0.0
   },
   "roblox": {
     "model": null,

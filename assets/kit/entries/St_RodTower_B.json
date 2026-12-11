@@ -1,14 +1,22 @@
 {
   "name": "St_RodTower_B",
+  "kitId": "St_RodTower_B",
   "def": "tools/voxel/defs/storm/St_RodTower.py",
   "variant": "B",
+  "group": "storm",
   "category": "building",
+  "example": false,
+  "tier": "S",
+  "texture": "shared",
+  "textureReason": "default",
+  "sharedTris": 2084,
   "tags": [
     "storm",
     "landmark",
     "solid",
     "building"
   ],
+  "solid": true,
   "island": "storm",
   "palettes": [
     "storm_a",
@@ -28,6 +36,7 @@
     76,
     32
   ],
+  "span": 76,
   "footprintStuds": [
     16.0,
     38.0,
@@ -45,13 +54,27 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 1220,
+  "tris": 2084,
   "budget": 4000,
   "overBudget": false,
   "voxelCount": 5683,
+  "roles": [
+    "accent",
+    "bark",
+    "glow",
+    "gold",
+    "grass",
+    "grass.light",
+    "grass.shade",
+    "metal",
+    "metal.light",
+    "rock.shade",
+    "stone",
+    "wood"
+  ],
   "atlas": {
-    "width": 512,
-    "height": 512,
+    "width": 1024,
+    "height": 1024,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -59,7 +82,9 @@
       "name": "St_RodTower_B",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 1218,
+      "tris": 2082,
+      "transparency": 0.0,
+      "role": null,
       "size": [
         13.5,
         38.0,
@@ -70,7 +95,6 @@
         19.0,
         0.25
       ],
-      "transparency": 0.0,
       "colour": null
     },
     {
@@ -78,6 +102,8 @@
       "material": "Neon",
       "textured": false,
       "tris": 2,
+      "transparency": 0.0,
+      "role": "glow",
       "size": [
         1.5,
         0.0,
@@ -88,7 +114,6 @@
         29.0,
         -2.75
       ],
-      "transparency": 0.0,
       "colour": {
         "storm_a": "#3FE0D0",
         "storm_ab": "#3FE0D0",
@@ -103,47 +128,47 @@
       }
     }
   ],
-  "geometryHash": "5b96f0c203e0f139",
-  "textureHash": {
-    "storm_a": "b194707a531dc34e",
-    "storm_ab": "0f829ffabe395ddd",
-    "storm_b": "d3f5337257831217",
-    "storm_bb": "91a35fa89688590d",
-    "storm_c": "65d50e716cdaa985",
-    "storm_cb": "77be370ce11bfa44",
-    "storm_d": "05f9d1d705b3344b",
-    "storm_db": "add689aa1c31ff4c",
-    "storm_e": "28bade46a233abc3",
-    "storm_eb": "b84f7a13a17b5a4f"
-  },
+  "collision": [
+    {
+      "c": [
+        0.0,
+        2.0,
+        0.0
+      ],
+      "s": [
+        8.0,
+        4.0,
+        8.0
+      ]
+    },
+    {
+      "c": [
+        -2.0,
+        26.0,
+        -2.0
+      ],
+      "s": [
+        4.0,
+        4.0,
+        4.0
+      ]
+    }
+  ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
+  "geometryHash": "2a0c82ade4cad153",
+  "glbHash": "f7b83c9c8c806a1f",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/St_RodTower_B.glb",
-    "texture:storm_a": "assets/kit/textures/St_RodTower_B__storm_a.png",
-    "preview:storm_a": "assets/kit/previews/St_RodTower_B__storm_a.png",
-    "texture:storm_ab": "assets/kit/textures/St_RodTower_B__storm_ab.png",
-    "preview:storm_ab": "assets/kit/previews/St_RodTower_B__storm_ab.png",
-    "texture:storm_b": "assets/kit/textures/St_RodTower_B__storm_b.png",
-    "preview:storm_b": "assets/kit/previews/St_RodTower_B__storm_b.png",
-    "texture:storm_bb": "assets/kit/textures/St_RodTower_B__storm_bb.png",
-    "preview:storm_bb": "assets/kit/previews/St_RodTower_B__storm_bb.png",
-    "texture:storm_c": "assets/kit/textures/St_RodTower_B__storm_c.png",
-    "preview:storm_c": "assets/kit/previews/St_RodTower_B__storm_c.png",
-    "texture:storm_cb": "assets/kit/textures/St_RodTower_B__storm_cb.png",
-    "preview:storm_cb": "assets/kit/previews/St_RodTower_B__storm_cb.png",
-    "texture:storm_d": "assets/kit/textures/St_RodTower_B__storm_d.png",
-    "preview:storm_d": "assets/kit/previews/St_RodTower_B__storm_d.png",
-    "texture:storm_db": "assets/kit/textures/St_RodTower_B__storm_db.png",
-    "preview:storm_db": "assets/kit/previews/St_RodTower_B__storm_db.png",
-    "texture:storm_e": "assets/kit/textures/St_RodTower_B__storm_e.png",
-    "preview:storm_e": "assets/kit/previews/St_RodTower_B__storm_e.png",
-    "texture:storm_eb": "assets/kit/textures/St_RodTower_B__storm_eb.png",
-    "preview:storm_eb": "assets/kit/previews/St_RodTower_B__storm_eb.png"
+    "glb": "assets/kit/meshes/St_RodTower_B.glb"
   },
   "timings": {
-    "build": 0.019,
-    "mesh": 0.032,
-    "bake": 1.27,
-    "render": 5.867
+    "build": 0.034,
+    "mesh": 0.037,
+    "bake": 0.0,
+    "render": 0.0
   },
   "roblox": {
     "model": null,

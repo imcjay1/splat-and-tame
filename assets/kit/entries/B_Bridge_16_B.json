@@ -1,12 +1,20 @@
 {
   "name": "B_Bridge_16_B",
+  "kitId": "B_Bridge_16_B",
   "def": "tools/voxel/defs/structures/B_Bridge_16.py",
   "variant": "B",
+  "group": "structures",
   "category": "prop",
+  "example": false,
+  "tier": "S",
+  "texture": "shared",
+  "textureReason": "default",
+  "sharedTris": 758,
   "tags": [
     "bridge",
     "walkable"
   ],
+  "solid": false,
   "island": "meadow",
   "palettes": [
     "meadow",
@@ -18,6 +26,7 @@
     14,
     16
   ],
+  "span": 32,
   "footprintStuds": [
     16.0,
     7.0,
@@ -35,13 +44,19 @@
   ],
   "groundY": 2.0,
   "closedSides": [],
-  "tris": 148,
+  "tris": 758,
   "budget": 900,
   "overBudget": false,
   "voxelCount": 2936,
+  "roles": [
+    "grass.shade",
+    "stone",
+    "stone.light",
+    "stone.shade"
+  ],
   "atlas": {
-    "width": 512,
-    "height": 256,
+    "width": 1024,
+    "height": 1024,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -49,7 +64,9 @@
       "name": "B_Bridge_16_B",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 148,
+      "tris": 758,
+      "transparency": 0.0,
+      "role": null,
       "size": [
         16.0,
         6.5,
@@ -60,27 +77,43 @@
         3.25,
         0.0
       ],
-      "transparency": 0.0,
       "colour": null
     }
   ],
-  "geometryHash": "b11f2aa4ae722615",
-  "textureHash": {
-    "meadow": "7917b47cafa608fc",
-    "candy": "62918db1e3d4c58e"
+  "collision": [
+    {
+      "c": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "s": [
+        16.0,
+        2.0,
+        8.0
+      ]
+    }
+  ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
+  "geometryHash": "16ff1ebd09de83a2",
+  "glbHash": "98b135d36720d92d",
+  "textureHash": {},
+  "spec": {},
+  "sockets": {
+    "deckTopStuds": 2,
+    "lengthStuds": 16,
+    "widthStuds": 8,
+    "joint": "x faces, whole post across the joint"
   },
   "files": {
-    "glb": "assets/kit/meshes/B_Bridge_16_B.glb",
-    "texture:meadow": "assets/kit/textures/B_Bridge_16_B__meadow.png",
-    "preview:meadow": "assets/kit/previews/B_Bridge_16_B__meadow.png",
-    "texture:candy": "assets/kit/textures/B_Bridge_16_B__candy.png",
-    "preview:candy": "assets/kit/previews/B_Bridge_16_B__candy.png"
+    "glb": "assets/kit/meshes/B_Bridge_16_B.glb"
   },
   "timings": {
-    "build": 0.154,
-    "mesh": 0.03,
-    "bake": 0.215,
-    "render": 4.01
+    "build": 0.02,
+    "mesh": 0.01,
+    "bake": 0.0,
+    "render": 0.0
   },
   "roblox": {
     "model": null,

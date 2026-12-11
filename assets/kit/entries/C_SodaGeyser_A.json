@@ -1,14 +1,22 @@
 {
   "name": "C_SodaGeyser_A",
+  "kitId": "C_SodaGeyser_A",
   "def": "tools/voxel/defs/candy/SodaGeyser.py",
   "variant": "A",
+  "group": "candy",
   "category": "building",
+  "example": false,
+  "tier": "S",
+  "texture": "shared",
+  "textureReason": "default",
+  "sharedTris": 3774,
   "tags": [
     "candy",
     "setpiece",
     "bounce",
     "solid"
   ],
+  "solid": true,
   "island": "candy",
   "palettes": [
     "candy_a",
@@ -28,6 +36,7 @@
     58,
     40
   ],
+  "span": 58,
   "footprintStuds": [
     20.0,
     29.0,
@@ -45,13 +54,21 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 2710,
+  "tris": 3774,
   "budget": 6000,
   "overBudget": false,
   "voxelCount": 11947,
+  "roles": [
+    "jelly",
+    "leaf",
+    "leaf.light",
+    "leaf.shade",
+    "trim",
+    "trim.light"
+  ],
   "atlas": {
-    "width": 512,
-    "height": 512,
+    "width": 1024,
+    "height": 1024,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -59,7 +76,9 @@
       "name": "C_SodaGeyser_A",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 2480,
+      "tris": 3442,
+      "transparency": 0.0,
+      "role": null,
       "size": [
         19.0,
         23.5,
@@ -70,14 +89,15 @@
         11.75,
         0.0
       ],
-      "transparency": 0.0,
       "colour": null
     },
     {
       "name": "C_SodaGeyser_A_Jelly",
       "material": "Glass",
-      "textured": false,
-      "tris": 230,
+      "textured": true,
+      "tris": 332,
+      "transparency": 0.25,
+      "role": "jelly",
       "size": [
         9.0,
         18.5,
@@ -88,62 +108,86 @@
         15.25,
         0.25
       ],
-      "transparency": 0.25,
-      "colour": {
-        "candy_a": "#FF6F9C",
-        "candy_ab": "#FF6F9C",
-        "candy_b": "#FF6F9C",
-        "candy_bb": "#FF6F9C",
-        "candy_c": "#FF6F9C",
-        "candy_cb": "#FF6F9C",
-        "candy_d": "#FF6F9C",
-        "candy_db": "#FF6F9C",
-        "candy_e": "#FF6F9C",
-        "candy_eb": "#FF6F9C"
-      }
+      "colour": null
     }
   ],
-  "geometryHash": "dc9bd549b04f13f2",
-  "textureHash": {
-    "candy_a": "7754d530a136f883",
-    "candy_ab": "6aa1ca3d4ff34d03",
-    "candy_b": "f99a48cf7f287185",
-    "candy_bb": "52fb540930986b56",
-    "candy_c": "57deec08b64b3f6f",
-    "candy_cb": "7a9e4bcb4d01692c",
-    "candy_d": "10b0a2c7dd452a6c",
-    "candy_db": "1d24f4f666689b08",
-    "candy_e": "2008b65ce4750fc7",
-    "candy_eb": "23e82175130dfd8a"
-  },
+  "collision": [
+    {
+      "c": [
+        0.0,
+        2.0,
+        0.0
+      ],
+      "s": [
+        20.0,
+        4.0,
+        12.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        2.0,
+        -8.0
+      ],
+      "s": [
+        12.0,
+        4.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        2.0,
+        8.0
+      ],
+      "s": [
+        12.0,
+        4.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        6.0,
+        0.0
+      ],
+      "s": [
+        12.0,
+        4.0,
+        12.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        16.0,
+        0.0
+      ],
+      "s": [
+        4.0,
+        16.0,
+        4.0
+      ]
+    }
+  ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
+  "geometryHash": "1d2fb30a87eb5079",
+  "glbHash": "843fc2a52636f35e",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/C_SodaGeyser_A.glb",
-    "texture:candy_a": "assets/kit/textures/C_SodaGeyser_A__candy_a.png",
-    "preview:candy_a": "assets/kit/previews/C_SodaGeyser_A__candy_a.png",
-    "texture:candy_ab": "assets/kit/textures/C_SodaGeyser_A__candy_ab.png",
-    "preview:candy_ab": "assets/kit/previews/C_SodaGeyser_A__candy_ab.png",
-    "texture:candy_b": "assets/kit/textures/C_SodaGeyser_A__candy_b.png",
-    "preview:candy_b": "assets/kit/previews/C_SodaGeyser_A__candy_b.png",
-    "texture:candy_bb": "assets/kit/textures/C_SodaGeyser_A__candy_bb.png",
-    "preview:candy_bb": "assets/kit/previews/C_SodaGeyser_A__candy_bb.png",
-    "texture:candy_c": "assets/kit/textures/C_SodaGeyser_A__candy_c.png",
-    "preview:candy_c": "assets/kit/previews/C_SodaGeyser_A__candy_c.png",
-    "texture:candy_cb": "assets/kit/textures/C_SodaGeyser_A__candy_cb.png",
-    "preview:candy_cb": "assets/kit/previews/C_SodaGeyser_A__candy_cb.png",
-    "texture:candy_d": "assets/kit/textures/C_SodaGeyser_A__candy_d.png",
-    "preview:candy_d": "assets/kit/previews/C_SodaGeyser_A__candy_d.png",
-    "texture:candy_db": "assets/kit/textures/C_SodaGeyser_A__candy_db.png",
-    "preview:candy_db": "assets/kit/previews/C_SodaGeyser_A__candy_db.png",
-    "texture:candy_e": "assets/kit/textures/C_SodaGeyser_A__candy_e.png",
-    "preview:candy_e": "assets/kit/previews/C_SodaGeyser_A__candy_e.png",
-    "texture:candy_eb": "assets/kit/textures/C_SodaGeyser_A__candy_eb.png",
-    "preview:candy_eb": "assets/kit/previews/C_SodaGeyser_A__candy_eb.png"
+    "glb": "assets/kit/meshes/C_SodaGeyser_A.glb"
   },
   "timings": {
-    "build": 0.044,
-    "mesh": 0.084,
-    "bake": 3.825,
-    "render": 11.987
+    "build": 0.017,
+    "mesh": 0.032,
+    "bake": 0.0,
+    "render": 0.0
   },
   "roblox": {
     "model": null,

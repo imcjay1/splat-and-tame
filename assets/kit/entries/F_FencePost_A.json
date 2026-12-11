@@ -1,12 +1,20 @@
 {
   "name": "F_FencePost_A",
+  "kitId": "F_FencePost_A",
   "def": "tools/voxel/defs/structures/F_FencePost.py",
   "variant": "A",
+  "group": "structures",
   "category": "fence",
+  "example": false,
+  "tier": "S",
+  "texture": "shared",
+  "textureReason": "default",
+  "sharedTris": 144,
   "tags": [
     "fence",
     "boundary"
   ],
+  "solid": false,
   "island": "meadow",
   "palettes": [
     "meadow",
@@ -18,6 +26,7 @@
     9,
     4
   ],
+  "span": 16,
   "footprintStuds": [
     8.0,
     4.5,
@@ -35,13 +44,18 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 48,
+  "tris": 144,
   "budget": 200,
   "overBudget": false,
   "voxelCount": 140,
+  "roles": [
+    "wood",
+    "wood.light",
+    "wood.shade"
+  ],
   "atlas": {
-    "width": 128,
-    "height": 64,
+    "width": 1024,
+    "height": 1024,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -49,7 +63,9 @@
       "name": "F_FencePost_A",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 48,
+      "tris": 144,
+      "transparency": 0.0,
+      "role": null,
       "size": [
         2.0,
         4.5,
@@ -60,27 +76,38 @@
         2.25,
         0.0
       ],
-      "transparency": 0.0,
       "colour": null
     }
   ],
-  "geometryHash": "c1a5502d9fce0a20",
-  "textureHash": {
-    "meadow": "773a22457f6d74dd",
-    "candy": "1a4850372697c6b3"
-  },
+  "collision": [
+    {
+      "c": [
+        -3.0,
+        2.25,
+        0.0
+      ],
+      "s": [
+        2.0,
+        4.5,
+        2.0
+      ]
+    }
+  ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
+  "geometryHash": "c1a0a954d765114c",
+  "glbHash": "016a81bfeda14ad3",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/F_FencePost_A.glb",
-    "texture:meadow": "assets/kit/textures/F_FencePost_A__meadow.png",
-    "preview:meadow": "assets/kit/previews/F_FencePost_A__meadow.png",
-    "texture:candy": "assets/kit/textures/F_FencePost_A__candy.png",
-    "preview:candy": "assets/kit/previews/F_FencePost_A__candy.png"
+    "glb": "assets/kit/meshes/F_FencePost_A.glb"
   },
   "timings": {
     "build": 0.002,
     "mesh": 0.001,
-    "bake": 0.047,
-    "render": 1.499
+    "bake": 0.0,
+    "render": 0.0
   },
   "roblox": {
     "model": null,

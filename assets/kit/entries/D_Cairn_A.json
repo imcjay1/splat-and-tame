@@ -1,20 +1,29 @@
 {
   "name": "D_Cairn_A",
-  "def": "tools/voxel/defs/D_Cairn.py",
+  "kitId": "D_Cairn_A",
+  "def": "tools/voxel/defs/decor/D_Cairn.py",
   "variant": "A",
+  "group": "decor",
   "category": "prop",
+  "example": false,
+  "tier": "S",
+  "texture": "shared",
+  "textureReason": "default",
+  "sharedTris": 784,
   "tags": [
     "decor",
     "cairn",
     "solid"
   ],
+  "solid": true,
   "island": "any",
   "palettes": [
     "meadow_a",
     "candy_a",
     "crystal_a",
     "storm_a",
-    "hub"
+    "hub",
+    "storm_ab"
   ],
   "voxelSize": 0.5,
   "voxels": [
@@ -22,6 +31,7 @@
     26,
     16
   ],
+  "span": 26,
   "footprintStuds": [
     8.0,
     13.0,
@@ -39,13 +49,24 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 618,
+  "tris": 784,
   "budget": 2000,
   "overBudget": false,
   "voxelCount": 901,
+  "roles": [
+    "leaf",
+    "leaf.light",
+    "leaf.light.light",
+    "leaf.light.shade",
+    "leaf.shade",
+    "rock",
+    "rock.light",
+    "rock.shade",
+    "stone"
+  ],
   "atlas": {
-    "width": 256,
-    "height": 128,
+    "width": 1024,
+    "height": 1024,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -53,7 +74,9 @@
       "name": "D_Cairn_A",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 618,
+      "tris": 784,
+      "transparency": 0.0,
+      "role": null,
       "size": [
         8.0,
         7.0,
@@ -64,36 +87,50 @@
         3.5,
         0.25
       ],
-      "transparency": 0.0,
       "colour": null
     }
   ],
-  "geometryHash": "7e30c645fdf7cd2b",
-  "textureHash": {
-    "meadow_a": "cf867266abef161f",
-    "candy_a": "2e5ce71005d730f9",
-    "crystal_a": "6c38deece7ede005",
-    "storm_a": "fd4d99466fcabfd6",
-    "hub": "3167e67bf7701079"
-  },
+  "collision": [
+    {
+      "c": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "s": [
+        8.0,
+        2.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        4.0,
+        0.0
+      ],
+      "s": [
+        4.0,
+        4.0,
+        4.0
+      ]
+    }
+  ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
+  "geometryHash": "ad098573c601069b",
+  "glbHash": "e4b305dbca44b399",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/D_Cairn_A.glb",
-    "texture:meadow_a": "assets/kit/textures/D_Cairn_A__meadow_a.png",
-    "preview:meadow_a": "assets/kit/previews/D_Cairn_A__meadow_a.png",
-    "texture:candy_a": "assets/kit/textures/D_Cairn_A__candy_a.png",
-    "preview:candy_a": "assets/kit/previews/D_Cairn_A__candy_a.png",
-    "texture:crystal_a": "assets/kit/textures/D_Cairn_A__crystal_a.png",
-    "preview:crystal_a": "assets/kit/previews/D_Cairn_A__crystal_a.png",
-    "texture:storm_a": "assets/kit/textures/D_Cairn_A__storm_a.png",
-    "preview:storm_a": "assets/kit/previews/D_Cairn_A__storm_a.png",
-    "texture:hub": "assets/kit/textures/D_Cairn_A__hub.png",
-    "preview:hub": "assets/kit/previews/D_Cairn_A__hub.png"
+    "glb": "assets/kit/meshes/D_Cairn_A.glb"
   },
   "timings": {
-    "build": 0.001,
-    "mesh": 0.018,
-    "bake": 0.602,
-    "render": 4.083
+    "build": 0.002,
+    "mesh": 0.001,
+    "bake": 0.12,
+    "render": 0.0
   },
   "roblox": {
     "model": null,

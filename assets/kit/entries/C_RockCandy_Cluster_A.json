@@ -1,14 +1,22 @@
 {
   "name": "C_RockCandy_Cluster_A",
+  "kitId": "C_RockCandy_Cluster_A",
   "def": "tools/voxel/defs/candy/RockCandy.py",
   "variant": "Cluster_A",
+  "group": "candy",
   "category": "rock",
+  "example": false,
+  "tier": "S",
+  "texture": "shared",
+  "textureReason": "default",
+  "sharedTris": 1248,
   "tags": [
     "candy",
     "rock",
     "decor",
     "solid"
   ],
+  "solid": true,
   "island": "candy",
   "palettes": [
     "candy_a",
@@ -28,6 +36,7 @@
     26,
     22
   ],
+  "span": 26,
   "footprintStuds": [
     11.0,
     13.0,
@@ -45,13 +54,26 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 652,
+  "tris": 1248,
   "budget": 2500,
   "overBudget": false,
   "voxelCount": 1446,
+  "roles": [
+    "cloth.shade",
+    "leaf",
+    "leaf.light",
+    "leaf.shade",
+    "leaf_alt",
+    "roof",
+    "roof.light",
+    "roof.shade",
+    "trim",
+    "trim.light",
+    "trim.shade"
+  ],
   "atlas": {
-    "width": 256,
-    "height": 256,
+    "width": 1024,
+    "height": 1024,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -59,7 +81,9 @@
       "name": "C_RockCandy_Cluster_A",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 652,
+      "tris": 1248,
+      "transparency": 0.0,
+      "role": null,
       "size": [
         11.0,
         11.5,
@@ -70,51 +94,110 @@
         5.75,
         -0.25
       ],
-      "transparency": 0.0,
       "colour": null
     }
   ],
-  "geometryHash": "beb97b55cb8c59f7",
-  "textureHash": {
-    "candy_a": "8ee4b792cc5eb0a7",
-    "candy_ab": "a395d1e68ee668d9",
-    "candy_b": "0646d2fa97b8afed",
-    "candy_bb": "438129fce405b45b",
-    "candy_c": "0c579694387795ea",
-    "candy_cb": "eccc469dfc69001e",
-    "candy_d": "bbddfa80284a40cb",
-    "candy_db": "49531f237cbdaa1f",
-    "candy_e": "440cd4a67f062e9e",
-    "candy_eb": "876c6a663e9d6495"
-  },
+  "collision": [
+    {
+      "c": [
+        -0.5,
+        1.0,
+        -2.5
+      ],
+      "s": [
+        10.0,
+        2.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        0.5,
+        1.0,
+        0.5
+      ],
+      "s": [
+        8.0,
+        2.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        -0.5,
+        2.0,
+        3.5
+      ],
+      "s": [
+        2.0,
+        4.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        1.5,
+        1.0,
+        -4.5
+      ],
+      "s": [
+        2.0,
+        2.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        -2.5,
+        3.0,
+        1.5
+      ],
+      "s": [
+        2.0,
+        2.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        -0.5,
+        6.0,
+        -0.5
+      ],
+      "s": [
+        2.0,
+        8.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        3.5,
+        3.0,
+        -2.5
+      ],
+      "s": [
+        2.0,
+        2.0,
+        2.0
+      ]
+    }
+  ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
+  "geometryHash": "2771e8a906ef2501",
+  "glbHash": "e9240386b562c9b2",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/C_RockCandy_Cluster_A.glb",
-    "texture:candy_a": "assets/kit/textures/C_RockCandy_Cluster_A__candy_a.png",
-    "preview:candy_a": "assets/kit/previews/C_RockCandy_Cluster_A__candy_a.png",
-    "texture:candy_ab": "assets/kit/textures/C_RockCandy_Cluster_A__candy_ab.png",
-    "preview:candy_ab": "assets/kit/previews/C_RockCandy_Cluster_A__candy_ab.png",
-    "texture:candy_b": "assets/kit/textures/C_RockCandy_Cluster_A__candy_b.png",
-    "preview:candy_b": "assets/kit/previews/C_RockCandy_Cluster_A__candy_b.png",
-    "texture:candy_bb": "assets/kit/textures/C_RockCandy_Cluster_A__candy_bb.png",
-    "preview:candy_bb": "assets/kit/previews/C_RockCandy_Cluster_A__candy_bb.png",
-    "texture:candy_c": "assets/kit/textures/C_RockCandy_Cluster_A__candy_c.png",
-    "preview:candy_c": "assets/kit/previews/C_RockCandy_Cluster_A__candy_c.png",
-    "texture:candy_cb": "assets/kit/textures/C_RockCandy_Cluster_A__candy_cb.png",
-    "preview:candy_cb": "assets/kit/previews/C_RockCandy_Cluster_A__candy_cb.png",
-    "texture:candy_d": "assets/kit/textures/C_RockCandy_Cluster_A__candy_d.png",
-    "preview:candy_d": "assets/kit/previews/C_RockCandy_Cluster_A__candy_d.png",
-    "texture:candy_db": "assets/kit/textures/C_RockCandy_Cluster_A__candy_db.png",
-    "preview:candy_db": "assets/kit/previews/C_RockCandy_Cluster_A__candy_db.png",
-    "texture:candy_e": "assets/kit/textures/C_RockCandy_Cluster_A__candy_e.png",
-    "preview:candy_e": "assets/kit/previews/C_RockCandy_Cluster_A__candy_e.png",
-    "texture:candy_eb": "assets/kit/textures/C_RockCandy_Cluster_A__candy_eb.png",
-    "preview:candy_eb": "assets/kit/previews/C_RockCandy_Cluster_A__candy_eb.png"
+    "glb": "assets/kit/meshes/C_RockCandy_Cluster_A.glb"
   },
   "timings": {
-    "build": 0.012,
+    "build": 0.004,
     "mesh": 0.002,
-    "bake": 0.534,
-    "render": 9.176
+    "bake": 0.0,
+    "render": 0.0
   },
   "roblox": {
     "model": null,

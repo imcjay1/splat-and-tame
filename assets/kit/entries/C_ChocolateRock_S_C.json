@@ -1,14 +1,22 @@
 {
   "name": "C_ChocolateRock_S_C",
+  "kitId": "C_ChocolateRock_S_C",
   "def": "tools/voxel/defs/candy/ChocolateRock.py",
   "variant": "S_C",
+  "group": "candy",
   "category": "rock",
+  "example": false,
+  "tier": "S",
+  "texture": "unique",
+  "textureReason": "over budget with the area atlas",
+  "sharedTris": 240,
   "tags": [
     "candy",
     "rock",
     "decor",
     "solid"
   ],
+  "solid": true,
   "island": "candy",
   "palettes": [
     "candy_a",
@@ -28,6 +36,7 @@
     8,
     10
   ],
+  "span": 12,
   "footprintStuds": [
     6.0,
     4.0,
@@ -46,9 +55,16 @@
   "groundY": null,
   "closedSides": [],
   "tris": 114,
-  "budget": 2500,
+  "budget": 200,
   "overBudget": false,
   "voxelCount": 256,
+  "roles": [
+    "choc",
+    "choc.shade",
+    "leaf",
+    "leaf.light",
+    "leaf_alt"
+  ],
   "atlas": {
     "width": 128,
     "height": 128,
@@ -60,6 +76,8 @@
       "material": "SmoothPlastic",
       "textured": true,
       "tris": 114,
+      "transparency": 0.0,
+      "role": null,
       "size": [
         4.5,
         3.5,
@@ -70,11 +88,75 @@
         1.75,
         -0.25
       ],
-      "transparency": 0.0,
       "colour": null
     }
   ],
+  "collision": [
+    {
+      "c": [
+        -0.5,
+        0.5,
+        -0.5
+      ],
+      "s": [
+        5.0,
+        1.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        -0.5,
+        0.5,
+        -2.0
+      ],
+      "s": [
+        3.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        1.0,
+        1.0
+      ],
+      "s": [
+        4.0,
+        2.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        1.5,
+        -0.5
+      ],
+      "s": [
+        4.0,
+        1.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        3.0,
+        -0.5
+      ],
+      "s": [
+        2.0,
+        2.0,
+        2.0
+      ]
+    }
+  ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
   "geometryHash": "245f91bdc206f4f7",
+  "glbHash": "0eae00b2b37325c1",
   "textureHash": {
     "candy_a": "ed1093d0200880e4",
     "candy_ab": "6bb2255009b13c46",
@@ -87,34 +169,26 @@
     "candy_e": "cf637124b8156f00",
     "candy_eb": "3e66369a3694051a"
   },
+  "spec": {},
+  "sockets": null,
   "files": {
     "glb": "assets/kit/meshes/C_ChocolateRock_S_C.glb",
     "texture:candy_a": "assets/kit/textures/C_ChocolateRock_S_C__candy_a.png",
-    "preview:candy_a": "assets/kit/previews/C_ChocolateRock_S_C__candy_a.png",
     "texture:candy_ab": "assets/kit/textures/C_ChocolateRock_S_C__candy_ab.png",
-    "preview:candy_ab": "assets/kit/previews/C_ChocolateRock_S_C__candy_ab.png",
     "texture:candy_b": "assets/kit/textures/C_ChocolateRock_S_C__candy_b.png",
-    "preview:candy_b": "assets/kit/previews/C_ChocolateRock_S_C__candy_b.png",
     "texture:candy_bb": "assets/kit/textures/C_ChocolateRock_S_C__candy_bb.png",
-    "preview:candy_bb": "assets/kit/previews/C_ChocolateRock_S_C__candy_bb.png",
     "texture:candy_c": "assets/kit/textures/C_ChocolateRock_S_C__candy_c.png",
-    "preview:candy_c": "assets/kit/previews/C_ChocolateRock_S_C__candy_c.png",
     "texture:candy_cb": "assets/kit/textures/C_ChocolateRock_S_C__candy_cb.png",
-    "preview:candy_cb": "assets/kit/previews/C_ChocolateRock_S_C__candy_cb.png",
     "texture:candy_d": "assets/kit/textures/C_ChocolateRock_S_C__candy_d.png",
-    "preview:candy_d": "assets/kit/previews/C_ChocolateRock_S_C__candy_d.png",
     "texture:candy_db": "assets/kit/textures/C_ChocolateRock_S_C__candy_db.png",
-    "preview:candy_db": "assets/kit/previews/C_ChocolateRock_S_C__candy_db.png",
     "texture:candy_e": "assets/kit/textures/C_ChocolateRock_S_C__candy_e.png",
-    "preview:candy_e": "assets/kit/previews/C_ChocolateRock_S_C__candy_e.png",
-    "texture:candy_eb": "assets/kit/textures/C_ChocolateRock_S_C__candy_eb.png",
-    "preview:candy_eb": "assets/kit/previews/C_ChocolateRock_S_C__candy_eb.png"
+    "texture:candy_eb": "assets/kit/textures/C_ChocolateRock_S_C__candy_eb.png"
   },
   "timings": {
     "build": 0.001,
     "mesh": 0.001,
-    "bake": 0.198,
-    "render": 6.823
+    "bake": 0.095,
+    "render": 0.0
   },
   "roblox": {
     "model": null,

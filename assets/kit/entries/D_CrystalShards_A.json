@@ -1,21 +1,35 @@
 {
   "name": "D_CrystalShards_A",
-  "def": "tools/voxel/defs/D_CrystalShards.py",
+  "kitId": "D_CrystalShards_A",
+  "def": "tools/voxel/defs/decor/D_CrystalShards.py",
   "variant": "A",
+  "group": "decor",
   "category": "prop",
+  "example": false,
+  "tier": "S",
+  "texture": "shared",
+  "textureReason": "default",
+  "sharedTris": 592,
   "tags": [
     "decor",
     "crystal",
     "glow",
     "solid"
   ],
+  "solid": true,
   "island": "any",
   "palettes": [
     "meadow_a",
     "candy_a",
     "crystal_a",
     "storm_a",
-    "hub"
+    "hub",
+    "crystal_b",
+    "crystal_bb",
+    "crystal_cb",
+    "crystal_d",
+    "crystal_e",
+    "crystal_eb"
   ],
   "voxelSize": 0.5,
   "voxels": [
@@ -23,6 +37,7 @@
     30,
     16
   ],
+  "span": 30,
   "footprintStuds": [
     8.0,
     15.0,
@@ -40,13 +55,20 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 418,
+  "tris": 592,
   "budget": 2000,
   "overBudget": false,
   "voxelCount": 1309,
+  "roles": [
+    "accent2",
+    "accent2.light",
+    "glow",
+    "rock",
+    "rock.light"
+  ],
   "atlas": {
-    "width": 256,
-    "height": 256,
+    "width": 1024,
+    "height": 1024,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -54,7 +76,9 @@
       "name": "D_CrystalShards_A",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 418,
+      "tris": 592,
+      "transparency": 0.0,
+      "role": null,
       "size": [
         7.0,
         12.5,
@@ -65,36 +89,110 @@
         6.25,
         0.25
       ],
-      "transparency": 0.0,
       "colour": null
     }
   ],
-  "geometryHash": "8703c1b810087e98",
-  "textureHash": {
-    "meadow_a": "53c9c114d114af3b",
-    "candy_a": "b69fdb3a9ddd992c",
-    "crystal_a": "26ea9b52f0f6ef26",
-    "storm_a": "fb79c813021c6f0d",
-    "hub": "02a5130a6ff01af8"
-  },
+  "collision": [
+    {
+      "c": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "s": [
+        8.0,
+        2.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        1.0,
+        3.0
+      ],
+      "s": [
+        4.0,
+        2.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        1.0,
+        1.0,
+        -3.0
+      ],
+      "s": [
+        2.0,
+        2.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        4.0,
+        -1.0
+      ],
+      "s": [
+        8.0,
+        4.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        5.0,
+        1.0
+      ],
+      "s": [
+        4.0,
+        6.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        -1.0,
+        4.0,
+        3.0
+      ],
+      "s": [
+        2.0,
+        4.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        7.0,
+        -1.0
+      ],
+      "s": [
+        4.0,
+        2.0,
+        2.0
+      ]
+    }
+  ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
+  "geometryHash": "1d63ebc05e93728b",
+  "glbHash": "8a1424493c2d6e64",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/D_CrystalShards_A.glb",
-    "texture:meadow_a": "assets/kit/textures/D_CrystalShards_A__meadow_a.png",
-    "preview:meadow_a": "assets/kit/previews/D_CrystalShards_A__meadow_a.png",
-    "texture:candy_a": "assets/kit/textures/D_CrystalShards_A__candy_a.png",
-    "preview:candy_a": "assets/kit/previews/D_CrystalShards_A__candy_a.png",
-    "texture:crystal_a": "assets/kit/textures/D_CrystalShards_A__crystal_a.png",
-    "preview:crystal_a": "assets/kit/previews/D_CrystalShards_A__crystal_a.png",
-    "texture:storm_a": "assets/kit/textures/D_CrystalShards_A__storm_a.png",
-    "preview:storm_a": "assets/kit/previews/D_CrystalShards_A__storm_a.png",
-    "texture:hub": "assets/kit/textures/D_CrystalShards_A__hub.png",
-    "preview:hub": "assets/kit/previews/D_CrystalShards_A__hub.png"
+    "glb": "assets/kit/meshes/D_CrystalShards_A.glb"
   },
   "timings": {
-    "build": 0.002,
+    "build": 0.004,
     "mesh": 0.002,
-    "bake": 0.604,
-    "render": 4.074
+    "bake": 0.0,
+    "render": 0.0
   },
   "roblox": {
     "model": null,

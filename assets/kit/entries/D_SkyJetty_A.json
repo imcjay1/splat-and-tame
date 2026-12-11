@@ -1,14 +1,22 @@
 {
   "name": "D_SkyJetty_A",
-  "def": "tools/voxel/defs/D_SkyJetty.py",
+  "kitId": "D_SkyJetty_A",
+  "def": "tools/voxel/defs/decor/D_SkyJetty.py",
   "variant": "A",
+  "group": "decor",
   "category": "prop",
+  "example": false,
+  "tier": "S",
+  "texture": "shared",
+  "textureReason": "default",
+  "sharedTris": 738,
   "tags": [
     "decor",
     "jetty",
     "fishing",
     "walkable"
   ],
+  "solid": false,
   "island": "any",
   "palettes": [
     "meadow_a",
@@ -23,6 +31,7 @@
     40,
     32
   ],
+  "span": 40,
   "footprintStuds": [
     8.0,
     20.0,
@@ -40,13 +49,25 @@
   ],
   "groundY": 9.0,
   "closedSides": [],
-  "tris": 384,
+  "tris": 738,
   "budget": 2000,
   "overBudget": false,
   "voxelCount": 2208,
+  "roles": [
+    "bark",
+    "bark.light",
+    "bark.shade",
+    "cloth2",
+    "glow",
+    "metal",
+    "water",
+    "wood",
+    "wood.light",
+    "wood.shade"
+  ],
   "atlas": {
-    "width": 512,
-    "height": 256,
+    "width": 1024,
+    "height": 1024,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -54,7 +75,9 @@
       "name": "D_SkyJetty_A",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 358,
+      "tris": 712,
+      "transparency": 0.0,
+      "role": null,
       "size": [
         8.0,
         17.5,
@@ -65,14 +88,15 @@
         8.75,
         0.0
       ],
-      "transparency": 0.0,
       "colour": null
     },
     {
       "name": "D_SkyJetty_A_Water",
       "material": "Glass",
-      "textured": false,
+      "textured": true,
       "tris": 10,
+      "transparency": 0.35,
+      "role": "water",
       "size": [
         1.0,
         0.5,
@@ -83,20 +107,15 @@
         11.25,
         -5.5
       ],
-      "transparency": 0.35,
-      "colour": {
-        "meadow_a": "#5FBDEB",
-        "candy_a": "#7FD6F2",
-        "crystal_a": "#6EC8F5",
-        "storm_a": "#3FA8C8",
-        "hub": "#5FBDEB"
-      }
+      "colour": null
     },
     {
       "name": "D_SkyJetty_A_Glow",
       "material": "Neon",
       "textured": false,
       "tris": 16,
+      "transparency": 0.0,
+      "role": "glow",
       "size": [
         2.0,
         2.0,
@@ -107,7 +126,6 @@
         16.0,
         3.5
       ],
-      "transparency": 0.0,
       "colour": {
         "meadow_a": "#FFE9A0",
         "candy_a": "#8FF0D0",
@@ -117,32 +135,35 @@
       }
     }
   ],
-  "geometryHash": "06962dabdc0d8e10",
-  "textureHash": {
-    "meadow_a": "1c323e621fd8192e",
-    "candy_a": "588a93d3e192dc51",
-    "crystal_a": "959fbf2bdd6ff118",
-    "storm_a": "b7fff351b799f614",
-    "hub": "6a5a1c7dc0fb3e64"
-  },
+  "collision": [
+    {
+      "c": [
+        0.0,
+        4.5,
+        0.0
+      ],
+      "s": [
+        8.0,
+        9.0,
+        16.0
+      ]
+    }
+  ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
+  "geometryHash": "1f8626f4b2b161a2",
+  "glbHash": "3053bacc15880a70",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/D_SkyJetty_A.glb",
-    "texture:meadow_a": "assets/kit/textures/D_SkyJetty_A__meadow_a.png",
-    "preview:meadow_a": "assets/kit/previews/D_SkyJetty_A__meadow_a.png",
-    "texture:candy_a": "assets/kit/textures/D_SkyJetty_A__candy_a.png",
-    "preview:candy_a": "assets/kit/previews/D_SkyJetty_A__candy_a.png",
-    "texture:crystal_a": "assets/kit/textures/D_SkyJetty_A__crystal_a.png",
-    "preview:crystal_a": "assets/kit/previews/D_SkyJetty_A__crystal_a.png",
-    "texture:storm_a": "assets/kit/textures/D_SkyJetty_A__storm_a.png",
-    "preview:storm_a": "assets/kit/previews/D_SkyJetty_A__storm_a.png",
-    "texture:hub": "assets/kit/textures/D_SkyJetty_A__hub.png",
-    "preview:hub": "assets/kit/previews/D_SkyJetty_A__hub.png"
+    "glb": "assets/kit/meshes/D_SkyJetty_A.glb"
   },
   "timings": {
-    "build": 0.008,
-    "mesh": 0.009,
-    "bake": 0.267,
-    "render": 1.941
+    "build": 0.015,
+    "mesh": 0.03,
+    "bake": 0.0,
+    "render": 0.0
   },
   "roblox": {
     "model": null,

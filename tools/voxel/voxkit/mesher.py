@@ -141,6 +141,7 @@ class Part:
     normals: np.ndarray | None = None
     uvs: np.ndarray | None = None
     indices: np.ndarray | None = None
+    slots: np.ndarray | None = None  # shared mode: merge key (grid role index) -> atlas slot
 
     @property
     def tris(self) -> int:
@@ -211,12 +212,8 @@ def mesh(grid: VoxelGrid, palette, voxel: float, closed: tuple[str, ...] = (), m
     info = {}
     for i, r in enumerate(grid.roles[1:], start=1):
         m = _material(palette, r)
-        slot = R.slot(r) if R.is_known(r) else None
+        slot = R.slot(r, register=True) if mode == "shared" else (R.slot(r) if R.is_known(r) else None)
         info[i] = (r, m.get("material", "SmoothPlastic"), float(m.get("transparency", 0)), slot)
-    if mode == "shared":
-        missing = [r for i, (r, _, _, s) in info.items() if s is None]
-        if missing:
-            raise KeyError(f"{name}: roles without an atlas slot {missing} (see voxkit/roles.py)")
     transparent = np.zeros(256, bool)
     for i, (_, mat, t, _) in info.items():
         transparent[i] = t > 0
@@ -234,9 +231,13 @@ def mesh(grid: VoxelGrid, palette, voxel: float, closed: tuple[str, ...] = (), m
         else:
             groups.setdefault(("flat", r), []).append(i)  # unique mode: one flat-colour part per role, as before
 
+    # merge keys: shared mode keeps roles apart (key = grid role index; slots maps it to the atlas slot), unique mode
+    # merges every role of a group into one key as before
     keymap = np.zeros(256, np.uint8)
+    slots = np.zeros(256, np.int32)
     for i, (_, _, _, s_) in info.items():
-        keymap[i] = (s_ + 1) if (mode == "shared") else 1
+        keymap[i] = i if mode == "shared" else 1
+        slots[i] = s_ if s_ is not None else 0
     parts: list[Part] = []
     order = {"base": 0, "special": 1, "flat": 2, "neon": 3}
     for gk in sorted(groups, key=lambda g: (order[g[0]], str(g[1:]))):
@@ -250,9 +251,11 @@ def mesh(grid: VoxelGrid, palette, voxel: float, closed: tuple[str, ...] = (), m
             continue
         if gk[0] == "base":
             parts.append(Part(name, "SmoothPlastic", True, None, q))
+            parts[-1].slots = slots
         elif gk[0] == "special":
             r0 = info[ids[0]][0]
             parts.append(Part(_part_name(name, r0.split(".")[0]), gk[1], True, r0, q, transparency=gk[2]))
+            parts[-1].slots = slots
         else:
             r = gk[1]
             mat, t = info[ids[0]][1], info[ids[0]][2]
@@ -310,9 +313,10 @@ def _geometry(p: Part, origin, voxel, k, atlas, mode="unique"):
         cv = [v0, v0, v0 + dv, v0 + dv]
         order = [0, 1, 2, 3] if sg > 0 else [0, 3, 2, 1]
         if p.textured and mode == "shared":
-            slot = key.astype(int) - 1
-            sx = (slot % 8) * R.SWATCH
-            sy = (slot // 8) * R.SWATCH
+            lut = getattr(p, "slots", None)
+            slot = lut[key.astype(int)] if lut is not None else key.astype(int) - 1  # old quads: key = slot + 1
+            sx = (slot % R.PER_ROW) * R.SWATCH
+            sy = (slot // R.PER_ROW) * R.SWATCH
             bx = sx + (u0 % R.CELLS) * R.CELL_PX
             by = sy + (v0 % R.CELLS) * R.CELL_PX
         for j, ci in enumerate(order):

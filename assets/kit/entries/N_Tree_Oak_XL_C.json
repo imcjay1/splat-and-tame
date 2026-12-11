@@ -1,13 +1,21 @@
 {
   "name": "N_Tree_Oak_XL_C",
+  "kitId": "N_Tree_Oak_XL_C",
   "def": "tools/voxel/defs/nature/N_Tree_Oak_XL.py",
   "variant": "C",
+  "group": "nature",
   "category": "foliage",
+  "example": false,
+  "tier": "T",
+  "texture": "shared",
+  "textureReason": "default",
+  "sharedTris": 7184,
   "tags": [
     "tree",
     "landmark-small",
     "solid-trunk"
   ],
+  "solid": true,
   "island": "any",
   "palettes": [
     "meadow",
@@ -20,6 +28,7 @@
     60,
     48
   ],
+  "span": 60,
   "footprintStuds": [
     48.0,
     60.0,
@@ -37,13 +46,21 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 5098,
+  "tris": 7184,
   "budget": 8000,
   "overBudget": false,
   "voxelCount": 36116,
+  "roles": [
+    "bark",
+    "bark.shade",
+    "ink",
+    "leaf",
+    "leaf.light",
+    "leaf.shade"
+  ],
   "atlas": {
     "width": 1024,
-    "height": 512,
+    "height": 1024,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -51,7 +68,9 @@
       "name": "N_Tree_Oak_XL_C",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 5098,
+      "tris": 7184,
+      "transparency": 0.0,
+      "role": null,
       "size": [
         48.0,
         60.0,
@@ -62,34 +81,233 @@
         30.0,
         0.0
       ],
-      "transparency": 0.0,
       "colour": null
     }
   ],
-  "geometryHash": "bca9980947545b6a",
-  "textureHash": {
-    "meadow": "6c208e566f243814",
-    "meadow_d": "f27a64e2d3e6b954",
-    "candy": "1553750331cdff73"
-  },
+  "collision": [
+    {
+      "c": [
+        0.0,
+        28.0,
+        0.0
+      ],
+      "s": [
+        16.0,
+        56.0,
+        16.0
+      ]
+    },
+    {
+      "c": [
+        -16.0,
+        32.0,
+        4.0
+      ],
+      "s": [
+        16.0,
+        16.0,
+        8.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        36.0,
+        -12.0
+      ],
+      "s": [
+        32.0,
+        24.0,
+        8.0
+      ]
+    },
+    {
+      "c": [
+        -12.0,
+        40.0,
+        -4.0
+      ],
+      "s": [
+        8.0,
+        32.0,
+        8.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        36.0,
+        12.0
+      ],
+      "s": [
+        32.0,
+        24.0,
+        8.0
+      ]
+    },
+    {
+      "c": [
+        16.0,
+        32.0,
+        -4.0
+      ],
+      "s": [
+        16.0,
+        16.0,
+        8.0
+      ]
+    },
+    {
+      "c": [
+        12.0,
+        40.0,
+        4.0
+      ],
+      "s": [
+        8.0,
+        32.0,
+        8.0
+      ]
+    },
+    {
+      "c": [
+        -20.0,
+        36.0,
+        -4.0
+      ],
+      "s": [
+        8.0,
+        8.0,
+        8.0
+      ]
+    },
+    {
+      "c": [
+        -20.0,
+        36.0,
+        12.0
+      ],
+      "s": [
+        8.0,
+        8.0,
+        8.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        36.0,
+        -20.0
+      ],
+      "s": [
+        16.0,
+        8.0,
+        8.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        36.0,
+        20.0
+      ],
+      "s": [
+        16.0,
+        8.0,
+        8.0
+      ]
+    },
+    {
+      "c": [
+        20.0,
+        36.0,
+        -12.0
+      ],
+      "s": [
+        8.0,
+        8.0,
+        8.0
+      ]
+    },
+    {
+      "c": [
+        20.0,
+        36.0,
+        4.0
+      ],
+      "s": [
+        8.0,
+        8.0,
+        8.0
+      ]
+    },
+    {
+      "c": [
+        -12.0,
+        48.0,
+        4.0
+      ],
+      "s": [
+        8.0,
+        16.0,
+        8.0
+      ]
+    },
+    {
+      "c": [
+        12.0,
+        48.0,
+        -4.0
+      ],
+      "s": [
+        8.0,
+        16.0,
+        8.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        52.0,
+        -12.0
+      ],
+      "s": [
+        16.0,
+        8.0,
+        8.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        52.0,
+        12.0
+      ],
+      "s": [
+        16.0,
+        8.0,
+        8.0
+      ]
+    }
+  ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
+  "geometryHash": "eab47598b023daa3",
+  "glbHash": "b6aebb99de460664",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/N_Tree_Oak_XL_C.glb",
-    "texture:meadow": "assets/kit/textures/N_Tree_Oak_XL_C__meadow.png",
-    "preview:meadow": "assets/kit/previews/N_Tree_Oak_XL_C__meadow.png",
-    "texture:meadow_d": "assets/kit/textures/N_Tree_Oak_XL_C__meadow_d.png",
-    "preview:meadow_d": "assets/kit/previews/N_Tree_Oak_XL_C__meadow_d.png",
-    "texture:candy": "assets/kit/textures/N_Tree_Oak_XL_C__candy.png",
-    "preview:candy": "assets/kit/previews/N_Tree_Oak_XL_C__candy.png"
+    "glb": "assets/kit/meshes/N_Tree_Oak_XL_C.glb"
   },
   "timings": {
-    "build": 0.146,
-    "mesh": 0.046,
-    "bake": 0.96,
-    "render": 2.778
+    "build": 0.211,
+    "mesh": 0.039,
+    "bake": 0.0,
+    "render": 0.0
   },
   "roblox": {
     "model": null,
     "textures": {}
-  },
-  "spec": {}
+  }
 }

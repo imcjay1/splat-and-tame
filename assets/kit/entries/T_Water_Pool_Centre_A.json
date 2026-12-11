@@ -8,6 +8,8 @@
   "example": false,
   "tier": "S",
   "texture": "unique",
+  "textureReason": "over budget with the area atlas",
+  "sharedTris": 630,
   "tags": [
     "terrain",
     "water",
@@ -19,7 +21,9 @@
     "meadow",
     "candy",
     "crystal",
-    "storm"
+    "storm",
+    "candy_ab",
+    "candy_d"
   ],
   "voxelSize": 0.5,
   "voxels": [
@@ -105,7 +109,9 @@
         "meadow": "#6EC8F0",
         "candy": "#6EC8F0",
         "crystal": "#6EC8F0",
-        "storm": "#6EC8F0"
+        "storm": "#6EC8F0",
+        "candy_ab": "#7FD6F2",
+        "candy_d": "#FFF08A"
       }
     }
   ],
@@ -123,13 +129,17 @@
       ]
     }
   ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
   "geometryHash": "d7915c8be154116e",
   "glbHash": "ea8b0dd00a24b2f8",
   "textureHash": {
     "meadow": "34416bfcfff064b1",
     "candy": "f1345cff39d598c1",
     "crystal": "f8612a9b1ec13b81",
-    "storm": "45139ef1cbbd478b"
+    "storm": "45139ef1cbbd478b",
+    "candy_ab": "91b4a567667dd26f",
+    "candy_d": "e51cfdc3383082db"
   },
   "spec": {},
   "sockets": null,
@@ -138,13 +148,15 @@
     "texture:meadow": "assets/kit/textures/T_Water_Pool_Centre_A__meadow.png",
     "texture:candy": "assets/kit/textures/T_Water_Pool_Centre_A__candy.png",
     "texture:crystal": "assets/kit/textures/T_Water_Pool_Centre_A__crystal.png",
-    "texture:storm": "assets/kit/textures/T_Water_Pool_Centre_A__storm.png"
+    "texture:storm": "assets/kit/textures/T_Water_Pool_Centre_A__storm.png",
+    "texture:candy_ab": "assets/kit/textures/T_Water_Pool_Centre_A__candy_ab.png",
+    "texture:candy_d": "assets/kit/textures/T_Water_Pool_Centre_A__candy_d.png"
   },
   "timings": {
-    "build": 0.002,
-    "mesh": 0.002,
-    "bake": 0.023,
-    "render": 0.037
+    "build": 0.003,
+    "mesh": 0.013,
+    "bake": 0.073,
+    "render": 0.092
   },
   "roblox": {
     "model": null,

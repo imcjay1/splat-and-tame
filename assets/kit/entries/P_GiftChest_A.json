@@ -1,13 +1,21 @@
 {
   "name": "P_GiftChest_A",
+  "kitId": "P_GiftChest_A",
   "def": "tools/voxel/defs/hub/P_GiftChest.py",
   "variant": "A",
+  "group": "hub",
   "category": "prop",
+  "example": false,
+  "tier": "S",
+  "texture": "shared",
+  "textureReason": "default",
+  "sharedTris": 670,
   "tags": [
     "chest",
     "plot",
     "solid"
   ],
+  "solid": true,
   "island": "meadow",
   "palettes": [
     "meadow",
@@ -19,6 +27,7 @@
     18,
     12
   ],
+  "span": 18,
   "footprintStuds": [
     6.0,
     9.0,
@@ -36,13 +45,28 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 218,
+  "tris": 670,
   "budget": 900,
   "overBudget": false,
   "voxelCount": 1535,
+  "roles": [
+    "accent",
+    "accent.light",
+    "accent.shade",
+    "bark",
+    "glow",
+    "gold",
+    "gold.shade",
+    "stone",
+    "stone.light",
+    "stone.shade",
+    "wood",
+    "wood.light",
+    "wood.shade"
+  ],
   "atlas": {
-    "width": 256,
-    "height": 128,
+    "width": 1024,
+    "height": 1024,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -50,7 +74,9 @@
       "name": "P_GiftChest_A",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 184,
+      "tris": 636,
+      "transparency": 0.0,
+      "role": null,
       "size": [
         6.0,
         8.5,
@@ -61,7 +87,6 @@
         4.25,
         0.0
       ],
-      "transparency": 0.0,
       "colour": null
     },
     {
@@ -69,6 +94,8 @@
       "material": "Neon",
       "textured": false,
       "tris": 34,
+      "transparency": 0.0,
+      "role": "glow",
       "size": [
         4.5,
         1.5,
@@ -79,30 +106,89 @@
         8.25,
         0.0
       ],
-      "transparency": 0.0,
       "colour": {
         "meadow": "#FFE9A0",
         "candy": "#8FF0D0"
       }
     }
   ],
-  "geometryHash": "2e406212376553fc",
-  "textureHash": {
-    "meadow": "59455fb396e29517",
-    "candy": "d34d2ac5f07831de"
-  },
+  "collision": [
+    {
+      "c": [
+        0.0,
+        3.5,
+        0.0
+      ],
+      "s": [
+        6.0,
+        7.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        3.0,
+        -2.5
+      ],
+      "s": [
+        4.0,
+        6.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        3.0,
+        2.5
+      ],
+      "s": [
+        4.0,
+        6.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        7.5,
+        0.0
+      ],
+      "s": [
+        4.0,
+        1.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        2.5,
+        7.5,
+        1.5
+      ],
+      "s": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    }
+  ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
+  "geometryHash": "787fcbf0bb62dec5",
+  "glbHash": "2e27ac21240c6292",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/P_GiftChest_A.glb",
-    "texture:meadow": "assets/kit/textures/P_GiftChest_A__meadow.png",
-    "preview:meadow": "assets/kit/previews/P_GiftChest_A__meadow.png",
-    "texture:candy": "assets/kit/textures/P_GiftChest_A__candy.png",
-    "preview:candy": "assets/kit/previews/P_GiftChest_A__candy.png"
+    "glb": "assets/kit/meshes/P_GiftChest_A.glb"
   },
   "timings": {
-    "build": 0.005,
-    "mesh": 0.002,
-    "bake": 0.104,
-    "render": 2.384
+    "build": 0.002,
+    "mesh": 0.001,
+    "bake": 0.0,
+    "render": 0.0
   },
   "roblox": {
     "model": null,

@@ -1,13 +1,21 @@
 {
   "name": "D_Windchime_B",
-  "def": "tools/voxel/defs/D_Windchime.py",
+  "kitId": "D_Windchime_B",
+  "def": "tools/voxel/defs/decor/D_Windchime.py",
   "variant": "B",
+  "group": "decor",
   "category": "prop",
+  "example": false,
+  "tier": "S",
+  "texture": "shared",
+  "textureReason": "default",
+  "sharedTris": 222,
   "tags": [
     "decor",
     "chime",
     "windy"
   ],
+  "solid": false,
   "island": "any",
   "palettes": [
     "meadow_a",
@@ -22,6 +30,7 @@
     18,
     16
   ],
+  "span": 18,
   "footprintStuds": [
     8.0,
     9.0,
@@ -39,13 +48,24 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 176,
+  "tris": 222,
   "budget": 2000,
   "overBudget": false,
   "voxelCount": 207,
+  "roles": [
+    "bark",
+    "bark.light",
+    "bark.shade",
+    "gold",
+    "metal",
+    "metal.light",
+    "metal.shade",
+    "soil",
+    "water"
+  ],
   "atlas": {
-    "width": 256,
-    "height": 128,
+    "width": 1024,
+    "height": 1024,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -53,7 +73,9 @@
       "name": "D_Windchime_B",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 162,
+      "tris": 208,
+      "transparency": 0.0,
+      "role": null,
       "size": [
         5.0,
         8.5,
@@ -64,14 +86,15 @@
         4.25,
         0.25
       ],
-      "transparency": 0.0,
       "colour": null
     },
     {
       "name": "D_Windchime_B_Water",
       "material": "Glass",
-      "textured": false,
+      "textured": true,
       "tris": 14,
+      "transparency": 0.35,
+      "role": "water",
       "size": [
         1.0,
         1.0,
@@ -82,42 +105,98 @@
         2.0,
         0.0
       ],
-      "transparency": 0.35,
-      "colour": {
-        "meadow_a": "#5FBDEB",
-        "candy_a": "#7FD6F2",
-        "crystal_a": "#6EC8F5",
-        "storm_a": "#3FA8C8",
-        "hub": "#5FBDEB"
-      }
+      "colour": null
     }
   ],
-  "geometryHash": "134003ef187b5aeb",
-  "textureHash": {
-    "meadow_a": "647f412b901a2e1a",
-    "candy_a": "4d936c2290d093bf",
-    "crystal_a": "254d0cc68e81aa57",
-    "storm_a": "d57a9b6cbd0a2b26",
-    "hub": "46c929da10b2985f"
-  },
+  "collision": [
+    {
+      "c": [
+        0.0,
+        0.5,
+        0.0
+      ],
+      "s": [
+        2.0,
+        1.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        3.5,
+        2.0,
+        -0.5
+      ],
+      "s": [
+        1.0,
+        2.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        2.5,
+        2.5,
+        0.0
+      ],
+      "s": [
+        1.0,
+        1.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        3.0,
+        5.5,
+        0.5
+      ],
+      "s": [
+        2.0,
+        1.0,
+        3.0
+      ]
+    },
+    {
+      "c": [
+        0.5,
+        7.5,
+        0.0
+      ],
+      "s": [
+        1.0,
+        1.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        2.5,
+        7.5,
+        0.0
+      ],
+      "s": [
+        1.0,
+        1.0,
+        2.0
+      ]
+    }
+  ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
+  "geometryHash": "4e10ec97b258b0e0",
+  "glbHash": "b308cb5da3bd3aea",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/D_Windchime_B.glb",
-    "texture:meadow_a": "assets/kit/textures/D_Windchime_B__meadow_a.png",
-    "preview:meadow_a": "assets/kit/previews/D_Windchime_B__meadow_a.png",
-    "texture:candy_a": "assets/kit/textures/D_Windchime_B__candy_a.png",
-    "preview:candy_a": "assets/kit/previews/D_Windchime_B__candy_a.png",
-    "texture:crystal_a": "assets/kit/textures/D_Windchime_B__crystal_a.png",
-    "preview:crystal_a": "assets/kit/previews/D_Windchime_B__crystal_a.png",
-    "texture:storm_a": "assets/kit/textures/D_Windchime_B__storm_a.png",
-    "preview:storm_a": "assets/kit/previews/D_Windchime_B__storm_a.png",
-    "texture:hub": "assets/kit/textures/D_Windchime_B__hub.png",
-    "preview:hub": "assets/kit/previews/D_Windchime_B__hub.png"
+    "glb": "assets/kit/meshes/D_Windchime_B.glb"
   },
   "timings": {
     "build": 0.001,
-    "mesh": 0.016,
-    "bake": 0.179,
-    "render": 1.903
+    "mesh": 0.004,
+    "bake": 0.0,
+    "render": 0.0
   },
   "roblox": {
     "model": null,

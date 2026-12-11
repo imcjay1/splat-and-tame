@@ -1,14 +1,22 @@
 {
   "name": "D_FootBridge_B",
-  "def": "tools/voxel/defs/D_FootBridge.py",
+  "kitId": "D_FootBridge_B",
+  "def": "tools/voxel/defs/decor/D_FootBridge.py",
   "variant": "B",
+  "group": "decor",
   "category": "prop",
+  "example": false,
+  "tier": "S",
+  "texture": "shared",
+  "textureReason": "default",
+  "sharedTris": 1136,
   "tags": [
     "decor",
     "bridge",
     "walkable",
     "solid"
   ],
+  "solid": true,
   "island": "any",
   "palettes": [
     "meadow_a",
@@ -23,6 +31,7 @@
     14,
     32
   ],
+  "span": 32,
   "footprintStuds": [
     8.0,
     7.0,
@@ -40,13 +49,19 @@
   ],
   "groundY": 1.5,
   "closedSides": [],
-  "tris": 162,
+  "tris": 1136,
   "budget": 2000,
   "overBudget": false,
   "voxelCount": 1368,
+  "roles": [
+    "leaf",
+    "stone",
+    "stone.light",
+    "stone.shade"
+  ],
   "atlas": {
-    "width": 256,
-    "height": 256,
+    "width": 1024,
+    "height": 1024,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -54,7 +69,9 @@
       "name": "D_FootBridge_B",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 162,
+      "tris": 1136,
+      "transparency": 0.0,
+      "role": null,
       "size": [
         8.0,
         3.5,
@@ -65,36 +82,38 @@
         2.25,
         0.0
       ],
-      "transparency": 0.0,
       "colour": null
     }
   ],
-  "geometryHash": "08f37723894eb2da",
-  "textureHash": {
-    "meadow_a": "3e8fea60b0d3da9d",
-    "candy_a": "47f5ab85fff8a4c0",
-    "crystal_a": "5475cc4257f1561d",
-    "storm_a": "2044f31fe61ae14c",
-    "hub": "d202fdf53d89cc66"
-  },
+  "collision": [
+    {
+      "c": [
+        0.0,
+        0.75,
+        0.0
+      ],
+      "s": [
+        8.0,
+        1.5,
+        16.0
+      ]
+    }
+  ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
+  "geometryHash": "45f34d5cdb44bf80",
+  "glbHash": "1a2b6b092e1dbe1f",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/D_FootBridge_B.glb",
-    "texture:meadow_a": "assets/kit/textures/D_FootBridge_B__meadow_a.png",
-    "preview:meadow_a": "assets/kit/previews/D_FootBridge_B__meadow_a.png",
-    "texture:candy_a": "assets/kit/textures/D_FootBridge_B__candy_a.png",
-    "preview:candy_a": "assets/kit/previews/D_FootBridge_B__candy_a.png",
-    "texture:crystal_a": "assets/kit/textures/D_FootBridge_B__crystal_a.png",
-    "preview:crystal_a": "assets/kit/previews/D_FootBridge_B__crystal_a.png",
-    "texture:storm_a": "assets/kit/textures/D_FootBridge_B__storm_a.png",
-    "preview:storm_a": "assets/kit/previews/D_FootBridge_B__storm_a.png",
-    "texture:hub": "assets/kit/textures/D_FootBridge_B__hub.png",
-    "preview:hub": "assets/kit/previews/D_FootBridge_B__hub.png"
+    "glb": "assets/kit/meshes/D_FootBridge_B.glb"
   },
   "timings": {
     "build": 0.002,
-    "mesh": 0.025,
-    "bake": 0.199,
-    "render": 4.43
+    "mesh": 0.014,
+    "bake": 0.0,
+    "render": 0.0
   },
   "roblox": {
     "model": null,

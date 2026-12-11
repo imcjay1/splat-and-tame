@@ -8,6 +8,8 @@
   "example": false,
   "tier": "S",
   "texture": "unique",
+  "textureReason": "over budget with the area atlas",
+  "sharedTris": 542,
   "tags": [
     "terrain",
     "path",
@@ -150,6 +152,8 @@
       ]
     }
   ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
   "geometryHash": "69762a9e83a531cb",
   "glbHash": "0d8d97d3d2519859",
   "textureHash": {
@@ -170,7 +174,7 @@
   "timings": {
     "build": 0.001,
     "mesh": 0.001,
-    "bake": 0.039,
+    "bake": 0.012,
     "render": 0.0
   },
   "roblox": {

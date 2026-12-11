@@ -1,13 +1,21 @@
 {
   "name": "St_AirshipProp_C",
+  "kitId": "St_AirshipProp_C",
   "def": "tools/voxel/defs/storm/St_AirshipProp.py",
   "variant": "C",
+  "group": "storm",
   "category": "prop",
+  "example": false,
+  "tier": "S",
+  "texture": "shared",
+  "textureReason": "default",
+  "sharedTris": 422,
   "tags": [
     "storm",
     "decor",
     "solid"
   ],
+  "solid": true,
   "island": "storm",
   "palettes": [
     "storm_a",
@@ -27,6 +35,7 @@
     28,
     10
   ],
+  "span": 28,
   "footprintStuds": [
     12.0,
     14.0,
@@ -44,13 +53,24 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 290,
+  "tris": 422,
   "budget": 1200,
   "overBudget": false,
   "voxelCount": 708,
+  "roles": [
+    "accent",
+    "gold",
+    "grass",
+    "grass.light",
+    "grass.shade",
+    "metal",
+    "metal.light",
+    "rock",
+    "rock.shade"
+  ],
   "atlas": {
-    "width": 256,
-    "height": 128,
+    "width": 1024,
+    "height": 1024,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -58,7 +78,9 @@
       "name": "St_AirshipProp_C",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 290,
+      "tris": 422,
+      "transparency": 0.0,
+      "role": null,
       "size": [
         11.5,
         10.5,
@@ -69,51 +91,74 @@
         5.25,
         0.0
       ],
-      "transparency": 0.0,
       "colour": null
     }
   ],
-  "geometryHash": "01f991fab56e8f0f",
-  "textureHash": {
-    "storm_a": "e5b3d0381c2a3de6",
-    "storm_ab": "1ad82a96793965e5",
-    "storm_b": "8e66eb203467bf4a",
-    "storm_bb": "0d320ad942a5b4fa",
-    "storm_c": "714e3741b114b405",
-    "storm_cb": "6e64b6540b517363",
-    "storm_d": "58488b0b69f7df71",
-    "storm_db": "e311a48a7a7fb1fb",
-    "storm_e": "d38aaa44da81bcd2",
-    "storm_eb": "bb1fad4524603621"
-  },
+  "collision": [
+    {
+      "c": [
+        0.0,
+        1.0,
+        -0.5
+      ],
+      "s": [
+        8.0,
+        2.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        3.0,
+        5.0,
+        0.5
+      ],
+      "s": [
+        2.0,
+        6.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        5.0,
+        5.0,
+        0.5
+      ],
+      "s": [
+        2.0,
+        2.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        -2.0,
+        7.0,
+        0.5
+      ],
+      "s": [
+        4.0,
+        2.0,
+        2.0
+      ]
+    }
+  ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
+  "geometryHash": "2aac3e8f1aaa0948",
+  "glbHash": "a73a619a56b69ed2",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/St_AirshipProp_C.glb",
-    "texture:storm_a": "assets/kit/textures/St_AirshipProp_C__storm_a.png",
-    "preview:storm_a": "assets/kit/previews/St_AirshipProp_C__storm_a.png",
-    "texture:storm_ab": "assets/kit/textures/St_AirshipProp_C__storm_ab.png",
-    "preview:storm_ab": "assets/kit/previews/St_AirshipProp_C__storm_ab.png",
-    "texture:storm_b": "assets/kit/textures/St_AirshipProp_C__storm_b.png",
-    "preview:storm_b": "assets/kit/previews/St_AirshipProp_C__storm_b.png",
-    "texture:storm_bb": "assets/kit/textures/St_AirshipProp_C__storm_bb.png",
-    "preview:storm_bb": "assets/kit/previews/St_AirshipProp_C__storm_bb.png",
-    "texture:storm_c": "assets/kit/textures/St_AirshipProp_C__storm_c.png",
-    "preview:storm_c": "assets/kit/previews/St_AirshipProp_C__storm_c.png",
-    "texture:storm_cb": "assets/kit/textures/St_AirshipProp_C__storm_cb.png",
-    "preview:storm_cb": "assets/kit/previews/St_AirshipProp_C__storm_cb.png",
-    "texture:storm_d": "assets/kit/textures/St_AirshipProp_C__storm_d.png",
-    "preview:storm_d": "assets/kit/previews/St_AirshipProp_C__storm_d.png",
-    "texture:storm_db": "assets/kit/textures/St_AirshipProp_C__storm_db.png",
-    "preview:storm_db": "assets/kit/previews/St_AirshipProp_C__storm_db.png",
-    "texture:storm_e": "assets/kit/textures/St_AirshipProp_C__storm_e.png",
-    "preview:storm_e": "assets/kit/previews/St_AirshipProp_C__storm_e.png",
-    "texture:storm_eb": "assets/kit/textures/St_AirshipProp_C__storm_eb.png",
-    "preview:storm_eb": "assets/kit/previews/St_AirshipProp_C__storm_eb.png"
+    "glb": "assets/kit/meshes/St_AirshipProp_C.glb"
   },
   "timings": {
     "build": 0.001,
-    "mesh": 0.006,
-    "bake": 0.364,
-    "render": 5.008
+    "mesh": 0.001,
+    "bake": 0.0,
+    "render": 0.0
   },
   "roblox": {
     "model": null,

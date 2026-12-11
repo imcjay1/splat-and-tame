@@ -1,14 +1,22 @@
 {
   "name": "C_ToffeeFall_B",
+  "kitId": "C_ToffeeFall_B",
   "def": "tools/voxel/defs/candy/ToffeeFall.py",
   "variant": "B",
+  "group": "candy",
   "category": "building",
+  "example": false,
+  "tier": "S",
+  "texture": "shared",
+  "textureReason": "default",
+  "sharedTris": 2998,
   "tags": [
     "candy",
     "setpiece",
     "waterfall",
     "solid"
   ],
+  "solid": true,
   "island": "candy",
   "palettes": [
     "candy_a",
@@ -28,6 +36,7 @@
     66,
     34
   ],
+  "span": 66,
   "footprintStuds": [
     22.0,
     33.0,
@@ -45,13 +54,27 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 1466,
+  "tris": 2998,
   "budget": 6000,
   "overBudget": false,
   "voxelCount": 49940,
+  "roles": [
+    "choc",
+    "choc.light",
+    "choc.light.light",
+    "choc.shade",
+    "cloth.shade",
+    "leaf",
+    "leaf.light",
+    "leaf.shade",
+    "leaf_alt",
+    "roof",
+    "trim",
+    "trim.light"
+  ],
   "atlas": {
-    "width": 512,
-    "height": 512,
+    "width": 1024,
+    "height": 1024,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -59,7 +82,9 @@
       "name": "C_ToffeeFall_B",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 1466,
+      "tris": 2998,
+      "transparency": 0.0,
+      "role": null,
       "size": [
         20.0,
         32.0,
@@ -70,51 +95,134 @@
         16.0,
         0.0
       ],
-      "transparency": 0.0,
       "colour": null
     }
   ],
-  "geometryHash": "cfffbf8a8f14c8fb",
-  "textureHash": {
-    "candy_a": "d571608909fd0142",
-    "candy_ab": "f23821406777c434",
-    "candy_b": "a12f392f127703cc",
-    "candy_bb": "53c0ba6241ae8201",
-    "candy_c": "b099d74fcb68ea2f",
-    "candy_cb": "56e561e34634ca33",
-    "candy_d": "c5f5c8fcd25842a8",
-    "candy_db": "08ce7afa59814a57",
-    "candy_e": "5aacb5d316581fe2",
-    "candy_eb": "438fdbd0eb3123ba"
-  },
+  "collision": [
+    {
+      "c": [
+        -1.0,
+        6.0,
+        1.5
+      ],
+      "s": [
+        20.0,
+        12.0,
+        12.0
+      ]
+    },
+    {
+      "c": [
+        1.0,
+        2.0,
+        -6.5
+      ],
+      "s": [
+        16.0,
+        4.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        1.0,
+        6.0,
+        -6.5
+      ],
+      "s": [
+        8.0,
+        4.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        1.0,
+        16.0,
+        1.5
+      ],
+      "s": [
+        16.0,
+        8.0,
+        12.0
+      ]
+    },
+    {
+      "c": [
+        -1.0,
+        22.0,
+        1.5
+      ],
+      "s": [
+        12.0,
+        4.0,
+        12.0
+      ]
+    },
+    {
+      "c": [
+        7.0,
+        24.0,
+        3.5
+      ],
+      "s": [
+        4.0,
+        8.0,
+        8.0
+      ]
+    },
+    {
+      "c": [
+        -1.0,
+        28.0,
+        3.5
+      ],
+      "s": [
+        12.0,
+        8.0,
+        8.0
+      ]
+    },
+    {
+      "c": [
+        1.0,
+        26.0,
+        -2.5
+      ],
+      "s": [
+        8.0,
+        4.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        7.0,
+        30.0,
+        5.5
+      ],
+      "s": [
+        4.0,
+        4.0,
+        4.0
+      ]
+    }
+  ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
+  "geometryHash": "785fd995922f0554",
+  "glbHash": "8e94143f7889e37f",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/C_ToffeeFall_B.glb",
-    "texture:candy_a": "assets/kit/textures/C_ToffeeFall_B__candy_a.png",
-    "preview:candy_a": "assets/kit/previews/C_ToffeeFall_B__candy_a.png",
-    "texture:candy_ab": "assets/kit/textures/C_ToffeeFall_B__candy_ab.png",
-    "preview:candy_ab": "assets/kit/previews/C_ToffeeFall_B__candy_ab.png",
-    "texture:candy_b": "assets/kit/textures/C_ToffeeFall_B__candy_b.png",
-    "preview:candy_b": "assets/kit/previews/C_ToffeeFall_B__candy_b.png",
-    "texture:candy_bb": "assets/kit/textures/C_ToffeeFall_B__candy_bb.png",
-    "preview:candy_bb": "assets/kit/previews/C_ToffeeFall_B__candy_bb.png",
-    "texture:candy_c": "assets/kit/textures/C_ToffeeFall_B__candy_c.png",
-    "preview:candy_c": "assets/kit/previews/C_ToffeeFall_B__candy_c.png",
-    "texture:candy_cb": "assets/kit/textures/C_ToffeeFall_B__candy_cb.png",
-    "preview:candy_cb": "assets/kit/previews/C_ToffeeFall_B__candy_cb.png",
-    "texture:candy_d": "assets/kit/textures/C_ToffeeFall_B__candy_d.png",
-    "preview:candy_d": "assets/kit/previews/C_ToffeeFall_B__candy_d.png",
-    "texture:candy_db": "assets/kit/textures/C_ToffeeFall_B__candy_db.png",
-    "preview:candy_db": "assets/kit/previews/C_ToffeeFall_B__candy_db.png",
-    "texture:candy_e": "assets/kit/textures/C_ToffeeFall_B__candy_e.png",
-    "preview:candy_e": "assets/kit/previews/C_ToffeeFall_B__candy_e.png",
-    "texture:candy_eb": "assets/kit/textures/C_ToffeeFall_B__candy_eb.png",
-    "preview:candy_eb": "assets/kit/previews/C_ToffeeFall_B__candy_eb.png"
+    "glb": "assets/kit/meshes/C_ToffeeFall_B.glb"
   },
   "timings": {
-    "build": 0.186,
-    "mesh": 0.038,
-    "bake": 1.873,
-    "render": 11.048
+    "build": 0.139,
+    "mesh": 0.018,
+    "bake": 0.0,
+    "render": 0.0
   },
   "roblox": {
     "model": null,

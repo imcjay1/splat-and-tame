@@ -1,14 +1,22 @@
 {
   "name": "C_RockCandyWall_A",
+  "kitId": "C_RockCandyWall_A",
   "def": "tools/voxel/defs/candy/RockCandyWall.py",
   "variant": "A",
+  "group": "candy",
   "category": "cliff",
+  "example": false,
+  "tier": "S",
+  "texture": "unique",
+  "textureReason": "over budget with the area atlas",
+  "sharedTris": 2722,
   "tags": [
     "candy",
     "wall",
     "cliff",
     "solid"
   ],
+  "solid": true,
   "island": "candy",
   "palettes": [
     "candy_a",
@@ -28,6 +36,7 @@
     38,
     14
   ],
+  "span": 48,
   "footprintStuds": [
     24.0,
     19.0,
@@ -49,6 +58,16 @@
   "budget": 2500,
   "overBudget": false,
   "voxelCount": 12588,
+  "roles": [
+    "leaf_alt",
+    "leaf_alt.light",
+    "roof",
+    "roof.light",
+    "roof.shade",
+    "trim",
+    "trim.light",
+    "trim.shade"
+  ],
   "atlas": {
     "width": 512,
     "height": 512,
@@ -60,6 +79,8 @@
       "material": "SmoothPlastic",
       "textured": true,
       "tris": 1098,
+      "transparency": 0.0,
+      "role": null,
       "size": [
         24.0,
         18.5,
@@ -70,11 +91,75 @@
         9.25,
         0.0
       ],
-      "transparency": 0.0,
       "colour": null
     }
   ],
+  "collision": [
+    {
+      "c": [
+        0.0,
+        4.0,
+        0.0
+      ],
+      "s": [
+        24.0,
+        8.0,
+        7.0
+      ]
+    },
+    {
+      "c": [
+        -10.0,
+        10.0,
+        -1.5
+      ],
+      "s": [
+        4.0,
+        4.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        10.0,
+        -1.5
+      ],
+      "s": [
+        8.0,
+        4.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        10.0,
+        10.0,
+        -1.5
+      ],
+      "s": [
+        4.0,
+        4.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        2.0,
+        14.0,
+        -1.5
+      ],
+      "s": [
+        4.0,
+        4.0,
+        4.0
+      ]
+    }
+  ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
   "geometryHash": "c14c96241a1f80d2",
+  "glbHash": "16d186c404ef4652",
   "textureHash": {
     "candy_a": "0c0c6c76c88898fe",
     "candy_ab": "0c0c6c76c88898fe",
@@ -87,34 +172,26 @@
     "candy_e": "0e85cb6b44c379a3",
     "candy_eb": "0e85cb6b44c379a3"
   },
+  "spec": {},
+  "sockets": null,
   "files": {
     "glb": "assets/kit/meshes/C_RockCandyWall_A.glb",
     "texture:candy_a": "assets/kit/textures/C_RockCandyWall_A__candy_a.png",
-    "preview:candy_a": "assets/kit/previews/C_RockCandyWall_A__candy_a.png",
     "texture:candy_ab": "assets/kit/textures/C_RockCandyWall_A__candy_ab.png",
-    "preview:candy_ab": "assets/kit/previews/C_RockCandyWall_A__candy_ab.png",
     "texture:candy_b": "assets/kit/textures/C_RockCandyWall_A__candy_b.png",
-    "preview:candy_b": "assets/kit/previews/C_RockCandyWall_A__candy_b.png",
     "texture:candy_bb": "assets/kit/textures/C_RockCandyWall_A__candy_bb.png",
-    "preview:candy_bb": "assets/kit/previews/C_RockCandyWall_A__candy_bb.png",
     "texture:candy_c": "assets/kit/textures/C_RockCandyWall_A__candy_c.png",
-    "preview:candy_c": "assets/kit/previews/C_RockCandyWall_A__candy_c.png",
     "texture:candy_cb": "assets/kit/textures/C_RockCandyWall_A__candy_cb.png",
-    "preview:candy_cb": "assets/kit/previews/C_RockCandyWall_A__candy_cb.png",
     "texture:candy_d": "assets/kit/textures/C_RockCandyWall_A__candy_d.png",
-    "preview:candy_d": "assets/kit/previews/C_RockCandyWall_A__candy_d.png",
     "texture:candy_db": "assets/kit/textures/C_RockCandyWall_A__candy_db.png",
-    "preview:candy_db": "assets/kit/previews/C_RockCandyWall_A__candy_db.png",
     "texture:candy_e": "assets/kit/textures/C_RockCandyWall_A__candy_e.png",
-    "preview:candy_e": "assets/kit/previews/C_RockCandyWall_A__candy_e.png",
-    "texture:candy_eb": "assets/kit/textures/C_RockCandyWall_A__candy_eb.png",
-    "preview:candy_eb": "assets/kit/previews/C_RockCandyWall_A__candy_eb.png"
+    "texture:candy_eb": "assets/kit/textures/C_RockCandyWall_A__candy_eb.png"
   },
   "timings": {
-    "build": 0.057,
-    "mesh": 0.017,
-    "bake": 1.642,
-    "render": 12.885
+    "build": 0.019,
+    "mesh": 0.016,
+    "bake": 0.633,
+    "render": 0.0
   },
   "roblox": {
     "model": null,

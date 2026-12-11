@@ -1,12 +1,20 @@
 {
   "name": "H_Leaderboard_A",
+  "kitId": "H_Leaderboard_A",
   "def": "tools/voxel/defs/hub/H_Leaderboard.py",
   "variant": "A",
+  "group": "hub",
   "category": "prop",
+  "example": false,
+  "tier": "S",
+  "texture": "shared",
+  "textureReason": "default",
+  "sharedTris": 726,
   "tags": [
     "leaderboard",
     "solid"
   ],
+  "solid": true,
   "island": "meadow",
   "palettes": [
     "meadow",
@@ -18,6 +26,7 @@
     28,
     6
   ],
+  "span": 28,
   "footprintStuds": [
     14.0,
     14.0,
@@ -35,13 +44,26 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 358,
+  "tris": 726,
   "budget": 800,
   "overBudget": false,
   "voxelCount": 1716,
+  "roles": [
+    "bark",
+    "bark.shade",
+    "glow",
+    "gold",
+    "roof",
+    "roof.shade",
+    "stone",
+    "trim",
+    "wood",
+    "wood.light",
+    "wood.shade"
+  ],
   "atlas": {
-    "width": 512,
-    "height": 256,
+    "width": 1024,
+    "height": 1024,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -49,7 +71,9 @@
       "name": "H_Leaderboard_A",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 342,
+      "tris": 710,
+      "transparency": 0.0,
+      "role": null,
       "size": [
         14.0,
         14.0,
@@ -60,7 +84,6 @@
         7.0,
         0.0
       ],
-      "transparency": 0.0,
       "colour": null
     },
     {
@@ -68,6 +91,8 @@
       "material": "Neon",
       "textured": false,
       "tris": 16,
+      "transparency": 0.0,
+      "role": "glow",
       "size": [
         12.0,
         1.0,
@@ -78,30 +103,103 @@
         12.0,
         -0.5
       ],
-      "transparency": 0.0,
       "colour": {
         "meadow": "#FFE9A0",
         "candy": "#8FF0D0"
       }
     }
   ],
-  "geometryHash": "141b9a16f40b923b",
-  "textureHash": {
-    "meadow": "49d1c1e3700fc5f2",
-    "candy": "67777f993ba4183d"
+  "collision": [
+    {
+      "c": [
+        -6.0,
+        6.0,
+        -0.5
+      ],
+      "s": [
+        2.0,
+        12.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        6.0,
+        6.0,
+        -0.5
+      ],
+      "s": [
+        2.0,
+        12.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        -4.0,
+        7.0,
+        -0.5
+      ],
+      "s": [
+        2.0,
+        10.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        4.0,
+        7.0,
+        -0.5
+      ],
+      "s": [
+        2.0,
+        10.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        8.0,
+        -0.5
+      ],
+      "s": [
+        6.0,
+        8.0,
+        2.0
+      ]
+    }
+  ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
+  "geometryHash": "99efe9c37965593f",
+  "glbHash": "b74634e30b002ac1",
+  "textureHash": {},
+  "spec": {},
+  "sockets": {
+    "plateFront": {
+      "face": "Front",
+      "sizeStuds": [
+        11,
+        6.5
+      ],
+      "centreStuds": [
+        0,
+        4.75,
+        -1.5
+      ],
+      "note": "flush with the front bounding face; SurfaceGui Face = Front"
+    }
   },
   "files": {
-    "glb": "assets/kit/meshes/H_Leaderboard_A.glb",
-    "texture:meadow": "assets/kit/textures/H_Leaderboard_A__meadow.png",
-    "preview:meadow": "assets/kit/previews/H_Leaderboard_A__meadow.png",
-    "texture:candy": "assets/kit/textures/H_Leaderboard_A__candy.png",
-    "preview:candy": "assets/kit/previews/H_Leaderboard_A__candy.png"
+    "glb": "assets/kit/meshes/H_Leaderboard_A.glb"
   },
   "timings": {
     "build": 0.002,
-    "mesh": 0.023,
-    "bake": 0.178,
-    "render": 2.605
+    "mesh": 0.002,
+    "bake": 0.012,
+    "render": 0.0
   },
   "roblox": {
     "model": null,

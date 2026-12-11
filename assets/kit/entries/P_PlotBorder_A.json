@@ -1,13 +1,21 @@
 {
   "name": "P_PlotBorder_A",
+  "kitId": "P_PlotBorder_A",
   "def": "tools/voxel/defs/hub/P_PlotBorder.py",
   "variant": "A",
+  "group": "hub",
   "category": "fence",
+  "example": false,
+  "tier": "S",
+  "texture": "unique",
+  "textureReason": "over budget with the area atlas",
+  "sharedTris": 382,
   "tags": [
     "plot",
     "border",
     "solid"
   ],
+  "solid": true,
   "island": "meadow",
   "palettes": [
     "meadow",
@@ -19,6 +27,7 @@
     6,
     6
   ],
+  "span": 32,
   "footprintStuds": [
     16.0,
     3.0,
@@ -40,6 +49,14 @@
   "budget": 300,
   "overBudget": false,
   "voxelCount": 960,
+  "roles": [
+    "gold",
+    "grass",
+    "grass.shade",
+    "stone",
+    "stone.light",
+    "stone.shade"
+  ],
   "atlas": {
     "width": 256,
     "height": 256,
@@ -51,6 +68,8 @@
       "material": "SmoothPlastic",
       "textured": true,
       "tris": 36,
+      "transparency": 0.0,
+      "role": null,
       "size": [
         16.0,
         3.0,
@@ -61,27 +80,55 @@
         1.5,
         0.0
       ],
-      "transparency": 0.0,
       "colour": null
     }
   ],
+  "collision": [
+    {
+      "c": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "s": [
+        16.0,
+        2.0,
+        3.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        2.5,
+        0.0
+      ],
+      "s": [
+        16.0,
+        1.0,
+        1.0
+      ]
+    }
+  ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
   "geometryHash": "2fdcfe84e19fb92c",
+  "glbHash": "3a8266a82cd36874",
   "textureHash": {
     "meadow": "62d07f0bda53b7f9",
     "candy": "d2b58127274ca3a8"
   },
+  "spec": {},
+  "sockets": null,
   "files": {
     "glb": "assets/kit/meshes/P_PlotBorder_A.glb",
     "texture:meadow": "assets/kit/textures/P_PlotBorder_A__meadow.png",
-    "preview:meadow": "assets/kit/previews/P_PlotBorder_A__meadow.png",
-    "texture:candy": "assets/kit/textures/P_PlotBorder_A__candy.png",
-    "preview:candy": "assets/kit/previews/P_PlotBorder_A__candy.png"
+    "texture:candy": "assets/kit/textures/P_PlotBorder_A__candy.png"
   },
   "timings": {
-    "build": 0.008,
+    "build": 0.002,
     "mesh": 0.001,
-    "bake": 0.075,
-    "render": 3.612
+    "bake": 0.011,
+    "render": 0.0
   },
   "roblox": {
     "model": null,

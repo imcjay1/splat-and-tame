@@ -1,13 +1,21 @@
 {
   "name": "St_WeatherVane_B",
+  "kitId": "St_WeatherVane_B",
   "def": "tools/voxel/defs/storm/St_WeatherVane.py",
   "variant": "B",
+  "group": "storm",
   "category": "prop",
+  "example": false,
+  "tier": "S",
+  "texture": "shared",
+  "textureReason": "default",
+  "sharedTris": 550,
   "tags": [
     "storm",
     "decor",
     "solid"
   ],
+  "solid": true,
   "island": "storm",
   "palettes": [
     "storm_a",
@@ -27,6 +35,7 @@
     44,
     24
   ],
+  "span": 44,
   "footprintStuds": [
     12.0,
     22.0,
@@ -44,13 +53,24 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 370,
+  "tris": 550,
   "budget": 1200,
   "overBudget": false,
   "voxelCount": 1088,
+  "roles": [
+    "gold",
+    "gold.shade",
+    "grass",
+    "grass.light",
+    "grass.shade",
+    "metal",
+    "metal.light",
+    "rock",
+    "stone"
+  ],
   "atlas": {
-    "width": 256,
-    "height": 256,
+    "width": 1024,
+    "height": 1024,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -58,7 +78,9 @@
       "name": "St_WeatherVane_B",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 370,
+      "tris": 550,
+      "transparency": 0.0,
+      "role": null,
       "size": [
         11.0,
         22.0,
@@ -69,51 +91,74 @@
         11.0,
         0.0
       ],
-      "transparency": 0.0,
       "colour": null
     }
   ],
-  "geometryHash": "c69fefae23387587",
-  "textureHash": {
-    "storm_a": "f7dc475a89784974",
-    "storm_ab": "1ec5d359cd04f9da",
-    "storm_b": "559c197196d9e2c6",
-    "storm_bb": "f8999eda54ff088a",
-    "storm_c": "9045dbe19afc3bd9",
-    "storm_cb": "8ee218f6328d7001",
-    "storm_d": "ddbb98d859a46f77",
-    "storm_db": "43c24293efcf8060",
-    "storm_e": "048e8d3d97826343",
-    "storm_eb": "af59438ca65ab448"
-  },
+  "collision": [
+    {
+      "c": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "s": [
+        4.0,
+        2.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        19.0,
+        0.0
+      ],
+      "s": [
+        4.0,
+        2.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        -3.0,
+        21.0,
+        0.0
+      ],
+      "s": [
+        2.0,
+        2.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        3.0,
+        21.0,
+        0.0
+      ],
+      "s": [
+        2.0,
+        2.0,
+        4.0
+      ]
+    }
+  ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
+  "geometryHash": "a27c75805a297e3a",
+  "glbHash": "5afa5c15ee65192b",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/St_WeatherVane_B.glb",
-    "texture:storm_a": "assets/kit/textures/St_WeatherVane_B__storm_a.png",
-    "preview:storm_a": "assets/kit/previews/St_WeatherVane_B__storm_a.png",
-    "texture:storm_ab": "assets/kit/textures/St_WeatherVane_B__storm_ab.png",
-    "preview:storm_ab": "assets/kit/previews/St_WeatherVane_B__storm_ab.png",
-    "texture:storm_b": "assets/kit/textures/St_WeatherVane_B__storm_b.png",
-    "preview:storm_b": "assets/kit/previews/St_WeatherVane_B__storm_b.png",
-    "texture:storm_bb": "assets/kit/textures/St_WeatherVane_B__storm_bb.png",
-    "preview:storm_bb": "assets/kit/previews/St_WeatherVane_B__storm_bb.png",
-    "texture:storm_c": "assets/kit/textures/St_WeatherVane_B__storm_c.png",
-    "preview:storm_c": "assets/kit/previews/St_WeatherVane_B__storm_c.png",
-    "texture:storm_cb": "assets/kit/textures/St_WeatherVane_B__storm_cb.png",
-    "preview:storm_cb": "assets/kit/previews/St_WeatherVane_B__storm_cb.png",
-    "texture:storm_d": "assets/kit/textures/St_WeatherVane_B__storm_d.png",
-    "preview:storm_d": "assets/kit/previews/St_WeatherVane_B__storm_d.png",
-    "texture:storm_db": "assets/kit/textures/St_WeatherVane_B__storm_db.png",
-    "preview:storm_db": "assets/kit/previews/St_WeatherVane_B__storm_db.png",
-    "texture:storm_e": "assets/kit/textures/St_WeatherVane_B__storm_e.png",
-    "preview:storm_e": "assets/kit/previews/St_WeatherVane_B__storm_e.png",
-    "texture:storm_eb": "assets/kit/textures/St_WeatherVane_B__storm_eb.png",
-    "preview:storm_eb": "assets/kit/previews/St_WeatherVane_B__storm_eb.png"
+    "glb": "assets/kit/meshes/St_WeatherVane_B.glb"
   },
   "timings": {
-    "build": 0.003,
-    "mesh": 0.015,
-    "bake": 0.8,
-    "render": 4.039
+    "build": 0.01,
+    "mesh": 0.003,
+    "bake": 0.008,
+    "render": 0.0
   },
   "roblox": {
     "model": null,

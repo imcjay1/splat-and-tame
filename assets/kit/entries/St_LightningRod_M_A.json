@@ -1,13 +1,21 @@
 {
   "name": "St_LightningRod_M_A",
+  "kitId": "St_LightningRod_M_A",
   "def": "tools/voxel/defs/storm/St_LightningRod_M.py",
   "variant": "A",
+  "group": "storm",
   "category": "prop",
+  "example": false,
+  "tier": "S",
+  "texture": "shared",
+  "textureReason": "default",
+  "sharedTris": 426,
   "tags": [
     "storm",
     "decor",
     "solid"
   ],
+  "solid": true,
   "island": "storm",
   "palettes": [
     "storm_a",
@@ -27,6 +35,7 @@
     56,
     16
   ],
+  "span": 56,
   "footprintStuds": [
     8.0,
     28.0,
@@ -44,13 +53,28 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 310,
+  "tris": 426,
   "budget": 1500,
   "overBudget": false,
   "voxelCount": 704,
+  "roles": [
+    "accent",
+    "accent.light",
+    "glow",
+    "gold",
+    "gold.light",
+    "grass",
+    "grass.light",
+    "grass.shade",
+    "metal",
+    "metal.light",
+    "rock",
+    "rock.shade",
+    "stone"
+  ],
   "atlas": {
-    "width": 256,
-    "height": 256,
+    "width": 1024,
+    "height": 1024,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -58,7 +82,9 @@
       "name": "St_LightningRod_M_A",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 300,
+      "tris": 416,
+      "transparency": 0.0,
+      "role": null,
       "size": [
         7.0,
         26.5,
@@ -69,7 +95,6 @@
         13.25,
         0.0
       ],
-      "transparency": 0.0,
       "colour": null
     },
     {
@@ -77,6 +102,8 @@
       "material": "Neon",
       "textured": false,
       "tris": 10,
+      "transparency": 0.0,
+      "role": "glow",
       "size": [
         1.0,
         0.5,
@@ -87,7 +114,6 @@
         26.75,
         0.0
       ],
-      "transparency": 0.0,
       "colour": {
         "storm_a": "#3FE0D0",
         "storm_ab": "#3FE0D0",
@@ -102,47 +128,155 @@
       }
     }
   ],
-  "geometryHash": "41481d97c5e3fc2d",
-  "textureHash": {
-    "storm_a": "2edf017073042d7d",
-    "storm_ab": "524011234e5bc869",
-    "storm_b": "7d05cdf213121756",
-    "storm_bb": "2c65263d28b4be5c",
-    "storm_c": "d3d2bff52a2b9ef9",
-    "storm_cb": "5072ddbe093cc4dc",
-    "storm_d": "ca7307f0aeb10db2",
-    "storm_db": "f564fc98492fa84c",
-    "storm_e": "013e9ce3f381a510",
-    "storm_eb": "d8099169af9fbc2c"
-  },
+  "collision": [
+    {
+      "c": [
+        0.0,
+        0.5,
+        0.0
+      ],
+      "s": [
+        6.0,
+        1.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        0.5,
+        -2.5
+      ],
+      "s": [
+        4.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        0.5,
+        2.5
+      ],
+      "s": [
+        4.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        1.5,
+        0.0
+      ],
+      "s": [
+        4.0,
+        1.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        2.5,
+        0.0
+      ],
+      "s": [
+        4.0,
+        1.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        2.5,
+        -1.5
+      ],
+      "s": [
+        2.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        2.5,
+        1.5
+      ],
+      "s": [
+        2.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        7.5,
+        0.0
+      ],
+      "s": [
+        2.0,
+        1.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        12.5,
+        0.0
+      ],
+      "s": [
+        2.0,
+        1.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        17.5,
+        0.0
+      ],
+      "s": [
+        2.0,
+        1.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        2.0,
+        21.0,
+        0.5
+      ],
+      "s": [
+        4.0,
+        2.0,
+        1.0
+      ]
+    }
+  ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
+  "geometryHash": "64e651348ec7666a",
+  "glbHash": "f9754d1a24199ed8",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/St_LightningRod_M_A.glb",
-    "texture:storm_a": "assets/kit/textures/St_LightningRod_M_A__storm_a.png",
-    "preview:storm_a": "assets/kit/previews/St_LightningRod_M_A__storm_a.png",
-    "texture:storm_ab": "assets/kit/textures/St_LightningRod_M_A__storm_ab.png",
-    "preview:storm_ab": "assets/kit/previews/St_LightningRod_M_A__storm_ab.png",
-    "texture:storm_b": "assets/kit/textures/St_LightningRod_M_A__storm_b.png",
-    "preview:storm_b": "assets/kit/previews/St_LightningRod_M_A__storm_b.png",
-    "texture:storm_bb": "assets/kit/textures/St_LightningRod_M_A__storm_bb.png",
-    "preview:storm_bb": "assets/kit/previews/St_LightningRod_M_A__storm_bb.png",
-    "texture:storm_c": "assets/kit/textures/St_LightningRod_M_A__storm_c.png",
-    "preview:storm_c": "assets/kit/previews/St_LightningRod_M_A__storm_c.png",
-    "texture:storm_cb": "assets/kit/textures/St_LightningRod_M_A__storm_cb.png",
-    "preview:storm_cb": "assets/kit/previews/St_LightningRod_M_A__storm_cb.png",
-    "texture:storm_d": "assets/kit/textures/St_LightningRod_M_A__storm_d.png",
-    "preview:storm_d": "assets/kit/previews/St_LightningRod_M_A__storm_d.png",
-    "texture:storm_db": "assets/kit/textures/St_LightningRod_M_A__storm_db.png",
-    "preview:storm_db": "assets/kit/previews/St_LightningRod_M_A__storm_db.png",
-    "texture:storm_e": "assets/kit/textures/St_LightningRod_M_A__storm_e.png",
-    "preview:storm_e": "assets/kit/previews/St_LightningRod_M_A__storm_e.png",
-    "texture:storm_eb": "assets/kit/textures/St_LightningRod_M_A__storm_eb.png",
-    "preview:storm_eb": "assets/kit/previews/St_LightningRod_M_A__storm_eb.png"
+    "glb": "assets/kit/meshes/St_LightningRod_M_A.glb"
   },
   "timings": {
-    "build": 0.005,
-    "mesh": 0.028,
-    "bake": 0.577,
-    "render": 5.227
+    "build": 0.011,
+    "mesh": 0.003,
+    "bake": 0.0,
+    "render": 0.0
   },
   "roblox": {
     "model": null,

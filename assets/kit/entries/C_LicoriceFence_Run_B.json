@@ -1,13 +1,21 @@
 {
   "name": "C_LicoriceFence_Run_B",
+  "kitId": "C_LicoriceFence_Run_B",
   "def": "tools/voxel/defs/candy/LicoriceFence.py",
   "variant": "Run_B",
+  "group": "candy",
   "category": "fence",
+  "example": false,
+  "tier": "S",
+  "texture": "unique",
+  "textureReason": "over budget with the area atlas",
+  "sharedTris": 840,
   "tags": [
     "candy",
     "fence",
     "boundary"
   ],
+  "solid": false,
   "island": "candy",
   "palettes": [
     "candy_a",
@@ -27,6 +35,7 @@
     20,
     6
   ],
+  "span": 32,
   "footprintStuds": [
     16.0,
     10.0,
@@ -48,6 +57,12 @@
   "budget": 800,
   "overBudget": false,
   "voxelCount": 688,
+  "roles": [
+    "ink",
+    "ink.light",
+    "leaf",
+    "leaf.light"
+  ],
   "atlas": {
     "width": 256,
     "height": 256,
@@ -59,6 +74,8 @@
       "material": "SmoothPlastic",
       "textured": true,
       "tris": 104,
+      "transparency": 0.0,
+      "role": null,
       "size": [
         16.0,
         10.0,
@@ -69,11 +86,75 @@
         5.0,
         0.0
       ],
-      "transparency": 0.0,
       "colour": null
     }
   ],
+  "collision": [
+    {
+      "c": [
+        -6.5,
+        5.0,
+        0.0
+      ],
+      "s": [
+        3.0,
+        10.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        -6.5,
+        5.0,
+        -1.0
+      ],
+      "s": [
+        1.0,
+        10.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        -6.5,
+        5.0,
+        1.0
+      ],
+      "s": [
+        1.0,
+        10.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        1.5,
+        2.0,
+        0.0
+      ],
+      "s": [
+        13.0,
+        2.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        1.5,
+        5.0,
+        0.0
+      ],
+      "s": [
+        13.0,
+        2.0,
+        1.0
+      ]
+    }
+  ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
   "geometryHash": "0142f1319e9a4dd8",
+  "glbHash": "d739d73d769489d7",
   "textureHash": {
     "candy_a": "7b5d83574bc01906",
     "candy_ab": "c9d5355eeddc42cf",
@@ -86,34 +167,26 @@
     "candy_e": "885d140e4429234e",
     "candy_eb": "a38e68b06a808800"
   },
+  "spec": {},
+  "sockets": null,
   "files": {
     "glb": "assets/kit/meshes/C_LicoriceFence_Run_B.glb",
     "texture:candy_a": "assets/kit/textures/C_LicoriceFence_Run_B__candy_a.png",
-    "preview:candy_a": "assets/kit/previews/C_LicoriceFence_Run_B__candy_a.png",
     "texture:candy_ab": "assets/kit/textures/C_LicoriceFence_Run_B__candy_ab.png",
-    "preview:candy_ab": "assets/kit/previews/C_LicoriceFence_Run_B__candy_ab.png",
     "texture:candy_b": "assets/kit/textures/C_LicoriceFence_Run_B__candy_b.png",
-    "preview:candy_b": "assets/kit/previews/C_LicoriceFence_Run_B__candy_b.png",
     "texture:candy_bb": "assets/kit/textures/C_LicoriceFence_Run_B__candy_bb.png",
-    "preview:candy_bb": "assets/kit/previews/C_LicoriceFence_Run_B__candy_bb.png",
     "texture:candy_c": "assets/kit/textures/C_LicoriceFence_Run_B__candy_c.png",
-    "preview:candy_c": "assets/kit/previews/C_LicoriceFence_Run_B__candy_c.png",
     "texture:candy_cb": "assets/kit/textures/C_LicoriceFence_Run_B__candy_cb.png",
-    "preview:candy_cb": "assets/kit/previews/C_LicoriceFence_Run_B__candy_cb.png",
     "texture:candy_d": "assets/kit/textures/C_LicoriceFence_Run_B__candy_d.png",
-    "preview:candy_d": "assets/kit/previews/C_LicoriceFence_Run_B__candy_d.png",
     "texture:candy_db": "assets/kit/textures/C_LicoriceFence_Run_B__candy_db.png",
-    "preview:candy_db": "assets/kit/previews/C_LicoriceFence_Run_B__candy_db.png",
     "texture:candy_e": "assets/kit/textures/C_LicoriceFence_Run_B__candy_e.png",
-    "preview:candy_e": "assets/kit/previews/C_LicoriceFence_Run_B__candy_e.png",
-    "texture:candy_eb": "assets/kit/textures/C_LicoriceFence_Run_B__candy_eb.png",
-    "preview:candy_eb": "assets/kit/previews/C_LicoriceFence_Run_B__candy_eb.png"
+    "texture:candy_eb": "assets/kit/textures/C_LicoriceFence_Run_B__candy_eb.png"
   },
   "timings": {
     "build": 0.001,
-    "mesh": 0.001,
-    "bake": 0.08,
-    "render": 3.773
+    "mesh": 0.002,
+    "bake": 0.069,
+    "render": 0.0
   },
   "roblox": {
     "model": null,

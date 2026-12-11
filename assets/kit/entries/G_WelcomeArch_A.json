@@ -1,13 +1,21 @@
 {
   "name": "G_WelcomeArch_A",
+  "kitId": "G_WelcomeArch_A",
   "def": "tools/voxel/defs/structures/G_WelcomeArch.py",
   "variant": "A",
+  "group": "structures",
   "category": "gate",
+  "example": false,
+  "tier": "S",
+  "texture": "shared",
+  "textureReason": "default",
+  "sharedTris": 1252,
   "tags": [
     "gate",
     "welcome",
     "solid"
   ],
+  "solid": true,
   "island": "meadow",
   "palettes": [
     "meadow",
@@ -21,6 +29,7 @@
     40,
     8
   ],
+  "span": 40,
   "footprintStuds": [
     16.0,
     20.0,
@@ -38,13 +47,27 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 370,
+  "tris": 1252,
   "budget": 1500,
   "overBudget": false,
   "voxelCount": 2535,
+  "roles": [
+    "accent",
+    "bark",
+    "bark.light",
+    "flower_a",
+    "flower_b",
+    "glow",
+    "gold",
+    "stone.shade",
+    "trim",
+    "wood",
+    "wood.light",
+    "wood.shade"
+  ],
   "atlas": {
-    "width": 512,
-    "height": 256,
+    "width": 1024,
+    "height": 1024,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -52,7 +75,9 @@
       "name": "G_WelcomeArch_A",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 370,
+      "tris": 1252,
+      "transparency": 0.0,
+      "role": null,
       "size": [
         16.0,
         18.5,
@@ -63,33 +88,116 @@
         9.25,
         0.0
       ],
-      "transparency": 0.0,
       "colour": null
     }
   ],
-  "geometryHash": "7471630b965ac7be",
-  "textureHash": {
-    "meadow": "daa307c6075580f6",
-    "candy": "958ebdf2dfad23ff",
-    "crystal": "928c4344c0335818",
-    "storm": "a00535b520544b1c"
+  "collision": [
+    {
+      "c": [
+        -6.0,
+        7.0,
+        0.0
+      ],
+      "s": [
+        4.0,
+        14.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        6.0,
+        7.0,
+        0.0
+      ],
+      "s": [
+        4.0,
+        14.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        15.0,
+        -1.0
+      ],
+      "s": [
+        12.0,
+        2.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        -4.0,
+        15.0,
+        1.0
+      ],
+      "s": [
+        4.0,
+        2.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        4.0,
+        15.0,
+        1.0
+      ],
+      "s": [
+        4.0,
+        2.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        17.0,
+        -1.0
+      ],
+      "s": [
+        8.0,
+        2.0,
+        2.0
+      ]
+    }
+  ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
+  "geometryHash": "d050806ee5c9b25c",
+  "glbHash": "fca2d05ed78e7039",
+  "textureHash": {},
+  "spec": {},
+  "sockets": {
+    "bannerFront": {
+      "face": "Front",
+      "sizeStuds": [
+        10,
+        2.5
+      ],
+      "centreStuds": [
+        0,
+        16.75,
+        -1.5
+      ],
+      "note": "blank plate flush with the front bounding face; SurfaceGui Face = Front"
+    },
+    "passage": {
+      "widthStuds": 10,
+      "heightStuds": 14
+    }
   },
   "files": {
-    "glb": "assets/kit/meshes/G_WelcomeArch_A.glb",
-    "texture:meadow": "assets/kit/textures/G_WelcomeArch_A__meadow.png",
-    "preview:meadow": "assets/kit/previews/G_WelcomeArch_A__meadow.png",
-    "texture:candy": "assets/kit/textures/G_WelcomeArch_A__candy.png",
-    "preview:candy": "assets/kit/previews/G_WelcomeArch_A__candy.png",
-    "texture:crystal": "assets/kit/textures/G_WelcomeArch_A__crystal.png",
-    "preview:crystal": "assets/kit/previews/G_WelcomeArch_A__crystal.png",
-    "texture:storm": "assets/kit/textures/G_WelcomeArch_A__storm.png",
-    "preview:storm": "assets/kit/previews/G_WelcomeArch_A__storm.png"
+    "glb": "assets/kit/meshes/G_WelcomeArch_A.glb"
   },
   "timings": {
-    "build": 0.041,
-    "mesh": 0.01,
-    "bake": 0.278,
-    "render": 3.047
+    "build": 0.019,
+    "mesh": 0.012,
+    "bake": 0.0,
+    "render": 0.0
   },
   "roblox": {
     "model": null,

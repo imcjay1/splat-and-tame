@@ -1,14 +1,22 @@
 {
   "name": "C_CandyCane_XL_A",
+  "kitId": "C_CandyCane_XL_A",
   "def": "tools/voxel/defs/candy/CandyCane.py",
   "variant": "XL_A",
+  "group": "candy",
   "category": "foliage",
+  "example": false,
+  "tier": "S",
+  "texture": "shared",
+  "textureReason": "default",
+  "sharedTris": 1444,
   "tags": [
     "candy",
     "tree",
     "decor",
     "solid-trunk"
   ],
+  "solid": true,
   "island": "candy",
   "palettes": [
     "candy_a",
@@ -28,6 +36,7 @@
     68,
     10
   ],
+  "span": 68,
   "footprintStuds": [
     31.0,
     34.0,
@@ -45,13 +54,21 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 316,
+  "tris": 1444,
   "budget": 3000,
   "overBudget": false,
   "voxelCount": 3192,
+  "roles": [
+    "cloth.shade",
+    "grass",
+    "leaf",
+    "leaf_alt",
+    "roof",
+    "trim"
+  ],
   "atlas": {
-    "width": 512,
-    "height": 512,
+    "width": 1024,
+    "height": 1024,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -59,7 +76,9 @@
       "name": "C_CandyCane_XL_A",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 316,
+      "tris": 1444,
+      "transparency": 0.0,
+      "role": null,
       "size": [
         16.0,
         33.0,
@@ -70,51 +89,158 @@
         16.5,
         0.0
       ],
-      "transparency": 0.0,
       "colour": null
     }
   ],
-  "geometryHash": "7eac48bfdaef79d2",
-  "textureHash": {
-    "candy_a": "abf071720b5e00d5",
-    "candy_ab": "54250f4eb678022a",
-    "candy_b": "2f5ac04e132b9f1c",
-    "candy_bb": "87c2b732117433b0",
-    "candy_c": "e1af2d17dfbca218",
-    "candy_cb": "b1c8abc44f0a6aca",
-    "candy_d": "886e9cddee55ebe9",
-    "candy_db": "87ae18a1eb6debbc",
-    "candy_e": "c3475bdcf96e8379",
-    "candy_eb": "54880af627155509"
-  },
+  "collision": [
+    {
+      "c": [
+        -0.5,
+        1.0,
+        -0.5
+      ],
+      "s": [
+        6.0,
+        2.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        3.5,
+        1.0,
+        0.5
+      ],
+      "s": [
+        2.0,
+        2.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        -0.5,
+        16.0,
+        -0.5
+      ],
+      "s": [
+        2.0,
+        28.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        1.5,
+        17.0,
+        0.5
+      ],
+      "s": [
+        2.0,
+        30.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        9.5,
+        28.0,
+        0.5
+      ],
+      "s": [
+        2.0,
+        8.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        9.5,
+        28.0,
+        -1.5
+      ],
+      "s": [
+        2.0,
+        4.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        11.5,
+        27.0,
+        0.5
+      ],
+      "s": [
+        2.0,
+        2.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        1.5,
+        30.0,
+        -1.5
+      ],
+      "s": [
+        2.0,
+        4.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        7.5,
+        30.0,
+        0.5
+      ],
+      "s": [
+        2.0,
+        4.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        5.5,
+        31.0,
+        -1.5
+      ],
+      "s": [
+        6.0,
+        2.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        4.5,
+        32.0,
+        0.5
+      ],
+      "s": [
+        4.0,
+        4.0,
+        2.0
+      ]
+    }
+  ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
+  "geometryHash": "67c3fca8202eaab6",
+  "glbHash": "e4ae2a51d29fc7a6",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/C_CandyCane_XL_A.glb",
-    "texture:candy_a": "assets/kit/textures/C_CandyCane_XL_A__candy_a.png",
-    "preview:candy_a": "assets/kit/previews/C_CandyCane_XL_A__candy_a.png",
-    "texture:candy_ab": "assets/kit/textures/C_CandyCane_XL_A__candy_ab.png",
-    "preview:candy_ab": "assets/kit/previews/C_CandyCane_XL_A__candy_ab.png",
-    "texture:candy_b": "assets/kit/textures/C_CandyCane_XL_A__candy_b.png",
-    "preview:candy_b": "assets/kit/previews/C_CandyCane_XL_A__candy_b.png",
-    "texture:candy_bb": "assets/kit/textures/C_CandyCane_XL_A__candy_bb.png",
-    "preview:candy_bb": "assets/kit/previews/C_CandyCane_XL_A__candy_bb.png",
-    "texture:candy_c": "assets/kit/textures/C_CandyCane_XL_A__candy_c.png",
-    "preview:candy_c": "assets/kit/previews/C_CandyCane_XL_A__candy_c.png",
-    "texture:candy_cb": "assets/kit/textures/C_CandyCane_XL_A__candy_cb.png",
-    "preview:candy_cb": "assets/kit/previews/C_CandyCane_XL_A__candy_cb.png",
-    "texture:candy_d": "assets/kit/textures/C_CandyCane_XL_A__candy_d.png",
-    "preview:candy_d": "assets/kit/previews/C_CandyCane_XL_A__candy_d.png",
-    "texture:candy_db": "assets/kit/textures/C_CandyCane_XL_A__candy_db.png",
-    "preview:candy_db": "assets/kit/previews/C_CandyCane_XL_A__candy_db.png",
-    "texture:candy_e": "assets/kit/textures/C_CandyCane_XL_A__candy_e.png",
-    "preview:candy_e": "assets/kit/previews/C_CandyCane_XL_A__candy_e.png",
-    "texture:candy_eb": "assets/kit/textures/C_CandyCane_XL_A__candy_eb.png",
-    "preview:candy_eb": "assets/kit/previews/C_CandyCane_XL_A__candy_eb.png"
+    "glb": "assets/kit/meshes/C_CandyCane_XL_A.glb"
   },
   "timings": {
-    "build": 0.023,
-    "mesh": 0.021,
-    "bake": 0.721,
-    "render": 4.277
+    "build": 0.009,
+    "mesh": 0.012,
+    "bake": 0.0,
+    "render": 0.0
   },
   "roblox": {
     "model": null,

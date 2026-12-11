@@ -1,12 +1,20 @@
 {
   "name": "N_Flower_Cluster_B",
+  "kitId": "N_Flower_Cluster_B",
   "def": "tools/voxel/defs/nature/N_Flower_Cluster.py",
   "variant": "B",
+  "group": "nature",
   "category": "foliage",
+  "example": false,
+  "tier": "F",
+  "texture": "shared",
+  "textureReason": "default",
+  "sharedTris": 1418,
   "tags": [
     "plant",
     "decor"
   ],
+  "solid": false,
   "island": "any",
   "palettes": [
     "meadow",
@@ -19,6 +27,7 @@
     30,
     24
   ],
+  "span": 30,
   "footprintStuds": [
     6.0,
     7.5,
@@ -36,13 +45,26 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 1120,
+  "tris": 1418,
   "budget": 1500,
   "overBudget": false,
   "voxelCount": 664,
+  "roles": [
+    "flower_a",
+    "flower_a.light",
+    "flower_b",
+    "flower_b.light",
+    "leaf",
+    "leaf.light",
+    "leaf.shade",
+    "leaf_alt",
+    "leaf_alt.light",
+    "roof",
+    "roof.light"
+  ],
   "atlas": {
-    "width": 256,
-    "height": 256,
+    "width": 1024,
+    "height": 1024,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -50,7 +72,9 @@
       "name": "N_Flower_Cluster_B",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 1120,
+      "tris": 1418,
+      "transparency": 0.0,
+      "role": null,
       "size": [
         5.5,
         7.0,
@@ -61,34 +85,65 @@
         3.5,
         -0.25
       ],
-      "transparency": 0.0,
       "colour": null
     }
   ],
-  "geometryHash": "878d90d972f05783",
-  "textureHash": {
-    "meadow": "79215cbe6d058bbf",
-    "meadow_d": "4f7de3e9216ff146",
-    "candy": "3eb6492f0dfe19db"
-  },
+  "collision": [
+    {
+      "c": [
+        0.5,
+        2.5,
+        1.5
+      ],
+      "s": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        1.5,
+        3.0,
+        -1.5
+      ],
+      "s": [
+        1.0,
+        2.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        -1.5,
+        3.5,
+        -0.5
+      ],
+      "s": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    }
+  ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
+  "geometryHash": "8cf53b4028756148",
+  "glbHash": "63d36b1b53d78e05",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/N_Flower_Cluster_B.glb",
-    "texture:meadow": "assets/kit/textures/N_Flower_Cluster_B__meadow.png",
-    "preview:meadow": "assets/kit/previews/N_Flower_Cluster_B__meadow.png",
-    "texture:meadow_d": "assets/kit/textures/N_Flower_Cluster_B__meadow_d.png",
-    "preview:meadow_d": "assets/kit/previews/N_Flower_Cluster_B__meadow_d.png",
-    "texture:candy": "assets/kit/textures/N_Flower_Cluster_B__candy.png",
-    "preview:candy": "assets/kit/previews/N_Flower_Cluster_B__candy.png"
+    "glb": "assets/kit/meshes/N_Flower_Cluster_B.glb"
   },
   "timings": {
     "build": 0.001,
-    "mesh": 0.02,
-    "bake": 0.305,
-    "render": 2.019
+    "mesh": 0.002,
+    "bake": 0.0,
+    "render": 0.0
   },
   "roblox": {
     "model": null,
     "textures": {}
-  },
-  "spec": {}
+  }
 }

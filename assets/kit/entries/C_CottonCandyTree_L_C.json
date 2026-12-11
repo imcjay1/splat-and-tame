@@ -1,14 +1,22 @@
 {
   "name": "C_CottonCandyTree_L_C",
+  "kitId": "C_CottonCandyTree_L_C",
   "def": "tools/voxel/defs/candy/CottonCandyTree.py",
   "variant": "L_C",
+  "group": "candy",
   "category": "foliage",
+  "example": false,
+  "tier": "S",
+  "texture": "unique",
+  "textureReason": "over budget with the area atlas",
+  "sharedTris": 3446,
   "tags": [
     "candy",
     "tree",
     "decor",
     "solid-trunk"
   ],
+  "solid": true,
   "island": "candy",
   "palettes": [
     "candy_a",
@@ -28,6 +36,7 @@
     58,
     34
   ],
+  "span": 58,
   "footprintStuds": [
     17.0,
     29.0,
@@ -49,6 +58,13 @@
   "budget": 3000,
   "overBudget": false,
   "voxelCount": 7380,
+  "roles": [
+    "leaf_alt",
+    "roof",
+    "roof.light",
+    "sky",
+    "trim"
+  ],
   "atlas": {
     "width": 512,
     "height": 256,
@@ -60,6 +76,8 @@
       "material": "SmoothPlastic",
       "textured": true,
       "tris": 2898,
+      "transparency": 0.0,
+      "role": null,
       "size": [
         14.5,
         19.5,
@@ -70,11 +88,63 @@
         9.75,
         -1.0
       ],
-      "transparency": 0.0,
       "colour": null
     }
   ],
+  "collision": [
+    {
+      "c": [
+        1.5,
+        10.0,
+        1.5
+      ],
+      "s": [
+        4.0,
+        20.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        -0.5,
+        14.0,
+        -2.5
+      ],
+      "s": [
+        8.0,
+        12.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        -2.5,
+        14.0,
+        1.5
+      ],
+      "s": [
+        4.0,
+        12.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        5.5,
+        12.0,
+        1.5
+      ],
+      "s": [
+        4.0,
+        8.0,
+        4.0
+      ]
+    }
+  ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
   "geometryHash": "e7f11ad8668a35a3",
+  "glbHash": "eb5ba35d93626774",
   "textureHash": {
     "candy_a": "58bde28368197a64",
     "candy_ab": "58bde28368197a64",
@@ -87,34 +157,26 @@
     "candy_e": "9e4ef64daab73f9a",
     "candy_eb": "9e4ef64daab73f9a"
   },
+  "spec": {},
+  "sockets": null,
   "files": {
     "glb": "assets/kit/meshes/C_CottonCandyTree_L_C.glb",
     "texture:candy_a": "assets/kit/textures/C_CottonCandyTree_L_C__candy_a.png",
-    "preview:candy_a": "assets/kit/previews/C_CottonCandyTree_L_C__candy_a.png",
     "texture:candy_ab": "assets/kit/textures/C_CottonCandyTree_L_C__candy_ab.png",
-    "preview:candy_ab": "assets/kit/previews/C_CottonCandyTree_L_C__candy_ab.png",
     "texture:candy_b": "assets/kit/textures/C_CottonCandyTree_L_C__candy_b.png",
-    "preview:candy_b": "assets/kit/previews/C_CottonCandyTree_L_C__candy_b.png",
     "texture:candy_bb": "assets/kit/textures/C_CottonCandyTree_L_C__candy_bb.png",
-    "preview:candy_bb": "assets/kit/previews/C_CottonCandyTree_L_C__candy_bb.png",
     "texture:candy_c": "assets/kit/textures/C_CottonCandyTree_L_C__candy_c.png",
-    "preview:candy_c": "assets/kit/previews/C_CottonCandyTree_L_C__candy_c.png",
     "texture:candy_cb": "assets/kit/textures/C_CottonCandyTree_L_C__candy_cb.png",
-    "preview:candy_cb": "assets/kit/previews/C_CottonCandyTree_L_C__candy_cb.png",
     "texture:candy_d": "assets/kit/textures/C_CottonCandyTree_L_C__candy_d.png",
-    "preview:candy_d": "assets/kit/previews/C_CottonCandyTree_L_C__candy_d.png",
     "texture:candy_db": "assets/kit/textures/C_CottonCandyTree_L_C__candy_db.png",
-    "preview:candy_db": "assets/kit/previews/C_CottonCandyTree_L_C__candy_db.png",
     "texture:candy_e": "assets/kit/textures/C_CottonCandyTree_L_C__candy_e.png",
-    "preview:candy_e": "assets/kit/previews/C_CottonCandyTree_L_C__candy_e.png",
-    "texture:candy_eb": "assets/kit/textures/C_CottonCandyTree_L_C__candy_eb.png",
-    "preview:candy_eb": "assets/kit/previews/C_CottonCandyTree_L_C__candy_eb.png"
+    "texture:candy_eb": "assets/kit/textures/C_CottonCandyTree_L_C__candy_eb.png"
   },
   "timings": {
-    "build": 0.103,
-    "mesh": 0.036,
-    "bake": 3.09,
-    "render": 10.236
+    "build": 0.051,
+    "mesh": 0.03,
+    "bake": 1.423,
+    "render": 0.0
   },
   "roblox": {
     "model": null,

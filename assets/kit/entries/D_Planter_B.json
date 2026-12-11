@@ -1,20 +1,29 @@
 {
   "name": "D_Planter_B",
-  "def": "tools/voxel/defs/D_Planter.py",
+  "kitId": "D_Planter_B",
+  "def": "tools/voxel/defs/decor/D_Planter.py",
   "variant": "B",
+  "group": "decor",
   "category": "prop",
+  "example": false,
+  "tier": "S",
+  "texture": "shared",
+  "textureReason": "default",
+  "sharedTris": 868,
   "tags": [
     "decor",
     "planter",
     "flowers"
   ],
+  "solid": false,
   "island": "any",
   "palettes": [
     "meadow_a",
     "candy_a",
     "crystal_a",
     "storm_a",
-    "hub"
+    "hub",
+    "storm_bb"
   ],
   "voxelSize": 0.5,
   "voxels": [
@@ -22,6 +31,7 @@
     14,
     8
   ],
+  "span": 24,
   "footprintStuds": [
     12.0,
     7.0,
@@ -39,13 +49,24 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 120,
+  "tris": 868,
   "budget": 2000,
   "overBudget": false,
   "voxelCount": 1776,
+  "roles": [
+    "flower_a",
+    "flower_b",
+    "leaf",
+    "leaf.light",
+    "leaf.shade",
+    "soil.shade",
+    "stone",
+    "stone.light",
+    "stone.shade"
+  ],
   "atlas": {
-    "width": 256,
-    "height": 256,
+    "width": 1024,
+    "height": 1024,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -53,7 +74,9 @@
       "name": "D_Planter_B",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 120,
+      "tris": 868,
+      "transparency": 0.0,
+      "role": null,
       "size": [
         12.0,
         6.0,
@@ -64,36 +87,74 @@
         3.0,
         0.0
       ],
-      "transparency": 0.0,
       "colour": null
     }
   ],
-  "geometryHash": "2be03e2d18d5b149",
-  "textureHash": {
-    "meadow_a": "3feed9761c4226f2",
-    "candy_a": "3733c5256d982bac",
-    "crystal_a": "d2678c75b481e308",
-    "storm_a": "3312aea237d883d7",
-    "hub": "8ee45e74cba98a5c"
-  },
+  "collision": [
+    {
+      "c": [
+        0.0,
+        1.5,
+        0.0
+      ],
+      "s": [
+        12.0,
+        3.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        4.5,
+        0.0
+      ],
+      "s": [
+        10.0,
+        3.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        4.0,
+        -1.5
+      ],
+      "s": [
+        8.0,
+        2.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        4.0,
+        1.5
+      ],
+      "s": [
+        8.0,
+        2.0,
+        1.0
+      ]
+    }
+  ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
+  "geometryHash": "03cdeb3948215fec",
+  "glbHash": "65ce830d73e020b4",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/D_Planter_B.glb",
-    "texture:meadow_a": "assets/kit/textures/D_Planter_B__meadow_a.png",
-    "preview:meadow_a": "assets/kit/previews/D_Planter_B__meadow_a.png",
-    "texture:candy_a": "assets/kit/textures/D_Planter_B__candy_a.png",
-    "preview:candy_a": "assets/kit/previews/D_Planter_B__candy_a.png",
-    "texture:crystal_a": "assets/kit/textures/D_Planter_B__crystal_a.png",
-    "preview:crystal_a": "assets/kit/previews/D_Planter_B__crystal_a.png",
-    "texture:storm_a": "assets/kit/textures/D_Planter_B__storm_a.png",
-    "preview:storm_a": "assets/kit/previews/D_Planter_B__storm_a.png",
-    "texture:hub": "assets/kit/textures/D_Planter_B__hub.png",
-    "preview:hub": "assets/kit/previews/D_Planter_B__hub.png"
+    "glb": "assets/kit/meshes/D_Planter_B.glb"
   },
   "timings": {
-    "build": 0.002,
-    "mesh": 0.006,
-    "bake": 0.14,
-    "render": 1.937
+    "build": 0.001,
+    "mesh": 0.001,
+    "bake": 0.0,
+    "render": 0.0
   },
   "roblox": {
     "model": null,

@@ -1,14 +1,22 @@
 {
   "name": "St_RuinTower_B",
+  "kitId": "St_RuinTower_B",
   "def": "tools/voxel/defs/storm/St_RuinTower.py",
   "variant": "B",
+  "group": "storm",
   "category": "building",
+  "example": false,
+  "tier": "S",
+  "texture": "unique",
+  "textureReason": "over budget with the area atlas",
+  "sharedTris": 7516,
   "tags": [
     "building",
     "storm",
     "solid",
     "landmark"
   ],
+  "solid": true,
   "island": "storm",
   "palettes": [
     "storm_a",
@@ -28,6 +36,7 @@
     52,
     44
   ],
+  "span": 52,
   "footprintStuds": [
     22.0,
     26.0,
@@ -49,6 +58,18 @@
   "budget": 5000,
   "overBudget": false,
   "voxelCount": 16420,
+  "roles": [
+    "grass",
+    "grass.light",
+    "grass.shade",
+    "rock",
+    "rock.shade",
+    "stone",
+    "stone.light",
+    "wood",
+    "wood.light",
+    "wood.shade"
+  ],
   "atlas": {
     "width": 1024,
     "height": 512,
@@ -60,6 +81,8 @@
       "material": "SmoothPlastic",
       "textured": true,
       "tris": 2518,
+      "transparency": 0.0,
+      "role": null,
       "size": [
         20.5,
         23.0,
@@ -70,51 +93,143 @@
         11.5,
         1.25
       ],
-      "transparency": 0.0,
       "colour": null
     }
   ],
+  "collision": [
+    {
+      "c": [
+        1.0,
+        2.0,
+        1.0
+      ],
+      "s": [
+        16.0,
+        4.0,
+        16.0
+      ]
+    },
+    {
+      "c": [
+        -5.0,
+        8.0,
+        1.0
+      ],
+      "s": [
+        4.0,
+        8.0,
+        16.0
+      ]
+    },
+    {
+      "c": [
+        1.0,
+        6.0,
+        7.0
+      ],
+      "s": [
+        8.0,
+        4.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        5.0,
+        6.0,
+        -5.0
+      ],
+      "s": [
+        8.0,
+        4.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        7.0,
+        6.0,
+        1.0
+      ],
+      "s": [
+        4.0,
+        4.0,
+        8.0
+      ]
+    },
+    {
+      "c": [
+        3.0,
+        14.0,
+        -5.0
+      ],
+      "s": [
+        4.0,
+        12.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        -5.0,
+        16.0,
+        -1.0
+      ],
+      "s": [
+        4.0,
+        8.0,
+        12.0
+      ]
+    },
+    {
+      "c": [
+        -1.0,
+        18.0,
+        -5.0
+      ],
+      "s": [
+        4.0,
+        4.0,
+        4.0
+      ]
+    }
+  ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
   "geometryHash": "0d755e51933be1d7",
+  "glbHash": "ccd22fe56b5edde6",
   "textureHash": {
-    "storm_a": "f1ecb0d9fcc42ef5",
-    "storm_ab": "569240912679b5dc",
-    "storm_b": "5ccefb9a83ed7e31",
-    "storm_bb": "9fc0338f983a3976",
-    "storm_c": "53e5e6e474eabeef",
-    "storm_cb": "c8605c56e16b2cfc",
-    "storm_d": "da3d948464fbc3d5",
-    "storm_db": "7e2808acecb84698",
-    "storm_e": "6c4c72cd9330d164",
-    "storm_eb": "389b0d43205692a5"
+    "storm_a": "ecc5faca754a495f",
+    "storm_ab": "95c33d7c17adbf1e",
+    "storm_b": "03ce853a33054bf3",
+    "storm_bb": "5a9d7e596ea29fad",
+    "storm_c": "93a10d7428ad139b",
+    "storm_cb": "ca5b48762ca343cd",
+    "storm_d": "42dd94e6b8cb4e27",
+    "storm_db": "9b1d2d65c7ed463f",
+    "storm_e": "078c459df71efde1",
+    "storm_eb": "7d2a4062c307ec86"
   },
+  "spec": {},
+  "sockets": null,
   "files": {
     "glb": "assets/kit/meshes/St_RuinTower_B.glb",
     "texture:storm_a": "assets/kit/textures/St_RuinTower_B__storm_a.png",
-    "preview:storm_a": "assets/kit/previews/St_RuinTower_B__storm_a.png",
     "texture:storm_ab": "assets/kit/textures/St_RuinTower_B__storm_ab.png",
-    "preview:storm_ab": "assets/kit/previews/St_RuinTower_B__storm_ab.png",
     "texture:storm_b": "assets/kit/textures/St_RuinTower_B__storm_b.png",
-    "preview:storm_b": "assets/kit/previews/St_RuinTower_B__storm_b.png",
     "texture:storm_bb": "assets/kit/textures/St_RuinTower_B__storm_bb.png",
-    "preview:storm_bb": "assets/kit/previews/St_RuinTower_B__storm_bb.png",
     "texture:storm_c": "assets/kit/textures/St_RuinTower_B__storm_c.png",
-    "preview:storm_c": "assets/kit/previews/St_RuinTower_B__storm_c.png",
     "texture:storm_cb": "assets/kit/textures/St_RuinTower_B__storm_cb.png",
-    "preview:storm_cb": "assets/kit/previews/St_RuinTower_B__storm_cb.png",
     "texture:storm_d": "assets/kit/textures/St_RuinTower_B__storm_d.png",
-    "preview:storm_d": "assets/kit/previews/St_RuinTower_B__storm_d.png",
     "texture:storm_db": "assets/kit/textures/St_RuinTower_B__storm_db.png",
-    "preview:storm_db": "assets/kit/previews/St_RuinTower_B__storm_db.png",
     "texture:storm_e": "assets/kit/textures/St_RuinTower_B__storm_e.png",
-    "preview:storm_e": "assets/kit/previews/St_RuinTower_B__storm_e.png",
-    "texture:storm_eb": "assets/kit/textures/St_RuinTower_B__storm_eb.png",
-    "preview:storm_eb": "assets/kit/previews/St_RuinTower_B__storm_eb.png"
+    "texture:storm_eb": "assets/kit/textures/St_RuinTower_B__storm_eb.png"
   },
   "timings": {
-    "build": 0.026,
-    "mesh": 0.036,
-    "bake": 2.468,
-    "render": 13.015
+    "build": 0.039,
+    "mesh": 0.063,
+    "bake": 2.421,
+    "render": 0.0
   },
   "roblox": {
     "model": null,

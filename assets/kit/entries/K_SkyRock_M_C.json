@@ -8,6 +8,8 @@
   "example": false,
   "tier": "S",
   "texture": "unique",
+  "textureReason": "over budget with the area atlas",
+  "sharedTris": 5046,
   "tags": [
     "sky",
     "skyrock",
@@ -19,7 +21,8 @@
     "meadow",
     "candy",
     "crystal",
-    "storm"
+    "storm",
+    "storm_c"
   ],
   "voxelSize": 0.5,
   "voxels": [
@@ -172,13 +175,16 @@
       ]
     }
   ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
   "geometryHash": "b01ee845f86e263a",
   "glbHash": "f4fa705e3a4a12d4",
   "textureHash": {
     "meadow": "01bab27657377ed8",
     "candy": "11262162f96be69f",
     "crystal": "c47b9be7ff398521",
-    "storm": "80729ca779a79771"
+    "storm": "80729ca779a79771",
+    "storm_c": "77a3e3d212f05135"
   },
   "spec": {},
   "sockets": null,
@@ -187,12 +193,13 @@
     "texture:meadow": "assets/kit/textures/K_SkyRock_M_C__meadow.png",
     "texture:candy": "assets/kit/textures/K_SkyRock_M_C__candy.png",
     "texture:crystal": "assets/kit/textures/K_SkyRock_M_C__crystal.png",
-    "texture:storm": "assets/kit/textures/K_SkyRock_M_C__storm.png"
+    "texture:storm": "assets/kit/textures/K_SkyRock_M_C__storm.png",
+    "texture:storm_c": "assets/kit/textures/K_SkyRock_M_C__storm_c.png"
   },
   "timings": {
-    "build": 0.082,
-    "mesh": 0.061,
-    "bake": 1.021,
+    "build": 0.048,
+    "mesh": 0.073,
+    "bake": 0.758,
     "render": 0.0
   },
   "roblox": {

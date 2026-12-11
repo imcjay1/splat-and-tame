@@ -8,6 +8,8 @@
   "example": false,
   "tier": "T",
   "texture": "unique",
+  "textureReason": "over budget with the area atlas",
+  "sharedTris": 6208,
   "tags": [
     "terrain",
     "massif",
@@ -182,6 +184,8 @@
       ]
     }
   ],
+  "collisionMode": "kit",
+  "collisionLimit": 24,
   "geometryHash": "0455d3e7d1b60129",
   "glbHash": "a09734053afdc56c",
   "textureHash": {
@@ -200,9 +204,9 @@
     "texture:storm": "assets/kit/textures/T_Massif_Mass_64_D__storm.png"
   },
   "timings": {
-    "build": 0.246,
-    "mesh": 0.119,
-    "bake": 1.244,
-    "render": 1.66
+    "build": 0.043,
+    "mesh": 0.079,
+    "bake": 0.441,
+    "render": 0.455
   }
 }

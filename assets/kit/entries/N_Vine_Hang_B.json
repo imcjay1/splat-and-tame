@@ -1,12 +1,20 @@
 {
   "name": "N_Vine_Hang_B",
+  "kitId": "N_Vine_Hang_B",
   "def": "tools/voxel/defs/nature/N_Vine_Hang.py",
   "variant": "B",
+  "group": "nature",
   "category": "foliage",
+  "example": false,
+  "tier": "S",
+  "texture": "shared",
+  "textureReason": "default",
+  "sharedTris": 298,
   "tags": [
     "plant",
     "decor"
   ],
+  "solid": false,
   "island": "any",
   "palettes": [
     "meadow",
@@ -19,6 +27,7 @@
     26,
     6
   ],
+  "span": 26,
   "footprintStuds": [
     5.0,
     13.0,
@@ -31,18 +40,25 @@
   ],
   "pivotOffset": [
     -0.25,
-    6.5,
+    -6.5,
     -0.0
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 216,
+  "tris": 298,
   "budget": 300,
   "overBudget": false,
   "voxelCount": 96,
+  "roles": [
+    "flower_a",
+    "flower_b",
+    "leaf",
+    "leaf.light",
+    "leaf.shade"
+  ],
   "atlas": {
-    "width": 128,
-    "height": 128,
+    "width": 1024,
+    "height": 1024,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -50,7 +66,9 @@
       "name": "N_Vine_Hang_B",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 216,
+      "tris": 298,
+      "transparency": 0.0,
+      "role": null,
       "size": [
         4.5,
         13.0,
@@ -61,35 +79,137 @@
         6.5,
         0.0
       ],
-      "transparency": 0.0,
       "colour": null
     }
   ],
-  "geometryHash": "1285a61ca77884fd",
-  "textureHash": {
-    "meadow": "55e42605f75ab1ad",
-    "meadow_d": "4239149203368404",
-    "candy": "1af18bc23cf56290"
-  },
+  "collision": [
+    {
+      "c": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "s": [
+        1.0,
+        2.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        -0.5,
+        3.5,
+        0.0
+      ],
+      "s": [
+        2.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        5.5,
+        0.0
+      ],
+      "s": [
+        1.0,
+        3.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        -1.0,
+        5.5,
+        0.0
+      ],
+      "s": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        1.5,
+        7.5,
+        0.0
+      ],
+      "s": [
+        2.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        1.0,
+        10.0,
+        0.0
+      ],
+      "s": [
+        1.0,
+        4.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        9.5,
+        0.0
+      ],
+      "s": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        2.0,
+        11.5,
+        0.0
+      ],
+      "s": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        12.5,
+        0.0
+      ],
+      "s": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    }
+  ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
+  "geometryHash": "2374ae05f8e959fb",
+  "glbHash": "871bfb47a30659f6",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/N_Vine_Hang_B.glb",
-    "texture:meadow": "assets/kit/textures/N_Vine_Hang_B__meadow.png",
-    "preview:meadow": "assets/kit/previews/N_Vine_Hang_B__meadow.png",
-    "texture:meadow_d": "assets/kit/textures/N_Vine_Hang_B__meadow_d.png",
-    "preview:meadow_d": "assets/kit/previews/N_Vine_Hang_B__meadow_d.png",
-    "texture:candy": "assets/kit/textures/N_Vine_Hang_B__candy.png",
-    "preview:candy": "assets/kit/previews/N_Vine_Hang_B__candy.png"
+    "glb": "assets/kit/meshes/N_Vine_Hang_B.glb"
   },
   "timings": {
     "build": 0.0,
     "mesh": 0.001,
-    "bake": 0.04,
-    "render": 0.626
+    "bake": 0.0,
+    "render": 0.0
   },
   "roblox": {
     "model": null,
     "textures": {}
-  },
-  "spec": {},
-  "pivot": "top"
+  }
 }

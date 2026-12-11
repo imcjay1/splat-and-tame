@@ -1,20 +1,29 @@
 {
   "name": "D_Barrels_A",
-  "def": "tools/voxel/defs/D_Barrels.py",
+  "kitId": "D_Barrels_A",
+  "def": "tools/voxel/defs/decor/D_Barrels.py",
   "variant": "A",
+  "group": "decor",
   "category": "prop",
+  "example": false,
+  "tier": "S",
+  "texture": "shared",
+  "textureReason": "default",
+  "sharedTris": 1170,
   "tags": [
     "decor",
     "barrel",
     "solid"
   ],
+  "solid": true,
   "island": "any",
   "palettes": [
     "meadow_a",
     "candy_a",
     "crystal_a",
     "storm_a",
-    "hub"
+    "hub",
+    "storm_cb"
   ],
   "voxelSize": 0.5,
   "voxels": [
@@ -22,6 +31,7 @@
     24,
     16
   ],
+  "span": 24,
   "footprintStuds": [
     10.0,
     12.0,
@@ -39,13 +49,19 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 400,
+  "tris": 1170,
   "budget": 2000,
   "overBudget": false,
   "voxelCount": 1304,
+  "roles": [
+    "metal",
+    "wood",
+    "wood.light",
+    "wood.shade"
+  ],
   "atlas": {
-    "width": 256,
-    "height": 128,
+    "width": 1024,
+    "height": 1024,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -53,7 +69,9 @@
       "name": "D_Barrels_A",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 400,
+      "tris": 1170,
+      "transparency": 0.0,
+      "role": null,
       "size": [
         8.5,
         10.5,
@@ -64,36 +82,122 @@
         5.25,
         -0.75
       ],
-      "transparency": 0.0,
       "colour": null
     }
   ],
-  "geometryHash": "5cca88420294a869",
-  "textureHash": {
-    "meadow_a": "2ad575450ad45df1",
-    "candy_a": "cd00ea6397575141",
-    "crystal_a": "0ec1827187c23f7c",
-    "storm_a": "23d4505a6b461076",
-    "hub": "2ad575450ad45df1"
-  },
+  "collision": [
+    {
+      "c": [
+        -1.0,
+        2.0,
+        -1.0
+      ],
+      "s": [
+        8.0,
+        4.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        -2.0,
+        2.0,
+        -3.0
+      ],
+      "s": [
+        2.0,
+        4.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        -4.0,
+        3.0,
+        -3.0
+      ],
+      "s": [
+        2.0,
+        2.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        2.0,
+        3.0,
+        -3.0
+      ],
+      "s": [
+        2.0,
+        2.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        2.0,
+        3.0,
+        1.0
+      ],
+      "s": [
+        2.0,
+        2.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        4.0,
+        3.0,
+        -1.0
+      ],
+      "s": [
+        2.0,
+        2.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        5.0,
+        -1.0
+      ],
+      "s": [
+        6.0,
+        2.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        -1.0,
+        8.0,
+        0.0
+      ],
+      "s": [
+        4.0,
+        4.0,
+        4.0
+      ]
+    }
+  ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
+  "geometryHash": "65419a0491b1b606",
+  "glbHash": "2a13b0c9dd9fe920",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/D_Barrels_A.glb",
-    "texture:meadow_a": "assets/kit/textures/D_Barrels_A__meadow_a.png",
-    "preview:meadow_a": "assets/kit/previews/D_Barrels_A__meadow_a.png",
-    "texture:candy_a": "assets/kit/textures/D_Barrels_A__candy_a.png",
-    "preview:candy_a": "assets/kit/previews/D_Barrels_A__candy_a.png",
-    "texture:crystal_a": "assets/kit/textures/D_Barrels_A__crystal_a.png",
-    "preview:crystal_a": "assets/kit/previews/D_Barrels_A__crystal_a.png",
-    "texture:storm_a": "assets/kit/textures/D_Barrels_A__storm_a.png",
-    "preview:storm_a": "assets/kit/previews/D_Barrels_A__storm_a.png",
-    "texture:hub": "assets/kit/textures/D_Barrels_A__hub.png",
-    "preview:hub": "assets/kit/previews/D_Barrels_A__hub.png"
+    "glb": "assets/kit/meshes/D_Barrels_A.glb"
   },
   "timings": {
-    "build": 0.015,
-    "mesh": 0.002,
-    "bake": 0.269,
-    "render": 1.533
+    "build": 0.008,
+    "mesh": 0.01,
+    "bake": 0.122,
+    "render": 0.0
   },
   "roblox": {
     "model": null,

@@ -1,14 +1,22 @@
 {
   "name": "St_Dock_B",
+  "kitId": "St_Dock_B",
   "def": "tools/voxel/defs/storm/St_Dock.py",
   "variant": "B",
+  "group": "storm",
   "category": "building",
+  "example": false,
+  "tier": "S",
+  "texture": "shared",
+  "textureReason": "default",
+  "sharedTris": 2004,
   "tags": [
     "building",
     "walkable",
     "storm",
     "solid"
   ],
+  "solid": true,
   "island": "storm",
   "palettes": [
     "storm_a",
@@ -28,6 +36,7 @@
     34,
     32
   ],
+  "span": 48,
   "footprintStuds": [
     24.0,
     17.0,
@@ -45,13 +54,24 @@
   ],
   "groundY": 4.0,
   "closedSides": [],
-  "tris": 584,
+  "tris": 2004,
   "budget": 3500,
   "overBudget": false,
   "voxelCount": 6098,
+  "roles": [
+    "bark",
+    "glow",
+    "grass",
+    "metal",
+    "metal.light",
+    "rock",
+    "wood",
+    "wood.light",
+    "wood.shade"
+  ],
   "atlas": {
-    "width": 512,
-    "height": 512,
+    "width": 1024,
+    "height": 1024,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -59,7 +79,9 @@
       "name": "St_Dock_B",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 574,
+      "tris": 1994,
+      "transparency": 0.0,
+      "role": null,
       "size": [
         24.0,
         12.0,
@@ -70,7 +92,6 @@
         6.0,
         0.0
       ],
-      "transparency": 0.0,
       "colour": null
     },
     {
@@ -78,6 +99,8 @@
       "material": "Neon",
       "textured": false,
       "tris": 10,
+      "transparency": 0.0,
+      "role": "glow",
       "size": [
         1.0,
         1.0,
@@ -88,7 +111,6 @@
         12.5,
         6.5
       ],
-      "transparency": 0.0,
       "colour": {
         "storm_a": "#3FE0D0",
         "storm_ab": "#3FE0D0",
@@ -103,47 +125,35 @@
       }
     }
   ],
-  "geometryHash": "0715f4d27d7197a5",
-  "textureHash": {
-    "storm_a": "2511b8e83502f40f",
-    "storm_ab": "b8c521703e65791d",
-    "storm_b": "65fde99d6697b1e9",
-    "storm_bb": "cbc3f41e9bb13534",
-    "storm_c": "727e0b2a871e612e",
-    "storm_cb": "2de556fc5f1bdcc6",
-    "storm_d": "3a0eb24f809fcf6c",
-    "storm_db": "cbcecc9c16ff3b0e",
-    "storm_e": "91958bdeadfb616a",
-    "storm_eb": "f670c884f63050fc"
-  },
+  "collision": [
+    {
+      "c": [
+        0.0,
+        2.0,
+        0.0
+      ],
+      "s": [
+        24.0,
+        4.0,
+        16.0
+      ]
+    }
+  ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
+  "geometryHash": "4b883a139f9fc3ff",
+  "glbHash": "0798ac196f101294",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/St_Dock_B.glb",
-    "texture:storm_a": "assets/kit/textures/St_Dock_B__storm_a.png",
-    "preview:storm_a": "assets/kit/previews/St_Dock_B__storm_a.png",
-    "texture:storm_ab": "assets/kit/textures/St_Dock_B__storm_ab.png",
-    "preview:storm_ab": "assets/kit/previews/St_Dock_B__storm_ab.png",
-    "texture:storm_b": "assets/kit/textures/St_Dock_B__storm_b.png",
-    "preview:storm_b": "assets/kit/previews/St_Dock_B__storm_b.png",
-    "texture:storm_bb": "assets/kit/textures/St_Dock_B__storm_bb.png",
-    "preview:storm_bb": "assets/kit/previews/St_Dock_B__storm_bb.png",
-    "texture:storm_c": "assets/kit/textures/St_Dock_B__storm_c.png",
-    "preview:storm_c": "assets/kit/previews/St_Dock_B__storm_c.png",
-    "texture:storm_cb": "assets/kit/textures/St_Dock_B__storm_cb.png",
-    "preview:storm_cb": "assets/kit/previews/St_Dock_B__storm_cb.png",
-    "texture:storm_d": "assets/kit/textures/St_Dock_B__storm_d.png",
-    "preview:storm_d": "assets/kit/previews/St_Dock_B__storm_d.png",
-    "texture:storm_db": "assets/kit/textures/St_Dock_B__storm_db.png",
-    "preview:storm_db": "assets/kit/previews/St_Dock_B__storm_db.png",
-    "texture:storm_e": "assets/kit/textures/St_Dock_B__storm_e.png",
-    "preview:storm_e": "assets/kit/previews/St_Dock_B__storm_e.png",
-    "texture:storm_eb": "assets/kit/textures/St_Dock_B__storm_eb.png",
-    "preview:storm_eb": "assets/kit/previews/St_Dock_B__storm_eb.png"
+    "glb": "assets/kit/meshes/St_Dock_B.glb"
   },
   "timings": {
-    "build": 0.04,
-    "mesh": 0.047,
-    "bake": 1.392,
-    "render": 11.258
+    "build": 0.025,
+    "mesh": 0.033,
+    "bake": 0.0,
+    "render": 0.0
   },
   "roblox": {
     "model": null,

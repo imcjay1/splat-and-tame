@@ -1,12 +1,20 @@
 {
   "name": "D_Flag_A",
-  "def": "tools/voxel/defs/D_Flag.py",
+  "kitId": "D_Flag_A",
+  "def": "tools/voxel/defs/decor/D_Flag.py",
   "variant": "A",
+  "group": "decor",
   "category": "prop",
+  "example": false,
+  "tier": "S",
+  "texture": "shared",
+  "textureReason": "default",
+  "sharedTris": 274,
   "tags": [
     "decor",
     "flag"
   ],
+  "solid": false,
   "island": "any",
   "palettes": [
     "meadow_a",
@@ -21,6 +29,7 @@
     19,
     6
   ],
+  "span": 20,
   "footprintStuds": [
     10.0,
     9.5,
@@ -38,13 +47,26 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 132,
+  "tris": 274,
   "budget": 2000,
   "overBudget": false,
   "voxelCount": 220,
+  "roles": [
+    "bark",
+    "bark.light",
+    "cloth",
+    "gold",
+    "gold.light",
+    "roof",
+    "roof.light",
+    "roof.shade",
+    "stone",
+    "stone.light",
+    "stone.shade"
+  ],
   "atlas": {
-    "width": 128,
-    "height": 128,
+    "width": 1024,
+    "height": 1024,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -52,7 +74,9 @@
       "name": "D_Flag_A",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 132,
+      "tris": 274,
+      "transparency": 0.0,
+      "role": null,
       "size": [
         9.5,
         9.5,
@@ -63,36 +87,134 @@
         4.75,
         0.0
       ],
-      "transparency": 0.0,
       "colour": null
     }
   ],
-  "geometryHash": "85f0a83bb8788be7",
-  "textureHash": {
-    "meadow_a": "6ae15782cbbb2be6",
-    "candy_a": "68ee514bf4576bd5",
-    "crystal_a": "98cf52da6d4d2757",
-    "storm_a": "f5871fc7a36ae64d",
-    "hub": "b33bb036221a6a62"
-  },
+  "collision": [
+    {
+      "c": [
+        -3.5,
+        0.5,
+        0.0
+      ],
+      "s": [
+        3.0,
+        1.0,
+        3.0
+      ]
+    },
+    {
+      "c": [
+        -3.5,
+        5.0,
+        0.0
+      ],
+      "s": [
+        1.0,
+        8.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        -0.5,
+        6.0,
+        0.0
+      ],
+      "s": [
+        5.0,
+        2.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        3.0,
+        6.5,
+        0.0
+      ],
+      "s": [
+        2.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        -2.0,
+        7.5,
+        0.0
+      ],
+      "s": [
+        2.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        -4.5,
+        8.5,
+        0.0
+      ],
+      "s": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        -3.5,
+        8.5,
+        -1.0
+      ],
+      "s": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        -3.5,
+        8.5,
+        1.0
+      ],
+      "s": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        -2.5,
+        8.5,
+        0.0
+      ],
+      "s": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    }
+  ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
+  "geometryHash": "12033e3263e059e0",
+  "glbHash": "9a21970a467e2270",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/D_Flag_A.glb",
-    "texture:meadow_a": "assets/kit/textures/D_Flag_A__meadow_a.png",
-    "preview:meadow_a": "assets/kit/previews/D_Flag_A__meadow_a.png",
-    "texture:candy_a": "assets/kit/textures/D_Flag_A__candy_a.png",
-    "preview:candy_a": "assets/kit/previews/D_Flag_A__candy_a.png",
-    "texture:crystal_a": "assets/kit/textures/D_Flag_A__crystal_a.png",
-    "preview:crystal_a": "assets/kit/previews/D_Flag_A__crystal_a.png",
-    "texture:storm_a": "assets/kit/textures/D_Flag_A__storm_a.png",
-    "preview:storm_a": "assets/kit/previews/D_Flag_A__storm_a.png",
-    "texture:hub": "assets/kit/textures/D_Flag_A__hub.png",
-    "preview:hub": "assets/kit/previews/D_Flag_A__hub.png"
+    "glb": "assets/kit/meshes/D_Flag_A.glb"
   },
   "timings": {
-    "build": 0.001,
-    "mesh": 0.025,
-    "bake": 0.168,
-    "render": 2.05
+    "build": 0.002,
+    "mesh": 0.001,
+    "bake": 0.0,
+    "render": 0.0
   },
   "roblox": {
     "model": null,

@@ -7,7 +7,9 @@
   "category": "tile",
   "example": false,
   "tier": "S",
-  "texture": "unique",
+  "texture": "shared",
+  "textureReason": "default",
+  "sharedTris": 860,
   "tags": [
     "terrain",
     "water",
@@ -48,7 +50,7 @@
     "+x",
     "-x"
   ],
-  "tris": 146,
+  "tris": 860,
   "budget": 900,
   "overBudget": false,
   "voxelCount": 5323,
@@ -64,8 +66,8 @@
     "water"
   ],
   "atlas": {
-    "width": 256,
-    "height": 256,
+    "width": 1024,
+    "height": 1024,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -73,7 +75,7 @@
       "name": "T_Stream_End_Pool_A",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 130,
+      "tris": 830,
       "transparency": 0.0,
       "role": null,
       "size": [
@@ -91,8 +93,8 @@
     {
       "name": "T_Stream_End_Pool_A_Water",
       "material": "Glass",
-      "textured": false,
-      "tris": 16,
+      "textured": true,
+      "tris": 30,
       "transparency": 0.35,
       "role": "water",
       "size": [
@@ -105,12 +107,7 @@
         2.0,
         0.0
       ],
-      "colour": {
-        "meadow": "#6EC8F0",
-        "candy": "#6EC8F0",
-        "crystal": "#6EC8F0",
-        "storm": "#6EC8F0"
-      }
+      "colour": null
     }
   ],
   "collision": [
@@ -151,27 +148,20 @@
       ]
     }
   ],
-  "geometryHash": "8dfcfb9017e5e346",
-  "glbHash": "669a7829e59d455a",
-  "textureHash": {
-    "meadow": "40a77f10333c1a9f",
-    "candy": "1536bf34740a493e",
-    "crystal": "b836323b33db889c",
-    "storm": "6a19dda60d6ab544"
-  },
+  "collisionMode": "kit",
+  "collisionLimit": 12,
+  "geometryHash": "42e09ad1711e6fb3",
+  "glbHash": "2592249a020b9625",
+  "textureHash": {},
   "spec": {},
   "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/T_Stream_End_Pool_A.glb",
-    "texture:meadow": "assets/kit/textures/T_Stream_End_Pool_A__meadow.png",
-    "texture:candy": "assets/kit/textures/T_Stream_End_Pool_A__candy.png",
-    "texture:crystal": "assets/kit/textures/T_Stream_End_Pool_A__crystal.png",
-    "texture:storm": "assets/kit/textures/T_Stream_End_Pool_A__storm.png"
+    "glb": "assets/kit/meshes/T_Stream_End_Pool_A.glb"
   },
   "timings": {
     "build": 0.002,
-    "mesh": 0.01,
-    "bake": 0.084,
-    "render": 0.11
+    "mesh": 0.003,
+    "bake": 0.0,
+    "render": 0.002
   }
 }

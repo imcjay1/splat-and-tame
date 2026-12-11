@@ -1,13 +1,21 @@
 {
   "name": "O_PaintChest_B",
+  "kitId": "O_PaintChest_B",
   "def": "tools/voxel/defs/structures/O_PaintChest.py",
   "variant": "B",
+  "group": "structures",
   "category": "prop",
+  "example": false,
+  "tier": "F",
+  "texture": "unique",
+  "textureReason": "over budget with the area atlas",
+  "sharedTris": 894,
   "tags": [
     "chest",
     "interactable",
     "solid"
   ],
+  "solid": true,
   "island": "meadow",
   "palettes": [
     "meadow",
@@ -21,6 +29,7 @@
     18,
     14
   ],
+  "span": 18,
   "footprintStuds": [
     4.5,
     4.5,
@@ -42,6 +51,19 @@
   "budget": 500,
   "overBudget": false,
   "voxelCount": 2520,
+  "roles": [
+    "accent",
+    "accent.light",
+    "bark",
+    "glow",
+    "gold",
+    "gold.shade",
+    "metal",
+    "metal.shade",
+    "wood",
+    "wood.light",
+    "wood.shade"
+  ],
   "atlas": {
     "width": 256,
     "height": 256,
@@ -53,6 +75,8 @@
       "material": "SmoothPlastic",
       "textured": true,
       "tris": 156,
+      "transparency": 0.0,
+      "role": null,
       "size": [
         4.5,
         4.25,
@@ -63,7 +87,6 @@
         2.125,
         0.0
       ],
-      "transparency": 0.0,
       "colour": null
     },
     {
@@ -71,6 +94,8 @@
       "material": "Neon",
       "textured": false,
       "tris": 30,
+      "transparency": 0.0,
+      "role": "glow",
       "size": [
         2.75,
         0.75,
@@ -81,7 +106,6 @@
         2.375,
         0.0
       ],
-      "transparency": 0.0,
       "colour": {
         "meadow": "#FFE9A0",
         "candy": "#8FF0D0",
@@ -90,29 +114,68 @@
       }
     }
   ],
-  "geometryHash": "d6bd725a1751d151",
+  "collision": [
+    {
+      "c": [
+        0.0,
+        1.0,
+        -0.25
+      ],
+      "s": [
+        4.5,
+        2.0,
+        3.0
+      ]
+    },
+    {
+      "c": [
+        -0.25,
+        2.0,
+        1.5
+      ],
+      "s": [
+        4.0,
+        4.0,
+        0.5
+      ]
+    },
+    {
+      "c": [
+        -0.25,
+        2.5,
+        0.25
+      ],
+      "s": [
+        2.0,
+        1.0,
+        2.0
+      ]
+    }
+  ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
+  "geometryHash": "f2bab12d786a2f3b",
+  "glbHash": "5ed9b3a7967c61b0",
   "textureHash": {
     "meadow": "7006e7c0aafec9dc",
     "candy": "d84354ad78f1221e",
     "crystal": "82a05a5d5670ce1e",
     "storm": "8ed6e2d23e0ff761"
   },
+  "spec": {},
+  "sockets": null,
   "files": {
     "glb": "assets/kit/meshes/O_PaintChest_B.glb",
     "texture:meadow": "assets/kit/textures/O_PaintChest_B__meadow.png",
-    "preview:meadow": "assets/kit/previews/O_PaintChest_B__meadow.png",
     "texture:candy": "assets/kit/textures/O_PaintChest_B__candy.png",
-    "preview:candy": "assets/kit/previews/O_PaintChest_B__candy.png",
     "texture:crystal": "assets/kit/textures/O_PaintChest_B__crystal.png",
-    "preview:crystal": "assets/kit/previews/O_PaintChest_B__crystal.png",
-    "texture:storm": "assets/kit/textures/O_PaintChest_B__storm.png",
-    "preview:storm": "assets/kit/previews/O_PaintChest_B__storm.png"
+    "texture:storm": "assets/kit/textures/O_PaintChest_B__storm.png"
   },
   "timings": {
-    "build": 0.002,
-    "mesh": 0.002,
-    "bake": 0.093,
-    "render": 3.367
+    "build": 0.001,
+    "mesh": 0.007,
+    "bake": 0.088,
+    "render": 0.0
   },
   "roblox": {
     "model": null,
