@@ -5,7 +5,7 @@ Anchor = base centre."""
 from _helpers_candy import *
 
 META = {
-    "name": "ChocCanyonWall",
+    "name": "C_ChocCanyonWall",
     "category": "cliff",
     "tags": ["candy", "wall", "cliff", "solid", "tileable"],
     "island": "candy",

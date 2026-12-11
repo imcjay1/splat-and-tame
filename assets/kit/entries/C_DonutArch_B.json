@@ -1,0 +1,87 @@
+{
+  "name": "C_DonutArch_B",
+  "def": "tools/voxel/defs/candy/DonutArch.py",
+  "variant": "B",
+  "category": "gate",
+  "tags": [
+    "candy",
+    "arch",
+    "landmark",
+    "solid"
+  ],
+  "island": "candy",
+  "palettes": [
+    "candy"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    52,
+    28,
+    18
+  ],
+  "footprintStuds": [
+    26.0,
+    14.0,
+    9.0
+  ],
+  "meshSizeStuds": [
+    26.0,
+    13.0,
+    9.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -6.5,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 3648,
+  "budget": 4000,
+  "overBudget": false,
+  "voxelCount": 11520,
+  "atlas": {
+    "width": 512,
+    "height": 512,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "C_DonutArch_B",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 3648,
+      "size": [
+        26.0,
+        13.0,
+        9.0
+      ],
+      "centre": [
+        0.0,
+        6.5,
+        0.0
+      ],
+      "transparency": 0.0,
+      "colour": null
+    }
+  ],
+  "geometryHash": "df850e14a99c1c16",
+  "textureHash": {
+    "candy": "f4da56180666a2cb"
+  },
+  "files": {
+    "glb": "assets/kit/meshes/C_DonutArch_B.glb",
+    "texture:candy": "assets/kit/textures/C_DonutArch_B__candy.png",
+    "preview:candy": "assets/kit/previews/C_DonutArch_B__candy.png"
+  },
+  "timings": {
+    "build": 0.009,
+    "mesh": 0.009,
+    "bake": 0.185,
+    "render": 0.672
+  },
+  "roblox": {
+    "model": null,
+    "textures": {}
+  }
+}

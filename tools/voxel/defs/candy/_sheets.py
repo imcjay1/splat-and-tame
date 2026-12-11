@@ -29,13 +29,18 @@ def entries():
 def sheets():
     es = entries()
     # one hero per def: the first variant, except pieces with sizes where we show the largest of the first look
+    HERO = {"Lollipop": "C_Lollipop_L_A", "CandyCane": "C_CandyCane_XL_A", "CottonCandyTree": "C_CottonCandyTree_L_A",
+            "GumdropBush": "C_GumdropBush_L_A", "JellyCube": "C_JellyCube_L_A", "ChocolateRock": "C_ChocolateRock_L_A",
+            "MacaronStool": "C_MacaronStool_Table_A", "CupcakeHouse": "C_CupcakeHouse_House_A", "LicoriceFence": "C_LicoriceFence_Run_A",
+            "RockCandy": "C_RockCandy_Base_A"}
+    byname = {e["name"]: e for e in es}
     seen, hero = set(), []
     for e in es:
-        d = e["def"]
+        d = os.path.basename(e["def"])[:-3]
         if d in seen:
             continue
         seen.add(d)
-        hero.append(e)
+        hero.append(byname[HERO[d]] if d in HERO else e)
     def tile(e):
         f = e["files"]["preview:candy"]
         return (f"{e['name']}  {e['tris']} tris  {e['footprintStuds'][0]:g}x{e['footprintStuds'][2]:g}x{e['footprintStuds'][1]:g} studs",

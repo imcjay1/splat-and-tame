@@ -1,0 +1,107 @@
+{
+  "name": "C_SodaGeyser_A",
+  "def": "tools/voxel/defs/candy/SodaGeyser.py",
+  "variant": "A",
+  "category": "building",
+  "tags": [
+    "candy",
+    "setpiece",
+    "bounce",
+    "solid"
+  ],
+  "island": "candy",
+  "palettes": [
+    "candy"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    40,
+    58,
+    40
+  ],
+  "footprintStuds": [
+    20.0,
+    29.0,
+    20.0
+  ],
+  "meshSizeStuds": [
+    19.0,
+    24.5,
+    19.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -12.25,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 2710,
+  "budget": 6000,
+  "overBudget": false,
+  "voxelCount": 11947,
+  "atlas": {
+    "width": 512,
+    "height": 512,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "C_SodaGeyser_A",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 2480,
+      "size": [
+        19.0,
+        23.5,
+        19.0
+      ],
+      "centre": [
+        0.0,
+        11.75,
+        0.0
+      ],
+      "transparency": 0.0,
+      "colour": null
+    },
+    {
+      "name": "C_SodaGeyser_A_Water",
+      "material": "Glass",
+      "textured": false,
+      "tris": 230,
+      "size": [
+        9.0,
+        18.5,
+        13.5
+      ],
+      "centre": [
+        -0.5,
+        15.25,
+        0.25
+      ],
+      "transparency": 0.35,
+      "colour": {
+        "candy": "#6EC8F0"
+      }
+    }
+  ],
+  "geometryHash": "dc9bd549b04f13f2",
+  "textureHash": {
+    "candy": "15c68cdc502cb1c8"
+  },
+  "files": {
+    "glb": "assets/kit/meshes/C_SodaGeyser_A.glb",
+    "texture:candy": "assets/kit/textures/C_SodaGeyser_A__candy.png",
+    "preview:candy": "assets/kit/previews/C_SodaGeyser_A__candy.png"
+  },
+  "timings": {
+    "build": 0.023,
+    "mesh": 0.055,
+    "bake": 0.224,
+    "render": 0.802
+  },
+  "roblox": {
+    "model": null,
+    "textures": {}
+  }
+}

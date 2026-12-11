@@ -1,0 +1,87 @@
+{
+  "name": "C_CandyCane_Post_A",
+  "def": "tools/voxel/defs/candy/CandyCane.py",
+  "variant": "Post_A",
+  "category": "foliage",
+  "tags": [
+    "candy",
+    "tree",
+    "decor",
+    "solid-trunk"
+  ],
+  "island": "candy",
+  "palettes": [
+    "candy"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    28,
+    22,
+    10
+  ],
+  "footprintStuds": [
+    14.0,
+    11.0,
+    5.0
+  ],
+  "meshSizeStuds": [
+    8.0,
+    10.5,
+    5.0
+  ],
+  "pivotOffset": [
+    -1.0,
+    -5.25,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 220,
+  "budget": 3000,
+  "overBudget": false,
+  "voxelCount": 280,
+  "atlas": {
+    "width": 256,
+    "height": 128,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "C_CandyCane_Post_A",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 220,
+      "size": [
+        8.0,
+        10.5,
+        5.0
+      ],
+      "centre": [
+        1.0,
+        5.25,
+        0.0
+      ],
+      "transparency": 0.0,
+      "colour": null
+    }
+  ],
+  "geometryHash": "225796195381fa91",
+  "textureHash": {
+    "candy": "c60a30492e5207e6"
+  },
+  "files": {
+    "glb": "assets/kit/meshes/C_CandyCane_Post_A.glb",
+    "texture:candy": "assets/kit/textures/C_CandyCane_Post_A__candy.png",
+    "preview:candy": "assets/kit/previews/C_CandyCane_Post_A__candy.png"
+  },
+  "timings": {
+    "build": 0.001,
+    "mesh": 0.001,
+    "bake": 0.014,
+    "render": 0.204
+  },
+  "roblox": {
+    "model": null,
+    "textures": {}
+  }
+}

@@ -1,0 +1,87 @@
+{
+  "name": "C_LemonadeFountain_B",
+  "def": "tools/voxel/defs/candy/LemonadeFountain.py",
+  "variant": "B",
+  "category": "building",
+  "tags": [
+    "candy",
+    "setpiece",
+    "fountain",
+    "solid"
+  ],
+  "island": "candy",
+  "palettes": [
+    "candy"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    38,
+    58,
+    38
+  ],
+  "footprintStuds": [
+    19.0,
+    29.0,
+    19.0
+  ],
+  "meshSizeStuds": [
+    18.0,
+    26.0,
+    18.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -13.0,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 3374,
+  "budget": 6000,
+  "overBudget": false,
+  "voxelCount": 10082,
+  "atlas": {
+    "width": 512,
+    "height": 512,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "C_LemonadeFountain_B",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 3374,
+      "size": [
+        18.0,
+        26.0,
+        18.0
+      ],
+      "centre": [
+        0.0,
+        13.0,
+        0.0
+      ],
+      "transparency": 0.0,
+      "colour": null
+    }
+  ],
+  "geometryHash": "e4be56d08e2bb7e5",
+  "textureHash": {
+    "candy": "f49693d79e202db9"
+  },
+  "files": {
+    "glb": "assets/kit/meshes/C_LemonadeFountain_B.glb",
+    "texture:candy": "assets/kit/textures/C_LemonadeFountain_B__candy.png",
+    "preview:candy": "assets/kit/previews/C_LemonadeFountain_B__candy.png"
+  },
+  "timings": {
+    "build": 0.026,
+    "mesh": 0.022,
+    "bake": 0.084,
+    "render": 0.34
+  },
+  "roblox": {
+    "model": null,
+    "textures": {}
+  }
+}

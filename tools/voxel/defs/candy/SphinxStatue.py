@@ -6,7 +6,7 @@ from _helpers_candy import *
 LOOK = {"A": dict(body=CARAMEL, face=BISCUIT, hd=[PINK, CREAM]), "B": dict(body=CREAM, face=lt(CARAMEL), hd=[MINT, CREAM])}
 
 META = {
-    "name": "SphinxStatue",
+    "name": "C_SphinxStatue",
     "category": "building",
     "tags": ["candy", "setpiece", "landmark", "solid"],
     "island": "candy",

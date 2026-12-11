@@ -7,7 +7,7 @@ LOOK = {"A": dict(case=[PINK, lt(PINK)], ice=ICING, trim=CREAM), "B": dict(case=
         "C": dict(case=[LEMON, lt(LEMON)], ice=LILAC, trim=CREAM)}
 
 META = {
-    "name": "CupcakeHouse",
+    "name": "C_CupcakeHouse",
     "category": "building",
     "tags": ["candy", "building", "outpost", "solid"],
     "island": "candy",

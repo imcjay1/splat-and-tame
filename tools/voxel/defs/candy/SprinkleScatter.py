@@ -4,7 +4,7 @@ C sparse with sugar pearls. Anchor = patch centre."""
 from _helpers_candy import *
 
 META = {
-    "name": "SprinkleScatter",
+    "name": "C_SprinkleScatter",
     "category": "prop",
     "tags": ["candy", "decor", "decal"],
     "island": "candy",

@@ -1,0 +1,87 @@
+{
+  "name": "C_ChocolateRock_L_C",
+  "def": "tools/voxel/defs/candy/ChocolateRock.py",
+  "variant": "L_C",
+  "category": "rock",
+  "tags": [
+    "candy",
+    "rock",
+    "decor",
+    "solid"
+  ],
+  "island": "candy",
+  "palettes": [
+    "candy"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    34,
+    21,
+    26
+  ],
+  "footprintStuds": [
+    17.0,
+    10.5,
+    13.0
+  ],
+  "meshSizeStuds": [
+    16.0,
+    10.0,
+    11.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -5.0,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 586,
+  "budget": 2500,
+  "overBudget": false,
+  "voxelCount": 6189,
+  "atlas": {
+    "width": 512,
+    "height": 256,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "C_ChocolateRock_L_C",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 586,
+      "size": [
+        16.0,
+        10.0,
+        11.0
+      ],
+      "centre": [
+        0.0,
+        5.0,
+        0.0
+      ],
+      "transparency": 0.0,
+      "colour": null
+    }
+  ],
+  "geometryHash": "10e75cbca74b1c01",
+  "textureHash": {
+    "candy": "3bda9b6e0647997f"
+  },
+  "files": {
+    "glb": "assets/kit/meshes/C_ChocolateRock_L_C.glb",
+    "texture:candy": "assets/kit/textures/C_ChocolateRock_L_C__candy.png",
+    "preview:candy": "assets/kit/previews/C_ChocolateRock_L_C__candy.png"
+  },
+  "timings": {
+    "build": 0.003,
+    "mesh": 0.007,
+    "bake": 0.058,
+    "render": 0.565
+  },
+  "roblox": {
+    "model": null,
+    "textures": {}
+  }
+}

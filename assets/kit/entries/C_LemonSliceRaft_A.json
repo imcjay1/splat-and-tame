@@ -1,0 +1,86 @@
+{
+  "name": "C_LemonSliceRaft_A",
+  "def": "tools/voxel/defs/candy/LemonSliceRaft.py",
+  "variant": "A",
+  "category": "tile",
+  "tags": [
+    "candy",
+    "raft",
+    "walkable"
+  ],
+  "island": "candy",
+  "palettes": [
+    "candy"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    22,
+    4,
+    22
+  ],
+  "footprintStuds": [
+    11.0,
+    2.0,
+    11.0
+  ],
+  "meshSizeStuds": [
+    11.0,
+    1.5,
+    11.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -0.75,
+    -0.0
+  ],
+  "groundY": 1.5,
+  "closedSides": [],
+  "tris": 180,
+  "budget": 600,
+  "overBudget": false,
+  "voxelCount": 1044,
+  "atlas": {
+    "width": 256,
+    "height": 128,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "C_LemonSliceRaft_A",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 180,
+      "size": [
+        11.0,
+        1.5,
+        11.0
+      ],
+      "centre": [
+        0.0,
+        0.75,
+        0.0
+      ],
+      "transparency": 0.0,
+      "colour": null
+    }
+  ],
+  "geometryHash": "7e9d62275210280d",
+  "textureHash": {
+    "candy": "63a4d2977898c5a6"
+  },
+  "files": {
+    "glb": "assets/kit/meshes/C_LemonSliceRaft_A.glb",
+    "texture:candy": "assets/kit/textures/C_LemonSliceRaft_A__candy.png",
+    "preview:candy": "assets/kit/previews/C_LemonSliceRaft_A__candy.png"
+  },
+  "timings": {
+    "build": 0.001,
+    "mesh": 0.005,
+    "bake": 0.016,
+    "render": 0.454
+  },
+  "roblox": {
+    "model": null,
+    "textures": {}
+  }
+}

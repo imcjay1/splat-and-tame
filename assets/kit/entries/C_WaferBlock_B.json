@@ -1,0 +1,86 @@
+{
+  "name": "C_WaferBlock_B",
+  "def": "tools/voxel/defs/candy/WaferBlock.py",
+  "variant": "B",
+  "category": "prop",
+  "tags": [
+    "candy",
+    "decor",
+    "solid"
+  ],
+  "island": "candy",
+  "palettes": [
+    "candy"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    16,
+    10,
+    16
+  ],
+  "footprintStuds": [
+    8.0,
+    5.0,
+    8.0
+  ],
+  "meshSizeStuds": [
+    8.0,
+    5.0,
+    8.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -2.5,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 116,
+  "budget": 2000,
+  "overBudget": false,
+  "voxelCount": 2400,
+  "atlas": {
+    "width": 256,
+    "height": 128,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "C_WaferBlock_B",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 116,
+      "size": [
+        8.0,
+        5.0,
+        8.0
+      ],
+      "centre": [
+        0.0,
+        2.5,
+        0.0
+      ],
+      "transparency": 0.0,
+      "colour": null
+    }
+  ],
+  "geometryHash": "5ea310698985de42",
+  "textureHash": {
+    "candy": "25edb358b88b2816"
+  },
+  "files": {
+    "glb": "assets/kit/meshes/C_WaferBlock_B.glb",
+    "texture:candy": "assets/kit/textures/C_WaferBlock_B__candy.png",
+    "preview:candy": "assets/kit/previews/C_WaferBlock_B__candy.png"
+  },
+  "timings": {
+    "build": 0.001,
+    "mesh": 0.001,
+    "bake": 0.023,
+    "render": 0.987
+  },
+  "roblox": {
+    "model": null,
+    "textures": {}
+  }
+}

@@ -1,0 +1,87 @@
+{
+  "name": "C_CottonCandyTree_M_B",
+  "def": "tools/voxel/defs/candy/CottonCandyTree.py",
+  "variant": "M_B",
+  "category": "foliage",
+  "tags": [
+    "candy",
+    "tree",
+    "decor",
+    "solid-trunk"
+  ],
+  "island": "candy",
+  "palettes": [
+    "candy"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    26,
+    42,
+    26
+  ],
+  "footprintStuds": [
+    13.0,
+    21.0,
+    13.0
+  ],
+  "meshSizeStuds": [
+    12.0,
+    15.0,
+    12.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -7.5,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 2056,
+  "budget": 3000,
+  "overBudget": false,
+  "voxelCount": 4207,
+  "atlas": {
+    "width": 512,
+    "height": 256,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "C_CottonCandyTree_M_B",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 2056,
+      "size": [
+        12.0,
+        15.0,
+        12.0
+      ],
+      "centre": [
+        0.0,
+        7.5,
+        0.0
+      ],
+      "transparency": 0.0,
+      "colour": null
+    }
+  ],
+  "geometryHash": "52abb7f28d047bba",
+  "textureHash": {
+    "candy": "47343e7e47195f3f"
+  },
+  "files": {
+    "glb": "assets/kit/meshes/C_CottonCandyTree_M_B.glb",
+    "texture:candy": "assets/kit/textures/C_CottonCandyTree_M_B__candy.png",
+    "preview:candy": "assets/kit/previews/C_CottonCandyTree_M_B__candy.png"
+  },
+  "timings": {
+    "build": 0.036,
+    "mesh": 0.013,
+    "bake": 0.208,
+    "render": 0.856
+  },
+  "roblox": {
+    "model": null,
+    "textures": {}
+  }
+}

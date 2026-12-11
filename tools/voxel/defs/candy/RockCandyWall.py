@@ -7,7 +7,7 @@ from RockCandy import crystal
 LOOK = {"A": [PINK, LILAC, CREAM], "B": [MINT, LEMON, CREAM]}
 
 META = {
-    "name": "RockCandyWall",
+    "name": "C_RockCandyWall",
     "category": "cliff",
     "tags": ["candy", "wall", "cliff", "solid"],
     "island": "candy",

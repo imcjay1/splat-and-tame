@@ -12,7 +12,7 @@ LUMPS = {
 }
 
 META = {
-    "name": "ChocolateRock",
+    "name": "C_ChocolateRock",
     "category": "rock",
     "tags": ["candy", "rock", "decor", "solid"],
     "island": "candy",

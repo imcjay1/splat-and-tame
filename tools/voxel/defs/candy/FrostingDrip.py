@@ -8,7 +8,7 @@ LOOK = {"A": ICING, "B": CREAM, "C": lt(MINT)}
 DRIPS = [(3, 4, 14), (13, 3, 10), (21, 5, 15), (28, 3, 9)]
 
 META = {
-    "name": "FrostingDrip",
+    "name": "C_FrostingDrip",
     "category": "tile",
     "tags": ["candy", "rim", "cap", "tileable"],
     "island": "candy",

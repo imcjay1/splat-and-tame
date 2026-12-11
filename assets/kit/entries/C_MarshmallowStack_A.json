@@ -1,0 +1,86 @@
+{
+  "name": "C_MarshmallowStack_A",
+  "def": "tools/voxel/defs/candy/MarshmallowStack.py",
+  "variant": "A",
+  "category": "prop",
+  "tags": [
+    "candy",
+    "decor",
+    "solid"
+  ],
+  "island": "candy",
+  "palettes": [
+    "candy"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    16,
+    30,
+    16
+  ],
+  "footprintStuds": [
+    8.0,
+    15.0,
+    8.0
+  ],
+  "meshSizeStuds": [
+    7.5,
+    11.5,
+    7.0
+  ],
+  "pivotOffset": [
+    -0.25,
+    -5.75,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 952,
+  "budget": 2000,
+  "overBudget": false,
+  "voxelCount": 2648,
+  "atlas": {
+    "width": 256,
+    "height": 256,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "C_MarshmallowStack_A",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 952,
+      "size": [
+        7.5,
+        11.5,
+        7.0
+      ],
+      "centre": [
+        0.25,
+        5.75,
+        0.0
+      ],
+      "transparency": 0.0,
+      "colour": null
+    }
+  ],
+  "geometryHash": "025cc579818ed596",
+  "textureHash": {
+    "candy": "89351c1321a235d5"
+  },
+  "files": {
+    "glb": "assets/kit/meshes/C_MarshmallowStack_A.glb",
+    "texture:candy": "assets/kit/textures/C_MarshmallowStack_A__candy.png",
+    "preview:candy": "assets/kit/previews/C_MarshmallowStack_A__candy.png"
+  },
+  "timings": {
+    "build": 0.001,
+    "mesh": 0.002,
+    "bake": 0.026,
+    "render": 0.251
+  },
+  "roblox": {
+    "model": null,
+    "textures": {}
+  }
+}

@@ -4,7 +4,7 @@ Variants A waffle wafer, B biscuit with crumbs and chips, C wafer with a pink ic
 from _helpers_candy import *
 
 META = {
-    "name": "WaferCap",
+    "name": "C_WaferCap",
     "category": "tile",
     "tags": ["candy", "rim", "cap", "tileable"],
     "island": "candy",

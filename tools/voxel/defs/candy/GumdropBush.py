@@ -14,7 +14,7 @@ HEAPS = {
 LOOKS = {"A": [PINK, LEMON, MINT], "B": [MINT, CREAM, lt(MINT)], "C": [LILAC, BLUE, PINK]}
 
 META = {
-    "name": "GumdropBush",
+    "name": "C_GumdropBush",
     "category": "foliage",
     "tags": ["candy", "bush", "decor", "solid"],
     "island": "candy",

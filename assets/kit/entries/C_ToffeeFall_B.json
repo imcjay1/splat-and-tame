@@ -1,0 +1,87 @@
+{
+  "name": "C_ToffeeFall_B",
+  "def": "tools/voxel/defs/candy/ToffeeFall.py",
+  "variant": "B",
+  "category": "building",
+  "tags": [
+    "candy",
+    "setpiece",
+    "waterfall",
+    "solid"
+  ],
+  "island": "candy",
+  "palettes": [
+    "candy"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    44,
+    66,
+    34
+  ],
+  "footprintStuds": [
+    22.0,
+    33.0,
+    17.0
+  ],
+  "meshSizeStuds": [
+    22.0,
+    32.0,
+    17.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -16.0,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 1886,
+  "budget": 6000,
+  "overBudget": false,
+  "voxelCount": 54050,
+  "atlas": {
+    "width": 1024,
+    "height": 512,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "C_ToffeeFall_B",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 1886,
+      "size": [
+        22.0,
+        32.0,
+        17.0
+      ],
+      "centre": [
+        0.0,
+        16.0,
+        0.0
+      ],
+      "transparency": 0.0,
+      "colour": null
+    }
+  ],
+  "geometryHash": "ac2f63b6be6d9ccd",
+  "textureHash": {
+    "candy": "ddecf3cd8c6574e3"
+  },
+  "files": {
+    "glb": "assets/kit/meshes/C_ToffeeFall_B.glb",
+    "texture:candy": "assets/kit/textures/C_ToffeeFall_B__candy.png",
+    "preview:candy": "assets/kit/previews/C_ToffeeFall_B__candy.png"
+  },
+  "timings": {
+    "build": 0.34,
+    "mesh": 0.048,
+    "bake": 0.275,
+    "render": 1.394
+  },
+  "roblox": {
+    "model": null,
+    "textures": {}
+  }
+}

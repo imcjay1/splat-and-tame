@@ -3,7 +3,7 @@ B pink iced with sprinkles, C jam thumbprint. Anchor = cookie centre; the walkab
 from _helpers_candy import *
 
 META = {
-    "name": "CookieStone",
+    "name": "C_CookieStone",
     "category": "tile",
     "tags": ["candy", "ground", "walkable"],
     "island": "candy",

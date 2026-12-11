@@ -8,7 +8,7 @@ CAP = {"A": PINK, "B": MINT, "C": LEMON}
 PW = 6   # post width in voxels (3 studs): the gumball cap is the full width, the licorice shaft is 4 wide
 
 META = {
-    "name": "LicoriceFence",
+    "name": "C_LicoriceFence",
     "category": "fence",
     "tags": ["candy", "fence", "boundary"],
     "island": "candy",

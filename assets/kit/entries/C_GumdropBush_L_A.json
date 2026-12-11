@@ -1,0 +1,87 @@
+{
+  "name": "C_GumdropBush_L_A",
+  "def": "tools/voxel/defs/candy/GumdropBush.py",
+  "variant": "L_A",
+  "category": "foliage",
+  "tags": [
+    "candy",
+    "bush",
+    "decor",
+    "solid"
+  ],
+  "island": "candy",
+  "palettes": [
+    "candy"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    36,
+    26,
+    36
+  ],
+  "footprintStuds": [
+    18.0,
+    13.0,
+    18.0
+  ],
+  "meshSizeStuds": [
+    17.0,
+    8.0,
+    14.5
+  ],
+  "pivotOffset": [
+    0.5,
+    -4.0,
+    -0.25
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 2850,
+  "budget": 3000,
+  "overBudget": false,
+  "voxelCount": 5676,
+  "atlas": {
+    "width": 512,
+    "height": 256,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "C_GumdropBush_L_A",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 2850,
+      "size": [
+        17.0,
+        8.0,
+        14.5
+      ],
+      "centre": [
+        -0.5,
+        4.0,
+        0.25
+      ],
+      "transparency": 0.0,
+      "colour": null
+    }
+  ],
+  "geometryHash": "a6e427117dff17c7",
+  "textureHash": {
+    "candy": "999648f9a9fa3b05"
+  },
+  "files": {
+    "glb": "assets/kit/meshes/C_GumdropBush_L_A.glb",
+    "texture:candy": "assets/kit/textures/C_GumdropBush_L_A__candy.png",
+    "preview:candy": "assets/kit/previews/C_GumdropBush_L_A__candy.png"
+  },
+  "timings": {
+    "build": 0.004,
+    "mesh": 0.034,
+    "bake": 0.336,
+    "render": 1.153
+  },
+  "roblox": {
+    "model": null,
+    "textures": {}
+  }
+}

@@ -6,7 +6,7 @@ GLAZE = {"A": (ICING, [MINT, LEMON, LILAC, CREAM]), "B": (CHOC, [PINK, CREAM, MI
          "C": (lt(MINT), [PINK, LEMON, LILAC, CREAM])}
 
 META = {
-    "name": "DonutArch",
+    "name": "C_DonutArch",
     "category": "gate",
     "tags": ["candy", "arch", "landmark", "solid"],
     "island": "candy",

@@ -6,7 +6,7 @@ from _helpers_candy import *
 LOOK = {"A": (LEMON, lt(LEMON), "cloth"), "B": (MINT, lt(MINT), "leaf.shade"), "C": (ORANGE, lt(ORANGE), "wood")}
 
 META = {
-    "name": "LemonSliceRaft",
+    "name": "C_LemonSliceRaft",
     "category": "tile",
     "tags": ["candy", "raft", "walkable"],
     "island": "candy",

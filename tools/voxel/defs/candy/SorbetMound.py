@@ -6,7 +6,7 @@ from _helpers_candy import *
 BANDS = {"A": [PINK, LEMON, MINT, LILAC, PINK], "B": [LILAC, BLUE, PINK, MINT, LILAC]}
 
 META = {
-    "name": "SorbetMound",
+    "name": "C_SorbetMound",
     "category": "cliff",
     "tags": ["candy", "slope", "walkable", "solid"],
     "island": "candy",

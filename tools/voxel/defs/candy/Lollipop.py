@@ -14,7 +14,7 @@ LOOKS = {
 }
 
 META = {
-    "name": "Lollipop",
+    "name": "C_Lollipop",
     "category": "foliage",
     "tags": ["candy", "tree", "decor", "solid-trunk"],
     "island": "candy",

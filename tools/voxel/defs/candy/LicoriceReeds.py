@@ -7,7 +7,7 @@ REEDS = [(6, 6, 30), (10, 8, 22), (4, 10, 16), (9, 3, 26), (13, 11, 14), (2, 4, 
 TIP = {"A": PINK, "B": MINT, "C": LEMON}
 
 META = {
-    "name": "LicoriceReeds",
+    "name": "C_LicoriceReeds",
     "category": "foliage",
     "tags": ["candy", "bush", "decor", "solid"],
     "island": "candy",

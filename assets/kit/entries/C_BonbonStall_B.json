@@ -1,0 +1,87 @@
+{
+  "name": "C_BonbonStall_B",
+  "def": "tools/voxel/defs/candy/BonbonStall.py",
+  "variant": "B",
+  "category": "building",
+  "tags": [
+    "candy",
+    "stall",
+    "building",
+    "solid"
+  ],
+  "island": "candy",
+  "palettes": [
+    "candy"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    40,
+    44,
+    28
+  ],
+  "footprintStuds": [
+    20.0,
+    22.0,
+    14.0
+  ],
+  "meshSizeStuds": [
+    20.0,
+    22.0,
+    14.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -11.0,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 1228,
+  "budget": 6000,
+  "overBudget": false,
+  "voxelCount": 12984,
+  "atlas": {
+    "width": 1024,
+    "height": 512,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "C_BonbonStall_B",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 1228,
+      "size": [
+        20.0,
+        22.0,
+        14.0
+      ],
+      "centre": [
+        0.0,
+        11.0,
+        0.0
+      ],
+      "transparency": 0.0,
+      "colour": null
+    }
+  ],
+  "geometryHash": "5ec6e89318144765",
+  "textureHash": {
+    "candy": "2e893b0399a7b86e"
+  },
+  "files": {
+    "glb": "assets/kit/meshes/C_BonbonStall_B.glb",
+    "texture:candy": "assets/kit/textures/C_BonbonStall_B__candy.png",
+    "preview:candy": "assets/kit/previews/C_BonbonStall_B__candy.png"
+  },
+  "timings": {
+    "build": 0.044,
+    "mesh": 0.033,
+    "bake": 0.113,
+    "render": 0.977
+  },
+  "roblox": {
+    "model": null,
+    "textures": {}
+  }
+}

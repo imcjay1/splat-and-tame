@@ -4,7 +4,7 @@ Variants A pink filling, B chocolate, C mint. Anchor = tile centre; walkable top
 from _helpers_candy import *
 
 META = {
-    "name": "WaferTile",
+    "name": "C_WaferTile",
     "category": "tile",
     "tags": ["candy", "ground", "walkable", "tileable"],
     "island": "candy",

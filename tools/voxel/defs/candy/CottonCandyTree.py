@@ -10,7 +10,7 @@ SIZES = {"M": dict(W=26, H=42, cone=11, r0=2, r1=4, R=8,
 LOOKS = {"A": (ICING, PINK), "B": (MINT, MINT), "C": (LILAC, BLUE)}
 
 META = {
-    "name": "CottonCandyTree",
+    "name": "C_CottonCandyTree",
     "category": "foliage",
     "tags": ["candy", "tree", "decor", "solid-trunk"],
     "island": "candy",

@@ -3,7 +3,7 @@
 from _helpers_candy import *
 
 META = {
-    "name": "WaferBlock",
+    "name": "C_WaferBlock",
     "category": "prop",
     "tags": ["candy", "decor", "solid"],
     "island": "candy",

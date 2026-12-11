@@ -6,7 +6,7 @@ from _helpers_candy import *
 MIX = {"A": [PINK, MINT, LEMON, LILAC, ORANGE], "B": [PINK, LILAC, lt(PINK), BLUE], "C": [MINT, LEMON, lt(MINT), CREAM]}
 
 META = {
-    "name": "CandyJar",
+    "name": "C_CandyJar",
     "category": "prop",
     "tags": ["candy", "decor", "stall"],
     "island": "candy",

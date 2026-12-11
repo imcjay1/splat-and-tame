@@ -7,7 +7,7 @@ SIZES = {"M": dict(h=22, t=4, hr=5), "L": dict(h=38, t=5, hr=7), "XL": dict(h=52
 LOOK = {"A": [PINK, CREAM], "B": [MINT, CREAM]}
 
 META = {
-    "name": "CandyCane",
+    "name": "C_CandyCane",
     "category": "foliage",
     "tags": ["candy", "tree", "decor", "solid-trunk"],
     "island": "candy",

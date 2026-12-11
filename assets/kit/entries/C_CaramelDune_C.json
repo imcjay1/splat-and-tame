@@ -1,0 +1,87 @@
+{
+  "name": "C_CaramelDune_C",
+  "def": "tools/voxel/defs/candy/CaramelDune.py",
+  "variant": "C",
+  "category": "cliff",
+  "tags": [
+    "candy",
+    "dune",
+    "decor",
+    "solid"
+  ],
+  "island": "candy",
+  "palettes": [
+    "candy"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    56,
+    18,
+    48
+  ],
+  "footprintStuds": [
+    28.0,
+    9.0,
+    24.0
+  ],
+  "meshSizeStuds": [
+    27.0,
+    7.0,
+    12.5
+  ],
+  "pivotOffset": [
+    -0.0,
+    -3.5,
+    -5.75
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 1080,
+  "budget": 2500,
+  "overBudget": false,
+  "voxelCount": 7644,
+  "atlas": {
+    "width": 512,
+    "height": 256,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "C_CaramelDune_C",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 1080,
+      "size": [
+        27.0,
+        7.0,
+        12.5
+      ],
+      "centre": [
+        0.0,
+        3.5,
+        5.75
+      ],
+      "transparency": 0.0,
+      "colour": null
+    }
+  ],
+  "geometryHash": "9ebe6c3d4792db95",
+  "textureHash": {
+    "candy": "69f157bcfef28464"
+  },
+  "files": {
+    "glb": "assets/kit/meshes/C_CaramelDune_C.glb",
+    "texture:candy": "assets/kit/textures/C_CaramelDune_C__candy.png",
+    "preview:candy": "assets/kit/previews/C_CaramelDune_C__candy.png"
+  },
+  "timings": {
+    "build": 0.002,
+    "mesh": 0.009,
+    "bake": 0.059,
+    "render": 0.34
+  },
+  "roblox": {
+    "model": null,
+    "textures": {}
+  }
+}

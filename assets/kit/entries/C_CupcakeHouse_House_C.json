@@ -1,0 +1,87 @@
+{
+  "name": "C_CupcakeHouse_House_C",
+  "def": "tools/voxel/defs/candy/CupcakeHouse.py",
+  "variant": "House_C",
+  "category": "building",
+  "tags": [
+    "candy",
+    "building",
+    "outpost",
+    "solid"
+  ],
+  "island": "candy",
+  "palettes": [
+    "candy"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    30,
+    40,
+    30
+  ],
+  "footprintStuds": [
+    15.0,
+    20.0,
+    15.0
+  ],
+  "meshSizeStuds": [
+    15.0,
+    17.5,
+    15.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -8.75,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 2522,
+  "budget": 6000,
+  "overBudget": false,
+  "voxelCount": 11187,
+  "atlas": {
+    "width": 512,
+    "height": 512,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "C_CupcakeHouse_House_C",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 2522,
+      "size": [
+        15.0,
+        17.5,
+        15.0
+      ],
+      "centre": [
+        0.0,
+        8.75,
+        0.0
+      ],
+      "transparency": 0.0,
+      "colour": null
+    }
+  ],
+  "geometryHash": "7124cc87e5518daf",
+  "textureHash": {
+    "candy": "2aea1a0ce73928c4"
+  },
+  "files": {
+    "glb": "assets/kit/meshes/C_CupcakeHouse_House_C.glb",
+    "texture:candy": "assets/kit/textures/C_CupcakeHouse_House_C__candy.png",
+    "preview:candy": "assets/kit/previews/C_CupcakeHouse_House_C__candy.png"
+  },
+  "timings": {
+    "build": 0.023,
+    "mesh": 0.013,
+    "bake": 0.198,
+    "render": 0.696
+  },
+  "roblox": {
+    "model": null,
+    "textures": {}
+  }
+}

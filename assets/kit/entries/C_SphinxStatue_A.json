@@ -1,0 +1,107 @@
+{
+  "name": "C_SphinxStatue_A",
+  "def": "tools/voxel/defs/candy/SphinxStatue.py",
+  "variant": "A",
+  "category": "building",
+  "tags": [
+    "candy",
+    "setpiece",
+    "landmark",
+    "solid"
+  ],
+  "island": "candy",
+  "palettes": [
+    "candy"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    46,
+    56,
+    62
+  ],
+  "footprintStuds": [
+    23.0,
+    28.0,
+    31.0
+  ],
+  "meshSizeStuds": [
+    23.0,
+    27.0,
+    31.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -13.5,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 1366,
+  "budget": 6000,
+  "overBudget": false,
+  "voxelCount": 47391,
+  "atlas": {
+    "width": 1024,
+    "height": 512,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "C_SphinxStatue_A",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 1356,
+      "size": [
+        23.0,
+        27.0,
+        31.0
+      ],
+      "centre": [
+        0.0,
+        13.5,
+        0.0
+      ],
+      "transparency": 0.0,
+      "colour": null
+    },
+    {
+      "name": "C_SphinxStatue_A_Glow",
+      "material": "Neon",
+      "textured": false,
+      "tris": 10,
+      "size": [
+        0.5,
+        0.5,
+        0.5
+      ],
+      "centre": [
+        0.25,
+        23.25,
+        -10.75
+      ],
+      "transparency": 0.0,
+      "colour": {
+        "candy": "#8FF0D0"
+      }
+    }
+  ],
+  "geometryHash": "7f8648625a5003c8",
+  "textureHash": {
+    "candy": "558f014bf17bbb34"
+  },
+  "files": {
+    "glb": "assets/kit/meshes/C_SphinxStatue_A.glb",
+    "texture:candy": "assets/kit/textures/C_SphinxStatue_A__candy.png",
+    "preview:candy": "assets/kit/previews/C_SphinxStatue_A__candy.png"
+  },
+  "timings": {
+    "build": 0.213,
+    "mesh": 0.078,
+    "bake": 0.172,
+    "render": 1.305
+  },
+  "roblox": {
+    "model": null,
+    "textures": {}
+  }
+}

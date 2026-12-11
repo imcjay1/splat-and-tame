@@ -5,7 +5,7 @@ from _helpers_candy import *
 LOOK = {"A": (PINK, CREAM), "B": (MINT, LEMON), "C": (LILAC, PINK)}
 
 META = {
-    "name": "MacaronStool",
+    "name": "C_MacaronStool",
     "category": "prop",
     "tags": ["candy", "decor", "solid"],
     "island": "candy",

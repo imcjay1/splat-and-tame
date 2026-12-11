@@ -4,7 +4,7 @@ single jet, B strawberry fizz with three opaque pink jets. Anchor = crater centr
 from _helpers_candy import *
 
 META = {
-    "name": "SodaGeyser",
+    "name": "C_SodaGeyser",
     "category": "building",
     "tags": ["candy", "setpiece", "bounce", "solid"],
     "island": "candy",

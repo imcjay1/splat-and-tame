@@ -1,0 +1,87 @@
+{
+  "name": "C_SodaGeyser_B",
+  "def": "tools/voxel/defs/candy/SodaGeyser.py",
+  "variant": "B",
+  "category": "building",
+  "tags": [
+    "candy",
+    "setpiece",
+    "bounce",
+    "solid"
+  ],
+  "island": "candy",
+  "palettes": [
+    "candy"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    40,
+    58,
+    40
+  ],
+  "footprintStuds": [
+    20.0,
+    29.0,
+    20.0
+  ],
+  "meshSizeStuds": [
+    19.0,
+    24.0,
+    19.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -12.0,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 3124,
+  "budget": 6000,
+  "overBudget": false,
+  "voxelCount": 12053,
+  "atlas": {
+    "width": 512,
+    "height": 512,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "C_SodaGeyser_B",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 3124,
+      "size": [
+        19.0,
+        24.0,
+        19.0
+      ],
+      "centre": [
+        0.0,
+        12.0,
+        0.0
+      ],
+      "transparency": 0.0,
+      "colour": null
+    }
+  ],
+  "geometryHash": "df9a9f11ff776194",
+  "textureHash": {
+    "candy": "6d4a27b3abb24a0a"
+  },
+  "files": {
+    "glb": "assets/kit/meshes/C_SodaGeyser_B.glb",
+    "texture:candy": "assets/kit/textures/C_SodaGeyser_B__candy.png",
+    "preview:candy": "assets/kit/previews/C_SodaGeyser_B__candy.png"
+  },
+  "timings": {
+    "build": 0.045,
+    "mesh": 0.023,
+    "bake": 0.249,
+    "render": 0.938
+  },
+  "roblox": {
+    "model": null,
+    "textures": {}
+  }
+}

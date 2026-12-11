@@ -4,7 +4,7 @@ full of fizzy lemonade (Glass), arcs of falling drops and a giant lemon with a m
 from _helpers_candy import *
 
 META = {
-    "name": "LemonadeFountain",
+    "name": "C_LemonadeFountain",
     "category": "building",
     "tags": ["candy", "setpiece", "fountain", "solid"],
     "island": "candy",

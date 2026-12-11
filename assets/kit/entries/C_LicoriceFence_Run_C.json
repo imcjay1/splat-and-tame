@@ -1,0 +1,86 @@
+{
+  "name": "C_LicoriceFence_Run_C",
+  "def": "tools/voxel/defs/candy/LicoriceFence.py",
+  "variant": "Run_C",
+  "category": "fence",
+  "tags": [
+    "candy",
+    "fence",
+    "boundary"
+  ],
+  "island": "candy",
+  "palettes": [
+    "candy"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    32,
+    20,
+    6
+  ],
+  "footprintStuds": [
+    16.0,
+    10.0,
+    3.0
+  ],
+  "meshSizeStuds": [
+    16.0,
+    10.0,
+    3.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -5.0,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 104,
+  "budget": 800,
+  "overBudget": false,
+  "voxelCount": 688,
+  "atlas": {
+    "width": 256,
+    "height": 256,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "C_LicoriceFence_Run_C",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 104,
+      "size": [
+        16.0,
+        10.0,
+        3.0
+      ],
+      "centre": [
+        0.0,
+        5.0,
+        0.0
+      ],
+      "transparency": 0.0,
+      "colour": null
+    }
+  ],
+  "geometryHash": "0142f1319e9a4dd8",
+  "textureHash": {
+    "candy": "d10d545147228f75"
+  },
+  "files": {
+    "glb": "assets/kit/meshes/C_LicoriceFence_Run_C.glb",
+    "texture:candy": "assets/kit/textures/C_LicoriceFence_Run_C__candy.png",
+    "preview:candy": "assets/kit/previews/C_LicoriceFence_Run_C__candy.png"
+  },
+  "timings": {
+    "build": 0.001,
+    "mesh": 0.001,
+    "bake": 0.004,
+    "render": 0.193
+  },
+  "roblox": {
+    "model": null,
+    "textures": {}
+  }
+}

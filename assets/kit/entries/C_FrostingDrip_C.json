@@ -1,0 +1,90 @@
+{
+  "name": "C_FrostingDrip_C",
+  "def": "tools/voxel/defs/candy/FrostingDrip.py",
+  "variant": "C",
+  "category": "tile",
+  "tags": [
+    "candy",
+    "rim",
+    "cap",
+    "tileable"
+  ],
+  "island": "candy",
+  "palettes": [
+    "candy"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    32,
+    14,
+    10
+  ],
+  "footprintStuds": [
+    16.0,
+    7.0,
+    5.0
+  ],
+  "meshSizeStuds": [
+    16.0,
+    7.0,
+    5.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -3.5,
+    -0.0
+  ],
+  "groundY": 7.0,
+  "closedSides": [
+    "+x",
+    "-x"
+  ],
+  "tris": 96,
+  "budget": 600,
+  "overBudget": false,
+  "voxelCount": 1901,
+  "atlas": {
+    "width": 256,
+    "height": 256,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "C_FrostingDrip_C",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 96,
+      "size": [
+        16.0,
+        7.0,
+        5.0
+      ],
+      "centre": [
+        0.0,
+        3.5,
+        0.0
+      ],
+      "transparency": 0.0,
+      "colour": null
+    }
+  ],
+  "geometryHash": "5ea030ae0e8dc956",
+  "textureHash": {
+    "candy": "222d118e134f9629"
+  },
+  "files": {
+    "glb": "assets/kit/meshes/C_FrostingDrip_C.glb",
+    "texture:candy": "assets/kit/textures/C_FrostingDrip_C__candy.png",
+    "preview:candy": "assets/kit/previews/C_FrostingDrip_C__candy.png"
+  },
+  "timings": {
+    "build": 0.001,
+    "mesh": 0.001,
+    "bake": 0.017,
+    "render": 0.247
+  },
+  "roblox": {
+    "model": null,
+    "textures": {}
+  }
+}

@@ -8,7 +8,7 @@ LOOK = {"A": dict(body=MINT, tower=LILAC, taffy=[PINK, CREAM], hop=LEMON),
         "B": dict(body=LILAC, tower=MINT, taffy=[LEMON, CREAM], hop=PINK)}
 
 META = {
-    "name": "TaffyMachine",
+    "name": "C_TaffyMachine",
     "category": "building",
     "tags": ["candy", "setpiece", "building", "solid"],
     "island": "candy",

@@ -6,7 +6,7 @@ from _helpers_candy import *
 LOOK = {"A": dict(fall=TOFFEE, streak=CARAMEL, cliff=PINK, pool=CARAMEL), "B": dict(fall=CHOC, streak=MILK, cliff=MINT, pool=MILK)}
 
 META = {
-    "name": "ToffeeFall",
+    "name": "C_ToffeeFall",
     "category": "building",
     "tags": ["candy", "setpiece", "waterfall", "solid"],
     "island": "candy",

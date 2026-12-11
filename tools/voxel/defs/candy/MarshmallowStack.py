@@ -10,7 +10,7 @@ STACKS = {
 }
 
 META = {
-    "name": "MarshmallowStack",
+    "name": "C_MarshmallowStack",
     "category": "prop",
     "tags": ["candy", "decor", "solid"],
     "island": "candy",
