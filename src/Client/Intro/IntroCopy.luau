@@ -6,7 +6,6 @@ local IntroCopy = {}
 
 IntroCopy.titleTop = "Splat"
 IntroCopy.titleBottom = "and Tame"
-IntroCopy.studio = "Kaizen Games"
 IntroCopy.loading = "Loading"
 IntroCopy.promptTouch = "Tap to play"
 IntroCopy.promptMouse = "Click to play"

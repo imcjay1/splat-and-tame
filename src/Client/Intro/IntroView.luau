@@ -99,19 +99,6 @@ function IntroView.new(playerGui: Instance, kind: string): View
 	local lineTop = wordmark(fit, Copy.titleTop, 100, "gold", 0)
 	local lineBottom = wordmark(fit, Copy.titleBottom, 56, "buttonAlt", 108)
 
-	-- The "Kaizen Games" line is off for now: Cameron's own Kaizen Games intro replaces it. The label stays built (and
-	-- invisible) so the layout maths and fades below keep working.
-	local studio: any = Ui.text({ Name = "Studio", text = "", font = "heavy", size = 14, colour = C.white, Size = UDim2.fromOffset(300, 22), AnchorPoint = Vector2.new(0.5, 0), ZIndex = 5 }, content)
-	studio.Visible = false
-	do -- plain ink text: any outline filled in the letters at this size and they read as a smudge
-		local st = studio:FindFirstChildOfClass("UIStroke")
-		if st then
-			st.Enabled = false
-		end
-		studio.TextColor3 = Ui.rgb(C.ink or C.text)
-		studio.FontFace = Ui.fontFace("bodyBold")
-	end
-
 	local bottom: any = Ui.make("Frame", { Name = "Bottom", BackgroundTransparency = 1, AnchorPoint = Vector2.new(0.5, 1), ZIndex = 6, Active = false }, content)
 	local pct: any = Ui.text({ Name = "Percent", text = Copy.loading .. " 0%", font = "heavy", size = 14, colour = C.white, ZIndex = 6 }, bottom)
 	local bar: any = Ui.progress(bottom, { height = 16, ratio = 0, variant = "good" })
@@ -240,9 +227,6 @@ function IntroView.new(playerGui: Instance, kind: string): View
 		fitScale.Scale = lay.logoK
 		burst.Size = UDim2.fromOffset(lay.burst, lay.burst)
 		burst.Position = logoPos
-		studio.TextSize = lay.smallSize
-		-- below the splat burst, not over it (it was unreadable on the blobs)
-		studio.Position = UDim2.new(0.5, 0, lay.logoY, math.max(lay.logoH, lay.burst) / 2 + 12)
 
 		local small, tipSize = lay.smallSize, lay.tipSize
 		local tipW = math.min(v.X * 0.92, 640)
@@ -304,14 +288,13 @@ function IntroView.new(playerGui: Instance, kind: string): View
 	end
 
 	function view.playIn()
-		-- the pop-in: splat first, then each wordmark line, then the studio line
+		-- the pop-in: splat first, then each wordmark line
 		if reduced then
 			return
 		end
 		Motion.pop(burst, { peak = 1.1 })
 		Motion.pop(lineTop, { peak = 1.18, delay = 0.12, rotate = -4 })
 		Motion.pop(lineBottom, { peak = 1.18, delay = 0.36, rotate = 3 })
-		studio.TextTransparency = 1
 		-- slow float and a lazy splat spin
 		local floatPx = math.max(5, math.floor(lay.logoH * 0.04))
 		task.delay(0.9, function()
@@ -411,7 +394,6 @@ function IntroView.new(playerGui: Instance, kind: string): View
 		logo.Position = UDim2.fromScale(0.5, lay.logoY)
 		Motion.slideOut(logo, "top", nil, { distance = v.Y * 0.75, dur = 0.4 })
 		Motion.slideOut(burst, "top", nil, { distance = v.Y * 0.75, dur = 0.46 })
-		Motion.fade(studio, 1, 0.2)
 		promptHolder.Visible = false
 		Motion.cancelAll(promptBtn)
 		task.delay(0.42, function()
