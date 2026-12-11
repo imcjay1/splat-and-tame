@@ -113,16 +113,16 @@
         1.0
       ],
       "colour": {
-        "storm_a": "#3A9AB8",
-        "storm_ab": "#3A9AB8",
-        "storm_b": "#3A9AB8",
-        "storm_bb": "#3A9AB8",
-        "storm_c": "#3A9AB8",
-        "storm_cb": "#3A9AB8",
-        "storm_d": "#3A9AB8",
-        "storm_db": "#3A9AB8",
-        "storm_e": "#3A9AB8",
-        "storm_eb": "#3A9AB8"
+        "storm_a": "#2F6A82",
+        "storm_ab": "#2F6A82",
+        "storm_b": "#2F6A82",
+        "storm_bb": "#2F6A82",
+        "storm_c": "#2F6A82",
+        "storm_cb": "#2F6A82",
+        "storm_d": "#2F6A82",
+        "storm_db": "#2F6A82",
+        "storm_e": "#2F6A82",
+        "storm_eb": "#2F6A82"
       }
     }
   ],
@@ -143,18 +143,18 @@
   "collisionMode": "kit",
   "collisionLimit": 12,
   "geometryHash": "6d334b791473d6df",
-  "glbHash": "4b92f9defc84fb5b",
+  "glbHash": "8bfb9374f709b71e",
   "textureHash": {
-    "storm_a": "ae3f2750ba77ccbc",
-    "storm_ab": "92cf473f72ad8fe1",
-    "storm_b": "1114c08fb4e5e532",
-    "storm_bb": "eac7aa6d3b93dcd5",
-    "storm_c": "e029f4230d883b03",
-    "storm_cb": "fb742ef3c1a1fce4",
-    "storm_d": "d67eca47e4ef7ddd",
-    "storm_db": "95a26fb1fe9bfd4c",
-    "storm_e": "8295c455e33b2fd3",
-    "storm_eb": "818e66f9700de993"
+    "storm_a": "df5d5663e3102e70",
+    "storm_ab": "97ff29b1ee0bacdc",
+    "storm_b": "7d767f81fb42a221",
+    "storm_bb": "0277169c52f32d1a",
+    "storm_c": "a3f168978cde0e20",
+    "storm_cb": "45338949e4576607",
+    "storm_d": "2e215017f3b0d6e0",
+    "storm_db": "517d578ae24e6054",
+    "storm_e": "265274e90fc78e54",
+    "storm_eb": "3089f5fd8e2baa4d"
   },
   "spec": {},
   "sockets": null,
@@ -172,9 +172,9 @@
     "texture:storm_eb": "assets/kit/textures/St_Ground_Wet_32_C__storm_eb.png"
   },
   "timings": {
-    "build": 0.013,
-    "mesh": 0.036,
-    "bake": 0.509,
-    "render": 0.51
+    "build": 0.004,
+    "mesh": 0.017,
+    "bake": 0.19,
+    "render": 0.268
   }
 }
