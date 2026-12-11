@@ -3,9 +3,12 @@
 make; this script decides what needs uploading, stages the files, writes the exact request bodies, and records the ids
 that come back in assets/kit/uploaded_ids.json (one writer: the upload agent). See tools/voxel/README.md "Upload".
 
-  python3 tools/voxel/upload.py batch [groups|defs|KitIds] [--limit 50] [--stage] [--out /tmp/batch.json] [--examples]
-      Every changed or never-uploaded piece: Models (GLB) and per-palette Images (PNG), with file paths, staged
-      paths, Mac device paths and the request body for each. --stage copies the files to the staging folder.
+  python3 tools/voxel/upload.py batch [groups|defs|KitIds] [--layouts DIR|FILE ...] [--limit 50] [--stage]
+                                     [--out /tmp/batch.json] [--examples]
+      Every changed or never-uploaded piece: Models (GLB), the area atlas Image of each palette they use (shared
+      pieces) and per-palette Images (unique pieces), with file paths, staged paths, Mac device paths and the request
+      body for each. --layouts uploads only what those stage layouts place (plus their palettes' atlases and the
+      island's landmark assemblies); --stage copies the files to the staging folder.
   python3 tools/voxel/upload.py record-batch /tmp/results.json
       results: [{"key": "<job key>", "assetId": "...", "operationId": "..."}, ...]  (job keys come from batch)
   python3 tools/voxel/upload.py rbxm-batch /tmp/rbxm/
@@ -13,6 +16,7 @@ that come back in assets/kit/uploaded_ids.json (one writer: the upload agent). S
       texture id), then regenerate the manifest.
   python3 tools/voxel/upload.py record <KitId> model <assetId> [--op <operationId>]
   python3 tools/voxel/upload.py record <KitId> image <palette> <assetId> [--op <operationId>]
+  python3 tools/voxel/upload.py record <palette> atlas <assetId> [--op <operationId>]
   python3 tools/voxel/upload.py status                  # how many pieces are uploaded, stale or missing
 """
 from __future__ import annotations
@@ -37,8 +41,11 @@ STAGE = "/mnt/user-data/outputs/kit_upload"
 MAC_DIR = "/Users/cam77/Documents/Roblox/SplatAndTame/assets/kit_upload"
 
 
-def body(kid: str, kind: str, pal: str | None, e: dict) -> dict:
-    if kind == "Model":
+def body(kid: str, kind: str, pal: str | None, e: dict | None) -> dict:
+    if kid is None:
+        disp = f"KitAtlas_{pal}"
+        desc = f"Splat and Tame voxel kit: shared area atlas, {pal} palette"
+    elif kind == "Model":
         disp = f"Kit_{kid}"
         desc = f"Splat and Tame voxel kit: {kid} ({e['tris']} tris, tier {e.get('tier', '?')})"
     else:
@@ -48,15 +55,48 @@ def body(kid: str, kind: str, pal: str | None, e: dict) -> dict:
                         "creationContext": {"creator": {"userId": USER_ID}}}}
 
 
-def pending(names, examples=False) -> list[dict]:
+def layout_selection(paths) -> tuple[set[str], set[str]]:
+    """KitIds and palettes placed by the layout JSONs under paths (files or folders), plus the landmark assemblies of
+    those islands (assets/kit/assemblies/L_*.json: their pieces and far meshes)."""
+    files = []
+    for p in paths:
+        if os.path.isdir(p):
+            files += [os.path.join(p, f) for f in sorted(os.listdir(p)) if f.endswith(".json") and not f.startswith("_")]
+        else:
+            files.append(p)
+    kids, pals, islands = set(), set(), set()
+    for f in files:
+        lay = json.load(open(f))
+        kids |= {pc["kit"] for pc in lay.get("pieces", [])}
+        if lay.get("palette"):
+            pals.add(lay["palette"].lower())
+        islands.add(str(lay.get("stageId", "")).split("_")[0].lower())
+    adir = os.path.join(kit.KIT, "assemblies")
+    for f in sorted(os.listdir(adir)) if os.path.isdir(adir) else []:
+        if f.startswith("L_") and f.endswith(".json"):
+            a = json.load(open(os.path.join(adir, f)))
+            if str(a.get("island", "")).lower() in islands:
+                kids |= {pc["kit"] for pc in a.get("pieces", [])}
+                if (a.get("far") or {}).get("kit"):
+                    kids.add(a["far"]["kit"])
+    return kids, pals
+
+
+def pending(names, examples=False, layouts=None) -> list[dict]:
     up = kit.load_uploaded()
     ents = kit.all_entries(include_examples=examples)
+    only, lay_pals = layout_selection(layouts) if layouts else (None, set())
     jobs = []
+    atl_pals = set(lay_pals)
     for kid, e in ents.items():
         if examples != bool(e.get("example")):
             continue
         if names and e.get("group") not in names and not any(kid.startswith(n) for n in names):
             continue
+        if only is not None and kid not in only:
+            continue
+        if e.get("texture") == "shared" and only is None:
+            atl_pals |= set(e["palettes"])
         ids = kit.ids_for(e, up)
         need_model = not ids["modelId"]
         if need_model and e["files"].get("glb"):
@@ -69,17 +109,23 @@ def pending(names, examples=False) -> list[dict]:
                     continue
                 jobs.append({"key": f"{kid}|image|{p}", "kitId": kid, "kind": "Image", "palette": p,
                              "file": e["files"][f"texture:{p}"]})
+    if atl_pals:
+        have = kit.atlas_ids(up)
+        todo = sorted(p for p in atl_pals if not have.get(p))
+        files = kit.write_atlases(todo) if todo else {}
+        jobs[:0] = [{"key": f"atlas|{p}", "kitId": None, "kind": "Image", "palette": p, "file": files[p]["file"]}
+                    for p in todo]
     for j in jobs:
         base = os.path.basename(j["file"])
         j["staged"] = f"{STAGE}/{base}"
         j["device"] = f"{MAC_DIR}/{base}"
         j["contentType"] = "model/gltf-binary" if base.endswith(".glb") else "image/png"
-        j["body"] = body(j["kitId"], j["kind"], j["palette"], ents[j["kitId"]])
+        j["body"] = body(j["kitId"], j["kind"], j["palette"], ents.get(j["kitId"]))
     return jobs
 
 
 def cmd_batch(a):
-    jobs = pending(a.names, a.examples)
+    jobs = pending(a.names, a.examples, a.layouts)
     total = len(jobs)
     jobs = jobs[:a.limit]
     if a.stage:
@@ -106,7 +152,9 @@ def cmd_record_batch(a):
     for r in res:
         parts = r["key"].split("|")
         kid, kind = parts[0], parts[1]
-        if kind == "model":
+        if kid == "atlas":
+            kit.record_atlas(kind, r["assetId"], operation=r.get("operationId"))
+        elif kind == "model":
             kit.record_upload(kid, "model", r["assetId"], operation=r.get("operationId"))
         else:
             kit.record_upload(kid, "image", r["assetId"], palette=parts[2], operation=r.get("operationId"))
@@ -137,8 +185,10 @@ def cmd_record(a):
         kit.record_upload(a.kid, "model", a.args[0], operation=a.op)
     elif a.kind == "image":
         kit.record_upload(a.kid, "image", a.args[1], palette=a.args[0], operation=a.op)
+    elif a.kind == "atlas":
+        kit.record_atlas(a.kid, a.args[0], operation=a.op)
     else:
-        sys.exit("kind is model or image")
+        sys.exit("kind is model, image or atlas")
     kit.manifest()
     print("recorded; manifest regenerated")
 
@@ -155,8 +205,15 @@ def cmd_status(a):
             stale += 1
         else:
             none += 1
-    print(f"{len(ents)} pieces: {done} uploaded and current, {stale} stale (art changed since upload), {none} never uploaded;"
-          f" {len(pending([]))} upload jobs pending")
+    jobs = pending([])
+    models = sum(j["kind"] == "Model" for j in jobs)
+    atl = sum(j["key"].startswith("atlas|") for j in jobs)
+    modes = {}
+    for e in ents.values():
+        modes[e.get("texture", "unique")] = modes.get(e.get("texture", "unique"), 0) + 1
+    print(f"{len(ents)} pieces ({', '.join(f'{v} {k}' for k, v in sorted(modes.items()))}): {done} uploaded and current,"
+          f" {stale} stale (art changed since upload), {none} never uploaded; {len(jobs)} upload jobs pending"
+          f" ({models} models, {atl} area atlases, {len(jobs) - models - atl} per-piece textures)")
 
 
 def main():
@@ -168,6 +225,7 @@ def main():
     b.add_argument("--stage", action="store_true")
     b.add_argument("--out", default=None)
     b.add_argument("--examples", action="store_true")
+    b.add_argument("--layouts", nargs="+", default=None, help="layout JSON files or folders: upload only what they place")
     b.add_argument("--verbose", action="store_true")
     r = sub.add_parser("record-batch")
     r.add_argument("results")

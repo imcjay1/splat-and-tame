@@ -1,5 +1,5 @@
 {
-  "note": "Tiers are fixed by world_spec 2.1: a def sets META['voxel'] (0.25, 0.5 or 1.0) or META['tier'] (F, S or T); default S. voxelSize and tileVoxels are the S-tier values, kept for tools written against the first pipeline. Budgets: META['budget'] wins, then the longest matching kitBudgets prefix (world_spec 6.3 ceilings per variant), then budgets[META['category']], then budgets[<defs group>], then default.",
+  "note": "Tiers are fixed by world_spec 2.1: a def sets META['voxel'] (0.25, 0.5 or 1.0) or META['tier'] (F, S or T); default S. voxelSize and tileVoxels are the S-tier values, kept for tools written against the first pipeline. Budgets: META['budget'] wins, then the longest matching kitBudgets prefix (world_spec 6.3 ceilings per variant), then budgets[META['category']], then budgets[<defs group>], then default. Texture: textureMode 'shared' (area atlas, world_spec 2.3) for every def; META['texture'] or a textureUnique KitId prefix opts a piece into a per-piece baked texture; uniqueWhenOverBudget gives one to a default piece that is over its budget only with the atlas; uniqueWhenTrisRatio (null = off) also when the atlas costs more than that many times the triangles.",
   "voxelSize": 0.5,
   "tileVoxels": 32,
   "tileStuds": 16,
@@ -7,6 +7,10 @@
   "texelsPerVoxel": 4,
   "ao": true,
   "embedTexture": true,
+  "textureMode": "shared",
+  "textureUnique": [],
+  "uniqueWhenOverBudget": true,
+  "uniqueWhenTrisRatio": null,
   "maxCollisionBoxes": 12,
   "spanMin": 16,
   "spanMax": 80,

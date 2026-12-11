@@ -92,6 +92,44 @@ class Piece:
         return self.p[[0, 2]] - s[[0, 2]] / 2, self.p[[0, 2]] + s[[0, 2]] / 2
 
 
+def merged_collision(pcs) -> tuple[int, int]:
+    """(collision Parts after BuildStages merges face-sharing boxes, boxes before). Same rule as BuildStages: a piece
+    placed solid gets its boxes when the kit marks it solid or walkable; boxes that share a face exactly and agree on
+    walkable merge along X, then along Z."""
+    boxes = []
+    for p in pcs:
+        if not p.solid:
+            continue
+        walk = bool(p.meta and "walkable" in p.meta.get("tags", []))
+        if p.meta and not (p.meta.get("solid") or walk):
+            continue
+        for lo, hi in (p.boxes() if p.col else []):
+            boxes.append((walk, tuple(np.round(lo, 2)), tuple(np.round(hi, 2))))
+    before = len(boxes)
+    for axis in (0, 2):
+        others = [i for i in range(3) if i != axis]
+        groups = {}
+        for w, lo, hi in boxes:
+            groups.setdefault((w,) + tuple(lo[i] for i in others) + tuple(hi[i] for i in others), []).append([w, lo, hi])
+        out = []
+        for g in groups.values():
+            g.sort(key=lambda b: b[1][axis])
+            cur = None
+            for b in g:
+                if cur and abs(cur[2][axis] - b[1][axis]) < 0.01:
+                    hi = list(cur[2])
+                    hi[axis] = b[2][axis]
+                    cur[2] = tuple(hi)
+                else:
+                    if cur:
+                        out.append(tuple(cur))
+                    cur = list(b)
+            if cur:
+                out.append(tuple(cur))
+        boxes = out
+    return len(boxes), before
+
+
 def seg_hits_box(a, b, lo, hi) -> bool:
     d = b - a
     t0, t1 = 0.0, 1.0
@@ -236,12 +274,13 @@ def validate(path: str) -> list[tuple[str, bool, str]]:
     tris = sum(p.tris for p in pcs)
     parts = sum(len(p.parts) for p in pcs)
     uniq = len({(p.kid, q["name"]) for p in pcs for q in p.parts})
-    col = sum(len(p.col) for p in pcs if p.solid)
+    col, col_raw = merged_collision(pcs)
     neon = sum(1 for p in pcs for q in p.parts if q.get("material") == "Neon")
     trans = sum(1 for p in pcs for q in p.parts if q.get("transparency", 0) > 0)
     for k, v in (("tris", tris), ("meshParts", parts), ("uniqueMeshes", uniq), ("collision", col), ("neon", neon),
                  ("transparent", trans)):
-        check(f"budget-{k}", v <= LIMITS[k], f"{v} / {LIMITS[k]}")
+        check(f"budget-{k}", v <= LIMITS[k], f"{v} / {LIMITS[k]}"
+              + (f" (merged from {col_raw} boxes, as BuildStages builds them)" if k == "collision" else ""))
     est = sorted({p.kid for p in pcs if not p.meta})
     if est:
         res.append(("note", True, f"{len(est)} kit ids not built yet, measured from est sizes: {', '.join(est[:8])}"

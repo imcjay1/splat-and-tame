@@ -3,7 +3,8 @@
 Files (AGENTS.md: shared folders, each modeller writes only its own KitId prefixes):
     tools/voxel/defs/<group>/<KitId>.py         a def; files and folders starting with "_" are helpers, never built
     assets/kit/meshes/<KitId>.glb               mesh (upload as Model)
-    assets/kit/textures/<KitId>__<pal>.png      per-piece atlas per palette (unique-texture pieces, the default)
+    assets/kit/textures/<KitId>__<pal>.png      per-piece atlas per palette (unique-texture pieces, opt-in)
+    assets/kit/textures/atlas__<pal>.png        shared area atlas per palette (the default; upload.py writes it)
     assets/kit/previews/<KitId>__<pal>.png      previews
     assets/kit/entries/<KitId>.json             build record: sizes, pivot, parts, tris, collision boxes, hashes
     assets/kit/uploaded_ids.json                Roblox ids (written only by the upload agent through upload.py)
@@ -28,7 +29,7 @@ from dataclasses import dataclass
 import numpy as np
 from PIL import Image
 
-from . import collision, export, mesher, palette as palmod, render
+from . import collision, export, luau, mesher, palette as palmod, render, roles
 from .grid import VoxelGrid
 
 TOOLS = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))  # tools/voxel
@@ -183,6 +184,55 @@ def build_grid(d, asset: str, params: dict, voxel: float | None = None):
     return g, meta, tier, vox
 
 
+def texture_mode(kid: str, meta: dict, reason: bool = False):
+    """'shared' (area atlas, the default: world_spec 2.3/2.4) unless the def sets META['texture'] or the KitId matches
+    a kit_config textureUnique prefix (per-piece baked texture with AO, opt-in). build_asset also falls back to
+    'unique' for a default piece that is over its triangle budget only with the area atlas (uniqueWhenOverBudget)."""
+    if meta.get("texture"):
+        m, why = meta["texture"], "META['texture']"
+    elif any(kid.startswith(p) for p in CONFIG.get("textureUnique", [])):
+        m, why = "unique", "kit_config textureUnique"
+    else:
+        m, why = CONFIG.get("textureMode", "shared"), "default"
+    return (m, why) if reason else m
+
+
+def mesh_piece(g, meta: dict, asset: str, primary, vox: float, budget: int):
+    """Mesh a piece in its texture mode. Returns (MeshResult, mode, reason, triangles with the area atlas or None)."""
+    mode, why = texture_mode(asset, meta, reason=True)
+    kw = dict(closed=tuple(meta.get("closed", ())), k=CONFIG.get("texelsPerVoxel", 4), name=asset)
+    res = mesher.mesh(g, primary, vox, mode=mode, **kw)
+    shared_tris = res.tris if mode == "shared" else None
+    ratio = CONFIG.get("uniqueWhenTrisRatio")
+    over = res.tris > budget and CONFIG.get("uniqueWhenOverBudget", True)
+    if why == "default" and mode == "shared" and (over or ratio):
+        # the area atlas keeps each colour role a separate merge, so hand-painted mottling multiplies triangles; a
+        # piece that only fits its budget with a per-piece texture gets one (reported in the entry). Optional:
+        # also when the atlas costs more than uniqueWhenTrisRatio x the per-piece triangles.
+        alt = mesher.mesh(g, primary, vox, mode="unique", **kw)
+        if over and alt.tris < res.tris:
+            res, mode, why = alt, "unique", "over budget with the area atlas"
+        elif ratio and res.tris > ratio * alt.tris:
+            res, mode, why = alt, "unique", f"area atlas costs over {ratio:g}x the triangles"
+    return res, mode, why, shared_tris
+
+
+def atlas_path(palette: str) -> str:
+    return os.path.join(KIT, "textures", f"atlas__{palette}.png")
+
+
+def write_atlases(palettes=None) -> dict[str, dict]:
+    """Area atlas PNG per palette (git-ignored, like every texture) and its hash: what upload.py sends as Images."""
+    out = {}
+    os.makedirs(os.path.join(KIT, "textures"), exist_ok=True)
+    for p in palettes or palmod.available():
+        img = palmod.load(p).atlas()
+        path = atlas_path(p)
+        Image.fromarray(img, "RGB").save(path, optimize=True)
+        out[p] = {"file": os.path.relpath(path, REPO), "atlasHash": hashlib.sha1(img.tobytes()).hexdigest()[:16]}
+    return out
+
+
 def out_dirs(example: bool) -> dict[str, str]:
     root = EXAMPLE_OUT if example else KIT
     return {k: os.path.join(root, k) for k in ("meshes", "textures", "previews", "entries")}
@@ -197,10 +247,9 @@ def build_asset(d, asset: str, params: dict, voxel: float | None = None, palette
     t_build = time.perf_counter() - t0
     pals = palettes or meta.get("palettes") or meta.get("islands") or ["meadow"]
     primary = palmod.load(pals[0])
-    mode = meta.get("texture", "unique")
+    budget = budget_for(asset, meta, ref.group)
     t1 = time.perf_counter()
-    res = mesher.mesh(g, primary, vox, closed=tuple(meta.get("closed", ())), mode=mode,
-                      k=CONFIG.get("texelsPerVoxel", 4), name=asset)
+    res, mode, why, shared_tris = mesh_piece(g, meta, asset, primary, vox, budget)
     t_mesh = time.perf_counter() - t1
     t2 = time.perf_counter()
     texs = {p: mesher.texture(g, res, palmod.load(p), ao=CONFIG.get("ao", True)) for p in pals}
@@ -209,7 +258,6 @@ def build_asset(d, asset: str, params: dict, voxel: float | None = None, palette
     cols = collision.boxes(g, vox, tier, walkable_y=walk_y,
                            max_boxes=meta.get("max_col_boxes", CONFIG["maxCollisionBoxes"]))
 
-    budget = budget_for(asset, meta, ref.group)
     files: dict[str, str] = {}
     t_render = 0.0
     glb_hash = None
@@ -218,7 +266,10 @@ def build_asset(d, asset: str, params: dict, voxel: float | None = None, palette
         for p in dirs.values():
             os.makedirs(p, exist_ok=True)
         glb = os.path.join(dirs["meshes"], f"{asset}.glb")
-        export.write_glb(glb, res, primary, texs.get(pals[0]), asset, embed=CONFIG.get("embedTexture", True))
+        # shared-atlas GLBs carry UVs but no image: the area atlas is uploaded once per palette and set as TextureID,
+        # so a palette edit never changes a mesh upload
+        export.write_glb(glb, res, primary, texs.get(pals[0]), asset,
+                         embed=CONFIG.get("embedTexture", True) and mode == "unique")
         files["glb"] = os.path.relpath(glb, REPO)
         glb_hash = hashlib.sha1(open(glb, "rb").read()).hexdigest()[:16]
         if mode == "unique":
@@ -256,7 +307,8 @@ def build_asset(d, asset: str, params: dict, voxel: float | None = None, palette
         for p in res.parts:
             h.update(p.name.encode() + p.positions.tobytes() + p.uvs.tobytes())
     ghash = h.hexdigest()[:16]
-    thash = {p: hashlib.sha1(t.tobytes()).hexdigest()[:16] for p, t in texs.items() if t is not None}
+    thash = ({} if mode == "shared" else
+             {p: hashlib.sha1(t.tobytes()).hexdigest()[:16] for p, t in texs.items() if t is not None})
     size_mesh = res.bounds_max - res.bounds_min
     centre = (res.bounds_max + res.bounds_min) / 2
     roles_used = sorted({r for i, r in enumerate(g.roles) if i and (g.data == i).any()})
@@ -270,6 +322,8 @@ def build_asset(d, asset: str, params: dict, voxel: float | None = None, palette
         "example": ref.example,
         "tier": tier,
         "texture": mode,
+        "textureReason": why,
+        "sharedTris": shared_tris if shared_tris is not None else None,
         "tags": meta.get("tags", []),
         "solid": bool(meta.get("solid", any(t in ("solid", "solid-trunk") for t in meta.get("tags", [])))),
         "island": meta.get("island", "any"),
@@ -408,6 +462,30 @@ def record_upload(name: str, kind: str, asset_id: str | None = None, palette: st
     save_uploaded(up)
 
 
+def record_atlas(palette: str, asset_id: str, operation: str | None = None):
+    """Record an uploaded area atlas Image for a palette (shared-texture pieces take it as TextureID)."""
+    up = load_uploaded()
+    img = palmod.load(palette).atlas()
+    up["images"][palette] = {"imageId": str(asset_id), "atlasHash": hashlib.sha1(img.tobytes()).hexdigest()[:16],
+                             "slots": len(roles.slot_table()), "operation": operation,
+                             "uploadedAt": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+                             "file": os.path.relpath(atlas_path(palette), REPO)}
+    save_uploaded(up)
+
+
+def atlas_ids(up: dict | None = None) -> dict[str, str | None]:
+    """palette -> uploaded atlas image id, only where the upload matches the palette's current atlas."""
+    up = up or load_uploaded()
+    out = {}
+    for p, v in up["images"].items():
+        try:
+            cur = hashlib.sha1(palmod.load(p).atlas().tobytes()).hexdigest()[:16]
+        except FileNotFoundError:
+            continue
+        out[p] = v.get("imageId") if v.get("atlasHash") == cur else None
+    return out
+
+
 def ids_for(e: dict, up: dict) -> dict:
     """Ids that still match the built art: uploaded_ids.json first, then a legacy per-entry 'roblox' block."""
     rec = up["pieces"].get(e["kitId"])
@@ -451,10 +529,11 @@ def manifest() -> dict:
             "voxelSize": e["voxelSize"], "voxels": e["voxels"],
             "sizeStuds": e["meshSizeStuds"], "footprintStuds": e["footprintStuds"],
             "pivotOffset": e["pivotOffset"], "groundY": e.get("groundY"), "tris": e["tris"],
-            "parts": [{"name": p["name"], "material": p["material"], "textured": p["textured"],
+            "parts": [{"name": p["name"], "material": p["material"], "textured": p["textured"], "role": p.get("role"),
                        "transparency": p.get("transparency", 0), "colour": p.get("colour"), "size": p.get("size"),
                        "centre": p.get("centre"), "meshId": ids["parts"].get(p["name"])} for p in e["parts"]],
             "collision": e.get("collision"),
+            "sockets": e.get("sockets"),
             "glb": e["files"].get("glb"),
         }
     data = {
@@ -465,10 +544,23 @@ def manifest() -> dict:
                 "(MeshPart.Size); part.centre is the part's centre relative to the anchor (bottom centre of the "
                 "footprint); collision boxes are {c, s} in the same frame. Unique-texture pieces take "
                 "TextureID = textures[<palette>]; shared-atlas pieces take atlases[<palette>].",
-        "atlases": {p: v.get("imageId") for p, v in up["images"].items()},
+        "atlases": atlas_ids(up),
         "assets": ents,
     }
     with open(os.path.join(KIT, "manifest.json"), "w") as f:
         json.dump(data, f, indent=2)
         f.write("\n")
+    # compact module Rojo maps to ServerStorage.Kit.Manifest; flat (Neon, ...) part colours for every palette, so a
+    # piece placed in any area gets that area's glow
+    flat_roles = sorted({p["role"] for a in ents.values() for p in a["parts"] if not p["textured"] and p.get("role")})
+    cols = {}
+    for pal in palmod.available():
+        pm = palmod.load(pal)
+        cols[pal] = {}
+        for r in flat_roles:
+            try:
+                cols[pal][r] = pm.hex(r)
+            except KeyError:
+                pass
+    luau.write(os.path.join(KIT, "Manifest.luau"), data, cols)
     return data

@@ -56,7 +56,7 @@ DEFAULT_THEME = {
     "edge": ["T_Ground_Edge_Straight_A", "T_Ground_Edge_Straight_B"],
     "path": "T_Path_Straight_A", "pathCorner": "T_Path_Corner_A",
     "cliff": "T_Cliff_Straight_H8_A", "stairs": "T_Ramp_Stairs_H5_A", "parapet": "T_Rim_Parapet_16_A",
-    "gate": "G_GateArch_{island}", "waypoint": "O_WaypointPad", "chest": "O_PaintChest", "outpost": "O_OutpostHut_A",
+    "gate": "G_GateArch_{island}", "waypoint": "O_WaypointPad_A", "chest": "O_PaintChest_A", "outpost": "O_OutpostHut_A",
     "setPiece": "O_RuinArch_A",
 }
 
