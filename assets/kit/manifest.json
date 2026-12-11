@@ -17,6 +17,16 @@
     "candy_db": "119507771569550",
     "candy_e": "114658911428869",
     "candy_eb": "114138461585005",
+    "crystal_a": "112320037079237",
+    "crystal_ab": "132573026642629",
+    "crystal_b": "94466591828868",
+    "crystal_bb": "98217459996333",
+    "crystal_c": "76404815679338",
+    "crystal_cb": "80557411113496",
+    "crystal_d": "94157608390174",
+    "crystal_db": "89871809098136",
+    "crystal_e": "125115554136890",
+    "crystal_eb": "78861201017029",
     "hub": "102432169305459",
     "meadow_a": "86543007477467",
     "meadow_ab": "83349347148363",
@@ -56368,11 +56378,11 @@
       "solid": false,
       "island": "Crystal",
       "texture": "unique",
-      "modelAssetId": null,
-      "meshId": null,
+      "modelAssetId": "99418883950467",
+      "meshId": "71189835240750",
       "stale": false,
       "textures": {
-        "crystal_b": null
+        "crystal_b": "92264885016935"
       },
       "variants": [
         "crystal_b"
@@ -56418,7 +56428,7 @@
             64.0,
             320.0
           ],
-          "meshId": null
+          "meshId": "71189835240750"
         }
       ],
       "collision": [],
@@ -56740,24 +56750,24 @@
       "solid": true,
       "island": "meadow",
       "texture": "unique",
-      "modelAssetId": null,
-      "meshId": null,
+      "modelAssetId": "99418883950467",
+      "meshId": "86781367401742",
       "stale": false,
       "textures": {
-        "meadow": null,
+        "meadow": "100821409477583",
         "candy": null,
         "crystal": null,
         "storm": null,
-        "crystal_a": null,
-        "crystal_ab": null,
-        "crystal_b": null,
-        "crystal_bb": null,
-        "crystal_c": null,
-        "crystal_cb": null,
-        "crystal_d": null,
-        "crystal_db": null,
-        "crystal_e": null,
-        "crystal_eb": null
+        "crystal_a": "82626949409897",
+        "crystal_ab": "82626949409897",
+        "crystal_b": "72514379016658",
+        "crystal_bb": "138638252292371",
+        "crystal_c": "129726289574015",
+        "crystal_cb": "140700594070352",
+        "crystal_d": "93493664795150",
+        "crystal_db": "93493664795150",
+        "crystal_e": "103788700631901",
+        "crystal_eb": "103788700631901"
       },
       "variants": [
         "meadow",
@@ -56816,7 +56826,7 @@
             13.0,
             0.0
           ],
-          "meshId": null
+          "meshId": "86781367401742"
         },
         {
           "name": "G_GateArch_Crystal_Glow",
@@ -56850,7 +56860,7 @@
             15.25,
             0.0
           ],
-          "meshId": null
+          "meshId": "135602263244891"
         }
       ],
       "collision": [
@@ -65394,11 +65404,11 @@
       "solid": false,
       "island": "crystal_e",
       "texture": "unique",
-      "modelAssetId": null,
-      "meshId": null,
+      "modelAssetId": "99232878406833",
+      "meshId": "111640509381970",
       "stale": false,
       "textures": {
-        "crystal_e": null,
+        "crystal_e": "136393721195788",
         "crystal_a": null
       },
       "variants": [
@@ -65446,7 +65456,7 @@
             11.5,
             22.5
           ],
-          "meshId": null
+          "meshId": "111640509381970"
         },
         {
           "name": "L_GlassCrown_Arch_Glow",
@@ -65468,7 +65478,7 @@
             8.75,
             26.0
           ],
-          "meshId": null
+          "meshId": "122908862123087"
         }
       ],
       "collision": null,
@@ -65486,11 +65496,11 @@
       "solid": false,
       "island": "crystal_e",
       "texture": "unique",
-      "modelAssetId": null,
-      "meshId": null,
+      "modelAssetId": "99418883950467",
+      "meshId": "95405045505790",
       "stale": false,
       "textures": {
-        "crystal_e": null,
+        "crystal_e": "101795349912816",
         "crystal_a": null
       },
       "variants": [
@@ -65538,7 +65548,7 @@
             17.5,
             0.0
           ],
-          "meshId": null
+          "meshId": "95405045505790"
         }
       ],
       "collision": null,
@@ -65556,11 +65566,11 @@
       "solid": false,
       "island": "crystal_e",
       "texture": "unique",
-      "modelAssetId": null,
-      "meshId": null,
+      "modelAssetId": "99418883950467",
+      "meshId": "114070665029568",
       "stale": false,
       "textures": {
-        "crystal_e": null,
+        "crystal_e": "139781959201410",
         "crystal_a": null
       },
       "variants": [
@@ -65608,7 +65618,7 @@
             179.0,
             0.0
           ],
-          "meshId": null
+          "meshId": "114070665029568"
         }
       ],
       "collision": null,
@@ -65626,11 +65636,11 @@
       "solid": false,
       "island": "crystal_e",
       "texture": "unique",
-      "modelAssetId": null,
-      "meshId": null,
+      "modelAssetId": "99232878406833",
+      "meshId": "95182963305086",
       "stale": false,
       "textures": {
-        "crystal_e": null,
+        "crystal_e": "110200424669944",
         "crystal_a": null
       },
       "variants": [
@@ -65678,7 +65688,7 @@
             102.0,
             0.0
           ],
-          "meshId": null
+          "meshId": "95182963305086"
         }
       ],
       "collision": null,
@@ -65696,11 +65706,11 @@
       "solid": false,
       "island": "crystal_e",
       "texture": "unique",
-      "modelAssetId": null,
-      "meshId": null,
+      "modelAssetId": "99418883950467",
+      "meshId": "93523295768333",
       "stale": false,
       "textures": {
-        "crystal_e": null,
+        "crystal_e": "99679300222145",
         "crystal_a": null
       },
       "variants": [
@@ -65748,7 +65758,7 @@
             113.5,
             0.0
           ],
-          "meshId": null
+          "meshId": "93523295768333"
         },
         {
           "name": "L_GlassCrown_Jewel_Glow",
@@ -65770,7 +65780,7 @@
             107.5,
             0.0
           ],
-          "meshId": null
+          "meshId": "101224683359473"
         }
       ],
       "collision": null,
@@ -65788,11 +65798,11 @@
       "solid": false,
       "island": "crystal_e",
       "texture": "unique",
-      "modelAssetId": null,
-      "meshId": null,
+      "modelAssetId": "99418883950467",
+      "meshId": "100353931691670",
       "stale": false,
       "textures": {
-        "crystal_e": null,
+        "crystal_e": "99819560050258",
         "crystal_a": null
       },
       "variants": [
@@ -65840,7 +65850,7 @@
             93.0,
             0.0
           ],
-          "meshId": null
+          "meshId": "100353931691670"
         }
       ],
       "collision": null,
@@ -91714,7 +91724,7 @@
         "crystal": null,
         "storm": null,
         "candy_c": "121793565661670",
-        "crystal_c": null,
+        "crystal_c": "129792774478936",
         "meadow_a": "123752211730867",
         "meadow_db": "112064553434298",
         "storm_b": null,
@@ -91988,11 +91998,11 @@
         "candy_cb": "101275031235638",
         "candy_d": "108911139999366",
         "candy_eb": "109445882841256",
-        "crystal_a": null,
-        "crystal_b": null,
-        "crystal_cb": null,
-        "crystal_d": null,
-        "crystal_eb": null,
+        "crystal_a": "74152617843244",
+        "crystal_b": "93608445930047",
+        "crystal_cb": "80086607773910",
+        "crystal_d": "135648409548881",
+        "crystal_eb": "117552482648334",
         "hub": "118274629543336",
         "meadow_b": "136633391198403",
         "meadow_cb": "102805174241608",
@@ -92167,7 +92177,7 @@
         "crystal": null,
         "storm": null,
         "candy_eb": "134777264201952",
-        "crystal_eb": null,
+        "crystal_eb": "139071083565611",
         "meadow_eb": "98096983093704",
         "storm_a": null,
         "storm_eb": null
@@ -93281,11 +93291,11 @@
         "candy": null,
         "crystal": null,
         "storm": null,
-        "crystal_a": null,
-        "crystal_b": null,
-        "crystal_cb": null,
-        "crystal_d": null,
-        "crystal_eb": null,
+        "crystal_a": "135142228604009",
+        "crystal_b": "117113218253415",
+        "crystal_cb": "137258974943257",
+        "crystal_d": "88766250210768",
+        "crystal_eb": "101610271635635",
         "meadow_b": "108579697116693",
         "meadow_cb": "127427953226991",
         "meadow_d": "93295945313642",
@@ -93497,16 +93507,16 @@
         "candy_db": "107681487195105",
         "candy_e": "100784940021425",
         "candy_eb": "100784940021425",
-        "crystal_a": null,
-        "crystal_ab": null,
-        "crystal_b": null,
-        "crystal_bb": null,
-        "crystal_c": null,
-        "crystal_cb": null,
-        "crystal_d": null,
-        "crystal_db": null,
-        "crystal_e": null,
-        "crystal_eb": null,
+        "crystal_a": "84219130534355",
+        "crystal_ab": "84219130534355",
+        "crystal_b": "84219130534355",
+        "crystal_bb": "96023914065543",
+        "crystal_c": "84219130534355",
+        "crystal_cb": "84219130534355",
+        "crystal_d": "93059058565463",
+        "crystal_db": "104321375982218",
+        "crystal_e": "84219130534355",
+        "crystal_eb": "84219130534355",
         "meadow_a": "90399699604105",
         "meadow_ab": "90399699604105",
         "meadow_b": "87199137957180",
@@ -96437,7 +96447,7 @@
         "candy_bb": "93064308564322",
         "candy_db": "72848615665262",
         "candy_e": "78412651690531",
-        "crystal_e": null,
+        "crystal_e": "79126082631787",
         "meadow_a": "113550606749414",
         "meadow_ab": "113550606749414",
         "meadow_d": "125991981312945",
@@ -96581,7 +96591,7 @@
         "candy_bb": "92689796542063",
         "candy_db": "73167594420110",
         "candy_e": "112192843750321",
-        "crystal_ab": null,
+        "crystal_ab": "99230435848276",
         "meadow_a": "98602244503900",
         "meadow_ab": "98602244503900",
         "storm_a": null,
@@ -96787,14 +96797,14 @@
         "candy_a": "105421725739250",
         "candy_b": "88451095874611",
         "candy_cb": "93739429704288",
-        "crystal_ab": null,
-        "crystal_bb": null,
-        "crystal_c": null,
-        "crystal_cb": null,
-        "crystal_d": null,
-        "crystal_db": null,
-        "crystal_e": null,
-        "crystal_eb": null,
+        "crystal_ab": "94228053483171",
+        "crystal_bb": "108078259018703",
+        "crystal_c": "93019990502414",
+        "crystal_cb": "93019990502414",
+        "crystal_d": "72338546285966",
+        "crystal_db": "72338546285966",
+        "crystal_e": "88009941064385",
+        "crystal_eb": "120930446324082",
         "meadow_ab": "114394358421690",
         "meadow_b": "92140163723913",
         "meadow_d": "97000778920801",
@@ -96990,13 +97000,13 @@
         "candy": null,
         "crystal": null,
         "storm": null,
-        "crystal_a": null,
-        "crystal_ab": null,
-        "crystal_b": null,
-        "crystal_bb": null,
-        "crystal_c": null,
-        "crystal_cb": null,
-        "crystal_db": null,
+        "crystal_a": "108215422922616",
+        "crystal_ab": "108215422922616",
+        "crystal_b": "108215422922616",
+        "crystal_bb": "108215422922616",
+        "crystal_c": "108215422922616",
+        "crystal_cb": "108215422922616",
+        "crystal_db": "108215422922616",
         "meadow_c": "87326064471134",
         "meadow_d": "135151625490467",
         "meadow_db": "135151625490467"
@@ -97187,11 +97197,11 @@
         "candy_cb": "97762756166725",
         "candy_d": "128922323864855",
         "candy_eb": "134926274752878",
-        "crystal_a": null,
-        "crystal_b": null,
-        "crystal_cb": null,
-        "crystal_d": null,
-        "crystal_eb": null,
+        "crystal_a": "119139851132160",
+        "crystal_b": "137239060757295",
+        "crystal_cb": "107629952761431",
+        "crystal_d": "83103926943972",
+        "crystal_eb": "92616066528122",
         "meadow_b": "105772433008341",
         "meadow_cb": "85693170780972",
         "meadow_d": "128341803077803",
@@ -97615,11 +97625,11 @@
         "candy_cb": "136918893198457",
         "candy_d": "86020159317965",
         "candy_eb": "96238189725721",
-        "crystal_a": null,
-        "crystal_b": null,
-        "crystal_cb": null,
-        "crystal_d": null,
-        "crystal_eb": null,
+        "crystal_a": "109804444072376",
+        "crystal_b": "92863352693867",
+        "crystal_cb": "127269305866133",
+        "crystal_d": "127269305866133",
+        "crystal_eb": "127269305866133",
         "meadow_b": "102798076858926",
         "meadow_cb": "101023313697050",
         "meadow_d": "126382824316027",
@@ -98017,11 +98027,11 @@
         "candy_cb": "77710683071689",
         "candy_d": "85084716528447",
         "candy_eb": "77726136983789",
-        "crystal_a": null,
-        "crystal_b": null,
-        "crystal_cb": null,
-        "crystal_d": null,
-        "crystal_eb": null,
+        "crystal_a": "84512643945111",
+        "crystal_b": "70758521679162",
+        "crystal_cb": "95629889049201",
+        "crystal_d": "71754887136712",
+        "crystal_eb": "94588987621421",
         "meadow_b": "78531342767685",
         "meadow_cb": "73166205788712",
         "meadow_d": "118194860148821",
@@ -98287,11 +98297,11 @@
         "candy_cb": "84058910080260",
         "candy_d": "140571527995169",
         "candy_eb": "78802025692236",
-        "crystal_a": null,
-        "crystal_b": null,
-        "crystal_cb": null,
-        "crystal_d": null,
-        "crystal_eb": null,
+        "crystal_a": "92317280108934",
+        "crystal_b": "116608640014079",
+        "crystal_cb": "97117262288198",
+        "crystal_d": "135066917038813",
+        "crystal_eb": "133162296290741",
         "meadow_b": "136302916131326",
         "meadow_cb": "137998674022151",
         "meadow_d": "107154375770908",
@@ -98824,16 +98834,16 @@
         "candy_db": "116249869984945",
         "candy_e": "96451814515823",
         "candy_eb": "96451814515823",
-        "crystal_a": null,
-        "crystal_ab": null,
-        "crystal_b": null,
-        "crystal_bb": null,
-        "crystal_c": null,
-        "crystal_cb": null,
-        "crystal_d": null,
-        "crystal_db": null,
-        "crystal_e": null,
-        "crystal_eb": null,
+        "crystal_a": "112411770957894",
+        "crystal_ab": "80430969502234",
+        "crystal_b": "105580059308175",
+        "crystal_bb": "105580059308175",
+        "crystal_c": "114682992094049",
+        "crystal_cb": "114682992094049",
+        "crystal_d": "107029930947084",
+        "crystal_db": "107029930947084",
+        "crystal_e": "140261998647440",
+        "crystal_eb": "140261998647440",
         "meadow_a": "111036547385466",
         "meadow_ab": "111036547385466",
         "meadow_b": "98548248861936",
@@ -138098,9 +138108,9 @@
         "candy_db": "80531779334437",
         "candy_e": "135512485071837",
         "candy_eb": "104866820286386",
-        "crystal_db": null,
-        "crystal_e": null,
-        "crystal_eb": null,
+        "crystal_db": "72194275909000",
+        "crystal_e": "74553253714494",
+        "crystal_eb": "81307225372574",
         "meadow_db": "132661168258315",
         "meadow_e": "72139686627005",
         "storm_ab": null,
@@ -138489,15 +138499,15 @@
       "solid": true,
       "island": "any",
       "texture": "unique",
-      "modelAssetId": null,
-      "meshId": null,
+      "modelAssetId": "140163405813935",
+      "meshId": "105470074008392",
       "stale": false,
       "textures": {
-        "meadow": null,
+        "meadow": "90392419610571",
         "candy": null,
         "crystal": null,
         "storm": null,
-        "crystal_b": null
+        "crystal_b": "79586294230366"
       },
       "variants": [
         "meadow",
@@ -138547,7 +138557,7 @@
             12.0,
             0.0
           ],
-          "meshId": null
+          "meshId": "105470074008392"
         }
       ],
       "collision": [
@@ -138880,8 +138890,8 @@
         "crystal": null,
         "storm": null,
         "candy_a": "118223069060345",
-        "crystal_a": null,
-        "crystal_b": null,
+        "crystal_a": "126488446271537",
+        "crystal_b": "113328748377354",
         "meadow_a": "85655031129347",
         "meadow_c": "97365521254677",
         "meadow_db": "118698427226391",
@@ -139221,9 +139231,9 @@
         "storm": null,
         "candy_a": "136357929402445",
         "candy_d": "79957186485993",
-        "crystal_a": null,
-        "crystal_b": null,
-        "crystal_bb": null,
+        "crystal_a": "75351618533503",
+        "crystal_b": "110999761376784",
+        "crystal_bb": "84067917362659",
         "meadow_a": "116367486319158",
         "meadow_c": "118150409479292",
         "storm_a": null,
@@ -141431,10 +141441,10 @@
         "candy_db": "76253883032239",
         "candy_e": "107745762760055",
         "candy_eb": "83616688173488",
-        "crystal_ab": null,
-        "crystal_db": null,
-        "crystal_e": null,
-        "crystal_eb": null,
+        "crystal_ab": "140224362663839",
+        "crystal_db": "131629767511073",
+        "crystal_e": "130278160914923",
+        "crystal_eb": "80032471488797",
         "meadow_db": "87776051972093",
         "meadow_e": "83984744547785"
       },
@@ -141615,10 +141625,10 @@
         "candy_db": "129767352988180",
         "candy_e": "93530929808074",
         "candy_eb": "117794897905276",
-        "crystal_ab": null,
-        "crystal_db": null,
-        "crystal_e": null,
-        "crystal_eb": null,
+        "crystal_ab": "116873898871192",
+        "crystal_db": "111195566989783",
+        "crystal_e": "118097055299061",
+        "crystal_eb": "109804751158624",
         "meadow_db": "107435721146004",
         "meadow_e": "109056149313216"
       },
@@ -141853,10 +141863,10 @@
         "candy": null,
         "crystal": null,
         "storm": null,
-        "crystal_ab": null,
-        "crystal_b": null,
-        "crystal_c": null,
-        "crystal_cb": null,
+        "crystal_ab": "86524744759482",
+        "crystal_b": "127002583461964",
+        "crystal_c": "131566899858882",
+        "crystal_cb": "134250000278608",
         "meadow_a": "114507825630122",
         "meadow_ab": "89915617803115",
         "meadow_cb": "101066402856960"
@@ -142063,10 +142073,10 @@
         "candy": null,
         "crystal": null,
         "storm": null,
-        "crystal_ab": null,
-        "crystal_b": null,
-        "crystal_c": null,
-        "crystal_cb": null,
+        "crystal_ab": "105774313936165",
+        "crystal_b": "115329006495653",
+        "crystal_c": "94719906438154",
+        "crystal_cb": "106226282693111",
         "meadow_a": "130170061476024",
         "meadow_ab": "82149598727497",
         "meadow_cb": "100774639899262"
@@ -142302,13 +142312,13 @@
         "candy_cb": "135528639978409",
         "candy_db": "118158893648821",
         "candy_eb": "74836176941403",
-        "crystal_a": null,
-        "crystal_b": null,
-        "crystal_bb": null,
-        "crystal_c": null,
-        "crystal_cb": null,
-        "crystal_db": null,
-        "crystal_eb": null,
+        "crystal_a": "93321593815080",
+        "crystal_b": "84686768136818",
+        "crystal_bb": "118271605166131",
+        "crystal_c": "85366341616408",
+        "crystal_cb": "96836650213581",
+        "crystal_db": "139335335236043",
+        "crystal_eb": "129937930232763",
         "meadow_a": "105466089659070",
         "meadow_b": "107367387806621",
         "meadow_bb": "127467308346768",
@@ -142548,13 +142558,13 @@
         "candy_cb": "99927029210305",
         "candy_db": "79560999604118",
         "candy_eb": "80603489039268",
-        "crystal_a": null,
-        "crystal_b": null,
-        "crystal_bb": null,
-        "crystal_c": null,
-        "crystal_cb": null,
-        "crystal_db": null,
-        "crystal_eb": null,
+        "crystal_a": "97081332266363",
+        "crystal_b": "85528754228729",
+        "crystal_bb": "126068394400363",
+        "crystal_c": "89611268300385",
+        "crystal_cb": "72904146216426",
+        "crystal_db": "81357810376697",
+        "crystal_eb": "83099039895425",
         "meadow_a": "128278460477650",
         "meadow_b": "74912835742664",
         "meadow_bb": "75440744420890",
@@ -142789,11 +142799,11 @@
         "storm": null,
         "candy_a": "139423075345176",
         "candy_d": "128450021049068",
-        "crystal_a": null,
-        "crystal_b": null,
-        "crystal_bb": null,
-        "crystal_cb": null,
-        "crystal_d": null,
+        "crystal_a": "140111242626156",
+        "crystal_b": "91622737492377",
+        "crystal_bb": "74357153795762",
+        "crystal_cb": "123262769054827",
+        "crystal_d": "139585890861286",
         "meadow_a": "110380933201057",
         "meadow_bb": "109434772736737",
         "meadow_c": "139631012261453",
@@ -142925,11 +142935,11 @@
         "storm": null,
         "candy_a": "126431740308373",
         "candy_d": "123918476401168",
-        "crystal_a": null,
-        "crystal_b": null,
-        "crystal_bb": null,
-        "crystal_cb": null,
-        "crystal_d": null,
+        "crystal_a": "89050536197164",
+        "crystal_b": "133723989260784",
+        "crystal_bb": "99060307474001",
+        "crystal_cb": "79462967565423",
+        "crystal_d": "131734528797562",
         "meadow_a": "104254163748458",
         "meadow_bb": "115588823074681",
         "meadow_c": "92399607457979",
@@ -143828,10 +143838,10 @@
         "candy_b": "122050986447920",
         "candy_c": "125486929717611",
         "candy_d": "136261323329487",
-        "crystal_a": null,
-        "crystal_b": null,
-        "crystal_c": null,
-        "crystal_d": null,
+        "crystal_a": "97024514654145",
+        "crystal_b": "96134066073003",
+        "crystal_c": "135468622805429",
+        "crystal_d": "130371896665781",
         "meadow_a": "132072968878268",
         "meadow_b": "76117820480687",
         "meadow_c": "90840347789719",
@@ -144030,14 +144040,14 @@
         "candy": null,
         "crystal": null,
         "storm": null,
-        "crystal_a": null,
-        "crystal_ab": null,
-        "crystal_b": null,
-        "crystal_bb": null,
-        "crystal_c": null,
-        "crystal_cb": null,
-        "crystal_d": null,
-        "crystal_db": null,
+        "crystal_a": "135111116094495",
+        "crystal_ab": "116241477611864",
+        "crystal_b": "136454877460507",
+        "crystal_bb": "84666017814224",
+        "crystal_c": "123986898900404",
+        "crystal_cb": "72969342174597",
+        "crystal_d": "84752366020684",
+        "crystal_db": "112007913187326",
         "meadow_a": "113716683281924",
         "meadow_ab": "130472582962244",
         "meadow_b": "75300743766810",
@@ -144256,14 +144266,14 @@
         "candy": null,
         "crystal": null,
         "storm": null,
-        "crystal_a": null,
-        "crystal_ab": null,
-        "crystal_b": null,
-        "crystal_bb": null,
-        "crystal_c": null,
-        "crystal_cb": null,
-        "crystal_d": null,
-        "crystal_db": null,
+        "crystal_a": "101060356491695",
+        "crystal_ab": "117455961136776",
+        "crystal_b": "75790426813165",
+        "crystal_bb": "136992438971928",
+        "crystal_c": "108896516188197",
+        "crystal_cb": "103995466660972",
+        "crystal_d": "131679335365135",
+        "crystal_db": "96186536540546",
         "meadow_a": "104131065897560",
         "meadow_ab": "98069229908069",
         "meadow_b": "114427592488144",
@@ -147576,7 +147586,7 @@
         "crystal": null,
         "storm": null,
         "candy_a": "135616943942282",
-        "crystal_b": null,
+        "crystal_b": "88180623158051",
         "meadow_a": "123306945175205"
       },
       "variants": [
@@ -147826,7 +147836,7 @@
         "crystal": null,
         "storm": null,
         "candy_a": "130844001727093",
-        "crystal_b": null,
+        "crystal_b": "123908624347637",
         "meadow_a": "87508044613822"
       },
       "variants": [
@@ -149703,12 +149713,12 @@
         "candy_d": "103665025327057",
         "candy_db": "88421954646469",
         "candy_e": "75315044573239",
-        "crystal_a": null,
-        "crystal_b": null,
-        "crystal_c": null,
-        "crystal_d": null,
-        "crystal_db": null,
-        "crystal_e": null,
+        "crystal_a": "80225131190163",
+        "crystal_b": "88390453776995",
+        "crystal_c": "112535181799197",
+        "crystal_d": "102418673378194",
+        "crystal_db": "102418673378194",
+        "crystal_e": "107503054968414",
         "meadow_a": "83498889474615",
         "meadow_b": "109113375369959",
         "meadow_bb": "109113375369959",
@@ -149900,7 +149910,7 @@
         "candy_bb": "134666139465715",
         "candy_cb": "139846055725232",
         "candy_eb": "139407417830128",
-        "crystal_eb": null,
+        "crystal_eb": "83024654068087",
         "meadow_b": "84217262689150",
         "meadow_bb": "77500258937186",
         "meadow_c": "135517836911841",
@@ -150633,16 +150643,16 @@
         "candy_d": "81292672329626",
         "candy_db": "81292672329626",
         "candy_e": "133967549494695",
-        "crystal_a": null,
-        "crystal_ab": null,
-        "crystal_b": null,
-        "crystal_bb": null,
-        "crystal_c": null,
-        "crystal_cb": null,
-        "crystal_d": null,
-        "crystal_db": null,
-        "crystal_e": null,
-        "crystal_eb": null,
+        "crystal_a": "136748859317995",
+        "crystal_ab": "136748859317995",
+        "crystal_b": "123700206287906",
+        "crystal_bb": "123700206287906",
+        "crystal_c": "77292371501680",
+        "crystal_cb": "77292371501680",
+        "crystal_d": "103701496462660",
+        "crystal_db": "92815054943675",
+        "crystal_e": "74245419650658",
+        "crystal_eb": "74245419650658",
         "meadow_a": "80651035392764",
         "meadow_ab": "80651035392764",
         "meadow_b": "92263056913502",
@@ -150837,7 +150847,7 @@
         "candy_cb": "76584272391420",
         "candy_db": "77057869479001",
         "candy_eb": "133600491943201",
-        "crystal_eb": null,
+        "crystal_eb": "117891899043203",
         "hub": "99174279602006",
         "meadow_ab": "87801552934563",
         "meadow_b": "138320852298300",
@@ -151237,8 +151247,8 @@
         "storm": null,
         "candy_e": "134352103773540",
         "candy_eb": "114612020580274",
-        "crystal_e": null,
-        "crystal_eb": null,
+        "crystal_e": "110720615611957",
+        "crystal_eb": "93406703814489",
         "meadow_e": "134756883217971",
         "meadow_eb": "108928160890657",
         "storm_e": null,
@@ -151564,9 +151574,9 @@
         "candy_db": "76767042442298",
         "candy_e": "102012519932033",
         "candy_eb": "102477376537981",
-        "crystal_a": null,
-        "crystal_db": null,
-        "crystal_e": null,
+        "crystal_a": "93054572592473",
+        "crystal_db": "81715067412758",
+        "crystal_e": "130019586974721",
         "meadow_db": "73576953617141",
         "meadow_e": "84870611362365",
         "storm_db": null,
@@ -151887,14 +151897,14 @@
         "candy_cb": "107695810455405",
         "candy_d": "115260267760842",
         "candy_db": "73919561693351",
-        "crystal_a": null,
-        "crystal_ab": null,
-        "crystal_b": null,
-        "crystal_bb": null,
-        "crystal_c": null,
-        "crystal_cb": null,
-        "crystal_d": null,
-        "crystal_db": null,
+        "crystal_a": "111778664390904",
+        "crystal_ab": "110022837343312",
+        "crystal_b": "76021380992174",
+        "crystal_bb": "82348148269930",
+        "crystal_c": "110361918152964",
+        "crystal_cb": "75451225299469",
+        "crystal_d": "90617118859099",
+        "crystal_db": "107662886183698",
         "meadow_a": "114052486755933",
         "meadow_ab": "127377433787078",
         "meadow_b": "77429975013824",
@@ -152242,9 +152252,9 @@
         "candy_db": "97840835815416",
         "candy_e": "83947843949154",
         "candy_eb": "83947843949154",
-        "crystal_db": null,
-        "crystal_e": null,
-        "crystal_eb": null,
+        "crystal_db": "71968146860744",
+        "crystal_e": "71968146860744",
+        "crystal_eb": "71968146860744",
         "meadow_e": "101050838516187",
         "meadow_eb": "101050838516187",
         "storm_db": null,
@@ -152495,9 +152505,9 @@
         "candy_db": "123496723375962",
         "candy_e": "130949421550489",
         "candy_eb": "138982900088515",
-        "crystal_db": null,
-        "crystal_e": null,
-        "crystal_eb": null,
+        "crystal_db": "124769232080688",
+        "crystal_e": "94906778783477",
+        "crystal_eb": "106534947901850",
         "meadow_e": "123134940672908",
         "meadow_eb": "94606094028337",
         "storm_db": null,
@@ -155471,7 +155481,7 @@
         "storm": null,
         "candy_c": "76588143051760",
         "candy_eb": "125443104899101",
-        "crystal_a": null,
+        "crystal_a": "120188787810764",
         "meadow_e": "117819457695421",
         "meadow_eb": "73848601517127",
         "storm_a": null,
@@ -155667,7 +155677,7 @@
         "storm": null,
         "candy_c": "84725616056716",
         "candy_eb": "97020228353369",
-        "crystal_a": null,
+        "crystal_a": "71158166212026",
         "meadow_ab": "131824411425860",
         "meadow_d": "72809293613974",
         "meadow_e": "86568027378161",
@@ -155785,8 +155795,8 @@
         "candy_c": "86412842235930",
         "candy_db": "138249218600022",
         "candy_eb": "83341005135757",
-        "crystal_a": null,
-        "crystal_e": null,
+        "crystal_a": "107897980030908",
+        "crystal_e": "116192954330905",
         "meadow_ab": "90547095876134",
         "meadow_e": "125899049531525",
         "meadow_eb": "75068510278376",
@@ -156087,16 +156097,16 @@
         "candy_cb": "127346194244738",
         "candy_d": "98779683077936",
         "candy_db": "131086801636759",
-        "crystal_a": null,
-        "crystal_ab": null,
-        "crystal_b": null,
-        "crystal_bb": null,
-        "crystal_c": null,
-        "crystal_cb": null,
-        "crystal_d": null,
-        "crystal_db": null,
-        "crystal_e": null,
-        "crystal_eb": null,
+        "crystal_a": "79398646354659",
+        "crystal_ab": "91812933180120",
+        "crystal_b": "85655627801248",
+        "crystal_bb": "123855361081768",
+        "crystal_c": "107732046989943",
+        "crystal_cb": "103280009550783",
+        "crystal_d": "139601310723713",
+        "crystal_db": "113053072594619",
+        "crystal_e": "131687240999051",
+        "crystal_eb": "133358804669716",
         "meadow_a": "130840760095009",
         "meadow_ab": "117745441531037",
         "meadow_b": "74530280303322",
@@ -156337,16 +156347,16 @@
         "candy_cb": "99115617949376",
         "candy_d": "93886423489184",
         "candy_db": "91947419300929",
-        "crystal_a": null,
-        "crystal_ab": null,
-        "crystal_b": null,
-        "crystal_bb": null,
-        "crystal_c": null,
-        "crystal_cb": null,
-        "crystal_d": null,
-        "crystal_db": null,
-        "crystal_e": null,
-        "crystal_eb": null,
+        "crystal_a": "114426241287769",
+        "crystal_ab": "97169155837145",
+        "crystal_b": "138968382218076",
+        "crystal_bb": "104231846250532",
+        "crystal_c": "84465016336085",
+        "crystal_cb": "92476245371454",
+        "crystal_d": "83412667298611",
+        "crystal_db": "122288894165058",
+        "crystal_e": "122433606699865",
+        "crystal_eb": "133067512508238",
         "meadow_a": "134067622877077",
         "meadow_ab": "123497364339214",
         "meadow_b": "132432022735443",
@@ -156498,16 +156508,16 @@
         "candy_cb": "78393033437494",
         "candy_d": "73378884721623",
         "candy_db": "84524907104244",
-        "crystal_a": null,
-        "crystal_ab": null,
-        "crystal_b": null,
-        "crystal_bb": null,
-        "crystal_c": null,
-        "crystal_cb": null,
-        "crystal_d": null,
-        "crystal_db": null,
-        "crystal_e": null,
-        "crystal_eb": null,
+        "crystal_a": "134045902240315",
+        "crystal_ab": "114101087988704",
+        "crystal_b": "92162929060270",
+        "crystal_bb": "98489735697142",
+        "crystal_c": "129349357461731",
+        "crystal_cb": "110153458193345",
+        "crystal_d": "123770673092418",
+        "crystal_db": "111532416837542",
+        "crystal_e": "129309754805659",
+        "crystal_eb": "116119207250219",
         "meadow_a": "103523313844778",
         "meadow_ab": "81577354882092",
         "meadow_b": "108663100119877",
@@ -157344,8 +157354,8 @@
         "candy_bb": "110260481730211",
         "candy_db": "139878457403789",
         "candy_e": "114146082908104",
-        "crystal_ab": null,
-        "crystal_e": null,
+        "crystal_ab": "131071511681644",
+        "crystal_e": "103638803585982",
         "meadow_a": "120623591075194",
         "meadow_ab": "110032500936808",
         "meadow_d": "114949521433720",
@@ -157532,8 +157542,8 @@
         "candy_bb": "93961602661344",
         "candy_db": "79750483170337",
         "candy_e": "125876091820719",
-        "crystal_ab": null,
-        "crystal_e": null,
+        "crystal_ab": "111326538106467",
+        "crystal_e": "106784002946563",
         "meadow_a": "90506861718949",
         "meadow_ab": "110331987961925",
         "meadow_d": "109369402597330",
@@ -158628,7 +158638,7 @@
         "crystal": null,
         "storm": null,
         "candy_a": "81757858504088",
-        "crystal_b": null,
+        "crystal_b": "87228267758333",
         "meadow_a": "103670971050717",
         "storm_c": null
       },
@@ -158710,7 +158720,7 @@
         "crystal": null,
         "storm": null,
         "candy_a": "93662317786331",
-        "crystal_b": null,
+        "crystal_b": "123271676831973",
         "meadow_a": "88772266237859",
         "storm_c": null
       },
@@ -158792,7 +158802,7 @@
         "crystal": null,
         "storm": null,
         "candy_a": "79985221624040",
-        "crystal_b": null,
+        "crystal_b": "132758540246047",
         "meadow_a": "138948217422025",
         "storm_c": null
       },
@@ -158874,7 +158884,7 @@
         "crystal": null,
         "storm": null,
         "candy_a": "112795403021314",
-        "crystal_b": null,
+        "crystal_b": "82614112710580",
         "meadow_a": "100252848970174",
         "storm_c": null
       },
@@ -158956,7 +158966,7 @@
         "crystal": null,
         "storm": null,
         "candy_a": "89707159632294",
-        "crystal_b": null,
+        "crystal_b": "127928739837311",
         "meadow_a": "95206442515860",
         "storm_c": null
       },
@@ -159038,7 +159048,7 @@
         "crystal": null,
         "storm": null,
         "candy_a": "88562189515529",
-        "crystal_b": null,
+        "crystal_b": "72038739618930",
         "meadow_a": "85936322953182",
         "storm_c": null
       },
@@ -159120,7 +159130,7 @@
         "crystal": null,
         "storm": null,
         "candy_a": "119644246699780",
-        "crystal_b": null,
+        "crystal_b": "96499666300715",
         "meadow_a": "88096037257620",
         "storm_c": null
       },
@@ -159202,7 +159212,7 @@
         "crystal": null,
         "storm": null,
         "candy_a": "92821448254650",
-        "crystal_b": null,
+        "crystal_b": "84662856459519",
         "meadow_a": "136879762998375",
         "storm_c": null
       },
@@ -159284,7 +159294,7 @@
         "crystal": null,
         "storm": null,
         "candy_a": "110653926834672",
-        "crystal_b": null,
+        "crystal_b": "106690485170208",
         "meadow_a": "87236304862761",
         "storm_c": null
       },
@@ -159366,7 +159376,7 @@
         "crystal": null,
         "storm": null,
         "candy_a": "94152451044114",
-        "crystal_b": null,
+        "crystal_b": "120307019052214",
         "meadow_a": "128741158202464",
         "storm_c": null
       },
@@ -159448,7 +159458,7 @@
         "crystal": null,
         "storm": null,
         "candy_a": "101983620860816",
-        "crystal_b": null,
+        "crystal_b": "138585966930383",
         "meadow_a": "85319195229233",
         "storm_c": null
       },
@@ -159530,7 +159540,7 @@
         "crystal": null,
         "storm": null,
         "candy_a": "86236345082724",
-        "crystal_b": null,
+        "crystal_b": "133334103887965",
         "meadow_a": "91902722174671",
         "storm_c": null
       },
@@ -160510,7 +160520,7 @@
         "crystal": null,
         "storm": null,
         "candy_a": "139008250174925",
-        "crystal_b": null,
+        "crystal_b": "92018375710853",
         "meadow_a": "128146591367770",
         "storm_c": null
       },
@@ -160594,7 +160604,7 @@
         "crystal": null,
         "storm": null,
         "candy_a": "131847051414999",
-        "crystal_b": null,
+        "crystal_b": "113404907328239",
         "hub": "136451124977460",
         "meadow_a": "86140962718861",
         "storm_c": null
@@ -160680,7 +160690,7 @@
         "crystal": null,
         "storm": null,
         "candy_a": "121571462846465",
-        "crystal_b": null,
+        "crystal_b": "129162040495955",
         "meadow_a": "122938213295812",
         "storm_c": null
       },
@@ -164631,12 +164641,12 @@
       "solid": true,
       "island": "crystal",
       "texture": "unique",
-      "modelAssetId": null,
-      "meshId": null,
+      "modelAssetId": "99418883950467",
+      "meshId": "83403682756641",
       "stale": false,
       "textures": {
-        "crystal_a": null,
-        "crystal_ab": null,
+        "crystal_a": "138120195175465",
+        "crystal_ab": "89941479286345",
         "crystal_b": null,
         "crystal_bb": null,
         "crystal_c": null,
@@ -164699,7 +164709,7 @@
             21.0,
             0.0
           ],
-          "meshId": null
+          "meshId": "83403682756641"
         },
         {
           "name": "X_AuroraPylon_A_Glow",
@@ -164729,7 +164739,7 @@
             25.25,
             -1.5
           ],
-          "meshId": null
+          "meshId": "111382848860188"
         }
       ],
       "collision": [
@@ -164799,15 +164809,15 @@
       "solid": true,
       "island": "crystal",
       "texture": "unique",
-      "modelAssetId": null,
-      "meshId": null,
+      "modelAssetId": "99418883950467",
+      "meshId": "83403682756641",
       "stale": false,
       "textures": {
-        "crystal_a": null,
+        "crystal_a": "82407250229336",
         "crystal_ab": null,
         "crystal_b": null,
         "crystal_bb": null,
-        "crystal_c": null,
+        "crystal_c": "94947570720306",
         "crystal_cb": null,
         "crystal_d": null,
         "crystal_db": null,
@@ -164867,7 +164877,7 @@
             21.0,
             0.0
           ],
-          "meshId": null
+          "meshId": "83403682756641"
         },
         {
           "name": "X_AuroraPylon_B_Glow",
@@ -164897,7 +164907,7 @@
             25.25,
             -1.5
           ],
-          "meshId": null
+          "meshId": "111382848860188"
         }
       ],
       "collision": [
@@ -165135,15 +165145,15 @@
       "solid": true,
       "island": "crystal",
       "texture": "unique",
-      "modelAssetId": null,
-      "meshId": null,
+      "modelAssetId": "99418883950467",
+      "meshId": "117604019409645",
       "stale": false,
       "textures": {
-        "crystal_a": null,
+        "crystal_a": "120602897589979",
         "crystal_ab": null,
         "crystal_b": null,
         "crystal_bb": null,
-        "crystal_c": null,
+        "crystal_c": "75809529128351",
         "crystal_cb": null,
         "crystal_d": null,
         "crystal_db": null,
@@ -165203,7 +165213,7 @@
             20.5,
             0.0
           ],
-          "meshId": null
+          "meshId": "117604019409645"
         },
         {
           "name": "X_CathedralSpire_A_Glow",
@@ -165233,7 +165243,7 @@
             22.25,
             -2.5
           ],
-          "meshId": null
+          "meshId": "137408246421652"
         }
       ],
       "collision": [
@@ -165375,13 +165385,13 @@
       "solid": true,
       "island": "crystal",
       "texture": "unique",
-      "modelAssetId": null,
-      "meshId": null,
+      "modelAssetId": "99418883950467",
+      "meshId": "99647085086364",
       "stale": false,
       "textures": {
-        "crystal_a": null,
+        "crystal_a": "121646201472386",
         "crystal_ab": null,
-        "crystal_b": null,
+        "crystal_b": "104770984925560",
         "crystal_bb": null,
         "crystal_c": null,
         "crystal_cb": null,
@@ -165443,7 +165453,7 @@
             20.5,
             0.0
           ],
-          "meshId": null
+          "meshId": "99647085086364"
         },
         {
           "name": "X_CathedralSpire_B_Glow",
@@ -165473,7 +165483,7 @@
             22.25,
             -2.5
           ],
-          "meshId": null
+          "meshId": "118741217821907"
         }
       ],
       "collision": [
@@ -165854,16 +165864,16 @@
       "solid": true,
       "island": "crystal",
       "texture": "unique",
-      "modelAssetId": null,
-      "meshId": null,
+      "modelAssetId": "99418883950467",
+      "meshId": "104339119245886",
       "stale": false,
       "textures": {
-        "crystal_a": null,
+        "crystal_a": "137607172299405",
         "crystal_ab": null,
         "crystal_b": null,
         "crystal_bb": null,
         "crystal_c": null,
-        "crystal_cb": null,
+        "crystal_cb": "121121377875829",
         "crystal_d": null,
         "crystal_db": null,
         "crystal_e": null,
@@ -165922,7 +165932,7 @@
             12.0,
             0.0
           ],
-          "meshId": null
+          "meshId": "104339119245886"
         }
       ],
       "collision": [
@@ -166211,16 +166221,16 @@
       "solid": true,
       "island": "crystal",
       "texture": "unique",
-      "modelAssetId": null,
-      "meshId": null,
+      "modelAssetId": "99232878406833",
+      "meshId": "127034519272177",
       "stale": false,
       "textures": {
-        "crystal_a": null,
+        "crystal_a": "125644446992988",
         "crystal_ab": null,
         "crystal_b": null,
         "crystal_bb": null,
         "crystal_c": null,
-        "crystal_cb": null,
+        "crystal_cb": "117747939982738",
         "crystal_d": null,
         "crystal_db": null,
         "crystal_e": null,
@@ -166279,7 +166289,7 @@
             10.0,
             0.0
           ],
-          "meshId": null
+          "meshId": "127034519272177"
         }
       ],
       "collision": [
@@ -166556,11 +166566,11 @@
       "solid": false,
       "island": "crystal",
       "texture": "unique",
-      "modelAssetId": null,
-      "meshId": null,
+      "modelAssetId": "99232878406833",
+      "meshId": "73808792073590",
       "stale": false,
       "textures": {
-        "crystal_a": null,
+        "crystal_a": "120424775381783",
         "crystal_ab": null,
         "crystal_b": null,
         "crystal_bb": null,
@@ -166569,7 +166579,7 @@
         "crystal_d": null,
         "crystal_db": null,
         "crystal_e": null,
-        "crystal_eb": null
+        "crystal_eb": "98048864912508"
       },
       "variants": [
         "crystal_a",
@@ -166624,7 +166634,7 @@
             4.0,
             0.0
           ],
-          "meshId": null
+          "meshId": "73808792073590"
         }
       ],
       "collision": [
@@ -167388,20 +167398,20 @@
       "solid": false,
       "island": "crystal",
       "texture": "unique",
-      "modelAssetId": null,
-      "meshId": null,
+      "modelAssetId": "99232878406833",
+      "meshId": "89976749701922",
       "stale": false,
       "textures": {
-        "crystal_a": null,
-        "crystal_ab": null,
-        "crystal_b": null,
-        "crystal_bb": null,
-        "crystal_c": null,
-        "crystal_cb": null,
-        "crystal_d": null,
-        "crystal_db": null,
-        "crystal_e": null,
-        "crystal_eb": null
+        "crystal_a": "94670667761998",
+        "crystal_ab": "98076922862557",
+        "crystal_b": "111723189119243",
+        "crystal_bb": "84968593292491",
+        "crystal_c": "77849457088317",
+        "crystal_cb": "109876791412495",
+        "crystal_d": "92193059300720",
+        "crystal_db": "111942416387591",
+        "crystal_e": "88007441989300",
+        "crystal_eb": "125154309238311"
       },
       "variants": [
         "crystal_a",
@@ -167456,7 +167466,7 @@
             3.25,
             0.25
           ],
-          "meshId": null
+          "meshId": "89976749701922"
         }
       ],
       "collision": [
@@ -167511,20 +167521,20 @@
       "solid": false,
       "island": "crystal",
       "texture": "unique",
-      "modelAssetId": null,
-      "meshId": null,
+      "modelAssetId": "99232878406833",
+      "meshId": "84268982596508",
       "stale": false,
       "textures": {
-        "crystal_a": null,
-        "crystal_ab": null,
-        "crystal_b": null,
-        "crystal_bb": null,
-        "crystal_c": null,
-        "crystal_cb": null,
-        "crystal_d": null,
-        "crystal_db": null,
-        "crystal_e": null,
-        "crystal_eb": null
+        "crystal_a": "101969183215315",
+        "crystal_ab": "120657638347767",
+        "crystal_b": "111597106436038",
+        "crystal_bb": "120633728803601",
+        "crystal_c": "109638811175791",
+        "crystal_cb": "82506555407490",
+        "crystal_d": "73551572113829",
+        "crystal_db": "91795782615294",
+        "crystal_e": "136858204911911",
+        "crystal_eb": "87143119939787"
       },
       "variants": [
         "crystal_a",
@@ -167579,7 +167589,7 @@
             3.25,
             0.25
           ],
-          "meshId": null
+          "meshId": "84268982596508"
         }
       ],
       "collision": [
@@ -167757,8 +167767,8 @@
       "solid": false,
       "island": "crystal",
       "texture": "shared",
-      "modelAssetId": null,
-      "meshId": null,
+      "modelAssetId": "140163405813935",
+      "meshId": "114210918187509",
       "stale": false,
       "textures": null,
       "variants": [
@@ -167814,7 +167824,7 @@
             4.25,
             0.0
           ],
-          "meshId": null
+          "meshId": "114210918187509"
         },
         {
           "name": "X_CrystalFlower_A_Glow",
@@ -167844,7 +167854,7 @@
             6.5,
             0.0
           ],
-          "meshId": null
+          "meshId": "103784617222802"
         }
       ],
       "collision": [
@@ -168220,8 +168230,8 @@
       "solid": true,
       "island": "crystal",
       "texture": "shared",
-      "modelAssetId": null,
-      "meshId": null,
+      "modelAssetId": "140163405813935",
+      "meshId": "88663863242620",
       "stale": false,
       "textures": null,
       "variants": [
@@ -168277,7 +168287,7 @@
             8.0,
             0.0
           ],
-          "meshId": null
+          "meshId": "88663863242620"
         },
         {
           "name": "X_CrystalLamp_A_Glow",
@@ -168307,7 +168317,7 @@
             11.75,
             0.0
           ],
-          "meshId": null
+          "meshId": "83756291619319"
         }
       ],
       "collision": [
@@ -168411,8 +168421,8 @@
       "solid": true,
       "island": "crystal",
       "texture": "shared",
-      "modelAssetId": null,
-      "meshId": null,
+      "modelAssetId": "140163405813935",
+      "meshId": "88065681472316",
       "stale": false,
       "textures": null,
       "variants": [
@@ -168468,7 +168478,7 @@
             8.0,
             0.0
           ],
-          "meshId": null
+          "meshId": "88065681472316"
         },
         {
           "name": "X_CrystalLamp_B_Glow",
@@ -168498,7 +168508,7 @@
             11.75,
             0.0
           ],
-          "meshId": null
+          "meshId": "73088421529827"
         }
       ],
       "collision": [
@@ -168602,8 +168612,8 @@
       "solid": true,
       "island": "crystal",
       "texture": "shared",
-      "modelAssetId": null,
-      "meshId": null,
+      "modelAssetId": "140163405813935",
+      "meshId": "88129821701663",
       "stale": false,
       "textures": null,
       "variants": [
@@ -168659,7 +168669,7 @@
             7.75,
             0.0
           ],
-          "meshId": null
+          "meshId": "88129821701663"
         },
         {
           "name": "X_CrystalLamp_C_Glow",
@@ -168689,7 +168699,7 @@
             10.75,
             0.0
           ],
-          "meshId": null
+          "meshId": "138160147404097"
         }
       ],
       "collision": [
@@ -168829,20 +168839,20 @@
       "solid": true,
       "island": "crystal",
       "texture": "unique",
-      "modelAssetId": null,
-      "meshId": null,
+      "modelAssetId": "99418883950467",
+      "meshId": "129443891455393",
       "stale": false,
       "textures": {
-        "crystal_a": null,
+        "crystal_a": "119442625251743",
         "crystal_ab": null,
-        "crystal_b": null,
+        "crystal_b": "109024065029955",
         "crystal_bb": null,
         "crystal_c": null,
         "crystal_cb": null,
         "crystal_d": null,
         "crystal_db": null,
         "crystal_e": null,
-        "crystal_eb": null
+        "crystal_eb": "107814182037560"
       },
       "variants": [
         "crystal_a",
@@ -168897,7 +168907,7 @@
             16.75,
             -0.5
           ],
-          "meshId": null
+          "meshId": "129443891455393"
         },
         {
           "name": "X_Crystal_L_A_Glow",
@@ -168927,7 +168937,7 @@
             14.0,
             -3.75
           ],
-          "meshId": null
+          "meshId": "91056854773250"
         }
       ],
       "collision": [
@@ -168995,20 +169005,20 @@
       "solid": true,
       "island": "crystal",
       "texture": "unique",
-      "modelAssetId": null,
-      "meshId": null,
+      "modelAssetId": "99418883950467",
+      "meshId": "129103583233250",
       "stale": false,
       "textures": {
-        "crystal_a": null,
+        "crystal_a": "139354291407869",
         "crystal_ab": null,
-        "crystal_b": null,
+        "crystal_b": "93271245229023",
         "crystal_bb": null,
         "crystal_c": null,
         "crystal_cb": null,
         "crystal_d": null,
         "crystal_db": null,
         "crystal_e": null,
-        "crystal_eb": null
+        "crystal_eb": "101917989079812"
       },
       "variants": [
         "crystal_a",
@@ -169063,7 +169073,7 @@
             16.75,
             1.5
           ],
-          "meshId": null
+          "meshId": "129103583233250"
         },
         {
           "name": "X_Crystal_L_B_Glow",
@@ -169093,7 +169103,7 @@
             14.0,
             -3.75
           ],
-          "meshId": null
+          "meshId": "85332016291625"
         }
       ],
       "collision": [
@@ -169267,20 +169277,20 @@
       "solid": true,
       "island": "crystal",
       "texture": "unique",
-      "modelAssetId": null,
-      "meshId": null,
+      "modelAssetId": "99232878406833",
+      "meshId": "94884740829988",
       "stale": false,
       "textures": {
-        "crystal_a": null,
-        "crystal_ab": null,
-        "crystal_b": null,
-        "crystal_bb": null,
-        "crystal_c": null,
+        "crystal_a": "84510283618932",
+        "crystal_ab": "124783284788454",
+        "crystal_b": "99195203343868",
+        "crystal_bb": "102202783489394",
+        "crystal_c": "74586955211305",
         "crystal_cb": null,
         "crystal_d": null,
         "crystal_db": null,
-        "crystal_e": null,
-        "crystal_eb": null
+        "crystal_e": "118464944842087",
+        "crystal_eb": "71670312097767"
       },
       "variants": [
         "crystal_a",
@@ -169335,7 +169345,7 @@
             8.5,
             -0.25
           ],
-          "meshId": null
+          "meshId": "94884740829988"
         },
         {
           "name": "X_Crystal_M_A_Glow",
@@ -169365,7 +169375,7 @@
             7.0,
             -1.75
           ],
-          "meshId": null
+          "meshId": "94131823363167"
         }
       ],
       "collision": [
@@ -169517,8 +169527,8 @@
       "solid": true,
       "island": "crystal",
       "texture": "shared",
-      "modelAssetId": null,
-      "meshId": null,
+      "modelAssetId": "99232878406833",
+      "meshId": "109242997516187",
       "stale": false,
       "textures": null,
       "variants": [
@@ -169574,7 +169584,7 @@
             8.5,
             -0.25
           ],
-          "meshId": null
+          "meshId": "109242997516187"
         },
         {
           "name": "X_Crystal_M_B_Glow",
@@ -169604,7 +169614,7 @@
             7.0,
             -1.75
           ],
-          "meshId": null
+          "meshId": "94131823363167"
         }
       ],
       "collision": [
@@ -169899,20 +169909,20 @@
       "solid": true,
       "island": "crystal",
       "texture": "unique",
-      "modelAssetId": null,
-      "meshId": null,
+      "modelAssetId": "140163405813935",
+      "meshId": "71394170219728",
       "stale": false,
       "textures": {
-        "crystal_a": null,
-        "crystal_ab": null,
-        "crystal_b": null,
-        "crystal_bb": null,
-        "crystal_c": null,
-        "crystal_cb": null,
-        "crystal_d": null,
-        "crystal_db": null,
-        "crystal_e": null,
-        "crystal_eb": null
+        "crystal_a": "94925509691648",
+        "crystal_ab": "126753983859155",
+        "crystal_b": "123210557569237",
+        "crystal_bb": "124617995622882",
+        "crystal_c": "104778326632329",
+        "crystal_cb": "99467492554445",
+        "crystal_d": "85636092087325",
+        "crystal_db": "90272312518833",
+        "crystal_e": "86173325709488",
+        "crystal_eb": "128058940524068"
       },
       "variants": [
         "crystal_a",
@@ -169967,7 +169977,7 @@
             5.25,
             0.25
           ],
-          "meshId": null
+          "meshId": "71394170219728"
         }
       ],
       "collision": [
@@ -170035,20 +170045,20 @@
       "solid": true,
       "island": "crystal",
       "texture": "unique",
-      "modelAssetId": null,
-      "meshId": null,
+      "modelAssetId": "99232878406833",
+      "meshId": "139266607758528",
       "stale": false,
       "textures": {
-        "crystal_a": null,
-        "crystal_ab": null,
-        "crystal_b": null,
-        "crystal_bb": null,
-        "crystal_c": null,
-        "crystal_cb": null,
-        "crystal_d": null,
-        "crystal_db": null,
-        "crystal_e": null,
-        "crystal_eb": null
+        "crystal_a": "125539595577145",
+        "crystal_ab": "71081152004598",
+        "crystal_b": "112304305077245",
+        "crystal_bb": "90133688786266",
+        "crystal_c": "131221240648816",
+        "crystal_cb": "135486034977594",
+        "crystal_d": "120882261175835",
+        "crystal_db": "111355577974175",
+        "crystal_e": "97255307433222",
+        "crystal_eb": "118610908070091"
       },
       "variants": [
         "crystal_a",
@@ -170103,7 +170113,7 @@
             5.25,
             0.75
           ],
-          "meshId": null
+          "meshId": "139266607758528"
         }
       ],
       "collision": [
@@ -170343,13 +170353,13 @@
       "solid": true,
       "island": "crystal",
       "texture": "unique",
-      "modelAssetId": null,
-      "meshId": null,
+      "modelAssetId": "99418883950467",
+      "meshId": "126233021325287",
       "stale": false,
       "textures": {
-        "crystal_a": null,
+        "crystal_a": "126524849938862",
         "crystal_ab": null,
-        "crystal_b": null,
+        "crystal_b": "97118021094188",
         "crystal_bb": null,
         "crystal_c": null,
         "crystal_cb": null,
@@ -170411,7 +170421,7 @@
             19.5,
             -0.5
           ],
-          "meshId": null
+          "meshId": "126233021325287"
         },
         {
           "name": "X_Crystal_XL_A_Glow",
@@ -170441,7 +170451,7 @@
             16.5,
             -5.25
           ],
-          "meshId": null
+          "meshId": "82664059978248"
         }
       ],
       "collision": [
@@ -170533,11 +170543,11 @@
       "solid": true,
       "island": "crystal",
       "texture": "unique",
-      "modelAssetId": null,
-      "meshId": null,
+      "modelAssetId": "99418883950467",
+      "meshId": "83511007362718",
       "stale": false,
       "textures": {
-        "crystal_a": null,
+        "crystal_a": "77534702471132",
         "crystal_ab": null,
         "crystal_b": null,
         "crystal_bb": null,
@@ -170546,7 +170556,7 @@
         "crystal_d": null,
         "crystal_db": null,
         "crystal_e": null,
-        "crystal_eb": null
+        "crystal_eb": "103481949503753"
       },
       "variants": [
         "crystal_a",
@@ -170601,7 +170611,7 @@
             19.5,
             -0.25
           ],
-          "meshId": null
+          "meshId": "83511007362718"
         },
         {
           "name": "X_Crystal_XL_B_Glow",
@@ -170631,7 +170641,7 @@
             16.5,
             -5.25
           ],
-          "meshId": null
+          "meshId": "110684003637463"
         }
       ],
       "collision": [
@@ -170711,18 +170721,18 @@
       "solid": true,
       "island": "crystal",
       "texture": "unique",
-      "modelAssetId": null,
-      "meshId": null,
+      "modelAssetId": "99232878406833",
+      "meshId": "74262127245084",
       "stale": false,
       "textures": {
-        "crystal_a": null,
+        "crystal_a": "79411334771762",
         "crystal_ab": null,
         "crystal_b": null,
         "crystal_bb": null,
         "crystal_c": null,
         "crystal_cb": null,
         "crystal_d": null,
-        "crystal_db": null,
+        "crystal_db": "118257665941710",
         "crystal_e": null,
         "crystal_eb": null
       },
@@ -170779,7 +170789,7 @@
             7.0,
             0.0
           ],
-          "meshId": null
+          "meshId": "74262127245084"
         },
         {
           "name": "X_FrostBell_A_Glow",
@@ -170809,7 +170819,7 @@
             6.5,
             0.0
           ],
-          "meshId": null
+          "meshId": "99648690304058"
         }
       ],
       "collision": [
@@ -171318,13 +171328,13 @@
       "solid": true,
       "island": "crystal",
       "texture": "unique",
-      "modelAssetId": null,
-      "meshId": null,
+      "modelAssetId": "99418883950467",
+      "meshId": "77308971759587",
       "stale": false,
       "textures": {
-        "crystal_a": null,
+        "crystal_a": "120987970976884",
         "crystal_ab": null,
-        "crystal_b": null,
+        "crystal_b": "109350846390821",
         "crystal_bb": null,
         "crystal_c": null,
         "crystal_cb": null,
@@ -171386,7 +171396,7 @@
             15.5,
             0.0
           ],
-          "meshId": null
+          "meshId": "77308971759587"
         }
       ],
       "collision": [
@@ -171455,18 +171465,18 @@
       "solid": true,
       "island": "crystal",
       "texture": "unique",
-      "modelAssetId": null,
-      "meshId": null,
+      "modelAssetId": "99418883950467",
+      "meshId": "95405238718834",
       "stale": false,
       "textures": {
-        "crystal_a": null,
+        "crystal_a": "115655876024979",
         "crystal_ab": null,
-        "crystal_b": null,
+        "crystal_b": "76375834988732",
         "crystal_bb": null,
         "crystal_c": null,
         "crystal_cb": null,
         "crystal_d": null,
-        "crystal_db": null,
+        "crystal_db": "85092560201109",
         "crystal_e": null,
         "crystal_eb": null
       },
@@ -171523,7 +171533,7 @@
             15.5,
             0.0
           ],
-          "meshId": null
+          "meshId": "95405238718834"
         }
       ],
       "collision": [
@@ -171592,19 +171602,19 @@
       "solid": true,
       "island": "crystal",
       "texture": "unique",
-      "modelAssetId": null,
-      "meshId": null,
+      "modelAssetId": "99232878406833",
+      "meshId": "121925941919720",
       "stale": false,
       "textures": {
-        "crystal_a": null,
-        "crystal_ab": null,
-        "crystal_b": null,
-        "crystal_bb": null,
+        "crystal_a": "73513258003359",
+        "crystal_ab": "105846130835160",
+        "crystal_b": "130238760935334",
+        "crystal_bb": "88306748109514",
         "crystal_c": null,
         "crystal_cb": null,
-        "crystal_d": null,
-        "crystal_db": null,
-        "crystal_e": null,
+        "crystal_d": "75950113596707",
+        "crystal_db": "137028542310496",
+        "crystal_e": "102379890400018",
         "crystal_eb": null
       },
       "variants": [
@@ -171660,7 +171670,7 @@
             9.0,
             0.0
           ],
-          "meshId": null
+          "meshId": "121925941919720"
         }
       ],
       "collision": [
@@ -171717,20 +171727,20 @@
       "solid": true,
       "island": "crystal",
       "texture": "unique",
-      "modelAssetId": null,
-      "meshId": null,
+      "modelAssetId": "99232878406833",
+      "meshId": "85549151237210",
       "stale": false,
       "textures": {
-        "crystal_a": null,
-        "crystal_ab": null,
-        "crystal_b": null,
+        "crystal_a": "127117792736817",
+        "crystal_ab": "125866937668714",
+        "crystal_b": "98550849782573",
         "crystal_bb": null,
-        "crystal_c": null,
+        "crystal_c": "73804231721673",
         "crystal_cb": null,
-        "crystal_d": null,
-        "crystal_db": null,
-        "crystal_e": null,
-        "crystal_eb": null
+        "crystal_d": "95380232545066",
+        "crystal_db": "98118135288735",
+        "crystal_e": "118823536673881",
+        "crystal_eb": "101445960551908"
       },
       "variants": [
         "crystal_a",
@@ -171785,7 +171795,7 @@
             9.0,
             0.0
           ],
-          "meshId": null
+          "meshId": "85549151237210"
         }
       ],
       "collision": [
@@ -171967,18 +171977,18 @@
       "solid": true,
       "island": "crystal",
       "texture": "unique",
-      "modelAssetId": null,
-      "meshId": null,
+      "modelAssetId": "99418883950467",
+      "meshId": "108668753068578",
       "stale": false,
       "textures": {
-        "crystal_a": null,
+        "crystal_a": "82360194924749",
         "crystal_ab": null,
         "crystal_b": null,
         "crystal_bb": null,
         "crystal_c": null,
         "crystal_cb": null,
         "crystal_d": null,
-        "crystal_db": null,
+        "crystal_db": "120868322925936",
         "crystal_e": null,
         "crystal_eb": null
       },
@@ -172035,7 +172045,7 @@
             17.25,
             0.0
           ],
-          "meshId": null
+          "meshId": "108668753068578"
         },
         {
           "name": "X_FrostbellChapel_A_Glow",
@@ -172065,7 +172075,7 @@
             19.75,
             -1.25
           ],
-          "meshId": null
+          "meshId": "113490915718040"
         }
       ],
       "collision": [
@@ -172349,14 +172359,14 @@
       "solid": true,
       "island": "crystal",
       "texture": "unique",
-      "modelAssetId": null,
-      "meshId": null,
+      "modelAssetId": "99418883950467",
+      "meshId": "71115183769993",
       "stale": false,
       "textures": {
-        "crystal_a": null,
+        "crystal_a": "85853482952694",
         "crystal_ab": null,
         "crystal_b": null,
-        "crystal_bb": null,
+        "crystal_bb": "137326065803524",
         "crystal_c": null,
         "crystal_cb": null,
         "crystal_d": null,
@@ -172417,7 +172427,7 @@
             18.0,
             0.0
           ],
-          "meshId": null
+          "meshId": "71115183769993"
         },
         {
           "name": "X_FrozenFallWall_A_Glow",
@@ -172447,7 +172457,7 @@
             14.25,
             -5.0
           ],
-          "meshId": null
+          "meshId": "77708745225395"
         }
       ],
       "collision": [
@@ -175135,11 +175145,11 @@
       "solid": true,
       "island": "crystal",
       "texture": "unique",
-      "modelAssetId": null,
-      "meshId": null,
+      "modelAssetId": "99232878406833",
+      "meshId": "140396588343527",
       "stale": false,
       "textures": {
-        "crystal_a": null,
+        "crystal_a": "99562404519689",
         "crystal_ab": null,
         "crystal_b": null,
         "crystal_bb": null,
@@ -175147,7 +175157,7 @@
         "crystal_cb": null,
         "crystal_d": null,
         "crystal_db": null,
-        "crystal_e": null,
+        "crystal_e": "75702766112781",
         "crystal_eb": null
       },
       "variants": [
@@ -175203,7 +175213,7 @@
             14.0,
             0.0
           ],
-          "meshId": null
+          "meshId": "140396588343527"
         },
         {
           "name": "X_GlacierStep_A_Glow",
@@ -175233,7 +175243,7 @@
             9.0,
             0.0
           ],
-          "meshId": null
+          "meshId": "103490388208606"
         }
       ],
       "collision": [
@@ -175554,16 +175564,16 @@
       "solid": true,
       "island": "crystal",
       "texture": "unique",
-      "modelAssetId": null,
-      "meshId": null,
+      "modelAssetId": "99418883950467",
+      "meshId": "88305235728525",
       "stale": false,
       "textures": {
-        "crystal_a": null,
+        "crystal_a": "133439271728033",
         "crystal_ab": null,
         "crystal_b": null,
         "crystal_bb": null,
         "crystal_c": null,
-        "crystal_cb": null,
+        "crystal_cb": "105243673708401",
         "crystal_d": null,
         "crystal_db": null,
         "crystal_e": null,
@@ -175622,7 +175632,7 @@
             13.5,
             -0.25
           ],
-          "meshId": null
+          "meshId": "88305235728525"
         },
         {
           "name": "X_GlassTree_L_A_Glow",
@@ -175652,7 +175662,7 @@
             21.0,
             3.75
           ],
-          "meshId": null
+          "meshId": "116818153913494"
         }
       ],
       "collision": [
@@ -175746,18 +175756,18 @@
       "solid": true,
       "island": "crystal",
       "texture": "unique",
-      "modelAssetId": null,
-      "meshId": null,
+      "modelAssetId": "99418883950467",
+      "meshId": "139378930783490",
       "stale": false,
       "textures": {
-        "crystal_a": null,
+        "crystal_a": "107786581892287",
         "crystal_ab": null,
         "crystal_b": null,
         "crystal_bb": null,
         "crystal_c": null,
         "crystal_cb": null,
         "crystal_d": null,
-        "crystal_db": null,
+        "crystal_db": "71751878389850",
         "crystal_e": null,
         "crystal_eb": null
       },
@@ -175814,7 +175824,7 @@
             12.75,
             0.0
           ],
-          "meshId": null
+          "meshId": "139378930783490"
         },
         {
           "name": "X_GlassTree_L_B_Glow",
@@ -175844,7 +175854,7 @@
             19.0,
             -0.25
           ],
-          "meshId": null
+          "meshId": "116905032708962"
         }
       ],
       "collision": [
@@ -175937,16 +175947,16 @@
       "solid": true,
       "island": "crystal",
       "texture": "unique",
-      "modelAssetId": null,
-      "meshId": null,
+      "modelAssetId": "99232878406833",
+      "meshId": "134624851646472",
       "stale": false,
       "textures": {
-        "crystal_a": null,
+        "crystal_a": "73424375481786",
         "crystal_ab": null,
         "crystal_b": null,
         "crystal_bb": null,
         "crystal_c": null,
-        "crystal_cb": null,
+        "crystal_cb": "102241377981641",
         "crystal_d": null,
         "crystal_db": null,
         "crystal_e": null,
@@ -176005,7 +176015,7 @@
             8.5,
             0.5
           ],
-          "meshId": null
+          "meshId": "134624851646472"
         },
         {
           "name": "X_GlassTree_M_A_Glow",
@@ -176035,7 +176045,7 @@
             13.5,
             -0.75
           ],
-          "meshId": null
+          "meshId": "113710002842065"
         }
       ],
       "collision": [
@@ -176331,16 +176341,16 @@
       "solid": true,
       "island": "crystal",
       "texture": "unique",
-      "modelAssetId": null,
-      "meshId": null,
+      "modelAssetId": "99232878406833",
+      "meshId": "86621103153974",
       "stale": false,
       "textures": {
-        "crystal_a": null,
+        "crystal_a": "83822452804884",
         "crystal_ab": null,
         "crystal_b": null,
         "crystal_bb": null,
         "crystal_c": null,
-        "crystal_cb": null,
+        "crystal_cb": "91294546448785",
         "crystal_d": null,
         "crystal_db": null,
         "crystal_e": null,
@@ -176399,7 +176409,7 @@
             8.5,
             0.75
           ],
-          "meshId": null
+          "meshId": "86621103153974"
         },
         {
           "name": "X_GlassTree_M_C_Glow",
@@ -176429,7 +176439,7 @@
             13.5,
             1.5
           ],
-          "meshId": null
+          "meshId": "111662655714972"
         }
       ],
       "collision": [
@@ -176818,20 +176828,20 @@
       "solid": false,
       "island": "crystal",
       "texture": "unique",
-      "modelAssetId": null,
-      "meshId": null,
+      "modelAssetId": "140163405813935",
+      "meshId": "90959068436530",
       "stale": false,
       "textures": {
-        "crystal_a": null,
-        "crystal_ab": null,
-        "crystal_b": null,
-        "crystal_bb": null,
+        "crystal_a": "97320420034672",
+        "crystal_ab": "97320420034672",
+        "crystal_b": "114772403668326",
+        "crystal_bb": "114772403668326",
         "crystal_c": null,
-        "crystal_cb": null,
-        "crystal_d": null,
-        "crystal_db": null,
-        "crystal_e": null,
-        "crystal_eb": null
+        "crystal_cb": "123772773101697",
+        "crystal_d": "115943282239802",
+        "crystal_db": "115943282239802",
+        "crystal_e": "86077611907430",
+        "crystal_eb": "99992761882300"
       },
       "variants": [
         "crystal_a",
@@ -176886,7 +176896,7 @@
             2.0,
             0.0
           ],
-          "meshId": null
+          "meshId": "90959068436530"
         }
       ],
       "collision": [
@@ -176919,12 +176929,12 @@
       "solid": false,
       "island": "crystal",
       "texture": "unique",
-      "modelAssetId": null,
-      "meshId": null,
+      "modelAssetId": "140163405813935",
+      "meshId": "124842729088150",
       "stale": false,
       "textures": {
-        "crystal_a": null,
-        "crystal_ab": null,
+        "crystal_a": "132820015792585",
+        "crystal_ab": "132820015792585",
         "crystal_b": null,
         "crystal_bb": null,
         "crystal_c": null,
@@ -176932,7 +176942,7 @@
         "crystal_d": null,
         "crystal_db": null,
         "crystal_e": null,
-        "crystal_eb": null
+        "crystal_eb": "83561033200538"
       },
       "variants": [
         "crystal_a",
@@ -176987,7 +176997,7 @@
             2.25,
             0.0
           ],
-          "meshId": null
+          "meshId": "124842729088150"
         }
       ],
       "collision": [
@@ -177020,20 +177030,20 @@
       "solid": false,
       "island": "crystal",
       "texture": "unique",
-      "modelAssetId": null,
-      "meshId": null,
+      "modelAssetId": "140163405813935",
+      "meshId": "102160831829772",
       "stale": false,
       "textures": {
-        "crystal_a": null,
-        "crystal_ab": null,
-        "crystal_b": null,
+        "crystal_a": "138345974546852",
+        "crystal_ab": "138345974546852",
+        "crystal_b": "77425888669429",
         "crystal_bb": null,
         "crystal_c": null,
-        "crystal_cb": null,
-        "crystal_d": null,
+        "crystal_cb": "136999270958668",
+        "crystal_d": "127991138712392",
         "crystal_db": null,
         "crystal_e": null,
-        "crystal_eb": null
+        "crystal_eb": "110792761964815"
       },
       "variants": [
         "crystal_a",
@@ -177088,7 +177098,7 @@
             2.25,
             0.0
           ],
-          "meshId": null
+          "meshId": "102160831829772"
         }
       ],
       "collision": [
@@ -177424,20 +177434,20 @@
       "solid": false,
       "island": "crystal",
       "texture": "unique",
-      "modelAssetId": null,
-      "meshId": null,
+      "modelAssetId": "140163405813935",
+      "meshId": "90959068436530",
       "stale": false,
       "textures": {
-        "crystal_a": null,
-        "crystal_ab": null,
-        "crystal_b": null,
-        "crystal_bb": null,
+        "crystal_a": "90009339953690",
+        "crystal_ab": "137361685862569",
+        "crystal_b": "108590715471995",
+        "crystal_bb": "104430761790142",
         "crystal_c": null,
-        "crystal_cb": null,
-        "crystal_d": null,
-        "crystal_db": null,
-        "crystal_e": null,
-        "crystal_eb": null
+        "crystal_cb": "112269772806370",
+        "crystal_d": "70605211731245",
+        "crystal_db": "96245721839101",
+        "crystal_e": "93505908409344",
+        "crystal_eb": "97103498255980"
       },
       "variants": [
         "crystal_a",
@@ -177492,7 +177502,7 @@
             2.0,
             0.0
           ],
-          "meshId": null
+          "meshId": "90959068436530"
         }
       ],
       "collision": [
@@ -177525,20 +177535,20 @@
       "solid": false,
       "island": "crystal",
       "texture": "unique",
-      "modelAssetId": null,
-      "meshId": null,
+      "modelAssetId": "140163405813935",
+      "meshId": "88632203266408",
       "stale": false,
       "textures": {
-        "crystal_a": null,
-        "crystal_ab": null,
-        "crystal_b": null,
-        "crystal_bb": null,
+        "crystal_a": "92159603037750",
+        "crystal_ab": "90534947183607",
+        "crystal_b": "108270512880096",
+        "crystal_bb": "127464509052469",
         "crystal_c": null,
-        "crystal_cb": null,
-        "crystal_d": null,
-        "crystal_db": null,
-        "crystal_e": null,
-        "crystal_eb": null
+        "crystal_cb": "130036921499721",
+        "crystal_d": "75010690134786",
+        "crystal_db": "108690542768630",
+        "crystal_e": "79181328012420",
+        "crystal_eb": "84888583730512"
       },
       "variants": [
         "crystal_a",
@@ -177593,7 +177603,7 @@
             2.25,
             0.0
           ],
-          "meshId": null
+          "meshId": "88632203266408"
         }
       ],
       "collision": [
@@ -177626,20 +177636,20 @@
       "solid": false,
       "island": "crystal",
       "texture": "unique",
-      "modelAssetId": null,
-      "meshId": null,
+      "modelAssetId": "140163405813935",
+      "meshId": "75154850689296",
       "stale": false,
       "textures": {
-        "crystal_a": null,
-        "crystal_ab": null,
-        "crystal_b": null,
-        "crystal_bb": null,
+        "crystal_a": "94067195032560",
+        "crystal_ab": "95962804040219",
+        "crystal_b": "131973422111749",
+        "crystal_bb": "102798464836821",
         "crystal_c": null,
-        "crystal_cb": null,
-        "crystal_d": null,
-        "crystal_db": null,
-        "crystal_e": null,
-        "crystal_eb": null
+        "crystal_cb": "128063009641226",
+        "crystal_d": "76554959138039",
+        "crystal_db": "86529745990371",
+        "crystal_e": "89778162911160",
+        "crystal_eb": "105278638128198"
       },
       "variants": [
         "crystal_a",
@@ -177694,7 +177704,7 @@
             2.25,
             0.0
           ],
-          "meshId": null
+          "meshId": "75154850689296"
         }
       ],
       "collision": [
@@ -177727,20 +177737,20 @@
       "solid": false,
       "island": "crystal",
       "texture": "unique",
-      "modelAssetId": null,
-      "meshId": null,
+      "modelAssetId": "140163405813935",
+      "meshId": "136458410106723",
       "stale": false,
       "textures": {
-        "crystal_a": null,
+        "crystal_a": "102662623902360",
         "crystal_ab": null,
-        "crystal_b": null,
-        "crystal_bb": null,
+        "crystal_b": "88528340314900",
+        "crystal_bb": "135525597914313",
         "crystal_c": null,
-        "crystal_cb": null,
-        "crystal_d": null,
-        "crystal_db": null,
-        "crystal_e": null,
-        "crystal_eb": null
+        "crystal_cb": "77855918047847",
+        "crystal_d": "101168348438763",
+        "crystal_db": "82756002733946",
+        "crystal_e": "119566766452374",
+        "crystal_eb": "76992638570782"
       },
       "variants": [
         "crystal_a",
@@ -177795,7 +177805,7 @@
             2.0,
             0.0
           ],
-          "meshId": null
+          "meshId": "136458410106723"
         }
       ],
       "collision": [
@@ -177828,20 +177838,20 @@
       "solid": false,
       "island": "crystal",
       "texture": "unique",
-      "modelAssetId": null,
-      "meshId": null,
+      "modelAssetId": "140163405813935",
+      "meshId": "138278665830762",
       "stale": false,
       "textures": {
-        "crystal_a": null,
-        "crystal_ab": null,
-        "crystal_b": null,
-        "crystal_bb": null,
+        "crystal_a": "104540657055959",
+        "crystal_ab": "93459738689381",
+        "crystal_b": "122396503861930",
+        "crystal_bb": "83172558706119",
         "crystal_c": null,
-        "crystal_cb": null,
-        "crystal_d": null,
-        "crystal_db": null,
-        "crystal_e": null,
-        "crystal_eb": null
+        "crystal_cb": "73124219759477",
+        "crystal_d": "122190098094106",
+        "crystal_db": "97620811714234",
+        "crystal_e": "139705269270636",
+        "crystal_eb": "88604621701042"
       },
       "variants": [
         "crystal_a",
@@ -177896,7 +177906,7 @@
             2.25,
             0.0
           ],
-          "meshId": null
+          "meshId": "138278665830762"
         }
       ],
       "collision": [
@@ -177929,20 +177939,20 @@
       "solid": false,
       "island": "crystal",
       "texture": "unique",
-      "modelAssetId": null,
-      "meshId": null,
+      "modelAssetId": "140163405813935",
+      "meshId": "136472923536649",
       "stale": false,
       "textures": {
-        "crystal_a": null,
-        "crystal_ab": null,
-        "crystal_b": null,
-        "crystal_bb": null,
+        "crystal_a": "117685094451299",
+        "crystal_ab": "110827067780100",
+        "crystal_b": "99447301099325",
+        "crystal_bb": "137800859517137",
         "crystal_c": null,
-        "crystal_cb": null,
-        "crystal_d": null,
-        "crystal_db": null,
-        "crystal_e": null,
-        "crystal_eb": null
+        "crystal_cb": "101700300308626",
+        "crystal_d": "128942593740372",
+        "crystal_db": "116302161547693",
+        "crystal_e": "130655046913670",
+        "crystal_eb": "72820998981088"
       },
       "variants": [
         "crystal_a",
@@ -177997,7 +178007,7 @@
             2.25,
             0.0
           ],
-          "meshId": null
+          "meshId": "136472923536649"
         }
       ],
       "collision": [
@@ -178030,20 +178040,20 @@
       "solid": false,
       "island": "crystal",
       "texture": "unique",
-      "modelAssetId": null,
-      "meshId": null,
+      "modelAssetId": "140163405813935",
+      "meshId": "90959068436530",
       "stale": false,
       "textures": {
-        "crystal_a": null,
-        "crystal_ab": null,
+        "crystal_a": "102332803781113",
+        "crystal_ab": "102332803781113",
         "crystal_b": null,
-        "crystal_bb": null,
-        "crystal_c": null,
-        "crystal_cb": null,
-        "crystal_d": null,
-        "crystal_db": null,
-        "crystal_e": null,
-        "crystal_eb": null
+        "crystal_bb": "100045189034250",
+        "crystal_c": "93616686320055",
+        "crystal_cb": "93616686320055",
+        "crystal_d": "108648281643842",
+        "crystal_db": "108648281643842",
+        "crystal_e": "100865252103373",
+        "crystal_eb": "100865252103373"
       },
       "variants": [
         "crystal_a",
@@ -178098,7 +178108,7 @@
             2.0,
             0.0
           ],
-          "meshId": null
+          "meshId": "90959068436530"
         }
       ],
       "collision": [
@@ -178131,20 +178141,20 @@
       "solid": false,
       "island": "crystal",
       "texture": "unique",
-      "modelAssetId": null,
-      "meshId": null,
+      "modelAssetId": "140163405813935",
+      "meshId": "97231726003846",
       "stale": false,
       "textures": {
-        "crystal_a": null,
-        "crystal_ab": null,
+        "crystal_a": "94868016984262",
+        "crystal_ab": "94868016984262",
         "crystal_b": null,
-        "crystal_bb": null,
-        "crystal_c": null,
+        "crystal_bb": "86031933627690",
+        "crystal_c": "126586778648559",
         "crystal_cb": null,
-        "crystal_d": null,
-        "crystal_db": null,
+        "crystal_d": "86571349914760",
+        "crystal_db": "86571349914760",
         "crystal_e": null,
-        "crystal_eb": null
+        "crystal_eb": "71115098290421"
       },
       "variants": [
         "crystal_a",
@@ -178199,7 +178209,7 @@
             2.25,
             0.0
           ],
-          "meshId": null
+          "meshId": "97231726003846"
         }
       ],
       "collision": [
@@ -178232,20 +178242,20 @@
       "solid": false,
       "island": "crystal",
       "texture": "unique",
-      "modelAssetId": null,
-      "meshId": null,
+      "modelAssetId": "140163405813935",
+      "meshId": "136808230202014",
       "stale": false,
       "textures": {
-        "crystal_a": null,
-        "crystal_ab": null,
+        "crystal_a": "104045112294416",
+        "crystal_ab": "104045112294416",
         "crystal_b": null,
-        "crystal_bb": null,
-        "crystal_c": null,
+        "crystal_bb": "135635321166971",
+        "crystal_c": "100541224125054",
         "crystal_cb": null,
-        "crystal_d": null,
-        "crystal_db": null,
+        "crystal_d": "72166194285995",
+        "crystal_db": "72166194285995",
         "crystal_e": null,
-        "crystal_eb": null
+        "crystal_eb": "118728677426715"
       },
       "variants": [
         "crystal_a",
@@ -178300,7 +178310,7 @@
             2.25,
             0.0
           ],
-          "meshId": null
+          "meshId": "136808230202014"
         }
       ],
       "collision": [
@@ -178636,20 +178646,20 @@
       "solid": false,
       "island": "crystal",
       "texture": "unique",
-      "modelAssetId": null,
-      "meshId": null,
+      "modelAssetId": "140163405813935",
+      "meshId": "90959068436530",
       "stale": false,
       "textures": {
-        "crystal_a": null,
+        "crystal_a": "125864486860181",
         "crystal_ab": null,
-        "crystal_b": null,
+        "crystal_b": "116647781637891",
         "crystal_bb": null,
-        "crystal_c": null,
+        "crystal_c": "81659390653547",
         "crystal_cb": null,
         "crystal_d": null,
         "crystal_db": null,
         "crystal_e": null,
-        "crystal_eb": null
+        "crystal_eb": "134307121705463"
       },
       "variants": [
         "crystal_a",
@@ -178704,7 +178714,7 @@
             2.0,
             0.0
           ],
-          "meshId": null
+          "meshId": "90959068436530"
         }
       ],
       "collision": [
@@ -178737,20 +178747,20 @@
       "solid": false,
       "island": "crystal",
       "texture": "unique",
-      "modelAssetId": null,
-      "meshId": null,
+      "modelAssetId": "140163405813935",
+      "meshId": "91223567227511",
       "stale": false,
       "textures": {
-        "crystal_a": null,
+        "crystal_a": "132568787202936",
         "crystal_ab": null,
-        "crystal_b": null,
+        "crystal_b": "117952811472396",
         "crystal_bb": null,
-        "crystal_c": null,
+        "crystal_c": "101289653692433",
         "crystal_cb": null,
         "crystal_d": null,
         "crystal_db": null,
         "crystal_e": null,
-        "crystal_eb": null
+        "crystal_eb": "119635356709327"
       },
       "variants": [
         "crystal_a",
@@ -178805,7 +178815,7 @@
             2.25,
             0.0
           ],
-          "meshId": null
+          "meshId": "91223567227511"
         }
       ],
       "collision": [
@@ -178838,19 +178848,19 @@
       "solid": false,
       "island": "crystal",
       "texture": "unique",
-      "modelAssetId": null,
-      "meshId": null,
+      "modelAssetId": "140163405813935",
+      "meshId": "76678849057563",
       "stale": false,
       "textures": {
-        "crystal_a": null,
+        "crystal_a": "122350791230446",
         "crystal_ab": null,
-        "crystal_b": null,
+        "crystal_b": "130630125183493",
         "crystal_bb": null,
-        "crystal_c": null,
+        "crystal_c": "118949219756319",
         "crystal_cb": null,
         "crystal_d": null,
         "crystal_db": null,
-        "crystal_e": null,
+        "crystal_e": "117447444462256",
         "crystal_eb": null
       },
       "variants": [
@@ -178906,7 +178916,7 @@
             2.25,
             0.0
           ],
-          "meshId": null
+          "meshId": "76678849057563"
         }
       ],
       "collision": [
@@ -179241,17 +179251,17 @@
       "solid": true,
       "island": "crystal",
       "texture": "unique",
-      "modelAssetId": null,
-      "meshId": null,
+      "modelAssetId": "99232878406833",
+      "meshId": "94364060672692",
       "stale": false,
       "textures": {
-        "crystal_a": null,
+        "crystal_a": "73111291821212",
         "crystal_ab": null,
         "crystal_b": null,
         "crystal_bb": null,
         "crystal_c": null,
         "crystal_cb": null,
-        "crystal_d": null,
+        "crystal_d": "138114481457323",
         "crystal_db": null,
         "crystal_e": null,
         "crystal_eb": null
@@ -179309,7 +179319,7 @@
             3.0,
             0.0
           ],
-          "meshId": null
+          "meshId": "94364060672692"
         }
       ],
       "collision": [
@@ -179461,17 +179471,17 @@
       "solid": true,
       "island": "crystal",
       "texture": "unique",
-      "modelAssetId": null,
-      "meshId": null,
+      "modelAssetId": "99418883950467",
+      "meshId": "79100137817621",
       "stale": false,
       "textures": {
-        "crystal_a": null,
+        "crystal_a": "99696681413640",
         "crystal_ab": null,
         "crystal_b": null,
         "crystal_bb": null,
         "crystal_c": null,
         "crystal_cb": null,
-        "crystal_d": null,
+        "crystal_d": "77257687278236",
         "crystal_db": null,
         "crystal_e": null,
         "crystal_eb": null
@@ -179529,7 +179539,7 @@
             5.0,
             0.0
           ],
-          "meshId": null
+          "meshId": "79100137817621"
         }
       ],
       "collision": [
@@ -180026,14 +180036,14 @@
       "solid": false,
       "island": "crystal",
       "texture": "unique",
-      "modelAssetId": null,
-      "meshId": null,
+      "modelAssetId": "140163405813935",
+      "meshId": "130214702641574",
       "stale": false,
       "textures": {
-        "crystal_a": null,
+        "crystal_a": "116113104928399",
         "crystal_ab": null,
-        "crystal_b": null,
-        "crystal_bb": null,
+        "crystal_b": "106976515345064",
+        "crystal_bb": "106976515345064",
         "crystal_c": null,
         "crystal_cb": null,
         "crystal_d": null,
@@ -180094,7 +180104,7 @@
             16.0,
             0.0
           ],
-          "meshId": null
+          "meshId": "130214702641574"
         },
         {
           "name": "X_IceFall_A_Water",
@@ -180124,7 +180134,7 @@
             16.0,
             -0.75
           ],
-          "meshId": null
+          "meshId": "102479429166742"
         }
       ],
       "collision": [
@@ -180240,14 +180250,14 @@
       "solid": false,
       "island": "crystal",
       "texture": "unique",
-      "modelAssetId": null,
-      "meshId": null,
+      "modelAssetId": "140163405813935",
+      "meshId": "119268231590150",
       "stale": false,
       "textures": {
-        "crystal_a": null,
+        "crystal_a": "82871755358578",
         "crystal_ab": null,
-        "crystal_b": null,
-        "crystal_bb": null,
+        "crystal_b": "138017018131807",
+        "crystal_bb": "121127099166455",
         "crystal_c": null,
         "crystal_cb": null,
         "crystal_d": null,
@@ -180308,7 +180318,7 @@
             16.0,
             0.0
           ],
-          "meshId": null
+          "meshId": "119268231590150"
         },
         {
           "name": "X_IceFall_B_Water",
@@ -180338,7 +180348,7 @@
             16.0,
             -0.75
           ],
-          "meshId": null
+          "meshId": "78605610274486"
         }
       ],
       "collision": [
@@ -181083,17 +181093,17 @@
       "solid": false,
       "island": "crystal",
       "texture": "unique",
-      "modelAssetId": null,
-      "meshId": null,
+      "modelAssetId": "140163405813935",
+      "meshId": "118043512560695",
       "stale": false,
       "textures": {
-        "crystal_a": null,
-        "crystal_ab": null,
+        "crystal_a": "96364816883765",
+        "crystal_ab": "96364816883765",
         "crystal_b": null,
-        "crystal_bb": null,
-        "crystal_c": null,
+        "crystal_bb": "137706420313530",
+        "crystal_c": "88951878908945",
         "crystal_cb": null,
-        "crystal_d": null,
+        "crystal_d": "131792783636567",
         "crystal_db": null,
         "crystal_e": null,
         "crystal_eb": null
@@ -181151,7 +181161,7 @@
             2.0,
             0.0
           ],
-          "meshId": null
+          "meshId": "118043512560695"
         },
         {
           "name": "X_IcePool_CornerA_Water",
@@ -181181,7 +181191,7 @@
             2.5,
             2.0
           ],
-          "meshId": null
+          "meshId": "70764802442116"
         }
       ],
       "collision": [
@@ -181549,17 +181559,17 @@
       "solid": false,
       "island": "crystal",
       "texture": "unique",
-      "modelAssetId": null,
-      "meshId": null,
+      "modelAssetId": "140163405813935",
+      "meshId": "88883649685608",
       "stale": false,
       "textures": {
-        "crystal_a": null,
+        "crystal_a": "129780943414652",
         "crystal_ab": null,
         "crystal_b": null,
-        "crystal_bb": null,
-        "crystal_c": null,
+        "crystal_bb": "96644971943459",
+        "crystal_c": "72689258037808",
         "crystal_cb": null,
-        "crystal_d": null,
+        "crystal_d": "104298792586515",
         "crystal_db": null,
         "crystal_e": null,
         "crystal_eb": null
@@ -181617,7 +181627,7 @@
             2.0,
             0.0
           ],
-          "meshId": null
+          "meshId": "88883649685608"
         },
         {
           "name": "X_IcePool_EdgeA_Water",
@@ -181647,7 +181657,7 @@
             2.5,
             2.0
           ],
-          "meshId": null
+          "meshId": "118080236587949"
         }
       ],
       "collision": [
@@ -181870,12 +181880,12 @@
       "solid": true,
       "island": "crystal",
       "texture": "unique",
-      "modelAssetId": null,
-      "meshId": null,
+      "modelAssetId": "99232878406833",
+      "meshId": "112093576890811",
       "stale": false,
       "textures": {
-        "crystal_a": null,
-        "crystal_ab": null,
+        "crystal_a": "126722019417766",
+        "crystal_ab": "102798790608043",
         "crystal_b": null,
         "crystal_bb": null,
         "crystal_c": null,
@@ -181938,7 +181948,7 @@
             18.25,
             0.5
           ],
-          "meshId": null
+          "meshId": "112093576890811"
         },
         {
           "name": "X_IceSpire_L_A_Glow",
@@ -181968,7 +181978,7 @@
             14.0,
             -2.5
           ],
-          "meshId": null
+          "meshId": "95332933494615"
         }
       ],
       "collision": [
@@ -182024,11 +182034,11 @@
       "solid": true,
       "island": "crystal",
       "texture": "unique",
-      "modelAssetId": null,
-      "meshId": null,
+      "modelAssetId": "99232878406833",
+      "meshId": "129522861770613",
       "stale": false,
       "textures": {
-        "crystal_a": null,
+        "crystal_a": "81137766276672",
         "crystal_ab": null,
         "crystal_b": null,
         "crystal_bb": null,
@@ -182092,7 +182102,7 @@
             17.25,
             0.5
           ],
-          "meshId": null
+          "meshId": "129522861770613"
         },
         {
           "name": "X_IceSpire_L_B_Glow",
@@ -182122,7 +182132,7 @@
             13.25,
             -2.0
           ],
-          "meshId": null
+          "meshId": "107857131873483"
         }
       ],
       "collision": [
@@ -182343,16 +182353,16 @@
       "solid": false,
       "island": "crystal",
       "texture": "unique",
-      "modelAssetId": null,
-      "meshId": null,
+      "modelAssetId": "99232878406833",
+      "meshId": "130272667507352",
       "stale": false,
       "textures": {
-        "crystal_a": null,
-        "crystal_ab": null,
-        "crystal_b": null,
+        "crystal_a": "78107886998626",
+        "crystal_ab": "118836694284280",
+        "crystal_b": "134071385808992",
         "crystal_bb": null,
         "crystal_c": null,
-        "crystal_cb": null,
+        "crystal_cb": "107286803186969",
         "crystal_d": null,
         "crystal_db": null,
         "crystal_e": null,
@@ -182411,7 +182421,7 @@
             5.0,
             0.0
           ],
-          "meshId": null
+          "meshId": "130272667507352"
         }
       ],
       "collision": [
@@ -182466,12 +182476,12 @@
       "solid": false,
       "island": "crystal",
       "texture": "unique",
-      "modelAssetId": null,
-      "meshId": null,
+      "modelAssetId": "99232878406833",
+      "meshId": "124280184029923",
       "stale": false,
       "textures": {
-        "crystal_a": null,
-        "crystal_ab": null,
+        "crystal_a": "71197139468177",
+        "crystal_ab": "110546010489307",
         "crystal_b": null,
         "crystal_bb": null,
         "crystal_c": null,
@@ -182534,7 +182544,7 @@
             6.25,
             0.0
           ],
-          "meshId": null
+          "meshId": "124280184029923"
         }
       ],
       "collision": [
@@ -183285,8 +183295,8 @@
       "solid": true,
       "island": "crystal",
       "texture": "shared",
-      "modelAssetId": null,
-      "meshId": null,
+      "modelAssetId": "99232878406833",
+      "meshId": "103343590395405",
       "stale": false,
       "textures": null,
       "variants": [
@@ -183342,7 +183352,7 @@
             4.25,
             0.0
           ],
-          "meshId": null
+          "meshId": "103343590395405"
         }
       ],
       "collision": [
@@ -183573,17 +183583,17 @@
       "solid": true,
       "island": "crystal",
       "texture": "unique",
-      "modelAssetId": null,
-      "meshId": null,
+      "modelAssetId": "99418883950467",
+      "meshId": "138405765839978",
       "stale": false,
       "textures": {
-        "crystal_a": null,
+        "crystal_a": "113854316184606",
         "crystal_ab": null,
         "crystal_b": null,
         "crystal_bb": null,
         "crystal_c": null,
         "crystal_cb": null,
-        "crystal_d": null,
+        "crystal_d": "92767471018900",
         "crystal_db": null,
         "crystal_e": null,
         "crystal_eb": null
@@ -183641,7 +183651,7 @@
             15.0,
             0.0
           ],
-          "meshId": null
+          "meshId": "138405765839978"
         },
         {
           "name": "X_MirrorLakeRim_A_Water",
@@ -183671,7 +183681,7 @@
             2.0,
             0.25
           ],
-          "meshId": null
+          "meshId": "136539556369724"
         },
         {
           "name": "X_MirrorLakeRim_A_Glow",
@@ -183701,7 +183711,7 @@
             26.25,
             -1.5
           ],
-          "meshId": null
+          "meshId": "83533475322176"
         }
       ],
       "collision": [
@@ -184808,8 +184818,8 @@
       "solid": true,
       "island": "crystal",
       "texture": "shared",
-      "modelAssetId": null,
-      "meshId": null,
+      "modelAssetId": "99418883950467",
+      "meshId": "116265524053693",
       "stale": false,
       "textures": null,
       "variants": [
@@ -184865,7 +184875,7 @@
             13.5,
             0.0
           ],
-          "meshId": null
+          "meshId": "116265524053693"
         }
       ],
       "collision": [
@@ -185185,8 +185195,8 @@
       "solid": true,
       "island": "crystal",
       "texture": "shared",
-      "modelAssetId": null,
-      "meshId": null,
+      "modelAssetId": "99232878406833",
+      "meshId": "131164829816323",
       "stale": false,
       "textures": null,
       "variants": [
@@ -185242,7 +185252,7 @@
             17.75,
             0.0
           ],
-          "meshId": null
+          "meshId": "131164829816323"
         },
         {
           "name": "X_PrismPillar_A_Glow",
@@ -185272,7 +185282,7 @@
             31.25,
             0.0
           ],
-          "meshId": null
+          "meshId": "73445960337297"
         }
       ],
       "collision": [
@@ -185304,8 +185314,8 @@
       "solid": true,
       "island": "crystal",
       "texture": "shared",
-      "modelAssetId": null,
-      "meshId": null,
+      "modelAssetId": "99232878406833",
+      "meshId": "96785939001503",
       "stale": false,
       "textures": null,
       "variants": [
@@ -185361,7 +185371,7 @@
             12.75,
             0.0
           ],
-          "meshId": null
+          "meshId": "96785939001503"
         },
         {
           "name": "X_PrismPillar_B_Glow",
@@ -185391,7 +185401,7 @@
             21.25,
             0.0
           ],
-          "meshId": null
+          "meshId": "72263892834834"
         }
       ],
       "collision": [
@@ -185423,8 +185433,8 @@
       "solid": true,
       "island": "crystal",
       "texture": "shared",
-      "modelAssetId": null,
-      "meshId": null,
+      "modelAssetId": "99232878406833",
+      "meshId": "96795440200124",
       "stale": false,
       "textures": null,
       "variants": [
@@ -185480,7 +185490,7 @@
             15.75,
             0.0
           ],
-          "meshId": null
+          "meshId": "96795440200124"
         },
         {
           "name": "X_PrismPillar_C_Glow",
@@ -185510,7 +185520,7 @@
             27.25,
             0.0
           ],
-          "meshId": null
+          "meshId": "109420787518531"
         }
       ],
       "collision": [
@@ -185543,17 +185553,17 @@
       "solid": true,
       "island": "crystal",
       "texture": "unique",
-      "modelAssetId": null,
-      "meshId": null,
+      "modelAssetId": "99232878406833",
+      "meshId": "79818020581057",
       "stale": false,
       "textures": {
-        "crystal_a": null,
+        "crystal_a": "89810598051747",
         "crystal_ab": null,
         "crystal_b": null,
         "crystal_bb": null,
         "crystal_c": null,
         "crystal_cb": null,
-        "crystal_d": null,
+        "crystal_d": "131009939430508",
         "crystal_db": null,
         "crystal_e": null,
         "crystal_eb": null
@@ -185611,7 +185621,7 @@
             13.0,
             0.0
           ],
-          "meshId": null
+          "meshId": "79818020581057"
         },
         {
           "name": "X_QuarryCrane_A_Glow",
@@ -185641,7 +185651,7 @@
             26.25,
             0.25
           ],
-          "meshId": null
+          "meshId": "102324399437772"
         }
       ],
       "collision": [
@@ -186579,8 +186589,8 @@
       "solid": false,
       "island": "crystal",
       "texture": "shared",
-      "modelAssetId": null,
-      "meshId": null,
+      "modelAssetId": "140163405813935",
+      "meshId": "125031331635093",
       "stale": false,
       "textures": null,
       "variants": [
@@ -186636,7 +186646,7 @@
             3.5,
             -0.25
           ],
-          "meshId": null
+          "meshId": "125031331635093"
         }
       ],
       "collision": [
@@ -186703,8 +186713,8 @@
       "solid": false,
       "island": "crystal",
       "texture": "shared",
-      "modelAssetId": null,
-      "meshId": null,
+      "modelAssetId": "140163405813935",
+      "meshId": "85682060479088",
       "stale": false,
       "textures": null,
       "variants": [
@@ -186760,7 +186770,7 @@
             3.0,
             -0.25
           ],
-          "meshId": null
+          "meshId": "85682060479088"
         }
       ],
       "collision": [
@@ -186840,8 +186850,8 @@
       "solid": false,
       "island": "crystal",
       "texture": "shared",
-      "modelAssetId": null,
-      "meshId": null,
+      "modelAssetId": "99232878406833",
+      "meshId": "121294101144344",
       "stale": false,
       "textures": null,
       "variants": [
@@ -186897,7 +186907,7 @@
             2.0,
             0.0
           ],
-          "meshId": null
+          "meshId": "121294101144344"
         }
       ],
       "collision": [
@@ -187013,8 +187023,8 @@
       "solid": false,
       "island": "crystal",
       "texture": "shared",
-      "modelAssetId": null,
-      "meshId": null,
+      "modelAssetId": "99232878406833",
+      "meshId": "105603950267382",
       "stale": false,
       "textures": null,
       "variants": [
@@ -187070,7 +187080,7 @@
             2.5,
             0.0
           ],
-          "meshId": null
+          "meshId": "105603950267382"
         }
       ],
       "collision": [
@@ -187463,11 +187473,11 @@
       "solid": false,
       "island": "crystal",
       "texture": "unique",
-      "modelAssetId": null,
-      "meshId": null,
+      "modelAssetId": "140163405813935",
+      "meshId": "110333838787912",
       "stale": false,
       "textures": {
-        "crystal_a": null,
+        "crystal_a": "137263218493321",
         "crystal_ab": null,
         "crystal_b": null,
         "crystal_bb": null,
@@ -187475,7 +187485,7 @@
         "crystal_cb": null,
         "crystal_d": null,
         "crystal_db": null,
-        "crystal_e": null,
+        "crystal_e": "79402910723264",
         "crystal_eb": null
       },
       "variants": [
@@ -187531,7 +187541,7 @@
             5.5,
             0.0
           ],
-          "meshId": null
+          "meshId": "110333838787912"
         },
         {
           "name": "X_StarSparkle_B_Glow",
@@ -187561,7 +187571,7 @@
             8.25,
             0.0
           ],
-          "meshId": null
+          "meshId": "110704358224187"
         }
       ],
       "collision": [
@@ -187616,8 +187626,8 @@
       "solid": false,
       "island": "crystal",
       "texture": "shared",
-      "modelAssetId": null,
-      "meshId": null,
+      "modelAssetId": "140163405813935",
+      "meshId": "81789031724822",
       "stale": false,
       "textures": null,
       "variants": [
@@ -187673,7 +187683,7 @@
             5.75,
             0.0
           ],
-          "meshId": null
+          "meshId": "81789031724822"
         },
         {
           "name": "X_StarSparkle_C_Glow",
@@ -187703,7 +187713,7 @@
             7.75,
             0.0
           ],
-          "meshId": null
+          "meshId": "82592162840013"
         }
       ],
       "collision": [
