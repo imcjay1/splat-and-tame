@@ -1,0 +1,21 @@
+{
+  "voxelSize": 0.5,
+  "tileVoxels": 32,
+  "previewSize": 512,
+  "texelsPerVoxel": 4,
+  "ao": true,
+  "note": "voxelSize is studs per voxel for every kit asset (one block scale across the world). 0.5 puts a 14-stud tree at 28 voxels tall, inside the splat-voxel-creatures density rule of 24 to 35 voxels for a hero object, and keeps world voxels about 5x a Common creature's (terrain voxels must be bigger than any creature's). Change it here or with --voxel once docs/world_spec.md fixes the unit; builders written in voxels then scale with it, builders that use ctx.studs() keep their stud size.",
+  "budgets": {
+    "tile": 600,
+    "path": 900,
+    "cliff": 2500,
+    "foliage": 3000,
+    "rock": 2500,
+    "fence": 800,
+    "gate": 4000,
+    "building": 6000,
+    "prop": 2000,
+    "default": 3000,
+    "hardCap": 10000
+  }
+}

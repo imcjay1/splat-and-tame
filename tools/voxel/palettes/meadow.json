@@ -1,0 +1,18 @@
+{
+  "name": "meadow",
+  "extends": "base",
+  "note": "Puffmeadow. Ramps from assets/art-direction/style-sheet.md (island palettes) plus warm neutrals.",
+  "roles": {
+    "grass": "#7BC96F", "grass.shade": "#4FA24F", "grass.light": "#A9E59A",
+    "soil": "#8C6A55", "soil.shade": "#6B4B3A", "soil.light": "#A98468",
+    "stone": "#C2B8A6", "rock": "#9E9081", "rock.shade": "#7C6F63",
+    "path": "#E8CB8E", "path.shade": "#C9A66B",
+    "wood": "#B9824A", "bark": "#7A5233",
+    "leaf": "#56B95A", "leaf.shade": "#3D8F47", "leaf.light": "#8ED67A",
+    "leaf_alt": "#FFD166",
+    "roof": "#E0764A", "roof.shade": "#B95A38", "roof.light": "#FF9F6B",
+    "cloth": "#FFD166", "trim": "#FFF1D6",
+    "accent": "#7BC96F", "glow": "#FFE9A0",
+    "flower_a": "#FF9F6B", "flower_b": "#FFF1D6"
+  }
+}

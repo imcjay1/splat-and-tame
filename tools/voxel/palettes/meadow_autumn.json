@@ -1,0 +1,10 @@
+{
+  "name": "meadow_autumn",
+  "extends": "meadow",
+  "note": "Variant palette example: same meadow assets re-skinned for an autumn corner. Only the roles that change are listed.",
+  "roles": {
+    "grass": "#A8C76A", "grass.shade": "#7E9E48", "grass.light": "#C9DE8E",
+    "leaf": "#F0A04B", "leaf.shade": "#C9743A", "leaf.light": "#FFC877",
+    "leaf_alt": "#E0764A"
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "name": "base",
+  "note": "Neutral fallbacks. Every island palette extends this and overrides what it needs. Roles are the shared vocabulary builders paint with; any role can be suffixed .shade (about 20% darker, warmer) or .light (about 25% lighter) and the palette derives it unless it is given here.",
+  "jitter": 0.05,
+  "roles": {
+    "grass": "#7BC96F",
+    "soil": "#8C6A55",
+    "soil.shade": "#6B4B3A",
+    "stone": "#BDB3A3",
+    "rock": "#9C8F80",
+    "path": "#E3C690",
+    "wood": "#B07A45",
+    "bark": "#7A5233",
+    "leaf": "#4FB35A",
+    "leaf_alt": "#FFD166",
+    "roof": "#E0764A",
+    "cloth": "#FFD166",
+    "metal": "#7E8796",
+    "gold": "#FFC93C",
+    "trim": "#FFF1D6",
+    "accent": "#7BC96F",
+    "glow": "#FFE9A0",
+    "water": "#6EC8F0",
+    "snow": "#F4F8FF",
+    "flower_a": "#FF9F6B",
+    "flower_b": "#FFF1D6",
+    "window": "#3A4A6B",
+    "ink": "#2A2340"
+  },
+  "materials": {
+    "glow": {"material": "Neon"},
+    "water": {"material": "Glass", "transparency": 0.35}
+  }
+}
