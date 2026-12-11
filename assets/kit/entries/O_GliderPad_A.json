@@ -22,7 +22,6 @@
     "crystal",
     "storm",
     "candy_eb",
-    "crystal_a",
     "crystal_eb",
     "meadow_eb",
     "storm_a",
@@ -121,7 +120,6 @@
         "crystal": "#9AD8FF",
         "storm": "#3FE0D0",
         "candy_eb": "#C4FFEC",
-        "crystal_a": "#9AD8FF",
         "crystal_eb": "#C9E8FF",
         "meadow_eb": "#FFE18A",
         "storm_a": "#3FE0D0",
@@ -153,8 +151,7 @@
     "crystal": "33269929ed4b2637",
     "storm": "bc1d72c153cf19fa",
     "candy_eb": "d46a9c6c00e58c98",
-    "crystal_a": "ebced10166cae452",
-    "crystal_eb": "e62ad12cbd8d28a7",
+    "crystal_eb": "61f1afa67c06fd19",
     "meadow_eb": "5498a95e8d13c1c9",
     "storm_a": "1186a3a28f731de5",
     "storm_eb": "c0833141dec8402b"
@@ -168,16 +165,15 @@
     "texture:crystal": "assets/kit/textures/O_GliderPad_A__crystal.png",
     "texture:storm": "assets/kit/textures/O_GliderPad_A__storm.png",
     "texture:candy_eb": "assets/kit/textures/O_GliderPad_A__candy_eb.png",
-    "texture:crystal_a": "assets/kit/textures/O_GliderPad_A__crystal_a.png",
     "texture:crystal_eb": "assets/kit/textures/O_GliderPad_A__crystal_eb.png",
     "texture:meadow_eb": "assets/kit/textures/O_GliderPad_A__meadow_eb.png",
     "texture:storm_a": "assets/kit/textures/O_GliderPad_A__storm_a.png",
     "texture:storm_eb": "assets/kit/textures/O_GliderPad_A__storm_eb.png"
   },
   "timings": {
-    "build": 0.027,
-    "mesh": 0.036,
-    "bake": 0.796,
+    "build": 0.009,
+    "mesh": 0.011,
+    "bake": 0.182,
     "render": 0.0
   },
   "roblox": {

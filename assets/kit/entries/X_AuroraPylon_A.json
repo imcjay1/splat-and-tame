@@ -181,18 +181,18 @@
   "collisionMode": "kit",
   "collisionLimit": 12,
   "geometryHash": "5ddfc563f4263c2d",
-  "glbHash": "6fa71cb3d58b8efe",
+  "glbHash": "465a1ddec1cff0ea",
   "textureHash": {
-    "crystal_a": "706636561678f6e2",
-    "crystal_ab": "d66517631050c2b1",
-    "crystal_b": "a4717e2a1e7625f0",
-    "crystal_bb": "21e127b464a5bc7c",
-    "crystal_c": "ec46777d71a8f3e4",
-    "crystal_cb": "931424f6c3cf43e2",
-    "crystal_d": "4c98153845782b1f",
-    "crystal_db": "39bf2f5ebe19d0f7",
-    "crystal_e": "d86762734a3e4449",
-    "crystal_eb": "558f9c019c727846"
+    "crystal_a": "4c3f9387c3e321cb",
+    "crystal_ab": "57103a38e0a680ce",
+    "crystal_b": "5f4a36584abdbf4d",
+    "crystal_bb": "de89039259343ccf",
+    "crystal_c": "d0b996302cda40d2",
+    "crystal_cb": "2f08f5c7e79b715a",
+    "crystal_d": "a571aa45b396b9db",
+    "crystal_db": "58a676a4d3fb80d4",
+    "crystal_e": "f8d999718193052d",
+    "crystal_eb": "f2b018da81810ff2"
   },
   "spec": {},
   "sockets": null,
@@ -207,22 +207,12 @@
     "texture:crystal_d": "assets/kit/textures/X_AuroraPylon_A__crystal_d.png",
     "texture:crystal_db": "assets/kit/textures/X_AuroraPylon_A__crystal_db.png",
     "texture:crystal_e": "assets/kit/textures/X_AuroraPylon_A__crystal_e.png",
-    "texture:crystal_eb": "assets/kit/textures/X_AuroraPylon_A__crystal_eb.png",
-    "preview:crystal_a": "assets/kit/previews/X_AuroraPylon_A__crystal_a.png",
-    "preview:crystal_ab": "assets/kit/previews/X_AuroraPylon_A__crystal_ab.png",
-    "preview:crystal_b": "assets/kit/previews/X_AuroraPylon_A__crystal_b.png",
-    "preview:crystal_bb": "assets/kit/previews/X_AuroraPylon_A__crystal_bb.png",
-    "preview:crystal_c": "assets/kit/previews/X_AuroraPylon_A__crystal_c.png",
-    "preview:crystal_cb": "assets/kit/previews/X_AuroraPylon_A__crystal_cb.png",
-    "preview:crystal_d": "assets/kit/previews/X_AuroraPylon_A__crystal_d.png",
-    "preview:crystal_db": "assets/kit/previews/X_AuroraPylon_A__crystal_db.png",
-    "preview:crystal_e": "assets/kit/previews/X_AuroraPylon_A__crystal_e.png",
-    "preview:crystal_eb": "assets/kit/previews/X_AuroraPylon_A__crystal_eb.png"
+    "texture:crystal_eb": "assets/kit/textures/X_AuroraPylon_A__crystal_eb.png"
   },
   "timings": {
-    "build": 0.03,
-    "mesh": 0.04,
-    "bake": 0.574,
-    "render": 1.781
+    "build": 0.05,
+    "mesh": 0.038,
+    "bake": 0.524,
+    "render": 0.0
   }
 }

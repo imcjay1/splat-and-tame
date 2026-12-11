@@ -1,0 +1,192 @@
+{
+  "name": "X_IcePool_EdgeA",
+  "kitId": "X_IcePool_EdgeA",
+  "def": "tools/voxel/defs/crystal/X_IcePool.py",
+  "variant": "EdgeA",
+  "group": "crystal",
+  "category": "tile",
+  "example": false,
+  "tier": "S",
+  "texture": "unique",
+  "textureReason": "over budget with the area atlas",
+  "sharedTris": 642,
+  "tags": [
+    "terrain",
+    "water",
+    "tileable",
+    "crystal"
+  ],
+  "solid": false,
+  "island": "crystal",
+  "palettes": [
+    "crystal_a",
+    "crystal_ab",
+    "crystal_b",
+    "crystal_bb",
+    "crystal_c",
+    "crystal_cb",
+    "crystal_d",
+    "crystal_db",
+    "crystal_e",
+    "crystal_eb"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    32,
+    8,
+    32
+  ],
+  "span": 32,
+  "footprintStuds": [
+    16.0,
+    4.0,
+    16.0
+  ],
+  "meshSizeStuds": [
+    16.0,
+    4.0,
+    16.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -2.0,
+    -0.0
+  ],
+  "groundY": 4.0,
+  "closedSides": [
+    "+x",
+    "-x",
+    "+z",
+    "-z"
+  ],
+  "tris": 18,
+  "budget": 600,
+  "overBudget": false,
+  "voxelCount": 5760,
+  "roles": [
+    "ice",
+    "ice.light",
+    "ice.shade",
+    "snow",
+    "water"
+  ],
+  "atlas": {
+    "width": 512,
+    "height": 256,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "X_IcePool_EdgeA",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 16,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        16.0,
+        4.0,
+        16.0
+      ],
+      "centre": [
+        0.0,
+        2.0,
+        0.0
+      ],
+      "colour": null
+    },
+    {
+      "name": "X_IcePool_EdgeA_Water",
+      "material": "Glass",
+      "textured": false,
+      "tris": 2,
+      "transparency": 0.35,
+      "role": "water",
+      "size": [
+        16.0,
+        0.0,
+        12.0
+      ],
+      "centre": [
+        0.0,
+        2.5,
+        2.0
+      ],
+      "colour": {
+        "crystal_a": "#4FC3EE",
+        "crystal_ab": "#4FC3EE",
+        "crystal_b": "#4FC3EE",
+        "crystal_bb": "#4FC3EE",
+        "crystal_c": "#4FC3EE",
+        "crystal_cb": "#4FC3EE",
+        "crystal_d": "#4FC3EE",
+        "crystal_db": "#4FC3EE",
+        "crystal_e": "#4FC3EE",
+        "crystal_eb": "#4FC3EE"
+      }
+    }
+  ],
+  "collision": [
+    {
+      "c": [
+        0.0,
+        1.5,
+        0.0
+      ],
+      "s": [
+        16.0,
+        3.0,
+        16.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        3.5,
+        -6.5
+      ],
+      "s": [
+        16.0,
+        1.0,
+        3.0
+      ]
+    }
+  ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
+  "geometryHash": "da967c91d6b63606",
+  "glbHash": "b18c986c55f30a5b",
+  "textureHash": {
+    "crystal_a": "7828039a33c8469f",
+    "crystal_ab": "7828039a33c8469f",
+    "crystal_b": "af2cb274ee397ff1",
+    "crystal_bb": "af2cb274ee397ff1",
+    "crystal_c": "1982b859bf8c2adc",
+    "crystal_cb": "1982b859bf8c2adc",
+    "crystal_d": "2e99658e404b9320",
+    "crystal_db": "2e99658e404b9320",
+    "crystal_e": "ccaa33a3cfcae56f",
+    "crystal_eb": "ccaa33a3cfcae56f"
+  },
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/X_IcePool_EdgeA.glb",
+    "texture:crystal_a": "assets/kit/textures/X_IcePool_EdgeA__crystal_a.png",
+    "texture:crystal_ab": "assets/kit/textures/X_IcePool_EdgeA__crystal_ab.png",
+    "texture:crystal_b": "assets/kit/textures/X_IcePool_EdgeA__crystal_b.png",
+    "texture:crystal_bb": "assets/kit/textures/X_IcePool_EdgeA__crystal_bb.png",
+    "texture:crystal_c": "assets/kit/textures/X_IcePool_EdgeA__crystal_c.png",
+    "texture:crystal_cb": "assets/kit/textures/X_IcePool_EdgeA__crystal_cb.png",
+    "texture:crystal_d": "assets/kit/textures/X_IcePool_EdgeA__crystal_d.png",
+    "texture:crystal_db": "assets/kit/textures/X_IcePool_EdgeA__crystal_db.png",
+    "texture:crystal_e": "assets/kit/textures/X_IcePool_EdgeA__crystal_e.png",
+    "texture:crystal_eb": "assets/kit/textures/X_IcePool_EdgeA__crystal_eb.png"
+  },
+  "timings": {
+    "build": 0.001,
+    "mesh": 0.004,
+    "bake": 0.028,
+    "render": 0.041
+  }
+}

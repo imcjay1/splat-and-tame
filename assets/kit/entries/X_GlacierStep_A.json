@@ -263,18 +263,18 @@
   "collisionMode": "kit",
   "collisionLimit": 12,
   "geometryHash": "543e339cd656b2c0",
-  "glbHash": "51b80968fa51a9c9",
+  "glbHash": "ec5c1a7b48a9be6a",
   "textureHash": {
-    "crystal_a": "605b99da2ec0ad3a",
-    "crystal_ab": "605b99da2ec0ad3a",
-    "crystal_b": "dec9f96cf863f9b6",
-    "crystal_bb": "dec9f96cf863f9b6",
-    "crystal_c": "b00d47efc5eb4b32",
-    "crystal_cb": "b00d47efc5eb4b32",
-    "crystal_d": "5026c7bad5f444d3",
-    "crystal_db": "5026c7bad5f444d3",
-    "crystal_e": "cf87516c700014ce",
-    "crystal_eb": "cf87516c700014ce"
+    "crystal_a": "40b463bc8875ac39",
+    "crystal_ab": "40b463bc8875ac39",
+    "crystal_b": "7784e55e37a0af4b",
+    "crystal_bb": "7784e55e37a0af4b",
+    "crystal_c": "8476fa1b3c8c4a20",
+    "crystal_cb": "8476fa1b3c8c4a20",
+    "crystal_d": "00f49520688f5d0e",
+    "crystal_db": "00f49520688f5d0e",
+    "crystal_e": "02947326b0f831ca",
+    "crystal_eb": "02947326b0f831ca"
   },
   "spec": {},
   "sockets": null,
@@ -289,23 +289,13 @@
     "texture:crystal_d": "assets/kit/textures/X_GlacierStep_A__crystal_d.png",
     "texture:crystal_db": "assets/kit/textures/X_GlacierStep_A__crystal_db.png",
     "texture:crystal_e": "assets/kit/textures/X_GlacierStep_A__crystal_e.png",
-    "texture:crystal_eb": "assets/kit/textures/X_GlacierStep_A__crystal_eb.png",
-    "preview:crystal_a": "assets/kit/previews/X_GlacierStep_A__crystal_a.png",
-    "preview:crystal_ab": "assets/kit/previews/X_GlacierStep_A__crystal_ab.png",
-    "preview:crystal_b": "assets/kit/previews/X_GlacierStep_A__crystal_b.png",
-    "preview:crystal_bb": "assets/kit/previews/X_GlacierStep_A__crystal_bb.png",
-    "preview:crystal_c": "assets/kit/previews/X_GlacierStep_A__crystal_c.png",
-    "preview:crystal_cb": "assets/kit/previews/X_GlacierStep_A__crystal_cb.png",
-    "preview:crystal_d": "assets/kit/previews/X_GlacierStep_A__crystal_d.png",
-    "preview:crystal_db": "assets/kit/previews/X_GlacierStep_A__crystal_db.png",
-    "preview:crystal_e": "assets/kit/previews/X_GlacierStep_A__crystal_e.png",
-    "preview:crystal_eb": "assets/kit/previews/X_GlacierStep_A__crystal_eb.png"
+    "texture:crystal_eb": "assets/kit/textures/X_GlacierStep_A__crystal_eb.png"
   },
   "timings": {
-    "build": 0.024,
-    "mesh": 0.06,
-    "bake": 0.471,
-    "render": 2.044
+    "build": 0.028,
+    "mesh": 0.075,
+    "bake": 0.511,
+    "render": 0.0
   },
   "roblox": {
     "model": null,

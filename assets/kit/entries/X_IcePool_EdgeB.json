@@ -1,0 +1,228 @@
+{
+  "name": "X_IcePool_EdgeB",
+  "kitId": "X_IcePool_EdgeB",
+  "def": "tools/voxel/defs/crystal/X_IcePool.py",
+  "variant": "EdgeB",
+  "group": "crystal",
+  "category": "tile",
+  "example": false,
+  "tier": "S",
+  "texture": "unique",
+  "textureReason": "over budget with the area atlas",
+  "sharedTris": 616,
+  "tags": [
+    "terrain",
+    "water",
+    "tileable",
+    "crystal"
+  ],
+  "solid": false,
+  "island": "crystal",
+  "palettes": [
+    "crystal_a",
+    "crystal_ab",
+    "crystal_b",
+    "crystal_bb",
+    "crystal_c",
+    "crystal_cb",
+    "crystal_d",
+    "crystal_db",
+    "crystal_e",
+    "crystal_eb"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    32,
+    8,
+    32
+  ],
+  "span": 32,
+  "footprintStuds": [
+    16.0,
+    4.0,
+    16.0
+  ],
+  "meshSizeStuds": [
+    16.0,
+    4.0,
+    16.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -2.0,
+    -0.0
+  ],
+  "groundY": 4.0,
+  "closedSides": [
+    "+x",
+    "-x",
+    "+z",
+    "-z"
+  ],
+  "tris": 60,
+  "budget": 600,
+  "overBudget": false,
+  "voxelCount": 5784,
+  "roles": [
+    "ice",
+    "ice.light",
+    "ice.shade",
+    "snow",
+    "water"
+  ],
+  "atlas": {
+    "width": 256,
+    "height": 256,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "X_IcePool_EdgeB",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 58,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        16.0,
+        4.0,
+        16.0
+      ],
+      "centre": [
+        0.0,
+        2.0,
+        0.0
+      ],
+      "colour": null
+    },
+    {
+      "name": "X_IcePool_EdgeB_Water",
+      "material": "Glass",
+      "textured": false,
+      "tris": 2,
+      "transparency": 0.35,
+      "role": "water",
+      "size": [
+        16.0,
+        0.0,
+        12.0
+      ],
+      "centre": [
+        0.0,
+        2.5,
+        2.0
+      ],
+      "colour": {
+        "crystal_a": "#4FC3EE",
+        "crystal_ab": "#4FC3EE",
+        "crystal_b": "#4FC3EE",
+        "crystal_bb": "#4FC3EE",
+        "crystal_c": "#4FC3EE",
+        "crystal_cb": "#4FC3EE",
+        "crystal_d": "#4FC3EE",
+        "crystal_db": "#4FC3EE",
+        "crystal_e": "#4FC3EE",
+        "crystal_eb": "#4FC3EE"
+      }
+    }
+  ],
+  "collision": [
+    {
+      "c": [
+        0.0,
+        1.5,
+        0.0
+      ],
+      "s": [
+        16.0,
+        3.0,
+        16.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        3.5,
+        -6.5
+      ],
+      "s": [
+        16.0,
+        1.0,
+        3.0
+      ]
+    },
+    {
+      "c": [
+        -4.5,
+        3.5,
+        -4.5
+      ],
+      "s": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        0.5,
+        3.5,
+        -4.5
+      ],
+      "s": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        5.5,
+        3.5,
+        -4.5
+      ],
+      "s": [
+        3.0,
+        1.0,
+        1.0
+      ]
+    }
+  ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
+  "geometryHash": "90dbd8d783f5bd9e",
+  "glbHash": "b4a85033902a5db9",
+  "textureHash": {
+    "crystal_a": "466d80f5f9c2d78b",
+    "crystal_ab": "466d80f5f9c2d78b",
+    "crystal_b": "5f7520ba8064b95e",
+    "crystal_bb": "5f7520ba8064b95e",
+    "crystal_c": "4adbfc38cf4380b0",
+    "crystal_cb": "4adbfc38cf4380b0",
+    "crystal_d": "34fba886a8c1c905",
+    "crystal_db": "34fba886a8c1c905",
+    "crystal_e": "9140f0090a45d183",
+    "crystal_eb": "9140f0090a45d183"
+  },
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/X_IcePool_EdgeB.glb",
+    "texture:crystal_a": "assets/kit/textures/X_IcePool_EdgeB__crystal_a.png",
+    "texture:crystal_ab": "assets/kit/textures/X_IcePool_EdgeB__crystal_ab.png",
+    "texture:crystal_b": "assets/kit/textures/X_IcePool_EdgeB__crystal_b.png",
+    "texture:crystal_bb": "assets/kit/textures/X_IcePool_EdgeB__crystal_bb.png",
+    "texture:crystal_c": "assets/kit/textures/X_IcePool_EdgeB__crystal_c.png",
+    "texture:crystal_cb": "assets/kit/textures/X_IcePool_EdgeB__crystal_cb.png",
+    "texture:crystal_d": "assets/kit/textures/X_IcePool_EdgeB__crystal_d.png",
+    "texture:crystal_db": "assets/kit/textures/X_IcePool_EdgeB__crystal_db.png",
+    "texture:crystal_e": "assets/kit/textures/X_IcePool_EdgeB__crystal_e.png",
+    "texture:crystal_eb": "assets/kit/textures/X_IcePool_EdgeB__crystal_eb.png"
+  },
+  "timings": {
+    "build": 0.002,
+    "mesh": 0.005,
+    "bake": 0.044,
+    "render": 0.066
+  }
+}

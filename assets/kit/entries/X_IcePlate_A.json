@@ -60,10 +60,10 @@
   "roles": [
     "grass",
     "grass.light",
+    "ice.shade",
     "leaf_alt",
     "leaf_alt.light",
-    "stone.shade",
-    "wood"
+    "stone.shade"
   ],
   "atlas": {
     "width": 512,
@@ -108,18 +108,18 @@
   "collisionMode": "kit",
   "collisionLimit": 12,
   "geometryHash": "9440cba472bad7be",
-  "glbHash": "7d4afd170cb98e69",
+  "glbHash": "1b31605960b8c9f1",
   "textureHash": {
-    "crystal_a": "b505e6384e5ecb7d",
-    "crystal_ab": "5087fdf1dba90c5f",
-    "crystal_b": "7badb4f60ff104cf",
-    "crystal_bb": "be630d34a82dd7f0",
-    "crystal_c": "d426b1a2778729bb",
-    "crystal_cb": "f2dd4eb457bb370f",
-    "crystal_d": "300cd367fcd126e1",
-    "crystal_db": "0d7dedefb375dcf3",
-    "crystal_e": "44daf3270fc8c3a6",
-    "crystal_eb": "d1729c784200a978"
+    "crystal_a": "e5260e4af1915fd5",
+    "crystal_ab": "5078b4a730b80c4b",
+    "crystal_b": "80e9ff74ecac0ff0",
+    "crystal_bb": "a0d0fd64e93586e3",
+    "crystal_c": "71ffdd61f4c7481b",
+    "crystal_cb": "5a41e817accd814f",
+    "crystal_d": "c69440217770ae86",
+    "crystal_db": "d983040129c4e1e9",
+    "crystal_e": "5ea63d841f3ba0dc",
+    "crystal_eb": "b904b000e8dc8c15"
   },
   "spec": {},
   "sockets": null,
@@ -134,23 +134,13 @@
     "texture:crystal_d": "assets/kit/textures/X_IcePlate_A__crystal_d.png",
     "texture:crystal_db": "assets/kit/textures/X_IcePlate_A__crystal_db.png",
     "texture:crystal_e": "assets/kit/textures/X_IcePlate_A__crystal_e.png",
-    "texture:crystal_eb": "assets/kit/textures/X_IcePlate_A__crystal_eb.png",
-    "preview:crystal_a": "assets/kit/previews/X_IcePlate_A__crystal_a.png",
-    "preview:crystal_ab": "assets/kit/previews/X_IcePlate_A__crystal_ab.png",
-    "preview:crystal_b": "assets/kit/previews/X_IcePlate_A__crystal_b.png",
-    "preview:crystal_bb": "assets/kit/previews/X_IcePlate_A__crystal_bb.png",
-    "preview:crystal_c": "assets/kit/previews/X_IcePlate_A__crystal_c.png",
-    "preview:crystal_cb": "assets/kit/previews/X_IcePlate_A__crystal_cb.png",
-    "preview:crystal_d": "assets/kit/previews/X_IcePlate_A__crystal_d.png",
-    "preview:crystal_db": "assets/kit/previews/X_IcePlate_A__crystal_db.png",
-    "preview:crystal_e": "assets/kit/previews/X_IcePlate_A__crystal_e.png",
-    "preview:crystal_eb": "assets/kit/previews/X_IcePlate_A__crystal_eb.png"
+    "texture:crystal_eb": "assets/kit/textures/X_IcePlate_A__crystal_eb.png"
   },
   "timings": {
     "build": 0.003,
     "mesh": 0.003,
     "bake": 0.095,
-    "render": 1.357
+    "render": 0.0
   },
   "roblox": {
     "model": null,

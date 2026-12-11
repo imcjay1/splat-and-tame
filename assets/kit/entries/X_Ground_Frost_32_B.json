@@ -9,7 +9,7 @@
   "tier": "S",
   "texture": "unique",
   "textureReason": "over budget with the area atlas",
-  "sharedTris": 2922,
+  "sharedTris": 2534,
   "tags": [
     "terrain",
     "ground",
@@ -65,10 +65,10 @@
   "voxelCount": 32776,
   "roles": [
     "cloth2",
+    "cloth2.shade",
     "glass.light",
     "grass",
     "grass.light",
-    "leaf.light",
     "snow",
     "soil"
   ],
@@ -115,18 +115,18 @@
   "collisionMode": "kit",
   "collisionLimit": 12,
   "geometryHash": "c61933919e92a99e",
-  "glbHash": "5d7026bf0f808a1c",
+  "glbHash": "ef2f1f004b134a93",
   "textureHash": {
-    "crystal_a": "66e57d34340a49e1",
-    "crystal_ab": "88c99e3ce6ae61a7",
-    "crystal_b": "d3cad600f9c71c80",
-    "crystal_bb": "422931d776ca7fa7",
-    "crystal_c": "bd3cc5aa075d418c",
-    "crystal_cb": "740d2a0206beed6d",
-    "crystal_d": "d4acd805dcf9ccc3",
-    "crystal_db": "b511e18e1336050c",
-    "crystal_e": "790194bc6bff9dde",
-    "crystal_eb": "5ac16dd581dc7815"
+    "crystal_a": "20fa6c881294ab0f",
+    "crystal_ab": "bfb30492996fea32",
+    "crystal_b": "cbd0f9021ae1a007",
+    "crystal_bb": "d944e8c8089b075f",
+    "crystal_c": "6f95c5c518dbd9eb",
+    "crystal_cb": "eb879eba4fa51194",
+    "crystal_d": "13b79ce2326e5e0b",
+    "crystal_db": "60edeb83bdad0942",
+    "crystal_e": "e4cec07977e63b73",
+    "crystal_eb": "5394a5b5270848cc"
   },
   "spec": {},
   "sockets": null,
@@ -141,22 +141,12 @@
     "texture:crystal_d": "assets/kit/textures/X_Ground_Frost_32_B__crystal_d.png",
     "texture:crystal_db": "assets/kit/textures/X_Ground_Frost_32_B__crystal_db.png",
     "texture:crystal_e": "assets/kit/textures/X_Ground_Frost_32_B__crystal_e.png",
-    "texture:crystal_eb": "assets/kit/textures/X_Ground_Frost_32_B__crystal_eb.png",
-    "preview:crystal_a": "assets/kit/previews/X_Ground_Frost_32_B__crystal_a.png",
-    "preview:crystal_ab": "assets/kit/previews/X_Ground_Frost_32_B__crystal_ab.png",
-    "preview:crystal_b": "assets/kit/previews/X_Ground_Frost_32_B__crystal_b.png",
-    "preview:crystal_bb": "assets/kit/previews/X_Ground_Frost_32_B__crystal_bb.png",
-    "preview:crystal_c": "assets/kit/previews/X_Ground_Frost_32_B__crystal_c.png",
-    "preview:crystal_cb": "assets/kit/previews/X_Ground_Frost_32_B__crystal_cb.png",
-    "preview:crystal_d": "assets/kit/previews/X_Ground_Frost_32_B__crystal_d.png",
-    "preview:crystal_db": "assets/kit/previews/X_Ground_Frost_32_B__crystal_db.png",
-    "preview:crystal_e": "assets/kit/previews/X_Ground_Frost_32_B__crystal_e.png",
-    "preview:crystal_eb": "assets/kit/previews/X_Ground_Frost_32_B__crystal_eb.png"
+    "texture:crystal_eb": "assets/kit/textures/X_Ground_Frost_32_B__crystal_eb.png"
   },
   "timings": {
-    "build": 0.005,
-    "mesh": 0.013,
-    "bake": 0.123,
-    "render": 1.318
+    "build": 0.004,
+    "mesh": 0.01,
+    "bake": 0.132,
+    "render": 0.14
   }
 }
