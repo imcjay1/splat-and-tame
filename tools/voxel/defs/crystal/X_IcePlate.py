@@ -32,7 +32,7 @@ def build(g, ctx):
             x, z = i * cell, j * cell
             k = ids[i, j]
             if gap[i, j]:
-                g.box(x, 0, z, x + cell, 2, z + cell, "leaf.shade" if roles[0] == "leaf" else "wood")
+                g.box(x, 0, z, x + cell, 2, z + cell, "ice.shade")
                 if ctx.params["glow"] and (i + j) % 3 == 0:
                     g.box(x, 2, z, x + 1, 3, z + 1, "glow")
             else:

@@ -1,8 +1,8 @@
-# Glassreach layouts (v2)
+# Glassreach layouts (v3)
 
 Built with the island composer: `python3 tools/voxel/compose/cli.py Crystal` writes `Crystal_01.json` to `Crystal_20.json` and `_island.json`, then runs `validate_layout.py`. The island module is `tools/voxel/compose/islands/crystal.py` (parameters, 20 recipes, massif recipe). `_stages.json` is kept in step with `src/Shared/Config/Stages.luau`.
 
-Review sheet: `python3 tools/voxel/compose/cli.py Crystal --review assets/world/layouts/Crystal/_review_v2.png` (needs built meshes and baked crystal palettes: `python3 tools/voxel/build.py --all`).
+Review sheet: `python3 tools/voxel/compose/cli.py Crystal --review assets/world/layouts/Crystal/_review_v3.png` (needs built meshes and baked crystal palettes: `python3 tools/voxel/build.py --all`).
 
 ## Terrain idea per stage
 
@@ -11,12 +11,12 @@ Review sheet: `python3 tools/voxel/compose/cli.py Crystal --review assets/world/
 | 01 Frostgate Landing | ice runway, +8 bluff with steps, lagoon, outpost | X_PrismArch_A |
 | 02 Icicle Terrace | three terraces (+8, +12) with icicle lips | X_IceSpire_L_A |
 | 03 Snowdrift Steps | snow hills (+8, +12), sledges | X_IceSpire_L_B |
-| 04 Glint Pools | four glint pools in ice rims | X_AuroraPylon_A |
+| 04 Glint Pools | four sunken ice pools (X_IcePool) in ice rims | X_AuroraPylon_A |
 | 05 Shard Gardens | lilac garden terrace (+8) with outpost, crystal clusters | X_Crystal_XL_A |
 | 06 Frozen Falls | frozen fall off the massif into a lagoon | X_FrozenFallWall_A |
 | 07 Geode Hollows | lilac hollow, geode splits, flock nest | X_CathedralSpire_B |
 | 08 Prism Bridges | two +8 plateaus of pillars | X_PrismPillar_A |
-| 09 Aurora Flats | one ice sheet, aurora pylons, bounce pads | X_AuroraPylon_B |
+| 09 Aurora Flats | violet ice sheet, sunken mirror pool north, +8 lilac dais south, pylons, bounce pads | X_AuroraPylon_B |
 | 10 Glass Grove | glass-tree grove, outpost, Alpha ring | X_GlassTree_L_A |
 | 11 Lilac Ice Fields | lilac fields, cracked-ice bluff (+8) | X_CathedralSpire_A |
 | 12 Echo Canyon | two +8 shelves wall the path, cavern arch | X_CavernArch_A |

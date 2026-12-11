@@ -361,7 +361,7 @@
    "class": "ground"
   },
   {
-   "kit": "T_Water_Pool_Corner_A",
+   "kit": "X_IcePool_CornerA",
    "p": [
     24.0,
     -4.0,
@@ -373,7 +373,7 @@
    "water": true
   },
   {
-   "kit": "T_Water_Pool_Corner_A",
+   "kit": "X_IcePool_CornerA",
    "p": [
     24.0,
     -4.0,
@@ -452,7 +452,7 @@
    "class": "ground"
   },
   {
-   "kit": "T_Water_Pool_Corner_A",
+   "kit": "X_IcePool_CornerA",
    "p": [
     40.0,
     -4.0,
@@ -464,7 +464,7 @@
    "water": true
   },
   {
-   "kit": "T_Water_Pool_Corner_A",
+   "kit": "X_IcePool_CornerA",
    "p": [
     40.0,
     -4.0,
@@ -1276,18 +1276,6 @@
    "role": "eggAltar"
   },
   {
-   "kit": "O_GliderPad_A",
-   "p": [
-    22.0,
-    0.0,
-    52.0
-   ],
-   "yaw": 0,
-   "solid": false,
-   "class": "func",
-   "role": "gliderPad"
-  },
-  {
    "kit": "X_CrystalBush_A",
    "p": [
     33.0,
@@ -1343,59 +1331,103 @@
    "class": "L"
   },
   {
+   "kit": "X_Crystal_S_B",
+   "p": [
+    -14.0,
+    0.0,
+    -14.0
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "L"
+  },
+  {
+   "kit": "X_Crystal_S_B",
+   "p": [
+    -32.0,
+    0.0,
+    14.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "L"
+  },
+  {
+   "kit": "X_Crystal_S_A",
+   "p": [
+    -32.0,
+    0.0,
+    -14.0
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "L"
+  },
+  {
+   "kit": "X_Crystal_S_A",
+   "p": [
+    36.0,
+    8.0,
+    -23.0
+   ],
+   "yaw": 0,
+   "solid": true,
+   "class": "L"
+  },
+  {
+   "kit": "X_Crystal_S_A",
+   "p": [
+    23.0,
+    8.0,
+    -47.0
+   ],
+   "yaw": 270,
+   "solid": true,
+   "class": "L"
+  },
+  {
+   "kit": "X_Crystal_S_B",
+   "p": [
+    -4.0,
+    0.0,
+    -46.0
+   ],
+   "yaw": 180,
+   "solid": true,
+   "class": "L"
+  },
+  {
+   "kit": "X_Crystal_S_B",
+   "p": [
+    1.0,
+    0.0,
+    -35.0
+   ],
+   "yaw": 0,
+   "solid": true,
+   "class": "L"
+  },
+  {
    "kit": "X_CrystalBush_A",
    "p": [
     47.0,
     0.0,
     9.0
    ],
+   "yaw": 270,
+   "solid": false,
+   "class": "M"
+  },
+  {
+   "kit": "X_Crystal_S_A",
+   "p": [
+    11.0,
+    0.0,
+    -13.0
+   ],
    "yaw": 90,
    "solid": false,
-   "class": "M"
-  },
-  {
-   "kit": "X_CrystalBush_A",
-   "p": [
-    5.0,
-    0.0,
-    -19.0
-   ],
-   "yaw": 180,
-   "solid": false,
-   "class": "M"
-  },
-  {
-   "kit": "X_CrystalBush_A",
-   "p": [
-    7.0,
-    0.0,
-    -47.0
-   ],
-   "yaw": 270,
-   "solid": false,
-   "class": "M"
-  },
-  {
-   "kit": "X_CrystalBush_A",
-   "p": [
-    25.0,
-    0.0,
-    -7.0
-   ],
-   "yaw": 270,
-   "solid": false,
-   "class": "M"
-  },
-  {
-   "kit": "X_CrystalBush_A",
-   "p": [
-    49.0,
-    0.0,
-    55.0
-   ],
-   "yaw": 0,
-   "solid": false,
-   "class": "M"
+   "class": "L"
   }
  ],
  "collisionSlabs": [
@@ -1756,14 +1788,6 @@
     -40
    ],
    "yaw": 90
-  },
-  "gliderPad": {
-   "p": [
-    22,
-    0,
-    52
-   ],
-   "yaw": 0
   },
   "fallBarriers": [
    {
