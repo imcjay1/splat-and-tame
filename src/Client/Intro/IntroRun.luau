@@ -1,8 +1,11 @@
 --!strict
 -- Controller for the loading screen and title intro (Roblox runtime). Intro.client starts it as early as it can.
--- Flow: build the screen -> preload real assets while tips rotate -> the player's data arrives (ClientState) or the
--- 8 s timeout passes -> "Tap to play" -> whoosh, logo slides up, iris closes on the sky -> IntroSignal fires.
--- Skip rules (IntroModel.mode): skipCinematics or a rejoin in the same server fades out fast; reducedMotion crossfades.
+-- Flow: build the title screen underneath -> the Kaizen Games studio intro plays over it while the real assets preload
+-- (its tiles break away to reveal the title) -> the title shows the remaining progress while tips rotate -> the player's
+-- data arrives (ClientState) or the 8 s timeout passes -> "Tap to play" -> whoosh, logo slides up, iris closes on the sky
+-- -> IntroSignal fires (unchanged: active -> revealing -> done).
+-- Skip rules (IntroModel.mode): a rejoin in the same server skips the Kaizen intro and fades out fast; skipCinematics
+-- (known once the data arrives) cuts it short; reducedMotion shows the finished logo still, then crossfades.
 
 local GuiService = game:GetService("GuiService")
 local Players = game:GetService("Players")
@@ -16,6 +19,8 @@ local IntroCopy = require(script.Parent.IntroCopy)
 local IntroLoader = require(script.Parent.IntroLoader)
 local IntroModel = require(script.Parent.IntroModel)
 local IntroSignal = require(script.Parent.IntroSignal)
+local KaizenIntro = require(script.Parent.KaizenIntro)
+local KaizenModel = require(script.Parent.KaizenModel)
 local IntroView = require(script.Parent.IntroView)
 
 local IntroRun = {}
@@ -65,7 +70,30 @@ function IntroRun.start()
 	local conn: RBXScriptConnection? = nil
 
 	view.setTip(IntroCopy.tips[IntroModel.currentTip(tips)], true)
-	view.playIn()
+
+	-- The Kaizen Games intro covers the title screen; its tiles break away to show it, and that is when the title's own
+	-- pop-in starts. A rejoin skips it. The prompt waits until it is gone.
+	local kaizenDone = false
+	local kaizen: KaizenIntro.Handle? = nil
+	local plan = KaizenModel.plan(IntroModel.mode(flags))
+	if plan == "skip" then
+		kaizenDone = true
+		view.playIn()
+	else
+		kaizen = KaizenIntro.play(player:WaitForChild("PlayerGui"), {
+			reduced = plan == "reduced",
+			-- connecting is the intro's own; the real preload share comes from the loader
+			stages = function(): { number }
+				return { 1, loader.fraction() }
+			end,
+			onReveal = function()
+				view.playIn()
+			end,
+			onDone = function()
+				kaizenDone = true
+			end,
+		})
+	end
 
 	local function release()
 		if finished then
@@ -102,6 +130,11 @@ function IntroRun.start()
 			end
 		end
 		dataReady = true
+		-- skipCinematics (or reduced motion) only reaches us now: cut a full-length studio intro short
+		local nowMode = IntroModel.mode(flags)
+		if kaizen and (nowMode == "fast" or (nowMode == "reduced" and plan == "full")) then
+			kaizen.cut()
+		end
 		if not finished and not IntroModel.needsTap(IntroModel.mode(flags)) then
 			-- skipped: let the pop-in read for a beat, then fade
 			task.delay(math.max(0, 0.5 - (os.clock() - t0)), release)
@@ -128,7 +161,7 @@ function IntroRun.start()
 		if not promptShown and IntroModel.stepTips(tips, dt) then
 			view.setTip(IntroCopy.tips[IntroModel.currentTip(tips)])
 		end
-		if not promptShown and IntroModel.needsTap(IntroModel.mode(flags)) and IntroModel.ready({ elapsed = elapsed, shown = shown, dataReady = dataReady }) then
+		if not promptShown and kaizenDone and IntroModel.needsTap(IntroModel.mode(flags)) and IntroModel.ready({ elapsed = elapsed, shown = shown, dataReady = dataReady }) then
 			promptShown = true
 			view.showPrompt(function()
 				Audio.play("uiClick", 0.5)

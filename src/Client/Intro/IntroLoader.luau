@@ -8,6 +8,7 @@ local ContentProvider = game:GetService("ContentProvider")
 local UI = script.Parent.Parent:WaitForChild("UI")
 local Assets = require(UI:WaitForChild("Assets"))
 local Sounds = require(UI:WaitForChild("Sounds"))
+local KaizenModel = require(script.Parent.KaizenModel)
 
 local IntroLoader = {}
 
@@ -23,6 +24,10 @@ function IntroLoader.list(): { string }
 			seen[id] = true
 			table.insert(out, id)
 		end
+	end
+	-- the Kaizen Games intro's own pieces first, so the studio intro plays from a warm cache
+	for _, id in KaizenModel.assetIds() do
+		add(id)
 	end
 	add(Assets.ATLAS_ID)
 	add(Assets.confetti.id)

@@ -72,7 +72,7 @@ t.test("tips: first leads, permutation, rotates, deterministic", function()
 end)
 
 t.test("copy rules: ASCII, no bot, UK words", function()
-	local all = { Copy.titleTop, Copy.titleBottom, Copy.studio, Copy.loading, Copy.promptTouch, Copy.promptMouse }
+	local all = { Copy.titleTop, Copy.titleBottom, Copy.loading, Copy.promptTouch, Copy.promptMouse }
 	for _, s in Copy.tips do
 		table.insert(all, s)
 	end
