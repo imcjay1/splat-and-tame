@@ -104,8 +104,8 @@ end)
 t.test("copy: overhaul strings exist, no emojis, Rebirth never says Pen space resets", function()
 	t.eq(Copy.panels.bestValue, "BEST VALUE")
 	t.eq(Copy.panels.dailyClaimDay, "Claim day {day}")
-	t.eq(Copy.panels.rebirthKeep[1], "Creatures")
-	t.eq(#Copy.panels.rebirthLose, 3)
+	t.eq(Copy.panels.rebirthKeep[1], "Creatures and pets")
+	t.eq(#Copy.panels.rebirthLose, 2)
 	for _, s in Copy.panels.rebirthLose do
 		t.ok(not string.find(string.lower(s), "pen"), s)
 	end

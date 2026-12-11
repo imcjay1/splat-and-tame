@@ -7,20 +7,25 @@ local TQ = require("../src/Client/UI/ToastQueue")
 local AM = require("../src/Client/UI/AnnounceModel")
 local Copy = require("../src/Client/UI/Copy")
 local Format = require("../src/Client/UI/Format")
-local Islands = require("../src/Shared/Config/Islands")
+local StageModel = require("../src/Client/UI/StageModel")
+local StageList = require("../src/Shared/Config/Stages")
 local Upgrades = require("../src/Shared/Config/Upgrades")
 local Rarities = require("../src/Shared/Config/Rarities")
 local Finishes = require("../src/Shared/Config/Finishes")
 local Creatures = require("../src/Shared/Config/Creatures")
 
-local ctx: any = { islands = Islands, upgrades = Upgrades, goalTames = 3 }
+local rarityById: any = {}
+for _, r in Rarities :: any do
+	rarityById[r.id] = r
+end
+local ctx: any = { model = StageModel, stages = StageModel.index(StageList :: any), creatures = Creatures, rarityById = rarityById, upgrades = Upgrades, goalTames = 3 }
 
 local function state(over: any): any
 	local s: any = {
 		coins = 0,
 		stats = { tames = 0 },
 		upgrades = { BlasterRange = 1, FireRate = 1, PaintStrength = 1, PenSpace = 1 },
-		islands = { Home = true, Meadow = true },
+		stages = { Meadow_01 = true },
 		pen = {},
 		penCapacity = 8,
 	}
@@ -40,10 +45,10 @@ t.test("goals: first three minutes script in order", function()
 	t.eq(buy.id, "BuyUpgrade")
 	t.eq(buy.standUpgradeId, "FireRate") -- standOrder 1 is nearest spawn
 	local bought = state({ stats = { tames = 3 }, upgrades = { BlasterRange = 1, FireRate = 2, PaintStrength = 1, PenSpace = 1 } })
-	local ladder = Goals.current(bought, ctx)
-	t.eq(ladder.id, "Ladder")
-	t.eq(ladder.islandId, "Candy")
-	t.eq((ladder.params :: any).island, "Sugar Shelf")
+	local next = Goals.current(bought, ctx)
+	t.eq(next.id, "SaveFor")
+	t.eq(next.stageId, "Meadow_02")
+	t.eq((next.params :: any).stage, "Clover Steps")
 end)
 
 t.test("goals: Buy Fire Rate is not completed by buying a different upgrade", function()
@@ -53,20 +58,25 @@ t.test("goals: Buy Fire Rate is not completed by buying a different upgrade", fu
 	t.eq(g.standUpgradeId, "FireRate")
 end)
 
-t.test("goals: later islands ask for range then coins then unlock", function()
-	local base = { stats = { tames = 9 }, islands = { Home = true, Meadow = true, Candy = true },
+t.test("goals: the next gate asks for tames, then coins, then the unlock", function()
+	local base = { stats = { tames = 1 }, stages = { Meadow_01 = true, Meadow_02 = true },
 		upgrades = { BlasterRange = 2, FireRate = 3, PaintStrength = 1, PenSpace = 1 } }
 	local g = Goals.current(state(base), ctx)
-	t.eq(g.id, "RangeFor")
-	t.eq(g.standUpgradeId, "BlasterRange")
-	base.upgrades.BlasterRange = 4
+	t.eq(g.id, "Tame3") -- below the opening tame count the first script still runs
+	base.stats.tames = 3
 	g = Goals.current(state(base), ctx)
 	t.eq(g.id, "SaveFor")
+	t.eq(g.stageId, "Meadow_03")
 	t.near(g.progress :: number, 0, 1e-9)
-	g = Goals.current(state(base) :: any, ctx)
 	local rich = state(base)
 	rich.coins = 1500
-	t.eq(Goals.current(rich, ctx).id, "UnlockReady")
+	g = Goals.current(rich, ctx)
+	t.eq(g.id, "UnlockReady")
+	t.eq(g.stageId, "Meadow_03")
+	local short = state(base)
+	short.stats.tames = 3
+	short.coins = 600
+	t.near(Goals.current(short, ctx).progress :: number, 0.5, 1e-9)
 end)
 
 t.test("goals: pen full points at Pen Space, endgame falls through", function()
@@ -74,9 +84,13 @@ t.test("goals: pen full points at Pen Space, endgame falls through", function()
 	for i = 1, 8 do pen[i] = { uid = tostring(i) } end
 	local s = state({ stats = { tames = 9 }, pen = pen, upgrades = { BlasterRange = 1, FireRate = 2, PaintStrength = 1, PenSpace = 1 } })
 	t.eq(Goals.current(s, ctx).id, "PenSpace")
-	local all = state({ stats = { tames = 50 }, islands = { Home = true, Meadow = true, Candy = true, Crystal = true, Storm = true },
+	local every: any = {}
+	for _, st in StageList :: any do
+		every[st.id] = true
+	end
+	local all = state({ stats = { tames = 50 }, stages = every,
 		upgrades = { BlasterRange = 12, FireRate = 12, PaintStrength = 15, PenSpace = 12 }, coins = 5 })
-	t.eq(Goals.current(all, ctx).id, "Explore")
+	t.eq(Goals.current(all, ctx).id, "AllStages")
 	ctx.rebirthCost = 1000000
 	all.coins = 2000000
 	t.eq(Goals.current(all, ctx).id, "Rebirth")
@@ -84,7 +98,7 @@ t.test("goals: pen full points at Pen Space, endgame falls through", function()
 end)
 
 t.test("goals: every goal id has copy", function()
-	for _, id in { "FirstTame", "Tame3", "BuyUpgrade", "PenSpace", "Ladder", "RangeFor", "SaveFor", "UnlockReady", "Rebirth", "Explore" } do
+	for _, id in { "FirstTame", "Tame3", "BuyUpgrade", "PenSpace", "TamesFor", "UpgradeFor", "IndexFor", "RebirthFor", "SaveFor", "UnlockReady", "Rebirth", "AllStages", "Explore" } do
 		t.ok((Copy.goals :: any)[id], id)
 	end
 end)
@@ -238,8 +252,8 @@ t.test("announcement: sky takeover carries the palette", function()
 	t.eq(AM.build("RareTame", nil, amCtx), nil)
 end)
 
-t.test("side buttons run Index, Daily, Shop, Settings, Rebirth with Rebirth last", function()
-	local want = { "index", "daily", "shop", "settings", "rebirth" }
+t.test("side buttons run Index, Daily, Shop, Pets, Settings, Rebirth with Rebirth last", function()
+	local want = { "index", "daily", "shop", "pets", "settings", "rebirth" }
 	t.eq(#HM.sideOrder, #want)
 	for i, id in want do
 		t.eq(HM.sideOrder[i], id)
@@ -259,7 +273,7 @@ t.test("coin change: passive ticks roll nothing, jumps roll up, spends roll down
 end)
 
 t.test("goal styles cover every goal id with an icon and accent", function()
-	for _, id in { "FirstTame", "Tame3", "BuyUpgrade", "PenSpace", "Ladder", "RangeFor", "SaveFor", "UnlockReady", "Rebirth", "Explore" } do
+	for _, id in { "FirstTame", "Tame3", "BuyUpgrade", "PenSpace", "TamesFor", "UpgradeFor", "IndexFor", "RebirthFor", "SaveFor", "UnlockReady", "Rebirth", "AllStages", "Explore" } do
 		local st = HM.goalStyle(id)
 		t.ok(st.icon ~= "" and st.accent ~= "", id)
 	end

@@ -1,16 +1,15 @@
 --!strict
 -- Walk-up prompts for the other tagged world objects: pod stands, daily chest, rebirth stand, index board and
--- island gates. Each opens a panel (or calls UnlockIsland). Roblox runtime.
+-- stage gates and egg altars. Each opens a panel or a sign. Roblox runtime.
 
 local CollectionService = game:GetService("CollectionService")
 
 local AnchorTrack = require(script.Parent.AnchorTrack)
 local Audio = require(script.Parent.Audio)
-local ClientState = require(script.Parent.ClientState)
 local Copy = require(script.Parent.Copy)
 local Deps = require(script.Parent.Deps)
 local PromptUi = require(script.Parent.PromptUi)
-local Toasts = require(script.Parent.Toasts)
+local GateSigns = require(script.Parent.GateSigns)
 local Ui = require(script.Parent.UiKit)
 
 local Interact = {}
@@ -21,7 +20,6 @@ local function makePrompt(anchor: Part, props: { action: string, object: string?
 	return p
 end
 
-local Net = Deps.Net
 local Tags = Deps.World.Tags
 
 -- Anchors wait for the model's parts to stream in and follow it if more arrive (never placed at the origin).
@@ -78,37 +76,27 @@ function Interact.init(openPanel: (string, any?) -> ())
 			openPanel("index")
 		end)
 	end)
-	hook(Tags.IslandGate, function(inst, anchor)
-		local islandId = inst:GetAttribute("IslandId")
-		local island = if type(islandId) == "string" then Deps.Config.IslandById[islandId] else nil
-		if not island then
+	-- Stage gates: a sign over the arch and a prompt that calls UnlockStage (GateSigns). Replaces the old island gate prompt.
+	hook(Tags.StageGate, function(inst, anchor)
+		local stageId = inst:GetAttribute(Deps.World.StageAttributes.StageId)
+		if type(stageId) == "string" then
+			GateSigns.attach(anchor, stageId)
+		end
+	end)
+	-- Egg altars on Outpost and Summit stages: one prompt, the confirm card is the stageEgg panel.
+	hook(Tags.EggAltar, function(inst, anchor)
+		local stageId = inst:GetAttribute(Deps.World.StageAttributes.StageId)
+		local stage = if type(stageId) == "string" then Deps.stages.byId[stageId] else nil
+		if not stage or not stage.eggId then
 			return
 		end
-		local prompt = makePrompt(anchor, { action = Copy.prompts.unlock.action, object = island.displayName, distance = 14 })
-		local busy = false
+		local egg = Deps.Config.StageEggById[stage.eggId]
+		local prompt = makePrompt(anchor, { action = Copy.prompts.stageEgg.action, object = if egg then egg.displayName else stage.displayName, distance = 14 })
 		prompt.Triggered:Connect(function()
-			if busy then
-				return
-			end
-			busy = true
-			local res = Net.invoke("UnlockIsland", islandId)
-			busy = false
-			if res.ok then
-				Toasts.show("IslandUnlocked", { island = island.displayName })
-			else
-				Toasts.showCode(res.code)
-			end
+			Audio.play("uiOpen", 0.7)
+			openPanel("stageEgg", { stageId = stageId })
 		end)
-		local function sync()
-			local state = ClientState.get()
-			prompt.Enabled = not (state and state.islands and state.islands[islandId])
-		end
-		ClientState.onChanged("islands", sync)
-		task.spawn(function()
-			ClientState.waitForReady()
-			sync()
-		end)
-	end, { "Pad" })
+	end)
 end
 
 return Interact

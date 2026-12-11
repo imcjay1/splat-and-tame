@@ -19,6 +19,7 @@ local Layout = require(script.Parent.Layout)
 local Motion = require(script.Parent.Motion)
 local PanelModels = require(script.Parent.PanelModels)
 local Sounds = require(script.Parent.Sounds)
+local StageStrip = require(script.Parent.StageStrip)
 local Theme = require(script.Parent.Theme)
 local Assets = require(script.Parent.Assets)
 local Ui = require(script.Parent.UiKit)
@@ -65,6 +66,7 @@ local buttonDefs = {
 	{ id = "index", label = Copy.buttons.index, variant = "button", icon = "index" },
 	{ id = "daily", label = Copy.buttons.daily, variant = "buttonAlt", icon = "daily" },
 	{ id = "shop", label = Copy.buttons.shop, variant = "pink", icon = "shop" },
+	{ id = "pets", label = Copy.buttons.pets, variant = "good", icon = "heart" },
 	{ id = "settings", label = Copy.buttons.settings, variant = "neutral", icon = "settings" },
 	{ id = "rebirth", label = Copy.buttons.rebirth, variant = "disabled", icon = "rebirth" }, -- quiet until affordable
 }
@@ -254,6 +256,25 @@ local function buildChips(root: Instance)
 	Ui.pill(els.penFlash)
 end
 
+local function buildStrip(root: Instance)
+	local blk = newBlock("Strip", root, 24, 3)
+	els.stripBlock = blk
+	StageStrip.build(blk.inner, {
+		openMap = function()
+			local h = buttonHandlers.map
+			if h then
+				h()
+			end
+		end,
+		continue = function()
+			local h = buttonHandlers.continue
+			if h then
+				h()
+			end
+		end,
+	})
+end
+
 local function buildMeter(root: Instance)
 	local blk = newBlock("PaintMeter", root, 20, 5)
 	els.meterBlock = blk
@@ -328,6 +349,10 @@ function Hud.applyLayout(info: Layout.Info, rects: Layout.Hud)
 	setBlock(els.penBlock, rects.pen)
 	centre(els.penHolder, 0, 0, rects.pen.w, rects.pen.h)
 	setLabelCap(els.penText, if info.form == "phone" then 15 else 16)
+
+	-- stage strip
+	setBlock(els.stripBlock, rects.strip)
+	StageStrip.applyLayout(info, rects.strip, z.stripH)
 
 	-- paint meter
 	setBlock(els.meterBlock, rects.paint)
@@ -562,7 +587,10 @@ end
 
 local function goalCtx(): Goals.Ctx
 	return {
-		islands = Config.Islands,
+		model = Deps.StageModel,
+		stages = Deps.stages,
+		creatures = Config.Creatures,
+		rarityById = Config.RarityById,
 		upgrades = Config.Upgrades,
 		goalTames = Config.Economy.onboarding.goalCardTames,
 		rebirthCost = nil,
@@ -640,7 +668,7 @@ local function refreshGoal()
 		return
 	end
 	local next = Goals.current(state, goalCtx())
-	local changed = not goalInitialised or next.id ~= goal.id or (next.params and goal.params and (next.params :: any).island ~= (goal.params :: any).island)
+	local changed = not goalInitialised or next.id ~= goal.id or (next.stageId ~= goal.stageId)
 	goal = next
 	if changed then
 		local firstShow = not goalInitialised
@@ -992,6 +1020,7 @@ local function frame(dt: number)
 		refreshFlock()
 		refreshGoal()
 		refreshRebirthButton()
+		StageStrip.refresh()
 	end
 end
 
@@ -999,6 +1028,7 @@ function Hud.init(root: Instance)
 	buildCoins(root)
 	buildGoal(root)
 	buildChips(root)
+	buildStrip(root)
 	buildMeter(root)
 	buildSide(root)
 
@@ -1026,9 +1056,10 @@ function Hud.init(root: Instance)
 	ClientState.onChanged("indexRewards", refreshIndexBadge)
 	ClientState.onChanged("pen", refreshPen)
 	ClientState.onChanged("penCapacity", refreshPen)
-	for _, path in { "stats", "upgrades", "islands", "pen" } do
+	for _, path in { "stats", "upgrades", "islands", "stages", "stageVisited", "index", "rebirths", "pen" } do
 		ClientState.onChanged(path, refreshGoal)
 	end
+	StageStrip.init()
 	task.spawn(function()
 		ClientState.waitForReady()
 		onState()

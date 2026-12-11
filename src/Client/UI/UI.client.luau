@@ -3,11 +3,13 @@
 -- Rojo: StarterPlayer.StarterPlayerScripts.Client.UI.UI (LocalScript); modules are its siblings.
 -- First three minutes: no menu and no tutorial screen at spawn. The HUD, goal card and stand billboards carry it.
 
+local CollectionService = game:GetService("CollectionService")
 local Players = game:GetService("Players")
 local UserInputService = game:GetService("UserInputService")
 
 local UI = script.Parent
 
+local AlphaPlates = require(UI.AlphaPlates)
 local Audio = require(UI.Audio)
 local Music = require(UI.Music)
 local Banners = require(UI.Banners)
@@ -25,6 +27,9 @@ local NotifyPrep = require(UI.NotifyPrep)
 local Offers = require(UI.Offers)
 local PanelModels = require(UI.PanelModels)
 local Panels = require(UI.Panels)
+local GateSigns = require(UI.GateSigns)
+local StageActions = require(UI.StageActions)
+local StageBanner = require(UI.StageBanner)
 local Stands = require(UI.Stands)
 local Toasts = require(UI.Toasts)
 local Theme = require(UI.Theme)
@@ -89,7 +94,22 @@ Panels.init(root, {
 	coinsTarget = Hud.coinsTarget,
 })
 Stands.init()
+GateSigns.init()
+-- World owns the gate prompt; its UnlockStage replies come here for the toast, celebration and sign shake.
+task.spawn(function()
+	local world = UI.Parent:WaitForChild("World", 10)
+	local gatesModule = if world then world:WaitForChild("Gates", 10) else nil
+	if gatesModule then
+		local ok, Gates = pcall(require, gatesModule)
+		if ok then
+			(Gates :: any).onUnlockResult(GateSigns.onResult)
+		end
+	end
+end)
 Interact.init(Panels.open)
+StageBanner.init()
+StageBanner.setBusyProbe(Cinematics.isPlaying)
+AlphaPlates.init()
 Banners.setCinematicProbe(Cinematics.isPlaying)
 
 ------------------------------------------------------------------------ layout
@@ -115,43 +135,62 @@ UserInputService:GetPropertyChangedSignal("TouchEnabled"):Connect(applyLayout)
 applyLayout()
 
 ------------------------------------------------------------------------ buttons and goal
-for _, id in { "index", "daily", "shop", "rebirth", "settings" } do
+for _, id in { "index", "daily", "shop", "pets", "rebirth", "settings" } do
 	Hud.onButton(id, function()
 		Panels.open(id)
 	end)
 end
+
+-- Stage strip: tap opens the travel map on the current island's tab; Continue travels to the highest stage reached.
+local function currentIslandTab(): number
+	local id = player:GetAttribute(Deps.World.PlayerAttributes.CurrentStage)
+	local stage = if type(id) == "string" then Deps.stages.byId[id] else nil
+	if not stage then
+		local s = ClientState.get()
+		stage = if s then Deps.StageModel.continueTarget(s, Deps.stages) else nil
+	end
+	local isl = if stage then Deps.Config.IslandById[stage.island] else nil
+	return if isl then isl.order else 1
+end
+Hud.onButton("map", function()
+	Panels.open("map", { tab = currentIslandTab() })
+end)
+Hud.onButton("continue", function()
+	StageActions.continue()
+end)
 Panels.setHudHitTest(Hud.sideRects) -- a side-button tap while a panel is open switches to that panel
 Guide.init()
 DevChecks.run()
 
 local World = Deps.World
 local gold = 0xFFB31A
-local ladderAnnounced = false
 local penNudged = false
+local gateAnnounced: string? = nil
 
-local function findLadder(): Instance?
-	local idx = player:GetAttribute(World.PlayerAttributes.PlotIndex)
-	local plots = workspace:FindFirstChild(World.Folders.Plots)
-	local plot = if plots and idx then plots:FindFirstChild("Plot" .. tostring(idx)) else nil
-	return if plot then plot:FindFirstChild(World.PlotParts.LadderToNext) else nil
+-- The gate part of a stage (tag StageGate, attribute StageId), for the beam.
+local function findGate(stageId: string): Instance?
+	for _, inst in CollectionService:GetTagged(World.Tags.StageGate) do
+		if inst:GetAttribute("StageId") == stageId then
+			return inst
+		end
+	end
+	return nil
 end
 
--- Beam targets: the Sky Ladder once the goal says so, the Pen Space stand while the pen is full.
+-- Beam targets: the next gate once the goal says it can be opened, the Pen Space stand while the pen is full.
 local function refreshGuides()
 	local goal = Hud.currentGoal()
-	if goal.id == "Ladder" then
-		local ladder = findLadder()
-		if ladder then
-			if not Guide.has("ladder") then
-				Guide.set("ladder", ladder, gold, 10)
-			end
+	if goal.id == "UnlockReady" and goal.stageId then
+		local gate = findGate(goal.stageId)
+		if gate and not Guide.has("gate") then
+			Guide.set("gate", gate, gold, 10)
 		end
-		if not ladderAnnounced then
-			ladderAnnounced = true
+		if gateAnnounced ~= goal.stageId then
+			gateAnnounced = goal.stageId
 			Banners.showText(Copy.hud.ladderBanner, gold, 5, 2)
 		end
 	else
-		Guide.clear("ladder")
+		Guide.clear("gate")
 	end
 	local s = ClientState.get()
 	local full = s ~= nil and #s.pen >= (s.penCapacity or math.huge)
@@ -202,6 +241,24 @@ local notifyCtx: NotifyPrep.Ctx = {
 	hasToast = function(key: string): boolean
 		return Copy.toast(key) ~= nil
 	end,
+	stageName = function(id: string): string?
+		local st = Deps.stages.byId[id]
+		return if st then st.displayName else nil
+	end,
+	creatureName = function(id: string): string?
+		local c = Deps.Config.CreatureById[id]
+		return if c then c.displayName else nil
+	end,
+	petName = function(uid: string): string?
+		local s = ClientState.get()
+		for _, p in if s then s.pen else {} do
+			if p.uid == uid then
+				local c = Deps.Config.CreatureById[p.creatureId]
+				return if c then c.displayName else nil
+			end
+		end
+		return nil
+	end,
 }
 
 Net.onEvent("Notify", function(key: string, params: any)
@@ -213,6 +270,8 @@ Net.onEvent("Notify", function(key: string, params: any)
 		Toasts.show(action.key :: string, action.params)
 	elseif action.kind == "panel" then
 		Panels.open(action.panel :: string, action.args)
+	elseif action.kind == "stageEntry" then
+		StageBanner.firstEntry((action.params :: any).stageId)
 	end
 end)
 

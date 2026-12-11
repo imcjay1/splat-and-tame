@@ -97,6 +97,7 @@ export type Hud = {
 	goal: Rect,
 	flock: Rect,
 	pen: Rect,
+	strip: Rect, -- stage strip: the card plus the next-gate chip hanging below it
 	side: Rect, -- bounding box of the side button block
 	sideCols: number,
 	sideRows: number,
@@ -112,25 +113,27 @@ export type Hud = {
 export type HudSizes = {
 	pillW: number, pillH: number, incW: number, incH: number, goalMaxW: number, goalH: number, chipW: number, chipH: number,
 	btn: number, gap: number, paintW: number, paintH: number,
+	stripW: number, stripH: number, -- stage strip card (the gate chip hangs STRIP_OVERHANG below it)
 }
 local OVERHANG = 18 -- the income sub-pill hangs at least this far below the coins pill (more when it is taller than 28)
 local INCOME_OVERLAP = 10
+Layout.STRIP_OVERHANG = 16 -- the next-gate chip hangs this far below the strip card
 Layout.INCOME_OVERHANG = OVERHANG
 
 function Layout.hudSizes(info: Info): HudSizes
 	local touchMin = info.minTouch
 	if info.form == "desktop" then
 		return { pillW = 300, pillH = 76, incW = 116, incH = 30, goalMaxW = 320, goalH = 76, chipW = 196, chipH = 48,
-			btn = math.max(touchMin, 68), gap = 10, paintW = 300, paintH = 60 }
+			btn = math.max(touchMin, 68), gap = 10, paintW = 300, paintH = 60, stripW = 300, stripH = 60 }
 	elseif info.form == "tablet" then
 		return { pillW = 280, pillH = 72, incW = 112, incH = 30, goalMaxW = 320, goalH = 76, chipW = 188, chipH = 48,
-			btn = math.max(touchMin, 68), gap = 10, paintW = 300, paintH = 60 }
+			btn = math.max(touchMin, 68), gap = 10, paintW = 300, paintH = 60, stripW = 300, stripH = 60 }
 	elseif info.landscape then
 		return { pillW = 236, pillH = 60, incW = 96, incH = 26, goalMaxW = 280, goalH = 68, chipW = 168, chipH = 44,
-			btn = math.max(touchMin, 56), gap = 8, paintW = 240, paintH = 52 }
+			btn = math.max(touchMin, 56), gap = 8, paintW = 240, paintH = 52, stripW = 232, stripH = 56 }
 	end
 	return { pillW = 236, pillH = 64, incW = 104, incH = 28, goalMaxW = 340, goalH = 72, chipW = 176, chipH = 46,
-		btn = math.max(touchMin, 60), gap = 10, paintW = 260, paintH = 56 }
+		btn = math.max(touchMin, 60), gap = 10, paintW = 260, paintH = 56, stripW = 340, stripH = 56 }
 end
 
 -- Positions for the always-on HUD blocks. Landscape: goal card top-left, coins top-centre, chips top-right,
@@ -144,23 +147,38 @@ function Layout.hud(info: Info, buttonCount: number): Hud
 	local income: Rect = { x = (W - z.incW) / 2, y = pill.y + pill.h - INCOME_OVERLAP, w = z.incW, h = z.incH }
 	local coins: Rect = { x = pill.x, y = pill.y, w = pill.w, h = pill.h + math.max(OVERHANG, z.incH - INCOME_OVERLAP) }
 
-	local goal: Rect, flock: Rect, pen: Rect
+	local goal: Rect, flock: Rect, pen: Rect, strip: Rect
 	local chipW, chipH = z.chipW, z.chipH
 	local top = coins.y + coins.h + gap
+	local stripH = z.stripH + Layout.STRIP_OVERHANG
+	local sideTop: number
 	if info.landscape then
 		local goalW = math.min(z.goalMaxW, coins.x - m.left - gap)
 		goal = { x = m.left, y = m.top, w = math.max(goalW, 150), h = z.goalH }
 		flock = { x = W - m.right - chipW, y = m.top, w = chipW, h = chipH }
 		pen = { x = W - m.right - chipW, y = m.top + chipH + gap, w = chipW, h = chipH }
+		-- the strip sits under the chips, right-aligned, clear of the centred toast column and the fire zone
+		local stripW = math.min(z.stripW, W - m.left - m.right)
+		strip = { x = W - m.right - stripW, y = pen.y + pen.h + gap, w = stripW, h = stripH }
+		sideTop = goal.y + goal.h + gap
 	else
 		local goalW = math.min(W - m.left - m.right, z.goalMaxW)
 		goal = { x = (W - goalW) / 2, y = top, w = goalW, h = z.goalH }
-		flock = { x = (W - chipW) / 2, y = goal.y + goal.h + gap, w = chipW, h = chipH }
-		pen = { x = (W - chipW) / 2, y = flock.y + chipH + gap, w = chipW, h = chipH }
+		-- chips side by side when the pair fits: it buys back a row of height for the strip
+		local pairW = chipW * 2 + gap
+		if pairW <= W - m.left - m.right then
+			flock = { x = (W - pairW) / 2, y = goal.y + goal.h + gap, w = chipW, h = chipH }
+			pen = { x = flock.x + chipW + gap, y = flock.y, w = chipW, h = chipH }
+		else
+			flock = { x = (W - chipW) / 2, y = goal.y + goal.h + gap, w = chipW, h = chipH }
+			pen = { x = (W - chipW) / 2, y = flock.y + chipH + gap, w = chipW, h = chipH }
+		end
+		local stripW = math.min(z.stripW, W - m.left - m.right)
+		strip = { x = (W - stripW) / 2, y = pen.y + pen.h + gap, w = stripW, h = stripH }
+		sideTop = strip.y + strip.h + gap
 	end
 
-	-- Side buttons: left column starting under the goal card (landscape) or the chips (portrait).
-	local sideTop = if info.landscape then goal.y + goal.h + gap else pen.y + pen.h + gap
+	-- Side buttons: left column starting under the goal card (landscape) or the stage strip (portrait).
 	local avail = H - m.bottom - sideTop
 	local perCol = Layout.fitInColumn(avail, btn, gap)
 	local cols = math.max(1, math.ceil(buttonCount / perCol))
@@ -189,8 +207,11 @@ function Layout.hud(info: Info, buttonCount: number): Hud
 
 	-- Toasts sit under the topmost centre block so they never cover the goal card or chips.
 	local toastW = math.min(340, W - m.left - m.right)
-	local toastTop = if info.landscape then coins.y + coins.h + gap else pen.y + pen.h + gap
-	if not info.landscape then
+	local toastTop = if info.landscape then coins.y + coins.h + gap else strip.y + strip.h + gap
+	if info.landscape then
+		-- centred column: its right edge stays clear of the strip
+		toastW = math.max(200, math.min(toastW, 2 * (strip.x - gap) - W))
+	else
 		-- push the side buttons clear of the toast column in portrait by keeping them at the left edge
 		toastW = math.min(toastW, W - side.x - side.w - gap - m.right)
 	end
@@ -203,7 +224,7 @@ function Layout.hud(info: Info, buttonCount: number): Hud
 	local toasts: Rect = { x = toastX, y = toastTop, w = toastW, h = toastRows * 52 + (toastRows - 1) * 6 }
 
 	return {
-		coins = coins, pill = pill, income = income, goal = goal, flock = flock, pen = pen, side = side,
+		coins = coins, pill = pill, income = income, goal = goal, flock = flock, pen = pen, strip = strip, side = side,
 		sideCols = cols, sideRows = sideRows, sideSize = btn, sideGap = gap,
 		paint = paint, toasts = toasts, toastRows = toastRows, fireZone = fireZone,
 	}

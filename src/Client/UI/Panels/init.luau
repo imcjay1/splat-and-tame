@@ -39,6 +39,9 @@ local modules: { [string]: any } = {
 	settings = require(script.Settings),
 	shop = require(script.Shop),
 	unlock = require(script.Unlock),
+	map = require(script.Map),
+	pets = require(script.Pets),
+	stageEgg = require(script.StageEgg),
 }
 
 local gui: ScreenGui
@@ -543,6 +546,9 @@ function Panels.init(_root: Instance, hooks: { playTame: (any) -> (), coinBurst:
 			return eggShop
 		end,
 		close = Panels.close,
+		open = function(name: string, args: any?)
+			Panels.open(name, args)
+		end,
 		refresh = Panels.refresh,
 		pauseRender = Panels.pauseRender,
 		resumeRender = Panels.resumeRender,
