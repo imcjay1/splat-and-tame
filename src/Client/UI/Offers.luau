@@ -22,6 +22,7 @@ local startedAt = os.clock()
 local penWasFull = false
 local card: Frame
 local titleLabel: TextLabel
+local kickerLabel: TextLabel
 local bodyLabel: TextLabel
 local buyButton: any
 local current: any = nil
@@ -60,10 +61,12 @@ function Offers.show(offerId: string, reason: string)
 		return
 	end
 	local full = penWasFull or #state.pen >= (state.penCapacity or math.huge)
-	if not full or minutesPlayed() < Deps.Config.Economy.offers.minMinutesPlayed then
+	-- The pen-full gate only applies to pen offers; a gate-stuck offer needs just the minimum play time.
+	if (not full and reason ~= "GateStuck") or minutesPlayed() < Deps.Config.Economy.offers.minMinutesPlayed then
 		return
 	end
 	current = product
+	kickerLabel.Text = (Copy.offerKickers :: any)[reason] or Copy.panels.offerTitle
 	titleLabel.Text = product.displayName
 	bodyLabel.Text = Copy.render(Copy.panels.shopPrice, { price = product.priceRobux })
 	card.Visible = true
@@ -89,7 +92,7 @@ function Offers.init(root: Instance)
 	if rim then
 		rim.Color = Ui.rgb(C.coin)
 	end
-	Ui.text({ text = Copy.panels.offerTitle, size = 16, colour = C.muted, Size = UDim2.new(1, -16, 0, 22), Position = UDim2.fromOffset(8, 4), align = Enum.TextXAlignment.Left, ZIndex = 7 }, f)
+	kickerLabel = Ui.text({ text = Copy.panels.offerTitle, size = 16, colour = C.muted, Size = UDim2.new(1, -16, 0, 22), Position = UDim2.fromOffset(8, 4), align = Enum.TextXAlignment.Left, ZIndex = 7 }, f)
 	titleLabel = Ui.text({ text = "", size = 22, Size = UDim2.new(1, -16, 0, 28), Position = UDim2.fromOffset(8, 26), align = Enum.TextXAlignment.Left, ZIndex = 7 }, f)
 	bodyLabel = Ui.text({ text = "", size = 18, colour = C.coin, Size = UDim2.new(1, -16, 0, 22), Position = UDim2.fromOffset(8, 52), align = Enum.TextXAlignment.Left, ZIndex = 7 }, f)
 	local track = Ui.make("Frame", { Name = "Timer", BackgroundColor3 = Ui.rgb(C.sunk), BorderSizePixel = 0, Size = UDim2.new(1, -16, 0, 6), Position = UDim2.fromOffset(8, 78), ZIndex = 7 }, f)

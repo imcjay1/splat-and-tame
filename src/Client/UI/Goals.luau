@@ -9,11 +9,14 @@ export type Goal = {
 	params: { [string]: any }?,
 	progress: number?, -- 0..1 for the bar, nil = no bar
 	standUpgradeId: string?, -- the stand to point at
-	islandId: string?,
+	stageId: string?, -- the gate the goal is about (the next locked stage)
 }
 
 export type Ctx = {
-	islands: { { id: string, order: number, displayName: string, unlock: { tames: number?, blasterRangeLevel: number?, coins: number? } } },
+	model: any, -- the StageModel module (pure modules never require each other)
+	stages: any, -- StageModel.Index
+	creatures: { any }, -- Config.Creatures (IndexSpecies gates)
+	rarityById: { [string]: any },
 	upgrades: { { id: string, displayName: string, standOrder: number, maxLevel: number, base: number } },
 	goalTames: number, -- Config.Economy.onboarding.goalCardTames
 	rebirthCost: number?, -- next rebirth cost if known
@@ -27,20 +30,8 @@ local function sortedUpgrades(ctx: Ctx): { any }
 	return list
 end
 
-local function nextLockedIsland(state: any, ctx: Ctx): any?
-	local list = table.clone(ctx.islands :: any)
-	table.sort(list, function(a, b)
-		return a.order < b.order
-	end)
-	for _, island in list do
-		if not (state.islands and state.islands[island.id]) then
-			return island
-		end
-	end
-	return nil
-end
-
 function Goals.current(state: any, ctx: Ctx): Goal
+	local StageModel = ctx.model
 	local tames = (state.stats and state.stats.tames) or 0
 	local coins = state.coins or 0
 	local upgradesList = sortedUpgrades(ctx)
@@ -69,40 +60,42 @@ function Goals.current(state: any, ctx: Ctx): Goal
 		end
 	end
 
-	local island = nextLockedIsland(state, ctx)
-	if island then
-		local req = island.unlock
-		local rangeLevel = (state.upgrades and state.upgrades.BlasterRange) or 1
-		if req.tames and tames < req.tames then
-			return { id = "Tame3", progress = tames / req.tames, islandId = island.id }
+	-- The long game is the next closed gate. Each missing requirement gets its own line, cheapest to fix first:
+	-- tames, an upgrade, Index species, rebirths, then the coins.
+	local stage = StageModel.nextLocked(state, ctx.stages)
+	if stage then
+		local gate = StageModel.gateView(state, stage, coins, { creatures = ctx.creatures, rarityById = ctx.rarityById })
+		for _, r in gate.reqs do
+			if not r.ok and r.kind == "Tames" then
+				return { id = "TamesFor", params = { n = r.need, stage = stage.displayName }, progress = r.have / math.max(r.need, 1), stageId = stage.id }
+			elseif not r.ok and r.kind == "Upgrade" then
+				local u: any = nil
+				for _, cand in ctx.upgrades do
+					if cand.id == r.upgradeId then
+						u = cand
+					end
+				end
+				return {
+					id = "UpgradeFor", params = { upgrade = if u then u.displayName else r.upgradeId, level = r.need, stage = stage.displayName },
+					progress = r.have / math.max(r.need, 1), standUpgradeId = r.upgradeId, stageId = stage.id,
+				}
+			elseif not r.ok and r.kind == "IndexSpecies" then
+				local isl = r.islandId or stage.island
+				return { id = "IndexFor", params = { n = r.need, island = isl, stage = stage.displayName }, progress = r.have / math.max(r.need, 1), stageId = stage.id }
+			elseif not r.ok and r.kind == "Rebirths" then
+				return { id = "RebirthFor", params = { n = r.need, stage = stage.displayName }, progress = r.have / math.max(r.need, 1), stageId = stage.id }
+			end
 		end
-		if req.blasterRangeLevel and rangeLevel < req.blasterRangeLevel then
-			return {
-				id = "RangeFor",
-				params = { level = req.blasterRangeLevel, island = island.displayName },
-				progress = rangeLevel / req.blasterRangeLevel,
-				standUpgradeId = "BlasterRange",
-				islandId = island.id,
-			}
+		if not gate.affordable then
+			return { id = "SaveFor", params = { coins = gate.cost, stage = stage.displayName }, progress = StageModel.coinRatio(coins, gate.cost), stageId = stage.id }
 		end
-		if req.coins and coins < req.coins then
-			return {
-				id = "SaveFor",
-				params = { coins = req.coins, island = island.displayName },
-				progress = coins / req.coins,
-				islandId = island.id,
-			}
-		end
-		if req.coins or req.blasterRangeLevel then
-			return { id = "UnlockReady", params = { island = island.displayName }, islandId = island.id }
-		end
-		return { id = "Ladder", params = { island = island.displayName }, islandId = island.id }
+		return { id = "UnlockReady", params = { stage = stage.displayName }, stageId = stage.id }
 	end
 
 	if ctx.rebirthCost and coins >= ctx.rebirthCost then
 		return { id = "Rebirth" }
 	end
-	return { id = "Explore" }
+	return { id = "AllStages" }
 end
 
 return Goals

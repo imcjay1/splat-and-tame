@@ -33,6 +33,34 @@ Copy.toasts = {
 	NotForSale = { text = "Not on sale yet", tone = "info" },
 	RateLimited = { text = "Slow down a little", tone = "info", seconds = 1.5 },
 	IslandLocked = { text = "{island} needs {needs}", tone = "bad", seconds = 3.5 },
+	-- stages (world spec 3.6, 5 and 8.6)
+	StageUnlocked = { text = "{stage} unlocked", tone = "good", seconds = 3 },
+	StageFirstEntry = { text = "Welcome to {stage}", tone = "good", seconds = 2.5 },
+	ChestFound = { text = "Chest found: {coins} coins", tone = "good", seconds = 3 },
+	PetSlotGained = { text = "{slots} new pet slots", tone = "good", seconds = 3.5 },
+	PetSlotEarned = { text = "New pet slot", tone = "good", seconds = 3.5 },
+	PetLevelUp = { text = "{pet} is level {level}", tone = "good", seconds = 2.5 },
+	AlphaAppeared = { text = "An Alpha {creature} appeared in {stage}", tone = "warn", seconds = 4 },
+	IslandOpensSoon = { text = "{island} opens soon", tone = "info", seconds = 3.5 },
+	GateStuckOffer = { text = "{stage} is a bit out of reach. A coin boost can help.", tone = "info", seconds = 4 },
+	LockedStage = { text = "{stage} is not open yet", tone = "bad", seconds = 3 },
+	GateNeedCoins = { text = "Need {cost} coins for this gate", tone = "bad", seconds = 3 },
+	GateNeeds = { text = "Gate needs {needs}", tone = "bad", seconds = 3.5 },
+	GateLocked = { text = "Open the stage before this one first", tone = "bad", seconds = 3 },
+	GateTooFar = { text = "Walk up to the gate to open it", tone = "info", seconds = 2.5 },
+	GateAlreadyOpen = { text = "This gate is already open", tone = "info" },
+	TravelHere = { text = "You are already here", tone = "info", seconds = 1.5 },
+	TravelWalk = { text = "Walk there once to unlock travel", tone = "info", seconds = 3 },
+	TravelLocked = { text = "Walk there once to unlock travel", tone = "bad", seconds = 3 },
+	TravelBusy = { text = "Travel is cooling down. Try again in a moment.", tone = "info", seconds = 2 },
+	TravelStageLocked = { text = "Open this stage's gate first", tone = "bad", seconds = 3 },
+	PetNoSlot = { text = "No free pet slot", tone = "bad", seconds = 2.5 },
+	PetSlotLocked = { text = "Reach {stage} to open this slot", tone = "info", seconds = 3 },
+	PetSlotHint = { text = "Tap a creature below to equip it", tone = "info", seconds = 2.5 },
+	PetBestDone = { text = "Best pets equipped", tone = "good", seconds = 2 },
+	PetInvalid = { text = "That creature is not in your pen", tone = "bad" },
+	StageEggTooFar = { text = "Move closer to the egg altar", tone = "info" },
+	StageEggBought = { text = "Egg bought", tone = "good" },
 }
 
 -- ActionResult.code -> toast key, for results of the C2S Functions.
@@ -52,14 +80,17 @@ Copy.codeToKey = {
 -- Goal card lines (one line each). ids match Goals.current.
 Copy.goals = {
 	FirstTame = "Tag the glowing creature",
-	Tame3 = "Tame 3 to unlock the Sky Ladder",
+	Tame3 = "Tame 3 to start opening stages",
 	BuyUpgrade = "Buy {upgrade} at the glowing stand",
 	PenSpace = "Pen full. Buy Pen Space",
-	Ladder = "Take the Sky Ladder to {island}",
-	RangeFor = "Raise Range to level {level} for {island}",
-	SaveFor = "Save {coins} coins for {island}",
-	UnlockReady = "Unlock {island} at its gate",
+	TamesFor = "Tame {n} creatures to open {stage}",
+	UpgradeFor = "Raise {upgrade} to level {level} for {stage}",
+	IndexFor = "Find {n} {island} species for {stage}",
+	RebirthFor = "Rebirth {n} times to open {stage}",
+	SaveFor = "Save {coins} coins for {stage}",
+	UnlockReady = "Open {stage} at its gate",
 	Rebirth = "Rebirth is ready",
+	AllStages = "Every stage is open. Chase rarer creatures.",
 	Explore = "Tame rarer creatures to grow your income",
 }
 
@@ -79,7 +110,7 @@ Copy.hud = {
 	flockWarning = "Golden Flock in {seconds}",
 	flockActive = "Golden Flock {time}",
 	flockUnknown = "Golden Flock soon",
-	ladderBanner = "Sky Ladder unlocked. Follow the beam.",
+	ladderBanner = "Follow the beam to the gate.",
 	penFullNudge = "Pen full. Follow the beam to Pen Space.",
 	flockBanner = "The Golden Flock is here. Tag them fast.",
 	coinsLabel = "Coins",
@@ -97,6 +128,14 @@ Copy.buttons = {
 	buy = "Buy",
 	skip = "Skip",
 	max = "MAX",
+	pets = "Pets",
+	map = "Map",
+	home = "Home",
+	continue = "Continue",
+	equipBest = "Equip best",
+	equip = "Equip",
+	unequip = "Unequip",
+	open = "Open",
 }
 
 Copy.stand = {
@@ -112,7 +151,10 @@ Copy.prompts = {
 	rebirth = { action = "Rebirth", object = "Rebirth" },
 	index = { action = "Open", object = "Creature Index" },
 	eggs = { action = "Open", object = "Pods" },
-	unlock = { action = "Unlock" }, -- object is the island name
+	unlock = { action = "Unlock" }, -- object is the stage name (Unlock panel)
+	gate = { action = "Open gate", object = "{name}" }, -- World's gate prompt; name is the stage name
+	chest = { action = "Open chest", object = "Paint Chest" }, -- World's chest prompt
+	stageEgg = { action = "Buy", object = "{egg}" },
 	stand = { action = "Buy", object = "{upgrade} Lv {level}" },
 }
 
@@ -123,6 +165,8 @@ Copy.cinematic = {
 	odds = "{odds}",
 	tamedBy = "Tamed by {name}",
 	finish = "{finish}",
+	alphaName = "Alpha {creature}",
+	alphaMeta = "Alpha defeated",
 }
 
 Copy.announce = {
@@ -142,7 +186,7 @@ Copy.panels = {
 	indexFindAll = "Find all {n}",
 	indexSeen = "x{count}",
 	rebirthTitle = "Rebirth",
-	rebirthBody = "Reset coins, upgrades and islands. Keep your pen and index. Income x{next} from then on.",
+	rebirthBody = "Reset coins and upgrades. Keep your pen, index, stages and pets. Income x{next} from then on.",
 	rebirthCost = "Cost {cost}",
 	rebirthNow = "Rebirth",
 	rebirthCurrent = "Rebirths {count}  Income x{multiplier}",
@@ -177,9 +221,9 @@ Copy.panels = {
 	rebirthCount = "Rebirths so far: {count}",
 	shopOwned = "Owned",
 	shopPrice = "{price} Robux",
-	unlockTitle = "Unlock island",
-	unlockBody = "Open {island} for {cost} coins?",
-	unlockFree = "Open {island}?",
+	unlockTitle = "Open gate",
+	unlockBody = "Open {stage} for {cost} coins?",
+	unlockFree = "Open {stage}?",
 	unlockButton = "Unlock",
 	unlockLater = "Not now",
 	offerTitle = "Special offer",
@@ -202,9 +246,9 @@ Copy.panels = {
 	rebirthKeepTitle = "You keep",
 	rebirthLoseTitle = "Resets",
 	-- Rebirth keeps the pen: it resets coins, upgrades and islands
-	rebirthKeep = { "Creatures", "Index", "Rebirth bonus" },
-	rebirthLose = { "Coins", "Upgrades", "Islands" },
-	rebirthTight = "Keeps creatures and Index. Resets coins, upgrades and islands.",
+	rebirthKeep = { "Creatures and pets", "Index", "Stages" },
+	rebirthLose = { "Coins", "Upgrades" },
+	rebirthTight = "Keeps creatures, pets, Index and stages. Resets coins and upgrades.",
 	settingsReducedMotion = "Reduce motion",
 	settingsBuild = "Build {version}",
 	-- Index detail popover (second polish pass)
@@ -217,12 +261,113 @@ Copy.panels = {
 	indexHintAny = "Not found yet. It can turn up on any island if you are lucky.",
 }
 
+Copy.stage = {
+	hudStage = "Stage {n}",
+	hudHome = "Home",
+	hudIsland = "{island} {n}/20",
+	nextGate = "Next gate: {cost}",
+	gateReady = "Gate ready: {cost}",
+	gateNeeds = "Next gate: needs more",
+	allOpen = "All stages open",
+	continueTo = "To {stage}",
+	continueAhead = "Then walk on to {stage}",
+	continueFresh = "Cross the bridge to start",
+	bannerNew = "NEW STAGE",
+	bannerStage = "Stage {n} of 20",
+	bannerIsland = "{island}",
+	rewardCoins = "{coins} coins",
+	rewardEgg = "Free egg",
+	rewardLuck = "Luck boost {minutes} min",
+	rewardPetSlot = "New pet slot",
+	rewardAlpha = "An Alpha is waiting",
+	rewardBadge = "New badge",
+	-- gate sign
+	signOpen = "Tap to open",
+	signReady = "Ready to open",
+	signBeyond = "Beyond this gate",
+	signTopRarity = "Up to {rarity}",
+	signCoins = "Coins {have}/{need}",
+	signTames = "Tames {have}/{need}",
+	signIndex = "{island} species {have}/{need}",
+	signRebirths = "Rebirths {have}/{need}",
+	signUpgrade = "{upgrade} level {have}/{need}",
+	signDone = "Done",
+	signOpened = "Open",
+	-- toast fragments for a failed gate (Locked with the missing list)
+	needTames = "{n} tames",
+	needIndex = "{n} {island} species",
+	needRebirths = "{n} rebirths",
+	needUpgrade = "{upgrade} level {n}",
+	needJoin = ", ",
+	-- travel map
+	mapTitle = "Stage Map",
+	mapHere = "You are here",
+	mapProgress = "{n} of 20 open",
+	mapLegend = { visited = "Travel", here = "Here", open = "Walk there", locked = "Locked" },
+	mapNext = "Next gate",
+	mapHomeHint = "Back to your pens",
+	-- stage egg altar
+	eggTitle = "Egg altar",
+	eggBody = "Buy a {egg}. Eggs from here start at this stage's strength.",
+	eggPrice = "{price} coins",
+	eggLuck = "Luck x{luck}",
+	eggBuy = "Buy egg",
+	eggNeedStage = "Open this stage to buy its egg",
+}
+
+Copy.alpha = {
+	plate = "Alpha",
+	plateName = "Alpha {creature}",
+}
+
+Copy.pets = {
+	title = "Pets",
+	slots = "Slots {used}/{open}",
+	slotEmpty = "Empty",
+	slotStage = "Stage {n}",
+	slotPass = "Pass",
+	slotLocked = "Locked",
+	slotHint = "Tap a pet below to equip it",
+	buffsTitle = "Pet bonuses",
+	buffNone = "No pets equipped",
+	traitPaint = "Paint",
+	traitCoins = "Coins",
+	traitLuck = "Luck",
+	traitSpeed = "Speed",
+	traitReach = "Reach",
+	bonus = "+{percent}",
+	level = "Lv {level}",
+	levelMax = "Lv MAX",
+	gridTitle = "Your creatures",
+	empty = "Tame a creature to get your first pet.",
+	passTitle = "+2 Pet Slots",
+	passBody = "Two more pets following you, for good.",
+	passOwned = "Owned",
+	passSoon = "Coming soon",
+	noSlotsYet = "Reach Mushroom Hollow to earn your first pet slot.",
+}
+
 Copy.celebrate = {
 	rebirth = "REBIRTH",
 	islandUnlocked = "New island unlocked",
+	stageUnlocked = "Gate opened",
 	levelUp = "Lv {level}",
 	flockEnded = "You tagged {count} golden creatures",
 }
+
+-- Offer card kicker per OfferTrigger reason (Offers.show). Unknown reasons use Copy.panels.offerTitle.
+Copy.offerKickers = {
+	GateStuck = "Stuck at a gate?",
+	PenFull = "Pen full?",
+	Pity = "Special offer",
+	Rebirth = "Special offer",
+}
+
+-- Result code of a failed stage Function -> toast key, per call.
+Copy.gateCodeToKey = { NotEnoughCoins = "GateNeedCoins", Locked = "GateLocked", TooFar = "GateTooFar", Invalid = "GateAlreadyOpen", Busy = "Busy", RateLimited = "RateLimited" }
+Copy.travelCodeToKey = { Locked = "TravelLocked", Busy = "TravelBusy", Invalid = "TravelLocked", RateLimited = "TravelBusy" }
+Copy.petCodeToKey = { NoSlot = "PetNoSlot", Invalid = "PetInvalid", RateLimited = "RateLimited", Busy = "Busy" }
+Copy.stageEggCodeToKey = { Locked = "TravelStageLocked", NotEnoughCoins = "NotEnoughCoins", OutOfStock = "OutOfStock", PenFull = "PenFull", TooFar = "StageEggTooFar", Invalid = "StageEggTooFar", Busy = "Busy", RateLimited = "RateLimited" }
 
 -- Fill {placeholders}. fmt(name, value) -> string lets the caller abbreviate numbers per field.
 function Copy.render(template: string, params: { [string]: any }?, fmt: ((string, any) -> string)?): string
@@ -273,6 +418,7 @@ Copy.shopBlurbs = {
 	VIP = "A gold chat tag, a gold paint colour and a little extra luck.",
 	LuckyLure = "Calls in a Rare or better creature that only you can tag.",
 	LuckBoost30 = "Doubles your luck for 30 minutes. Extra time adds on.",
+	PetSlots = "Two more pet slots, so more pets follow you and add their bonuses.",
 }
 
 return Copy

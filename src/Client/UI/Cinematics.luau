@@ -415,7 +415,11 @@ local function setCard(result: any, rarity: any, plan: any, preset: Celebration.
 		gl.TextSize = ui.title.label.TextSize
 		gl.TextTransparency = 1
 	end
+	local isAlpha = result.source == "Alpha"
 	ui.name.Text = if def then def.displayName else result.creatureId
+	if isAlpha then
+		ui.name.Text = Copy.render(Copy.cinematic.alphaName, { creature = ui.name.Text })
+	end
 	ui.name.TextColor3 = Ui.rgb(Theme.colours.white)
 	if finish and result.finish ~= "None" and finish.displayName ~= "" then
 		ui.finish.Text = finish.displayName
@@ -439,6 +443,9 @@ local function setCard(result: any, rarity: any, plan: any, preset: Celebration.
 	else
 		meta = Copy.render(Copy.cinematic.income, { rate = Format.rate(result.incomePerSecond or 0) })
 	end
+	if isAlpha and not result.penFull then
+		meta = Copy.cinematic.alphaMeta
+	end
 	ui.meta.Text = meta
 	ui.meta.TextColor3 = Ui.rgb(if result.penFull then Theme.colours.warn else Theme.colours.muted)
 	-- card face: the surface gradient, or the deep Secret ink (0x161233); the border carries the tier gradient
@@ -459,7 +466,16 @@ local function setCard(result: any, rarity: any, plan: any, preset: Celebration.
 		ui.cardIcon.Image = icon.image
 		ui.cardIcon.ImageColor3 = Ui.rgb(CreatureIcon.NORMAL)
 	end
-	ui.cardIconBox.Visible = icon ~= nil and rarity.rank >= 3
+	ui.cardIconBox.Visible = icon ~= nil and (rarity.rank >= 3 or isAlpha)
+	if isAlpha then
+		-- an Alpha is a boss kill: a gold flash and a second confetti burst land just after the tier card settles
+		task.delay(0.9, function()
+			Motion.flash(Theme.grad.gold.top, 0.3, 0.4)
+			local p = ui.cardHolder.AbsolutePosition
+			Motion.confetti(Vector2.new(p.X + ui.cardHolder.AbsoluteSize.X / 2, p.Y + 6), 36, { Theme.grad.gold.top, Theme.grad.gold.bottom, 0xFFFFFF, colour })
+			Audio.play("flashStinger", 0.8)
+		end)
+	end
 	local scale = ui.cardIcon:FindFirstChildOfClass("UIScale")
 	if scale then
 		scale.Scale = 1

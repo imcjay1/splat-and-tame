@@ -4,7 +4,7 @@
 local HudModel = {}
 
 -- Side button order, top to bottom on PC. Rebirth is last: it is the quietest until the player can afford it.
-HudModel.sideOrder = { "index", "daily", "shop", "settings", "rebirth" }
+HudModel.sideOrder = { "index", "daily", "shop", "pets", "settings", "rebirth" }
 
 ------------------------------------------------------------------------ smoothing
 -- Exponential approach; snaps when within `snap` so counters land exactly.
@@ -152,8 +152,11 @@ HudModel.goalStyles = {
 	Tame3 = { icon = "paint", accent = "good" },
 	BuyUpgrade = { icon = "plus", accent = "button" },
 	PenSpace = { icon = "pen", accent = "button" },
-	Ladder = { icon = "arrow_up", accent = "buttonAlt" },
-	RangeFor = { icon = "blaster", accent = "button" },
+	TamesFor = { icon = "paint", accent = "good" },
+	UpgradeFor = { icon = "blaster", accent = "button" },
+	IndexFor = { icon = "star", accent = "good" },
+	RebirthFor = { icon = "rebirth", accent = "gold" },
+	AllStages = { icon = "star", accent = "gold" },
 	SaveFor = { icon = "coin_outline", accent = "buttonAlt" },
 	UnlockReady = { icon = "lock", accent = "buttonAlt" },
 	Rebirth = { icon = "rebirth", accent = "gold" },

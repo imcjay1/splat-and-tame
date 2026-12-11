@@ -137,6 +137,7 @@ Assets.shopFallbackIcon = {
 	VIP = "crown",
 	LuckyLure = "luck",
 	LuckBoost30 = "clock",
+	PetSlots = "heart",
 } :: { [string]: string }
 
 -- The Assets key to draw for a shop product: its own art once uploaded, else the matching glyph.

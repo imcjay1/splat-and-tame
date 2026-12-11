@@ -9,6 +9,7 @@ local contracts = shared:WaitForChild("Contracts")
 
 local StandInfo = require(script.Parent.StandInfo)
 local PanelModels = require(script.Parent.PanelModels)
+local StageModel = require(script.Parent.StageModel)
 
 local Deps = {}
 
@@ -17,6 +18,8 @@ Deps.Events = require(contracts:WaitForChild("Events")) :: any
 Deps.World = require(contracts:WaitForChild("World")) :: any
 Deps.Analytics = require(contracts:WaitForChild("Analytics")) :: any
 Deps.Config = require(shared:WaitForChild("Config")) :: any
+Deps.StageModel = StageModel
+Deps.stages = StageModel.index(Deps.Config.Stages) -- the 80 stages by id, order and island
 
 -- Shared/Logic/Costs is owned by Economy and may not exist yet: fall back to the documented formulas.
 local costs: any = StandInfo.fallbackCosts
