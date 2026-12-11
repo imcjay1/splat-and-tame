@@ -38,8 +38,9 @@ t.test("full-colour art is flagged so it is never tinted", function()
 	t.eq((Assets.get("index") :: any).colour, nil)
 end)
 
-t.test("shop key falls back to the glyph until art exists", function()
-	t.eq(Assets.shopKey("VIP"), "crown")
+t.test("shop key uses the uploaded product art", function()
+	t.eq(Assets.shopKey("VIP"), "shop_VIP")
+	t.eq(Assets.shopFallbackIcon.VIP, "crown")
 end)
 
 local PM = require("../src/Client/UI/PanelModels")

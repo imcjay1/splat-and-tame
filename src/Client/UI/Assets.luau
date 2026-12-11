@@ -19,7 +19,7 @@ export type Entry = {
 }
 
 -- 1024 x 1024 icon atlas, 8 x 8 cells of 128 px, row-major from the top-left (spec 7.3 #1).
-Assets.ATLAS_ID = "" -- ui_icons_atlas.png
+Assets.ATLAS_ID = "rbxassetid://130906270283384" -- ui_icons_atlas.png
 Assets.ATLAS_CELL = 128
 Assets.ATLAS_COLS = 8
 
@@ -78,6 +78,32 @@ single("chest_daily_open", { colour = true })
 single("sparkle_4pt")
 single("panel_header_pattern", { tile = { 128, 32 } })
 
+-- Uploaded image ids (Open Cloud, 11 Dec 2026; full list in assets/ui/uploaded_ids.json).
+local UPLOADED: { [string]: number } = {
+	coin = 97640140219326,
+	coin_stack = 79107454838310,
+	shadow_soft_9s = 116000076786111,
+	glow_soft = 104232649234650,
+	glow_ring = 85032093590008,
+	rays_12 = 137687074360038,
+	vignette = 129723524635250,
+	rarity_frame_9s = 93340205625320,
+	rarity_frame_mythic = 99642126317051,
+	rarity_frame_secret = 87451931373697,
+	cell_bg_radial = 75301887957646,
+	stripes_tile = 88173430784146,
+	lightning_bolt_ui = 118149815415312,
+	badge_ribbon = 93245456193693,
+	banner_ribbon_9s = 81822566794381,
+	chest_daily = 107405815400476,
+	chest_daily_open = 137140127088186,
+	sparkle_4pt = 83192469847470,
+	panel_header_pattern = 133968638263113,
+}
+for key, n in UPLOADED do
+	Assets.images[key].id = "rbxassetid://" .. n
+end
+
 -- Alternative names other builders use for the same art (camelCase and shorter forms). Same entry, one id to fill.
 local ALIASES: { [string]: string } = {
 	clover = "luck", chest = "chest_daily", chestOpen = "chest_daily_open", arrowRight = "arrow_right", arrowUp = "arrow_up",
@@ -89,17 +115,17 @@ for alias, key in ALIASES do
 end
 
 -- Atlases cut into frames: confetti 4 x 4 of 64 px, splat 2 x 2 of 256 px.
-Assets.confetti = { id = "", cell = 64, cols = 4, count = 16 }
-Assets.splat = { id = "", cell = 256, cols = 2, count = 4 }
+Assets.confetti = { id = "rbxassetid://110384547399416", cell = 64, cols = 4, count = 16 }
+Assets.splat = { id = "rbxassetid://75189790140138", cell = 256, cols = 2, count = 4 }
 
 -- Shop product art, keyed by Config.Products id (fallback: the matching atlas icon at 64 px).
 Assets.shop = {
-	DoubleCoins = { id = "", colour = true },
-	AutoTag = { id = "", colour = true },
-	BiggerPen = { id = "", colour = true },
-	VIP = { id = "", colour = true },
-	LuckyLure = { id = "", colour = true },
-	LuckBoost30 = { id = "", colour = true },
+	DoubleCoins = { id = "rbxassetid://95600898352628", colour = true },
+	AutoTag = { id = "rbxassetid://77481007469328", colour = true },
+	BiggerPen = { id = "rbxassetid://100651713505347", colour = true },
+	VIP = { id = "rbxassetid://122206438725762", colour = true },
+	LuckyLure = { id = "rbxassetid://83633477763062", colour = true },
+	LuckBoost30 = { id = "rbxassetid://87158487741733", colour = true },
 } :: { [string]: Entry }
 for id, e in Assets.shop do
 	Assets.images["shop_" .. id] = e -- Ui.icon("shop_VIP", ...) works like any other key

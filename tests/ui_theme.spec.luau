@@ -92,7 +92,7 @@ t.test("assets: every glyph has an atlas cell, aliases share entries, empty ids 
 	t.eq(Assets.images.arrowRight, Assets.images.arrow_right)
 	for _, k in { "index", "daily", "shop", "settings", "rebirth", "pod", "island", "clock", "coin", "clover", "crown", "pen", "paint", "robux", "chest", "check", "close", "lock", "arrowRight" } do
 		t.ok(Assets.get(k) ~= nil, k)
-		t.eq(Assets.has(k), false, k)
+		t.eq(Assets.has(k), true, k) -- every image is uploaded (11 Dec): atlas glyphs take the atlas id
 	end
 	t.eq(Assets.isReal("rbxassetid://0"), false)
 	t.eq(Assets.isReal("rbxassetid://123"), true)
