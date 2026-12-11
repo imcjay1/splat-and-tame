@@ -62,11 +62,12 @@ def hue_gap(a: float, b: float) -> float:
     return min(d, 360 - d)
 
 
-def shade(h: str) -> str:
-    """Spec: 20 percent darker (HLS lightness x 0.80), slightly warmer (hue nudged 6 percent toward orange)."""
+def shade(h: str, warm: bool = True) -> str:
+    """Spec: 20 percent darker (HLS lightness x 0.80), slightly warmer (hue nudged 6 percent toward orange).
+    warm=False keeps the hue (used on Glassreach and Thunderhead, where a warm nudge turns slate and ice purple or brown)."""
     hh, l, s = hls(h)
-    dh = ((0.08 - hh + 0.5) % 1.0) - 0.5
-    return rgb2h(colorsys.hls_to_rgb((hh + dh * 0.06) % 1.0, l * 0.80, min(1.0, s * 1.05)))
+    dh = (((0.08 - hh + 0.5) % 1.0) - 0.5) if warm else 0.0
+    return rgb2h(colorsys.hls_to_rgb((hh + dh * 0.06) % 1.0, l * 0.80, min(1.0, s * (1.05 if warm else 1.0))))
 
 
 def light(h: str) -> str:
@@ -81,10 +82,10 @@ def dark(h: str) -> str:
     return rgb2h(tuple(v * 0.62 for v in h2rgb(h)))
 
 
-def shift(h: str, dhue: float = 0.0, dl: float = 0.0) -> str:
-    """Hue in degrees, lightness as an absolute HLS amount (0.04 = 4 percent)."""
+def shift(h: str, dhue: float = 0.0, dl: float = 0.0, sat: float = 1.0) -> str:
+    """Hue in degrees, lightness as an absolute HLS amount (0.04 = 4 percent), saturation as a factor."""
     hh, l, s = hls(h)
-    return rgb2h(colorsys.hls_to_rgb((hh + dhue / 360.0) % 1.0, max(0, min(1, l + dl)), s))
+    return rgb2h(colorsys.hls_to_rgb((hh + dhue / 360.0) % 1.0, max(0, min(1, l + dl)), max(0, min(1, s * sat))))
 
 
 def mix(a: str, b: str, t: float) -> str:
