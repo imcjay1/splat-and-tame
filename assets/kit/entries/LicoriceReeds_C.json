@@ -1,0 +1,87 @@
+{
+  "name": "LicoriceReeds_C",
+  "def": "tools/voxel/defs/candy/LicoriceReeds.py",
+  "variant": "C",
+  "category": "foliage",
+  "tags": [
+    "candy",
+    "bush",
+    "decor",
+    "solid"
+  ],
+  "island": "candy",
+  "palettes": [
+    "candy"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    16,
+    36,
+    16
+  ],
+  "footprintStuds": [
+    8.0,
+    18.0,
+    8.0
+  ],
+  "meshSizeStuds": [
+    8.0,
+    18.0,
+    7.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -9.0,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 152,
+  "budget": 3000,
+  "overBudget": false,
+  "voxelCount": 749,
+  "atlas": {
+    "width": 256,
+    "height": 256,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "LicoriceReeds_C",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 152,
+      "size": [
+        8.0,
+        18.0,
+        7.0
+      ],
+      "centre": [
+        0.0,
+        9.0,
+        0.0
+      ],
+      "transparency": 0.0,
+      "colour": null
+    }
+  ],
+  "geometryHash": "727435336730e61d",
+  "textureHash": {
+    "candy": "7fbcb675558175ca"
+  },
+  "files": {
+    "glb": "assets/kit/meshes/LicoriceReeds_C.glb",
+    "texture:candy": "assets/kit/textures/LicoriceReeds_C__candy.png",
+    "preview:candy": "assets/kit/previews/LicoriceReeds_C__candy.png"
+  },
+  "timings": {
+    "build": 0.001,
+    "mesh": 0.001,
+    "bake": 0.015,
+    "render": 0.186
+  },
+  "roblox": {
+    "model": null,
+    "textures": {}
+  }
+}

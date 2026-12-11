@@ -1,0 +1,90 @@
+{
+  "name": "WaferCap_B",
+  "def": "tools/voxel/defs/candy/WaferCap.py",
+  "variant": "B",
+  "category": "tile",
+  "tags": [
+    "candy",
+    "rim",
+    "cap",
+    "tileable"
+  ],
+  "island": "candy",
+  "palettes": [
+    "candy"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    32,
+    6,
+    16
+  ],
+  "footprintStuds": [
+    16.0,
+    3.0,
+    8.0
+  ],
+  "meshSizeStuds": [
+    16.0,
+    3.0,
+    8.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -1.5,
+    -0.0
+  ],
+  "groundY": 3.0,
+  "closedSides": [
+    "+x",
+    "-x"
+  ],
+  "tris": 90,
+  "budget": 600,
+  "overBudget": false,
+  "voxelCount": 2908,
+  "atlas": {
+    "width": 256,
+    "height": 256,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "WaferCap_B",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 90,
+      "size": [
+        16.0,
+        3.0,
+        8.0
+      ],
+      "centre": [
+        0.0,
+        1.5,
+        0.0
+      ],
+      "transparency": 0.0,
+      "colour": null
+    }
+  ],
+  "geometryHash": "cc18275b292341f8",
+  "textureHash": {
+    "candy": "eace46fd372d4016"
+  },
+  "files": {
+    "glb": "assets/kit/meshes/WaferCap_B.glb",
+    "texture:candy": "assets/kit/textures/WaferCap_B__candy.png",
+    "preview:candy": "assets/kit/previews/WaferCap_B__candy.png"
+  },
+  "timings": {
+    "build": 0.001,
+    "mesh": 0.001,
+    "bake": 0.004,
+    "render": 0.08
+  },
+  "roblox": {
+    "model": null,
+    "textures": {}
+  }
+}

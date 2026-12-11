@@ -1,0 +1,87 @@
+{
+  "name": "Lollipop_L_B",
+  "def": "tools/voxel/defs/candy/Lollipop.py",
+  "variant": "L_B",
+  "category": "foliage",
+  "tags": [
+    "candy",
+    "tree",
+    "decor",
+    "solid-trunk"
+  ],
+  "island": "candy",
+  "palettes": [
+    "candy"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    28,
+    48,
+    14
+  ],
+  "footprintStuds": [
+    14.0,
+    24.0,
+    7.0
+  ],
+  "meshSizeStuds": [
+    12.0,
+    23.5,
+    7.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -11.75,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 484,
+  "budget": 3000,
+  "overBudget": false,
+  "voxelCount": 3948,
+  "atlas": {
+    "width": 512,
+    "height": 256,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "Lollipop_L_B",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 484,
+      "size": [
+        12.0,
+        23.5,
+        7.0
+      ],
+      "centre": [
+        0.0,
+        11.75,
+        0.0
+      ],
+      "transparency": 0.0,
+      "colour": null
+    }
+  ],
+  "geometryHash": "7152a45a793a6b33",
+  "textureHash": {
+    "candy": "8e0ec9fc669afe10"
+  },
+  "files": {
+    "glb": "assets/kit/meshes/Lollipop_L_B.glb",
+    "texture:candy": "assets/kit/textures/Lollipop_L_B__candy.png",
+    "preview:candy": "assets/kit/previews/Lollipop_L_B__candy.png"
+  },
+  "timings": {
+    "build": 0.013,
+    "mesh": 0.002,
+    "bake": 0.043,
+    "render": 0.323
+  },
+  "roblox": {
+    "model": null,
+    "textures": {}
+  }
+}

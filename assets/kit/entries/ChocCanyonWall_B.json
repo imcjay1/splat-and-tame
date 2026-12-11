@@ -1,0 +1,91 @@
+{
+  "name": "ChocCanyonWall_B",
+  "def": "tools/voxel/defs/candy/ChocCanyonWall.py",
+  "variant": "B",
+  "category": "cliff",
+  "tags": [
+    "candy",
+    "wall",
+    "cliff",
+    "solid",
+    "tileable"
+  ],
+  "island": "candy",
+  "palettes": [
+    "candy"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    32,
+    28,
+    14
+  ],
+  "footprintStuds": [
+    16.0,
+    14.0,
+    7.0
+  ],
+  "meshSizeStuds": [
+    16.0,
+    14.0,
+    7.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -7.0,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [
+    "+x",
+    "-x"
+  ],
+  "tris": 56,
+  "budget": 2500,
+  "overBudget": false,
+  "voxelCount": 11032,
+  "atlas": {
+    "width": 512,
+    "height": 256,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "ChocCanyonWall_B",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 56,
+      "size": [
+        16.0,
+        14.0,
+        7.0
+      ],
+      "centre": [
+        0.0,
+        7.0,
+        0.0
+      ],
+      "transparency": 0.0,
+      "colour": null
+    }
+  ],
+  "geometryHash": "b1e8f63f2bd2c806",
+  "textureHash": {
+    "candy": "142c10ea4dbfed5b"
+  },
+  "files": {
+    "glb": "assets/kit/meshes/ChocCanyonWall_B.glb",
+    "texture:candy": "assets/kit/textures/ChocCanyonWall_B__candy.png",
+    "preview:candy": "assets/kit/previews/ChocCanyonWall_B__candy.png"
+  },
+  "timings": {
+    "build": 0.05,
+    "mesh": 0.028,
+    "bake": 0.084,
+    "render": 1.005
+  },
+  "roblox": {
+    "model": null,
+    "textures": {}
+  }
+}

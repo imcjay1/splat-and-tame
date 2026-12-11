@@ -1,0 +1,86 @@
+{
+  "name": "JellyCube_M_A",
+  "def": "tools/voxel/defs/candy/JellyCube.py",
+  "variant": "M_A",
+  "category": "prop",
+  "tags": [
+    "candy",
+    "decor",
+    "solid"
+  ],
+  "island": "candy",
+  "palettes": [
+    "candy"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    14,
+    16,
+    14
+  ],
+  "footprintStuds": [
+    7.0,
+    8.0,
+    7.0
+  ],
+  "meshSizeStuds": [
+    7.0,
+    8.0,
+    7.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -4.0,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 338,
+  "budget": 2000,
+  "overBudget": false,
+  "voxelCount": 1360,
+  "atlas": {
+    "width": 256,
+    "height": 128,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "JellyCube_M_A",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 338,
+      "size": [
+        7.0,
+        8.0,
+        7.0
+      ],
+      "centre": [
+        0.0,
+        4.0,
+        0.0
+      ],
+      "transparency": 0.0,
+      "colour": null
+    }
+  ],
+  "geometryHash": "71839bafdaf486e9",
+  "textureHash": {
+    "candy": "55320aac3d9d1f9f"
+  },
+  "files": {
+    "glb": "assets/kit/meshes/JellyCube_M_A.glb",
+    "texture:candy": "assets/kit/textures/JellyCube_M_A__candy.png",
+    "preview:candy": "assets/kit/previews/JellyCube_M_A__candy.png"
+  },
+  "timings": {
+    "build": 0.001,
+    "mesh": 0.001,
+    "bake": 0.012,
+    "render": 0.157
+  },
+  "roblox": {
+    "model": null,
+    "textures": {}
+  }
+}

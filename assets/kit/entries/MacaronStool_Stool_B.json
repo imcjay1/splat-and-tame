@@ -1,0 +1,86 @@
+{
+  "name": "MacaronStool_Stool_B",
+  "def": "tools/voxel/defs/candy/MacaronStool.py",
+  "variant": "Stool_B",
+  "category": "prop",
+  "tags": [
+    "candy",
+    "decor",
+    "solid"
+  ],
+  "island": "candy",
+  "palettes": [
+    "candy"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    16,
+    12,
+    16
+  ],
+  "footprintStuds": [
+    8.0,
+    6.0,
+    8.0
+  ],
+  "meshSizeStuds": [
+    7.0,
+    6.0,
+    7.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -3.0,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 408,
+  "budget": 2000,
+  "overBudget": false,
+  "voxelCount": 1716,
+  "atlas": {
+    "width": 256,
+    "height": 128,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "MacaronStool_Stool_B",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 408,
+      "size": [
+        7.0,
+        6.0,
+        7.0
+      ],
+      "centre": [
+        0.0,
+        3.0,
+        0.0
+      ],
+      "transparency": 0.0,
+      "colour": null
+    }
+  ],
+  "geometryHash": "e8a3a24ca43b1e5d",
+  "textureHash": {
+    "candy": "81d04f80a0b32d1d"
+  },
+  "files": {
+    "glb": "assets/kit/meshes/MacaronStool_Stool_B.glb",
+    "texture:candy": "assets/kit/textures/MacaronStool_Stool_B__candy.png",
+    "preview:candy": "assets/kit/previews/MacaronStool_Stool_B__candy.png"
+  },
+  "timings": {
+    "build": 0.001,
+    "mesh": 0.001,
+    "bake": 0.012,
+    "render": 0.167
+  },
+  "roblox": {
+    "model": null,
+    "textures": {}
+  }
+}

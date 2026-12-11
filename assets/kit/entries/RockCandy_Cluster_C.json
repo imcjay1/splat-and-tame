@@ -1,0 +1,87 @@
+{
+  "name": "RockCandy_Cluster_C",
+  "def": "tools/voxel/defs/candy/RockCandy.py",
+  "variant": "Cluster_C",
+  "category": "rock",
+  "tags": [
+    "candy",
+    "rock",
+    "decor",
+    "solid"
+  ],
+  "island": "candy",
+  "palettes": [
+    "candy"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    22,
+    26,
+    22
+  ],
+  "footprintStuds": [
+    11.0,
+    13.0,
+    11.0
+  ],
+  "meshSizeStuds": [
+    11.0,
+    12.0,
+    10.5
+  ],
+  "pivotOffset": [
+    -0.0,
+    -6.0,
+    0.25
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 702,
+  "budget": 2500,
+  "overBudget": false,
+  "voxelCount": 1734,
+  "atlas": {
+    "width": 512,
+    "height": 256,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "RockCandy_Cluster_C",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 702,
+      "size": [
+        11.0,
+        12.0,
+        10.5
+      ],
+      "centre": [
+        0.0,
+        6.0,
+        -0.25
+      ],
+      "transparency": 0.0,
+      "colour": null
+    }
+  ],
+  "geometryHash": "d3d165510703a169",
+  "textureHash": {
+    "candy": "1722b2691dd9bd52"
+  },
+  "files": {
+    "glb": "assets/kit/meshes/RockCandy_Cluster_C.glb",
+    "texture:candy": "assets/kit/textures/RockCandy_Cluster_C__candy.png",
+    "preview:candy": "assets/kit/previews/RockCandy_Cluster_C__candy.png"
+  },
+  "timings": {
+    "build": 0.042,
+    "mesh": 0.019,
+    "bake": 0.128,
+    "render": 0.834
+  },
+  "roblox": {
+    "model": null,
+    "textures": {}
+  }
+}

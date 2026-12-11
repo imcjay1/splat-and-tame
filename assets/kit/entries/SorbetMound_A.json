@@ -1,0 +1,87 @@
+{
+  "name": "SorbetMound_A",
+  "def": "tools/voxel/defs/candy/SorbetMound.py",
+  "variant": "A",
+  "category": "cliff",
+  "tags": [
+    "candy",
+    "slope",
+    "walkable",
+    "solid"
+  ],
+  "island": "candy",
+  "palettes": [
+    "candy"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    48,
+    22,
+    40
+  ],
+  "footprintStuds": [
+    24.0,
+    11.0,
+    20.0
+  ],
+  "meshSizeStuds": [
+    24.0,
+    11.0,
+    20.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -5.5,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 376,
+  "budget": 2500,
+  "overBudget": false,
+  "voxelCount": 13136,
+  "atlas": {
+    "width": 512,
+    "height": 512,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "SorbetMound_A",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 376,
+      "size": [
+        24.0,
+        11.0,
+        20.0
+      ],
+      "centre": [
+        0.0,
+        5.5,
+        0.0
+      ],
+      "transparency": 0.0,
+      "colour": null
+    }
+  ],
+  "geometryHash": "5366f7d77ea90d90",
+  "textureHash": {
+    "candy": "d6e45a1f32b8d1ae"
+  },
+  "files": {
+    "glb": "assets/kit/meshes/SorbetMound_A.glb",
+    "texture:candy": "assets/kit/textures/SorbetMound_A__candy.png",
+    "preview:candy": "assets/kit/previews/SorbetMound_A__candy.png"
+  },
+  "timings": {
+    "build": 0.057,
+    "mesh": 0.028,
+    "bake": 0.158,
+    "render": 1.745
+  },
+  "roblox": {
+    "model": null,
+    "textures": {}
+  }
+}

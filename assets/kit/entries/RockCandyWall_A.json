@@ -1,0 +1,87 @@
+{
+  "name": "RockCandyWall_A",
+  "def": "tools/voxel/defs/candy/RockCandyWall.py",
+  "variant": "A",
+  "category": "cliff",
+  "tags": [
+    "candy",
+    "wall",
+    "cliff",
+    "solid"
+  ],
+  "island": "candy",
+  "palettes": [
+    "candy"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    48,
+    38,
+    14
+  ],
+  "footprintStuds": [
+    24.0,
+    19.0,
+    7.0
+  ],
+  "meshSizeStuds": [
+    24.0,
+    19.0,
+    7.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -9.5,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 1074,
+  "budget": 2500,
+  "overBudget": false,
+  "voxelCount": 12367,
+  "atlas": {
+    "width": 512,
+    "height": 512,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "RockCandyWall_A",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 1074,
+      "size": [
+        24.0,
+        19.0,
+        7.0
+      ],
+      "centre": [
+        0.0,
+        9.5,
+        0.0
+      ],
+      "transparency": 0.0,
+      "colour": null
+    }
+  ],
+  "geometryHash": "525791d675a1aedb",
+  "textureHash": {
+    "candy": "4e88da3574d327db"
+  },
+  "files": {
+    "glb": "assets/kit/meshes/RockCandyWall_A.glb",
+    "texture:candy": "assets/kit/textures/RockCandyWall_A__candy.png",
+    "preview:candy": "assets/kit/previews/RockCandyWall_A__candy.png"
+  },
+  "timings": {
+    "build": 0.09,
+    "mesh": 0.028,
+    "bake": 0.263,
+    "render": 1.749
+  },
+  "roblox": {
+    "model": null,
+    "textures": {}
+  }
+}

@@ -1,0 +1,107 @@
+{
+  "name": "TaffyMachine_A",
+  "def": "tools/voxel/defs/candy/TaffyMachine.py",
+  "variant": "A",
+  "category": "building",
+  "tags": [
+    "candy",
+    "setpiece",
+    "building",
+    "solid"
+  ],
+  "island": "candy",
+  "palettes": [
+    "candy"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    44,
+    58,
+    36
+  ],
+  "footprintStuds": [
+    22.0,
+    29.0,
+    18.0
+  ],
+  "meshSizeStuds": [
+    22.0,
+    27.0,
+    18.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -13.5,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 1758,
+  "budget": 6000,
+  "overBudget": false,
+  "voxelCount": 28182,
+  "atlas": {
+    "width": 1024,
+    "height": 512,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "TaffyMachine_A",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 1748,
+      "size": [
+        22.0,
+        27.0,
+        18.0
+      ],
+      "centre": [
+        0.0,
+        13.5,
+        0.0
+      ],
+      "transparency": 0.0,
+      "colour": null
+    },
+    {
+      "name": "TaffyMachine_A_Glow",
+      "material": "Neon",
+      "textured": false,
+      "tris": 10,
+      "size": [
+        1.0,
+        0.5,
+        0.5
+      ],
+      "centre": [
+        -6.0,
+        6.25,
+        -6.75
+      ],
+      "transparency": 0.0,
+      "colour": {
+        "candy": "#8FF0D0"
+      }
+    }
+  ],
+  "geometryHash": "eea264fb02917281",
+  "textureHash": {
+    "candy": "bd8436c5804ba5c4"
+  },
+  "files": {
+    "glb": "assets/kit/meshes/TaffyMachine_A.glb",
+    "texture:candy": "assets/kit/textures/TaffyMachine_A__candy.png",
+    "preview:candy": "assets/kit/previews/TaffyMachine_A__candy.png"
+  },
+  "timings": {
+    "build": 0.235,
+    "mesh": 0.125,
+    "bake": 0.439,
+    "render": 2.768
+  },
+  "roblox": {
+    "model": null,
+    "textures": {}
+  }
+}

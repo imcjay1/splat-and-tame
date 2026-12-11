@@ -1,0 +1,86 @@
+{
+  "name": "SprinkleScatter_A",
+  "def": "tools/voxel/defs/candy/SprinkleScatter.py",
+  "variant": "A",
+  "category": "prop",
+  "tags": [
+    "candy",
+    "decor",
+    "decal"
+  ],
+  "island": "candy",
+  "palettes": [
+    "candy"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    24,
+    2,
+    24
+  ],
+  "footprintStuds": [
+    12.0,
+    1.0,
+    12.0
+  ],
+  "meshSizeStuds": [
+    11.0,
+    0.5,
+    10.5
+  ],
+  "pivotOffset": [
+    -0.0,
+    -0.25,
+    0.25
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 240,
+  "budget": 2000,
+  "overBudget": false,
+  "voxelCount": 60,
+  "atlas": {
+    "width": 128,
+    "height": 128,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "SprinkleScatter_A",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 240,
+      "size": [
+        11.0,
+        0.5,
+        10.5
+      ],
+      "centre": [
+        0.0,
+        0.25,
+        -0.25
+      ],
+      "transparency": 0.0,
+      "colour": null
+    }
+  ],
+  "geometryHash": "1c3a9996a373ac2c",
+  "textureHash": {
+    "candy": "6f3003dde41ff591"
+  },
+  "files": {
+    "glb": "assets/kit/meshes/SprinkleScatter_A.glb",
+    "texture:candy": "assets/kit/textures/SprinkleScatter_A__candy.png",
+    "preview:candy": "assets/kit/previews/SprinkleScatter_A__candy.png"
+  },
+  "timings": {
+    "build": 0.002,
+    "mesh": 0.001,
+    "bake": 0.006,
+    "render": 0.085
+  },
+  "roblox": {
+    "model": null,
+    "textures": {}
+  }
+}

@@ -1,0 +1,86 @@
+{
+  "name": "CookieStone_C",
+  "def": "tools/voxel/defs/candy/CookieStone.py",
+  "variant": "C",
+  "category": "tile",
+  "tags": [
+    "candy",
+    "ground",
+    "walkable"
+  ],
+  "island": "candy",
+  "palettes": [
+    "candy"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    16,
+    4,
+    16
+  ],
+  "footprintStuds": [
+    8.0,
+    2.0,
+    8.0
+  ],
+  "meshSizeStuds": [
+    8.0,
+    1.5,
+    8.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -0.75,
+    -0.0
+  ],
+  "groundY": 1.5,
+  "closedSides": [],
+  "tris": 192,
+  "budget": 600,
+  "overBudget": false,
+  "voxelCount": 580,
+  "atlas": {
+    "width": 256,
+    "height": 64,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "CookieStone_C",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 192,
+      "size": [
+        8.0,
+        1.5,
+        8.0
+      ],
+      "centre": [
+        0.0,
+        0.75,
+        0.0
+      ],
+      "transparency": 0.0,
+      "colour": null
+    }
+  ],
+  "geometryHash": "5e3a412a07905cd1",
+  "textureHash": {
+    "candy": "2cf26f0f20231a74"
+  },
+  "files": {
+    "glb": "assets/kit/meshes/CookieStone_C.glb",
+    "texture:candy": "assets/kit/textures/CookieStone_C__candy.png",
+    "preview:candy": "assets/kit/previews/CookieStone_C__candy.png"
+  },
+  "timings": {
+    "build": 0.001,
+    "mesh": 0.001,
+    "bake": 0.009,
+    "render": 0.16
+  },
+  "roblox": {
+    "model": null,
+    "textures": {}
+  }
+}
