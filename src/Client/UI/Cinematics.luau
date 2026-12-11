@@ -53,6 +53,10 @@ local localPlayer = Players.LocalPlayer
 local RENDER_NAME = "SplatCinematic"
 local LOCK = "cinematic"
 local DROPS = 24
+-- The big tier word sits above the full-screen flash: the Secret aurora wash used to lie over its dark plate and turn
+-- purple on purple (QA 11 Dec retest 2 issue 3, 1.7:1). Pure white and ink never get washed this way.
+local FLASH_Z = 9
+local TITLE_Z = FLASH_Z + 1
 
 local queue = CinematicQueue.new(2)
 local running = false
@@ -100,7 +104,7 @@ local function ensureGui()
 	ui.root = root
 	ui.scale = Ui.make("UIScale", { Scale = 1 }, root)
 	-- root is sized in screen px / scale each frame so design px work like the HUD
-	ui.flash = Ui.frame({ Name = "Flash", Size = UDim2.fromScale(1, 1), BackgroundColor3 = Ui.rgb(0xFFFFFF), BackgroundTransparency = 1, ZIndex = 9, Active = false }, root)
+	ui.flash = Ui.frame({ Name = "Flash", Size = UDim2.fromScale(1, 1), BackgroundColor3 = Ui.rgb(0xFFFFFF), BackgroundTransparency = 1, ZIndex = FLASH_Z, Active = false }, root)
 	ui.flashAurora = Ui.make("UIGradient", { Name = "Aurora", Color = colourSeq(Theme.recipes.aurora.stops), Rotation = 0, Enabled = false }, ui.flash)
 
 	-- paint droplets that converge on the creature during the freeze (screen-space)
@@ -139,7 +143,7 @@ local function ensureGui()
 	end
 
 	-- the big centre tier word (Mythic, Secret), with two glitch copies for Secret
-	ui.title = TierWord.build(root, { Name = "BigTier", size = 64, Size = UDim2.fromOffset(10, 84), AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.22), ZIndex = 6 })
+	ui.title = TierWord.build(root, { Name = "BigTier", size = 64, Size = UDim2.fromOffset(10, 84), AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.22), ZIndex = TITLE_Z })
 	ui.titleScale = Ui.make("UIScale", { Scale = 1 }, ui.title.holder)
 	ui.titleGhosts = {}
 	for i, tint in { 0x3FE0D0, 0xFF4FA3 } do

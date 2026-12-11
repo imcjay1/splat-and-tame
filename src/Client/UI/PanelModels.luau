@@ -476,6 +476,21 @@ function PanelModels.hitButton(points: { { x: number, y: number } }, rects: { Hi
 	return nil
 end
 
+-- Points to hit-test a backdrop tap against HUD rects. The rects are AbsolutePosition values, which exclude the top
+-- inset; GetMouseLocation includes it (QA 11 Dec retest 2: tapping Index hit the button one row lower, 58 px off).
+-- So the tap's own `input.Position` (no inset) goes first and the mouse location is only a fallback with the inset
+-- taken off. No "plus inset" candidate: that is the wrong space and could only ever hit a neighbour.
+function PanelModels.tapPoints(inputPos: { x: number, y: number }?, mouse: { x: number, y: number }?, inset: { x: number, y: number }): { { x: number, y: number } }
+	local out = {}
+	if inputPos then
+		table.insert(out, { x = inputPos.x, y = inputPos.y })
+	end
+	if mouse and not inputPos then
+		table.insert(out, { x = mouse.x - inset.x, y = mouse.y - inset.y })
+	end
+	return out
+end
+
 export type PathDot = { x: number, y: number, segment: number, order: number } -- segment i links day i to day i+1
 -- Dotted path (5 px dots, 7 px apart) between tile centres, only inside a row (rows wrap on phone portrait).
 function PanelModels.pathDots(tiles: { DailyTile }): { PathDot }

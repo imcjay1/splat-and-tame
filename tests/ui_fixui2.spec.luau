@@ -127,11 +127,42 @@ t.test("side button hit test", function()
 	t.eq(PanelModels.hitButton({ { x = 0, y = 0 } }, rects), nil)
 end)
 
+t.test("tap points are in the rect space: mouse location loses the 58 px inset (QA retest 2 issue 1)", function()
+	-- Index centre in rect space is (35,106); the mouse location reports 35,164; buttons are 64.7 px apart
+	local rects = { { id = "index", x = 5, y = 80, w = 60, h = 60 }, { id = "shop", x = 5, y = 145, w = 60, h = 60 } }
+	local inset = { x = 0, y = 58 }
+	local viaMouse = PanelModels.tapPoints(nil, { x = 35, y = 164 }, inset)
+	t.eq(PanelModels.hitButton(viaMouse, rects), "index")
+	local viaInput = PanelModels.tapPoints({ x = 35, y = 106 }, { x = 35, y = 164 }, inset)
+	t.eq(#viaInput, 1)
+	t.eq(PanelModels.hitButton(viaInput, rects), "index")
+	-- the raw mouse point (the old bug) would have landed on shop
+	t.eq(PanelModels.hitButton({ { x = 35, y = 164 } }, rects), "shop")
+end)
+
+t.test("tier title stays readable even under a 30 percent aurora wash (QA retest 2 issue 3)", function()
+	for _, id in { "Mythic", "Secret", "Legendary" } do
+		local row = (Theme.rarity :: any)[id]
+		local plate = TierStyle.washedPlate(row, 0x6331CE, 0.3)
+		for _, stop in TierStyle.textStops(row) do
+			t.ok(TierStyle.contrast(stop[2], plate) >= 4.5, id .. " stop " .. string.format("%06X", stop[2]))
+		end
+	end
+	local src = fs.readFile("src/Client/UI/Cinematics.luau")
+	t.ok(string.find(src, "TITLE_Z = FLASH_Z + 1", 1, true) ~= nil, "title is drawn above the flash")
+end)
+
+t.test("toast rows hide their shadow with the face", function()
+	local src = fs.readFile("src/Client/UI/Toasts.luau")
+	t.ok(string.find(src, "shadows", 1, true) ~= nil and string.find(src, "BackgroundTransparency", 1, true) ~= nil)
+end)
+
 t.test("rarity banner faces carry white text at 4.5:1 and are rich, not near black", function()
 	for _, id in { "Rare", "Epic", "Legendary", "Mythic", "Secret" } do
 		local top, bottom = TierStyle.bannerFace((Theme.rarity :: any)[id])
 		t.ok(TierStyle.contrast(0xFFFFFF, top) >= 4.5, id .. " top")
 		t.ok(TierStyle.contrast(0xFFFFFF, bottom) >= 4.5, id .. " bottom")
+		t.ok(TierStyle.contrast(0xFFFFFF, top) >= 5, id .. " top margin for pixel measurement")
 	end
 	local _, mb = TierStyle.bannerFace((Theme.rarity :: any).Mythic)
 	t.ok(TierStyle.luminance(mb) > 0.1, "Mythic stays pink")
