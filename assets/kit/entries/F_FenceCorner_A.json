@@ -1,0 +1,89 @@
+{
+  "name": "F_FenceCorner_A",
+  "def": "tools/voxel/defs/structures/F_FenceCorner.py",
+  "variant": "A",
+  "category": "fence",
+  "tags": [
+    "fence",
+    "boundary"
+  ],
+  "island": "meadow",
+  "palettes": [
+    "meadow",
+    "candy"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    16,
+    9,
+    16
+  ],
+  "footprintStuds": [
+    8.0,
+    4.5,
+    8.0
+  ],
+  "meshSizeStuds": [
+    8.0,
+    4.5,
+    8.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -2.25,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 102,
+  "budget": 300,
+  "overBudget": false,
+  "voxelCount": 332,
+  "atlas": {
+    "width": 128,
+    "height": 128,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "F_FenceCorner_A",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 102,
+      "size": [
+        8.0,
+        4.5,
+        8.0
+      ],
+      "centre": [
+        0.0,
+        2.25,
+        0.0
+      ],
+      "transparency": 0.0,
+      "colour": null
+    }
+  ],
+  "geometryHash": "4ce58cf58b6f8028",
+  "textureHash": {
+    "meadow": "e72c756e6061a36f",
+    "candy": "f6e2b474db353506"
+  },
+  "files": {
+    "glb": "assets/kit/meshes/F_FenceCorner_A.glb",
+    "texture:meadow": "assets/kit/textures/F_FenceCorner_A__meadow.png",
+    "preview:meadow": "assets/kit/previews/F_FenceCorner_A__meadow.png",
+    "texture:candy": "assets/kit/textures/F_FenceCorner_A__candy.png",
+    "preview:candy": "assets/kit/previews/F_FenceCorner_A__candy.png"
+  },
+  "timings": {
+    "build": 0.013,
+    "mesh": 0.002,
+    "bake": 0.011,
+    "render": 0.268
+  },
+  "roblox": {
+    "model": null,
+    "textures": {}
+  }
+}

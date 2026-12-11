@@ -1,0 +1,97 @@
+{
+  "name": "G_Sign_Stage_A",
+  "def": "tools/voxel/defs/structures/G_Sign_Stage.py",
+  "variant": "A",
+  "category": "prop",
+  "tags": [
+    "sign",
+    "gate"
+  ],
+  "island": "meadow",
+  "palettes": [
+    "meadow",
+    "candy",
+    "crystal",
+    "storm"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    22,
+    20,
+    5
+  ],
+  "footprintStuds": [
+    11.0,
+    10.0,
+    2.5
+  ],
+  "meshSizeStuds": [
+    10.0,
+    10.0,
+    2.5
+  ],
+  "pivotOffset": [
+    -0.0,
+    -5.0,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 128,
+  "budget": 300,
+  "overBudget": false,
+  "voxelCount": 774,
+  "atlas": {
+    "width": 256,
+    "height": 128,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "G_Sign_Stage_A",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 128,
+      "size": [
+        10.0,
+        10.0,
+        2.5
+      ],
+      "centre": [
+        0.0,
+        5.0,
+        0.0
+      ],
+      "transparency": 0.0,
+      "colour": null
+    }
+  ],
+  "geometryHash": "331a27f4a5b85c8f",
+  "textureHash": {
+    "meadow": "0f088008d6d65fe6",
+    "candy": "5146a896e24e42d5",
+    "crystal": "771621fe2ad1c752",
+    "storm": "c825b0f2a17e6ee6"
+  },
+  "files": {
+    "glb": "assets/kit/meshes/G_Sign_Stage_A.glb",
+    "texture:meadow": "assets/kit/textures/G_Sign_Stage_A__meadow.png",
+    "preview:meadow": "assets/kit/previews/G_Sign_Stage_A__meadow.png",
+    "texture:candy": "assets/kit/textures/G_Sign_Stage_A__candy.png",
+    "preview:candy": "assets/kit/previews/G_Sign_Stage_A__candy.png",
+    "texture:crystal": "assets/kit/textures/G_Sign_Stage_A__crystal.png",
+    "preview:crystal": "assets/kit/previews/G_Sign_Stage_A__crystal.png",
+    "texture:storm": "assets/kit/textures/G_Sign_Stage_A__storm.png",
+    "preview:storm": "assets/kit/previews/G_Sign_Stage_A__storm.png"
+  },
+  "timings": {
+    "build": 0.001,
+    "mesh": 0.001,
+    "bake": 0.016,
+    "render": 0.557
+  },
+  "roblox": {
+    "model": null,
+    "textures": {}
+  }
+}
