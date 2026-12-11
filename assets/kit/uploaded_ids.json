@@ -1,6 +1,135 @@
 {
   "note": "Roblox ids for kit pieces. Written only by the upload agent through tools/voxel/upload.py (record, record-batch, rbxm-batch). geometryHash/textureHash say which build an id belongs to; the manifest drops ids whose art has changed.",
   "pieces": {
+    "B_Bridge_End_A": {
+      "modelId": "103428245954050",
+      "geometryHash": "3e2d999f11850908",
+      "glbHash": "320ad84d7e164306",
+      "tris": 446,
+      "operation": "08625d1a-5365-4078-a0f0-81e4da6a2ea4",
+      "uploadedAt": "2026-12-11T22:30:01Z",
+      "file": "assets/kit/meshes/B_Bridge_End_A.glb",
+      "parts": [
+        {
+          "name": "B_Bridge_End_A",
+          "meshId": "72357787833430",
+          "textureId": "123461695460893"
+        },
+        {
+          "name": "B_Bridge_End_A_Glow",
+          "meshId": "101853555564770",
+          "textureId": null
+        }
+      ],
+      "textures": {
+        "meadow": {
+          "imageId": "123461695460893",
+          "textureHash": "26fdcfa5d5ae669b",
+          "source": "model-import",
+          "uploadedAt": "2026-12-11T22:30:01Z"
+        },
+        "hub": {
+          "imageId": "119075362150848",
+          "textureHash": "16fab96a678bea51",
+          "operation": "pack:Hub_002",
+          "uploadedAt": "2026-12-11T22:30:21Z",
+          "file": "assets/kit/textures/B_Bridge_End_A__hub.png"
+        }
+      }
+    },
+    "D_Bench_A": {
+      "modelId": "128347373136731",
+      "geometryHash": "ae553e1d32bb012c",
+      "glbHash": "acf7b67a13a94791",
+      "tris": 104,
+      "operation": "8964206b-6b9d-4dd9-b812-c785d585bcac",
+      "uploadedAt": "2026-12-11T22:30:19Z",
+      "file": "assets/kit/meshes/D_Bench_A.glb",
+      "parts": [
+        {
+          "name": "D_Bench_A",
+          "meshId": "75674930033283",
+          "textureId": "109613760482209"
+        }
+      ],
+      "textures": {
+        "meadow_a": {
+          "imageId": "109613760482209",
+          "textureHash": "8417e3436d2c07cf",
+          "source": "model-import",
+          "uploadedAt": "2026-12-11T22:30:19Z"
+        },
+        "hub": {
+          "imageId": "109613760482209",
+          "textureHash": "8417e3436d2c07cf",
+          "operation": "pack:Hub_002",
+          "uploadedAt": "2026-12-11T22:30:21Z",
+          "file": "assets/kit/textures/D_Bench_A__hub.png"
+        }
+      }
+    },
+    "F_FenceGate_A": {
+      "modelId": "128347373136731",
+      "geometryHash": "9e2ba9ee51831aeb",
+      "glbHash": "b8b4b89016312d3f",
+      "tris": 136,
+      "operation": "8964206b-6b9d-4dd9-b812-c785d585bcac",
+      "uploadedAt": "2026-12-11T22:30:19Z",
+      "file": "assets/kit/meshes/F_FenceGate_A.glb",
+      "parts": [
+        {
+          "name": "F_FenceGate_A",
+          "meshId": "98251876039479",
+          "textureId": "85962450977643"
+        }
+      ],
+      "textures": {
+        "meadow": {
+          "imageId": "85962450977643",
+          "textureHash": "4f66606e930cf158",
+          "source": "model-import",
+          "uploadedAt": "2026-12-11T22:30:19Z"
+        },
+        "hub": {
+          "imageId": "109714820204264",
+          "textureHash": "158452507b405f90",
+          "operation": "pack:Hub_002",
+          "uploadedAt": "2026-12-11T22:30:22Z",
+          "file": "assets/kit/textures/F_FenceGate_A__hub.png"
+        }
+      }
+    },
+    "F_Fence_8_A": {
+      "modelId": "128347373136731",
+      "geometryHash": "d775270b60abbb0e",
+      "glbHash": "4575d4a2180f7150",
+      "tris": 74,
+      "operation": "8964206b-6b9d-4dd9-b812-c785d585bcac",
+      "uploadedAt": "2026-12-11T22:30:19Z",
+      "file": "assets/kit/meshes/F_Fence_8_A.glb",
+      "parts": [
+        {
+          "name": "F_Fence_8_A",
+          "meshId": "107650303758352",
+          "textureId": "75264194505153"
+        }
+      ],
+      "textures": {
+        "meadow": {
+          "imageId": "75264194505153",
+          "textureHash": "2c8a3345ef79831f",
+          "source": "model-import",
+          "uploadedAt": "2026-12-11T22:30:19Z"
+        },
+        "hub": {
+          "imageId": "111865268995318",
+          "textureHash": "3ddb8a0718f00c14",
+          "operation": "pack:Hub_003",
+          "uploadedAt": "2026-12-11T22:30:23Z",
+          "file": "assets/kit/textures/F_Fence_8_A__hub.png"
+        }
+      }
+    },
     "G_Sign_Stage_A": {
       "modelId": "73284718424028",
       "geometryHash": "1b5ed6701da4fe4a",
@@ -29,6 +158,73 @@
           "operation": "pack:proof_001",
           "uploadedAt": "2026-12-11T22:09:07Z",
           "file": "assets/kit/textures/G_Sign_Stage_A__hub.png"
+        }
+      }
+    },
+    "G_WelcomeArch_A": {
+      "modelId": "103428245954050",
+      "geometryHash": "7471630b965ac7be",
+      "glbHash": "5473d966c04618f2",
+      "tris": 370,
+      "operation": "08625d1a-5365-4078-a0f0-81e4da6a2ea4",
+      "uploadedAt": "2026-12-11T22:30:01Z",
+      "file": "assets/kit/meshes/G_WelcomeArch_A.glb",
+      "parts": [
+        {
+          "name": "G_WelcomeArch_A",
+          "meshId": "138470676712796",
+          "textureId": "113723631670154"
+        }
+      ],
+      "textures": {
+        "meadow": {
+          "imageId": "113723631670154",
+          "textureHash": "daa307c6075580f6",
+          "source": "model-import",
+          "uploadedAt": "2026-12-11T22:30:01Z"
+        },
+        "hub": {
+          "imageId": "78364396759864",
+          "textureHash": "8cedfac8e9ce5db8",
+          "operation": "pack:Hub_002",
+          "uploadedAt": "2026-12-11T22:30:21Z",
+          "file": "assets/kit/textures/G_WelcomeArch_A__hub.png"
+        }
+      }
+    },
+    "H_EggShop_A": {
+      "modelId": "103428245954050",
+      "geometryHash": "7f3156d165e44d97",
+      "glbHash": "47ca5717a1205bc5",
+      "tris": 962,
+      "operation": "08625d1a-5365-4078-a0f0-81e4da6a2ea4",
+      "uploadedAt": "2026-12-11T22:30:00Z",
+      "file": "assets/kit/meshes/H_EggShop_A.glb",
+      "parts": [
+        {
+          "name": "H_EggShop_A",
+          "meshId": "84567772399376",
+          "textureId": "79055845183910"
+        },
+        {
+          "name": "H_EggShop_A_Glow",
+          "meshId": "99168645124412",
+          "textureId": null
+        }
+      ],
+      "textures": {
+        "meadow": {
+          "imageId": "79055845183910",
+          "textureHash": "6f61fae44cd4b8c6",
+          "source": "model-import",
+          "uploadedAt": "2026-12-11T22:30:01Z"
+        },
+        "hub": {
+          "imageId": "80067358357316",
+          "textureHash": "3fd0e1e1767dc4cb",
+          "operation": "pack:Hub_002",
+          "uploadedAt": "2026-12-11T22:30:20Z",
+          "file": "assets/kit/textures/H_EggShop_A__hub.png"
         }
       }
     },
@@ -70,6 +266,68 @@
           "operation": "pack:proof_001",
           "uploadedAt": "2026-12-11T22:09:07Z",
           "file": "assets/kit/textures/H_Fountain_A__hub.png"
+        }
+      }
+    },
+    "H_House_A": {
+      "modelId": "103428245954050",
+      "geometryHash": "7261b84e03ad3287",
+      "glbHash": "ec8f3373f681ea9b",
+      "tris": 492,
+      "operation": "08625d1a-5365-4078-a0f0-81e4da6a2ea4",
+      "uploadedAt": "2026-12-11T22:30:01Z",
+      "file": "assets/kit/meshes/H_House_A.glb",
+      "parts": [
+        {
+          "name": "H_House_A",
+          "meshId": "71210426869449",
+          "textureId": "114091403989924"
+        }
+      ],
+      "textures": {
+        "meadow": {
+          "imageId": "114091403989924",
+          "textureHash": "2b9c12f4975d1fbb",
+          "source": "model-import",
+          "uploadedAt": "2026-12-11T22:30:01Z"
+        },
+        "hub": {
+          "imageId": "79466102282245",
+          "textureHash": "4edca156aceb4254",
+          "operation": "pack:Hub_002",
+          "uploadedAt": "2026-12-11T22:30:20Z",
+          "file": "assets/kit/textures/H_House_A__hub.png"
+        }
+      }
+    },
+    "H_House_C": {
+      "modelId": "103428245954050",
+      "geometryHash": "4108048e5dfc2e2b",
+      "glbHash": "7435dc8fe643a17a",
+      "tris": 362,
+      "operation": "08625d1a-5365-4078-a0f0-81e4da6a2ea4",
+      "uploadedAt": "2026-12-11T22:30:01Z",
+      "file": "assets/kit/meshes/H_House_C.glb",
+      "parts": [
+        {
+          "name": "H_House_C",
+          "meshId": "95799711029048",
+          "textureId": "132637696405269"
+        }
+      ],
+      "textures": {
+        "meadow": {
+          "imageId": "132637696405269",
+          "textureHash": "768ee4c424b40889",
+          "source": "model-import",
+          "uploadedAt": "2026-12-11T22:30:01Z"
+        },
+        "hub": {
+          "imageId": "134110981184073",
+          "textureHash": "2989373641ec5868",
+          "operation": "pack:Hub_002",
+          "uploadedAt": "2026-12-11T22:30:21Z",
+          "file": "assets/kit/textures/H_House_C__hub.png"
         }
       }
     },
@@ -140,6 +398,119 @@
         }
       }
     },
+    "H_PlazaTile_C": {
+      "modelId": "103428245954050",
+      "geometryHash": "8e18c44c925c0fd8",
+      "glbHash": "a6bb8e5208b59b3f",
+      "tris": 126,
+      "operation": "08625d1a-5365-4078-a0f0-81e4da6a2ea4",
+      "uploadedAt": "2026-12-11T22:30:02Z",
+      "file": "assets/kit/meshes/H_PlazaTile_C.glb",
+      "parts": [
+        {
+          "name": "H_PlazaTile_C",
+          "meshId": "121646978701485",
+          "textureId": "87855702523262"
+        }
+      ],
+      "textures": {
+        "meadow": {
+          "imageId": "87855702523262",
+          "textureHash": "b543e7451cc5274e",
+          "source": "model-import",
+          "uploadedAt": "2026-12-11T22:30:02Z"
+        },
+        "hub": {
+          "imageId": "93524981368449",
+          "textureHash": "627d03e1d95cf2ac",
+          "operation": "pack:Hub_002",
+          "uploadedAt": "2026-12-11T22:30:21Z",
+          "file": "assets/kit/textures/H_PlazaTile_C__hub.png"
+        }
+      }
+    },
+    "H_Portal_Candy": {
+      "modelId": "103428245954050",
+      "geometryHash": "f734dbc75e24ec3e",
+      "glbHash": "eb2092b3c35ddd3d",
+      "tris": 2494,
+      "operation": "08625d1a-5365-4078-a0f0-81e4da6a2ea4",
+      "uploadedAt": "2026-12-11T22:30:00Z",
+      "file": "assets/kit/meshes/H_Portal_Candy.glb",
+      "parts": [
+        {
+          "name": "H_Portal_Candy",
+          "meshId": "72577837308828",
+          "textureId": "114081622279212"
+        },
+        {
+          "name": "H_Portal_Candy_Water",
+          "meshId": "107455858594510",
+          "textureId": null
+        },
+        {
+          "name": "H_Portal_Candy_Glow",
+          "meshId": "139854990488567",
+          "textureId": null
+        }
+      ],
+      "textures": {
+        "meadow": {
+          "imageId": "114081622279212",
+          "textureHash": "c96ebce2862db593",
+          "source": "model-import",
+          "uploadedAt": "2026-12-11T22:30:00Z"
+        },
+        "hub": {
+          "imageId": "124328529108442",
+          "textureHash": "809f2aed4214a32c",
+          "operation": "pack:Hub_002",
+          "uploadedAt": "2026-12-11T22:30:20Z",
+          "file": "assets/kit/textures/H_Portal_Candy__hub.png"
+        }
+      }
+    },
+    "H_Portal_Crystal": {
+      "modelId": "103428245954050",
+      "geometryHash": "3aa10da7a38ca29b",
+      "glbHash": "2682fc1618705633",
+      "tris": 1300,
+      "operation": "08625d1a-5365-4078-a0f0-81e4da6a2ea4",
+      "uploadedAt": "2026-12-11T22:30:01Z",
+      "file": "assets/kit/meshes/H_Portal_Crystal.glb",
+      "parts": [
+        {
+          "name": "H_Portal_Crystal",
+          "meshId": "129530227140028",
+          "textureId": "85317809561739"
+        },
+        {
+          "name": "H_Portal_Crystal_Water",
+          "meshId": "118030333775095",
+          "textureId": null
+        },
+        {
+          "name": "H_Portal_Crystal_Glow",
+          "meshId": "91206686983750",
+          "textureId": null
+        }
+      ],
+      "textures": {
+        "meadow": {
+          "imageId": "85317809561739",
+          "textureHash": "76e65849bf54100e",
+          "source": "model-import",
+          "uploadedAt": "2026-12-11T22:30:01Z"
+        },
+        "hub": {
+          "imageId": "116297964104669",
+          "textureHash": "2850083a20d4153e",
+          "operation": "pack:Hub_002",
+          "uploadedAt": "2026-12-11T22:30:20Z",
+          "file": "assets/kit/textures/H_Portal_Crystal__hub.png"
+        }
+      }
+    },
     "H_Portal_Meadow": {
       "modelId": "73284718424028",
       "geometryHash": "a0d713457a808b67",
@@ -180,6 +551,79 @@
           "file": "assets/kit/textures/H_Portal_Meadow__hub.png"
         }
       }
+    },
+    "H_Portal_Storm": {
+      "modelId": "103428245954050",
+      "geometryHash": "a1a6e3caf0d680d1",
+      "glbHash": "888c656e87bdc2e4",
+      "tris": 1818,
+      "operation": "08625d1a-5365-4078-a0f0-81e4da6a2ea4",
+      "uploadedAt": "2026-12-11T22:30:00Z",
+      "file": "assets/kit/meshes/H_Portal_Storm.glb",
+      "parts": [
+        {
+          "name": "H_Portal_Storm",
+          "meshId": "132789022387117",
+          "textureId": "115951462978370"
+        },
+        {
+          "name": "H_Portal_Storm_Water",
+          "meshId": "86801206364725",
+          "textureId": null
+        },
+        {
+          "name": "H_Portal_Storm_Glow",
+          "meshId": "117804404099128",
+          "textureId": null
+        }
+      ],
+      "textures": {
+        "meadow": {
+          "imageId": "115951462978370",
+          "textureHash": "eb0b5e0ca01fdecc",
+          "source": "model-import",
+          "uploadedAt": "2026-12-11T22:30:00Z"
+        },
+        "hub": {
+          "imageId": "124057755608673",
+          "textureHash": "e7aafc25302fd523",
+          "operation": "pack:Hub_002",
+          "uploadedAt": "2026-12-11T22:30:20Z",
+          "file": "assets/kit/textures/H_Portal_Storm__hub.png"
+        }
+      }
+    },
+    "N_Flower_Daisy_A": {
+      "modelId": "128347373136731",
+      "geometryHash": "90053f71b682adb4",
+      "glbHash": "67626fbc4fe971b0",
+      "tris": 168,
+      "operation": "8964206b-6b9d-4dd9-b812-c785d585bcac",
+      "uploadedAt": "2026-12-11T22:30:19Z",
+      "file": "assets/kit/meshes/N_Flower_Daisy_A.glb",
+      "parts": [
+        {
+          "name": "N_Flower_Daisy_A",
+          "meshId": "132499553733629",
+          "textureId": null
+        }
+      ]
+    },
+    "N_Flower_Tulip_A": {
+      "modelId": "103428245954050",
+      "geometryHash": "a019404dc2bec6e2",
+      "glbHash": "134ff73bbd9c98ff",
+      "tris": 200,
+      "operation": "08625d1a-5365-4078-a0f0-81e4da6a2ea4",
+      "uploadedAt": "2026-12-11T22:30:02Z",
+      "file": "assets/kit/meshes/N_Flower_Tulip_A.glb",
+      "parts": [
+        {
+          "name": "N_Flower_Tulip_A",
+          "meshId": "123497336326782",
+          "textureId": null
+        }
+      ]
     },
     "N_Tree_Puff_S_A": {
       "modelId": "73284718424028",
@@ -248,6 +692,109 @@
         }
       }
     },
+    "O_PierEnd_A": {
+      "modelId": "103428245954050",
+      "geometryHash": "cf183a90c558b4d6",
+      "glbHash": "df1079120d7cab71",
+      "tris": 382,
+      "operation": "08625d1a-5365-4078-a0f0-81e4da6a2ea4",
+      "uploadedAt": "2026-12-11T22:30:01Z",
+      "file": "assets/kit/meshes/O_PierEnd_A.glb",
+      "parts": [
+        {
+          "name": "O_PierEnd_A",
+          "meshId": "70392041535440",
+          "textureId": "105730941883257"
+        },
+        {
+          "name": "O_PierEnd_A_Glow",
+          "meshId": "126911366963678",
+          "textureId": null
+        }
+      ],
+      "textures": {
+        "meadow": {
+          "imageId": "105730941883257",
+          "textureHash": "2c76ed2148894ca4",
+          "source": "model-import",
+          "uploadedAt": "2026-12-11T22:30:01Z"
+        },
+        "hub": {
+          "imageId": "116739912669839",
+          "textureHash": "f7453a4075ecbfae",
+          "operation": "pack:Hub_002",
+          "uploadedAt": "2026-12-11T22:30:21Z",
+          "file": "assets/kit/textures/O_PierEnd_A__hub.png"
+        }
+      }
+    },
+    "O_PierStart_A": {
+      "modelId": "103428245954050",
+      "geometryHash": "7d2565f6962c0ac1",
+      "glbHash": "91a6abc081806819",
+      "tris": 138,
+      "operation": "08625d1a-5365-4078-a0f0-81e4da6a2ea4",
+      "uploadedAt": "2026-12-11T22:30:02Z",
+      "file": "assets/kit/meshes/O_PierStart_A.glb",
+      "parts": [
+        {
+          "name": "O_PierStart_A",
+          "meshId": "106966516003133",
+          "textureId": "72745720721274"
+        }
+      ],
+      "textures": {
+        "meadow": {
+          "imageId": "72745720721274",
+          "textureHash": "84dd4f5d0a79fbeb",
+          "source": "model-import",
+          "uploadedAt": "2026-12-11T22:30:02Z"
+        },
+        "hub": {
+          "imageId": "103148110052955",
+          "textureHash": "215f967759e1e985",
+          "operation": "pack:Hub_002",
+          "uploadedAt": "2026-12-11T22:30:21Z",
+          "file": "assets/kit/textures/O_PierStart_A__hub.png"
+        }
+      }
+    },
+    "O_Pier_8_A": {
+      "modelId": "103428245954050",
+      "geometryHash": "d47f62542ee44b48",
+      "glbHash": "e9f7427d686b59fa",
+      "tris": 160,
+      "operation": "08625d1a-5365-4078-a0f0-81e4da6a2ea4",
+      "uploadedAt": "2026-12-11T22:30:02Z",
+      "file": "assets/kit/meshes/O_Pier_8_A.glb",
+      "parts": [
+        {
+          "name": "O_Pier_8_A",
+          "meshId": "138605291379217",
+          "textureId": "113165579683979"
+        },
+        {
+          "name": "O_Pier_8_A_Glow",
+          "meshId": "112273180550795",
+          "textureId": null
+        }
+      ],
+      "textures": {
+        "meadow": {
+          "imageId": "113165579683979",
+          "textureHash": "7faa3e18af369b43",
+          "source": "model-import",
+          "uploadedAt": "2026-12-11T22:30:02Z"
+        },
+        "hub": {
+          "imageId": "81417511442036",
+          "textureHash": "a0da24caeb8f313c",
+          "operation": "pack:Hub_002",
+          "uploadedAt": "2026-12-11T22:30:21Z",
+          "file": "assets/kit/textures/O_Pier_8_A__hub.png"
+        }
+      }
+    },
     "P_GiftChest_A": {
       "modelId": "73284718424028",
       "geometryHash": "57cb65aaad633e46",
@@ -281,6 +828,109 @@
           "operation": "pack:proof_001",
           "uploadedAt": "2026-12-11T22:09:07Z",
           "file": "assets/kit/textures/P_GiftChest_A__hub.png"
+        }
+      }
+    },
+    "P_IndexBoard_A": {
+      "modelId": "103428245954050",
+      "geometryHash": "acbd5710931b8bfa",
+      "glbHash": "a03ea3d35d8b7869",
+      "tris": 412,
+      "operation": "08625d1a-5365-4078-a0f0-81e4da6a2ea4",
+      "uploadedAt": "2026-12-11T22:30:01Z",
+      "file": "assets/kit/meshes/P_IndexBoard_A.glb",
+      "parts": [
+        {
+          "name": "P_IndexBoard_A",
+          "meshId": "136981514315294",
+          "textureId": "103776171878909"
+        },
+        {
+          "name": "P_IndexBoard_A_Glow",
+          "meshId": "73966843583166",
+          "textureId": null
+        }
+      ],
+      "textures": {
+        "meadow": {
+          "imageId": "103776171878909",
+          "textureHash": "67e5c13ba7400279",
+          "source": "model-import",
+          "uploadedAt": "2026-12-11T22:30:01Z"
+        },
+        "hub": {
+          "imageId": "112498002177001",
+          "textureHash": "67ec8b31f21f72ab",
+          "operation": "pack:Hub_002",
+          "uploadedAt": "2026-12-11T22:30:21Z",
+          "file": "assets/kit/textures/P_IndexBoard_A__hub.png"
+        }
+      }
+    },
+    "P_PlotBorder_A": {
+      "modelId": "128347373136731",
+      "geometryHash": "2fdcfe84e19fb92c",
+      "glbHash": "3a8266a82cd36874",
+      "tris": 36,
+      "operation": "8964206b-6b9d-4dd9-b812-c785d585bcac",
+      "uploadedAt": "2026-12-11T22:30:19Z",
+      "file": "assets/kit/meshes/P_PlotBorder_A.glb",
+      "parts": [
+        {
+          "name": "P_PlotBorder_A",
+          "meshId": "80432026691121",
+          "textureId": "117092658533405"
+        }
+      ],
+      "textures": {
+        "meadow": {
+          "imageId": "117092658533405",
+          "textureHash": "62d07f0bda53b7f9",
+          "source": "model-import",
+          "uploadedAt": "2026-12-11T22:30:19Z"
+        },
+        "hub": {
+          "imageId": "137936961072260",
+          "textureHash": "55ab0dd9ef13ec22",
+          "operation": "pack:Hub_002",
+          "uploadedAt": "2026-12-11T22:30:22Z",
+          "file": "assets/kit/textures/P_PlotBorder_A__hub.png"
+        }
+      }
+    },
+    "P_RebirthShrine_A": {
+      "modelId": "103428245954050",
+      "geometryHash": "8649f9e79fae4f2a",
+      "glbHash": "7034fdecbc8e82a5",
+      "tris": 654,
+      "operation": "08625d1a-5365-4078-a0f0-81e4da6a2ea4",
+      "uploadedAt": "2026-12-11T22:30:01Z",
+      "file": "assets/kit/meshes/P_RebirthShrine_A.glb",
+      "parts": [
+        {
+          "name": "P_RebirthShrine_A",
+          "meshId": "129435804154993",
+          "textureId": "83219191685558"
+        },
+        {
+          "name": "P_RebirthShrine_A_Glow",
+          "meshId": "115049571182093",
+          "textureId": null
+        }
+      ],
+      "textures": {
+        "meadow": {
+          "imageId": "83219191685558",
+          "textureHash": "e73da78344beb829",
+          "source": "model-import",
+          "uploadedAt": "2026-12-11T22:30:01Z"
+        },
+        "hub": {
+          "imageId": "107407125452713",
+          "textureHash": "8defbe8ad76b11fe",
+          "operation": "pack:Hub_002",
+          "uploadedAt": "2026-12-11T22:30:21Z",
+          "file": "assets/kit/textures/P_RebirthShrine_A__hub.png"
         }
       }
     },
@@ -345,15 +995,356 @@
           "file": "assets/kit/textures/T_Bridge_Rope_32_A__hub.png"
         }
       }
+    },
+    "T_Cliff_CornerOut_H8_A": {
+      "modelId": "103428245954050",
+      "geometryHash": "71ee633d0205c754",
+      "glbHash": "75f482489e880f22",
+      "tris": 240,
+      "operation": "08625d1a-5365-4078-a0f0-81e4da6a2ea4",
+      "uploadedAt": "2026-12-11T22:30:02Z",
+      "file": "assets/kit/meshes/T_Cliff_CornerOut_H8_A.glb",
+      "parts": [
+        {
+          "name": "T_Cliff_CornerOut_H8_A",
+          "meshId": "91076910537672",
+          "textureId": "85469634543005"
+        }
+      ],
+      "textures": {
+        "meadow": {
+          "imageId": "85469634543005",
+          "textureHash": "c027a1b2c92537af",
+          "source": "model-import",
+          "uploadedAt": "2026-12-11T22:30:02Z"
+        },
+        "hub": {
+          "imageId": "140292720841880",
+          "textureHash": "0adfbeca9804e8c9",
+          "operation": "pack:Hub_002",
+          "uploadedAt": "2026-12-11T22:30:21Z",
+          "file": "assets/kit/textures/T_Cliff_CornerOut_H8_A__hub.png"
+        }
+      }
+    },
+    "T_Cliff_Straight_H8_A": {
+      "modelId": "103428245954050",
+      "geometryHash": "ade78df787d38543",
+      "glbHash": "afc3215487cb814e",
+      "tris": 84,
+      "operation": "08625d1a-5365-4078-a0f0-81e4da6a2ea4",
+      "uploadedAt": "2026-12-11T22:30:02Z",
+      "file": "assets/kit/meshes/T_Cliff_Straight_H8_A.glb",
+      "parts": [
+        {
+          "name": "T_Cliff_Straight_H8_A",
+          "meshId": "108476921049203",
+          "textureId": "79561395670630"
+        }
+      ],
+      "textures": {
+        "meadow": {
+          "imageId": "79561395670630",
+          "textureHash": "22305578edb90cc9",
+          "source": "model-import",
+          "uploadedAt": "2026-12-11T22:30:02Z"
+        },
+        "hub": {
+          "imageId": "136036157203029",
+          "textureHash": "e0e88dd310cee59c",
+          "operation": "pack:Hub_002",
+          "uploadedAt": "2026-12-11T22:30:21Z",
+          "file": "assets/kit/textures/T_Cliff_Straight_H8_A__hub.png"
+        }
+      }
+    },
+    "T_Cliff_Straight_H8_B": {
+      "modelId": "103428245954050",
+      "geometryHash": "4009bf7da256262f",
+      "glbHash": "82bc4222a5bb6661",
+      "tris": 98,
+      "operation": "08625d1a-5365-4078-a0f0-81e4da6a2ea4",
+      "uploadedAt": "2026-12-11T22:30:02Z",
+      "file": "assets/kit/meshes/T_Cliff_Straight_H8_B.glb",
+      "parts": [
+        {
+          "name": "T_Cliff_Straight_H8_B",
+          "meshId": "117908312236973",
+          "textureId": "127952053406070"
+        }
+      ],
+      "textures": {
+        "meadow": {
+          "imageId": "127952053406070",
+          "textureHash": "c4b028a75ced9304",
+          "source": "model-import",
+          "uploadedAt": "2026-12-11T22:30:02Z"
+        },
+        "hub": {
+          "imageId": "97525974881362",
+          "textureHash": "fddfefe05081caeb",
+          "operation": "pack:Hub_002",
+          "uploadedAt": "2026-12-11T22:30:21Z",
+          "file": "assets/kit/textures/T_Cliff_Straight_H8_B__hub.png"
+        }
+      }
+    },
+    "T_Ground_Flat_32_D": {
+      "modelId": "103428245954050",
+      "geometryHash": "1dee94eb231646fd",
+      "glbHash": "50848e76c15b82ee",
+      "tris": 4,
+      "operation": "08625d1a-5365-4078-a0f0-81e4da6a2ea4",
+      "uploadedAt": "2026-12-11T22:30:02Z",
+      "file": "assets/kit/meshes/T_Ground_Flat_32_D.glb",
+      "parts": [
+        {
+          "name": "T_Ground_Flat_32_D",
+          "meshId": "122101751200077",
+          "textureId": "100740033584191"
+        }
+      ],
+      "textures": {
+        "meadow": {
+          "imageId": "100740033584191",
+          "textureHash": "06adf431ff06d8f4",
+          "source": "model-import",
+          "uploadedAt": "2026-12-11T22:30:02Z"
+        },
+        "hub": {
+          "imageId": "117384791139212",
+          "textureHash": "cac308f44308410d",
+          "operation": "pack:Hub_002",
+          "uploadedAt": "2026-12-11T22:30:21Z",
+          "file": "assets/kit/textures/T_Ground_Flat_32_D__hub.png"
+        }
+      }
+    },
+    "T_Ground_Flat_C": {
+      "modelId": "128347373136731",
+      "geometryHash": "8882e0f6f48c5071",
+      "glbHash": "488b655dfb73e623",
+      "tris": 4,
+      "operation": "8964206b-6b9d-4dd9-b812-c785d585bcac",
+      "uploadedAt": "2026-12-11T22:30:20Z",
+      "file": "assets/kit/meshes/T_Ground_Flat_C.glb",
+      "parts": [
+        {
+          "name": "T_Ground_Flat_C",
+          "meshId": "90558601848634",
+          "textureId": "92731065107804"
+        }
+      ],
+      "textures": {
+        "meadow": {
+          "imageId": "92731065107804",
+          "textureHash": "ad2fe7f1d1cbc008",
+          "source": "model-import",
+          "uploadedAt": "2026-12-11T22:30:20Z"
+        },
+        "hub": {
+          "imageId": "89188279742961",
+          "textureHash": "a478f9fce78fe389",
+          "operation": "pack:Hub_002",
+          "uploadedAt": "2026-12-11T22:30:21Z",
+          "file": "assets/kit/textures/T_Ground_Flat_C__hub.png"
+        }
+      }
+    },
+    "T_Path_Straight_B": {
+      "modelId": "128347373136731",
+      "geometryHash": "35fb737dac9a942f",
+      "glbHash": "b3f1ebf50645acea",
+      "tris": 6,
+      "operation": "8964206b-6b9d-4dd9-b812-c785d585bcac",
+      "uploadedAt": "2026-12-11T22:30:20Z",
+      "file": "assets/kit/meshes/T_Path_Straight_B.glb",
+      "parts": [
+        {
+          "name": "T_Path_Straight_B",
+          "meshId": "138467911452356",
+          "textureId": "115204093824376"
+        }
+      ],
+      "textures": {
+        "meadow": {
+          "imageId": "115204093824376",
+          "textureHash": "c9cf3050a3e1a8f7",
+          "source": "model-import",
+          "uploadedAt": "2026-12-11T22:30:20Z"
+        },
+        "hub": {
+          "imageId": "99174279602006",
+          "textureHash": "a918da4605c4478c",
+          "operation": "pack:Hub_002",
+          "uploadedAt": "2026-12-11T22:30:22Z",
+          "file": "assets/kit/textures/T_Path_Straight_B__hub.png"
+        }
+      }
+    },
+    "T_Underside_Chunk_96_H144_D": {
+      "modelId": "103428245954050",
+      "geometryHash": "cd4ad574755dd00d",
+      "glbHash": "3626f65a18e90dd6",
+      "tris": 1308,
+      "operation": "08625d1a-5365-4078-a0f0-81e4da6a2ea4",
+      "uploadedAt": "2026-12-11T22:30:00Z",
+      "file": "assets/kit/meshes/T_Underside_Chunk_96_H144_D.glb",
+      "parts": [
+        {
+          "name": "T_Underside_Chunk_96_H144_D",
+          "meshId": "99877630911607",
+          "textureId": "81457676888841"
+        }
+      ],
+      "textures": {
+        "meadow": {
+          "imageId": "81457676888841",
+          "textureHash": "2af85ee6e8d017ce",
+          "source": "model-import",
+          "uploadedAt": "2026-12-11T22:30:00Z"
+        },
+        "hub": {
+          "imageId": "83551103822326",
+          "textureHash": "b77001d76415a1d2",
+          "operation": "pack:Hub_002",
+          "uploadedAt": "2026-12-11T22:30:20Z",
+          "file": "assets/kit/textures/T_Underside_Chunk_96_H144_D__hub.png"
+        }
+      }
+    },
+    "T_Underside_Chunk_96_H96_A": {
+      "modelId": "103428245954050",
+      "geometryHash": "ae3c099b7b1d9138",
+      "glbHash": "fb81b93f812bef33",
+      "tris": 928,
+      "operation": "08625d1a-5365-4078-a0f0-81e4da6a2ea4",
+      "uploadedAt": "2026-12-11T22:30:00Z",
+      "file": "assets/kit/meshes/T_Underside_Chunk_96_H96_A.glb",
+      "parts": [
+        {
+          "name": "T_Underside_Chunk_96_H96_A",
+          "meshId": "130134975819941",
+          "textureId": "133461954965913"
+        }
+      ],
+      "textures": {
+        "meadow": {
+          "imageId": "133461954965913",
+          "textureHash": "0106858f513717ba",
+          "source": "model-import",
+          "uploadedAt": "2026-12-11T22:30:00Z"
+        },
+        "hub": {
+          "imageId": "118279805079894",
+          "textureHash": "c35888210c9c13c1",
+          "operation": "pack:Hub_002",
+          "uploadedAt": "2026-12-11T22:30:20Z",
+          "file": "assets/kit/textures/T_Underside_Chunk_96_H96_A__hub.png"
+        }
+      }
+    },
+    "T_Underside_Chunk_96_H96_B": {
+      "modelId": "103428245954050",
+      "geometryHash": "c81bf0aea48e0234",
+      "glbHash": "3cf1be11a60864ac",
+      "tris": 1138,
+      "operation": "08625d1a-5365-4078-a0f0-81e4da6a2ea4",
+      "uploadedAt": "2026-12-11T22:30:00Z",
+      "file": "assets/kit/meshes/T_Underside_Chunk_96_H96_B.glb",
+      "parts": [
+        {
+          "name": "T_Underside_Chunk_96_H96_B",
+          "meshId": "106084343144418",
+          "textureId": "133795784377750"
+        }
+      ],
+      "textures": {
+        "meadow": {
+          "imageId": "133795784377750",
+          "textureHash": "c1a450d8a4386627",
+          "source": "model-import",
+          "uploadedAt": "2026-12-11T22:30:00Z"
+        },
+        "hub": {
+          "imageId": "78307952746968",
+          "textureHash": "27f7af983cd82962",
+          "operation": "pack:Hub_002",
+          "uploadedAt": "2026-12-11T22:30:20Z",
+          "file": "assets/kit/textures/T_Underside_Chunk_96_H96_B__hub.png"
+        }
+      }
+    },
+    "T_Underside_Chunk_96_H96_C": {
+      "modelId": "103428245954050",
+      "geometryHash": "c0b7e2da7ae44f9b",
+      "glbHash": "443273f380ef2661",
+      "tris": 1060,
+      "operation": "08625d1a-5365-4078-a0f0-81e4da6a2ea4",
+      "uploadedAt": "2026-12-11T22:30:00Z",
+      "file": "assets/kit/meshes/T_Underside_Chunk_96_H96_C.glb",
+      "parts": [
+        {
+          "name": "T_Underside_Chunk_96_H96_C",
+          "meshId": "93698720026344",
+          "textureId": "110710789507300"
+        }
+      ],
+      "textures": {
+        "meadow": {
+          "imageId": "110710789507300",
+          "textureHash": "840f386633453fbb",
+          "source": "model-import",
+          "uploadedAt": "2026-12-11T22:30:00Z"
+        },
+        "hub": {
+          "imageId": "108382102097001",
+          "textureHash": "5dcf01d75738f6a7",
+          "operation": "pack:Hub_002",
+          "uploadedAt": "2026-12-11T22:30:20Z",
+          "file": "assets/kit/textures/T_Underside_Chunk_96_H96_C__hub.png"
+        }
+      }
+    },
+    "T_Underside_Keel_B": {
+      "modelId": "103428245954050",
+      "geometryHash": "b2f11e1980c82cda",
+      "glbHash": "19398777f2128505",
+      "tris": 2652,
+      "operation": "08625d1a-5365-4078-a0f0-81e4da6a2ea4",
+      "uploadedAt": "2026-12-11T22:30:00Z",
+      "file": "assets/kit/meshes/T_Underside_Keel_B.glb",
+      "parts": [
+        {
+          "name": "T_Underside_Keel_B",
+          "meshId": "75297193544204",
+          "textureId": "97515504034386"
+        }
+      ],
+      "textures": {
+        "meadow": {
+          "imageId": "97515504034386",
+          "textureHash": "5d247d8135142742",
+          "source": "model-import",
+          "uploadedAt": "2026-12-11T22:30:00Z"
+        },
+        "hub": {
+          "imageId": "136451124977460",
+          "textureHash": "a1cfe8aab2f2b4e9",
+          "operation": "pack:Hub_002",
+          "uploadedAt": "2026-12-11T22:30:20Z",
+          "file": "assets/kit/textures/T_Underside_Keel_B__hub.png"
+        }
+      }
     }
   },
   "images": {
     "hub": {
-      "imageId": "102501398544694",
-      "atlasHash": "f46e6471c22343a8",
-      "slots": 165,
-      "operation": "pack:proof_001",
-      "uploadedAt": "2026-12-11T22:09:06Z",
+      "imageId": "102432169305459",
+      "atlasHash": "7266717dbcafa3f4",
+      "slots": 166,
+      "operation": "pack:Hub_002",
+      "uploadedAt": "2026-12-11T22:30:20Z",
       "file": "assets/kit/textures/atlas__hub.png"
     }
   },
