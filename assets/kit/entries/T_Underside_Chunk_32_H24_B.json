@@ -8,6 +8,8 @@
   "example": false,
   "tier": "S",
   "texture": "unique",
+  "textureReason": "over budget with the area atlas",
+  "sharedTris": 6222,
   "tags": [
     "terrain",
     "underside"
@@ -18,7 +20,9 @@
     "meadow",
     "candy",
     "crystal",
-    "storm"
+    "storm",
+    "candy_a",
+    "storm_a"
   ],
   "voxelSize": 0.5,
   "voxels": [
@@ -86,99 +90,18 @@
       "colour": null
     }
   ],
-  "collision": [
-    {
-      "c": [
-        -4.0,
-        12.0,
-        4.0
-      ],
-      "s": [
-        8.0,
-        24.0,
-        8.0
-      ]
-    },
-    {
-      "c": [
-        0.0,
-        16.0,
-        -4.0
-      ],
-      "s": [
-        16.0,
-        16.0,
-        8.0
-      ]
-    },
-    {
-      "c": [
-        4.0,
-        16.0,
-        4.0
-      ],
-      "s": [
-        8.0,
-        16.0,
-        8.0
-      ]
-    },
-    {
-      "c": [
-        0.0,
-        20.0,
-        -12.0
-      ],
-      "s": [
-        32.0,
-        8.0,
-        8.0
-      ]
-    },
-    {
-      "c": [
-        -12.0,
-        20.0,
-        4.0
-      ],
-      "s": [
-        8.0,
-        8.0,
-        24.0
-      ]
-    },
-    {
-      "c": [
-        4.0,
-        20.0,
-        12.0
-      ],
-      "s": [
-        24.0,
-        8.0,
-        8.0
-      ]
-    },
-    {
-      "c": [
-        12.0,
-        20.0,
-        0.0
-      ],
-      "s": [
-        8.0,
-        8.0,
-        16.0
-      ]
-    }
-  ],
+  "collision": [],
+  "collisionMode": "none",
+  "collisionLimit": 12,
   "geometryHash": "f0d82d7c2ab55599",
   "glbHash": "390be05a9ee5f687",
   "textureHash": {
     "meadow": "8e35ee9d6f5f9c5a",
     "candy": "9b5008ae14003d4f",
     "crystal": "2bb8a7edac2c707a",
-    "storm": "16c5362d1f74fc89"
+    "storm": "16c5362d1f74fc89",
+    "candy_a": "a00b5e72d5faea83",
+    "storm_a": "52be75e2715c9ca9"
   },
   "spec": {},
   "sockets": null,
@@ -187,12 +110,14 @@
     "texture:meadow": "assets/kit/textures/T_Underside_Chunk_32_H24_B__meadow.png",
     "texture:candy": "assets/kit/textures/T_Underside_Chunk_32_H24_B__candy.png",
     "texture:crystal": "assets/kit/textures/T_Underside_Chunk_32_H24_B__crystal.png",
-    "texture:storm": "assets/kit/textures/T_Underside_Chunk_32_H24_B__storm.png"
+    "texture:storm": "assets/kit/textures/T_Underside_Chunk_32_H24_B__storm.png",
+    "texture:candy_a": "assets/kit/textures/T_Underside_Chunk_32_H24_B__candy_a.png",
+    "texture:storm_a": "assets/kit/textures/T_Underside_Chunk_32_H24_B__storm_a.png"
   },
   "timings": {
-    "build": 0.099,
-    "mesh": 0.113,
-    "bake": 1.138,
+    "build": 0.023,
+    "mesh": 0.039,
+    "bake": 0.37,
     "render": 0.0
   },
   "roblox": {

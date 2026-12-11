@@ -1,12 +1,20 @@
 {
   "name": "N_Tree_Birch_C",
+  "kitId": "N_Tree_Birch_C",
   "def": "tools/voxel/defs/nature/N_Tree_Birch.py",
   "variant": "C",
+  "group": "nature",
   "category": "foliage",
+  "example": false,
+  "tier": "S",
+  "texture": "shared",
+  "textureReason": "default",
+  "sharedTris": 612,
   "tags": [
     "tree",
     "solid"
   ],
+  "solid": true,
   "island": "any",
   "palettes": [
     "meadow",
@@ -19,6 +27,7 @@
     46,
     24
   ],
+  "span": 46,
   "footprintStuds": [
     14.0,
     23.0,
@@ -36,13 +45,20 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 374,
+  "tris": 612,
   "budget": 2500,
   "overBudget": false,
   "voxelCount": 1782,
+  "roles": [
+    "bark.dark",
+    "leaf",
+    "leaf.light",
+    "leaf.shade",
+    "trim"
+  ],
   "atlas": {
-    "width": 256,
-    "height": 256,
+    "width": 1024,
+    "height": 1024,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -50,7 +66,9 @@
       "name": "N_Tree_Birch_C",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 374,
+      "tris": 612,
+      "transparency": 0.0,
+      "role": null,
       "size": [
         10.0,
         14.0,
@@ -61,34 +79,137 @@
         7.0,
         0.0
       ],
-      "transparency": 0.0,
       "colour": null
     }
   ],
-  "geometryHash": "76a33d57b70dafb3",
-  "textureHash": {
-    "meadow": "1bb7f63987cce13b",
-    "meadow_d": "0316dd8e6f25fad3",
-    "candy": "3c119e45e6218f69"
-  },
+  "collision": [
+    {
+      "c": [
+        0.0,
+        1.0,
+        1.0
+      ],
+      "s": [
+        2.0,
+        2.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        2.0,
+        10.0,
+        1.0
+      ],
+      "s": [
+        2.0,
+        8.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        3.0,
+        11.0,
+        -1.0
+      ],
+      "s": [
+        4.0,
+        6.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        5.0,
+        10.0,
+        1.0
+      ],
+      "s": [
+        4.0,
+        4.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        -1.0,
+        12.0,
+        0.0
+      ],
+      "s": [
+        4.0,
+        4.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        2.0,
+        11.0,
+        -3.0
+      ],
+      "s": [
+        6.0,
+        2.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        2.0,
+        11.0,
+        3.0
+      ],
+      "s": [
+        6.0,
+        2.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        13.0,
+        -3.0
+      ],
+      "s": [
+        2.0,
+        2.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        4.0,
+        13.0,
+        1.0
+      ],
+      "s": [
+        2.0,
+        2.0,
+        2.0
+      ]
+    }
+  ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
+  "geometryHash": "dd5251c9cfdf1489",
+  "glbHash": "c68db28afacaddc7",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/N_Tree_Birch_C.glb",
-    "texture:meadow": "assets/kit/textures/N_Tree_Birch_C__meadow.png",
-    "preview:meadow": "assets/kit/previews/N_Tree_Birch_C__meadow.png",
-    "texture:meadow_d": "assets/kit/textures/N_Tree_Birch_C__meadow_d.png",
-    "preview:meadow_d": "assets/kit/previews/N_Tree_Birch_C__meadow_d.png",
-    "texture:candy": "assets/kit/textures/N_Tree_Birch_C__candy.png",
-    "preview:candy": "assets/kit/previews/N_Tree_Birch_C__candy.png"
+    "glb": "assets/kit/meshes/N_Tree_Birch_C.glb"
   },
   "timings": {
-    "build": 0.032,
-    "mesh": 0.012,
-    "bake": 0.218,
-    "render": 1.468
+    "build": 0.012,
+    "mesh": 0.003,
+    "bake": 0.0,
+    "render": 0.0
   },
   "roblox": {
     "model": null,
     "textures": {}
-  },
-  "spec": {}
+  }
 }

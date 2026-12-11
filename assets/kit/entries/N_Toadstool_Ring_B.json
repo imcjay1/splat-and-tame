@@ -1,12 +1,20 @@
 {
   "name": "N_Toadstool_Ring_B",
+  "kitId": "N_Toadstool_Ring_B",
   "def": "tools/voxel/defs/nature/N_Toadstool_Ring.py",
   "variant": "B",
+  "group": "nature",
   "category": "foliage",
+  "example": false,
+  "tier": "F",
+  "texture": "shared",
+  "textureReason": "default",
+  "sharedTris": 1752,
   "tags": [
     "plant",
     "decor"
   ],
+  "solid": false,
   "island": "any",
   "palettes": [
     "meadow",
@@ -19,6 +27,7 @@
     10,
     32
   ],
+  "span": 32,
   "footprintStuds": [
     8.0,
     2.5,
@@ -36,13 +45,22 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 770,
+  "tris": 1752,
   "budget": 1800,
   "overBudget": false,
   "voxelCount": 808,
+  "roles": [
+    "flower_b",
+    "flower_b.light",
+    "grass",
+    "grass.shade",
+    "roof",
+    "roof.light",
+    "trim"
+  ],
   "atlas": {
-    "width": 256,
-    "height": 256,
+    "width": 1024,
+    "height": 1024,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -50,7 +68,9 @@
       "name": "N_Toadstool_Ring_B",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 770,
+      "tris": 1752,
+      "transparency": 0.0,
+      "role": null,
       "size": [
         7.25,
         1.5,
@@ -61,34 +81,113 @@
         0.75,
         -0.25
       ],
-      "transparency": 0.0,
       "colour": null
     }
   ],
-  "geometryHash": "80ec3ff54355f6ce",
-  "textureHash": {
-    "meadow": "c1afcd0aec62fa2b",
-    "meadow_d": "88d9e01f97e5354e",
-    "candy": "74d5a47caca3dbd0"
-  },
+  "collision": [
+    {
+      "c": [
+        -2.5,
+        0.5,
+        -2.5
+      ],
+      "s": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        -2.5,
+        0.5,
+        1.5
+      ],
+      "s": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        -1.5,
+        1.0,
+        2.5
+      ],
+      "s": [
+        1.0,
+        2.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        1.5,
+        0.5,
+        -2.5
+      ],
+      "s": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        2.5,
+        1.0,
+        -1.5
+      ],
+      "s": [
+        1.0,
+        2.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        -0.5,
+        1.5,
+        -3.5
+      ],
+      "s": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        2.0,
+        1.5,
+        2.5
+      ],
+      "s": [
+        2.0,
+        1.0,
+        1.0
+      ]
+    }
+  ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
+  "geometryHash": "3a35d039ad9d3af6",
+  "glbHash": "02066fa383c79c57",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/N_Toadstool_Ring_B.glb",
-    "texture:meadow": "assets/kit/textures/N_Toadstool_Ring_B__meadow.png",
-    "preview:meadow": "assets/kit/previews/N_Toadstool_Ring_B__meadow.png",
-    "texture:meadow_d": "assets/kit/textures/N_Toadstool_Ring_B__meadow_d.png",
-    "preview:meadow_d": "assets/kit/previews/N_Toadstool_Ring_B__meadow_d.png",
-    "texture:candy": "assets/kit/textures/N_Toadstool_Ring_B__candy.png",
-    "preview:candy": "assets/kit/previews/N_Toadstool_Ring_B__candy.png"
+    "glb": "assets/kit/meshes/N_Toadstool_Ring_B.glb"
   },
   "timings": {
     "build": 0.001,
     "mesh": 0.002,
-    "bake": 0.291,
-    "render": 2.141
+    "bake": 0.0,
+    "render": 0.0
   },
   "roblox": {
     "model": null,
     "textures": {}
-  },
-  "spec": {}
+  }
 }

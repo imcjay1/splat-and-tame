@@ -7,7 +7,9 @@
   "category": "path",
   "example": false,
   "tier": "S",
-  "texture": "unique",
+  "texture": "shared",
+  "textureReason": "default",
+  "sharedTris": 338,
   "tags": [
     "terrain",
     "path",
@@ -19,7 +21,37 @@
     "meadow",
     "candy",
     "crystal",
-    "storm"
+    "storm",
+    "candy_a",
+    "candy_ab",
+    "candy_b",
+    "candy_bb",
+    "candy_c",
+    "candy_cb",
+    "candy_d",
+    "candy_db",
+    "candy_e",
+    "candy_eb",
+    "crystal_a",
+    "crystal_ab",
+    "crystal_b",
+    "crystal_bb",
+    "crystal_c",
+    "crystal_cb",
+    "crystal_d",
+    "crystal_db",
+    "crystal_e",
+    "crystal_eb",
+    "storm_a",
+    "storm_ab",
+    "storm_b",
+    "storm_bb",
+    "storm_c",
+    "storm_cb",
+    "storm_d",
+    "storm_db",
+    "storm_e",
+    "storm_eb"
   ],
   "voxelSize": 0.5,
   "voxels": [
@@ -49,7 +81,7 @@
     "+z",
     "-y"
   ],
-  "tris": 40,
+  "tris": 338,
   "budget": 400,
   "overBudget": false,
   "voxelCount": 502,
@@ -60,8 +92,8 @@
     "stone"
   ],
   "atlas": {
-    "width": 256,
-    "height": 128,
+    "width": 1024,
+    "height": 1024,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -69,7 +101,7 @@
       "name": "T_Path_Straight_A",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 40,
+      "tris": 338,
       "transparency": 0.0,
       "role": null,
       "size": [
@@ -147,27 +179,20 @@
       ]
     }
   ],
-  "geometryHash": "5877e74cf8a7447f",
-  "glbHash": "bbe1de8d8cc51984",
-  "textureHash": {
-    "meadow": "2074e625320a5bf3",
-    "candy": "5884bb24d6ef810c",
-    "crystal": "e1a46c18b864d0a3",
-    "storm": "f38fae450862caae"
-  },
+  "collisionMode": "kit",
+  "collisionLimit": 12,
+  "geometryHash": "a34ab7ae0d34b416",
+  "glbHash": "c9880452674462ea",
+  "textureHash": {},
   "spec": {},
   "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/T_Path_Straight_A.glb",
-    "texture:meadow": "assets/kit/textures/T_Path_Straight_A__meadow.png",
-    "texture:candy": "assets/kit/textures/T_Path_Straight_A__candy.png",
-    "texture:crystal": "assets/kit/textures/T_Path_Straight_A__crystal.png",
-    "texture:storm": "assets/kit/textures/T_Path_Straight_A__storm.png"
+    "glb": "assets/kit/meshes/T_Path_Straight_A.glb"
   },
   "timings": {
     "build": 0.001,
     "mesh": 0.001,
-    "bake": 0.023,
+    "bake": 0.0,
     "render": 0.0
   },
   "roblox": {

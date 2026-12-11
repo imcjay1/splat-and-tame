@@ -1,13 +1,21 @@
 {
   "name": "N_Tree_Blossom_L_C",
+  "kitId": "N_Tree_Blossom_L_C",
   "def": "tools/voxel/defs/nature/N_Tree_Blossom_L.py",
   "variant": "C",
+  "group": "nature",
   "category": "foliage",
+  "example": false,
+  "tier": "S",
+  "texture": "unique",
+  "textureReason": "over budget with the area atlas",
+  "sharedTris": 4700,
   "tags": [
     "tree",
     "decor",
     "solid-trunk"
   ],
+  "solid": true,
   "island": "any",
   "palettes": [
     "meadow",
@@ -20,6 +28,7 @@
     56,
     40
   ],
+  "span": 56,
   "footprintStuds": [
     20.0,
     28.0,
@@ -41,6 +50,16 @@
   "budget": 3000,
   "overBudget": false,
   "voxelCount": 28232,
+  "roles": [
+    "bark",
+    "bark.shade",
+    "flower_a",
+    "flower_a.light",
+    "flower_a.shade",
+    "leaf",
+    "leaf.light",
+    "leaf.shade"
+  ],
   "atlas": {
     "width": 512,
     "height": 512,
@@ -52,6 +71,8 @@
       "material": "SmoothPlastic",
       "textured": true,
       "tris": 1462,
+      "transparency": 0.0,
+      "role": null,
       "size": [
         20.0,
         27.0,
@@ -62,34 +83,72 @@
         13.5,
         0.0
       ],
-      "transparency": 0.0,
       "colour": null
     }
   ],
+  "collision": [
+    {
+      "c": [
+        -2.0,
+        12.0,
+        -2.0
+      ],
+      "s": [
+        16.0,
+        8.0,
+        16.0
+      ]
+    },
+    {
+      "c": [
+        -2.0,
+        20.0,
+        2.0
+      ],
+      "s": [
+        16.0,
+        8.0,
+        8.0
+      ]
+    },
+    {
+      "c": [
+        2.0,
+        20.0,
+        -6.0
+      ],
+      "s": [
+        8.0,
+        8.0,
+        8.0
+      ]
+    }
+  ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
   "geometryHash": "d0df4f355a78e996",
+  "glbHash": "3e8d2f8030520050",
   "textureHash": {
     "meadow": "5c79bdef3aa65908",
     "meadow_d": "f6f7ce5938192f1f",
     "candy": "c5a7db67cdea22ea"
   },
+  "spec": {},
+  "sockets": null,
   "files": {
     "glb": "assets/kit/meshes/N_Tree_Blossom_L_C.glb",
     "texture:meadow": "assets/kit/textures/N_Tree_Blossom_L_C__meadow.png",
-    "preview:meadow": "assets/kit/previews/N_Tree_Blossom_L_C__meadow.png",
     "texture:meadow_d": "assets/kit/textures/N_Tree_Blossom_L_C__meadow_d.png",
-    "preview:meadow_d": "assets/kit/previews/N_Tree_Blossom_L_C__meadow_d.png",
-    "texture:candy": "assets/kit/textures/N_Tree_Blossom_L_C__candy.png",
-    "preview:candy": "assets/kit/previews/N_Tree_Blossom_L_C__candy.png"
+    "texture:candy": "assets/kit/textures/N_Tree_Blossom_L_C__candy.png"
   },
   "timings": {
-    "build": 0.245,
-    "mesh": 0.03,
-    "bake": 0.516,
-    "render": 2.176
+    "build": 0.117,
+    "mesh": 0.05,
+    "bake": 0.452,
+    "render": 0.0
   },
   "roblox": {
     "model": null,
     "textures": {}
-  },
-  "spec": {}
+  }
 }

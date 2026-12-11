@@ -1,13 +1,21 @@
 {
   "name": "P_IndexBoard_A",
+  "kitId": "P_IndexBoard_A",
   "def": "tools/voxel/defs/hub/P_IndexBoard.py",
   "variant": "A",
+  "group": "hub",
   "category": "prop",
+  "example": false,
+  "tier": "S",
+  "texture": "unique",
+  "textureReason": "over budget with the area atlas",
+  "sharedTris": 1278,
   "tags": [
     "board",
     "plot",
     "solid"
   ],
+  "solid": true,
   "island": "meadow",
   "palettes": [
     "meadow",
@@ -19,6 +27,7 @@
     36,
     12
   ],
+  "span": 36,
   "footprintStuds": [
     10.0,
     18.0,
@@ -40,6 +49,20 @@
   "budget": 1000,
   "overBudget": false,
   "voxelCount": 3018,
+  "roles": [
+    "bark",
+    "glow",
+    "gold",
+    "roof",
+    "roof.shade",
+    "stone",
+    "stone.light",
+    "stone.shade",
+    "trim",
+    "wood",
+    "wood.light",
+    "wood.shade"
+  ],
   "atlas": {
     "width": 512,
     "height": 256,
@@ -51,6 +74,8 @@
       "material": "SmoothPlastic",
       "textured": true,
       "tris": 396,
+      "transparency": 0.0,
+      "role": null,
       "size": [
         10.0,
         17.0,
@@ -61,7 +86,6 @@
         8.5,
         0.0
       ],
-      "transparency": 0.0,
       "colour": null
     },
     {
@@ -69,6 +93,8 @@
       "material": "Neon",
       "textured": false,
       "tris": 16,
+      "transparency": 0.0,
+      "role": "glow",
       "size": [
         9.0,
         1.0,
@@ -79,30 +105,180 @@
         14.5,
         -1.5
       ],
-      "transparency": 0.0,
       "colour": {
         "meadow": "#FFE9A0",
         "candy": "#8FF0D0"
       }
     }
   ],
-  "geometryHash": "d904712114ddfce2",
+  "collision": [
+    {
+      "c": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "s": [
+        10.0,
+        2.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        7.0,
+        -2.0
+      ],
+      "s": [
+        6.0,
+        14.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        2.0,
+        2.0
+      ],
+      "s": [
+        6.0,
+        4.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        3.0,
+        0.0
+      ],
+      "s": [
+        6.0,
+        2.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        -4.0,
+        10.0,
+        -2.0
+      ],
+      "s": [
+        2.0,
+        12.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        -2.0,
+        10.0,
+        0.0
+      ],
+      "s": [
+        2.0,
+        12.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        2.0,
+        10.0,
+        0.0
+      ],
+      "s": [
+        2.0,
+        12.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        4.0,
+        10.0,
+        -2.0
+      ],
+      "s": [
+        2.0,
+        12.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        -4.0,
+        13.0,
+        0.0
+      ],
+      "s": [
+        2.0,
+        2.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        15.0,
+        0.0
+      ],
+      "s": [
+        2.0,
+        6.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        4.0,
+        13.0,
+        0.0
+      ],
+      "s": [
+        2.0,
+        2.0,
+        2.0
+      ]
+    }
+  ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
+  "geometryHash": "acbd5710931b8bfa",
+  "glbHash": "a03ea3d35d8b7869",
   "textureHash": {
     "meadow": "67e5c13ba7400279",
     "candy": "c0f0de9723cdee08"
   },
+  "spec": {},
+  "sockets": {
+    "plateFront": {
+      "face": "Front",
+      "sizeStuds": [
+        8,
+        5
+      ],
+      "centreStuds": [
+        0,
+        8.5,
+        -3
+      ],
+      "note": "flush with the front bounding face; SurfaceGui Face = Front"
+    }
+  },
   "files": {
     "glb": "assets/kit/meshes/P_IndexBoard_A.glb",
     "texture:meadow": "assets/kit/textures/P_IndexBoard_A__meadow.png",
-    "preview:meadow": "assets/kit/previews/P_IndexBoard_A__meadow.png",
-    "texture:candy": "assets/kit/textures/P_IndexBoard_A__candy.png",
-    "preview:candy": "assets/kit/previews/P_IndexBoard_A__candy.png"
+    "texture:candy": "assets/kit/textures/P_IndexBoard_A__candy.png"
   },
   "timings": {
-    "build": 0.006,
-    "mesh": 0.043,
-    "bake": 0.182,
-    "render": 2.961
+    "build": 0.003,
+    "mesh": 0.013,
+    "bake": 0.057,
+    "render": 0.0
   },
   "roblox": {
     "model": null,

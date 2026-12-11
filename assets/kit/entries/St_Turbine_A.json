@@ -1,14 +1,22 @@
 {
   "name": "St_Turbine_A",
+  "kitId": "St_Turbine_A",
   "def": "tools/voxel/defs/storm/St_Turbine.py",
   "variant": "A",
+  "group": "storm",
   "category": "building",
+  "example": false,
+  "tier": "S",
+  "texture": "shared",
+  "textureReason": "default",
+  "sharedTris": 4334,
   "tags": [
     "building",
     "landmark",
     "solid",
     "storm"
   ],
+  "solid": true,
   "island": "storm",
   "palettes": [
     "storm_a",
@@ -28,6 +36,7 @@
     104,
     40
   ],
+  "span": 104,
   "footprintStuds": [
     36.0,
     52.0,
@@ -45,13 +54,25 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 3536,
+  "tris": 4334,
   "budget": 6000,
   "overBudget": false,
   "voxelCount": 23160,
+  "roles": [
+    "accent",
+    "gold",
+    "metal",
+    "metal.light",
+    "rock.shade",
+    "roof.shade",
+    "snow",
+    "stone",
+    "trim",
+    "window"
+  ],
   "atlas": {
     "width": 1024,
-    "height": 512,
+    "height": 1024,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -59,7 +80,9 @@
       "name": "St_Turbine_A",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 3536,
+      "tris": 4334,
+      "transparency": 0.0,
+      "role": null,
       "size": [
         31.5,
         49.5,
@@ -70,51 +93,146 @@
         24.75,
         -0.25
       ],
-      "transparency": 0.0,
       "colour": null
     }
   ],
-  "geometryHash": "9c8ec7c42e66d80a",
-  "textureHash": {
-    "storm_a": "ff2f2988f12d91a0",
-    "storm_ab": "ff2f2988f12d91a0",
-    "storm_b": "6301b6a575288688",
-    "storm_bb": "6301b6a575288688",
-    "storm_c": "4ae398994078245c",
-    "storm_cb": "4ae398994078245c",
-    "storm_d": "6d8fc60c9c671fc3",
-    "storm_db": "6d8fc60c9c671fc3",
-    "storm_e": "f318632002e7d253",
-    "storm_eb": "f318632002e7d253"
-  },
+  "collision": [
+    {
+      "c": [
+        0.0,
+        2.0,
+        0.0
+      ],
+      "s": [
+        12.0,
+        4.0,
+        12.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        10.0,
+        2.0
+      ],
+      "s": [
+        12.0,
+        12.0,
+        8.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        10.0,
+        -4.0
+      ],
+      "s": [
+        4.0,
+        12.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        22.0,
+        0.0
+      ],
+      "s": [
+        12.0,
+        12.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        26.0,
+        4.0
+      ],
+      "s": [
+        4.0,
+        20.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        -10.0,
+        26.0,
+        -4.0
+      ],
+      "s": [
+        8.0,
+        4.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        10.0,
+        26.0,
+        -4.0
+      ],
+      "s": [
+        8.0,
+        4.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        30.0,
+        -4.0
+      ],
+      "s": [
+        12.0,
+        4.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        32.0,
+        0.0
+      ],
+      "s": [
+        4.0,
+        8.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        40.0,
+        -4.0
+      ],
+      "s": [
+        4.0,
+        16.0,
+        4.0
+      ]
+    }
+  ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
+  "geometryHash": "250317ad775cb888",
+  "glbHash": "611093fb53bca0ce",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/St_Turbine_A.glb",
-    "texture:storm_a": "assets/kit/textures/St_Turbine_A__storm_a.png",
-    "preview:storm_a": "assets/kit/previews/St_Turbine_A__storm_a.png",
-    "texture:storm_ab": "assets/kit/textures/St_Turbine_A__storm_ab.png",
-    "preview:storm_ab": "assets/kit/previews/St_Turbine_A__storm_ab.png",
-    "texture:storm_b": "assets/kit/textures/St_Turbine_A__storm_b.png",
-    "preview:storm_b": "assets/kit/previews/St_Turbine_A__storm_b.png",
-    "texture:storm_bb": "assets/kit/textures/St_Turbine_A__storm_bb.png",
-    "preview:storm_bb": "assets/kit/previews/St_Turbine_A__storm_bb.png",
-    "texture:storm_c": "assets/kit/textures/St_Turbine_A__storm_c.png",
-    "preview:storm_c": "assets/kit/previews/St_Turbine_A__storm_c.png",
-    "texture:storm_cb": "assets/kit/textures/St_Turbine_A__storm_cb.png",
-    "preview:storm_cb": "assets/kit/previews/St_Turbine_A__storm_cb.png",
-    "texture:storm_d": "assets/kit/textures/St_Turbine_A__storm_d.png",
-    "preview:storm_d": "assets/kit/previews/St_Turbine_A__storm_d.png",
-    "texture:storm_db": "assets/kit/textures/St_Turbine_A__storm_db.png",
-    "preview:storm_db": "assets/kit/previews/St_Turbine_A__storm_db.png",
-    "texture:storm_e": "assets/kit/textures/St_Turbine_A__storm_e.png",
-    "preview:storm_e": "assets/kit/previews/St_Turbine_A__storm_e.png",
-    "texture:storm_eb": "assets/kit/textures/St_Turbine_A__storm_eb.png",
-    "preview:storm_eb": "assets/kit/previews/St_Turbine_A__storm_eb.png"
+    "glb": "assets/kit/meshes/St_Turbine_A.glb"
   },
   "timings": {
-    "build": 4.99,
-    "mesh": 0.112,
-    "bake": 5.459,
-    "render": 13.378
+    "build": 3.655,
+    "mesh": 0.082,
+    "bake": 0.0,
+    "render": 0.0
   },
   "roblox": {
     "model": null,

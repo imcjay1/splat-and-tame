@@ -1,13 +1,21 @@
 {
   "name": "X_ShardFence_Post_A",
+  "kitId": "X_ShardFence_Post_A",
   "def": "tools/voxel/defs/crystal/X_ShardFence_Post.py",
   "variant": "A",
+  "group": "crystal",
   "category": "fence",
+  "example": false,
+  "tier": "S",
+  "texture": "shared",
+  "textureReason": "default",
+  "sharedTris": 184,
   "tags": [
     "fence",
     "boundary",
     "crystal"
   ],
+  "solid": false,
   "island": "crystal",
   "palettes": [
     "crystal_a",
@@ -27,6 +35,7 @@
     18,
     6
   ],
+  "span": 18,
   "footprintStuds": [
     3.0,
     9.0,
@@ -44,13 +53,22 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 106,
+  "tris": 184,
   "budget": 500,
   "overBudget": false,
   "voxelCount": 204,
+  "roles": [
+    "grass",
+    "grass.light",
+    "leaf",
+    "leaf.light",
+    "leaf.shade",
+    "rock",
+    "trim"
+  ],
   "atlas": {
-    "width": 128,
-    "height": 128,
+    "width": 1024,
+    "height": 1024,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -58,7 +76,9 @@
       "name": "X_ShardFence_Post_A",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 106,
+      "tris": 184,
+      "transparency": 0.0,
+      "role": null,
       "size": [
         3.0,
         9.0,
@@ -69,51 +89,98 @@
         4.5,
         0.0
       ],
-      "transparency": 0.0,
       "colour": null
     }
   ],
-  "geometryHash": "fa7441d804a104b6",
-  "textureHash": {
-    "crystal_a": "f0e6e61da9a2a939",
-    "crystal_ab": "5c88455c180f6aeb",
-    "crystal_b": "9dadcb6f0c3773e7",
-    "crystal_bb": "932c4b53637afb81",
-    "crystal_c": "d8f5ab159bb45774",
-    "crystal_cb": "6fb13bd524a22392",
-    "crystal_d": "8eed891f218911b8",
-    "crystal_db": "39c59e8040c81fa6",
-    "crystal_e": "4a4daad8534517b0",
-    "crystal_eb": "5620496bbdd438c7"
-  },
+  "collision": [
+    {
+      "c": [
+        0.0,
+        0.5,
+        0.0
+      ],
+      "s": [
+        3.0,
+        1.0,
+        3.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        3.0,
+        0.0
+      ],
+      "s": [
+        3.0,
+        4.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        3.0,
+        -1.0
+      ],
+      "s": [
+        1.0,
+        4.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        3.5,
+        1.0
+      ],
+      "s": [
+        1.0,
+        5.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        0.5,
+        5.5,
+        0.0
+      ],
+      "s": [
+        2.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        7.0,
+        0.0
+      ],
+      "s": [
+        1.0,
+        2.0,
+        1.0
+      ]
+    }
+  ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
+  "geometryHash": "dda3904fe9db9a4f",
+  "glbHash": "e64220995df61647",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/X_ShardFence_Post_A.glb",
-    "texture:crystal_a": "assets/kit/textures/X_ShardFence_Post_A__crystal_a.png",
-    "preview:crystal_a": "assets/kit/previews/X_ShardFence_Post_A__crystal_a.png",
-    "texture:crystal_ab": "assets/kit/textures/X_ShardFence_Post_A__crystal_ab.png",
-    "preview:crystal_ab": "assets/kit/previews/X_ShardFence_Post_A__crystal_ab.png",
-    "texture:crystal_b": "assets/kit/textures/X_ShardFence_Post_A__crystal_b.png",
-    "preview:crystal_b": "assets/kit/previews/X_ShardFence_Post_A__crystal_b.png",
-    "texture:crystal_bb": "assets/kit/textures/X_ShardFence_Post_A__crystal_bb.png",
-    "preview:crystal_bb": "assets/kit/previews/X_ShardFence_Post_A__crystal_bb.png",
-    "texture:crystal_c": "assets/kit/textures/X_ShardFence_Post_A__crystal_c.png",
-    "preview:crystal_c": "assets/kit/previews/X_ShardFence_Post_A__crystal_c.png",
-    "texture:crystal_cb": "assets/kit/textures/X_ShardFence_Post_A__crystal_cb.png",
-    "preview:crystal_cb": "assets/kit/previews/X_ShardFence_Post_A__crystal_cb.png",
-    "texture:crystal_d": "assets/kit/textures/X_ShardFence_Post_A__crystal_d.png",
-    "preview:crystal_d": "assets/kit/previews/X_ShardFence_Post_A__crystal_d.png",
-    "texture:crystal_db": "assets/kit/textures/X_ShardFence_Post_A__crystal_db.png",
-    "preview:crystal_db": "assets/kit/previews/X_ShardFence_Post_A__crystal_db.png",
-    "texture:crystal_e": "assets/kit/textures/X_ShardFence_Post_A__crystal_e.png",
-    "preview:crystal_e": "assets/kit/previews/X_ShardFence_Post_A__crystal_e.png",
-    "texture:crystal_eb": "assets/kit/textures/X_ShardFence_Post_A__crystal_eb.png",
-    "preview:crystal_eb": "assets/kit/previews/X_ShardFence_Post_A__crystal_eb.png"
+    "glb": "assets/kit/meshes/X_ShardFence_Post_A.glb"
   },
   "timings": {
-    "build": 0.008,
+    "build": 0.001,
     "mesh": 0.001,
-    "bake": 0.15,
-    "render": 4.084
+    "bake": 0.0,
+    "render": 0.0
   },
   "roblox": {
     "model": null,

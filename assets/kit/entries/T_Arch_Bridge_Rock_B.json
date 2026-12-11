@@ -8,6 +8,8 @@
   "example": false,
   "tier": "S",
   "texture": "unique",
+  "textureReason": "over budget with the area atlas",
+  "sharedTris": 2558,
   "tags": [
     "terrain",
     "bridge",
@@ -101,6 +103,8 @@
       ]
     }
   ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
   "geometryHash": "bf563609b68c82f4",
   "glbHash": "8e863fb61b688064",
   "textureHash": {
@@ -119,9 +123,9 @@
     "texture:storm": "assets/kit/textures/T_Arch_Bridge_Rock_B__storm.png"
   },
   "timings": {
-    "build": 0.022,
-    "mesh": 0.019,
-    "bake": 0.557,
+    "build": 0.005,
+    "mesh": 0.007,
+    "bake": 0.113,
     "render": 0.0
   },
   "roblox": {

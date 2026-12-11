@@ -1,14 +1,22 @@
 {
   "name": "D_NoticeBoard_B",
-  "def": "tools/voxel/defs/D_NoticeBoard.py",
+  "kitId": "D_NoticeBoard_B",
+  "def": "tools/voxel/defs/decor/D_NoticeBoard.py",
   "variant": "B",
+  "group": "decor",
   "category": "prop",
+  "example": false,
+  "tier": "S",
+  "texture": "shared",
+  "textureReason": "default",
+  "sharedTris": 408,
   "tags": [
     "decor",
     "notice",
     "surfacegui",
     "solid"
   ],
+  "solid": true,
   "island": "any",
   "palettes": [
     "meadow_a",
@@ -23,6 +31,7 @@
     26,
     8
   ],
+  "span": 28,
   "footprintStuds": [
     14.0,
     13.0,
@@ -40,13 +49,26 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 216,
+  "tris": 408,
   "budget": 2000,
   "overBudget": false,
   "voxelCount": 1039,
+  "roles": [
+    "bark",
+    "bark.light",
+    "cloth",
+    "cloth2",
+    "flower_a",
+    "flower_a.light",
+    "metal",
+    "trim",
+    "wood",
+    "wood.light",
+    "wood.shade"
+  ],
   "atlas": {
-    "width": 256,
-    "height": 256,
+    "width": 1024,
+    "height": 1024,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -54,7 +76,9 @@
       "name": "D_NoticeBoard_B",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 216,
+      "tris": 408,
+      "transparency": 0.0,
+      "role": null,
       "size": [
         12.0,
         11.0,
@@ -65,36 +89,146 @@
         5.5,
         -0.25
       ],
-      "transparency": 0.0,
       "colour": null
     }
   ],
-  "geometryHash": "6297c59819afdcba",
-  "textureHash": {
-    "meadow_a": "9ccbb7dca04f9c47",
-    "candy_a": "f6dfca29742d7e0e",
-    "crystal_a": "0c836f74f5cd4d5b",
-    "storm_a": "92805fb49007492f",
-    "hub": "fe165ff2326fc0a1"
-  },
+  "collision": [
+    {
+      "c": [
+        -5.5,
+        5.0,
+        0.0
+      ],
+      "s": [
+        1.0,
+        10.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        5.5,
+        5.0,
+        0.0
+      ],
+      "s": [
+        1.0,
+        10.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        7.0,
+        0.0
+      ],
+      "s": [
+        10.0,
+        6.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        2.5,
+        6.0,
+        -1.5
+      ],
+      "s": [
+        1.0,
+        2.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        -2.5,
+        7.5,
+        -1.5
+      ],
+      "s": [
+        3.0,
+        3.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        3.0,
+        8.5,
+        -1.5
+      ],
+      "s": [
+        4.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        1.5,
+        9.5,
+        -1.5
+      ],
+      "s": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        4.0,
+        9.5,
+        -1.5
+      ],
+      "s": [
+        2.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        -2.5,
+        10.5,
+        0.0
+      ],
+      "s": [
+        5.0,
+        1.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        3.0,
+        10.5,
+        0.0
+      ],
+      "s": [
+        4.0,
+        1.0,
+        2.0
+      ]
+    }
+  ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
+  "geometryHash": "6e610029cb3b1a6a",
+  "glbHash": "1842f66c205309c5",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/D_NoticeBoard_B.glb",
-    "texture:meadow_a": "assets/kit/textures/D_NoticeBoard_B__meadow_a.png",
-    "preview:meadow_a": "assets/kit/previews/D_NoticeBoard_B__meadow_a.png",
-    "texture:candy_a": "assets/kit/textures/D_NoticeBoard_B__candy_a.png",
-    "preview:candy_a": "assets/kit/previews/D_NoticeBoard_B__candy_a.png",
-    "texture:crystal_a": "assets/kit/textures/D_NoticeBoard_B__crystal_a.png",
-    "preview:crystal_a": "assets/kit/previews/D_NoticeBoard_B__crystal_a.png",
-    "texture:storm_a": "assets/kit/textures/D_NoticeBoard_B__storm_a.png",
-    "preview:storm_a": "assets/kit/previews/D_NoticeBoard_B__storm_a.png",
-    "texture:hub": "assets/kit/textures/D_NoticeBoard_B__hub.png",
-    "preview:hub": "assets/kit/previews/D_NoticeBoard_B__hub.png"
+    "glb": "assets/kit/meshes/D_NoticeBoard_B.glb"
   },
   "timings": {
-    "build": 0.014,
-    "mesh": 0.002,
-    "bake": 0.6,
-    "render": 3.199
+    "build": 0.001,
+    "mesh": 0.001,
+    "bake": 0.0,
+    "render": 0.0
   },
   "roblox": {
     "model": null,

@@ -1,13 +1,21 @@
 {
   "name": "X_MirrorPool_A",
+  "kitId": "X_MirrorPool_A",
   "def": "tools/voxel/defs/crystal/X_MirrorPool.py",
   "variant": "A",
+  "group": "crystal",
   "category": "tile",
+  "example": false,
+  "tier": "S",
+  "texture": "unique",
+  "textureReason": "over budget with the area atlas",
+  "sharedTris": 1612,
   "tags": [
     "ground",
     "water",
     "crystal"
   ],
+  "solid": false,
   "island": "crystal",
   "palettes": [
     "crystal_a",
@@ -27,6 +35,7 @@
     8,
     32
   ],
+  "span": 32,
   "footprintStuds": [
     16.0,
     4.0,
@@ -48,6 +57,15 @@
   "budget": 1200,
   "overBudget": false,
   "voxelCount": 2892,
+  "roles": [
+    "grass",
+    "grass.light",
+    "leaf.shade",
+    "stone",
+    "stone.light",
+    "stone.shade",
+    "water"
+  ],
   "atlas": {
     "width": 256,
     "height": 256,
@@ -59,6 +77,8 @@
       "material": "SmoothPlastic",
       "textured": true,
       "tris": 392,
+      "transparency": 0.0,
+      "role": null,
       "size": [
         16.0,
         2.0,
@@ -69,7 +89,6 @@
         1.0,
         0.0
       ],
-      "transparency": 0.0,
       "colour": null
     },
     {
@@ -77,6 +96,8 @@
       "material": "Glass",
       "textured": false,
       "tris": 130,
+      "transparency": 0.35,
+      "role": "water",
       "size": [
         10.0,
         0.5,
@@ -87,7 +108,6 @@
         1.25,
         0.0
       ],
-      "transparency": 0.35,
       "colour": {
         "crystal_a": "#7AD3EE",
         "crystal_ab": "#7AD3EE",
@@ -102,7 +122,72 @@
       }
     }
   ],
-  "geometryHash": "65f709adf420216d",
+  "collision": [
+    {
+      "c": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "s": [
+        16.0,
+        2.0,
+        8.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        1.0,
+        -5.0
+      ],
+      "s": [
+        12.0,
+        2.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        1.0,
+        5.0
+      ],
+      "s": [
+        12.0,
+        2.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        1.0,
+        -7.0
+      ],
+      "s": [
+        8.0,
+        2.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        1.0,
+        7.0
+      ],
+      "s": [
+        8.0,
+        2.0,
+        2.0
+      ]
+    }
+  ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
+  "geometryHash": "66e95887c71ad9a1",
+  "glbHash": "3e2fac020d1ccc8e",
   "textureHash": {
     "crystal_a": "1d7dab207e720250",
     "crystal_ab": "c608d3a945ebf23b",
@@ -115,34 +200,26 @@
     "crystal_e": "a661b90a01fad6d5",
     "crystal_eb": "8a4099a1af81661e"
   },
+  "spec": {},
+  "sockets": null,
   "files": {
     "glb": "assets/kit/meshes/X_MirrorPool_A.glb",
     "texture:crystal_a": "assets/kit/textures/X_MirrorPool_A__crystal_a.png",
-    "preview:crystal_a": "assets/kit/previews/X_MirrorPool_A__crystal_a.png",
     "texture:crystal_ab": "assets/kit/textures/X_MirrorPool_A__crystal_ab.png",
-    "preview:crystal_ab": "assets/kit/previews/X_MirrorPool_A__crystal_ab.png",
     "texture:crystal_b": "assets/kit/textures/X_MirrorPool_A__crystal_b.png",
-    "preview:crystal_b": "assets/kit/previews/X_MirrorPool_A__crystal_b.png",
     "texture:crystal_bb": "assets/kit/textures/X_MirrorPool_A__crystal_bb.png",
-    "preview:crystal_bb": "assets/kit/previews/X_MirrorPool_A__crystal_bb.png",
     "texture:crystal_c": "assets/kit/textures/X_MirrorPool_A__crystal_c.png",
-    "preview:crystal_c": "assets/kit/previews/X_MirrorPool_A__crystal_c.png",
     "texture:crystal_cb": "assets/kit/textures/X_MirrorPool_A__crystal_cb.png",
-    "preview:crystal_cb": "assets/kit/previews/X_MirrorPool_A__crystal_cb.png",
     "texture:crystal_d": "assets/kit/textures/X_MirrorPool_A__crystal_d.png",
-    "preview:crystal_d": "assets/kit/previews/X_MirrorPool_A__crystal_d.png",
     "texture:crystal_db": "assets/kit/textures/X_MirrorPool_A__crystal_db.png",
-    "preview:crystal_db": "assets/kit/previews/X_MirrorPool_A__crystal_db.png",
     "texture:crystal_e": "assets/kit/textures/X_MirrorPool_A__crystal_e.png",
-    "preview:crystal_e": "assets/kit/previews/X_MirrorPool_A__crystal_e.png",
-    "texture:crystal_eb": "assets/kit/textures/X_MirrorPool_A__crystal_eb.png",
-    "preview:crystal_eb": "assets/kit/previews/X_MirrorPool_A__crystal_eb.png"
+    "texture:crystal_eb": "assets/kit/textures/X_MirrorPool_A__crystal_eb.png"
   },
   "timings": {
-    "build": 0.004,
-    "mesh": 0.002,
-    "bake": 0.503,
-    "render": 11.598
+    "build": 0.006,
+    "mesh": 0.01,
+    "bake": 0.479,
+    "render": 0.0
   },
   "roblox": {
     "model": null,

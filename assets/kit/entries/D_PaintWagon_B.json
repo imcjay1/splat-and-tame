@@ -1,14 +1,22 @@
 {
   "name": "D_PaintWagon_B",
-  "def": "tools/voxel/defs/D_PaintWagon.py",
+  "kitId": "D_PaintWagon_B",
+  "def": "tools/voxel/defs/decor/D_PaintWagon.py",
   "variant": "B",
+  "group": "decor",
   "category": "prop",
+  "example": false,
+  "tier": "S",
+  "texture": "shared",
+  "textureReason": "default",
+  "sharedTris": 1150,
   "tags": [
     "decor",
     "wagon",
     "paint",
     "solid"
   ],
+  "solid": true,
   "island": "any",
   "palettes": [
     "meadow_a",
@@ -23,6 +31,7 @@
     20,
     32
   ],
+  "span": 32,
   "footprintStuds": [
     11.0,
     10.0,
@@ -40,13 +49,27 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 322,
+  "tris": 1150,
   "budget": 2000,
   "overBudget": false,
   "voxelCount": 2633,
+  "roles": [
+    "bark",
+    "bark.light",
+    "cloth",
+    "flower_a",
+    "flower_a.shade",
+    "flower_b",
+    "gold",
+    "metal",
+    "roof",
+    "wood",
+    "wood.light",
+    "wood.shade"
+  ],
   "atlas": {
-    "width": 256,
-    "height": 256,
+    "width": 1024,
+    "height": 1024,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -54,7 +77,9 @@
       "name": "D_PaintWagon_B",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 322,
+      "tris": 1150,
+      "transparency": 0.0,
+      "role": null,
       "size": [
         10.5,
         8.0,
@@ -65,36 +90,86 @@
         4.0,
         -0.75
       ],
-      "transparency": 0.0,
       "colour": null
     }
   ],
-  "geometryHash": "1179d57078de26c5",
-  "textureHash": {
-    "meadow_a": "95c87d1b15fb1b92",
-    "candy_a": "3dee3bfba07452d0",
-    "crystal_a": "8f2248b78ecd96f9",
-    "storm_a": "00d437ef57a90dd1",
-    "hub": "19b6b749a4766fb6"
-  },
+  "collision": [
+    {
+      "c": [
+        -4.5,
+        3.0,
+        0.0
+      ],
+      "s": [
+        2.0,
+        6.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        5.0,
+        2.0,
+        0.0
+      ],
+      "s": [
+        1.0,
+        4.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        0.5,
+        4.0,
+        1.0
+      ],
+      "s": [
+        8.0,
+        4.0,
+        10.0
+      ]
+    },
+    {
+      "c": [
+        -0.5,
+        7.0,
+        1.0
+      ],
+      "s": [
+        2.0,
+        2.0,
+        10.0
+      ]
+    },
+    {
+      "c": [
+        1.5,
+        7.0,
+        1.0
+      ],
+      "s": [
+        2.0,
+        2.0,
+        6.0
+      ]
+    }
+  ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
+  "geometryHash": "22f464189d3df716",
+  "glbHash": "ab1edfb42f99f9e3",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/D_PaintWagon_B.glb",
-    "texture:meadow_a": "assets/kit/textures/D_PaintWagon_B__meadow_a.png",
-    "preview:meadow_a": "assets/kit/previews/D_PaintWagon_B__meadow_a.png",
-    "texture:candy_a": "assets/kit/textures/D_PaintWagon_B__candy_a.png",
-    "preview:candy_a": "assets/kit/previews/D_PaintWagon_B__candy_a.png",
-    "texture:crystal_a": "assets/kit/textures/D_PaintWagon_B__crystal_a.png",
-    "preview:crystal_a": "assets/kit/previews/D_PaintWagon_B__crystal_a.png",
-    "texture:storm_a": "assets/kit/textures/D_PaintWagon_B__storm_a.png",
-    "preview:storm_a": "assets/kit/previews/D_PaintWagon_B__storm_a.png",
-    "texture:hub": "assets/kit/textures/D_PaintWagon_B__hub.png",
-    "preview:hub": "assets/kit/previews/D_PaintWagon_B__hub.png"
+    "glb": "assets/kit/meshes/D_PaintWagon_B.glb"
   },
   "timings": {
-    "build": 0.02,
-    "mesh": 0.019,
-    "bake": 0.39,
-    "render": 3.603
+    "build": 0.003,
+    "mesh": 0.018,
+    "bake": 0.0,
+    "render": 0.0
   },
   "roblox": {
     "model": null,

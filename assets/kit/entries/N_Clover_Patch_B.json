@@ -1,12 +1,20 @@
 {
   "name": "N_Clover_Patch_B",
+  "kitId": "N_Clover_Patch_B",
   "def": "tools/voxel/defs/nature/N_Clover_Patch.py",
   "variant": "B",
+  "group": "nature",
   "category": "foliage",
+  "example": false,
+  "tier": "F",
+  "texture": "shared",
+  "textureReason": "default",
+  "sharedTris": 718,
   "tags": [
     "plant",
     "decor"
   ],
+  "solid": false,
   "island": "any",
   "palettes": [
     "meadow",
@@ -19,6 +27,7 @@
     6,
     16
   ],
+  "span": 16,
   "footprintStuds": [
     4.0,
     1.5,
@@ -36,13 +45,21 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 530,
+  "tris": 718,
   "budget": 900,
   "overBudget": false,
   "voxelCount": 356,
+  "roles": [
+    "flower_a",
+    "flower_a.light",
+    "grass.shade",
+    "leaf",
+    "leaf.light",
+    "leaf.shade"
+  ],
   "atlas": {
-    "width": 256,
-    "height": 128,
+    "width": 1024,
+    "height": 1024,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -50,7 +67,9 @@
       "name": "N_Clover_Patch_B",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 530,
+      "tris": 718,
+      "transparency": 0.0,
+      "role": null,
       "size": [
         4.0,
         1.5,
@@ -61,34 +80,65 @@
         0.75,
         0.0
       ],
-      "transparency": 0.0,
       "colour": null
     }
   ],
-  "geometryHash": "93a462f1e0822096",
-  "textureHash": {
-    "meadow": "7d476bac8776b453",
-    "meadow_d": "ca85ee798e2f29fe",
-    "candy": "115e31754d4733fe"
-  },
+  "collision": [
+    {
+      "c": [
+        0.5,
+        0.5,
+        0.0
+      ],
+      "s": [
+        3.0,
+        1.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        0.5,
+        1.5
+      ],
+      "s": [
+        2.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        0.5,
+        0.5,
+        -1.5
+      ],
+      "s": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    }
+  ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
+  "geometryHash": "aa62e51d1f890262",
+  "glbHash": "b325e59ef6db79da",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/N_Clover_Patch_B.glb",
-    "texture:meadow": "assets/kit/textures/N_Clover_Patch_B__meadow.png",
-    "preview:meadow": "assets/kit/previews/N_Clover_Patch_B__meadow.png",
-    "texture:meadow_d": "assets/kit/textures/N_Clover_Patch_B__meadow_d.png",
-    "preview:meadow_d": "assets/kit/previews/N_Clover_Patch_B__meadow_d.png",
-    "texture:candy": "assets/kit/textures/N_Clover_Patch_B__candy.png",
-    "preview:candy": "assets/kit/previews/N_Clover_Patch_B__candy.png"
+    "glb": "assets/kit/meshes/N_Clover_Patch_B.glb"
   },
   "timings": {
     "build": 0.001,
-    "mesh": 0.009,
-    "bake": 0.202,
-    "render": 2.198
+    "mesh": 0.001,
+    "bake": 0.0,
+    "render": 0.0
   },
   "roblox": {
     "model": null,
     "textures": {}
-  },
-  "spec": {}
+  }
 }

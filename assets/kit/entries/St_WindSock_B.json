@@ -1,13 +1,21 @@
 {
   "name": "St_WindSock_B",
+  "kitId": "St_WindSock_B",
   "def": "tools/voxel/defs/storm/St_WindSock.py",
   "variant": "B",
+  "group": "storm",
   "category": "prop",
+  "example": false,
+  "tier": "S",
+  "texture": "shared",
+  "textureReason": "default",
+  "sharedTris": 378,
   "tags": [
     "storm",
     "decor",
     "solid"
   ],
+  "solid": true,
   "island": "storm",
   "palettes": [
     "storm_a",
@@ -27,6 +35,7 @@
     44,
     12
   ],
+  "span": 44,
   "footprintStuds": [
     14.0,
     22.0,
@@ -44,13 +53,23 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 268,
+  "tris": 378,
   "budget": 1000,
   "overBudget": false,
   "voxelCount": 595,
+  "roles": [
+    "gold",
+    "grass",
+    "grass.light",
+    "grass.shade",
+    "leaf",
+    "metal",
+    "rock",
+    "snow"
+  ],
   "atlas": {
-    "width": 256,
-    "height": 256,
+    "width": 1024,
+    "height": 1024,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -58,7 +77,9 @@
       "name": "St_WindSock_B",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 268,
+      "tris": 378,
+      "transparency": 0.0,
+      "role": null,
       "size": [
         12.5,
         21.0,
@@ -69,51 +90,74 @@
         10.5,
         0.0
       ],
-      "transparency": 0.0,
       "colour": null
     }
   ],
-  "geometryHash": "79e3892e6cdf951b",
-  "textureHash": {
-    "storm_a": "2329a789fdd22665",
-    "storm_ab": "68a90107e8885991",
-    "storm_b": "50c8b0f7cadbf0f8",
-    "storm_bb": "0baa527395d3ff3d",
-    "storm_c": "8e06075c485bcabf",
-    "storm_cb": "79b6c8d096c23d6e",
-    "storm_d": "49e9e1a93aec6c4c",
-    "storm_db": "eb4495fcae1a6609",
-    "storm_e": "83c68a07cc01af99",
-    "storm_eb": "0a8ba81fe30d7cf1"
-  },
+  "collision": [
+    {
+      "c": [
+        -5.0,
+        1.0,
+        0.0
+      ],
+      "s": [
+        4.0,
+        2.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        -4.0,
+        7.0,
+        0.0
+      ],
+      "s": [
+        2.0,
+        2.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        19.0,
+        0.0
+      ],
+      "s": [
+        10.0,
+        2.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        -2.0,
+        21.0,
+        0.0
+      ],
+      "s": [
+        2.0,
+        2.0,
+        2.0
+      ]
+    }
+  ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
+  "geometryHash": "f344ba087024ba80",
+  "glbHash": "d957d7d8ece4cb9d",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/St_WindSock_B.glb",
-    "texture:storm_a": "assets/kit/textures/St_WindSock_B__storm_a.png",
-    "preview:storm_a": "assets/kit/previews/St_WindSock_B__storm_a.png",
-    "texture:storm_ab": "assets/kit/textures/St_WindSock_B__storm_ab.png",
-    "preview:storm_ab": "assets/kit/previews/St_WindSock_B__storm_ab.png",
-    "texture:storm_b": "assets/kit/textures/St_WindSock_B__storm_b.png",
-    "preview:storm_b": "assets/kit/previews/St_WindSock_B__storm_b.png",
-    "texture:storm_bb": "assets/kit/textures/St_WindSock_B__storm_bb.png",
-    "preview:storm_bb": "assets/kit/previews/St_WindSock_B__storm_bb.png",
-    "texture:storm_c": "assets/kit/textures/St_WindSock_B__storm_c.png",
-    "preview:storm_c": "assets/kit/previews/St_WindSock_B__storm_c.png",
-    "texture:storm_cb": "assets/kit/textures/St_WindSock_B__storm_cb.png",
-    "preview:storm_cb": "assets/kit/previews/St_WindSock_B__storm_cb.png",
-    "texture:storm_d": "assets/kit/textures/St_WindSock_B__storm_d.png",
-    "preview:storm_d": "assets/kit/previews/St_WindSock_B__storm_d.png",
-    "texture:storm_db": "assets/kit/textures/St_WindSock_B__storm_db.png",
-    "preview:storm_db": "assets/kit/previews/St_WindSock_B__storm_db.png",
-    "texture:storm_e": "assets/kit/textures/St_WindSock_B__storm_e.png",
-    "preview:storm_e": "assets/kit/previews/St_WindSock_B__storm_e.png",
-    "texture:storm_eb": "assets/kit/textures/St_WindSock_B__storm_eb.png",
-    "preview:storm_eb": "assets/kit/previews/St_WindSock_B__storm_eb.png"
+    "glb": "assets/kit/meshes/St_WindSock_B.glb"
   },
   "timings": {
-    "build": 0.01,
-    "mesh": 0.023,
-    "bake": 0.552,
-    "render": 4.32
+    "build": 0.003,
+    "mesh": 0.018,
+    "bake": 0.0,
+    "render": 0.0
   },
   "roblox": {
     "model": null,

@@ -1,14 +1,22 @@
 {
   "name": "D_PaintFence_B",
-  "def": "tools/voxel/defs/D_PaintFence.py",
+  "kitId": "D_PaintFence_B",
+  "def": "tools/voxel/defs/decor/D_PaintFence.py",
   "variant": "B",
+  "group": "decor",
   "category": "fence",
+  "example": false,
+  "tier": "S",
+  "texture": "shared",
+  "textureReason": "default",
+  "sharedTris": 334,
   "tags": [
     "decor",
     "fence",
     "paint",
     "boundary"
   ],
+  "solid": false,
   "island": "any",
   "palettes": [
     "meadow_a",
@@ -23,6 +31,7 @@
     13,
     4
   ],
+  "span": 32,
   "footprintStuds": [
     16.0,
     6.5,
@@ -40,13 +49,32 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 258,
+  "tris": 334,
   "budget": 800,
   "overBudget": false,
   "voxelCount": 843,
+  "roles": [
+    "accent2",
+    "accent2.light",
+    "bark",
+    "bark.light",
+    "cloth",
+    "cloth.light",
+    "cloth2",
+    "cloth2.light",
+    "flower_a",
+    "flower_a.light",
+    "gold",
+    "gold.light",
+    "leaf",
+    "leaf.light",
+    "roof",
+    "roof.light",
+    "wood.shade"
+  ],
   "atlas": {
-    "width": 256,
-    "height": 256,
+    "width": 1024,
+    "height": 1024,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -54,7 +82,9 @@
       "name": "D_PaintFence_B",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 258,
+      "tris": 334,
+      "transparency": 0.0,
+      "role": null,
       "size": [
         16.0,
         6.5,
@@ -65,36 +95,134 @@
         3.25,
         0.0
       ],
-      "transparency": 0.0,
       "colour": null
     }
   ],
-  "geometryHash": "0e1e7469b780b53b",
-  "textureHash": {
-    "meadow_a": "9ba3743e1d191e14",
-    "candy_a": "136954f322e7ec1a",
-    "crystal_a": "8050bab6caf575a4",
-    "storm_a": "0e2122a6eaba6421",
-    "hub": "a0b65010df261f9e"
-  },
+  "collision": [
+    {
+      "c": [
+        -7.5,
+        3.0,
+        0.0
+      ],
+      "s": [
+        1.0,
+        6.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        -6.5,
+        3.0,
+        0.5
+      ],
+      "s": [
+        1.0,
+        6.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        1.0,
+        2.5,
+        -0.5
+      ],
+      "s": [
+        14.0,
+        5.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        1.0,
+        3.0,
+        0.5
+      ],
+      "s": [
+        14.0,
+        4.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        -3.5,
+        5.5,
+        -0.5
+      ],
+      "s": [
+        3.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        0.5,
+        5.5,
+        -0.5
+      ],
+      "s": [
+        3.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        4.5,
+        5.5,
+        -0.5
+      ],
+      "s": [
+        3.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        7.5,
+        5.5,
+        -0.5
+      ],
+      "s": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        -7.5,
+        6.25,
+        0.5
+      ],
+      "s": [
+        1.0,
+        0.5,
+        1.0
+      ]
+    }
+  ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
+  "geometryHash": "8c236e512b16b8c5",
+  "glbHash": "b88f020b298b73b5",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/D_PaintFence_B.glb",
-    "texture:meadow_a": "assets/kit/textures/D_PaintFence_B__meadow_a.png",
-    "preview:meadow_a": "assets/kit/previews/D_PaintFence_B__meadow_a.png",
-    "texture:candy_a": "assets/kit/textures/D_PaintFence_B__candy_a.png",
-    "preview:candy_a": "assets/kit/previews/D_PaintFence_B__candy_a.png",
-    "texture:crystal_a": "assets/kit/textures/D_PaintFence_B__crystal_a.png",
-    "preview:crystal_a": "assets/kit/previews/D_PaintFence_B__crystal_a.png",
-    "texture:storm_a": "assets/kit/textures/D_PaintFence_B__storm_a.png",
-    "preview:storm_a": "assets/kit/previews/D_PaintFence_B__storm_a.png",
-    "texture:hub": "assets/kit/textures/D_PaintFence_B__hub.png",
-    "preview:hub": "assets/kit/previews/D_PaintFence_B__hub.png"
+    "glb": "assets/kit/meshes/D_PaintFence_B.glb"
   },
   "timings": {
     "build": 0.001,
     "mesh": 0.001,
-    "bake": 0.372,
-    "render": 2.794
+    "bake": 0.0,
+    "render": 0.0
   },
   "roblox": {
     "model": null,

@@ -1,13 +1,21 @@
 {
   "name": "C_LemonSliceRaft_A",
+  "kitId": "C_LemonSliceRaft_A",
   "def": "tools/voxel/defs/candy/LemonSliceRaft.py",
   "variant": "A",
+  "group": "candy",
   "category": "tile",
+  "example": false,
+  "tier": "S",
+  "texture": "shared",
+  "textureReason": "default",
+  "sharedTris": 496,
   "tags": [
     "candy",
     "raft",
     "walkable"
   ],
+  "solid": false,
   "island": "candy",
   "palettes": [
     "candy_a",
@@ -27,6 +35,7 @@
     4,
     22
   ],
+  "span": 22,
   "footprintStuds": [
     11.0,
     2.0,
@@ -44,13 +53,19 @@
   ],
   "groundY": 1.5,
   "closedSides": [],
-  "tris": 180,
+  "tris": 496,
   "budget": 600,
   "overBudget": false,
   "voxelCount": 1044,
+  "roles": [
+    "cloth",
+    "cloth.shade",
+    "cloth.shade.light",
+    "trim"
+  ],
   "atlas": {
-    "width": 256,
-    "height": 128,
+    "width": 1024,
+    "height": 1024,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -58,7 +73,9 @@
       "name": "C_LemonSliceRaft_A",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 180,
+      "tris": 496,
+      "transparency": 0.0,
+      "role": null,
       "size": [
         11.0,
         1.5,
@@ -69,51 +86,38 @@
         0.75,
         0.0
       ],
-      "transparency": 0.0,
       "colour": null
     }
   ],
-  "geometryHash": "7e9d62275210280d",
-  "textureHash": {
-    "candy_a": "0f38a116c5bc34dd",
-    "candy_ab": "0f38a116c5bc34dd",
-    "candy_b": "0f38a116c5bc34dd",
-    "candy_bb": "0f38a116c5bc34dd",
-    "candy_c": "0f38a116c5bc34dd",
-    "candy_cb": "0f38a116c5bc34dd",
-    "candy_d": "0f38a116c5bc34dd",
-    "candy_db": "0f38a116c5bc34dd",
-    "candy_e": "0f38a116c5bc34dd",
-    "candy_eb": "0f38a116c5bc34dd"
-  },
+  "collision": [
+    {
+      "c": [
+        0.0,
+        0.75,
+        0.0
+      ],
+      "s": [
+        11.0,
+        1.5,
+        11.0
+      ]
+    }
+  ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
+  "geometryHash": "0c759e2b511f2483",
+  "glbHash": "0839da8de74e1c1c",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/C_LemonSliceRaft_A.glb",
-    "texture:candy_a": "assets/kit/textures/C_LemonSliceRaft_A__candy_a.png",
-    "preview:candy_a": "assets/kit/previews/C_LemonSliceRaft_A__candy_a.png",
-    "texture:candy_ab": "assets/kit/textures/C_LemonSliceRaft_A__candy_ab.png",
-    "preview:candy_ab": "assets/kit/previews/C_LemonSliceRaft_A__candy_ab.png",
-    "texture:candy_b": "assets/kit/textures/C_LemonSliceRaft_A__candy_b.png",
-    "preview:candy_b": "assets/kit/previews/C_LemonSliceRaft_A__candy_b.png",
-    "texture:candy_bb": "assets/kit/textures/C_LemonSliceRaft_A__candy_bb.png",
-    "preview:candy_bb": "assets/kit/previews/C_LemonSliceRaft_A__candy_bb.png",
-    "texture:candy_c": "assets/kit/textures/C_LemonSliceRaft_A__candy_c.png",
-    "preview:candy_c": "assets/kit/previews/C_LemonSliceRaft_A__candy_c.png",
-    "texture:candy_cb": "assets/kit/textures/C_LemonSliceRaft_A__candy_cb.png",
-    "preview:candy_cb": "assets/kit/previews/C_LemonSliceRaft_A__candy_cb.png",
-    "texture:candy_d": "assets/kit/textures/C_LemonSliceRaft_A__candy_d.png",
-    "preview:candy_d": "assets/kit/previews/C_LemonSliceRaft_A__candy_d.png",
-    "texture:candy_db": "assets/kit/textures/C_LemonSliceRaft_A__candy_db.png",
-    "preview:candy_db": "assets/kit/previews/C_LemonSliceRaft_A__candy_db.png",
-    "texture:candy_e": "assets/kit/textures/C_LemonSliceRaft_A__candy_e.png",
-    "preview:candy_e": "assets/kit/previews/C_LemonSliceRaft_A__candy_e.png",
-    "texture:candy_eb": "assets/kit/textures/C_LemonSliceRaft_A__candy_eb.png",
-    "preview:candy_eb": "assets/kit/previews/C_LemonSliceRaft_A__candy_eb.png"
+    "glb": "assets/kit/meshes/C_LemonSliceRaft_A.glb"
   },
   "timings": {
     "build": 0.001,
-    "mesh": 0.002,
-    "bake": 0.406,
-    "render": 12.245
+    "mesh": 0.001,
+    "bake": 0.0,
+    "render": 0.0
   },
   "roblox": {
     "model": null,

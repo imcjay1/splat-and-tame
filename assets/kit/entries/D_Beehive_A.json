@@ -1,13 +1,21 @@
 {
   "name": "D_Beehive_A",
-  "def": "tools/voxel/defs/D_Beehive.py",
+  "kitId": "D_Beehive_A",
+  "def": "tools/voxel/defs/decor/D_Beehive.py",
   "variant": "A",
+  "group": "decor",
   "category": "prop",
+  "example": false,
+  "tier": "S",
+  "texture": "shared",
+  "textureReason": "default",
+  "sharedTris": 608,
   "tags": [
     "decor",
     "bees",
     "hive"
   ],
+  "solid": false,
   "island": "any",
   "palettes": [
     "meadow_a",
@@ -22,6 +30,7 @@
     24,
     16
   ],
+  "span": 24,
   "footprintStuds": [
     8.0,
     12.0,
@@ -39,13 +48,23 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 348,
+  "tris": 608,
   "budget": 2000,
   "overBudget": false,
   "voxelCount": 1143,
+  "roles": [
+    "bark",
+    "cloth",
+    "cloth.shade",
+    "gold",
+    "ink",
+    "trim",
+    "wood.light",
+    "wood.shade"
+  ],
   "atlas": {
-    "width": 256,
-    "height": 128,
+    "width": 1024,
+    "height": 1024,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -53,7 +72,9 @@
       "name": "D_Beehive_A",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 348,
+      "tris": 608,
+      "transparency": 0.0,
+      "role": null,
       "size": [
         6.5,
         10.0,
@@ -64,36 +85,50 @@
         5.0,
         0.0
       ],
-      "transparency": 0.0,
       "colour": null
     }
   ],
-  "geometryHash": "bbbbf483c6d45c8d",
-  "textureHash": {
-    "meadow_a": "2ab3af3407696afd",
-    "candy_a": "3c521a37e13d3de6",
-    "crystal_a": "b2fdb72cc772b408",
-    "storm_a": "90edb3cf75a11d25",
-    "hub": "3d7332d5cd06e52e"
-  },
+  "collision": [
+    {
+      "c": [
+        0.0,
+        6.0,
+        0.0
+      ],
+      "s": [
+        4.0,
+        8.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        3.0,
+        3.0,
+        1.0
+      ],
+      "s": [
+        2.0,
+        2.0,
+        2.0
+      ]
+    }
+  ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
+  "geometryHash": "db4af8042183b102",
+  "glbHash": "d246caab7cae9b79",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/D_Beehive_A.glb",
-    "texture:meadow_a": "assets/kit/textures/D_Beehive_A__meadow_a.png",
-    "preview:meadow_a": "assets/kit/previews/D_Beehive_A__meadow_a.png",
-    "texture:candy_a": "assets/kit/textures/D_Beehive_A__candy_a.png",
-    "preview:candy_a": "assets/kit/previews/D_Beehive_A__candy_a.png",
-    "texture:crystal_a": "assets/kit/textures/D_Beehive_A__crystal_a.png",
-    "preview:crystal_a": "assets/kit/previews/D_Beehive_A__crystal_a.png",
-    "texture:storm_a": "assets/kit/textures/D_Beehive_A__storm_a.png",
-    "preview:storm_a": "assets/kit/previews/D_Beehive_A__storm_a.png",
-    "texture:hub": "assets/kit/textures/D_Beehive_A__hub.png",
-    "preview:hub": "assets/kit/previews/D_Beehive_A__hub.png"
+    "glb": "assets/kit/meshes/D_Beehive_A.glb"
   },
   "timings": {
-    "build": 0.002,
-    "mesh": 0.018,
-    "bake": 0.194,
-    "render": 2.075
+    "build": 0.001,
+    "mesh": 0.01,
+    "bake": 0.0,
+    "render": 0.0
   },
   "roblox": {
     "model": null,

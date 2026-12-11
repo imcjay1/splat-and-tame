@@ -1,12 +1,20 @@
 {
   "name": "G_Sign_Stage_B",
+  "kitId": "G_Sign_Stage_B",
   "def": "tools/voxel/defs/structures/G_Sign_Stage.py",
   "variant": "B",
+  "group": "structures",
   "category": "prop",
+  "example": false,
+  "tier": "S",
+  "texture": "unique",
+  "textureReason": "over budget with the area atlas",
+  "sharedTris": 320,
   "tags": [
     "sign",
     "gate"
   ],
+  "solid": false,
   "island": "meadow",
   "palettes": [
     "meadow",
@@ -20,6 +28,7 @@
     20,
     5
   ],
+  "span": 24,
   "footprintStuds": [
     12.0,
     10.0,
@@ -41,6 +50,16 @@
   "budget": 300,
   "overBudget": false,
   "voxelCount": 583,
+  "roles": [
+    "bark",
+    "glow",
+    "path.shade",
+    "stone",
+    "trim",
+    "wood",
+    "wood.light",
+    "wood.shade"
+  ],
   "atlas": {
     "width": 256,
     "height": 256,
@@ -52,6 +71,8 @@
       "material": "SmoothPlastic",
       "textured": true,
       "tris": 198,
+      "transparency": 0.0,
+      "role": null,
       "size": [
         11.5,
         10.0,
@@ -62,7 +83,6 @@
         5.0,
         0.0
       ],
-      "transparency": 0.0,
       "colour": null
     },
     {
@@ -70,6 +90,8 @@
       "material": "Neon",
       "textured": false,
       "tris": 8,
+      "transparency": 0.0,
+      "role": "glow",
       "size": [
         1.0,
         1.0,
@@ -80,7 +102,6 @@
         7.5,
         -0.25
       ],
-      "transparency": 0.0,
       "colour": {
         "meadow": "#FFE9A0",
         "candy": "#8FF0D0",
@@ -89,29 +110,106 @@
       }
     }
   ],
-  "geometryHash": "85bb623bc4909b32",
+  "collision": [
+    {
+      "c": [
+        -4.0,
+        1.0,
+        -0.25
+      ],
+      "s": [
+        4.0,
+        2.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        -5.0,
+        6.0,
+        -0.25
+      ],
+      "s": [
+        2.0,
+        8.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        1.0,
+        5.0,
+        -0.25
+      ],
+      "s": [
+        6.0,
+        2.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        5.0,
+        8.0,
+        -0.25
+      ],
+      "s": [
+        2.0,
+        4.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        -3.0,
+        9.0,
+        -0.25
+      ],
+      "s": [
+        2.0,
+        2.0,
+        2.0
+      ]
+    }
+  ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
+  "geometryHash": "256377fd810df3b8",
+  "glbHash": "f7afeb5bd81686a8",
   "textureHash": {
     "meadow": "d6940b0accee4b67",
     "candy": "61221062f0ffd0fb",
     "crystal": "ccf9861f998d970e",
     "storm": "8f91df7efacfc363"
   },
+  "spec": {},
+  "sockets": {
+    "plateFront": {
+      "face": "Front",
+      "sizeStuds": [
+        7,
+        4.5
+      ],
+      "centreStuds": [
+        1.5,
+        6.25,
+        -1.25
+      ],
+      "note": "flush with the front bounding face; SurfaceGui Face = Front on the MeshPart"
+    }
+  },
   "files": {
     "glb": "assets/kit/meshes/G_Sign_Stage_B.glb",
     "texture:meadow": "assets/kit/textures/G_Sign_Stage_B__meadow.png",
-    "preview:meadow": "assets/kit/previews/G_Sign_Stage_B__meadow.png",
     "texture:candy": "assets/kit/textures/G_Sign_Stage_B__candy.png",
-    "preview:candy": "assets/kit/previews/G_Sign_Stage_B__candy.png",
     "texture:crystal": "assets/kit/textures/G_Sign_Stage_B__crystal.png",
-    "preview:crystal": "assets/kit/previews/G_Sign_Stage_B__crystal.png",
-    "texture:storm": "assets/kit/textures/G_Sign_Stage_B__storm.png",
-    "preview:storm": "assets/kit/previews/G_Sign_Stage_B__storm.png"
+    "texture:storm": "assets/kit/textures/G_Sign_Stage_B__storm.png"
   },
   "timings": {
-    "build": 0.023,
-    "mesh": 0.001,
-    "bake": 0.16,
-    "render": 3.155
+    "build": 0.001,
+    "mesh": 0.012,
+    "bake": 0.117,
+    "render": 0.0
   },
   "roblox": {
     "model": null,

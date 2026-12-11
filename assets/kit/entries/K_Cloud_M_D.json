@@ -7,7 +7,9 @@
   "category": "prop",
   "example": false,
   "tier": "S",
-  "texture": "unique",
+  "texture": "shared",
+  "textureReason": "default",
+  "sharedTris": 1036,
   "tags": [
     "sky",
     "cloud",
@@ -45,7 +47,7 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 738,
+  "tris": 1036,
   "budget": 1500,
   "overBudget": false,
   "voxelCount": 1763,
@@ -55,8 +57,8 @@
     "cloud_grey"
   ],
   "atlas": {
-    "width": 256,
-    "height": 256,
+    "width": 1024,
+    "height": 1024,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -64,7 +66,7 @@
       "name": "K_Cloud_M_D",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 738,
+      "tris": 1036,
       "transparency": 0.0,
       "role": null,
       "size": [
@@ -178,27 +180,20 @@
       ]
     }
   ],
-  "geometryHash": "ee8474fd0a1049f2",
-  "glbHash": "5ee79f30c60de399",
-  "textureHash": {
-    "meadow_a": "0a0272d3757122a7",
-    "candy_a": "3697c1c3b9ab427e",
-    "crystal_a": "0fe493505f047909",
-    "storm_b": "5e4df287a2ac9263"
-  },
+  "collisionMode": "kit",
+  "collisionLimit": 12,
+  "geometryHash": "60ea0cc66771a9b5",
+  "glbHash": "a9666214035a87fb",
+  "textureHash": {},
   "spec": {},
   "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/K_Cloud_M_D.glb",
-    "texture:meadow_a": "assets/kit/textures/K_Cloud_M_D__meadow_a.png",
-    "texture:candy_a": "assets/kit/textures/K_Cloud_M_D__candy_a.png",
-    "texture:crystal_a": "assets/kit/textures/K_Cloud_M_D__crystal_a.png",
-    "texture:storm_b": "assets/kit/textures/K_Cloud_M_D__storm_b.png"
+    "glb": "assets/kit/meshes/K_Cloud_M_D.glb"
   },
   "timings": {
-    "build": 0.002,
-    "mesh": 0.019,
-    "bake": 0.587,
+    "build": 0.01,
+    "mesh": 0.002,
+    "bake": 0.0,
     "render": 0.0
   },
   "roblox": {

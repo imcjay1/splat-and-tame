@@ -1,12 +1,20 @@
 {
   "name": "N_Pebbles_B",
+  "kitId": "N_Pebbles_B",
   "def": "tools/voxel/defs/nature/N_Pebbles.py",
   "variant": "B",
+  "group": "nature",
   "category": "rock",
+  "example": false,
+  "tier": "F",
+  "texture": "shared",
+  "textureReason": "default",
+  "sharedTris": 216,
   "tags": [
     "rock",
     "decor"
   ],
+  "solid": false,
   "island": "any",
   "palettes": [
     "meadow",
@@ -21,6 +29,7 @@
     4,
     24
   ],
+  "span": 24,
   "footprintStuds": [
     6.0,
     1.0,
@@ -38,13 +47,20 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 180,
+  "tris": 216,
   "budget": 900,
   "overBudget": false,
   "voxelCount": 42,
+  "roles": [
+    "rock",
+    "rock.light",
+    "stone",
+    "stone.light",
+    "stone.shade"
+  ],
   "atlas": {
-    "width": 128,
-    "height": 64,
+    "width": 1024,
+    "height": 1024,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -52,7 +68,9 @@
       "name": "N_Pebbles_B",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 180,
+      "tris": 216,
+      "transparency": 0.0,
+      "role": null,
       "size": [
         4.75,
         0.5,
@@ -63,40 +81,28 @@
         0.25,
         -0.125
       ],
-      "transparency": 0.0,
       "colour": null
     }
   ],
-  "geometryHash": "e43270788d7cba6b",
-  "textureHash": {
-    "meadow": "8494e7f6c590b3a3",
-    "meadow_d": "1c4829b4e0883563",
-    "candy": "0fdb347ad78a590d",
-    "crystal": "9fa4ba139e821764",
-    "storm": "1444bac31b10980a"
-  },
+  "collision": [],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
+  "geometryHash": "5775a926e5c14097",
+  "glbHash": "d1e66717c2f500e8",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/N_Pebbles_B.glb",
-    "texture:meadow": "assets/kit/textures/N_Pebbles_B__meadow.png",
-    "preview:meadow": "assets/kit/previews/N_Pebbles_B__meadow.png",
-    "texture:meadow_d": "assets/kit/textures/N_Pebbles_B__meadow_d.png",
-    "preview:meadow_d": "assets/kit/previews/N_Pebbles_B__meadow_d.png",
-    "texture:candy": "assets/kit/textures/N_Pebbles_B__candy.png",
-    "preview:candy": "assets/kit/previews/N_Pebbles_B__candy.png",
-    "texture:crystal": "assets/kit/textures/N_Pebbles_B__crystal.png",
-    "preview:crystal": "assets/kit/previews/N_Pebbles_B__crystal.png",
-    "texture:storm": "assets/kit/textures/N_Pebbles_B__storm.png",
-    "preview:storm": "assets/kit/previews/N_Pebbles_B__storm.png"
+    "glb": "assets/kit/meshes/N_Pebbles_B.glb"
   },
   "timings": {
-    "build": 0.006,
+    "build": 0.004,
     "mesh": 0.001,
-    "bake": 0.089,
-    "render": 1.304
+    "bake": 0.0,
+    "render": 0.0
   },
   "roblox": {
     "model": null,
     "textures": {}
-  },
-  "spec": {}
+  }
 }

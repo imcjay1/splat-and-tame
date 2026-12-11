@@ -1,13 +1,21 @@
 {
   "name": "H_NoticeBoard_A",
+  "kitId": "H_NoticeBoard_A",
   "def": "tools/voxel/defs/hub/H_NoticeBoard.py",
   "variant": "A",
+  "group": "hub",
   "category": "prop",
+  "example": false,
+  "tier": "S",
+  "texture": "shared",
+  "textureReason": "default",
+  "sharedTris": 458,
   "tags": [
     "board",
     "hub",
     "solid"
   ],
+  "solid": true,
   "island": "hub",
   "palettes": [
     "meadow",
@@ -21,6 +29,7 @@
     20,
     6
   ],
+  "span": 20,
   "footprintStuds": [
     10.0,
     10.0,
@@ -38,13 +47,28 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 90,
+  "tris": 458,
   "budget": 1000,
   "overBudget": false,
   "voxelCount": 1082,
+  "roles": [
+    "bark",
+    "bark.light",
+    "bark.shade",
+    "gold",
+    "roof",
+    "roof.shade",
+    "stone",
+    "stone.light",
+    "stone.shade",
+    "trim",
+    "wood",
+    "wood.light",
+    "wood.shade"
+  ],
   "atlas": {
-    "width": 256,
-    "height": 256,
+    "width": 1024,
+    "height": 1024,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -52,7 +76,9 @@
       "name": "H_NoticeBoard_A",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 90,
+      "tris": 458,
+      "transparency": 0.0,
+      "role": null,
       "size": [
         10.0,
         8.5,
@@ -63,33 +89,148 @@
         4.25,
         0.0
       ],
-      "transparency": 0.0,
       "colour": null
     }
   ],
-  "geometryHash": "4b9f91e0bd8929b1",
-  "textureHash": {
-    "meadow": "d08deadd2080a6c4",
-    "candy": "4567d772580d31c0",
-    "crystal": "91fb91b268848ead",
-    "storm": "5b1de28c1d0e072c"
+  "collision": [
+    {
+      "c": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "s": [
+        10.0,
+        2.0,
+        3.0
+      ]
+    },
+    {
+      "c": [
+        -3.0,
+        5.5,
+        0.0
+      ],
+      "s": [
+        2.0,
+        7.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        -3.5,
+        5.0,
+        1.0
+      ],
+      "s": [
+        1.0,
+        6.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        3.0,
+        5.5,
+        0.0
+      ],
+      "s": [
+        2.0,
+        7.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        3.5,
+        5.0,
+        1.0
+      ],
+      "s": [
+        1.0,
+        6.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        6.0,
+        -1.0
+      ],
+      "s": [
+        10.0,
+        6.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        -4.5,
+        8.5,
+        0.0
+      ],
+      "s": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        8.5,
+        0.0
+      ],
+      "s": [
+        4.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        4.5,
+        8.5,
+        0.0
+      ],
+      "s": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    }
+  ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
+  "geometryHash": "d05dd3de810cb3b0",
+  "glbHash": "b1a18f46ab3b1c9d",
+  "textureHash": {},
+  "spec": {},
+  "sockets": {
+    "plateFront": {
+      "face": "Front",
+      "sizeStuds": [
+        7,
+        4
+      ],
+      "centreStuds": [
+        0,
+        6,
+        -1.5
+      ],
+      "note": "blank plate flush with the front bounding face; SurfaceGui Face = Front"
+    }
   },
   "files": {
-    "glb": "assets/kit/meshes/H_NoticeBoard_A.glb",
-    "texture:meadow": "assets/kit/textures/H_NoticeBoard_A__meadow.png",
-    "preview:meadow": "assets/kit/previews/H_NoticeBoard_A__meadow.png",
-    "texture:candy": "assets/kit/textures/H_NoticeBoard_A__candy.png",
-    "preview:candy": "assets/kit/previews/H_NoticeBoard_A__candy.png",
-    "texture:crystal": "assets/kit/textures/H_NoticeBoard_A__crystal.png",
-    "preview:crystal": "assets/kit/previews/H_NoticeBoard_A__crystal.png",
-    "texture:storm": "assets/kit/textures/H_NoticeBoard_A__storm.png",
-    "preview:storm": "assets/kit/previews/H_NoticeBoard_A__storm.png"
+    "glb": "assets/kit/meshes/H_NoticeBoard_A.glb"
   },
   "timings": {
-    "build": 0.009,
+    "build": 0.002,
     "mesh": 0.001,
-    "bake": 0.105,
-    "render": 4.325
+    "bake": 0.0,
+    "render": 0.0
   },
   "roblox": {
     "model": null,

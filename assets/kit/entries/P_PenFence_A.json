@@ -1,13 +1,21 @@
 {
   "name": "P_PenFence_A",
+  "kitId": "P_PenFence_A",
   "def": "tools/voxel/defs/hub/P_PenFence.py",
   "variant": "A",
+  "group": "hub",
   "category": "fence",
+  "example": false,
+  "tier": "S",
+  "texture": "unique",
+  "textureReason": "over budget with the area atlas",
+  "sharedTris": 3184,
   "tags": [
     "pen",
     "fence",
     "plot"
   ],
+  "solid": false,
   "island": "meadow",
   "palettes": [
     "meadow",
@@ -19,6 +27,7 @@
     22,
     56
   ],
+  "span": 56,
   "footprintStuds": [
     28.0,
     11.0,
@@ -40,6 +49,21 @@
   "budget": 1500,
   "overBudget": false,
   "voxelCount": 4634,
+  "roles": [
+    "bark",
+    "bark.light",
+    "flower_a",
+    "flower_b",
+    "glow",
+    "gold",
+    "grass",
+    "grass.shade",
+    "leaf",
+    "trim",
+    "wood",
+    "wood.light",
+    "wood.shade"
+  ],
   "atlas": {
     "width": 512,
     "height": 512,
@@ -51,6 +75,8 @@
       "material": "SmoothPlastic",
       "textured": true,
       "tris": 1202,
+      "transparency": 0.0,
+      "role": null,
       "size": [
         28.0,
         11.0,
@@ -61,7 +87,6 @@
         5.5,
         0.0
       ],
-      "transparency": 0.0,
       "colour": null
     },
     {
@@ -69,6 +94,8 @@
       "material": "Neon",
       "textured": false,
       "tris": 16,
+      "transparency": 0.0,
+      "role": "glow",
       "size": [
         12.0,
         1.0,
@@ -79,30 +106,159 @@
         10.0,
         -13.0
       ],
-      "transparency": 0.0,
       "colour": {
         "meadow": "#FFE9A0",
         "candy": "#8FF0D0"
       }
     }
   ],
-  "geometryHash": "a9f54b944a52a4cf",
+  "collision": [
+    {
+      "c": [
+        -12.0,
+        2.0,
+        -12.0
+      ],
+      "s": [
+        4.0,
+        4.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        -12.0,
+        2.0,
+        -4.0
+      ],
+      "s": [
+        4.0,
+        4.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        -12.0,
+        2.0,
+        4.0
+      ],
+      "s": [
+        4.0,
+        4.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        -12.0,
+        2.0,
+        12.0
+      ],
+      "s": [
+        4.0,
+        4.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        -4.0,
+        2.0,
+        12.0
+      ],
+      "s": [
+        4.0,
+        4.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        4.0,
+        2.0,
+        12.0
+      ],
+      "s": [
+        4.0,
+        4.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        12.0,
+        2.0,
+        -12.0
+      ],
+      "s": [
+        4.0,
+        4.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        12.0,
+        2.0,
+        -4.0
+      ],
+      "s": [
+        4.0,
+        4.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        12.0,
+        2.0,
+        4.0
+      ],
+      "s": [
+        4.0,
+        4.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        12.0,
+        2.0,
+        12.0
+      ],
+      "s": [
+        4.0,
+        4.0,
+        4.0
+      ]
+    }
+  ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
+  "geometryHash": "7adaef2ef2a79180",
+  "glbHash": "372d9e73acd8dc26",
   "textureHash": {
     "meadow": "373ca4e564ced048",
     "candy": "f25d02d17daa7e88"
   },
+  "spec": {},
+  "sockets": {
+    "gateGapFront": {
+      "widthStuds": 8,
+      "centreX": 0
+    }
+  },
   "files": {
     "glb": "assets/kit/meshes/P_PenFence_A.glb",
     "texture:meadow": "assets/kit/textures/P_PenFence_A__meadow.png",
-    "preview:meadow": "assets/kit/previews/P_PenFence_A__meadow.png",
-    "texture:candy": "assets/kit/textures/P_PenFence_A__candy.png",
-    "preview:candy": "assets/kit/previews/P_PenFence_A__candy.png"
+    "texture:candy": "assets/kit/textures/P_PenFence_A__candy.png"
   },
   "timings": {
-    "build": 4.289,
-    "mesh": 0.105,
-    "bake": 0.475,
-    "render": 3.724
+    "build": 0.791,
+    "mesh": 0.073,
+    "bake": 0.171,
+    "render": 0.0
   },
   "roblox": {
     "model": null,

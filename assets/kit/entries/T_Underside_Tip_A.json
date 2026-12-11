@@ -8,6 +8,8 @@
   "example": false,
   "tier": "S",
   "texture": "unique",
+  "textureReason": "over budget with the area atlas",
+  "sharedTris": 3456,
   "tags": [
     "terrain",
     "underside"
@@ -18,7 +20,8 @@
     "meadow",
     "candy",
     "crystal",
-    "storm"
+    "storm",
+    "storm_a"
   ],
   "voxelSize": 0.5,
   "voxels": [
@@ -83,51 +86,17 @@
       "colour": null
     }
   ],
-  "collision": [
-    {
-      "c": [
-        -4.0,
-        28.0,
-        4.0
-      ],
-      "s": [
-        8.0,
-        24.0,
-        8.0
-      ]
-    },
-    {
-      "c": [
-        0.0,
-        32.0,
-        -4.0
-      ],
-      "s": [
-        16.0,
-        16.0,
-        8.0
-      ]
-    },
-    {
-      "c": [
-        4.0,
-        32.0,
-        4.0
-      ],
-      "s": [
-        8.0,
-        16.0,
-        8.0
-      ]
-    }
-  ],
+  "collision": [],
+  "collisionMode": "none",
+  "collisionLimit": 12,
   "geometryHash": "f0c864733eca640c",
   "glbHash": "30e6c65ab4915857",
   "textureHash": {
     "meadow": "f1009f139882196b",
     "candy": "db0b13eef95ccdce",
     "crystal": "3d4e74cd99c97a17",
-    "storm": "cc1490b46c977ac9"
+    "storm": "cc1490b46c977ac9",
+    "storm_a": "bd330e237a3d2adc"
   },
   "spec": {},
   "sockets": null,
@@ -136,12 +105,13 @@
     "texture:meadow": "assets/kit/textures/T_Underside_Tip_A__meadow.png",
     "texture:candy": "assets/kit/textures/T_Underside_Tip_A__candy.png",
     "texture:crystal": "assets/kit/textures/T_Underside_Tip_A__crystal.png",
-    "texture:storm": "assets/kit/textures/T_Underside_Tip_A__storm.png"
+    "texture:storm": "assets/kit/textures/T_Underside_Tip_A__storm.png",
+    "texture:storm_a": "assets/kit/textures/T_Underside_Tip_A__storm_a.png"
   },
   "timings": {
     "build": 0.023,
-    "mesh": 0.017,
-    "bake": 0.371,
+    "mesh": 0.063,
+    "bake": 0.694,
     "render": 0.0
   },
   "roblox": {

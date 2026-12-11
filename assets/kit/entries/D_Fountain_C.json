@@ -1,14 +1,22 @@
 {
   "name": "D_Fountain_C",
-  "def": "tools/voxel/defs/D_Fountain.py",
+  "kitId": "D_Fountain_C",
+  "def": "tools/voxel/defs/decor/D_Fountain.py",
   "variant": "C",
+  "group": "decor",
   "category": "prop",
+  "example": false,
+  "tier": "S",
+  "texture": "shared",
+  "textureReason": "default",
+  "sharedTris": 826,
   "tags": [
     "decor",
     "fountain",
     "water",
     "solid"
   ],
+  "solid": true,
   "island": "any",
   "palettes": [
     "meadow_a",
@@ -23,6 +31,7 @@
     20,
     20
   ],
+  "span": 20,
   "footprintStuds": [
     10.0,
     10.0,
@@ -40,13 +49,23 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 574,
+  "tris": 826,
   "budget": 2000,
   "overBudget": false,
   "voxelCount": 2065,
+  "roles": [
+    "accent2",
+    "cloth",
+    "cloth2",
+    "flower_a",
+    "gold",
+    "stone",
+    "stone.light",
+    "stone.shade"
+  ],
   "atlas": {
-    "width": 256,
-    "height": 256,
+    "width": 1024,
+    "height": 1024,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -54,7 +73,9 @@
       "name": "D_Fountain_C",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 574,
+      "tris": 826,
+      "transparency": 0.0,
+      "role": null,
       "size": [
         9.0,
         8.0,
@@ -65,36 +86,170 @@
         4.0,
         0.0
       ],
-      "transparency": 0.0,
       "colour": null
     }
   ],
-  "geometryHash": "dd0f848a89d3eca6",
-  "textureHash": {
-    "meadow_a": "7f45effd794567bf",
-    "candy_a": "6af4f05e35daf98c",
-    "crystal_a": "39d13b803b162af2",
-    "storm_a": "20304c853d90e65c",
-    "hub": "998c76f9183ce5b4"
-  },
+  "collision": [
+    {
+      "c": [
+        0.0,
+        1.5,
+        0.0
+      ],
+      "s": [
+        10.0,
+        3.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        2.0,
+        -2.0
+      ],
+      "s": [
+        8.0,
+        4.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        2.0,
+        2.0
+      ],
+      "s": [
+        8.0,
+        4.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        2.0,
+        -3.5
+      ],
+      "s": [
+        6.0,
+        4.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        2.0,
+        3.5
+      ],
+      "s": [
+        6.0,
+        4.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        1.5,
+        -4.5
+      ],
+      "s": [
+        2.0,
+        3.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        1.5,
+        4.5
+      ],
+      "s": [
+        2.0,
+        3.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        3.5,
+        0.0
+      ],
+      "s": [
+        8.0,
+        1.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        5.5,
+        0.0
+      ],
+      "s": [
+        4.0,
+        3.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        5.5,
+        -1.5
+      ],
+      "s": [
+        2.0,
+        3.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        5.5,
+        1.5
+      ],
+      "s": [
+        2.0,
+        3.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        7.5,
+        0.0
+      ],
+      "s": [
+        2.0,
+        1.0,
+        2.0
+      ]
+    }
+  ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
+  "geometryHash": "0db906efeb1d2b63",
+  "glbHash": "6d3a5d035b39c0eb",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/D_Fountain_C.glb",
-    "texture:meadow_a": "assets/kit/textures/D_Fountain_C__meadow_a.png",
-    "preview:meadow_a": "assets/kit/previews/D_Fountain_C__meadow_a.png",
-    "texture:candy_a": "assets/kit/textures/D_Fountain_C__candy_a.png",
-    "preview:candy_a": "assets/kit/previews/D_Fountain_C__candy_a.png",
-    "texture:crystal_a": "assets/kit/textures/D_Fountain_C__crystal_a.png",
-    "preview:crystal_a": "assets/kit/previews/D_Fountain_C__crystal_a.png",
-    "texture:storm_a": "assets/kit/textures/D_Fountain_C__storm_a.png",
-    "preview:storm_a": "assets/kit/previews/D_Fountain_C__storm_a.png",
-    "texture:hub": "assets/kit/textures/D_Fountain_C__hub.png",
-    "preview:hub": "assets/kit/previews/D_Fountain_C__hub.png"
+    "glb": "assets/kit/meshes/D_Fountain_C.glb"
   },
   "timings": {
     "build": 0.001,
-    "mesh": 0.026,
-    "bake": 0.9,
-    "render": 5.596
+    "mesh": 0.001,
+    "bake": 0.0,
+    "render": 0.0
   },
   "roblox": {
     "model": null,

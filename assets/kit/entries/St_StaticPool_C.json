@@ -1,13 +1,21 @@
 {
   "name": "St_StaticPool_C",
+  "kitId": "St_StaticPool_C",
   "def": "tools/voxel/defs/storm/St_StaticPool.py",
   "variant": "C",
+  "group": "storm",
   "category": "prop",
+  "example": false,
+  "tier": "S",
+  "texture": "shared",
+  "textureReason": "default",
+  "sharedTris": 880,
   "tags": [
     "storm",
     "decor",
     "water"
   ],
+  "solid": false,
   "island": "storm",
   "palettes": [
     "storm_a",
@@ -27,6 +35,7 @@
     12,
     24
   ],
+  "span": 24,
   "footprintStuds": [
     12.0,
     6.0,
@@ -44,13 +53,21 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 598,
+  "tris": 880,
   "budget": 1200,
   "overBudget": false,
   "voxelCount": 1386,
+  "roles": [
+    "glow",
+    "glow.light",
+    "grass",
+    "metal",
+    "rock",
+    "water"
+  ],
   "atlas": {
-    "width": 256,
-    "height": 128,
+    "width": 1024,
+    "height": 1024,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -58,7 +75,9 @@
       "name": "St_StaticPool_C",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 256,
+      "tris": 536,
+      "transparency": 0.0,
+      "role": null,
       "size": [
         11.0,
         6.0,
@@ -69,14 +88,15 @@
         3.0,
         0.0
       ],
-      "transparency": 0.0,
       "colour": null
     },
     {
       "name": "St_StaticPool_C_Water",
       "material": "Glass",
-      "textured": false,
-      "tris": 40,
+      "textured": true,
+      "tris": 42,
+      "transparency": 0.35,
+      "role": "water",
       "size": [
         9.0,
         0.0,
@@ -87,25 +107,15 @@
         1.5,
         0.0
       ],
-      "transparency": 0.35,
-      "colour": {
-        "storm_a": "#3A9AB8",
-        "storm_ab": "#3A9AB8",
-        "storm_b": "#3A9AB8",
-        "storm_bb": "#3A9AB8",
-        "storm_c": "#3A9AB8",
-        "storm_cb": "#3A9AB8",
-        "storm_d": "#3A9AB8",
-        "storm_db": "#3A9AB8",
-        "storm_e": "#3A9AB8",
-        "storm_eb": "#3A9AB8"
-      }
+      "colour": null
     },
     {
       "name": "St_StaticPool_C_Glow",
       "material": "Neon",
       "textured": false,
       "tris": 220,
+      "transparency": 0.0,
+      "role": "glow",
       "size": [
         8.0,
         4.5,
@@ -116,7 +126,6 @@
         3.25,
         0.0
       ],
-      "transparency": 0.0,
       "colour": {
         "storm_a": "#3FE0D0",
         "storm_ab": "#3FE0D0",
@@ -135,6 +144,8 @@
       "material": "Neon",
       "textured": false,
       "tris": 82,
+      "transparency": 0.0,
+      "role": "glow.light",
       "size": [
         8.0,
         0.5,
@@ -145,7 +156,6 @@
         1.25,
         -0.25
       ],
-      "transparency": 0.0,
       "colour": {
         "storm_a": "#80E7DD",
         "storm_ab": "#80E7DD",
@@ -160,47 +170,143 @@
       }
     }
   ],
-  "geometryHash": "e07d13a77f9cf54c",
-  "textureHash": {
-    "storm_a": "7b2211a0ab123126",
-    "storm_ab": "5fe84090b80c8fe0",
-    "storm_b": "d7beae9c0f4cdd64",
-    "storm_bb": "4891bb4e6e3f8c5f",
-    "storm_c": "2e814dcc2bc0d99b",
-    "storm_cb": "d93ee44a9ca4349d",
-    "storm_d": "a0d23aba314b538d",
-    "storm_db": "c1451e9892402637",
-    "storm_e": "59246d33f74d59ea",
-    "storm_eb": "f6d657b50758384e"
-  },
+  "collision": [
+    {
+      "c": [
+        0.0,
+        0.5,
+        0.0
+      ],
+      "s": [
+        12.0,
+        1.0,
+        6.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        1.0,
+        -3.5
+      ],
+      "s": [
+        10.0,
+        2.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        1.0,
+        3.5
+      ],
+      "s": [
+        10.0,
+        2.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        1.0,
+        -4.5
+      ],
+      "s": [
+        8.0,
+        2.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        1.0,
+        4.5
+      ],
+      "s": [
+        8.0,
+        2.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        0.5,
+        -5.5
+      ],
+      "s": [
+        6.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        0.5,
+        5.5
+      ],
+      "s": [
+        6.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        1.5,
+        0.0
+      ],
+      "s": [
+        10.0,
+        1.0,
+        6.0
+      ]
+    },
+    {
+      "c": [
+        -0.5,
+        4.0,
+        -0.5
+      ],
+      "s": [
+        1.0,
+        4.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        -1.5,
+        3.5,
+        0.5
+      ],
+      "s": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    }
+  ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
+  "geometryHash": "2801d234f772f42a",
+  "glbHash": "4d130d0bde21676d",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/St_StaticPool_C.glb",
-    "texture:storm_a": "assets/kit/textures/St_StaticPool_C__storm_a.png",
-    "preview:storm_a": "assets/kit/previews/St_StaticPool_C__storm_a.png",
-    "texture:storm_ab": "assets/kit/textures/St_StaticPool_C__storm_ab.png",
-    "preview:storm_ab": "assets/kit/previews/St_StaticPool_C__storm_ab.png",
-    "texture:storm_b": "assets/kit/textures/St_StaticPool_C__storm_b.png",
-    "preview:storm_b": "assets/kit/previews/St_StaticPool_C__storm_b.png",
-    "texture:storm_bb": "assets/kit/textures/St_StaticPool_C__storm_bb.png",
-    "preview:storm_bb": "assets/kit/previews/St_StaticPool_C__storm_bb.png",
-    "texture:storm_c": "assets/kit/textures/St_StaticPool_C__storm_c.png",
-    "preview:storm_c": "assets/kit/previews/St_StaticPool_C__storm_c.png",
-    "texture:storm_cb": "assets/kit/textures/St_StaticPool_C__storm_cb.png",
-    "preview:storm_cb": "assets/kit/previews/St_StaticPool_C__storm_cb.png",
-    "texture:storm_d": "assets/kit/textures/St_StaticPool_C__storm_d.png",
-    "preview:storm_d": "assets/kit/previews/St_StaticPool_C__storm_d.png",
-    "texture:storm_db": "assets/kit/textures/St_StaticPool_C__storm_db.png",
-    "preview:storm_db": "assets/kit/previews/St_StaticPool_C__storm_db.png",
-    "texture:storm_e": "assets/kit/textures/St_StaticPool_C__storm_e.png",
-    "preview:storm_e": "assets/kit/previews/St_StaticPool_C__storm_e.png",
-    "texture:storm_eb": "assets/kit/textures/St_StaticPool_C__storm_eb.png",
-    "preview:storm_eb": "assets/kit/previews/St_StaticPool_C__storm_eb.png"
+    "glb": "assets/kit/meshes/St_StaticPool_C.glb"
   },
   "timings": {
-    "build": 0.002,
-    "mesh": 0.023,
-    "bake": 0.302,
-    "render": 7.372
+    "build": 0.024,
+    "mesh": 0.024,
+    "bake": 0.0,
+    "render": 0.0
   },
   "roblox": {
     "model": null,

@@ -7,7 +7,9 @@
   "category": "tile",
   "example": false,
   "tier": "S",
-  "texture": "unique",
+  "texture": "shared",
+  "textureReason": "default",
+  "sharedTris": 1286,
   "tags": [
     "terrain",
     "water",
@@ -47,7 +49,7 @@
   "closedSides": [
     "+y"
   ],
-  "tris": 146,
+  "tris": 1286,
   "budget": 1500,
   "overBudget": false,
   "voxelCount": 6060,
@@ -62,8 +64,8 @@
     "water"
   ],
   "atlas": {
-    "width": 512,
-    "height": 512,
+    "width": 1024,
+    "height": 1024,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -71,7 +73,7 @@
       "name": "T_Waterfall_8x32_A",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 114,
+      "tris": 1244,
       "transparency": 0.0,
       "role": null,
       "size": [
@@ -89,8 +91,8 @@
     {
       "name": "T_Waterfall_8x32_A_Water",
       "material": "Glass",
-      "textured": false,
-      "tris": 32,
+      "textured": true,
+      "tris": 42,
       "transparency": 0.35,
       "role": "water",
       "size": [
@@ -103,12 +105,7 @@
         16.0,
         -0.75
       ],
-      "colour": {
-        "meadow": "#6EC8F0",
-        "candy": "#6EC8F0",
-        "crystal": "#6EC8F0",
-        "storm": "#6EC8F0"
-      }
+      "colour": null
     }
   ],
   "collision": [
@@ -209,28 +206,21 @@
       ]
     }
   ],
-  "geometryHash": "52c70b26c54762e5",
-  "glbHash": "af9ab7913f12e576",
-  "textureHash": {
-    "meadow": "e2e9ff95fcdfc253",
-    "candy": "b053877bd384786f",
-    "crystal": "4186e888c6be4696",
-    "storm": "043e52cc65805d81"
-  },
+  "collisionMode": "kit",
+  "collisionLimit": 12,
+  "geometryHash": "809aa3643b4a3ace",
+  "glbHash": "22b3b4e419a90cc2",
+  "textureHash": {},
   "spec": {},
   "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/T_Waterfall_8x32_A.glb",
-    "texture:meadow": "assets/kit/textures/T_Waterfall_8x32_A__meadow.png",
-    "texture:candy": "assets/kit/textures/T_Waterfall_8x32_A__candy.png",
-    "texture:crystal": "assets/kit/textures/T_Waterfall_8x32_A__crystal.png",
-    "texture:storm": "assets/kit/textures/T_Waterfall_8x32_A__storm.png"
+    "glb": "assets/kit/meshes/T_Waterfall_8x32_A.glb"
   },
   "timings": {
-    "build": 0.004,
-    "mesh": 0.002,
-    "bake": 0.073,
-    "render": 0.096
+    "build": 0.001,
+    "mesh": 0.011,
+    "bake": 0.0,
+    "render": 0.009
   },
   "roblox": {
     "model": null,

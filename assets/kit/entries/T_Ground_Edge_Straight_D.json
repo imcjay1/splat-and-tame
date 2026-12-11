@@ -8,6 +8,8 @@
   "example": false,
   "tier": "S",
   "texture": "unique",
+  "textureReason": "over budget with the area atlas",
+  "sharedTris": 1072,
   "tags": [
     "terrain",
     "rim",
@@ -105,6 +107,8 @@
       ]
     }
   ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
   "geometryHash": "5fe8cdcc5a20ec61",
   "glbHash": "00f54d574ec7342b",
   "textureHash": {
@@ -123,10 +127,10 @@
     "texture:storm": "assets/kit/textures/T_Ground_Edge_Straight_D__storm.png"
   },
   "timings": {
-    "build": 0.016,
-    "mesh": 0.007,
-    "bake": 0.222,
-    "render": 0.283
+    "build": 0.009,
+    "mesh": 0.024,
+    "bake": 0.147,
+    "render": 0.217
   },
   "roblox": {
     "model": null,

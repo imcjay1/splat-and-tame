@@ -8,6 +8,8 @@
   "example": false,
   "tier": "S",
   "texture": "unique",
+  "textureReason": "over budget with the area atlas",
+  "sharedTris": 1238,
   "tags": [
     "sky",
     "skyrock",
@@ -148,6 +150,8 @@
       ]
     }
   ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
   "geometryHash": "2cc007e7e45acfd4",
   "glbHash": "eb1dbad8d9fc7b10",
   "textureHash": {
@@ -166,9 +170,9 @@
     "texture:storm": "assets/kit/textures/K_SkyRock_S_B__storm.png"
   },
   "timings": {
-    "build": 0.019,
-    "mesh": 0.002,
-    "bake": 0.256,
+    "build": 0.012,
+    "mesh": 0.013,
+    "bake": 0.17,
     "render": 0.0
   },
   "roblox": {

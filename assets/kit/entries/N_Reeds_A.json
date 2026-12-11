@@ -1,12 +1,20 @@
 {
   "name": "N_Reeds_A",
+  "kitId": "N_Reeds_A",
   "def": "tools/voxel/defs/nature/N_Reeds.py",
   "variant": "A",
+  "group": "nature",
   "category": "foliage",
+  "example": false,
+  "tier": "F",
+  "texture": "shared",
+  "textureReason": "default",
+  "sharedTris": 384,
   "tags": [
     "plant",
     "decor"
   ],
+  "solid": false,
   "island": "any",
   "palettes": [
     "meadow",
@@ -19,6 +27,7 @@
     24,
     14
   ],
+  "span": 24,
   "footprintStuds": [
     3.5,
     6.0,
@@ -36,13 +45,20 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 200,
+  "tris": 384,
   "budget": 650,
   "overBudget": false,
   "voxelCount": 102,
+  "roles": [
+    "bark",
+    "bark.dark",
+    "leaf",
+    "leaf.light",
+    "leaf.shade"
+  ],
   "atlas": {
-    "width": 256,
-    "height": 128,
+    "width": 1024,
+    "height": 1024,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -50,7 +66,9 @@
       "name": "N_Reeds_A",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 200,
+      "tris": 384,
+      "transparency": 0.0,
+      "role": null,
       "size": [
         3.5,
         4.5,
@@ -61,34 +79,28 @@
         2.25,
         0.125
       ],
-      "transparency": 0.0,
       "colour": null
     }
   ],
-  "geometryHash": "043713f13edd9bbd",
-  "textureHash": {
-    "meadow": "fafd2deae95f370b",
-    "meadow_d": "cc85305da3278c94",
-    "candy": "0ff18e09c50435a1"
-  },
+  "collision": [],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
+  "geometryHash": "bc552542c88a7cec",
+  "glbHash": "95b6a15d2a64702d",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/N_Reeds_A.glb",
-    "texture:meadow": "assets/kit/textures/N_Reeds_A__meadow.png",
-    "preview:meadow": "assets/kit/previews/N_Reeds_A__meadow.png",
-    "texture:meadow_d": "assets/kit/textures/N_Reeds_A__meadow_d.png",
-    "preview:meadow_d": "assets/kit/previews/N_Reeds_A__meadow_d.png",
-    "texture:candy": "assets/kit/textures/N_Reeds_A__candy.png",
-    "preview:candy": "assets/kit/previews/N_Reeds_A__candy.png"
+    "glb": "assets/kit/meshes/N_Reeds_A.glb"
   },
   "timings": {
     "build": 0.001,
-    "mesh": 0.002,
-    "bake": 0.088,
-    "render": 1.05
+    "mesh": 0.001,
+    "bake": 0.0,
+    "render": 0.0
   },
   "roblox": {
     "model": null,
     "textures": {}
-  },
-  "spec": {}
+  }
 }

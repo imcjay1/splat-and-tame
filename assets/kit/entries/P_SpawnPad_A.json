@@ -1,13 +1,21 @@
 {
   "name": "P_SpawnPad_A",
+  "kitId": "P_SpawnPad_A",
   "def": "tools/voxel/defs/hub/P_SpawnPad.py",
   "variant": "A",
+  "group": "hub",
   "category": "tile",
+  "example": false,
+  "tier": "F",
+  "texture": "unique",
+  "textureReason": "over budget with the area atlas",
+  "sharedTris": 690,
   "tags": [
     "spawn",
     "walkable",
     "plot"
   ],
+  "solid": false,
   "island": "meadow",
   "palettes": [
     "meadow",
@@ -19,6 +27,7 @@
     2,
     28
   ],
+  "span": 28,
   "footprintStuds": [
     7.0,
     0.5,
@@ -40,6 +49,15 @@
   "budget": 500,
   "overBudget": false,
   "voxelCount": 825,
+  "roles": [
+    "accent",
+    "accent.light",
+    "accent.shade",
+    "flower_a",
+    "flower_b",
+    "gold",
+    "trim"
+  ],
   "atlas": {
     "width": 256,
     "height": 256,
@@ -51,6 +69,8 @@
       "material": "SmoothPlastic",
       "textured": true,
       "tris": 384,
+      "transparency": 0.0,
+      "role": null,
       "size": [
         6.5,
         0.5,
@@ -61,27 +81,43 @@
         0.25,
         -0.25
       ],
-      "transparency": 0.0,
       "colour": null
     }
   ],
+  "collision": [
+    {
+      "c": [
+        0.0,
+        0.25,
+        0.0
+      ],
+      "s": [
+        7.0,
+        0.5,
+        7.0
+      ]
+    }
+  ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
   "geometryHash": "14f778c3d569f83e",
+  "glbHash": "08e07464a2b2aa54",
   "textureHash": {
     "meadow": "57bd41127de4e684",
     "candy": "56aaa08b79ad34fe"
   },
+  "spec": {},
+  "sockets": null,
   "files": {
     "glb": "assets/kit/meshes/P_SpawnPad_A.glb",
     "texture:meadow": "assets/kit/textures/P_SpawnPad_A__meadow.png",
-    "preview:meadow": "assets/kit/previews/P_SpawnPad_A__meadow.png",
-    "texture:candy": "assets/kit/textures/P_SpawnPad_A__candy.png",
-    "preview:candy": "assets/kit/previews/P_SpawnPad_A__candy.png"
+    "texture:candy": "assets/kit/textures/P_SpawnPad_A__candy.png"
   },
   "timings": {
-    "build": 0.004,
-    "mesh": 0.001,
-    "bake": 0.167,
-    "render": 2.59
+    "build": 0.001,
+    "mesh": 0.002,
+    "bake": 0.071,
+    "render": 0.0
   },
   "roblox": {
     "model": null,

@@ -1,13 +1,21 @@
 {
   "name": "X_PrismPillar_B",
+  "kitId": "X_PrismPillar_B",
   "def": "tools/voxel/defs/crystal/X_PrismPillar.py",
   "variant": "B",
+  "group": "crystal",
   "category": "prop",
+  "example": false,
+  "tier": "S",
+  "texture": "shared",
+  "textureReason": "default",
+  "sharedTris": 994,
   "tags": [
     "crystal",
     "landmark",
     "solid"
   ],
+  "solid": true,
   "island": "crystal",
   "palettes": [
     "crystal_a",
@@ -27,6 +35,7 @@
     52,
     16
   ],
+  "span": 52,
   "footprintStuds": [
     8.0,
     26.0,
@@ -44,13 +53,23 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 856,
+  "tris": 994,
   "budget": 1500,
   "overBudget": false,
   "voxelCount": 4684,
+  "roles": [
+    "glow",
+    "leaf",
+    "leaf.light",
+    "leaf.shade",
+    "rock",
+    "stone",
+    "stone.light",
+    "trim"
+  ],
   "atlas": {
-    "width": 512,
-    "height": 256,
+    "width": 1024,
+    "height": 1024,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -58,7 +77,9 @@
       "name": "X_PrismPillar_B",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 846,
+      "tris": 984,
+      "transparency": 0.0,
+      "role": null,
       "size": [
         8.0,
         25.5,
@@ -69,7 +90,6 @@
         12.75,
         0.0
       ],
-      "transparency": 0.0,
       "colour": null
     },
     {
@@ -77,6 +97,8 @@
       "material": "Neon",
       "textured": false,
       "tris": 10,
+      "transparency": 0.0,
+      "role": "glow",
       "size": [
         1.0,
         0.5,
@@ -87,7 +109,6 @@
         21.25,
         0.0
       ],
-      "transparency": 0.0,
       "colour": {
         "crystal_a": "#9AD8FF",
         "crystal_ab": "#9AD8FF",
@@ -102,47 +123,35 @@
       }
     }
   ],
-  "geometryHash": "73055e052d653c60",
-  "textureHash": {
-    "crystal_a": "ca0cd6f4c5e98d08",
-    "crystal_ab": "094b8cfd28d243d3",
-    "crystal_b": "9adc1fa54fb4e9fb",
-    "crystal_bb": "b42294e6e7edde14",
-    "crystal_c": "e8855df56cce9b8c",
-    "crystal_cb": "f8c1def620f85ea5",
-    "crystal_d": "f818728f7a0b71f1",
-    "crystal_db": "997d2006caa55671",
-    "crystal_e": "ecd76019a2e9c72d",
-    "crystal_eb": "1deb9c8b1063405e"
-  },
+  "collision": [
+    {
+      "c": [
+        0.0,
+        10.0,
+        0.0
+      ],
+      "s": [
+        8.0,
+        20.0,
+        8.0
+      ]
+    }
+  ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
+  "geometryHash": "7c96173b8f54a3f7",
+  "glbHash": "9d5b16f350a919be",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/X_PrismPillar_B.glb",
-    "texture:crystal_a": "assets/kit/textures/X_PrismPillar_B__crystal_a.png",
-    "preview:crystal_a": "assets/kit/previews/X_PrismPillar_B__crystal_a.png",
-    "texture:crystal_ab": "assets/kit/textures/X_PrismPillar_B__crystal_ab.png",
-    "preview:crystal_ab": "assets/kit/previews/X_PrismPillar_B__crystal_ab.png",
-    "texture:crystal_b": "assets/kit/textures/X_PrismPillar_B__crystal_b.png",
-    "preview:crystal_b": "assets/kit/previews/X_PrismPillar_B__crystal_b.png",
-    "texture:crystal_bb": "assets/kit/textures/X_PrismPillar_B__crystal_bb.png",
-    "preview:crystal_bb": "assets/kit/previews/X_PrismPillar_B__crystal_bb.png",
-    "texture:crystal_c": "assets/kit/textures/X_PrismPillar_B__crystal_c.png",
-    "preview:crystal_c": "assets/kit/previews/X_PrismPillar_B__crystal_c.png",
-    "texture:crystal_cb": "assets/kit/textures/X_PrismPillar_B__crystal_cb.png",
-    "preview:crystal_cb": "assets/kit/previews/X_PrismPillar_B__crystal_cb.png",
-    "texture:crystal_d": "assets/kit/textures/X_PrismPillar_B__crystal_d.png",
-    "preview:crystal_d": "assets/kit/previews/X_PrismPillar_B__crystal_d.png",
-    "texture:crystal_db": "assets/kit/textures/X_PrismPillar_B__crystal_db.png",
-    "preview:crystal_db": "assets/kit/previews/X_PrismPillar_B__crystal_db.png",
-    "texture:crystal_e": "assets/kit/textures/X_PrismPillar_B__crystal_e.png",
-    "preview:crystal_e": "assets/kit/previews/X_PrismPillar_B__crystal_e.png",
-    "texture:crystal_eb": "assets/kit/textures/X_PrismPillar_B__crystal_eb.png",
-    "preview:crystal_eb": "assets/kit/previews/X_PrismPillar_B__crystal_eb.png"
+    "glb": "assets/kit/meshes/X_PrismPillar_B.glb"
   },
   "timings": {
-    "build": 0.029,
-    "mesh": 0.016,
-    "bake": 1.122,
-    "render": 6.125
+    "build": 0.017,
+    "mesh": 0.015,
+    "bake": 0.0,
+    "render": 0.0
   },
   "roblox": {
     "model": null,

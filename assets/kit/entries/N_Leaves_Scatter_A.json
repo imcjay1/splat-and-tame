@@ -1,12 +1,20 @@
 {
   "name": "N_Leaves_Scatter_A",
+  "kitId": "N_Leaves_Scatter_A",
   "def": "tools/voxel/defs/nature/N_Leaves_Scatter.py",
   "variant": "A",
+  "group": "nature",
   "category": "foliage",
+  "example": false,
+  "tier": "F",
+  "texture": "shared",
+  "textureReason": "default",
+  "sharedTris": 580,
   "tags": [
     "plant",
     "decor"
   ],
+  "solid": false,
   "island": "any",
   "palettes": [
     "meadow",
@@ -19,6 +27,7 @@
     3,
     24
   ],
+  "span": 24,
   "footprintStuds": [
     6.0,
     0.75,
@@ -36,13 +45,22 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 460,
+  "tris": 580,
   "budget": 600,
   "overBudget": false,
   "voxelCount": 104,
+  "roles": [
+    "bark",
+    "flower_b",
+    "path",
+    "path.shade",
+    "roof",
+    "roof.light",
+    "trim"
+  ],
   "atlas": {
-    "width": 128,
-    "height": 128,
+    "width": 1024,
+    "height": 1024,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -50,7 +68,9 @@
       "name": "N_Leaves_Scatter_A",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 460,
+      "tris": 580,
+      "transparency": 0.0,
+      "role": null,
       "size": [
         5.0,
         0.5,
@@ -61,34 +81,28 @@
         0.25,
         0.375
       ],
-      "transparency": 0.0,
       "colour": null
     }
   ],
-  "geometryHash": "dfef8a61def9f60a",
-  "textureHash": {
-    "meadow": "0188f7ab9a6bf110",
-    "meadow_d": "3a61c80d3d75ddff",
-    "candy": "4c93ddf9bf02194b"
-  },
+  "collision": [],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
+  "geometryHash": "830c8fbe6b890f1b",
+  "glbHash": "d01a18ba901ca067",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/N_Leaves_Scatter_A.glb",
-    "texture:meadow": "assets/kit/textures/N_Leaves_Scatter_A__meadow.png",
-    "preview:meadow": "assets/kit/previews/N_Leaves_Scatter_A__meadow.png",
-    "texture:meadow_d": "assets/kit/textures/N_Leaves_Scatter_A__meadow_d.png",
-    "preview:meadow_d": "assets/kit/previews/N_Leaves_Scatter_A__meadow_d.png",
-    "texture:candy": "assets/kit/textures/N_Leaves_Scatter_A__candy.png",
-    "preview:candy": "assets/kit/previews/N_Leaves_Scatter_A__candy.png"
+    "glb": "assets/kit/meshes/N_Leaves_Scatter_A.glb"
   },
   "timings": {
-    "build": 0.017,
-    "mesh": 0.002,
-    "bake": 0.296,
-    "render": 1.89
+    "build": 0.003,
+    "mesh": 0.001,
+    "bake": 0.0,
+    "render": 0.0
   },
   "roblox": {
     "model": null,
     "textures": {}
-  },
-  "spec": {}
+  }
 }

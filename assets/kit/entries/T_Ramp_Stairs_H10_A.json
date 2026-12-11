@@ -8,6 +8,8 @@
   "example": false,
   "tier": "S",
   "texture": "unique",
+  "textureReason": "over budget with the area atlas",
+  "sharedTris": 1394,
   "tags": [
     "terrain",
     "stairs",
@@ -19,7 +21,13 @@
     "meadow",
     "candy",
     "crystal",
-    "storm"
+    "storm",
+    "candy_e",
+    "candy_eb",
+    "crystal_e",
+    "crystal_eb",
+    "storm_e",
+    "storm_eb"
   ],
   "voxelSize": 0.5,
   "voxels": [
@@ -207,13 +215,21 @@
       ]
     }
   ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
   "geometryHash": "3d594a4eda3d6854",
   "glbHash": "7329d0ac36f91bee",
   "textureHash": {
     "meadow": "b62adc79d7630071",
     "candy": "de7945a7e045875d",
     "crystal": "667ba41cc9d311f0",
-    "storm": "84dd330d68ec5d59"
+    "storm": "84dd330d68ec5d59",
+    "candy_e": "9620eeac70aeefc7",
+    "candy_eb": "cba2d1b4b7a6333d",
+    "crystal_e": "bed4eeb86b3dbefd",
+    "crystal_eb": "5d36fb5b92b9bbb6",
+    "storm_e": "9fbc1406762ed2c7",
+    "storm_eb": "9f747f23eee81242"
   },
   "spec": {},
   "sockets": null,
@@ -222,12 +238,18 @@
     "texture:meadow": "assets/kit/textures/T_Ramp_Stairs_H10_A__meadow.png",
     "texture:candy": "assets/kit/textures/T_Ramp_Stairs_H10_A__candy.png",
     "texture:crystal": "assets/kit/textures/T_Ramp_Stairs_H10_A__crystal.png",
-    "texture:storm": "assets/kit/textures/T_Ramp_Stairs_H10_A__storm.png"
+    "texture:storm": "assets/kit/textures/T_Ramp_Stairs_H10_A__storm.png",
+    "texture:candy_e": "assets/kit/textures/T_Ramp_Stairs_H10_A__candy_e.png",
+    "texture:candy_eb": "assets/kit/textures/T_Ramp_Stairs_H10_A__candy_eb.png",
+    "texture:crystal_e": "assets/kit/textures/T_Ramp_Stairs_H10_A__crystal_e.png",
+    "texture:crystal_eb": "assets/kit/textures/T_Ramp_Stairs_H10_A__crystal_eb.png",
+    "texture:storm_e": "assets/kit/textures/T_Ramp_Stairs_H10_A__storm_e.png",
+    "texture:storm_eb": "assets/kit/textures/T_Ramp_Stairs_H10_A__storm_eb.png"
   },
   "timings": {
     "build": 0.002,
-    "mesh": 0.012,
-    "bake": 0.12,
+    "mesh": 0.007,
+    "bake": 0.099,
     "render": 0.0
   },
   "roblox": {

@@ -1,12 +1,20 @@
 {
   "name": "N_Cattail_Cluster_B",
+  "kitId": "N_Cattail_Cluster_B",
   "def": "tools/voxel/defs/nature/N_Cattail_Cluster.py",
   "variant": "B",
+  "group": "nature",
   "category": "foliage",
+  "example": false,
+  "tier": "F",
+  "texture": "shared",
+  "textureReason": "default",
+  "sharedTris": 978,
   "tags": [
     "plant",
     "decor"
   ],
+  "solid": false,
   "island": "any",
   "palettes": [
     "meadow",
@@ -19,6 +27,7 @@
     32,
     24
   ],
+  "span": 32,
   "footprintStuds": [
     6.0,
     8.0,
@@ -36,13 +45,20 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 684,
+  "tris": 978,
   "budget": 1500,
   "overBudget": false,
   "voxelCount": 340,
+  "roles": [
+    "bark",
+    "bark.dark",
+    "leaf",
+    "leaf.light",
+    "leaf.shade"
+  ],
   "atlas": {
-    "width": 256,
-    "height": 256,
+    "width": 1024,
+    "height": 1024,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -50,7 +66,9 @@
       "name": "N_Cattail_Cluster_B",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 684,
+      "tris": 978,
+      "transparency": 0.0,
+      "role": null,
       "size": [
         4.5,
         7.0,
@@ -61,34 +79,28 @@
         3.5,
         0.0
       ],
-      "transparency": 0.0,
       "colour": null
     }
   ],
-  "geometryHash": "3d657751efc251f0",
-  "textureHash": {
-    "meadow": "34265ac5360299db",
-    "meadow_d": "a7a779a12841c661",
-    "candy": "f736315d011ed953"
-  },
+  "collision": [],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
+  "geometryHash": "87d844c1b5387bde",
+  "glbHash": "2a2c8cafa10e7667",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/N_Cattail_Cluster_B.glb",
-    "texture:meadow": "assets/kit/textures/N_Cattail_Cluster_B__meadow.png",
-    "preview:meadow": "assets/kit/previews/N_Cattail_Cluster_B__meadow.png",
-    "texture:meadow_d": "assets/kit/textures/N_Cattail_Cluster_B__meadow_d.png",
-    "preview:meadow_d": "assets/kit/previews/N_Cattail_Cluster_B__meadow_d.png",
-    "texture:candy": "assets/kit/textures/N_Cattail_Cluster_B__candy.png",
-    "preview:candy": "assets/kit/previews/N_Cattail_Cluster_B__candy.png"
+    "glb": "assets/kit/meshes/N_Cattail_Cluster_B.glb"
   },
   "timings": {
     "build": 0.001,
-    "mesh": 0.003,
-    "bake": 0.322,
-    "render": 1.511
+    "mesh": 0.008,
+    "bake": 0.0,
+    "render": 0.0
   },
   "roblox": {
     "model": null,
     "textures": {}
-  },
-  "spec": {}
+  }
 }

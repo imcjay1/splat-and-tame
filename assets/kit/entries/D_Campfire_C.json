@@ -1,14 +1,22 @@
 {
   "name": "D_Campfire_C",
-  "def": "tools/voxel/defs/D_Campfire.py",
+  "kitId": "D_Campfire_C",
+  "def": "tools/voxel/defs/decor/D_Campfire.py",
   "variant": "C",
+  "group": "decor",
   "category": "prop",
+  "example": false,
+  "tier": "S",
+  "texture": "shared",
+  "textureReason": "default",
+  "sharedTris": 1050,
   "tags": [
     "decor",
     "fire",
     "glow",
     "solid"
   ],
+  "solid": true,
   "island": "any",
   "palettes": [
     "meadow_a",
@@ -23,6 +31,7 @@
     26,
     20
   ],
+  "span": 26,
   "footprintStuds": [
     10.0,
     13.0,
@@ -40,13 +49,28 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 694,
+  "tris": 1050,
   "budget": 2000,
   "overBudget": false,
   "voxelCount": 883,
+  "roles": [
+    "bark",
+    "bark.light",
+    "bark.shade",
+    "cloth",
+    "glow",
+    "ink",
+    "metal",
+    "metal.shade",
+    "rock",
+    "rock.light",
+    "rock.shade",
+    "roof",
+    "wood.light"
+  ],
   "atlas": {
-    "width": 256,
-    "height": 256,
+    "width": 1024,
+    "height": 1024,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -54,7 +78,9 @@
       "name": "D_Campfire_C",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 686,
+      "tris": 1042,
+      "transparency": 0.0,
+      "role": null,
       "size": [
         8.0,
         12.0,
@@ -65,7 +91,6 @@
         6.0,
         0.0
       ],
-      "transparency": 0.0,
       "colour": null
     },
     {
@@ -73,6 +98,8 @@
       "material": "Neon",
       "textured": false,
       "tris": 8,
+      "transparency": 0.0,
+      "role": "glow",
       "size": [
         1.0,
         2.0,
@@ -83,7 +110,6 @@
         2.5,
         -1.25
       ],
-      "transparency": 0.0,
       "colour": {
         "meadow_a": "#FFE9A0",
         "candy_a": "#8FF0D0",
@@ -93,32 +119,95 @@
       }
     }
   ],
-  "geometryHash": "2a50d8f6631fcf67",
-  "textureHash": {
-    "meadow_a": "9bb5d0360400308a",
-    "candy_a": "69c12235cfed7a54",
-    "crystal_a": "a34a40a6ce9f1774",
-    "storm_a": "79edadf6acd6a90f",
-    "hub": "a181ff01e3ac479e"
-  },
+  "collision": [
+    {
+      "c": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "s": [
+        6.0,
+        2.0,
+        6.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        5.0,
+        0.0
+      ],
+      "s": [
+        2.0,
+        6.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        -2.0,
+        7.0,
+        0.0
+      ],
+      "s": [
+        2.0,
+        2.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        7.0,
+        -2.0
+      ],
+      "s": [
+        2.0,
+        2.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        7.0,
+        2.0
+      ],
+      "s": [
+        2.0,
+        2.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        2.0,
+        7.0,
+        0.0
+      ],
+      "s": [
+        2.0,
+        2.0,
+        2.0
+      ]
+    }
+  ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
+  "geometryHash": "7f7ba878e1a8d5dd",
+  "glbHash": "136ac7641f959a99",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/D_Campfire_C.glb",
-    "texture:meadow_a": "assets/kit/textures/D_Campfire_C__meadow_a.png",
-    "preview:meadow_a": "assets/kit/previews/D_Campfire_C__meadow_a.png",
-    "texture:candy_a": "assets/kit/textures/D_Campfire_C__candy_a.png",
-    "preview:candy_a": "assets/kit/previews/D_Campfire_C__candy_a.png",
-    "texture:crystal_a": "assets/kit/textures/D_Campfire_C__crystal_a.png",
-    "preview:crystal_a": "assets/kit/previews/D_Campfire_C__crystal_a.png",
-    "texture:storm_a": "assets/kit/textures/D_Campfire_C__storm_a.png",
-    "preview:storm_a": "assets/kit/previews/D_Campfire_C__storm_a.png",
-    "texture:hub": "assets/kit/textures/D_Campfire_C__hub.png",
-    "preview:hub": "assets/kit/previews/D_Campfire_C__hub.png"
+    "glb": "assets/kit/meshes/D_Campfire_C.glb"
   },
   "timings": {
-    "build": 0.016,
-    "mesh": 0.003,
-    "bake": 0.673,
-    "render": 3.214
+    "build": 0.001,
+    "mesh": 0.002,
+    "bake": 0.0,
+    "render": 0.0
   },
   "roblox": {
     "model": null,

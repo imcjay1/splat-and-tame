@@ -1,14 +1,22 @@
 {
   "name": "C_DonutArch_A",
+  "kitId": "C_DonutArch_A",
   "def": "tools/voxel/defs/candy/DonutArch.py",
   "variant": "A",
+  "group": "candy",
   "category": "gate",
+  "example": false,
+  "tier": "S",
+  "texture": "unique",
+  "textureReason": "over budget with the area atlas",
+  "sharedTris": 4122,
   "tags": [
     "candy",
     "arch",
     "landmark",
     "solid"
   ],
+  "solid": true,
   "island": "candy",
   "palettes": [
     "candy_a",
@@ -28,6 +36,7 @@
     28,
     18
   ],
+  "span": 52,
   "footprintStuds": [
     26.0,
     14.0,
@@ -46,9 +55,19 @@
   "groundY": null,
   "closedSides": [],
   "tris": 3648,
-  "budget": 4000,
-  "overBudget": false,
+  "budget": 1500,
+  "overBudget": true,
   "voxelCount": 11520,
+  "roles": [
+    "cloth.shade",
+    "leaf",
+    "leaf.light",
+    "leaf_alt",
+    "roof",
+    "soil",
+    "soil.shade",
+    "trim"
+  ],
   "atlas": {
     "width": 512,
     "height": 512,
@@ -60,6 +79,8 @@
       "material": "SmoothPlastic",
       "textured": true,
       "tris": 3648,
+      "transparency": 0.0,
+      "role": null,
       "size": [
         26.0,
         13.0,
@@ -70,11 +91,87 @@
         6.5,
         0.0
       ],
-      "transparency": 0.0,
       "colour": null
     }
   ],
+  "collision": [
+    {
+      "c": [
+        -9.0,
+        2.0,
+        -0.5
+      ],
+      "s": [
+        8.0,
+        4.0,
+        8.0
+      ]
+    },
+    {
+      "c": [
+        7.0,
+        4.0,
+        -0.5
+      ],
+      "s": [
+        8.0,
+        8.0,
+        8.0
+      ]
+    },
+    {
+      "c": [
+        -5.0,
+        6.0,
+        1.5
+      ],
+      "s": [
+        16.0,
+        4.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        -3.0,
+        8.0,
+        -2.5
+      ],
+      "s": [
+        12.0,
+        8.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        -1.0,
+        10.0,
+        1.5
+      ],
+      "s": [
+        16.0,
+        4.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        5.0,
+        10.0,
+        -2.5
+      ],
+      "s": [
+        4.0,
+        4.0,
+        4.0
+      ]
+    }
+  ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
   "geometryHash": "df850e14a99c1c16",
+  "glbHash": "468011003455b8f6",
   "textureHash": {
     "candy_a": "b26bd50167bed598",
     "candy_ab": "e90292547a281cce",
@@ -87,34 +184,26 @@
     "candy_e": "f28cbcc92a642007",
     "candy_eb": "d3cf2e4118eba2ca"
   },
+  "spec": {},
+  "sockets": null,
   "files": {
     "glb": "assets/kit/meshes/C_DonutArch_A.glb",
     "texture:candy_a": "assets/kit/textures/C_DonutArch_A__candy_a.png",
-    "preview:candy_a": "assets/kit/previews/C_DonutArch_A__candy_a.png",
     "texture:candy_ab": "assets/kit/textures/C_DonutArch_A__candy_ab.png",
-    "preview:candy_ab": "assets/kit/previews/C_DonutArch_A__candy_ab.png",
     "texture:candy_b": "assets/kit/textures/C_DonutArch_A__candy_b.png",
-    "preview:candy_b": "assets/kit/previews/C_DonutArch_A__candy_b.png",
     "texture:candy_bb": "assets/kit/textures/C_DonutArch_A__candy_bb.png",
-    "preview:candy_bb": "assets/kit/previews/C_DonutArch_A__candy_bb.png",
     "texture:candy_c": "assets/kit/textures/C_DonutArch_A__candy_c.png",
-    "preview:candy_c": "assets/kit/previews/C_DonutArch_A__candy_c.png",
     "texture:candy_cb": "assets/kit/textures/C_DonutArch_A__candy_cb.png",
-    "preview:candy_cb": "assets/kit/previews/C_DonutArch_A__candy_cb.png",
     "texture:candy_d": "assets/kit/textures/C_DonutArch_A__candy_d.png",
-    "preview:candy_d": "assets/kit/previews/C_DonutArch_A__candy_d.png",
     "texture:candy_db": "assets/kit/textures/C_DonutArch_A__candy_db.png",
-    "preview:candy_db": "assets/kit/previews/C_DonutArch_A__candy_db.png",
     "texture:candy_e": "assets/kit/textures/C_DonutArch_A__candy_e.png",
-    "preview:candy_e": "assets/kit/previews/C_DonutArch_A__candy_e.png",
-    "texture:candy_eb": "assets/kit/textures/C_DonutArch_A__candy_eb.png",
-    "preview:candy_eb": "assets/kit/previews/C_DonutArch_A__candy_eb.png"
+    "texture:candy_eb": "assets/kit/textures/C_DonutArch_A__candy_eb.png"
   },
   "timings": {
-    "build": 0.009,
-    "mesh": 0.014,
-    "bake": 5.015,
-    "render": 19.43
+    "build": 0.008,
+    "mesh": 0.018,
+    "bake": 1.614,
+    "render": 0.0
   },
   "roblox": {
     "model": null,

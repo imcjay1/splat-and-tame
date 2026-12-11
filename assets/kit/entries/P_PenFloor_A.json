@@ -1,13 +1,21 @@
 {
   "name": "P_PenFloor_A",
+  "kitId": "P_PenFloor_A",
   "def": "tools/voxel/defs/hub/P_PenFloor.py",
   "variant": "A",
+  "group": "hub",
   "category": "tile",
+  "example": false,
+  "tier": "S",
+  "texture": "unique",
+  "textureReason": "over budget with the area atlas",
+  "sharedTris": 5958,
   "tags": [
     "pen",
     "plot",
     "decor"
   ],
+  "solid": false,
   "island": "meadow",
   "palettes": [
     "meadow",
@@ -19,6 +27,7 @@
     3,
     52
   ],
+  "span": 52,
   "footprintStuds": [
     26.0,
     1.5,
@@ -40,6 +49,21 @@
   "budget": 1200,
   "overBudget": false,
   "voxelCount": 3273,
+  "roles": [
+    "accent.light",
+    "cloth",
+    "cloth.shade",
+    "gold",
+    "leaf_alt",
+    "path",
+    "path.light",
+    "path.shade",
+    "stone",
+    "water",
+    "wood",
+    "wood.light",
+    "wood.shade"
+  ],
   "atlas": {
     "width": 512,
     "height": 512,
@@ -51,6 +75,8 @@
       "material": "SmoothPlastic",
       "textured": true,
       "tris": 782,
+      "transparency": 0.0,
+      "role": null,
       "size": [
         26.0,
         1.0,
@@ -61,7 +87,6 @@
         0.5,
         0.0
       ],
-      "transparency": 0.0,
       "colour": null
     },
     {
@@ -69,6 +94,8 @@
       "material": "Glass",
       "textured": false,
       "tris": 8,
+      "transparency": 0.35,
+      "role": "water",
       "size": [
         24.0,
         0.0,
@@ -79,30 +106,46 @@
         1.0,
         4.75
       ],
-      "transparency": 0.35,
       "colour": {
         "meadow": "#6EC8F0",
         "candy": "#6EC8F0"
       }
     }
   ],
-  "geometryHash": "463db2bada6bdf31",
+  "collision": [
+    {
+      "c": [
+        0.0,
+        0.5,
+        0.0
+      ],
+      "s": [
+        26.0,
+        1.0,
+        26.0
+      ]
+    }
+  ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
+  "geometryHash": "733fa9aab8723f02",
+  "glbHash": "abebc3964237f588",
   "textureHash": {
     "meadow": "0c78c7c071b0e327",
     "candy": "af7fe1a6f121a7e5"
   },
+  "spec": {},
+  "sockets": null,
   "files": {
     "glb": "assets/kit/meshes/P_PenFloor_A.glb",
     "texture:meadow": "assets/kit/textures/P_PenFloor_A__meadow.png",
-    "preview:meadow": "assets/kit/previews/P_PenFloor_A__meadow.png",
-    "texture:candy": "assets/kit/textures/P_PenFloor_A__candy.png",
-    "preview:candy": "assets/kit/previews/P_PenFloor_A__candy.png"
+    "texture:candy": "assets/kit/textures/P_PenFloor_A__candy.png"
   },
   "timings": {
-    "build": 0.028,
-    "mesh": 0.003,
-    "bake": 0.542,
-    "render": 4.763
+    "build": 0.009,
+    "mesh": 0.014,
+    "bake": 0.137,
+    "render": 0.0
   },
   "roblox": {
     "model": null,

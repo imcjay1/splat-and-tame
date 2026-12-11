@@ -8,6 +8,8 @@
   "example": false,
   "tier": "S",
   "texture": "unique",
+  "textureReason": "over budget with the area atlas",
+  "sharedTris": 6804,
   "tags": [
     "terrain",
     "massif",
@@ -19,7 +21,9 @@
     "meadow",
     "candy",
     "crystal",
-    "storm"
+    "storm",
+    "candy_a",
+    "storm_a"
   ],
   "voxelSize": 0.5,
   "voxels": [
@@ -89,120 +93,168 @@
     {
       "c": [
         0.0,
-        8.0,
+        7.0,
         0.0
       ],
       "s": [
         32.0,
-        16.0,
+        14.0,
         32.0
       ]
     },
     {
       "c": [
         0.0,
-        20.0,
-        -2.0
+        19.0,
+        -1.0
       ],
       "s": [
-        24.0,
-        8.0,
-        12.0
+        20.0,
+        10.0,
+        14.0
       ]
     },
     {
       "c": [
-        0.0,
-        20.0,
-        -10.0
+        1.0,
+        19.0,
+        -9.0
       ],
       "s": [
-        16.0,
-        8.0,
-        4.0
-      ]
-    },
-    {
-      "c": [
-        2.0,
-        20.0,
-        6.0
-      ],
-      "s": [
-        20.0,
-        8.0,
-        4.0
-      ]
-    },
-    {
-      "c": [
-        4.0,
         18.0,
-        10.0
-      ],
-      "s": [
-        8.0,
-        4.0,
-        4.0
+        10.0,
+        2.0
       ]
     },
     {
       "c": [
-        0.0,
-        26.0,
-        0.0
-      ],
-      "s": [
-        24.0,
-        4.0,
+        5.0,
+        17.0,
         8.0
-      ]
-    },
-    {
-      "c": [
-        0.0,
-        28.0,
-        -6.0
       ],
       "s": [
-        16.0,
-        8.0,
-        4.0
-      ]
-    },
-    {
-      "c": [
-        2.0,
-        26.0,
-        -10.0
-      ],
-      "s": [
-        12.0,
-        4.0,
+        10.0,
+        6.0,
         4.0
       ]
     },
     {
       "c": [
         6.0,
-        26.0,
-        6.0
+        22.0,
+        7.0
       ],
       "s": [
+        8.0,
         4.0,
-        4.0,
-        4.0
+        2.0
       ]
     },
     {
       "c": [
-        -2.0,
-        30.0,
-        -2.0
+        7.0,
+        22.0,
+        9.0
+      ],
+      "s": [
+        6.0,
+        4.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        26.0,
+        -1.0
       ],
       "s": [
         20.0,
         4.0,
+        10.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        26.0,
+        -7.0
+      ],
+      "s": [
+        16.0,
+        4.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        1.0,
+        26.0,
+        -9.0
+      ],
+      "s": [
+        14.0,
+        4.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        6.0,
+        26.0,
+        5.0
+      ],
+      "s": [
+        8.0,
+        4.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        7.0,
+        26.0,
+        7.0
+      ],
+      "s": [
+        2.0,
+        4.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        -1.0,
+        30.0,
+        -3.0
+      ],
+      "s": [
+        18.0,
+        4.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        -2.0,
+        30.0,
+        -1.0
+      ],
+      "s": [
+        16.0,
+        4.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        -1.0,
+        30.0,
+        -6.0
+      ],
+      "s": [
+        14.0,
+        4.0,
         4.0
       ]
     },
@@ -210,22 +262,62 @@
       "c": [
         -2.0,
         30.0,
-        2.0
+        1.0
       ],
       "s": [
         12.0,
         4.0,
-        4.0
+        2.0
+      ]
+    },
+    {
+      "c": [
+        -3.0,
+        29.0,
+        3.0
+      ],
+      "s": [
+        6.0,
+        2.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        1.0,
+        30.0,
+        -9.0
+      ],
+      "s": [
+        6.0,
+        4.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        7.0,
+        29.0,
+        -5.0
+      ],
+      "s": [
+        2.0,
+        2.0,
+        2.0
       ]
     }
   ],
+  "collisionMode": "kit",
+  "collisionLimit": 24,
   "geometryHash": "d84d578c46e2fca8",
   "glbHash": "6e5fd56de0a50bef",
   "textureHash": {
     "meadow": "4b69973eb77d6ac5",
     "candy": "cd498a911495a813",
     "crystal": "688837d9b303b949",
-    "storm": "f265b6dbfa51fc1c"
+    "storm": "f265b6dbfa51fc1c",
+    "candy_a": "080280a0d4d1a95d",
+    "storm_a": "6a96cee0df6713c4"
   },
   "spec": {},
   "sockets": null,
@@ -234,13 +326,15 @@
     "texture:meadow": "assets/kit/textures/T_Massif_Block_32_A__meadow.png",
     "texture:candy": "assets/kit/textures/T_Massif_Block_32_A__candy.png",
     "texture:crystal": "assets/kit/textures/T_Massif_Block_32_A__crystal.png",
-    "texture:storm": "assets/kit/textures/T_Massif_Block_32_A__storm.png"
+    "texture:storm": "assets/kit/textures/T_Massif_Block_32_A__storm.png",
+    "texture:candy_a": "assets/kit/textures/T_Massif_Block_32_A__candy_a.png",
+    "texture:storm_a": "assets/kit/textures/T_Massif_Block_32_A__storm_a.png"
   },
   "timings": {
-    "build": 0.244,
-    "mesh": 0.14,
-    "bake": 1.521,
-    "render": 2.195
+    "build": 0.048,
+    "mesh": 0.099,
+    "bake": 0.944,
+    "render": 1.288
   },
   "roblox": {
     "model": null,

@@ -1,13 +1,21 @@
 {
   "name": "O_Stairs_R8A",
+  "kitId": "O_Stairs_R8A",
   "def": "tools/voxel/defs/structures/O_Stairs.py",
   "variant": "R8A",
+  "group": "structures",
   "category": "prop",
+  "example": false,
+  "tier": "S",
+  "texture": "shared",
+  "textureReason": "default",
+  "sharedTris": 564,
   "tags": [
     "stairs",
     "walkable",
     "solid"
   ],
+  "solid": true,
   "island": "meadow",
   "palettes": [
     "meadow",
@@ -21,6 +29,7 @@
     18,
     12
   ],
+  "span": 36,
   "footprintStuds": [
     18.0,
     9.0,
@@ -38,13 +47,20 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 168,
+  "tris": 564,
   "budget": 1400,
   "overBudget": false,
   "voxelCount": 4296,
+  "roles": [
+    "path",
+    "path.light",
+    "stone",
+    "stone.light",
+    "stone.shade"
+  ],
   "atlas": {
-    "width": 512,
-    "height": 256,
+    "width": 1024,
+    "height": 1024,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -52,7 +68,9 @@
       "name": "O_Stairs_R8A",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 168,
+      "tris": 564,
+      "transparency": 0.0,
+      "role": null,
       "size": [
         18.0,
         8.5,
@@ -63,33 +81,122 @@
         4.25,
         0.0
       ],
-      "transparency": 0.0,
       "colour": null
     }
   ],
-  "geometryHash": "28a21a5997569762",
-  "textureHash": {
-    "meadow": "18eaded38baf98e1",
-    "candy": "b15e0dd274e76cb0",
-    "crystal": "9f3e30d20c78b355",
-    "storm": "8bf020f3c40c74af"
-  },
+  "collision": [
+    {
+      "c": [
+        0.0,
+        0.5,
+        0.0
+      ],
+      "s": [
+        18.0,
+        1.0,
+        6.0
+      ]
+    },
+    {
+      "c": [
+        1.0,
+        1.5,
+        0.0
+      ],
+      "s": [
+        16.0,
+        1.0,
+        6.0
+      ]
+    },
+    {
+      "c": [
+        2.0,
+        2.5,
+        0.0
+      ],
+      "s": [
+        14.0,
+        1.0,
+        6.0
+      ]
+    },
+    {
+      "c": [
+        3.0,
+        3.5,
+        0.0
+      ],
+      "s": [
+        12.0,
+        1.0,
+        6.0
+      ]
+    },
+    {
+      "c": [
+        4.0,
+        4.5,
+        0.0
+      ],
+      "s": [
+        10.0,
+        1.0,
+        6.0
+      ]
+    },
+    {
+      "c": [
+        5.0,
+        5.5,
+        0.0
+      ],
+      "s": [
+        8.0,
+        1.0,
+        6.0
+      ]
+    },
+    {
+      "c": [
+        6.0,
+        6.5,
+        0.0
+      ],
+      "s": [
+        6.0,
+        1.0,
+        6.0
+      ]
+    },
+    {
+      "c": [
+        7.0,
+        7.5,
+        0.0
+      ],
+      "s": [
+        4.0,
+        1.0,
+        6.0
+      ]
+    }
+  ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
+  "geometryHash": "8d6174aeb50e3395",
+  "glbHash": "9e6716f265295d34",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/O_Stairs_R8A.glb",
-    "texture:meadow": "assets/kit/textures/O_Stairs_R8A__meadow.png",
-    "preview:meadow": "assets/kit/previews/O_Stairs_R8A__meadow.png",
-    "texture:candy": "assets/kit/textures/O_Stairs_R8A__candy.png",
-    "preview:candy": "assets/kit/previews/O_Stairs_R8A__candy.png",
-    "texture:crystal": "assets/kit/textures/O_Stairs_R8A__crystal.png",
-    "preview:crystal": "assets/kit/previews/O_Stairs_R8A__crystal.png",
-    "texture:storm": "assets/kit/textures/O_Stairs_R8A__storm.png",
-    "preview:storm": "assets/kit/previews/O_Stairs_R8A__storm.png"
+    "glb": "assets/kit/meshes/O_Stairs_R8A.glb"
   },
   "timings": {
-    "build": 0.02,
-    "mesh": 0.001,
-    "bake": 0.173,
-    "render": 3.85
+    "build": 0.009,
+    "mesh": 0.002,
+    "bake": 0.0,
+    "render": 0.0
   },
   "roblox": {
     "model": null,

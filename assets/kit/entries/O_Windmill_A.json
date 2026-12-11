@@ -8,6 +8,8 @@
   "example": false,
   "tier": "S",
   "texture": "unique",
+  "textureReason": "over budget with the area atlas",
+  "sharedTris": 4544,
   "tags": [
     "windmill",
     "landmark",
@@ -17,7 +19,8 @@
   "island": "meadow",
   "palettes": [
     "meadow",
-    "candy"
+    "candy",
+    "candy_c"
   ],
   "voxelSize": 0.5,
   "voxels": [
@@ -108,7 +111,8 @@
       ],
       "colour": {
         "meadow": "#FFE9A0",
-        "candy": "#8FF0D0"
+        "candy": "#8FF0D0",
+        "candy_c": "#8FF0D0"
       }
     }
   ],
@@ -222,11 +226,14 @@
       ]
     }
   ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
   "geometryHash": "b66f16046aae7f18",
   "glbHash": "b3e74db306ef0414",
   "textureHash": {
     "meadow": "5a5870487f58ad49",
-    "candy": "414cb058062d5753"
+    "candy": "414cb058062d5753",
+    "candy_c": "c41341a4bbd40fb9"
   },
   "spec": {},
   "sockets": {
@@ -244,14 +251,13 @@
     "glb": "assets/kit/meshes/O_Windmill_A.glb",
     "texture:meadow": "assets/kit/textures/O_Windmill_A__meadow.png",
     "texture:candy": "assets/kit/textures/O_Windmill_A__candy.png",
-    "preview:meadow": "assets/kit/previews/O_Windmill_A__meadow.png",
-    "preview:candy": "assets/kit/previews/O_Windmill_A__candy.png"
+    "texture:candy_c": "assets/kit/textures/O_Windmill_A__candy_c.png"
   },
   "timings": {
-    "build": 0.061,
-    "mesh": 0.019,
-    "bake": 0.173,
-    "render": 0.826
+    "build": 0.146,
+    "mesh": 0.062,
+    "bake": 0.558,
+    "render": 0.0
   },
   "roblox": {
     "model": null,

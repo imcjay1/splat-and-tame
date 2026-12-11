@@ -1,14 +1,22 @@
 {
   "name": "St_CloudTree_M_A",
+  "kitId": "St_CloudTree_M_A",
   "def": "tools/voxel/defs/storm/St_CloudTree_M.py",
   "variant": "A",
+  "group": "storm",
   "category": "foliage",
+  "example": false,
+  "tier": "S",
+  "texture": "shared",
+  "textureReason": "default",
+  "sharedTris": 2378,
   "tags": [
     "tree",
     "storm",
     "decor",
     "solid-trunk"
   ],
+  "solid": true,
   "island": "storm",
   "palettes": [
     "storm_a",
@@ -28,6 +36,7 @@
     52,
     32
   ],
+  "span": 52,
   "footprintStuds": [
     16.0,
     26.0,
@@ -45,13 +54,24 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 1868,
+  "tris": 2378,
   "budget": 3000,
   "overBudget": false,
   "voxelCount": 2693,
+  "roles": [
+    "bark",
+    "cloud",
+    "cloud.light",
+    "cloud.shade",
+    "glow",
+    "leaf",
+    "leaf.light",
+    "leaf_alt",
+    "wood"
+  ],
   "atlas": {
-    "width": 512,
-    "height": 256,
+    "width": 1024,
+    "height": 1024,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -59,7 +79,9 @@
       "name": "St_CloudTree_M_A",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 1858,
+      "tris": 2368,
+      "transparency": 0.0,
+      "role": null,
       "size": [
         13.0,
         13.5,
@@ -70,7 +92,6 @@
         6.75,
         -0.25
       ],
-      "transparency": 0.0,
       "colour": null
     },
     {
@@ -78,6 +99,8 @@
       "material": "Neon",
       "textured": false,
       "tris": 10,
+      "transparency": 0.0,
+      "role": "glow",
       "size": [
         8.5,
         3.5,
@@ -88,7 +111,6 @@
         9.75,
         1.25
       ],
-      "transparency": 0.0,
       "colour": {
         "storm_a": "#3FE0D0",
         "storm_ab": "#3FE0D0",
@@ -103,47 +125,35 @@
       }
     }
   ],
-  "geometryHash": "6d93d88a4815dfbd",
-  "textureHash": {
-    "storm_a": "8d026759adfac55f",
-    "storm_ab": "dbb0de47455087fc",
-    "storm_b": "206739fe062437ec",
-    "storm_bb": "79ed16b611b0ce78",
-    "storm_c": "f01596b66899db21",
-    "storm_cb": "0adc45bd718b364c",
-    "storm_d": "1e8ea63c701df72f",
-    "storm_db": "7e4185c42e65e4e4",
-    "storm_e": "8d026759adfac55f",
-    "storm_eb": "dbb0de47455087fc"
-  },
+  "collision": [
+    {
+      "c": [
+        0.0,
+        10.0,
+        0.0
+      ],
+      "s": [
+        8.0,
+        4.0,
+        8.0
+      ]
+    }
+  ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
+  "geometryHash": "a979ff62fa5320ee",
+  "glbHash": "28623932168c5816",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/St_CloudTree_M_A.glb",
-    "texture:storm_a": "assets/kit/textures/St_CloudTree_M_A__storm_a.png",
-    "preview:storm_a": "assets/kit/previews/St_CloudTree_M_A__storm_a.png",
-    "texture:storm_ab": "assets/kit/textures/St_CloudTree_M_A__storm_ab.png",
-    "preview:storm_ab": "assets/kit/previews/St_CloudTree_M_A__storm_ab.png",
-    "texture:storm_b": "assets/kit/textures/St_CloudTree_M_A__storm_b.png",
-    "preview:storm_b": "assets/kit/previews/St_CloudTree_M_A__storm_b.png",
-    "texture:storm_bb": "assets/kit/textures/St_CloudTree_M_A__storm_bb.png",
-    "preview:storm_bb": "assets/kit/previews/St_CloudTree_M_A__storm_bb.png",
-    "texture:storm_c": "assets/kit/textures/St_CloudTree_M_A__storm_c.png",
-    "preview:storm_c": "assets/kit/previews/St_CloudTree_M_A__storm_c.png",
-    "texture:storm_cb": "assets/kit/textures/St_CloudTree_M_A__storm_cb.png",
-    "preview:storm_cb": "assets/kit/previews/St_CloudTree_M_A__storm_cb.png",
-    "texture:storm_d": "assets/kit/textures/St_CloudTree_M_A__storm_d.png",
-    "preview:storm_d": "assets/kit/previews/St_CloudTree_M_A__storm_d.png",
-    "texture:storm_db": "assets/kit/textures/St_CloudTree_M_A__storm_db.png",
-    "preview:storm_db": "assets/kit/previews/St_CloudTree_M_A__storm_db.png",
-    "texture:storm_e": "assets/kit/textures/St_CloudTree_M_A__storm_e.png",
-    "preview:storm_e": "assets/kit/previews/St_CloudTree_M_A__storm_e.png",
-    "texture:storm_eb": "assets/kit/textures/St_CloudTree_M_A__storm_eb.png",
-    "preview:storm_eb": "assets/kit/previews/St_CloudTree_M_A__storm_eb.png"
+    "glb": "assets/kit/meshes/St_CloudTree_M_A.glb"
   },
   "timings": {
-    "build": 0.01,
-    "mesh": 0.054,
-    "bake": 2.528,
-    "render": 11.312
+    "build": 0.012,
+    "mesh": 0.025,
+    "bake": 0.0,
+    "render": 0.0
   },
   "roblox": {
     "model": null,

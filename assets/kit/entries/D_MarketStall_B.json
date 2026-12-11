@@ -1,13 +1,21 @@
 {
   "name": "D_MarketStall_B",
-  "def": "tools/voxel/defs/D_MarketStall.py",
+  "kitId": "D_MarketStall_B",
+  "def": "tools/voxel/defs/decor/D_MarketStall.py",
   "variant": "B",
+  "group": "decor",
   "category": "building",
+  "example": false,
+  "tier": "S",
+  "texture": "shared",
+  "textureReason": "default",
+  "sharedTris": 1856,
   "tags": [
     "decor",
     "stall",
     "solid"
   ],
+  "solid": true,
   "island": "any",
   "palettes": [
     "meadow_a",
@@ -22,6 +30,7 @@
     28,
     14
   ],
+  "span": 28,
   "footprintStuds": [
     14.0,
     14.0,
@@ -39,13 +48,31 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 1040,
+  "tris": 1856,
   "budget": 6000,
   "overBudget": false,
   "voxelCount": 2163,
+  "roles": [
+    "accent",
+    "bark",
+    "bark.light",
+    "cloth",
+    "flower_a",
+    "flower_a.light",
+    "flower_b",
+    "gold",
+    "leaf",
+    "metal",
+    "roof",
+    "trim",
+    "trim.light",
+    "wood",
+    "wood.light",
+    "wood.shade"
+  ],
   "atlas": {
-    "width": 512,
-    "height": 256,
+    "width": 1024,
+    "height": 1024,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -53,7 +80,9 @@
       "name": "D_MarketStall_B",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 1040,
+      "tris": 1856,
+      "transparency": 0.0,
+      "role": null,
       "size": [
         14.0,
         14.0,
@@ -64,36 +93,74 @@
         7.0,
         -0.25
       ],
-      "transparency": 0.0,
       "colour": null
     }
   ],
-  "geometryHash": "dd174e40556f54fa",
-  "textureHash": {
-    "meadow_a": "dabf5966a89b1b6d",
-    "candy_a": "ea19ecdf8bfd05a8",
-    "crystal_a": "f5d8b174be2fb1bd",
-    "storm_a": "8f2bb224abede05e",
-    "hub": "bf287246fc5e598f"
-  },
+  "collision": [
+    {
+      "c": [
+        0.0,
+        3.0,
+        -2.5
+      ],
+      "s": [
+        14.0,
+        6.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        -6.0,
+        7.0,
+        -2.5
+      ],
+      "s": [
+        2.0,
+        2.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        11.0,
+        -2.5
+      ],
+      "s": [
+        14.0,
+        2.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        13.0,
+        1.5
+      ],
+      "s": [
+        14.0,
+        2.0,
+        2.0
+      ]
+    }
+  ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
+  "geometryHash": "9933a89eb409c513",
+  "glbHash": "57d61413ebb26c74",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/D_MarketStall_B.glb",
-    "texture:meadow_a": "assets/kit/textures/D_MarketStall_B__meadow_a.png",
-    "preview:meadow_a": "assets/kit/previews/D_MarketStall_B__meadow_a.png",
-    "texture:candy_a": "assets/kit/textures/D_MarketStall_B__candy_a.png",
-    "preview:candy_a": "assets/kit/previews/D_MarketStall_B__candy_a.png",
-    "texture:crystal_a": "assets/kit/textures/D_MarketStall_B__crystal_a.png",
-    "preview:crystal_a": "assets/kit/previews/D_MarketStall_B__crystal_a.png",
-    "texture:storm_a": "assets/kit/textures/D_MarketStall_B__storm_a.png",
-    "preview:storm_a": "assets/kit/previews/D_MarketStall_B__storm_a.png",
-    "texture:hub": "assets/kit/textures/D_MarketStall_B__hub.png",
-    "preview:hub": "assets/kit/previews/D_MarketStall_B__hub.png"
+    "glb": "assets/kit/meshes/D_MarketStall_B.glb"
   },
   "timings": {
-    "build": 0.016,
-    "mesh": 0.022,
-    "bake": 1.504,
-    "render": 8.091
+    "build": 0.002,
+    "mesh": 0.014,
+    "bake": 0.0,
+    "render": 0.0
   },
   "roblox": {
     "model": null,

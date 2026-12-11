@@ -1,13 +1,21 @@
 {
   "name": "N_Rock_S_B",
+  "kitId": "N_Rock_S_B",
   "def": "tools/voxel/defs/nature/N_Rock_S.py",
   "variant": "B",
+  "group": "nature",
   "category": "rock",
+  "example": false,
+  "tier": "F",
+  "texture": "unique",
+  "textureReason": "over budget with the area atlas",
+  "sharedTris": 470,
   "tags": [
     "rock",
     "decor",
     "solid"
   ],
+  "solid": true,
   "island": "any",
   "palettes": [
     "meadow",
@@ -22,6 +30,7 @@
     12,
     16
   ],
+  "span": 16,
   "footprintStuds": [
     4.0,
     3.0,
@@ -43,6 +52,12 @@
   "budget": 450,
   "overBudget": false,
   "voxelCount": 1490,
+  "roles": [
+    "rock",
+    "rock.shade",
+    "stone",
+    "stone.light"
+  ],
   "atlas": {
     "width": 256,
     "height": 128,
@@ -54,6 +69,8 @@
       "material": "SmoothPlastic",
       "textured": true,
       "tris": 194,
+      "transparency": 0.0,
+      "role": null,
       "size": [
         3.75,
         3.0,
@@ -64,11 +81,87 @@
         1.5,
         -0.125
       ],
-      "transparency": 0.0,
       "colour": null
     }
   ],
+  "collision": [
+    {
+      "c": [
+        0.0,
+        1.0,
+        -0.5
+      ],
+      "s": [
+        4.0,
+        2.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        -0.5,
+        1.0,
+        0.5
+      ],
+      "s": [
+        3.0,
+        2.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        -1.0,
+        1.0,
+        1.5
+      ],
+      "s": [
+        2.0,
+        2.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        1.0,
+        0.5,
+        -1.5
+      ],
+      "s": [
+        2.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        0.5,
+        1.5,
+        -1.5
+      ],
+      "s": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        -1.0,
+        2.5,
+        0.0
+      ],
+      "s": [
+        2.0,
+        1.0,
+        2.0
+      ]
+    }
+  ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
   "geometryHash": "c406ade21406a82b",
+  "glbHash": "04d57f573c709051",
   "textureHash": {
     "meadow": "b2303e78330d9847",
     "meadow_d": "a1cfad8359e43c8e",
@@ -76,28 +169,24 @@
     "crystal": "bace1d97e9d8c851",
     "storm": "ef7a682f08cbbd25"
   },
+  "spec": {},
+  "sockets": null,
   "files": {
     "glb": "assets/kit/meshes/N_Rock_S_B.glb",
     "texture:meadow": "assets/kit/textures/N_Rock_S_B__meadow.png",
-    "preview:meadow": "assets/kit/previews/N_Rock_S_B__meadow.png",
     "texture:meadow_d": "assets/kit/textures/N_Rock_S_B__meadow_d.png",
-    "preview:meadow_d": "assets/kit/previews/N_Rock_S_B__meadow_d.png",
     "texture:candy": "assets/kit/textures/N_Rock_S_B__candy.png",
-    "preview:candy": "assets/kit/previews/N_Rock_S_B__candy.png",
     "texture:crystal": "assets/kit/textures/N_Rock_S_B__crystal.png",
-    "preview:crystal": "assets/kit/previews/N_Rock_S_B__crystal.png",
-    "texture:storm": "assets/kit/textures/N_Rock_S_B__storm.png",
-    "preview:storm": "assets/kit/previews/N_Rock_S_B__storm.png"
+    "texture:storm": "assets/kit/textures/N_Rock_S_B__storm.png"
   },
   "timings": {
-    "build": 0.002,
-    "mesh": 0.001,
-    "bake": 0.086,
-    "render": 1.766
+    "build": 0.001,
+    "mesh": 0.002,
+    "bake": 0.057,
+    "render": 0.0
   },
   "roblox": {
     "model": null,
     "textures": {}
-  },
-  "spec": {}
+  }
 }

@@ -8,6 +8,8 @@
   "example": false,
   "tier": "S",
   "texture": "unique",
+  "textureReason": "over budget with the area atlas",
+  "sharedTris": 1560,
   "tags": [
     "terrain",
     "bridge",
@@ -97,6 +99,8 @@
       ]
     }
   ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
   "geometryHash": "d16a4b6049796234",
   "glbHash": "221d27177078a79d",
   "textureHash": {
@@ -116,8 +120,8 @@
   },
   "timings": {
     "build": 0.001,
-    "mesh": 0.019,
-    "bake": 0.53,
+    "mesh": 0.009,
+    "bake": 0.204,
     "render": 0.0
   }
 }

@@ -1,12 +1,20 @@
 {
   "name": "N_Bramble_Berry_A",
+  "kitId": "N_Bramble_Berry_A",
   "def": "tools/voxel/defs/nature/N_Bramble_Berry.py",
   "variant": "A",
+  "group": "nature",
   "category": "foliage",
+  "example": false,
+  "tier": "S",
+  "texture": "shared",
+  "textureReason": "default",
+  "sharedTris": 1104,
   "tags": [
     "plant",
     "solid"
   ],
+  "solid": true,
   "island": "any",
   "palettes": [
     "meadow",
@@ -19,6 +27,7 @@
     22,
     20
   ],
+  "span": 22,
   "footprintStuds": [
     10.0,
     11.0,
@@ -36,13 +45,20 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 756,
+  "tris": 1104,
   "budget": 2500,
   "overBudget": false,
   "voxelCount": 2383,
+  "roles": [
+    "bark",
+    "leaf",
+    "leaf.light",
+    "leaf.shade",
+    "roof"
+  ],
   "atlas": {
-    "width": 256,
-    "height": 256,
+    "width": 1024,
+    "height": 1024,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -50,7 +66,9 @@
       "name": "N_Bramble_Berry_A",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 756,
+      "tris": 1104,
+      "transparency": 0.0,
+      "role": null,
       "size": [
         10.0,
         6.5,
@@ -61,34 +79,137 @@
         3.25,
         0.0
       ],
-      "transparency": 0.0,
       "colour": null
     }
   ],
-  "geometryHash": "4b10eff17735ef62",
-  "textureHash": {
-    "meadow": "8e3cce979ac949c8",
-    "meadow_d": "fc51a37b05eb7ec4",
-    "candy": "43489b734dfcf22f"
-  },
+  "collision": [
+    {
+      "c": [
+        0.0,
+        3.0,
+        0.0
+      ],
+      "s": [
+        6.0,
+        6.0,
+        6.0
+      ]
+    },
+    {
+      "c": [
+        -4.0,
+        3.0,
+        0.0
+      ],
+      "s": [
+        2.0,
+        2.0,
+        6.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        3.0,
+        -4.0
+      ],
+      "s": [
+        6.0,
+        2.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        3.0,
+        4.0
+      ],
+      "s": [
+        6.0,
+        2.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        4.0,
+        3.0,
+        0.0
+      ],
+      "s": [
+        2.0,
+        2.0,
+        6.0
+      ]
+    },
+    {
+      "c": [
+        -4.0,
+        5.0,
+        -2.0
+      ],
+      "s": [
+        2.0,
+        2.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        5.0,
+        -4.0
+      ],
+      "s": [
+        2.0,
+        2.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        5.0,
+        4.0
+      ],
+      "s": [
+        2.0,
+        2.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        4.0,
+        5.0,
+        2.0
+      ],
+      "s": [
+        2.0,
+        2.0,
+        2.0
+      ]
+    }
+  ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
+  "geometryHash": "f25afd30e28f064c",
+  "glbHash": "49c37e8364aa3d00",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/N_Bramble_Berry_A.glb",
-    "texture:meadow": "assets/kit/textures/N_Bramble_Berry_A__meadow.png",
-    "preview:meadow": "assets/kit/previews/N_Bramble_Berry_A__meadow.png",
-    "texture:meadow_d": "assets/kit/textures/N_Bramble_Berry_A__meadow_d.png",
-    "preview:meadow_d": "assets/kit/previews/N_Bramble_Berry_A__meadow_d.png",
-    "texture:candy": "assets/kit/textures/N_Bramble_Berry_A__candy.png",
-    "preview:candy": "assets/kit/previews/N_Bramble_Berry_A__candy.png"
+    "glb": "assets/kit/meshes/N_Bramble_Berry_A.glb"
   },
   "timings": {
-    "build": 0.021,
-    "mesh": 0.006,
-    "bake": 0.153,
-    "render": 1.154
+    "build": 0.003,
+    "mesh": 0.002,
+    "bake": 0.0,
+    "render": 0.0
   },
   "roblox": {
     "model": null,
     "textures": {}
-  },
-  "spec": {}
+  }
 }

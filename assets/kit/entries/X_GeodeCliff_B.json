@@ -1,13 +1,21 @@
 {
   "name": "X_GeodeCliff_B",
+  "kitId": "X_GeodeCliff_B",
   "def": "tools/voxel/defs/crystal/X_GeodeCliff.py",
   "variant": "B",
+  "group": "crystal",
   "category": "cliff",
+  "example": false,
+  "tier": "S",
+  "texture": "shared",
+  "textureReason": "default",
+  "sharedTris": 1042,
   "tags": [
     "cliff",
     "crystal",
     "solid"
   ],
+  "solid": true,
   "island": "crystal",
   "palettes": [
     "crystal_a",
@@ -27,6 +35,7 @@
     28,
     12
   ],
+  "span": 32,
   "footprintStuds": [
     16.0,
     14.0,
@@ -44,13 +53,29 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 236,
+  "tris": 1042,
   "budget": 2500,
   "overBudget": false,
   "voxelCount": 7315,
+  "roles": [
+    "glow",
+    "grass",
+    "grass.light",
+    "grass.shade",
+    "leaf",
+    "leaf.shade",
+    "leaf_alt",
+    "leaf_alt.shade",
+    "rock",
+    "rock.shade",
+    "stone",
+    "stone.light",
+    "trim",
+    "wood"
+  ],
   "atlas": {
-    "width": 512,
-    "height": 256,
+    "width": 1024,
+    "height": 1024,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -58,7 +83,9 @@
       "name": "X_GeodeCliff_B",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 236,
+      "tris": 1042,
+      "transparency": 0.0,
+      "role": null,
       "size": [
         16.0,
         12.0,
@@ -69,51 +96,122 @@
         6.0,
         0.25
       ],
-      "transparency": 0.0,
       "colour": null
     }
   ],
-  "geometryHash": "48684ffef1c54c74",
-  "textureHash": {
-    "crystal_a": "ba4d7d3589c3fdea",
-    "crystal_ab": "eb3a75dd6ab47d55",
-    "crystal_b": "3925615cf5bfabab",
-    "crystal_bb": "e708a7e12f1a4845",
-    "crystal_c": "260f5f6d2e33806c",
-    "crystal_cb": "2d0fb50d8247811b",
-    "crystal_d": "00f8c06d71840d3e",
-    "crystal_db": "1e45d74d4ec91cd4",
-    "crystal_e": "18f87ec6208f96b6",
-    "crystal_eb": "7bfe20db46b388d2"
-  },
+  "collision": [
+    {
+      "c": [
+        0.0,
+        2.0,
+        0.0
+      ],
+      "s": [
+        16.0,
+        4.0,
+        6.0
+      ]
+    },
+    {
+      "c": [
+        -4.0,
+        7.0,
+        0.0
+      ],
+      "s": [
+        8.0,
+        6.0,
+        6.0
+      ]
+    },
+    {
+      "c": [
+        4.0,
+        8.0,
+        1.0
+      ],
+      "s": [
+        8.0,
+        8.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        5.0,
+        5.0,
+        -2.0
+      ],
+      "s": [
+        6.0,
+        2.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        7.0,
+        9.0,
+        -2.0
+      ],
+      "s": [
+        2.0,
+        6.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        -7.0,
+        11.0,
+        0.0
+      ],
+      "s": [
+        2.0,
+        2.0,
+        6.0
+      ]
+    },
+    {
+      "c": [
+        -4.0,
+        11.0,
+        1.0
+      ],
+      "s": [
+        4.0,
+        2.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        4.0,
+        11.0,
+        -2.0
+      ],
+      "s": [
+        4.0,
+        2.0,
+        2.0
+      ]
+    }
+  ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
+  "geometryHash": "72dddb1f90f0b428",
+  "glbHash": "200f7ac58b97efab",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/X_GeodeCliff_B.glb",
-    "texture:crystal_a": "assets/kit/textures/X_GeodeCliff_B__crystal_a.png",
-    "preview:crystal_a": "assets/kit/previews/X_GeodeCliff_B__crystal_a.png",
-    "texture:crystal_ab": "assets/kit/textures/X_GeodeCliff_B__crystal_ab.png",
-    "preview:crystal_ab": "assets/kit/previews/X_GeodeCliff_B__crystal_ab.png",
-    "texture:crystal_b": "assets/kit/textures/X_GeodeCliff_B__crystal_b.png",
-    "preview:crystal_b": "assets/kit/previews/X_GeodeCliff_B__crystal_b.png",
-    "texture:crystal_bb": "assets/kit/textures/X_GeodeCliff_B__crystal_bb.png",
-    "preview:crystal_bb": "assets/kit/previews/X_GeodeCliff_B__crystal_bb.png",
-    "texture:crystal_c": "assets/kit/textures/X_GeodeCliff_B__crystal_c.png",
-    "preview:crystal_c": "assets/kit/previews/X_GeodeCliff_B__crystal_c.png",
-    "texture:crystal_cb": "assets/kit/textures/X_GeodeCliff_B__crystal_cb.png",
-    "preview:crystal_cb": "assets/kit/previews/X_GeodeCliff_B__crystal_cb.png",
-    "texture:crystal_d": "assets/kit/textures/X_GeodeCliff_B__crystal_d.png",
-    "preview:crystal_d": "assets/kit/previews/X_GeodeCliff_B__crystal_d.png",
-    "texture:crystal_db": "assets/kit/textures/X_GeodeCliff_B__crystal_db.png",
-    "preview:crystal_db": "assets/kit/previews/X_GeodeCliff_B__crystal_db.png",
-    "texture:crystal_e": "assets/kit/textures/X_GeodeCliff_B__crystal_e.png",
-    "preview:crystal_e": "assets/kit/previews/X_GeodeCliff_B__crystal_e.png",
-    "texture:crystal_eb": "assets/kit/textures/X_GeodeCliff_B__crystal_eb.png",
-    "preview:crystal_eb": "assets/kit/previews/X_GeodeCliff_B__crystal_eb.png"
+    "glb": "assets/kit/meshes/X_GeodeCliff_B.glb"
   },
   "timings": {
-    "build": 0.002,
-    "mesh": 0.003,
-    "bake": 0.131,
-    "render": 1.775
+    "build": 0.001,
+    "mesh": 0.011,
+    "bake": 0.0,
+    "render": 0.0
   },
   "roblox": {
     "model": null,

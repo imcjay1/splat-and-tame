@@ -1,12 +1,20 @@
 {
   "name": "N_Tree_Pine_S_A",
+  "kitId": "N_Tree_Pine_S_A",
   "def": "tools/voxel/defs/nature/N_Tree_Pine_S.py",
   "variant": "A",
+  "group": "nature",
   "category": "foliage",
+  "example": false,
+  "tier": "S",
+  "texture": "shared",
+  "textureReason": "default",
+  "sharedTris": 762,
   "tags": [
     "tree",
     "solid"
   ],
+  "solid": true,
   "island": "any",
   "palettes": [
     "meadow",
@@ -19,6 +27,7 @@
     22,
     14
   ],
+  "span": 22,
   "footprintStuds": [
     7.0,
     11.0,
@@ -36,13 +45,21 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 388,
+  "tris": 762,
   "budget": 4000,
   "overBudget": false,
   "voxelCount": 1073,
+  "roles": [
+    "bark",
+    "bark.shade",
+    "leaf",
+    "leaf.dark",
+    "leaf.light",
+    "leaf.shade"
+  ],
   "atlas": {
-    "width": 256,
-    "height": 128,
+    "width": 1024,
+    "height": 1024,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -50,7 +67,9 @@
       "name": "N_Tree_Pine_S_A",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 388,
+      "tris": 762,
+      "transparency": 0.0,
+      "role": null,
       "size": [
         7.0,
         9.0,
@@ -61,34 +80,77 @@
         4.5,
         0.0
       ],
-      "transparency": 0.0,
       "colour": null
     }
   ],
-  "geometryHash": "8ec8f47b64e17b7e",
-  "textureHash": {
-    "meadow": "5a8cb4e0242849f8",
-    "meadow_d": "11a1b3984a734303",
-    "candy": "d45d2d3020c50461"
-  },
+  "collision": [
+    {
+      "c": [
+        0.5,
+        3.0,
+        0.5
+      ],
+      "s": [
+        4.0,
+        6.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        -0.5,
+        3.0,
+        -2.5
+      ],
+      "s": [
+        6.0,
+        2.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        -2.5,
+        3.0,
+        0.5
+      ],
+      "s": [
+        2.0,
+        2.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        -0.5,
+        7.0,
+        -0.5
+      ],
+      "s": [
+        2.0,
+        2.0,
+        2.0
+      ]
+    }
+  ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
+  "geometryHash": "0c0237d5d4b2d075",
+  "glbHash": "6455a4546d141b21",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/N_Tree_Pine_S_A.glb",
-    "texture:meadow": "assets/kit/textures/N_Tree_Pine_S_A__meadow.png",
-    "preview:meadow": "assets/kit/previews/N_Tree_Pine_S_A__meadow.png",
-    "texture:meadow_d": "assets/kit/textures/N_Tree_Pine_S_A__meadow_d.png",
-    "preview:meadow_d": "assets/kit/previews/N_Tree_Pine_S_A__meadow_d.png",
-    "texture:candy": "assets/kit/textures/N_Tree_Pine_S_A__candy.png",
-    "preview:candy": "assets/kit/previews/N_Tree_Pine_S_A__candy.png"
+    "glb": "assets/kit/meshes/N_Tree_Pine_S_A.glb"
   },
   "timings": {
-    "build": 0.003,
-    "mesh": 0.002,
-    "bake": 0.045,
-    "render": 0.626
+    "build": 0.007,
+    "mesh": 0.001,
+    "bake": 0.0,
+    "render": 0.0
   },
   "roblox": {
     "model": null,
     "textures": {}
-  },
-  "spec": {}
+  }
 }

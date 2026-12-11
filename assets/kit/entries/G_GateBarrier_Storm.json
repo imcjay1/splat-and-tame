@@ -8,6 +8,8 @@
   "example": false,
   "tier": "S",
   "texture": "unique",
+  "textureReason": "over budget with the area atlas",
+  "sharedTris": 520,
   "tags": [
     "gate",
     "barrier",
@@ -120,6 +122,8 @@
       ]
     }
   ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
   "geometryHash": "f92035853107d8c8",
   "glbHash": "50cc99b89fbc4f1a",
   "textureHash": {
@@ -135,16 +139,12 @@
     "texture:meadow": "assets/kit/textures/G_GateBarrier_Storm__meadow.png",
     "texture:candy": "assets/kit/textures/G_GateBarrier_Storm__candy.png",
     "texture:crystal": "assets/kit/textures/G_GateBarrier_Storm__crystal.png",
-    "texture:storm": "assets/kit/textures/G_GateBarrier_Storm__storm.png",
-    "preview:meadow": "assets/kit/previews/G_GateBarrier_Storm__meadow.png",
-    "preview:candy": "assets/kit/previews/G_GateBarrier_Storm__candy.png",
-    "preview:crystal": "assets/kit/previews/G_GateBarrier_Storm__crystal.png",
-    "preview:storm": "assets/kit/previews/G_GateBarrier_Storm__storm.png"
+    "texture:storm": "assets/kit/textures/G_GateBarrier_Storm__storm.png"
   },
   "timings": {
-    "build": 0.001,
-    "mesh": 0.001,
-    "bake": 0.016,
-    "render": 0.515
+    "build": 0.006,
+    "mesh": 0.003,
+    "bake": 0.061,
+    "render": 0.0
   }
 }

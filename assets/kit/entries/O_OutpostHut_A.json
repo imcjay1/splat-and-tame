@@ -1,19 +1,33 @@
 {
   "name": "O_OutpostHut_A",
+  "kitId": "O_OutpostHut_A",
   "def": "tools/voxel/defs/structures/O_OutpostHut.py",
   "variant": "A",
+  "group": "structures",
   "category": "building",
+  "example": false,
+  "tier": "S",
+  "texture": "shared",
+  "textureReason": "default",
+  "sharedTris": 1750,
   "tags": [
     "building",
     "outpost",
     "solid"
   ],
+  "solid": true,
   "island": "meadow",
   "palettes": [
     "meadow",
     "candy",
     "crystal",
-    "storm"
+    "storm",
+    "crystal_a",
+    "crystal_b",
+    "crystal_cb",
+    "storm_a",
+    "storm_d",
+    "storm_eb"
   ],
   "voxelSize": 0.5,
   "voxels": [
@@ -21,6 +35,7 @@
     28,
     24
   ],
+  "span": 28,
   "footprintStuds": [
     12.0,
     14.0,
@@ -38,13 +53,36 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 804,
+  "tris": 1750,
   "budget": 3500,
   "overBudget": false,
   "voxelCount": 5263,
+  "roles": [
+    "bark",
+    "cloth",
+    "flower_a",
+    "flower_b",
+    "glow",
+    "gold",
+    "grass.shade",
+    "leaf",
+    "metal",
+    "roof",
+    "roof.light",
+    "roof.shade",
+    "stone",
+    "stone.light",
+    "stone.shade",
+    "trim",
+    "window",
+    "window.light",
+    "wood",
+    "wood.light",
+    "wood.shade"
+  ],
   "atlas": {
-    "width": 512,
-    "height": 256,
+    "width": 1024,
+    "height": 1024,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -52,7 +90,9 @@
       "name": "O_OutpostHut_A",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 796,
+      "tris": 1742,
+      "transparency": 0.0,
+      "role": null,
       "size": [
         10.5,
         12.0,
@@ -63,7 +103,6 @@
         6.0,
         -0.75
       ],
-      "transparency": 0.0,
       "colour": null
     },
     {
@@ -71,6 +110,8 @@
       "material": "Neon",
       "textured": false,
       "tris": 8,
+      "transparency": 0.0,
+      "role": "glow",
       "size": [
         1.0,
         1.0,
@@ -81,38 +122,116 @@
         4.5,
         -5.0
       ],
-      "transparency": 0.0,
       "colour": {
         "meadow": "#FFE9A0",
         "candy": "#8FF0D0",
         "crystal": "#9AD8FF",
-        "storm": "#3FE0D0"
+        "storm": "#3FE0D0",
+        "crystal_a": "#9AD8FF",
+        "crystal_b": "#9AD8FF",
+        "crystal_cb": "#9AD8FF",
+        "storm_a": "#3FE0D0",
+        "storm_d": "#3FE0D0",
+        "storm_eb": "#3FE0D0"
       }
     }
   ],
-  "geometryHash": "a0e056e331cf3922",
-  "textureHash": {
-    "meadow": "95a531cfec910d16",
-    "candy": "26e2629f1944a72a",
-    "crystal": "e00f9d940b87f605",
-    "storm": "59fe81f0d8bf0149"
+  "collision": [
+    {
+      "c": [
+        0.0,
+        4.0,
+        0.0
+      ],
+      "s": [
+        8.0,
+        8.0,
+        8.0
+      ]
+    },
+    {
+      "c": [
+        5.0,
+        3.0,
+        -1.0
+      ],
+      "s": [
+        2.0,
+        2.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        3.0,
+        5.0,
+        -5.0
+      ],
+      "s": [
+        2.0,
+        2.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        9.0,
+        0.0
+      ],
+      "s": [
+        8.0,
+        2.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        2.0,
+        9.0,
+        3.0
+      ],
+      "s": [
+        4.0,
+        2.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        2.0,
+        11.0,
+        1.0
+      ],
+      "s": [
+        4.0,
+        2.0,
+        2.0
+      ]
+    }
+  ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
+  "geometryHash": "12e394a3213b9dc9",
+  "glbHash": "e3eb24df2c9a19cc",
+  "textureHash": {},
+  "spec": {},
+  "sockets": {
+    "door": {
+      "faceStuds": "-Z",
+      "widthStuds": 3,
+      "heightStuds": 4.5
+    },
+    "standsInFront": true
   },
   "files": {
-    "glb": "assets/kit/meshes/O_OutpostHut_A.glb",
-    "texture:meadow": "assets/kit/textures/O_OutpostHut_A__meadow.png",
-    "preview:meadow": "assets/kit/previews/O_OutpostHut_A__meadow.png",
-    "texture:candy": "assets/kit/textures/O_OutpostHut_A__candy.png",
-    "preview:candy": "assets/kit/previews/O_OutpostHut_A__candy.png",
-    "texture:crystal": "assets/kit/textures/O_OutpostHut_A__crystal.png",
-    "preview:crystal": "assets/kit/previews/O_OutpostHut_A__crystal.png",
-    "texture:storm": "assets/kit/textures/O_OutpostHut_A__storm.png",
-    "preview:storm": "assets/kit/previews/O_OutpostHut_A__storm.png"
+    "glb": "assets/kit/meshes/O_OutpostHut_A.glb"
   },
   "timings": {
-    "build": 0.041,
-    "mesh": 0.016,
-    "bake": 0.517,
-    "render": 5.255
+    "build": 0.026,
+    "mesh": 0.012,
+    "bake": 0.0,
+    "render": 0.0
   },
   "roblox": {
     "model": null,

@@ -1,12 +1,20 @@
 {
   "name": "N_Fern_C",
+  "kitId": "N_Fern_C",
   "def": "tools/voxel/defs/nature/N_Fern.py",
   "variant": "C",
+  "group": "nature",
   "category": "foliage",
+  "example": false,
+  "tier": "F",
+  "texture": "shared",
+  "textureReason": "default",
+  "sharedTris": 1702,
   "tags": [
     "plant",
     "decor"
   ],
+  "solid": false,
   "island": "any",
   "palettes": [
     "meadow",
@@ -19,6 +27,7 @@
     16,
     20
   ],
+  "span": 20,
   "footprintStuds": [
     5.0,
     4.0,
@@ -36,13 +45,18 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 1346,
+  "tris": 1702,
   "budget": 1800,
   "overBudget": false,
   "voxelCount": 388,
+  "roles": [
+    "leaf",
+    "leaf.light",
+    "leaf.shade"
+  ],
   "atlas": {
-    "width": 256,
-    "height": 256,
+    "width": 1024,
+    "height": 1024,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -50,7 +64,9 @@
       "name": "N_Fern_C",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 1346,
+      "tris": 1702,
+      "transparency": 0.0,
+      "role": null,
       "size": [
         4.75,
         1.75,
@@ -61,34 +77,77 @@
         0.875,
         0.125
       ],
-      "transparency": 0.0,
       "colour": null
     }
   ],
-  "geometryHash": "5e798e950098cf9c",
-  "textureHash": {
-    "meadow": "84b897c823fbc6ff",
-    "meadow_d": "4a4e756adf5565e5",
-    "candy": "bd35ee6113d98ef5"
-  },
+  "collision": [
+    {
+      "c": [
+        0.5,
+        0.5,
+        0.0
+      ],
+      "s": [
+        2.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        0.5,
+        1.0
+      ],
+      "s": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        -1.0,
+        1.5,
+        0.0
+      ],
+      "s": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        1.5,
+        -1.0
+      ],
+      "s": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    }
+  ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
+  "geometryHash": "a39f5166105c243e",
+  "glbHash": "9581833b9f4d39b2",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/N_Fern_C.glb",
-    "texture:meadow": "assets/kit/textures/N_Fern_C__meadow.png",
-    "preview:meadow": "assets/kit/previews/N_Fern_C__meadow.png",
-    "texture:meadow_d": "assets/kit/textures/N_Fern_C__meadow_d.png",
-    "preview:meadow_d": "assets/kit/previews/N_Fern_C__meadow_d.png",
-    "texture:candy": "assets/kit/textures/N_Fern_C__candy.png",
-    "preview:candy": "assets/kit/previews/N_Fern_C__candy.png"
+    "glb": "assets/kit/meshes/N_Fern_C.glb"
   },
   "timings": {
     "build": 0.001,
-    "mesh": 0.017,
-    "bake": 0.452,
-    "render": 2.218
+    "mesh": 0.001,
+    "bake": 0.0,
+    "render": 0.0
   },
   "roblox": {
     "model": null,
     "textures": {}
-  },
-  "spec": {}
+  }
 }

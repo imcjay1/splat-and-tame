@@ -1,13 +1,21 @@
 {
   "name": "D_PicnicBlanket_A",
-  "def": "tools/voxel/defs/D_PicnicBlanket.py",
+  "kitId": "D_PicnicBlanket_A",
+  "def": "tools/voxel/defs/decor/D_PicnicBlanket.py",
   "variant": "A",
+  "group": "decor",
   "category": "prop",
+  "example": false,
+  "tier": "S",
+  "texture": "shared",
+  "textureReason": "default",
+  "sharedTris": 1026,
   "tags": [
     "decor",
     "picnic",
     "sink0.5"
   ],
+  "solid": false,
   "island": "any",
   "palettes": [
     "meadow_a",
@@ -22,6 +30,7 @@
     15,
     24
   ],
+  "span": 24,
   "footprintStuds": [
     12.0,
     7.5,
@@ -39,13 +48,25 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 712,
+  "tris": 1026,
   "budget": 2000,
   "overBudget": false,
   "voxelCount": 1519,
+  "roles": [
+    "bark",
+    "cloth",
+    "cloth.shade",
+    "flower_a",
+    "leaf",
+    "path",
+    "roof",
+    "trim",
+    "wood",
+    "wood.shade"
+  ],
   "atlas": {
-    "width": 256,
-    "height": 256,
+    "width": 1024,
+    "height": 1024,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -53,7 +74,9 @@
       "name": "D_PicnicBlanket_A",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 712,
+      "tris": 1026,
+      "transparency": 0.0,
+      "role": null,
       "size": [
         12.0,
         5.5,
@@ -64,36 +87,50 @@
         2.75,
         0.0
       ],
-      "transparency": 0.0,
       "colour": null
     }
   ],
-  "geometryHash": "ae93d4a6eadf07b2",
-  "textureHash": {
-    "meadow_a": "8f479b05944f5eef",
-    "candy_a": "62d1c11862b552a9",
-    "crystal_a": "3239755884820d4b",
-    "storm_a": "f5cc22a0de2d2755",
-    "hub": "39f4cb2d3e4583a3"
-  },
+  "collision": [
+    {
+      "c": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "s": [
+        12.0,
+        2.0,
+        12.0
+      ]
+    },
+    {
+      "c": [
+        -2.0,
+        3.0,
+        -2.0
+      ],
+      "s": [
+        4.0,
+        2.0,
+        4.0
+      ]
+    }
+  ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
+  "geometryHash": "c71ded05c581a97d",
+  "glbHash": "c07475f456d29c02",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/D_PicnicBlanket_A.glb",
-    "texture:meadow_a": "assets/kit/textures/D_PicnicBlanket_A__meadow_a.png",
-    "preview:meadow_a": "assets/kit/previews/D_PicnicBlanket_A__meadow_a.png",
-    "texture:candy_a": "assets/kit/textures/D_PicnicBlanket_A__candy_a.png",
-    "preview:candy_a": "assets/kit/previews/D_PicnicBlanket_A__candy_a.png",
-    "texture:crystal_a": "assets/kit/textures/D_PicnicBlanket_A__crystal_a.png",
-    "preview:crystal_a": "assets/kit/previews/D_PicnicBlanket_A__crystal_a.png",
-    "texture:storm_a": "assets/kit/textures/D_PicnicBlanket_A__storm_a.png",
-    "preview:storm_a": "assets/kit/previews/D_PicnicBlanket_A__storm_a.png",
-    "texture:hub": "assets/kit/textures/D_PicnicBlanket_A__hub.png",
-    "preview:hub": "assets/kit/previews/D_PicnicBlanket_A__hub.png"
+    "glb": "assets/kit/meshes/D_PicnicBlanket_A.glb"
   },
   "timings": {
-    "build": 0.002,
-    "mesh": 0.023,
-    "bake": 0.643,
-    "render": 3.705
+    "build": 0.001,
+    "mesh": 0.001,
+    "bake": 0.0,
+    "render": 0.0
   },
   "roblox": {
     "model": null,

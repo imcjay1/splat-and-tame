@@ -52,7 +52,8 @@ Rules the validator enforces (spec 2.1, 2.2, 2.7):
   set. (The tools run with a fixed hash seed, but your def must not depend on one.)
 
 Shape helpers (stable, additive): `voxkit/shapes.py` (puff canopies, chunky trunks and branches, faceted boulders,
-fruit clusters, tufts, flowers, moss caps, cracks, carved glowing runes, Poisson placement) and the `VoxelGrid`
+fruit clusters, tufts, flowers, moss caps, cracks, carved glowing runes, stepped bevels for T-tier edges, Poisson
+placement) and the `VoxelGrid`
 methods in `voxkit/grid.py` (box, chamfer_box, ellipsoid, cylinder, stepped_frustum, heightfield, grass_cap, strata,
 bricks, planks, speckle, patches, mirror_x, paste). Reference pieces using them: `tools/voxel/examples/`
 (sheet: `tools/voxel/examples/examples_sheet.png`).

@@ -1,20 +1,29 @@
 {
   "name": "N_Boulder_XL_B",
+  "kitId": "N_Boulder_XL_B",
   "def": "tools/voxel/defs/nature/N_Boulder_XL.py",
   "variant": "B",
+  "group": "nature",
   "category": "rock",
+  "example": false,
+  "tier": "T",
+  "texture": "shared",
+  "textureReason": "default",
+  "sharedTris": 676,
   "tags": [
     "rock",
     "decor",
     "solid"
   ],
+  "solid": true,
   "island": "any",
   "palettes": [
     "meadow",
     "meadow_d",
     "candy",
     "crystal",
-    "storm"
+    "storm",
+    "storm_ab"
   ],
   "voxelSize": 1.0,
   "voxels": [
@@ -22,6 +31,7 @@
     15,
     20
   ],
+  "span": 20,
   "footprintStuds": [
     20.0,
     15.0,
@@ -39,13 +49,19 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 224,
+  "tris": 676,
   "budget": 900,
   "overBudget": false,
   "voxelCount": 2831,
+  "roles": [
+    "rock",
+    "rock.shade",
+    "stone",
+    "stone.light"
+  ],
   "atlas": {
-    "width": 256,
-    "height": 256,
+    "width": 1024,
+    "height": 1024,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -53,7 +69,9 @@
       "name": "N_Boulder_XL_B",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 224,
+      "tris": 676,
+      "transparency": 0.0,
+      "role": null,
       "size": [
         19.0,
         15.0,
@@ -64,40 +82,173 @@
         7.5,
         0.0
       ],
-      "transparency": 0.0,
       "colour": null
     }
   ],
-  "geometryHash": "a9db7d0dcefedad8",
-  "textureHash": {
-    "meadow": "4ac741f32f147a0b",
-    "meadow_d": "075b1aa1a4241def",
-    "candy": "008cd5292125c024",
-    "crystal": "7ac0bcf75cedd3d7",
-    "storm": "aa822aa2d3a1c58e"
-  },
+  "collision": [
+    {
+      "c": [
+        0.0,
+        2.0,
+        -2.0
+      ],
+      "s": [
+        20.0,
+        4.0,
+        8.0
+      ]
+    },
+    {
+      "c": [
+        -2.0,
+        2.0,
+        4.0
+      ],
+      "s": [
+        16.0,
+        4.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        -4.0,
+        6.0,
+        8.0
+      ],
+      "s": [
+        12.0,
+        12.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        6.0,
+        2.0,
+        -8.0
+      ],
+      "s": [
+        8.0,
+        4.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        6.0,
+        -4.0
+      ],
+      "s": [
+        20.0,
+        4.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        -2.0,
+        6.0,
+        0.0
+      ],
+      "s": [
+        16.0,
+        4.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        -4.0,
+        8.0,
+        4.0
+      ],
+      "s": [
+        12.0,
+        8.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        4.0,
+        6.0,
+        -8.0
+      ],
+      "s": [
+        4.0,
+        4.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        -4.0,
+        10.0,
+        -2.0
+      ],
+      "s": [
+        12.0,
+        4.0,
+        8.0
+      ]
+    },
+    {
+      "c": [
+        -4.0,
+        13.5,
+        0.0
+      ],
+      "s": [
+        12.0,
+        3.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        -6.0,
+        13.5,
+        4.0
+      ],
+      "s": [
+        8.0,
+        3.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        -4.0,
+        13.5,
+        -4.0
+      ],
+      "s": [
+        4.0,
+        3.0,
+        4.0
+      ]
+    }
+  ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
+  "geometryHash": "78c15eab4ac01e15",
+  "glbHash": "55f477d8554cfadd",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/N_Boulder_XL_B.glb",
-    "texture:meadow": "assets/kit/textures/N_Boulder_XL_B__meadow.png",
-    "preview:meadow": "assets/kit/previews/N_Boulder_XL_B__meadow.png",
-    "texture:meadow_d": "assets/kit/textures/N_Boulder_XL_B__meadow_d.png",
-    "preview:meadow_d": "assets/kit/previews/N_Boulder_XL_B__meadow_d.png",
-    "texture:candy": "assets/kit/textures/N_Boulder_XL_B__candy.png",
-    "preview:candy": "assets/kit/previews/N_Boulder_XL_B__candy.png",
-    "texture:crystal": "assets/kit/textures/N_Boulder_XL_B__crystal.png",
-    "preview:crystal": "assets/kit/previews/N_Boulder_XL_B__crystal.png",
-    "texture:storm": "assets/kit/textures/N_Boulder_XL_B__storm.png",
-    "preview:storm": "assets/kit/previews/N_Boulder_XL_B__storm.png"
+    "glb": "assets/kit/meshes/N_Boulder_XL_B.glb"
   },
   "timings": {
     "build": 0.002,
-    "mesh": 0.006,
-    "bake": 0.138,
-    "render": 2.91
+    "mesh": 0.001,
+    "bake": 0.0,
+    "render": 0.0
   },
   "roblox": {
     "model": null,
     "textures": {}
-  },
-  "spec": {}
+  }
 }

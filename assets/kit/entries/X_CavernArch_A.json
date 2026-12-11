@@ -1,14 +1,22 @@
 {
   "name": "X_CavernArch_A",
+  "kitId": "X_CavernArch_A",
   "def": "tools/voxel/defs/crystal/X_CavernArch.py",
   "variant": "A",
+  "group": "crystal",
   "category": "cliff",
+  "example": false,
+  "tier": "S",
+  "texture": "unique",
+  "textureReason": "over budget with the area atlas",
+  "sharedTris": 3806,
   "tags": [
     "cliff",
     "crystal",
     "solid",
     "gate"
   ],
+  "solid": true,
   "island": "crystal",
   "palettes": [
     "crystal_a",
@@ -28,6 +36,7 @@
     48,
     28
   ],
+  "span": 48,
   "footprintStuds": [
     24.0,
     24.0,
@@ -49,6 +58,21 @@
   "budget": 3500,
   "overBudget": false,
   "voxelCount": 27452,
+  "roles": [
+    "grass",
+    "grass.light",
+    "grass.shade",
+    "leaf",
+    "leaf.light",
+    "leaf.shade",
+    "leaf_alt",
+    "leaf_alt.light",
+    "leaf_alt.shade",
+    "rock",
+    "rock.shade",
+    "stone",
+    "trim"
+  ],
   "atlas": {
     "width": 512,
     "height": 512,
@@ -60,6 +84,8 @@
       "material": "SmoothPlastic",
       "textured": true,
       "tris": 1280,
+      "transparency": 0.0,
+      "role": null,
       "size": [
         24.0,
         24.0,
@@ -70,11 +96,123 @@
         12.0,
         0.0
       ],
-      "transparency": 0.0,
       "colour": null
     }
   ],
+  "collision": [
+    {
+      "c": [
+        -10.0,
+        8.0,
+        -1.0
+      ],
+      "s": [
+        4.0,
+        16.0,
+        12.0
+      ]
+    },
+    {
+      "c": [
+        10.0,
+        8.0,
+        -1.0
+      ],
+      "s": [
+        4.0,
+        16.0,
+        12.0
+      ]
+    },
+    {
+      "c": [
+        -6.0,
+        14.0,
+        -1.0
+      ],
+      "s": [
+        4.0,
+        12.0,
+        12.0
+      ]
+    },
+    {
+      "c": [
+        6.0,
+        14.0,
+        -1.0
+      ],
+      "s": [
+        4.0,
+        12.0,
+        12.0
+      ]
+    },
+    {
+      "c": [
+        -6.0,
+        14.0,
+        6.0
+      ],
+      "s": [
+        4.0,
+        4.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        6.0,
+        14.0,
+        6.0
+      ],
+      "s": [
+        4.0,
+        4.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        -10.0,
+        18.0,
+        1.0
+      ],
+      "s": [
+        4.0,
+        4.0,
+        8.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        18.0,
+        -1.0
+      ],
+      "s": [
+        8.0,
+        4.0,
+        12.0
+      ]
+    },
+    {
+      "c": [
+        10.0,
+        18.0,
+        1.0
+      ],
+      "s": [
+        4.0,
+        4.0,
+        8.0
+      ]
+    }
+  ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
   "geometryHash": "341a98c6d67529b6",
+  "glbHash": "de4bf322a208fa1c",
   "textureHash": {
     "crystal_a": "ae9341bc96fd44c8",
     "crystal_ab": "736671a653b998fa",
@@ -87,34 +225,26 @@
     "crystal_e": "a0a62ea8b8dae0f0",
     "crystal_eb": "a89581bc86ed158f"
   },
+  "spec": {},
+  "sockets": null,
   "files": {
     "glb": "assets/kit/meshes/X_CavernArch_A.glb",
     "texture:crystal_a": "assets/kit/textures/X_CavernArch_A__crystal_a.png",
-    "preview:crystal_a": "assets/kit/previews/X_CavernArch_A__crystal_a.png",
     "texture:crystal_ab": "assets/kit/textures/X_CavernArch_A__crystal_ab.png",
-    "preview:crystal_ab": "assets/kit/previews/X_CavernArch_A__crystal_ab.png",
     "texture:crystal_b": "assets/kit/textures/X_CavernArch_A__crystal_b.png",
-    "preview:crystal_b": "assets/kit/previews/X_CavernArch_A__crystal_b.png",
     "texture:crystal_bb": "assets/kit/textures/X_CavernArch_A__crystal_bb.png",
-    "preview:crystal_bb": "assets/kit/previews/X_CavernArch_A__crystal_bb.png",
     "texture:crystal_c": "assets/kit/textures/X_CavernArch_A__crystal_c.png",
-    "preview:crystal_c": "assets/kit/previews/X_CavernArch_A__crystal_c.png",
     "texture:crystal_cb": "assets/kit/textures/X_CavernArch_A__crystal_cb.png",
-    "preview:crystal_cb": "assets/kit/previews/X_CavernArch_A__crystal_cb.png",
     "texture:crystal_d": "assets/kit/textures/X_CavernArch_A__crystal_d.png",
-    "preview:crystal_d": "assets/kit/previews/X_CavernArch_A__crystal_d.png",
     "texture:crystal_db": "assets/kit/textures/X_CavernArch_A__crystal_db.png",
-    "preview:crystal_db": "assets/kit/previews/X_CavernArch_A__crystal_db.png",
     "texture:crystal_e": "assets/kit/textures/X_CavernArch_A__crystal_e.png",
-    "preview:crystal_e": "assets/kit/previews/X_CavernArch_A__crystal_e.png",
-    "texture:crystal_eb": "assets/kit/textures/X_CavernArch_A__crystal_eb.png",
-    "preview:crystal_eb": "assets/kit/previews/X_CavernArch_A__crystal_eb.png"
+    "texture:crystal_eb": "assets/kit/textures/X_CavernArch_A__crystal_eb.png"
   },
   "timings": {
-    "build": 0.026,
-    "mesh": 0.011,
-    "bake": 0.547,
-    "render": 3.043
+    "build": 0.015,
+    "mesh": 0.039,
+    "bake": 0.86,
+    "render": 0.0
   },
   "roblox": {
     "model": null,

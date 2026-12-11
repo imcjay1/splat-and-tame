@@ -1,20 +1,29 @@
 {
   "name": "D_BirdBath_B",
-  "def": "tools/voxel/defs/D_BirdBath.py",
+  "kitId": "D_BirdBath_B",
+  "def": "tools/voxel/defs/decor/D_BirdBath.py",
   "variant": "B",
+  "group": "decor",
   "category": "prop",
+  "example": false,
+  "tier": "S",
+  "texture": "shared",
+  "textureReason": "default",
+  "sharedTris": 1070,
   "tags": [
     "decor",
     "water",
     "solid"
   ],
+  "solid": true,
   "island": "any",
   "palettes": [
     "meadow_a",
     "candy_a",
     "crystal_a",
     "storm_a",
-    "hub"
+    "hub",
+    "storm_bb"
   ],
   "voxelSize": 0.5,
   "voxels": [
@@ -22,6 +31,7 @@
     24,
     16
   ],
+  "span": 24,
   "footprintStuds": [
     8.0,
     12.0,
@@ -39,13 +49,23 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 506,
+  "tris": 1070,
   "budget": 2000,
   "overBudget": false,
   "voxelCount": 908,
+  "roles": [
+    "flower_a",
+    "flower_b",
+    "leaf",
+    "leaf.light",
+    "stone",
+    "stone.light",
+    "stone.shade",
+    "water"
+  ],
   "atlas": {
-    "width": 256,
-    "height": 256,
+    "width": 1024,
+    "height": 1024,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -53,7 +73,9 @@
       "name": "D_BirdBath_B",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 474,
+      "tris": 1038,
+      "transparency": 0.0,
+      "role": null,
       "size": [
         7.0,
         7.5,
@@ -64,14 +86,15 @@
         3.75,
         0.0
       ],
-      "transparency": 0.0,
       "colour": null
     },
     {
       "name": "D_BirdBath_B_Water",
       "material": "Glass",
-      "textured": false,
+      "textured": true,
       "tris": 32,
+      "transparency": 0.35,
+      "role": "water",
       "size": [
         5.0,
         0.0,
@@ -82,42 +105,98 @@
         7.0,
         0.0
       ],
-      "transparency": 0.35,
-      "colour": {
-        "meadow_a": "#5FBDEB",
-        "candy_a": "#7FD6F2",
-        "crystal_a": "#6EC8F5",
-        "storm_a": "#3FA8C8",
-        "hub": "#5FBDEB"
-      }
+      "colour": null
     }
   ],
-  "geometryHash": "4c731b034cd79e66",
-  "textureHash": {
-    "meadow_a": "16aa90d27b9655cc",
-    "candy_a": "31eb06256f515e7e",
-    "crystal_a": "2bcd388a95bce895",
-    "storm_a": "566d1f30eab46baf",
-    "hub": "5749527824972bd4"
-  },
+  "collision": [
+    {
+      "c": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "s": [
+        4.0,
+        2.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        6.0,
+        0.0
+      ],
+      "s": [
+        4.0,
+        4.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        -3.0,
+        7.0,
+        0.0
+      ],
+      "s": [
+        2.0,
+        2.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        7.0,
+        -3.0
+      ],
+      "s": [
+        4.0,
+        2.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        7.0,
+        3.0
+      ],
+      "s": [
+        4.0,
+        2.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        3.0,
+        7.0,
+        0.0
+      ],
+      "s": [
+        2.0,
+        2.0,
+        4.0
+      ]
+    }
+  ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
+  "geometryHash": "f19e3059eb09e0ff",
+  "glbHash": "ebf116e6a86d1cf5",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/D_BirdBath_B.glb",
-    "texture:meadow_a": "assets/kit/textures/D_BirdBath_B__meadow_a.png",
-    "preview:meadow_a": "assets/kit/previews/D_BirdBath_B__meadow_a.png",
-    "texture:candy_a": "assets/kit/textures/D_BirdBath_B__candy_a.png",
-    "preview:candy_a": "assets/kit/previews/D_BirdBath_B__candy_a.png",
-    "texture:crystal_a": "assets/kit/textures/D_BirdBath_B__crystal_a.png",
-    "preview:crystal_a": "assets/kit/previews/D_BirdBath_B__crystal_a.png",
-    "texture:storm_a": "assets/kit/textures/D_BirdBath_B__storm_a.png",
-    "preview:storm_a": "assets/kit/previews/D_BirdBath_B__storm_a.png",
-    "texture:hub": "assets/kit/textures/D_BirdBath_B__hub.png",
-    "preview:hub": "assets/kit/previews/D_BirdBath_B__hub.png"
+    "glb": "assets/kit/meshes/D_BirdBath_B.glb"
   },
   "timings": {
     "build": 0.001,
-    "mesh": 0.023,
-    "bake": 0.526,
-    "render": 4.339
+    "mesh": 0.002,
+    "bake": 0.129,
+    "render": 0.0
   },
   "roblox": {
     "model": null,

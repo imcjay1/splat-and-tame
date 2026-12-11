@@ -1,13 +1,21 @@
 {
   "name": "H_EggShop_A",
+  "kitId": "H_EggShop_A",
   "def": "tools/voxel/defs/hub/H_EggShop.py",
   "variant": "A",
+  "group": "hub",
   "category": "building",
+  "example": false,
+  "tier": "S",
+  "texture": "unique",
+  "textureReason": "over budget with the area atlas",
+  "sharedTris": 8336,
   "tags": [
     "shop",
     "hub",
     "solid"
   ],
+  "solid": true,
   "island": "meadow",
   "palettes": [
     "meadow",
@@ -19,6 +27,7 @@
     44,
     44
   ],
+  "span": 52,
   "footprintStuds": [
     26.0,
     22.0,
@@ -40,6 +49,30 @@
   "budget": 3500,
   "overBudget": false,
   "voxelCount": 25228,
+  "roles": [
+    "accent",
+    "accent.light",
+    "bark",
+    "bark.light",
+    "flower_a",
+    "flower_a.light",
+    "flower_b",
+    "flower_b.light",
+    "glow",
+    "gold",
+    "gold.light",
+    "grass",
+    "roof",
+    "roof.light",
+    "roof.shade",
+    "stone",
+    "stone.light",
+    "stone.shade",
+    "trim",
+    "wood",
+    "wood.light",
+    "wood.shade"
+  ],
   "atlas": {
     "width": 1024,
     "height": 512,
@@ -51,6 +84,8 @@
       "material": "SmoothPlastic",
       "textured": true,
       "tris": 950,
+      "transparency": 0.0,
+      "role": null,
       "size": [
         26.0,
         20.5,
@@ -61,7 +96,6 @@
         10.25,
         0.0
       ],
-      "transparency": 0.0,
       "colour": null
     },
     {
@@ -69,6 +103,8 @@
       "material": "Neon",
       "textured": false,
       "tris": 12,
+      "transparency": 0.0,
+      "role": "glow",
       "size": [
         25.0,
         1.0,
@@ -79,30 +115,156 @@
         7.5,
         -8.5
       ],
-      "transparency": 0.0,
       "colour": {
         "meadow": "#FFE9A0",
         "candy": "#8FF0D0"
       }
     }
   ],
-  "geometryHash": "57665ce6af07ccab",
+  "collision": [
+    {
+      "c": [
+        -1.0,
+        2.0,
+        -1.0
+      ],
+      "s": [
+        24.0,
+        4.0,
+        20.0
+      ]
+    },
+    {
+      "c": [
+        1.0,
+        2.0,
+        10.0
+      ],
+      "s": [
+        20.0,
+        4.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        12.0,
+        2.0,
+        1.0
+      ],
+      "s": [
+        2.0,
+        4.0,
+        16.0
+      ]
+    },
+    {
+      "c": [
+        -11.0,
+        8.0,
+        -7.0
+      ],
+      "s": [
+        4.0,
+        8.0,
+        8.0
+      ]
+    },
+    {
+      "c": [
+        -11.0,
+        10.0,
+        3.0
+      ],
+      "s": [
+        4.0,
+        4.0,
+        12.0
+      ]
+    },
+    {
+      "c": [
+        1.0,
+        10.0,
+        -5.0
+      ],
+      "s": [
+        20.0,
+        4.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        -1.0,
+        14.0,
+        1.0
+      ],
+      "s": [
+        24.0,
+        4.0,
+        8.0
+      ]
+    },
+    {
+      "c": [
+        9.0,
+        16.0,
+        7.0
+      ],
+      "s": [
+        4.0,
+        8.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        12.0,
+        14.0,
+        3.0
+      ],
+      "s": [
+        2.0,
+        4.0,
+        4.0
+      ]
+    }
+  ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
+  "geometryHash": "7f3156d165e44d97",
+  "glbHash": "47ca5717a1205bc5",
   "textureHash": {
     "meadow": "6f61fae44cd4b8c6",
     "candy": "1ed92bdd2bb35e41"
   },
+  "spec": {},
+  "sockets": {
+    "plateFront": {
+      "face": "Front",
+      "sizeStuds": [
+        14,
+        2.5
+      ],
+      "centreStuds": [
+        0,
+        13.25,
+        -11
+      ],
+      "note": "fascia board, flush with front bounding face"
+    }
+  },
   "files": {
     "glb": "assets/kit/meshes/H_EggShop_A.glb",
     "texture:meadow": "assets/kit/textures/H_EggShop_A__meadow.png",
-    "preview:meadow": "assets/kit/previews/H_EggShop_A__meadow.png",
-    "texture:candy": "assets/kit/textures/H_EggShop_A__candy.png",
-    "preview:candy": "assets/kit/previews/H_EggShop_A__candy.png"
+    "texture:candy": "assets/kit/textures/H_EggShop_A__candy.png"
   },
   "timings": {
-    "build": 0.189,
-    "mesh": 0.069,
-    "bake": 0.436,
-    "render": 6.975
+    "build": 0.154,
+    "mesh": 0.132,
+    "bake": 0.411,
+    "render": 0.0
   },
   "roblox": {
     "model": null,

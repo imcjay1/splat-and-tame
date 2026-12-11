@@ -1,12 +1,20 @@
 {
   "name": "N_Mushroom_XL_B",
+  "kitId": "N_Mushroom_XL_B",
   "def": "tools/voxel/defs/nature/N_Mushroom_XL.py",
   "variant": "B",
+  "group": "nature",
   "category": "foliage",
+  "example": false,
+  "tier": "T",
+  "texture": "shared",
+  "textureReason": "default",
+  "sharedTris": 982,
   "tags": [
     "plant",
     "decor"
   ],
+  "solid": false,
   "island": "any",
   "palettes": [
     "meadow",
@@ -19,6 +27,7 @@
     28,
     20
   ],
+  "span": 28,
   "footprintStuds": [
     20.0,
     28.0,
@@ -36,13 +45,22 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 454,
+  "tris": 982,
   "budget": 2500,
   "overBudget": false,
   "voxelCount": 2922,
+  "roles": [
+    "flower_a",
+    "flower_a.light",
+    "roof",
+    "stone",
+    "stone.light",
+    "trim",
+    "trim.shade"
+  ],
   "atlas": {
-    "width": 256,
-    "height": 256,
+    "width": 1024,
+    "height": 1024,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -50,7 +68,9 @@
       "name": "N_Mushroom_XL_B",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 454,
+      "tris": 982,
+      "transparency": 0.0,
+      "role": null,
       "size": [
         20.0,
         25.0,
@@ -61,34 +81,173 @@
         12.5,
         0.0
       ],
-      "transparency": 0.0,
       "colour": null
     }
   ],
-  "geometryHash": "7db536845d73fbfa",
-  "textureHash": {
-    "meadow": "d724bd9dc1278d90",
-    "meadow_d": "d9d2a27e45e8ae1a",
-    "candy": "bbc4dc2e47d432ab"
-  },
+  "collision": [
+    {
+      "c": [
+        0.0,
+        2.0,
+        0.0
+      ],
+      "s": [
+        12.0,
+        4.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        2.0,
+        -4.0
+      ],
+      "s": [
+        4.0,
+        4.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        2.0,
+        4.0
+      ],
+      "s": [
+        4.0,
+        4.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        14.0,
+        0.0
+      ],
+      "s": [
+        4.0,
+        20.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        18.0,
+        -4.0
+      ],
+      "s": [
+        12.0,
+        12.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        -4.0,
+        18.0,
+        2.0
+      ],
+      "s": [
+        4.0,
+        12.0,
+        8.0
+      ]
+    },
+    {
+      "c": [
+        2.0,
+        18.0,
+        4.0
+      ],
+      "s": [
+        8.0,
+        12.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        4.0,
+        18.0,
+        0.0
+      ],
+      "s": [
+        4.0,
+        12.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        -8.0,
+        20.0,
+        0.0
+      ],
+      "s": [
+        4.0,
+        8.0,
+        12.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        20.0,
+        -8.0
+      ],
+      "s": [
+        12.0,
+        8.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        20.0,
+        8.0
+      ],
+      "s": [
+        12.0,
+        8.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        8.0,
+        20.0,
+        0.0
+      ],
+      "s": [
+        4.0,
+        8.0,
+        12.0
+      ]
+    }
+  ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
+  "geometryHash": "e7b8b5ba861663a5",
+  "glbHash": "500fb015e197f62b",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/N_Mushroom_XL_B.glb",
-    "texture:meadow": "assets/kit/textures/N_Mushroom_XL_B__meadow.png",
-    "preview:meadow": "assets/kit/previews/N_Mushroom_XL_B__meadow.png",
-    "texture:meadow_d": "assets/kit/textures/N_Mushroom_XL_B__meadow_d.png",
-    "preview:meadow_d": "assets/kit/previews/N_Mushroom_XL_B__meadow_d.png",
-    "texture:candy": "assets/kit/textures/N_Mushroom_XL_B__candy.png",
-    "preview:candy": "assets/kit/previews/N_Mushroom_XL_B__candy.png"
+    "glb": "assets/kit/meshes/N_Mushroom_XL_B.glb"
   },
   "timings": {
     "build": 0.001,
     "mesh": 0.002,
-    "bake": 0.166,
-    "render": 2.032
+    "bake": 0.0,
+    "render": 0.0
   },
   "roblox": {
     "model": null,
     "textures": {}
-  },
-  "spec": {}
+  }
 }

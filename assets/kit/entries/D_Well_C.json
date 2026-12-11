@@ -1,13 +1,21 @@
 {
   "name": "D_Well_C",
-  "def": "tools/voxel/defs/D_Well.py",
+  "kitId": "D_Well_C",
+  "def": "tools/voxel/defs/decor/D_Well.py",
   "variant": "C",
+  "group": "decor",
   "category": "prop",
+  "example": false,
+  "tier": "S",
+  "texture": "shared",
+  "textureReason": "default",
+  "sharedTris": 902,
   "tags": [
     "decor",
     "well",
     "solid"
   ],
+  "solid": true,
   "island": "any",
   "palettes": [
     "meadow_a",
@@ -22,6 +30,7 @@
     30,
     20
   ],
+  "span": 30,
   "footprintStuds": [
     10.0,
     15.0,
@@ -39,13 +48,25 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 492,
+  "tris": 902,
   "budget": 2000,
   "overBudget": false,
   "voxelCount": 1915,
+  "roles": [
+    "gold",
+    "gold.light",
+    "roof",
+    "roof.light",
+    "stone",
+    "stone.light",
+    "stone.shade",
+    "water",
+    "wood",
+    "wood.light"
+  ],
   "atlas": {
-    "width": 256,
-    "height": 256,
+    "width": 1024,
+    "height": 1024,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -53,7 +74,9 @@
       "name": "D_Well_C",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 478,
+      "tris": 888,
+      "transparency": 0.0,
+      "role": null,
       "size": [
         8.0,
         15.0,
@@ -64,14 +87,15 @@
         7.5,
         0.0
       ],
-      "transparency": 0.0,
       "colour": null
     },
     {
       "name": "D_Well_C_Water",
       "material": "Glass",
-      "textured": false,
+      "textured": true,
       "tris": 14,
+      "transparency": 0.35,
+      "role": "water",
       "size": [
         2.0,
         0.5,
@@ -82,42 +106,110 @@
         3.25,
         0.0
       ],
-      "transparency": 0.35,
-      "colour": {
-        "meadow_a": "#5FBDEB",
-        "candy_a": "#7FD6F2",
-        "crystal_a": "#6EC8F5",
-        "storm_a": "#3FA8C8",
-        "hub": "#5FBDEB"
-      }
+      "colour": null
     }
   ],
-  "geometryHash": "a1f41479ca316e42",
-  "textureHash": {
-    "meadow_a": "747eb026f2e5a9f3",
-    "candy_a": "5ba6e880b5bbfaf7",
-    "crystal_a": "21f08b93d2f4d214",
-    "storm_a": "a24e540d9cb782a9",
-    "hub": "191ff997fe5d68c7"
-  },
+  "collision": [
+    {
+      "c": [
+        0.0,
+        2.0,
+        0.0
+      ],
+      "s": [
+        6.0,
+        4.0,
+        6.0
+      ]
+    },
+    {
+      "c": [
+        -2.0,
+        5.0,
+        0.0
+      ],
+      "s": [
+        2.0,
+        2.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        2.0,
+        5.0,
+        0.0
+      ],
+      "s": [
+        2.0,
+        2.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        11.0,
+        0.0
+      ],
+      "s": [
+        6.0,
+        2.0,
+        6.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        13.0,
+        0.0
+      ],
+      "s": [
+        6.0,
+        2.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        13.0,
+        -2.0
+      ],
+      "s": [
+        2.0,
+        2.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        13.0,
+        2.0
+      ],
+      "s": [
+        2.0,
+        2.0,
+        2.0
+      ]
+    }
+  ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
+  "geometryHash": "e0f9f417eea7bfb5",
+  "glbHash": "d04255975720aae3",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/D_Well_C.glb",
-    "texture:meadow_a": "assets/kit/textures/D_Well_C__meadow_a.png",
-    "preview:meadow_a": "assets/kit/previews/D_Well_C__meadow_a.png",
-    "texture:candy_a": "assets/kit/textures/D_Well_C__candy_a.png",
-    "preview:candy_a": "assets/kit/previews/D_Well_C__candy_a.png",
-    "texture:crystal_a": "assets/kit/textures/D_Well_C__crystal_a.png",
-    "preview:crystal_a": "assets/kit/previews/D_Well_C__crystal_a.png",
-    "texture:storm_a": "assets/kit/textures/D_Well_C__storm_a.png",
-    "preview:storm_a": "assets/kit/previews/D_Well_C__storm_a.png",
-    "texture:hub": "assets/kit/textures/D_Well_C__hub.png",
-    "preview:hub": "assets/kit/previews/D_Well_C__hub.png"
+    "glb": "assets/kit/meshes/D_Well_C.glb"
   },
   "timings": {
-    "build": 0.002,
-    "mesh": 0.028,
-    "bake": 0.464,
-    "render": 3.612
+    "build": 0.014,
+    "mesh": 0.003,
+    "bake": 0.0,
+    "render": 0.0
   },
   "roblox": {
     "model": null,

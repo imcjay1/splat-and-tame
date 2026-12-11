@@ -1,12 +1,20 @@
 {
   "name": "N_Flowers_Patch_C",
+  "kitId": "N_Flowers_Patch_C",
   "def": "tools/voxel/defs/nature/N_Flowers_Patch.py",
   "variant": "C",
+  "group": "nature",
   "category": "foliage",
+  "example": false,
+  "tier": "F",
+  "texture": "unique",
+  "textureReason": "over budget with the area atlas",
+  "sharedTris": 1060,
   "tags": [
     "plant",
     "decor"
   ],
+  "solid": false,
   "island": "any",
   "palettes": [
     "meadow",
@@ -19,6 +27,7 @@
     8,
     16
   ],
+  "span": 16,
   "footprintStuds": [
     4.0,
     2.0,
@@ -40,6 +49,13 @@
   "budget": 900,
   "overBudget": false,
   "voxelCount": 177,
+  "roles": [
+    "flower_a",
+    "flower_b",
+    "leaf",
+    "leaf.shade",
+    "leaf_alt.light"
+  ],
   "atlas": {
     "width": 256,
     "height": 128,
@@ -51,6 +67,8 @@
       "material": "SmoothPlastic",
       "textured": true,
       "tris": 868,
+      "transparency": 0.0,
+      "role": null,
       "size": [
         3.25,
         1.5,
@@ -61,34 +79,35 @@
         0.75,
         0.25
       ],
-      "transparency": 0.0,
       "colour": null
     }
   ],
+  "collision": [],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
   "geometryHash": "6d4413981b6268cc",
+  "glbHash": "5d104cb42b99b5b3",
   "textureHash": {
     "meadow": "e72f10a1e7566b3b",
     "meadow_d": "0331a465d7c3c922",
     "candy": "9c857dc9acad28ec"
   },
+  "spec": {},
+  "sockets": null,
   "files": {
     "glb": "assets/kit/meshes/N_Flowers_Patch_C.glb",
     "texture:meadow": "assets/kit/textures/N_Flowers_Patch_C__meadow.png",
-    "preview:meadow": "assets/kit/previews/N_Flowers_Patch_C__meadow.png",
     "texture:meadow_d": "assets/kit/textures/N_Flowers_Patch_C__meadow_d.png",
-    "preview:meadow_d": "assets/kit/previews/N_Flowers_Patch_C__meadow_d.png",
-    "texture:candy": "assets/kit/textures/N_Flowers_Patch_C__candy.png",
-    "preview:candy": "assets/kit/previews/N_Flowers_Patch_C__candy.png"
+    "texture:candy": "assets/kit/textures/N_Flowers_Patch_C__candy.png"
   },
   "timings": {
     "build": 0.001,
-    "mesh": 0.002,
-    "bake": 0.232,
-    "render": 1.738
+    "mesh": 0.007,
+    "bake": 0.112,
+    "render": 0.0
   },
   "roblox": {
     "model": null,
     "textures": {}
-  },
-  "spec": {}
+  }
 }

@@ -1,12 +1,20 @@
 {
   "name": "N_Log_B",
+  "kitId": "N_Log_B",
   "def": "tools/voxel/defs/nature/N_Log.py",
   "variant": "B",
+  "group": "nature",
   "category": "foliage",
+  "example": false,
+  "tier": "S",
+  "texture": "shared",
+  "textureReason": "default",
+  "sharedTris": 838,
   "tags": [
     "decor",
     "solid"
   ],
+  "solid": true,
   "island": "any",
   "palettes": [
     "meadow",
@@ -19,6 +27,7 @@
     14,
     10
   ],
+  "span": 22,
   "footprintStuds": [
     11.0,
     7.0,
@@ -36,13 +45,25 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 200,
+  "tris": 838,
   "budget": 1200,
   "overBudget": false,
   "voxelCount": 1216,
+  "roles": [
+    "bark",
+    "bark.dark",
+    "bark.light",
+    "bark.shade",
+    "grass",
+    "grass.light",
+    "roof",
+    "roof.light",
+    "trim",
+    "wood.light"
+  ],
   "atlas": {
-    "width": 256,
-    "height": 256,
+    "width": 1024,
+    "height": 1024,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -50,7 +71,9 @@
       "name": "N_Log_B",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 200,
+      "tris": 838,
+      "transparency": 0.0,
+      "role": null,
       "size": [
         11.0,
         7.0,
@@ -61,34 +84,125 @@
         3.5,
         0.0
       ],
-      "transparency": 0.0,
       "colour": null
     }
   ],
-  "geometryHash": "376128d3ad091a9e",
-  "textureHash": {
-    "meadow": "23e32b3a828a5d3f",
-    "meadow_d": "e025cf04a11c9855",
-    "candy": "4ca522c45d6d813e"
-  },
+  "collision": [
+    {
+      "c": [
+        0.0,
+        0.5,
+        0.0
+      ],
+      "s": [
+        11.0,
+        1.0,
+        3.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        2.5,
+        -2.0
+      ],
+      "s": [
+        11.0,
+        3.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        2.5,
+        2.0
+      ],
+      "s": [
+        11.0,
+        3.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        4.0,
+        0.0
+      ],
+      "s": [
+        11.0,
+        2.0,
+        3.0
+      ]
+    },
+    {
+      "c": [
+        3.5,
+        6.0,
+        0.0
+      ],
+      "s": [
+        4.0,
+        2.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        4.5,
+        6.0,
+        1.0
+      ],
+      "s": [
+        2.0,
+        2.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        2.5,
+        6.5,
+        -1.0
+      ],
+      "s": [
+        2.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        2.5,
+        6.5,
+        1.0
+      ],
+      "s": [
+        2.0,
+        1.0,
+        1.0
+      ]
+    }
+  ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
+  "geometryHash": "d87513fb8d0c890b",
+  "glbHash": "709bb641eecf74bc",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/N_Log_B.glb",
-    "texture:meadow": "assets/kit/textures/N_Log_B__meadow.png",
-    "preview:meadow": "assets/kit/previews/N_Log_B__meadow.png",
-    "texture:meadow_d": "assets/kit/textures/N_Log_B__meadow_d.png",
-    "preview:meadow_d": "assets/kit/previews/N_Log_B__meadow_d.png",
-    "texture:candy": "assets/kit/textures/N_Log_B__candy.png",
-    "preview:candy": "assets/kit/previews/N_Log_B__candy.png"
+    "glb": "assets/kit/meshes/N_Log_B.glb"
   },
   "timings": {
-    "build": 0.01,
+    "build": 0.001,
     "mesh": 0.001,
-    "bake": 0.112,
-    "render": 5.746
+    "bake": 0.0,
+    "render": 0.0
   },
   "roblox": {
     "model": null,
     "textures": {}
-  },
-  "spec": {}
+  }
 }

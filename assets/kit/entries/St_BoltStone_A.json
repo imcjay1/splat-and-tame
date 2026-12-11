@@ -1,13 +1,21 @@
 {
   "name": "St_BoltStone_A",
+  "kitId": "St_BoltStone_A",
   "def": "tools/voxel/defs/storm/St_BoltStone.py",
   "variant": "A",
+  "group": "storm",
   "category": "rock",
+  "example": false,
+  "tier": "S",
+  "texture": "shared",
+  "textureReason": "default",
+  "sharedTris": 1648,
   "tags": [
     "rock",
     "storm",
     "solid"
   ],
+  "solid": true,
   "island": "storm",
   "palettes": [
     "storm_a",
@@ -27,6 +35,7 @@
     22,
     26
   ],
+  "span": 28,
   "footprintStuds": [
     14.0,
     11.0,
@@ -44,13 +53,23 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 1248,
+  "tris": 1648,
   "budget": 2000,
   "overBudget": false,
   "voxelCount": 3529,
+  "roles": [
+    "glow",
+    "grass",
+    "grass.light",
+    "grass.shade",
+    "rock",
+    "rock.shade",
+    "stone",
+    "stone.light"
+  ],
   "atlas": {
-    "width": 256,
-    "height": 256,
+    "width": 1024,
+    "height": 1024,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -58,7 +77,9 @@
       "name": "St_BoltStone_A",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 1218,
+      "tris": 1618,
+      "transparency": 0.0,
+      "role": null,
       "size": [
         12.5,
         6.5,
@@ -69,7 +90,6 @@
         3.25,
         0.0
       ],
-      "transparency": 0.0,
       "colour": null
     },
     {
@@ -77,6 +97,8 @@
       "material": "Neon",
       "textured": false,
       "tris": 30,
+      "transparency": 0.0,
+      "role": "glow",
       "size": [
         1.5,
         3.5,
@@ -87,7 +109,6 @@
         4.25,
         -2.0
       ],
-      "transparency": 0.0,
       "colour": {
         "storm_a": "#3FE0D0",
         "storm_ab": "#3FE0D0",
@@ -102,47 +123,155 @@
       }
     }
   ],
-  "geometryHash": "d3668d32b3171a28",
-  "textureHash": {
-    "storm_a": "186e1e7d86c44821",
-    "storm_ab": "7c06160f29daa95e",
-    "storm_b": "b8bd8cc8134e01e0",
-    "storm_bb": "ad9ccec5638bbe1d",
-    "storm_c": "30b23569490a95b1",
-    "storm_cb": "f5093d5bf3baffef",
-    "storm_d": "025be1d7faf77c85",
-    "storm_db": "935bd9c41501415a",
-    "storm_e": "b3f57cc2de47a8a6",
-    "storm_eb": "72bc9f50e3809f10"
-  },
+  "collision": [
+    {
+      "c": [
+        0.0,
+        1.0,
+        -0.5
+      ],
+      "s": [
+        14.0,
+        2.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        -1.0,
+        1.0,
+        2.5
+      ],
+      "s": [
+        12.0,
+        2.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        1.0,
+        -3.5
+      ],
+      "s": [
+        10.0,
+        2.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        -1.0,
+        1.0,
+        4.5
+      ],
+      "s": [
+        8.0,
+        2.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        3.0,
+        0.5
+      ],
+      "s": [
+        10.0,
+        2.0,
+        6.0
+      ]
+    },
+    {
+      "c": [
+        1.0,
+        3.0,
+        -3.5
+      ],
+      "s": [
+        8.0,
+        2.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        3.0,
+        4.5
+      ],
+      "s": [
+        6.0,
+        2.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        5.0,
+        0.5
+      ],
+      "s": [
+        10.0,
+        2.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        5.0,
+        -1.5
+      ],
+      "s": [
+        6.0,
+        2.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        5.0,
+        2.5
+      ],
+      "s": [
+        6.0,
+        2.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        5.0,
+        -3.5
+      ],
+      "s": [
+        2.0,
+        2.0,
+        2.0
+      ]
+    }
+  ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
+  "geometryHash": "4fe77f0fcf1515f4",
+  "glbHash": "9cc05c913f6930c8",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/St_BoltStone_A.glb",
-    "texture:storm_a": "assets/kit/textures/St_BoltStone_A__storm_a.png",
-    "preview:storm_a": "assets/kit/previews/St_BoltStone_A__storm_a.png",
-    "texture:storm_ab": "assets/kit/textures/St_BoltStone_A__storm_ab.png",
-    "preview:storm_ab": "assets/kit/previews/St_BoltStone_A__storm_ab.png",
-    "texture:storm_b": "assets/kit/textures/St_BoltStone_A__storm_b.png",
-    "preview:storm_b": "assets/kit/previews/St_BoltStone_A__storm_b.png",
-    "texture:storm_bb": "assets/kit/textures/St_BoltStone_A__storm_bb.png",
-    "preview:storm_bb": "assets/kit/previews/St_BoltStone_A__storm_bb.png",
-    "texture:storm_c": "assets/kit/textures/St_BoltStone_A__storm_c.png",
-    "preview:storm_c": "assets/kit/previews/St_BoltStone_A__storm_c.png",
-    "texture:storm_cb": "assets/kit/textures/St_BoltStone_A__storm_cb.png",
-    "preview:storm_cb": "assets/kit/previews/St_BoltStone_A__storm_cb.png",
-    "texture:storm_d": "assets/kit/textures/St_BoltStone_A__storm_d.png",
-    "preview:storm_d": "assets/kit/previews/St_BoltStone_A__storm_d.png",
-    "texture:storm_db": "assets/kit/textures/St_BoltStone_A__storm_db.png",
-    "preview:storm_db": "assets/kit/previews/St_BoltStone_A__storm_db.png",
-    "texture:storm_e": "assets/kit/textures/St_BoltStone_A__storm_e.png",
-    "preview:storm_e": "assets/kit/previews/St_BoltStone_A__storm_e.png",
-    "texture:storm_eb": "assets/kit/textures/St_BoltStone_A__storm_eb.png",
-    "preview:storm_eb": "assets/kit/previews/St_BoltStone_A__storm_eb.png"
+    "glb": "assets/kit/meshes/St_BoltStone_A.glb"
   },
   "timings": {
-    "build": 0.053,
-    "mesh": 0.018,
-    "bake": 1.349,
-    "render": 11.528
+    "build": 0.021,
+    "mesh": 0.015,
+    "bake": 0.0,
+    "render": 0.0
   },
   "roblox": {
     "model": null,

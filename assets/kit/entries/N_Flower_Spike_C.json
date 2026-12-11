@@ -1,12 +1,20 @@
 {
   "name": "N_Flower_Spike_C",
+  "kitId": "N_Flower_Spike_C",
   "def": "tools/voxel/defs/nature/N_Flower_Spike.py",
   "variant": "C",
+  "group": "nature",
   "category": "foliage",
+  "example": false,
+  "tier": "F",
+  "texture": "unique",
+  "textureReason": "over budget with the area atlas",
+  "sharedTris": 526,
   "tags": [
     "plant",
     "decor"
   ],
+  "solid": false,
   "island": "any",
   "palettes": [
     "meadow",
@@ -19,6 +27,7 @@
     30,
     14
   ],
+  "span": 30,
   "footprintStuds": [
     3.5,
     7.5,
@@ -40,6 +49,12 @@
   "budget": 350,
   "overBudget": false,
   "voxelCount": 211,
+  "roles": [
+    "leaf",
+    "leaf.light",
+    "roof.light",
+    "trim"
+  ],
   "atlas": {
     "width": 256,
     "height": 128,
@@ -51,6 +66,8 @@
       "material": "SmoothPlastic",
       "textured": true,
       "tris": 234,
+      "transparency": 0.0,
+      "role": null,
       "size": [
         2.75,
         7.25,
@@ -61,34 +78,60 @@
         3.625,
         0.125
       ],
-      "transparency": 0.0,
       "colour": null
     }
   ],
+  "collision": [
+    {
+      "c": [
+        0.25,
+        6.5,
+        -0.25
+      ],
+      "s": [
+        2.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        -0.25,
+        6.5,
+        0.75
+      ],
+      "s": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    }
+  ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
   "geometryHash": "d3b946f82f702650",
+  "glbHash": "43ca6b2b70593191",
   "textureHash": {
     "meadow": "de23e234a2fd5ba4",
     "meadow_d": "4e3f778d6a8150d3",
     "candy": "4e603bb92c0bd0d4"
   },
+  "spec": {},
+  "sockets": null,
   "files": {
     "glb": "assets/kit/meshes/N_Flower_Spike_C.glb",
     "texture:meadow": "assets/kit/textures/N_Flower_Spike_C__meadow.png",
-    "preview:meadow": "assets/kit/previews/N_Flower_Spike_C__meadow.png",
     "texture:meadow_d": "assets/kit/textures/N_Flower_Spike_C__meadow_d.png",
-    "preview:meadow_d": "assets/kit/previews/N_Flower_Spike_C__meadow_d.png",
-    "texture:candy": "assets/kit/textures/N_Flower_Spike_C__candy.png",
-    "preview:candy": "assets/kit/previews/N_Flower_Spike_C__candy.png"
+    "texture:candy": "assets/kit/textures/N_Flower_Spike_C__candy.png"
   },
   "timings": {
     "build": 0.001,
     "mesh": 0.002,
-    "bake": 0.033,
-    "render": 0.373
+    "bake": 0.05,
+    "render": 0.0
   },
   "roblox": {
     "model": null,
     "textures": {}
-  },
-  "spec": {}
+  }
 }

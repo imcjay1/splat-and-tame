@@ -13,6 +13,8 @@
   "uniqueWhenTrisRatio": null,
   "bakeLayoutPalettes": true,
   "maxCollisionBoxes": 12,
+  "collisionBoxLimits": {"T_Massif_": 24},
+  "noCollisionPrefixes": ["T_Underside_"],
   "spanMin": 16,
   "spanMax": 80,
   "budgets": {

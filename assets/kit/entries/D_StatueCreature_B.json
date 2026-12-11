@@ -1,13 +1,21 @@
 {
   "name": "D_StatueCreature_B",
-  "def": "tools/voxel/defs/D_StatueCreature.py",
+  "kitId": "D_StatueCreature_B",
+  "def": "tools/voxel/defs/decor/D_StatueCreature.py",
   "variant": "B",
+  "group": "decor",
   "category": "prop",
+  "example": false,
+  "tier": "S",
+  "texture": "shared",
+  "textureReason": "default",
+  "sharedTris": 1088,
   "tags": [
     "decor",
     "statue",
     "solid"
   ],
+  "solid": true,
   "island": "any",
   "palettes": [
     "meadow_a",
@@ -22,6 +30,7 @@
     26,
     14
   ],
+  "span": 26,
   "footprintStuds": [
     7.0,
     13.0,
@@ -39,13 +48,21 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 692,
+  "tris": 1088,
   "budget": 2000,
   "overBudget": false,
   "voxelCount": 1292,
+  "roles": [
+    "gold",
+    "ink",
+    "leaf",
+    "stone",
+    "stone.light",
+    "stone.shade"
+  ],
   "atlas": {
-    "width": 256,
-    "height": 256,
+    "width": 1024,
+    "height": 1024,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -53,7 +70,9 @@
       "name": "D_StatueCreature_B",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 692,
+      "tris": 1088,
+      "transparency": 0.0,
+      "role": null,
       "size": [
         6.0,
         12.0,
@@ -64,36 +83,98 @@
         6.0,
         0.0
       ],
-      "transparency": 0.0,
       "colour": null
     }
   ],
-  "geometryHash": "2d1de482e1fa3069",
-  "textureHash": {
-    "meadow_a": "aec33aee91bc6584",
-    "candy_a": "c0adcc2104199411",
-    "crystal_a": "f0ba4df956fa2b69",
-    "storm_a": "42916fa9be0f7853",
-    "hub": "b6f808e6ad2b7f9b"
-  },
+  "collision": [
+    {
+      "c": [
+        -0.5,
+        1.0,
+        0.5
+      ],
+      "s": [
+        6.0,
+        2.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        0.5,
+        1.0,
+        -2.5
+      ],
+      "s": [
+        4.0,
+        2.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        0.5,
+        6.0,
+        -0.5
+      ],
+      "s": [
+        4.0,
+        8.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        -0.5,
+        5.0,
+        1.5
+      ],
+      "s": [
+        2.0,
+        6.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        -2.5,
+        5.0,
+        -0.5
+      ],
+      "s": [
+        2.0,
+        2.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        1.5,
+        6.0,
+        1.5
+      ],
+      "s": [
+        2.0,
+        4.0,
+        2.0
+      ]
+    }
+  ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
+  "geometryHash": "6315d9fd909d61ac",
+  "glbHash": "6fc8673a81e37385",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/D_StatueCreature_B.glb",
-    "texture:meadow_a": "assets/kit/textures/D_StatueCreature_B__meadow_a.png",
-    "preview:meadow_a": "assets/kit/previews/D_StatueCreature_B__meadow_a.png",
-    "texture:candy_a": "assets/kit/textures/D_StatueCreature_B__candy_a.png",
-    "preview:candy_a": "assets/kit/previews/D_StatueCreature_B__candy_a.png",
-    "texture:crystal_a": "assets/kit/textures/D_StatueCreature_B__crystal_a.png",
-    "preview:crystal_a": "assets/kit/previews/D_StatueCreature_B__crystal_a.png",
-    "texture:storm_a": "assets/kit/textures/D_StatueCreature_B__storm_a.png",
-    "preview:storm_a": "assets/kit/previews/D_StatueCreature_B__storm_a.png",
-    "texture:hub": "assets/kit/textures/D_StatueCreature_B__hub.png",
-    "preview:hub": "assets/kit/previews/D_StatueCreature_B__hub.png"
+    "glb": "assets/kit/meshes/D_StatueCreature_B.glb"
   },
   "timings": {
-    "build": 0.002,
-    "mesh": 0.014,
-    "bake": 0.459,
-    "render": 2.883
+    "build": 0.001,
+    "mesh": 0.001,
+    "bake": 0.0,
+    "render": 0.0
   },
   "roblox": {
     "model": null,

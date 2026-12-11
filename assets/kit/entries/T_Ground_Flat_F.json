@@ -7,7 +7,9 @@
   "category": "tile",
   "example": false,
   "tier": "S",
-  "texture": "unique",
+  "texture": "shared",
+  "textureReason": "default",
+  "sharedTris": 404,
   "tags": [
     "terrain",
     "ground",
@@ -20,7 +22,10 @@
     "meadow",
     "candy",
     "crystal",
-    "storm"
+    "storm",
+    "candy_a",
+    "candy_db",
+    "candy_e"
   ],
   "voxelSize": 0.5,
   "voxels": [
@@ -51,7 +56,7 @@
     "+z",
     "-z"
   ],
-  "tris": 240,
+  "tris": 404,
   "budget": 500,
   "overBudget": false,
   "voxelCount": 8361,
@@ -65,8 +70,8 @@
     "soil.shade"
   ],
   "atlas": {
-    "width": 256,
-    "height": 256,
+    "width": 1024,
+    "height": 1024,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -74,7 +79,7 @@
       "name": "T_Ground_Flat_F",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 240,
+      "tris": 404,
       "transparency": 0.0,
       "role": null,
       "size": [
@@ -104,28 +109,21 @@
       ]
     }
   ],
-  "geometryHash": "acba5efeace7da1f",
-  "glbHash": "09d425f5a6d9481b",
-  "textureHash": {
-    "meadow": "ccea0789c2ad6c19",
-    "candy": "60383131f386eb01",
-    "crystal": "ec22bd61f4609aeb",
-    "storm": "6af4ec835611311d"
-  },
+  "collisionMode": "kit",
+  "collisionLimit": 12,
+  "geometryHash": "fc30819481ccf686",
+  "glbHash": "05b0e4c5ab8be3af",
+  "textureHash": {},
   "spec": {},
   "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/T_Ground_Flat_F.glb",
-    "texture:meadow": "assets/kit/textures/T_Ground_Flat_F__meadow.png",
-    "texture:candy": "assets/kit/textures/T_Ground_Flat_F__candy.png",
-    "texture:crystal": "assets/kit/textures/T_Ground_Flat_F__crystal.png",
-    "texture:storm": "assets/kit/textures/T_Ground_Flat_F__storm.png"
+    "glb": "assets/kit/meshes/T_Ground_Flat_F.glb"
   },
   "timings": {
     "build": 0.002,
     "mesh": 0.002,
-    "bake": 0.179,
-    "render": 0.223
+    "bake": 0.0,
+    "render": 0.002
   },
   "roblox": {
     "model": null,

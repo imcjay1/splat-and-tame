@@ -8,6 +8,8 @@
   "example": false,
   "tier": "S",
   "texture": "unique",
+  "textureReason": "over budget with the area atlas",
+  "sharedTris": 502,
   "tags": [
     "terrain",
     "rim",
@@ -19,7 +21,17 @@
     "meadow",
     "candy",
     "crystal",
-    "storm"
+    "storm",
+    "crystal_a",
+    "crystal_ab",
+    "crystal_b",
+    "crystal_bb",
+    "crystal_c",
+    "crystal_cb",
+    "crystal_d",
+    "crystal_db",
+    "crystal_e",
+    "crystal_eb"
   ],
   "voxelSize": 0.5,
   "voxels": [
@@ -100,13 +112,25 @@
       ]
     }
   ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
   "geometryHash": "6bd5ec80007d0ba4",
   "glbHash": "5dd995fa3614704e",
   "textureHash": {
     "meadow": "cfa4cbe087ea09da",
     "candy": "fe5c32a85b46907b",
     "crystal": "59936347b00b4fd1",
-    "storm": "a87ee6b8c0aae920"
+    "storm": "a87ee6b8c0aae920",
+    "crystal_a": "a1a9d989be806e71",
+    "crystal_ab": "a365dcec226d9433",
+    "crystal_b": "f5e56e7107574a8f",
+    "crystal_bb": "c0bb1e32c2384903",
+    "crystal_c": "f017efd11c3d0ea1",
+    "crystal_cb": "275bd7172ecfd2f2",
+    "crystal_d": "c4d4c4b85be9d72a",
+    "crystal_db": "8051d6213c7c7a56",
+    "crystal_e": "2ffbcca5e861b6fd",
+    "crystal_eb": "423b1ae3798c8c63"
   },
   "spec": {},
   "sockets": null,
@@ -115,13 +139,23 @@
     "texture:meadow": "assets/kit/textures/T_Rim_Parapet_16_C__meadow.png",
     "texture:candy": "assets/kit/textures/T_Rim_Parapet_16_C__candy.png",
     "texture:crystal": "assets/kit/textures/T_Rim_Parapet_16_C__crystal.png",
-    "texture:storm": "assets/kit/textures/T_Rim_Parapet_16_C__storm.png"
+    "texture:storm": "assets/kit/textures/T_Rim_Parapet_16_C__storm.png",
+    "texture:crystal_a": "assets/kit/textures/T_Rim_Parapet_16_C__crystal_a.png",
+    "texture:crystal_ab": "assets/kit/textures/T_Rim_Parapet_16_C__crystal_ab.png",
+    "texture:crystal_b": "assets/kit/textures/T_Rim_Parapet_16_C__crystal_b.png",
+    "texture:crystal_bb": "assets/kit/textures/T_Rim_Parapet_16_C__crystal_bb.png",
+    "texture:crystal_c": "assets/kit/textures/T_Rim_Parapet_16_C__crystal_c.png",
+    "texture:crystal_cb": "assets/kit/textures/T_Rim_Parapet_16_C__crystal_cb.png",
+    "texture:crystal_d": "assets/kit/textures/T_Rim_Parapet_16_C__crystal_d.png",
+    "texture:crystal_db": "assets/kit/textures/T_Rim_Parapet_16_C__crystal_db.png",
+    "texture:crystal_e": "assets/kit/textures/T_Rim_Parapet_16_C__crystal_e.png",
+    "texture:crystal_eb": "assets/kit/textures/T_Rim_Parapet_16_C__crystal_eb.png"
   },
   "timings": {
     "build": 0.001,
-    "mesh": 0.0,
-    "bake": 0.023,
-    "render": 0.032
+    "mesh": 0.001,
+    "bake": 0.016,
+    "render": 0.021
   },
   "roblox": {
     "model": null,

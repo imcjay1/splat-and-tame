@@ -1,14 +1,22 @@
 {
   "name": "C_LemonadeFountain_A",
+  "kitId": "C_LemonadeFountain_A",
   "def": "tools/voxel/defs/candy/LemonadeFountain.py",
   "variant": "A",
+  "group": "candy",
   "category": "building",
+  "example": false,
+  "tier": "S",
+  "texture": "shared",
+  "textureReason": "default",
+  "sharedTris": 5120,
   "tags": [
     "candy",
     "setpiece",
     "fountain",
     "solid"
   ],
+  "solid": true,
   "island": "candy",
   "palettes": [
     "candy_a",
@@ -28,6 +36,7 @@
     58,
     38
   ],
+  "span": 58,
   "footprintStuds": [
     19.0,
     29.0,
@@ -45,13 +54,25 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 3486,
+  "tris": 5120,
   "budget": 6000,
   "overBudget": false,
   "voxelCount": 10082,
+  "roles": [
+    "cloth.shade",
+    "cloth.shade.light",
+    "cloth.shade.shade",
+    "jelly",
+    "leaf",
+    "leaf.light",
+    "roof",
+    "roof.light",
+    "trim",
+    "trim.light"
+  ],
   "atlas": {
-    "width": 512,
-    "height": 512,
+    "width": 1024,
+    "height": 1024,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -59,7 +80,9 @@
       "name": "C_LemonadeFountain_A",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 3110,
+      "tris": 4684,
+      "transparency": 0.0,
+      "role": null,
       "size": [
         18.0,
         26.0,
@@ -70,14 +93,15 @@
         13.0,
         0.0
       ],
-      "transparency": 0.0,
       "colour": null
     },
     {
       "name": "C_LemonadeFountain_A_Jelly",
       "material": "Glass",
-      "textured": false,
-      "tris": 376,
+      "textured": true,
+      "tris": 436,
+      "transparency": 0.25,
+      "role": "jelly",
       "size": [
         16.5,
         12.0,
@@ -88,62 +112,158 @@
         9.5,
         0.25
       ],
-      "transparency": 0.25,
-      "colour": {
-        "candy_a": "#FF6F9C",
-        "candy_ab": "#FF6F9C",
-        "candy_b": "#FF6F9C",
-        "candy_bb": "#FF6F9C",
-        "candy_c": "#FF6F9C",
-        "candy_cb": "#FF6F9C",
-        "candy_d": "#FF6F9C",
-        "candy_db": "#FF6F9C",
-        "candy_e": "#FF6F9C",
-        "candy_eb": "#FF6F9C"
-      }
+      "colour": null
     }
   ],
-  "geometryHash": "e4be56d08e2bb7e5",
-  "textureHash": {
-    "candy_a": "fcc7a9788efa64a7",
-    "candy_ab": "bc358a36fc779df2",
-    "candy_b": "4e7df72fdf6f1396",
-    "candy_bb": "89d56a0e5ef1ee96",
-    "candy_c": "e475140047f42d81",
-    "candy_cb": "fcb6fabe53ef7446",
-    "candy_d": "936fb8cc6d918279",
-    "candy_db": "e2a81bcdcc1544f1",
-    "candy_e": "73631208b07e8950",
-    "candy_eb": "67217f91fb2215ce"
-  },
+  "collision": [
+    {
+      "c": [
+        -1.5,
+        2.0,
+        -1.5
+      ],
+      "s": [
+        16.0,
+        4.0,
+        8.0
+      ]
+    },
+    {
+      "c": [
+        -1.5,
+        2.0,
+        -7.5
+      ],
+      "s": [
+        8.0,
+        4.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        0.5,
+        2.0,
+        4.5
+      ],
+      "s": [
+        12.0,
+        4.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        0.5,
+        2.0,
+        8.0
+      ],
+      "s": [
+        4.0,
+        4.0,
+        3.0
+      ]
+    },
+    {
+      "c": [
+        8.0,
+        2.0,
+        0.5
+      ],
+      "s": [
+        3.0,
+        4.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        0.5,
+        10.0,
+        0.5
+      ],
+      "s": [
+        4.0,
+        12.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        -3.5,
+        14.0,
+        0.5
+      ],
+      "s": [
+        4.0,
+        4.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        0.5,
+        14.0,
+        -3.5
+      ],
+      "s": [
+        4.0,
+        4.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        0.5,
+        14.0,
+        4.5
+      ],
+      "s": [
+        4.0,
+        4.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        4.5,
+        14.0,
+        0.5
+      ],
+      "s": [
+        4.0,
+        4.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        0.5,
+        22.0,
+        0.5
+      ],
+      "s": [
+        4.0,
+        4.0,
+        4.0
+      ]
+    }
+  ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
+  "geometryHash": "30f697b6cba4b71e",
+  "glbHash": "147b5b434231effa",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/C_LemonadeFountain_A.glb",
-    "texture:candy_a": "assets/kit/textures/C_LemonadeFountain_A__candy_a.png",
-    "preview:candy_a": "assets/kit/previews/C_LemonadeFountain_A__candy_a.png",
-    "texture:candy_ab": "assets/kit/textures/C_LemonadeFountain_A__candy_ab.png",
-    "preview:candy_ab": "assets/kit/previews/C_LemonadeFountain_A__candy_ab.png",
-    "texture:candy_b": "assets/kit/textures/C_LemonadeFountain_A__candy_b.png",
-    "preview:candy_b": "assets/kit/previews/C_LemonadeFountain_A__candy_b.png",
-    "texture:candy_bb": "assets/kit/textures/C_LemonadeFountain_A__candy_bb.png",
-    "preview:candy_bb": "assets/kit/previews/C_LemonadeFountain_A__candy_bb.png",
-    "texture:candy_c": "assets/kit/textures/C_LemonadeFountain_A__candy_c.png",
-    "preview:candy_c": "assets/kit/previews/C_LemonadeFountain_A__candy_c.png",
-    "texture:candy_cb": "assets/kit/textures/C_LemonadeFountain_A__candy_cb.png",
-    "preview:candy_cb": "assets/kit/previews/C_LemonadeFountain_A__candy_cb.png",
-    "texture:candy_d": "assets/kit/textures/C_LemonadeFountain_A__candy_d.png",
-    "preview:candy_d": "assets/kit/previews/C_LemonadeFountain_A__candy_d.png",
-    "texture:candy_db": "assets/kit/textures/C_LemonadeFountain_A__candy_db.png",
-    "preview:candy_db": "assets/kit/previews/C_LemonadeFountain_A__candy_db.png",
-    "texture:candy_e": "assets/kit/textures/C_LemonadeFountain_A__candy_e.png",
-    "preview:candy_e": "assets/kit/previews/C_LemonadeFountain_A__candy_e.png",
-    "texture:candy_eb": "assets/kit/textures/C_LemonadeFountain_A__candy_eb.png",
-    "preview:candy_eb": "assets/kit/previews/C_LemonadeFountain_A__candy_eb.png"
+    "glb": "assets/kit/meshes/C_LemonadeFountain_A.glb"
   },
   "timings": {
-    "build": 0.052,
-    "mesh": 0.066,
-    "bake": 2.88,
-    "render": 9.633
+    "build": 0.016,
+    "mesh": 0.029,
+    "bake": 0.0,
+    "render": 0.0
   },
   "roblox": {
     "model": null,

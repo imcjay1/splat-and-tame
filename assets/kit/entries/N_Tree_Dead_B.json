@@ -1,18 +1,28 @@
 {
   "name": "N_Tree_Dead_B",
+  "kitId": "N_Tree_Dead_B",
   "def": "tools/voxel/defs/nature/N_Tree_Dead.py",
   "variant": "B",
+  "group": "nature",
   "category": "foliage",
+  "example": false,
+  "tier": "S",
+  "texture": "shared",
+  "textureReason": "default",
+  "sharedTris": 1256,
   "tags": [
     "tree",
     "solid"
   ],
+  "solid": true,
   "island": "any",
   "palettes": [
     "meadow",
     "meadow_d",
     "candy",
-    "storm"
+    "storm",
+    "storm_a",
+    "storm_b"
   ],
   "voxelSize": 0.5,
   "voxels": [
@@ -20,6 +30,7 @@
     44,
     24
   ],
+  "span": 44,
   "footprintStuds": [
     15.0,
     22.0,
@@ -37,13 +48,18 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 448,
+  "tris": 1256,
   "budget": 2500,
   "overBudget": false,
   "voxelCount": 1171,
+  "roles": [
+    "bark",
+    "bark.dark",
+    "bark.light"
+  ],
   "atlas": {
-    "width": 256,
-    "height": 256,
+    "width": 1024,
+    "height": 1024,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -51,7 +67,9 @@
       "name": "N_Tree_Dead_B",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 448,
+      "tris": 1256,
+      "transparency": 0.0,
+      "role": null,
       "size": [
         11.0,
         18.0,
@@ -62,37 +80,125 @@
         9.0,
         0.0
       ],
-      "transparency": 0.0,
       "colour": null
     }
   ],
-  "geometryHash": "c9852108840bd1c5",
-  "textureHash": {
-    "meadow": "7dff629e68103f15",
-    "meadow_d": "b9647aacdfa8c1ca",
-    "candy": "0fffa9c99aff2561",
-    "storm": "2c7008ef2d6ca9e9"
-  },
+  "collision": [
+    {
+      "c": [
+        -0.5,
+        1.0,
+        0.0
+      ],
+      "s": [
+        6.0,
+        2.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        0.5,
+        1.0,
+        -3.0
+      ],
+      "s": [
+        4.0,
+        2.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        0.5,
+        1.0,
+        3.0
+      ],
+      "s": [
+        4.0,
+        2.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        0.5,
+        3.0,
+        0.0
+      ],
+      "s": [
+        4.0,
+        2.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        0.5,
+        5.0,
+        1.0
+      ],
+      "s": [
+        4.0,
+        2.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        1.5,
+        6.0,
+        -1.0
+      ],
+      "s": [
+        2.0,
+        4.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        1.5,
+        7.0,
+        1.0
+      ],
+      "s": [
+        2.0,
+        2.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        3.5,
+        11.0,
+        0.0
+      ],
+      "s": [
+        2.0,
+        2.0,
+        4.0
+      ]
+    }
+  ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
+  "geometryHash": "a7b4b0a8a8ac78f7",
+  "glbHash": "9a865cfdf4f7fa9d",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/N_Tree_Dead_B.glb",
-    "texture:meadow": "assets/kit/textures/N_Tree_Dead_B__meadow.png",
-    "preview:meadow": "assets/kit/previews/N_Tree_Dead_B__meadow.png",
-    "texture:meadow_d": "assets/kit/textures/N_Tree_Dead_B__meadow_d.png",
-    "preview:meadow_d": "assets/kit/previews/N_Tree_Dead_B__meadow_d.png",
-    "texture:candy": "assets/kit/textures/N_Tree_Dead_B__candy.png",
-    "preview:candy": "assets/kit/previews/N_Tree_Dead_B__candy.png",
-    "texture:storm": "assets/kit/textures/N_Tree_Dead_B__storm.png",
-    "preview:storm": "assets/kit/previews/N_Tree_Dead_B__storm.png"
+    "glb": "assets/kit/meshes/N_Tree_Dead_B.glb"
   },
   "timings": {
-    "build": 0.012,
-    "mesh": 0.009,
-    "bake": 0.256,
-    "render": 1.466
+    "build": 0.003,
+    "mesh": 0.012,
+    "bake": 0.0,
+    "render": 0.0
   },
   "roblox": {
     "model": null,
     "textures": {}
-  },
-  "spec": {}
+  }
 }

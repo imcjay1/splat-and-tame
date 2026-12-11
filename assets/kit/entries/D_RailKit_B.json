@@ -1,14 +1,22 @@
 {
   "name": "D_RailKit_B",
-  "def": "tools/voxel/defs/D_RailKit.py",
+  "kitId": "D_RailKit_B",
+  "def": "tools/voxel/defs/decor/D_RailKit.py",
   "variant": "B",
+  "group": "decor",
   "category": "fence",
+  "example": false,
+  "tier": "S",
+  "texture": "shared",
+  "textureReason": "default",
+  "sharedTris": 20,
   "tags": [
     "decor",
     "rail",
     "bridge",
     "boundary"
   ],
+  "solid": false,
   "island": "any",
   "palettes": [
     "meadow_a",
@@ -23,6 +31,7 @@
     14,
     4
   ],
+  "span": 14,
   "footprintStuds": [
     2.0,
     7.0,
@@ -40,13 +49,17 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 12,
+  "tris": 20,
   "budget": 800,
   "overBudget": false,
   "voxelCount": 224,
+  "roles": [
+    "bark",
+    "bark.light"
+  ],
   "atlas": {
-    "width": 128,
-    "height": 128,
+    "width": 1024,
+    "height": 1024,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -54,7 +67,9 @@
       "name": "D_RailKit_B",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 12,
+      "tris": 20,
+      "transparency": 0.0,
+      "role": null,
       "size": [
         2.0,
         7.0,
@@ -65,36 +80,38 @@
         3.5,
         0.0
       ],
-      "transparency": 0.0,
       "colour": null
     }
   ],
-  "geometryHash": "495271e4732ef145",
-  "textureHash": {
-    "meadow_a": "98aef46e8618dd6d",
-    "candy_a": "8fdb37179be1dcdb",
-    "crystal_a": "a10eb2bf3c8193b1",
-    "storm_a": "68997f39fe0890d3",
-    "hub": "98aef46e8618dd6d"
-  },
+  "collision": [
+    {
+      "c": [
+        0.0,
+        3.5,
+        0.0
+      ],
+      "s": [
+        2.0,
+        7.0,
+        2.0
+      ]
+    }
+  ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
+  "geometryHash": "0af777134ef8d480",
+  "glbHash": "dd10d2a82d44c859",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/D_RailKit_B.glb",
-    "texture:meadow_a": "assets/kit/textures/D_RailKit_B__meadow_a.png",
-    "preview:meadow_a": "assets/kit/previews/D_RailKit_B__meadow_a.png",
-    "texture:candy_a": "assets/kit/textures/D_RailKit_B__candy_a.png",
-    "preview:candy_a": "assets/kit/previews/D_RailKit_B__candy_a.png",
-    "texture:crystal_a": "assets/kit/textures/D_RailKit_B__crystal_a.png",
-    "preview:crystal_a": "assets/kit/previews/D_RailKit_B__crystal_a.png",
-    "texture:storm_a": "assets/kit/textures/D_RailKit_B__storm_a.png",
-    "preview:storm_a": "assets/kit/previews/D_RailKit_B__storm_a.png",
-    "texture:hub": "assets/kit/textures/D_RailKit_B__hub.png",
-    "preview:hub": "assets/kit/previews/D_RailKit_B__hub.png"
+    "glb": "assets/kit/meshes/D_RailKit_B.glb"
   },
   "timings": {
-    "build": 0.001,
+    "build": 0.0,
     "mesh": 0.001,
-    "bake": 0.035,
-    "render": 0.894
+    "bake": 0.0,
+    "render": 0.0
   },
   "roblox": {
     "model": null,

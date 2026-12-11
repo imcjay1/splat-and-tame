@@ -1,12 +1,20 @@
 {
   "name": "N_Fern_B",
+  "kitId": "N_Fern_B",
   "def": "tools/voxel/defs/nature/N_Fern.py",
   "variant": "B",
+  "group": "nature",
   "category": "foliage",
+  "example": false,
+  "tier": "F",
+  "texture": "unique",
+  "textureReason": "over budget with the area atlas",
+  "sharedTris": 1824,
   "tags": [
     "plant",
     "decor"
   ],
+  "solid": false,
   "island": "any",
   "palettes": [
     "meadow",
@@ -19,6 +27,7 @@
     16,
     20
   ],
+  "span": 20,
   "footprintStuds": [
     5.0,
     4.0,
@@ -40,6 +49,11 @@
   "budget": 1800,
   "overBudget": false,
   "voxelCount": 351,
+  "roles": [
+    "leaf",
+    "leaf.light",
+    "leaf.shade"
+  ],
   "atlas": {
     "width": 256,
     "height": 256,
@@ -51,6 +65,8 @@
       "material": "SmoothPlastic",
       "textured": true,
       "tris": 1184,
+      "transparency": 0.0,
+      "role": null,
       "size": [
         3.25,
         3.75,
@@ -61,34 +77,72 @@
         1.875,
         0.125
       ],
-      "transparency": 0.0,
       "colour": null
     }
   ],
+  "collision": [
+    {
+      "c": [
+        0.0,
+        1.5,
+        0.0
+      ],
+      "s": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        2.5,
+        1.0
+      ],
+      "s": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        1.0,
+        2.5,
+        0.0
+      ],
+      "s": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    }
+  ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
   "geometryHash": "98cd3b67e1172d2b",
+  "glbHash": "1c8266ab4654adbc",
   "textureHash": {
     "meadow": "2464efea330dc0a4",
     "meadow_d": "2cbc7b3207359185",
     "candy": "9bc774617166d714"
   },
+  "spec": {},
+  "sockets": null,
   "files": {
     "glb": "assets/kit/meshes/N_Fern_B.glb",
     "texture:meadow": "assets/kit/textures/N_Fern_B__meadow.png",
-    "preview:meadow": "assets/kit/previews/N_Fern_B__meadow.png",
     "texture:meadow_d": "assets/kit/textures/N_Fern_B__meadow_d.png",
-    "preview:meadow_d": "assets/kit/previews/N_Fern_B__meadow_d.png",
-    "texture:candy": "assets/kit/textures/N_Fern_B__candy.png",
-    "preview:candy": "assets/kit/previews/N_Fern_B__candy.png"
+    "texture:candy": "assets/kit/textures/N_Fern_B__candy.png"
   },
   "timings": {
     "build": 0.001,
-    "mesh": 0.014,
-    "bake": 0.343,
-    "render": 2.731
+    "mesh": 0.007,
+    "bake": 0.158,
+    "render": 0.0
   },
   "roblox": {
     "model": null,
     "textures": {}
-  },
-  "spec": {}
+  }
 }

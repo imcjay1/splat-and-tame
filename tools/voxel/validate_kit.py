@@ -159,10 +159,14 @@ def check_piece(e: dict, deep: bool = True) -> tuple[list[str], list[str]]:
     cols = e.get("collision")
     if cols is None:
         warns.append("no collision boxes in the entry (built by an older build.py)")
+    elif e.get("collisionMode", "kit") != "kit":
+        if cols:
+            fails.append(f"collisionMode {e['collisionMode']} but the entry has {len(cols)} boxes: rebuild")
     elif e.get("solid") and not cols:
         fails.append("solid piece has no collision boxes")
-    elif len(cols) > kit.CONFIG["maxCollisionBoxes"] and "walkable" not in e.get("tags", []):
-        fails.append(f"{len(cols)} collision boxes > {kit.CONFIG['maxCollisionBoxes']}")
+    elif len(cols) > e.get("collisionLimit", kit.CONFIG["maxCollisionBoxes"]) and "walkable" not in e.get("tags", []):
+        fails.append(f"{len(cols)} collision boxes > {e.get('collisionLimit', kit.CONFIG['maxCollisionBoxes'])} "
+                     "(META max_col_boxes, or collision 'layout' / 'none')")
 
     g = glb.read(gpath)
     allpos = np.concatenate([mm["positions"] for mm in g["meshes"]])

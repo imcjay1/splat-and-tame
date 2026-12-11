@@ -1,13 +1,21 @@
 {
   "name": "C_LicoriceFence_Post_B",
+  "kitId": "C_LicoriceFence_Post_B",
   "def": "tools/voxel/defs/candy/LicoriceFence.py",
   "variant": "Post_B",
+  "group": "candy",
   "category": "fence",
+  "example": false,
+  "tier": "S",
+  "texture": "shared",
+  "textureReason": "default",
+  "sharedTris": 378,
   "tags": [
     "candy",
     "fence",
     "boundary"
   ],
+  "solid": false,
   "island": "candy",
   "palettes": [
     "candy_a",
@@ -27,6 +35,7 @@
     20,
     6
   ],
+  "span": 20,
   "footprintStuds": [
     3.0,
     10.0,
@@ -44,13 +53,19 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 80,
+  "tris": 378,
   "budget": 800,
   "overBudget": false,
   "voxelCount": 364,
+  "roles": [
+    "ink",
+    "ink.light",
+    "leaf",
+    "leaf.light"
+  ],
   "atlas": {
-    "width": 128,
-    "height": 128,
+    "width": 1024,
+    "height": 1024,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -58,7 +73,9 @@
       "name": "C_LicoriceFence_Post_B",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 80,
+      "tris": 378,
+      "transparency": 0.0,
+      "role": null,
       "size": [
         3.0,
         10.0,
@@ -69,51 +86,62 @@
         5.0,
         0.0
       ],
-      "transparency": 0.0,
       "colour": null
     }
   ],
-  "geometryHash": "218033e4376b8dad",
-  "textureHash": {
-    "candy_a": "d2ed26d5c2fee0b8",
-    "candy_ab": "af5f29f05f158795",
-    "candy_b": "561d1a08e894a68f",
-    "candy_bb": "c16c68621ca8d95b",
-    "candy_c": "6e9aeb2276c426e7",
-    "candy_cb": "573d9938a99b8063",
-    "candy_d": "1bd9234a40355f03",
-    "candy_db": "b88c542e37b5a350",
-    "candy_e": "e495ce19137367cc",
-    "candy_eb": "ded87f1f16480e3f"
-  },
+  "collision": [
+    {
+      "c": [
+        0.0,
+        5.0,
+        0.0
+      ],
+      "s": [
+        3.0,
+        10.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        5.0,
+        -1.0
+      ],
+      "s": [
+        1.0,
+        10.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        5.0,
+        1.0
+      ],
+      "s": [
+        1.0,
+        10.0,
+        1.0
+      ]
+    }
+  ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
+  "geometryHash": "112f0ca69e7419c3",
+  "glbHash": "24f4a4e628533ee8",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/C_LicoriceFence_Post_B.glb",
-    "texture:candy_a": "assets/kit/textures/C_LicoriceFence_Post_B__candy_a.png",
-    "preview:candy_a": "assets/kit/previews/C_LicoriceFence_Post_B__candy_a.png",
-    "texture:candy_ab": "assets/kit/textures/C_LicoriceFence_Post_B__candy_ab.png",
-    "preview:candy_ab": "assets/kit/previews/C_LicoriceFence_Post_B__candy_ab.png",
-    "texture:candy_b": "assets/kit/textures/C_LicoriceFence_Post_B__candy_b.png",
-    "preview:candy_b": "assets/kit/previews/C_LicoriceFence_Post_B__candy_b.png",
-    "texture:candy_bb": "assets/kit/textures/C_LicoriceFence_Post_B__candy_bb.png",
-    "preview:candy_bb": "assets/kit/previews/C_LicoriceFence_Post_B__candy_bb.png",
-    "texture:candy_c": "assets/kit/textures/C_LicoriceFence_Post_B__candy_c.png",
-    "preview:candy_c": "assets/kit/previews/C_LicoriceFence_Post_B__candy_c.png",
-    "texture:candy_cb": "assets/kit/textures/C_LicoriceFence_Post_B__candy_cb.png",
-    "preview:candy_cb": "assets/kit/previews/C_LicoriceFence_Post_B__candy_cb.png",
-    "texture:candy_d": "assets/kit/textures/C_LicoriceFence_Post_B__candy_d.png",
-    "preview:candy_d": "assets/kit/previews/C_LicoriceFence_Post_B__candy_d.png",
-    "texture:candy_db": "assets/kit/textures/C_LicoriceFence_Post_B__candy_db.png",
-    "preview:candy_db": "assets/kit/previews/C_LicoriceFence_Post_B__candy_db.png",
-    "texture:candy_e": "assets/kit/textures/C_LicoriceFence_Post_B__candy_e.png",
-    "preview:candy_e": "assets/kit/previews/C_LicoriceFence_Post_B__candy_e.png",
-    "texture:candy_eb": "assets/kit/textures/C_LicoriceFence_Post_B__candy_eb.png",
-    "preview:candy_eb": "assets/kit/previews/C_LicoriceFence_Post_B__candy_eb.png"
+    "glb": "assets/kit/meshes/C_LicoriceFence_Post_B.glb"
   },
   "timings": {
     "build": 0.001,
     "mesh": 0.001,
-    "bake": 0.074,
-    "render": 2.534
+    "bake": 0.0,
+    "render": 0.0
   },
   "roblox": {
     "model": null,

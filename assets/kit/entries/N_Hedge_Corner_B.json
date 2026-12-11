@@ -1,12 +1,20 @@
 {
   "name": "N_Hedge_Corner_B",
+  "kitId": "N_Hedge_Corner_B",
   "def": "tools/voxel/defs/nature/N_Hedge_Corner.py",
   "variant": "B",
+  "group": "nature",
   "category": "foliage",
+  "example": false,
+  "tier": "S",
+  "texture": "shared",
+  "textureReason": "default",
+  "sharedTris": 614,
   "tags": [
     "decor",
     "solid"
   ],
+  "solid": true,
   "island": "any",
   "palettes": [
     "meadow",
@@ -19,6 +27,7 @@
     18,
     16
   ],
+  "span": 18,
   "footprintStuds": [
     8.0,
     9.0,
@@ -36,13 +45,18 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 284,
+  "tris": 614,
   "budget": 1800,
   "overBudget": false,
   "voxelCount": 1403,
+  "roles": [
+    "leaf",
+    "leaf.light",
+    "leaf.shade"
+  ],
   "atlas": {
-    "width": 256,
-    "height": 128,
+    "width": 1024,
+    "height": 1024,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -50,7 +64,9 @@
       "name": "N_Hedge_Corner_B",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 284,
+      "tris": 614,
+      "transparency": 0.0,
+      "role": null,
       "size": [
         8.0,
         7.0,
@@ -61,34 +77,101 @@
         3.5,
         0.0
       ],
-      "transparency": 0.0,
       "colour": null
     }
   ],
-  "geometryHash": "d2d72f0432cfd15b",
-  "textureHash": {
-    "meadow": "58eb59abf029880d",
-    "meadow_d": "d3c109d54c663f64",
-    "candy": "095d75c7d62d749c"
-  },
+  "collision": [
+    {
+      "c": [
+        0.0,
+        2.0,
+        -3.0
+      ],
+      "s": [
+        8.0,
+        4.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        -1.0,
+        2.0,
+        -1.0
+      ],
+      "s": [
+        6.0,
+        4.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        -2.0,
+        2.0,
+        1.0
+      ],
+      "s": [
+        4.0,
+        4.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        -3.0,
+        2.0,
+        3.0
+      ],
+      "s": [
+        2.0,
+        4.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        -2.0,
+        5.0,
+        -2.0
+      ],
+      "s": [
+        4.0,
+        2.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        -3.0,
+        7.0,
+        -3.0
+      ],
+      "s": [
+        2.0,
+        2.0,
+        2.0
+      ]
+    }
+  ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
+  "geometryHash": "c4cfce3b150fcf47",
+  "glbHash": "7ab5fb7a8836d9c4",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/N_Hedge_Corner_B.glb",
-    "texture:meadow": "assets/kit/textures/N_Hedge_Corner_B__meadow.png",
-    "preview:meadow": "assets/kit/previews/N_Hedge_Corner_B__meadow.png",
-    "texture:meadow_d": "assets/kit/textures/N_Hedge_Corner_B__meadow_d.png",
-    "preview:meadow_d": "assets/kit/previews/N_Hedge_Corner_B__meadow_d.png",
-    "texture:candy": "assets/kit/textures/N_Hedge_Corner_B__candy.png",
-    "preview:candy": "assets/kit/previews/N_Hedge_Corner_B__candy.png"
+    "glb": "assets/kit/meshes/N_Hedge_Corner_B.glb"
   },
   "timings": {
-    "build": 0.002,
-    "mesh": 0.013,
-    "bake": 0.121,
-    "render": 1.689
+    "build": 0.008,
+    "mesh": 0.001,
+    "bake": 0.0,
+    "render": 0.0
   },
   "roblox": {
     "model": null,
     "textures": {}
-  },
-  "spec": {}
+  }
 }

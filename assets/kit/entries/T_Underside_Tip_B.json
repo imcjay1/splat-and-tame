@@ -8,6 +8,8 @@
   "example": false,
   "tier": "S",
   "texture": "unique",
+  "textureReason": "over budget with the area atlas",
+  "sharedTris": 3588,
   "tags": [
     "terrain",
     "underside"
@@ -18,7 +20,8 @@
     "meadow",
     "candy",
     "crystal",
-    "storm"
+    "storm",
+    "storm_a"
   ],
   "voxelSize": 0.5,
   "voxels": [
@@ -83,159 +86,17 @@
       "colour": null
     }
   ],
-  "collision": [
-    {
-      "c": [
-        -2.0,
-        20.0,
-        2.0
-      ],
-      "s": [
-        4.0,
-        40.0,
-        4.0
-      ]
-    },
-    {
-      "c": [
-        -2.0,
-        22.0,
-        -2.0
-      ],
-      "s": [
-        4.0,
-        36.0,
-        4.0
-      ]
-    },
-    {
-      "c": [
-        2.0,
-        22.0,
-        2.0
-      ],
-      "s": [
-        4.0,
-        36.0,
-        4.0
-      ]
-    },
-    {
-      "c": [
-        2.0,
-        24.0,
-        -2.0
-      ],
-      "s": [
-        4.0,
-        32.0,
-        4.0
-      ]
-    },
-    {
-      "c": [
-        -6.0,
-        26.0,
-        0.0
-      ],
-      "s": [
-        4.0,
-        28.0,
-        8.0
-      ]
-    },
-    {
-      "c": [
-        0.0,
-        30.0,
-        -6.0
-      ],
-      "s": [
-        8.0,
-        20.0,
-        4.0
-      ]
-    },
-    {
-      "c": [
-        0.0,
-        30.0,
-        6.0
-      ],
-      "s": [
-        8.0,
-        20.0,
-        4.0
-      ]
-    },
-    {
-      "c": [
-        -6.0,
-        32.0,
-        6.0
-      ],
-      "s": [
-        4.0,
-        16.0,
-        4.0
-      ]
-    },
-    {
-      "c": [
-        6.0,
-        32.0,
-        0.0
-      ],
-      "s": [
-        4.0,
-        16.0,
-        8.0
-      ]
-    },
-    {
-      "c": [
-        -6.0,
-        34.0,
-        -6.0
-      ],
-      "s": [
-        4.0,
-        12.0,
-        4.0
-      ]
-    },
-    {
-      "c": [
-        6.0,
-        34.0,
-        6.0
-      ],
-      "s": [
-        4.0,
-        12.0,
-        4.0
-      ]
-    },
-    {
-      "c": [
-        6.0,
-        36.0,
-        -6.0
-      ],
-      "s": [
-        4.0,
-        8.0,
-        4.0
-      ]
-    }
-  ],
+  "collision": [],
+  "collisionMode": "none",
+  "collisionLimit": 12,
   "geometryHash": "9da880c4a9e66f8d",
   "glbHash": "9df1a9a42d6c6b30",
   "textureHash": {
     "meadow": "4a5d9e556bed1bbd",
     "candy": "b23fa95d4db54713",
     "crystal": "e2397c84aeff19a2",
-    "storm": "f59a813cbfb2558f"
+    "storm": "f59a813cbfb2558f",
+    "storm_a": "94c5363fc998ab75"
   },
   "spec": {},
   "sockets": null,
@@ -244,12 +105,13 @@
     "texture:meadow": "assets/kit/textures/T_Underside_Tip_B__meadow.png",
     "texture:candy": "assets/kit/textures/T_Underside_Tip_B__candy.png",
     "texture:crystal": "assets/kit/textures/T_Underside_Tip_B__crystal.png",
-    "texture:storm": "assets/kit/textures/T_Underside_Tip_B__storm.png"
+    "texture:storm": "assets/kit/textures/T_Underside_Tip_B__storm.png",
+    "texture:storm_a": "assets/kit/textures/T_Underside_Tip_B__storm_a.png"
   },
   "timings": {
-    "build": 0.012,
-    "mesh": 0.021,
-    "bake": 0.325,
+    "build": 0.027,
+    "mesh": 0.059,
+    "bake": 0.728,
     "render": 0.0
   },
   "roblox": {

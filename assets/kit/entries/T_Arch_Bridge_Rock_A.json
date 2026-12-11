@@ -7,7 +7,9 @@
   "category": "bridge",
   "example": false,
   "tier": "S",
-  "texture": "unique",
+  "texture": "shared",
+  "textureReason": "default",
+  "sharedTris": 2340,
   "tags": [
     "terrain",
     "bridge",
@@ -46,7 +48,7 @@
   ],
   "groundY": 12.0,
   "closedSides": [],
-  "tris": 380,
+  "tris": 2340,
   "budget": 2500,
   "overBudget": false,
   "voxelCount": 14200,
@@ -62,8 +64,8 @@
     "stone.light"
   ],
   "atlas": {
-    "width": 512,
-    "height": 512,
+    "width": 1024,
+    "height": 1024,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -71,7 +73,7 @@
       "name": "T_Arch_Bridge_Rock_A",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 380,
+      "tris": 2340,
       "transparency": 0.0,
       "role": null,
       "size": [
@@ -101,27 +103,20 @@
       ]
     }
   ],
-  "geometryHash": "0acf87e1bdb9c1bb",
-  "glbHash": "e1e9f73007e82bec",
-  "textureHash": {
-    "meadow": "293ec6109bb46f6b",
-    "candy": "4ae58cdb0bf8569a",
-    "crystal": "d9d9343fbae2a663",
-    "storm": "35815b9b11087bb5"
-  },
+  "collisionMode": "kit",
+  "collisionLimit": 12,
+  "geometryHash": "40aa86d59da872cd",
+  "glbHash": "444a412e5a6c1892",
+  "textureHash": {},
   "spec": {},
   "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/T_Arch_Bridge_Rock_A.glb",
-    "texture:meadow": "assets/kit/textures/T_Arch_Bridge_Rock_A__meadow.png",
-    "texture:candy": "assets/kit/textures/T_Arch_Bridge_Rock_A__candy.png",
-    "texture:crystal": "assets/kit/textures/T_Arch_Bridge_Rock_A__crystal.png",
-    "texture:storm": "assets/kit/textures/T_Arch_Bridge_Rock_A__storm.png"
+    "glb": "assets/kit/meshes/T_Arch_Bridge_Rock_A.glb"
   },
   "timings": {
-    "build": 0.019,
-    "mesh": 0.015,
-    "bake": 0.423,
+    "build": 0.005,
+    "mesh": 0.003,
+    "bake": 0.0,
     "render": 0.0
   },
   "roblox": {

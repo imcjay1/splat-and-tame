@@ -8,6 +8,8 @@
   "example": false,
   "tier": "S",
   "texture": "unique",
+  "textureReason": "over budget with the area atlas",
+  "sharedTris": 1262,
   "tags": [
     "terrain",
     "cliff",
@@ -19,7 +21,18 @@
     "meadow",
     "candy",
     "crystal",
-    "storm"
+    "storm",
+    "candy_d",
+    "candy_db",
+    "candy_e",
+    "candy_eb",
+    "storm_ab",
+    "storm_bb",
+    "storm_c",
+    "storm_cb",
+    "storm_d",
+    "storm_db",
+    "storm_e"
   ],
   "voxelSize": 0.5,
   "voxels": [
@@ -177,13 +190,26 @@
       ]
     }
   ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
   "geometryHash": "fe844fe5c6e211cb",
   "glbHash": "156db534acb743c2",
   "textureHash": {
     "meadow": "d6ff5eade06c1cef",
     "candy": "82498cfe4ffd25a1",
     "crystal": "10aff115ad50c5d5",
-    "storm": "4ad760c8876a3b50"
+    "storm": "4ad760c8876a3b50",
+    "candy_d": "e2259412ed9443c0",
+    "candy_db": "6275f63ee5a304af",
+    "candy_e": "d94a3d20e9985eef",
+    "candy_eb": "400092925d89bb60",
+    "storm_ab": "db986cb3d1d22235",
+    "storm_bb": "e15483ec2cb6632d",
+    "storm_c": "b627648fb67e478d",
+    "storm_cb": "584ceb8cd236ac5f",
+    "storm_d": "47b8397f7b3759f3",
+    "storm_db": "75e5d3d7d1ecbdcd",
+    "storm_e": "4859416df3f69967"
   },
   "spec": {},
   "sockets": null,
@@ -192,13 +218,24 @@
     "texture:meadow": "assets/kit/textures/T_Cliff_Straight_H16_A__meadow.png",
     "texture:candy": "assets/kit/textures/T_Cliff_Straight_H16_A__candy.png",
     "texture:crystal": "assets/kit/textures/T_Cliff_Straight_H16_A__crystal.png",
-    "texture:storm": "assets/kit/textures/T_Cliff_Straight_H16_A__storm.png"
+    "texture:storm": "assets/kit/textures/T_Cliff_Straight_H16_A__storm.png",
+    "texture:candy_d": "assets/kit/textures/T_Cliff_Straight_H16_A__candy_d.png",
+    "texture:candy_db": "assets/kit/textures/T_Cliff_Straight_H16_A__candy_db.png",
+    "texture:candy_e": "assets/kit/textures/T_Cliff_Straight_H16_A__candy_e.png",
+    "texture:candy_eb": "assets/kit/textures/T_Cliff_Straight_H16_A__candy_eb.png",
+    "texture:storm_ab": "assets/kit/textures/T_Cliff_Straight_H16_A__storm_ab.png",
+    "texture:storm_bb": "assets/kit/textures/T_Cliff_Straight_H16_A__storm_bb.png",
+    "texture:storm_c": "assets/kit/textures/T_Cliff_Straight_H16_A__storm_c.png",
+    "texture:storm_cb": "assets/kit/textures/T_Cliff_Straight_H16_A__storm_cb.png",
+    "texture:storm_d": "assets/kit/textures/T_Cliff_Straight_H16_A__storm_d.png",
+    "texture:storm_db": "assets/kit/textures/T_Cliff_Straight_H16_A__storm_db.png",
+    "texture:storm_e": "assets/kit/textures/T_Cliff_Straight_H16_A__storm_e.png"
   },
   "timings": {
-    "build": 0.004,
-    "mesh": 0.006,
-    "bake": 0.081,
-    "render": 0.193
+    "build": 0.009,
+    "mesh": 0.008,
+    "bake": 0.253,
+    "render": 0.313
   },
   "roblox": {
     "model": null,

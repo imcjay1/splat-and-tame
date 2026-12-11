@@ -1,12 +1,20 @@
 {
   "name": "N_LilyPad_Cluster_B",
+  "kitId": "N_LilyPad_Cluster_B",
   "def": "tools/voxel/defs/nature/N_LilyPad_Cluster.py",
   "variant": "B",
+  "group": "nature",
   "category": "foliage",
+  "example": false,
+  "tier": "F",
+  "texture": "shared",
+  "textureReason": "default",
+  "sharedTris": 824,
   "tags": [
     "plant",
     "decor"
   ],
+  "solid": false,
   "island": "any",
   "palettes": [
     "meadow",
@@ -19,6 +27,7 @@
     8,
     32
   ],
+  "span": 32,
   "footprintStuds": [
     8.0,
     2.0,
@@ -36,13 +45,23 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 484,
+  "tris": 824,
   "budget": 1500,
   "overBudget": false,
   "voxelCount": 382,
+  "roles": [
+    "flower_a",
+    "flower_a.light",
+    "flower_b",
+    "flower_b.light",
+    "leaf",
+    "leaf.light",
+    "leaf.shade",
+    "trim"
+  ],
   "atlas": {
-    "width": 256,
-    "height": 128,
+    "width": 1024,
+    "height": 1024,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -50,7 +69,9 @@
       "name": "N_LilyPad_Cluster_B",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 484,
+      "tris": 824,
+      "transparency": 0.0,
+      "role": null,
       "size": [
         6.25,
         1.75,
@@ -61,34 +82,41 @@
         0.875,
         -0.125
       ],
-      "transparency": 0.0,
       "colour": null
     }
   ],
-  "geometryHash": "7c64ac514a90e8d3",
-  "textureHash": {
-    "meadow": "0f8a23efb355b002",
-    "meadow_d": "9491288188a0238b",
-    "candy": "feadce481fe611e6"
-  },
+  "collision": [
+    {
+      "c": [
+        1.5,
+        0.5,
+        -1.5
+      ],
+      "s": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    }
+  ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
+  "geometryHash": "55b4a71de4402b76",
+  "glbHash": "e508ce27896821cc",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/N_LilyPad_Cluster_B.glb",
-    "texture:meadow": "assets/kit/textures/N_LilyPad_Cluster_B__meadow.png",
-    "preview:meadow": "assets/kit/previews/N_LilyPad_Cluster_B__meadow.png",
-    "texture:meadow_d": "assets/kit/textures/N_LilyPad_Cluster_B__meadow_d.png",
-    "preview:meadow_d": "assets/kit/previews/N_LilyPad_Cluster_B__meadow_d.png",
-    "texture:candy": "assets/kit/textures/N_LilyPad_Cluster_B__candy.png",
-    "preview:candy": "assets/kit/previews/N_LilyPad_Cluster_B__candy.png"
+    "glb": "assets/kit/meshes/N_LilyPad_Cluster_B.glb"
   },
   "timings": {
     "build": 0.001,
-    "mesh": 0.002,
-    "bake": 0.214,
-    "render": 1.924
+    "mesh": 0.001,
+    "bake": 0.0,
+    "render": 0.0
   },
   "roblox": {
     "model": null,
     "textures": {}
-  },
-  "spec": {}
+  }
 }

@@ -1,13 +1,21 @@
 {
   "name": "H_Portal_Candy",
+  "kitId": "H_Portal_Candy",
   "def": "tools/voxel/defs/hub/H_Portal.py",
   "variant": "Candy",
+  "group": "hub",
   "category": "gate",
+  "example": false,
+  "tier": "S",
+  "texture": "unique",
+  "textureReason": "over budget with the area atlas",
+  "sharedTris": 5390,
   "tags": [
     "portal",
     "hub",
     "solid"
   ],
+  "solid": true,
   "island": "meadow",
   "palettes": [
     "meadow",
@@ -21,6 +29,7 @@
     58,
     12
   ],
+  "span": 58,
   "footprintStuds": [
     24.0,
     29.0,
@@ -42,6 +51,20 @@
   "budget": 3000,
   "overBudget": false,
   "voxelCount": 15422,
+  "roles": [
+    "accent",
+    "accent.shade",
+    "flower_a",
+    "flower_b",
+    "glow",
+    "leaf",
+    "path",
+    "path.shade",
+    "roof",
+    "roof.light",
+    "trim",
+    "water"
+  ],
   "atlas": {
     "width": 512,
     "height": 512,
@@ -53,6 +76,8 @@
       "material": "SmoothPlastic",
       "textured": true,
       "tris": 2206,
+      "transparency": 0.0,
+      "role": null,
       "size": [
         24.0,
         27.5,
@@ -63,7 +88,6 @@
         13.75,
         0.0
       ],
-      "transparency": 0.0,
       "colour": null
     },
     {
@@ -71,6 +95,8 @@
       "material": "Glass",
       "textured": false,
       "tris": 40,
+      "transparency": 0.35,
+      "role": "water",
       "size": [
         10.0,
         22.0,
@@ -81,7 +107,6 @@
         12.0,
         -0.25
       ],
-      "transparency": 0.35,
       "colour": {
         "meadow": "#6EC8F0",
         "candy": "#6EC8F0",
@@ -94,6 +119,8 @@
       "material": "Neon",
       "textured": false,
       "tris": 248,
+      "transparency": 0.0,
+      "role": "glow",
       "size": [
         11.0,
         20.0,
@@ -104,7 +131,6 @@
         14.0,
         0.0
       ],
-      "transparency": 0.0,
       "colour": {
         "meadow": "#FFE9A0",
         "candy": "#8FF0D0",
@@ -113,29 +139,149 @@
       }
     }
   ],
-  "geometryHash": "15669c38e36f92b4",
+  "collision": [
+    {
+      "c": [
+        0.0,
+        2.0,
+        -1.0
+      ],
+      "s": [
+        24.0,
+        4.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        -10.0,
+        8.0,
+        2.0
+      ],
+      "s": [
+        4.0,
+        16.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        10.0,
+        8.0,
+        2.0
+      ],
+      "s": [
+        4.0,
+        16.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        -8.0,
+        14.0,
+        -1.0
+      ],
+      "s": [
+        8.0,
+        20.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        8.0,
+        14.0,
+        -1.0
+      ],
+      "s": [
+        8.0,
+        20.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        24.0,
+        -1.0
+      ],
+      "s": [
+        8.0,
+        8.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        -6.0,
+        26.0,
+        -1.0
+      ],
+      "s": [
+        4.0,
+        4.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        6.0,
+        26.0,
+        -1.0
+      ],
+      "s": [
+        4.0,
+        4.0,
+        4.0
+      ]
+    }
+  ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
+  "geometryHash": "f734dbc75e24ec3e",
+  "glbHash": "eb2092b3c35ddd3d",
   "textureHash": {
     "meadow": "c96ebce2862db593",
     "candy": "ee3e2006a223930c",
     "crystal": "79f52ce9bff83855",
     "storm": "d2e5d17459130217"
   },
+  "spec": {},
+  "sockets": {
+    "passage": {
+      "widthStuds": 10,
+      "heightStuds": 17,
+      "axis": "Z"
+    },
+    "nameplateFront": {
+      "face": "Front",
+      "sizeStuds": [
+        12,
+        3
+      ],
+      "centreStuds": [
+        0,
+        25,
+        -3
+      ],
+      "note": "flush with the front bounding face; SurfaceGui Face = Front"
+    },
+    "portalPane": "H_Portal_<Island>_Water is the Glass pane; set Transparency 0.9 locked, 0.35 lit",
+    "glowParts": "H_Portal_<Island>_Glow: tiny studs and gem; dim or recolour when locked"
+  },
   "files": {
     "glb": "assets/kit/meshes/H_Portal_Candy.glb",
     "texture:meadow": "assets/kit/textures/H_Portal_Candy__meadow.png",
-    "preview:meadow": "assets/kit/previews/H_Portal_Candy__meadow.png",
     "texture:candy": "assets/kit/textures/H_Portal_Candy__candy.png",
-    "preview:candy": "assets/kit/previews/H_Portal_Candy__candy.png",
     "texture:crystal": "assets/kit/textures/H_Portal_Candy__crystal.png",
-    "preview:crystal": "assets/kit/previews/H_Portal_Candy__crystal.png",
-    "texture:storm": "assets/kit/textures/H_Portal_Candy__storm.png",
-    "preview:storm": "assets/kit/previews/H_Portal_Candy__storm.png"
+    "texture:storm": "assets/kit/textures/H_Portal_Candy__storm.png"
   },
   "timings": {
-    "build": 0.049,
-    "mesh": 0.026,
-    "bake": 0.756,
-    "render": 8.625
+    "build": 0.1,
+    "mesh": 0.079,
+    "bake": 0.723,
+    "render": 0.0
   },
   "roblox": {
     "model": null,

@@ -1,12 +1,20 @@
 {
   "name": "N_Tree_Birch_A",
+  "kitId": "N_Tree_Birch_A",
   "def": "tools/voxel/defs/nature/N_Tree_Birch.py",
   "variant": "A",
+  "group": "nature",
   "category": "foliage",
+  "example": false,
+  "tier": "S",
+  "texture": "shared",
+  "textureReason": "default",
+  "sharedTris": 896,
   "tags": [
     "tree",
     "solid"
   ],
+  "solid": true,
   "island": "any",
   "palettes": [
     "meadow",
@@ -19,6 +27,7 @@
     46,
     24
   ],
+  "span": 46,
   "footprintStuds": [
     14.0,
     23.0,
@@ -36,13 +45,20 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 506,
+  "tris": 896,
   "budget": 2500,
   "overBudget": false,
   "voxelCount": 1939,
+  "roles": [
+    "bark.dark",
+    "leaf",
+    "leaf.light",
+    "leaf.shade",
+    "trim"
+  ],
   "atlas": {
-    "width": 256,
-    "height": 256,
+    "width": 1024,
+    "height": 1024,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -50,7 +66,9 @@
       "name": "N_Tree_Birch_A",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 506,
+      "tris": 896,
+      "transparency": 0.0,
+      "role": null,
       "size": [
         10.0,
         18.0,
@@ -61,34 +79,161 @@
         9.0,
         0.0
       ],
-      "transparency": 0.0,
       "colour": null
     }
   ],
-  "geometryHash": "79fd07aa75a8966f",
-  "textureHash": {
-    "meadow": "9224f747fbf403db",
-    "meadow_d": "bb45981cd6da453a",
-    "candy": "f5ee8d86d9a1699f"
-  },
+  "collision": [
+    {
+      "c": [
+        0.0,
+        9.0,
+        1.0
+      ],
+      "s": [
+        2.0,
+        18.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        -3.0,
+        12.0,
+        1.0
+      ],
+      "s": [
+        4.0,
+        4.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        3.0,
+        12.0,
+        -1.0
+      ],
+      "s": [
+        4.0,
+        4.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        -1.0,
+        15.0,
+        -1.0
+      ],
+      "s": [
+        4.0,
+        6.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        -1.0,
+        13.0,
+        3.0
+      ],
+      "s": [
+        4.0,
+        2.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        1.0,
+        13.0,
+        -3.0
+      ],
+      "s": [
+        4.0,
+        2.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        2.0,
+        15.0,
+        1.0
+      ],
+      "s": [
+        2.0,
+        6.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        -1.0,
+        15.0,
+        -3.0
+      ],
+      "s": [
+        4.0,
+        2.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        -2.0,
+        15.0,
+        1.0
+      ],
+      "s": [
+        2.0,
+        2.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        15.0,
+        3.0
+      ],
+      "s": [
+        2.0,
+        2.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        2.0,
+        15.0,
+        -1.0
+      ],
+      "s": [
+        2.0,
+        2.0,
+        2.0
+      ]
+    }
+  ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
+  "geometryHash": "15e21ed801c6f0b2",
+  "glbHash": "45565aeae01f66d5",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/N_Tree_Birch_A.glb",
-    "texture:meadow": "assets/kit/textures/N_Tree_Birch_A__meadow.png",
-    "preview:meadow": "assets/kit/previews/N_Tree_Birch_A__meadow.png",
-    "texture:meadow_d": "assets/kit/textures/N_Tree_Birch_A__meadow_d.png",
-    "preview:meadow_d": "assets/kit/previews/N_Tree_Birch_A__meadow_d.png",
-    "texture:candy": "assets/kit/textures/N_Tree_Birch_A__candy.png",
-    "preview:candy": "assets/kit/previews/N_Tree_Birch_A__candy.png"
+    "glb": "assets/kit/meshes/N_Tree_Birch_A.glb"
   },
   "timings": {
-    "build": 0.085,
-    "mesh": 0.02,
-    "bake": 0.254,
-    "render": 1.394
+    "build": 0.017,
+    "mesh": 0.007,
+    "bake": 0.0,
+    "render": 0.0
   },
   "roblox": {
     "model": null,
     "textures": {}
-  },
-  "spec": {}
+  }
 }

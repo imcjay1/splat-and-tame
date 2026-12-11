@@ -1,13 +1,21 @@
 {
   "name": "N_Tree_Fruit_M_B",
+  "kitId": "N_Tree_Fruit_M_B",
   "def": "tools/voxel/defs/nature/N_Tree_Fruit_M.py",
   "variant": "B",
+  "group": "nature",
   "category": "foliage",
+  "example": false,
+  "tier": "S",
+  "texture": "shared",
+  "textureReason": "default",
+  "sharedTris": 1370,
   "tags": [
     "tree",
     "decor",
     "solid-trunk"
   ],
+  "solid": true,
   "island": "any",
   "palettes": [
     "meadow",
@@ -20,6 +28,7 @@
     32,
     24
   ],
+  "span": 32,
   "footprintStuds": [
     12.0,
     16.0,
@@ -37,13 +46,21 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 630,
+  "tris": 1370,
   "budget": 1500,
   "overBudget": false,
   "voxelCount": 5922,
+  "roles": [
+    "bark",
+    "bark.shade",
+    "leaf",
+    "leaf.light",
+    "leaf.shade",
+    "leaf_alt"
+  ],
   "atlas": {
-    "width": 512,
-    "height": 256,
+    "width": 1024,
+    "height": 1024,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -51,7 +68,9 @@
       "name": "N_Tree_Fruit_M_B",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 630,
+      "tris": 1370,
+      "transparency": 0.0,
+      "role": null,
       "size": [
         12.0,
         16.0,
@@ -62,34 +81,113 @@
         8.0,
         0.0
       ],
-      "transparency": 0.0,
       "colour": null
     }
   ],
-  "geometryHash": "9ff7b4af476afa23",
-  "textureHash": {
-    "meadow": "b7af389a3aac2de1",
-    "meadow_d": "d0a8a2b818653d19",
-    "candy": "a459f2106917f17f"
-  },
+  "collision": [
+    {
+      "c": [
+        0.0,
+        8.0,
+        0.0
+      ],
+      "s": [
+        4.0,
+        16.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        -4.0,
+        8.0,
+        0.0
+      ],
+      "s": [
+        4.0,
+        8.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        8.0,
+        -4.0
+      ],
+      "s": [
+        4.0,
+        8.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        8.0,
+        4.0
+      ],
+      "s": [
+        4.0,
+        8.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        4.0,
+        10.0,
+        0.0
+      ],
+      "s": [
+        4.0,
+        12.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        -4.0,
+        10.0,
+        -4.0
+      ],
+      "s": [
+        4.0,
+        4.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        4.0,
+        10.0,
+        -4.0
+      ],
+      "s": [
+        4.0,
+        4.0,
+        4.0
+      ]
+    }
+  ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
+  "geometryHash": "81e5099b9b843494",
+  "glbHash": "7386242d6892c366",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/N_Tree_Fruit_M_B.glb",
-    "texture:meadow": "assets/kit/textures/N_Tree_Fruit_M_B__meadow.png",
-    "preview:meadow": "assets/kit/previews/N_Tree_Fruit_M_B__meadow.png",
-    "texture:meadow_d": "assets/kit/textures/N_Tree_Fruit_M_B__meadow_d.png",
-    "preview:meadow_d": "assets/kit/previews/N_Tree_Fruit_M_B__meadow_d.png",
-    "texture:candy": "assets/kit/textures/N_Tree_Fruit_M_B__candy.png",
-    "preview:candy": "assets/kit/previews/N_Tree_Fruit_M_B__candy.png"
+    "glb": "assets/kit/meshes/N_Tree_Fruit_M_B.glb"
   },
   "timings": {
-    "build": 0.02,
-    "mesh": 0.003,
-    "bake": 0.155,
-    "render": 1.544
+    "build": 0.022,
+    "mesh": 0.002,
+    "bake": 0.0,
+    "render": 0.0
   },
   "roblox": {
     "model": null,
     "textures": {}
-  },
-  "spec": {}
+  }
 }

@@ -1,14 +1,22 @@
 {
   "name": "St_SlateSpire_A",
+  "kitId": "St_SlateSpire_A",
   "def": "tools/voxel/defs/storm/St_SlateSpire.py",
   "variant": "A",
+  "group": "storm",
   "category": "rock",
+  "example": false,
+  "tier": "S",
+  "texture": "shared",
+  "textureReason": "default",
+  "sharedTris": 1232,
   "tags": [
     "rock",
     "storm",
     "solid",
     "landmark"
   ],
+  "solid": true,
   "island": "storm",
   "palettes": [
     "storm_a",
@@ -28,6 +36,7 @@
     72,
     24
   ],
+  "span": 72,
   "footprintStuds": [
     12.0,
     36.0,
@@ -45,13 +54,22 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 526,
+  "tris": 1232,
   "budget": 2500,
   "overBudget": false,
   "voxelCount": 4490,
+  "roles": [
+    "glow",
+    "grass",
+    "grass.light",
+    "grass.shade",
+    "rock",
+    "rock.shade",
+    "stone"
+  ],
   "atlas": {
-    "width": 512,
-    "height": 256,
+    "width": 1024,
+    "height": 1024,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -59,7 +77,9 @@
       "name": "St_SlateSpire_A",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 514,
+      "tris": 1220,
+      "transparency": 0.0,
+      "role": null,
       "size": [
         8.0,
         33.5,
@@ -70,7 +90,6 @@
         16.75,
         0.0
       ],
-      "transparency": 0.0,
       "colour": null
     },
     {
@@ -78,6 +97,8 @@
       "material": "Neon",
       "textured": false,
       "tris": 12,
+      "transparency": 0.0,
+      "role": "glow",
       "size": [
         0.5,
         0.5,
@@ -88,7 +109,6 @@
         33.25,
         0.25
       ],
-      "transparency": 0.0,
       "colour": {
         "storm_a": "#3FE0D0",
         "storm_ab": "#3FE0D0",
@@ -103,47 +123,131 @@
       }
     }
   ],
-  "geometryHash": "f7a53515c4cbb66f",
-  "textureHash": {
-    "storm_a": "90af08fa2ab858ec",
-    "storm_ab": "83e0ba6ea478ce91",
-    "storm_b": "1b4f81fc8b6d63ff",
-    "storm_bb": "8b2d7331c9642157",
-    "storm_c": "e687b4cabdd66feb",
-    "storm_cb": "1c0fbfab9636cae9",
-    "storm_d": "66456f935dcad3ec",
-    "storm_db": "a8f70a368fc9628a",
-    "storm_e": "5838ecfaa9d6500d",
-    "storm_eb": "d6b104c7b3b19b45"
-  },
+  "collision": [
+    {
+      "c": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "s": [
+        8.0,
+        2.0,
+        8.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        4.0,
+        0.0
+      ],
+      "s": [
+        8.0,
+        4.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        4.0,
+        -3.0
+      ],
+      "s": [
+        4.0,
+        4.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        4.0,
+        3.0
+      ],
+      "s": [
+        4.0,
+        4.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        1.0,
+        9.0,
+        0.0
+      ],
+      "s": [
+        6.0,
+        6.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        17.0,
+        0.0
+      ],
+      "s": [
+        4.0,
+        10.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        3.0,
+        14.0,
+        1.0
+      ],
+      "s": [
+        2.0,
+        4.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        1.0,
+        23.0,
+        0.0
+      ],
+      "s": [
+        2.0,
+        2.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        1.0,
+        28.0,
+        1.0
+      ],
+      "s": [
+        2.0,
+        4.0,
+        2.0
+      ]
+    }
+  ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
+  "geometryHash": "c61b27531a9eda73",
+  "glbHash": "edf8bf888ba00f30",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/St_SlateSpire_A.glb",
-    "texture:storm_a": "assets/kit/textures/St_SlateSpire_A__storm_a.png",
-    "preview:storm_a": "assets/kit/previews/St_SlateSpire_A__storm_a.png",
-    "texture:storm_ab": "assets/kit/textures/St_SlateSpire_A__storm_ab.png",
-    "preview:storm_ab": "assets/kit/previews/St_SlateSpire_A__storm_ab.png",
-    "texture:storm_b": "assets/kit/textures/St_SlateSpire_A__storm_b.png",
-    "preview:storm_b": "assets/kit/previews/St_SlateSpire_A__storm_b.png",
-    "texture:storm_bb": "assets/kit/textures/St_SlateSpire_A__storm_bb.png",
-    "preview:storm_bb": "assets/kit/previews/St_SlateSpire_A__storm_bb.png",
-    "texture:storm_c": "assets/kit/textures/St_SlateSpire_A__storm_c.png",
-    "preview:storm_c": "assets/kit/previews/St_SlateSpire_A__storm_c.png",
-    "texture:storm_cb": "assets/kit/textures/St_SlateSpire_A__storm_cb.png",
-    "preview:storm_cb": "assets/kit/previews/St_SlateSpire_A__storm_cb.png",
-    "texture:storm_d": "assets/kit/textures/St_SlateSpire_A__storm_d.png",
-    "preview:storm_d": "assets/kit/previews/St_SlateSpire_A__storm_d.png",
-    "texture:storm_db": "assets/kit/textures/St_SlateSpire_A__storm_db.png",
-    "preview:storm_db": "assets/kit/previews/St_SlateSpire_A__storm_db.png",
-    "texture:storm_e": "assets/kit/textures/St_SlateSpire_A__storm_e.png",
-    "preview:storm_e": "assets/kit/previews/St_SlateSpire_A__storm_e.png",
-    "texture:storm_eb": "assets/kit/textures/St_SlateSpire_A__storm_eb.png",
-    "preview:storm_eb": "assets/kit/previews/St_SlateSpire_A__storm_eb.png"
+    "glb": "assets/kit/meshes/St_SlateSpire_A.glb"
   },
   "timings": {
-    "build": 0.042,
-    "mesh": 0.031,
-    "bake": 0.834,
-    "render": 5.793
+    "build": 0.025,
+    "mesh": 0.015,
+    "bake": 0.0,
+    "render": 0.0
   },
   "roblox": {
     "model": null,

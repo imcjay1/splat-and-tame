@@ -1,13 +1,21 @@
 {
   "name": "St_MarshReeds_B",
+  "kitId": "St_MarshReeds_B",
   "def": "tools/voxel/defs/storm/St_MarshReeds.py",
   "variant": "B",
+  "group": "storm",
   "category": "foliage",
+  "example": false,
+  "tier": "S",
+  "texture": "shared",
+  "textureReason": "default",
+  "sharedTris": 334,
   "tags": [
     "foliage",
     "storm",
     "decor"
   ],
+  "solid": false,
   "island": "storm",
   "palettes": [
     "storm_a",
@@ -27,6 +35,7 @@
     22,
     16
   ],
+  "span": 22,
   "footprintStuds": [
     8.0,
     11.0,
@@ -44,13 +53,20 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 302,
+  "tris": 334,
   "budget": 900,
   "overBudget": false,
   "voxelCount": 531,
+  "roles": [
+    "grass.shade",
+    "leaf",
+    "leaf.shade",
+    "wood",
+    "wood.light"
+  ],
   "atlas": {
-    "width": 256,
-    "height": 256,
+    "width": 1024,
+    "height": 1024,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -58,7 +74,9 @@
       "name": "St_MarshReeds_B",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 302,
+      "tris": 334,
+      "transparency": 0.0,
+      "role": null,
       "size": [
         7.0,
         9.5,
@@ -69,51 +87,146 @@
         4.75,
         0.0
       ],
-      "transparency": 0.0,
       "colour": null
     }
   ],
-  "geometryHash": "8b93ab1b777215d7",
-  "textureHash": {
-    "storm_a": "0eb56db81f5b75c2",
-    "storm_ab": "bd7fa0f82b7b72a9",
-    "storm_b": "999c887a0fc9c251",
-    "storm_bb": "110ecf56ee677171",
-    "storm_c": "619b980430be8065",
-    "storm_cb": "9126951e074fbf1f",
-    "storm_d": "2a6fdbb00e9f9a9b",
-    "storm_db": "ba595a3bfba28eae",
-    "storm_e": "144dab318b0b7b79",
-    "storm_eb": "d9d78f26ff04154c"
-  },
+  "collision": [
+    {
+      "c": [
+        0.0,
+        0.5,
+        0.0
+      ],
+      "s": [
+        8.0,
+        1.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        0.5,
+        -2.5
+      ],
+      "s": [
+        6.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        0.5,
+        2.5
+      ],
+      "s": [
+        6.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        0.5,
+        -3.5
+      ],
+      "s": [
+        4.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        0.5,
+        3.5
+      ],
+      "s": [
+        4.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        1.5,
+        5.0,
+        0.5
+      ],
+      "s": [
+        1.0,
+        8.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        5.5,
+        1.5
+      ],
+      "s": [
+        2.0,
+        3.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        2.5,
+        6.0,
+        0.5
+      ],
+      "s": [
+        1.0,
+        4.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        3.5,
+        5.5,
+        0.5
+      ],
+      "s": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        -2.0,
+        7.0,
+        0.5
+      ],
+      "s": [
+        2.0,
+        2.0,
+        1.0
+      ]
+    }
+  ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
+  "geometryHash": "29085806e3f54d3d",
+  "glbHash": "affedc0d91de2c28",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/St_MarshReeds_B.glb",
-    "texture:storm_a": "assets/kit/textures/St_MarshReeds_B__storm_a.png",
-    "preview:storm_a": "assets/kit/previews/St_MarshReeds_B__storm_a.png",
-    "texture:storm_ab": "assets/kit/textures/St_MarshReeds_B__storm_ab.png",
-    "preview:storm_ab": "assets/kit/previews/St_MarshReeds_B__storm_ab.png",
-    "texture:storm_b": "assets/kit/textures/St_MarshReeds_B__storm_b.png",
-    "preview:storm_b": "assets/kit/previews/St_MarshReeds_B__storm_b.png",
-    "texture:storm_bb": "assets/kit/textures/St_MarshReeds_B__storm_bb.png",
-    "preview:storm_bb": "assets/kit/previews/St_MarshReeds_B__storm_bb.png",
-    "texture:storm_c": "assets/kit/textures/St_MarshReeds_B__storm_c.png",
-    "preview:storm_c": "assets/kit/previews/St_MarshReeds_B__storm_c.png",
-    "texture:storm_cb": "assets/kit/textures/St_MarshReeds_B__storm_cb.png",
-    "preview:storm_cb": "assets/kit/previews/St_MarshReeds_B__storm_cb.png",
-    "texture:storm_d": "assets/kit/textures/St_MarshReeds_B__storm_d.png",
-    "preview:storm_d": "assets/kit/previews/St_MarshReeds_B__storm_d.png",
-    "texture:storm_db": "assets/kit/textures/St_MarshReeds_B__storm_db.png",
-    "preview:storm_db": "assets/kit/previews/St_MarshReeds_B__storm_db.png",
-    "texture:storm_e": "assets/kit/textures/St_MarshReeds_B__storm_e.png",
-    "preview:storm_e": "assets/kit/previews/St_MarshReeds_B__storm_e.png",
-    "texture:storm_eb": "assets/kit/textures/St_MarshReeds_B__storm_eb.png",
-    "preview:storm_eb": "assets/kit/previews/St_MarshReeds_B__storm_eb.png"
+    "glb": "assets/kit/meshes/St_MarshReeds_B.glb"
   },
   "timings": {
     "build": 0.001,
-    "mesh": 0.001,
-    "bake": 0.48,
-    "render": 8.451
+    "mesh": 0.01,
+    "bake": 0.0,
+    "render": 0.0
   },
   "roblox": {
     "model": null,

@@ -1,13 +1,21 @@
 {
   "name": "X_Geode_Split_B",
+  "kitId": "X_Geode_Split_B",
   "def": "tools/voxel/defs/crystal/X_Geode_Split.py",
   "variant": "B",
+  "group": "crystal",
   "category": "rock",
+  "example": false,
+  "tier": "S",
+  "texture": "shared",
+  "textureReason": "default",
+  "sharedTris": 4838,
   "tags": [
     "crystal",
     "landmark",
     "solid"
   ],
+  "solid": true,
   "island": "crystal",
   "palettes": [
     "crystal_a",
@@ -27,6 +35,7 @@
     36,
     40
   ],
+  "span": 40,
   "footprintStuds": [
     20.0,
     18.0,
@@ -44,13 +53,29 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 3310,
+  "tris": 4838,
   "budget": 6000,
   "overBudget": false,
   "voxelCount": 20994,
+  "roles": [
+    "glow",
+    "grass",
+    "leaf",
+    "leaf.light",
+    "leaf.shade",
+    "leaf_alt",
+    "leaf_alt.light",
+    "leaf_alt.shade",
+    "rock",
+    "rock.shade",
+    "stone",
+    "stone.light",
+    "trim",
+    "wood"
+  ],
   "atlas": {
-    "width": 512,
-    "height": 512,
+    "width": 1024,
+    "height": 1024,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -58,7 +83,9 @@
       "name": "X_Geode_Split_B",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 3302,
+      "tris": 4830,
+      "transparency": 0.0,
+      "role": null,
       "size": [
         18.0,
         18.0,
@@ -69,7 +96,6 @@
         9.0,
         0.0
       ],
-      "transparency": 0.0,
       "colour": null
     },
     {
@@ -77,6 +103,8 @@
       "material": "Neon",
       "textured": false,
       "tris": 8,
+      "transparency": 0.0,
+      "role": "glow",
       "size": [
         0.5,
         4.5,
@@ -87,7 +115,6 @@
         12.25,
         -1.25
       ],
-      "transparency": 0.0,
       "colour": {
         "crystal_a": "#9AD8FF",
         "crystal_ab": "#9AD8FF",
@@ -102,47 +129,131 @@
       }
     }
   ],
-  "geometryHash": "63b0fad77d3bcbbb",
-  "textureHash": {
-    "crystal_a": "d334ef4f3af247f7",
-    "crystal_ab": "b61e46582fef0d35",
-    "crystal_b": "eb2d4b1ffccef78d",
-    "crystal_bb": "00b0984046098d3b",
-    "crystal_c": "720d717ab9cc751f",
-    "crystal_cb": "cfa79533f99bd7b1",
-    "crystal_d": "9ad12754c06ff906",
-    "crystal_db": "2014eab7886327df",
-    "crystal_e": "74616384fad5dd05",
-    "crystal_eb": "71c17b07256a99ce"
-  },
+  "collision": [
+    {
+      "c": [
+        0.0,
+        4.0,
+        0.0
+      ],
+      "s": [
+        12.0,
+        8.0,
+        12.0
+      ]
+    },
+    {
+      "c": [
+        -8.0,
+        8.0,
+        0.0
+      ],
+      "s": [
+        4.0,
+        8.0,
+        12.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        8.0,
+        -8.0
+      ],
+      "s": [
+        12.0,
+        8.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        8.0,
+        8.0
+      ],
+      "s": [
+        12.0,
+        8.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        8.0,
+        8.0,
+        0.0
+      ],
+      "s": [
+        4.0,
+        8.0,
+        12.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        10.0,
+        0.0
+      ],
+      "s": [
+        12.0,
+        4.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        10.0,
+        -4.0
+      ],
+      "s": [
+        4.0,
+        4.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        10.0,
+        4.0
+      ],
+      "s": [
+        4.0,
+        4.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        14.0,
+        0.0
+      ],
+      "s": [
+        4.0,
+        4.0,
+        4.0
+      ]
+    }
+  ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
+  "geometryHash": "ecb73ab4a8246ab3",
+  "glbHash": "22018a9febe62e17",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/X_Geode_Split_B.glb",
-    "texture:crystal_a": "assets/kit/textures/X_Geode_Split_B__crystal_a.png",
-    "preview:crystal_a": "assets/kit/previews/X_Geode_Split_B__crystal_a.png",
-    "texture:crystal_ab": "assets/kit/textures/X_Geode_Split_B__crystal_ab.png",
-    "preview:crystal_ab": "assets/kit/previews/X_Geode_Split_B__crystal_ab.png",
-    "texture:crystal_b": "assets/kit/textures/X_Geode_Split_B__crystal_b.png",
-    "preview:crystal_b": "assets/kit/previews/X_Geode_Split_B__crystal_b.png",
-    "texture:crystal_bb": "assets/kit/textures/X_Geode_Split_B__crystal_bb.png",
-    "preview:crystal_bb": "assets/kit/previews/X_Geode_Split_B__crystal_bb.png",
-    "texture:crystal_c": "assets/kit/textures/X_Geode_Split_B__crystal_c.png",
-    "preview:crystal_c": "assets/kit/previews/X_Geode_Split_B__crystal_c.png",
-    "texture:crystal_cb": "assets/kit/textures/X_Geode_Split_B__crystal_cb.png",
-    "preview:crystal_cb": "assets/kit/previews/X_Geode_Split_B__crystal_cb.png",
-    "texture:crystal_d": "assets/kit/textures/X_Geode_Split_B__crystal_d.png",
-    "preview:crystal_d": "assets/kit/previews/X_Geode_Split_B__crystal_d.png",
-    "texture:crystal_db": "assets/kit/textures/X_Geode_Split_B__crystal_db.png",
-    "preview:crystal_db": "assets/kit/previews/X_Geode_Split_B__crystal_db.png",
-    "texture:crystal_e": "assets/kit/textures/X_Geode_Split_B__crystal_e.png",
-    "preview:crystal_e": "assets/kit/previews/X_Geode_Split_B__crystal_e.png",
-    "texture:crystal_eb": "assets/kit/textures/X_Geode_Split_B__crystal_eb.png",
-    "preview:crystal_eb": "assets/kit/previews/X_Geode_Split_B__crystal_eb.png"
+    "glb": "assets/kit/meshes/X_Geode_Split_B.glb"
   },
   "timings": {
-    "build": 0.032,
-    "mesh": 0.013,
-    "bake": 0.877,
-    "render": 4.286
+    "build": 0.104,
+    "mesh": 0.03,
+    "bake": 0.0,
+    "render": 0.0
   },
   "roblox": {
     "model": null,

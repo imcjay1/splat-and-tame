@@ -7,7 +7,9 @@
   "category": "tile",
   "example": false,
   "tier": "S",
-  "texture": "unique",
+  "texture": "shared",
+  "textureReason": "default",
+  "sharedTris": 602,
   "tags": [
     "terrain",
     "slope",
@@ -48,7 +50,7 @@
     "+x",
     "+z"
   ],
-  "tris": 80,
+  "tris": 602,
   "budget": 900,
   "overBudget": false,
   "voxelCount": 10229,
@@ -64,8 +66,8 @@
     "stone.light"
   ],
   "atlas": {
-    "width": 256,
-    "height": 256,
+    "width": 1024,
+    "height": 1024,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -73,7 +75,7 @@
       "name": "T_Slope_1in4_CornerOut_A",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 80,
+      "tris": 602,
       "transparency": 0.0,
       "role": null,
       "size": [
@@ -103,28 +105,21 @@
       ]
     }
   ],
-  "geometryHash": "3ee63b94bd2b1f54",
-  "glbHash": "6fb2d1aaf9823bd6",
-  "textureHash": {
-    "meadow": "831e66a2a847779f",
-    "candy": "1ebcbd5184bfd854",
-    "crystal": "d022dd3a9351cd14",
-    "storm": "435fa83d1fff5d5d"
-  },
+  "collisionMode": "kit",
+  "collisionLimit": 12,
+  "geometryHash": "986d611fdba402ba",
+  "glbHash": "84f13d5d997adece",
+  "textureHash": {},
   "spec": {},
   "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/T_Slope_1in4_CornerOut_A.glb",
-    "texture:meadow": "assets/kit/textures/T_Slope_1in4_CornerOut_A__meadow.png",
-    "texture:candy": "assets/kit/textures/T_Slope_1in4_CornerOut_A__candy.png",
-    "texture:crystal": "assets/kit/textures/T_Slope_1in4_CornerOut_A__crystal.png",
-    "texture:storm": "assets/kit/textures/T_Slope_1in4_CornerOut_A__storm.png"
+    "glb": "assets/kit/meshes/T_Slope_1in4_CornerOut_A.glb"
   },
   "timings": {
     "build": 0.003,
-    "mesh": 0.01,
-    "bake": 0.085,
-    "render": 0.116
+    "mesh": 0.002,
+    "bake": 0.0,
+    "render": 0.002
   },
   "roblox": {
     "model": null,

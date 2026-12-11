@@ -1,19 +1,28 @@
 {
   "name": "O_Lantern_Post_B",
+  "kitId": "O_Lantern_Post_B",
   "def": "tools/voxel/defs/structures/O_Lantern_Post.py",
   "variant": "B",
+  "group": "structures",
   "category": "prop",
+  "example": false,
+  "tier": "S",
+  "texture": "shared",
+  "textureReason": "default",
+  "sharedTris": 230,
   "tags": [
     "lamp",
     "decor",
     "solid"
   ],
+  "solid": true,
   "island": "meadow",
   "palettes": [
     "meadow",
     "candy",
     "crystal",
-    "storm"
+    "storm",
+    "storm_c"
   ],
   "voxelSize": 0.5,
   "voxels": [
@@ -21,6 +30,7 @@
     20,
     6
   ],
+  "span": 20,
   "footprintStuds": [
     5.0,
     10.0,
@@ -38,13 +48,20 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 166,
+  "tris": 230,
   "budget": 300,
   "overBudget": false,
   "voxelCount": 230,
+  "roles": [
+    "bark",
+    "glow",
+    "metal",
+    "metal.shade",
+    "stone.shade"
+  ],
   "atlas": {
-    "width": 128,
-    "height": 128,
+    "width": 1024,
+    "height": 1024,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -52,7 +69,9 @@
       "name": "O_Lantern_Post_B",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 158,
+      "tris": 222,
+      "transparency": 0.0,
+      "role": null,
       "size": [
         5.0,
         10.0,
@@ -63,7 +82,6 @@
         5.0,
         0.25
       ],
-      "transparency": 0.0,
       "colour": null
     },
     {
@@ -71,6 +89,8 @@
       "material": "Neon",
       "textured": false,
       "tris": 8,
+      "transparency": 0.0,
+      "role": "glow",
       "size": [
         1.0,
         1.0,
@@ -81,38 +101,104 @@
         5.5,
         0.5
       ],
-      "transparency": 0.0,
       "colour": {
         "meadow": "#FFE9A0",
         "candy": "#8FF0D0",
         "crystal": "#9AD8FF",
-        "storm": "#3FE0D0"
+        "storm": "#3FE0D0",
+        "storm_c": "#3FE0D0"
       }
     }
   ],
-  "geometryHash": "c5ec61aa4c6adf88",
-  "textureHash": {
-    "meadow": "77a995faac091da0",
-    "candy": "6890fa97a7780f7b",
-    "crystal": "75479a3aeb8536bb",
-    "storm": "51cf45c9bfaee7a5"
-  },
+  "collision": [
+    {
+      "c": [
+        -1.0,
+        1.0,
+        0.5
+      ],
+      "s": [
+        3.0,
+        2.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        -1.0,
+        0.5,
+        -1.0
+      ],
+      "s": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        -1.0,
+        5.5,
+        0.5
+      ],
+      "s": [
+        1.0,
+        7.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        1.5,
+        4.5,
+        0.5
+      ],
+      "s": [
+        2.0,
+        1.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        1.5,
+        6.5,
+        0.5
+      ],
+      "s": [
+        2.0,
+        1.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        0.5,
+        9.5,
+        0.5
+      ],
+      "s": [
+        2.0,
+        1.0,
+        2.0
+      ]
+    }
+  ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
+  "geometryHash": "96b48268aa80e726",
+  "glbHash": "5cbc7ce2a997f36e",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/O_Lantern_Post_B.glb",
-    "texture:meadow": "assets/kit/textures/O_Lantern_Post_B__meadow.png",
-    "preview:meadow": "assets/kit/previews/O_Lantern_Post_B__meadow.png",
-    "texture:candy": "assets/kit/textures/O_Lantern_Post_B__candy.png",
-    "preview:candy": "assets/kit/previews/O_Lantern_Post_B__candy.png",
-    "texture:crystal": "assets/kit/textures/O_Lantern_Post_B__crystal.png",
-    "preview:crystal": "assets/kit/previews/O_Lantern_Post_B__crystal.png",
-    "texture:storm": "assets/kit/textures/O_Lantern_Post_B__storm.png",
-    "preview:storm": "assets/kit/previews/O_Lantern_Post_B__storm.png"
+    "glb": "assets/kit/meshes/O_Lantern_Post_B.glb"
   },
   "timings": {
     "build": 0.001,
     "mesh": 0.001,
-    "bake": 0.101,
-    "render": 1.806
+    "bake": 0.0,
+    "render": 0.0
   },
   "roblox": {
     "model": null,

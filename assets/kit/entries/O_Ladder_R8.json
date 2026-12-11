@@ -1,13 +1,21 @@
 {
   "name": "O_Ladder_R8",
+  "kitId": "O_Ladder_R8",
   "def": "tools/voxel/defs/structures/O_Ladder.py",
   "variant": "R8",
+  "group": "structures",
   "category": "prop",
+  "example": false,
+  "tier": "S",
+  "texture": "shared",
+  "textureReason": "default",
+  "sharedTris": 288,
   "tags": [
     "ladder",
     "climb",
     "solid"
   ],
+  "solid": true,
   "island": "meadow",
   "palettes": [
     "meadow",
@@ -21,6 +29,7 @@
     19,
     4
   ],
+  "span": 19,
   "footprintStuds": [
     4.0,
     9.5,
@@ -38,13 +47,21 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 188,
+  "tris": 288,
   "budget": 700,
   "overBudget": false,
   "voxelCount": 192,
+  "roles": [
+    "bark",
+    "bark.light",
+    "metal",
+    "wood",
+    "wood.light",
+    "wood.shade"
+  ],
   "atlas": {
-    "width": 256,
-    "height": 128,
+    "width": 1024,
+    "height": 1024,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -52,7 +69,9 @@
       "name": "O_Ladder_R8",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 188,
+      "tris": 288,
+      "transparency": 0.0,
+      "role": null,
       "size": [
         4.0,
         9.5,
@@ -63,33 +82,50 @@
         4.75,
         0.25
       ],
-      "transparency": 0.0,
       "colour": null
     }
   ],
-  "geometryHash": "d9e5565184341b5b",
-  "textureHash": {
-    "meadow": "b8724d316e49eb7d",
-    "candy": "9ab5f527b970cc7c",
-    "crystal": "3d2b93ff7f5a00fb",
-    "storm": "5ed047b63be5890c"
-  },
+  "collision": [
+    {
+      "c": [
+        -1.5,
+        4.5,
+        0.0
+      ],
+      "s": [
+        1.0,
+        9.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        1.5,
+        4.5,
+        0.0
+      ],
+      "s": [
+        1.0,
+        9.0,
+        2.0
+      ]
+    }
+  ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
+  "geometryHash": "ae7940f81002543f",
+  "glbHash": "239d41acbc2bba54",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/O_Ladder_R8.glb",
-    "texture:meadow": "assets/kit/textures/O_Ladder_R8__meadow.png",
-    "preview:meadow": "assets/kit/previews/O_Ladder_R8__meadow.png",
-    "texture:candy": "assets/kit/textures/O_Ladder_R8__candy.png",
-    "preview:candy": "assets/kit/previews/O_Ladder_R8__candy.png",
-    "texture:crystal": "assets/kit/textures/O_Ladder_R8__crystal.png",
-    "preview:crystal": "assets/kit/previews/O_Ladder_R8__crystal.png",
-    "texture:storm": "assets/kit/textures/O_Ladder_R8__storm.png",
-    "preview:storm": "assets/kit/previews/O_Ladder_R8__storm.png"
+    "glb": "assets/kit/meshes/O_Ladder_R8.glb"
   },
   "timings": {
     "build": 0.001,
     "mesh": 0.001,
-    "bake": 0.104,
-    "render": 2.213
+    "bake": 0.0,
+    "render": 0.0
   },
   "roblox": {
     "model": null,

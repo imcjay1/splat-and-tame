@@ -1,17 +1,26 @@
 {
   "name": "O_Crate_B",
+  "kitId": "O_Crate_B",
   "def": "tools/voxel/defs/structures/O_Crate_Barrel.py",
   "variant": "B",
+  "group": "structures",
   "category": "prop",
+  "example": false,
+  "tier": "S",
+  "texture": "unique",
+  "textureReason": "over budget with the area atlas",
+  "sharedTris": 204,
   "tags": [
     "crate",
     "decor",
     "solid"
   ],
+  "solid": true,
   "island": "meadow",
   "palettes": [
     "meadow",
-    "candy"
+    "candy",
+    "storm_c"
   ],
   "voxelSize": 0.5,
   "voxels": [
@@ -19,6 +28,7 @@
     8,
     8
   ],
+  "span": 8,
   "footprintStuds": [
     4.0,
     4.0,
@@ -40,6 +50,17 @@
   "budget": 200,
   "overBudget": false,
   "voxelCount": 476,
+  "roles": [
+    "bark",
+    "bark.light",
+    "bark.shade",
+    "flower_a",
+    "flower_a.shade",
+    "leaf",
+    "wood",
+    "wood.light",
+    "wood.shade"
+  ],
   "atlas": {
     "width": 128,
     "height": 128,
@@ -51,6 +72,8 @@
       "material": "SmoothPlastic",
       "textured": true,
       "tris": 28,
+      "transparency": 0.0,
+      "role": null,
       "size": [
         4.0,
         4.0,
@@ -61,27 +84,45 @@
         2.0,
         0.0
       ],
-      "transparency": 0.0,
       "colour": null
     }
   ],
+  "collision": [
+    {
+      "c": [
+        0.0,
+        2.0,
+        0.0
+      ],
+      "s": [
+        4.0,
+        4.0,
+        4.0
+      ]
+    }
+  ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
   "geometryHash": "474a3421c2902141",
+  "glbHash": "c31a84bbc4e2f525",
   "textureHash": {
     "meadow": "2f6810149dbb9318",
-    "candy": "e938fe3103b72d1c"
+    "candy": "e938fe3103b72d1c",
+    "storm_c": "af4a00ecfc494330"
   },
+  "spec": {},
+  "sockets": null,
   "files": {
     "glb": "assets/kit/meshes/O_Crate_B.glb",
     "texture:meadow": "assets/kit/textures/O_Crate_B__meadow.png",
-    "preview:meadow": "assets/kit/previews/O_Crate_B__meadow.png",
     "texture:candy": "assets/kit/textures/O_Crate_B__candy.png",
-    "preview:candy": "assets/kit/previews/O_Crate_B__candy.png"
+    "texture:storm_c": "assets/kit/textures/O_Crate_B__storm_c.png"
   },
   "timings": {
-    "build": 0.002,
+    "build": 0.001,
     "mesh": 0.001,
-    "bake": 0.005,
-    "render": 2.137
+    "bake": 0.008,
+    "render": 0.0
   },
   "roblox": {
     "model": null,

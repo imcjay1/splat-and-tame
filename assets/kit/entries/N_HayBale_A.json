@@ -1,12 +1,20 @@
 {
   "name": "N_HayBale_A",
+  "kitId": "N_HayBale_A",
   "def": "tools/voxel/defs/nature/N_HayBale.py",
   "variant": "A",
+  "group": "nature",
   "category": "foliage",
+  "example": false,
+  "tier": "F",
+  "texture": "shared",
+  "textureReason": "default",
+  "sharedTris": 1012,
   "tags": [
     "decor",
     "solid"
   ],
+  "solid": true,
   "island": "any",
   "palettes": [
     "meadow",
@@ -19,6 +27,7 @@
     16,
     16
   ],
+  "span": 24,
   "footprintStuds": [
     6.0,
     4.0,
@@ -36,13 +45,19 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 330,
+  "tris": 1012,
   "budget": 1200,
   "overBudget": false,
   "voxelCount": 2418,
+  "roles": [
+    "bark",
+    "path",
+    "path.light",
+    "path.shade"
+  ],
   "atlas": {
-    "width": 256,
-    "height": 256,
+    "width": 1024,
+    "height": 1024,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -50,7 +65,9 @@
       "name": "N_HayBale_A",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 330,
+      "tris": 1012,
+      "transparency": 0.0,
+      "role": null,
       "size": [
         6.0,
         2.75,
@@ -61,34 +78,41 @@
         1.375,
         0.0
       ],
-      "transparency": 0.0,
       "colour": null
     }
   ],
-  "geometryHash": "866374481d59c35e",
-  "textureHash": {
-    "meadow": "e1683a32852dc949",
-    "meadow_d": "7849571889427fc5",
-    "candy": "85eb63c2ccf5701a"
-  },
+  "collision": [
+    {
+      "c": [
+        0.0,
+        1.5,
+        0.0
+      ],
+      "s": [
+        6.0,
+        3.0,
+        2.0
+      ]
+    }
+  ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
+  "geometryHash": "897a93d3822194a0",
+  "glbHash": "a8ed2d0ec7feb43d",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/N_HayBale_A.glb",
-    "texture:meadow": "assets/kit/textures/N_HayBale_A__meadow.png",
-    "preview:meadow": "assets/kit/previews/N_HayBale_A__meadow.png",
-    "texture:meadow_d": "assets/kit/textures/N_HayBale_A__meadow_d.png",
-    "preview:meadow_d": "assets/kit/previews/N_HayBale_A__meadow_d.png",
-    "texture:candy": "assets/kit/textures/N_HayBale_A__candy.png",
-    "preview:candy": "assets/kit/previews/N_HayBale_A__candy.png"
+    "glb": "assets/kit/meshes/N_HayBale_A.glb"
   },
   "timings": {
-    "build": 0.002,
+    "build": 0.001,
     "mesh": 0.001,
-    "bake": 0.119,
-    "render": 1.516
+    "bake": 0.0,
+    "render": 0.0
   },
   "roblox": {
     "model": null,
     "textures": {}
-  },
-  "spec": {}
+  }
 }

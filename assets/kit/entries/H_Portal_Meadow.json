@@ -1,13 +1,21 @@
 {
   "name": "H_Portal_Meadow",
+  "kitId": "H_Portal_Meadow",
   "def": "tools/voxel/defs/hub/H_Portal.py",
   "variant": "Meadow",
+  "group": "hub",
   "category": "gate",
+  "example": false,
+  "tier": "S",
+  "texture": "unique",
+  "textureReason": "over budget with the area atlas",
+  "sharedTris": 4184,
   "tags": [
     "portal",
     "hub",
     "solid"
   ],
+  "solid": true,
   "island": "meadow",
   "palettes": [
     "meadow",
@@ -21,6 +29,7 @@
     58,
     12
   ],
+  "span": 58,
   "footprintStuds": [
     24.0,
     29.0,
@@ -42,6 +51,24 @@
   "budget": 3000,
   "overBudget": false,
   "voxelCount": 19649,
+  "roles": [
+    "bark",
+    "flower_a",
+    "flower_b",
+    "glow",
+    "gold",
+    "grass",
+    "grass.light",
+    "grass.shade",
+    "leaf",
+    "leaf.light",
+    "leaf.shade",
+    "stone",
+    "stone.light",
+    "stone.shade",
+    "trim",
+    "water"
+  ],
   "atlas": {
     "width": 512,
     "height": 512,
@@ -53,6 +80,8 @@
       "material": "SmoothPlastic",
       "textured": true,
       "tris": 876,
+      "transparency": 0.0,
+      "role": null,
       "size": [
         24.0,
         29.0,
@@ -63,7 +92,6 @@
         14.5,
         0.0
       ],
-      "transparency": 0.0,
       "colour": null
     },
     {
@@ -71,6 +99,8 @@
       "material": "Glass",
       "textured": false,
       "tris": 28,
+      "transparency": 0.35,
+      "role": "water",
       "size": [
         10.0,
         22.0,
@@ -81,7 +111,6 @@
         12.0,
         -0.25
       ],
-      "transparency": 0.35,
       "colour": {
         "meadow": "#6EC8F0",
         "candy": "#6EC8F0",
@@ -94,6 +123,8 @@
       "material": "Neon",
       "textured": false,
       "tris": 228,
+      "transparency": 0.0,
+      "role": "glow",
       "size": [
         11.0,
         20.5,
@@ -104,7 +135,6 @@
         14.25,
         0.0
       ],
-      "transparency": 0.0,
       "colour": {
         "meadow": "#FFE9A0",
         "candy": "#8FF0D0",
@@ -113,29 +143,161 @@
       }
     }
   ],
-  "geometryHash": "14e33938e7149fcf",
+  "collision": [
+    {
+      "c": [
+        0.0,
+        2.0,
+        -1.0
+      ],
+      "s": [
+        24.0,
+        4.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        -10.0,
+        2.0,
+        2.0
+      ],
+      "s": [
+        4.0,
+        4.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        10.0,
+        2.0,
+        2.0
+      ],
+      "s": [
+        4.0,
+        4.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        -8.0,
+        16.0,
+        -1.0
+      ],
+      "s": [
+        8.0,
+        24.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        8.0,
+        16.0,
+        -1.0
+      ],
+      "s": [
+        8.0,
+        24.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        -8.0,
+        20.0,
+        2.0
+      ],
+      "s": [
+        8.0,
+        8.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        8.0,
+        20.0,
+        2.0
+      ],
+      "s": [
+        8.0,
+        8.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        24.0,
+        -1.0
+      ],
+      "s": [
+        8.0,
+        8.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        26.0,
+        2.0
+      ],
+      "s": [
+        16.0,
+        4.0,
+        2.0
+      ]
+    }
+  ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
+  "geometryHash": "a0d713457a808b67",
+  "glbHash": "da6894ede130bda3",
   "textureHash": {
     "meadow": "63290c6b8c065c09",
     "candy": "c069c43aa21d9c2b",
     "crystal": "90e17d79b63c36d1",
     "storm": "3e9b911b9962bc2e"
   },
+  "spec": {},
+  "sockets": {
+    "passage": {
+      "widthStuds": 10,
+      "heightStuds": 17,
+      "axis": "Z"
+    },
+    "nameplateFront": {
+      "face": "Front",
+      "sizeStuds": [
+        12,
+        3
+      ],
+      "centreStuds": [
+        0,
+        25,
+        -3
+      ],
+      "note": "flush with the front bounding face; SurfaceGui Face = Front"
+    },
+    "portalPane": "H_Portal_<Island>_Water is the Glass pane; set Transparency 0.9 locked, 0.35 lit",
+    "glowParts": "H_Portal_<Island>_Glow: tiny studs and gem; dim or recolour when locked"
+  },
   "files": {
     "glb": "assets/kit/meshes/H_Portal_Meadow.glb",
     "texture:meadow": "assets/kit/textures/H_Portal_Meadow__meadow.png",
-    "preview:meadow": "assets/kit/previews/H_Portal_Meadow__meadow.png",
     "texture:candy": "assets/kit/textures/H_Portal_Meadow__candy.png",
-    "preview:candy": "assets/kit/previews/H_Portal_Meadow__candy.png",
     "texture:crystal": "assets/kit/textures/H_Portal_Meadow__crystal.png",
-    "preview:crystal": "assets/kit/previews/H_Portal_Meadow__crystal.png",
-    "texture:storm": "assets/kit/textures/H_Portal_Meadow__storm.png",
-    "preview:storm": "assets/kit/previews/H_Portal_Meadow__storm.png"
+    "texture:storm": "assets/kit/textures/H_Portal_Meadow__storm.png"
   },
   "timings": {
-    "build": 0.218,
-    "mesh": 0.046,
-    "bake": 0.476,
-    "render": 3.872
+    "build": 0.214,
+    "mesh": 0.069,
+    "bake": 0.499,
+    "render": 0.0
   },
   "roblox": {
     "model": null,

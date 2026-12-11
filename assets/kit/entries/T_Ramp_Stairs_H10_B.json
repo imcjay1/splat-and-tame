@@ -8,6 +8,8 @@
   "example": false,
   "tier": "S",
   "texture": "unique",
+  "textureReason": "over budget with the area atlas",
+  "sharedTris": 1224,
   "tags": [
     "terrain",
     "stairs",
@@ -123,6 +125,8 @@
       ]
     }
   ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
   "geometryHash": "3a0ba6c7576cc250",
   "glbHash": "aa10029de689830d",
   "textureHash": {
@@ -141,9 +145,9 @@
     "texture:storm": "assets/kit/textures/T_Ramp_Stairs_H10_B__storm.png"
   },
   "timings": {
-    "build": 0.001,
+    "build": 0.002,
     "mesh": 0.007,
-    "bake": 0.138,
+    "bake": 0.051,
     "render": 0.0
   },
   "roblox": {

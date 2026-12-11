@@ -8,6 +8,8 @@
   "example": false,
   "tier": "S",
   "texture": "unique",
+  "textureReason": "over budget with the area atlas",
+  "sharedTris": 548,
   "tags": [
     "gate",
     "barrier",
@@ -120,6 +122,8 @@
       ]
     }
   ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
   "geometryHash": "6b3f0365c30539a6",
   "glbHash": "8953a363da61714d",
   "textureHash": {
@@ -135,17 +139,13 @@
     "texture:meadow": "assets/kit/textures/G_GateBarrier_A__meadow.png",
     "texture:candy": "assets/kit/textures/G_GateBarrier_A__candy.png",
     "texture:crystal": "assets/kit/textures/G_GateBarrier_A__crystal.png",
-    "texture:storm": "assets/kit/textures/G_GateBarrier_A__storm.png",
-    "preview:meadow": "assets/kit/previews/G_GateBarrier_A__meadow.png",
-    "preview:candy": "assets/kit/previews/G_GateBarrier_A__candy.png",
-    "preview:crystal": "assets/kit/previews/G_GateBarrier_A__crystal.png",
-    "preview:storm": "assets/kit/previews/G_GateBarrier_A__storm.png"
+    "texture:storm": "assets/kit/textures/G_GateBarrier_A__storm.png"
   },
   "timings": {
-    "build": 0.012,
+    "build": 0.001,
     "mesh": 0.002,
-    "bake": 0.036,
-    "render": 0.545
+    "bake": 0.069,
+    "render": 0.0
   },
   "roblox": {
     "model": null,

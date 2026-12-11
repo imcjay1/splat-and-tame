@@ -1,20 +1,30 @@
 {
   "name": "D_Crates_B",
-  "def": "tools/voxel/defs/D_Crates.py",
+  "kitId": "D_Crates_B",
+  "def": "tools/voxel/defs/decor/D_Crates.py",
   "variant": "B",
+  "group": "decor",
   "category": "prop",
+  "example": false,
+  "tier": "S",
+  "texture": "shared",
+  "textureReason": "default",
+  "sharedTris": 354,
   "tags": [
     "decor",
     "crate",
     "solid"
   ],
+  "solid": true,
   "island": "any",
   "palettes": [
     "meadow_a",
     "candy_a",
     "crystal_a",
     "storm_a",
-    "hub"
+    "hub",
+    "candy_c",
+    "candy_db"
   ],
   "voxelSize": 0.5,
   "voxels": [
@@ -22,6 +32,7 @@
     22,
     14
   ],
+  "span": 22,
   "footprintStuds": [
     10.0,
     11.0,
@@ -39,13 +50,22 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 160,
+  "tris": 354,
   "budget": 2000,
   "overBudget": false,
   "voxelCount": 1533,
+  "roles": [
+    "bark",
+    "cloth",
+    "cloth.light",
+    "cloth.shade",
+    "wood",
+    "wood.light",
+    "wood.shade"
+  ],
   "atlas": {
-    "width": 256,
-    "height": 128,
+    "width": 1024,
+    "height": 1024,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -53,7 +73,9 @@
       "name": "D_Crates_B",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 160,
+      "tris": 354,
+      "transparency": 0.0,
+      "role": null,
       "size": [
         9.0,
         8.5,
@@ -64,36 +86,122 @@
         4.25,
         0.0
       ],
-      "transparency": 0.0,
       "colour": null
     }
   ],
-  "geometryHash": "02032c88697c2495",
-  "textureHash": {
-    "meadow_a": "092c9f03b9005a7f",
-    "candy_a": "5ad83125a4a1b4e5",
-    "crystal_a": "fe6df2c86bc9b0e1",
-    "storm_a": "5bf1e7feac895963",
-    "hub": "aedf08d96b0801b7"
-  },
+  "collision": [
+    {
+      "c": [
+        -2.0,
+        2.5,
+        0.0
+      ],
+      "s": [
+        6.0,
+        5.0,
+        5.0
+      ]
+    },
+    {
+      "c": [
+        3.0,
+        1.5,
+        0.0
+      ],
+      "s": [
+        4.0,
+        3.0,
+        3.0
+      ]
+    },
+    {
+      "c": [
+        2.5,
+        1.5,
+        2.0
+      ],
+      "s": [
+        3.0,
+        3.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        2.5,
+        3.5,
+        0.0
+      ],
+      "s": [
+        3.0,
+        1.0,
+        3.0
+      ]
+    },
+    {
+      "c": [
+        -2.5,
+        6.5,
+        -0.5
+      ],
+      "s": [
+        3.0,
+        3.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        -2.0,
+        6.5,
+        -2.0
+      ],
+      "s": [
+        2.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        -2.0,
+        6.5,
+        1.0
+      ],
+      "s": [
+        2.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        -0.5,
+        6.5,
+        -0.5
+      ],
+      "s": [
+        1.0,
+        1.0,
+        2.0
+      ]
+    }
+  ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
+  "geometryHash": "4df375048295c780",
+  "glbHash": "e295c2e4008c0e08",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/D_Crates_B.glb",
-    "texture:meadow_a": "assets/kit/textures/D_Crates_B__meadow_a.png",
-    "preview:meadow_a": "assets/kit/previews/D_Crates_B__meadow_a.png",
-    "texture:candy_a": "assets/kit/textures/D_Crates_B__candy_a.png",
-    "preview:candy_a": "assets/kit/previews/D_Crates_B__candy_a.png",
-    "texture:crystal_a": "assets/kit/textures/D_Crates_B__crystal_a.png",
-    "preview:crystal_a": "assets/kit/previews/D_Crates_B__crystal_a.png",
-    "texture:storm_a": "assets/kit/textures/D_Crates_B__storm_a.png",
-    "preview:storm_a": "assets/kit/previews/D_Crates_B__storm_a.png",
-    "texture:hub": "assets/kit/textures/D_Crates_B__hub.png",
-    "preview:hub": "assets/kit/previews/D_Crates_B__hub.png"
+    "glb": "assets/kit/meshes/D_Crates_B.glb"
   },
   "timings": {
-    "build": 0.004,
+    "build": 0.001,
     "mesh": 0.001,
-    "bake": 0.258,
-    "render": 3.726
+    "bake": 0.0,
+    "render": 0.0
   },
   "roblox": {
     "model": null,

@@ -1,13 +1,21 @@
 {
   "name": "N_Tree_Oak_XL_A",
+  "kitId": "N_Tree_Oak_XL_A",
   "def": "tools/voxel/defs/nature/N_Tree_Oak_XL.py",
   "variant": "A",
+  "group": "nature",
   "category": "foliage",
+  "example": false,
+  "tier": "T",
+  "texture": "unique",
+  "textureReason": "over budget with the area atlas",
+  "sharedTris": 8210,
   "tags": [
     "tree",
     "landmark-small",
     "solid-trunk"
   ],
+  "solid": true,
   "island": "any",
   "palettes": [
     "meadow",
@@ -20,6 +28,7 @@
     60,
     48
   ],
+  "span": 60,
   "footprintStuds": [
     48.0,
     60.0,
@@ -41,6 +50,13 @@
   "budget": 8000,
   "overBudget": false,
   "voxelCount": 46269,
+  "roles": [
+    "bark",
+    "bark.shade",
+    "leaf",
+    "leaf.light",
+    "leaf.shade"
+  ],
   "atlas": {
     "width": 1024,
     "height": 512,
@@ -52,6 +68,8 @@
       "material": "SmoothPlastic",
       "textured": true,
       "tris": 5846,
+      "transparency": 0.0,
+      "role": null,
       "size": [
         48.0,
         58.0,
@@ -62,34 +80,192 @@
         29.0,
         0.0
       ],
-      "transparency": 0.0,
       "colour": null
     }
   ],
+  "collision": [
+    {
+      "c": [
+        0.0,
+        28.0,
+        0.0
+      ],
+      "s": [
+        16.0,
+        56.0,
+        16.0
+      ]
+    },
+    {
+      "c": [
+        -16.0,
+        36.0,
+        4.0
+      ],
+      "s": [
+        16.0,
+        24.0,
+        24.0
+      ]
+    },
+    {
+      "c": [
+        -4.0,
+        36.0,
+        -16.0
+      ],
+      "s": [
+        24.0,
+        24.0,
+        16.0
+      ]
+    },
+    {
+      "c": [
+        4.0,
+        40.0,
+        12.0
+      ],
+      "s": [
+        24.0,
+        32.0,
+        8.0
+      ]
+    },
+    {
+      "c": [
+        8.0,
+        36.0,
+        20.0
+      ],
+      "s": [
+        16.0,
+        24.0,
+        8.0
+      ]
+    },
+    {
+      "c": [
+        16.0,
+        36.0,
+        -4.0
+      ],
+      "s": [
+        16.0,
+        24.0,
+        24.0
+      ]
+    },
+    {
+      "c": [
+        -20.0,
+        40.0,
+        -12.0
+      ],
+      "s": [
+        8.0,
+        16.0,
+        8.0
+      ]
+    },
+    {
+      "c": [
+        -8.0,
+        40.0,
+        20.0
+      ],
+      "s": [
+        16.0,
+        16.0,
+        8.0
+      ]
+    },
+    {
+      "c": [
+        12.0,
+        40.0,
+        -20.0
+      ],
+      "s": [
+        8.0,
+        16.0,
+        8.0
+      ]
+    },
+    {
+      "c": [
+        20.0,
+        40.0,
+        12.0
+      ],
+      "s": [
+        8.0,
+        16.0,
+        8.0
+      ]
+    },
+    {
+      "c": [
+        -12.0,
+        52.0,
+        0.0
+      ],
+      "s": [
+        8.0,
+        8.0,
+        16.0
+      ]
+    },
+    {
+      "c": [
+        4.0,
+        52.0,
+        -12.0
+      ],
+      "s": [
+        24.0,
+        8.0,
+        8.0
+      ]
+    },
+    {
+      "c": [
+        12.0,
+        52.0,
+        0.0
+      ],
+      "s": [
+        8.0,
+        8.0,
+        16.0
+      ]
+    }
+  ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
   "geometryHash": "dda7456e3347c52a",
+  "glbHash": "3a04ecfbb01bc85f",
   "textureHash": {
     "meadow": "574331bddfd5e7a3",
     "meadow_d": "692274efcab86497",
     "candy": "e360597ffa82d652"
   },
+  "spec": {},
+  "sockets": null,
   "files": {
     "glb": "assets/kit/meshes/N_Tree_Oak_XL_A.glb",
     "texture:meadow": "assets/kit/textures/N_Tree_Oak_XL_A__meadow.png",
-    "preview:meadow": "assets/kit/previews/N_Tree_Oak_XL_A__meadow.png",
     "texture:meadow_d": "assets/kit/textures/N_Tree_Oak_XL_A__meadow_d.png",
-    "preview:meadow_d": "assets/kit/previews/N_Tree_Oak_XL_A__meadow_d.png",
-    "texture:candy": "assets/kit/textures/N_Tree_Oak_XL_A__candy.png",
-    "preview:candy": "assets/kit/previews/N_Tree_Oak_XL_A__candy.png"
+    "texture:candy": "assets/kit/textures/N_Tree_Oak_XL_A__candy.png"
   },
   "timings": {
-    "build": 0.15,
-    "mesh": 0.056,
-    "bake": 1.294,
-    "render": 4.346
+    "build": 0.165,
+    "mesh": 0.093,
+    "bake": 1.411,
+    "render": 0.0
   },
   "roblox": {
     "model": null,
     "textures": {}
-  },
-  "spec": {}
+  }
 }

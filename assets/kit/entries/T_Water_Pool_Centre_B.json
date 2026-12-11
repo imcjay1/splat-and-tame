@@ -8,6 +8,8 @@
   "example": false,
   "tier": "S",
   "texture": "unique",
+  "textureReason": "over budget with the area atlas",
+  "sharedTris": 620,
   "tags": [
     "terrain",
     "water",
@@ -123,6 +125,8 @@
       ]
     }
   ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
   "geometryHash": "d84d3cca3c7a79f5",
   "glbHash": "d82e7b37819c9e31",
   "textureHash": {
@@ -141,10 +145,10 @@
     "texture:storm": "assets/kit/textures/T_Water_Pool_Centre_B__storm.png"
   },
   "timings": {
-    "build": 0.001,
-    "mesh": 0.002,
-    "bake": 0.022,
-    "render": 0.036
+    "build": 0.002,
+    "mesh": 0.021,
+    "bake": 0.049,
+    "render": 0.066
   },
   "roblox": {
     "model": null,

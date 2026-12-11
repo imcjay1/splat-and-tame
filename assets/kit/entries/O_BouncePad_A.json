@@ -1,18 +1,29 @@
 {
   "name": "O_BouncePad_A",
+  "kitId": "O_BouncePad_A",
   "def": "tools/voxel/defs/structures/O_BouncePad.py",
   "variant": "A",
+  "group": "structures",
   "category": "prop",
+  "example": false,
+  "tier": "S",
+  "texture": "unique",
+  "textureReason": "over budget with the area atlas",
+  "sharedTris": 350,
   "tags": [
     "bouncepad",
     "walkable"
   ],
+  "solid": false,
   "island": "meadow",
   "palettes": [
     "meadow",
     "candy",
     "crystal",
-    "storm"
+    "storm",
+    "candy_c",
+    "crystal_c",
+    "storm_c"
   ],
   "voxelSize": 0.5,
   "voxels": [
@@ -20,6 +31,7 @@
     4,
     12
   ],
+  "span": 12,
   "footprintStuds": [
     6.0,
     2.0,
@@ -41,6 +53,15 @@
   "budget": 300,
   "overBudget": false,
   "voxelCount": 400,
+  "roles": [
+    "accent",
+    "accent.light",
+    "accent.shade",
+    "stone",
+    "stone.light",
+    "stone.shade",
+    "trim"
+  ],
   "atlas": {
     "width": 128,
     "height": 128,
@@ -52,6 +73,8 @@
       "material": "SmoothPlastic",
       "textured": true,
       "tris": 144,
+      "transparency": 0.0,
+      "role": null,
       "size": [
         6.0,
         2.0,
@@ -62,33 +85,53 @@
         1.0,
         0.0
       ],
-      "transparency": 0.0,
       "colour": null
     }
   ],
+  "collision": [
+    {
+      "c": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "s": [
+        6.0,
+        2.0,
+        6.0
+      ]
+    }
+  ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
   "geometryHash": "d59a0ceec5a38d5d",
+  "glbHash": "89bf8734a979185d",
   "textureHash": {
     "meadow": "f7d1ea57a741d6bc",
     "candy": "5c381d2b7a218b4d",
     "crystal": "159d4c9e1ce00052",
-    "storm": "5d8019b2a358e37f"
+    "storm": "5d8019b2a358e37f",
+    "candy_c": "57b4ff04b11d0115",
+    "crystal_c": "6f2772148b8e03ca",
+    "storm_c": "b3eb7aa2b8fe2043"
   },
+  "spec": {},
+  "sockets": null,
   "files": {
     "glb": "assets/kit/meshes/O_BouncePad_A.glb",
     "texture:meadow": "assets/kit/textures/O_BouncePad_A__meadow.png",
-    "preview:meadow": "assets/kit/previews/O_BouncePad_A__meadow.png",
     "texture:candy": "assets/kit/textures/O_BouncePad_A__candy.png",
-    "preview:candy": "assets/kit/previews/O_BouncePad_A__candy.png",
     "texture:crystal": "assets/kit/textures/O_BouncePad_A__crystal.png",
-    "preview:crystal": "assets/kit/previews/O_BouncePad_A__crystal.png",
     "texture:storm": "assets/kit/textures/O_BouncePad_A__storm.png",
-    "preview:storm": "assets/kit/previews/O_BouncePad_A__storm.png"
+    "texture:candy_c": "assets/kit/textures/O_BouncePad_A__candy_c.png",
+    "texture:crystal_c": "assets/kit/textures/O_BouncePad_A__crystal_c.png",
+    "texture:storm_c": "assets/kit/textures/O_BouncePad_A__storm_c.png"
   },
   "timings": {
-    "build": 0.008,
+    "build": 0.001,
     "mesh": 0.001,
-    "bake": 0.181,
-    "render": 3.882
+    "bake": 0.089,
+    "render": 0.0
   },
   "roblox": {
     "model": null,

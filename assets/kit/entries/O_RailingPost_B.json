@@ -1,13 +1,21 @@
 {
   "name": "O_RailingPost_B",
+  "kitId": "O_RailingPost_B",
   "def": "tools/voxel/defs/structures/O_RailingPost.py",
   "variant": "B",
+  "group": "structures",
   "category": "fence",
+  "example": false,
+  "tier": "S",
+  "texture": "shared",
+  "textureReason": "default",
+  "sharedTris": 122,
   "tags": [
     "railing",
     "edge",
     "solid"
   ],
+  "solid": true,
   "island": "meadow",
   "palettes": [
     "meadow",
@@ -21,6 +29,7 @@
     8,
     4
   ],
+  "span": 16,
   "footprintStuds": [
     8.0,
     4.0,
@@ -38,13 +47,19 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 60,
+  "tris": 122,
   "budget": 300,
   "overBudget": false,
   "voxelCount": 112,
+  "roles": [
+    "accent",
+    "stone",
+    "stone.light",
+    "stone.shade"
+  ],
   "atlas": {
-    "width": 128,
-    "height": 64,
+    "width": 1024,
+    "height": 1024,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -52,7 +67,9 @@
       "name": "O_RailingPost_B",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 60,
+      "tris": 122,
+      "transparency": 0.0,
+      "role": null,
       "size": [
         2.0,
         4.0,
@@ -63,33 +80,38 @@
         2.0,
         0.0
       ],
-      "transparency": 0.0,
       "colour": null
     }
   ],
-  "geometryHash": "555fdeafda4b2f5c",
-  "textureHash": {
-    "meadow": "3a5396051de353b9",
-    "candy": "399349fd9b78a99e",
-    "crystal": "8efe71615e8c20e3",
-    "storm": "4fdc744a7486386f"
-  },
+  "collision": [
+    {
+      "c": [
+        -3.0,
+        2.0,
+        0.0
+      ],
+      "s": [
+        2.0,
+        4.0,
+        2.0
+      ]
+    }
+  ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
+  "geometryHash": "7d7b625795d6feb3",
+  "glbHash": "7ad42f2f6d0b3039",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/O_RailingPost_B.glb",
-    "texture:meadow": "assets/kit/textures/O_RailingPost_B__meadow.png",
-    "preview:meadow": "assets/kit/previews/O_RailingPost_B__meadow.png",
-    "texture:candy": "assets/kit/textures/O_RailingPost_B__candy.png",
-    "preview:candy": "assets/kit/previews/O_RailingPost_B__candy.png",
-    "texture:crystal": "assets/kit/textures/O_RailingPost_B__crystal.png",
-    "preview:crystal": "assets/kit/previews/O_RailingPost_B__crystal.png",
-    "texture:storm": "assets/kit/textures/O_RailingPost_B__storm.png",
-    "preview:storm": "assets/kit/previews/O_RailingPost_B__storm.png"
+    "glb": "assets/kit/meshes/O_RailingPost_B.glb"
   },
   "timings": {
     "build": 0.001,
     "mesh": 0.001,
-    "bake": 0.041,
-    "render": 2.138
+    "bake": 0.0,
+    "render": 0.0
   },
   "roblox": {
     "model": null,

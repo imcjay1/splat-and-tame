@@ -1,12 +1,20 @@
 {
   "name": "N_Flower_Tulip_A",
+  "kitId": "N_Flower_Tulip_A",
   "def": "tools/voxel/defs/nature/N_Flower_Tulip.py",
   "variant": "A",
+  "group": "nature",
   "category": "foliage",
+  "example": false,
+  "tier": "F",
+  "texture": "shared",
+  "textureReason": "default",
+  "sharedTris": 200,
   "tags": [
     "plant",
     "decor"
   ],
+  "solid": false,
   "island": "any",
   "palettes": [
     "meadow",
@@ -19,6 +27,7 @@
     17,
     14
   ],
+  "span": 17,
   "footprintStuds": [
     3.5,
     4.25,
@@ -36,13 +45,19 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 180,
+  "tris": 200,
   "budget": 350,
   "overBudget": false,
   "voxelCount": 70,
+  "roles": [
+    "flower_a",
+    "flower_a.light",
+    "leaf",
+    "leaf.light"
+  ],
   "atlas": {
-    "width": 128,
-    "height": 128,
+    "width": 1024,
+    "height": 1024,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -50,7 +65,9 @@
       "name": "N_Flower_Tulip_A",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 180,
+      "tris": 200,
+      "transparency": 0.0,
+      "role": null,
       "size": [
         2.25,
         3.75,
@@ -61,34 +78,28 @@
         1.875,
         0.0
       ],
-      "transparency": 0.0,
       "colour": null
     }
   ],
-  "geometryHash": "d4e94911b230e531",
-  "textureHash": {
-    "meadow": "39b416146bf4009d",
-    "meadow_d": "d3a955200a2f9778",
-    "candy": "c3c58b36cc3e4b48"
-  },
+  "collision": [],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
+  "geometryHash": "a019404dc2bec6e2",
+  "glbHash": "134ff73bbd9c98ff",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/N_Flower_Tulip_A.glb",
-    "texture:meadow": "assets/kit/textures/N_Flower_Tulip_A__meadow.png",
-    "preview:meadow": "assets/kit/previews/N_Flower_Tulip_A__meadow.png",
-    "texture:meadow_d": "assets/kit/textures/N_Flower_Tulip_A__meadow_d.png",
-    "preview:meadow_d": "assets/kit/previews/N_Flower_Tulip_A__meadow_d.png",
-    "texture:candy": "assets/kit/textures/N_Flower_Tulip_A__candy.png",
-    "preview:candy": "assets/kit/previews/N_Flower_Tulip_A__candy.png"
+    "glb": "assets/kit/meshes/N_Flower_Tulip_A.glb"
   },
   "timings": {
     "build": 0.001,
     "mesh": 0.001,
-    "bake": 0.057,
-    "render": 0.941
+    "bake": 0.0,
+    "render": 0.0
   },
   "roblox": {
     "model": null,
     "textures": {}
-  },
-  "spec": {}
+  }
 }

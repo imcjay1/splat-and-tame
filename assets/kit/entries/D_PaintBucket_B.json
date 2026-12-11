@@ -1,12 +1,20 @@
 {
   "name": "D_PaintBucket_B",
-  "def": "tools/voxel/defs/D_PaintBucket.py",
+  "kitId": "D_PaintBucket_B",
+  "def": "tools/voxel/defs/decor/D_PaintBucket.py",
   "variant": "B",
+  "group": "decor",
   "category": "prop",
+  "example": false,
+  "tier": "S",
+  "texture": "shared",
+  "textureReason": "default",
+  "sharedTris": 580,
   "tags": [
     "decor",
     "paint"
   ],
+  "solid": false,
   "island": "any",
   "palettes": [
     "meadow_a",
@@ -21,6 +29,7 @@
     14,
     20
   ],
+  "span": 24,
   "footprintStuds": [
     12.0,
     7.0,
@@ -38,13 +47,21 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 290,
+  "tris": 580,
   "budget": 2000,
   "overBudget": false,
   "voxelCount": 1078,
+  "roles": [
+    "flower_a",
+    "flower_a.dark",
+    "metal",
+    "metal.light",
+    "trim",
+    "trim.shade"
+  ],
   "atlas": {
-    "width": 256,
-    "height": 128,
+    "width": 1024,
+    "height": 1024,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -52,7 +69,9 @@
       "name": "D_PaintBucket_B",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 290,
+      "tris": 580,
+      "transparency": 0.0,
+      "role": null,
       "size": [
         10.5,
         5.0,
@@ -63,36 +82,38 @@
         2.5,
         -0.75
       ],
-      "transparency": 0.0,
       "colour": null
     }
   ],
-  "geometryHash": "64567e80f56fd6b2",
-  "textureHash": {
-    "meadow_a": "9496d6f697701e58",
-    "candy_a": "df9af26ff35a5ae2",
-    "crystal_a": "9905c78410fae548",
-    "storm_a": "60cc207067556411",
-    "hub": "227ef168a1d59ccd"
-  },
+  "collision": [
+    {
+      "c": [
+        1.0,
+        2.0,
+        -1.0
+      ],
+      "s": [
+        10.0,
+        4.0,
+        4.0
+      ]
+    }
+  ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
+  "geometryHash": "dfee79cf8c987c1c",
+  "glbHash": "cb1a2acee3ab3a9d",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/D_PaintBucket_B.glb",
-    "texture:meadow_a": "assets/kit/textures/D_PaintBucket_B__meadow_a.png",
-    "preview:meadow_a": "assets/kit/previews/D_PaintBucket_B__meadow_a.png",
-    "texture:candy_a": "assets/kit/textures/D_PaintBucket_B__candy_a.png",
-    "preview:candy_a": "assets/kit/previews/D_PaintBucket_B__candy_a.png",
-    "texture:crystal_a": "assets/kit/textures/D_PaintBucket_B__crystal_a.png",
-    "preview:crystal_a": "assets/kit/previews/D_PaintBucket_B__crystal_a.png",
-    "texture:storm_a": "assets/kit/textures/D_PaintBucket_B__storm_a.png",
-    "preview:storm_a": "assets/kit/previews/D_PaintBucket_B__storm_a.png",
-    "texture:hub": "assets/kit/textures/D_PaintBucket_B__hub.png",
-    "preview:hub": "assets/kit/previews/D_PaintBucket_B__hub.png"
+    "glb": "assets/kit/meshes/D_PaintBucket_B.glb"
   },
   "timings": {
     "build": 0.001,
-    "mesh": 0.001,
-    "bake": 0.493,
-    "render": 4.741
+    "mesh": 0.01,
+    "bake": 0.0,
+    "render": 0.0
   },
   "roblox": {
     "model": null,

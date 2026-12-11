@@ -1,14 +1,22 @@
 {
   "name": "D_PaintFence_A",
-  "def": "tools/voxel/defs/D_PaintFence.py",
+  "kitId": "D_PaintFence_A",
+  "def": "tools/voxel/defs/decor/D_PaintFence.py",
   "variant": "A",
+  "group": "decor",
   "category": "fence",
+  "example": false,
+  "tier": "S",
+  "texture": "shared",
+  "textureReason": "default",
+  "sharedTris": 472,
   "tags": [
     "decor",
     "fence",
     "paint",
     "boundary"
   ],
+  "solid": false,
   "island": "any",
   "palettes": [
     "meadow_a",
@@ -23,6 +31,7 @@
     13,
     4
   ],
+  "span": 32,
   "footprintStuds": [
     16.0,
     6.5,
@@ -40,13 +49,24 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 342,
+  "tris": 472,
   "budget": 800,
   "overBudget": false,
   "voxelCount": 858,
+  "roles": [
+    "accent2",
+    "bark",
+    "bark.light",
+    "cloth",
+    "cloth2",
+    "flower_a",
+    "trim",
+    "trim.light",
+    "wood.shade"
+  ],
   "atlas": {
-    "width": 256,
-    "height": 256,
+    "width": 1024,
+    "height": 1024,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -54,7 +74,9 @@
       "name": "D_PaintFence_A",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 342,
+      "tris": 472,
+      "transparency": 0.0,
+      "role": null,
       "size": [
         16.0,
         6.5,
@@ -65,36 +87,134 @@
         3.25,
         0.0
       ],
-      "transparency": 0.0,
       "colour": null
     }
   ],
-  "geometryHash": "9e1e83b1b990298a",
-  "textureHash": {
-    "meadow_a": "139785b3038a097c",
-    "candy_a": "35cab488717cfc5e",
-    "crystal_a": "59f37d3cb1eb9f25",
-    "storm_a": "8784f4768a6b2c92",
-    "hub": "8014de5d75448abf"
-  },
+  "collision": [
+    {
+      "c": [
+        -7.5,
+        3.0,
+        0.0
+      ],
+      "s": [
+        1.0,
+        6.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        -6.5,
+        3.0,
+        0.5
+      ],
+      "s": [
+        1.0,
+        6.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        1.0,
+        2.5,
+        -0.5
+      ],
+      "s": [
+        14.0,
+        5.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        1.0,
+        3.0,
+        0.5
+      ],
+      "s": [
+        14.0,
+        4.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        -3.5,
+        5.5,
+        -0.5
+      ],
+      "s": [
+        3.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        0.5,
+        5.5,
+        -0.5
+      ],
+      "s": [
+        3.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        4.5,
+        5.5,
+        -0.5
+      ],
+      "s": [
+        3.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        7.5,
+        5.5,
+        -0.5
+      ],
+      "s": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        -7.5,
+        6.25,
+        0.5
+      ],
+      "s": [
+        1.0,
+        0.5,
+        1.0
+      ]
+    }
+  ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
+  "geometryHash": "f21c567c35826f4a",
+  "glbHash": "34f32b7a1543ce76",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/D_PaintFence_A.glb",
-    "texture:meadow_a": "assets/kit/textures/D_PaintFence_A__meadow_a.png",
-    "preview:meadow_a": "assets/kit/previews/D_PaintFence_A__meadow_a.png",
-    "texture:candy_a": "assets/kit/textures/D_PaintFence_A__candy_a.png",
-    "preview:candy_a": "assets/kit/previews/D_PaintFence_A__candy_a.png",
-    "texture:crystal_a": "assets/kit/textures/D_PaintFence_A__crystal_a.png",
-    "preview:crystal_a": "assets/kit/previews/D_PaintFence_A__crystal_a.png",
-    "texture:storm_a": "assets/kit/textures/D_PaintFence_A__storm_a.png",
-    "preview:storm_a": "assets/kit/previews/D_PaintFence_A__storm_a.png",
-    "texture:hub": "assets/kit/textures/D_PaintFence_A__hub.png",
-    "preview:hub": "assets/kit/previews/D_PaintFence_A__hub.png"
+    "glb": "assets/kit/meshes/D_PaintFence_A.glb"
   },
   "timings": {
-    "build": 0.001,
+    "build": 0.003,
     "mesh": 0.001,
-    "bake": 0.36,
-    "render": 3.804
+    "bake": 0.0,
+    "render": 0.0
   },
   "roblox": {
     "model": null,

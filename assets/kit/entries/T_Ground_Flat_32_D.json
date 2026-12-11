@@ -7,7 +7,9 @@
   "category": "tile",
   "example": false,
   "tier": "S",
-  "texture": "unique",
+  "texture": "shared",
+  "textureReason": "default",
+  "sharedTris": 580,
   "tags": [
     "terrain",
     "ground",
@@ -51,7 +53,7 @@
     "+z",
     "-z"
   ],
-  "tris": 4,
+  "tris": 580,
   "budget": 1500,
   "overBudget": false,
   "voxelCount": 32768,
@@ -64,7 +66,7 @@
   ],
   "atlas": {
     "width": 1024,
-    "height": 512,
+    "height": 1024,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -72,7 +74,7 @@
       "name": "T_Ground_Flat_32_D",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 4,
+      "tris": 580,
       "transparency": 0.0,
       "role": null,
       "size": [
@@ -102,27 +104,20 @@
       ]
     }
   ],
-  "geometryHash": "1dee94eb231646fd",
-  "glbHash": "50848e76c15b82ee",
-  "textureHash": {
-    "meadow": "06adf431ff06d8f4",
-    "candy": "31e5bfc9ca491a50",
-    "crystal": "e7581099b4756c47",
-    "storm": "5479dc6d1d41461b"
-  },
+  "collisionMode": "kit",
+  "collisionLimit": 12,
+  "geometryHash": "d999c1d12aa78e5d",
+  "glbHash": "d1881116f0c21187",
+  "textureHash": {},
   "spec": {},
   "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/T_Ground_Flat_32_D.glb",
-    "texture:meadow": "assets/kit/textures/T_Ground_Flat_32_D__meadow.png",
-    "texture:candy": "assets/kit/textures/T_Ground_Flat_32_D__candy.png",
-    "texture:crystal": "assets/kit/textures/T_Ground_Flat_32_D__crystal.png",
-    "texture:storm": "assets/kit/textures/T_Ground_Flat_32_D__storm.png"
+    "glb": "assets/kit/meshes/T_Ground_Flat_32_D.glb"
   },
   "timings": {
-    "build": 0.002,
-    "mesh": 0.016,
-    "bake": 0.295,
-    "render": 0.354
+    "build": 0.006,
+    "mesh": 0.008,
+    "bake": 0.0,
+    "render": 0.009
   }
 }

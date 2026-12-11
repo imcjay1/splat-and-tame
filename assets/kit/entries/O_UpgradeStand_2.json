@@ -1,19 +1,40 @@
 {
   "name": "O_UpgradeStand_2",
+  "kitId": "O_UpgradeStand_2",
   "def": "tools/voxel/defs/structures/O_UpgradeStand.py",
   "variant": "2",
+  "group": "structures",
   "category": "prop",
+  "example": false,
+  "tier": "S",
+  "texture": "shared",
+  "textureReason": "default",
+  "sharedTris": 826,
   "tags": [
     "stand",
     "interactable",
     "solid"
   ],
+  "solid": true,
   "island": "meadow",
   "palettes": [
     "meadow",
     "candy",
     "crystal",
-    "storm"
+    "storm",
+    "candy_a",
+    "candy_b",
+    "candy_cb",
+    "candy_d",
+    "candy_eb",
+    "crystal_a",
+    "crystal_b",
+    "crystal_cb",
+    "storm_a",
+    "storm_b",
+    "storm_cb",
+    "storm_d",
+    "storm_eb"
   ],
   "voxelSize": 0.5,
   "voxels": [
@@ -21,6 +42,7 @@
     24,
     12
   ],
+  "span": 24,
   "footprintStuds": [
     8.0,
     12.0,
@@ -38,13 +60,28 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 398,
+  "tris": 826,
   "budget": 1100,
   "overBudget": false,
   "voxelCount": 1840,
+  "roles": [
+    "bark",
+    "gold",
+    "gold.light",
+    "gold.shade",
+    "metal",
+    "stone",
+    "stone.light",
+    "stone.shade",
+    "trim",
+    "window",
+    "wood",
+    "wood.light",
+    "wood.shade"
+  ],
   "atlas": {
-    "width": 256,
-    "height": 256,
+    "width": 1024,
+    "height": 1024,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -52,7 +89,9 @@
       "name": "O_UpgradeStand_2",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 398,
+      "tris": 826,
+      "transparency": 0.0,
+      "role": null,
       "size": [
         8.0,
         12.0,
@@ -63,33 +102,137 @@
         6.0,
         0.0
       ],
-      "transparency": 0.0,
       "colour": null
     }
   ],
-  "geometryHash": "87f61c949ca8f35f",
-  "textureHash": {
-    "meadow": "04bae2f91dfe211e",
-    "candy": "dc3e2b8c382cf7de",
-    "crystal": "918c96758c5e6d14",
-    "storm": "78d825c91b8d552a"
+  "collision": [
+    {
+      "c": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "s": [
+        8.0,
+        2.0,
+        6.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        3.0,
+        1.0
+      ],
+      "s": [
+        8.0,
+        2.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        3.0,
+        -2.0
+      ],
+      "s": [
+        4.0,
+        2.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        -3.0,
+        7.0,
+        2.0
+      ],
+      "s": [
+        2.0,
+        6.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        3.0,
+        7.0,
+        2.0
+      ],
+      "s": [
+        2.0,
+        6.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        7.0,
+        0.0
+      ],
+      "s": [
+        4.0,
+        2.0,
+        6.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        9.0,
+        1.0
+      ],
+      "s": [
+        4.0,
+        2.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        11.0,
+        -2.0
+      ],
+      "s": [
+        4.0,
+        2.0,
+        2.0
+      ]
+    }
+  ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
+  "geometryHash": "79e8708bde64af1e",
+  "glbHash": "26105491d67e2a1c",
+  "textureHash": {},
+  "spec": {},
+  "sockets": {
+    "plateBack": {
+      "face": "Back",
+      "sizeStuds": [
+        7,
+        4
+      ],
+      "centreStuds": [
+        0,
+        7,
+        3.0
+      ],
+      "note": "plate flush with the +Z bounding face; SurfaceGui Face = Back"
+    },
+    "standOn": "the 6 x 6 stud plinth, centred; the plinth top is 3 studs up"
   },
   "files": {
-    "glb": "assets/kit/meshes/O_UpgradeStand_2.glb",
-    "texture:meadow": "assets/kit/textures/O_UpgradeStand_2__meadow.png",
-    "preview:meadow": "assets/kit/previews/O_UpgradeStand_2__meadow.png",
-    "texture:candy": "assets/kit/textures/O_UpgradeStand_2__candy.png",
-    "preview:candy": "assets/kit/previews/O_UpgradeStand_2__candy.png",
-    "texture:crystal": "assets/kit/textures/O_UpgradeStand_2__crystal.png",
-    "preview:crystal": "assets/kit/previews/O_UpgradeStand_2__crystal.png",
-    "texture:storm": "assets/kit/textures/O_UpgradeStand_2__storm.png",
-    "preview:storm": "assets/kit/previews/O_UpgradeStand_2__storm.png"
+    "glb": "assets/kit/meshes/O_UpgradeStand_2.glb"
   },
   "timings": {
-    "build": 0.017,
-    "mesh": 0.013,
-    "bake": 0.302,
-    "render": 1.943
+    "build": 0.003,
+    "mesh": 0.01,
+    "bake": 0.0,
+    "render": 0.0
   },
   "roblox": {
     "model": null,

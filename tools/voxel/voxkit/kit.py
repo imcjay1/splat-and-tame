@@ -259,6 +259,25 @@ def mesh_piece(g, meta: dict, asset: str, primary, vox: float, budget: int):
     return res, mode, why, shared_tris
 
 
+def collision_policy(kid: str, meta: dict) -> tuple[str, int]:
+    """(mode, box limit). mode: 'kit' (greedy boxes from the voxels), 'layout' (META['collision'] = 'layout': large
+    walkable pieces whose collision the layout's collisionSlabs own) or 'none' (META['collision'] = 'none', or a
+    kit_config noCollisionPrefixes KitId: island undersides and the keel, which nobody walks on). Limit: META
+    max_col_boxes, else the longest kit_config collisionBoxLimits prefix (massif masses 24), else maxCollisionBoxes."""
+    flag = meta.get("collision")
+    if flag in ("layout", "none"):
+        mode = flag
+    elif any(kid.startswith(p) for p in CONFIG.get("noCollisionPrefixes", [])):
+        mode = "none"
+    else:
+        mode = "kit"
+    if meta.get("max_col_boxes"):
+        return mode, int(meta["max_col_boxes"])
+    lim = CONFIG.get("collisionBoxLimits", {})
+    best = max((p for p in lim if kid.startswith(p)), key=len, default=None)
+    return mode, int(lim[best]) if best else int(CONFIG["maxCollisionBoxes"])
+
+
 def atlas_path(palette: str) -> str:
     return os.path.join(KIT, "textures", f"atlas__{palette}.png")
 
@@ -300,8 +319,8 @@ def build_asset(d, asset: str, params: dict, voxel: float | None = None, palette
     texs = {p: mesher.texture(g, res, palmod.load(p), ao=CONFIG.get("ao", True)) for p in pals}
     t_bake = time.perf_counter() - t2
     walk_y = meta.get("ground_y") if "walkable" in meta.get("tags", []) else None
-    cols = collision.boxes(g, vox, tier, walkable_y=walk_y,
-                           max_boxes=meta.get("max_col_boxes", CONFIG["maxCollisionBoxes"]))
+    col_mode, col_limit = collision_policy(asset, meta)
+    cols = [] if col_mode != "kit" else collision.boxes(g, vox, tier, walkable_y=walk_y, max_boxes=col_limit)
 
     files: dict[str, str] = {}
     t_render = 0.0
@@ -397,6 +416,8 @@ def build_asset(d, asset: str, params: dict, voxel: float | None = None, palette
             "colour": None if p.textured else {pl: palmod.load(pl).hex(p.role) for pl in pals},
         } for p in res.parts],
         "collision": cols,
+        "collisionMode": col_mode,  # kit: boxes above; layout: the layout's collisionSlabs own it; none: never collides
+        "collisionLimit": col_limit,
         "geometryHash": ghash,
         "glbHash": glb_hash,  # the exact file uploaded; changes with exporter fixes even when the voxels do not
         "textureHash": thash,

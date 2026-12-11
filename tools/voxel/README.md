@@ -66,7 +66,11 @@ Group drivers: assembly pieces without `META["size"]` (landmarks) are built by t
 
 `ctx`: `params` (variant dict, with `variant`), `voxel`, `tier`, `tile` (voxels per 16 studs), `rng`, `seed`,
 `studs(n)`. Other META keys: `budget`, `ground_y`, `closed`, `preview_tile` (nx, nz), `texture` ("shared", the
-default, or "unique"; see Textures), `max_col_boxes`, `category`, `spec`.
+default, or "unique"; see Textures), `max_col_boxes`, `collision` ("layout": the layout's collisionSlabs own this
+piece's collision, for large walkable tiles; "none": never collides; a list is a note only), `category`, `spec`.
+Collision box limits: `max_col_boxes`, else `kit_config.json` `collisionBoxLimits` by KitId prefix (`T_Massif_` 24),
+else 12; `noCollisionPrefixes` (`T_Underside_`, which covers the keel) get no boxes. The entry records
+`collisionMode` and `collisionLimit`.
 
 Paint with palette roles (`docs/palettes.md`): `grass`, `soil`, `rock`, `stone`, `path`, `wood`, `bark`, `leaf`,
 `leaf_alt`, `roof`, `cloth`, `cloth2`, `metal`, `gold`, `trim`, `accent`, `accent2`, `glow`, `water`, `snow`,
@@ -79,7 +83,8 @@ mirror_x, grass_cap, strata, bricks, planks, speckle, patches, exposed_top/side)
 `disc_mask`, `stepped_sphere_mask`, `puff` (stepped dome, lit crown, shaded underside), `paint_lit_and_shaded`,
 `trunk` (chunky, chamfered, stepped root flare, root stubs), `branch`, `fruit`, `fruit_cluster`, `tuft`, `flower`,
 `boulder` (stacked faceted slabs), `crack`, `moss_cap`, `carve_glyph` (rune grooves with Neon backs, `RUNES`),
-`poisson`. These APIs only ever gain parameters.
+`bevel` (stepped chamfer of exposed top, bottom or upright edges, any depth; `closed` keeps tile seams flush; clears
+or repaints with a rim role; made for T-tier shell pieces), `poisson`. These APIs only ever gain parameters.
 
 Reference pieces: `tools/voxel/examples/` (terrain tiles, rim edge, path, fence, gate arch, outpost hut), built with
 `build.py --examples` into `examples/_build/` (git-ignored), sheet in `examples/examples_sheet.png`. They never enter

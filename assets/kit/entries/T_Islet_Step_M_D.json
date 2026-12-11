@@ -8,6 +8,8 @@
   "example": false,
   "tier": "S",
   "texture": "unique",
+  "textureReason": "over budget with the area atlas",
+  "sharedTris": 882,
   "tags": [
     "terrain",
     "islet",
@@ -99,6 +101,8 @@
       ]
     }
   ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
   "geometryHash": "7ec26f5e22a652a2",
   "glbHash": "af96ae5c236692d2",
   "textureHash": {
@@ -117,9 +121,9 @@
     "texture:storm": "assets/kit/textures/T_Islet_Step_M_D__storm.png"
   },
   "timings": {
-    "build": 0.013,
-    "mesh": 0.016,
-    "bake": 0.269,
+    "build": 0.003,
+    "mesh": 0.012,
+    "bake": 0.085,
     "render": 0.0
   },
   "roblox": {

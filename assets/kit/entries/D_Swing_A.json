@@ -1,13 +1,21 @@
 {
   "name": "D_Swing_A",
-  "def": "tools/voxel/defs/D_Swing.py",
+  "kitId": "D_Swing_A",
+  "def": "tools/voxel/defs/decor/D_Swing.py",
   "variant": "A",
+  "group": "decor",
   "category": "prop",
+  "example": false,
+  "tier": "S",
+  "texture": "shared",
+  "textureReason": "default",
+  "sharedTris": 516,
   "tags": [
     "decor",
     "swing",
     "play"
   ],
+  "solid": false,
   "island": "any",
   "palettes": [
     "meadow_a",
@@ -22,6 +30,7 @@
     28,
     16
   ],
+  "span": 28,
   "footprintStuds": [
     12.0,
     14.0,
@@ -39,13 +48,22 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 408,
+  "tris": 516,
   "budget": 2000,
   "overBudget": false,
   "voxelCount": 576,
+  "roles": [
+    "bark",
+    "bark.shade",
+    "flower_a.light",
+    "flower_a.shade",
+    "trim",
+    "wood",
+    "wood.light"
+  ],
   "atlas": {
-    "width": 256,
-    "height": 256,
+    "width": 1024,
+    "height": 1024,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -53,7 +71,9 @@
       "name": "D_Swing_A",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 408,
+      "tris": 516,
+      "transparency": 0.0,
+      "role": null,
       "size": [
         10.0,
         13.5,
@@ -64,36 +84,25 @@
         6.75,
         0.0
       ],
-      "transparency": 0.0,
       "colour": null
     }
   ],
-  "geometryHash": "52f6a1905646fb89",
-  "textureHash": {
-    "meadow_a": "a3e160429f2cb124",
-    "candy_a": "730882cd1d6363ae",
-    "crystal_a": "ab9ee01804b82470",
-    "storm_a": "dba1b8d7cb425a6d",
-    "hub": "ffce1382467c01be"
-  },
+  "collision": [],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
+  "geometryHash": "abf4c2c64e58d1f3",
+  "glbHash": "5bd8fb5cab59a54d",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/D_Swing_A.glb",
-    "texture:meadow_a": "assets/kit/textures/D_Swing_A__meadow_a.png",
-    "preview:meadow_a": "assets/kit/previews/D_Swing_A__meadow_a.png",
-    "texture:candy_a": "assets/kit/textures/D_Swing_A__candy_a.png",
-    "preview:candy_a": "assets/kit/previews/D_Swing_A__candy_a.png",
-    "texture:crystal_a": "assets/kit/textures/D_Swing_A__crystal_a.png",
-    "preview:crystal_a": "assets/kit/previews/D_Swing_A__crystal_a.png",
-    "texture:storm_a": "assets/kit/textures/D_Swing_A__storm_a.png",
-    "preview:storm_a": "assets/kit/previews/D_Swing_A__storm_a.png",
-    "texture:hub": "assets/kit/textures/D_Swing_A__hub.png",
-    "preview:hub": "assets/kit/previews/D_Swing_A__hub.png"
+    "glb": "assets/kit/meshes/D_Swing_A.glb"
   },
   "timings": {
-    "build": 0.001,
-    "mesh": 0.019,
-    "bake": 0.33,
-    "render": 1.906
+    "build": 0.006,
+    "mesh": 0.004,
+    "bake": 0.0,
+    "render": 0.0
   },
   "roblox": {
     "model": null,

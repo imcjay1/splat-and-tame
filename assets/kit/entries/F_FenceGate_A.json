@@ -1,12 +1,20 @@
 {
   "name": "F_FenceGate_A",
+  "kitId": "F_FenceGate_A",
   "def": "tools/voxel/defs/structures/F_FenceGate.py",
   "variant": "A",
+  "group": "structures",
   "category": "fence",
+  "example": false,
+  "tier": "S",
+  "texture": "shared",
+  "textureReason": "default",
+  "sharedTris": 240,
   "tags": [
     "fence",
     "boundary"
   ],
+  "solid": false,
   "island": "meadow",
   "palettes": [
     "meadow",
@@ -18,6 +26,7 @@
     9,
     4
   ],
+  "span": 16,
   "footprintStuds": [
     8.0,
     4.5,
@@ -35,13 +44,19 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 136,
+  "tris": 240,
   "budget": 300,
   "overBudget": false,
   "voxelCount": 255,
+  "roles": [
+    "metal",
+    "wood",
+    "wood.light",
+    "wood.shade"
+  ],
   "atlas": {
-    "width": 128,
-    "height": 128,
+    "width": 1024,
+    "height": 1024,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -49,7 +64,9 @@
       "name": "F_FenceGate_A",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 136,
+      "tris": 240,
+      "transparency": 0.0,
+      "role": null,
       "size": [
         8.0,
         4.5,
@@ -60,27 +77,110 @@
         2.25,
         0.0
       ],
-      "transparency": 0.0,
       "colour": null
     }
   ],
-  "geometryHash": "9e2ba9ee51831aeb",
-  "textureHash": {
-    "meadow": "4f66606e930cf158",
-    "candy": "bc5a115e7fe86d70"
-  },
+  "collision": [
+    {
+      "c": [
+        -3.0,
+        2.25,
+        0.0
+      ],
+      "s": [
+        2.0,
+        4.5,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        1.0,
+        1.5,
+        0.0
+      ],
+      "s": [
+        6.0,
+        1.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        2.5,
+        -0.5
+      ],
+      "s": [
+        4.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        0.5,
+        2.5,
+        0.5
+      ],
+      "s": [
+        3.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        3.5,
+        3.0,
+        -0.5
+      ],
+      "s": [
+        1.0,
+        2.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        2.5,
+        3.5,
+        0.0
+      ],
+      "s": [
+        1.0,
+        1.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        3.5,
+        3.5,
+        0.5
+      ],
+      "s": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    }
+  ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
+  "geometryHash": "4b898c1e2e2a24a3",
+  "glbHash": "36e8f22ad008dbef",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/F_FenceGate_A.glb",
-    "texture:meadow": "assets/kit/textures/F_FenceGate_A__meadow.png",
-    "preview:meadow": "assets/kit/previews/F_FenceGate_A__meadow.png",
-    "texture:candy": "assets/kit/textures/F_FenceGate_A__candy.png",
-    "preview:candy": "assets/kit/previews/F_FenceGate_A__candy.png"
+    "glb": "assets/kit/meshes/F_FenceGate_A.glb"
   },
   "timings": {
-    "build": 0.009,
+    "build": 0.003,
     "mesh": 0.001,
-    "bake": 0.052,
-    "render": 1.416
+    "bake": 0.0,
+    "render": 0.0
   },
   "roblox": {
     "model": null,

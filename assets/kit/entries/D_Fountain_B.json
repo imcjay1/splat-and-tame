@@ -1,14 +1,22 @@
 {
   "name": "D_Fountain_B",
-  "def": "tools/voxel/defs/D_Fountain.py",
+  "kitId": "D_Fountain_B",
+  "def": "tools/voxel/defs/decor/D_Fountain.py",
   "variant": "B",
+  "group": "decor",
   "category": "prop",
+  "example": false,
+  "tier": "S",
+  "texture": "shared",
+  "textureReason": "default",
+  "sharedTris": 528,
   "tags": [
     "decor",
     "fountain",
     "water",
     "solid"
   ],
+  "solid": true,
   "island": "any",
   "palettes": [
     "meadow_a",
@@ -23,6 +31,7 @@
     20,
     20
   ],
+  "span": 20,
   "footprintStuds": [
     10.0,
     10.0,
@@ -40,13 +49,24 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 328,
+  "tris": 528,
   "budget": 2000,
   "overBudget": false,
   "voxelCount": 2730,
+  "roles": [
+    "flower_a",
+    "ink",
+    "leaf",
+    "leaf.light",
+    "snow",
+    "stone",
+    "stone.light",
+    "stone.shade",
+    "water"
+  ],
   "atlas": {
-    "width": 256,
-    "height": 256,
+    "width": 1024,
+    "height": 1024,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -54,7 +74,9 @@
       "name": "D_Fountain_B",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 286,
+      "tris": 484,
+      "transparency": 0.0,
+      "role": null,
       "size": [
         9.0,
         8.5,
@@ -65,14 +87,15 @@
         4.25,
         0.0
       ],
-      "transparency": 0.0,
       "colour": null
     },
     {
       "name": "D_Fountain_B_Water",
       "material": "Glass",
-      "textured": false,
-      "tris": 42,
+      "textured": true,
+      "tris": 44,
+      "transparency": 0.35,
+      "role": "water",
       "size": [
         7.0,
         2.5,
@@ -83,42 +106,170 @@
         5.25,
         0.0
       ],
-      "transparency": 0.35,
-      "colour": {
-        "meadow_a": "#5FBDEB",
-        "candy_a": "#7FD6F2",
-        "crystal_a": "#6EC8F5",
-        "storm_a": "#3FA8C8",
-        "hub": "#5FBDEB"
-      }
+      "colour": null
     }
   ],
-  "geometryHash": "19460af3a1b9b5ae",
-  "textureHash": {
-    "meadow_a": "6f02fd5ed8dfded9",
-    "candy_a": "36210bb84bc4bfc4",
-    "crystal_a": "e991ebc795e887ea",
-    "storm_a": "e39405ab0ca09a28",
-    "hub": "cfae42237df7ce43"
-  },
+  "collision": [
+    {
+      "c": [
+        0.0,
+        2.0,
+        0.0
+      ],
+      "s": [
+        10.0,
+        4.0,
+        6.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        2.0,
+        -3.5
+      ],
+      "s": [
+        8.0,
+        4.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        2.0,
+        3.5
+      ],
+      "s": [
+        8.0,
+        4.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        2.0,
+        -4.5
+      ],
+      "s": [
+        6.0,
+        4.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        2.0,
+        4.5
+      ],
+      "s": [
+        6.0,
+        4.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        5.0,
+        0.0
+      ],
+      "s": [
+        4.0,
+        2.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        5.0,
+        -1.5
+      ],
+      "s": [
+        2.0,
+        2.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        5.0,
+        1.5
+      ],
+      "s": [
+        2.0,
+        2.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        7.0,
+        0.0
+      ],
+      "s": [
+        2.0,
+        2.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        -1.5,
+        7.5,
+        -0.5
+      ],
+      "s": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        1.5,
+        7.5,
+        -0.5
+      ],
+      "s": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        8.5,
+        -0.5
+      ],
+      "s": [
+        2.0,
+        1.0,
+        1.0
+      ]
+    }
+  ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
+  "geometryHash": "d13a37f8afe2efd9",
+  "glbHash": "2831053a2bd4534b",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/D_Fountain_B.glb",
-    "texture:meadow_a": "assets/kit/textures/D_Fountain_B__meadow_a.png",
-    "preview:meadow_a": "assets/kit/previews/D_Fountain_B__meadow_a.png",
-    "texture:candy_a": "assets/kit/textures/D_Fountain_B__candy_a.png",
-    "preview:candy_a": "assets/kit/previews/D_Fountain_B__candy_a.png",
-    "texture:crystal_a": "assets/kit/textures/D_Fountain_B__crystal_a.png",
-    "preview:crystal_a": "assets/kit/previews/D_Fountain_B__crystal_a.png",
-    "texture:storm_a": "assets/kit/textures/D_Fountain_B__storm_a.png",
-    "preview:storm_a": "assets/kit/previews/D_Fountain_B__storm_a.png",
-    "texture:hub": "assets/kit/textures/D_Fountain_B__hub.png",
-    "preview:hub": "assets/kit/previews/D_Fountain_B__hub.png"
+    "glb": "assets/kit/meshes/D_Fountain_B.glb"
   },
   "timings": {
     "build": 0.001,
-    "mesh": 0.028,
-    "bake": 0.526,
-    "render": 6.123
+    "mesh": 0.002,
+    "bake": 0.0,
+    "render": 0.0
   },
   "roblox": {
     "model": null,

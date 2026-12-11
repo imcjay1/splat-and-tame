@@ -1,13 +1,21 @@
 {
   "name": "D_FloatRock_B",
-  "def": "tools/voxel/defs/D_FloatRock.py",
+  "kitId": "D_FloatRock_B",
+  "def": "tools/voxel/defs/decor/D_FloatRock.py",
   "variant": "B",
+  "group": "decor",
   "category": "rock",
+  "example": false,
+  "tier": "S",
+  "texture": "shared",
+  "textureReason": "default",
+  "sharedTris": 2440,
   "tags": [
     "decor",
     "sky",
     "islet"
   ],
+  "solid": false,
   "island": "any",
   "palettes": [
     "meadow_a",
@@ -22,6 +30,7 @@
     38,
     24
   ],
+  "span": 38,
   "footprintStuds": [
     12.0,
     19.0,
@@ -39,13 +48,28 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 1710,
+  "tris": 2440,
   "budget": 2500,
   "overBudget": false,
   "voxelCount": 3927,
+  "roles": [
+    "bark",
+    "flower_a",
+    "flower_b",
+    "grass",
+    "grass.light",
+    "grass.shade",
+    "leaf",
+    "leaf.light",
+    "leaf.shade",
+    "rock",
+    "rock.shade",
+    "soil",
+    "soil.shade"
+  ],
   "atlas": {
-    "width": 512,
-    "height": 256,
+    "width": 1024,
+    "height": 1024,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -53,7 +77,9 @@
       "name": "D_FloatRock_B",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 1710,
+      "tris": 2440,
+      "transparency": 0.0,
+      "role": null,
       "size": [
         10.5,
         18.0,
@@ -64,36 +90,86 @@
         9.0,
         0.0
       ],
-      "transparency": 0.0,
       "colour": null
     }
   ],
-  "geometryHash": "6cdca2332cbf7423",
-  "textureHash": {
-    "meadow_a": "5fbbefc769fa266a",
-    "candy_a": "5df64890a01f3e44",
-    "crystal_a": "03c02b2f82e590f6",
-    "storm_a": "b9ac33c6345038e5",
-    "hub": "7bc42d75fcf4f3ee"
-  },
+  "collision": [
+    {
+      "c": [
+        0.0,
+        8.0,
+        0.0
+      ],
+      "s": [
+        4.0,
+        16.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        -4.0,
+        8.0,
+        0.0
+      ],
+      "s": [
+        4.0,
+        8.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        8.0,
+        -4.0
+      ],
+      "s": [
+        4.0,
+        8.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        8.0,
+        4.0
+      ],
+      "s": [
+        4.0,
+        8.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        4.0,
+        8.0,
+        0.0
+      ],
+      "s": [
+        4.0,
+        8.0,
+        4.0
+      ]
+    }
+  ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
+  "geometryHash": "d7f1741bc0aa383c",
+  "glbHash": "d3af0ef810809bee",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/D_FloatRock_B.glb",
-    "texture:meadow_a": "assets/kit/textures/D_FloatRock_B__meadow_a.png",
-    "preview:meadow_a": "assets/kit/previews/D_FloatRock_B__meadow_a.png",
-    "texture:candy_a": "assets/kit/textures/D_FloatRock_B__candy_a.png",
-    "preview:candy_a": "assets/kit/previews/D_FloatRock_B__candy_a.png",
-    "texture:crystal_a": "assets/kit/textures/D_FloatRock_B__crystal_a.png",
-    "preview:crystal_a": "assets/kit/previews/D_FloatRock_B__crystal_a.png",
-    "texture:storm_a": "assets/kit/textures/D_FloatRock_B__storm_a.png",
-    "preview:storm_a": "assets/kit/previews/D_FloatRock_B__storm_a.png",
-    "texture:hub": "assets/kit/textures/D_FloatRock_B__hub.png",
-    "preview:hub": "assets/kit/previews/D_FloatRock_B__hub.png"
+    "glb": "assets/kit/meshes/D_FloatRock_B.glb"
   },
   "timings": {
-    "build": 0.159,
-    "mesh": 0.035,
-    "bake": 2.152,
-    "render": 6.802
+    "build": 0.071,
+    "mesh": 0.003,
+    "bake": 0.0,
+    "render": 0.0
   },
   "roblox": {
     "model": null,

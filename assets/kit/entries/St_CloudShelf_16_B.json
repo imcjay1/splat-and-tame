@@ -1,14 +1,22 @@
 {
   "name": "St_CloudShelf_16_B",
+  "kitId": "St_CloudShelf_16_B",
   "def": "tools/voxel/defs/storm/St_CloudShelf_16.py",
   "variant": "B",
+  "group": "storm",
   "category": "tile",
+  "example": false,
+  "tier": "S",
+  "texture": "shared",
+  "textureReason": "default",
+  "sharedTris": 2358,
   "tags": [
     "ground",
     "walkable",
     "storm",
     "cloud"
   ],
+  "solid": false,
   "island": "storm",
   "palettes": [
     "storm_a",
@@ -28,6 +36,7 @@
     18,
     32
   ],
+  "span": 32,
   "footprintStuds": [
     16.0,
     9.0,
@@ -45,13 +54,20 @@
   ],
   "groundY": 4.5,
   "closedSides": [],
-  "tris": 1218,
+  "tris": 2358,
   "budget": 2500,
   "overBudget": false,
   "voxelCount": 3665,
+  "roles": [
+    "cloud_dark",
+    "cloud_grey",
+    "cloud_grey.light",
+    "stone.light",
+    "trim"
+  ],
   "atlas": {
-    "width": 512,
-    "height": 256,
+    "width": 1024,
+    "height": 1024,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -59,7 +75,9 @@
       "name": "St_CloudShelf_16_B",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 1218,
+      "tris": 2358,
+      "transparency": 0.0,
+      "role": null,
       "size": [
         16.0,
         3.5,
@@ -70,51 +88,38 @@
         2.75,
         0.0
       ],
-      "transparency": 0.0,
       "colour": null
     }
   ],
-  "geometryHash": "2db91719613de3f4",
-  "textureHash": {
-    "storm_a": "da8387df6a389d11",
-    "storm_ab": "da8387df6a389d11",
-    "storm_b": "da8387df6a389d11",
-    "storm_bb": "da8387df6a389d11",
-    "storm_c": "da8387df6a389d11",
-    "storm_cb": "da8387df6a389d11",
-    "storm_d": "da8387df6a389d11",
-    "storm_db": "da8387df6a389d11",
-    "storm_e": "da8387df6a389d11",
-    "storm_eb": "da8387df6a389d11"
-  },
+  "collision": [
+    {
+      "c": [
+        0.0,
+        2.25,
+        0.0
+      ],
+      "s": [
+        16.0,
+        4.5,
+        16.0
+      ]
+    }
+  ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
+  "geometryHash": "79f2102112204a3c",
+  "glbHash": "3f2bfb7bd03c01f1",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/St_CloudShelf_16_B.glb",
-    "texture:storm_a": "assets/kit/textures/St_CloudShelf_16_B__storm_a.png",
-    "preview:storm_a": "assets/kit/previews/St_CloudShelf_16_B__storm_a.png",
-    "texture:storm_ab": "assets/kit/textures/St_CloudShelf_16_B__storm_ab.png",
-    "preview:storm_ab": "assets/kit/previews/St_CloudShelf_16_B__storm_ab.png",
-    "texture:storm_b": "assets/kit/textures/St_CloudShelf_16_B__storm_b.png",
-    "preview:storm_b": "assets/kit/previews/St_CloudShelf_16_B__storm_b.png",
-    "texture:storm_bb": "assets/kit/textures/St_CloudShelf_16_B__storm_bb.png",
-    "preview:storm_bb": "assets/kit/previews/St_CloudShelf_16_B__storm_bb.png",
-    "texture:storm_c": "assets/kit/textures/St_CloudShelf_16_B__storm_c.png",
-    "preview:storm_c": "assets/kit/previews/St_CloudShelf_16_B__storm_c.png",
-    "texture:storm_cb": "assets/kit/textures/St_CloudShelf_16_B__storm_cb.png",
-    "preview:storm_cb": "assets/kit/previews/St_CloudShelf_16_B__storm_cb.png",
-    "texture:storm_d": "assets/kit/textures/St_CloudShelf_16_B__storm_d.png",
-    "preview:storm_d": "assets/kit/previews/St_CloudShelf_16_B__storm_d.png",
-    "texture:storm_db": "assets/kit/textures/St_CloudShelf_16_B__storm_db.png",
-    "preview:storm_db": "assets/kit/previews/St_CloudShelf_16_B__storm_db.png",
-    "texture:storm_e": "assets/kit/textures/St_CloudShelf_16_B__storm_e.png",
-    "preview:storm_e": "assets/kit/previews/St_CloudShelf_16_B__storm_e.png",
-    "texture:storm_eb": "assets/kit/textures/St_CloudShelf_16_B__storm_eb.png",
-    "preview:storm_eb": "assets/kit/previews/St_CloudShelf_16_B__storm_eb.png"
+    "glb": "assets/kit/meshes/St_CloudShelf_16_B.glb"
   },
   "timings": {
-    "build": 0.003,
-    "mesh": 0.011,
-    "bake": 1.43,
-    "render": 9.49
+    "build": 0.002,
+    "mesh": 0.009,
+    "bake": 0.0,
+    "render": 0.0
   },
   "roblox": {
     "model": null,

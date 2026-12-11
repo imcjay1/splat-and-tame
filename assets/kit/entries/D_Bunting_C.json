@@ -1,20 +1,29 @@
 {
   "name": "D_Bunting_C",
-  "def": "tools/voxel/defs/D_Bunting.py",
+  "kitId": "D_Bunting_C",
+  "def": "tools/voxel/defs/decor/D_Bunting.py",
   "variant": "C",
+  "group": "decor",
   "category": "prop",
+  "example": false,
+  "tier": "S",
+  "texture": "shared",
+  "textureReason": "default",
+  "sharedTris": 364,
   "tags": [
     "decor",
     "bunting",
     "flag"
   ],
+  "solid": false,
   "island": "any",
   "palettes": [
     "meadow_a",
     "candy_a",
     "crystal_a",
     "storm_a",
-    "hub"
+    "hub",
+    "candy_db"
   ],
   "voxelSize": 0.5,
   "voxels": [
@@ -22,6 +31,7 @@
     18,
     4
   ],
+  "span": 32,
   "footprintStuds": [
     16.0,
     9.0,
@@ -39,13 +49,32 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 296,
+  "tris": 364,
   "budget": 2000,
   "overBudget": false,
   "voxelCount": 258,
+  "roles": [
+    "bark",
+    "bark.light",
+    "bark.shade",
+    "cloth",
+    "cloth.light",
+    "cloth.shade",
+    "flower_a",
+    "flower_a.light",
+    "flower_a.shade",
+    "flower_b",
+    "flower_b.light",
+    "flower_b.shade",
+    "glow",
+    "metal",
+    "roof",
+    "roof.light",
+    "roof.shade"
+  ],
   "atlas": {
-    "width": 256,
-    "height": 128,
+    "width": 1024,
+    "height": 1024,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -53,7 +82,9 @@
       "name": "D_Bunting_C",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 268,
+      "tris": 336,
+      "transparency": 0.0,
+      "role": null,
       "size": [
         16.0,
         8.5,
@@ -64,7 +95,6 @@
         4.25,
         0.0
       ],
-      "transparency": 0.0,
       "colour": null
     },
     {
@@ -72,6 +102,8 @@
       "material": "Neon",
       "textured": false,
       "tris": 28,
+      "transparency": 0.0,
+      "role": "glow",
       "size": [
         7.0,
         2.0,
@@ -82,42 +114,153 @@
         4.5,
         -0.25
       ],
-      "transparency": 0.0,
       "colour": {
         "meadow_a": "#FFE9A0",
         "candy_a": "#8FF0D0",
         "crystal_a": "#9AD8FF",
         "storm_a": "#3FE0D0",
-        "hub": "#FFE9A0"
+        "hub": "#FFE9A0",
+        "candy_db": "#8FF0D0"
       }
     }
   ],
-  "geometryHash": "1d184269b375cbeb",
-  "textureHash": {
-    "meadow_a": "a88db2d875d0bd83",
-    "candy_a": "6f2f2ed23c6bc41e",
-    "crystal_a": "b4b02116edd5f3f4",
-    "storm_a": "905139d00dfd628e",
-    "hub": "8c682bf467facdd4"
-  },
+  "collision": [
+    {
+      "c": [
+        -7.5,
+        4.0,
+        0.0
+      ],
+      "s": [
+        1.0,
+        8.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        7.5,
+        4.0,
+        0.0
+      ],
+      "s": [
+        1.0,
+        8.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        -4.0,
+        5.5,
+        -0.5
+      ],
+      "s": [
+        2.0,
+        3.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        -1.0,
+        5.0,
+        -0.5
+      ],
+      "s": [
+        2.0,
+        2.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        2.0,
+        5.0,
+        -0.5
+      ],
+      "s": [
+        2.0,
+        2.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        4.5,
+        5.5,
+        -0.5
+      ],
+      "s": [
+        1.0,
+        3.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        -2.5,
+        5.5,
+        -0.5
+      ],
+      "s": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        0.5,
+        5.5,
+        -0.5
+      ],
+      "s": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        5.5,
+        5.5,
+        -0.5
+      ],
+      "s": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        3.5,
+        6.5,
+        -0.5
+      ],
+      "s": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    }
+  ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
+  "geometryHash": "3733784b8a9111ad",
+  "glbHash": "d11f1b2deb2953da",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/D_Bunting_C.glb",
-    "texture:meadow_a": "assets/kit/textures/D_Bunting_C__meadow_a.png",
-    "preview:meadow_a": "assets/kit/previews/D_Bunting_C__meadow_a.png",
-    "texture:candy_a": "assets/kit/textures/D_Bunting_C__candy_a.png",
-    "preview:candy_a": "assets/kit/previews/D_Bunting_C__candy_a.png",
-    "texture:crystal_a": "assets/kit/textures/D_Bunting_C__crystal_a.png",
-    "preview:crystal_a": "assets/kit/previews/D_Bunting_C__crystal_a.png",
-    "texture:storm_a": "assets/kit/textures/D_Bunting_C__storm_a.png",
-    "preview:storm_a": "assets/kit/previews/D_Bunting_C__storm_a.png",
-    "texture:hub": "assets/kit/textures/D_Bunting_C__hub.png",
-    "preview:hub": "assets/kit/previews/D_Bunting_C__hub.png"
+    "glb": "assets/kit/meshes/D_Bunting_C.glb"
   },
   "timings": {
     "build": 0.001,
     "mesh": 0.001,
-    "bake": 0.36,
-    "render": 1.881
+    "bake": 0.0,
+    "render": 0.0
   },
   "roblox": {
     "model": null,

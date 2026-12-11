@@ -1,14 +1,22 @@
 {
   "name": "X_FrozenFall_C",
+  "kitId": "X_FrozenFall_C",
   "def": "tools/voxel/defs/crystal/X_FrozenFall.py",
   "variant": "C",
+  "group": "crystal",
   "category": "cliff",
+  "example": false,
+  "tier": "S",
+  "texture": "shared",
+  "textureReason": "default",
+  "sharedTris": 1270,
   "tags": [
     "crystal",
     "cliff",
     "waterfall",
     "solid"
   ],
+  "solid": true,
   "island": "crystal",
   "palettes": [
     "crystal_a",
@@ -28,6 +36,7 @@
     68,
     16
   ],
+  "span": 68,
   "footprintStuds": [
     8.0,
     34.0,
@@ -45,13 +54,23 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 770,
+  "tris": 1270,
   "budget": 2500,
   "overBudget": false,
   "voxelCount": 10672,
+  "roles": [
+    "grass",
+    "leaf",
+    "leaf.light",
+    "rock",
+    "rock.shade",
+    "stone",
+    "trim",
+    "water"
+  ],
   "atlas": {
-    "width": 512,
-    "height": 512,
+    "width": 1024,
+    "height": 1024,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -59,7 +78,9 @@
       "name": "X_FrozenFall_C",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 764,
+      "tris": 1258,
+      "transparency": 0.0,
+      "role": null,
       "size": [
         8.0,
         33.0,
@@ -70,14 +91,15 @@
         16.5,
         0.0
       ],
-      "transparency": 0.0,
       "colour": null
     },
     {
       "name": "X_FrozenFall_C_Water",
       "material": "Glass",
-      "textured": false,
-      "tris": 6,
+      "textured": true,
+      "tris": 12,
+      "transparency": 0.35,
+      "role": "water",
       "size": [
         1.0,
         27.0,
@@ -88,62 +110,122 @@
         17.5,
         -0.5
       ],
-      "transparency": 0.35,
-      "colour": {
-        "crystal_a": "#7AD3EE",
-        "crystal_ab": "#7AD3EE",
-        "crystal_b": "#7AD3EE",
-        "crystal_bb": "#7AD3EE",
-        "crystal_c": "#7AD3EE",
-        "crystal_cb": "#7AD3EE",
-        "crystal_d": "#7AD3EE",
-        "crystal_db": "#7AD3EE",
-        "crystal_e": "#7AD3EE",
-        "crystal_eb": "#7AD3EE"
-      }
+      "colour": null
     }
   ],
-  "geometryHash": "08e279d5689ed248",
-  "textureHash": {
-    "crystal_a": "dbd3369b55c28645",
-    "crystal_ab": "b345aafe1437d54c",
-    "crystal_b": "a22034ac0de0e6ef",
-    "crystal_bb": "f204175be6b97f85",
-    "crystal_c": "efcff4bf022d5bba",
-    "crystal_cb": "295153e74a47c06e",
-    "crystal_d": "7d66426fd61ec492",
-    "crystal_db": "2171478188ab42ee",
-    "crystal_e": "fbf1fce72f027b4e",
-    "crystal_eb": "7411f7821d2862b9"
-  },
+  "collision": [
+    {
+      "c": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "s": [
+        8.0,
+        2.0,
+        8.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        18.0,
+        2.0
+      ],
+      "s": [
+        8.0,
+        32.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        -1.0,
+        17.0,
+        -1.0
+      ],
+      "s": [
+        2.0,
+        30.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        1.0,
+        3.0,
+        -3.0
+      ],
+      "s": [
+        2.0,
+        2.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        3.0,
+        3.0,
+        -1.0
+      ],
+      "s": [
+        2.0,
+        2.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        -3.0,
+        18.0,
+        -1.0
+      ],
+      "s": [
+        2.0,
+        28.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        1.0,
+        18.0,
+        -1.0
+      ],
+      "s": [
+        2.0,
+        28.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        3.0,
+        19.0,
+        -1.0
+      ],
+      "s": [
+        2.0,
+        26.0,
+        2.0
+      ]
+    }
+  ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
+  "geometryHash": "57c9e5d5b01a5d5c",
+  "glbHash": "4e8e3915fcae6268",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/X_FrozenFall_C.glb",
-    "texture:crystal_a": "assets/kit/textures/X_FrozenFall_C__crystal_a.png",
-    "preview:crystal_a": "assets/kit/previews/X_FrozenFall_C__crystal_a.png",
-    "texture:crystal_ab": "assets/kit/textures/X_FrozenFall_C__crystal_ab.png",
-    "preview:crystal_ab": "assets/kit/previews/X_FrozenFall_C__crystal_ab.png",
-    "texture:crystal_b": "assets/kit/textures/X_FrozenFall_C__crystal_b.png",
-    "preview:crystal_b": "assets/kit/previews/X_FrozenFall_C__crystal_b.png",
-    "texture:crystal_bb": "assets/kit/textures/X_FrozenFall_C__crystal_bb.png",
-    "preview:crystal_bb": "assets/kit/previews/X_FrozenFall_C__crystal_bb.png",
-    "texture:crystal_c": "assets/kit/textures/X_FrozenFall_C__crystal_c.png",
-    "preview:crystal_c": "assets/kit/previews/X_FrozenFall_C__crystal_c.png",
-    "texture:crystal_cb": "assets/kit/textures/X_FrozenFall_C__crystal_cb.png",
-    "preview:crystal_cb": "assets/kit/previews/X_FrozenFall_C__crystal_cb.png",
-    "texture:crystal_d": "assets/kit/textures/X_FrozenFall_C__crystal_d.png",
-    "preview:crystal_d": "assets/kit/previews/X_FrozenFall_C__crystal_d.png",
-    "texture:crystal_db": "assets/kit/textures/X_FrozenFall_C__crystal_db.png",
-    "preview:crystal_db": "assets/kit/previews/X_FrozenFall_C__crystal_db.png",
-    "texture:crystal_e": "assets/kit/textures/X_FrozenFall_C__crystal_e.png",
-    "preview:crystal_e": "assets/kit/previews/X_FrozenFall_C__crystal_e.png",
-    "texture:crystal_eb": "assets/kit/textures/X_FrozenFall_C__crystal_eb.png",
-    "preview:crystal_eb": "assets/kit/previews/X_FrozenFall_C__crystal_eb.png"
+    "glb": "assets/kit/meshes/X_FrozenFall_C.glb"
   },
   "timings": {
-    "build": 0.003,
-    "mesh": 0.005,
-    "bake": 0.36,
-    "render": 1.664
+    "build": 0.002,
+    "mesh": 0.008,
+    "bake": 0.0,
+    "render": 0.0
   },
   "roblox": {
     "model": null,

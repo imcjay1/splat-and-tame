@@ -1,12 +1,20 @@
 {
   "name": "N_HayBale_C",
+  "kitId": "N_HayBale_C",
   "def": "tools/voxel/defs/nature/N_HayBale.py",
   "variant": "C",
+  "group": "nature",
   "category": "foliage",
+  "example": false,
+  "tier": "F",
+  "texture": "shared",
+  "textureReason": "default",
+  "sharedTris": 1140,
   "tags": [
     "decor",
     "solid"
   ],
+  "solid": true,
   "island": "any",
   "palettes": [
     "meadow",
@@ -19,6 +27,7 @@
     16,
     16
   ],
+  "span": 24,
   "footprintStuds": [
     6.0,
     4.0,
@@ -36,13 +45,19 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 142,
+  "tris": 1140,
   "budget": 1200,
   "overBudget": false,
   "voxelCount": 2639,
+  "roles": [
+    "bark",
+    "path",
+    "path.light",
+    "path.shade"
+  ],
   "atlas": {
-    "width": 256,
-    "height": 256,
+    "width": 1024,
+    "height": 1024,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -50,7 +65,9 @@
       "name": "N_HayBale_C",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 142,
+      "tris": 1140,
+      "transparency": 0.0,
+      "role": null,
       "size": [
         6.0,
         3.25,
@@ -61,34 +78,113 @@
         1.625,
         0.0
       ],
-      "transparency": 0.0,
       "colour": null
     }
   ],
-  "geometryHash": "5d717e0d3446b19b",
-  "textureHash": {
-    "meadow": "3f2036efe0c2e3d4",
-    "meadow_d": "babdb9e5d923a8c1",
-    "candy": "27779f42e962f92f"
-  },
+  "collision": [
+    {
+      "c": [
+        -2.5,
+        0.5,
+        0.0
+      ],
+      "s": [
+        1.0,
+        1.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        0.5,
+        1.5,
+        0.0
+      ],
+      "s": [
+        5.0,
+        3.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        2.5,
+        0.5,
+        -1.5
+      ],
+      "s": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        2.5,
+        0.5,
+        1.5
+      ],
+      "s": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        -2.5,
+        2.0,
+        0.0
+      ],
+      "s": [
+        1.0,
+        2.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        1.5,
+        -1.5
+      ],
+      "s": [
+        4.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        1.5,
+        1.5
+      ],
+      "s": [
+        4.0,
+        1.0,
+        1.0
+      ]
+    }
+  ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
+  "geometryHash": "60cb23ee927d0a25",
+  "glbHash": "df84afe6ddcd1781",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/N_HayBale_C.glb",
-    "texture:meadow": "assets/kit/textures/N_HayBale_C__meadow.png",
-    "preview:meadow": "assets/kit/previews/N_HayBale_C__meadow.png",
-    "texture:meadow_d": "assets/kit/textures/N_HayBale_C__meadow_d.png",
-    "preview:meadow_d": "assets/kit/previews/N_HayBale_C__meadow_d.png",
-    "texture:candy": "assets/kit/textures/N_HayBale_C__candy.png",
-    "preview:candy": "assets/kit/previews/N_HayBale_C__candy.png"
+    "glb": "assets/kit/meshes/N_HayBale_C.glb"
   },
   "timings": {
     "build": 0.001,
     "mesh": 0.001,
-    "bake": 0.058,
-    "render": 1.67
+    "bake": 0.0,
+    "render": 0.0
   },
   "roblox": {
     "model": null,
     "textures": {}
-  },
-  "spec": {}
+  }
 }

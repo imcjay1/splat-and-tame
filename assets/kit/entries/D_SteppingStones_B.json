@@ -1,20 +1,35 @@
 {
   "name": "D_SteppingStones_B",
-  "def": "tools/voxel/defs/D_SteppingStones.py",
+  "kitId": "D_SteppingStones_B",
+  "def": "tools/voxel/defs/decor/D_SteppingStones.py",
   "variant": "B",
+  "group": "decor",
   "category": "prop",
+  "example": false,
+  "tier": "S",
+  "texture": "shared",
+  "textureReason": "default",
+  "sharedTris": 594,
   "tags": [
     "decor",
     "path",
     "sink0.5"
   ],
+  "solid": false,
   "island": "any",
   "palettes": [
     "meadow_a",
     "candy_a",
     "crystal_a",
     "storm_a",
-    "hub"
+    "hub",
+    "storm_ab",
+    "storm_bb",
+    "storm_c",
+    "storm_cb",
+    "storm_d",
+    "storm_db",
+    "storm_e"
   ],
   "voxelSize": 0.5,
   "voxels": [
@@ -22,6 +37,7 @@
     5,
     24
   ],
+  "span": 24,
   "footprintStuds": [
     12.0,
     2.5,
@@ -39,13 +55,20 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 506,
+  "tris": 594,
   "budget": 2000,
   "overBudget": false,
   "voxelCount": 450,
+  "roles": [
+    "leaf",
+    "leaf.light",
+    "leaf.shade",
+    "stone.light",
+    "stone.shade"
+  ],
   "atlas": {
-    "width": 256,
-    "height": 128,
+    "width": 1024,
+    "height": 1024,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -53,7 +76,9 @@
       "name": "D_SteppingStones_B",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 506,
+      "tris": 594,
+      "transparency": 0.0,
+      "role": null,
       "size": [
         10.0,
         1.5,
@@ -64,36 +89,86 @@
         0.75,
         0.5
       ],
-      "transparency": 0.0,
       "colour": null
     }
   ],
-  "geometryHash": "f7e6c5c4e711ee8b",
-  "textureHash": {
-    "meadow_a": "dafb9feff9bed98d",
-    "candy_a": "df33a043894d671e",
-    "crystal_a": "3aa9d0b908d848c7",
-    "storm_a": "f0fd597daf426124",
-    "hub": "beb3f36caf521fd0"
-  },
+  "collision": [
+    {
+      "c": [
+        -3.0,
+        1.0,
+        -3.0
+      ],
+      "s": [
+        6.0,
+        2.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        -1.0,
+        1.0,
+        -1.0
+      ],
+      "s": [
+        2.0,
+        2.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        -1.0,
+        1.0,
+        3.0
+      ],
+      "s": [
+        2.0,
+        2.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "s": [
+        2.0,
+        2.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        3.0,
+        1.0,
+        5.0
+      ],
+      "s": [
+        2.0,
+        2.0,
+        2.0
+      ]
+    }
+  ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
+  "geometryHash": "a1869ebaaf6df4f4",
+  "glbHash": "28cbcfb99c5c4798",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/D_SteppingStones_B.glb",
-    "texture:meadow_a": "assets/kit/textures/D_SteppingStones_B__meadow_a.png",
-    "preview:meadow_a": "assets/kit/previews/D_SteppingStones_B__meadow_a.png",
-    "texture:candy_a": "assets/kit/textures/D_SteppingStones_B__candy_a.png",
-    "preview:candy_a": "assets/kit/previews/D_SteppingStones_B__candy_a.png",
-    "texture:crystal_a": "assets/kit/textures/D_SteppingStones_B__crystal_a.png",
-    "preview:crystal_a": "assets/kit/previews/D_SteppingStones_B__crystal_a.png",
-    "texture:storm_a": "assets/kit/textures/D_SteppingStones_B__storm_a.png",
-    "preview:storm_a": "assets/kit/previews/D_SteppingStones_B__storm_a.png",
-    "texture:hub": "assets/kit/textures/D_SteppingStones_B__hub.png",
-    "preview:hub": "assets/kit/previews/D_SteppingStones_B__hub.png"
+    "glb": "assets/kit/meshes/D_SteppingStones_B.glb"
   },
   "timings": {
     "build": 0.001,
     "mesh": 0.001,
-    "bake": 0.437,
-    "render": 2.147
+    "bake": 0.423,
+    "render": 0.0
   },
   "roblox": {
     "model": null,

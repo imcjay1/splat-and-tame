@@ -1,17 +1,26 @@
 {
   "name": "O_Barrel_A",
+  "kitId": "O_Barrel_A",
   "def": "tools/voxel/defs/structures/O_Barrel.py",
   "variant": "A",
+  "group": "structures",
   "category": "prop",
+  "example": false,
+  "tier": "S",
+  "texture": "unique",
+  "textureReason": "over budget with the area atlas",
+  "sharedTris": 438,
   "tags": [
     "barrel",
     "decor",
     "solid"
   ],
+  "solid": true,
   "island": "meadow",
   "palettes": [
     "meadow",
-    "candy"
+    "candy",
+    "storm_cb"
   ],
   "voxelSize": 0.5,
   "voxels": [
@@ -19,6 +28,7 @@
     10,
     8
   ],
+  "span": 10,
   "footprintStuds": [
     4.0,
     5.0,
@@ -40,6 +50,13 @@
   "budget": 200,
   "overBudget": false,
   "voxelCount": 440,
+  "roles": [
+    "metal",
+    "metal.shade",
+    "wood",
+    "wood.light",
+    "wood.shade"
+  ],
   "atlas": {
     "width": 128,
     "height": 128,
@@ -51,6 +68,8 @@
       "material": "SmoothPlastic",
       "textured": true,
       "tris": 132,
+      "transparency": 0.0,
+      "role": null,
       "size": [
         4.0,
         5.0,
@@ -61,27 +80,69 @@
         2.5,
         0.0
       ],
-      "transparency": 0.0,
       "colour": null
     }
   ],
+  "collision": [
+    {
+      "c": [
+        0.0,
+        2.5,
+        0.0
+      ],
+      "s": [
+        4.0,
+        5.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        2.5,
+        -1.5
+      ],
+      "s": [
+        2.0,
+        5.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        2.5,
+        1.5
+      ],
+      "s": [
+        2.0,
+        5.0,
+        1.0
+      ]
+    }
+  ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
   "geometryHash": "09c46d962f1ec407",
+  "glbHash": "0c0bc9ee1a57aa19",
   "textureHash": {
     "meadow": "61cb80a1c9c349a6",
-    "candy": "898ef9949d4dca4d"
+    "candy": "898ef9949d4dca4d",
+    "storm_cb": "693003fa710ba359"
   },
+  "spec": {},
+  "sockets": null,
   "files": {
     "glb": "assets/kit/meshes/O_Barrel_A.glb",
     "texture:meadow": "assets/kit/textures/O_Barrel_A__meadow.png",
-    "preview:meadow": "assets/kit/previews/O_Barrel_A__meadow.png",
     "texture:candy": "assets/kit/textures/O_Barrel_A__candy.png",
-    "preview:candy": "assets/kit/previews/O_Barrel_A__candy.png"
+    "texture:storm_cb": "assets/kit/textures/O_Barrel_A__storm_cb.png"
   },
   "timings": {
-    "build": 0.001,
-    "mesh": 0.001,
-    "bake": 0.031,
-    "render": 1.251
+    "build": 0.002,
+    "mesh": 0.006,
+    "bake": 0.036,
+    "render": 0.0
   },
   "roblox": {
     "model": null,

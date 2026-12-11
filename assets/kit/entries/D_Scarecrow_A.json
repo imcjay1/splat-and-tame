@@ -1,13 +1,21 @@
 {
   "name": "D_Scarecrow_A",
-  "def": "tools/voxel/defs/D_Scarecrow.py",
+  "kitId": "D_Scarecrow_A",
+  "def": "tools/voxel/defs/decor/D_Scarecrow.py",
   "variant": "A",
+  "group": "decor",
   "category": "prop",
+  "example": false,
+  "tier": "S",
+  "texture": "shared",
+  "textureReason": "default",
+  "sharedTris": 518,
   "tags": [
     "decor",
     "scarecrow",
     "solid"
   ],
+  "solid": true,
   "island": "any",
   "palettes": [
     "meadow_a",
@@ -22,6 +30,7 @@
     36,
     10
   ],
+  "span": 36,
   "footprintStuds": [
     11.0,
     18.0,
@@ -39,13 +48,25 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 396,
+  "tris": 518,
   "budget": 2000,
   "overBudget": false,
   "voxelCount": 1039,
+  "roles": [
+    "bark",
+    "flower_a",
+    "gold",
+    "ink",
+    "path",
+    "path.shade",
+    "roof",
+    "roof.light",
+    "roof.shade",
+    "soil"
+  ],
   "atlas": {
-    "width": 256,
-    "height": 256,
+    "width": 1024,
+    "height": 1024,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -53,7 +74,9 @@
       "name": "D_Scarecrow_A",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 396,
+      "tris": 518,
+      "transparency": 0.0,
+      "role": null,
       "size": [
         11.0,
         16.5,
@@ -64,36 +87,110 @@
         8.25,
         0.0
       ],
-      "transparency": 0.0,
       "colour": null
     }
   ],
-  "geometryHash": "8748cb8d2ea92c8f",
-  "textureHash": {
-    "meadow_a": "309557b1585fa221",
-    "candy_a": "e4507937ff1f8950",
-    "crystal_a": "944fd1fba2d90769",
-    "storm_a": "2d3157b8224aa74e",
-    "hub": "c7d17f9da722d167"
-  },
+  "collision": [
+    {
+      "c": [
+        -0.5,
+        8.0,
+        0.5
+      ],
+      "s": [
+        2.0,
+        16.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        1.5,
+        10.0,
+        0.5
+      ],
+      "s": [
+        2.0,
+        12.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        -0.5,
+        7.0,
+        -1.5
+      ],
+      "s": [
+        2.0,
+        2.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        -3.5,
+        9.0,
+        0.5
+      ],
+      "s": [
+        4.0,
+        2.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        3.5,
+        9.0,
+        0.5
+      ],
+      "s": [
+        2.0,
+        2.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        -0.5,
+        13.0,
+        -1.5
+      ],
+      "s": [
+        2.0,
+        6.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        1.5,
+        13.0,
+        -1.5
+      ],
+      "s": [
+        2.0,
+        2.0,
+        2.0
+      ]
+    }
+  ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
+  "geometryHash": "3f19804c66562f28",
+  "glbHash": "05a27b0bd20f2bb1",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/D_Scarecrow_A.glb",
-    "texture:meadow_a": "assets/kit/textures/D_Scarecrow_A__meadow_a.png",
-    "preview:meadow_a": "assets/kit/previews/D_Scarecrow_A__meadow_a.png",
-    "texture:candy_a": "assets/kit/textures/D_Scarecrow_A__candy_a.png",
-    "preview:candy_a": "assets/kit/previews/D_Scarecrow_A__candy_a.png",
-    "texture:crystal_a": "assets/kit/textures/D_Scarecrow_A__crystal_a.png",
-    "preview:crystal_a": "assets/kit/previews/D_Scarecrow_A__crystal_a.png",
-    "texture:storm_a": "assets/kit/textures/D_Scarecrow_A__storm_a.png",
-    "preview:storm_a": "assets/kit/previews/D_Scarecrow_A__storm_a.png",
-    "texture:hub": "assets/kit/textures/D_Scarecrow_A__hub.png",
-    "preview:hub": "assets/kit/previews/D_Scarecrow_A__hub.png"
+    "glb": "assets/kit/meshes/D_Scarecrow_A.glb"
   },
   "timings": {
     "build": 0.001,
-    "mesh": 0.002,
-    "bake": 0.276,
-    "render": 1.43
+    "mesh": 0.001,
+    "bake": 0.0,
+    "render": 0.0
   },
   "roblox": {
     "model": null,

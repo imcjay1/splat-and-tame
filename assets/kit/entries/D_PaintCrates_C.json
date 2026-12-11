@@ -1,14 +1,22 @@
 {
   "name": "D_PaintCrates_C",
-  "def": "tools/voxel/defs/D_PaintCrates.py",
+  "kitId": "D_PaintCrates_C",
+  "def": "tools/voxel/defs/decor/D_PaintCrates.py",
   "variant": "C",
+  "group": "decor",
   "category": "prop",
+  "example": false,
+  "tier": "S",
+  "texture": "shared",
+  "textureReason": "default",
+  "sharedTris": 588,
   "tags": [
     "decor",
     "crate",
     "paint",
     "solid"
   ],
+  "solid": true,
   "island": "any",
   "palettes": [
     "meadow_a",
@@ -23,6 +31,7 @@
     16,
     16
   ],
+  "span": 20,
   "footprintStuds": [
     10.0,
     8.0,
@@ -40,13 +49,31 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 268,
+  "tris": 588,
   "budget": 2000,
   "overBudget": false,
   "voxelCount": 1223,
+  "roles": [
+    "accent2",
+    "accent2.dark",
+    "cloth",
+    "cloth.dark",
+    "cloth2",
+    "cloth2.dark",
+    "flower_a",
+    "flower_a.dark",
+    "metal",
+    "metal.light",
+    "metal.shade",
+    "trim",
+    "trim.shade",
+    "wood",
+    "wood.light",
+    "wood.shade"
+  ],
   "atlas": {
-    "width": 256,
-    "height": 256,
+    "width": 1024,
+    "height": 1024,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -54,7 +81,9 @@
       "name": "D_PaintCrates_C",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 268,
+      "tris": 588,
+      "transparency": 0.0,
+      "role": null,
       "size": [
         9.0,
         7.5,
@@ -65,36 +94,134 @@
         3.75,
         0.0
       ],
-      "transparency": 0.0,
       "colour": null
     }
   ],
-  "geometryHash": "233310ac632f94a8",
-  "textureHash": {
-    "meadow_a": "628bd53b476a176e",
-    "candy_a": "61053a602b6f0957",
-    "crystal_a": "4face1a865bb7208",
-    "storm_a": "06e8c9ae5135826d",
-    "hub": "48a9a801a4a23948"
-  },
+  "collision": [
+    {
+      "c": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "s": [
+        10.0,
+        2.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        2.5,
+        -2.5
+      ],
+      "s": [
+        8.0,
+        5.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        2.5,
+        2.5
+      ],
+      "s": [
+        8.0,
+        5.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        -4.5,
+        3.5,
+        0.0
+      ],
+      "s": [
+        1.0,
+        3.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        0.5,
+        3.5,
+        0.0
+      ],
+      "s": [
+        9.0,
+        3.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        4.5,
+        3.5,
+        -1.5
+      ],
+      "s": [
+        1.0,
+        3.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        4.5,
+        3.5,
+        1.5
+      ],
+      "s": [
+        1.0,
+        3.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        2.0,
+        4.0,
+        -1.5
+      ],
+      "s": [
+        2.0,
+        2.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        2.5,
+        6.0,
+        -0.5
+      ],
+      "s": [
+        1.0,
+        2.0,
+        1.0
+      ]
+    }
+  ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
+  "geometryHash": "25d89e1773366ec7",
+  "glbHash": "67847794d2f8f90f",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/D_PaintCrates_C.glb",
-    "texture:meadow_a": "assets/kit/textures/D_PaintCrates_C__meadow_a.png",
-    "preview:meadow_a": "assets/kit/previews/D_PaintCrates_C__meadow_a.png",
-    "texture:candy_a": "assets/kit/textures/D_PaintCrates_C__candy_a.png",
-    "preview:candy_a": "assets/kit/previews/D_PaintCrates_C__candy_a.png",
-    "texture:crystal_a": "assets/kit/textures/D_PaintCrates_C__crystal_a.png",
-    "preview:crystal_a": "assets/kit/previews/D_PaintCrates_C__crystal_a.png",
-    "texture:storm_a": "assets/kit/textures/D_PaintCrates_C__storm_a.png",
-    "preview:storm_a": "assets/kit/previews/D_PaintCrates_C__storm_a.png",
-    "texture:hub": "assets/kit/textures/D_PaintCrates_C__hub.png",
-    "preview:hub": "assets/kit/previews/D_PaintCrates_C__hub.png"
+    "glb": "assets/kit/meshes/D_PaintCrates_C.glb"
   },
   "timings": {
-    "build": 0.003,
-    "mesh": 0.034,
-    "bake": 0.691,
-    "render": 4.859
+    "build": 0.002,
+    "mesh": 0.013,
+    "bake": 0.0,
+    "render": 0.0
   },
   "roblox": {
     "model": null,

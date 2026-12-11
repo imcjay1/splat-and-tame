@@ -1,14 +1,22 @@
 {
   "name": "C_CandyJar_C",
+  "kitId": "C_CandyJar_C",
   "def": "tools/voxel/defs/candy/CandyJar.py",
   "variant": "C",
+  "group": "candy",
   "category": "prop",
+  "example": false,
+  "tier": "S",
+  "texture": "shared",
+  "textureReason": "default",
+  "sharedTris": 330,
   "tags": [
     "candy",
     "decor",
     "stall",
     "glass"
   ],
+  "solid": false,
   "island": "candy",
   "palettes": [
     "candy_a",
@@ -28,6 +36,7 @@
     18,
     12
   ],
+  "span": 18,
   "footprintStuds": [
     6.0,
     9.0,
@@ -45,13 +54,23 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 136,
+  "tris": 330,
   "budget": 2000,
   "overBudget": false,
   "voxelCount": 1568,
+  "roles": [
+    "cloth.shade",
+    "gold",
+    "gold.light",
+    "gold.shade",
+    "jelly_blue.light",
+    "leaf",
+    "leaf.light",
+    "trim"
+  ],
   "atlas": {
-    "width": 256,
-    "height": 128,
+    "width": 1024,
+    "height": 1024,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -59,7 +78,9 @@
       "name": "C_CandyJar_C",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 104,
+      "tris": 298,
+      "transparency": 0.0,
+      "role": null,
       "size": [
         6.0,
         9.0,
@@ -70,14 +91,15 @@
         4.5,
         0.0
       ],
-      "transparency": 0.0,
       "colour": null
     },
     {
-      "name": "C_CandyJar_C_JellyBlueLight",
+      "name": "C_CandyJar_C_JellyBlue",
       "material": "Glass",
-      "textured": false,
+      "textured": true,
       "tris": 32,
+      "transparency": 0.25,
+      "role": "jelly_blue.light",
       "size": [
         5.0,
         5.0,
@@ -88,62 +110,134 @@
         3.5,
         0.0
       ],
-      "transparency": 0.25,
-      "colour": {
-        "candy_a": "#B4D8F8",
-        "candy_ab": "#B4D8F8",
-        "candy_b": "#B4D8F8",
-        "candy_bb": "#B4D8F8",
-        "candy_c": "#B4D8F8",
-        "candy_cb": "#B4D8F8",
-        "candy_d": "#B4D8F8",
-        "candy_db": "#B4D8F8",
-        "candy_e": "#B4D8F8",
-        "candy_eb": "#B4D8F8"
-      }
+      "colour": null
     }
   ],
-  "geometryHash": "8ad0bf51ab6c3b44",
-  "textureHash": {
-    "candy_a": "b3035f8dd7b2decc",
-    "candy_ab": "85fc7f27692057b0",
-    "candy_b": "cff752aa90a58066",
-    "candy_bb": "a57a7102908fc543",
-    "candy_c": "f5a18d5edd248ba0",
-    "candy_cb": "0daa6e2996990bc8",
-    "candy_d": "4a4be33176f00db0",
-    "candy_db": "eaf91736d114eee5",
-    "candy_e": "a3636e25c20921dc",
-    "candy_eb": "5f40a74b8c8794c4"
-  },
+  "collision": [
+    {
+      "c": [
+        0.0,
+        0.5,
+        0.0
+      ],
+      "s": [
+        6.0,
+        1.0,
+        6.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        3.5,
+        0.0
+      ],
+      "s": [
+        6.0,
+        5.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        3.5,
+        -2.5
+      ],
+      "s": [
+        4.0,
+        5.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        3.5,
+        2.5
+      ],
+      "s": [
+        4.0,
+        5.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        7.0,
+        0.0
+      ],
+      "s": [
+        4.0,
+        2.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        -2.5,
+        7.5,
+        0.0
+      ],
+      "s": [
+        1.0,
+        1.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        7.5,
+        -2.5
+      ],
+      "s": [
+        4.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        7.5,
+        2.5
+      ],
+      "s": [
+        4.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        2.5,
+        7.5,
+        0.0
+      ],
+      "s": [
+        1.0,
+        1.0,
+        4.0
+      ]
+    }
+  ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
+  "geometryHash": "284fb6c6df18d9d3",
+  "glbHash": "21aef2389dc6be50",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/C_CandyJar_C.glb",
-    "texture:candy_a": "assets/kit/textures/C_CandyJar_C__candy_a.png",
-    "preview:candy_a": "assets/kit/previews/C_CandyJar_C__candy_a.png",
-    "texture:candy_ab": "assets/kit/textures/C_CandyJar_C__candy_ab.png",
-    "preview:candy_ab": "assets/kit/previews/C_CandyJar_C__candy_ab.png",
-    "texture:candy_b": "assets/kit/textures/C_CandyJar_C__candy_b.png",
-    "preview:candy_b": "assets/kit/previews/C_CandyJar_C__candy_b.png",
-    "texture:candy_bb": "assets/kit/textures/C_CandyJar_C__candy_bb.png",
-    "preview:candy_bb": "assets/kit/previews/C_CandyJar_C__candy_bb.png",
-    "texture:candy_c": "assets/kit/textures/C_CandyJar_C__candy_c.png",
-    "preview:candy_c": "assets/kit/previews/C_CandyJar_C__candy_c.png",
-    "texture:candy_cb": "assets/kit/textures/C_CandyJar_C__candy_cb.png",
-    "preview:candy_cb": "assets/kit/previews/C_CandyJar_C__candy_cb.png",
-    "texture:candy_d": "assets/kit/textures/C_CandyJar_C__candy_d.png",
-    "preview:candy_d": "assets/kit/previews/C_CandyJar_C__candy_d.png",
-    "texture:candy_db": "assets/kit/textures/C_CandyJar_C__candy_db.png",
-    "preview:candy_db": "assets/kit/previews/C_CandyJar_C__candy_db.png",
-    "texture:candy_e": "assets/kit/textures/C_CandyJar_C__candy_e.png",
-    "preview:candy_e": "assets/kit/previews/C_CandyJar_C__candy_e.png",
-    "texture:candy_eb": "assets/kit/textures/C_CandyJar_C__candy_eb.png",
-    "preview:candy_eb": "assets/kit/previews/C_CandyJar_C__candy_eb.png"
+    "glb": "assets/kit/meshes/C_CandyJar_C.glb"
   },
   "timings": {
-    "build": 0.005,
-    "mesh": 0.001,
-    "bake": 0.176,
-    "render": 6.615
+    "build": 0.001,
+    "mesh": 0.002,
+    "bake": 0.0,
+    "render": 0.0
   },
   "roblox": {
     "model": null,

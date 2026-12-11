@@ -1,14 +1,22 @@
 {
   "name": "D_NoticeBoard_C",
-  "def": "tools/voxel/defs/D_NoticeBoard.py",
+  "kitId": "D_NoticeBoard_C",
+  "def": "tools/voxel/defs/decor/D_NoticeBoard.py",
   "variant": "C",
+  "group": "decor",
   "category": "prop",
+  "example": false,
+  "tier": "S",
+  "texture": "shared",
+  "textureReason": "default",
+  "sharedTris": 348,
   "tags": [
     "decor",
     "notice",
     "surfacegui",
     "solid"
   ],
+  "solid": true,
   "island": "any",
   "palettes": [
     "meadow_a",
@@ -23,6 +31,7 @@
     26,
     8
   ],
+  "span": 26,
   "footprintStuds": [
     10.0,
     13.0,
@@ -40,13 +49,25 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 180,
+  "tris": 348,
   "budget": 2000,
   "overBudget": false,
   "voxelCount": 716,
+  "roles": [
+    "accent",
+    "bark",
+    "cloth",
+    "cloth2",
+    "flower_a",
+    "gold",
+    "trim",
+    "wood",
+    "wood.light",
+    "wood.shade"
+  ],
   "atlas": {
-    "width": 256,
-    "height": 128,
+    "width": 1024,
+    "height": 1024,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -54,7 +75,9 @@
       "name": "D_NoticeBoard_C",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 180,
+      "tris": 348,
+      "transparency": 0.0,
+      "role": null,
       "size": [
         8.0,
         11.5,
@@ -65,36 +88,98 @@
         5.75,
         -0.25
       ],
-      "transparency": 0.0,
       "colour": null
     }
   ],
-  "geometryHash": "f9543e7f3ec4435d",
-  "textureHash": {
-    "meadow_a": "efb2189298dd7581",
-    "candy_a": "2beee20b67b5cfad",
-    "crystal_a": "8a25092fca8f1d7b",
-    "storm_a": "ea99fbe29b7307d5",
-    "hub": "65bbe790b8b3afeb"
-  },
+  "collision": [
+    {
+      "c": [
+        -3.0,
+        1.0,
+        -0.5
+      ],
+      "s": [
+        2.0,
+        2.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        3.0,
+        1.0,
+        -0.5
+      ],
+      "s": [
+        2.0,
+        2.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        7.5,
+        -0.5
+      ],
+      "s": [
+        8.0,
+        7.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        -3.0,
+        5.0,
+        0.5
+      ],
+      "s": [
+        2.0,
+        2.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        3.0,
+        5.0,
+        0.5
+      ],
+      "s": [
+        2.0,
+        2.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        8.0,
+        -1.5
+      ],
+      "s": [
+        8.0,
+        6.0,
+        1.0
+      ]
+    }
+  ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
+  "geometryHash": "89d8225ad7e06ea6",
+  "glbHash": "0c95a0791aff16a9",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/D_NoticeBoard_C.glb",
-    "texture:meadow_a": "assets/kit/textures/D_NoticeBoard_C__meadow_a.png",
-    "preview:meadow_a": "assets/kit/previews/D_NoticeBoard_C__meadow_a.png",
-    "texture:candy_a": "assets/kit/textures/D_NoticeBoard_C__candy_a.png",
-    "preview:candy_a": "assets/kit/previews/D_NoticeBoard_C__candy_a.png",
-    "texture:crystal_a": "assets/kit/textures/D_NoticeBoard_C__crystal_a.png",
-    "preview:crystal_a": "assets/kit/previews/D_NoticeBoard_C__crystal_a.png",
-    "texture:storm_a": "assets/kit/textures/D_NoticeBoard_C__storm_a.png",
-    "preview:storm_a": "assets/kit/previews/D_NoticeBoard_C__storm_a.png",
-    "texture:hub": "assets/kit/textures/D_NoticeBoard_C__hub.png",
-    "preview:hub": "assets/kit/previews/D_NoticeBoard_C__hub.png"
+    "glb": "assets/kit/meshes/D_NoticeBoard_C.glb"
   },
   "timings": {
     "build": 0.001,
     "mesh": 0.001,
-    "bake": 0.288,
-    "render": 3.228
+    "bake": 0.0,
+    "render": 0.0
   },
   "roblox": {
     "model": null,

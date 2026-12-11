@@ -1,13 +1,21 @@
 {
   "name": "St_AirshipHull_A",
+  "kitId": "St_AirshipHull_A",
   "def": "tools/voxel/defs/storm/St_AirshipHull.py",
   "variant": "A",
+  "group": "storm",
   "category": "building",
+  "example": false,
+  "tier": "S",
+  "texture": "shared",
+  "textureReason": "default",
+  "sharedTris": 2998,
   "tags": [
     "storm",
     "decor",
     "solid"
   ],
+  "solid": true,
   "island": "storm",
   "palettes": [
     "storm_a",
@@ -27,6 +35,7 @@
     34,
     30
   ],
+  "span": 52,
   "footprintStuds": [
     26.0,
     17.0,
@@ -44,13 +53,25 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 1400,
+  "tris": 2998,
   "budget": 4000,
   "overBudget": false,
   "voxelCount": 5193,
+  "roles": [
+    "accent",
+    "accent.shade",
+    "bark",
+    "grass",
+    "metal",
+    "metal.light",
+    "window",
+    "wood",
+    "wood.light",
+    "wood.shade"
+  ],
   "atlas": {
-    "width": 512,
-    "height": 512,
+    "width": 1024,
+    "height": 1024,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -58,7 +79,9 @@
       "name": "St_AirshipHull_A",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 1400,
+      "tris": 2998,
+      "transparency": 0.0,
+      "role": null,
       "size": [
         23.5,
         12.5,
@@ -69,51 +92,50 @@
         6.75,
         -0.25
       ],
-      "transparency": 0.0,
       "colour": null
     }
   ],
-  "geometryHash": "8f1e5f8c7890bae3",
-  "textureHash": {
-    "storm_a": "e37423d77c27fa55",
-    "storm_ab": "7353b12e9952b11b",
-    "storm_b": "e8d60c787086fd10",
-    "storm_bb": "209b48d27cad2968",
-    "storm_c": "26586c6829291a44",
-    "storm_cb": "d9018946230d23aa",
-    "storm_d": "7e6698af2d8e4f51",
-    "storm_db": "959a19181067429f",
-    "storm_e": "262b7c6449b16a18",
-    "storm_eb": "071661af551d763a"
-  },
+  "collision": [
+    {
+      "c": [
+        -1.0,
+        2.0,
+        0.5
+      ],
+      "s": [
+        16.0,
+        4.0,
+        8.0
+      ]
+    },
+    {
+      "c": [
+        -11.0,
+        6.0,
+        -1.5
+      ],
+      "s": [
+        4.0,
+        4.0,
+        4.0
+      ]
+    }
+  ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
+  "geometryHash": "fde274d02466fbb8",
+  "glbHash": "8293f7f00f645175",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/St_AirshipHull_A.glb",
-    "texture:storm_a": "assets/kit/textures/St_AirshipHull_A__storm_a.png",
-    "preview:storm_a": "assets/kit/previews/St_AirshipHull_A__storm_a.png",
-    "texture:storm_ab": "assets/kit/textures/St_AirshipHull_A__storm_ab.png",
-    "preview:storm_ab": "assets/kit/previews/St_AirshipHull_A__storm_ab.png",
-    "texture:storm_b": "assets/kit/textures/St_AirshipHull_A__storm_b.png",
-    "preview:storm_b": "assets/kit/previews/St_AirshipHull_A__storm_b.png",
-    "texture:storm_bb": "assets/kit/textures/St_AirshipHull_A__storm_bb.png",
-    "preview:storm_bb": "assets/kit/previews/St_AirshipHull_A__storm_bb.png",
-    "texture:storm_c": "assets/kit/textures/St_AirshipHull_A__storm_c.png",
-    "preview:storm_c": "assets/kit/previews/St_AirshipHull_A__storm_c.png",
-    "texture:storm_cb": "assets/kit/textures/St_AirshipHull_A__storm_cb.png",
-    "preview:storm_cb": "assets/kit/previews/St_AirshipHull_A__storm_cb.png",
-    "texture:storm_d": "assets/kit/textures/St_AirshipHull_A__storm_d.png",
-    "preview:storm_d": "assets/kit/previews/St_AirshipHull_A__storm_d.png",
-    "texture:storm_db": "assets/kit/textures/St_AirshipHull_A__storm_db.png",
-    "preview:storm_db": "assets/kit/previews/St_AirshipHull_A__storm_db.png",
-    "texture:storm_e": "assets/kit/textures/St_AirshipHull_A__storm_e.png",
-    "preview:storm_e": "assets/kit/previews/St_AirshipHull_A__storm_e.png",
-    "texture:storm_eb": "assets/kit/textures/St_AirshipHull_A__storm_eb.png",
-    "preview:storm_eb": "assets/kit/previews/St_AirshipHull_A__storm_eb.png"
+    "glb": "assets/kit/meshes/St_AirshipHull_A.glb"
   },
   "timings": {
-    "build": 0.096,
-    "mesh": 0.018,
-    "bake": 2.47,
-    "render": 20.73
+    "build": 0.047,
+    "mesh": 0.024,
+    "bake": 0.0,
+    "render": 0.0
   },
   "roblox": {
     "model": null,

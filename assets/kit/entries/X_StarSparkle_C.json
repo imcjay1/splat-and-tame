@@ -1,12 +1,20 @@
 {
   "name": "X_StarSparkle_C",
+  "kitId": "X_StarSparkle_C",
   "def": "tools/voxel/defs/crystal/X_StarSparkle.py",
   "variant": "C",
+  "group": "crystal",
   "category": "prop",
+  "example": false,
+  "tier": "S",
+  "texture": "shared",
+  "textureReason": "default",
+  "sharedTris": 396,
   "tags": [
     "crystal",
     "decor"
   ],
+  "solid": false,
   "island": "crystal",
   "palettes": [
     "crystal_a",
@@ -26,6 +34,7 @@
     24,
     14
   ],
+  "span": 24,
   "footprintStuds": [
     7.0,
     12.0,
@@ -43,13 +52,22 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 310,
+  "tris": 396,
   "budget": 700,
   "overBudget": false,
   "voxelCount": 264,
+  "roles": [
+    "bark",
+    "glow",
+    "grass",
+    "grass.light",
+    "grass.shade",
+    "rock",
+    "trim"
+  ],
   "atlas": {
-    "width": 256,
-    "height": 128,
+    "width": 1024,
+    "height": 1024,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -57,7 +75,9 @@
       "name": "X_StarSparkle_C",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 250,
+      "tris": 336,
+      "transparency": 0.0,
+      "role": null,
       "size": [
         6.5,
         11.5,
@@ -68,7 +88,6 @@
         5.75,
         0.0
       ],
-      "transparency": 0.0,
       "colour": null
     },
     {
@@ -76,6 +95,8 @@
       "material": "Neon",
       "textured": false,
       "tris": 60,
+      "transparency": 0.0,
+      "role": "glow",
       "size": [
         3.5,
         4.5,
@@ -86,7 +107,6 @@
         7.75,
         0.0
       ],
-      "transparency": 0.0,
       "colour": {
         "crystal_a": "#9AD8FF",
         "crystal_ab": "#9AD8FF",
@@ -101,47 +121,47 @@
       }
     }
   ],
-  "geometryHash": "5f9faf4e64b65c8c",
-  "textureHash": {
-    "crystal_a": "ce6712952d7f19f9",
-    "crystal_ab": "636c67c831e482fc",
-    "crystal_b": "755d44a63a034e21",
-    "crystal_bb": "add79a61894482b2",
-    "crystal_c": "52f8ab1c860cee3c",
-    "crystal_cb": "107fa58412e9f5ea",
-    "crystal_d": "a96372abbd12976b",
-    "crystal_db": "d92ffb20875e472c",
-    "crystal_e": "208f0192d61bb754",
-    "crystal_eb": "e4517cc17a99f495"
-  },
+  "collision": [
+    {
+      "c": [
+        0.5,
+        1.0,
+        -0.5
+      ],
+      "s": [
+        4.0,
+        2.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        -0.5,
+        1.0,
+        1.5
+      ],
+      "s": [
+        2.0,
+        2.0,
+        2.0
+      ]
+    }
+  ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
+  "geometryHash": "eba1179140e02216",
+  "glbHash": "c8573756d5c80ac9",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/X_StarSparkle_C.glb",
-    "texture:crystal_a": "assets/kit/textures/X_StarSparkle_C__crystal_a.png",
-    "preview:crystal_a": "assets/kit/previews/X_StarSparkle_C__crystal_a.png",
-    "texture:crystal_ab": "assets/kit/textures/X_StarSparkle_C__crystal_ab.png",
-    "preview:crystal_ab": "assets/kit/previews/X_StarSparkle_C__crystal_ab.png",
-    "texture:crystal_b": "assets/kit/textures/X_StarSparkle_C__crystal_b.png",
-    "preview:crystal_b": "assets/kit/previews/X_StarSparkle_C__crystal_b.png",
-    "texture:crystal_bb": "assets/kit/textures/X_StarSparkle_C__crystal_bb.png",
-    "preview:crystal_bb": "assets/kit/previews/X_StarSparkle_C__crystal_bb.png",
-    "texture:crystal_c": "assets/kit/textures/X_StarSparkle_C__crystal_c.png",
-    "preview:crystal_c": "assets/kit/previews/X_StarSparkle_C__crystal_c.png",
-    "texture:crystal_cb": "assets/kit/textures/X_StarSparkle_C__crystal_cb.png",
-    "preview:crystal_cb": "assets/kit/previews/X_StarSparkle_C__crystal_cb.png",
-    "texture:crystal_d": "assets/kit/textures/X_StarSparkle_C__crystal_d.png",
-    "preview:crystal_d": "assets/kit/previews/X_StarSparkle_C__crystal_d.png",
-    "texture:crystal_db": "assets/kit/textures/X_StarSparkle_C__crystal_db.png",
-    "preview:crystal_db": "assets/kit/previews/X_StarSparkle_C__crystal_db.png",
-    "texture:crystal_e": "assets/kit/textures/X_StarSparkle_C__crystal_e.png",
-    "preview:crystal_e": "assets/kit/previews/X_StarSparkle_C__crystal_e.png",
-    "texture:crystal_eb": "assets/kit/textures/X_StarSparkle_C__crystal_eb.png",
-    "preview:crystal_eb": "assets/kit/previews/X_StarSparkle_C__crystal_eb.png"
+    "glb": "assets/kit/meshes/X_StarSparkle_C.glb"
   },
   "timings": {
     "build": 0.001,
-    "mesh": 0.018,
-    "bake": 0.363,
-    "render": 3.765
+    "mesh": 0.001,
+    "bake": 0.0,
+    "render": 0.0
   },
   "roblox": {
     "model": null,

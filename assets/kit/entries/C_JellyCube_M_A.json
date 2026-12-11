@@ -1,13 +1,21 @@
 {
   "name": "C_JellyCube_M_A",
+  "kitId": "C_JellyCube_M_A",
   "def": "tools/voxel/defs/candy/JellyCube.py",
   "variant": "M_A",
+  "group": "candy",
   "category": "prop",
+  "example": false,
+  "tier": "S",
+  "texture": "shared",
+  "textureReason": "default",
+  "sharedTris": 422,
   "tags": [
     "candy",
     "decor",
     "solid"
   ],
+  "solid": true,
   "island": "candy",
   "palettes": [
     "candy_a",
@@ -27,6 +35,7 @@
     16,
     14
   ],
+  "span": 16,
   "footprintStuds": [
     7.0,
     8.0,
@@ -44,13 +53,19 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 630,
-  "budget": 2000,
-  "overBudget": false,
+  "tris": 422,
+  "budget": 150,
+  "overBudget": true,
   "voxelCount": 1360,
+  "roles": [
+    "jelly",
+    "jelly.light",
+    "roof.shade",
+    "trim"
+  ],
   "atlas": {
-    "width": 256,
-    "height": 128,
+    "width": 1024,
+    "height": 1024,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -59,6 +74,8 @@
       "material": "SmoothPlastic",
       "textured": true,
       "tris": 124,
+      "transparency": 0.0,
+      "role": null,
       "size": [
         7.0,
         8.0,
@@ -69,43 +86,15 @@
         4.0,
         0.0
       ],
-      "transparency": 0.0,
       "colour": null
     },
     {
       "name": "C_JellyCube_M_A_Jelly",
       "material": "Glass",
-      "textured": false,
-      "tris": 172,
-      "size": [
-        6.0,
-        3.5,
-        6.0
-      ],
-      "centre": [
-        0.0,
-        2.75,
-        0.0
-      ],
+      "textured": true,
+      "tris": 298,
       "transparency": 0.25,
-      "colour": {
-        "candy_a": "#FF6F9C",
-        "candy_ab": "#FF6F9C",
-        "candy_b": "#FF6F9C",
-        "candy_bb": "#FF6F9C",
-        "candy_c": "#FF6F9C",
-        "candy_cb": "#FF6F9C",
-        "candy_d": "#FF6F9C",
-        "candy_db": "#FF6F9C",
-        "candy_e": "#FF6F9C",
-        "candy_eb": "#FF6F9C"
-      }
-    },
-    {
-      "name": "C_JellyCube_M_A_JellyLight",
-      "material": "Glass",
-      "textured": false,
-      "tris": 334,
+      "role": "jelly",
       "size": [
         6.0,
         4.0,
@@ -116,62 +105,110 @@
         3.0,
         0.0
       ],
-      "transparency": 0.25,
-      "colour": {
-        "candy_a": "#FECCDB",
-        "candy_ab": "#FECCDB",
-        "candy_b": "#FECCDB",
-        "candy_bb": "#FECCDB",
-        "candy_c": "#FECCDB",
-        "candy_cb": "#FECCDB",
-        "candy_d": "#FECCDB",
-        "candy_db": "#FECCDB",
-        "candy_e": "#FECCDB",
-        "candy_eb": "#FECCDB"
-      }
+      "colour": null
     }
   ],
-  "geometryHash": "71839bafdaf486e9",
-  "textureHash": {
-    "candy_a": "d9713c9b7701d9f4",
-    "candy_ab": "d9713c9b7701d9f4",
-    "candy_b": "a1bd4931f9580f5f",
-    "candy_bb": "a1bd4931f9580f5f",
-    "candy_c": "1dee3b25f1298e79",
-    "candy_cb": "1dee3b25f1298e79",
-    "candy_d": "de959a63625e84f3",
-    "candy_db": "de959a63625e84f3",
-    "candy_e": "fc8ae92c8f5a4765",
-    "candy_eb": "fc8ae92c8f5a4765"
-  },
+  "collision": [
+    {
+      "c": [
+        -0.5,
+        1.0,
+        -0.5
+      ],
+      "s": [
+        6.0,
+        2.0,
+        6.0
+      ]
+    },
+    {
+      "c": [
+        0.5,
+        1.0,
+        3.0
+      ],
+      "s": [
+        4.0,
+        2.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        3.0,
+        1.0,
+        0.5
+      ],
+      "s": [
+        1.0,
+        2.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        -0.5,
+        3.0,
+        0.5
+      ],
+      "s": [
+        6.0,
+        2.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        0.5,
+        3.0,
+        -2.5
+      ],
+      "s": [
+        4.0,
+        2.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        0.5,
+        5.0,
+        0.5
+      ],
+      "s": [
+        4.0,
+        2.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        -0.5,
+        7.0,
+        -0.5
+      ],
+      "s": [
+        2.0,
+        2.0,
+        2.0
+      ]
+    }
+  ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
+  "geometryHash": "67847a48dbf705ae",
+  "glbHash": "16576abce259e0ec",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/C_JellyCube_M_A.glb",
-    "texture:candy_a": "assets/kit/textures/C_JellyCube_M_A__candy_a.png",
-    "preview:candy_a": "assets/kit/previews/C_JellyCube_M_A__candy_a.png",
-    "texture:candy_ab": "assets/kit/textures/C_JellyCube_M_A__candy_ab.png",
-    "preview:candy_ab": "assets/kit/previews/C_JellyCube_M_A__candy_ab.png",
-    "texture:candy_b": "assets/kit/textures/C_JellyCube_M_A__candy_b.png",
-    "preview:candy_b": "assets/kit/previews/C_JellyCube_M_A__candy_b.png",
-    "texture:candy_bb": "assets/kit/textures/C_JellyCube_M_A__candy_bb.png",
-    "preview:candy_bb": "assets/kit/previews/C_JellyCube_M_A__candy_bb.png",
-    "texture:candy_c": "assets/kit/textures/C_JellyCube_M_A__candy_c.png",
-    "preview:candy_c": "assets/kit/previews/C_JellyCube_M_A__candy_c.png",
-    "texture:candy_cb": "assets/kit/textures/C_JellyCube_M_A__candy_cb.png",
-    "preview:candy_cb": "assets/kit/previews/C_JellyCube_M_A__candy_cb.png",
-    "texture:candy_d": "assets/kit/textures/C_JellyCube_M_A__candy_d.png",
-    "preview:candy_d": "assets/kit/previews/C_JellyCube_M_A__candy_d.png",
-    "texture:candy_db": "assets/kit/textures/C_JellyCube_M_A__candy_db.png",
-    "preview:candy_db": "assets/kit/previews/C_JellyCube_M_A__candy_db.png",
-    "texture:candy_e": "assets/kit/textures/C_JellyCube_M_A__candy_e.png",
-    "preview:candy_e": "assets/kit/previews/C_JellyCube_M_A__candy_e.png",
-    "texture:candy_eb": "assets/kit/textures/C_JellyCube_M_A__candy_eb.png",
-    "preview:candy_eb": "assets/kit/previews/C_JellyCube_M_A__candy_eb.png"
+    "glb": "assets/kit/meshes/C_JellyCube_M_A.glb"
   },
   "timings": {
-    "build": 0.002,
-    "mesh": 0.002,
-    "bake": 0.284,
-    "render": 10.351
+    "build": 0.001,
+    "mesh": 0.003,
+    "bake": 0.0,
+    "render": 0.0
   },
   "roblox": {
     "model": null,
