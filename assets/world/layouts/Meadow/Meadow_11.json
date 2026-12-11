@@ -10,7 +10,8 @@
  "generator": "tools/voxel/compose (island composer)",
  "notes": [
   "Fern Dell: a dell sunk 8 studs, ringed by pines, with fox dens in hollow logs, a rock arch over the dell floor,",
-  "a fern carpet and fallen leaves; steps down from the path. Set-piece: the Dell Pine on the far lip, in the entry cone."
+  "a fern carpet and fallen leaves; steps down from the path. Set-piece: the Dell Pine on the far lip, in the entry cone.",
+  "11 Dec 2026 (budget): dell ferns N_Fern_A -> N_Fern_B (1184 tris), the three lawn ferns -> N_Bush_S_B; 44,754 -> under 40k tris."
  ],
  "pieces": [
   {
@@ -962,7 +963,7 @@
    "class": "L"
   },
   {
-   "kit": "N_Fern_A",
+   "kit": "N_Fern_B",
    "p": [
     6.0,
     -8.0,
@@ -973,7 +974,7 @@
    "class": "M"
   },
   {
-   "kit": "N_Fern_A",
+   "kit": "N_Fern_B",
    "p": [
     22.0,
     -8.0,
@@ -984,7 +985,7 @@
    "class": "M"
   },
   {
-   "kit": "N_Fern_A",
+   "kit": "N_Fern_B",
    "p": [
     38.0,
     -8.0,
@@ -995,7 +996,7 @@
    "class": "M"
   },
   {
-   "kit": "N_Fern_A",
+   "kit": "N_Fern_B",
    "p": [
     48.0,
     -8.0,
@@ -1006,7 +1007,7 @@
    "class": "M"
   },
   {
-   "kit": "N_Fern_A",
+   "kit": "N_Fern_B",
    "p": [
     12.0,
     -8.0,
@@ -1017,7 +1018,7 @@
    "class": "M"
   },
   {
-   "kit": "N_Fern_A",
+   "kit": "N_Fern_B",
    "p": [
     30.0,
     -8.0,
@@ -1028,7 +1029,7 @@
    "class": "M"
   },
   {
-   "kit": "N_Fern_A",
+   "kit": "N_Fern_B",
    "p": [
     54.0,
     -8.0,
@@ -1039,7 +1040,7 @@
    "class": "M"
   },
   {
-   "kit": "N_Fern_A",
+   "kit": "N_Fern_B",
    "p": [
     4.0,
     -8.0,
@@ -1160,7 +1161,7 @@
    "class": "L"
   },
   {
-   "kit": "N_Fern_A",
+   "kit": "N_Bush_S_B",
    "p": [
     -12.0,
     0.0,
@@ -1182,7 +1183,7 @@
    "class": "L"
   },
   {
-   "kit": "N_Fern_A",
+   "kit": "N_Bush_S_B",
    "p": [
     -32.0,
     0.0,
@@ -1237,7 +1238,7 @@
    "class": "L"
   },
   {
-   "kit": "N_Fern_A",
+   "kit": "N_Bush_S_B",
    "p": [
     14.0,
     0.0,
