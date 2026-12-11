@@ -1,0 +1,102 @@
+{
+  "name": "L_GlassCrown_Jewel",
+  "def": "tools/voxel/defs/landmarks/L_GlassCrown.py",
+  "variant": null,
+  "category": "landmark",
+  "tags": [
+    "landmark",
+    "landmark_piece"
+  ],
+  "island": "crystal",
+  "palettes": [
+    "crystal"
+  ],
+  "voxelSize": 1.0,
+  "voxels": [
+    70,
+    172,
+    70
+  ],
+  "footprintStuds": [
+    70.0,
+    172.0,
+    70.0
+  ],
+  "meshSizeStuds": [
+    70.0,
+    172.0,
+    70.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -114.0,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 3788,
+  "budget": 10000,
+  "overBudget": false,
+  "voxelCount": 4040,
+  "atlas": {
+    "width": 512,
+    "height": 256,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "L_GlassCrown_Jewel",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 3564,
+      "size": [
+        50.0,
+        172.0,
+        50.0
+      ],
+      "centre": [
+        0.0,
+        114.0,
+        0.0
+      ],
+      "transparency": 0.0,
+      "colour": null
+    },
+    {
+      "name": "L_GlassCrown_Jewel_Glow",
+      "material": "Neon",
+      "textured": false,
+      "tris": 224,
+      "size": [
+        70.0,
+        155.0,
+        70.0
+      ],
+      "centre": [
+        0.0,
+        107.5,
+        0.0
+      ],
+      "transparency": 0.0,
+      "colour": {
+        "crystal": "#9AD8FF"
+      }
+    }
+  ],
+  "geometryHash": "4c56303416ceec40",
+  "textureHash": {
+    "crystal": "36b7a1dc75594bef"
+  },
+  "files": {
+    "glb": "assets/kit/meshes/L_GlassCrown_Jewel.glb",
+    "texture:crystal": "assets/kit/textures/L_GlassCrown_Jewel__crystal.png",
+    "preview:crystal": "assets/kit/previews/L_GlassCrown__crystal.png"
+  },
+  "landmark": "L_GlassCrown",
+  "piece": "Jewel",
+  "assembly": "assets/kit/assemblies/L_GlassCrown.json",
+  "roblox": {
+    "model": null,
+    "textures": {}
+  }
+}

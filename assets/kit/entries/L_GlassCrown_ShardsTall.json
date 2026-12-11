@@ -1,0 +1,82 @@
+{
+  "name": "L_GlassCrown_ShardsTall",
+  "def": "tools/voxel/defs/landmarks/L_GlassCrown.py",
+  "variant": null,
+  "category": "landmark",
+  "tags": [
+    "landmark",
+    "landmark_piece"
+  ],
+  "island": "crystal",
+  "palettes": [
+    "crystal"
+  ],
+  "voxelSize": 1.0,
+  "voxels": [
+    104,
+    184,
+    104
+  ],
+  "footprintStuds": [
+    104.0,
+    184.0,
+    104.0
+  ],
+  "meshSizeStuds": [
+    104.0,
+    184.0,
+    104.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -122.0,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 6866,
+  "budget": 10000,
+  "overBudget": false,
+  "voxelCount": 107782,
+  "atlas": {
+    "width": 1024,
+    "height": 1024,
+    "texelsPerVoxel": 3
+  },
+  "parts": [
+    {
+      "name": "L_GlassCrown_ShardsTall",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 6866,
+      "size": [
+        104.0,
+        184.0,
+        104.0
+      ],
+      "centre": [
+        0.0,
+        122.0,
+        0.0
+      ],
+      "transparency": 0.0,
+      "colour": null
+    }
+  ],
+  "geometryHash": "1a966a84cd706467",
+  "textureHash": {
+    "crystal": "3886f179cca05ac8"
+  },
+  "files": {
+    "glb": "assets/kit/meshes/L_GlassCrown_ShardsTall.glb",
+    "texture:crystal": "assets/kit/textures/L_GlassCrown_ShardsTall__crystal.png",
+    "preview:crystal": "assets/kit/previews/L_GlassCrown__crystal.png"
+  },
+  "landmark": "L_GlassCrown",
+  "piece": "ShardsTall",
+  "assembly": "assets/kit/assemblies/L_GlassCrown.json",
+  "roblox": {
+    "model": null,
+    "textures": {}
+  }
+}

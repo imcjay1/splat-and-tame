@@ -140,9 +140,11 @@ def build(name, write=True, verbose=True):
     filled = lk.fill_cavities(g)
     t_build = time.perf_counter() - t0
     pieces, meshes = [], []  # meshes: (res, atlas) for previews
+    problems = []
 
     def do(grid, pname, mask, tags, occ=None, k=4):
         res = lk.mesh_piece(grid, mask, pal.materials, f"{name}_{pname}", k=k, occ_extra=occ)
+        problems.extend(validate_piece(grid, mask, res, f"{name}_{pname}", pal, occ))
         atlas = mesher.bake(grid, res, pal, ao=True)
         e = _write_piece(f"{name}_{pname}", name, res, atlas, pal, grid, mask, tags,
                          {"piece": pname, "assembly": f"assets/kit/assemblies/{name}.json"}, write)
@@ -173,6 +175,7 @@ def build(name, write=True, verbose=True):
     lk.fill_cavities(fg)
     fres = lk.mesh_piece(fg, fg.solid, {}, f"{name}_Far", k=fcfg.get("k", 2))
     fatlas = mesher.bake(fg, fres, pal, ao=True)
+    problems.extend(validate_piece(fg, fg.solid, fres, f"{name}_Far", pal, None))
     far = _write_piece(f"{name}_Far", name, fres, fatlas, pal, fg, fg.solid, ["landmark", "landmark_far"],
                        {"piece": "Far", "assembly": f"assets/kit/assemblies/{name}.json"}, write)
 
@@ -199,7 +202,7 @@ def build(name, write=True, verbose=True):
                    "meshesMax": LANDMARK_MESHES, "neonParts": sum(1 for p in pieces for q in p["parts"]
                                                                    if q["material"] == "Neon"),
                    "transparentParts": sum(1 for p in pieces for q in p["parts"] if q["transparency"] > 0),
-                   "ok": bool(lod_tris <= LANDMARK_TRIS and lod_meshes + len(far["parts"]) <= LANDMARK_MESHES
+                   "ok": bool(not problems and lod_tris <= LANDMARK_TRIS and lod_meshes + len(far["parts"]) <= LANDMARK_MESHES
                               and all(p["tris"] <= PIECE_CAP for p in pieces))},
         "pieces": [{"kit": p["name"], "piece": p["piece"], "voxel": p["voxelSize"], "tris": p["tris"],
                     "atlas": p["atlas"], "offset": [-v for v in p["pivotOffset"]], "size": p["meshSizeStuds"],
@@ -224,6 +227,8 @@ def build(name, write=True, verbose=True):
         "collision": out.get("collision", []),
         "walkable": out.get("walkable", []),
         "build": {"cavityCellsFilled": filled, "seconds": round(time.perf_counter() - t0, 1)},
+        "validation": problems or "pass: every visible voxel face meshed exactly once, every vertex on its tier's "
+                                  "lattice, atlases at most 1024 px, every piece under 10,000 tris",
     }
     if write:
         os.makedirs(os.path.join(KIT, "assemblies"), exist_ok=True)
@@ -237,6 +242,8 @@ def build(name, write=True, verbose=True):
                   f"{p['atlas']['width']}x{p['atlas']['height']}/{p['atlas']['texelsPerVoxel']}  "
                   f"parts {[q['material'][0] for q in p['parts']]}  size {p['meshSizeStuds']}")
         print(f"  {far['name']:34} {fg.voxel:>4} {far['tris']:>6} tris")
+        for pr in problems:
+            print(f"  PROBLEM {pr}")
         b = assembly["budget"]
         print(f"  LOD0 {b['lod0Tris']} tris, {b['lod0Meshes']} meshes (+{len(far['parts'])} far), neon "
               f"{b['neonParts']}, ok={b['ok']}  dims {assembly['dimensions']['size']}  "
@@ -246,6 +253,45 @@ def build(name, write=True, verbose=True):
         pickle.dump({"meshes": meshes, "far": (fres, fatlas), "pal": pal.name, "preview": out.get("preview", {}),
                      "assembly": assembly}, f)
     return assembly
+
+
+def validate_piece(grid, mask, res, name, pal, occ):
+    """selftest-grade checks for one piece: the greedy quads cover every visible face of the piece exactly once
+    (against the whole landmark's occupancy), vertices sit on the tier lattice, the atlas fits, tris under the cap."""
+    import selftest as st
+    out = []
+    data = grid.data
+    trans = np.zeros(256, bool)
+    for i, r in enumerate(grid.roles[1:], 1):
+        trans[i] = pal.material(r).get("transparency", 0) > 0
+    opaque = (data > 0) & ~trans[data]
+    if occ is not None:
+        opaque = opaque | occ
+    base_ids = [i for i, r in enumerate(grid.roles[1:], 1) if pal.material(r).get("material", "SmoothPlastic") == "SmoothPlastic"]
+    for p in res.parts:
+        if p.textured:
+            m = np.isin(data, base_ids) & mask
+            o = opaque
+        else:
+            m = (data == grid.roles.index(p.role)) & mask
+            o = opaque | m
+        try:
+            got = st.face_set(p.quads)
+        except AssertionError as e:
+            out.append(f"{name}/{p.name}: {e}")
+            continue
+        want = st.expected_faces(m, o, 0)
+        if got != want:
+            out.append(f"{name}/{p.name}: {len(want - got)} faces missing, {len(got - want)} extra")
+        lat = grid.voxel if grid.voxel <= 1 else 1.0   # far blocks only need the 1-stud world lattice
+        q = p.positions / lat
+        if np.abs(q - np.round(q)).max() > 1e-4:
+            out.append(f"{name}/{p.name}: vertices off the {lat}-stud lattice")
+    if res.atlas_size[0] > 1024 or res.atlas_size[1] > 1024:
+        out.append(f"{name}: atlas {res.atlas_size} over 1024")
+    if res.tris > PIECE_CAP:
+        out.append(f"{name}: {res.tris} tris over the {PIECE_CAP} cap")
+    return out
 
 
 # ---- previews -------------------------------------------------------------------------------------------------

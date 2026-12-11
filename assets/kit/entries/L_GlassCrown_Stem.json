@@ -1,0 +1,82 @@
+{
+  "name": "L_GlassCrown_Stem",
+  "def": "tools/voxel/defs/landmarks/L_GlassCrown.py",
+  "variant": null,
+  "category": "landmark",
+  "tags": [
+    "landmark",
+    "landmark_piece"
+  ],
+  "island": "crystal",
+  "palettes": [
+    "crystal"
+  ],
+  "voxelSize": 1.0,
+  "voxels": [
+    52,
+    118,
+    52
+  ],
+  "footprintStuds": [
+    52.0,
+    118.0,
+    52.0
+  ],
+  "meshSizeStuds": [
+    52.0,
+    118.0,
+    52.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -93.0,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 2538,
+  "budget": 10000,
+  "overBudget": false,
+  "voxelCount": 43500,
+  "atlas": {
+    "width": 1024,
+    "height": 1024,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "L_GlassCrown_Stem",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 2538,
+      "size": [
+        52.0,
+        118.0,
+        52.0
+      ],
+      "centre": [
+        0.0,
+        93.0,
+        0.0
+      ],
+      "transparency": 0.0,
+      "colour": null
+    }
+  ],
+  "geometryHash": "2b1e7096de014036",
+  "textureHash": {
+    "crystal": "3710026a7320d74a"
+  },
+  "files": {
+    "glb": "assets/kit/meshes/L_GlassCrown_Stem.glb",
+    "texture:crystal": "assets/kit/textures/L_GlassCrown_Stem__crystal.png",
+    "preview:crystal": "assets/kit/previews/L_GlassCrown__crystal.png"
+  },
+  "landmark": "L_GlassCrown",
+  "piece": "Stem",
+  "assembly": "assets/kit/assemblies/L_GlassCrown.json",
+  "roblox": {
+    "model": null,
+    "textures": {}
+  }
+}

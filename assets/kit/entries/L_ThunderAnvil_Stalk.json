@@ -1,0 +1,82 @@
+{
+  "name": "L_ThunderAnvil_Stalk",
+  "def": "tools/voxel/defs/landmarks/L_ThunderAnvil.py",
+  "variant": null,
+  "category": "landmark",
+  "tags": [
+    "landmark",
+    "landmark_piece"
+  ],
+  "island": "storm",
+  "palettes": [
+    "storm"
+  ],
+  "voxelSize": 1.0,
+  "voxels": [
+    70,
+    128,
+    64
+  ],
+  "footprintStuds": [
+    70.0,
+    128.0,
+    64.0
+  ],
+  "meshSizeStuds": [
+    70.0,
+    128.0,
+    64.0
+  ],
+  "pivotOffset": [
+    -3.0,
+    -98.0,
+    -4.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 6424,
+  "budget": 10000,
+  "overBudget": false,
+  "voxelCount": 175132,
+  "atlas": {
+    "width": 1024,
+    "height": 1024,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "L_ThunderAnvil_Stalk",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 6424,
+      "size": [
+        70.0,
+        128.0,
+        64.0
+      ],
+      "centre": [
+        3.0,
+        98.0,
+        4.0
+      ],
+      "transparency": 0.0,
+      "colour": null
+    }
+  ],
+  "geometryHash": "a6a77140d1f2f024",
+  "textureHash": {
+    "storm": "99e75d349eda1ae3"
+  },
+  "files": {
+    "glb": "assets/kit/meshes/L_ThunderAnvil_Stalk.glb",
+    "texture:storm": "assets/kit/textures/L_ThunderAnvil_Stalk__storm.png",
+    "preview:storm": "assets/kit/previews/L_ThunderAnvil__storm.png"
+  },
+  "landmark": "L_ThunderAnvil",
+  "piece": "Stalk",
+  "assembly": "assets/kit/assemblies/L_ThunderAnvil.json",
+  "roblox": {
+    "model": null,
+    "textures": {}
+  }
+}

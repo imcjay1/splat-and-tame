@@ -420,3 +420,42 @@ def fill_cavities(g: LGrid) -> int:
             lab[upd] = lv[upd]
         g.label[cav] = lab[cav]
     return int(cav.sum())
+
+
+def crystal(g: LGrid, base, axis, length, r0, r1, tip, role, sides=6, rot=0.0, q=1.0, mask_only=False):
+    """Oriented crystal shaft: a `sides`-gon prism from `base` along `axis` (any direction), radius r0 at the base to
+    r1 at length - tip, then a pyramid tip of length `tip`. Returns the mask, plus a per-cell facet index (0 .. sides-1)
+    and the 0..1 position along the axis, for faceted painting."""
+    a = np.asarray(axis, float)
+    a /= np.linalg.norm(a)
+    b = np.asarray(base, float)
+    end = b + a * length
+    pad = max(r0, r1) + 2 * q
+    sl, x, y, z = g.window(np.minimum(b, end) - pad, np.maximum(b, end) + pad)
+    X, Y, Z = snap(x, q), snap(y, q), snap(z, q)
+    dx, dy, dz = X - b[0], Y - b[1], Z - b[2]
+    t = dx * a[0] + dy * a[1] + dz * a[2]
+    # perpendicular frame: u horizontal-ish, v = a x u
+    ref = np.array([0.0, 1.0, 0.0]) if abs(a[1]) < 0.9 else np.array([1.0, 0.0, 0.0])
+    u = np.cross(ref, a)
+    u /= np.linalg.norm(u)
+    v = np.cross(a, u)
+    pu = dx * u[0] + dy * u[1] + dz * u[2]
+    pv = dx * v[0] + dy * v[1] + dz * v[2]
+    body = length - tip
+    r = np.where(t <= body, r0 + (r1 - r0) * np.clip(t / max(body, 1e-6), 0, 1),
+                 r1 * np.clip((length - t) / max(tip, 1e-6), 0, 1))
+    ang = np.arctan2(pv, pu) - math.radians(rot)
+    seg = 2 * math.pi / sides
+    aa = (ang % seg) - seg / 2
+    rho = np.sqrt(pu * pu + pv * pv)
+    sub = (rho * np.cos(aa) <= r * math.cos(seg / 2)) & (t >= 0) & (t <= length)
+    facet = np.zeros(g.shape, np.int8)
+    facet[sl] = np.broadcast_to((np.floor((ang % (2 * math.pi)) / seg)).astype(np.int8), sub.shape)
+    along = np.zeros(g.shape, np.float32)
+    along[sl] = np.broadcast_to(np.clip(t / length, 0, 1), sub.shape)
+    m = np.zeros(g.shape, bool)
+    m[sl] = sub
+    if not mask_only:
+        g.fill(m, role)
+    return m, facet, along

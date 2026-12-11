@@ -1,0 +1,82 @@
+{
+  "name": "L_ThunderAnvil_Billows",
+  "def": "tools/voxel/defs/landmarks/L_ThunderAnvil.py",
+  "variant": null,
+  "category": "landmark",
+  "tags": [
+    "landmark",
+    "landmark_piece"
+  ],
+  "island": "storm",
+  "palettes": [
+    "storm"
+  ],
+  "voxelSize": 1.0,
+  "voxels": [
+    86,
+    74,
+    66
+  ],
+  "footprintStuds": [
+    86.0,
+    74.0,
+    66.0
+  ],
+  "meshSizeStuds": [
+    86.0,
+    74.0,
+    66.0
+  ],
+  "pivotOffset": [
+    1.0,
+    -179.0,
+    -7.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 4858,
+  "budget": 10000,
+  "overBudget": false,
+  "voxelCount": 194092,
+  "atlas": {
+    "width": 1024,
+    "height": 1024,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "L_ThunderAnvil_Billows",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 4858,
+      "size": [
+        86.0,
+        74.0,
+        66.0
+      ],
+      "centre": [
+        -1.0,
+        179.0,
+        7.0
+      ],
+      "transparency": 0.0,
+      "colour": null
+    }
+  ],
+  "geometryHash": "b322bb931619ffa4",
+  "textureHash": {
+    "storm": "ce5ef5edfcc9f14b"
+  },
+  "files": {
+    "glb": "assets/kit/meshes/L_ThunderAnvil_Billows.glb",
+    "texture:storm": "assets/kit/textures/L_ThunderAnvil_Billows__storm.png",
+    "preview:storm": "assets/kit/previews/L_ThunderAnvil__storm.png"
+  },
+  "landmark": "L_ThunderAnvil",
+  "piece": "Billows",
+  "assembly": "assets/kit/assemblies/L_ThunderAnvil.json",
+  "roblox": {
+    "model": null,
+    "textures": {}
+  }
+}
