@@ -6,822 +6,294 @@
   3,
   2
  ],
- "floorY": 100,
- "generator": "tools/voxel/layoutgen.py v1 seed, hand pass by the Puffmeadow layout builder",
+ "floorY": 100.0,
+ "generator": "tools/voxel/compose (island composer)",
  "notes": [
-  "Lantern Grove: a dusk grove (Stage.lighting Density +0.06), paper-lantern strings between the trees, lantern posts lining the path.",
+  "Lantern Grove: a dusk grove (Stage.lighting Density +0.06), paper-lantern strings between the trees, lantern posts.",
   "Set-piece: the Lantern Tree, a big puff tree hung with lamp strings."
  ],
  "pieces": [
   {
-   "kit": "T_Ground_Flat_G",
+   "kit": "T_Ground_Flat_32_D",
    "p": [
-    -56.0,
+    -48.0,
     -4.0,
-    -56.0
+    -48.0
    ],
    "yaw": 0,
    "solid": false,
    "class": "ground"
   },
   {
-   "kit": "T_Ground_Flat_C",
+   "kit": "T_Ground_Flat_32_C",
    "p": [
-    -56.0,
+    -48.0,
     -4.0,
-    -40.0
-   ],
-   "yaw": 90,
-   "solid": false,
-   "class": "ground"
-  },
-  {
-   "kit": "T_Ground_Flat_D",
-   "p": [
-    -56.0,
-    -4.0,
-    -24.0
-   ],
-   "yaw": 180,
-   "solid": false,
-   "class": "ground"
-  },
-  {
-   "kit": "T_Ground_Flat_D",
-   "p": [
-    -56.0,
-    -4.0,
-    -8.0
-   ],
-   "yaw": 180,
-   "solid": false,
-   "class": "ground"
-  },
-  {
-   "kit": "T_Ground_Flat_G",
-   "p": [
-    -56.0,
-    -4.0,
-    8.0
-   ],
-   "yaw": 180,
-   "solid": false,
-   "class": "ground"
-  },
-  {
-   "kit": "T_Ground_Flat_G",
-   "p": [
-    -56.0,
-    -4.0,
-    24.0
+    -16.0
    ],
    "yaw": 0,
    "solid": false,
    "class": "ground"
   },
   {
-   "kit": "T_Ground_Flat_C",
+   "kit": "T_Ground_Flat_32_C",
    "p": [
-    -56.0,
+    -48.0,
     -4.0,
-    40.0
-   ],
-   "yaw": 0,
-   "solid": false,
-   "class": "ground"
-  },
-  {
-   "kit": "T_Ground_Flat_C",
-   "p": [
-    -56.0,
-    -4.0,
-    56.0
-   ],
-   "yaw": 180,
-   "solid": false,
-   "class": "ground"
-  },
-  {
-   "kit": "T_Ground_Flat_D",
-   "p": [
-    -40.0,
-    -4.0,
-    -56.0
-   ],
-   "yaw": 0,
-   "solid": false,
-   "class": "ground"
-  },
-  {
-   "kit": "T_Ground_Flat_C",
-   "p": [
-    -40.0,
-    -4.0,
-    -40.0
-   ],
-   "yaw": 180,
-   "solid": false,
-   "class": "ground"
-  },
-  {
-   "kit": "T_Ground_Flat_D",
-   "p": [
-    -40.0,
-    -4.0,
-    -24.0
-   ],
-   "yaw": 180,
-   "solid": false,
-   "class": "ground"
-  },
-  {
-   "kit": "T_Ground_Flat_D",
-   "p": [
-    -40.0,
-    -4.0,
-    -8.0
-   ],
-   "yaw": 180,
-   "solid": false,
-   "class": "ground"
-  },
-  {
-   "kit": "T_Ground_Flat_G",
-   "p": [
-    -40.0,
-    -4.0,
-    8.0
-   ],
-   "yaw": 0,
-   "solid": false,
-   "class": "ground"
-  },
-  {
-   "kit": "T_Ground_Flat_C",
-   "p": [
-    -40.0,
-    -4.0,
-    24.0
+    16.0
    ],
    "yaw": 270,
    "solid": false,
    "class": "ground"
   },
   {
-   "kit": "T_Ground_Flat_D",
+   "kit": "T_Ground_Flat_32_C",
    "p": [
-    -40.0,
+    -48.0,
     -4.0,
-    40.0
-   ],
-   "yaw": 90,
-   "solid": false,
-   "class": "ground"
-  },
-  {
-   "kit": "T_Ground_Flat_D",
-   "p": [
-    -40.0,
-    -4.0,
-    56.0
-   ],
-   "yaw": 90,
-   "solid": false,
-   "class": "ground"
-  },
-  {
-   "kit": "T_Ground_Flat_D",
-   "p": [
-    -24.0,
-    -4.0,
-    -56.0
-   ],
-   "yaw": 0,
-   "solid": false,
-   "class": "ground"
-  },
-  {
-   "kit": "T_Ground_Flat_C",
-   "p": [
-    -24.0,
-    -4.0,
-    -40.0
-   ],
-   "yaw": 180,
-   "solid": false,
-   "class": "ground"
-  },
-  {
-   "kit": "T_Ground_Flat_D",
-   "p": [
-    -24.0,
-    -4.0,
-    -24.0
-   ],
-   "yaw": 90,
-   "solid": false,
-   "class": "ground"
-  },
-  {
-   "kit": "T_Ground_Flat_D",
-   "p": [
-    -24.0,
-    -4.0,
-    -8.0
-   ],
-   "yaw": 0,
-   "solid": false,
-   "class": "ground"
-  },
-  {
-   "kit": "T_Ground_Flat_D",
-   "p": [
-    -24.0,
-    -4.0,
-    8.0
-   ],
-   "yaw": 180,
-   "solid": false,
-   "class": "ground"
-  },
-  {
-   "kit": "T_Ground_Flat_D",
-   "p": [
-    -24.0,
-    -4.0,
-    24.0
-   ],
-   "yaw": 180,
-   "solid": false,
-   "class": "ground"
-  },
-  {
-   "kit": "T_Ground_Flat_D",
-   "p": [
-    -24.0,
-    -4.0,
-    40.0
-   ],
-   "yaw": 180,
-   "solid": false,
-   "class": "ground"
-  },
-  {
-   "kit": "T_Ground_Flat_C",
-   "p": [
-    -24.0,
-    -4.0,
-    56.0
-   ],
-   "yaw": 0,
-   "solid": false,
-   "class": "ground"
-  },
-  {
-   "kit": "T_Ground_Flat_G",
-   "p": [
-    -8.0,
-    -4.0,
-    -56.0
+    48.0
    ],
    "yaw": 270,
    "solid": false,
    "class": "ground"
   },
   {
-   "kit": "T_Ground_Flat_G",
-   "p": [
-    -8.0,
-    -4.0,
-    -40.0
-   ],
-   "yaw": 0,
-   "solid": false,
-   "class": "ground"
-  },
-  {
-   "kit": "T_Ground_Flat_C",
-   "p": [
-    -8.0,
-    -4.0,
-    -24.0
-   ],
-   "yaw": 0,
-   "solid": false,
-   "class": "ground"
-  },
-  {
-   "kit": "T_Ground_Flat_D",
-   "p": [
-    -8.0,
-    -4.0,
-    -8.0
-   ],
-   "yaw": 90,
-   "solid": false,
-   "class": "ground"
-  },
-  {
-   "kit": "T_Ground_Flat_D",
-   "p": [
-    -8.0,
-    -4.0,
-    8.0
-   ],
-   "yaw": 0,
-   "solid": false,
-   "class": "ground"
-  },
-  {
-   "kit": "T_Ground_Flat_D",
-   "p": [
-    -8.0,
-    -4.0,
-    24.0
-   ],
-   "yaw": 90,
-   "solid": false,
-   "class": "ground"
-  },
-  {
-   "kit": "T_Ground_Flat_G",
-   "p": [
-    -8.0,
-    -4.0,
-    40.0
-   ],
-   "yaw": 90,
-   "solid": false,
-   "class": "ground"
-  },
-  {
-   "kit": "T_Ground_Flat_D",
-   "p": [
-    -8.0,
-    -4.0,
-    56.0
-   ],
-   "yaw": 270,
-   "solid": false,
-   "class": "ground"
-  },
-  {
-   "kit": "T_Ground_Flat_G",
-   "p": [
-    8.0,
-    -4.0,
-    -56.0
-   ],
-   "yaw": 0,
-   "solid": false,
-   "class": "ground"
-  },
-  {
-   "kit": "T_Ground_Flat_D",
-   "p": [
-    8.0,
-    -4.0,
-    -40.0
-   ],
-   "yaw": 90,
-   "solid": false,
-   "class": "ground"
-  },
-  {
-   "kit": "T_Ground_Flat_C",
-   "p": [
-    8.0,
-    -4.0,
-    -24.0
-   ],
-   "yaw": 270,
-   "solid": false,
-   "class": "ground"
-  },
-  {
-   "kit": "T_Ground_Flat_G",
-   "p": [
-    8.0,
-    -4.0,
-    -8.0
-   ],
-   "yaw": 90,
-   "solid": false,
-   "class": "ground"
-  },
-  {
-   "kit": "T_Ground_Flat_C",
-   "p": [
-    8.0,
-    -4.0,
-    8.0
-   ],
-   "yaw": 270,
-   "solid": false,
-   "class": "ground"
-  },
-  {
-   "kit": "T_Ground_Flat_G",
-   "p": [
-    8.0,
-    -4.0,
-    24.0
-   ],
-   "yaw": 180,
-   "solid": false,
-   "class": "ground"
-  },
-  {
-   "kit": "T_Ground_Flat_C",
-   "p": [
-    8.0,
-    -4.0,
-    40.0
-   ],
-   "yaw": 270,
-   "solid": false,
-   "class": "ground"
-  },
-  {
-   "kit": "T_Ground_Flat_D",
-   "p": [
-    8.0,
-    -4.0,
-    56.0
-   ],
-   "yaw": 180,
-   "solid": false,
-   "class": "ground"
-  },
-  {
-   "kit": "T_Ground_Flat_D",
-   "p": [
-    24.0,
-    -4.0,
-    -56.0
-   ],
-   "yaw": 270,
-   "solid": false,
-   "class": "ground"
-  },
-  {
-   "kit": "T_Ground_Flat_C",
-   "p": [
-    24.0,
-    -4.0,
-    -40.0
-   ],
-   "yaw": 180,
-   "solid": false,
-   "class": "ground"
-  },
-  {
-   "kit": "T_Ground_Flat_D",
-   "p": [
-    24.0,
-    -4.0,
-    -24.0
-   ],
-   "yaw": 0,
-   "solid": false,
-   "class": "ground"
-  },
-  {
-   "kit": "T_Ground_Flat_C",
-   "p": [
-    24.0,
-    -4.0,
-    -8.0
-   ],
-   "yaw": 0,
-   "solid": false,
-   "class": "ground"
-  },
-  {
-   "kit": "T_Ground_Flat_D",
-   "p": [
-    24.0,
-    -4.0,
-    8.0
-   ],
-   "yaw": 0,
-   "solid": false,
-   "class": "ground"
-  },
-  {
-   "kit": "T_Ground_Flat_D",
-   "p": [
-    24.0,
-    -4.0,
-    24.0
-   ],
-   "yaw": 90,
-   "solid": false,
-   "class": "ground"
-  },
-  {
-   "kit": "T_Ground_Flat_C",
-   "p": [
-    24.0,
-    -4.0,
-    40.0
-   ],
-   "yaw": 0,
-   "solid": false,
-   "class": "ground"
-  },
-  {
-   "kit": "T_Ground_Flat_G",
-   "p": [
-    24.0,
-    -4.0,
-    56.0
-   ],
-   "yaw": 0,
-   "solid": false,
-   "class": "ground"
-  },
-  {
-   "kit": "T_Ground_Flat_G",
-   "p": [
-    40.0,
-    -4.0,
-    -56.0
-   ],
-   "yaw": 180,
-   "solid": false,
-   "class": "ground"
-  },
-  {
-   "kit": "T_Ground_Flat_D",
-   "p": [
-    40.0,
-    -4.0,
-    -40.0
-   ],
-   "yaw": 180,
-   "solid": false,
-   "class": "ground"
-  },
-  {
-   "kit": "T_Ground_Flat_D",
-   "p": [
-    40.0,
-    -4.0,
-    -24.0
-   ],
-   "yaw": 0,
-   "solid": false,
-   "class": "ground"
-  },
-  {
-   "kit": "T_Ground_Flat_C",
-   "p": [
-    40.0,
-    -4.0,
-    -8.0
-   ],
-   "yaw": 90,
-   "solid": false,
-   "class": "ground"
-  },
-  {
-   "kit": "T_Ground_Flat_G",
-   "p": [
-    40.0,
-    -4.0,
-    8.0
-   ],
-   "yaw": 270,
-   "solid": false,
-   "class": "ground"
-  },
-  {
-   "kit": "T_Ground_Flat_C",
-   "p": [
-    40.0,
-    -4.0,
-    24.0
-   ],
-   "yaw": 90,
-   "solid": false,
-   "class": "ground"
-  },
-  {
-   "kit": "T_Ground_Flat_C",
-   "p": [
-    40.0,
-    -4.0,
-    40.0
-   ],
-   "yaw": 180,
-   "solid": false,
-   "class": "ground"
-  },
-  {
-   "kit": "T_Ground_Flat_C",
-   "p": [
-    40.0,
-    -4.0,
-    56.0
-   ],
-   "yaw": 270,
-   "solid": false,
-   "class": "ground"
-  },
-  {
-   "kit": "T_Ground_Flat_C",
-   "p": [
-    56.0,
-    -4.0,
-    -56.0
-   ],
-   "yaw": 270,
-   "solid": false,
-   "class": "ground"
-  },
-  {
-   "kit": "T_Ground_Flat_C",
-   "p": [
-    56.0,
-    -4.0,
-    -40.0
-   ],
-   "yaw": 0,
-   "solid": false,
-   "class": "ground"
-  },
-  {
-   "kit": "T_Ground_Flat_D",
-   "p": [
-    56.0,
-    -4.0,
-    -24.0
-   ],
-   "yaw": 90,
-   "solid": false,
-   "class": "ground"
-  },
-  {
-   "kit": "T_Ground_Flat_D",
-   "p": [
-    56.0,
-    -4.0,
-    -8.0
-   ],
-   "yaw": 270,
-   "solid": false,
-   "class": "ground"
-  },
-  {
-   "kit": "T_Ground_Flat_G",
-   "p": [
-    56.0,
-    -4.0,
-    8.0
-   ],
-   "yaw": 270,
-   "solid": false,
-   "class": "ground"
-  },
-  {
-   "kit": "T_Ground_Flat_C",
-   "p": [
-    56.0,
-    -4.0,
-    24.0
-   ],
-   "yaw": 90,
-   "solid": false,
-   "class": "ground"
-  },
-  {
-   "kit": "T_Ground_Flat_D",
-   "p": [
-    56.0,
-    -4.0,
-    40.0
-   ],
-   "yaw": 180,
-   "solid": false,
-   "class": "ground"
-  },
-  {
-   "kit": "T_Ground_Flat_G",
-   "p": [
-    56.0,
-    -4.0,
-    56.0
-   ],
-   "yaw": 0,
-   "solid": false,
-   "class": "ground"
-  },
-  {
-   "kit": "T_Cliff_Straight_H16_A",
-   "p": [
-    -56.0,
-    -6.0,
-    -61.0
-   ],
-   "yaw": 180,
-   "solid": false,
-   "class": "border"
-  },
-  {
-   "kit": "T_Cliff_Straight_H16_A",
-   "p": [
-    -40.0,
-    -6.0,
-    -61.0
-   ],
-   "yaw": 180,
-   "solid": false,
-   "class": "border"
-  },
-  {
-   "kit": "T_Cliff_Straight_H16_A",
-   "p": [
-    -24.0,
-    -6.0,
-    -61.0
-   ],
-   "yaw": 180,
-   "solid": false,
-   "class": "border"
-  },
-  {
-   "kit": "T_Cliff_Straight_H16_A",
+   "kit": "T_Ground_Flat_32_D",
    "p": [
     -16.0,
-    -6.0,
-    -61.0
+    -4.0,
+    -48.0
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "ground"
+  },
+  {
+   "kit": "T_Ground_Flat_32_D",
+   "p": [
+    -16.0,
+    -4.0,
+    -16.0
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "ground"
+  },
+  {
+   "kit": "T_Ground_Flat_32_C",
+   "p": [
+    -16.0,
+    -4.0,
+    16.0
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "ground"
+  },
+  {
+   "kit": "T_Ground_Flat_32_D",
+   "p": [
+    -16.0,
+    -4.0,
+    48.0
    ],
    "yaw": 180,
    "solid": false,
-   "class": "border"
+   "class": "ground"
   },
   {
-   "kit": "T_Cliff_Straight_H16_A",
+   "kit": "T_Ground_Flat_32_C",
    "p": [
     16.0,
-    -6.0,
-    -61.0
+    -4.0,
+    -48.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "ground"
+  },
+  {
+   "kit": "T_Ground_Flat_32_C",
+   "p": [
+    16.0,
+    -4.0,
+    -16.0
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "ground"
+  },
+  {
+   "kit": "T_Ground_Flat_32_C",
+   "p": [
+    16.0,
+    -4.0,
+    16.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "ground"
+  },
+  {
+   "kit": "T_Ground_Flat_32_C",
+   "p": [
+    16.0,
+    -4.0,
+    48.0
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "ground"
+  },
+  {
+   "kit": "T_Ground_Flat_32_C",
+   "p": [
+    48.0,
+    -4.0,
+    -48.0
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "ground"
+  },
+  {
+   "kit": "T_Ground_Flat_32_D",
+   "p": [
+    48.0,
+    -4.0,
+    -16.0
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "ground"
+  },
+  {
+   "kit": "T_Ground_Flat_32_D",
+   "p": [
+    48.0,
+    -4.0,
+    16.0
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "ground"
+  },
+  {
+   "kit": "T_Ground_Flat_32_D",
+   "p": [
+    48.0,
+    -4.0,
+    48.0
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "ground"
+  },
+  {
+   "kit": "T_Terrace12_Edge_Straight_A",
+   "p": [
+    -56.0,
+    -2.0,
+    -60.0
    ],
    "yaw": 180,
    "solid": false,
    "class": "border"
   },
   {
-   "kit": "T_Cliff_Straight_H16_A",
+   "kit": "T_Terrace12_Edge_Straight_B",
+   "p": [
+    -40.0,
+    -2.0,
+    -60.0
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "border"
+  },
+  {
+   "kit": "T_Terrace12_Edge_Straight_A",
+   "p": [
+    -24.0,
+    -2.0,
+    -60.0
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "border"
+  },
+  {
+   "kit": "T_Terrace12_Edge_Straight_B",
+   "p": [
+    -16.0,
+    -2.0,
+    -60.0
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "border"
+  },
+  {
+   "kit": "T_Terrace12_Edge_Straight_A",
+   "p": [
+    16.0,
+    -2.0,
+    -60.0
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "border"
+  },
+  {
+   "kit": "T_Terrace12_Edge_Straight_B",
    "p": [
     24.0,
-    -6.0,
-    -61.0
+    -2.0,
+    -60.0
    ],
    "yaw": 180,
    "solid": false,
    "class": "border"
   },
   {
-   "kit": "T_Cliff_Straight_H16_A",
+   "kit": "T_Terrace12_Edge_Straight_A",
    "p": [
     40.0,
-    -6.0,
-    -61.0
+    -2.0,
+    -60.0
    ],
    "yaw": 180,
    "solid": false,
    "class": "border"
   },
   {
-   "kit": "T_Cliff_Straight_H16_A",
+   "kit": "T_Terrace12_Edge_Straight_B",
    "p": [
     56.0,
-    -6.0,
-    -61.0
+    -2.0,
+    -60.0
    ],
    "yaw": 180,
    "solid": false,
    "class": "border"
   },
   {
-   "kit": "T_Cliff_CornerOut_H16_A",
+   "kit": "T_Terrace12_CornerOut_A",
    "p": [
-    -11.0,
-    -6.0,
-    -61.0
+    -12.0,
+    -2.0,
+    -60.0
    ],
    "yaw": 180,
    "solid": false,
    "class": "border"
   },
   {
-   "kit": "T_Cliff_CornerOut_H16_A",
+   "kit": "T_Terrace12_CornerOut_A",
    "p": [
-    11.0,
-    -6.0,
-    -61.0
+    12.0,
+    -2.0,
+    -60.0
    ],
    "yaw": 90,
    "solid": false,
@@ -835,15 +307,15 @@
     -54.0
    ],
    "yaw": 180,
-   "solid": false,
+   "solid": true,
    "class": "border",
    "role": "stairs"
   },
   {
-   "kit": "T_Cliff_Straight_H24_A",
+   "kit": "T_Cliff_Straight_H32_A",
    "p": [
-    -61.0,
-    0.0,
+    -60.0,
+    -7.0,
     -56.0
    ],
    "yaw": 270,
@@ -851,21 +323,10 @@
    "class": "border"
   },
   {
-   "kit": "T_Cliff_Straight_H8_A",
+   "kit": "T_Cliff_Straight_H32_B",
    "p": [
-    -61.0,
-    17.0,
-    -56.0
-   ],
-   "yaw": 270,
-   "solid": false,
-   "class": "border"
-  },
-  {
-   "kit": "T_Cliff_Straight_H24_B",
-   "p": [
-    -61.0,
-    0.0,
+    -60.0,
+    -7.0,
     -40.0
    ],
    "yaw": 270,
@@ -873,21 +334,10 @@
    "class": "border"
   },
   {
-   "kit": "T_Cliff_Straight_H8_A",
+   "kit": "T_Cliff_Straight_H32_A",
    "p": [
-    -61.0,
-    17.0,
-    -40.0
-   ],
-   "yaw": 270,
-   "solid": false,
-   "class": "border"
-  },
-  {
-   "kit": "T_Cliff_Straight_H24_A",
-   "p": [
-    -61.0,
-    0.0,
+    -60.0,
+    -7.0,
     -24.0
    ],
    "yaw": 270,
@@ -895,21 +345,10 @@
    "class": "border"
   },
   {
-   "kit": "T_Cliff_Straight_H8_A",
+   "kit": "T_Cliff_Straight_H32_B",
    "p": [
-    -61.0,
-    17.0,
-    -24.0
-   ],
-   "yaw": 270,
-   "solid": false,
-   "class": "border"
-  },
-  {
-   "kit": "T_Cliff_Straight_H24_B",
-   "p": [
-    -61.0,
-    0.0,
+    -60.0,
+    -7.0,
     -8.0
    ],
    "yaw": 270,
@@ -917,21 +356,10 @@
    "class": "border"
   },
   {
-   "kit": "T_Cliff_Straight_H8_A",
+   "kit": "T_Cliff_Straight_H32_A",
    "p": [
-    -61.0,
-    17.0,
-    -8.0
-   ],
-   "yaw": 270,
-   "solid": false,
-   "class": "border"
-  },
-  {
-   "kit": "T_Cliff_Straight_H24_A",
-   "p": [
-    -61.0,
-    0.0,
+    -60.0,
+    -7.0,
     8.0
    ],
    "yaw": 270,
@@ -939,21 +367,10 @@
    "class": "border"
   },
   {
-   "kit": "T_Cliff_Straight_H8_A",
+   "kit": "T_Cliff_Straight_H32_B",
    "p": [
-    -61.0,
-    17.0,
-    8.0
-   ],
-   "yaw": 270,
-   "solid": false,
-   "class": "border"
-  },
-  {
-   "kit": "T_Cliff_Straight_H24_B",
-   "p": [
-    -61.0,
-    0.0,
+    -60.0,
+    -7.0,
     24.0
    ],
    "yaw": 270,
@@ -961,21 +378,10 @@
    "class": "border"
   },
   {
-   "kit": "T_Cliff_Straight_H8_A",
+   "kit": "T_Cliff_Straight_H32_A",
    "p": [
-    -61.0,
-    17.0,
-    24.0
-   ],
-   "yaw": 270,
-   "solid": false,
-   "class": "border"
-  },
-  {
-   "kit": "T_Cliff_Straight_H24_A",
-   "p": [
-    -61.0,
-    0.0,
+    -60.0,
+    -7.0,
     40.0
    ],
    "yaw": 270,
@@ -983,32 +389,10 @@
    "class": "border"
   },
   {
-   "kit": "T_Cliff_Straight_H8_A",
+   "kit": "T_Cliff_Straight_H32_B",
    "p": [
-    -61.0,
-    17.0,
-    40.0
-   ],
-   "yaw": 270,
-   "solid": false,
-   "class": "border"
-  },
-  {
-   "kit": "T_Cliff_Straight_H24_B",
-   "p": [
-    -61.0,
-    0.0,
-    56.0
-   ],
-   "yaw": 270,
-   "solid": false,
-   "class": "border"
-  },
-  {
-   "kit": "T_Cliff_Straight_H8_A",
-   "p": [
-    -61.0,
-    17.0,
+    -60.0,
+    -7.0,
     56.0
    ],
    "yaw": 270,
@@ -1023,21 +407,9 @@
     60.0
    ],
    "yaw": 0,
-   "solid": false,
+   "solid": true,
    "class": "gate",
    "role": "gateIn"
-  },
-  {
-   "kit": "G_Sign_Stage_A",
-   "p": [
-    22.0,
-    0.0,
-    56.0
-   ],
-   "yaw": 180,
-   "solid": false,
-   "class": "gate",
-   "role": "gateSign"
   },
   {
    "kit": "T_Rim_Parapet_16_A",
@@ -1225,8 +597,7 @@
    "yaw": 0,
    "solid": false,
    "class": "XL",
-   "role": "setPiece",
-   "colliderInLayout": true
+   "role": "setPiece"
   },
   {
    "kit": "D_LampString_A",
@@ -1292,8 +663,7 @@
    ],
    "yaw": 0,
    "solid": false,
-   "class": "L",
-   "colliderInLayout": true
+   "class": "L"
   },
   {
    "kit": "O_Lantern_Post_A",
@@ -1304,8 +674,7 @@
    ],
    "yaw": 0,
    "solid": false,
-   "class": "L",
-   "colliderInLayout": true
+   "class": "L"
   },
   {
    "kit": "O_Lantern_Post_A",
@@ -1316,8 +685,7 @@
    ],
    "yaw": 0,
    "solid": false,
-   "class": "L",
-   "colliderInLayout": true
+   "class": "L"
   },
   {
    "kit": "O_Lantern_Post_A",
@@ -1328,8 +696,7 @@
    ],
    "yaw": 0,
    "solid": false,
-   "class": "L",
-   "colliderInLayout": true
+   "class": "L"
   },
   {
    "kit": "O_Lantern_Post_A",
@@ -1340,8 +707,7 @@
    ],
    "yaw": 0,
    "solid": false,
-   "class": "L",
-   "colliderInLayout": true
+   "class": "L"
   },
   {
    "kit": "D_StoneLantern_A",
@@ -1350,7 +716,7 @@
     0.0,
     -26.0
    ],
-   "yaw": 270,
+   "yaw": 0,
    "solid": false,
    "class": "L"
   },
@@ -1361,7 +727,7 @@
     0.0,
     -34.0
    ],
-   "yaw": 270,
+   "yaw": 90,
    "solid": false,
    "class": "L"
   },
@@ -1401,247 +767,62 @@
    "role": "chest"
   },
   {
-   "kit": "N_Tree_Puff_M_C",
+   "kit": "N_Tree_Pine_M_A",
    "p": [
     39.0,
     0.0,
-    -41.0
+    -45.0
    ],
    "yaw": 180,
    "solid": false,
-   "class": "L",
-   "colliderInLayout": true
-  },
-  {
-   "kit": "N_Tree_Puff_M_A",
-   "p": [
-    -39.0,
-    0.0,
-    -7.0
-   ],
-   "yaw": 90,
-   "solid": false,
-   "class": "L",
-   "colliderInLayout": true
-  },
-  {
-   "kit": "N_Tree_Puff_M_A",
-   "p": [
-    21.0,
-    0.0,
-    -45.0
-   ],
-   "yaw": 90,
-   "solid": false,
-   "class": "L",
-   "colliderInLayout": true
+   "class": "L"
   },
   {
    "kit": "N_Tree_Pine_M_A",
    "p": [
-    19.0,
+    -43.0,
+    0.0,
+    -17.0
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "L"
+  },
+  {
+   "kit": "N_Tree_Puff_M_A",
+   "p": [
+    -1.0,
     0.0,
     17.0
    ],
-   "yaw": 0,
+   "yaw": 180,
    "solid": false,
-   "class": "L",
-   "colliderInLayout": true
-  },
-  {
-   "kit": "N_Fern_A",
-   "p": [
-    20.0,
-    0.0,
-    26.0
-   ],
-   "yaw": 270,
-   "solid": false,
-   "class": "M"
+   "class": "L"
   },
   {
    "kit": "N_Tree_Pine_M_A",
-   "p": [
-    -45.0,
-    0.0,
-    45.0
-   ],
-   "yaw": 0,
-   "solid": false,
-   "class": "L",
-   "colliderInLayout": true
-  },
-  {
-   "kit": "N_Fern_A",
-   "p": [
-    -41.0,
-    0.0,
-    36.0
-   ],
-   "yaw": 0,
-   "solid": false,
-   "class": "M"
-  },
-  {
-   "kit": "N_Tree_Puff_M_A",
-   "p": [
-    3.0,
-    0.0,
-    15.0
-   ],
-   "yaw": 270,
-   "solid": false,
-   "class": "L",
-   "colliderInLayout": true
-  },
-  {
-   "kit": "N_Tree_Pine_M_A",
-   "p": [
-    -23.0,
-    0.0,
-    -39.0
-   ],
-   "yaw": 0,
-   "solid": false,
-   "class": "L",
-   "colliderInLayout": true
-  },
-  {
-   "kit": "N_Fern_A",
    "p": [
     -31.0,
     0.0,
-    -32.0
+    -27.0
    ],
-   "yaw": 270,
+   "yaw": 0,
    "solid": false,
-   "class": "M"
+   "class": "L"
   },
   {
-   "kit": "N_Tree_Pine_M_A",
+   "kit": "N_Fern_A",
    "p": [
-    -35.0,
+    -40.0,
     0.0,
-    -23.0
-   ],
-   "yaw": 270,
-   "solid": false,
-   "class": "L",
-   "colliderInLayout": true
-  },
-  {
-   "kit": "N_Tree_Puff_M_A",
-   "p": [
-    -37.0,
-    0.0,
-    9.0
+    -27.0
    ],
    "yaw": 180,
    "solid": false,
-   "class": "L",
-   "colliderInLayout": true
-  },
-  {
-   "kit": "N_Flowers_Patch_B",
-   "p": [
-    -24.0,
-    0.0,
-    50.0
-   ],
-   "yaw": 270,
-   "solid": false,
-   "class": "S"
-  },
-  {
-   "kit": "N_Flowers_Patch_A",
-   "p": [
-    26.0,
-    0.0,
-    3.0
-   ],
-   "yaw": 0,
-   "solid": false,
-   "class": "S"
-  },
-  {
-   "kit": "N_Flowers_Patch_B",
-   "p": [
-    48.0,
-    0.0,
-    20.0
-   ],
-   "yaw": 270,
-   "solid": false,
-   "class": "S"
-  },
-  {
-   "kit": "N_Flower_Bell_C",
-   "p": [
-    8.0,
-    0.0,
-    4.0
-   ],
-   "yaw": 0,
-   "solid": false,
    "class": "M"
   },
   {
-   "kit": "N_Flower_Daisy_A",
-   "p": [
-    -30.0,
-    0.0,
-    -47.0
-   ],
-   "yaw": 270,
-   "solid": false,
-   "class": "M"
-  },
-  {
-   "kit": "N_Flower_Daisy_C",
-   "p": [
-    -32.0,
-    0.0,
-    48.0
-   ],
-   "yaw": 90,
-   "solid": false,
-   "class": "M"
-  },
-  {
-   "kit": "N_Flower_Daisy_A",
-   "p": [
-    -4.0,
-    0.0,
-    6.0
-   ],
-   "yaw": 270,
-   "solid": false,
-   "class": "M"
-  },
-  {
-   "kit": "N_Flower_Daisy_A",
-   "p": [
-    -38.0,
-    0.0,
-    -38.0
-   ],
-   "yaw": 0,
-   "solid": false,
-   "class": "M"
-  },
-  {
-   "kit": "N_Flower_Daisy_C",
-   "p": [
-    -48.0,
-    0.0,
-    -20.0
-   ],
-   "yaw": 270,
-   "solid": false,
-   "class": "M"
-  },
-  {
-   "kit": "N_Flower_Bell_C",
+   "kit": "N_Fern_A",
    "p": [
     -27.0,
     0.0,
@@ -1652,11 +833,154 @@
    "class": "M"
   },
   {
+   "kit": "N_Tree_Pine_M_A",
+   "p": [
+    21.0,
+    0.0,
+    -43.0
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "L"
+  },
+  {
+   "kit": "N_Tree_Puff_M_A",
+   "p": [
+    -43.0,
+    0.0,
+    1.0
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "L"
+  },
+  {
+   "kit": "N_Tree_Pine_M_A",
+   "p": [
+    29.0,
+    0.0,
+    11.0
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "L"
+  },
+  {
+   "kit": "N_Tree_Puff_M_A",
+   "p": [
+    -19.0,
+    0.0,
+    -39.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "L"
+  },
+  {
+   "kit": "N_Flowers_Patch_C",
+   "p": [
+    37.0,
+    0.0,
+    -4.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "S"
+  },
+  {
+   "kit": "N_Flowers_Patch_C",
+   "p": [
+    -32.0,
+    0.0,
+    39.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "S"
+  },
+  {
+   "kit": "N_Flowers_Patch_C",
+   "p": [
+    21.0,
+    0.0,
+    28.0
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "S"
+  },
+  {
+   "kit": "N_Flower_Bell_C",
+   "p": [
+    34.0,
+    0.0,
+    -14.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "M"
+  },
+  {
+   "kit": "N_Flower_Bell_C",
+   "p": [
+    -30.0,
+    0.0,
+    -45.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "M"
+  },
+  {
+   "kit": "N_Flower_Daisy_A",
+   "p": [
+    -49.0,
+    0.0,
+    12.0
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "M"
+  },
+  {
    "kit": "N_Flower_Daisy_C",
    "p": [
-    -26.0,
+    -47.0,
     0.0,
-    19.0
+    30.0
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "M"
+  },
+  {
+   "kit": "N_Flower_Daisy_C",
+   "p": [
+    -19.0,
+    0.0,
+    47.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "M"
+  },
+  {
+   "kit": "N_Flower_Daisy_A",
+   "p": [
+    -46.0,
+    0.0,
+    38.0
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "M"
+  },
+  {
+   "kit": "N_Flower_Daisy_A",
+   "p": [
+    18.0,
+    0.0,
+    49.0
    ],
    "yaw": 180,
    "solid": false,
@@ -1665,103 +989,402 @@
   {
    "kit": "N_Flower_Bell_C",
    "p": [
-    -4.0,
+    15.0,
     0.0,
-    -6.0
-   ],
-   "yaw": 90,
-   "solid": false,
-   "class": "M"
-  },
-  {
-   "kit": "N_Flower_Daisy_A",
-   "p": [
-    -10.0,
-    0.0,
-    -38.0
-   ],
-   "yaw": 180,
-   "solid": false,
-   "class": "M"
-  },
-  {
-   "kit": "N_GrassTuft_C",
-   "p": [
-    2.0,
-    0.0,
-    -6.0
-   ],
-   "yaw": 0,
-   "solid": false,
-   "class": "M"
-  },
-  {
-   "kit": "N_GrassTuft_C",
-   "p": [
-    33.0,
-    0.0,
-    3.0
-   ],
-   "yaw": 0,
-   "solid": false,
-   "class": "M"
-  },
-  {
-   "kit": "N_GrassTuft_C",
-   "p": [
-    49.0,
-    0.0,
-    -41.0
-   ],
-   "yaw": 180,
-   "solid": false,
-   "class": "M"
-  },
-  {
-   "kit": "N_GrassTuft_C",
-   "p": [
-    19.0,
-    0.0,
-    -31.0
-   ],
-   "yaw": 0,
-   "solid": false,
-   "class": "M"
-  },
-  {
-   "kit": "N_GrassTuft_C",
-   "p": [
-    26.0,
-    0.0,
-    -29.0
+    26.0
    ],
    "yaw": 270,
    "solid": false,
    "class": "M"
   },
   {
+   "kit": "N_Flower_Bell_C",
+   "p": [
+    47.0,
+    0.0,
+    32.0
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "M"
+  },
+  {
+   "kit": "N_Flower_Daisy_C",
+   "p": [
+    31.0,
+    0.0,
+    32.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "M"
+  },
+  {
    "kit": "N_GrassTuft_C",
    "p": [
-    42.0,
+    -21.0,
     0.0,
-    -26.0
+    -28.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "M"
+  },
+  {
+   "kit": "N_GrassTuft_C",
+   "p": [
+    8.0,
+    0.0,
+    12.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "M"
+  },
+  {
+   "kit": "N_GrassTuft_C",
+   "p": [
+    28.0,
+    0.0,
+    -49.0
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "M"
+  },
+  {
+   "kit": "N_GrassTuft_C",
+   "p": [
+    10.0,
+    0.0,
+    -2.0
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "M"
+  },
+  {
+   "kit": "N_GrassTuft_C",
+   "p": [
+    -29.0,
+    0.0,
+    30.0
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "M"
+  },
+  {
+   "kit": "N_GrassTuft_C",
+   "p": [
+    50.0,
+    0.0,
+    18.0
    ],
    "yaw": 90,
    "solid": false,
    "class": "M"
   }
  ],
+ "collisionSlabs": [
+  {
+   "tag": "ground",
+   "c": [
+    -40.0,
+    5.0,
+    -61.0
+   ],
+   "s": [
+    48.0,
+    10.0,
+    6.0
+   ],
+   "note": "wall N"
+  },
+  {
+   "tag": "ground",
+   "c": [
+    -16.0,
+    5.0,
+    -61.0
+   ],
+   "s": [
+    16.0,
+    10.0,
+    6.0
+   ],
+   "note": "wall N"
+  },
+  {
+   "tag": "ground",
+   "c": [
+    16.0,
+    5.0,
+    -61.0
+   ],
+   "s": [
+    16.0,
+    10.0,
+    6.0
+   ],
+   "note": "wall N"
+  },
+  {
+   "tag": "ground",
+   "c": [
+    40.0,
+    5.0,
+    -61.0
+   ],
+   "s": [
+    48.0,
+    10.0,
+    6.0
+   ],
+   "note": "wall N"
+  },
+  {
+   "tag": "ground",
+   "c": [
+    -61.0,
+    12.5,
+    0.0
+   ],
+   "s": [
+    6.0,
+    25.0,
+    128.0
+   ],
+   "note": "wall W"
+  },
+  {
+   "tag": "prop",
+   "c": [
+    18.0,
+    6.0,
+    -18.0
+   ],
+   "s": [
+    4.0,
+    12.0,
+    4.0
+   ],
+   "note": "N_Tree_Puff_L_C"
+  },
+  {
+   "tag": "prop",
+   "c": [
+    -12.0,
+    4.5,
+    50.0
+   ],
+   "s": [
+    2.0,
+    9.0,
+    2.0
+   ],
+   "note": "O_Lantern_Post_A"
+  },
+  {
+   "tag": "prop",
+   "c": [
+    -26.0,
+    4.5,
+    26.0
+   ],
+   "s": [
+    2.0,
+    9.0,
+    2.0
+   ],
+   "note": "O_Lantern_Post_A"
+  },
+  {
+   "tag": "prop",
+   "c": [
+    -26.0,
+    4.5,
+    -6.0
+   ],
+   "s": [
+    2.0,
+    9.0,
+    2.0
+   ],
+   "note": "O_Lantern_Post_A"
+  },
+  {
+   "tag": "prop",
+   "c": [
+    12.0,
+    4.5,
+    -36.0
+   ],
+   "s": [
+    2.0,
+    9.0,
+    2.0
+   ],
+   "note": "O_Lantern_Post_A"
+  },
+  {
+   "tag": "prop",
+   "c": [
+    12.0,
+    4.5,
+    44.0
+   ],
+   "s": [
+    2.0,
+    9.0,
+    2.0
+   ],
+   "note": "O_Lantern_Post_A"
+  },
+  {
+   "tag": "prop",
+   "c": [
+    -52.0,
+    1.5,
+    -52.0
+   ],
+   "s": [
+    4.0,
+    3.0,
+    3.0
+   ],
+   "note": "chest"
+  },
+  {
+   "tag": "prop",
+   "c": [
+    39.0,
+    6.0,
+    -45.0
+   ],
+   "s": [
+    3.0,
+    12.0,
+    3.0
+   ],
+   "note": "N_Tree_Pine_M_A"
+  },
+  {
+   "tag": "prop",
+   "c": [
+    -43.0,
+    6.0,
+    -17.0
+   ],
+   "s": [
+    3.0,
+    12.0,
+    3.0
+   ],
+   "note": "N_Tree_Pine_M_A"
+  },
+  {
+   "tag": "prop",
+   "c": [
+    -1.0,
+    6.0,
+    17.0
+   ],
+   "s": [
+    3.0,
+    12.0,
+    3.0
+   ],
+   "note": "N_Tree_Puff_M_A"
+  },
+  {
+   "tag": "prop",
+   "c": [
+    -31.0,
+    6.0,
+    -27.0
+   ],
+   "s": [
+    3.0,
+    12.0,
+    3.0
+   ],
+   "note": "N_Tree_Pine_M_A"
+  },
+  {
+   "tag": "prop",
+   "c": [
+    21.0,
+    6.0,
+    -43.0
+   ],
+   "s": [
+    3.0,
+    12.0,
+    3.0
+   ],
+   "note": "N_Tree_Pine_M_A"
+  },
+  {
+   "tag": "prop",
+   "c": [
+    -43.0,
+    6.0,
+    1.0
+   ],
+   "s": [
+    3.0,
+    12.0,
+    3.0
+   ],
+   "note": "N_Tree_Puff_M_A"
+  },
+  {
+   "tag": "prop",
+   "c": [
+    29.0,
+    6.0,
+    11.0
+   ],
+   "s": [
+    3.0,
+    12.0,
+    3.0
+   ],
+   "note": "N_Tree_Pine_M_A"
+  },
+  {
+   "tag": "prop",
+   "c": [
+    -19.0,
+    6.0,
+    -39.0
+   ],
+   "s": [
+    3.0,
+    12.0,
+    3.0
+   ],
+   "note": "N_Tree_Puff_M_A"
+  },
+  {
+   "tag": "ground",
+   "c": [
+    0.0,
+    -2.0,
+    0.0
+   ],
+   "s": [
+    128.0,
+    4.0,
+    128.0
+   ],
+   "note": "floor"
+  }
+ ],
  "functional": {
   "eggAltar": null,
   "stands": null,
-  "gateSign": {
-   "p": [
-    22,
-    0,
-    56
-   ],
-   "yaw": 180
-  },
   "gateIn": {
    "p": [
     0,
@@ -1820,383 +1443,5 @@
     ]
    }
   ]
- },
- "collision": [
-  {
-   "c": [
-    -40.0,
-    5.0,
-    -61
-   ],
-   "s": [
-    48,
-    10,
-    6
-   ],
-   "shape": "box",
-   "group": "WorldGround",
-   "note": "wall N"
-  },
-  {
-   "c": [
-    -16.0,
-    5.0,
-    -61
-   ],
-   "s": [
-    16,
-    10,
-    6
-   ],
-   "shape": "box",
-   "group": "WorldGround",
-   "note": "wall N"
-  },
-  {
-   "c": [
-    16.0,
-    5.0,
-    -61
-   ],
-   "s": [
-    16,
-    10,
-    6
-   ],
-   "shape": "box",
-   "group": "WorldGround",
-   "note": "wall N"
-  },
-  {
-   "c": [
-    40.0,
-    5.0,
-    -61
-   ],
-   "s": [
-    48,
-    10,
-    6
-   ],
-   "shape": "box",
-   "group": "WorldGround",
-   "note": "wall N"
-  },
-  {
-   "c": [
-    0.0,
-    5.0,
-    -54.0
-   ],
-   "s": [
-    16,
-    10,
-    20.0
-   ],
-   "shape": "wedge",
-   "yaw": 180,
-   "group": "WorldGround",
-   "note": "stairs N, high side toward local +Z"
-  },
-  {
-   "c": [
-    -61,
-    12.5,
-    0.0
-   ],
-   "s": [
-    6,
-    25,
-    128
-   ],
-   "shape": "box",
-   "group": "WorldGround",
-   "note": "wall W"
-  },
-  {
-   "c": [
-    -12,
-    13.5,
-    60
-   ],
-   "s": [
-    8,
-    27,
-    6
-   ],
-   "shape": "box",
-   "group": "WorldProp",
-   "note": "gate pillar"
-  },
-  {
-   "c": [
-    12,
-    13.5,
-    60
-   ],
-   "s": [
-    8,
-    27,
-    6
-   ],
-   "shape": "box",
-   "group": "WorldProp",
-   "note": "gate pillar"
-  },
-  {
-   "c": [
-    18.0,
-    6.0,
-    -18.0
-   ],
-   "s": [
-    4.0,
-    12.0,
-    4.0
-   ],
-   "shape": "box",
-   "group": "WorldProp",
-   "for": "N_Tree_Puff_L_C"
-  },
-  {
-   "c": [
-    -12.0,
-    4.5,
-    50.0
-   ],
-   "s": [
-    2.0,
-    9.0,
-    2.0
-   ],
-   "shape": "box",
-   "group": "WorldProp",
-   "for": "O_Lantern_Post_A"
-  },
-  {
-   "c": [
-    -26.0,
-    4.5,
-    26.0
-   ],
-   "s": [
-    2.0,
-    9.0,
-    2.0
-   ],
-   "shape": "box",
-   "group": "WorldProp",
-   "for": "O_Lantern_Post_A"
-  },
-  {
-   "c": [
-    -26.0,
-    4.5,
-    -6.0
-   ],
-   "s": [
-    2.0,
-    9.0,
-    2.0
-   ],
-   "shape": "box",
-   "group": "WorldProp",
-   "for": "O_Lantern_Post_A"
-  },
-  {
-   "c": [
-    12.0,
-    4.5,
-    -36.0
-   ],
-   "s": [
-    2.0,
-    9.0,
-    2.0
-   ],
-   "shape": "box",
-   "group": "WorldProp",
-   "for": "O_Lantern_Post_A"
-  },
-  {
-   "c": [
-    12.0,
-    4.5,
-    44.0
-   ],
-   "s": [
-    2.0,
-    9.0,
-    2.0
-   ],
-   "shape": "box",
-   "group": "WorldProp",
-   "for": "O_Lantern_Post_A"
-  },
-  {
-   "c": [
-    -52,
-    1.5,
-    -52
-   ],
-   "s": [
-    4,
-    3,
-    3
-   ],
-   "shape": "box",
-   "group": "WorldProp",
-   "note": "chest"
-  },
-  {
-   "c": [
-    39.0,
-    6.0,
-    -41.0
-   ],
-   "s": [
-    3.0,
-    12.0,
-    3.0
-   ],
-   "shape": "box",
-   "group": "WorldProp",
-   "for": "N_Tree_Puff_M_C"
-  },
-  {
-   "c": [
-    -39.0,
-    6.0,
-    -7.0
-   ],
-   "s": [
-    3.0,
-    12.0,
-    3.0
-   ],
-   "shape": "box",
-   "group": "WorldProp",
-   "for": "N_Tree_Puff_M_A"
-  },
-  {
-   "c": [
-    21.0,
-    6.0,
-    -45.0
-   ],
-   "s": [
-    3.0,
-    12.0,
-    3.0
-   ],
-   "shape": "box",
-   "group": "WorldProp",
-   "for": "N_Tree_Puff_M_A"
-  },
-  {
-   "c": [
-    19.0,
-    6.0,
-    17.0
-   ],
-   "s": [
-    3.0,
-    12.0,
-    3.0
-   ],
-   "shape": "box",
-   "group": "WorldProp",
-   "for": "N_Tree_Pine_M_A"
-  },
-  {
-   "c": [
-    -45.0,
-    6.0,
-    45.0
-   ],
-   "s": [
-    3.0,
-    12.0,
-    3.0
-   ],
-   "shape": "box",
-   "group": "WorldProp",
-   "for": "N_Tree_Pine_M_A"
-  },
-  {
-   "c": [
-    3.0,
-    6.0,
-    15.0
-   ],
-   "s": [
-    3.0,
-    12.0,
-    3.0
-   ],
-   "shape": "box",
-   "group": "WorldProp",
-   "for": "N_Tree_Puff_M_A"
-  },
-  {
-   "c": [
-    -23.0,
-    6.0,
-    -39.0
-   ],
-   "s": [
-    3.0,
-    12.0,
-    3.0
-   ],
-   "shape": "box",
-   "group": "WorldProp",
-   "for": "N_Tree_Pine_M_A"
-  },
-  {
-   "c": [
-    -35.0,
-    6.0,
-    -23.0
-   ],
-   "s": [
-    3.0,
-    12.0,
-    3.0
-   ],
-   "shape": "box",
-   "group": "WorldProp",
-   "for": "N_Tree_Pine_M_A"
-  },
-  {
-   "c": [
-    -37.0,
-    6.0,
-    9.0
-   ],
-   "s": [
-    3.0,
-    12.0,
-    3.0
-   ],
-   "shape": "box",
-   "group": "WorldProp",
-   "for": "N_Tree_Puff_M_A"
-  },
-  {
-   "c": [
-    0,
-    -2.0,
-    0
-   ],
-   "s": [
-    128,
-    4,
-    128
-   ],
-   "shape": "box",
-   "group": "WorldGround",
-   "note": "floor"
-  }
- ]
+ }
 }
