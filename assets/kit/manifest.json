@@ -33990,7 +33990,8 @@
         "candy_a",
         "crystal_a",
         "storm_a",
-        "hub"
+        "hub",
+        "storm_ab"
       ],
       "voxelSize": 0.5,
       "voxels": [
@@ -34341,14 +34342,16 @@
         "candy_a": null,
         "crystal_a": null,
         "storm_a": null,
-        "hub": null
+        "hub": null,
+        "storm_cb": null
       },
       "variants": [
         "meadow_a",
         "candy_a",
         "crystal_a",
         "storm_a",
-        "hub"
+        "hub",
+        "storm_cb"
       ],
       "voxelSize": 0.5,
       "voxels": [
@@ -34404,7 +34407,8 @@
             "candy_a": "#8FF0D0",
             "crystal_a": "#9AD8FF",
             "storm_a": "#3FE0D0",
-            "hub": "#FFE9A0"
+            "hub": "#FFE9A0",
+            "storm_cb": "#3FE0D0"
           },
           "size": [
             1.0,
@@ -54886,7 +54890,8 @@
         "crystal_a",
         "storm_a",
         "hub",
-        "meadow_db"
+        "meadow_db",
+        "storm_b"
       ],
       "voxelSize": 0.5,
       "voxels": [
@@ -56481,10 +56486,10 @@
       "meshId": null,
       "stale": false,
       "textures": {
-        "storm_eb": null
+        "storm_c": null
       },
       "variants": [
-        "storm_eb"
+        "storm_c"
       ],
       "voxelSize": 1.0,
       "voxels": [
@@ -56508,7 +56513,7 @@
         -320.0
       ],
       "groundY": null,
-      "tris": 3914,
+      "tris": 4108,
       "parts": [
         {
           "name": "FarLod_Storm",
@@ -62324,7 +62329,8 @@
         "meadow_a",
         "candy_a",
         "crystal_a",
-        "storm_b"
+        "storm_b",
+        "storm_d"
       ],
       "voxelSize": 0.5,
       "voxels": [
@@ -67463,14 +67469,18 @@
         "meadow_d": null,
         "candy": null,
         "crystal": null,
-        "storm": null
+        "storm": null,
+        "storm_c": null,
+        "storm_e": null
       },
       "variants": [
         "meadow",
         "meadow_d",
         "candy",
         "crystal",
-        "storm"
+        "storm",
+        "storm_c",
+        "storm_e"
       ],
       "voxelSize": 1.0,
       "voxels": [
@@ -70205,12 +70215,14 @@
       "textures": {
         "meadow": null,
         "meadow_d": null,
-        "candy": null
+        "candy": null,
+        "meadow_c": null
       },
       "variants": [
         "meadow",
         "meadow_d",
-        "candy"
+        "candy",
+        "meadow_c"
       ],
       "voxelSize": 0.25,
       "voxels": [
@@ -76672,8 +76684,8 @@
         "meadow_ab": null,
         "meadow_c": null,
         "meadow_db": null,
-        "storm_a": null,
-        "storm_bb": null
+        "storm_bb": null,
+        "storm_c": null
       },
       "variants": [
         "meadow",
@@ -76683,8 +76695,8 @@
         "meadow_ab",
         "meadow_c",
         "meadow_db",
-        "storm_a",
-        "storm_bb"
+        "storm_bb",
+        "storm_c"
       ],
       "voxelSize": 0.25,
       "voxels": [
@@ -77440,7 +77452,8 @@
         "crystal": null,
         "storm": null,
         "meadow_eb": null,
-        "storm_db": null
+        "storm_db": null,
+        "storm_e": null
       },
       "variants": [
         "meadow",
@@ -77449,7 +77462,8 @@
         "crystal",
         "storm",
         "meadow_eb",
-        "storm_db"
+        "storm_db",
+        "storm_e"
       ],
       "voxelSize": 0.5,
       "voxels": [
@@ -77836,7 +77850,9 @@
         "storm_ab": null,
         "storm_b": null,
         "storm_bb": null,
+        "storm_c": null,
         "storm_cb": null,
+        "storm_d": null,
         "storm_db": null,
         "storm_e": null,
         "storm_eb": null
@@ -77856,7 +77872,9 @@
         "storm_ab",
         "storm_b",
         "storm_bb",
+        "storm_c",
         "storm_cb",
+        "storm_d",
         "storm_db",
         "storm_e",
         "storm_eb"
@@ -78066,6 +78084,7 @@
         "storm_a": null,
         "storm_ab": null,
         "storm_b": null,
+        "storm_bb": null,
         "storm_c": null,
         "storm_cb": null,
         "storm_d": null,
@@ -78082,6 +78101,7 @@
         "storm_a",
         "storm_ab",
         "storm_b",
+        "storm_bb",
         "storm_c",
         "storm_cb",
         "storm_d",
@@ -78291,8 +78311,6 @@
         "candy": null,
         "crystal": null,
         "storm": null,
-        "storm_a": null,
-        "storm_ab": null,
         "storm_b": null,
         "storm_eb": null
       },
@@ -78302,8 +78320,6 @@
         "candy",
         "crystal",
         "storm",
-        "storm_a",
-        "storm_ab",
         "storm_b",
         "storm_eb"
       ],
@@ -78417,7 +78433,9 @@
         "meadow_ab": null,
         "meadow_b": null,
         "meadow_c": null,
-        "meadow_db": null
+        "meadow_db": null,
+        "storm_cb": null,
+        "storm_e": null
       },
       "variants": [
         "meadow",
@@ -78429,7 +78447,9 @@
         "meadow_ab",
         "meadow_b",
         "meadow_c",
-        "meadow_db"
+        "meadow_db",
+        "storm_cb",
+        "storm_e"
       ],
       "voxelSize": 0.25,
       "voxels": [
@@ -84237,16 +84257,20 @@
         "meadow_d": null,
         "candy": null,
         "storm": null,
-        "storm_db": null,
-        "storm_eb": null
+        "storm_a": null,
+        "storm_ab": null,
+        "storm_c": null,
+        "storm_e": null
       },
       "variants": [
         "meadow",
         "meadow_d",
         "candy",
         "storm",
-        "storm_db",
-        "storm_eb"
+        "storm_a",
+        "storm_ab",
+        "storm_c",
+        "storm_e"
       ],
       "voxelSize": 0.5,
       "voxels": [
@@ -84390,8 +84414,7 @@
         "storm": null,
         "meadow_e": null,
         "storm_a": null,
-        "storm_b": null,
-        "storm_eb": null
+        "storm_c": null
       },
       "variants": [
         "meadow",
@@ -84400,8 +84423,7 @@
         "storm",
         "meadow_e",
         "storm_a",
-        "storm_b",
-        "storm_eb"
+        "storm_c"
       ],
       "voxelSize": 0.5,
       "voxels": [
@@ -89437,7 +89459,7 @@
         "meadow_d",
         "candy",
         "meadow_a",
-        "storm_eb"
+        "storm_c"
       ],
       "voxelSize": 0.5,
       "voxels": [
@@ -91774,11 +91796,13 @@
       "stale": false,
       "textures": {
         "meadow": null,
-        "candy": null
+        "candy": null,
+        "storm_c": null
       },
       "variants": [
         "meadow",
-        "candy"
+        "candy",
+        "storm_c"
       ],
       "voxelSize": 0.25,
       "voxels": [
@@ -93074,7 +93098,6 @@
         "crystal",
         "storm",
         "storm_bb",
-        "storm_c",
         "storm_cb"
       ],
       "voxelSize": 0.5,
@@ -93132,7 +93155,6 @@
             "crystal": "#9AD8FF",
             "storm": "#3FE0D0",
             "storm_bb": "#3FE0D0",
-            "storm_c": "#3FE0D0",
             "storm_cb": "#3FE0D0"
           },
           "size": [
@@ -96405,7 +96427,6 @@
         "meadow_a": null,
         "meadow_ab": null,
         "meadow_d": null,
-        "storm_a": null,
         "storm_ab": null
       },
       "variants": [
@@ -96422,7 +96443,6 @@
         "meadow_a",
         "meadow_ab",
         "meadow_d",
-        "storm_a",
         "storm_ab"
       ],
       "voxelSize": 0.5,
@@ -96552,7 +96572,8 @@
         "meadow_ab": null,
         "storm_a": null,
         "storm_ab": null,
-        "storm_b": null
+        "storm_b": null,
+        "storm_cb": null
       },
       "variants": [
         "meadow",
@@ -96569,7 +96590,8 @@
         "meadow_ab",
         "storm_a",
         "storm_ab",
-        "storm_b"
+        "storm_b",
+        "storm_cb"
       ],
       "voxelSize": 0.5,
       "voxels": [
@@ -102996,16 +103018,16 @@
           "role": "water",
           "transparency": 0.35,
           "colour": {
-            "storm_a": "#3A9AB8",
-            "storm_ab": "#3A9AB8",
-            "storm_b": "#3A9AB8",
-            "storm_bb": "#3A9AB8",
-            "storm_c": "#3A9AB8",
-            "storm_cb": "#3A9AB8",
-            "storm_d": "#3A9AB8",
-            "storm_db": "#3A9AB8",
-            "storm_e": "#3A9AB8",
-            "storm_eb": "#3A9AB8"
+            "storm_a": "#2F6A82",
+            "storm_ab": "#2F6A82",
+            "storm_b": "#2F6A82",
+            "storm_bb": "#2F6A82",
+            "storm_c": "#2F6A82",
+            "storm_cb": "#2F6A82",
+            "storm_d": "#2F6A82",
+            "storm_db": "#2F6A82",
+            "storm_e": "#2F6A82",
+            "storm_eb": "#2F6A82"
           },
           "size": [
             2.5,
@@ -104031,6 +104053,706 @@
       ],
       "sockets": null,
       "glb": "assets/kit/meshes/St_Anvil_C.glb"
+    },
+    "St_BluffWall_H32_A": {
+      "category": "cliff",
+      "group": "storm",
+      "tier": "S",
+      "tags": [
+        "terrain",
+        "cliff",
+        "solid"
+      ],
+      "solid": true,
+      "island": "storm",
+      "texture": "unique",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": {
+        "storm_a": null,
+        "storm_ab": null,
+        "storm_b": null,
+        "storm_bb": null,
+        "storm_c": null,
+        "storm_cb": null,
+        "storm_d": null,
+        "storm_db": null,
+        "storm_e": null,
+        "storm_eb": null
+      },
+      "variants": [
+        "storm_a",
+        "storm_ab",
+        "storm_b",
+        "storm_bb",
+        "storm_c",
+        "storm_cb",
+        "storm_d",
+        "storm_db",
+        "storm_e",
+        "storm_eb"
+      ],
+      "voxelSize": 0.5,
+      "voxels": [
+        32,
+        64,
+        12
+      ],
+      "sizeStuds": [
+        16.0,
+        32.0,
+        6.0
+      ],
+      "footprintStuds": [
+        16.0,
+        32.0,
+        6.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -16.0,
+        -0.0
+      ],
+      "groundY": 32.0,
+      "tris": 120,
+      "parts": [
+        {
+          "name": "St_BluffWall_H32_A",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            16.0,
+            32.0,
+            6.0
+          ],
+          "centre": [
+            0.0,
+            16.0,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [
+        {
+          "c": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "s": [
+            16.0,
+            2.0,
+            6.0
+          ]
+        },
+        {
+          "c": [
+            -4.0,
+            3.0,
+            0.0
+          ],
+          "s": [
+            8.0,
+            2.0,
+            6.0
+          ]
+        },
+        {
+          "c": [
+            4.0,
+            17.0,
+            1.0
+          ],
+          "s": [
+            8.0,
+            30.0,
+            4.0
+          ]
+        },
+        {
+          "c": [
+            5.0,
+            17.0,
+            -2.0
+          ],
+          "s": [
+            6.0,
+            30.0,
+            2.0
+          ]
+        },
+        {
+          "c": [
+            -6.0,
+            18.0,
+            0.0
+          ],
+          "s": [
+            4.0,
+            28.0,
+            6.0
+          ]
+        },
+        {
+          "c": [
+            -2.0,
+            18.0,
+            1.0
+          ],
+          "s": [
+            4.0,
+            28.0,
+            4.0
+          ]
+        },
+        {
+          "c": [
+            -1.0,
+            18.0,
+            -2.0
+          ],
+          "s": [
+            2.0,
+            28.0,
+            2.0
+          ]
+        },
+        {
+          "c": [
+            -3.0,
+            12.0,
+            -2.0
+          ],
+          "s": [
+            2.0,
+            4.0,
+            2.0
+          ]
+        },
+        {
+          "c": [
+            1.0,
+            11.0,
+            -2.0
+          ],
+          "s": [
+            2.0,
+            2.0,
+            2.0
+          ]
+        },
+        {
+          "c": [
+            -3.0,
+            31.0,
+            -2.0
+          ],
+          "s": [
+            2.0,
+            2.0,
+            2.0
+          ]
+        },
+        {
+          "c": [
+            1.0,
+            31.0,
+            -2.0
+          ],
+          "s": [
+            2.0,
+            2.0,
+            2.0
+          ]
+        }
+      ],
+      "sockets": null,
+      "glb": "assets/kit/meshes/St_BluffWall_H32_A.glb"
+    },
+    "St_BluffWall_H32_B": {
+      "category": "cliff",
+      "group": "storm",
+      "tier": "S",
+      "tags": [
+        "terrain",
+        "cliff",
+        "solid"
+      ],
+      "solid": true,
+      "island": "storm",
+      "texture": "unique",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": {
+        "storm_a": null,
+        "storm_ab": null,
+        "storm_b": null,
+        "storm_bb": null,
+        "storm_c": null,
+        "storm_cb": null,
+        "storm_d": null,
+        "storm_db": null,
+        "storm_e": null,
+        "storm_eb": null
+      },
+      "variants": [
+        "storm_a",
+        "storm_ab",
+        "storm_b",
+        "storm_bb",
+        "storm_c",
+        "storm_cb",
+        "storm_d",
+        "storm_db",
+        "storm_e",
+        "storm_eb"
+      ],
+      "voxelSize": 0.5,
+      "voxels": [
+        32,
+        64,
+        12
+      ],
+      "sizeStuds": [
+        16.0,
+        32.0,
+        6.0
+      ],
+      "footprintStuds": [
+        16.0,
+        32.0,
+        6.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -16.0,
+        -0.0
+      ],
+      "groundY": 32.0,
+      "tris": 100,
+      "parts": [
+        {
+          "name": "St_BluffWall_H32_B",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            16.0,
+            32.0,
+            6.0
+          ],
+          "centre": [
+            0.0,
+            16.0,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [
+        {
+          "c": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "s": [
+            16.0,
+            2.0,
+            6.0
+          ]
+        },
+        {
+          "c": [
+            -4.0,
+            17.0,
+            0.0
+          ],
+          "s": [
+            8.0,
+            30.0,
+            6.0
+          ]
+        },
+        {
+          "c": [
+            4.0,
+            17.0,
+            1.0
+          ],
+          "s": [
+            8.0,
+            30.0,
+            4.0
+          ]
+        },
+        {
+          "c": [
+            5.0,
+            3.0,
+            -2.0
+          ],
+          "s": [
+            6.0,
+            2.0,
+            2.0
+          ]
+        },
+        {
+          "c": [
+            6.0,
+            18.0,
+            -2.0
+          ],
+          "s": [
+            4.0,
+            28.0,
+            2.0
+          ]
+        },
+        {
+          "c": [
+            2.0,
+            15.0,
+            -2.0
+          ],
+          "s": [
+            4.0,
+            2.0,
+            2.0
+          ]
+        },
+        {
+          "c": [
+            2.0,
+            31.0,
+            -2.0
+          ],
+          "s": [
+            4.0,
+            2.0,
+            2.0
+          ]
+        }
+      ],
+      "sockets": null,
+      "glb": "assets/kit/meshes/St_BluffWall_H32_B.glb"
+    },
+    "St_BluffWall_H48_A": {
+      "category": "cliff",
+      "group": "storm",
+      "tier": "S",
+      "tags": [
+        "terrain",
+        "cliff",
+        "solid"
+      ],
+      "solid": true,
+      "island": "storm",
+      "texture": "unique",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": {
+        "storm_a": null,
+        "storm_ab": null,
+        "storm_b": null,
+        "storm_bb": null,
+        "storm_c": null,
+        "storm_cb": null,
+        "storm_d": null,
+        "storm_db": null,
+        "storm_e": null,
+        "storm_eb": null
+      },
+      "variants": [
+        "storm_a",
+        "storm_ab",
+        "storm_b",
+        "storm_bb",
+        "storm_c",
+        "storm_cb",
+        "storm_d",
+        "storm_db",
+        "storm_e",
+        "storm_eb"
+      ],
+      "voxelSize": 0.5,
+      "voxels": [
+        32,
+        96,
+        12
+      ],
+      "sizeStuds": [
+        16.0,
+        48.0,
+        6.0
+      ],
+      "footprintStuds": [
+        16.0,
+        48.0,
+        6.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -24.0,
+        -0.0
+      ],
+      "groundY": 48.0,
+      "tris": 96,
+      "parts": [
+        {
+          "name": "St_BluffWall_H48_A",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            16.0,
+            48.0,
+            6.0
+          ],
+          "centre": [
+            0.0,
+            24.0,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [
+        {
+          "c": [
+            0.0,
+            1.5,
+            0.0
+          ],
+          "s": [
+            16.0,
+            3.0,
+            6.0
+          ]
+        },
+        {
+          "c": [
+            0.0,
+            25.5,
+            0.5
+          ],
+          "s": [
+            16.0,
+            45.0,
+            5.0
+          ]
+        },
+        {
+          "c": [
+            -3.0,
+            25.5,
+            -2.5
+          ],
+          "s": [
+            2.0,
+            45.0,
+            1.0
+          ]
+        },
+        {
+          "c": [
+            1.0,
+            25.5,
+            -2.5
+          ],
+          "s": [
+            2.0,
+            45.0,
+            1.0
+          ]
+        },
+        {
+          "c": [
+            -6.0,
+            24.0,
+            -2.5
+          ],
+          "s": [
+            4.0,
+            2.0,
+            1.0
+          ]
+        },
+        {
+          "c": [
+            -1.0,
+            24.0,
+            -2.5
+          ],
+          "s": [
+            2.0,
+            2.0,
+            1.0
+          ]
+        },
+        {
+          "c": [
+            5.0,
+            24.0,
+            -2.5
+          ],
+          "s": [
+            6.0,
+            2.0,
+            1.0
+          ]
+        },
+        {
+          "c": [
+            -6.0,
+            47.0,
+            -2.5
+          ],
+          "s": [
+            4.0,
+            2.0,
+            1.0
+          ]
+        },
+        {
+          "c": [
+            -1.0,
+            47.0,
+            -2.5
+          ],
+          "s": [
+            2.0,
+            2.0,
+            1.0
+          ]
+        },
+        {
+          "c": [
+            5.0,
+            47.0,
+            -2.5
+          ],
+          "s": [
+            6.0,
+            2.0,
+            1.0
+          ]
+        }
+      ],
+      "sockets": null,
+      "glb": "assets/kit/meshes/St_BluffWall_H48_A.glb"
+    },
+    "St_BluffWall_H48_B": {
+      "category": "cliff",
+      "group": "storm",
+      "tier": "S",
+      "tags": [
+        "terrain",
+        "cliff",
+        "solid"
+      ],
+      "solid": true,
+      "island": "storm",
+      "texture": "unique",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": {
+        "storm_a": null,
+        "storm_ab": null,
+        "storm_b": null,
+        "storm_bb": null,
+        "storm_c": null,
+        "storm_cb": null,
+        "storm_d": null,
+        "storm_db": null,
+        "storm_e": null,
+        "storm_eb": null
+      },
+      "variants": [
+        "storm_a",
+        "storm_ab",
+        "storm_b",
+        "storm_bb",
+        "storm_c",
+        "storm_cb",
+        "storm_d",
+        "storm_db",
+        "storm_e",
+        "storm_eb"
+      ],
+      "voxelSize": 0.5,
+      "voxels": [
+        32,
+        96,
+        12
+      ],
+      "sizeStuds": [
+        16.0,
+        48.0,
+        6.0
+      ],
+      "footprintStuds": [
+        16.0,
+        48.0,
+        6.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -24.0,
+        -0.0
+      ],
+      "groundY": 48.0,
+      "tris": 128,
+      "parts": [
+        {
+          "name": "St_BluffWall_H48_B",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            16.0,
+            48.0,
+            6.0
+          ],
+          "centre": [
+            0.0,
+            24.0,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [
+        {
+          "c": [
+            0.0,
+            24.0,
+            0.0
+          ],
+          "s": [
+            16.0,
+            48.0,
+            6.0
+          ]
+        }
+      ],
+      "sockets": null,
+      "glb": "assets/kit/meshes/St_BluffWall_H48_B.glb"
     },
     "St_BoltStoneNF_A": {
       "category": "rock",
@@ -107540,7 +108262,7 @@
         -0.0
       ],
       "groundY": 16.0,
-      "tris": 72,
+      "tris": 218,
       "parts": [
         {
           "name": "St_CliffWall_H16_A",
@@ -107566,85 +108288,109 @@
         {
           "c": [
             0.0,
-            1.5,
+            1.0,
             0.0
           ],
           "s": [
             16.0,
-            3.0,
+            2.0,
             6.0
           ]
         },
         {
           "c": [
-            0.0,
-            9.5,
-            0.5
-          ],
-          "s": [
-            16.0,
-            13.0,
-            5.0
-          ]
-        },
-        {
-          "c": [
             -5.0,
-            6.5,
-            -2.5
-          ],
-          "s": [
-            2.0,
             3.0,
-            1.0
+            0.0
+          ],
+          "s": [
+            6.0,
+            2.0,
+            6.0
           ]
         },
         {
           "c": [
-            -7.0,
-            6.5,
-            -2.5
+            3.0,
+            9.0,
+            1.0
           ],
           "s": [
-            2.0,
+            10.0,
+            14.0,
+            4.0
+          ]
+        },
+        {
+          "c": [
             1.0,
-            1.0
+            3.0,
+            -2.0
+          ],
+          "s": [
+            2.0,
+            2.0,
+            2.0
           ]
         },
         {
           "c": [
-            2.0,
-            6.5,
-            -2.5
+            6.0,
+            9.0,
+            -2.0
           ],
           "s": [
+            4.0,
+            14.0,
+            2.0
+          ]
+        },
+        {
+          "c": [
+            -6.0,
+            10.0,
+            0.0
+          ],
+          "s": [
+            4.0,
             12.0,
-            1.0,
-            1.0
+            6.0
           ]
         },
         {
           "c": [
-            5.5,
-            8.0,
-            -2.5
+            -3.0,
+            10.0,
+            1.0
           ],
           "s": [
-            1.0,
             2.0,
-            1.0
+            12.0,
+            4.0
           ]
         },
         {
           "c": [
             0.0,
-            14.5,
-            -2.5
+            7.0,
+            -2.0
           ],
           "s": [
-            16.0,
-            3.0,
-            1.0
+            8.0,
+            2.0,
+            2.0
+          ]
+        },
+        {
+          "c": [
+            0.0,
+            15.0,
+            -2.0
+          ],
+          "s": [
+            8.0,
+            2.0,
+            2.0
           ]
         }
       ],
@@ -107712,7 +108458,7 @@
         -0.0
       ],
       "groundY": 16.0,
-      "tris": 98,
+      "tris": 270,
       "parts": [
         {
           "name": "St_CliffWall_H16_B",
@@ -107738,109 +108484,97 @@
         {
           "c": [
             0.0,
-            1.5,
+            3.0,
             0.0
           ],
           "s": [
             16.0,
-            3.0,
+            6.0,
             6.0
           ]
         },
         {
           "c": [
-            0.0,
-            9.5,
-            0.5
-          ],
-          "s": [
-            16.0,
-            13.0,
-            5.0
-          ]
-        },
-        {
-          "c": [
-            -1.5,
-            6.5,
-            -2.5
-          ],
-          "s": [
-            1.0,
-            3.0,
-            1.0
-          ]
-        },
-        {
-          "c": [
-            5.5,
-            6.5,
-            -2.5
-          ],
-          "s": [
-            1.0,
-            3.0,
-            1.0
-          ]
-        },
-        {
-          "c": [
             -5.0,
-            6.5,
-            -2.5
+            11.0,
+            0.0
           ],
           "s": [
             6.0,
-            1.0,
-            1.0
+            10.0,
+            6.0
           ]
         },
         {
           "c": [
-            2.0,
-            6.5,
-            -2.5
+            3.0,
+            11.0,
+            1.0
+          ],
+          "s": [
+            10.0,
+            10.0,
+            4.0
+          ]
+        },
+        {
+          "c": [
+            5.0,
+            7.0,
+            -2.0
           ],
           "s": [
             6.0,
-            1.0,
-            1.0
+            2.0,
+            2.0
+          ]
+        },
+        {
+          "c": [
+            3.0,
+            12.0,
+            -2.0
+          ],
+          "s": [
+            2.0,
+            8.0,
+            2.0
           ]
         },
         {
           "c": [
             7.0,
-            6.5,
-            -2.5
+            12.0,
+            -2.0
           ],
           "s": [
             2.0,
-            1.0,
-            1.0
-          ]
-        },
-        {
-          "c": [
-            2.0,
-            8.5,
-            -2.5
-          ],
-          "s": [
-            2.0,
-            3.0,
-            1.0
+            8.0,
+            2.0
           ]
         },
         {
           "c": [
             0.0,
-            14.5,
-            -2.5
+            15.0,
+            -2.0
           ],
           "s": [
-            16.0,
-            3.0,
-            1.0
+            4.0,
+            2.0,
+            2.0
+          ]
+        },
+        {
+          "c": [
+            5.0,
+            15.0,
+            -2.0
+          ],
+          "s": [
+            2.0,
+            2.0,
+            2.0
           ]
         }
       ],
@@ -108080,7 +108814,7 @@
         -0.0
       ],
       "groundY": 32.0,
-      "tris": 84,
+      "tris": 488,
       "parts": [
         {
           "name": "St_CliffWall_H32_A",
@@ -108106,121 +108840,13 @@
         {
           "c": [
             0.0,
-            1.5,
+            16.0,
             0.0
           ],
           "s": [
             16.0,
-            3.0,
+            32.0,
             6.0
-          ]
-        },
-        {
-          "c": [
-            0.0,
-            17.5,
-            0.5
-          ],
-          "s": [
-            16.0,
-            29.0,
-            5.0
-          ]
-        },
-        {
-          "c": [
-            0.0,
-            6.5,
-            -2.5
-          ],
-          "s": [
-            16.0,
-            1.0,
-            1.0
-          ]
-        },
-        {
-          "c": [
-            -5.0,
-            12.0,
-            -2.5
-          ],
-          "s": [
-            2.0,
-            4.0,
-            1.0
-          ]
-        },
-        {
-          "c": [
-            -7.0,
-            13.5,
-            -2.5
-          ],
-          "s": [
-            2.0,
-            1.0,
-            1.0
-          ]
-        },
-        {
-          "c": [
-            2.0,
-            13.5,
-            -2.5
-          ],
-          "s": [
-            12.0,
-            1.0,
-            1.0
-          ]
-        },
-        {
-          "c": [
-            5.5,
-            17.0,
-            -2.5
-          ],
-          "s": [
-            1.0,
-            2.0,
-            1.0
-          ]
-        },
-        {
-          "c": [
-            0.0,
-            20.5,
-            -2.5
-          ],
-          "s": [
-            16.0,
-            1.0,
-            1.0
-          ]
-        },
-        {
-          "c": [
-            0.0,
-            27.5,
-            -2.5
-          ],
-          "s": [
-            16.0,
-            1.0,
-            1.0
-          ]
-        },
-        {
-          "c": [
-            0.0,
-            30.5,
-            -2.5
-          ],
-          "s": [
-            16.0,
-            3.0,
-            1.0
           ]
         }
       ],
@@ -108288,7 +108914,7 @@
         -0.0
       ],
       "groundY": 32.0,
-      "tris": 100,
+      "tris": 510,
       "parts": [
         {
           "name": "St_CliffWall_H32_B",
@@ -108314,121 +108940,85 @@
         {
           "c": [
             0.0,
-            1.5,
+            2.0,
             0.0
           ],
           "s": [
             16.0,
-            3.0,
+            4.0,
             6.0
           ]
         },
         {
           "c": [
-            0.0,
-            17.5,
-            0.5
+            -4.0,
+            18.0,
+            0.0
           ],
           "s": [
-            16.0,
-            29.0,
-            5.0
+            8.0,
+            28.0,
+            6.0
           ]
         },
         {
           "c": [
-            0.0,
-            6.5,
-            -2.5
+            4.0,
+            18.0,
+            1.0
           ],
           "s": [
-            16.0,
-            1.0,
-            1.0
+            8.0,
+            28.0,
+            4.0
           ]
         },
         {
           "c": [
-            -1.5,
-            10.5,
-            -2.5
+            6.0,
+            18.0,
+            -2.0
           ],
           "s": [
-            1.0,
-            3.0,
-            1.0
-          ]
-        },
-        {
-          "c": [
-            5.5,
-            11.0,
-            -2.5
-          ],
-          "s": [
-            1.0,
-            2.0,
-            1.0
-          ]
-        },
-        {
-          "c": [
-            0.0,
-            13.5,
-            -2.5
-          ],
-          "s": [
-            16.0,
-            1.0,
-            1.0
-          ]
-        },
-        {
-          "c": [
-            0.0,
-            20.5,
-            -2.5
-          ],
-          "s": [
-            16.0,
-            1.0,
-            1.0
+            4.0,
+            28.0,
+            2.0
           ]
         },
         {
           "c": [
             2.0,
-            22.0,
-            -2.5
+            15.0,
+            -2.0
           ],
           "s": [
+            4.0,
             2.0,
-            2.0,
-            1.0
+            2.0
           ]
         },
         {
           "c": [
-            0.0,
-            27.5,
-            -2.5
+            2.0,
+            27.0,
+            -2.0
           ],
           "s": [
-            16.0,
-            1.0,
-            1.0
+            4.0,
+            2.0,
+            2.0
           ]
         },
         {
           "c": [
-            0.0,
-            30.5,
-            -2.5
+            2.0,
+            31.0,
+            -2.0
           ],
           "s": [
-            16.0,
-            3.0,
-            1.0
+            4.0,
+            2.0,
+            2.0
           ]
         }
       ],
@@ -108705,7 +109295,7 @@
         -0.0
       ],
       "groundY": 48.0,
-      "tris": 100,
+      "tris": 618,
       "parts": [
         {
           "name": "St_CliffWall_H48_A",
@@ -108731,145 +109321,133 @@
         {
           "c": [
             0.0,
-            1.5,
+            2.0,
             0.0
           ],
           "s": [
             16.0,
-            3.0,
+            4.0,
             6.0
           ]
         },
         {
           "c": [
-            0.0,
-            25.5,
-            0.5
+            -7.0,
+            26.0,
+            0.0
           ],
           "s": [
-            16.0,
-            45.0,
-            5.0
+            2.0,
+            44.0,
+            6.0
           ]
         },
         {
           "c": [
-            0.0,
-            6.5,
-            -2.5
+            1.0,
+            26.0,
+            1.0
           ],
           "s": [
-            16.0,
-            1.0,
-            1.0
+            14.0,
+            44.0,
+            4.0
           ]
         },
         {
           "c": [
-            0.0,
-            13.5,
-            -2.5
+            -3.0,
+            26.0,
+            -2.0
           ],
           "s": [
-            16.0,
-            1.0,
-            1.0
+            2.0,
+            44.0,
+            2.0
+          ]
+        },
+        {
+          "c": [
+            4.0,
+            26.0,
+            -2.0
+          ],
+          "s": [
+            8.0,
+            44.0,
+            2.0
           ]
         },
         {
           "c": [
             -5.0,
-            16.0,
-            -2.5
+            24.0,
+            -2.0
+          ],
+          "s": [
+            2.0,
+            4.0,
+            2.0
+          ]
+        },
+        {
+          "c": [
+            -1.0,
+            24.0,
+            -2.0
+          ],
+          "s": [
+            2.0,
+            4.0,
+            2.0
+          ]
+        },
+        {
+          "c": [
+            -5.0,
+            42.0,
+            -2.0
+          ],
+          "s": [
+            2.0,
+            4.0,
+            2.0
+          ]
+        },
+        {
+          "c": [
+            -1.0,
+            42.0,
+            -2.0
+          ],
+          "s": [
+            2.0,
+            4.0,
+            2.0
+          ]
+        },
+        {
+          "c": [
+            -5.0,
+            47.0,
+            -2.0
           ],
           "s": [
             2.0,
             2.0,
-            1.0
+            2.0
           ]
         },
         {
           "c": [
-            0.0,
-            20.5,
-            -2.5
-          ],
-          "s": [
-            16.0,
-            1.0,
-            1.0
-          ]
-        },
-        {
-          "c": [
-            5.5,
-            26.5,
-            -2.5
-          ],
-          "s": [
-            1.0,
-            3.0,
-            1.0
-          ]
-        },
-        {
-          "c": [
-            -1.5,
-            27.5,
-            -2.5
-          ],
-          "s": [
-            13.0,
-            1.0,
-            1.0
-          ]
-        },
-        {
-          "c": [
-            7.0,
-            27.5,
-            -2.5
+            -1.0,
+            47.0,
+            -2.0
           ],
           "s": [
             2.0,
-            1.0,
-            1.0
-          ]
-        },
-        {
-          "c": [
-            0.0,
-            34.5,
-            -2.5
-          ],
-          "s": [
-            16.0,
-            1.0,
-            1.0
-          ]
-        },
-        {
-          "c": [
-            0.0,
-            41.5,
-            -2.5
-          ],
-          "s": [
-            16.0,
-            1.0,
-            1.0
-          ]
-        },
-        {
-          "c": [
-            0.0,
-            46.5,
-            -2.5
-          ],
-          "s": [
-            16.0,
-            3.0,
-            1.0
+            2.0,
+            2.0
           ]
         }
       ],
@@ -108938,7 +109516,7 @@
         -0.0
       ],
       "groundY": 48.0,
-      "tris": 126,
+      "tris": 684,
       "parts": [
         {
           "name": "St_CliffWall_H48_B",
@@ -108964,145 +109542,13 @@
         {
           "c": [
             0.0,
-            1.5,
+            24.0,
             0.0
           ],
           "s": [
             16.0,
-            3.0,
+            48.0,
             6.0
-          ]
-        },
-        {
-          "c": [
-            0.0,
-            25.5,
-            0.5
-          ],
-          "s": [
-            16.0,
-            45.0,
-            5.0
-          ]
-        },
-        {
-          "c": [
-            0.0,
-            6.5,
-            -2.5
-          ],
-          "s": [
-            16.0,
-            1.0,
-            1.0
-          ]
-        },
-        {
-          "c": [
-            0.0,
-            13.5,
-            -2.5
-          ],
-          "s": [
-            16.0,
-            1.0,
-            1.0
-          ]
-        },
-        {
-          "c": [
-            -1.5,
-            15.0,
-            -2.5
-          ],
-          "s": [
-            1.0,
-            2.0,
-            1.0
-          ]
-        },
-        {
-          "c": [
-            5.5,
-            15.0,
-            -2.5
-          ],
-          "s": [
-            1.0,
-            2.0,
-            1.0
-          ]
-        },
-        {
-          "c": [
-            0.0,
-            20.5,
-            -2.5
-          ],
-          "s": [
-            16.0,
-            1.0,
-            1.0
-          ]
-        },
-        {
-          "c": [
-            0.0,
-            27.5,
-            -2.5
-          ],
-          "s": [
-            16.0,
-            1.0,
-            1.0
-          ]
-        },
-        {
-          "c": [
-            0.0,
-            34.5,
-            -2.5
-          ],
-          "s": [
-            16.0,
-            1.0,
-            1.0
-          ]
-        },
-        {
-          "c": [
-            2.0,
-            35.5,
-            -2.5
-          ],
-          "s": [
-            2.0,
-            1.0,
-            1.0
-          ]
-        },
-        {
-          "c": [
-            0.0,
-            41.5,
-            -2.5
-          ],
-          "s": [
-            16.0,
-            1.0,
-            1.0
-          ]
-        },
-        {
-          "c": [
-            0.0,
-            46.5,
-            -2.5
-          ],
-          "s": [
-            16.0,
-            3.0,
-            1.0
           ]
         }
       ],
@@ -117971,16 +118417,16 @@
           "role": "water",
           "transparency": 0.35,
           "colour": {
-            "storm_a": "#3A9AB8",
-            "storm_ab": "#3A9AB8",
-            "storm_b": "#3A9AB8",
-            "storm_bb": "#3A9AB8",
-            "storm_c": "#3A9AB8",
-            "storm_cb": "#3A9AB8",
-            "storm_d": "#3A9AB8",
-            "storm_db": "#3A9AB8",
-            "storm_e": "#3A9AB8",
-            "storm_eb": "#3A9AB8"
+            "storm_a": "#2F6A82",
+            "storm_ab": "#2F6A82",
+            "storm_b": "#2F6A82",
+            "storm_bb": "#2F6A82",
+            "storm_c": "#2F6A82",
+            "storm_cb": "#2F6A82",
+            "storm_d": "#2F6A82",
+            "storm_db": "#2F6A82",
+            "storm_e": "#2F6A82",
+            "storm_eb": "#2F6A82"
           },
           "size": [
             10.0,
@@ -118364,16 +118810,16 @@
           "role": "water",
           "transparency": 0.35,
           "colour": {
-            "storm_a": "#3A9AB8",
-            "storm_ab": "#3A9AB8",
-            "storm_b": "#3A9AB8",
-            "storm_bb": "#3A9AB8",
-            "storm_c": "#3A9AB8",
-            "storm_cb": "#3A9AB8",
-            "storm_d": "#3A9AB8",
-            "storm_db": "#3A9AB8",
-            "storm_e": "#3A9AB8",
-            "storm_eb": "#3A9AB8"
+            "storm_a": "#2F6A82",
+            "storm_ab": "#2F6A82",
+            "storm_b": "#2F6A82",
+            "storm_bb": "#2F6A82",
+            "storm_c": "#2F6A82",
+            "storm_cb": "#2F6A82",
+            "storm_d": "#2F6A82",
+            "storm_db": "#2F6A82",
+            "storm_e": "#2F6A82",
+            "storm_eb": "#2F6A82"
           },
           "size": [
             25.0,
@@ -118495,16 +118941,16 @@
           "role": "water",
           "transparency": 0.35,
           "colour": {
-            "storm_a": "#3A9AB8",
-            "storm_ab": "#3A9AB8",
-            "storm_b": "#3A9AB8",
-            "storm_bb": "#3A9AB8",
-            "storm_c": "#3A9AB8",
-            "storm_cb": "#3A9AB8",
-            "storm_d": "#3A9AB8",
-            "storm_db": "#3A9AB8",
-            "storm_e": "#3A9AB8",
-            "storm_eb": "#3A9AB8"
+            "storm_a": "#2F6A82",
+            "storm_ab": "#2F6A82",
+            "storm_b": "#2F6A82",
+            "storm_bb": "#2F6A82",
+            "storm_c": "#2F6A82",
+            "storm_cb": "#2F6A82",
+            "storm_d": "#2F6A82",
+            "storm_db": "#2F6A82",
+            "storm_e": "#2F6A82",
+            "storm_eb": "#2F6A82"
           },
           "size": [
             25.5,
@@ -122087,6 +122533,434 @@
       "sockets": null,
       "glb": "assets/kit/meshes/St_MarshReeds_C.glb"
     },
+    "St_Massif_Mass_64_A": {
+      "category": "cliff",
+      "group": "storm",
+      "tier": "T",
+      "tags": [
+        "terrain",
+        "massif",
+        "solid"
+      ],
+      "solid": true,
+      "island": "storm",
+      "texture": "unique",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": {
+        "storm_a": null,
+        "storm_ab": null,
+        "storm_b": null,
+        "storm_bb": null,
+        "storm_c": null,
+        "storm_cb": null,
+        "storm_d": null,
+        "storm_db": null,
+        "storm_e": null,
+        "storm_eb": null
+      },
+      "variants": [
+        "storm_a",
+        "storm_ab",
+        "storm_b",
+        "storm_bb",
+        "storm_c",
+        "storm_cb",
+        "storm_d",
+        "storm_db",
+        "storm_e",
+        "storm_eb"
+      ],
+      "voxelSize": 1.0,
+      "voxels": [
+        64,
+        48,
+        64
+      ],
+      "sizeStuds": [
+        64.0,
+        48.0,
+        64.0
+      ],
+      "footprintStuds": [
+        64.0,
+        48.0,
+        64.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -24.0,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 1004,
+      "parts": [
+        {
+          "name": "St_Massif_Mass_64_A",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            64.0,
+            48.0,
+            64.0
+          ],
+          "centre": [
+            0.0,
+            24.0,
+            0.0
+          ],
+          "meshId": null
+        },
+        {
+          "name": "St_Massif_Mass_64_A_Water",
+          "material": "Glass",
+          "textured": false,
+          "role": "water",
+          "transparency": 0.35,
+          "colour": {
+            "storm_a": "#2F6A82",
+            "storm_ab": "#2F6A82",
+            "storm_b": "#2F6A82",
+            "storm_bb": "#2F6A82",
+            "storm_c": "#2F6A82",
+            "storm_cb": "#2F6A82",
+            "storm_d": "#2F6A82",
+            "storm_db": "#2F6A82",
+            "storm_e": "#2F6A82",
+            "storm_eb": "#2F6A82"
+          },
+          "size": [
+            24.0,
+            2.0,
+            21.0
+          ],
+          "centre": [
+            4.0,
+            42.0,
+            0.5
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [
+        {
+          "c": [
+            0.0,
+            16.0,
+            0.0
+          ],
+          "s": [
+            64.0,
+            32.0,
+            64.0
+          ]
+        },
+        {
+          "c": [
+            -8.0,
+            36.0,
+            -8.0
+          ],
+          "s": [
+            32.0,
+            8.0,
+            16.0
+          ]
+        },
+        {
+          "c": [
+            4.0,
+            36.0,
+            8.0
+          ],
+          "s": [
+            40.0,
+            8.0,
+            16.0
+          ]
+        },
+        {
+          "c": [
+            8.0,
+            36.0,
+            20.0
+          ],
+          "s": [
+            16.0,
+            8.0,
+            8.0
+          ]
+        },
+        {
+          "c": [
+            12.0,
+            36.0,
+            -4.0
+          ],
+          "s": [
+            8.0,
+            8.0,
+            8.0
+          ]
+        },
+        {
+          "c": [
+            4.0,
+            44.0,
+            4.0
+          ],
+          "s": [
+            24.0,
+            8.0,
+            8.0
+          ]
+        },
+        {
+          "c": [
+            4.0,
+            44.0,
+            -4.0
+          ],
+          "s": [
+            8.0,
+            8.0,
+            8.0
+          ]
+        },
+        {
+          "c": [
+            8.0,
+            44.0,
+            12.0
+          ],
+          "s": [
+            16.0,
+            8.0,
+            8.0
+          ]
+        }
+      ],
+      "sockets": null,
+      "glb": "assets/kit/meshes/St_Massif_Mass_64_A.glb"
+    },
+    "St_Massif_Mass_64_B": {
+      "category": "cliff",
+      "group": "storm",
+      "tier": "T",
+      "tags": [
+        "terrain",
+        "massif",
+        "solid"
+      ],
+      "solid": true,
+      "island": "storm",
+      "texture": "unique",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": {
+        "storm_a": null,
+        "storm_ab": null,
+        "storm_b": null,
+        "storm_bb": null,
+        "storm_c": null,
+        "storm_cb": null,
+        "storm_d": null,
+        "storm_db": null,
+        "storm_e": null,
+        "storm_eb": null
+      },
+      "variants": [
+        "storm_a",
+        "storm_ab",
+        "storm_b",
+        "storm_bb",
+        "storm_c",
+        "storm_cb",
+        "storm_d",
+        "storm_db",
+        "storm_e",
+        "storm_eb"
+      ],
+      "voxelSize": 1.0,
+      "voxels": [
+        64,
+        48,
+        64
+      ],
+      "sizeStuds": [
+        64.0,
+        48.0,
+        64.0
+      ],
+      "footprintStuds": [
+        64.0,
+        48.0,
+        64.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -24.0,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 1010,
+      "parts": [
+        {
+          "name": "St_Massif_Mass_64_B",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            64.0,
+            48.0,
+            64.0
+          ],
+          "centre": [
+            0.0,
+            24.0,
+            0.0
+          ],
+          "meshId": null
+        },
+        {
+          "name": "St_Massif_Mass_64_B_Water",
+          "material": "Glass",
+          "textured": false,
+          "role": "water",
+          "transparency": 0.35,
+          "colour": {
+            "storm_a": "#2F6A82",
+            "storm_ab": "#2F6A82",
+            "storm_b": "#2F6A82",
+            "storm_bb": "#2F6A82",
+            "storm_c": "#2F6A82",
+            "storm_cb": "#2F6A82",
+            "storm_d": "#2F6A82",
+            "storm_db": "#2F6A82",
+            "storm_e": "#2F6A82",
+            "storm_eb": "#2F6A82"
+          },
+          "size": [
+            11.0,
+            0.0,
+            13.0
+          ],
+          "centre": [
+            7.5,
+            40.0,
+            12.5
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [
+        {
+          "c": [
+            0.0,
+            16.0,
+            0.0
+          ],
+          "s": [
+            64.0,
+            32.0,
+            64.0
+          ]
+        },
+        {
+          "c": [
+            -4.0,
+            36.0,
+            0.0
+          ],
+          "s": [
+            40.0,
+            8.0,
+            16.0
+          ]
+        },
+        {
+          "c": [
+            -8.0,
+            36.0,
+            -16.0
+          ],
+          "s": [
+            16.0,
+            8.0,
+            16.0
+          ]
+        },
+        {
+          "c": [
+            4.0,
+            36.0,
+            12.0
+          ],
+          "s": [
+            40.0,
+            8.0,
+            8.0
+          ]
+        },
+        {
+          "c": [
+            4.0,
+            36.0,
+            -12.0
+          ],
+          "s": [
+            8.0,
+            8.0,
+            8.0
+          ]
+        },
+        {
+          "c": [
+            8.0,
+            36.0,
+            20.0
+          ],
+          "s": [
+            16.0,
+            8.0,
+            8.0
+          ]
+        },
+        {
+          "c": [
+            -12.0,
+            44.0,
+            -4.0
+          ],
+          "s": [
+            8.0,
+            8.0,
+            24.0
+          ]
+        },
+        {
+          "c": [
+            -4.0,
+            44.0,
+            4.0
+          ],
+          "s": [
+            8.0,
+            8.0,
+            8.0
+          ]
+        }
+      ],
+      "sockets": null,
+      "glb": "assets/kit/meshes/St_Massif_Mass_64_B.glb"
+    },
     "St_MooringCrates_A": {
       "category": "prop",
       "group": "storm",
@@ -124375,16 +125249,16 @@
           "role": "water",
           "transparency": 0.35,
           "colour": {
-            "storm_a": "#3A9AB8",
-            "storm_ab": "#3A9AB8",
-            "storm_b": "#3A9AB8",
-            "storm_bb": "#3A9AB8",
-            "storm_c": "#3A9AB8",
-            "storm_cb": "#3A9AB8",
-            "storm_d": "#3A9AB8",
-            "storm_db": "#3A9AB8",
-            "storm_e": "#3A9AB8",
-            "storm_eb": "#3A9AB8"
+            "storm_a": "#2F6A82",
+            "storm_ab": "#2F6A82",
+            "storm_b": "#2F6A82",
+            "storm_bb": "#2F6A82",
+            "storm_c": "#2F6A82",
+            "storm_cb": "#2F6A82",
+            "storm_d": "#2F6A82",
+            "storm_db": "#2F6A82",
+            "storm_e": "#2F6A82",
+            "storm_eb": "#2F6A82"
           },
           "size": [
             10.0,
@@ -124884,6 +125758,421 @@
       "sockets": null,
       "glb": "assets/kit/meshes/St_Puddle_C.glb"
     },
+    "St_Pylon_A": {
+      "category": "prop",
+      "group": "storm",
+      "tier": "S",
+      "tags": [
+        "storm",
+        "decor",
+        "solid"
+      ],
+      "solid": true,
+      "island": "storm",
+      "texture": "unique",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": {
+        "storm_a": null,
+        "storm_ab": null,
+        "storm_b": null,
+        "storm_bb": null,
+        "storm_c": null,
+        "storm_cb": null,
+        "storm_d": null,
+        "storm_db": null,
+        "storm_e": null,
+        "storm_eb": null
+      },
+      "variants": [
+        "storm_a",
+        "storm_ab",
+        "storm_b",
+        "storm_bb",
+        "storm_c",
+        "storm_cb",
+        "storm_d",
+        "storm_db",
+        "storm_e",
+        "storm_eb"
+      ],
+      "voxelSize": 0.5,
+      "voxels": [
+        20,
+        56,
+        20
+      ],
+      "sizeStuds": [
+        9.5,
+        26.0,
+        7.0
+      ],
+      "footprintStuds": [
+        10.0,
+        28.0,
+        10.0
+      ],
+      "pivotOffset": [
+        -0.25,
+        -13.0,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 2132,
+      "parts": [
+        {
+          "name": "St_Pylon_A",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            9.5,
+            26.0,
+            7.0
+          ],
+          "centre": [
+            0.25,
+            13.0,
+            0.0
+          ],
+          "meshId": null
+        },
+        {
+          "name": "St_Pylon_A_Glow",
+          "material": "Neon",
+          "textured": false,
+          "role": "glow",
+          "transparency": 0.0,
+          "colour": {
+            "storm_a": "#3FE0D0",
+            "storm_ab": "#3FE0D0",
+            "storm_b": "#3FE0D0",
+            "storm_bb": "#3FE0D0",
+            "storm_c": "#3FE0D0",
+            "storm_cb": "#3FE0D0",
+            "storm_d": "#3FE0D0",
+            "storm_db": "#3FE0D0",
+            "storm_e": "#3FE0D0",
+            "storm_eb": "#3FE0D0"
+          },
+          "size": [
+            9.0,
+            2.5,
+            0.5
+          ],
+          "centre": [
+            0.0,
+            22.75,
+            0.25
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [
+        {
+          "c": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "s": [
+            6.0,
+            2.0,
+            6.0
+          ]
+        },
+        {
+          "c": [
+            0.0,
+            23.0,
+            0.0
+          ],
+          "s": [
+            2.0,
+            6.0,
+            2.0
+          ]
+        }
+      ],
+      "sockets": null,
+      "glb": "assets/kit/meshes/St_Pylon_A.glb"
+    },
+    "St_Pylon_B": {
+      "category": "prop",
+      "group": "storm",
+      "tier": "S",
+      "tags": [
+        "storm",
+        "decor",
+        "solid"
+      ],
+      "solid": true,
+      "island": "storm",
+      "texture": "unique",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": {
+        "storm_a": null,
+        "storm_ab": null,
+        "storm_b": null,
+        "storm_bb": null,
+        "storm_c": null,
+        "storm_cb": null,
+        "storm_d": null,
+        "storm_db": null,
+        "storm_e": null,
+        "storm_eb": null
+      },
+      "variants": [
+        "storm_a",
+        "storm_ab",
+        "storm_b",
+        "storm_bb",
+        "storm_c",
+        "storm_cb",
+        "storm_d",
+        "storm_db",
+        "storm_e",
+        "storm_eb"
+      ],
+      "voxelSize": 0.5,
+      "voxels": [
+        20,
+        56,
+        20
+      ],
+      "sizeStuds": [
+        9.5,
+        26.0,
+        7.0
+      ],
+      "footprintStuds": [
+        10.0,
+        28.0,
+        10.0
+      ],
+      "pivotOffset": [
+        -0.25,
+        -13.0,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 2138,
+      "parts": [
+        {
+          "name": "St_Pylon_B",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            9.5,
+            26.0,
+            7.0
+          ],
+          "centre": [
+            0.25,
+            13.0,
+            0.0
+          ],
+          "meshId": null
+        },
+        {
+          "name": "St_Pylon_B_Glow",
+          "material": "Neon",
+          "textured": false,
+          "role": "glow",
+          "transparency": 0.0,
+          "colour": {
+            "storm_a": "#3FE0D0",
+            "storm_ab": "#3FE0D0",
+            "storm_b": "#3FE0D0",
+            "storm_bb": "#3FE0D0",
+            "storm_c": "#3FE0D0",
+            "storm_cb": "#3FE0D0",
+            "storm_d": "#3FE0D0",
+            "storm_db": "#3FE0D0",
+            "storm_e": "#3FE0D0",
+            "storm_eb": "#3FE0D0"
+          },
+          "size": [
+            9.0,
+            2.5,
+            0.5
+          ],
+          "centre": [
+            0.0,
+            22.75,
+            0.25
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [
+        {
+          "c": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "s": [
+            6.0,
+            2.0,
+            6.0
+          ]
+        },
+        {
+          "c": [
+            0.0,
+            23.0,
+            0.0
+          ],
+          "s": [
+            2.0,
+            6.0,
+            2.0
+          ]
+        }
+      ],
+      "sockets": null,
+      "glb": "assets/kit/meshes/St_Pylon_B.glb"
+    },
+    "St_Pylon_C": {
+      "category": "prop",
+      "group": "storm",
+      "tier": "S",
+      "tags": [
+        "storm",
+        "decor",
+        "solid"
+      ],
+      "solid": true,
+      "island": "storm",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "storm_a",
+        "storm_ab",
+        "storm_b",
+        "storm_bb",
+        "storm_c",
+        "storm_cb",
+        "storm_d",
+        "storm_db",
+        "storm_e",
+        "storm_eb"
+      ],
+      "voxelSize": 0.5,
+      "voxels": [
+        20,
+        56,
+        20
+      ],
+      "sizeStuds": [
+        7.5,
+        20.0,
+        7.0
+      ],
+      "footprintStuds": [
+        10.0,
+        28.0,
+        10.0
+      ],
+      "pivotOffset": [
+        -0.25,
+        -10.0,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 788,
+      "parts": [
+        {
+          "name": "St_Pylon_C",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            7.5,
+            18.0,
+            7.0
+          ],
+          "centre": [
+            0.25,
+            9.0,
+            0.0
+          ],
+          "meshId": null
+        },
+        {
+          "name": "St_Pylon_C_Glow",
+          "material": "Neon",
+          "textured": false,
+          "role": "glow",
+          "transparency": 0.0,
+          "colour": {
+            "storm_a": "#3FE0D0",
+            "storm_ab": "#3FE0D0",
+            "storm_b": "#3FE0D0",
+            "storm_bb": "#3FE0D0",
+            "storm_c": "#3FE0D0",
+            "storm_cb": "#3FE0D0",
+            "storm_d": "#3FE0D0",
+            "storm_db": "#3FE0D0",
+            "storm_e": "#3FE0D0",
+            "storm_eb": "#3FE0D0"
+          },
+          "size": [
+            7.0,
+            3.5,
+            0.5
+          ],
+          "centre": [
+            0.0,
+            18.25,
+            0.25
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [
+        {
+          "c": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "s": [
+            6.0,
+            2.0,
+            6.0
+          ]
+        },
+        {
+          "c": [
+            0.0,
+            10.0,
+            0.0
+          ],
+          "s": [
+            2.0,
+            16.0,
+            2.0
+          ]
+        }
+      ],
+      "sockets": null,
+      "glb": "assets/kit/meshes/St_Pylon_C.glb"
+    },
     "St_RainBarrel_A": {
       "category": "prop",
       "group": "storm",
@@ -124973,16 +126262,16 @@
           "role": "water",
           "transparency": 0.35,
           "colour": {
-            "storm_a": "#3A9AB8",
-            "storm_ab": "#3A9AB8",
-            "storm_b": "#3A9AB8",
-            "storm_bb": "#3A9AB8",
-            "storm_c": "#3A9AB8",
-            "storm_cb": "#3A9AB8",
-            "storm_d": "#3A9AB8",
-            "storm_db": "#3A9AB8",
-            "storm_e": "#3A9AB8",
-            "storm_eb": "#3A9AB8"
+            "storm_a": "#2F6A82",
+            "storm_ab": "#2F6A82",
+            "storm_b": "#2F6A82",
+            "storm_bb": "#2F6A82",
+            "storm_c": "#2F6A82",
+            "storm_cb": "#2F6A82",
+            "storm_d": "#2F6A82",
+            "storm_db": "#2F6A82",
+            "storm_e": "#2F6A82",
+            "storm_eb": "#2F6A82"
           },
           "size": [
             4.0,
@@ -125357,16 +126646,16 @@
           "role": "water",
           "transparency": 0.35,
           "colour": {
-            "storm_a": "#3A9AB8",
-            "storm_ab": "#3A9AB8",
-            "storm_b": "#3A9AB8",
-            "storm_bb": "#3A9AB8",
-            "storm_c": "#3A9AB8",
-            "storm_cb": "#3A9AB8",
-            "storm_d": "#3A9AB8",
-            "storm_db": "#3A9AB8",
-            "storm_e": "#3A9AB8",
-            "storm_eb": "#3A9AB8"
+            "storm_a": "#2F6A82",
+            "storm_ab": "#2F6A82",
+            "storm_b": "#2F6A82",
+            "storm_bb": "#2F6A82",
+            "storm_c": "#2F6A82",
+            "storm_cb": "#2F6A82",
+            "storm_d": "#2F6A82",
+            "storm_db": "#2F6A82",
+            "storm_e": "#2F6A82",
+            "storm_eb": "#2F6A82"
           },
           "size": [
             10.0,
@@ -129438,6 +130727,754 @@
       "sockets": null,
       "glb": "assets/kit/meshes/St_StormFlower_C.glb"
     },
+    "St_Stream_Bend_A": {
+      "category": "tile",
+      "group": "storm",
+      "tier": "S",
+      "tags": [
+        "terrain",
+        "water",
+        "tileable"
+      ],
+      "solid": false,
+      "island": "storm",
+      "texture": "unique",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": {
+        "storm_a": null,
+        "storm_ab": null,
+        "storm_b": null,
+        "storm_bb": null,
+        "storm_c": null,
+        "storm_cb": null,
+        "storm_d": null,
+        "storm_db": null,
+        "storm_e": null,
+        "storm_eb": null
+      },
+      "variants": [
+        "storm_a",
+        "storm_ab",
+        "storm_b",
+        "storm_bb",
+        "storm_c",
+        "storm_cb",
+        "storm_d",
+        "storm_db",
+        "storm_e",
+        "storm_eb"
+      ],
+      "voxelSize": 0.5,
+      "voxels": [
+        32,
+        8,
+        32
+      ],
+      "sizeStuds": [
+        16.0,
+        4.0,
+        16.0
+      ],
+      "footprintStuds": [
+        16.0,
+        4.0,
+        16.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -2.0,
+        -0.0
+      ],
+      "groundY": 4.0,
+      "tris": 550,
+      "parts": [
+        {
+          "name": "St_Stream_Bend_A",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            16.0,
+            4.0,
+            16.0
+          ],
+          "centre": [
+            0.0,
+            2.0,
+            0.0
+          ],
+          "meshId": null
+        },
+        {
+          "name": "St_Stream_Bend_A_Water",
+          "material": "Glass",
+          "textured": false,
+          "role": "water",
+          "transparency": 0.35,
+          "colour": {
+            "storm_a": "#2F6A82",
+            "storm_ab": "#2F6A82",
+            "storm_b": "#2F6A82",
+            "storm_bb": "#2F6A82",
+            "storm_c": "#2F6A82",
+            "storm_cb": "#2F6A82",
+            "storm_d": "#2F6A82",
+            "storm_db": "#2F6A82",
+            "storm_e": "#2F6A82",
+            "storm_eb": "#2F6A82"
+          },
+          "size": [
+            12.0,
+            0.0,
+            12.0
+          ],
+          "centre": [
+            2.0,
+            2.5,
+            -2.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [
+        {
+          "c": [
+            0.0,
+            1.5,
+            0.0
+          ],
+          "s": [
+            16.0,
+            3.0,
+            16.0
+          ]
+        },
+        {
+          "c": [
+            -6.5,
+            3.5,
+            0.0
+          ],
+          "s": [
+            3.0,
+            1.0,
+            16.0
+          ]
+        },
+        {
+          "c": [
+            -4.5,
+            3.5,
+            5.0
+          ],
+          "s": [
+            1.0,
+            1.0,
+            6.0
+          ]
+        },
+        {
+          "c": [
+            -3.5,
+            3.5,
+            5.5
+          ],
+          "s": [
+            1.0,
+            1.0,
+            5.0
+          ]
+        },
+        {
+          "c": [
+            -2.5,
+            3.5,
+            6.0
+          ],
+          "s": [
+            1.0,
+            1.0,
+            4.0
+          ]
+        },
+        {
+          "c": [
+            3.0,
+            3.5,
+            6.5
+          ],
+          "s": [
+            10.0,
+            1.0,
+            3.0
+          ]
+        },
+        {
+          "c": [
+            5.0,
+            3.5,
+            4.5
+          ],
+          "s": [
+            2.0,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "c": [
+            6.5,
+            3.5,
+            -6.5
+          ],
+          "s": [
+            3.0,
+            1.0,
+            3.0
+          ]
+        }
+      ],
+      "sockets": null,
+      "glb": "assets/kit/meshes/St_Stream_Bend_A.glb"
+    },
+    "St_Stream_Bend_B": {
+      "category": "tile",
+      "group": "storm",
+      "tier": "S",
+      "tags": [
+        "terrain",
+        "water",
+        "tileable"
+      ],
+      "solid": false,
+      "island": "storm",
+      "texture": "unique",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": {
+        "storm_a": null,
+        "storm_ab": null,
+        "storm_b": null,
+        "storm_bb": null,
+        "storm_c": null,
+        "storm_cb": null,
+        "storm_d": null,
+        "storm_db": null,
+        "storm_e": null,
+        "storm_eb": null
+      },
+      "variants": [
+        "storm_a",
+        "storm_ab",
+        "storm_b",
+        "storm_bb",
+        "storm_c",
+        "storm_cb",
+        "storm_d",
+        "storm_db",
+        "storm_e",
+        "storm_eb"
+      ],
+      "voxelSize": 0.5,
+      "voxels": [
+        32,
+        8,
+        32
+      ],
+      "sizeStuds": [
+        16.0,
+        4.0,
+        16.0
+      ],
+      "footprintStuds": [
+        16.0,
+        4.0,
+        16.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -2.0,
+        -0.0
+      ],
+      "groundY": 4.0,
+      "tris": 546,
+      "parts": [
+        {
+          "name": "St_Stream_Bend_B",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            16.0,
+            4.0,
+            16.0
+          ],
+          "centre": [
+            0.0,
+            2.0,
+            0.0
+          ],
+          "meshId": null
+        },
+        {
+          "name": "St_Stream_Bend_B_Water",
+          "material": "Glass",
+          "textured": false,
+          "role": "water",
+          "transparency": 0.35,
+          "colour": {
+            "storm_a": "#2F6A82",
+            "storm_ab": "#2F6A82",
+            "storm_b": "#2F6A82",
+            "storm_bb": "#2F6A82",
+            "storm_c": "#2F6A82",
+            "storm_cb": "#2F6A82",
+            "storm_d": "#2F6A82",
+            "storm_db": "#2F6A82",
+            "storm_e": "#2F6A82",
+            "storm_eb": "#2F6A82"
+          },
+          "size": [
+            12.0,
+            0.0,
+            12.0
+          ],
+          "centre": [
+            2.0,
+            2.5,
+            -2.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [
+        {
+          "c": [
+            0.0,
+            1.5,
+            0.0
+          ],
+          "s": [
+            16.0,
+            3.0,
+            16.0
+          ]
+        },
+        {
+          "c": [
+            -6.5,
+            3.5,
+            0.0
+          ],
+          "s": [
+            3.0,
+            1.0,
+            16.0
+          ]
+        },
+        {
+          "c": [
+            -4.5,
+            3.5,
+            5.5
+          ],
+          "s": [
+            1.0,
+            1.0,
+            5.0
+          ]
+        },
+        {
+          "c": [
+            -3.5,
+            3.5,
+            6.0
+          ],
+          "s": [
+            1.0,
+            1.0,
+            4.0
+          ]
+        },
+        {
+          "c": [
+            2.5,
+            3.5,
+            6.5
+          ],
+          "s": [
+            11.0,
+            1.0,
+            3.0
+          ]
+        },
+        {
+          "c": [
+            6.5,
+            3.5,
+            -6.5
+          ],
+          "s": [
+            3.0,
+            1.0,
+            3.0
+          ]
+        }
+      ],
+      "sockets": null,
+      "glb": "assets/kit/meshes/St_Stream_Bend_B.glb"
+    },
+    "St_Stream_Straight_A": {
+      "category": "tile",
+      "group": "storm",
+      "tier": "S",
+      "tags": [
+        "terrain",
+        "water",
+        "tileable"
+      ],
+      "solid": false,
+      "island": "storm",
+      "texture": "unique",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": {
+        "storm_a": null,
+        "storm_ab": null,
+        "storm_b": null,
+        "storm_bb": null,
+        "storm_c": null,
+        "storm_cb": null,
+        "storm_d": null,
+        "storm_db": null,
+        "storm_e": null,
+        "storm_eb": null
+      },
+      "variants": [
+        "storm_a",
+        "storm_ab",
+        "storm_b",
+        "storm_bb",
+        "storm_c",
+        "storm_cb",
+        "storm_d",
+        "storm_db",
+        "storm_e",
+        "storm_eb"
+      ],
+      "voxelSize": 0.5,
+      "voxels": [
+        32,
+        8,
+        32
+      ],
+      "sizeStuds": [
+        16.0,
+        4.0,
+        16.0
+      ],
+      "footprintStuds": [
+        16.0,
+        4.0,
+        16.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -2.0,
+        -0.0
+      ],
+      "groundY": 4.0,
+      "tris": 522,
+      "parts": [
+        {
+          "name": "St_Stream_Straight_A",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            16.0,
+            4.0,
+            16.0
+          ],
+          "centre": [
+            0.0,
+            2.0,
+            0.0
+          ],
+          "meshId": null
+        },
+        {
+          "name": "St_Stream_Straight_A_Water",
+          "material": "Glass",
+          "textured": false,
+          "role": "water",
+          "transparency": 0.35,
+          "colour": {
+            "storm_a": "#2F6A82",
+            "storm_ab": "#2F6A82",
+            "storm_b": "#2F6A82",
+            "storm_bb": "#2F6A82",
+            "storm_c": "#2F6A82",
+            "storm_cb": "#2F6A82",
+            "storm_d": "#2F6A82",
+            "storm_db": "#2F6A82",
+            "storm_e": "#2F6A82",
+            "storm_eb": "#2F6A82"
+          },
+          "size": [
+            8.0,
+            0.0,
+            16.0
+          ],
+          "centre": [
+            0.0,
+            2.5,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [
+        {
+          "c": [
+            0.0,
+            1.5,
+            0.0
+          ],
+          "s": [
+            16.0,
+            3.0,
+            16.0
+          ]
+        },
+        {
+          "c": [
+            -6.5,
+            3.5,
+            0.0
+          ],
+          "s": [
+            3.0,
+            1.0,
+            16.0
+          ]
+        },
+        {
+          "c": [
+            -4.5,
+            3.5,
+            5.0
+          ],
+          "s": [
+            1.0,
+            1.0,
+            2.0
+          ]
+        },
+        {
+          "c": [
+            6.0,
+            3.5,
+            5.0
+          ],
+          "s": [
+            4.0,
+            1.0,
+            2.0
+          ]
+        },
+        {
+          "c": [
+            6.5,
+            3.5,
+            -2.0
+          ],
+          "s": [
+            3.0,
+            1.0,
+            12.0
+          ]
+        },
+        {
+          "c": [
+            6.5,
+            3.5,
+            7.0
+          ],
+          "s": [
+            3.0,
+            1.0,
+            2.0
+          ]
+        }
+      ],
+      "sockets": null,
+      "glb": "assets/kit/meshes/St_Stream_Straight_A.glb"
+    },
+    "St_Stream_Straight_B": {
+      "category": "tile",
+      "group": "storm",
+      "tier": "S",
+      "tags": [
+        "terrain",
+        "water",
+        "tileable"
+      ],
+      "solid": false,
+      "island": "storm",
+      "texture": "unique",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": {
+        "storm_a": null,
+        "storm_ab": null,
+        "storm_b": null,
+        "storm_bb": null,
+        "storm_c": null,
+        "storm_cb": null,
+        "storm_d": null,
+        "storm_db": null,
+        "storm_e": null,
+        "storm_eb": null
+      },
+      "variants": [
+        "storm_a",
+        "storm_ab",
+        "storm_b",
+        "storm_bb",
+        "storm_c",
+        "storm_cb",
+        "storm_d",
+        "storm_db",
+        "storm_e",
+        "storm_eb"
+      ],
+      "voxelSize": 0.5,
+      "voxels": [
+        32,
+        8,
+        32
+      ],
+      "sizeStuds": [
+        16.0,
+        4.0,
+        16.0
+      ],
+      "footprintStuds": [
+        16.0,
+        4.0,
+        16.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -2.0,
+        -0.0
+      ],
+      "groundY": 4.0,
+      "tris": 536,
+      "parts": [
+        {
+          "name": "St_Stream_Straight_B",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            16.0,
+            4.0,
+            16.0
+          ],
+          "centre": [
+            0.0,
+            2.0,
+            0.0
+          ],
+          "meshId": null
+        },
+        {
+          "name": "St_Stream_Straight_B_Water",
+          "material": "Glass",
+          "textured": false,
+          "role": "water",
+          "transparency": 0.35,
+          "colour": {
+            "storm_a": "#2F6A82",
+            "storm_ab": "#2F6A82",
+            "storm_b": "#2F6A82",
+            "storm_bb": "#2F6A82",
+            "storm_c": "#2F6A82",
+            "storm_cb": "#2F6A82",
+            "storm_d": "#2F6A82",
+            "storm_db": "#2F6A82",
+            "storm_e": "#2F6A82",
+            "storm_eb": "#2F6A82"
+          },
+          "size": [
+            8.0,
+            0.0,
+            16.0
+          ],
+          "centre": [
+            0.0,
+            2.5,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [
+        {
+          "c": [
+            0.0,
+            1.5,
+            0.0
+          ],
+          "s": [
+            16.0,
+            3.0,
+            16.0
+          ]
+        },
+        {
+          "c": [
+            -6.5,
+            3.5,
+            0.0
+          ],
+          "s": [
+            3.0,
+            1.0,
+            16.0
+          ]
+        },
+        {
+          "c": [
+            6.5,
+            3.5,
+            0.0
+          ],
+          "s": [
+            3.0,
+            1.0,
+            16.0
+          ]
+        }
+      ],
+      "sockets": null,
+      "glb": "assets/kit/meshes/St_Stream_Straight_B.glb"
+    },
     "St_TeslaCoil_A": {
       "category": "prop",
       "group": "storm",
@@ -131972,6 +134009,470 @@
       },
       "glb": "assets/kit/meshes/St_UpgradeStandStorm_C.glb"
     },
+    "St_Waterfall_8x32_A": {
+      "category": "tile",
+      "group": "storm",
+      "tier": "S",
+      "tags": [
+        "terrain",
+        "water",
+        "waterfall"
+      ],
+      "solid": false,
+      "island": "storm",
+      "texture": "unique",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": {
+        "storm_a": null,
+        "storm_ab": null,
+        "storm_b": null,
+        "storm_bb": null,
+        "storm_c": null,
+        "storm_cb": null,
+        "storm_d": null,
+        "storm_db": null,
+        "storm_e": null,
+        "storm_eb": null
+      },
+      "variants": [
+        "storm_a",
+        "storm_ab",
+        "storm_b",
+        "storm_bb",
+        "storm_c",
+        "storm_cb",
+        "storm_d",
+        "storm_db",
+        "storm_e",
+        "storm_eb"
+      ],
+      "voxelSize": 0.5,
+      "voxels": [
+        16,
+        64,
+        8
+      ],
+      "sizeStuds": [
+        8.0,
+        32.0,
+        4.0
+      ],
+      "footprintStuds": [
+        8.0,
+        32.0,
+        4.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -16.0,
+        -0.0
+      ],
+      "groundY": 0.0,
+      "tris": 626,
+      "parts": [
+        {
+          "name": "St_Waterfall_8x32_A",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            8.0,
+            32.0,
+            4.0
+          ],
+          "centre": [
+            0.0,
+            16.0,
+            0.0
+          ],
+          "meshId": null
+        },
+        {
+          "name": "St_Waterfall_8x32_A_Water",
+          "material": "Glass",
+          "textured": false,
+          "role": "water",
+          "transparency": 0.35,
+          "colour": {
+            "storm_a": "#2F6A82",
+            "storm_ab": "#2F6A82",
+            "storm_b": "#2F6A82",
+            "storm_bb": "#2F6A82",
+            "storm_c": "#2F6A82",
+            "storm_cb": "#2F6A82",
+            "storm_d": "#2F6A82",
+            "storm_db": "#2F6A82",
+            "storm_e": "#2F6A82",
+            "storm_eb": "#2F6A82"
+          },
+          "size": [
+            6.0,
+            32.0,
+            2.5
+          ],
+          "centre": [
+            0.0,
+            16.0,
+            -0.75
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [
+        {
+          "c": [
+            0.0,
+            0.5,
+            0.0
+          ],
+          "s": [
+            8.0,
+            1.0,
+            4.0
+          ]
+        },
+        {
+          "c": [
+            0.0,
+            13.5,
+            0.5
+          ],
+          "s": [
+            8.0,
+            25.0,
+            3.0
+          ]
+        },
+        {
+          "c": [
+            0.0,
+            6.5,
+            -1.5
+          ],
+          "s": [
+            6.0,
+            11.0,
+            1.0
+          ]
+        },
+        {
+          "c": [
+            -3.5,
+            4.0,
+            -1.5
+          ],
+          "s": [
+            1.0,
+            2.0,
+            1.0
+          ]
+        },
+        {
+          "c": [
+            3.5,
+            4.0,
+            -1.5
+          ],
+          "s": [
+            1.0,
+            2.0,
+            1.0
+          ]
+        },
+        {
+          "c": [
+            -3.5,
+            29.0,
+            0.5
+          ],
+          "s": [
+            1.0,
+            6.0,
+            3.0
+          ]
+        },
+        {
+          "c": [
+            0.5,
+            29.0,
+            1.0
+          ],
+          "s": [
+            7.0,
+            6.0,
+            2.0
+          ]
+        },
+        {
+          "c": [
+            3.5,
+            29.0,
+            -0.5
+          ],
+          "s": [
+            1.0,
+            6.0,
+            1.0
+          ]
+        }
+      ],
+      "sockets": null,
+      "glb": "assets/kit/meshes/St_Waterfall_8x32_A.glb"
+    },
+    "St_Waterfall_8x32_B": {
+      "category": "tile",
+      "group": "storm",
+      "tier": "S",
+      "tags": [
+        "terrain",
+        "water",
+        "waterfall"
+      ],
+      "solid": false,
+      "island": "storm",
+      "texture": "unique",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": {
+        "storm_a": null,
+        "storm_ab": null,
+        "storm_b": null,
+        "storm_bb": null,
+        "storm_c": null,
+        "storm_cb": null,
+        "storm_d": null,
+        "storm_db": null,
+        "storm_e": null,
+        "storm_eb": null
+      },
+      "variants": [
+        "storm_a",
+        "storm_ab",
+        "storm_b",
+        "storm_bb",
+        "storm_c",
+        "storm_cb",
+        "storm_d",
+        "storm_db",
+        "storm_e",
+        "storm_eb"
+      ],
+      "voxelSize": 0.5,
+      "voxels": [
+        16,
+        64,
+        8
+      ],
+      "sizeStuds": [
+        8.0,
+        32.0,
+        4.0
+      ],
+      "footprintStuds": [
+        8.0,
+        32.0,
+        4.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -16.0,
+        -0.0
+      ],
+      "groundY": 0.0,
+      "tris": 552,
+      "parts": [
+        {
+          "name": "St_Waterfall_8x32_B",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            8.0,
+            32.0,
+            4.0
+          ],
+          "centre": [
+            0.0,
+            16.0,
+            0.0
+          ],
+          "meshId": null
+        },
+        {
+          "name": "St_Waterfall_8x32_B_Water",
+          "material": "Glass",
+          "textured": false,
+          "role": "water",
+          "transparency": 0.35,
+          "colour": {
+            "storm_a": "#2F6A82",
+            "storm_ab": "#2F6A82",
+            "storm_b": "#2F6A82",
+            "storm_bb": "#2F6A82",
+            "storm_c": "#2F6A82",
+            "storm_cb": "#2F6A82",
+            "storm_d": "#2F6A82",
+            "storm_db": "#2F6A82",
+            "storm_e": "#2F6A82",
+            "storm_eb": "#2F6A82"
+          },
+          "size": [
+            5.0,
+            32.0,
+            2.5
+          ],
+          "centre": [
+            0.0,
+            16.0,
+            -0.75
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [
+        {
+          "c": [
+            0.0,
+            0.5,
+            0.0
+          ],
+          "s": [
+            8.0,
+            1.0,
+            4.0
+          ]
+        },
+        {
+          "c": [
+            0.0,
+            14.0,
+            0.5
+          ],
+          "s": [
+            8.0,
+            26.0,
+            3.0
+          ]
+        },
+        {
+          "c": [
+            0.0,
+            3.0,
+            -1.5
+          ],
+          "s": [
+            6.0,
+            4.0,
+            1.0
+          ]
+        },
+        {
+          "c": [
+            -3.5,
+            3.0,
+            -1.5
+          ],
+          "s": [
+            1.0,
+            2.0,
+            1.0
+          ]
+        },
+        {
+          "c": [
+            3.5,
+            3.0,
+            -1.5
+          ],
+          "s": [
+            1.0,
+            2.0,
+            1.0
+          ]
+        },
+        {
+          "c": [
+            0.0,
+            9.0,
+            -1.5
+          ],
+          "s": [
+            4.0,
+            8.0,
+            1.0
+          ]
+        },
+        {
+          "c": [
+            -2.5,
+            11.0,
+            -1.5
+          ],
+          "s": [
+            1.0,
+            2.0,
+            1.0
+          ]
+        },
+        {
+          "c": [
+            2.5,
+            11.0,
+            -1.5
+          ],
+          "s": [
+            1.0,
+            2.0,
+            1.0
+          ]
+        },
+        {
+          "c": [
+            -3.0,
+            29.5,
+            0.5
+          ],
+          "s": [
+            2.0,
+            5.0,
+            3.0
+          ]
+        },
+        {
+          "c": [
+            1.0,
+            29.5,
+            1.0
+          ],
+          "s": [
+            6.0,
+            5.0,
+            2.0
+          ]
+        },
+        {
+          "c": [
+            3.0,
+            29.5,
+            -0.5
+          ],
+          "s": [
+            2.0,
+            5.0,
+            1.0
+          ]
+        }
+      ],
+      "sockets": null,
+      "glb": "assets/kit/meshes/St_Waterfall_8x32_B.glb"
+    },
     "St_WeatherVane_A": {
       "category": "prop",
       "group": "storm",
@@ -132673,6 +135174,280 @@
       ],
       "sockets": null,
       "glb": "assets/kit/meshes/St_WindSock_C.glb"
+    },
+    "St_WreckedKite_A": {
+      "category": "prop",
+      "group": "storm",
+      "tier": "S",
+      "tags": [
+        "storm",
+        "decor"
+      ],
+      "solid": false,
+      "island": "storm",
+      "texture": "unique",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": {
+        "storm_a": null,
+        "storm_ab": null,
+        "storm_b": null,
+        "storm_bb": null,
+        "storm_c": null,
+        "storm_cb": null,
+        "storm_d": null,
+        "storm_db": null,
+        "storm_e": null,
+        "storm_eb": null
+      },
+      "variants": [
+        "storm_a",
+        "storm_ab",
+        "storm_b",
+        "storm_bb",
+        "storm_c",
+        "storm_cb",
+        "storm_d",
+        "storm_db",
+        "storm_e",
+        "storm_eb"
+      ],
+      "voxelSize": 0.5,
+      "voxels": [
+        24,
+        22,
+        24
+      ],
+      "sizeStuds": [
+        10.0,
+        9.5,
+        7.0
+      ],
+      "footprintStuds": [
+        12.0,
+        11.0,
+        12.0
+      ],
+      "pivotOffset": [
+        -0.5,
+        -4.75,
+        1.0
+      ],
+      "groundY": null,
+      "tris": 414,
+      "parts": [
+        {
+          "name": "St_WreckedKite_A",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            10.0,
+            9.5,
+            7.0
+          ],
+          "centre": [
+            0.5,
+            4.75,
+            -1.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [
+        {
+          "c": [
+            1.0,
+            1.0,
+            -1.0
+          ],
+          "s": [
+            2.0,
+            2.0,
+            2.0
+          ]
+        }
+      ],
+      "sockets": null,
+      "glb": "assets/kit/meshes/St_WreckedKite_A.glb"
+    },
+    "St_WreckedKite_B": {
+      "category": "prop",
+      "group": "storm",
+      "tier": "S",
+      "tags": [
+        "storm",
+        "decor"
+      ],
+      "solid": false,
+      "island": "storm",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "storm_a",
+        "storm_ab",
+        "storm_b",
+        "storm_bb",
+        "storm_c",
+        "storm_cb",
+        "storm_d",
+        "storm_db",
+        "storm_e",
+        "storm_eb"
+      ],
+      "voxelSize": 0.5,
+      "voxels": [
+        24,
+        22,
+        24
+      ],
+      "sizeStuds": [
+        8.5,
+        10.0,
+        11.0
+      ],
+      "footprintStuds": [
+        12.0,
+        11.0,
+        12.0
+      ],
+      "pivotOffset": [
+        1.25,
+        -5.0,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 696,
+      "parts": [
+        {
+          "name": "St_WreckedKite_B",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            8.5,
+            10.0,
+            11.0
+          ],
+          "centre": [
+            -1.25,
+            5.0,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [
+        {
+          "c": [
+            -3.0,
+            1.0,
+            -3.0
+          ],
+          "s": [
+            2.0,
+            2.0,
+            2.0
+          ]
+        },
+        {
+          "c": [
+            -3.0,
+            6.0,
+            -3.0
+          ],
+          "s": [
+            2.0,
+            4.0,
+            2.0
+          ]
+        }
+      ],
+      "sockets": null,
+      "glb": "assets/kit/meshes/St_WreckedKite_B.glb"
+    },
+    "St_WreckedKite_C": {
+      "category": "prop",
+      "group": "storm",
+      "tier": "S",
+      "tags": [
+        "storm",
+        "decor"
+      ],
+      "solid": false,
+      "island": "storm",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "storm_a",
+        "storm_ab",
+        "storm_b",
+        "storm_bb",
+        "storm_c",
+        "storm_cb",
+        "storm_d",
+        "storm_db",
+        "storm_e",
+        "storm_eb"
+      ],
+      "voxelSize": 0.5,
+      "voxels": [
+        24,
+        22,
+        24
+      ],
+      "sizeStuds": [
+        10.5,
+        2.5,
+        10.5
+      ],
+      "footprintStuds": [
+        12.0,
+        11.0,
+        12.0
+      ],
+      "pivotOffset": [
+        -0.25,
+        -1.25,
+        -0.25
+      ],
+      "groundY": null,
+      "tris": 1208,
+      "parts": [
+        {
+          "name": "St_WreckedKite_C",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            10.5,
+            2.5,
+            10.5
+          ],
+          "centre": [
+            0.25,
+            1.25,
+            0.25
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/St_WreckedKite_C.glb"
     },
     "T_Arch_Bridge_Rock_A": {
       "category": "bridge",
@@ -135278,9 +138053,9 @@
         "crystal_eb": null,
         "meadow_db": null,
         "meadow_e": null,
+        "storm_ab": null,
         "storm_db": null,
-        "storm_e": null,
-        "storm_eb": null
+        "storm_e": null
       },
       "variants": [
         "meadow",
@@ -135295,9 +138070,9 @@
         "crystal_eb",
         "meadow_db",
         "meadow_e",
+        "storm_ab",
         "storm_db",
-        "storm_e",
-        "storm_eb"
+        "storm_e"
       ],
       "voxelSize": 0.5,
       "voxels": [
@@ -136062,7 +138837,8 @@
         "meadow_db": null,
         "meadow_e": null,
         "storm_a": null,
-        "storm_eb": null
+        "storm_bb": null,
+        "storm_c": null
       },
       "variants": [
         "meadow",
@@ -136077,7 +138853,8 @@
         "meadow_db",
         "meadow_e",
         "storm_a",
-        "storm_eb"
+        "storm_bb",
+        "storm_c"
       ],
       "voxelSize": 1.0,
       "voxels": [
@@ -136400,7 +139177,8 @@
         "meadow_a": null,
         "meadow_c": null,
         "storm_a": null,
-        "storm_eb": null
+        "storm_bb": null,
+        "storm_c": null
       },
       "variants": [
         "meadow",
@@ -136415,7 +139193,8 @@
         "meadow_a",
         "meadow_c",
         "storm_a",
-        "storm_eb"
+        "storm_bb",
+        "storm_c"
       ],
       "voxelSize": 1.0,
       "voxels": [
@@ -152648,7 +155427,11 @@
         "candy_eb": null,
         "crystal_a": null,
         "meadow_e": null,
-        "meadow_eb": null
+        "meadow_eb": null,
+        "storm_a": null,
+        "storm_bb": null,
+        "storm_e": null,
+        "storm_eb": null
       },
       "variants": [
         "meadow",
@@ -152659,7 +155442,11 @@
         "candy_eb",
         "crystal_a",
         "meadow_e",
-        "meadow_eb"
+        "meadow_eb",
+        "storm_a",
+        "storm_bb",
+        "storm_e",
+        "storm_eb"
       ],
       "voxelSize": 1.0,
       "voxels": [
@@ -152838,7 +155625,14 @@
         "meadow_ab": null,
         "meadow_d": null,
         "meadow_e": null,
-        "meadow_eb": null
+        "meadow_eb": null,
+        "storm_a": null,
+        "storm_b": null,
+        "storm_bb": null,
+        "storm_c": null,
+        "storm_cb": null,
+        "storm_e": null,
+        "storm_eb": null
       },
       "variants": [
         "meadow",
@@ -152851,7 +155645,14 @@
         "meadow_ab",
         "meadow_d",
         "meadow_e",
-        "meadow_eb"
+        "meadow_eb",
+        "storm_a",
+        "storm_b",
+        "storm_bb",
+        "storm_c",
+        "storm_cb",
+        "storm_e",
+        "storm_eb"
       ],
       "voxelSize": 1.0,
       "voxels": [
@@ -152942,7 +155743,14 @@
         "crystal_e": null,
         "meadow_ab": null,
         "meadow_e": null,
-        "meadow_eb": null
+        "meadow_eb": null,
+        "storm_a": null,
+        "storm_b": null,
+        "storm_bb": null,
+        "storm_c": null,
+        "storm_cb": null,
+        "storm_e": null,
+        "storm_eb": null
       },
       "variants": [
         "meadow",
@@ -152956,7 +155764,14 @@
         "crystal_e",
         "meadow_ab",
         "meadow_e",
-        "meadow_eb"
+        "meadow_eb",
+        "storm_a",
+        "storm_b",
+        "storm_bb",
+        "storm_c",
+        "storm_cb",
+        "storm_e",
+        "storm_eb"
       ],
       "voxelSize": 1.0,
       "voxels": [
@@ -153503,8 +156318,7 @@
         "storm_cb": null,
         "storm_d": null,
         "storm_db": null,
-        "storm_e": null,
-        "storm_eb": null
+        "storm_e": null
       },
       "variants": [
         "meadow",
@@ -153546,8 +156360,7 @@
         "storm_cb",
         "storm_d",
         "storm_db",
-        "storm_e",
-        "storm_eb"
+        "storm_e"
       ],
       "voxelSize": 1.0,
       "voxels": [
@@ -153657,7 +156470,16 @@
         "meadow_cb": null,
         "meadow_d": null,
         "meadow_db": null,
-        "meadow_e": null
+        "meadow_e": null,
+        "storm_a": null,
+        "storm_ab": null,
+        "storm_b": null,
+        "storm_bb": null,
+        "storm_c": null,
+        "storm_cb": null,
+        "storm_d": null,
+        "storm_db": null,
+        "storm_e": null
       },
       "variants": [
         "meadow",
@@ -153690,7 +156512,16 @@
         "meadow_cb",
         "meadow_d",
         "meadow_db",
-        "meadow_e"
+        "meadow_e",
+        "storm_a",
+        "storm_ab",
+        "storm_b",
+        "storm_bb",
+        "storm_c",
+        "storm_cb",
+        "storm_d",
+        "storm_db",
+        "storm_e"
       ],
       "voxelSize": 1.0,
       "voxels": [
@@ -154659,7 +157490,17 @@
         "crystal_e": null,
         "meadow_a": null,
         "meadow_ab": null,
-        "meadow_d": null
+        "meadow_d": null,
+        "storm_a": null,
+        "storm_ab": null,
+        "storm_b": null,
+        "storm_bb": null,
+        "storm_c": null,
+        "storm_cb": null,
+        "storm_d": null,
+        "storm_db": null,
+        "storm_e": null,
+        "storm_eb": null
       },
       "variants": [
         "meadow",
@@ -154676,7 +157517,17 @@
         "crystal_e",
         "meadow_a",
         "meadow_ab",
-        "meadow_d"
+        "meadow_d",
+        "storm_a",
+        "storm_ab",
+        "storm_b",
+        "storm_bb",
+        "storm_c",
+        "storm_cb",
+        "storm_d",
+        "storm_db",
+        "storm_e",
+        "storm_eb"
       ],
       "voxelSize": 0.5,
       "voxels": [
@@ -155733,7 +158584,7 @@
         "candy_a": null,
         "crystal_b": null,
         "meadow_a": null,
-        "storm_eb": null
+        "storm_c": null
       },
       "variants": [
         "meadow",
@@ -155743,7 +158594,7 @@
         "candy_a",
         "crystal_b",
         "meadow_a",
-        "storm_eb"
+        "storm_c"
       ],
       "voxelSize": 1.0,
       "voxels": [
@@ -155815,7 +158666,7 @@
         "candy_a": null,
         "crystal_b": null,
         "meadow_a": null,
-        "storm_eb": null
+        "storm_c": null
       },
       "variants": [
         "meadow",
@@ -155825,7 +158676,7 @@
         "candy_a",
         "crystal_b",
         "meadow_a",
-        "storm_eb"
+        "storm_c"
       ],
       "voxelSize": 1.0,
       "voxels": [
@@ -155897,7 +158748,7 @@
         "candy_a": null,
         "crystal_b": null,
         "meadow_a": null,
-        "storm_eb": null
+        "storm_c": null
       },
       "variants": [
         "meadow",
@@ -155907,7 +158758,7 @@
         "candy_a",
         "crystal_b",
         "meadow_a",
-        "storm_eb"
+        "storm_c"
       ],
       "voxelSize": 1.0,
       "voxels": [
@@ -155979,7 +158830,7 @@
         "candy_a": null,
         "crystal_b": null,
         "meadow_a": null,
-        "storm_eb": null
+        "storm_c": null
       },
       "variants": [
         "meadow",
@@ -155989,7 +158840,7 @@
         "candy_a",
         "crystal_b",
         "meadow_a",
-        "storm_eb"
+        "storm_c"
       ],
       "voxelSize": 1.0,
       "voxels": [
@@ -156061,7 +158912,7 @@
         "candy_a": null,
         "crystal_b": null,
         "meadow_a": null,
-        "storm_eb": null
+        "storm_c": null
       },
       "variants": [
         "meadow",
@@ -156071,7 +158922,7 @@
         "candy_a",
         "crystal_b",
         "meadow_a",
-        "storm_eb"
+        "storm_c"
       ],
       "voxelSize": 1.0,
       "voxels": [
@@ -156143,7 +158994,7 @@
         "candy_a": null,
         "crystal_b": null,
         "meadow_a": null,
-        "storm_eb": null
+        "storm_c": null
       },
       "variants": [
         "meadow",
@@ -156153,7 +159004,7 @@
         "candy_a",
         "crystal_b",
         "meadow_a",
-        "storm_eb"
+        "storm_c"
       ],
       "voxelSize": 1.0,
       "voxels": [
@@ -156225,7 +159076,7 @@
         "candy_a": null,
         "crystal_b": null,
         "meadow_a": null,
-        "storm_eb": null
+        "storm_c": null
       },
       "variants": [
         "meadow",
@@ -156235,7 +159086,7 @@
         "candy_a",
         "crystal_b",
         "meadow_a",
-        "storm_eb"
+        "storm_c"
       ],
       "voxelSize": 1.0,
       "voxels": [
@@ -156307,7 +159158,7 @@
         "candy_a": null,
         "crystal_b": null,
         "meadow_a": null,
-        "storm_eb": null
+        "storm_c": null
       },
       "variants": [
         "meadow",
@@ -156317,7 +159168,7 @@
         "candy_a",
         "crystal_b",
         "meadow_a",
-        "storm_eb"
+        "storm_c"
       ],
       "voxelSize": 1.0,
       "voxels": [
@@ -156389,7 +159240,7 @@
         "candy_a": null,
         "crystal_b": null,
         "meadow_a": null,
-        "storm_eb": null
+        "storm_c": null
       },
       "variants": [
         "meadow",
@@ -156399,7 +159250,7 @@
         "candy_a",
         "crystal_b",
         "meadow_a",
-        "storm_eb"
+        "storm_c"
       ],
       "voxelSize": 1.0,
       "voxels": [
@@ -156471,7 +159322,7 @@
         "candy_a": null,
         "crystal_b": null,
         "meadow_a": null,
-        "storm_eb": null
+        "storm_c": null
       },
       "variants": [
         "meadow",
@@ -156481,7 +159332,7 @@
         "candy_a",
         "crystal_b",
         "meadow_a",
-        "storm_eb"
+        "storm_c"
       ],
       "voxelSize": 1.0,
       "voxels": [
@@ -156553,7 +159404,7 @@
         "candy_a": null,
         "crystal_b": null,
         "meadow_a": null,
-        "storm_eb": null
+        "storm_c": null
       },
       "variants": [
         "meadow",
@@ -156563,7 +159414,7 @@
         "candy_a",
         "crystal_b",
         "meadow_a",
-        "storm_eb"
+        "storm_c"
       ],
       "voxelSize": 1.0,
       "voxels": [
@@ -156635,7 +159486,7 @@
         "candy_a": null,
         "crystal_b": null,
         "meadow_a": null,
-        "storm_eb": null
+        "storm_c": null
       },
       "variants": [
         "meadow",
@@ -156645,7 +159496,7 @@
         "candy_a",
         "crystal_b",
         "meadow_a",
-        "storm_eb"
+        "storm_c"
       ],
       "voxelSize": 1.0,
       "voxels": [
@@ -157615,7 +160466,7 @@
         "candy_a": null,
         "crystal_b": null,
         "meadow_a": null,
-        "storm_eb": null
+        "storm_c": null
       },
       "variants": [
         "meadow",
@@ -157625,7 +160476,7 @@
         "candy_a",
         "crystal_b",
         "meadow_a",
-        "storm_eb"
+        "storm_c"
       ],
       "voxelSize": 1.0,
       "voxels": [
@@ -157700,7 +160551,7 @@
         "crystal_b": null,
         "hub": "136451124977460",
         "meadow_a": null,
-        "storm_eb": null
+        "storm_c": null
       },
       "variants": [
         "meadow",
@@ -157711,7 +160562,7 @@
         "crystal_b",
         "hub",
         "meadow_a",
-        "storm_eb"
+        "storm_c"
       ],
       "voxelSize": 1.0,
       "voxels": [
@@ -157785,7 +160636,7 @@
         "candy_a": null,
         "crystal_b": null,
         "meadow_a": null,
-        "storm_eb": null
+        "storm_c": null
       },
       "variants": [
         "meadow",
@@ -157795,7 +160646,7 @@
         "candy_a",
         "crystal_b",
         "meadow_a",
-        "storm_eb"
+        "storm_c"
       ],
       "voxelSize": 1.0,
       "voxels": [
@@ -158330,6 +161181,7 @@
         "meadow_c": null,
         "meadow_db": null,
         "storm_a": null,
+        "storm_ab": null,
         "storm_bb": null,
         "storm_c": null
       },
@@ -158348,6 +161200,7 @@
         "meadow_c",
         "meadow_db",
         "storm_a",
+        "storm_ab",
         "storm_bb",
         "storm_c"
       ],
@@ -158414,9 +161267,10 @@
             "meadow_ab": "#5FBDEB",
             "meadow_c": "#5FBDEB",
             "meadow_db": "#5FBDEB",
-            "storm_a": "#3A9AB8",
-            "storm_bb": "#3A9AB8",
-            "storm_c": "#3A9AB8"
+            "storm_a": "#2F6A82",
+            "storm_ab": "#2F6A82",
+            "storm_bb": "#2F6A82",
+            "storm_c": "#2F6A82"
           },
           "size": [
             12.0,
@@ -158742,7 +161596,6 @@
         "meadow_ab": null,
         "meadow_c": null,
         "storm_a": null,
-        "storm_bb": null,
         "storm_c": null
       },
       "variants": [
@@ -158756,7 +161609,6 @@
         "meadow_ab",
         "meadow_c",
         "storm_a",
-        "storm_bb",
         "storm_c"
       ],
       "voxelSize": 0.5,
@@ -158818,9 +161670,8 @@
             "candy_cb": "#6B3B26",
             "meadow_ab": "#5FBDEB",
             "meadow_c": "#5FBDEB",
-            "storm_a": "#3A9AB8",
-            "storm_bb": "#3A9AB8",
-            "storm_c": "#3A9AB8"
+            "storm_a": "#2F6A82",
+            "storm_c": "#2F6A82"
           },
           "size": [
             16.0,

@@ -23,7 +23,8 @@
     "candy_a",
     "crystal_a",
     "storm_a",
-    "hub"
+    "hub",
+    "storm_cb"
   ],
   "voxelSize": 0.5,
   "voxels": [
@@ -113,7 +114,8 @@
         "candy_a": "#8FF0D0",
         "crystal_a": "#9AD8FF",
         "storm_a": "#3FE0D0",
-        "hub": "#FFE9A0"
+        "hub": "#FFE9A0",
+        "storm_cb": "#3FE0D0"
       }
     }
   ],
@@ -151,8 +153,9 @@
     "meadow_a": "e87fb83693ce2fa5",
     "candy_a": "ca89a0c34641c7df",
     "crystal_a": "98ff1802de82e4d0",
-    "storm_a": "ab7aec2411a81b59",
-    "hub": "61f49f24587b9dfe"
+    "storm_a": "757ffe9834d458a7",
+    "hub": "61f49f24587b9dfe",
+    "storm_cb": "b12a45aadea79664"
   },
   "spec": {},
   "sockets": null,
@@ -162,12 +165,13 @@
     "texture:candy_a": "assets/kit/textures/D_Campfire_A__candy_a.png",
     "texture:crystal_a": "assets/kit/textures/D_Campfire_A__crystal_a.png",
     "texture:storm_a": "assets/kit/textures/D_Campfire_A__storm_a.png",
-    "texture:hub": "assets/kit/textures/D_Campfire_A__hub.png"
+    "texture:hub": "assets/kit/textures/D_Campfire_A__hub.png",
+    "texture:storm_cb": "assets/kit/textures/D_Campfire_A__storm_cb.png"
   },
   "timings": {
     "build": 0.001,
     "mesh": 0.006,
-    "bake": 0.064,
+    "bake": 0.072,
     "render": 0.0
   },
   "roblox": {

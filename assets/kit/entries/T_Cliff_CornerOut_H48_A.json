@@ -30,7 +30,8 @@
     "meadow_a",
     "meadow_c",
     "storm_a",
-    "storm_eb"
+    "storm_bb",
+    "storm_c"
   ],
   "voxelSize": 1.0,
   "voxels": [
@@ -177,8 +178,9 @@
     "crystal_bb": "5545fbb87aef667d",
     "meadow_a": "da378ef16cf749fa",
     "meadow_c": "09bab4ce151d1bde",
-    "storm_a": "98fc2b33b1c7611e",
-    "storm_eb": "38aaf9d37b8ba7ae"
+    "storm_a": "6cc0738f1bb7a1a3",
+    "storm_bb": "7fb134423ea67531",
+    "storm_c": "58803a46273a63aa"
   },
   "spec": {},
   "sockets": null,
@@ -196,12 +198,13 @@
     "texture:meadow_a": "assets/kit/textures/T_Cliff_CornerOut_H48_A__meadow_a.png",
     "texture:meadow_c": "assets/kit/textures/T_Cliff_CornerOut_H48_A__meadow_c.png",
     "texture:storm_a": "assets/kit/textures/T_Cliff_CornerOut_H48_A__storm_a.png",
-    "texture:storm_eb": "assets/kit/textures/T_Cliff_CornerOut_H48_A__storm_eb.png"
+    "texture:storm_bb": "assets/kit/textures/T_Cliff_CornerOut_H48_A__storm_bb.png",
+    "texture:storm_c": "assets/kit/textures/T_Cliff_CornerOut_H48_A__storm_c.png"
   },
   "timings": {
     "build": 0.002,
     "mesh": 0.002,
-    "bake": 0.104,
+    "bake": 0.065,
     "render": 0.0
   }
 }

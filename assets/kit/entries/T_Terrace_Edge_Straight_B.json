@@ -32,7 +32,17 @@
     "crystal_e",
     "meadow_a",
     "meadow_ab",
-    "meadow_d"
+    "meadow_d",
+    "storm_a",
+    "storm_ab",
+    "storm_b",
+    "storm_bb",
+    "storm_c",
+    "storm_cb",
+    "storm_d",
+    "storm_db",
+    "storm_e",
+    "storm_eb"
   ],
   "voxelSize": 0.5,
   "voxels": [
@@ -220,7 +230,17 @@
     "crystal_e": "9b340f8cb028d4d2",
     "meadow_a": "775cf4e84b384ef5",
     "meadow_ab": "0725d20024f40568",
-    "meadow_d": "3b8b2a85efdd60bc"
+    "meadow_d": "3b8b2a85efdd60bc",
+    "storm_a": "b3ffe95a7ee2b938",
+    "storm_ab": "e769d5632914113a",
+    "storm_b": "a64adfba139df9e4",
+    "storm_bb": "a9a2159d1b5e4d27",
+    "storm_c": "9862b2763901f7f2",
+    "storm_cb": "6df6dedb55959ec8",
+    "storm_d": "2c5ff29bfd2cd44e",
+    "storm_db": "9fbaf5726d857678",
+    "storm_e": "80cc3b9e4c08164c",
+    "storm_eb": "2cb273c896904230"
   },
   "spec": {},
   "sockets": null,
@@ -240,13 +260,23 @@
     "texture:crystal_e": "assets/kit/textures/T_Terrace_Edge_Straight_B__crystal_e.png",
     "texture:meadow_a": "assets/kit/textures/T_Terrace_Edge_Straight_B__meadow_a.png",
     "texture:meadow_ab": "assets/kit/textures/T_Terrace_Edge_Straight_B__meadow_ab.png",
-    "texture:meadow_d": "assets/kit/textures/T_Terrace_Edge_Straight_B__meadow_d.png"
+    "texture:meadow_d": "assets/kit/textures/T_Terrace_Edge_Straight_B__meadow_d.png",
+    "texture:storm_a": "assets/kit/textures/T_Terrace_Edge_Straight_B__storm_a.png",
+    "texture:storm_ab": "assets/kit/textures/T_Terrace_Edge_Straight_B__storm_ab.png",
+    "texture:storm_b": "assets/kit/textures/T_Terrace_Edge_Straight_B__storm_b.png",
+    "texture:storm_bb": "assets/kit/textures/T_Terrace_Edge_Straight_B__storm_bb.png",
+    "texture:storm_c": "assets/kit/textures/T_Terrace_Edge_Straight_B__storm_c.png",
+    "texture:storm_cb": "assets/kit/textures/T_Terrace_Edge_Straight_B__storm_cb.png",
+    "texture:storm_d": "assets/kit/textures/T_Terrace_Edge_Straight_B__storm_d.png",
+    "texture:storm_db": "assets/kit/textures/T_Terrace_Edge_Straight_B__storm_db.png",
+    "texture:storm_e": "assets/kit/textures/T_Terrace_Edge_Straight_B__storm_e.png",
+    "texture:storm_eb": "assets/kit/textures/T_Terrace_Edge_Straight_B__storm_eb.png"
   },
   "timings": {
     "build": 0.002,
     "mesh": 0.002,
-    "bake": 0.049,
-    "render": 0.061
+    "bake": 0.152,
+    "render": 0.208
   },
   "roblox": {
     "model": null,

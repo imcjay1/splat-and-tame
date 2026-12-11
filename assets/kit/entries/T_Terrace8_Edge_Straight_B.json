@@ -49,7 +49,16 @@
     "meadow_cb",
     "meadow_d",
     "meadow_db",
-    "meadow_e"
+    "meadow_e",
+    "storm_a",
+    "storm_ab",
+    "storm_b",
+    "storm_bb",
+    "storm_c",
+    "storm_cb",
+    "storm_d",
+    "storm_db",
+    "storm_e"
   ],
   "voxelSize": 1.0,
   "voxels": [
@@ -169,7 +178,16 @@
     "meadow_cb": "6afebd392290346a",
     "meadow_d": "28d799ab19f6fd02",
     "meadow_db": "480c2f879a950c47",
-    "meadow_e": "9773465d1889ddcd"
+    "meadow_e": "9773465d1889ddcd",
+    "storm_a": "859a7d65d4acd598",
+    "storm_ab": "c14e4cd9a6820d63",
+    "storm_b": "50c9fba8ff5f51f1",
+    "storm_bb": "a8d7821f7d45410e",
+    "storm_c": "227cfa6ffc07d026",
+    "storm_cb": "1528dd46076aae11",
+    "storm_d": "89506f4b113e29ff",
+    "storm_db": "b16d8f2456c43bcb",
+    "storm_e": "7756fdc0627a137f"
   },
   "spec": {},
   "sockets": null,
@@ -205,12 +223,21 @@
     "texture:meadow_cb": "assets/kit/textures/T_Terrace8_Edge_Straight_B__meadow_cb.png",
     "texture:meadow_d": "assets/kit/textures/T_Terrace8_Edge_Straight_B__meadow_d.png",
     "texture:meadow_db": "assets/kit/textures/T_Terrace8_Edge_Straight_B__meadow_db.png",
-    "texture:meadow_e": "assets/kit/textures/T_Terrace8_Edge_Straight_B__meadow_e.png"
+    "texture:meadow_e": "assets/kit/textures/T_Terrace8_Edge_Straight_B__meadow_e.png",
+    "texture:storm_a": "assets/kit/textures/T_Terrace8_Edge_Straight_B__storm_a.png",
+    "texture:storm_ab": "assets/kit/textures/T_Terrace8_Edge_Straight_B__storm_ab.png",
+    "texture:storm_b": "assets/kit/textures/T_Terrace8_Edge_Straight_B__storm_b.png",
+    "texture:storm_bb": "assets/kit/textures/T_Terrace8_Edge_Straight_B__storm_bb.png",
+    "texture:storm_c": "assets/kit/textures/T_Terrace8_Edge_Straight_B__storm_c.png",
+    "texture:storm_cb": "assets/kit/textures/T_Terrace8_Edge_Straight_B__storm_cb.png",
+    "texture:storm_d": "assets/kit/textures/T_Terrace8_Edge_Straight_B__storm_d.png",
+    "texture:storm_db": "assets/kit/textures/T_Terrace8_Edge_Straight_B__storm_db.png",
+    "texture:storm_e": "assets/kit/textures/T_Terrace8_Edge_Straight_B__storm_e.png"
   },
   "timings": {
     "build": 0.002,
     "mesh": 0.001,
-    "bake": 0.139,
+    "bake": 0.228,
     "render": 0.0
   }
 }

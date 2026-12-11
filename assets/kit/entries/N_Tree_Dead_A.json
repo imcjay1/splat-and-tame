@@ -21,8 +21,10 @@
     "meadow_d",
     "candy",
     "storm",
-    "storm_db",
-    "storm_eb"
+    "storm_a",
+    "storm_ab",
+    "storm_c",
+    "storm_e"
   ],
   "voxelSize": 0.5,
   "voxels": [
@@ -166,8 +168,10 @@
     "meadow_d": "a2513296baea514a",
     "candy": "4175d6932d5cc66e",
     "storm": "b71a9277fad10792",
-    "storm_db": "a624fcadd4fb789a",
-    "storm_eb": "a624fcadd4fb789a"
+    "storm_a": "20f624849a3f0dae",
+    "storm_ab": "20f624849a3f0dae",
+    "storm_c": "20f624849a3f0dae",
+    "storm_e": "20f624849a3f0dae"
   },
   "spec": {},
   "sockets": null,
@@ -177,13 +181,15 @@
     "texture:meadow_d": "assets/kit/textures/N_Tree_Dead_A__meadow_d.png",
     "texture:candy": "assets/kit/textures/N_Tree_Dead_A__candy.png",
     "texture:storm": "assets/kit/textures/N_Tree_Dead_A__storm.png",
-    "texture:storm_db": "assets/kit/textures/N_Tree_Dead_A__storm_db.png",
-    "texture:storm_eb": "assets/kit/textures/N_Tree_Dead_A__storm_eb.png"
+    "texture:storm_a": "assets/kit/textures/N_Tree_Dead_A__storm_a.png",
+    "texture:storm_ab": "assets/kit/textures/N_Tree_Dead_A__storm_ab.png",
+    "texture:storm_c": "assets/kit/textures/N_Tree_Dead_A__storm_c.png",
+    "texture:storm_e": "assets/kit/textures/N_Tree_Dead_A__storm_e.png"
   },
   "timings": {
     "build": 0.003,
-    "mesh": 0.015,
-    "bake": 0.225,
+    "mesh": 0.007,
+    "bake": 0.147,
     "render": 0.0
   },
   "roblox": {

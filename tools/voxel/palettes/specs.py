@@ -44,11 +44,10 @@ ISLAND_DEFAULTS = {
                     metal="#8FA1B8", gold="#EBCB78", ice="#8CCBF5", glass="#6FCFEF", leaf_alt="#C4B2F0",
                     cloud="#F4F8FF", cloud_grey="#C0CCE0", cloud_dark="#8C9CC0", scorch="#4A4652"),
     # Thunderhead: cloud roles, cool slate ramps, yellow accent (always accent, so defs can rely on it), lit amber windows
-    "storm": dict(COMMON, wood="#7A6656", bark="#4F433A", roof="#3C4A5C", cloth="#FFE14D", cloth2="#3FE0D0",
-                  glow="#3FE0D0", water="#3A9AB8", stone="#7D8B9C", window="#F2C84B", trim="#C9D2DC",
-                  metal="#6F7C90", gold="#D9B038", snow="#E8EEF8", ice="#A9C4DE", glass="#6EB4D8",
-                  cloud="#E6ECF5", cloud_grey="#9CA8BA", cloud_dark="#5A667E", scorch="#34303A"),
-}
+    "storm": dict(COMMON, wood="#8A7464", bark="#57493F", roof="#4A5870", cloth="#FFE14D", cloth2="#3FE0D0",
+                  glow="#3FE0D0", water="#2F6A82", stone="#9AA7B8", window="#F2C84B", trim="#D6DEE8",
+                  metal="#8592A6", gold="#E2B840", snow="#EEF3FA", ice="#B4CDE6", glass="#78BCDE",
+                  cloud="#E9EEF6", cloud_grey="#A8B3C4", cloud_dark="#66728A", scorch="#3E3C44"),}
 
 # Explicit ramps that must not be derived (the derived shade of a lilac or a yellow turns hot purple or green-brown)
 ISLAND_RAMPS = {
@@ -145,26 +144,28 @@ AREAS = {
  ],
  # Thunderhead (draft): dark lawns (slate creatures), tinted per area
  "storm": [
-  dict(key="a", roof="#3C4A5C", name="Squall", stages="1-4", grass=L(46, 16, 255), soil=L(31, 15, 273), rock="#333F52", leaf=L(64, 34, 175), path="#8C9AAE",
+  # Brightened 11 Dec 2026 (Cameron approved lighter storm creatures): grounds stay at L* 47.5 (the storm band top is set by
+  # Stormmane at 63, which needs a 15 gap), slate rock lifted from L* 22-27 to 40 so walls read as slate, not black; dark water and foam.
+  dict(key="a", roof="#4A5870", name="Squall", stages="1-4", grass=L(47.5, 22, 250), soil=L(38.5, 14, 262), rock=L(40, 12, 255), leaf=L(72, 36, 175), path=L(73, 10, 255),
        accent="#FFE14D", accent2="#3FE0D0",
-       b=(-4, -0.02),
-       light=dict(clock=0.0, density=0.0, sat=0.0, sky_top="#56627E", sky_horizon="#9AA8C0")),
-  dict(key="b", roof="#4A4A34", name="Rod Fields", stages="5-8", grass=L(46, 28, 115), soil=L(31, 13, 116), rock="#3C4234", leaf=L(62, 50, 112), path="#B5B79A",
+       b=(-4, 0.0),
+       light=dict(clock=0.0, density=0.0, sat=0.0, sky_top="#647292", sky_horizon="#A8B6CC")),
+  dict(key="b", roof="#58583E", name="Rod Fields", stages="5-8", grass=L(47.5, 32, 112), soil=L(38.5, 14, 110), rock=L(40, 6, 140), leaf=L(70, 50, 112), path=L(73, 16, 105),
        accent="#FFE14D", accent2="#3FE0D0",
-       b=(4, -0.02),
-       light=dict(clock=-0.4, density=0.02, sat=0.0, sky_top="#5C6470", sky_horizon="#A8AC96")),
-  dict(key="c", roof="#2F4A4A", name="Static Marsh", stages="9-12", grass=L(46, 24, 200), soil=L(31, 13, 246), rock="#2F4250", leaf=L(68, 48, 172), path="#7E9CA0",
+       b=(4, 0.0),
+       light=dict(clock=-0.4, density=0.02, sat=0.0, sky_top="#6A727E", sky_horizon="#B4B8A2")),
+  dict(key="c", roof="#3A5858", name="Static Marsh", stages="9-12", grass=L(47.5, 18, 195), soil=L(36, 14, 230), rock=L(40, 12, 225), leaf=L(74, 46, 172), path=L(72, 12, 200),
        accent="#FFE14D", accent2="#3FE0D0",
-       b=(4, -0.02),
-       light=dict(clock=0.2, density=0.05, sat=0.03, sky_top="#46606A", sky_horizon="#8FAAB4")),
-  dict(key="d", roof="#3F4A66", name="Downpour", stages="13-16", grass=L(45, 16, 268), soil=L(31, 14, 277), rock="#313A4C", leaf=L(62, 22, 215), path="#8A93A8",
+       b=(4, 0.0),
+       light=dict(clock=0.2, density=0.05, sat=0.03, sky_top="#527078", sky_horizon="#9CB8C0")),
+  dict(key="d", roof="#4A5674", name="Downpour", stages="13-16", grass=L(47.5, 20, 265), soil=L(37, 15, 272), rock=L(39, 12, 262), leaf=L(70, 24, 215), path=L(72, 10, 262),
        accent="#FFE14D", accent2="#3FE0D0",
-       b=(4, -0.02),
-       light=dict(clock=-0.8, density=0.08, sat=-0.04, sky_top="#454F68", sky_horizon="#858FA8")),
-  dict(key="e", roof="#4A3F5E", name="Thunder Anvil", stages="17-20", grass=L(47, 16, 300), soil=L(31, 19, 295), rock="#2C3649", leaf=L(64, 34, 175), path="#A7B3C6",
+       b=(4, 0.0),
+       light=dict(clock=-0.8, density=0.08, sat=-0.04, sky_top="#525D78", sky_horizon="#939DB4")),
+  dict(key="e", roof="#584C6C", name="Thunder Anvil", stages="17-20", grass=L(47.5, 20, 298), soil=L(38.5, 18, 295), rock=L(40, 12, 280), leaf=L(72, 34, 175), path=L(73, 10, 262),
        accent="#FFE14D", accent2="#3FE0D0",
-       b=(-4, -0.02),
-       light=dict(clock=0.8, density=0.0, sat=0.04, sky_top="#5E6C8C", sky_horizon="#B2BFD6")),
+       b=(-4, 0.0),
+       light=dict(clock=0.8, density=0.0, sat=0.04, sky_top="#6C7A9A", sky_horizon="#BEC9DE")),
  ],
 }
 

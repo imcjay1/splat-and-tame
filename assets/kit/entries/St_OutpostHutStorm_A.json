@@ -174,18 +174,18 @@
   "collisionMode": "kit",
   "collisionLimit": 12,
   "geometryHash": "2d50818e5ba941e9",
-  "glbHash": "0dcd7ad5a1d526a5",
+  "glbHash": "b4a5c518ee964777",
   "textureHash": {
-    "storm_a": "ae1c619160a88439",
-    "storm_ab": "ae1c619160a88439",
-    "storm_b": "3964dfc37bb84b0a",
-    "storm_bb": "3964dfc37bb84b0a",
-    "storm_c": "2234e6cc82e1f54e",
-    "storm_cb": "2234e6cc82e1f54e",
-    "storm_d": "fccca15362f8005a",
-    "storm_db": "fccca15362f8005a",
-    "storm_e": "fc527dc454ee3f18",
-    "storm_eb": "fc527dc454ee3f18"
+    "storm_a": "923cf615370746b9",
+    "storm_ab": "923cf615370746b9",
+    "storm_b": "fc9eac5d414dd4d7",
+    "storm_bb": "fc9eac5d414dd4d7",
+    "storm_c": "66863c3da238db66",
+    "storm_cb": "66863c3da238db66",
+    "storm_d": "b7eb2daf2454fbf7",
+    "storm_db": "b7eb2daf2454fbf7",
+    "storm_e": "b639bd5c8bd5c715",
+    "storm_eb": "b639bd5c8bd5c715"
   },
   "spec": {},
   "sockets": {
@@ -210,9 +210,9 @@
     "texture:storm_eb": "assets/kit/textures/St_OutpostHutStorm_A__storm_eb.png"
   },
   "timings": {
-    "build": 0.006,
-    "mesh": 0.01,
-    "bake": 0.275,
+    "build": 0.001,
+    "mesh": 0.005,
+    "bake": 0.105,
     "render": 0.0
   }
 }

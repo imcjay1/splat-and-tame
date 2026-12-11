@@ -15,7 +15,7 @@
  "solid": false,
  "island": "Storm",
  "palettes": [
-  "storm_eb"
+  "storm_c"
  ],
  "voxelSize": 1.0,
  "voxels": [
@@ -41,7 +41,7 @@
  ],
  "groundY": null,
  "closedSides": [],
- "tris": 3914,
+ "tris": 4108,
  "budget": 6000,
  "overBudget": false,
  "voxelCount": 0,
@@ -57,7 +57,7 @@
    "name": "FarLod_Storm",
    "material": "SmoothPlastic",
    "textured": true,
-   "tris": 3914,
+   "tris": 4108,
    "transparency": 0,
    "role": null,
    "size": [
@@ -86,11 +86,11 @@
  "sockets": null,
  "files": {
   "glb": "assets/kit/meshes/FarLod_Storm.glb",
-  "texture:storm_eb": "assets/kit/textures/FarLod_Storm__storm_eb.png"
+  "texture:storm_c": "assets/kit/textures/FarLod_Storm__storm_c.png"
  },
- "glbHash": "4b4f3fb02a47e5b1",
- "geometryHash": "8b1102db94813f63",
+ "glbHash": "8b94b1a46649179d",
+ "geometryHash": "305db78017edd4d2",
  "textureHash": {
-  "storm_eb": "87de65b4f4a7c00c"
+  "storm_c": "d74ab396208d1e06"
  }
 }

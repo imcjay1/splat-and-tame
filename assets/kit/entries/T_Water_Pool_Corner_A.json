@@ -32,6 +32,7 @@
     "meadow_c",
     "meadow_db",
     "storm_a",
+    "storm_ab",
     "storm_bb",
     "storm_c"
   ],
@@ -133,9 +134,10 @@
         "meadow_ab": "#5FBDEB",
         "meadow_c": "#5FBDEB",
         "meadow_db": "#5FBDEB",
-        "storm_a": "#3A9AB8",
-        "storm_bb": "#3A9AB8",
-        "storm_c": "#3A9AB8"
+        "storm_a": "#2F6A82",
+        "storm_ab": "#2F6A82",
+        "storm_bb": "#2F6A82",
+        "storm_c": "#2F6A82"
       }
     }
   ],
@@ -243,9 +245,10 @@
     "meadow_ab": "3b9b23a61bced1cf",
     "meadow_c": "f78c355942d8033f",
     "meadow_db": "dd366c2a899b3c4d",
-    "storm_a": "babfa0b1db71cacd",
-    "storm_bb": "ae35e7094b3ae4df",
-    "storm_c": "17832e682e2b336d"
+    "storm_a": "4ae95ad248b40f58",
+    "storm_ab": "f268a84d8c593e23",
+    "storm_bb": "ee8a1fe586668b24",
+    "storm_c": "9aa7f9414e2b30b1"
   },
   "spec": {},
   "sockets": null,
@@ -265,13 +268,14 @@
     "texture:meadow_c": "assets/kit/textures/T_Water_Pool_Corner_A__meadow_c.png",
     "texture:meadow_db": "assets/kit/textures/T_Water_Pool_Corner_A__meadow_db.png",
     "texture:storm_a": "assets/kit/textures/T_Water_Pool_Corner_A__storm_a.png",
+    "texture:storm_ab": "assets/kit/textures/T_Water_Pool_Corner_A__storm_ab.png",
     "texture:storm_bb": "assets/kit/textures/T_Water_Pool_Corner_A__storm_bb.png",
     "texture:storm_c": "assets/kit/textures/T_Water_Pool_Corner_A__storm_c.png"
   },
   "timings": {
     "build": 0.002,
-    "mesh": 0.005,
-    "bake": 0.116,
+    "mesh": 0.009,
+    "bake": 0.262,
     "render": 0.0
   },
   "roblox": {

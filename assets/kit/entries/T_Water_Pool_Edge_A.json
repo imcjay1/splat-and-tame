@@ -28,7 +28,6 @@
     "meadow_ab",
     "meadow_c",
     "storm_a",
-    "storm_bb",
     "storm_c"
   ],
   "voxelSize": 0.5,
@@ -125,9 +124,8 @@
         "candy_cb": "#6B3B26",
         "meadow_ab": "#5FBDEB",
         "meadow_c": "#5FBDEB",
-        "storm_a": "#3A9AB8",
-        "storm_bb": "#3A9AB8",
-        "storm_c": "#3A9AB8"
+        "storm_a": "#2F6A82",
+        "storm_c": "#2F6A82"
       }
     }
   ],
@@ -171,9 +169,8 @@
     "candy_cb": "a199cb909f15c4d6",
     "meadow_ab": "353831141864fddb",
     "meadow_c": "16102dd86f5cb85f",
-    "storm_a": "0f621db456a8cce1",
-    "storm_bb": "64912b5d3dd5de33",
-    "storm_c": "337a9bed7fd270ef"
+    "storm_a": "628ae24cc21aad0a",
+    "storm_c": "79b84a14c02b0fa7"
   },
   "spec": {},
   "sockets": null,
@@ -189,14 +186,13 @@
     "texture:meadow_ab": "assets/kit/textures/T_Water_Pool_Edge_A__meadow_ab.png",
     "texture:meadow_c": "assets/kit/textures/T_Water_Pool_Edge_A__meadow_c.png",
     "texture:storm_a": "assets/kit/textures/T_Water_Pool_Edge_A__storm_a.png",
-    "texture:storm_bb": "assets/kit/textures/T_Water_Pool_Edge_A__storm_bb.png",
     "texture:storm_c": "assets/kit/textures/T_Water_Pool_Edge_A__storm_c.png"
   },
   "timings": {
     "build": 0.002,
-    "mesh": 0.005,
-    "bake": 0.044,
-    "render": 0.06
+    "mesh": 0.009,
+    "bake": 0.092,
+    "render": 0.083
   },
   "roblox": {
     "model": null,

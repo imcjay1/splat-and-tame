@@ -23,7 +23,8 @@
     "crystal_a",
     "storm_a",
     "hub",
-    "meadow_db"
+    "meadow_db",
+    "storm_b"
   ],
   "voxelSize": 0.5,
   "voxels": [
@@ -175,8 +176,8 @@
   },
   "timings": {
     "build": 0.001,
-    "mesh": 0.002,
-    "bake": 0.0,
+    "mesh": 0.003,
+    "bake": 0.069,
     "render": 0.0
   },
   "roblox": {

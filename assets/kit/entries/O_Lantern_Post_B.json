@@ -23,7 +23,6 @@
     "crystal",
     "storm",
     "storm_bb",
-    "storm_c",
     "storm_cb"
   ],
   "voxelSize": 0.5,
@@ -109,7 +108,6 @@
         "crystal": "#9AD8FF",
         "storm": "#3FE0D0",
         "storm_bb": "#3FE0D0",
-        "storm_c": "#3FE0D0",
         "storm_cb": "#3FE0D0"
       }
     }
@@ -201,7 +199,7 @@
   "timings": {
     "build": 0.001,
     "mesh": 0.002,
-    "bake": 0.0,
+    "bake": 0.062,
     "render": 0.0
   },
   "roblox": {
