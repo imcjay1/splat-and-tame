@@ -12,10 +12,15 @@
   "island": "candy",
   "palettes": [
     "candy_a",
+    "candy_ab",
     "candy_b",
+    "candy_bb",
     "candy_c",
+    "candy_cb",
     "candy_d",
-    "candy_e"
+    "candy_db",
+    "candy_e",
+    "candy_eb"
   ],
   "voxelSize": 0.5,
   "voxels": [
@@ -71,30 +76,45 @@
   ],
   "geometryHash": "399bc444e6cc7fe8",
   "textureHash": {
-    "candy_a": "a66de8ed6953f247",
-    "candy_b": "351a023c7ed50d0d",
-    "candy_c": "523c539699421de4",
-    "candy_d": "3415c015d1dde44c",
-    "candy_e": "3ad3a7e2f6d283f6"
+    "candy_a": "73d08333157954ad",
+    "candy_ab": "6747a5a2be3bf583",
+    "candy_b": "43ee34ce7e555e2d",
+    "candy_bb": "6bc6ca4275d72455",
+    "candy_c": "5ba08a2cb0aabb1e",
+    "candy_cb": "88a09928bc7e5945",
+    "candy_d": "46a61f0e9ed17330",
+    "candy_db": "e384c9c77d53f678",
+    "candy_e": "06b723374167bf12",
+    "candy_eb": "b81c2259be5be02a"
   },
   "files": {
     "glb": "assets/kit/meshes/C_CupcakeHouse_Treat_C.glb",
     "texture:candy_a": "assets/kit/textures/C_CupcakeHouse_Treat_C__candy_a.png",
     "preview:candy_a": "assets/kit/previews/C_CupcakeHouse_Treat_C__candy_a.png",
+    "texture:candy_ab": "assets/kit/textures/C_CupcakeHouse_Treat_C__candy_ab.png",
+    "preview:candy_ab": "assets/kit/previews/C_CupcakeHouse_Treat_C__candy_ab.png",
     "texture:candy_b": "assets/kit/textures/C_CupcakeHouse_Treat_C__candy_b.png",
     "preview:candy_b": "assets/kit/previews/C_CupcakeHouse_Treat_C__candy_b.png",
+    "texture:candy_bb": "assets/kit/textures/C_CupcakeHouse_Treat_C__candy_bb.png",
+    "preview:candy_bb": "assets/kit/previews/C_CupcakeHouse_Treat_C__candy_bb.png",
     "texture:candy_c": "assets/kit/textures/C_CupcakeHouse_Treat_C__candy_c.png",
     "preview:candy_c": "assets/kit/previews/C_CupcakeHouse_Treat_C__candy_c.png",
+    "texture:candy_cb": "assets/kit/textures/C_CupcakeHouse_Treat_C__candy_cb.png",
+    "preview:candy_cb": "assets/kit/previews/C_CupcakeHouse_Treat_C__candy_cb.png",
     "texture:candy_d": "assets/kit/textures/C_CupcakeHouse_Treat_C__candy_d.png",
     "preview:candy_d": "assets/kit/previews/C_CupcakeHouse_Treat_C__candy_d.png",
+    "texture:candy_db": "assets/kit/textures/C_CupcakeHouse_Treat_C__candy_db.png",
+    "preview:candy_db": "assets/kit/previews/C_CupcakeHouse_Treat_C__candy_db.png",
     "texture:candy_e": "assets/kit/textures/C_CupcakeHouse_Treat_C__candy_e.png",
-    "preview:candy_e": "assets/kit/previews/C_CupcakeHouse_Treat_C__candy_e.png"
+    "preview:candy_e": "assets/kit/previews/C_CupcakeHouse_Treat_C__candy_e.png",
+    "texture:candy_eb": "assets/kit/textures/C_CupcakeHouse_Treat_C__candy_eb.png",
+    "preview:candy_eb": "assets/kit/previews/C_CupcakeHouse_Treat_C__candy_eb.png"
   },
   "timings": {
-    "build": 0.012,
-    "mesh": 0.003,
-    "bake": 1.043,
-    "render": 4.682
+    "build": 0.02,
+    "mesh": 0.019,
+    "bake": 1.876,
+    "render": 9.951
   },
   "roblox": {
     "model": null,

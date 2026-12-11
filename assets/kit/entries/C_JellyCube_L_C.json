@@ -11,10 +11,15 @@
   "island": "candy",
   "palettes": [
     "candy_a",
+    "candy_ab",
     "candy_b",
+    "candy_bb",
     "candy_c",
+    "candy_cb",
     "candy_d",
-    "candy_e"
+    "candy_db",
+    "candy_e",
+    "candy_eb"
   ],
   "voxelSize": 0.5,
   "voxels": [
@@ -39,10 +44,10 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 408,
+  "tris": 874,
   "budget": 2000,
   "overBudget": false,
-  "voxelCount": 7176,
+  "voxelCount": 7080,
   "atlas": {
     "width": 256,
     "height": 256,
@@ -53,7 +58,7 @@
       "name": "C_JellyCube_L_C",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 236,
+      "tris": 224,
       "size": [
         11.0,
         12.0,
@@ -68,10 +73,39 @@
       "colour": null
     },
     {
-      "name": "C_JellyCube_L_C_Water",
+      "name": "C_JellyCube_L_C_JellyBlue",
       "material": "Glass",
       "textured": false,
-      "tris": 172,
+      "tris": 216,
+      "size": [
+        10.0,
+        7.5,
+        10.0
+      ],
+      "centre": [
+        0.0,
+        4.75,
+        0.0
+      ],
+      "transparency": 0.25,
+      "colour": {
+        "candy_a": "#62AEF5",
+        "candy_ab": "#62AEF5",
+        "candy_b": "#62AEF5",
+        "candy_bb": "#62AEF5",
+        "candy_c": "#62AEF5",
+        "candy_cb": "#62AEF5",
+        "candy_d": "#62AEF5",
+        "candy_db": "#62AEF5",
+        "candy_e": "#62AEF5",
+        "candy_eb": "#62AEF5"
+      }
+    },
+    {
+      "name": "C_JellyCube_L_C_JellyBlueLight",
+      "material": "Glass",
+      "textured": false,
+      "tris": 434,
       "size": [
         10.0,
         8.0,
@@ -82,42 +116,62 @@
         5.0,
         0.0
       ],
-      "transparency": 0.35,
+      "transparency": 0.25,
       "colour": {
-        "candy_a": "#7FD6F2",
-        "candy_b": "#7FD6F2",
-        "candy_c": "#7FD6F2",
-        "candy_d": "#7FD6F2",
-        "candy_e": "#7FD6F2"
+        "candy_a": "#B4D8F8",
+        "candy_ab": "#B4D8F8",
+        "candy_b": "#B4D8F8",
+        "candy_bb": "#B4D8F8",
+        "candy_c": "#B4D8F8",
+        "candy_cb": "#B4D8F8",
+        "candy_d": "#B4D8F8",
+        "candy_db": "#B4D8F8",
+        "candy_e": "#B4D8F8",
+        "candy_eb": "#B4D8F8"
       }
     }
   ],
-  "geometryHash": "c2fd1f10015393f2",
+  "geometryHash": "ea39eae5febe5cf5",
   "textureHash": {
-    "candy_a": "5b6473a7c8e98aa8",
-    "candy_b": "5b6473a7c8e98aa8",
-    "candy_c": "5b6473a7c8e98aa8",
-    "candy_d": "5b6473a7c8e98aa8",
-    "candy_e": "5b6473a7c8e98aa8"
+    "candy_a": "a413c178454ad92d",
+    "candy_ab": "a413c178454ad92d",
+    "candy_b": "a413c178454ad92d",
+    "candy_bb": "a413c178454ad92d",
+    "candy_c": "a413c178454ad92d",
+    "candy_cb": "a413c178454ad92d",
+    "candy_d": "a413c178454ad92d",
+    "candy_db": "a413c178454ad92d",
+    "candy_e": "a413c178454ad92d",
+    "candy_eb": "a413c178454ad92d"
   },
   "files": {
     "glb": "assets/kit/meshes/C_JellyCube_L_C.glb",
     "texture:candy_a": "assets/kit/textures/C_JellyCube_L_C__candy_a.png",
     "preview:candy_a": "assets/kit/previews/C_JellyCube_L_C__candy_a.png",
+    "texture:candy_ab": "assets/kit/textures/C_JellyCube_L_C__candy_ab.png",
+    "preview:candy_ab": "assets/kit/previews/C_JellyCube_L_C__candy_ab.png",
     "texture:candy_b": "assets/kit/textures/C_JellyCube_L_C__candy_b.png",
     "preview:candy_b": "assets/kit/previews/C_JellyCube_L_C__candy_b.png",
+    "texture:candy_bb": "assets/kit/textures/C_JellyCube_L_C__candy_bb.png",
+    "preview:candy_bb": "assets/kit/previews/C_JellyCube_L_C__candy_bb.png",
     "texture:candy_c": "assets/kit/textures/C_JellyCube_L_C__candy_c.png",
     "preview:candy_c": "assets/kit/previews/C_JellyCube_L_C__candy_c.png",
+    "texture:candy_cb": "assets/kit/textures/C_JellyCube_L_C__candy_cb.png",
+    "preview:candy_cb": "assets/kit/previews/C_JellyCube_L_C__candy_cb.png",
     "texture:candy_d": "assets/kit/textures/C_JellyCube_L_C__candy_d.png",
     "preview:candy_d": "assets/kit/previews/C_JellyCube_L_C__candy_d.png",
+    "texture:candy_db": "assets/kit/textures/C_JellyCube_L_C__candy_db.png",
+    "preview:candy_db": "assets/kit/previews/C_JellyCube_L_C__candy_db.png",
     "texture:candy_e": "assets/kit/textures/C_JellyCube_L_C__candy_e.png",
-    "preview:candy_e": "assets/kit/previews/C_JellyCube_L_C__candy_e.png"
+    "preview:candy_e": "assets/kit/previews/C_JellyCube_L_C__candy_e.png",
+    "texture:candy_eb": "assets/kit/textures/C_JellyCube_L_C__candy_eb.png",
+    "preview:candy_eb": "assets/kit/previews/C_JellyCube_L_C__candy_eb.png"
   },
   "timings": {
-    "build": 0.003,
-    "mesh": 0.003,
-    "bake": 0.359,
-    "render": 11.818
+    "build": 0.002,
+    "mesh": 0.021,
+    "bake": 0.548,
+    "render": 14.701
   },
   "roblox": {
     "model": null,

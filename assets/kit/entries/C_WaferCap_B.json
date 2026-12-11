@@ -12,10 +12,15 @@
   "island": "candy",
   "palettes": [
     "candy_a",
+    "candy_ab",
     "candy_b",
+    "candy_bb",
     "candy_c",
+    "candy_cb",
     "candy_d",
-    "candy_e"
+    "candy_db",
+    "candy_e",
+    "candy_eb"
   ],
   "voxelSize": 0.5,
   "voxels": [
@@ -74,30 +79,45 @@
   ],
   "geometryHash": "d13a676325a43a12",
   "textureHash": {
-    "candy_a": "f0d1fbce8d136dce",
-    "candy_b": "04888ad3ce025d8c",
-    "candy_c": "f500f9ef805d882f",
-    "candy_d": "1c9cbe50b2e0a757",
-    "candy_e": "6c69d9f829de0a0e"
+    "candy_a": "27f4373f3f19bd0a",
+    "candy_ab": "27f4373f3f19bd0a",
+    "candy_b": "28b863de70386a11",
+    "candy_bb": "28b863de70386a11",
+    "candy_c": "742eba162fa88af4",
+    "candy_cb": "742eba162fa88af4",
+    "candy_d": "ef5b3c8d9797ef66",
+    "candy_db": "ef5b3c8d9797ef66",
+    "candy_e": "742eba162fa88af4",
+    "candy_eb": "742eba162fa88af4"
   },
   "files": {
     "glb": "assets/kit/meshes/C_WaferCap_B.glb",
     "texture:candy_a": "assets/kit/textures/C_WaferCap_B__candy_a.png",
     "preview:candy_a": "assets/kit/previews/C_WaferCap_B__candy_a.png",
+    "texture:candy_ab": "assets/kit/textures/C_WaferCap_B__candy_ab.png",
+    "preview:candy_ab": "assets/kit/previews/C_WaferCap_B__candy_ab.png",
     "texture:candy_b": "assets/kit/textures/C_WaferCap_B__candy_b.png",
     "preview:candy_b": "assets/kit/previews/C_WaferCap_B__candy_b.png",
+    "texture:candy_bb": "assets/kit/textures/C_WaferCap_B__candy_bb.png",
+    "preview:candy_bb": "assets/kit/previews/C_WaferCap_B__candy_bb.png",
     "texture:candy_c": "assets/kit/textures/C_WaferCap_B__candy_c.png",
     "preview:candy_c": "assets/kit/previews/C_WaferCap_B__candy_c.png",
+    "texture:candy_cb": "assets/kit/textures/C_WaferCap_B__candy_cb.png",
+    "preview:candy_cb": "assets/kit/previews/C_WaferCap_B__candy_cb.png",
     "texture:candy_d": "assets/kit/textures/C_WaferCap_B__candy_d.png",
     "preview:candy_d": "assets/kit/previews/C_WaferCap_B__candy_d.png",
+    "texture:candy_db": "assets/kit/textures/C_WaferCap_B__candy_db.png",
+    "preview:candy_db": "assets/kit/previews/C_WaferCap_B__candy_db.png",
     "texture:candy_e": "assets/kit/textures/C_WaferCap_B__candy_e.png",
-    "preview:candy_e": "assets/kit/previews/C_WaferCap_B__candy_e.png"
+    "preview:candy_e": "assets/kit/previews/C_WaferCap_B__candy_e.png",
+    "texture:candy_eb": "assets/kit/textures/C_WaferCap_B__candy_eb.png",
+    "preview:candy_eb": "assets/kit/previews/C_WaferCap_B__candy_eb.png"
   },
   "timings": {
-    "build": 0.002,
+    "build": 0.001,
     "mesh": 0.001,
-    "bake": 0.088,
-    "render": 2.303
+    "bake": 0.183,
+    "render": 4.328
   },
   "roblox": {
     "model": null,

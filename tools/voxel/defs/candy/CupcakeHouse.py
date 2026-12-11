@@ -11,7 +11,7 @@ META = {
     "category": "building",
     "tags": ["candy", "building", "outpost", "solid"],
     "island": "candy",
-    "islands": ["candy_a", "candy_b", "candy_c", "candy_d", "candy_e"],
+    "islands": ISLANDS,
     "size": lambda p, tile: ((30, 40, 30) if p["kind"] == "House" else (20, 28, 20)),
         "variants": {"House_A": {"kind": "House", "look": "A"}, "House_B": {"kind": "House", "look": "B"},
                  "House_C": {"kind": "House", "look": "C"}, "Treat_A": {"kind": "Treat", "look": "A"},
@@ -44,7 +44,7 @@ def build(g, ctx):
     # cherry on top
     ball(g, cx, top + 2, cz, 2.2, "roof.shade")
     g.paint(g.exposed_top() & g.is_("roof.shade"), PINK)
-    g.box(cx, top + 4, cz, cx + 1, top + 6, cz + 1, "bark")
+    g.box(cx, top + 4, cz, cx + 1, top + 6, cz + 1, CHOC)
     if not house:
         return
     # door in the front of the case: carve a recess, hang a chocolate door in a cream frame with a gold knob

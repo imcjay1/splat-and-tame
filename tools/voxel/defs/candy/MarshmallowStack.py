@@ -14,7 +14,7 @@ META = {
     "category": "prop",
     "tags": ["candy", "decor", "solid"],
     "island": "candy",
-    "islands": ["candy_a", "candy_b", "candy_c", "candy_d", "candy_e"],
+    "islands": ISLANDS,
     "size": lambda p, tile: (16, STACKS[p["variant"]]["H"], 16),
     "variants": {"A": {}, "B": {}, "C": {}},
 }
@@ -36,7 +36,7 @@ def build(g, ctx):
     # the top marshmallow: toasted (A, C) or dipped in chocolate with a cream drip (B)
     top = g.exposed_top() & (g.Y >= y - 2)
     if v != "B":
-        g.paint(top, "bark")
+        g.paint(top, CHOC)
         g.paint(top & ((g.X + g.Z) % 2 == 0), CARAMEL)
     else:
         dip = g.solid & (g.Y >= y - 3)
