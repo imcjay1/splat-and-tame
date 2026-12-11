@@ -1,0 +1,107 @@
+{
+  "name": "GrassTile",
+  "def": "tools/voxel/defs/GrassTile.py",
+  "variant": null,
+  "category": "tile",
+  "tags": [
+    "ground",
+    "walkable",
+    "tileable"
+  ],
+  "island": "any",
+  "palettes": [
+    "meadow",
+    "candy",
+    "crystal",
+    "storm",
+    "meadow_autumn"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    32,
+    8,
+    32
+  ],
+  "footprintStuds": [
+    16.0,
+    4.0,
+    16.0
+  ],
+  "meshSizeStuds": [
+    16.0,
+    3.0,
+    16.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -1.5,
+    -0.0
+  ],
+  "groundY": 2.0,
+  "closedSides": [
+    "+x",
+    "-x",
+    "+z",
+    "-z"
+  ],
+  "tris": 260,
+  "budget": 600,
+  "overBudget": false,
+  "voxelCount": 4126,
+  "atlas": {
+    "width": 256,
+    "height": 256,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "GrassTile",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 260,
+      "size": [
+        16.0,
+        3.0,
+        16.0
+      ],
+      "centre": [
+        0.0,
+        1.5,
+        0.0
+      ],
+      "transparency": 0.0,
+      "colour": null
+    }
+  ],
+  "geometryHash": "e6d532fa051a8f00",
+  "textureHash": {
+    "meadow": "b1fa968d452d395c",
+    "candy": "472f3e6e2e2872b9",
+    "crystal": "5ab413f5c13e6402",
+    "storm": "358b3c913a08dfe4",
+    "meadow_autumn": "5005df4ead263eb2"
+  },
+  "files": {
+    "glb": "assets/kit/meshes/GrassTile.glb",
+    "texture:meadow": "assets/kit/textures/GrassTile__meadow.png",
+    "preview:meadow": "assets/kit/previews/GrassTile__meadow.png",
+    "texture:candy": "assets/kit/textures/GrassTile__candy.png",
+    "preview:candy": "assets/kit/previews/GrassTile__candy.png",
+    "texture:crystal": "assets/kit/textures/GrassTile__crystal.png",
+    "preview:crystal": "assets/kit/previews/GrassTile__crystal.png",
+    "texture:storm": "assets/kit/textures/GrassTile__storm.png",
+    "preview:storm": "assets/kit/previews/GrassTile__storm.png",
+    "texture:meadow_autumn": "assets/kit/textures/GrassTile__meadow_autumn.png",
+    "preview:meadow_autumn": "assets/kit/previews/GrassTile__meadow_autumn.png"
+  },
+  "timings": {
+    "build": 0.002,
+    "mesh": 0.002,
+    "bake": 0.055,
+    "render": 1.073
+  },
+  "roblox": {
+    "model": null,
+    "textures": {}
+  }
+}

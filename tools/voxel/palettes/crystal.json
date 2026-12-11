@@ -1,0 +1,18 @@
+{
+  "name": "crystal",
+  "extends": "base",
+  "note": "Glassreach. Frost grass, blue-grey stone, lilac and ice accents. No pure white: lightest is #F4F8FF.",
+  "roles": {
+    "grass": "#E6F3FF", "grass.shade": "#B8D4EE", "grass.light": "#F4F8FF",
+    "soil": "#7A8DB8", "soil.shade": "#5D6E99", "soil.light": "#9AACD3",
+    "stone": "#CDDDF0", "rock": "#7F8FB5", "rock.shade": "#5F6E96",
+    "path": "#C9B6FF", "path.shade": "#9680E0",
+    "wood": "#8C80B5", "bark": "#5D5A88",
+    "leaf": "#9AD8FF", "leaf.shade": "#5DAEE6", "leaf.light": "#CDEBFF",
+    "leaf_alt": "#C9B6FF",
+    "roof": "#9680E0", "roof.shade": "#7462C2", "roof.light": "#C9B6FF",
+    "cloth": "#C9B6FF", "trim": "#F4F8FF",
+    "accent": "#C9B6FF", "glow": "#9AD8FF",
+    "flower_a": "#C9B6FF", "flower_b": "#9AD8FF"
+  }
+}

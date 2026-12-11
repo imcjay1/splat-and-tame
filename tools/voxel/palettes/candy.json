@@ -1,0 +1,18 @@
+{
+  "name": "candy",
+  "extends": "base",
+  "note": "Sugar Shelf. Grass reads as icing, soil as sponge cake, stone as sugar blocks.",
+  "roles": {
+    "grass": "#FF9FCF", "grass.shade": "#E05FA3", "grass.light": "#FFC0E0",
+    "soil": "#C98A5A", "soil.shade": "#9C6440", "soil.light": "#E3A877",
+    "stone": "#FFF1D6", "rock": "#E8B98A", "rock.shade": "#C98F62",
+    "path": "#8FF0D0", "path.shade": "#52C9A6",
+    "wood": "#F2C58A", "bark": "#C9874F",
+    "leaf": "#8FF0D0", "leaf.shade": "#52C9A6", "leaf.light": "#C4FFEC",
+    "leaf_alt": "#FFF1A8",
+    "roof": "#FF8FC7", "roof.shade": "#E05FA3", "roof.light": "#FFC0E0",
+    "cloth": "#FFF1A8", "trim": "#FFF8D6",
+    "accent": "#FF8FC7", "glow": "#8FF0D0",
+    "flower_a": "#FFF1A8", "flower_b": "#C9B6FF"
+  }
+}

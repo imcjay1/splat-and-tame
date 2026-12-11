@@ -1,0 +1,132 @@
+{
+  "name": "Tree",
+  "def": "tools/voxel/defs/Tree.py",
+  "variant": null,
+  "category": "foliage",
+  "tags": [
+    "tree",
+    "decor",
+    "solid-trunk"
+  ],
+  "island": "any",
+  "palettes": [
+    "meadow",
+    "candy",
+    "crystal",
+    "storm",
+    "meadow_autumn"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    26,
+    30,
+    26
+  ],
+  "footprintStuds": [
+    13.0,
+    15.0,
+    13.0
+  ],
+  "meshSizeStuds": [
+    11.5,
+    14.0,
+    10.0
+  ],
+  "pivotOffset": [
+    -0.25,
+    -7.0,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 1670,
+  "budget": 3000,
+  "overBudget": false,
+  "voxelCount": 3529,
+  "atlas": {
+    "width": 512,
+    "height": 256,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "Tree",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 1670,
+      "size": [
+        11.5,
+        14.0,
+        10.0
+      ],
+      "centre": [
+        0.25,
+        7.0,
+        0.0
+      ],
+      "transparency": 0.0,
+      "colour": null
+    }
+  ],
+  "geometryHash": "46f47f52858eb5d6",
+  "textureHash": {
+    "meadow": "3497849e51967f82",
+    "candy": "34020bd8f6fc2ced",
+    "crystal": "0cd3b1477d8d4022",
+    "storm": "2834e02fbb3e5e89",
+    "meadow_autumn": "39839604c8c5f9f0"
+  },
+  "files": {
+    "glb": "assets/kit/meshes/Tree.glb",
+    "texture:meadow": "assets/kit/textures/Tree__meadow.png",
+    "preview:meadow": "assets/kit/previews/Tree__meadow.png",
+    "texture:candy": "assets/kit/textures/Tree__candy.png",
+    "preview:candy": "assets/kit/previews/Tree__candy.png",
+    "texture:crystal": "assets/kit/textures/Tree__crystal.png",
+    "preview:crystal": "assets/kit/previews/Tree__crystal.png",
+    "texture:storm": "assets/kit/textures/Tree__storm.png",
+    "preview:storm": "assets/kit/previews/Tree__storm.png",
+    "texture:meadow_autumn": "assets/kit/textures/Tree__meadow_autumn.png",
+    "preview:meadow_autumn": "assets/kit/previews/Tree__meadow_autumn.png"
+  },
+  "timings": {
+    "build": 0.016,
+    "mesh": 0.003,
+    "bake": 0.208,
+    "render": 0.971
+  },
+  "roblox": {
+    "model": {
+      "assetId": "83388058476686",
+      "meshId": "72876360143487",
+      "geometryHash": "46f47f52858eb5d6",
+      "operation": "39ac7ac5-46f5-445d-bce6-8ccfa6e06b1c",
+      "uploaded": "2026-12-11T17:58:28Z",
+      "file": "assets/kit/meshes/Tree.glb",
+      "parts": [
+        {
+          "name": "Tree",
+          "meshId": "72876360143487",
+          "textureId": "123647982658174"
+        }
+      ]
+    },
+    "textures": {
+      "meadow": {
+        "imageId": "123647982658174",
+        "textureHash": "3497849e51967f82",
+        "operation": null,
+        "uploaded": "2026-12-11T17:58:28Z",
+        "file": "assets/kit/meshes/Tree.glb",
+        "source": "model-import"
+      },
+      "candy": {
+        "imageId": "98801626935585",
+        "textureHash": "34020bd8f6fc2ced",
+        "operation": "279ffd92-3497-44df-afff-ca1faaf0b166",
+        "uploaded": "2026-12-11T17:58:28Z",
+        "file": "assets/kit/textures/Tree__candy.png"
+      }
+    }
+  }
+}
