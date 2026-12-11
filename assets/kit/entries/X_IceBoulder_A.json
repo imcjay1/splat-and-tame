@@ -1,0 +1,86 @@
+{
+  "name": "X_IceBoulder_A",
+  "def": "tools/voxel/defs/crystal/X_IceBoulder.py",
+  "variant": "A",
+  "category": "rock",
+  "tags": [
+    "crystal",
+    "rock",
+    "solid"
+  ],
+  "island": "crystal",
+  "palettes": [
+    "crystal"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    28,
+    20,
+    24
+  ],
+  "footprintStuds": [
+    14.0,
+    10.0,
+    12.0
+  ],
+  "meshSizeStuds": [
+    13.0,
+    6.0,
+    10.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -3.0,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 1212,
+  "budget": 1600,
+  "overBudget": false,
+  "voxelCount": 3436,
+  "atlas": {
+    "width": 256,
+    "height": 256,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "X_IceBoulder_A",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 1212,
+      "size": [
+        13.0,
+        6.0,
+        10.0
+      ],
+      "centre": [
+        0.0,
+        3.0,
+        0.0
+      ],
+      "transparency": 0.0,
+      "colour": null
+    }
+  ],
+  "geometryHash": "904a5aae96ba8ef2",
+  "textureHash": {
+    "crystal": "f525960c163768fb"
+  },
+  "files": {
+    "glb": "assets/kit/meshes/X_IceBoulder_A.glb",
+    "texture:crystal": "assets/kit/textures/X_IceBoulder_A__crystal.png",
+    "preview:crystal": "assets/kit/previews/X_IceBoulder_A__crystal.png"
+  },
+  "timings": {
+    "build": 0.06,
+    "mesh": 0.018,
+    "bake": 0.133,
+    "render": 1.306
+  },
+  "roblox": {
+    "model": null,
+    "textures": {}
+  }
+}

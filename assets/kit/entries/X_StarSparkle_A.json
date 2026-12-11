@@ -1,0 +1,105 @@
+{
+  "name": "X_StarSparkle_A",
+  "def": "tools/voxel/defs/crystal/X_StarSparkle.py",
+  "variant": "A",
+  "category": "prop",
+  "tags": [
+    "crystal",
+    "decor"
+  ],
+  "island": "crystal",
+  "palettes": [
+    "crystal"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    14,
+    24,
+    14
+  ],
+  "footprintStuds": [
+    7.0,
+    12.0,
+    7.0
+  ],
+  "meshSizeStuds": [
+    5.5,
+    11.0,
+    4.0
+  ],
+  "pivotOffset": [
+    -0.25,
+    -5.5,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 168,
+  "budget": 700,
+  "overBudget": false,
+  "voxelCount": 242,
+  "atlas": {
+    "width": 128,
+    "height": 128,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "X_StarSparkle_A",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 148,
+      "size": [
+        5.5,
+        11.0,
+        4.0
+      ],
+      "centre": [
+        0.25,
+        5.5,
+        0.0
+      ],
+      "transparency": 0.0,
+      "colour": null
+    },
+    {
+      "name": "X_StarSparkle_A_Glow",
+      "material": "Neon",
+      "textured": false,
+      "tris": 20,
+      "size": [
+        0.5,
+        0.5,
+        2.0
+      ],
+      "centre": [
+        0.25,
+        8.25,
+        0.0
+      ],
+      "transparency": 0.0,
+      "colour": {
+        "crystal": "#9AD8FF"
+      }
+    }
+  ],
+  "geometryHash": "2600800b91da6814",
+  "textureHash": {
+    "crystal": "a60b942380330a3c"
+  },
+  "files": {
+    "glb": "assets/kit/meshes/X_StarSparkle_A.glb",
+    "texture:crystal": "assets/kit/textures/X_StarSparkle_A__crystal.png",
+    "preview:crystal": "assets/kit/previews/X_StarSparkle_A__crystal.png"
+  },
+  "timings": {
+    "build": 0.001,
+    "mesh": 0.001,
+    "bake": 0.013,
+    "render": 0.498
+  },
+  "roblox": {
+    "model": null,
+    "textures": {}
+  }
+}

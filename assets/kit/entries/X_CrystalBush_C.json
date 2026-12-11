@@ -1,0 +1,85 @@
+{
+  "name": "X_CrystalBush_C",
+  "def": "tools/voxel/defs/crystal/X_CrystalBush.py",
+  "variant": "C",
+  "category": "foliage",
+  "tags": [
+    "crystal",
+    "decor"
+  ],
+  "island": "crystal",
+  "palettes": [
+    "crystal"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    18,
+    16,
+    18
+  ],
+  "footprintStuds": [
+    9.0,
+    8.0,
+    9.0
+  ],
+  "meshSizeStuds": [
+    8.5,
+    6.5,
+    7.5
+  ],
+  "pivotOffset": [
+    -0.25,
+    -3.25,
+    0.25
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 596,
+  "budget": 700,
+  "overBudget": false,
+  "voxelCount": 668,
+  "atlas": {
+    "width": 256,
+    "height": 256,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "X_CrystalBush_C",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 596,
+      "size": [
+        8.5,
+        6.5,
+        7.5
+      ],
+      "centre": [
+        0.25,
+        3.25,
+        -0.25
+      ],
+      "transparency": 0.0,
+      "colour": null
+    }
+  ],
+  "geometryHash": "72090ea09c4ce65d",
+  "textureHash": {
+    "crystal": "8b0f33698eb5c96d"
+  },
+  "files": {
+    "glb": "assets/kit/meshes/X_CrystalBush_C.glb",
+    "texture:crystal": "assets/kit/textures/X_CrystalBush_C__crystal.png",
+    "preview:crystal": "assets/kit/previews/X_CrystalBush_C__crystal.png"
+  },
+  "timings": {
+    "build": 0.002,
+    "mesh": 0.001,
+    "bake": 0.081,
+    "render": 0.987
+  },
+  "roblox": {
+    "model": null,
+    "textures": {}
+  }
+}

@@ -1,0 +1,85 @@
+{
+  "name": "X_IcicleRow_B",
+  "def": "tools/voxel/defs/crystal/X_IcicleRow.py",
+  "variant": "B",
+  "category": "prop",
+  "tags": [
+    "crystal",
+    "decor"
+  ],
+  "island": "crystal",
+  "palettes": [
+    "crystal"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    32,
+    18,
+    8
+  ],
+  "footprintStuds": [
+    16.0,
+    9.0,
+    4.0
+  ],
+  "meshSizeStuds": [
+    16.0,
+    5.5,
+    4.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -6.25,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 542,
+  "budget": 1500,
+  "overBudget": false,
+  "voxelCount": 1078,
+  "atlas": {
+    "width": 256,
+    "height": 256,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "X_IcicleRow_B",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 542,
+      "size": [
+        16.0,
+        5.5,
+        4.0
+      ],
+      "centre": [
+        0.0,
+        6.25,
+        0.0
+      ],
+      "transparency": 0.0,
+      "colour": null
+    }
+  ],
+  "geometryHash": "e1f02e58d9c4e127",
+  "textureHash": {
+    "crystal": "3361b1ccb124ed51"
+  },
+  "files": {
+    "glb": "assets/kit/meshes/X_IcicleRow_B.glb",
+    "texture:crystal": "assets/kit/textures/X_IcicleRow_B__crystal.png",
+    "preview:crystal": "assets/kit/previews/X_IcicleRow_B__crystal.png"
+  },
+  "timings": {
+    "build": 0.006,
+    "mesh": 0.003,
+    "bake": 0.04,
+    "render": 0.425
+  },
+  "roblox": {
+    "model": null,
+    "textures": {}
+  }
+}

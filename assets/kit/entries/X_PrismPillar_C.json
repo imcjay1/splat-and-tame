@@ -1,0 +1,106 @@
+{
+  "name": "X_PrismPillar_C",
+  "def": "tools/voxel/defs/crystal/X_PrismPillar.py",
+  "variant": "C",
+  "category": "prop",
+  "tags": [
+    "crystal",
+    "landmark",
+    "solid"
+  ],
+  "island": "crystal",
+  "palettes": [
+    "crystal"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    16,
+    64,
+    16
+  ],
+  "footprintStuds": [
+    8.0,
+    32.0,
+    8.0
+  ],
+  "meshSizeStuds": [
+    8.0,
+    31.5,
+    8.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -15.75,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 984,
+  "budget": 1500,
+  "overBudget": false,
+  "voxelCount": 5828,
+  "atlas": {
+    "width": 512,
+    "height": 256,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "X_PrismPillar_C",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 974,
+      "size": [
+        8.0,
+        31.5,
+        8.0
+      ],
+      "centre": [
+        0.0,
+        15.75,
+        0.0
+      ],
+      "transparency": 0.0,
+      "colour": null
+    },
+    {
+      "name": "X_PrismPillar_C_Glow",
+      "material": "Neon",
+      "textured": false,
+      "tris": 10,
+      "size": [
+        1.0,
+        0.5,
+        1.0
+      ],
+      "centre": [
+        0.0,
+        27.25,
+        0.0
+      ],
+      "transparency": 0.0,
+      "colour": {
+        "crystal": "#9AD8FF"
+      }
+    }
+  ],
+  "geometryHash": "540648176c40867b",
+  "textureHash": {
+    "crystal": "f36870750dcddbd9"
+  },
+  "files": {
+    "glb": "assets/kit/meshes/X_PrismPillar_C.glb",
+    "texture:crystal": "assets/kit/textures/X_PrismPillar_C__crystal.png",
+    "preview:crystal": "assets/kit/previews/X_PrismPillar_C__crystal.png"
+  },
+  "timings": {
+    "build": 0.024,
+    "mesh": 0.009,
+    "bake": 0.137,
+    "render": 0.734
+  },
+  "roblox": {
+    "model": null,
+    "textures": {}
+  }
+}

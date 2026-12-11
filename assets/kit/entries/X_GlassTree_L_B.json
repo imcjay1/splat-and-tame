@@ -1,0 +1,107 @@
+{
+  "name": "X_GlassTree_L_B",
+  "def": "tools/voxel/defs/crystal/X_GlassTree_L.py",
+  "variant": "B",
+  "category": "foliage",
+  "tags": [
+    "tree",
+    "crystal",
+    "decor",
+    "solid-trunk"
+  ],
+  "island": "crystal",
+  "palettes": [
+    "crystal"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    42,
+    66,
+    42
+  ],
+  "footprintStuds": [
+    21.0,
+    33.0,
+    21.0
+  ],
+  "meshSizeStuds": [
+    21.0,
+    32.5,
+    21.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -16.25,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 2532,
+  "budget": 3000,
+  "overBudget": false,
+  "voxelCount": 17920,
+  "atlas": {
+    "width": 512,
+    "height": 512,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "X_GlassTree_L_B",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 2522,
+      "size": [
+        21.0,
+        32.5,
+        21.0
+      ],
+      "centre": [
+        0.0,
+        16.25,
+        0.0
+      ],
+      "transparency": 0.0,
+      "colour": null
+    },
+    {
+      "name": "X_GlassTree_L_B_Glow",
+      "material": "Neon",
+      "textured": false,
+      "tris": 10,
+      "size": [
+        10.5,
+        7.0,
+        2.5
+      ],
+      "centre": [
+        3.25,
+        26.0,
+        -0.25
+      ],
+      "transparency": 0.0,
+      "colour": {
+        "crystal": "#9AD8FF"
+      }
+    }
+  ],
+  "geometryHash": "7ecca95f8eb5a7c3",
+  "textureHash": {
+    "crystal": "6ff289da945a38ed"
+  },
+  "files": {
+    "glb": "assets/kit/meshes/X_GlassTree_L_B.glb",
+    "texture:crystal": "assets/kit/textures/X_GlassTree_L_B__crystal.png",
+    "preview:crystal": "assets/kit/previews/X_GlassTree_L_B__crystal.png"
+  },
+  "timings": {
+    "build": 0.047,
+    "mesh": 0.067,
+    "bake": 0.29,
+    "render": 1.261
+  },
+  "roblox": {
+    "model": null,
+    "textures": {}
+  }
+}

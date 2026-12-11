@@ -1,0 +1,86 @@
+{
+  "name": "X_GeodeCliff_A",
+  "def": "tools/voxel/defs/crystal/X_GeodeCliff.py",
+  "variant": "A",
+  "category": "cliff",
+  "tags": [
+    "cliff",
+    "crystal",
+    "solid"
+  ],
+  "island": "crystal",
+  "palettes": [
+    "crystal"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    32,
+    28,
+    12
+  ],
+  "footprintStuds": [
+    16.0,
+    14.0,
+    6.0
+  ],
+  "meshSizeStuds": [
+    16.0,
+    11.5,
+    5.5
+  ],
+  "pivotOffset": [
+    -0.0,
+    -5.75,
+    -0.25
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 318,
+  "budget": 2500,
+  "overBudget": false,
+  "voxelCount": 7463,
+  "atlas": {
+    "width": 512,
+    "height": 256,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "X_GeodeCliff_A",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 318,
+      "size": [
+        16.0,
+        11.5,
+        5.5
+      ],
+      "centre": [
+        0.0,
+        5.75,
+        0.25
+      ],
+      "transparency": 0.0,
+      "colour": null
+    }
+  ],
+  "geometryHash": "1130e5d8b09448e5",
+  "textureHash": {
+    "crystal": "c3c7831724df8aa8"
+  },
+  "files": {
+    "glb": "assets/kit/meshes/X_GeodeCliff_A.glb",
+    "texture:crystal": "assets/kit/textures/X_GeodeCliff_A__crystal.png",
+    "preview:crystal": "assets/kit/previews/X_GeodeCliff_A__crystal.png"
+  },
+  "timings": {
+    "build": 0.002,
+    "mesh": 0.003,
+    "bake": 0.035,
+    "render": 0.438
+  },
+  "roblox": {
+    "model": null,
+    "textures": {}
+  }
+}

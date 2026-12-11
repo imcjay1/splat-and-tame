@@ -1,0 +1,107 @@
+{
+  "name": "X_IceBridge_16_B",
+  "def": "tools/voxel/defs/crystal/X_IceBridge_16.py",
+  "variant": "B",
+  "category": "prop",
+  "tags": [
+    "crystal",
+    "bridge",
+    "walkable",
+    "solid"
+  ],
+  "island": "crystal",
+  "palettes": [
+    "crystal"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    32,
+    18,
+    16
+  ],
+  "footprintStuds": [
+    16.0,
+    9.0,
+    8.0
+  ],
+  "meshSizeStuds": [
+    16.0,
+    8.0,
+    8.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -4.0,
+    -0.0
+  ],
+  "groundY": 3.5,
+  "closedSides": [],
+  "tris": 588,
+  "budget": 1500,
+  "overBudget": false,
+  "voxelCount": 3113,
+  "atlas": {
+    "width": 512,
+    "height": 256,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "X_IceBridge_16_B",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 508,
+      "size": [
+        16.0,
+        7.5,
+        8.0
+      ],
+      "centre": [
+        0.0,
+        3.75,
+        0.0
+      ],
+      "transparency": 0.0,
+      "colour": null
+    },
+    {
+      "name": "X_IceBridge_16_B_Glow",
+      "material": "Neon",
+      "textured": false,
+      "tris": 80,
+      "size": [
+        14.0,
+        0.5,
+        8.0
+      ],
+      "centre": [
+        0.0,
+        7.75,
+        0.0
+      ],
+      "transparency": 0.0,
+      "colour": {
+        "crystal": "#9AD8FF"
+      }
+    }
+  ],
+  "geometryHash": "7900e2d5a700864e",
+  "textureHash": {
+    "crystal": "5df87a638b95e82e"
+  },
+  "files": {
+    "glb": "assets/kit/meshes/X_IceBridge_16_B.glb",
+    "texture:crystal": "assets/kit/textures/X_IceBridge_16_B__crystal.png",
+    "preview:crystal": "assets/kit/previews/X_IceBridge_16_B__crystal.png"
+  },
+  "timings": {
+    "build": 0.001,
+    "mesh": 0.011,
+    "bake": 0.147,
+    "render": 1.265
+  },
+  "roblox": {
+    "model": null,
+    "textures": {}
+  }
+}

@@ -1,0 +1,87 @@
+{
+  "name": "X_FrozenFall_B",
+  "def": "tools/voxel/defs/crystal/X_FrozenFall.py",
+  "variant": "B",
+  "category": "cliff",
+  "tags": [
+    "crystal",
+    "cliff",
+    "waterfall",
+    "solid"
+  ],
+  "island": "crystal",
+  "palettes": [
+    "crystal"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    16,
+    68,
+    16
+  ],
+  "footprintStuds": [
+    8.0,
+    34.0,
+    8.0
+  ],
+  "meshSizeStuds": [
+    8.0,
+    33.0,
+    8.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -16.5,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 736,
+  "budget": 2500,
+  "overBudget": false,
+  "voxelCount": 10728,
+  "atlas": {
+    "width": 512,
+    "height": 512,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "X_FrozenFall_B",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 736,
+      "size": [
+        8.0,
+        33.0,
+        8.0
+      ],
+      "centre": [
+        0.0,
+        16.5,
+        0.0
+      ],
+      "transparency": 0.0,
+      "colour": null
+    }
+  ],
+  "geometryHash": "d3480e177c740819",
+  "textureHash": {
+    "crystal": "a30e6212fa659964"
+  },
+  "files": {
+    "glb": "assets/kit/meshes/X_FrozenFall_B.glb",
+    "texture:crystal": "assets/kit/textures/X_FrozenFall_B__crystal.png",
+    "preview:crystal": "assets/kit/previews/X_FrozenFall_B__crystal.png"
+  },
+  "timings": {
+    "build": 0.002,
+    "mesh": 0.004,
+    "bake": 0.023,
+    "render": 0.23
+  },
+  "roblox": {
+    "model": null,
+    "textures": {}
+  }
+}

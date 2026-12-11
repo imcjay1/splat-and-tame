@@ -1,0 +1,87 @@
+{
+  "name": "X_PrismArch_A",
+  "def": "tools/voxel/defs/crystal/X_PrismArch.py",
+  "variant": "A",
+  "category": "gate",
+  "tags": [
+    "crystal",
+    "gate",
+    "landmark",
+    "solid"
+  ],
+  "island": "crystal",
+  "palettes": [
+    "crystal"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    56,
+    54,
+    14
+  ],
+  "footprintStuds": [
+    28.0,
+    27.0,
+    7.0
+  ],
+  "meshSizeStuds": [
+    27.0,
+    27.0,
+    7.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -13.5,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 1928,
+  "budget": 4000,
+  "overBudget": false,
+  "voxelCount": 6927,
+  "atlas": {
+    "width": 512,
+    "height": 512,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "X_PrismArch_A",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 1928,
+      "size": [
+        27.0,
+        27.0,
+        7.0
+      ],
+      "centre": [
+        0.0,
+        13.5,
+        0.0
+      ],
+      "transparency": 0.0,
+      "colour": null
+    }
+  ],
+  "geometryHash": "2e3108f74553430e",
+  "textureHash": {
+    "crystal": "66d84f19b4527cb3"
+  },
+  "files": {
+    "glb": "assets/kit/meshes/X_PrismArch_A.glb",
+    "texture:crystal": "assets/kit/textures/X_PrismArch_A__crystal.png",
+    "preview:crystal": "assets/kit/previews/X_PrismArch_A__crystal.png"
+  },
+  "timings": {
+    "build": 0.036,
+    "mesh": 0.041,
+    "bake": 0.254,
+    "render": 0.908
+  },
+  "roblox": {
+    "model": null,
+    "textures": {}
+  }
+}

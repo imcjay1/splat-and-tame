@@ -1,0 +1,87 @@
+{
+  "name": "X_FrostPine_L_B",
+  "def": "tools/voxel/defs/crystal/X_FrostPine_L.py",
+  "variant": "B",
+  "category": "foliage",
+  "tags": [
+    "tree",
+    "crystal",
+    "decor",
+    "solid-trunk"
+  ],
+  "island": "crystal",
+  "palettes": [
+    "crystal"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    32,
+    62,
+    32
+  ],
+  "footprintStuds": [
+    16.0,
+    31.0,
+    16.0
+  ],
+  "meshSizeStuds": [
+    15.0,
+    31.0,
+    15.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -15.5,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 2492,
+  "budget": 3000,
+  "overBudget": false,
+  "voxelCount": 11308,
+  "atlas": {
+    "width": 512,
+    "height": 512,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "X_FrostPine_L_B",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 2492,
+      "size": [
+        15.0,
+        31.0,
+        15.0
+      ],
+      "centre": [
+        0.0,
+        15.5,
+        0.0
+      ],
+      "transparency": 0.0,
+      "colour": null
+    }
+  ],
+  "geometryHash": "e532cfdb3afa9b08",
+  "textureHash": {
+    "crystal": "914099b1c012b871"
+  },
+  "files": {
+    "glb": "assets/kit/meshes/X_FrostPine_L_B.glb",
+    "texture:crystal": "assets/kit/textures/X_FrostPine_L_B__crystal.png",
+    "preview:crystal": "assets/kit/previews/X_FrostPine_L_B__crystal.png"
+  },
+  "timings": {
+    "build": 0.125,
+    "mesh": 0.024,
+    "bake": 0.17,
+    "render": 0.423
+  },
+  "roblox": {
+    "model": null,
+    "textures": {}
+  }
+}

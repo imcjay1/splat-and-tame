@@ -1,0 +1,86 @@
+{
+  "name": "X_SnowDrift_B",
+  "def": "tools/voxel/defs/crystal/X_SnowDrift.py",
+  "variant": "B",
+  "category": "prop",
+  "tags": [
+    "crystal",
+    "decor",
+    "walkable"
+  ],
+  "island": "crystal",
+  "palettes": [
+    "crystal"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    32,
+    12,
+    24
+  ],
+  "footprintStuds": [
+    16.0,
+    6.0,
+    12.0
+  ],
+  "meshSizeStuds": [
+    15.0,
+    5.0,
+    11.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -2.5,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 582,
+  "budget": 1200,
+  "overBudget": false,
+  "voxelCount": 2950,
+  "atlas": {
+    "width": 512,
+    "height": 256,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "X_SnowDrift_B",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 582,
+      "size": [
+        15.0,
+        5.0,
+        11.0
+      ],
+      "centre": [
+        0.0,
+        2.5,
+        0.0
+      ],
+      "transparency": 0.0,
+      "colour": null
+    }
+  ],
+  "geometryHash": "fe472a36dd09217b",
+  "textureHash": {
+    "crystal": "7a43bf0685bc677c"
+  },
+  "files": {
+    "glb": "assets/kit/meshes/X_SnowDrift_B.glb",
+    "texture:crystal": "assets/kit/textures/X_SnowDrift_B__crystal.png",
+    "preview:crystal": "assets/kit/previews/X_SnowDrift_B__crystal.png"
+  },
+  "timings": {
+    "build": 0.002,
+    "mesh": 0.011,
+    "bake": 0.085,
+    "render": 0.768
+  },
+  "roblox": {
+    "model": null,
+    "textures": {}
+  }
+}

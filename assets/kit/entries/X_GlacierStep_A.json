@@ -1,0 +1,107 @@
+{
+  "name": "X_GlacierStep_A",
+  "def": "tools/voxel/defs/crystal/X_GlacierStep.py",
+  "variant": "A",
+  "category": "cliff",
+  "tags": [
+    "cliff",
+    "crystal",
+    "solid",
+    "landmark"
+  ],
+  "island": "crystal",
+  "palettes": [
+    "crystal"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    64,
+    52,
+    48
+  ],
+  "footprintStuds": [
+    32.0,
+    26.0,
+    24.0
+  ],
+  "meshSizeStuds": [
+    32.0,
+    23.0,
+    24.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -11.5,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 642,
+  "budget": 4500,
+  "overBudget": false,
+  "voxelCount": 72557,
+  "atlas": {
+    "width": 1024,
+    "height": 512,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "X_GlacierStep_A",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 634,
+      "size": [
+        32.0,
+        23.0,
+        24.0
+      ],
+      "centre": [
+        0.0,
+        11.5,
+        0.0
+      ],
+      "transparency": 0.0,
+      "colour": null
+    },
+    {
+      "name": "X_GlacierStep_A_Glow",
+      "material": "Neon",
+      "textured": false,
+      "tris": 8,
+      "size": [
+        9.0,
+        15.5,
+        15.0
+      ],
+      "centre": [
+        3.0,
+        10.75,
+        -4.5
+      ],
+      "transparency": 0.0,
+      "colour": {
+        "crystal": "#9AD8FF"
+      }
+    }
+  ],
+  "geometryHash": "c08e36e7202e30bb",
+  "textureHash": {
+    "crystal": "ae490091c842da81"
+  },
+  "files": {
+    "glb": "assets/kit/meshes/X_GlacierStep_A.glb",
+    "texture:crystal": "assets/kit/textures/X_GlacierStep_A__crystal.png",
+    "preview:crystal": "assets/kit/previews/X_GlacierStep_A__crystal.png"
+  },
+  "timings": {
+    "build": 0.228,
+    "mesh": 0.1,
+    "bake": 0.177,
+    "render": 1.133
+  },
+  "roblox": {
+    "model": null,
+    "textures": {}
+  }
+}

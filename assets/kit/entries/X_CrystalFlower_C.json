@@ -1,0 +1,105 @@
+{
+  "name": "X_CrystalFlower_C",
+  "def": "tools/voxel/defs/crystal/X_CrystalFlower.py",
+  "variant": "C",
+  "category": "prop",
+  "tags": [
+    "crystal",
+    "decor"
+  ],
+  "island": "crystal",
+  "palettes": [
+    "crystal"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    16,
+    22,
+    16
+  ],
+  "footprintStuds": [
+    8.0,
+    11.0,
+    8.0
+  ],
+  "meshSizeStuds": [
+    8.0,
+    9.0,
+    8.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -4.5,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 920,
+  "budget": 1000,
+  "overBudget": false,
+  "voxelCount": 601,
+  "atlas": {
+    "width": 256,
+    "height": 256,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "X_CrystalFlower_C",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 882,
+      "size": [
+        8.0,
+        9.0,
+        8.0
+      ],
+      "centre": [
+        0.0,
+        4.5,
+        0.0
+      ],
+      "transparency": 0.0,
+      "colour": null
+    },
+    {
+      "name": "X_CrystalFlower_C_Glow",
+      "material": "Neon",
+      "textured": false,
+      "tris": 38,
+      "size": [
+        6.0,
+        4.5,
+        4.5
+      ],
+      "centre": [
+        0.0,
+        5.25,
+        -0.25
+      ],
+      "transparency": 0.0,
+      "colour": {
+        "crystal": "#9AD8FF"
+      }
+    }
+  ],
+  "geometryHash": "1452f5cc253b10e4",
+  "textureHash": {
+    "crystal": "140de803dcb3bcc0"
+  },
+  "files": {
+    "glb": "assets/kit/meshes/X_CrystalFlower_C.glb",
+    "texture:crystal": "assets/kit/textures/X_CrystalFlower_C__crystal.png",
+    "preview:crystal": "assets/kit/previews/X_CrystalFlower_C__crystal.png"
+  },
+  "timings": {
+    "build": 0.001,
+    "mesh": 0.002,
+    "bake": 0.135,
+    "render": 0.799
+  },
+  "roblox": {
+    "model": null,
+    "textures": {}
+  }
+}

@@ -1,0 +1,87 @@
+{
+  "name": "X_CavernArch_B",
+  "def": "tools/voxel/defs/crystal/X_CavernArch.py",
+  "variant": "B",
+  "category": "cliff",
+  "tags": [
+    "cliff",
+    "crystal",
+    "solid",
+    "gate"
+  ],
+  "island": "crystal",
+  "palettes": [
+    "crystal"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    48,
+    48,
+    28
+  ],
+  "footprintStuds": [
+    24.0,
+    24.0,
+    14.0
+  ],
+  "meshSizeStuds": [
+    24.0,
+    24.0,
+    14.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -12.0,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 1354,
+  "budget": 3500,
+  "overBudget": false,
+  "voxelCount": 23548,
+  "atlas": {
+    "width": 512,
+    "height": 512,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "X_CavernArch_B",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 1354,
+      "size": [
+        24.0,
+        24.0,
+        14.0
+      ],
+      "centre": [
+        0.0,
+        12.0,
+        0.0
+      ],
+      "transparency": 0.0,
+      "colour": null
+    }
+  ],
+  "geometryHash": "f4487e2495855480",
+  "textureHash": {
+    "crystal": "fb98031efd20222a"
+  },
+  "files": {
+    "glb": "assets/kit/meshes/X_CavernArch_B.glb",
+    "texture:crystal": "assets/kit/textures/X_CavernArch_B__crystal.png",
+    "preview:crystal": "assets/kit/previews/X_CavernArch_B__crystal.png"
+  },
+  "timings": {
+    "build": 0.152,
+    "mesh": 0.029,
+    "bake": 0.229,
+    "render": 1.625
+  },
+  "roblox": {
+    "model": null,
+    "textures": {}
+  }
+}

@@ -1,0 +1,107 @@
+{
+  "name": "X_FrostbellChapel_B",
+  "def": "tools/voxel/defs/crystal/X_FrostbellChapel.py",
+  "variant": "B",
+  "category": "building",
+  "tags": [
+    "building",
+    "landmark",
+    "solid",
+    "crystal"
+  ],
+  "island": "crystal",
+  "palettes": [
+    "crystal"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    44,
+    72,
+    60
+  ],
+  "footprintStuds": [
+    22.0,
+    36.0,
+    30.0
+  ],
+  "meshSizeStuds": [
+    22.0,
+    35.0,
+    30.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -17.5,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 2464,
+  "budget": 8000,
+  "overBudget": false,
+  "voxelCount": 54831,
+  "atlas": {
+    "width": 1024,
+    "height": 512,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "X_FrostbellChapel_B",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 2408,
+      "size": [
+        22.0,
+        34.5,
+        30.0
+      ],
+      "centre": [
+        0.0,
+        17.25,
+        0.0
+      ],
+      "transparency": 0.0,
+      "colour": null
+    },
+    {
+      "name": "X_FrostbellChapel_B_Glow",
+      "material": "Neon",
+      "textured": false,
+      "tris": 56,
+      "size": [
+        15.0,
+        30.5,
+        24.5
+      ],
+      "centre": [
+        0.0,
+        19.75,
+        -1.25
+      ],
+      "transparency": 0.0,
+      "colour": {
+        "crystal": "#9AD8FF"
+      }
+    }
+  ],
+  "geometryHash": "797872c870c0d544",
+  "textureHash": {
+    "crystal": "31c1f521f79a21eb"
+  },
+  "files": {
+    "glb": "assets/kit/meshes/X_FrostbellChapel_B.glb",
+    "texture:crystal": "assets/kit/textures/X_FrostbellChapel_B__crystal.png",
+    "preview:crystal": "assets/kit/previews/X_FrostbellChapel_B__crystal.png"
+  },
+  "timings": {
+    "build": 0.167,
+    "mesh": 0.064,
+    "bake": 0.243,
+    "render": 1.065
+  },
+  "roblox": {
+    "model": null,
+    "textures": {}
+  }
+}
