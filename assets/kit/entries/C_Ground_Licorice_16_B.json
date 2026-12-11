@@ -1,0 +1,160 @@
+{
+  "name": "C_Ground_Licorice_16_B",
+  "kitId": "C_Ground_Licorice_16_B",
+  "def": "tools/voxel/defs/candy/C_Ground.py",
+  "variant": "Licorice_16_B",
+  "group": "candy",
+  "category": "tile",
+  "example": false,
+  "tier": "S",
+  "texture": "unique",
+  "textureReason": "area atlas costs over 1.5x the triangles",
+  "sharedTris": 568,
+  "tags": [
+    "candy",
+    "ground",
+    "walkable",
+    "tileable"
+  ],
+  "solid": false,
+  "island": "candy",
+  "palettes": [
+    "candy_a",
+    "candy_ab",
+    "candy_b",
+    "candy_bb",
+    "candy_c",
+    "candy_cb",
+    "candy_d",
+    "candy_db",
+    "candy_e",
+    "candy_eb"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    32,
+    8,
+    32
+  ],
+  "span": 32,
+  "footprintStuds": [
+    16.0,
+    4.0,
+    16.0
+  ],
+  "meshSizeStuds": [
+    16.0,
+    4.0,
+    16.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -2.0,
+    -0.0
+  ],
+  "groundY": 4.0,
+  "closedSides": [
+    "+x",
+    "-x",
+    "+z",
+    "-z"
+  ],
+  "tris": 4,
+  "budget": 2400,
+  "overBudget": false,
+  "voxelCount": 8192,
+  "roles": [
+    "grass.dark",
+    "grass.shade",
+    "ink",
+    "soil",
+    "soil.shade"
+  ],
+  "atlas": {
+    "width": 512,
+    "height": 256,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "C_Ground_Licorice_16_B",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 4,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        16.0,
+        4.0,
+        16.0
+      ],
+      "centre": [
+        0.0,
+        2.0,
+        0.0
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [
+    {
+      "c": [
+        0.0,
+        2.0,
+        0.0
+      ],
+      "s": [
+        16.0,
+        4.0,
+        16.0
+      ]
+    }
+  ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
+  "geometryHash": "719dc67ffec44ad0",
+  "glbHash": "9e85511c879cce32",
+  "textureHash": {
+    "candy_a": "52dd596cd94902e8",
+    "candy_ab": "ce5a30e15435a39a",
+    "candy_b": "b6c95ac755f82e19",
+    "candy_bb": "a8e44896344e1039",
+    "candy_c": "33a235d4e5295009",
+    "candy_cb": "1f42ab651969f828",
+    "candy_d": "d7fc876d3c9d2925",
+    "candy_db": "63bef3baf596d472",
+    "candy_e": "3a874b34abeaff3d",
+    "candy_eb": "57a690d5f46380a3"
+  },
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/C_Ground_Licorice_16_B.glb",
+    "texture:candy_a": "assets/kit/textures/C_Ground_Licorice_16_B__candy_a.png",
+    "texture:candy_ab": "assets/kit/textures/C_Ground_Licorice_16_B__candy_ab.png",
+    "texture:candy_b": "assets/kit/textures/C_Ground_Licorice_16_B__candy_b.png",
+    "texture:candy_bb": "assets/kit/textures/C_Ground_Licorice_16_B__candy_bb.png",
+    "texture:candy_c": "assets/kit/textures/C_Ground_Licorice_16_B__candy_c.png",
+    "texture:candy_cb": "assets/kit/textures/C_Ground_Licorice_16_B__candy_cb.png",
+    "texture:candy_d": "assets/kit/textures/C_Ground_Licorice_16_B__candy_d.png",
+    "texture:candy_db": "assets/kit/textures/C_Ground_Licorice_16_B__candy_db.png",
+    "texture:candy_e": "assets/kit/textures/C_Ground_Licorice_16_B__candy_e.png",
+    "texture:candy_eb": "assets/kit/textures/C_Ground_Licorice_16_B__candy_eb.png",
+    "preview:candy_a": "assets/kit/previews/C_Ground_Licorice_16_B__candy_a.png",
+    "preview:candy_ab": "assets/kit/previews/C_Ground_Licorice_16_B__candy_ab.png",
+    "preview:candy_b": "assets/kit/previews/C_Ground_Licorice_16_B__candy_b.png",
+    "preview:candy_bb": "assets/kit/previews/C_Ground_Licorice_16_B__candy_bb.png",
+    "preview:candy_c": "assets/kit/previews/C_Ground_Licorice_16_B__candy_c.png",
+    "preview:candy_cb": "assets/kit/previews/C_Ground_Licorice_16_B__candy_cb.png",
+    "preview:candy_d": "assets/kit/previews/C_Ground_Licorice_16_B__candy_d.png",
+    "preview:candy_db": "assets/kit/previews/C_Ground_Licorice_16_B__candy_db.png",
+    "preview:candy_e": "assets/kit/previews/C_Ground_Licorice_16_B__candy_e.png",
+    "preview:candy_eb": "assets/kit/previews/C_Ground_Licorice_16_B__candy_eb.png"
+  },
+  "timings": {
+    "build": 0.001,
+    "mesh": 0.015,
+    "bake": 0.135,
+    "render": 3.893
+  }
+}

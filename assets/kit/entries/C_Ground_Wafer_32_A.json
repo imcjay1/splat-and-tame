@@ -1,0 +1,160 @@
+{
+  "name": "C_Ground_Wafer_32_A",
+  "kitId": "C_Ground_Wafer_32_A",
+  "def": "tools/voxel/defs/candy/C_Ground.py",
+  "variant": "Wafer_32_A",
+  "group": "candy",
+  "category": "tile",
+  "example": false,
+  "tier": "S",
+  "texture": "unique",
+  "textureReason": "over budget with the area atlas",
+  "sharedTris": 2562,
+  "tags": [
+    "candy",
+    "ground",
+    "walkable",
+    "tileable"
+  ],
+  "solid": false,
+  "island": "candy",
+  "palettes": [
+    "candy_a",
+    "candy_ab",
+    "candy_b",
+    "candy_bb",
+    "candy_c",
+    "candy_cb",
+    "candy_d",
+    "candy_db",
+    "candy_e",
+    "candy_eb"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    64,
+    8,
+    64
+  ],
+  "span": 64,
+  "footprintStuds": [
+    32.0,
+    4.0,
+    32.0
+  ],
+  "meshSizeStuds": [
+    32.0,
+    4.0,
+    32.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -2.0,
+    -0.0
+  ],
+  "groundY": 4.0,
+  "closedSides": [
+    "+x",
+    "-x",
+    "+z",
+    "-z"
+  ],
+  "tris": 790,
+  "budget": 2400,
+  "overBudget": false,
+  "voxelCount": 31168,
+  "roles": [
+    "grass",
+    "grass.light",
+    "grass.shade",
+    "soil",
+    "soil.shade"
+  ],
+  "atlas": {
+    "width": 512,
+    "height": 512,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "C_Ground_Wafer_32_A",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 790,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        32.0,
+        4.0,
+        32.0
+      ],
+      "centre": [
+        0.0,
+        2.0,
+        0.0
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [
+    {
+      "c": [
+        0.0,
+        2.0,
+        0.0
+      ],
+      "s": [
+        32.0,
+        4.0,
+        32.0
+      ]
+    }
+  ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
+  "geometryHash": "77cf85cad0f3ac75",
+  "glbHash": "dfad6812e97d498d",
+  "textureHash": {
+    "candy_a": "9d8616f8a006222a",
+    "candy_ab": "bfc962d397583e55",
+    "candy_b": "b0f99ff7ee551f08",
+    "candy_bb": "28a5a21719d6e4dd",
+    "candy_c": "80b03d184a3894e6",
+    "candy_cb": "9c40c6aeffefd831",
+    "candy_d": "912544b7d1b9fc76",
+    "candy_db": "300a5d5e1df31a70",
+    "candy_e": "b803721626be314b",
+    "candy_eb": "b1c2295937a0b300"
+  },
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/C_Ground_Wafer_32_A.glb",
+    "texture:candy_a": "assets/kit/textures/C_Ground_Wafer_32_A__candy_a.png",
+    "texture:candy_ab": "assets/kit/textures/C_Ground_Wafer_32_A__candy_ab.png",
+    "texture:candy_b": "assets/kit/textures/C_Ground_Wafer_32_A__candy_b.png",
+    "texture:candy_bb": "assets/kit/textures/C_Ground_Wafer_32_A__candy_bb.png",
+    "texture:candy_c": "assets/kit/textures/C_Ground_Wafer_32_A__candy_c.png",
+    "texture:candy_cb": "assets/kit/textures/C_Ground_Wafer_32_A__candy_cb.png",
+    "texture:candy_d": "assets/kit/textures/C_Ground_Wafer_32_A__candy_d.png",
+    "texture:candy_db": "assets/kit/textures/C_Ground_Wafer_32_A__candy_db.png",
+    "texture:candy_e": "assets/kit/textures/C_Ground_Wafer_32_A__candy_e.png",
+    "texture:candy_eb": "assets/kit/textures/C_Ground_Wafer_32_A__candy_eb.png",
+    "preview:candy_a": "assets/kit/previews/C_Ground_Wafer_32_A__candy_a.png",
+    "preview:candy_ab": "assets/kit/previews/C_Ground_Wafer_32_A__candy_ab.png",
+    "preview:candy_b": "assets/kit/previews/C_Ground_Wafer_32_A__candy_b.png",
+    "preview:candy_bb": "assets/kit/previews/C_Ground_Wafer_32_A__candy_bb.png",
+    "preview:candy_c": "assets/kit/previews/C_Ground_Wafer_32_A__candy_c.png",
+    "preview:candy_cb": "assets/kit/previews/C_Ground_Wafer_32_A__candy_cb.png",
+    "preview:candy_d": "assets/kit/previews/C_Ground_Wafer_32_A__candy_d.png",
+    "preview:candy_db": "assets/kit/previews/C_Ground_Wafer_32_A__candy_db.png",
+    "preview:candy_e": "assets/kit/previews/C_Ground_Wafer_32_A__candy_e.png",
+    "preview:candy_eb": "assets/kit/previews/C_Ground_Wafer_32_A__candy_eb.png"
+  },
+  "timings": {
+    "build": 0.002,
+    "mesh": 0.036,
+    "bake": 1.027,
+    "render": 9.156
+  }
+}

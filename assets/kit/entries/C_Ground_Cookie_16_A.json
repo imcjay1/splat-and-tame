@@ -1,0 +1,139 @@
+{
+  "name": "C_Ground_Cookie_16_A",
+  "kitId": "C_Ground_Cookie_16_A",
+  "def": "tools/voxel/defs/candy/C_Ground.py",
+  "variant": "Cookie_16_A",
+  "group": "candy",
+  "category": "tile",
+  "example": false,
+  "tier": "S",
+  "texture": "shared",
+  "textureReason": "default",
+  "sharedTris": 1320,
+  "tags": [
+    "candy",
+    "ground",
+    "walkable",
+    "tileable"
+  ],
+  "solid": false,
+  "island": "candy",
+  "palettes": [
+    "candy_a",
+    "candy_ab",
+    "candy_b",
+    "candy_bb",
+    "candy_c",
+    "candy_cb",
+    "candy_d",
+    "candy_db",
+    "candy_e",
+    "candy_eb"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    32,
+    8,
+    32
+  ],
+  "span": 32,
+  "footprintStuds": [
+    16.0,
+    4.0,
+    16.0
+  ],
+  "meshSizeStuds": [
+    16.0,
+    4.0,
+    16.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -2.0,
+    -0.0
+  ],
+  "groundY": 4.0,
+  "closedSides": [
+    "+x",
+    "-x",
+    "+z",
+    "-z"
+  ],
+  "tris": 1320,
+  "budget": 2400,
+  "overBudget": false,
+  "voxelCount": 7936,
+  "roles": [
+    "grass",
+    "grass.dark",
+    "grass.light",
+    "soil",
+    "soil.shade"
+  ],
+  "atlas": {
+    "width": 1024,
+    "height": 1024,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "C_Ground_Cookie_16_A",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 1320,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        16.0,
+        4.0,
+        16.0
+      ],
+      "centre": [
+        0.0,
+        2.0,
+        0.0
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [
+    {
+      "c": [
+        0.0,
+        2.0,
+        0.0
+      ],
+      "s": [
+        16.0,
+        4.0,
+        16.0
+      ]
+    }
+  ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
+  "geometryHash": "1bb8696cadfaed00",
+  "glbHash": "3ffec3e7b804b30b",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/C_Ground_Cookie_16_A.glb",
+    "preview:candy_a": "assets/kit/previews/C_Ground_Cookie_16_A__candy_a.png",
+    "preview:candy_ab": "assets/kit/previews/C_Ground_Cookie_16_A__candy_ab.png",
+    "preview:candy_b": "assets/kit/previews/C_Ground_Cookie_16_A__candy_b.png",
+    "preview:candy_bb": "assets/kit/previews/C_Ground_Cookie_16_A__candy_bb.png",
+    "preview:candy_c": "assets/kit/previews/C_Ground_Cookie_16_A__candy_c.png",
+    "preview:candy_cb": "assets/kit/previews/C_Ground_Cookie_16_A__candy_cb.png",
+    "preview:candy_d": "assets/kit/previews/C_Ground_Cookie_16_A__candy_d.png",
+    "preview:candy_db": "assets/kit/previews/C_Ground_Cookie_16_A__candy_db.png",
+    "preview:candy_e": "assets/kit/previews/C_Ground_Cookie_16_A__candy_e.png",
+    "preview:candy_eb": "assets/kit/previews/C_Ground_Cookie_16_A__candy_eb.png"
+  },
+  "timings": {
+    "build": 0.001,
+    "mesh": 0.016,
+    "bake": 1.374,
+    "render": 7.675
+  }
+}

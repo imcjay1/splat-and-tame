@@ -1,0 +1,217 @@
+{
+  "name": "C_WaferCastle_A",
+  "kitId": "C_WaferCastle_A",
+  "def": "tools/voxel/defs/candy/C_WaferCastle.py",
+  "variant": "A",
+  "group": "candy",
+  "category": "building",
+  "example": false,
+  "tier": "S",
+  "texture": "unique",
+  "textureReason": "area atlas costs over 1.5x the triangles",
+  "sharedTris": 4926,
+  "tags": [
+    "candy",
+    "setpiece",
+    "tall",
+    "solid"
+  ],
+  "solid": true,
+  "island": "candy",
+  "palettes": [
+    "candy_a",
+    "candy_ab",
+    "candy_b",
+    "candy_bb",
+    "candy_c",
+    "candy_cb",
+    "candy_d",
+    "candy_db",
+    "candy_e",
+    "candy_eb"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    48,
+    76,
+    48
+  ],
+  "span": 76,
+  "footprintStuds": [
+    24.0,
+    38.0,
+    24.0
+  ],
+  "meshSizeStuds": [
+    24.0,
+    38.0,
+    24.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -19.0,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 2598,
+  "budget": 6000,
+  "overBudget": false,
+  "voxelCount": 41870,
+  "roles": [
+    "choc",
+    "choc.light",
+    "cloth.shade",
+    "roof",
+    "trim",
+    "wood",
+    "wood.shade"
+  ],
+  "atlas": {
+    "width": 1024,
+    "height": 512,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "C_WaferCastle_A",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 2598,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        24.0,
+        38.0,
+        24.0
+      ],
+      "centre": [
+        0.0,
+        19.0,
+        0.0
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [
+    {
+      "c": [
+        -10.0,
+        12.0,
+        -10.0
+      ],
+      "s": [
+        4.0,
+        24.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        -10.0,
+        12.0,
+        10.0
+      ],
+      "s": [
+        4.0,
+        24.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        8.0,
+        0.0
+      ],
+      "s": [
+        16.0,
+        16.0,
+        16.0
+      ]
+    },
+    {
+      "c": [
+        10.0,
+        12.0,
+        -10.0
+      ],
+      "s": [
+        4.0,
+        24.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        10.0,
+        12.0,
+        10.0
+      ],
+      "s": [
+        4.0,
+        24.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        24.0,
+        0.0
+      ],
+      "s": [
+        8.0,
+        16.0,
+        8.0
+      ]
+    }
+  ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
+  "geometryHash": "6790d8cd0e5ddba8",
+  "glbHash": "3df3d9e411f8fc9a",
+  "textureHash": {
+    "candy_a": "e6d0fa8a44748119",
+    "candy_ab": "e6d0fa8a44748119",
+    "candy_b": "cf3ffd8913d7eb2a",
+    "candy_bb": "cf3ffd8913d7eb2a",
+    "candy_c": "f88aaa47056600f4",
+    "candy_cb": "f88aaa47056600f4",
+    "candy_d": "6e71ff5e8d2fdfbd",
+    "candy_db": "6e71ff5e8d2fdfbd",
+    "candy_e": "a8952332aabcf547",
+    "candy_eb": "a8952332aabcf547"
+  },
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/C_WaferCastle_A.glb",
+    "texture:candy_a": "assets/kit/textures/C_WaferCastle_A__candy_a.png",
+    "texture:candy_ab": "assets/kit/textures/C_WaferCastle_A__candy_ab.png",
+    "texture:candy_b": "assets/kit/textures/C_WaferCastle_A__candy_b.png",
+    "texture:candy_bb": "assets/kit/textures/C_WaferCastle_A__candy_bb.png",
+    "texture:candy_c": "assets/kit/textures/C_WaferCastle_A__candy_c.png",
+    "texture:candy_cb": "assets/kit/textures/C_WaferCastle_A__candy_cb.png",
+    "texture:candy_d": "assets/kit/textures/C_WaferCastle_A__candy_d.png",
+    "texture:candy_db": "assets/kit/textures/C_WaferCastle_A__candy_db.png",
+    "texture:candy_e": "assets/kit/textures/C_WaferCastle_A__candy_e.png",
+    "texture:candy_eb": "assets/kit/textures/C_WaferCastle_A__candy_eb.png",
+    "preview:candy_a": "assets/kit/previews/C_WaferCastle_A__candy_a.png",
+    "preview:candy_ab": "assets/kit/previews/C_WaferCastle_A__candy_ab.png",
+    "preview:candy_b": "assets/kit/previews/C_WaferCastle_A__candy_b.png",
+    "preview:candy_bb": "assets/kit/previews/C_WaferCastle_A__candy_bb.png",
+    "preview:candy_c": "assets/kit/previews/C_WaferCastle_A__candy_c.png",
+    "preview:candy_cb": "assets/kit/previews/C_WaferCastle_A__candy_cb.png",
+    "preview:candy_d": "assets/kit/previews/C_WaferCastle_A__candy_d.png",
+    "preview:candy_db": "assets/kit/previews/C_WaferCastle_A__candy_db.png",
+    "preview:candy_e": "assets/kit/previews/C_WaferCastle_A__candy_e.png",
+    "preview:candy_eb": "assets/kit/previews/C_WaferCastle_A__candy_eb.png"
+  },
+  "timings": {
+    "build": 0.384,
+    "mesh": 0.191,
+    "bake": 6.542,
+    "render": 18.059
+  }
+}

@@ -1,15 +1,15 @@
 {
   "name": "C_GumdropBush_S_A",
   "kitId": "C_GumdropBush_S_A",
-  "def": "tools/voxel/defs/candy/GumdropBush.py",
+  "def": "tools/voxel/defs/candy/C_GumdropBush.py",
   "variant": "S_A",
   "group": "candy",
   "category": "foliage",
   "example": false,
   "tier": "S",
   "texture": "unique",
-  "textureReason": "over budget with the area atlas",
-  "sharedTris": 566,
+  "textureReason": "area atlas costs over 1.5x the triangles",
+  "sharedTris": 480,
   "tags": [
     "candy",
     "bush",
@@ -44,20 +44,20 @@
   ],
   "meshSizeStuds": [
     7.0,
-    4.5,
+    4.0,
     4.5
   ],
   "pivotOffset": [
     -0.0,
-    -2.25,
+    -2.0,
     0.25
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 374,
+  "tris": 270,
   "budget": 500,
   "overBudget": false,
-  "voxelCount": 530,
+  "voxelCount": 416,
   "roles": [
     "cloth.shade",
     "cloth.shade.light",
@@ -76,17 +76,17 @@
       "name": "C_GumdropBush_S_A",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 374,
+      "tris": 270,
       "transparency": 0.0,
       "role": null,
       "size": [
         7.0,
-        4.5,
+        4.0,
         4.5
       ],
       "centre": [
         0.0,
-        2.25,
+        2.0,
         -0.25
       ],
       "colour": null
@@ -97,138 +97,54 @@
       "c": [
         0.0,
         1.0,
-        -0.5
+        -1.0
       ],
       "s": [
         8.0,
         2.0,
-        1.0
-      ]
-    },
-    {
-      "c": [
-        -0.5,
-        1.0,
-        0.5
-      ],
-      "s": [
-        7.0,
-        2.0,
-        1.0
-      ]
-    },
-    {
-      "c": [
-        0.0,
-        1.0,
-        -1.5
-      ],
-      "s": [
-        6.0,
-        2.0,
-        1.0
-      ]
-    },
-    {
-      "c": [
-        -1.5,
-        1.0,
-        1.5
-      ],
-      "s": [
-        3.0,
-        2.0,
-        1.0
-      ]
-    },
-    {
-      "c": [
-        1.5,
-        1.0,
-        -2.5
-      ],
-      "s": [
-        1.0,
-        2.0,
-        1.0
-      ]
-    },
-    {
-      "c": [
-        1.5,
-        1.0,
-        1.5
-      ],
-      "s": [
-        1.0,
-        2.0,
-        1.0
-      ]
-    },
-    {
-      "c": [
-        0.0,
-        2.5,
-        0.0
-      ],
-      "s": [
-        6.0,
-        1.0,
         2.0
       ]
     },
     {
       "c": [
+        -1.0,
         1.0,
-        2.5,
-        -1.5
+        1.0
+      ],
+      "s": [
+        6.0,
+        2.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        3.0,
+        0.0
       ],
       "s": [
         4.0,
-        1.0,
-        1.0
-      ]
-    },
-    {
-      "c": [
-        0.0,
-        2.5,
-        1.5
-      ],
-      "s": [
         2.0,
-        1.0,
-        1.0
-      ]
-    },
-    {
-      "c": [
-        0.0,
-        3.5,
-        0.0
-      ],
-      "s": [
-        2.0,
-        1.0,
-        2.0
+        4.0
       ]
     }
   ],
   "collisionMode": "kit",
   "collisionLimit": 12,
-  "geometryHash": "a77002c51ceeddbf",
-  "glbHash": "d59763cdecc94d1e",
+  "geometryHash": "0b2392412cce89d3",
+  "glbHash": "70aa47ee14a09627",
   "textureHash": {
-    "candy_a": "7879099117d0ab51",
-    "candy_ab": "a6340373d4a549d1",
-    "candy_b": "41ec42d8ec21623e",
-    "candy_bb": "ef6b6c1764dc8028",
-    "candy_c": "f8b521e36d945a60",
-    "candy_cb": "c7bdf2c37eb9050a",
-    "candy_d": "916253b9f7211a7d",
-    "candy_db": "64967d301a5c7ddd",
-    "candy_e": "5643df8bb36f8d5c",
-    "candy_eb": "f2bc7fe74290c354"
+    "candy_a": "f79d541edc297927",
+    "candy_ab": "c9a9ba78ac45921b",
+    "candy_b": "a6b5b7063ccb6482",
+    "candy_bb": "09ba896193355192",
+    "candy_c": "a874aac276c13a8e",
+    "candy_cb": "35e62852501e5781",
+    "candy_d": "0944d7a7557148bc",
+    "candy_db": "707b739ceac8f400",
+    "candy_e": "c425338d6a35a759",
+    "candy_eb": "3bfa48cb6d769224"
   },
   "spec": {},
   "sockets": null,
@@ -243,13 +159,23 @@
     "texture:candy_d": "assets/kit/textures/C_GumdropBush_S_A__candy_d.png",
     "texture:candy_db": "assets/kit/textures/C_GumdropBush_S_A__candy_db.png",
     "texture:candy_e": "assets/kit/textures/C_GumdropBush_S_A__candy_e.png",
-    "texture:candy_eb": "assets/kit/textures/C_GumdropBush_S_A__candy_eb.png"
+    "texture:candy_eb": "assets/kit/textures/C_GumdropBush_S_A__candy_eb.png",
+    "preview:candy_a": "assets/kit/previews/C_GumdropBush_S_A__candy_a.png",
+    "preview:candy_ab": "assets/kit/previews/C_GumdropBush_S_A__candy_ab.png",
+    "preview:candy_b": "assets/kit/previews/C_GumdropBush_S_A__candy_b.png",
+    "preview:candy_bb": "assets/kit/previews/C_GumdropBush_S_A__candy_bb.png",
+    "preview:candy_c": "assets/kit/previews/C_GumdropBush_S_A__candy_c.png",
+    "preview:candy_cb": "assets/kit/previews/C_GumdropBush_S_A__candy_cb.png",
+    "preview:candy_d": "assets/kit/previews/C_GumdropBush_S_A__candy_d.png",
+    "preview:candy_db": "assets/kit/previews/C_GumdropBush_S_A__candy_db.png",
+    "preview:candy_e": "assets/kit/previews/C_GumdropBush_S_A__candy_e.png",
+    "preview:candy_eb": "assets/kit/previews/C_GumdropBush_S_A__candy_eb.png"
   },
   "timings": {
     "build": 0.001,
-    "mesh": 0.002,
-    "bake": 0.161,
-    "render": 0.0
+    "mesh": 0.01,
+    "bake": 0.229,
+    "render": 3.916
   },
   "roblox": {
     "model": null,

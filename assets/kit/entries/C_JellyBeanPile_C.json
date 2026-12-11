@@ -1,0 +1,167 @@
+{
+  "name": "C_JellyBeanPile_C",
+  "kitId": "C_JellyBeanPile_C",
+  "def": "tools/voxel/defs/candy/C_JellyBeanPile.py",
+  "variant": "C",
+  "group": "candy",
+  "category": "building",
+  "example": false,
+  "tier": "S",
+  "texture": "unique",
+  "textureReason": "over budget with the area atlas",
+  "sharedTris": 8158,
+  "tags": [
+    "candy",
+    "setpiece",
+    "tall",
+    "solid"
+  ],
+  "solid": true,
+  "island": "candy",
+  "palettes": [
+    "candy_a",
+    "candy_ab",
+    "candy_b",
+    "candy_bb",
+    "candy_c",
+    "candy_cb",
+    "candy_d",
+    "candy_db",
+    "candy_e",
+    "candy_eb"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    64,
+    52,
+    64
+  ],
+  "span": 64,
+  "footprintStuds": [
+    32.0,
+    26.0,
+    32.0
+  ],
+  "meshSizeStuds": [
+    23.0,
+    22.0,
+    22.5
+  ],
+  "pivotOffset": [
+    -0.0,
+    -11.0,
+    -0.75
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 4888,
+  "budget": 6000,
+  "overBudget": false,
+  "voxelCount": 16794,
+  "roles": [
+    "cloth.shade",
+    "cloth.shade.light",
+    "cloth.shade.shade",
+    "leaf",
+    "leaf.light",
+    "leaf.shade",
+    "leaf_alt",
+    "leaf_alt.light",
+    "orange",
+    "orange.light",
+    "orange.shade",
+    "roof",
+    "roof.light",
+    "roof.shade",
+    "sky",
+    "sky.light",
+    "sky.shade"
+  ],
+  "atlas": {
+    "width": 1024,
+    "height": 512,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "C_JellyBeanPile_C",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 4888,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        23.0,
+        22.0,
+        22.5
+      ],
+      "centre": [
+        0.0,
+        11.0,
+        0.75
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [
+    {
+      "c": [
+        0.0,
+        4.0,
+        0.0
+      ],
+      "s": [
+        16.0,
+        8.0,
+        16.0
+      ]
+    }
+  ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
+  "geometryHash": "c028e54f3164f7a6",
+  "glbHash": "d409552d3df1f3d6",
+  "textureHash": {
+    "candy_a": "8dff60f8f72dfeb5",
+    "candy_ab": "9ac990deb9dc79cc",
+    "candy_b": "70536a74ca56d6aa",
+    "candy_bb": "e23391a1cf537f8a",
+    "candy_c": "33be578ef6772e94",
+    "candy_cb": "8b31a818148d24dc",
+    "candy_d": "6ee459e62a7d8e15",
+    "candy_db": "b8b28faafc9c8825",
+    "candy_e": "ab28073383e7daaa",
+    "candy_eb": "a60c05ac341ec065"
+  },
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/C_JellyBeanPile_C.glb",
+    "texture:candy_a": "assets/kit/textures/C_JellyBeanPile_C__candy_a.png",
+    "texture:candy_ab": "assets/kit/textures/C_JellyBeanPile_C__candy_ab.png",
+    "texture:candy_b": "assets/kit/textures/C_JellyBeanPile_C__candy_b.png",
+    "texture:candy_bb": "assets/kit/textures/C_JellyBeanPile_C__candy_bb.png",
+    "texture:candy_c": "assets/kit/textures/C_JellyBeanPile_C__candy_c.png",
+    "texture:candy_cb": "assets/kit/textures/C_JellyBeanPile_C__candy_cb.png",
+    "texture:candy_d": "assets/kit/textures/C_JellyBeanPile_C__candy_d.png",
+    "texture:candy_db": "assets/kit/textures/C_JellyBeanPile_C__candy_db.png",
+    "texture:candy_e": "assets/kit/textures/C_JellyBeanPile_C__candy_e.png",
+    "texture:candy_eb": "assets/kit/textures/C_JellyBeanPile_C__candy_eb.png",
+    "preview:candy_a": "assets/kit/previews/C_JellyBeanPile_C__candy_a.png",
+    "preview:candy_ab": "assets/kit/previews/C_JellyBeanPile_C__candy_ab.png",
+    "preview:candy_b": "assets/kit/previews/C_JellyBeanPile_C__candy_b.png",
+    "preview:candy_bb": "assets/kit/previews/C_JellyBeanPile_C__candy_bb.png",
+    "preview:candy_c": "assets/kit/previews/C_JellyBeanPile_C__candy_c.png",
+    "preview:candy_cb": "assets/kit/previews/C_JellyBeanPile_C__candy_cb.png",
+    "preview:candy_d": "assets/kit/previews/C_JellyBeanPile_C__candy_d.png",
+    "preview:candy_db": "assets/kit/previews/C_JellyBeanPile_C__candy_db.png",
+    "preview:candy_e": "assets/kit/previews/C_JellyBeanPile_C__candy_e.png",
+    "preview:candy_eb": "assets/kit/previews/C_JellyBeanPile_C__candy_eb.png"
+  },
+  "timings": {
+    "build": 0.172,
+    "mesh": 0.167,
+    "bake": 6.087,
+    "render": 16.577
+  }
+}

@@ -1,14 +1,14 @@
 {
   "name": "C_CaramelDune_C",
   "kitId": "C_CaramelDune_C",
-  "def": "tools/voxel/defs/candy/CaramelDune.py",
+  "def": "tools/voxel/defs/candy/C_CaramelDune.py",
   "variant": "C",
   "group": "candy",
   "category": "cliff",
   "example": false,
   "tier": "S",
-  "texture": "shared",
-  "textureReason": "default",
+  "texture": "unique",
+  "textureReason": "area atlas costs over 1.5x the triangles",
   "sharedTris": 2388,
   "tags": [
     "candy",
@@ -54,7 +54,7 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 2388,
+  "tris": 1080,
   "budget": 2500,
   "overBudget": false,
   "voxelCount": 7644,
@@ -66,8 +66,8 @@
     "trim"
   ],
   "atlas": {
-    "width": 1024,
-    "height": 1024,
+    "width": 512,
+    "height": 256,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -75,7 +75,7 @@
       "name": "C_CaramelDune_C",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 2388,
+      "tris": 1080,
       "transparency": 0.0,
       "role": null,
       "size": [
@@ -179,19 +179,50 @@
   ],
   "collisionMode": "kit",
   "collisionLimit": 12,
-  "geometryHash": "a3d5789b12710e46",
-  "glbHash": "8a846e26e597abe3",
-  "textureHash": {},
+  "geometryHash": "9ebe6c3d4792db95",
+  "glbHash": "c7854d6fe9994f60",
+  "textureHash": {
+    "candy_a": "126611a3cc725c5b",
+    "candy_ab": "126611a3cc725c5b",
+    "candy_b": "d2351e0f374e0097",
+    "candy_bb": "d2351e0f374e0097",
+    "candy_c": "dcf99f70e06c2152",
+    "candy_cb": "dcf99f70e06c2152",
+    "candy_d": "641fef9260121ad4",
+    "candy_db": "641fef9260121ad4",
+    "candy_e": "dcf99f70e06c2152",
+    "candy_eb": "dcf99f70e06c2152"
+  },
   "spec": {},
   "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/C_CaramelDune_C.glb"
+    "glb": "assets/kit/meshes/C_CaramelDune_C.glb",
+    "texture:candy_a": "assets/kit/textures/C_CaramelDune_C__candy_a.png",
+    "texture:candy_ab": "assets/kit/textures/C_CaramelDune_C__candy_ab.png",
+    "texture:candy_b": "assets/kit/textures/C_CaramelDune_C__candy_b.png",
+    "texture:candy_bb": "assets/kit/textures/C_CaramelDune_C__candy_bb.png",
+    "texture:candy_c": "assets/kit/textures/C_CaramelDune_C__candy_c.png",
+    "texture:candy_cb": "assets/kit/textures/C_CaramelDune_C__candy_cb.png",
+    "texture:candy_d": "assets/kit/textures/C_CaramelDune_C__candy_d.png",
+    "texture:candy_db": "assets/kit/textures/C_CaramelDune_C__candy_db.png",
+    "texture:candy_e": "assets/kit/textures/C_CaramelDune_C__candy_e.png",
+    "texture:candy_eb": "assets/kit/textures/C_CaramelDune_C__candy_eb.png",
+    "preview:candy_a": "assets/kit/previews/C_CaramelDune_C__candy_a.png",
+    "preview:candy_ab": "assets/kit/previews/C_CaramelDune_C__candy_ab.png",
+    "preview:candy_b": "assets/kit/previews/C_CaramelDune_C__candy_b.png",
+    "preview:candy_bb": "assets/kit/previews/C_CaramelDune_C__candy_bb.png",
+    "preview:candy_c": "assets/kit/previews/C_CaramelDune_C__candy_c.png",
+    "preview:candy_cb": "assets/kit/previews/C_CaramelDune_C__candy_cb.png",
+    "preview:candy_d": "assets/kit/previews/C_CaramelDune_C__candy_d.png",
+    "preview:candy_db": "assets/kit/previews/C_CaramelDune_C__candy_db.png",
+    "preview:candy_e": "assets/kit/previews/C_CaramelDune_C__candy_e.png",
+    "preview:candy_eb": "assets/kit/previews/C_CaramelDune_C__candy_eb.png"
   },
   "timings": {
     "build": 0.002,
-    "mesh": 0.009,
-    "bake": 0.0,
-    "render": 0.0
+    "mesh": 0.031,
+    "bake": 0.963,
+    "render": 4.952
   },
   "roblox": {
     "model": null,

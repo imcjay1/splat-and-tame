@@ -1,7 +1,7 @@
 {
   "name": "C_MarshmallowStack_A",
   "kitId": "C_MarshmallowStack_A",
-  "def": "tools/voxel/defs/candy/MarshmallowStack.py",
+  "def": "tools/voxel/defs/candy/C_MarshmallowStack.py",
   "variant": "A",
   "group": "candy",
   "category": "prop",
@@ -9,7 +9,7 @@
   "tier": "S",
   "texture": "unique",
   "textureReason": "over budget with the area atlas",
-  "sharedTris": 1238,
+  "sharedTris": 642,
   "tags": [
     "candy",
     "decor",
@@ -53,10 +53,10 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 952,
+  "tris": 220,
   "budget": 500,
-  "overBudget": true,
-  "voxelCount": 2648,
+  "overBudget": false,
+  "voxelCount": 3440,
   "roles": [
     "choc",
     "roof",
@@ -75,7 +75,7 @@
       "name": "C_MarshmallowStack_A",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 952,
+      "tris": 220,
       "transparency": 0.0,
       "role": null,
       "size": [
@@ -95,7 +95,19 @@
     {
       "c": [
         0.0,
-        3.0,
+        1.0,
+        0.0
+      ],
+      "s": [
+        8.0,
+        2.0,
+        8.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        5.0,
         0.0
       ],
       "s": [
@@ -106,80 +118,80 @@
     },
     {
       "c": [
-        0.0,
-        3.0,
+        1.0,
+        4.0,
         -3.0
       ],
       "s": [
-        4.0,
         6.0,
+        4.0,
         2.0
       ]
     },
     {
       "c": [
-        0.0,
+        1.0,
         4.0,
         3.0
       ],
       "s": [
-        4.0,
-        8.0,
-        2.0
-      ]
-    },
-    {
-      "c": [
-        0.0,
-        7.0,
-        1.0
-      ],
-      "s": [
-        8.0,
-        2.0,
-        2.0
-      ]
-    },
-    {
-      "c": [
-        0.0,
-        9.0,
-        -1.0
-      ],
-      "s": [
-        4.0,
         6.0,
+        4.0,
         2.0
       ]
     },
     {
       "c": [
         0.0,
-        10.0,
-        1.0
+        8.0,
+        3.0
       ],
       "s": [
         4.0,
         4.0,
         2.0
+      ]
+    },
+    {
+      "c": [
+        -1.0,
+        9.0,
+        0.0
+      ],
+      "s": [
+        6.0,
+        2.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        11.0,
+        0.0
+      ],
+      "s": [
+        4.0,
+        2.0,
+        4.0
       ]
     }
   ],
   "collisionMode": "kit",
   "collisionLimit": 12,
-  "geometryHash": "025cc579818ed596",
-  "glbHash": "c3bb6215c05e4fd4",
+  "geometryHash": "93dace841f733aed",
+  "glbHash": "ce6b0f5f53851513",
   "textureHash": {
-    "candy_a": "c7ed1231011170e2",
-    "candy_ab": "c7ed1231011170e2",
-    "candy_b": "4202bc67feaa5b74",
-    "candy_bb": "4202bc67feaa5b74",
-    "candy_c": "d7d7b1fb01b488ff",
-    "candy_cb": "d7d7b1fb01b488ff",
-    "candy_d": "cf4070d19e9c61a2",
-    "candy_db": "cf4070d19e9c61a2",
-    "candy_e": "774dcfa016fd712f",
-    "candy_eb": "774dcfa016fd712f"
+    "candy_a": "2d47e1d4c21cee4e",
+    "candy_ab": "2d47e1d4c21cee4e",
+    "candy_b": "55c3f62820160bd3",
+    "candy_bb": "55c3f62820160bd3",
+    "candy_c": "8667a0f2d753eac1",
+    "candy_cb": "8667a0f2d753eac1",
+    "candy_d": "be58507468859d6f",
+    "candy_db": "be58507468859d6f",
+    "candy_e": "279578b37528eadd",
+    "candy_eb": "279578b37528eadd"
   },
   "spec": {},
   "sockets": null,
@@ -194,13 +206,23 @@
     "texture:candy_d": "assets/kit/textures/C_MarshmallowStack_A__candy_d.png",
     "texture:candy_db": "assets/kit/textures/C_MarshmallowStack_A__candy_db.png",
     "texture:candy_e": "assets/kit/textures/C_MarshmallowStack_A__candy_e.png",
-    "texture:candy_eb": "assets/kit/textures/C_MarshmallowStack_A__candy_eb.png"
+    "texture:candy_eb": "assets/kit/textures/C_MarshmallowStack_A__candy_eb.png",
+    "preview:candy_a": "assets/kit/previews/C_MarshmallowStack_A__candy_a.png",
+    "preview:candy_ab": "assets/kit/previews/C_MarshmallowStack_A__candy_ab.png",
+    "preview:candy_b": "assets/kit/previews/C_MarshmallowStack_A__candy_b.png",
+    "preview:candy_bb": "assets/kit/previews/C_MarshmallowStack_A__candy_bb.png",
+    "preview:candy_c": "assets/kit/previews/C_MarshmallowStack_A__candy_c.png",
+    "preview:candy_cb": "assets/kit/previews/C_MarshmallowStack_A__candy_cb.png",
+    "preview:candy_d": "assets/kit/previews/C_MarshmallowStack_A__candy_d.png",
+    "preview:candy_db": "assets/kit/previews/C_MarshmallowStack_A__candy_db.png",
+    "preview:candy_e": "assets/kit/previews/C_MarshmallowStack_A__candy_e.png",
+    "preview:candy_eb": "assets/kit/previews/C_MarshmallowStack_A__candy_eb.png"
   },
   "timings": {
-    "build": 0.001,
-    "mesh": 0.007,
-    "bake": 0.435,
-    "render": 0.0
+    "build": 0.005,
+    "mesh": 0.024,
+    "bake": 0.537,
+    "render": 7.732
   },
   "roblox": {
     "model": null,

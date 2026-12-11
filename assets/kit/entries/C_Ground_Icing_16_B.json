@@ -1,0 +1,142 @@
+{
+  "name": "C_Ground_Icing_16_B",
+  "kitId": "C_Ground_Icing_16_B",
+  "def": "tools/voxel/defs/candy/C_Ground.py",
+  "variant": "Icing_16_B",
+  "group": "candy",
+  "category": "tile",
+  "example": false,
+  "tier": "S",
+  "texture": "shared",
+  "textureReason": "default",
+  "sharedTris": 1116,
+  "tags": [
+    "candy",
+    "ground",
+    "walkable",
+    "tileable"
+  ],
+  "solid": false,
+  "island": "candy",
+  "palettes": [
+    "candy_a",
+    "candy_ab",
+    "candy_b",
+    "candy_bb",
+    "candy_c",
+    "candy_cb",
+    "candy_d",
+    "candy_db",
+    "candy_e",
+    "candy_eb"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    32,
+    8,
+    32
+  ],
+  "span": 32,
+  "footprintStuds": [
+    16.0,
+    4.0,
+    16.0
+  ],
+  "meshSizeStuds": [
+    16.0,
+    4.0,
+    16.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -2.0,
+    -0.0
+  ],
+  "groundY": 4.0,
+  "closedSides": [
+    "+x",
+    "-x",
+    "+z",
+    "-z"
+  ],
+  "tris": 1116,
+  "budget": 2400,
+  "overBudget": false,
+  "voxelCount": 7744,
+  "roles": [
+    "grass",
+    "grass.light",
+    "grass.shade",
+    "leaf",
+    "leaf_alt",
+    "roof",
+    "soil",
+    "soil.shade"
+  ],
+  "atlas": {
+    "width": 1024,
+    "height": 1024,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "C_Ground_Icing_16_B",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 1116,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        16.0,
+        4.0,
+        16.0
+      ],
+      "centre": [
+        0.0,
+        2.0,
+        0.0
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [
+    {
+      "c": [
+        0.0,
+        2.0,
+        0.0
+      ],
+      "s": [
+        16.0,
+        4.0,
+        16.0
+      ]
+    }
+  ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
+  "geometryHash": "da649d0139a46254",
+  "glbHash": "2b89e3dfbb90d242",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/C_Ground_Icing_16_B.glb",
+    "preview:candy_a": "assets/kit/previews/C_Ground_Icing_16_B__candy_a.png",
+    "preview:candy_ab": "assets/kit/previews/C_Ground_Icing_16_B__candy_ab.png",
+    "preview:candy_b": "assets/kit/previews/C_Ground_Icing_16_B__candy_b.png",
+    "preview:candy_bb": "assets/kit/previews/C_Ground_Icing_16_B__candy_bb.png",
+    "preview:candy_c": "assets/kit/previews/C_Ground_Icing_16_B__candy_c.png",
+    "preview:candy_cb": "assets/kit/previews/C_Ground_Icing_16_B__candy_cb.png",
+    "preview:candy_d": "assets/kit/previews/C_Ground_Icing_16_B__candy_d.png",
+    "preview:candy_db": "assets/kit/previews/C_Ground_Icing_16_B__candy_db.png",
+    "preview:candy_e": "assets/kit/previews/C_Ground_Icing_16_B__candy_e.png",
+    "preview:candy_eb": "assets/kit/previews/C_Ground_Icing_16_B__candy_eb.png"
+  },
+  "timings": {
+    "build": 0.001,
+    "mesh": 0.016,
+    "bake": 0.0,
+    "render": 6.975
+  }
+}

@@ -1,0 +1,164 @@
+{
+  "name": "C_Ground_Icing_32_A",
+  "kitId": "C_Ground_Icing_32_A",
+  "def": "tools/voxel/defs/candy/C_Ground.py",
+  "variant": "Icing_32_A",
+  "group": "candy",
+  "category": "tile",
+  "example": false,
+  "tier": "S",
+  "texture": "unique",
+  "textureReason": "area atlas costs over 1.5x the triangles",
+  "sharedTris": 1940,
+  "tags": [
+    "candy",
+    "ground",
+    "walkable",
+    "tileable"
+  ],
+  "solid": false,
+  "island": "candy",
+  "palettes": [
+    "candy_a",
+    "candy_ab",
+    "candy_b",
+    "candy_bb",
+    "candy_c",
+    "candy_cb",
+    "candy_d",
+    "candy_db",
+    "candy_e",
+    "candy_eb"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    64,
+    8,
+    64
+  ],
+  "span": 64,
+  "footprintStuds": [
+    32.0,
+    4.0,
+    32.0
+  ],
+  "meshSizeStuds": [
+    32.0,
+    4.0,
+    32.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -2.0,
+    -0.0
+  ],
+  "groundY": 4.0,
+  "closedSides": [
+    "+x",
+    "-x",
+    "+z",
+    "-z"
+  ],
+  "tris": 1100,
+  "budget": 2400,
+  "overBudget": false,
+  "voxelCount": 30992,
+  "roles": [
+    "cloth.shade",
+    "grass",
+    "grass.light",
+    "grass.shade",
+    "leaf",
+    "leaf_alt",
+    "roof",
+    "soil",
+    "soil.shade"
+  ],
+  "atlas": {
+    "width": 512,
+    "height": 512,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "C_Ground_Icing_32_A",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 1100,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        32.0,
+        4.0,
+        32.0
+      ],
+      "centre": [
+        0.0,
+        2.0,
+        0.0
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [
+    {
+      "c": [
+        0.0,
+        2.0,
+        0.0
+      ],
+      "s": [
+        32.0,
+        4.0,
+        32.0
+      ]
+    }
+  ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
+  "geometryHash": "d1e12c2086eca693",
+  "glbHash": "1625ed540cfa8b20",
+  "textureHash": {
+    "candy_a": "fa4f4d5800761032",
+    "candy_ab": "b96b1e5a9e5ac723",
+    "candy_b": "ef1f7702c4a456c5",
+    "candy_bb": "1daf64182893a53a",
+    "candy_c": "d496d0ba47a8eca9",
+    "candy_cb": "033d1440c86849bb",
+    "candy_d": "4033205bf3ddaec4",
+    "candy_db": "dc17a8a8b6c79d30",
+    "candy_e": "06669bf4eb94cc45",
+    "candy_eb": "7a76b9558b8c6b7c"
+  },
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/C_Ground_Icing_32_A.glb",
+    "texture:candy_a": "assets/kit/textures/C_Ground_Icing_32_A__candy_a.png",
+    "texture:candy_ab": "assets/kit/textures/C_Ground_Icing_32_A__candy_ab.png",
+    "texture:candy_b": "assets/kit/textures/C_Ground_Icing_32_A__candy_b.png",
+    "texture:candy_bb": "assets/kit/textures/C_Ground_Icing_32_A__candy_bb.png",
+    "texture:candy_c": "assets/kit/textures/C_Ground_Icing_32_A__candy_c.png",
+    "texture:candy_cb": "assets/kit/textures/C_Ground_Icing_32_A__candy_cb.png",
+    "texture:candy_d": "assets/kit/textures/C_Ground_Icing_32_A__candy_d.png",
+    "texture:candy_db": "assets/kit/textures/C_Ground_Icing_32_A__candy_db.png",
+    "texture:candy_e": "assets/kit/textures/C_Ground_Icing_32_A__candy_e.png",
+    "texture:candy_eb": "assets/kit/textures/C_Ground_Icing_32_A__candy_eb.png",
+    "preview:candy_a": "assets/kit/previews/C_Ground_Icing_32_A__candy_a.png",
+    "preview:candy_ab": "assets/kit/previews/C_Ground_Icing_32_A__candy_ab.png",
+    "preview:candy_b": "assets/kit/previews/C_Ground_Icing_32_A__candy_b.png",
+    "preview:candy_bb": "assets/kit/previews/C_Ground_Icing_32_A__candy_bb.png",
+    "preview:candy_c": "assets/kit/previews/C_Ground_Icing_32_A__candy_c.png",
+    "preview:candy_cb": "assets/kit/previews/C_Ground_Icing_32_A__candy_cb.png",
+    "preview:candy_d": "assets/kit/previews/C_Ground_Icing_32_A__candy_d.png",
+    "preview:candy_db": "assets/kit/previews/C_Ground_Icing_32_A__candy_db.png",
+    "preview:candy_e": "assets/kit/previews/C_Ground_Icing_32_A__candy_e.png",
+    "preview:candy_eb": "assets/kit/previews/C_Ground_Icing_32_A__candy_eb.png"
+  },
+  "timings": {
+    "build": 0.016,
+    "mesh": 0.035,
+    "bake": 1.498,
+    "render": 9.389
+  }
+}

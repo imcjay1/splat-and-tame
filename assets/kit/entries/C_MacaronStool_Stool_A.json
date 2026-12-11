@@ -1,14 +1,14 @@
 {
   "name": "C_MacaronStool_Stool_A",
   "kitId": "C_MacaronStool_Stool_A",
-  "def": "tools/voxel/defs/candy/MacaronStool.py",
+  "def": "tools/voxel/defs/candy/C_MacaronStool.py",
   "variant": "Stool_A",
   "group": "candy",
   "category": "prop",
   "example": false,
   "tier": "S",
-  "texture": "shared",
-  "textureReason": "default",
+  "texture": "unique",
+  "textureReason": "area atlas costs over 1.5x the triangles",
   "sharedTris": 704,
   "tags": [
     "candy",
@@ -53,7 +53,7 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 704,
+  "tris": 408,
   "budget": 2000,
   "overBudget": false,
   "voxelCount": 1716,
@@ -64,8 +64,8 @@
     "trim"
   ],
   "atlas": {
-    "width": 1024,
-    "height": 1024,
+    "width": 256,
+    "height": 128,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -73,7 +73,7 @@
       "name": "C_MacaronStool_Stool_A",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 704,
+      "tris": 408,
       "transparency": 0.0,
       "role": null,
       "size": [
@@ -129,19 +129,50 @@
   ],
   "collisionMode": "kit",
   "collisionLimit": 12,
-  "geometryHash": "5b7a4a5079afb3bf",
-  "glbHash": "6151cb6e9b7ceb42",
-  "textureHash": {},
+  "geometryHash": "e8a3a24ca43b1e5d",
+  "glbHash": "68a6b0c25bde488b",
+  "textureHash": {
+    "candy_a": "eeb5505204339cd8",
+    "candy_ab": "eeb5505204339cd8",
+    "candy_b": "f3893dfef11d9c3a",
+    "candy_bb": "f3893dfef11d9c3a",
+    "candy_c": "4588f1b7edfc02d4",
+    "candy_cb": "4588f1b7edfc02d4",
+    "candy_d": "aa99515fd455375d",
+    "candy_db": "aa99515fd455375d",
+    "candy_e": "075dbb17cd249177",
+    "candy_eb": "075dbb17cd249177"
+  },
   "spec": {},
   "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/C_MacaronStool_Stool_A.glb"
+    "glb": "assets/kit/meshes/C_MacaronStool_Stool_A.glb",
+    "texture:candy_a": "assets/kit/textures/C_MacaronStool_Stool_A__candy_a.png",
+    "texture:candy_ab": "assets/kit/textures/C_MacaronStool_Stool_A__candy_ab.png",
+    "texture:candy_b": "assets/kit/textures/C_MacaronStool_Stool_A__candy_b.png",
+    "texture:candy_bb": "assets/kit/textures/C_MacaronStool_Stool_A__candy_bb.png",
+    "texture:candy_c": "assets/kit/textures/C_MacaronStool_Stool_A__candy_c.png",
+    "texture:candy_cb": "assets/kit/textures/C_MacaronStool_Stool_A__candy_cb.png",
+    "texture:candy_d": "assets/kit/textures/C_MacaronStool_Stool_A__candy_d.png",
+    "texture:candy_db": "assets/kit/textures/C_MacaronStool_Stool_A__candy_db.png",
+    "texture:candy_e": "assets/kit/textures/C_MacaronStool_Stool_A__candy_e.png",
+    "texture:candy_eb": "assets/kit/textures/C_MacaronStool_Stool_A__candy_eb.png",
+    "preview:candy_a": "assets/kit/previews/C_MacaronStool_Stool_A__candy_a.png",
+    "preview:candy_ab": "assets/kit/previews/C_MacaronStool_Stool_A__candy_ab.png",
+    "preview:candy_b": "assets/kit/previews/C_MacaronStool_Stool_A__candy_b.png",
+    "preview:candy_bb": "assets/kit/previews/C_MacaronStool_Stool_A__candy_bb.png",
+    "preview:candy_c": "assets/kit/previews/C_MacaronStool_Stool_A__candy_c.png",
+    "preview:candy_cb": "assets/kit/previews/C_MacaronStool_Stool_A__candy_cb.png",
+    "preview:candy_d": "assets/kit/previews/C_MacaronStool_Stool_A__candy_d.png",
+    "preview:candy_db": "assets/kit/previews/C_MacaronStool_Stool_A__candy_db.png",
+    "preview:candy_e": "assets/kit/previews/C_MacaronStool_Stool_A__candy_e.png",
+    "preview:candy_eb": "assets/kit/previews/C_MacaronStool_Stool_A__candy_eb.png"
   },
   "timings": {
     "build": 0.001,
-    "mesh": 0.001,
-    "bake": 0.0,
-    "render": 0.0
+    "mesh": 0.002,
+    "bake": 0.558,
+    "render": 9.022
   },
   "roblox": {
     "model": null,

@@ -1,14 +1,14 @@
 {
   "name": "C_SprinkleScatter_A",
   "kitId": "C_SprinkleScatter_A",
-  "def": "tools/voxel/defs/candy/SprinkleScatter.py",
+  "def": "tools/voxel/defs/candy/C_SprinkleScatter.py",
   "variant": "A",
   "group": "candy",
   "category": "prop",
   "example": false,
   "tier": "S",
-  "texture": "shared",
-  "textureReason": "default",
+  "texture": "unique",
+  "textureReason": "area atlas costs over 1.5x the triangles",
   "sharedTris": 416,
   "tags": [
     "candy",
@@ -53,7 +53,7 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 416,
+  "tris": 240,
   "budget": 2000,
   "overBudget": false,
   "voxelCount": 60,
@@ -72,8 +72,8 @@
     "sky.light"
   ],
   "atlas": {
-    "width": 1024,
-    "height": 1024,
+    "width": 128,
+    "height": 128,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -81,7 +81,7 @@
       "name": "C_SprinkleScatter_A",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 416,
+      "tris": 240,
       "transparency": 0.0,
       "role": null,
       "size": [
@@ -100,19 +100,50 @@
   "collision": [],
   "collisionMode": "kit",
   "collisionLimit": 12,
-  "geometryHash": "fd6565978e46c93f",
-  "glbHash": "62bd8ff1ae0f459c",
-  "textureHash": {},
+  "geometryHash": "40331d0a69f66fc7",
+  "glbHash": "7acce569ecf78f88",
+  "textureHash": {
+    "candy_a": "4c160cdc9862ba83",
+    "candy_ab": "258aa0e595abc390",
+    "candy_b": "e32f0bd232e80a1c",
+    "candy_bb": "a4a75172c3dbb805",
+    "candy_c": "93339e1065940d14",
+    "candy_cb": "b4ebb910acc51932",
+    "candy_d": "64fec754f66e803f",
+    "candy_db": "dd29a947fb4fd570",
+    "candy_e": "0d3405645bc01e20",
+    "candy_eb": "2db7ec30a4a955cc"
+  },
   "spec": {},
   "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/C_SprinkleScatter_A.glb"
+    "glb": "assets/kit/meshes/C_SprinkleScatter_A.glb",
+    "texture:candy_a": "assets/kit/textures/C_SprinkleScatter_A__candy_a.png",
+    "texture:candy_ab": "assets/kit/textures/C_SprinkleScatter_A__candy_ab.png",
+    "texture:candy_b": "assets/kit/textures/C_SprinkleScatter_A__candy_b.png",
+    "texture:candy_bb": "assets/kit/textures/C_SprinkleScatter_A__candy_bb.png",
+    "texture:candy_c": "assets/kit/textures/C_SprinkleScatter_A__candy_c.png",
+    "texture:candy_cb": "assets/kit/textures/C_SprinkleScatter_A__candy_cb.png",
+    "texture:candy_d": "assets/kit/textures/C_SprinkleScatter_A__candy_d.png",
+    "texture:candy_db": "assets/kit/textures/C_SprinkleScatter_A__candy_db.png",
+    "texture:candy_e": "assets/kit/textures/C_SprinkleScatter_A__candy_e.png",
+    "texture:candy_eb": "assets/kit/textures/C_SprinkleScatter_A__candy_eb.png",
+    "preview:candy_a": "assets/kit/previews/C_SprinkleScatter_A__candy_a.png",
+    "preview:candy_ab": "assets/kit/previews/C_SprinkleScatter_A__candy_ab.png",
+    "preview:candy_b": "assets/kit/previews/C_SprinkleScatter_A__candy_b.png",
+    "preview:candy_bb": "assets/kit/previews/C_SprinkleScatter_A__candy_bb.png",
+    "preview:candy_c": "assets/kit/previews/C_SprinkleScatter_A__candy_c.png",
+    "preview:candy_cb": "assets/kit/previews/C_SprinkleScatter_A__candy_cb.png",
+    "preview:candy_d": "assets/kit/previews/C_SprinkleScatter_A__candy_d.png",
+    "preview:candy_db": "assets/kit/previews/C_SprinkleScatter_A__candy_db.png",
+    "preview:candy_e": "assets/kit/previews/C_SprinkleScatter_A__candy_e.png",
+    "preview:candy_eb": "assets/kit/previews/C_SprinkleScatter_A__candy_eb.png"
   },
   "timings": {
-    "build": 0.001,
-    "mesh": 0.001,
-    "bake": 0.0,
-    "render": 0.0
+    "build": 0.002,
+    "mesh": 0.022,
+    "bake": 0.426,
+    "render": 4.633
   },
   "roblox": {
     "model": null,

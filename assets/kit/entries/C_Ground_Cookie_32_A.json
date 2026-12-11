@@ -1,0 +1,160 @@
+{
+  "name": "C_Ground_Cookie_32_A",
+  "kitId": "C_Ground_Cookie_32_A",
+  "def": "tools/voxel/defs/candy/C_Ground.py",
+  "variant": "Cookie_32_A",
+  "group": "candy",
+  "category": "tile",
+  "example": false,
+  "tier": "S",
+  "texture": "unique",
+  "textureReason": "area atlas costs over 1.5x the triangles",
+  "sharedTris": 2242,
+  "tags": [
+    "candy",
+    "ground",
+    "walkable",
+    "tileable"
+  ],
+  "solid": false,
+  "island": "candy",
+  "palettes": [
+    "candy_a",
+    "candy_ab",
+    "candy_b",
+    "candy_bb",
+    "candy_c",
+    "candy_cb",
+    "candy_d",
+    "candy_db",
+    "candy_e",
+    "candy_eb"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    64,
+    8,
+    64
+  ],
+  "span": 64,
+  "footprintStuds": [
+    32.0,
+    4.0,
+    32.0
+  ],
+  "meshSizeStuds": [
+    32.0,
+    4.0,
+    32.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -2.0,
+    -0.0
+  ],
+  "groundY": 4.0,
+  "closedSides": [
+    "+x",
+    "-x",
+    "+z",
+    "-z"
+  ],
+  "tris": 1360,
+  "budget": 2400,
+  "overBudget": false,
+  "voxelCount": 31808,
+  "roles": [
+    "grass",
+    "grass.dark",
+    "grass.light",
+    "soil",
+    "soil.shade"
+  ],
+  "atlas": {
+    "width": 512,
+    "height": 512,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "C_Ground_Cookie_32_A",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 1360,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        32.0,
+        4.0,
+        32.0
+      ],
+      "centre": [
+        0.0,
+        2.0,
+        0.0
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [
+    {
+      "c": [
+        0.0,
+        2.0,
+        0.0
+      ],
+      "s": [
+        32.0,
+        4.0,
+        32.0
+      ]
+    }
+  ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
+  "geometryHash": "f566441f834f69d5",
+  "glbHash": "3c49711793530eec",
+  "textureHash": {
+    "candy_a": "f55fa04598fc7fc2",
+    "candy_ab": "117a21a2c1259524",
+    "candy_b": "992ee7e77d39d8f8",
+    "candy_bb": "9e940ebfad619c5c",
+    "candy_c": "19d9d1040fafc4dd",
+    "candy_cb": "6fea66dfe216799b",
+    "candy_d": "a9d662dc868d72ec",
+    "candy_db": "be85c598d52e134e",
+    "candy_e": "11eb9482cfbf6727",
+    "candy_eb": "af1f4eb822110640"
+  },
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/C_Ground_Cookie_32_A.glb",
+    "texture:candy_a": "assets/kit/textures/C_Ground_Cookie_32_A__candy_a.png",
+    "texture:candy_ab": "assets/kit/textures/C_Ground_Cookie_32_A__candy_ab.png",
+    "texture:candy_b": "assets/kit/textures/C_Ground_Cookie_32_A__candy_b.png",
+    "texture:candy_bb": "assets/kit/textures/C_Ground_Cookie_32_A__candy_bb.png",
+    "texture:candy_c": "assets/kit/textures/C_Ground_Cookie_32_A__candy_c.png",
+    "texture:candy_cb": "assets/kit/textures/C_Ground_Cookie_32_A__candy_cb.png",
+    "texture:candy_d": "assets/kit/textures/C_Ground_Cookie_32_A__candy_d.png",
+    "texture:candy_db": "assets/kit/textures/C_Ground_Cookie_32_A__candy_db.png",
+    "texture:candy_e": "assets/kit/textures/C_Ground_Cookie_32_A__candy_e.png",
+    "texture:candy_eb": "assets/kit/textures/C_Ground_Cookie_32_A__candy_eb.png",
+    "preview:candy_a": "assets/kit/previews/C_Ground_Cookie_32_A__candy_a.png",
+    "preview:candy_ab": "assets/kit/previews/C_Ground_Cookie_32_A__candy_ab.png",
+    "preview:candy_b": "assets/kit/previews/C_Ground_Cookie_32_A__candy_b.png",
+    "preview:candy_bb": "assets/kit/previews/C_Ground_Cookie_32_A__candy_bb.png",
+    "preview:candy_c": "assets/kit/previews/C_Ground_Cookie_32_A__candy_c.png",
+    "preview:candy_cb": "assets/kit/previews/C_Ground_Cookie_32_A__candy_cb.png",
+    "preview:candy_d": "assets/kit/previews/C_Ground_Cookie_32_A__candy_d.png",
+    "preview:candy_db": "assets/kit/previews/C_Ground_Cookie_32_A__candy_db.png",
+    "preview:candy_e": "assets/kit/previews/C_Ground_Cookie_32_A__candy_e.png",
+    "preview:candy_eb": "assets/kit/previews/C_Ground_Cookie_32_A__candy_eb.png"
+  },
+  "timings": {
+    "build": 0.002,
+    "mesh": 0.048,
+    "bake": 1.695,
+    "render": 7.363
+  }
+}

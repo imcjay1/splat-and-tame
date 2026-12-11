@@ -1,14 +1,14 @@
 {
   "name": "C_SorbetMound_A",
   "kitId": "C_SorbetMound_A",
-  "def": "tools/voxel/defs/candy/SorbetMound.py",
+  "def": "tools/voxel/defs/candy/C_SorbetMound.py",
   "variant": "A",
   "group": "candy",
   "category": "cliff",
   "example": false,
   "tier": "S",
-  "texture": "shared",
-  "textureReason": "default",
+  "texture": "unique",
+  "textureReason": "area atlas costs over 1.5x the triangles",
   "sharedTris": 1398,
   "tags": [
     "candy",
@@ -54,7 +54,7 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 1398,
+  "tris": 376,
   "budget": 2500,
   "overBudget": false,
   "voxelCount": 13136,
@@ -73,8 +73,8 @@
     "trim"
   ],
   "atlas": {
-    "width": 1024,
-    "height": 1024,
+    "width": 512,
+    "height": 512,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -82,7 +82,7 @@
       "name": "C_SorbetMound_A",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 1398,
+      "tris": 376,
       "transparency": 0.0,
       "role": null,
       "size": [
@@ -150,19 +150,50 @@
   ],
   "collisionMode": "kit",
   "collisionLimit": 12,
-  "geometryHash": "776b8e090f025dae",
-  "glbHash": "3d81ca4e4a3676ac",
-  "textureHash": {},
+  "geometryHash": "5366f7d77ea90d90",
+  "glbHash": "86886ebd0790fc44",
+  "textureHash": {
+    "candy_a": "8dc221ee23134ada",
+    "candy_ab": "02b47dc12b22a217",
+    "candy_b": "a23d94a72ea8f5cb",
+    "candy_bb": "f90f9858318dec66",
+    "candy_c": "9b026138eaaec6db",
+    "candy_cb": "dfa1fed2cfcaa237",
+    "candy_d": "80cf3210c130dcc5",
+    "candy_db": "8271f2741a316cf5",
+    "candy_e": "fdc522165a806529",
+    "candy_eb": "8f00f70cff2d2028"
+  },
   "spec": {},
   "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/C_SorbetMound_A.glb"
+    "glb": "assets/kit/meshes/C_SorbetMound_A.glb",
+    "texture:candy_a": "assets/kit/textures/C_SorbetMound_A__candy_a.png",
+    "texture:candy_ab": "assets/kit/textures/C_SorbetMound_A__candy_ab.png",
+    "texture:candy_b": "assets/kit/textures/C_SorbetMound_A__candy_b.png",
+    "texture:candy_bb": "assets/kit/textures/C_SorbetMound_A__candy_bb.png",
+    "texture:candy_c": "assets/kit/textures/C_SorbetMound_A__candy_c.png",
+    "texture:candy_cb": "assets/kit/textures/C_SorbetMound_A__candy_cb.png",
+    "texture:candy_d": "assets/kit/textures/C_SorbetMound_A__candy_d.png",
+    "texture:candy_db": "assets/kit/textures/C_SorbetMound_A__candy_db.png",
+    "texture:candy_e": "assets/kit/textures/C_SorbetMound_A__candy_e.png",
+    "texture:candy_eb": "assets/kit/textures/C_SorbetMound_A__candy_eb.png",
+    "preview:candy_a": "assets/kit/previews/C_SorbetMound_A__candy_a.png",
+    "preview:candy_ab": "assets/kit/previews/C_SorbetMound_A__candy_ab.png",
+    "preview:candy_b": "assets/kit/previews/C_SorbetMound_A__candy_b.png",
+    "preview:candy_bb": "assets/kit/previews/C_SorbetMound_A__candy_bb.png",
+    "preview:candy_c": "assets/kit/previews/C_SorbetMound_A__candy_c.png",
+    "preview:candy_cb": "assets/kit/previews/C_SorbetMound_A__candy_cb.png",
+    "preview:candy_d": "assets/kit/previews/C_SorbetMound_A__candy_d.png",
+    "preview:candy_db": "assets/kit/previews/C_SorbetMound_A__candy_db.png",
+    "preview:candy_e": "assets/kit/previews/C_SorbetMound_A__candy_e.png",
+    "preview:candy_eb": "assets/kit/previews/C_SorbetMound_A__candy_eb.png"
   },
   "timings": {
-    "build": 0.01,
-    "mesh": 0.008,
-    "bake": 0.0,
-    "render": 0.0
+    "build": 0.033,
+    "mesh": 0.075,
+    "bake": 1.152,
+    "render": 15.493
   },
   "roblox": {
     "model": null,

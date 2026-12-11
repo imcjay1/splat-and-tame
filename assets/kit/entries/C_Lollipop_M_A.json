@@ -1,14 +1,14 @@
 {
   "name": "C_Lollipop_M_A",
   "kitId": "C_Lollipop_M_A",
-  "def": "tools/voxel/defs/candy/Lollipop.py",
+  "def": "tools/voxel/defs/candy/C_Lollipop.py",
   "variant": "M_A",
   "group": "candy",
   "category": "foliage",
   "example": false,
   "tier": "S",
-  "texture": "shared",
-  "textureReason": "default",
+  "texture": "unique",
+  "textureReason": "area atlas costs over 1.5x the triangles",
   "sharedTris": 384,
   "tags": [
     "candy",
@@ -54,7 +54,7 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 384,
+  "tris": 208,
   "budget": 600,
   "overBudget": false,
   "voxelCount": 764,
@@ -66,8 +66,8 @@
     "trim"
   ],
   "atlas": {
-    "width": 1024,
-    "height": 1024,
+    "width": 256,
+    "height": 128,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -75,7 +75,7 @@
       "name": "C_Lollipop_M_A",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 384,
+      "tris": 208,
       "transparency": 0.0,
       "role": null,
       "size": [
@@ -215,19 +215,50 @@
   ],
   "collisionMode": "kit",
   "collisionLimit": 12,
-  "geometryHash": "f6d30cde7975bab7",
-  "glbHash": "7c506deab7a7a17f",
-  "textureHash": {},
+  "geometryHash": "aafbcd527381b1d0",
+  "glbHash": "f34655c9992af380",
+  "textureHash": {
+    "candy_a": "872a95f4670ca55d",
+    "candy_ab": "872a95f4670ca55d",
+    "candy_b": "2e2d63650e2f1c2c",
+    "candy_bb": "2e2d63650e2f1c2c",
+    "candy_c": "efb982ccf946bc87",
+    "candy_cb": "efb982ccf946bc87",
+    "candy_d": "dc0607802570c05f",
+    "candy_db": "dc0607802570c05f",
+    "candy_e": "2a85aa7bcb276c27",
+    "candy_eb": "2a85aa7bcb276c27"
+  },
   "spec": {},
   "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/C_Lollipop_M_A.glb"
+    "glb": "assets/kit/meshes/C_Lollipop_M_A.glb",
+    "texture:candy_a": "assets/kit/textures/C_Lollipop_M_A__candy_a.png",
+    "texture:candy_ab": "assets/kit/textures/C_Lollipop_M_A__candy_ab.png",
+    "texture:candy_b": "assets/kit/textures/C_Lollipop_M_A__candy_b.png",
+    "texture:candy_bb": "assets/kit/textures/C_Lollipop_M_A__candy_bb.png",
+    "texture:candy_c": "assets/kit/textures/C_Lollipop_M_A__candy_c.png",
+    "texture:candy_cb": "assets/kit/textures/C_Lollipop_M_A__candy_cb.png",
+    "texture:candy_d": "assets/kit/textures/C_Lollipop_M_A__candy_d.png",
+    "texture:candy_db": "assets/kit/textures/C_Lollipop_M_A__candy_db.png",
+    "texture:candy_e": "assets/kit/textures/C_Lollipop_M_A__candy_e.png",
+    "texture:candy_eb": "assets/kit/textures/C_Lollipop_M_A__candy_eb.png",
+    "preview:candy_a": "assets/kit/previews/C_Lollipop_M_A__candy_a.png",
+    "preview:candy_ab": "assets/kit/previews/C_Lollipop_M_A__candy_ab.png",
+    "preview:candy_b": "assets/kit/previews/C_Lollipop_M_A__candy_b.png",
+    "preview:candy_bb": "assets/kit/previews/C_Lollipop_M_A__candy_bb.png",
+    "preview:candy_c": "assets/kit/previews/C_Lollipop_M_A__candy_c.png",
+    "preview:candy_cb": "assets/kit/previews/C_Lollipop_M_A__candy_cb.png",
+    "preview:candy_d": "assets/kit/previews/C_Lollipop_M_A__candy_d.png",
+    "preview:candy_db": "assets/kit/previews/C_Lollipop_M_A__candy_db.png",
+    "preview:candy_e": "assets/kit/previews/C_Lollipop_M_A__candy_e.png",
+    "preview:candy_eb": "assets/kit/previews/C_Lollipop_M_A__candy_eb.png"
   },
   "timings": {
-    "build": 0.001,
-    "mesh": 0.001,
-    "bake": 0.0,
-    "render": 0.0
+    "build": 0.007,
+    "mesh": 0.002,
+    "bake": 0.298,
+    "render": 5.52
   },
   "roblox": {
     "model": null,

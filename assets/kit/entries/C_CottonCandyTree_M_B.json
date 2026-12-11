@@ -1,7 +1,7 @@
 {
   "name": "C_CottonCandyTree_M_B",
   "kitId": "C_CottonCandyTree_M_B",
-  "def": "tools/voxel/defs/candy/CottonCandyTree.py",
+  "def": "tools/voxel/defs/candy/C_CottonCandyTree.py",
   "variant": "M_B",
   "group": "candy",
   "category": "foliage",
@@ -9,7 +9,7 @@
   "tier": "S",
   "texture": "unique",
   "textureReason": "over budget with the area atlas",
-  "sharedTris": 2244,
+  "sharedTris": 1886,
   "tags": [
     "candy",
     "tree",
@@ -44,20 +44,20 @@
   ],
   "meshSizeStuds": [
     12.0,
-    15.0,
-    12.0
+    14.5,
+    9.0
   ],
   "pivotOffset": [
     -0.0,
-    -7.5,
-    -0.0
+    -7.25,
+    1.0
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 2056,
+  "tris": 1720,
   "budget": 1800,
-  "overBudget": true,
-  "voxelCount": 4207,
+  "overBudget": false,
+  "voxelCount": 3160,
   "roles": [
     "cloth.shade",
     "leaf_alt",
@@ -76,18 +76,18 @@
       "name": "C_CottonCandyTree_M_B",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 2056,
+      "tris": 1720,
       "transparency": 0.0,
       "role": null,
       "size": [
         12.0,
-        15.0,
-        12.0
+        14.5,
+        9.0
       ],
       "centre": [
         0.0,
-        7.5,
-        0.0
+        7.25,
+        -1.0
       ],
       "colour": null
     }
@@ -143,12 +143,12 @@
     },
     {
       "c": [
-        1.5,
+        -0.5,
         10.0,
         3.5
       ],
       "s": [
-        8.0,
+        4.0,
         4.0,
         4.0
       ]
@@ -156,19 +156,19 @@
   ],
   "collisionMode": "kit",
   "collisionLimit": 12,
-  "geometryHash": "52abb7f28d047bba",
-  "glbHash": "b883db8a2a001da9",
+  "geometryHash": "17a620741e2d7bd0",
+  "glbHash": "431b5344ea93c3a8",
   "textureHash": {
-    "candy_a": "14ac29baa65325b4",
-    "candy_ab": "14ac29baa65325b4",
-    "candy_b": "37d338633d6e3b30",
-    "candy_bb": "37d338633d6e3b30",
-    "candy_c": "b624a4bbd1f7d126",
-    "candy_cb": "b624a4bbd1f7d126",
-    "candy_d": "81ed4fc090ae0e3e",
-    "candy_db": "81ed4fc090ae0e3e",
-    "candy_e": "bbdbc65b2838cef5",
-    "candy_eb": "bbdbc65b2838cef5"
+    "candy_a": "659afdee4c601706",
+    "candy_ab": "659afdee4c601706",
+    "candy_b": "6c072bff1184bee4",
+    "candy_bb": "6c072bff1184bee4",
+    "candy_c": "a5a9860c4150c2cc",
+    "candy_cb": "a5a9860c4150c2cc",
+    "candy_d": "d650fcd2eba98fa7",
+    "candy_db": "d650fcd2eba98fa7",
+    "candy_e": "39bf994918dbe120",
+    "candy_eb": "39bf994918dbe120"
   },
   "spec": {},
   "sockets": null,
@@ -183,13 +183,23 @@
     "texture:candy_d": "assets/kit/textures/C_CottonCandyTree_M_B__candy_d.png",
     "texture:candy_db": "assets/kit/textures/C_CottonCandyTree_M_B__candy_db.png",
     "texture:candy_e": "assets/kit/textures/C_CottonCandyTree_M_B__candy_e.png",
-    "texture:candy_eb": "assets/kit/textures/C_CottonCandyTree_M_B__candy_eb.png"
+    "texture:candy_eb": "assets/kit/textures/C_CottonCandyTree_M_B__candy_eb.png",
+    "preview:candy_a": "assets/kit/previews/C_CottonCandyTree_M_B__candy_a.png",
+    "preview:candy_ab": "assets/kit/previews/C_CottonCandyTree_M_B__candy_ab.png",
+    "preview:candy_b": "assets/kit/previews/C_CottonCandyTree_M_B__candy_b.png",
+    "preview:candy_bb": "assets/kit/previews/C_CottonCandyTree_M_B__candy_bb.png",
+    "preview:candy_c": "assets/kit/previews/C_CottonCandyTree_M_B__candy_c.png",
+    "preview:candy_cb": "assets/kit/previews/C_CottonCandyTree_M_B__candy_cb.png",
+    "preview:candy_d": "assets/kit/previews/C_CottonCandyTree_M_B__candy_d.png",
+    "preview:candy_db": "assets/kit/previews/C_CottonCandyTree_M_B__candy_db.png",
+    "preview:candy_e": "assets/kit/previews/C_CottonCandyTree_M_B__candy_e.png",
+    "preview:candy_eb": "assets/kit/previews/C_CottonCandyTree_M_B__candy_eb.png"
   },
   "timings": {
-    "build": 0.023,
-    "mesh": 0.016,
-    "bake": 1.0,
-    "render": 0.0
+    "build": 0.027,
+    "mesh": 0.023,
+    "bake": 0.68,
+    "render": 3.492
   },
   "roblox": {
     "model": null,

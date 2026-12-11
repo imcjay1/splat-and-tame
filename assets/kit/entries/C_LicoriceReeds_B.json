@@ -1,14 +1,14 @@
 {
   "name": "C_LicoriceReeds_B",
   "kitId": "C_LicoriceReeds_B",
-  "def": "tools/voxel/defs/candy/LicoriceReeds.py",
+  "def": "tools/voxel/defs/candy/C_LicoriceReeds.py",
   "variant": "B",
   "group": "candy",
   "category": "foliage",
   "example": false,
   "tier": "S",
-  "texture": "shared",
-  "textureReason": "default",
+  "texture": "unique",
+  "textureReason": "area atlas costs over 1.5x the triangles",
   "sharedTris": 1246,
   "tags": [
     "candy",
@@ -54,7 +54,7 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 1246,
+  "tris": 174,
   "budget": 3000,
   "overBudget": false,
   "voxelCount": 923,
@@ -67,8 +67,8 @@
     "trim.light"
   ],
   "atlas": {
-    "width": 1024,
-    "height": 1024,
+    "width": 256,
+    "height": 256,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -76,7 +76,7 @@
       "name": "C_LicoriceReeds_B",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 1246,
+      "tris": 174,
       "transparency": 0.0,
       "role": null,
       "size": [
@@ -132,19 +132,50 @@
   ],
   "collisionMode": "kit",
   "collisionLimit": 12,
-  "geometryHash": "a6bc1bc5b46ce293",
-  "glbHash": "8f40a5e292be3d25",
-  "textureHash": {},
+  "geometryHash": "56a106738fb69fc4",
+  "glbHash": "90ba535f1f5ee245",
+  "textureHash": {
+    "candy_a": "bd4d4f8732969d6c",
+    "candy_ab": "a4da64c46b1b457f",
+    "candy_b": "ca67e938629f8adc",
+    "candy_bb": "f4812a4026e452e5",
+    "candy_c": "520821ad36a3a820",
+    "candy_cb": "aa5a79700e4bc8aa",
+    "candy_d": "97590b3536ec5189",
+    "candy_db": "3bf48e95ddb10843",
+    "candy_e": "a79ed914c0c6506c",
+    "candy_eb": "fcc774074f0cf017"
+  },
   "spec": {},
   "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/C_LicoriceReeds_B.glb"
+    "glb": "assets/kit/meshes/C_LicoriceReeds_B.glb",
+    "texture:candy_a": "assets/kit/textures/C_LicoriceReeds_B__candy_a.png",
+    "texture:candy_ab": "assets/kit/textures/C_LicoriceReeds_B__candy_ab.png",
+    "texture:candy_b": "assets/kit/textures/C_LicoriceReeds_B__candy_b.png",
+    "texture:candy_bb": "assets/kit/textures/C_LicoriceReeds_B__candy_bb.png",
+    "texture:candy_c": "assets/kit/textures/C_LicoriceReeds_B__candy_c.png",
+    "texture:candy_cb": "assets/kit/textures/C_LicoriceReeds_B__candy_cb.png",
+    "texture:candy_d": "assets/kit/textures/C_LicoriceReeds_B__candy_d.png",
+    "texture:candy_db": "assets/kit/textures/C_LicoriceReeds_B__candy_db.png",
+    "texture:candy_e": "assets/kit/textures/C_LicoriceReeds_B__candy_e.png",
+    "texture:candy_eb": "assets/kit/textures/C_LicoriceReeds_B__candy_eb.png",
+    "preview:candy_a": "assets/kit/previews/C_LicoriceReeds_B__candy_a.png",
+    "preview:candy_ab": "assets/kit/previews/C_LicoriceReeds_B__candy_ab.png",
+    "preview:candy_b": "assets/kit/previews/C_LicoriceReeds_B__candy_b.png",
+    "preview:candy_bb": "assets/kit/previews/C_LicoriceReeds_B__candy_bb.png",
+    "preview:candy_c": "assets/kit/previews/C_LicoriceReeds_B__candy_c.png",
+    "preview:candy_cb": "assets/kit/previews/C_LicoriceReeds_B__candy_cb.png",
+    "preview:candy_d": "assets/kit/previews/C_LicoriceReeds_B__candy_d.png",
+    "preview:candy_db": "assets/kit/previews/C_LicoriceReeds_B__candy_db.png",
+    "preview:candy_e": "assets/kit/previews/C_LicoriceReeds_B__candy_e.png",
+    "preview:candy_eb": "assets/kit/previews/C_LicoriceReeds_B__candy_eb.png"
   },
   "timings": {
     "build": 0.001,
-    "mesh": 0.001,
-    "bake": 0.0,
-    "render": 0.0
+    "mesh": 0.019,
+    "bake": 0.372,
+    "render": 5.148
   },
   "roblox": {
     "model": null,

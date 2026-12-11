@@ -1,15 +1,15 @@
 {
   "name": "C_Lollipop_XL_B",
   "kitId": "C_Lollipop_XL_B",
-  "def": "tools/voxel/defs/candy/Lollipop.py",
+  "def": "tools/voxel/defs/candy/C_Lollipop.py",
   "variant": "XL_B",
   "group": "candy",
   "category": "foliage",
   "example": false,
   "tier": "S",
-  "texture": "shared",
-  "textureReason": "default",
-  "sharedTris": 1488,
+  "texture": "unique",
+  "textureReason": "over budget with the area atlas",
+  "sharedTris": 1514,
   "tags": [
     "candy",
     "tree",
@@ -34,18 +34,18 @@
   "voxels": [
     34,
     62,
-    17
+    18
   ],
   "span": 62,
   "footprintStuds": [
     17.0,
     31.0,
-    8.5
+    9.0
   ],
   "meshSizeStuds": [
     15.0,
     30.5,
-    8.5
+    9.0
   ],
   "pivotOffset": [
     -0.0,
@@ -54,10 +54,10 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 1488,
+  "tris": 584,
   "budget": 1500,
   "overBudget": false,
-  "voxelCount": 7294,
+  "voxelCount": 7304,
   "roles": [
     "cloth.shade",
     "leaf",
@@ -69,8 +69,8 @@
     "trim"
   ],
   "atlas": {
-    "width": 1024,
-    "height": 1024,
+    "width": 512,
+    "height": 256,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -78,13 +78,13 @@
       "name": "C_Lollipop_XL_B",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 1488,
+      "tris": 584,
       "transparency": 0.0,
       "role": null,
       "size": [
         15.0,
         30.5,
-        8.5
+        9.0
       ],
       "centre": [
         0.0,
@@ -97,152 +97,123 @@
   "collision": [
     {
       "c": [
+        1.5,
+        2.0,
+        1.5
+      ],
+      "s": [
+        4.0,
+        4.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
         -0.5,
-        1.0,
-        -0.25
+        22.0,
+        -0.5
       ],
       "s": [
         8.0,
-        2.0,
-        4.0
+        12.0,
+        8.0
       ]
     },
     {
       "c": [
-        0.5,
-        1.0,
-        -3.25
+        -6.5,
+        24.0,
+        1.5
       ],
       "s": [
-        6.0,
-        2.0,
-        2.0
-      ]
-    },
-    {
-      "c": [
-        0.5,
-        1.0,
-        2.75
-      ],
-      "s": [
-        6.0,
-        2.0,
-        2.0
-      ]
-    },
-    {
-      "c": [
-        0.5,
-        16.0,
-        -0.25
-      ],
-      "s": [
-        2.0,
-        28.0,
-        4.0
-      ]
-    },
-    {
-      "c": [
-        -1.5,
-        10.0,
-        -0.25
-      ],
-      "s": [
-        2.0,
         4.0,
+        8.0,
         4.0
       ]
     },
     {
       "c": [
-        -1.5,
+        5.5,
         22.0,
-        -0.25
-      ],
-      "s": [
-        2.0,
-        16.0,
-        4.0
-      ]
-    },
-    {
-      "c": [
-        -3.5,
-        23.0,
-        -0.25
-      ],
-      "s": [
-        2.0,
-        14.0,
-        4.0
-      ]
-    },
-    {
-      "c": [
-        3.5,
-        23.0,
-        -0.25
+        -0.5
       ],
       "s": [
         4.0,
-        14.0,
+        4.0,
+        8.0
+      ]
+    },
+    {
+      "c": [
+        5.5,
+        26.0,
+        1.5
+      ],
+      "s": [
+        4.0,
+        4.0,
         4.0
       ]
     },
     {
       "c": [
-        -5.5,
-        23.0,
-        -0.25
+        1.5,
+        29.5,
+        1.5
       ],
       "s": [
-        2.0,
-        10.0,
-        4.0
-      ]
-    },
-    {
-      "c": [
-        6.5,
-        23.0,
-        -0.25
-      ],
-      "s": [
-        2.0,
-        10.0,
-        4.0
-      ]
-    },
-    {
-      "c": [
-        -7.5,
-        23.0,
-        -0.25
-      ],
-      "s": [
-        2.0,
-        6.0,
+        4.0,
+        3.0,
         4.0
       ]
     }
   ],
   "collisionMode": "kit",
   "collisionLimit": 12,
-  "geometryHash": "338c7313c2aa9da0",
-  "glbHash": "09ebd1a9ddfdb045",
-  "textureHash": {},
+  "geometryHash": "6da72a1a00fc84ff",
+  "glbHash": "80f8a86b588b88a1",
+  "textureHash": {
+    "candy_a": "b1c2801cee048359",
+    "candy_ab": "87b3a077ef69e67c",
+    "candy_b": "cb825e685a0ca8f6",
+    "candy_bb": "7fc7692020f7056d",
+    "candy_c": "104bbe71a60e1bcb",
+    "candy_cb": "d53cb78410065acc",
+    "candy_d": "07ccafdaa0418204",
+    "candy_db": "d2367202ec064d84",
+    "candy_e": "57d4bb9b173a87a1",
+    "candy_eb": "a4a3d1dbbc9208d8"
+  },
   "spec": {},
   "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/C_Lollipop_XL_B.glb"
+    "glb": "assets/kit/meshes/C_Lollipop_XL_B.glb",
+    "texture:candy_a": "assets/kit/textures/C_Lollipop_XL_B__candy_a.png",
+    "texture:candy_ab": "assets/kit/textures/C_Lollipop_XL_B__candy_ab.png",
+    "texture:candy_b": "assets/kit/textures/C_Lollipop_XL_B__candy_b.png",
+    "texture:candy_bb": "assets/kit/textures/C_Lollipop_XL_B__candy_bb.png",
+    "texture:candy_c": "assets/kit/textures/C_Lollipop_XL_B__candy_c.png",
+    "texture:candy_cb": "assets/kit/textures/C_Lollipop_XL_B__candy_cb.png",
+    "texture:candy_d": "assets/kit/textures/C_Lollipop_XL_B__candy_d.png",
+    "texture:candy_db": "assets/kit/textures/C_Lollipop_XL_B__candy_db.png",
+    "texture:candy_e": "assets/kit/textures/C_Lollipop_XL_B__candy_e.png",
+    "texture:candy_eb": "assets/kit/textures/C_Lollipop_XL_B__candy_eb.png",
+    "preview:candy_a": "assets/kit/previews/C_Lollipop_XL_B__candy_a.png",
+    "preview:candy_ab": "assets/kit/previews/C_Lollipop_XL_B__candy_ab.png",
+    "preview:candy_b": "assets/kit/previews/C_Lollipop_XL_B__candy_b.png",
+    "preview:candy_bb": "assets/kit/previews/C_Lollipop_XL_B__candy_bb.png",
+    "preview:candy_c": "assets/kit/previews/C_Lollipop_XL_B__candy_c.png",
+    "preview:candy_cb": "assets/kit/previews/C_Lollipop_XL_B__candy_cb.png",
+    "preview:candy_d": "assets/kit/previews/C_Lollipop_XL_B__candy_d.png",
+    "preview:candy_db": "assets/kit/previews/C_Lollipop_XL_B__candy_db.png",
+    "preview:candy_e": "assets/kit/previews/C_Lollipop_XL_B__candy_e.png",
+    "preview:candy_eb": "assets/kit/previews/C_Lollipop_XL_B__candy_eb.png"
   },
   "timings": {
-    "build": 0.009,
-    "mesh": 0.008,
-    "bake": 0.0,
-    "render": 0.0
+    "build": 0.022,
+    "mesh": 0.069,
+    "bake": 1.03,
+    "render": 6.244
   },
   "roblox": {
     "model": null,

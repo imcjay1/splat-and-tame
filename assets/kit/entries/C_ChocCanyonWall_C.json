@@ -1,14 +1,14 @@
 {
   "name": "C_ChocCanyonWall_C",
   "kitId": "C_ChocCanyonWall_C",
-  "def": "tools/voxel/defs/candy/ChocCanyonWall.py",
+  "def": "tools/voxel/defs/candy/C_ChocCanyonWall.py",
   "variant": "C",
   "group": "candy",
   "category": "cliff",
   "example": false,
   "tier": "S",
-  "texture": "shared",
-  "textureReason": "default",
+  "texture": "unique",
+  "textureReason": "area atlas costs over 1.5x the triangles",
   "sharedTris": 1440,
   "tags": [
     "candy",
@@ -58,7 +58,7 @@
     "+x",
     "-x"
   ],
-  "tris": 1440,
+  "tris": 88,
   "budget": 2500,
   "overBudget": false,
   "voxelCount": 14792,
@@ -72,8 +72,8 @@
     "trim"
   ],
   "atlas": {
-    "width": 1024,
-    "height": 1024,
+    "width": 512,
+    "height": 256,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -81,7 +81,7 @@
       "name": "C_ChocCanyonWall_C",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 1440,
+      "tris": 88,
       "transparency": 0.0,
       "role": null,
       "size": [
@@ -233,19 +233,50 @@
   ],
   "collisionMode": "kit",
   "collisionLimit": 12,
-  "geometryHash": "04c89c444f1c94d2",
-  "glbHash": "e84842bf1c0dfb78",
-  "textureHash": {},
+  "geometryHash": "efffe65fb5f06fa9",
+  "glbHash": "21be2848884b1086",
+  "textureHash": {
+    "candy_a": "3127945ddd153579",
+    "candy_ab": "3127945ddd153579",
+    "candy_b": "cef7405a01072bd9",
+    "candy_bb": "cef7405a01072bd9",
+    "candy_c": "d51e717f465416bc",
+    "candy_cb": "d51e717f465416bc",
+    "candy_d": "0846c99d95a88a95",
+    "candy_db": "0846c99d95a88a95",
+    "candy_e": "d51e717f465416bc",
+    "candy_eb": "d51e717f465416bc"
+  },
   "spec": {},
   "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/C_ChocCanyonWall_C.glb"
+    "glb": "assets/kit/meshes/C_ChocCanyonWall_C.glb",
+    "texture:candy_a": "assets/kit/textures/C_ChocCanyonWall_C__candy_a.png",
+    "texture:candy_ab": "assets/kit/textures/C_ChocCanyonWall_C__candy_ab.png",
+    "texture:candy_b": "assets/kit/textures/C_ChocCanyonWall_C__candy_b.png",
+    "texture:candy_bb": "assets/kit/textures/C_ChocCanyonWall_C__candy_bb.png",
+    "texture:candy_c": "assets/kit/textures/C_ChocCanyonWall_C__candy_c.png",
+    "texture:candy_cb": "assets/kit/textures/C_ChocCanyonWall_C__candy_cb.png",
+    "texture:candy_d": "assets/kit/textures/C_ChocCanyonWall_C__candy_d.png",
+    "texture:candy_db": "assets/kit/textures/C_ChocCanyonWall_C__candy_db.png",
+    "texture:candy_e": "assets/kit/textures/C_ChocCanyonWall_C__candy_e.png",
+    "texture:candy_eb": "assets/kit/textures/C_ChocCanyonWall_C__candy_eb.png",
+    "preview:candy_a": "assets/kit/previews/C_ChocCanyonWall_C__candy_a.png",
+    "preview:candy_ab": "assets/kit/previews/C_ChocCanyonWall_C__candy_ab.png",
+    "preview:candy_b": "assets/kit/previews/C_ChocCanyonWall_C__candy_b.png",
+    "preview:candy_bb": "assets/kit/previews/C_ChocCanyonWall_C__candy_bb.png",
+    "preview:candy_c": "assets/kit/previews/C_ChocCanyonWall_C__candy_c.png",
+    "preview:candy_cb": "assets/kit/previews/C_ChocCanyonWall_C__candy_cb.png",
+    "preview:candy_d": "assets/kit/previews/C_ChocCanyonWall_C__candy_d.png",
+    "preview:candy_db": "assets/kit/previews/C_ChocCanyonWall_C__candy_db.png",
+    "preview:candy_e": "assets/kit/previews/C_ChocCanyonWall_C__candy_e.png",
+    "preview:candy_eb": "assets/kit/previews/C_ChocCanyonWall_C__candy_eb.png"
   },
   "timings": {
     "build": 0.002,
-    "mesh": 0.011,
-    "bake": 0.0,
-    "render": 0.003
+    "mesh": 0.018,
+    "bake": 0.25,
+    "render": 5.178
   },
   "roblox": {
     "model": null,
