@@ -425,15 +425,29 @@ function PanelModels.dailyTiles(form: string, landscape: boolean, innerW: number
 end
 
 -- Fit a Daily tile's reward text in a box `boxW` wide (QA 11 Dec issue 3: "10 min", "Candy" and "30 min" were cut to
--- "10...", "Can...", "30..."). The runtime fitter was measuring before the tile had its width, so the size is worked
--- out here instead, with a wide glyph allowance (heavy font plus outline). One line when it fits at `minSize`;
--- otherwise two lines split at the space nearest the middle, or a single word shrinks (floor 9). Never cut with dots.
-PanelModels.DAILY_GLYPH = 0.72
+-- "10...", "Can...", "30..."; retest 2: "60.1M", "Candy" and "90.2M" shrank to about 12 px beside 20 px values). The
+-- runtime fitter was measuring before the tile had its width, so the size is worked out here instead, from a per
+-- character width table (heavy font plus outline, generous) rather than one flat allowance, so narrow glyphs such as
+-- digits and dots no longer pay for a wide letter. One line when it fits at `minSize`; otherwise two lines split at the
+-- space nearest the middle; an unsplittable word shrinks as far as it must (floor 9). Never cut with dots.
+PanelModels.DAILY_MIN_SIZE = 16 -- one line only when it reaches this; otherwise two lines (QA retest 2: 12 px beside 20 px)
+PanelModels.DAILY_GLYPH = 0.72 -- the widest single glyph, kept as the upper bound for callers and tests
+local NARROW = { ["."] = 0.32, [","] = 0.32, [":"] = 0.32, ["!"] = 0.32, ["'"] = 0.3, [" "] = 0.3, i = 0.4, l = 0.4, j = 0.4, t = 0.5, f = 0.5, r = 0.5, ["1"] = 0.5 }
+local WIDE = { M = 0.95, W = 0.95, m = 0.95, w = 0.85, K = 0.78, ["%"] = 0.9 }
+-- Width of `text` in units of one pixel of font size.
+function PanelModels.textUnits(text: string): number
+	local sum = 0
+	for i = 1, #text do
+		local ch = string.sub(text, i, i)
+		sum += NARROW[ch] or WIDE[ch] or (if string.match(ch, "%u") then 0.72 else 0.6)
+	end
+	return math.max(sum, 0.5)
+end
+
 function PanelModels.dailyAmountFit(text: string, boxW: number, maxSize: number, minSize: number): { size: number, lines: { string } }
-	local avail = math.max(boxW - 4, 1)
+	local avail = math.max(boxW - 2, 1)
 	local function sizeFor(s: string): number
-		local len = math.max(utf8.len(s) or #s, 1)
-		return math.floor(avail / (len * PanelModels.DAILY_GLYPH))
+		return math.floor(avail / PanelModels.textUnits(s) + 0.3)
 	end
 	local one = sizeFor(text)
 	if one >= minSize then
@@ -447,7 +461,7 @@ function PanelModels.dailyAmountFit(text: string, boxW: number, maxSize: number,
 	end
 	if not best then
 		-- one long word: a smaller single line beats a word broken in two (never below 9)
-		return { size = math.max(one, 9), lines = { text } }
+		return { size = math.max(math.min(one, maxSize), 9), lines = { text } }
 	end
 	local a, b = string.sub(text, 1, best - 1), string.sub(text, best + 1)
 	return { size = math.max(math.min(sizeFor(a), sizeFor(b), maxSize), 9), lines = { a, b } }
@@ -474,6 +488,21 @@ function PanelModels.hitButton(points: { { x: number, y: number } }, rects: { Hi
 		end
 	end
 	return nil
+end
+
+-- Index set card columns. The claim button breathes (about 6 percent bigger and a glow beyond that), so the bar column
+-- and the button column keep a 14 px gutter and the button keeps a 16 px margin to the card edge: before, the gutter was
+-- 2 px and the breathing button overlapped the bar's right end and spilled past the card (QA 11 Dec retest 2).
+-- Returns the left (bar) width and the right column's x.
+PanelModels.SET_GUTTER = 14
+PanelModels.SET_MARGIN_RIGHT = 16
+function PanelModels.setCardColumns(W: number, rightW: number): (number, number)
+	if rightW <= 0 then
+		return W - 28, W
+	end
+	local rx = W - rightW - PanelModels.SET_MARGIN_RIGHT
+	local leftW = rx - PanelModels.SET_GUTTER - 14
+	return leftW, rx
 end
 
 -- Points to hit-test a backdrop tap against HUD rects. The rects are AbsolutePosition values, which exclude the top
@@ -639,6 +668,12 @@ function PanelModels.podTint(island: string?, islandById: { [string]: any }, fal
 	local isl = if island then islandById[island] else nil
 	local p = if isl and type(isl.palette) == "table" then isl.palette[1] else nil
 	return if type(p) == "number" then p else fallback
+end
+
+-- Tint for a Daily pod reward: the same island colour the Pod Shop draws for that pod (`podTint` on the egg's island).
+-- Daily used the teal button colour while the Pod Shop drew Candy pink.
+function PanelModels.eggTint(egg: { island: string? }?, islandById: { [string]: any }, fallback: number): number
+	return PanelModels.podTint(if egg then egg.island else nil, islandById, fallback)
 end
 
 -- Short forms so one-line labels never truncate (QA 10 Dec issue 9). Shop titles drop a trailing "(30 min)" (the

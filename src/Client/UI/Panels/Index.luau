@@ -55,7 +55,7 @@ local function setCard(content: Instance, api: any, g: PanelModels.IndexGroup, o
 	local cardH = math.max(88, 32 + api.minTouch + 8)
 	local card = Kit.card(content, cardH, nil, order)
 	local rightW = if prog.state == "none" then 0 else math.min(170, math.floor(W * 0.44))
-	local leftW = W - rightW - 28
+	local leftW, rx = PanelModels.setCardColumns(W, rightW)
 
 	Kit.fit(card, g.name, Kit.type("heading"), C.white, Enum.TextXAlignment.Left, UDim2.fromOffset(leftW, 28), UDim2.fromOffset(14, 8))
 	local found = Copy.render(Copy.panels.indexSetFound, { found = prog.found, total = prog.total })
@@ -65,7 +65,6 @@ local function setCard(content: Instance, api: any, g: PanelModels.IndexGroup, o
 	if prog.state == "none" then
 		return Kit.holder(card)
 	end
-	local rx = W - rightW - 12
 	local pill = Ui.chip({ text = Copy.render(Copy.panels.indexBoostEach, { percent = Format.percent(each) }), variant = "good", width = rightW, height = 24 }, card)
 	pill.Position = UDim2.fromOffset(rx, 6)
 	local by = 34
@@ -90,6 +89,7 @@ local function setCard(content: Instance, api: any, g: PanelModels.IndexGroup, o
 			end
 			-- celebration: the button becomes the claimed chip, confetti in the island palette, a float text
 			api.pauseRender(1.4)
+			pill.Visible = false -- the float below says the same thing and would draw over it
 			local holder = Kit.holder(btn)
 			local at = Kit.centre(holder)
 			holder:Destroy()

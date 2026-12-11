@@ -94,4 +94,42 @@ t.test("radius margin rays: centre plus four sides, each one margin out", functi
 	t.ok(Rig.RADIUS > 0 and Rig.RADIUS < Rig.PULL_BACK + 0.01)
 end)
 
+local PanelModels = require("../src/Client/UI/PanelModels")
+
+t.test("index set card keeps a gutter between the bar and the claim button and a margin to the edge", function()
+	for _, W in { 300, 360, 420, 520 } do
+		local rightW = math.min(170, math.floor(W * 0.44))
+		local leftW, rx = PanelModels.setCardColumns(W, rightW)
+		t.ok(14 + leftW + PanelModels.SET_GUTTER <= rx, "bar ends " .. PanelModels.SET_GUTTER .. " px before the button at W " .. W)
+		t.ok(rx + rightW + PanelModels.SET_MARGIN_RIGHT <= W, "button clear of the right edge")
+		t.ok(leftW > 80, "bar still usable")
+	end
+	local l, x = PanelModels.setCardColumns(300, 0)
+	t.eq(l, 272)
+	t.eq(x, 300)
+end)
+
+t.test("Daily reward values reach 16 px on the narrowest tiles, or reflow to two lines", function()
+	-- tile widths seen on desktop and phone; pad 2 under 70 px, 4 above
+	for _, tileW in { 57, 66, 72, 76 } do
+		local pad = if tileW < 70 then 2 else 4
+		local boxW = tileW - 2 * pad
+		for _, txt in { "60.1M", "90.2M", "Candy", "1.2K", "10m" } do
+			local f = PanelModels.dailyAmountFit(txt, boxW, 20, PanelModels.DAILY_MIN_SIZE)
+			t.ok(f.size >= 16 or #f.lines == 2, txt .. " at tile " .. tileW .. " got " .. f.size)
+			t.ok(f.size <= 20)
+		end
+	end
+	-- an unsplittable word on a tiny tile may shrink, but never below 9
+	t.ok(PanelModels.dailyAmountFit("Strawberry", 40, 20, 16).size >= 9)
+end)
+
+t.test("Daily pod uses the island colour the Pod Shop uses", function()
+	local islands = { Candy = { palette = { 0xFF8FC7, 0x8FF0D0 } }, Meadow = { palette = { 0x7BC96F } } }
+	local fallback = 0x3FE0D0
+	t.eq(PanelModels.eggTint({ island = "Candy" }, islands, fallback), 0xFF8FC7)
+	t.eq(PanelModels.eggTint({ island = "Candy" }, islands, fallback), PanelModels.podTint("Candy", islands, fallback))
+	t.eq(PanelModels.eggTint(nil, islands, fallback), fallback)
+end)
+
 return t.finish()

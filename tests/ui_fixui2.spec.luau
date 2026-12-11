@@ -108,7 +108,7 @@ t.test("Daily reward text fits on one line or reflows, never below 9", function(
 		t.ok(f.size >= 9 and f.size <= 20, txt)
 		t.ok(#f.lines >= 1 and #f.lines <= 2, txt)
 		if #f.lines == 1 and f.size >= 11 then
-			t.ok(#txt * PanelModels.DAILY_GLYPH * f.size <= 52, txt .. " one line")
+			t.ok(PanelModels.textUnits(txt) * f.size <= 52, txt .. " one line")
 		end
 	end
 	t.eq(#PanelModels.dailyAmountFit("Golden Pod", 52, 20, 14).lines, 2)
