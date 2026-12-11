@@ -21,7 +21,8 @@ World.IslandParts = {
 	Gate = "Gate", -- part that blocks travel until the island is unlocked for that player
 	ArrivalPoint = "ArrivalPoint", -- where the Sky Ladder or launch pad drops the player (legacy grey-box world)
 	Shell = "Shell", -- Model: underside, massif, rim (Persistent)
-	Landmark = "Landmark", -- Model (Persistent)
+	Landmark = "Landmark", -- Model (Atomic): LOD0 MeshParts + Col_* collision parts; attributes IslandId, LandmarkId, PartCount
+	LandmarkFar = "LandmarkFar", -- Model (Persistent): one far MeshPart L_<Landmark>_Far; client hides it while Landmark is fully streamed in (assets/kit/assemblies/L_*.json loading block)
 	GliderPad = "GliderPad", -- Part on the summit; launches to the next island's stage 1 Waypoint
 }
 
@@ -77,6 +78,7 @@ World.Tags = {
 	BouncePad = "BouncePad",
 	KitPiece = "KitPiece", -- attributes KitId, Palette
 	Landmark = "Landmark", -- attribute IslandId
+	LandmarkFar = "LandmarkFar", -- attribute IslandId
 	SpawnZone = "SpawnZone", -- stage spawn Parts, attribute StageId (WorldService.getStageSpawnZones)
 	GliderPad = "GliderPad", -- attribute StageId
 }
