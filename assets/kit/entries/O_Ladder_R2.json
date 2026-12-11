@@ -6,7 +6,7 @@
   "group": "structures",
   "category": "prop",
   "example": false,
-  "tier": "S",
+  "tier": "F",
   "texture": "shared",
   "textureReason": "default",
   "sharedTris": 120,
@@ -23,13 +23,13 @@
     "crystal",
     "storm"
   ],
-  "voxelSize": 0.5,
+  "voxelSize": 0.25,
   "voxels": [
-    8,
-    7,
-    4
+    16,
+    14,
+    8
   ],
-  "span": 8,
+  "span": 16,
   "footprintStuds": [
     4.0,
     3.5,
@@ -50,7 +50,7 @@
   "tris": 120,
   "budget": 700,
   "overBudget": false,
-  "voxelCount": 68,
+  "voxelCount": 544,
   "roles": [
     "bark",
     "bark.light",
@@ -113,19 +113,23 @@
   ],
   "collisionMode": "kit",
   "collisionLimit": 12,
-  "geometryHash": "13e45061bd9749e5",
-  "glbHash": "83adc2f517706a08",
+  "geometryHash": "dbe41400721b6d51",
+  "glbHash": "b46cc633e83d646f",
   "textureHash": {},
   "spec": {},
   "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/O_Ladder_R2.glb"
+    "glb": "assets/kit/meshes/O_Ladder_R2.glb",
+    "preview:meadow": "assets/kit/previews/O_Ladder_R2__meadow.png",
+    "preview:candy": "assets/kit/previews/O_Ladder_R2__candy.png",
+    "preview:crystal": "assets/kit/previews/O_Ladder_R2__crystal.png",
+    "preview:storm": "assets/kit/previews/O_Ladder_R2__storm.png"
   },
   "timings": {
-    "build": 0.001,
+    "build": 0.004,
     "mesh": 0.001,
-    "bake": 0.0,
-    "render": 0.0
+    "bake": 0.414,
+    "render": 1.407
   },
   "roblox": {
     "model": null,

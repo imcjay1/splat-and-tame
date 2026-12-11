@@ -15,7 +15,7 @@ META = {
     "islands": ["meadow", "candy"],
     "size": (8, 8, 8),
     "budget": 200,
-    "variants": {"A": {}, "B": {}},
+    "voxel": 0.25, "tier": "F", "variants": {"A": {}, "B": {}},
 }
 
 
@@ -49,3 +49,7 @@ def build(g, ctx):
     # stencil mark on the lid/front for the plain crate: three paint dabs
     if A:
         g.paint(region(g, 3, 3, 0, 5, 5, 1), "trim")
+
+
+META["size"] = double(META["size"]) if True else META["size"]
+build = build_half(build)

@@ -7,8 +7,8 @@
   "category": "building",
   "example": false,
   "tier": "S",
-  "texture": "shared",
-  "textureReason": "default",
+  "texture": "unique",
+  "textureReason": "area atlas costs over 1.5x the triangles",
   "sharedTris": 3976,
   "tags": [
     "barn",
@@ -19,7 +19,8 @@
   "island": "meadow",
   "palettes": [
     "meadow",
-    "candy"
+    "candy",
+    "meadow_cb"
   ],
   "voxelSize": 0.5,
   "voxels": [
@@ -45,8 +46,8 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 3976,
-  "budget": 4500,
+  "tris": 632,
+  "budget": 5000,
   "overBudget": false,
   "voxelCount": 22084,
   "roles": [
@@ -73,8 +74,8 @@
     "wood.shade"
   ],
   "atlas": {
-    "width": 1024,
-    "height": 1024,
+    "width": 512,
+    "height": 512,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -82,7 +83,7 @@
       "name": "O_Barn_A",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 3974,
+      "tris": 630,
       "transparency": 0.0,
       "role": null,
       "size": [
@@ -116,7 +117,8 @@
       ],
       "colour": {
         "meadow": "#FFE9A0",
-        "candy": "#8FF0D0"
+        "candy": "#8FF0D0",
+        "meadow_cb": "#FFE9A0"
       }
     }
   ],
@@ -220,19 +222,28 @@
   ],
   "collisionMode": "kit",
   "collisionLimit": 12,
-  "geometryHash": "5ca240e4a317dc15",
-  "glbHash": "797445b2d5508252",
-  "textureHash": {},
+  "geometryHash": "171a52f13c713dd1",
+  "glbHash": "8bf3129ffc94c3ef",
+  "textureHash": {
+    "meadow": "60a230fd6f160321",
+    "candy": "a4bba14742febf16",
+    "meadow_cb": "f31d94832fc7c714"
+  },
   "spec": {},
   "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/O_Barn_A.glb"
+    "glb": "assets/kit/meshes/O_Barn_A.glb",
+    "texture:meadow": "assets/kit/textures/O_Barn_A__meadow.png",
+    "texture:candy": "assets/kit/textures/O_Barn_A__candy.png",
+    "texture:meadow_cb": "assets/kit/textures/O_Barn_A__meadow_cb.png",
+    "preview:meadow": "assets/kit/previews/O_Barn_A__meadow.png",
+    "preview:candy": "assets/kit/previews/O_Barn_A__candy.png"
   },
   "timings": {
-    "build": 0.063,
-    "mesh": 0.033,
-    "bake": 0.0,
-    "render": 0.0
+    "build": 0.111,
+    "mesh": 0.063,
+    "bake": 0.289,
+    "render": 2.824
   },
   "roblox": {
     "model": null,

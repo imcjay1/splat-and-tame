@@ -7,8 +7,8 @@
   "category": "gate",
   "example": false,
   "tier": "S",
-  "texture": "shared",
-  "textureReason": "default",
+  "texture": "unique",
+  "textureReason": "area atlas costs over 1.5x the triangles",
   "sharedTris": 1130,
   "tags": [
     "gate",
@@ -47,7 +47,7 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 1130,
+  "tris": 450,
   "budget": 1500,
   "overBudget": false,
   "voxelCount": 2367,
@@ -65,8 +65,8 @@
     "trim"
   ],
   "atlas": {
-    "width": 1024,
-    "height": 1024,
+    "width": 512,
+    "height": 256,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -74,7 +74,7 @@
       "name": "G_WelcomeArch_B",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 1130,
+      "tris": 450,
       "transparency": 0.0,
       "role": null,
       "size": [
@@ -202,9 +202,14 @@
   ],
   "collisionMode": "kit",
   "collisionLimit": 12,
-  "geometryHash": "0894da0528af0c49",
-  "glbHash": "ddc26e66a33a3b39",
-  "textureHash": {},
+  "geometryHash": "1a6f8d7ce9a942f2",
+  "glbHash": "7af69fbf298d7ec8",
+  "textureHash": {
+    "meadow": "630780f5a0cdcc07",
+    "candy": "3d50b5e70ddf8cd1",
+    "crystal": "d63ae6cc8b6b709c",
+    "storm": "afa5502b973d1df2"
+  },
   "spec": {},
   "sockets": {
     "bannerFront": {
@@ -226,13 +231,21 @@
     }
   },
   "files": {
-    "glb": "assets/kit/meshes/G_WelcomeArch_B.glb"
+    "glb": "assets/kit/meshes/G_WelcomeArch_B.glb",
+    "texture:meadow": "assets/kit/textures/G_WelcomeArch_B__meadow.png",
+    "texture:candy": "assets/kit/textures/G_WelcomeArch_B__candy.png",
+    "texture:crystal": "assets/kit/textures/G_WelcomeArch_B__crystal.png",
+    "texture:storm": "assets/kit/textures/G_WelcomeArch_B__storm.png",
+    "preview:meadow": "assets/kit/previews/G_WelcomeArch_B__meadow.png",
+    "preview:candy": "assets/kit/previews/G_WelcomeArch_B__candy.png",
+    "preview:crystal": "assets/kit/previews/G_WelcomeArch_B__crystal.png",
+    "preview:storm": "assets/kit/previews/G_WelcomeArch_B__storm.png"
   },
   "timings": {
-    "build": 0.009,
-    "mesh": 0.014,
-    "bake": 0.0,
-    "render": 0.0
+    "build": 0.002,
+    "mesh": 0.025,
+    "bake": 0.194,
+    "render": 1.831
   },
   "roblox": {
     "model": null,

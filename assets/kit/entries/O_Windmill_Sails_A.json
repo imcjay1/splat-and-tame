@@ -18,7 +18,9 @@
   "island": "meadow",
   "palettes": [
     "meadow",
-    "candy"
+    "candy",
+    "meadow_b",
+    "meadow_cb"
   ],
   "voxelSize": 0.5,
   "voxels": [
@@ -198,7 +200,9 @@
   "glbHash": "8edacbd3bdb034c1",
   "textureHash": {
     "meadow": "0f33844baa1832fb",
-    "candy": "228340c706a8ed26"
+    "candy": "228340c706a8ed26",
+    "meadow_b": "eb33760f9fb08825",
+    "meadow_cb": "0842928deb3fcb90"
   },
   "spec": {},
   "sockets": {
@@ -215,13 +219,17 @@
   "files": {
     "glb": "assets/kit/meshes/O_Windmill_Sails_A.glb",
     "texture:meadow": "assets/kit/textures/O_Windmill_Sails_A__meadow.png",
-    "texture:candy": "assets/kit/textures/O_Windmill_Sails_A__candy.png"
+    "texture:candy": "assets/kit/textures/O_Windmill_Sails_A__candy.png",
+    "texture:meadow_b": "assets/kit/textures/O_Windmill_Sails_A__meadow_b.png",
+    "texture:meadow_cb": "assets/kit/textures/O_Windmill_Sails_A__meadow_cb.png",
+    "preview:meadow": "assets/kit/previews/O_Windmill_Sails_A__meadow.png",
+    "preview:candy": "assets/kit/previews/O_Windmill_Sails_A__candy.png"
   },
   "timings": {
-    "build": 0.003,
+    "build": 0.005,
     "mesh": 0.003,
-    "bake": 0.03,
-    "render": 0.0
+    "bake": 0.105,
+    "render": 0.556
   },
   "roblox": {
     "model": null,

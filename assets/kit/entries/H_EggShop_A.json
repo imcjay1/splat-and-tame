@@ -19,7 +19,8 @@
   "island": "meadow",
   "palettes": [
     "meadow",
-    "candy"
+    "candy",
+    "hub"
   ],
   "voxelSize": 0.5,
   "voxels": [
@@ -117,7 +118,8 @@
       ],
       "colour": {
         "meadow": "#FFE9A0",
-        "candy": "#8FF0D0"
+        "candy": "#8FF0D0",
+        "hub": "#FFE9A0"
       }
     }
   ],
@@ -237,7 +239,8 @@
   "glbHash": "47ca5717a1205bc5",
   "textureHash": {
     "meadow": "6f61fae44cd4b8c6",
-    "candy": "1ed92bdd2bb35e41"
+    "candy": "1ed92bdd2bb35e41",
+    "hub": "3fd0e1e1767dc4cb"
   },
   "spec": {},
   "sockets": {
@@ -258,13 +261,16 @@
   "files": {
     "glb": "assets/kit/meshes/H_EggShop_A.glb",
     "texture:meadow": "assets/kit/textures/H_EggShop_A__meadow.png",
-    "texture:candy": "assets/kit/textures/H_EggShop_A__candy.png"
+    "texture:candy": "assets/kit/textures/H_EggShop_A__candy.png",
+    "texture:hub": "assets/kit/textures/H_EggShop_A__hub.png",
+    "preview:meadow": "assets/kit/previews/H_EggShop_A__meadow.png",
+    "preview:candy": "assets/kit/previews/H_EggShop_A__candy.png"
   },
   "timings": {
-    "build": 0.154,
-    "mesh": 0.132,
-    "bake": 0.411,
-    "render": 0.0
+    "build": 0.21,
+    "mesh": 0.119,
+    "bake": 0.539,
+    "render": 4.284
   },
   "roblox": {
     "model": null,

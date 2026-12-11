@@ -7,8 +7,8 @@
   "category": "fence",
   "example": false,
   "tier": "S",
-  "texture": "shared",
-  "textureReason": "default",
+  "texture": "unique",
+  "textureReason": "area atlas costs over 1.5x the triangles",
   "sharedTris": 240,
   "tags": [
     "fence",
@@ -44,7 +44,7 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 240,
+  "tris": 136,
   "budget": 300,
   "overBudget": false,
   "voxelCount": 255,
@@ -55,8 +55,8 @@
     "wood.shade"
   ],
   "atlas": {
-    "width": 1024,
-    "height": 1024,
+    "width": 128,
+    "height": 128,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -64,7 +64,7 @@
       "name": "F_FenceGate_A",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 240,
+      "tris": 136,
       "transparency": 0.0,
       "role": null,
       "size": [
@@ -168,19 +168,26 @@
   ],
   "collisionMode": "kit",
   "collisionLimit": 12,
-  "geometryHash": "4b898c1e2e2a24a3",
-  "glbHash": "36e8f22ad008dbef",
-  "textureHash": {},
+  "geometryHash": "9e2ba9ee51831aeb",
+  "glbHash": "b8b4b89016312d3f",
+  "textureHash": {
+    "meadow": "4f66606e930cf158",
+    "candy": "bc5a115e7fe86d70"
+  },
   "spec": {},
   "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/F_FenceGate_A.glb"
+    "glb": "assets/kit/meshes/F_FenceGate_A.glb",
+    "texture:meadow": "assets/kit/textures/F_FenceGate_A__meadow.png",
+    "texture:candy": "assets/kit/textures/F_FenceGate_A__candy.png",
+    "preview:meadow": "assets/kit/previews/F_FenceGate_A__meadow.png",
+    "preview:candy": "assets/kit/previews/F_FenceGate_A__candy.png"
   },
   "timings": {
-    "build": 0.003,
+    "build": 0.001,
     "mesh": 0.001,
-    "bake": 0.0,
-    "render": 0.0
+    "bake": 0.028,
+    "render": 0.733
   },
   "roblox": {
     "model": null,

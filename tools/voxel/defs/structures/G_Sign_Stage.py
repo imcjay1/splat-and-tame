@@ -15,14 +15,14 @@ META = {
     "tags": ["sign", "gate"],
     "island": "meadow",
     "islands": ["meadow", "candy", "crystal", "storm"],
-    "size": lambda p, tile: (22, 20, 5) if p["variant"] == "A" else (24, 20, 5),
+    "size": lambda p, tile: (22, 20, 6) if p["variant"] == "A" else (24, 20, 6),
     "budget": 300,
     "variants": {"A": {}, "B": {}},
     "sockets": lambda p: (
-        {"plateFront": {"face": "Front", "sizeStuds": [7, 4.5], "centreStuds": [0, 6.75, -1.25],
+        {"plateFront": {"face": "Front", "sizeStuds": [7, 4.5], "centreStuds": [0, 6.75, -1.5],
                         "note": "flush with the front bounding face; SurfaceGui Face = Front on the MeshPart"}}
         if p["variant"] == "A" else
-        {"plateFront": {"face": "Front", "sizeStuds": [7, 4.5], "centreStuds": [1.5, 6.25, -1.25],
+        {"plateFront": {"face": "Front", "sizeStuds": [7, 4.5], "centreStuds": [1.5, 6.25, -1.5],
                         "note": "flush with the front bounding face; SurfaceGui Face = Front on the MeshPart"}}),
 }
 
@@ -46,9 +46,9 @@ def build(g, ctx):
     if v == "A":
         # two posts behind the board
         for px in (2, W - 5):
-            g.box(px, 0, 2, px + 3, 18, 5, "wood")
-            g.box(px - 1, 18, 2, px + 4, 19, 5, "wood.light")        # cap
-            g.box(px, 0, 1, px + 3, 2, 5, "stone")                    # footing stone
+            g.box(px, 0, 2, px + 3, 18, 6, "wood")
+            g.box(px - 1, 18, 2, px + 4, 19, 6, "wood.light")        # cap
+            g.box(px, 0, 1, px + 3, 2, 6, "stone")                    # footing stone
         plate(g, 4, 6, W - 4, 17)       # 14 x 11 board -> face 12 x 9 voxels (6 x 4.5 studs ... see sockets)
         # shingled hood
         g.box(2, 17, 0, W - 2, 18, 4, "roof")
@@ -59,8 +59,8 @@ def build(g, ctx):
         g.paint(g.is_("wood") & (g.Y >= 0) & (g.Y < 1), "wood.shade")
     else:
         # one tall post, gallows arm, board hung on two short ropes
-        g.box(2, 0, 1, 5, 20, 4, "wood")
-        g.box(1, 0, 0, 6, 2, 5, "stone")
+        g.box(2, 0, 1, 5, 20, 5, "wood")
+        g.box(1, 0, 0, 6, 2, 6, "stone")
         g.box(1, 20 - 1, 1, 6, 20, 4, "wood.light")
         arm_y = 18
         g.box(5, arm_y, 1, W - 1, arm_y + 2, 3, "wood")

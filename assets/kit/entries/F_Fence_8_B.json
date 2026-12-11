@@ -130,13 +130,15 @@
   "files": {
     "glb": "assets/kit/meshes/F_Fence_8_B.glb",
     "texture:meadow": "assets/kit/textures/F_Fence_8_B__meadow.png",
-    "texture:candy": "assets/kit/textures/F_Fence_8_B__candy.png"
+    "texture:candy": "assets/kit/textures/F_Fence_8_B__candy.png",
+    "preview:meadow": "assets/kit/previews/F_Fence_8_B__meadow.png",
+    "preview:candy": "assets/kit/previews/F_Fence_8_B__candy.png"
   },
   "timings": {
-    "build": 0.002,
-    "mesh": 0.002,
-    "bake": 0.035,
-    "render": 0.0
+    "build": 0.001,
+    "mesh": 0.01,
+    "bake": 0.029,
+    "render": 0.656
   },
   "roblox": {
     "model": null,

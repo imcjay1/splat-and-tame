@@ -7,8 +7,8 @@
   "category": "prop",
   "example": false,
   "tier": "S",
-  "texture": "shared",
-  "textureReason": "default",
+  "texture": "unique",
+  "textureReason": "area atlas costs over 1.5x the triangles",
   "sharedTris": 404,
   "tags": [
     "pier",
@@ -22,6 +22,7 @@
     "candy",
     "crystal",
     "storm",
+    "hub",
     "storm_c"
   ],
   "voxelSize": 0.5,
@@ -48,7 +49,7 @@
   ],
   "groundY": 2.0,
   "closedSides": [],
-  "tris": 404,
+  "tris": 138,
   "budget": 900,
   "overBudget": false,
   "voxelCount": 832,
@@ -62,8 +63,8 @@
     "wood.shade"
   ],
   "atlas": {
-    "width": 1024,
-    "height": 1024,
+    "width": 256,
+    "height": 128,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -71,7 +72,7 @@
       "name": "O_PierStart_A",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 404,
+      "tris": 138,
       "transparency": 0.0,
       "role": null,
       "size": [
@@ -103,19 +104,36 @@
   ],
   "collisionMode": "kit",
   "collisionLimit": 12,
-  "geometryHash": "cbaeea32b8660943",
-  "glbHash": "26fbb40412ef0448",
-  "textureHash": {},
+  "geometryHash": "7d2565f6962c0ac1",
+  "glbHash": "91a6abc081806819",
+  "textureHash": {
+    "meadow": "84dd4f5d0a79fbeb",
+    "candy": "f67fb5f3423c4604",
+    "crystal": "15e777494ddcfe55",
+    "storm": "ccd1eef4afa67d46",
+    "hub": "215f967759e1e985",
+    "storm_c": "c31046de03a5d249"
+  },
   "spec": {},
   "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/O_PierStart_A.glb"
+    "glb": "assets/kit/meshes/O_PierStart_A.glb",
+    "texture:meadow": "assets/kit/textures/O_PierStart_A__meadow.png",
+    "texture:candy": "assets/kit/textures/O_PierStart_A__candy.png",
+    "texture:crystal": "assets/kit/textures/O_PierStart_A__crystal.png",
+    "texture:storm": "assets/kit/textures/O_PierStart_A__storm.png",
+    "texture:hub": "assets/kit/textures/O_PierStart_A__hub.png",
+    "texture:storm_c": "assets/kit/textures/O_PierStart_A__storm_c.png",
+    "preview:meadow": "assets/kit/previews/O_PierStart_A__meadow.png",
+    "preview:candy": "assets/kit/previews/O_PierStart_A__candy.png",
+    "preview:crystal": "assets/kit/previews/O_PierStart_A__crystal.png",
+    "preview:storm": "assets/kit/previews/O_PierStart_A__storm.png"
   },
   "timings": {
-    "build": 0.001,
-    "mesh": 0.001,
-    "bake": 0.0,
-    "render": 0.0
+    "build": 0.005,
+    "mesh": 0.002,
+    "bake": 0.094,
+    "render": 2.393
   },
   "roblox": {
     "model": null,

@@ -7,8 +7,8 @@
   "category": "gate",
   "example": false,
   "tier": "S",
-  "texture": "shared",
-  "textureReason": "default",
+  "texture": "unique",
+  "textureReason": "area atlas costs over 1.5x the triangles",
   "sharedTris": 1252,
   "tags": [
     "gate",
@@ -21,7 +21,9 @@
     "meadow",
     "candy",
     "crystal",
-    "storm"
+    "storm",
+    "hub",
+    "meadow_a"
   ],
   "voxelSize": 0.5,
   "voxels": [
@@ -47,7 +49,7 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 1252,
+  "tris": 370,
   "budget": 1500,
   "overBudget": false,
   "voxelCount": 2535,
@@ -66,8 +68,8 @@
     "wood.shade"
   ],
   "atlas": {
-    "width": 1024,
-    "height": 1024,
+    "width": 512,
+    "height": 256,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -75,7 +77,7 @@
       "name": "G_WelcomeArch_A",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 1252,
+      "tris": 370,
       "transparency": 0.0,
       "role": null,
       "size": [
@@ -167,9 +169,16 @@
   ],
   "collisionMode": "kit",
   "collisionLimit": 12,
-  "geometryHash": "d050806ee5c9b25c",
-  "glbHash": "fca2d05ed78e7039",
-  "textureHash": {},
+  "geometryHash": "7471630b965ac7be",
+  "glbHash": "5473d966c04618f2",
+  "textureHash": {
+    "meadow": "daa307c6075580f6",
+    "candy": "958ebdf2dfad23ff",
+    "crystal": "928c4344c0335818",
+    "storm": "a00535b520544b1c",
+    "hub": "8cedfac8e9ce5db8",
+    "meadow_a": "cbf8255794a00d73"
+  },
   "spec": {},
   "sockets": {
     "bannerFront": {
@@ -191,13 +200,23 @@
     }
   },
   "files": {
-    "glb": "assets/kit/meshes/G_WelcomeArch_A.glb"
+    "glb": "assets/kit/meshes/G_WelcomeArch_A.glb",
+    "texture:meadow": "assets/kit/textures/G_WelcomeArch_A__meadow.png",
+    "texture:candy": "assets/kit/textures/G_WelcomeArch_A__candy.png",
+    "texture:crystal": "assets/kit/textures/G_WelcomeArch_A__crystal.png",
+    "texture:storm": "assets/kit/textures/G_WelcomeArch_A__storm.png",
+    "texture:hub": "assets/kit/textures/G_WelcomeArch_A__hub.png",
+    "texture:meadow_a": "assets/kit/textures/G_WelcomeArch_A__meadow_a.png",
+    "preview:meadow": "assets/kit/previews/G_WelcomeArch_A__meadow.png",
+    "preview:candy": "assets/kit/previews/G_WelcomeArch_A__candy.png",
+    "preview:crystal": "assets/kit/previews/G_WelcomeArch_A__crystal.png",
+    "preview:storm": "assets/kit/previews/G_WelcomeArch_A__storm.png"
   },
   "timings": {
-    "build": 0.019,
-    "mesh": 0.012,
-    "bake": 0.0,
-    "render": 0.0
+    "build": 0.006,
+    "mesh": 0.025,
+    "bake": 0.247,
+    "render": 1.647
   },
   "roblox": {
     "model": null,

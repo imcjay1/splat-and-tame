@@ -15,7 +15,7 @@ META = {
     "islands": ["meadow", "candy"],
     "size": lambda p, tile: (32, 6, 6) if p["variant"] == "A" else (6, 14, 6),
     "budget": 300,
-    "variants": {"A": {}, "B": {}},
+    "variants": {"A": {}, "B": {"meta": {"voxel": 0.25, "tier": "F"}}},
 }
 
 
@@ -46,3 +46,7 @@ def build(g, ctx):
         lantern(g, 2, 10, 2, size=2)
         g.paint(g.is_("stone") & (g.Y < 1), "stone.shade")
         g.paint(region(g, 0, 3, 0, 6, 4, 6) & g.is_any("stone", "stone.light", "stone.shade"), "stone.light")
+
+
+META["size"] = double(META["size"])
+build = build_half(build)

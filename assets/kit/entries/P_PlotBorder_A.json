@@ -19,7 +19,8 @@
   "island": "meadow",
   "palettes": [
     "meadow",
-    "candy"
+    "candy",
+    "hub"
   ],
   "voxelSize": 0.5,
   "voxels": [
@@ -115,20 +116,24 @@
   "glbHash": "3a8266a82cd36874",
   "textureHash": {
     "meadow": "62d07f0bda53b7f9",
-    "candy": "d2b58127274ca3a8"
+    "candy": "d2b58127274ca3a8",
+    "hub": "55ab0dd9ef13ec22"
   },
   "spec": {},
   "sockets": null,
   "files": {
     "glb": "assets/kit/meshes/P_PlotBorder_A.glb",
     "texture:meadow": "assets/kit/textures/P_PlotBorder_A__meadow.png",
-    "texture:candy": "assets/kit/textures/P_PlotBorder_A__candy.png"
+    "texture:candy": "assets/kit/textures/P_PlotBorder_A__candy.png",
+    "texture:hub": "assets/kit/textures/P_PlotBorder_A__hub.png",
+    "preview:meadow": "assets/kit/previews/P_PlotBorder_A__meadow.png",
+    "preview:candy": "assets/kit/previews/P_PlotBorder_A__candy.png"
   },
   "timings": {
-    "build": 0.002,
+    "build": 0.001,
     "mesh": 0.001,
-    "bake": 0.011,
-    "render": 0.0
+    "bake": 0.037,
+    "render": 1.158
   },
   "roblox": {
     "model": null,

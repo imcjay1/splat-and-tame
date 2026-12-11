@@ -215,12 +215,16 @@
     "texture:meadow": "assets/kit/textures/G_GateArch_Crystal__meadow.png",
     "texture:candy": "assets/kit/textures/G_GateArch_Crystal__candy.png",
     "texture:crystal": "assets/kit/textures/G_GateArch_Crystal__crystal.png",
-    "texture:storm": "assets/kit/textures/G_GateArch_Crystal__storm.png"
+    "texture:storm": "assets/kit/textures/G_GateArch_Crystal__storm.png",
+    "preview:meadow": "assets/kit/previews/G_GateArch_Crystal__meadow.png",
+    "preview:candy": "assets/kit/previews/G_GateArch_Crystal__candy.png",
+    "preview:crystal": "assets/kit/previews/G_GateArch_Crystal__crystal.png",
+    "preview:storm": "assets/kit/previews/G_GateArch_Crystal__storm.png"
   },
   "timings": {
-    "build": 0.067,
-    "mesh": 0.054,
-    "bake": 0.487,
-    "render": 0.0
+    "build": 0.09,
+    "mesh": 0.062,
+    "bake": 0.708,
+    "render": 2.759
   }
 }

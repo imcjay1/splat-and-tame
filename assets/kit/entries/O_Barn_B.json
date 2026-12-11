@@ -46,7 +46,7 @@
   "groundY": null,
   "closedSides": [],
   "tris": 1108,
-  "budget": 4500,
+  "budget": 5000,
   "overBudget": false,
   "voxelCount": 28560,
   "roles": [
@@ -233,13 +233,15 @@
   "files": {
     "glb": "assets/kit/meshes/O_Barn_B.glb",
     "texture:meadow": "assets/kit/textures/O_Barn_B__meadow.png",
-    "texture:candy": "assets/kit/textures/O_Barn_B__candy.png"
+    "texture:candy": "assets/kit/textures/O_Barn_B__candy.png",
+    "preview:meadow": "assets/kit/previews/O_Barn_B__meadow.png",
+    "preview:candy": "assets/kit/previews/O_Barn_B__candy.png"
   },
   "timings": {
-    "build": 0.243,
-    "mesh": 0.097,
-    "bake": 0.306,
-    "render": 0.0
+    "build": 0.321,
+    "mesh": 0.101,
+    "bake": 0.283,
+    "render": 2.854
   },
   "roblox": {
     "model": null,

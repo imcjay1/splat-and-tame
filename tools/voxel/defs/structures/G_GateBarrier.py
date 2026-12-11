@@ -11,10 +11,12 @@ from _helpers_structures import *  # noqa: E402,F401,F403
 META = {
     "name": "G_GateBarrier",
     "category": "prop",
-    "tags": ["gate", "barrier", "client"],
+    "tags": ["gate", "barrier", "client", "exempt-span"],  # exempt-span: a 16 x 20 stud membrane, 0.5 deep (tier F lattice), not a modular piece
     "island": "meadow",
     "islands": ["meadow", "candy", "crystal", "storm"],
     "size": (32, 40, 1),
+    "voxel": 0.25,
+    "tier": "F",
     "budget": 200,
     "variants": {"A": {}, "Candy": {}, "Crystal": {}, "Storm": {}},
 }
@@ -59,3 +61,7 @@ def build(g, ctx):
     for (ox, oy) in ((0, 0), (-5, 5), (5, 5), (-5, -5), (5, -5)):
         x, y = int(cx + ox - (1 if ox < 0 else 0)), int(cy + oy - (1 if oy < 0 else 0))
         g.set(x, y, 0, "glow")
+
+
+build = build_half(build)
+META["size"] = double(META["size"])

@@ -1,0 +1,180 @@
+{
+  "name": "P_PenFence_A_Lite",
+  "kitId": "P_PenFence_A_Lite",
+  "def": "tools/voxel/defs/hub/P_PenFence_Lite.py",
+  "variant": "Lite",
+  "group": "hub",
+  "category": "fence",
+  "example": false,
+  "tier": "S",
+  "texture": "unique",
+  "textureReason": "over budget with the area atlas",
+  "sharedTris": 1376,
+  "tags": [
+    "pen",
+    "fence",
+    "plot"
+  ],
+  "solid": false,
+  "island": "meadow",
+  "palettes": [
+    "meadow",
+    "candy"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    56,
+    22,
+    56
+  ],
+  "span": 56,
+  "footprintStuds": [
+    28.0,
+    11.0,
+    28.0
+  ],
+  "meshSizeStuds": [
+    28.0,
+    9.5,
+    28.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -4.75,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 544,
+  "budget": 600,
+  "overBudget": false,
+  "voxelCount": 3460,
+  "roles": [
+    "bark",
+    "bark.light",
+    "flower_a",
+    "flower_b",
+    "gold",
+    "leaf",
+    "trim",
+    "wood",
+    "wood.light",
+    "wood.shade"
+  ],
+  "atlas": {
+    "width": 512,
+    "height": 256,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "P_PenFence_A_Lite",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 544,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        28.0,
+        9.5,
+        28.0
+      ],
+      "centre": [
+        0.0,
+        4.75,
+        0.0
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [
+    {
+      "c": [
+        -12.0,
+        2.0,
+        -12.0
+      ],
+      "s": [
+        4.0,
+        4.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        -12.0,
+        2.0,
+        12.0
+      ],
+      "s": [
+        4.0,
+        4.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        2.0,
+        12.0
+      ],
+      "s": [
+        4.0,
+        4.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        12.0,
+        2.0,
+        -12.0
+      ],
+      "s": [
+        4.0,
+        4.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        12.0,
+        2.0,
+        12.0
+      ],
+      "s": [
+        4.0,
+        4.0,
+        4.0
+      ]
+    }
+  ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
+  "geometryHash": "1e87ea013abf9318",
+  "glbHash": "868325ef62fc6ca1",
+  "textureHash": {
+    "meadow": "5c5e09f2232f6cd4",
+    "candy": "c940142f4260bc29"
+  },
+  "spec": {},
+  "sockets": {
+    "gateGapFront": {
+      "widthStuds": 8,
+      "centreX": 0
+    }
+  },
+  "files": {
+    "glb": "assets/kit/meshes/P_PenFence_A_Lite.glb",
+    "texture:meadow": "assets/kit/textures/P_PenFence_A_Lite__meadow.png",
+    "texture:candy": "assets/kit/textures/P_PenFence_A_Lite__candy.png",
+    "preview:meadow": "assets/kit/previews/P_PenFence_A_Lite__meadow.png",
+    "preview:candy": "assets/kit/previews/P_PenFence_A_Lite__candy.png"
+  },
+  "timings": {
+    "build": 0.07,
+    "mesh": 0.057,
+    "bake": 0.202,
+    "render": 0.953
+  }
+}

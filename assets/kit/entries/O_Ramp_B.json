@@ -7,8 +7,8 @@
   "category": "prop",
   "example": false,
   "tier": "S",
-  "texture": "shared",
-  "textureReason": "default",
+  "texture": "unique",
+  "textureReason": "area atlas costs over 1.5x the triangles",
   "sharedTris": 512,
   "tags": [
     "ramp",
@@ -47,7 +47,7 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 512,
+  "tris": 272,
   "budget": 900,
   "overBudget": false,
   "voxelCount": 672,
@@ -59,8 +59,8 @@
     "wood.shade"
   ],
   "atlas": {
-    "width": 1024,
-    "height": 1024,
+    "width": 256,
+    "height": 256,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -68,7 +68,7 @@
       "name": "O_Ramp_B",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 512,
+      "tris": 272,
       "transparency": 0.0,
       "role": null,
       "size": [
@@ -136,19 +136,32 @@
   ],
   "collisionMode": "kit",
   "collisionLimit": 12,
-  "geometryHash": "14798a340ab11d47",
-  "glbHash": "610a47efc16691c2",
-  "textureHash": {},
+  "geometryHash": "a0f986a8b8cec05a",
+  "glbHash": "7b8c980695a015e9",
+  "textureHash": {
+    "meadow": "4cec8268d072dca8",
+    "candy": "1773fccdf05cd95f",
+    "crystal": "062ed203c996f429",
+    "storm": "f3043f6243d976c1"
+  },
   "spec": {},
   "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/O_Ramp_B.glb"
+    "glb": "assets/kit/meshes/O_Ramp_B.glb",
+    "texture:meadow": "assets/kit/textures/O_Ramp_B__meadow.png",
+    "texture:candy": "assets/kit/textures/O_Ramp_B__candy.png",
+    "texture:crystal": "assets/kit/textures/O_Ramp_B__crystal.png",
+    "texture:storm": "assets/kit/textures/O_Ramp_B__storm.png",
+    "preview:meadow": "assets/kit/previews/O_Ramp_B__meadow.png",
+    "preview:candy": "assets/kit/previews/O_Ramp_B__candy.png",
+    "preview:crystal": "assets/kit/previews/O_Ramp_B__crystal.png",
+    "preview:storm": "assets/kit/previews/O_Ramp_B__storm.png"
   },
   "timings": {
     "build": 0.001,
-    "mesh": 0.001,
-    "bake": 0.0,
-    "render": 0.0
+    "mesh": 0.002,
+    "bake": 0.129,
+    "render": 1.452
   },
   "roblox": {
     "model": null,

@@ -7,8 +7,8 @@
   "category": "prop",
   "example": false,
   "tier": "S",
-  "texture": "shared",
-  "textureReason": "default",
+  "texture": "unique",
+  "textureReason": "area atlas costs over 1.5x the triangles",
   "sharedTris": 288,
   "tags": [
     "ladder",
@@ -47,7 +47,7 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 288,
+  "tris": 188,
   "budget": 700,
   "overBudget": false,
   "voxelCount": 192,
@@ -60,8 +60,8 @@
     "wood.shade"
   ],
   "atlas": {
-    "width": 1024,
-    "height": 1024,
+    "width": 256,
+    "height": 128,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -69,7 +69,7 @@
       "name": "O_Ladder_R8",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 288,
+      "tris": 188,
       "transparency": 0.0,
       "role": null,
       "size": [
@@ -113,19 +113,32 @@
   ],
   "collisionMode": "kit",
   "collisionLimit": 12,
-  "geometryHash": "ae7940f81002543f",
-  "glbHash": "239d41acbc2bba54",
-  "textureHash": {},
+  "geometryHash": "d9e5565184341b5b",
+  "glbHash": "68b3a5d71f6868fa",
+  "textureHash": {
+    "meadow": "b8724d316e49eb7d",
+    "candy": "9ab5f527b970cc7c",
+    "crystal": "3d2b93ff7f5a00fb",
+    "storm": "5ed047b63be5890c"
+  },
   "spec": {},
   "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/O_Ladder_R8.glb"
+    "glb": "assets/kit/meshes/O_Ladder_R8.glb",
+    "texture:meadow": "assets/kit/textures/O_Ladder_R8__meadow.png",
+    "texture:candy": "assets/kit/textures/O_Ladder_R8__candy.png",
+    "texture:crystal": "assets/kit/textures/O_Ladder_R8__crystal.png",
+    "texture:storm": "assets/kit/textures/O_Ladder_R8__storm.png",
+    "preview:meadow": "assets/kit/previews/O_Ladder_R8__meadow.png",
+    "preview:candy": "assets/kit/previews/O_Ladder_R8__candy.png",
+    "preview:crystal": "assets/kit/previews/O_Ladder_R8__crystal.png",
+    "preview:storm": "assets/kit/previews/O_Ladder_R8__storm.png"
   },
   "timings": {
     "build": 0.001,
-    "mesh": 0.001,
-    "bake": 0.0,
-    "render": 0.0
+    "mesh": 0.002,
+    "bake": 0.084,
+    "render": 1.377
   },
   "roblox": {
     "model": null,

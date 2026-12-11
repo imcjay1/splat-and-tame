@@ -7,8 +7,8 @@
   "category": "prop",
   "example": false,
   "tier": "S",
-  "texture": "shared",
-  "textureReason": "default",
+  "texture": "unique",
+  "textureReason": "area atlas costs over 1.5x the triangles",
   "sharedTris": 758,
   "tags": [
     "bridge",
@@ -44,7 +44,7 @@
   ],
   "groundY": 2.0,
   "closedSides": [],
-  "tris": 758,
+  "tris": 148,
   "budget": 900,
   "overBudget": false,
   "voxelCount": 2936,
@@ -55,8 +55,8 @@
     "stone.shade"
   ],
   "atlas": {
-    "width": 1024,
-    "height": 1024,
+    "width": 512,
+    "height": 256,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -64,7 +64,7 @@
       "name": "B_Bridge_16_B",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 758,
+      "tris": 148,
       "transparency": 0.0,
       "role": null,
       "size": [
@@ -96,9 +96,12 @@
   ],
   "collisionMode": "kit",
   "collisionLimit": 12,
-  "geometryHash": "16ff1ebd09de83a2",
-  "glbHash": "98b135d36720d92d",
-  "textureHash": {},
+  "geometryHash": "b11f2aa4ae722615",
+  "glbHash": "6b9285d9312cf6aa",
+  "textureHash": {
+    "meadow": "7917b47cafa608fc",
+    "candy": "62918db1e3d4c58e"
+  },
   "spec": {},
   "sockets": {
     "deckTopStuds": 2,
@@ -107,13 +110,17 @@
     "joint": "x faces, whole post across the joint"
   },
   "files": {
-    "glb": "assets/kit/meshes/B_Bridge_16_B.glb"
+    "glb": "assets/kit/meshes/B_Bridge_16_B.glb",
+    "texture:meadow": "assets/kit/textures/B_Bridge_16_B__meadow.png",
+    "texture:candy": "assets/kit/textures/B_Bridge_16_B__candy.png",
+    "preview:meadow": "assets/kit/previews/B_Bridge_16_B__meadow.png",
+    "preview:candy": "assets/kit/previews/B_Bridge_16_B__candy.png"
   },
   "timings": {
-    "build": 0.02,
-    "mesh": 0.01,
-    "bake": 0.0,
-    "render": 0.0
+    "build": 0.014,
+    "mesh": 0.011,
+    "bake": 0.038,
+    "render": 1.136
   },
   "roblox": {
     "model": null,

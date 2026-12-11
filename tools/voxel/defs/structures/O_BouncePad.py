@@ -15,7 +15,7 @@ META = {
     "size": (12, 4, 12),
     "ground_y": 4,
     "budget": 300,
-    "variants": {"A": {}},
+    "voxel": 0.25, "tier": "F", "variants": {"A": {}},
 }
 
 
@@ -42,3 +42,7 @@ def build(g, ctx):
                 x += ax
                 z += az
             g.set(x, 3, z, "trim")
+
+
+META["size"] = double(META["size"]) if True else META["size"]
+build = build_half(build)

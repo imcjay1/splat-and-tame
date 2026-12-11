@@ -9,7 +9,7 @@
   "tier": "S",
   "texture": "unique",
   "textureReason": "over budget with the area atlas",
-  "sharedTris": 5318,
+  "sharedTris": 5352,
   "tags": [
     "tree",
     "hive",
@@ -18,7 +18,8 @@
   "solid": true,
   "island": "meadow",
   "palettes": [
-    "meadow"
+    "meadow",
+    "meadow_b"
   ],
   "voxelSize": 0.5,
   "voxels": [
@@ -44,10 +45,10 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 3056,
-  "budget": 3200,
+  "tris": 3090,
+  "budget": 4200,
   "overBudget": false,
-  "voxelCount": 6351,
+  "voxelCount": 6357,
   "roles": [
     "bark",
     "bark.light",
@@ -72,7 +73,7 @@
       "name": "O_BeehiveTree_B",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 3056,
+      "tris": 3090,
       "transparency": 0.0,
       "role": null,
       "size": [
@@ -164,22 +165,25 @@
   ],
   "collisionMode": "kit",
   "collisionLimit": 12,
-  "geometryHash": "d8334c385d5f201e",
-  "glbHash": "f52001d39f29bc4e",
+  "geometryHash": "9f2264a16f8def0d",
+  "glbHash": "870449688db94f90",
   "textureHash": {
-    "meadow": "fdee05e12abc44ec"
+    "meadow": "cd4b4dac79323e7a",
+    "meadow_b": "dc3b93501480b0b1"
   },
   "spec": {},
   "sockets": null,
   "files": {
     "glb": "assets/kit/meshes/O_BeehiveTree_B.glb",
-    "texture:meadow": "assets/kit/textures/O_BeehiveTree_B__meadow.png"
+    "texture:meadow": "assets/kit/textures/O_BeehiveTree_B__meadow.png",
+    "texture:meadow_b": "assets/kit/textures/O_BeehiveTree_B__meadow_b.png",
+    "preview:meadow": "assets/kit/previews/O_BeehiveTree_B__meadow.png"
   },
   "timings": {
-    "build": 0.257,
-    "mesh": 0.062,
-    "bake": 0.276,
-    "render": 0.0
+    "build": 0.305,
+    "mesh": 0.045,
+    "bake": 0.658,
+    "render": 0.894
   },
   "roblox": {
     "model": null,

@@ -6,10 +6,10 @@
   "group": "structures",
   "category": "prop",
   "example": false,
-  "tier": "S",
+  "tier": "F",
   "texture": "unique",
   "textureReason": "over budget with the area atlas",
-  "sharedTris": 350,
+  "sharedTris": 388,
   "tags": [
     "bouncepad",
     "walkable"
@@ -23,15 +23,17 @@
     "storm",
     "candy_c",
     "crystal_c",
+    "meadow_a",
+    "meadow_db",
     "storm_c"
   ],
-  "voxelSize": 0.5,
+  "voxelSize": 0.25,
   "voxels": [
-    12,
-    4,
-    12
+    24,
+    8,
+    24
   ],
-  "span": 12,
+  "span": 24,
   "footprintStuds": [
     6.0,
     2.0,
@@ -47,12 +49,12 @@
     -1.0,
     -0.0
   ],
-  "groundY": 2.0,
+  "groundY": 1.0,
   "closedSides": [],
   "tris": 144,
   "budget": 300,
   "overBudget": false,
-  "voxelCount": 400,
+  "voxelCount": 3200,
   "roles": [
     "accent",
     "accent.light",
@@ -63,8 +65,8 @@
     "trim"
   ],
   "atlas": {
-    "width": 128,
-    "height": 128,
+    "width": 256,
+    "height": 256,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -92,28 +94,30 @@
     {
       "c": [
         0.0,
-        1.0,
+        0.5,
         0.0
       ],
       "s": [
         6.0,
-        2.0,
+        1.0,
         6.0
       ]
     }
   ],
   "collisionMode": "kit",
   "collisionLimit": 12,
-  "geometryHash": "d59a0ceec5a38d5d",
-  "glbHash": "89bf8734a979185d",
+  "geometryHash": "2606b8c3141faeb6",
+  "glbHash": "2394b03886030d18",
   "textureHash": {
-    "meadow": "f7d1ea57a741d6bc",
-    "candy": "5c381d2b7a218b4d",
-    "crystal": "159d4c9e1ce00052",
-    "storm": "5d8019b2a358e37f",
-    "candy_c": "57b4ff04b11d0115",
-    "crystal_c": "6f2772148b8e03ca",
-    "storm_c": "b3eb7aa2b8fe2043"
+    "meadow": "2f98feed551985e2",
+    "candy": "f9f5622190389bf6",
+    "crystal": "6a18b1fac4193aaa",
+    "storm": "dacb70577a72f813",
+    "candy_c": "60ba35afbbfae7bf",
+    "crystal_c": "1939842697d2a5ed",
+    "meadow_a": "8ec4834b5d13d1e5",
+    "meadow_db": "4f71d2c609c1f1ce",
+    "storm_c": "989611d4a8a1f1b8"
   },
   "spec": {},
   "sockets": null,
@@ -125,13 +129,19 @@
     "texture:storm": "assets/kit/textures/O_BouncePad_A__storm.png",
     "texture:candy_c": "assets/kit/textures/O_BouncePad_A__candy_c.png",
     "texture:crystal_c": "assets/kit/textures/O_BouncePad_A__crystal_c.png",
-    "texture:storm_c": "assets/kit/textures/O_BouncePad_A__storm_c.png"
+    "texture:meadow_a": "assets/kit/textures/O_BouncePad_A__meadow_a.png",
+    "texture:meadow_db": "assets/kit/textures/O_BouncePad_A__meadow_db.png",
+    "texture:storm_c": "assets/kit/textures/O_BouncePad_A__storm_c.png",
+    "preview:meadow": "assets/kit/previews/O_BouncePad_A__meadow.png",
+    "preview:candy": "assets/kit/previews/O_BouncePad_A__candy.png",
+    "preview:crystal": "assets/kit/previews/O_BouncePad_A__crystal.png",
+    "preview:storm": "assets/kit/previews/O_BouncePad_A__storm.png"
   },
   "timings": {
-    "build": 0.001,
-    "mesh": 0.001,
-    "bake": 0.089,
-    "render": 0.0
+    "build": 0.004,
+    "mesh": 0.002,
+    "bake": 0.172,
+    "render": 2.069
   },
   "roblox": {
     "model": null,

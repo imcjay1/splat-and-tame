@@ -18,7 +18,8 @@
   "island": "meadow",
   "palettes": [
     "meadow",
-    "candy"
+    "candy",
+    "hub"
   ],
   "voxelSize": 0.5,
   "voxels": [
@@ -108,7 +109,8 @@
       ],
       "colour": {
         "meadow": "#FFE9A0",
-        "candy": "#8FF0D0"
+        "candy": "#8FF0D0",
+        "hub": "#FFE9A0"
       }
     }
   ],
@@ -132,7 +134,8 @@
   "glbHash": "320ad84d7e164306",
   "textureHash": {
     "meadow": "26fdcfa5d5ae669b",
-    "candy": "cb8f9fa042870059"
+    "candy": "cb8f9fa042870059",
+    "hub": "16fab96a678bea51"
   },
   "spec": {},
   "sockets": {
@@ -142,13 +145,16 @@
   "files": {
     "glb": "assets/kit/meshes/B_Bridge_End_A.glb",
     "texture:meadow": "assets/kit/textures/B_Bridge_End_A__meadow.png",
-    "texture:candy": "assets/kit/textures/B_Bridge_End_A__candy.png"
+    "texture:candy": "assets/kit/textures/B_Bridge_End_A__candy.png",
+    "texture:hub": "assets/kit/textures/B_Bridge_End_A__hub.png",
+    "preview:meadow": "assets/kit/previews/B_Bridge_End_A__meadow.png",
+    "preview:candy": "assets/kit/previews/B_Bridge_End_A__candy.png"
   },
   "timings": {
-    "build": 0.016,
-    "mesh": 0.021,
-    "bake": 0.115,
-    "render": 0.0
+    "build": 0.029,
+    "mesh": 0.01,
+    "bake": 0.143,
+    "render": 1.248
   },
   "roblox": {
     "model": null,

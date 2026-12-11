@@ -7,8 +7,8 @@
   "category": "prop",
   "example": false,
   "tier": "S",
-  "texture": "shared",
-  "textureReason": "default",
+  "texture": "unique",
+  "textureReason": "area atlas costs over 1.5x the triangles",
   "sharedTris": 366,
   "tags": [
     "pier",
@@ -47,7 +47,7 @@
   ],
   "groundY": 2.0,
   "closedSides": [],
-  "tris": 366,
+  "tris": 160,
   "budget": 900,
   "overBudget": false,
   "voxelCount": 722,
@@ -61,8 +61,8 @@
     "wood.shade"
   ],
   "atlas": {
-    "width": 1024,
-    "height": 1024,
+    "width": 256,
+    "height": 256,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -70,7 +70,7 @@
       "name": "O_Pier_8_B",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 358,
+      "tris": 152,
       "transparency": 0.0,
       "role": null,
       "size": [
@@ -126,19 +126,32 @@
   ],
   "collisionMode": "kit",
   "collisionLimit": 12,
-  "geometryHash": "9d7a46faa3216ed5",
-  "glbHash": "a932e77805c7c47f",
-  "textureHash": {},
+  "geometryHash": "78487784794a3726",
+  "glbHash": "ca0f4d77c642a1de",
+  "textureHash": {
+    "meadow": "ab99a9f3459adc9a",
+    "candy": "1afb973eb45a4ad6",
+    "crystal": "f5124a7493b343ae",
+    "storm": "efc0fab053d5df0a"
+  },
   "spec": {},
   "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/O_Pier_8_B.glb"
+    "glb": "assets/kit/meshes/O_Pier_8_B.glb",
+    "texture:meadow": "assets/kit/textures/O_Pier_8_B__meadow.png",
+    "texture:candy": "assets/kit/textures/O_Pier_8_B__candy.png",
+    "texture:crystal": "assets/kit/textures/O_Pier_8_B__crystal.png",
+    "texture:storm": "assets/kit/textures/O_Pier_8_B__storm.png",
+    "preview:meadow": "assets/kit/previews/O_Pier_8_B__meadow.png",
+    "preview:candy": "assets/kit/previews/O_Pier_8_B__candy.png",
+    "preview:crystal": "assets/kit/previews/O_Pier_8_B__crystal.png",
+    "preview:storm": "assets/kit/previews/O_Pier_8_B__storm.png"
   },
   "timings": {
     "build": 0.001,
-    "mesh": 0.001,
-    "bake": 0.0,
-    "render": 0.0
+    "mesh": 0.011,
+    "bake": 0.072,
+    "render": 2.088
   },
   "roblox": {
     "model": null,

@@ -7,8 +7,8 @@
   "category": "building",
   "example": false,
   "tier": "S",
-  "texture": "shared",
-  "textureReason": "default",
+  "texture": "unique",
+  "textureReason": "area atlas costs over 1.5x the triangles",
   "sharedTris": 2844,
   "tags": [
     "tower",
@@ -19,7 +19,8 @@
   "island": "meadow",
   "palettes": [
     "meadow",
-    "candy"
+    "candy",
+    "meadow_db"
   ],
   "voxelSize": 0.5,
   "voxels": [
@@ -45,7 +46,7 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 2844,
+  "tris": 1426,
   "budget": 3000,
   "overBudget": false,
   "voxelCount": 9310,
@@ -68,8 +69,8 @@
     "wood.shade"
   ],
   "atlas": {
-    "width": 1024,
-    "height": 1024,
+    "width": 512,
+    "height": 512,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -77,7 +78,7 @@
       "name": "O_KiteTower_A",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 2838,
+      "tris": 1420,
       "transparency": 0.0,
       "role": null,
       "size": [
@@ -111,7 +112,8 @@
       ],
       "colour": {
         "meadow": "#FFE9A0",
-        "candy": "#8FF0D0"
+        "candy": "#8FF0D0",
+        "meadow_db": "#FFE9A0"
       }
     }
   ],
@@ -167,19 +169,28 @@
   ],
   "collisionMode": "kit",
   "collisionLimit": 12,
-  "geometryHash": "a8c5b900a9f07e1a",
-  "glbHash": "2717cfbb07b16a2d",
-  "textureHash": {},
+  "geometryHash": "652184ffa203dc3d",
+  "glbHash": "6d9d9d8acf1af345",
+  "textureHash": {
+    "meadow": "c4a412fc4d6e446e",
+    "candy": "916f4782ed38b1f3",
+    "meadow_db": "9a92f84ed45008ff"
+  },
   "spec": {},
   "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/O_KiteTower_A.glb"
+    "glb": "assets/kit/meshes/O_KiteTower_A.glb",
+    "texture:meadow": "assets/kit/textures/O_KiteTower_A__meadow.png",
+    "texture:candy": "assets/kit/textures/O_KiteTower_A__candy.png",
+    "texture:meadow_db": "assets/kit/textures/O_KiteTower_A__meadow_db.png",
+    "preview:meadow": "assets/kit/previews/O_KiteTower_A__meadow.png",
+    "preview:candy": "assets/kit/previews/O_KiteTower_A__candy.png"
   },
   "timings": {
-    "build": 0.113,
-    "mesh": 0.024,
-    "bake": 0.0,
-    "render": 0.0
+    "build": 0.138,
+    "mesh": 0.057,
+    "bake": 0.466,
+    "render": 1.333
   },
   "roblox": {
     "model": null,

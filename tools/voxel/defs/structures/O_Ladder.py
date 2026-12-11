@@ -17,7 +17,7 @@ META = {
     "islands": ["meadow", "candy", "crystal", "storm"],
     "size": lambda p, tile: (8, RISES[p["variant"]] * 2 + 3, 4),
     "budget": 700,
-    "variants": {k: {} for k in RISES},
+    "variants": {k: ({"meta": {"voxel": 0.25, "tier": "F"}} if k in ("R2", "R4") else {}) for k in RISES},
 }
 
 
@@ -36,3 +36,7 @@ def build(g, ctx):
     for x in (0, W - 2):                                          # wall brackets
         for y in range(3, Hh - 2, 8):
             g.box(x, y, 3, x + 2, y + 1, 4, "metal")
+
+
+META["size"] = double(META["size"])
+build = build_half(build)

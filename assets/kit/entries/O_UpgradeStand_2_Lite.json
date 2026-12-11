@@ -1,0 +1,236 @@
+{
+  "name": "O_UpgradeStand_2_Lite",
+  "kitId": "O_UpgradeStand_2_Lite",
+  "def": "tools/voxel/defs/structures/O_UpgradeStand_Lite.py",
+  "variant": "2_Lite",
+  "group": "structures",
+  "category": "prop",
+  "example": false,
+  "tier": "S",
+  "texture": "unique",
+  "textureReason": "over budget with the area atlas",
+  "sharedTris": 542,
+  "tags": [
+    "stand",
+    "interactable",
+    "solid"
+  ],
+  "solid": true,
+  "island": "meadow",
+  "palettes": [
+    "meadow",
+    "candy",
+    "crystal",
+    "storm"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    16,
+    24,
+    12
+  ],
+  "span": 24,
+  "footprintStuds": [
+    8.0,
+    12.0,
+    6.0
+  ],
+  "meshSizeStuds": [
+    8.0,
+    11.5,
+    6.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -5.75,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 214,
+  "budget": 320,
+  "overBudget": false,
+  "voxelCount": 1680,
+  "roles": [
+    "bark",
+    "gold",
+    "gold.shade",
+    "metal",
+    "stone",
+    "stone.light",
+    "stone.shade",
+    "trim",
+    "window",
+    "wood",
+    "wood.light",
+    "wood.shade"
+  ],
+  "atlas": {
+    "width": 256,
+    "height": 256,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "O_UpgradeStand_2_Lite",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 214,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        8.0,
+        11.5,
+        6.0
+      ],
+      "centre": [
+        0.0,
+        5.75,
+        0.0
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [
+    {
+      "c": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "s": [
+        8.0,
+        2.0,
+        6.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        3.0,
+        1.0
+      ],
+      "s": [
+        8.0,
+        2.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        3.0,
+        -2.0
+      ],
+      "s": [
+        4.0,
+        2.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        -3.0,
+        7.0,
+        2.0
+      ],
+      "s": [
+        2.0,
+        6.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        6.0,
+        0.0
+      ],
+      "s": [
+        4.0,
+        4.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        3.0,
+        7.0,
+        2.0
+      ],
+      "s": [
+        2.0,
+        6.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        7.0,
+        -2.0
+      ],
+      "s": [
+        4.0,
+        2.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        8.0,
+        2.0
+      ],
+      "s": [
+        4.0,
+        4.0,
+        2.0
+      ]
+    }
+  ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
+  "geometryHash": "b4c92c32e35e99b6",
+  "glbHash": "2e0764d41511ff82",
+  "textureHash": {
+    "meadow": "ca7ed5add65c2056",
+    "candy": "5a2f07ef3b02fe6d",
+    "crystal": "8091c68ca44a5ad6",
+    "storm": "e8b0f97770ccb157"
+  },
+  "spec": {},
+  "sockets": {
+    "plateBack": {
+      "face": "Back",
+      "sizeStuds": [
+        7,
+        4
+      ],
+      "centreStuds": [
+        0,
+        7,
+        3.0
+      ],
+      "note": "plate flush with the +Z bounding face; SurfaceGui Face = Back"
+    },
+    "standOn": "the 6 x 6 stud plinth, centred; the plinth top is 3 studs up"
+  },
+  "files": {
+    "glb": "assets/kit/meshes/O_UpgradeStand_2_Lite.glb",
+    "texture:meadow": "assets/kit/textures/O_UpgradeStand_2_Lite__meadow.png",
+    "texture:candy": "assets/kit/textures/O_UpgradeStand_2_Lite__candy.png",
+    "texture:crystal": "assets/kit/textures/O_UpgradeStand_2_Lite__crystal.png",
+    "texture:storm": "assets/kit/textures/O_UpgradeStand_2_Lite__storm.png",
+    "preview:meadow": "assets/kit/previews/O_UpgradeStand_2_Lite__meadow.png",
+    "preview:candy": "assets/kit/previews/O_UpgradeStand_2_Lite__candy.png",
+    "preview:crystal": "assets/kit/previews/O_UpgradeStand_2_Lite__crystal.png",
+    "preview:storm": "assets/kit/previews/O_UpgradeStand_2_Lite__storm.png"
+  },
+  "timings": {
+    "build": 0.001,
+    "mesh": 0.002,
+    "bake": 0.118,
+    "render": 1.64
+  }
+}

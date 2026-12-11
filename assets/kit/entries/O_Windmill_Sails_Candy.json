@@ -7,8 +7,8 @@
   "category": "prop",
   "example": false,
   "tier": "S",
-  "texture": "shared",
-  "textureReason": "default",
+  "texture": "unique",
+  "textureReason": "area atlas costs over 1.5x the triangles",
   "sharedTris": 858,
   "tags": [
     "windmill",
@@ -44,7 +44,7 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 858,
+  "tris": 276,
   "budget": 900,
   "overBudget": false,
   "voxelCount": 928,
@@ -57,8 +57,8 @@
     "wood.light"
   ],
   "atlas": {
-    "width": 1024,
-    "height": 1024,
+    "width": 256,
+    "height": 256,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -66,7 +66,7 @@
       "name": "O_Windmill_Sails_Candy",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 858,
+      "tris": 276,
       "transparency": 0.0,
       "role": null,
       "size": [
@@ -194,9 +194,12 @@
   ],
   "collisionMode": "kit",
   "collisionLimit": 12,
-  "geometryHash": "f6844e0bc50e1a49",
-  "glbHash": "ee3a7928b592a38e",
-  "textureHash": {},
+  "geometryHash": "121660c32b56c38a",
+  "glbHash": "576751437ef7a9e8",
+  "textureHash": {
+    "meadow": "0eef9fb64d010554",
+    "candy": "9097c8b3dd9024c0"
+  },
   "spec": {},
   "sockets": {
     "spinAxis": {
@@ -210,12 +213,16 @@
     }
   },
   "files": {
-    "glb": "assets/kit/meshes/O_Windmill_Sails_Candy.glb"
+    "glb": "assets/kit/meshes/O_Windmill_Sails_Candy.glb",
+    "texture:meadow": "assets/kit/textures/O_Windmill_Sails_Candy__meadow.png",
+    "texture:candy": "assets/kit/textures/O_Windmill_Sails_Candy__candy.png",
+    "preview:meadow": "assets/kit/previews/O_Windmill_Sails_Candy__meadow.png",
+    "preview:candy": "assets/kit/previews/O_Windmill_Sails_Candy__candy.png"
   },
   "timings": {
     "build": 0.001,
-    "mesh": 0.001,
-    "bake": 0.0,
-    "render": 0.0
+    "mesh": 0.003,
+    "bake": 0.058,
+    "render": 0.591
   }
 }

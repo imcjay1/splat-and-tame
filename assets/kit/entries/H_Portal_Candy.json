@@ -21,7 +21,8 @@
     "meadow",
     "candy",
     "crystal",
-    "storm"
+    "storm",
+    "hub"
   ],
   "voxelSize": 0.5,
   "voxels": [
@@ -111,7 +112,8 @@
         "meadow": "#6EC8F0",
         "candy": "#6EC8F0",
         "crystal": "#6EC8F0",
-        "storm": "#6EC8F0"
+        "storm": "#6EC8F0",
+        "hub": "#5FBDEB"
       }
     },
     {
@@ -135,7 +137,8 @@
         "meadow": "#FFE9A0",
         "candy": "#8FF0D0",
         "crystal": "#9AD8FF",
-        "storm": "#3FE0D0"
+        "storm": "#3FE0D0",
+        "hub": "#FFE9A0"
       }
     }
   ],
@@ -245,7 +248,8 @@
     "meadow": "c96ebce2862db593",
     "candy": "ee3e2006a223930c",
     "crystal": "79f52ce9bff83855",
-    "storm": "d2e5d17459130217"
+    "storm": "d2e5d17459130217",
+    "hub": "809f2aed4214a32c"
   },
   "spec": {},
   "sockets": {
@@ -275,13 +279,18 @@
     "texture:meadow": "assets/kit/textures/H_Portal_Candy__meadow.png",
     "texture:candy": "assets/kit/textures/H_Portal_Candy__candy.png",
     "texture:crystal": "assets/kit/textures/H_Portal_Candy__crystal.png",
-    "texture:storm": "assets/kit/textures/H_Portal_Candy__storm.png"
+    "texture:storm": "assets/kit/textures/H_Portal_Candy__storm.png",
+    "texture:hub": "assets/kit/textures/H_Portal_Candy__hub.png",
+    "preview:meadow": "assets/kit/previews/H_Portal_Candy__meadow.png",
+    "preview:candy": "assets/kit/previews/H_Portal_Candy__candy.png",
+    "preview:crystal": "assets/kit/previews/H_Portal_Candy__crystal.png",
+    "preview:storm": "assets/kit/previews/H_Portal_Candy__storm.png"
   },
   "timings": {
-    "build": 0.1,
-    "mesh": 0.079,
-    "bake": 0.723,
-    "render": 0.0
+    "build": 0.063,
+    "mesh": 0.097,
+    "bake": 1.081,
+    "render": 3.266
   },
   "roblox": {
     "model": null,

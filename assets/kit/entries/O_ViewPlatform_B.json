@@ -7,8 +7,8 @@
   "category": "prop",
   "example": false,
   "tier": "S",
-  "texture": "shared",
-  "textureReason": "default",
+  "texture": "unique",
+  "textureReason": "area atlas costs over 1.5x the triangles",
   "sharedTris": 1300,
   "tags": [
     "platform",
@@ -47,7 +47,7 @@
   ],
   "groundY": 2.0,
   "closedSides": [],
-  "tris": 1300,
+  "tris": 734,
   "budget": 3200,
   "overBudget": false,
   "voxelCount": 4478,
@@ -67,8 +67,8 @@
     "wood.light"
   ],
   "atlas": {
-    "width": 1024,
-    "height": 1024,
+    "width": 512,
+    "height": 256,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -76,7 +76,7 @@
       "name": "O_ViewPlatform_B",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 1284,
+      "tris": 718,
       "transparency": 0.0,
       "role": null,
       "size": [
@@ -132,19 +132,32 @@
   ],
   "collisionMode": "kit",
   "collisionLimit": 12,
-  "geometryHash": "2bbe1c439fafcc98",
-  "glbHash": "0c768aed9974a943",
-  "textureHash": {},
+  "geometryHash": "8846c0dfddb03f03",
+  "glbHash": "e4ac5fe1b8565f79",
+  "textureHash": {
+    "meadow": "b24549b36fa9ae2b",
+    "candy": "3adfbe5683fc1d1c",
+    "crystal": "57446210c7417bdf",
+    "storm": "f4999b76e1a4a20b"
+  },
   "spec": {},
   "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/O_ViewPlatform_B.glb"
+    "glb": "assets/kit/meshes/O_ViewPlatform_B.glb",
+    "texture:meadow": "assets/kit/textures/O_ViewPlatform_B__meadow.png",
+    "texture:candy": "assets/kit/textures/O_ViewPlatform_B__candy.png",
+    "texture:crystal": "assets/kit/textures/O_ViewPlatform_B__crystal.png",
+    "texture:storm": "assets/kit/textures/O_ViewPlatform_B__storm.png",
+    "preview:meadow": "assets/kit/previews/O_ViewPlatform_B__meadow.png",
+    "preview:candy": "assets/kit/previews/O_ViewPlatform_B__candy.png",
+    "preview:crystal": "assets/kit/previews/O_ViewPlatform_B__crystal.png",
+    "preview:storm": "assets/kit/previews/O_ViewPlatform_B__storm.png"
   },
   "timings": {
-    "build": 0.007,
-    "mesh": 0.012,
-    "bake": 0.0,
-    "render": 0.0
+    "build": 0.002,
+    "mesh": 0.033,
+    "bake": 0.264,
+    "render": 2.711
   },
   "roblox": {
     "model": null,
