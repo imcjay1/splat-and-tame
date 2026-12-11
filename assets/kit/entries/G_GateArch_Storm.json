@@ -1,0 +1,265 @@
+{
+  "name": "G_GateArch_Storm",
+  "kitId": "G_GateArch_Storm",
+  "def": "tools/voxel/defs/structures/G_GateArch.py",
+  "variant": "Storm",
+  "group": "structures",
+  "category": "gate",
+  "example": false,
+  "tier": "S",
+  "texture": "unique",
+  "tags": [
+    "gate",
+    "landmark",
+    "solid"
+  ],
+  "solid": true,
+  "island": "meadow",
+  "palettes": [
+    "meadow",
+    "candy",
+    "crystal",
+    "storm"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    64,
+    56,
+    12
+  ],
+  "span": 64,
+  "footprintStuds": [
+    32.0,
+    28.0,
+    6.0
+  ],
+  "meshSizeStuds": [
+    32.0,
+    28.0,
+    6.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -14.0,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 1862,
+  "budget": 2500,
+  "overBudget": false,
+  "voxelCount": 13246,
+  "roles": [
+    "accent",
+    "accent.light",
+    "accent.shade",
+    "cloth",
+    "glow",
+    "metal",
+    "rock",
+    "rock.shade",
+    "stone"
+  ],
+  "atlas": {
+    "width": 512,
+    "height": 512,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "G_GateArch_Storm",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 1774,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        32.0,
+        28.0,
+        6.0
+      ],
+      "centre": [
+        0.0,
+        14.0,
+        0.0
+      ],
+      "colour": null
+    },
+    {
+      "name": "G_GateArch_Storm_Glow",
+      "material": "Neon",
+      "textured": false,
+      "tris": 88,
+      "transparency": 0.0,
+      "role": "glow",
+      "size": [
+        28.0,
+        19.0,
+        6.0
+      ],
+      "centre": [
+        0.0,
+        15.5,
+        0.0
+      ],
+      "colour": {
+        "meadow": "#FFE9A0",
+        "candy": "#8FF0D0",
+        "crystal": "#9AD8FF",
+        "storm": "#3FE0D0"
+      }
+    }
+  ],
+  "collision": [
+    {
+      "c": [
+        -12.0,
+        2.0,
+        0.0
+      ],
+      "s": [
+        8.0,
+        4.0,
+        6.0
+      ]
+    },
+    {
+      "c": [
+        12.0,
+        2.0,
+        0.0
+      ],
+      "s": [
+        8.0,
+        4.0,
+        6.0
+      ]
+    },
+    {
+      "c": [
+        -12.0,
+        10.0,
+        -1.0
+      ],
+      "s": [
+        8.0,
+        12.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        12.0,
+        10.0,
+        -1.0
+      ],
+      "s": [
+        8.0,
+        12.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        -10.0,
+        14.0,
+        2.0
+      ],
+      "s": [
+        4.0,
+        4.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        10.0,
+        14.0,
+        2.0
+      ],
+      "s": [
+        4.0,
+        4.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        -10.0,
+        18.0,
+        -1.0
+      ],
+      "s": [
+        4.0,
+        4.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        10.0,
+        18.0,
+        -1.0
+      ],
+      "s": [
+        4.0,
+        4.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        24.0,
+        -1.0
+      ],
+      "s": [
+        16.0,
+        8.0,
+        4.0
+      ]
+    }
+  ],
+  "geometryHash": "17ef255be1bc04a0",
+  "glbHash": "4e487b38e57d5860",
+  "textureHash": {
+    "meadow": "da9120627be8f814",
+    "candy": "41cb48b78de1d73a",
+    "crystal": "0644059f47602820",
+    "storm": "4e26aad1e2d2fd05"
+  },
+  "spec": {},
+  "sockets": {
+    "passage": {
+      "widthStuds": 16,
+      "heightStuds": 20,
+      "centre": [
+        0,
+        0,
+        0
+      ],
+      "axis": "Z"
+    },
+    "barrier": "G_GateBarrier is 16 x 20 studs and sits in the passage centre, y 0..20",
+    "neonParts": [
+      "G_GateArch_<Island>_Glow"
+    ]
+  },
+  "files": {
+    "glb": "assets/kit/meshes/G_GateArch_Storm.glb",
+    "texture:meadow": "assets/kit/textures/G_GateArch_Storm__meadow.png",
+    "texture:candy": "assets/kit/textures/G_GateArch_Storm__candy.png",
+    "texture:crystal": "assets/kit/textures/G_GateArch_Storm__crystal.png",
+    "texture:storm": "assets/kit/textures/G_GateArch_Storm__storm.png",
+    "preview:meadow": "assets/kit/previews/G_GateArch_Storm__meadow.png",
+    "preview:candy": "assets/kit/previews/G_GateArch_Storm__candy.png",
+    "preview:crystal": "assets/kit/previews/G_GateArch_Storm__crystal.png",
+    "preview:storm": "assets/kit/previews/G_GateArch_Storm__storm.png"
+  },
+  "timings": {
+    "build": 0.071,
+    "mesh": 0.013,
+    "bake": 0.335,
+    "render": 0.999
+  }
+}

@@ -1,13 +1,19 @@
 {
   "name": "G_GateBarrier_A",
+  "kitId": "G_GateBarrier_A",
   "def": "tools/voxel/defs/structures/G_GateBarrier.py",
   "variant": "A",
+  "group": "structures",
   "category": "prop",
+  "example": false,
+  "tier": "S",
+  "texture": "unique",
   "tags": [
     "gate",
     "barrier",
     "client"
   ],
+  "solid": false,
   "island": "meadow",
   "palettes": [
     "meadow",
@@ -21,6 +27,7 @@
     40,
     1
   ],
+  "span": 40,
   "footprintStuds": [
     16.0,
     20.0,
@@ -42,6 +49,13 @@
   "budget": 200,
   "overBudget": false,
   "voxelCount": 1280,
+  "roles": [
+    "accent",
+    "accent.light",
+    "accent.shade",
+    "glow",
+    "trim"
+  ],
   "atlas": {
     "width": 512,
     "height": 256,
@@ -53,6 +67,8 @@
       "material": "SmoothPlastic",
       "textured": true,
       "tris": 52,
+      "transparency": 0.0,
+      "role": null,
       "size": [
         16.0,
         20.0,
@@ -63,7 +79,6 @@
         10.0,
         0.0
       ],
-      "transparency": 0.0,
       "colour": null
     },
     {
@@ -71,6 +86,8 @@
       "material": "Neon",
       "textured": false,
       "tris": 20,
+      "transparency": 0.0,
+      "role": "glow",
       "size": [
         6.0,
         6.0,
@@ -81,7 +98,6 @@
         10.0,
         0.0
       ],
-      "transparency": 0.0,
       "colour": {
         "meadow": "#FFE9A0",
         "candy": "#8FF0D0",
@@ -90,29 +106,46 @@
       }
     }
   ],
-  "geometryHash": "22a0aa484f596d7d",
+  "collision": [
+    {
+      "c": [
+        0.0,
+        10.0,
+        0.0
+      ],
+      "s": [
+        16.0,
+        20.0,
+        0.5
+      ]
+    }
+  ],
+  "geometryHash": "6b3f0365c30539a6",
+  "glbHash": "8953a363da61714d",
   "textureHash": {
     "meadow": "9948d1df2d5bde26",
     "candy": "2654f5690dcf22fe",
     "crystal": "358e39875c8fec77",
     "storm": "d7aead2252a9c01b"
   },
+  "spec": {},
+  "sockets": null,
   "files": {
     "glb": "assets/kit/meshes/G_GateBarrier_A.glb",
     "texture:meadow": "assets/kit/textures/G_GateBarrier_A__meadow.png",
-    "preview:meadow": "assets/kit/previews/G_GateBarrier_A__meadow.png",
     "texture:candy": "assets/kit/textures/G_GateBarrier_A__candy.png",
-    "preview:candy": "assets/kit/previews/G_GateBarrier_A__candy.png",
     "texture:crystal": "assets/kit/textures/G_GateBarrier_A__crystal.png",
-    "preview:crystal": "assets/kit/previews/G_GateBarrier_A__crystal.png",
     "texture:storm": "assets/kit/textures/G_GateBarrier_A__storm.png",
+    "preview:meadow": "assets/kit/previews/G_GateBarrier_A__meadow.png",
+    "preview:candy": "assets/kit/previews/G_GateBarrier_A__candy.png",
+    "preview:crystal": "assets/kit/previews/G_GateBarrier_A__crystal.png",
     "preview:storm": "assets/kit/previews/G_GateBarrier_A__storm.png"
   },
   "timings": {
-    "build": 0.001,
-    "mesh": 0.001,
-    "bake": 0.138,
-    "render": 3.09
+    "build": 0.012,
+    "mesh": 0.002,
+    "bake": 0.036,
+    "render": 0.545
   },
   "roblox": {
     "model": null,

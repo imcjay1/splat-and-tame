@@ -1,0 +1,278 @@
+{
+  "name": "O_Windmill_Candy",
+  "kitId": "O_Windmill_Candy",
+  "def": "tools/voxel/defs/structures/O_Windmill.py",
+  "variant": "Candy",
+  "group": "structures",
+  "category": "building",
+  "example": false,
+  "tier": "S",
+  "texture": "unique",
+  "tags": [
+    "windmill",
+    "landmark",
+    "solid"
+  ],
+  "solid": true,
+  "island": "meadow",
+  "palettes": [
+    "meadow",
+    "candy"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    28,
+    58,
+    28
+  ],
+  "span": 58,
+  "footprintStuds": [
+    14.0,
+    29.0,
+    14.0
+  ],
+  "meshSizeStuds": [
+    14.0,
+    27.0,
+    14.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -13.5,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 2764,
+  "budget": 3500,
+  "overBudget": false,
+  "voxelCount": 22317,
+  "roles": [
+    "accent",
+    "bark",
+    "flower_a",
+    "flower_b",
+    "glow",
+    "gold",
+    "leaf",
+    "path",
+    "path.shade",
+    "roof",
+    "roof.light",
+    "trim",
+    "window"
+  ],
+  "atlas": {
+    "width": 512,
+    "height": 512,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "O_Windmill_Candy",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 2758,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        14.0,
+        27.0,
+        14.0
+      ],
+      "centre": [
+        0.0,
+        13.5,
+        0.0
+      ],
+      "colour": null
+    },
+    {
+      "name": "O_Windmill_Candy_Glow",
+      "material": "Neon",
+      "textured": false,
+      "tris": 6,
+      "transparency": 0.0,
+      "role": "glow",
+      "size": [
+        1.0,
+        1.0,
+        0.5
+      ],
+      "centre": [
+        2.5,
+        4.5,
+        -6.25
+      ],
+      "colour": {
+        "meadow": "#FFE9A0",
+        "candy": "#8FF0D0"
+      }
+    }
+  ],
+  "collision": [
+    {
+      "c": [
+        -1.0,
+        4.0,
+        -1.0
+      ],
+      "s": [
+        12.0,
+        8.0,
+        12.0
+      ]
+    },
+    {
+      "c": [
+        1.0,
+        2.0,
+        6.0
+      ],
+      "s": [
+        8.0,
+        4.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        6.0,
+        2.0,
+        1.0
+      ],
+      "s": [
+        2.0,
+        4.0,
+        8.0
+      ]
+    },
+    {
+      "c": [
+        -1.0,
+        10.0,
+        1.0
+      ],
+      "s": [
+        12.0,
+        4.0,
+        8.0
+      ]
+    },
+    {
+      "c": [
+        1.0,
+        10.0,
+        -5.0
+      ],
+      "s": [
+        8.0,
+        4.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        -1.0,
+        18.0,
+        -1.0
+      ],
+      "s": [
+        12.0,
+        12.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        -1.0,
+        18.0,
+        -5.0
+      ],
+      "s": [
+        4.0,
+        12.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        1.0,
+        18.0,
+        3.0
+      ],
+      "s": [
+        8.0,
+        12.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        -5.0,
+        22.0,
+        3.0
+      ],
+      "s": [
+        4.0,
+        4.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        3.0,
+        22.0,
+        -5.0
+      ],
+      "s": [
+        4.0,
+        4.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        -1.0,
+        26.0,
+        -1.0
+      ],
+      "s": [
+        4.0,
+        4.0,
+        4.0
+      ]
+    }
+  ],
+  "geometryHash": "842ded191fed4fb5",
+  "glbHash": "fab8979acd6f7c2e",
+  "textureHash": {
+    "meadow": "3568accdb2008c85",
+    "candy": "a167858aa76f0d7a"
+  },
+  "spec": {},
+  "sockets": {
+    "sailsHub": {
+      "centreStuds": [
+        0,
+        21,
+        -7.0
+      ],
+      "axis": "Z",
+      "note": "centre of O_Windmill_Sails (its hub is at 10 studs up on its own grid); spin about Z"
+    }
+  },
+  "files": {
+    "glb": "assets/kit/meshes/O_Windmill_Candy.glb",
+    "texture:meadow": "assets/kit/textures/O_Windmill_Candy__meadow.png",
+    "texture:candy": "assets/kit/textures/O_Windmill_Candy__candy.png",
+    "preview:meadow": "assets/kit/previews/O_Windmill_Candy__meadow.png",
+    "preview:candy": "assets/kit/previews/O_Windmill_Candy__candy.png"
+  },
+  "timings": {
+    "build": 0.049,
+    "mesh": 0.019,
+    "bake": 0.237,
+    "render": 1.014
+  }
+}

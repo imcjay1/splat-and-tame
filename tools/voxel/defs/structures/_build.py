@@ -25,13 +25,7 @@ FOLDERS = ("structures", "hub")
 
 
 def discover():
-    out = []
-    for f in FOLDERS:
-        d = os.path.join(kit.DEFS, f)
-        for fn in sorted(os.listdir(d)):
-            if fn.endswith(".py") and not fn.startswith("_"):
-                out.append(f"{f}/{fn[:-3]}")
-    return out
+    return [r for r in kit.list_defs() if r.group in FOLDERS]
 
 
 def _job(a):

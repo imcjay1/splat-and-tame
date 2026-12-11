@@ -16,7 +16,7 @@ META = {
     "islands": ["meadow", "candy", "crystal", "storm"],
     "size": (32, 40, 1),
     "budget": 200,
-    "variants": {"A": {}},
+    "variants": {"A": {}, "Candy": {}, "Crystal": {}, "Storm": {}},
 }
 
 
@@ -33,8 +33,19 @@ def build(g, ctx):
     dx, dy = X + 0.5 - cx, Y + 0.5 - cy
     r = np.sqrt(dx ** 2 + dy ** 2)
     ang = np.arctan2(dy, dx)
+    v = ctx.params["variant"]
     splat = r < 8.5 * (1 + 0.22 * np.cos(ang * 6 + 0.4))
     inner = r < 4.5 * (1 + 0.18 * np.cos(ang * 6 + 0.4))
+    if v == "Candy":                              # round swirl lollipop
+        splat = r < 9.0
+        sw = ((ang / (2 * np.pi) * 3 + r / 9.0 * 1.5) % 1.0)
+        inner = splat & (sw < 0.4)
+    elif v == "Crystal":                          # faceted diamond
+        splat = (np.abs(dx) / 7.0 + np.abs(dy) / 11.0) < 1.0
+        inner = (np.abs(dx) / 3.5 + np.abs(dy) / 5.5) < 1.0
+    elif v == "Storm":                            # round cloud with a bolt
+        splat = r < 9.0
+        inner = (np.abs(dx - (dy * 0.5)) < 1.8) & (np.abs(dy) < 8)
     m = np.broadcast_to(splat[:, :, None], g.shape)
     g.paint(m, "accent.light")
     g.paint(np.broadcast_to(inner[:, :, None], g.shape), "trim")

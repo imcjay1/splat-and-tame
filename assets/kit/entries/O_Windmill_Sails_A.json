@@ -1,12 +1,18 @@
 {
   "name": "O_Windmill_Sails_A",
+  "kitId": "O_Windmill_Sails_A",
   "def": "tools/voxel/defs/structures/O_Windmill_Sails.py",
   "variant": "A",
+  "group": "structures",
   "category": "prop",
+  "example": false,
+  "tier": "S",
+  "texture": "unique",
   "tags": [
     "windmill",
     "spin"
   ],
+  "solid": false,
   "island": "meadow",
   "palettes": [
     "meadow",
@@ -18,6 +24,7 @@
     40,
     4
   ],
+  "span": 40,
   "footprintStuds": [
     20.0,
     20.0,
@@ -39,6 +46,14 @@
   "budget": 900,
   "overBudget": false,
   "voxelCount": 928,
+  "roles": [
+    "bark",
+    "cloth",
+    "cloth.shade",
+    "gold",
+    "wood",
+    "wood.light"
+  ],
   "atlas": {
     "width": 256,
     "height": 256,
@@ -50,6 +65,8 @@
       "material": "SmoothPlastic",
       "textured": true,
       "tris": 276,
+      "transparency": 0.0,
+      "role": null,
       "size": [
         19.0,
         19.0,
@@ -60,27 +77,149 @@
         10.0,
         0.0
       ],
-      "transparency": 0.0,
       "colour": null
     }
   ],
+  "collision": [
+    {
+      "c": [
+        1.0,
+        6.0,
+        0.0
+      ],
+      "s": [
+        2.0,
+        12.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        3.0,
+        4.0,
+        0.0
+      ],
+      "s": [
+        2.0,
+        4.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        -6.0,
+        8.0,
+        0.0
+      ],
+      "s": [
+        4.0,
+        4.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        -9.0,
+        9.0,
+        0.0
+      ],
+      "s": [
+        2.0,
+        2.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        -2.0,
+        9.0,
+        0.0
+      ],
+      "s": [
+        4.0,
+        2.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        -1.0,
+        15.0,
+        0.0
+      ],
+      "s": [
+        2.0,
+        10.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        6.0,
+        11.0,
+        0.0
+      ],
+      "s": [
+        8.0,
+        2.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        6.0,
+        13.0,
+        0.0
+      ],
+      "s": [
+        4.0,
+        2.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        -3.0,
+        16.0,
+        0.0
+      ],
+      "s": [
+        2.0,
+        4.0,
+        2.0
+      ]
+    }
+  ],
   "geometryHash": "121660c32b56c38a",
+  "glbHash": "8edacbd3bdb034c1",
   "textureHash": {
     "meadow": "0f33844baa1832fb",
     "candy": "228340c706a8ed26"
   },
+  "spec": {},
+  "sockets": {
+    "spinAxis": {
+      "hubCentreStuds": [
+        0,
+        10,
+        0
+      ],
+      "axis": "Z",
+      "note": "rotate about the hub, not the pivot"
+    }
+  },
   "files": {
     "glb": "assets/kit/meshes/O_Windmill_Sails_A.glb",
     "texture:meadow": "assets/kit/textures/O_Windmill_Sails_A__meadow.png",
-    "preview:meadow": "assets/kit/previews/O_Windmill_Sails_A__meadow.png",
     "texture:candy": "assets/kit/textures/O_Windmill_Sails_A__candy.png",
+    "preview:meadow": "assets/kit/previews/O_Windmill_Sails_A__meadow.png",
     "preview:candy": "assets/kit/previews/O_Windmill_Sails_A__candy.png"
   },
   "timings": {
-    "build": 0.01,
+    "build": 0.001,
     "mesh": 0.002,
-    "bake": 0.076,
-    "render": 0.691
+    "bake": 0.039,
+    "render": 0.354
   },
   "roblox": {
     "model": null,

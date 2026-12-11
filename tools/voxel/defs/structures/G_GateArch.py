@@ -20,11 +20,11 @@ META = {
     "islands": ["meadow", "candy", "crystal", "storm"],
     "size": (64, 56, 12),
     "budget": 2500,
-    "variants": {"Meadow": {}},
+    "variants": {"Meadow": {}, "Candy": {}, "Crystal": {}, "Storm": {}},
     "sockets": {
         "passage": {"widthStuds": 16, "heightStuds": 20, "centre": [0, 0, 0], "axis": "Z"},
         "barrier": "G_GateBarrier is 16 x 20 studs and sits in the passage centre, y 0..20",
-        "neonParts": ["G_GateArch_Meadow_Glow"],
+        "neonParts": ["G_GateArch_<Island>_Glow"],
     },
 }
 
@@ -35,6 +35,10 @@ SPRING = 32               # springing line: straight sides up to here (16 studs)
 def build(g, ctx):
     W, Hh, D = g.shape
     cx = W // 2
+    if ctx.params["variant"] != "Meadow":
+        import _gates
+        getattr(_gates, ctx.params["variant"].lower())(g, W, D)
+        return
     # ---- pillars (left, then mirrored) ----------------------------------------------------------------------
     g.chamfer_box(0, 0, 0, 16, 3, D, "stone", corner=2)            # plinth, two stepped courses
     g.chamfer_box(1, 3, 1, 16, 6, D - 1, "stone", corner=1)

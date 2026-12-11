@@ -16,7 +16,7 @@ META = {
     "islands": ["meadow", "candy"],
     "size": (28, 58, 28),
     "budget": 3500,
-    "variants": {"A": {}, "B": {}},
+    "variants": {"A": {}, "B": {}, "Candy": {}},
     "sockets": {"sailsHub": {"centreStuds": [0, 21, -7.0], "axis": "Z",
                              "note": "centre of O_Windmill_Sails (its hub is at 10 studs up on its own grid); spin about Z"}},
 }
@@ -27,6 +27,8 @@ def build(g, ctx):
     B = ctx.params["variant"] == "B"
     c = 14
     TOP = 40
+    if ctx.params["variant"] == "Candy":
+        return candy(g, W, D, c, TOP)
     # footing (square) then tapering tower
     g.chamfer_box(0, 0, 0, W, 4, D, "stone", corner=2)
     for y in range(4, TOP):
@@ -95,3 +97,44 @@ def build(g, ctx):
         g.box(x, 4, z, x + 2, 5, z + 2, "grass")
         g.set(x, 5, z, "flower_a")
         g.set(x + 1, 5, z + 1, "flower_b")
+
+
+def candy(g, W, D, c, TOP):
+    """Gingerbread-and-wafer mill: layered wafer tower with cream bands, a gumdrop dome with an icing skirt and a cherry,
+    a gumdrop door, candy-striped balcony. Same footprint, axle and hub socket as the other variants."""
+    g.chamfer_box(0, 0, 0, W, 4, D, "roof", corner=2)                       # chocolate base
+    for y in range(4, TOP):
+        hw = 12 - ((y - 4) * 4) // (TOP - 4)
+        g.chamfer_box(c - hw, y, c - hw, c + hw, y + 1, c + hw, "path", corner=4)
+    t = g.is_("path")
+    g.paint(t & ((g.Y % 8) >= 6) & (g.Y >= 4), "trim")                      # cream filling bands
+    g.paint(t & ((g.Y % 8) < 6) & (((g.X + g.Z) % 5) == 0), "path.shade")
+    g.paint(t & (H(g, g.X, g.Y, g.Z, 71) > 0.92), "roof.light")
+    # candy-striped balcony ring
+    g.chamfer_box(c - 13, 18, c - 13, c + 13, 20, c + 13, "accent", corner=5)
+    g.paint(g.is_("accent") & (((g.X + g.Z) // 3) % 2 == 0), "trim")
+    # dome roof with icing skirt and cherry
+    g.ellipsoid(c, TOP + 1, c, 11.5, 11.0, 11.5, "accent")
+    g.box(0, 0, 0, 0, 0, 0, None)
+    g.paint(g.is_("accent") & (g.Y >= TOP), "accent")
+    g.chamfer_box(c - 12, TOP - 1, c - 12, c + 12, TOP + 2, c + 12, "trim", corner=5)    # icing skirt
+    for i in range(24):
+        a = np.radians(i * 15)
+        x = int(round(c + 11.5 * np.cos(a) - 0.5)); z = int(round(c + 11.5 * np.sin(a) - 0.5))
+        g.box(x, TOP - 3 + (i % 3 == 0) * 0 - (i % 2), z, x + 1, TOP - 1, z + 1, "trim")
+    dm = g.is_("accent") & (g.Y >= TOP + 2)
+    g.paint(dm & (((g.X + g.Z) // 3) % 2 == 0), "flower_a")
+    g.ellipsoid(c, TOP + 13, c, 1.6, 1.6, 1.6, "roof")                         # cherry
+    # axle and hub
+    g.box(c - 2, 41, 0, c + 2, 45, 7, "bark")
+    g.box(c - 3, 40, 0, c + 3, 46, 2, "gold")
+    # gumdrop door and two lit windows
+    g.box(c - 3, 4, 0, c + 3, 12, 3, None)
+    g.box(c - 3, 4, 3, c + 3, 11, 4, "flower_b")
+    g.chamfer_box(c - 2, 11, 3, c + 2, 12, 4, "flower_b", corner=1)
+    for (wy, wh) in ((24, 5), (32, 4)):
+        g.box(c - 2, wy, 4, c + 2, wy + wh, 6, None)
+        g.box(c - 2, wy, 6, c + 2, wy + wh, 7, "window")
+    for (x, z) in ((3, 3), (W - 6, 3), (5, 1), (W - 8, 1)):
+        g.ellipsoid(x + 1, 5.0, z + 1, 2.0, 2.0, 2.0, "flower_a" if (x + z) % 2 else "leaf")
+    lantern(g, c + 4, 8, 1, size=2)

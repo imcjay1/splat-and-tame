@@ -1,0 +1,150 @@
+{
+  "name": "G_GateBarrier_Crystal",
+  "kitId": "G_GateBarrier_Crystal",
+  "def": "tools/voxel/defs/structures/G_GateBarrier.py",
+  "variant": "Crystal",
+  "group": "structures",
+  "category": "prop",
+  "example": false,
+  "tier": "S",
+  "texture": "unique",
+  "tags": [
+    "gate",
+    "barrier",
+    "client"
+  ],
+  "solid": false,
+  "island": "meadow",
+  "palettes": [
+    "meadow",
+    "candy",
+    "crystal",
+    "storm"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    32,
+    40,
+    1
+  ],
+  "span": 40,
+  "footprintStuds": [
+    16.0,
+    20.0,
+    0.5
+  ],
+  "meshSizeStuds": [
+    16.0,
+    20.0,
+    0.5
+  ],
+  "pivotOffset": [
+    -0.0,
+    -10.0,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 72,
+  "budget": 200,
+  "overBudget": false,
+  "voxelCount": 1280,
+  "roles": [
+    "accent",
+    "accent.light",
+    "accent.shade",
+    "glow",
+    "trim"
+  ],
+  "atlas": {
+    "width": 512,
+    "height": 256,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "G_GateBarrier_Crystal",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 52,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        16.0,
+        20.0,
+        0.5
+      ],
+      "centre": [
+        0.0,
+        10.0,
+        0.0
+      ],
+      "colour": null
+    },
+    {
+      "name": "G_GateBarrier_Crystal_Glow",
+      "material": "Neon",
+      "textured": false,
+      "tris": 20,
+      "transparency": 0.0,
+      "role": "glow",
+      "size": [
+        6.0,
+        6.0,
+        0.5
+      ],
+      "centre": [
+        0.0,
+        10.0,
+        0.0
+      ],
+      "colour": {
+        "meadow": "#FFE9A0",
+        "candy": "#8FF0D0",
+        "crystal": "#9AD8FF",
+        "storm": "#3FE0D0"
+      }
+    }
+  ],
+  "collision": [
+    {
+      "c": [
+        0.0,
+        10.0,
+        0.0
+      ],
+      "s": [
+        16.0,
+        20.0,
+        0.5
+      ]
+    }
+  ],
+  "geometryHash": "cf0129c7c9f2011a",
+  "glbHash": "312c43cc1c825456",
+  "textureHash": {
+    "meadow": "4a6392cc5d0cf3cf",
+    "candy": "c4ac21dd580baf07",
+    "crystal": "68d09d6ba5f60016",
+    "storm": "ec9f8133bbd219ec"
+  },
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/G_GateBarrier_Crystal.glb",
+    "texture:meadow": "assets/kit/textures/G_GateBarrier_Crystal__meadow.png",
+    "texture:candy": "assets/kit/textures/G_GateBarrier_Crystal__candy.png",
+    "texture:crystal": "assets/kit/textures/G_GateBarrier_Crystal__crystal.png",
+    "texture:storm": "assets/kit/textures/G_GateBarrier_Crystal__storm.png",
+    "preview:meadow": "assets/kit/previews/G_GateBarrier_Crystal__meadow.png",
+    "preview:candy": "assets/kit/previews/G_GateBarrier_Crystal__candy.png",
+    "preview:crystal": "assets/kit/previews/G_GateBarrier_Crystal__crystal.png",
+    "preview:storm": "assets/kit/previews/G_GateBarrier_Crystal__storm.png"
+  },
+  "timings": {
+    "build": 0.001,
+    "mesh": 0.001,
+    "bake": 0.017,
+    "render": 0.535
+  }
+}

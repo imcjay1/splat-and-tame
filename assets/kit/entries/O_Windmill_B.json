@@ -1,13 +1,19 @@
 {
   "name": "O_Windmill_B",
+  "kitId": "O_Windmill_B",
   "def": "tools/voxel/defs/structures/O_Windmill.py",
   "variant": "B",
+  "group": "structures",
   "category": "building",
+  "example": false,
+  "tier": "S",
+  "texture": "unique",
   "tags": [
     "windmill",
     "landmark",
     "solid"
   ],
+  "solid": true,
   "island": "meadow",
   "palettes": [
     "meadow",
@@ -19,6 +25,7 @@
     58,
     28
   ],
+  "span": 58,
   "footprintStuds": [
     14.0,
     29.0,
@@ -40,6 +47,23 @@
   "budget": 3500,
   "overBudget": false,
   "voxelCount": 20244,
+  "roles": [
+    "bark",
+    "flower_a",
+    "flower_b",
+    "glow",
+    "gold",
+    "grass",
+    "roof",
+    "roof.light",
+    "stone",
+    "stone.light",
+    "stone.shade",
+    "trim",
+    "window",
+    "wood",
+    "wood.light"
+  ],
   "atlas": {
     "width": 512,
     "height": 512,
@@ -51,6 +75,8 @@
       "material": "SmoothPlastic",
       "textured": true,
       "tris": 1968,
+      "transparency": 0.0,
+      "role": null,
       "size": [
         14.0,
         29.0,
@@ -61,7 +87,6 @@
         14.5,
         0.0
       ],
-      "transparency": 0.0,
       "colour": null
     },
     {
@@ -69,6 +94,8 @@
       "material": "Neon",
       "textured": false,
       "tris": 6,
+      "transparency": 0.0,
+      "role": "glow",
       "size": [
         1.0,
         1.0,
@@ -79,30 +106,152 @@
         4.5,
         -6.25
       ],
-      "transparency": 0.0,
       "colour": {
         "meadow": "#FFE9A0",
         "candy": "#8FF0D0"
       }
     }
   ],
-  "geometryHash": "807805ace947aa8e",
+  "collision": [
+    {
+      "c": [
+        -1.0,
+        4.0,
+        -1.0
+      ],
+      "s": [
+        12.0,
+        8.0,
+        12.0
+      ]
+    },
+    {
+      "c": [
+        1.0,
+        2.0,
+        6.0
+      ],
+      "s": [
+        8.0,
+        4.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        6.0,
+        2.0,
+        1.0
+      ],
+      "s": [
+        2.0,
+        4.0,
+        8.0
+      ]
+    },
+    {
+      "c": [
+        -1.0,
+        10.0,
+        1.0
+      ],
+      "s": [
+        12.0,
+        4.0,
+        8.0
+      ]
+    },
+    {
+      "c": [
+        1.0,
+        10.0,
+        -5.0
+      ],
+      "s": [
+        8.0,
+        4.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        -1.0,
+        16.0,
+        -1.0
+      ],
+      "s": [
+        12.0,
+        8.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        -1.0,
+        18.0,
+        -5.0
+      ],
+      "s": [
+        4.0,
+        12.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        1.0,
+        18.0,
+        3.0
+      ],
+      "s": [
+        8.0,
+        12.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        1.0,
+        22.0,
+        -1.0
+      ],
+      "s": [
+        8.0,
+        4.0,
+        4.0
+      ]
+    }
+  ],
+  "geometryHash": "25454a70a0f717a0",
+  "glbHash": "3994fd02e38fbad9",
   "textureHash": {
     "meadow": "338416a534692e9d",
     "candy": "66c7c1ecf68b2ee9"
   },
+  "spec": {},
+  "sockets": {
+    "sailsHub": {
+      "centreStuds": [
+        0,
+        21,
+        -7.0
+      ],
+      "axis": "Z",
+      "note": "centre of O_Windmill_Sails (its hub is at 10 studs up on its own grid); spin about Z"
+    }
+  },
   "files": {
     "glb": "assets/kit/meshes/O_Windmill_B.glb",
     "texture:meadow": "assets/kit/textures/O_Windmill_B__meadow.png",
-    "preview:meadow": "assets/kit/previews/O_Windmill_B__meadow.png",
     "texture:candy": "assets/kit/textures/O_Windmill_B__candy.png",
+    "preview:meadow": "assets/kit/previews/O_Windmill_B__meadow.png",
     "preview:candy": "assets/kit/previews/O_Windmill_B__candy.png"
   },
   "timings": {
-    "build": 0.132,
-    "mesh": 0.037,
-    "bake": 0.48,
-    "render": 2.238
+    "build": 0.058,
+    "mesh": 0.019,
+    "bake": 0.184,
+    "render": 0.9
   },
   "roblox": {
     "model": null,
