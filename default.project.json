@@ -52,6 +52,8 @@
     }
   },
   "globIgnorePaths": [
-    "assets/world/*.md"
+    "assets/world/*.md",
+    "assets/world/**/*.md",
+    "assets/world/**/*.png"
   ]
 }

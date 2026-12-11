@@ -184,6 +184,48 @@ def build_grid(d, asset: str, params: dict, voxel: float | None = None):
     return g, meta, tier, vox
 
 
+LAYOUTS = os.path.join(REPO, "assets", "world", "layouts")
+
+
+def layout_files() -> list[str]:
+    """Every committed stage layout and island shell file: assets/world/layouts/<Island>/<StageId>.json, _island.json."""
+    out = []
+    for isl in sorted(os.listdir(LAYOUTS)) if os.path.isdir(LAYOUTS) else []:
+        d = os.path.join(LAYOUTS, isl)
+        if os.path.isdir(d):
+            out += [os.path.join(d, f) for f in sorted(os.listdir(d))
+                    if f.endswith(".json") and (not f.startswith("_") or f == "_island.json")]
+    return out
+
+
+_LAYOUT_PALS: dict[str, set[str]] | None = None
+
+
+def layout_palettes() -> dict[str, set[str]]:
+    """KitId -> palettes the committed layouts place it with (stage palette; the island palette for _island.json).
+    build_asset bakes these on top of the def's own list, so every placed piece has a texture for its stage."""
+    global _LAYOUT_PALS
+    if _LAYOUT_PALS is None:
+        known = set(palmod.available())
+        out: dict[str, set[str]] = {}
+        for f in layout_files():
+            try:
+                lay = json.load(open(f))
+            except ValueError:
+                continue
+            pal = str(lay.get("palette") or "").lower()
+            if not pal and os.path.basename(f) == "_island.json":  # shell: the island's first-area palette
+                first = os.path.join(os.path.dirname(f), f"{os.path.basename(os.path.dirname(f))}_01.json")
+                pal = str(json.load(open(first)).get("palette") or "").lower() if os.path.exists(first) else ""
+            if pal not in known:
+                continue
+            for pc in lay.get("pieces") or []:
+                if isinstance(pc, dict) and pc.get("kit"):
+                    out.setdefault(pc["kit"], set()).add(pal)
+        _LAYOUT_PALS = out
+    return _LAYOUT_PALS
+
+
 def texture_mode(kid: str, meta: dict, reason: bool = False):
     """'shared' (area atlas, the default: world_spec 2.3/2.4) unless the def sets META['texture'] or the KitId matches
     a kit_config textureUnique prefix (per-piece baked texture with AO, opt-in). build_asset also falls back to
@@ -245,7 +287,10 @@ def build_asset(d, asset: str, params: dict, voxel: float | None = None, palette
     g, meta, tier, vox = build_grid(ref, asset, params, voxel)
     W, H, D = g.shape
     t_build = time.perf_counter() - t0
-    pals = palettes or meta.get("palettes") or meta.get("islands") or ["meadow"]
+    pals = list(palettes or meta.get("palettes") or meta.get("islands") or ["meadow"])
+    own_pals = list(pals)
+    if not palettes and CONFIG.get("bakeLayoutPalettes", True):
+        pals += sorted(layout_palettes().get(asset, set()) - set(pals))
     primary = palmod.load(pals[0])
     budget = budget_for(asset, meta, ref.group)
     t1 = time.perf_counter()
@@ -291,7 +336,7 @@ def build_asset(d, asset: str, params: dict, voxel: float | None = None, palette
             pres = mesher.mesh(g, primary, vox, closed=(), mode=mode, k=CONFIG.get("texelsPerVoxel", 4), name=asset)
             ptex = {p: mesher.texture(g, pres, palmod.load(p), ao=CONFIG.get("ao", True)) for p in pals}
             poffs = [((i - (nx - 1) / 2) * W * vox, 0, (j - (nz - 1) / 2) * D * vox) for i in range(nx) for j in range(nz)]
-        for p in (pals if previews == "all" else [] if previews == "none" else pals[:1]):
+        for p in (own_pals if previews == "all" else [] if previews == "none" else pals[:1]):
             img = render.render(pres, palmod.load(p), ptex[p], size=preview_size or CONFIG["previewSize"],
                                 offsets=poffs, label=f"{asset}  [{p}]  {res.tris} tris  tier {tier}"
                                 + (f"  (tiled {len(poffs)})" if poffs else ""))

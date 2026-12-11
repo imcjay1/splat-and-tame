@@ -25,11 +25,12 @@ if __name__ == "__main__" and os.environ.get("PYTHONHASHSEED") != "0":
     os.execv(sys.executable, [sys.executable] + sys.argv)
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from voxkit import kit, scene  # noqa: E402
+from voxkit import kit, layoutfmt, scene  # noqa: E402
 
 
 def stage_images(path: str, size: int = 768):
-    layout = json.load(open(path))
+    layout = layoutfmt.load(path)
+    layout["pieces"] = layout["pieces"] + layout["landmarkPieces"]  # draw the landmark where the island puts it
     index = scene.piece_index()
     top, missing, fallback = scene.view_overhead(layout, index, size=size)
     f = layout["functional"]

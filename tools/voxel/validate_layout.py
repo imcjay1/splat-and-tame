@@ -29,7 +29,7 @@ if __name__ == "__main__" and os.environ.get("PYTHONHASHSEED") != "0":
     os.execv(sys.executable, [sys.executable] + sys.argv)
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from voxkit import kit  # noqa: E402
+from voxkit import kit, layoutfmt  # noqa: E402
 
 LIMITS = {"tris": 40000, "meshParts": 350, "uniqueMeshes": 50, "collision": 120, "neon": 20, "transparent": 30}
 PAD = 112
@@ -148,9 +148,11 @@ def seg_hits_box(a, b, lo, hi) -> bool:
 
 
 def validate(path: str) -> list[tuple[str, bool, str]]:
-    L = json.load(open(path))
+    L = layoutfmt.load(path)  # slabs to top level, landmark-assembly pieces set aside (README "Layout format")
     index = kit.all_entries(include_examples=True)
-    pcs = [Piece(pc, index.get(pc["kit"])) for pc in L["pieces"]]
+    # landmark-assembly pieces still count for placement and sightline checks, never for the stage budgets
+    pcs = [Piece(pc, index.get(pc["kit"])) for pc in L["pieces"] + L["landmarkPieces"]]
+    budget_pcs = pcs[:len(L["pieces"])]
     res = []
 
     def check(name, ok, msg=""):
@@ -271,16 +273,22 @@ def validate(path: str) -> list[tuple[str, bool, str]]:
         check("open-floor", False, "no props")
 
     # budgets
-    tris = sum(p.tris for p in pcs)
-    parts = sum(len(p.parts) for p in pcs)
-    uniq = len({(p.kid, q["name"]) for p in pcs for q in p.parts})
-    col, col_raw = merged_collision(pcs)
-    neon = sum(1 for p in pcs for q in p.parts if q.get("material") == "Neon")
-    trans = sum(1 for p in pcs for q in p.parts if q.get("transparency", 0) > 0)
+    tris = sum(p.tris for p in budget_pcs)
+    parts = sum(len(p.parts) for p in budget_pcs)
+    uniq = len({(p.kid, q["name"]) for p in budget_pcs for q in p.parts})
+    col, col_raw = merged_collision(budget_pcs)
+    slabs = len(L["collisionSlabs"])
+    col += slabs
+    neon = sum(1 for p in budget_pcs for q in p.parts if q.get("material") == "Neon")
+    trans = sum(1 for p in budget_pcs for q in p.parts if q.get("transparency", 0) > 0)
     for k, v in (("tris", tris), ("meshParts", parts), ("uniqueMeshes", uniq), ("collision", col), ("neon", neon),
                  ("transparent", trans)):
         check(f"budget-{k}", v <= LIMITS[k], f"{v} / {LIMITS[k]}"
-              + (f" (merged from {col_raw} boxes, as BuildStages builds them)" if k == "collision" else ""))
+              + (f" ({slabs} slabs + {col - slabs} piece boxes merged from {col_raw}, as BuildStages builds them)"
+                 if k == "collision" else ""))
+    if L["landmarkPieces"]:
+        res.append(("note", True, f"{len(L['landmarkPieces'])} landmark-assembly pieces left to the island Landmark "
+                    f"(not in the stage budgets): {', '.join(sorted({p['kit'] for p in L['landmarkPieces']}))}"))
     est = sorted({p.kid for p in pcs if not p.meta})
     if est:
         res.append(("note", True, f"{len(est)} kit ids not built yet, measured from est sizes: {', '.join(est[:8])}"

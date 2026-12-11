@@ -55,37 +55,48 @@ def body(kid: str, kind: str, pal: str | None, e: dict | None) -> dict:
                         "creationContext": {"creator": {"userId": USER_ID}}}}
 
 
-def layout_selection(paths) -> tuple[set[str], set[str]]:
-    """KitIds and palettes placed by the layout JSONs under paths (files or folders), plus the landmark assemblies of
-    those islands (assets/kit/assemblies/L_*.json: their pieces and far meshes)."""
+def layout_selection(paths) -> tuple[set[str], set[str], set[tuple[str, str]]]:
+    """KitIds, palettes and (KitId, palette) pairs placed by the layout JSONs under paths (files or folders; stage
+    layouts and _island.json), plus the landmark assemblies of those islands (their pieces and far meshes, in the
+    assembly's palette)."""
     files = []
     for p in paths:
         if os.path.isdir(p):
-            files += [os.path.join(p, f) for f in sorted(os.listdir(p)) if f.endswith(".json") and not f.startswith("_")]
+            files += [os.path.join(p, f) for f in sorted(os.listdir(p))
+                      if f.endswith(".json") and (not f.startswith("_") or f == "_island.json")]
         else:
             files.append(p)
-    kids, pals, islands = set(), set(), set()
+    kids, pals, islands, pairs = set(), set(), set(), set()
     for f in files:
         lay = json.load(open(f))
-        kids |= {pc["kit"] for pc in lay.get("pieces", [])}
-        if lay.get("palette"):
-            pals.add(lay["palette"].lower())
-        islands.add(str(lay.get("stageId", "")).split("_")[0].lower())
+        island = str(lay.get("island") or lay.get("stageId", "")).split("_")[0]
+        pal = str(lay.get("palette") or "").lower()
+        if not pal and os.path.basename(f) == "_island.json":
+            first = os.path.join(os.path.dirname(f), f"{island}_01.json")
+            pal = str(json.load(open(first)).get("palette") or "").lower() if os.path.exists(first) else ""
+        placed = {pc["kit"] for pc in lay.get("pieces", []) if isinstance(pc, dict) and pc.get("kit")}
+        kids |= placed
+        if pal:
+            pals.add(pal)
+            pairs |= {(k, pal) for k in placed}
+        islands.add(island.lower())
     adir = os.path.join(kit.KIT, "assemblies")
     for f in sorted(os.listdir(adir)) if os.path.isdir(adir) else []:
         if f.startswith("L_") and f.endswith(".json"):
             a = json.load(open(os.path.join(adir, f)))
             if str(a.get("island", "")).lower() in islands:
-                kids |= {pc["kit"] for pc in a.get("pieces", [])}
+                lk = {pc["kit"] for pc in a.get("pieces", [])}
                 if (a.get("far") or {}).get("kit"):
-                    kids.add(a["far"]["kit"])
-    return kids, pals
+                    lk.add(a["far"]["kit"])
+                kids |= lk
+                pairs |= {(k, str(a.get("palette", "")).lower()) for k in lk}
+    return kids, pals, pairs
 
 
 def pending(names, examples=False, layouts=None) -> list[dict]:
     up = kit.load_uploaded()
     ents = kit.all_entries(include_examples=examples)
-    only, lay_pals = layout_selection(layouts) if layouts else (None, set())
+    only, lay_pals, pairs = layout_selection(layouts) if layouts else (None, set(), set())
     jobs = []
     atl_pals = set(lay_pals)
     for kid, e in ents.items():
@@ -107,6 +118,8 @@ def pending(names, examples=False, layouts=None) -> list[dict]:
                     continue  # the Model import uploads the embedded primary texture itself
                 if ids["textures"].get(p) or not e["files"].get(f"texture:{p}"):
                     continue
+                if only is not None and (kid, p) not in pairs:
+                    continue  # per-island batch: only the palettes this kit is placed with
                 jobs.append({"key": f"{kid}|image|{p}", "kitId": kid, "kind": "Image", "palette": p,
                              "file": e["files"][f"texture:{p}"]})
     if atl_pals:

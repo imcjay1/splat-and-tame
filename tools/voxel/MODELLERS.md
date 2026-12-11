@@ -43,6 +43,11 @@ Rules the validator enforces (spec 2.1, 2.2, 2.7):
 - Triangles within the budget: `META["budget"]`, else the spec ceiling for your KitId (`kit_config.json`).
 - Paint with palette roles only (`grass`, `leaf.light`, `rock.shade` ... see `docs/palettes.md`). Every role you
   use must exist in every palette you list. Neon (`glow`) faces at most 4 x 4 studs.
+- Textures: pieces use the shared area atlas by default (README "Textures"): each colour role is its own merge, so
+  mottling with many ramp roles costs triangles. A piece over budget only because of that gets a per-piece texture
+  automatically; ask the toolsmith before setting `META["texture"]`. A role no palette lists gets a new atlas slot in
+  `tools/voxel/atlas_slots.json` on your first build: commit that file with your entries and, on a merge conflict,
+  keep every line from both sides (append only).
 - Deterministic: use `ctx.rng`, `g.seed` or `voxkit.noise`; never Python's `hash()` or `random`, never iterate a
   set. (The tools run with a fixed hash seed, but your def must not depend on one.)
 
