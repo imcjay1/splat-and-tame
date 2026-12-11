@@ -38,7 +38,7 @@ def base_roles(island, a):
         r["flower_a"] = a["accent"]
     r["gold"] = a.get("gold", r["gold"])
     r["_ramps"] = dict(specs.COMMON_RAMPS, **specs.ISLAND_RAMPS.get(island, {}), **a.get("ramps", {}))
-    r["_soft"] = island == "candy"
+    r["_soft"] = island in ("candy", "storm")
     r["_mat"] = a.get("materials", {})
     r["_cool"] = island in specs.COOL_SHADES
     return {k: (pk.clamp_light(v) if isinstance(v, str) else v) for k, v in r.items()}

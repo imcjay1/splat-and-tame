@@ -24,7 +24,7 @@ from voxkit import kit, mesher, render  # noqa: E402
 from voxkit import palette as palmod  # noqa: E402
 from voxkit.grid import VoxelGrid  # noqa: E402
 
-ASSETS = ["GrassTile", "CliffEdge", "PathTile", "Tree", "RockCluster", "SmallHut", "StageGateArch"]
+ASSETS = ["T_Ground_Flat", "T_Cliff_Straight_H8", "T_Path_Straight", "N_Tree_Puff_M", "N_Rock_M", "O_OutpostHut", "G_GateArch"]
 SHEETS = {
     "meadow": ("palettes_meadow_v2.png", ["hub"] + [f"meadow_{k}{b}" for k in "abcde" for b in ("", "b")],
                "Splat and Tame palettes v2: Puffmeadow (hub + areas A to E, main and b sub-variant)"),
@@ -32,8 +32,8 @@ SHEETS = {
               "Splat and Tame palettes v3: Sugar Shelf (areas A to E, main and b sub-variant)"),
     "crystal": ("palettes_crystal_v3.png", [f"crystal_{k}{b}" for k in "abcde" for b in ("", "b")],
                 "Splat and Tame palettes v3: Glassreach (areas A to E, main and b sub-variant)"),
-    "storm": ("palettes_storm_v3.png", [f"storm_{k}{b}" for k in "abcde" for b in ("", "b")],
-              "Splat and Tame palettes v3: Thunderhead (areas A to E, main and b sub-variant)"),
+    "storm": ("palettes_storm_v4.png", [f"storm_{k}{b}" for k in "abcde" for b in ("", "b")],
+              "Splat and Tame palettes v4: Thunderhead (areas A to E, main and b sub-variant)"),
 }
 CELL = 270
 LABEL_W, SKY_W = 250, 150
