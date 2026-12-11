@@ -1,0 +1,1890 @@
+{
+ "island": "Candy",
+ "note": "island-local coordinates: origin = NW corner of the island at Islands.Candy.origin.y (stage 1 floor), +X east, +Z south, +Y up, studs. Stage layout coordinates are stage-local with the origin at the cell centre at floorY: world = stageOrigin + p.",
+ "palette": "candy_a",
+ "stageOrigins": {
+  "Candy_01": [
+   320,
+   0,
+   576
+  ],
+  "Candy_02": [
+   192,
+   5,
+   576
+  ],
+  "Candy_03": [
+   64,
+   10,
+   576
+  ],
+  "Candy_04": [
+   64,
+   15,
+   448
+  ],
+  "Candy_05": [
+   64,
+   20,
+   320
+  ],
+  "Candy_06": [
+   64,
+   25,
+   192
+  ],
+  "Candy_07": [
+   64,
+   30,
+   64
+  ],
+  "Candy_08": [
+   192,
+   35,
+   64
+  ],
+  "Candy_09": [
+   320,
+   40,
+   64
+  ],
+  "Candy_10": [
+   448,
+   45,
+   64
+  ],
+  "Candy_11": [
+   576,
+   50,
+   64
+  ],
+  "Candy_12": [
+   576,
+   55,
+   192
+  ],
+  "Candy_13": [
+   576,
+   60,
+   320
+  ],
+  "Candy_14": [
+   576,
+   65,
+   448
+  ],
+  "Candy_15": [
+   576,
+   70,
+   576
+  ],
+  "Candy_16": [
+   448,
+   75,
+   576
+  ],
+  "Candy_17": [
+   448,
+   90,
+   448
+  ],
+  "Candy_18": [
+   448,
+   100,
+   320
+  ],
+  "Candy_19": [
+   448,
+   110,
+   192
+  ],
+  "Candy_20": [
+   320,
+   125,
+   192
+  ]
+ },
+ "landmark": {
+  "kit": "L_SugarloafSpire",
+  "assembly": "assets/kit/assemblies/L_SugarloafSpire.json",
+  "p": [
+   320,
+   125,
+   192
+  ],
+  "yaw": 0,
+  "note": "centre of cell (2,1) at the summit floor; the Candy_20 layout carries the same pieces (role landmarkAssembly) for preview and validation only: BuildStages must not spawn them twice"
+ },
+ "summitSecondCell": {
+  "cell": [
+   2,
+   2
+  ],
+  "floorY": 125,
+  "note": "Candy_20 layout extends 128 studs south (z 64 to 192 stage-local) over this cell"
+ },
+ "budget": {
+  "shellPieces": 175,
+  "massifBlocks": 99,
+  "undersidePieces": 76,
+  "tris": 294918,
+  "uniqueKits": 14,
+  "cap": {
+   "meshes": 120,
+   "tris": 160000
+  },
+  "note": "over the spec cap: 32-stud kit blocks cannot cover this footprint in 120 meshes; see report"
+ },
+ "pieces": [
+  {
+   "kit": "T_Massif_Block_32_A",
+   "p": [
+    144,
+    0,
+    144
+   ],
+   "yaw": 0,
+   "role": "massif"
+  },
+  {
+   "kit": "T_Massif_Block_32_B",
+   "p": [
+    144,
+    32,
+    144
+   ],
+   "yaw": 90,
+   "role": "massif"
+  },
+  {
+   "kit": "T_Massif_Block_32_B",
+   "p": [
+    144,
+    0,
+    176
+   ],
+   "yaw": 90,
+   "role": "massif"
+  },
+  {
+   "kit": "T_Massif_Block_32_C",
+   "p": [
+    144,
+    32,
+    176
+   ],
+   "yaw": 180,
+   "role": "massif"
+  },
+  {
+   "kit": "T_Massif_Block_32_C",
+   "p": [
+    144,
+    0,
+    208
+   ],
+   "yaw": 180,
+   "role": "massif"
+  },
+  {
+   "kit": "T_Massif_Block_32_D",
+   "p": [
+    144,
+    32,
+    208
+   ],
+   "yaw": 270,
+   "role": "massif"
+  },
+  {
+   "kit": "T_Massif_Block_32_D",
+   "p": [
+    144,
+    0,
+    240
+   ],
+   "yaw": 270,
+   "role": "massif"
+  },
+  {
+   "kit": "T_Massif_Block_32_A",
+   "p": [
+    144,
+    32,
+    240
+   ],
+   "yaw": 0,
+   "role": "massif"
+  },
+  {
+   "kit": "T_Massif_Block_32_A",
+   "p": [
+    144,
+    0,
+    272
+   ],
+   "yaw": 0,
+   "role": "massif"
+  },
+  {
+   "kit": "T_Massif_Block_32_B",
+   "p": [
+    144,
+    32,
+    272
+   ],
+   "yaw": 90,
+   "role": "massif"
+  },
+  {
+   "kit": "T_Massif_Block_32_B",
+   "p": [
+    144,
+    0,
+    304
+   ],
+   "yaw": 90,
+   "role": "massif"
+  },
+  {
+   "kit": "T_Massif_Block_32_C",
+   "p": [
+    144,
+    32,
+    304
+   ],
+   "yaw": 180,
+   "role": "massif"
+  },
+  {
+   "kit": "T_Massif_Block_32_C",
+   "p": [
+    144,
+    0,
+    336
+   ],
+   "yaw": 180,
+   "role": "massif"
+  },
+  {
+   "kit": "T_Massif_Block_32_D",
+   "p": [
+    144,
+    32,
+    336
+   ],
+   "yaw": 270,
+   "role": "massif"
+  },
+  {
+   "kit": "T_Massif_Block_32_D",
+   "p": [
+    144,
+    0,
+    368
+   ],
+   "yaw": 270,
+   "role": "massif"
+  },
+  {
+   "kit": "T_Massif_Block_32_A",
+   "p": [
+    144,
+    32,
+    368
+   ],
+   "yaw": 0,
+   "role": "massif"
+  },
+  {
+   "kit": "T_Massif_Block_32_A",
+   "p": [
+    144,
+    0,
+    400
+   ],
+   "yaw": 0,
+   "role": "massif"
+  },
+  {
+   "kit": "T_Massif_Block_32_B",
+   "p": [
+    144,
+    32,
+    400
+   ],
+   "yaw": 90,
+   "role": "massif"
+  },
+  {
+   "kit": "T_Massif_Block_32_B",
+   "p": [
+    144,
+    0,
+    432
+   ],
+   "yaw": 90,
+   "role": "massif"
+  },
+  {
+   "kit": "T_Massif_Block_32_C",
+   "p": [
+    144,
+    0,
+    464
+   ],
+   "yaw": 180,
+   "role": "massif"
+  },
+  {
+   "kit": "T_Massif_Block_32_D",
+   "p": [
+    144,
+    0,
+    496
+   ],
+   "yaw": 270,
+   "role": "massif"
+  },
+  {
+   "kit": "T_Massif_Block_32_D",
+   "p": [
+    176,
+    0,
+    144
+   ],
+   "yaw": 90,
+   "role": "massif"
+  },
+  {
+   "kit": "T_Massif_Block_32_A",
+   "p": [
+    176,
+    32,
+    144
+   ],
+   "yaw": 180,
+   "role": "massif"
+  },
+  {
+   "kit": "T_Massif_Block_32_B",
+   "p": [
+    176,
+    32,
+    176
+   ],
+   "yaw": 270,
+   "role": "massif"
+  },
+  {
+   "kit": "T_Massif_Block_32_C",
+   "p": [
+    176,
+    32,
+    208
+   ],
+   "yaw": 0,
+   "role": "massif"
+  },
+  {
+   "kit": "T_Massif_Block_32_A",
+   "p": [
+    176,
+    64,
+    240
+   ],
+   "yaw": 180,
+   "role": "massif"
+  },
+  {
+   "kit": "T_Massif_Block_32_B",
+   "p": [
+    176,
+    64,
+    272
+   ],
+   "yaw": 270,
+   "role": "massif"
+  },
+  {
+   "kit": "T_Massif_Block_32_B",
+   "p": [
+    176,
+    32,
+    304
+   ],
+   "yaw": 270,
+   "role": "massif"
+  },
+  {
+   "kit": "T_Massif_Block_32_C",
+   "p": [
+    176,
+    32,
+    336
+   ],
+   "yaw": 0,
+   "role": "massif"
+  },
+  {
+   "kit": "T_Massif_Block_32_D",
+   "p": [
+    176,
+    32,
+    368
+   ],
+   "yaw": 90,
+   "role": "massif"
+  },
+  {
+   "kit": "T_Massif_Block_32_A",
+   "p": [
+    176,
+    32,
+    400
+   ],
+   "yaw": 180,
+   "role": "massif"
+  },
+  {
+   "kit": "T_Massif_Block_32_B",
+   "p": [
+    176,
+    32,
+    432
+   ],
+   "yaw": 270,
+   "role": "massif"
+  },
+  {
+   "kit": "T_Massif_Block_32_B",
+   "p": [
+    176,
+    0,
+    464
+   ],
+   "yaw": 270,
+   "role": "massif"
+  },
+  {
+   "kit": "T_Massif_Block_32_C",
+   "p": [
+    176,
+    0,
+    496
+   ],
+   "yaw": 0,
+   "role": "massif"
+  },
+  {
+   "kit": "T_Massif_Block_32_C",
+   "p": [
+    208,
+    0,
+    144
+   ],
+   "yaw": 180,
+   "role": "massif"
+  },
+  {
+   "kit": "T_Massif_Block_32_D",
+   "p": [
+    208,
+    32,
+    144
+   ],
+   "yaw": 270,
+   "role": "massif"
+  },
+  {
+   "kit": "T_Massif_Block_32_B",
+   "p": [
+    208,
+    64,
+    176
+   ],
+   "yaw": 90,
+   "role": "massif"
+  },
+  {
+   "kit": "T_Massif_Block_32_C",
+   "p": [
+    208,
+    64,
+    208
+   ],
+   "yaw": 180,
+   "role": "massif"
+  },
+  {
+   "kit": "T_Massif_Block_32_D",
+   "p": [
+    208,
+    64,
+    240
+   ],
+   "yaw": 270,
+   "role": "massif"
+  },
+  {
+   "kit": "T_Massif_Block_32_A",
+   "p": [
+    208,
+    64,
+    272
+   ],
+   "yaw": 0,
+   "role": "massif"
+  },
+  {
+   "kit": "T_Massif_Block_32_B",
+   "p": [
+    208,
+    64,
+    304
+   ],
+   "yaw": 90,
+   "role": "massif"
+  },
+  {
+   "kit": "T_Massif_Block_32_C",
+   "p": [
+    208,
+    64,
+    336
+   ],
+   "yaw": 180,
+   "role": "massif"
+  },
+  {
+   "kit": "T_Massif_Block_32_C",
+   "p": [
+    208,
+    32,
+    368
+   ],
+   "yaw": 180,
+   "role": "massif"
+  },
+  {
+   "kit": "T_Massif_Block_32_D",
+   "p": [
+    208,
+    32,
+    400
+   ],
+   "yaw": 270,
+   "role": "massif"
+  },
+  {
+   "kit": "T_Massif_Block_32_A",
+   "p": [
+    208,
+    32,
+    432
+   ],
+   "yaw": 0,
+   "role": "massif"
+  },
+  {
+   "kit": "T_Massif_Block_32_A",
+   "p": [
+    208,
+    0,
+    464
+   ],
+   "yaw": 0,
+   "role": "massif"
+  },
+  {
+   "kit": "T_Massif_Block_32_B",
+   "p": [
+    208,
+    0,
+    496
+   ],
+   "yaw": 90,
+   "role": "massif"
+  },
+  {
+   "kit": "T_Massif_Block_32_B",
+   "p": [
+    240,
+    0,
+    144
+   ],
+   "yaw": 270,
+   "role": "massif"
+  },
+  {
+   "kit": "T_Massif_Block_32_C",
+   "p": [
+    240,
+    32,
+    144
+   ],
+   "yaw": 0,
+   "role": "massif"
+  },
+  {
+   "kit": "T_Massif_Block_32_D",
+   "p": [
+    240,
+    64,
+    144
+   ],
+   "yaw": 90,
+   "role": "massif"
+  },
+  {
+   "kit": "T_Massif_Block_32_C",
+   "p": [
+    240,
+    0,
+    176
+   ],
+   "yaw": 0,
+   "role": "massif"
+  },
+  {
+   "kit": "T_Massif_Block_32_D",
+   "p": [
+    240,
+    32,
+    176
+   ],
+   "yaw": 90,
+   "role": "massif"
+  },
+  {
+   "kit": "T_Massif_Block_32_A",
+   "p": [
+    240,
+    64,
+    176
+   ],
+   "yaw": 180,
+   "role": "massif"
+  },
+  {
+   "kit": "T_Massif_Block_32_D",
+   "p": [
+    240,
+    0,
+    208
+   ],
+   "yaw": 90,
+   "role": "massif"
+  },
+  {
+   "kit": "T_Massif_Block_32_A",
+   "p": [
+    240,
+    32,
+    208
+   ],
+   "yaw": 180,
+   "role": "massif"
+  },
+  {
+   "kit": "T_Massif_Block_32_B",
+   "p": [
+    240,
+    64,
+    208
+   ],
+   "yaw": 270,
+   "role": "massif"
+  },
+  {
+   "kit": "T_Massif_Block_32_A",
+   "p": [
+    240,
+    0,
+    240
+   ],
+   "yaw": 180,
+   "role": "massif"
+  },
+  {
+   "kit": "T_Massif_Block_32_B",
+   "p": [
+    240,
+    32,
+    240
+   ],
+   "yaw": 270,
+   "role": "massif"
+  },
+  {
+   "kit": "T_Massif_Block_32_C",
+   "p": [
+    240,
+    64,
+    240
+   ],
+   "yaw": 0,
+   "role": "massif"
+  },
+  {
+   "kit": "T_Massif_Block_32_B",
+   "p": [
+    240,
+    0,
+    272
+   ],
+   "yaw": 270,
+   "role": "massif"
+  },
+  {
+   "kit": "T_Massif_Block_32_C",
+   "p": [
+    240,
+    32,
+    272
+   ],
+   "yaw": 0,
+   "role": "massif"
+  },
+  {
+   "kit": "T_Massif_Block_32_D",
+   "p": [
+    240,
+    64,
+    272
+   ],
+   "yaw": 90,
+   "role": "massif"
+  },
+  {
+   "kit": "T_Massif_Block_32_C",
+   "p": [
+    240,
+    0,
+    304
+   ],
+   "yaw": 0,
+   "role": "massif"
+  },
+  {
+   "kit": "T_Massif_Block_32_D",
+   "p": [
+    240,
+    32,
+    304
+   ],
+   "yaw": 90,
+   "role": "massif"
+  },
+  {
+   "kit": "T_Massif_Block_32_A",
+   "p": [
+    240,
+    64,
+    304
+   ],
+   "yaw": 180,
+   "role": "massif"
+  },
+  {
+   "kit": "T_Massif_Block_32_D",
+   "p": [
+    240,
+    0,
+    336
+   ],
+   "yaw": 90,
+   "role": "massif"
+  },
+  {
+   "kit": "T_Massif_Block_32_A",
+   "p": [
+    240,
+    32,
+    336
+   ],
+   "yaw": 180,
+   "role": "massif"
+  },
+  {
+   "kit": "T_Massif_Block_32_B",
+   "p": [
+    240,
+    64,
+    336
+   ],
+   "yaw": 270,
+   "role": "massif"
+  },
+  {
+   "kit": "T_Massif_Block_32_A",
+   "p": [
+    240,
+    0,
+    368
+   ],
+   "yaw": 180,
+   "role": "massif"
+  },
+  {
+   "kit": "T_Massif_Block_32_B",
+   "p": [
+    240,
+    32,
+    368
+   ],
+   "yaw": 270,
+   "role": "massif"
+  },
+  {
+   "kit": "T_Massif_Block_32_C",
+   "p": [
+    240,
+    64,
+    368
+   ],
+   "yaw": 0,
+   "role": "massif"
+  },
+  {
+   "kit": "T_Massif_Block_32_C",
+   "p": [
+    240,
+    32,
+    400
+   ],
+   "yaw": 0,
+   "role": "massif"
+  },
+  {
+   "kit": "T_Massif_Block_32_D",
+   "p": [
+    240,
+    32,
+    432
+   ],
+   "yaw": 90,
+   "role": "massif"
+  },
+  {
+   "kit": "T_Massif_Block_32_A",
+   "p": [
+    240,
+    32,
+    464
+   ],
+   "yaw": 180,
+   "role": "massif"
+  },
+  {
+   "kit": "T_Massif_Block_32_A",
+   "p": [
+    240,
+    0,
+    496
+   ],
+   "yaw": 180,
+   "role": "massif"
+  },
+  {
+   "kit": "T_Massif_Block_32_A",
+   "p": [
+    272,
+    0,
+    400
+   ],
+   "yaw": 0,
+   "role": "massif"
+  },
+  {
+   "kit": "T_Massif_Block_32_B",
+   "p": [
+    272,
+    32,
+    400
+   ],
+   "yaw": 90,
+   "role": "massif"
+  },
+  {
+   "kit": "T_Massif_Block_32_C",
+   "p": [
+    272,
+    32,
+    432
+   ],
+   "yaw": 180,
+   "role": "massif"
+  },
+  {
+   "kit": "T_Massif_Block_32_D",
+   "p": [
+    272,
+    32,
+    464
+   ],
+   "yaw": 270,
+   "role": "massif"
+  },
+  {
+   "kit": "T_Massif_Block_32_D",
+   "p": [
+    272,
+    0,
+    496
+   ],
+   "yaw": 270,
+   "role": "massif"
+  },
+  {
+   "kit": "T_Massif_Block_32_D",
+   "p": [
+    304,
+    0,
+    400
+   ],
+   "yaw": 90,
+   "role": "massif"
+  },
+  {
+   "kit": "T_Massif_Block_32_A",
+   "p": [
+    304,
+    32,
+    400
+   ],
+   "yaw": 180,
+   "role": "massif"
+  },
+  {
+   "kit": "T_Massif_Block_32_B",
+   "p": [
+    304,
+    64,
+    400
+   ],
+   "yaw": 270,
+   "role": "massif"
+  },
+  {
+   "kit": "T_Massif_Block_32_B",
+   "p": [
+    304,
+    32,
+    432
+   ],
+   "yaw": 270,
+   "role": "massif"
+  },
+  {
+   "kit": "T_Massif_Block_32_C",
+   "p": [
+    304,
+    32,
+    464
+   ],
+   "yaw": 0,
+   "role": "massif"
+  },
+  {
+   "kit": "T_Massif_Block_32_C",
+   "p": [
+    304,
+    0,
+    496
+   ],
+   "yaw": 0,
+   "role": "massif"
+  },
+  {
+   "kit": "T_Massif_Block_32_C",
+   "p": [
+    336,
+    0,
+    400
+   ],
+   "yaw": 180,
+   "role": "massif"
+  },
+  {
+   "kit": "T_Massif_Block_32_D",
+   "p": [
+    336,
+    32,
+    400
+   ],
+   "yaw": 270,
+   "role": "massif"
+  },
+  {
+   "kit": "T_Massif_Block_32_A",
+   "p": [
+    336,
+    64,
+    400
+   ],
+   "yaw": 0,
+   "role": "massif"
+  },
+  {
+   "kit": "T_Massif_Block_32_A",
+   "p": [
+    336,
+    32,
+    432
+   ],
+   "yaw": 0,
+   "role": "massif"
+  },
+  {
+   "kit": "T_Massif_Block_32_B",
+   "p": [
+    336,
+    32,
+    464
+   ],
+   "yaw": 90,
+   "role": "massif"
+  },
+  {
+   "kit": "T_Massif_Block_32_B",
+   "p": [
+    336,
+    0,
+    496
+   ],
+   "yaw": 90,
+   "role": "massif"
+  },
+  {
+   "kit": "T_Massif_Block_32_B",
+   "p": [
+    368,
+    0,
+    400
+   ],
+   "yaw": 270,
+   "role": "massif"
+  },
+  {
+   "kit": "T_Massif_Block_32_C",
+   "p": [
+    368,
+    32,
+    400
+   ],
+   "yaw": 0,
+   "role": "massif"
+  },
+  {
+   "kit": "T_Massif_Block_32_C",
+   "p": [
+    368,
+    0,
+    432
+   ],
+   "yaw": 0,
+   "role": "massif"
+  },
+  {
+   "kit": "T_Massif_Block_32_D",
+   "p": [
+    368,
+    32,
+    432
+   ],
+   "yaw": 90,
+   "role": "massif"
+  },
+  {
+   "kit": "T_Massif_Block_32_D",
+   "p": [
+    368,
+    0,
+    464
+   ],
+   "yaw": 90,
+   "role": "massif"
+  },
+  {
+   "kit": "T_Massif_Block_32_A",
+   "p": [
+    368,
+    32,
+    464
+   ],
+   "yaw": 180,
+   "role": "massif"
+  },
+  {
+   "kit": "T_Massif_Block_32_A",
+   "p": [
+    368,
+    0,
+    496
+   ],
+   "yaw": 180,
+   "role": "massif"
+  },
+  {
+   "kit": "T_Underside_Chunk_32_H24_A",
+   "p": [
+    16,
+    1.5,
+    16
+   ],
+   "yaw": 0,
+   "role": "underside"
+  },
+  {
+   "kit": "T_Underside_Chunk_32_H48_C",
+   "p": [
+    16,
+    -22.5,
+    48
+   ],
+   "yaw": 0,
+   "role": "underside"
+  },
+  {
+   "kit": "T_Underside_Chunk_32_H72_A",
+   "p": [
+    16,
+    -46.5,
+    80
+   ],
+   "yaw": 0,
+   "role": "underside"
+  },
+  {
+   "kit": "T_Underside_Chunk_32_H48_C",
+   "p": [
+    16,
+    -22.5,
+    112
+   ],
+   "yaw": 0,
+   "role": "underside"
+  },
+  {
+   "kit": "T_Underside_Chunk_32_H24_A",
+   "p": [
+    16,
+    -3.5,
+    144
+   ],
+   "yaw": 0,
+   "role": "underside"
+  },
+  {
+   "kit": "T_Underside_Chunk_32_H48_C",
+   "p": [
+    16,
+    -27.5,
+    176
+   ],
+   "yaw": 0,
+   "role": "underside"
+  },
+  {
+   "kit": "T_Underside_Chunk_32_H72_A",
+   "p": [
+    16,
+    -51.5,
+    208
+   ],
+   "yaw": 0,
+   "role": "underside"
+  },
+  {
+   "kit": "T_Underside_Chunk_32_H48_C",
+   "p": [
+    16,
+    -27.5,
+    240
+   ],
+   "yaw": 0,
+   "role": "underside"
+  },
+  {
+   "kit": "T_Underside_Chunk_32_H24_A",
+   "p": [
+    16,
+    -8.5,
+    272
+   ],
+   "yaw": 0,
+   "role": "underside"
+  },
+  {
+   "kit": "T_Underside_Chunk_32_H48_C",
+   "p": [
+    16,
+    -32.5,
+    304
+   ],
+   "yaw": 0,
+   "role": "underside"
+  },
+  {
+   "kit": "T_Underside_Chunk_32_H72_A",
+   "p": [
+    16,
+    -56.5,
+    336
+   ],
+   "yaw": 0,
+   "role": "underside"
+  },
+  {
+   "kit": "T_Underside_Chunk_32_H48_C",
+   "p": [
+    16,
+    -32.5,
+    368
+   ],
+   "yaw": 0,
+   "role": "underside"
+  },
+  {
+   "kit": "T_Underside_Chunk_32_H24_A",
+   "p": [
+    16,
+    -13.5,
+    400
+   ],
+   "yaw": 0,
+   "role": "underside"
+  },
+  {
+   "kit": "T_Underside_Chunk_32_H48_C",
+   "p": [
+    16,
+    -37.5,
+    432
+   ],
+   "yaw": 0,
+   "role": "underside"
+  },
+  {
+   "kit": "T_Underside_Chunk_32_H72_A",
+   "p": [
+    16,
+    -61.5,
+    464
+   ],
+   "yaw": 0,
+   "role": "underside"
+  },
+  {
+   "kit": "T_Underside_Chunk_32_H48_C",
+   "p": [
+    16,
+    -37.5,
+    496
+   ],
+   "yaw": 0,
+   "role": "underside"
+  },
+  {
+   "kit": "T_Underside_Chunk_32_H24_A",
+   "p": [
+    16,
+    -18.5,
+    528
+   ],
+   "yaw": 0,
+   "role": "underside"
+  },
+  {
+   "kit": "T_Underside_Chunk_32_H48_C",
+   "p": [
+    16,
+    -42.5,
+    560
+   ],
+   "yaw": 0,
+   "role": "underside"
+  },
+  {
+   "kit": "T_Underside_Chunk_32_H72_A",
+   "p": [
+    16,
+    -66.5,
+    592
+   ],
+   "yaw": 0,
+   "role": "underside"
+  },
+  {
+   "kit": "T_Underside_Chunk_32_H48_C",
+   "p": [
+    16,
+    -42.5,
+    624
+   ],
+   "yaw": 0,
+   "role": "underside"
+  },
+  {
+   "kit": "T_Underside_Chunk_32_H48_B",
+   "p": [
+    48,
+    -22.5,
+    16
+   ],
+   "yaw": 0,
+   "role": "underside"
+  },
+  {
+   "kit": "T_Underside_Chunk_32_H24_D",
+   "p": [
+    48,
+    -18.5,
+    624
+   ],
+   "yaw": 270,
+   "role": "underside"
+  },
+  {
+   "kit": "T_Underside_Chunk_32_H72_C",
+   "p": [
+    80,
+    -46.5,
+    16
+   ],
+   "yaw": 0,
+   "role": "underside"
+  },
+  {
+   "kit": "T_Underside_Chunk_32_H48_A",
+   "p": [
+    80,
+    -42.5,
+    624
+   ],
+   "yaw": 180,
+   "role": "underside"
+  },
+  {
+   "kit": "T_Underside_Chunk_32_H48_D",
+   "p": [
+    112,
+    -22.5,
+    16
+   ],
+   "yaw": 0,
+   "role": "underside"
+  },
+  {
+   "kit": "T_Underside_Chunk_32_H72_B",
+   "p": [
+    112,
+    -66.5,
+    624
+   ],
+   "yaw": 90,
+   "role": "underside"
+  },
+  {
+   "kit": "T_Underside_Chunk_32_H24_A",
+   "p": [
+    144,
+    6.5,
+    16
+   ],
+   "yaw": 0,
+   "role": "underside"
+  },
+  {
+   "kit": "T_Underside_Chunk_32_H48_C",
+   "p": [
+    144,
+    -47.5,
+    624
+   ],
+   "yaw": 0,
+   "role": "underside"
+  },
+  {
+   "kit": "T_Underside_Chunk_32_H48_B",
+   "p": [
+    176,
+    -17.5,
+    16
+   ],
+   "yaw": 0,
+   "role": "underside"
+  },
+  {
+   "kit": "T_Underside_Chunk_32_H24_D",
+   "p": [
+    176,
+    -23.5,
+    624
+   ],
+   "yaw": 270,
+   "role": "underside"
+  },
+  {
+   "kit": "T_Underside_Chunk_32_H72_C",
+   "p": [
+    208,
+    -41.5,
+    16
+   ],
+   "yaw": 0,
+   "role": "underside"
+  },
+  {
+   "kit": "T_Underside_Chunk_32_H48_A",
+   "p": [
+    208,
+    -47.5,
+    624
+   ],
+   "yaw": 180,
+   "role": "underside"
+  },
+  {
+   "kit": "T_Underside_Chunk_32_H48_D",
+   "p": [
+    240,
+    -17.5,
+    16
+   ],
+   "yaw": 0,
+   "role": "underside"
+  },
+  {
+   "kit": "T_Underside_Chunk_32_H72_B",
+   "p": [
+    240,
+    -71.5,
+    624
+   ],
+   "yaw": 90,
+   "role": "underside"
+  },
+  {
+   "kit": "T_Underside_Chunk_32_H24_A",
+   "p": [
+    272,
+    11.5,
+    16
+   ],
+   "yaw": 0,
+   "role": "underside"
+  },
+  {
+   "kit": "T_Underside_Chunk_32_H48_C",
+   "p": [
+    272,
+    -52.5,
+    624
+   ],
+   "yaw": 0,
+   "role": "underside"
+  },
+  {
+   "kit": "T_Underside_Chunk_32_H48_B",
+   "p": [
+    304,
+    -12.5,
+    16
+   ],
+   "yaw": 0,
+   "role": "underside"
+  },
+  {
+   "kit": "T_Underside_Chunk_32_H24_D",
+   "p": [
+    304,
+    -28.5,
+    624
+   ],
+   "yaw": 270,
+   "role": "underside"
+  },
+  {
+   "kit": "T_Underside_Chunk_32_H72_C",
+   "p": [
+    336,
+    -36.5,
+    16
+   ],
+   "yaw": 0,
+   "role": "underside"
+  },
+  {
+   "kit": "T_Underside_Chunk_32_H48_A",
+   "p": [
+    336,
+    -52.5,
+    624
+   ],
+   "yaw": 180,
+   "role": "underside"
+  },
+  {
+   "kit": "T_Underside_Chunk_32_H48_D",
+   "p": [
+    368,
+    -12.5,
+    16
+   ],
+   "yaw": 0,
+   "role": "underside"
+  },
+  {
+   "kit": "T_Underside_Chunk_32_H72_B",
+   "p": [
+    368,
+    -76.5,
+    624
+   ],
+   "yaw": 90,
+   "role": "underside"
+  },
+  {
+   "kit": "T_Underside_Chunk_32_H24_A",
+   "p": [
+    400,
+    16.5,
+    16
+   ],
+   "yaw": 0,
+   "role": "underside"
+  },
+  {
+   "kit": "T_Underside_Chunk_32_H48_C",
+   "p": [
+    400,
+    22.5,
+    624
+   ],
+   "yaw": 0,
+   "role": "underside"
+  },
+  {
+   "kit": "T_Underside_Chunk_32_H48_B",
+   "p": [
+    432,
+    -7.5,
+    16
+   ],
+   "yaw": 0,
+   "role": "underside"
+  },
+  {
+   "kit": "T_Underside_Chunk_32_H24_D",
+   "p": [
+    432,
+    46.5,
+    624
+   ],
+   "yaw": 270,
+   "role": "underside"
+  },
+  {
+   "kit": "T_Underside_Chunk_32_H72_C",
+   "p": [
+    464,
+    -31.5,
+    16
+   ],
+   "yaw": 0,
+   "role": "underside"
+  },
+  {
+   "kit": "T_Underside_Chunk_32_H48_A",
+   "p": [
+    464,
+    22.5,
+    624
+   ],
+   "yaw": 180,
+   "role": "underside"
+  },
+  {
+   "kit": "T_Underside_Chunk_32_H48_D",
+   "p": [
+    496,
+    -7.5,
+    16
+   ],
+   "yaw": 0,
+   "role": "underside"
+  },
+  {
+   "kit": "T_Underside_Chunk_32_H72_B",
+   "p": [
+    496,
+    -1.5,
+    624
+   ],
+   "yaw": 90,
+   "role": "underside"
+  },
+  {
+   "kit": "T_Underside_Chunk_32_H24_A",
+   "p": [
+    528,
+    21.5,
+    16
+   ],
+   "yaw": 0,
+   "role": "underside"
+  },
+  {
+   "kit": "T_Underside_Chunk_32_H48_C",
+   "p": [
+    528,
+    17.5,
+    624
+   ],
+   "yaw": 0,
+   "role": "underside"
+  },
+  {
+   "kit": "T_Underside_Chunk_32_H48_B",
+   "p": [
+    560,
+    -2.5,
+    16
+   ],
+   "yaw": 0,
+   "role": "underside"
+  },
+  {
+   "kit": "T_Underside_Chunk_32_H24_D",
+   "p": [
+    560,
+    41.5,
+    624
+   ],
+   "yaw": 270,
+   "role": "underside"
+  },
+  {
+   "kit": "T_Underside_Chunk_32_H72_C",
+   "p": [
+    592,
+    -26.5,
+    16
+   ],
+   "yaw": 0,
+   "role": "underside"
+  },
+  {
+   "kit": "T_Underside_Chunk_32_H48_A",
+   "p": [
+    592,
+    17.5,
+    624
+   ],
+   "yaw": 180,
+   "role": "underside"
+  },
+  {
+   "kit": "T_Underside_Chunk_32_H48_D",
+   "p": [
+    624,
+    -2.5,
+    16
+   ],
+   "yaw": 0,
+   "role": "underside"
+  },
+  {
+   "kit": "T_Underside_Chunk_32_H24_B",
+   "p": [
+    624,
+    21.5,
+    48
+   ],
+   "yaw": 270,
+   "role": "underside"
+  },
+  {
+   "kit": "T_Underside_Chunk_32_H48_D",
+   "p": [
+    624,
+    -2.5,
+    80
+   ],
+   "yaw": 180,
+   "role": "underside"
+  },
+  {
+   "kit": "T_Underside_Chunk_32_H72_B",
+   "p": [
+    624,
+    -26.5,
+    112
+   ],
+   "yaw": 90,
+   "role": "underside"
+  },
+  {
+   "kit": "T_Underside_Chunk_32_H48_D",
+   "p": [
+    624,
+    2.5,
+    144
+   ],
+   "yaw": 0,
+   "role": "underside"
+  },
+  {
+   "kit": "T_Underside_Chunk_32_H24_B",
+   "p": [
+    624,
+    26.5,
+    176
+   ],
+   "yaw": 270,
+   "role": "underside"
+  },
+  {
+   "kit": "T_Underside_Chunk_32_H48_D",
+   "p": [
+    624,
+    2.5,
+    208
+   ],
+   "yaw": 180,
+   "role": "underside"
+  },
+  {
+   "kit": "T_Underside_Chunk_32_H72_B",
+   "p": [
+    624,
+    -21.5,
+    240
+   ],
+   "yaw": 90,
+   "role": "underside"
+  },
+  {
+   "kit": "T_Underside_Chunk_32_H48_D",
+   "p": [
+    624,
+    7.5,
+    272
+   ],
+   "yaw": 0,
+   "role": "underside"
+  },
+  {
+   "kit": "T_Underside_Chunk_32_H24_B",
+   "p": [
+    624,
+    31.5,
+    304
+   ],
+   "yaw": 270,
+   "role": "underside"
+  },
+  {
+   "kit": "T_Underside_Chunk_32_H48_D",
+   "p": [
+    624,
+    7.5,
+    336
+   ],
+   "yaw": 180,
+   "role": "underside"
+  },
+  {
+   "kit": "T_Underside_Chunk_32_H72_B",
+   "p": [
+    624,
+    -16.5,
+    368
+   ],
+   "yaw": 90,
+   "role": "underside"
+  },
+  {
+   "kit": "T_Underside_Chunk_32_H48_D",
+   "p": [
+    624,
+    12.5,
+    400
+   ],
+   "yaw": 0,
+   "role": "underside"
+  },
+  {
+   "kit": "T_Underside_Chunk_32_H24_B",
+   "p": [
+    624,
+    36.5,
+    432
+   ],
+   "yaw": 270,
+   "role": "underside"
+  },
+  {
+   "kit": "T_Underside_Chunk_32_H48_D",
+   "p": [
+    624,
+    12.5,
+    464
+   ],
+   "yaw": 180,
+   "role": "underside"
+  },
+  {
+   "kit": "T_Underside_Chunk_32_H72_B",
+   "p": [
+    624,
+    -11.5,
+    496
+   ],
+   "yaw": 90,
+   "role": "underside"
+  },
+  {
+   "kit": "T_Underside_Chunk_32_H48_D",
+   "p": [
+    624,
+    17.5,
+    528
+   ],
+   "yaw": 0,
+   "role": "underside"
+  },
+  {
+   "kit": "T_Underside_Chunk_32_H24_B",
+   "p": [
+    624,
+    41.5,
+    560
+   ],
+   "yaw": 270,
+   "role": "underside"
+  },
+  {
+   "kit": "T_Underside_Chunk_32_H48_D",
+   "p": [
+    624,
+    17.5,
+    592
+   ],
+   "yaw": 180,
+   "role": "underside"
+  },
+  {
+   "kit": "T_Underside_Chunk_32_H72_B",
+   "p": [
+    624,
+    -6.5,
+    624
+   ],
+   "yaw": 90,
+   "role": "underside"
+  }
+ ]
+}
