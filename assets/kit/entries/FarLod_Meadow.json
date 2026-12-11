@@ -1,0 +1,96 @@
+{
+ "name": "FarLod_Meadow",
+ "kitId": "FarLod_Meadow",
+ "def": "tools/voxel/voxkit/farlod.py",
+ "variant": null,
+ "group": "farlod",
+ "category": "farlod",
+ "example": false,
+ "tier": "T",
+ "texture": "unique",
+ "textureReason": "baked island map",
+ "tags": [
+  "farlod"
+ ],
+ "solid": false,
+ "island": "Meadow",
+ "palettes": [
+  "meadow_a"
+ ],
+ "voxelSize": 1.0,
+ "voxels": [
+  688,
+  224,
+  688
+ ],
+ "span": 688,
+ "footprintStuds": [
+  688.0,
+  224.0,
+  688.0
+ ],
+ "meshSizeStuds": [
+  688.0,
+  224.0,
+  688.0
+ ],
+ "pivotOffset": [
+  -344.0,
+  -56.0,
+  -344.0
+ ],
+ "groundY": null,
+ "closedSides": [],
+ "tris": 4482,
+ "budget": 6000,
+ "overBudget": false,
+ "voxelCount": 0,
+ "roles": [],
+ "atlas": {
+  "width": 192,
+  "height": 96,
+  "texelsPerVoxel": 0,
+  "cellStuds": 16
+ },
+ "parts": [
+  {
+   "name": "FarLod_Meadow",
+   "material": "SmoothPlastic",
+   "textured": true,
+   "tris": 4482,
+   "transparency": 0,
+   "role": null,
+   "size": [
+    688.0,
+    224.0,
+    688.0
+   ],
+   "centre": [
+    344.0,
+    56.0,
+    344.0
+   ],
+   "colour": null
+  }
+ ],
+ "collision": [],
+ "collisionMode": "none",
+ "collisionLimit": 0,
+ "spec": {
+  "cellStuds": 16,
+  "pxStuds": 1.0,
+  "heightStep": 2.0,
+  "skirt": 24.0,
+  "targetTris": 6000
+ },
+ "sockets": null,
+ "files": {
+  "glb": "assets/kit/meshes/FarLod_Meadow.glb",
+  "texture:meadow_a": "assets/kit/textures/FarLod_Meadow__meadow_a.png"
+ },
+ "glbHash": "abcaa1e601b4b385",
+ "geometryHash": "82423d20c33edd1a",
+ "textureHash": {
+  "meadow_a": "e6c945b4fd5ce6d8"
+ }
+}

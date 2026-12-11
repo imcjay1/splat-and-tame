@@ -1,0 +1,96 @@
+{
+ "name": "FarLod_Storm",
+ "kitId": "FarLod_Storm",
+ "def": "tools/voxel/voxkit/farlod.py",
+ "variant": null,
+ "group": "farlod",
+ "category": "farlod",
+ "example": false,
+ "tier": "T",
+ "texture": "unique",
+ "textureReason": "baked island map",
+ "tags": [
+  "farlod"
+ ],
+ "solid": false,
+ "island": "Storm",
+ "palettes": [
+  "storm_a"
+ ],
+ "voxelSize": 1.0,
+ "voxels": [
+  640,
+  180,
+  640
+ ],
+ "span": 640,
+ "footprintStuds": [
+  640.0,
+  180.0,
+  640.0
+ ],
+ "meshSizeStuds": [
+  640.0,
+  180.0,
+  640.0
+ ],
+ "pivotOffset": [
+  -320.0,
+  -66.0,
+  -320.0
+ ],
+ "groundY": null,
+ "closedSides": [],
+ "tris": 3960,
+ "budget": 6000,
+ "overBudget": false,
+ "voxelCount": 0,
+ "roles": [],
+ "atlas": {
+  "width": 192,
+  "height": 96,
+  "texelsPerVoxel": 0,
+  "cellStuds": 16
+ },
+ "parts": [
+  {
+   "name": "FarLod_Storm",
+   "material": "SmoothPlastic",
+   "textured": true,
+   "tris": 3960,
+   "transparency": 0,
+   "role": null,
+   "size": [
+    640.0,
+    180.0,
+    640.0
+   ],
+   "centre": [
+    320.0,
+    66.0,
+    320.0
+   ],
+   "colour": null
+  }
+ ],
+ "collision": [],
+ "collisionMode": "none",
+ "collisionLimit": 0,
+ "spec": {
+  "cellStuds": 16,
+  "pxStuds": 1.0,
+  "heightStep": 2.0,
+  "skirt": 24.0,
+  "targetTris": 6000
+ },
+ "sockets": null,
+ "files": {
+  "glb": "assets/kit/meshes/FarLod_Storm.glb",
+  "texture:storm_a": "assets/kit/textures/FarLod_Storm__storm_a.png"
+ },
+ "glbHash": "26c30f979f2e060b",
+ "geometryHash": "6f10ef570fa3bbc6",
+ "textureHash": {
+  "storm_a": "b9a9a455dc9c349a"
+ }
+}

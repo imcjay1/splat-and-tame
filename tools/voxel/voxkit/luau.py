@@ -106,3 +106,73 @@ def write(path: str, data: dict, colours: dict | None = None):
     out += ["\t},", "}", ""]
     with open(path, "w") as f:
         f.write("\n".join(out))
+
+
+# ---- layout modules ------------------------------------------------------------------------------------------------
+
+def _pack(pieces, tables) -> list:
+    """Pieces as flat numbers (10 per piece: kit, x, y, z, yaw, flags, role, class, est, palette); 0 = none."""
+    K, R, C, E, P = tables
+
+    def ix(tab, v):
+        if v is None:
+            return 0
+        if v not in tab:
+            tab.append(v)
+        return tab.index(v) + 1
+    out = []
+    for pc in pieces:
+        flags = (1 if pc.get("boxes") else 0) | (2 if pc.get("solid") else 0)
+        est = tuple(pc["est"]) if pc.get("est") else None
+        out += [ix(K, pc["kit"]), *[round(float(v), 3) for v in pc["p"]], pc.get("yaw", 0) or 0, flags,
+                ix(R, pc.get("role")), ix(C, pc.get("class")), ix(E, est), ix(P, pc.get("palette"))]
+    return out
+
+
+UNPACK = '''
+local function un(t)
+	local out = table.create(#t // 10)
+	for i = 1, #t, 10 do
+		out[#out + 1] = {
+			kit = K[t[i]], p = { t[i + 1], t[i + 2], t[i + 3] }, yaw = t[i + 4],
+			boxes = t[i + 5] % 2 == 1, solid = t[i + 5] >= 2,
+			role = R[t[i + 6]], class = C[t[i + 7]], est = E[t[i + 8]], palette = P[t[i + 9]],
+		}
+	end
+	return out
+end
+for _, st in D.stages do st.pieces = un(st.pieces) end
+for _, ch in D.chunks do ch.pieces = un(ch.pieces) end
+D.shell = un(D.shell)
+D.massif = un(D.massif)
+return D
+'''
+
+HINTS = ("vista", "outpost", "landmark", "note", "notes")
+
+
+def write_layouts(path: str, isl: dict, stages: dict):
+    """assets/kit/Layouts/<Island>.luau: the island's normalised layouts (voxkit/layoutfmt.py) for BuildStages."""
+    tables = ([], [], [], [], [])
+    st_out = {}
+    for sid, L in sorted(stages.items()):
+        f = {k: v for k, v in (L.get("functional") or {}).items() if k not in HINTS}
+        st_out[sid] = {"stageId": sid, "name": L.get("name"), "palette": L.get("palette"), "cell": L.get("cell"),
+                       "floorY": L.get("floorY"), "origin": L.get("origin"), "generator": L.get("generator"),
+                       "functional": f, "collision": L.get("collision") or None,
+                       "landmarkSkipped": len(L.get("landmarkPieces") or []),
+                       "pieces": _pack(L["pieces"], tables)}
+    data = {"island": isl.get("island"), "palette": isl.get("palette"), "stageOrigins": isl.get("stageOrigins"),
+            "landmark": isl.get("landmark"),
+            "shell": _pack(isl.get("shell") or [], tables), "massif": _pack(isl.get("massif") or [], tables),
+            "chunks": [{"id": c["id"], "origin": c["origin"], "palette": c.get("palette"),
+                        "pieces": _pack(c["pieces"], tables), "collision": c.get("collision") or None}
+                       for c in isl.get("chunks") or []],
+            "stages": st_out}
+    K, R, C, E, P = tables
+    head = ["--!nocheck  -- generated data (tools/voxel/build.py --manifest-only from assets/world/layouts); do not edit",
+            f"-- {isl.get('island')}: normalised layouts (tools/voxel/README.md \"Layout format\") for BuildStages.",
+            f"local K = {lit(K)}", f"local R = {lit(R)}", f"local C = {lit(C)}",
+            f"local E = {lit([list(e) for e in E])}", f"local P = {lit(P)}", f"local D = {lit(data)}"]
+    with open(path, "w") as fh:
+        fh.write("\n".join(head) + UNPACK)

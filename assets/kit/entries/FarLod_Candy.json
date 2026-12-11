@@ -1,0 +1,96 @@
+{
+ "name": "FarLod_Candy",
+ "kitId": "FarLod_Candy",
+ "def": "tools/voxel/voxkit/farlod.py",
+ "variant": null,
+ "group": "farlod",
+ "category": "farlod",
+ "example": false,
+ "tier": "T",
+ "texture": "unique",
+ "textureReason": "baked island map",
+ "tags": [
+  "farlod"
+ ],
+ "solid": false,
+ "island": "Candy",
+ "palettes": [
+  "candy_a"
+ ],
+ "voxelSize": 1.0,
+ "voxels": [
+  640,
+  192,
+  640
+ ],
+ "span": 640,
+ "footprintStuds": [
+  640.0,
+  192.0,
+  640.0
+ ],
+ "meshSizeStuds": [
+  640.0,
+  192.0,
+  640.0
+ ],
+ "pivotOffset": [
+  -320.0,
+  -76.0,
+  -320.0
+ ],
+ "groundY": null,
+ "closedSides": [],
+ "tris": 5668,
+ "budget": 6000,
+ "overBudget": false,
+ "voxelCount": 0,
+ "roles": [],
+ "atlas": {
+  "width": 192,
+  "height": 96,
+  "texelsPerVoxel": 0,
+  "cellStuds": 16
+ },
+ "parts": [
+  {
+   "name": "FarLod_Candy",
+   "material": "SmoothPlastic",
+   "textured": true,
+   "tris": 5668,
+   "transparency": 0,
+   "role": null,
+   "size": [
+    640.0,
+    192.0,
+    640.0
+   ],
+   "centre": [
+    320.0,
+    76.0,
+    320.0
+   ],
+   "colour": null
+  }
+ ],
+ "collision": [],
+ "collisionMode": "none",
+ "collisionLimit": 0,
+ "spec": {
+  "cellStuds": 16,
+  "pxStuds": 1.0,
+  "heightStep": 2.0,
+  "skirt": 24.0,
+  "targetTris": 6000
+ },
+ "sockets": null,
+ "files": {
+  "glb": "assets/kit/meshes/FarLod_Candy.glb",
+  "texture:candy_a": "assets/kit/textures/FarLod_Candy__candy_a.png"
+ },
+ "glbHash": "dd990de2ab85b294",
+ "geometryHash": "db6359d9e9d36c6c",
+ "textureHash": {
+  "candy_a": "a23654f8ff4abccf"
+ }
+}

@@ -1,33 +1,27 @@
 --!strict
--- Studio command tool (Edit mode only): builds the 80-stage world from the layout JSONs and the voxel kit.
+-- Studio command tool (Edit mode only): builds the world from the normalised layouts and the voxel kit.
 --   Workspace.Islands.<IslandId>.Stages.<StageId>  per World.luau StageParts: Art (4 quadrant Models, Atomic),
---   Collision (invisible Parts, WorldGround or WorldProp), Functional (Model, Persistent: StageZone, SpawnZone,
---   Waypoint, Gate with Barrier and Sign, Chest, EggAltar, Stands, BouncePad, GliderPad) with the World tags and
---   attributes; and Workspace.Islands.<IslandId>.Landmark (Atomic) and LandmarkFar (Persistent) from the landmark
---   assemblies (assets/kit/assemblies/L_*.json).
+--     Collision (invisible Parts, WorldGround or WorldProp), Functional (Model, Persistent: StageZone, SpawnZone,
+--     Waypoint, Gate with Barrier and Sign, Chest, EggAltar, Stands, BouncePad, GliderPad, AlphaSpot, FlockNest,
+--     Summit) with the World tags and attributes;
+--   Workspace.Islands.<IslandId>.Shell    Underside (Persistent), one Atomic Model per massif cell, and the island's
+--     chunks (massif cells laid out like stages: Art quadrants and Collision, no StageZone);
+--   Workspace.Islands.<IslandId>.Landmark (Atomic) and LandmarkFar (Persistent) from the landmark assembly;
+--   Workspace.Islands.<IslandId>.FarLod   (Persistent) the island's coarse far mesh (build.py farlod <Island>).
 --
--- Inputs (Rojo, default.project.json): ServerStorage.Kit.Manifest (assets/kit/Manifest.luau: sizes, sockets,
--- collision, materials, uploaded mesh and texture ids), ServerStorage.Kit.Assemblies (assets/kit/assemblies),
--- ServerStorage.WorldArt.layouts.<Island>.<StageId> (assets/world/layouts, world_spec 7.3 format), Config.Islands and
--- Config.Stages. A piece with no uploaded mesh yet is a box of its real size tagged KitPlaceholder; once upload.py
--- records its ids and Rojo syncs the manifest, swapPlaceholders() replaces the boxes in place.
+-- Inputs (Rojo, default.project.json): ServerStorage.Kit.Manifest (assets/kit/Manifest.luau), ServerStorage.Kit.
+-- Layouts.<Island> (assets/kit/Layouts/<Island>.luau: every layout of the island already normalised by
+-- tools/voxel/voxkit/layoutfmt.py, the one schema in tools/voxel/README.md "Layout format"),
+-- ServerStorage.Kit.Assemblies, Config.Islands and Config.Stages. A piece with no uploaded mesh yet is a box of its
+-- real size tagged KitPlaceholder; swapPlaceholders() replaces the boxes once upload.py records the ids.
 --
 --   local B = require(game.ServerStorage.Kit.BuildStages)
 --   B.buildStage("Meadow_07")        -- (re)build one stage; nothing else is touched
---   B.buildIsland("Meadow")          -- every layout of the island, then its landmark
---   B.buildLandmark("Meadow")
---   B.buildShell("Candy")            -- Islands.Candy.Shell from layouts/Candy/_island.json
---   B.buildAll()
+--   B.buildIsland("Meadow")          -- every stage, then Shell, Landmark and FarLod
+--   B.buildShell("Meadow") / B.buildLandmark("Meadow") / B.buildFarLod("Meadow") / B.buildAll()
 --   B.swapPlaceholders()             -- after uploads: real meshes for every KitPlaceholder box
 --   B.clearStage("Meadow_07") / B.clearIsland("Meadow")
 --   B.setStreaming()                 -- Workspace streaming per World.Streaming and world_spec 3.4
---
--- Layout format: world_spec 7.3 plus the builders' extensions (tools/voxel/README.md "Layout format"):
--- collisionSlabs (top level or functional.collisionSlabs; {c, s} or {tag, p, size}) become Collision Parts;
--- pieces of the island's landmark assembly (landmarkAssembly = true, role "landmarkAssembly", or a kit the assembly
--- lists) are skipped, since Landmark holds them; functional stands, eggAltar, bouncePads, alphaSpot (alpha),
--- flockNest and gliderPad (glider) become World.luau parts. <Island>/_island.json builds Islands.<Island>.Shell:
--- Underside (Persistent) and one Atomic chunk Model per 128-stud cell for the massif and the rest.
 --
 -- Builds yield every few pieces (task.wait) so Studio stays responsive; mesh fetches yield too. Only instances this
 -- tool made (attribute BuiltBy = "BuildStages") are ever removed. Never saves; never runs in a live game.
@@ -70,14 +64,15 @@ local CLASS_COLOURS: { [string]: Color3 } = {
 	S = Color3.fromRGB(160, 200, 130),
 	gate = Color3.fromRGB(200, 160, 110),
 	func = Color3.fromRGB(240, 200, 80),
+	detail = Color3.fromRGB(180, 160, 140),
+	shell = Color3.fromRGB(120, 110, 100),
 }
 
 type Sources = {
 	manifest: any,
 	kitLoader: any,
 	world: any,
-	layouts: { [string]: { [string]: any } }, -- island -> stageId -> layout
-	islandFiles: { [string]: any }, -- island -> _island.json
+	islandData: { [string]: any }, -- island -> assets/kit/Layouts/<Island>.luau
 	assemblies: { [string]: any }, -- landmark name -> assembly
 	islands: { [string]: { origin: Vector3, cellSize: number } },
 	stages: { [string]: any }, -- stageId -> Config.Stages entry (order)
@@ -102,45 +97,32 @@ local function kitFolder(): Instance?
 	return ServerStorage:FindFirstChild("Kit")
 end
 
+local function emptySources(): Sources
+	return { manifest = nil, kitLoader = nil, world = nil, islandData = {}, assemblies = {}, islands = {}, stages = {} } :: any
+end
+
 local function defaultSources(): Sources
+	local s = emptySources()
 	local kit = kitFolder()
 	assert(kit, "ServerStorage.Kit not found: sync default.project.json with Rojo")
+	s.manifest = requireIf(kit:FindFirstChild("Manifest"))
+	s.kitLoader = requireIf(kit:FindFirstChild("KitLoader"))
+	assert(s.manifest, "ServerStorage.Kit.Manifest missing (assets/kit/Manifest.luau)")
+	assert(s.kitLoader, "ServerStorage.Kit.KitLoader missing")
 	local shared = ReplicatedStorage:FindFirstChild("Shared")
 	local contracts = shared and shared:FindFirstChild("Contracts")
 	local config = shared and shared:FindFirstChild("Config")
-	local s: Sources = {
-		manifest = requireIf(kit:FindFirstChild("Manifest")),
-		kitLoader = requireIf(kit:FindFirstChild("KitLoader")),
-		world = requireIf(contracts and contracts:FindFirstChild("World")),
-		layouts = {},
-		islandFiles = {},
-		assemblies = {},
-		islands = {},
-		stages = {},
-	}
-	assert(s.manifest, "ServerStorage.Kit.Manifest missing (assets/kit/Manifest.luau)")
-	assert(s.kitLoader, "ServerStorage.Kit.KitLoader missing")
-	local worldArt = ServerStorage:FindFirstChild("WorldArt")
-	local layouts = worldArt and worldArt:FindFirstChild("layouts")
-	if layouts then
-		for _, island in layouts:GetChildren() do
-			local t = {}
-			for _, m in island:GetChildren() do
-				if m:IsA("ModuleScript") and string.sub(m.Name, 1, 1) ~= "_" then
-					t[m.Name] = require(m)
-				elseif m:IsA("ModuleScript") and m.Name == "_island" then
-					s.islandFiles[island.Name] = require(m)
-				end
-			end
-			s.layouts[island.Name] = t
+	s.world = requireIf(contracts and contracts:FindFirstChild("World"))
+	local lay = kit:FindFirstChild("Layouts")
+	for _, m in if lay then lay:GetChildren() else {} do
+		if m:IsA("ModuleScript") then
+			s.islandData[m.Name] = require(m)
 		end
 	end
 	local asm = kit:FindFirstChild("Assemblies")
-	if asm then
-		for _, m in asm:GetChildren() do
-			if m:IsA("ModuleScript") then
-				s.assemblies[m.Name] = require(m)
-			end
+	for _, m in if asm then asm:GetChildren() else {} do
+		if m:IsA("ModuleScript") then
+			s.assemblies[m.Name] = require(m)
 		end
 	end
 	local okI, islands = pcall(requireIf, config and config:FindFirstChild("Islands"))
@@ -158,21 +140,14 @@ local function defaultSources(): Sources
 	return s
 end
 
-local function defaultSourcesSafe(): Sources
-	local ok, s = pcall(defaultSources)
-	if ok then
-		return s
-	end
-	return { manifest = nil, kitLoader = nil, world = nil, layouts = {}, islandFiles = {}, assemblies = {}, islands = {}, stages = {} } :: any
-end
-
--- Override any input (tests, or layouts that are not synced yet). Missing fields come from the place.
+-- Override any input (tests, or data that is not synced yet). Missing fields come from the place when available.
 function BuildStages.configure(overrides: { [string]: any }?)
-	local s = defaultSourcesSafe()
+	local ok, s = pcall(defaultSources)
+	local out: Sources = if ok then s else emptySources()
 	for k, v in overrides or {} do
-		(s :: any)[k] = v
+		(out :: any)[k] = v
 	end
-	src = s
+	src = out
 end
 
 local function S(): Sources
@@ -184,10 +159,7 @@ end
 
 local function W(): any
 	return S().world
-		or {
-			Folders = { Islands = "Islands", Stages = "Stages" },
-			Streaming = { minRadius = 128, targetRadius = 448 },
-		}
+		or { Folders = { Islands = "Islands", Stages = "Stages" }, Streaming = { minRadius = 128, targetRadius = 448 } }
 end
 
 -- ---------------------------------------------------------------- helpers
@@ -220,6 +192,14 @@ local function newModel(name: string, parent: Instance, streaming: Enum.ModelStr
 	mark(m)
 	m.Parent = parent
 	return m
+end
+
+local function newFolder(name: string, parent: Instance): Folder
+	local f = Instance.new("Folder")
+	f.Name = name
+	mark(f)
+	f.Parent = parent
+	return f
 end
 
 local function invisiblePart(name: string, size: Vector3, cf: CFrame, parent: Instance): Part
@@ -274,15 +254,15 @@ local function ensureCollisionGroups(stats: any)
 	end
 end
 
-local function findLayout(stageId: string): any
-	local isl = S().layouts[islandOf(stageId)]
-	return isl and isl[stageId]
+local function asset(kitId: string): any
+	local s = S()
+	return s.manifest and s.kitLoader.asset(s.manifest, kitId)
 end
 
 -- spawn a kit piece (or a box for one the manifest lacks); returns the Model
 local function spawnPiece(kitId: string, pal: string?, cf: CFrame, parent: Instance, est: { number }?, class: string?): Model
 	local s = S()
-	if s.manifest and s.kitLoader.asset(s.manifest, kitId) then
+	if asset(kitId) then
 		return s.kitLoader.spawn(s.manifest, kitId, pal, cf, parent, {
 			placeholder = true,
 			collision = false,
@@ -298,12 +278,11 @@ local function spawnPiece(kitId: string, pal: string?, cf: CFrame, parent: Insta
 end
 
 local function sizeOf(kitId: string): Vector3?
-	local s = S()
-	local a = s.manifest and s.kitLoader.asset(s.manifest, kitId)
+	local a = asset(kitId)
 	return if a then v3(a.sizeStuds) else nil
 end
 
--- ---------------------------------------------------------------- collision merging
+-- ---------------------------------------------------------------- collision
 
 type Box = { lo: Vector3, hi: Vector3, walkable: boolean }
 
@@ -311,20 +290,13 @@ local function r2(x: number): string
 	return string.format("%.2f", x)
 end
 
--- Greedy merge of axis-aligned boxes that share a face exactly (ground tiles: 64 boxes become a handful), so a
--- stage stays inside its 120 collision Parts.
+-- Greedy merge of axis-aligned boxes that share a face exactly (ground tiles: 64 boxes become a handful).
 local function mergeAxis(boxes: { Box }, axis: string): { Box }
 	local others = if axis == "X" then { "Y", "Z" } else { "X", "Y" }
 	local groups: { [string]: { Box } } = {}
 	for _, b in boxes do
 		local lo: any, hi: any = b.lo, b.hi
-		local k = table.concat({
-			tostring(b.walkable),
-			r2(lo[others[1]]),
-			r2(hi[others[1]]),
-			r2(lo[others[2]]),
-			r2(hi[others[2]]),
-		}, "|")
+		local k = table.concat({ tostring(b.walkable), r2(lo[others[1]]), r2(hi[others[1]]), r2(lo[others[2]]), r2(hi[others[2]]) }, "|")
 		groups[k] = groups[k] or {}
 		table.insert(groups[k], b)
 	end
@@ -361,241 +333,64 @@ local function axisAligned(cf: CFrame): boolean
 	return q(x) and q(y) and q(z)
 end
 
--- ---------------------------------------------------------------- layout format
-
-local function landmarkFor(islandId: string): any
-	for _, a in S().assemblies do
-		if a.island == islandId or (a.placement and a.placement.island == islandId) then
-			return a
-		end
+local function collisionPart(folder: Instance, stats: any, name: string, shape: string, size: Vector3, cf: CFrame, group: string, canQuery: boolean?)
+	local c: BasePart
+	if shape == "wedge" then
+		c = Instance.new("WedgePart") -- default orientation: high side toward +Z (README "Layout format")
+	else
+		local p = Instance.new("Part")
+		p.Shape = if shape == "cylinder" then Enum.PartType.Cylinder else Enum.PartType.Block
+		c = p
 	end
-	return nil
+	c.Name = name
+	c.Anchored = true
+	c.Size = size
+	c.CFrame = cf
+	c.Transparency = 1
+	c.CanCollide = true
+	c.CanQuery = if canQuery == nil then group == "WorldGround" else canQuery -- raycasts land on ground, never props
+	c.CanTouch = false
+	c.CastShadow = false
+	c.CollisionGroup = group
+	c.Parent = folder
+	stats.collision += 1
 end
 
-local function landmarkKits(islandId: string): { [string]: boolean }
-	local out = {}
-	local a = landmarkFor(islandId)
-	if a then
-		for _, p in a.pieces or {} do
-			out[p.kit] = true
-		end
-		if a.far and a.far.kit then
-			out[a.far.kit] = true
-		end
-	end
-	return out
-end
-
--- Same rules as tools/voxel/voxkit/layoutfmt.py: slabs to {tag, c, s} (c = centre), alpha -> alphaSpot,
--- glider -> gliderPad, landmark-assembly pieces left out.
-local function normalise(layout: any, islandId: string): any
-	local f = table.clone(layout.functional or {})
-	local slabs = {}
-	for _, list in { layout.collisionSlabs or {}, f.collisionSlabs or {} } do
-		for _, sl in list do
-			if sl.c then
-				table.insert(slabs, { tag = sl.tag, c = sl.c, s = sl.s })
-			else
-				table.insert(slabs, { tag = sl.tag, c = { sl.p[1], sl.p[2] + sl.size[2] / 2, sl.p[3] }, s = sl.size })
-			end
-		end
-	end
-	f.collisionSlabs = nil
-	f.alphaSpot = f.alphaSpot or f.alpha
-	f.gliderPad = f.gliderPad or f.glider
-	local lm = landmarkKits(islandId)
-	local pieces, skipped = {}, {}
-	for _, pc in layout.pieces or {} do
-		if pc.landmarkAssembly == true or pc.role == "landmarkAssembly" or lm[pc.kit] then
-			table.insert(skipped, pc.kit)
-		else
-			table.insert(pieces, pc)
-		end
-	end
-	local out = table.clone(layout)
-	out.functional, out.collisionSlabs, out.pieces, out.landmarkSkipped = f, slabs, pieces, skipped
-	return out
-end
-
--- ---------------------------------------------------------------- stages
+-- ---------------------------------------------------------------- areas (stages and massif chunks)
 
 local function quadrantOf(p: Vector3): string
+	-- by sign, so pieces outside the cell (bluffs, rim falls, clouds) land in the nearest quadrant
 	return (if p.Z < 0 then "N" else "S") .. (if p.X < 0 then "W" else "E")
 end
 
-local function roleKit(layout: any, role: string): any
-	for _, pc in layout.pieces or {} do
-		if pc.role == role then
-			return pc
-		end
-	end
-	return nil
-end
-
-local function countParts(root: Instance, stats: any)
-	local s = S()
-	for _, d in root:GetDescendants() do
-		if d:IsA("MeshPart") then
-			stats.meshParts += 1
-			if d.MeshId ~= "" then
-				stats.meshIds[d.MeshId] = true
-			end
-			if d.Material == Enum.Material.Neon then
-				stats.neon += 1
-			end
-			if d.Transparency > 0 then
-				stats.transparent += 1
-			end
-		elseif d:IsA("Model") and d:GetAttribute("KitId") then
-			local a = s.manifest and s.kitLoader.asset(s.manifest, d:GetAttribute("KitId"))
-			stats.tris += if a then (a.tris or 0) else 0
-			if d:GetAttribute("Placeholder") then
-				stats.placeholders += 1
-				if d:GetAttribute("Missing") then
-					stats.missing[d.Name] = true
-				end
-			end
-		end
-	end
-end
-
-function BuildStages.clearStage(stageId: string)
-	local isl = workspace:FindFirstChild(W().Folders.Islands)
-	isl = isl and isl:FindFirstChild(islandOf(stageId))
-	local stages = isl and isl:FindFirstChild(W().Folders.Stages)
-	local old = stages and stages:FindFirstChild(stageId)
-	if old and old:GetAttribute("BuiltBy") == BUILT_BY then
-		old:Destroy()
-	elseif old then
-		warn("BuildStages: " .. stageId .. " exists but was not built by this tool; left alone")
-	end
-end
-
-function BuildStages.buildStage(stageId: string, layoutOverride: any?): (Model, any)
-	assert(RunService:IsEdit() or not RunService:IsRunning(), "BuildStages runs in Edit mode only")
-	local s = S()
-	local raw = layoutOverride or findLayout(stageId)
-	assert(raw, "no layout for " .. stageId .. " (assets/world/layouts/" .. islandOf(stageId) .. "/" .. stageId .. ".json)")
-	local world = W()
-	local islandId = islandOf(stageId)
-	local layout = normalise(raw, islandId)
-	local cfgStage = s.stages[stageId]
-	local pal = paletteKey(layout.palette or (cfgStage and cfgStage.palette))
-	local cell = layout.cell or (cfgStage and { cfgStage.cell.col, cfgStage.cell.row }) or { 0, 0 }
-	local floorY = layout.floorY or (cfgStage and cfgStage.floorY) or 0
-	local origin = originOf(islandId)
-	local isf = s.islandFiles[islandId]
-	local so = isf and isf.stageOrigins and isf.stageOrigins[stageId] -- island-local, authoritative when present
-	local stageCF = if so
-		then CFrame.new(origin + v3(so))
-		else CFrame.new(origin + Vector3.new(cell[1] * CELL + CELL / 2, floorY, cell[2] * CELL + CELL / 2))
-	local stats = {
-		stageId = stageId,
-		pieces = 0,
-		tris = 0,
-		meshParts = 0,
-		meshIds = {},
-		uniqueMeshes = 0,
-		collision = 0,
-		collisionBoxesBeforeMerge = 0,
-		neon = 0,
-		transparent = 0,
-		functionalParts = 0,
-		placeholders = 0,
-		slabs = 0,
-		landmarkSkipped = #layout.landmarkSkipped,
-		missing = {},
-		warnings = {},
-	}
-	ensureCollisionGroups(stats)
-
-	BuildStages.clearStage(stageId)
-	local isl = islandModel(islandId)
-	local stagesFolder = isl:FindFirstChild(world.Folders.Stages)
-	if not stagesFolder then
-		stagesFolder = Instance.new("Folder")
-		stagesFolder.Name = world.Folders.Stages
-		mark(stagesFolder)
-		stagesFolder.Parent = isl
-	end
-	local stage = Instance.new("Model")
-	stage.Name = stageId
-	mark(stage)
-	stage:SetAttribute("StageId", stageId)
-	stage:SetAttribute("Order", (cfgStage and cfgStage.order) or layout.order or 0)
-	stage:SetAttribute("IslandId", islandId)
-	stage:SetAttribute("Palette", layout.palette or (cfgStage and cfgStage.palette) or "")
-	stage:SetAttribute("Layout", layout.generator or "hand")
-	stage.WorldPivot = stageCF
-
-	local art = Instance.new("Folder")
-	art.Name = "Art"
-	art.Parent = stage
+-- Art quadrants and Collision for a list of area-local pieces plus the layout's own collision list.
+-- roleParent: functional containers that adopt role pieces. Returns placed role pieces (role -> list).
+local function buildArea(model: Model, areaCF: CFrame, pieces: { any }, collision: { any }?, pal: string?, stats: any, roleParent: { [string]: Instance }?): { [string]: { any } }
+	local art = newFolder("Art", model)
 	local quads: { [string]: Model } = {}
 	for _, q in { "NW", "NE", "SW", "SE" } do
 		local m = newModel(q, art, Enum.ModelStreamingMode.Atomic)
 		local dx = if string.sub(q, 2, 2) == "W" then -32 else 32
 		local dz = if string.sub(q, 1, 1) == "N" then -32 else 32
-		m.WorldPivot = stageCF * CFrame.new(dx, 0, dz)
+		m.WorldPivot = areaCF * CFrame.new(dx, 0, dz)
 		quads[q] = m
 	end
-	local collision = Instance.new("Folder")
-	collision.Name = "Collision"
-	collision.Parent = stage
-	local func = newModel("Functional", stage, Enum.ModelStreamingMode.Persistent)
-	func.WorldPivot = stageCF
-
-	local f = layout.functional or {}
-	local function cfAt(p: { number }, yaw: number?): CFrame
-		return stageCF * CFrame.new(v3(p)) * CFrame.Angles(0, math.rad(yaw or 0), 0)
-	end
-
-	-- functional containers that adopt their role pieces (the rest of the art goes to the quadrants)
-	local gate: Model? = nil
-	if f.gateIn then
-		gate = newModel("Gate", func)
-		tag(gate :: Model, "StageGate", { StageId = stageId })
-		;(gate :: Model).WorldPivot = cfAt(f.gateIn.p, f.gateIn.yaw)
-	end
-	local chest: Model? = nil
-	local chestPose = f.chest or roleKit(layout, "chest")
-	if chestPose then
-		chest = newModel("Chest", func)
-		tag(chest :: Model, "StageChest", { StageId = stageId })
-	end
-	local altar: Model? = nil
-	local altarPose = f.eggAltar or roleKit(layout, "eggAltar")
-	if altarPose then
-		altar = newModel("EggAltar", func)
-		tag(altar :: Model, "EggAltar", { StageId = stageId })
-	end
-	local stands: Folder? = nil
-	if (f.stands and #f.stands > 0) or roleKit(layout, "stand") then
-		stands = Instance.new("Folder")
-		;(stands :: Folder).Name = "Stands"
-		;(stands :: Folder).Parent = func
-	end
-	local roleParent: { [string]: Instance? } = { gateIn = gate, chest = chest, eggAltar = altar, stand = stands }
-	local standPieces: { { pc: any, model: Model } } = {}
-
-	-- art and collision boxes
+	local col = newFolder("Collision", model)
 	local boxes: { Box } = {}
-	local rotated: { { cframe: CFrame, size: Vector3, walkable: boolean } } = {}
-	local placed: { [string]: any } = {}
-	for i, pc in layout.pieces or {} do
-		local cf = cfAt(pc.p, pc.yaw)
-		local parent: Instance = roleParent[pc.role or ""] or quads[quadrantOf(v3(pc.p))]
-		local m = spawnPiece(pc.kit, pal, cf, parent, pc.est, pc.class)
+	local rotated = {}
+	local placed: { [string]: { any } } = {}
+	for i, pc in pieces do
+		local cf = areaCF * CFrame.new(v3(pc.p)) * CFrame.Angles(0, math.rad(pc.yaw or 0), 0)
+		local parent: Instance = (roleParent and pc.role and roleParent[pc.role]) or quads[quadrantOf(v3(pc.p))]
+		local m = spawnPiece(pc.kit, paletteKey(pc.palette) or pal, cf, parent, pc.est, pc.class)
 		if pc.role then
 			m:SetAttribute("Role", pc.role)
-			placed[pc.role] = pc
-			if pc.role == "stand" then
-				table.insert(standPieces, { pc = pc, model = m })
-			end
+			placed[pc.role] = placed[pc.role] or {}
+			table.insert(placed[pc.role], { pc = pc, model = m })
 		end
 		stats.pieces += 1
-		if pc.solid ~= false then
-			for _, b in s.kitLoader.collisionBoxes(s.manifest, pc.kit, cf) do
+		if pc.boxes then
+			for _, b in S().kitLoader.collisionBoxes(S().manifest, pc.kit, cf) do
 				stats.collisionBoxesBeforeMerge += 1
 				if axisAligned(b.cframe) then
 					local half = b.cframe:VectorToWorldSpace(b.size / 2)
@@ -610,81 +405,222 @@ function BuildStages.buildStage(stageId: string, layoutOverride: any?): (Model, 
 			task.wait()
 		end
 	end
-
-	-- collision Parts: merged boxes plus any rotated ones
-	local merged = mergeAxis(mergeAxis(boxes, "X"), "Z")
-	local function collisionPart(name: string, size: Vector3, cf: CFrame, walkable: boolean)
-		local c = Instance.new("Part")
-		c.Name = name
-		c.Anchored = true
-		c.Size = size
-		c.CFrame = cf
-		c.Transparency = 1
-		c.CanCollide = true
-		c.CanQuery = walkable -- spawn and blaster raycasts land on ground, never on props
-		c.CanTouch = false
-		c.CastShadow = false
-		c.CollisionGroup = if walkable then "WorldGround" else "WorldProp"
-		c.Parent = collision
-		stats.collision += 1
-	end
-	for _, b in merged do
-		collisionPart(if b.walkable then "Ground" else "Prop", b.hi - b.lo, CFrame.new((b.lo + b.hi) / 2), b.walkable)
+	for _, b in mergeAxis(mergeAxis(boxes, "X"), "Z") do
+		collisionPart(col, stats, if b.walkable then "Ground" else "Prop", "box", b.hi - b.lo, CFrame.new((b.lo + b.hi) / 2), if b.walkable then "WorldGround" else "WorldProp")
 	end
 	for _, b in rotated do
-		collisionPart(if b.walkable then "Ground" else "Prop", b.size, b.cframe, b.walkable)
+		collisionPart(col, stats, if b.walkable then "Ground" else "Prop", "box", b.size, b.cframe, if b.walkable then "WorldGround" else "WorldProp")
 	end
-	-- the builders' slabs: ground, terraces, cliff walls and parapets (their pieces are solid = false)
-	for _, sl in layout.collisionSlabs do
-		local prop = sl.tag ~= nil and string.find(string.lower(sl.tag), "prop") ~= nil
-		collisionPart(if prop then "Prop" else "Slab", v3(sl.s), cfAt(sl.c), not prop)
-		stats.slabs += 1
+	-- the layout's own collision (stage-local boxes, wedges and cylinders: README "Layout format")
+	for _, c in collision or {} do
+		local cf = areaCF * CFrame.new(v3(c.c)) * CFrame.Angles(0, math.rad(c.yaw or 0), 0)
+		collisionPart(col, stats, if c.shape == "wedge" then "Wedge" else "Slab", c.shape or "box", v3(c.s), cf, c.group or "WorldGround")
+		stats.layoutCollision += 1
+	end
+	return placed
+end
+
+local function countParts(root: Instance, stats: any)
+	for _, d in root:GetDescendants() do
+		if d:IsA("MeshPart") then
+			stats.meshParts += 1
+			if d.MeshId ~= "" then
+				stats.meshIds[d.MeshId] = true
+			end
+			if d.Material == Enum.Material.Neon then
+				stats.neon += 1
+			end
+			if d.Transparency > 0 then
+				stats.transparent += 1
+			end
+		elseif d:IsA("Model") and d:GetAttribute("KitId") then
+			local a = asset(d:GetAttribute("KitId"))
+			stats.tris += if a then (a.tris or 0) else 0
+			if d:GetAttribute("Placeholder") then
+				stats.placeholders += 1
+				if d:GetAttribute("Missing") then
+					stats.missing[d.Name] = true
+				end
+			end
+		end
+	end
+end
+
+local function newStats(id: string): any
+	return {
+		id = id, pieces = 0, tris = 0, meshParts = 0, meshIds = {}, uniqueMeshes = 0, collision = 0,
+		collisionBoxesBeforeMerge = 0, layoutCollision = 0, neon = 0, transparent = 0, functionalParts = 0,
+		placeholders = 0, landmarkSkipped = 0, missing = {}, warnings = {},
+	}
+end
+
+local function finishStats(root: Instance, stats: any, budgets: boolean)
+	countParts(root, stats)
+	for _ in stats.meshIds do
+		stats.uniqueMeshes += 1
+	end
+	stats.meshIds = nil
+	local miss = {}
+	for k in stats.missing do
+		table.insert(miss, k)
+	end
+	table.sort(miss)
+	stats.missing = miss
+	if budgets then
+		for k, limit in BUDGET do
+			local v = stats[k]
+			if type(v) == "number" and v > limit then
+				table.insert(stats.warnings, string.format("%s %d over the stage budget %d", k, v, limit))
+			end
+		end
+	end
+end
+
+-- ---------------------------------------------------------------- stages
+
+local function findLayout(stageId: string): any
+	local d = S().islandData[islandOf(stageId)]
+	return d and d.stages and d.stages[stageId]
+end
+
+function BuildStages.clearStage(stageId: string)
+	local isl = workspace:FindFirstChild(W().Folders.Islands)
+	isl = isl and isl:FindFirstChild(islandOf(stageId))
+	local stages = isl and isl:FindFirstChild(W().Folders.Stages)
+	local old = stages and stages:FindFirstChild(stageId)
+	if old and old:GetAttribute("BuiltBy") == BUILT_BY then
+		old:Destroy()
+	elseif old then
+		warn("BuildStages: " .. stageId .. " exists but was not built by this tool; left alone")
+	end
+end
+
+local function rolePiece(placed: { [string]: { any } }, role: string, p: { number }?): any
+	for _, r in placed[role] or {} do
+		if not p or (Vector3.new(r.pc.p[1], 0, r.pc.p[3]) - Vector3.new(p[1], 0, p[3])).Magnitude < 1.5 then
+			return r
+		end
+	end
+	return nil
+end
+
+function BuildStages.buildStage(stageId: string, layoutOverride: any?): (Model, any)
+	assert(RunService:IsEdit() or not RunService:IsRunning(), "BuildStages runs in Edit mode only")
+	local s = S()
+	local layout = layoutOverride or findLayout(stageId)
+	assert(layout, "no layout for " .. stageId .. " (assets/kit/Layouts/" .. islandOf(stageId) .. ".luau; run build.py --manifest-only)")
+	local islandId = islandOf(stageId)
+	local cfg = s.stages[stageId]
+	local pal = paletteKey(layout.palette or (cfg and cfg.palette))
+	local cell = layout.cell or (cfg and { cfg.cell.col, cfg.cell.row }) or { 0, 0 }
+	local floorY = layout.floorY or (cfg and cfg.floorY) or 0
+	local origin = originOf(islandId)
+	local stageCF = if layout.origin
+		then CFrame.new(origin + v3(layout.origin))
+		else CFrame.new(origin + Vector3.new(cell[1] * CELL + CELL / 2, floorY, cell[2] * CELL + CELL / 2))
+	local stats = newStats(stageId)
+	stats.landmarkSkipped = layout.landmarkSkipped or 0
+	ensureCollisionGroups(stats)
+
+	BuildStages.clearStage(stageId)
+	local isl = islandModel(islandId)
+	local stagesFolder = isl:FindFirstChild(W().Folders.Stages) or newFolder(W().Folders.Stages, isl)
+	local stage = Instance.new("Model")
+	stage.Name = stageId
+	mark(stage)
+	stage:SetAttribute("StageId", stageId)
+	stage:SetAttribute("Order", (cfg and cfg.order) or 0)
+	stage:SetAttribute("IslandId", islandId)
+	stage:SetAttribute("Palette", layout.palette or (cfg and cfg.palette) or "")
+	stage:SetAttribute("Layout", layout.generator or "hand")
+	stage.WorldPivot = stageCF
+
+	local f = layout.functional or {}
+	local function cfAt(p: { number }, yaw: number?): CFrame
+		return stageCF * CFrame.new(v3(p)) * CFrame.Angles(0, math.rad(yaw or 0), 0)
+	end
+	local func = newModel("Functional", stage, Enum.ModelStreamingMode.Persistent)
+	func.WorldPivot = stageCF
+
+	-- functional containers first, so role pieces are adopted into them
+	local roleParent: { [string]: Instance } = {}
+	local gate: Model? = nil
+	if f.gateIn then
+		gate = newModel("Gate", func)
+		tag(gate :: Model, "StageGate", { StageId = stageId })
+		;(gate :: Model).WorldPivot = cfAt(f.gateIn.p, f.gateIn.yaw)
+		roleParent.gateIn = gate :: Model
+		roleParent.gateSign = gate :: Model
+	end
+	local chest: Model? = nil
+	if f.chest then
+		chest = newModel("Chest", func)
+		tag(chest :: Model, "StageChest", { StageId = stageId })
+		roleParent.chest = chest :: Model
+	end
+	local altar: Model? = nil
+	if f.eggAltar then
+		altar = newModel("EggAltar", func)
+		tag(altar :: Model, "EggAltar", { StageId = stageId, EggId = f.eggAltar.eggId })
+		roleParent.eggAltar = altar :: Model
+	end
+	local stands = newFolder("Stands", func)
+	roleParent.stand = stands
+
+	local placed = buildArea(stage, stageCF, layout.pieces or {}, layout.collision, pal, stats, roleParent)
+	-- fall barriers on the outer rim (spec 3.1): collide, never queried
+	for _, b in f.fallBarriers or {} do
+		collisionPart(stage:FindFirstChild("Collision") :: Instance, stats, "FallBarrier", "box", v3(b.s), cfAt(b.c), "WorldGround", false)
 	end
 	task.wait()
 
 	-- StageZone: 112 x 60 x 112 above floorY - 10 (World.luau)
 	local zone = f.stageZone
 	local zoneSize = if zone and zone.size then v3(zone.size) else Vector3.new(112, 60, 112)
-	local zoneCF = if zone and zone.p then cfAt(zone.p) * CFrame.new(0, zoneSize.Y / 2, 0) else stageCF * CFrame.new(0, -10 + 30, 0)
+	local zoneCF = if zone and zone.p then cfAt(zone.p) * CFrame.new(0, zoneSize.Y / 2, 0) else stageCF * CFrame.new(0, 20, 0)
 	tag(invisiblePart("StageZone", zoneSize, zoneCF, func), "StageZone", { StageId = stageId })
-
-	-- spawn zones: p is the bottom centre, like every placement
-	for _, z in f.spawnZones or {} do
+	for _, z in f.spawnZones or {} do -- p is the bottom centre, like every placement
 		local size = v3(z.size)
 		tag(invisiblePart("SpawnZone", size, cfAt(z.p, z.yaw) * CFrame.new(0, size.Y / 2, 0), func), "SpawnZone", { StageId = stageId })
 	end
 
 	-- waypoint: an 8 x 8 Part whose top is the pad top
 	if f.waypoint then
-		local wp = placed.waypoint
-		local base = if wp then v3(wp.p) else v3(f.waypoint)
-		local h = if wp then (sizeOf(wp.kit) or Vector3.new(8, 1, 8)).Y else 0
+		local wp = rolePiece(placed, "waypoint", nil)
+		local base = if wp then v3(wp.pc.p) else v3(f.waypoint)
+		local h = if wp then (sizeOf(wp.pc.kit) or Vector3.new(8, 1, 8)).Y else 0
 		local top = Vector3.new(f.waypoint[1], base.Y + h, f.waypoint[3])
 		tag(invisiblePart("Waypoint", Vector3.new(8, 1, 8), stageCF * CFrame.new(top - Vector3.new(0, 0.5, 0)), func), "Waypoint", { StageId = stageId })
 	end
 
-	-- gate: arch (adopted above), Barrier anchor in the passage, Sign facing the approach
+	-- gate: arch (adopted), Barrier in the passage, Sign: the layout's gateSign piece or pose, else beside the arch
 	if gate and f.gateIn then
 		local gcf = cfAt(f.gateIn.p, f.gateIn.yaw)
-		if not placed.gateIn then
+		if not rolePiece(placed, "gateIn", nil) then
 			table.insert(stats.warnings, "gateIn has no arch piece in the layout (role gateIn)")
 		end
 		invisiblePart("Barrier", Vector3.new(16, 20, 1), gcf * CFrame.new(0, 10, 0), gate :: Model)
-		local gp = v3(f.gateIn.p)
-		local out = Vector3.new(gp.X, 0, gp.Z)
-		out = if out.Magnitude > 1 then out.Unit else gcf.LookVector
-		local side = out:Cross(Vector3.yAxis).Unit
-		local signPos = (stageCF * CFrame.new(gp + out * 3 + side * 21)).Position
-		local signCF = CFrame.lookAt(signPos, signPos + stageCF:VectorToWorldSpace(out)) -- front (-Z) faces the approach
-		local signKit = f.sign and f.sign.kit or DEFAULT_KIT.sign
-		spawnPiece(signKit, pal, signCF, gate :: Model, { 10, 10, 2.5 }, "gate")
-		local a = s.manifest and s.kitLoader.asset(s.manifest, signKit)
+		local signPiece = rolePiece(placed, "gateSign", nil)
+		local signKit, signCF
+		if signPiece then
+			signKit, signCF = signPiece.pc.kit, cfAt(signPiece.pc.p, signPiece.pc.yaw)
+		elseif f.gateSign then
+			signKit, signCF = f.gateSign.kit or DEFAULT_KIT.sign, cfAt(f.gateSign.p, f.gateSign.yaw)
+			spawnPiece(signKit, pal, signCF, gate :: Model, { 10, 10, 2.5 }, "gate")
+		else
+			local gp = v3(f.gateIn.p)
+			local out = Vector3.new(gp.X, 0, gp.Z)
+			out = if out.Magnitude > 1 then out.Unit else gcf.LookVector
+			local side = out:Cross(Vector3.yAxis).Unit
+			local pos = (stageCF * CFrame.new(gp + out * 3 + side * 21)).Position
+			signKit, signCF = DEFAULT_KIT.sign, CFrame.lookAt(pos, pos + stageCF:VectorToWorldSpace(out)) -- front faces the approach
+			spawnPiece(signKit, pal, signCF, gate :: Model, { 10, 10, 2.5 }, "gate")
+		end
+		local a = asset(signKit)
 		local plate = a and a.sockets and a.sockets.plateFront
-		local pw, ph = 7, 4.5
-		local pc = Vector3.new(0, 6.75, -1.25)
+		local pw, ph, pc = 7, 4.5, Vector3.new(0, 6.75, -1.25)
 		if plate then
-			pw, ph = plate.sizeStuds[1], plate.sizeStuds[2]
-			pc = v3(plate.centreStuds)
+			pw, ph, pc = plate.sizeStuds[1], plate.sizeStuds[2], v3(plate.centreStuds)
 		end
 		local sign = invisiblePart("Sign", Vector3.new(pw, ph, 0.2), signCF * CFrame.new(pc + Vector3.new(0, 0, 0.05)), gate :: Model)
 		local gui = Instance.new("SurfaceGui")
@@ -696,7 +632,7 @@ function BuildStages.buildStage(stageId: string, layoutOverride: any?): (Model, 
 		gui.Parent = sign -- Interface fills it (gate sign UI)
 	end
 
-	-- prompt Part for chest and altar models (World systems sets the prompt text from UI copy)
+	-- chest and altar: the role piece is the art (else the default kit), plus a prompt Part World systems wires up
 	local function promptPart(model: Model, at: CFrame, size: Vector3)
 		local p = invisiblePart("Prompt", size, at * CFrame.new(0, size.Y / 2, 0), model)
 		local pr = Instance.new("ProximityPrompt")
@@ -706,75 +642,53 @@ function BuildStages.buildStage(stageId: string, layoutOverride: any?): (Model, 
 		model.PrimaryPart = p
 		model.WorldPivot = at
 	end
-	if chest then
-		local pc = placed.chest
-		local at = if pc then cfAt(pc.p, pc.yaw) else cfAt(chestPose.p, chestPose.yaw)
-		if not pc then
-			spawnPiece(DEFAULT_KIT.chest, pal, at, chest, { 4.5, 3.5, 3.5 }, "func")
-		end
-		promptPart(chest, at, Vector3.new(4, 4, 4))
-	end
-	if altar then
-		local pc = placed.eggAltar
-		local at = if pc then cfAt(pc.p, pc.yaw) else cfAt(altarPose.p, altarPose.yaw)
-		if not pc then
-			spawnPiece(altarPose.kit or DEFAULT_KIT.eggAltar, pal, at, altar, { 6, 7.5, 6 }, "func")
-		end
-		promptPart(altar, at, Vector3.new(6, 6, 6))
-	end
-	if stands then
-		-- functional.stands entries adopt the layout's role "stand" piece at the same spot, else spawn their kit
-		for i, st in f.stands or {} do
-			local m: Model? = nil
-			for _, sp in standPieces do
-				if (v3(sp.pc.p) - v3(st.p)).Magnitude < 1.5 then
-					m = sp.model
-				end
+	for _, spec in { { chest, f.chest, "chest", DEFAULT_KIT.chest, Vector3.new(4, 4, 4) }, { altar, f.eggAltar, "eggAltar", DEFAULT_KIT.eggAltar, Vector3.new(6, 6, 6) } } do
+		local model, pose, role, kit, size = spec[1], spec[2], spec[3], spec[4], spec[5]
+		if model and pose then
+			local r = rolePiece(placed, role, nil)
+			local at = if r then cfAt(r.pc.p, r.pc.yaw) else cfAt(pose.p, pose.yaw)
+			if not r then
+				spawnPiece(pose.kit or kit, pal, at, model, nil, "func")
 			end
-			if not m then
-				local kitId = st.kit or string.format(DEFAULT_KIT.stand, math.clamp(i, 1, 4))
-				m = spawnPiece(kitId, pal, cfAt(st.p, st.yaw), stands, { 6, 8, 6 }, "func")
-			end
-			tag(m :: Model, "UpgradeStand", if st.upgradeId then { UpgradeId = st.upgradeId } else nil)
-		end
-		for _, sp in standPieces do
-			CollectionService:AddTag(sp.model, "UpgradeStand")
+			promptPart(model, at, size)
 		end
 	end
 
-	-- bounce pads and glider pad: functional Part on the pad top; art is the layout's role piece at that spot, else
-	-- the default kit piece. Role pieces with no functional entry get one (bounce pads launch straight up at 70).
-	local function rolePieceAt(role: string, p: { number }): any
-		for _, pc in layout.pieces or {} do
-			if pc.role == role and (Vector3.new(pc.p[1], 0, pc.p[3]) - Vector3.new(p[1], 0, p[3])).Magnitude < 1.5 then
-				return pc
-			end
-		end
-		return nil
+	-- stands: functional entries adopt the role "stand" piece at the same spot, else spawn their kit (or slot's)
+	for i, st in f.stands or {} do
+		local r = rolePiece(placed, "stand", st.p)
+		local m = if r then r.model else spawnPiece(st.kit or string.format(DEFAULT_KIT.stand, math.clamp(st.slot or i, 1, 4)), pal, cfAt(st.p, st.yaw), stands, { 8, 12, 6 }, "func")
+		tag(m, "UpgradeStand", { UpgradeId = st.upgradeId, Slot = st.slot or i })
 	end
+	for _, r in placed.stand or {} do
+		CollectionService:AddTag(r.model, "UpgradeStand")
+	end
+
+	-- pads: functional Part on the pad top; art is the role piece at that spot, else the default kit piece
 	local function padTop(p: { number }, yaw: number?, role: string, kitId: string): CFrame
-		local pc = rolePieceAt(role, p)
-		local cf = if pc then cfAt(pc.p, pc.yaw) else cfAt(p, yaw)
-		kitId = if pc then pc.kit else kitId
-		if not pc then
-			spawnPiece(kitId, pal, cf, quads[quadrantOf(v3(p))], nil, "func")
+		local r = rolePiece(placed, role, p)
+		local cf = if r then cfAt(r.pc.p, r.pc.yaw) else cfAt(p, yaw)
+		kitId = if r then r.pc.kit else kitId
+		if not r then
+			local q = v3(p)
+			local art = stage:FindFirstChild("Art") :: Instance
+			local quad = art:FindFirstChild((if q.Z < 0 then "N" else "S") .. (if q.X < 0 then "W" else "E"))
+			spawnPiece(kitId, pal, cf, quad or art, nil, "func")
 		end
-		local a = s.manifest and s.kitLoader.asset(s.manifest, kitId)
+		local a = asset(kitId)
 		local h = if a then (a.groundY or a.sizeStuds[2]) else 1
 		return cf * CFrame.new(0, h - 0.5, 0)
 	end
 	local pads = table.clone(f.bouncePads or {})
-	for _, pc in layout.pieces or {} do
-		if pc.role == "bouncePad" then
-			local has = false
-			for _, bp in pads do
-				if (Vector3.new(pc.p[1], 0, pc.p[3]) - Vector3.new(bp.p[1], 0, bp.p[3])).Magnitude < 1.5 then
-					has = true
-				end
+	for _, r in placed.bouncePad or {} do -- role pieces with no functional entry launch straight up
+		local has = false
+		for _, bp in pads do
+			if (Vector3.new(r.pc.p[1], 0, r.pc.p[3]) - Vector3.new(bp.p[1], 0, bp.p[3])).Magnitude < 1.5 then
+				has = true
 			end
-			if not has then
-				table.insert(pads, { p = pc.p, yaw = pc.yaw, kit = pc.kit })
-			end
+		end
+		if not has then
+			table.insert(pads, { p = r.pc.p, yaw = r.pc.yaw, kit = r.pc.kit })
 		end
 	end
 	for _, bp in pads do
@@ -782,50 +696,40 @@ function BuildStages.buildStage(stageId: string, layoutOverride: any?): (Model, 
 		part.CanTouch = true
 		tag(part, "BouncePad", { StageId = stageId, LaunchVelocity = v3(bp.launch or { 0, 70, 0 }) })
 	end
-	local glider = f.gliderPad or (placed.gliderPad and { p = placed.gliderPad.p, yaw = placed.gliderPad.yaw })
+	local gp = rolePiece(placed, "gliderPad", nil)
+	local glider = f.gliderPad or (gp and { p = gp.pc.p, yaw = gp.pc.yaw })
 	if glider then
 		local part = invisiblePart("GliderPad", Vector3.new(8, 1, 8), padTop(glider.p, glider.yaw, "gliderPad", glider.kit or DEFAULT_KIT.glider), func)
 		part.CanTouch = true
-		tag(part, "GliderPad", { StageId = stageId })
+		tag(part, "GliderPad", { StageId = stageId, To = glider.to })
 	end
-	-- markers for Creatures (Alpha spawn ring) and the Golden Flock nest; tags requested from the orchestrator
 	if f.alphaSpot then
 		local a = invisiblePart("AlphaSpot", Vector3.new(4, 1, 4), cfAt(f.alphaSpot.p) * CFrame.new(0, 0.5, 0), func)
-		tag(a, "AlphaSpot", { StageId = stageId, Ring = f.alphaSpot.ring })
+		tag(a, "AlphaSpot", { StageId = stageId, Radius = f.alphaSpot.radius })
 	end
-	local nest = f.flockNest or (placed.flockNest and { p = placed.flockNest.p })
+	local nestPiece = rolePiece(placed, "flockNest", nil)
+	local nest = f.flockNest or (nestPiece and { p = nestPiece.pc.p })
 	if nest then
 		local n = invisiblePart("FlockNest", Vector3.new(4, 1, 4), cfAt(nest.p) * CFrame.new(0, 0.5, 0), func)
 		tag(n, "FlockNest", { StageId = stageId })
 	end
+	if f.summit then -- no World tag yet: a named marker (contract request in the tools4 report)
+		local m = invisiblePart("Summit", Vector3.new(8, 1, 8), cfAt(f.summit.p) * CFrame.new(0, 0.5, 0), func)
+		m:SetAttribute("StageId", stageId)
+		m:SetAttribute("Badge", f.summit.badge)
+	end
 
 	stage.Parent = stagesFolder
-
-	countParts(stage, stats)
-	for _ in stats.meshIds do
-		stats.uniqueMeshes += 1
-	end
-	stats.meshIds = nil :: any
 	for _, d in func:GetDescendants() do
 		if d:IsA("BasePart") then
 			stats.functionalParts += 1
 		end
 	end
-	for k, limit in BUDGET do
-		local v = (stats :: any)[k]
-		if type(v) == "number" and v > limit then
-			table.insert(stats.warnings, string.format("%s %d over the stage budget %d", k, v, limit))
-		end
-	end
-	local miss = {}
-	for k in stats.missing do
-		table.insert(miss, k)
-	end
-	stats.missing = miss :: any
+	finishStats(stage, stats, true)
 	return stage, stats
 end
 
--- ---------------------------------------------------------------- landmarks
+-- ---------------------------------------------------------------- island: shell, chunks, landmark, far LOD
 
 local function replaceable(isl: Instance, name: string, force: boolean?): boolean
 	local old = isl:FindFirstChild(name)
@@ -838,6 +742,91 @@ local function replaceable(isl: Instance, name: string, force: boolean?): boolea
 	end
 	warn("BuildStages: " .. isl.Name .. "." .. name .. " exists and was not built by this tool; pass force to replace it")
 	return false
+end
+
+-- Islands.<Island>.Shell: shell pieces Persistent (undersides, keel, sky clouds; each may carry its own palette),
+-- massif pieces in one Atomic Model per 128-stud cell, and the island's chunks built like stages (no StageZone).
+function BuildStages.buildShell(islandId: string, force: boolean?): (Model?, any)
+	local d = S().islandData[islandId]
+	local stats = newStats(islandId .. ".Shell")
+	if not d then
+		table.insert(stats.warnings, "no layout module for " .. islandId)
+		return nil, stats
+	end
+	if #(d.shell or {}) + #(d.massif or {}) + #(d.chunks or {}) == 0 then
+		table.insert(stats.warnings, "_island.json has no shell, massif or chunk pieces")
+		return nil, stats
+	end
+	ensureCollisionGroups(stats)
+	local isl = islandModel(islandId)
+	if not replaceable(isl, "Shell", force) then
+		return nil, stats
+	end
+	local pal = paletteKey(d.palette)
+	local origin = CFrame.new(originOf(islandId))
+	local shell = newModel("Shell", isl)
+	shell.WorldPivot = origin
+	local under = newModel("Underside", shell, Enum.ModelStreamingMode.Persistent)
+	under.WorldPivot = origin
+	for i, pc in d.shell or {} do -- nobody walks under an island: no collision
+		spawnPiece(pc.kit, paletteKey(pc.palette) or pal, origin * CFrame.new(v3(pc.p)) * CFrame.Angles(0, math.rad(pc.yaw or 0), 0), under, pc.est, "shell")
+		stats.pieces += 1
+		if i % YIELD_EVERY == 0 then
+			task.wait()
+		end
+	end
+	local cells: { [string]: Model } = {}
+	local boxes: { Box } = {}
+	local col = newFolder("Collision", shell)
+	for i, pc in d.massif or {} do
+		local cx, cz = math.floor(pc.p[1] / CELL), math.floor(pc.p[3] / CELL)
+		local key = string.format("Massif_%d_%d", cx, cz)
+		if not cells[key] then
+			cells[key] = newModel(key, shell, Enum.ModelStreamingMode.Atomic)
+			cells[key].WorldPivot = origin * CFrame.new(cx * CELL + CELL / 2, 0, cz * CELL + CELL / 2)
+		end
+		local cf = origin * CFrame.new(v3(pc.p)) * CFrame.Angles(0, math.rad(pc.yaw or 0), 0)
+		spawnPiece(pc.kit, paletteKey(pc.palette) or pal, cf, cells[key], pc.est, "border")
+		stats.pieces += 1
+		if pc.boxes then
+			for _, b in S().kitLoader.collisionBoxes(S().manifest, pc.kit, cf) do
+				if axisAligned(b.cframe) then
+					local half = b.cframe:VectorToWorldSpace(b.size / 2)
+					half = Vector3.new(math.abs(half.X), math.abs(half.Y), math.abs(half.Z))
+					table.insert(boxes, { lo = b.cframe.Position - half, hi = b.cframe.Position + half, walkable = true })
+				end
+			end
+		end
+		if i % YIELD_EVERY == 0 then
+			task.wait()
+		end
+	end
+	for _, b in mergeAxis(mergeAxis(boxes, "X"), "Z") do
+		collisionPart(col, stats, "Massif", "box", b.hi - b.lo, CFrame.new((b.lo + b.hi) / 2), "WorldGround")
+	end
+	for _, ch in d.chunks or {} do
+		local m = newModel(ch.id, shell)
+		local cf = origin * CFrame.new(v3(ch.origin))
+		m.WorldPivot = cf
+		buildArea(m, cf, ch.pieces or {}, ch.collision, paletteKey(ch.palette) or pal, stats, nil)
+		task.wait()
+	end
+	finishStats(shell, stats, false)
+	return shell, stats
+end
+
+local function landmarkFor(islandId: string): any
+	local d = S().islandData[islandId]
+	local name = d and d.landmark and d.landmark.assembly
+	if name and name ~= "" and S().assemblies[name] then
+		return S().assemblies[name]
+	end
+	for _, a in S().assemblies do
+		if a.island == islandId or (a.placement and a.placement.island == islandId) then
+			return a
+		end
+	end
+	return nil
 end
 
 -- spawn kit pieces at one anchor and keep only their parts (Landmark children are MeshParts and Col_ parts)
@@ -874,7 +863,6 @@ function BuildStages.buildLandmark(islandId: string, force: boolean?): (Model?, 
 	local pl = a.placement or {}
 	local anchor = CFrame.new(originOf(islandId) + v3(pl.islandLocal)) * CFrame.Angles(0, math.rad(pl.yaw or 0), 0)
 	local pal = paletteKey(a.palette)
-
 	local lod = newModel("Landmark", isl, Enum.ModelStreamingMode.Atomic)
 	for _, pc in a.pieces or {} do
 		if adoptParts(pc.kit, pal, anchor, lod) then
@@ -883,32 +871,13 @@ function BuildStages.buildLandmark(islandId: string, force: boolean?): (Model?, 
 		task.wait()
 	end
 	for _, c in a.collision or {} do
-		local p: BasePart
-		if c.shape == "Wedge" then
-			p = Instance.new("WedgePart")
-		else
-			local part = Instance.new("Part")
-			part.Shape = if c.shape == "Cylinder" then Enum.PartType.Cylinder else Enum.PartType.Block
-			p = part
-		end
 		local o = c.orientation or { 0, 0, 0 }
-		p.Name = "Col_" .. c.name
-		p.Size = v3(c.size)
-		p.CFrame = anchor * CFrame.new(v3(c.position)) * CFrame.fromOrientation(math.rad(o[1]), math.rad(o[2]), math.rad(o[3]))
-		p.Anchored = true
-		p.Transparency = 1
-		p.CanCollide = true
-		p.CanQuery = false
-		p.CanTouch = false
-		p.CastShadow = false
-		p.CollisionGroup = if c.walkable then "WorldGround" else "WorldProp"
-		p.Parent = lod
-		stats.collision += 1
+		local cf = anchor * CFrame.new(v3(c.position)) * CFrame.fromOrientation(math.rad(o[1]), math.rad(o[2]), math.rad(o[3]))
+		collisionPart(lod, stats, "Col_" .. c.name, string.lower(c.shape or "block"), v3(c.size), cf, if c.walkable then "WorldGround" else "WorldProp", false)
 	end
 	lod.WorldPivot = anchor
 	stats.parts = #lod:GetChildren()
 	tag(lod, "Landmark", { IslandId = islandId, LandmarkId = a.landmark, PartCount = stats.parts })
-
 	local far = newModel("LandmarkFar", isl, Enum.ModelStreamingMode.Persistent)
 	if a.far and a.far.kit then
 		if adoptParts(a.far.kit, pal, anchor, far) then
@@ -925,101 +894,39 @@ function BuildStages.buildLandmark(islandId: string, force: boolean?): (Model?, 
 	return lod, stats
 end
 
--- ---------------------------------------------------------------- island shell
-
--- Islands.<Island>.Shell from layouts/<Island>/_island.json pieces (island-local, origin = NW corner at the
--- island origin y): role "underside" pieces go to Shell.Underside (Persistent: islands always show as silhouettes);
--- everything else (massif, rim) to one Atomic Model per 128-stud cell. Massif collision is merged into
--- Shell.Collision (WorldGround); the underside never collides.
-function BuildStages.buildShell(islandId: string, force: boolean?): (Model?, any)
-	local s = S()
-	local isf = s.islandFiles[islandId]
-	local stats = { island = islandId, pieces = 0, chunks = 0, underside = 0, collision = 0, placeholders = 0, warnings = {} }
-	if not (isf and isf.pieces and #isf.pieces > 0) then
-		table.insert(stats.warnings, "no _island.json pieces for " .. islandId .. " (nothing to build)")
+-- Islands.<Island>.FarLod: the island's coarse top-surface mesh (build.py farlod <Island>, KitId FarLod_<Island>,
+-- authored in island-local studs), Persistent so the whole island shows from the hub. The client shows it only
+-- while the island's stages are streamed out (README "Island far LOD": World systems, like the landmark swap).
+function BuildStages.buildFarLod(islandId: string, force: boolean?): (Model?, any)
+	local kitId = "FarLod_" .. islandId
+	local stats = { farLod = kitId, parts = 0, placeholder = false, warnings = {} }
+	if not asset(kitId) then
+		table.insert(stats.warnings, kitId .. " not in the manifest (python3 tools/voxel/build.py farlod " .. islandId .. ")")
 		return nil, stats
 	end
-	ensureCollisionGroups(stats)
 	local isl = islandModel(islandId)
-	if not replaceable(isl, "Shell", force) then
+	if not replaceable(isl, "FarLod", force) then
 		return nil, stats
 	end
-	local pal = paletteKey(isf.palette)
-	if not pal then
-		local first = (s.layouts[islandId] or {})[islandId .. "_01"]
-		pal = paletteKey(first and first.palette)
-	end
-	local origin = CFrame.new(originOf(islandId))
-	local shell = newModel("Shell", isl)
-	shell.WorldPivot = origin
-	local under = newModel("Underside", shell, Enum.ModelStreamingMode.Persistent)
-	under.WorldPivot = origin
-	local col = Instance.new("Folder")
-	col.Name = "Collision"
-	col.Parent = shell
-	local chunks: { [string]: Model } = {}
-	local boxes: { Box } = {}
-	for i, pc in isf.pieces do
-		local cf = origin * CFrame.new(v3(pc.p)) * CFrame.Angles(0, math.rad(pc.yaw or 0), 0)
-		local parent: Model
-		if pc.role == "underside" then
-			parent = under
-			stats.underside += 1
-		else
-			local cx, cz = math.floor(pc.p[1] / CELL), math.floor(pc.p[3] / CELL)
-			local key = string.format("Chunk_%d_%d", cx, cz)
-			if not chunks[key] then
-				chunks[key] = newModel(key, shell, Enum.ModelStreamingMode.Atomic)
-				chunks[key].WorldPivot = origin * CFrame.new(cx * CELL + CELL / 2, 0, cz * CELL + CELL / 2)
-				stats.chunks += 1
-			end
-			parent = chunks[key]
-			if pc.solid ~= false then
-				for _, b in s.kitLoader.collisionBoxes(s.manifest, pc.kit, cf) do
-					if axisAligned(b.cframe) then
-						local half = b.cframe:VectorToWorldSpace(b.size / 2)
-						half = Vector3.new(math.abs(half.X), math.abs(half.Y), math.abs(half.Z))
-						table.insert(boxes, { lo = b.cframe.Position - half, hi = b.cframe.Position + half, walkable = true })
-					end
-				end
-			end
-		end
-		local m = spawnPiece(pc.kit, pal, cf, parent, pc.est, "border")
-		if pc.role then
-			m:SetAttribute("Role", pc.role)
-		end
-		if m:GetAttribute("Placeholder") then
-			stats.placeholders += 1
-		end
-		stats.pieces += 1
-		if i % YIELD_EVERY == 0 then
-			task.wait()
+	local anchor = CFrame.new(originOf(islandId))
+	local m = newModel("FarLod", isl, Enum.ModelStreamingMode.Persistent)
+	stats.placeholder = adoptParts(kitId, nil, anchor, m)
+	for _, c in m:GetChildren() do
+		if c:IsA("BasePart") then
+			c.CastShadow = false
+			stats.parts += 1
 		end
 	end
-	for _, b in mergeAxis(mergeAxis(boxes, "X"), "Z") do
-		local c = Instance.new("Part")
-		c.Name = "Massif"
-		c.Anchored = true
-		c.Size = b.hi - b.lo
-		c.CFrame = CFrame.new((b.lo + b.hi) / 2)
-		c.Transparency = 1
-		c.CanCollide = true
-		c.CanQuery = true
-		c.CanTouch = false
-		c.CastShadow = false
-		c.CollisionGroup = "WorldGround"
-		c.Parent = col
-		stats.collision += 1
-	end
-	return shell, stats
+	m.WorldPivot = anchor
+	tag(m, "IslandFarLod", { IslandId = islandId })
+	return m, stats
 end
-
--- ---------------------------------------------------------------- islands, swaps, streaming
 
 function BuildStages.buildIsland(islandId: string): { any }
 	local all = {}
+	local d = S().islandData[islandId]
 	local ids = {}
-	for id in S().layouts[islandId] or {} do
+	for id in if d then d.stages else {} do
 		table.insert(ids, id)
 	end
 	table.sort(ids)
@@ -1028,18 +935,20 @@ function BuildStages.buildIsland(islandId: string): { any }
 		table.insert(all, st)
 		task.wait()
 	end
-	local _, shst = BuildStages.buildShell(islandId)
-	table.insert(all, shst)
-	local _, lst = BuildStages.buildLandmark(islandId)
-	if lst then
-		table.insert(all, lst)
+	local _, sh = BuildStages.buildShell(islandId)
+	table.insert(all, sh)
+	local _, lm = BuildStages.buildLandmark(islandId)
+	if lm then
+		table.insert(all, lm)
 	end
+	local _, fl = BuildStages.buildFarLod(islandId)
+	table.insert(all, fl)
 	return all
 end
 
 function BuildStages.buildAll(): { any }
 	local all = {}
-	for islandId in S().layouts do
+	for islandId in S().islandData do
 		for _, st in BuildStages.buildIsland(islandId) do
 			table.insert(all, st)
 		end
@@ -1053,7 +962,7 @@ function BuildStages.clearIsland(islandId: string)
 	if not isl then
 		return
 	end
-	for _, name in { W().Folders.Stages, "Shell", "Landmark", "LandmarkFar" } do
+	for _, name in { W().Folders.Stages, "Shell", "Landmark", "LandmarkFar", "FarLod" } do
 		local c = isl:FindFirstChild(name)
 		if c and c:GetAttribute("BuiltBy") == BUILT_BY then
 			c:Destroy()
@@ -1065,34 +974,36 @@ function BuildStages.clearIsland(islandId: string)
 end
 
 -- Replace every KitPlaceholder box whose piece now has meshes in the manifest (after an upload batch and a Rojo
--- sync). Stage pieces are swapped in place; landmarks are rebuilt whole. Returns the number swapped.
+-- sync). Stage and shell pieces are swapped in place; landmarks and far LODs are rebuilt whole.
 function BuildStages.swapPlaceholders(): number
 	local s = S()
 	local n = 0
-	local landmarks: { [string]: boolean } = {}
+	local rebuild: { [string]: { [string]: boolean } } = {}
 	for i, m in CollectionService:GetTagged("KitPlaceholder") do
 		if m:IsA("Model") and m:IsDescendantOf(workspace) then
 			local kitId = m:GetAttribute("KitId")
-			local a = s.manifest and s.kitLoader.asset(s.manifest, kitId)
+			local a = asset(kitId)
 			if a and a.parts[1] and a.parts[1].meshId then
 				local new = s.kitLoader.spawn(s.manifest, kitId, m:GetAttribute("Palette"), m.WorldPivot, m.Parent, { placeholder = true, collision = false })
 				new:SetAttribute("Role", m:GetAttribute("Role"))
 				m:Destroy()
 				n += 1
 			end
-		elseif m:IsA("BasePart") then -- landmark part
-			local lm = m.Parent
-			local isl = lm and lm.Parent
-			if isl and (lm.Name == "Landmark" or lm.Name == "LandmarkFar") then
-				landmarks[isl.Name] = true
-			end
+		elseif m:IsA("BasePart") and m.Parent and m.Parent.Parent then
+			local owner = m.Parent :: Instance
+			rebuild[owner.Name] = rebuild[owner.Name] or {}
+			rebuild[owner.Name][(owner.Parent :: Instance).Name] = true
 		end
 		if i % YIELD_EVERY == 0 then
 			task.wait()
 		end
 	end
-	for islandId in landmarks do
+	for islandId in (rebuild.Landmark or {}) do
 		BuildStages.buildLandmark(islandId)
+		n += 1
+	end
+	for islandId in (rebuild.FarLod or {}) do
+		BuildStages.buildFarLod(islandId)
 		n += 1
 	end
 	return n
@@ -1101,7 +1012,7 @@ end
 -- world_spec 3.4 Workspace streaming. Returns the previous values so a test can restore them.
 function BuildStages.setStreaming(): { [string]: any }
 	local st = W().Streaming
-	local prev = {
+	local prev: { [string]: any } = {
 		StreamingEnabled = workspace.StreamingEnabled,
 		StreamingMinRadius = workspace.StreamingMinRadius,
 		StreamingTargetRadius = workspace.StreamingTargetRadius,

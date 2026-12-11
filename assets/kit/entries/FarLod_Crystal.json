@@ -1,0 +1,96 @@
+{
+ "name": "FarLod_Crystal",
+ "kitId": "FarLod_Crystal",
+ "def": "tools/voxel/voxkit/farlod.py",
+ "variant": null,
+ "group": "farlod",
+ "category": "farlod",
+ "example": false,
+ "tier": "T",
+ "texture": "unique",
+ "textureReason": "baked island map",
+ "tags": [
+  "farlod"
+ ],
+ "solid": false,
+ "island": "Crystal",
+ "palettes": [
+  "crystal_a"
+ ],
+ "voxelSize": 1.0,
+ "voxels": [
+  640,
+  220,
+  656
+ ],
+ "span": 656,
+ "footprintStuds": [
+  640.0,
+  220.0,
+  656.0
+ ],
+ "meshSizeStuds": [
+  640.0,
+  220.0,
+  656.0
+ ],
+ "pivotOffset": [
+  -320.0,
+  -86.0,
+  -328.0
+ ],
+ "groundY": null,
+ "closedSides": [],
+ "tris": 3498,
+ "budget": 6000,
+ "overBudget": false,
+ "voxelCount": 0,
+ "roles": [],
+ "atlas": {
+  "width": 192,
+  "height": 96,
+  "texelsPerVoxel": 0,
+  "cellStuds": 16
+ },
+ "parts": [
+  {
+   "name": "FarLod_Crystal",
+   "material": "SmoothPlastic",
+   "textured": true,
+   "tris": 3498,
+   "transparency": 0,
+   "role": null,
+   "size": [
+    640.0,
+    220.0,
+    656.0
+   ],
+   "centre": [
+    320.0,
+    86.0,
+    328.0
+   ],
+   "colour": null
+  }
+ ],
+ "collision": [],
+ "collisionMode": "none",
+ "collisionLimit": 0,
+ "spec": {
+  "cellStuds": 16,
+  "pxStuds": 1.0,
+  "heightStep": 2.0,
+  "skirt": 24.0,
+  "targetTris": 6000
+ },
+ "sockets": null,
+ "files": {
+  "glb": "assets/kit/meshes/FarLod_Crystal.glb",
+  "texture:crystal_a": "assets/kit/textures/FarLod_Crystal__crystal_a.png"
+ },
+ "glbHash": "edc0b1df65f2df3f",
+ "geometryHash": "bda59ed971bd5d51",
+ "textureHash": {
+  "crystal_a": "b22db5a56ed233e3"
+ }
+}

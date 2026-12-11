@@ -2,10 +2,12 @@
 """Validate a stage layout JSON (world_spec 2.2, 2.7, 3.1, 3.4, 7.3). Exit code 1 on any failure.
 
   python3 tools/voxel/validate_layout.py assets/world/layouts/Meadow/Meadow_07.json [more.json ...]
+  python3 tools/voxel/validate_layout.py --fix-corners <layout.json ...>   # rewrites path-corner yaws in place
 
 Checks: X/Z snap 1 stud (0.5 for F-tier pieces) and Y snap 0.5; yaw in {0, 90, 180, 270} and no pitch or roll;
 at least 60% of the pad walkable within 1 stud of floorY; an 8-stud path corridor from the entry gate to the exit
-gate with no solid piece in it and a length at most 1.6 x the straight distance; a set-piece of 24 studs or more
+gate with no solid piece in it, every T_Path_Corner turned so both arms join (the mesh opens north and east at
+yaw 0), and a length at most 1.6 x the straight distance; a set-piece of 24 studs or more
 inside the entry gate's 60-degree view cone with a clear sightline from 5 studs up; a vista opening of 32 studs or
 more on the rim with nothing taller than 3 studs; 12 studs clear of solid props round the gates and waypoint; open
 floor (at most 20% of the walkable pad more than 12 studs from a prop 2 studs or taller); per-stage budgets
@@ -73,7 +75,9 @@ class Piece:
             self.parts = [{"name": self.kid, "material": "SmoothPlastic", "transparency": 0}]
             self.col = [{"c": [0, h / 2, 0], "s": [w, h, d]}] if pc.get("solid") else []
             self.ground_y = h if self.cls == "ground" else None
-        self.solid = bool(pc.get("solid"))
+        # blocks the player: its own boxes, or a collider in the layout's collision list (colliderInLayout)
+        self.solid = bool(pc.get("solid")) or bool(pc.get("colliderInLayout"))
+        self.takes_boxes = bool(pc.get("boxes", pc.get("solid")))  # takes its manifest boxes in BuildStages
 
     def boxes(self):
         """World-space AABBs (min, max) of the collision boxes (or the footprint box if none)."""
@@ -92,13 +96,45 @@ class Piece:
         return self.p[[0, 2]] - s[[0, 2]] / 2, self.p[[0, 2]] + s[[0, 2]] / 2
 
 
+CORNER_YAW = {frozenset({(0, -1), (1, 0)}): 0, frozenset({(-1, 0), (0, -1)}): 90,
+               frozenset({(0, 1), (-1, 0)}): 180, frozenset({(1, 0), (0, 1)}): 270}  # same as layoutgen
+
+
+def corner_problems(L: dict) -> list[tuple[int, int | None]]:
+    """(piece index, the yaw that would join it) for every T_Path_Corner whose two arms (the mesh's north and east
+    at yaw 0) do not both meet a path piece, a gate or the cell edge. The suggested yaw is None when no two
+    neighbours are found."""
+    pieces = L["pieces"]
+    paths = [np.array([p["p"][0], p["p"][2]]) for p in pieces if p["kit"].startswith("T_Path")]
+    f = L.get("functional") or {}
+    gates = [np.array([g["p"][0], g["p"][2]]) for g in (f.get("gateIn"), f.get("gateOut")) if g]
+
+    def joins(c, d):
+        tgt = c + 16 * np.array(d, float)
+        return (any(np.linalg.norm(q - tgt) < 6 for q in paths) or any(np.linalg.norm(g - (c + 8 * np.array(d))) < 12
+                                                                         for g in gates) or np.abs(tgt).max() > 66)
+    out = []
+    for i, p in enumerate(pieces):
+        if not (p["kit"].startswith("T_Path") and "Corner" in p["kit"]):
+            continue
+        c = np.array([p["p"][0], p["p"][2]], float)
+        R = rot(p.get("yaw", 0))
+        arms = [tuple(np.round((R @ np.array([d[0], 0, d[1]], float))[[0, 2]]).astype(int)) for d in ((0, -1), (1, 0))]
+        if all(joins(c, a) for a in arms):
+            continue
+        dirs = [d for d in ((0, -1), (1, 0), (0, 1), (-1, 0)) if joins(c, d)]
+        fix = next((CORNER_YAW[frozenset({a, b})] for a in dirs for b in dirs if frozenset({a, b}) in CORNER_YAW), None)
+        out.append((i, fix))
+    return out
+
+
 def merged_collision(pcs) -> tuple[int, int]:
     """(collision Parts after BuildStages merges face-sharing boxes, boxes before). Same rule as BuildStages: a piece
     placed solid gets its boxes when the kit marks it solid or walkable; boxes that share a face exactly and agree on
     walkable merge along X, then along Z."""
     boxes = []
     for p in pcs:
-        if not p.solid:
+        if not p.takes_boxes:
             continue
         walk = bool(p.meta and "walkable" in p.meta.get("tags", []))
         if p.meta and not (p.meta.get("solid") or walk):
@@ -194,7 +230,8 @@ def validate(path: str) -> list[tuple[str, bool, str]]:
     for p in paths:
         corner = "Corner" in p.kid
         R = rot(p.yaw)
-        local = [((-4, -8), (4, 8))] if not corner else [((-4, -4), (4, 8)), ((-4, -4), (8, 4))]
+        # straight: along Z; corner: the mesh's north (-Z) and east (+X) arms at yaw 0
+        local = [((-4, -8), (4, 8))] if not corner else [((-4, -8), (4, 4)), ((-4, -4), (8, 4))]
         for (x0, z0), (x1, z1) in local:
             cs = np.array([[x0, 0, z0], [x1, 0, z1]]) @ R.T + p.p
             strips.append((np.minimum(cs[0], cs[1])[[0, 2]], np.maximum(cs[0], cs[1])[[0, 2]]))
@@ -209,6 +246,10 @@ def validate(path: str) -> list[tuple[str, bool, str]]:
                 if np.all(lo[[0, 2]] < shi - 0.01) and np.all(hi[[0, 2]] > slo + 0.01):
                     blockers.append(p.kid)
                     break
+    bad_corners = corner_problems(L)
+    check("path-corners", not bad_corners, f"{len(bad_corners)} T_Path_Corner arms do not join the path "
+          "(the mesh opens north and east at yaw 0; validate_layout.py --fix-corners)" if bad_corners
+          else "every corner joins its path")
     check("path-clear", strips and not blockers, f"{len(paths)} path pieces; blocked by {sorted(set(blockers))[:5]}"
           if blockers else f"{len(paths)} path pieces, corridor clear" if strips else "no path pieces")
     if gin is not None and gout is not None and paths:
@@ -277,14 +318,14 @@ def validate(path: str) -> list[tuple[str, bool, str]]:
     parts = sum(len(p.parts) for p in budget_pcs)
     uniq = len({(p.kid, q["name"]) for p in budget_pcs for q in p.parts})
     col, col_raw = merged_collision(budget_pcs)
-    slabs = len(L["collisionSlabs"])
+    slabs = len(L["collision"]) + len((L.get("functional") or {}).get("fallBarriers") or [])
     col += slabs
     neon = sum(1 for p in budget_pcs for q in p.parts if q.get("material") == "Neon")
     trans = sum(1 for p in budget_pcs for q in p.parts if q.get("transparency", 0) > 0)
     for k, v in (("tris", tris), ("meshParts", parts), ("uniqueMeshes", uniq), ("collision", col), ("neon", neon),
                  ("transparent", trans)):
         check(f"budget-{k}", v <= LIMITS[k], f"{v} / {LIMITS[k]}"
-              + (f" ({slabs} slabs + {col - slabs} piece boxes merged from {col_raw}, as BuildStages builds them)"
+              + (f" ({slabs} layout colliders + {col - slabs} piece boxes merged from {col_raw}, as BuildStages builds them)"
                  if k == "collision" else ""))
     if L["landmarkPieces"]:
         res.append(("note", True, f"{len(L['landmarkPieces'])} landmark-assembly pieces left to the island Landmark "
@@ -296,9 +337,33 @@ def validate(path: str) -> list[tuple[str, bool, str]]:
     return res
 
 
+def fix_corners(path: str, out: str) -> int:
+    """Rewrite the yaw of every path corner whose arms do not join (layout owners run this on their own files)."""
+    raw = json.load(open(path))
+    norm = layoutfmt.normalise(raw, path)
+    probs = corner_problems(norm)
+    # normalised pieces keep the raw order minus landmark pieces; match by kit and position
+    n = 0
+    for i, fix in probs:
+        pc = norm["pieces"][i]
+        for q in raw["pieces"]:
+            if q["kit"] == pc["kit"] and q["p"] == pc["p"] and fix is not None and q.get("yaw", 0) != fix:
+                q["yaw"] = fix
+                n += 1
+                break
+    with open(out, "w") as f:
+        json.dump(raw, f, indent=2)
+        f.write("\n")
+    return n
+
+
 def main():
     if len(sys.argv) < 2:
         sys.exit(__doc__)
+    if sys.argv[1] == "--fix-corners":
+        for path in sys.argv[2:]:
+            print(f"{path}: {fix_corners(path, path)} corner yaws fixed")
+        return
     bad = 0
     for path in sys.argv[1:]:
         res = validate(path)

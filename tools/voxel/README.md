@@ -149,8 +149,11 @@ Uploads go through the Studio MCP tool `open_cloud_invoke`, only for files insid
 ## Into Studio
 
 Rojo (`default.project.json`) maps `ServerStorage.Kit`: `KitLoader` (`tools/voxel/studio/KitLoader.luau`),
-`BuildStages` (`tools/studio/BuildStages.luau`), `Manifest` (`assets/kit/Manifest.luau`) and `Assemblies`
-(`assets/kit/assemblies/*.json`). Layouts arrive as `ServerStorage.WorldArt.layouts.<Island>.<StageId>`.
+`BuildStages` (`tools/studio/BuildStages.luau`), `Manifest` (`assets/kit/Manifest.luau`), `Assemblies`
+(`assets/kit/assemblies/*.json`) and `Layouts` (`assets/kit/Layouts/<Island>.luau`: every layout of an island,
+normalised by `voxkit/layoutfmt.py`, pieces packed as numbers and unpacked by the module). `build.py` writes the
+layout modules with the manifest (`--manifest-only` refreshes both), so a layout edit reaches Studio after that run
+and a Rojo sync; BuildStages never reads the raw JSON.
 `Manifest.luau` is the compact form of `manifest.json` that `build.py` writes next to it (about 340 KB instead of
 1.3 MB): ids, sizes, pivots, sockets, collision, materials and tags, with flat-part colours in one
 `colours[palette][role]` table. Short forms: a part with no `name` is named after the KitId, no `material` means
@@ -171,56 +174,104 @@ SmoothPlastic, `variants` holds only the primary palette, `collision` is a flat 
 - `model.WorldPivot = anchor`, so `PivotTo` snaps the footprint's bottom centre.
 
 `BuildStages` (Edit mode command tool; header comment lists the calls): `buildStage(id)` rebuilds one stage,
-`buildIsland(island)` every layout plus Shell and Landmark, `buildLandmark`, `buildShell`, `buildAll`,
-`swapPlaceholders()` after an upload batch, `clearStage`/`clearIsland` (only what it built, attribute
+`buildIsland(island)` every stage plus Shell, Landmark and FarLod, `buildShell`, `buildLandmark`, `buildFarLod`,
+`buildAll`, `swapPlaceholders()` after an upload batch, `clearStage`/`clearIsland` (only what it built, attribute
 `BuiltBy = "BuildStages"`), `setStreaming()`. Output follows `src/Shared/Contracts/World.luau`:
-`Islands.<Island>.Stages.<StageId>` (attributes StageId, Order, IslandId, Palette) with `Art` (quadrant Models NW,
-NE, SW, SE, Atomic), `Collision` (merged piece boxes plus the layout's slabs; WorldGround or WorldProp) and
-`Functional` (Persistent: StageZone, SpawnZone, Waypoint, Gate with Barrier and Sign + SurfaceGui, Chest and
-EggAltar with a ProximityPrompt, Stands, BouncePad, GliderPad, AlphaSpot, FlockNest); `Islands.<Island>.Shell`,
-`Landmark` (Atomic) and `LandmarkFar` (Persistent). It yields every 20 pieces and prints per-stage budget counts.
+- `Islands.<Island>.Stages.<StageId>` (attributes StageId, Order, IslandId, Palette): `Art` (quadrant Models NW,
+  NE, SW, SE, Atomic; a piece outside the cell goes to the quadrant on its side), `Collision` (merged manifest boxes
+  of pieces with `boxes`, the layout's `collision` list, fall barriers) and `Functional` (Persistent: StageZone,
+  SpawnZone, Waypoint, Gate with the arch, Barrier and Sign + SurfaceGui, Chest and EggAltar (EggId) with a
+  ProximityPrompt, Stands (UpgradeId, Slot), BouncePad (LaunchVelocity), GliderPad (To), AlphaSpot (Radius),
+  FlockNest, Summit (Badge; no World tag yet)).
+- `Islands.<Island>.Shell`: `Underside` (Persistent; every shell piece in its own palette, no collision), one Atomic
+  `Massif_<col>_<row>` per cell for massif pieces (merged WorldGround collision), and the island's chunks, each built
+  like a stage without a StageZone.
+- `Islands.<Island>.Landmark` (Atomic) and `LandmarkFar` (Persistent) from the landmark assembly.
+- `Islands.<Island>.FarLod` (Persistent, tag IslandFarLod, attribute IslandId): see "Island far LOD".
+It yields every 20 pieces and returns per-stage budget counts.
+
+### Island far LOD
+
+From the hub most of an island is beyond StreamingTargetRadius (448), so only Persistent models show: the shell
+underside, LandmarkFar, and the far LOD. `python3 tools/voxel/build.py farlod <Island> [--tris 6000]` (no island:
+all) rasterises the island's stages, massif and chunks straight down, averages the height and colour into square
+cells (4 studs, doubling to 8, 16, 32 until the mesh is within the triangle target), merges equal heights into top
+quads, closes every drop with a skirt (24 studs at the edges), and bakes one texture (top colours, plus a shaded copy
+for the walls). It writes the kit entry `FarLod_<Island>` (island-local, anchor = the island origin, unique texture
+in the island's first palette), so the manifest, `upload.py` (a `--layouts` batch includes it) and KitLoader treat it
+like any piece. Re-run it after layout changes. Today: Candy 5,668 tris, Crystal 3,498, Meadow 4,482, Storm 3,960, all
+at 16-stud cells.
+
+Client swap (World systems, `src/Client/World`; the same shape as the landmark far swap): for each island, show
+`FarLod` (`LocalTransparencyModifier = 0` on its parts) while the camera is farther than about 400 studs from the
+island's bounds (`Config.Islands[id].bounds`), and hide it (`= 1`) inside that, where the island's own stages stream
+in. Use a few studs of hysteresis and check about twice a second. Never change `Transparency`: the server copy stays
+untouched. Inside the radius, stages beyond it on the same island are simply not drawn, as now.
 
 ## Layouts
 
 `_stages.json` per island (layout builders; `layoutgen.py --example` prints one): island, massif cells, theme pools
 (XL, L, M, S, ground, edge, path, cliff, stairs, parapet, gate, waypoint, chest, outpost, setPiece) and per stage:
 `cell`, `floorY`, `palette` (`meadow_a` style), `prev`/`next` (or `entryEdge`/`exitEdge`), `setPiece`, `outpost`.
-`layoutgen.py` writes the layout JSON below: 8 x 8 ground tiles with up to 2 terraces, rim parapets, cliffs toward
-higher neighbours, stairs in the gate passages, a path on the half-tile node grid from gate to gate, the set-piece in
+`layoutgen.py` writes the layout JSON below: 8 x 8 ground tiles with up to 2 terraces, an island rim on outer edges
+(edge tiles dropping outward, parapets and `fallBarriers`), walls toward higher neighbours stacked from the
+neighbour's floor down (H8 to H48, so the top is flush: a 5-stud rise is one H8 at y -3), path corners turned for
+the mesh (it opens north and east at yaw 0), stairs in the gate passages, a path on the half-tile node grid from gate to gate, the set-piece in
 the entry cone (warns if it cannot fit), vista opening, chest, waypoint, outpost, Poisson scatter by class with a
 running 40k triangle budget and an open-floor fill pass. KitIds that are not built yet get an `est` size and show
 magenta in previews. Then hand pass, `validate_layout.py`, `preview.py --stage`.
 
-### Layout format (official)
+### Layout format (the single reference)
 
-`assets/world/layouts/<Island>/<StageId>.json`, read by `validate_layout.py`, `preview.py` and BuildStages through
-one normaliser (`voxkit/layoutfmt.py`, mirrored in BuildStages). Stage-local studs: origin at the cell centre at
-`floorY`, -Z north, +Y up; every `p` is a bottom centre; `yaw` in degrees, 0/90/180/270.
+Every island's layouts go through one normaliser, `voxkit/layoutfmt.py` (`normalise`, `normalise_island`,
+`load_island`), used by `validate_layout.py`, `preview.py`, `build.py farlod` and the Studio layout modules that
+BuildStages reads. The table lists what a layout may say; "becomes" is the normalised form. Layout builders can keep
+the spelling they used in v1: the aliases are accepted, but new files should use the normalised names.
+
+Stage files `assets/world/layouts/<Island>/<StageId>.json`. Stage-local studs: origin at the cell centre at
+`floorY` (or the island's `stageOrigins` entry), -Z north, +Y up; every `p` is a bottom centre; `yaw` in degrees
+(0, 90, 180, 270), applied as `CFrame.Angles(0, rad(yaw), 0)`.
 
 | Key | Meaning |
 | --- | --- |
-| `stageId`, `palette`, `cell` [col, row], `floorY`, `generator`, `notes` | as world_spec 7.3 (`palette` as in Config, e.g. `Candy_Ab`) |
-| `pieces[]` | `{kit, p, yaw, solid, class}` plus optional `role`, `est` [w, h, d], `terrace`, `rim`, `inlay`, `water`, `fringe`, `landmarkAssembly` |
-| `pieces[].solid` | false: no collision from this piece (ground, border and path tiles that rely on slabs) |
-| `pieces[].role` | `gateIn`, `waypoint`, `chest`, `eggAltar`, `stand`, `bouncePad`, `gliderPad`, `gliderLanding`, `flockNest`, `setPiece`, `outpost`; functional roles are adopted by their functional model |
-| `pieces[].landmarkAssembly` | true (or role `landmarkAssembly`, or a kit of the island's landmark assembly): preview and validation only; BuildStages skips it, the island Landmark holds it |
-| `collisionSlabs[]` | top level, or `functional.collisionSlabs` (accepted for now). `{c, s}` (c = box centre) or `{tag, p, size}` (p = bottom centre). Built as invisible anchored Parts in Collision, WorldGround, or WorldProp when `tag` contains "prop" |
-| `functional.gateIn` / `gateOut` | `{p, yaw}`; the stage builds its gateIn (the next stage builds gateOut) |
+| `stageId`, `name`, `palette`, `cell` [col, row], `floorY`, `generator`, `notes` | as world_spec 7.3 (`palette` as in Config, e.g. `Meadow_Ab`) |
+| `pieces[]` | `{kit, p, yaw, solid, class}` plus optional `role`, `est` [w, h, d], `palette`, `colliderInLayout`, `skipBuild`, `landmarkAssembly`, `assembly`, and free flags (`terrace`, `rim`, `bluff`, `inlay`, `water`, `fringe`, `note`) |
+| `pieces[].solid` | false: the piece takes no manifest collision boxes. Normalised `boxes` = solid and not `colliderInLayout` |
+| `pieces[].colliderInLayout` | its collider is in the stage `collision` list: no manifest boxes, but it still counts as an obstacle for the validator |
+| `pieces[].skipBuild`, `landmarkAssembly`, `assembly`, role `landmarkAssembly`, or a kit of the island's landmark assembly | preview and validation only: becomes `landmarkPieces`; BuildStages never spawns it (the island Landmark holds it) |
+| `pieces[].role` | `gateIn`, `gateSign`, `waypoint`, `chest`, `eggAltar`, `stand`, `bouncePad`, `gliderPad`, `gliderLanding`, `flockNest`, `setPiece`, `outpost`, `stairs`; functional roles are adopted into their functional model |
+| pieces outside the cell | allowed (bluffs, rim falls, clouds, floating rocks): built into the quadrant on their side |
+| `pieces[].class` | `ground`, `path`, `border`, `detail`, `XL`, `L`, `M`, `S`, `gate`, `func`: `border` and `detail` are non-walkable art; class colours the placeholder boxes |
+| `collision[]` | stage-local colliders `{c, s, shape: box, wedge or cylinder, yaw?, group, note?}`, c = centre. `group` is a World.CollisionGroups name. A wedge is a WedgePart in its default orientation (high side toward local +Z), then `yaw` |
+| `collisionSlabs[]` (or `functional.collisionSlabs`) | becomes `collision`: `{c, s}` or `{tag, p, size}` (p = bottom centre); `tag` containing "prop" means WorldProp, anything else WorldGround |
+| `functional.gateIn`, `gateOut` | `{p, yaw}`; a stage builds its own gateIn (Gate with arch, Barrier, Sign) |
+| `functional.gateSign` | `{p, yaw, kit?}`: where the stage sign stands (front faces the approach); a role `gateSign` piece wins; without either the sign goes beside the arch |
 | `functional.waypoint` | [x, y, z]; the Waypoint Part sits on the role `waypoint` pad's top |
-| `functional.spawnZones[]` | `{p, size}` |
-| `functional.chest`, `eggAltar` | `{p, yaw}` or null; the role piece at that spot is the art, else the default kit |
-| `functional.stands[]` | `{p, yaw, kit?, upgradeId?}`; adopts the role `stand` piece within 1.5 studs |
-| `functional.bouncePads[]` | `{p, yaw?, launch [x, y, z]}` -> BouncePad Part with LaunchVelocity; role `bouncePad` pieces without an entry get launch (0, 70, 0) |
-| `functional.gliderPad` (or `glider`) | `{p, yaw?}` -> GliderPad Part; a role `gliderPad` piece alone also makes one |
-| `functional.alphaSpot` (or `alpha`) | `{p, ring?}` -> AlphaSpot Part (tag AlphaSpot, attributes StageId, Ring) |
-| `functional.flockNest` | `{p}` (or a role `flockNest` piece) -> FlockNest Part (tag FlockNest) |
-| `functional.outpost`, `vista`, `stageZone` | outpost and vista are layout hints; `stageZone {p, size}` overrides the default 112 x 60 x 112 zone |
+| `functional.spawnZones[]` | `{p, size, yaw?}` |
+| `functional.chest` | `{p, yaw}` (p.y may be above the floor); the role `chest` piece is the art, else O_PaintChest_A |
+| `functional.eggAltar` | `{p, yaw, eggId?, kit?}` -> EggAltar Model (tag EggAltar, attributes StageId, EggId) |
+| `functional.stands[]` | `{p, yaw, kit?, upgradeId?, slot?}`; adopts the role `stand` piece within 1.5 studs, else spawns `kit` or O_UpgradeStand_<slot> |
+| `functional.bouncePads[]` | `{p, yaw?, kit?, launch}`; `launchVelocity` becomes `launch`; role `bouncePad` pieces without an entry get (0, 70, 0) |
+| `functional.gliderPad` (alias `glider`) | `{p, yaw?, to?}` -> GliderPad Part (attribute To); a role `gliderPad` piece alone also makes one |
+| `functional.alphaSpot` (aliases `alpha`, `alphaSpawn`) | `{p, radius?}` (`ring` becomes `radius`) -> AlphaSpot Part |
+| `functional.flockNest` | `{p}` (or a role `flockNest` piece) -> FlockNest Part |
+| `functional.summit` | `{p, badge?}` -> Summit marker Part |
+| `functional.fallBarriers[]` | `{c, s, edge?}` invisible colliding walls on the outer rim (CanQuery false); layoutgen writes them |
+| `functional.bridgeLanding`, `vista`, `outpost`, `landmark`, `stageZone` | hints for layout tools; `stageZone {p, size}` overrides the default 112 x 60 x 112 zone |
 
-`_island.json` (island-local: origin at the island's NW corner at `Islands.<Island>.origin.y`): `palette` (else the
-island's `_01` palette), `stageOrigins` {StageId: [x, y, z]} (overrides cell maths when present), `landmark`,
-`pieces[] {kit, p, yaw, role}` with role `underside` (Persistent `Shell.Underside`) or anything else (`massif`,
-rim; Atomic `Shell.Chunk_<col>_<row>` per 128-stud cell, merged WorldGround collision). An `_island.json` with no
-`pieces` builds no Shell.
+Island file `assets/world/layouts/<Island>/_island.json`. Island-local studs: origin at the island's NW corner at
+`Config.Islands[id].origin.y`; a stage's position is `(col * 128 + 64, floorY, row * 128 + 64)` unless
+`stageOrigins` says otherwise.
+
+| Key | Meaning |
+| --- | --- |
+| `palette` | island palette (else the `_01` stage's) |
+| `stageOrigins` | `{StageId: [x, y, z]}` island-local stage origins |
+| `landmark` | `{assembly or kit, islandLocal or origin or p, yaw}`; with a `stage` key, `p` is stage-local and the assembly's own placement is used |
+| `pieces[]` | island-local `{kit, p, yaw, role, palette?}`: role `shell`, `underside`, `keel`, `skyCloud` or `cloud` becomes `shell`, anything else (`massif`, `massifCrown`) becomes `massif` |
+| `shell {origin, palette, pieces}` | becomes `shell` (pieces offset by `origin`, each keeps its own `palette`) |
+| `chunks[]` | `{id, origin, palette, pieces, collision}`: massif cells laid out like stages (chunk-local pieces and collision), built under Shell |
+| anything else (`massif`, `budgets`, `notes`, `schemaExtensions`) | descriptive only |
 
 ## Known limits
 

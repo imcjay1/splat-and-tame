@@ -45688,6 +45688,274 @@
       "sockets": null,
       "glb": "assets/kit/meshes/F_Fence_8_B.glb"
     },
+    "FarLod_Candy": {
+      "category": "farlod",
+      "group": "farlod",
+      "tier": "T",
+      "tags": [
+        "farlod"
+      ],
+      "solid": false,
+      "island": "Candy",
+      "texture": "unique",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": {
+        "candy_a": null
+      },
+      "variants": [
+        "candy_a"
+      ],
+      "voxelSize": 1.0,
+      "voxels": [
+        640,
+        192,
+        640
+      ],
+      "sizeStuds": [
+        640.0,
+        192.0,
+        640.0
+      ],
+      "footprintStuds": [
+        640.0,
+        192.0,
+        640.0
+      ],
+      "pivotOffset": [
+        -320.0,
+        -76.0,
+        -320.0
+      ],
+      "groundY": null,
+      "tris": 5668,
+      "parts": [
+        {
+          "name": "FarLod_Candy",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0,
+          "colour": null,
+          "size": [
+            640.0,
+            192.0,
+            640.0
+          ],
+          "centre": [
+            320.0,
+            76.0,
+            320.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/FarLod_Candy.glb"
+    },
+    "FarLod_Crystal": {
+      "category": "farlod",
+      "group": "farlod",
+      "tier": "T",
+      "tags": [
+        "farlod"
+      ],
+      "solid": false,
+      "island": "Crystal",
+      "texture": "unique",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": {
+        "crystal_a": null
+      },
+      "variants": [
+        "crystal_a"
+      ],
+      "voxelSize": 1.0,
+      "voxels": [
+        640,
+        220,
+        656
+      ],
+      "sizeStuds": [
+        640.0,
+        220.0,
+        656.0
+      ],
+      "footprintStuds": [
+        640.0,
+        220.0,
+        656.0
+      ],
+      "pivotOffset": [
+        -320.0,
+        -86.0,
+        -328.0
+      ],
+      "groundY": null,
+      "tris": 3498,
+      "parts": [
+        {
+          "name": "FarLod_Crystal",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0,
+          "colour": null,
+          "size": [
+            640.0,
+            220.0,
+            656.0
+          ],
+          "centre": [
+            320.0,
+            86.0,
+            328.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/FarLod_Crystal.glb"
+    },
+    "FarLod_Meadow": {
+      "category": "farlod",
+      "group": "farlod",
+      "tier": "T",
+      "tags": [
+        "farlod"
+      ],
+      "solid": false,
+      "island": "Meadow",
+      "texture": "unique",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": {
+        "meadow_a": null
+      },
+      "variants": [
+        "meadow_a"
+      ],
+      "voxelSize": 1.0,
+      "voxels": [
+        688,
+        224,
+        688
+      ],
+      "sizeStuds": [
+        688.0,
+        224.0,
+        688.0
+      ],
+      "footprintStuds": [
+        688.0,
+        224.0,
+        688.0
+      ],
+      "pivotOffset": [
+        -344.0,
+        -56.0,
+        -344.0
+      ],
+      "groundY": null,
+      "tris": 4482,
+      "parts": [
+        {
+          "name": "FarLod_Meadow",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0,
+          "colour": null,
+          "size": [
+            688.0,
+            224.0,
+            688.0
+          ],
+          "centre": [
+            344.0,
+            56.0,
+            344.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/FarLod_Meadow.glb"
+    },
+    "FarLod_Storm": {
+      "category": "farlod",
+      "group": "farlod",
+      "tier": "T",
+      "tags": [
+        "farlod"
+      ],
+      "solid": false,
+      "island": "Storm",
+      "texture": "unique",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": {
+        "storm_a": null
+      },
+      "variants": [
+        "storm_a"
+      ],
+      "voxelSize": 1.0,
+      "voxels": [
+        640,
+        180,
+        640
+      ],
+      "sizeStuds": [
+        640.0,
+        180.0,
+        640.0
+      ],
+      "footprintStuds": [
+        640.0,
+        180.0,
+        640.0
+      ],
+      "pivotOffset": [
+        -320.0,
+        -66.0,
+        -320.0
+      ],
+      "groundY": null,
+      "tris": 3960,
+      "parts": [
+        {
+          "name": "FarLod_Storm",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0,
+          "colour": null,
+          "size": [
+            640.0,
+            180.0,
+            640.0
+          ],
+          "centre": [
+            320.0,
+            66.0,
+            320.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/FarLod_Storm.glb"
+    },
     "G_GateArch_Candy": {
       "category": "gate",
       "group": "structures",

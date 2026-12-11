@@ -67,6 +67,7 @@ def layout_selection(paths) -> tuple[set[str], set[str], set[tuple[str, str]]]:
         else:
             files.append(p)
     kids, pals, islands, pairs = set(), set(), set(), set()
+    all_ents = kit.all_entries()
     for f in files:
         lay = json.load(open(f))
         island = str(lay.get("island") or lay.get("stageId", "")).split("_")[0]
@@ -80,6 +81,12 @@ def layout_selection(paths) -> tuple[set[str], set[str], set[tuple[str, str]]]:
             pals.add(pal)
             pairs |= {(k, pal) for k in placed}
         islands.add(island.lower())
+        if island:
+            far = f"FarLod_{island[0].upper()}{island[1:]}"  # build.py farlod: the island's far LOD and its texture
+            kids.add(far)
+            fe = all_ents.get(far)
+            if fe:
+                pairs |= {(far, p) for p in fe.get("palettes", [])}
     adir = os.path.join(kit.KIT, "assemblies")
     for f in sorted(os.listdir(adir)) if os.path.isdir(adir) else []:
         if f.startswith("L_") and f.endswith(".json"):

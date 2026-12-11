@@ -576,6 +576,19 @@ def ids_for(e: dict, up: dict) -> dict:
     return {"modelId": None, "parts": {}, "textures": {}, "stale": bool(rec or lm)}
 
 
+def write_layout_modules() -> list[str]:
+    """assets/kit/Layouts/<Island>.luau for every island folder under assets/world/layouts (ServerStorage.Kit.Layouts)."""
+    from . import layoutfmt
+    out_dir = os.path.join(KIT, "Layouts")
+    os.makedirs(out_dir, exist_ok=True)
+    done = []
+    for name in layoutfmt.islands():
+        isl, stages = layoutfmt.load_island(name)
+        luau.write_layouts(os.path.join(out_dir, f"{name}.luau"), isl, stages)
+        done.append(name)
+    return done
+
+
 def manifest() -> dict:
     """Merge every entry with uploaded_ids.json into assets/kit/manifest.json (what Studio reads)."""
     up = load_uploaded()
@@ -629,4 +642,5 @@ def manifest() -> dict:
             except KeyError:
                 pass
     luau.write(os.path.join(KIT, "Manifest.luau"), data, cols)
+    write_layout_modules()
     return data
