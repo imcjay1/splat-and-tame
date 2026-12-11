@@ -165,10 +165,11 @@ local function build()
 	end)
 	newEmitter("rain", function(e)
 		tex(e, AmbientAssets.amb_rain_streak)
-		e.Color = ColorSequence.new(hex(0x9CB6D0))
+		e.Color = ColorSequence.new(hex(AmbientModel.RAIN.colour))
+		e.LightEmission = AmbientModel.RAIN.lightEmission
 		e.Transparency = NumberSequence.new(AmbientModel.RAIN.transparency)
 		e.Size = NumberSequence.new(AmbientModel.RAIN.size)
-		e.Squash = NumberSequence.new(AmbientModel.RAIN.squash) -- positive: tall streak (negative would squash it flat)
+		e.Squash = NumberSequence.new(AmbientModel.RAIN.squash) -- negative: tall streak in Studio (positive drew flat hairlines)
 		e.Orientation = Enum.ParticleOrientation.VelocityParallel
 		e.Lifetime = NumberRange.new(0.55)
 		e.Speed = NumberRange.new(60, 70)
