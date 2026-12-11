@@ -817,21 +817,21 @@ def cloud_puffs(c: VoxelGrid, ctx, n: int, base_y: int = 0):
         cz = D / 2 + zsign[i] * float(rng.uniform(0.0, 0.14)) * D
         cy = base_y + ry * 0.5
         d2 = ((c.X + 0.5 - xs[i]) / r) ** 2 + ((c.Y + 0.5 - cy) / ry) ** 2 + ((c.Z + 0.5 - cz) / rzv) ** 2
-        c.fill((d2 <= 1.0) & (c.Y >= base_y), "trim")
+        c.fill((d2 <= 1.0) & (c.Y >= base_y), "snow")
 
 
 def build_cloud(g: VoxelGrid, ctx, n: int, side_bevel: bool, q: int = 2):
-    """K_Cloud: flat-bottomed row of stepped spheres on a 1-stud grid, warm shade underneath. Painted with `trim` so each
-    island's palette gives its own cloud (cream, grey-blue, ice) from the same mesh."""
+    """K_Cloud: flat-bottomed row of stepped spheres on a 1-stud grid, warm shade underneath. Painted with `snow` over a
+    `stone.light` underside, so each island palette tints the shadow (warm grey, slate) from the same mesh."""
     c = coarse_grid(g, q=q)
     cloud_puffs(c, ctx, n)
     upscale(c, g, q)
     bevel(g, c, closed=(), vertical=side_bevel, top=True, bottom=False, q=q, bw=q // 2)
     solid = g.solid
     ymin = 0
-    g.paint(solid & (g.Y < 3), "trim.shade")
-    g.speckle(solid & (g.Y >= 3), "trim.light", 0.08, seed=1)
-    g.patches(g.exposed_top() & g.is_("trim"), "trim.light", scale=8, threshold=0.6, seed=2)
+    g.paint(solid & (g.Y < 2), "stone.light")
+    g.paint(solid & (g.Y == 2) & (noise.hash3(g.X, g.Y, g.Z, g.seed + 3) < 0.5), "stone.light")
+    g.patches(g.exposed_top() & g.is_("snow"), "snow.light", scale=8, threshold=0.6, seed=2)
 
 
 def build_skyrock(g: VoxelGrid, ctx, R: float, Hs: int, hold: int = 3):
