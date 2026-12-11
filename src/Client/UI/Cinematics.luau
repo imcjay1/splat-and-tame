@@ -199,9 +199,8 @@ local function ensureGui()
 	ui.meta = row("Meta", 5, 22, 18)
 	ui.rows = { ui.name, ui.finish, ui.odds, ui.meta }
 
-	ui.skip = Ui.button({ Name = "Skip", text = Copy.buttons.skip, width = 150, height = 56, variant = "neutral", size = 22, AnchorPoint = Vector2.zero, ZIndex = 7 }, root)
-	ui.skip.Visible = false
-	do -- Skip lives in its own gui above SplatFx (40): under the vignette it rendered as a blank dark box
+	do -- Skip lives in its own gui above SplatFx (40): under the vignette it rendered as a blank dark box.
+		-- Built here directly (moving a built button lost its face), and always driven through its holder.
 		local sg = Ui.make("ScreenGui", {
 			Name = "SplatCinematicSkip", ResetOnSpawn = false, IgnoreGuiInset = true, DisplayOrder = 45,
 			ZIndexBehavior = Enum.ZIndexBehavior.Sibling, Enabled = false,
@@ -211,12 +210,9 @@ local function ensureGui()
 		ui.scale:GetPropertyChangedSignal("Scale"):Connect(function()
 			skipScale.Scale = ui.scale.Scale
 		end)
-		local holder = ui.skip.Parent
-		if holder and holder ~= root then
-			holder.Parent = skipRoot
-		else
-			ui.skip.Parent = skipRoot
-		end
+		ui.skip = Ui.button({ Name = "Skip", text = Copy.buttons.skip, width = 150, height = 56, variant = "neutral", size = 22, AnchorPoint = Vector2.zero, ZIndex = 7 }, skipRoot)
+		ui.skipHolder = ui.skip.Parent
+		ui.skipHolder.Visible = false
 		local g2: any = gui
 		sg.Enabled = g2.Enabled
 		g2:GetPropertyChangedSignal("Enabled"):Connect(function()
@@ -666,7 +662,7 @@ local function runOne(item: CinematicQueue.Item)
 		ui.cardHolder.Visible = false
 		ui.cardSpan = nil
 		ui.title.holder.Visible = false
-		ui.skip.Visible = false
+		ui.skipHolder.Visible = false
 		for _, b in ui.burst do
 			b.frame.Visible = false
 		end
@@ -706,7 +702,7 @@ local function runOne(item: CinematicQueue.Item)
 	end
 
 	local skipConn = ui.skip.Activated:Connect(function()
-		if not skipped and ui.skip.Visible then
+		if not skipped and ui.skipHolder.Visible then
 			skipped = true
 			skipClock = os.clock()
 		end
@@ -1044,7 +1040,7 @@ local function runOne(item: CinematicQueue.Item)
 
 		-- skip button: inside the letterbox bars and clear of the card's rect on every device size (QA 11 Dec issue 4).
 		-- It takes a corner; SkipPlace keeps the last corner while it stays clear so the button never jumps.
-		ui.skip.Visible = frame.skipAvailable and not skipped
+		ui.skipHolder.Visible = frame.skipAvailable and not skipped
 		local barFrac = FxScreen.barFraction(layers.letterbox)
 		local margin = Layout.margins(nil, scale)
 		local cardH = ui.cardHolder.AbsoluteSize.Y / scale / math.max(pose.scale, 0.01)
@@ -1052,14 +1048,14 @@ local function runOne(item: CinematicQueue.Item)
 		if cardH > 1 then
 			cardRect = { x = vw / 2 - cw / 2, y = centreY - cardH / 2, w = cw, h = cardH }
 		end
-		local skipSize = ui.skip.AbsoluteSize / scale
+		local skipSize = ui.skipHolder.AbsoluteSize / scale
 		local spot, rect = SkipPlace.pick(
 			{ w = vw, h = vh }, { w = math.max(skipSize.X, 150), h = math.max(skipSize.Y, 56) },
 			{ top = barFrac * vh + margin.top + 4, bottom = barFrac * vh + margin.bottom + 4, left = margin.left, right = margin.right },
 			cardRect, skipSpot
 		)
 		skipSpot = spot
-		ui.skip.Position = UDim2.fromOffset(rect.x, rect.y)
+		ui.skipHolder.Position = UDim2.fromOffset(rect.x, rect.y)
 
 		-- camera
 		if takeCamera then

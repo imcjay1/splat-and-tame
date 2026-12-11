@@ -104,20 +104,20 @@ end
 
 local showUnlock: (string, { number }) -> ()
 function Celebrations.islandUnlocked(name: string, palette: { number })
-	local probe = busyProbe
-	if probe and probe() then
-		-- a reveal owns the screen: hold the ribbon until it ends (up to 20 s), then play it
-		task.spawn(function()
+	-- The server sends the unlock Notify before the TameResult that starts a reveal, so wait a beat before asking
+	-- whether a reveal owns the screen; then hold the ribbon until it ends (up to 20 s).
+	task.spawn(function()
+		task.wait(0.8)
+		local probe = busyProbe
+		if probe and probe() then
 			local t0 = os.clock()
 			while probe() and os.clock() - t0 < 20 do
 				task.wait(0.25)
 			end
 			task.wait(0.4)
-			showUnlock(name, palette)
-		end)
-		return
-	end
-	showUnlock(name, palette)
+		end
+		showUnlock(name, palette)
+	end)
 end
 
 showUnlock = function(name: string, palette: { number })
