@@ -1,0 +1,226 @@
+{
+  "name": "G_GateArch_Crystal",
+  "kitId": "G_GateArch_Crystal",
+  "def": "tools/voxel/defs/structures/G_GateArch.py",
+  "variant": "Crystal",
+  "group": "structures",
+  "category": "gate",
+  "example": false,
+  "tier": "S",
+  "texture": "unique",
+  "tags": [
+    "gate",
+    "landmark",
+    "solid"
+  ],
+  "solid": true,
+  "island": "meadow",
+  "palettes": [
+    "meadow",
+    "candy",
+    "crystal",
+    "storm"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    64,
+    56,
+    12
+  ],
+  "span": 64,
+  "footprintStuds": [
+    32.0,
+    28.0,
+    6.0
+  ],
+  "meshSizeStuds": [
+    32.0,
+    26.0,
+    6.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -13.0,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 1588,
+  "budget": 2500,
+  "overBudget": false,
+  "voxelCount": 12030,
+  "roles": [
+    "accent",
+    "accent.light",
+    "accent.shade",
+    "glow",
+    "rock",
+    "rock.shade"
+  ],
+  "atlas": {
+    "width": 512,
+    "height": 512,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "G_GateArch_Crystal",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 1496,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        32.0,
+        26.0,
+        6.0
+      ],
+      "centre": [
+        0.0,
+        13.0,
+        0.0
+      ],
+      "colour": null
+    },
+    {
+      "name": "G_GateArch_Crystal_Glow",
+      "material": "Neon",
+      "textured": false,
+      "tris": 92,
+      "transparency": 0.0,
+      "role": "glow",
+      "size": [
+        28.0,
+        18.5,
+        6.0
+      ],
+      "centre": [
+        0.0,
+        15.25,
+        0.0
+      ],
+      "colour": {
+        "meadow": "#FFE9A0",
+        "candy": "#8FF0D0",
+        "crystal": "#9AD8FF",
+        "storm": "#3FE0D0"
+      }
+    }
+  ],
+  "collision": [
+    {
+      "c": [
+        -12.0,
+        2.0,
+        0.0
+      ],
+      "s": [
+        8.0,
+        4.0,
+        6.0
+      ]
+    },
+    {
+      "c": [
+        12.0,
+        2.0,
+        0.0
+      ],
+      "s": [
+        8.0,
+        4.0,
+        6.0
+      ]
+    },
+    {
+      "c": [
+        -12.0,
+        12.0,
+        -1.0
+      ],
+      "s": [
+        8.0,
+        16.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        12.0,
+        12.0,
+        -1.0
+      ],
+      "s": [
+        8.0,
+        16.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        -6.0,
+        22.0,
+        -1.0
+      ],
+      "s": [
+        4.0,
+        4.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        6.0,
+        22.0,
+        -1.0
+      ],
+      "s": [
+        4.0,
+        4.0,
+        4.0
+      ]
+    }
+  ],
+  "geometryHash": "149f30f908b23d13",
+  "glbHash": "eebee03fb15fea38",
+  "textureHash": {
+    "meadow": "d0ed45f1a0c17746",
+    "candy": "c8ef625dcdfe9b7f",
+    "crystal": "30c0958112385869",
+    "storm": "c6ba8a32c8585c94"
+  },
+  "spec": {},
+  "sockets": {
+    "passage": {
+      "widthStuds": 16,
+      "heightStuds": 20,
+      "centre": [
+        0,
+        0,
+        0
+      ],
+      "axis": "Z"
+    },
+    "barrier": "G_GateBarrier is 16 x 20 studs and sits in the passage centre, y 0..20",
+    "neonParts": [
+      "G_GateArch_<Island>_Glow"
+    ]
+  },
+  "files": {
+    "glb": "assets/kit/meshes/G_GateArch_Crystal.glb",
+    "texture:meadow": "assets/kit/textures/G_GateArch_Crystal__meadow.png",
+    "texture:candy": "assets/kit/textures/G_GateArch_Crystal__candy.png",
+    "texture:crystal": "assets/kit/textures/G_GateArch_Crystal__crystal.png",
+    "texture:storm": "assets/kit/textures/G_GateArch_Crystal__storm.png",
+    "preview:meadow": "assets/kit/previews/G_GateArch_Crystal__meadow.png",
+    "preview:candy": "assets/kit/previews/G_GateArch_Crystal__candy.png",
+    "preview:crystal": "assets/kit/previews/G_GateArch_Crystal__crystal.png",
+    "preview:storm": "assets/kit/previews/G_GateArch_Crystal__storm.png"
+  },
+  "timings": {
+    "build": 0.056,
+    "mesh": 0.018,
+    "bake": 0.357,
+    "render": 1.593
+  }
+}

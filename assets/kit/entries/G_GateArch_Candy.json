@@ -1,0 +1,184 @@
+{
+  "name": "G_GateArch_Candy",
+  "kitId": "G_GateArch_Candy",
+  "def": "tools/voxel/defs/structures/G_GateArch.py",
+  "variant": "Candy",
+  "group": "structures",
+  "category": "gate",
+  "example": false,
+  "tier": "S",
+  "texture": "unique",
+  "tags": [
+    "gate",
+    "landmark",
+    "solid"
+  ],
+  "solid": true,
+  "island": "meadow",
+  "palettes": [
+    "meadow",
+    "candy",
+    "crystal",
+    "storm"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    64,
+    56,
+    12
+  ],
+  "span": 64,
+  "footprintStuds": [
+    32.0,
+    28.0,
+    6.0
+  ],
+  "meshSizeStuds": [
+    32.0,
+    26.0,
+    6.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -13.0,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 1928,
+  "budget": 2500,
+  "overBudget": false,
+  "voxelCount": 14213,
+  "roles": [
+    "accent",
+    "accent.light",
+    "accent.shade",
+    "flower_a",
+    "flower_b",
+    "glow",
+    "leaf",
+    "path",
+    "path.shade",
+    "roof",
+    "roof.light",
+    "trim"
+  ],
+  "atlas": {
+    "width": 512,
+    "height": 512,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "G_GateArch_Candy",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 1858,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        32.0,
+        26.0,
+        6.0
+      ],
+      "centre": [
+        0.0,
+        13.0,
+        0.0
+      ],
+      "colour": null
+    },
+    {
+      "name": "G_GateArch_Candy_Glow",
+      "material": "Neon",
+      "textured": false,
+      "tris": 70,
+      "transparency": 0.0,
+      "role": "glow",
+      "size": [
+        28.0,
+        18.5,
+        6.0
+      ],
+      "centre": [
+        0.0,
+        15.25,
+        0.0
+      ],
+      "colour": {
+        "meadow": "#FFE9A0",
+        "candy": "#8FF0D0",
+        "crystal": "#9AD8FF",
+        "storm": "#3FE0D0"
+      }
+    }
+  ],
+  "collision": [
+    {
+      "c": [
+        -12.0,
+        8.0,
+        0.0
+      ],
+      "s": [
+        8.0,
+        16.0,
+        6.0
+      ]
+    },
+    {
+      "c": [
+        12.0,
+        8.0,
+        0.0
+      ],
+      "s": [
+        8.0,
+        16.0,
+        6.0
+      ]
+    }
+  ],
+  "geometryHash": "80f86e63d2a83410",
+  "glbHash": "611bfe1e59e504c2",
+  "textureHash": {
+    "meadow": "8091bed8a90f440e",
+    "candy": "34f883c7fbf815ed",
+    "crystal": "29fda76ead7406ce",
+    "storm": "365c0f01369c4a02"
+  },
+  "spec": {},
+  "sockets": {
+    "passage": {
+      "widthStuds": 16,
+      "heightStuds": 20,
+      "centre": [
+        0,
+        0,
+        0
+      ],
+      "axis": "Z"
+    },
+    "barrier": "G_GateBarrier is 16 x 20 studs and sits in the passage centre, y 0..20",
+    "neonParts": [
+      "G_GateArch_<Island>_Glow"
+    ]
+  },
+  "files": {
+    "glb": "assets/kit/meshes/G_GateArch_Candy.glb",
+    "texture:meadow": "assets/kit/textures/G_GateArch_Candy__meadow.png",
+    "texture:candy": "assets/kit/textures/G_GateArch_Candy__candy.png",
+    "texture:crystal": "assets/kit/textures/G_GateArch_Candy__crystal.png",
+    "texture:storm": "assets/kit/textures/G_GateArch_Candy__storm.png",
+    "preview:meadow": "assets/kit/previews/G_GateArch_Candy__meadow.png",
+    "preview:candy": "assets/kit/previews/G_GateArch_Candy__candy.png",
+    "preview:crystal": "assets/kit/previews/G_GateArch_Candy__crystal.png",
+    "preview:storm": "assets/kit/previews/G_GateArch_Candy__storm.png"
+  },
+  "timings": {
+    "build": 0.026,
+    "mesh": 0.009,
+    "bake": 0.185,
+    "render": 1.029
+  }
+}
