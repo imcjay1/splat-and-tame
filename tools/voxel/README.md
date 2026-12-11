@@ -182,7 +182,7 @@ it built, attribute `BuiltBy = "BuildStages"`), `setStreaming()`. Output follows
   of pieces with `boxes`, the layout's `collision` list, fall barriers) and `Functional` (Persistent: StageZone,
   SpawnZone, Waypoint, Gate with the arch, Barrier and Sign + SurfaceGui, Chest and EggAltar (EggId) with a
   ProximityPrompt, Stands (UpgradeId, Slot), BouncePad (LaunchVelocity), GliderPad (To), AlphaSpot (Radius),
-  FlockNest, Summit (Badge; no World tag yet)).
+  FlockNest, Summit (tag Summit, Badge)).
 - `Islands.<Island>.Shell`: `Underside` (Persistent; every shell piece in its own palette, no collision), one Atomic
   `Massif_<col>_<row>` per cell for massif pieces (merged WorldGround collision), and the island's chunks, each built
   like a stage without a StageZone.
@@ -192,7 +192,7 @@ it built, attribute `BuiltBy = "BuildStages"`), `setStreaming()`. Output follows
   (collisionSlabs, fall barriers split at the Puff Bridge gap), `Underside` (Persistent) and `Functional`
   (Persistent): `Portals.Portal_<Island>` (arch + `Pad` 10 x 17 x 2 in the passage, tag IslandGate, IslandId: the
   Travel.luau gate), `EggShop` (shop art + `EggSlot1..4` Models, tag EggStand, Slot, with a Prompt anchor part),
-  `Leaderboard` (attribute Board = HighestStage), `Fountain` with `FlockRing` (Radius), `PuffBridge` (ToStage).
+  `Leaderboard` (tag Leaderboard, Board = HighestStage), `Fountain` with `FlockRing` (tag FlockRing, Radius), `PuffBridge` (ToStage).
 - `Workspace.Plots.Plot1..8` (`buildHub`), per World.PlotParts: `Art.Plot` (Atomic), `Spawn` (SpawnLocation on the
   pad top, Neutral, invisible), `Pen` (invisible, top at the pen floor), `StartSpawnZone`, `Stands` (one Model per
   stand, named `<UpgradeId>Stand`, tag UpgradeStand, attributes UpgradeId, Slot, Kit; the kit piece inside),

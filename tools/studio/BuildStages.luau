@@ -742,10 +742,9 @@ function BuildStages.buildStage(stageId: string, layoutOverride: any?): (Model, 
 		local n = invisiblePart("FlockNest", Vector3.new(4, 1, 4), cfAt(nest.p) * CFrame.new(0, 0.5, 0), func)
 		tag(n, "FlockNest", { StageId = stageId })
 	end
-	if f.summit then -- no World tag yet: a named marker (contract request in the tools4 report)
+	if f.summit then
 		local m = invisiblePart("Summit", Vector3.new(8, 1, 8), cfAt(f.summit.p) * CFrame.new(0, 0.5, 0), func)
-		m:SetAttribute("StageId", stageId)
-		m:SetAttribute("Badge", f.summit.badge)
+		tag(m, "Summit", { StageId = stageId, Badge = f.summit.badge })
 	end
 
 	stage.Parent = stagesFolder
@@ -1174,12 +1173,12 @@ function BuildStages.buildHub(force: boolean?): (Model?, any)
 			tag(m, "EggStand", { Slot = es.slot })
 		end
 	end
-	-- leaderboard (no World tag yet: attribute Board), fountain and the Golden Flock ring
+	-- leaderboard (tag Leaderboard, attribute Board), fountain and the Golden Flock ring (tag FlockRing)
 	if f.leaderboard then
 		local m = newModel("Leaderboard", func)
 		adopt(placed, "leaderboard", f.leaderboard.p, m)
 		m.WorldPivot = at(f.leaderboard.p, f.leaderboard.yaw)
-		m:SetAttribute("Board", "HighestStage")
+		tag(m, "Leaderboard", { Board = f.leaderboard.board or "HighestStage" })
 	end
 	local fountain = rolePiece(placed, "fountain", nil)
 	if fountain or f.flockRing then
@@ -1190,7 +1189,7 @@ function BuildStages.buildHub(force: boolean?): (Model?, any)
 		end
 		if f.flockRing then
 			local ring = invisiblePart("FlockRing", Vector3.new(4, 1, 4), at(f.flockRing.p) * CFrame.new(0, 0.5, 0), m)
-			ring:SetAttribute("Radius", f.flockRing.radius)
+			tag(ring, "FlockRing", { Radius = f.flockRing.radius })
 		end
 	end
 	if f.puffBridge then
@@ -1226,6 +1225,8 @@ function BuildStages.buildHub(force: boolean?): (Model?, any)
 	return hub, stats
 end
 
+-- Stand UpgradeIds come from the hub layout (compose writes upgradeId by Config.Upgrades standOrder); the distance
+-- rule in buildPlot is only the fallback for a layout without them.
 -- Removes the built hub and the plots this tool built (legacy plots stay).
 function BuildStages.clearHub()
 	local hub = workspace:FindFirstChild(hubFolderName())
