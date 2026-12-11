@@ -96,6 +96,13 @@ function StateView.lowEffects(): boolean
 	return s ~= nil and s.settings ~= nil and s.settings.lowEffects == true
 end
 
+-- Reach pet buff (0.25 = +25% blaster range). Missing counts as 0.
+function StateView.petReach(): number
+	local s = current()
+	local v = s and s.petBuffs and s.petBuffs.Reach
+	return if type(v) == "number" then v else 0
+end
+
 -- Coins per second the pen earns now (0 when unknown).
 function StateView.incomePerSecond(): number
 	local s = current()

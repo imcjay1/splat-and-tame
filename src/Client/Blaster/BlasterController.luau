@@ -75,7 +75,10 @@ end
 
 local function rangeNow(): number
 	local u = Config.UpgradeById.BlasterRange
-	return AimAssist.upgradeValue(u.base, u.perLevel, StateView.upgradeLevel("BlasterRange"))
+	local base = AimAssist.upgradeValue(u.base, u.perLevel, StateView.upgradeLevel("BlasterRange"))
+	-- Reach pets stretch the range; the server applies the same buff to its check
+	local caps = Config.Pets and Config.Pets.caps
+	return AimAssist.reachRange(base, StateView.petReach(), if caps and caps.Reach then caps.Reach else 0.3)
 end
 
 local function fireRateNow(): number
