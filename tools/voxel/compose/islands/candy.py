@@ -1010,7 +1010,7 @@ def candy_20(spec):
             s.add("T_Path_Corner_B", x, 0, z, yaw_two((0, -1), (1, 0), a1, a2), cls="path")
         s.rects.append((x - 8, z - 8, x + 8, z + 8))
     s.add("O_GliderPad_A", 44, 0, 168, 270, cls="func", role="gliderPad")
-    s.func["gliderPad"] = {"p": [44, 0, 168], "yaw": 270, "to": "Candy_01"}
+    s.func["gliderPad"] = {"p": [44, 0, 168], "yaw": 270, "to": "Crystal_01"}
     s.occ += [(44, 168, 9)]
     s.keep += [(0, 128, 16)]
     s.outpost((-40, 160), 90, [(-48, 104), (-48, 116), (-48, 128), (-48, 140)], altar_xz=(-24, 160), altar_yaw=90, stand_yaw=90)
