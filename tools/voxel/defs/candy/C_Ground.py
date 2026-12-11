@@ -53,14 +53,14 @@ def build(g, ctx):
         sp = 16.0 * sc
         for a in range(int(n / sp)):
             for b in range(int(n / sp)):
-                for (ox, oz) in ((4, 4), (12, 12)) if v == "A" else ((4, 12), (12, 4)):
+                for (ox, oz) in ((8, 8), (16, 16)) if v == "A" else ((8, 16), (16, 8)):
                     d = per_dist(g, a * sp + ox * sc, b * sp + oz * sc, n)
                     inside |= d <= 5.6 * sc
                     ring_ |= (d <= 5.6 * sc) & (d > 4.2 * sc)
         g.fill(col(~inside), None)
         g.paint(g.solid & (g.Y == 6) & np.broadcast_to((~inside)[:, None, :], g.shape), "grass.dark")
         g.paint(col(ring_), "grass.light")
-        chips = col(inside & ~ring_) & (noise.hash3(g.X, g.Y, g.Z, g.seed + 5) < 0.07)
+        chips = col(inside & ~ring_) & (noise.hash3(g.X, g.Y, g.Z, g.seed + 5) < 0.025)
         g.paint(chips, "grass.dark")
     elif st == "Icing":
         two_pi = 2 * np.pi

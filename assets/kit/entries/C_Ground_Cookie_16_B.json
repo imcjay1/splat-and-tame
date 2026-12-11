@@ -9,7 +9,7 @@
   "tier": "S",
   "texture": "shared",
   "textureReason": "default",
-  "sharedTris": 1208,
+  "sharedTris": 1332,
   "tags": [
     "candy",
     "ground",
@@ -59,7 +59,7 @@
     "+z",
     "-z"
   ],
-  "tris": 1208,
+  "tris": 1332,
   "budget": 2400,
   "overBudget": false,
   "voxelCount": 7936,
@@ -80,7 +80,7 @@
       "name": "C_Ground_Cookie_16_B",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 1208,
+      "tris": 1332,
       "transparency": 0.0,
       "role": null,
       "size": [
@@ -112,8 +112,8 @@
   ],
   "collisionMode": "kit",
   "collisionLimit": 12,
-  "geometryHash": "2eff2e646dc15bd4",
-  "glbHash": "59b6f20d335a3f8c",
+  "geometryHash": "3aabaec677e8fce1",
+  "glbHash": "b0edaf6ba682e2e1",
   "textureHash": {},
   "spec": {},
   "sockets": null,
@@ -132,8 +132,8 @@
   },
   "timings": {
     "build": 0.001,
-    "mesh": 0.004,
-    "bake": 0.0,
-    "render": 3.611
+    "mesh": 0.017,
+    "bake": 1.333,
+    "render": 7.752
   }
 }
