@@ -8,14 +8,14 @@ from _storm_helpers import *  # noqa: E402,F403
 
 META = {
     "name": "St_RodTower", "category": "building", "tags": ["storm", "landmark", "solid", "building"], "island": "storm",
-    "islands": ["storm"], "size": (32, 76, 32), "budget": 4000,
+    "islands": ["storm_a", "storm_ab", "storm_b", "storm_bb", "storm_c", "storm_cb", "storm_d", "storm_db", "storm_e", "storm_eb"], "size": (32, 76, 32), "budget": 4000,
     "variants": {"A": {"leg": "metal", "brace": "metal.light", "flag": False}, "B": {"leg": "wood", "brace": "bark", "flag": True}},
 }
 
 
 def build(g, ctx):
     p = ctx.params
-    plinth(g, 16, 16, 15.5, 15.5, 3, "rock", seed=1)
+    plinth(g, 16, 16, 11, 11, 3, "rock", seed=1)
     H0, H1 = 3, 52
     for (sx, sz) in ((-1, -1), (1, -1), (-1, 1), (1, 1)):
         for y in range(H0, H1):

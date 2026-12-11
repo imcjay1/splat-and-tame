@@ -8,14 +8,14 @@ from _crystal_helpers import *  # noqa: E402,F403
 
 META = {
     "name": "X_CrystalBush", "category": "foliage", "tags": ["crystal", "decor"], "island": "crystal",
-    "islands": ["crystal"], "size": (18, 16, 18), "budget": 700,
+    "islands": ["crystal_a", "crystal_ab", "crystal_b", "crystal_bb", "crystal_c", "crystal_cb", "crystal_d", "crystal_db", "crystal_e", "crystal_eb"], "size": (18, 16, 18), "budget": 700,
     "variants": {"A": {"roles": ['leaf']}, "B": {"roles": ['leaf_alt']}, "C": {"roles": ['leaf', 'leaf_alt']}},
 }
 
 
 def build(g, ctx):
     r = ctx.params["roles"]
-    mound(g, 9, 9, 8, 7, 2, "rock", seed=2, th=1)
+    mound(g, 9, 9, 6, 5, 2, "rock", seed=2, th=1)
     rng = ctx.rng
     spots = [(9, 9, 12), (5, 7, 8), (13, 8, 9), (6, 13, 7), (12, 13, 8), (9, 5, 6), (3, 11, 5), (15, 11, 5)]
     for i, (x, z, h) in enumerate(spots):

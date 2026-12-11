@@ -8,7 +8,7 @@ from _crystal_helpers import *  # noqa: E402,F403
 
 META = {
     "name": "X_GeodeCliff", "category": "cliff", "tags": ["cliff", "crystal", "solid"], "island": "crystal",
-    "islands": ["crystal"], "size": (32, 28, 12), "budget": 2500,
+    "islands": ["crystal_a", "crystal_ab", "crystal_b", "crystal_bb", "crystal_c", "crystal_cb", "crystal_d", "crystal_db", "crystal_e", "crystal_eb"], "size": (32, 28, 12), "budget": 2500,
     "variants": {"A": {"pockets": [(8, 6, 7, 9), (23, 10, 6, 8)], "role": "leaf"},
                  "B": {"pockets": [(15, 5, 12, 14)], "role": "leaf_alt"},
                  "C": {"pockets": [(6, 4, 5, 6), (16, 11, 5, 7), (26, 5, 5, 6)], "role": "leaf"}},
@@ -24,7 +24,6 @@ def build(g, ctx):
         front = 1 + (int(n[(x * 5) % W] * 3) % 2)
         g.box(x, 0, front, x + 1, top, D, "rock")
     g.strata([(3, "rock.shade"), (9, "rock"), (15, "stone"), (99, "rock")], wobble=1, scale=5, under=("rock",))
-    g.speckle(g.is_any("rock", "stone"), "rock.shade", 0.12, seed=1)
     g.grass_cap("grass", depth=2, drip=3, drip_chance=0.5, light_chance=0.2, under=("rock", "stone", "rock.shade"))
     role = ctx.params["role"]
     for (px, py, pw, ph) in ctx.params["pockets"]:

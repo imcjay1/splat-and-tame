@@ -8,7 +8,7 @@ from _storm_helpers import *  # noqa: E402,F403
 
 META = {
     "name": "St_CalmStones", "category": "prop", "tags": ["storm", "decor", "solid"], "island": "storm",
-    "islands": ["storm"], "size": (24, 28, 24), "budget": 2200,
+    "islands": ["storm_a", "storm_ab", "storm_b", "storm_bb", "storm_c", "storm_cb", "storm_d", "storm_db", "storm_e", "storm_eb"], "size": (24, 28, 24), "budget": 2200,
     "variants": {"A": {"n": 3}, "B": {"n": 5}, "C": {"n": 3, "altar": True}},
 }
 
@@ -25,4 +25,3 @@ def build(g, ctx):
         g.box(x, 8, z - 2, x + 1, 14, z - 1, "glow") if i % 2 == 0 else g.box(x - 2, 9, z, x - 1, 13, z + 1, "glow")
     if ctx.params.get("altar"):
         g.chamfer_box(8, 3, 8, 17, 6, 17, "rock", corner=2); g.box(10, 6, 10, 15, 7, 15, "glow")
-    g.patches(g.solid & (g.Y < 5), "grass", scale=3, threshold=0.55)

@@ -8,7 +8,7 @@ from _storm_helpers import *  # noqa: E402,F403
 
 META = {
     "name": "St_CloudShelf_16", "category": "tile", "tags": ["ground", "walkable", "storm", "cloud"], "island": "storm",
-    "islands": ["storm"], "size": (32, 18, 32), "ground_y": 9, "budget": 2500,
+    "islands": ["storm_a", "storm_ab", "storm_b", "storm_bb", "storm_c", "storm_cb", "storm_d", "storm_db", "storm_e", "storm_eb"], "size": (32, 18, 32), "ground_y": 9, "budget": 2500,
     "variants": {"A": {"tone": "light"}, "B": {"tone": "dark"}, "C": {"tone": "mist"}},
 }
 

@@ -8,7 +8,7 @@ from _crystal_helpers import *  # noqa: E402,F403
 
 META = {
     "name": "X_IceBridge_16", "category": "prop", "tags": ["crystal", "bridge", "walkable", "solid"], "island": "crystal",
-    "islands": ["crystal"], "size": (32, 18, 16), "ground_y": 7, "budget": 1500,
+    "islands": ["crystal_a", "crystal_ab", "crystal_b", "crystal_bb", "crystal_c", "crystal_cb", "crystal_d", "crystal_db", "crystal_e", "crystal_eb"], "size": (32, 18, 16), "ground_y": 7, "budget": 1500,
     "variants": {"A": {"role": "leaf", "lamps": False}, "B": {"role": "leaf_alt", "lamps": True}},
 }
 

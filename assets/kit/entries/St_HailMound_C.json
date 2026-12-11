@@ -10,7 +10,16 @@
   ],
   "island": "storm",
   "palettes": [
-    "storm"
+    "storm_a",
+    "storm_ab",
+    "storm_b",
+    "storm_bb",
+    "storm_c",
+    "storm_cb",
+    "storm_d",
+    "storm_db",
+    "storm_e",
+    "storm_eb"
   ],
   "voxelSize": 0.5,
   "voxels": [
@@ -80,24 +89,60 @@
       ],
       "transparency": 0.0,
       "colour": {
-        "storm": "#3FE0D0"
+        "storm_a": "#3FE0D0",
+        "storm_ab": "#3FE0D0",
+        "storm_b": "#3FE0D0",
+        "storm_bb": "#3FE0D0",
+        "storm_c": "#3FE0D0",
+        "storm_cb": "#3FE0D0",
+        "storm_d": "#3FE0D0",
+        "storm_db": "#3FE0D0",
+        "storm_e": "#3FE0D0",
+        "storm_eb": "#3FE0D0"
       }
     }
   ],
   "geometryHash": "1921e3b9ee98dd7e",
   "textureHash": {
-    "storm": "de01e5eb605e4064"
+    "storm_a": "c8f5cea427727bc8",
+    "storm_ab": "b96bc023000d45a1",
+    "storm_b": "27081794cd8d7a25",
+    "storm_bb": "ea48570682cd79cc",
+    "storm_c": "f44a2c17492cee7c",
+    "storm_cb": "17913b518704a6b9",
+    "storm_d": "645e5a09aa584f7c",
+    "storm_db": "19e799d8c4d8d166",
+    "storm_e": "9e6a7346d0a1a966",
+    "storm_eb": "16527b5fdce179f5"
   },
   "files": {
     "glb": "assets/kit/meshes/St_HailMound_C.glb",
-    "texture:storm": "assets/kit/textures/St_HailMound_C__storm.png",
-    "preview:storm": "assets/kit/previews/St_HailMound_C__storm.png"
+    "texture:storm_a": "assets/kit/textures/St_HailMound_C__storm_a.png",
+    "preview:storm_a": "assets/kit/previews/St_HailMound_C__storm_a.png",
+    "texture:storm_ab": "assets/kit/textures/St_HailMound_C__storm_ab.png",
+    "preview:storm_ab": "assets/kit/previews/St_HailMound_C__storm_ab.png",
+    "texture:storm_b": "assets/kit/textures/St_HailMound_C__storm_b.png",
+    "preview:storm_b": "assets/kit/previews/St_HailMound_C__storm_b.png",
+    "texture:storm_bb": "assets/kit/textures/St_HailMound_C__storm_bb.png",
+    "preview:storm_bb": "assets/kit/previews/St_HailMound_C__storm_bb.png",
+    "texture:storm_c": "assets/kit/textures/St_HailMound_C__storm_c.png",
+    "preview:storm_c": "assets/kit/previews/St_HailMound_C__storm_c.png",
+    "texture:storm_cb": "assets/kit/textures/St_HailMound_C__storm_cb.png",
+    "preview:storm_cb": "assets/kit/previews/St_HailMound_C__storm_cb.png",
+    "texture:storm_d": "assets/kit/textures/St_HailMound_C__storm_d.png",
+    "preview:storm_d": "assets/kit/previews/St_HailMound_C__storm_d.png",
+    "texture:storm_db": "assets/kit/textures/St_HailMound_C__storm_db.png",
+    "preview:storm_db": "assets/kit/previews/St_HailMound_C__storm_db.png",
+    "texture:storm_e": "assets/kit/textures/St_HailMound_C__storm_e.png",
+    "preview:storm_e": "assets/kit/previews/St_HailMound_C__storm_e.png",
+    "texture:storm_eb": "assets/kit/textures/St_HailMound_C__storm_eb.png",
+    "preview:storm_eb": "assets/kit/previews/St_HailMound_C__storm_eb.png"
   },
   "timings": {
-    "build": 0.019,
-    "mesh": 0.002,
-    "bake": 0.075,
-    "render": 1.254
+    "build": 0.003,
+    "mesh": 0.023,
+    "bake": 0.725,
+    "render": 11.571
   },
   "roblox": {
     "model": null,

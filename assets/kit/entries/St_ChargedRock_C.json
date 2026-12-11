@@ -10,7 +10,16 @@
   ],
   "island": "storm",
   "palettes": [
-    "storm"
+    "storm_a",
+    "storm_ab",
+    "storm_b",
+    "storm_bb",
+    "storm_c",
+    "storm_cb",
+    "storm_d",
+    "storm_db",
+    "storm_e",
+    "storm_eb"
   ],
   "voxelSize": 0.5,
   "voxels": [
@@ -80,24 +89,60 @@
       ],
       "transparency": 0.0,
       "colour": {
-        "storm": "#3FE0D0"
+        "storm_a": "#3FE0D0",
+        "storm_ab": "#3FE0D0",
+        "storm_b": "#3FE0D0",
+        "storm_bb": "#3FE0D0",
+        "storm_c": "#3FE0D0",
+        "storm_cb": "#3FE0D0",
+        "storm_d": "#3FE0D0",
+        "storm_db": "#3FE0D0",
+        "storm_e": "#3FE0D0",
+        "storm_eb": "#3FE0D0"
       }
     }
   ],
   "geometryHash": "687a8809e17e030c",
   "textureHash": {
-    "storm": "f40271f98bfef068"
+    "storm_a": "6d874859ec0e31b4",
+    "storm_ab": "b229177e64bbaba1",
+    "storm_b": "1553a6dfb9affdb1",
+    "storm_bb": "1aab782cfe667817",
+    "storm_c": "26eebdb06044f9dd",
+    "storm_cb": "3b433f0b4401de89",
+    "storm_d": "2248ec27a7d6b828",
+    "storm_db": "ff92f9d22824c1e1",
+    "storm_e": "1f9e6dba4c069641",
+    "storm_eb": "b874b083f3c3d835"
   },
   "files": {
     "glb": "assets/kit/meshes/St_ChargedRock_C.glb",
-    "texture:storm": "assets/kit/textures/St_ChargedRock_C__storm.png",
-    "preview:storm": "assets/kit/previews/St_ChargedRock_C__storm.png"
+    "texture:storm_a": "assets/kit/textures/St_ChargedRock_C__storm_a.png",
+    "preview:storm_a": "assets/kit/previews/St_ChargedRock_C__storm_a.png",
+    "texture:storm_ab": "assets/kit/textures/St_ChargedRock_C__storm_ab.png",
+    "preview:storm_ab": "assets/kit/previews/St_ChargedRock_C__storm_ab.png",
+    "texture:storm_b": "assets/kit/textures/St_ChargedRock_C__storm_b.png",
+    "preview:storm_b": "assets/kit/previews/St_ChargedRock_C__storm_b.png",
+    "texture:storm_bb": "assets/kit/textures/St_ChargedRock_C__storm_bb.png",
+    "preview:storm_bb": "assets/kit/previews/St_ChargedRock_C__storm_bb.png",
+    "texture:storm_c": "assets/kit/textures/St_ChargedRock_C__storm_c.png",
+    "preview:storm_c": "assets/kit/previews/St_ChargedRock_C__storm_c.png",
+    "texture:storm_cb": "assets/kit/textures/St_ChargedRock_C__storm_cb.png",
+    "preview:storm_cb": "assets/kit/previews/St_ChargedRock_C__storm_cb.png",
+    "texture:storm_d": "assets/kit/textures/St_ChargedRock_C__storm_d.png",
+    "preview:storm_d": "assets/kit/previews/St_ChargedRock_C__storm_d.png",
+    "texture:storm_db": "assets/kit/textures/St_ChargedRock_C__storm_db.png",
+    "preview:storm_db": "assets/kit/previews/St_ChargedRock_C__storm_db.png",
+    "texture:storm_e": "assets/kit/textures/St_ChargedRock_C__storm_e.png",
+    "preview:storm_e": "assets/kit/previews/St_ChargedRock_C__storm_e.png",
+    "texture:storm_eb": "assets/kit/textures/St_ChargedRock_C__storm_eb.png",
+    "preview:storm_eb": "assets/kit/previews/St_ChargedRock_C__storm_eb.png"
   },
   "timings": {
-    "build": 0.025,
+    "build": 0.017,
     "mesh": 0.002,
-    "bake": 0.071,
-    "render": 0.959
+    "bake": 0.584,
+    "render": 5.769
   },
   "roblox": {
     "model": null,

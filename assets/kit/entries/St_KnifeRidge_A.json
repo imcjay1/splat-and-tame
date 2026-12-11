@@ -1,0 +1,151 @@
+{
+  "name": "St_KnifeRidge_A",
+  "def": "tools/voxel/defs/storm/St_KnifeRidge.py",
+  "variant": "A",
+  "category": "cliff",
+  "tags": [
+    "cliff",
+    "storm",
+    "solid"
+  ],
+  "island": "storm",
+  "palettes": [
+    "storm_a",
+    "storm_ab",
+    "storm_b",
+    "storm_bb",
+    "storm_c",
+    "storm_cb",
+    "storm_d",
+    "storm_db",
+    "storm_e",
+    "storm_eb"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    64,
+    44,
+    28
+  ],
+  "footprintStuds": [
+    32.0,
+    22.0,
+    14.0
+  ],
+  "meshSizeStuds": [
+    32.0,
+    22.0,
+    6.5
+  ],
+  "pivotOffset": [
+    -0.0,
+    -11.0,
+    -0.25
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 1820,
+  "budget": 3500,
+  "overBudget": false,
+  "voxelCount": 12188,
+  "atlas": {
+    "width": 512,
+    "height": 512,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "St_KnifeRidge_A",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 1810,
+      "size": [
+        32.0,
+        22.0,
+        6.5
+      ],
+      "centre": [
+        0.0,
+        11.0,
+        0.25
+      ],
+      "transparency": 0.0,
+      "colour": null
+    },
+    {
+      "name": "St_KnifeRidge_A_Glow",
+      "material": "Neon",
+      "textured": false,
+      "tris": 10,
+      "size": [
+        0.5,
+        3.5,
+        1.0
+      ],
+      "centre": [
+        -4.25,
+        16.25,
+        -0.5
+      ],
+      "transparency": 0.0,
+      "colour": {
+        "storm_a": "#3FE0D0",
+        "storm_ab": "#3FE0D0",
+        "storm_b": "#3FE0D0",
+        "storm_bb": "#3FE0D0",
+        "storm_c": "#3FE0D0",
+        "storm_cb": "#3FE0D0",
+        "storm_d": "#3FE0D0",
+        "storm_db": "#3FE0D0",
+        "storm_e": "#3FE0D0",
+        "storm_eb": "#3FE0D0"
+      }
+    }
+  ],
+  "geometryHash": "63e2acd629239e0b",
+  "textureHash": {
+    "storm_a": "beb7c5037a97f90f",
+    "storm_ab": "cc57ed10ba99c295",
+    "storm_b": "adde9ba175bc348a",
+    "storm_bb": "296f084a123b9214",
+    "storm_c": "b7f543cb09c3986a",
+    "storm_cb": "d41eaf2e186b9200",
+    "storm_d": "e76fe7d37745419e",
+    "storm_db": "ec250641d59c819a",
+    "storm_e": "234b22be48baf252",
+    "storm_eb": "a5035d075e098511"
+  },
+  "files": {
+    "glb": "assets/kit/meshes/St_KnifeRidge_A.glb",
+    "texture:storm_a": "assets/kit/textures/St_KnifeRidge_A__storm_a.png",
+    "preview:storm_a": "assets/kit/previews/St_KnifeRidge_A__storm_a.png",
+    "texture:storm_ab": "assets/kit/textures/St_KnifeRidge_A__storm_ab.png",
+    "preview:storm_ab": "assets/kit/previews/St_KnifeRidge_A__storm_ab.png",
+    "texture:storm_b": "assets/kit/textures/St_KnifeRidge_A__storm_b.png",
+    "preview:storm_b": "assets/kit/previews/St_KnifeRidge_A__storm_b.png",
+    "texture:storm_bb": "assets/kit/textures/St_KnifeRidge_A__storm_bb.png",
+    "preview:storm_bb": "assets/kit/previews/St_KnifeRidge_A__storm_bb.png",
+    "texture:storm_c": "assets/kit/textures/St_KnifeRidge_A__storm_c.png",
+    "preview:storm_c": "assets/kit/previews/St_KnifeRidge_A__storm_c.png",
+    "texture:storm_cb": "assets/kit/textures/St_KnifeRidge_A__storm_cb.png",
+    "preview:storm_cb": "assets/kit/previews/St_KnifeRidge_A__storm_cb.png",
+    "texture:storm_d": "assets/kit/textures/St_KnifeRidge_A__storm_d.png",
+    "preview:storm_d": "assets/kit/previews/St_KnifeRidge_A__storm_d.png",
+    "texture:storm_db": "assets/kit/textures/St_KnifeRidge_A__storm_db.png",
+    "preview:storm_db": "assets/kit/previews/St_KnifeRidge_A__storm_db.png",
+    "texture:storm_e": "assets/kit/textures/St_KnifeRidge_A__storm_e.png",
+    "preview:storm_e": "assets/kit/previews/St_KnifeRidge_A__storm_e.png",
+    "texture:storm_eb": "assets/kit/textures/St_KnifeRidge_A__storm_eb.png",
+    "preview:storm_eb": "assets/kit/previews/St_KnifeRidge_A__storm_eb.png"
+  },
+  "timings": {
+    "build": 0.006,
+    "mesh": 0.075,
+    "bake": 2.836,
+    "render": 14.813
+  },
+  "roblox": {
+    "model": null,
+    "textures": {}
+  }
+}

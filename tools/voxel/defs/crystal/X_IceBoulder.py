@@ -8,7 +8,7 @@ from _crystal_helpers import *  # noqa: E402,F403
 
 META = {
     "name": "X_IceBoulder", "category": "rock", "tags": ["crystal", "rock", "solid"], "island": "crystal",
-    "islands": ["crystal"], "size": (28, 20, 24), "budget": 1600,
+    "islands": ["crystal_a", "crystal_ab", "crystal_b", "crystal_bb", "crystal_c", "crystal_cb", "crystal_d", "crystal_db", "crystal_e", "crystal_eb"], "size": (28, 20, 24), "budget": 1600,
     "variants": {"A": {"shards": 0, "streak": "stone"}, "B": {"shards": 3, "streak": "stone"}, "C": {"shards": 2, "streak": "leaf_alt"}},
 }
 
@@ -21,7 +21,6 @@ def build(g, ctx):
     rock |= g.ellipsoid(5.0, 0.0, 17.0, 4.0, 6.0, 3.5, None, wobble=0.15, wobble_scale=3.0, seed=g.seed + 9)
     g.fill(rock, "rock")
     g.strata([(3, "rock.shade"), (8, "rock"), (99, "stone")], wobble=1, scale=5, under=("rock",))
-    g.speckle(g.is_any("rock", "stone"), "rock.shade", 0.1, seed=1)
     if p["streak"] == "leaf_alt":
         g.patches(g.solid & (g.Y < 12), "leaf_alt", scale=4, threshold=0.6)
     for i in range(p["shards"]):

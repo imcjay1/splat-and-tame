@@ -1,5 +1,5 @@
-"""Large cloud-wisp tree for Nimbus Terraces: a thick bent trunk and a crown of five puffs with trailing wisps.
-About 21 x 35 studs. Variants A white wisp, B dark storm wisp. Anchor = trunk base centre."""
+"""Large cloud tree for Rod Fields: a thick twisted trunk, four sweeping limbs carrying clusters of small cloud puffs, wisps
+trailing below. About 26 x 36 studs. Variants A, B. Anchor = trunk base centre."""
 import os
 import sys
 
@@ -8,10 +8,10 @@ from _storm_helpers import *  # noqa: E402,F403
 
 META = {
     "name": "St_CloudTree_L", "category": "foliage", "tags": ["tree", "storm", "decor", "solid-trunk"], "island": "storm",
-    "islands": ["storm"], "size": (42, 72, 42), "budget": 4000,
-    "variants": {"A": {"tones": ["wisp", "wisp", "light"]}, "B": {"tones": ["dark", "wisp", "dark"]}},
+    "islands": ["storm_a", "storm_ab", "storm_b", "storm_bb", "storm_c", "storm_cb", "storm_d", "storm_db", "storm_e", "storm_eb"], "size": (56, 88, 56), "budget": 5600,
+    "variants": {"A": {"tones": ["wisp", "light", "wisp"]}, "B": {"tones": ["dark", "wisp", "dark"]}},
 }
 
 
 def build(g, ctx):
-    cloud_tree(g, 21, 21, ctx.params["tones"], 28, 48, 15, 9, tw=6, seed=3)
+    cloud_tree2(g, 28, 28, ctx.params["tones"], 32, 5, 4, 14, 8, seed=ord(ctx.name[-1]) + 3)

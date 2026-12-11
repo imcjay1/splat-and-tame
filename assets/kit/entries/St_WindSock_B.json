@@ -10,7 +10,16 @@
   ],
   "island": "storm",
   "palettes": [
-    "storm"
+    "storm_a",
+    "storm_ab",
+    "storm_b",
+    "storm_bb",
+    "storm_c",
+    "storm_cb",
+    "storm_d",
+    "storm_db",
+    "storm_e",
+    "storm_eb"
   ],
   "voxelSize": 0.5,
   "voxels": [
@@ -26,7 +35,7 @@
   "meshSizeStuds": [
     12.5,
     21.0,
-    5.0
+    4.0
   ],
   "pivotOffset": [
     0.25,
@@ -35,10 +44,10 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 232,
+  "tris": 268,
   "budget": 1000,
   "overBudget": false,
-  "voxelCount": 655,
+  "voxelCount": 595,
   "atlas": {
     "width": 256,
     "height": 256,
@@ -49,11 +58,11 @@
       "name": "St_WindSock_B",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 232,
+      "tris": 268,
       "size": [
         12.5,
         21.0,
-        5.0
+        4.0
       ],
       "centre": [
         -0.25,
@@ -64,20 +73,47 @@
       "colour": null
     }
   ],
-  "geometryHash": "3e45094aacd0eac0",
+  "geometryHash": "79e3892e6cdf951b",
   "textureHash": {
-    "storm": "a2d9c30033094040"
+    "storm_a": "2329a789fdd22665",
+    "storm_ab": "68a90107e8885991",
+    "storm_b": "50c8b0f7cadbf0f8",
+    "storm_bb": "0baa527395d3ff3d",
+    "storm_c": "8e06075c485bcabf",
+    "storm_cb": "79b6c8d096c23d6e",
+    "storm_d": "49e9e1a93aec6c4c",
+    "storm_db": "eb4495fcae1a6609",
+    "storm_e": "83c68a07cc01af99",
+    "storm_eb": "0a8ba81fe30d7cf1"
   },
   "files": {
     "glb": "assets/kit/meshes/St_WindSock_B.glb",
-    "texture:storm": "assets/kit/textures/St_WindSock_B__storm.png",
-    "preview:storm": "assets/kit/previews/St_WindSock_B__storm.png"
+    "texture:storm_a": "assets/kit/textures/St_WindSock_B__storm_a.png",
+    "preview:storm_a": "assets/kit/previews/St_WindSock_B__storm_a.png",
+    "texture:storm_ab": "assets/kit/textures/St_WindSock_B__storm_ab.png",
+    "preview:storm_ab": "assets/kit/previews/St_WindSock_B__storm_ab.png",
+    "texture:storm_b": "assets/kit/textures/St_WindSock_B__storm_b.png",
+    "preview:storm_b": "assets/kit/previews/St_WindSock_B__storm_b.png",
+    "texture:storm_bb": "assets/kit/textures/St_WindSock_B__storm_bb.png",
+    "preview:storm_bb": "assets/kit/previews/St_WindSock_B__storm_bb.png",
+    "texture:storm_c": "assets/kit/textures/St_WindSock_B__storm_c.png",
+    "preview:storm_c": "assets/kit/previews/St_WindSock_B__storm_c.png",
+    "texture:storm_cb": "assets/kit/textures/St_WindSock_B__storm_cb.png",
+    "preview:storm_cb": "assets/kit/previews/St_WindSock_B__storm_cb.png",
+    "texture:storm_d": "assets/kit/textures/St_WindSock_B__storm_d.png",
+    "preview:storm_d": "assets/kit/previews/St_WindSock_B__storm_d.png",
+    "texture:storm_db": "assets/kit/textures/St_WindSock_B__storm_db.png",
+    "preview:storm_db": "assets/kit/previews/St_WindSock_B__storm_db.png",
+    "texture:storm_e": "assets/kit/textures/St_WindSock_B__storm_e.png",
+    "preview:storm_e": "assets/kit/previews/St_WindSock_B__storm_e.png",
+    "texture:storm_eb": "assets/kit/textures/St_WindSock_B__storm_eb.png",
+    "preview:storm_eb": "assets/kit/previews/St_WindSock_B__storm_eb.png"
   },
   "timings": {
-    "build": 0.036,
-    "mesh": 0.002,
-    "bake": 0.076,
-    "render": 0.714
+    "build": 0.01,
+    "mesh": 0.023,
+    "bake": 0.552,
+    "render": 4.32
   },
   "roblox": {
     "model": null,

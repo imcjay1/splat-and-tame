@@ -8,7 +8,7 @@ from _storm_helpers import *  # noqa: E402,F403
 
 META = {
     "name": "St_SlateSpire", "category": "rock", "tags": ["rock", "storm", "solid", "landmark"], "island": "storm",
-    "islands": ["storm"], "size": (24, 72, 24), "budget": 2500,
+    "islands": ["storm_a", "storm_ab", "storm_b", "storm_bb", "storm_c", "storm_cb", "storm_d", "storm_db", "storm_e", "storm_eb"], "size": (24, 72, 24), "budget": 2500,
     "variants": {"A": {"kind": "single"}, "B": {"kind": "twin"}, "C": {"kind": "broken"}},
 }
 
@@ -25,7 +25,7 @@ def slab_stack(g, cx, cz, y0, widths, hs, drift, role="rock"):
 
 def build(g, ctx):
     k = ctx.params["kind"]
-    plinth(g, 12, 12, 11.5, 11.5, 4, "rock", seed=1)
+    plinth(g, 12, 12, 8.5, 8.5, 4, "rock", seed=1)
     if k == "single":
         slab_stack(g, 12, 12, 3, [14, 12, 11, 9, 8, 6, 5, 3], [9, 9, 8, 8, 8, 7, 7, 8], [0, 1, -1, 1, 0, -1, 1, 0])
     elif k == "twin":
@@ -36,6 +36,5 @@ def build(g, ctx):
         slab_stack(g, x + 3, 12, y, [4, 3], [8, 7], [0, 1])
         g.box(x - 5, y - 2, 8, x - 2, y + 1, 14, "rock")
     slate_skin(g, drip=2)
-    g.patches(g.solid & (g.Y < 4), "grass", scale=3, threshold=0.4)
     top = int(np.max(np.where(g.solid)[1]))
     g.set(11, top, 12, "glow")

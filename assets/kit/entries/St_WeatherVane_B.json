@@ -10,7 +10,16 @@
   ],
   "island": "storm",
   "palettes": [
-    "storm"
+    "storm_a",
+    "storm_ab",
+    "storm_b",
+    "storm_bb",
+    "storm_c",
+    "storm_cb",
+    "storm_d",
+    "storm_db",
+    "storm_e",
+    "storm_eb"
   ],
   "voxelSize": 0.5,
   "voxels": [
@@ -35,10 +44,10 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 462,
+  "tris": 370,
   "budget": 1200,
   "overBudget": false,
-  "voxelCount": 1324,
+  "voxelCount": 1088,
   "atlas": {
     "width": 256,
     "height": 256,
@@ -49,7 +58,7 @@
       "name": "St_WeatherVane_B",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 462,
+      "tris": 370,
       "size": [
         11.0,
         22.0,
@@ -64,20 +73,47 @@
       "colour": null
     }
   ],
-  "geometryHash": "7d40995db3070008",
+  "geometryHash": "c69fefae23387587",
   "textureHash": {
-    "storm": "5fc8d26a37a14662"
+    "storm_a": "f7dc475a89784974",
+    "storm_ab": "1ec5d359cd04f9da",
+    "storm_b": "559c197196d9e2c6",
+    "storm_bb": "f8999eda54ff088a",
+    "storm_c": "9045dbe19afc3bd9",
+    "storm_cb": "8ee218f6328d7001",
+    "storm_d": "ddbb98d859a46f77",
+    "storm_db": "43c24293efcf8060",
+    "storm_e": "048e8d3d97826343",
+    "storm_eb": "af59438ca65ab448"
   },
   "files": {
     "glb": "assets/kit/meshes/St_WeatherVane_B.glb",
-    "texture:storm": "assets/kit/textures/St_WeatherVane_B__storm.png",
-    "preview:storm": "assets/kit/previews/St_WeatherVane_B__storm.png"
+    "texture:storm_a": "assets/kit/textures/St_WeatherVane_B__storm_a.png",
+    "preview:storm_a": "assets/kit/previews/St_WeatherVane_B__storm_a.png",
+    "texture:storm_ab": "assets/kit/textures/St_WeatherVane_B__storm_ab.png",
+    "preview:storm_ab": "assets/kit/previews/St_WeatherVane_B__storm_ab.png",
+    "texture:storm_b": "assets/kit/textures/St_WeatherVane_B__storm_b.png",
+    "preview:storm_b": "assets/kit/previews/St_WeatherVane_B__storm_b.png",
+    "texture:storm_bb": "assets/kit/textures/St_WeatherVane_B__storm_bb.png",
+    "preview:storm_bb": "assets/kit/previews/St_WeatherVane_B__storm_bb.png",
+    "texture:storm_c": "assets/kit/textures/St_WeatherVane_B__storm_c.png",
+    "preview:storm_c": "assets/kit/previews/St_WeatherVane_B__storm_c.png",
+    "texture:storm_cb": "assets/kit/textures/St_WeatherVane_B__storm_cb.png",
+    "preview:storm_cb": "assets/kit/previews/St_WeatherVane_B__storm_cb.png",
+    "texture:storm_d": "assets/kit/textures/St_WeatherVane_B__storm_d.png",
+    "preview:storm_d": "assets/kit/previews/St_WeatherVane_B__storm_d.png",
+    "texture:storm_db": "assets/kit/textures/St_WeatherVane_B__storm_db.png",
+    "preview:storm_db": "assets/kit/previews/St_WeatherVane_B__storm_db.png",
+    "texture:storm_e": "assets/kit/textures/St_WeatherVane_B__storm_e.png",
+    "preview:storm_e": "assets/kit/previews/St_WeatherVane_B__storm_e.png",
+    "texture:storm_eb": "assets/kit/textures/St_WeatherVane_B__storm_eb.png",
+    "preview:storm_eb": "assets/kit/previews/St_WeatherVane_B__storm_eb.png"
   },
   "timings": {
     "build": 0.003,
-    "mesh": 0.005,
-    "bake": 0.079,
-    "render": 0.628
+    "mesh": 0.015,
+    "bake": 0.8,
+    "render": 4.039
   },
   "roblox": {
     "model": null,

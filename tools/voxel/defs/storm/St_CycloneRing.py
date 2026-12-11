@@ -9,7 +9,7 @@ from _storm_helpers import *  # noqa: E402,F403
 
 META = {
     "name": "St_CycloneRing", "category": "prop", "tags": ["storm", "decor", "solid"], "island": "storm",
-    "islands": ["storm"], "size": (48, 22, 48), "budget": 3800,
+    "islands": ["storm_a", "storm_ab", "storm_b", "storm_bb", "storm_c", "storm_cb", "storm_d", "storm_db", "storm_e", "storm_eb"], "size": (48, 22, 48), "budget": 3800,
     "variants": {"A": {"gap": 0, "tip": "stone.light"}, "B": {"gap": 4, "tip": "stone.light"}, "C": {"gap": 0, "tip": "accent"}},
 }
 
@@ -37,4 +37,3 @@ def build(g, ctx):
     for i in range(3):
         a = i * 2.1
         puff(g, int(23.5 + np.cos(a) * 9), 8 + i * 3, int(23.5 + np.sin(a) * 9), 4, 2, 4, "mist", ry_down=1, q=1, cut=1)
-    g.speckle(g.exposed_top() & g.is_("rock.shade"), "grass", 0.1, seed=3)

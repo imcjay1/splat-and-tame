@@ -10,7 +10,16 @@
   ],
   "island": "storm",
   "palettes": [
-    "storm"
+    "storm_a",
+    "storm_ab",
+    "storm_b",
+    "storm_bb",
+    "storm_c",
+    "storm_cb",
+    "storm_d",
+    "storm_db",
+    "storm_e",
+    "storm_eb"
   ],
   "voxelSize": 0.5,
   "voxels": [
@@ -80,24 +89,60 @@
       ],
       "transparency": 0.0,
       "colour": {
-        "storm": "#3FE0D0"
+        "storm_a": "#3FE0D0",
+        "storm_ab": "#3FE0D0",
+        "storm_b": "#3FE0D0",
+        "storm_bb": "#3FE0D0",
+        "storm_c": "#3FE0D0",
+        "storm_cb": "#3FE0D0",
+        "storm_d": "#3FE0D0",
+        "storm_db": "#3FE0D0",
+        "storm_e": "#3FE0D0",
+        "storm_eb": "#3FE0D0"
       }
     }
   ],
   "geometryHash": "69a894b3379c6b77",
   "textureHash": {
-    "storm": "32322e36e58b5363"
+    "storm_a": "4f085037661839a5",
+    "storm_ab": "01f9f7226b32e25c",
+    "storm_b": "2e8f1275399d51b1",
+    "storm_bb": "0d09e9b2e666e5e6",
+    "storm_c": "bf8277d6648c7da0",
+    "storm_cb": "2769b0c62c7d3d88",
+    "storm_d": "37b87b164634d449",
+    "storm_db": "97ecbd80c2314663",
+    "storm_e": "ab3314c3d5ff9c85",
+    "storm_eb": "d00b91f8c81e5231"
   },
   "files": {
     "glb": "assets/kit/meshes/St_TeslaCoil_C.glb",
-    "texture:storm": "assets/kit/textures/St_TeslaCoil_C__storm.png",
-    "preview:storm": "assets/kit/previews/St_TeslaCoil_C__storm.png"
+    "texture:storm_a": "assets/kit/textures/St_TeslaCoil_C__storm_a.png",
+    "preview:storm_a": "assets/kit/previews/St_TeslaCoil_C__storm_a.png",
+    "texture:storm_ab": "assets/kit/textures/St_TeslaCoil_C__storm_ab.png",
+    "preview:storm_ab": "assets/kit/previews/St_TeslaCoil_C__storm_ab.png",
+    "texture:storm_b": "assets/kit/textures/St_TeslaCoil_C__storm_b.png",
+    "preview:storm_b": "assets/kit/previews/St_TeslaCoil_C__storm_b.png",
+    "texture:storm_bb": "assets/kit/textures/St_TeslaCoil_C__storm_bb.png",
+    "preview:storm_bb": "assets/kit/previews/St_TeslaCoil_C__storm_bb.png",
+    "texture:storm_c": "assets/kit/textures/St_TeslaCoil_C__storm_c.png",
+    "preview:storm_c": "assets/kit/previews/St_TeslaCoil_C__storm_c.png",
+    "texture:storm_cb": "assets/kit/textures/St_TeslaCoil_C__storm_cb.png",
+    "preview:storm_cb": "assets/kit/previews/St_TeslaCoil_C__storm_cb.png",
+    "texture:storm_d": "assets/kit/textures/St_TeslaCoil_C__storm_d.png",
+    "preview:storm_d": "assets/kit/previews/St_TeslaCoil_C__storm_d.png",
+    "texture:storm_db": "assets/kit/textures/St_TeslaCoil_C__storm_db.png",
+    "preview:storm_db": "assets/kit/previews/St_TeslaCoil_C__storm_db.png",
+    "texture:storm_e": "assets/kit/textures/St_TeslaCoil_C__storm_e.png",
+    "preview:storm_e": "assets/kit/previews/St_TeslaCoil_C__storm_e.png",
+    "texture:storm_eb": "assets/kit/textures/St_TeslaCoil_C__storm_eb.png",
+    "preview:storm_eb": "assets/kit/previews/St_TeslaCoil_C__storm_eb.png"
   },
   "timings": {
-    "build": 0.037,
-    "mesh": 0.014,
-    "bake": 0.049,
-    "render": 0.369
+    "build": 0.082,
+    "mesh": 0.038,
+    "bake": 0.766,
+    "render": 6.216
   },
   "roblox": {
     "model": null,

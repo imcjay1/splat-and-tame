@@ -8,14 +8,14 @@ from _storm_helpers import *  # noqa: E402,F403
 
 META = {
     "name": "St_LightningRod_L", "category": "prop", "tags": ["storm", "landmark", "solid"], "island": "storm",
-    "islands": ["storm"], "size": (28, 84, 28), "budget": 3000,
+    "islands": ["storm_a", "storm_ab", "storm_b", "storm_bb", "storm_c", "storm_cb", "storm_d", "storm_db", "storm_e", "storm_eb"], "size": (28, 84, 28), "budget": 3000,
     "variants": {"A": {"leg": "metal"}, "B": {"leg": "wood"}},
 }
 
 
 def build(g, ctx):
     leg = ctx.params["leg"]
-    plinth(g, 14, 14, 13.5, 13.5, 5, "rock", seed=1)
+    plinth(g, 14, 14, 9.5, 9.5, 5, "rock", seed=1)
     for (sx, sz) in ((-1, -1), (1, -1), (0, 1)):
         for i in range(30):
             t = i / 29

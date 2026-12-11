@@ -77,10 +77,16 @@ def main():
         sys.path.insert(0, HERE)
         import _sheets
         _sheets.contact(sets[0] if len(sets) == 1 else "all")
+    elif cmd == "sheets":
+        sys.path.insert(0, HERE)
+        import _scenes
+        for st in sets:
+            _scenes.sheets(st)
     elif cmd == "vignette":
         sys.path.insert(0, HERE)
-        import _sheets
-        _sheets.vignettes(sets[0] if len(sets) == 1 else "all", names)
+        import _scenes
+        for st in sets:
+            _scenes.run(st, names)
     else:
         sys.exit(__doc__)
 

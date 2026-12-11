@@ -8,7 +8,7 @@ from _crystal_helpers import *  # noqa: E402,F403
 
 META = {
     "name": "X_FrozenFall", "category": "cliff", "tags": ["crystal", "cliff", "waterfall", "solid"], "island": "crystal",
-    "islands": ["crystal"], "size": (16, 68, 16), "budget": 2500,
+    "islands": ["crystal_a", "crystal_ab", "crystal_b", "crystal_bb", "crystal_c", "crystal_cb", "crystal_d", "crystal_db", "crystal_e", "crystal_eb"], "size": (16, 68, 16), "budget": 2500,
     "variants": {"A": {"vein": None, "trickle": False}, "B": {"vein": "leaf_alt", "trickle": False}, "C": {"vein": None, "trickle": True}},
 }
 
@@ -19,7 +19,6 @@ def build(g, ctx):
     g.box(0, 0, 9, 16, 62, 16, "rock")
     g.box(1, 62, 8, 15, 66, 16, "rock")
     g.strata([(3, "rock.shade"), (20, "rock"), (40, "rock"), (99, "stone")], wobble=1, scale=4, under=("rock",))
-    g.speckle(g.is_("rock"), "rock.shade", 0.1, seed=1)
     g.box(0, 62, 6, 16, 66, 10, "stone")  # lip overhanging the fall
     # ice curtain: 2-wide columns that hang from the lip to the pool, bulging every so often
     for i, x in enumerate(range(1, 15, 2)):

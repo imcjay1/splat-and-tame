@@ -10,7 +10,16 @@
   ],
   "island": "storm",
   "palettes": [
-    "storm"
+    "storm_a",
+    "storm_ab",
+    "storm_b",
+    "storm_bb",
+    "storm_c",
+    "storm_cb",
+    "storm_d",
+    "storm_db",
+    "storm_e",
+    "storm_eb"
   ],
   "voxelSize": 0.5,
   "voxels": [
@@ -80,24 +89,60 @@
       ],
       "transparency": 0.0,
       "colour": {
-        "storm": "#3FE0D0"
+        "storm_a": "#3FE0D0",
+        "storm_ab": "#3FE0D0",
+        "storm_b": "#3FE0D0",
+        "storm_bb": "#3FE0D0",
+        "storm_c": "#3FE0D0",
+        "storm_cb": "#3FE0D0",
+        "storm_d": "#3FE0D0",
+        "storm_db": "#3FE0D0",
+        "storm_e": "#3FE0D0",
+        "storm_eb": "#3FE0D0"
       }
     }
   ],
   "geometryHash": "95de146c6a335ed1",
   "textureHash": {
-    "storm": "ba1f0804d0c0347c"
+    "storm_a": "bc736d24e25829f7",
+    "storm_ab": "ff183762121890cd",
+    "storm_b": "6f097b652b1a9d8e",
+    "storm_bb": "00fe942439fc1d0d",
+    "storm_c": "8d3aa1e853712bd8",
+    "storm_cb": "22687aa6257e3e5a",
+    "storm_d": "f2e4c8f2ece9e0af",
+    "storm_db": "a52d1f38c2a3b546",
+    "storm_e": "3ad3032755ebfe38",
+    "storm_eb": "7a05e0c70162ff65"
   },
   "files": {
     "glb": "assets/kit/meshes/St_BounceVent_B.glb",
-    "texture:storm": "assets/kit/textures/St_BounceVent_B__storm.png",
-    "preview:storm": "assets/kit/previews/St_BounceVent_B__storm.png"
+    "texture:storm_a": "assets/kit/textures/St_BounceVent_B__storm_a.png",
+    "preview:storm_a": "assets/kit/previews/St_BounceVent_B__storm_a.png",
+    "texture:storm_ab": "assets/kit/textures/St_BounceVent_B__storm_ab.png",
+    "preview:storm_ab": "assets/kit/previews/St_BounceVent_B__storm_ab.png",
+    "texture:storm_b": "assets/kit/textures/St_BounceVent_B__storm_b.png",
+    "preview:storm_b": "assets/kit/previews/St_BounceVent_B__storm_b.png",
+    "texture:storm_bb": "assets/kit/textures/St_BounceVent_B__storm_bb.png",
+    "preview:storm_bb": "assets/kit/previews/St_BounceVent_B__storm_bb.png",
+    "texture:storm_c": "assets/kit/textures/St_BounceVent_B__storm_c.png",
+    "preview:storm_c": "assets/kit/previews/St_BounceVent_B__storm_c.png",
+    "texture:storm_cb": "assets/kit/textures/St_BounceVent_B__storm_cb.png",
+    "preview:storm_cb": "assets/kit/previews/St_BounceVent_B__storm_cb.png",
+    "texture:storm_d": "assets/kit/textures/St_BounceVent_B__storm_d.png",
+    "preview:storm_d": "assets/kit/previews/St_BounceVent_B__storm_d.png",
+    "texture:storm_db": "assets/kit/textures/St_BounceVent_B__storm_db.png",
+    "preview:storm_db": "assets/kit/previews/St_BounceVent_B__storm_db.png",
+    "texture:storm_e": "assets/kit/textures/St_BounceVent_B__storm_e.png",
+    "preview:storm_e": "assets/kit/previews/St_BounceVent_B__storm_e.png",
+    "texture:storm_eb": "assets/kit/textures/St_BounceVent_B__storm_eb.png",
+    "preview:storm_eb": "assets/kit/previews/St_BounceVent_B__storm_eb.png"
   },
   "timings": {
-    "build": 0.03,
-    "mesh": 0.013,
-    "bake": 0.058,
-    "render": 1.164
+    "build": 0.003,
+    "mesh": 0.02,
+    "bake": 0.864,
+    "render": 13.45
   },
   "roblox": {
     "model": null,

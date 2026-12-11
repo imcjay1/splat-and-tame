@@ -10,7 +10,16 @@
   ],
   "island": "storm",
   "palettes": [
-    "storm"
+    "storm_a",
+    "storm_ab",
+    "storm_b",
+    "storm_bb",
+    "storm_c",
+    "storm_cb",
+    "storm_d",
+    "storm_db",
+    "storm_e",
+    "storm_eb"
   ],
   "voxelSize": 0.5,
   "voxels": [
@@ -80,24 +89,60 @@
       ],
       "transparency": 0.35,
       "colour": {
-        "storm": "#6EC8F0"
+        "storm_a": "#3A9AB8",
+        "storm_ab": "#3A9AB8",
+        "storm_b": "#3A9AB8",
+        "storm_bb": "#3A9AB8",
+        "storm_c": "#3A9AB8",
+        "storm_cb": "#3A9AB8",
+        "storm_d": "#3A9AB8",
+        "storm_db": "#3A9AB8",
+        "storm_e": "#3A9AB8",
+        "storm_eb": "#3A9AB8"
       }
     }
   ],
   "geometryHash": "65dedab8da57bf37",
   "textureHash": {
-    "storm": "7e7820a0a447fbe3"
+    "storm_a": "b3e99ca4e37421c7",
+    "storm_ab": "b3e99ca4e37421c7",
+    "storm_b": "b57a80c679ca0f64",
+    "storm_bb": "b57a80c679ca0f64",
+    "storm_c": "f887440754bdf9ef",
+    "storm_cb": "f887440754bdf9ef",
+    "storm_d": "d63af0b05dd2ef5f",
+    "storm_db": "d63af0b05dd2ef5f",
+    "storm_e": "5874fbd05d41240b",
+    "storm_eb": "5874fbd05d41240b"
   },
   "files": {
     "glb": "assets/kit/meshes/St_RainOutpost_A.glb",
-    "texture:storm": "assets/kit/textures/St_RainOutpost_A__storm.png",
-    "preview:storm": "assets/kit/previews/St_RainOutpost_A__storm.png"
+    "texture:storm_a": "assets/kit/textures/St_RainOutpost_A__storm_a.png",
+    "preview:storm_a": "assets/kit/previews/St_RainOutpost_A__storm_a.png",
+    "texture:storm_ab": "assets/kit/textures/St_RainOutpost_A__storm_ab.png",
+    "preview:storm_ab": "assets/kit/previews/St_RainOutpost_A__storm_ab.png",
+    "texture:storm_b": "assets/kit/textures/St_RainOutpost_A__storm_b.png",
+    "preview:storm_b": "assets/kit/previews/St_RainOutpost_A__storm_b.png",
+    "texture:storm_bb": "assets/kit/textures/St_RainOutpost_A__storm_bb.png",
+    "preview:storm_bb": "assets/kit/previews/St_RainOutpost_A__storm_bb.png",
+    "texture:storm_c": "assets/kit/textures/St_RainOutpost_A__storm_c.png",
+    "preview:storm_c": "assets/kit/previews/St_RainOutpost_A__storm_c.png",
+    "texture:storm_cb": "assets/kit/textures/St_RainOutpost_A__storm_cb.png",
+    "preview:storm_cb": "assets/kit/previews/St_RainOutpost_A__storm_cb.png",
+    "texture:storm_d": "assets/kit/textures/St_RainOutpost_A__storm_d.png",
+    "preview:storm_d": "assets/kit/previews/St_RainOutpost_A__storm_d.png",
+    "texture:storm_db": "assets/kit/textures/St_RainOutpost_A__storm_db.png",
+    "preview:storm_db": "assets/kit/previews/St_RainOutpost_A__storm_db.png",
+    "texture:storm_e": "assets/kit/textures/St_RainOutpost_A__storm_e.png",
+    "preview:storm_e": "assets/kit/previews/St_RainOutpost_A__storm_e.png",
+    "texture:storm_eb": "assets/kit/textures/St_RainOutpost_A__storm_eb.png",
+    "preview:storm_eb": "assets/kit/previews/St_RainOutpost_A__storm_eb.png"
   },
   "timings": {
-    "build": 0.084,
-    "mesh": 0.049,
-    "bake": 0.157,
-    "render": 1.531
+    "build": 0.068,
+    "mesh": 0.069,
+    "bake": 1.335,
+    "render": 11.617
   },
   "roblox": {
     "model": null,

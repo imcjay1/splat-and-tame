@@ -8,7 +8,7 @@ from _storm_helpers import *  # noqa: E402,F403
 
 META = {
     "name": "St_WindSock", "category": "prop", "tags": ["storm", "decor", "solid"], "island": "storm",
-    "islands": ["storm"], "size": (28, 44, 12), "budget": 1000,
+    "islands": ["storm_a", "storm_ab", "storm_b", "storm_bb", "storm_c", "storm_cb", "storm_d", "storm_db", "storm_e", "storm_eb"], "size": (28, 44, 12), "budget": 1000,
     "variants": {"A": {"cols": ("accent", "snow"), "n": 1}, "B": {"cols": ("leaf", "snow"), "n": 1}, "C": {"cols": ("accent", "leaf"), "n": 2}},
 }
 
@@ -23,7 +23,7 @@ def sock(g, x0, y, z, cols, ln=18, w0=7):
 
 def build(g, ctx):
     p = ctx.params
-    plinth(g, 5, 6, 4.5, 5, 3, "rock", seed=1)
+    plinth(g, 5, 6, 3.5, 4, 3, "rock", seed=1)
     pole(g, 5, 6, 3, 40, w=2, rings=(12,), ring_role="gold")
     g.box(4, 40, 5, 6, 42, 7, "gold")
     g.box(5, 36, 5, 8, 38, 7, "metal")

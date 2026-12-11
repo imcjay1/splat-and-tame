@@ -8,7 +8,7 @@ from _storm_helpers import *  # noqa: E402,F403
 
 META = {
     "name": "St_HailMound", "category": "rock", "tags": ["storm", "decor", "solid"], "island": "storm",
-    "islands": ["storm"], "size": (24, 14, 24), "budget": 1800,
+    "islands": ["storm_a", "storm_ab", "storm_b", "storm_bb", "storm_c", "storm_cb", "storm_d", "storm_db", "storm_e", "storm_eb"], "size": (24, 14, 24), "budget": 1800,
     "variants": {"A": {"s": 0.7}, "B": {"s": 1.0}, "C": {"s": 0.9}},
 }
 

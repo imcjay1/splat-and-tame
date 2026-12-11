@@ -8,7 +8,7 @@ from _crystal_helpers import *  # noqa: E402,F403
 
 META = {
     "name": "X_IceSpire_L", "category": "rock", "tags": ["crystal", "landmark", "solid"], "island": "crystal",
-    "islands": ["crystal"], "size": (28, 76, 28), "budget": 2500,
+    "islands": ["crystal_a", "crystal_ab", "crystal_b", "crystal_bb", "crystal_c", "crystal_cb", "crystal_d", "crystal_db", "crystal_e", "crystal_eb"], "size": (28, 76, 28), "budget": 2500,
     "variants": {"A": {"kind": "single", "roles": ["leaf", "leaf_alt"]}, "B": {"kind": "twin", "roles": ["leaf", "leaf_alt"]},
                  "C": {"kind": "tiers", "roles": ["leaf_alt", "leaf"]}},
 }
@@ -16,7 +16,7 @@ META = {
 
 def build(g, ctx):
     k, r = ctx.params["kind"], ctx.params["roles"]
-    mound(g, 14, 14, 13, 12, 4, "rock", seed=1)
+    mound(g, 14, 14, 9, 8, 4, "rock", seed=1)
     if k == "single":
         shard(g, 14, 14, 3, 11, 70, lean=(2, 0), role=r[0], taper_from=0.7, glow=True, pt=1.0)
         shard(g, 6, 18, 3, 5, 22, lean=(-4, 2), role=r[1])

@@ -11,7 +11,16 @@
   ],
   "island": "storm",
   "palettes": [
-    "storm"
+    "storm_a",
+    "storm_ab",
+    "storm_b",
+    "storm_bb",
+    "storm_c",
+    "storm_cb",
+    "storm_d",
+    "storm_db",
+    "storm_e",
+    "storm_eb"
   ],
   "voxelSize": 0.5,
   "voxels": [
@@ -81,7 +90,16 @@
       ],
       "transparency": 0.0,
       "colour": {
-        "storm": "#3FE0D0"
+        "storm_a": "#3FE0D0",
+        "storm_ab": "#3FE0D0",
+        "storm_b": "#3FE0D0",
+        "storm_bb": "#3FE0D0",
+        "storm_c": "#3FE0D0",
+        "storm_cb": "#3FE0D0",
+        "storm_d": "#3FE0D0",
+        "storm_db": "#3FE0D0",
+        "storm_e": "#3FE0D0",
+        "storm_eb": "#3FE0D0"
       }
     },
     {
@@ -101,24 +119,60 @@
       ],
       "transparency": 0.35,
       "colour": {
-        "storm": "#6EC8F0"
+        "storm_a": "#3A9AB8",
+        "storm_ab": "#3A9AB8",
+        "storm_b": "#3A9AB8",
+        "storm_bb": "#3A9AB8",
+        "storm_c": "#3A9AB8",
+        "storm_cb": "#3A9AB8",
+        "storm_d": "#3A9AB8",
+        "storm_db": "#3A9AB8",
+        "storm_e": "#3A9AB8",
+        "storm_eb": "#3A9AB8"
       }
     }
   ],
   "geometryHash": "b8eda7ba0635efc4",
   "textureHash": {
-    "storm": "c6898b14e833bd30"
+    "storm_a": "d85a7a1a064db509",
+    "storm_ab": "ea97682a71e82433",
+    "storm_b": "cf26f9dc236178f8",
+    "storm_bb": "53f2c0c755251c49",
+    "storm_c": "5cbaefab04bc1647",
+    "storm_cb": "b4d59a020844cb5c",
+    "storm_d": "0e6eac118ebf2629",
+    "storm_db": "b65afd75fd887b4b",
+    "storm_e": "24575eac459ba901",
+    "storm_eb": "56ebfc03cf255aa0"
   },
   "files": {
     "glb": "assets/kit/meshes/St_AnvilForge_B.glb",
-    "texture:storm": "assets/kit/textures/St_AnvilForge_B__storm.png",
-    "preview:storm": "assets/kit/previews/St_AnvilForge_B__storm.png"
+    "texture:storm_a": "assets/kit/textures/St_AnvilForge_B__storm_a.png",
+    "preview:storm_a": "assets/kit/previews/St_AnvilForge_B__storm_a.png",
+    "texture:storm_ab": "assets/kit/textures/St_AnvilForge_B__storm_ab.png",
+    "preview:storm_ab": "assets/kit/previews/St_AnvilForge_B__storm_ab.png",
+    "texture:storm_b": "assets/kit/textures/St_AnvilForge_B__storm_b.png",
+    "preview:storm_b": "assets/kit/previews/St_AnvilForge_B__storm_b.png",
+    "texture:storm_bb": "assets/kit/textures/St_AnvilForge_B__storm_bb.png",
+    "preview:storm_bb": "assets/kit/previews/St_AnvilForge_B__storm_bb.png",
+    "texture:storm_c": "assets/kit/textures/St_AnvilForge_B__storm_c.png",
+    "preview:storm_c": "assets/kit/previews/St_AnvilForge_B__storm_c.png",
+    "texture:storm_cb": "assets/kit/textures/St_AnvilForge_B__storm_cb.png",
+    "preview:storm_cb": "assets/kit/previews/St_AnvilForge_B__storm_cb.png",
+    "texture:storm_d": "assets/kit/textures/St_AnvilForge_B__storm_d.png",
+    "preview:storm_d": "assets/kit/previews/St_AnvilForge_B__storm_d.png",
+    "texture:storm_db": "assets/kit/textures/St_AnvilForge_B__storm_db.png",
+    "preview:storm_db": "assets/kit/previews/St_AnvilForge_B__storm_db.png",
+    "texture:storm_e": "assets/kit/textures/St_AnvilForge_B__storm_e.png",
+    "preview:storm_e": "assets/kit/previews/St_AnvilForge_B__storm_e.png",
+    "texture:storm_eb": "assets/kit/textures/St_AnvilForge_B__storm_eb.png",
+    "preview:storm_eb": "assets/kit/previews/St_AnvilForge_B__storm_eb.png"
   },
   "timings": {
-    "build": 0.155,
-    "mesh": 0.167,
-    "bake": 0.324,
-    "render": 2.428
+    "build": 0.079,
+    "mesh": 0.109,
+    "bake": 2.044,
+    "render": 15.799
   },
   "roblox": {
     "model": null,

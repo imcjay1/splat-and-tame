@@ -10,7 +10,16 @@
   ],
   "island": "storm",
   "palettes": [
-    "storm"
+    "storm_a",
+    "storm_ab",
+    "storm_b",
+    "storm_bb",
+    "storm_c",
+    "storm_cb",
+    "storm_d",
+    "storm_db",
+    "storm_e",
+    "storm_eb"
   ],
   "voxelSize": 0.5,
   "voxels": [
@@ -66,18 +75,45 @@
   ],
   "geometryHash": "8f1e5f8c7890bae3",
   "textureHash": {
-    "storm": "b771a4f3d447d9cb"
+    "storm_a": "e37423d77c27fa55",
+    "storm_ab": "7353b12e9952b11b",
+    "storm_b": "e8d60c787086fd10",
+    "storm_bb": "209b48d27cad2968",
+    "storm_c": "26586c6829291a44",
+    "storm_cb": "d9018946230d23aa",
+    "storm_d": "7e6698af2d8e4f51",
+    "storm_db": "959a19181067429f",
+    "storm_e": "262b7c6449b16a18",
+    "storm_eb": "071661af551d763a"
   },
   "files": {
     "glb": "assets/kit/meshes/St_AirshipHull_A.glb",
-    "texture:storm": "assets/kit/textures/St_AirshipHull_A__storm.png",
-    "preview:storm": "assets/kit/previews/St_AirshipHull_A__storm.png"
+    "texture:storm_a": "assets/kit/textures/St_AirshipHull_A__storm_a.png",
+    "preview:storm_a": "assets/kit/previews/St_AirshipHull_A__storm_a.png",
+    "texture:storm_ab": "assets/kit/textures/St_AirshipHull_A__storm_ab.png",
+    "preview:storm_ab": "assets/kit/previews/St_AirshipHull_A__storm_ab.png",
+    "texture:storm_b": "assets/kit/textures/St_AirshipHull_A__storm_b.png",
+    "preview:storm_b": "assets/kit/previews/St_AirshipHull_A__storm_b.png",
+    "texture:storm_bb": "assets/kit/textures/St_AirshipHull_A__storm_bb.png",
+    "preview:storm_bb": "assets/kit/previews/St_AirshipHull_A__storm_bb.png",
+    "texture:storm_c": "assets/kit/textures/St_AirshipHull_A__storm_c.png",
+    "preview:storm_c": "assets/kit/previews/St_AirshipHull_A__storm_c.png",
+    "texture:storm_cb": "assets/kit/textures/St_AirshipHull_A__storm_cb.png",
+    "preview:storm_cb": "assets/kit/previews/St_AirshipHull_A__storm_cb.png",
+    "texture:storm_d": "assets/kit/textures/St_AirshipHull_A__storm_d.png",
+    "preview:storm_d": "assets/kit/previews/St_AirshipHull_A__storm_d.png",
+    "texture:storm_db": "assets/kit/textures/St_AirshipHull_A__storm_db.png",
+    "preview:storm_db": "assets/kit/previews/St_AirshipHull_A__storm_db.png",
+    "texture:storm_e": "assets/kit/textures/St_AirshipHull_A__storm_e.png",
+    "preview:storm_e": "assets/kit/previews/St_AirshipHull_A__storm_e.png",
+    "texture:storm_eb": "assets/kit/textures/St_AirshipHull_A__storm_eb.png",
+    "preview:storm_eb": "assets/kit/previews/St_AirshipHull_A__storm_eb.png"
   },
   "timings": {
-    "build": 0.074,
-    "mesh": 0.03,
-    "bake": 0.225,
-    "render": 1.532
+    "build": 0.096,
+    "mesh": 0.018,
+    "bake": 2.47,
+    "render": 20.73
   },
   "roblox": {
     "model": null,

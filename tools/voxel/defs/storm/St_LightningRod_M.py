@@ -9,14 +9,14 @@ from _storm_helpers import *  # noqa: E402,F403
 
 META = {
     "name": "St_LightningRod_M", "category": "prop", "tags": ["storm", "decor", "solid"], "island": "storm",
-    "islands": ["storm"], "size": (16, 56, 16), "budget": 1500,
+    "islands": ["storm_a", "storm_ab", "storm_b", "storm_bb", "storm_c", "storm_cb", "storm_d", "storm_db", "storm_e", "storm_eb"], "size": (16, 56, 16), "budget": 1500,
     "variants": {"A": {"kind": "pennant"}, "B": {"kind": "prongs"}, "C": {"kind": "scorch"}},
 }
 
 
 def build(g, ctx):
     k = ctx.params["kind"]
-    plinth(g, 8, 8, 7.5, 7.5, 4, "rock", seed=1)
+    plinth(g, 8, 8, 5.5, 5.5, 4, "rock", seed=1)
     g.chamfer_box(5, 4, 5, 11, 6, 11, "stone", corner=1)
     pole(g, 8, 8, 6, 46, w=2, rings=(14, 24, 34))
     g.box(7, 46, 7, 9, 50, 9, "gold")
@@ -31,7 +31,6 @@ def build(g, ctx):
             g.box(8 + dx, 41, 8 + dz, 8 + dx + 1, 46, 8 + dz + 1, "metal.light")
     if k == "scorch":
         bolt(g, 13, 12, 3, 10, seed=2)
-        g.patches(g.solid & (g.Y < 5), "ink", scale=3, threshold=0.55)
         g.box(1, 4, 5, 3, 7, 9, "rock.shade")
     slate_skin(g, drip=1)
     g.paint(g.is_any("stone") & (g.Y < 6), "stone")

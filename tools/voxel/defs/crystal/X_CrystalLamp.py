@@ -8,7 +8,7 @@ from _crystal_helpers import *  # noqa: E402,F403
 
 META = {
     "name": "X_CrystalLamp", "category": "prop", "tags": ["crystal", "decor", "solid"], "island": "crystal",
-    "islands": ["crystal"], "size": (16, 32, 8), "budget": 700,
+    "islands": ["crystal_a", "crystal_ab", "crystal_b", "crystal_bb", "crystal_c", "crystal_cb", "crystal_d", "crystal_db", "crystal_e", "crystal_eb"], "size": (16, 32, 8), "budget": 700,
     "variants": {"A": {"role": "leaf", "n": 1}, "B": {"role": "leaf_alt", "n": 1}, "C": {"role": "leaf", "n": 2}},
 }
 

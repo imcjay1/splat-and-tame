@@ -9,7 +9,7 @@ from _storm_helpers import *  # noqa: E402,F403
 
 META = {
     "name": "St_BoltStone", "category": "rock", "tags": ["rock", "storm", "solid"], "island": "storm",
-    "islands": ["storm"], "size": (28, 22, 26), "budget": 2000,
+    "islands": ["storm_a", "storm_ab", "storm_b", "storm_bb", "storm_c", "storm_cb", "storm_d", "storm_db", "storm_e", "storm_eb"], "size": (28, 22, 26), "budget": 2000,
     "variants": {"A": {"cracks": 1, "split": False}, "B": {"cracks": 2, "split": True}, "C": {"cracks": 1, "split": False, "debris": True}},
 }
 
@@ -24,7 +24,6 @@ def build(g, ctx):
         g.box(13, 0, 0, 16, 22, 26, None)
         g.box(16, 0, 0, 28, 22, 26, None) if False else None
     g.strata([(3, "rock.shade"), (9, "rock"), (99, "stone")], wobble=1, scale=5, under=("rock",))
-    g.speckle(g.is_any("rock", "stone"), "rock.shade", 0.1, seed=1)
     # strike crack: a jagged Neon line down the front face and over the top
     rng = ctx.rng
     for c in range(p["cracks"]):
@@ -36,9 +35,9 @@ def build(g, ctx):
                 z += 1
             if z < g.D and (y % 4 != 0):
                 g.set(x, y, z, "glow")
-    g.patches(g.solid & (g.Y < 3), "ink", scale=3, threshold=0.5)
     g.paint(g.exposed_top() & g.is_any("stone") & (g.Y > 12), "stone.light")
     g.grass_cap("grass", depth=1, drip=1, drip_chance=0.3, under=("stone",))
     if p.get("debris"):
         for (x, z) in ((2, 3), (24, 4), (25, 16)):
             g.box(x, 0, z, x + 3, 2, z + 3, "rock"); g.box(x, 2, z, x + 2, 3, z + 2, "stone")
+    edge_hi(g, ("stone", "rock"), "stone.light")

@@ -15,7 +15,7 @@ from voxkit.grid import VoxelGrid  # noqa: E402
 
 TITLES = {"crystal": "Glassreach (crystal) kit: proof batch v1 (scale block = 2x5 stud player)",
           "storm": "Thunderhead (storm) kit: proof batch v1 (scale block = 2x5 stud player)"}
-PAL = {"crystal": "crystal", "storm": "storm"}
+PAL = {"crystal": "crystal_a", "storm": "storm_a"}
 
 
 def _defs(setname, names=()):

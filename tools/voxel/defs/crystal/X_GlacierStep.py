@@ -1,6 +1,6 @@
-"""Glacier step: a giant stepped ice mass, banded in blue, pale and deep blue, frost on every tread, crevasses cut in the
-risers, icicle drips at the ledges and a few shards on top. About 32 x 22 x 24 studs. Variants A four tiers, B three tiers
-with crystals. Front is -Z. Anchor = bottom centre."""
+"""Glacier step: an irregular ice-fall climbing back and to the left in uneven blocks (not concentric tiers), three big
+colour bands, frost caps, crevasses, tall serac blades and a few crystals. About 32 x 26 x 24 studs. Variants A and B (B with
+crystals). Front is -Z. Anchor = bottom centre."""
 import os
 import sys
 
@@ -9,45 +9,34 @@ from _crystal_helpers import *  # noqa: E402,F403
 
 META = {
     "name": "X_GlacierStep", "category": "cliff", "tags": ["cliff", "crystal", "solid", "landmark"], "island": "crystal",
-    "islands": ["crystal"], "size": (64, 52, 48), "budget": 4500,
-    "variants": {"A": {"tiers": 4, "cry": False}, "B": {"tiers": 3, "cry": True}},
+    "islands": ["crystal_a", "crystal_ab", "crystal_b", "crystal_bb", "crystal_c", "crystal_cb", "crystal_d", "crystal_db", "crystal_e", "crystal_eb"], "size": (64, 56, 48), "budget": 4500,
+    "variants": {"A": {"cry": False, "seed": 1}, "B": {"cry": True, "seed": 2}},
 }
 
 
 def build(g, ctx):
     W, H, D = g.shape
-    n = ctx.params["tiers"]
-    th = 40 // n if n == 4 else 13
-    rng = ctx.rng
-    zs = []
-    for i in range(n):
-        z0 = i * (40 // n)
-        zs.append(z0)
-        g.chamfer_box(i * 6, 0, z0, W - i * 2, (i + 1) * th, D, "leaf", corner=3)
-    g.strata([(6, "leaf.shade"), (14, "leaf"), (20, "leaf.light"), (28, "leaf"), (99, "leaf.light")], wobble=2, scale=5, under=("leaf",))
-    g.speckle(g.is_any("leaf", "leaf.light"), "leaf.shade", 0.04, seed=1)
-    g.paint(g.exposed_top(), "grass")
-    g.speckle(g.is_("grass"), "grass.light", 0.3, seed=3)
-    g.speckle(g.is_("grass"), "grass.shade", 0.1, seed=4)
-    for i in range(n):
-        z0 = zs[i]
-        top = (i + 1) * th
-        for k in range(3):
-            x = int(rng.integers(i * 6 + 6, W - i * 2 - 6))
-            if i > 0:
-                g.box(x, top - th + 1, z0, x + 1, top, z0 + 3, "leaf.shade")
-            else:
-                g.box(x, 2, 0, x + 1, top, 3, "leaf.shade")
-        for x in range(i * 6 + 5, W - i * 2 - 4, 7):
-            icicle(g, x, z0 + 1, top - 3, 3, int(rng.integers(4, 8)), role="leaf")
-        g.set(int(rng.integers(i * 6 + 8, W - i * 2 - 8)), top - 4, z0, "glow")
-        for k in range(2):
-            sx = int(rng.integers(i * 6 + 4, W - i * 2 - 12)); sz = z0 + int(rng.integers(2, 10))
-            sw, sh = int(rng.integers(4, 9)), int(rng.integers(3, 7))
-            g.chamfer_box(sx, top, sz, sx + sw, top + sh, sz + sw, "leaf.light", corner=1)
-            g.paint(g.exposed_top() & (g.Y == top + sh - 1), "trim")
+    rng = np.random.default_rng(ctx.params["seed"] * 11)
+    blocks = [(0, 0, 60, 30, 14), (4, 8, 50, 34, 24), (10, 16, 36, 40, 34), (22, 22, 38, 48, 44)]
+    tops = []
+    for (x0, z0, x1, z1, h) in blocks:
+        x0 += int(rng.integers(-2, 3)); x1 += int(rng.integers(-3, 3))
+        g.chamfer_box(max(0, x0), 0, z0, min(W, x1), h, z1, "ice", corner=2)
+        tops.append((x0, z0, x1, z1, h))
+    g.strata([(5, "ice.shade"), (22, "ice"), (99, "ice.light")], wobble=0, scale=6, under=("ice",))
+    g.paint(g.exposed_top(), "snow")
+    edge_hi(g, ("snow",), "snow.light")
+    edge_hi(g, ("ice", "ice.light"), "ice.light")
+    for (x0, z0, x1, z1, h) in tops:
+        for x in range(max(0, x0) + 4, min(W, x1) - 3, 9):
+            icicle(g, x, z0 + 1, h - 3, 3, int(rng.integers(4, 8)), role="ice")
+        cx = int(rng.integers(max(0, x0) + 5, max(max(0, x0) + 7, min(W, x1) - 8)))
+        g.box(cx, 2, z0, cx + 2, h - 2, z0 + 3, "ice.shade")
+    # tall serac blades
+    for (x, z, h) in ((14, 26, 18), (36, 36, 16), (52, 32, 20), (28, 40, 14)):
+        base = 44 if z > 36 else (34 if z > 28 else 24)
+        facet_shard(g, x, z, base, 6, 5, h, "ice" if x % 2 else "leaf_alt", lean=(1, 0), slant=1 if x % 2 else -1)
     if ctx.params["cry"]:
-        top = n * th
-        shard(g, 24, 38, top, 6, 18, lean=(-1, 0), role="leaf_alt", q=2)
-        shard(g, 36, 40, top, 5, 13, lean=(1, 1), role="leaf", q=1)
-        shard(g, 16, 34, top, 4, 9, lean=(-2, 0), role="leaf", q=1)
+        facet_shard(g, 30, 38, 44, 8, 6, 20, "leaf_alt", lean=(-2, 0), slant=1, core=True)
+        facet_shard(g, 42, 40, 44, 5, 4, 12, "ice", lean=(2, 1), slant=-1)
+    glow_dots(g, g.exposed_side() & g.is_any("ice", "ice.light") & (g.Y > 6), 3, seed=2)
