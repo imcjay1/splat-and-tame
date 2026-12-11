@@ -12,10 +12,15 @@
   "island": "candy",
   "palettes": [
     "candy_a",
+    "candy_ab",
     "candy_b",
+    "candy_bb",
     "candy_c",
+    "candy_cb",
     "candy_d",
-    "candy_e"
+    "candy_db",
+    "candy_e",
+    "candy_eb"
   ],
   "voxelSize": 0.5,
   "voxels": [
@@ -30,20 +35,20 @@
   ],
   "meshSizeStuds": [
     11.0,
-    12.0,
+    11.5,
     10.5
   ],
   "pivotOffset": [
     -0.0,
-    -6.0,
+    -5.75,
     0.25
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 520,
+  "tris": 652,
   "budget": 2500,
   "overBudget": false,
-  "voxelCount": 1442,
+  "voxelCount": 1446,
   "atlas": {
     "width": 256,
     "height": 256,
@@ -54,47 +59,62 @@
       "name": "C_RockCandy_Cluster_A",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 520,
+      "tris": 652,
       "size": [
         11.0,
-        12.0,
+        11.5,
         10.5
       ],
       "centre": [
         0.0,
-        6.0,
+        5.75,
         -0.25
       ],
       "transparency": 0.0,
       "colour": null
     }
   ],
-  "geometryHash": "0de9f81f482b89fb",
+  "geometryHash": "beb97b55cb8c59f7",
   "textureHash": {
-    "candy_a": "68797295c8df08f6",
-    "candy_b": "6bde44457f049bd5",
-    "candy_c": "863c2664c36d44e8",
-    "candy_d": "0cea2f0b20266681",
-    "candy_e": "1a1ca6afc00998a0"
+    "candy_a": "8ee4b792cc5eb0a7",
+    "candy_ab": "a395d1e68ee668d9",
+    "candy_b": "0646d2fa97b8afed",
+    "candy_bb": "438129fce405b45b",
+    "candy_c": "0c579694387795ea",
+    "candy_cb": "eccc469dfc69001e",
+    "candy_d": "bbddfa80284a40cb",
+    "candy_db": "49531f237cbdaa1f",
+    "candy_e": "440cd4a67f062e9e",
+    "candy_eb": "876c6a663e9d6495"
   },
   "files": {
     "glb": "assets/kit/meshes/C_RockCandy_Cluster_A.glb",
     "texture:candy_a": "assets/kit/textures/C_RockCandy_Cluster_A__candy_a.png",
     "preview:candy_a": "assets/kit/previews/C_RockCandy_Cluster_A__candy_a.png",
+    "texture:candy_ab": "assets/kit/textures/C_RockCandy_Cluster_A__candy_ab.png",
+    "preview:candy_ab": "assets/kit/previews/C_RockCandy_Cluster_A__candy_ab.png",
     "texture:candy_b": "assets/kit/textures/C_RockCandy_Cluster_A__candy_b.png",
     "preview:candy_b": "assets/kit/previews/C_RockCandy_Cluster_A__candy_b.png",
+    "texture:candy_bb": "assets/kit/textures/C_RockCandy_Cluster_A__candy_bb.png",
+    "preview:candy_bb": "assets/kit/previews/C_RockCandy_Cluster_A__candy_bb.png",
     "texture:candy_c": "assets/kit/textures/C_RockCandy_Cluster_A__candy_c.png",
     "preview:candy_c": "assets/kit/previews/C_RockCandy_Cluster_A__candy_c.png",
+    "texture:candy_cb": "assets/kit/textures/C_RockCandy_Cluster_A__candy_cb.png",
+    "preview:candy_cb": "assets/kit/previews/C_RockCandy_Cluster_A__candy_cb.png",
     "texture:candy_d": "assets/kit/textures/C_RockCandy_Cluster_A__candy_d.png",
     "preview:candy_d": "assets/kit/previews/C_RockCandy_Cluster_A__candy_d.png",
+    "texture:candy_db": "assets/kit/textures/C_RockCandy_Cluster_A__candy_db.png",
+    "preview:candy_db": "assets/kit/previews/C_RockCandy_Cluster_A__candy_db.png",
     "texture:candy_e": "assets/kit/textures/C_RockCandy_Cluster_A__candy_e.png",
-    "preview:candy_e": "assets/kit/previews/C_RockCandy_Cluster_A__candy_e.png"
+    "preview:candy_e": "assets/kit/previews/C_RockCandy_Cluster_A__candy_e.png",
+    "texture:candy_eb": "assets/kit/textures/C_RockCandy_Cluster_A__candy_eb.png",
+    "preview:candy_eb": "assets/kit/previews/C_RockCandy_Cluster_A__candy_eb.png"
   },
   "timings": {
-    "build": 0.062,
-    "mesh": 0.022,
-    "bake": 0.485,
-    "render": 5.316
+    "build": 0.012,
+    "mesh": 0.002,
+    "bake": 0.534,
+    "render": 9.176
   },
   "roblox": {
     "model": null,

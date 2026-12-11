@@ -36,7 +36,7 @@ def build(g, ctx):
     # the top marshmallow: toasted (A, C) or dipped in chocolate with a cream drip (B)
     top = g.exposed_top() & (g.Y >= y - 2)
     if v != "B":
-        g.paint(top, "bark")
+        g.paint(top, CHOC)
         g.paint(top & ((g.X + g.Z) % 2 == 0), CARAMEL)
     else:
         dip = g.solid & (g.Y >= y - 3)

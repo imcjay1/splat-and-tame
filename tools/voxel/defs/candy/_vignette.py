@@ -1,5 +1,5 @@
 """Vignette: composes a Sugar Shelf stage corner from the kit meshes and renders it with the voxkit preview renderer
-(one merged mesh, atlases stacked). Output: assets/kit/previews/vignette_candy_v1.png (and a close-up)."""
+(one merged mesh, atlases stacked). Output: assets/kit/previews/vignette_candy_v2.png (and a close-up)."""
 import copy
 import math
 import os
@@ -23,7 +23,7 @@ def mint_ground():
     return palmod.load('candy_b')   # Mint Garden ground so props do not vanish into the pink
 
 
-palette_for['GrassTile'] = mint_ground()
+palette_for['T_Ground_Flat'] = mint_ground()
 
 
 def prep(def_name, asset, params=None, defs=HERE, closed_open=True):
@@ -100,7 +100,7 @@ def scene():
     # ground: pink icing tiles from the generic GrassTile (re-skinned by the candy palette), a wafer road down the middle
     for i in range(-4, 4):
         for j in range(-3, 3):
-            add("GrassTile", "GrassTile", i * 16 + 8, j * 16 + 8, 0, 0.0, MAIN_DEFS)
+            add("T_Ground_Flat", "T_Ground_Flat_" + "ACAD"[(i + j) % 4], i * 16 + 8, j * 16 + 8, 0, 0.0, os.path.join(MAIN_DEFS, "terrain"))
     for j in range(-3, 3):
         add("WaferTile", "C_WaferTile_A" if j % 2 == 0 else "C_WaferTile_C", 0, j * 16 + 8, 0, 0.0)
     # the arch over the road
@@ -173,7 +173,7 @@ def main():
     dr = ImageDraw.Draw(img)
     f = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 26)
     dr.text((24, 18), f"Splat and Tame: Sugar Shelf kit vignette, a bazaar corner  ({len(S)} placed pieces, {res.tris} tris)", fill=(30, 40, 70), font=f)
-    img.save(os.path.join(out, "vignette_candy_v1.png"), optimize=True)
+    img.save(os.path.join(out, "vignette_candy_v2.png"), optimize=True)
     print("vignette written", img.size, round(time.perf_counter() - t0), "s")
 
 

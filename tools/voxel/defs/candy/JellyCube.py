@@ -1,9 +1,9 @@
 """Jelly mould: a wobbly jelly, shoulder stepped in at the top, with a glossy top face, a cream topping and a cherry.
-M 7 studs, L 11. Three jelly colours: A the area colour (strawberry on Sugar Shelf A), B blueberry, C orange.
-Anchor = centre of the base. (Translucent jelly Glass roles are with the palette builder; until then these are opaque.)"""
+M 7 studs, L 11. Three Glass jellies: A strawberry (jelly), B lime (jelly_lime), C blueberry (jelly_blue).
+Anchor = centre of the base. (The preview renderer shows Glass as opaque.)"""
 from _helpers_candy import *
 
-JELLY = {"A": PINK, "B": BLUE, "C": ORANGE}
+JELLY_ROLE = {"A": JELLY, "B": JELLY_LIME, "C": JELLY_BLUE}
 
 META = {
     "name": "C_JellyCube",
@@ -19,7 +19,7 @@ META = {
 def build(g, ctx):
     W, H, D = g.shape
     k = ctx.params["look"]
-    role = JELLY[k]
+    role = JELLY_ROLE[k]
     top = H - 6                                    # room above for the cream and the cherry
     g.chamfer_box(0, 0, 0, W, 2, D, CREAM, corner=1)
     t = top
@@ -32,7 +32,6 @@ def build(g, ctx):
     for z in range(3, D - 3, 4):
         g.box(1, 3, z, 2, t - 3, z + 1, None)
     g.paint(g.exposed_top() & g.is_(role), lt(role))
-    g.paint(g.is_(role) & (g.Y < 4), sh(role))
     # a pale fruit cube sitting in the topping, cream and a cherry
     cx, cz = W // 2, D // 2
     rr = 3 if W < 18 else 5

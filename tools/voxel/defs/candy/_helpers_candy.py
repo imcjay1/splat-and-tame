@@ -25,24 +25,25 @@ PINK, MINT, LEMON, LILAC = "roof", "leaf", "cloth.shade", "leaf_alt"
 ICING = "leaf"             # soft frosting: the area's pastel partner colour (pink-light, mint, caramel, lime, lilac)
 CREAM = "trim"             # whipped cream, marshmallow, sugar
 SUGAR = "stone"
-ORANGE = "wood.shade"      # tangerine
-BLUE = "snow.shade"        # blueberry periwinkle (fixed)
-CHOC = "bark"              # dark chocolate (#7A4630)
-MILK = "bark.light"        # milk chocolate
+ORANGE = "orange"          # tangerine
+BLUE = "sky"               # blueberry periwinkle (fixed, with ramps)
+CHOC = "choc"              # dark chocolate
+MILK = "choc.light"        # milk chocolate
 CARAMEL = "soil.shade"     # golden caramel
 TOFFEE = "soil.shade.dark" # toffee brown
 BISCUIT = "soil"           # biscuit / sponge
 WAFER = "wood"             # wafer
 LIC = "ink"                # licorice
-JELLY = "water"            # translucent (Glass part)
+JELLY = "jelly"            # translucent pink (Glass part); jelly_lime, jelly_blue are the other tints
+JELLY_LIME, JELLY_BLUE = "jelly_lime", "jelly_blue"
 GLOW = "glow"              # Neon, used sparingly
 SWEETS = [PINK, MINT, LEMON, LILAC, BLUE, ORANGE]
 
 
 def sh(r):
-    """Shade of a role. Lilac and blue derive to saturated violet and navy, so they keep their own tone instead;
+    """Shade of a role. Lilac derives to a saturated violet, so they keep their own tone instead;
     use .light on top for the form."""
-    return r if r in (LILAC, BLUE) else r + ".shade"
+    return r if r == LILAC else r + ".shade"
 
 
 def lt(r):

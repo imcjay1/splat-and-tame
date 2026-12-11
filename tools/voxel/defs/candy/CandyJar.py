@@ -4,7 +4,7 @@ Anchor = base centre."""
 from _helpers_candy import *
 
 MIX = {"A": [PINK, MINT, LEMON, LILAC, ORANGE], "B": [PINK, LILAC, lt(PINK), BLUE], "C": [MINT, LEMON, lt(MINT), CREAM]}
-GLASS = "water.light"
+GLASS = "jelly_blue.light"   # pale Glass, the same on every area palette
 
 META = {
     "name": "C_CandyJar",

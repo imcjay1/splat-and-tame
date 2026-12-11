@@ -12,10 +12,15 @@
   "island": "candy",
   "palettes": [
     "candy_a",
+    "candy_ab",
     "candy_b",
+    "candy_bb",
     "candy_c",
+    "candy_cb",
     "candy_d",
-    "candy_e"
+    "candy_db",
+    "candy_e",
+    "candy_eb"
   ],
   "voxelSize": 0.5,
   "voxels": [
@@ -71,30 +76,45 @@
   ],
   "geometryHash": "b35c9c2fed43f319",
   "textureHash": {
-    "candy_a": "288d61106366d4fe",
-    "candy_b": "fc381eda3b56ab33",
-    "candy_c": "5728b99a5317c8d7",
-    "candy_d": "2234f02affc58e1e",
-    "candy_e": "064d9d8abdf738b4"
+    "candy_a": "fab97def509a09e6",
+    "candy_ab": "2a317caa74b44fb0",
+    "candy_b": "d5f13db2e74ad258",
+    "candy_bb": "34f9d05f0e4ef4e2",
+    "candy_c": "4e9b1cb847f932be",
+    "candy_cb": "51e23fee7ef7fff1",
+    "candy_d": "468810c4cc378884",
+    "candy_db": "b11f1095c6b06153",
+    "candy_e": "477ccfcc7be64b96",
+    "candy_eb": "bcb1eeeeb6df4ca0"
   },
   "files": {
     "glb": "assets/kit/meshes/C_Lollipop_L_A.glb",
     "texture:candy_a": "assets/kit/textures/C_Lollipop_L_A__candy_a.png",
     "preview:candy_a": "assets/kit/previews/C_Lollipop_L_A__candy_a.png",
+    "texture:candy_ab": "assets/kit/textures/C_Lollipop_L_A__candy_ab.png",
+    "preview:candy_ab": "assets/kit/previews/C_Lollipop_L_A__candy_ab.png",
     "texture:candy_b": "assets/kit/textures/C_Lollipop_L_A__candy_b.png",
     "preview:candy_b": "assets/kit/previews/C_Lollipop_L_A__candy_b.png",
+    "texture:candy_bb": "assets/kit/textures/C_Lollipop_L_A__candy_bb.png",
+    "preview:candy_bb": "assets/kit/previews/C_Lollipop_L_A__candy_bb.png",
     "texture:candy_c": "assets/kit/textures/C_Lollipop_L_A__candy_c.png",
     "preview:candy_c": "assets/kit/previews/C_Lollipop_L_A__candy_c.png",
+    "texture:candy_cb": "assets/kit/textures/C_Lollipop_L_A__candy_cb.png",
+    "preview:candy_cb": "assets/kit/previews/C_Lollipop_L_A__candy_cb.png",
     "texture:candy_d": "assets/kit/textures/C_Lollipop_L_A__candy_d.png",
     "preview:candy_d": "assets/kit/previews/C_Lollipop_L_A__candy_d.png",
+    "texture:candy_db": "assets/kit/textures/C_Lollipop_L_A__candy_db.png",
+    "preview:candy_db": "assets/kit/previews/C_Lollipop_L_A__candy_db.png",
     "texture:candy_e": "assets/kit/textures/C_Lollipop_L_A__candy_e.png",
-    "preview:candy_e": "assets/kit/previews/C_Lollipop_L_A__candy_e.png"
+    "preview:candy_e": "assets/kit/previews/C_Lollipop_L_A__candy_e.png",
+    "texture:candy_eb": "assets/kit/textures/C_Lollipop_L_A__candy_eb.png",
+    "preview:candy_eb": "assets/kit/previews/C_Lollipop_L_A__candy_eb.png"
   },
   "timings": {
-    "build": 0.023,
-    "mesh": 0.003,
-    "bake": 0.617,
-    "render": 5.196
+    "build": 0.003,
+    "mesh": 0.015,
+    "bake": 0.667,
+    "render": 6.296
   },
   "roblox": {
     "model": null,

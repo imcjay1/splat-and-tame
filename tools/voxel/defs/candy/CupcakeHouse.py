@@ -44,7 +44,7 @@ def build(g, ctx):
     # cherry on top
     ball(g, cx, top + 2, cz, 2.2, "roof.shade")
     g.paint(g.exposed_top() & g.is_("roof.shade"), PINK)
-    g.box(cx, top + 4, cz, cx + 1, top + 6, cz + 1, "bark")
+    g.box(cx, top + 4, cz, cx + 1, top + 6, cz + 1, CHOC)
     if not house:
         return
     # door in the front of the case: carve a recess, hang a chocolate door in a cream frame with a gold knob

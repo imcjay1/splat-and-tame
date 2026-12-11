@@ -12,10 +12,15 @@
   "island": "candy",
   "palettes": [
     "candy_a",
+    "candy_ab",
     "candy_b",
+    "candy_bb",
     "candy_c",
+    "candy_cb",
     "candy_d",
-    "candy_e"
+    "candy_db",
+    "candy_e",
+    "candy_eb"
   ],
   "voxelSize": 0.5,
   "voxels": [
@@ -86,39 +91,59 @@
       "transparency": 0.0,
       "colour": {
         "candy_a": "#8FF0D0",
+        "candy_ab": "#8FF0D0",
         "candy_b": "#8FF0D0",
+        "candy_bb": "#8FF0D0",
         "candy_c": "#8FF0D0",
+        "candy_cb": "#8FF0D0",
         "candy_d": "#8FF0D0",
-        "candy_e": "#C4FFEC"
+        "candy_db": "#8FF0D0",
+        "candy_e": "#C4FFEC",
+        "candy_eb": "#C4FFEC"
       }
     }
   ],
   "geometryHash": "7f8648625a5003c8",
   "textureHash": {
-    "candy_a": "5a120fe9e5805ea3",
-    "candy_b": "684884a7d07e32dd",
-    "candy_c": "688cb129047179e3",
-    "candy_d": "c7cbc5a6b1f6ca58",
-    "candy_e": "df1b3c97fb4371ea"
+    "candy_a": "5e99937179140653",
+    "candy_ab": "4d3df51205920692",
+    "candy_b": "0e0a11af42c306a0",
+    "candy_bb": "ee45712a562ee3ee",
+    "candy_c": "17ffbe52ad12e2ab",
+    "candy_cb": "fea26aa48841c270",
+    "candy_d": "c1aaaf4c4fd4ef58",
+    "candy_db": "a29730125e823995",
+    "candy_e": "b001bbdff07346d2",
+    "candy_eb": "dd62273a1ba4b273"
   },
   "files": {
     "glb": "assets/kit/meshes/C_SphinxStatue_B.glb",
     "texture:candy_a": "assets/kit/textures/C_SphinxStatue_B__candy_a.png",
     "preview:candy_a": "assets/kit/previews/C_SphinxStatue_B__candy_a.png",
+    "texture:candy_ab": "assets/kit/textures/C_SphinxStatue_B__candy_ab.png",
+    "preview:candy_ab": "assets/kit/previews/C_SphinxStatue_B__candy_ab.png",
     "texture:candy_b": "assets/kit/textures/C_SphinxStatue_B__candy_b.png",
     "preview:candy_b": "assets/kit/previews/C_SphinxStatue_B__candy_b.png",
+    "texture:candy_bb": "assets/kit/textures/C_SphinxStatue_B__candy_bb.png",
+    "preview:candy_bb": "assets/kit/previews/C_SphinxStatue_B__candy_bb.png",
     "texture:candy_c": "assets/kit/textures/C_SphinxStatue_B__candy_c.png",
     "preview:candy_c": "assets/kit/previews/C_SphinxStatue_B__candy_c.png",
+    "texture:candy_cb": "assets/kit/textures/C_SphinxStatue_B__candy_cb.png",
+    "preview:candy_cb": "assets/kit/previews/C_SphinxStatue_B__candy_cb.png",
     "texture:candy_d": "assets/kit/textures/C_SphinxStatue_B__candy_d.png",
     "preview:candy_d": "assets/kit/previews/C_SphinxStatue_B__candy_d.png",
+    "texture:candy_db": "assets/kit/textures/C_SphinxStatue_B__candy_db.png",
+    "preview:candy_db": "assets/kit/previews/C_SphinxStatue_B__candy_db.png",
     "texture:candy_e": "assets/kit/textures/C_SphinxStatue_B__candy_e.png",
-    "preview:candy_e": "assets/kit/previews/C_SphinxStatue_B__candy_e.png"
+    "preview:candy_e": "assets/kit/previews/C_SphinxStatue_B__candy_e.png",
+    "texture:candy_eb": "assets/kit/textures/C_SphinxStatue_B__candy_eb.png",
+    "preview:candy_eb": "assets/kit/previews/C_SphinxStatue_B__candy_eb.png"
   },
   "timings": {
-    "build": 0.779,
-    "mesh": 0.31,
-    "bake": 3.017,
-    "render": 17.53
+    "build": 0.321,
+    "mesh": 0.112,
+    "bake": 2.633,
+    "render": 15.227
   },
   "roblox": {
     "model": null,

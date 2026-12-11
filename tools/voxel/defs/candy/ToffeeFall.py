@@ -1,6 +1,6 @@
-"""Toffee waterfall, the Toffee Falls set-piece: a three-tier rock-candy cliff with a thick toffee sheet pouring down
-its front (-Z), a lip at the top, bead drips at every ledge and a puddle with froth at the foot. 20 studs wide, 32
-tall. Variants A toffee, B chocolate fall. Anchor = base centre."""
+"""Toffee waterfall, the Toffee Falls set-piece: one smooth leaning cliff of rock candy with a single toffee sheet
+pouring down its front (-Z), meandering gently and widening toward the foot, a rolled lip at the top, bead drips and a
+puddle with froth at the foot. 22 studs wide, 33 tall. Variants A toffee, B chocolate fall. Anchor = base centre."""
 from _helpers_candy import *
 
 LOOK = {"A": dict(fall=TOFFEE, streak=CARAMEL, cliff=PINK, pool=CARAMEL), "B": dict(fall=CHOC, streak=MILK, cliff=MINT, pool=MILK)}
@@ -16,54 +16,60 @@ META = {
     "variants": {"A": {}, "B": {}},
 }
 
+TOP = 60
+
+
+def zfront(y):
+    """Front face z of the cliff at height y: it leans back as it rises."""
+    return int(8 + 9 * (y / TOP) ** 1.5)
+
 
 def build(g, ctx):
     W, H, D = g.shape
     L = LOOK[ctx.params["variant"]]
     fall, streak, cliff, pool = L["fall"], L["streak"], L["cliff"], L["pool"]
     cx = W // 2
-    # cliff tiers (back to the +Z side), each stepping in and back
-    tiers = [(0, 4, 20, 8, 34), (3, 20, 40, 12, 34), (7, 40, 60, 16, 34)]
-    for (inset, y0, y1, zf, zb) in tiers:
-        g.chamfer_box(inset, y0, zf, W - inset, y1, zb, cliff, corner=3, top=1)
-    g.chamfer_box(0, 0, 8, W, 4, 34, cliff, corner=3)
-    g.strata([(7, sh(cliff)), (11, cliff), (13, CREAM), (22, lt(cliff)), (26, cliff), (28, CREAM), (44, lt(cliff)), (50, cliff),
-              (52, CREAM), (99, lt(cliff))], wobble=2, under=(cliff, sh(cliff), lt(cliff)), scale=5)
-    g.paint(g.exposed_top() & g.is_any(cliff, lt(cliff), sh(cliff)), lt(cliff))
-    # crumbly top edge: sugar lumps and a few gumdrops instead of a tidy cap
     rng = ctx.rng
-    for _ in range(9):
-        x, z = int(rng.integers(8, W - 10)), int(rng.integers(20, 32))
-        g.chamfer_box(x, 60, z, x + 4, 63, z + 4, CREAM, corner=1)
-    for (x, z, r, role) in ((8, 26, 4, MINT), (14, 29, 3, LEMON), (31, 27, 4, LILAC), (36, 25, 3, PINK)):
-        dome(g, x, 60, z, r, int(r * 1.1), role)
-    # the fall: one flowing sheet 3 voxels proud of the cliff, its edges wobbling and widening toward the foot
-    nz = noise.value2d(1, H, 4.0, g.seed + 9)[0] if False else None
+    # one leaning cliff, narrowing as it rises, with a gently wavering outline
+    g.chamfer_box(2, 0, 6, W - 2, 3, 34, cliff, corner=3)
+    for y in range(2, TOP, 2):
+        t = y / TOP
+        half = int(20 - 7 * t + 1.0 * np.sin(y / 9.0))
+        g.box(cx - half, y, zfront(y), cx + half, y + 2, 34, cliff)
+    g.strata([(9, sh(cliff)), (13, cliff), (24, lt(cliff)), (30, cliff), (46, lt(cliff)), (52, cliff), (99, lt(cliff))],
+             wobble=2, under=(cliff, sh(cliff), lt(cliff)), scale=5)
+    g.paint(g.exposed_top() & g.is_any(cliff, lt(cliff), sh(cliff)), lt(cliff))
+    # crumbly top: sugar lumps and a few gumdrops
+    for _ in range(7):
+        x, z = int(rng.integers(10, W - 12)), int(rng.integers(22, 31))
+        g.chamfer_box(x, TOP, z, x + 4, TOP + 3, z + 4, CREAM, corner=1)
+    for (x, z, r, role) in ((9, 27, 4, MINT), (14, 30, 3, LEMON), (31, 28, 4, LILAC), (35, 26, 3, PINK)):
+        dome(g, x, TOP, z, r, int(r * 1.1), role)
+    # the fall: one continuous sheet that follows the slope, meandering and flaring toward the foot
     wob = noise.value2d(H, 1, 5.0, g.seed + 9)[:, 0]
-    faces = [(60, 41, 12), (41, 21, 12 - 4 + 1), (21, 5, 8)]       # (ytop, ybot, face z) per tier
     fm = np.zeros(g.shape, bool)
-    for (ytop, ybot, zf) in faces:
-        for y in range(ybot, ytop):
-            half = 6 + (60 - y) * 0.13 + wob[y] * 2.4
-            xa, xb = int(cx - half), int(cx + half)
-            g.box(xa, y, zf - 3, xb, y + 1, zf, fall)
-            fm[xa:xb, y, zf - 3:zf] = True
-        # lip: a rounded bulge where the sheet leaves each ledge
-        half = 6 + (60 - ytop) * 0.13 + 2
-        g.box(int(cx - half) - 1, ytop - 2, zf - 4, int(cx + half) + 1, ytop, zf - 2, fall)
-        fm[int(cx - half) - 1:int(cx + half) + 1, ytop - 2:ytop, zf - 4:zf - 2] = True
-    g.box(cx - 8, 58, 12, cx + 8, 60, 16, fall)
+    for y in range(4, TOP + 2, 2):
+        t = y / TOP
+        c = cx + int(round(2.5 * np.sin(y / 9.0)))
+        half = 5.5 + (1 - t) * 5.0 + wob[y] * 1.8
+        xa, xb = int(c - half), int(c + half)
+        zf = zfront(y)
+        g.box(xa, y, zf - 3, xb, y + 2, zf, fall)
+        fm[xa:xb, y:y + 2, zf - 3:zf] = True
+    # rolled lip where it leaves the top
+    c = cx + int(round(2.5 * np.sin(TOP / 9.0)))
+    g.box(c - 7, TOP - 3, zfront(TOP) - 4, c + 7, TOP, zfront(TOP) - 1, fall)
+    g.box(c - 6, TOP, zfront(TOP) - 3, c + 6, TOP + 2, zfront(TOP) + 8, fall)
+    fm[c - 7:c + 7, TOP - 3:TOP, zfront(TOP) - 4:zfront(TOP) - 1] = True
+    fm[c - 6:c + 6, TOP:TOP + 2, zfront(TOP) - 3:zfront(TOP) + 8] = True
     n3 = noise.value3d(g.shape, 3.5, g.seed + 21, octaves=2)
     g.paint(fm & (n3 > 0.62), streak)
     g.paint(fm & (n3 < 0.2), sh(fall))
-    g.paint(g.exposed_top() & fm, streak)
-    # bead drips hanging from the foot of each fall
-    for (ytop, ybot, zf) in faces:
-        for x in range(cx - 7, cx + 8, 5):
-            g.box(x, ybot - 3, zf - 3, x + 2, ybot, zf - 1, fall)
-            g.box(x, ybot - 4, zf - 3, x + 2, ybot - 3, zf - 2, streak)
-    # puddle and froth
-    g.chamfer_box(5, 0, 0, W - 5, 3, 9, pool, corner=3)
+    # bead drips at the foot of the sheet, and a flare into the puddle
+    c0 = cx + int(round(2.5 * np.sin(4 / 9.0)))
+    for x in range(c0 - 9, c0 + 10, 6):
+        g.box(x, 2, 5, x + 2, 5, 8, fall)
+    g.chamfer_box(5, 0, 0, W - 5, 3, 10, pool, corner=3)
     g.paint(g.exposed_top() & g.is_(pool), lt(pool))
     for (x, z, r) in ((12, 3, 2.5), (20, 2, 3), (28, 4, 2.5), (33, 2, 2)):
         ball(g, x, 4, z, r, CREAM)

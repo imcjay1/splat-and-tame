@@ -12,10 +12,15 @@
   "island": "candy",
   "palettes": [
     "candy_a",
+    "candy_ab",
     "candy_b",
+    "candy_bb",
     "candy_c",
+    "candy_cb",
     "candy_d",
-    "candy_e"
+    "candy_db",
+    "candy_e",
+    "candy_eb"
   ],
   "voxelSize": 0.5,
   "voxels": [
@@ -71,30 +76,45 @@
   ],
   "geometryHash": "727435336730e61d",
   "textureHash": {
-    "candy_a": "6929af2b35df0009",
-    "candy_b": "6929af2b35df0009",
-    "candy_c": "6929af2b35df0009",
-    "candy_d": "6929af2b35df0009",
-    "candy_e": "6929af2b35df0009"
+    "candy_a": "6094defb0643982d",
+    "candy_ab": "6094defb0643982d",
+    "candy_b": "6094defb0643982d",
+    "candy_bb": "6094defb0643982d",
+    "candy_c": "6094defb0643982d",
+    "candy_cb": "6094defb0643982d",
+    "candy_d": "6094defb0643982d",
+    "candy_db": "6094defb0643982d",
+    "candy_e": "6094defb0643982d",
+    "candy_eb": "6094defb0643982d"
   },
   "files": {
     "glb": "assets/kit/meshes/C_LicoriceReeds_C.glb",
     "texture:candy_a": "assets/kit/textures/C_LicoriceReeds_C__candy_a.png",
     "preview:candy_a": "assets/kit/previews/C_LicoriceReeds_C__candy_a.png",
+    "texture:candy_ab": "assets/kit/textures/C_LicoriceReeds_C__candy_ab.png",
+    "preview:candy_ab": "assets/kit/previews/C_LicoriceReeds_C__candy_ab.png",
     "texture:candy_b": "assets/kit/textures/C_LicoriceReeds_C__candy_b.png",
     "preview:candy_b": "assets/kit/previews/C_LicoriceReeds_C__candy_b.png",
+    "texture:candy_bb": "assets/kit/textures/C_LicoriceReeds_C__candy_bb.png",
+    "preview:candy_bb": "assets/kit/previews/C_LicoriceReeds_C__candy_bb.png",
     "texture:candy_c": "assets/kit/textures/C_LicoriceReeds_C__candy_c.png",
     "preview:candy_c": "assets/kit/previews/C_LicoriceReeds_C__candy_c.png",
+    "texture:candy_cb": "assets/kit/textures/C_LicoriceReeds_C__candy_cb.png",
+    "preview:candy_cb": "assets/kit/previews/C_LicoriceReeds_C__candy_cb.png",
     "texture:candy_d": "assets/kit/textures/C_LicoriceReeds_C__candy_d.png",
     "preview:candy_d": "assets/kit/previews/C_LicoriceReeds_C__candy_d.png",
+    "texture:candy_db": "assets/kit/textures/C_LicoriceReeds_C__candy_db.png",
+    "preview:candy_db": "assets/kit/previews/C_LicoriceReeds_C__candy_db.png",
     "texture:candy_e": "assets/kit/textures/C_LicoriceReeds_C__candy_e.png",
-    "preview:candy_e": "assets/kit/previews/C_LicoriceReeds_C__candy_e.png"
+    "preview:candy_e": "assets/kit/previews/C_LicoriceReeds_C__candy_e.png",
+    "texture:candy_eb": "assets/kit/textures/C_LicoriceReeds_C__candy_eb.png",
+    "preview:candy_eb": "assets/kit/previews/C_LicoriceReeds_C__candy_eb.png"
   },
   "timings": {
-    "build": 0.015,
-    "mesh": 0.002,
-    "bake": 0.229,
-    "render": 3.262
+    "build": 0.001,
+    "mesh": 0.009,
+    "bake": 0.244,
+    "render": 2.865
   },
   "roblox": {
     "model": null,
