@@ -12,7 +12,7 @@ META = {
     "category": "fence",
     "tags": ["candy", "fence", "boundary"],
     "island": "candy",
-    "islands": ["candy_a", "candy_b", "candy_c", "candy_d", "candy_e"],
+    "islands": ISLANDS,
     "size": lambda p, tile: (tile if p["kind"] == "Run" else PW, 20, PW),
     "variants": {f"{k}_{c}": {"kind": k, "cap": c} for k in ("Run", "Post") for c in "ABC"},
 }

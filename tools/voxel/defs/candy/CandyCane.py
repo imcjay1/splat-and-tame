@@ -1,17 +1,18 @@
 """Candy canes: a striped shaft with a hooked top. M and L are decor, XL are the Candy Cane Forest trees (up to 26
 studs). The hook opens to the right (+X). Anchor = shaft base centre, a little sugar mound at the foot.
-Variants: A pink stripes, B mint stripes. Post = short cane used as a path marker."""
+Variants: A contrast-colour and cream stripes (red and white style), B area colour and contrast colour. Post = short cane used as a path marker."""
 from _helpers_candy import *
 
 SIZES = {"M": dict(h=22, t=4, hr=5), "L": dict(h=38, t=5, hr=7), "XL": dict(h=52, t=6, hr=10), "Post": dict(h=14, t=3, hr=4)}
-LOOK = {"A": [PINK, CREAM], "B": [MINT, CREAM]}
+# stripes use the area's own contrast colour (grass: raspberry, dark mint, dusky red, lime, plum) so every palette has contrast
+LOOK = {"A": ["grass", CREAM], "B": [PINK, "grass"]}
 
 META = {
     "name": "C_CandyCane",
     "category": "foliage",
     "tags": ["candy", "tree", "decor", "solid-trunk"],
     "island": "candy",
-    "islands": ["candy_a", "candy_b", "candy_c", "candy_d", "candy_e"],
+    "islands": ISLANDS,
     "size": lambda p, tile: (2 * (SIZES[p["size"]]["t"] // 2 + 2 * SIZES[p["size"]]["hr"] + SIZES[p["size"]]["t"] + 2),
                              SIZES[p["size"]]["h"] + SIZES[p["size"]]["hr"] + SIZES[p["size"]]["t"] // 2 + 3,
                              max(SIZES[p["size"]]["t"] + 4, 10)),
@@ -49,5 +50,5 @@ def build(g, ctx):
     along = np.where(g.Y < hcy, g.Y - 1.0, hcy - 1 + (np.pi - ang) * hr)
     idx = (np.floor((along + (g.X - sx) * 0.6) / 2.5).astype(int)) % 2
     g.paint(body & (idx == 1), roles[1])
-    g.paint(g.exposed_top() & g.is_(roles[0]), lt(roles[0]))
+    g.paint(g.exposed_top() & g.is_(roles[0]), lt(roles[0]) if roles[0] != "grass" else roles[0])
     sprinkles(g, g.is_(CREAM) & (g.Y < 2), [PINK, MINT, LEMON, LILAC], chance=0.08)

@@ -10,7 +10,7 @@ META = {
     "category": "gate",
     "tags": ["candy", "arch", "landmark", "solid"],
     "island": "candy",
-    "islands": ["candy_a", "candy_b", "candy_c", "candy_d", "candy_e"],
+    "islands": ISLANDS,
     "size": (52, 28, 18),
     "variants": {"A": {}, "B": {}, "C": {}},
 }

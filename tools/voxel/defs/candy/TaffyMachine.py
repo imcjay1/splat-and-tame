@@ -12,7 +12,7 @@ META = {
     "category": "building",
     "tags": ["candy", "setpiece", "building", "solid"],
     "island": "candy",
-    "islands": ["candy_a", "candy_b", "candy_c", "candy_d", "candy_e"],
+    "islands": ISLANDS,
     "size": (44, 58, 36),
     "budget": 6000,
     "variants": {"A": {}, "B": {}},

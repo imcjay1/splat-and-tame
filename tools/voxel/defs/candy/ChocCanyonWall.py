@@ -9,7 +9,7 @@ META = {
     "category": "cliff",
     "tags": ["candy", "wall", "cliff", "solid", "tileable"],
     "island": "candy",
-    "islands": ["candy_a", "candy_b", "candy_c", "candy_d", "candy_e"],
+    "islands": ISLANDS,
     "size": lambda p, tile: (32, p["h"], 14),
     "closed": ["+x", "-x"],
     "preview_tile": (3, 1),

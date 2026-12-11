@@ -1,5 +1,5 @@
 """Cotton candy tree: a striped paper cone for a trunk with a puffy spun-sugar canopy. M about 20 studs wide x 10,
-L about 16 x 31. Replaces the Puffmeadow puff tree. Variants A pink, B mint, C lilac with a blue streak.
+L about 16 x 31. Replaces the Puffmeadow puff tree. Variants A pastel with a blue streak, B full area colour, C contrast colour with periwinkle.
 Anchor = cone base centre."""
 from _helpers_candy import *
 
@@ -7,14 +7,16 @@ SIZES = {"M": dict(W=26, H=42, cone=11, r0=2, r1=4, R=8,
                    blobs=((0, 4, 0, 1.0), (6, -1, 1, 0.8), (-6, 0, -1, 0.78), (1, 0, -6, 0.7), (-1, 1, 6, 0.7))),
          "L": dict(W=34, H=58, cone=15, r0=3, r1=6, R=9.6,
                    blobs=((0, 6, 0, 1.0), (7, -1, 2, 0.8), (-7, 0, -2, 0.78), (1, 0, -7, 0.7)))}
-LOOKS = {"A": (ICING, PINK), "B": (MINT, MINT), "C": (LILAC, BLUE)}
+# (floss colour, streak colour): A area pastel with a blue streak, B the area's full colour with its contrast, C the contrast
+# colour (pink / blue / yellow by area) with periwinkle
+LOOKS = {"A": (ICING, "leaf_alt"), "B": (PINK, "leaf_alt"), "C": ("leaf_alt", BLUE)}
 
 META = {
     "name": "C_CottonCandyTree",
     "category": "foliage",
     "tags": ["candy", "tree", "decor", "solid-trunk"],
     "island": "candy",
-    "islands": ["candy_a", "candy_b", "candy_c", "candy_d", "candy_e"],
+    "islands": ISLANDS,
     "size": lambda p, tile: (SIZES[p["size"]]["W"], SIZES[p["size"]]["H"], SIZES[p["size"]]["W"]),
     "variants": {f"{s}_{k}": {"size": s, "look": k} for s in SIZES for k in LOOKS},
 }
@@ -41,12 +43,8 @@ def build(g, ctx):
         puff |= g.ellipsoid(cx + dx, top + dy, cz + dz, R, R * 0.9, R, None, wobble=0.0,
                             seed=ctx.seed + i * 7)
     g.fill(puff & ~cone & (g.Y >= S["cone"] - 1), fluff)
-    body = lt(fluff)
-    # body is the light tone; the base tone only on the underside so the shading stays soft and pastel
-    g.paint(g.is_(fluff), body)
-    g.paint(g.is_(body) & (g.Y < top - S["R"] * 0.35), fluff)
-    g.paint(g.exposed_top() & g.is_(body), lt(body) if body != "x" else body)
+    # full-colour floss: the base tone, a darker underside, then streaks and sugar flecks
+    g.paint(g.is_(fluff) & (g.Y < top - S["R"] * 0.5), sh(fluff))
     n = noise.value3d(g.shape, 3.0, g.seed + 11, octaves=2)
-    streak_c = streak if streak != fluff else MINT
-    g.paint(g.is_(body) & (n > 0.74), streak_c if streak_c != MINT else lt(streak_c))
-    g.paint(g.is_any(body, fluff) & (n < 0.1), CREAM)
+    g.paint(g.is_any(fluff, sh(fluff), lt(fluff)) & (n > 0.76), streak)
+    g.paint(g.is_any(fluff, sh(fluff), lt(fluff)) & (n < 0.04), CREAM)

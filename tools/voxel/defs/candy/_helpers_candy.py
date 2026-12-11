@@ -13,6 +13,10 @@ import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
 from voxkit import noise  # noqa: E402,F401
 
+import os as _os
+# palettes the candy kit is baked in (v2: candy_a to candy_eb only). CANDY_PALS=candy_a,candy_c overrides for quick iteration.
+ISLANDS = (_os.environ.get('CANDY_PALS') or 'candy_a,candy_ab,candy_b,candy_bb,candy_c,candy_cb,candy_d,candy_db,candy_e,candy_eb').split(',')
+
 # ---- sweet colours -> palette roles (palettes v2: candy_a..e) -------------------------------------------------
 # Identity colours follow the area palette (roof = the area's main sweet colour, leaf = its soft partner, leaf_alt =
 # its contrast colour), so one mesh re-skins: pink on A, mint on B, cocoa on C, lemon on D, lilac on E. Food browns are

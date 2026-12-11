@@ -16,7 +16,7 @@ META = {
     "category": "rock",
     "tags": ["candy", "rock", "decor", "solid"],
     "island": "candy",
-    "islands": ["candy_a", "candy_b", "candy_c", "candy_d", "candy_e"],
+    "islands": ISLANDS,
     "size": lambda p, tile: ((22, 26, 22) if p["kind"] == "Cluster" else (56, 42, 56)),
     "variants": {f"{k}_{c}": {"kind": k, "look": f"{k}_{c}"} for k, cs in (("Cluster", "ABC"), ("Base", "AB")) for c in cs},
 }
