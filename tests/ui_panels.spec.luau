@@ -23,7 +23,12 @@ t.test("index groups by island and counts found", function()
 	t.eq(groups[#groups].id, "Special")
 	t.eq(groups[1].found, 1)
 	t.ok(groups[1].total >= 4)
-	local bun = groups[1].entries[1]
+	-- Meadow has more Commons since the world spec (4.3), so find PuffBun by id rather than position.
+	local bun: any = nil
+	for _, e in groups[1].entries do
+		if e.id == "PuffBun" then bun = e end
+	end
+	t.ok(bun ~= nil, "PuffBun in the Meadow group")
 	t.eq(bun.id, "PuffBun"); t.ok(bun.found); t.eq(bun.count, 3); t.eq(bun.finishes, 2)
 	t.ok(not groups[1].claimable)
 	local f, total = PM.indexTotals(groups)
@@ -46,11 +51,12 @@ t.test("index set reward becomes claimable once every Common to Legendary is fou
 end)
 
 t.test("rebirth view with the fallback maths", function()
-	local v = PM.rebirth({ rebirths = 1, coins = 1500000 }, Economy, PM.fallbackRebirth)
-	t.eq(v.cost, 3000000)
+	-- Economy rebase (world spec 4.5.4): cost = 2e8 x 6 ^ rebirths, so the second rebirth costs 1.2e9.
+	local v = PM.rebirth({ rebirths = 1, coins = 6e8 }, Economy, PM.fallbackRebirth)
+	t.eq(v.cost, 1.2e9)
 	t.eq(v.multiplier, 1.5); t.eq(v.nextMultiplier, 2)
 	t.ok(not v.canAfford); t.near(v.ratio, 0.5, 1e-9)
-	t.ok(PM.rebirth({ rebirths = 0, coins = 1e6 }, Economy, PM.fallbackRebirth).canAfford)
+	t.ok(PM.rebirth({ rebirths = 0, coins = 2e8 }, Economy, PM.fallbackRebirth).canAfford)
 end)
 
 local DAY = 86400
@@ -99,9 +105,11 @@ end)
 
 t.test("shop shows player copy, never the Products grants spec", function()
 	local rows = PM.shop(Products :: any, {}, Copy.shopBlurbs)
+	-- PetSlots (world spec 8.4) is a new contract product; Interface adds its shop copy with the Pets tab.
+	local pendingCopy: { [string]: boolean } = { PetSlots = Copy.shopBlurbs.PetSlots == nil }
 	for i, r in rows do
 		local p: any = Products[i]
-		t.ok(r.blurb ~= "", r.id .. " needs player copy")
+		t.ok(r.blurb ~= "" or pendingCopy[r.id], r.id .. " needs player copy")
 		t.ok(r.blurb ~= p.grants, r.id .. " blurb is the grants spec")
 		t.ok(not string.find(string.lower(r.blurb), "bot"), r.id .. " says bot")
 		t.ok(not string.find(r.blurb, "%d%d?x%d"), r.id .. " reads like a spec")

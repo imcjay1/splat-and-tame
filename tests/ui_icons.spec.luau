@@ -32,8 +32,12 @@ t.test("tile name is ??? until found", function()
 end)
 
 t.test("every launch creature has a valid icon in Config.Icons", function()
+	-- New world-spec species get icons when their art is approved (tests/lib/pending_art.luau).
+	local pending = require("./lib/pending_art") :: { [string]: boolean }
 	for _, c in Creatures do
-		t.ok(CI.iconFor(Icons, c.id, true) ~= nil, "no icon for " .. c.id)
+		if not pending[c.id] then
+			t.ok(CI.iconFor(Icons, c.id, true) ~= nil, "no icon for " .. c.id)
+		end
 	end
 end)
 

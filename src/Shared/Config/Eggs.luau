@@ -22,11 +22,52 @@ local Eggs: { Egg } = {
 	{ id = "PrismPod", displayName = "Prism Pod", island = "Meadow", price = 750, luckBonus = 3, minRarity = "Rare" },
 }
 
+-- Stage eggs (world spec 4.5.7): sold only at the egg altar of their stage (Outpost and Summit stages
+-- 5, 10, 15 and 20 of each island), never in the hub shop, so they sit in their own list that
+-- EggShop.build never sees. Pool = Stages[stageId].species weighted by that stage's rarityWeights, then
+-- the normal Mythic/Secret and finish rolls. price = 0.4 x the stage's gate coins (2 significant figures).
+-- Stock is personal: StageShop.stockPerRestock per egg per restock on the global clock (Shop.restockSeconds).
+-- The Meadow_05 egg is "Windmill Pod" (the spec's "Meadow Pod") because MeadowPod is already the hub pod.
+-- Island stage-1 altars (Candy_01, Crystal_01, Storm_01) sell that island's pod from the Eggs list.
+export type StageEgg = {
+	id: string,
+	displayName: string,
+	stageId: string,
+	island: string,
+	price: number,
+	luckBonus: number, -- 1.5 on the summit pod
+}
+
+local StageEggs: { StageEgg } = {
+	{ id = "WindmillPod", displayName = "Windmill Pod", stageId = "Meadow_05", island = "Meadow", price = 4400, luckBonus = 1 },
+	{ id = "OrchardPod", displayName = "Orchard Pod", stageId = "Meadow_10", island = "Meadow", price = 92000, luckBonus = 1 },
+	{ id = "BluffPod", displayName = "Bluff Pod", stageId = "Meadow_15", island = "Meadow", price = 480000, luckBonus = 1 },
+	{ id = "CrownPod", displayName = "Crown Pod", stageId = "Meadow_20", island = "Meadow", price = 1400000, luckBonus = 1.5 },
+	{ id = "GumdropPod", displayName = "Gumdrop Pod", stageId = "Candy_05", island = "Candy", price = 3800000, luckBonus = 1 },
+	{ id = "JellyPod", displayName = "Jelly Pod", stageId = "Candy_10", island = "Candy", price = 9600000, luckBonus = 1 },
+	{ id = "FizzPod", displayName = "Fizz Pod", stageId = "Candy_15", island = "Candy", price = 24000000, luckBonus = 1 },
+	{ id = "SugarloafPod", displayName = "Sugarloaf Pod", stageId = "Candy_20", island = "Candy", price = 60000000, luckBonus = 1.5 },
+	{ id = "FrostPod", displayName = "Frost Pod", stageId = "Crystal_05", island = "Crystal", price = 200000000, luckBonus = 1 },
+	{ id = "GlassPod", displayName = "Glass Pod", stageId = "Crystal_10", island = "Crystal", price = 480000000, luckBonus = 1 },
+	{ id = "QuarryPod", displayName = "Quarry Pod", stageId = "Crystal_15", island = "Crystal", price = 1300000000, luckBonus = 1 },
+	{ id = "CrownShardPod", displayName = "Crown Shard Pod", stageId = "Crystal_20", island = "Crystal", price = 3200000000, luckBonus = 1.5 },
+	{ id = "SquallPod", displayName = "Squall Pod", stageId = "Storm_05", island = "Storm", price = 10000000000, luckBonus = 1 },
+	{ id = "AnvilPod", displayName = "Anvil Pod", stageId = "Storm_10", island = "Storm", price = 26000000000, luckBonus = 1 },
+	{ id = "NimbusPod", displayName = "Nimbus Pod", stageId = "Storm_15", island = "Storm", price = 68000000000, luckBonus = 1 },
+	{ id = "ThunderPod", displayName = "Thunder Pod", stageId = "Storm_20", island = "Storm", price = 180000000000, luckBonus = 1.5 },
+}
+
+local StageShop = {
+	stockPerRestock = 3, -- per stage egg, per player
+	priceGateFraction = 0.4,
+	altarRadius = 14, -- studs from the EggAltar for BuyStageEgg
+}
+
 local Shop = {
 	restockSeconds = 900, -- global clock: restockId = floor(os.time() / restockSeconds)
-	slots = 4, -- slots 1-3 roll from unlocked islands' pods, slot 4 is the rare slot (PrismPod scaled)
+	slots = 4, -- slots 1-3 roll from unlocked islands' pods (an island is unlocked when its _01 stage is), slot 4 is the rare slot (PrismPod scaled)
 	stockPerSlot = { 3, 3, 2, 1 },
 	rareSlotPriceMultiplierPerIsland = 5, -- PrismPod price = highest unlocked island pod price x this
 }
 
-return { Eggs = Eggs, Shop = Shop }
+return { Eggs = Eggs, Shop = Shop, StageEggs = StageEggs, StageShop = StageShop }

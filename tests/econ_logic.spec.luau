@@ -38,19 +38,21 @@ t.test("prng is deterministic and uniform-ish", function()
 end)
 
 t.test("spawn rarity distribution matches weights (luck 1, Meadow)", function()
+	-- Meadow gained a Legendary (Bloomtrunk) in the world spec, so all five rarities are available.
 	local avail = Rolls.availableRarities(rarities, creatures, "Meadow")
-	t.eq(#avail, 4)
+	t.eq(#avail, 5)
 	local rng = Prng.new(7)
 	local n, counts = 100000, {}
 	for _ = 1, n do
 		local r = Rolls.pickSpawnRarity(rarities, avail, 1, rng)
 		counts[r] = (counts[r] or 0) + 1
 	end
-	-- weights 60/25/10/4 over 99
-	t.near(counts.Common / n, 60 / 99, 0.01)
-	t.near(counts.Uncommon / n, 25 / 99, 0.01)
-	t.near(counts.Rare / n, 10 / 99, 0.01)
-	t.near(counts.Epic / n, 4 / 99, 0.006)
+	-- weights 60/25/10/4/0.8 over 99.8
+	t.near(counts.Common / n, 60 / 99.8, 0.01)
+	t.near(counts.Uncommon / n, 25 / 99.8, 0.01)
+	t.near(counts.Rare / n, 10 / 99.8, 0.01)
+	t.near(counts.Epic / n, 4 / 99.8, 0.006)
+	t.near(counts.Legendary / n, 0.8 / 99.8, 0.003)
 end)
 
 t.test("luck shifts weight to luck-affected rarities only", function()
@@ -61,7 +63,7 @@ t.test("luck shifts weight to luck-affected rarities only", function()
 		local r = Rolls.pickSpawnRarity(rarities, avail, 3, rng)
 		counts[r] = (counts[r] or 0) + 1
 	end
-	local total = 60 + 25 + 30 + 12
+	local total = 60 + 25 + 30 + 12 + 2.4
 	t.near(counts.Common / n, 60 / total, 0.01)
 	t.near(counts.Epic / n, 12 / total, 0.008)
 end)
@@ -76,19 +78,32 @@ t.test("pickSpawnRarity only returns available ids and errors on empty", functio
 end)
 
 t.test("availableRarities respects island contents and minRank", function()
+	-- Since the world spec every island has all five rarities, so a fixture covers the gap case.
 	local crystal = Rolls.availableRarities(rarities, creatures, "Crystal")
-	t.eq(table.concat(crystal, ","), "Uncommon,Rare,Epic,Legendary")
-	t.eq(table.concat(Rolls.availableRarities(rarities, creatures, "Meadow", 3), ","), "Rare,Epic")
+	t.eq(table.concat(crystal, ","), "Common,Uncommon,Rare,Epic,Legendary")
+	t.eq(table.concat(Rolls.availableRarities(rarities, creatures, "Meadow", 3), ","), "Rare,Epic,Legendary")
+	local fixture: any = {
+		{ id = "A", rarity = "Uncommon", island = "X" }, { id = "B", rarity = "Epic", island = "X" },
+		{ id = "C", rarity = "Common", island = "Y" },
+	}
+	t.eq(table.concat(Rolls.availableRarities(rarities, fixture, "X"), ","), "Uncommon,Epic")
+	t.eq(table.concat(Rolls.availableRarities(rarities, fixture, "X", 3), ","), "Epic")
 end)
 
 t.test("pickSpecies stays on island and rarity, falls back sanely", function()
 	local rng = Prng.new(3)
+	-- Candy has two Rares since the world spec (Sugarflick, Swirlpus): both come up, nothing else does.
+	local seen = {}
 	for _ = 1, 100 do
-		t.eq(Rolls.pickSpecies(creatures, "Candy", "Rare", rng), "Sugarflick")
+		local id = Rolls.pickSpecies(creatures, "Candy", "Rare", rng)
+		t.ok(id == "Sugarflick" or id == "Swirlpus", id)
+		seen[id] = true
 	end
-	-- Crystal has no Common: falls back to any Crystal creature
-	local id = Rolls.pickSpecies(creatures, "Crystal", "Common", rng)
-	t.eq(byId(creatures)[id].island, "Crystal")
+	t.ok(seen.Sugarflick and seen.Swirlpus)
+	-- An island with no species of that rarity falls back to any creature of the island (fixture,
+	-- since every shipped island now has all five rarities).
+	local fixture: any = { { id = "A", rarity = "Uncommon", island = "X" }, { id = "C", rarity = "Common", island = "Y" } }
+	t.eq(Rolls.pickSpecies(fixture, "X", "Common", rng), "A")
 	t.ok(not pcall(Rolls.pickSpecies, creatures, "Nowhere", "Common", rng))
 end)
 
@@ -151,7 +166,8 @@ t.test("oddsOneIn", function()
 	t.eq(Rolls.oddsOneIn(rarities, "Mythic", avail, 1), 5000)
 	t.eq(Rolls.oddsOneIn(rarities, "Mythic", avail, 2), 2500)
 	t.eq(Rolls.oddsOneIn(rarities, "Secret", avail, 10), 25000)
-	t.eq(Rolls.oddsOneIn(rarities, "Legendary", avail, 1), math.huge, "not on this island")
+	t.eq(Rolls.oddsOneIn(rarities, "Legendary", avail, 1), 125) -- 99.8/0.8 = 124.75 (Meadow has Bloomtrunk now)
+	t.eq(Rolls.oddsOneIn(rarities, "Legendary", { "Common", "Uncommon", "Rare", "Epic" }, 1), math.huge, "not on this island")
 	t.ok(Rolls.oddsOneIn(rarities, "Epic", avail, 3) < Rolls.oddsOneIn(rarities, "Epic", avail, 1))
 end)
 
@@ -193,8 +209,9 @@ t.test("pen capacity with and without BiggerPen", function()
 end)
 
 t.test("rebirth cost and multiplier", function()
-	t.eq(Costs.rebirthCost(Economy, 0), 1000000)
-	t.eq(Costs.rebirthCost(Economy, 2), 9000000)
+	-- Economy rebase (world spec 4.5.4): 2e8 x 6 ^ rebirths
+	t.eq(Costs.rebirthCost(Economy, 0), 2e8)
+	t.eq(Costs.rebirthCost(Economy, 2), 7.2e9)
 	t.eq(Costs.rebirthMultiplier(Economy, 0), 1)
 	t.eq(Costs.rebirthMultiplier(Economy, 4), 3)
 end)

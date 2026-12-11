@@ -33,6 +33,12 @@ Events.Names = {
 	PurchaseGranted = "PurchaseGranted", -- Commerce.  { player, productId, robux, kind: "Pass" | "Product" }
 	BoostStarted = "BoostStarted", -- Economy/Commerce. { player, boost: "Luck" | "DoubleCoins" | "Invite", untilTime }
 	LureRequested = "LureRequested", -- Commerce.  { player } -> Creatures spawns a Rare+ creature near them
+	StageUnlocked = "StageUnlocked", -- Economy.  { player, stageId, order, cost }
+	StageEntered = "StageEntered", -- World.    { player, stageId, first: boolean }
+	ChestOpened = "ChestOpened", -- World.    { player, stageId, coins }
+	PetEquipped = "PetEquipped", -- Pets.     { player, uid, equipped: boolean }
+	PetLevelUp = "PetLevelUp", -- Pets.     { player, uid, level }
+	AlphaSpawned = "AlphaSpawned", -- Creatures. { player, stageId, uid }
 
 	-- client bus
 	StateChanged = "StateChanged", -- client state store. { path: {string}, value }
@@ -54,6 +60,10 @@ Events.CoinReason = {
 	Egg = "Egg", -- sink
 	IslandUnlock = "IslandUnlock", -- sink
 	Rebirth = "Rebirth", -- sink (coins reset)
+	StageUnlock = "StageUnlock", -- sink (gate coins)
+	StageReward = "StageReward", -- source (first-entry Coins reward)
+	Chest = "Chest", -- source (Paint Chest)
+	StageEgg = "StageEgg", -- sink (altar egg)
 }
 
 -- Announcement kinds for the Announcement remote: data shape per kind.
