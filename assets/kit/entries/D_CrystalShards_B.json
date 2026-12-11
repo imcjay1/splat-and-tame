@@ -11,10 +11,11 @@
   ],
   "island": "any",
   "palettes": [
-    "meadow",
-    "candy",
-    "crystal",
-    "storm"
+    "meadow_a",
+    "candy_a",
+    "crystal_a",
+    "storm_a",
+    "hub"
   ],
   "voxelSize": 0.5,
   "voxels": [
@@ -84,36 +85,40 @@
       ],
       "transparency": 0.0,
       "colour": {
-        "meadow": "#FFE9A0",
-        "candy": "#8FF0D0",
-        "crystal": "#9AD8FF",
-        "storm": "#3FE0D0"
+        "meadow_a": "#FFE9A0",
+        "candy_a": "#8FF0D0",
+        "crystal_a": "#9AD8FF",
+        "storm_a": "#3FE0D0",
+        "hub": "#FFE9A0"
       }
     }
   ],
   "geometryHash": "8960d77218e2274e",
   "textureHash": {
-    "meadow": "2d665c12984b5ed7",
-    "candy": "fd06921e7f2375d8",
-    "crystal": "7c3002d1c870b620",
-    "storm": "056be61e084dff19"
+    "meadow_a": "c3ab8cebfccb74fc",
+    "candy_a": "32cedda599bb525a",
+    "crystal_a": "1a9f5f1ee6fdf135",
+    "storm_a": "017e4eb769e13312",
+    "hub": "7deba69ef18b002b"
   },
   "files": {
     "glb": "assets/kit/meshes/D_CrystalShards_B.glb",
-    "texture:meadow": "assets/kit/textures/D_CrystalShards_B__meadow.png",
-    "preview:meadow": "assets/kit/previews/D_CrystalShards_B__meadow.png",
-    "texture:candy": "assets/kit/textures/D_CrystalShards_B__candy.png",
-    "preview:candy": "assets/kit/previews/D_CrystalShards_B__candy.png",
-    "texture:crystal": "assets/kit/textures/D_CrystalShards_B__crystal.png",
-    "preview:crystal": "assets/kit/previews/D_CrystalShards_B__crystal.png",
-    "texture:storm": "assets/kit/textures/D_CrystalShards_B__storm.png",
-    "preview:storm": "assets/kit/previews/D_CrystalShards_B__storm.png"
+    "texture:meadow_a": "assets/kit/textures/D_CrystalShards_B__meadow_a.png",
+    "preview:meadow_a": "assets/kit/previews/D_CrystalShards_B__meadow_a.png",
+    "texture:candy_a": "assets/kit/textures/D_CrystalShards_B__candy_a.png",
+    "preview:candy_a": "assets/kit/previews/D_CrystalShards_B__candy_a.png",
+    "texture:crystal_a": "assets/kit/textures/D_CrystalShards_B__crystal_a.png",
+    "preview:crystal_a": "assets/kit/previews/D_CrystalShards_B__crystal_a.png",
+    "texture:storm_a": "assets/kit/textures/D_CrystalShards_B__storm_a.png",
+    "preview:storm_a": "assets/kit/previews/D_CrystalShards_B__storm_a.png",
+    "texture:hub": "assets/kit/textures/D_CrystalShards_B__hub.png",
+    "preview:hub": "assets/kit/previews/D_CrystalShards_B__hub.png"
   },
   "timings": {
     "build": 0.001,
-    "mesh": 0.006,
-    "bake": 0.132,
-    "render": 0.96
+    "mesh": 0.052,
+    "bake": 0.547,
+    "render": 3.391
   },
   "roblox": {
     "model": null,

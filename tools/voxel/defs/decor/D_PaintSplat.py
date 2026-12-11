@@ -1,4 +1,4 @@
-"""Paint splat decals, 1 voxel thick on the ground (the game's paint motif, for stage floors and plaza):
+"""Paint splat decals (SINK 0.5 stud: place anchor.Y = ground - 0.5), 1 voxel thick on the ground (the game's paint motif, for stage floors and plaza):
 A big splat with flung drops, B two-colour overlapped splat, C a splat with creature paw prints running through it.
 10 x 10 studs. Colours follow the palette (flower_a, cloth, flower_b, accent)."""
 import os, sys
@@ -7,8 +7,8 @@ import numpy as np
 from voxkit import noise
 from _helpers_decor import *
 
-META = {"name": "D_PaintSplat", "category": "prop", "tags": ["decor", "paint", "decal"], "island": "any",
-        "islands": ["meadow", "candy", "crystal", "storm"], "size": (20, 2, 20),
+META = {"name": "D_PaintSplat", "category": "prop", "tags": ["decor", "paint", "decal", "sink0.5"], "island": "any",
+        "islands": ["meadow_a", "candy_a", "crystal_a", "storm_a", "hub"], "size": (20, 3, 20),
         "variants": {"A": {}, "B": {}, "C": {}}}
 
 
@@ -36,3 +36,4 @@ def build(g, ctx):
         paw(g, 5, 12, "flower_a")
         paw(g, 11, 9, "flower_a")
         g.paint(g.is_("accent") & (noise.hash3(g.X, g.Y, g.Z, 2) > 0.86), "accent.light")
+    sink(g)

@@ -10,10 +10,11 @@
   ],
   "island": "any",
   "palettes": [
-    "meadow",
-    "candy",
-    "crystal",
-    "storm"
+    "meadow_a",
+    "candy_a",
+    "crystal_a",
+    "storm_a",
+    "hub"
   ],
   "voxelSize": 0.5,
   "voxels": [
@@ -69,27 +70,30 @@
   ],
   "geometryHash": "4094cf8b8c53e2c7",
   "textureHash": {
-    "meadow": "d4ad5d6608008c10",
-    "candy": "8aeffd25599b5140",
-    "crystal": "0e3a27a56a9f61f7",
-    "storm": "ef6d8702196e849e"
+    "meadow_a": "ea0c39bf17fa40be",
+    "candy_a": "dd79ccb992fb23d5",
+    "crystal_a": "2d8df03ba31e2ad2",
+    "storm_a": "7fec675abb3b4e5e",
+    "hub": "b2efce4a3819d08a"
   },
   "files": {
     "glb": "assets/kit/meshes/D_StatueCreature_A.glb",
-    "texture:meadow": "assets/kit/textures/D_StatueCreature_A__meadow.png",
-    "preview:meadow": "assets/kit/previews/D_StatueCreature_A__meadow.png",
-    "texture:candy": "assets/kit/textures/D_StatueCreature_A__candy.png",
-    "preview:candy": "assets/kit/previews/D_StatueCreature_A__candy.png",
-    "texture:crystal": "assets/kit/textures/D_StatueCreature_A__crystal.png",
-    "preview:crystal": "assets/kit/previews/D_StatueCreature_A__crystal.png",
-    "texture:storm": "assets/kit/textures/D_StatueCreature_A__storm.png",
-    "preview:storm": "assets/kit/previews/D_StatueCreature_A__storm.png"
+    "texture:meadow_a": "assets/kit/textures/D_StatueCreature_A__meadow_a.png",
+    "preview:meadow_a": "assets/kit/previews/D_StatueCreature_A__meadow_a.png",
+    "texture:candy_a": "assets/kit/textures/D_StatueCreature_A__candy_a.png",
+    "preview:candy_a": "assets/kit/previews/D_StatueCreature_A__candy_a.png",
+    "texture:crystal_a": "assets/kit/textures/D_StatueCreature_A__crystal_a.png",
+    "preview:crystal_a": "assets/kit/previews/D_StatueCreature_A__crystal_a.png",
+    "texture:storm_a": "assets/kit/textures/D_StatueCreature_A__storm_a.png",
+    "preview:storm_a": "assets/kit/previews/D_StatueCreature_A__storm_a.png",
+    "texture:hub": "assets/kit/textures/D_StatueCreature_A__hub.png",
+    "preview:hub": "assets/kit/previews/D_StatueCreature_A__hub.png"
   },
   "timings": {
     "build": 0.001,
-    "mesh": 0.003,
-    "bake": 0.094,
-    "render": 0.416
+    "mesh": 0.014,
+    "bake": 0.507,
+    "render": 2.468
   },
   "roblox": {
     "model": null,

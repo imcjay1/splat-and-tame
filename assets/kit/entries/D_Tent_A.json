@@ -1,0 +1,103 @@
+{
+  "name": "D_Tent_A",
+  "def": "tools/voxel/defs/D_Tent.py",
+  "variant": "A",
+  "category": "prop",
+  "tags": [
+    "decor",
+    "tent",
+    "shelter",
+    "solid"
+  ],
+  "island": "any",
+  "palettes": [
+    "meadow_a",
+    "candy_a",
+    "crystal_a",
+    "storm_a",
+    "hub"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    24,
+    20,
+    20
+  ],
+  "footprintStuds": [
+    12.0,
+    10.0,
+    10.0
+  ],
+  "meshSizeStuds": [
+    11.0,
+    10.0,
+    9.5
+  ],
+  "pivotOffset": [
+    -0.0,
+    -5.0,
+    0.25
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 344,
+  "budget": 2000,
+  "overBudget": false,
+  "voxelCount": 1374,
+  "atlas": {
+    "width": 512,
+    "height": 256,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "D_Tent_A",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 344,
+      "size": [
+        11.0,
+        10.0,
+        9.5
+      ],
+      "centre": [
+        0.0,
+        5.0,
+        -0.25
+      ],
+      "transparency": 0.0,
+      "colour": null
+    }
+  ],
+  "geometryHash": "4c8a72ba9987be60",
+  "textureHash": {
+    "meadow_a": "12e2215bdf8395c5",
+    "candy_a": "b7524b579e80e7a9",
+    "crystal_a": "b7458125252a82a8",
+    "storm_a": "cf165c629894ade7",
+    "hub": "aee96dde9df15ea4"
+  },
+  "files": {
+    "glb": "assets/kit/meshes/D_Tent_A.glb",
+    "texture:meadow_a": "assets/kit/textures/D_Tent_A__meadow_a.png",
+    "preview:meadow_a": "assets/kit/previews/D_Tent_A__meadow_a.png",
+    "texture:candy_a": "assets/kit/textures/D_Tent_A__candy_a.png",
+    "preview:candy_a": "assets/kit/previews/D_Tent_A__candy_a.png",
+    "texture:crystal_a": "assets/kit/textures/D_Tent_A__crystal_a.png",
+    "preview:crystal_a": "assets/kit/previews/D_Tent_A__crystal_a.png",
+    "texture:storm_a": "assets/kit/textures/D_Tent_A__storm_a.png",
+    "preview:storm_a": "assets/kit/previews/D_Tent_A__storm_a.png",
+    "texture:hub": "assets/kit/textures/D_Tent_A__hub.png",
+    "preview:hub": "assets/kit/previews/D_Tent_A__hub.png"
+  },
+  "timings": {
+    "build": 0.001,
+    "mesh": 0.002,
+    "bake": 0.535,
+    "render": 6.238
+  },
+  "roblox": {
+    "model": null,
+    "textures": {}
+  }
+}

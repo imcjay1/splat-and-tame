@@ -10,10 +10,11 @@
   ],
   "island": "any",
   "palettes": [
-    "meadow",
-    "candy",
-    "crystal",
-    "storm"
+    "meadow_a",
+    "candy_a",
+    "crystal_a",
+    "storm_a",
+    "hub"
   ],
   "voxelSize": 0.5,
   "voxels": [
@@ -83,36 +84,40 @@
       ],
       "transparency": 0.0,
       "colour": {
-        "meadow": "#FFE9A0",
-        "candy": "#8FF0D0",
-        "crystal": "#9AD8FF",
-        "storm": "#3FE0D0"
+        "meadow_a": "#FFE9A0",
+        "candy_a": "#8FF0D0",
+        "crystal_a": "#9AD8FF",
+        "storm_a": "#3FE0D0",
+        "hub": "#FFE9A0"
       }
     }
   ],
   "geometryHash": "5f30545a79478b3d",
   "textureHash": {
-    "meadow": "c3720a335998aa69",
-    "candy": "5864e76a609f4ab7",
-    "crystal": "b60a58f76de95e3b",
-    "storm": "0252a756190640d8"
+    "meadow_a": "eab58abbe6fbd4d6",
+    "candy_a": "3023588ee497ec85",
+    "crystal_a": "8e05c85e77a8f9bf",
+    "storm_a": "73330d2b9144d58c",
+    "hub": "b473d15a50556208"
   },
   "files": {
     "glb": "assets/kit/meshes/D_LanternCrook_B.glb",
-    "texture:meadow": "assets/kit/textures/D_LanternCrook_B__meadow.png",
-    "preview:meadow": "assets/kit/previews/D_LanternCrook_B__meadow.png",
-    "texture:candy": "assets/kit/textures/D_LanternCrook_B__candy.png",
-    "preview:candy": "assets/kit/previews/D_LanternCrook_B__candy.png",
-    "texture:crystal": "assets/kit/textures/D_LanternCrook_B__crystal.png",
-    "preview:crystal": "assets/kit/previews/D_LanternCrook_B__crystal.png",
-    "texture:storm": "assets/kit/textures/D_LanternCrook_B__storm.png",
-    "preview:storm": "assets/kit/previews/D_LanternCrook_B__storm.png"
+    "texture:meadow_a": "assets/kit/textures/D_LanternCrook_B__meadow_a.png",
+    "preview:meadow_a": "assets/kit/previews/D_LanternCrook_B__meadow_a.png",
+    "texture:candy_a": "assets/kit/textures/D_LanternCrook_B__candy_a.png",
+    "preview:candy_a": "assets/kit/previews/D_LanternCrook_B__candy_a.png",
+    "texture:crystal_a": "assets/kit/textures/D_LanternCrook_B__crystal_a.png",
+    "preview:crystal_a": "assets/kit/previews/D_LanternCrook_B__crystal_a.png",
+    "texture:storm_a": "assets/kit/textures/D_LanternCrook_B__storm_a.png",
+    "preview:storm_a": "assets/kit/previews/D_LanternCrook_B__storm_a.png",
+    "texture:hub": "assets/kit/textures/D_LanternCrook_B__hub.png",
+    "preview:hub": "assets/kit/previews/D_LanternCrook_B__hub.png"
   },
   "timings": {
-    "build": 0.003,
+    "build": 0.001,
     "mesh": 0.001,
-    "bake": 0.088,
-    "render": 0.656
+    "bake": 0.227,
+    "render": 1.734
   },
   "roblox": {
     "model": null,

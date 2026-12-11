@@ -1,0 +1,102 @@
+{
+  "name": "D_Kite_C",
+  "def": "tools/voxel/defs/D_Kite.py",
+  "variant": "C",
+  "category": "prop",
+  "tags": [
+    "decor",
+    "kite",
+    "windy"
+  ],
+  "island": "any",
+  "palettes": [
+    "meadow_a",
+    "candy_a",
+    "crystal_a",
+    "storm_a",
+    "hub"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    16,
+    18,
+    16
+  ],
+  "footprintStuds": [
+    8.0,
+    9.0,
+    8.0
+  ],
+  "meshSizeStuds": [
+    5.0,
+    9.0,
+    3.0
+  ],
+  "pivotOffset": [
+    -0.5,
+    -4.5,
+    -0.5
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 260,
+  "budget": 2000,
+  "overBudget": false,
+  "voxelCount": 195,
+  "atlas": {
+    "width": 128,
+    "height": 128,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "D_Kite_C",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 260,
+      "size": [
+        5.0,
+        9.0,
+        3.0
+      ],
+      "centre": [
+        0.5,
+        4.5,
+        0.5
+      ],
+      "transparency": 0.0,
+      "colour": null
+    }
+  ],
+  "geometryHash": "b0c2a93b6f09d5c7",
+  "textureHash": {
+    "meadow_a": "4f6f5a15ac1a74ed",
+    "candy_a": "9932276545eebf1d",
+    "crystal_a": "8c52dbb3e4d94245",
+    "storm_a": "3806b259f3fa75d4",
+    "hub": "b48e6d6c5c67aa8c"
+  },
+  "files": {
+    "glb": "assets/kit/meshes/D_Kite_C.glb",
+    "texture:meadow_a": "assets/kit/textures/D_Kite_C__meadow_a.png",
+    "preview:meadow_a": "assets/kit/previews/D_Kite_C__meadow_a.png",
+    "texture:candy_a": "assets/kit/textures/D_Kite_C__candy_a.png",
+    "preview:candy_a": "assets/kit/previews/D_Kite_C__candy_a.png",
+    "texture:crystal_a": "assets/kit/textures/D_Kite_C__crystal_a.png",
+    "preview:crystal_a": "assets/kit/previews/D_Kite_C__crystal_a.png",
+    "texture:storm_a": "assets/kit/textures/D_Kite_C__storm_a.png",
+    "preview:storm_a": "assets/kit/previews/D_Kite_C__storm_a.png",
+    "texture:hub": "assets/kit/textures/D_Kite_C__hub.png",
+    "preview:hub": "assets/kit/previews/D_Kite_C__hub.png"
+  },
+  "timings": {
+    "build": 0.001,
+    "mesh": 0.001,
+    "bake": 0.36,
+    "render": 1.957
+  },
+  "roblox": {
+    "model": null,
+    "textures": {}
+  }
+}

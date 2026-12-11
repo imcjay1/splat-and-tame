@@ -1,0 +1,103 @@
+{
+  "name": "D_Signpost_A",
+  "def": "tools/voxel/defs/D_Signpost.py",
+  "variant": "A",
+  "category": "prop",
+  "tags": [
+    "decor",
+    "sign",
+    "surfacegui",
+    "solid"
+  ],
+  "island": "any",
+  "palettes": [
+    "meadow_a",
+    "candy_a",
+    "crystal_a",
+    "storm_a",
+    "hub"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    20,
+    28,
+    8
+  ],
+  "footprintStuds": [
+    10.0,
+    14.0,
+    4.0
+  ],
+  "meshSizeStuds": [
+    7.5,
+    14.0,
+    3.0
+  ],
+  "pivotOffset": [
+    -0.25,
+    -7.0,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 188,
+  "budget": 2000,
+  "overBudget": false,
+  "voxelCount": 442,
+  "atlas": {
+    "width": 256,
+    "height": 256,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "D_Signpost_A",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 188,
+      "size": [
+        7.5,
+        14.0,
+        3.0
+      ],
+      "centre": [
+        0.25,
+        7.0,
+        0.0
+      ],
+      "transparency": 0.0,
+      "colour": null
+    }
+  ],
+  "geometryHash": "bcc5d934b5ceee50",
+  "textureHash": {
+    "meadow_a": "28eccf652364efbc",
+    "candy_a": "9364981cd8320d78",
+    "crystal_a": "93638b1358f378e5",
+    "storm_a": "2157c3303f4cc4f9",
+    "hub": "46969aeca2fcb0f4"
+  },
+  "files": {
+    "glb": "assets/kit/meshes/D_Signpost_A.glb",
+    "texture:meadow_a": "assets/kit/textures/D_Signpost_A__meadow_a.png",
+    "preview:meadow_a": "assets/kit/previews/D_Signpost_A__meadow_a.png",
+    "texture:candy_a": "assets/kit/textures/D_Signpost_A__candy_a.png",
+    "preview:candy_a": "assets/kit/previews/D_Signpost_A__candy_a.png",
+    "texture:crystal_a": "assets/kit/textures/D_Signpost_A__crystal_a.png",
+    "preview:crystal_a": "assets/kit/previews/D_Signpost_A__crystal_a.png",
+    "texture:storm_a": "assets/kit/textures/D_Signpost_A__storm_a.png",
+    "preview:storm_a": "assets/kit/previews/D_Signpost_A__storm_a.png",
+    "texture:hub": "assets/kit/textures/D_Signpost_A__hub.png",
+    "preview:hub": "assets/kit/previews/D_Signpost_A__hub.png"
+  },
+  "timings": {
+    "build": 0.001,
+    "mesh": 0.001,
+    "bake": 0.129,
+    "render": 1.159
+  },
+  "roblox": {
+    "model": null,
+    "textures": {}
+  }
+}

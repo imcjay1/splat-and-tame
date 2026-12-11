@@ -10,10 +10,11 @@
   ],
   "island": "any",
   "palettes": [
-    "meadow",
-    "candy",
-    "crystal",
-    "storm"
+    "meadow_a",
+    "candy_a",
+    "crystal_a",
+    "storm_a",
+    "hub"
   ],
   "voxelSize": 0.5,
   "voxels": [
@@ -83,36 +84,40 @@
       ],
       "transparency": 0.0,
       "colour": {
-        "meadow": "#FFE9A0",
-        "candy": "#8FF0D0",
-        "crystal": "#9AD8FF",
-        "storm": "#3FE0D0"
+        "meadow_a": "#FFE9A0",
+        "candy_a": "#8FF0D0",
+        "crystal_a": "#9AD8FF",
+        "storm_a": "#3FE0D0",
+        "hub": "#FFE9A0"
       }
     }
   ],
   "geometryHash": "0177d9bfa2f0fb38",
   "textureHash": {
-    "meadow": "039a2134e1a497d3",
-    "candy": "56748c6e038d0955",
-    "crystal": "51a7cdbda6232b9d",
-    "storm": "775f2c5415a0a042"
+    "meadow_a": "bbf436bb5e0b054f",
+    "candy_a": "8b9b07bb7673753f",
+    "crystal_a": "360a7e8b1d6ce3b9",
+    "storm_a": "bf10c117113fa291",
+    "hub": "346807ae473d9b5f"
   },
   "files": {
     "glb": "assets/kit/meshes/D_Scarecrow_B.glb",
-    "texture:meadow": "assets/kit/textures/D_Scarecrow_B__meadow.png",
-    "preview:meadow": "assets/kit/previews/D_Scarecrow_B__meadow.png",
-    "texture:candy": "assets/kit/textures/D_Scarecrow_B__candy.png",
-    "preview:candy": "assets/kit/previews/D_Scarecrow_B__candy.png",
-    "texture:crystal": "assets/kit/textures/D_Scarecrow_B__crystal.png",
-    "preview:crystal": "assets/kit/previews/D_Scarecrow_B__crystal.png",
-    "texture:storm": "assets/kit/textures/D_Scarecrow_B__storm.png",
-    "preview:storm": "assets/kit/previews/D_Scarecrow_B__storm.png"
+    "texture:meadow_a": "assets/kit/textures/D_Scarecrow_B__meadow_a.png",
+    "preview:meadow_a": "assets/kit/previews/D_Scarecrow_B__meadow_a.png",
+    "texture:candy_a": "assets/kit/textures/D_Scarecrow_B__candy_a.png",
+    "preview:candy_a": "assets/kit/previews/D_Scarecrow_B__candy_a.png",
+    "texture:crystal_a": "assets/kit/textures/D_Scarecrow_B__crystal_a.png",
+    "preview:crystal_a": "assets/kit/previews/D_Scarecrow_B__crystal_a.png",
+    "texture:storm_a": "assets/kit/textures/D_Scarecrow_B__storm_a.png",
+    "preview:storm_a": "assets/kit/previews/D_Scarecrow_B__storm_a.png",
+    "texture:hub": "assets/kit/textures/D_Scarecrow_B__hub.png",
+    "preview:hub": "assets/kit/previews/D_Scarecrow_B__hub.png"
   },
   "timings": {
-    "build": 0.001,
+    "build": 0.013,
     "mesh": 0.002,
-    "bake": 0.05,
-    "render": 0.292
+    "bake": 0.293,
+    "render": 1.574
   },
   "roblox": {
     "model": null,

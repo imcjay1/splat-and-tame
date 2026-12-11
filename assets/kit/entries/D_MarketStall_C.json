@@ -10,10 +10,11 @@
   ],
   "island": "any",
   "palettes": [
-    "meadow",
-    "candy",
-    "crystal",
-    "storm"
+    "meadow_a",
+    "candy_a",
+    "crystal_a",
+    "storm_a",
+    "hub"
   ],
   "voxelSize": 0.5,
   "voxels": [
@@ -69,27 +70,30 @@
   ],
   "geometryHash": "ada0adb2c4b6f118",
   "textureHash": {
-    "meadow": "8c04e920e065e239",
-    "candy": "228ecd0fb2f636c7",
-    "crystal": "f081ee52b5823a2c",
-    "storm": "3f9d6dd786c85f98"
+    "meadow_a": "3afef34cc7bccec5",
+    "candy_a": "e1568a96e4f7fd1c",
+    "crystal_a": "d5462a899795314f",
+    "storm_a": "20c0b69dcb696a0d",
+    "hub": "52e88a6600b16c06"
   },
   "files": {
     "glb": "assets/kit/meshes/D_MarketStall_C.glb",
-    "texture:meadow": "assets/kit/textures/D_MarketStall_C__meadow.png",
-    "preview:meadow": "assets/kit/previews/D_MarketStall_C__meadow.png",
-    "texture:candy": "assets/kit/textures/D_MarketStall_C__candy.png",
-    "preview:candy": "assets/kit/previews/D_MarketStall_C__candy.png",
-    "texture:crystal": "assets/kit/textures/D_MarketStall_C__crystal.png",
-    "preview:crystal": "assets/kit/previews/D_MarketStall_C__crystal.png",
-    "texture:storm": "assets/kit/textures/D_MarketStall_C__storm.png",
-    "preview:storm": "assets/kit/previews/D_MarketStall_C__storm.png"
+    "texture:meadow_a": "assets/kit/textures/D_MarketStall_C__meadow_a.png",
+    "preview:meadow_a": "assets/kit/previews/D_MarketStall_C__meadow_a.png",
+    "texture:candy_a": "assets/kit/textures/D_MarketStall_C__candy_a.png",
+    "preview:candy_a": "assets/kit/previews/D_MarketStall_C__candy_a.png",
+    "texture:crystal_a": "assets/kit/textures/D_MarketStall_C__crystal_a.png",
+    "preview:crystal_a": "assets/kit/previews/D_MarketStall_C__crystal_a.png",
+    "texture:storm_a": "assets/kit/textures/D_MarketStall_C__storm_a.png",
+    "preview:storm_a": "assets/kit/previews/D_MarketStall_C__storm_a.png",
+    "texture:hub": "assets/kit/textures/D_MarketStall_C__hub.png",
+    "preview:hub": "assets/kit/previews/D_MarketStall_C__hub.png"
   },
   "timings": {
     "build": 0.002,
-    "mesh": 0.006,
-    "bake": 0.177,
-    "render": 1.615
+    "mesh": 0.031,
+    "bake": 0.828,
+    "render": 5.763
   },
   "roblox": {
     "model": null,

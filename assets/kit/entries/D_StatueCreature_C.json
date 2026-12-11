@@ -10,10 +10,11 @@
   ],
   "island": "any",
   "palettes": [
-    "meadow",
-    "candy",
-    "crystal",
-    "storm"
+    "meadow_a",
+    "candy_a",
+    "crystal_a",
+    "storm_a",
+    "hub"
   ],
   "voxelSize": 0.5,
   "voxels": [
@@ -27,21 +28,21 @@
     7.0
   ],
   "meshSizeStuds": [
-    6.0,
-    8.5,
+    7.0,
+    9.0,
     6.0
   ],
   "pivotOffset": [
     -0.0,
-    -4.25,
+    -4.5,
     -0.0
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 612,
+  "tris": 790,
   "budget": 2000,
   "overBudget": false,
-  "voxelCount": 1232,
+  "voxelCount": 1327,
   "atlas": {
     "width": 256,
     "height": 256,
@@ -52,44 +53,47 @@
       "name": "D_StatueCreature_C",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 612,
+      "tris": 790,
       "size": [
-        6.0,
-        8.5,
+        7.0,
+        9.0,
         6.0
       ],
       "centre": [
         0.0,
-        4.25,
+        4.5,
         0.0
       ],
       "transparency": 0.0,
       "colour": null
     }
   ],
-  "geometryHash": "d58789a915dd6856",
+  "geometryHash": "8a895395134b1258",
   "textureHash": {
-    "meadow": "d0e082caaba159e3",
-    "candy": "4bfac88a0136ffe0",
-    "crystal": "04a2e8100f205639",
-    "storm": "6472096a8101dc07"
+    "meadow_a": "282b988f53b0f73e",
+    "candy_a": "515a1d30e5391eb8",
+    "crystal_a": "50b10403bcbfec4a",
+    "storm_a": "8f6146fb31214a97",
+    "hub": "0f432ff658d10373"
   },
   "files": {
     "glb": "assets/kit/meshes/D_StatueCreature_C.glb",
-    "texture:meadow": "assets/kit/textures/D_StatueCreature_C__meadow.png",
-    "preview:meadow": "assets/kit/previews/D_StatueCreature_C__meadow.png",
-    "texture:candy": "assets/kit/textures/D_StatueCreature_C__candy.png",
-    "preview:candy": "assets/kit/previews/D_StatueCreature_C__candy.png",
-    "texture:crystal": "assets/kit/textures/D_StatueCreature_C__crystal.png",
-    "preview:crystal": "assets/kit/previews/D_StatueCreature_C__crystal.png",
-    "texture:storm": "assets/kit/textures/D_StatueCreature_C__storm.png",
-    "preview:storm": "assets/kit/previews/D_StatueCreature_C__storm.png"
+    "texture:meadow_a": "assets/kit/textures/D_StatueCreature_C__meadow_a.png",
+    "preview:meadow_a": "assets/kit/previews/D_StatueCreature_C__meadow_a.png",
+    "texture:candy_a": "assets/kit/textures/D_StatueCreature_C__candy_a.png",
+    "preview:candy_a": "assets/kit/previews/D_StatueCreature_C__candy_a.png",
+    "texture:crystal_a": "assets/kit/textures/D_StatueCreature_C__crystal_a.png",
+    "preview:crystal_a": "assets/kit/previews/D_StatueCreature_C__crystal_a.png",
+    "texture:storm_a": "assets/kit/textures/D_StatueCreature_C__storm_a.png",
+    "preview:storm_a": "assets/kit/previews/D_StatueCreature_C__storm_a.png",
+    "texture:hub": "assets/kit/textures/D_StatueCreature_C__hub.png",
+    "preview:hub": "assets/kit/previews/D_StatueCreature_C__hub.png"
   },
   "timings": {
-    "build": 0.001,
-    "mesh": 0.002,
-    "bake": 0.073,
-    "render": 0.44
+    "build": 0.002,
+    "mesh": 0.023,
+    "bake": 0.767,
+    "render": 3.325
   },
   "roblox": {
     "model": null,

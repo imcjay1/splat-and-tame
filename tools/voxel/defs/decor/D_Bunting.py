@@ -7,7 +7,7 @@ from voxkit import noise
 from _helpers_decor import *
 
 META = {"name": "D_Bunting", "category": "prop", "tags": ["decor", "bunting", "flag"], "island": "any",
-        "islands": ["meadow", "candy", "crystal", "storm"], "size": (32, 18, 4),
+        "islands": ["meadow_a", "candy_a", "crystal_a", "storm_a", "hub"], "size": (32, 18, 4),
         "variants": {"A": {}, "B": {}, "C": {}}}
 
 COLS = ["flower_a", "cloth", "roof", "flower_b"]

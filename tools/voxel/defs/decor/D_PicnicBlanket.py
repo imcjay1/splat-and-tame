@@ -1,4 +1,4 @@
-"""Picnic blankets: A red-and-cream check blanket with a wicker basket and apples, B striped blanket with
+"""Picnic blankets (SINK 0.5 stud: place anchor.Y = ground - 0.5): A red-and-cream check blanket with a wicker basket and apples, B striped blanket with
 cushions, a bottle and two cups, C round blanket with a birthday cake whose candle glows. 12 x 12 studs flat."""
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -6,8 +6,8 @@ import numpy as np
 from voxkit import noise
 from _helpers_decor import *
 
-META = {"name": "D_PicnicBlanket", "category": "prop", "tags": ["decor", "picnic"], "island": "any",
-        "islands": ["meadow", "candy", "crystal", "storm"], "size": (24, 14, 24),
+META = {"name": "D_PicnicBlanket", "category": "prop", "tags": ["decor", "picnic", "sink0.5"], "island": "any",
+        "islands": ["meadow_a", "candy_a", "crystal_a", "storm_a", "hub"], "size": (24, 15, 24),
         "variants": {"A": {}, "B": {}, "C": {}}}
 
 
@@ -65,3 +65,4 @@ def build(g, ctx):
         g.box(11, 9, 11, 13, 10, 13, "glow")
         for x, z in ((5, 5), (18, 18)):
             g.chamfer_box(x - 2, 1, z - 2, x + 3, 4, z + 3, "roof", corner=1)
+    sink(g)

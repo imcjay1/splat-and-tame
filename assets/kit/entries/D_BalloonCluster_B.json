@@ -10,40 +10,41 @@
   ],
   "island": "any",
   "palettes": [
-    "meadow",
-    "candy",
-    "crystal",
-    "storm"
+    "meadow_a",
+    "candy_a",
+    "crystal_a",
+    "storm_a",
+    "hub"
   ],
   "voxelSize": 0.5,
   "voxels": [
     24,
-    44,
+    24,
     16
   ],
   "footprintStuds": [
     12.0,
-    22.0,
+    12.0,
     8.0
   ],
   "meshSizeStuds": [
+    9.0,
     11.0,
-    20.0,
-    7.5
+    6.5
   ],
   "pivotOffset": [
     -0.0,
-    -10.0,
+    -5.5,
     -0.25
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 1658,
+  "tris": 928,
   "budget": 2000,
   "overBudget": false,
-  "voxelCount": 2091,
+  "voxelCount": 955,
   "atlas": {
-    "width": 512,
+    "width": 256,
     "height": 256,
     "texelsPerVoxel": 4
   },
@@ -52,44 +53,47 @@
       "name": "D_BalloonCluster_B",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 1658,
+      "tris": 928,
       "size": [
+        9.0,
         11.0,
-        20.0,
-        7.5
+        6.5
       ],
       "centre": [
         0.0,
-        10.0,
+        5.5,
         0.25
       ],
       "transparency": 0.0,
       "colour": null
     }
   ],
-  "geometryHash": "5cd9b5655a6ad93f",
+  "geometryHash": "03464f6c421c0196",
   "textureHash": {
-    "meadow": "30089c980f1f1fdf",
-    "candy": "f91382d536d4fab1",
-    "crystal": "24903df32d1cc2d3",
-    "storm": "4f7b2dc8c84f8b80"
+    "meadow_a": "a1447ba8ae19572d",
+    "candy_a": "d2669f4ee39cb69b",
+    "crystal_a": "a6137531359e7173",
+    "storm_a": "4b8a2dff49370ee5",
+    "hub": "7e2b65b274785bcc"
   },
   "files": {
     "glb": "assets/kit/meshes/D_BalloonCluster_B.glb",
-    "texture:meadow": "assets/kit/textures/D_BalloonCluster_B__meadow.png",
-    "preview:meadow": "assets/kit/previews/D_BalloonCluster_B__meadow.png",
-    "texture:candy": "assets/kit/textures/D_BalloonCluster_B__candy.png",
-    "preview:candy": "assets/kit/previews/D_BalloonCluster_B__candy.png",
-    "texture:crystal": "assets/kit/textures/D_BalloonCluster_B__crystal.png",
-    "preview:crystal": "assets/kit/previews/D_BalloonCluster_B__crystal.png",
-    "texture:storm": "assets/kit/textures/D_BalloonCluster_B__storm.png",
-    "preview:storm": "assets/kit/previews/D_BalloonCluster_B__storm.png"
+    "texture:meadow_a": "assets/kit/textures/D_BalloonCluster_B__meadow_a.png",
+    "preview:meadow_a": "assets/kit/previews/D_BalloonCluster_B__meadow_a.png",
+    "texture:candy_a": "assets/kit/textures/D_BalloonCluster_B__candy_a.png",
+    "preview:candy_a": "assets/kit/previews/D_BalloonCluster_B__candy_a.png",
+    "texture:crystal_a": "assets/kit/textures/D_BalloonCluster_B__crystal_a.png",
+    "preview:crystal_a": "assets/kit/previews/D_BalloonCluster_B__crystal_a.png",
+    "texture:storm_a": "assets/kit/textures/D_BalloonCluster_B__storm_a.png",
+    "preview:storm_a": "assets/kit/previews/D_BalloonCluster_B__storm_a.png",
+    "texture:hub": "assets/kit/textures/D_BalloonCluster_B__hub.png",
+    "preview:hub": "assets/kit/previews/D_BalloonCluster_B__hub.png"
   },
   "timings": {
-    "build": 0.079,
-    "mesh": 0.049,
-    "bake": 0.643,
-    "render": 2.072
+    "build": 0.109,
+    "mesh": 0.056,
+    "bake": 1.103,
+    "render": 2.73
   },
   "roblox": {
     "model": null,

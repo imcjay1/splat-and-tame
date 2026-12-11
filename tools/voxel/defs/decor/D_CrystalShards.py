@@ -8,7 +8,7 @@ from voxkit import noise
 from _helpers_decor import *
 
 META = {"name": "D_CrystalShards", "category": "prop", "tags": ["decor", "crystal", "glow", "solid"], "island": "any",
-        "islands": ["meadow", "candy", "crystal", "storm"], "size": (16, 30, 16),
+        "islands": ["meadow_a", "candy_a", "crystal_a", "storm_a", "hub"], "size": (16, 30, 16),
         "variants": {"A": {}, "B": {}, "C": {}}}
 
 
@@ -19,7 +19,7 @@ def core(g, cx, cz, y0, y1, w=1):
 def build(g, ctx):
     v = variant(ctx)
     c = 8
-    K = {"A": "accent", "B": "flower_a", "C": "flower_b"}[v]
+    K = {"A": "accent2", "B": "accent", "C": "cloth2"}[v]
     g.chamfer_box(c - 6, 0, c - 6, c + 6, 3, c + 6, "rock", corner=3)
     g.chamfer_box(c - 4, 3, c - 4, c + 4, 4, c + 4, "rock", corner=2)
     if v == "A":

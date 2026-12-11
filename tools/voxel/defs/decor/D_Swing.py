@@ -7,7 +7,7 @@ from voxkit import noise
 from _helpers_decor import *
 
 META = {"name": "D_Swing", "category": "prop", "tags": ["decor", "swing", "play"], "island": "any",
-        "islands": ["meadow", "candy", "crystal", "storm"],
+        "islands": ["meadow_a", "candy_a", "crystal_a", "storm_a", "hub"],
         "size": lambda p, t: (32, 28, 16) if p["variant"] == "B" else (24, 28, 16),
         "variants": {"A": {}, "B": {}, "C": {}}}
 
@@ -23,7 +23,7 @@ def build(g, ctx):
             o = (26 - i) // 8
         for sgn in (-1, 1):
             for i in range(26):
-                o = (26 - i) // 4
+                o = int(round((26 - i) * 0.30))
                 zz = zc + sgn * o - 1
                 g.box(x, i, zz, x + 2, i + 1, zz + 2, "bark")
     g.paint(g.is_("bark") & (g.Y == 0), "bark.shade")

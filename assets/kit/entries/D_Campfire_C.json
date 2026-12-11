@@ -11,10 +11,11 @@
   ],
   "island": "any",
   "palettes": [
-    "meadow",
-    "candy",
-    "crystal",
-    "storm"
+    "meadow_a",
+    "candy_a",
+    "crystal_a",
+    "storm_a",
+    "hub"
   ],
   "voxelSize": 0.5,
   "voxels": [
@@ -84,36 +85,40 @@
       ],
       "transparency": 0.0,
       "colour": {
-        "meadow": "#FFE9A0",
-        "candy": "#8FF0D0",
-        "crystal": "#9AD8FF",
-        "storm": "#3FE0D0"
+        "meadow_a": "#FFE9A0",
+        "candy_a": "#8FF0D0",
+        "crystal_a": "#9AD8FF",
+        "storm_a": "#3FE0D0",
+        "hub": "#FFE9A0"
       }
     }
   ],
   "geometryHash": "2a50d8f6631fcf67",
   "textureHash": {
-    "meadow": "63e6ff3578fd0d23",
-    "candy": "7b312ed0d23716cd",
-    "crystal": "fa43a96a8ab5b5a7",
-    "storm": "0f091f2e2dae9296"
+    "meadow_a": "9bb5d0360400308a",
+    "candy_a": "69c12235cfed7a54",
+    "crystal_a": "a34a40a6ce9f1774",
+    "storm_a": "79edadf6acd6a90f",
+    "hub": "a181ff01e3ac479e"
   },
   "files": {
     "glb": "assets/kit/meshes/D_Campfire_C.glb",
-    "texture:meadow": "assets/kit/textures/D_Campfire_C__meadow.png",
-    "preview:meadow": "assets/kit/previews/D_Campfire_C__meadow.png",
-    "texture:candy": "assets/kit/textures/D_Campfire_C__candy.png",
-    "preview:candy": "assets/kit/previews/D_Campfire_C__candy.png",
-    "texture:crystal": "assets/kit/textures/D_Campfire_C__crystal.png",
-    "preview:crystal": "assets/kit/previews/D_Campfire_C__crystal.png",
-    "texture:storm": "assets/kit/textures/D_Campfire_C__storm.png",
-    "preview:storm": "assets/kit/previews/D_Campfire_C__storm.png"
+    "texture:meadow_a": "assets/kit/textures/D_Campfire_C__meadow_a.png",
+    "preview:meadow_a": "assets/kit/previews/D_Campfire_C__meadow_a.png",
+    "texture:candy_a": "assets/kit/textures/D_Campfire_C__candy_a.png",
+    "preview:candy_a": "assets/kit/previews/D_Campfire_C__candy_a.png",
+    "texture:crystal_a": "assets/kit/textures/D_Campfire_C__crystal_a.png",
+    "preview:crystal_a": "assets/kit/previews/D_Campfire_C__crystal_a.png",
+    "texture:storm_a": "assets/kit/textures/D_Campfire_C__storm_a.png",
+    "preview:storm_a": "assets/kit/previews/D_Campfire_C__storm_a.png",
+    "texture:hub": "assets/kit/textures/D_Campfire_C__hub.png",
+    "preview:hub": "assets/kit/previews/D_Campfire_C__hub.png"
   },
   "timings": {
-    "build": 0.001,
-    "mesh": 0.011,
-    "bake": 0.275,
-    "render": 1.383
+    "build": 0.016,
+    "mesh": 0.003,
+    "bake": 0.673,
+    "render": 3.214
   },
   "roblox": {
     "model": null,

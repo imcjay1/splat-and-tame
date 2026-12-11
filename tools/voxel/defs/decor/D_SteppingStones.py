@@ -1,4 +1,4 @@
-"""Stepping stones, flat and ground-hugging (2 voxels high): A three round stones in a diagonal line, B five small
+"""Stepping stones (SINK 0.5 stud: place anchor.Y = ground - 0.5), flat and ground-hugging (2 voxels high): A three round stones in a diagonal line, B five small
 stones in a winding curve, C a stone path with moss and clover tufts. 12 x 12 studs. Walkable by decoration only
 (no collider needed; they sit on the ground)."""
 import os, sys
@@ -7,8 +7,8 @@ import numpy as np
 from voxkit import noise
 from _helpers_decor import *
 
-META = {"name": "D_SteppingStones", "category": "prop", "tags": ["decor", "path"], "island": "any",
-        "islands": ["meadow", "candy", "crystal", "storm"], "size": (24, 4, 24),
+META = {"name": "D_SteppingStones", "category": "prop", "tags": ["decor", "path", "sink0.5"], "island": "any",
+        "islands": ["meadow_a", "candy_a", "crystal_a", "storm_a", "hub"], "size": (24, 5, 24),
         "variants": {"A": {}, "B": {}, "C": {}}}
 
 
@@ -47,3 +47,4 @@ def build(g, ctx):
         flower(g, 20, 0, 5, 2, "flower_b", "cloth", leaf=False)
         flower(g, 5, 0, 12, 2, "flower_a", "cloth", leaf=False)
         flower(g, 17, 0, 19, 2, "cloth", "trim", leaf=False)
+    sink(g)

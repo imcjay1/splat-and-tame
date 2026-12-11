@@ -8,7 +8,7 @@ from voxkit import noise
 from _helpers_decor import *
 
 META = {"name": "D_CloudStick", "category": "prop", "tags": ["decor", "sky", "cloud"], "island": "any",
-        "islands": ["meadow", "candy", "crystal", "storm"], "size": (24, 36, 14),
+        "islands": ["meadow_a", "candy_a", "crystal_a", "storm_a", "hub"], "size": (24, 36, 14),
         "variants": {"A": {}, "B": {}, "C": {}}}
 
 

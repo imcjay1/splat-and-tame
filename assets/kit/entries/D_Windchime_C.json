@@ -1,0 +1,102 @@
+{
+  "name": "D_Windchime_C",
+  "def": "tools/voxel/defs/D_Windchime.py",
+  "variant": "C",
+  "category": "prop",
+  "tags": [
+    "decor",
+    "chime",
+    "windy"
+  ],
+  "island": "any",
+  "palettes": [
+    "meadow_a",
+    "candy_a",
+    "crystal_a",
+    "storm_a",
+    "hub"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    16,
+    18,
+    16
+  ],
+  "footprintStuds": [
+    8.0,
+    9.0,
+    8.0
+  ],
+  "meshSizeStuds": [
+    5.0,
+    8.5,
+    3.5
+  ],
+  "pivotOffset": [
+    -1.5,
+    -4.25,
+    -0.25
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 220,
+  "budget": 2000,
+  "overBudget": false,
+  "voxelCount": 255,
+  "atlas": {
+    "width": 256,
+    "height": 128,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "D_Windchime_C",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 220,
+      "size": [
+        5.0,
+        8.5,
+        3.5
+      ],
+      "centre": [
+        1.5,
+        4.25,
+        0.25
+      ],
+      "transparency": 0.0,
+      "colour": null
+    }
+  ],
+  "geometryHash": "a2f457078f5a9265",
+  "textureHash": {
+    "meadow_a": "5258c9819c46730a",
+    "candy_a": "cc92f2b6be6da72c",
+    "crystal_a": "64dfef148524db75",
+    "storm_a": "ce78d86d37059bb4",
+    "hub": "bc18c2afe3bc6f0c"
+  },
+  "files": {
+    "glb": "assets/kit/meshes/D_Windchime_C.glb",
+    "texture:meadow_a": "assets/kit/textures/D_Windchime_C__meadow_a.png",
+    "preview:meadow_a": "assets/kit/previews/D_Windchime_C__meadow_a.png",
+    "texture:candy_a": "assets/kit/textures/D_Windchime_C__candy_a.png",
+    "preview:candy_a": "assets/kit/previews/D_Windchime_C__candy_a.png",
+    "texture:crystal_a": "assets/kit/textures/D_Windchime_C__crystal_a.png",
+    "preview:crystal_a": "assets/kit/previews/D_Windchime_C__crystal_a.png",
+    "texture:storm_a": "assets/kit/textures/D_Windchime_C__storm_a.png",
+    "preview:storm_a": "assets/kit/previews/D_Windchime_C__storm_a.png",
+    "texture:hub": "assets/kit/textures/D_Windchime_C__hub.png",
+    "preview:hub": "assets/kit/previews/D_Windchime_C__hub.png"
+  },
+  "timings": {
+    "build": 0.001,
+    "mesh": 0.01,
+    "bake": 0.128,
+    "render": 0.916
+  },
+  "roblox": {
+    "model": null,
+    "textures": {}
+  }
+}

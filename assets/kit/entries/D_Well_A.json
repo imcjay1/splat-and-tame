@@ -10,10 +10,11 @@
   ],
   "island": "any",
   "palettes": [
-    "meadow",
-    "candy",
-    "crystal",
-    "storm"
+    "meadow_a",
+    "candy_a",
+    "crystal_a",
+    "storm_a",
+    "hub"
   ],
   "voxelSize": 0.5,
   "voxels": [
@@ -83,36 +84,40 @@
       ],
       "transparency": 0.35,
       "colour": {
-        "meadow": "#6EC8F0",
-        "candy": "#6EC8F0",
-        "crystal": "#6EC8F0",
-        "storm": "#6EC8F0"
+        "meadow_a": "#5FBDEB",
+        "candy_a": "#7FD6F2",
+        "crystal_a": "#6EC8F5",
+        "storm_a": "#3FA8C8",
+        "hub": "#5FBDEB"
       }
     }
   ],
   "geometryHash": "b7d6e82e019caef0",
   "textureHash": {
-    "meadow": "12b9b95ba30edd1d",
-    "candy": "148db0c34d8ac4ed",
-    "crystal": "e35ab5a8d761f054",
-    "storm": "51fa172c8531f496"
+    "meadow_a": "50cec332a5457a6b",
+    "candy_a": "30a3e8c97622c209",
+    "crystal_a": "d1c04266ecd6d2d2",
+    "storm_a": "bd09e8496adfd30d",
+    "hub": "5a516aee107a0aa1"
   },
   "files": {
     "glb": "assets/kit/meshes/D_Well_A.glb",
-    "texture:meadow": "assets/kit/textures/D_Well_A__meadow.png",
-    "preview:meadow": "assets/kit/previews/D_Well_A__meadow.png",
-    "texture:candy": "assets/kit/textures/D_Well_A__candy.png",
-    "preview:candy": "assets/kit/previews/D_Well_A__candy.png",
-    "texture:crystal": "assets/kit/textures/D_Well_A__crystal.png",
-    "preview:crystal": "assets/kit/previews/D_Well_A__crystal.png",
-    "texture:storm": "assets/kit/textures/D_Well_A__storm.png",
-    "preview:storm": "assets/kit/previews/D_Well_A__storm.png"
+    "texture:meadow_a": "assets/kit/textures/D_Well_A__meadow_a.png",
+    "preview:meadow_a": "assets/kit/previews/D_Well_A__meadow_a.png",
+    "texture:candy_a": "assets/kit/textures/D_Well_A__candy_a.png",
+    "preview:candy_a": "assets/kit/previews/D_Well_A__candy_a.png",
+    "texture:crystal_a": "assets/kit/textures/D_Well_A__crystal_a.png",
+    "preview:crystal_a": "assets/kit/previews/D_Well_A__crystal_a.png",
+    "texture:storm_a": "assets/kit/textures/D_Well_A__storm_a.png",
+    "preview:storm_a": "assets/kit/previews/D_Well_A__storm_a.png",
+    "texture:hub": "assets/kit/textures/D_Well_A__hub.png",
+    "preview:hub": "assets/kit/previews/D_Well_A__hub.png"
   },
   "timings": {
     "build": 0.002,
-    "mesh": 0.005,
-    "bake": 0.066,
-    "render": 0.595
+    "mesh": 0.015,
+    "bake": 0.395,
+    "render": 2.914
   },
   "roblox": {
     "model": null,

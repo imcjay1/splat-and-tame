@@ -1,0 +1,103 @@
+{
+  "name": "D_MarketCart_C",
+  "def": "tools/voxel/defs/D_MarketCart.py",
+  "variant": "C",
+  "category": "prop",
+  "tags": [
+    "decor",
+    "cart",
+    "market",
+    "solid"
+  ],
+  "island": "any",
+  "palettes": [
+    "meadow_a",
+    "candy_a",
+    "crystal_a",
+    "storm_a",
+    "hub"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    28,
+    14,
+    16
+  ],
+  "footprintStuds": [
+    14.0,
+    7.0,
+    8.0
+  ],
+  "meshSizeStuds": [
+    12.5,
+    7.0,
+    8.0
+  ],
+  "pivotOffset": [
+    -0.25,
+    -3.5,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 830,
+  "budget": 2000,
+  "overBudget": false,
+  "voxelCount": 1333,
+  "atlas": {
+    "width": 256,
+    "height": 256,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "D_MarketCart_C",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 830,
+      "size": [
+        12.5,
+        7.0,
+        8.0
+      ],
+      "centre": [
+        0.25,
+        3.5,
+        0.0
+      ],
+      "transparency": 0.0,
+      "colour": null
+    }
+  ],
+  "geometryHash": "9b699d771a1ef037",
+  "textureHash": {
+    "meadow_a": "ca33d1e8b4c55d5e",
+    "candy_a": "f32773e8e9d6259d",
+    "crystal_a": "c6dc72b0c289ea3f",
+    "storm_a": "a736f45002281af0",
+    "hub": "37befd455b9f8e88"
+  },
+  "files": {
+    "glb": "assets/kit/meshes/D_MarketCart_C.glb",
+    "texture:meadow_a": "assets/kit/textures/D_MarketCart_C__meadow_a.png",
+    "preview:meadow_a": "assets/kit/previews/D_MarketCart_C__meadow_a.png",
+    "texture:candy_a": "assets/kit/textures/D_MarketCart_C__candy_a.png",
+    "preview:candy_a": "assets/kit/previews/D_MarketCart_C__candy_a.png",
+    "texture:crystal_a": "assets/kit/textures/D_MarketCart_C__crystal_a.png",
+    "preview:crystal_a": "assets/kit/previews/D_MarketCart_C__crystal_a.png",
+    "texture:storm_a": "assets/kit/textures/D_MarketCart_C__storm_a.png",
+    "preview:storm_a": "assets/kit/previews/D_MarketCart_C__storm_a.png",
+    "texture:hub": "assets/kit/textures/D_MarketCart_C__hub.png",
+    "preview:hub": "assets/kit/previews/D_MarketCart_C__hub.png"
+  },
+  "timings": {
+    "build": 0.003,
+    "mesh": 0.015,
+    "bake": 1.148,
+    "render": 6.508
+  },
+  "roblox": {
+    "model": null,
+    "textures": {}
+  }
+}

@@ -11,10 +11,11 @@
   ],
   "island": "any",
   "palettes": [
-    "meadow",
-    "candy",
-    "crystal",
-    "storm"
+    "meadow_a",
+    "candy_a",
+    "crystal_a",
+    "storm_a",
+    "hub"
   ],
   "voxelSize": 0.5,
   "voxels": [
@@ -84,36 +85,40 @@
       ],
       "transparency": 0.0,
       "colour": {
-        "meadow": "#FFE9A0",
-        "candy": "#8FF0D0",
-        "crystal": "#9AD8FF",
-        "storm": "#3FE0D0"
+        "meadow_a": "#FFE9A0",
+        "candy_a": "#8FF0D0",
+        "crystal_a": "#9AD8FF",
+        "storm_a": "#3FE0D0",
+        "hub": "#FFE9A0"
       }
     }
   ],
   "geometryHash": "48e968c1a6a392ae",
   "textureHash": {
-    "meadow": "ac2a04ab538b7bbf",
-    "candy": "3115aac3338b1289",
-    "crystal": "9f340cd3382705ed",
-    "storm": "fc99c945f811b253"
+    "meadow_a": "f0c6825a9f6036f0",
+    "candy_a": "592bf8527d811e3e",
+    "crystal_a": "f0b3a54bdeb32bc5",
+    "storm_a": "a927eb905f602bb4",
+    "hub": "522d9bd8bcfb47b9"
   },
   "files": {
     "glb": "assets/kit/meshes/D_FootBridge_C.glb",
-    "texture:meadow": "assets/kit/textures/D_FootBridge_C__meadow.png",
-    "preview:meadow": "assets/kit/previews/D_FootBridge_C__meadow.png",
-    "texture:candy": "assets/kit/textures/D_FootBridge_C__candy.png",
-    "preview:candy": "assets/kit/previews/D_FootBridge_C__candy.png",
-    "texture:crystal": "assets/kit/textures/D_FootBridge_C__crystal.png",
-    "preview:crystal": "assets/kit/previews/D_FootBridge_C__crystal.png",
-    "texture:storm": "assets/kit/textures/D_FootBridge_C__storm.png",
-    "preview:storm": "assets/kit/previews/D_FootBridge_C__storm.png"
+    "texture:meadow_a": "assets/kit/textures/D_FootBridge_C__meadow_a.png",
+    "preview:meadow_a": "assets/kit/previews/D_FootBridge_C__meadow_a.png",
+    "texture:candy_a": "assets/kit/textures/D_FootBridge_C__candy_a.png",
+    "preview:candy_a": "assets/kit/previews/D_FootBridge_C__candy_a.png",
+    "texture:crystal_a": "assets/kit/textures/D_FootBridge_C__crystal_a.png",
+    "preview:crystal_a": "assets/kit/previews/D_FootBridge_C__crystal_a.png",
+    "texture:storm_a": "assets/kit/textures/D_FootBridge_C__storm_a.png",
+    "preview:storm_a": "assets/kit/previews/D_FootBridge_C__storm_a.png",
+    "texture:hub": "assets/kit/textures/D_FootBridge_C__hub.png",
+    "preview:hub": "assets/kit/previews/D_FootBridge_C__hub.png"
   },
   "timings": {
     "build": 0.001,
-    "mesh": 0.002,
-    "bake": 0.127,
-    "render": 1.594
+    "mesh": 0.031,
+    "bake": 0.376,
+    "render": 5.186
   },
   "roblox": {
     "model": null,

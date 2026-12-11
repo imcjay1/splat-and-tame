@@ -8,7 +8,7 @@ from voxkit import noise
 from _helpers_decor import *
 
 META = {"name": "D_Cairn", "category": "prop", "tags": ["decor", "cairn", "solid"], "island": "any",
-        "islands": ["meadow", "candy", "crystal", "storm"], "size": (16, 26, 16),
+        "islands": ["meadow_a", "candy_a", "crystal_a", "storm_a", "hub"], "size": (16, 26, 16),
         "variants": {"A": {}, "B": {}, "C": {}}}
 
 ROLES = ["rock", "rock.light", "rock.shade", "rock.light", "rock"]
