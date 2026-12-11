@@ -69,7 +69,7 @@ Services.DataService = {
 	"setCurrentStage(player: Player, stageId: StageId?) -- World calls on zone change; Economy uses it for stage-scaled income of tames and GateStuck checks",
 	"claimChest(player: Player, stageId: StageId) -> ActionResult -- once per stage per rebirth cycle as Config says",
 	"setPetEquipped(player: Player, uids: { CreatureUid }) -> ActionResult -- Pets validates slots first; Economy persists",
-	"addPetXp(player: Player, amount: number) -- Pets calls on each tame; Economy splits it across equipped pets and levels them (Logic/PetMath)",
+	"addPetXp(player: Player, amount: number) -- Pets calls on each tame with the rarity rank; EVERY equipped pet gains the full amount (spec 5.1, not split); Economy levels them (Logic/PetMath)",
 	"setPetBuffs(player: Player, buffs: { [PetTrait]: number }) -- Pets hands the summed buffs over; Economy applies Coins/Luck/Paint in income, getLuck and paint regen",
 	"getPetBuffs(player: Player) -> { [PetTrait]: number } -- Speed and Reach are read by World (walk speed) and Blaster server checks (range)",
 	"markAlphaTamed(player: Player, stageId: StageId) -- persists data.alphasTamed[stageId] = true (PlayerData v2 field, default {}); Creatures stops re-offering that Alpha",
