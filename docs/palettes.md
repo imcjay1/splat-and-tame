@@ -191,3 +191,14 @@ Honest critique of v3:
 - Thunderhead is still gloomy; all lawns are L* 20 to 26.
 - `glass` is a plain colour role, not a Glass material; hero crystals wanting transparency need a material override by the modeller.
 - Legacy proof palettes `crystal` and `storm` lack the new roles. Defs whose `islands` list names them must switch to `crystal_a` .. and `storm_a` .. names.
+
+## 8. v3.1: sweets roles and calmer candy lawns (candy kit request)
+
+New roles in every palette (identical on all islands so the all-roles rule holds; only the candy defs paint them): `choc` `#5C3624` (explicit `choc.light` `#8E5A3C`, milk chocolate), `sky` opaque periwinkle `#8FA0F0` (explicit shade `#7684CC`, light `#C4CFFF`), `berry` `#C8284F`, `orange` `#FF9A3C`, and jelly tints `jelly` `#FF6F9C`, `jelly_lime` `#8BE06A`, `jelly_blue` `#62AEF5` (material Glass, transparency 0.25).
+
+Water overrides: `candy_c` (and `candy_cb`) is a chocolate river `#6B3B26`, Glass at transparency 0.1; `candy_d` (and `candy_db`) is pastel lemonade `#FFF08A`, Glass 0.35. The validator allows these two water lightness bands only for those palettes.
+
+Candy lawns: the generic grass ramp (x0.80 and x1.25 lightness) made the GrassTile patches and tufts loud on saturated candy greens, pinks and purples. Candy palettes now carry explicit `grass.shade` (lightness x0.92) and `grass.light` (x1.07), both 15 percent less saturated, recorded as ramp overrides, and per-voxel jitter is 0.03 instead of 0.05. Grass base colour and the L* band are unchanged, so creature readability is unchanged. The patch and tuft thresholds live in the shared `GrassTile` def (toolsmith), so any further calming there is a request to the toolsmith.
+
+The validator loader now puts each def's folder on `sys.path` so defs that import sibling helpers (`_helpers_candy`) build. Landmark defs still cannot be built by the generic loader (no `size` in META); their roles are not covered by the all-roles check. Sheet: `palettes_candy_v3.png` has a fourth chip row for the sweets roles.
+

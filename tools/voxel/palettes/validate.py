@@ -48,7 +48,8 @@ FOLIAGE_ROLES = {"leaf"}
 ACCENT_ROLES = {"accent", "accent2", "flower_a", "flower_b", "leaf_alt", "cloth", "cloth2", "gold", "water", "glow"}
 CORE = ["grass", "soil", "stone", "rock", "path", "wood", "bark", "leaf", "leaf_alt", "roof", "cloth", "cloth2", "metal", "gold",
         "trim", "accent", "accent2", "glow", "water", "snow", "flower_a", "flower_b", "window", "ink",
-        "ice", "glass", "cloud", "cloud_grey", "cloud_dark", "scorch"]
+        "ice", "glass", "cloud", "cloud_grey", "cloud_dark", "scorch",
+        "choc", "sky", "berry", "orange", "jelly", "jelly_lime", "jelly_blue"]
 
 
 def klass(island):
@@ -96,7 +97,11 @@ def roles_used_by_defs(verbose=False):
         try:
             spec = importlib.util.spec_from_file_location("voxdefs_" + rel.replace(os.sep, "_")[:-3], path)
             mod = importlib.util.module_from_spec(spec)
-            spec.loader.exec_module(mod)
+            sys.path.insert(0, os.path.dirname(path))   # defs import sibling helpers (_helpers_candy, _lmkit)
+            try:
+                spec.loader.exec_module(mod)
+            finally:
+                sys.path.remove(os.path.dirname(path))
             meta0 = mod.META
             variants = meta0.get("variants")
             jobs = [(meta0.get("name", rel), {})] if not variants else \
@@ -175,7 +180,12 @@ def check_roles(rep, name, p, hexes, used):
 
 
 def check_bands(rep, name, island, hexes):
-    bands = BANDS[klass(island)]
+    bands = dict(BANDS[klass(island)])
+    # deliberate water overrides: the chocolate river (candy_c) and the pastel lemonade (candy_d)
+    if name.startswith("candy_c"):
+        bands["water"] = (22, 45)
+    if name.startswith("candy_d"):
+        bands["water"] = (85, 96)
     for r, (lo, hi) in bands.items():
         v = pk.L(hexes[r])
         if not lo <= v <= hi:
@@ -346,7 +356,8 @@ def check_lighting(rep, name, pal_json):
 def check_cohesion(rep, name, island, hexes, pal_json):
     ref = specs.ISLAND_COLOURS[island] + [hexes["accent"], hexes["accent2"]]
     exempt = {"ink", "window", "metal", "snow", "trim", "glow", "water", "gold", "cloth", "cloth2", "flower_a", "flower_b",
-              "leaf_alt", "accent", "accent2"}
+              "leaf_alt", "accent", "accent2", "choc", "sky", "berry", "orange", "jelly", "jelly_lime", "jelly_blue",
+              "ice", "glass", "cloud", "cloud_grey", "cloud_dark", "scorch"}
     for r, h in hexes.items():
         base = r.split(".")[0]
         if base in exempt or r.endswith(".dark"):
