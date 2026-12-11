@@ -160,15 +160,28 @@ RUNES = {
 }
 
 
+RUNES_S = {
+    # the same alphabet drawn in a 3 x 5 box, for small pieces (pads, chests, stands)
+    "fehu": [[(0, 0), (0, 4)], [(0, 1), (2, 0)], [(0, 2), (2, 1)]],
+    "uruz": [[(0, 4), (0, 0), (2, 1), (2, 4)]],
+    "ansuz": [[(0, 0), (0, 4)], [(0, 0), (2, 1)], [(0, 1), (2, 2)]],
+    "kenaz": [[(2, 0), (0, 2), (2, 4)]],
+    "algiz": [[(1, 0), (1, 4)], [(0, 0), (1, 2), (2, 0)]],
+    "tiwaz": [[(1, 0), (1, 4)], [(0, 1), (1, 0), (2, 1)]],
+    "hagal": [[(0, 0), (0, 4)], [(2, 0), (2, 4)], [(0, 1), (2, 3)]],
+    "nauth": [[(1, 0), (1, 4)], [(0, 1), (2, 3)]],
+}
+
+
 def _line(p, q):
     (x0, y0), (x1, y1) = p, q
     n = max(abs(x1 - x0), abs(y1 - y0), 1)
     return [(round(x0 + (x1 - x0) * i / n), round(y0 + (y1 - y0) * i / n)) for i in range(n + 1)]
 
 
-def rune_cells(name, scale=1):
+def rune_cells(name, scale=1, small=False):
     cells = set()
-    for poly in RUNES[name]:
+    for poly in (RUNES_S if small else RUNES)[name]:
         for a, b in zip(poly, poly[1:] if len(poly) > 1 else poly):
             cells.update(_line(a, b))
     if scale > 1:
@@ -188,7 +201,7 @@ def carve_rune(g, name, cx, ytop, z, face=-1, depth=1, glow="glow", scale=1):
         g.set(gx, gy, z + (depth if face == -1 else -depth), glow)
 
 
-def lantern(g, x, y, z, size=2, body="glow", cap="metal"):
+def lantern(g, x, y, z, size=2, body="glow", cap="bark"):
     """Small lantern: metal base and cap with a Neon core (keep Neon accents small: a 2-voxel core is 1 stud).
     (x, y, z) is the min corner of the core."""
     g.box(x - 1, y - 1, z - 1, x + size + 1, y, z + size + 1, cap)

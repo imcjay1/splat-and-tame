@@ -1,0 +1,89 @@
+{
+  "name": "B_Bridge_16_A",
+  "def": "tools/voxel/defs/structures/B_Bridge_16.py",
+  "variant": "A",
+  "category": "prop",
+  "tags": [
+    "bridge",
+    "walkable"
+  ],
+  "island": "meadow",
+  "palettes": [
+    "meadow",
+    "candy"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    32,
+    14,
+    16
+  ],
+  "footprintStuds": [
+    16.0,
+    7.0,
+    8.0
+  ],
+  "meshSizeStuds": [
+    16.0,
+    6.0,
+    8.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -3.0,
+    -0.0
+  ],
+  "groundY": 2.0,
+  "closedSides": [],
+  "tris": 252,
+  "budget": 900,
+  "overBudget": false,
+  "voxelCount": 2224,
+  "atlas": {
+    "width": 512,
+    "height": 256,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "B_Bridge_16_A",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 252,
+      "size": [
+        16.0,
+        6.0,
+        8.0
+      ],
+      "centre": [
+        0.0,
+        3.0,
+        0.0
+      ],
+      "transparency": 0.0,
+      "colour": null
+    }
+  ],
+  "geometryHash": "02e61221a3d0e614",
+  "textureHash": {
+    "meadow": "ffd171786f09e831",
+    "candy": "40aaf8c15496baa4"
+  },
+  "files": {
+    "glb": "assets/kit/meshes/B_Bridge_16_A.glb",
+    "texture:meadow": "assets/kit/textures/B_Bridge_16_A__meadow.png",
+    "preview:meadow": "assets/kit/previews/B_Bridge_16_A__meadow.png",
+    "texture:candy": "assets/kit/textures/B_Bridge_16_A__candy.png",
+    "preview:candy": "assets/kit/previews/B_Bridge_16_A__candy.png"
+  },
+  "timings": {
+    "build": 0.062,
+    "mesh": 0.023,
+    "bake": 0.134,
+    "render": 2.024
+  },
+  "roblox": {
+    "model": null,
+    "textures": {}
+  }
+}

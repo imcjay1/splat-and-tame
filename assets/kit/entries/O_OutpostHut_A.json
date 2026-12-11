@@ -1,0 +1,121 @@
+{
+  "name": "O_OutpostHut_A",
+  "def": "tools/voxel/defs/structures/O_OutpostHut.py",
+  "variant": "A",
+  "category": "building",
+  "tags": [
+    "building",
+    "outpost",
+    "solid"
+  ],
+  "island": "meadow",
+  "palettes": [
+    "meadow",
+    "candy",
+    "crystal",
+    "storm"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    24,
+    28,
+    24
+  ],
+  "footprintStuds": [
+    12.0,
+    14.0,
+    12.0
+  ],
+  "meshSizeStuds": [
+    11.0,
+    13.0,
+    11.5
+  ],
+  "pivotOffset": [
+    -0.0,
+    -6.5,
+    0.25
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 874,
+  "budget": 3500,
+  "overBudget": false,
+  "voxelCount": 6039,
+  "atlas": {
+    "width": 512,
+    "height": 256,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "O_OutpostHut_A",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 866,
+      "size": [
+        11.0,
+        13.0,
+        11.5
+      ],
+      "centre": [
+        0.0,
+        6.5,
+        -0.25
+      ],
+      "transparency": 0.0,
+      "colour": null
+    },
+    {
+      "name": "O_OutpostHut_A_Glow",
+      "material": "Neon",
+      "textured": false,
+      "tris": 8,
+      "size": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "centre": [
+        2.5,
+        4.5,
+        -5.0
+      ],
+      "transparency": 0.0,
+      "colour": {
+        "meadow": "#FFE9A0",
+        "candy": "#8FF0D0",
+        "crystal": "#9AD8FF",
+        "storm": "#3FE0D0"
+      }
+    }
+  ],
+  "geometryHash": "efe975f6f2dd6354",
+  "textureHash": {
+    "meadow": "0efd3b0e753acf67",
+    "candy": "bb8a0561d3dd7d13",
+    "crystal": "98f113b4f0ee6f64",
+    "storm": "7f22ee857f24a4d8"
+  },
+  "files": {
+    "glb": "assets/kit/meshes/O_OutpostHut_A.glb",
+    "texture:meadow": "assets/kit/textures/O_OutpostHut_A__meadow.png",
+    "preview:meadow": "assets/kit/previews/O_OutpostHut_A__meadow.png",
+    "texture:candy": "assets/kit/textures/O_OutpostHut_A__candy.png",
+    "preview:candy": "assets/kit/previews/O_OutpostHut_A__candy.png",
+    "texture:crystal": "assets/kit/textures/O_OutpostHut_A__crystal.png",
+    "preview:crystal": "assets/kit/previews/O_OutpostHut_A__crystal.png",
+    "texture:storm": "assets/kit/textures/O_OutpostHut_A__storm.png",
+    "preview:storm": "assets/kit/previews/O_OutpostHut_A__storm.png"
+  },
+  "timings": {
+    "build": 0.016,
+    "mesh": 0.006,
+    "bake": 0.13,
+    "render": 1.277
+  },
+  "roblox": {
+    "model": null,
+    "textures": {}
+  }
+}

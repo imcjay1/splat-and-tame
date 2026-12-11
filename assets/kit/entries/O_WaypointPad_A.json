@@ -1,0 +1,120 @@
+{
+  "name": "O_WaypointPad_A",
+  "def": "tools/voxel/defs/structures/O_WaypointPad.py",
+  "variant": "A",
+  "category": "prop",
+  "tags": [
+    "waypoint",
+    "walkable"
+  ],
+  "island": "meadow",
+  "palettes": [
+    "meadow",
+    "candy",
+    "crystal",
+    "storm"
+  ],
+  "voxelSize": 0.25,
+  "voxels": [
+    32,
+    4,
+    32
+  ],
+  "footprintStuds": [
+    8.0,
+    1.0,
+    8.0
+  ],
+  "meshSizeStuds": [
+    8.0,
+    1.0,
+    8.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -0.5,
+    -0.0
+  ],
+  "groundY": 1.0,
+  "closedSides": [],
+  "tris": 554,
+  "budget": 600,
+  "overBudget": false,
+  "voxelCount": 2688,
+  "atlas": {
+    "width": 256,
+    "height": 256,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "O_WaypointPad_A",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 494,
+      "size": [
+        8.0,
+        1.0,
+        8.0
+      ],
+      "centre": [
+        0.0,
+        0.5,
+        0.0
+      ],
+      "transparency": 0.0,
+      "colour": null
+    },
+    {
+      "name": "O_WaypointPad_A_Glow",
+      "material": "Neon",
+      "textured": false,
+      "tris": 60,
+      "size": [
+        5.25,
+        0.0,
+        5.75
+      ],
+      "centre": [
+        0.125,
+        1.0,
+        0.125
+      ],
+      "transparency": 0.0,
+      "colour": {
+        "meadow": "#FFE9A0",
+        "candy": "#8FF0D0",
+        "crystal": "#9AD8FF",
+        "storm": "#3FE0D0"
+      }
+    }
+  ],
+  "geometryHash": "3f7b377efedee49a",
+  "textureHash": {
+    "meadow": "f18678652aed0344",
+    "candy": "774e5cc19155864b",
+    "crystal": "9c87ba5cecf0edbf",
+    "storm": "44b454d15f6e55e4"
+  },
+  "files": {
+    "glb": "assets/kit/meshes/O_WaypointPad_A.glb",
+    "texture:meadow": "assets/kit/textures/O_WaypointPad_A__meadow.png",
+    "preview:meadow": "assets/kit/previews/O_WaypointPad_A__meadow.png",
+    "texture:candy": "assets/kit/textures/O_WaypointPad_A__candy.png",
+    "preview:candy": "assets/kit/previews/O_WaypointPad_A__candy.png",
+    "texture:crystal": "assets/kit/textures/O_WaypointPad_A__crystal.png",
+    "preview:crystal": "assets/kit/previews/O_WaypointPad_A__crystal.png",
+    "texture:storm": "assets/kit/textures/O_WaypointPad_A__storm.png",
+    "preview:storm": "assets/kit/previews/O_WaypointPad_A__storm.png"
+  },
+  "timings": {
+    "build": 0.008,
+    "mesh": 0.003,
+    "bake": 0.055,
+    "render": 0.796
+  },
+  "roblox": {
+    "model": null,
+    "textures": {}
+  }
+}

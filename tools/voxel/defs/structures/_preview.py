@@ -105,12 +105,17 @@ def scene_image(items, pal="meadow", az=35, el=30, size=1100, label=None, figure
 def scene(name, pal):
     S = []
     if name == "bridge":
-        # hub bank -> 6 segments -> island bank, both bridge types end to end
-        for kind, z0 in (("A", 0), ("B", 14), ("C", 28)):
-            S.append((f"B_Bridge_End_{kind}", (-8 - 0, 0, z0), 0))
+        for kind, z0 in (("A", 0), ("B", 12), ("C", 24)):
+            S.append((f"B_Bridge_End_{kind}", (0, 0, z0), 0))
             for i in range(4):
-                S.append((f"B_Bridge_16_{kind}", (8 + 16 * i, 0, z0), 0))
-            S.append((f"B_Bridge_End_{kind}", (8 + 16 * 4 + 8, 0, z0), 180))
+                S.append((f"B_Bridge_16_{kind}", (16 + 16 * i, 0, z0), 0))
+            S.append((f"B_Bridge_End_{kind}", (16 * 5, 0, z0), 180))
+    elif name.startswith("bridge") and len(name) == 7:
+        kind = name[-1]
+        S.append((f"B_Bridge_End_{kind}", (0, 0, 0), 0))
+        for i in range(3):
+            S.append((f"B_Bridge_16_{kind}", (16 + 16 * i, 0, 0), 0))
+        S.append((f"B_Bridge_End_{kind}", (16 * 4, 0, 0), 180))
     elif name == "fence":
         yaw = {(1, 0): 0, (0, 1): 270, (-1, 0): 180, (0, -1): 90}
         P, sides = (0, 0), [((1, 0), "A"), ((0, 1), "B"), ((-1, 0), "A"), ((0, -1), "B")]
