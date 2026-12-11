@@ -21,20 +21,10 @@ def build(g, ctx):
     k = ctx.params["look"]
     role = JELLY_ROLE[k]
     top = H - 6                                    # room above for the cream and the cherry
-    g.chamfer_box(0, 0, 0, W, 2, D, CREAM, corner=1)
-    t = top
-    g.chamfer_box(1, 2, 1, W - 1, t - 3, D - 1, role, corner=2)
-    g.chamfer_box(2, t - 3, 2, W - 2, t - 1, D - 2, role, corner=2)
-    g.chamfer_box(3, t - 1, 3, W - 3, t, D - 3, role, corner=1)
-    # ribs: a one-voxel groove every fourth column on the two visible-heavy faces
-    for x in range(3, W - 3, 4):
-        g.box(x, 3, 1, x + 1, t - 3, 2, None)
-    for z in range(3, D - 3, 4):
-        g.box(1, 3, z, 2, t - 3, z + 1, None)
-    g.paint(g.exposed_top() & g.is_(role), lt(role))
-    # a pale fruit cube sitting in the topping, cream and a cherry
+    g.box(0, 0, 0, W, 2, D, CREAM)
+    g.chamfer_box(1, 2, 1, W - 1, top, D - 1, role, corner=1, top=1)
+    # cream topping (two stepped layers) and a cherry
     cx, cz = W // 2, D // 2
     rr = 3 if W < 18 else 5
-    y = dollop(g, cx, t, cz, rr, CREAM, tip=False)
-    g.box(cx - 1, y, cz - 1, cx + 1, y + 2, cz + 1, "roof.shade")
-    g.set(cx, y + 2, cz, "roof.shade")
+    g.chamfer_box(cx - rr, top, cz - rr, cx + rr, top + 2, cz + rr, CREAM, corner=1)
+    g.box(cx - 1, top + 2, cz - 1, cx + 1, top + 4, cz + 1, "berry")

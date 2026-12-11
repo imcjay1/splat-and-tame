@@ -60,10 +60,11 @@ def ball(g, cx, cy, cz, r, role, sy=1.0, sx=1.0, sz=1.0):
     return g.ellipsoid(cx, cy, cz, r * sx, r * sy, r * sz, role)
 
 
-def dome(g, cx, y0, cz, r, h, role, rz=None):
-    """Half ellipsoid sitting on y0, r wide, h tall."""
+def dome(g, cx, y0, cz, r, h, role, rz=None, q=1):
+    """Half ellipsoid sitting on y0, r wide, h tall. q > 1 snaps the profile to q-voxel courses (fewer triangles)."""
     rz = r if rz is None else rz
-    m = (((g.X + 0.5 - cx) / r) ** 2 + ((g.Y + 0.5 - y0) / h) ** 2 + ((g.Z + 0.5 - cz) / rz) ** 2 <= 1.0) & (g.Y >= y0)
+    yy = (g.Y // q) * q + q / 2 if q > 1 else g.Y + 0.5
+    m = (((g.X + 0.5 - cx) / r) ** 2 + ((yy - y0) / h) ** 2 + ((g.Z + 0.5 - cz) / rz) ** 2 <= 1.0) & (g.Y >= y0)
     g.fill(m, role)
     return m
 
@@ -189,3 +190,45 @@ def icing_dollop(g, cx, cz, y0, r, role, layers=5):
         k += 1
     disc(g, cx, cz, 1.5, y, y + 1, role)
     return y + 1
+
+
+def crystal(g, x, z, r, h, role, lean=0):
+    """Hexagonal prism with a steep hexagonal-pyramid tip. r = circumradius in voxels, h = total height, lean = sideways
+    shift of the tip in voxels. Six faces take turns: light, base, shade."""
+    tip = max(4, int(r * 2.6))
+    shaft = h - tip
+    mask = np.zeros(g.shape, bool)
+    for y in range(h):
+        rr = r if y < shaft else r * (1 - (y - shaft) / (tip + 0.5))
+        if rr < 0.6:
+            rr = 0.6
+        ox = int(round(lean * (y / max(1, h)) ** 2))
+        dx, dz = g.X[:, y, :] + 0.5 - (x + ox), g.Z[:, y, :] + 0.5 - z
+        # regular hexagon, flat sides facing +-z
+        a = rr * 0.866
+        hexm = (np.abs(dz) <= a) & (np.abs(dx) * 0.866 + np.abs(dz) * 0.5 <= a)
+        mask[:, y, :] = hexm
+    g.fill(mask & ~g.solid, role)
+    own = mask & g.is_(role)
+    ang = np.arctan2(g.Z + 0.5 - z, g.X + 0.5 - x - 0)
+    sector = (np.floor((ang + np.pi) / (np.pi / 3)).astype(int)) % 3
+    g.paint(own & (sector == 0), lt(role))
+    g.paint(own & (sector == 2), sh(role))
+    g.paint(own & g.exposed_top() & (g.Y >= shaft), lt(role))
+
+
+def oct_rho(g, cx, cz):
+    """Octagonal distance from (cx, cz): max(|dx|, |dz|, 0.7071 (|dx| + |dz|)). Round-ish solids built on it have straight
+    faces that the greedy mesher merges, so they cost a fraction of a circle's triangles."""
+    dx, dz = np.abs(g.X + 0.5 - cx), np.abs(g.Z + 0.5 - cz)
+    return np.maximum(np.maximum(dx, dz), (dx + dz) * 0.7071)
+
+
+def odome(g, cx, y0, cz, r, h, role, q=2):
+    """Octagonal dome sitting on y0, r wide (flat to flat), h tall, snapped to q-voxel courses."""
+    yy = (g.Y // q) * q + q / 2.0
+    t = (yy - y0) / h
+    rr = r * np.sqrt(np.clip(1 - t * t, 0, 1))
+    m = (oct_rho(g, cx, cz) <= rr) & (g.Y >= y0) & (t < 1.0) & (t >= 0)
+    g.fill(m, role)
+    return m

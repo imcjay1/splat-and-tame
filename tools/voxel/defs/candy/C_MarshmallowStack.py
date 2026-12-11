@@ -28,9 +28,7 @@ def build(g, ctx):
     top_mask = None
     for i, (dx, dz, r, h, role) in enumerate(STACKS[v]["parts"]):
         # pillow edge: the first and last layer of each marshmallow is one voxel narrower
-        g.cylinder(cx + dx, cz + dz, r - 1, y, y + 1, role)
-        g.cylinder(cx + dx, cz + dz, r, y + 1, y + h - 1, role)
-        g.cylinder(cx + dx, cz + dz, r - 1, y + h - 1, y + h, role)
+        g.chamfer_box(cx + dx - r, y, cz + dz - r, cx + dx + r, y + h, cz + dz + r, role, corner=2)
         g.paint(g.is_(role) & (g.Y == y + h - 1) & (g.X > 0), lt(role))
         y += h
     # the top marshmallow: toasted (A, C) or dipped in chocolate with a cream drip (B)

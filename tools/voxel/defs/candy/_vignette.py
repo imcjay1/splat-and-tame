@@ -1,5 +1,5 @@
 """Vignette: composes a Sugar Shelf stage corner from the kit meshes and renders it with the voxkit preview renderer
-(one merged mesh, atlases stacked). Output: assets/kit/previews/vignette_candy_v2.png (and a close-up)."""
+(one merged mesh, atlases stacked). Output: assets/kit/previews/vignette_candy_v3.png (and a close-up)."""
 import copy
 import math
 import os
@@ -23,15 +23,14 @@ def mint_ground():
     return palmod.load('candy_b')   # Mint Garden ground so props do not vanish into the pink
 
 
-palette_for['T_Ground_Flat'] = mint_ground()
+palette_for['C_Ground'] = mint_ground()
+palette_for['C_Stream'] = mint_ground()
 
 
 def prep(def_name, asset, params=None, defs=HERE, closed_open=True):
     key = (def_name, asset)
     if key in _cache:
         return _cache[key]
-    old = kit.DEFS
-    kit.DEFS = defs
     try:
         mod = kit.load_def(def_name)
         meta = dict(mod.META)
@@ -41,7 +40,7 @@ def prep(def_name, asset, params=None, defs=HERE, closed_open=True):
         g = VoxelGrid(W, H, D, seed=seed)
         mod.build(g, kit.Ctx(asset, params, kit.CONFIG["voxelSize"], kit.CONFIG["tileVoxels"], np.random.default_rng(seed), seed))
     finally:
-        kit.DEFS = old
+        pass
     pal = palmod.load(palette_for.get(def_name, "candy_a")) if isinstance(palette_for.get(def_name, "candy_a"), str) else palette_for[def_name]
     res = mesher.mesh(g, pal.materials, kit.CONFIG["voxelSize"], closed=(), k=kit.CONFIG["texelsPerVoxel"], name=asset)
     atl = mesher.bake(g, res, pal, ao=True)
@@ -97,57 +96,41 @@ def compose(instances):
 def scene():
     S = []
     add = lambda d, a, x, z, q=0, y=2.0, defs=HERE: S.append((d, a, x, y, z, q, defs))
-    # ground: pink icing tiles from the generic GrassTile (re-skinned by the candy palette), a wafer road down the middle
+    # ground: a patchwork of the candy ground tops, a pastel stream down the middle (x 0 to 16)
+    styles = {-4: "Cookie", -3: "Cookie", -2: "Sprinkle", -1: "Icing", 1: "Icing", 2: "Wafer", 3: "Licorice"}
     for i in range(-4, 4):
         for j in range(-3, 3):
-            add("T_Ground_Flat", "T_Ground_Flat_" + "ACAD"[(i + j) % 4], i * 16 + 8, j * 16 + 8, 0, 0.0, os.path.join(MAIN_DEFS, "terrain"))
-    for j in range(-3, 3):
-        add("WaferTile", "C_WaferTile_A" if j % 2 == 0 else "C_WaferTile_C", 0, j * 16 + 8, 0, 0.0)
-    # the arch over the road
-    add("DonutArch", "C_DonutArch_A", 0, -30, 0)
+            x, z = i * 16 + 8, j * 16 + 8
+            if i == 0:
+                add("C_Stream", "C_Stream_" + "AB"[j % 2], x, z, 0, 0.0)
+            else:
+                st = styles[i] if (j % 2 == 0 or i in (-4, -3, 2)) else "Sprinkle"
+                add("C_Ground", f"C_Ground_{st}_16_" + "AB"[(i + j) % 2], x, z, 0, 0.0)
     # back row
-    add("SphinxStatue", "C_SphinxStatue_A", -42, 33, 0)
-    add("TaffyMachine", "C_TaffyMachine_A", 28, 36, 0)
-    add("RockCandy", "C_RockCandy_Base_A", -12, 40, 0)
-    # left side: bazaar corner
-    add("BonbonStall", "C_BonbonStall_A", -33, 2, 0)
-    add("MacaronStool", "C_MacaronStool_Table_B", -22, -12, 0)
-    add("MacaronStool", "C_MacaronStool_Stool_A", -29, -14, 0)
-    add("MacaronStool", "C_MacaronStool_Stool_C", -16, -18, 0)
-    add("CandyJar", "C_CandyJar_A", -44, -8, 0)
-    add("CandyJar", "C_CandyJar_C", -50, -6, 0)
-    add("Lollipop", "C_Lollipop_L_A", -57, -22, 0)
-    add("Lollipop", "C_Lollipop_M_B", -46, -28, 0)
-    add("Lollipop", "C_Lollipop_XL_A", -58, 18, 0)
-    add("GumdropBush", "C_GumdropBush_M_A", -40, -38, 0)
-    add("GumdropBush", "C_GumdropBush_L_C", -20, -42, 0)
-    add("ChocolateRock", "C_ChocolateRock_M_A", -58, -42, 0)
-    add("CookieStone", "C_CookieStone_A", -12, 4, 0, 1.0)
-    add("CookieStone", "C_CookieStone_B", -17, 10, 0, 1.0)
-    add("SprinkleScatter", "C_SprinkleScatter_B", -14, 20, 0, 1.0)
-    # right side: cupcake house and garden
-    add("CupcakeHouse", "C_CupcakeHouse_House_B", 46, 14, 0)
-    add("CottonCandyTree", "C_CottonCandyTree_L_A", 56, -4, 0)
-    add("CottonCandyTree", "C_CottonCandyTree_M_C", 30, -6, 0)
-    add("CandyCane", "C_CandyCane_XL_A", 48, -42, 0)
-    add("CandyCane", "C_CandyCane_L_B", 38, -36, 0)
-    add("CandyCane", "C_CandyCane_Post_A", 12, -22, 0)
-    add("LemonadeFountain", "C_LemonadeFountain_A", 22, -14, 0, 1.0) if False else None
-    add("JellyCube", "C_JellyCube_L_A", 24, -28, 0)
-    add("JellyCube", "C_JellyCube_M_C", 14, -36, 0)
-    add("MarshmallowStack", "C_MarshmallowStack_A", 24, 6, 0)
-    add("MarshmallowStack", "C_MarshmallowStack_B", 20, 20, 0)
-    add("WaferBlock", "C_WaferBlock_B", 54, 38, 0)
-    add("GumdropBush", "C_GumdropBush_S_B", 36, -16, 0)
-    add("LicoriceReeds", "C_LicoriceReeds_A", 42, -20, 0)
-    add("LicoriceReeds", "C_LicoriceReeds_C", 18, 32, 0)
-    add("SprinkleScatter", "C_SprinkleScatter_A", 8, 24, 0, 1.0)
-    for k, z in enumerate((-8, 8)):
-        add("LicoriceFence", "C_LicoriceFence_Run_A", 10, z - 8, 1, 2.0) if False else None
-    # fence line along the road's right edge, rotated to run along Z
-    for k, z in enumerate((-12, 4, 20)):
-        add("LicoriceFence", "C_LicoriceFence_Run_" + "ABC"[k % 3], 10.0, z + 8, 1)
-    add("LicoriceFence", "C_LicoriceFence_Post_C", 10.0, 24.0, 1)
+    add("C_WaferCastle", "C_WaferCastle_A", -52, 34, 0)
+    add("C_CupcakeTower", "C_CupcakeTower_A", -26, 34, 0)
+    add("C_GingerbreadHouse", "C_GingerbreadHouse_A", 34, 34, 0)
+    add("C_CandyWindmill", "C_CandyWindmill_A", 60, 34, 0)
+    add("C_CandyWindmill_Sails", "C_CandyWindmill_Sails_A", 60, 34 - 8.5, 0, 2.0 + 3.0)
+    # middle row
+    add("C_IceCreamCone", "C_IceCreamCone_A", -54, 6, 0)
+    add("C_JellyBeanPile", "C_JellyBeanPile_A", -28, 4, 0)
+    add("C_ChocFountain", "C_ChocFountain_A", 32, 4, 0)
+    add("C_MarshmallowGate", "C_MarshmallowGate_A", 56, 4, 1)
+    # front row
+    add("C_DonutStack", "C_DonutStack_A", -44, -30, 0)
+    add("C_GumdropTower", "C_GumdropTower_A", -18, -30, 0)
+    add("C_LicoriceBridge_16", "C_LicoriceBridge_16_A", 8, -16, 0, 4.0)
+    add("C_TaffyMachine", "C_TaffyMachine_A", 36, -32, 0)
+    add("C_Waterfall", "C_Waterfall_A", 60, -32, 0)
+    # dressing
+    add("C_Lollipop", "C_Lollipop_L_A", -62, -12, 0)
+    add("C_CandyCane", "C_CandyCane_L_B", -8, -8, 0)
+    add("C_CandyCane", "C_CandyCane_M_A", 22, -12, 0)
+    add("C_GumdropBush", "C_GumdropBush_M_A", -8, 22, 0)
+    add("C_GumdropBush", "C_GumdropBush_S_B", 24, 22, 0)
+    add("C_CandyJar", "C_CandyJar_A", -2, -2, 0)
+    add("C_CandyJar", "C_CandyJar_C", 20, 14, 0)
     return S
 
 
@@ -172,8 +155,8 @@ def main():
     from PIL import ImageDraw, ImageFont
     dr = ImageDraw.Draw(img)
     f = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 26)
-    dr.text((24, 18), f"Splat and Tame: Sugar Shelf kit vignette, a bazaar corner  ({len(S)} placed pieces, {res.tris} tris)", fill=(30, 40, 70), font=f)
-    img.save(os.path.join(out, "vignette_candy_v2.png"), optimize=True)
+    dr.text((24, 18), f"Splat and Tame: Sugar Shelf kit v3 vignette, tall heroes and candy ground  ({len(S)} placed pieces, {res.tris} tris)", fill=(30, 40, 70), font=f)
+    img.save(os.path.join(out, "vignette_candy_v3.png"), optimize=True)
     print("vignette written", img.size, round(time.perf_counter() - t0), "s")
 
 

@@ -21,9 +21,9 @@ def build(g, ctx):
     glaze, sprk = GLAZE[ctx.params["variant"]]
     cx, cz = W // 2, D // 2
     Rc, rt = 18.0, 8.0                              # ring radius, tube radius
-    dx, dy = g.X + 0.5 - cx, g.Y + 0.5
+    dx, dy = (g.X // 2) * 2 + 1.0 - cx, (g.Y // 2) * 2 + 1.0
     d = np.sqrt(dx * dx + dy * dy)
-    dz = g.Z + 0.5 - cz
+    dz = (g.Z // 2) * 2 + 1.0 - cz
     tube = ((d - Rc) ** 2 + dz ** 2 <= rt * rt) & (g.Y >= 0)
     g.fill(tube, BISCUIT)
     # baked dough: darker underside toward the back and the tube's rim

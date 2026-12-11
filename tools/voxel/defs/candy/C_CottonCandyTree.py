@@ -3,8 +3,8 @@ L about 16 x 31. Replaces the Puffmeadow puff tree. Variants A pastel with a blu
 Anchor = cone base centre."""
 from _helpers_candy import *
 
-SIZES = {"M": dict(W=26, H=42, cone=11, r0=2, r1=4, R=8,
-                   blobs=((0, 4, 0, 1.0), (6, -1, 1, 0.8), (-6, 0, -1, 0.78), (1, 0, -6, 0.7), (-1, 1, 6, 0.7))),
+SIZES = {"M": dict(W=26, H=42, cone=11, r0=2, r1=4, R=7.2,
+                   blobs=((0, 4, 0, 1.0), (6, -1, 1, 0.8), (-6, 0, -1, 0.78), (1, 0, -6, 0.7))),
          "L": dict(W=34, H=58, cone=15, r0=3, r1=6, R=9.6,
                    blobs=((0, 6, 0, 1.0), (7, -1, 2, 0.8), (-7, 0, -2, 0.78), (1, 0, -7, 0.7)))}
 # (floss colour, streak colour): A area pastel with a blue streak, B the area's full colour with its contrast, C the contrast

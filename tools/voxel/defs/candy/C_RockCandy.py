@@ -23,31 +23,6 @@ META = {
 }
 
 
-def crystal(g, x, z, r, h, role, lean=0):
-    """Hexagonal prism with a steep hexagonal-pyramid tip. r = circumradius in voxels, h = total height, lean = sideways
-    shift of the tip in voxels. Six faces take turns: light, base, shade."""
-    tip = max(4, int(r * 2.6))
-    shaft = h - tip
-    mask = np.zeros(g.shape, bool)
-    for y in range(h):
-        rr = r if y < shaft else r * (1 - (y - shaft) / (tip + 0.5))
-        if rr < 0.6:
-            rr = 0.6
-        ox = int(round(lean * (y / max(1, h)) ** 2))
-        dx, dz = g.X[:, y, :] + 0.5 - (x + ox), g.Z[:, y, :] + 0.5 - z
-        # regular hexagon, flat sides facing +-z
-        a = rr * 0.866
-        hexm = (np.abs(dz) <= a) & (np.abs(dx) * 0.866 + np.abs(dz) * 0.5 <= a)
-        mask[:, y, :] = hexm
-    g.fill(mask & ~g.solid, role)
-    own = mask & g.is_(role)
-    ang = np.arctan2(g.Z + 0.5 - z, g.X + 0.5 - x - 0)
-    sector = (np.floor((ang + np.pi) / (np.pi / 3)).astype(int)) % 3
-    g.paint(own & (sector == 0), lt(role))
-    g.paint(own & (sector == 2), sh(role))
-    g.paint(own & g.exposed_top() & (g.Y >= shaft), lt(role))
-
-
 def build(g, ctx):
     W, H, D = g.shape
     kind = ctx.params["kind"]

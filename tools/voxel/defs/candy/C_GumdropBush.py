@@ -6,10 +6,8 @@ from _helpers_candy import *
 # (x, z, radius, role index, lift) per size; drops are tall rounded domes, a few sit on top of others
 HEAPS = {
     "S": (16, 12, [(5, 8, 4, 0, 0), (11, 7, 4, 1, 0), (8, 8, 3, 2, 4)]),
-    "M": (24, 18, [(7, 9, 6, 0, 0), (17, 8, 5, 1, 0), (11, 17, 5, 2, 0), (19, 17, 4, 0, 0), (4, 18, 3, 1, 0),
-                   (11, 10, 4, 1, 6)]),
-    "L": (36, 26, [(10, 12, 8, 0, 0), (25, 11, 7, 1, 0), (17, 26, 7, 2, 0), (29, 26, 5, 0, 0), (5, 26, 5, 1, 0),
-                   (17, 14, 5, 2, 8), (28, 17, 4, 0, 0)]),
+    "M": (24, 18, [(7, 9, 6, 0, 0), (17, 8, 5, 1, 0), (12, 17, 5, 2, 0), (11, 10, 4, 1, 6)]),
+    "L": (36, 26, [(10, 12, 8, 0, 0), (26, 11, 6, 1, 0), (17, 24, 6, 2, 0)]),
 }
 LOOKS = {"A": [PINK, LEMON, MINT], "B": [MINT, CREAM, lt(MINT)], "C": [LILAC, BLUE, PINK]}
 
@@ -33,8 +31,7 @@ def build(g, ctx):
     for (x, z, r, i, lift) in sorted(drops, key=lambda d: d[4]):
         role = roles[i % len(roles)]
         # gumdrop: straight-ish sides low down, domed top (ellipsoid centred low, taller than wide)
-        m = (((g.X + 0.5 - x) / r) ** 2 + ((g.Y + 0.5 - lift - r * 0.3) / (r * 1.25)) ** 2 + ((g.Z + 0.5 - z) / r) ** 2 <= 1.0) & (g.Y >= lift)
-        g.fill(m, role)
+        odome(g, x, lift, z, r, r * 1.3, role, q=2 if r <= 4 else (4 if r < 8 else 6))
     for role in set(roles):
         m = g.is_(role)
         g.paint(g.exposed_top() & m, lt(role))                      # sheen on top

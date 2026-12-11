@@ -2,7 +2,6 @@
 walls. 24 studs long, 6 deep, 18 tall at the peaks. Front (-Z) is the cave face; chain along X (ends are open so
 pieces can overlap). Variants A pink and lilac, B mint and lemon. Anchor = base centre."""
 from _helpers_candy import *
-from RockCandy import crystal
 
 LOOK = {"A": [PINK, LILAC, CREAM], "B": [MINT, LEMON, CREAM]}
 

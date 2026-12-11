@@ -19,7 +19,7 @@ META = {
     "tags": ["candy", "tree", "decor", "solid-trunk"],
     "island": "candy",
     "islands": ISLANDS,
-    "size": lambda p, tile: (SIZES[p["size"]]["W"], SIZES[p["size"]]["h"] + 2, SIZES[p["size"]]["W"] // 2 if p["size"] != "M" else 8),
+    "size": lambda p, tile: (SIZES[p["size"]]["W"], SIZES[p["size"]]["h"] + 2, (SIZES[p["size"]]["W"] // 2 + (SIZES[p["size"]]["W"] // 2) % 2) if p["size"] != "M" else 8),
     "variants": {f"{s}_{k}": {"size": s, "look": k} for s in ("M", "L", "XL") for k in ("A", "B", "C")
                  if not (s == "XL" and k == "C")},
 }
