@@ -1,0 +1,107 @@
+{
+  "name": "St_Dock_C",
+  "def": "tools/voxel/defs/storm/St_Dock.py",
+  "variant": "C",
+  "category": "building",
+  "tags": [
+    "building",
+    "walkable",
+    "storm",
+    "solid"
+  ],
+  "island": "storm",
+  "palettes": [
+    "storm"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    48,
+    34,
+    32
+  ],
+  "footprintStuds": [
+    24.0,
+    17.0,
+    16.0
+  ],
+  "meshSizeStuds": [
+    24.0,
+    17.0,
+    16.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -8.5,
+    -0.0
+  ],
+  "groundY": 4.0,
+  "closedSides": [],
+  "tris": 416,
+  "budget": 3500,
+  "overBudget": false,
+  "voxelCount": 5668,
+  "atlas": {
+    "width": 512,
+    "height": 512,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "St_Dock_C",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 406,
+      "size": [
+        24.0,
+        17.0,
+        16.0
+      ],
+      "centre": [
+        0.0,
+        8.5,
+        0.0
+      ],
+      "transparency": 0.0,
+      "colour": null
+    },
+    {
+      "name": "St_Dock_C_Glow",
+      "material": "Neon",
+      "textured": false,
+      "tris": 10,
+      "size": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "centre": [
+        0.5,
+        12.5,
+        6.5
+      ],
+      "transparency": 0.0,
+      "colour": {
+        "storm": "#3FE0D0"
+      }
+    }
+  ],
+  "geometryHash": "a82aaaa77db444a2",
+  "textureHash": {
+    "storm": "cbb4055825710239"
+  },
+  "files": {
+    "glb": "assets/kit/meshes/St_Dock_C.glb",
+    "texture:storm": "assets/kit/textures/St_Dock_C__storm.png",
+    "preview:storm": "assets/kit/previews/St_Dock_C__storm.png"
+  },
+  "timings": {
+    "build": 0.003,
+    "mesh": 0.082,
+    "bake": 0.169,
+    "render": 1.169
+  },
+  "roblox": {
+    "model": null,
+    "textures": {}
+  }
+}

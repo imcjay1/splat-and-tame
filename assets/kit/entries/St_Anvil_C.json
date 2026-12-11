@@ -1,0 +1,106 @@
+{
+  "name": "St_Anvil_C",
+  "def": "tools/voxel/defs/storm/St_Anvil.py",
+  "variant": "C",
+  "category": "prop",
+  "tags": [
+    "storm",
+    "decor",
+    "solid"
+  ],
+  "island": "storm",
+  "palettes": [
+    "storm"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    36,
+    24,
+    20
+  ],
+  "footprintStuds": [
+    18.0,
+    12.0,
+    10.0
+  ],
+  "meshSizeStuds": [
+    18.0,
+    12.0,
+    10.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -6.0,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 402,
+  "budget": 1800,
+  "overBudget": false,
+  "voxelCount": 5271,
+  "atlas": {
+    "width": 512,
+    "height": 256,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "St_Anvil_C",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 392,
+      "size": [
+        18.0,
+        9.5,
+        10.0
+      ],
+      "centre": [
+        0.0,
+        4.75,
+        0.0
+      ],
+      "transparency": 0.0,
+      "colour": null
+    },
+    {
+      "name": "St_Anvil_C_Glow",
+      "material": "Neon",
+      "textured": false,
+      "tris": 10,
+      "size": [
+        0.5,
+        2.5,
+        0.5
+      ],
+      "centre": [
+        -2.75,
+        10.75,
+        -1.75
+      ],
+      "transparency": 0.0,
+      "colour": {
+        "storm": "#3FE0D0"
+      }
+    }
+  ],
+  "geometryHash": "79f551067a977e24",
+  "textureHash": {
+    "storm": "af6232dca393d141"
+  },
+  "files": {
+    "glb": "assets/kit/meshes/St_Anvil_C.glb",
+    "texture:storm": "assets/kit/textures/St_Anvil_C__storm.png",
+    "preview:storm": "assets/kit/previews/St_Anvil_C__storm.png"
+  },
+  "timings": {
+    "build": 0.005,
+    "mesh": 0.024,
+    "bake": 0.096,
+    "render": 1.693
+  },
+  "roblox": {
+    "model": null,
+    "textures": {}
+  }
+}

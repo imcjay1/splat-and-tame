@@ -1,0 +1,86 @@
+{
+  "name": "St_AirshipProp_B",
+  "def": "tools/voxel/defs/storm/St_AirshipProp.py",
+  "variant": "B",
+  "category": "prop",
+  "tags": [
+    "storm",
+    "decor",
+    "solid"
+  ],
+  "island": "storm",
+  "palettes": [
+    "storm"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    24,
+    28,
+    10
+  ],
+  "footprintStuds": [
+    12.0,
+    14.0,
+    5.0
+  ],
+  "meshSizeStuds": [
+    10.0,
+    9.0,
+    4.0
+  ],
+  "pivotOffset": [
+    -1.0,
+    -4.5,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 152,
+  "budget": 1200,
+  "overBudget": false,
+  "voxelCount": 560,
+  "atlas": {
+    "width": 256,
+    "height": 128,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "St_AirshipProp_B",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 152,
+      "size": [
+        10.0,
+        9.0,
+        4.0
+      ],
+      "centre": [
+        1.0,
+        4.5,
+        0.0
+      ],
+      "transparency": 0.0,
+      "colour": null
+    }
+  ],
+  "geometryHash": "6a6fd9ccb55dbffe",
+  "textureHash": {
+    "storm": "a2ecfbf704d4433e"
+  },
+  "files": {
+    "glb": "assets/kit/meshes/St_AirshipProp_B.glb",
+    "texture:storm": "assets/kit/textures/St_AirshipProp_B__storm.png",
+    "preview:storm": "assets/kit/previews/St_AirshipProp_B__storm.png"
+  },
+  "timings": {
+    "build": 0.001,
+    "mesh": 0.001,
+    "bake": 0.021,
+    "render": 0.91
+  },
+  "roblox": {
+    "model": null,
+    "textures": {}
+  }
+}
