@@ -1,0 +1,161 @@
+{
+  "name": "X_Ground_Ice_32_B",
+  "kitId": "X_Ground_Ice_32_B",
+  "def": "tools/voxel/defs/crystal/X_Ground_Ice_32.py",
+  "variant": "B",
+  "group": "crystal",
+  "category": "tile",
+  "example": false,
+  "tier": "S",
+  "texture": "unique",
+  "textureReason": "over budget with the area atlas",
+  "sharedTris": 2442,
+  "tags": [
+    "terrain",
+    "ground",
+    "walkable",
+    "tileable"
+  ],
+  "solid": false,
+  "island": "crystal",
+  "palettes": [
+    "crystal_a",
+    "crystal_ab",
+    "crystal_b",
+    "crystal_bb",
+    "crystal_c",
+    "crystal_cb",
+    "crystal_d",
+    "crystal_db",
+    "crystal_e",
+    "crystal_eb"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    64,
+    9,
+    64
+  ],
+  "span": 64,
+  "footprintStuds": [
+    32.0,
+    4.5,
+    32.0
+  ],
+  "meshSizeStuds": [
+    32.0,
+    4.5,
+    32.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -2.25,
+    -0.0
+  ],
+  "groundY": 4.0,
+  "closedSides": [
+    "+x",
+    "-x",
+    "+z",
+    "-z"
+  ],
+  "tris": 36,
+  "budget": 1200,
+  "overBudget": false,
+  "voxelCount": 32776,
+  "roles": [
+    "grass",
+    "ice",
+    "ice.light",
+    "ice.shade",
+    "snow",
+    "soil"
+  ],
+  "atlas": {
+    "width": 512,
+    "height": 512,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "X_Ground_Ice_32_B",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 36,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        32.0,
+        4.5,
+        32.0
+      ],
+      "centre": [
+        0.0,
+        2.25,
+        0.0
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [
+    {
+      "c": [
+        0.0,
+        2.0,
+        0.0
+      ],
+      "s": [
+        32.0,
+        4.0,
+        32.0
+      ]
+    }
+  ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
+  "geometryHash": "a7e2610d4616b565",
+  "glbHash": "bdcd974ce77629b7",
+  "textureHash": {
+    "crystal_a": "33b55c0a28caa147",
+    "crystal_ab": "cb0ca04c88118f99",
+    "crystal_b": "d33f3a4696c9b4d5",
+    "crystal_bb": "f213c80410c74b8f",
+    "crystal_c": "179ff4ad915d5e5c",
+    "crystal_cb": "263ed06af835f50d",
+    "crystal_d": "afad6f14d26eb8cd",
+    "crystal_db": "b81cf3258c129845",
+    "crystal_e": "d4dbcb5d0263b449",
+    "crystal_eb": "210bfc558b0da093"
+  },
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/X_Ground_Ice_32_B.glb",
+    "texture:crystal_a": "assets/kit/textures/X_Ground_Ice_32_B__crystal_a.png",
+    "texture:crystal_ab": "assets/kit/textures/X_Ground_Ice_32_B__crystal_ab.png",
+    "texture:crystal_b": "assets/kit/textures/X_Ground_Ice_32_B__crystal_b.png",
+    "texture:crystal_bb": "assets/kit/textures/X_Ground_Ice_32_B__crystal_bb.png",
+    "texture:crystal_c": "assets/kit/textures/X_Ground_Ice_32_B__crystal_c.png",
+    "texture:crystal_cb": "assets/kit/textures/X_Ground_Ice_32_B__crystal_cb.png",
+    "texture:crystal_d": "assets/kit/textures/X_Ground_Ice_32_B__crystal_d.png",
+    "texture:crystal_db": "assets/kit/textures/X_Ground_Ice_32_B__crystal_db.png",
+    "texture:crystal_e": "assets/kit/textures/X_Ground_Ice_32_B__crystal_e.png",
+    "texture:crystal_eb": "assets/kit/textures/X_Ground_Ice_32_B__crystal_eb.png",
+    "preview:crystal_a": "assets/kit/previews/X_Ground_Ice_32_B__crystal_a.png",
+    "preview:crystal_ab": "assets/kit/previews/X_Ground_Ice_32_B__crystal_ab.png",
+    "preview:crystal_b": "assets/kit/previews/X_Ground_Ice_32_B__crystal_b.png",
+    "preview:crystal_bb": "assets/kit/previews/X_Ground_Ice_32_B__crystal_bb.png",
+    "preview:crystal_c": "assets/kit/previews/X_Ground_Ice_32_B__crystal_c.png",
+    "preview:crystal_cb": "assets/kit/previews/X_Ground_Ice_32_B__crystal_cb.png",
+    "preview:crystal_d": "assets/kit/previews/X_Ground_Ice_32_B__crystal_d.png",
+    "preview:crystal_db": "assets/kit/previews/X_Ground_Ice_32_B__crystal_db.png",
+    "preview:crystal_e": "assets/kit/previews/X_Ground_Ice_32_B__crystal_e.png",
+    "preview:crystal_eb": "assets/kit/previews/X_Ground_Ice_32_B__crystal_eb.png"
+  },
+  "timings": {
+    "build": 0.008,
+    "mesh": 0.018,
+    "bake": 0.287,
+    "render": 2.693
+  }
+}

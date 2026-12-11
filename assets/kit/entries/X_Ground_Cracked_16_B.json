@@ -1,0 +1,161 @@
+{
+  "name": "X_Ground_Cracked_16_B",
+  "kitId": "X_Ground_Cracked_16_B",
+  "def": "tools/voxel/defs/crystal/X_Ground_Cracked_16.py",
+  "variant": "B",
+  "group": "crystal",
+  "category": "tile",
+  "example": false,
+  "tier": "S",
+  "texture": "unique",
+  "textureReason": "area atlas costs over 1.5x the triangles",
+  "sharedTris": 560,
+  "tags": [
+    "terrain",
+    "ground",
+    "walkable",
+    "tileable"
+  ],
+  "solid": false,
+  "island": "crystal",
+  "palettes": [
+    "crystal_a",
+    "crystal_ab",
+    "crystal_b",
+    "crystal_bb",
+    "crystal_c",
+    "crystal_cb",
+    "crystal_d",
+    "crystal_db",
+    "crystal_e",
+    "crystal_eb"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    32,
+    9,
+    32
+  ],
+  "span": 32,
+  "footprintStuds": [
+    16.0,
+    4.5,
+    16.0
+  ],
+  "meshSizeStuds": [
+    16.0,
+    4.5,
+    16.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -2.25,
+    -0.0
+  ],
+  "groundY": 4.0,
+  "closedSides": [
+    "+x",
+    "-x",
+    "+z",
+    "-z"
+  ],
+  "tris": 36,
+  "budget": 600,
+  "overBudget": false,
+  "voxelCount": 8205,
+  "roles": [
+    "grass",
+    "ice",
+    "ice.light",
+    "ice.shade",
+    "snow",
+    "soil"
+  ],
+  "atlas": {
+    "width": 256,
+    "height": 256,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "X_Ground_Cracked_16_B",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 36,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        16.0,
+        4.5,
+        16.0
+      ],
+      "centre": [
+        0.0,
+        2.25,
+        0.0
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [
+    {
+      "c": [
+        0.0,
+        2.0,
+        0.0
+      ],
+      "s": [
+        16.0,
+        4.0,
+        16.0
+      ]
+    }
+  ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
+  "geometryHash": "60bcc75456c6d448",
+  "glbHash": "81a8f7cc41ef1011",
+  "textureHash": {
+    "crystal_a": "e6eec6e1b3ef4a7d",
+    "crystal_ab": "fb1b81c9646f4d49",
+    "crystal_b": "c2e3f2c5d533a4a0",
+    "crystal_bb": "6472a18014c95926",
+    "crystal_c": "4edf8fcd884fe639",
+    "crystal_cb": "2daec18fc403610d",
+    "crystal_d": "e3b19ab5de7b94f4",
+    "crystal_db": "b8ab95f8a59e5bb1",
+    "crystal_e": "d65bb5626b01ecbb",
+    "crystal_eb": "92973bf03c701386"
+  },
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/X_Ground_Cracked_16_B.glb",
+    "texture:crystal_a": "assets/kit/textures/X_Ground_Cracked_16_B__crystal_a.png",
+    "texture:crystal_ab": "assets/kit/textures/X_Ground_Cracked_16_B__crystal_ab.png",
+    "texture:crystal_b": "assets/kit/textures/X_Ground_Cracked_16_B__crystal_b.png",
+    "texture:crystal_bb": "assets/kit/textures/X_Ground_Cracked_16_B__crystal_bb.png",
+    "texture:crystal_c": "assets/kit/textures/X_Ground_Cracked_16_B__crystal_c.png",
+    "texture:crystal_cb": "assets/kit/textures/X_Ground_Cracked_16_B__crystal_cb.png",
+    "texture:crystal_d": "assets/kit/textures/X_Ground_Cracked_16_B__crystal_d.png",
+    "texture:crystal_db": "assets/kit/textures/X_Ground_Cracked_16_B__crystal_db.png",
+    "texture:crystal_e": "assets/kit/textures/X_Ground_Cracked_16_B__crystal_e.png",
+    "texture:crystal_eb": "assets/kit/textures/X_Ground_Cracked_16_B__crystal_eb.png",
+    "preview:crystal_a": "assets/kit/previews/X_Ground_Cracked_16_B__crystal_a.png",
+    "preview:crystal_ab": "assets/kit/previews/X_Ground_Cracked_16_B__crystal_ab.png",
+    "preview:crystal_b": "assets/kit/previews/X_Ground_Cracked_16_B__crystal_b.png",
+    "preview:crystal_bb": "assets/kit/previews/X_Ground_Cracked_16_B__crystal_bb.png",
+    "preview:crystal_c": "assets/kit/previews/X_Ground_Cracked_16_B__crystal_c.png",
+    "preview:crystal_cb": "assets/kit/previews/X_Ground_Cracked_16_B__crystal_cb.png",
+    "preview:crystal_d": "assets/kit/previews/X_Ground_Cracked_16_B__crystal_d.png",
+    "preview:crystal_db": "assets/kit/previews/X_Ground_Cracked_16_B__crystal_db.png",
+    "preview:crystal_e": "assets/kit/previews/X_Ground_Cracked_16_B__crystal_e.png",
+    "preview:crystal_eb": "assets/kit/previews/X_Ground_Cracked_16_B__crystal_eb.png"
+  },
+  "timings": {
+    "build": 0.002,
+    "mesh": 0.004,
+    "bake": 0.044,
+    "render": 1.313
+  }
+}

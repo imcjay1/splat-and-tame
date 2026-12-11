@@ -1,0 +1,161 @@
+{
+  "name": "X_Ground_Frost_16_A",
+  "kitId": "X_Ground_Frost_16_A",
+  "def": "tools/voxel/defs/crystal/X_Ground_Frost_16.py",
+  "variant": "A",
+  "group": "crystal",
+  "category": "tile",
+  "example": false,
+  "tier": "S",
+  "texture": "unique",
+  "textureReason": "over budget with the area atlas",
+  "sharedTris": 694,
+  "tags": [
+    "terrain",
+    "ground",
+    "walkable",
+    "tileable"
+  ],
+  "solid": false,
+  "island": "crystal",
+  "palettes": [
+    "crystal_a",
+    "crystal_ab",
+    "crystal_b",
+    "crystal_bb",
+    "crystal_c",
+    "crystal_cb",
+    "crystal_d",
+    "crystal_db",
+    "crystal_e",
+    "crystal_eb"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    32,
+    9,
+    32
+  ],
+  "span": 32,
+  "footprintStuds": [
+    16.0,
+    4.5,
+    16.0
+  ],
+  "meshSizeStuds": [
+    16.0,
+    4.0,
+    16.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -2.0,
+    -0.0
+  ],
+  "groundY": 4.0,
+  "closedSides": [
+    "+x",
+    "-x",
+    "+z",
+    "-z"
+  ],
+  "tris": 4,
+  "budget": 600,
+  "overBudget": false,
+  "voxelCount": 8192,
+  "roles": [
+    "cloth2",
+    "glass.light",
+    "grass",
+    "grass.light",
+    "leaf.light",
+    "soil"
+  ],
+  "atlas": {
+    "width": 512,
+    "height": 256,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "X_Ground_Frost_16_A",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 4,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        16.0,
+        4.0,
+        16.0
+      ],
+      "centre": [
+        0.0,
+        2.0,
+        0.0
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [
+    {
+      "c": [
+        0.0,
+        2.0,
+        0.0
+      ],
+      "s": [
+        16.0,
+        4.0,
+        16.0
+      ]
+    }
+  ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
+  "geometryHash": "8882e0f6f48c5071",
+  "glbHash": "224b151887594b22",
+  "textureHash": {
+    "crystal_a": "2204da2848576583",
+    "crystal_ab": "cfc63bade6271a0b",
+    "crystal_b": "0bd846b538c39820",
+    "crystal_bb": "4f9577d2fdb5ca1b",
+    "crystal_c": "f094afba34127cd7",
+    "crystal_cb": "b9629ec365b1888f",
+    "crystal_d": "5ce48b70c153162e",
+    "crystal_db": "fa3a78109be6028f",
+    "crystal_e": "ebb75f672e5194fe",
+    "crystal_eb": "faf53343c8db8362"
+  },
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/X_Ground_Frost_16_A.glb",
+    "texture:crystal_a": "assets/kit/textures/X_Ground_Frost_16_A__crystal_a.png",
+    "texture:crystal_ab": "assets/kit/textures/X_Ground_Frost_16_A__crystal_ab.png",
+    "texture:crystal_b": "assets/kit/textures/X_Ground_Frost_16_A__crystal_b.png",
+    "texture:crystal_bb": "assets/kit/textures/X_Ground_Frost_16_A__crystal_bb.png",
+    "texture:crystal_c": "assets/kit/textures/X_Ground_Frost_16_A__crystal_c.png",
+    "texture:crystal_cb": "assets/kit/textures/X_Ground_Frost_16_A__crystal_cb.png",
+    "texture:crystal_d": "assets/kit/textures/X_Ground_Frost_16_A__crystal_d.png",
+    "texture:crystal_db": "assets/kit/textures/X_Ground_Frost_16_A__crystal_db.png",
+    "texture:crystal_e": "assets/kit/textures/X_Ground_Frost_16_A__crystal_e.png",
+    "texture:crystal_eb": "assets/kit/textures/X_Ground_Frost_16_A__crystal_eb.png",
+    "preview:crystal_a": "assets/kit/previews/X_Ground_Frost_16_A__crystal_a.png",
+    "preview:crystal_ab": "assets/kit/previews/X_Ground_Frost_16_A__crystal_ab.png",
+    "preview:crystal_b": "assets/kit/previews/X_Ground_Frost_16_A__crystal_b.png",
+    "preview:crystal_bb": "assets/kit/previews/X_Ground_Frost_16_A__crystal_bb.png",
+    "preview:crystal_c": "assets/kit/previews/X_Ground_Frost_16_A__crystal_c.png",
+    "preview:crystal_cb": "assets/kit/previews/X_Ground_Frost_16_A__crystal_cb.png",
+    "preview:crystal_d": "assets/kit/previews/X_Ground_Frost_16_A__crystal_d.png",
+    "preview:crystal_db": "assets/kit/previews/X_Ground_Frost_16_A__crystal_db.png",
+    "preview:crystal_e": "assets/kit/previews/X_Ground_Frost_16_A__crystal_e.png",
+    "preview:crystal_eb": "assets/kit/previews/X_Ground_Frost_16_A__crystal_eb.png"
+  },
+  "timings": {
+    "build": 0.002,
+    "mesh": 0.004,
+    "bake": 0.025,
+    "render": 2.25
+  }
+}

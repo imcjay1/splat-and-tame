@@ -1,0 +1,161 @@
+{
+  "name": "St_Ground_Scorch_32_A",
+  "kitId": "St_Ground_Scorch_32_A",
+  "def": "tools/voxel/defs/storm/St_Ground_Scorch_32.py",
+  "variant": "A",
+  "group": "storm",
+  "category": "tile",
+  "example": false,
+  "tier": "S",
+  "texture": "unique",
+  "textureReason": "over budget with the area atlas",
+  "sharedTris": 1294,
+  "tags": [
+    "terrain",
+    "ground",
+    "walkable",
+    "tileable"
+  ],
+  "solid": false,
+  "island": "storm",
+  "palettes": [
+    "storm_a",
+    "storm_ab",
+    "storm_b",
+    "storm_bb",
+    "storm_c",
+    "storm_cb",
+    "storm_d",
+    "storm_db",
+    "storm_e",
+    "storm_eb"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    64,
+    9,
+    64
+  ],
+  "span": 64,
+  "footprintStuds": [
+    32.0,
+    4.5,
+    32.0
+  ],
+  "meshSizeStuds": [
+    32.0,
+    4.0,
+    32.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -2.0,
+    -0.0
+  ],
+  "groundY": 4.0,
+  "closedSides": [
+    "+x",
+    "-x",
+    "+z",
+    "-z"
+  ],
+  "tris": 4,
+  "budget": 1200,
+  "overBudget": false,
+  "voxelCount": 32768,
+  "roles": [
+    "accent.dark",
+    "grass",
+    "rock.light",
+    "scorch",
+    "scorch.light",
+    "soil"
+  ],
+  "atlas": {
+    "width": 1024,
+    "height": 512,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "St_Ground_Scorch_32_A",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 4,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        32.0,
+        4.0,
+        32.0
+      ],
+      "centre": [
+        0.0,
+        2.0,
+        0.0
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [
+    {
+      "c": [
+        0.0,
+        2.0,
+        0.0
+      ],
+      "s": [
+        32.0,
+        4.0,
+        32.0
+      ]
+    }
+  ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
+  "geometryHash": "1dee94eb231646fd",
+  "glbHash": "0c2895e8abcdcf5e",
+  "textureHash": {
+    "storm_a": "e9b12fb5023c8137",
+    "storm_ab": "cc324e9c2d11cb65",
+    "storm_b": "e4ef9930db83cf03",
+    "storm_bb": "fd644cbe41b29b08",
+    "storm_c": "02c399f874590836",
+    "storm_cb": "f7fe3027054f1e11",
+    "storm_d": "0c70eaae816ec64a",
+    "storm_db": "31d21616051edd48",
+    "storm_e": "f26c563a1ca2a576",
+    "storm_eb": "4d35c36cc8aa9176"
+  },
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/St_Ground_Scorch_32_A.glb",
+    "texture:storm_a": "assets/kit/textures/St_Ground_Scorch_32_A__storm_a.png",
+    "texture:storm_ab": "assets/kit/textures/St_Ground_Scorch_32_A__storm_ab.png",
+    "texture:storm_b": "assets/kit/textures/St_Ground_Scorch_32_A__storm_b.png",
+    "texture:storm_bb": "assets/kit/textures/St_Ground_Scorch_32_A__storm_bb.png",
+    "texture:storm_c": "assets/kit/textures/St_Ground_Scorch_32_A__storm_c.png",
+    "texture:storm_cb": "assets/kit/textures/St_Ground_Scorch_32_A__storm_cb.png",
+    "texture:storm_d": "assets/kit/textures/St_Ground_Scorch_32_A__storm_d.png",
+    "texture:storm_db": "assets/kit/textures/St_Ground_Scorch_32_A__storm_db.png",
+    "texture:storm_e": "assets/kit/textures/St_Ground_Scorch_32_A__storm_e.png",
+    "texture:storm_eb": "assets/kit/textures/St_Ground_Scorch_32_A__storm_eb.png",
+    "preview:storm_a": "assets/kit/previews/St_Ground_Scorch_32_A__storm_a.png",
+    "preview:storm_ab": "assets/kit/previews/St_Ground_Scorch_32_A__storm_ab.png",
+    "preview:storm_b": "assets/kit/previews/St_Ground_Scorch_32_A__storm_b.png",
+    "preview:storm_bb": "assets/kit/previews/St_Ground_Scorch_32_A__storm_bb.png",
+    "preview:storm_c": "assets/kit/previews/St_Ground_Scorch_32_A__storm_c.png",
+    "preview:storm_cb": "assets/kit/previews/St_Ground_Scorch_32_A__storm_cb.png",
+    "preview:storm_d": "assets/kit/previews/St_Ground_Scorch_32_A__storm_d.png",
+    "preview:storm_db": "assets/kit/previews/St_Ground_Scorch_32_A__storm_db.png",
+    "preview:storm_e": "assets/kit/previews/St_Ground_Scorch_32_A__storm_e.png",
+    "preview:storm_eb": "assets/kit/previews/St_Ground_Scorch_32_A__storm_eb.png"
+  },
+  "timings": {
+    "build": 0.003,
+    "mesh": 0.009,
+    "bake": 0.092,
+    "render": 1.293
+  }
+}

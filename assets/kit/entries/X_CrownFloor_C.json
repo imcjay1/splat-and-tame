@@ -1,0 +1,162 @@
+{
+  "name": "X_CrownFloor_C",
+  "kitId": "X_CrownFloor_C",
+  "def": "tools/voxel/defs/crystal/X_CrownFloor.py",
+  "variant": "C",
+  "group": "crystal",
+  "category": "tile",
+  "example": false,
+  "tier": "T",
+  "texture": "unique",
+  "textureReason": "over budget with the area atlas",
+  "sharedTris": 4912,
+  "tags": [
+    "terrain",
+    "ground",
+    "walkable",
+    "landmark"
+  ],
+  "solid": false,
+  "island": "crystal",
+  "palettes": [
+    "crystal_a",
+    "crystal_ab",
+    "crystal_b",
+    "crystal_bb",
+    "crystal_c",
+    "crystal_cb",
+    "crystal_d",
+    "crystal_db",
+    "crystal_e",
+    "crystal_eb"
+  ],
+  "voxelSize": 1.0,
+  "voxels": [
+    80,
+    8,
+    80
+  ],
+  "span": 80,
+  "footprintStuds": [
+    80.0,
+    8.0,
+    80.0
+  ],
+  "meshSizeStuds": [
+    80.0,
+    8.0,
+    80.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -4.0,
+    -0.0
+  ],
+  "groundY": 4.0,
+  "closedSides": [],
+  "tris": 944,
+  "budget": 3500,
+  "overBudget": false,
+  "voxelCount": 21712,
+  "roles": [
+    "grass",
+    "ice",
+    "ice.light",
+    "ice.shade",
+    "leaf.light",
+    "leaf.shade",
+    "leaf_alt.light",
+    "leaf_alt.shade",
+    "rock",
+    "snow",
+    "stone.light",
+    "trim"
+  ],
+  "atlas": {
+    "width": 1024,
+    "height": 512,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "X_CrownFloor_C",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 944,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        80.0,
+        8.0,
+        80.0
+      ],
+      "centre": [
+        0.0,
+        4.0,
+        0.0
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [
+    {
+      "c": [
+        0.0,
+        2.0,
+        0.0
+      ],
+      "s": [
+        80.0,
+        4.0,
+        80.0
+      ]
+    }
+  ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
+  "geometryHash": "d3378c08d2887ae5",
+  "glbHash": "5ae09d2ecfbe8c18",
+  "textureHash": {
+    "crystal_a": "aaf1b0041f1f2266",
+    "crystal_ab": "2c6eddaa6600d65b",
+    "crystal_b": "bf1ceb2558aa9378",
+    "crystal_bb": "b9837c77bc1088be",
+    "crystal_c": "4360f4f35a8ab0b2",
+    "crystal_cb": "00bd34a000a8d381",
+    "crystal_d": "1aa8aaf7aea9c9fb",
+    "crystal_db": "09b342b40ef99626",
+    "crystal_e": "d512dce621088e33",
+    "crystal_eb": "6ca32845ae996f17"
+  },
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/X_CrownFloor_C.glb",
+    "texture:crystal_a": "assets/kit/textures/X_CrownFloor_C__crystal_a.png",
+    "texture:crystal_ab": "assets/kit/textures/X_CrownFloor_C__crystal_ab.png",
+    "texture:crystal_b": "assets/kit/textures/X_CrownFloor_C__crystal_b.png",
+    "texture:crystal_bb": "assets/kit/textures/X_CrownFloor_C__crystal_bb.png",
+    "texture:crystal_c": "assets/kit/textures/X_CrownFloor_C__crystal_c.png",
+    "texture:crystal_cb": "assets/kit/textures/X_CrownFloor_C__crystal_cb.png",
+    "texture:crystal_d": "assets/kit/textures/X_CrownFloor_C__crystal_d.png",
+    "texture:crystal_db": "assets/kit/textures/X_CrownFloor_C__crystal_db.png",
+    "texture:crystal_e": "assets/kit/textures/X_CrownFloor_C__crystal_e.png",
+    "texture:crystal_eb": "assets/kit/textures/X_CrownFloor_C__crystal_eb.png",
+    "preview:crystal_a": "assets/kit/previews/X_CrownFloor_C__crystal_a.png",
+    "preview:crystal_ab": "assets/kit/previews/X_CrownFloor_C__crystal_ab.png",
+    "preview:crystal_b": "assets/kit/previews/X_CrownFloor_C__crystal_b.png",
+    "preview:crystal_bb": "assets/kit/previews/X_CrownFloor_C__crystal_bb.png",
+    "preview:crystal_c": "assets/kit/previews/X_CrownFloor_C__crystal_c.png",
+    "preview:crystal_cb": "assets/kit/previews/X_CrownFloor_C__crystal_cb.png",
+    "preview:crystal_d": "assets/kit/previews/X_CrownFloor_C__crystal_d.png",
+    "preview:crystal_db": "assets/kit/previews/X_CrownFloor_C__crystal_db.png",
+    "preview:crystal_e": "assets/kit/previews/X_CrownFloor_C__crystal_e.png",
+    "preview:crystal_eb": "assets/kit/previews/X_CrownFloor_C__crystal_eb.png"
+  },
+  "timings": {
+    "build": 0.008,
+    "mesh": 0.012,
+    "bake": 0.372,
+    "render": 5.419
+  }
+}

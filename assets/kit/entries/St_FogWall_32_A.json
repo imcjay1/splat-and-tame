@@ -1,0 +1,155 @@
+{
+  "name": "St_FogWall_32_A",
+  "kitId": "St_FogWall_32_A",
+  "def": "tools/voxel/defs/storm/St_FogWall_32.py",
+  "variant": "A",
+  "group": "storm",
+  "category": "prop",
+  "example": false,
+  "tier": "S",
+  "texture": "unique",
+  "textureReason": "over budget with the area atlas",
+  "sharedTris": 6524,
+  "tags": [
+    "prop",
+    "storm",
+    "cloud",
+    "backdrop"
+  ],
+  "solid": false,
+  "island": "storm",
+  "palettes": [
+    "storm_a",
+    "storm_ab",
+    "storm_b",
+    "storm_bb",
+    "storm_c",
+    "storm_cb",
+    "storm_d",
+    "storm_db",
+    "storm_e",
+    "storm_eb"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    64,
+    80,
+    16
+  ],
+  "span": 80,
+  "footprintStuds": [
+    32.0,
+    40.0,
+    8.0
+  ],
+  "meshSizeStuds": [
+    32.0,
+    35.5,
+    7.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -18.75,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 5800,
+  "budget": 6500,
+  "overBudget": false,
+  "voxelCount": 43242,
+  "roles": [
+    "cloud",
+    "cloud.light",
+    "cloud.shade",
+    "cloud_grey",
+    "cloud_grey.light"
+  ],
+  "atlas": {
+    "width": 1024,
+    "height": 1024,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "St_FogWall_32_A",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 5800,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        32.0,
+        35.5,
+        7.0
+      ],
+      "centre": [
+        0.0,
+        18.75,
+        0.0
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [
+    {
+      "c": [
+        0.0,
+        18.0,
+        0.0
+      ],
+      "s": [
+        32.0,
+        36.0,
+        8.0
+      ]
+    }
+  ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
+  "geometryHash": "d3d92b75d25c5de1",
+  "glbHash": "3a30c7d091402dac",
+  "textureHash": {
+    "storm_a": "252d5bf1af9f37f4",
+    "storm_ab": "252d5bf1af9f37f4",
+    "storm_b": "252d5bf1af9f37f4",
+    "storm_bb": "252d5bf1af9f37f4",
+    "storm_c": "252d5bf1af9f37f4",
+    "storm_cb": "252d5bf1af9f37f4",
+    "storm_d": "252d5bf1af9f37f4",
+    "storm_db": "252d5bf1af9f37f4",
+    "storm_e": "252d5bf1af9f37f4",
+    "storm_eb": "252d5bf1af9f37f4"
+  },
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/St_FogWall_32_A.glb",
+    "texture:storm_a": "assets/kit/textures/St_FogWall_32_A__storm_a.png",
+    "texture:storm_ab": "assets/kit/textures/St_FogWall_32_A__storm_ab.png",
+    "texture:storm_b": "assets/kit/textures/St_FogWall_32_A__storm_b.png",
+    "texture:storm_bb": "assets/kit/textures/St_FogWall_32_A__storm_bb.png",
+    "texture:storm_c": "assets/kit/textures/St_FogWall_32_A__storm_c.png",
+    "texture:storm_cb": "assets/kit/textures/St_FogWall_32_A__storm_cb.png",
+    "texture:storm_d": "assets/kit/textures/St_FogWall_32_A__storm_d.png",
+    "texture:storm_db": "assets/kit/textures/St_FogWall_32_A__storm_db.png",
+    "texture:storm_e": "assets/kit/textures/St_FogWall_32_A__storm_e.png",
+    "texture:storm_eb": "assets/kit/textures/St_FogWall_32_A__storm_eb.png",
+    "preview:storm_a": "assets/kit/previews/St_FogWall_32_A__storm_a.png",
+    "preview:storm_ab": "assets/kit/previews/St_FogWall_32_A__storm_ab.png",
+    "preview:storm_b": "assets/kit/previews/St_FogWall_32_A__storm_b.png",
+    "preview:storm_bb": "assets/kit/previews/St_FogWall_32_A__storm_bb.png",
+    "preview:storm_c": "assets/kit/previews/St_FogWall_32_A__storm_c.png",
+    "preview:storm_cb": "assets/kit/previews/St_FogWall_32_A__storm_cb.png",
+    "preview:storm_d": "assets/kit/previews/St_FogWall_32_A__storm_d.png",
+    "preview:storm_db": "assets/kit/previews/St_FogWall_32_A__storm_db.png",
+    "preview:storm_e": "assets/kit/previews/St_FogWall_32_A__storm_e.png",
+    "preview:storm_eb": "assets/kit/previews/St_FogWall_32_A__storm_eb.png"
+  },
+  "timings": {
+    "build": 0.011,
+    "mesh": 0.049,
+    "bake": 3.327,
+    "render": 8.614
+  }
+}

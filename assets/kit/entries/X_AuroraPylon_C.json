@@ -1,0 +1,228 @@
+{
+  "name": "X_AuroraPylon_C",
+  "kitId": "X_AuroraPylon_C",
+  "def": "tools/voxel/defs/crystal/X_AuroraPylon.py",
+  "variant": "C",
+  "group": "crystal",
+  "category": "prop",
+  "example": false,
+  "tier": "S",
+  "texture": "unique",
+  "textureReason": "area atlas costs over 1.5x the triangles",
+  "sharedTris": 2484,
+  "tags": [
+    "exempt-span",
+    "prop",
+    "crystal",
+    "solid",
+    "landmark"
+  ],
+  "solid": true,
+  "island": "crystal",
+  "palettes": [
+    "crystal_a",
+    "crystal_ab",
+    "crystal_b",
+    "crystal_bb",
+    "crystal_c",
+    "crystal_cb",
+    "crystal_d",
+    "crystal_db",
+    "crystal_e",
+    "crystal_eb"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    36,
+    88,
+    36
+  ],
+  "span": 88,
+  "footprintStuds": [
+    18.0,
+    44.0,
+    18.0
+  ],
+  "meshSizeStuds": [
+    16.0,
+    43.5,
+    14.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -21.75,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 1608,
+  "budget": 4500,
+  "overBudget": false,
+  "voxelCount": 11989,
+  "roles": [
+    "glow",
+    "leaf",
+    "leaf.light",
+    "leaf.shade",
+    "leaf_alt",
+    "leaf_alt.light",
+    "leaf_alt.shade",
+    "rock",
+    "stone",
+    "stone.light",
+    "trim"
+  ],
+  "atlas": {
+    "width": 512,
+    "height": 512,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "X_AuroraPylon_C",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 1560,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        16.0,
+        42.0,
+        14.0
+      ],
+      "centre": [
+        0.0,
+        21.0,
+        0.0
+      ],
+      "colour": null
+    },
+    {
+      "name": "X_AuroraPylon_C_Glow",
+      "material": "Neon",
+      "textured": false,
+      "tris": 48,
+      "transparency": 0.0,
+      "role": "glow",
+      "size": [
+        1.0,
+        36.5,
+        4.0
+      ],
+      "centre": [
+        0.0,
+        25.25,
+        -1.5
+      ],
+      "colour": {
+        "crystal_a": "#9AD8FF",
+        "crystal_ab": "#9AD8FF",
+        "crystal_b": "#9AD8FF",
+        "crystal_bb": "#9AD8FF",
+        "crystal_c": "#9AD8FF",
+        "crystal_cb": "#9AD8FF",
+        "crystal_d": "#9AD8FF",
+        "crystal_db": "#9AD8FF",
+        "crystal_e": "#C9E8FF",
+        "crystal_eb": "#C9E8FF"
+      }
+    }
+  ],
+  "collision": [
+    {
+      "c": [
+        1.0,
+        2.0,
+        1.0
+      ],
+      "s": [
+        12.0,
+        4.0,
+        12.0
+      ]
+    },
+    {
+      "c": [
+        -1.0,
+        14.0,
+        1.0
+      ],
+      "s": [
+        8.0,
+        20.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        1.0,
+        14.0,
+        -3.0
+      ],
+      "s": [
+        4.0,
+        20.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        1.0,
+        28.0,
+        1.0
+      ],
+      "s": [
+        4.0,
+        8.0,
+        4.0
+      ]
+    }
+  ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
+  "geometryHash": "82c108e98d4928b3",
+  "glbHash": "c53f66110c61ac52",
+  "textureHash": {
+    "crystal_a": "2d1925bb3522effe",
+    "crystal_ab": "ec79c3ce9d5faff8",
+    "crystal_b": "d5efd01bd327ffec",
+    "crystal_bb": "ddefc9cc77f511f9",
+    "crystal_c": "07ced975e87574e6",
+    "crystal_cb": "eb21584f03e05047",
+    "crystal_d": "4c8f0f441053e367",
+    "crystal_db": "b9db927d718662a7",
+    "crystal_e": "642a7b1bb5dc66e2",
+    "crystal_eb": "18acc70142d8b87d"
+  },
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/X_AuroraPylon_C.glb",
+    "texture:crystal_a": "assets/kit/textures/X_AuroraPylon_C__crystal_a.png",
+    "texture:crystal_ab": "assets/kit/textures/X_AuroraPylon_C__crystal_ab.png",
+    "texture:crystal_b": "assets/kit/textures/X_AuroraPylon_C__crystal_b.png",
+    "texture:crystal_bb": "assets/kit/textures/X_AuroraPylon_C__crystal_bb.png",
+    "texture:crystal_c": "assets/kit/textures/X_AuroraPylon_C__crystal_c.png",
+    "texture:crystal_cb": "assets/kit/textures/X_AuroraPylon_C__crystal_cb.png",
+    "texture:crystal_d": "assets/kit/textures/X_AuroraPylon_C__crystal_d.png",
+    "texture:crystal_db": "assets/kit/textures/X_AuroraPylon_C__crystal_db.png",
+    "texture:crystal_e": "assets/kit/textures/X_AuroraPylon_C__crystal_e.png",
+    "texture:crystal_eb": "assets/kit/textures/X_AuroraPylon_C__crystal_eb.png",
+    "preview:crystal_a": "assets/kit/previews/X_AuroraPylon_C__crystal_a.png",
+    "preview:crystal_ab": "assets/kit/previews/X_AuroraPylon_C__crystal_ab.png",
+    "preview:crystal_b": "assets/kit/previews/X_AuroraPylon_C__crystal_b.png",
+    "preview:crystal_bb": "assets/kit/previews/X_AuroraPylon_C__crystal_bb.png",
+    "preview:crystal_c": "assets/kit/previews/X_AuroraPylon_C__crystal_c.png",
+    "preview:crystal_cb": "assets/kit/previews/X_AuroraPylon_C__crystal_cb.png",
+    "preview:crystal_d": "assets/kit/previews/X_AuroraPylon_C__crystal_d.png",
+    "preview:crystal_db": "assets/kit/previews/X_AuroraPylon_C__crystal_db.png",
+    "preview:crystal_e": "assets/kit/previews/X_AuroraPylon_C__crystal_e.png",
+    "preview:crystal_eb": "assets/kit/previews/X_AuroraPylon_C__crystal_eb.png"
+  },
+  "timings": {
+    "build": 0.03,
+    "mesh": 0.037,
+    "bake": 0.508,
+    "render": 1.677
+  }
+}

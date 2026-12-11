@@ -247,13 +247,23 @@
   "spec": {},
   "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/X_Geode_Split_B.glb"
+    "glb": "assets/kit/meshes/X_Geode_Split_B.glb",
+    "preview:crystal_a": "assets/kit/previews/X_Geode_Split_B__crystal_a.png",
+    "preview:crystal_ab": "assets/kit/previews/X_Geode_Split_B__crystal_ab.png",
+    "preview:crystal_b": "assets/kit/previews/X_Geode_Split_B__crystal_b.png",
+    "preview:crystal_bb": "assets/kit/previews/X_Geode_Split_B__crystal_bb.png",
+    "preview:crystal_c": "assets/kit/previews/X_Geode_Split_B__crystal_c.png",
+    "preview:crystal_cb": "assets/kit/previews/X_Geode_Split_B__crystal_cb.png",
+    "preview:crystal_d": "assets/kit/previews/X_Geode_Split_B__crystal_d.png",
+    "preview:crystal_db": "assets/kit/previews/X_Geode_Split_B__crystal_db.png",
+    "preview:crystal_e": "assets/kit/previews/X_Geode_Split_B__crystal_e.png",
+    "preview:crystal_eb": "assets/kit/previews/X_Geode_Split_B__crystal_eb.png"
   },
   "timings": {
-    "build": 0.104,
-    "mesh": 0.03,
+    "build": 0.029,
+    "mesh": 0.025,
     "bake": 0.0,
-    "render": 0.0
+    "render": 3.934
   },
   "roblox": {
     "model": null,

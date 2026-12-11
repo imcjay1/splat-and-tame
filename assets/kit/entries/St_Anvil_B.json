@@ -7,8 +7,8 @@
   "category": "prop",
   "example": false,
   "tier": "S",
-  "texture": "shared",
-  "textureReason": "default",
+  "texture": "unique",
+  "textureReason": "area atlas costs over 1.5x the triangles",
   "sharedTris": 764,
   "tags": [
     "storm",
@@ -53,7 +53,7 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 764,
+  "tris": 402,
   "budget": 1800,
   "overBudget": false,
   "voxelCount": 5286,
@@ -70,8 +70,8 @@
     "rock.shade"
   ],
   "atlas": {
-    "width": 1024,
-    "height": 1024,
+    "width": 512,
+    "height": 256,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -79,7 +79,7 @@
       "name": "St_Anvil_B",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 754,
+      "tris": 392,
       "transparency": 0.0,
       "role": null,
       "size": [
@@ -249,19 +249,50 @@
   ],
   "collisionMode": "kit",
   "collisionLimit": 12,
-  "geometryHash": "dee5f410ee94ac20",
-  "glbHash": "6f2638f666ccb66d",
-  "textureHash": {},
+  "geometryHash": "edf83a7031947503",
+  "glbHash": "4abf5cc5df4935af",
+  "textureHash": {
+    "storm_a": "1704cc86cb8173ec",
+    "storm_ab": "15db2cb3527b1a81",
+    "storm_b": "8a9b2ed5f57251b9",
+    "storm_bb": "c64e171365745374",
+    "storm_c": "61eb01353ef3a06e",
+    "storm_cb": "09f6de21606a4b56",
+    "storm_d": "79dd1088ace7e2fc",
+    "storm_db": "500c43a62aa0c39b",
+    "storm_e": "9717f0cb297c49ca",
+    "storm_eb": "de1009db05026b2b"
+  },
   "spec": {},
   "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/St_Anvil_B.glb"
+    "glb": "assets/kit/meshes/St_Anvil_B.glb",
+    "texture:storm_a": "assets/kit/textures/St_Anvil_B__storm_a.png",
+    "texture:storm_ab": "assets/kit/textures/St_Anvil_B__storm_ab.png",
+    "texture:storm_b": "assets/kit/textures/St_Anvil_B__storm_b.png",
+    "texture:storm_bb": "assets/kit/textures/St_Anvil_B__storm_bb.png",
+    "texture:storm_c": "assets/kit/textures/St_Anvil_B__storm_c.png",
+    "texture:storm_cb": "assets/kit/textures/St_Anvil_B__storm_cb.png",
+    "texture:storm_d": "assets/kit/textures/St_Anvil_B__storm_d.png",
+    "texture:storm_db": "assets/kit/textures/St_Anvil_B__storm_db.png",
+    "texture:storm_e": "assets/kit/textures/St_Anvil_B__storm_e.png",
+    "texture:storm_eb": "assets/kit/textures/St_Anvil_B__storm_eb.png",
+    "preview:storm_a": "assets/kit/previews/St_Anvil_B__storm_a.png",
+    "preview:storm_ab": "assets/kit/previews/St_Anvil_B__storm_ab.png",
+    "preview:storm_b": "assets/kit/previews/St_Anvil_B__storm_b.png",
+    "preview:storm_bb": "assets/kit/previews/St_Anvil_B__storm_bb.png",
+    "preview:storm_c": "assets/kit/previews/St_Anvil_B__storm_c.png",
+    "preview:storm_cb": "assets/kit/previews/St_Anvil_B__storm_cb.png",
+    "preview:storm_d": "assets/kit/previews/St_Anvil_B__storm_d.png",
+    "preview:storm_db": "assets/kit/previews/St_Anvil_B__storm_db.png",
+    "preview:storm_e": "assets/kit/previews/St_Anvil_B__storm_e.png",
+    "preview:storm_eb": "assets/kit/previews/St_Anvil_B__storm_eb.png"
   },
   "timings": {
-    "build": 0.01,
-    "mesh": 0.004,
-    "bake": 0.0,
-    "render": 0.0
+    "build": 0.004,
+    "mesh": 0.009,
+    "bake": 0.163,
+    "render": 2.42
   },
   "roblox": {
     "model": null,

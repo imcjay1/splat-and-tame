@@ -6,8 +6,9 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from _storm_helpers import *  # noqa: E402,F403
 
+# exempt-span: hero set-piece, S-tier detail needed at eye level
 META = {
-    "name": "St_LightningRod_L", "category": "prop", "tags": ["storm", "landmark", "solid"], "island": "storm",
+    "name": "St_LightningRod_L", "category": "prop", "tags": ["exempt-span", "storm", "landmark", "solid"], "island": "storm",
     "islands": ["storm_a", "storm_ab", "storm_b", "storm_bb", "storm_c", "storm_cb", "storm_d", "storm_db", "storm_e", "storm_eb"], "size": (28, 84, 28), "budget": 3000,
     "variants": {"A": {"leg": "metal"}, "B": {"leg": "wood"}},
 }

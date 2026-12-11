@@ -7,8 +7,8 @@
   "category": "prop",
   "example": false,
   "tier": "S",
-  "texture": "shared",
-  "textureReason": "default",
+  "texture": "unique",
+  "textureReason": "area atlas costs over 1.5x the triangles",
   "sharedTris": 1002,
   "tags": [
     "storm",
@@ -53,7 +53,7 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 1002,
+  "tris": 608,
   "budget": 1500,
   "overBudget": false,
   "voxelCount": 2828,
@@ -71,8 +71,8 @@
     "stone"
   ],
   "atlas": {
-    "width": 1024,
-    "height": 1024,
+    "width": 256,
+    "height": 256,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -80,7 +80,7 @@
       "name": "St_BounceVent_C",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 988,
+      "tris": 594,
       "transparency": 0.0,
       "role": null,
       "size": [
@@ -190,19 +190,50 @@
   ],
   "collisionMode": "kit",
   "collisionLimit": 12,
-  "geometryHash": "9f9eae39417b2fb2",
-  "glbHash": "9ce15219cff64bc3",
-  "textureHash": {},
+  "geometryHash": "e19cbead5caa3fa1",
+  "glbHash": "e7ab186a1ce93568",
+  "textureHash": {
+    "storm_a": "0d30c5e2e37acb8f",
+    "storm_ab": "ec268ebdca2039c2",
+    "storm_b": "d7eec6641f47c674",
+    "storm_bb": "b3f10f8aecb4b4be",
+    "storm_c": "a1e3653f77fb2b9a",
+    "storm_cb": "8b0937675533def0",
+    "storm_d": "ed75f05be6940083",
+    "storm_db": "e95aa5edae276667",
+    "storm_e": "b7f4dbdc2ebd34d7",
+    "storm_eb": "21379091c5a2582c"
+  },
   "spec": {},
   "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/St_BounceVent_C.glb"
+    "glb": "assets/kit/meshes/St_BounceVent_C.glb",
+    "texture:storm_a": "assets/kit/textures/St_BounceVent_C__storm_a.png",
+    "texture:storm_ab": "assets/kit/textures/St_BounceVent_C__storm_ab.png",
+    "texture:storm_b": "assets/kit/textures/St_BounceVent_C__storm_b.png",
+    "texture:storm_bb": "assets/kit/textures/St_BounceVent_C__storm_bb.png",
+    "texture:storm_c": "assets/kit/textures/St_BounceVent_C__storm_c.png",
+    "texture:storm_cb": "assets/kit/textures/St_BounceVent_C__storm_cb.png",
+    "texture:storm_d": "assets/kit/textures/St_BounceVent_C__storm_d.png",
+    "texture:storm_db": "assets/kit/textures/St_BounceVent_C__storm_db.png",
+    "texture:storm_e": "assets/kit/textures/St_BounceVent_C__storm_e.png",
+    "texture:storm_eb": "assets/kit/textures/St_BounceVent_C__storm_eb.png",
+    "preview:storm_a": "assets/kit/previews/St_BounceVent_C__storm_a.png",
+    "preview:storm_ab": "assets/kit/previews/St_BounceVent_C__storm_ab.png",
+    "preview:storm_b": "assets/kit/previews/St_BounceVent_C__storm_b.png",
+    "preview:storm_bb": "assets/kit/previews/St_BounceVent_C__storm_bb.png",
+    "preview:storm_c": "assets/kit/previews/St_BounceVent_C__storm_c.png",
+    "preview:storm_cb": "assets/kit/previews/St_BounceVent_C__storm_cb.png",
+    "preview:storm_d": "assets/kit/previews/St_BounceVent_C__storm_d.png",
+    "preview:storm_db": "assets/kit/previews/St_BounceVent_C__storm_db.png",
+    "preview:storm_e": "assets/kit/previews/St_BounceVent_C__storm_e.png",
+    "preview:storm_eb": "assets/kit/previews/St_BounceVent_C__storm_eb.png"
   },
   "timings": {
-    "build": 0.002,
-    "mesh": 0.007,
-    "bake": 0.0,
-    "render": 0.0
+    "build": 0.003,
+    "mesh": 0.006,
+    "bake": 0.163,
+    "render": 2.172
   },
   "roblox": {
     "model": null,

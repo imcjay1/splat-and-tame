@@ -1,0 +1,138 @@
+{
+  "name": "St_CloudBridge_32_C",
+  "kitId": "St_CloudBridge_32_C",
+  "def": "tools/voxel/defs/storm/St_CloudBridge_32.py",
+  "variant": "C",
+  "group": "storm",
+  "category": "path",
+  "example": false,
+  "tier": "S",
+  "texture": "shared",
+  "textureReason": "default",
+  "sharedTris": 2666,
+  "tags": [
+    "path",
+    "walkable",
+    "cloud",
+    "storm"
+  ],
+  "solid": false,
+  "island": "storm",
+  "palettes": [
+    "storm_a",
+    "storm_ab",
+    "storm_b",
+    "storm_bb",
+    "storm_c",
+    "storm_cb",
+    "storm_d",
+    "storm_db",
+    "storm_e",
+    "storm_eb"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    64,
+    22,
+    24
+  ],
+  "span": 64,
+  "footprintStuds": [
+    32.0,
+    11.0,
+    12.0
+  ],
+  "meshSizeStuds": [
+    32.0,
+    7.5,
+    12.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -3.75,
+    -0.0
+  ],
+  "groundY": 5.0,
+  "closedSides": [],
+  "tris": 2666,
+  "budget": 3500,
+  "overBudget": false,
+  "voxelCount": 10245,
+  "roles": [
+    "cloud",
+    "cloud.light",
+    "cloud.shade",
+    "cloud_dark",
+    "cloud_grey",
+    "cloud_grey.light",
+    "leaf",
+    "leaf.light",
+    "leaf_alt"
+  ],
+  "atlas": {
+    "width": 1024,
+    "height": 1024,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "St_CloudBridge_32_C",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 2666,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        32.0,
+        7.5,
+        12.0
+      ],
+      "centre": [
+        0.0,
+        3.75,
+        0.0
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [
+    {
+      "c": [
+        0.0,
+        2.5,
+        0.0
+      ],
+      "s": [
+        32.0,
+        5.0,
+        12.0
+      ]
+    }
+  ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
+  "geometryHash": "13b538a5c44619ef",
+  "glbHash": "95c863719cd51143",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/St_CloudBridge_32_C.glb",
+    "preview:storm_a": "assets/kit/previews/St_CloudBridge_32_C__storm_a.png",
+    "preview:storm_ab": "assets/kit/previews/St_CloudBridge_32_C__storm_ab.png",
+    "preview:storm_b": "assets/kit/previews/St_CloudBridge_32_C__storm_b.png",
+    "preview:storm_bb": "assets/kit/previews/St_CloudBridge_32_C__storm_bb.png",
+    "preview:storm_c": "assets/kit/previews/St_CloudBridge_32_C__storm_c.png",
+    "preview:storm_cb": "assets/kit/previews/St_CloudBridge_32_C__storm_cb.png",
+    "preview:storm_d": "assets/kit/previews/St_CloudBridge_32_C__storm_d.png",
+    "preview:storm_db": "assets/kit/previews/St_CloudBridge_32_C__storm_db.png",
+    "preview:storm_e": "assets/kit/previews/St_CloudBridge_32_C__storm_e.png",
+    "preview:storm_eb": "assets/kit/previews/St_CloudBridge_32_C__storm_eb.png"
+  },
+  "timings": {
+    "build": 0.002,
+    "mesh": 0.01,
+    "bake": 0.0,
+    "render": 2.274
+  }
+}

@@ -1,0 +1,263 @@
+{
+  "name": "X_FrozenFallWall_A",
+  "kitId": "X_FrozenFallWall_A",
+  "def": "tools/voxel/defs/crystal/X_FrozenFallWall.py",
+  "variant": "A",
+  "group": "crystal",
+  "category": "cliff",
+  "example": false,
+  "tier": "S",
+  "texture": "unique",
+  "textureReason": "over budget with the area atlas",
+  "sharedTris": 5260,
+  "tags": [
+    "cliff",
+    "crystal",
+    "solid",
+    "landmark"
+  ],
+  "solid": true,
+  "island": "crystal",
+  "palettes": [
+    "crystal_a",
+    "crystal_ab",
+    "crystal_b",
+    "crystal_bb",
+    "crystal_c",
+    "crystal_cb",
+    "crystal_d",
+    "crystal_db",
+    "crystal_e",
+    "crystal_eb"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    64,
+    72,
+    28
+  ],
+  "span": 72,
+  "footprintStuds": [
+    32.0,
+    36.0,
+    14.0
+  ],
+  "meshSizeStuds": [
+    32.0,
+    36.0,
+    14.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -18.0,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 1594,
+  "budget": 5000,
+  "overBudget": false,
+  "voxelCount": 101031,
+  "roles": [
+    "glass.light",
+    "glow",
+    "grass",
+    "grass.light",
+    "grass.shade",
+    "ice",
+    "ice.light",
+    "rock",
+    "rock.shade",
+    "snow",
+    "trim"
+  ],
+  "atlas": {
+    "width": 1024,
+    "height": 1024,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "X_FrozenFallWall_A",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 1570,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        32.0,
+        36.0,
+        14.0
+      ],
+      "centre": [
+        0.0,
+        18.0,
+        0.0
+      ],
+      "colour": null
+    },
+    {
+      "name": "X_FrozenFallWall_A_Glow",
+      "material": "Neon",
+      "textured": false,
+      "tris": 24,
+      "transparency": 0.0,
+      "role": "glow",
+      "size": [
+        0.5,
+        14.5,
+        2.0
+      ],
+      "centre": [
+        0.25,
+        14.25,
+        -5.0
+      ],
+      "colour": {
+        "crystal_a": "#9AD8FF",
+        "crystal_ab": "#9AD8FF",
+        "crystal_b": "#9AD8FF",
+        "crystal_bb": "#9AD8FF",
+        "crystal_c": "#9AD8FF",
+        "crystal_cb": "#9AD8FF",
+        "crystal_d": "#9AD8FF",
+        "crystal_db": "#9AD8FF",
+        "crystal_e": "#C9E8FF",
+        "crystal_eb": "#C9E8FF"
+      }
+    }
+  ],
+  "collision": [
+    {
+      "c": [
+        0.0,
+        2.0,
+        0.0
+      ],
+      "s": [
+        32.0,
+        4.0,
+        14.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        18.0,
+        2.0
+      ],
+      "s": [
+        32.0,
+        28.0,
+        10.0
+      ]
+    },
+    {
+      "c": [
+        -6.0,
+        20.0,
+        -5.0
+      ],
+      "s": [
+        12.0,
+        24.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        8.0,
+        20.0,
+        -5.0
+      ],
+      "s": [
+        8.0,
+        24.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        2.0,
+        22.0,
+        -5.0
+      ],
+      "s": [
+        4.0,
+        20.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        34.0,
+        1.0
+      ],
+      "s": [
+        32.0,
+        4.0,
+        8.0
+      ]
+    },
+    {
+      "c": [
+        10.0,
+        34.0,
+        6.0
+      ],
+      "s": [
+        4.0,
+        4.0,
+        2.0
+      ]
+    }
+  ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
+  "geometryHash": "5082bdf36450704b",
+  "glbHash": "973cdae88bb90f4a",
+  "textureHash": {
+    "crystal_a": "d4a969cb4c883af2",
+    "crystal_ab": "e9fc8e8f76a6522d",
+    "crystal_b": "40e15243480fd966",
+    "crystal_bb": "f0dd4a67eea03e2f",
+    "crystal_c": "68eb7285f29ec0b1",
+    "crystal_cb": "f14bc5d22d54deec",
+    "crystal_d": "7b7921fc05854efa",
+    "crystal_db": "c399195c65dbb1f4",
+    "crystal_e": "160c9e55abc97a65",
+    "crystal_eb": "8b9f8e1dc48dd96b"
+  },
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/X_FrozenFallWall_A.glb",
+    "texture:crystal_a": "assets/kit/textures/X_FrozenFallWall_A__crystal_a.png",
+    "texture:crystal_ab": "assets/kit/textures/X_FrozenFallWall_A__crystal_ab.png",
+    "texture:crystal_b": "assets/kit/textures/X_FrozenFallWall_A__crystal_b.png",
+    "texture:crystal_bb": "assets/kit/textures/X_FrozenFallWall_A__crystal_bb.png",
+    "texture:crystal_c": "assets/kit/textures/X_FrozenFallWall_A__crystal_c.png",
+    "texture:crystal_cb": "assets/kit/textures/X_FrozenFallWall_A__crystal_cb.png",
+    "texture:crystal_d": "assets/kit/textures/X_FrozenFallWall_A__crystal_d.png",
+    "texture:crystal_db": "assets/kit/textures/X_FrozenFallWall_A__crystal_db.png",
+    "texture:crystal_e": "assets/kit/textures/X_FrozenFallWall_A__crystal_e.png",
+    "texture:crystal_eb": "assets/kit/textures/X_FrozenFallWall_A__crystal_eb.png",
+    "preview:crystal_a": "assets/kit/previews/X_FrozenFallWall_A__crystal_a.png",
+    "preview:crystal_ab": "assets/kit/previews/X_FrozenFallWall_A__crystal_ab.png",
+    "preview:crystal_b": "assets/kit/previews/X_FrozenFallWall_A__crystal_b.png",
+    "preview:crystal_bb": "assets/kit/previews/X_FrozenFallWall_A__crystal_bb.png",
+    "preview:crystal_c": "assets/kit/previews/X_FrozenFallWall_A__crystal_c.png",
+    "preview:crystal_cb": "assets/kit/previews/X_FrozenFallWall_A__crystal_cb.png",
+    "preview:crystal_d": "assets/kit/previews/X_FrozenFallWall_A__crystal_d.png",
+    "preview:crystal_db": "assets/kit/previews/X_FrozenFallWall_A__crystal_db.png",
+    "preview:crystal_e": "assets/kit/previews/X_FrozenFallWall_A__crystal_e.png",
+    "preview:crystal_eb": "assets/kit/previews/X_FrozenFallWall_A__crystal_eb.png"
+  },
+  "timings": {
+    "build": 0.115,
+    "mesh": 0.048,
+    "bake": 0.688,
+    "render": 5.2
+  }
+}

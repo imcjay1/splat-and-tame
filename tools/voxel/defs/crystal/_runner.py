@@ -30,22 +30,17 @@ from voxkit import kit  # noqa: E402
 SETS = ("crystal", "storm")
 
 
-def defs_in(sets, names=()):
-    out = []
-    for s in sets:
-        d = os.path.join(DEFS, s)
-        for f in sorted(os.listdir(d)):
-            if f.endswith(".py") and not f.startswith("_"):
-                base = f[:-3]
-                if not names or base in names or any(base == n or base.startswith(n + "_") for n in names):
-                    out.append(f"{s}/{base}")
-    return out
-
-
 def patch(sets, names=()):
-    chosen = defs_in(sets, names)
-    kit.list_defs = lambda: chosen  # type: ignore[assignment]
-    return chosen
+    """Main's kit.list_defs now walks the defs subfolders itself (group = folder name), so the shim only filters it to the
+    chosen islands and def names (a name matches the def or any def that starts with it plus an underscore)."""
+    orig = kit.list_defs
+
+    def lst(include_examples=False, examples_only=False):
+        return [r for r in orig(include_examples, examples_only)
+                if r.group in sets and (not names or any(str(r) == n or str(r).startswith(n + "_") for n in names))]
+
+    kit.list_defs = lst  # type: ignore[assignment]
+    return lst()
 
 
 def parse(argv):
@@ -67,7 +62,7 @@ def main():
     if cmd in ("build", "check"):
         import build
         sys.argv = ["build.py"] + (["--check"] if cmd == "check" else []) + flags + ["--jobs", "2"] + \
-            [d for d in chosen]
+            []
         # build.py matches names against the def name or asset name; the def names here are "set/Name"
         build.main()
     elif cmd == "selftest":

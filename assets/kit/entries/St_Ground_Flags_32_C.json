@@ -1,0 +1,161 @@
+{
+  "name": "St_Ground_Flags_32_C",
+  "kitId": "St_Ground_Flags_32_C",
+  "def": "tools/voxel/defs/storm/St_Ground_Flags_32.py",
+  "variant": "C",
+  "group": "storm",
+  "category": "tile",
+  "example": false,
+  "tier": "S",
+  "texture": "unique",
+  "textureReason": "area atlas costs over 1.5x the triangles",
+  "sharedTris": 804,
+  "tags": [
+    "terrain",
+    "ground",
+    "walkable",
+    "tileable"
+  ],
+  "solid": false,
+  "island": "storm",
+  "palettes": [
+    "storm_a",
+    "storm_ab",
+    "storm_b",
+    "storm_bb",
+    "storm_c",
+    "storm_cb",
+    "storm_d",
+    "storm_db",
+    "storm_e",
+    "storm_eb"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    64,
+    9,
+    64
+  ],
+  "span": 64,
+  "footprintStuds": [
+    32.0,
+    4.5,
+    32.0
+  ],
+  "meshSizeStuds": [
+    32.0,
+    4.5,
+    32.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -2.25,
+    -0.0
+  ],
+  "groundY": 4.0,
+  "closedSides": [
+    "+x",
+    "-x",
+    "+z",
+    "-z"
+  ],
+  "tris": 52,
+  "budget": 1200,
+  "overBudget": false,
+  "voxelCount": 32790,
+  "roles": [
+    "grass",
+    "grass.light",
+    "grass.shade",
+    "rock.light",
+    "soil",
+    "stone.shade"
+  ],
+  "atlas": {
+    "width": 512,
+    "height": 512,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "St_Ground_Flags_32_C",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 52,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        32.0,
+        4.5,
+        32.0
+      ],
+      "centre": [
+        0.0,
+        2.25,
+        0.0
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [
+    {
+      "c": [
+        0.0,
+        2.0,
+        0.0
+      ],
+      "s": [
+        32.0,
+        4.0,
+        32.0
+      ]
+    }
+  ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
+  "geometryHash": "5287acf626127f55",
+  "glbHash": "b8d1ff7fa6b4b3f6",
+  "textureHash": {
+    "storm_a": "932314f6316736e1",
+    "storm_ab": "de817cda1554962b",
+    "storm_b": "7f971e23834f8c76",
+    "storm_bb": "a336e63a2819ea3e",
+    "storm_c": "db805dd78fc76d56",
+    "storm_cb": "f0e6a8066bdae252",
+    "storm_d": "da3bbb8059b8906f",
+    "storm_db": "6ff584e4b1ac1909",
+    "storm_e": "a2a850e9c3d0c159",
+    "storm_eb": "4c6633380d764958"
+  },
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/St_Ground_Flags_32_C.glb",
+    "texture:storm_a": "assets/kit/textures/St_Ground_Flags_32_C__storm_a.png",
+    "texture:storm_ab": "assets/kit/textures/St_Ground_Flags_32_C__storm_ab.png",
+    "texture:storm_b": "assets/kit/textures/St_Ground_Flags_32_C__storm_b.png",
+    "texture:storm_bb": "assets/kit/textures/St_Ground_Flags_32_C__storm_bb.png",
+    "texture:storm_c": "assets/kit/textures/St_Ground_Flags_32_C__storm_c.png",
+    "texture:storm_cb": "assets/kit/textures/St_Ground_Flags_32_C__storm_cb.png",
+    "texture:storm_d": "assets/kit/textures/St_Ground_Flags_32_C__storm_d.png",
+    "texture:storm_db": "assets/kit/textures/St_Ground_Flags_32_C__storm_db.png",
+    "texture:storm_e": "assets/kit/textures/St_Ground_Flags_32_C__storm_e.png",
+    "texture:storm_eb": "assets/kit/textures/St_Ground_Flags_32_C__storm_eb.png",
+    "preview:storm_a": "assets/kit/previews/St_Ground_Flags_32_C__storm_a.png",
+    "preview:storm_ab": "assets/kit/previews/St_Ground_Flags_32_C__storm_ab.png",
+    "preview:storm_b": "assets/kit/previews/St_Ground_Flags_32_C__storm_b.png",
+    "preview:storm_bb": "assets/kit/previews/St_Ground_Flags_32_C__storm_bb.png",
+    "preview:storm_c": "assets/kit/previews/St_Ground_Flags_32_C__storm_c.png",
+    "preview:storm_cb": "assets/kit/previews/St_Ground_Flags_32_C__storm_cb.png",
+    "preview:storm_d": "assets/kit/previews/St_Ground_Flags_32_C__storm_d.png",
+    "preview:storm_db": "assets/kit/previews/St_Ground_Flags_32_C__storm_db.png",
+    "preview:storm_e": "assets/kit/previews/St_Ground_Flags_32_C__storm_e.png",
+    "preview:storm_eb": "assets/kit/previews/St_Ground_Flags_32_C__storm_eb.png"
+  },
+  "timings": {
+    "build": 0.005,
+    "mesh": 0.013,
+    "bake": 0.167,
+    "render": 1.447
+  }
+}

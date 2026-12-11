@@ -1,0 +1,162 @@
+{
+  "name": "St_CloudFloor_CornerIn_16_C",
+  "kitId": "St_CloudFloor_CornerIn_16_C",
+  "def": "tools/voxel/defs/storm/St_CloudFloor_CornerIn_16.py",
+  "variant": "C",
+  "group": "storm",
+  "category": "tile",
+  "example": false,
+  "tier": "S",
+  "texture": "unique",
+  "textureReason": "over budget with the area atlas",
+  "sharedTris": 1324,
+  "tags": [
+    "terrain",
+    "ground",
+    "walkable",
+    "cloud"
+  ],
+  "solid": false,
+  "island": "storm",
+  "palettes": [
+    "storm_a",
+    "storm_ab",
+    "storm_b",
+    "storm_bb",
+    "storm_c",
+    "storm_cb",
+    "storm_d",
+    "storm_db",
+    "storm_e",
+    "storm_eb"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    32,
+    9,
+    32
+  ],
+  "span": 32,
+  "footprintStuds": [
+    16.0,
+    4.5,
+    16.0
+  ],
+  "meshSizeStuds": [
+    16.0,
+    4.5,
+    16.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -2.25,
+    -0.0
+  ],
+  "groundY": 4.0,
+  "closedSides": [
+    "+x",
+    "-x",
+    "+z",
+    "-z"
+  ],
+  "tris": 634,
+  "budget": 1200,
+  "overBudget": false,
+  "voxelCount": 7534,
+  "roles": [
+    "cloud",
+    "cloud.light",
+    "cloud.shade",
+    "cloud_grey",
+    "cloud_grey.light",
+    "ice.light",
+    "snow"
+  ],
+  "atlas": {
+    "width": 512,
+    "height": 256,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "St_CloudFloor_CornerIn_16_C",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 634,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        16.0,
+        4.5,
+        16.0
+      ],
+      "centre": [
+        0.0,
+        2.25,
+        0.0
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [
+    {
+      "c": [
+        0.0,
+        2.0,
+        0.0
+      ],
+      "s": [
+        16.0,
+        4.0,
+        16.0
+      ]
+    }
+  ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
+  "geometryHash": "f69e6eb9c089dbee",
+  "glbHash": "905116bfe0ea7e43",
+  "textureHash": {
+    "storm_a": "0d9c6dbce13c905a",
+    "storm_ab": "0d9c6dbce13c905a",
+    "storm_b": "0d9c6dbce13c905a",
+    "storm_bb": "0d9c6dbce13c905a",
+    "storm_c": "0d9c6dbce13c905a",
+    "storm_cb": "0d9c6dbce13c905a",
+    "storm_d": "0d9c6dbce13c905a",
+    "storm_db": "0d9c6dbce13c905a",
+    "storm_e": "0d9c6dbce13c905a",
+    "storm_eb": "0d9c6dbce13c905a"
+  },
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/St_CloudFloor_CornerIn_16_C.glb",
+    "texture:storm_a": "assets/kit/textures/St_CloudFloor_CornerIn_16_C__storm_a.png",
+    "texture:storm_ab": "assets/kit/textures/St_CloudFloor_CornerIn_16_C__storm_ab.png",
+    "texture:storm_b": "assets/kit/textures/St_CloudFloor_CornerIn_16_C__storm_b.png",
+    "texture:storm_bb": "assets/kit/textures/St_CloudFloor_CornerIn_16_C__storm_bb.png",
+    "texture:storm_c": "assets/kit/textures/St_CloudFloor_CornerIn_16_C__storm_c.png",
+    "texture:storm_cb": "assets/kit/textures/St_CloudFloor_CornerIn_16_C__storm_cb.png",
+    "texture:storm_d": "assets/kit/textures/St_CloudFloor_CornerIn_16_C__storm_d.png",
+    "texture:storm_db": "assets/kit/textures/St_CloudFloor_CornerIn_16_C__storm_db.png",
+    "texture:storm_e": "assets/kit/textures/St_CloudFloor_CornerIn_16_C__storm_e.png",
+    "texture:storm_eb": "assets/kit/textures/St_CloudFloor_CornerIn_16_C__storm_eb.png",
+    "preview:storm_a": "assets/kit/previews/St_CloudFloor_CornerIn_16_C__storm_a.png",
+    "preview:storm_ab": "assets/kit/previews/St_CloudFloor_CornerIn_16_C__storm_ab.png",
+    "preview:storm_b": "assets/kit/previews/St_CloudFloor_CornerIn_16_C__storm_b.png",
+    "preview:storm_bb": "assets/kit/previews/St_CloudFloor_CornerIn_16_C__storm_bb.png",
+    "preview:storm_c": "assets/kit/previews/St_CloudFloor_CornerIn_16_C__storm_c.png",
+    "preview:storm_cb": "assets/kit/previews/St_CloudFloor_CornerIn_16_C__storm_cb.png",
+    "preview:storm_d": "assets/kit/previews/St_CloudFloor_CornerIn_16_C__storm_d.png",
+    "preview:storm_db": "assets/kit/previews/St_CloudFloor_CornerIn_16_C__storm_db.png",
+    "preview:storm_e": "assets/kit/previews/St_CloudFloor_CornerIn_16_C__storm_e.png",
+    "preview:storm_eb": "assets/kit/previews/St_CloudFloor_CornerIn_16_C__storm_eb.png"
+  },
+  "timings": {
+    "build": 0.003,
+    "mesh": 0.008,
+    "bake": 0.363,
+    "render": 3.215
+  }
+}

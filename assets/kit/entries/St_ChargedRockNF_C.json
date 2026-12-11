@@ -1,0 +1,254 @@
+{
+  "name": "St_ChargedRockNF_C",
+  "kitId": "St_ChargedRockNF_C",
+  "def": "tools/voxel/defs/storm/St_ChargedRockNF.py",
+  "variant": "C",
+  "group": "storm",
+  "category": "rock",
+  "example": false,
+  "tier": "S",
+  "texture": "shared",
+  "textureReason": "default",
+  "sharedTris": 768,
+  "tags": [
+    "rock",
+    "storm",
+    "solid"
+  ],
+  "solid": true,
+  "island": "storm",
+  "palettes": [
+    "storm_a",
+    "storm_ab",
+    "storm_b",
+    "storm_bb",
+    "storm_c",
+    "storm_cb",
+    "storm_d",
+    "storm_db",
+    "storm_e",
+    "storm_eb"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    20,
+    12,
+    16
+  ],
+  "span": 20,
+  "footprintStuds": [
+    10.0,
+    6.0,
+    8.0
+  ],
+  "meshSizeStuds": [
+    10.0,
+    3.0,
+    7.5
+  ],
+  "pivotOffset": [
+    -0.0,
+    -1.5,
+    0.25
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 768,
+  "budget": 1000,
+  "overBudget": false,
+  "voxelCount": 684,
+  "roles": [
+    "accent",
+    "accent2",
+    "grass",
+    "rock",
+    "rock.shade",
+    "stone.light"
+  ],
+  "atlas": {
+    "width": 1024,
+    "height": 1024,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "St_ChargedRockNF_C",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 768,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        10.0,
+        3.0,
+        7.5
+      ],
+      "centre": [
+        0.0,
+        1.5,
+        -0.25
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [
+    {
+      "c": [
+        0.0,
+        0.5,
+        -1.5
+      ],
+      "s": [
+        10.0,
+        1.0,
+        3.0
+      ]
+    },
+    {
+      "c": [
+        -2.5,
+        0.5,
+        -3.5
+      ],
+      "s": [
+        3.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        0.5,
+        0.5
+      ],
+      "s": [
+        8.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        0.5,
+        0.5,
+        2.0
+      ],
+      "s": [
+        5.0,
+        1.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        0.5,
+        0.5,
+        3.5
+      ],
+      "s": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        -2.5,
+        1.5,
+        -1.5
+      ],
+      "s": [
+        3.0,
+        1.0,
+        3.0
+      ]
+    },
+    {
+      "c": [
+        0.5,
+        1.5,
+        1.0
+      ],
+      "s": [
+        5.0,
+        1.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        1.5,
+        1.5,
+        -1.5
+      ],
+      "s": [
+        5.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        1.0,
+        1.5,
+        -0.5
+      ],
+      "s": [
+        4.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        0.5,
+        1.5,
+        2.5
+      ],
+      "s": [
+        3.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        0.5,
+        2.5,
+        0.5
+      ],
+      "s": [
+        3.0,
+        1.0,
+        3.0
+      ]
+    }
+  ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
+  "geometryHash": "4c806080168c2370",
+  "glbHash": "bf10e1aeead13366",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/St_ChargedRockNF_C.glb",
+    "preview:storm_a": "assets/kit/previews/St_ChargedRockNF_C__storm_a.png",
+    "preview:storm_ab": "assets/kit/previews/St_ChargedRockNF_C__storm_ab.png",
+    "preview:storm_b": "assets/kit/previews/St_ChargedRockNF_C__storm_b.png",
+    "preview:storm_bb": "assets/kit/previews/St_ChargedRockNF_C__storm_bb.png",
+    "preview:storm_c": "assets/kit/previews/St_ChargedRockNF_C__storm_c.png",
+    "preview:storm_cb": "assets/kit/previews/St_ChargedRockNF_C__storm_cb.png",
+    "preview:storm_d": "assets/kit/previews/St_ChargedRockNF_C__storm_d.png",
+    "preview:storm_db": "assets/kit/previews/St_ChargedRockNF_C__storm_db.png",
+    "preview:storm_e": "assets/kit/previews/St_ChargedRockNF_C__storm_e.png",
+    "preview:storm_eb": "assets/kit/previews/St_ChargedRockNF_C__storm_eb.png"
+  },
+  "timings": {
+    "build": 0.009,
+    "mesh": 0.003,
+    "bake": 0.0,
+    "render": 1.479
+  }
+}

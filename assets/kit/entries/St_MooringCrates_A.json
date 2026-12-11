@@ -1,0 +1,228 @@
+{
+  "name": "St_MooringCrates_A",
+  "kitId": "St_MooringCrates_A",
+  "def": "tools/voxel/defs/storm/St_MooringCrates.py",
+  "variant": "A",
+  "group": "storm",
+  "category": "prop",
+  "example": false,
+  "tier": "S",
+  "texture": "unique",
+  "textureReason": "area atlas costs over 1.5x the triangles",
+  "sharedTris": 386,
+  "tags": [
+    "prop",
+    "storm",
+    "solid",
+    "airship"
+  ],
+  "solid": true,
+  "island": "storm",
+  "palettes": [
+    "storm_a",
+    "storm_ab",
+    "storm_b",
+    "storm_bb",
+    "storm_c",
+    "storm_cb",
+    "storm_d",
+    "storm_db",
+    "storm_e",
+    "storm_eb"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    24,
+    14,
+    20
+  ],
+  "span": 24,
+  "footprintStuds": [
+    12.0,
+    7.0,
+    10.0
+  ],
+  "meshSizeStuds": [
+    11.0,
+    5.5,
+    8.5
+  ],
+  "pivotOffset": [
+    -0.0,
+    -2.75,
+    -0.25
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 214,
+  "budget": 900,
+  "overBudget": false,
+  "voxelCount": 1155,
+  "roles": [
+    "cloth",
+    "metal.light",
+    "metal.shade",
+    "wood",
+    "wood.light",
+    "wood.shade"
+  ],
+  "atlas": {
+    "width": 256,
+    "height": 128,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "St_MooringCrates_A",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 214,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        11.0,
+        5.5,
+        8.5
+      ],
+      "centre": [
+        0.0,
+        2.75,
+        0.25
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [
+    {
+      "c": [
+        -4.0,
+        1.0,
+        -2.0
+      ],
+      "s": [
+        4.0,
+        2.0,
+        6.0
+      ]
+    },
+    {
+      "c": [
+        2.0,
+        2.0,
+        -2.0
+      ],
+      "s": [
+        8.0,
+        4.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        1.0,
+        1.0,
+        0.0
+      ],
+      "s": [
+        6.0,
+        2.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        1.0,
+        1.0,
+        3.0
+      ],
+      "s": [
+        2.0,
+        2.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        -4.0,
+        4.0,
+        -2.0
+      ],
+      "s": [
+        4.0,
+        4.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        -3.0,
+        3.0,
+        -4.0
+      ],
+      "s": [
+        2.0,
+        2.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        -3.0,
+        3.0,
+        0.0
+      ],
+      "s": [
+        2.0,
+        2.0,
+        2.0
+      ]
+    }
+  ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
+  "geometryHash": "f6d0f0f548121389",
+  "glbHash": "32399fc85f739a67",
+  "textureHash": {
+    "storm_a": "e8669cb44f71b40b",
+    "storm_ab": "e8669cb44f71b40b",
+    "storm_b": "e8669cb44f71b40b",
+    "storm_bb": "e8669cb44f71b40b",
+    "storm_c": "e8669cb44f71b40b",
+    "storm_cb": "e8669cb44f71b40b",
+    "storm_d": "e8669cb44f71b40b",
+    "storm_db": "e8669cb44f71b40b",
+    "storm_e": "e8669cb44f71b40b",
+    "storm_eb": "e8669cb44f71b40b"
+  },
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/St_MooringCrates_A.glb",
+    "texture:storm_a": "assets/kit/textures/St_MooringCrates_A__storm_a.png",
+    "texture:storm_ab": "assets/kit/textures/St_MooringCrates_A__storm_ab.png",
+    "texture:storm_b": "assets/kit/textures/St_MooringCrates_A__storm_b.png",
+    "texture:storm_bb": "assets/kit/textures/St_MooringCrates_A__storm_bb.png",
+    "texture:storm_c": "assets/kit/textures/St_MooringCrates_A__storm_c.png",
+    "texture:storm_cb": "assets/kit/textures/St_MooringCrates_A__storm_cb.png",
+    "texture:storm_d": "assets/kit/textures/St_MooringCrates_A__storm_d.png",
+    "texture:storm_db": "assets/kit/textures/St_MooringCrates_A__storm_db.png",
+    "texture:storm_e": "assets/kit/textures/St_MooringCrates_A__storm_e.png",
+    "texture:storm_eb": "assets/kit/textures/St_MooringCrates_A__storm_eb.png",
+    "preview:storm_a": "assets/kit/previews/St_MooringCrates_A__storm_a.png",
+    "preview:storm_ab": "assets/kit/previews/St_MooringCrates_A__storm_ab.png",
+    "preview:storm_b": "assets/kit/previews/St_MooringCrates_A__storm_b.png",
+    "preview:storm_bb": "assets/kit/previews/St_MooringCrates_A__storm_bb.png",
+    "preview:storm_c": "assets/kit/previews/St_MooringCrates_A__storm_c.png",
+    "preview:storm_cb": "assets/kit/previews/St_MooringCrates_A__storm_cb.png",
+    "preview:storm_d": "assets/kit/previews/St_MooringCrates_A__storm_d.png",
+    "preview:storm_db": "assets/kit/previews/St_MooringCrates_A__storm_db.png",
+    "preview:storm_e": "assets/kit/previews/St_MooringCrates_A__storm_e.png",
+    "preview:storm_eb": "assets/kit/previews/St_MooringCrates_A__storm_eb.png"
+  },
+  "timings": {
+    "build": 0.001,
+    "mesh": 0.003,
+    "bake": 0.117,
+    "render": 2.166
+  }
+}

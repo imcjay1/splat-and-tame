@@ -7,8 +7,8 @@
   "category": "prop",
   "example": false,
   "tier": "S",
-  "texture": "shared",
-  "textureReason": "default",
+  "texture": "unique",
+  "textureReason": "area atlas costs over 1.5x the triangles",
   "sharedTris": 474,
   "tags": [
     "storm",
@@ -53,7 +53,7 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 474,
+  "tris": 292,
   "budget": 1200,
   "overBudget": false,
   "voxelCount": 1076,
@@ -66,8 +66,8 @@
     "wood.shade"
   ],
   "atlas": {
-    "width": 1024,
-    "height": 1024,
+    "width": 256,
+    "height": 128,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -75,7 +75,7 @@
       "name": "St_RainBarrel_A",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 456,
+      "tris": 274,
       "transparency": 0.0,
       "role": null,
       "size": [
@@ -93,7 +93,7 @@
     {
       "name": "St_RainBarrel_A_Water",
       "material": "Glass",
-      "textured": true,
+      "textured": false,
       "tris": 18,
       "transparency": 0.35,
       "role": "water",
@@ -107,7 +107,18 @@
         5.75,
         0.0
       ],
-      "colour": null
+      "colour": {
+        "storm_a": "#3A9AB8",
+        "storm_ab": "#3A9AB8",
+        "storm_b": "#3A9AB8",
+        "storm_bb": "#3A9AB8",
+        "storm_c": "#3A9AB8",
+        "storm_cb": "#3A9AB8",
+        "storm_d": "#3A9AB8",
+        "storm_db": "#3A9AB8",
+        "storm_e": "#3A9AB8",
+        "storm_eb": "#3A9AB8"
+      }
     }
   ],
   "collision": [
@@ -126,19 +137,50 @@
   ],
   "collisionMode": "kit",
   "collisionLimit": 12,
-  "geometryHash": "40132c7f3abfc717",
-  "glbHash": "88c448004308dd15",
-  "textureHash": {},
+  "geometryHash": "7262ccc2f1394129",
+  "glbHash": "aaf2474fc5e8f974",
+  "textureHash": {
+    "storm_a": "a90505728a5d8bf6",
+    "storm_ab": "a90505728a5d8bf6",
+    "storm_b": "a90505728a5d8bf6",
+    "storm_bb": "a90505728a5d8bf6",
+    "storm_c": "a90505728a5d8bf6",
+    "storm_cb": "a90505728a5d8bf6",
+    "storm_d": "a90505728a5d8bf6",
+    "storm_db": "a90505728a5d8bf6",
+    "storm_e": "a90505728a5d8bf6",
+    "storm_eb": "a90505728a5d8bf6"
+  },
   "spec": {},
   "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/St_RainBarrel_A.glb"
+    "glb": "assets/kit/meshes/St_RainBarrel_A.glb",
+    "texture:storm_a": "assets/kit/textures/St_RainBarrel_A__storm_a.png",
+    "texture:storm_ab": "assets/kit/textures/St_RainBarrel_A__storm_ab.png",
+    "texture:storm_b": "assets/kit/textures/St_RainBarrel_A__storm_b.png",
+    "texture:storm_bb": "assets/kit/textures/St_RainBarrel_A__storm_bb.png",
+    "texture:storm_c": "assets/kit/textures/St_RainBarrel_A__storm_c.png",
+    "texture:storm_cb": "assets/kit/textures/St_RainBarrel_A__storm_cb.png",
+    "texture:storm_d": "assets/kit/textures/St_RainBarrel_A__storm_d.png",
+    "texture:storm_db": "assets/kit/textures/St_RainBarrel_A__storm_db.png",
+    "texture:storm_e": "assets/kit/textures/St_RainBarrel_A__storm_e.png",
+    "texture:storm_eb": "assets/kit/textures/St_RainBarrel_A__storm_eb.png",
+    "preview:storm_a": "assets/kit/previews/St_RainBarrel_A__storm_a.png",
+    "preview:storm_ab": "assets/kit/previews/St_RainBarrel_A__storm_ab.png",
+    "preview:storm_b": "assets/kit/previews/St_RainBarrel_A__storm_b.png",
+    "preview:storm_bb": "assets/kit/previews/St_RainBarrel_A__storm_bb.png",
+    "preview:storm_c": "assets/kit/previews/St_RainBarrel_A__storm_c.png",
+    "preview:storm_cb": "assets/kit/previews/St_RainBarrel_A__storm_cb.png",
+    "preview:storm_d": "assets/kit/previews/St_RainBarrel_A__storm_d.png",
+    "preview:storm_db": "assets/kit/previews/St_RainBarrel_A__storm_db.png",
+    "preview:storm_e": "assets/kit/previews/St_RainBarrel_A__storm_e.png",
+    "preview:storm_eb": "assets/kit/previews/St_RainBarrel_A__storm_eb.png"
   },
   "timings": {
-    "build": 0.001,
-    "mesh": 0.002,
-    "bake": 0.0,
-    "render": 0.0
+    "build": 0.002,
+    "mesh": 0.004,
+    "bake": 0.075,
+    "render": 1.367
   },
   "roblox": {
     "model": null,

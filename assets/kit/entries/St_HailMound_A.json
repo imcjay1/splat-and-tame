@@ -7,8 +7,8 @@
   "category": "rock",
   "example": false,
   "tier": "S",
-  "texture": "shared",
-  "textureReason": "default",
+  "texture": "unique",
+  "textureReason": "area atlas costs over 1.5x the triangles",
   "sharedTris": 734,
   "tags": [
     "storm",
@@ -53,7 +53,7 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 734,
+  "tris": 406,
   "budget": 1800,
   "overBudget": false,
   "voxelCount": 1335,
@@ -67,8 +67,8 @@
     "snow.light"
   ],
   "atlas": {
-    "width": 1024,
-    "height": 1024,
+    "width": 256,
+    "height": 128,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -76,7 +76,7 @@
       "name": "St_HailMound_A",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 714,
+      "tris": 386,
       "transparency": 0.0,
       "role": null,
       "size": [
@@ -150,19 +150,50 @@
   ],
   "collisionMode": "kit",
   "collisionLimit": 12,
-  "geometryHash": "3afd763af331337c",
-  "glbHash": "7dd2b2b7b430e442",
-  "textureHash": {},
+  "geometryHash": "373eabc9a6d2a15e",
+  "glbHash": "a7c49b1db143f8af",
+  "textureHash": {
+    "storm_a": "f826b743ec12bc06",
+    "storm_ab": "a02db227446dbdfd",
+    "storm_b": "a832429c18194286",
+    "storm_bb": "b003391455b67365",
+    "storm_c": "83281d15f0222b5e",
+    "storm_cb": "4de2a1d65147588b",
+    "storm_d": "9371c244355d32ed",
+    "storm_db": "f6ff2b0f809eb03a",
+    "storm_e": "e423f183f1eab0c7",
+    "storm_eb": "fc00a4cb5b33799d"
+  },
   "spec": {},
   "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/St_HailMound_A.glb"
+    "glb": "assets/kit/meshes/St_HailMound_A.glb",
+    "texture:storm_a": "assets/kit/textures/St_HailMound_A__storm_a.png",
+    "texture:storm_ab": "assets/kit/textures/St_HailMound_A__storm_ab.png",
+    "texture:storm_b": "assets/kit/textures/St_HailMound_A__storm_b.png",
+    "texture:storm_bb": "assets/kit/textures/St_HailMound_A__storm_bb.png",
+    "texture:storm_c": "assets/kit/textures/St_HailMound_A__storm_c.png",
+    "texture:storm_cb": "assets/kit/textures/St_HailMound_A__storm_cb.png",
+    "texture:storm_d": "assets/kit/textures/St_HailMound_A__storm_d.png",
+    "texture:storm_db": "assets/kit/textures/St_HailMound_A__storm_db.png",
+    "texture:storm_e": "assets/kit/textures/St_HailMound_A__storm_e.png",
+    "texture:storm_eb": "assets/kit/textures/St_HailMound_A__storm_eb.png",
+    "preview:storm_a": "assets/kit/previews/St_HailMound_A__storm_a.png",
+    "preview:storm_ab": "assets/kit/previews/St_HailMound_A__storm_ab.png",
+    "preview:storm_b": "assets/kit/previews/St_HailMound_A__storm_b.png",
+    "preview:storm_bb": "assets/kit/previews/St_HailMound_A__storm_bb.png",
+    "preview:storm_c": "assets/kit/previews/St_HailMound_A__storm_c.png",
+    "preview:storm_cb": "assets/kit/previews/St_HailMound_A__storm_cb.png",
+    "preview:storm_d": "assets/kit/previews/St_HailMound_A__storm_d.png",
+    "preview:storm_db": "assets/kit/previews/St_HailMound_A__storm_db.png",
+    "preview:storm_e": "assets/kit/previews/St_HailMound_A__storm_e.png",
+    "preview:storm_eb": "assets/kit/previews/St_HailMound_A__storm_eb.png"
   },
   "timings": {
     "build": 0.003,
-    "mesh": 0.01,
-    "bake": 0.0,
-    "render": 0.0
+    "mesh": 0.014,
+    "bake": 0.206,
+    "render": 4.217
   },
   "roblox": {
     "model": null,

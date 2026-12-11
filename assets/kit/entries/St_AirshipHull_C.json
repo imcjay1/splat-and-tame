@@ -7,8 +7,8 @@
   "category": "building",
   "example": false,
   "tier": "S",
-  "texture": "shared",
-  "textureReason": "default",
+  "texture": "unique",
+  "textureReason": "area atlas costs over 1.5x the triangles",
   "sharedTris": 2628,
   "tags": [
     "storm",
@@ -53,7 +53,7 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 2628,
+  "tris": 1218,
   "budget": 4000,
   "overBudget": false,
   "voxelCount": 4327,
@@ -70,8 +70,8 @@
     "wood.shade"
   ],
   "atlas": {
-    "width": 1024,
-    "height": 1024,
+    "width": 512,
+    "height": 512,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -79,7 +79,7 @@
       "name": "St_AirshipHull_C",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 2628,
+      "tris": 1218,
       "transparency": 0.0,
       "role": null,
       "size": [
@@ -243,19 +243,50 @@
   ],
   "collisionMode": "kit",
   "collisionLimit": 12,
-  "geometryHash": "950a2546fc8c4d83",
-  "glbHash": "b183e55aa5980912",
-  "textureHash": {},
+  "geometryHash": "7f421d4fc2120f4c",
+  "glbHash": "32aa4894e60cade2",
+  "textureHash": {
+    "storm_a": "813e42cfedc5b716",
+    "storm_ab": "5c98eec22967a543",
+    "storm_b": "c24e29dbc916afce",
+    "storm_bb": "b4a1078d4f7b3a31",
+    "storm_c": "5d2d5e6b41e0e7fb",
+    "storm_cb": "335d34919e8bb6f8",
+    "storm_d": "26ad3d6ef14a8f6e",
+    "storm_db": "d9eab66b96c9814f",
+    "storm_e": "770c1ae217e55c73",
+    "storm_eb": "ba6f32ee905c28f9"
+  },
   "spec": {},
   "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/St_AirshipHull_C.glb"
+    "glb": "assets/kit/meshes/St_AirshipHull_C.glb",
+    "texture:storm_a": "assets/kit/textures/St_AirshipHull_C__storm_a.png",
+    "texture:storm_ab": "assets/kit/textures/St_AirshipHull_C__storm_ab.png",
+    "texture:storm_b": "assets/kit/textures/St_AirshipHull_C__storm_b.png",
+    "texture:storm_bb": "assets/kit/textures/St_AirshipHull_C__storm_bb.png",
+    "texture:storm_c": "assets/kit/textures/St_AirshipHull_C__storm_c.png",
+    "texture:storm_cb": "assets/kit/textures/St_AirshipHull_C__storm_cb.png",
+    "texture:storm_d": "assets/kit/textures/St_AirshipHull_C__storm_d.png",
+    "texture:storm_db": "assets/kit/textures/St_AirshipHull_C__storm_db.png",
+    "texture:storm_e": "assets/kit/textures/St_AirshipHull_C__storm_e.png",
+    "texture:storm_eb": "assets/kit/textures/St_AirshipHull_C__storm_eb.png",
+    "preview:storm_a": "assets/kit/previews/St_AirshipHull_C__storm_a.png",
+    "preview:storm_ab": "assets/kit/previews/St_AirshipHull_C__storm_ab.png",
+    "preview:storm_b": "assets/kit/previews/St_AirshipHull_C__storm_b.png",
+    "preview:storm_bb": "assets/kit/previews/St_AirshipHull_C__storm_bb.png",
+    "preview:storm_c": "assets/kit/previews/St_AirshipHull_C__storm_c.png",
+    "preview:storm_cb": "assets/kit/previews/St_AirshipHull_C__storm_cb.png",
+    "preview:storm_d": "assets/kit/previews/St_AirshipHull_C__storm_d.png",
+    "preview:storm_db": "assets/kit/previews/St_AirshipHull_C__storm_db.png",
+    "preview:storm_e": "assets/kit/previews/St_AirshipHull_C__storm_e.png",
+    "preview:storm_eb": "assets/kit/previews/St_AirshipHull_C__storm_eb.png"
   },
   "timings": {
-    "build": 0.043,
-    "mesh": 0.013,
-    "bake": 0.0,
-    "render": 0.0
+    "build": 0.018,
+    "mesh": 0.012,
+    "bake": 0.384,
+    "render": 2.796
   },
   "roblox": {
     "model": null,

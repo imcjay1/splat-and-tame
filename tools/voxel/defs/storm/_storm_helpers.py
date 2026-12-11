@@ -168,3 +168,103 @@ def cloud_tree2(g, cx, cz, tones, trunk_h, tw, nb, reach, pr, seed=0, tall=1.0):
         for j in range(ln):
             g.set(x + (1 if j > ln // 2 else 0), y0 - j, z, "leaf.light" if j < ln - 1 else "leaf_alt")
     glow_dots(g, g.exposed_side() & g.is_any("leaf", "leaf.light") & (g.Y > 8), 3, seed=2)
+
+
+def storm_ground_tile(g, ctx, kind, bumps=0, seed=0):
+    """Walkable ground tile, T x T voxels (32 = 16 studs, 64 = 32 studs), 9 tall, walkable top at row 8, wrapped
+    patterns. Tops stay at or below the lawn's lightness (creatures are lighter than the ground, never darker):
+    flagstones in grass tones with stone.shade seams, wet rock with water inlays, scorch patches."""
+    T = g.W
+    top = (g.Y >= 5) & (g.Y < 8)
+    surf = g.Y == 7
+    g.box(0, 0, 0, T, 5, T, "soil")
+
+    def nz(scale, s, octaves=2):
+        return noise.value2d(T, T, scale, g.seed + s, octaves=octaves, period=T)[:, None, :]
+
+    if kind == "flags":
+        g.box(0, 5, 0, T, 8, T, "grass")
+        cell = 8
+        row = g.Z // cell
+        col = ((g.X + (row % 2) * (cell // 2)) % T) // cell
+        r = noise.hash3(col, row, np.zeros_like(col), g.seed + seed + 5)
+        g.paint(top & (r < 0.28), "grass.light")
+        g.paint(top & (r >= 0.28) & (r < 0.5), "grass.shade")
+        g.paint(top & (r >= 0.86), "stone.shade")
+        seam = (g.Z % cell == 0) | (((g.X + (row % 2) * (cell // 2)) % cell) == 0)
+        g.paint(top & seam, "rock.light")
+        g.speckle(surf, "stone.shade", 0.02, seed=seed + 2)
+    elif kind == "wet":
+        g.box(0, 5, 0, T, 8, T, "stone.shade")
+        g.paint(top & (nz(7.0, seed + 1) > 0.52), "grass.shade")
+        g.paint(top & (nz(5.0, seed + 2) > 0.7), "rock.light")
+        rng = np.random.default_rng(g.seed + seed + 3)
+        for i in range(max(3, T // 10)):
+            cx, cz = int(rng.integers(5, T - 5)), int(rng.integers(5, T - 5))
+            rx, rz = int(rng.integers(3, 6)), int(rng.integers(2, 5))
+            m = (((g.X - cx) / rx) ** 2 + ((g.Z - cz) / rz) ** 2 < 1.0) & (g.Y == 7)
+            g.paint(m, "water")
+    elif kind == "scorch":
+        g.box(0, 5, 0, T, 8, T, "grass")
+        g.paint(top & (nz(9.0, seed + 1) > 0.5), "scorch.light")
+        g.paint(top & (nz(7.0, seed + 2) > 0.66), "scorch")
+        g.paint(top & (nz(6.0, seed + 3) > 0.8), "rock.light")
+        g.speckle(surf & g.is_any("scorch", "scorch.light"), "accent.dark", 0.02, seed=seed + 4)
+    else:
+        raise ValueError(kind)
+    rng = np.random.default_rng(g.seed + seed + 9)
+    for i in range(bumps):
+        x, z = int(rng.integers(5, T - 7)), int(rng.integers(5, T - 7))
+        w = int(rng.integers(2, 4))
+        g.box(x, 8, z, x + w, 9, z + w, "stone.shade" if kind != "scorch" else "scorch.light")
+
+
+def cloud_floor(g, ctx, kind="flat", seed=0, bumps=0):
+    """Walkable cloud floor tile (T x T voxels, 9 tall, walkable top at row 8). `kind`: flat (all four sides closed),
+    edge (free edge on -Z with a rolled puffy lip), corner_out (free edges -Z and -X, puffy corner) or corner_in (a puff
+    nubbin on the inner corner of a hole). Tops use only light cloud tones (creatures are darker than the floor); the dark
+    grey belly shows underneath. Patterns wrap, so tiles join."""
+    T = g.W
+    top = (g.Y >= 5) & (g.Y < 8)
+    surf = g.Y == 7
+
+    def nz(scale, s):
+        return noise.value2d(T, T, scale, g.seed + s, octaves=2, period=T)[:, None, :]
+
+    free_z = kind in ("edge", "corner_out")
+    free_x = kind == "corner_out"
+    z0 = 7 if free_z else 0
+    x0 = 7 if free_x else 0
+    g.box(x0, 0, z0, T, 3, T, "cloud_grey")
+    g.box(x0, 3, z0, T, 5, T, "cloud_grey.light")
+    g.box(x0, 5, z0, T, 8, T, "cloud")
+    g.paint(top & (nz(7.0, seed + 1) > 0.52), "cloud.light")
+    g.paint(top & (nz(5.0, seed + 2) > 0.74), "ice.light")
+    sw = (g.X * 0.6 + g.Z * 0.8 + nz(9.0, seed + 3) * 18.0) % 12.0
+    g.paint(surf & (sw < 0.9), "cloud.shade")
+    g.speckle(surf, "snow", 0.08, seed=seed + 4)
+    if free_z:
+        for x in range(0, T, 9):
+            puff(g, x + 5, 5, 6, 6, 3, 7, "light", ry_down=5, q=1, cut=2, flat_top=True)
+        g.paint(g.Y < 4, "cloud_grey")
+    if free_x:
+        for z in range(0, T, 9):
+            puff(g, 6, 5, z + 5, 7, 3, 6, "light", ry_down=5, q=1, cut=2, flat_top=True)
+    if kind == "corner_out":
+        puff(g, 7, 5, 7, 8, 3, 8, "light", ry_down=5, q=1, cut=3, flat_top=True)
+    if kind == "corner_in":
+        g.chamfer_box(0, 0, 0, 10, 9, 10, None, 0)
+        for z in range(0, 10, 5):
+            puff(g, 10, 5, z + 3, 3, 3, 4, "light", ry_down=5, q=1, cut=2, flat_top=True)
+        for x in range(10, 20, 5):
+            puff(g, x + 3, 5, 10, 4, 3, 3, "light", ry_down=5, q=1, cut=2, flat_top=True)
+        puff(g, 10, 5, 10, 4, 3, 4, "light", ry_down=5, q=1, cut=2, flat_top=True)
+    for i in range(3 if free_z else 0):
+        x = int(g.rng.integers(10, T - 4)) if hasattr(g, "rng") else 10 + i * 11
+        for j in range(5 + i):
+            g.set(x, 2 - j if 2 - j >= 0 else 0, 4, "cloud_dark")
+    rng = np.random.default_rng(g.seed + seed + 9)
+    for i in range(bumps):
+        x, z = int(rng.integers(10, T - 7)), int(rng.integers(10, T - 7))
+        w = int(rng.integers(3, 6))
+        g.chamfer_box(x, 8, z, x + w, 9, z + w, "cloud.light", corner=1)

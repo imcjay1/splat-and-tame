@@ -19,12 +19,8 @@ PAL = {"crystal": "crystal_a", "storm": "storm_a"}
 
 
 def _defs(setname, names=()):
-    d = os.path.join(os.path.dirname(HERE), setname)
-    out = []
-    for f in sorted(os.listdir(d)):
-        if f.endswith(".py") and not f.startswith("_") and (not names or f[:-3] in names):
-            out.append(f"{setname}/{f[:-3]}")
-    return out
+    """DefRefs of one island group (main's kit.list_defs walks the subfolders now)."""
+    return [r for r in kit.list_defs() if r.group == setname and (not names or str(r) in names)]
 
 
 def contact(setname, names=(), out=None, cols=5, cell=384):
@@ -73,6 +69,8 @@ def scene(setname, placements, size_studs=(64, 40, 64), ground=None, out="scene.
         d, params = index[asset]
         g = build_grid(d, asset, params)
         data = g.data.copy()
+        if asset.startswith('X_CrownFloor'):
+            data = np.repeat(np.repeat(np.repeat(data, 2, 0), 2, 1), 2, 2)
         k = (int(yaw) // 90) % 4
         # rotate about Y: np.rot90 on the (x, z) axes
         data = np.rot90(data, k=k, axes=(0, 2)) if k else data

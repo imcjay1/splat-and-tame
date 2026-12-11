@@ -7,8 +7,8 @@
   "category": "path",
   "example": false,
   "tier": "S",
-  "texture": "shared",
-  "textureReason": "default",
+  "texture": "unique",
+  "textureReason": "area atlas costs over 1.5x the triangles",
   "sharedTris": 204,
   "tags": [
     "path",
@@ -53,7 +53,7 @@
   ],
   "groundY": 1.5,
   "closedSides": [],
-  "tris": 204,
+  "tris": 128,
   "budget": 900,
   "overBudget": false,
   "voxelCount": 3072,
@@ -66,8 +66,8 @@
     "stone.light"
   ],
   "atlas": {
-    "width": 1024,
-    "height": 1024,
+    "width": 256,
+    "height": 256,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -75,7 +75,7 @@
       "name": "St_LightningLane_C",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 154,
+      "tris": 78,
       "transparency": 0.0,
       "role": null,
       "size": [
@@ -137,19 +137,50 @@
   ],
   "collisionMode": "kit",
   "collisionLimit": 12,
-  "geometryHash": "715eb5e25db7400e",
-  "glbHash": "c6ae4e1335e08415",
-  "textureHash": {},
+  "geometryHash": "b510ef15fef3409f",
+  "glbHash": "05d51a79db1674c5",
+  "textureHash": {
+    "storm_a": "b22d50f378851c21",
+    "storm_ab": "b22d50f378851c21",
+    "storm_b": "ca98ba6d51a3a66d",
+    "storm_bb": "ca98ba6d51a3a66d",
+    "storm_c": "e208a0c93f2c1a3d",
+    "storm_cb": "e208a0c93f2c1a3d",
+    "storm_d": "45174077cceae6e7",
+    "storm_db": "45174077cceae6e7",
+    "storm_e": "d7872ce731f5c949",
+    "storm_eb": "d7872ce731f5c949"
+  },
   "spec": {},
   "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/St_LightningLane_C.glb"
+    "glb": "assets/kit/meshes/St_LightningLane_C.glb",
+    "texture:storm_a": "assets/kit/textures/St_LightningLane_C__storm_a.png",
+    "texture:storm_ab": "assets/kit/textures/St_LightningLane_C__storm_ab.png",
+    "texture:storm_b": "assets/kit/textures/St_LightningLane_C__storm_b.png",
+    "texture:storm_bb": "assets/kit/textures/St_LightningLane_C__storm_bb.png",
+    "texture:storm_c": "assets/kit/textures/St_LightningLane_C__storm_c.png",
+    "texture:storm_cb": "assets/kit/textures/St_LightningLane_C__storm_cb.png",
+    "texture:storm_d": "assets/kit/textures/St_LightningLane_C__storm_d.png",
+    "texture:storm_db": "assets/kit/textures/St_LightningLane_C__storm_db.png",
+    "texture:storm_e": "assets/kit/textures/St_LightningLane_C__storm_e.png",
+    "texture:storm_eb": "assets/kit/textures/St_LightningLane_C__storm_eb.png",
+    "preview:storm_a": "assets/kit/previews/St_LightningLane_C__storm_a.png",
+    "preview:storm_ab": "assets/kit/previews/St_LightningLane_C__storm_ab.png",
+    "preview:storm_b": "assets/kit/previews/St_LightningLane_C__storm_b.png",
+    "preview:storm_bb": "assets/kit/previews/St_LightningLane_C__storm_bb.png",
+    "preview:storm_c": "assets/kit/previews/St_LightningLane_C__storm_c.png",
+    "preview:storm_cb": "assets/kit/previews/St_LightningLane_C__storm_cb.png",
+    "preview:storm_d": "assets/kit/previews/St_LightningLane_C__storm_d.png",
+    "preview:storm_db": "assets/kit/previews/St_LightningLane_C__storm_db.png",
+    "preview:storm_e": "assets/kit/previews/St_LightningLane_C__storm_e.png",
+    "preview:storm_eb": "assets/kit/previews/St_LightningLane_C__storm_eb.png"
   },
   "timings": {
     "build": 0.001,
-    "mesh": 0.01,
-    "bake": 0.0,
-    "render": 0.0
+    "mesh": 0.007,
+    "bake": 0.09,
+    "render": 2.263
   },
   "roblox": {
     "model": null,

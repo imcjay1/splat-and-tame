@@ -7,8 +7,8 @@
   "category": "building",
   "example": false,
   "tier": "S",
-  "texture": "shared",
-  "textureReason": "default",
+  "texture": "unique",
+  "textureReason": "area atlas costs over 1.5x the triangles",
   "sharedTris": 1750,
   "tags": [
     "building",
@@ -54,7 +54,7 @@
   ],
   "groundY": 4.0,
   "closedSides": [],
-  "tris": 1750,
+  "tris": 416,
   "budget": 3500,
   "overBudget": false,
   "voxelCount": 5668,
@@ -72,8 +72,8 @@
     "wood.shade"
   ],
   "atlas": {
-    "width": 1024,
-    "height": 1024,
+    "width": 512,
+    "height": 512,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -81,7 +81,7 @@
       "name": "St_Dock_C",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 1740,
+      "tris": 406,
       "transparency": 0.0,
       "role": null,
       "size": [
@@ -143,19 +143,50 @@
   ],
   "collisionMode": "kit",
   "collisionLimit": 12,
-  "geometryHash": "e77d511a6eeb2b0f",
-  "glbHash": "dfd3d43ae1cb6e14",
-  "textureHash": {},
+  "geometryHash": "f65063d59bda0b96",
+  "glbHash": "6e722a8ecc5e8d03",
+  "textureHash": {
+    "storm_a": "f2ce67c6b14ccb66",
+    "storm_ab": "f7e85d76c2d0d2b1",
+    "storm_b": "60fda8f8032f4281",
+    "storm_bb": "95914d8a6021c4e0",
+    "storm_c": "861965c85d042374",
+    "storm_cb": "f2e9b22d34c6cb42",
+    "storm_d": "a6954b3f5146ca44",
+    "storm_db": "e210f113cf3cc960",
+    "storm_e": "536ae37e26a559eb",
+    "storm_eb": "327c1e494e65590a"
+  },
   "spec": {},
   "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/St_Dock_C.glb"
+    "glb": "assets/kit/meshes/St_Dock_C.glb",
+    "texture:storm_a": "assets/kit/textures/St_Dock_C__storm_a.png",
+    "texture:storm_ab": "assets/kit/textures/St_Dock_C__storm_ab.png",
+    "texture:storm_b": "assets/kit/textures/St_Dock_C__storm_b.png",
+    "texture:storm_bb": "assets/kit/textures/St_Dock_C__storm_bb.png",
+    "texture:storm_c": "assets/kit/textures/St_Dock_C__storm_c.png",
+    "texture:storm_cb": "assets/kit/textures/St_Dock_C__storm_cb.png",
+    "texture:storm_d": "assets/kit/textures/St_Dock_C__storm_d.png",
+    "texture:storm_db": "assets/kit/textures/St_Dock_C__storm_db.png",
+    "texture:storm_e": "assets/kit/textures/St_Dock_C__storm_e.png",
+    "texture:storm_eb": "assets/kit/textures/St_Dock_C__storm_eb.png",
+    "preview:storm_a": "assets/kit/previews/St_Dock_C__storm_a.png",
+    "preview:storm_ab": "assets/kit/previews/St_Dock_C__storm_ab.png",
+    "preview:storm_b": "assets/kit/previews/St_Dock_C__storm_b.png",
+    "preview:storm_bb": "assets/kit/previews/St_Dock_C__storm_bb.png",
+    "preview:storm_c": "assets/kit/previews/St_Dock_C__storm_c.png",
+    "preview:storm_cb": "assets/kit/previews/St_Dock_C__storm_cb.png",
+    "preview:storm_d": "assets/kit/previews/St_Dock_C__storm_d.png",
+    "preview:storm_db": "assets/kit/previews/St_Dock_C__storm_db.png",
+    "preview:storm_e": "assets/kit/previews/St_Dock_C__storm_e.png",
+    "preview:storm_eb": "assets/kit/previews/St_Dock_C__storm_eb.png"
   },
   "timings": {
     "build": 0.003,
-    "mesh": 0.033,
-    "bake": 0.0,
-    "render": 0.0
+    "mesh": 0.045,
+    "bake": 0.442,
+    "render": 3.511
   },
   "roblox": {
     "model": null,
