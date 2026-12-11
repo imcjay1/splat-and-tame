@@ -231,6 +231,15 @@ def build(name, write=True, verbose=True):
                                   "lattice, atlases at most 1024 px, every piece under 10,000 tris",
     }
     if write:
+        # drop files of pieces this landmark no longer has (a renamed or merged piece would otherwise linger)
+        keep = {p["name"] for p in pieces} | {far["name"]}
+        for sub, pat in (("entries", ".json"), ("meshes", ".glb"), ("textures", "__")):
+            d = os.path.join(KIT, sub)
+            for fn in os.listdir(d):
+                if fn.startswith(name + "_"):
+                    stem = fn.split("__")[0] if pat == "__" else fn[: -len(pat)]
+                    if stem not in keep:
+                        os.remove(os.path.join(d, fn))
         os.makedirs(os.path.join(KIT, "assemblies"), exist_ok=True)
         with open(os.path.join(KIT, "assemblies", f"{name}.json"), "w") as f:
             json.dump(assembly, f, indent=2)

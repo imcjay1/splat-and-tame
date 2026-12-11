@@ -11,33 +11,33 @@
   "palettes": [
     "storm"
   ],
-  "voxelSize": 8.0,
+  "voxelSize": 10.0,
   "voxels": [
-    16,
-    30,
-    10
+    13,
+    24,
+    9
   ],
   "footprintStuds": [
-    128.0,
+    130.0,
     240.0,
-    80.0
+    90.0
   ],
   "meshSizeStuds": [
-    128.0,
+    130.0,
     240.0,
-    80.0
+    90.0
   ],
   "pivotOffset": [
-    2.0,
+    1.0,
     -116.0,
-    -14.0
+    -15.0
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 1060,
+  "tris": 632,
   "budget": 10000,
   "overBudget": false,
-  "voxelCount": 1201,
+  "voxelCount": 628,
   "atlas": {
     "width": 128,
     "height": 128,
@@ -48,24 +48,24 @@
       "name": "L_ThunderAnvil_Far",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 1060,
+      "tris": 632,
       "size": [
-        128.0,
+        130.0,
         240.0,
-        80.0
+        90.0
       ],
       "centre": [
-        -2.0,
+        -1.0,
         116.0,
-        14.0
+        15.0
       ],
       "transparency": 0.0,
       "colour": null
     }
   ],
-  "geometryHash": "9382490db7cdfa95",
+  "geometryHash": "dbc358dc7c026fad",
   "textureHash": {
-    "storm": "b7319f6f5e898119"
+    "storm": "1f024713010c0b7a"
   },
   "files": {
     "glb": "assets/kit/meshes/L_ThunderAnvil_Far.glb",

@@ -34,10 +34,10 @@
     ]
   },
   "budget": {
-    "lod0Tris": 22644,
+    "lod0Tris": 22580,
     "lod0TrisMax": 30000,
     "lod0Meshes": 7,
-    "farTris": 1172,
+    "farTris": 552,
     "meshesIncludingFar": 8,
     "meshesMax": 8,
     "neonParts": 2,
@@ -232,7 +232,7 @@
       "kit": "L_GlassCrown_Arch",
       "piece": "Arch",
       "voxel": 0.5,
-      "tris": 1216,
+      "tris": 1152,
       "atlas": {
         "width": 512,
         "height": 256,
@@ -241,7 +241,7 @@
       "offset": [
         0.0,
         11.5,
-        24.0
+        22.5
       ],
       "size": [
         32.0,
@@ -253,11 +253,11 @@
           "name": "L_GlassCrown_Arch",
           "material": "SmoothPlastic",
           "textured": true,
-          "tris": 1200,
+          "tris": 1140,
           "offset": [
             0.0,
             11.5,
-            24.0
+            22.5
           ],
           "size": [
             32.0,
@@ -270,11 +270,11 @@
           "name": "L_GlassCrown_Arch_Glow",
           "material": "Neon",
           "textured": false,
-          "tris": 16,
+          "tris": 12,
           "offset": [
             0.0,
             8.75,
-            27.5
+            26.0
           ],
           "size": [
             24.0,
@@ -291,17 +291,17 @@
   ],
   "far": {
     "kit": "L_GlassCrown_Far",
-    "tris": 1172,
-    "block": 6.0,
+    "tris": 552,
+    "block": 8.0,
     "offset": [
       0.0,
       102.0,
       0.0
     ],
     "size": [
-      72.0,
-      204.0,
-      72.0
+      80.0,
+      200.0,
+      80.0
     ],
     "glb": "assets/kit/meshes/L_GlassCrown_Far.glb"
   },
@@ -411,7 +411,7 @@
   ],
   "build": {
     "cavityCellsFilled": 0,
-    "seconds": 14.2
+    "seconds": 30.3
   },
   "validation": "pass: every visible voxel face meshed exactly once, every vertex on its tier's lattice, atlases at most 1024 px, every piece under 10,000 tris"
 }

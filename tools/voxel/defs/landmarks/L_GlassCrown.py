@@ -174,14 +174,14 @@ def build(ctx):
     g.paint(flr & (((g.X // 4) + (g.Z // 4)) % 2 == 0), "path.shade")
 
     return {"mass": g, "detail": [build_detail(ctx)], "collision": COLLISION, "walkable": WALKABLE,
-            "preview": PREVIEW, "far": {"block": 6, "threshold": 0.28, "min_y": 0}}
+            "preview": PREVIEW, "far": {"block": 8, "threshold": 0.3, "min_y": 0}}
 
 
 def build_detail(ctx):
     """0.5-stud dressing at the south arch: frosted steps, ice lanterns on posts, a sign plate, icicles."""
     d = LGrid((-16, -1, 16), (16, 30, 40), 0.5, seed=ctx.seed + 100)
     d.piece("Arch")
-    face = BAND_R1 + 1.5
+    face = (BAND_R1 + 1.5) * math.cos(math.pi / 8) + 0.5   # flush with the rim face (octagon apothem)
     # sign plate hanging under the circlet's south face
     box(d, (-5, BAND_Y0 - 7, face - 0.5), (5, BAND_Y0 - 3.5, face + 0.5), "snow")
     box(d, (-5.5, BAND_Y0 - 7.5, face - 0.5), (5.5, BAND_Y0 - 7, face + 0.5), "accent")

@@ -31,14 +31,14 @@
   "pivotOffset": [
     -0.0,
     -11.0,
-    -29.0
+    -27.5
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 1408,
+  "tris": 1708,
   "budget": 10000,
   "overBudget": false,
-  "voxelCount": 3148,
+  "voxelCount": 3248,
   "atlas": {
     "width": 512,
     "height": 512,
@@ -49,7 +49,7 @@
       "name": "L_SugarloafSpire_Arch",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 1388,
+      "tris": 1686,
       "size": [
         35.0,
         24.0,
@@ -58,7 +58,7 @@
       "centre": [
         0.0,
         11.0,
-        29.0
+        27.5
       ],
       "transparency": 0.0,
       "colour": null
@@ -67,7 +67,7 @@
       "name": "L_SugarloafSpire_Arch_Glow",
       "material": "Neon",
       "textured": false,
-      "tris": 20,
+      "tris": 22,
       "size": [
         24.5,
         2.5,
@@ -76,7 +76,7 @@
       "centre": [
         -0.25,
         10.75,
-        27.75
+        26.25
       ],
       "transparency": 0.0,
       "colour": {
@@ -84,9 +84,9 @@
       }
     }
   ],
-  "geometryHash": "c5f42cb300e7e880",
+  "geometryHash": "0c6148a9ba6eb491",
   "textureHash": {
-    "candy": "289e5fc4344760d6"
+    "candy": "36d1df8ac77a3e2b"
   },
   "files": {
     "glb": "assets/kit/meshes/L_SugarloafSpire_Arch.glb",

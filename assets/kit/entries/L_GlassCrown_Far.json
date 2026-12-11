@@ -11,21 +11,21 @@
   "palettes": [
     "crystal"
   ],
-  "voxelSize": 6.0,
+  "voxelSize": 8.0,
   "voxels": [
-    12,
-    34,
-    12
+    10,
+    25,
+    10
   ],
   "footprintStuds": [
-    72.0,
-    204.0,
-    72.0
+    80.0,
+    200.0,
+    80.0
   ],
   "meshSizeStuds": [
-    72.0,
-    204.0,
-    72.0
+    80.0,
+    200.0,
+    80.0
   ],
   "pivotOffset": [
     -0.0,
@@ -34,12 +34,12 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 1172,
+  "tris": 552,
   "budget": 10000,
   "overBudget": false,
-  "voxelCount": 736,
+  "voxelCount": 284,
   "atlas": {
-    "width": 256,
+    "width": 128,
     "height": 128,
     "texelsPerVoxel": 2
   },
@@ -48,11 +48,11 @@
       "name": "L_GlassCrown_Far",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 1172,
+      "tris": 552,
       "size": [
-        72.0,
-        204.0,
-        72.0
+        80.0,
+        200.0,
+        80.0
       ],
       "centre": [
         0.0,
@@ -63,9 +63,9 @@
       "colour": null
     }
   ],
-  "geometryHash": "8216f30430e59f64",
+  "geometryHash": "17a271da17f502ab",
   "textureHash": {
-    "crystal": "4c53acab6f964da7"
+    "crystal": "391cefa428a1ac83"
   },
   "files": {
     "glb": "assets/kit/meshes/L_GlassCrown_Far.glb",

@@ -149,7 +149,7 @@ def build(ctx):
     g.paint(inner, "rock.shade")
 
     return {"mass": g, "detail": [build_detail(ctx)], "collision": COLLISION, "walkable": WALKABLE,
-            "preview": PREVIEW, "far": {"block": 8, "threshold": 0.3, "min_y": 0}}
+            "preview": PREVIEW, "far": {"block": 10, "threshold": 0.3, "min_y": 0}}
 
 
 def _bolt(g, path, w):

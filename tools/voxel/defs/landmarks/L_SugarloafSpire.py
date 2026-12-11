@@ -168,7 +168,7 @@ def build_detail(ctx):
     """0.5-stud dressing at the south arch (the plaza side): gumdrop trim, lollipops, jelly lamps, sign plate."""
     d = LGrid((-20, -1, 18), (20, 26, 40), 0.5, seed=ctx.seed + 100)
     d.piece("Arch")
-    face = DRUM_R
+    face = DRUM_R * math.cos(math.pi / 8) + 0.5   # the octagon apothem: flush with the wafer face
     # gumdrops round the arch opening (half sunk into the wafer)
     cols = ["leaf", "accent", "leaf_alt", "flower_b"]
     pts = [(-ARCH_W / 2 - 1.5, y) for y in range(2, int(ARCH_H), 4)] + [(ARCH_W / 2 + 1.5, y) for y in range(2, int(ARCH_H), 4)]
