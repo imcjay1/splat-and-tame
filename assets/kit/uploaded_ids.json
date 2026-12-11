@@ -1,7 +1,362 @@
 {
   "note": "Roblox ids for kit pieces. Written only by the upload agent through tools/voxel/upload.py (record, record-batch, rbxm-batch). geometryHash/textureHash say which build an id belongs to; the manifest drops ids whose art has changed.",
-  "pieces": {},
-  "images": {},
+  "pieces": {
+    "G_Sign_Stage_A": {
+      "modelId": "73284718424028",
+      "geometryHash": "1b5ed6701da4fe4a",
+      "glbHash": "a99cea50feecfc07",
+      "tris": 128,
+      "operation": "e5e4ec07-83aa-40bc-a7d7-a91e003e81a3",
+      "uploadedAt": "2026-12-11T22:09:06Z",
+      "file": "assets/kit/meshes/G_Sign_Stage_A.glb",
+      "parts": [
+        {
+          "name": "G_Sign_Stage_A",
+          "meshId": "137002507568706",
+          "textureId": "101160737868537"
+        }
+      ],
+      "textures": {
+        "meadow": {
+          "imageId": "101160737868537",
+          "textureHash": "857d3ea7747f0ecb",
+          "source": "model-import",
+          "uploadedAt": "2026-12-11T22:09:06Z"
+        },
+        "hub": {
+          "imageId": "116616038897416",
+          "textureHash": "902c559428aefdba",
+          "operation": "pack:proof_001",
+          "uploadedAt": "2026-12-11T22:09:07Z",
+          "file": "assets/kit/textures/G_Sign_Stage_A__hub.png"
+        }
+      }
+    },
+    "H_Fountain_A": {
+      "modelId": "73284718424028",
+      "geometryHash": "ebad74e86be136a4",
+      "glbHash": "07c6e6ff312c8fd3",
+      "tris": 1686,
+      "operation": "e5e4ec07-83aa-40bc-a7d7-a91e003e81a3",
+      "uploadedAt": "2026-12-11T22:09:05Z",
+      "file": "assets/kit/meshes/H_Fountain_A.glb",
+      "parts": [
+        {
+          "name": "H_Fountain_A",
+          "meshId": "135867731700079",
+          "textureId": "71261175116404"
+        },
+        {
+          "name": "H_Fountain_A_Water",
+          "meshId": "95650835230373",
+          "textureId": null
+        },
+        {
+          "name": "H_Fountain_A_Glow",
+          "meshId": "124669777379666",
+          "textureId": null
+        }
+      ],
+      "textures": {
+        "meadow": {
+          "imageId": "71261175116404",
+          "textureHash": "eba677278062d412",
+          "source": "model-import",
+          "uploadedAt": "2026-12-11T22:09:05Z"
+        },
+        "hub": {
+          "imageId": "109035083762813",
+          "textureHash": "cc41342f5fb33c31",
+          "operation": "pack:proof_001",
+          "uploadedAt": "2026-12-11T22:09:07Z",
+          "file": "assets/kit/textures/H_Fountain_A__hub.png"
+        }
+      }
+    },
+    "H_Leaderboard_A": {
+      "modelId": "73284718424028",
+      "geometryHash": "2fd51f41aaccb9ea",
+      "glbHash": "d7c8177af18edc65",
+      "tris": 358,
+      "operation": "e5e4ec07-83aa-40bc-a7d7-a91e003e81a3",
+      "uploadedAt": "2026-12-11T22:09:05Z",
+      "file": "assets/kit/meshes/H_Leaderboard_A.glb",
+      "parts": [
+        {
+          "name": "H_Leaderboard_A",
+          "meshId": "111685209443181",
+          "textureId": "95621711827975"
+        },
+        {
+          "name": "H_Leaderboard_A_Glow",
+          "meshId": "99792597334304",
+          "textureId": null
+        }
+      ],
+      "textures": {
+        "meadow": {
+          "imageId": "95621711827975",
+          "textureHash": "49d1c1e3700fc5f2",
+          "source": "model-import",
+          "uploadedAt": "2026-12-11T22:09:06Z"
+        },
+        "hub": {
+          "imageId": "125675605097117",
+          "textureHash": "f1f690da9953ac0b",
+          "operation": "pack:proof_001",
+          "uploadedAt": "2026-12-11T22:09:07Z",
+          "file": "assets/kit/textures/H_Leaderboard_A__hub.png"
+        }
+      }
+    },
+    "H_PlazaTile_A": {
+      "modelId": "73284718424028",
+      "geometryHash": "61f60115d43a6dc8",
+      "glbHash": "d042aef62b8d97c0",
+      "tris": 120,
+      "operation": "e5e4ec07-83aa-40bc-a7d7-a91e003e81a3",
+      "uploadedAt": "2026-12-11T22:09:06Z",
+      "file": "assets/kit/meshes/H_PlazaTile_A.glb",
+      "parts": [
+        {
+          "name": "H_PlazaTile_A",
+          "meshId": "73888351775612",
+          "textureId": "112009066259965"
+        }
+      ],
+      "textures": {
+        "meadow": {
+          "imageId": "112009066259965",
+          "textureHash": "190c322f2166e531",
+          "source": "model-import",
+          "uploadedAt": "2026-12-11T22:09:06Z"
+        },
+        "hub": {
+          "imageId": "82543136939037",
+          "textureHash": "c8acf05f84e7d18c",
+          "operation": "pack:proof_001",
+          "uploadedAt": "2026-12-11T22:09:07Z",
+          "file": "assets/kit/textures/H_PlazaTile_A__hub.png"
+        }
+      }
+    },
+    "H_Portal_Meadow": {
+      "modelId": "73284718424028",
+      "geometryHash": "a0d713457a808b67",
+      "glbHash": "da6894ede130bda3",
+      "tris": 1132,
+      "operation": "e5e4ec07-83aa-40bc-a7d7-a91e003e81a3",
+      "uploadedAt": "2026-12-11T22:09:05Z",
+      "file": "assets/kit/meshes/H_Portal_Meadow.glb",
+      "parts": [
+        {
+          "name": "H_Portal_Meadow",
+          "meshId": "99491160645888",
+          "textureId": "81319228708445"
+        },
+        {
+          "name": "H_Portal_Meadow_Water",
+          "meshId": "120890648816561",
+          "textureId": null
+        },
+        {
+          "name": "H_Portal_Meadow_Glow",
+          "meshId": "95057936563453",
+          "textureId": null
+        }
+      ],
+      "textures": {
+        "meadow": {
+          "imageId": "81319228708445",
+          "textureHash": "63290c6b8c065c09",
+          "source": "model-import",
+          "uploadedAt": "2026-12-11T22:09:05Z"
+        },
+        "hub": {
+          "imageId": "129030895032158",
+          "textureHash": "adcd13ff2bb6794d",
+          "operation": "pack:proof_001",
+          "uploadedAt": "2026-12-11T22:09:06Z",
+          "file": "assets/kit/textures/H_Portal_Meadow__hub.png"
+        }
+      }
+    },
+    "N_Tree_Puff_S_A": {
+      "modelId": "73284718424028",
+      "geometryHash": "04d6a0135188557f",
+      "glbHash": "166c830ec0026982",
+      "tris": 336,
+      "operation": "e5e4ec07-83aa-40bc-a7d7-a91e003e81a3",
+      "uploadedAt": "2026-12-11T22:09:06Z",
+      "file": "assets/kit/meshes/N_Tree_Puff_S_A.glb",
+      "parts": [
+        {
+          "name": "N_Tree_Puff_S_A",
+          "meshId": "110338142714017",
+          "textureId": "77014466279145"
+        }
+      ],
+      "textures": {
+        "meadow": {
+          "imageId": "77014466279145",
+          "textureHash": "99cc008d6a738676",
+          "source": "model-import",
+          "uploadedAt": "2026-12-11T22:09:06Z"
+        },
+        "hub": {
+          "imageId": "103295577041988",
+          "textureHash": "9f8f4dce2b560e56",
+          "operation": "pack:proof_001",
+          "uploadedAt": "2026-12-11T22:09:07Z",
+          "file": "assets/kit/textures/N_Tree_Puff_S_A__hub.png"
+        }
+      }
+    },
+    "O_EggAltar_A": {
+      "modelId": "73284718424028",
+      "geometryHash": "b0b30aec24e7b78d",
+      "glbHash": "588606b75cc761ef",
+      "tris": 472,
+      "operation": "e5e4ec07-83aa-40bc-a7d7-a91e003e81a3",
+      "uploadedAt": "2026-12-11T22:09:05Z",
+      "file": "assets/kit/meshes/O_EggAltar_A.glb",
+      "parts": [
+        {
+          "name": "O_EggAltar_A",
+          "meshId": "107332693694688",
+          "textureId": "91629306890944"
+        },
+        {
+          "name": "O_EggAltar_A_Glow",
+          "meshId": "85873007126556",
+          "textureId": null
+        }
+      ],
+      "textures": {
+        "meadow": {
+          "imageId": "91629306890944",
+          "textureHash": "5b2f31696a5221be",
+          "source": "model-import",
+          "uploadedAt": "2026-12-11T22:09:05Z"
+        },
+        "hub": {
+          "imageId": "118274629543336",
+          "textureHash": "8008759364614514",
+          "operation": "pack:proof_001",
+          "uploadedAt": "2026-12-11T22:09:07Z",
+          "file": "assets/kit/textures/O_EggAltar_A__hub.png"
+        }
+      }
+    },
+    "P_GiftChest_A": {
+      "modelId": "73284718424028",
+      "geometryHash": "57cb65aaad633e46",
+      "glbHash": "03130bf1ffbe7170",
+      "tris": 218,
+      "operation": "e5e4ec07-83aa-40bc-a7d7-a91e003e81a3",
+      "uploadedAt": "2026-12-11T22:09:06Z",
+      "file": "assets/kit/meshes/P_GiftChest_A.glb",
+      "parts": [
+        {
+          "name": "P_GiftChest_A",
+          "meshId": "81580565457547",
+          "textureId": "120936406508465"
+        },
+        {
+          "name": "P_GiftChest_A_Glow",
+          "meshId": "107994148455555",
+          "textureId": null
+        }
+      ],
+      "textures": {
+        "meadow": {
+          "imageId": "120936406508465",
+          "textureHash": "59455fb396e29517",
+          "source": "model-import",
+          "uploadedAt": "2026-12-11T22:09:06Z"
+        },
+        "hub": {
+          "imageId": "96264846123461",
+          "textureHash": "03ae507f43bc143e",
+          "operation": "pack:proof_001",
+          "uploadedAt": "2026-12-11T22:09:07Z",
+          "file": "assets/kit/textures/P_GiftChest_A__hub.png"
+        }
+      }
+    },
+    "P_SpawnPad_A": {
+      "modelId": "73284718424028",
+      "geometryHash": "14f778c3d569f83e",
+      "glbHash": "08e07464a2b2aa54",
+      "tris": 384,
+      "operation": "e5e4ec07-83aa-40bc-a7d7-a91e003e81a3",
+      "uploadedAt": "2026-12-11T22:09:06Z",
+      "file": "assets/kit/meshes/P_SpawnPad_A.glb",
+      "parts": [
+        {
+          "name": "P_SpawnPad_A",
+          "meshId": "129832771264156",
+          "textureId": "115520415903371"
+        }
+      ],
+      "textures": {
+        "meadow": {
+          "imageId": "115520415903371",
+          "textureHash": "57bd41127de4e684",
+          "source": "model-import",
+          "uploadedAt": "2026-12-11T22:09:06Z"
+        },
+        "hub": {
+          "imageId": "98181605892952",
+          "textureHash": "9d4c96a9874911a9",
+          "operation": "pack:proof_001",
+          "uploadedAt": "2026-12-11T22:09:07Z",
+          "file": "assets/kit/textures/P_SpawnPad_A__hub.png"
+        }
+      }
+    },
+    "T_Bridge_Rope_32_A": {
+      "modelId": "73284718424028",
+      "geometryHash": "d16a4b6049796234",
+      "glbHash": "221d27177078a79d",
+      "tris": 896,
+      "operation": "e5e4ec07-83aa-40bc-a7d7-a91e003e81a3",
+      "uploadedAt": "2026-12-11T22:09:05Z",
+      "file": "assets/kit/meshes/T_Bridge_Rope_32_A.glb",
+      "parts": [
+        {
+          "name": "T_Bridge_Rope_32_A",
+          "meshId": "109443141711484",
+          "textureId": "110126368007233"
+        }
+      ],
+      "textures": {
+        "meadow": {
+          "imageId": "110126368007233",
+          "textureHash": "5424a2f58e4801ea",
+          "source": "model-import",
+          "uploadedAt": "2026-12-11T22:09:05Z"
+        },
+        "hub": {
+          "imageId": "79510275112178",
+          "textureHash": "15594102803a8103",
+          "operation": "pack:proof_001",
+          "uploadedAt": "2026-12-11T22:09:07Z",
+          "file": "assets/kit/textures/T_Bridge_Rope_32_A__hub.png"
+        }
+      }
+    }
+  },
+  "images": {
+    "hub": {
+      "imageId": "102501398544694",
+      "atlasHash": "f46e6471c22343a8",
+      "slots": 165,
+      "operation": "pack:proof_001",
+      "uploadedAt": "2026-12-11T22:09:06Z",
+      "file": "assets/kit/textures/atlas__hub.png"
+    }
+  },
   "legacy": {
     "note": "Proof batch v1 (11 Dec 2026), retired: the defs were renamed to world_spec KitIds. Kept for reference; not in the manifest.",
     "Tree": {

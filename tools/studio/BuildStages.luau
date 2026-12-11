@@ -683,14 +683,29 @@ function BuildStages.buildStage(stageId: string, layoutOverride: any?): (Model, 
 		end
 	end
 
-	-- stands: functional entries adopt the role "stand" piece at the same spot, else spawn their kit (or slot's)
+	-- stands: functional entries adopt the role "stand" piece at the same spot, else spawn their kit (or slot's).
+	-- UpgradeId: the entry's upgradeId, else the art's (O_UpgradeStand_<n> shows Config.Upgrades standOrder n),
+	-- else the slot's (slot n = standOrder n). A role "stand" piece with no entry takes the next free slot.
+	local function upgradeFor(slot: number, kitId: string?): string?
+		local n = kitId and tonumber(string.match(kitId, "^O_UpgradeStand_(%d)"))
+		return S().upgrades[n or slot]
+	end
+	local used: { [Instance]: boolean } = {}
+	local nextSlot = 1
 	for i, st in f.stands or {} do
 		local r = rolePiece(placed, "stand", st.p)
-		local m = if r then r.model else spawnPiece(st.kit or string.format(DEFAULT_KIT.stand, math.clamp(st.slot or i, 1, 4)), pal, cfAt(st.p, st.yaw), stands, { 8, 12, 6 }, "func")
-		tag(m, "UpgradeStand", { UpgradeId = st.upgradeId, Slot = st.slot or i })
+		local slot = st.slot or i
+		local kitId = if r then r.pc.kit else (st.kit or string.format(DEFAULT_KIT.stand, math.clamp(slot, 1, 4)))
+		local m = if r then r.model else spawnPiece(kitId, pal, cfAt(st.p, st.yaw), stands, { 8, 12, 6 }, "func")
+		tag(m, "UpgradeStand", { UpgradeId = st.upgradeId or upgradeFor(slot, kitId), Slot = slot, Kit = kitId })
+		used[m] = true
+		nextSlot = math.max(nextSlot, slot + 1)
 	end
 	for _, r in placed.stand or {} do
-		CollectionService:AddTag(r.model, "UpgradeStand")
+		if not used[r.model] then
+			tag(r.model, "UpgradeStand", { UpgradeId = upgradeFor(nextSlot, r.pc.kit), Slot = nextSlot, Kit = r.pc.kit })
+			nextSlot += 1
+		end
 	end
 
 	-- pads: functional Part on the pad top; art is the role piece at that spot, else the default kit piece
