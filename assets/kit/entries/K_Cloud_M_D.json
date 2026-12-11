@@ -26,22 +26,22 @@
   ],
   "meshSizeStuds": [
     22.0,
-    8.0,
-    12.0
+    4.5,
+    8.0
   ],
   "pivotOffset": [
     -0.0,
-    -4.0,
-    -1.0
+    -2.25,
+    -0.0
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 1620,
+  "tris": 738,
   "budget": 1500,
-  "overBudget": true,
-  "voxelCount": 7195,
+  "overBudget": false,
+  "voxelCount": 1763,
   "atlas": {
-    "width": 512,
+    "width": 256,
     "height": 256,
     "texelsPerVoxel": 4
   },
@@ -50,25 +50,25 @@
       "name": "K_Cloud_M_D",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 1620,
+      "tris": 738,
       "size": [
         22.0,
-        8.0,
-        12.0
+        4.5,
+        8.0
       ],
       "centre": [
         0.0,
-        4.0,
-        1.0
+        2.25,
+        0.0
       ],
       "transparency": 0.0,
       "colour": null
     }
   ],
-  "geometryHash": "59a0533fa40730f8",
+  "geometryHash": "ee8474fd0a1049f2",
   "textureHash": {
-    "meadow": "0fe68c2099d15769",
-    "storm": "912c8bf8980dc6db"
+    "meadow": "c8a43054d930859f",
+    "storm": "f340d69b6b14d866"
   },
   "files": {
     "glb": "assets/kit/meshes/K_Cloud_M_D.glb",
@@ -79,9 +79,9 @@
   },
   "timings": {
     "build": 0.002,
-    "mesh": 0.004,
-    "bake": 0.187,
-    "render": 1.587
+    "mesh": 0.012,
+    "bake": 0.138,
+    "render": 1.054
   },
   "roblox": {
     "model": null,

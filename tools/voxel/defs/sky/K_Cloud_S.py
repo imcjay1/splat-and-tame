@@ -12,5 +12,5 @@ META = {
 
 
 def build(g, ctx):
-    n = {"A": 3, "B": 3, "C": 2, "D": 3, "E": 3, "F": 2}[ctx.params["variant"]]
+    n = {"A": 2, "B": 3, "C": 2, "D": 3, "E": 3, "F": 2}[ctx.params["variant"]]
     build_cloud(g, ctx, n, False)

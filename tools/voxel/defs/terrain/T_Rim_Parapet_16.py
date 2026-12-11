@@ -35,5 +35,3 @@ def build(g, ctx):
         g.speckle(g.solid & (g.Y < 5), "rock.shade", 0.15, seed=3)
         g.speckle(g.is_("rock") & (g.Y == 4), "grass.shade", 0.4, seed=4)
         grass_flecks(g, period=W, seed=5)
-    # chip the top corners one step so the cap reads as hewn, not extruded
-    g.box(0, g.H - 1, 0, 1, g.H, 1, None)

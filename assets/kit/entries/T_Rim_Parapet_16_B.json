@@ -39,10 +39,10 @@
     "+x",
     "-x"
   ],
-  "tris": 70,
+  "tris": 60,
   "budget": 300,
   "overBudget": false,
-  "voxelCount": 591,
+  "voxelCount": 592,
   "atlas": {
     "width": 256,
     "height": 256,
@@ -53,7 +53,7 @@
       "name": "T_Rim_Parapet_16_B",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 70,
+      "tris": 60,
       "size": [
         16.0,
         3.0,
@@ -68,10 +68,10 @@
       "colour": null
     }
   ],
-  "geometryHash": "2be8b4080326aaf6",
+  "geometryHash": "7f805a2af69e6ff6",
   "textureHash": {
-    "meadow": "2f59bcc83350977a",
-    "storm": "b77cbd0854c7d31a"
+    "meadow": "754bda3b99ee2414",
+    "storm": "9be74d04d4b348c4"
   },
   "files": {
     "glb": "assets/kit/meshes/T_Rim_Parapet_16_B.glb",
@@ -83,8 +83,8 @@
   "timings": {
     "build": 0.001,
     "mesh": 0.001,
-    "bake": 0.051,
-    "render": 0.863
+    "bake": 0.022,
+    "render": 0.346
   },
   "roblox": {
     "model": null,
