@@ -8,7 +8,7 @@ from voxkit import noise
 from _helpers_decor import *
 
 META = {"name": "D_StatueCreature", "category": "prop", "tags": ["decor", "statue", "solid"], "island": "any",
-        "islands": ["meadow", "candy", "crystal", "storm"], "size": (14, 26, 14),
+        "islands": ["meadow_a", "candy_a", "crystal_a", "storm_a", "hub"], "size": (14, 26, 14),
         "variants": {"A": {}, "B": {}, "C": {}}}
 
 
@@ -39,18 +39,23 @@ def build(g, ctx):
         for dx in (-5, 4):
             g.box(c + dx, 9, c - 2, c + dx + 1, 13, c + 2, "stone.light")  # folded wings
     else:
-        g.ellipsoid(c, 10, c, 5.4, 4, 4.6, "stone")
-        g.ellipsoid(c - 3, 15, c - 2, 2.2, 2.2, 2.2, "stone"); g.ellipsoid(c + 3, 15, c - 2, 2.2, 2.2, 2.2, "stone")
-        g.box(c - 4, 15, c - 4, c - 2, 17, c - 3, "ink"); g.box(c + 2, 15, c - 4, c + 4, 17, c - 3, "ink")
-        g.box(c - 3, 15, c - 4, c - 2, 16, c - 3, "gold"); g.box(c + 2, 15, c - 4, c + 3, 16, c - 3, "gold")
-        g.box(c - 2, 9, c - 5, c + 2, 10, c - 4, "ink")             # smile
-        g.set(c - 3, 10, c - 4, "ink"); g.set(c + 2, 10, c - 4, "ink")
-        g.box(c - 6, 5, c - 5, c - 3, 7, c - 1, "stone"); g.box(c + 3, 5, c - 5, c + 6, 7, c - 1, "stone")
-        g.box(c - 6, 5, c + 1, c - 3, 8, c + 5, "stone"); g.box(c + 3, 5, c + 1, c + 6, 8, c + 5, "stone")
+        # C: a plump frog. Squat body, wide flat head, two eye domes on top with ink pupils, a smile, tucked legs.
+        g.ellipsoid(c, 9.5, c + 0.5, 5.6, 4.2, 4.8, "stone")
+        g.ellipsoid(c, 12.5, c - 1, 5.0, 2.6, 3.6, "stone")
+        for sx in (-3, 3):
+            g.ellipsoid(c + sx, 16, c - 1, 2.0, 2.0, 2.0, "stone.light")
+            g.box(c + sx - 1, 15, c - 4, c + sx + 1, 17, c - 3, "ink")
+        g.box(c - 3, 11, c - 5, c + 3, 12, c - 4, "ink")             # wide smile
+        g.set(c - 4, 12, c - 4, "ink"); g.set(c + 3, 12, c - 4, "ink")
+        for sx in (-1, 1):                                           # folded back legs and front toes
+            g.ellipsoid(c + sx * 5, 7, c + 1, 1.8, 2.2, 3.0, "stone")
+            g.box(c + sx * 3 - 1, 5, c - 5, c + sx * 3 + 1, 7, c - 3, "stone.light")
+        g.set(c, 9, c - 5, "accent")                                  # paint dab on the belly
+        g.set(c - 1, 9, c - 5, "accent"); g.set(c, 10, c - 5, "accent")
     m = g.is_("stone") | g.is_("stone.shade") | g.is_("stone.light")
     g.bricks(m & (g.Y < 5), ("stone", "stone.light", "stone.shade"), 3, 1)
     sm = m & (g.Y >= 5)
     g.planks(sm, ("stone", "stone", "stone.light", "stone"), width=3, axis="y", seed=1)
     top = top_layer(g.solid) & sm
-    g.fill(top & (noise.hash3(g.X, g.Y, g.Z, g.seed + 3) < 0.3), "leaf")
+    g.fill(top & (noise.hash3(g.X, g.Y, g.Z, g.seed + 3) < 0.22), "leaf")
     g.paint(g.is_("leaf") & (g.Y < 6), "stone")

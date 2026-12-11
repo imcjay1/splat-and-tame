@@ -1,0 +1,103 @@
+{
+  "name": "D_NoticeBoard_B",
+  "def": "tools/voxel/defs/D_NoticeBoard.py",
+  "variant": "B",
+  "category": "prop",
+  "tags": [
+    "decor",
+    "notice",
+    "surfacegui",
+    "solid"
+  ],
+  "island": "any",
+  "palettes": [
+    "meadow_a",
+    "candy_a",
+    "crystal_a",
+    "storm_a",
+    "hub"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    28,
+    26,
+    8
+  ],
+  "footprintStuds": [
+    14.0,
+    13.0,
+    4.0
+  ],
+  "meshSizeStuds": [
+    12.0,
+    11.0,
+    3.5
+  ],
+  "pivotOffset": [
+    -0.0,
+    -5.5,
+    0.25
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 216,
+  "budget": 2000,
+  "overBudget": false,
+  "voxelCount": 1039,
+  "atlas": {
+    "width": 256,
+    "height": 256,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "D_NoticeBoard_B",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 216,
+      "size": [
+        12.0,
+        11.0,
+        3.5
+      ],
+      "centre": [
+        0.0,
+        5.5,
+        -0.25
+      ],
+      "transparency": 0.0,
+      "colour": null
+    }
+  ],
+  "geometryHash": "6297c59819afdcba",
+  "textureHash": {
+    "meadow_a": "9ccbb7dca04f9c47",
+    "candy_a": "f6dfca29742d7e0e",
+    "crystal_a": "0c836f74f5cd4d5b",
+    "storm_a": "92805fb49007492f",
+    "hub": "fe165ff2326fc0a1"
+  },
+  "files": {
+    "glb": "assets/kit/meshes/D_NoticeBoard_B.glb",
+    "texture:meadow_a": "assets/kit/textures/D_NoticeBoard_B__meadow_a.png",
+    "preview:meadow_a": "assets/kit/previews/D_NoticeBoard_B__meadow_a.png",
+    "texture:candy_a": "assets/kit/textures/D_NoticeBoard_B__candy_a.png",
+    "preview:candy_a": "assets/kit/previews/D_NoticeBoard_B__candy_a.png",
+    "texture:crystal_a": "assets/kit/textures/D_NoticeBoard_B__crystal_a.png",
+    "preview:crystal_a": "assets/kit/previews/D_NoticeBoard_B__crystal_a.png",
+    "texture:storm_a": "assets/kit/textures/D_NoticeBoard_B__storm_a.png",
+    "preview:storm_a": "assets/kit/previews/D_NoticeBoard_B__storm_a.png",
+    "texture:hub": "assets/kit/textures/D_NoticeBoard_B__hub.png",
+    "preview:hub": "assets/kit/previews/D_NoticeBoard_B__hub.png"
+  },
+  "timings": {
+    "build": 0.014,
+    "mesh": 0.002,
+    "bake": 0.6,
+    "render": 3.199
+  },
+  "roblox": {
+    "model": null,
+    "textures": {}
+  }
+}

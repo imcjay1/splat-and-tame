@@ -10,10 +10,11 @@
   ],
   "island": "any",
   "palettes": [
-    "meadow",
-    "candy",
-    "crystal",
-    "storm"
+    "meadow_a",
+    "candy_a",
+    "crystal_a",
+    "storm_a",
+    "hub"
   ],
   "voxelSize": 0.5,
   "voxels": [
@@ -83,36 +84,40 @@
       ],
       "transparency": 0.35,
       "colour": {
-        "meadow": "#6EC8F0",
-        "candy": "#6EC8F0",
-        "crystal": "#6EC8F0",
-        "storm": "#6EC8F0"
+        "meadow_a": "#5FBDEB",
+        "candy_a": "#7FD6F2",
+        "crystal_a": "#6EC8F5",
+        "storm_a": "#3FA8C8",
+        "hub": "#5FBDEB"
       }
     }
   ],
   "geometryHash": "42f6012acf714224",
   "textureHash": {
-    "meadow": "e81895610846683c",
-    "candy": "27df5002b0f43045",
-    "crystal": "2c18901772f20181",
-    "storm": "df3ab78a501c71f1"
+    "meadow_a": "a6188a94c1fdd48c",
+    "candy_a": "0c6b59f5225e3660",
+    "crystal_a": "37c6a9b0209f37d2",
+    "storm_a": "2e1ae75e9b3226af",
+    "hub": "e82b572226d1dd1b"
   },
   "files": {
     "glb": "assets/kit/meshes/D_BirdBath_C.glb",
-    "texture:meadow": "assets/kit/textures/D_BirdBath_C__meadow.png",
-    "preview:meadow": "assets/kit/previews/D_BirdBath_C__meadow.png",
-    "texture:candy": "assets/kit/textures/D_BirdBath_C__candy.png",
-    "preview:candy": "assets/kit/previews/D_BirdBath_C__candy.png",
-    "texture:crystal": "assets/kit/textures/D_BirdBath_C__crystal.png",
-    "preview:crystal": "assets/kit/previews/D_BirdBath_C__crystal.png",
-    "texture:storm": "assets/kit/textures/D_BirdBath_C__storm.png",
-    "preview:storm": "assets/kit/previews/D_BirdBath_C__storm.png"
+    "texture:meadow_a": "assets/kit/textures/D_BirdBath_C__meadow_a.png",
+    "preview:meadow_a": "assets/kit/previews/D_BirdBath_C__meadow_a.png",
+    "texture:candy_a": "assets/kit/textures/D_BirdBath_C__candy_a.png",
+    "preview:candy_a": "assets/kit/previews/D_BirdBath_C__candy_a.png",
+    "texture:crystal_a": "assets/kit/textures/D_BirdBath_C__crystal_a.png",
+    "preview:crystal_a": "assets/kit/previews/D_BirdBath_C__crystal_a.png",
+    "texture:storm_a": "assets/kit/textures/D_BirdBath_C__storm_a.png",
+    "preview:storm_a": "assets/kit/previews/D_BirdBath_C__storm_a.png",
+    "texture:hub": "assets/kit/textures/D_BirdBath_C__hub.png",
+    "preview:hub": "assets/kit/previews/D_BirdBath_C__hub.png"
   },
   "timings": {
     "build": 0.002,
-    "mesh": 0.015,
-    "bake": 0.24,
-    "render": 0.962
+    "mesh": 0.035,
+    "bake": 0.648,
+    "render": 4.564
   },
   "roblox": {
     "model": null,

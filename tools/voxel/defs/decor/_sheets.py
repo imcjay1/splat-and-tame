@@ -48,7 +48,7 @@ def run(cmd, argv):
 def sheets():
     es = entries()
     cell, cols = 240, 10
-    items = [(f"{e['name'][2:]}  {e['tris']}t", preview(e["name"], "meadow")) for e in es]
+    items = [(f"{e['name'][2:]}  {e['tris']}t", preview(e["name"], "meadow_a")) for e in es]
     items = [i for i in items if i[1] is not None]
     other, seen = [], set()
     for e in es:
@@ -56,14 +56,14 @@ def sheets():
         if base in seen:
             continue
         seen.add(base)
-        im = preview(e["name"], "candy")
+        im = preview(e["name"], "candy_a")
         if im:
-            other.append((f"{e['name'][2:]}  [candy]", im))
-    a = render.contact_sheet(items, cols=cols, cell=cell, title="Splat and Tame decor kit v1: Meadow, all 111 variants (grey block = 2 x 5 stud player)")
-    b = render.contact_sheet(other, cols=cols, cell=cell, title="Same meshes re-skinned with the Candy palette (variant A of each of the 37 pieces)")
+            other.append((f"{e['name'][2:]}  [candy_a]", im))
+    a = render.contact_sheet(items, cols=cols, cell=cell, title="Splat and Tame decor kit v2: Meadow, all 159 variants (grey block = 2 x 5 stud player)")
+    b = render.contact_sheet(other, cols=cols, cell=cell, title="Same meshes re-skinned with the Candy palette (variant A of each of the 53 pieces)")
     sheet = Image.new("RGB", (a.width, a.height + b.height), (24, 22, 48))
     sheet.paste(a, (0, 0))
     sheet.paste(b, (0, a.height))
-    out = os.path.join(KITDIR, "previews", "contact_decor_v1.png")
+    out = os.path.join(KITDIR, "previews", "contact_decor_v2.png")
     sheet.save(out, optimize=True)
     print(out, sheet.size)

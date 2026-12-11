@@ -1,5 +1,5 @@
 """Balloon clusters tied down: A three balloons tied to a sandbag, B five bigger balloons tied to a stone, C a
-balloon bunch lifting a wrapped gift box with a bow. Colours follow the palette. 6 studs wide, 17 tall."""
+balloon bunch lifting a wrapped gift box with a bow. Colours follow the palette. 6 studs wide, 11 tall."""
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import numpy as np
@@ -7,10 +7,10 @@ from voxkit import noise
 from _helpers_decor import *
 
 META = {"name": "D_BalloonCluster", "category": "prop", "tags": ["decor", "balloons", "party"], "island": "any",
-        "islands": ["meadow", "candy", "crystal", "storm"], "size": (24, 44, 16),
+        "islands": ["meadow_a", "candy_a", "crystal_a", "storm_a", "hub"], "size": (24, 24, 16),
         "variants": {"A": {}, "B": {}, "C": {}}}
 
-COLS = ["flower_a", "cloth", "roof", "flower_b", "accent", "leaf"]
+COLS = ["flower_a", "cloth", "roof", "cloth2", "accent", "accent2"]
 
 
 def balloon(g, cx, cy, cz, rx, ry, col):
@@ -31,26 +31,24 @@ def build(g, ctx):
     v = variant(ctx)
     cx, cz = 12, 8
     if v == "A":
-        g.chamfer_box(cx - 4, 0, cz - 3, cx + 4, 6, cz + 3, "cloth", corner=1, top=1)
-        g.box(cx - 2, 6, cz - 1, cx + 2, 7, cz + 1, "bark")
-        tone(g, g.is_("cloth") & (g.Y == 0), "shade")
-        tops = ((cx - 6, 29, cz - 1, 4, 5, COLS[0]), (cx + 5, 31, cz + 1, 4, 5, COLS[1]), (cx, 36, cz - 1, 4, 5, COLS[2]))
-        base = (cx, 7, cz)
+        g.chamfer_box(cx - 4, 0, cz - 3, cx + 4, 4, cz + 3, "cloth", corner=1, top=1)
+        g.box(cx - 2, 4, cz - 1, cx + 2, 5, cz + 1, "bark")
+        tops = ((cx - 5, 14, cz - 1, 3.2, 3.8, COLS[0]), (cx + 5, 15, cz + 1, 3.2, 3.8, COLS[1]), (cx, 17, cz - 1, 3.4, 4.0, COLS[2]))
+        base = (cx, 5, cz)
     elif v == "B":
-        g.chamfer_box(cx - 4, 0, cz - 4, cx + 4, 5, cz + 4, "rock", corner=2)
-        g.box(cx - 1, 5, cz - 1, cx + 1, 7, cz + 1, "bark")
-        tops = ((cx - 7, 27, cz, 4, 5, COLS[0]), (cx + 7, 28, cz, 4, 5, COLS[1]), (cx - 3, 34, cz + 2, 4.4, 5.4, COLS[2]),
-                (cx + 3, 35, cz - 2, 4.4, 5.4, COLS[3]), (cx, 28, cz + 4, 3.6, 4.6, COLS[4]))
-        base = (cx, 7, cz)
+        g.chamfer_box(cx - 4, 0, cz - 4, cx + 4, 4, cz + 4, "rock", corner=2)
+        g.box(cx - 1, 4, cz - 1, cx + 1, 5, cz + 1, "bark")
+        tops = ((cx - 6, 13, cz, 3.0, 3.6, COLS[0]), (cx + 6, 14, cz, 3.0, 3.6, COLS[1]), (cx - 2, 17, cz + 2, 3.2, 3.8, COLS[2]),
+                (cx + 3, 18, cz - 2, 3.2, 3.8, COLS[3]), (cx, 14, cz + 4, 2.8, 3.4, COLS[4]))
+        base = (cx, 5, cz)
     else:
-        crate(g, cx - 5, 0, cz - 5, 10, 8, "cloth")
-        # ribbon cross + bow
+        crate(g, cx - 4, 0, cz - 4, 8, 6, "cloth")
         g.paint(g.is_("cloth") & (((g.X == cx - 1) | (g.X == cx)) | ((g.Z == cz - 1) | (g.Z == cz))), "flower_a")
-        g.box(cx - 2, 8, cz - 1, cx + 2, 9, cz + 1, "flower_a")
-        g.box(cx - 3, 9, cz - 1, cx - 1, 10, cz + 1, "flower_a"); g.box(cx + 1, 9, cz - 1, cx + 3, 10, cz + 1, "flower_a")
-        tops = ((cx - 5, 28, cz, 4, 5, COLS[1]), (cx + 5, 29, cz, 4, 5, COLS[3]), (cx, 34, cz, 4.4, 5.4, COLS[2]),
-                (cx - 1, 26, cz + 3, 3.6, 4.6, COLS[4]))
-        base = (cx, 9, cz)
+        g.box(cx - 2, 6, cz - 1, cx + 2, 7, cz + 1, "flower_a")
+        g.box(cx - 3, 7, cz - 1, cx - 1, 8, cz + 1, "flower_a"); g.box(cx + 1, 7, cz - 1, cx + 3, 8, cz + 1, "flower_a")
+        tops = ((cx - 4, 15, cz, 3.2, 3.8, COLS[1]), (cx + 4, 16, cz, 3.2, 3.8, COLS[3]), (cx, 18, cz, 3.4, 4.0, COLS[2]),
+                (cx - 1, 14, cz + 3, 2.8, 3.4, COLS[4]))
+        base = (cx, 8, cz)
     for (x, y, z, rx, ry, col) in tops:
         string(g, base[0], base[1], base[2], int(x), int(y - ry) - 1, int(z))
     for (x, y, z, rx, ry, col) in tops:

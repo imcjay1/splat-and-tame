@@ -7,7 +7,7 @@ from voxkit import noise
 from _helpers_decor import *
 
 META = {"name": "D_PicnicTable", "category": "prop", "tags": ["decor", "table", "seat", "solid"], "island": "any",
-        "islands": ["meadow", "candy", "crystal", "storm"], "size": (28, 28, 20),
+        "islands": ["meadow_a", "candy_a", "crystal_a", "storm_a", "hub"], "size": (28, 28, 20),
         "variants": {"A": {}, "B": {}, "C": {}}}
 
 

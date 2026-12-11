@@ -10,10 +10,11 @@
   ],
   "island": "any",
   "palettes": [
-    "meadow",
-    "candy",
-    "crystal",
-    "storm"
+    "meadow_a",
+    "candy_a",
+    "crystal_a",
+    "storm_a",
+    "hub"
   ],
   "voxelSize": 0.5,
   "voxels": [
@@ -83,36 +84,40 @@
       ],
       "transparency": 0.0,
       "colour": {
-        "meadow": "#FFE9A0",
-        "candy": "#8FF0D0",
-        "crystal": "#9AD8FF",
-        "storm": "#3FE0D0"
+        "meadow_a": "#FFE9A0",
+        "candy_a": "#8FF0D0",
+        "crystal_a": "#9AD8FF",
+        "storm_a": "#3FE0D0",
+        "hub": "#FFE9A0"
       }
     }
   ],
   "geometryHash": "25d0669519d58af0",
   "textureHash": {
-    "meadow": "d1b4e0730d3f9707",
-    "candy": "4d5467f29224d799",
-    "crystal": "9ff18bfafa584cc6",
-    "storm": "c9509a41ed3b9a41"
+    "meadow_a": "bf2c372965eb700b",
+    "candy_a": "0c757c9fe95640dd",
+    "crystal_a": "3a47f34cec69f2ad",
+    "storm_a": "ed536cc5b918e7ad",
+    "hub": "ca9b24e92f5f40d0"
   },
   "files": {
     "glb": "assets/kit/meshes/D_StoneLantern_C.glb",
-    "texture:meadow": "assets/kit/textures/D_StoneLantern_C__meadow.png",
-    "preview:meadow": "assets/kit/previews/D_StoneLantern_C__meadow.png",
-    "texture:candy": "assets/kit/textures/D_StoneLantern_C__candy.png",
-    "preview:candy": "assets/kit/previews/D_StoneLantern_C__candy.png",
-    "texture:crystal": "assets/kit/textures/D_StoneLantern_C__crystal.png",
-    "preview:crystal": "assets/kit/previews/D_StoneLantern_C__crystal.png",
-    "texture:storm": "assets/kit/textures/D_StoneLantern_C__storm.png",
-    "preview:storm": "assets/kit/previews/D_StoneLantern_C__storm.png"
+    "texture:meadow_a": "assets/kit/textures/D_StoneLantern_C__meadow_a.png",
+    "preview:meadow_a": "assets/kit/previews/D_StoneLantern_C__meadow_a.png",
+    "texture:candy_a": "assets/kit/textures/D_StoneLantern_C__candy_a.png",
+    "preview:candy_a": "assets/kit/previews/D_StoneLantern_C__candy_a.png",
+    "texture:crystal_a": "assets/kit/textures/D_StoneLantern_C__crystal_a.png",
+    "preview:crystal_a": "assets/kit/previews/D_StoneLantern_C__crystal_a.png",
+    "texture:storm_a": "assets/kit/textures/D_StoneLantern_C__storm_a.png",
+    "preview:storm_a": "assets/kit/previews/D_StoneLantern_C__storm_a.png",
+    "texture:hub": "assets/kit/textures/D_StoneLantern_C__hub.png",
+    "preview:hub": "assets/kit/previews/D_StoneLantern_C__hub.png"
   },
   "timings": {
     "build": 0.001,
     "mesh": 0.001,
-    "bake": 0.068,
-    "render": 0.279
+    "bake": 0.371,
+    "render": 1.957
   },
   "roblox": {
     "model": null,

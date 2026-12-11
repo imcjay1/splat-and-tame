@@ -7,7 +7,7 @@ from voxkit import noise
 from _helpers_decor import *
 
 META = {"name": "D_Topiary", "category": "prop", "tags": ["decor", "topiary"], "island": "any",
-        "islands": ["meadow", "candy", "crystal", "storm"], "size": (14, 26, 14),
+        "islands": ["meadow_a", "candy_a", "crystal_a", "storm_a", "hub"], "size": (14, 26, 14),
         "variants": {"A": {}, "B": {}, "C": {}}}
 
 

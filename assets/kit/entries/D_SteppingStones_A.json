@@ -5,34 +5,36 @@
   "category": "prop",
   "tags": [
     "decor",
-    "path"
+    "path",
+    "sink0.5"
   ],
   "island": "any",
   "palettes": [
-    "meadow",
-    "candy",
-    "crystal",
-    "storm"
+    "meadow_a",
+    "candy_a",
+    "crystal_a",
+    "storm_a",
+    "hub"
   ],
   "voxelSize": 0.5,
   "voxels": [
     24,
-    4,
+    5,
     24
   ],
   "footprintStuds": [
     12.0,
-    2.0,
+    2.5,
     12.0
   ],
   "meshSizeStuds": [
     11.0,
-    1.0,
+    1.5,
     10.0
   ],
   "pivotOffset": [
     -0.0,
-    -0.5,
+    -0.75,
     -0.0
   ],
   "groundY": null,
@@ -40,9 +42,9 @@
   "tris": 276,
   "budget": 2000,
   "overBudget": false,
-  "voxelCount": 290,
+  "voxelCount": 466,
   "atlas": {
-    "width": 128,
+    "width": 256,
     "height": 128,
     "texelsPerVoxel": 4
   },
@@ -54,41 +56,44 @@
       "tris": 276,
       "size": [
         11.0,
-        1.0,
+        1.5,
         10.0
       ],
       "centre": [
         0.0,
-        0.5,
+        0.75,
         0.0
       ],
       "transparency": 0.0,
       "colour": null
     }
   ],
-  "geometryHash": "46068c8653d5dd4b",
+  "geometryHash": "d4a0b0346e097515",
   "textureHash": {
-    "meadow": "dd398ad0425d0ad9",
-    "candy": "c646e8f612a09b09",
-    "crystal": "e587b19139fc2a44",
-    "storm": "d97e9b64a504edf3"
+    "meadow_a": "2ddbbeeba3442735",
+    "candy_a": "a31b03c6ac8d82b2",
+    "crystal_a": "99077bd523ff6ba7",
+    "storm_a": "dd1d92c5cc457f0a",
+    "hub": "1b99bcdece2c4f3d"
   },
   "files": {
     "glb": "assets/kit/meshes/D_SteppingStones_A.glb",
-    "texture:meadow": "assets/kit/textures/D_SteppingStones_A__meadow.png",
-    "preview:meadow": "assets/kit/previews/D_SteppingStones_A__meadow.png",
-    "texture:candy": "assets/kit/textures/D_SteppingStones_A__candy.png",
-    "preview:candy": "assets/kit/previews/D_SteppingStones_A__candy.png",
-    "texture:crystal": "assets/kit/textures/D_SteppingStones_A__crystal.png",
-    "preview:crystal": "assets/kit/previews/D_SteppingStones_A__crystal.png",
-    "texture:storm": "assets/kit/textures/D_SteppingStones_A__storm.png",
-    "preview:storm": "assets/kit/previews/D_SteppingStones_A__storm.png"
+    "texture:meadow_a": "assets/kit/textures/D_SteppingStones_A__meadow_a.png",
+    "preview:meadow_a": "assets/kit/previews/D_SteppingStones_A__meadow_a.png",
+    "texture:candy_a": "assets/kit/textures/D_SteppingStones_A__candy_a.png",
+    "preview:candy_a": "assets/kit/previews/D_SteppingStones_A__candy_a.png",
+    "texture:crystal_a": "assets/kit/textures/D_SteppingStones_A__crystal_a.png",
+    "preview:crystal_a": "assets/kit/previews/D_SteppingStones_A__crystal_a.png",
+    "texture:storm_a": "assets/kit/textures/D_SteppingStones_A__storm_a.png",
+    "preview:storm_a": "assets/kit/previews/D_SteppingStones_A__storm_a.png",
+    "texture:hub": "assets/kit/textures/D_SteppingStones_A__hub.png",
+    "preview:hub": "assets/kit/previews/D_SteppingStones_A__hub.png"
   },
   "timings": {
     "build": 0.001,
     "mesh": 0.001,
-    "bake": 0.042,
-    "render": 0.282
+    "bake": 0.264,
+    "render": 1.67
   },
   "roblox": {
     "model": null,

@@ -22,9 +22,9 @@ def piece(name):
 
 
 def run(argv):
-    pal_name = argv[0] if argv else "meadow"
-    out = argv[1] if len(argv) > 1 else os.path.join(kit.KIT, "previews", "vignette_decor_v1.png")
-    W, H, D = 104, 52, 76
+    pal_name = argv[0] if argv else "meadow_a"
+    out = argv[1] if len(argv) > 1 else os.path.join(kit.KIT, "previews", "vignette_decor_v2.png")
+    W, H, D = 130, 60, 96
     g = VoxelGrid(W, H, D, seed=7)
     g.chamfer_box(0, 0, 0, W, 6, D, "soil", corner=4)
     g.strata([(2, "rock.shade"), (4, "rock"), (6, "soil")], wobble=1)
@@ -32,13 +32,14 @@ def run(argv):
     gy = 6
     # decals first (flat on the grass), then standing pieces back to front
     layout = [
-        ("D_PaintSplat_A", 64, 18, gy - 1), ("D_PaintSplat_B", 20, 44, gy - 1),
-        ("D_SteppingStones_C", 34, 4, gy - 1), ("D_SteppingStones_B", 54, 26, gy - 1),
-        ("D_GardenArch_A", 2, 62, gy), ("D_MarketStall_B", 34, 60, gy), ("D_CloudStick_B", 66, 58, gy),
-        ("D_BalloonCluster_A", 82, 56, gy), ("D_Well_A", 40, 34, gy), ("D_PicnicBlanket_A", 4, 32, gy),
-        ("D_Easel_B", 60, 38, gy), ("D_StatueCreature_A", 86, 36, gy), ("D_Bench_B", 18, 56, gy),
-        ("D_Flag_C", 0, 12, gy), ("D_FlowerPot_A", 28, 22, gy), ("D_PaintBucket_A", 54, 6, gy),
-        ("D_PaintWagon_A", 78, 2, gy), ("D_LanternCrook_A", 28, 40, gy), ("D_Bunting_A", 36, 0, gy),
+        ("D_PaintSplat_A", 36, 26, gy - 1), ("D_PaintSplat_B", 70, 30, gy - 1), ("D_SteppingStones_C", 40, 52, gy - 1),
+        ("D_SteppingStones_B", 20, 30, gy - 1),
+        ("D_Tent_A", 4, 70, gy), ("D_NoticeBoard_A", 34, 78, gy), ("D_Signpost_B", 58, 76, gy), ("D_BirdhousePole_A", 80, 78, gy),
+        ("D_MarketCart_A", 98, 72, gy), ("D_HotAirBasket_A", 112, 52, gy),
+        ("D_Fountain_A", 44, 42, gy), ("D_CosyBench_A", 12, 46, gy), ("D_PaintTarget_B", 78, 46, gy),
+        ("D_StatueCreature_A", 100, 36, gy), ("D_Gnome_A", 28, 36, gy),
+        ("D_PaintFence_A", 0, 8, gy), ("D_LampString_A", 34, 2, gy), ("D_Pinwheel_A", 74, 12, gy), ("D_Kite_B", 90, 10, gy),
+        ("D_Windchime_A", 108, 20, gy), ("D_PaintCrates_A", 56, 14, gy), ("D_Flag_A", 2, 22, gy), ("D_BalloonCluster_A", 6, 52, gy),
     ]
     for n, x, z, y in layout:
         g.paste(piece(n), x, y, z)

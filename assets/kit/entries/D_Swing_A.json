@@ -10,10 +10,11 @@
   ],
   "island": "any",
   "palettes": [
-    "meadow",
-    "candy",
-    "crystal",
-    "storm"
+    "meadow_a",
+    "candy_a",
+    "crystal_a",
+    "storm_a",
+    "hub"
   ],
   "voxelSize": 0.5,
   "voxels": [
@@ -29,7 +30,7 @@
   "meshSizeStuds": [
     10.0,
     13.5,
-    7.0
+    8.0
   ],
   "pivotOffset": [
     -0.0,
@@ -38,7 +39,7 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 344,
+  "tris": 408,
   "budget": 2000,
   "overBudget": false,
   "voxelCount": 576,
@@ -52,11 +53,11 @@
       "name": "D_Swing_A",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 344,
+      "tris": 408,
       "size": [
         10.0,
         13.5,
-        7.0
+        8.0
       ],
       "centre": [
         0.0,
@@ -67,29 +68,32 @@
       "colour": null
     }
   ],
-  "geometryHash": "da6f3ac62003d522",
+  "geometryHash": "52f6a1905646fb89",
   "textureHash": {
-    "meadow": "c52116f2e118b971",
-    "candy": "bfc4467d6f8cd0c5",
-    "crystal": "1358a5302e75acf8",
-    "storm": "6ae6c0004c951a4d"
+    "meadow_a": "a3e160429f2cb124",
+    "candy_a": "730882cd1d6363ae",
+    "crystal_a": "ab9ee01804b82470",
+    "storm_a": "dba1b8d7cb425a6d",
+    "hub": "ffce1382467c01be"
   },
   "files": {
     "glb": "assets/kit/meshes/D_Swing_A.glb",
-    "texture:meadow": "assets/kit/textures/D_Swing_A__meadow.png",
-    "preview:meadow": "assets/kit/previews/D_Swing_A__meadow.png",
-    "texture:candy": "assets/kit/textures/D_Swing_A__candy.png",
-    "preview:candy": "assets/kit/previews/D_Swing_A__candy.png",
-    "texture:crystal": "assets/kit/textures/D_Swing_A__crystal.png",
-    "preview:crystal": "assets/kit/previews/D_Swing_A__crystal.png",
-    "texture:storm": "assets/kit/textures/D_Swing_A__storm.png",
-    "preview:storm": "assets/kit/previews/D_Swing_A__storm.png"
+    "texture:meadow_a": "assets/kit/textures/D_Swing_A__meadow_a.png",
+    "preview:meadow_a": "assets/kit/previews/D_Swing_A__meadow_a.png",
+    "texture:candy_a": "assets/kit/textures/D_Swing_A__candy_a.png",
+    "preview:candy_a": "assets/kit/previews/D_Swing_A__candy_a.png",
+    "texture:crystal_a": "assets/kit/textures/D_Swing_A__crystal_a.png",
+    "preview:crystal_a": "assets/kit/previews/D_Swing_A__crystal_a.png",
+    "texture:storm_a": "assets/kit/textures/D_Swing_A__storm_a.png",
+    "preview:storm_a": "assets/kit/previews/D_Swing_A__storm_a.png",
+    "texture:hub": "assets/kit/textures/D_Swing_A__hub.png",
+    "preview:hub": "assets/kit/previews/D_Swing_A__hub.png"
   },
   "timings": {
     "build": 0.001,
-    "mesh": 0.002,
-    "bake": 0.094,
-    "render": 0.384
+    "mesh": 0.019,
+    "bake": 0.33,
+    "render": 1.906
   },
   "roblox": {
     "model": null,

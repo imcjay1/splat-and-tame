@@ -10,10 +10,11 @@
   ],
   "island": "any",
   "palettes": [
-    "meadow",
-    "candy",
-    "crystal",
-    "storm"
+    "meadow_a",
+    "candy_a",
+    "crystal_a",
+    "storm_a",
+    "hub"
   ],
   "voxelSize": 0.5,
   "voxels": [
@@ -69,27 +70,30 @@
   ],
   "geometryHash": "bcfafa75bd4f1e3c",
   "textureHash": {
-    "meadow": "5a71c784d833e9dd",
-    "candy": "d7b0fc8f945baeb1",
-    "crystal": "7e1abfe09b607561",
-    "storm": "bf033ed7919903a9"
+    "meadow_a": "982fdde5a7ba7250",
+    "candy_a": "13ce92f3de8bb895",
+    "crystal_a": "9ba259469bd29ae0",
+    "storm_a": "d0bca1ee25eb5525",
+    "hub": "68cd499f3b2750ad"
   },
   "files": {
     "glb": "assets/kit/meshes/D_Planter_C.glb",
-    "texture:meadow": "assets/kit/textures/D_Planter_C__meadow.png",
-    "preview:meadow": "assets/kit/previews/D_Planter_C__meadow.png",
-    "texture:candy": "assets/kit/textures/D_Planter_C__candy.png",
-    "preview:candy": "assets/kit/previews/D_Planter_C__candy.png",
-    "texture:crystal": "assets/kit/textures/D_Planter_C__crystal.png",
-    "preview:crystal": "assets/kit/previews/D_Planter_C__crystal.png",
-    "texture:storm": "assets/kit/textures/D_Planter_C__storm.png",
-    "preview:storm": "assets/kit/previews/D_Planter_C__storm.png"
+    "texture:meadow_a": "assets/kit/textures/D_Planter_C__meadow_a.png",
+    "preview:meadow_a": "assets/kit/previews/D_Planter_C__meadow_a.png",
+    "texture:candy_a": "assets/kit/textures/D_Planter_C__candy_a.png",
+    "preview:candy_a": "assets/kit/previews/D_Planter_C__candy_a.png",
+    "texture:crystal_a": "assets/kit/textures/D_Planter_C__crystal_a.png",
+    "preview:crystal_a": "assets/kit/previews/D_Planter_C__crystal_a.png",
+    "texture:storm_a": "assets/kit/textures/D_Planter_C__storm_a.png",
+    "preview:storm_a": "assets/kit/previews/D_Planter_C__storm_a.png",
+    "texture:hub": "assets/kit/textures/D_Planter_C__hub.png",
+    "preview:hub": "assets/kit/previews/D_Planter_C__hub.png"
   },
   "timings": {
     "build": 0.002,
-    "mesh": 0.001,
-    "bake": 0.049,
-    "render": 0.363
+    "mesh": 0.013,
+    "bake": 0.312,
+    "render": 1.816
   },
   "roblox": {
     "model": null,

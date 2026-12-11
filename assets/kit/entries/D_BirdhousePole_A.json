@@ -1,0 +1,102 @@
+{
+  "name": "D_BirdhousePole_A",
+  "def": "tools/voxel/defs/D_BirdhousePole.py",
+  "variant": "A",
+  "category": "prop",
+  "tags": [
+    "decor",
+    "birdhouse",
+    "pole"
+  ],
+  "island": "any",
+  "palettes": [
+    "meadow_a",
+    "candy_a",
+    "crystal_a",
+    "storm_a",
+    "hub"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    16,
+    18,
+    16
+  ],
+  "footprintStuds": [
+    8.0,
+    9.0,
+    8.0
+  ],
+  "meshSizeStuds": [
+    8.0,
+    8.5,
+    4.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -4.25,
+    -0.5
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 258,
+  "budget": 2000,
+  "overBudget": false,
+  "voxelCount": 541,
+  "atlas": {
+    "width": 256,
+    "height": 128,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "D_BirdhousePole_A",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 258,
+      "size": [
+        8.0,
+        8.5,
+        4.0
+      ],
+      "centre": [
+        0.0,
+        4.25,
+        0.5
+      ],
+      "transparency": 0.0,
+      "colour": null
+    }
+  ],
+  "geometryHash": "64345d44fc64b0ed",
+  "textureHash": {
+    "meadow_a": "48b621a6e1e18248",
+    "candy_a": "3c854b80023e7641",
+    "crystal_a": "9a6b93ea2cd469cc",
+    "storm_a": "70241a113badceb7",
+    "hub": "9dc416df305f8701"
+  },
+  "files": {
+    "glb": "assets/kit/meshes/D_BirdhousePole_A.glb",
+    "texture:meadow_a": "assets/kit/textures/D_BirdhousePole_A__meadow_a.png",
+    "preview:meadow_a": "assets/kit/previews/D_BirdhousePole_A__meadow_a.png",
+    "texture:candy_a": "assets/kit/textures/D_BirdhousePole_A__candy_a.png",
+    "preview:candy_a": "assets/kit/previews/D_BirdhousePole_A__candy_a.png",
+    "texture:crystal_a": "assets/kit/textures/D_BirdhousePole_A__crystal_a.png",
+    "preview:crystal_a": "assets/kit/previews/D_BirdhousePole_A__crystal_a.png",
+    "texture:storm_a": "assets/kit/textures/D_BirdhousePole_A__storm_a.png",
+    "preview:storm_a": "assets/kit/previews/D_BirdhousePole_A__storm_a.png",
+    "texture:hub": "assets/kit/textures/D_BirdhousePole_A__hub.png",
+    "preview:hub": "assets/kit/previews/D_BirdhousePole_A__hub.png"
+  },
+  "timings": {
+    "build": 0.002,
+    "mesh": 0.019,
+    "bake": 0.312,
+    "render": 2.571
+  },
+  "roblox": {
+    "model": null,
+    "textures": {}
+  }
+}

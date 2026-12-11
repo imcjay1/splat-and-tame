@@ -8,7 +8,7 @@ from voxkit import noise
 from _helpers_decor import *
 
 META = {"name": "D_MarketStall", "category": "building", "tags": ["decor", "stall", "solid"], "island": "any",
-        "islands": ["meadow", "candy", "crystal", "storm"], "size": (28, 28, 14),
+        "islands": ["meadow_a", "candy_a", "crystal_a", "storm_a", "hub"], "size": (28, 28, 14),
         "variants": {"A": {}, "B": {}, "C": {}}}
 
 

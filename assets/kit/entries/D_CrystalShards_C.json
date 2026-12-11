@@ -11,10 +11,11 @@
   ],
   "island": "any",
   "palettes": [
-    "meadow",
-    "candy",
-    "crystal",
-    "storm"
+    "meadow_a",
+    "candy_a",
+    "crystal_a",
+    "storm_a",
+    "hub"
   ],
   "voxelSize": 0.5,
   "voxels": [
@@ -70,27 +71,30 @@
   ],
   "geometryHash": "5791bd1f02bd7b9d",
   "textureHash": {
-    "meadow": "1eb22ab0a1859464",
-    "candy": "1e0adc2d92116015",
-    "crystal": "7c8a5190e151d5a9",
-    "storm": "a3abb3f9d6efe4ae"
+    "meadow_a": "08e4556a32b24b2b",
+    "candy_a": "4fb3cd1f1b37ac81",
+    "crystal_a": "28701a8aac049882",
+    "storm_a": "6885fc28ade306df",
+    "hub": "a236deb7f57cbf46"
   },
   "files": {
     "glb": "assets/kit/meshes/D_CrystalShards_C.glb",
-    "texture:meadow": "assets/kit/textures/D_CrystalShards_C__meadow.png",
-    "preview:meadow": "assets/kit/previews/D_CrystalShards_C__meadow.png",
-    "texture:candy": "assets/kit/textures/D_CrystalShards_C__candy.png",
-    "preview:candy": "assets/kit/previews/D_CrystalShards_C__candy.png",
-    "texture:crystal": "assets/kit/textures/D_CrystalShards_C__crystal.png",
-    "preview:crystal": "assets/kit/previews/D_CrystalShards_C__crystal.png",
-    "texture:storm": "assets/kit/textures/D_CrystalShards_C__storm.png",
-    "preview:storm": "assets/kit/previews/D_CrystalShards_C__storm.png"
+    "texture:meadow_a": "assets/kit/textures/D_CrystalShards_C__meadow_a.png",
+    "preview:meadow_a": "assets/kit/previews/D_CrystalShards_C__meadow_a.png",
+    "texture:candy_a": "assets/kit/textures/D_CrystalShards_C__candy_a.png",
+    "preview:candy_a": "assets/kit/previews/D_CrystalShards_C__candy_a.png",
+    "texture:crystal_a": "assets/kit/textures/D_CrystalShards_C__crystal_a.png",
+    "preview:crystal_a": "assets/kit/previews/D_CrystalShards_C__crystal_a.png",
+    "texture:storm_a": "assets/kit/textures/D_CrystalShards_C__storm_a.png",
+    "preview:storm_a": "assets/kit/previews/D_CrystalShards_C__storm_a.png",
+    "texture:hub": "assets/kit/textures/D_CrystalShards_C__hub.png",
+    "preview:hub": "assets/kit/previews/D_CrystalShards_C__hub.png"
   },
   "timings": {
-    "build": 0.002,
-    "mesh": 0.007,
-    "bake": 0.201,
-    "render": 1.238
+    "build": 0.017,
+    "mesh": 0.02,
+    "bake": 0.555,
+    "render": 2.952
   },
   "roblox": {
     "model": null,

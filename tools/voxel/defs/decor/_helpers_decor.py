@@ -226,3 +226,35 @@ def cloud(g, cx, cy, cz, r, role="snow"):
     m = g.is_(role)
     tone(g, bottom_layer(m) & m, "shade")
     tone(g, top_layer(m) & m, "light")
+
+
+def sink(g, rows=1):
+    """Bake a 0.5-stud (1 voxel) sink into a thin ground piece: shift the art up one voxel and copy its bottom row
+    under it as a skirt. Place these with anchor.Y = ground - 0.5 studs so the visible art sits flush with the ground
+    and nothing z-fights. Grid must be built one voxel taller than the art."""
+    g.data[:, rows:, :] = g.data[:, :-rows, :].copy()
+    g.data[:, :rows, :] = 0
+    for r in range(rows):
+        g.data[:, r, :] = g.data[:, rows, :]
+
+
+def diag(g, cx, cz, u, y, role, thick=2):
+    """One cell of a plane turned about 30 degrees toward the three-quarter camera (front-right): as x grows the
+    plane steps toward -Z by 1 voxel every ~2 voxels. thick = cells across the plane (along Z)."""
+    z = cz - int(round(0.5 * u))
+    for t in range(thick):
+        g.set(cx + u, y, z + t, role)
+
+
+def paint_tin(g, cx, cz, y0, h, r, paint, body="trim"):
+    """Paint tin: slightly flared cream body, metal rim and carry handle, paint colour on top with a drip."""
+    for y in range(y0, y0 + h):
+        rr = r - 1 if y < y0 + 2 else r
+        g.cylinder(cx, cz, rr, y, y + 1, body)
+    g.paint(g.is_(body) & (g.Y == y0), body + ".shade")
+    g.paint(g.is_(body) & (g.Y == y0 + h - 2), "metal")
+    g.paint(g.is_(body) & (g.Y == y0 + h - 1), "metal.light")
+    d2 = (g.X + .5 - cx) ** 2 + (g.Z + .5 - cz) ** 2
+    g.fill((d2 <= max(r - 1.0, 1.3) ** 2) & (g.Y == y0 + h - 1), paint)
+    # label band in the paint colour
+    g.paint(g.is_(body) & (g.Y >= y0 + 3) & (g.Y < y0 + 6) & (g.Z < cz), paint + ".dark")

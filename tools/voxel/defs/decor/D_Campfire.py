@@ -7,7 +7,7 @@ from voxkit import noise
 from _helpers_decor import *
 
 META = {"name": "D_Campfire", "category": "prop", "tags": ["decor", "fire", "glow", "solid"], "island": "any",
-        "islands": ["meadow", "candy", "crystal", "storm"],
+        "islands": ["meadow_a", "candy_a", "crystal_a", "storm_a", "hub"],
         "size": lambda p, t: (32, 20, 20) if p["variant"] == "B" else (20, 26, 20),
         "variants": {"A": {}, "B": {}, "C": {}}}
 
