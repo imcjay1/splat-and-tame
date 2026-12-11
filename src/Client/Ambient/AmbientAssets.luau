@@ -3,9 +3,9 @@
 -- engine's default particle look until the orchestrator fills these in.
 
 return {
-	amb_petal = "",
-	amb_sprinkle = "",
-	amb_snowflake = "",
-	amb_rain_streak = "",
-	amb_lightning_bolt = "",
+	amb_petal = "rbxassetid://134653847447436",
+	amb_sprinkle = "rbxassetid://129131339057200",
+	amb_snowflake = "rbxassetid://100697158401716",
+	amb_rain_streak = "rbxassetid://102906577146913",
+	amb_lightning_bolt = "rbxassetid://112644777216484",
 }
