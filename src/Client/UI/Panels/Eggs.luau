@@ -13,6 +13,7 @@ return {
 	title = Copy.panels.eggsTitle,
 	accent = "button",
 	icon = "pod",
+	iconTint = (Theme.gradFor("pink") :: any).top, -- a pod is never a plain white oval, header included
 	watch = { "coins" },
 	render = function(content: Instance, api: any, _args: any)
 		local shop = api.eggShop()

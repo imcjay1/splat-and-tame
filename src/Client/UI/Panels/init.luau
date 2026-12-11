@@ -139,7 +139,7 @@ local function setTitle(mod: any, dark: boolean)
 		titleIcon = nil
 	end
 	if mod.icon then
-		local ic = Ui.icon(mod.icon, 40, if dark then C.ink else C.white, face)
+		local ic = Ui.icon(mod.icon, 40, mod.iconTint or (if dark then C.ink else C.white), face)
 		ic.Position = UDim2.fromOffset(18, math.floor((PanelModels.frame(winW, winH, layoutInfo.minTouch, false).header - 40) / 2))
 		ic.ZIndex = 6
 		titleIcon = ic
@@ -267,6 +267,12 @@ function Panels.resumeRender()
 end
 
 -- instant: no animation (cinematics call this so the panel is gone on the same frame).
+-- UI.client hands over the HUD's side-button rects so the backdrop can tell a button tap from a dismiss tap.
+local hudHit: (() -> { PanelModels.HitRect })? = nil
+function Panels.setHudHitTest(fn: () -> { PanelModels.HitRect })
+	hudHit = fn
+end
+
 function Panels.close(instant: boolean?)
 	if not openName then
 		return
@@ -438,9 +444,24 @@ function Panels.init(_root: Instance, hooks: { playTame: (any) -> (), coinBurst:
 	backdrop.AnchorPoint = Vector2.new(0.5, 0.5)
 	backdrop.Position = UDim2.fromScale(0.5, 0.5)
 	backdrop.Size = UDim2.fromScale(1.4, 1.4)
-	backdrop.Activated:Connect(function()
-		Panels.close()
-	 end)
+	-- A tap on the dim area closes the panel, unless it lands on a HUD side button: then that button's panel opens in
+	-- its place (spec 4.1 crossfade). The HUD sits under this gui, so the backdrop has to do the hit test.
+	backdrop.Activated:Connect(function(input: InputObject?)
+		local id: string? = nil
+		if hudHit and input then
+			local inset = GuiService:GetGuiInset()
+			local pos = input.Position
+			local mouse = UserInputService:GetMouseLocation()
+			id = PanelModels.hitButton({
+				{ x = mouse.X, y = mouse.Y }, { x = pos.X, y = pos.Y }, { x = pos.X + inset.X, y = pos.Y + inset.Y },
+			}, hudHit())
+		end
+		if id and modules[id] and id ~= openName then
+			Panels.open(id)
+		else
+			Panels.close()
+		end
+	end)
 
 	-- the window is a CanvasGroup (one fade for everything); it is PAD bigger than the face on every side so the
 	-- close button's overhang and the shadow are not clipped

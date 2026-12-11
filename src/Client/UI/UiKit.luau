@@ -155,6 +155,35 @@ function Ui.gradient(parent: Instance, top: number, bottom: number, rotation: nu
 	}, parent)
 end
 
+-- The background Frame of a CanvasGroup face (made on first use, ZIndex 0 so it sits under every child). Paint
+-- gradients here, never on the CanvasGroup itself. The group's own corner radius clips it.
+function Ui.canvasFill(face: GuiObject, flat: number?): Frame
+	local existing = face:FindFirstChild("FillBg")
+	if existing and existing:IsA("Frame") then
+		return existing
+	end
+	return Ui.make("Frame", {
+		Name = "FillBg", Size = UDim2.fromScale(1, 1), BorderSizePixel = 0, ZIndex = 0, Active = false,
+		-- a gradient multiplies the fill, so it starts white; a flat face passes its colour
+		BackgroundColor3 = if flat then Ui.rgb(flat) else Color3.new(1, 1, 1),
+	}, face)
+end
+
+-- Replace the gradient on a canvas face's background (top to bottom, or `rotation`). Safe to call again.
+function Ui.setCanvasGradient(face: GuiObject, top: number, bottom: number, rotation: number?): UIGradient
+	local fill = Ui.canvasFill(face)
+	for _, c in fill:GetChildren() do
+		if c:IsA("UIGradient") then
+			Motion.cancelAll(c)
+			c:Destroy()
+		end
+	end
+	fill.BackgroundColor3 = Color3.new(1, 1, 1)
+	local g = Ui.gradient(fill, top, bottom, rotation or 90)
+	g.Name = "FaceGradient"
+	return g
+end
+
 local function rarityIdOf(key: string): string?
 	return string.match(key, "^rarity:(%a+)$")
 end
@@ -695,12 +724,18 @@ local function buildSurface(props: { [string]: any }, faceClass: string, parent:
 		BackgroundColor3 = if fill.top then Color3.new(1, 1, 1) else Ui.rgb(fill.flat),
 		ZIndex = 2,
 	}, holder)
+	Ui.corner(face, radius)
+	-- A UIGradient parented to a CanvasGroup tints the whole composited group, text and icons included (QA 11 Dec
+	-- issue 1). So a canvas face keeps its fill on a background Frame underneath the content; the group itself
+	-- stays untinted and only its GroupTransparency is ever touched.
+	local gradHost: Instance = face
 	if faceClass == "CanvasGroup" then
 		face.GroupTransparency = 0
+		face.BackgroundTransparency = 1
+		gradHost = Ui.canvasFill(face, if fill.top then nil else fill.flat)
 	end
-	Ui.corner(face, radius)
 	if fill.key then
-		Ui.gradientFor(face, fill.key).Name = "FaceGradient"
+		Ui.gradientFor(gradHost, fill.key).Name = "FaceGradient"
 	end
 	local strokeThickness: number = props.stroke or (if elev >= 3 then Theme.stroke.heavy elseif elev == 2 then Theme.stroke.thick elseif elev == 1 then Theme.stroke.normal else 0)
 	if strokeThickness > 0 then

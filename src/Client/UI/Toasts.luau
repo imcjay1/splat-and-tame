@@ -28,7 +28,8 @@ local rootFrame: Frame
 local container: Frame
 type View = { holder: Frame, face: CanvasGroup, count: TextLabel, countPill: Frame, label: TextLabel }
 local views: { [number]: View } = {}
-local paused = false
+local pause = ToastQueue.newPause()
+local pausedAt = 0
 local held: { ToastQueue.Held } = {}
 
 local function numberFmt(_: string, v: any): string
@@ -56,7 +57,8 @@ local function build(item: ToastQueue.Item)
 		Name = "Toast", Size = UDim2.new(1, 0, 0, ROW_H), Position = UDim2.fromOffset(0, ToastQueue.slotY(#queue.items) - 16),
 		radius = Theme.radius.pill, elevation = 1, fill = tone[2], stroke = Theme.stroke.normal, canvas = true,
 	}, container)
-	Ui.gradient(face, TierStyle.ensureContrast(tone[1], 0xFFFFFF, 4.5), TierStyle.ensureContrast(tone[2], 0xFFFFFF, 4.5), 90).Name = "ToneGradient"
+	-- on the background frame, not the CanvasGroup: a group gradient would tint the text and icon too
+	Ui.setCanvasGradient(face, TierStyle.ensureContrast(tone[1], 0xFFFFFF, 4.5), TierStyle.ensureContrast(tone[2], 0xFFFFFF, 4.5), 90)
 	face.GroupTransparency = 1
 	local creatureIcon = Ui.creatureIcon(face, Deps.Config.Icons, iconFor[item.id], true, { Size = UDim2.fromOffset(ROW_H - 10, ROW_H - 10), Position = UDim2.fromOffset(8, 5), ZIndex = 5 })
 	if not creatureIcon then
@@ -137,25 +139,39 @@ local function reallyShow(key: string, text: string, tone: string, seconds: numb
 end
 
 function Toasts.showText(key: string, text: string, tone: string, seconds: number?, creatureId: string?)
-	if paused then
+	if ToastQueue.isPaused(pause) then
 		ToastQueue.hold(held, { key = key, text = text, tone = tone, seconds = seconds, creatureId = creatureId, count = 1 }, 6)
 		return
 	end
 	reallyShow(key, text, tone, seconds, creatureId, 1)
 end
 
--- Big reveals pause the toasts (queued, not shown) and flush them afterwards.
-function Toasts.setPaused(on: boolean)
-	if paused == on then
+-- Big reveals and the rebirth stack pause the toasts. New ones wait in `held`; rows already on screen fade out so
+-- they cannot sit over the reveal and give the creature away (QA 11 Dec issue 2), and come back with the time they
+-- had left once every owner has let go. `owner` names who is pausing ("cinematic", "rebirth").
+function Toasts.setPaused(on: boolean, owner: string?)
+	if not ToastQueue.setPause(pause, owner or "cinematic", on) then
 		return
 	end
-	paused = on
-	if not on then
-		local list = held
-		held = {}
-		for _, h in list do
-			reallyShow(h.key, h.text, h.tone, h.seconds, h.creatureId, h.count)
+	if on then
+		pausedAt = os.clock()
+		for _, v in views do
+			Motion.cancelAll(v.holder)
+			Motion.cancelAll(v.face)
+			Motion.tween(v.face, 0.15, "exit", { GroupTransparency = 1 })
 		end
+		return
+	end
+	ToastQueue.shift(queue, os.clock() - pausedAt)
+	for _, v in views do
+		Motion.cancelAll(v.face)
+		Motion.tween(v.face, 0.25, "standard", { GroupTransparency = 0 })
+	end
+	layoutRows()
+	local list = held
+	held = {}
+	for _, h in list do
+		reallyShow(h.key, h.text, h.tone, h.seconds, h.creatureId, h.count)
 	end
 end
 
@@ -171,12 +187,14 @@ function Toasts.show(key: string, params: { [string]: any }?)
 	if key == "IslandUnlocked" and okC and not (Celeb :: any).allowUnlock() then
 		return -- a rebirth re-unlocked it: no toast, no ribbon
 	end
-	Toasts.showText(key, Copy.render(entry.text, params, numberFmt), entry.tone, entry.seconds, creatureId)
-	-- celebrations that ride on a toast key (island ribbon, rebirth): the module sits beside this one
+	-- celebrations that ride on a toast key (island ribbon, rebirth): the module sits beside this one. They run first
+	-- so the rebirth stack can pause the toasts before "Rebirth 1 complete" would show over its REBIRTH word; the
+	-- toast then waits in `held` and shows when the stack ends (spec 5.3: toast after).
 	local ok, Celebrations = pcall(require, script.Parent.Celebrations)
 	if ok then
 		(Celebrations :: any).onToast(key, params)
 	end
+	Toasts.showText(key, Copy.render(entry.text, params, numberFmt), entry.tone, entry.seconds, creatureId)
 end
 
 -- Result code of a failed C2S Function -> toast.
@@ -208,7 +226,7 @@ function Toasts.init(_root: Instance)
 	rootFrame = root
 	container = Ui.make("Frame", { Name = "Toasts", BackgroundTransparency = 1, Size = UDim2.fromOffset(300, 144), ZIndex = 5, Active = false }, root)
 	RunService.Heartbeat:Connect(function()
-		if paused then
+		if ToastQueue.isPaused(pause) then
 			return
 		end
 		local gone = ToastQueue.update(queue, os.clock())

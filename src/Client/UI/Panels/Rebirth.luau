@@ -138,6 +138,8 @@ return {
 			local btn = Kit.action(btnRow, api, Copy.panels.rebirthHold, true, function() end, {
 				variant = "gold", width = bw, height = r.button, AnchorPoint = Vector2.new(0.5, 0), Position = UDim2.fromScale(0.5, 0),
 				size = Kit.type("heading"), breathe = true, quiet = true,
+				-- the glow ring stays inside the 10 px list gap above the button, so it never lies over the progress bar
+				glowScale = PanelModels.ringScale(r.button, 10, 6, 1.06),
 			})
 			-- white fill that sweeps left to right while held; drains in 0.2 s on an early release
 			local overlay = Ui.frame({ Name = "HoldFill", Size = UDim2.fromScale(0, 1), BackgroundColor3 = Ui.rgb(0xFFFFFF), BackgroundTransparency = 0.45, ZIndex = 12, Active = false }, btn)

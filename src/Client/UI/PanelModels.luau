@@ -424,6 +424,58 @@ function PanelModels.dailyTiles(form: string, landscape: boolean, innerW: number
 	return tiles, bh
 end
 
+-- Fit a Daily tile's reward text in a box `boxW` wide (QA 11 Dec issue 3: "10 min", "Candy" and "30 min" were cut to
+-- "10...", "Can...", "30..."). The runtime fitter was measuring before the tile had its width, so the size is worked
+-- out here instead, with a wide glyph allowance (heavy font plus outline). One line when it fits at `minSize`;
+-- otherwise two lines split at the space nearest the middle, or a single word shrinks (floor 9). Never cut with dots.
+PanelModels.DAILY_GLYPH = 0.72
+function PanelModels.dailyAmountFit(text: string, boxW: number, maxSize: number, minSize: number): { size: number, lines: { string } }
+	local avail = math.max(boxW - 4, 1)
+	local function sizeFor(s: string): number
+		local len = math.max(utf8.len(s) or #s, 1)
+		return math.floor(avail / (len * PanelModels.DAILY_GLYPH))
+	end
+	local one = sizeFor(text)
+	if one >= minSize then
+		return { size = math.min(one, maxSize), lines = { text } }
+	end
+	local best, bestDist = nil, math.huge
+	for i = 1, #text do
+		if string.sub(text, i, i) == " " and math.abs(i - #text / 2) < bestDist then
+			best, bestDist = i, math.abs(i - #text / 2)
+		end
+	end
+	if not best then
+		-- one long word: a smaller single line beats a word broken in two (never below 9)
+		return { size = math.max(one, 9), lines = { text } }
+	end
+	local a, b = string.sub(text, 1, best - 1), string.sub(text, best + 1)
+	return { size = math.max(math.min(sizeFor(a), sizeFor(b), maxSize), 9), lines = { a, b } }
+end
+
+-- Scale for a button's breathing glow ring so the ring stays inside the free gap above and below the button
+-- (QA 11 Dec issue 6: the Rebirth ring overlapped the progress bar). `gap` is the layout padding to the next row,
+-- `stroke` the ring's own outline, `peak` the breathe scale of the button. Clamped to a ring that still reads.
+function PanelModels.ringScale(buttonH: number, gap: number, stroke: number, peak: number): number
+	local allow = math.max(gap - 2 - stroke, 0)
+	local k = (buttonH + 2 * allow) / math.max(buttonH, 1) / math.max(peak, 1)
+	return math.clamp(k, 1.02, 1.4)
+end
+
+-- Which HUD side button, if any, a point lands on: rects is { { id, x, y, w, h } } in the same space as `points`.
+-- Several points are tried because a tap reports its position with and without the top-bar inset.
+export type HitRect = { id: string, x: number, y: number, w: number, h: number }
+function PanelModels.hitButton(points: { { x: number, y: number } }, rects: { HitRect }): string?
+	for _, p in points do
+		for _, r in rects do
+			if p.x >= r.x and p.x <= r.x + r.w and p.y >= r.y and p.y <= r.y + r.h then
+				return r.id
+			end
+		end
+	end
+	return nil
+end
+
 export type PathDot = { x: number, y: number, segment: number, order: number } -- segment i links day i to day i+1
 -- Dotted path (5 px dots, 7 px apart) between tile centres, only inside a row (rows wrap on phone portrait).
 function PanelModels.pathDots(tiles: { DailyTile }): { PathDot }

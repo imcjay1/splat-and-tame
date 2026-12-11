@@ -1,6 +1,6 @@
 --!strict
 -- One-off celebrations that ride on a toast key (spec 5.3): the island-unlocked ribbon and the rebirth sequence.
--- Toasts.show calls Celebrations.onToast(key, params) after it queues its own toast; the toast still shows.
+-- Toasts.show calls Celebrations.onToast(key, params) before it shows its own toast (so the rebirth stack can hold it back).
 -- Own ScreenGui (DisplayOrder 27: above the panels, below the cinematic card and SplatFx). Roblox runtime.
 
 local Players = game:GetService("Players")
@@ -16,6 +16,7 @@ local Hud = require(script.Parent.Hud)
 local Layout = require(script.Parent.Layout)
 local Motion = require(script.Parent.Motion)
 local Theme = require(script.Parent.Theme)
+local Toasts = require(script.Parent.Toasts)
 local Ui = require(script.Parent.UiKit)
 local UnlockGate = require(script.Parent.UnlockGate)
 
@@ -107,12 +108,8 @@ function Celebrations.islandUnlocked(name: string, palette: { number })
 		Name = "UnlockRibbon", Size = UDim2.fromOffset(width, 96), AnchorPoint = Vector2.new(0.5, 0.5),
 		Position = UDim2.new(0.5, 0, 0, centreY - 140), radius = Theme.radius.large, elevation = 3, fill = c1, canvas = true, ZIndex = 5,
 	}, r)
-	for _, ch in face:GetChildren() do
-		if ch:IsA("UIGradient") then
-			ch:Destroy()
-		end
-	end
-	Ui.gradient(face, Theme.lerpHex(c1, 0xFFFFFF, 0.12), c2, 0).Name = "FaceGradient"
+	-- the ribbon face is a CanvasGroup: its colour goes on the background frame so the title and icon stay white
+	Ui.setCanvasGradient(face, Theme.lerpHex(c1, 0xFFFFFF, 0.12), c2, 0)
 	local rayHost = Ui.make("Frame", { Name = "RayHost", BackgroundTransparency = 1, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromOffset(width / 2, 48), Size = UDim2.fromOffset(120, 120), ZIndex = 3, Active = false }, holder)
 	local sub = Ui.text({ text = Copy.celebrate.islandUnlocked, type = "body", colour = Theme.colours.white, Size = UDim2.new(1, -120, 0, 24), Position = UDim2.fromOffset(100, 12), align = Enum.TextXAlignment.Left, ZIndex = 8 }, face)
 	sub.Name = "Sub"
@@ -159,6 +156,11 @@ function Celebrations.rebirth(oldMult: number, newMult: number)
 	end
 	busyUntil = now + 2.4
 	UnlockGate.rebirthDone(unlockGate, now)
+	-- "Rebirth N complete" waits until the stack has gone (spec 5.3: toast after), and nothing else shows over it
+	Toasts.setPaused(true, "rebirth")
+	task.delay(2.2, function()
+		Toasts.setPaused(false, "rebirth")
+	end)
 	local _, _, scale = viewport()
 	local abs = g.AbsoluteSize
 	Hud.setHidden(true)

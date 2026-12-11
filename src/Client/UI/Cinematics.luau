@@ -35,6 +35,7 @@ local Layout = require(script.Parent.Layout)
 local Motion = require(script.Parent.Motion)
 local Panels = require(script.Parent.Panels)
 local Sky = require(script.Parent.Sky)
+local SkipPlace = require(script.Parent.SkipPlace)
 local Sounds = require(script.Parent.Sounds)
 local Theme = require(script.Parent.Theme)
 local TierWord = require(script.Parent.TierWord)
@@ -157,7 +158,12 @@ local function ensureGui()
 	Ui.corner(ui.cardShadow, Theme.radius.xl)
 	local card = Ui.make("CanvasGroup", { Name = "Card", BackgroundColor3 = Color3.new(1, 1, 1), BackgroundTransparency = 0.05, BorderSizePixel = 0, AutomaticSize = Enum.AutomaticSize.Y, Size = UDim2.fromScale(1, 0), ZIndex = 5 }, holder)
 	Ui.corner(card, Theme.radius.xl)
-	ui.cardFace = Ui.gradient(card, Theme.colours.surfaceTop, Theme.colours.panel, 90)
+	-- The face colour lives on a background frame under the content. A UIGradient on the CanvasGroup itself tints the
+	-- tier word and every text row (QA 11 Dec issue 5: dark text on a dark plate).
+	card.BackgroundTransparency = 1
+	local cardFill = Ui.canvasFill(card)
+	cardFill.BackgroundTransparency = 0.05
+	ui.cardFace = Ui.gradient(cardFill, Theme.colours.surfaceTop, Theme.colours.panel, 90)
 	ui.cardStroke = Ui.stroke(card, Theme.stroke.heavy, Theme.colours.ink)
 	ui.cardStroke.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
 	-- The list layout lives on an inner Content frame, never on the card itself: Ui.shineLayer (and any other overlay)
@@ -187,7 +193,7 @@ local function ensureGui()
 	ui.meta = row("Meta", 5, 22, 18)
 	ui.rows = { ui.name, ui.finish, ui.odds, ui.meta }
 
-	ui.skip = Ui.button({ Name = "Skip", text = Copy.buttons.skip, width = 150, height = 56, variant = "neutral", size = 22, AnchorPoint = Vector2.new(0.5, 1), ZIndex = 7 }, root)
+	ui.skip = Ui.button({ Name = "Skip", text = Copy.buttons.skip, width = 150, height = 56, variant = "neutral", size = 22, AnchorPoint = Vector2.zero, ZIndex = 7 }, root)
 	ui.skip.Visible = false
 end
 
@@ -505,6 +511,7 @@ local function runOne(item: CinematicQueue.Item)
 	local done = false
 	local skipped = false
 	local skipClock = 0
+	local skipSpot: SkipPlace.Spot? = nil
 	local t0 = os.clock()
 	local cueIndex = 1
 	local cues = (Sounds.cues :: any)[plan.id] or {}
@@ -962,10 +969,24 @@ local function runOne(item: CinematicQueue.Item)
 			end
 		end
 
-		-- skip button: stays above the letterbox
+		-- skip button: inside the letterbox bars and clear of the card's rect on every device size (QA 11 Dec issue 4).
+		-- It takes a corner; SkipPlace keeps the last corner while it stays clear so the button never jumps.
 		ui.skip.Visible = frame.skipAvailable and not skipped
 		local barFrac = FxScreen.barFraction(layers.letterbox)
-		ui.skip.Position = UDim2.new(0.5, 0, 1 - barFrac, -(Layout.margins(nil, scale).bottom + 4))
+		local margin = Layout.margins(nil, scale)
+		local cardH = ui.cardHolder.AbsoluteSize.Y / scale / math.max(pose.scale, 0.01)
+		local cardRect: SkipPlace.Rect? = nil
+		if cardH > 1 then
+			cardRect = { x = vw / 2 - cw / 2, y = centreY - cardH / 2, w = cw, h = cardH }
+		end
+		local skipSize = ui.skip.AbsoluteSize / scale
+		local spot, rect = SkipPlace.pick(
+			{ w = vw, h = vh }, { w = math.max(skipSize.X, 150), h = math.max(skipSize.Y, 56) },
+			{ top = barFrac * vh + margin.top + 4, bottom = barFrac * vh + margin.bottom + 4, left = margin.left, right = margin.right },
+			cardRect, skipSpot
+		)
+		skipSpot = spot
+		ui.skip.Position = UDim2.fromOffset(rect.x, rect.y)
 
 		-- camera
 		if takeCamera then

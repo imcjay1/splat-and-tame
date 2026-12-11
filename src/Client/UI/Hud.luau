@@ -413,6 +413,20 @@ function Hud.buttonCount(): number
 	return #buttonDefs
 end
 
+-- On-screen rects of the side buttons (AbsolutePosition space), for Panels' backdrop: a tap on a side button while
+-- another panel is open must switch to that panel (spec 4.1), but the panel backdrop sits above the HUD and takes the tap.
+function Hud.sideRects(): { { id: string, x: number, y: number, w: number, h: number } }
+	local out = {}
+	for _, def in buttonDefs do
+		local b = els.buttons and els.buttons[def.id]
+		if b and b.holder and b.holder.Visible then
+			local p, sz = b.holder.AbsolutePosition, b.holder.AbsoluteSize
+			table.insert(out, { id = def.id, x = p.X, y = p.Y, w = sz.X, h = sz.Y })
+		end
+	end
+	return out
+end
+
 function Hud.onButton(id: string, fn: () -> ())
 	buttonHandlers[id] = fn
 end

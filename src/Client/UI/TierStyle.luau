@@ -84,6 +84,19 @@ function TierStyle.ensureContrast(fill: number, text: number, minRatio: number):
 	return out
 end
 
+-- Rich face for a rarity banner (top, bottom). The gradient now sits on a background Frame under the text, so it no
+-- longer multiplies the glyphs and the faces can be the tier's own colour; each stop is only darkened as far as white
+-- text needs to clear 4.5:1 on it. Secret's own colours are near black, so it gets a deep violet instead.
+function TierStyle.bannerFace(r: Row): (number, number)
+	local top, bottom
+	if r.animated == "aurora" then
+		top, bottom = 0x6A48E0, 0x3A2790
+	else
+		top, bottom = TierStyle.lerp(r.bottom, r.top, 0.35), r.bottom
+	end
+	return TierStyle.ensureContrast(top, 0xFFFFFF, 4.5), TierStyle.ensureContrast(bottom, 0xFFFFFF, 4.5)
+end
+
 -- Ink outline on banner text: none on the dark tier faces (an outline centred on small glyphs eats the white fill and
 -- the text reads as ink on ink, QA 10 Dec issue 2), a hairline on the accent faces.
 function TierStyle.bannerStroke(style: string): number

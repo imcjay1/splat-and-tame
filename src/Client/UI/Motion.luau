@@ -1289,7 +1289,7 @@ function Motion.shine(frame: GuiObject, opts: { period: number?, angle: number?,
 end
 
 ------------------------------------------------------------------------ breathe
-function Motion.breathe(inst: GuiObject, opts: { peak: number?, period: number?, glow: number? }?): Handle
+function Motion.breathe(inst: GuiObject, opts: { peak: number?, period: number?, glow: number?, glowScale: number? }?): Handle
 	local o = opts or {}
 	if Motion.isReduced() or atCap() then
 		return doneHandle()
@@ -1301,7 +1301,7 @@ function Motion.breathe(inst: GuiObject, opts: { peak: number?, period: number?,
 	local specs: { any } = { { inst = sc, dur = period, ease = "sine", goal = { Scale = o.peak or 1.06 }, reverses = true } }
 	local ring: any = nil
 	if o.glow then
-		ring = Ui().glowRing(host, o.glow, 1.4)
+		ring = Ui().glowRing(host, o.glow, o.glowScale or 1.4)
 		local target, prop = Ui().ringTransparency(ring)
 		setProp(target, prop, 0.65)
 		table.insert(specs, { inst = target, dur = period, ease = "sine", goal = { [prop] = 0.35 }, reverses = true })
