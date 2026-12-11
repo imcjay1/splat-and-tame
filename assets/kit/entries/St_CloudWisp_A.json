@@ -1,0 +1,86 @@
+{
+  "name": "St_CloudWisp_A",
+  "def": "tools/voxel/defs/storm/St_CloudWisp.py",
+  "variant": "A",
+  "category": "prop",
+  "tags": [
+    "storm",
+    "decor",
+    "cloud"
+  ],
+  "island": "storm",
+  "palettes": [
+    "storm"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    24,
+    12,
+    16
+  ],
+  "footprintStuds": [
+    12.0,
+    6.0,
+    8.0
+  ],
+  "meshSizeStuds": [
+    12.0,
+    3.0,
+    5.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -3.5,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 328,
+  "budget": 1400,
+  "overBudget": false,
+  "voxelCount": 772,
+  "atlas": {
+    "width": 256,
+    "height": 128,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "St_CloudWisp_A",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 328,
+      "size": [
+        12.0,
+        3.0,
+        5.0
+      ],
+      "centre": [
+        0.0,
+        3.5,
+        0.0
+      ],
+      "transparency": 0.0,
+      "colour": null
+    }
+  ],
+  "geometryHash": "c21bddaaeb75b308",
+  "textureHash": {
+    "storm": "65905e4a69f0b55a"
+  },
+  "files": {
+    "glb": "assets/kit/meshes/St_CloudWisp_A.glb",
+    "texture:storm": "assets/kit/textures/St_CloudWisp_A__storm.png",
+    "preview:storm": "assets/kit/previews/St_CloudWisp_A__storm.png"
+  },
+  "timings": {
+    "build": 0.001,
+    "mesh": 0.01,
+    "bake": 0.05,
+    "render": 0.534
+  },
+  "roblox": {
+    "model": null,
+    "textures": {}
+  }
+}

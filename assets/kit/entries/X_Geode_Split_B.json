@@ -1,0 +1,106 @@
+{
+  "name": "X_Geode_Split_B",
+  "def": "tools/voxel/defs/crystal/X_Geode_Split.py",
+  "variant": "B",
+  "category": "rock",
+  "tags": [
+    "crystal",
+    "landmark",
+    "solid"
+  ],
+  "island": "crystal",
+  "palettes": [
+    "crystal"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    40,
+    36,
+    40
+  ],
+  "footprintStuds": [
+    20.0,
+    18.0,
+    20.0
+  ],
+  "meshSizeStuds": [
+    18.0,
+    18.0,
+    18.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -9.0,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 3310,
+  "budget": 6000,
+  "overBudget": false,
+  "voxelCount": 20994,
+  "atlas": {
+    "width": 512,
+    "height": 512,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "X_Geode_Split_B",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 3302,
+      "size": [
+        18.0,
+        18.0,
+        18.0
+      ],
+      "centre": [
+        0.0,
+        9.0,
+        0.0
+      ],
+      "transparency": 0.0,
+      "colour": null
+    },
+    {
+      "name": "X_Geode_Split_B_Glow",
+      "material": "Neon",
+      "textured": false,
+      "tris": 8,
+      "size": [
+        0.5,
+        4.5,
+        0.5
+      ],
+      "centre": [
+        0.25,
+        12.25,
+        -1.25
+      ],
+      "transparency": 0.0,
+      "colour": {
+        "crystal": "#9AD8FF"
+      }
+    }
+  ],
+  "geometryHash": "63b0fad77d3bcbbb",
+  "textureHash": {
+    "crystal": "687d481528c394b4"
+  },
+  "files": {
+    "glb": "assets/kit/meshes/X_Geode_Split_B.glb",
+    "texture:crystal": "assets/kit/textures/X_Geode_Split_B__crystal.png",
+    "preview:crystal": "assets/kit/previews/X_Geode_Split_B__crystal.png"
+  },
+  "timings": {
+    "build": 0.061,
+    "mesh": 0.037,
+    "bake": 0.351,
+    "render": 1.782
+  },
+  "roblox": {
+    "model": null,
+    "textures": {}
+  }
+}

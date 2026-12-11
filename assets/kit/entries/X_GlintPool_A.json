@@ -1,0 +1,106 @@
+{
+  "name": "X_GlintPool_A",
+  "def": "tools/voxel/defs/crystal/X_GlintPool.py",
+  "variant": "A",
+  "category": "tile",
+  "tags": [
+    "ground",
+    "water",
+    "crystal"
+  ],
+  "island": "crystal",
+  "palettes": [
+    "crystal"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    32,
+    8,
+    32
+  ],
+  "footprintStuds": [
+    16.0,
+    4.0,
+    16.0
+  ],
+  "meshSizeStuds": [
+    16.0,
+    4.0,
+    16.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -2.0,
+    -0.0
+  ],
+  "groundY": 2.0,
+  "closedSides": [],
+  "tris": 548,
+  "budget": 1200,
+  "overBudget": false,
+  "voxelCount": 3038,
+  "atlas": {
+    "width": 256,
+    "height": 256,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "X_GlintPool_A",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 504,
+      "size": [
+        16.0,
+        4.0,
+        16.0
+      ],
+      "centre": [
+        0.0,
+        2.0,
+        0.0
+      ],
+      "transparency": 0.0,
+      "colour": null
+    },
+    {
+      "name": "X_GlintPool_A_Glow",
+      "material": "Neon",
+      "textured": false,
+      "tris": 44,
+      "size": [
+        9.0,
+        0.0,
+        7.5
+      ],
+      "centre": [
+        0.0,
+        1.5,
+        -0.25
+      ],
+      "transparency": 0.0,
+      "colour": {
+        "crystal": "#9AD8FF"
+      }
+    }
+  ],
+  "geometryHash": "ee01cb085c4151de",
+  "textureHash": {
+    "crystal": "4c97bcc75d417004"
+  },
+  "files": {
+    "glb": "assets/kit/meshes/X_GlintPool_A.glb",
+    "texture:crystal": "assets/kit/textures/X_GlintPool_A__crystal.png",
+    "preview:crystal": "assets/kit/previews/X_GlintPool_A__crystal.png"
+  },
+  "timings": {
+    "build": 0.002,
+    "mesh": 0.013,
+    "bake": 0.059,
+    "render": 0.834
+  },
+  "roblox": {
+    "model": null,
+    "textures": {}
+  }
+}

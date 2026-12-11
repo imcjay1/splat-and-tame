@@ -1,0 +1,106 @@
+{
+  "name": "St_TeslaCoil_A",
+  "def": "tools/voxel/defs/storm/St_TeslaCoil.py",
+  "variant": "A",
+  "category": "prop",
+  "tags": [
+    "storm",
+    "decor",
+    "solid"
+  ],
+  "island": "storm",
+  "palettes": [
+    "storm"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    24,
+    54,
+    24
+  ],
+  "footprintStuds": [
+    12.0,
+    27.0,
+    12.0
+  ],
+  "meshSizeStuds": [
+    10.0,
+    21.5,
+    6.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -10.75,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 466,
+  "budget": 2000,
+  "overBudget": false,
+  "voxelCount": 3104,
+  "atlas": {
+    "width": 256,
+    "height": 256,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "St_TeslaCoil_A",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 316,
+      "size": [
+        9.5,
+        19.5,
+        6.0
+      ],
+      "centre": [
+        -0.25,
+        9.75,
+        0.0
+      ],
+      "transparency": 0.0,
+      "colour": null
+    },
+    {
+      "name": "St_TeslaCoil_A_Glow",
+      "material": "Neon",
+      "textured": false,
+      "tris": 150,
+      "size": [
+        10.0,
+        11.5,
+        2.0
+      ],
+      "centre": [
+        0.0,
+        15.75,
+        0.0
+      ],
+      "transparency": 0.0,
+      "colour": {
+        "storm": "#3FE0D0"
+      }
+    }
+  ],
+  "geometryHash": "0d74cb2bc07c3d7c",
+  "textureHash": {
+    "storm": "877d8623512ccc17"
+  },
+  "files": {
+    "glb": "assets/kit/meshes/St_TeslaCoil_A.glb",
+    "texture:storm": "assets/kit/textures/St_TeslaCoil_A__storm.png",
+    "preview:storm": "assets/kit/previews/St_TeslaCoil_A__storm.png"
+  },
+  "timings": {
+    "build": 0.037,
+    "mesh": 0.014,
+    "bake": 0.053,
+    "render": 0.371
+  },
+  "roblox": {
+    "model": null,
+    "textures": {}
+  }
+}

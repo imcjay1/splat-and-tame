@@ -1,0 +1,107 @@
+{
+  "name": "X_QuarryCrane_A",
+  "def": "tools/voxel/defs/crystal/X_QuarryCrane.py",
+  "variant": "A",
+  "category": "building",
+  "tags": [
+    "building",
+    "decor",
+    "solid",
+    "crystal"
+  ],
+  "island": "crystal",
+  "palettes": [
+    "crystal"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    40,
+    60,
+    24
+  ],
+  "footprintStuds": [
+    20.0,
+    30.0,
+    12.0
+  ],
+  "meshSizeStuds": [
+    19.5,
+    26.5,
+    10.0
+  ],
+  "pivotOffset": [
+    -0.25,
+    -13.25,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 744,
+  "budget": 4000,
+  "overBudget": false,
+  "voxelCount": 5289,
+  "atlas": {
+    "width": 512,
+    "height": 512,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "X_QuarryCrane_A",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 734,
+      "size": [
+        19.5,
+        26.0,
+        10.0
+      ],
+      "centre": [
+        0.25,
+        13.0,
+        0.0
+      ],
+      "transparency": 0.0,
+      "colour": null
+    },
+    {
+      "name": "X_QuarryCrane_A_Glow",
+      "material": "Neon",
+      "textured": false,
+      "tris": 10,
+      "size": [
+        0.5,
+        0.5,
+        0.5
+      ],
+      "centre": [
+        -4.75,
+        26.25,
+        0.25
+      ],
+      "transparency": 0.0,
+      "colour": {
+        "crystal": "#9AD8FF"
+      }
+    }
+  ],
+  "geometryHash": "dfe7179aea1a5df6",
+  "textureHash": {
+    "crystal": "221053a7235b4cb4"
+  },
+  "files": {
+    "glb": "assets/kit/meshes/X_QuarryCrane_A.glb",
+    "texture:crystal": "assets/kit/textures/X_QuarryCrane_A__crystal.png",
+    "preview:crystal": "assets/kit/previews/X_QuarryCrane_A__crystal.png"
+  },
+  "timings": {
+    "build": 0.03,
+    "mesh": 0.049,
+    "bake": 0.128,
+    "render": 0.748
+  },
+  "roblox": {
+    "model": null,
+    "textures": {}
+  }
+}

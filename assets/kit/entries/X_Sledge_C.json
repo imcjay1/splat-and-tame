@@ -1,0 +1,85 @@
+{
+  "name": "X_Sledge_C",
+  "def": "tools/voxel/defs/crystal/X_Sledge.py",
+  "variant": "C",
+  "category": "prop",
+  "tags": [
+    "decor",
+    "crystal"
+  ],
+  "island": "crystal",
+  "palettes": [
+    "crystal"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    20,
+    14,
+    28
+  ],
+  "footprintStuds": [
+    10.0,
+    7.0,
+    14.0
+  ],
+  "meshSizeStuds": [
+    7.0,
+    6.0,
+    13.5
+  ],
+  "pivotOffset": [
+    -0.0,
+    -3.0,
+    0.25
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 332,
+  "budget": 900,
+  "overBudget": false,
+  "voxelCount": 1220,
+  "atlas": {
+    "width": 256,
+    "height": 256,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "X_Sledge_C",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 332,
+      "size": [
+        7.0,
+        6.0,
+        13.5
+      ],
+      "centre": [
+        0.0,
+        3.0,
+        -0.25
+      ],
+      "transparency": 0.0,
+      "colour": null
+    }
+  ],
+  "geometryHash": "aeb62f17f06bbe3b",
+  "textureHash": {
+    "crystal": "021d6434cb3bc53b"
+  },
+  "files": {
+    "glb": "assets/kit/meshes/X_Sledge_C.glb",
+    "texture:crystal": "assets/kit/textures/X_Sledge_C__crystal.png",
+    "preview:crystal": "assets/kit/previews/X_Sledge_C__crystal.png"
+  },
+  "timings": {
+    "build": 0.001,
+    "mesh": 0.014,
+    "bake": 0.072,
+    "render": 0.794
+  },
+  "roblox": {
+    "model": null,
+    "textures": {}
+  }
+}

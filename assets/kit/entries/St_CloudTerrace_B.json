@@ -1,0 +1,87 @@
+{
+  "name": "St_CloudTerrace_B",
+  "def": "tools/voxel/defs/storm/St_CloudTerrace.py",
+  "variant": "B",
+  "category": "tile",
+  "tags": [
+    "tile",
+    "walkable",
+    "cloud",
+    "storm"
+  ],
+  "island": "storm",
+  "palettes": [
+    "storm"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    32,
+    14,
+    32
+  ],
+  "footprintStuds": [
+    16.0,
+    7.0,
+    16.0
+  ],
+  "meshSizeStuds": [
+    15.0,
+    5.5,
+    15.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -3.75,
+    -0.0
+  ],
+  "groundY": 6.0,
+  "closedSides": [],
+  "tris": 268,
+  "budget": 1800,
+  "overBudget": false,
+  "voxelCount": 6776,
+  "atlas": {
+    "width": 512,
+    "height": 256,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "St_CloudTerrace_B",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 268,
+      "size": [
+        15.0,
+        5.5,
+        15.0
+      ],
+      "centre": [
+        0.0,
+        3.75,
+        0.0
+      ],
+      "transparency": 0.0,
+      "colour": null
+    }
+  ],
+  "geometryHash": "70d76a81611742c4",
+  "textureHash": {
+    "storm": "3c955f2db0aa5c96"
+  },
+  "files": {
+    "glb": "assets/kit/meshes/St_CloudTerrace_B.glb",
+    "texture:storm": "assets/kit/textures/St_CloudTerrace_B__storm.png",
+    "preview:storm": "assets/kit/previews/St_CloudTerrace_B__storm.png"
+  },
+  "timings": {
+    "build": 0.001,
+    "mesh": 0.011,
+    "bake": 0.046,
+    "render": 1.069
+  },
+  "roblox": {
+    "model": null,
+    "textures": {}
+  }
+}

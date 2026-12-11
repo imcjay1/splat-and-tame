@@ -1,0 +1,106 @@
+{
+  "name": "St_BoltStone_B",
+  "def": "tools/voxel/defs/storm/St_BoltStone.py",
+  "variant": "B",
+  "category": "rock",
+  "tags": [
+    "rock",
+    "storm",
+    "solid"
+  ],
+  "island": "storm",
+  "palettes": [
+    "storm"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    28,
+    22,
+    26
+  ],
+  "footprintStuds": [
+    14.0,
+    11.0,
+    13.0
+  ],
+  "meshSizeStuds": [
+    12.5,
+    6.0,
+    10.5
+  ],
+  "pivotOffset": [
+    0.25,
+    -3.0,
+    0.25
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 1340,
+  "budget": 2000,
+  "overBudget": false,
+  "voxelCount": 2867,
+  "atlas": {
+    "width": 256,
+    "height": 256,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "St_BoltStone_B",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 1276,
+      "size": [
+        12.5,
+        6.0,
+        10.5
+      ],
+      "centre": [
+        -0.25,
+        3.0,
+        -0.25
+      ],
+      "transparency": 0.0,
+      "colour": null
+    },
+    {
+      "name": "St_BoltStone_B_Glow",
+      "material": "Neon",
+      "textured": false,
+      "tris": 64,
+      "size": [
+        5.0,
+        3.5,
+        4.0
+      ],
+      "centre": [
+        -0.5,
+        4.25,
+        -2.5
+      ],
+      "transparency": 0.0,
+      "colour": {
+        "storm": "#3FE0D0"
+      }
+    }
+  ],
+  "geometryHash": "7969096546333826",
+  "textureHash": {
+    "storm": "c8e70949aa25d387"
+  },
+  "files": {
+    "glb": "assets/kit/meshes/St_BoltStone_B.glb",
+    "texture:storm": "assets/kit/textures/St_BoltStone_B__storm.png",
+    "preview:storm": "assets/kit/previews/St_BoltStone_B__storm.png"
+  },
+  "timings": {
+    "build": 0.035,
+    "mesh": 0.006,
+    "bake": 0.05,
+    "render": 1.007
+  },
+  "roblox": {
+    "model": null,
+    "textures": {}
+  }
+}

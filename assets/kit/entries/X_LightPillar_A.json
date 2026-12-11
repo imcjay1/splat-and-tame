@@ -1,0 +1,106 @@
+{
+  "name": "X_LightPillar_A",
+  "def": "tools/voxel/defs/crystal/X_LightPillar.py",
+  "variant": "A",
+  "category": "prop",
+  "tags": [
+    "crystal",
+    "decor",
+    "solid"
+  ],
+  "island": "crystal",
+  "palettes": [
+    "crystal"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    16,
+    56,
+    16
+  ],
+  "footprintStuds": [
+    8.0,
+    28.0,
+    8.0
+  ],
+  "meshSizeStuds": [
+    6.0,
+    24.5,
+    6.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -12.25,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 374,
+  "budget": 1500,
+  "overBudget": false,
+  "voxelCount": 1412,
+  "atlas": {
+    "width": 256,
+    "height": 256,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "X_LightPillar_A",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 358,
+      "size": [
+        6.0,
+        24.5,
+        6.0
+      ],
+      "centre": [
+        0.0,
+        12.25,
+        0.0
+      ],
+      "transparency": 0.0,
+      "colour": null
+    },
+    {
+      "name": "X_LightPillar_A_Glow",
+      "material": "Neon",
+      "textured": false,
+      "tris": 16,
+      "size": [
+        2.0,
+        21.0,
+        2.0
+      ],
+      "centre": [
+        0.5,
+        13.5,
+        -0.5
+      ],
+      "transparency": 0.0,
+      "colour": {
+        "crystal": "#9AD8FF"
+      }
+    }
+  ],
+  "geometryHash": "f5d296cfa2580589",
+  "textureHash": {
+    "crystal": "d43d8bb45724091b"
+  },
+  "files": {
+    "glb": "assets/kit/meshes/X_LightPillar_A.glb",
+    "texture:crystal": "assets/kit/textures/X_LightPillar_A__crystal.png",
+    "preview:crystal": "assets/kit/previews/X_LightPillar_A__crystal.png"
+  },
+  "timings": {
+    "build": 0.001,
+    "mesh": 0.011,
+    "bake": 0.037,
+    "render": 0.275
+  },
+  "roblox": {
+    "model": null,
+    "textures": {}
+  }
+}

@@ -1,0 +1,86 @@
+{
+  "name": "St_AirshipHull_B",
+  "def": "tools/voxel/defs/storm/St_AirshipHull.py",
+  "variant": "B",
+  "category": "building",
+  "tags": [
+    "storm",
+    "decor",
+    "solid"
+  ],
+  "island": "storm",
+  "palettes": [
+    "storm"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    52,
+    34,
+    30
+  ],
+  "footprintStuds": [
+    26.0,
+    17.0,
+    15.0
+  ],
+  "meshSizeStuds": [
+    19.5,
+    12.5,
+    13.5
+  ],
+  "pivotOffset": [
+    -2.75,
+    -6.75,
+    0.25
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 1286,
+  "budget": 4000,
+  "overBudget": false,
+  "voxelCount": 4633,
+  "atlas": {
+    "width": 512,
+    "height": 512,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "St_AirshipHull_B",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 1286,
+      "size": [
+        19.5,
+        12.5,
+        13.5
+      ],
+      "centre": [
+        2.75,
+        6.75,
+        -0.25
+      ],
+      "transparency": 0.0,
+      "colour": null
+    }
+  ],
+  "geometryHash": "c83ad93c67a953fd",
+  "textureHash": {
+    "storm": "ff4df97afba9a076"
+  },
+  "files": {
+    "glb": "assets/kit/meshes/St_AirshipHull_B.glb",
+    "texture:storm": "assets/kit/textures/St_AirshipHull_B__storm.png",
+    "preview:storm": "assets/kit/previews/St_AirshipHull_B__storm.png"
+  },
+  "timings": {
+    "build": 0.08,
+    "mesh": 0.026,
+    "bake": 0.182,
+    "render": 1.656
+  },
+  "roblox": {
+    "model": null,
+    "textures": {}
+  }
+}

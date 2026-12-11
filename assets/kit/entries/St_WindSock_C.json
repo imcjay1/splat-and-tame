@@ -1,0 +1,86 @@
+{
+  "name": "St_WindSock_C",
+  "def": "tools/voxel/defs/storm/St_WindSock.py",
+  "variant": "C",
+  "category": "prop",
+  "tags": [
+    "storm",
+    "decor",
+    "solid"
+  ],
+  "island": "storm",
+  "palettes": [
+    "storm"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    28,
+    44,
+    12
+  ],
+  "footprintStuds": [
+    14.0,
+    22.0,
+    6.0
+  ],
+  "meshSizeStuds": [
+    12.5,
+    21.0,
+    5.0
+  ],
+  "pivotOffset": [
+    0.25,
+    -10.5,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 292,
+  "budget": 1000,
+  "overBudget": false,
+  "voxelCount": 792,
+  "atlas": {
+    "width": 256,
+    "height": 256,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "St_WindSock_C",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 292,
+      "size": [
+        12.5,
+        21.0,
+        5.0
+      ],
+      "centre": [
+        -0.25,
+        10.5,
+        0.0
+      ],
+      "transparency": 0.0,
+      "colour": null
+    }
+  ],
+  "geometryHash": "854df047ce8876bf",
+  "textureHash": {
+    "storm": "ee19e7712c18ceaa"
+  },
+  "files": {
+    "glb": "assets/kit/meshes/St_WindSock_C.glb",
+    "texture:storm": "assets/kit/textures/St_WindSock_C__storm.png",
+    "preview:storm": "assets/kit/previews/St_WindSock_C__storm.png"
+  },
+  "timings": {
+    "build": 0.026,
+    "mesh": 0.002,
+    "bake": 0.097,
+    "render": 0.589
+  },
+  "roblox": {
+    "model": null,
+    "textures": {}
+  }
+}

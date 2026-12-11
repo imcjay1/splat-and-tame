@@ -1,0 +1,106 @@
+{
+  "name": "St_BounceVent_C",
+  "def": "tools/voxel/defs/storm/St_BounceVent.py",
+  "variant": "C",
+  "category": "prop",
+  "tags": [
+    "storm",
+    "decor",
+    "walkable"
+  ],
+  "island": "storm",
+  "palettes": [
+    "storm"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    24,
+    22,
+    24
+  ],
+  "footprintStuds": [
+    12.0,
+    11.0,
+    12.0
+  ],
+  "meshSizeStuds": [
+    12.0,
+    10.0,
+    12.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -5.0,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 608,
+  "budget": 1500,
+  "overBudget": false,
+  "voxelCount": 2828,
+  "atlas": {
+    "width": 256,
+    "height": 256,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "St_BounceVent_C",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 594,
+      "size": [
+        12.0,
+        10.0,
+        12.0
+      ],
+      "centre": [
+        0.0,
+        5.0,
+        0.0
+      ],
+      "transparency": 0.0,
+      "colour": null
+    },
+    {
+      "name": "St_BounceVent_C_Glow",
+      "material": "Neon",
+      "textured": false,
+      "tris": 14,
+      "size": [
+        5.0,
+        0.0,
+        5.0
+      ],
+      "centre": [
+        0.0,
+        3.5,
+        0.0
+      ],
+      "transparency": 0.0,
+      "colour": {
+        "storm": "#3FE0D0"
+      }
+    }
+  ],
+  "geometryHash": "159939a084b82aeb",
+  "textureHash": {
+    "storm": "9d9bc4bda4502dab"
+  },
+  "files": {
+    "glb": "assets/kit/meshes/St_BounceVent_C.glb",
+    "texture:storm": "assets/kit/textures/St_BounceVent_C__storm.png",
+    "preview:storm": "assets/kit/previews/St_BounceVent_C__storm.png"
+  },
+  "timings": {
+    "build": 0.002,
+    "mesh": 0.012,
+    "bake": 0.076,
+    "render": 0.89
+  },
+  "roblox": {
+    "model": null,
+    "textures": {}
+  }
+}

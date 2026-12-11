@@ -1,0 +1,105 @@
+{
+  "name": "X_IcicleRow_C",
+  "def": "tools/voxel/defs/crystal/X_IcicleRow.py",
+  "variant": "C",
+  "category": "prop",
+  "tags": [
+    "crystal",
+    "decor"
+  ],
+  "island": "crystal",
+  "palettes": [
+    "crystal"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    32,
+    18,
+    8
+  ],
+  "footprintStuds": [
+    16.0,
+    9.0,
+    4.0
+  ],
+  "meshSizeStuds": [
+    16.0,
+    7.5,
+    4.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -5.25,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 572,
+  "budget": 1500,
+  "overBudget": false,
+  "voxelCount": 1158,
+  "atlas": {
+    "width": 256,
+    "height": 256,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "X_IcicleRow_C",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 560,
+      "size": [
+        16.0,
+        7.0,
+        4.0
+      ],
+      "centre": [
+        0.0,
+        5.5,
+        0.0
+      ],
+      "transparency": 0.0,
+      "colour": null
+    },
+    {
+      "name": "X_IcicleRow_C_Glow",
+      "material": "Neon",
+      "textured": false,
+      "tris": 12,
+      "size": [
+        0.5,
+        1.0,
+        0.5
+      ],
+      "centre": [
+        0.25,
+        2.0,
+        -0.75
+      ],
+      "transparency": 0.0,
+      "colour": {
+        "crystal": "#9AD8FF"
+      }
+    }
+  ],
+  "geometryHash": "44ea7547ab5f3854",
+  "textureHash": {
+    "crystal": "e15643337f9b2b22"
+  },
+  "files": {
+    "glb": "assets/kit/meshes/X_IcicleRow_C.glb",
+    "texture:crystal": "assets/kit/textures/X_IcicleRow_C__crystal.png",
+    "preview:crystal": "assets/kit/previews/X_IcicleRow_C__crystal.png"
+  },
+  "timings": {
+    "build": 0.001,
+    "mesh": 0.01,
+    "bake": 0.047,
+    "render": 0.449
+  },
+  "roblox": {
+    "model": null,
+    "textures": {}
+  }
+}

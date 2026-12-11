@@ -1,0 +1,106 @@
+{
+  "name": "St_HailMound_B",
+  "def": "tools/voxel/defs/storm/St_HailMound.py",
+  "variant": "B",
+  "category": "rock",
+  "tags": [
+    "storm",
+    "decor",
+    "solid"
+  ],
+  "island": "storm",
+  "palettes": [
+    "storm"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    24,
+    14,
+    24
+  ],
+  "footprintStuds": [
+    12.0,
+    7.0,
+    12.0
+  ],
+  "meshSizeStuds": [
+    9.0,
+    6.0,
+    9.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -3.0,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 526,
+  "budget": 1800,
+  "overBudget": false,
+  "voxelCount": 1486,
+  "atlas": {
+    "width": 256,
+    "height": 256,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "St_HailMound_B",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 480,
+      "size": [
+        9.0,
+        6.0,
+        9.0
+      ],
+      "centre": [
+        0.0,
+        3.0,
+        0.0
+      ],
+      "transparency": 0.0,
+      "colour": null
+    },
+    {
+      "name": "St_HailMound_B_Glow",
+      "material": "Neon",
+      "textured": false,
+      "tris": 46,
+      "size": [
+        5.0,
+        4.0,
+        4.5
+      ],
+      "centre": [
+        0.5,
+        4.0,
+        0.25
+      ],
+      "transparency": 0.0,
+      "colour": {
+        "storm": "#3FE0D0"
+      }
+    }
+  ],
+  "geometryHash": "99ad8aa4818e2a5e",
+  "textureHash": {
+    "storm": "c7255f0be4049a09"
+  },
+  "files": {
+    "glb": "assets/kit/meshes/St_HailMound_B.glb",
+    "texture:storm": "assets/kit/textures/St_HailMound_B__storm.png",
+    "preview:storm": "assets/kit/previews/St_HailMound_B__storm.png"
+  },
+  "timings": {
+    "build": 0.078,
+    "mesh": 0.02,
+    "bake": 0.102,
+    "render": 1.472
+  },
+  "roblox": {
+    "model": null,
+    "textures": {}
+  }
+}

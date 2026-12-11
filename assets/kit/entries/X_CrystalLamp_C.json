@@ -1,0 +1,106 @@
+{
+  "name": "X_CrystalLamp_C",
+  "def": "tools/voxel/defs/crystal/X_CrystalLamp.py",
+  "variant": "C",
+  "category": "prop",
+  "tags": [
+    "crystal",
+    "decor",
+    "solid"
+  ],
+  "island": "crystal",
+  "palettes": [
+    "crystal"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    16,
+    32,
+    8
+  ],
+  "footprintStuds": [
+    8.0,
+    16.0,
+    4.0
+  ],
+  "meshSizeStuds": [
+    8.0,
+    15.5,
+    3.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -7.75,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 256,
+  "budget": 700,
+  "overBudget": false,
+  "voxelCount": 552,
+  "atlas": {
+    "width": 256,
+    "height": 128,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "X_CrystalLamp_C",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 240,
+      "size": [
+        8.0,
+        15.5,
+        3.0
+      ],
+      "centre": [
+        0.0,
+        7.75,
+        0.0
+      ],
+      "transparency": 0.0,
+      "colour": null
+    },
+    {
+      "name": "X_CrystalLamp_C_Glow",
+      "material": "Neon",
+      "textured": false,
+      "tris": 16,
+      "size": [
+        7.0,
+        2.5,
+        2.0
+      ],
+      "centre": [
+        0.0,
+        10.75,
+        0.0
+      ],
+      "transparency": 0.0,
+      "colour": {
+        "crystal": "#9AD8FF"
+      }
+    }
+  ],
+  "geometryHash": "9fda303aedb677f3",
+  "textureHash": {
+    "crystal": "9608bd76c5c82497"
+  },
+  "files": {
+    "glb": "assets/kit/meshes/X_CrystalLamp_C.glb",
+    "texture:crystal": "assets/kit/textures/X_CrystalLamp_C__crystal.png",
+    "preview:crystal": "assets/kit/previews/X_CrystalLamp_C__crystal.png"
+  },
+  "timings": {
+    "build": 0.001,
+    "mesh": 0.001,
+    "bake": 0.048,
+    "render": 0.566
+  },
+  "roblox": {
+    "model": null,
+    "textures": {}
+  }
+}

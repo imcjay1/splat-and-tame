@@ -1,0 +1,86 @@
+{
+  "name": "X_CavernWall_B",
+  "def": "tools/voxel/defs/crystal/X_CavernWall.py",
+  "variant": "B",
+  "category": "cliff",
+  "tags": [
+    "cliff",
+    "crystal",
+    "solid"
+  ],
+  "island": "crystal",
+  "palettes": [
+    "crystal"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    32,
+    40,
+    10
+  ],
+  "footprintStuds": [
+    16.0,
+    20.0,
+    5.0
+  ],
+  "meshSizeStuds": [
+    16.0,
+    20.0,
+    5.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -10.0,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 410,
+  "budget": 2000,
+  "overBudget": false,
+  "voxelCount": 10154,
+  "atlas": {
+    "width": 512,
+    "height": 256,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "X_CavernWall_B",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 410,
+      "size": [
+        16.0,
+        20.0,
+        5.0
+      ],
+      "centre": [
+        0.0,
+        10.0,
+        0.0
+      ],
+      "transparency": 0.0,
+      "colour": null
+    }
+  ],
+  "geometryHash": "b854eb8120335fe5",
+  "textureHash": {
+    "crystal": "b8b84f26d2ecbd90"
+  },
+  "files": {
+    "glb": "assets/kit/meshes/X_CavernWall_B.glb",
+    "texture:crystal": "assets/kit/textures/X_CavernWall_B__crystal.png",
+    "preview:crystal": "assets/kit/previews/X_CavernWall_B__crystal.png"
+  },
+  "timings": {
+    "build": 0.022,
+    "mesh": 0.035,
+    "bake": 0.073,
+    "render": 0.657
+  },
+  "roblox": {
+    "model": null,
+    "textures": {}
+  }
+}

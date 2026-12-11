@@ -1,0 +1,106 @@
+{
+  "name": "St_LightningLane_C",
+  "def": "tools/voxel/defs/storm/St_LightningLane.py",
+  "variant": "C",
+  "category": "path",
+  "tags": [
+    "path",
+    "walkable",
+    "storm"
+  ],
+  "island": "storm",
+  "palettes": [
+    "storm"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    32,
+    3,
+    32
+  ],
+  "footprintStuds": [
+    16.0,
+    1.5,
+    16.0
+  ],
+  "meshSizeStuds": [
+    16.0,
+    1.5,
+    16.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -0.75,
+    -0.0
+  ],
+  "groundY": 1.5,
+  "closedSides": [],
+  "tris": 128,
+  "budget": 900,
+  "overBudget": false,
+  "voxelCount": 3072,
+  "atlas": {
+    "width": 256,
+    "height": 256,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "St_LightningLane_C",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 78,
+      "size": [
+        16.0,
+        1.5,
+        16.0
+      ],
+      "centre": [
+        0.0,
+        0.75,
+        0.0
+      ],
+      "transparency": 0.0,
+      "colour": null
+    },
+    {
+      "name": "St_LightningLane_C_Glow",
+      "material": "Neon",
+      "textured": false,
+      "tris": 50,
+      "size": [
+        4.5,
+        0.5,
+        16.0
+      ],
+      "centre": [
+        0.25,
+        1.25,
+        0.0
+      ],
+      "transparency": 0.0,
+      "colour": {
+        "storm": "#3FE0D0"
+      }
+    }
+  ],
+  "geometryHash": "b0b1f1cfdd3c38a7",
+  "textureHash": {
+    "storm": "91b5d8f90cc0bce8"
+  },
+  "files": {
+    "glb": "assets/kit/meshes/St_LightningLane_C.glb",
+    "texture:storm": "assets/kit/textures/St_LightningLane_C__storm.png",
+    "preview:storm": "assets/kit/previews/St_LightningLane_C__storm.png"
+  },
+  "timings": {
+    "build": 0.009,
+    "mesh": 0.002,
+    "bake": 0.024,
+    "render": 0.423
+  },
+  "roblox": {
+    "model": null,
+    "textures": {}
+  }
+}

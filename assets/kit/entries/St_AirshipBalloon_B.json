@@ -1,0 +1,86 @@
+{
+  "name": "St_AirshipBalloon_B",
+  "def": "tools/voxel/defs/storm/St_AirshipBalloon.py",
+  "variant": "B",
+  "category": "prop",
+  "tags": [
+    "storm",
+    "decor",
+    "solid"
+  ],
+  "island": "storm",
+  "palettes": [
+    "storm"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    40,
+    18,
+    32
+  ],
+  "footprintStuds": [
+    20.0,
+    9.0,
+    16.0
+  ],
+  "meshSizeStuds": [
+    19.5,
+    4.5,
+    14.0
+  ],
+  "pivotOffset": [
+    0.25,
+    -2.25,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 1492,
+  "budget": 2500,
+  "overBudget": false,
+  "voxelCount": 4901,
+  "atlas": {
+    "width": 512,
+    "height": 256,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "St_AirshipBalloon_B",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 1492,
+      "size": [
+        19.5,
+        4.5,
+        14.0
+      ],
+      "centre": [
+        -0.25,
+        2.25,
+        0.0
+      ],
+      "transparency": 0.0,
+      "colour": null
+    }
+  ],
+  "geometryHash": "c619a1e7e0eb5101",
+  "textureHash": {
+    "storm": "0e3a9132f80a2efc"
+  },
+  "files": {
+    "glb": "assets/kit/meshes/St_AirshipBalloon_B.glb",
+    "texture:storm": "assets/kit/textures/St_AirshipBalloon_B__storm.png",
+    "preview:storm": "assets/kit/previews/St_AirshipBalloon_B__storm.png"
+  },
+  "timings": {
+    "build": 0.098,
+    "mesh": 0.03,
+    "bake": 0.191,
+    "render": 1.375
+  },
+  "roblox": {
+    "model": null,
+    "textures": {}
+  }
+}

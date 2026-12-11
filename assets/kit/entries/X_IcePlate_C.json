@@ -1,0 +1,106 @@
+{
+  "name": "X_IcePlate_C",
+  "def": "tools/voxel/defs/crystal/X_IcePlate.py",
+  "variant": "C",
+  "category": "tile",
+  "tags": [
+    "ground",
+    "walkable",
+    "crystal"
+  ],
+  "island": "crystal",
+  "palettes": [
+    "crystal"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    32,
+    6,
+    32
+  ],
+  "footprintStuds": [
+    16.0,
+    3.0,
+    16.0
+  ],
+  "meshSizeStuds": [
+    16.0,
+    2.0,
+    16.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -1.0,
+    -0.0
+  ],
+  "groundY": 2.0,
+  "closedSides": [],
+  "tris": 570,
+  "budget": 1200,
+  "overBudget": false,
+  "voxelCount": 3035,
+  "atlas": {
+    "width": 512,
+    "height": 256,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "X_IcePlate_C",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 406,
+      "size": [
+        16.0,
+        2.0,
+        16.0
+      ],
+      "centre": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "transparency": 0.0,
+      "colour": null
+    },
+    {
+      "name": "X_IcePlate_C_Glow",
+      "material": "Neon",
+      "textured": false,
+      "tris": 164,
+      "size": [
+        15.5,
+        0.5,
+        15.5
+      ],
+      "centre": [
+        -0.25,
+        1.25,
+        -0.25
+      ],
+      "transparency": 0.0,
+      "colour": {
+        "crystal": "#9AD8FF"
+      }
+    }
+  ],
+  "geometryHash": "89cc4da9eb282032",
+  "textureHash": {
+    "crystal": "0b8d8e92696a7dec"
+  },
+  "files": {
+    "glb": "assets/kit/meshes/X_IcePlate_C.glb",
+    "texture:crystal": "assets/kit/textures/X_IcePlate_C__crystal.png",
+    "preview:crystal": "assets/kit/previews/X_IcePlate_C__crystal.png"
+  },
+  "timings": {
+    "build": 0.003,
+    "mesh": 0.015,
+    "bake": 0.053,
+    "render": 0.594
+  },
+  "roblox": {
+    "model": null,
+    "textures": {}
+  }
+}

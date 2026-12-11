@@ -1,0 +1,86 @@
+{
+  "name": "St_Anvil_A",
+  "def": "tools/voxel/defs/storm/St_Anvil.py",
+  "variant": "A",
+  "category": "prop",
+  "tags": [
+    "storm",
+    "decor",
+    "solid"
+  ],
+  "island": "storm",
+  "palettes": [
+    "storm"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    36,
+    24,
+    20
+  ],
+  "footprintStuds": [
+    18.0,
+    12.0,
+    10.0
+  ],
+  "meshSizeStuds": [
+    18.0,
+    9.5,
+    10.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -4.75,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 386,
+  "budget": 1800,
+  "overBudget": false,
+  "voxelCount": 5266,
+  "atlas": {
+    "width": 512,
+    "height": 256,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "St_Anvil_A",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 386,
+      "size": [
+        18.0,
+        9.5,
+        10.0
+      ],
+      "centre": [
+        0.0,
+        4.75,
+        0.0
+      ],
+      "transparency": 0.0,
+      "colour": null
+    }
+  ],
+  "geometryHash": "379a805b0b214344",
+  "textureHash": {
+    "storm": "42aa61cc0088a87d"
+  },
+  "files": {
+    "glb": "assets/kit/meshes/St_Anvil_A.glb",
+    "texture:storm": "assets/kit/textures/St_Anvil_A__storm.png",
+    "preview:storm": "assets/kit/previews/St_Anvil_A__storm.png"
+  },
+  "timings": {
+    "build": 0.003,
+    "mesh": 0.023,
+    "bake": 0.099,
+    "render": 1.71
+  },
+  "roblox": {
+    "model": null,
+    "textures": {}
+  }
+}

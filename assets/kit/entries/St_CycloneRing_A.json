@@ -1,0 +1,106 @@
+{
+  "name": "St_CycloneRing_A",
+  "def": "tools/voxel/defs/storm/St_CycloneRing.py",
+  "variant": "A",
+  "category": "prop",
+  "tags": [
+    "storm",
+    "decor",
+    "solid"
+  ],
+  "island": "storm",
+  "palettes": [
+    "storm"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    48,
+    22,
+    48
+  ],
+  "footprintStuds": [
+    24.0,
+    11.0,
+    24.0
+  ],
+  "meshSizeStuds": [
+    23.0,
+    10.0,
+    23.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -5.0,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 2214,
+  "budget": 3800,
+  "overBudget": false,
+  "voxelCount": 7953,
+  "atlas": {
+    "width": 512,
+    "height": 512,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "St_CycloneRing_A",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 1904,
+      "size": [
+        23.0,
+        10.0,
+        23.0
+      ],
+      "centre": [
+        0.0,
+        5.0,
+        0.0
+      ],
+      "transparency": 0.0,
+      "colour": null
+    },
+    {
+      "name": "St_CycloneRing_A_Glow",
+      "material": "Neon",
+      "textured": false,
+      "tris": 310,
+      "size": [
+        17.0,
+        0.5,
+        17.0
+      ],
+      "centre": [
+        0.0,
+        1.25,
+        0.0
+      ],
+      "transparency": 0.0,
+      "colour": {
+        "storm": "#3FE0D0"
+      }
+    }
+  ],
+  "geometryHash": "5de51e3a7fbfe3d9",
+  "textureHash": {
+    "storm": "5bdb78f31ddd0621"
+  },
+  "files": {
+    "glb": "assets/kit/meshes/St_CycloneRing_A.glb",
+    "texture:storm": "assets/kit/textures/St_CycloneRing_A__storm.png",
+    "preview:storm": "assets/kit/previews/St_CycloneRing_A__storm.png"
+  },
+  "timings": {
+    "build": 0.074,
+    "mesh": 0.039,
+    "bake": 0.306,
+    "render": 1.294
+  },
+  "roblox": {
+    "model": null,
+    "textures": {}
+  }
+}

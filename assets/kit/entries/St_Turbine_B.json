@@ -1,0 +1,107 @@
+{
+  "name": "St_Turbine_B",
+  "def": "tools/voxel/defs/storm/St_Turbine.py",
+  "variant": "B",
+  "category": "building",
+  "tags": [
+    "building",
+    "landmark",
+    "solid",
+    "storm"
+  ],
+  "island": "storm",
+  "palettes": [
+    "storm"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    64,
+    100,
+    36
+  ],
+  "footprintStuds": [
+    32.0,
+    50.0,
+    18.0
+  ],
+  "meshSizeStuds": [
+    28.5,
+    47.5,
+    12.0
+  ],
+  "pivotOffset": [
+    -0.25,
+    -23.75,
+    -1.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 1238,
+  "budget": 6000,
+  "overBudget": false,
+  "voxelCount": 13532,
+  "atlas": {
+    "width": 512,
+    "height": 512,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "St_Turbine_B",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 1226,
+      "size": [
+        28.5,
+        47.5,
+        12.0
+      ],
+      "centre": [
+        0.25,
+        23.75,
+        1.0
+      ],
+      "transparency": 0.0,
+      "colour": null
+    },
+    {
+      "name": "St_Turbine_B_Glow",
+      "material": "Neon",
+      "textured": false,
+      "tris": 12,
+      "size": [
+        2.0,
+        19.0,
+        2.5
+      ],
+      "centre": [
+        0.0,
+        22.5,
+        -3.75
+      ],
+      "transparency": 0.0,
+      "colour": {
+        "storm": "#3FE0D0"
+      }
+    }
+  ],
+  "geometryHash": "084a51d47d0811be",
+  "textureHash": {
+    "storm": "fd2ed8b74fcdd117"
+  },
+  "files": {
+    "glb": "assets/kit/meshes/St_Turbine_B.glb",
+    "texture:storm": "assets/kit/textures/St_Turbine_B__storm.png",
+    "preview:storm": "assets/kit/previews/St_Turbine_B__storm.png"
+  },
+  "timings": {
+    "build": 1.036,
+    "mesh": 0.102,
+    "bake": 0.186,
+    "render": 0.481
+  },
+  "roblox": {
+    "model": null,
+    "textures": {}
+  }
+}

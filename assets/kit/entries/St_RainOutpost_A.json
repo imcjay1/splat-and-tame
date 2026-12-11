@@ -1,0 +1,106 @@
+{
+  "name": "St_RainOutpost_A",
+  "def": "tools/voxel/defs/storm/St_RainOutpost.py",
+  "variant": "A",
+  "category": "building",
+  "tags": [
+    "building",
+    "storm",
+    "solid"
+  ],
+  "island": "storm",
+  "palettes": [
+    "storm"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    40,
+    52,
+    40
+  ],
+  "footprintStuds": [
+    20.0,
+    26.0,
+    20.0
+  ],
+  "meshSizeStuds": [
+    18.5,
+    25.0,
+    18.0
+  ],
+  "pivotOffset": [
+    0.25,
+    -12.5,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 934,
+  "budget": 4500,
+  "overBudget": false,
+  "voxelCount": 15459,
+  "atlas": {
+    "width": 1024,
+    "height": 512,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "St_RainOutpost_A",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 908,
+      "size": [
+        18.5,
+        25.0,
+        18.0
+      ],
+      "centre": [
+        -0.25,
+        12.5,
+        0.0
+      ],
+      "transparency": 0.0,
+      "colour": null
+    },
+    {
+      "name": "St_RainOutpost_A_Water",
+      "material": "Glass",
+      "textured": false,
+      "tris": 26,
+      "size": [
+        10.0,
+        10.5,
+        5.0
+      ],
+      "centre": [
+        3.5,
+        18.25,
+        -1.0
+      ],
+      "transparency": 0.35,
+      "colour": {
+        "storm": "#6EC8F0"
+      }
+    }
+  ],
+  "geometryHash": "65dedab8da57bf37",
+  "textureHash": {
+    "storm": "7e7820a0a447fbe3"
+  },
+  "files": {
+    "glb": "assets/kit/meshes/St_RainOutpost_A.glb",
+    "texture:storm": "assets/kit/textures/St_RainOutpost_A__storm.png",
+    "preview:storm": "assets/kit/previews/St_RainOutpost_A__storm.png"
+  },
+  "timings": {
+    "build": 0.084,
+    "mesh": 0.049,
+    "bake": 0.157,
+    "render": 1.531
+  },
+  "roblox": {
+    "model": null,
+    "textures": {}
+  }
+}

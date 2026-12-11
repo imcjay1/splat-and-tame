@@ -1,0 +1,86 @@
+{
+  "name": "St_WeatherVane_B",
+  "def": "tools/voxel/defs/storm/St_WeatherVane.py",
+  "variant": "B",
+  "category": "prop",
+  "tags": [
+    "storm",
+    "decor",
+    "solid"
+  ],
+  "island": "storm",
+  "palettes": [
+    "storm"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    24,
+    44,
+    24
+  ],
+  "footprintStuds": [
+    12.0,
+    22.0,
+    12.0
+  ],
+  "meshSizeStuds": [
+    11.0,
+    22.0,
+    11.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -11.0,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 462,
+  "budget": 1200,
+  "overBudget": false,
+  "voxelCount": 1324,
+  "atlas": {
+    "width": 256,
+    "height": 256,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "St_WeatherVane_B",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 462,
+      "size": [
+        11.0,
+        22.0,
+        11.0
+      ],
+      "centre": [
+        0.0,
+        11.0,
+        0.0
+      ],
+      "transparency": 0.0,
+      "colour": null
+    }
+  ],
+  "geometryHash": "7d40995db3070008",
+  "textureHash": {
+    "storm": "5fc8d26a37a14662"
+  },
+  "files": {
+    "glb": "assets/kit/meshes/St_WeatherVane_B.glb",
+    "texture:storm": "assets/kit/textures/St_WeatherVane_B__storm.png",
+    "preview:storm": "assets/kit/previews/St_WeatherVane_B__storm.png"
+  },
+  "timings": {
+    "build": 0.003,
+    "mesh": 0.005,
+    "bake": 0.079,
+    "render": 0.628
+  },
+  "roblox": {
+    "model": null,
+    "textures": {}
+  }
+}

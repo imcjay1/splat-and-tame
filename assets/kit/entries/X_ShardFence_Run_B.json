@@ -1,0 +1,86 @@
+{
+  "name": "X_ShardFence_Run_B",
+  "def": "tools/voxel/defs/crystal/X_ShardFence_Run.py",
+  "variant": "B",
+  "category": "fence",
+  "tags": [
+    "fence",
+    "boundary",
+    "crystal"
+  ],
+  "island": "crystal",
+  "palettes": [
+    "crystal"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    32,
+    16,
+    4
+  ],
+  "footprintStuds": [
+    16.0,
+    8.0,
+    2.0
+  ],
+  "meshSizeStuds": [
+    16.0,
+    8.0,
+    2.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -4.0,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 264,
+  "budget": 800,
+  "overBudget": false,
+  "voxelCount": 488,
+  "atlas": {
+    "width": 256,
+    "height": 128,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "X_ShardFence_Run_B",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 264,
+      "size": [
+        16.0,
+        8.0,
+        2.0
+      ],
+      "centre": [
+        0.0,
+        4.0,
+        0.0
+      ],
+      "transparency": 0.0,
+      "colour": null
+    }
+  ],
+  "geometryHash": "92ba6c9f5f0895f8",
+  "textureHash": {
+    "crystal": "80f88731fdd53741"
+  },
+  "files": {
+    "glb": "assets/kit/meshes/X_ShardFence_Run_B.glb",
+    "texture:crystal": "assets/kit/textures/X_ShardFence_Run_B__crystal.png",
+    "preview:crystal": "assets/kit/previews/X_ShardFence_Run_B__crystal.png"
+  },
+  "timings": {
+    "build": 0.001,
+    "mesh": 0.001,
+    "bake": 0.032,
+    "render": 0.467
+  },
+  "roblox": {
+    "model": null,
+    "textures": {}
+  }
+}

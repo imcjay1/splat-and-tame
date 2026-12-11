@@ -1,0 +1,106 @@
+{
+  "name": "X_MirrorPool_B",
+  "def": "tools/voxel/defs/crystal/X_MirrorPool.py",
+  "variant": "B",
+  "category": "tile",
+  "tags": [
+    "ground",
+    "water",
+    "crystal"
+  ],
+  "island": "crystal",
+  "palettes": [
+    "crystal"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    32,
+    8,
+    32
+  ],
+  "footprintStuds": [
+    16.0,
+    4.0,
+    16.0
+  ],
+  "meshSizeStuds": [
+    16.0,
+    4.0,
+    16.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -2.0,
+    -0.0
+  ],
+  "groundY": 2.0,
+  "closedSides": [],
+  "tris": 216,
+  "budget": 1200,
+  "overBudget": false,
+  "voxelCount": 3556,
+  "atlas": {
+    "width": 512,
+    "height": 256,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "X_MirrorPool_B",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 206,
+      "size": [
+        16.0,
+        4.0,
+        16.0
+      ],
+      "centre": [
+        0.0,
+        2.0,
+        0.0
+      ],
+      "transparency": 0.0,
+      "colour": null
+    },
+    {
+      "name": "X_MirrorPool_B_Water",
+      "material": "Glass",
+      "textured": false,
+      "tris": 10,
+      "size": [
+        10.0,
+        0.5,
+        10.0
+      ],
+      "centre": [
+        0.0,
+        1.25,
+        0.0
+      ],
+      "transparency": 0.35,
+      "colour": {
+        "crystal": "#6EC8F0"
+      }
+    }
+  ],
+  "geometryHash": "76be49c55567f40e",
+  "textureHash": {
+    "crystal": "bb3ca8ede8f2fc52"
+  },
+  "files": {
+    "glb": "assets/kit/meshes/X_MirrorPool_B.glb",
+    "texture:crystal": "assets/kit/textures/X_MirrorPool_B__crystal.png",
+    "preview:crystal": "assets/kit/previews/X_MirrorPool_B__crystal.png"
+  },
+  "timings": {
+    "build": 0.001,
+    "mesh": 0.006,
+    "bake": 0.029,
+    "render": 0.672
+  },
+  "roblox": {
+    "model": null,
+    "textures": {}
+  }
+}

@@ -1,0 +1,106 @@
+{
+  "name": "St_RainBarrel_C",
+  "def": "tools/voxel/defs/storm/St_RainBarrel.py",
+  "variant": "C",
+  "category": "prop",
+  "tags": [
+    "storm",
+    "decor",
+    "solid"
+  ],
+  "island": "storm",
+  "palettes": [
+    "storm"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    20,
+    14,
+    20
+  ],
+  "footprintStuds": [
+    10.0,
+    7.0,
+    10.0
+  ],
+  "meshSizeStuds": [
+    9.0,
+    6.0,
+    7.5
+  ],
+  "pivotOffset": [
+    -0.0,
+    -3.0,
+    0.25
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 468,
+  "budget": 1200,
+  "overBudget": false,
+  "voxelCount": 1972,
+  "atlas": {
+    "width": 256,
+    "height": 256,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "St_RainBarrel_C",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 450,
+      "size": [
+        9.0,
+        6.0,
+        7.5
+      ],
+      "centre": [
+        0.0,
+        3.0,
+        -0.25
+      ],
+      "transparency": 0.0,
+      "colour": null
+    },
+    {
+      "name": "St_RainBarrel_C_Water",
+      "material": "Glass",
+      "textured": false,
+      "tris": 18,
+      "size": [
+        4.0,
+        0.5,
+        4.0
+      ],
+      "centre": [
+        -2.0,
+        5.75,
+        -1.0
+      ],
+      "transparency": 0.35,
+      "colour": {
+        "storm": "#6EC8F0"
+      }
+    }
+  ],
+  "geometryHash": "6fd677f5451165ae",
+  "textureHash": {
+    "storm": "df1b396de629de12"
+  },
+  "files": {
+    "glb": "assets/kit/meshes/St_RainBarrel_C.glb",
+    "texture:storm": "assets/kit/textures/St_RainBarrel_C__storm.png",
+    "preview:storm": "assets/kit/previews/St_RainBarrel_C__storm.png"
+  },
+  "timings": {
+    "build": 0.001,
+    "mesh": 0.002,
+    "bake": 0.055,
+    "render": 0.601
+  },
+  "roblox": {
+    "model": null,
+    "textures": {}
+  }
+}

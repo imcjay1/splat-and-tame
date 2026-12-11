@@ -1,0 +1,127 @@
+{
+  "name": "St_AnvilForge_B",
+  "def": "tools/voxel/defs/storm/St_AnvilForge.py",
+  "variant": "B",
+  "category": "building",
+  "tags": [
+    "building",
+    "landmark",
+    "solid",
+    "storm"
+  ],
+  "island": "storm",
+  "palettes": [
+    "storm"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    44,
+    60,
+    40
+  ],
+  "footprintStuds": [
+    22.0,
+    30.0,
+    20.0
+  ],
+  "meshSizeStuds": [
+    22.0,
+    29.5,
+    20.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -14.75,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 1104,
+  "budget": 6000,
+  "overBudget": false,
+  "voxelCount": 17673,
+  "atlas": {
+    "width": 1024,
+    "height": 512,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "St_AnvilForge_B",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 1074,
+      "size": [
+        22.0,
+        29.5,
+        20.0
+      ],
+      "centre": [
+        0.0,
+        14.75,
+        0.0
+      ],
+      "transparency": 0.0,
+      "colour": null
+    },
+    {
+      "name": "St_AnvilForge_B_Glow",
+      "material": "Neon",
+      "textured": false,
+      "tris": 28,
+      "size": [
+        18.0,
+        0.5,
+        3.0
+      ],
+      "centre": [
+        1.0,
+        20.25,
+        -0.5
+      ],
+      "transparency": 0.0,
+      "colour": {
+        "storm": "#3FE0D0"
+      }
+    },
+    {
+      "name": "St_AnvilForge_B_Water",
+      "material": "Glass",
+      "textured": false,
+      "tris": 2,
+      "size": [
+        2.5,
+        0.0,
+        2.0
+      ],
+      "centre": [
+        -4.25,
+        6.0,
+        -4.5
+      ],
+      "transparency": 0.35,
+      "colour": {
+        "storm": "#6EC8F0"
+      }
+    }
+  ],
+  "geometryHash": "b8eda7ba0635efc4",
+  "textureHash": {
+    "storm": "c6898b14e833bd30"
+  },
+  "files": {
+    "glb": "assets/kit/meshes/St_AnvilForge_B.glb",
+    "texture:storm": "assets/kit/textures/St_AnvilForge_B__storm.png",
+    "preview:storm": "assets/kit/previews/St_AnvilForge_B__storm.png"
+  },
+  "timings": {
+    "build": 0.155,
+    "mesh": 0.167,
+    "bake": 0.324,
+    "render": 2.428
+  },
+  "roblox": {
+    "model": null,
+    "textures": {}
+  }
+}

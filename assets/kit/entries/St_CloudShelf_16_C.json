@@ -1,0 +1,107 @@
+{
+  "name": "St_CloudShelf_16_C",
+  "def": "tools/voxel/defs/storm/St_CloudShelf_16.py",
+  "variant": "C",
+  "category": "tile",
+  "tags": [
+    "ground",
+    "walkable",
+    "storm",
+    "cloud"
+  ],
+  "island": "storm",
+  "palettes": [
+    "storm"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    32,
+    18,
+    32
+  ],
+  "footprintStuds": [
+    16.0,
+    9.0,
+    16.0
+  ],
+  "meshSizeStuds": [
+    16.0,
+    5.0,
+    16.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -3.5,
+    -0.0
+  ],
+  "groundY": 4.5,
+  "closedSides": [],
+  "tris": 1286,
+  "budget": 2500,
+  "overBudget": false,
+  "voxelCount": 3657,
+  "atlas": {
+    "width": 512,
+    "height": 256,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "St_CloudShelf_16_C",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 1284,
+      "size": [
+        16.0,
+        5.0,
+        16.0
+      ],
+      "centre": [
+        0.0,
+        3.5,
+        0.0
+      ],
+      "transparency": 0.0,
+      "colour": null
+    },
+    {
+      "name": "St_CloudShelf_16_C_Glow",
+      "material": "Neon",
+      "textured": false,
+      "tris": 2,
+      "size": [
+        0.5,
+        0.0,
+        0.5
+      ],
+      "centre": [
+        -5.25,
+        2.5,
+        3.75
+      ],
+      "transparency": 0.0,
+      "colour": {
+        "storm": "#3FE0D0"
+      }
+    }
+  ],
+  "geometryHash": "223f42ab156fb12a",
+  "textureHash": {
+    "storm": "de99806b68bfdc4f"
+  },
+  "files": {
+    "glb": "assets/kit/meshes/St_CloudShelf_16_C.glb",
+    "texture:storm": "assets/kit/textures/St_CloudShelf_16_C__storm.png",
+    "preview:storm": "assets/kit/previews/St_CloudShelf_16_C__storm.png"
+  },
+  "timings": {
+    "build": 0.002,
+    "mesh": 0.031,
+    "bake": 0.214,
+    "render": 1.515
+  },
+  "roblox": {
+    "model": null,
+    "textures": {}
+  }
+}

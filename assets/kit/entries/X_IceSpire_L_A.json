@@ -1,0 +1,106 @@
+{
+  "name": "X_IceSpire_L_A",
+  "def": "tools/voxel/defs/crystal/X_IceSpire_L.py",
+  "variant": "A",
+  "category": "rock",
+  "tags": [
+    "crystal",
+    "landmark",
+    "solid"
+  ],
+  "island": "crystal",
+  "palettes": [
+    "crystal"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    28,
+    76,
+    28
+  ],
+  "footprintStuds": [
+    14.0,
+    38.0,
+    14.0
+  ],
+  "meshSizeStuds": [
+    13.0,
+    36.5,
+    12.0
+  ],
+  "pivotOffset": [
+    -0.5,
+    -18.25,
+    -0.5
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 1180,
+  "budget": 2500,
+  "overBudget": false,
+  "voxelCount": 8333,
+  "atlas": {
+    "width": 512,
+    "height": 512,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "X_IceSpire_L_A",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 1162,
+      "size": [
+        13.0,
+        36.5,
+        12.0
+      ],
+      "centre": [
+        0.5,
+        18.25,
+        0.5
+      ],
+      "transparency": 0.0,
+      "colour": null
+    },
+    {
+      "name": "X_IceSpire_L_A_Glow",
+      "material": "Neon",
+      "textured": false,
+      "tris": 18,
+      "size": [
+        1.0,
+        13.0,
+        0.0
+      ],
+      "centre": [
+        0.5,
+        14.0,
+        -2.5
+      ],
+      "transparency": 0.0,
+      "colour": {
+        "crystal": "#9AD8FF"
+      }
+    }
+  ],
+  "geometryHash": "51436e878937a9b2",
+  "textureHash": {
+    "crystal": "d687cb7dd0969aed"
+  },
+  "files": {
+    "glb": "assets/kit/meshes/X_IceSpire_L_A.glb",
+    "texture:crystal": "assets/kit/textures/X_IceSpire_L_A__crystal.png",
+    "preview:crystal": "assets/kit/previews/X_IceSpire_L_A__crystal.png"
+  },
+  "timings": {
+    "build": 0.025,
+    "mesh": 0.03,
+    "bake": 0.13,
+    "render": 0.531
+  },
+  "roblox": {
+    "model": null,
+    "textures": {}
+  }
+}

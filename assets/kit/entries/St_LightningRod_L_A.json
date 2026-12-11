@@ -1,0 +1,106 @@
+{
+  "name": "St_LightningRod_L_A",
+  "def": "tools/voxel/defs/storm/St_LightningRod_L.py",
+  "variant": "A",
+  "category": "prop",
+  "tags": [
+    "storm",
+    "landmark",
+    "solid"
+  ],
+  "island": "storm",
+  "palettes": [
+    "storm"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    28,
+    84,
+    28
+  ],
+  "footprintStuds": [
+    14.0,
+    42.0,
+    14.0
+  ],
+  "meshSizeStuds": [
+    14.0,
+    42.0,
+    14.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -21.0,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 1144,
+  "budget": 3000,
+  "overBudget": false,
+  "voxelCount": 4392,
+  "atlas": {
+    "width": 512,
+    "height": 256,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "St_LightningRod_L_A",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 1120,
+      "size": [
+        14.0,
+        42.0,
+        14.0
+      ],
+      "centre": [
+        0.0,
+        21.0,
+        0.0
+      ],
+      "transparency": 0.0,
+      "colour": null
+    },
+    {
+      "name": "St_LightningRod_L_A_Glow",
+      "material": "Neon",
+      "textured": false,
+      "tris": 24,
+      "size": [
+        2.0,
+        2.0,
+        2.0
+      ],
+      "centre": [
+        0.0,
+        40.0,
+        0.0
+      ],
+      "transparency": 0.0,
+      "colour": {
+        "storm": "#3FE0D0"
+      }
+    }
+  ],
+  "geometryHash": "23b4512d54f54e8c",
+  "textureHash": {
+    "storm": "810ec133cd43c180"
+  },
+  "files": {
+    "glb": "assets/kit/meshes/St_LightningRod_L_A.glb",
+    "texture:storm": "assets/kit/textures/St_LightningRod_L_A__storm.png",
+    "preview:storm": "assets/kit/previews/St_LightningRod_L_A__storm.png"
+  },
+  "timings": {
+    "build": 0.021,
+    "mesh": 0.035,
+    "bake": 0.098,
+    "render": 0.439
+  },
+  "roblox": {
+    "model": null,
+    "textures": {}
+  }
+}

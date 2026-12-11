@@ -1,0 +1,107 @@
+{
+  "name": "St_CloudTree_M_C",
+  "def": "tools/voxel/defs/storm/St_CloudTree_M.py",
+  "variant": "C",
+  "category": "foliage",
+  "tags": [
+    "tree",
+    "storm",
+    "decor",
+    "solid-trunk"
+  ],
+  "island": "storm",
+  "palettes": [
+    "storm"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    26,
+    44,
+    26
+  ],
+  "footprintStuds": [
+    13.0,
+    22.0,
+    13.0
+  ],
+  "meshSizeStuds": [
+    13.0,
+    19.0,
+    13.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -9.5,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 1382,
+  "budget": 2500,
+  "overBudget": false,
+  "voxelCount": 4348,
+  "atlas": {
+    "width": 512,
+    "height": 256,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "St_CloudTree_M_C",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 1372,
+      "size": [
+        13.0,
+        19.0,
+        13.0
+      ],
+      "centre": [
+        0.0,
+        9.5,
+        0.0
+      ],
+      "transparency": 0.0,
+      "colour": null
+    },
+    {
+      "name": "St_CloudTree_M_C_Glow",
+      "material": "Neon",
+      "textured": false,
+      "tris": 10,
+      "size": [
+        8.0,
+        1.5,
+        8.0
+      ],
+      "centre": [
+        -0.5,
+        14.75,
+        0.0
+      ],
+      "transparency": 0.0,
+      "colour": {
+        "storm": "#3FE0D0"
+      }
+    }
+  ],
+  "geometryHash": "cc0a27d875c12b28",
+  "textureHash": {
+    "storm": "42dd15cc795bd0b6"
+  },
+  "files": {
+    "glb": "assets/kit/meshes/St_CloudTree_M_C.glb",
+    "texture:storm": "assets/kit/textures/St_CloudTree_M_C__storm.png",
+    "preview:storm": "assets/kit/previews/St_CloudTree_M_C__storm.png"
+  },
+  "timings": {
+    "build": 0.011,
+    "mesh": 0.01,
+    "bake": 0.114,
+    "render": 0.53
+  },
+  "roblox": {
+    "model": null,
+    "textures": {}
+  }
+}
