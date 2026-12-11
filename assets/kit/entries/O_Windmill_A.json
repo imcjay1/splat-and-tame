@@ -20,7 +20,8 @@
   "palettes": [
     "meadow",
     "candy",
-    "candy_c"
+    "candy_c",
+    "meadow_b"
   ],
   "voxelSize": 0.5,
   "voxels": [
@@ -112,7 +113,8 @@
       "colour": {
         "meadow": "#FFE9A0",
         "candy": "#8FF0D0",
-        "candy_c": "#8FF0D0"
+        "candy_c": "#8FF0D0",
+        "meadow_b": "#FFE9A0"
       }
     }
   ],
@@ -233,7 +235,8 @@
   "textureHash": {
     "meadow": "5a5870487f58ad49",
     "candy": "414cb058062d5753",
-    "candy_c": "c41341a4bbd40fb9"
+    "candy_c": "c41341a4bbd40fb9",
+    "meadow_b": "43a92c92d7bd1a72"
   },
   "spec": {},
   "sockets": {
@@ -251,13 +254,16 @@
     "glb": "assets/kit/meshes/O_Windmill_A.glb",
     "texture:meadow": "assets/kit/textures/O_Windmill_A__meadow.png",
     "texture:candy": "assets/kit/textures/O_Windmill_A__candy.png",
-    "texture:candy_c": "assets/kit/textures/O_Windmill_A__candy_c.png"
+    "texture:candy_c": "assets/kit/textures/O_Windmill_A__candy_c.png",
+    "texture:meadow_b": "assets/kit/textures/O_Windmill_A__meadow_b.png",
+    "preview:meadow": "assets/kit/previews/O_Windmill_A__meadow.png",
+    "preview:candy": "assets/kit/previews/O_Windmill_A__candy.png"
   },
   "timings": {
-    "build": 0.146,
-    "mesh": 0.062,
-    "bake": 0.558,
-    "render": 0.0
+    "build": 0.116,
+    "mesh": 0.051,
+    "bake": 0.688,
+    "render": 1.336
   },
   "roblox": {
     "model": null,

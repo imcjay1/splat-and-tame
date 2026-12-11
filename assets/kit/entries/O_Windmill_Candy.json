@@ -269,12 +269,14 @@
   "files": {
     "glb": "assets/kit/meshes/O_Windmill_Candy.glb",
     "texture:meadow": "assets/kit/textures/O_Windmill_Candy__meadow.png",
-    "texture:candy": "assets/kit/textures/O_Windmill_Candy__candy.png"
+    "texture:candy": "assets/kit/textures/O_Windmill_Candy__candy.png",
+    "preview:meadow": "assets/kit/previews/O_Windmill_Candy__meadow.png",
+    "preview:candy": "assets/kit/previews/O_Windmill_Candy__candy.png"
   },
   "timings": {
-    "build": 0.046,
-    "mesh": 0.052,
-    "bake": 0.265,
-    "render": 0.0
+    "build": 0.106,
+    "mesh": 0.075,
+    "bake": 0.528,
+    "render": 1.481
   }
 }

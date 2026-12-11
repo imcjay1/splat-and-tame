@@ -9,7 +9,7 @@
   "tier": "S",
   "texture": "unique",
   "textureReason": "over budget with the area atlas",
-  "sharedTris": 362,
+  "sharedTris": 376,
   "tags": [
     "sign",
     "gate"
@@ -20,24 +20,34 @@
     "meadow",
     "candy",
     "crystal",
-    "storm"
+    "storm",
+    "meadow_a",
+    "meadow_ab",
+    "meadow_b",
+    "meadow_bb",
+    "meadow_c",
+    "meadow_cb",
+    "meadow_d",
+    "meadow_db",
+    "meadow_e",
+    "meadow_eb"
   ],
   "voxelSize": 0.5,
   "voxels": [
     22,
     20,
-    5
+    6
   ],
   "span": 22,
   "footprintStuds": [
     11.0,
     10.0,
-    2.5
+    3.0
   ],
   "meshSizeStuds": [
     10.0,
     10.0,
-    2.5
+    3.0
   ],
   "pivotOffset": [
     -0.0,
@@ -49,7 +59,7 @@
   "tris": 128,
   "budget": 300,
   "overBudget": false,
-  "voxelCount": 774,
+  "voxelCount": 892,
   "roles": [
     "bark",
     "roof",
@@ -62,7 +72,7 @@
   ],
   "atlas": {
     "width": 256,
-    "height": 128,
+    "height": 256,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -76,7 +86,7 @@
       "size": [
         10.0,
         10.0,
-        2.5
+        3.0
       ],
       "centre": [
         0.0,
@@ -96,74 +106,62 @@
       "s": [
         1.0,
         1.0,
-        2.5
+        3.0
       ]
     },
     {
       "c": [
         -3.0,
         5.0,
-        0.25
+        0.5
       ],
       "s": [
         1.0,
         10.0,
-        1.0
+        2.0
       ]
     },
     {
       "c": [
         3.5,
         5.0,
-        0.25
+        0.5
       ],
       "s": [
         2.0,
         10.0,
-        1.0
+        2.0
       ]
     },
     {
       "c": [
         4.0,
         0.5,
-        -0.75
+        -1.0
       ],
       "s": [
         1.0,
         1.0,
         1.0
-      ]
-    },
-    {
-      "c": [
-        4.0,
-        4.5,
-        1.0
-      ],
-      "s": [
-        1.0,
-        9.0,
-        0.5
       ]
     },
     {
       "c": [
         -4.0,
-        5.0,
+        5.5,
         0.5
       ],
       "s": [
         1.0,
-        8.0,
-        1.5
+        9.0,
+        2.0
       ]
     },
     {
       "c": [
         0.0,
         6.0,
-        -0.75
+        -1.0
       ],
       "s": [
         7.0,
@@ -175,7 +173,7 @@
       "c": [
         -4.0,
         8.5,
-        -0.75
+        -1.0
       ],
       "s": [
         1.0,
@@ -187,7 +185,7 @@
       "c": [
         0.0,
         9.0,
-        0.25
+        0.0
       ],
       "s": [
         5.0,
@@ -199,19 +197,7 @@
       "c": [
         4.0,
         8.5,
-        -0.75
-      ],
-      "s": [
-        1.0,
-        1.0,
-        1.0
-      ]
-    },
-    {
-      "c": [
-        -4.0,
-        9.5,
-        0.25
+        -1.0
       ],
       "s": [
         1.0,
@@ -222,13 +208,23 @@
   ],
   "collisionMode": "kit",
   "collisionLimit": 12,
-  "geometryHash": "331a27f4a5b85c8f",
-  "glbHash": "a092322fcc90cac1",
+  "geometryHash": "1b5ed6701da4fe4a",
+  "glbHash": "a99cea50feecfc07",
   "textureHash": {
-    "meadow": "0f088008d6d65fe6",
-    "candy": "5146a896e24e42d5",
-    "crystal": "771621fe2ad1c752",
-    "storm": "c825b0f2a17e6ee6"
+    "meadow": "857d3ea7747f0ecb",
+    "candy": "6965d357ce98a93c",
+    "crystal": "1c9025bd7a7a08f3",
+    "storm": "bd621bdd3a54bfa5",
+    "meadow_a": "60eec16884415577",
+    "meadow_ab": "60eec16884415577",
+    "meadow_b": "68c38e6cd2ed8b30",
+    "meadow_bb": "68c38e6cd2ed8b30",
+    "meadow_c": "b28a8a0a05c23530",
+    "meadow_cb": "b28a8a0a05c23530",
+    "meadow_d": "342f7c363d503267",
+    "meadow_db": "342f7c363d503267",
+    "meadow_e": "56842ec1b273c0d0",
+    "meadow_eb": "56842ec1b273c0d0"
   },
   "spec": {},
   "sockets": {
@@ -241,7 +237,7 @@
       "centreStuds": [
         0,
         6.75,
-        -1.25
+        -1.5
       ],
       "note": "flush with the front bounding face; SurfaceGui Face = Front on the MeshPart"
     }
@@ -251,13 +247,27 @@
     "texture:meadow": "assets/kit/textures/G_Sign_Stage_A__meadow.png",
     "texture:candy": "assets/kit/textures/G_Sign_Stage_A__candy.png",
     "texture:crystal": "assets/kit/textures/G_Sign_Stage_A__crystal.png",
-    "texture:storm": "assets/kit/textures/G_Sign_Stage_A__storm.png"
+    "texture:storm": "assets/kit/textures/G_Sign_Stage_A__storm.png",
+    "texture:meadow_a": "assets/kit/textures/G_Sign_Stage_A__meadow_a.png",
+    "texture:meadow_ab": "assets/kit/textures/G_Sign_Stage_A__meadow_ab.png",
+    "texture:meadow_b": "assets/kit/textures/G_Sign_Stage_A__meadow_b.png",
+    "texture:meadow_bb": "assets/kit/textures/G_Sign_Stage_A__meadow_bb.png",
+    "texture:meadow_c": "assets/kit/textures/G_Sign_Stage_A__meadow_c.png",
+    "texture:meadow_cb": "assets/kit/textures/G_Sign_Stage_A__meadow_cb.png",
+    "texture:meadow_d": "assets/kit/textures/G_Sign_Stage_A__meadow_d.png",
+    "texture:meadow_db": "assets/kit/textures/G_Sign_Stage_A__meadow_db.png",
+    "texture:meadow_e": "assets/kit/textures/G_Sign_Stage_A__meadow_e.png",
+    "texture:meadow_eb": "assets/kit/textures/G_Sign_Stage_A__meadow_eb.png",
+    "preview:meadow": "assets/kit/previews/G_Sign_Stage_A__meadow.png",
+    "preview:candy": "assets/kit/previews/G_Sign_Stage_A__candy.png",
+    "preview:crystal": "assets/kit/previews/G_Sign_Stage_A__crystal.png",
+    "preview:storm": "assets/kit/previews/G_Sign_Stage_A__storm.png"
   },
   "timings": {
-    "build": 0.001,
+    "build": 0.005,
     "mesh": 0.002,
-    "bake": 0.056,
-    "render": 0.0
+    "bake": 0.236,
+    "render": 2.177
   },
   "roblox": {
     "model": null,

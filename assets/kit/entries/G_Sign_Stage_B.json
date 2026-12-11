@@ -9,7 +9,7 @@
   "tier": "S",
   "texture": "unique",
   "textureReason": "over budget with the area atlas",
-  "sharedTris": 320,
+  "sharedTris": 352,
   "tags": [
     "sign",
     "gate"
@@ -26,18 +26,18 @@
   "voxels": [
     24,
     20,
-    5
+    6
   ],
   "span": 24,
   "footprintStuds": [
     12.0,
     10.0,
-    2.5
+    3.0
   ],
   "meshSizeStuds": [
     11.5,
     10.0,
-    2.5
+    3.0
   ],
   "pivotOffset": [
     -0.25,
@@ -46,10 +46,10 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 206,
+  "tris": 214,
   "budget": 300,
   "overBudget": false,
-  "voxelCount": 583,
+  "voxelCount": 647,
   "roles": [
     "bark",
     "glow",
@@ -70,13 +70,13 @@
       "name": "G_Sign_Stage_B",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 198,
+      "tris": 206,
       "transparency": 0.0,
       "role": null,
       "size": [
         11.5,
         10.0,
-        2.5
+        3.0
       ],
       "centre": [
         0.25,
@@ -100,7 +100,7 @@
       "centre": [
         5.0,
         7.5,
-        -0.25
+        -0.5
       ],
       "colour": {
         "meadow": "#FFE9A0",
@@ -113,74 +113,158 @@
   "collision": [
     {
       "c": [
-        -4.0,
+        -4.5,
+        0.5,
+        0.0
+      ],
+      "s": [
+        3.0,
         1.0,
-        -0.25
-      ],
-      "s": [
-        4.0,
-        2.0,
-        2.0
+        3.0
       ]
     },
     {
       "c": [
-        -5.0,
-        6.0,
-        -0.25
+        -4.5,
+        5.5,
+        0.0
       ],
       "s": [
-        2.0,
-        8.0,
-        2.0
-      ]
-    },
-    {
-      "c": [
         1.0,
-        5.0,
-        -0.25
-      ],
-      "s": [
-        6.0,
-        2.0,
-        2.0
-      ]
-    },
-    {
-      "c": [
-        5.0,
-        8.0,
-        -0.25
-      ],
-      "s": [
-        2.0,
-        4.0,
-        2.0
-      ]
-    },
-    {
-      "c": [
-        -3.0,
         9.0,
-        -0.25
+        3.0
+      ]
+    },
+    {
+      "c": [
+        -3.5,
+        5.5,
+        0.0
+      ],
+      "s": [
+        1.0,
+        9.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        1.0,
+        5.0,
+        -1.0
+      ],
+      "s": [
+        8.0,
+        4.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        5.0,
+        6.5,
+        0.0
       ],
       "s": [
         2.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        5.5,
+        6.5,
+        -1.0
+      ],
+      "s": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        4.5,
+        8.5,
+        -1.0
+      ],
+      "s": [
+        1.0,
+        3.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        -3.5,
+        9.0,
+        -1.0
+      ],
+      "s": [
+        1.0,
         2.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        5.0,
+        8.5,
+        0.0
+      ],
+      "s": [
+        2.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        5.5,
+        8.5,
+        -1.0
+      ],
+      "s": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        0.5,
+        9.5,
+        -0.5
+      ],
+      "s": [
+        7.0,
+        1.0,
         2.0
+      ]
+    },
+    {
+      "c": [
+        4.5,
+        9.5,
+        0.0
+      ],
+      "s": [
+        1.0,
+        1.0,
+        1.0
       ]
     }
   ],
   "collisionMode": "kit",
   "collisionLimit": 12,
-  "geometryHash": "256377fd810df3b8",
-  "glbHash": "f7afeb5bd81686a8",
+  "geometryHash": "3cd963b89abc802d",
+  "glbHash": "d3064ab7bddf7775",
   "textureHash": {
-    "meadow": "d6940b0accee4b67",
-    "candy": "61221062f0ffd0fb",
-    "crystal": "ccf9861f998d970e",
-    "storm": "8f91df7efacfc363"
+    "meadow": "21835eb8f515ff4e",
+    "candy": "0b9ea6ef3c20d7f2",
+    "crystal": "4cd0cc36f57a0fc8",
+    "storm": "0a9d462b0aecaeb9"
   },
   "spec": {},
   "sockets": {
@@ -193,7 +277,7 @@
       "centreStuds": [
         1.5,
         6.25,
-        -1.25
+        -1.5
       ],
       "note": "flush with the front bounding face; SurfaceGui Face = Front on the MeshPart"
     }
@@ -203,13 +287,17 @@
     "texture:meadow": "assets/kit/textures/G_Sign_Stage_B__meadow.png",
     "texture:candy": "assets/kit/textures/G_Sign_Stage_B__candy.png",
     "texture:crystal": "assets/kit/textures/G_Sign_Stage_B__crystal.png",
-    "texture:storm": "assets/kit/textures/G_Sign_Stage_B__storm.png"
+    "texture:storm": "assets/kit/textures/G_Sign_Stage_B__storm.png",
+    "preview:meadow": "assets/kit/previews/G_Sign_Stage_B__meadow.png",
+    "preview:candy": "assets/kit/previews/G_Sign_Stage_B__candy.png",
+    "preview:crystal": "assets/kit/previews/G_Sign_Stage_B__crystal.png",
+    "preview:storm": "assets/kit/previews/G_Sign_Stage_B__storm.png"
   },
   "timings": {
     "build": 0.001,
-    "mesh": 0.012,
-    "bake": 0.117,
-    "render": 0.0
+    "mesh": 0.011,
+    "bake": 0.097,
+    "render": 1.827
   },
   "roblox": {
     "model": null,

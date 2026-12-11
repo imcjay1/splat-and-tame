@@ -225,3 +225,29 @@ def moss(g, mask, role="grass", chance=0.35, seed=0, scale=3.0):
 
 def sym_x(g):
     g.mirror_x()
+
+
+# ---- tier F helpers: author at S resolution, emit at 0.25 (every voxel becomes 2 x 2 x 2; triangles do not change) ----
+def double(size):
+    """META size for a piece authored at S resolution but built at F: doubles tuple or callable sizes. Callables see
+    params; only variants that carry meta voxel 0.25 are doubled."""
+    if callable(size):
+        return lambda p, tile: tuple(2 * s for s in size(p, tile)) if p.get("meta", {}).get("voxel") == 0.25 else size(p, tile)
+    return tuple(2 * s for s in size)
+
+
+def build_half(fn):
+    """Wrap an S-authored build(g, ctx) so it also works at F: builds on a half-size grid then repeats every voxel 2x2x2."""
+    def wrapped(g, ctx):
+        if ctx.voxel > 0.3:
+            return fn(g, ctx)
+        from voxkit.grid import VoxelGrid
+        s = VoxelGrid(g.W // 2, g.H // 2, g.D // 2, seed=g.seed)
+        fn(s, ctx)
+        ids = np.zeros(256, dtype=np.uint8)
+        for i, name in enumerate(s.roles):
+            if i:
+                ids[i] = g.role(name)
+        up = np.repeat(np.repeat(np.repeat(s.data, 2, 0), 2, 1), 2, 2)
+        g.data[:] = ids[up]
+    return wrapped

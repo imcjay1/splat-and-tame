@@ -6,7 +6,7 @@
   "group": "structures",
   "category": "prop",
   "example": false,
-  "tier": "S",
+  "tier": "F",
   "texture": "unique",
   "textureReason": "over budget with the area atlas",
   "sharedTris": 204,
@@ -22,13 +22,13 @@
     "candy",
     "storm_c"
   ],
-  "voxelSize": 0.5,
+  "voxelSize": 0.25,
   "voxels": [
-    8,
-    8,
-    8
+    16,
+    16,
+    16
   ],
-  "span": 8,
+  "span": 16,
   "footprintStuds": [
     4.0,
     4.0,
@@ -49,7 +49,7 @@
   "tris": 28,
   "budget": 200,
   "overBudget": false,
-  "voxelCount": 476,
+  "voxelCount": 3808,
   "roles": [
     "bark",
     "bark.light",
@@ -62,8 +62,8 @@
     "wood.shade"
   ],
   "atlas": {
-    "width": 128,
-    "height": 128,
+    "width": 256,
+    "height": 256,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -103,12 +103,12 @@
   ],
   "collisionMode": "kit",
   "collisionLimit": 12,
-  "geometryHash": "474a3421c2902141",
-  "glbHash": "c31a84bbc4e2f525",
+  "geometryHash": "eae414f05770a75e",
+  "glbHash": "aa255b77dfa5a043",
   "textureHash": {
-    "meadow": "2f6810149dbb9318",
-    "candy": "e938fe3103b72d1c",
-    "storm_c": "af4a00ecfc494330"
+    "meadow": "4057a51ae29e1bd1",
+    "candy": "d27eab666b8a4d2f",
+    "storm_c": "f80701c8d0d24b98"
   },
   "spec": {},
   "sockets": null,
@@ -116,13 +116,15 @@
     "glb": "assets/kit/meshes/O_Crate_B.glb",
     "texture:meadow": "assets/kit/textures/O_Crate_B__meadow.png",
     "texture:candy": "assets/kit/textures/O_Crate_B__candy.png",
-    "texture:storm_c": "assets/kit/textures/O_Crate_B__storm_c.png"
+    "texture:storm_c": "assets/kit/textures/O_Crate_B__storm_c.png",
+    "preview:meadow": "assets/kit/previews/O_Crate_B__meadow.png",
+    "preview:candy": "assets/kit/previews/O_Crate_B__candy.png"
   },
   "timings": {
     "build": 0.001,
-    "mesh": 0.001,
-    "bake": 0.008,
-    "render": 0.0
+    "mesh": 0.002,
+    "bake": 0.037,
+    "render": 1.108
   },
   "roblox": {
     "model": null,

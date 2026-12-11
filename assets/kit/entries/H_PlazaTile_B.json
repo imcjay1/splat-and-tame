@@ -119,13 +119,17 @@
     "texture:meadow": "assets/kit/textures/H_PlazaTile_B__meadow.png",
     "texture:candy": "assets/kit/textures/H_PlazaTile_B__candy.png",
     "texture:crystal": "assets/kit/textures/H_PlazaTile_B__crystal.png",
-    "texture:storm": "assets/kit/textures/H_PlazaTile_B__storm.png"
+    "texture:storm": "assets/kit/textures/H_PlazaTile_B__storm.png",
+    "preview:meadow": "assets/kit/previews/H_PlazaTile_B__meadow.png",
+    "preview:candy": "assets/kit/previews/H_PlazaTile_B__candy.png",
+    "preview:crystal": "assets/kit/previews/H_PlazaTile_B__crystal.png",
+    "preview:storm": "assets/kit/previews/H_PlazaTile_B__storm.png"
   },
   "timings": {
-    "build": 0.007,
-    "mesh": 0.016,
-    "bake": 0.098,
-    "render": 0.12
+    "build": 0.002,
+    "mesh": 0.011,
+    "bake": 0.088,
+    "render": 2.726
   },
   "roblox": {
     "model": null,

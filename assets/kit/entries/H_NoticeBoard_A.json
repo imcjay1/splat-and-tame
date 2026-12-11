@@ -7,8 +7,8 @@
   "category": "prop",
   "example": false,
   "tier": "S",
-  "texture": "shared",
-  "textureReason": "default",
+  "texture": "unique",
+  "textureReason": "area atlas costs over 1.5x the triangles",
   "sharedTris": 458,
   "tags": [
     "board",
@@ -47,7 +47,7 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 458,
+  "tris": 90,
   "budget": 1000,
   "overBudget": false,
   "voxelCount": 1082,
@@ -67,8 +67,8 @@
     "wood.shade"
   ],
   "atlas": {
-    "width": 1024,
-    "height": 1024,
+    "width": 256,
+    "height": 256,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -76,7 +76,7 @@
       "name": "H_NoticeBoard_A",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 458,
+      "tris": 90,
       "transparency": 0.0,
       "role": null,
       "size": [
@@ -204,9 +204,14 @@
   ],
   "collisionMode": "kit",
   "collisionLimit": 12,
-  "geometryHash": "d05dd3de810cb3b0",
-  "glbHash": "b1a18f46ab3b1c9d",
-  "textureHash": {},
+  "geometryHash": "4b9f91e0bd8929b1",
+  "glbHash": "55a9947df684cbba",
+  "textureHash": {
+    "meadow": "d08deadd2080a6c4",
+    "candy": "4567d772580d31c0",
+    "crystal": "91fb91b268848ead",
+    "storm": "5b1de28c1d0e072c"
+  },
   "spec": {},
   "sockets": {
     "plateFront": {
@@ -224,13 +229,21 @@
     }
   },
   "files": {
-    "glb": "assets/kit/meshes/H_NoticeBoard_A.glb"
+    "glb": "assets/kit/meshes/H_NoticeBoard_A.glb",
+    "texture:meadow": "assets/kit/textures/H_NoticeBoard_A__meadow.png",
+    "texture:candy": "assets/kit/textures/H_NoticeBoard_A__candy.png",
+    "texture:crystal": "assets/kit/textures/H_NoticeBoard_A__crystal.png",
+    "texture:storm": "assets/kit/textures/H_NoticeBoard_A__storm.png",
+    "preview:meadow": "assets/kit/previews/H_NoticeBoard_A__meadow.png",
+    "preview:candy": "assets/kit/previews/H_NoticeBoard_A__candy.png",
+    "preview:crystal": "assets/kit/previews/H_NoticeBoard_A__crystal.png",
+    "preview:storm": "assets/kit/previews/H_NoticeBoard_A__storm.png"
   },
   "timings": {
-    "build": 0.002,
-    "mesh": 0.001,
-    "bake": 0.0,
-    "render": 0.0
+    "build": 0.001,
+    "mesh": 0.002,
+    "bake": 0.056,
+    "render": 1.965
   },
   "roblox": {
     "model": null,

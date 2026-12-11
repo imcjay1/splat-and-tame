@@ -7,8 +7,8 @@
   "category": "fence",
   "example": false,
   "tier": "S",
-  "texture": "shared",
-  "textureReason": "default",
+  "texture": "unique",
+  "textureReason": "area atlas costs over 1.5x the triangles",
   "sharedTris": 156,
   "tags": [
     "fence",
@@ -18,7 +18,10 @@
   "island": "meadow",
   "palettes": [
     "meadow",
-    "candy"
+    "candy",
+    "meadow_bb",
+    "meadow_cb",
+    "meadow_db"
   ],
   "voxelSize": 0.5,
   "voxels": [
@@ -44,7 +47,7 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 156,
+  "tris": 74,
   "budget": 200,
   "overBudget": false,
   "voxelCount": 236,
@@ -54,8 +57,8 @@
     "wood.shade"
   ],
   "atlas": {
-    "width": 1024,
-    "height": 1024,
+    "width": 128,
+    "height": 128,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -63,7 +66,7 @@
       "name": "F_Fence_8_A",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 156,
+      "tris": 74,
       "transparency": 0.0,
       "role": null,
       "size": [
@@ -107,19 +110,32 @@
   ],
   "collisionMode": "kit",
   "collisionLimit": 12,
-  "geometryHash": "182295338368c42c",
-  "glbHash": "50321297d8907066",
-  "textureHash": {},
+  "geometryHash": "d775270b60abbb0e",
+  "glbHash": "4575d4a2180f7150",
+  "textureHash": {
+    "meadow": "2c8a3345ef79831f",
+    "candy": "a25f545c2d7a9161",
+    "meadow_bb": "9a85f9cd79ef2228",
+    "meadow_cb": "5c09595db499ca69",
+    "meadow_db": "f3a18d9f79154b12"
+  },
   "spec": {},
   "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/F_Fence_8_A.glb"
+    "glb": "assets/kit/meshes/F_Fence_8_A.glb",
+    "texture:meadow": "assets/kit/textures/F_Fence_8_A__meadow.png",
+    "texture:candy": "assets/kit/textures/F_Fence_8_A__candy.png",
+    "texture:meadow_bb": "assets/kit/textures/F_Fence_8_A__meadow_bb.png",
+    "texture:meadow_cb": "assets/kit/textures/F_Fence_8_A__meadow_cb.png",
+    "texture:meadow_db": "assets/kit/textures/F_Fence_8_A__meadow_db.png",
+    "preview:meadow": "assets/kit/previews/F_Fence_8_A__meadow.png",
+    "preview:candy": "assets/kit/previews/F_Fence_8_A__candy.png"
   },
   "timings": {
-    "build": 0.002,
+    "build": 0.001,
     "mesh": 0.001,
-    "bake": 0.0,
-    "render": 0.0
+    "bake": 0.045,
+    "render": 0.637
   },
   "roblox": {
     "model": null,

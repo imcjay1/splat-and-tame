@@ -1,0 +1,201 @@
+{
+  "name": "O_UpgradeStand_4_Lite",
+  "kitId": "O_UpgradeStand_4_Lite",
+  "def": "tools/voxel/defs/structures/O_UpgradeStand_Lite.py",
+  "variant": "4_Lite",
+  "group": "structures",
+  "category": "prop",
+  "example": false,
+  "tier": "S",
+  "texture": "unique",
+  "textureReason": "over budget with the area atlas",
+  "sharedTris": 492,
+  "tags": [
+    "stand",
+    "interactable",
+    "solid"
+  ],
+  "solid": true,
+  "island": "meadow",
+  "palettes": [
+    "meadow",
+    "candy",
+    "crystal",
+    "storm"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    16,
+    24,
+    12
+  ],
+  "span": 24,
+  "footprintStuds": [
+    8.0,
+    12.0,
+    6.0
+  ],
+  "meshSizeStuds": [
+    8.0,
+    11.5,
+    6.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -5.75,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 228,
+  "budget": 320,
+  "overBudget": false,
+  "voxelCount": 2242,
+  "roles": [
+    "bark",
+    "bark.shade",
+    "gold",
+    "gold.shade",
+    "path",
+    "roof",
+    "stone",
+    "stone.light",
+    "stone.shade",
+    "trim",
+    "wood",
+    "wood.light",
+    "wood.shade"
+  ],
+  "atlas": {
+    "width": 256,
+    "height": 256,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "O_UpgradeStand_4_Lite",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 228,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        8.0,
+        11.5,
+        6.0
+      ],
+      "centre": [
+        0.0,
+        5.75,
+        0.0
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [
+    {
+      "c": [
+        0.0,
+        2.0,
+        0.0
+      ],
+      "s": [
+        8.0,
+        4.0,
+        6.0
+      ]
+    },
+    {
+      "c": [
+        -3.0,
+        7.0,
+        2.0
+      ],
+      "s": [
+        2.0,
+        6.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        7.0,
+        -1.0
+      ],
+      "s": [
+        4.0,
+        6.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        3.0,
+        7.0,
+        2.0
+      ],
+      "s": [
+        2.0,
+        6.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        8.0,
+        2.0
+      ],
+      "s": [
+        4.0,
+        4.0,
+        2.0
+      ]
+    }
+  ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
+  "geometryHash": "90427d1cbee10fb0",
+  "glbHash": "72f171b1a4aeab35",
+  "textureHash": {
+    "meadow": "7acf2b17e4eeb166",
+    "candy": "73582c4e51e5864c",
+    "crystal": "75905479d0a87f61",
+    "storm": "0046290edd2adcfe"
+  },
+  "spec": {},
+  "sockets": {
+    "plateBack": {
+      "face": "Back",
+      "sizeStuds": [
+        7,
+        4
+      ],
+      "centreStuds": [
+        0,
+        7,
+        3.0
+      ],
+      "note": "plate flush with the +Z bounding face; SurfaceGui Face = Back"
+    },
+    "standOn": "the 6 x 6 stud plinth, centred; the plinth top is 3 studs up"
+  },
+  "files": {
+    "glb": "assets/kit/meshes/O_UpgradeStand_4_Lite.glb",
+    "texture:meadow": "assets/kit/textures/O_UpgradeStand_4_Lite__meadow.png",
+    "texture:candy": "assets/kit/textures/O_UpgradeStand_4_Lite__candy.png",
+    "texture:crystal": "assets/kit/textures/O_UpgradeStand_4_Lite__crystal.png",
+    "texture:storm": "assets/kit/textures/O_UpgradeStand_4_Lite__storm.png",
+    "preview:meadow": "assets/kit/previews/O_UpgradeStand_4_Lite__meadow.png",
+    "preview:candy": "assets/kit/previews/O_UpgradeStand_4_Lite__candy.png",
+    "preview:crystal": "assets/kit/previews/O_UpgradeStand_4_Lite__crystal.png",
+    "preview:storm": "assets/kit/previews/O_UpgradeStand_4_Lite__storm.png"
+  },
+  "timings": {
+    "build": 0.002,
+    "mesh": 0.002,
+    "bake": 0.099,
+    "render": 1.604
+  }
+}

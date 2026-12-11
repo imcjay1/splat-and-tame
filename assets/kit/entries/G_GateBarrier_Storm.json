@@ -6,14 +6,15 @@
   "group": "structures",
   "category": "prop",
   "example": false,
-  "tier": "S",
+  "tier": "F",
   "texture": "unique",
   "textureReason": "over budget with the area atlas",
-  "sharedTris": 520,
+  "sharedTris": 688,
   "tags": [
     "gate",
     "barrier",
-    "client"
+    "client",
+    "exempt-span"
   ],
   "solid": false,
   "island": "meadow",
@@ -23,13 +24,13 @@
     "crystal",
     "storm"
   ],
-  "voxelSize": 0.5,
+  "voxelSize": 0.25,
   "voxels": [
-    32,
-    40,
-    1
+    64,
+    80,
+    2
   ],
-  "span": 40,
+  "span": 80,
   "footprintStuds": [
     16.0,
     20.0,
@@ -50,7 +51,7 @@
   "tris": 72,
   "budget": 200,
   "overBudget": false,
-  "voxelCount": 1280,
+  "voxelCount": 10240,
   "roles": [
     "accent",
     "accent.light",
@@ -59,8 +60,8 @@
     "trim"
   ],
   "atlas": {
-    "width": 512,
-    "height": 256,
+    "width": 1024,
+    "height": 512,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -124,13 +125,13 @@
   ],
   "collisionMode": "kit",
   "collisionLimit": 12,
-  "geometryHash": "f92035853107d8c8",
-  "glbHash": "50cc99b89fbc4f1a",
+  "geometryHash": "9a33c98b22a3d880",
+  "glbHash": "8007773c431553b5",
   "textureHash": {
-    "meadow": "adf23e38b28c2282",
-    "candy": "66b10a3e2c8b0e83",
-    "crystal": "c6538ede855d5384",
-    "storm": "5797dced6f753692"
+    "meadow": "c28cc8b442b1f81c",
+    "candy": "d900f9e63b0828b5",
+    "crystal": "a4a4bd5f26f8f63c",
+    "storm": "17b7badf52efa9a0"
   },
   "spec": {},
   "sockets": null,
@@ -139,12 +140,16 @@
     "texture:meadow": "assets/kit/textures/G_GateBarrier_Storm__meadow.png",
     "texture:candy": "assets/kit/textures/G_GateBarrier_Storm__candy.png",
     "texture:crystal": "assets/kit/textures/G_GateBarrier_Storm__crystal.png",
-    "texture:storm": "assets/kit/textures/G_GateBarrier_Storm__storm.png"
+    "texture:storm": "assets/kit/textures/G_GateBarrier_Storm__storm.png",
+    "preview:meadow": "assets/kit/previews/G_GateBarrier_Storm__meadow.png",
+    "preview:candy": "assets/kit/previews/G_GateBarrier_Storm__candy.png",
+    "preview:crystal": "assets/kit/previews/G_GateBarrier_Storm__crystal.png",
+    "preview:storm": "assets/kit/previews/G_GateBarrier_Storm__storm.png"
   },
   "timings": {
-    "build": 0.006,
-    "mesh": 0.003,
-    "bake": 0.061,
-    "render": 0.0
+    "build": 0.002,
+    "mesh": 0.029,
+    "bake": 0.215,
+    "render": 2.164
   }
 }

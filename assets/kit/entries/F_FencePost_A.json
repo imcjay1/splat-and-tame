@@ -7,8 +7,8 @@
   "category": "fence",
   "example": false,
   "tier": "S",
-  "texture": "shared",
-  "textureReason": "default",
+  "texture": "unique",
+  "textureReason": "area atlas costs over 1.5x the triangles",
   "sharedTris": 144,
   "tags": [
     "fence",
@@ -44,7 +44,7 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 144,
+  "tris": 48,
   "budget": 200,
   "overBudget": false,
   "voxelCount": 140,
@@ -54,8 +54,8 @@
     "wood.shade"
   ],
   "atlas": {
-    "width": 1024,
-    "height": 1024,
+    "width": 128,
+    "height": 64,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -63,7 +63,7 @@
       "name": "F_FencePost_A",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 144,
+      "tris": 48,
       "transparency": 0.0,
       "role": null,
       "size": [
@@ -95,19 +95,26 @@
   ],
   "collisionMode": "kit",
   "collisionLimit": 12,
-  "geometryHash": "c1a0a954d765114c",
-  "glbHash": "016a81bfeda14ad3",
-  "textureHash": {},
+  "geometryHash": "c1a5502d9fce0a20",
+  "glbHash": "3b296dadacd906a3",
+  "textureHash": {
+    "meadow": "773a22457f6d74dd",
+    "candy": "1a4850372697c6b3"
+  },
   "spec": {},
   "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/F_FencePost_A.glb"
+    "glb": "assets/kit/meshes/F_FencePost_A.glb",
+    "texture:meadow": "assets/kit/textures/F_FencePost_A__meadow.png",
+    "texture:candy": "assets/kit/textures/F_FencePost_A__candy.png",
+    "preview:meadow": "assets/kit/previews/F_FencePost_A__meadow.png",
+    "preview:candy": "assets/kit/previews/F_FencePost_A__candy.png"
   },
   "timings": {
-    "build": 0.002,
+    "build": 0.001,
     "mesh": 0.001,
-    "bake": 0.0,
-    "render": 0.0
+    "bake": 0.016,
+    "render": 0.744
   },
   "roblox": {
     "model": null,

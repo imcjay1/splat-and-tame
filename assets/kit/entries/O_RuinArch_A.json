@@ -22,6 +22,7 @@
     "candy",
     "crystal",
     "storm",
+    "meadow_e",
     "storm_e"
   ],
   "voxelSize": 0.5,
@@ -135,6 +136,7 @@
     "candy": "cb3426785603fb2a",
     "crystal": "de34f1b9add2ad8c",
     "storm": "3db7c8c6e5008502",
+    "meadow_e": "a8cb92d6e6425294",
     "storm_e": "d78dc9aae1405114"
   },
   "spec": {},
@@ -145,13 +147,18 @@
     "texture:candy": "assets/kit/textures/O_RuinArch_A__candy.png",
     "texture:crystal": "assets/kit/textures/O_RuinArch_A__crystal.png",
     "texture:storm": "assets/kit/textures/O_RuinArch_A__storm.png",
-    "texture:storm_e": "assets/kit/textures/O_RuinArch_A__storm_e.png"
+    "texture:meadow_e": "assets/kit/textures/O_RuinArch_A__meadow_e.png",
+    "texture:storm_e": "assets/kit/textures/O_RuinArch_A__storm_e.png",
+    "preview:meadow": "assets/kit/previews/O_RuinArch_A__meadow.png",
+    "preview:candy": "assets/kit/previews/O_RuinArch_A__candy.png",
+    "preview:crystal": "assets/kit/previews/O_RuinArch_A__crystal.png",
+    "preview:storm": "assets/kit/previews/O_RuinArch_A__storm.png"
   },
   "timings": {
-    "build": 0.009,
+    "build": 0.016,
     "mesh": 0.015,
-    "bake": 0.267,
-    "render": 0.0
+    "bake": 0.299,
+    "render": 1.922
   },
   "roblox": {
     "model": null,

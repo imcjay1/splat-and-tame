@@ -7,8 +7,8 @@
   "category": "prop",
   "example": false,
   "tier": "S",
-  "texture": "shared",
-  "textureReason": "default",
+  "texture": "unique",
+  "textureReason": "area atlas costs over 1.5x the triangles",
   "sharedTris": 670,
   "tags": [
     "chest",
@@ -19,7 +19,8 @@
   "island": "meadow",
   "palettes": [
     "meadow",
-    "candy"
+    "candy",
+    "hub"
   ],
   "voxelSize": 0.5,
   "voxels": [
@@ -45,7 +46,7 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 670,
+  "tris": 218,
   "budget": 900,
   "overBudget": false,
   "voxelCount": 1535,
@@ -65,8 +66,8 @@
     "wood.shade"
   ],
   "atlas": {
-    "width": 1024,
-    "height": 1024,
+    "width": 256,
+    "height": 128,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -74,7 +75,7 @@
       "name": "P_GiftChest_A",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 636,
+      "tris": 184,
       "transparency": 0.0,
       "role": null,
       "size": [
@@ -108,7 +109,8 @@
       ],
       "colour": {
         "meadow": "#FFE9A0",
-        "candy": "#8FF0D0"
+        "candy": "#8FF0D0",
+        "hub": "#FFE9A0"
       }
     }
   ],
@@ -176,19 +178,28 @@
   ],
   "collisionMode": "kit",
   "collisionLimit": 12,
-  "geometryHash": "787fcbf0bb62dec5",
-  "glbHash": "2e27ac21240c6292",
-  "textureHash": {},
+  "geometryHash": "57cb65aaad633e46",
+  "glbHash": "03130bf1ffbe7170",
+  "textureHash": {
+    "meadow": "59455fb396e29517",
+    "candy": "d34d2ac5f07831de",
+    "hub": "03ae507f43bc143e"
+  },
   "spec": {},
   "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/P_GiftChest_A.glb"
+    "glb": "assets/kit/meshes/P_GiftChest_A.glb",
+    "texture:meadow": "assets/kit/textures/P_GiftChest_A__meadow.png",
+    "texture:candy": "assets/kit/textures/P_GiftChest_A__candy.png",
+    "texture:hub": "assets/kit/textures/P_GiftChest_A__hub.png",
+    "preview:meadow": "assets/kit/previews/P_GiftChest_A__meadow.png",
+    "preview:candy": "assets/kit/previews/P_GiftChest_A__candy.png"
   },
   "timings": {
     "build": 0.002,
-    "mesh": 0.001,
-    "bake": 0.0,
-    "render": 0.0
+    "mesh": 0.033,
+    "bake": 0.071,
+    "render": 1.006
   },
   "roblox": {
     "model": null,

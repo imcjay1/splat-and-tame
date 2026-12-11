@@ -1,0 +1,226 @@
+{
+  "name": "O_UpgradeStand_1_Lite",
+  "kitId": "O_UpgradeStand_1_Lite",
+  "def": "tools/voxel/defs/structures/O_UpgradeStand_Lite.py",
+  "variant": "1_Lite",
+  "group": "structures",
+  "category": "prop",
+  "example": false,
+  "tier": "S",
+  "texture": "unique",
+  "textureReason": "over budget with the area atlas",
+  "sharedTris": 500,
+  "tags": [
+    "stand",
+    "interactable",
+    "solid"
+  ],
+  "solid": true,
+  "island": "meadow",
+  "palettes": [
+    "meadow",
+    "candy",
+    "crystal",
+    "storm"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    16,
+    24,
+    12
+  ],
+  "span": 24,
+  "footprintStuds": [
+    8.0,
+    12.0,
+    6.0
+  ],
+  "meshSizeStuds": [
+    8.0,
+    11.5,
+    6.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -5.75,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 226,
+  "budget": 320,
+  "overBudget": false,
+  "voxelCount": 1792,
+  "roles": [
+    "accent",
+    "accent.light",
+    "bark",
+    "gold",
+    "gold.shade",
+    "metal",
+    "metal.shade",
+    "stone",
+    "stone.light",
+    "stone.shade",
+    "trim",
+    "wood",
+    "wood.light",
+    "wood.shade"
+  ],
+  "atlas": {
+    "width": 256,
+    "height": 256,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "O_UpgradeStand_1_Lite",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 226,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        8.0,
+        11.5,
+        6.0
+      ],
+      "centre": [
+        0.0,
+        5.75,
+        0.0
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [
+    {
+      "c": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "s": [
+        8.0,
+        2.0,
+        6.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        3.0,
+        1.0
+      ],
+      "s": [
+        8.0,
+        2.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        4.0,
+        -2.0
+      ],
+      "s": [
+        4.0,
+        4.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        -3.0,
+        7.0,
+        2.0
+      ],
+      "s": [
+        2.0,
+        6.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        6.0,
+        0.0
+      ],
+      "s": [
+        4.0,
+        4.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        3.0,
+        7.0,
+        2.0
+      ],
+      "s": [
+        2.0,
+        6.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        8.0,
+        2.0
+      ],
+      "s": [
+        4.0,
+        4.0,
+        2.0
+      ]
+    }
+  ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
+  "geometryHash": "5deebfe30034ad84",
+  "glbHash": "0a3ea4af33f88234",
+  "textureHash": {
+    "meadow": "bd0bd982b507bc16",
+    "candy": "59f3e72662583235",
+    "crystal": "e87a9526bcf17aa3",
+    "storm": "602fd8255d840e66"
+  },
+  "spec": {},
+  "sockets": {
+    "plateBack": {
+      "face": "Back",
+      "sizeStuds": [
+        7,
+        4
+      ],
+      "centreStuds": [
+        0,
+        7,
+        3.0
+      ],
+      "note": "plate flush with the +Z bounding face; SurfaceGui Face = Back"
+    },
+    "standOn": "the 6 x 6 stud plinth, centred; the plinth top is 3 studs up"
+  },
+  "files": {
+    "glb": "assets/kit/meshes/O_UpgradeStand_1_Lite.glb",
+    "texture:meadow": "assets/kit/textures/O_UpgradeStand_1_Lite__meadow.png",
+    "texture:candy": "assets/kit/textures/O_UpgradeStand_1_Lite__candy.png",
+    "texture:crystal": "assets/kit/textures/O_UpgradeStand_1_Lite__crystal.png",
+    "texture:storm": "assets/kit/textures/O_UpgradeStand_1_Lite__storm.png",
+    "preview:meadow": "assets/kit/previews/O_UpgradeStand_1_Lite__meadow.png",
+    "preview:candy": "assets/kit/previews/O_UpgradeStand_1_Lite__candy.png",
+    "preview:crystal": "assets/kit/previews/O_UpgradeStand_1_Lite__crystal.png",
+    "preview:storm": "assets/kit/previews/O_UpgradeStand_1_Lite__storm.png"
+  },
+  "timings": {
+    "build": 0.004,
+    "mesh": 0.015,
+    "bake": 0.112,
+    "render": 1.72
+  }
+}

@@ -19,7 +19,8 @@
   "island": "meadow",
   "palettes": [
     "meadow",
-    "candy"
+    "candy",
+    "hub"
   ],
   "voxelSize": 0.5,
   "voxels": [
@@ -108,7 +109,8 @@
       ],
       "colour": {
         "meadow": "#FFE9A0",
-        "candy": "#8FF0D0"
+        "candy": "#8FF0D0",
+        "hub": "#FFE9A0"
       }
     }
   ],
@@ -240,7 +242,8 @@
   "glbHash": "372d9e73acd8dc26",
   "textureHash": {
     "meadow": "373ca4e564ced048",
-    "candy": "f25d02d17daa7e88"
+    "candy": "f25d02d17daa7e88",
+    "hub": "c5f90069411f4714"
   },
   "spec": {},
   "sockets": {
@@ -252,13 +255,16 @@
   "files": {
     "glb": "assets/kit/meshes/P_PenFence_A.glb",
     "texture:meadow": "assets/kit/textures/P_PenFence_A__meadow.png",
-    "texture:candy": "assets/kit/textures/P_PenFence_A__candy.png"
+    "texture:candy": "assets/kit/textures/P_PenFence_A__candy.png",
+    "texture:hub": "assets/kit/textures/P_PenFence_A__hub.png",
+    "preview:meadow": "assets/kit/previews/P_PenFence_A__meadow.png",
+    "preview:candy": "assets/kit/previews/P_PenFence_A__candy.png"
   },
   "timings": {
-    "build": 0.791,
-    "mesh": 0.073,
-    "bake": 0.171,
-    "render": 0.0
+    "build": 1.526,
+    "mesh": 0.089,
+    "bake": 0.458,
+    "render": 1.442
   },
   "roblox": {
     "model": null,

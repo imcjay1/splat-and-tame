@@ -7,8 +7,8 @@
   "category": "prop",
   "example": false,
   "tier": "S",
-  "texture": "shared",
-  "textureReason": "default",
+  "texture": "unique",
+  "textureReason": "area atlas costs over 1.5x the triangles",
   "sharedTris": 726,
   "tags": [
     "leaderboard",
@@ -18,7 +18,8 @@
   "island": "meadow",
   "palettes": [
     "meadow",
-    "candy"
+    "candy",
+    "hub"
   ],
   "voxelSize": 0.5,
   "voxels": [
@@ -44,7 +45,7 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 726,
+  "tris": 358,
   "budget": 800,
   "overBudget": false,
   "voxelCount": 1716,
@@ -62,8 +63,8 @@
     "wood.shade"
   ],
   "atlas": {
-    "width": 1024,
-    "height": 1024,
+    "width": 512,
+    "height": 256,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -71,7 +72,7 @@
       "name": "H_Leaderboard_A",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 710,
+      "tris": 342,
       "transparency": 0.0,
       "role": null,
       "size": [
@@ -105,7 +106,8 @@
       ],
       "colour": {
         "meadow": "#FFE9A0",
-        "candy": "#8FF0D0"
+        "candy": "#8FF0D0",
+        "hub": "#FFE9A0"
       }
     }
   ],
@@ -173,9 +175,13 @@
   ],
   "collisionMode": "kit",
   "collisionLimit": 12,
-  "geometryHash": "99efe9c37965593f",
-  "glbHash": "b74634e30b002ac1",
-  "textureHash": {},
+  "geometryHash": "2fd51f41aaccb9ea",
+  "glbHash": "d7c8177af18edc65",
+  "textureHash": {
+    "meadow": "49d1c1e3700fc5f2",
+    "candy": "67777f993ba4183d",
+    "hub": "f1f690da9953ac0b"
+  },
   "spec": {},
   "sockets": {
     "plateFront": {
@@ -193,13 +199,18 @@
     }
   },
   "files": {
-    "glb": "assets/kit/meshes/H_Leaderboard_A.glb"
+    "glb": "assets/kit/meshes/H_Leaderboard_A.glb",
+    "texture:meadow": "assets/kit/textures/H_Leaderboard_A__meadow.png",
+    "texture:candy": "assets/kit/textures/H_Leaderboard_A__candy.png",
+    "texture:hub": "assets/kit/textures/H_Leaderboard_A__hub.png",
+    "preview:meadow": "assets/kit/previews/H_Leaderboard_A__meadow.png",
+    "preview:candy": "assets/kit/previews/H_Leaderboard_A__candy.png"
   },
   "timings": {
-    "build": 0.002,
-    "mesh": 0.002,
-    "bake": 0.012,
-    "render": 0.0
+    "build": 0.001,
+    "mesh": 0.015,
+    "bake": 0.099,
+    "render": 1.154
   },
   "roblox": {
     "model": null,

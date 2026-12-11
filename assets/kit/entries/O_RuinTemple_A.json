@@ -1,0 +1,411 @@
+{
+  "name": "O_RuinTemple_A",
+  "kitId": "O_RuinTemple_A",
+  "def": "tools/voxel/defs/structures/O_RuinTemple.py",
+  "variant": "A",
+  "group": "structures",
+  "category": "landmark",
+  "example": false,
+  "tier": "S",
+  "texture": "unique",
+  "textureReason": "area atlas costs over 1.5x the triangles",
+  "sharedTris": 4816,
+  "tags": [
+    "ruin",
+    "set-piece",
+    "solid",
+    "exempt-span"
+  ],
+  "solid": true,
+  "island": "meadow",
+  "palettes": [
+    "meadow",
+    "candy",
+    "crystal",
+    "storm"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    60,
+    40,
+    40
+  ],
+  "span": 60,
+  "footprintStuds": [
+    30.0,
+    20.0,
+    20.0
+  ],
+  "meshSizeStuds": [
+    30.0,
+    17.5,
+    20.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -8.75,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 1644,
+  "budget": 5000,
+  "overBudget": false,
+  "voxelCount": 15120,
+  "roles": [
+    "flower_a",
+    "flower_b",
+    "grass",
+    "grass.shade",
+    "leaf",
+    "leaf.shade",
+    "stone",
+    "stone.light",
+    "stone.shade"
+  ],
+  "atlas": {
+    "width": 1024,
+    "height": 512,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "O_RuinTemple_A",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 1644,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        30.0,
+        17.5,
+        20.0
+      ],
+      "centre": [
+        0.0,
+        8.75,
+        0.0
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [
+    {
+      "c": [
+        0.0,
+        1.0,
+        3.0
+      ],
+      "s": [
+        30.0,
+        2.0,
+        14.0
+      ]
+    },
+    {
+      "c": [
+        -4.0,
+        1.0,
+        -7.0
+      ],
+      "s": [
+        10.0,
+        2.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        -3.0,
+        1.0,
+        -9.0
+      ],
+      "s": [
+        8.0,
+        2.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        1.0,
+        1.0,
+        -5.0
+      ],
+      "s": [
+        4.0,
+        2.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        7.0,
+        1.0,
+        -5.0
+      ],
+      "s": [
+        4.0,
+        2.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        8.0,
+        1.0,
+        -8.0
+      ],
+      "s": [
+        2.0,
+        2.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        13.0,
+        1.0,
+        -7.0
+      ],
+      "s": [
+        4.0,
+        2.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        12.0,
+        1.0,
+        -5.0
+      ],
+      "s": [
+        2.0,
+        2.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        3.0,
+        3.0
+      ],
+      "s": [
+        26.0,
+        2.0,
+        10.0
+      ]
+    },
+    {
+      "c": [
+        -6.0,
+        3.0,
+        9.0
+      ],
+      "s": [
+        14.0,
+        2.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        -11.0,
+        9.0,
+        9.0
+      ],
+      "s": [
+        4.0,
+        10.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        -10.0,
+        11.0,
+        0.0
+      ],
+      "s": [
+        2.0,
+        14.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        -10.0,
+        10.0,
+        6.0
+      ],
+      "s": [
+        2.0,
+        12.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        -3.0,
+        8.0,
+        9.0
+      ],
+      "s": [
+        4.0,
+        8.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        6.0,
+        0.0
+      ],
+      "s": [
+        2.0,
+        4.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        10.0,
+        6.0
+      ],
+      "s": [
+        2.0,
+        12.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        10.0,
+        5.0,
+        0.0
+      ],
+      "s": [
+        2.0,
+        2.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        10.0,
+        7.0,
+        6.0
+      ],
+      "s": [
+        2.0,
+        6.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        -7.0,
+        10.0,
+        9.0
+      ],
+      "s": [
+        4.0,
+        4.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        10.0,
+        11.0,
+        5.0
+      ],
+      "s": [
+        2.0,
+        2.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        -4.0,
+        13.0,
+        9.0
+      ],
+      "s": [
+        2.0,
+        2.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        -5.0,
+        16.0,
+        0.0
+      ],
+      "s": [
+        4.0,
+        4.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        -8.0,
+        17.0,
+        0.0
+      ],
+      "s": [
+        2.0,
+        2.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        -1.0,
+        17.0,
+        0.0
+      ],
+      "s": [
+        4.0,
+        2.0,
+        4.0
+      ]
+    }
+  ],
+  "collisionMode": "kit",
+  "collisionLimit": 60,
+  "geometryHash": "78a5c21f73fedcb1",
+  "glbHash": "6a2da35e593c24d9",
+  "textureHash": {
+    "meadow": "e6fb52b8112d8b00",
+    "candy": "5e2db28ad03863b0",
+    "crystal": "c5fe7f93d35bf68a",
+    "storm": "09c50cead41260f3"
+  },
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/O_RuinTemple_A.glb",
+    "texture:meadow": "assets/kit/textures/O_RuinTemple_A__meadow.png",
+    "texture:candy": "assets/kit/textures/O_RuinTemple_A__candy.png",
+    "texture:crystal": "assets/kit/textures/O_RuinTemple_A__crystal.png",
+    "texture:storm": "assets/kit/textures/O_RuinTemple_A__storm.png",
+    "preview:meadow": "assets/kit/previews/O_RuinTemple_A__meadow.png",
+    "preview:candy": "assets/kit/previews/O_RuinTemple_A__candy.png",
+    "preview:crystal": "assets/kit/previews/O_RuinTemple_A__crystal.png",
+    "preview:storm": "assets/kit/previews/O_RuinTemple_A__storm.png"
+  },
+  "timings": {
+    "build": 0.446,
+    "mesh": 0.071,
+    "bake": 0.847,
+    "render": 4.062
+  }
+}

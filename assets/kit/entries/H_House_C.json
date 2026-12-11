@@ -7,8 +7,8 @@
   "category": "building",
   "example": false,
   "tier": "S",
-  "texture": "shared",
-  "textureReason": "default",
+  "texture": "unique",
+  "textureReason": "area atlas costs over 1.5x the triangles",
   "sharedTris": 1918,
   "tags": [
     "house",
@@ -21,7 +21,8 @@
     "meadow",
     "candy",
     "crystal",
-    "storm"
+    "storm",
+    "hub"
   ],
   "voxelSize": 0.5,
   "voxels": [
@@ -47,7 +48,7 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 1918,
+  "tris": 362,
   "budget": 2500,
   "overBudget": false,
   "voxelCount": 9890,
@@ -67,8 +68,8 @@
     "wood.shade"
   ],
   "atlas": {
-    "width": 1024,
-    "height": 1024,
+    "width": 512,
+    "height": 256,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -76,7 +77,7 @@
       "name": "H_House_C",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 1918,
+      "tris": 362,
       "transparency": 0.0,
       "role": null,
       "size": [
@@ -144,19 +145,34 @@
   ],
   "collisionMode": "kit",
   "collisionLimit": 12,
-  "geometryHash": "fd2e864932304492",
-  "glbHash": "2547a413c5035938",
-  "textureHash": {},
+  "geometryHash": "4108048e5dfc2e2b",
+  "glbHash": "7435dc8fe643a17a",
+  "textureHash": {
+    "meadow": "768ee4c424b40889",
+    "candy": "64e2ec64043c9e85",
+    "crystal": "4155460b6700653b",
+    "storm": "da517590d8093f17",
+    "hub": "2989373641ec5868"
+  },
   "spec": {},
   "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/H_House_C.glb"
+    "glb": "assets/kit/meshes/H_House_C.glb",
+    "texture:meadow": "assets/kit/textures/H_House_C__meadow.png",
+    "texture:candy": "assets/kit/textures/H_House_C__candy.png",
+    "texture:crystal": "assets/kit/textures/H_House_C__crystal.png",
+    "texture:storm": "assets/kit/textures/H_House_C__storm.png",
+    "texture:hub": "assets/kit/textures/H_House_C__hub.png",
+    "preview:meadow": "assets/kit/previews/H_House_C__meadow.png",
+    "preview:candy": "assets/kit/previews/H_House_C__candy.png",
+    "preview:crystal": "assets/kit/previews/H_House_C__crystal.png",
+    "preview:storm": "assets/kit/previews/H_House_C__storm.png"
   },
   "timings": {
     "build": 0.012,
-    "mesh": 0.003,
-    "bake": 0.0,
-    "render": 0.0
+    "mesh": 0.014,
+    "bake": 0.308,
+    "render": 2.589
   },
   "roblox": {
     "model": null,

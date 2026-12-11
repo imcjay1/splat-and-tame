@@ -7,8 +7,8 @@
   "category": "fence",
   "example": false,
   "tier": "S",
-  "texture": "shared",
-  "textureReason": "default",
+  "texture": "unique",
+  "textureReason": "area atlas costs over 1.5x the triangles",
   "sharedTris": 266,
   "tags": [
     "railing",
@@ -47,7 +47,7 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 266,
+  "tris": 126,
   "budget": 300,
   "overBudget": false,
   "voxelCount": 208,
@@ -59,8 +59,8 @@
     "wood.shade"
   ],
   "atlas": {
-    "width": 1024,
-    "height": 1024,
+    "width": 128,
+    "height": 128,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -68,7 +68,7 @@
       "name": "O_Railing_8_A",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 266,
+      "tris": 126,
       "transparency": 0.0,
       "role": null,
       "size": [
@@ -112,19 +112,32 @@
   ],
   "collisionMode": "kit",
   "collisionLimit": 12,
-  "geometryHash": "4f3d9c706e83c6e3",
-  "glbHash": "bcfd894b76234922",
-  "textureHash": {},
+  "geometryHash": "788583b73ccb0d7d",
+  "glbHash": "81d5b636e5e63cd5",
+  "textureHash": {
+    "meadow": "569488d1ce1cf1f8",
+    "candy": "1c0f98fa73122ccc",
+    "crystal": "643c9a7dc0c0d186",
+    "storm": "c3c0808aebb17f8b"
+  },
   "spec": {},
   "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/O_Railing_8_A.glb"
+    "glb": "assets/kit/meshes/O_Railing_8_A.glb",
+    "texture:meadow": "assets/kit/textures/O_Railing_8_A__meadow.png",
+    "texture:candy": "assets/kit/textures/O_Railing_8_A__candy.png",
+    "texture:crystal": "assets/kit/textures/O_Railing_8_A__crystal.png",
+    "texture:storm": "assets/kit/textures/O_Railing_8_A__storm.png",
+    "preview:meadow": "assets/kit/previews/O_Railing_8_A__meadow.png",
+    "preview:candy": "assets/kit/previews/O_Railing_8_A__candy.png",
+    "preview:crystal": "assets/kit/previews/O_Railing_8_A__crystal.png",
+    "preview:storm": "assets/kit/previews/O_Railing_8_A__storm.png"
   },
   "timings": {
-    "build": 0.001,
+    "build": 0.005,
     "mesh": 0.001,
-    "bake": 0.0,
-    "render": 0.0
+    "bake": 0.042,
+    "render": 1.439
   },
   "roblox": {
     "model": null,

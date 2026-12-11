@@ -17,7 +17,7 @@ META = {
     "islands": ["meadow", "candy", "crystal", "storm"],
     "size": lambda p, tile: (RISES[p["variant"][:2]] * 4 + 4, RISES[p["variant"][:2]] * 2 + 2, 12),
     "budget": 1400,
-    "variants": {k + s: {} for k in RISES for s in "AB"},
+    "variants": {k + s: ({"meta": {"voxel": 0.25, "tier": "F"}} if k == "R2" else {}) for k in RISES for s in "AB"},
 }
 
 
@@ -65,3 +65,7 @@ def build(g, ctx):
         ashlar(g, g.is_("stone") & (g.Z > 0), course=2, lens=(4, 5), seed=3, joint_chance=0.5)
         g.paint(g.is_("stone.light") & (g.Y % 4 == 0), "stone")
         moss(g, g.is_any("stone", "stone.light", "stone.shade") & (g.Y < 2), role="grass", chance=0.25, seed=4)
+
+
+META["size"] = double(META["size"])
+build = build_half(build)

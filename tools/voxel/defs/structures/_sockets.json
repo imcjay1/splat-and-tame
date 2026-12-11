@@ -1,231 +1,4 @@
 {
- "B_Bridge_16_A": {
-  "deckTopStuds": 2,
-  "lengthStuds": 16,
-  "widthStuds": 8,
-  "joint": "x faces, whole post across the joint"
- },
- "B_Bridge_16_B": {
-  "deckTopStuds": 2,
-  "lengthStuds": 16,
-  "widthStuds": 8,
-  "joint": "x faces, whole post across the joint"
- },
- "B_Bridge_16_C": {
-  "deckTopStuds": 2,
-  "lengthStuds": 16,
-  "widthStuds": 8,
-  "joint": "x faces, whole post across the joint"
- },
- "B_Bridge_End_A": {
-  "deckTopStuds": 2,
-  "mouthFace": "+X"
- },
- "B_Bridge_End_B": {
-  "deckTopStuds": 2,
-  "mouthFace": "+X"
- },
- "B_Bridge_End_C": {
-  "deckTopStuds": 2,
-  "mouthFace": "+X"
- },
- "G_GateArch_Meadow": {
-  "passage": {
-   "widthStuds": 16,
-   "heightStuds": 20,
-   "centre": [
-    0,
-    0,
-    0
-   ],
-   "axis": "Z"
-  },
-  "barrier": "G_GateBarrier is 16 x 20 studs and sits in the passage centre, y 0..20",
-  "neonParts": [
-   "G_GateArch_Meadow_Glow"
-  ]
- },
- "G_Sign_Stage_A": {
-  "plateFront": {
-   "face": "Front",
-   "sizeStuds": [
-    7,
-    4.5
-   ],
-   "centreStuds": [
-    0,
-    6.75,
-    -1.25
-   ],
-   "note": "flush with the front bounding face; SurfaceGui Face = Front on the MeshPart"
-  }
- },
- "G_Sign_Stage_B": {
-  "plateFront": {
-   "face": "Front",
-   "sizeStuds": [
-    7,
-    4.5
-   ],
-   "centreStuds": [
-    1.5,
-    6.25,
-    -1.25
-   ],
-   "note": "flush with the front bounding face; SurfaceGui Face = Front on the MeshPart"
-  }
- },
- "G_WelcomeArch_A": {
-  "bannerFront": {
-   "face": "Front",
-   "sizeStuds": [
-    10,
-    2.5
-   ],
-   "centreStuds": [
-    0,
-    16.75,
-    -1.5
-   ],
-   "note": "blank plate flush with the front bounding face; SurfaceGui Face = Front"
-  },
-  "passage": {
-   "widthStuds": 10,
-   "heightStuds": 14
-  }
- },
- "G_WelcomeArch_B": {
-  "bannerFront": {
-   "face": "Front",
-   "sizeStuds": [
-    10,
-    2.5
-   ],
-   "centreStuds": [
-    0,
-    16.75,
-    -1.5
-   ],
-   "note": "blank plate flush with the front bounding face; SurfaceGui Face = Front"
-  },
-  "passage": {
-   "widthStuds": 10,
-   "heightStuds": 14
-  }
- },
- "O_OutpostHut_A": {
-  "door": {
-   "faceStuds": "-Z",
-   "widthStuds": 3,
-   "heightStuds": 4.5
-  },
-  "standsInFront": true
- },
- "O_UpgradeStand_1": {
-  "plateBack": {
-   "face": "Back",
-   "sizeStuds": [
-    7,
-    4
-   ],
-   "centreStuds": [
-    0,
-    7,
-    3.0
-   ],
-   "note": "plate flush with the +Z bounding face; SurfaceGui Face = Back"
-  },
-  "standOn": "the 6 x 6 stud plinth, centred; the plinth top is 3 studs up"
- },
- "O_UpgradeStand_2": {
-  "plateBack": {
-   "face": "Back",
-   "sizeStuds": [
-    7,
-    4
-   ],
-   "centreStuds": [
-    0,
-    7,
-    3.0
-   ],
-   "note": "plate flush with the +Z bounding face; SurfaceGui Face = Back"
-  },
-  "standOn": "the 6 x 6 stud plinth, centred; the plinth top is 3 studs up"
- },
- "O_UpgradeStand_3": {
-  "plateBack": {
-   "face": "Back",
-   "sizeStuds": [
-    7,
-    4
-   ],
-   "centreStuds": [
-    0,
-    7,
-    3.0
-   ],
-   "note": "plate flush with the +Z bounding face; SurfaceGui Face = Back"
-  },
-  "standOn": "the 6 x 6 stud plinth, centred; the plinth top is 3 studs up"
- },
- "O_UpgradeStand_4": {
-  "plateBack": {
-   "face": "Back",
-   "sizeStuds": [
-    7,
-    4
-   ],
-   "centreStuds": [
-    0,
-    7,
-    3.0
-   ],
-   "note": "plate flush with the +Z bounding face; SurfaceGui Face = Back"
-  },
-  "standOn": "the 6 x 6 stud plinth, centred; the plinth top is 3 studs up"
- },
- "O_WaypointPad_A": {
-  "standHere": [
-   0,
-   1,
-   0
-  ],
-  "note": "functional pad snaps to the same grid; art never relies on it"
- },
- "O_Windmill_A": {
-  "sailsHub": {
-   "centreStuds": [
-    0,
-    21,
-    -7.0
-   ],
-   "axis": "Z",
-   "note": "centre of O_Windmill_Sails (its hub is at 10 studs up on its own grid); spin about Z"
-  }
- },
- "O_Windmill_B": {
-  "sailsHub": {
-   "centreStuds": [
-    0,
-    21,
-    -7.0
-   ],
-   "axis": "Z",
-   "note": "centre of O_Windmill_Sails (its hub is at 10 studs up on its own grid); spin about Z"
-  }
- },
- "O_Windmill_Sails_A": {
-  "spinAxis": {
-   "hubCentreStuds": [
-    0,
-    10,
-    0
-   ],
-   "axis": "Z",
-   "note": "rotate about the hub, not the pivot"
-  }
- },
  "H_EggShop_A": {
   "plateFront": {
    "face": "Front",
@@ -393,6 +166,373 @@
   "gateGapFront": {
    "widthStuds": 8,
    "centreX": 0
+  }
+ },
+ "P_PenFence_A_Lite": {
+  "gateGapFront": {
+   "widthStuds": 8,
+   "centreX": 0
+  }
+ },
+ "B_Bridge_16_A": {
+  "deckTopStuds": 2,
+  "lengthStuds": 16,
+  "widthStuds": 8,
+  "joint": "x faces, whole post across the joint"
+ },
+ "B_Bridge_16_B": {
+  "deckTopStuds": 2,
+  "lengthStuds": 16,
+  "widthStuds": 8,
+  "joint": "x faces, whole post across the joint"
+ },
+ "B_Bridge_16_C": {
+  "deckTopStuds": 2,
+  "lengthStuds": 16,
+  "widthStuds": 8,
+  "joint": "x faces, whole post across the joint"
+ },
+ "B_Bridge_End_A": {
+  "deckTopStuds": 2,
+  "mouthFace": "+X"
+ },
+ "B_Bridge_End_B": {
+  "deckTopStuds": 2,
+  "mouthFace": "+X"
+ },
+ "B_Bridge_End_C": {
+  "deckTopStuds": 2,
+  "mouthFace": "+X"
+ },
+ "G_GateArch_Meadow": {
+  "passage": {
+   "widthStuds": 16,
+   "heightStuds": 20,
+   "centre": [
+    0,
+    0,
+    0
+   ],
+   "axis": "Z"
+  },
+  "barrier": "G_GateBarrier is 16 x 20 studs and sits in the passage centre, y 0..20",
+  "neonParts": [
+   "G_GateArch_<Island>_Glow"
+  ]
+ },
+ "G_GateArch_Candy": {
+  "passage": {
+   "widthStuds": 16,
+   "heightStuds": 20,
+   "centre": [
+    0,
+    0,
+    0
+   ],
+   "axis": "Z"
+  },
+  "barrier": "G_GateBarrier is 16 x 20 studs and sits in the passage centre, y 0..20",
+  "neonParts": [
+   "G_GateArch_<Island>_Glow"
+  ]
+ },
+ "G_GateArch_Crystal": {
+  "passage": {
+   "widthStuds": 16,
+   "heightStuds": 20,
+   "centre": [
+    0,
+    0,
+    0
+   ],
+   "axis": "Z"
+  },
+  "barrier": "G_GateBarrier is 16 x 20 studs and sits in the passage centre, y 0..20",
+  "neonParts": [
+   "G_GateArch_<Island>_Glow"
+  ]
+ },
+ "G_GateArch_Storm": {
+  "passage": {
+   "widthStuds": 16,
+   "heightStuds": 20,
+   "centre": [
+    0,
+    0,
+    0
+   ],
+   "axis": "Z"
+  },
+  "barrier": "G_GateBarrier is 16 x 20 studs and sits in the passage centre, y 0..20",
+  "neonParts": [
+   "G_GateArch_<Island>_Glow"
+  ]
+ },
+ "G_Sign_Stage_A": {
+  "plateFront": {
+   "face": "Front",
+   "sizeStuds": [
+    7,
+    4.5
+   ],
+   "centreStuds": [
+    0,
+    6.75,
+    -1.5
+   ],
+   "note": "flush with the front bounding face; SurfaceGui Face = Front on the MeshPart"
+  }
+ },
+ "G_Sign_Stage_B": {
+  "plateFront": {
+   "face": "Front",
+   "sizeStuds": [
+    7,
+    4.5
+   ],
+   "centreStuds": [
+    1.5,
+    6.25,
+    -1.5
+   ],
+   "note": "flush with the front bounding face; SurfaceGui Face = Front on the MeshPart"
+  }
+ },
+ "G_WelcomeArch_A": {
+  "bannerFront": {
+   "face": "Front",
+   "sizeStuds": [
+    10,
+    2.5
+   ],
+   "centreStuds": [
+    0,
+    16.75,
+    -1.5
+   ],
+   "note": "blank plate flush with the front bounding face; SurfaceGui Face = Front"
+  },
+  "passage": {
+   "widthStuds": 10,
+   "heightStuds": 14
+  }
+ },
+ "G_WelcomeArch_B": {
+  "bannerFront": {
+   "face": "Front",
+   "sizeStuds": [
+    10,
+    2.5
+   ],
+   "centreStuds": [
+    0,
+    16.75,
+    -1.5
+   ],
+   "note": "blank plate flush with the front bounding face; SurfaceGui Face = Front"
+  },
+  "passage": {
+   "widthStuds": 10,
+   "heightStuds": 14
+  }
+ },
+ "O_OutpostHut_A": {
+  "door": {
+   "faceStuds": "-Z",
+   "widthStuds": 3,
+   "heightStuds": 4.5
+  },
+  "standsInFront": true
+ },
+ "O_UpgradeStand_1": {
+  "plateBack": {
+   "face": "Back",
+   "sizeStuds": [
+    7,
+    4
+   ],
+   "centreStuds": [
+    0,
+    7,
+    3.0
+   ],
+   "note": "plate flush with the +Z bounding face; SurfaceGui Face = Back"
+  },
+  "standOn": "the 6 x 6 stud plinth, centred; the plinth top is 3 studs up"
+ },
+ "O_UpgradeStand_2": {
+  "plateBack": {
+   "face": "Back",
+   "sizeStuds": [
+    7,
+    4
+   ],
+   "centreStuds": [
+    0,
+    7,
+    3.0
+   ],
+   "note": "plate flush with the +Z bounding face; SurfaceGui Face = Back"
+  },
+  "standOn": "the 6 x 6 stud plinth, centred; the plinth top is 3 studs up"
+ },
+ "O_UpgradeStand_3": {
+  "plateBack": {
+   "face": "Back",
+   "sizeStuds": [
+    7,
+    4
+   ],
+   "centreStuds": [
+    0,
+    7,
+    3.0
+   ],
+   "note": "plate flush with the +Z bounding face; SurfaceGui Face = Back"
+  },
+  "standOn": "the 6 x 6 stud plinth, centred; the plinth top is 3 studs up"
+ },
+ "O_UpgradeStand_4": {
+  "plateBack": {
+   "face": "Back",
+   "sizeStuds": [
+    7,
+    4
+   ],
+   "centreStuds": [
+    0,
+    7,
+    3.0
+   ],
+   "note": "plate flush with the +Z bounding face; SurfaceGui Face = Back"
+  },
+  "standOn": "the 6 x 6 stud plinth, centred; the plinth top is 3 studs up"
+ },
+ "O_UpgradeStand_1_Lite": {
+  "plateBack": {
+   "face": "Back",
+   "sizeStuds": [
+    7,
+    4
+   ],
+   "centreStuds": [
+    0,
+    7,
+    3.0
+   ],
+   "note": "plate flush with the +Z bounding face; SurfaceGui Face = Back"
+  },
+  "standOn": "the 6 x 6 stud plinth, centred; the plinth top is 3 studs up"
+ },
+ "O_UpgradeStand_2_Lite": {
+  "plateBack": {
+   "face": "Back",
+   "sizeStuds": [
+    7,
+    4
+   ],
+   "centreStuds": [
+    0,
+    7,
+    3.0
+   ],
+   "note": "plate flush with the +Z bounding face; SurfaceGui Face = Back"
+  },
+  "standOn": "the 6 x 6 stud plinth, centred; the plinth top is 3 studs up"
+ },
+ "O_UpgradeStand_3_Lite": {
+  "plateBack": {
+   "face": "Back",
+   "sizeStuds": [
+    7,
+    4
+   ],
+   "centreStuds": [
+    0,
+    7,
+    3.0
+   ],
+   "note": "plate flush with the +Z bounding face; SurfaceGui Face = Back"
+  },
+  "standOn": "the 6 x 6 stud plinth, centred; the plinth top is 3 studs up"
+ },
+ "O_UpgradeStand_4_Lite": {
+  "plateBack": {
+   "face": "Back",
+   "sizeStuds": [
+    7,
+    4
+   ],
+   "centreStuds": [
+    0,
+    7,
+    3.0
+   ],
+   "note": "plate flush with the +Z bounding face; SurfaceGui Face = Back"
+  },
+  "standOn": "the 6 x 6 stud plinth, centred; the plinth top is 3 studs up"
+ },
+ "O_WaypointPad_A": {
+  "standHere": [
+   0,
+   1,
+   0
+  ],
+  "note": "functional pad snaps to the same grid; art never relies on it"
+ },
+ "O_Windmill_A": {
+  "sailsHub": {
+   "centreStuds": [
+    0,
+    21,
+    -7.0
+   ],
+   "axis": "Z",
+   "note": "centre of O_Windmill_Sails (its hub is at 10 studs up on its own grid); spin about Z"
+  }
+ },
+ "O_Windmill_B": {
+  "sailsHub": {
+   "centreStuds": [
+    0,
+    21,
+    -7.0
+   ],
+   "axis": "Z",
+   "note": "centre of O_Windmill_Sails (its hub is at 10 studs up on its own grid); spin about Z"
+  }
+ },
+ "O_Windmill_Candy": {
+  "sailsHub": {
+   "centreStuds": [
+    0,
+    21,
+    -7.0
+   ],
+   "axis": "Z",
+   "note": "centre of O_Windmill_Sails (its hub is at 10 studs up on its own grid); spin about Z"
+  }
+ },
+ "O_Windmill_Sails_A": {
+  "spinAxis": {
+   "hubCentreStuds": [
+    0,
+    10,
+    0
+   ],
+   "axis": "Z",
+   "note": "rotate about the hub, not the pivot"
+  }
+ },
+ "O_Windmill_Sails_Candy": {
+  "spinAxis": {
+   "hubCentreStuds": [
+    0,
+    10,
+    0
+   ],
+   "axis": "Z",
+   "note": "rotate about the hub, not the pivot"
   }
  }
 }

@@ -13,7 +13,7 @@ META = {
     "islands": ["meadow", "candy"],
     "size": (8, 10, 8),
     "budget": 200,
-    "variants": {"A": {}, "B": {}},
+    "voxel": 0.25, "tier": "F", "variants": {"A": {}, "B": {}},
 }
 
 
@@ -40,3 +40,7 @@ def build(g, ctx):
         g.set(7, 5, 3, "accent")                                                     # a drip down the side
         g.set(7, 4, 3, "accent")
     moss(g, g.is_("wood") & (g.Y < 3), role="grass", chance=0.15, seed=5)
+
+
+META["size"] = double(META["size"]) if True else META["size"]
+build = build_half(build)

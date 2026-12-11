@@ -6,7 +6,7 @@
   "group": "structures",
   "category": "prop",
   "example": false,
-  "tier": "S",
+  "tier": "F",
   "texture": "unique",
   "textureReason": "over budget with the area atlas",
   "sharedTris": 512,
@@ -19,15 +19,16 @@
   "island": "meadow",
   "palettes": [
     "meadow",
-    "candy"
+    "candy",
+    "meadow_cb"
   ],
-  "voxelSize": 0.5,
+  "voxelSize": 0.25,
   "voxels": [
-    8,
-    10,
-    8
+    16,
+    20,
+    16
   ],
-  "span": 10,
+  "span": 20,
   "footprintStuds": [
     4.0,
     5.0,
@@ -48,7 +49,7 @@
   "tris": 132,
   "budget": 200,
   "overBudget": false,
-  "voxelCount": 408,
+  "voxelCount": 3264,
   "roles": [
     "accent",
     "accent.light",
@@ -60,8 +61,8 @@
     "wood.shade"
   ],
   "atlas": {
-    "width": 128,
-    "height": 128,
+    "width": 256,
+    "height": 256,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -137,24 +138,28 @@
   ],
   "collisionMode": "kit",
   "collisionLimit": 12,
-  "geometryHash": "39f744d4cad86b68",
-  "glbHash": "b97bd883af4d0ee9",
+  "geometryHash": "e4feef6766369ba7",
+  "glbHash": "1b7bb1fea5f4a533",
   "textureHash": {
-    "meadow": "5b1b168ba568c739",
-    "candy": "fe23dc1a18c56f08"
+    "meadow": "c18ac67bae36cb88",
+    "candy": "5fca281ee047ca0c",
+    "meadow_cb": "d251453706ed8160"
   },
   "spec": {},
   "sockets": null,
   "files": {
     "glb": "assets/kit/meshes/O_Barrel_B.glb",
     "texture:meadow": "assets/kit/textures/O_Barrel_B__meadow.png",
-    "texture:candy": "assets/kit/textures/O_Barrel_B__candy.png"
+    "texture:candy": "assets/kit/textures/O_Barrel_B__candy.png",
+    "texture:meadow_cb": "assets/kit/textures/O_Barrel_B__meadow_cb.png",
+    "preview:meadow": "assets/kit/previews/O_Barrel_B__meadow.png",
+    "preview:candy": "assets/kit/previews/O_Barrel_B__candy.png"
   },
   "timings": {
-    "build": 0.001,
-    "mesh": 0.001,
-    "bake": 0.026,
-    "render": 0.0
+    "build": 0.002,
+    "mesh": 0.008,
+    "bake": 0.057,
+    "render": 0.936
   },
   "roblox": {
     "model": null,

@@ -1,0 +1,173 @@
+{
+  "name": "O_BeehiveTree_C",
+  "kitId": "O_BeehiveTree_C",
+  "def": "tools/voxel/defs/structures/O_BeehiveTree.py",
+  "variant": "C",
+  "group": "structures",
+  "category": "prop",
+  "example": false,
+  "tier": "S",
+  "texture": "unique",
+  "textureReason": "over budget with the area atlas",
+  "sharedTris": 6990,
+  "tags": [
+    "tree",
+    "hive",
+    "solid"
+  ],
+  "solid": true,
+  "island": "meadow",
+  "palettes": [
+    "meadow"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    44,
+    62,
+    34
+  ],
+  "span": 62,
+  "footprintStuds": [
+    22.0,
+    31.0,
+    17.0
+  ],
+  "meshSizeStuds": [
+    18.5,
+    30.0,
+    13.0
+  ],
+  "pivotOffset": [
+    1.25,
+    -15.0,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 3744,
+  "budget": 4200,
+  "overBudget": false,
+  "voxelCount": 8897,
+  "roles": [
+    "bark",
+    "bark.light",
+    "bark.shade",
+    "flower_a",
+    "flower_b",
+    "gold",
+    "gold.light",
+    "gold.shade",
+    "grass",
+    "leaf",
+    "leaf.light",
+    "leaf.shade"
+  ],
+  "atlas": {
+    "width": 512,
+    "height": 512,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "O_BeehiveTree_C",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 3744,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        18.5,
+        30.0,
+        13.0
+      ],
+      "centre": [
+        -1.25,
+        15.0,
+        0.0
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [
+    {
+      "c": [
+        -5.0,
+        2.0,
+        -0.5
+      ],
+      "s": [
+        4.0,
+        4.0,
+        8.0
+      ]
+    },
+    {
+      "c": [
+        -5.0,
+        10.0,
+        1.5
+      ],
+      "s": [
+        4.0,
+        12.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        3.0,
+        14.0,
+        1.5
+      ],
+      "s": [
+        4.0,
+        4.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        -5.0,
+        24.0,
+        -0.5
+      ],
+      "s": [
+        12.0,
+        8.0,
+        8.0
+      ]
+    },
+    {
+      "c": [
+        -5.0,
+        24.0,
+        5.5
+      ],
+      "s": [
+        4.0,
+        8.0,
+        4.0
+      ]
+    }
+  ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
+  "geometryHash": "a8e145730f35868e",
+  "glbHash": "a6ba159187b64473",
+  "textureHash": {
+    "meadow": "f2e19d070bebfe05"
+  },
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/O_BeehiveTree_C.glb",
+    "texture:meadow": "assets/kit/textures/O_BeehiveTree_C__meadow.png",
+    "preview:meadow": "assets/kit/previews/O_BeehiveTree_C__meadow.png"
+  },
+  "timings": {
+    "build": 0.672,
+    "mesh": 0.071,
+    "bake": 0.308,
+    "render": 0.933
+  }
+}

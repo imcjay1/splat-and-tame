@@ -1,0 +1,257 @@
+{
+  "name": "O_Barn_C",
+  "kitId": "O_Barn_C",
+  "def": "tools/voxel/defs/structures/O_Barn.py",
+  "variant": "C",
+  "group": "structures",
+  "category": "building",
+  "example": false,
+  "tier": "S",
+  "texture": "unique",
+  "textureReason": "over budget with the area atlas",
+  "sharedTris": 10154,
+  "tags": [
+    "barn",
+    "farm",
+    "solid"
+  ],
+  "solid": true,
+  "island": "meadow",
+  "palettes": [
+    "meadow",
+    "candy"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    44,
+    64,
+    64
+  ],
+  "span": 64,
+  "footprintStuds": [
+    22.0,
+    32.0,
+    32.0
+  ],
+  "meshSizeStuds": [
+    22.0,
+    30.5,
+    32.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -15.25,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 1268,
+  "budget": 5000,
+  "overBudget": false,
+  "voxelCount": 77345,
+  "roles": [
+    "bark",
+    "cloth.shade",
+    "glow",
+    "gold",
+    "grass",
+    "grass.shade",
+    "metal",
+    "path",
+    "path.light",
+    "path.shade",
+    "rock",
+    "rock.shade",
+    "roof",
+    "roof.light",
+    "roof.shade",
+    "stone",
+    "stone.light",
+    "stone.shade",
+    "trim",
+    "water",
+    "window",
+    "wood",
+    "wood.light",
+    "wood.shade"
+  ],
+  "atlas": {
+    "width": 1024,
+    "height": 512,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "O_Barn_C",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 1260,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        22.0,
+        30.5,
+        32.0
+      ],
+      "centre": [
+        0.0,
+        15.25,
+        0.0
+      ],
+      "colour": null
+    },
+    {
+      "name": "O_Barn_C_Water",
+      "material": "Glass",
+      "textured": false,
+      "tris": 4,
+      "transparency": 0.35,
+      "role": "water",
+      "size": [
+        1.0,
+        0.5,
+        6.0
+      ],
+      "centre": [
+        10.5,
+        2.75,
+        7.0
+      ],
+      "colour": {
+        "meadow": "#6EC8F0",
+        "candy": "#6EC8F0"
+      }
+    },
+    {
+      "name": "O_Barn_C_Glow",
+      "material": "Neon",
+      "textured": false,
+      "tris": 4,
+      "transparency": 0.0,
+      "role": "glow",
+      "size": [
+        14.5,
+        1.0,
+        0.0
+      ],
+      "centre": [
+        -0.75,
+        10.5,
+        -13.0
+      ],
+      "colour": {
+        "meadow": "#FFE9A0",
+        "candy": "#8FF0D0"
+      }
+    }
+  ],
+  "collision": [
+    {
+      "c": [
+        -9.0,
+        4.0,
+        0.0
+      ],
+      "s": [
+        4.0,
+        8.0,
+        32.0
+      ]
+    },
+    {
+      "c": [
+        1.0,
+        8.0,
+        2.0
+      ],
+      "s": [
+        16.0,
+        16.0,
+        28.0
+      ]
+    },
+    {
+      "c": [
+        7.0,
+        2.0,
+        -14.0
+      ],
+      "s": [
+        4.0,
+        4.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        10.0,
+        6.0,
+        -4.0
+      ],
+      "s": [
+        2.0,
+        4.0,
+        8.0
+      ]
+    },
+    {
+      "c": [
+        -9.0,
+        12.0,
+        2.0
+      ],
+      "s": [
+        4.0,
+        8.0,
+        28.0
+      ]
+    },
+    {
+      "c": [
+        -1.0,
+        18.0,
+        2.0
+      ],
+      "s": [
+        12.0,
+        4.0,
+        28.0
+      ]
+    },
+    {
+      "c": [
+        -1.0,
+        24.0,
+        2.0
+      ],
+      "s": [
+        4.0,
+        8.0,
+        4.0
+      ]
+    }
+  ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
+  "geometryHash": "56ed40fe42abe396",
+  "glbHash": "4d65c4928a5dd047",
+  "textureHash": {
+    "meadow": "830d8ed63066c5b3",
+    "candy": "d5fb48342c80afcd"
+  },
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/O_Barn_C.glb",
+    "texture:meadow": "assets/kit/textures/O_Barn_C__meadow.png",
+    "texture:candy": "assets/kit/textures/O_Barn_C__candy.png",
+    "preview:meadow": "assets/kit/previews/O_Barn_C__meadow.png",
+    "preview:candy": "assets/kit/previews/O_Barn_C__candy.png"
+  },
+  "timings": {
+    "build": 0.549,
+    "mesh": 0.344,
+    "bake": 0.365,
+    "render": 3.798
+  }
+}

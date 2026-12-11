@@ -7,8 +7,8 @@
   "category": "building",
   "example": false,
   "tier": "S",
-  "texture": "shared",
-  "textureReason": "default",
+  "texture": "unique",
+  "textureReason": "area atlas costs over 1.5x the triangles",
   "sharedTris": 1750,
   "tags": [
     "building",
@@ -25,6 +25,10 @@
     "crystal_a",
     "crystal_b",
     "crystal_cb",
+    "meadow_b",
+    "meadow_cb",
+    "meadow_d",
+    "meadow_eb",
     "storm_a",
     "storm_d",
     "storm_eb"
@@ -53,7 +57,7 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 1750,
+  "tris": 804,
   "budget": 3500,
   "overBudget": false,
   "voxelCount": 5263,
@@ -81,8 +85,8 @@
     "wood.shade"
   ],
   "atlas": {
-    "width": 1024,
-    "height": 1024,
+    "width": 512,
+    "height": 256,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -90,7 +94,7 @@
       "name": "O_OutpostHut_A",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 1742,
+      "tris": 796,
       "transparency": 0.0,
       "role": null,
       "size": [
@@ -130,6 +134,10 @@
         "crystal_a": "#9AD8FF",
         "crystal_b": "#9AD8FF",
         "crystal_cb": "#9AD8FF",
+        "meadow_b": "#FFE9A0",
+        "meadow_cb": "#FFE9A0",
+        "meadow_d": "#FFE9A0",
+        "meadow_eb": "#FFE18A",
         "storm_a": "#3FE0D0",
         "storm_d": "#3FE0D0",
         "storm_eb": "#3FE0D0"
@@ -212,9 +220,24 @@
   ],
   "collisionMode": "kit",
   "collisionLimit": 12,
-  "geometryHash": "12e394a3213b9dc9",
-  "glbHash": "e3eb24df2c9a19cc",
-  "textureHash": {},
+  "geometryHash": "572090c15414053b",
+  "glbHash": "d2ec1b3f29b56179",
+  "textureHash": {
+    "meadow": "95a531cfec910d16",
+    "candy": "26e2629f1944a72a",
+    "crystal": "e00f9d940b87f605",
+    "storm": "59fe81f0d8bf0149",
+    "crystal_a": "8fd01d57ba99398b",
+    "crystal_b": "7ae4a0fb5b6ac1c4",
+    "crystal_cb": "872d6c57ad1f1a8b",
+    "meadow_b": "5adf375dba4c077d",
+    "meadow_cb": "fbccffa8da8875a0",
+    "meadow_d": "2379093e06418782",
+    "meadow_eb": "bf19835082db05fe",
+    "storm_a": "9772c0e1c169eaa3",
+    "storm_d": "ed5d11f211b891a7",
+    "storm_eb": "2e5605ce6dcb4dd5"
+  },
   "spec": {},
   "sockets": {
     "door": {
@@ -225,13 +248,31 @@
     "standsInFront": true
   },
   "files": {
-    "glb": "assets/kit/meshes/O_OutpostHut_A.glb"
+    "glb": "assets/kit/meshes/O_OutpostHut_A.glb",
+    "texture:meadow": "assets/kit/textures/O_OutpostHut_A__meadow.png",
+    "texture:candy": "assets/kit/textures/O_OutpostHut_A__candy.png",
+    "texture:crystal": "assets/kit/textures/O_OutpostHut_A__crystal.png",
+    "texture:storm": "assets/kit/textures/O_OutpostHut_A__storm.png",
+    "texture:crystal_a": "assets/kit/textures/O_OutpostHut_A__crystal_a.png",
+    "texture:crystal_b": "assets/kit/textures/O_OutpostHut_A__crystal_b.png",
+    "texture:crystal_cb": "assets/kit/textures/O_OutpostHut_A__crystal_cb.png",
+    "texture:meadow_b": "assets/kit/textures/O_OutpostHut_A__meadow_b.png",
+    "texture:meadow_cb": "assets/kit/textures/O_OutpostHut_A__meadow_cb.png",
+    "texture:meadow_d": "assets/kit/textures/O_OutpostHut_A__meadow_d.png",
+    "texture:meadow_eb": "assets/kit/textures/O_OutpostHut_A__meadow_eb.png",
+    "texture:storm_a": "assets/kit/textures/O_OutpostHut_A__storm_a.png",
+    "texture:storm_d": "assets/kit/textures/O_OutpostHut_A__storm_d.png",
+    "texture:storm_eb": "assets/kit/textures/O_OutpostHut_A__storm_eb.png",
+    "preview:meadow": "assets/kit/previews/O_OutpostHut_A__meadow.png",
+    "preview:candy": "assets/kit/previews/O_OutpostHut_A__candy.png",
+    "preview:crystal": "assets/kit/previews/O_OutpostHut_A__crystal.png",
+    "preview:storm": "assets/kit/previews/O_OutpostHut_A__storm.png"
   },
   "timings": {
     "build": 0.026,
-    "mesh": 0.012,
-    "bake": 0.0,
-    "render": 0.0
+    "mesh": 0.041,
+    "bake": 1.138,
+    "render": 3.698
   },
   "roblox": {
     "model": null,

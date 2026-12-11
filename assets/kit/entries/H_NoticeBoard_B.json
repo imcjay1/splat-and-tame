@@ -7,8 +7,8 @@
   "category": "prop",
   "example": false,
   "tier": "S",
-  "texture": "shared",
-  "textureReason": "default",
+  "texture": "unique",
+  "textureReason": "area atlas costs over 1.5x the triangles",
   "sharedTris": 686,
   "tags": [
     "board",
@@ -47,7 +47,7 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 686,
+  "tris": 208,
   "budget": 1000,
   "overBudget": false,
   "voxelCount": 1414,
@@ -67,8 +67,8 @@
     "wood.shade"
   ],
   "atlas": {
-    "width": 1024,
-    "height": 1024,
+    "width": 256,
+    "height": 256,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -76,7 +76,7 @@
       "name": "H_NoticeBoard_B",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 670,
+      "tris": 192,
       "transparency": 0.0,
       "role": null,
       "size": [
@@ -192,9 +192,14 @@
   ],
   "collisionMode": "kit",
   "collisionLimit": 12,
-  "geometryHash": "9997a6b5631ecb31",
-  "glbHash": "27146921a84b0be1",
-  "textureHash": {},
+  "geometryHash": "5f82163e529f6e96",
+  "glbHash": "d5ae7c689af2f85d",
+  "textureHash": {
+    "meadow": "f5d3ed225bd05023",
+    "candy": "423e0c59ec0e6957",
+    "crystal": "a37ce95e01e0c6a2",
+    "storm": "c080c96e4299ad65"
+  },
   "spec": {},
   "sockets": {
     "plateFront": {
@@ -212,13 +217,21 @@
     }
   },
   "files": {
-    "glb": "assets/kit/meshes/H_NoticeBoard_B.glb"
+    "glb": "assets/kit/meshes/H_NoticeBoard_B.glb",
+    "texture:meadow": "assets/kit/textures/H_NoticeBoard_B__meadow.png",
+    "texture:candy": "assets/kit/textures/H_NoticeBoard_B__candy.png",
+    "texture:crystal": "assets/kit/textures/H_NoticeBoard_B__crystal.png",
+    "texture:storm": "assets/kit/textures/H_NoticeBoard_B__storm.png",
+    "preview:meadow": "assets/kit/previews/H_NoticeBoard_B__meadow.png",
+    "preview:candy": "assets/kit/previews/H_NoticeBoard_B__candy.png",
+    "preview:crystal": "assets/kit/previews/H_NoticeBoard_B__crystal.png",
+    "preview:storm": "assets/kit/previews/H_NoticeBoard_B__storm.png"
   },
   "timings": {
     "build": 0.001,
-    "mesh": 0.008,
-    "bake": 0.0,
-    "render": 0.0
+    "mesh": 0.015,
+    "bake": 0.098,
+    "render": 2.207
   },
   "roblox": {
     "model": null,
