@@ -7,9 +7,10 @@
     "landmark",
     "landmark_far"
   ],
-  "island": "crystal",
+  "island": "crystal_e",
   "palettes": [
-    "crystal"
+    "crystal_e",
+    "crystal_a"
   ],
   "voxelSize": 8.0,
   "voxels": [
@@ -34,10 +35,10 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 552,
+  "tris": 568,
   "budget": 10000,
   "overBudget": false,
-  "voxelCount": 284,
+  "voxelCount": 292,
   "atlas": {
     "width": 128,
     "height": 128,
@@ -48,7 +49,7 @@
       "name": "L_GlassCrown_Far",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 552,
+      "tris": 568,
       "size": [
         80.0,
         200.0,
@@ -63,14 +64,17 @@
       "colour": null
     }
   ],
-  "geometryHash": "17a271da17f502ab",
+  "geometryHash": "3bddc7d62d3e4473",
   "textureHash": {
-    "crystal": "391cefa428a1ac83"
+    "crystal_e": "f391c49a6539d0c5",
+    "crystal_a": "bcf99b7393f9e2d8"
   },
   "files": {
     "glb": "assets/kit/meshes/L_GlassCrown_Far.glb",
-    "texture:crystal": "assets/kit/textures/L_GlassCrown_Far__crystal.png",
-    "preview:crystal": "assets/kit/previews/L_GlassCrown__crystal.png"
+    "texture:crystal_e": "assets/kit/textures/L_GlassCrown_Far__crystal_e.png",
+    "preview:crystal_e": "assets/kit/previews/L_GlassCrown__crystal_e.png",
+    "texture:crystal_a": "assets/kit/textures/L_GlassCrown_Far__crystal_a.png",
+    "preview:crystal_a": "assets/kit/previews/L_GlassCrown__crystal_a.png"
   },
   "landmark": "L_GlassCrown",
   "piece": "Far",

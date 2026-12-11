@@ -16,13 +16,13 @@ import math
 
 import numpy as np
 
-from _lmkit import (LGrid, blob, box, tube, prism, top_cells, under_cells, surface, hashmask, noise2, shift,
+from _lmkit import (coll_box, coll_cylinder, LGrid, blob, box, tube, prism, top_cells, under_cells, surface, hashmask, noise2, shift,
                     _noise3)
 
 META = {
     "name": "L_SugarloafSpire",
     "island": "Candy",
-    "palette": "candy",
+    "palettes": ["candy_a", "candy_e"],   # A (raspberry icing, the approved v1 look) first; E (Sugarloaf plum) alternate
     "height": 220,
     "spec": "world_spec 2.5 and 6.3: 220 tall, 56 x 56, T tier, at most 30,000 tris in at most 8 meshes",
     "placement": {"island": "Candy", "islandLocal": [320, 125, 192], "yaw": 0,
@@ -32,7 +32,7 @@ META = {
 
 LO, HI = (-40, -8, -40), (40, 228, 40)
 DRUM_R = 27.0      # drum apothem
-DRUM_TOP = 24.0
+DRUM_TOP = 30.0   # v2: taller drum, so the sign plate sits clear of the icing rim
 ARCH_W, ARCH_H = 16.0, 17.0
 INNER_R = 17.0
 LOBES, TWIST, TIERS = 6, 2.25 * 2 * math.pi, 4
@@ -82,7 +82,8 @@ def build(ctx):
     X, Yq, Z = np.floor(x / 2) * 2 + 1, np.floor((y - Y0) / 2) * 2 + 1 + Y0, np.floor(z / 2) * 2 + 1
     h = np.clip((Yq - Y0) / (Y1 - Y0), 0, 1)
     tier = (h * TIERS) % 1.0                                        # soft tiers: each bulges then tucks in
-    R = (25.0 * (1 - h) ** 0.95 + 3.0) * (1.0 + 0.11 * np.sin(np.pi * tier) - 0.05)
+    R = (21.0 * (1 - h) ** 0.95 + 3.0)   # v2: base radius 21 (was 25): the lowest tier sits inside the icing rim
+    R = R * (1.0 + 0.11 * np.sin(np.pi * tier) - 0.05)
     th = np.arctan2(Z, X) - TWIST * h
     lobe = np.cos(LOBES * th)
     body = np.hypot(X, Z) <= R * (0.85 + 0.15 * lobe)
@@ -116,16 +117,16 @@ def build(ctx):
     body_ix = icing & (hfull > 0)
     g.paint(body_ix & stripe, "trim")
     g.paint(body_ix & ~stripe & (lobe_full > 0.8), "grass.light")
-    g.paint(body_ix & stripe & (lobe_full > 0.8), "stone.light")
+    g.paint(body_ix & stripe & (lobe_full > 0.8), "trim.light")
     g.paint(body_ix & (lobe_full < -0.55), "grass.shade")
     g.paint(body_ix & (((hfull * TIERS) % 1.0) < 0.03), "grass.shade")    # tier tuck line
     # sprinkles on the step tops: 1 x 1, four colours, sparse
-    up = top_cells(g) & g.is_any("grass", "grass.light", "stone.light", "trim")
+    up = top_cells(g) & g.is_any("grass", "grass.light", "trim.light", "trim")
     for role, seed in (("leaf", 21), ("flower_b", 22), ("leaf_alt", 23), ("accent", 24)):
         g.paint(hashmask(g, up, 0.025, seed), role)
     # candy-cane stripes: diagonal accent bands round each cane
     cane = g.is_("trim") & g.piece_mask("Canes")
-    g.paint(cane & (((g.Y + g.X + g.Z) // 3) % 2 == 0), "accent")
+    g.paint(cane & (((g.Y + g.X + g.Z) // 3) % 2 == 0), "roof")
     # wafer pattern on the drum: grid grooves every 4 studs, darker plinth, icing drips off the rim
     drum = g.piece_mask("Drum")
     wafer = drum & g.is_("soil")
@@ -137,6 +138,8 @@ def build(ctx):
     for i in range(7):
         nxt = shift(cur, dy=-1) & drum & g.solid & ~g.is_("grass")
         nxt &= dl > 0.2 + i * 0.11
+        # keep the south face over the arch clear: the sign plate lives there
+        nxt &= ~((np.abs(g.xs[:, None, None]) < 8) & (g.zs[None, None, :] > 18))
         g.paint(nxt, "grass")
         cur = nxt
     g.paint(rim & top_cells(g), "grass.light")
@@ -166,23 +169,25 @@ def build(ctx):
 
 def build_detail(ctx):
     """0.5-stud dressing at the south arch (the plaza side): gumdrop trim, lollipops, jelly lamps, sign plate."""
-    d = LGrid((-20, -1, 18), (20, 26, 40), 0.5, seed=ctx.seed + 100)
+    d = LGrid((-20, -1, 18), (20, 32, 40), 0.5, seed=ctx.seed + 100)
     d.piece("Arch")
     face = DRUM_R * math.cos(math.pi / 8) + 0.5   # the octagon apothem: flush with the wafer face
     # gumdrops round the arch opening (half sunk into the wafer)
     cols = ["leaf", "accent", "leaf_alt", "flower_b"]
     pts = [(-ARCH_W / 2 - 1.5, y) for y in range(2, int(ARCH_H), 4)] + [(ARCH_W / 2 + 1.5, y) for y in range(2, int(ARCH_H), 4)]
-    pts += [(x, ARCH_H + 4.5) for x in range(-6, 7, 4)]
+    pts += [(x, ARCH_H + 3.5) for x in range(-6, 7, 4)]
     for i, (x, y) in enumerate(pts):
         blob(d, (x, y, face + 0.5), (1.5, 1.5, 1.25), cols[i % 4], q=0.5, p=2.2)
-    # sign plate over the arch, in the icing rim
-    box(d, (-5, DRUM_TOP - 4, face - 0.5), (5, DRUM_TOP - 1, face + 0.5), "trim")
-    box(d, (-5.5, DRUM_TOP - 4.5, face - 0.5), (5.5, DRUM_TOP - 4, face + 0.5), "accent")
+    # sign plate over the arch (v2): on the wafer between the arch top (y 20) and the icing rim (y 30), standing 1.5
+    # proud on a biscuit frame, so the rim and its drips never cover it
+    box(d, (-6, ARCH_H + 6, face - 0.5), (6, ARCH_H + 11, face + 1.0), "soil.shade")
+    box(d, (-5.5, ARCH_H + 6.5, face + 1.0), (5.5, ARCH_H + 10.5, face + 1.5), "trim")
+    box(d, (-6, ARCH_H + 11, face - 0.5), (6, ARCH_H + 11.5, face + 1.5), "roof")
     # two lollipops either side of the arch
     for s in (-1, 1):
         x, z = s * 14, face + 5
         box(d, (x - 0.5, 0, z - 0.5), (x + 0.5, 11, z + 0.5), "trim")
-        blob(d, (x, 14, z), (3.5, 3.5, 1.0), "accent", q=0.5, p=2.0)
+        blob(d, (x, 14, z), (3.5, 3.5, 1.0), "roof", q=0.5, p=2.0)
         lol = blob(d, (x, 14, z), (3.5, 3.5, 1.0), None, q=0.5, p=2.0, mask_only=True)
         ang = np.arctan2(d.ys[None, :, None] - 14, d.xs[:, None, None] - x)
         rr = np.hypot(d.ys[None, :, None] - 14, d.xs[:, None, None] - x)
@@ -199,19 +204,20 @@ def build_detail(ctx):
     return d
 
 
+def _pier(name, sx, sz):
+    c = np.array([sx * 15.5, 13.0, sz * 15.5])
+    return coll_box(name, c - (7, 13, 7), c + (7, 13, 7), yaw=45)
+
+
 COLLISION = [
-    {"name": "PierNE", "shape": "Block", "centre": [15.5, 11, -15.5], "size": [14, 22, 14], "rotation": [0, 45, 0]},
-    {"name": "PierSE", "shape": "Block", "centre": [15.5, 11, 15.5], "size": [14, 22, 14], "rotation": [0, 45, 0]},
-    {"name": "PierSW", "shape": "Block", "centre": [-15.5, 11, 15.5], "size": [14, 22, 14], "rotation": [0, 45, 0]},
-    {"name": "PierNW", "shape": "Block", "centre": [-15.5, 11, -15.5], "size": [14, 22, 14], "rotation": [0, 45, 0]},
-    {"name": "DrumRoof", "shape": "Cylinder", "centre": [0, 24, 0], "size": [8, 58, 58], "rotation": [0, 0, 90],
-     "note": "the ceiling over the rotunda is at y 20; this sits above it"},
-    {"name": "SwirlLow", "shape": "Cylinder", "centre": [0, 64, 0], "size": [72, 44, 44], "rotation": [0, 0, 90]},
-    {"name": "SwirlHigh", "shape": "Cylinder", "centre": [0, 150, 0], "size": [100, 22, 22], "rotation": [0, 0, 90]},
+    _pier("PierNE", 1, -1), _pier("PierSE", 1, 1), _pier("PierSW", -1, 1), _pier("PierNW", -1, -1),
+    coll_cylinder("DrumRoof", (0, 26, 0), 7, 28, note="the rotunda ceiling is at y 26; this sits on it"),
+    coll_cylinder("SwirlLow", (0, 33, 0), 67, 21),
+    coll_cylinder("SwirlHigh", (0, 100, 0), 92, 11),
 ]
 
 WALKABLE = [
-    "Rotunda: an octagonal room 34 studs across under the spire, floor y 0 (art floor at y -1..0), ceiling y 20; "
+    "Rotunda: an octagonal room 34 studs across under the spire, floor y 0 (art floor at y -1..0), ceiling y 26; "
     "four arches 16 wide and 17 tall (stepped to 20 at the centre). Room for the egg altar or chest in the middle.",
     "The arches face N, E, S, W; the summit layout should keep a 16-stud path to the east (gate) and south (plaza).",
     "Candy-cane pillars and lollipops: no collision (thin, players brush past them).",

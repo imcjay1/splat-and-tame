@@ -7,25 +7,26 @@
     "landmark",
     "landmark_piece"
   ],
-  "island": "candy",
+  "island": "candy_a",
   "palettes": [
-    "candy"
+    "candy_a",
+    "candy_e"
   ],
   "voxelSize": 1.0,
   "voxels": [
-    36,
+    32,
     124,
-    36
+    32
   ],
   "footprintStuds": [
-    36.0,
+    32.0,
     124.0,
-    36.0
+    32.0
   ],
   "meshSizeStuds": [
-    36.0,
+    32.0,
     124.0,
-    36.0
+    32.0
   ],
   "pivotOffset": [
     -0.0,
@@ -34,10 +35,10 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 4692,
+  "tris": 4224,
   "budget": 10000,
   "overBudget": false,
-  "voxelCount": 31187,
+  "voxelCount": 25815,
   "atlas": {
     "width": 1024,
     "height": 512,
@@ -48,11 +49,11 @@
       "name": "L_SugarloafSpire_SwirlHigh",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 4572,
+      "tris": 4088,
       "size": [
-        36.0,
+        32.0,
         124.0,
-        36.0
+        32.0
       ],
       "centre": [
         0.0,
@@ -66,31 +67,35 @@
       "name": "L_SugarloafSpire_SwirlHigh_Glow",
       "material": "Neon",
       "textured": false,
-      "tris": 120,
+      "tris": 136,
       "size": [
-        28.0,
-        73.0,
-        29.0
+        26.0,
+        68.0,
+        26.0
       ],
       "centre": [
         0.0,
-        140.5,
-        0.5
+        136.0,
+        1.0
       ],
       "transparency": 0.0,
       "colour": {
-        "candy": "#8FF0D0"
+        "candy_a": "#8FF0D0",
+        "candy_e": "#C4FFEC"
       }
     }
   ],
-  "geometryHash": "52aa52cc102488a9",
+  "geometryHash": "eb583708d262076f",
   "textureHash": {
-    "candy": "a06cfd60c76be484"
+    "candy_a": "f2f91788a1c91b8a",
+    "candy_e": "389c2c865ca0bf01"
   },
   "files": {
     "glb": "assets/kit/meshes/L_SugarloafSpire_SwirlHigh.glb",
-    "texture:candy": "assets/kit/textures/L_SugarloafSpire_SwirlHigh__candy.png",
-    "preview:candy": "assets/kit/previews/L_SugarloafSpire__candy.png"
+    "texture:candy_a": "assets/kit/textures/L_SugarloafSpire_SwirlHigh__candy_a.png",
+    "preview:candy_a": "assets/kit/previews/L_SugarloafSpire__candy_a.png",
+    "texture:candy_e": "assets/kit/textures/L_SugarloafSpire_SwirlHigh__candy_e.png",
+    "preview:candy_e": "assets/kit/previews/L_SugarloafSpire__candy_e.png"
   },
   "landmark": "L_SugarloafSpire",
   "piece": "SwirlHigh",

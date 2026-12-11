@@ -15,13 +15,13 @@ import math
 
 import numpy as np
 
-from _lmkit import (LGrid, blob, box, tube, prism, crystal, top_cells, under_cells, surface, hashmask, noise2, shift,
+from _lmkit import (coll_box, coll_cylinder, LGrid, blob, box, tube, prism, crystal, top_cells, under_cells, surface, hashmask, noise2, shift,
                     _noise3)
 
 META = {
     "name": "L_GlassCrown",
     "island": "Crystal",
-    "palette": "crystal",
+    "palettes": ["crystal_e", "crystal_a"],   # E (Glass Crown area) first; A (Frostgate) as an alternate skin
     "height": 220,
     "spec": "world_spec 2.5 and 6.3: 220 tall, 72 x 72, T tier, at most 30,000 tris in at most 8 meshes",
     "placement": {"island": "Crystal", "islandLocal": [320, 125, 192], "yaw": 0,
@@ -54,9 +54,33 @@ def _gems(g, y, r, n=8, size=(3.0, 3.6, 3.0)):
     for k in range(n):
         a = math.radians(22.5 + 360 / n * k)
         px, pz = math.cos(a) * (r + 1.2), math.sin(a) * (r + 1.2)
-        blob(g, (px, y, pz), size, "accent", q=1, p=2.0)
+        # gold bezel (a flat oval one stud proud of the band), then the cabochon in it
+        blob(g, (px - math.cos(a) * 1.8, y, pz - math.sin(a) * 1.8), (size[0] + 1.4, size[1] + 1.4, size[2] + 1.4),
+             "gold", q=1, p=2.6)
+        blob(g, (px + math.cos(a) * 0.8, y, pz + math.sin(a) * 0.8), size, "cloth.shade", q=1, p=2.0)
+        g.paint(blob(g, (px + math.cos(a) * 1.6, y + size[1] * 0.35, pz + math.sin(a) * 1.6), (1.2, 1.2, 1.2), None,
+                     q=1, mask_only=True), "cloth.light")
         box(g, (px - 1 + math.cos(a) * 2.2, y - 1, pz - 1 + math.sin(a) * 2.2),
             (px + 1 + math.cos(a) * 2.2, y + 1, pz + 1 + math.sin(a) * 2.2), "glow")
+
+
+def _filigree(g, y0, y1, r, waves):
+    """Raised gold wave one stud proud of an octagonal band's faces, skipping the gem settings (at 22.5 + 45k deg)."""
+    X, Z = g.xs[:, None, None], g.zs[None, None, :]
+    Y = g.ys[None, :, None]
+    ang = np.arctan2(Z, X)
+    seg = 2 * math.pi / 8
+    a = ((ang - math.radians(22.5)) % seg) - seg / 2
+    metric = np.hypot(X, Z) * np.cos(a)
+    ap = r * math.cos(math.pi / 8)
+    shell = (metric > ap - 0.5) & (metric <= ap + 1.4)
+    yc = (y0 + y1) / 2
+    amp = (y1 - y0) * 0.28
+    wave = np.abs(Y - (yc + amp * np.sin(ang * waves))) < 1.05
+    trough = np.zeros_like(wave)
+    gem_gap = np.abs(((np.degrees(ang) - 22.5) + 22.5) % 45 - 22.5) < 6.5   # keep clear of the bezels
+    m = shell & (wave | trough) & ~gem_gap & (Y > y0 + 1.5) & (Y < y1 - 1.5) & ~g.solid
+    g.fill(m, "gold")
 
 
 def build(ctx):
@@ -131,6 +155,9 @@ def build(ctx):
                                       "leaf", sides=6, rot=33 * k, q=1)
                 shard_info.append((m2, f2, al2, "lilac"))
     _gems(g, (CROWN_Y0 + CROWN_Y1) / 2, CROWN_R1, n=8)
+    # the crown band's gem settings go in the Jewel piece, to keep the Crown piece under the 10,000-tri cap
+    yb = g.ys[None, :, None]
+    g.relabel(g.is_any("gold", "cloth.shade") & (yb > CROWN_Y0 - 4) & (yb < CROWN_Y1 + 4), "Jewel")
 
     # ---- the crown jewel floating inside the crown -------------------------------------------------------------------
     g.piece("Jewel")
@@ -139,9 +166,9 @@ def build(ctx):
     X, Y, Z = np.floor(x) + 0.5, np.floor(y) + 0.5, np.floor(z) + 0.5
     jm = np.zeros(g.shape, bool)
     jm[sl] = np.abs(X - jc[0]) / 12 + np.abs(Y - jc[1]) / 17 + np.abs(Z - jc[2]) / 12 <= 1.0
-    g.fill(jm, "roof")
-    g.paint(jm & (g.ys[None, :, None] >= jc[1]), "roof.light")
-    g.paint(jm & surface(g, jm) & (((g.X + g.Z) // 2 + g.Y) % 5 == 0), "accent")
+    g.fill(jm, "leaf")
+    g.paint(jm & (g.ys[None, :, None] >= jc[1]), "leaf.light")
+    g.paint(jm & surface(g, jm) & (((g.X + g.Z) // 2 + g.Y) % 5 == 0), "ice.light")
     for k in range(8):
         a = math.radians(22.5 + 45 * k)
         px, pz = math.cos(a) * 11.4, math.sin(a) * 11.4
@@ -154,22 +181,40 @@ def build(ctx):
 
     # ---- paint -------------------------------------------------------------------------------------------------------
     g.piece(None)
-    fams = {"ice": ("leaf.light", "leaf", "leaf.shade"), "lilac": ("roof.light", "accent", "roof")}
+    fams = {"ice": ("glass.light", "glass", "glass.shade"), "lilac": ("cloth.light", "cloth", "cloth.shade")}
+    jewel = g.piece_mask("Jewel")
     for m, fac, al, fam in shard_info:
-        cur = m & g.is_any("leaf")
+        cur = m & g.is_any("leaf") & ~jewel
         lt, bs, sh = fams[fam]
         g.paint(cur & (fac % 3 == 0), lt)
         g.paint(cur & (fac % 3 == 1), bs)
         g.paint(cur & (fac % 3 == 2), sh)
         g.paint(cur & (al > 0.88), "snow")
     # frost on upward faces of the base and the crown band; engraved line on both circlets
-    frost = top_cells(g) & (g.piece_mask("Base") | g.piece_mask("Crown")) & ~g.is_any("path", "glow", "accent")
-    g.paint(frost & ~g.is_any("roof", "roof.light"), "snow")
+    frost = top_cells(g) & (g.piece_mask("Base") | g.piece_mask("Crown")) & ~g.is_any("path", "glow", "gold",
+                                                                                       "cloth.shade")
+    g.paint(frost, "snow")
     angb = np.floor((np.arctan2(g.zs[None, None, :], g.xs[:, None, None]) + math.pi) / (2 * math.pi) * 48).astype(int)
     for ring_m, y0, y1 in ((low_ring, BAND_Y0, BAND_Y1), (band, CROWN_Y0, CROWN_Y1)):
         side = ring_m & surface(g) & ~top_cells(g)
-        g.paint(side & (angb % 3 == 0), "leaf.light")                     # panelled, so the band is not a grey wall
+        g.paint(side & (angb % 3 == 0), "ice.light")                      # panelled, so the band is not a grey wall
         g.paint(ring_m & ((g.ys[None, :, None] == y0 + 1.5) | (g.ys[None, :, None] == y1 - 1.5)), "stone")
+    # v2: gold filigree, a raised wave running round each band between the gem settings, with a bead in every
+    # trough, and a row of small gold-tipped ice points along the crown band's top rim
+    g.piece("Base")
+    _filigree(g, BAND_Y0, BAND_Y1, BAND_R1, waves=16)
+    g.piece("Crown")
+    _filigree(g, CROWN_Y0, CROWN_Y1, CROWN_R1, waves=24)
+    g.piece("Crown")
+    for k in range(48):
+        a = math.radians(360 / 48 * k + 3.75)
+        if min(abs(((360 / 48 * k + 3.75) - 45 * j + 180) % 360 - 180) for j in range(8)) < 9:
+            continue  # the eight big points stand here
+        rr = (CROWN_R1 + 1) * math.cos(math.pi / 8) - 0.5
+        px, pz = math.cos(a) * rr, math.sin(a) * rr
+        for i, (w, role) in enumerate(((1.5, "ice.light"), (1.0, "ice.light"), (0.5, "gold"))):
+            box(g, (px - w, CROWN_Y1 + 2 + i, pz - w), (px + w, CROWN_Y1 + 3 + i, pz + w), role)
+    g.piece(None)
     flr = g.is_("path")
     g.paint(flr & (((g.X // 4) + (g.Z // 4)) % 2 == 0), "path.shade")
 
@@ -184,7 +229,7 @@ def build_detail(ctx):
     face = (BAND_R1 + 1.5) * math.cos(math.pi / 8) + 0.5   # flush with the rim face (octagon apothem)
     # sign plate hanging under the circlet's south face
     box(d, (-5, BAND_Y0 - 7, face - 0.5), (5, BAND_Y0 - 3.5, face + 0.5), "snow")
-    box(d, (-5.5, BAND_Y0 - 7.5, face - 0.5), (5.5, BAND_Y0 - 7, face + 0.5), "accent")
+    box(d, (-5.5, BAND_Y0 - 7.5, face - 0.5), (5.5, BAND_Y0 - 7, face + 0.5), "gold")
     for sx in (-4, 4):
         box(d, (sx - 0.25, BAND_Y0 - 3.5, face - 0.25), (sx + 0.25, BAND_Y0 - 2, face + 0.25), "stone")
     # icicles under the lower rim
@@ -192,7 +237,7 @@ def build_detail(ctx):
     for x in np.arange(-14.5, 15, 1.5):
         ln = float(rng.choice([1.0, 1.5, 2.0, 3.0, 4.0]))
         box(d, (x - 0.5, BAND_Y0 - 2 - ln, face - 1.5), (x, BAND_Y0 - 2, face - 1.0), "snow")
-        box(d, (x - 0.5, BAND_Y0 - 2 - ln * 0.4, face - 1.5), (x + 0.5, BAND_Y0 - 2, face - 0.5), "leaf.light")
+        box(d, (x - 0.5, BAND_Y0 - 2 - ln * 0.4, face - 1.5), (x + 0.5, BAND_Y0 - 2, face - 0.5), "ice.light")
     # ice lanterns on posts either side of the arch
     for s in (-1, 1):
         x, z = s * (ARCH_W / 2 + 3), face + 3
@@ -200,32 +245,31 @@ def build_detail(ctx):
         box(d, (x - 1.5, 7, z - 1.5), (x + 1.5, 7.5, z + 1.5), "stone")
         box(d, (x - 1, 7.5, z - 1), (x + 1, 10, z + 1), "glow")
         box(d, (x - 1.5, 10, z - 1.5), (x + 1.5, 10.5, z + 1.5), "stone")
-        box(d, (x - 0.5, 10.5, z - 0.5), (x + 0.5, 11.5, z + 0.5), "leaf")
+        box(d, (x - 0.5, 10.5, z - 0.5), (x + 0.5, 11.5, z + 0.5), "glass")
     # frosted steps at the threshold
     box(d, (-ARCH_W / 2, -1, face - 6), (ARCH_W / 2, 0, face + 2), "snow")
     box(d, (-ARCH_W / 2 + 1, -1, face + 2), (ARCH_W / 2 - 1, -0.5, face + 5), "snow")
-    d.paint(d.is_("snow") & (d.ys[None, :, None] < 0.5) & (((d.X // 3) + (d.Z // 3)) % 2 == 0), "leaf.light")
+    d.paint(d.is_("snow") & (d.ys[None, :, None] < 0.5) & (((d.X // 3) + (d.Z // 3)) % 2 == 0), "ice.light")
     # small crystal clumps either side of the steps
     for s in (-1, 1):
-        crystal(d, (s * 13, -0.5, face + 1), (s * 0.3, 1, 0.2), 5, 1.2, 1.0, 1.5, "leaf", q=0.5)
-        crystal(d, (s * 14.5, -0.5, face + 3), (s * 0.5, 1, 0.4), 3.5, 1.0, 0.8, 1.2, "roof.light", q=0.5)
+        crystal(d, (s * 13, -0.5, face + 1), (s * 0.3, 1, 0.2), 5, 1.2, 1.0, 1.5, "glass", q=0.5)
+        crystal(d, (s * 14.5, -0.5, face + 3), (s * 0.5, 1, 0.4), 3.5, 1.0, 0.8, 1.2, "cloth", q=0.5)
     return d
 
 
 COLLISION = [
-    {"name": "LegNE", "shape": "Cylinder", "centre": [17.7, 21, -17.7], "size": [46, 16, 16], "rotation": [0, 0, 90]},
-    {"name": "LegSE", "shape": "Cylinder", "centre": [17.7, 21, 17.7], "size": [46, 16, 16], "rotation": [0, 0, 90]},
-    {"name": "LegSW", "shape": "Cylinder", "centre": [-17.7, 21, 17.7], "size": [46, 16, 16], "rotation": [0, 0, 90]},
-    {"name": "LegNW", "shape": "Cylinder", "centre": [-17.7, 21, -17.7], "size": [46, 16, 16], "rotation": [0, 0, 90]},
-    {"name": "Circlet", "shape": "Block", "centre": [0, 36, 0], "size": [62, 18, 62],
-     "note": "solid lid over the crown at y 26..44: players cannot climb into the shard ring (not needed)"},
+    *[coll_cylinder(f"Leg{n}", (sx * 13.4, 0, sz * 13.4), 38, 7.5)
+      for n, sx, sz in (("NE", 1, -1), ("SE", 1, 1), ("SW", -1, 1), ("NW", -1, -1))],
+    coll_box("Circlet", (-24.5, 24, -24.5), (24.5, 38, 24.5),
+             note="solid lid over the rotunda (the circlet and the stem's foot); the room below stays open"),
+    coll_cylinder("Stem", (0, 38, 0), 110, 12, note="only so paint stops; out of reach"),
 ]
 
 WALKABLE = [
-    "Under the crown: an octagonal floor 48 studs across (ice tiles, art floor y -1..0), headroom 26 studs to the "
-    "circlet; four arches 18 wide and 22 tall on the axes. The jewel floats at y 63..93 over the centre (no collider).",
-    "Legs: four crystal clusters on the diagonals, cylinder colliders 16 across.",
-    "The circlet is a solid lid for collision; the shard ring above is out of reach.",
+    "Under the crown: an octagonal ice floor about 40 studs across (art floor y -1..0), headroom 24 studs to the low "
+    "circlet; four arches 16 wide and 20 tall on the axes. Room for the egg altar or chest in the middle.",
+    "Legs: four crystal clusters on the diagonals, cylinder colliders 15 across.",
+    "Everything above the low circlet (stem, crown at y 146 to 220, jewel at y 167 to 201) is out of reach.",
 ]
 
 PREVIEW = {

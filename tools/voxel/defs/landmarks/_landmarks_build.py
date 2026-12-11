@@ -4,7 +4,7 @@
   python3 tools/voxel/defs/landmarks/_landmarks_build.py                      # every landmark
   python3 tools/voxel/defs/landmarks/_landmarks_build.py L_GreatPuffTree      # one
   python3 tools/voxel/defs/landmarks/_landmarks_build.py --check              # in memory: tris, budgets, no files
-  python3 tools/voxel/defs/landmarks/_landmarks_build.py --sheet              # also assets/kit/previews/landmarks_v1.png
+  python3 tools/voxel/defs/landmarks/_landmarks_build.py --sheet              # also assets/kit/previews/landmarks_v2.png
   python3 tools/voxel/defs/landmarks/_landmarks_build.py --sheet-only         # rebuild the sheet from existing builds
 
 Writes, per landmark L (all names are kit names, so build.py --manifest-only picks them up):
@@ -47,7 +47,7 @@ PIECE_CAP = 10000       # kit hard cap per asset (Roblox decimates Open Cloud up
 LANDMARK_TRIS = 30000   # world_spec 3.4: at most 30,000 triangles in at most 8 meshes
 LANDMARK_MESHES = 8
 FAR_TARGET = 900        # "a few hundred" triangles: the Persistent silhouette
-CACHE = os.path.join(os.environ.get("TMPDIR", "/tmp"), "landmark_cache")
+CACHE = os.path.join(TOOLS, "build", "landmark_cache")   # per checkout (git-ignored), so two checkouts never mix caches
 
 
 class Ctx:
@@ -63,16 +63,27 @@ def load(name):
     return mod
 
 
+def load_palette(name, meta):
+    """A kit palette with this landmark's material overrides (META["materials"], e.g. a Neon bolt role), so
+    the override never leaks into the shared palette files."""
+    import copy
+    p = copy.copy(palmod.load(name))
+    p.materials = {**p.materials, **meta.get("materials", {})}
+    return p
+
+
 def available():
     return [n for n in ORDER if os.path.exists(os.path.join(HERE, f"{n}.py"))]
 
 
-def _entry(name, landmark, res, atlas, pal, g, mask, tags, files, extra):
-    pals = [pal.name]
+def _entry(name, landmark, res, atlases, pals_l, g, mask, tags, files, extra):
+    pal = pals_l[0]
+    atlas = atlases[pal.name]
+    pals = [p.name for p in pals_l]
     size = res.bounds_max - res.bounds_min
     centre = (res.bounds_max + res.bounds_min) / 2
     ghash = hashlib.sha1(np.ascontiguousarray(mask).tobytes() + repr((g.shape, g.voxel, tuple(g.lo))).encode()).hexdigest()[:16]
-    thash = {pal.name: hashlib.sha1(atlas.tobytes()).hexdigest()[:16]} if atlas is not None else {}
+    thash = {n: hashlib.sha1(a.tobytes()).hexdigest()[:16] for n, a in atlases.items() if a is not None}
     vox = [int(round(s / g.voxel)) for s in size]
     return {
         "name": name,
@@ -100,7 +111,7 @@ def _entry(name, landmark, res, atlas, pal, g, mask, tags, files, extra):
             "size": [round(float(x), 4) for x in (p.positions.max(0) - p.positions.min(0))],
             "centre": [round(float(x), 4) for x in (p.positions.max(0) + p.positions.min(0)) / 2],
             "transparency": p.transparency,
-            "colour": None if p.textured else {pal.name: pal.hex(p.role)},
+            "colour": None if p.textured else {q.name: q.hex(p.role) for q in pals_l},
         } for p in res.parts],
         "geometryHash": ghash,
         "textureHash": thash,
@@ -110,7 +121,10 @@ def _entry(name, landmark, res, atlas, pal, g, mask, tags, files, extra):
     }
 
 
-def _write_piece(name, landmark, res, atlas, pal, g, mask, tags, extra, write):
+def _write_piece(name, landmark, res, atlases, pals_l, g, mask, tags, extra, write):
+    """atlases: palette name -> atlas; pals_l: palettes, the first is primary (embedded in the GLB)."""
+    pal = pals_l[0]
+    atlas = atlases[pal.name]
     files = {}
     if write:
         for sub in ("meshes", "textures", "entries"):
@@ -118,12 +132,13 @@ def _write_piece(name, landmark, res, atlas, pal, g, mask, tags, extra, write):
         glb = os.path.join(KIT, "meshes", f"{name}.glb")
         export.write_glb(glb, res, pal, atlas, name)
         files["glb"] = os.path.relpath(glb, REPO)
-        if atlas is not None:
-            tp = os.path.join(KIT, "textures", f"{name}__{pal.name}.png")
-            Image.fromarray(atlas, "RGB").save(tp, optimize=True)
-            files[f"texture:{pal.name}"] = os.path.relpath(tp, REPO)
-        files[f"preview:{pal.name}"] = f"assets/kit/previews/{landmark}__{pal.name}.png"
-    e = _entry(name, landmark, res, atlas, pal, g, mask, tags, files, extra)
+        for q in pals_l:
+            if atlases.get(q.name) is not None:
+                tp = os.path.join(KIT, "textures", f"{name}__{q.name}.png")
+                Image.fromarray(atlases[q.name], "RGB").save(tp, optimize=True)
+                files[f"texture:{q.name}"] = os.path.relpath(tp, REPO)
+            files[f"preview:{q.name}"] = f"assets/kit/previews/{landmark}__{q.name}.png"
+    e = _entry(name, landmark, res, atlases, pals_l, g, mask, tags, files, extra)
     if write:
         kit._merge_entry(e)
     return e
@@ -135,7 +150,8 @@ def build(name, write=True, verbose=True):
     meta = mod.META
     ctx = Ctx(name)
     out = mod.build(ctx)
-    pal = palmod.load(meta["palette"])
+    pals_l = [load_palette(n, meta) for n in meta.get("palettes", [meta.get("palette")])]
+    pal = pals_l[0]
     g: lk.LGrid = out["mass"]
     filled = lk.fill_cavities(g)
     t_build = time.perf_counter() - t0
@@ -145,10 +161,11 @@ def build(name, write=True, verbose=True):
     def do(grid, pname, mask, tags, occ=None, k=4):
         res = lk.mesh_piece(grid, mask, pal.materials, f"{name}_{pname}", k=k, occ_extra=occ)
         problems.extend(validate_piece(grid, mask, res, f"{name}_{pname}", pal, occ))
-        atlas = mesher.bake(grid, res, pal, ao=True)
-        e = _write_piece(f"{name}_{pname}", name, res, atlas, pal, grid, mask, tags,
+        atl = {q.name: mesher.bake(grid, res, q, ao=True) for q in pals_l}
+        atlas = atl[pal.name]
+        e = _write_piece(f"{name}_{pname}", name, res, atl, pals_l, grid, mask, tags,
                          {"piece": pname, "assembly": f"assets/kit/assemblies/{name}.json"}, write)
-        meshes.append((res, atlas))
+        meshes.append((res, atl))
         return e, res
 
     for pname in g.pieces[1:]:
@@ -169,14 +186,16 @@ def build(name, write=True, verbose=True):
 
     # far silhouette: coarse blocks, one textured part, no Neon
     fcfg = out.get("far", {})
-    fg = lk.far_grid(g, fcfg.get("block", 4), threshold=fcfg.get("threshold", 0.3), min_y=fcfg.get("min_y"))
+    fg = lk.far_grid(g, fcfg.get("block", 4), threshold=fcfg.get("threshold", 0.3), min_y=fcfg.get("min_y"),
+                     skip_roles=tuple(fcfg.get("skip", ("glow",))))
     for fn in fcfg.get("post", []):
         fn(fg)
     lk.fill_cavities(fg)
     fres = lk.mesh_piece(fg, fg.solid, {}, f"{name}_Far", k=fcfg.get("k", 2))
-    fatlas = mesher.bake(fg, fres, pal, ao=True)
+    fatl = {q.name: mesher.bake(fg, fres, q, ao=True) for q in pals_l}
+    fatlas = fatl[pal.name]
     problems.extend(validate_piece(fg, fg.solid, fres, f"{name}_Far", pal, None))
-    far = _write_piece(f"{name}_Far", name, fres, fatlas, pal, fg, fg.solid, ["landmark", "landmark_far"],
+    far = _write_piece(f"{name}_Far", name, fres, fatl, pals_l, fg, fg.solid, ["landmark", "landmark_far"],
                        {"piece": "Far", "assembly": f"assets/kit/assemblies/{name}.json"}, write)
 
     lod_tris = sum(p["tris"] for p in pieces)
@@ -212,18 +231,7 @@ def build(name, write=True, verbose=True):
                     "glb": p["files"].get("glb")} for p in pieces],
         "far": {"kit": far["name"], "tris": far["tris"], "block": fg.voxel, "offset": [-v for v in far["pivotOffset"]],
                 "size": far["meshSizeStuds"], "glb": far["files"].get("glb")},
-        "streaming": {
-            "lod0": "Model 'Landmark' under Workspace.Islands.<Island>, ModelStreamingMode Atomic (the pieces "
-                    "always arrive together), holding the LOD0 pieces and the collision parts.",
-            "far": "The Far MeshPart in its own Model with ModelStreamingMode Persistent, so the island's "
-                   "landmark shows from the hub and the other islands when LOD0 is streamed out (the hub is "
-                   "about 560 studs from Puffmeadow's landmark; StreamingTargetRadius is 448).",
-            "swap": "Client: hide Far (LocalTransparencyModifier = 1) while the LOD0 model is present, show it "
-                    "when LOD0 streams out. Without the swap Far pokes through LOD0 in places. Request to the "
-                    "orchestrator / world systems (src/Client/World).",
-            "render": "Art MeshParts: CanCollide/CanQuery/CanTouch false, CollisionFidelity Box, RenderFidelity "
-                      "Automatic, CastShadow true (except Neon). Far: CastShadow false.",
-        },
+        "loading": loading_plan(name, meta, pieces, far, out.get("collision", [])),
         "collision": out.get("collision", []),
         "walkable": out.get("walkable", []),
         "build": {"cavityCellsFilled": filled, "seconds": round(time.perf_counter() - t0, 1)},
@@ -259,7 +267,7 @@ def build(name, write=True, verbose=True):
               f"({time.perf_counter() - t0:.1f} s)")
     os.makedirs(CACHE, exist_ok=True)
     with open(os.path.join(CACHE, f"{name}.pkl"), "wb") as f:
-        pickle.dump({"meshes": meshes, "far": (fres, fatlas), "pal": pal.name, "preview": out.get("preview", {}),
+        pickle.dump({"meshes": meshes, "far": (fres, fatl), "pal": pal.name, "pals": [q.name for q in pals_l], "preview": out.get("preview", {}),
                      "assembly": assembly}, f)
     return assembly
 
@@ -303,9 +311,75 @@ def validate_piece(grid, mask, res, name, pal, occ):
     return out
 
 
+def loading_plan(name, meta, pieces, far, coll):
+    """The far-to-LOD0 swap, written for World systems (src/Client/World) and the orchestrator (BuildStages)."""
+    isl = meta["island"]
+    lod_parts = [q["name"] for p in pieces for q in p["parts"]]
+    return {
+        "summary": "LOD0 (the detailed pieces and the collision parts) streams like any other nearby content, as one "
+                   "Atomic model. The Far mesh is Persistent, so every island's landmark is on screen from anywhere "
+                   "in the world. Clients hide Far while LOD0 is present and show it when LOD0 streams out. "
+                   "The hub is about 560 to 1,000 studs from the landmarks; StreamingTargetRadius is 448.",
+        "models": [
+            {"path": f"Workspace.Islands.{isl}.Landmark", "class": "Model", "ModelStreamingMode": "Atomic",
+             "tags": ["Landmark"], "attributes": {"IslandId": isl, "LandmarkId": name, "PartCount": len(lod_parts) + len(coll)},
+             "pivot": "WorldPivot = the landmark anchor CFrame (base centre at the summit floor, yaw from placement)",
+             "children": {
+                 "meshParts": lod_parts,
+                 "meshPartProperties": "spawn each piece with KitLoader at the anchor (part CFrame = anchor * "
+                                       "CFrame.new(part.centre)); Anchored true; CanCollide, CanQuery and CanTouch "
+                                       "false; CollisionFidelity Box; RenderFidelity Automatic; CastShadow true "
+                                       "except Neon parts; textured parts take the palette's TextureID, flat parts "
+                                       "Material and Color from the manifest",
+                 "collisionParts": [f"Col_{c['name']}" for c in coll],
+                 "collisionPartProperties": "Part (Shape Block or Cylinder) or WedgePart, Size and CFrame = anchor * "
+                                            "CFrame.new(position) * CFrame.fromOrientation(rad(orientation)); "
+                                            "Transparency 1, Anchored, CanCollide true, CanQuery false, CanTouch "
+                                            "false; CollisionGroup WorldGround if walkable else WorldProp",
+             }},
+            {"path": f"Workspace.Islands.{isl}.LandmarkFar", "class": "Model", "ModelStreamingMode": "Persistent",
+             "tags": ["LandmarkFar"], "attributes": {"IslandId": isl, "LandmarkId": name},
+             "children": {"meshParts": [q["name"] for q in far["parts"]],
+                          "meshPartProperties": "same anchor; Anchored; CanCollide, CanQuery and CanTouch false; "
+                                                "CastShadow false; RenderFidelity Automatic; textured with the "
+                                                "same palette as LOD0"}},
+        ],
+        "clientSwap": {
+            "owner": "World systems, src/Client/World (suggested module LandmarkLod.luau, started from World.client)",
+            "steps": [
+                "1. For each island id in Config.Islands: island = workspace.Islands:WaitForChild(id); "
+                "farModel = island:WaitForChild(\"LandmarkFar\"); far = farModel:WaitForChild(\"" + far["parts"][0]["name"] + "\").",
+                "2. update(): local lod = island:FindFirstChild(\"Landmark\"); local ready = lod ~= nil and "
+                "#lod:GetChildren() >= lod:GetAttribute(\"PartCount\") (its MeshParts plus collision parts); "
+                "far.LocalTransparencyModifier = ready and 1 or 0. Use LocalTransparencyModifier, never "
+                "Transparency, so the server copy is untouched.",
+                "3. island.ChildAdded: if child.Name == \"Landmark\" then preload its MeshParts with "
+                "ContentProvider:PreloadAsync(child:GetChildren()) on a task (cap it at 3 s), then update(). "
+                "Hiding Far only after the meshes are loaded avoids a frame with neither version visible.",
+                "4. island.ChildRemoved: if child.Name == \"Landmark\" then update() at once (Far reappears).",
+                "5. Call update() once at start, and again after any teleport or travel (TravelToStage, glider "
+                "landing), when streaming may swap the island's LOD0 in or out.",
+            ],
+            "notes": [
+                "An Atomic model arrives and leaves whole, so there is no half-loaded state to handle.",
+                "Far overlaps LOD0 in places (it is a coarse silhouette, not nested inside LOD0); never show both.",
+                "Server: nothing to do. The server always has both models.",
+                "The island Model itself must stay on the client. A Persistent descendant (LandmarkFar) "
+                "replicates its ancestors, so it does; if World systems ever make Islands.<Id> Atomic, move "
+                "LandmarkFar under a Persistent island-level model instead.",
+            ],
+        },
+        "contractRequest": "World.IslandParts.Landmark is listed as 'Model (Persistent)'. Change it to 'Model "
+                           "(Atomic): LOD0 pieces and collision parts', and add World.IslandParts.LandmarkFar = "
+                           "'LandmarkFar' (Model, Persistent) and World.Tags.LandmarkFar = 'LandmarkFar' "
+                           "(attribute IslandId).",
+    }
+
+
 # ---- previews -------------------------------------------------------------------------------------------------
-def _scene(data, which):
-    pal = palmod.load(data["pal"])
+def _scene(data, which, palname=None):
+    palname = palname or data["pal"]
+    pal = palmod.load(palname)
     s = lr.Scene()
     pv = data["preview"]
     for x0, z0, x1, z1, y, role in pv.get("ground", []):
@@ -313,10 +387,10 @@ def _scene(data, which):
             s.add_ground(x0, z0, x1, z1, y, pal.rgb(role))
     if which == "far":
         res, atl = data["far"]
-        s.add_mesh(res, pal, atl)
+        s.add_mesh(res, pal, atl[palname])
     else:
         for res, atl in data["meshes"]:
-            s.add_mesh(res, pal, atl)
+            s.add_mesh(res, pal, atl[palname])
     px, py, pz = pv.get("player", [12, 0, 30])
     s.add_box((px - 1, py, pz - 0.5), (px + 1, py + 5, pz + 0.5), lr.FIGURE)
     return s
@@ -339,13 +413,26 @@ def views(name, size=(560, 420)):
     return out, data
 
 
-def hero(name, size=(560, 700)):
+def hero(name, size=(560, 700), palname=None):
     with open(os.path.join(CACHE, f"{name}.pkl"), "rb") as f:
         data = pickle.load(f)
     pv = data["preview"]
     cam = pv["hero"]
-    return lr.render(_scene(data, "hero"), cam["eye"], cam["target"], size=size, sky=pv.get("sky"),
-                     label=f"{name}  3/4 view, LOD0")
+    pn = palname or data["pal"]
+    return lr.render(_scene(data, "hero", pn), cam["eye"], cam["target"], size=size, sky=pv.get("sky"),
+                     label=f"{name}  3/4 view, LOD0  [{pn}]")
+
+
+def alt_previews(name):
+    """3/4 view per extra palette (same meshes, other texture): assets/kit/previews/<name>__<palette>.png."""
+    with open(os.path.join(CACHE, f"{name}.pkl"), "rb") as f:
+        data = pickle.load(f)
+    out = []
+    for pn in data.get("pals", [])[1:]:
+        p = os.path.join(KIT, "previews", f"{name}__{pn}.png")
+        hero(name, size=(420, 525), palname=pn).save(p, optimize=True)
+        out.append(p)
+    return out
 
 
 def landmark_preview(name):
@@ -378,11 +465,11 @@ def sheet(names, out_path):
     w, h = rows[0][1][0].size
     hw = rows[0][2].size[0]
     head = 54
-    foot = 190
+    foot = 215
     W = w * 3 + hw
     img = Image.new("RGB", (W, head + len(rows) * h + foot), (20, 22, 44))
     dr = ImageDraw.Draw(img)
-    dr.text((14, 12), "Splat and Tame island landmarks v1: close / mid / far (Far mesh, hazed) / 3/4.  "
+    dr.text((14, 12), "Splat and Tame island landmarks v2: close / mid / far (Far mesh, hazed) / 3/4.  "
                       "Red block = 2 x 5 stud player.", fill=(255, 255, 255), font=lr._font(22, True))
     for i, (n, vs, hv) in enumerate(rows):
         for j, v in enumerate(vs):
@@ -395,6 +482,19 @@ def sheet(names, out_path):
         s = silhouette(n)
         img.paste(s, (14 + i * (s.size[0] + 40), y + 30))
         dr.text((14 + i * (s.size[0] + 40), y + 34 + s.size[1]), n, fill=(235, 235, 255), font=lr._font(13))
+    # alternate skins (same meshes, other area palette's texture), to the right of the silhouettes
+    x0 = 860
+    dr.text((x0, y), "Alternate skins (same meshes, swap TextureID):", fill=(235, 235, 255), font=lr._font(16, True))
+    xi = x0
+    for n in names:
+        with open(os.path.join(CACHE, f"{n}.pkl"), "rb") as f:
+            pals = pickle.load(f).get("pals", [])
+        for pn in pals[1:]:
+            t = hero(n, size=(120, 150), palname=pn)
+            t = t.crop((0, 0, 120, 150))
+            img.paste(t, (xi, y + 30))
+            dr.text((xi, y + 34 + 150 - 2), pn, fill=(235, 235, 255), font=lr._font(12))
+            xi += 130
     img.save(out_path, optimize=True)
     return out_path
 
@@ -416,8 +516,10 @@ def main():
             if not a.check and not a.no_preview:
                 _, p = landmark_preview(n)
                 print(f"  preview -> {os.path.relpath(p, REPO)}")
+                for p in alt_previews(n):
+                    print(f"  alt palette preview -> {os.path.relpath(p, REPO)}")
     if a.sheet or a.sheet_only:
-        p = sheet(available(), os.path.join(KIT, "previews", "landmarks_v1.png"))
+        p = sheet(available(), os.path.join(KIT, "previews", "landmarks_v2.png"))
         print(f"sheet -> {os.path.relpath(p, REPO)}")
     sys.exit(1 if bad else 0)
 

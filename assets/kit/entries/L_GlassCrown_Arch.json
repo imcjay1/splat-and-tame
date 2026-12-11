@@ -8,9 +8,10 @@
     "landmark_piece",
     "detail"
   ],
-  "island": "crystal",
+  "island": "crystal_e",
   "palettes": [
-    "crystal"
+    "crystal_e",
+    "crystal_a"
   ],
   "voxelSize": 0.5,
   "voxels": [
@@ -80,18 +81,22 @@
       ],
       "transparency": 0.0,
       "colour": {
-        "crystal": "#9AD8FF"
+        "crystal_e": "#C9E8FF",
+        "crystal_a": "#9AD8FF"
       }
     }
   ],
   "geometryHash": "f96a44d7f2cf71a6",
   "textureHash": {
-    "crystal": "95722fbc169662d9"
+    "crystal_e": "29874d0b9de305f0",
+    "crystal_a": "29874d0b9de305f0"
   },
   "files": {
     "glb": "assets/kit/meshes/L_GlassCrown_Arch.glb",
-    "texture:crystal": "assets/kit/textures/L_GlassCrown_Arch__crystal.png",
-    "preview:crystal": "assets/kit/previews/L_GlassCrown__crystal.png"
+    "texture:crystal_e": "assets/kit/textures/L_GlassCrown_Arch__crystal_e.png",
+    "preview:crystal_e": "assets/kit/previews/L_GlassCrown__crystal_e.png",
+    "texture:crystal_a": "assets/kit/textures/L_GlassCrown_Arch__crystal_a.png",
+    "preview:crystal_a": "assets/kit/previews/L_GlassCrown__crystal_a.png"
   },
   "landmark": "L_GlassCrown",
   "piece": "Arch",

@@ -15,12 +15,15 @@ import math
 
 import numpy as np
 
-from _lmkit import (LGrid, blob, box, tube, prism, top_cells, under_cells, surface, hashmask, noise2, shift, _noise3)
+from _lmkit import (coll_box, coll_cylinder, LGrid, blob, box, tube, prism, top_cells, under_cells, surface, hashmask, noise2, shift, _noise3)
 
 META = {
     "name": "L_ThunderAnvil",
     "island": "Storm",
-    "palette": "storm",
+    "palettes": ["storm_e", "storm_a"],   # E (Thunder Anvil area) first; A (Squall) as an alternate skin
+    # the bolt is painted with the storm accent (#FFE14D in every storm palette) and must glow: Neon for this
+    # landmark only; every other yellow on it uses `cloth`, which is the same yellow but stays SmoothPlastic
+    "materials": {"accent": {"material": "Neon"}},
     "height": 240,
     "spec": "world_spec 2.5 and 6.3: 240 tall, cloud anvil 120 wide (120 x 80), T tier, at most 30,000 tris in at "
             "most 8 meshes",
@@ -29,116 +32,137 @@ META = {
                           "anvil overhangs the centre cell (the south half of the summit plaza)."},
 }
 
-LO, HI = (-66, -4, -50), (66, 246, 70)
+LO, HI = (-100, -4, -52), (72, 268, 70)
+ANVIL_CX, ANVIL_CZ = 8.0, 12.0     # the slab is centred east of the column so the horn can reach out west
 
 
 def build(ctx):
     g = LGrid(LO, HI, 1.0, seed=ctx.seed)
+    rng = np.random.default_rng(ctx.seed + 11)
 
     # ---- plinth: stepped slate, with ledges and a forge alcove facing south ---------------------------------------
     g.piece("Plinth")
     for y0, y1, r0, r1, rot in ((-3, 6, 24, 23, 22.5), (6, 16, 21, 20, 0), (16, 28, 18.5, 17, 22.5), (28, 38, 15, 13.5, 0)):
         prism(g, 0, 0, y0, y1, r0, r1, "rock", sides=8, rot=rot, q=1)
-    # boulders round the foot
     for k, (ang, rr, s_) in enumerate(((20, 24, 5), (65, 23, 4), (150, 24, 6), (200, 23, 4.5), (250, 22, 5),
                                        (305, 24, 4))):
         a = math.radians(ang)
         blob(g, (math.cos(a) * rr, s_ * 0.6, math.sin(a) * rr), (s_, s_ * 0.8, s_), "rock", q=1, p=2.4)
-    # forge alcove: an arched niche in the south face
     g.piece(None)
     alc = box(g, (-6, 0, 12), (6, 12, 30), None, mask_only=True) | box(g, (-4, 12, 12), (4, 14, 30), None, mask_only=True)
     g.fill(alc, None)
     g.piece("Plinth")
     box(g, (-6, -1, 12), (6, 0, 24), "stone")
-    # lightning rods on the plinth top: three, the tallest takes the bolt
     rods = [((9, 38, 7), 30), ((-8, 38, 6), 20), ((2, 38, -9), 16)]
     for (rx, ry, rz), h in rods:
         box(g, (rx - 1, ry, rz - 1), (rx + 1, ry + 2, rz + 1), "metal")
         box(g, (rx - 0.5, ry + 2, rz - 0.5), (rx + 0.5, ry + h, rz + 0.5), "metal")
-        box(g, (rx - 1, ry + h, rz - 1), (rx + 1, ry + h + 2, rz + 1), "accent")
+        box(g, (rx - 1, ry + h, rz - 1), (rx + 1, ry + h + 2, rz + 1), "cloth")
         for yy in range(int(ry) + 6, int(ry + h), 6):
             box(g, (rx - 1.5, yy, rz - 0.5), (rx + 1.5, yy + 1, rz + 0.5), "metal")
 
-    # ---- cloud column: a knobbly stack of billows widening upward, 34 to 150 --------------------------------------
+    # ---- cloud column (v2: irregular): billows of random size, spacing, offset and squash, a lean to the south-
+    # east, and side puffs at random angles, so the stack no longer reads as stacked tyres ------------------------------
     g.piece("Stalk")
-    billows = []
-    for i in range(8):
-        y = 44 + i * 14.0
-        a = i * 2.3
-        off = 2.5 + i * 0.6
-        rad = 15.5 + i * 1.6 + 2.0 * math.sin(i * 1.7)
-        billows.append(((math.cos(a) * off, y, math.sin(a) * off * 0.8 + i * 0.5), (rad, rad * 0.78, rad * 0.95)))
-        b_ = a + 2.6
-        billows.append(((math.cos(b_) * (off + rad * 0.65), y + 6, math.sin(b_) * (off + rad * 0.65)),
-                        (rad * 0.6, rad * 0.55, rad * 0.6)))
-    for k, (c, r) in enumerate(billows):
-        blob(g, c, r, "trim", q=2, p=2.1, wobble=0.05, wscale=12, seed=k * 17)
+    y = 42.0
+    i = 0
+    while y < 146:
+        t = (y - 42) / 104
+        rad = 14.5 + 9 * t + rng.uniform(-2.5, 3.0)
+        lean = (4 + 6 * t, 2 + 5 * t)
+        ox, oz = lean[0] + rng.uniform(-4, 4), lean[1] + rng.uniform(-4, 4)
+        blob(g, (ox, y, oz), (rad * rng.uniform(0.9, 1.1), rad * rng.uniform(0.6, 0.85), rad * rng.uniform(0.85, 1.05)),
+             "cloud", q=2, p=2.1, wobble=0.07, wscale=11, seed=i * 17)
+        for _ in range(int(rng.integers(1, 3))):
+            a = rng.uniform(0, 2 * math.pi)
+            sr = rad * rng.uniform(0.4, 0.65)
+            blob(g, (ox + math.cos(a) * rad * 0.75, y + rng.uniform(-3, 7), oz + math.sin(a) * rad * 0.75),
+                 (sr, sr * rng.uniform(0.7, 0.95), sr), "cloud", q=2, p=2.1, wobble=0.06, wscale=9, seed=i * 31 + 7)
+        y += rng.uniform(9, 17)
+        i += 1
 
-    # ---- the head: a cauliflower that widens toward the anvil, 140 to 214 (narrower than the anvil) ------------------
+    # ---- the head: a cauliflower widening into the anvil, 140 to 214 -----------------------------------------------
     g.piece("Billows")
-    head = [((0, 160, 6), (27, 22, 24)), ((16, 174, 12), (22, 18, 20)), ((-17, 176, 8), (22, 18, 20)),
-            ((3, 192, 14), (28, 18, 26)), ((24, 198, 18), (18, 14, 17)), ((-24, 200, 16), (19, 14, 17)),
-            ((5, 202, -4), (26, 16, 21)), ((-10, 152, -5), (17, 14, 15)), ((14, 150, -3), (15, 12, 14))]
+    head = [((8, 160, 10), (27, 22, 24)), ((24, 174, 14), (22, 18, 20)), ((-12, 176, 10), (22, 18, 20)),
+            ((10, 192, 16), (28, 18, 26)), ((32, 198, 20), (18, 14, 17)), ((-18, 200, 16), (19, 14, 17)),
+            ((12, 202, -2), (26, 16, 21)), ((-4, 152, -3), (17, 14, 15)), ((22, 150, -1), (15, 12, 14))]
     for k, (c, r) in enumerate(head):
-        blob(g, c, r, "trim", q=2, p=2.15, wobble=0.06, wscale=12, seed=100 + k)
+        jit = rng.uniform(-3, 3, 3)
+        blob(g, (c[0] + jit[0], c[1] + jit[1], c[2] + jit[2]), (r[0] * rng.uniform(0.85, 1.1), r[1], r[2]),
+             "cloud", q=2, p=2.15, wobble=0.07, wscale=12, seed=100 + k)
 
-    # ---- the anvil: flat top 120 x 84, overhanging south, lumpy edge, mammatus underneath ----------------------------
+    # ---- the anvil (v2: a real anvil outline): a flat top 100 x 82, a square heel on the east and a tapering
+    # horn reaching 38 studs out on the west, mammatus underneath --------------------------------------------------
     g.piece("Anvil")
-    ac = (0.0, 220.0, 12.0)
-    sl, x, y, z = g.window((-66, 198, -50), (66, 246, 70))
-    X, Y, Z = np.floor(x / 2) * 2 + 1, np.floor(y / 2) * 2 + 1, np.floor(z / 2) * 2 + 1
+    sl, x, y_, z = g.window((-100, 198, -52), (72, 252, 70))
+    X, Y, Z = np.floor(x / 2) * 2 + 1, np.floor(y_ / 2) * 2 + 1, np.floor(z / 2) * 2 + 1
     edge = _noise3(X, 0 * Y, Z, 14.0, g.seed + 7)
-    rx, rz = 60.0 * (0.92 + 0.12 * edge), 41.0 * (0.92 + 0.12 * edge)
-    d = (np.abs(X - ac[0]) / rx) ** 2.6 + (np.abs(Z - ac[2]) / rz) ** 2.6
-    # thickness: thick (24) over the head, thinning to 8 at the rim; flat top at 236 with a slight dome
-    top = 236 + 3 * (1 - np.clip(d, 0, 1))
-    bot = 226 - 14 * (1 - np.clip(d, 0, 1)) ** 1.5
-    an = (d <= 1.0) & (Y < top) & (Y >= bot)
+    rx, rz = 50.0 * (0.94 + 0.10 * edge), 41.0 * (0.92 + 0.12 * edge)
+    dx = X - ANVIL_CX
+    # the east half is squarer (the heel), the west half rounder where the horn grows out
+    pwr = np.where(dx > 0, 4.0, 2.4)
+    d = (np.abs(dx) / rx) ** pwr + (np.abs(Z - ANVIL_CZ) / rz) ** pwr
+    top = 238 + 4 * (1 - np.clip(d, 0, 1))
+    bot = 224 - 14 * (1 - np.clip(d, 0, 1)) ** 1.5
+    slab = (d <= 1.0) & (Y < top) & (Y >= bot)
     m = np.zeros(g.shape, bool)
-    m[sl] = an
-    g.fill(m, "trim")
-    # roll the rim: a lip one step proud just under the top edge
+    m[sl] = slab
+    g.fill(m, "cloud")
     lip = (d > 0.84) & (d <= 1.06) & (Y >= 230) & (Y < 236)
     m2 = np.zeros(g.shape, bool)
     m2[sl] = lip
-    g.fill(m2 & ~g.solid, "trim")
-    # mammatus: rounded pouches under the overhang (south and the ends), not over the head
-    rng = np.random.default_rng(ctx.seed + 3)
+    g.fill(m2 & ~g.solid, "cloud")
+    # the horn: a flattened cone from the slab's west edge, curling slightly up at the tip
+    horn = tube(g, [(-36, 231, 12), (-58, 232, 12), (-76, 234, 12), (-90, 238, 12)], [13.0, 9.0, 5.5, 2.5], None,
+                q=2, squash=0.72, mask_only=True)
+    g.fill(horn & ~g.solid, "cloud")
+    g.fill(horn & (g.ys[None, :, None] >= 233) & ~g.solid, "cloud")
     pouches = 0
-    for _ in range(400):
-        px, pz = rng.uniform(-56, 56), rng.uniform(-36, 52)
-        dd = (abs(px) / 58) ** 2.6 + (abs(pz - ac[2]) / 40) ** 2.6
-        if dd > 0.85 or (abs(px) < 30 and pz < 30):
+    for _ in range(500):
+        px, pz = rng.uniform(-40, 56), rng.uniform(-36, 52)
+        dd = (abs(px - ANVIL_CX) / 48) ** 2.6 + (abs(pz - ANVIL_CZ) / 40) ** 2.6
+        if dd > 0.85 or (abs(px - 8) < 30 and pz < 30):
             continue
         under_y = 226 - 14 * (1 - dd) ** 1.5
         r = rng.uniform(4, 7)
-        blob(g, (px, under_y - r * 0.4, pz), (r, r * 0.8, r), "trim", q=2, p=2.0)
+        blob(g, (px, under_y - r * 0.4, pz), (r, r * 0.8, r), "cloud", q=2, p=2.0)
         pouches += 1
-        if pouches >= 22:
+        if pouches >= 20:
             break
+    # rods jutting out of the anvil top and heel: thick (3 x 3) so they survive the far version, yellow-tipped
+    g.piece("Anvil")
+    for base, direction, length in (((40, 238, 10), (0.55, 1, 0.1), 30), ((14, 238, -14), (0.1, 1, -0.45), 24),
+                                    ((-10, 238, 30), (-0.2, 1, 0.45), 20), ((52, 232, 34), (0.8, 0.6, 0.4), 18)):
+        dvec = np.array(direction, float)
+        dvec /= np.linalg.norm(dvec)
+        b0 = np.array(base, float)
+        tip_ = b0 + dvec * length
+        tube(g, [tuple(b0), tuple(tip_)], [1.6, 1.4], "metal", q=1, p=4.0)
+        blob(g, tuple(tip_ + dvec * 1.5), (2.2, 2.2, 2.2), "cloth", q=1, p=2.6)
 
-    # ---- the bolt: zig-zag from the anvil's underside to the tallest rod (one Neon part, small faces) ---------------
+    # ---- the bolt: yellow Neon (storm accent, a material override for this landmark only) ----------------------------
     g.piece("Bolt")
     tip = (9, 38 + 30 + 2, 7)
     path = [(46, 222, 40), (30, 190, 32), (50, 158, 38), (30, 124, 28), (44, 98, 30), (22, 80, 16), tip]
     _bolt(g, path, 2)
-    _bolt(g, [(30, 190, 32), (18, 176, 36), (22, 166, 42)], 1)    # forks
+    _bolt(g, [(30, 190, 32), (18, 176, 36), (22, 166, 42)], 1)
     _bolt(g, [(30, 124, 28), (40, 112, 18), (36, 104, 12)], 1)
-
-    # ---- paint: clean cloud light: bright tops, light sides, one soft grey band underneath; storm-dark only under
-    # the anvil and in the mammatus (a noisy mottle read as rock in the first pass)
+    # where the bolt passes through cloud, the cloud gives way (the bolt must show its whole length)
     g.piece(None)
-    cloud = g.is_("trim")
+
+    # ---- paint: cloud roles (v3 palettes): bright tops, light sides, grey band underneath, dark undersides ---------
+    cloud = g.is_("cloud")
     yy = g.ys[None, :, None]
-    g.paint(cloud & (noise2(g, 22, 41) < 0.28) & (yy < 150), "stone.light")
-    g.paint(cloud & top_cells(g), "snow")
-    g.paint(cloud & under_cells(g, cloud, depth=2) & ~top_cells(g), "stone")
-    anvil = g.piece_mask("Anvil")
-    g.paint(anvil & under_cells(g, anvil, depth=2), "rock")
-    g.paint(anvil & under_cells(g, anvil, depth=1), "rock.shade")
-    g.paint(anvil & top_cells(g) & (noise2(g, 18, 9) > 0.7), "trim")
-    g.paint(m2 & g.solid & surface(g) & ~top_cells(g) & ~under_cells(g, anvil, depth=2), "snow")
-    # plinth: slate courses and mossy storm-grass on the ledges
+    g.paint(cloud & (noise2(g, 22, 41) < 0.3) & (yy < 150), "cloud_grey.light")
+    g.paint(cloud & top_cells(g), "cloud.light")
+    g.paint(cloud & top_cells(g) & (noise2(g, 8, 5) < 0.3), "cloud")
+    g.paint(cloud & under_cells(g, cloud, depth=2) & ~top_cells(g), "cloud_grey")
+    anvil = g.piece_mask("Anvil") & g.is_any("cloud", "cloud.light", "cloud_grey", "cloud_grey.light")
+    g.paint(anvil & under_cells(g, anvil, depth=2), "cloud_dark")
+    g.paint(anvil & under_cells(g, anvil, depth=1), "cloud_dark.shade")
+    g.paint(anvil & top_cells(g) & (noise2(g, 18, 9) > 0.7), "cloud")
+    g.paint(m2 & g.solid & surface(g) & ~top_cells(g) & ~under_cells(g, anvil, depth=2), "cloud.light")
+    # plinth: slate courses and storm-grass on the ledges
     slate = g.piece_mask("Plinth") & g.is_("rock")
     g.paint(slate & ((g.Y % 3) == 0), "rock.shade")
     g.paint(slate & ((g.X + g.Z + (g.Y // 3) * 2) % 7 == 0), "stone")
@@ -149,7 +173,7 @@ def build(ctx):
     g.paint(inner, "rock.shade")
 
     return {"mass": g, "detail": [build_detail(ctx)], "collision": COLLISION, "walkable": WALKABLE,
-            "preview": PREVIEW, "far": {"block": 10, "threshold": 0.3, "min_y": 0}}
+            "preview": PREVIEW, "far": {"block": 8, "threshold": 0.3, "min_y": 0, "skip": ("glow", "accent")}}
 
 
 def _bolt(g, path, w):
@@ -159,7 +183,7 @@ def _bolt(g, path, w):
         for i in range(n + 1):
             t = i / max(1, n)
             x, y, z = round(x0 + (x1 - x0) * t), round(y0 + (y1 - y0) * t), round(z0 + (z1 - z0) * t)
-            box(g, (x - w / 2, y, z - w / 2), (x + w / 2, y + 1, z + w / 2), "glow")
+            box(g, (x - w / 2, y, z - w / 2), (x + w / 2, y + 1, z + w / 2), "accent")
 
 
 def build_detail(ctx):
@@ -187,27 +211,25 @@ def build_detail(ctx):
             box(d, (s * 5 - 0.25 + off, yy, 26), (s * 5 + 0.25 + off, yy + 0.75, 26.5), "metal")
     # sign plate above the alcove
     box(d, (-5, 14.5, 26.5), (5, 17.5, 27.5), "trim")
-    box(d, (-5.5, 14, 26.5), (5.5, 14.5, 27.5), "accent")
+    box(d, (-5.5, 14, 26.5), (5.5, 14.5, 27.5), "cloth")
     # slate steps down to the plaza
     box(d, (-6, -1, 24), (6, 0, 28), "rock")
     box(d, (-5, -1, 28), (5, -0.5, 30), "rock")
     d.paint(d.is_("rock") & (((d.X // 3) + (d.Z // 3)) % 2 == 0), "rock.shade")
     # storm flowers either side
-    for fx, fz, role in ((-9, 27, "accent"), (-10.5, 29, "flower_b"), (9.5, 27.5, "accent"), (10.5, 29.5, "flower_b"),
-                         (-8, 30, "flower_b"), (8, 30.5, "accent")):
+    for fx, fz, role in ((-9, 27, "cloth"), (-10.5, 29, "flower_b"), (9.5, 27.5, "cloth"), (10.5, 29.5, "flower_b"),
+                         (-8, 30, "flower_b"), (8, 30.5, "cloth")):
         box(d, (fx - 0.25, 0, fz - 0.25), (fx + 0.25, 1.0, fz + 0.25), "grass.shade")
         box(d, (fx - 0.75, 1.0, fz - 0.75), (fx + 0.75, 1.5, fz + 0.75), role)
     return d
 
 
 COLLISION = [
-    {"name": "PlinthLow", "shape": "Cylinder", "centre": [0, 7, -4], "size": [16, 42, 42], "rotation": [0, 0, 90],
-     "note": "set back 4 studs so the forge alcove (x -6..6, z 12..24) stays open"},
-    {"name": "PlinthAlcoveW", "shape": "Block", "centre": [-13, 7, 17], "size": [14, 14, 10]},
-    {"name": "PlinthAlcoveE", "shape": "Block", "centre": [13, 7, 17], "size": [14, 14, 10]},
-    {"name": "PlinthHigh", "shape": "Cylinder", "centre": [0, 26, 0], "size": [24, 36, 36], "rotation": [0, 0, 90]},
-    {"name": "Stalk", "shape": "Cylinder", "centre": [0, 95, 2], "size": [110, 32, 32], "rotation": [0, 0, 90],
-     "note": "only so paint and thrown things stop; nobody reaches it"},
+    coll_cylinder("PlinthLow", (0, 0, -4), 14, 21, note="set back 4 studs so the forge alcove (x -6..6, z 12..24) stays open"),
+    coll_box("PlinthAlcoveW", (-20, 0, 12), (-6, 14, 22)),
+    coll_box("PlinthAlcoveE", (6, 0, 12), (20, 14, 22)),
+    coll_cylinder("PlinthHigh", (0, 14, 0), 24, 18),
+    coll_cylinder("Stalk", (6, 38, 6), 112, 17, note="only so paint and thrown things stop; nobody reaches it"),
 ]
 
 WALKABLE = [

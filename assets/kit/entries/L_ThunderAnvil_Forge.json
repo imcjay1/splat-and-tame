@@ -8,9 +8,10 @@
     "landmark_piece",
     "detail"
   ],
-  "island": "storm",
+  "island": "storm_e",
   "palettes": [
-    "storm"
+    "storm_e",
+    "storm_a"
   ],
   "voxelSize": 0.5,
   "voxels": [
@@ -80,18 +81,22 @@
       ],
       "transparency": 0.0,
       "colour": {
-        "storm": "#3FE0D0"
+        "storm_e": "#3FE0D0",
+        "storm_a": "#3FE0D0"
       }
     }
   ],
   "geometryHash": "c995b5c1b6435a0d",
   "textureHash": {
-    "storm": "6ba6a364e88b212a"
+    "storm_e": "2266093cc7a11ebd",
+    "storm_a": "b1238e20f8c65c94"
   },
   "files": {
     "glb": "assets/kit/meshes/L_ThunderAnvil_Forge.glb",
-    "texture:storm": "assets/kit/textures/L_ThunderAnvil_Forge__storm.png",
-    "preview:storm": "assets/kit/previews/L_ThunderAnvil__storm.png"
+    "texture:storm_e": "assets/kit/textures/L_ThunderAnvil_Forge__storm_e.png",
+    "preview:storm_e": "assets/kit/previews/L_ThunderAnvil__storm_e.png",
+    "texture:storm_a": "assets/kit/textures/L_ThunderAnvil_Forge__storm_a.png",
+    "preview:storm_a": "assets/kit/previews/L_ThunderAnvil__storm_a.png"
   },
   "landmark": "L_ThunderAnvil",
   "piece": "Forge",

@@ -1,7 +1,7 @@
 {
   "landmark": "L_SugarloafSpire",
   "island": "Candy",
-  "palette": "candy",
+  "palette": "candy_a",
   "spec": "world_spec 2.5 and 6.3: 220 tall, 56 x 56, T tier, at most 30,000 tris in at most 8 meshes",
   "anchor": "landmark base centre at the summit floor (stage 20 floorY). +Y up, -Z north. Every piece's parts are positioned relative to this anchor: spawn each piece with KitLoader at the same anchor CFrame (part CFrame = anchor * CFrame.new(part.centre)).",
   "placement": {
@@ -34,10 +34,10 @@
     ]
   },
   "budget": {
-    "lod0Tris": 14856,
+    "lod0Tris": 13428,
     "lod0TrisMax": 30000,
     "lod0Meshes": 7,
-    "farTris": 922,
+    "farTris": 794,
     "meshesIncludingFar": 8,
     "meshesMax": 8,
     "neonParts": 2,
@@ -49,7 +49,7 @@
       "kit": "L_SugarloafSpire_Drum",
       "piece": "Drum",
       "voxel": 1.0,
-      "tris": 1232,
+      "tris": 1230,
       "atlas": {
         "width": 1024,
         "height": 512,
@@ -57,12 +57,12 @@
       },
       "offset": [
         0.0,
-        12.5,
+        15.5,
         0.0
       ],
       "size": [
         54.0,
-        29.0,
+        35.0,
         54.0
       ],
       "parts": [
@@ -70,15 +70,15 @@
           "name": "L_SugarloafSpire_Drum",
           "material": "SmoothPlastic",
           "textured": true,
-          "tris": 1232,
+          "tris": 1230,
           "offset": [
             0.0,
-            12.5,
+            15.5,
             0.0
           ],
           "size": [
             54.0,
-            29.0,
+            35.0,
             54.0
           ],
           "colour": null
@@ -90,7 +90,7 @@
       "kit": "L_SugarloafSpire_Canes",
       "piece": "Canes",
       "voxel": 1.0,
-      "tris": 958,
+      "tris": 930,
       "atlas": {
         "width": 512,
         "height": 512,
@@ -111,7 +111,7 @@
           "name": "L_SugarloafSpire_Canes",
           "material": "SmoothPlastic",
           "textured": true,
-          "tris": 958,
+          "tris": 930,
           "offset": [
             0.0,
             22.0,
@@ -131,37 +131,37 @@
       "kit": "L_SugarloafSpire_SwirlLow",
       "piece": "SwirlLow",
       "voxel": 1.0,
-      "tris": 6266,
+      "tris": 5184,
       "atlas": {
         "width": 1024,
-        "height": 1024,
+        "height": 512,
         "texelsPerVoxel": 4
       },
       "offset": [
         0.0,
-        60.5,
+        64.5,
         0.0
       ],
       "size": [
-        56.0,
-        71.0,
-        56.0
+        48.0,
+        63.0,
+        48.0
       ],
       "parts": [
         {
           "name": "L_SugarloafSpire_SwirlLow",
           "material": "SmoothPlastic",
           "textured": true,
-          "tris": 6266,
+          "tris": 5184,
           "offset": [
             0.0,
-            60.5,
+            64.5,
             0.0
           ],
           "size": [
-            56.0,
-            71.0,
-            56.0
+            48.0,
+            63.0,
+            48.0
           ],
           "colour": null
         }
@@ -172,7 +172,7 @@
       "kit": "L_SugarloafSpire_SwirlHigh",
       "piece": "SwirlHigh",
       "voxel": 1.0,
-      "tris": 4692,
+      "tris": 4224,
       "atlas": {
         "width": 1024,
         "height": 512,
@@ -184,25 +184,25 @@
         0.0
       ],
       "size": [
-        36.0,
+        32.0,
         124.0,
-        36.0
+        32.0
       ],
       "parts": [
         {
           "name": "L_SugarloafSpire_SwirlHigh",
           "material": "SmoothPlastic",
           "textured": true,
-          "tris": 4572,
+          "tris": 4088,
           "offset": [
             0.0,
             158.0,
             0.0
           ],
           "size": [
-            36.0,
+            32.0,
             124.0,
-            36.0
+            32.0
           ],
           "colour": null
         },
@@ -210,19 +210,20 @@
           "name": "L_SugarloafSpire_SwirlHigh_Glow",
           "material": "Neon",
           "textured": false,
-          "tris": 120,
+          "tris": 136,
           "offset": [
             0.0,
-            140.5,
-            0.5
+            136.0,
+            1.0
           ],
           "size": [
-            28.0,
-            73.0,
-            29.0
+            26.0,
+            68.0,
+            26.0
           ],
           "colour": {
-            "candy": "#8FF0D0"
+            "candy_a": "#8FF0D0",
+            "candy_e": "#C4FFEC"
           }
         }
       ],
@@ -232,7 +233,7 @@
       "kit": "L_SugarloafSpire_Arch",
       "piece": "Arch",
       "voxel": 0.5,
-      "tris": 1708,
+      "tris": 1860,
       "atlas": {
         "width": 512,
         "height": 512,
@@ -240,12 +241,12 @@
       },
       "offset": [
         0.0,
-        11.0,
+        13.75,
         27.5
       ],
       "size": [
         35.0,
-        24.0,
+        29.5,
         8.0
       ],
       "parts": [
@@ -253,15 +254,15 @@
           "name": "L_SugarloafSpire_Arch",
           "material": "SmoothPlastic",
           "textured": true,
-          "tris": 1686,
+          "tris": 1838,
           "offset": [
             0.0,
-            11.0,
+            13.75,
             27.5
           ],
           "size": [
             35.0,
-            24.0,
+            29.5,
             8.0
           ],
           "colour": null
@@ -282,7 +283,8 @@
             1.5
           ],
           "colour": {
-            "candy": "#8FF0D0"
+            "candy_a": "#8FF0D0",
+            "candy_e": "#C4FFEC"
           }
         }
       ],
@@ -291,7 +293,7 @@
   ],
   "far": {
     "kit": "L_SugarloafSpire_Far",
-    "tris": 922,
+    "tris": 794,
     "block": 6.0,
     "offset": [
       -1.0,
@@ -305,157 +307,234 @@
     ],
     "glb": "assets/kit/meshes/L_SugarloafSpire_Far.glb"
   },
-  "streaming": {
-    "lod0": "Model 'Landmark' under Workspace.Islands.<Island>, ModelStreamingMode Atomic (the pieces always arrive together), holding the LOD0 pieces and the collision parts.",
-    "far": "The Far MeshPart in its own Model with ModelStreamingMode Persistent, so the island's landmark shows from the hub and the other islands when LOD0 is streamed out (the hub is about 560 studs from Puffmeadow's landmark; StreamingTargetRadius is 448).",
-    "swap": "Client: hide Far (LocalTransparencyModifier = 1) while the LOD0 model is present, show it when LOD0 streams out. Without the swap Far pokes through LOD0 in places. Request to the orchestrator / world systems (src/Client/World).",
-    "render": "Art MeshParts: CanCollide/CanQuery/CanTouch false, CollisionFidelity Box, RenderFidelity Automatic, CastShadow true (except Neon). Far: CastShadow false."
+  "loading": {
+    "summary": "LOD0 (the detailed pieces and the collision parts) streams like any other nearby content, as one Atomic model. The Far mesh is Persistent, so every island's landmark is on screen from anywhere in the world. Clients hide Far while LOD0 is present and show it when LOD0 streams out. The hub is about 560 to 1,000 studs from the landmarks; StreamingTargetRadius is 448.",
+    "models": [
+      {
+        "path": "Workspace.Islands.Candy.Landmark",
+        "class": "Model",
+        "ModelStreamingMode": "Atomic",
+        "tags": [
+          "Landmark"
+        ],
+        "attributes": {
+          "IslandId": "Candy",
+          "LandmarkId": "L_SugarloafSpire",
+          "PartCount": 14
+        },
+        "pivot": "WorldPivot = the landmark anchor CFrame (base centre at the summit floor, yaw from placement)",
+        "children": {
+          "meshParts": [
+            "L_SugarloafSpire_Drum",
+            "L_SugarloafSpire_Canes",
+            "L_SugarloafSpire_SwirlLow",
+            "L_SugarloafSpire_SwirlHigh",
+            "L_SugarloafSpire_SwirlHigh_Glow",
+            "L_SugarloafSpire_Arch",
+            "L_SugarloafSpire_Arch_Glow"
+          ],
+          "meshPartProperties": "spawn each piece with KitLoader at the anchor (part CFrame = anchor * CFrame.new(part.centre)); Anchored true; CanCollide, CanQuery and CanTouch false; CollisionFidelity Box; RenderFidelity Automatic; CastShadow true except Neon parts; textured parts take the palette's TextureID, flat parts Material and Color from the manifest",
+          "collisionParts": [
+            "Col_PierNE",
+            "Col_PierSE",
+            "Col_PierSW",
+            "Col_PierNW",
+            "Col_DrumRoof",
+            "Col_SwirlLow",
+            "Col_SwirlHigh"
+          ],
+          "collisionPartProperties": "Part (Shape Block or Cylinder) or WedgePart, Size and CFrame = anchor * CFrame.new(position) * CFrame.fromOrientation(rad(orientation)); Transparency 1, Anchored, CanCollide true, CanQuery false, CanTouch false; CollisionGroup WorldGround if walkable else WorldProp"
+        }
+      },
+      {
+        "path": "Workspace.Islands.Candy.LandmarkFar",
+        "class": "Model",
+        "ModelStreamingMode": "Persistent",
+        "tags": [
+          "LandmarkFar"
+        ],
+        "attributes": {
+          "IslandId": "Candy",
+          "LandmarkId": "L_SugarloafSpire"
+        },
+        "children": {
+          "meshParts": [
+            "L_SugarloafSpire_Far"
+          ],
+          "meshPartProperties": "same anchor; Anchored; CanCollide, CanQuery and CanTouch false; CastShadow false; RenderFidelity Automatic; textured with the same palette as LOD0"
+        }
+      }
+    ],
+    "clientSwap": {
+      "owner": "World systems, src/Client/World (suggested module LandmarkLod.luau, started from World.client)",
+      "steps": [
+        "1. For each island id in Config.Islands: island = workspace.Islands:WaitForChild(id); farModel = island:WaitForChild(\"LandmarkFar\"); far = farModel:WaitForChild(\"L_SugarloafSpire_Far\").",
+        "2. update(): local lod = island:FindFirstChild(\"Landmark\"); local ready = lod ~= nil and #lod:GetChildren() >= lod:GetAttribute(\"PartCount\") (its MeshParts plus collision parts); far.LocalTransparencyModifier = ready and 1 or 0. Use LocalTransparencyModifier, never Transparency, so the server copy is untouched.",
+        "3. island.ChildAdded: if child.Name == \"Landmark\" then preload its MeshParts with ContentProvider:PreloadAsync(child:GetChildren()) on a task (cap it at 3 s), then update(). Hiding Far only after the meshes are loaded avoids a frame with neither version visible.",
+        "4. island.ChildRemoved: if child.Name == \"Landmark\" then update() at once (Far reappears).",
+        "5. Call update() once at start, and again after any teleport or travel (TravelToStage, glider landing), when streaming may swap the island's LOD0 in or out."
+      ],
+      "notes": [
+        "An Atomic model arrives and leaves whole, so there is no half-loaded state to handle.",
+        "Far overlaps LOD0 in places (it is a coarse silhouette, not nested inside LOD0); never show both.",
+        "Server: nothing to do. The server always has both models.",
+        "The island Model itself must stay on the client. A Persistent descendant (LandmarkFar) replicates its ancestors, so it does; if World systems ever make Islands.<Id> Atomic, move LandmarkFar under a Persistent island-level model instead."
+      ]
+    },
+    "contractRequest": "World.IslandParts.Landmark is listed as 'Model (Persistent)'. Change it to 'Model (Atomic): LOD0 pieces and collision parts', and add World.IslandParts.LandmarkFar = 'LandmarkFar' (Model, Persistent) and World.Tags.LandmarkFar = 'LandmarkFar' (attribute IslandId)."
   },
   "collision": [
     {
       "name": "PierNE",
       "shape": "Block",
-      "centre": [
+      "size": [
+        14.0,
+        26.0,
+        14.0
+      ],
+      "position": [
         15.5,
-        11,
+        13.0,
         -15.5
       ],
-      "size": [
-        14,
-        22,
-        14
-      ],
-      "rotation": [
+      "orientation": [
         0,
         45,
         0
-      ]
+      ],
+      "walkable": false
     },
     {
       "name": "PierSE",
       "shape": "Block",
-      "centre": [
+      "size": [
+        14.0,
+        26.0,
+        14.0
+      ],
+      "position": [
         15.5,
-        11,
+        13.0,
         15.5
       ],
-      "size": [
-        14,
-        22,
-        14
-      ],
-      "rotation": [
+      "orientation": [
         0,
         45,
         0
-      ]
+      ],
+      "walkable": false
     },
     {
       "name": "PierSW",
       "shape": "Block",
-      "centre": [
+      "size": [
+        14.0,
+        26.0,
+        14.0
+      ],
+      "position": [
         -15.5,
-        11,
+        13.0,
         15.5
       ],
-      "size": [
-        14,
-        22,
-        14
-      ],
-      "rotation": [
+      "orientation": [
         0,
         45,
         0
-      ]
+      ],
+      "walkable": false
     },
     {
       "name": "PierNW",
       "shape": "Block",
-      "centre": [
+      "size": [
+        14.0,
+        26.0,
+        14.0
+      ],
+      "position": [
         -15.5,
-        11,
+        13.0,
         -15.5
       ],
-      "size": [
-        14,
-        22,
-        14
-      ],
-      "rotation": [
+      "orientation": [
         0,
         45,
         0
-      ]
+      ],
+      "walkable": false
     },
     {
       "name": "DrumRoof",
       "shape": "Cylinder",
-      "centre": [
-        0,
-        24,
-        0
-      ],
       "size": [
-        8,
-        58,
-        58
+        7.0,
+        56.0,
+        56.0
       ],
-      "rotation": [
+      "position": [
+        0.0,
+        29.5,
+        0.0
+      ],
+      "orientation": [
         0,
         0,
         90
       ],
-      "note": "the ceiling over the rotunda is at y 20; this sits above it"
+      "walkable": false,
+      "note": "the rotunda ceiling is at y 26; this sits on it"
     },
     {
       "name": "SwirlLow",
       "shape": "Cylinder",
-      "centre": [
-        0,
-        64,
-        0
-      ],
       "size": [
-        72,
-        44,
-        44
+        67.0,
+        42.0,
+        42.0
       ],
-      "rotation": [
+      "position": [
+        0.0,
+        66.5,
+        0.0
+      ],
+      "orientation": [
         0,
         0,
         90
-      ]
+      ],
+      "walkable": false
     },
     {
       "name": "SwirlHigh",
       "shape": "Cylinder",
-      "centre": [
-        0,
-        150,
-        0
-      ],
       "size": [
-        100,
-        22,
-        22
+        92.0,
+        22.0,
+        22.0
       ],
-      "rotation": [
+      "position": [
+        0.0,
+        146.0,
+        0.0
+      ],
+      "orientation": [
         0,
         0,
         90
-      ]
+      ],
+      "walkable": false
     }
   ],
   "walkable": [
-    "Rotunda: an octagonal room 34 studs across under the spire, floor y 0 (art floor at y -1..0), ceiling y 20; four arches 16 wide and 17 tall (stepped to 20 at the centre). Room for the egg altar or chest in the middle.",
+    "Rotunda: an octagonal room 34 studs across under the spire, floor y 0 (art floor at y -1..0), ceiling y 26; four arches 16 wide and 17 tall (stepped to 20 at the centre). Room for the egg altar or chest in the middle.",
     "The arches face N, E, S, W; the summit layout should keep a 16-stud path to the east (gate) and south (plaza).",
     "Candy-cane pillars and lollipops: no collision (thin, players brush past them).",
     "Nothing above the drum is walkable; the swirl has box-ish cylinder colliders only so thrown paint stops."
   ],
   "build": {
     "cavityCellsFilled": 0,
-    "seconds": 14.8
+    "seconds": 9.0
   },
   "validation": "pass: every visible voxel face meshed exactly once, every vertex on its tier's lattice, atlases at most 1024 px, every piece under 10,000 tris"
 }

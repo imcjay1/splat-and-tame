@@ -7,37 +7,38 @@
     "landmark",
     "landmark_piece"
   ],
-  "island": "storm",
+  "island": "storm_e",
   "palettes": [
-    "storm"
+    "storm_e",
+    "storm_a"
   ],
   "voxelSize": 1.0,
   "voxels": [
-    70,
-    128,
-    64
+    50,
+    112,
+    56
   ],
   "footprintStuds": [
-    70.0,
-    128.0,
-    64.0
+    50.0,
+    112.0,
+    56.0
   ],
   "meshSizeStuds": [
-    70.0,
-    128.0,
-    64.0
+    50.0,
+    112.0,
+    56.0
   ],
   "pivotOffset": [
-    -3.0,
-    -98.0,
-    -4.0
+    -5.0,
+    -90.0,
+    -8.0
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 6424,
+  "tris": 5192,
   "budget": 10000,
   "overBudget": false,
-  "voxelCount": 175132,
+  "voxelCount": 124375,
   "atlas": {
     "width": 1024,
     "height": 1024,
@@ -48,29 +49,32 @@
       "name": "L_ThunderAnvil_Stalk",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 6424,
+      "tris": 5192,
       "size": [
-        70.0,
-        128.0,
-        64.0
+        50.0,
+        112.0,
+        56.0
       ],
       "centre": [
-        3.0,
-        98.0,
-        4.0
+        5.0,
+        90.0,
+        8.0
       ],
       "transparency": 0.0,
       "colour": null
     }
   ],
-  "geometryHash": "a6a77140d1f2f024",
+  "geometryHash": "4986e78a37d47816",
   "textureHash": {
-    "storm": "99e75d349eda1ae3"
+    "storm_e": "f47ee61440978399",
+    "storm_a": "f47ee61440978399"
   },
   "files": {
     "glb": "assets/kit/meshes/L_ThunderAnvil_Stalk.glb",
-    "texture:storm": "assets/kit/textures/L_ThunderAnvil_Stalk__storm.png",
-    "preview:storm": "assets/kit/previews/L_ThunderAnvil__storm.png"
+    "texture:storm_e": "assets/kit/textures/L_ThunderAnvil_Stalk__storm_e.png",
+    "preview:storm_e": "assets/kit/previews/L_ThunderAnvil__storm_e.png",
+    "texture:storm_a": "assets/kit/textures/L_ThunderAnvil_Stalk__storm_a.png",
+    "preview:storm_a": "assets/kit/previews/L_ThunderAnvil__storm_a.png"
   },
   "landmark": "L_ThunderAnvil",
   "piece": "Stalk",

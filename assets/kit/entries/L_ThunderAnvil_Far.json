@@ -7,37 +7,38 @@
     "landmark",
     "landmark_far"
   ],
-  "island": "storm",
+  "island": "storm_e",
   "palettes": [
-    "storm"
+    "storm_e",
+    "storm_a"
   ],
-  "voxelSize": 10.0,
+  "voxelSize": 8.0,
   "voxels": [
-    13,
-    24,
-    9
+    18,
+    31,
+    10
   ],
   "footprintStuds": [
-    130.0,
-    240.0,
-    90.0
+    144.0,
+    248.0,
+    80.0
   ],
   "meshSizeStuds": [
-    130.0,
-    240.0,
-    90.0
+    144.0,
+    248.0,
+    80.0
   ],
   "pivotOffset": [
-    1.0,
-    -116.0,
-    -15.0
+    12.0,
+    -120.0,
+    -12.0
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 632,
+  "tris": 930,
   "budget": 10000,
   "overBudget": false,
-  "voxelCount": 628,
+  "voxelCount": 1200,
   "atlas": {
     "width": 128,
     "height": 128,
@@ -48,29 +49,32 @@
       "name": "L_ThunderAnvil_Far",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 632,
+      "tris": 930,
       "size": [
-        130.0,
-        240.0,
-        90.0
+        144.0,
+        248.0,
+        80.0
       ],
       "centre": [
-        -1.0,
-        116.0,
-        15.0
+        -12.0,
+        120.0,
+        12.0
       ],
       "transparency": 0.0,
       "colour": null
     }
   ],
-  "geometryHash": "dbc358dc7c026fad",
+  "geometryHash": "8c07f67bea12da1b",
   "textureHash": {
-    "storm": "1f024713010c0b7a"
+    "storm_e": "f7d30297f18db054",
+    "storm_a": "42861bd0fa73bbd0"
   },
   "files": {
     "glb": "assets/kit/meshes/L_ThunderAnvil_Far.glb",
-    "texture:storm": "assets/kit/textures/L_ThunderAnvil_Far__storm.png",
-    "preview:storm": "assets/kit/previews/L_ThunderAnvil__storm.png"
+    "texture:storm_e": "assets/kit/textures/L_ThunderAnvil_Far__storm_e.png",
+    "preview:storm_e": "assets/kit/previews/L_ThunderAnvil__storm_e.png",
+    "texture:storm_a": "assets/kit/textures/L_ThunderAnvil_Far__storm_a.png",
+    "preview:storm_a": "assets/kit/previews/L_ThunderAnvil__storm_a.png"
   },
   "landmark": "L_ThunderAnvil",
   "piece": "Far",
