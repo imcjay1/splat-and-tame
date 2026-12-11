@@ -4,8 +4,5 @@
 -- the same change that adds its icon to Config/Icons.luau; config.spec checks the list stays honest
 -- (every id is a real creature that still has no icon).
 return {
-	Hopsprout = true, Pebblit = true, Burrowpup = true, Mossloth = true, Bloomtrunk = true,
-	Jellybob = true, Mallowseal = true, Swirlpus = true, Sugarsphinx = true,
-	Glintpip = true, Spiralshell = true, Lanternfin = true, Geodeback = true,
-	Zapwing = true, Rumblecrab = true, Gustfin = true, Thunderback = true,
+	Zapwing = true, -- icon uploaded (91911665059620) but moderation still Reviewing; add to Icons.luau once Approved
 }
