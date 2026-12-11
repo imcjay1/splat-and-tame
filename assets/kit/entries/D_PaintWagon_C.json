@@ -1,0 +1,99 @@
+{
+  "name": "D_PaintWagon_C",
+  "def": "tools/voxel/defs/D_PaintWagon.py",
+  "variant": "C",
+  "category": "prop",
+  "tags": [
+    "decor",
+    "wagon",
+    "paint",
+    "solid"
+  ],
+  "island": "any",
+  "palettes": [
+    "meadow",
+    "candy",
+    "crystal",
+    "storm"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    22,
+    20,
+    32
+  ],
+  "footprintStuds": [
+    11.0,
+    10.0,
+    16.0
+  ],
+  "meshSizeStuds": [
+    10.5,
+    7.0,
+    13.5
+  ],
+  "pivotOffset": [
+    -0.25,
+    -3.5,
+    0.75
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 696,
+  "budget": 2000,
+  "overBudget": false,
+  "voxelCount": 1871,
+  "atlas": {
+    "width": 256,
+    "height": 256,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "D_PaintWagon_C",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 696,
+      "size": [
+        10.5,
+        7.0,
+        13.5
+      ],
+      "centre": [
+        0.25,
+        3.5,
+        -0.75
+      ],
+      "transparency": 0.0,
+      "colour": null
+    }
+  ],
+  "geometryHash": "c4319e8b16f1eaf9",
+  "textureHash": {
+    "meadow": "5a52900fe38c7206",
+    "candy": "c1116830d6929e69",
+    "crystal": "5f7797f8db63ec9b",
+    "storm": "0c810f0d3a5afb2a"
+  },
+  "files": {
+    "glb": "assets/kit/meshes/D_PaintWagon_C.glb",
+    "texture:meadow": "assets/kit/textures/D_PaintWagon_C__meadow.png",
+    "preview:meadow": "assets/kit/previews/D_PaintWagon_C__meadow.png",
+    "texture:candy": "assets/kit/textures/D_PaintWagon_C__candy.png",
+    "preview:candy": "assets/kit/previews/D_PaintWagon_C__candy.png",
+    "texture:crystal": "assets/kit/textures/D_PaintWagon_C__crystal.png",
+    "preview:crystal": "assets/kit/previews/D_PaintWagon_C__crystal.png",
+    "texture:storm": "assets/kit/textures/D_PaintWagon_C__storm.png",
+    "preview:storm": "assets/kit/previews/D_PaintWagon_C__storm.png"
+  },
+  "timings": {
+    "build": 0.004,
+    "mesh": 0.003,
+    "bake": 0.081,
+    "render": 1.326
+  },
+  "roblox": {
+    "model": null,
+    "textures": {}
+  }
+}

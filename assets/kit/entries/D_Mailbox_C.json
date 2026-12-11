@@ -1,0 +1,97 @@
+{
+  "name": "D_Mailbox_C",
+  "def": "tools/voxel/defs/D_Mailbox.py",
+  "variant": "C",
+  "category": "prop",
+  "tags": [
+    "decor",
+    "mailbox"
+  ],
+  "island": "any",
+  "palettes": [
+    "meadow",
+    "candy",
+    "crystal",
+    "storm"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    16,
+    26,
+    12
+  ],
+  "footprintStuds": [
+    8.0,
+    13.0,
+    6.0
+  ],
+  "meshSizeStuds": [
+    5.5,
+    10.5,
+    5.0
+  ],
+  "pivotOffset": [
+    -0.25,
+    -5.25,
+    0.5
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 370,
+  "budget": 2000,
+  "overBudget": false,
+  "voxelCount": 611,
+  "atlas": {
+    "width": 256,
+    "height": 128,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "D_Mailbox_C",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 370,
+      "size": [
+        5.5,
+        10.5,
+        5.0
+      ],
+      "centre": [
+        0.25,
+        5.25,
+        -0.5
+      ],
+      "transparency": 0.0,
+      "colour": null
+    }
+  ],
+  "geometryHash": "56c0243640e3fb60",
+  "textureHash": {
+    "meadow": "4a3cf9d2e215a107",
+    "candy": "07b267fb4592c25f",
+    "crystal": "c4246878720d8719",
+    "storm": "b7c905d3a57b099a"
+  },
+  "files": {
+    "glb": "assets/kit/meshes/D_Mailbox_C.glb",
+    "texture:meadow": "assets/kit/textures/D_Mailbox_C__meadow.png",
+    "preview:meadow": "assets/kit/previews/D_Mailbox_C__meadow.png",
+    "texture:candy": "assets/kit/textures/D_Mailbox_C__candy.png",
+    "preview:candy": "assets/kit/previews/D_Mailbox_C__candy.png",
+    "texture:crystal": "assets/kit/textures/D_Mailbox_C__crystal.png",
+    "preview:crystal": "assets/kit/previews/D_Mailbox_C__crystal.png",
+    "texture:storm": "assets/kit/textures/D_Mailbox_C__storm.png",
+    "preview:storm": "assets/kit/previews/D_Mailbox_C__storm.png"
+  },
+  "timings": {
+    "build": 0.001,
+    "mesh": 0.001,
+    "bake": 0.135,
+    "render": 0.736
+  },
+  "roblox": {
+    "model": null,
+    "textures": {}
+  }
+}

@@ -1,0 +1,98 @@
+{
+  "name": "D_CloudStick_B",
+  "def": "tools/voxel/defs/D_CloudStick.py",
+  "variant": "B",
+  "category": "prop",
+  "tags": [
+    "decor",
+    "sky",
+    "cloud"
+  ],
+  "island": "any",
+  "palettes": [
+    "meadow",
+    "candy",
+    "crystal",
+    "storm"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    24,
+    36,
+    14
+  ],
+  "footprintStuds": [
+    12.0,
+    18.0,
+    7.0
+  ],
+  "meshSizeStuds": [
+    11.5,
+    17.5,
+    6.5
+  ],
+  "pivotOffset": [
+    0.25,
+    -8.75,
+    0.25
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 1006,
+  "budget": 2000,
+  "overBudget": false,
+  "voxelCount": 1902,
+  "atlas": {
+    "width": 256,
+    "height": 256,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "D_CloudStick_B",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 1006,
+      "size": [
+        11.5,
+        17.5,
+        6.5
+      ],
+      "centre": [
+        -0.25,
+        8.75,
+        -0.25
+      ],
+      "transparency": 0.0,
+      "colour": null
+    }
+  ],
+  "geometryHash": "d4875df94a640ea0",
+  "textureHash": {
+    "meadow": "d0f33941c8cbb53e",
+    "candy": "988d44efedc0996f",
+    "crystal": "85fc04f25b5e3a3c",
+    "storm": "c19b66278a911ad6"
+  },
+  "files": {
+    "glb": "assets/kit/meshes/D_CloudStick_B.glb",
+    "texture:meadow": "assets/kit/textures/D_CloudStick_B__meadow.png",
+    "preview:meadow": "assets/kit/previews/D_CloudStick_B__meadow.png",
+    "texture:candy": "assets/kit/textures/D_CloudStick_B__candy.png",
+    "preview:candy": "assets/kit/previews/D_CloudStick_B__candy.png",
+    "texture:crystal": "assets/kit/textures/D_CloudStick_B__crystal.png",
+    "preview:crystal": "assets/kit/previews/D_CloudStick_B__crystal.png",
+    "texture:storm": "assets/kit/textures/D_CloudStick_B__storm.png",
+    "preview:storm": "assets/kit/previews/D_CloudStick_B__storm.png"
+  },
+  "timings": {
+    "build": 0.003,
+    "mesh": 0.015,
+    "bake": 0.481,
+    "render": 2.135
+  },
+  "roblox": {
+    "model": null,
+    "textures": {}
+  }
+}

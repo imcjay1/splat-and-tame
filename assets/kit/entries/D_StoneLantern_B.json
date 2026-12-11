@@ -1,0 +1,121 @@
+{
+  "name": "D_StoneLantern_B",
+  "def": "tools/voxel/defs/D_StoneLantern.py",
+  "variant": "B",
+  "category": "prop",
+  "tags": [
+    "decor",
+    "lantern",
+    "light"
+  ],
+  "island": "any",
+  "palettes": [
+    "meadow",
+    "candy",
+    "crystal",
+    "storm"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    12,
+    24,
+    12
+  ],
+  "footprintStuds": [
+    6.0,
+    12.0,
+    6.0
+  ],
+  "meshSizeStuds": [
+    5.0,
+    10.0,
+    5.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -5.0,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 252,
+  "budget": 2000,
+  "overBudget": false,
+  "voxelCount": 892,
+  "atlas": {
+    "width": 256,
+    "height": 128,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "D_StoneLantern_B",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 244,
+      "size": [
+        5.0,
+        10.0,
+        5.0
+      ],
+      "centre": [
+        0.0,
+        5.0,
+        0.0
+      ],
+      "transparency": 0.0,
+      "colour": null
+    },
+    {
+      "name": "D_StoneLantern_B_Glow",
+      "material": "Neon",
+      "textured": false,
+      "tris": 8,
+      "size": [
+        3.0,
+        3.0,
+        3.0
+      ],
+      "centre": [
+        0.0,
+        4.5,
+        0.0
+      ],
+      "transparency": 0.0,
+      "colour": {
+        "meadow": "#FFE9A0",
+        "candy": "#8FF0D0",
+        "crystal": "#9AD8FF",
+        "storm": "#3FE0D0"
+      }
+    }
+  ],
+  "geometryHash": "1a6f824779a44639",
+  "textureHash": {
+    "meadow": "6d5cace438762026",
+    "candy": "cb73183b0fa133f3",
+    "crystal": "5751f6ac21f11971",
+    "storm": "4177b80254ecd90c"
+  },
+  "files": {
+    "glb": "assets/kit/meshes/D_StoneLantern_B.glb",
+    "texture:meadow": "assets/kit/textures/D_StoneLantern_B__meadow.png",
+    "preview:meadow": "assets/kit/previews/D_StoneLantern_B__meadow.png",
+    "texture:candy": "assets/kit/textures/D_StoneLantern_B__candy.png",
+    "preview:candy": "assets/kit/previews/D_StoneLantern_B__candy.png",
+    "texture:crystal": "assets/kit/textures/D_StoneLantern_B__crystal.png",
+    "preview:crystal": "assets/kit/previews/D_StoneLantern_B__crystal.png",
+    "texture:storm": "assets/kit/textures/D_StoneLantern_B__storm.png",
+    "preview:storm": "assets/kit/previews/D_StoneLantern_B__storm.png"
+  },
+  "timings": {
+    "build": 0.001,
+    "mesh": 0.001,
+    "bake": 0.035,
+    "render": 0.307
+  },
+  "roblox": {
+    "model": null,
+    "textures": {}
+  }
+}

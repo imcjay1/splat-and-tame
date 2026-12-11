@@ -1,0 +1,98 @@
+{
+  "name": "D_Planter_B",
+  "def": "tools/voxel/defs/D_Planter.py",
+  "variant": "B",
+  "category": "prop",
+  "tags": [
+    "decor",
+    "planter",
+    "flowers"
+  ],
+  "island": "any",
+  "palettes": [
+    "meadow",
+    "candy",
+    "crystal",
+    "storm"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    24,
+    14,
+    8
+  ],
+  "footprintStuds": [
+    12.0,
+    7.0,
+    4.0
+  ],
+  "meshSizeStuds": [
+    12.0,
+    6.0,
+    4.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -3.0,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 120,
+  "budget": 2000,
+  "overBudget": false,
+  "voxelCount": 1776,
+  "atlas": {
+    "width": 256,
+    "height": 256,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "D_Planter_B",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 120,
+      "size": [
+        12.0,
+        6.0,
+        4.0
+      ],
+      "centre": [
+        0.0,
+        3.0,
+        0.0
+      ],
+      "transparency": 0.0,
+      "colour": null
+    }
+  ],
+  "geometryHash": "2be03e2d18d5b149",
+  "textureHash": {
+    "meadow": "8e66028ecd71f1e1",
+    "candy": "7334db00b4a12069",
+    "crystal": "25f49b7497681d4c",
+    "storm": "8a04a2f0ba937f95"
+  },
+  "files": {
+    "glb": "assets/kit/meshes/D_Planter_B.glb",
+    "texture:meadow": "assets/kit/textures/D_Planter_B__meadow.png",
+    "preview:meadow": "assets/kit/previews/D_Planter_B__meadow.png",
+    "texture:candy": "assets/kit/textures/D_Planter_B__candy.png",
+    "preview:candy": "assets/kit/previews/D_Planter_B__candy.png",
+    "texture:crystal": "assets/kit/textures/D_Planter_B__crystal.png",
+    "preview:crystal": "assets/kit/previews/D_Planter_B__crystal.png",
+    "texture:storm": "assets/kit/textures/D_Planter_B__storm.png",
+    "preview:storm": "assets/kit/previews/D_Planter_B__storm.png"
+  },
+  "timings": {
+    "build": 0.002,
+    "mesh": 0.001,
+    "bake": 0.019,
+    "render": 0.326
+  },
+  "roblox": {
+    "model": null,
+    "textures": {}
+  }
+}

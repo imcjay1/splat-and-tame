@@ -1,0 +1,122 @@
+{
+  "name": "D_CrystalShards_B",
+  "def": "tools/voxel/defs/D_CrystalShards.py",
+  "variant": "B",
+  "category": "prop",
+  "tags": [
+    "decor",
+    "crystal",
+    "glow",
+    "solid"
+  ],
+  "island": "any",
+  "palettes": [
+    "meadow",
+    "candy",
+    "crystal",
+    "storm"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    16,
+    30,
+    16
+  ],
+  "footprintStuds": [
+    8.0,
+    15.0,
+    8.0
+  ],
+  "meshSizeStuds": [
+    6.0,
+    15.0,
+    6.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -7.5,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 312,
+  "budget": 2000,
+  "overBudget": false,
+  "voxelCount": 1167,
+  "atlas": {
+    "width": 256,
+    "height": 256,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "D_CrystalShards_B",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 304,
+      "size": [
+        6.0,
+        15.0,
+        6.0
+      ],
+      "centre": [
+        0.0,
+        7.5,
+        0.0
+      ],
+      "transparency": 0.0,
+      "colour": null
+    },
+    {
+      "name": "D_CrystalShards_B_Glow",
+      "material": "Neon",
+      "textured": false,
+      "tris": 8,
+      "size": [
+        3.0,
+        1.0,
+        3.0
+      ],
+      "centre": [
+        0.0,
+        7.0,
+        0.0
+      ],
+      "transparency": 0.0,
+      "colour": {
+        "meadow": "#FFE9A0",
+        "candy": "#8FF0D0",
+        "crystal": "#9AD8FF",
+        "storm": "#3FE0D0"
+      }
+    }
+  ],
+  "geometryHash": "8960d77218e2274e",
+  "textureHash": {
+    "meadow": "2d665c12984b5ed7",
+    "candy": "fd06921e7f2375d8",
+    "crystal": "7c3002d1c870b620",
+    "storm": "056be61e084dff19"
+  },
+  "files": {
+    "glb": "assets/kit/meshes/D_CrystalShards_B.glb",
+    "texture:meadow": "assets/kit/textures/D_CrystalShards_B__meadow.png",
+    "preview:meadow": "assets/kit/previews/D_CrystalShards_B__meadow.png",
+    "texture:candy": "assets/kit/textures/D_CrystalShards_B__candy.png",
+    "preview:candy": "assets/kit/previews/D_CrystalShards_B__candy.png",
+    "texture:crystal": "assets/kit/textures/D_CrystalShards_B__crystal.png",
+    "preview:crystal": "assets/kit/previews/D_CrystalShards_B__crystal.png",
+    "texture:storm": "assets/kit/textures/D_CrystalShards_B__storm.png",
+    "preview:storm": "assets/kit/previews/D_CrystalShards_B__storm.png"
+  },
+  "timings": {
+    "build": 0.001,
+    "mesh": 0.006,
+    "bake": 0.132,
+    "render": 0.96
+  },
+  "roblox": {
+    "model": null,
+    "textures": {}
+  }
+}

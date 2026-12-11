@@ -1,0 +1,98 @@
+{
+  "name": "D_Swing_A",
+  "def": "tools/voxel/defs/D_Swing.py",
+  "variant": "A",
+  "category": "prop",
+  "tags": [
+    "decor",
+    "swing",
+    "play"
+  ],
+  "island": "any",
+  "palettes": [
+    "meadow",
+    "candy",
+    "crystal",
+    "storm"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    24,
+    28,
+    16
+  ],
+  "footprintStuds": [
+    12.0,
+    14.0,
+    8.0
+  ],
+  "meshSizeStuds": [
+    10.0,
+    13.5,
+    7.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -6.75,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 344,
+  "budget": 2000,
+  "overBudget": false,
+  "voxelCount": 576,
+  "atlas": {
+    "width": 256,
+    "height": 256,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "D_Swing_A",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 344,
+      "size": [
+        10.0,
+        13.5,
+        7.0
+      ],
+      "centre": [
+        0.0,
+        6.75,
+        0.0
+      ],
+      "transparency": 0.0,
+      "colour": null
+    }
+  ],
+  "geometryHash": "da6f3ac62003d522",
+  "textureHash": {
+    "meadow": "c52116f2e118b971",
+    "candy": "bfc4467d6f8cd0c5",
+    "crystal": "1358a5302e75acf8",
+    "storm": "6ae6c0004c951a4d"
+  },
+  "files": {
+    "glb": "assets/kit/meshes/D_Swing_A.glb",
+    "texture:meadow": "assets/kit/textures/D_Swing_A__meadow.png",
+    "preview:meadow": "assets/kit/previews/D_Swing_A__meadow.png",
+    "texture:candy": "assets/kit/textures/D_Swing_A__candy.png",
+    "preview:candy": "assets/kit/previews/D_Swing_A__candy.png",
+    "texture:crystal": "assets/kit/textures/D_Swing_A__crystal.png",
+    "preview:crystal": "assets/kit/previews/D_Swing_A__crystal.png",
+    "texture:storm": "assets/kit/textures/D_Swing_A__storm.png",
+    "preview:storm": "assets/kit/previews/D_Swing_A__storm.png"
+  },
+  "timings": {
+    "build": 0.001,
+    "mesh": 0.002,
+    "bake": 0.094,
+    "render": 0.384
+  },
+  "roblox": {
+    "model": null,
+    "textures": {}
+  }
+}

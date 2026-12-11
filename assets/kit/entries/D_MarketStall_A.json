@@ -1,0 +1,98 @@
+{
+  "name": "D_MarketStall_A",
+  "def": "tools/voxel/defs/D_MarketStall.py",
+  "variant": "A",
+  "category": "building",
+  "tags": [
+    "decor",
+    "stall",
+    "solid"
+  ],
+  "island": "any",
+  "palettes": [
+    "meadow",
+    "candy",
+    "crystal",
+    "storm"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    28,
+    28,
+    14
+  ],
+  "footprintStuds": [
+    14.0,
+    14.0,
+    7.0
+  ],
+  "meshSizeStuds": [
+    14.0,
+    14.0,
+    6.5
+  ],
+  "pivotOffset": [
+    -0.0,
+    -7.0,
+    0.25
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 412,
+  "budget": 6000,
+  "overBudget": false,
+  "voxelCount": 2076,
+  "atlas": {
+    "width": 512,
+    "height": 256,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "D_MarketStall_A",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 412,
+      "size": [
+        14.0,
+        14.0,
+        6.5
+      ],
+      "centre": [
+        0.0,
+        7.0,
+        -0.25
+      ],
+      "transparency": 0.0,
+      "colour": null
+    }
+  ],
+  "geometryHash": "7c40324428b8771a",
+  "textureHash": {
+    "meadow": "16961cf5f910a620",
+    "candy": "966a2758fdbc1b67",
+    "crystal": "347d66e0e8439a4d",
+    "storm": "6053f7f76b2098d3"
+  },
+  "files": {
+    "glb": "assets/kit/meshes/D_MarketStall_A.glb",
+    "texture:meadow": "assets/kit/textures/D_MarketStall_A__meadow.png",
+    "preview:meadow": "assets/kit/previews/D_MarketStall_A__meadow.png",
+    "texture:candy": "assets/kit/textures/D_MarketStall_A__candy.png",
+    "preview:candy": "assets/kit/previews/D_MarketStall_A__candy.png",
+    "texture:crystal": "assets/kit/textures/D_MarketStall_A__crystal.png",
+    "preview:crystal": "assets/kit/previews/D_MarketStall_A__crystal.png",
+    "texture:storm": "assets/kit/textures/D_MarketStall_A__storm.png",
+    "preview:storm": "assets/kit/previews/D_MarketStall_A__storm.png"
+  },
+  "timings": {
+    "build": 0.002,
+    "mesh": 0.01,
+    "bake": 0.171,
+    "render": 1.646
+  },
+  "roblox": {
+    "model": null,
+    "textures": {}
+  }
+}

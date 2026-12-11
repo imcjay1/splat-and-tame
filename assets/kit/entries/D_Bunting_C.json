@@ -1,0 +1,121 @@
+{
+  "name": "D_Bunting_C",
+  "def": "tools/voxel/defs/D_Bunting.py",
+  "variant": "C",
+  "category": "prop",
+  "tags": [
+    "decor",
+    "bunting",
+    "flag"
+  ],
+  "island": "any",
+  "palettes": [
+    "meadow",
+    "candy",
+    "crystal",
+    "storm"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    32,
+    18,
+    4
+  ],
+  "footprintStuds": [
+    16.0,
+    9.0,
+    2.0
+  ],
+  "meshSizeStuds": [
+    16.0,
+    8.5,
+    1.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -4.25,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 296,
+  "budget": 2000,
+  "overBudget": false,
+  "voxelCount": 258,
+  "atlas": {
+    "width": 256,
+    "height": 128,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "D_Bunting_C",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 268,
+      "size": [
+        16.0,
+        8.5,
+        1.0
+      ],
+      "centre": [
+        0.0,
+        4.25,
+        0.0
+      ],
+      "transparency": 0.0,
+      "colour": null
+    },
+    {
+      "name": "D_Bunting_C_Glow",
+      "material": "Neon",
+      "textured": false,
+      "tris": 28,
+      "size": [
+        7.0,
+        2.0,
+        0.5
+      ],
+      "centre": [
+        0.0,
+        4.5,
+        -0.25
+      ],
+      "transparency": 0.0,
+      "colour": {
+        "meadow": "#FFE9A0",
+        "candy": "#8FF0D0",
+        "crystal": "#9AD8FF",
+        "storm": "#3FE0D0"
+      }
+    }
+  ],
+  "geometryHash": "1d184269b375cbeb",
+  "textureHash": {
+    "meadow": "dedf2a3b18eba02a",
+    "candy": "91935d532dd81ca5",
+    "crystal": "046c01e2b9593efc",
+    "storm": "4062c8e0ece4c158"
+  },
+  "files": {
+    "glb": "assets/kit/meshes/D_Bunting_C.glb",
+    "texture:meadow": "assets/kit/textures/D_Bunting_C__meadow.png",
+    "preview:meadow": "assets/kit/previews/D_Bunting_C__meadow.png",
+    "texture:candy": "assets/kit/textures/D_Bunting_C__candy.png",
+    "preview:candy": "assets/kit/previews/D_Bunting_C__candy.png",
+    "texture:crystal": "assets/kit/textures/D_Bunting_C__crystal.png",
+    "preview:crystal": "assets/kit/previews/D_Bunting_C__crystal.png",
+    "texture:storm": "assets/kit/textures/D_Bunting_C__storm.png",
+    "preview:storm": "assets/kit/previews/D_Bunting_C__storm.png"
+  },
+  "timings": {
+    "build": 0.001,
+    "mesh": 0.001,
+    "bake": 0.097,
+    "render": 0.659
+  },
+  "roblox": {
+    "model": null,
+    "textures": {}
+  }
+}

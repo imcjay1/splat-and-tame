@@ -1,0 +1,98 @@
+{
+  "name": "D_Barrels_A",
+  "def": "tools/voxel/defs/D_Barrels.py",
+  "variant": "A",
+  "category": "prop",
+  "tags": [
+    "decor",
+    "barrel",
+    "solid"
+  ],
+  "island": "any",
+  "palettes": [
+    "meadow",
+    "candy",
+    "crystal",
+    "storm"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    20,
+    24,
+    16
+  ],
+  "footprintStuds": [
+    10.0,
+    12.0,
+    8.0
+  ],
+  "meshSizeStuds": [
+    8.5,
+    10.5,
+    5.5
+  ],
+  "pivotOffset": [
+    0.25,
+    -5.25,
+    0.75
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 400,
+  "budget": 2000,
+  "overBudget": false,
+  "voxelCount": 1304,
+  "atlas": {
+    "width": 256,
+    "height": 128,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "D_Barrels_A",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 400,
+      "size": [
+        8.5,
+        10.5,
+        5.5
+      ],
+      "centre": [
+        -0.25,
+        5.25,
+        -0.75
+      ],
+      "transparency": 0.0,
+      "colour": null
+    }
+  ],
+  "geometryHash": "5cca88420294a869",
+  "textureHash": {
+    "meadow": "aeff1abf4b93f98e",
+    "candy": "9c592d36f92cb26b",
+    "crystal": "407a9286de79b205",
+    "storm": "d8b9a665752582a7"
+  },
+  "files": {
+    "glb": "assets/kit/meshes/D_Barrels_A.glb",
+    "texture:meadow": "assets/kit/textures/D_Barrels_A__meadow.png",
+    "preview:meadow": "assets/kit/previews/D_Barrels_A__meadow.png",
+    "texture:candy": "assets/kit/textures/D_Barrels_A__candy.png",
+    "preview:candy": "assets/kit/previews/D_Barrels_A__candy.png",
+    "texture:crystal": "assets/kit/textures/D_Barrels_A__crystal.png",
+    "preview:crystal": "assets/kit/previews/D_Barrels_A__crystal.png",
+    "texture:storm": "assets/kit/textures/D_Barrels_A__storm.png",
+    "preview:storm": "assets/kit/previews/D_Barrels_A__storm.png"
+  },
+  "timings": {
+    "build": 0.016,
+    "mesh": 0.002,
+    "bake": 0.255,
+    "render": 0.889
+  },
+  "roblox": {
+    "model": null,
+    "textures": {}
+  }
+}

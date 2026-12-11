@@ -1,0 +1,122 @@
+{
+  "name": "D_Campfire_B",
+  "def": "tools/voxel/defs/D_Campfire.py",
+  "variant": "B",
+  "category": "prop",
+  "tags": [
+    "decor",
+    "fire",
+    "glow",
+    "solid"
+  ],
+  "island": "any",
+  "palettes": [
+    "meadow",
+    "candy",
+    "crystal",
+    "storm"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    32,
+    20,
+    20
+  ],
+  "footprintStuds": [
+    16.0,
+    10.0,
+    10.0
+  ],
+  "meshSizeStuds": [
+    10.0,
+    6.0,
+    10.0
+  ],
+  "pivotOffset": [
+    -1.0,
+    -3.0,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 538,
+  "budget": 2000,
+  "overBudget": false,
+  "voxelCount": 1125,
+  "atlas": {
+    "width": 256,
+    "height": 256,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "D_Campfire_B",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 530,
+      "size": [
+        10.0,
+        6.0,
+        10.0
+      ],
+      "centre": [
+        1.0,
+        3.0,
+        0.0
+      ],
+      "transparency": 0.0,
+      "colour": null
+    },
+    {
+      "name": "D_Campfire_B_Glow",
+      "material": "Neon",
+      "textured": false,
+      "tris": 8,
+      "size": [
+        1.0,
+        2.0,
+        0.5
+      ],
+      "centre": [
+        0.0,
+        2.5,
+        -1.25
+      ],
+      "transparency": 0.0,
+      "colour": {
+        "meadow": "#FFE9A0",
+        "candy": "#8FF0D0",
+        "crystal": "#9AD8FF",
+        "storm": "#3FE0D0"
+      }
+    }
+  ],
+  "geometryHash": "df85efb7334cffa1",
+  "textureHash": {
+    "meadow": "bced9148cb6ac446",
+    "candy": "55affc738ac22611",
+    "crystal": "7f8a324fdb5253b1",
+    "storm": "42419bda8e41fcf4"
+  },
+  "files": {
+    "glb": "assets/kit/meshes/D_Campfire_B.glb",
+    "texture:meadow": "assets/kit/textures/D_Campfire_B__meadow.png",
+    "preview:meadow": "assets/kit/previews/D_Campfire_B__meadow.png",
+    "texture:candy": "assets/kit/textures/D_Campfire_B__candy.png",
+    "preview:candy": "assets/kit/previews/D_Campfire_B__candy.png",
+    "texture:crystal": "assets/kit/textures/D_Campfire_B__crystal.png",
+    "preview:crystal": "assets/kit/previews/D_Campfire_B__crystal.png",
+    "texture:storm": "assets/kit/textures/D_Campfire_B__storm.png",
+    "preview:storm": "assets/kit/previews/D_Campfire_B__storm.png"
+  },
+  "timings": {
+    "build": 0.001,
+    "mesh": 0.011,
+    "bake": 0.353,
+    "render": 1.63
+  },
+  "roblox": {
+    "model": null,
+    "textures": {}
+  }
+}

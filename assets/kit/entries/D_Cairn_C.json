@@ -1,0 +1,121 @@
+{
+  "name": "D_Cairn_C",
+  "def": "tools/voxel/defs/D_Cairn.py",
+  "variant": "C",
+  "category": "prop",
+  "tags": [
+    "decor",
+    "cairn",
+    "solid"
+  ],
+  "island": "any",
+  "palettes": [
+    "meadow",
+    "candy",
+    "crystal",
+    "storm"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    16,
+    26,
+    16
+  ],
+  "footprintStuds": [
+    8.0,
+    13.0,
+    8.0
+  ],
+  "meshSizeStuds": [
+    7.0,
+    7.0,
+    6.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -3.5,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 856,
+  "budget": 2000,
+  "overBudget": false,
+  "voxelCount": 960,
+  "atlas": {
+    "width": 256,
+    "height": 128,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "D_Cairn_C",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 850,
+      "size": [
+        7.0,
+        7.0,
+        6.0
+      ],
+      "centre": [
+        0.0,
+        3.5,
+        0.0
+      ],
+      "transparency": 0.0,
+      "colour": null
+    },
+    {
+      "name": "D_Cairn_C_Glow",
+      "material": "Neon",
+      "textured": false,
+      "tris": 6,
+      "size": [
+        1.5,
+        1.5,
+        0.5
+      ],
+      "centre": [
+        -0.25,
+        3.25,
+        -1.75
+      ],
+      "transparency": 0.0,
+      "colour": {
+        "meadow": "#FFE9A0",
+        "candy": "#8FF0D0",
+        "crystal": "#9AD8FF",
+        "storm": "#3FE0D0"
+      }
+    }
+  ],
+  "geometryHash": "cc7f6ea6e8ae6f1d",
+  "textureHash": {
+    "meadow": "d07a6c316e716f0e",
+    "candy": "1a1d11aff8eb914c",
+    "crystal": "1dfb2cbc7f1e2e18",
+    "storm": "a22248a9917e8e1b"
+  },
+  "files": {
+    "glb": "assets/kit/meshes/D_Cairn_C.glb",
+    "texture:meadow": "assets/kit/textures/D_Cairn_C__meadow.png",
+    "preview:meadow": "assets/kit/previews/D_Cairn_C__meadow.png",
+    "texture:candy": "assets/kit/textures/D_Cairn_C__candy.png",
+    "preview:candy": "assets/kit/previews/D_Cairn_C__candy.png",
+    "texture:crystal": "assets/kit/textures/D_Cairn_C__crystal.png",
+    "preview:crystal": "assets/kit/previews/D_Cairn_C__crystal.png",
+    "texture:storm": "assets/kit/textures/D_Cairn_C__storm.png",
+    "preview:storm": "assets/kit/previews/D_Cairn_C__storm.png"
+  },
+  "timings": {
+    "build": 0.001,
+    "mesh": 0.006,
+    "bake": 0.271,
+    "render": 1.731
+  },
+  "roblox": {
+    "model": null,
+    "textures": {}
+  }
+}

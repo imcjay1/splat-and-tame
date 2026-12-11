@@ -1,0 +1,121 @@
+{
+  "name": "D_BirdBath_B",
+  "def": "tools/voxel/defs/D_BirdBath.py",
+  "variant": "B",
+  "category": "prop",
+  "tags": [
+    "decor",
+    "water",
+    "solid"
+  ],
+  "island": "any",
+  "palettes": [
+    "meadow",
+    "candy",
+    "crystal",
+    "storm"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    16,
+    24,
+    16
+  ],
+  "footprintStuds": [
+    8.0,
+    12.0,
+    8.0
+  ],
+  "meshSizeStuds": [
+    7.0,
+    7.5,
+    7.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -3.75,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 506,
+  "budget": 2000,
+  "overBudget": false,
+  "voxelCount": 908,
+  "atlas": {
+    "width": 256,
+    "height": 256,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "D_BirdBath_B",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 474,
+      "size": [
+        7.0,
+        7.5,
+        7.0
+      ],
+      "centre": [
+        0.0,
+        3.75,
+        0.0
+      ],
+      "transparency": 0.0,
+      "colour": null
+    },
+    {
+      "name": "D_BirdBath_B_Water",
+      "material": "Glass",
+      "textured": false,
+      "tris": 32,
+      "size": [
+        5.0,
+        0.0,
+        5.0
+      ],
+      "centre": [
+        0.0,
+        7.0,
+        0.0
+      ],
+      "transparency": 0.35,
+      "colour": {
+        "meadow": "#6EC8F0",
+        "candy": "#6EC8F0",
+        "crystal": "#6EC8F0",
+        "storm": "#6EC8F0"
+      }
+    }
+  ],
+  "geometryHash": "4c731b034cd79e66",
+  "textureHash": {
+    "meadow": "677ce581f8abd35d",
+    "candy": "39b7ea698f8438a6",
+    "crystal": "8656cece21d6bc5c",
+    "storm": "7932b9bef0e727d9"
+  },
+  "files": {
+    "glb": "assets/kit/meshes/D_BirdBath_B.glb",
+    "texture:meadow": "assets/kit/textures/D_BirdBath_B__meadow.png",
+    "preview:meadow": "assets/kit/previews/D_BirdBath_B__meadow.png",
+    "texture:candy": "assets/kit/textures/D_BirdBath_B__candy.png",
+    "preview:candy": "assets/kit/previews/D_BirdBath_B__candy.png",
+    "texture:crystal": "assets/kit/textures/D_BirdBath_B__crystal.png",
+    "preview:crystal": "assets/kit/previews/D_BirdBath_B__crystal.png",
+    "texture:storm": "assets/kit/textures/D_BirdBath_B__storm.png",
+    "preview:storm": "assets/kit/previews/D_BirdBath_B__storm.png"
+  },
+  "timings": {
+    "build": 0.046,
+    "mesh": 0.011,
+    "bake": 0.275,
+    "render": 1.595
+  },
+  "roblox": {
+    "model": null,
+    "textures": {}
+  }
+}

@@ -1,0 +1,99 @@
+{
+  "name": "D_PaintWagon_B",
+  "def": "tools/voxel/defs/D_PaintWagon.py",
+  "variant": "B",
+  "category": "prop",
+  "tags": [
+    "decor",
+    "wagon",
+    "paint",
+    "solid"
+  ],
+  "island": "any",
+  "palettes": [
+    "meadow",
+    "candy",
+    "crystal",
+    "storm"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    22,
+    20,
+    32
+  ],
+  "footprintStuds": [
+    11.0,
+    10.0,
+    16.0
+  ],
+  "meshSizeStuds": [
+    10.5,
+    8.0,
+    13.5
+  ],
+  "pivotOffset": [
+    -0.25,
+    -4.0,
+    0.75
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 322,
+  "budget": 2000,
+  "overBudget": false,
+  "voxelCount": 2633,
+  "atlas": {
+    "width": 256,
+    "height": 256,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "D_PaintWagon_B",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 322,
+      "size": [
+        10.5,
+        8.0,
+        13.5
+      ],
+      "centre": [
+        0.25,
+        4.0,
+        -0.75
+      ],
+      "transparency": 0.0,
+      "colour": null
+    }
+  ],
+  "geometryHash": "1179d57078de26c5",
+  "textureHash": {
+    "meadow": "be12a75bcfca648d",
+    "candy": "1055ae0e5479ff88",
+    "crystal": "e1fcc40d2d2e0505",
+    "storm": "359b297c3ce5898e"
+  },
+  "files": {
+    "glb": "assets/kit/meshes/D_PaintWagon_B.glb",
+    "texture:meadow": "assets/kit/textures/D_PaintWagon_B__meadow.png",
+    "preview:meadow": "assets/kit/previews/D_PaintWagon_B__meadow.png",
+    "texture:candy": "assets/kit/textures/D_PaintWagon_B__candy.png",
+    "preview:candy": "assets/kit/previews/D_PaintWagon_B__candy.png",
+    "texture:crystal": "assets/kit/textures/D_PaintWagon_B__crystal.png",
+    "preview:crystal": "assets/kit/previews/D_PaintWagon_B__crystal.png",
+    "texture:storm": "assets/kit/textures/D_PaintWagon_B__storm.png",
+    "preview:storm": "assets/kit/previews/D_PaintWagon_B__storm.png"
+  },
+  "timings": {
+    "build": 0.003,
+    "mesh": 0.01,
+    "bake": 0.182,
+    "render": 0.974
+  },
+  "roblox": {
+    "model": null,
+    "textures": {}
+  }
+}

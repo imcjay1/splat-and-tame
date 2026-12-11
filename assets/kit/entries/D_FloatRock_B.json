@@ -1,0 +1,98 @@
+{
+  "name": "D_FloatRock_B",
+  "def": "tools/voxel/defs/D_FloatRock.py",
+  "variant": "B",
+  "category": "rock",
+  "tags": [
+    "decor",
+    "sky",
+    "islet"
+  ],
+  "island": "any",
+  "palettes": [
+    "meadow",
+    "candy",
+    "crystal",
+    "storm"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    24,
+    38,
+    24
+  ],
+  "footprintStuds": [
+    12.0,
+    19.0,
+    12.0
+  ],
+  "meshSizeStuds": [
+    10.5,
+    18.0,
+    10.0
+  ],
+  "pivotOffset": [
+    0.25,
+    -9.0,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 1710,
+  "budget": 2500,
+  "overBudget": false,
+  "voxelCount": 3927,
+  "atlas": {
+    "width": 512,
+    "height": 256,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "D_FloatRock_B",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 1710,
+      "size": [
+        10.5,
+        18.0,
+        10.0
+      ],
+      "centre": [
+        -0.25,
+        9.0,
+        0.0
+      ],
+      "transparency": 0.0,
+      "colour": null
+    }
+  ],
+  "geometryHash": "6cdca2332cbf7423",
+  "textureHash": {
+    "meadow": "12dc39e0b46deaaf",
+    "candy": "8789b703bffdd519",
+    "crystal": "66cf6795a63bc894",
+    "storm": "d2040cf393984cad"
+  },
+  "files": {
+    "glb": "assets/kit/meshes/D_FloatRock_B.glb",
+    "texture:meadow": "assets/kit/textures/D_FloatRock_B__meadow.png",
+    "preview:meadow": "assets/kit/previews/D_FloatRock_B__meadow.png",
+    "texture:candy": "assets/kit/textures/D_FloatRock_B__candy.png",
+    "preview:candy": "assets/kit/previews/D_FloatRock_B__candy.png",
+    "texture:crystal": "assets/kit/textures/D_FloatRock_B__crystal.png",
+    "preview:crystal": "assets/kit/previews/D_FloatRock_B__crystal.png",
+    "texture:storm": "assets/kit/textures/D_FloatRock_B__storm.png",
+    "preview:storm": "assets/kit/previews/D_FloatRock_B__storm.png"
+  },
+  "timings": {
+    "build": 0.112,
+    "mesh": 0.012,
+    "bake": 0.955,
+    "render": 2.715
+  },
+  "roblox": {
+    "model": null,
+    "textures": {}
+  }
+}

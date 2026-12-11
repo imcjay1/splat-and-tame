@@ -1,0 +1,121 @@
+{
+  "name": "D_Gnome_A",
+  "def": "tools/voxel/defs/D_Gnome.py",
+  "variant": "A",
+  "category": "prop",
+  "tags": [
+    "decor",
+    "gnome",
+    "solid"
+  ],
+  "island": "any",
+  "palettes": [
+    "meadow",
+    "candy",
+    "crystal",
+    "storm"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    16,
+    28,
+    12
+  ],
+  "footprintStuds": [
+    8.0,
+    14.0,
+    6.0
+  ],
+  "meshSizeStuds": [
+    5.0,
+    11.5,
+    5.0
+  ],
+  "pivotOffset": [
+    -0.5,
+    -5.75,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 406,
+  "budget": 2000,
+  "overBudget": false,
+  "voxelCount": 694,
+  "atlas": {
+    "width": 256,
+    "height": 128,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "D_Gnome_A",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 398,
+      "size": [
+        5.0,
+        11.5,
+        5.0
+      ],
+      "centre": [
+        0.5,
+        5.75,
+        0.0
+      ],
+      "transparency": 0.0,
+      "colour": null
+    },
+    {
+      "name": "D_Gnome_A_Glow",
+      "material": "Neon",
+      "textured": false,
+      "tris": 8,
+      "size": [
+        1.5,
+        1.0,
+        1.5
+      ],
+      "centre": [
+        2.25,
+        2.0,
+        -1.75
+      ],
+      "transparency": 0.0,
+      "colour": {
+        "meadow": "#FFE9A0",
+        "candy": "#8FF0D0",
+        "crystal": "#9AD8FF",
+        "storm": "#3FE0D0"
+      }
+    }
+  ],
+  "geometryHash": "9b02195188de641e",
+  "textureHash": {
+    "meadow": "cdd6be4835554550",
+    "candy": "58c0cbde35089141",
+    "crystal": "a6aa4698d3625788",
+    "storm": "30e1d76f46d68bad"
+  },
+  "files": {
+    "glb": "assets/kit/meshes/D_Gnome_A.glb",
+    "texture:meadow": "assets/kit/textures/D_Gnome_A__meadow.png",
+    "preview:meadow": "assets/kit/previews/D_Gnome_A__meadow.png",
+    "texture:candy": "assets/kit/textures/D_Gnome_A__candy.png",
+    "preview:candy": "assets/kit/previews/D_Gnome_A__candy.png",
+    "texture:crystal": "assets/kit/textures/D_Gnome_A__crystal.png",
+    "preview:crystal": "assets/kit/previews/D_Gnome_A__crystal.png",
+    "texture:storm": "assets/kit/textures/D_Gnome_A__storm.png",
+    "preview:storm": "assets/kit/previews/D_Gnome_A__storm.png"
+  },
+  "timings": {
+    "build": 0.002,
+    "mesh": 0.006,
+    "bake": 0.094,
+    "render": 0.588
+  },
+  "roblox": {
+    "model": null,
+    "textures": {}
+  }
+}

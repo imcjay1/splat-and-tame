@@ -1,0 +1,121 @@
+{
+  "name": "D_FloatRock_C",
+  "def": "tools/voxel/defs/D_FloatRock.py",
+  "variant": "C",
+  "category": "rock",
+  "tags": [
+    "decor",
+    "sky",
+    "islet"
+  ],
+  "island": "any",
+  "palettes": [
+    "meadow",
+    "candy",
+    "crystal",
+    "storm"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    24,
+    38,
+    24
+  ],
+  "footprintStuds": [
+    12.0,
+    19.0,
+    12.0
+  ],
+  "meshSizeStuds": [
+    10.5,
+    16.0,
+    10.5
+  ],
+  "pivotOffset": [
+    0.25,
+    -8.0,
+    -0.25
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 1368,
+  "budget": 2500,
+  "overBudget": false,
+  "voxelCount": 3580,
+  "atlas": {
+    "width": 256,
+    "height": 256,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "D_FloatRock_C",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 1366,
+      "size": [
+        10.5,
+        16.0,
+        10.5
+      ],
+      "centre": [
+        -0.25,
+        8.0,
+        0.25
+      ],
+      "transparency": 0.0,
+      "colour": null
+    },
+    {
+      "name": "D_FloatRock_C_Glow",
+      "material": "Neon",
+      "textured": false,
+      "tris": 2,
+      "size": [
+        0.5,
+        0.0,
+        0.5
+      ],
+      "centre": [
+        -1.25,
+        14.0,
+        0.75
+      ],
+      "transparency": 0.0,
+      "colour": {
+        "meadow": "#FFE9A0",
+        "candy": "#8FF0D0",
+        "crystal": "#9AD8FF",
+        "storm": "#3FE0D0"
+      }
+    }
+  ],
+  "geometryHash": "a7241e0201e631f5",
+  "textureHash": {
+    "meadow": "8f9cb5f96bd0e7e8",
+    "candy": "0a73dccc4459be15",
+    "crystal": "ae5be68589c433a9",
+    "storm": "f29af99f99031335"
+  },
+  "files": {
+    "glb": "assets/kit/meshes/D_FloatRock_C.glb",
+    "texture:meadow": "assets/kit/textures/D_FloatRock_C__meadow.png",
+    "preview:meadow": "assets/kit/previews/D_FloatRock_C__meadow.png",
+    "texture:candy": "assets/kit/textures/D_FloatRock_C__candy.png",
+    "preview:candy": "assets/kit/previews/D_FloatRock_C__candy.png",
+    "texture:crystal": "assets/kit/textures/D_FloatRock_C__crystal.png",
+    "preview:crystal": "assets/kit/previews/D_FloatRock_C__crystal.png",
+    "texture:storm": "assets/kit/textures/D_FloatRock_C__storm.png",
+    "preview:storm": "assets/kit/previews/D_FloatRock_C__storm.png"
+  },
+  "timings": {
+    "build": 0.013,
+    "mesh": 0.02,
+    "bake": 0.663,
+    "render": 1.616
+  },
+  "roblox": {
+    "model": null,
+    "textures": {}
+  }
+}

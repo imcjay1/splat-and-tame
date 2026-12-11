@@ -1,0 +1,97 @@
+{
+  "name": "D_BirdBox_B",
+  "def": "tools/voxel/defs/D_BirdBox.py",
+  "variant": "B",
+  "category": "prop",
+  "tags": [
+    "decor",
+    "birds"
+  ],
+  "island": "any",
+  "palettes": [
+    "meadow",
+    "candy",
+    "crystal",
+    "storm"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    16,
+    28,
+    12
+  ],
+  "footprintStuds": [
+    8.0,
+    14.0,
+    6.0
+  ],
+  "meshSizeStuds": [
+    7.5,
+    12.0,
+    5.0
+  ],
+  "pivotOffset": [
+    -0.25,
+    -6.0,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 124,
+  "budget": 2000,
+  "overBudget": false,
+  "voxelCount": 894,
+  "atlas": {
+    "width": 256,
+    "height": 256,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "D_BirdBox_B",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 124,
+      "size": [
+        7.5,
+        12.0,
+        5.0
+      ],
+      "centre": [
+        0.25,
+        6.0,
+        0.0
+      ],
+      "transparency": 0.0,
+      "colour": null
+    }
+  ],
+  "geometryHash": "2f058bea5656edc9",
+  "textureHash": {
+    "meadow": "8686c5a14a4edfc3",
+    "candy": "9cd0c9267b8478af",
+    "crystal": "dd91b484bad48afc",
+    "storm": "039b7c317ff1e87d"
+  },
+  "files": {
+    "glb": "assets/kit/meshes/D_BirdBox_B.glb",
+    "texture:meadow": "assets/kit/textures/D_BirdBox_B__meadow.png",
+    "preview:meadow": "assets/kit/previews/D_BirdBox_B__meadow.png",
+    "texture:candy": "assets/kit/textures/D_BirdBox_B__candy.png",
+    "preview:candy": "assets/kit/previews/D_BirdBox_B__candy.png",
+    "texture:crystal": "assets/kit/textures/D_BirdBox_B__crystal.png",
+    "preview:crystal": "assets/kit/previews/D_BirdBox_B__crystal.png",
+    "texture:storm": "assets/kit/textures/D_BirdBox_B__storm.png",
+    "preview:storm": "assets/kit/previews/D_BirdBox_B__storm.png"
+  },
+  "timings": {
+    "build": 0.001,
+    "mesh": 0.001,
+    "bake": 0.068,
+    "render": 0.799
+  },
+  "roblox": {
+    "model": null,
+    "textures": {}
+  }
+}

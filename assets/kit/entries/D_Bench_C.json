@@ -1,0 +1,99 @@
+{
+  "name": "D_Bench_C",
+  "def": "tools/voxel/defs/D_Bench.py",
+  "variant": "C",
+  "category": "prop",
+  "tags": [
+    "decor",
+    "bench",
+    "seat",
+    "solid"
+  ],
+  "island": "any",
+  "palettes": [
+    "meadow",
+    "candy",
+    "crystal",
+    "storm"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    20,
+    16,
+    8
+  ],
+  "footprintStuds": [
+    10.0,
+    8.0,
+    4.0
+  ],
+  "meshSizeStuds": [
+    9.0,
+    4.0,
+    4.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -2.0,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 76,
+  "budget": 2000,
+  "overBudget": false,
+  "voxelCount": 880,
+  "atlas": {
+    "width": 256,
+    "height": 128,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "D_Bench_C",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 76,
+      "size": [
+        9.0,
+        4.0,
+        4.0
+      ],
+      "centre": [
+        0.0,
+        2.0,
+        0.0
+      ],
+      "transparency": 0.0,
+      "colour": null
+    }
+  ],
+  "geometryHash": "a65632219b03c214",
+  "textureHash": {
+    "meadow": "4f3d377c9a7c2540",
+    "candy": "a0412d396c4270b4",
+    "crystal": "00513f9b035cb48f",
+    "storm": "fe45f5de5ef2760c"
+  },
+  "files": {
+    "glb": "assets/kit/meshes/D_Bench_C.glb",
+    "texture:meadow": "assets/kit/textures/D_Bench_C__meadow.png",
+    "preview:meadow": "assets/kit/previews/D_Bench_C__meadow.png",
+    "texture:candy": "assets/kit/textures/D_Bench_C__candy.png",
+    "preview:candy": "assets/kit/previews/D_Bench_C__candy.png",
+    "texture:crystal": "assets/kit/textures/D_Bench_C__crystal.png",
+    "preview:crystal": "assets/kit/previews/D_Bench_C__crystal.png",
+    "texture:storm": "assets/kit/textures/D_Bench_C__storm.png",
+    "preview:storm": "assets/kit/previews/D_Bench_C__storm.png"
+  },
+  "timings": {
+    "build": 0.001,
+    "mesh": 0.001,
+    "bake": 0.057,
+    "render": 1.286
+  },
+  "roblox": {
+    "model": null,
+    "textures": {}
+  }
+}
