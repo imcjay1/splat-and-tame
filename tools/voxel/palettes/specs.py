@@ -27,6 +27,12 @@ PRESETS = {
 COMMON = dict(metal="#7E8796", gold="#FFC93C", snow="#F4F8FF", window="#3A4A6B", ink="#2A2340", trim="#FFF1D6",
               ice="#BFE6FF", glass="#8FD8F2", cloud="#F4F8FF", cloud_grey="#B8C2D0", cloud_dark="#7A86A0", scorch="#4A3F3A")
 
+# Sweets roles (candy kit request): chocolate, periwinkle sky, berry red, orange and three jelly tints. Same on every
+# island so the validator's all-roles rule holds; the candy defs are the only ones that paint them.
+COMMON.update(choc="#5C3624", sky="#8FA0F0", berry="#C8284F", orange="#FF9A3C",
+              jelly="#FF6F9C", jelly_lime="#8BE06A", jelly_blue="#62AEF5")
+COMMON_RAMPS = {"choc.light": "#8E5A3C", "sky.shade": "#7684CC", "sky.light": "#C4CFFF"}
+
 ISLAND_DEFAULTS = {
     "meadow": dict(COMMON, wood="#B9824A", bark="#7A5233", roof="#E0764A", cloth="#FFD166", cloth2="#FF9F6B",
                    glow="#FFE9A0", water="#5FBDEB", stone="#C2B8A6", window="#3A4A6B"),
@@ -101,11 +107,11 @@ AREAS = {
        leaf=L(90, 26, 165), ramps={"leaf.shade": "#5FD1AE"}, path="#D8FFF0", roof="#6FD9B8", wood="#E8C59A",
        accent="#FF8FC7", accent2="#FFF1A8", flower_a="#FF8FC7", flower_b="#FFF1A8", leaf_alt="#FF8FC7", b=(5, -0.02),
        light=dict(clock=-0.3, density=-0.02, sat=0.02, sky_top="#9FE3D8", sky_horizon="#E4FFF4")),
-  dict(key="c", name="Cocoa", stages="9-12", grass=L(52.5, 40, 14), soil="#D9A47A", rock="#B07A5A", stone="#D9B393",
+  dict(key="c", name="Cocoa", water="#6B3B26", materials={"water": {"material": "Glass", "transparency": 0.1}}, stages="9-12", grass=L(52.5, 40, 14), soil="#D9A47A", rock="#B07A5A", stone="#D9B393",
        leaf=L(78, 34, 70), ramps={"leaf.light": "#FFF1D6", "leaf.shade": "#D9A76A"}, path="#FFE2B8", wood="#C98A5A", bark="#6E4433",
        roof="#8A5A44", accent="#8FF0D0", accent2="#FFF1A8", flower_a="#FF9FCB", flower_b="#FFF1A8", leaf_alt="#FF9FCB", b=(-5, -0.02),
        light=dict(clock=0.6, density=0.03, sat=0.0, sky_top="#E6A4C2", sky_horizon="#FFDFC4")),
-  dict(key="d", name="Lemon Fizz", stages="13-16", grass=L(56, 52, 128), soil="#F0C27E", rock="#FFE9A0", stone="#FFF0C8",
+  dict(key="d", name="Lemon Fizz", water="#FFF08A", stages="13-16", grass=L(56, 52, 128), soil="#F0C27E", rock="#FFE9A0", stone="#FFF0C8",
        leaf=L(86, 52, 105), ramps={"leaf.shade": "#CFE070"}, path="#FFF2B0", roof="#FFD36E", wood="#EACB78",
        accent="#FF8FC7", accent2="#9AD8FF", flower_a="#FF8FC7", flower_b="#9AD8FF", leaf_alt="#FF8FC7", b=(-5, -0.02),
        light=dict(clock=0.8, density=0.0, sat=0.06, sky_top="#FFE08A", sky_horizon="#FFF6D2")),

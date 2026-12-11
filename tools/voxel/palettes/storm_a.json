@@ -16,10 +16,13 @@
   "accent.shade",
   "accent2.light",
   "accent2.shade",
+  "choc.light",
   "cloth.light",
   "cloth.shade",
   "gold.light",
   "gold.shade",
+  "sky.light",
+  "sky.shade",
   "window.light",
   "window.shade"
  ],
@@ -37,6 +40,14 @@
   "bark.dark": "#312A24",
   "bark.light": "#625449",
   "bark.shade": "#3F362E",
+  "berry": "#C8284F",
+  "berry.dark": "#7C1931",
+  "berry.light": "#D95374",
+  "berry.shade": "#A0203F",
+  "choc": "#5C3624",
+  "choc.dark": "#392116",
+  "choc.light": "#8E5A3C",
+  "choc.shade": "#4A2B1D",
   "cloth": "#FFE14D",
   "cloth.dark": "#9E8B30",
   "cloth.light": "#FFF0A0",
@@ -87,6 +98,18 @@
   "ink.dark": "#1A1628",
   "ink.light": "#352D4F",
   "ink.shade": "#221C33",
+  "jelly": "#FF6F9C",
+  "jelly.dark": "#9E4561",
+  "jelly.light": "#FECCDB",
+  "jelly.shade": "#FF266A",
+  "jelly_blue": "#62AEF5",
+  "jelly_blue.dark": "#3D6C98",
+  "jelly_blue.light": "#B4D8F8",
+  "jelly_blue.shade": "#228DF1",
+  "jelly_lime": "#8BE06A",
+  "jelly_lime.dark": "#568B42",
+  "jelly_lime.light": "#C1EDB0",
+  "jelly_lime.shade": "#60D533",
   "leaf": "#258B76",
   "leaf.dark": "#175649",
   "leaf.light": "#31AB92",
@@ -99,6 +122,10 @@
   "metal.dark": "#454D59",
   "metal.light": "#949DAB",
   "metal.shade": "#596373",
+  "orange": "#FF9A3C",
+  "orange.dark": "#9E5F25",
+  "orange.light": "#FCC38E",
+  "orange.shade": "#FC7900",
   "path": "#8C9AAE",
   "path.dark": "#575F6C",
   "path.light": "#BBC3CE",
@@ -115,6 +142,10 @@
   "scorch.dark": "#201E24",
   "scorch.light": "#413C48",
   "scorch.shade": "#2A262E",
+  "sky": "#8FA0F0",
+  "sky.dark": "#596395",
+  "sky.light": "#C4CFFF",
+  "sky.shade": "#7684CC",
   "snow": "#E8EEF8",
   "snow.dark": "#90949A",
   "snow.light": "#F5F5F5",
@@ -151,6 +182,18 @@
   "water": {
    "material": "Glass",
    "transparency": 0.35
+  },
+  "jelly": {
+   "material": "Glass",
+   "transparency": 0.25
+  },
+  "jelly_lime": {
+   "material": "Glass",
+   "transparency": 0.25
+  },
+  "jelly_blue": {
+   "material": "Glass",
+   "transparency": 0.25
   }
  },
  "lighting": {
