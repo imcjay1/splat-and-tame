@@ -15,7 +15,14 @@ local Stages = require("../src/Shared/Config/Stages") :: { any }
 local Creatures = require("../src/Shared/Config/Creatures") :: { any }
 local Rarities = require("../src/Shared/Config/Rarities") :: { any }
 local Economy = require("../src/Shared/Config/Economy") :: any
-local pending = require("./lib/pending_art") :: { [string]: boolean }
+-- Fixed fixture for the art-filter tests: these species are treated as "model not built yet" here, whatever
+-- tests/lib/pending_art says today (that list empties as art lands, which must not break the filter tests).
+local pending: { [string]: boolean } = {
+	Hopsprout = true, Pebblit = true, Burrowpup = true, Mossloth = true, Bloomtrunk = true,
+	Jellybob = true, Mallowseal = true, Swirlpus = true, Sugarsphinx = true,
+	Glintpip = true, Spiralshell = true, Lanternfin = true, Geodeback = true,
+	Zapwing = true, Rumblecrab = true, Gustfin = true, Thunderback = true,
+}
 
 local function seeded(seed: number): () -> number
 	local s = seed

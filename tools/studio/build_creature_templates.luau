@@ -15,7 +15,11 @@ type Spec = { id: string, animal: string, texture: string?, height: number?, par
 -- Texture ids are IMAGE ids (resolved from the uploaded decals with InsertService:LoadAsset; a decal id
 -- will not work as a TextureID). Uploaded 10 Dec 2026 to Cameron's account (the experience owner).
 local IMAGE_IDS = {
-	PuffBun = 123774415930552, Mudlet = 115274092509501, -- v2 (paler, 11 Dec; v1 was 109597875539534) Emberbrush = 86883402032397, Glimmerhorn = 101086187297274,
+	PuffBun = 123774415930552, Mudlet = 115274092509501, -- Mudlet v2 (paler, 11 Dec; v1 was 109597875539534)
+	Glimmerhorn = 101086187297274,
+	-- v2 recolours, uploaded 11 Dec 2026. v1 ids: Emberbrush 86883402032397 (Tex_Base; meshes carried 90475140364063),
+	-- Voltstripe 73715424051990, Nimbusneck 120595164444579, Thunderpaw 133207027413517.
+	Emberbrush = 75107618343112, Voltstripe = 98955568486133, Nimbusneck = 101818788819904, Thunderpaw = 136549960305275,
 	Sherbet = 71962360206495, Gumdrop = 131897056919569, Sugarflick = 125627143994323, Taffycat = 138069919008308,
 	-- world-spec species, uploaded 11 Dec 2026 (approved turntables); built into CreatureModels and saved (place v65)
 	Hopsprout = 80416567391938, Pebblit = 109546275289445, Burrowpup = 98704816320188, Mossloth = 139590680442194,
