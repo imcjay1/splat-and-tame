@@ -250,17 +250,13 @@
     "texture:meadow_e": "assets/kit/textures/T_Ramp_Stairs_H10_A__meadow_e.png",
     "texture:meadow_eb": "assets/kit/textures/T_Ramp_Stairs_H10_A__meadow_eb.png",
     "texture:storm_e": "assets/kit/textures/T_Ramp_Stairs_H10_A__storm_e.png",
-    "texture:storm_eb": "assets/kit/textures/T_Ramp_Stairs_H10_A__storm_eb.png",
-    "preview:meadow": "assets/kit/previews/T_Ramp_Stairs_H10_A__meadow.png",
-    "preview:candy": "assets/kit/previews/T_Ramp_Stairs_H10_A__candy.png",
-    "preview:crystal": "assets/kit/previews/T_Ramp_Stairs_H10_A__crystal.png",
-    "preview:storm": "assets/kit/previews/T_Ramp_Stairs_H10_A__storm.png"
+    "texture:storm_eb": "assets/kit/textures/T_Ramp_Stairs_H10_A__storm_eb.png"
   },
   "timings": {
-    "build": 0.002,
-    "mesh": 0.007,
-    "bake": 0.123,
-    "render": 1.204
+    "build": 0.007,
+    "mesh": 0.023,
+    "bake": 0.475,
+    "render": 0.0
   },
   "roblox": {
     "model": null,

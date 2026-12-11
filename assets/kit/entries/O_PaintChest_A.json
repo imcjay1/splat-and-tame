@@ -285,17 +285,13 @@
     "texture:storm_d": "assets/kit/textures/O_PaintChest_A__storm_d.png",
     "texture:storm_db": "assets/kit/textures/O_PaintChest_A__storm_db.png",
     "texture:storm_e": "assets/kit/textures/O_PaintChest_A__storm_e.png",
-    "texture:storm_eb": "assets/kit/textures/O_PaintChest_A__storm_eb.png",
-    "preview:meadow": "assets/kit/previews/O_PaintChest_A__meadow.png",
-    "preview:candy": "assets/kit/previews/O_PaintChest_A__candy.png",
-    "preview:crystal": "assets/kit/previews/O_PaintChest_A__crystal.png",
-    "preview:storm": "assets/kit/previews/O_PaintChest_A__storm.png"
+    "texture:storm_eb": "assets/kit/textures/O_PaintChest_A__storm_eb.png"
   },
   "timings": {
     "build": 0.002,
-    "mesh": 0.002,
-    "bake": 0.188,
-    "render": 0.655
+    "mesh": 0.011,
+    "bake": 0.707,
+    "render": 0.0
   },
   "roblox": {
     "model": null,

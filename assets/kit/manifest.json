@@ -11781,6 +11781,1016 @@
       "sockets": null,
       "glb": "assets/kit/meshes/C_GingerbreadHouse_C.glb"
     },
+    "C_GroundAccent_Cookie_A": {
+      "category": "tile",
+      "group": "candy",
+      "tier": "S",
+      "tags": [
+        "candy",
+        "ground",
+        "walkable",
+        "tileable"
+      ],
+      "solid": false,
+      "island": "candy",
+      "texture": "unique",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": {
+        "candy_a": null,
+        "candy_ab": null,
+        "candy_b": null,
+        "candy_bb": null,
+        "candy_c": null,
+        "candy_cb": null,
+        "candy_d": null,
+        "candy_db": null,
+        "candy_e": null,
+        "candy_eb": null
+      },
+      "variants": [
+        "candy_a",
+        "candy_ab",
+        "candy_b",
+        "candy_bb",
+        "candy_c",
+        "candy_cb",
+        "candy_d",
+        "candy_db",
+        "candy_e",
+        "candy_eb"
+      ],
+      "voxelSize": 0.5,
+      "voxels": [
+        32,
+        8,
+        32
+      ],
+      "sizeStuds": [
+        16.0,
+        4.0,
+        16.0
+      ],
+      "footprintStuds": [
+        16.0,
+        4.0,
+        16.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -2.0,
+        -0.0
+      ],
+      "groundY": 4.0,
+      "tris": 4,
+      "parts": [
+        {
+          "name": "C_GroundAccent_Cookie_A",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            16.0,
+            4.0,
+            16.0
+          ],
+          "centre": [
+            0.0,
+            2.0,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [
+        {
+          "c": [
+            0.0,
+            2.0,
+            0.0
+          ],
+          "s": [
+            16.0,
+            4.0,
+            16.0
+          ]
+        }
+      ],
+      "sockets": null,
+      "glb": "assets/kit/meshes/C_GroundAccent_Cookie_A.glb"
+    },
+    "C_GroundAccent_Cookie_B": {
+      "category": "tile",
+      "group": "candy",
+      "tier": "S",
+      "tags": [
+        "candy",
+        "ground",
+        "walkable",
+        "tileable"
+      ],
+      "solid": false,
+      "island": "candy",
+      "texture": "unique",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": {
+        "candy_a": null,
+        "candy_ab": null,
+        "candy_b": null,
+        "candy_bb": null,
+        "candy_c": null,
+        "candy_cb": null,
+        "candy_d": null,
+        "candy_db": null,
+        "candy_e": null,
+        "candy_eb": null
+      },
+      "variants": [
+        "candy_a",
+        "candy_ab",
+        "candy_b",
+        "candy_bb",
+        "candy_c",
+        "candy_cb",
+        "candy_d",
+        "candy_db",
+        "candy_e",
+        "candy_eb"
+      ],
+      "voxelSize": 0.5,
+      "voxels": [
+        32,
+        8,
+        32
+      ],
+      "sizeStuds": [
+        16.0,
+        4.0,
+        16.0
+      ],
+      "footprintStuds": [
+        16.0,
+        4.0,
+        16.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -2.0,
+        -0.0
+      ],
+      "groundY": 4.0,
+      "tris": 4,
+      "parts": [
+        {
+          "name": "C_GroundAccent_Cookie_B",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            16.0,
+            4.0,
+            16.0
+          ],
+          "centre": [
+            0.0,
+            2.0,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [
+        {
+          "c": [
+            0.0,
+            2.0,
+            0.0
+          ],
+          "s": [
+            16.0,
+            4.0,
+            16.0
+          ]
+        }
+      ],
+      "sockets": null,
+      "glb": "assets/kit/meshes/C_GroundAccent_Cookie_B.glb"
+    },
+    "C_GroundAccent_Drift_A": {
+      "category": "tile",
+      "group": "candy",
+      "tier": "S",
+      "tags": [
+        "candy",
+        "ground",
+        "walkable",
+        "tileable"
+      ],
+      "solid": false,
+      "island": "candy",
+      "texture": "unique",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": {
+        "candy_a": null,
+        "candy_ab": null,
+        "candy_b": null,
+        "candy_bb": null,
+        "candy_c": null,
+        "candy_cb": null,
+        "candy_d": null,
+        "candy_db": null,
+        "candy_e": null,
+        "candy_eb": null
+      },
+      "variants": [
+        "candy_a",
+        "candy_ab",
+        "candy_b",
+        "candy_bb",
+        "candy_c",
+        "candy_cb",
+        "candy_d",
+        "candy_db",
+        "candy_e",
+        "candy_eb"
+      ],
+      "voxelSize": 0.5,
+      "voxels": [
+        32,
+        8,
+        32
+      ],
+      "sizeStuds": [
+        16.0,
+        4.0,
+        16.0
+      ],
+      "footprintStuds": [
+        16.0,
+        4.0,
+        16.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -2.0,
+        -0.0
+      ],
+      "groundY": 4.0,
+      "tris": 4,
+      "parts": [
+        {
+          "name": "C_GroundAccent_Drift_A",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            16.0,
+            4.0,
+            16.0
+          ],
+          "centre": [
+            0.0,
+            2.0,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [
+        {
+          "c": [
+            0.0,
+            2.0,
+            0.0
+          ],
+          "s": [
+            16.0,
+            4.0,
+            16.0
+          ]
+        }
+      ],
+      "sockets": null,
+      "glb": "assets/kit/meshes/C_GroundAccent_Drift_A.glb"
+    },
+    "C_GroundAccent_Drift_B": {
+      "category": "tile",
+      "group": "candy",
+      "tier": "S",
+      "tags": [
+        "candy",
+        "ground",
+        "walkable",
+        "tileable"
+      ],
+      "solid": false,
+      "island": "candy",
+      "texture": "unique",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": {
+        "candy_a": null,
+        "candy_ab": null,
+        "candy_b": null,
+        "candy_bb": null,
+        "candy_c": null,
+        "candy_cb": null,
+        "candy_d": null,
+        "candy_db": null,
+        "candy_e": null,
+        "candy_eb": null
+      },
+      "variants": [
+        "candy_a",
+        "candy_ab",
+        "candy_b",
+        "candy_bb",
+        "candy_c",
+        "candy_cb",
+        "candy_d",
+        "candy_db",
+        "candy_e",
+        "candy_eb"
+      ],
+      "voxelSize": 0.5,
+      "voxels": [
+        32,
+        8,
+        32
+      ],
+      "sizeStuds": [
+        16.0,
+        4.0,
+        16.0
+      ],
+      "footprintStuds": [
+        16.0,
+        4.0,
+        16.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -2.0,
+        -0.0
+      ],
+      "groundY": 4.0,
+      "tris": 4,
+      "parts": [
+        {
+          "name": "C_GroundAccent_Drift_B",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            16.0,
+            4.0,
+            16.0
+          ],
+          "centre": [
+            0.0,
+            2.0,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [
+        {
+          "c": [
+            0.0,
+            2.0,
+            0.0
+          ],
+          "s": [
+            16.0,
+            4.0,
+            16.0
+          ]
+        }
+      ],
+      "sockets": null,
+      "glb": "assets/kit/meshes/C_GroundAccent_Drift_B.glb"
+    },
+    "C_GroundAccent_Humbug_A": {
+      "category": "tile",
+      "group": "candy",
+      "tier": "S",
+      "tags": [
+        "candy",
+        "ground",
+        "walkable",
+        "tileable"
+      ],
+      "solid": false,
+      "island": "candy",
+      "texture": "unique",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": {
+        "candy_a": null,
+        "candy_ab": null,
+        "candy_b": null,
+        "candy_bb": null,
+        "candy_c": null,
+        "candy_cb": null,
+        "candy_d": null,
+        "candy_db": null,
+        "candy_e": null,
+        "candy_eb": null
+      },
+      "variants": [
+        "candy_a",
+        "candy_ab",
+        "candy_b",
+        "candy_bb",
+        "candy_c",
+        "candy_cb",
+        "candy_d",
+        "candy_db",
+        "candy_e",
+        "candy_eb"
+      ],
+      "voxelSize": 0.5,
+      "voxels": [
+        32,
+        8,
+        32
+      ],
+      "sizeStuds": [
+        16.0,
+        4.0,
+        16.0
+      ],
+      "footprintStuds": [
+        16.0,
+        4.0,
+        16.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -2.0,
+        -0.0
+      ],
+      "groundY": 4.0,
+      "tris": 4,
+      "parts": [
+        {
+          "name": "C_GroundAccent_Humbug_A",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            16.0,
+            4.0,
+            16.0
+          ],
+          "centre": [
+            0.0,
+            2.0,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [
+        {
+          "c": [
+            0.0,
+            2.0,
+            0.0
+          ],
+          "s": [
+            16.0,
+            4.0,
+            16.0
+          ]
+        }
+      ],
+      "sockets": null,
+      "glb": "assets/kit/meshes/C_GroundAccent_Humbug_A.glb"
+    },
+    "C_GroundAccent_Humbug_B": {
+      "category": "tile",
+      "group": "candy",
+      "tier": "S",
+      "tags": [
+        "candy",
+        "ground",
+        "walkable",
+        "tileable"
+      ],
+      "solid": false,
+      "island": "candy",
+      "texture": "unique",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": {
+        "candy_a": null,
+        "candy_ab": null,
+        "candy_b": null,
+        "candy_bb": null,
+        "candy_c": null,
+        "candy_cb": null,
+        "candy_d": null,
+        "candy_db": null,
+        "candy_e": null,
+        "candy_eb": null
+      },
+      "variants": [
+        "candy_a",
+        "candy_ab",
+        "candy_b",
+        "candy_bb",
+        "candy_c",
+        "candy_cb",
+        "candy_d",
+        "candy_db",
+        "candy_e",
+        "candy_eb"
+      ],
+      "voxelSize": 0.5,
+      "voxels": [
+        32,
+        8,
+        32
+      ],
+      "sizeStuds": [
+        16.0,
+        4.0,
+        16.0
+      ],
+      "footprintStuds": [
+        16.0,
+        4.0,
+        16.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -2.0,
+        -0.0
+      ],
+      "groundY": 4.0,
+      "tris": 4,
+      "parts": [
+        {
+          "name": "C_GroundAccent_Humbug_B",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            16.0,
+            4.0,
+            16.0
+          ],
+          "centre": [
+            0.0,
+            2.0,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [
+        {
+          "c": [
+            0.0,
+            2.0,
+            0.0
+          ],
+          "s": [
+            16.0,
+            4.0,
+            16.0
+          ]
+        }
+      ],
+      "sockets": null,
+      "glb": "assets/kit/meshes/C_GroundAccent_Humbug_B.glb"
+    },
+    "C_GroundAccent_Icing_A": {
+      "category": "tile",
+      "group": "candy",
+      "tier": "S",
+      "tags": [
+        "candy",
+        "ground",
+        "walkable",
+        "tileable"
+      ],
+      "solid": false,
+      "island": "candy",
+      "texture": "unique",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": {
+        "candy_a": null,
+        "candy_ab": null,
+        "candy_b": null,
+        "candy_bb": null,
+        "candy_c": null,
+        "candy_cb": null,
+        "candy_d": null,
+        "candy_db": null,
+        "candy_e": null,
+        "candy_eb": null
+      },
+      "variants": [
+        "candy_a",
+        "candy_ab",
+        "candy_b",
+        "candy_bb",
+        "candy_c",
+        "candy_cb",
+        "candy_d",
+        "candy_db",
+        "candy_e",
+        "candy_eb"
+      ],
+      "voxelSize": 0.5,
+      "voxels": [
+        32,
+        8,
+        32
+      ],
+      "sizeStuds": [
+        16.0,
+        4.0,
+        16.0
+      ],
+      "footprintStuds": [
+        16.0,
+        4.0,
+        16.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -2.0,
+        -0.0
+      ],
+      "groundY": 4.0,
+      "tris": 4,
+      "parts": [
+        {
+          "name": "C_GroundAccent_Icing_A",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            16.0,
+            4.0,
+            16.0
+          ],
+          "centre": [
+            0.0,
+            2.0,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [
+        {
+          "c": [
+            0.0,
+            2.0,
+            0.0
+          ],
+          "s": [
+            16.0,
+            4.0,
+            16.0
+          ]
+        }
+      ],
+      "sockets": null,
+      "glb": "assets/kit/meshes/C_GroundAccent_Icing_A.glb"
+    },
+    "C_GroundAccent_Icing_B": {
+      "category": "tile",
+      "group": "candy",
+      "tier": "S",
+      "tags": [
+        "candy",
+        "ground",
+        "walkable",
+        "tileable"
+      ],
+      "solid": false,
+      "island": "candy",
+      "texture": "unique",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": {
+        "candy_a": null,
+        "candy_ab": null,
+        "candy_b": null,
+        "candy_bb": null,
+        "candy_c": null,
+        "candy_cb": null,
+        "candy_d": null,
+        "candy_db": null,
+        "candy_e": null,
+        "candy_eb": null
+      },
+      "variants": [
+        "candy_a",
+        "candy_ab",
+        "candy_b",
+        "candy_bb",
+        "candy_c",
+        "candy_cb",
+        "candy_d",
+        "candy_db",
+        "candy_e",
+        "candy_eb"
+      ],
+      "voxelSize": 0.5,
+      "voxels": [
+        32,
+        8,
+        32
+      ],
+      "sizeStuds": [
+        16.0,
+        4.0,
+        16.0
+      ],
+      "footprintStuds": [
+        16.0,
+        4.0,
+        16.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -2.0,
+        -0.0
+      ],
+      "groundY": 4.0,
+      "tris": 4,
+      "parts": [
+        {
+          "name": "C_GroundAccent_Icing_B",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            16.0,
+            4.0,
+            16.0
+          ],
+          "centre": [
+            0.0,
+            2.0,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [
+        {
+          "c": [
+            0.0,
+            2.0,
+            0.0
+          ],
+          "s": [
+            16.0,
+            4.0,
+            16.0
+          ]
+        }
+      ],
+      "sockets": null,
+      "glb": "assets/kit/meshes/C_GroundAccent_Icing_B.glb"
+    },
+    "C_GroundAccent_Picnic_A": {
+      "category": "tile",
+      "group": "candy",
+      "tier": "S",
+      "tags": [
+        "candy",
+        "ground",
+        "walkable",
+        "tileable"
+      ],
+      "solid": false,
+      "island": "candy",
+      "texture": "unique",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": {
+        "candy_a": null,
+        "candy_ab": null,
+        "candy_b": null,
+        "candy_bb": null,
+        "candy_c": null,
+        "candy_cb": null,
+        "candy_d": null,
+        "candy_db": null,
+        "candy_e": null,
+        "candy_eb": null
+      },
+      "variants": [
+        "candy_a",
+        "candy_ab",
+        "candy_b",
+        "candy_bb",
+        "candy_c",
+        "candy_cb",
+        "candy_d",
+        "candy_db",
+        "candy_e",
+        "candy_eb"
+      ],
+      "voxelSize": 0.5,
+      "voxels": [
+        32,
+        8,
+        32
+      ],
+      "sizeStuds": [
+        16.0,
+        4.0,
+        16.0
+      ],
+      "footprintStuds": [
+        16.0,
+        4.0,
+        16.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -2.0,
+        -0.0
+      ],
+      "groundY": 4.0,
+      "tris": 4,
+      "parts": [
+        {
+          "name": "C_GroundAccent_Picnic_A",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            16.0,
+            4.0,
+            16.0
+          ],
+          "centre": [
+            0.0,
+            2.0,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [
+        {
+          "c": [
+            0.0,
+            2.0,
+            0.0
+          ],
+          "s": [
+            16.0,
+            4.0,
+            16.0
+          ]
+        }
+      ],
+      "sockets": null,
+      "glb": "assets/kit/meshes/C_GroundAccent_Picnic_A.glb"
+    },
+    "C_GroundAccent_Picnic_B": {
+      "category": "tile",
+      "group": "candy",
+      "tier": "S",
+      "tags": [
+        "candy",
+        "ground",
+        "walkable",
+        "tileable"
+      ],
+      "solid": false,
+      "island": "candy",
+      "texture": "unique",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": {
+        "candy_a": null,
+        "candy_ab": null,
+        "candy_b": null,
+        "candy_bb": null,
+        "candy_c": null,
+        "candy_cb": null,
+        "candy_d": null,
+        "candy_db": null,
+        "candy_e": null,
+        "candy_eb": null
+      },
+      "variants": [
+        "candy_a",
+        "candy_ab",
+        "candy_b",
+        "candy_bb",
+        "candy_c",
+        "candy_cb",
+        "candy_d",
+        "candy_db",
+        "candy_e",
+        "candy_eb"
+      ],
+      "voxelSize": 0.5,
+      "voxels": [
+        32,
+        8,
+        32
+      ],
+      "sizeStuds": [
+        16.0,
+        4.0,
+        16.0
+      ],
+      "footprintStuds": [
+        16.0,
+        4.0,
+        16.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -2.0,
+        -0.0
+      ],
+      "groundY": 4.0,
+      "tris": 4,
+      "parts": [
+        {
+          "name": "C_GroundAccent_Picnic_B",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            16.0,
+            4.0,
+            16.0
+          ],
+          "centre": [
+            0.0,
+            2.0,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [
+        {
+          "c": [
+            0.0,
+            2.0,
+            0.0
+          ],
+          "s": [
+            16.0,
+            4.0,
+            16.0
+          ]
+        }
+      ],
+      "sockets": null,
+      "glb": "assets/kit/meshes/C_GroundAccent_Picnic_B.glb"
+    },
     "C_Ground_Cookie_16_A": {
       "category": "tile",
       "group": "candy",
@@ -31945,7 +32955,6 @@
         "crystal_a",
         "storm_a",
         "hub",
-        "candy_b",
         "candy_eb",
         "meadow_d",
         "meadow_eb"
@@ -91204,7 +92213,6 @@
         "candy": null,
         "crystal": null,
         "storm": null,
-        "candy_a": null,
         "candy_eb": null,
         "crystal_a": null,
         "crystal_eb": null,
@@ -91217,7 +92225,6 @@
         "candy",
         "crystal",
         "storm",
-        "candy_a",
         "candy_eb",
         "crystal_a",
         "crystal_eb",
@@ -91279,7 +92286,6 @@
             "candy": "#8FF0D0",
             "crystal": "#9AD8FF",
             "storm": "#3FE0D0",
-            "candy_a": "#8FF0D0",
             "candy_eb": "#C4FFEC",
             "crystal_a": "#9AD8FF",
             "crystal_eb": "#C9E8FF",
@@ -136215,8 +137221,7 @@
         "storm": null,
         "candy_a": null,
         "candy_c": null,
-        "candy_cb": null,
-        "candy_db": null
+        "candy_cb": null
       },
       "variants": [
         "meadow",
@@ -136225,8 +137230,7 @@
         "storm",
         "candy_a",
         "candy_c",
-        "candy_cb",
-        "candy_db"
+        "candy_cb"
       ],
       "voxelSize": 1.0,
       "voxels": [
@@ -136444,8 +137448,8 @@
         "candy_a": null,
         "candy_ab": null,
         "candy_bb": null,
-        "candy_cb": null,
-        "candy_eb": null
+        "candy_c": null,
+        "candy_cb": null
       },
       "variants": [
         "meadow",
@@ -136455,8 +137459,8 @@
         "candy_a",
         "candy_ab",
         "candy_bb",
-        "candy_cb",
-        "candy_eb"
+        "candy_c",
+        "candy_cb"
       ],
       "voxelSize": 1.0,
       "voxels": [
@@ -136663,7 +137667,7 @@
         "candy_ab": null,
         "candy_b": null,
         "candy_bb": null,
-        "candy_eb": null
+        "candy_cb": null
       },
       "variants": [
         "meadow",
@@ -136674,7 +137678,7 @@
         "candy_ab",
         "candy_b",
         "candy_bb",
-        "candy_eb"
+        "candy_cb"
       ],
       "voxelSize": 1.0,
       "voxels": [
@@ -136807,8 +137811,7 @@
         "storm": null,
         "candy_a": null,
         "candy_b": null,
-        "candy_c": null,
-        "candy_db": null
+        "candy_cb": null
       },
       "variants": [
         "meadow",
@@ -136817,8 +137820,7 @@
         "storm",
         "candy_a",
         "candy_b",
-        "candy_c",
-        "candy_db"
+        "candy_cb"
       ],
       "voxelSize": 1.0,
       "voxels": [
@@ -137209,18 +138211,14 @@
         "candy": null,
         "crystal": null,
         "storm": null,
-        "candy_a": null,
-        "candy_bb": null,
-        "candy_cb": null
+        "candy_bb": null
       },
       "variants": [
         "meadow",
         "candy",
         "crystal",
         "storm",
-        "candy_a",
-        "candy_bb",
-        "candy_cb"
+        "candy_bb"
       ],
       "voxelSize": 1.0,
       "voxels": [
@@ -137340,9 +138338,7 @@
         "crystal": null,
         "storm": null,
         "candy_a": null,
-        "candy_bb": null,
-        "candy_c": null,
-        "candy_cb": null
+        "candy_bb": null
       },
       "variants": [
         "meadow",
@@ -137350,9 +138346,7 @@
         "crystal",
         "storm",
         "candy_a",
-        "candy_bb",
-        "candy_c",
-        "candy_cb"
+        "candy_bb"
       ],
       "voxelSize": 1.0,
       "voxels": [
@@ -137496,7 +138490,6 @@
         "crystal": null,
         "storm": null,
         "candy_a": null,
-        "candy_c": null,
         "candy_cb": null,
         "candy_d": null
       },
@@ -137506,7 +138499,6 @@
         "crystal",
         "storm",
         "candy_a",
-        "candy_c",
         "candy_cb",
         "candy_d"
       ],
@@ -137699,11 +138691,9 @@
         "candy": null,
         "crystal": null,
         "storm": null,
-        "candy_a": null,
         "candy_ab": null,
         "candy_b": null,
         "candy_bb": null,
-        "candy_c": null,
         "candy_db": null,
         "candy_e": null,
         "candy_eb": null,
@@ -137719,11 +138709,9 @@
         "candy",
         "crystal",
         "storm",
-        "candy_a",
         "candy_ab",
         "candy_b",
         "candy_bb",
-        "candy_c",
         "candy_db",
         "candy_e",
         "candy_eb",
@@ -137887,11 +138875,9 @@
         "candy": null,
         "crystal": null,
         "storm": null,
-        "candy_a": null,
         "candy_ab": null,
         "candy_b": null,
         "candy_bb": null,
-        "candy_c": null,
         "candy_db": null,
         "candy_e": null,
         "candy_eb": null,
@@ -137907,11 +138893,9 @@
         "candy",
         "crystal",
         "storm",
-        "candy_a",
         "candy_ab",
         "candy_b",
         "candy_bb",
-        "candy_c",
         "candy_db",
         "candy_e",
         "candy_eb",
@@ -138644,6 +139628,10 @@
         "crystal": null,
         "storm": null,
         "candy_a": null,
+        "candy_c": null,
+        "candy_cb": null,
+        "candy_db": null,
+        "candy_eb": null,
         "crystal_a": null,
         "crystal_b": null,
         "crystal_bb": null,
@@ -138665,6 +139653,10 @@
         "crystal",
         "storm",
         "candy_a",
+        "candy_c",
+        "candy_cb",
+        "candy_db",
+        "candy_eb",
         "crystal_a",
         "crystal_b",
         "crystal_bb",
@@ -138882,6 +139874,10 @@
         "crystal": null,
         "storm": null,
         "candy_a": null,
+        "candy_c": null,
+        "candy_cb": null,
+        "candy_db": null,
+        "candy_eb": null,
         "crystal_a": null,
         "crystal_b": null,
         "crystal_bb": null,
@@ -138902,6 +139898,10 @@
         "crystal",
         "storm",
         "candy_a",
+        "candy_c",
+        "candy_cb",
+        "candy_db",
+        "candy_eb",
         "crystal_a",
         "crystal_b",
         "crystal_bb",
@@ -140194,13 +141194,10 @@
         "candy_b": null,
         "candy_c": null,
         "candy_d": null,
-        "candy_eb": null,
         "crystal_a": null,
         "crystal_b": null,
         "crystal_c": null,
         "crystal_d": null,
-        "crystal_db": null,
-        "crystal_e": null,
         "meadow_a": null,
         "meadow_b": null,
         "meadow_c": null,
@@ -140217,13 +141214,10 @@
         "candy_b",
         "candy_c",
         "candy_d",
-        "candy_eb",
         "crystal_a",
         "crystal_b",
         "crystal_c",
         "crystal_d",
-        "crystal_db",
-        "crystal_e",
         "meadow_a",
         "meadow_b",
         "meadow_c",
@@ -147270,11 +148264,9 @@
         "candy_b": null,
         "candy_bb": null,
         "candy_c": null,
-        "candy_cb": null,
         "candy_d": null,
         "candy_db": null,
         "candy_e": null,
-        "candy_eb": null,
         "crystal_a": null,
         "crystal_ab": null,
         "crystal_b": null,
@@ -147313,11 +148305,9 @@
         "candy_b",
         "candy_bb",
         "candy_c",
-        "candy_cb",
         "candy_d",
         "candy_db",
         "candy_e",
-        "candy_eb",
         "crystal_a",
         "crystal_ab",
         "crystal_b",
@@ -152955,7 +153945,6 @@
         "candy_cb": null,
         "candy_d": null,
         "candy_db": null,
-        "candy_eb": null,
         "crystal_a": null,
         "crystal_ab": null,
         "crystal_b": null,
@@ -152999,7 +153988,6 @@
         "candy_cb",
         "candy_d",
         "candy_db",
-        "candy_eb",
         "crystal_a",
         "crystal_ab",
         "crystal_b",
@@ -153120,7 +154108,6 @@
         "candy_cb": null,
         "candy_d": null,
         "candy_db": null,
-        "candy_eb": null,
         "crystal_a": null,
         "crystal_ab": null,
         "crystal_b": null,
@@ -153154,7 +154141,6 @@
         "candy_cb",
         "candy_d",
         "candy_db",
-        "candy_eb",
         "crystal_a",
         "crystal_ab",
         "crystal_b",

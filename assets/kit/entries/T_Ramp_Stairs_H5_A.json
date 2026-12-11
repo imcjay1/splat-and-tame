@@ -190,8 +190,8 @@
     "candy": "b27d6cb585d65f5f",
     "crystal": "1f20067fe4252726",
     "storm": "749d953bc5acb17e",
-    "candy_a": "65d2a197d79558f4",
-    "candy_ab": "db66e41c0a784c3d",
+    "candy_a": "5b38da7222074c48",
+    "candy_ab": "6a107385d2a4d64a",
     "candy_b": "0168bb76f6a48f9e",
     "candy_bb": "7314749766893405",
     "candy_c": "962a485c9cbe4223",
@@ -262,17 +262,13 @@
     "texture:storm_c": "assets/kit/textures/T_Ramp_Stairs_H5_A__storm_c.png",
     "texture:storm_cb": "assets/kit/textures/T_Ramp_Stairs_H5_A__storm_cb.png",
     "texture:storm_d": "assets/kit/textures/T_Ramp_Stairs_H5_A__storm_d.png",
-    "texture:storm_db": "assets/kit/textures/T_Ramp_Stairs_H5_A__storm_db.png",
-    "preview:meadow": "assets/kit/previews/T_Ramp_Stairs_H5_A__meadow.png",
-    "preview:candy": "assets/kit/previews/T_Ramp_Stairs_H5_A__candy.png",
-    "preview:crystal": "assets/kit/previews/T_Ramp_Stairs_H5_A__crystal.png",
-    "preview:storm": "assets/kit/previews/T_Ramp_Stairs_H5_A__storm.png"
+    "texture:storm_db": "assets/kit/textures/T_Ramp_Stairs_H5_A__storm_db.png"
   },
   "timings": {
-    "build": 0.002,
-    "mesh": 0.002,
-    "bake": 0.171,
-    "render": 1.035
+    "build": 0.001,
+    "mesh": 0.011,
+    "bake": 0.639,
+    "render": 0.0
   },
   "roblox": {
     "model": null,

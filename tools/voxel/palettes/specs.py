@@ -99,7 +99,7 @@ AREAS = {
  # Sugar Shelf: dark confectionery lawns (creatures are pastels); each area is its own sweet. Lawn hue steps are large on
  # purpose, see docs/palettes.md R8.
  "candy": [
-  dict(key="a", name="Sprinkle Shore", stages="1-4", grass=L(56, 56, 2), soil="#E3B07A", rock="#FFF1A8", stone="#FFF1D6",
+  dict(key="a", name="Sprinkle Shore", stages="1-4", grass=L(56, 56, 2), soil="#E3B07A", rock="#E58AA6", stone="#FFF1D6",
        leaf=L(80, 34, 350), ramps={"leaf.light": "#FFD9E8", "leaf.shade": "#E88DB5"}, path="#FFF1D6", roof="#FF8FC7",
        accent="#8FF0D0", accent2="#9AD8FF", flower_a="#8FF0D0", flower_b="#FFF1A8", b=(-5, 0.02),
        light=dict(clock=0.0, density=0.0, sat=0.0, sky_top="#FFB5D8", sky_horizon="#FFE7F1")),

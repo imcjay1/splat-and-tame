@@ -23,7 +23,6 @@
     "crystal_a",
     "storm_a",
     "hub",
-    "candy_b",
     "candy_eb",
     "meadow_d",
     "meadow_eb"
@@ -153,18 +152,13 @@
   "spec": {},
   "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/D_BirdhousePole_A.glb",
-    "preview:meadow_a": "assets/kit/previews/D_BirdhousePole_A__meadow_a.png",
-    "preview:candy_a": "assets/kit/previews/D_BirdhousePole_A__candy_a.png",
-    "preview:crystal_a": "assets/kit/previews/D_BirdhousePole_A__crystal_a.png",
-    "preview:storm_a": "assets/kit/previews/D_BirdhousePole_A__storm_a.png",
-    "preview:hub": "assets/kit/previews/D_BirdhousePole_A__hub.png"
+    "glb": "assets/kit/meshes/D_BirdhousePole_A.glb"
   },
   "timings": {
-    "build": 0.003,
-    "mesh": 0.002,
-    "bake": 0.07,
-    "render": 0.623
+    "build": 0.001,
+    "mesh": 0.057,
+    "bake": 0.678,
+    "render": 0.0
   },
   "roblox": {
     "model": null,

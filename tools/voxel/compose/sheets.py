@@ -18,7 +18,7 @@ BG = (24, 22, 48)
 
 def stage_line(L) -> str:
     st = piece_stats(L["pieces"])
-    return f"{st['tris'] // 1000}k tris, {st['meshParts']} parts, {st['unique']} meshes, {len(L['collisionSlabs'])} slabs"
+    return f"{st['tris'] // 1000}k tris, {st['meshParts']} parts, {st['unique']} meshes, {len(L.get('collision', L.get('collisionSlabs', [])))} slabs"
 
 
 def stage_pngs(spec: IslandSpec, ids, outdir, info=None):
