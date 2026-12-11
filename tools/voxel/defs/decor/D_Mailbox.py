@@ -18,7 +18,6 @@ def build(g, ctx):
         post(g, cx - 1, cz - 1, 0, 13, 2, "bark")
         g.chamfer_box(cx - 4, 0, cz - 3, cx + 4, 2, cz + 3, "stone", corner=1)
         g.bricks(g.is_("stone"), ("stone", "stone.light", "stone.shade"), 2, 1)
-        g.box(cx - 5, 13, cz - 3, cx + 5, 19, cz + 3, "flower_b") if False else None
         g.chamfer_box(cx - 5, 13, cz - 3, cx + 5, 18, cz + 3, "roof", corner=0)
         g.box(cx - 4, 18, cz - 3, cx + 4, 19, cz + 3, "roof")
         g.box(cx - 2, 19, cz - 3, cx + 2, 20, cz + 3, "roof")
@@ -39,10 +38,8 @@ def build(g, ctx):
         g.paint(g.is_("roof") & (g.Y > 16), "roof.light")
         g.paint(g.is_("roof") & (g.Y < 4), "roof.shade")
         g.box(cx - 3, 12, cz - 5, cx + 3, 13, cz - 4, "ink")      # slot
-        g.box(cx - 4, 11, cz - 5, cx + 4, 12, cz - 4, "gold") if False else None
         g.box(cx - 4, 14, cz - 5, cx + 4, 15, cz - 4, "gold")
         g.box(cx - 4, 7, cz - 5, cx + 4, 8, cz - 4, "gold")
-        g.box(cx - 2, 8, cz - 5, cx + 2, 11, cz - 4, "roof.shade") if False else None
     else:
         post(g, cx - 1, cz - 1, 2, 12, 2, "bark")
         g.chamfer_box(cx - 4, 0, cz - 4, cx + 4, 2, cz + 4, "stone", corner=1)

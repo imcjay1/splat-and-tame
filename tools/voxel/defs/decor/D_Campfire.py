@@ -39,20 +39,17 @@ def build(g, ctx):
         g.box(x, 0, z, x + 3, 3, z + 3, "rock")
         g.box(x + 1, 3, z + 1, x + 2, 4, z + 2, "rock") if k % 3 == 0 else None
     g.fill(((g.X + .5 - cx) ** 2 + (g.Z + .5 - cz) ** 2 <= 30) & (g.Y == 0), "ink")  # ash bed
-    tone(g, g.is_("rock"), "light") if False else None
     g.paint(g.is_("rock") & (g.Y == 2), "rock.light")
     g.paint(g.is_("rock") & (g.Y == 0), "rock.shade")
     # logs crossed
     g.box(cx - 5, 1, cz - 1, cx + 5, 3, cz + 1, "bark")
     g.box(cx - 1, 1, cz - 5, cx + 1, 3, cz + 5, "bark.shade")
-    g.box(cx - 4, 3, cz - 1, cx + 4, 4, cz + 1, "bark") if False else None
     g.paint(g.is_("bark") & (g.Y == 2), "bark.light")
     g.paint(g.is_("bark") & ((g.X == cx - 5) | (g.X == cx + 4)), "wood.light")
     flame(g, cx, cz, 3, 9)
     if v == "B":
         for (z0) in (1, 15):
             d2 = (g.Y + .5 - 3) ** 2 + (g.Z + .5 - (z0 + 2)) ** 2
-            g.fill((d2 <= 9) & (g.X >= 25) & (g.X < 31), "bark") if False else None
         for x0 in (2,):
             pass
         # log seats: one in front (-Z) and one behind, either side of the ring
@@ -60,21 +57,11 @@ def build(g, ctx):
             d2 = (g.Y + .5 - 3) ** 2 + (g.Z + .5 - zc) ** 2
             seat = (d2 <= 7) & (g.X >= 8) & (g.X < 24)
             g.fill(seat & (g.Y < 5), "bark")
-            g.paint(g.is_("bark") & (g.Y == 4) & (g.X >= 8) & (g.X < 24) & (g.Z > 0) & (g.Z < 4) , "bark.light") if False else None
             ends = seat & ((g.X == 8) | (g.X == 23))
             g.paint(ends, "wood.light")
-        g.box(26, 0, 13, 28, 2, 15, "bark") if False else None
         # roasting stick: slanted, with a marshmallow
-        for i in range(9):
-            g.set(cx + 5 + i // 1 - 2, 8 - i // 2 + 0, cz - 6 - i // 3 + 6 - 6 + 6, "bark.light") if False else None
-        for i in range(10):
-            g.set(24 + i // 2 - 2, 4 + i // 2, 14 - i // 2, "bark.light") if False else None
-        for i in range(8):
-            g.set(cx + 4 + i, 3 + i // 2, cz + 1, "bark.light") if False else None
         g.box(25, 0, 4, 28, 3, 7, "rock")  # a spare rock
         g.box(cx + 3, 6, cz - 3, cx + 5, 7, cz - 1, "trim")
-        for i in range(6):
-            g.set(cx + 5 + i, 6 + i // 2 - 0, cz - 2 - i // 3 - 0, "bark.light") if False else None
     elif v == "C":
         # tripod and hanging pot
         for ang in (90, 210, 330):
@@ -88,6 +75,5 @@ def build(g, ctx):
         g.cylinder(cx, cz, 4, 10, 15, "metal")
         g.fill(((g.X + .5 - cx) ** 2 + (g.Z + .5 - cz) ** 2 <= 9) & (g.Y == 14), "roof")
         g.paint(g.is_("metal") & (g.Y == 10), "metal.shade")
-        g.box(cx - 5, 13, cz - 1, cx - 4, 14, cz + 1, "metal") if False else None
         # lower flame so the pot sits above it
         g.fill(g.is_any("glow", "cloth", "roof") & (g.Y >= 9) & (g.Y < 10) & (((g.X + .5 - cx) ** 2 + (g.Z + .5 - cz) ** 2) > 9), None)

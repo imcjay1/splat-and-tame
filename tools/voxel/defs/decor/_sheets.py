@@ -47,24 +47,20 @@ def run(cmd, argv):
 
 def sheets():
     es = entries()
-    cell = 256
-    cols = 8
+    cell, cols = 240, 10
     items = [(f"{e['name'][2:]}  {e['tris']}t", preview(e["name"], "meadow")) for e in es]
     items = [i for i in items if i[1] is not None]
-    other = []
-    seen = set()
-    for k, e in enumerate(es):
+    other, seen = [], set()
+    for e in es:
         base = e["name"].rsplit("_", 1)[0]
         if base in seen:
             continue
         seen.add(base)
-        pal = ("candy", "crystal", "storm")[len(seen) % 3 if len(seen) % 3 else 0]
-        pal = ["candy", "crystal", "storm"][(len(seen) - 1) % 3]
-        im = preview(e["name"], pal)
+        im = preview(e["name"], "candy")
         if im:
-            other.append((f"{e['name'][2:]}  [{pal}]", im))
-    a = render.contact_sheet(items, cols=cols, cell=cell, title="Splat and Tame decor kit v1: Meadow, every variant (grey block = 2x5 stud player)")
-    b = render.contact_sheet(other, cols=cols, cell=cell, title="Same meshes re-skinned: candy, crystal and storm palettes (variant A of each piece)")
+            other.append((f"{e['name'][2:]}  [candy]", im))
+    a = render.contact_sheet(items, cols=cols, cell=cell, title="Splat and Tame decor kit v1: Meadow, all 111 variants (grey block = 2 x 5 stud player)")
+    b = render.contact_sheet(other, cols=cols, cell=cell, title="Same meshes re-skinned with the Candy palette (variant A of each of the 37 pieces)")
     sheet = Image.new("RGB", (a.width, a.height + b.height), (24, 22, 48))
     sheet.paste(a, (0, 0))
     sheet.paste(b, (0, a.height))

@@ -17,10 +17,7 @@ def skep(g, cx, cz, y0, rows=7, base=5):
         g.cylinder(cx, cz, max(1.3, r), y0 + i * 2, y0 + i * 2 + 2, "cloth")
         if i % 2 == 0:
             g.cylinder(cx, cz, max(1.3, r), y0 + i * 2 + 1, y0 + i * 2 + 2, "cloth.shade")
-        else:
-            g.cylinder(cx, cz, max(1.3, r), y0 + i * 2, y0 + i * 2 + 1, "cloth.light") if False else None
     # entrance (front, -Z): dark arch
-    g.box(cx - 1, y0 + 1, cz - base - 1, cx + 1, y0 + 4, cz - base + 2, None) if False else None
     g.fill((g.X >= cx - 1) & (g.X < cx + 1) & (g.Y >= y0 + 1) & (g.Y < y0 + 4) & (g.Z < cz - base + 3) & (g.Z >= cz - base - 1), "ink")
 
 
@@ -44,7 +41,6 @@ def build(g, ctx):
         g.bricks(g.is_("stone"), ("stone", "stone.light", "stone.shade"), 3, 1)
         for i, y in enumerate((3, 9, 15)):
             wood_box(g, c - 5, y, c - 5, c + 5, y + 6, c + 5, "cloth", axis="y", width=1, seed=i)
-            g.box(c - 6, y + 5, c - 6, c + 6, y + 6, c + 6, "wood") if False else None
             g.box(c - 5, y + 5, c - 5, c + 5, y + 6, c + 5, "cloth.shade") if i else None
         g.box(c - 2, 4, c - 6, c + 2, 5, c - 5, "ink")  # entrance slot on front
         g.box(c - 3, 3, c - 7, c + 3, 4, c - 5, "wood")  # landing board
@@ -57,7 +53,7 @@ def build(g, ctx):
             x = int(c + 5 * np.cos(np.radians(ang))); z = int(c + 5 * np.sin(np.radians(ang)))
             for k in range(9):
                 f = k / 8
-                g.box(int(c + (x - c) * (1 - f * 0.3)) - 1 if False else int(round(c + (x - c) * (1 - f * 0.5))) - 1, k,
+                g.box(int(round(c + (x - c) * (1 - f * 0.5))) - 1, k,
                       int(round(c + (z - c) * (1 - f * 0.5))) - 1, int(round(c + (x - c) * (1 - f * 0.5))) + 1, k + 1,
                       int(round(c + (z - c) * (1 - f * 0.5))) + 1, "bark")
         g.chamfer_box(c - 4, 8, c - 4, c + 4, 9, c + 4, "wood", corner=1)

@@ -17,9 +17,7 @@ def build(g, ctx):
     if v in "AB":
         for x in (1, W - 3):  # legs / arms
             wood_box(g, x, 0, 1, x + 2, 7, 7, "bark", axis="y", width=1)
-            wood_box(g, x, 7, 1, x + 2, 10, 3, "bark", axis="y", width=1) if False else None
         wood_box(g, 0, 7, 0, W, 9, 6, "wood", axis="x", width=2, seed=1)      # seat
-        g.box(0, 8, 2, W, 9, 3, "wood.shade") if False else None
         for z in (2, 4):
             g.paint(g.is_any("wood", "wood.light", "wood.shade") & (g.Z == z) & (g.Y == 8), "wood.shade")
         # back: two rails set back, with posts
@@ -30,8 +28,6 @@ def build(g, ctx):
         if v == "B":
             g.chamfer_box(4, 9, 1, 12, 11, 6, "cloth", corner=1)
             checker(g, g.is_("cloth"), "cloth", "cloth.light", 2)
-            g.box(7, 11, 3, 9, 12, 4, "cloth.shade") if False else None
-            pot(g, 17, 3, 2.5, 9, 12, "roof") if False else None
     else:
         d2 = (g.Y + .5 - 5) ** 2 + (g.Z + .5 - 4) ** 2
         log = (d2 <= 17) & (g.X >= 1) & (g.X < W - 1) & (g.Y < 8)
@@ -47,4 +43,3 @@ def build(g, ctx):
         g.speckle(g.is_("bark") & (g.Y < 7), "leaf", 0.08, seed=2)
         # a sawn branch stub on the back
         g.box(W // 2 - 4, 4, 6, W // 2 - 2, 7, 8, "bark")
-        g.box(W // 2 - 4, 6, 6, W // 2 - 2, 7, 8, "wood.light") if False else None

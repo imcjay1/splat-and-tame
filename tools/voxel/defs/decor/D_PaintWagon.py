@@ -20,10 +20,8 @@ def build(g, ctx):
     for (x0, x1, z0, z1) in ((3, 5, 8, 28), (17, 19, 8, 28), (3, 19, 8, 10), (3, 19, 26, 28)):
         wood_box(g, x0, 7, z0, x1, 11, z1, "wood", axis="x", width=2, seed=2)
     # axle and wheels (r 5)
-    g.box(1, 4, 14, 21, 6, 17, "bark.shade") if False else None
     g.box(3, 4, 15, 19, 5, 17, "bark")
     for x0 in (1, 19):
-        wheel(g, x0 + 1.5, 5, 5, 13, 19, rim="bark", spoke="wood.light", hub="gold") if False else None
         d2 = (g.Y + .5 - 5) ** 2 + (g.Z + .5 - 16) ** 2
         m = (g.X >= x0) & (g.X < x0 + 3)
         g.fill(m & (d2 <= 25), "wood")
@@ -48,10 +46,7 @@ def build(g, ctx):
             g.cylinder(x + 1, z + 1, 3, 7, 14, "metal")
             g.cylinder(x + 1, z + 1, 2, 13, 14, col)
             g.paint(g.is_("metal") & (g.Y == 13), "metal.light")
-            g.box(x - 1, 11, z, x, 14, z + 1, col) if False else None
-        g.box(14, 11, 21, 15, 12, 26, "wood") if False else None
         g.box(14, 7, 22, 15, 8, 27, "wood.light")
-        g.box(14, 7, 27, 16, 8, 28, "flower_a") if False else None
     elif v == "B":
         # tank on its side, axis along Z
         d2 = (g.X + .5 - 11) ** 2 + (g.Y + .5 - 11) ** 2
@@ -66,11 +61,9 @@ def build(g, ctx):
         g.box(10, 8, 8, 12, 10, 10, "metal")
         g.box(10, 5, 8, 12, 8, 9, "flower_a")
         g.set(11, 3, 8, "flower_a")
-        splat(g, 11, 6, 0, 2.5, "flower_a", seed=8, arms=5) if False else None
     else:
         for x, z, col in ((5, 12, "flower_a"), (13, 12, "cloth")):
             g.chamfer_box(x, 7, z, x + 4, 13, z + 4, col, corner=1)
-        g.box(9, 11, 18, 14, 12, 23, "flower_a") if False else None
         for i, (x, z) in enumerate(((5, 19), (8, 21), (12, 19), (15, 22), (10, 24), (6, 24))):
             flower(g, x, 7, z, 3 + i % 3, ("flower_a", "cloth", "flower_b")[i % 3], "gold", leaf=False)
         g.speckle(g.is_("leaf"), "leaf.light", 0.2)

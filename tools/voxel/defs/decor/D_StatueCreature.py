@@ -21,12 +21,10 @@ def build(g, ctx):
         g.ellipsoid(c, 10, c, 5, 5, 4.6, "stone")
         g.ellipsoid(c, 17, c - 0.5, 4, 3.8, 3.6, "stone")
         g.box(c - 4, 19, c - 1, c - 2, 24, c + 1, "stone"); g.box(c + 2, 19, c - 1, c + 4, 24, c + 1, "stone")
-        g.set(c - 3, 24, c, "stone.light") if False else None
         g.box(c - 2, 17, c - 4, c - 1, 19, c - 3, "ink"); g.box(c + 1, 17, c - 4, c + 2, 19, c - 3, "ink")
         g.box(c - 1, 15, c - 4, c + 1, 16, c - 3, "ink")
         g.box(c - 1, 8, c - 5, c + 1, 11, c - 4, "accent")           # paint drop on the chest
         g.set(c, 7, c - 5, "accent")
-        g.box(c - 2, 6, c - 5, c + 2, 8, c - 4, "stone.shade") if False else None
         g.ellipsoid(c - 4, 7, c - 2, 1.8, 1.8, 2.2, "stone"); g.ellipsoid(c + 4, 7, c - 2, 1.8, 1.8, 2.2, "stone")
     elif v == "B":
         g.ellipsoid(c, 11, c, 5, 5.5, 4.4, "stone")
@@ -34,8 +32,6 @@ def build(g, ctx):
         g.box(c - 1, 17, c - 5, c + 1, 18, c - 3, "gold")            # beak
         g.box(c - 2, 18, c - 4, c - 1, 19, c - 3, "ink"); g.box(c + 1, 18, c - 4, c + 2, 19, c - 3, "ink")
         # tail fan behind
-        for i in range(5):
-            g.box(c - 2 + (i % 2) * 0 - i // 2, 10 + i * 2, c + 4, c + 3 + i // 2, 12 + i * 2, c + 6, "stone") if False else None
         for k, x in enumerate((-3, -1, 1, 3)):
             g.box(c + x - 1, 9 + (2 - abs(x) // 2) * 1, c + 4, c + x + 1, 15 + (2 - abs(x)) * 1, c + 6, "stone")
         g.box(c - 1, 22, c - 1, c + 1, 24, c + 1, "stone")           # crest
@@ -57,5 +53,4 @@ def build(g, ctx):
     g.planks(sm, ("stone", "stone", "stone.light", "stone"), width=3, axis="y", seed=1)
     top = top_layer(g.solid) & sm
     g.fill(top & (noise.hash3(g.X, g.Y, g.Z, g.seed + 3) < 0.3), "leaf")
-    tone(g, top & g.is_("leaf"), "light") if False else None
     g.paint(g.is_("leaf") & (g.Y < 6), "stone")

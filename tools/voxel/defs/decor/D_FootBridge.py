@@ -50,7 +50,6 @@ def build(g, ctx):
     elif v == "B":
         for z in range(D):
             g.box(1, 1, z, W - 1, 3, z + 1, "stone")
-        g.box(0, 0, 0, W, 3, 4, "stone.shade") if False else None
         # slab deck with arch cut under the middle
         arch = (g.Z >= 8) & (g.Z < D - 8) & (g.X >= 4) & (g.X < W - 4) & (g.Y < 1 + 1 - 1 + 1)
         g.fill((g.Y == 0) & (g.Z >= 6) & (g.Z < D - 6) & (g.X >= 3) & (g.X < W - 3), None)
@@ -61,7 +60,6 @@ def build(g, ctx):
         m = g.is_("stone")
         g.bricks(m, ("stone", "stone.light", "stone.shade"), length=3, height=1, seed=2)
         g.paint(m & (g.Y == 2) & (g.X > 1) & (g.X < W - 2), "stone.light")
-        g.grass_cap("leaf", depth=1, drip=1, drip_chance=0.3, under=("stone", "stone.light", "stone.shade")) if False else None
         g.speckle(m & (g.Y >= 3), "leaf", 0.12, seed=4)
     else:
         # lantern bridge: plank deck on log stringers, rope sides, a glowing lantern post at each corner

@@ -18,14 +18,10 @@ def gnome(g, cx, cz, y0, hat, coat="flower_b", seat=False):
     g.chamfer_box(cx - 3, y0 + 2, cz - 3, cx + 3, y0 + 9, cz + 3, coat, corner=1, top=1)
     g.box(cx - 3, y0 + 5, cz - 3, cx + 3, y0 + 6, cz + 3, "bark")        # belt
     g.set(cx, y0 + 5, cz - 3, "gold"); g.set(cx - 1, y0 + 5, cz - 3, "gold")
-    g.box(cx - 3, y0 + 3, cz - 3, cx - 2, y0 + 7, cz - 2, coat) if False else None
     # beard (front) and face
     g.chamfer_box(cx - 3, y0 + 7, cz - 4, cx + 3, y0 + 11, cz - 2, "trim", corner=1)
-    g.box(cx - 1, y0 + 8, cz - 5, cx + 1, y0 + 10, cz - 4, "roof.light") if False else None
     g.box(cx - 1, y0 + 9, cz - 5, cx + 1, y0 + 11, cz - 4, "flower_a")  # nose
-    g.chamfer_box(cx - 3, y0 + 9, cz - 3, cx + 3, y0 + 13, cz + 3, "path.light", corner=1) if False else None
     g.chamfer_box(cx - 3, y0 + 10, cz - 2, cx + 3, y0 + 13, cz + 3, "path", corner=1)
-    g.set(cx - 2, y0 + 12, cz - 3, "ink") if False else None
     # hat: stepped cone leaning back
     for i in range(10):
         r = max(1, 4 - i * 4 // 9)
@@ -41,9 +37,7 @@ def build(g, ctx):
     v = variant(ctx)
     cx, cz = 8, 6
     if v == "A":
-        g.chamfer_box(cx - 5, 0, cz - 5, cx + 5, 2, cz + 5, "grass", corner=2) if False else None
         gnome(g, cx, cz, 0, "roof", "flower_b")
-        g.box(cx + 4, 7, cz - 3, cx + 5, 12, cz - 2, "bark") if False else None
         # lantern in the right hand
         g.box(cx + 3, 5, cz - 4, cx + 4, 8, cz - 3, "bark")
         g.box(cx + 3, 3, cz - 5, cx + 6, 5, cz - 2, "glow")
@@ -58,12 +52,10 @@ def build(g, ctx):
         g.box(cx + 4, 0, cz - 3, cx + 8, 4, cz + 1, "metal")
         g.box(cx + 4, 4, cz - 3, cx + 8, 5, cz + 1, "metal.light")
         g.box(cx + 8, 2, cz - 2, cx + 11, 3, cz - 1, "metal"); g.box(cx + 10, 3, cz - 2, cx + 11, 5, cz - 1, "metal")
-        g.box(cx + 4, 5, cz - 2, cx + 5, 7, cz, "metal.shade") if False else None
     else:
         # toadstool seat
         g.box(cx - 2, 0, cz - 2, cx + 2, 4, cz + 2, "trim")
         g.chamfer_box(cx - 5, 4, cz - 5, cx + 5, 8, cz + 5, "roof", corner=2, top=1)
-        g.set(cx - 3, 7, cz - 4, "trim"); g.set(cx + 2, 7, cz - 3, "trim"); g.set(cx, 7, cz + 3, "trim") if False else None
+        g.set(cx - 3, 7, cz - 4, "trim"); g.set(cx + 2, 7, cz - 3, "trim")
         g.set(cx + 3, 7, cz + 1, "trim")
         gnome(g, cx, cz, 8, "flower_b", "roof")
-        g.set(cx - 2, 20, cz - 3, "ink") if False else None

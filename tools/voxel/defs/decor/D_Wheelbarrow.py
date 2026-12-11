@@ -18,7 +18,6 @@ def build(g, ctx):
     for y in range(4, 9):
         inset = 2 - (y - 4) // 2
         g.box(inset, y, 3, 12 - inset, y + 1, 17, "roof" if v != "A" else "wood")
-    g.box(3, 4, 3, 9, 5, 17, "wood") if False else None
     tray = g.solid
     g.fill(tray & (g.X > 1 + (8 - g.Y) // 2 * 0 + 1) & (g.X < 10) & (g.Y >= 5) & (g.Z > 3) & (g.Z < 16), None)
     # re-add the floor
@@ -27,7 +26,6 @@ def build(g, ctx):
     g.paint(m & (g.Y == 8), "metal") if v == "C" else None
     bevel_tone(g, m)
     # wheel on the front, between two forks
-    wheel(g, c, 3, 3, 2, 4, rim="bark.shade", spoke="wood", hub="metal", spokes=False) if False else None
     g.fill(((g.X + .5 - c) ** 2 + (g.Y + .5 - 3.5) ** 2 <= 11) & (g.Z >= 1) & (g.Z < 4), "bark.shade")
     g.fill(((g.X + .5 - c) ** 2 + (g.Y + .5 - 3.5) ** 2 <= 2.5) & (g.Z >= 1) & (g.Z < 4), "metal")
     for x in (3, 8):
@@ -36,7 +34,6 @@ def build(g, ctx):
     for x in (2, 9):
         g.box(x, 0, 15, x + 1, 5, 17, "bark")
         g.box(x, 5, 12, x + 1, 7, 24, "bark")
-    g.box(2, 6, 17, 3, 7, 24, "bark.light") if False else None
     if v == "B":
         g.box(2, 8, 4, 10, 10, 16, "soil.shade")
         g.speckle(g.is_("soil.shade") & (g.Y == 9), "soil", 0.4, seed=1)
@@ -51,4 +48,3 @@ def build(g, ctx):
             g.box(x, 11, z, x + 3, 12, z + 3, col + ".light")
             g.set(x + 1, 12, z + 1, col)
             g.set(x + 2, 10, z - 1, col)  # drip
-        g.box(2, 8, 4, 10, 9, 16, "wood.shade") if False else None

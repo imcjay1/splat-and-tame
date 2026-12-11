@@ -25,7 +25,6 @@ def build(g, ctx):
     if v == "A":
         g.box(c - 1, 6, c - 1, c + 1, 12, c + 1, "bark")
         g.ellipsoid(c, 17, c, 6, 6, 6, "leaf")
-        g.set(c, 23, c, "flower_a") if False else None
         leafy(g)
         g.speckle(g.is_any("leaf", "leaf.light") & (g.Y > 12), "flower_a", 0.06, seed=9)
     elif v == "B":
@@ -37,7 +36,6 @@ def build(g, ctx):
                     break
                 g.cylinder(c, c, rr, y0 + i, y0 + i + 1, "leaf")
         g.box(c - 1, 23, c - 1, c + 1, 25, c + 1, "leaf.light")
-        g.set(c, 25, c, "gold") if False else None
         leafy(g)
     else:
         # sitting critter facing front (-Z): body, head, two long ears, tiny tail, eyes
@@ -46,11 +44,8 @@ def build(g, ctx):
         g.ellipsoid(c, 18, c - 0.5, 3.8, 3.6, 3.4, "leaf")
         g.box(c - 3, 20, c, c - 1, 26, c + 2, "leaf")
         g.box(c + 1, 20, c, c + 3, 26, c + 2, "leaf")
-        g.set(c - 2, 24, c, "flower_a") if False else None
         g.ellipsoid(c, 11, c + 5, 1.8, 1.8, 1.6, "leaf.light")
         leafy(g)
         for x in (c - 2, c + 1):
             g.set(x, 19, c - 3, "ink")
-        g.set(c - 1, 17, c - 4, "flower_a") if False else None
         g.set(c, 17, c - 3, "flower_a"); g.set(c - 1, 17, c - 3, "flower_a")
-        g.paint(g.is_any("leaf") & (g.Y >= 21) & (g.Z == c) & (g.X < c - 1), "flower_a.light") if False else None

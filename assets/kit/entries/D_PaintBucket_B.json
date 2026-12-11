@@ -28,7 +28,7 @@
   "meshSizeStuds": [
     10.5,
     5.0,
-    5.5
+    6.5
   ],
   "pivotOffset": [
     -0.75,
@@ -37,10 +37,10 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 240,
+  "tris": 282,
   "budget": 2000,
   "overBudget": false,
-  "voxelCount": 1055,
+  "voxelCount": 1078,
   "atlas": {
     "width": 256,
     "height": 128,
@@ -51,11 +51,11 @@
       "name": "D_PaintBucket_B",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 240,
+      "tris": 282,
       "size": [
         10.5,
         5.0,
-        5.5
+        6.5
       ],
       "centre": [
         0.75,
@@ -66,12 +66,12 @@
       "colour": null
     }
   ],
-  "geometryHash": "c7e7170bd04c8aa8",
+  "geometryHash": "f6b17a842c68db30",
   "textureHash": {
-    "meadow": "a1f1fed76be41a25",
-    "candy": "a8a18fa28e9ba66d",
-    "crystal": "ffdaf226ee9fcc1f",
-    "storm": "29e6e8541a4c5abd"
+    "meadow": "0662a209d4ce2b7f",
+    "candy": "06e0a6139ee4978c",
+    "crystal": "f891c4bd69bc1257",
+    "storm": "8a838598993dac1a"
   },
   "files": {
     "glb": "assets/kit/meshes/D_PaintBucket_B.glb",
@@ -85,10 +85,10 @@
     "preview:storm": "assets/kit/previews/D_PaintBucket_B__storm.png"
   },
   "timings": {
-    "build": 0.019,
-    "mesh": 0.003,
-    "bake": 0.039,
-    "render": 0.263
+    "build": 0.001,
+    "mesh": 0.001,
+    "bake": 0.114,
+    "render": 0.916
   },
   "roblox": {
     "model": null,

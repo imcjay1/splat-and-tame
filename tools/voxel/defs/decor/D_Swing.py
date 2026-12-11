@@ -21,7 +21,6 @@ def build(g, ctx):
     for x in (3, W - 5):
         for i in range(26):
             o = (26 - i) // 8
-            g.box(x, i, zc - 1 - o, x + 2, i + 1, zc + 1 - o, "bark") if False else None
         for sgn in (-1, 1):
             for i in range(26):
                 o = (26 - i) // 4
@@ -30,21 +29,15 @@ def build(g, ctx):
     g.paint(g.is_("bark") & (g.Y == 0), "bark.shade")
     g.box(2, 25, zc - 1, W - 2, 27, zc + 1, "wood")
     g.paint(g.is_("wood") & (g.Y == 26), "wood.light")
-    for x in (1, W - 3):
-        g.box(x, 24, zc - 1, x + 2, 28, zc + 1, "wood.shade") if False else None
     seats = [c] if v != "B" else [c - 6, c + 6]
     for k, sx in enumerate(seats):
         if v == "C":
-            for x in (sx - 4, sx + 4 - 1):
-                g.box(x, 14, zc, x + 1, 25, zc + 1, "trim") if False else None
             g.box(sx, 13, zc, sx + 1, 25, zc + 1, "trim")
             g.box(sx - 1, 24, zc, sx + 2, 25, zc + 1, "trim")
             # tyre: a ring in the XY plane
             d2 = (g.X + .5 - (sx + .5)) ** 2 + (g.Y + .5 - 9) ** 2
             ring = (d2 <= 30) & (d2 >= 9) & (g.Z >= zc - 2) & (g.Z < zc + 3)
             g.fill(ring, "ink")
-            g.paint(g.is_("ink") & (g.Z == zc - 2), "ink.light") if False else None
-            g.paint(g.is_("ink") & ((g.X + g.Y) % 4 == 0), "metal.shade") if False else None
             g.paint(ring & (d2 > 22), "bark.shade")
         else:
             for x in (sx - 3, sx + 2):
@@ -54,4 +47,3 @@ def build(g, ctx):
             g.paint(g.is_(col) & (g.Y == 8), col + ".light")
             g.paint(g.is_(col) & (g.Y == 7), col + ".shade")
     # worn dirt patch under the seats
-    g.chamfer_box(4, 0, zc - 4, W - 4, 1, zc + 5, "soil", corner=2) if False else None

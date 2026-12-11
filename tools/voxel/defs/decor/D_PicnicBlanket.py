@@ -14,7 +14,6 @@ META = {"name": "D_PicnicBlanket", "category": "prop", "tags": ["decor", "picnic
 def basket(g, x, y, z, w=8, d=6, h=5):
     g.chamfer_box(x, y, z, x + w, y + h, z + d, "wood", corner=1)
     g.planks(g.is_("wood") & (g.Y >= y), ("wood", "wood.light", "wood.shade", "wood"), width=1, axis="y", seed=3)
-    g.box(x + 1, y + h, z + 1, x + w - 1, y + h + 1, z + d - 1, "trim") if False else None
     g.box(x + 1, y + h - 1, z + 1, x + w - 1, y + h, z + d - 1, "cloth.shade")
     g.box(x, y + h, z + d // 2 - 1, x + 1, y + h + 3, z + d // 2 + 1, "bark")      # handle
     g.box(x + w - 1, y + h, z + d // 2 - 1, x + w, y + h + 3, z + d // 2 + 1, "bark")
@@ -33,16 +32,13 @@ def build(g, ctx):
         for t in range(1, 23, 2):
             for (x, z) in ((t, 0), (t, 23), (0, t), (23, t)):
                 g.set(x, 0, z, "trim")
-        tone(g, g.is_any("flower_a", "trim", "cloth", "flower_b", "accent") & (g.X < 3), "shade") if False else None
     if v == "A":
         basket(g, 4, 1, 5, 9, 7, 5)
         for x, z in ((15, 6), (18, 10), (14, 13)):
             ball(g, x + 1, 2, z + 1, 1.6, "roof")
-            g.set(x + 1, 4, z + 1, "bark") if False else None
         g.set(15, 4, 7, "leaf"); g.set(18, 4, 11, "leaf")
         g.chamfer_box(6, 1, 15, 14, 3, 21, "cloth", corner=1)   # folded napkin / bread board
         g.box(7, 3, 16, 13, 4, 20, "path")
-        g.box(7, 3, 16, 13, 4, 18, "path.light") if False else None
     elif v == "B":
         g.chamfer_box(3, 1, 4, 11, 5, 11, "flower_b", corner=1, top=1)   # cushion
         g.chamfer_box(11, 1, 9, 19, 4, 17, "roof", corner=1, top=1)
@@ -62,12 +58,10 @@ def build(g, ctx):
         g.cylinder(12, 12, 6, 1, 3, "trim")
         g.cylinder(12, 12, 4.5, 3, 6, "flower_a")
         g.paint(g.is_("flower_a") & (g.Y == 5), "trim")
-        g.cylinder(12, 12, 4.5, 3, 4, "flower_b") if False else None
         for a in range(0, 360, 60):  # frosting beads
             x = int(12 + 5.5 * np.cos(np.radians(a))); z = int(12 + 5.5 * np.sin(np.radians(a)))
             g.set(x, 2, z, "flower_a")
         g.box(11, 6, 11, 13, 9, 13, "cloth.light")
-        g.set(11, 9, 11, "glow"); g.set(12, 9, 12, "glow") if False else None
         g.box(11, 9, 11, 13, 10, 13, "glow")
         for x, z in ((5, 5), (18, 18)):
             g.chamfer_box(x - 2, 1, z - 2, x + 3, 4, z + 3, "roof", corner=1)

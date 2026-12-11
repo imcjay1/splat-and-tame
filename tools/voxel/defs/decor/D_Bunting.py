@@ -25,7 +25,6 @@ def build(g, ctx):
     for x in (0, W - 2):
         post(g, x, 1, 0, 16, 2, "bark")
         g.box(x, 16, 1, x + 2, 17, 3, "bark.light")
-        g.box(x - 1 if x == 0 else x, 0, 0, x + 3 if x == 0 else x + 3, 1, 4, None) if False else None
     for x in range(2, W - 2):
         g.set(x, string_y(x, W), z, "bark.shade")
     for i, x in enumerate(range(5, W - 5, 6)):
@@ -46,11 +45,9 @@ def build(g, ctx):
     if v == "C":
         for x in (8, 14, 20, 26)[:3]:
             y = string_y(x + 2, W)
-            g.box(x + 2, y - 4, z, x + 3, y - 1, z + 1, "glow") if False else None
     if v == "C":
         for x in (10, 16, 22):
             y = string_y(x, W)
             g.set(x, y - 1, z, "metal")
-            g.box(x - 1, y - 2, z, x + 1, y - 1, z + 1, "metal") if False else None
             g.box(x - 1, y - 5, z, x + 1, y - 2, z + 1, "glow")
             g.box(x - 1, y - 6, z, x + 1, y - 5, z + 1, "metal")

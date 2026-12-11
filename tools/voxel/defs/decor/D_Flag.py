@@ -31,8 +31,6 @@ def build(g, ctx):
         stripes(g, g.is_any("roof", "roof.light") & (g.X >= x0 + 9) & (g.X < x0 + 11), ["cloth"], 1, "x")
     elif v == "B":
         g.box(x0, 15, fz, x0 + 15, 24, fz + 1, "flower_a")
-        for k in range(5):  # swallowtail notch
-            g.box(x0 + 14 - k, 31 + (k > 2) * 0, fz, x0 + 15, 32, fz + 1, None) if False else None
         for k in range(4):
             g.box(x0 + 15 - 1 - k, 19 - (3 - k) // 2, fz, x0 + 15, 20 + (3 - k) // 2, fz + 1, None)
         g.paint(g.is_("flower_a") & (g.Y == 23), "flower_a.light")
@@ -42,7 +40,6 @@ def build(g, ctx):
         for dx, dy in ((0, 0), (-1, 0), (1, 0), (0, -1), (-1, -1), (1, -1), (0, 1), (0, 2)):
             g.set(x0 + 6 + dx, 18 + dy, fz, "trim")
         g.set(x0 + 6, 21, fz, "trim")
-        g.set(x0 + 6, 34, fz, "trim") if False else None
     else:
         g.box(x0, 12, fz, x0 + 13, 24, fz + 1, "cloth")
         g.box(x0, 12, fz, x0 + 1, 24, fz + 1, "bark")

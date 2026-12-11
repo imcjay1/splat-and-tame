@@ -34,7 +34,6 @@ def build(g, ctx):
         g.box(cx - 1, 19, cz - 1, cx + 5, 21, cz + 1, "bark")      # arm
         g.box(cx + 4, 18, cz - 1, cx + 5, 19, cz + 1, "bark")      # drop
         g.box(cx + 1, 17, cz - 1, cx + 2, 19, cz, "bark")
-        lantern(g, cx + 4, 19, cz - 1 + 0, 3) if False else None
         lantern(g, cx + 4, 19, cz, 3)
     elif v == "B":
         post(g, cx - 1, cz - 1, 2, 19, 2, "bark")

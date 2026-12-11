@@ -22,7 +22,6 @@ def build(g, ctx):
     g.paint(g.is_("bark") & (g.Y % 5 == 0), "bark.shade")
     if v == "A":
         cloud(g, cx, 27, c, 7)
-        g.set(cx - 3, 28, c - 5, "trim") if False else None
     elif v == "B":
         cloud(g, cx - 3, 26, c, 6.5)
         cols = ["flower_a", "cloth", "leaf", "flower_b", "roof"]
@@ -33,12 +32,9 @@ def build(g, ctx):
                 for y in range(g.H):
                     d = (x + .5 - (cx + 1)) ** 2 + (y + .5 - 25) ** 2
                     if (r0 - 1) ** 2 < d <= r0 ** 2 and y >= 25 and (g.Z[0, 0, c - 6] == c - 6):
-                        g.set(x, y, c - 5 + ring % 1, col) if False else None
                         g.set(x, y, c - 5, col)
-        tone(g, g.is_any("flower_a", "cloth", "leaf", "flower_b") & (g.Z == c - 5) & (g.Y > 30), "light") if False else None
     else:
         cloud(g, cx, 27, c, 7, "metal")
-        tone(g, g.is_("rock"), "light") if False else None
         
         for x, y, ln in ((cx - 5, 18, 5), (cx - 1, 16, 4), (cx + 3, 19, 5), (cx + 5, 15, 3), (cx - 3, 12, 3), (cx + 1, 11, 3)):
             g.box(x, y - 0, c - 1, x + 1, y + ln - 1, c, "water")

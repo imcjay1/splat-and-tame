@@ -27,11 +27,9 @@ def build(g, ctx):
                                      (c - 1, c + 4, 4, 11, 0, 2), (c + 1, c - 4, 3, 9, 1, -1)):
             crystal(g, x, z, 3, w, h, tx, tz, K)
         core(g, c, c, 6, 15, 2)
-        core(g, c + 4, c - 1, 6, 11) if False else None
     elif v == "B":
         g.chamfer_box(c - 5, 4, c - 5, c + 5, 6, c + 5, "stone", corner=2)
         crystal(g, c, c, 6, 6, 24, 0, 0, K)
-        g.box(c - 3, 14, c - 3, c + 3, 16, c + 3, K + ".light") if False else None
         # glowing band on all four faces
         for (x, z) in ((c - 3, c - 3),):
             pass
@@ -44,10 +42,8 @@ def build(g, ctx):
         crystal(g, c + 3, c + 1, 3, 5, 13, 2, 1, K)
         core(g, c - 3, c, 5, 14)
         for (x, y, z, w, h) in ((c - 1, 26, c - 2, 2, 4), (c + 5, 22, c + 3, 2, 3), (c - 6, 24, c + 3, 2, 3)):
-            crystal(g, x, z, y, w, h, 0, 0, K) if False else None
             g.box(x, y, z, x + w, y + h - 1, z + w, K)
             g.box(x, y + h - 1, z, x + w - 1, y + h, z + w - 1, K + ".light")
     m = g.is_(K)
     tone(g, m & ((g.X + g.Z) % 4 == 0) & (g.Y > 8), "light")
     g.paint(g.is_("rock") & (g.Y == 3), "rock.light")
-    tuft(g, 2, 0, 2, 2) if False else None

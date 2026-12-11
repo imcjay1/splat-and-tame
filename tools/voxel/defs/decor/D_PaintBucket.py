@@ -26,15 +26,12 @@ def bucket(g, cx, cz, y0, h, r, paint, body="metal"):
 def drip(g, cx, cz, r, y_top, length, paint, ang=0):
     x = int(round(cx + (r) * np.cos(ang) - 0.5)); z = int(round(cz + r * np.sin(ang) - 0.5))
     g.box(x, y_top - length, z, x + 2, y_top, z + 1, paint)
-    g.set(x, y_top - length - 1, z, paint) if False else None
 
 
 def build(g, ctx):
     v = variant(ctx)
     if v == "A":
         bucket(g, 8, 8, 0, 10, 6, "flower_a")
-        g.paint(g.is_("metal") & (g.Y == 6), "metal.light") if False else None
-        g.box(5, 10, 6, 11, 11, 10, "flower_a") if False else None
         for ang, ln in ((-1.6, 7), (0.2, 4), (2.2, 5)):
             x = int(8 + 6 * np.cos(ang) - 0.5); z = int(8 + 6 * np.sin(ang) - 0.5)
             g.box(x, 10 - ln, z, x + 2, 10, z + 1 if abs(np.sin(ang)) > 0.6 else z + 2, "flower_a")
@@ -43,7 +40,6 @@ def build(g, ctx):
         g.box(2, 11, 7, 7, 12, 9, "wood")
         g.box(7, 11, 7, 10, 12, 9, "metal")
         g.box(10, 11, 7, 14, 12, 9, "flower_a")
-        g.box(2, 10, 7, 3, 11, 9, "wood") if False else None
     elif v == "B":
         # lying bucket along X, mouth toward +X
         d2 = (g.Y + .5 - 5) ** 2 + (g.Z + .5 - 8) ** 2
@@ -54,13 +50,10 @@ def build(g, ctx):
         g.paint(g.is_("metal") & (g.X == 11), "metal.light")
         g.paint(g.is_("metal") & (g.X == 6), "metal.shade")
         g.paint(g.is_("metal") & (g.X == 3), "metal.shade")
-        g.box(11, 0, 6, 12, 1, 11, "flower_a") if False else None
         # glug out of the mouth, down to a splat on the ground
         g.box(12, 3, 6, 15, 4, 11, "flower_a")
         g.box(14, 1, 6, 17, 3, 11, "flower_a")
         splat(g, 18, 8, 0, 4.2, "flower_a", seed=5, arms=7)
-        g.box(2, 5, 7, 3, 9, 9, "wood") if False else None
-        g.set(4, 9, 8, "metal.light") if False else None
     else:
         bucket(g, 8, 8, 0, 8, 6, "flower_a")
         bucket(g, 8, 8, 8, 8, 5, "cloth", body="metal.light")
@@ -69,6 +62,4 @@ def build(g, ctx):
         for ang, ln in ((-1.2, 6), (1.0, 4)):
             x = int(8 + 5 * np.cos(ang) - 0.5); z = int(8 + 5 * np.sin(ang) - 0.5)
             g.box(x, 15 - ln, z, x + 2, 15, z + 2, "cloth")
-        g.box(8, 16, 7, 14, 17, 9, "wood") if False else None
         g.box(10, 15, 7, 14, 16, 9, "wood")
-        g.box(14, 15, 7, 16, 16, 9, "flower_a") if False else None

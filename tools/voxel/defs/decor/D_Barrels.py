@@ -20,8 +20,6 @@ def build(g, ctx):
         barrel(g, 9, 8, 4, 11, 21)
     elif v == "B":
         barrel(g, 6, 6, 5, 0, 16, "wood")
-        g.box(5, 5, 0, 7, 7, 1, None) if False else None
-        g.box(5, 7, 0, 7, 8, 2, "metal") if False else None
         g.box(5, 5, 0, 7, 6, 1, "metal")  # tap on the front (-Z)
         g.box(5, 4, 0, 7, 5, 1, "metal.shade")
         g.set(6, 3, 0, "metal.shade")
@@ -30,15 +28,9 @@ def build(g, ctx):
     else:
         barrel(g, 5, 5, 4, 0, 11, "flower_a", "metal")
         # paint rim and drip over the lid
-        g.box(2, 11, 2, 9, 12, 9, "flower_a.light") if False else None
-        for x, h in ((1, 5), (4, 7), (8, 3)):
-            g.box(x, 11 - h, 0, x + 2, 10, 1, "accent") if False else None
         drips = ((2, 5), (5, 8), (7, 4))
         for x, h in drips:
             g.box(x, 10 - h, 0, x + 2, 10, 1, "cloth")
-            g.set(x, 10 - h - 1, 0, "cloth.light") if False else None
-        g.box(2, 10, 1, 9, 11, 9, "cloth") if False else None
-        g.paint(g.Y == 10, "cloth") if False else None
         # tipped barrel on its side (axis along Z), lying at the right
         for z in range(4, 15):
             for (dx, dy, dr) in ((0, 0, 4),):

@@ -28,11 +28,9 @@ def build(g, ctx):
         crate(g, 1, 0, 2, 10, 10)
         crate(g, 12, 0, 4, 7, 7)
         sack(g, 2, 10, 3, 7, 6, 6)
-        sack(g, 11, 7, 5, 6, 5, 5) if False else None
     else:
         crate(g, 2, 0, 3, 10, 7)
         g.box(3, 5, 4, 11, 7, 12, None)  # hollow
-        g.box(3, 5, 4, 11, 6, 12, "soil.shade") if False else None
         for x, z, c in ((3, 4, "flower_a"), (6, 5, "flower_a"), (9, 4, "flower_a"), (4, 8, "flower_a"), (7, 9, "flower_a"),
                         (10, 8, "flower_a"), (5, 6, "roof"), (8, 6, "flower_a")):
             ball(g, x + 1, 7, z + 1, 1.6, c)

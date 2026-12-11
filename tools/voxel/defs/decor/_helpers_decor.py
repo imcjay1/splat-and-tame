@@ -131,7 +131,7 @@ def tulip(g, x, y, z, stem, head="flower_a"):
     g.box(x, y, z, x + 1, y + stem, z + 1, "leaf")
     g.set(x + 1, y + 1, z, "leaf.light")
     g.box(x - 1, y + stem, z - 1, x + 2, y + stem + 2, z + 2, head)
-    g.box(x, y + stem + 2, z, x + 1, y + stem + 3, z + 1, head + ".light" if False else head)
+    g.box(x, y + stem + 2, z, x + 1, y + stem + 3, z + 1, head)
     g.set(x - 1, y + stem + 1, z - 1, None)
     g.set(x + 1, y + stem + 1, z + 1, None)
     g.set(x - 1, y + stem + 1, z + 1, None)

@@ -35,7 +35,6 @@ def build(g, ctx):
     W, H, D = g.shape
     cx = W // 2
     g.chamfer_box(cx - 2, 0, 2, cx + 2, 2, 6, "soil", corner=1)
-    g.box(cx - 1, 2, 3, cx + 1, 2, 5, "grass") if False else None
     if v == "A":
         post(g, cx - 1, 3, 2, 22, 2, "bark")
         wheel_head(g, cx, 24, 2, 6)
@@ -45,9 +44,7 @@ def build(g, ctx):
         wheel_head(g, cx, 25, 3, 5, 4, ["cloth", "roof", "trim", "flower_a"])
     else:
         post(g, cx - 1, 3, 2, 16, 2, "bark")
-        g.box(cx - 1, 16, 3, cx + 5, 18, 5, "bark") if False else None
         post(g, cx + 3, 3, 8, 20, 2, "bark.shade")
         g.box(cx - 1, 15, 3, cx + 5, 16, 5, "bark")
         wheel_head(g, cx, 21, 2, 4, 4, ["flower_a", "cloth", "roof", "flower_b"])
-        wheel_head(g, cx + 5, 27, 2, 5, 4, ["cloth", "flower_b", "flower_a", "roof"]) if False else None
         wheel_head(g, cx + 5, 26, 2, 5, 4, ["cloth", "flower_b", "flower_a", "roof"])

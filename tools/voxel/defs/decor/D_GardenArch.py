@@ -26,10 +26,6 @@ def build(g, ctx):
             g.box(x0, y, 1, x1, y + 1, 3, role)
         g.paint(g.is_(role) & (g.Y >= 17), role + ".light")
         # trellis diamonds
-        for z in (1, 2):
-            for y in range(3, 17, 3):
-                for x in (2, W - 4):
-                    g.set(x, y, z, None) if False else None
         if v == "A":
             m = g.is_any("wood", "wood.light", "wood.shade")
             # leaf mass on pillars and over the arch
@@ -46,7 +42,7 @@ def build(g, ctx):
                 for y in range(1, 19, 2):
                     g.set(x + (1 if (y // 2) % 2 else 0), y, 0, "leaf")
             for (x, y) in ((3, 6), (2, 11), (W - 4, 8), (W - 3, 13), (4, 16), (W - 5, 18), (cx - 2, 21), (cx + 1, 21)):
-                g.set(x, y, 0, "flower_a"); g.set(x + 1, y, 0, "flower_a.light") if False else None
+                g.set(x, y, 0, "flower_a")
                 g.set(x, y + 1, 0, "flower_a.light")
             g.paint(g.is_("leaf"), "leaf")
     else:
@@ -56,15 +52,12 @@ def build(g, ctx):
         g.chamfer_box(2, 18, 0, W - 2, 22, D, "stone", corner=1)
         g.chamfer_box(6, 22, 1, W - 6, 24, 5, "stone", corner=1)
         g.box(cx - 1, 24, 2, cx + 1, 26, 4, "gold")
-        for (x, y) in ((6, 17), (7, 16), (W - 8, 17), (W - 9, 16)):
-            g.set(x, y, 1, None) if False else None
         m = g.is_("stone")
         g.bricks(m, ("stone", "stone.light", "stone.shade"), 3, 2, seed=1)
         # hanging vines under the lintel and up the posts
         for x, ln in ((5, 5), (8, 3), (cx - 1, 6), (cx + 2, 4), (W - 9, 3), (W - 6, 5)):
             g.box(x, 18 - ln, 2, x + 1, 18, 3, "leaf")
             g.set(x, 18 - ln, 2, "leaf.shade")
-            g.set(x + 1, 17, 2, "leaf.light") if False else None
         g.speckle(g.is_("stone") & (g.Y > 3), "leaf", 0.1, seed=3)
         for x in (1, W - 3):
             g.box(x, 3, 0, x + 2, 8, 1, "leaf")

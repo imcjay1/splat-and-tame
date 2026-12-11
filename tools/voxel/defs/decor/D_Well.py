@@ -49,7 +49,6 @@ def build(g, ctx):
         g.paint(g.is_("roof") & (g.Y == 22), "roof.shade")
     elif v == "B":
         ring_well(g, c, 8, 7, 5)
-        g.chamfer_box(c - 9, 0, c - 9, c + 9, 1, c + 9, "grass", corner=3) if False else None
         post(g, c + 6, c - 1, 7, 24, 2, "bark")
         g.box(c - 2, 23, c - 1, c + 8, 25, c + 1, "bark")  # arm over the well
         g.box(c - 2, 21, c - 1, c - 1, 23, c + 1, "bark.shade")
@@ -58,8 +57,6 @@ def build(g, ctx):
         g.box(c - 5, 11, c - 2, c - 1, 14, c + 2, "wood")  # bucket hanging, slightly out
         g.box(c - 5, 14, c - 2, c - 1, 15, c + 2, "metal")
         g.box(c + 5, 7, c - 2, c + 9, 8, c + 2, "stone")   # stone
-        g.box(c + 5, 15, c - 1, c + 8, 17, c + 2, "stone") if False else None
-        g.box(c + 7, 22, c - 1, c + 9, 25, c + 1, "stone") if False else None
     else:
         ring_well(g, c, 6, 9, 7)
         for sx in (-1, 1):
@@ -70,10 +67,7 @@ def build(g, ctx):
             g.chamfer_box(c - r, 21 + i, c - r, c + r, 22 + i, c + r, "roof", corner=1 if r > 2 else 0)
         g.paint(g.is_("roof") & (g.Y % 2 == 1), "roof.light")
         g.paint(g.is_("roof") & (g.Y == 21), "roof.shade")
-        g.box(c - 1, 29, c - 1, c + 1, 30, c + 1, "gold") if False else None
         g.set(c, 29, c, "gold")
-        g.box(c - 1, 12, c - 1, c + 1, 14, c, "gold") if False else None
-        g.box(c - 2, 9, c - 3, c + 2, 10, c - 2, "gold") if False else None
         g.set(c - 3, 7, c - 1, "gold.light")  # coin in the water (sits on the water surface)
         g.set(c - 2, 7, c - 1, "gold")
         g.set(c + 2, 7, c + 1, "gold")

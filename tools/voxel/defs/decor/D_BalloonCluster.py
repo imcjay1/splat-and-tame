@@ -44,7 +44,6 @@ def build(g, ctx):
         base = (cx, 7, cz)
     else:
         crate(g, cx - 5, 0, cz - 5, 10, 8, "cloth")
-        g.box(cx - 5, 3, cz - 5, cx + 5, 5, cz + 5, "flower_a") if False else None
         # ribbon cross + bow
         g.paint(g.is_("cloth") & (((g.X == cx - 1) | (g.X == cx)) | ((g.Z == cz - 1) | (g.Z == cz))), "flower_a")
         g.box(cx - 2, 8, cz - 1, cx + 2, 9, cz + 1, "flower_a")

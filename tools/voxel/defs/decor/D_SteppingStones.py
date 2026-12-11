@@ -17,7 +17,6 @@ def stone(g, cx, cz, r, h=2, rz=None, role="stone"):
     d2 = ((g.X + .5 - cx) / r) ** 2 + ((g.Z + .5 - cz) / rz) ** 2
     m = (d2 <= 1.0) & (g.Y < h)
     g.fill(m, role)
-    g.fill(m & (g.Y == h - 1) & (d2 > 0.55), role + ".light") if False else None
     g.paint(m & (g.Y == h - 1), role + ".light")
     g.paint(m & (g.Y == 0) , role + ".shade")
     g.paint(m & (d2 > 0.8) & (g.Y == 0), role + ".shade")
@@ -44,7 +43,6 @@ def build(g, ctx):
         for x, z, r in ((4, 5, 3.4), (10, 4, 2.8), (9, 11, 3.6), (16, 11, 3), (15, 18, 3.4), (21, 20, 2.6), (4, 17, 2.8)):
             stone(g, x + 1, z + 1, r, 2)
         for i, (x, z) in enumerate(((3, 11), (13, 7), (12, 14), (19, 15), (8, 20), (20, 6))):
-            g.box(x, 0, z, x + 2, 1, z + 2, "grass") if False else None
             tuft(g, x, 0, z, 2 + i % 2, "leaf" if i % 2 else "leaf.light")
         flower(g, 20, 0, 5, 2, "flower_b", "cloth", leaf=False)
         flower(g, 5, 0, 12, 2, "flower_a", "cloth", leaf=False)

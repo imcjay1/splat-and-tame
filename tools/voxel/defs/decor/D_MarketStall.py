@@ -33,7 +33,6 @@ def build(g, ctx):
     # scallops on the front lip
     for x in range(0, W, 3):
         g.box(x, 21, 0, x + 3, 22, 1, "flower_a" if (x // 3) % 2 == 0 else "trim")
-    g.set(0, 22, 0, None) if False else None
     tone(g, g.is_any("flower_a", "trim") & (g.Y == 27), "light")
     if v == "A":
         for i, (x, col) in enumerate(((4, "flower_a"), (11, "roof"), (18, "cloth"))):
@@ -62,7 +61,6 @@ def build(g, ctx):
                     y0 = 11
                 g.box(x, y0, zz, x + 3, y0 + 3, zz + 2 if r_ == 1 else zz + 3, "metal")
                 g.box(x, y0 + 3, zz, x + 3, y0 + 4, zz + 2 if r_ == 1 else zz + 3, col)
-                g.box(x, y0 + 2, zz, x + 3, y0 + 3, zz + 2 if r_ == 1 else zz + 3, col + ".shade") if False else None
         # sign board hanging from the awning front
         g.box(10, 17, 0, 18, 21, 1, "trim")
         g.box(10, 17, 0, 11, 21, 1, "bark"); g.box(17, 17, 0, 18, 21, 1, "bark")

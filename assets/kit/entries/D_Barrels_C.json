@@ -27,21 +27,21 @@
     8.0
   ],
   "meshSizeStuds": [
-    8.5,
+    9.5,
     5.5,
     6.5
   ],
   "pivotOffset": [
-    0.25,
+    -0.25,
     -2.75,
     0.75
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 282,
+  "tris": 280,
   "budget": 2000,
   "overBudget": false,
-  "voxelCount": 1020,
+  "voxelCount": 1032,
   "atlas": {
     "width": 256,
     "height": 128,
@@ -52,14 +52,14 @@
       "name": "D_Barrels_C",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 282,
+      "tris": 280,
       "size": [
-        8.5,
+        9.5,
         5.5,
         6.5
       ],
       "centre": [
-        -0.25,
+        0.25,
         2.75,
         -0.75
       ],
@@ -67,12 +67,12 @@
       "colour": null
     }
   ],
-  "geometryHash": "c19055c339006aa9",
+  "geometryHash": "e977c954f171ed23",
   "textureHash": {
-    "meadow": "86a0be906fce152c",
-    "candy": "f5a5722306d9303f",
-    "crystal": "92041f4d96a42070",
-    "storm": "a001865bb4f92e63"
+    "meadow": "bbffc2cd89acb3f7",
+    "candy": "6a0afae2634126d5",
+    "crystal": "108f88b46e7527e0",
+    "storm": "668a1ea14af49762"
   },
   "files": {
     "glb": "assets/kit/meshes/D_Barrels_C.glb",
@@ -87,9 +87,9 @@
   },
   "timings": {
     "build": 0.002,
-    "mesh": 0.001,
-    "bake": 0.029,
-    "render": 0.296
+    "mesh": 0.006,
+    "bake": 0.11,
+    "render": 1.225
   },
   "roblox": {
     "model": null,
