@@ -117,30 +117,63 @@ Every build also bakes each piece for every palette the committed layouts place 
 scanned from `assets/world/layouts/` by `layoutfmt.placements()`: a piece's own `palette`, else its chunk's or its
 file's), so unique pieces always have their stage's or area's texture; `build.py --all` writes every palette's atlas.
 
-## Upload (one upload agent, batches of up to 50)
+## Upload (one upload agent; packed: one Model upload per pack)
 
 Uploads go through the Studio MCP tool `open_cloud_invoke`, only for files inside the Mac folder
 `/Users/cam77/Documents/Roblox/SplatAndTame/assets` (we use `assets/kit_upload/` there).
 
-0. `python3 tools/voxel/build.py --all --jobs 2 --no-preview` (binaries are not in git; this recreates them).
-1. `python3 tools/voxel/upload.py batch --limit 50 --stage --out /tmp/batch.json`
-   Lists every piece whose Model or palette texture is new or changed (by geometry, GLB and texture hashes), the
-   area atlas of every palette those pieces use (`atlas|<palette>` jobs, first), and copies the files to
-   `/mnt/user-data/outputs/kit_upload/`. Each job has `key`, `kind`, `staged`, `device`, `contentType` and the exact
-   `body`. A unique piece's primary texture rides inside its Model (the importer uploads it), so it is not a job.
-   Per island, upload only what is placed: `upload.py batch --layouts assets/world/layouts/Candy` takes the pieces
-   those layouts place, their palettes' atlases and the island's landmark assembly.
-2. `device_commit_files` the staged files to their `device` paths (`force: true`, up to 50 per call).
-3. `list_roblox_studios`, take the "Splat & Tame (placeId: 131029268201094)" id (it changes when Studio restarts),
-   then per job: `open_cloud_invoke(POST, /assets/v1/assets, body = job.body, files = [{name: "fileContent", path:
-   job.device, contentType: job.contentType}], scopes = ["asset:read", "asset:write"])`. Poll
-   `GET /assets/v1/operations/<id>` until `done` (Models took 5 to 40 s, Images about 2 s). Collect
-   `[{"key", "assetId", "operationId"}]` into `/tmp/results.json`; note any `moderationState` other than Approved.
-4. `python3 tools/voxel/upload.py record-batch /tmp/results.json`
-5. Mesh ids: for each Model, `GET /asset-delivery-api/v1/assetId/<modelId>` gives `location`; `curl -o
-   /tmp/rbxm/<KitId>.rbxm "<location without encoding=zstd&>"` (gzip and plain are handled). Then
-   `python3 tools/voxel/upload.py rbxm-batch /tmp/rbxm` records every part's mesh id and the importer's texture id.
-6. `python3 tools/voxel/build.py --manifest-only` (record commands already do this). `upload.py status` summarises.
+A Model upload of a GLB returns one asset id, but the importer still makes a mesh asset per mesh node and an Image
+asset per embedded texture, and the downloaded Model (.rbxm) lists every MeshPart with its mesh id and texture id. So
+`upload.py pack` puts many pieces and many textures into one GLB (`voxkit/pack.py`):
+- every piece's own nodes, copied unchanged from its built GLB, under a parent node `KIT__<KitId>` (a unique piece's
+  primary texture is embedded, as before);
+- every other image (a unique piece's other palettes, each area atlas) as a texture carrier: a 1-stud cube named
+  `TX__<KitId>__<palette>` or `TX__atlas__<palette>` whose material embeds the PNG, under `Textures`;
+- a sidecar `<pack>.json` mapping every node name back to its KitId or (KitId, palette).
+
+Proved 11 Dec 2026 with `proof_001` (10 hub pieces, 10 per-palette textures and the hub atlas: 28 meshes, 0.9 MB):
+one upload, approved in about 30 s. Every mesh came back at its exact size (MeshSize = the manifest part size),
+every texture is its own Image asset (`assetType Image`, `moderationState Approved`, so moderation still applies per
+image), and the ids work on new MeshParts: KitLoader spawned all 10 pieces from the recorded ids in both palettes
+(hub from carriers, meadow from the embedded primaries) and all 20 TextureIDs loaded. The importer renamed a MeshPart
+that shared its parent's name by appending "2" (hence `KIT__` parents; `record-pack` also accepts the suffix).
+
+0. `python3 tools/voxel/build.py --all --jobs 2 --no-preview` and `build.py farlod` (binaries are not in git).
+1. `python3 tools/voxel/upload.py pack --layouts assets/world/layouts/<Island> --prefix <Island> --out /tmp/packs.json`
+   writes the packs to `/mnt/user-data/outputs/kit_upload/packs/` (`--dir` to change). Limits per pack:
+   `--max-mb 18` (Open Cloud takes 20 MB per asset), `--max-meshes 300`, `--max-tris 400000`; a single mesh over
+   20,000 triangles is refused (the importer decimates above that; no kit mesh is near it, the largest is 9,092).
+   Only the 28-mesh proof size is tested: if the importer rejects a full pack, lower `--max-meshes` and `--max-mb`.
+2. `device_commit_files` each pack GLB to its `device` path (`.../assets/kit_upload/packs/<pack>.glb`, `force: true`).
+3. `list_roblox_studios` for the "Splat & Tame" id, then per pack: `open_cloud_invoke(POST, /assets/v1/assets,
+   body = pack.body, files = [{name: "fileContent", path: pack.device, contentType: "model/gltf-binary"}], scopes =
+   ["asset:read", "asset:write"])`; poll `GET /assets/v1/operations/<id>` (about every 20 s) until `done`.
+4. `GET /asset-delivery-api/v1/assetId/<modelId>` gives `location`; from the sandbox, `curl -o /tmp/rbxm/<pack>.rbxm
+   "<location without encoding=zstd&>"` (fts.rbxcdn.com is reachable; otherwise curl it on the Mac with device_bash).
+5. `python3 tools/voxel/upload.py record-pack <pack>.json <modelId> /tmp/rbxm/<pack>.rbxm --op <operationId>`
+   records every piece (Model id, part mesh ids, the embedded primary texture) and then every carrier texture, and
+   regenerates the manifest. It exits non-zero if a node is missing from the .rbxm or a carrier has no texture.
+6. `upload.py status` summarises.
+
+Calls per pack: one POST, two to four polls, one asset-delivery GET (the file copy is one device_commit_files call
+for all packs). Packing with the defaults (local build, 11 Dec):
+
+| Batch | Upload jobs (models + images) | Packs | open_cloud_invoke calls, about |
+| --- | --- | --- | --- |
+| Meadow | 750 (239 + 511) | 3 | 15 to 18 |
+| Candy | 721 (193 + 528) | 3 | 15 to 18 |
+| Crystal | 586 (144 + 442) | 3 | 15 to 18 |
+| Storm | 511 (177 + 334) | 3 | 15 to 18 |
+| Hub | 81 (41 + 40) | 1 | 5 to 6 |
+| All | 2,649 | 13 | 65 to 80 (per-job: 2,649 uploads, about 5,300 polls and 239+ downloads) |
+
+The first pack of an island carries the pieces (about 18 MB, 220 to 285 meshes); the rest are carriers. The old
+per-job flow still works for single fixes: `upload.py batch ...`, `record-batch`, `rbxm-batch` (below).
+
+Per-job flow: `upload.py batch --limit 50 --stage --out /tmp/batch.json` lists every changed or never-uploaded piece
+(Model), per-palette Image and area atlas with `key`, `kind`, `staged`, `device`, `contentType` and the exact `body`;
+upload each with the call in step 3, collect `[{"key", "assetId", "operationId"}]` and run `upload.py record-batch`;
+then download each Model's .rbxm into one folder and run `upload.py rbxm-batch <folder>`.
 
 `assets/kit/uploaded_ids.json` keeps `geometryHash`, `glbHash` and per-palette `textureHash` per piece, and
 `images.<palette>` (`imageId`, `atlasHash`) per area atlas; the manifest drops any id whose art has changed, and
@@ -181,8 +214,8 @@ it built, attribute `BuiltBy = "BuildStages"`), `setStreaming()`. Output follows
   NE, SW, SE, Atomic; a piece outside the cell goes to the quadrant on its side), `Collision` (merged manifest boxes
   of pieces with `boxes`, the layout's `collision` list, fall barriers) and `Functional` (Persistent: StageZone,
   SpawnZone, Waypoint, Gate with the arch, Barrier and Sign + SurfaceGui, Chest and EggAltar (EggId) with a
-  ProximityPrompt, Stands (UpgradeId, Slot), BouncePad (LaunchVelocity), GliderPad (To), AlphaSpot (Radius),
-  FlockNest, Summit (Badge; no World tag yet)).
+  ProximityPrompt, Stands (UpgradeId, Slot, Kit), BouncePad (LaunchVelocity), GliderPad (To), AlphaSpot (Radius),
+  FlockNest, Summit (tag Summit, Badge)).
 - `Islands.<Island>.Shell`: `Underside` (Persistent; every shell piece in its own palette, no collision), one Atomic
   `Massif_<col>_<row>` per cell for massif pieces (merged WorldGround collision), and the island's chunks, each built
   like a stage without a StageZone.
@@ -192,7 +225,7 @@ it built, attribute `BuiltBy = "BuildStages"`), `setStreaming()`. Output follows
   (collisionSlabs, fall barriers split at the Puff Bridge gap), `Underside` (Persistent) and `Functional`
   (Persistent): `Portals.Portal_<Island>` (arch + `Pad` 10 x 17 x 2 in the passage, tag IslandGate, IslandId: the
   Travel.luau gate), `EggShop` (shop art + `EggSlot1..4` Models, tag EggStand, Slot, with a Prompt anchor part),
-  `Leaderboard` (attribute Board = HighestStage), `Fountain` with `FlockRing` (Radius), `PuffBridge` (ToStage).
+  `Leaderboard` (tag Leaderboard, Board = HighestStage), `Fountain` with `FlockRing` (tag FlockRing, Radius), `PuffBridge` (ToStage).
 - `Workspace.Plots.Plot1..8` (`buildHub`), per World.PlotParts: `Art.Plot` (Atomic), `Spawn` (SpawnLocation on the
   pad top, Neutral, invisible), `Pen` (invisible, top at the pen floor), `StartSpawnZone`, `Stands` (one Model per
   stand, named `<UpgradeId>Stand`, tag UpgradeStand, attributes UpgradeId, Slot, Kit; the kit piece inside),
@@ -262,7 +295,7 @@ Stage files `assets/world/layouts/<Island>/<StageId>.json`. Stage-local studs: o
 | `functional.spawnZones[]` | `{p, size, yaw?}` |
 | `functional.chest` | `{p, yaw}` (p.y may be above the floor); the role `chest` piece is the art, else O_PaintChest_A |
 | `functional.eggAltar` | `{p, yaw, eggId?, kit?}` -> EggAltar Model (tag EggAltar, attributes StageId, EggId) |
-| `functional.stands[]` | `{p, yaw, kit?, upgradeId?, slot?}`; adopts the role `stand` piece within 1.5 studs, else spawns `kit` or O_UpgradeStand_<slot> |
+| `functional.stands[]` | `{p, yaw, kit?, upgradeId?, slot?}`; adopts the role `stand` piece within 1.5 studs, else spawns `kit` or O_UpgradeStand_<slot>. UpgradeId: `upgradeId`, else the O_UpgradeStand_<n> art's upgrade, else the slot's, both by Config.Upgrades standOrder (1 Fire Rate, 2 Range, 3 Paint Power, 4 Pen Space) |
 | `functional.bouncePads[]` | `{p, yaw?, kit?, launch}`; `launchVelocity` becomes `launch`; role `bouncePad` pieces without an entry get (0, 70, 0) |
 | `functional.gliderPad` (alias `glider`) | `{p, yaw?, to?}` -> GliderPad Part (attribute To); a role `gliderPad` piece alone also makes one |
 | `functional.alphaSpot` (aliases `alpha`, `alphaSpawn`) | `{p, radius?}` (`ring` becomes `radius`) -> AlphaSpot Part |

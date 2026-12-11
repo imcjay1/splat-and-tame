@@ -9,6 +9,12 @@ that come back in assets/kit/uploaded_ids.json (one writer: the upload agent). S
       pieces) and per-palette Images (unique pieces), with file paths, staged paths, Mac device paths and the request
       body for each. --layouts uploads only what those stage layouts place (plus their palettes' atlases and the
       island's landmark assemblies); --stage copies the files to the staging folder.
+  python3 tools/voxel/upload.py pack [names] --layouts DIR ... [--prefix Meadow] [--max-mb 18] [--max-meshes 300]
+                                    [--max-tris 400000] [--out /tmp/packs.json]
+      The packed route (README "Upload"): the same pending jobs bundled into pack GLBs (voxkit/pack.py), one Model
+      upload each; every extra image rides as a texture-carrier node. Writes <pack>.glb and its <pack>.json sidecar.
+  python3 tools/voxel/upload.py record-pack <pack>.json <modelId> <pack>.rbxm [--op <operationId>]
+      Records every piece and texture of one uploaded pack from its downloaded .rbxm.
   python3 tools/voxel/upload.py record-batch /tmp/results.json
       results: [{"key": "<job key>", "assetId": "...", "operationId": "..."}, ...]  (job keys come from batch)
   python3 tools/voxel/upload.py rbxm-batch /tmp/rbxm/
@@ -197,6 +203,118 @@ def cmd_rbxm_batch(a):
     print(f"recorded mesh ids for {n} models; manifest regenerated")
 
 
+PACK_DIR = f"{STAGE}/packs"
+
+
+def cmd_pack(a):
+    """Bundle pending jobs into pack GLBs (voxkit/pack.py): one Model upload per pack instead of one per job."""
+    from voxkit import pack
+    jobs = pending(a.names, a.examples, a.layouts)
+    ents = kit.all_entries(include_examples=a.examples)
+    sizes, tris, parts = {}, {}, {}
+    for j in jobs:
+        path = os.path.join(kit.REPO, j["file"])
+        sizes[j["key"]] = os.path.getsize(path)
+        if j["kind"] == "Model":
+            e = ents[j["kitId"]]
+            tris[j["key"]] = e["tris"]
+            parts[j["key"]] = max(1, len(e.get("parts") or []))
+    groups = pack.plan(jobs, sizes, tris, parts, int(a.max_mb * 1024 * 1024), a.max_meshes, a.max_tris)
+    if a.limit_packs:
+        groups = groups[:a.limit_packs]
+    out_dir = a.dir or PACK_DIR
+    os.makedirs(out_dir, exist_ok=True)
+    index = []
+    for n, grp in enumerate(groups, 1):
+        name = f"{a.prefix}_{n:03d}"
+        w = pack.PackWriter(name)
+        side = {"pack": name, "parts": {}, "kits": {}, "textures": {}}
+        k = 0
+        carriers = []
+        for j in grp:
+            at = ((k % 16) * 40.0, 0.0, (k // 16) * 40.0)  # a readable grid when the Model is opened in Studio
+            k += 1
+            if j["kind"] == "Model":
+                e = ents[j["kitId"]]
+                for nm in w.add_glb(os.path.join(kit.REPO, j["file"]), f"KIT__{j['kitId']}", at):
+                    side["parts"][nm] = j["kitId"]
+                side["kits"][j["kitId"]] = {"geometryHash": e["geometryHash"], "glbHash": e.get("glbHash")}
+            else:
+                cn = pack.carrier_name(j["kitId"], j["palette"])
+                carriers.append(w.add_carrier(cn, os.path.join(kit.REPO, j["file"]), (at[0], -40.0, at[2])))
+                side["textures"][cn] = {"kitId": j["kitId"], "palette": j["palette"]}
+        w.add_group("Textures", carriers)
+        glb = os.path.join(out_dir, f"{name}.glb")
+        size = w.save(glb)
+        side.update(bytes=size, meshes=w.meshes, tris=w.tris, jobs=[j["key"] for j in grp])
+        with open(os.path.join(out_dir, f"{name}.json"), "w") as fh:
+            json.dump(side, fh, indent=1)
+        models = sum(j["kind"] == "Model" for j in grp)
+        index.append({"key": f"pack|{name}", "pack": name, "file": glb, "sidecar": os.path.join(out_dir, f"{name}.json"),
+                      "device": f"{MAC_DIR}/packs/{name}.glb", "contentType": "model/gltf-binary",
+                      "models": models, "images": len(grp) - models, "bytes": size, "meshes": w.meshes, "tris": w.tris,
+                      "body": {"request": {"assetType": "Model", "displayName": f"KitPack {name}"[:50],
+                                           "description": f"Splat and Tame voxel kit pack {name}: {models} pieces, "
+                                                          f"{len(grp) - models} textures",
+                                           "creationContext": {"creator": {"userId": USER_ID}}}}})
+        print(f"  {name}: {models} pieces, {len(grp) - models} textures, {w.meshes} meshes, {w.tris} tris, "
+              f"{size / 1048576:.1f} MB")
+    out = {"count": len(index), "jobs_covered": sum(len(g) for g in groups), "jobs_pending": len(jobs),
+           "endpoint": "/assets/v1/assets", "scopes": ["asset:read", "asset:write"], "packs": index}
+    if a.out:
+        with open(a.out, "w") as fh:
+            json.dump(out, fh, indent=1)
+    print(f"{len(index)} packs cover {out['jobs_covered']} of {len(jobs)} upload jobs -> {out_dir}"
+          + (f"; index -> {a.out}" if a.out else ""))
+
+
+def cmd_record_pack(a):
+    """Record one uploaded pack: its Model id, then every MeshPart's mesh id and texture id from the .rbxm."""
+    import rbxm_ids
+    from voxkit import pack
+    side = json.load(open(a.sidecar))
+    parts = rbxm_ids.parse(a.rbxm)
+    by_kit: dict[str, list] = {}
+    carriers, missing = [], []
+    seen = set()
+    for p in parts:
+        name = p["name"]
+        if name not in side["parts"] and name not in side["textures"]:
+            # the importer suffixes a MeshPart that shares its parent's name ("H_Fountain_A2"; packs made before
+            # parents were named KIT__<KitId>)
+            if name[-1:].isdigit() and name[:-1] in side["parts"] and name[:-1] not in seen:
+                name = name[:-1]
+        seen.add(name)
+        clean = {"name": name, "meshId": (p["meshId"] or "").split("//")[-1] or None,
+                 "textureId": (p["textureId"] or "").split("//")[-1] or None}
+        if name in side["textures"]:
+            carriers.append((side["textures"][name], clean))
+        elif name in side["parts"]:
+            by_kit.setdefault(side["parts"][name], []).append(clean)
+    # models first: record_upload(model) starts a piece's record afresh, then the carrier textures join it
+    for kid in side["kits"]:
+        kit.record_upload(kid, "model", a.model_id, operation=a.op or f"pack:{side['pack']}")
+        kit.record_upload(kid, "parts", parts=by_kit.get(kid, []))
+    tex_found = 0
+    for car, clean in carriers:
+        if not clean["textureId"]:
+            missing.append(clean["name"])
+            continue
+        if car["kitId"]:
+            kit.record_upload(car["kitId"], "image", clean["textureId"], palette=car["palette"],
+                              operation=f"pack:{side['pack']}")
+        else:
+            kit.record_atlas(car["palette"], clean["textureId"], operation=f"pack:{side['pack']}")
+        tex_found += 1
+    lost = sorted(set(side["parts"]) - seen) + sorted(set(side["textures"]) - seen)
+    kit.manifest()
+    print(f"pack {side['pack']}: {len(side['kits'])} pieces ({sum(len(v) for v in by_kit.values())} MeshParts), "
+          f"{tex_found} textures recorded; manifest regenerated")
+    if missing or lost:
+        print(f"  WARNING: no texture id on {missing}; not in the .rbxm: {lost[:10]}")
+        sys.exit(1)
+
+
 def cmd_record(a):
     if a.kind == "model":
         kit.record_upload(a.kid, "model", a.args[0], operation=a.op)
@@ -254,9 +372,25 @@ def main():
     s.add_argument("args", nargs="+")
     s.add_argument("--op", default=None)
     sub.add_parser("status")
+    pk = sub.add_parser("pack")
+    pk.add_argument("names", nargs="*")
+    pk.add_argument("--layouts", nargs="+", default=None, help="layout JSON files or folders: pack only what they place")
+    pk.add_argument("--examples", action="store_true")
+    pk.add_argument("--max-mb", type=float, default=18.0, help="pack file size (Open Cloud takes 20 MB per asset)")
+    pk.add_argument("--max-meshes", type=int, default=300)
+    pk.add_argument("--max-tris", type=int, default=400000)
+    pk.add_argument("--limit-packs", type=int, default=0)
+    pk.add_argument("--prefix", default="pack")
+    pk.add_argument("--dir", default=None, help=f"output folder (default {PACK_DIR})")
+    pk.add_argument("--out", default=None, help="index JSON of the pack upload jobs")
+    rp = sub.add_parser("record-pack")
+    rp.add_argument("sidecar")
+    rp.add_argument("model_id")
+    rp.add_argument("rbxm")
+    rp.add_argument("--op", default=None)
     a = ap.parse_args()
     {"batch": cmd_batch, "record-batch": cmd_record_batch, "rbxm-batch": cmd_rbxm_batch, "record": cmd_record,
-     "status": cmd_status}[a.cmd](a)
+     "status": cmd_status, "pack": cmd_pack, "record-pack": cmd_record_pack}[a.cmd](a)
 
 
 if __name__ == "__main__":

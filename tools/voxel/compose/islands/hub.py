@@ -17,6 +17,23 @@ from ..core import meta, rot, yaw_for, foot, piece_stats
 from ..spec import LAYOUTS
 
 STAND_KIT = "G_Sign_Stage_A"
+UPGRADES = os.path.join(os.path.dirname(LAYOUTS), "..", "..", "src", "Shared", "Config", "Upgrades.luau")
+
+
+def upgrade_order() -> list[str]:
+    """Config.Upgrades ids by standOrder (1 = the stand nearest the plot spawn)."""
+    import re
+    src = open(os.path.normpath(UPGRADES)).read()
+    found = re.findall(r'id\s*=\s*"(\w+)".*?standOrder\s*=\s*(\d+)', src, re.S)
+    return [i for i, _ in sorted(found, key=lambda t: int(t[1]))]
+
+
+def assign_upgrades(stands: list[dict], spawn: list[float]) -> None:
+    """upgradeId on each plot stand: nearest the spawn pad gets standOrder 1, ties by slot (BuildStages reads it)."""
+    sp = np.array(spawn, float)
+    order = sorted(stands, key=lambda st: (round(float(np.linalg.norm(np.array(st["p"], float) - sp)) * 2), st["slot"]))
+    for st, uid in zip(order, upgrade_order()):
+        st["upgradeId"] = uid
 
 
 class Hub:
@@ -126,6 +143,7 @@ class Hub:
                                    "note": "sign-post stand (SurfaceGui plate faces the plot front)"})
                 else:
                     info[role] = {"p": pc["p"], "yaw": pc["yaw"]}
+            assign_upgrades(stands, info["spawn"]["p"])
             info["stands"] = stands
             # pen fence: three F_Fence_8 panels a side round a 24 x 24 lawn, a gate in the middle of the front
             for side in range(4):

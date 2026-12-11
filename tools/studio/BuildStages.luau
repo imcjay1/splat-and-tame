@@ -683,14 +683,29 @@ function BuildStages.buildStage(stageId: string, layoutOverride: any?): (Model, 
 		end
 	end
 
-	-- stands: functional entries adopt the role "stand" piece at the same spot, else spawn their kit (or slot's)
+	-- stands: functional entries adopt the role "stand" piece at the same spot, else spawn their kit (or slot's).
+	-- UpgradeId: the entry's upgradeId, else the art's (O_UpgradeStand_<n> shows Config.Upgrades standOrder n),
+	-- else the slot's (slot n = standOrder n). A role "stand" piece with no entry takes the next free slot.
+	local function upgradeFor(slot: number, kitId: string?): string?
+		local n = kitId and tonumber(string.match(kitId, "^O_UpgradeStand_(%d)"))
+		return S().upgrades[n or slot]
+	end
+	local used: { [Instance]: boolean } = {}
+	local nextSlot = 1
 	for i, st in f.stands or {} do
 		local r = rolePiece(placed, "stand", st.p)
-		local m = if r then r.model else spawnPiece(st.kit or string.format(DEFAULT_KIT.stand, math.clamp(st.slot or i, 1, 4)), pal, cfAt(st.p, st.yaw), stands, { 8, 12, 6 }, "func")
-		tag(m, "UpgradeStand", { UpgradeId = st.upgradeId, Slot = st.slot or i })
+		local slot = st.slot or i
+		local kitId = if r then r.pc.kit else (st.kit or string.format(DEFAULT_KIT.stand, math.clamp(slot, 1, 4)))
+		local m = if r then r.model else spawnPiece(kitId, pal, cfAt(st.p, st.yaw), stands, { 8, 12, 6 }, "func")
+		tag(m, "UpgradeStand", { UpgradeId = st.upgradeId or upgradeFor(slot, kitId), Slot = slot, Kit = kitId })
+		used[m] = true
+		nextSlot = math.max(nextSlot, slot + 1)
 	end
 	for _, r in placed.stand or {} do
-		CollectionService:AddTag(r.model, "UpgradeStand")
+		if not used[r.model] then
+			tag(r.model, "UpgradeStand", { UpgradeId = upgradeFor(nextSlot, r.pc.kit), Slot = nextSlot, Kit = r.pc.kit })
+			nextSlot += 1
+		end
 	end
 
 	-- pads: functional Part on the pad top; art is the role piece at that spot, else the default kit piece
@@ -742,10 +757,9 @@ function BuildStages.buildStage(stageId: string, layoutOverride: any?): (Model, 
 		local n = invisiblePart("FlockNest", Vector3.new(4, 1, 4), cfAt(nest.p) * CFrame.new(0, 0.5, 0), func)
 		tag(n, "FlockNest", { StageId = stageId })
 	end
-	if f.summit then -- no World tag yet: a named marker (contract request in the tools4 report)
+	if f.summit then
 		local m = invisiblePart("Summit", Vector3.new(8, 1, 8), cfAt(f.summit.p) * CFrame.new(0, 0.5, 0), func)
-		m:SetAttribute("StageId", stageId)
-		m:SetAttribute("Badge", f.summit.badge)
+		tag(m, "Summit", { StageId = stageId, Badge = f.summit.badge })
 	end
 
 	stage.Parent = stagesFolder
@@ -1174,12 +1188,12 @@ function BuildStages.buildHub(force: boolean?): (Model?, any)
 			tag(m, "EggStand", { Slot = es.slot })
 		end
 	end
-	-- leaderboard (no World tag yet: attribute Board), fountain and the Golden Flock ring
+	-- leaderboard (tag Leaderboard, attribute Board), fountain and the Golden Flock ring (tag FlockRing)
 	if f.leaderboard then
 		local m = newModel("Leaderboard", func)
 		adopt(placed, "leaderboard", f.leaderboard.p, m)
 		m.WorldPivot = at(f.leaderboard.p, f.leaderboard.yaw)
-		m:SetAttribute("Board", "HighestStage")
+		tag(m, "Leaderboard", { Board = f.leaderboard.board or "HighestStage" })
 	end
 	local fountain = rolePiece(placed, "fountain", nil)
 	if fountain or f.flockRing then
@@ -1190,7 +1204,7 @@ function BuildStages.buildHub(force: boolean?): (Model?, any)
 		end
 		if f.flockRing then
 			local ring = invisiblePart("FlockRing", Vector3.new(4, 1, 4), at(f.flockRing.p) * CFrame.new(0, 0.5, 0), m)
-			ring:SetAttribute("Radius", f.flockRing.radius)
+			tag(ring, "FlockRing", { Radius = f.flockRing.radius })
 		end
 	end
 	if f.puffBridge then
@@ -1226,6 +1240,8 @@ function BuildStages.buildHub(force: boolean?): (Model?, any)
 	return hub, stats
 end
 
+-- Stand UpgradeIds come from the hub layout (compose writes upgradeId by Config.Upgrades standOrder); the distance
+-- rule in buildPlot is only the fallback for a layout without them.
 -- Removes the built hub and the plots this tool built (legacy plots stay).
 function BuildStages.clearHub()
 	local hub = workspace:FindFirstChild(hubFolderName())
