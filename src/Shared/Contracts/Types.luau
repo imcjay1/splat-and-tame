@@ -8,6 +8,27 @@ export type UpgradeId = "BlasterRange" | "FireRate" | "PaintStrength" | "PenSpac
 export type IslandId = "Home" | "Meadow" | "Candy" | "Crystal" | "Storm"
 export type CreatureId = string -- key into Config.Creatures
 export type CreatureUid = string -- unique per owned or live creature, "c_<serverJobShort>_<counter>"
+export type StageId = string -- "<IslandId>_<NN>", NN = 01..20, e.g. "Meadow_07"; "Home" = hub (travel target only)
+export type PetTrait = "Paint" | "Coins" | "Luck" | "Speed" | "Reach"
+export type StageMechanic = "Outpost" | "Alpha" | "Chest" | "FlockNest" | "BouncePads" | "Spotlight" | "Weather" | "Summit"
+
+-- One requirement of a stage gate (Config.Stages[i].gate). All must hold to unlock.
+export type GateRequirement =
+	{ kind: "Coins", amount: number } -- spent when the gate opens; every other kind is only checked
+	| { kind: "Tames", count: number } -- lifetime tames (stats.tames)
+	| { kind: "IndexSpecies", islandId: IslandId, count: number } -- distinct Common..Legendary species of that island in the index
+	| { kind: "Rebirths", count: number }
+	| { kind: "Upgrade", upgradeId: UpgradeId, level: number }
+-- The previous stage (order - 1) must always be unlocked; it is implicit, never listed.
+
+-- What the first entry into a stage grants, once (Config.Stages[i].firstEntry; PlayerData.stageVisited).
+export type FirstEntryReward =
+	{ kind: "Coins", incomeSeconds: number, min: number } -- seconds of current income, never below min
+	| { kind: "Egg", eggId: string } -- free egg roll (TameResult source "Egg")
+	| { kind: "LuckBoost", minutes: number }
+	| { kind: "PetSlot" } -- +1 pet slot, up to Config.Pets.slotsMax
+	| { kind: "Alpha", creatureId: CreatureId } -- reserved Alpha spawn on this stage
+	| { kind: "Badge", badgeKey: string } -- Roblox badge, id in Config.Badges
 
 -- A creature the player owns (lives in the pen). Saved inside PlayerData.pen.
 export type OwnedCreature = {
@@ -17,7 +38,12 @@ export type OwnedCreature = {
 	finish: FinishId,
 	tamedAt: number, -- os.time()
 	islandId: IslandId, -- where it was tamed
+	stageOrder: number, -- Stage.order where tamed (stage eggs: the altar's stage; hub eggs: max(1, highestStage - 2))
+	petXp: number, -- lifetime pet XP; level derives from Config.Pets
 }
+
+-- Summed pet buffs after Config.Pets.caps (0.25 = +25%). In ClientState.petBuffs.
+export type PetBuffs = { Paint: number, Coins: number, Luck: number, Speed: number, Reach: number }
 
 -- Result of one tame, sent to the tamer and used for the cinematic.
 export type TameResult = {
@@ -30,7 +56,7 @@ export type TameResult = {
 	isNewToIndex: boolean,
 	penFull: boolean, -- true: creature was not added to the pen (see Economy rules)
 	incomePerSecond: number, -- this creature's contribution
-	source: "Tag" | "Egg" | "Flock" | "Lure" | "Pity",
+	source: "Tag" | "Egg" | "Flock" | "Lure" | "Pity" | "Alpha", -- chests pay coins only, never a TameResult
 }
 
 export type ResultCode =
@@ -45,6 +71,8 @@ export type ResultCode =
 	| "Invalid"
 	| "RateLimited"
 	| "Busy"
+	| "NoSlot" -- EquipPet: every pet slot is in use
+	| "TooFar" -- UnlockStage / BuyStageEgg: not close enough to the gate or altar
 
 export type ActionResult = {
 	ok: boolean,

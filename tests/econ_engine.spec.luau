@@ -361,7 +361,12 @@ t.test("index reward: needs full set, once, boosts income", function()
 	t.eq(E.claimIndexReward(s, ctx, "Meadow").code, "NotReady")
 	t.eq(E.claimIndexReward(s, ctx, "Home").code, "Invalid")
 	t.eq(E.claimIndexReward(s, ctx, "Narnia").code, "Invalid")
-	for _, id in { "PuffBun", "Mudlet", "Emberbrush", "Glimmerhorn" } do tame(s, ctx, id) end
+	-- The Meadow set is 9 species since the world spec (4.3).
+	for _, id in { "PuffBun", "Hopsprout", "Pebblit", "Mudlet", "Burrowpup", "Emberbrush", "Mossloth", "Glimmerhorn" } do
+		tame(s, ctx, id)
+	end
+	t.eq(E.claimIndexReward(s, ctx, "Meadow").code, "NotReady", "Bloomtrunk still missing")
+	tame(s, ctx, "Bloomtrunk")
 	local before = E.incomePerSecond(s, NOW)
 	local r = E.claimIndexReward(s, ctx, "Meadow")
 	t.ok(r.ok); t.eq(r.data.boost, 0.1)
@@ -376,17 +381,20 @@ t.test("rebirth: cost, resets, keeps pen/index/rewards, multiplier", function()
 	s.data.islands.Crystal = true
 	s.data.indexRewards.Meadow = true
 	t.eq(E.rebirth(s, ctx).code, "NotEnoughCoins")
-	s.data.coins = 1000000
+	-- Economy rebase (world spec 4.5.4): rebirth costs 2e8 x 6 ^ rebirths.
+	s.data.coins = 2e8
 	local r = E.rebirth(s, ctx)
 	t.ok(r.ok); t.eq(r.data.rebirths, 1); t.eq(r.data.multiplier, 1.5)
 	t.eq(s.data.coins, 0); t.eq(s.data.upgrades.FireRate, 1); t.eq(#s.data.pen, 3)
+	-- The live engine still resets islands here. The v2 contract (PlayerData.resetForRebirth) keeps
+	-- islands and stages: Economy flips these two lines when it moves rebirth onto that helper.
 	t.ok(s.data.islands.Meadow and s.data.islands.Home); t.ok(not s.data.islands.Crystal)
 	t.ok(s.data.islands.Candy, "free island reopens from lifetime tames")
 	t.ok(s.data.indexRewards.Meadow); t.eq(s.data.index.PuffBun.count, 3)
 	t.eq(s.data.lifetimeCoins, 0)
-	s.data.coins = 2999999
-	t.eq(E.rebirth(s, ctx).code, "NotEnoughCoins", "second costs 3,000,000")
-	s.data.coins = 3000000
+	s.data.coins = 1.2e9 - 1
+	t.eq(E.rebirth(s, ctx).code, "NotEnoughCoins", "second costs 1,200,000,000")
+	s.data.coins = 1.2e9
 	t.ok(E.rebirth(s, ctx).ok)
 end)
 

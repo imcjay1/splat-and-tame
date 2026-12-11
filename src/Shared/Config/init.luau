@@ -17,6 +17,9 @@ local Config = {
 	Economy = require(script.Economy),
 	Products = require(script.Products),
 	Icons = require(script.Icons),
+	Stages = require(script.Stages),
+	Pets = require(script.Pets),
+	Badges = require(script.Badges),
 }
 
 -- Lookups by id (built once)
@@ -34,7 +37,18 @@ Config.CreatureById = byId(Config.Creatures)
 Config.IslandById = byId(Config.Islands)
 Config.UpgradeById = byId(Config.Upgrades)
 Config.EggById = byId(EggsModule.Eggs)
+Config.StageEggById = byId(EggsModule.StageEggs)
 Config.ProductById = byId(Config.Products)
+Config.StageById = byId(Config.Stages)
+Config.BadgeById = byId(Config.Badges)
+-- Config.Stages[order] is the stage with that order (Schema checks the list is sorted).
+-- First stage of each island, e.g. IslandFirstStage.Candy = Candy_01's Stage.
+Config.IslandFirstStage = {} :: { [string]: any }
+for _, stage in Config.Stages do
+	if stage.index == 1 then
+		Config.IslandFirstStage[stage.island] = stage
+	end
+end
 
 if RunService:IsServer() then
 	local errors = require(script.Schema).validate(Config :: any)

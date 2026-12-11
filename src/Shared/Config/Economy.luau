@@ -17,12 +17,34 @@ local Economy = {
 	offlineMinSeconds = 120, -- below this nothing is shown
 	offlineAutoClaimSeconds = 60,
 
-	-- Rebirth: keeps pen and index; resets coins, upgrades and islands (except Home and Meadow)
+	-- Rebirth (world spec 4.5.4, Cameron 11 Dec): resets coins and upgrade levels ONLY (see
+	-- PlayerData.resetForRebirth). Keeps islands, stages, waypoints, chests, pen, index, pets and pet levels.
+	-- Glassreach's gate needs 1 rebirth and Thunderhead's needs 2 (Config.Stages gates).
 	rebirth = {
-		baseCost = 1000000,
-		costGrowth = 3, -- cost = baseCost * costGrowth ^ rebirths
+		baseCost = 2e8,
+		costGrowth = 6, -- cost = baseCost * costGrowth ^ rebirths
 		multiplierPerRebirth = 0.5, -- income multiplier = 1 + rebirths * this
+		minHighestStage = 40, -- rebirth is offered once PlayerData.highestStage >= this
 	},
+
+	-- Stages (world spec 4.1). Config.Stages holds the per-stage values; these are the formulas they follow.
+	stage = {
+		incomeGrowth = 1.16, -- Stage.incomeScale = incomeGrowth ^ (order - 1)
+		toughnessGrowth = 1.05, -- Stage.toughness = toughnessGrowth ^ (order - 1)
+		hubEggStageOffset = 2, -- hub egg tames record stageOrder = max(1, highestStage - this)
+		gateRadius = 24, -- studs from a StageGate for UnlockStage and the gate prompt
+		travelCooldownSeconds = 3, -- TravelToStage
+	},
+
+	-- Paint Chest: one hidden per stage, first open only (world spec 4.1)
+	chest = {
+		incomeSeconds = 120, -- pays this many seconds of current income...
+		min = 50, -- ...never below this
+		islandSetBonus = 0.05, -- all 20 chests of an island: +5% income for that island's creatures
+	},
+
+	-- Alpha: reserved creature on stages 10 and 20 of each island, first entry only
+	alpha = { scale = 1.6, hitsMultiplier = 3 },
 
 	-- Luck: all sources multiply together, then cap
 	luck = {
@@ -73,11 +95,18 @@ local Economy = {
 	-- First three minutes (plan targets)
 	onboarding = {
 		firstCreatureDistance = 15, -- studs from spawn, reserved Common with a glowing ring
-		goalCardTames = 3, -- "Tame 3 to unlock the Sky Ladder"
+		goalCardTames = 3, -- "Cross the Puff Bridge", then "Tame 3 to open Mushroom Hollow" (Meadow_03 gate)
 	},
 
 	-- Offers: nothing paid is shown before BOTH of these are true
-	offers = { minMinutesPlayed = 8, requirePenFull = true, cooldownMinutes = 10 },
+	offers = {
+		minMinutesPlayed = 8,
+		requirePenFull = true,
+		cooldownMinutes = 10,
+		-- GateStuck (world spec 4.5.9): within radius of a locked gate, holding less than shortFraction
+		-- of its coin cost, for seconds -> the server may offer 2x Coins (the two rules above still apply).
+		gateStuck = { radius = 24, seconds = 60, shortFraction = 0.5, offerId = "DoubleCoins" },
+	},
 
 	-- Player paint colours, assigned on join (no two players in a server share one)
 	paintColours = { 0xFF4F6D, 0x3DA5FF, 0x5BD46B, 0xFFB31A, 0xB45CFF, 0x3FE0D0, 0xFF8FC7, 0xFF7A1A },

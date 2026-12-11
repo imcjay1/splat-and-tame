@@ -1,6 +1,8 @@
 --!strict
 -- Names of things in the 3D world that more than one role touches: folders, tags and
 -- attributes. Orchestrator builds the grey-box map in Studio to these names. Pure module.
+-- The 80-stage world (world spec 8.8) adds Stages, StageParts, StageAttributes and the stage tags;
+-- the legacy island parts stay until BuildStages replaces BuildWorld.
 
 local World = {}
 
@@ -10,13 +12,40 @@ World.Folders = {
 	Plots = "Plots", -- Workspace.Plots.Plot1..Plot8 (Model): each player's home island
 	Creatures = "Creatures", -- Workspace.Creatures: live wild creatures (server-spawned)
 	PenCreatures = "PenCreatures", -- Workspace.PenCreatures.<userId>: owned creatures shown in pens
+	Stages = "Stages", -- Workspace.Islands.<IslandId>.Stages.<StageId> (Model)
 }
 
 -- Parts inside each island model
 World.IslandParts = {
 	SpawnZone = "SpawnZone", -- one or more invisible, non-colliding Parts; creatures spawn and wander inside
 	Gate = "Gate", -- part that blocks travel until the island is unlocked for that player
-	ArrivalPoint = "ArrivalPoint", -- where the Sky Ladder or launch pad drops the player
+	ArrivalPoint = "ArrivalPoint", -- where the Sky Ladder or launch pad drops the player (legacy grey-box world)
+	Shell = "Shell", -- Model: underside, massif, rim (Persistent)
+	Landmark = "Landmark", -- Model (Persistent)
+	GliderPad = "GliderPad", -- Part on the summit; launches to the next island's stage 1 Waypoint
+}
+
+-- Inside each Workspace.Islands.<IslandId>.Stages.<StageId> Model (world spec 3.4 and 3.6)
+World.StageParts = {
+	Art = "Art", -- Folder of 4 quadrant Models (ModelStreamingMode Atomic)
+	Collision = "Collision", -- Folder of invisible Parts (CollisionGroup WorldGround or WorldProp)
+	Functional = "Functional", -- Model (Persistent): everything below
+	StageZone = "StageZone", -- Part, invisible, CanCollide false, covers the playable volume (112 x 60 x 112 above floorY - 10)
+	SpawnZone = "SpawnZone", -- one or more Parts, as on the legacy islands
+	Waypoint = "Waypoint", -- Part: arrival and travel point (8 x 8 pad top)
+	Gate = "Gate", -- Model: arch anchor + Barrier anchor Part + Sign; attribute StageId = this stage
+	Chest = "Chest", -- Model with ProximityPrompt
+	EggAltar = "EggAltar", -- Model (Outpost/Summit only)
+	Stands = "Stands", -- Folder of UpgradeStand Models (Outpost only)
+	BouncePad = "BouncePad", -- Parts, attribute LaunchVelocity (Vector3)
+}
+
+-- Attributes on each stage Model
+World.StageAttributes = {
+	StageId = "StageId", -- string
+	Order = "Order", -- integer Stage.order
+	IslandId = "IslandId", -- string
+	Palette = "Palette", -- string PaletteId
 }
 
 -- Parts inside each plot model
@@ -37,6 +66,14 @@ World.Tags = {
 	IndexBoard = "IndexBoard",
 	IslandGate = "IslandGate", -- Part with attribute IslandId
 	LiveCreature = "LiveCreature", -- every wild creature Model
+	StageZone = "StageZone", -- attribute StageId
+	StageGate = "StageGate", -- attribute StageId (the stage it opens)
+	Waypoint = "Waypoint", -- attribute StageId
+	StageChest = "StageChest", -- attribute StageId
+	EggAltar = "EggAltar", -- attribute StageId
+	BouncePad = "BouncePad",
+	KitPiece = "KitPiece", -- attributes KitId, Palette
+	Landmark = "Landmark", -- attribute IslandId
 }
 
 -- Attributes on live creature Models (server sets, client reads; never trusted from the client)
@@ -50,6 +87,8 @@ World.CreatureAttributes = {
 	IsFlock = "IsFlock", -- boolean, part of a Golden Flock
 	ReservedFor = "ReservedFor", -- integer userId; 0 = anyone may tag (first-tame and Lucky Lure spawns are reserved)
 	Fleeing = "Fleeing", -- boolean, server sets while the creature is in its flee state (client flee cry, FX)
+	StageId = "StageId", -- string, the stage it spawned on (income scale and toughness come from it)
+	Alpha = "Alpha", -- boolean, a stage Alpha (reserved, x1.6 scale, x3 hits)
 }
 
 -- Player attributes (server sets on the Player instance, for quick reads by any script)
@@ -57,7 +96,27 @@ World.PlayerAttributes = {
 	PlotIndex = "PlotIndex", -- integer 1..8
 	PaintColour = "PaintColour", -- integer 0xRRGGBB, picked on join from Config.Economy.paintColours
 	DataReady = "DataReady", -- boolean
+	CurrentStage = "CurrentStage", -- string StageId whose StageZone holds the root, or "Home"; server updates every 0.5 s
+	HighestStage = "HighestStage", -- integer, PlayerData.highestStage
+	EquippedPets = "EquippedPets", -- string "creatureId:rarity:finish:level;..." (max 7 entries), for follow rendering
 }
+
+-- Attributes on kit pieces placed by BuildStages (tag KitPiece)
+World.KitAttributes = {
+	KitId = "KitId", -- string
+	Palette = "Palette", -- string PaletteId
+}
+
+World.CollisionGroups = {
+	WorldGround = "WorldGround", -- terrain collision: players and creatures collide; blaster and spawn raycasts hit
+	WorldProp = "WorldProp", -- prop collision: players collide; creatures collide; blaster passes through
+	Creatures = "Creatures",
+	Players = "Players",
+}
+
+World.Streaming = { minRadius = 128, targetRadius = 448 } -- the orchestrator sets Workspace properties to these
+World.FallBelowFloor = 30 -- studs under the current stage floorY: send to its Waypoint
+World.MaxLiveCreatures = 120 -- server-wide cap on live wild creatures (all stages, flock and Alphas)
 
 -- Creature FX, set by the orchestrator on parts and models inside ReplicatedStorage.CreatureModels
 -- templates; animated on each CLIENT by Creatures' client FX module (cosmetic, lowEffects respected).

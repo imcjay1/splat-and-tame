@@ -23,7 +23,8 @@ Analytics.Funnel = {
 	{ step = 7, name = "GoalCardSeen", clientReported = true },
 	{ step = 8, name = "ThirdTame", clientReported = false },
 	{ step = 9, name = "FirstUpgrade", clientReported = false, targetSeconds = 120 },
-	{ step = 10, name = "SecondIslandUnlocked", clientReported = false, targetSeconds = 180 },
+	-- World spec 7.5: was SecondIslandUnlocked; now fires when Meadow_03 (Mushroom Hollow) opens.
+	{ step = 10, name = "Stage3Unlocked", clientReported = false, targetSeconds = 180 },
 	{ step = 11, name = "FiveMinutesPlayed", clientReported = false, targetSeconds = 300 },
 	{ step = 12, name = "PenFull", clientReported = false },
 	{ step = 13, name = "FirstFlockTame", clientReported = false },
@@ -57,11 +58,17 @@ Analytics.Custom = {
 	ShopOpened = { value = "minutesPlayed", fields = { "source" }, clientReported = true },
 	SessionEnd = { value = "minutes", fields = { "tames", "funnelStep" }, clientReported = false },
 	PenFull = { value = "minutesPlayed", fields = { "capacity" }, clientReported = false },
+	StageUnlocked = { value = "stageOrder", fields = { "stageId", "minutesPlayed" }, clientReported = false,
+		notes = "Every stage unlock. minutesPlayed = stats.playSeconds / 60, rounded to 0.1, compared with Stage.reachMinutes to re-tune pacing." },
+	GateStuck = { value = "coinsShortFraction", fields = { "stageId" }, clientReported = false,
+		notes = "Logged when the GateStuck offer condition fires (Economy.offers.gateStuck), whether or not the offer is shown. value = 1 - coins / gate coins." },
 }
 
--- Progression: island reached (index = island order) and rebirth count.
+-- Progression: island reached (index = island order), stage reached (index = Stage.order, logged on
+-- every stage unlock) and rebirth count.
 Analytics.Progression = {
 	IslandReached = "IslandReached",
+	StageReached = "StageReached",
 	Rebirth = "Rebirth",
 }
 

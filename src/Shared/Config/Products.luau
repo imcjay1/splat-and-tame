@@ -21,6 +21,8 @@ local Products: { Product } = {
 		grants = "+10 pen slots." },
 	{ id = "VIP", kind = "Pass", displayName = "VIP", priceRobux = 399, robloxId = 0,
 		grants = "VIP chat tag, gold-tone paint colour option, luck x1.25." },
+	{ id = "PetSlots", kind = "Pass", displayName = "+2 Pet Slots", priceRobux = 249, robloxId = 0,
+		grants = "+2 pet slots." },
 	{ id = "LuckyLure", kind = "Product", displayName = "Lucky Lure", priceRobux = 49, robloxId = 0,
 		grants = "Spawns a Rare or better creature near the buyer, reserved for them (Rare 60, Epic 30, Legendary 10)." },
 	{ id = "LuckBoost30", kind = "Product", displayName = "Luck Boost (30 min)", priceRobux = 79, robloxId = 0,

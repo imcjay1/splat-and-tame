@@ -13,12 +13,22 @@ export type OwnedCreature = {
 	finish: string,
 	tamedAt: number,
 	islandId: string,
+	stageOrder: number, -- v2: Stage.order where tamed; income = base x Stages[stageOrder].incomeScale
+	petXp: number, -- v2: lifetime pet XP (level from Config.Pets)
 }
 
 local PlayerData = {}
 
-PlayerData.VERSION = 1
+-- v2 (world spec 8.5, 11 Dec): stages, first visits, chests, highest/last stage, pets; pen entries
+-- gain stageOrder and petXp. Rebirth keeps stages (Cameron's decision): see resetForRebirth.
+PlayerData.VERSION = 2
+-- The DataStore name stays "PlayerData_v1": profiles carry their own version and migrate on load.
 PlayerData.DATASTORE_NAME = "PlayerData_v1" -- Economy: one key per player, "u_<userId>"
+
+-- Order of each island's first stage (Config.Stages: 20 per island). Pure modules cannot require
+-- Config, so this mirrors it; tests/contracts_playerdata_v2.spec.luau checks the two agree.
+PlayerData.ISLAND_FIRST_ORDER = { Home = 1, Meadow = 1, Candy = 21, Crystal = 41, Storm = 61 } :: { [string]: number }
+PlayerData.FIRST_STAGE = "Meadow_01"
 
 export type IndexEntry = {
 	count: number, -- lifetime tames of this creature
@@ -36,8 +46,18 @@ export type Data = {
 	-- progression
 	rebirths: number,
 	upgrades: { [string]: number }, -- UpgradeId -> level, starts at 1
-	islands: { [string]: boolean }, -- IslandId -> unlocked
+	islands: { [string]: boolean }, -- IslandId -> unlocked. Kept by Economy as "<id>_01 stage unlocked" so old readers work
 	indexRewards: { [string]: boolean }, -- IslandId -> set reward claimed
+
+	-- stages (v2)
+	stages: { [string]: boolean }, -- StageId -> unlocked (Meadow_01 always true)
+	stageVisited: { [string]: boolean }, -- StageId -> first-entry reward granted (also = waypoint attuned)
+	chests: { [string]: boolean }, -- StageId -> Paint Chest opened
+	highestStage: number, -- highest unlocked Stage.order (1 at the start)
+	lastStage: string, -- StageId for the "Continue" button
+
+	-- pets (v2)
+	pets: { equipped: { string }, slots: number }, -- equipped CreatureUids (each in pen); slots from stage rewards (pass slots are not saved: Commerce owns the pass)
 
 	-- creatures
 	pen: { OwnedCreature },
@@ -81,6 +101,12 @@ function PlayerData.default(now: number): Data
 		upgrades = { BlasterRange = 1, FireRate = 1, PaintStrength = 1, PenSpace = 1 },
 		islands = { Home = true, Meadow = true },
 		indexRewards = {},
+		stages = { Meadow_01 = true },
+		stageVisited = {},
+		chests = {},
+		highestStage = 1,
+		lastStage = PlayerData.FIRST_STAGE,
+		pets = { equipped = {}, slots = 0 },
 		pen = {},
 		index = {},
 		pity = { sinceLegendary = 0 },
@@ -118,10 +144,87 @@ local function fillMissing(target: { [any]: any }, defaults: { [any]: any })
 	end
 end
 
+local function firstOrder(islandId: any): number
+	return PlayerData.ISLAND_FIRST_ORDER[islandId] or 1
+end
+
 -- Migration steps: MIGRATIONS[n] upgrades a version-n profile to version n+1.
 local MIGRATIONS: { [number]: (any, number) -> () } = {
-	-- [1] = function(data, now) ... data.version = 2 end,
+	-- v1 -> v2 (pre-launch saves only). Every island the player had keeps its first stage, so nobody
+	-- loses access; coins, pen, index and everything else are untouched.
+	[1] = function(data, _now)
+		local stages = { [PlayerData.FIRST_STAGE] = true }
+		local highest = 1
+		if type(data.islands) == "table" then
+			for islandId, unlocked in data.islands do
+				if unlocked == true and islandId ~= "Home" and islandId ~= "Meadow" and PlayerData.ISLAND_FIRST_ORDER[islandId] then
+					stages[islandId .. "_01"] = true
+					highest = math.max(highest, firstOrder(islandId))
+				end
+			end
+		end
+		data.stages = stages
+		data.stageVisited = {}
+		data.chests = {}
+		data.highestStage = highest
+		data.lastStage = PlayerData.FIRST_STAGE
+		data.pets = { equipped = {}, slots = 0 }
+		if type(data.pen) == "table" then
+			for _, owned in data.pen do
+				if type(owned) == "table" then
+					owned.stageOrder = firstOrder(owned.islandId)
+					owned.petXp = 0
+				end
+			end
+		end
+	end,
 }
+
+-- Invariants that hold after every load, whatever the stored data looked like.
+local function normalise(data: any)
+	if type(data.stages) ~= "table" then
+		data.stages = {}
+	end
+	if type(data.pen) ~= "table" then
+		data.pen = {}
+	end
+	if type(data.pets) ~= "table" then
+		data.pets = { equipped = {}, slots = 0 }
+	end
+	if type(data.pets.equipped) ~= "table" then
+		data.pets.equipped = {}
+	end
+	if type(data.pets.slots) ~= "number" then
+		data.pets.slots = 0
+	end
+	data.stages[PlayerData.FIRST_STAGE] = true
+	local inPen: { [string]: boolean } = {}
+	for _, owned in data.pen do
+		if type(owned) == "table" then
+			if type(owned.stageOrder) ~= "number" then
+				owned.stageOrder = firstOrder(owned.islandId)
+			end
+			if type(owned.petXp) ~= "number" then
+				owned.petXp = 0
+			end
+			if type(owned.uid) == "string" then
+				inPen[owned.uid] = true
+			end
+		end
+	end
+	-- An equipped pet must still be in the pen, and appear once (it may have been released elsewhere).
+	local kept, seen = {}, {}
+	for _, uid in data.pets.equipped do
+		if type(uid) == "string" and inPen[uid] and not seen[uid] then
+			seen[uid] = true
+			table.insert(kept, uid)
+		end
+	end
+	data.pets.equipped = kept
+	if type(data.highestStage) ~= "number" or data.highestStage < 1 then
+		data.highestStage = 1
+	end
+end
 
 -- Accepts nil (new player), an older version or the current version. Returns a valid Data.
 -- Errors if the stored version is NEWER than this code (never downgrade-save; Data must not save it).
@@ -130,6 +233,7 @@ function PlayerData.migrate(stored: any, now: number): Data
 		return PlayerData.default(now)
 	end
 	local data = stored
+	-- There was never a version 0: profiles before versioning had no field and are version 1.
 	local v = tonumber(data.version) or 1
 	if v > PlayerData.VERSION then
 		error(string.format("PlayerData: stored version %d is newer than code version %d", v, PlayerData.VERSION))
@@ -142,7 +246,19 @@ function PlayerData.migrate(stored: any, now: number): Data
 		data.version = v
 	end
 	fillMissing(data, PlayerData.default(now))
+	normalise(data)
 	return data :: Data
+end
+
+-- Rebirth (world spec 4.5.4, Cameron 11 Dec): resets coins and upgrade levels ONLY. Keeps islands,
+-- stages, stageVisited, chests, highestStage, lastStage, pen, index, pets and pet XP. Economy calls this
+-- from its rebirth handler (after checking the cost) and patches the returned ClientState paths.
+function PlayerData.resetForRebirth(d: Data, startCoins: number): { string }
+	d.coins = startCoins
+	for id in d.upgrades do
+		d.upgrades[id] = 1
+	end
+	return { "coins", "upgrades" }
 end
 
 -- What the client is allowed to see. Field names here are the StatePatch paths.
@@ -152,6 +268,12 @@ export type ClientState = {
 	upgrades: { [string]: number },
 	islands: { [string]: boolean },
 	indexRewards: { [string]: boolean },
+	stages: { [string]: boolean },
+	stageVisited: { [string]: boolean },
+	chests: { [string]: boolean },
+	highestStage: number,
+	lastStage: string,
+	pets: { equipped: { string }, slots: number },
 	pen: { OwnedCreature },
 	index: { [string]: IndexEntry },
 	pity: { sinceLegendary: number },
@@ -164,15 +286,32 @@ export type ClientState = {
 	incomePerSecond: number,
 	penCapacity: number,
 	passes: { [string]: boolean }, -- ProductId -> owned (game passes only), filled by Commerce
+	petBuffs: PetBuffs, -- summed equipped-pet buffs after Config.Pets.caps, derived by Pets/Economy
 }
 
-function PlayerData.toClientState(d: Data, incomePerSecond: number, penCapacity: number, passes: { [string]: boolean }): ClientState
+export type PetBuffs = { Paint: number, Coins: number, Luck: number, Speed: number, Reach: number }
+
+-- petBuffs is optional so callers written before v2 keep working; missing traits read as 0.
+function PlayerData.toClientState(
+	d: Data,
+	incomePerSecond: number,
+	penCapacity: number,
+	passes: { [string]: boolean },
+	petBuffs: { [string]: number }?
+): ClientState
+	local b = petBuffs or {}
 	return {
 		coins = d.coins,
 		rebirths = d.rebirths,
 		upgrades = table.clone(d.upgrades),
 		islands = table.clone(d.islands),
 		indexRewards = table.clone(d.indexRewards),
+		stages = table.clone(d.stages),
+		stageVisited = table.clone(d.stageVisited),
+		chests = table.clone(d.chests),
+		highestStage = d.highestStage,
+		lastStage = d.lastStage,
+		pets = { equipped = table.clone(d.pets.equipped), slots = d.pets.slots },
 		pen = table.clone(d.pen),
 		index = table.clone(d.index),
 		pity = table.clone(d.pity),
@@ -184,6 +323,7 @@ function PlayerData.toClientState(d: Data, incomePerSecond: number, penCapacity:
 		incomePerSecond = incomePerSecond,
 		penCapacity = penCapacity,
 		passes = table.clone(passes),
+		petBuffs = { Paint = b.Paint or 0, Coins = b.Coins or 0, Luck = b.Luck or 0, Speed = b.Speed or 0, Reach = b.Reach or 0 },
 	}
 end
 
