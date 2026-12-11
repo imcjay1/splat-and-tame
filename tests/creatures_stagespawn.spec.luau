@@ -190,7 +190,7 @@ t.test("rolls: flock weights restrict to Rare and above where the stage has them
 end)
 
 t.test("rolls: pickOfRarity stays inside the rarity", function()
-	local tbl = StageRolls.build(Stages[10], byId, allReady, rank)
+	local tbl = StageRolls.build(Stages[6], byId, allReady, rank)
 	local rng = seeded(5)
 	for _ = 1, 30 do
 		local id = StageRolls.pickOfRarity(tbl, "Rare", rng) :: string

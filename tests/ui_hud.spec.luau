@@ -75,7 +75,7 @@ t.test("goals: the next gate asks for tames, then coins, then the unlock", funct
 	t.eq(g.stageId, "Meadow_03")
 	local short = state(base)
 	short.stats.tames = 3
-	short.coins = 600
+	short.coins = 350 -- half of Meadow_03's 700-coin gate (retuned by Economy v2)
 	t.near(Goals.current(short, ctx).progress :: number, 0.5, 1e-9)
 end)
 

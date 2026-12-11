@@ -53,6 +53,7 @@ export type Data = {
 	stages: { [string]: boolean }, -- StageId -> unlocked (Meadow_01 always true)
 	stageVisited: { [string]: boolean }, -- StageId -> first-entry reward granted (also = waypoint attuned)
 	chests: { [string]: boolean }, -- StageId -> Paint Chest opened
+	alphasTamed: { [string]: boolean }, -- StageId -> that stage's Alpha has been tamed (never offered again)
 	highestStage: number, -- highest unlocked Stage.order (1 at the start)
 	lastStage: string, -- StageId for the "Continue" button
 
@@ -104,6 +105,7 @@ function PlayerData.default(now: number): Data
 		stages = { Meadow_01 = true },
 		stageVisited = {},
 		chests = {},
+		alphasTamed = {},
 		highestStage = 1,
 		lastStage = PlayerData.FIRST_STAGE,
 		pets = { equipped = {}, slots = 0 },
@@ -191,6 +193,17 @@ local function normalise(data: any)
 	if type(data.pets) ~= "table" then
 		data.pets = { equipped = {}, slots = 0 }
 	end
+	-- Only true entries keyed by string survive (a hand-edited or corrupt save cannot block an Alpha forever
+	-- with junk, nor crash readers)
+	local alphas: { [string]: boolean } = {}
+	if type(data.alphasTamed) == "table" then
+		for k, v in data.alphasTamed do
+			if type(k) == "string" and v == true then
+				alphas[k] = true
+			end
+		end
+	end
+	data.alphasTamed = alphas
 	if type(data.pets.equipped) ~= "table" then
 		data.pets.equipped = {}
 	end

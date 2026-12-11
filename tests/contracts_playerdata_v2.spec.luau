@@ -181,4 +181,22 @@ t.test("client state v2: new fields are copies, receipts stay hidden", function(
 	t.eq(cs.passes.PetSlots, true)
 end)
 
+t.test("v2: alphasTamed defaults empty, survives load and drops junk", function()
+	local fresh = PlayerData.migrate(nil, NOW) :: any
+	t.eq(next(fresh.alphasTamed), nil)
+	local fromV1 = PlayerData.migrate(v1Save(), NOW) :: any
+	t.eq(type(fromV1.alphasTamed), "table")
+	local d = PlayerData.migrate(nil, NOW) :: any
+	d.alphasTamed = { Meadow_10 = true, Meadow_20 = false, Candy_10 = "yes" }
+	local loaded = PlayerData.migrate(serde.decode("json", serde.encode("json", d)), NOW) :: any
+	local numeric = PlayerData.migrate(nil, NOW) :: any
+	numeric.alphasTamed = { [5] = true }
+	t.eq(next(PlayerData.migrate(numeric, NOW).alphasTamed), nil, "non-string keys dropped")
+	t.eq(loaded.alphasTamed.Meadow_10, true)
+	t.eq(loaded.alphasTamed.Meadow_20, nil); t.eq(loaded.alphasTamed.Candy_10, nil)
+	local bad = PlayerData.migrate(nil, NOW) :: any
+	bad.alphasTamed = "corrupt"
+	t.eq(type(PlayerData.migrate(bad, NOW).alphasTamed), "table")
+end)
+
 return t.finish()
