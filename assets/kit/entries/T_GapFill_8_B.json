@@ -1,0 +1,96 @@
+{
+  "name": "T_GapFill_8_B",
+  "def": "tools/voxel/defs/T_GapFill_8.py",
+  "variant": "B",
+  "category": "tile",
+  "tags": [
+    "terrain",
+    "ground",
+    "walkable",
+    "tileable"
+  ],
+  "island": "any",
+  "palettes": [
+    "meadow",
+    "storm"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    16,
+    10,
+    32
+  ],
+  "footprintStuds": [
+    8.0,
+    5.0,
+    16.0
+  ],
+  "meshSizeStuds": [
+    8.0,
+    5.0,
+    16.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -2.5,
+    -0.0
+  ],
+  "groundY": 4.0,
+  "closedSides": [
+    "+x",
+    "-x",
+    "+z",
+    "-z"
+  ],
+  "tris": 50,
+  "budget": 400,
+  "overBudget": false,
+  "voxelCount": 4208,
+  "atlas": {
+    "width": 256,
+    "height": 128,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "T_GapFill_8_B",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 50,
+      "size": [
+        8.0,
+        5.0,
+        16.0
+      ],
+      "centre": [
+        0.0,
+        2.5,
+        0.0
+      ],
+      "transparency": 0.0,
+      "colour": null
+    }
+  ],
+  "geometryHash": "0819f33bdde8d63f",
+  "textureHash": {
+    "meadow": "407ae74671a4b530",
+    "storm": "89a2855f5725fb05"
+  },
+  "files": {
+    "glb": "assets/kit/meshes/T_GapFill_8_B.glb",
+    "texture:meadow": "assets/kit/textures/T_GapFill_8_B__meadow.png",
+    "preview:meadow": "assets/kit/previews/T_GapFill_8_B__meadow.png",
+    "texture:storm": "assets/kit/textures/T_GapFill_8_B__storm.png",
+    "preview:storm": "assets/kit/previews/T_GapFill_8_B__storm.png"
+  },
+  "timings": {
+    "build": 0.014,
+    "mesh": 0.001,
+    "bake": 0.037,
+    "render": 1.213
+  },
+  "roblox": {
+    "model": null,
+    "textures": {}
+  }
+}

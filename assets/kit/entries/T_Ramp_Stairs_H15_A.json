@@ -1,0 +1,92 @@
+{
+  "name": "T_Ramp_Stairs_H15_A",
+  "def": "tools/voxel/defs/T_Ramp_Stairs_H15.py",
+  "variant": "A",
+  "category": "tile",
+  "tags": [
+    "terrain",
+    "stairs",
+    "ramp"
+  ],
+  "island": "any",
+  "palettes": [
+    "meadow",
+    "storm"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    32,
+    30,
+    60
+  ],
+  "footprintStuds": [
+    16.0,
+    15.0,
+    30.0
+  ],
+  "meshSizeStuds": [
+    16.0,
+    15.0,
+    30.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -7.5,
+    -0.0
+  ],
+  "groundY": 15.0,
+  "closedSides": [
+    "+z"
+  ],
+  "tris": 358,
+  "budget": 600,
+  "overBudget": false,
+  "voxelCount": 30150,
+  "atlas": {
+    "width": 512,
+    "height": 512,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "T_Ramp_Stairs_H15_A",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 358,
+      "size": [
+        16.0,
+        15.0,
+        30.0
+      ],
+      "centre": [
+        0.0,
+        7.5,
+        0.0
+      ],
+      "transparency": 0.0,
+      "colour": null
+    }
+  ],
+  "geometryHash": "44bc6fa6d10e9325",
+  "textureHash": {
+    "meadow": "9c0ace2880649cdd",
+    "storm": "d0343a86e98aa9cd"
+  },
+  "files": {
+    "glb": "assets/kit/meshes/T_Ramp_Stairs_H15_A.glb",
+    "texture:meadow": "assets/kit/textures/T_Ramp_Stairs_H15_A__meadow.png",
+    "preview:meadow": "assets/kit/previews/T_Ramp_Stairs_H15_A__meadow.png",
+    "texture:storm": "assets/kit/textures/T_Ramp_Stairs_H15_A__storm.png",
+    "preview:storm": "assets/kit/previews/T_Ramp_Stairs_H15_A__storm.png"
+  },
+  "timings": {
+    "build": 0.004,
+    "mesh": 0.007,
+    "bake": 0.079,
+    "render": 1.765
+  },
+  "roblox": {
+    "model": null,
+    "textures": {}
+  }
+}

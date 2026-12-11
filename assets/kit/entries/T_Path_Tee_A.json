@@ -1,0 +1,95 @@
+{
+  "name": "T_Path_Tee_A",
+  "def": "tools/voxel/defs/T_Path_Tee.py",
+  "variant": "A",
+  "category": "path",
+  "tags": [
+    "terrain",
+    "path",
+    "overlay"
+  ],
+  "island": "any",
+  "palettes": [
+    "meadow",
+    "storm"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    32,
+    1,
+    32
+  ],
+  "footprintStuds": [
+    16.0,
+    0.5,
+    16.0
+  ],
+  "meshSizeStuds": [
+    12.0,
+    0.5,
+    16.0
+  ],
+  "pivotOffset": [
+    -2.0,
+    -0.25,
+    -0.0
+  ],
+  "groundY": 0.5,
+  "closedSides": [
+    "-z",
+    "+z",
+    "+x",
+    "-y"
+  ],
+  "tris": 86,
+  "budget": 400,
+  "overBudget": false,
+  "voxelCount": 630,
+  "atlas": {
+    "width": 256,
+    "height": 128,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "T_Path_Tee_A",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 86,
+      "size": [
+        12.0,
+        0.5,
+        16.0
+      ],
+      "centre": [
+        2.0,
+        0.25,
+        0.0
+      ],
+      "transparency": 0.0,
+      "colour": null
+    }
+  ],
+  "geometryHash": "c985a95c729352ec",
+  "textureHash": {
+    "meadow": "0ce4d22b44713033",
+    "storm": "c816ec98f19585b5"
+  },
+  "files": {
+    "glb": "assets/kit/meshes/T_Path_Tee_A.glb",
+    "texture:meadow": "assets/kit/textures/T_Path_Tee_A__meadow.png",
+    "preview:meadow": "assets/kit/previews/T_Path_Tee_A__meadow.png",
+    "texture:storm": "assets/kit/textures/T_Path_Tee_A__storm.png",
+    "preview:storm": "assets/kit/previews/T_Path_Tee_A__storm.png"
+  },
+  "timings": {
+    "build": 0.001,
+    "mesh": 0.001,
+    "bake": 0.007,
+    "render": 0.412
+  },
+  "roblox": {
+    "model": null,
+    "textures": {}
+  }
+}

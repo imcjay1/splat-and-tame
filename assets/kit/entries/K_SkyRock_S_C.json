@@ -1,0 +1,90 @@
+{
+  "name": "K_SkyRock_S_C",
+  "def": "tools/voxel/defs/K_SkyRock_S.py",
+  "variant": "C",
+  "category": "rock",
+  "tags": [
+    "sky",
+    "skyrock",
+    "decor"
+  ],
+  "island": "any",
+  "palettes": [
+    "meadow",
+    "storm"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    24,
+    28,
+    24
+  ],
+  "footprintStuds": [
+    12.0,
+    14.0,
+    12.0
+  ],
+  "meshSizeStuds": [
+    12.0,
+    14.0,
+    12.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -7.0,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 418,
+  "budget": 600,
+  "overBudget": false,
+  "voxelCount": 6608,
+  "atlas": {
+    "width": 512,
+    "height": 256,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "K_SkyRock_S_C",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 418,
+      "size": [
+        12.0,
+        14.0,
+        12.0
+      ],
+      "centre": [
+        0.0,
+        7.0,
+        0.0
+      ],
+      "transparency": 0.0,
+      "colour": null
+    }
+  ],
+  "geometryHash": "32bbadb86b1e73e2",
+  "textureHash": {
+    "meadow": "5001a840576ba4ca",
+    "storm": "29ea27d9e6fe33b1"
+  },
+  "files": {
+    "glb": "assets/kit/meshes/K_SkyRock_S_C.glb",
+    "texture:meadow": "assets/kit/textures/K_SkyRock_S_C__meadow.png",
+    "preview:meadow": "assets/kit/previews/K_SkyRock_S_C__meadow.png",
+    "texture:storm": "assets/kit/textures/K_SkyRock_S_C__storm.png",
+    "preview:storm": "assets/kit/previews/K_SkyRock_S_C__storm.png"
+  },
+  "timings": {
+    "build": 0.003,
+    "mesh": 0.023,
+    "bake": 0.142,
+    "render": 1.385
+  },
+  "roblox": {
+    "model": null,
+    "textures": {}
+  }
+}

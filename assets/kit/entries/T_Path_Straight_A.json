@@ -1,0 +1,94 @@
+{
+  "name": "T_Path_Straight_A",
+  "def": "tools/voxel/defs/T_Path_Straight.py",
+  "variant": "A",
+  "category": "path",
+  "tags": [
+    "terrain",
+    "path",
+    "overlay"
+  ],
+  "island": "any",
+  "palettes": [
+    "meadow",
+    "storm"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    32,
+    1,
+    32
+  ],
+  "footprintStuds": [
+    16.0,
+    0.5,
+    16.0
+  ],
+  "meshSizeStuds": [
+    8.0,
+    0.5,
+    16.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -0.25,
+    -0.0
+  ],
+  "groundY": 0.5,
+  "closedSides": [
+    "-z",
+    "+z",
+    "-y"
+  ],
+  "tris": 40,
+  "budget": 400,
+  "overBudget": false,
+  "voxelCount": 502,
+  "atlas": {
+    "width": 256,
+    "height": 128,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "T_Path_Straight_A",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 40,
+      "size": [
+        8.0,
+        0.5,
+        16.0
+      ],
+      "centre": [
+        0.0,
+        0.25,
+        0.0
+      ],
+      "transparency": 0.0,
+      "colour": null
+    }
+  ],
+  "geometryHash": "5877e74cf8a7447f",
+  "textureHash": {
+    "meadow": "2074e625320a5bf3",
+    "storm": "f38fae450862caae"
+  },
+  "files": {
+    "glb": "assets/kit/meshes/T_Path_Straight_A.glb",
+    "texture:meadow": "assets/kit/textures/T_Path_Straight_A__meadow.png",
+    "preview:meadow": "assets/kit/previews/T_Path_Straight_A__meadow.png",
+    "texture:storm": "assets/kit/textures/T_Path_Straight_A__storm.png",
+    "preview:storm": "assets/kit/previews/T_Path_Straight_A__storm.png"
+  },
+  "timings": {
+    "build": 0.001,
+    "mesh": 0.0,
+    "bake": 0.008,
+    "render": 0.466
+  },
+  "roblox": {
+    "model": null,
+    "textures": {}
+  }
+}
