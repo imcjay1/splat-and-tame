@@ -1,0 +1,90 @@
+{
+  "name": "N_Flower_Daisy_B",
+  "def": "tools/voxel/defs/nature/N_Flower_Daisy.py",
+  "variant": "B",
+  "category": "foliage",
+  "tags": [
+    "plant",
+    "decor"
+  ],
+  "island": "any",
+  "palettes": [
+    "meadow",
+    "candy"
+  ],
+  "voxelSize": 0.25,
+  "voxels": [
+    10,
+    19,
+    10
+  ],
+  "footprintStuds": [
+    2.5,
+    4.75,
+    2.5
+  ],
+  "meshSizeStuds": [
+    1.5,
+    4.5,
+    1.5
+  ],
+  "pivotOffset": [
+    -0.25,
+    -2.25,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 152,
+  "budget": 200,
+  "overBudget": false,
+  "voxelCount": 48,
+  "atlas": {
+    "width": 128,
+    "height": 128,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "N_Flower_Daisy_B",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 152,
+      "size": [
+        1.5,
+        4.5,
+        1.5
+      ],
+      "centre": [
+        0.25,
+        2.25,
+        0.0
+      ],
+      "transparency": 0.0,
+      "colour": null
+    }
+  ],
+  "geometryHash": "55dcba51d872ef85",
+  "textureHash": {
+    "meadow": "b30015b743dcf318",
+    "candy": "dd54d2b56cc05cb6"
+  },
+  "files": {
+    "glb": "assets/kit/meshes/N_Flower_Daisy_B.glb",
+    "texture:meadow": "assets/kit/textures/N_Flower_Daisy_B__meadow.png",
+    "preview:meadow": "assets/kit/previews/N_Flower_Daisy_B__meadow.png",
+    "texture:candy": "assets/kit/textures/N_Flower_Daisy_B__candy.png",
+    "preview:candy": "assets/kit/previews/N_Flower_Daisy_B__candy.png"
+  },
+  "timings": {
+    "build": 0.0,
+    "mesh": 0.001,
+    "bake": 0.008,
+    "render": 0.181
+  },
+  "roblox": {
+    "model": null,
+    "textures": {}
+  },
+  "spec": {}
+}

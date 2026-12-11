@@ -1,0 +1,90 @@
+{
+  "name": "N_LilyPad_C",
+  "def": "tools/voxel/defs/nature/N_LilyPad.py",
+  "variant": "C",
+  "category": "foliage",
+  "tags": [
+    "plant",
+    "decor"
+  ],
+  "island": "any",
+  "palettes": [
+    "meadow",
+    "candy"
+  ],
+  "voxelSize": 0.25,
+  "voxels": [
+    12,
+    1,
+    12
+  ],
+  "footprintStuds": [
+    3.0,
+    0.25,
+    3.0
+  ],
+  "meshSizeStuds": [
+    3.0,
+    0.25,
+    2.5
+  ],
+  "pivotOffset": [
+    -0.0,
+    -0.125,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 96,
+  "budget": 250,
+  "overBudget": false,
+  "voxelCount": 72,
+  "atlas": {
+    "width": 128,
+    "height": 64,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "N_LilyPad_C",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 96,
+      "size": [
+        3.0,
+        0.25,
+        2.5
+      ],
+      "centre": [
+        0.0,
+        0.125,
+        0.0
+      ],
+      "transparency": 0.0,
+      "colour": null
+    }
+  ],
+  "geometryHash": "a818f0000bc8b944",
+  "textureHash": {
+    "meadow": "a797a86719be3e7c",
+    "candy": "d6af4d86abda6e13"
+  },
+  "files": {
+    "glb": "assets/kit/meshes/N_LilyPad_C.glb",
+    "texture:meadow": "assets/kit/textures/N_LilyPad_C__meadow.png",
+    "preview:meadow": "assets/kit/previews/N_LilyPad_C__meadow.png",
+    "texture:candy": "assets/kit/textures/N_LilyPad_C__candy.png",
+    "preview:candy": "assets/kit/previews/N_LilyPad_C__candy.png"
+  },
+  "timings": {
+    "build": 0.0,
+    "mesh": 0.001,
+    "bake": 0.009,
+    "render": 0.238
+  },
+  "roblox": {
+    "model": null,
+    "textures": {}
+  },
+  "spec": {}
+}

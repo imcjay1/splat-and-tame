@@ -1,0 +1,90 @@
+{
+  "name": "N_Fern_B",
+  "def": "tools/voxel/defs/nature/N_Fern.py",
+  "variant": "B",
+  "category": "foliage",
+  "tags": [
+    "plant",
+    "decor"
+  ],
+  "island": "any",
+  "palettes": [
+    "meadow",
+    "candy"
+  ],
+  "voxelSize": 0.25,
+  "voxels": [
+    12,
+    8,
+    12
+  ],
+  "footprintStuds": [
+    3.0,
+    2.0,
+    3.0
+  ],
+  "meshSizeStuds": [
+    2.75,
+    1.0,
+    2.75
+  ],
+  "pivotOffset": [
+    -0.125,
+    -0.5,
+    -0.125
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 442,
+  "budget": 350,
+  "overBudget": true,
+  "voxelCount": 60,
+  "atlas": {
+    "width": 128,
+    "height": 128,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "N_Fern_B",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 442,
+      "size": [
+        2.75,
+        1.0,
+        2.75
+      ],
+      "centre": [
+        0.125,
+        0.5,
+        0.125
+      ],
+      "transparency": 0.0,
+      "colour": null
+    }
+  ],
+  "geometryHash": "0c511a4c5185976e",
+  "textureHash": {
+    "meadow": "ae9d160742dbd87e",
+    "candy": "6536a337c3d5c943"
+  },
+  "files": {
+    "glb": "assets/kit/meshes/N_Fern_B.glb",
+    "texture:meadow": "assets/kit/textures/N_Fern_B__meadow.png",
+    "preview:meadow": "assets/kit/previews/N_Fern_B__meadow.png",
+    "texture:candy": "assets/kit/textures/N_Fern_B__candy.png",
+    "preview:candy": "assets/kit/previews/N_Fern_B__candy.png"
+  },
+  "timings": {
+    "build": 0.0,
+    "mesh": 0.001,
+    "bake": 0.061,
+    "render": 0.257
+  },
+  "roblox": {
+    "model": null,
+    "textures": {}
+  },
+  "spec": {}
+}

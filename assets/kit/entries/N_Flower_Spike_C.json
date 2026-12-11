@@ -1,0 +1,90 @@
+{
+  "name": "N_Flower_Spike_C",
+  "def": "tools/voxel/defs/nature/N_Flower_Spike.py",
+  "variant": "C",
+  "category": "foliage",
+  "tags": [
+    "plant",
+    "decor"
+  ],
+  "island": "any",
+  "palettes": [
+    "meadow",
+    "candy"
+  ],
+  "voxelSize": 0.25,
+  "voxels": [
+    12,
+    32,
+    12
+  ],
+  "footprintStuds": [
+    3.0,
+    8.0,
+    3.0
+  ],
+  "meshSizeStuds": [
+    2.75,
+    8.0,
+    2.25
+  ],
+  "pivotOffset": [
+    -0.125,
+    -4.0,
+    -0.125
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 206,
+  "budget": 350,
+  "overBudget": false,
+  "voxelCount": 239,
+  "atlas": {
+    "width": 128,
+    "height": 128,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "N_Flower_Spike_C",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 206,
+      "size": [
+        2.75,
+        8.0,
+        2.25
+      ],
+      "centre": [
+        0.125,
+        4.0,
+        0.125
+      ],
+      "transparency": 0.0,
+      "colour": null
+    }
+  ],
+  "geometryHash": "c053defca5d2887c",
+  "textureHash": {
+    "meadow": "d610f0b3c6d34698",
+    "candy": "4cc725837525c294"
+  },
+  "files": {
+    "glb": "assets/kit/meshes/N_Flower_Spike_C.glb",
+    "texture:meadow": "assets/kit/textures/N_Flower_Spike_C__meadow.png",
+    "preview:meadow": "assets/kit/previews/N_Flower_Spike_C__meadow.png",
+    "texture:candy": "assets/kit/textures/N_Flower_Spike_C__candy.png",
+    "preview:candy": "assets/kit/previews/N_Flower_Spike_C__candy.png"
+  },
+  "timings": {
+    "build": 0.001,
+    "mesh": 0.001,
+    "bake": 0.012,
+    "render": 0.167
+  },
+  "roblox": {
+    "model": null,
+    "textures": {}
+  },
+  "spec": {}
+}

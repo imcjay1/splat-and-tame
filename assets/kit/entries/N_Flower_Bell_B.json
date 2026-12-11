@@ -1,0 +1,90 @@
+{
+  "name": "N_Flower_Bell_B",
+  "def": "tools/voxel/defs/nature/N_Flower_Bell.py",
+  "variant": "B",
+  "category": "foliage",
+  "tags": [
+    "plant",
+    "decor"
+  ],
+  "island": "any",
+  "palettes": [
+    "meadow",
+    "candy"
+  ],
+  "voxelSize": 0.25,
+  "voxels": [
+    16,
+    17,
+    8
+  ],
+  "footprintStuds": [
+    4.0,
+    4.25,
+    2.0
+  ],
+  "meshSizeStuds": [
+    3.75,
+    4.0,
+    1.0
+  ],
+  "pivotOffset": [
+    -0.125,
+    -2.0,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 258,
+  "budget": 300,
+  "overBudget": false,
+  "voxelCount": 91,
+  "atlas": {
+    "width": 128,
+    "height": 128,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "N_Flower_Bell_B",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 258,
+      "size": [
+        3.75,
+        4.0,
+        1.0
+      ],
+      "centre": [
+        0.125,
+        2.0,
+        0.0
+      ],
+      "transparency": 0.0,
+      "colour": null
+    }
+  ],
+  "geometryHash": "8c41b4e504fbd523",
+  "textureHash": {
+    "meadow": "75d3fe85f17af6e4",
+    "candy": "b3f08a32de75e28d"
+  },
+  "files": {
+    "glb": "assets/kit/meshes/N_Flower_Bell_B.glb",
+    "texture:meadow": "assets/kit/textures/N_Flower_Bell_B__meadow.png",
+    "preview:meadow": "assets/kit/previews/N_Flower_Bell_B__meadow.png",
+    "texture:candy": "assets/kit/textures/N_Flower_Bell_B__candy.png",
+    "preview:candy": "assets/kit/previews/N_Flower_Bell_B__candy.png"
+  },
+  "timings": {
+    "build": 0.0,
+    "mesh": 0.001,
+    "bake": 0.02,
+    "render": 0.307
+  },
+  "roblox": {
+    "model": null,
+    "textures": {}
+  },
+  "spec": {}
+}

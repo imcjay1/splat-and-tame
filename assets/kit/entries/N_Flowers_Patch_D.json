@@ -1,0 +1,90 @@
+{
+  "name": "N_Flowers_Patch_D",
+  "def": "tools/voxel/defs/nature/N_Flowers_Patch.py",
+  "variant": "D",
+  "category": "foliage",
+  "tags": [
+    "plant",
+    "decor"
+  ],
+  "island": "any",
+  "palettes": [
+    "meadow",
+    "candy"
+  ],
+  "voxelSize": 0.25,
+  "voxels": [
+    16,
+    8,
+    16
+  ],
+  "footprintStuds": [
+    4.0,
+    2.0,
+    4.0
+  ],
+  "meshSizeStuds": [
+    3.25,
+    1.75,
+    3.25
+  ],
+  "pivotOffset": [
+    -0.125,
+    -0.875,
+    -0.125
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 772,
+  "budget": 500,
+  "overBudget": true,
+  "voxelCount": 161,
+  "atlas": {
+    "width": 256,
+    "height": 128,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "N_Flowers_Patch_D",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 772,
+      "size": [
+        3.25,
+        1.75,
+        3.25
+      ],
+      "centre": [
+        0.125,
+        0.875,
+        0.125
+      ],
+      "transparency": 0.0,
+      "colour": null
+    }
+  ],
+  "geometryHash": "435dc9a2ce6c8f72",
+  "textureHash": {
+    "meadow": "37a8bb934f3efa40",
+    "candy": "00a254803f5382e6"
+  },
+  "files": {
+    "glb": "assets/kit/meshes/N_Flowers_Patch_D.glb",
+    "texture:meadow": "assets/kit/textures/N_Flowers_Patch_D__meadow.png",
+    "preview:meadow": "assets/kit/previews/N_Flowers_Patch_D__meadow.png",
+    "texture:candy": "assets/kit/textures/N_Flowers_Patch_D__candy.png",
+    "preview:candy": "assets/kit/previews/N_Flowers_Patch_D__candy.png"
+  },
+  "timings": {
+    "build": 0.001,
+    "mesh": 0.001,
+    "bake": 0.063,
+    "render": 0.445
+  },
+  "roblox": {
+    "model": null,
+    "textures": {}
+  },
+  "spec": {}
+}
