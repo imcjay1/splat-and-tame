@@ -22,6 +22,7 @@ for _, file in {
 	"src/Server/Commerce/ReceiptLogic.luau",
 	"src/Server/Commerce/LuckTime.luau",
 	"src/Server/Commerce/OfferLogic.luau",
+	"src/Server/Commerce/StuckLogic.luau",
 } do
 	t.test("pure module has no requires or Roblox globals: " .. file, function()
 		local source = fs.readFile(file)

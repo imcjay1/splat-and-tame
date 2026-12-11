@@ -309,6 +309,32 @@ local function subscribe()
 		rawProgression(p.player, Contract.Progression.IslandReached, if isl then isl.order else 0, tostring(p.islandId))
 	end)
 
+	-- World spec 7.5: every stage unlock logs a custom event, a progression event and (stage 3) the funnel
+	-- step. minutesPlayed is stats.playSeconds, so pacing can be compared with Stage.reachMinutes.
+	bus(N.StageUnlocked, function(p)
+		local order = tonumber(p.order) or 0
+		local stageId = tostring(p.stageId)
+		local minutes = 0
+		local ds = getData()
+		if ds ~= nil then
+			local ok, d = pcall(ds.get, p.player)
+			if ok and d ~= nil and d.stats ~= nil then
+				minutes = Logic.minutes(d.stats.playSeconds or 0)
+			end
+		end
+		AnalyticsService.custom(p.player, "StageUnlocked", order, { stageId, tostring(minutes) })
+		rawProgression(p.player, Contract.Progression.StageReached, order, stageId)
+		-- Economy normally logs the funnel step through its queue; setFunnelStep says whether it still
+		-- needs logging so the step is never counted twice.
+		if order == Logic.STAGE3_ORDER and ds ~= nil then
+			local step = funnelByName["Stage3Unlocked"]
+			local ok, moved = pcall(ds.setFunnelStep, p.player, step.step)
+			if ok and moved then
+				AnalyticsService.funnel(p.player, "Stage3Unlocked")
+			end
+		end
+	end)
+
 	bus(N.Rebirth, function(p)
 		rawProgression(p.player, Contract.Progression.Rebirth, p.rebirths, "Rebirth" .. tostring(p.rebirths))
 		AnalyticsService.custom(p.player, "Rebirth", p.rebirths, nil)

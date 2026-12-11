@@ -174,6 +174,7 @@ function AnalyticsLogic.forgetLimiter(l: Limiter, key: any)
 end
 
 ------------------------------------------------------------------------ custom fields
+AnalyticsLogic.STAGE3_ORDER = 3 -- Meadow_03 opening is funnel step Stage3Unlocked
 AnalyticsLogic.MAX_FIELDS = 3
 AnalyticsLogic.MAX_FIELD_LENGTH = 32
 
