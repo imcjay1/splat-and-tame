@@ -237,17 +237,13 @@
   "spec": {},
   "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/K_Cloud_L_D.glb",
-    "preview:meadow_a": "assets/kit/previews/K_Cloud_L_D__meadow_a.png",
-    "preview:candy_a": "assets/kit/previews/K_Cloud_L_D__candy_a.png",
-    "preview:crystal_a": "assets/kit/previews/K_Cloud_L_D__crystal_a.png",
-    "preview:storm_b": "assets/kit/previews/K_Cloud_L_D__storm_b.png"
+    "glb": "assets/kit/meshes/K_Cloud_L_D.glb"
   },
   "timings": {
     "build": 0.002,
-    "mesh": 0.006,
-    "bake": 0.0,
-    "render": 0.844
+    "mesh": 0.01,
+    "bake": 0.059,
+    "render": 0.0
   },
   "roblox": {
     "model": null,

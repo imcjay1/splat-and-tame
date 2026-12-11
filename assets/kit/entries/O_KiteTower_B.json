@@ -20,7 +20,6 @@
   "palettes": [
     "meadow",
     "candy",
-    "candy_a",
     "meadow_bb"
   ],
   "voxelSize": 0.5,
@@ -115,7 +114,6 @@
       "colour": {
         "meadow": "#FFE9A0",
         "candy": "#8FF0D0",
-        "candy_a": "#8FF0D0",
         "meadow_bb": "#FFE9A0"
       }
     }
@@ -177,7 +175,6 @@
   "textureHash": {
     "meadow": "69e42d6bc7eeac2a",
     "candy": "99be6a99ef022fd0",
-    "candy_a": "4c8f23a4ca23ccbf",
     "meadow_bb": "11ccf31dca43a809"
   },
   "spec": {},
@@ -186,16 +183,13 @@
     "glb": "assets/kit/meshes/O_KiteTower_B.glb",
     "texture:meadow": "assets/kit/textures/O_KiteTower_B__meadow.png",
     "texture:candy": "assets/kit/textures/O_KiteTower_B__candy.png",
-    "texture:candy_a": "assets/kit/textures/O_KiteTower_B__candy_a.png",
-    "texture:meadow_bb": "assets/kit/textures/O_KiteTower_B__meadow_bb.png",
-    "preview:meadow": "assets/kit/previews/O_KiteTower_B__meadow.png",
-    "preview:candy": "assets/kit/previews/O_KiteTower_B__candy.png"
+    "texture:meadow_bb": "assets/kit/textures/O_KiteTower_B__meadow_bb.png"
   },
   "timings": {
-    "build": 0.04,
-    "mesh": 0.017,
-    "bake": 0.168,
-    "render": 0.363
+    "build": 0.078,
+    "mesh": 0.034,
+    "bake": 0.287,
+    "render": 0.0
   },
   "roblox": {
     "model": null,

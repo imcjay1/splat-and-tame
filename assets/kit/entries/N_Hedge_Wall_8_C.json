@@ -148,16 +148,13 @@
     "texture:meadow": "assets/kit/textures/N_Hedge_Wall_8_C__meadow.png",
     "texture:meadow_d": "assets/kit/textures/N_Hedge_Wall_8_C__meadow_d.png",
     "texture:candy": "assets/kit/textures/N_Hedge_Wall_8_C__candy.png",
-    "texture:meadow_bb": "assets/kit/textures/N_Hedge_Wall_8_C__meadow_bb.png",
-    "preview:meadow": "assets/kit/previews/N_Hedge_Wall_8_C__meadow.png",
-    "preview:meadow_d": "assets/kit/previews/N_Hedge_Wall_8_C__meadow_d.png",
-    "preview:candy": "assets/kit/previews/N_Hedge_Wall_8_C__candy.png"
+    "texture:meadow_bb": "assets/kit/textures/N_Hedge_Wall_8_C__meadow_bb.png"
   },
   "timings": {
     "build": 0.001,
     "mesh": 0.001,
-    "bake": 0.018,
-    "render": 0.362
+    "bake": 0.038,
+    "render": 0.0
   },
   "roblox": {
     "model": null,

@@ -127,17 +127,13 @@
     "texture:meadow": "assets/kit/textures/O_Railing_8_A__meadow.png",
     "texture:candy": "assets/kit/textures/O_Railing_8_A__candy.png",
     "texture:crystal": "assets/kit/textures/O_Railing_8_A__crystal.png",
-    "texture:storm": "assets/kit/textures/O_Railing_8_A__storm.png",
-    "preview:meadow": "assets/kit/previews/O_Railing_8_A__meadow.png",
-    "preview:candy": "assets/kit/previews/O_Railing_8_A__candy.png",
-    "preview:crystal": "assets/kit/previews/O_Railing_8_A__crystal.png",
-    "preview:storm": "assets/kit/previews/O_Railing_8_A__storm.png"
+    "texture:storm": "assets/kit/textures/O_Railing_8_A__storm.png"
   },
   "timings": {
     "build": 0.001,
-    "mesh": 0.001,
-    "bake": 0.015,
-    "render": 0.393
+    "mesh": 0.006,
+    "bake": 0.023,
+    "render": 0.0
   },
   "roblox": {
     "model": null,

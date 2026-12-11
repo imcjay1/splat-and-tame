@@ -156,15 +156,13 @@
   "files": {
     "glb": "assets/kit/meshes/F_FenceGate_B.glb",
     "texture:meadow": "assets/kit/textures/F_FenceGate_B__meadow.png",
-    "texture:candy": "assets/kit/textures/F_FenceGate_B__candy.png",
-    "preview:meadow": "assets/kit/previews/F_FenceGate_B__meadow.png",
-    "preview:candy": "assets/kit/previews/F_FenceGate_B__candy.png"
+    "texture:candy": "assets/kit/textures/F_FenceGate_B__candy.png"
   },
   "timings": {
     "build": 0.001,
     "mesh": 0.001,
-    "bake": 0.009,
-    "render": 0.209
+    "bake": 0.02,
+    "render": 0.0
   },
   "roblox": {
     "model": null,

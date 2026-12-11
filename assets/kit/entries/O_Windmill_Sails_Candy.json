@@ -215,14 +215,12 @@
   "files": {
     "glb": "assets/kit/meshes/O_Windmill_Sails_Candy.glb",
     "texture:meadow": "assets/kit/textures/O_Windmill_Sails_Candy__meadow.png",
-    "texture:candy": "assets/kit/textures/O_Windmill_Sails_Candy__candy.png",
-    "preview:meadow": "assets/kit/previews/O_Windmill_Sails_Candy__meadow.png",
-    "preview:candy": "assets/kit/previews/O_Windmill_Sails_Candy__candy.png"
+    "texture:candy": "assets/kit/textures/O_Windmill_Sails_Candy__candy.png"
   },
   "timings": {
     "build": 0.001,
-    "mesh": 0.003,
-    "bake": 0.017,
-    "render": 0.181
+    "mesh": 0.007,
+    "bake": 0.038,
+    "render": 0.0
   }
 }

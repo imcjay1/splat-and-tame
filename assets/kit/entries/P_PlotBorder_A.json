@@ -125,15 +125,13 @@
     "glb": "assets/kit/meshes/P_PlotBorder_A.glb",
     "texture:meadow": "assets/kit/textures/P_PlotBorder_A__meadow.png",
     "texture:candy": "assets/kit/textures/P_PlotBorder_A__candy.png",
-    "texture:hub": "assets/kit/textures/P_PlotBorder_A__hub.png",
-    "preview:meadow": "assets/kit/previews/P_PlotBorder_A__meadow.png",
-    "preview:candy": "assets/kit/previews/P_PlotBorder_A__candy.png"
+    "texture:hub": "assets/kit/textures/P_PlotBorder_A__hub.png"
   },
   "timings": {
-    "build": 0.002,
+    "build": 0.006,
     "mesh": 0.001,
-    "bake": 0.007,
-    "render": 0.333
+    "bake": 0.017,
+    "render": 0.0
   },
   "roblox": {
     "model": null,

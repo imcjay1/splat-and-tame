@@ -112,16 +112,13 @@
     "glb": "assets/kit/meshes/N_LilyPad_B.glb",
     "texture:meadow": "assets/kit/textures/N_LilyPad_B__meadow.png",
     "texture:meadow_d": "assets/kit/textures/N_LilyPad_B__meadow_d.png",
-    "texture:candy": "assets/kit/textures/N_LilyPad_B__candy.png",
-    "preview:meadow": "assets/kit/previews/N_LilyPad_B__meadow.png",
-    "preview:meadow_d": "assets/kit/previews/N_LilyPad_B__meadow_d.png",
-    "preview:candy": "assets/kit/previews/N_LilyPad_B__candy.png"
+    "texture:candy": "assets/kit/textures/N_LilyPad_B__candy.png"
   },
   "timings": {
-    "build": 0.001,
+    "build": 0.0,
     "mesh": 0.001,
-    "bake": 0.011,
-    "render": 0.345
+    "bake": 0.026,
+    "render": 0.0
   },
   "roblox": {
     "model": null,

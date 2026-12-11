@@ -333,16 +333,12 @@
     "texture:meadow": "assets/kit/textures/T_Massif_Mass_96_C__meadow.png",
     "texture:candy": "assets/kit/textures/T_Massif_Mass_96_C__candy.png",
     "texture:crystal": "assets/kit/textures/T_Massif_Mass_96_C__crystal.png",
-    "texture:storm": "assets/kit/textures/T_Massif_Mass_96_C__storm.png",
-    "preview:meadow": "assets/kit/previews/T_Massif_Mass_96_C__meadow.png",
-    "preview:candy": "assets/kit/previews/T_Massif_Mass_96_C__candy.png",
-    "preview:crystal": "assets/kit/previews/T_Massif_Mass_96_C__crystal.png",
-    "preview:storm": "assets/kit/previews/T_Massif_Mass_96_C__storm.png"
+    "texture:storm": "assets/kit/textures/T_Massif_Mass_96_C__storm.png"
   },
   "timings": {
-    "build": 0.128,
-    "mesh": 0.137,
-    "bake": 0.547,
-    "render": 2.541
+    "build": 0.288,
+    "mesh": 0.272,
+    "bake": 1.275,
+    "render": 1.248
   }
 }

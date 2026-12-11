@@ -113,15 +113,13 @@
   "files": {
     "glb": "assets/kit/meshes/O_Crate_B.glb",
     "texture:meadow": "assets/kit/textures/O_Crate_B__meadow.png",
-    "texture:candy": "assets/kit/textures/O_Crate_B__candy.png",
-    "preview:meadow": "assets/kit/previews/O_Crate_B__meadow.png",
-    "preview:candy": "assets/kit/previews/O_Crate_B__candy.png"
+    "texture:candy": "assets/kit/textures/O_Crate_B__candy.png"
   },
   "timings": {
     "build": 0.001,
-    "mesh": 0.002,
-    "bake": 0.007,
-    "render": 0.303
+    "mesh": 0.006,
+    "bake": 0.01,
+    "render": 0.0
   },
   "roblox": {
     "model": null,

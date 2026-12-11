@@ -104,16 +104,13 @@
   "spec": {},
   "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/N_Flower_Tulip_B.glb",
-    "preview:meadow": "assets/kit/previews/N_Flower_Tulip_B__meadow.png",
-    "preview:meadow_d": "assets/kit/previews/N_Flower_Tulip_B__meadow_d.png",
-    "preview:candy": "assets/kit/previews/N_Flower_Tulip_B__candy.png"
+    "glb": "assets/kit/meshes/N_Flower_Tulip_B.glb"
   },
   "timings": {
-    "build": 0.001,
+    "build": 0.0,
     "mesh": 0.002,
-    "bake": 0.0,
-    "render": 0.319
+    "bake": 0.06,
+    "render": 0.0
   },
   "roblox": {
     "model": null,

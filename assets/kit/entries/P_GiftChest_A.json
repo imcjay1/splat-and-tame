@@ -191,15 +191,13 @@
     "glb": "assets/kit/meshes/P_GiftChest_A.glb",
     "texture:meadow": "assets/kit/textures/P_GiftChest_A__meadow.png",
     "texture:candy": "assets/kit/textures/P_GiftChest_A__candy.png",
-    "texture:hub": "assets/kit/textures/P_GiftChest_A__hub.png",
-    "preview:meadow": "assets/kit/previews/P_GiftChest_A__meadow.png",
-    "preview:candy": "assets/kit/previews/P_GiftChest_A__candy.png"
+    "texture:hub": "assets/kit/textures/P_GiftChest_A__hub.png"
   },
   "timings": {
     "build": 0.001,
     "mesh": 0.003,
-    "bake": 0.016,
-    "render": 0.277
+    "bake": 0.033,
+    "render": 0.0
   },
   "roblox": {
     "model": null,

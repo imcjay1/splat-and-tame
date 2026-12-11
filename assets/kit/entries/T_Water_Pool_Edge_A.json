@@ -25,8 +25,6 @@
     "candy_a",
     "candy_ab",
     "candy_cb",
-    "crystal_bb",
-    "crystal_d",
     "meadow_ab",
     "meadow_c",
     "storm_a",
@@ -125,8 +123,6 @@
         "candy_a": "#7FD6F2",
         "candy_ab": "#7FD6F2",
         "candy_cb": "#6B3B26",
-        "crystal_bb": "#7AD3EE",
-        "crystal_d": "#7AD3EE",
         "meadow_ab": "#5FBDEB",
         "meadow_c": "#5FBDEB",
         "storm_a": "#3A9AB8",
@@ -173,8 +169,6 @@
     "candy_a": "41f5cbd263d8ed80",
     "candy_ab": "ac4e34773edb9abb",
     "candy_cb": "a199cb909f15c4d6",
-    "crystal_bb": "6892a3a15adc8733",
-    "crystal_d": "2d947de55c34dd20",
     "meadow_ab": "353831141864fddb",
     "meadow_c": "16102dd86f5cb85f",
     "storm_a": "0f621db456a8cce1",
@@ -192,8 +186,6 @@
     "texture:candy_a": "assets/kit/textures/T_Water_Pool_Edge_A__candy_a.png",
     "texture:candy_ab": "assets/kit/textures/T_Water_Pool_Edge_A__candy_ab.png",
     "texture:candy_cb": "assets/kit/textures/T_Water_Pool_Edge_A__candy_cb.png",
-    "texture:crystal_bb": "assets/kit/textures/T_Water_Pool_Edge_A__crystal_bb.png",
-    "texture:crystal_d": "assets/kit/textures/T_Water_Pool_Edge_A__crystal_d.png",
     "texture:meadow_ab": "assets/kit/textures/T_Water_Pool_Edge_A__meadow_ab.png",
     "texture:meadow_c": "assets/kit/textures/T_Water_Pool_Edge_A__meadow_c.png",
     "texture:storm_a": "assets/kit/textures/T_Water_Pool_Edge_A__storm_a.png",
@@ -202,9 +194,9 @@
   },
   "timings": {
     "build": 0.002,
-    "mesh": 0.013,
-    "bake": 0.181,
-    "render": 0.26
+    "mesh": 0.005,
+    "bake": 0.044,
+    "render": 0.06
   },
   "roblox": {
     "model": null,

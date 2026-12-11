@@ -210,7 +210,7 @@
   "textureHash": {
     "meadow_a": "2fa36f24f10f7af1",
     "candy_a": "398872e2ec965155",
-    "crystal_a": "64eecbc168176826",
+    "crystal_a": "e9c28f49335cddf3",
     "storm_a": "652cc6d801cbee5d",
     "hub": "77dfe64bf0fd9a08"
   },
@@ -222,18 +222,13 @@
     "texture:candy_a": "assets/kit/textures/D_PaintCrates_A__candy_a.png",
     "texture:crystal_a": "assets/kit/textures/D_PaintCrates_A__crystal_a.png",
     "texture:storm_a": "assets/kit/textures/D_PaintCrates_A__storm_a.png",
-    "texture:hub": "assets/kit/textures/D_PaintCrates_A__hub.png",
-    "preview:meadow_a": "assets/kit/previews/D_PaintCrates_A__meadow_a.png",
-    "preview:candy_a": "assets/kit/previews/D_PaintCrates_A__candy_a.png",
-    "preview:crystal_a": "assets/kit/previews/D_PaintCrates_A__crystal_a.png",
-    "preview:storm_a": "assets/kit/previews/D_PaintCrates_A__storm_a.png",
-    "preview:hub": "assets/kit/previews/D_PaintCrates_A__hub.png"
+    "texture:hub": "assets/kit/textures/D_PaintCrates_A__hub.png"
   },
   "timings": {
-    "build": 0.003,
-    "mesh": 0.004,
-    "bake": 0.038,
-    "render": 0.619
+    "build": 0.002,
+    "mesh": 0.003,
+    "bake": 0.035,
+    "render": 0.0
   },
   "roblox": {
     "model": null,

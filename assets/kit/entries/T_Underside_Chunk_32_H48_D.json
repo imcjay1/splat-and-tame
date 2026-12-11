@@ -20,8 +20,7 @@
     "meadow",
     "candy",
     "crystal",
-    "storm",
-    "candy_a"
+    "storm"
   ],
   "voxelSize": 0.5,
   "voxels": [
@@ -98,8 +97,7 @@
     "meadow": "df277ee3bbe46dcd",
     "candy": "67ace9648ff17155",
     "crystal": "6bcd7e48835b840c",
-    "storm": "224cd2f09c2d45e4",
-    "candy_a": "3222c7e4a2096f97"
+    "storm": "224cd2f09c2d45e4"
   },
   "spec": {},
   "sockets": null,
@@ -108,18 +106,13 @@
     "texture:meadow": "assets/kit/textures/T_Underside_Chunk_32_H48_D__meadow.png",
     "texture:candy": "assets/kit/textures/T_Underside_Chunk_32_H48_D__candy.png",
     "texture:crystal": "assets/kit/textures/T_Underside_Chunk_32_H48_D__crystal.png",
-    "texture:storm": "assets/kit/textures/T_Underside_Chunk_32_H48_D__storm.png",
-    "texture:candy_a": "assets/kit/textures/T_Underside_Chunk_32_H48_D__candy_a.png",
-    "preview:meadow": "assets/kit/previews/T_Underside_Chunk_32_H48_D__meadow.png",
-    "preview:candy": "assets/kit/previews/T_Underside_Chunk_32_H48_D__candy.png",
-    "preview:crystal": "assets/kit/previews/T_Underside_Chunk_32_H48_D__crystal.png",
-    "preview:storm": "assets/kit/previews/T_Underside_Chunk_32_H48_D__storm.png"
+    "texture:storm": "assets/kit/textures/T_Underside_Chunk_32_H48_D__storm.png"
   },
   "timings": {
-    "build": 0.072,
-    "mesh": 0.08,
-    "bake": 0.577,
-    "render": 0.608
+    "build": 0.067,
+    "mesh": 0.077,
+    "bake": 0.466,
+    "render": 0.0
   },
   "roblox": {
     "model": null,

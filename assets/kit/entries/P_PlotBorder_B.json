@@ -143,15 +143,13 @@
   "files": {
     "glb": "assets/kit/meshes/P_PlotBorder_B.glb",
     "texture:meadow": "assets/kit/textures/P_PlotBorder_B__meadow.png",
-    "texture:candy": "assets/kit/textures/P_PlotBorder_B__candy.png",
-    "preview:meadow": "assets/kit/previews/P_PlotBorder_B__meadow.png",
-    "preview:candy": "assets/kit/previews/P_PlotBorder_B__candy.png"
+    "texture:candy": "assets/kit/textures/P_PlotBorder_B__candy.png"
   },
   "timings": {
     "build": 0.001,
-    "mesh": 0.003,
-    "bake": 0.008,
-    "render": 0.206
+    "mesh": 0.007,
+    "bake": 0.017,
+    "render": 0.0
   },
   "roblox": {
     "model": null,

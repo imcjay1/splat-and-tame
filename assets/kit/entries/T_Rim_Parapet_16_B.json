@@ -21,17 +21,7 @@
     "meadow",
     "candy",
     "crystal",
-    "storm",
-    "crystal_a",
-    "crystal_ab",
-    "crystal_b",
-    "crystal_bb",
-    "crystal_c",
-    "crystal_cb",
-    "crystal_d",
-    "crystal_db",
-    "crystal_e",
-    "crystal_eb"
+    "storm"
   ],
   "voxelSize": 0.5,
   "voxels": [
@@ -177,17 +167,13 @@
   "spec": {},
   "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/T_Rim_Parapet_16_B.glb",
-    "preview:meadow": "assets/kit/previews/T_Rim_Parapet_16_B__meadow.png",
-    "preview:candy": "assets/kit/previews/T_Rim_Parapet_16_B__candy.png",
-    "preview:crystal": "assets/kit/previews/T_Rim_Parapet_16_B__crystal.png",
-    "preview:storm": "assets/kit/previews/T_Rim_Parapet_16_B__storm.png"
+    "glb": "assets/kit/meshes/T_Rim_Parapet_16_B.glb"
   },
   "timings": {
     "build": 0.001,
-    "mesh": 0.001,
+    "mesh": 0.005,
     "bake": 0.0,
-    "render": 0.278
+    "render": 0.002
   },
   "roblox": {
     "model": null,

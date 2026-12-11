@@ -161,13 +161,12 @@
   "sockets": null,
   "files": {
     "glb": "assets/kit/meshes/O_BeehiveTree_C.glb",
-    "texture:meadow": "assets/kit/textures/O_BeehiveTree_C__meadow.png",
-    "preview:meadow": "assets/kit/previews/O_BeehiveTree_C__meadow.png"
+    "texture:meadow": "assets/kit/textures/O_BeehiveTree_C__meadow.png"
   },
   "timings": {
-    "build": 0.164,
+    "build": 0.356,
     "mesh": 0.022,
-    "bake": 0.093,
-    "render": 0.232
+    "bake": 0.202,
+    "render": 0.0
   }
 }

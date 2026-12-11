@@ -136,15 +136,13 @@
   "files": {
     "glb": "assets/kit/meshes/B_Bridge_End_B.glb",
     "texture:meadow": "assets/kit/textures/B_Bridge_End_B__meadow.png",
-    "texture:candy": "assets/kit/textures/B_Bridge_End_B__candy.png",
-    "preview:meadow": "assets/kit/previews/B_Bridge_End_B__meadow.png",
-    "preview:candy": "assets/kit/previews/B_Bridge_End_B__candy.png"
+    "texture:candy": "assets/kit/textures/B_Bridge_End_B__candy.png"
   },
   "timings": {
-    "build": 0.009,
-    "mesh": 0.005,
-    "bake": 0.027,
-    "render": 0.299
+    "build": 0.026,
+    "mesh": 0.013,
+    "bake": 0.065,
+    "render": 0.0
   },
   "roblox": {
     "model": null,

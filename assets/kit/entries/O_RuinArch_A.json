@@ -148,17 +148,13 @@
     "texture:crystal": "assets/kit/textures/O_RuinArch_A__crystal.png",
     "texture:storm": "assets/kit/textures/O_RuinArch_A__storm.png",
     "texture:meadow_e": "assets/kit/textures/O_RuinArch_A__meadow_e.png",
-    "texture:storm_db": "assets/kit/textures/O_RuinArch_A__storm_db.png",
-    "preview:meadow": "assets/kit/previews/O_RuinArch_A__meadow.png",
-    "preview:candy": "assets/kit/previews/O_RuinArch_A__candy.png",
-    "preview:crystal": "assets/kit/previews/O_RuinArch_A__crystal.png",
-    "preview:storm": "assets/kit/previews/O_RuinArch_A__storm.png"
+    "texture:storm_db": "assets/kit/textures/O_RuinArch_A__storm_db.png"
   },
   "timings": {
-    "build": 0.006,
-    "mesh": 0.003,
-    "bake": 0.096,
-    "render": 0.56
+    "build": 0.011,
+    "mesh": 0.008,
+    "bake": 0.217,
+    "render": 0.0
   },
   "roblox": {
     "model": null,

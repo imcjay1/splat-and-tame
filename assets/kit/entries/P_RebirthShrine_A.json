@@ -183,17 +183,13 @@
     "texture:candy": "assets/kit/textures/P_RebirthShrine_A__candy.png",
     "texture:crystal": "assets/kit/textures/P_RebirthShrine_A__crystal.png",
     "texture:storm": "assets/kit/textures/P_RebirthShrine_A__storm.png",
-    "texture:hub": "assets/kit/textures/P_RebirthShrine_A__hub.png",
-    "preview:meadow": "assets/kit/previews/P_RebirthShrine_A__meadow.png",
-    "preview:candy": "assets/kit/previews/P_RebirthShrine_A__candy.png",
-    "preview:crystal": "assets/kit/previews/P_RebirthShrine_A__crystal.png",
-    "preview:storm": "assets/kit/previews/P_RebirthShrine_A__storm.png"
+    "texture:hub": "assets/kit/textures/P_RebirthShrine_A__hub.png"
   },
   "timings": {
-    "build": 0.002,
-    "mesh": 0.004,
-    "bake": 0.073,
-    "render": 0.463
+    "build": 0.006,
+    "mesh": 0.008,
+    "bake": 0.162,
+    "render": 0.0
   },
   "roblox": {
     "model": null,

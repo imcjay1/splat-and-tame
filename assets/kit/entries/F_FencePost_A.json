@@ -106,15 +106,13 @@
   "files": {
     "glb": "assets/kit/meshes/F_FencePost_A.glb",
     "texture:meadow": "assets/kit/textures/F_FencePost_A__meadow.png",
-    "texture:candy": "assets/kit/textures/F_FencePost_A__candy.png",
-    "preview:meadow": "assets/kit/previews/F_FencePost_A__meadow.png",
-    "preview:candy": "assets/kit/previews/F_FencePost_A__candy.png"
+    "texture:candy": "assets/kit/textures/F_FencePost_A__candy.png"
   },
   "timings": {
     "build": 0.001,
     "mesh": 0.001,
-    "bake": 0.003,
-    "render": 0.204
+    "bake": 0.007,
+    "render": 0.0
   },
   "roblox": {
     "model": null,

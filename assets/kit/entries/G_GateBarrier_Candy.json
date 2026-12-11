@@ -140,16 +140,12 @@
     "texture:meadow": "assets/kit/textures/G_GateBarrier_Candy__meadow.png",
     "texture:candy": "assets/kit/textures/G_GateBarrier_Candy__candy.png",
     "texture:crystal": "assets/kit/textures/G_GateBarrier_Candy__crystal.png",
-    "texture:storm": "assets/kit/textures/G_GateBarrier_Candy__storm.png",
-    "preview:meadow": "assets/kit/previews/G_GateBarrier_Candy__meadow.png",
-    "preview:candy": "assets/kit/previews/G_GateBarrier_Candy__candy.png",
-    "preview:crystal": "assets/kit/previews/G_GateBarrier_Candy__crystal.png",
-    "preview:storm": "assets/kit/previews/G_GateBarrier_Candy__storm.png"
+    "texture:storm": "assets/kit/textures/G_GateBarrier_Candy__storm.png"
   },
   "timings": {
     "build": 0.001,
-    "mesh": 0.006,
-    "bake": 0.074,
-    "render": 0.556
+    "mesh": 0.014,
+    "bake": 0.151,
+    "render": 0.0
   }
 }

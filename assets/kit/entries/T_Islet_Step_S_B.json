@@ -121,17 +121,13 @@
     "texture:candy": "assets/kit/textures/T_Islet_Step_S_B__candy.png",
     "texture:crystal": "assets/kit/textures/T_Islet_Step_S_B__crystal.png",
     "texture:storm": "assets/kit/textures/T_Islet_Step_S_B__storm.png",
-    "texture:meadow_db": "assets/kit/textures/T_Islet_Step_S_B__meadow_db.png",
-    "preview:meadow": "assets/kit/previews/T_Islet_Step_S_B__meadow.png",
-    "preview:candy": "assets/kit/previews/T_Islet_Step_S_B__candy.png",
-    "preview:crystal": "assets/kit/previews/T_Islet_Step_S_B__crystal.png",
-    "preview:storm": "assets/kit/previews/T_Islet_Step_S_B__storm.png"
+    "texture:meadow_db": "assets/kit/textures/T_Islet_Step_S_B__meadow_db.png"
   },
   "timings": {
     "build": 0.002,
-    "mesh": 0.002,
-    "bake": 0.032,
-    "render": 0.471
+    "mesh": 0.006,
+    "bake": 0.073,
+    "render": 0.0
   },
   "roblox": {
     "model": null,

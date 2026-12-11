@@ -151,15 +151,13 @@
     "glb": "assets/kit/meshes/O_Barrel_B.glb",
     "texture:meadow": "assets/kit/textures/O_Barrel_B__meadow.png",
     "texture:candy": "assets/kit/textures/O_Barrel_B__candy.png",
-    "texture:meadow_cb": "assets/kit/textures/O_Barrel_B__meadow_cb.png",
-    "preview:meadow": "assets/kit/previews/O_Barrel_B__meadow.png",
-    "preview:candy": "assets/kit/previews/O_Barrel_B__candy.png"
+    "texture:meadow_cb": "assets/kit/textures/O_Barrel_B__meadow_cb.png"
   },
   "timings": {
     "build": 0.002,
-    "mesh": 0.002,
-    "bake": 0.015,
-    "render": 0.249
+    "mesh": 0.003,
+    "bake": 0.04,
+    "render": 0.0
   },
   "roblox": {
     "model": null,

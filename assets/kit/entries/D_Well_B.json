@@ -108,7 +108,7 @@
       "colour": {
         "meadow_a": "#5FBDEB",
         "candy_a": "#7FD6F2",
-        "crystal_a": "#7AD3EE",
+        "crystal_a": "#4FC3EE",
         "storm_a": "#3A9AB8",
         "hub": "#5FBDEB"
       }
@@ -267,18 +267,13 @@
     "texture:candy_a": "assets/kit/textures/D_Well_B__candy_a.png",
     "texture:crystal_a": "assets/kit/textures/D_Well_B__crystal_a.png",
     "texture:storm_a": "assets/kit/textures/D_Well_B__storm_a.png",
-    "texture:hub": "assets/kit/textures/D_Well_B__hub.png",
-    "preview:meadow_a": "assets/kit/previews/D_Well_B__meadow_a.png",
-    "preview:candy_a": "assets/kit/previews/D_Well_B__candy_a.png",
-    "preview:crystal_a": "assets/kit/previews/D_Well_B__crystal_a.png",
-    "preview:storm_a": "assets/kit/previews/D_Well_B__storm_a.png",
-    "preview:hub": "assets/kit/previews/D_Well_B__hub.png"
+    "texture:hub": "assets/kit/textures/D_Well_B__hub.png"
   },
   "timings": {
     "build": 0.001,
-    "mesh": 0.006,
-    "bake": 0.04,
-    "render": 0.585
+    "mesh": 0.013,
+    "bake": 0.084,
+    "render": 0.0
   },
   "roblox": {
     "model": null,

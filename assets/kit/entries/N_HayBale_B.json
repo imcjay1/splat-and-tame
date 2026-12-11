@@ -137,16 +137,13 @@
     "texture:meadow": "assets/kit/textures/N_HayBale_B__meadow.png",
     "texture:meadow_d": "assets/kit/textures/N_HayBale_B__meadow_d.png",
     "texture:candy": "assets/kit/textures/N_HayBale_B__candy.png",
-    "texture:meadow_cb": "assets/kit/textures/N_HayBale_B__meadow_cb.png",
-    "preview:meadow": "assets/kit/previews/N_HayBale_B__meadow.png",
-    "preview:meadow_d": "assets/kit/previews/N_HayBale_B__meadow_d.png",
-    "preview:candy": "assets/kit/previews/N_HayBale_B__candy.png"
+    "texture:meadow_cb": "assets/kit/textures/N_HayBale_B__meadow_cb.png"
   },
   "timings": {
     "build": 0.002,
-    "mesh": 0.003,
-    "bake": 0.045,
-    "render": 0.475
+    "mesh": 0.008,
+    "bake": 0.058,
+    "render": 0.0
   },
   "roblox": {
     "model": null,

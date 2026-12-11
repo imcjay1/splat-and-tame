@@ -23,8 +23,7 @@
     "candy_a",
     "crystal_a",
     "storm_a",
-    "hub",
-    "candy_db"
+    "hub"
   ],
   "voxelSize": 0.5,
   "voxels": [
@@ -244,10 +243,9 @@
   "textureHash": {
     "meadow_a": "db107067edf3e58e",
     "candy_a": "ef11133f5c727b20",
-    "crystal_a": "386a4e30a4a3c4b7",
+    "crystal_a": "4d663e06594fa4ca",
     "storm_a": "91b87c6b019395cd",
-    "hub": "a7ec360562c0ce89",
-    "candy_db": "4b666367019b612c"
+    "hub": "a7ec360562c0ce89"
   },
   "spec": {},
   "sockets": null,
@@ -257,19 +255,13 @@
     "texture:candy_a": "assets/kit/textures/D_MarketCart_B__candy_a.png",
     "texture:crystal_a": "assets/kit/textures/D_MarketCart_B__crystal_a.png",
     "texture:storm_a": "assets/kit/textures/D_MarketCart_B__storm_a.png",
-    "texture:hub": "assets/kit/textures/D_MarketCart_B__hub.png",
-    "texture:candy_db": "assets/kit/textures/D_MarketCart_B__candy_db.png",
-    "preview:meadow_a": "assets/kit/previews/D_MarketCart_B__meadow_a.png",
-    "preview:candy_a": "assets/kit/previews/D_MarketCart_B__candy_a.png",
-    "preview:crystal_a": "assets/kit/previews/D_MarketCart_B__crystal_a.png",
-    "preview:storm_a": "assets/kit/previews/D_MarketCart_B__storm_a.png",
-    "preview:hub": "assets/kit/previews/D_MarketCart_B__hub.png"
+    "texture:hub": "assets/kit/textures/D_MarketCart_B__hub.png"
   },
   "timings": {
-    "build": 0.003,
-    "mesh": 0.004,
-    "bake": 0.107,
-    "render": 0.841
+    "build": 0.002,
+    "mesh": 0.003,
+    "bake": 0.086,
+    "render": 0.0
   },
   "roblox": {
     "model": null,

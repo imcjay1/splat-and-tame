@@ -167,14 +167,12 @@
   "files": {
     "glb": "assets/kit/meshes/P_PenFence_A_Lite.glb",
     "texture:meadow": "assets/kit/textures/P_PenFence_A_Lite__meadow.png",
-    "texture:candy": "assets/kit/textures/P_PenFence_A_Lite__candy.png",
-    "preview:meadow": "assets/kit/previews/P_PenFence_A_Lite__meadow.png",
-    "preview:candy": "assets/kit/previews/P_PenFence_A_Lite__candy.png"
+    "texture:candy": "assets/kit/textures/P_PenFence_A_Lite__candy.png"
   },
   "timings": {
-    "build": 0.015,
-    "mesh": 0.012,
-    "bake": 0.042,
-    "render": 0.229
+    "build": 0.027,
+    "mesh": 0.033,
+    "bake": 0.103,
+    "render": 0.0
   }
 }

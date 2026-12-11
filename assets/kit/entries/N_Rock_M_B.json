@@ -264,18 +264,13 @@
     "texture:storm_d": "assets/kit/textures/N_Rock_M_B__storm_d.png",
     "texture:storm_db": "assets/kit/textures/N_Rock_M_B__storm_db.png",
     "texture:storm_e": "assets/kit/textures/N_Rock_M_B__storm_e.png",
-    "texture:storm_eb": "assets/kit/textures/N_Rock_M_B__storm_eb.png",
-    "preview:meadow": "assets/kit/previews/N_Rock_M_B__meadow.png",
-    "preview:meadow_d": "assets/kit/previews/N_Rock_M_B__meadow_d.png",
-    "preview:candy": "assets/kit/previews/N_Rock_M_B__candy.png",
-    "preview:crystal": "assets/kit/previews/N_Rock_M_B__crystal.png",
-    "preview:storm": "assets/kit/previews/N_Rock_M_B__storm.png"
+    "texture:storm_eb": "assets/kit/textures/N_Rock_M_B__storm_eb.png"
   },
   "timings": {
-    "build": 0.003,
-    "mesh": 0.005,
-    "bake": 0.141,
-    "render": 0.801
+    "build": 0.009,
+    "mesh": 0.009,
+    "bake": 0.29,
+    "render": 0.0
   },
   "roblox": {
     "model": null,

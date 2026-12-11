@@ -239,17 +239,13 @@
     "texture:meadow": "assets/kit/textures/K_SkyRock_M_D__meadow.png",
     "texture:candy": "assets/kit/textures/K_SkyRock_M_D__candy.png",
     "texture:crystal": "assets/kit/textures/K_SkyRock_M_D__crystal.png",
-    "texture:storm": "assets/kit/textures/K_SkyRock_M_D__storm.png",
-    "preview:meadow": "assets/kit/previews/K_SkyRock_M_D__meadow.png",
-    "preview:candy": "assets/kit/previews/K_SkyRock_M_D__candy.png",
-    "preview:crystal": "assets/kit/previews/K_SkyRock_M_D__crystal.png",
-    "preview:storm": "assets/kit/previews/K_SkyRock_M_D__storm.png"
+    "texture:storm": "assets/kit/textures/K_SkyRock_M_D__storm.png"
   },
   "timings": {
-    "build": 0.017,
-    "mesh": 0.025,
-    "bake": 0.169,
-    "render": 0.639
+    "build": 0.027,
+    "mesh": 0.048,
+    "bake": 0.349,
+    "render": 0.0
   },
   "roblox": {
     "model": null,

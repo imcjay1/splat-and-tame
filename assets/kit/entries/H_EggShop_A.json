@@ -262,15 +262,13 @@
     "glb": "assets/kit/meshes/H_EggShop_A.glb",
     "texture:meadow": "assets/kit/textures/H_EggShop_A__meadow.png",
     "texture:candy": "assets/kit/textures/H_EggShop_A__candy.png",
-    "texture:hub": "assets/kit/textures/H_EggShop_A__hub.png",
-    "preview:meadow": "assets/kit/previews/H_EggShop_A__meadow.png",
-    "preview:candy": "assets/kit/previews/H_EggShop_A__candy.png"
+    "texture:hub": "assets/kit/textures/H_EggShop_A__hub.png"
   },
   "timings": {
-    "build": 0.031,
-    "mesh": 0.033,
-    "bake": 0.129,
-    "render": 0.962
+    "build": 0.096,
+    "mesh": 0.08,
+    "bake": 0.324,
+    "render": 0.0
   },
   "roblox": {
     "model": null,

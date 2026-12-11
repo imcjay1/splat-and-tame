@@ -161,18 +161,13 @@
     "texture:storm_d": "assets/kit/textures/N_GrassTuft_C__storm_d.png",
     "texture:storm_db": "assets/kit/textures/N_GrassTuft_C__storm_db.png",
     "texture:storm_e": "assets/kit/textures/N_GrassTuft_C__storm_e.png",
-    "texture:storm_eb": "assets/kit/textures/N_GrassTuft_C__storm_eb.png",
-    "preview:meadow": "assets/kit/previews/N_GrassTuft_C__meadow.png",
-    "preview:meadow_d": "assets/kit/previews/N_GrassTuft_C__meadow_d.png",
-    "preview:candy": "assets/kit/previews/N_GrassTuft_C__candy.png",
-    "preview:crystal": "assets/kit/previews/N_GrassTuft_C__crystal.png",
-    "preview:storm": "assets/kit/previews/N_GrassTuft_C__storm.png"
+    "texture:storm_eb": "assets/kit/textures/N_GrassTuft_C__storm_eb.png"
   },
   "timings": {
     "build": 0.001,
-    "mesh": 0.003,
-    "bake": 0.096,
-    "render": 0.532
+    "mesh": 0.002,
+    "bake": 0.176,
+    "render": 0.0
   },
   "roblox": {
     "model": null,

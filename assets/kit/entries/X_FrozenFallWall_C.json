@@ -229,18 +229,18 @@
   "collisionMode": "kit",
   "collisionLimit": 12,
   "geometryHash": "9432f96a23418d97",
-  "glbHash": "c768cba0adf0b3b0",
+  "glbHash": "cdb8cb7ac91ff44b",
   "textureHash": {
-    "crystal_a": "42e5c9ecf3764ce1",
-    "crystal_ab": "756a63e04ca86f69",
-    "crystal_b": "94db2dbd9100141c",
-    "crystal_bb": "8d8cd6af584ef375",
-    "crystal_c": "22795c722c012bc9",
-    "crystal_cb": "71fba0edca8e25f3",
-    "crystal_d": "78a0f03208e25dca",
-    "crystal_db": "b63f0652ac0eccb1",
-    "crystal_e": "30687181f90df25e",
-    "crystal_eb": "5dbc7c4c82015e28"
+    "crystal_a": "c04fbf1b794e3a3f",
+    "crystal_ab": "04ec5b99816c7991",
+    "crystal_b": "22715646b36ed6e8",
+    "crystal_bb": "38263835e771cce6",
+    "crystal_c": "a6d282c979852266",
+    "crystal_cb": "675980d0e47b4576",
+    "crystal_d": "cc29d14c53657d67",
+    "crystal_db": "655556cf9258148d",
+    "crystal_e": "5a6b57abcd004177",
+    "crystal_eb": "6258934c2bc1707a"
   },
   "spec": {},
   "sockets": null,
@@ -255,22 +255,12 @@
     "texture:crystal_d": "assets/kit/textures/X_FrozenFallWall_C__crystal_d.png",
     "texture:crystal_db": "assets/kit/textures/X_FrozenFallWall_C__crystal_db.png",
     "texture:crystal_e": "assets/kit/textures/X_FrozenFallWall_C__crystal_e.png",
-    "texture:crystal_eb": "assets/kit/textures/X_FrozenFallWall_C__crystal_eb.png",
-    "preview:crystal_a": "assets/kit/previews/X_FrozenFallWall_C__crystal_a.png",
-    "preview:crystal_ab": "assets/kit/previews/X_FrozenFallWall_C__crystal_ab.png",
-    "preview:crystal_b": "assets/kit/previews/X_FrozenFallWall_C__crystal_b.png",
-    "preview:crystal_bb": "assets/kit/previews/X_FrozenFallWall_C__crystal_bb.png",
-    "preview:crystal_c": "assets/kit/previews/X_FrozenFallWall_C__crystal_c.png",
-    "preview:crystal_cb": "assets/kit/previews/X_FrozenFallWall_C__crystal_cb.png",
-    "preview:crystal_d": "assets/kit/previews/X_FrozenFallWall_C__crystal_d.png",
-    "preview:crystal_db": "assets/kit/previews/X_FrozenFallWall_C__crystal_db.png",
-    "preview:crystal_e": "assets/kit/previews/X_FrozenFallWall_C__crystal_e.png",
-    "preview:crystal_eb": "assets/kit/previews/X_FrozenFallWall_C__crystal_eb.png"
+    "texture:crystal_eb": "assets/kit/textures/X_FrozenFallWall_C__crystal_eb.png"
   },
   "timings": {
-    "build": 0.117,
-    "mesh": 0.049,
-    "bake": 0.679,
-    "render": 2.562
+    "build": 0.111,
+    "mesh": 0.048,
+    "bake": 0.685,
+    "render": 0.0
   }
 }

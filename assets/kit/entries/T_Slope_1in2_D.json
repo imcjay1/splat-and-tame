@@ -121,16 +121,12 @@
     "texture:meadow": "assets/kit/textures/T_Slope_1in2_D__meadow.png",
     "texture:candy": "assets/kit/textures/T_Slope_1in2_D__candy.png",
     "texture:crystal": "assets/kit/textures/T_Slope_1in2_D__crystal.png",
-    "texture:storm": "assets/kit/textures/T_Slope_1in2_D__storm.png",
-    "preview:meadow": "assets/kit/previews/T_Slope_1in2_D__meadow.png",
-    "preview:candy": "assets/kit/previews/T_Slope_1in2_D__candy.png",
-    "preview:crystal": "assets/kit/previews/T_Slope_1in2_D__crystal.png",
-    "preview:storm": "assets/kit/previews/T_Slope_1in2_D__storm.png"
+    "texture:storm": "assets/kit/textures/T_Slope_1in2_D__storm.png"
   },
   "timings": {
-    "build": 0.004,
-    "mesh": 0.007,
-    "bake": 0.041,
-    "render": 1.039
+    "build": 0.01,
+    "mesh": 0.011,
+    "bake": 0.102,
+    "render": 0.056
   }
 }

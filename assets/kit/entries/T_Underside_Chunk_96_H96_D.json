@@ -106,16 +106,12 @@
     "texture:meadow": "assets/kit/textures/T_Underside_Chunk_96_H96_D__meadow.png",
     "texture:candy": "assets/kit/textures/T_Underside_Chunk_96_H96_D__candy.png",
     "texture:crystal": "assets/kit/textures/T_Underside_Chunk_96_H96_D__crystal.png",
-    "texture:storm": "assets/kit/textures/T_Underside_Chunk_96_H96_D__storm.png",
-    "preview:meadow": "assets/kit/previews/T_Underside_Chunk_96_H96_D__meadow.png",
-    "preview:candy": "assets/kit/previews/T_Underside_Chunk_96_H96_D__candy.png",
-    "preview:crystal": "assets/kit/previews/T_Underside_Chunk_96_H96_D__crystal.png",
-    "preview:storm": "assets/kit/previews/T_Underside_Chunk_96_H96_D__storm.png"
+    "texture:storm": "assets/kit/textures/T_Underside_Chunk_96_H96_D__storm.png"
   },
   "timings": {
-    "build": 0.123,
-    "mesh": 0.183,
-    "bake": 0.653,
-    "render": 0.518
+    "build": 0.213,
+    "mesh": 0.344,
+    "bake": 1.235,
+    "render": 0.0
   }
 }

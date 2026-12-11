@@ -176,14 +176,13 @@
   "files": {
     "glb": "assets/kit/meshes/O_BeehiveTree_B.glb",
     "texture:meadow": "assets/kit/textures/O_BeehiveTree_B__meadow.png",
-    "texture:meadow_b": "assets/kit/textures/O_BeehiveTree_B__meadow_b.png",
-    "preview:meadow": "assets/kit/previews/O_BeehiveTree_B__meadow.png"
+    "texture:meadow_b": "assets/kit/textures/O_BeehiveTree_B__meadow_b.png"
   },
   "timings": {
-    "build": 0.068,
-    "mesh": 0.011,
-    "bake": 0.137,
-    "render": 0.205
+    "build": 0.17,
+    "mesh": 0.031,
+    "bake": 0.367,
+    "render": 0.0
   },
   "roblox": {
     "model": null,

@@ -114,16 +114,16 @@
         0.0
       ],
       "colour": {
-        "crystal_a": "#7AD3EE",
-        "crystal_ab": "#7AD3EE",
-        "crystal_b": "#7AD3EE",
-        "crystal_bb": "#7AD3EE",
-        "crystal_c": "#7AD3EE",
-        "crystal_cb": "#7AD3EE",
-        "crystal_d": "#7AD3EE",
-        "crystal_db": "#7AD3EE",
-        "crystal_e": "#7AD3EE",
-        "crystal_eb": "#7AD3EE"
+        "crystal_a": "#4FC3EE",
+        "crystal_ab": "#4FC3EE",
+        "crystal_b": "#4FC3EE",
+        "crystal_bb": "#4FC3EE",
+        "crystal_c": "#4FC3EE",
+        "crystal_cb": "#4FC3EE",
+        "crystal_d": "#4FC3EE",
+        "crystal_db": "#4FC3EE",
+        "crystal_e": "#4FC3EE",
+        "crystal_eb": "#4FC3EE"
       }
     }
   ],
@@ -204,7 +204,7 @@
   "collisionMode": "kit",
   "collisionLimit": 12,
   "geometryHash": "d537d09d880b22c5",
-  "glbHash": "1b98e0fdd60aa5be",
+  "glbHash": "6e505719ec0261f9",
   "textureHash": {
     "crystal_a": "50edd74aafb03418",
     "crystal_ab": "fdbecaa72ddf75e0",
@@ -230,23 +230,13 @@
     "texture:crystal_d": "assets/kit/textures/X_MirrorPool_C__crystal_d.png",
     "texture:crystal_db": "assets/kit/textures/X_MirrorPool_C__crystal_db.png",
     "texture:crystal_e": "assets/kit/textures/X_MirrorPool_C__crystal_e.png",
-    "texture:crystal_eb": "assets/kit/textures/X_MirrorPool_C__crystal_eb.png",
-    "preview:crystal_a": "assets/kit/previews/X_MirrorPool_C__crystal_a.png",
-    "preview:crystal_ab": "assets/kit/previews/X_MirrorPool_C__crystal_ab.png",
-    "preview:crystal_b": "assets/kit/previews/X_MirrorPool_C__crystal_b.png",
-    "preview:crystal_bb": "assets/kit/previews/X_MirrorPool_C__crystal_bb.png",
-    "preview:crystal_c": "assets/kit/previews/X_MirrorPool_C__crystal_c.png",
-    "preview:crystal_cb": "assets/kit/previews/X_MirrorPool_C__crystal_cb.png",
-    "preview:crystal_d": "assets/kit/previews/X_MirrorPool_C__crystal_d.png",
-    "preview:crystal_db": "assets/kit/previews/X_MirrorPool_C__crystal_db.png",
-    "preview:crystal_e": "assets/kit/previews/X_MirrorPool_C__crystal_e.png",
-    "preview:crystal_eb": "assets/kit/previews/X_MirrorPool_C__crystal_eb.png"
+    "texture:crystal_eb": "assets/kit/textures/X_MirrorPool_C__crystal_eb.png"
   },
   "timings": {
-    "build": 0.002,
-    "mesh": 0.007,
-    "bake": 0.193,
-    "render": 2.151
+    "build": 0.001,
+    "mesh": 0.006,
+    "bake": 0.166,
+    "render": 0.0
   },
   "roblox": {
     "model": null,

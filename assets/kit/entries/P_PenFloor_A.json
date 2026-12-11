@@ -139,15 +139,13 @@
   "files": {
     "glb": "assets/kit/meshes/P_PenFloor_A.glb",
     "texture:meadow": "assets/kit/textures/P_PenFloor_A__meadow.png",
-    "texture:candy": "assets/kit/textures/P_PenFloor_A__candy.png",
-    "preview:meadow": "assets/kit/previews/P_PenFloor_A__meadow.png",
-    "preview:candy": "assets/kit/previews/P_PenFloor_A__candy.png"
+    "texture:candy": "assets/kit/textures/P_PenFloor_A__candy.png"
   },
   "timings": {
-    "build": 0.004,
-    "mesh": 0.006,
-    "bake": 0.056,
-    "render": 0.339
+    "build": 0.008,
+    "mesh": 0.01,
+    "bake": 0.118,
+    "render": 0.0
   },
   "roblox": {
     "model": null,

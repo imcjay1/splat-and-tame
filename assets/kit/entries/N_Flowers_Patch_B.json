@@ -119,16 +119,13 @@
     "texture:meadow_bb": "assets/kit/textures/N_Flowers_Patch_B__meadow_bb.png",
     "texture:meadow_c": "assets/kit/textures/N_Flowers_Patch_B__meadow_c.png",
     "texture:meadow_cb": "assets/kit/textures/N_Flowers_Patch_B__meadow_cb.png",
-    "texture:meadow_db": "assets/kit/textures/N_Flowers_Patch_B__meadow_db.png",
-    "preview:meadow": "assets/kit/previews/N_Flowers_Patch_B__meadow.png",
-    "preview:meadow_d": "assets/kit/previews/N_Flowers_Patch_B__meadow_d.png",
-    "preview:candy": "assets/kit/previews/N_Flowers_Patch_B__candy.png"
+    "texture:meadow_db": "assets/kit/textures/N_Flowers_Patch_B__meadow_db.png"
   },
   "timings": {
-    "build": 0.001,
-    "mesh": 0.003,
-    "bake": 0.211,
-    "render": 0.404
+    "build": 0.0,
+    "mesh": 0.002,
+    "bake": 0.35,
+    "render": 0.0
   },
   "roblox": {
     "model": null,

@@ -114,15 +114,13 @@
     "glb": "assets/kit/meshes/P_SpawnPad_A.glb",
     "texture:meadow": "assets/kit/textures/P_SpawnPad_A__meadow.png",
     "texture:candy": "assets/kit/textures/P_SpawnPad_A__candy.png",
-    "texture:hub": "assets/kit/textures/P_SpawnPad_A__hub.png",
-    "preview:meadow": "assets/kit/previews/P_SpawnPad_A__meadow.png",
-    "preview:candy": "assets/kit/previews/P_SpawnPad_A__candy.png"
+    "texture:hub": "assets/kit/textures/P_SpawnPad_A__hub.png"
   },
   "timings": {
     "build": 0.001,
-    "mesh": 0.002,
-    "bake": 0.028,
-    "render": 0.356
+    "mesh": 0.005,
+    "bake": 0.062,
+    "render": 0.0
   },
   "roblox": {
     "model": null,

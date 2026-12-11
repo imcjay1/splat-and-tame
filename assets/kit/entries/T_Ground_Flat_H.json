@@ -22,9 +22,7 @@
     "meadow",
     "candy",
     "crystal",
-    "storm",
-    "candy_a",
-    "candy_e"
+    "storm"
   ],
   "voxelSize": 0.5,
   "voxels": [
@@ -116,9 +114,7 @@
     "meadow": "267552abd97dc4a9",
     "candy": "98702507aeebbbad",
     "crystal": "946ff3cca40177c5",
-    "storm": "872adce45735c445",
-    "candy_a": "1c904abf69a2da16",
-    "candy_e": "8b19f8ad5aa56103"
+    "storm": "872adce45735c445"
   },
   "spec": {},
   "sockets": null,
@@ -127,19 +123,13 @@
     "texture:meadow": "assets/kit/textures/T_Ground_Flat_H__meadow.png",
     "texture:candy": "assets/kit/textures/T_Ground_Flat_H__candy.png",
     "texture:crystal": "assets/kit/textures/T_Ground_Flat_H__crystal.png",
-    "texture:storm": "assets/kit/textures/T_Ground_Flat_H__storm.png",
-    "texture:candy_a": "assets/kit/textures/T_Ground_Flat_H__candy_a.png",
-    "texture:candy_e": "assets/kit/textures/T_Ground_Flat_H__candy_e.png",
-    "preview:meadow": "assets/kit/previews/T_Ground_Flat_H__meadow.png",
-    "preview:candy": "assets/kit/previews/T_Ground_Flat_H__candy.png",
-    "preview:crystal": "assets/kit/previews/T_Ground_Flat_H__crystal.png",
-    "preview:storm": "assets/kit/previews/T_Ground_Flat_H__storm.png"
+    "texture:storm": "assets/kit/textures/T_Ground_Flat_H__storm.png"
   },
   "timings": {
-    "build": 0.002,
-    "mesh": 0.004,
-    "bake": 0.034,
-    "render": 0.743
+    "build": 0.004,
+    "mesh": 0.008,
+    "bake": 0.022,
+    "render": 0.062
   },
   "roblox": {
     "model": null,

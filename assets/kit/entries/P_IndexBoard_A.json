@@ -276,15 +276,13 @@
     "glb": "assets/kit/meshes/P_IndexBoard_A.glb",
     "texture:meadow": "assets/kit/textures/P_IndexBoard_A__meadow.png",
     "texture:candy": "assets/kit/textures/P_IndexBoard_A__candy.png",
-    "texture:hub": "assets/kit/textures/P_IndexBoard_A__hub.png",
-    "preview:meadow": "assets/kit/previews/P_IndexBoard_A__meadow.png",
-    "preview:candy": "assets/kit/previews/P_IndexBoard_A__candy.png"
+    "texture:hub": "assets/kit/textures/P_IndexBoard_A__hub.png"
   },
   "timings": {
     "build": 0.002,
-    "mesh": 0.005,
-    "bake": 0.038,
-    "render": 0.284
+    "mesh": 0.009,
+    "bake": 0.077,
+    "render": 0.0
   },
   "roblox": {
     "model": null,

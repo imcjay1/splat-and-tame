@@ -22,8 +22,7 @@
     "candy_a",
     "crystal_a",
     "storm_a",
-    "hub",
-    "candy_c"
+    "hub"
   ],
   "voxelSize": 0.5,
   "voxels": [
@@ -218,8 +217,7 @@
     "candy_a": "51420f4267cb26d5",
     "crystal_a": "db1ec9e77209cb55",
     "storm_a": "3548b4fcd8f709f5",
-    "hub": "d197d772b1b0ca5c",
-    "candy_c": "3e99d95befe9098e"
+    "hub": "d197d772b1b0ca5c"
   },
   "spec": {},
   "sockets": null,
@@ -229,19 +227,13 @@
     "texture:candy_a": "assets/kit/textures/D_Barrels_C__candy_a.png",
     "texture:crystal_a": "assets/kit/textures/D_Barrels_C__crystal_a.png",
     "texture:storm_a": "assets/kit/textures/D_Barrels_C__storm_a.png",
-    "texture:hub": "assets/kit/textures/D_Barrels_C__hub.png",
-    "texture:candy_c": "assets/kit/textures/D_Barrels_C__candy_c.png",
-    "preview:meadow_a": "assets/kit/previews/D_Barrels_C__meadow_a.png",
-    "preview:candy_a": "assets/kit/previews/D_Barrels_C__candy_a.png",
-    "preview:crystal_a": "assets/kit/previews/D_Barrels_C__crystal_a.png",
-    "preview:storm_a": "assets/kit/previews/D_Barrels_C__storm_a.png",
-    "preview:hub": "assets/kit/previews/D_Barrels_C__hub.png"
+    "texture:hub": "assets/kit/textures/D_Barrels_C__hub.png"
   },
   "timings": {
-    "build": 0.002,
-    "mesh": 0.003,
-    "bake": 0.068,
-    "render": 0.73
+    "build": 0.003,
+    "mesh": 0.004,
+    "bake": 0.062,
+    "render": 0.0
   },
   "roblox": {
     "model": null,

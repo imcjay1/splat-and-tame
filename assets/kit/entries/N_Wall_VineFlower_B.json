@@ -186,16 +186,13 @@
     "glb": "assets/kit/meshes/N_Wall_VineFlower_B.glb",
     "texture:meadow": "assets/kit/textures/N_Wall_VineFlower_B__meadow.png",
     "texture:meadow_d": "assets/kit/textures/N_Wall_VineFlower_B__meadow_d.png",
-    "texture:candy": "assets/kit/textures/N_Wall_VineFlower_B__candy.png",
-    "preview:meadow": "assets/kit/previews/N_Wall_VineFlower_B__meadow.png",
-    "preview:meadow_d": "assets/kit/previews/N_Wall_VineFlower_B__meadow_d.png",
-    "preview:candy": "assets/kit/previews/N_Wall_VineFlower_B__candy.png"
+    "texture:candy": "assets/kit/textures/N_Wall_VineFlower_B__candy.png"
   },
   "timings": {
-    "build": 0.003,
+    "build": 0.007,
     "mesh": 0.002,
-    "bake": 0.041,
-    "render": 0.453
+    "bake": 0.085,
+    "render": 0.0
   },
   "roblox": {
     "model": null,

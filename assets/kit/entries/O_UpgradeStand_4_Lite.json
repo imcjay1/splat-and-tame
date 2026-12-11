@@ -186,16 +186,12 @@
     "texture:meadow": "assets/kit/textures/O_UpgradeStand_4_Lite__meadow.png",
     "texture:candy": "assets/kit/textures/O_UpgradeStand_4_Lite__candy.png",
     "texture:crystal": "assets/kit/textures/O_UpgradeStand_4_Lite__crystal.png",
-    "texture:storm": "assets/kit/textures/O_UpgradeStand_4_Lite__storm.png",
-    "preview:meadow": "assets/kit/previews/O_UpgradeStand_4_Lite__meadow.png",
-    "preview:candy": "assets/kit/previews/O_UpgradeStand_4_Lite__candy.png",
-    "preview:crystal": "assets/kit/previews/O_UpgradeStand_4_Lite__crystal.png",
-    "preview:storm": "assets/kit/previews/O_UpgradeStand_4_Lite__storm.png"
+    "texture:storm": "assets/kit/textures/O_UpgradeStand_4_Lite__storm.png"
   },
   "timings": {
-    "build": 0.002,
+    "build": 0.004,
     "mesh": 0.002,
-    "bake": 0.029,
-    "render": 0.465
+    "bake": 0.057,
+    "render": 0.0
   }
 }

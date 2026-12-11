@@ -114,18 +114,18 @@
   "collisionMode": "kit",
   "collisionLimit": 12,
   "geometryHash": "d3378c08d2887ae5",
-  "glbHash": "6dbc7c6202ba8fdc",
+  "glbHash": "394169a9f6e6f4bd",
   "textureHash": {
-    "crystal_a": "5947abcb2db38fe8",
-    "crystal_ab": "9aee8b547a35fc28",
-    "crystal_b": "55c744a443336a16",
-    "crystal_bb": "e3908eb66a943a8a",
-    "crystal_c": "791b8d991782f6f3",
-    "crystal_cb": "7b6b9aaf13f60b9c",
-    "crystal_d": "dd149061b3aa3c92",
-    "crystal_db": "12530d1a7c666f19",
-    "crystal_e": "31c81e1c265f6421",
-    "crystal_eb": "9c0be186a9a7c590"
+    "crystal_a": "6ec34c8112c008fa",
+    "crystal_ab": "c78130928fc8cb63",
+    "crystal_b": "a9224ff27692ab05",
+    "crystal_bb": "8ea882496a80968d",
+    "crystal_c": "88180487d68ab1e6",
+    "crystal_cb": "249c2dc487821c1b",
+    "crystal_d": "060e14b96c285c06",
+    "crystal_db": "dc724b8a2560f987",
+    "crystal_e": "b9aa659a4aa1029a",
+    "crystal_eb": "cc739fcc96c3b557"
   },
   "spec": {},
   "sockets": null,
@@ -140,22 +140,12 @@
     "texture:crystal_d": "assets/kit/textures/X_CrownFloor_B__crystal_d.png",
     "texture:crystal_db": "assets/kit/textures/X_CrownFloor_B__crystal_db.png",
     "texture:crystal_e": "assets/kit/textures/X_CrownFloor_B__crystal_e.png",
-    "texture:crystal_eb": "assets/kit/textures/X_CrownFloor_B__crystal_eb.png",
-    "preview:crystal_a": "assets/kit/previews/X_CrownFloor_B__crystal_a.png",
-    "preview:crystal_ab": "assets/kit/previews/X_CrownFloor_B__crystal_ab.png",
-    "preview:crystal_b": "assets/kit/previews/X_CrownFloor_B__crystal_b.png",
-    "preview:crystal_bb": "assets/kit/previews/X_CrownFloor_B__crystal_bb.png",
-    "preview:crystal_c": "assets/kit/previews/X_CrownFloor_B__crystal_c.png",
-    "preview:crystal_cb": "assets/kit/previews/X_CrownFloor_B__crystal_cb.png",
-    "preview:crystal_d": "assets/kit/previews/X_CrownFloor_B__crystal_d.png",
-    "preview:crystal_db": "assets/kit/previews/X_CrownFloor_B__crystal_db.png",
-    "preview:crystal_e": "assets/kit/previews/X_CrownFloor_B__crystal_e.png",
-    "preview:crystal_eb": "assets/kit/previews/X_CrownFloor_B__crystal_eb.png"
+    "texture:crystal_eb": "assets/kit/textures/X_CrownFloor_B__crystal_eb.png"
   },
   "timings": {
     "build": 0.008,
     "mesh": 0.012,
-    "bake": 0.368,
-    "render": 4.012
+    "bake": 0.354,
+    "render": 0.0
   }
 }

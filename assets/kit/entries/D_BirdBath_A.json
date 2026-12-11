@@ -109,7 +109,7 @@
       "colour": {
         "meadow_a": "#5FBDEB",
         "candy_a": "#7FD6F2",
-        "crystal_a": "#7AD3EE",
+        "crystal_a": "#4FC3EE",
         "storm_a": "#3A9AB8",
         "hub": "#5FBDEB",
         "meadow_ab": "#5FBDEB"
@@ -211,18 +211,13 @@
     "texture:crystal_a": "assets/kit/textures/D_BirdBath_A__crystal_a.png",
     "texture:storm_a": "assets/kit/textures/D_BirdBath_A__storm_a.png",
     "texture:hub": "assets/kit/textures/D_BirdBath_A__hub.png",
-    "texture:meadow_ab": "assets/kit/textures/D_BirdBath_A__meadow_ab.png",
-    "preview:meadow_a": "assets/kit/previews/D_BirdBath_A__meadow_a.png",
-    "preview:candy_a": "assets/kit/previews/D_BirdBath_A__candy_a.png",
-    "preview:crystal_a": "assets/kit/previews/D_BirdBath_A__crystal_a.png",
-    "preview:storm_a": "assets/kit/previews/D_BirdBath_A__storm_a.png",
-    "preview:hub": "assets/kit/previews/D_BirdBath_A__hub.png"
+    "texture:meadow_ab": "assets/kit/textures/D_BirdBath_A__meadow_ab.png"
   },
   "timings": {
     "build": 0.002,
     "mesh": 0.004,
-    "bake": 0.077,
-    "render": 0.771
+    "bake": 0.082,
+    "render": 0.0
   },
   "roblox": {
     "model": null,

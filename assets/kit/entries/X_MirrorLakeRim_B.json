@@ -115,16 +115,16 @@
         0.25
       ],
       "colour": {
-        "crystal_a": "#7AD3EE",
-        "crystal_ab": "#7AD3EE",
-        "crystal_b": "#7AD3EE",
-        "crystal_bb": "#7AD3EE",
-        "crystal_c": "#7AD3EE",
-        "crystal_cb": "#7AD3EE",
-        "crystal_d": "#7AD3EE",
-        "crystal_db": "#7AD3EE",
-        "crystal_e": "#7AD3EE",
-        "crystal_eb": "#7AD3EE"
+        "crystal_a": "#4FC3EE",
+        "crystal_ab": "#4FC3EE",
+        "crystal_b": "#4FC3EE",
+        "crystal_bb": "#4FC3EE",
+        "crystal_c": "#4FC3EE",
+        "crystal_cb": "#4FC3EE",
+        "crystal_d": "#4FC3EE",
+        "crystal_db": "#4FC3EE",
+        "crystal_e": "#4FC3EE",
+        "crystal_eb": "#4FC3EE"
       }
     },
     {
@@ -259,18 +259,18 @@
   "collisionMode": "kit",
   "collisionLimit": 12,
   "geometryHash": "9b13f116f7d74b6b",
-  "glbHash": "d0938cdda0a44ca5",
+  "glbHash": "fc5f3b9408cdcafc",
   "textureHash": {
-    "crystal_a": "c029951b465b2037",
-    "crystal_ab": "c029951b465b2037",
-    "crystal_b": "a31c58defd269a89",
-    "crystal_bb": "a31c58defd269a89",
-    "crystal_c": "dfaf682a9e1e9bdd",
-    "crystal_cb": "dfaf682a9e1e9bdd",
-    "crystal_d": "59dca6fe90d36fc0",
-    "crystal_db": "59dca6fe90d36fc0",
-    "crystal_e": "88ca416390512dac",
-    "crystal_eb": "88ca416390512dac"
+    "crystal_a": "4888b6a7b0835430",
+    "crystal_ab": "4888b6a7b0835430",
+    "crystal_b": "603dd514c4f25474",
+    "crystal_bb": "603dd514c4f25474",
+    "crystal_c": "ceaa68b9b1d0beed",
+    "crystal_cb": "ceaa68b9b1d0beed",
+    "crystal_d": "055d8cf48d530949",
+    "crystal_db": "055d8cf48d530949",
+    "crystal_e": "82971c7afde4fd24",
+    "crystal_eb": "82971c7afde4fd24"
   },
   "spec": {},
   "sockets": null,
@@ -285,22 +285,12 @@
     "texture:crystal_d": "assets/kit/textures/X_MirrorLakeRim_B__crystal_d.png",
     "texture:crystal_db": "assets/kit/textures/X_MirrorLakeRim_B__crystal_db.png",
     "texture:crystal_e": "assets/kit/textures/X_MirrorLakeRim_B__crystal_e.png",
-    "texture:crystal_eb": "assets/kit/textures/X_MirrorLakeRim_B__crystal_eb.png",
-    "preview:crystal_a": "assets/kit/previews/X_MirrorLakeRim_B__crystal_a.png",
-    "preview:crystal_ab": "assets/kit/previews/X_MirrorLakeRim_B__crystal_ab.png",
-    "preview:crystal_b": "assets/kit/previews/X_MirrorLakeRim_B__crystal_b.png",
-    "preview:crystal_bb": "assets/kit/previews/X_MirrorLakeRim_B__crystal_bb.png",
-    "preview:crystal_c": "assets/kit/previews/X_MirrorLakeRim_B__crystal_c.png",
-    "preview:crystal_cb": "assets/kit/previews/X_MirrorLakeRim_B__crystal_cb.png",
-    "preview:crystal_d": "assets/kit/previews/X_MirrorLakeRim_B__crystal_d.png",
-    "preview:crystal_db": "assets/kit/previews/X_MirrorLakeRim_B__crystal_db.png",
-    "preview:crystal_e": "assets/kit/previews/X_MirrorLakeRim_B__crystal_e.png",
-    "preview:crystal_eb": "assets/kit/previews/X_MirrorLakeRim_B__crystal_eb.png"
+    "texture:crystal_eb": "assets/kit/textures/X_MirrorLakeRim_B__crystal_eb.png"
   },
   "timings": {
-    "build": 0.029,
-    "mesh": 0.177,
-    "bake": 1.296,
-    "render": 4.359
+    "build": 0.026,
+    "mesh": 0.172,
+    "bake": 1.252,
+    "render": 0.0
   }
 }

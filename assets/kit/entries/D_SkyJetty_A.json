@@ -111,7 +111,7 @@
       "colour": {
         "meadow_a": "#5FBDEB",
         "candy_a": "#7FD6F2",
-        "crystal_a": "#7AD3EE",
+        "crystal_a": "#4FC3EE",
         "storm_a": "#3A9AB8",
         "hub": "#5FBDEB",
         "meadow_c": "#5FBDEB"
@@ -165,7 +165,7 @@
   "textureHash": {
     "meadow_a": "1c323e621fd8192e",
     "candy_a": "1b3c16e6d753c7f4",
-    "crystal_a": "4276f5be714fb457",
+    "crystal_a": "5fa3cfdd85726b34",
     "storm_a": "1e7657ca161e9f7a",
     "hub": "6a5a1c7dc0fb3e64",
     "meadow_c": "74b7c816a8381464"
@@ -179,18 +179,13 @@
     "texture:crystal_a": "assets/kit/textures/D_SkyJetty_A__crystal_a.png",
     "texture:storm_a": "assets/kit/textures/D_SkyJetty_A__storm_a.png",
     "texture:hub": "assets/kit/textures/D_SkyJetty_A__hub.png",
-    "texture:meadow_c": "assets/kit/textures/D_SkyJetty_A__meadow_c.png",
-    "preview:meadow_a": "assets/kit/previews/D_SkyJetty_A__meadow_a.png",
-    "preview:candy_a": "assets/kit/previews/D_SkyJetty_A__candy_a.png",
-    "preview:crystal_a": "assets/kit/previews/D_SkyJetty_A__crystal_a.png",
-    "preview:storm_a": "assets/kit/previews/D_SkyJetty_A__storm_a.png",
-    "preview:hub": "assets/kit/previews/D_SkyJetty_A__hub.png"
+    "texture:meadow_c": "assets/kit/textures/D_SkyJetty_A__meadow_c.png"
   },
   "timings": {
     "build": 0.005,
-    "mesh": 0.011,
-    "bake": 0.082,
-    "render": 0.67
+    "mesh": 0.012,
+    "bake": 0.148,
+    "render": 0.0
   },
   "roblox": {
     "model": null,

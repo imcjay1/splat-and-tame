@@ -194,17 +194,12 @@
   "spec": {},
   "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/N_Sunflower_Giant_C.glb",
-    "preview:meadow_a": "assets/kit/previews/N_Sunflower_Giant_C__meadow_a.png",
-    "preview:meadow_e": "assets/kit/previews/N_Sunflower_Giant_C__meadow_e.png",
-    "preview:meadow": "assets/kit/previews/N_Sunflower_Giant_C__meadow.png",
-    "preview:meadow_d": "assets/kit/previews/N_Sunflower_Giant_C__meadow_d.png",
-    "preview:candy": "assets/kit/previews/N_Sunflower_Giant_C__candy.png"
+    "glb": "assets/kit/meshes/N_Sunflower_Giant_C.glb"
   },
   "timings": {
-    "build": 0.006,
-    "mesh": 0.007,
+    "build": 0.008,
+    "mesh": 0.015,
     "bake": 0.0,
-    "render": 1.134
+    "render": 0.0
   }
 }
