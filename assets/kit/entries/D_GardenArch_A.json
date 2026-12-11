@@ -1,0 +1,98 @@
+{
+  "name": "D_GardenArch_A",
+  "def": "tools/voxel/defs/D_GardenArch.py",
+  "variant": "A",
+  "category": "prop",
+  "tags": [
+    "decor",
+    "arch",
+    "solid"
+  ],
+  "island": "any",
+  "palettes": [
+    "meadow",
+    "candy",
+    "crystal",
+    "storm"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    24,
+    26,
+    6
+  ],
+  "footprintStuds": [
+    12.0,
+    13.0,
+    3.0
+  ],
+  "meshSizeStuds": [
+    12.0,
+    11.5,
+    2.5
+  ],
+  "pivotOffset": [
+    -0.0,
+    -5.75,
+    0.25
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 630,
+  "budget": 2000,
+  "overBudget": false,
+  "voxelCount": 1120,
+  "atlas": {
+    "width": 256,
+    "height": 256,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "D_GardenArch_A",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 630,
+      "size": [
+        12.0,
+        11.5,
+        2.5
+      ],
+      "centre": [
+        0.0,
+        5.75,
+        -0.25
+      ],
+      "transparency": 0.0,
+      "colour": null
+    }
+  ],
+  "geometryHash": "4da68a668be5e891",
+  "textureHash": {
+    "meadow": "2180d8f3339218df",
+    "candy": "202439702dc33a34",
+    "crystal": "60df7ac7a1921404",
+    "storm": "ea64e76d89f6c4a9"
+  },
+  "files": {
+    "glb": "assets/kit/meshes/D_GardenArch_A.glb",
+    "texture:meadow": "assets/kit/textures/D_GardenArch_A__meadow.png",
+    "preview:meadow": "assets/kit/previews/D_GardenArch_A__meadow.png",
+    "texture:candy": "assets/kit/textures/D_GardenArch_A__candy.png",
+    "preview:candy": "assets/kit/previews/D_GardenArch_A__candy.png",
+    "texture:crystal": "assets/kit/textures/D_GardenArch_A__crystal.png",
+    "preview:crystal": "assets/kit/previews/D_GardenArch_A__crystal.png",
+    "texture:storm": "assets/kit/textures/D_GardenArch_A__storm.png",
+    "preview:storm": "assets/kit/previews/D_GardenArch_A__storm.png"
+  },
+  "timings": {
+    "build": 0.023,
+    "mesh": 0.006,
+    "bake": 0.174,
+    "render": 0.65
+  },
+  "roblox": {
+    "model": null,
+    "textures": {}
+  }
+}

@@ -1,0 +1,121 @@
+{
+  "name": "D_Scarecrow_B",
+  "def": "tools/voxel/defs/D_Scarecrow.py",
+  "variant": "B",
+  "category": "prop",
+  "tags": [
+    "decor",
+    "scarecrow",
+    "solid"
+  ],
+  "island": "any",
+  "palettes": [
+    "meadow",
+    "candy",
+    "crystal",
+    "storm"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    22,
+    36,
+    10
+  ],
+  "footprintStuds": [
+    11.0,
+    18.0,
+    5.0
+  ],
+  "meshSizeStuds": [
+    11.0,
+    15.5,
+    4.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -7.75,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 468,
+  "budget": 2000,
+  "overBudget": false,
+  "voxelCount": 1018,
+  "atlas": {
+    "width": 256,
+    "height": 256,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "D_Scarecrow_B",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 444,
+      "size": [
+        11.0,
+        15.5,
+        4.0
+      ],
+      "centre": [
+        0.0,
+        7.75,
+        0.0
+      ],
+      "transparency": 0.0,
+      "colour": null
+    },
+    {
+      "name": "D_Scarecrow_B_Glow",
+      "material": "Neon",
+      "textured": false,
+      "tris": 24,
+      "size": [
+        3.0,
+        2.5,
+        0.5
+      ],
+      "centre": [
+        0.0,
+        12.25,
+        -1.75
+      ],
+      "transparency": 0.0,
+      "colour": {
+        "meadow": "#FFE9A0",
+        "candy": "#8FF0D0",
+        "crystal": "#9AD8FF",
+        "storm": "#3FE0D0"
+      }
+    }
+  ],
+  "geometryHash": "0177d9bfa2f0fb38",
+  "textureHash": {
+    "meadow": "039a2134e1a497d3",
+    "candy": "56748c6e038d0955",
+    "crystal": "51a7cdbda6232b9d",
+    "storm": "775f2c5415a0a042"
+  },
+  "files": {
+    "glb": "assets/kit/meshes/D_Scarecrow_B.glb",
+    "texture:meadow": "assets/kit/textures/D_Scarecrow_B__meadow.png",
+    "preview:meadow": "assets/kit/previews/D_Scarecrow_B__meadow.png",
+    "texture:candy": "assets/kit/textures/D_Scarecrow_B__candy.png",
+    "preview:candy": "assets/kit/previews/D_Scarecrow_B__candy.png",
+    "texture:crystal": "assets/kit/textures/D_Scarecrow_B__crystal.png",
+    "preview:crystal": "assets/kit/previews/D_Scarecrow_B__crystal.png",
+    "texture:storm": "assets/kit/textures/D_Scarecrow_B__storm.png",
+    "preview:storm": "assets/kit/previews/D_Scarecrow_B__storm.png"
+  },
+  "timings": {
+    "build": 0.001,
+    "mesh": 0.01,
+    "bake": 0.145,
+    "render": 0.772
+  },
+  "roblox": {
+    "model": null,
+    "textures": {}
+  }
+}

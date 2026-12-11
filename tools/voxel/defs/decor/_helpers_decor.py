@@ -173,14 +173,15 @@ def splat(g, cx, cz, y, r, role, seed=0, arms=6, thick=1):
     ang = np.arctan2(Z, X)
     rad = np.sqrt(X * X + Z * Z)
     rng = np.random.default_rng(seed + g.seed)
-    ph = rng.uniform(0, 6.28)
-    lim = r * (0.62 + 0.42 * np.maximum(0, np.cos(arms * (ang + ph) / 2)) ** 2)
+    ph, ph2 = rng.uniform(0, 6.28), rng.uniform(0, 6.28)
+    lim = r * (0.74 + 0.30 * np.maximum(0, np.cos(arms * ang + ph)) + 0.1 * np.cos(2 * ang + ph2))
     m = (rad <= lim) & (g.Y >= y) & (g.Y < y + thick)
     g.fill(m, role)
     for _ in range(arms):
         a = rng.uniform(0, 6.28)
         d = r * rng.uniform(1.05, 1.4)
-        g.set(int(cx + d * np.cos(a)), y, int(cz + d * np.sin(a)), role)
+        px, pz = int(cx + d * np.cos(a)), int(cz + d * np.sin(a))
+        g.box(px, y, pz, px + 2, y + thick, pz + 2, role)
     return m
 
 
@@ -201,3 +202,27 @@ def pot(g, cx, cz, r, y0, y1, role="roof", soil=True):
     g.paint((g.Y == y1 - 2) & g.is_(role), role + ".shade")
     if soil:
         g.cylinder(cx, cz, r - 1.5, y1 - 1, y1, "soil.shade")
+
+
+def crystal(g, cx, cz, y0, w, h, tx=0, tz=0, role="accent", core="glow"):
+    """Pointed crystal prism: straight shaft for the lower 55%, then a stepped taper to a point. (tx, tz) = how far the
+    tip leans (voxels). A thin core of `core` runs up the middle for the Neon glow (one voxel wide)."""
+    for i in range(h):
+        f = i / max(1, h - 1)
+        ww = w if f < 0.5 else max(1, int(round(w * (1 - (f - 0.5) / 0.55))))
+        ox = int(round(tx * f * f)); oz = int(round(tz * f * f))
+        x0 = cx - ww // 2 + ox
+        z0 = cz - ww // 2 + oz
+        g.box(x0, y0 + i, z0, x0 + ww, y0 + i + 1, z0 + ww, role)
+    m = g.is_(role)
+    return m
+
+
+def cloud(g, cx, cy, cz, r, role="snow"):
+    """Puffy cloud: a cluster of stepped balls with a flat-ish underside."""
+    for dx, dy, dz, rr in ((0, 0, 0, 1.0), (-0.95, -0.2, 0.1, 0.75), (0.95, -0.15, -0.1, 0.8), (0.1, 0.35, 0.2, 0.7),
+                           (-0.3, -0.25, -0.8, 0.6)):
+        g.ellipsoid(cx + dx * r, cy + dy * r, cz + dz * r, rr * r, rr * r * 0.85, rr * r, role)
+    m = g.is_(role)
+    tone(g, bottom_layer(m) & m, "shade")
+    tone(g, top_layer(m) & m, "light")

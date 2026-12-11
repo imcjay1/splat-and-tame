@@ -1,0 +1,98 @@
+{
+  "name": "D_Gnome_B",
+  "def": "tools/voxel/defs/D_Gnome.py",
+  "variant": "B",
+  "category": "prop",
+  "tags": [
+    "decor",
+    "gnome",
+    "solid"
+  ],
+  "island": "any",
+  "palettes": [
+    "meadow",
+    "candy",
+    "crystal",
+    "storm"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    16,
+    28,
+    12
+  ],
+  "footprintStuds": [
+    8.0,
+    14.0,
+    6.0
+  ],
+  "meshSizeStuds": [
+    6.0,
+    11.5,
+    5.0
+  ],
+  "pivotOffset": [
+    -1.0,
+    -5.75,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 382,
+  "budget": 2000,
+  "overBudget": false,
+  "voxelCount": 737,
+  "atlas": {
+    "width": 256,
+    "height": 128,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "D_Gnome_B",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 382,
+      "size": [
+        6.0,
+        11.5,
+        5.0
+      ],
+      "centre": [
+        1.0,
+        5.75,
+        0.0
+      ],
+      "transparency": 0.0,
+      "colour": null
+    }
+  ],
+  "geometryHash": "b7142d5d6ac47da5",
+  "textureHash": {
+    "meadow": "740b6b020c91bda9",
+    "candy": "9bed323b3103be05",
+    "crystal": "c9cdcee4f2e5f4d1",
+    "storm": "4c0b3d555e4862af"
+  },
+  "files": {
+    "glb": "assets/kit/meshes/D_Gnome_B.glb",
+    "texture:meadow": "assets/kit/textures/D_Gnome_B__meadow.png",
+    "preview:meadow": "assets/kit/previews/D_Gnome_B__meadow.png",
+    "texture:candy": "assets/kit/textures/D_Gnome_B__candy.png",
+    "preview:candy": "assets/kit/previews/D_Gnome_B__candy.png",
+    "texture:crystal": "assets/kit/textures/D_Gnome_B__crystal.png",
+    "preview:crystal": "assets/kit/previews/D_Gnome_B__crystal.png",
+    "texture:storm": "assets/kit/textures/D_Gnome_B__storm.png",
+    "preview:storm": "assets/kit/previews/D_Gnome_B__storm.png"
+  },
+  "timings": {
+    "build": 0.001,
+    "mesh": 0.001,
+    "bake": 0.126,
+    "render": 0.785
+  },
+  "roblox": {
+    "model": null,
+    "textures": {}
+  }
+}

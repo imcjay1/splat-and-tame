@@ -1,0 +1,98 @@
+{
+  "name": "D_Swing_C",
+  "def": "tools/voxel/defs/D_Swing.py",
+  "variant": "C",
+  "category": "prop",
+  "tags": [
+    "decor",
+    "swing",
+    "play"
+  ],
+  "island": "any",
+  "palettes": [
+    "meadow",
+    "candy",
+    "crystal",
+    "storm"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    24,
+    28,
+    16
+  ],
+  "footprintStuds": [
+    12.0,
+    14.0,
+    8.0
+  ],
+  "meshSizeStuds": [
+    10.0,
+    13.5,
+    7.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -6.75,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 434,
+  "budget": 2000,
+  "overBudget": false,
+  "voxelCount": 817,
+  "atlas": {
+    "width": 256,
+    "height": 256,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "D_Swing_C",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 434,
+      "size": [
+        10.0,
+        13.5,
+        7.0
+      ],
+      "centre": [
+        0.0,
+        6.75,
+        0.0
+      ],
+      "transparency": 0.0,
+      "colour": null
+    }
+  ],
+  "geometryHash": "ffb1a95634df56aa",
+  "textureHash": {
+    "meadow": "eef86e67ff1443d8",
+    "candy": "65b34b9acf9544f7",
+    "crystal": "1823eb93f477f07b",
+    "storm": "f9936de59223bfb1"
+  },
+  "files": {
+    "glb": "assets/kit/meshes/D_Swing_C.glb",
+    "texture:meadow": "assets/kit/textures/D_Swing_C__meadow.png",
+    "preview:meadow": "assets/kit/previews/D_Swing_C__meadow.png",
+    "texture:candy": "assets/kit/textures/D_Swing_C__candy.png",
+    "preview:candy": "assets/kit/previews/D_Swing_C__candy.png",
+    "texture:crystal": "assets/kit/textures/D_Swing_C__crystal.png",
+    "preview:crystal": "assets/kit/previews/D_Swing_C__crystal.png",
+    "texture:storm": "assets/kit/textures/D_Swing_C__storm.png",
+    "preview:storm": "assets/kit/previews/D_Swing_C__storm.png"
+  },
+  "timings": {
+    "build": 0.001,
+    "mesh": 0.002,
+    "bake": 0.18,
+    "render": 0.999
+  },
+  "roblox": {
+    "model": null,
+    "textures": {}
+  }
+}

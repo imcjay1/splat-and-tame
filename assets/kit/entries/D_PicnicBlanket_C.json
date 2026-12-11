@@ -1,0 +1,120 @@
+{
+  "name": "D_PicnicBlanket_C",
+  "def": "tools/voxel/defs/D_PicnicBlanket.py",
+  "variant": "C",
+  "category": "prop",
+  "tags": [
+    "decor",
+    "picnic"
+  ],
+  "island": "any",
+  "palettes": [
+    "meadow",
+    "candy",
+    "crystal",
+    "storm"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    24,
+    14,
+    24
+  ],
+  "footprintStuds": [
+    12.0,
+    7.0,
+    12.0
+  ],
+  "meshSizeStuds": [
+    11.0,
+    5.0,
+    11.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -2.5,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 402,
+  "budget": 2000,
+  "overBudget": false,
+  "voxelCount": 930,
+  "atlas": {
+    "width": 256,
+    "height": 128,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "D_PicnicBlanket_C",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 392,
+      "size": [
+        11.0,
+        4.5,
+        11.0
+      ],
+      "centre": [
+        0.0,
+        2.25,
+        0.0
+      ],
+      "transparency": 0.0,
+      "colour": null
+    },
+    {
+      "name": "D_PicnicBlanket_C_Glow",
+      "material": "Neon",
+      "textured": false,
+      "tris": 10,
+      "size": [
+        1.0,
+        0.5,
+        1.0
+      ],
+      "centre": [
+        0.0,
+        4.75,
+        0.0
+      ],
+      "transparency": 0.0,
+      "colour": {
+        "meadow": "#FFE9A0",
+        "candy": "#8FF0D0",
+        "crystal": "#9AD8FF",
+        "storm": "#3FE0D0"
+      }
+    }
+  ],
+  "geometryHash": "0bb2e81df9db3617",
+  "textureHash": {
+    "meadow": "f75a537cf3c10112",
+    "candy": "829a71fe0b10cbe6",
+    "crystal": "0c58d2bb5bc8b56f",
+    "storm": "0753f005a6e6da21"
+  },
+  "files": {
+    "glb": "assets/kit/meshes/D_PicnicBlanket_C.glb",
+    "texture:meadow": "assets/kit/textures/D_PicnicBlanket_C__meadow.png",
+    "preview:meadow": "assets/kit/previews/D_PicnicBlanket_C__meadow.png",
+    "texture:candy": "assets/kit/textures/D_PicnicBlanket_C__candy.png",
+    "preview:candy": "assets/kit/previews/D_PicnicBlanket_C__candy.png",
+    "texture:crystal": "assets/kit/textures/D_PicnicBlanket_C__crystal.png",
+    "preview:crystal": "assets/kit/previews/D_PicnicBlanket_C__crystal.png",
+    "texture:storm": "assets/kit/textures/D_PicnicBlanket_C__storm.png",
+    "preview:storm": "assets/kit/previews/D_PicnicBlanket_C__storm.png"
+  },
+  "timings": {
+    "build": 0.001,
+    "mesh": 0.002,
+    "bake": 0.106,
+    "render": 0.877
+  },
+  "roblox": {
+    "model": null,
+    "textures": {}
+  }
+}

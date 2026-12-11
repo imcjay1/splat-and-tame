@@ -1,0 +1,122 @@
+{
+  "name": "D_FootBridge_C",
+  "def": "tools/voxel/defs/D_FootBridge.py",
+  "variant": "C",
+  "category": "prop",
+  "tags": [
+    "decor",
+    "bridge",
+    "walkable",
+    "solid"
+  ],
+  "island": "any",
+  "palettes": [
+    "meadow",
+    "candy",
+    "crystal",
+    "storm"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    16,
+    14,
+    32
+  ],
+  "footprintStuds": [
+    8.0,
+    7.0,
+    16.0
+  ],
+  "meshSizeStuds": [
+    8.0,
+    7.0,
+    16.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -3.5,
+    -0.0
+  ],
+  "groundY": 1.5,
+  "closedSides": [],
+  "tris": 340,
+  "budget": 2000,
+  "overBudget": false,
+  "voxelCount": 1004,
+  "atlas": {
+    "width": 256,
+    "height": 256,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "D_FootBridge_C",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 300,
+      "size": [
+        8.0,
+        6.5,
+        16.0
+      ],
+      "centre": [
+        0.0,
+        3.25,
+        0.0
+      ],
+      "transparency": 0.0,
+      "colour": null
+    },
+    {
+      "name": "D_FootBridge_C_Glow",
+      "material": "Neon",
+      "textured": false,
+      "tris": 40,
+      "size": [
+        7.0,
+        0.5,
+        13.5
+      ],
+      "centre": [
+        0.0,
+        6.75,
+        -0.25
+      ],
+      "transparency": 0.0,
+      "colour": {
+        "meadow": "#FFE9A0",
+        "candy": "#8FF0D0",
+        "crystal": "#9AD8FF",
+        "storm": "#3FE0D0"
+      }
+    }
+  ],
+  "geometryHash": "48e968c1a6a392ae",
+  "textureHash": {
+    "meadow": "ac2a04ab538b7bbf",
+    "candy": "3115aac3338b1289",
+    "crystal": "9f340cd3382705ed",
+    "storm": "fc99c945f811b253"
+  },
+  "files": {
+    "glb": "assets/kit/meshes/D_FootBridge_C.glb",
+    "texture:meadow": "assets/kit/textures/D_FootBridge_C__meadow.png",
+    "preview:meadow": "assets/kit/previews/D_FootBridge_C__meadow.png",
+    "texture:candy": "assets/kit/textures/D_FootBridge_C__candy.png",
+    "preview:candy": "assets/kit/previews/D_FootBridge_C__candy.png",
+    "texture:crystal": "assets/kit/textures/D_FootBridge_C__crystal.png",
+    "preview:crystal": "assets/kit/previews/D_FootBridge_C__crystal.png",
+    "texture:storm": "assets/kit/textures/D_FootBridge_C__storm.png",
+    "preview:storm": "assets/kit/previews/D_FootBridge_C__storm.png"
+  },
+  "timings": {
+    "build": 0.001,
+    "mesh": 0.002,
+    "bake": 0.033,
+    "render": 0.346
+  },
+  "roblox": {
+    "model": null,
+    "textures": {}
+  }
+}

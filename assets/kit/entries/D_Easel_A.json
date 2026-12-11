@@ -1,0 +1,98 @@
+{
+  "name": "D_Easel_A",
+  "def": "tools/voxel/defs/D_Easel.py",
+  "variant": "A",
+  "category": "prop",
+  "tags": [
+    "decor",
+    "easel",
+    "paint"
+  ],
+  "island": "any",
+  "palettes": [
+    "meadow",
+    "candy",
+    "crystal",
+    "storm"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    20,
+    32,
+    16
+  ],
+  "footprintStuds": [
+    10.0,
+    16.0,
+    8.0
+  ],
+  "meshSizeStuds": [
+    8.0,
+    15.0,
+    8.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -7.5,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 206,
+  "budget": 2000,
+  "overBudget": false,
+  "voxelCount": 1240,
+  "atlas": {
+    "width": 256,
+    "height": 256,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "D_Easel_A",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 206,
+      "size": [
+        8.0,
+        15.0,
+        8.0
+      ],
+      "centre": [
+        0.0,
+        7.5,
+        0.0
+      ],
+      "transparency": 0.0,
+      "colour": null
+    }
+  ],
+  "geometryHash": "eef735cbd93ece04",
+  "textureHash": {
+    "meadow": "aeafd938e83dc306",
+    "candy": "e9f84d8b6d915c67",
+    "crystal": "2c2bde56edbab0b7",
+    "storm": "b26b2d54deaa883b"
+  },
+  "files": {
+    "glb": "assets/kit/meshes/D_Easel_A.glb",
+    "texture:meadow": "assets/kit/textures/D_Easel_A__meadow.png",
+    "preview:meadow": "assets/kit/previews/D_Easel_A__meadow.png",
+    "texture:candy": "assets/kit/textures/D_Easel_A__candy.png",
+    "preview:candy": "assets/kit/previews/D_Easel_A__candy.png",
+    "texture:crystal": "assets/kit/textures/D_Easel_A__crystal.png",
+    "preview:crystal": "assets/kit/previews/D_Easel_A__crystal.png",
+    "texture:storm": "assets/kit/textures/D_Easel_A__storm.png",
+    "preview:storm": "assets/kit/previews/D_Easel_A__storm.png"
+  },
+  "timings": {
+    "build": 0.001,
+    "mesh": 0.006,
+    "bake": 0.155,
+    "render": 0.531
+  },
+  "roblox": {
+    "model": null,
+    "textures": {}
+  }
+}

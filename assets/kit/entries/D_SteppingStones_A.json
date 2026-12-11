@@ -1,0 +1,97 @@
+{
+  "name": "D_SteppingStones_A",
+  "def": "tools/voxel/defs/D_SteppingStones.py",
+  "variant": "A",
+  "category": "prop",
+  "tags": [
+    "decor",
+    "path"
+  ],
+  "island": "any",
+  "palettes": [
+    "meadow",
+    "candy",
+    "crystal",
+    "storm"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    24,
+    4,
+    24
+  ],
+  "footprintStuds": [
+    12.0,
+    2.0,
+    12.0
+  ],
+  "meshSizeStuds": [
+    11.0,
+    1.0,
+    10.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -0.5,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 276,
+  "budget": 2000,
+  "overBudget": false,
+  "voxelCount": 290,
+  "atlas": {
+    "width": 128,
+    "height": 128,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "D_SteppingStones_A",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 276,
+      "size": [
+        11.0,
+        1.0,
+        10.0
+      ],
+      "centre": [
+        0.0,
+        0.5,
+        0.0
+      ],
+      "transparency": 0.0,
+      "colour": null
+    }
+  ],
+  "geometryHash": "46068c8653d5dd4b",
+  "textureHash": {
+    "meadow": "dd398ad0425d0ad9",
+    "candy": "c646e8f612a09b09",
+    "crystal": "e587b19139fc2a44",
+    "storm": "d97e9b64a504edf3"
+  },
+  "files": {
+    "glb": "assets/kit/meshes/D_SteppingStones_A.glb",
+    "texture:meadow": "assets/kit/textures/D_SteppingStones_A__meadow.png",
+    "preview:meadow": "assets/kit/previews/D_SteppingStones_A__meadow.png",
+    "texture:candy": "assets/kit/textures/D_SteppingStones_A__candy.png",
+    "preview:candy": "assets/kit/previews/D_SteppingStones_A__candy.png",
+    "texture:crystal": "assets/kit/textures/D_SteppingStones_A__crystal.png",
+    "preview:crystal": "assets/kit/previews/D_SteppingStones_A__crystal.png",
+    "texture:storm": "assets/kit/textures/D_SteppingStones_A__storm.png",
+    "preview:storm": "assets/kit/previews/D_SteppingStones_A__storm.png"
+  },
+  "timings": {
+    "build": 0.001,
+    "mesh": 0.001,
+    "bake": 0.127,
+    "render": 0.852
+  },
+  "roblox": {
+    "model": null,
+    "textures": {}
+  }
+}

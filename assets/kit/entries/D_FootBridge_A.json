@@ -1,0 +1,99 @@
+{
+  "name": "D_FootBridge_A",
+  "def": "tools/voxel/defs/D_FootBridge.py",
+  "variant": "A",
+  "category": "prop",
+  "tags": [
+    "decor",
+    "bridge",
+    "walkable",
+    "solid"
+  ],
+  "island": "any",
+  "palettes": [
+    "meadow",
+    "candy",
+    "crystal",
+    "storm"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    16,
+    14,
+    32
+  ],
+  "footprintStuds": [
+    8.0,
+    7.0,
+    16.0
+  ],
+  "meshSizeStuds": [
+    8.0,
+    6.0,
+    16.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -3.0,
+    -0.0
+  ],
+  "groundY": 1.5,
+  "closedSides": [],
+  "tris": 356,
+  "budget": 2000,
+  "overBudget": false,
+  "voxelCount": 1140,
+  "atlas": {
+    "width": 256,
+    "height": 256,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "D_FootBridge_A",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 356,
+      "size": [
+        8.0,
+        6.0,
+        16.0
+      ],
+      "centre": [
+        0.0,
+        3.0,
+        0.0
+      ],
+      "transparency": 0.0,
+      "colour": null
+    }
+  ],
+  "geometryHash": "f45510c4148657e8",
+  "textureHash": {
+    "meadow": "f76fb0d6720c32fc",
+    "candy": "e6a31fbab8922d28",
+    "crystal": "ea84bbd87fab3025",
+    "storm": "c77baf6ed8093603"
+  },
+  "files": {
+    "glb": "assets/kit/meshes/D_FootBridge_A.glb",
+    "texture:meadow": "assets/kit/textures/D_FootBridge_A__meadow.png",
+    "preview:meadow": "assets/kit/previews/D_FootBridge_A__meadow.png",
+    "texture:candy": "assets/kit/textures/D_FootBridge_A__candy.png",
+    "preview:candy": "assets/kit/previews/D_FootBridge_A__candy.png",
+    "texture:crystal": "assets/kit/textures/D_FootBridge_A__crystal.png",
+    "preview:crystal": "assets/kit/previews/D_FootBridge_A__crystal.png",
+    "texture:storm": "assets/kit/textures/D_FootBridge_A__storm.png",
+    "preview:storm": "assets/kit/previews/D_FootBridge_A__storm.png"
+  },
+  "timings": {
+    "build": 0.001,
+    "mesh": 0.002,
+    "bake": 0.046,
+    "render": 0.398
+  },
+  "roblox": {
+    "model": null,
+    "textures": {}
+  }
+}
