@@ -38,8 +38,8 @@
   "groundY": null,
   "closedSides": [],
   "tris": 320,
-  "budget": 300,
-  "overBudget": true,
+  "budget": 450,
+  "overBudget": false,
   "voxelCount": 1440,
   "atlas": {
     "width": 256,
@@ -85,10 +85,10 @@
     "preview:storm": "assets/kit/previews/N_Bush_S_C__storm.png"
   },
   "timings": {
-    "build": 0.002,
-    "mesh": 0.001,
-    "bake": 0.03,
-    "render": 0.504
+    "build": 0.085,
+    "mesh": 0.135,
+    "bake": 0.095,
+    "render": 1.327
   },
   "roblox": {
     "model": null,

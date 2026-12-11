@@ -39,7 +39,7 @@
   "tris": 1318,
   "budget": 3000,
   "overBudget": false,
-  "voxelCount": 30516,
+  "voxelCount": 29508,
   "atlas": {
     "width": 512,
     "height": 512,
@@ -65,10 +65,10 @@
       "colour": null
     }
   ],
-  "geometryHash": "60c72af281dd63ff",
+  "geometryHash": "8f05eb13336135cc",
   "textureHash": {
-    "meadow": "0f0e24729d4e024b",
-    "candy": "ea7bfd76e6b27f0b"
+    "meadow": "824118c230ec11ea",
+    "candy": "37d0015b7adcac24"
   },
   "files": {
     "glb": "assets/kit/meshes/N_Tree_Puff_L_C.glb",
@@ -78,10 +78,10 @@
     "preview:candy": "assets/kit/previews/N_Tree_Puff_L_C__candy.png"
   },
   "timings": {
-    "build": 0.058,
-    "mesh": 0.011,
-    "bake": 0.133,
-    "render": 0.463
+    "build": 0.155,
+    "mesh": 0.039,
+    "bake": 0.317,
+    "render": 1.173
   },
   "roblox": {
     "model": null,

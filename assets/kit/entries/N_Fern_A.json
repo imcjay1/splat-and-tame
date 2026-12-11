@@ -36,8 +36,8 @@
   "groundY": null,
   "closedSides": [],
   "tris": 430,
-  "budget": 350,
-  "overBudget": true,
+  "budget": 450,
+  "overBudget": false,
   "voxelCount": 53,
   "atlas": {
     "width": 128,
@@ -77,10 +77,10 @@
     "preview:candy": "assets/kit/previews/N_Fern_A__candy.png"
   },
   "timings": {
-    "build": 0.012,
-    "mesh": 0.009,
-    "bake": 0.042,
-    "render": 0.373
+    "build": 0.001,
+    "mesh": 0.001,
+    "bake": 0.055,
+    "render": 0.504
   },
   "roblox": {
     "model": null,

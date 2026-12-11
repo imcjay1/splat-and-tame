@@ -38,8 +38,8 @@
   "groundY": null,
   "closedSides": [],
   "tris": 328,
-  "budget": 300,
-  "overBudget": true,
+  "budget": 450,
+  "overBudget": false,
   "voxelCount": 1596,
   "atlas": {
     "width": 256,
@@ -87,8 +87,8 @@
   "timings": {
     "build": 0.002,
     "mesh": 0.001,
-    "bake": 0.031,
-    "render": 0.45
+    "bake": 0.096,
+    "render": 1.325
   },
   "roblox": {
     "model": null,

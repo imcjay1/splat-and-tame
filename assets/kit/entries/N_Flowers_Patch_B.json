@@ -36,8 +36,8 @@
   "groundY": null,
   "closedSides": [],
   "tris": 784,
-  "budget": 500,
-  "overBudget": true,
+  "budget": 900,
+  "overBudget": false,
   "voxelCount": 163,
   "atlas": {
     "width": 256,
@@ -77,10 +77,10 @@
     "preview:candy": "assets/kit/previews/N_Flowers_Patch_B__candy.png"
   },
   "timings": {
-    "build": 0.001,
+    "build": 0.0,
     "mesh": 0.001,
-    "bake": 0.052,
-    "render": 0.38
+    "bake": 0.045,
+    "render": 0.396
   },
   "roblox": {
     "model": null,

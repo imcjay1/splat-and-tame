@@ -36,10 +36,10 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 1368,
+  "tris": 1364,
   "budget": 3000,
   "overBudget": false,
-  "voxelCount": 30752,
+  "voxelCount": 30356,
   "atlas": {
     "width": 512,
     "height": 512,
@@ -50,7 +50,7 @@
       "name": "N_Tree_Puff_L_A",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 1368,
+      "tris": 1364,
       "size": [
         20.0,
         28.0,
@@ -65,10 +65,10 @@
       "colour": null
     }
   ],
-  "geometryHash": "eb04bb835773cf3a",
+  "geometryHash": "52d409e56e4a994c",
   "textureHash": {
-    "meadow": "97300916072cda97",
-    "candy": "ce62129194fd326d"
+    "meadow": "d3d42dbb31ee7186",
+    "candy": "1f9c57b456ebb1a1"
   },
   "files": {
     "glb": "assets/kit/meshes/N_Tree_Puff_L_A.glb",
@@ -78,10 +78,10 @@
     "preview:candy": "assets/kit/previews/N_Tree_Puff_L_A__candy.png"
   },
   "timings": {
-    "build": 0.061,
-    "mesh": 0.011,
-    "bake": 0.092,
-    "render": 0.469
+    "build": 0.107,
+    "mesh": 0.03,
+    "bake": 0.341,
+    "render": 1.605
   },
   "roblox": {
     "model": null,
