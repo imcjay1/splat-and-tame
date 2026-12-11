@@ -1,0 +1,93 @@
+{
+  "name": "T_Cliff_CornerOut_H24_A",
+  "def": "tools/voxel/defs/T_Cliff_CornerOut_H24.py",
+  "variant": "A",
+  "category": "cliff",
+  "tags": [
+    "terrain",
+    "cliff-corner",
+    "solid"
+  ],
+  "island": "any",
+  "palettes": [
+    "meadow",
+    "storm"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    12,
+    48,
+    12
+  ],
+  "footprintStuds": [
+    6.0,
+    24.0,
+    6.0
+  ],
+  "meshSizeStuds": [
+    6.0,
+    24.0,
+    6.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -12.0,
+    -0.0
+  ],
+  "groundY": 24.0,
+  "closedSides": [
+    "+x",
+    "+z"
+  ],
+  "tris": 240,
+  "budget": 1000,
+  "overBudget": false,
+  "voxelCount": 2604,
+  "atlas": {
+    "width": 256,
+    "height": 256,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "T_Cliff_CornerOut_H24_A",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 240,
+      "size": [
+        6.0,
+        24.0,
+        6.0
+      ],
+      "centre": [
+        0.0,
+        12.0,
+        0.0
+      ],
+      "transparency": 0.0,
+      "colour": null
+    }
+  ],
+  "geometryHash": "d850e89ccc2cbef7",
+  "textureHash": {
+    "meadow": "af89fd30fd71b3a0",
+    "storm": "88b0d3dfbcbfab35"
+  },
+  "files": {
+    "glb": "assets/kit/meshes/T_Cliff_CornerOut_H24_A.glb",
+    "texture:meadow": "assets/kit/textures/T_Cliff_CornerOut_H24_A__meadow.png",
+    "preview:meadow": "assets/kit/previews/T_Cliff_CornerOut_H24_A__meadow.png",
+    "texture:storm": "assets/kit/textures/T_Cliff_CornerOut_H24_A__storm.png",
+    "preview:storm": "assets/kit/previews/T_Cliff_CornerOut_H24_A__storm.png"
+  },
+  "timings": {
+    "build": 0.002,
+    "mesh": 0.009,
+    "bake": 0.035,
+    "render": 0.49
+  },
+  "roblox": {
+    "model": null,
+    "textures": {}
+  }
+}

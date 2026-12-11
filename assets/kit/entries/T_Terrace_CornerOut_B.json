@@ -1,0 +1,93 @@
+{
+  "name": "T_Terrace_CornerOut_B",
+  "def": "tools/voxel/defs/T_Terrace_CornerOut.py",
+  "variant": "B",
+  "category": "cliff",
+  "tags": [
+    "terrain",
+    "cliff-corner",
+    "solid"
+  ],
+  "island": "any",
+  "palettes": [
+    "meadow",
+    "storm"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    8,
+    8,
+    8
+  ],
+  "footprintStuds": [
+    4.0,
+    4.0,
+    4.0
+  ],
+  "meshSizeStuds": [
+    4.0,
+    4.0,
+    4.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -2.0,
+    -0.0
+  ],
+  "groundY": 4.0,
+  "closedSides": [
+    "+x",
+    "+z"
+  ],
+  "tris": 228,
+  "budget": 400,
+  "overBudget": false,
+  "voxelCount": 168,
+  "atlas": {
+    "width": 128,
+    "height": 128,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "T_Terrace_CornerOut_B",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 228,
+      "size": [
+        4.0,
+        4.0,
+        4.0
+      ],
+      "centre": [
+        0.0,
+        2.0,
+        0.0
+      ],
+      "transparency": 0.0,
+      "colour": null
+    }
+  ],
+  "geometryHash": "12c97e328b39d482",
+  "textureHash": {
+    "meadow": "3e7e4f88d1bc93ba",
+    "storm": "cac45266f48126ad"
+  },
+  "files": {
+    "glb": "assets/kit/meshes/T_Terrace_CornerOut_B.glb",
+    "texture:meadow": "assets/kit/textures/T_Terrace_CornerOut_B__meadow.png",
+    "preview:meadow": "assets/kit/previews/T_Terrace_CornerOut_B__meadow.png",
+    "texture:storm": "assets/kit/textures/T_Terrace_CornerOut_B__storm.png",
+    "preview:storm": "assets/kit/previews/T_Terrace_CornerOut_B__storm.png"
+  },
+  "timings": {
+    "build": 0.001,
+    "mesh": 0.001,
+    "bake": 0.046,
+    "render": 0.875
+  },
+  "roblox": {
+    "model": null,
+    "textures": {}
+  }
+}

@@ -1,0 +1,96 @@
+{
+  "name": "T_Ground_Flat_D",
+  "def": "tools/voxel/defs/T_Ground_Flat.py",
+  "variant": "D",
+  "category": "tile",
+  "tags": [
+    "terrain",
+    "ground",
+    "walkable",
+    "tileable"
+  ],
+  "island": "any",
+  "palettes": [
+    "meadow",
+    "storm"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    32,
+    8,
+    32
+  ],
+  "footprintStuds": [
+    16.0,
+    4.0,
+    16.0
+  ],
+  "meshSizeStuds": [
+    16.0,
+    4.0,
+    16.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -2.0,
+    -0.0
+  ],
+  "groundY": 4.0,
+  "closedSides": [
+    "+x",
+    "-x",
+    "+z",
+    "-z"
+  ],
+  "tris": 4,
+  "budget": 500,
+  "overBudget": false,
+  "voxelCount": 8192,
+  "atlas": {
+    "width": 512,
+    "height": 256,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "T_Ground_Flat_D",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 4,
+      "size": [
+        16.0,
+        4.0,
+        16.0
+      ],
+      "centre": [
+        0.0,
+        2.0,
+        0.0
+      ],
+      "transparency": 0.0,
+      "colour": null
+    }
+  ],
+  "geometryHash": "719dc67ffec44ad0",
+  "textureHash": {
+    "meadow": "595c8f674d3f5d7e",
+    "storm": "26b678ab796f5226"
+  },
+  "files": {
+    "glb": "assets/kit/meshes/T_Ground_Flat_D.glb",
+    "texture:meadow": "assets/kit/textures/T_Ground_Flat_D__meadow.png",
+    "preview:meadow": "assets/kit/previews/T_Ground_Flat_D__meadow.png",
+    "texture:storm": "assets/kit/textures/T_Ground_Flat_D__storm.png",
+    "preview:storm": "assets/kit/previews/T_Ground_Flat_D__storm.png"
+  },
+  "timings": {
+    "build": 0.001,
+    "mesh": 0.001,
+    "bake": 0.006,
+    "render": 0.221
+  },
+  "roblox": {
+    "model": null,
+    "textures": {}
+  }
+}

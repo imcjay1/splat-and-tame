@@ -1,0 +1,94 @@
+{
+  "name": "T_Cliff_Straight_H8_A",
+  "def": "tools/voxel/defs/T_Cliff_Straight_H8.py",
+  "variant": "A",
+  "category": "cliff",
+  "tags": [
+    "terrain",
+    "cliff",
+    "solid"
+  ],
+  "island": "any",
+  "palettes": [
+    "meadow",
+    "storm"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    32,
+    16,
+    12
+  ],
+  "footprintStuds": [
+    16.0,
+    8.0,
+    6.0
+  ],
+  "meshSizeStuds": [
+    16.0,
+    8.0,
+    6.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -4.0,
+    -0.0
+  ],
+  "groundY": 8.0,
+  "closedSides": [
+    "+x",
+    "-x",
+    "+z"
+  ],
+  "tris": 84,
+  "budget": 1200,
+  "overBudget": false,
+  "voxelCount": 4844,
+  "atlas": {
+    "width": 256,
+    "height": 256,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "T_Cliff_Straight_H8_A",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 84,
+      "size": [
+        16.0,
+        8.0,
+        6.0
+      ],
+      "centre": [
+        0.0,
+        4.0,
+        0.0
+      ],
+      "transparency": 0.0,
+      "colour": null
+    }
+  ],
+  "geometryHash": "ade78df787d38543",
+  "textureHash": {
+    "meadow": "3daa40c9f6d6fe47",
+    "storm": "b039bee0ce319f56"
+  },
+  "files": {
+    "glb": "assets/kit/meshes/T_Cliff_Straight_H8_A.glb",
+    "texture:meadow": "assets/kit/textures/T_Cliff_Straight_H8_A__meadow.png",
+    "preview:meadow": "assets/kit/previews/T_Cliff_Straight_H8_A__meadow.png",
+    "texture:storm": "assets/kit/textures/T_Cliff_Straight_H8_A__storm.png",
+    "preview:storm": "assets/kit/previews/T_Cliff_Straight_H8_A__storm.png"
+  },
+  "timings": {
+    "build": 0.003,
+    "mesh": 0.008,
+    "bake": 0.042,
+    "render": 1.184
+  },
+  "roblox": {
+    "model": null,
+    "textures": {}
+  }
+}
