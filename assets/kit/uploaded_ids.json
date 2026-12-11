@@ -1,0 +1,61 @@
+{
+  "note": "Roblox ids for kit pieces. Written only by the upload agent through tools/voxel/upload.py (record, record-batch, rbxm-batch). geometryHash/textureHash say which build an id belongs to; the manifest drops ids whose art has changed.",
+  "pieces": {},
+  "images": {},
+  "legacy": {
+    "note": "Proof batch v1 (11 Dec 2026), retired: the defs were renamed to world_spec KitIds. Kept for reference; not in the manifest.",
+    "Tree": {
+      "modelId": "83388058476686",
+      "meshId": "72876360143487",
+      "images": {
+        "meadow": "123647982658174",
+        "candy": "98801626935585"
+      }
+    },
+    "StageGateArch": {
+      "modelId": "82744562142222",
+      "meshIds": {
+        "StageGateArch": "102696489391432",
+        "StageGateArch_Glow": "104089626098582"
+      },
+      "images": {
+        "meadow": "70786631411502",
+        "candy": "139268199934810",
+        "meadow_v0_stale": "77194827233184",
+        "meadow_v0_unused": "121489383326641"
+      }
+    },
+    "G_GateArch_Meadow_v1_mirrored": {
+      "modelId": "71479950045506",
+      "meshIds": {
+        "G_GateArch_Meadow_Glow": "77141500299406",
+        "G_GateArch_Meadow": "76154643334553"
+      },
+      "images": {
+        "candy_a": "73658916675539",
+        "meadow_a": "128257895852158"
+      },
+      "note": "uploaded with no pre-turn: Roblox's importer turned it 180 degrees about Y (front and back swapped)"
+    },
+    "G_GateArch_Meadow_example_v2": {
+      "note": "toolsmith reference example (tools/voxel/examples), Studio proof of the half-turn fix and KitLoader, 11 Dec 2026; not the structures modeller's G_GateArch_Meadow",
+      "modelId": "77412222752005",
+      "meshIds": {
+        "G_GateArch_Meadow_Glow": "139139782856487",
+        "G_GateArch_Meadow": "85898572166518"
+      },
+      "images": {
+        "meadow_a": "128257895852158",
+        "candy_a": "73658916675539"
+      }
+    },
+    "G_GateArch_Meadow_v1b_xmirror": {
+      "modelId": "121168691050753",
+      "meshIds": {
+        "G_GateArch_Meadow_Glow": "118331976375070",
+        "G_GateArch_Meadow": "124827252596640"
+      },
+      "note": "intermediate fix that negated Z only: came out mirrored in X; superseded by the half-turn (example_v2)"
+    }
+  }
+}

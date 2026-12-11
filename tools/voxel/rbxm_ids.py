@@ -6,11 +6,11 @@ the embedded texture) itself, but only returns the Model's id. The MeshPart's Me
 AssetService:CreateMeshPartAsync needs, so after a Model upload:
 
   1. open_cloud_invoke GET /asset-delivery-api/v1/assetId/<modelId>   -> {"location": "https://...rbxcdn.com/..."}
-  2. curl the location WITHOUT its "encoding=zstd&" query parameter (the CDN then serves the plain .rbxm)
+  2. curl the location (drop its "encoding=zstd&" parameter; gzip and plain files are both handled)
   3. python3 tools/voxel/rbxm_ids.py model.rbxm [--record <AssetName>]
 
-Prints one line per MeshPart: name, mesh id, texture id, size. --record writes the textured part's mesh id into the
-asset's kit entry (roblox.model.meshId) plus every part's ids (roblox.model.parts).
+Prints one line per MeshPart: name, mesh id, texture id. --record stores every part's ids for that KitId in
+assets/kit/uploaded_ids.json (record the Model id first with upload.py). upload.py rbxm-batch does a whole folder.
 """
 from __future__ import annotations
 
@@ -80,8 +80,20 @@ def chunks(data: bytes):
             break
 
 
-def parse(path: str):
+def load_bytes(path: str) -> bytes:
+    """The CDN may serve the file gzip- or zstd-encoded depending on the request; undo either."""
     data = open(path, "rb").read()
+    if data[:2] == b"\x1f\x8b":
+        import gzip
+        data = gzip.decompress(data)
+    elif data[:4] == b"\x28\xb5\x2f\xfd":
+        import zstandard  # pip install zstandard, or drop encoding=zstd from the CDN url
+        data = zstandard.ZstdDecompressor().decompress(data, max_output_size=1 << 28)
+    return data
+
+
+def parse(path: str):
+    data = load_bytes(path)
     classes, props = {}, {}
     for name, body in chunks(data):
         if name == b"INST":
@@ -158,26 +170,11 @@ def main():
         name = sys.argv[sys.argv.index("--record") + 1]
         sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
         from voxkit import kit
-        path = os.path.join(kit.KIT, "entries", f"{name}.json")
-        e = json.load(open(path))
-        model = (e.get("roblox") or {}).get("model")
-        if not model:
-            sys.exit("record the model upload first (upload.py record ... model ...)")
-        textured = next((p for p in parts if p["textureId"]), parts[0] if parts else None)
-        model["meshId"] = textured["meshId"].split("//")[-1] if textured and textured["meshId"] else None
-        model["parts"] = [{k: (v.split("//")[-1] if isinstance(v, str) and k != "name" else v) for k, v in p.items()}
-                          for p in parts]
-        # the importer uploads the GLB's embedded atlas (primary palette) itself: record it as that palette's image
-        if textured and textured["textureId"]:
-            prim = e["palettes"][0]
-            e["roblox"].setdefault("textures", {})[prim] = {
-                "imageId": textured["textureId"].split("//")[-1], "textureHash": e["textureHash"].get(prim),
-                "operation": None, "uploaded": model.get("uploaded"), "file": e["files"]["glb"],
-                "source": "model-import"}
-        json.dump(e, open(path, "w"), indent=2)
-        open(path, "a").write("\n")
+        clean = [{"name": p["name"], "meshId": (p["meshId"] or "").split("//")[-1] or None,
+                  "textureId": (p["textureId"] or "").split("//")[-1] or None} for p in parts]
+        kit.record_upload(name, "parts", parts=clean)
         kit.manifest()
-        print(f"recorded in {os.path.relpath(path, kit.REPO)}; manifest regenerated")
+        print(f"recorded in assets/kit/uploaded_ids.json; manifest regenerated")
 
 
 if __name__ == "__main__":

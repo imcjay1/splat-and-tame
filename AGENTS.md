@@ -35,6 +35,8 @@ Tag sky creatures with a paint blaster, they live on your island and earn coins,
 
 Kit modellers write built files into the shared `assets/kit/` folders (entries, meshes, textures, previews) only under their own KitId prefixes. `assets/kit/manifest.json` is merged output of `build.py`, not hand-edited.
 
+Kit files in git (11 Dec 2026, kept small on purpose): commit sources only. That is your defs and helpers, `assets/kit/entries/*.json`, `assets/kit/assemblies/*.json` and the named review sheets in `assets/kit/previews/` (`contact_*`, `vignette_*`, `grove_*`, `palettes_*`, `landmarks_*`). Never commit `assets/kit/meshes/`, `assets/kit/textures/` or per-piece previews (`assets/kit/previews/<KitId>*.png`): `assets/kit/.gitignore` excludes them and `python3 tools/voxel/build.py --all` rebuilds them deterministically (the upload agent runs it before uploading). `manifest.json` (orchestrator) and `uploaded_ids.json` (upload agent) stay tracked. Workflow: `tools/voxel/MODELLERS.md`.
+
 Anything you need outside your folders goes to the orchestrator as a written request. Never edit another role's files.
 
 UI and VFX visual work follows `docs/ui_vfx_spec.md`; all UI motion goes through `src/Client/UI/Motion.luau`.

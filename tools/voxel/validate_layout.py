@@ -1,0 +1,267 @@
+#!/usr/bin/env python3
+"""Validate a stage layout JSON (world_spec 2.2, 2.7, 3.1, 3.4, 7.3). Exit code 1 on any failure.
+
+  python3 tools/voxel/validate_layout.py assets/world/layouts/Meadow/Meadow_07.json [more.json ...]
+
+Checks: X/Z snap 1 stud (0.5 for F-tier pieces) and Y snap 0.5; yaw in {0, 90, 180, 270} and no pitch or roll;
+at least 60% of the pad walkable within 1 stud of floorY; an 8-stud path corridor from the entry gate to the exit
+gate with no solid piece in it and a length at most 1.6 x the straight distance; a set-piece of 24 studs or more
+inside the entry gate's 60-degree view cone with a clear sightline from 5 studs up; a vista opening of 32 studs or
+more on the rim with nothing taller than 3 studs; 12 studs clear of solid props round the gates and waypoint; open
+floor (at most 20% of the walkable pad more than 12 studs from a prop 2 studs or taller); per-stage budgets
+(triangles 40k, visual MeshParts 350, unique meshes 50, collision parts 120, Neon 20, transparent 30).
+Pieces that are not built yet are measured from their "est" size and an estimated triangle count.
+"""
+from __future__ import annotations
+
+import json
+import math
+import os
+import sys
+
+import numpy as np
+
+
+# Builds must not depend on Python's per-process string hashing (a def that used hash(str) once produced different
+# textures on every run), so every kit tool re-executes itself with a fixed hash seed.
+if __name__ == "__main__" and os.environ.get("PYTHONHASHSEED") != "0":
+    os.environ["PYTHONHASHSEED"] = "0"
+    os.execv(sys.executable, [sys.executable] + sys.argv)
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from voxkit import kit  # noqa: E402
+
+LIMITS = {"tris": 40000, "meshParts": 350, "uniqueMeshes": 50, "collision": 120, "neon": 20, "transparent": 30}
+PAD = 112
+CELL = 128
+NONPROP = {"ground", "border", "path", "gate", "func"}
+
+
+def est_tris(kid: str, cls: str | None) -> int:
+    best = max((k for k in kit.CONFIG["kitBudgets"] if kid.startswith(k)), key=len, default=None)
+    if best:
+        return int(kit.CONFIG["kitBudgets"][best] * 0.8)
+    return {"XL": 3000, "L": 1500, "M": 500, "S": 150}.get(cls, 500)
+
+
+def rot(yaw):
+    a = math.radians(yaw)
+    c, s = math.cos(a), math.sin(a)
+    return np.array([[c, 0, s], [0, 1, 0], [-s, 0, c]])
+
+
+class Piece:
+    def __init__(self, pc: dict, meta: dict | None):
+        self.pc, self.meta = pc, meta
+        self.kid, self.cls = pc["kit"], pc.get("class")
+        self.p = np.array(pc["p"], float)
+        self.yaw = pc.get("yaw", 0)
+        if meta:
+            self.size = np.array(meta["footprintStuds"], float)[[0, 1, 2]]
+            self.height = float(meta["meshSizeStuds"][1])
+            self.tier = meta.get("tier") or kit.TIER_OF.get(meta["voxelSize"], "S")
+            self.tris = meta["tris"]
+            self.parts = meta["parts"]
+            self.col = meta.get("collision") or []
+            self.ground_y = meta.get("groundY")
+        else:
+            w, h, d = pc.get("est", [4, 4, 4])
+            self.size = np.array([w, h, d], float)
+            self.height = float(h)
+            self.tier = "F" if self.kid.startswith(("N_GrassTuft", "N_Flowers", "C_Sprinkles", "O_PaintChest")) else "S"
+            self.tris = est_tris(self.kid, self.cls)
+            self.parts = [{"name": self.kid, "material": "SmoothPlastic", "transparency": 0}]
+            self.col = [{"c": [0, h / 2, 0], "s": [w, h, d]}] if pc.get("solid") else []
+            self.ground_y = h if self.cls == "ground" else None
+        self.solid = bool(pc.get("solid"))
+
+    def boxes(self):
+        """World-space AABBs (min, max) of the collision boxes (or the footprint box if none)."""
+        R = rot(self.yaw)
+        src = self.col or [{"c": [0, self.height / 2, 0], "s": list(self.size)}]
+        out = []
+        for b in src:
+            c = R @ np.array(b["c"], float) + self.p
+            s = np.abs(R) @ np.array(b["s"], float)
+            out.append((c - s / 2, c + s / 2))
+        return out
+
+    def footprint_xz(self):
+        R = rot(self.yaw)
+        s = np.abs(R) @ self.size
+        return self.p[[0, 2]] - s[[0, 2]] / 2, self.p[[0, 2]] + s[[0, 2]] / 2
+
+
+def seg_hits_box(a, b, lo, hi) -> bool:
+    d = b - a
+    t0, t1 = 0.0, 1.0
+    for i in range(3):
+        if abs(d[i]) < 1e-9:
+            if a[i] < lo[i] or a[i] > hi[i]:
+                return False
+        else:
+            u0, u1 = (lo[i] - a[i]) / d[i], (hi[i] - a[i]) / d[i]
+            if u0 > u1:
+                u0, u1 = u1, u0
+            t0, t1 = max(t0, u0), min(t1, u1)
+            if t0 > t1:
+                return False
+    return True
+
+
+def validate(path: str) -> list[tuple[str, bool, str]]:
+    L = json.load(open(path))
+    index = kit.all_entries(include_examples=True)
+    pcs = [Piece(pc, index.get(pc["kit"])) for pc in L["pieces"]]
+    res = []
+
+    def check(name, ok, msg=""):
+        res.append((name, bool(ok), msg))
+
+    # snapping and rotation
+    bad = []
+    for p in pcs:
+        step = 0.5 if p.tier == "F" else 1.0
+        if any(abs(v / step - round(v / step)) > 1e-6 for v in (p.p[0], p.p[2])) or abs(p.p[1] / 0.5 - round(p.p[1] / 0.5)) > 1e-6:
+            bad.append(f"{p.kid}@{p.pc['p']}")
+    check("snap", not bad, f"{len(bad)} off-grid: " + ", ".join(bad[:4]) if bad else "all on grid")
+    badyaw = [p.kid for p in pcs if p.yaw not in (0, 90, 180, 270) or any(k in p.pc for k in ("pitch", "roll", "rot"))]
+    check("yaw", not badyaw, f"bad rotation: {badyaw[:4]}" if badyaw else "0/90/180/270 only")
+
+    # walkable floor
+    tops = []
+    for p in pcs:
+        if p.cls == "ground":
+            gy = p.ground_y if p.ground_y is not None else p.height
+            lo, hi = p.footprint_xz()
+            tops.append((lo, hi, p.p[1] + gy))
+    xs = np.arange(-PAD / 2 + 1, PAD / 2, 2.0)
+    pts = np.array([(x, z) for x in xs for z in xs])
+    top = np.full(len(pts), -1e9)
+    for lo, hi, t in tops:
+        inside = np.all((pts >= lo - 1e-6) & (pts <= hi + 1e-6), axis=1)
+        top[inside] = np.maximum(top[inside], t)
+    walk = np.abs(top) <= 1.0
+    check("walkable", walk.mean() >= 0.6, f"{100 * walk.mean():.0f}% of pad within 1 stud of floorY (need 60%)")
+
+    f = L.get("functional") or {}
+    gin = np.array(f["gateIn"]["p"], float) if f.get("gateIn") else None
+    gout = np.array(f["gateOut"]["p"], float) if f.get("gateOut") else None
+
+    # path corridor
+    paths = [p for p in pcs if p.cls == "path"]
+    strips = []
+    for p in paths:
+        corner = "Corner" in p.kid
+        R = rot(p.yaw)
+        local = [((-4, -8), (4, 8))] if not corner else [((-4, -4), (4, 8)), ((-4, -4), (8, 4))]
+        for (x0, z0), (x1, z1) in local:
+            cs = np.array([[x0, 0, z0], [x1, 0, z1]]) @ R.T + p.p
+            strips.append((np.minimum(cs[0], cs[1])[[0, 2]], np.maximum(cs[0], cs[1])[[0, 2]]))
+    blockers = []
+    for p in pcs:
+        if not p.solid or p.cls in NONPROP:
+            continue
+        for lo, hi in p.boxes():
+            if hi[1] <= p.p[1] + 0.6:
+                continue
+            for slo, shi in strips:
+                if np.all(lo[[0, 2]] < shi - 0.01) and np.all(hi[[0, 2]] > slo + 0.01):
+                    blockers.append(p.kid)
+                    break
+    check("path-clear", strips and not blockers, f"{len(paths)} path pieces; blocked by {sorted(set(blockers))[:5]}"
+          if blockers else f"{len(paths)} path pieces, corridor clear" if strips else "no path pieces")
+    if gin is not None and gout is not None and paths:
+        length = (len(paths) - 1) * 16 + 24  # node to node, plus 12 studs from each end node to its gate
+        straight = np.linalg.norm((gin - gout)[[0, 2]])
+        check("path-length", length <= 1.6 * straight + 1e-6, f"{length:.0f} studs vs straight {straight:.0f} (max 1.6x)")
+
+    # set-piece and sightline
+    sps = [p for p in pcs if p.pc.get("role") == "setPiece"]
+    if not sps or gin is None:
+        check("set-piece", False, "no piece with role setPiece (or no gateIn)")
+    else:
+        sp = sps[0]
+        inward = -gin[[0, 2]] / (np.linalg.norm(gin[[0, 2]]) or 1)
+        v = sp.p[[0, 2]] - gin[[0, 2]]
+        ang = math.degrees(math.acos(np.clip(v @ inward / (np.linalg.norm(v) or 1), -1, 1)))
+        eye = gin + np.array([0, 5, 0])
+        visible = False
+        for frac in (0.5, 0.8, 1.0):
+            tgt = sp.p + np.array([0, sp.height * frac - 0.5, 0])
+            hit = any(seg_hits_box(eye, tgt, lo, hi) for q in pcs if q is not sp and q.solid and q.cls not in ("ground", "path")
+                      and q.pc.get("role") != "gateIn" for lo, hi in q.boxes())
+            if not hit:
+                visible = True
+                break
+        check("set-piece", sp.height >= 24 and ang <= 30 and visible,
+              f"{sp.kid}: {sp.height:.0f} studs tall (24+), {ang:.0f} deg off the gate axis (30 max), "
+              f"{'visible' if visible else 'blocked'} from the gate at 5 studs")
+
+    # vista
+    vz = f.get("vista")
+    if vz:
+        c, s = np.array(vz["c"], float)[[0, 2]], np.array(vz["size"], float)[[0, 2]]
+        tall = [p.kid for p in pcs if p.cls not in NONPROP and p.height > vz.get("maxHeight", 3)
+                and np.all(p.footprint_xz()[0] < c + s / 2) and np.all(p.footprint_xz()[1] > c - s / 2)]
+        check("vista", max(s) >= 32 and not tall, f"{max(s):.0f}-stud opening on {vz.get('edge')}; "
+              + (f"blocked by {tall[:4]}" if tall else "nothing over 3 studs"))
+    else:
+        check("vista", False, "no functional.vista zone")
+
+    # clearances
+    clear_pts = [("gateIn", gin), ("gateOut", gout), ("waypoint", np.array(f["waypoint"], float) if f.get("waypoint") else None)]
+    near = []
+    for name, cp in clear_pts:
+        if cp is None:
+            continue
+        for p in pcs:
+            if p.solid and p.cls not in NONPROP and np.linalg.norm((p.p - cp)[[0, 2]]) < 12 + max(p.size[0], p.size[2]) / 2 - 1:
+                near.append(f"{p.kid} near {name}")
+    check("clearance", not near, "; ".join(near[:4]) if near else "12 studs clear round gates and waypoint")
+
+    # open floor
+    props = [p for p in pcs if p.cls not in NONPROP and p.height >= 2]
+    if props:
+        pp = np.array([p.p[[0, 2]] for p in props])
+        rad = np.array([max(p.size[0], p.size[2]) / 2 for p in props])
+        wp = pts[walk]
+        d = np.min(np.linalg.norm(wp[:, None, :] - pp[None, :, :], axis=2) - rad[None, :], axis=1)
+        frac = float((d > 12).mean()) if len(wp) else 0
+        check("open-floor", frac <= 0.2, f"{100 * frac:.0f}% of walkable pad more than 12 studs from a 2-stud prop (max 20%)")
+    else:
+        check("open-floor", False, "no props")
+
+    # budgets
+    tris = sum(p.tris for p in pcs)
+    parts = sum(len(p.parts) for p in pcs)
+    uniq = len({(p.kid, q["name"]) for p in pcs for q in p.parts})
+    col = sum(len(p.col) for p in pcs if p.solid)
+    neon = sum(1 for p in pcs for q in p.parts if q.get("material") == "Neon")
+    trans = sum(1 for p in pcs for q in p.parts if q.get("transparency", 0) > 0)
+    for k, v in (("tris", tris), ("meshParts", parts), ("uniqueMeshes", uniq), ("collision", col), ("neon", neon),
+                 ("transparent", trans)):
+        check(f"budget-{k}", v <= LIMITS[k], f"{v} / {LIMITS[k]}")
+    est = sorted({p.kid for p in pcs if not p.meta})
+    if est:
+        res.append(("note", True, f"{len(est)} kit ids not built yet, measured from est sizes: {', '.join(est[:8])}"
+                    + (" ..." if len(est) > 8 else "")))
+    return res
+
+
+def main():
+    if len(sys.argv) < 2:
+        sys.exit(__doc__)
+    bad = 0
+    for path in sys.argv[1:]:
+        res = validate(path)
+        fails = [r for r in res if not r[1]]
+        bad += bool(fails)
+        print(f"{'FAIL' if fails else 'PASS'} {os.path.basename(path)}")
+        for name, ok, msg in res:
+            print(f"   {'ok ' if ok else 'XX '} {name:20} {msg}")
+    sys.exit(1 if bad else 0)
+
+
+if __name__ == "__main__":
+    main()

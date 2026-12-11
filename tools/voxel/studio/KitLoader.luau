@@ -1,16 +1,17 @@
 --!strict
--- Voxel kit loader (Studio edit-time tool or server runtime). Builds one kit asset from assets/kit/manifest.json as
--- MeshParts, re-skinned for an island palette, pivoted at the bottom centre of its footprint so it snaps to the grid.
--- UNTESTED IN STUDIO (written while Studio was in a play session; see tools/voxel/README.md "Into Studio").
+-- Voxel kit loader (Studio edit-time tool or server runtime). Builds one kit piece from assets/kit/manifest.json as
+-- MeshParts, skinned for a palette, pivoted at the bottom centre of its footprint so it snaps to the grid.
+-- Checked in the Splat & Tame Edit place on 11 Dec 2026 (G_GateArch_Meadow, meadow_a and candy_a skins, Neon runes);
+-- the test instances were deleted afterwards and the place was not saved.
 --
 --   local KitLoader = require(game.ServerStorage.WorldTools.KitLoader)
 --   local manifest = require(game.ServerStorage.Kit.Manifest) -- Rojo turns manifest.json into a ModuleScript table
---   local tree = KitLoader.spawn(manifest, "Tree", "candy", CFrame.new(0, 0, 0), workspace)
+--   local tree = KitLoader.spawn(manifest, "N_Tree_Puff_M_A", "meadow_c", CFrame.new(0, 0, 0), workspace)
 --
--- Two ways to get geometry, both from ids the pipeline records:
---   1. meshId per part  -> AssetService:CreateMeshPartAsync(Content.fromUri("rbxassetid://" .. meshId))  (used here)
---   2. modelAssetId     -> InsertService:LoadAsset(modelAssetId) gives the imported Model (one MeshPart per part,
---      primary-palette texture already on it); fine for a one-off drag-in, but this module needs per-palette textures.
+-- Geometry comes from each part's meshId (AssetService:CreateMeshPartAsync). InsertService:LoadAsset(modelAssetId)
+-- also works for a one-off drag-in, but the importer does not know about Neon and only carries the primary palette.
+-- world_spec 2.4: art never collides or blocks queries; collision is separate invisible Parts from the manifest's
+-- collision boxes (walkable pieces get one flat box up to groundY).
 
 local AssetService = game:GetService("AssetService")
 
@@ -34,7 +35,7 @@ local function template(meshId: string): MeshPart
 	if not t then
 		t = AssetService:CreateMeshPartAsync(Content.fromUri("rbxassetid://" .. meshId), {
 			CollisionFidelity = Enum.CollisionFidelity.Box,
-			RenderFidelity = Enum.RenderFidelity.Precise,
+			RenderFidelity = Enum.RenderFidelity.Automatic,
 		})
 		templates[meshId] = t
 	end
@@ -45,57 +46,74 @@ local function v3(t: { number }): Vector3
 	return Vector3.new(t[1], t[2], t[3])
 end
 
--- anchor: where the bottom centre of the asset's footprint goes (front of the asset faces the anchor's -Z).
-function KitLoader.spawn(manifest: any, name: string, palette: string?, anchor: CFrame, parent: Instance): Model
-	local a = manifest.assets[name]
-	assert(a, "kit asset not in manifest: " .. name)
+-- Material from the manifest; Neon is the important one (the importer leaves glow parts as Plastic).
+local function material(name: string): Enum.Material
+	local ok, m = pcall(function()
+		return (Enum.Material :: any)[name]
+	end)
+	return if ok and m then m else Enum.Material.SmoothPlastic
+end
+
+-- anchor: where the bottom centre of the piece's footprint goes (the piece's front faces the anchor's -Z).
+function KitLoader.spawn(manifest: any, kitId: string, palette: string?, anchor: CFrame, parent: Instance): Model
+	local a = (manifest.assets or manifest.pieces)[kitId]
+	assert(a, "kit piece not in manifest: " .. kitId)
 	local pal = palette or a.variants[1]
 	local model = Instance.new("Model")
-	model.Name = name
-	model:SetAttribute("KitAsset", name)
-	model:SetAttribute("KitPalette", pal)
-	local walkable = table.find(a.tags, "walkable") ~= nil
+	model.Name = kitId
+	model:SetAttribute("KitId", kitId)
+	model:SetAttribute("Palette", pal)
 	for _, p: Part in a.parts do
-		assert(p.meshId, name .. "." .. p.name .. " has no meshId yet (upload it, then run rbxm_ids.py --record)")
+		assert(p.meshId, kitId .. "." .. p.name .. " has no meshId yet (upload it, then upload.py rbxm-batch)")
 		local mp = template(p.meshId :: string):Clone()
 		mp.Name = p.name
 		mp.Anchored = true
-		mp.Size = v3(p.size) -- mesh bounds in studs; the GLB is authored 1 unit = 1 stud so this is a no-op check
+		-- mesh bounds in studs (GLBs are authored 1 unit = 1 stud); a flat part (Neon inlay: one face, zero depth)
+		-- keeps the importer's size, since a zero axis cannot be scaled
+		if p.size[1] > 0.01 and p.size[2] > 0.01 and p.size[3] > 0.01 then
+			mp.Size = v3(p.size)
+		end
 		mp.CFrame = anchor * CFrame.new(v3(p.centre))
 		if p.textured then
-			local img = a.textures[pal]
-			assert(img, name .. " has no uploaded texture for palette " .. pal)
-			mp.TextureID = "rbxassetid://" .. img -- MeshPart.TextureID is scriptable at runtime; SurfaceAppearance is not
-			mp.Material = Enum.Material.SmoothPlastic
+			local tex: string? = nil
+			if a.texture == "shared" then
+				tex = manifest.atlases and manifest.atlases[pal]
+			else
+				tex = a.textures and a.textures[pal]
+			end
+			assert(tex, kitId .. " has no uploaded texture for palette " .. pal)
+			mp.TextureID = "rbxassetid://" .. tex -- TextureID is scriptable at runtime; SurfaceAppearance is not
 			mp.Color = Color3.new(1, 1, 1)
 		else
 			mp.TextureID = ""
-			mp.Material = (Enum.Material :: any)[p.material] or Enum.Material.SmoothPlastic
 			local hex = p.colour and p.colour[pal]
 			if hex then
 				mp.Color = Color3.fromHex(string.sub(hex, 2))
 			end
-			mp.Transparency = p.transparency
 		end
-		mp.CastShadow = true
+		mp.Material = material(p.material)
+		mp.Transparency = p.transparency or 0
+		mp.Reflectance = 0
+		mp.CastShadow = p.size[2] > 4
+		mp.CanCollide = false
+		mp.CanQuery = false
 		mp.CanTouch = false
-		mp.CanQuery = false -- shots and aim never hit art (same rule as BuildWorld)
-		-- walkable ground: the mesh has tufts above groundY, so the art never collides; a flat collider does
-		mp.CanCollide = not walkable and table.find(a.tags, "solid") ~= nil
 		mp.Parent = model
 	end
-	if walkable and a.groundY then
-		local c = Instance.new("Part")
-		c.Name = "Collider"
-		c.Anchored = true
-		c.Transparency = 1
-		c.CanQuery = true -- spawn raycasts land on the ground
-		c.CanTouch = false
-		c.Size = Vector3.new(a.footprintStuds[1], a.groundY, a.footprintStuds[3])
-		c.CFrame = anchor * CFrame.new(0, a.groundY / 2, 0)
-		c.Parent = model
+	if a.solid or table.find(a.tags, "walkable") then
+		for i, b in a.collision or {} do
+			local c = Instance.new("Part")
+			c.Name = "Collision" .. i
+			c.Anchored = true
+			c.Transparency = 1
+			c.CanCollide = true
+			c.CanQuery = table.find(a.tags, "walkable") ~= nil -- spawn raycasts land on ground, never on props
+			c.CanTouch = false
+			c.Size = v3(b.s)
+			c.CFrame = anchor * CFrame.new(v3(b.c))
+			c.Parent = model
+		end
 	end
-	-- pivot at the anchor so model:PivotTo(cf) and grid snapping use the footprint's bottom centre
 	model.WorldPivot = anchor
 	model.Parent = parent
 	return model
