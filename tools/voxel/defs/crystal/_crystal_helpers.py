@@ -357,36 +357,35 @@ def ground_tile(g, ctx, kind, bumps=0, seed=0):
     def nz(scale, s, octaves=2):
         return noise.value2d(T, T, scale * k ** 0.5 * 2 if False else scale, g.seed + s, octaves=octaves, period=T)[:, None, :]
 
-    if kind == "ice":            # blue-ice: wavy bands of ice and ice.light over frost
-        g.box(0, 5, 0, T, 8, T, "grass")
+    if kind == "ice":            # blue-ice: a strong ice floor with deep ice.shade streaks and pale ice.light glints
+        g.box(0, 5, 0, T, 8, T, "ice")
         n = nz(8.0, seed + 1)
         wave = (g.X * 0.5 + g.Z * 0.9 + n * 14.0) % 10.0
-        g.paint(top & (wave < 4.6), "ice")
-        g.paint(top & (wave < 0.9), "ice.shade")
-        g.paint(top & (wave >= 4.6) & (wave < 5.6), "ice.light")
-        g.paint(top & (nz(6.0, seed + 2) > 0.66), "ice.light")
-        g.paint(surf & (nz(5.0, seed + 3) > 0.78), "snow")
+        g.paint(top & (wave < 1.6), "ice.shade")
+        g.paint(top & (wave >= 5.0) & (wave < 5.8), "ice.light")
+        g.paint(top & (nz(6.0, seed + 2) > 0.7), "ice.light")
+        g.paint(surf & (nz(5.0, seed + 3) > 0.84), "snow")
         g.speckle(surf, "ice.shade", 0.012, seed=seed + 4)
-    elif kind == "frost":        # teal-frost: sky-blue frost patches with teal flecks
+    elif kind == "frost":        # teal-frost: frost lawn with broad teal patches (cloth2) and glass-blue flecks
         g.box(0, 5, 0, T, 8, T, "grass")
-        g.paint(top & (nz(7.0, seed + 1) > 0.55), "cloth2")
-        g.paint(top & (nz(5.0, seed + 2) > 0.7), "glass.light")
-        g.speckle(surf, "leaf.light", 0.03, seed=seed + 3)
-        g.speckle(surf, "grass.light", 0.10, seed=seed + 4)
-    elif kind == "lilac":        # lilac-crystal: lilac and pale stone patches, tiny lilac crystal studs
-        g.box(0, 5, 0, T, 8, T, "stone.light")
-        g.paint(top & (nz(7.0, seed + 1) > 0.4), "leaf_alt.light")
-        g.paint(top & (nz(5.0, seed + 4) > 0.66), "leaf_alt")
-        g.paint(top & (nz(4.5, seed + 2) > 0.74), "snow")
-        g.speckle(surf, "leaf_alt", 0.03, seed=seed + 3)
+        g.paint(top & (nz(7.0, seed + 1) > 0.42), "cloth2")
+        g.paint(top & (nz(5.0, seed + 2) > 0.74), "glass.light")
+        g.speckle(surf, "cloth2.shade", 0.05, seed=seed + 3)
+        g.speckle(surf, "grass.light", 0.06, seed=seed + 4)
+    elif kind == "lilac":        # lilac-crystal: lilac field with pale stone patches and lilac studs
+        g.box(0, 5, 0, T, 8, T, "leaf_alt")
+        g.paint(top & (nz(7.0, seed + 1) > 0.6), "leaf_alt.light")
+        g.paint(top & (nz(5.0, seed + 4) > 0.7), "leaf_alt.shade")
+        g.paint(top & (nz(4.5, seed + 2) > 0.8), "snow")
+        g.speckle(surf, "leaf_alt.shade", 0.03, seed=seed + 3)
     elif kind == "cracked":      # cracked-ice: snow with hairline ice.shade cracks and ice slabs
         g.box(0, 5, 0, T, 8, T, "snow")
         n = nz(9.0, seed + 1, 2)
-        g.paint(top & (nz(10.0, seed + 5) > 0.58), "grass")
-        g.paint(top & _band(n, 0.5, 0.022), "ice.shade")
+        g.paint(top & (nz(10.0, seed + 5) > 0.58), "ice.light")
+        g.paint(top & _band(n, 0.5, 0.03), "ice.shade")
         n2 = nz(6.0, seed + 6, 2)
-        g.paint(top & _band(n2, 0.5, 0.016), "ice")
-        g.paint(top & (nz(5.0, seed + 7) > 0.74), "ice.light")
+        g.paint(top & _band(n2, 0.5, 0.02), "ice")
+        g.paint(top & (nz(5.0, seed + 7) > 0.7), "ice")
     else:
         raise ValueError(kind)
     rng = np.random.default_rng(g.seed + seed + 9)

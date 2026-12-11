@@ -40,8 +40,8 @@ ISLAND_DEFAULTS = {
                   glow="#8FF0D0", water="#7FD6F2", stone="#FFF1D6", window="#5A4A7A", trim="#FFF8E8"),
     # Glassreach: wood is frosted driftwood (warm grey), never violet; metal is blue steel; window is blue-lit
     "crystal": dict(COMMON, wood="#A8927C", bark="#62564F", roof="#9680E0", cloth="#C9B6FF", cloth2="#9AD8FF",
-                    glow="#9AD8FF", water="#7AD3EE", stone="#CDDDF0", window="#5C86C8", trim="#F4F8FF",
-                    metal="#8FA1B8", gold="#EBCB78", ice="#BFE6FF", glass="#7FD0F5", leaf_alt="#C4B2F0",
+                    glow="#9AD8FF", water="#4FC3EE", stone="#CDDDF0", window="#5C86C8", trim="#F4F8FF",
+                    metal="#8FA1B8", gold="#EBCB78", ice="#8CCBF5", glass="#6FCFEF", leaf_alt="#C4B2F0",
                     cloud="#F4F8FF", cloud_grey="#C0CCE0", cloud_dark="#8C9CC0", scorch="#4A4652"),
     # Thunderhead: cloud roles, cool slate ramps, yellow accent (always accent, so defs can rely on it), lit amber windows
     "storm": dict(COMMON, wood="#7A6656", bark="#4F433A", roof="#3C4A5C", cloth="#FFE14D", cloth2="#3FE0D0",
@@ -52,7 +52,7 @@ ISLAND_DEFAULTS = {
 
 # Explicit ramps that must not be derived (the derived shade of a lilac or a yellow turns hot purple or green-brown)
 ISLAND_RAMPS = {
-    "crystal": {"leaf_alt.shade": "#9F90D0", "leaf_alt.light": "#E6DEFA", "ice.shade": "#8CC4EA", "ice.light": "#EAF7FF",
+    "crystal": {"leaf_alt.shade": "#9F90D0", "leaf_alt.light": "#E6DEFA", "ice.shade": "#4F9AD8", "ice.light": "#D9F0FF",
                 "accent.shade": "#9C86E0", "accent.light": "#E6DEFF", "stone.light": "#E6EEF8"},
     "storm": {"accent.shade": "#E0B826", "accent.light": "#FFF0A0", "accent2.shade": "#22B0A5", "accent2.light": "#9CF5EC",
               "cloth.shade": "#E0B826", "cloth.light": "#FFF0A0", "window.shade": "#B8902C", "window.light": "#FFE98A",
@@ -122,23 +122,23 @@ AREAS = {
  ],
  # Glassreach (draft): near-white lawns (creature readability needs L* 94+) tinted per area, identity from canopy and rock
  "crystal": [
-  dict(key="a", roof="#7FA6D9", ice="#BFE6FF", name="Frostgate", stages="1-4", grass=L(96, 4, 250), soil="#8FB3D9", rock="#7F9FC8", leaf=L(70, 35, 215), path="#C6D8EE",
+  dict(key="a", roof="#7FA6D9", ice="#86C8F6", cloth2="#6FD3E6", name="Frostgate", stages="1-4", grass=L(96, 4, 250), soil="#8FB3D9", rock="#7F9FC8", leaf=L(70, 35, 215), path="#9DBCE8",
        accent="#C9B6FF", accent2="#FFFFFF",
        b=(-5, 0.0, 1.6),
        light=dict(clock=0.0, density=0.0, sat=0.0, sky_top="#8CCBFF", sky_horizon="#E4F4FF")),
-  dict(key="b", roof="#4FB0C4", ice="#B5ECF0", name="Glint Pools", stages="5-8", grass=L(95, 8, 222), soil="#7FB5D0", rock="#6FA3B8", leaf=L(66, 42, 198), path="#B6D6E2",
+  dict(key="b", roof="#4FB0C4", ice="#7FDCE0", cloth2="#4FD0C8", name="Glint Pools", stages="5-8", grass=L(95, 8, 222), soil="#7FB5D0", rock="#6FA3B8", leaf=L(66, 42, 198), path="#8FCBD8",
        accent="#9AD8FF", accent2="#C9B6FF",
        b=(5, 0.0, 1.6),
        light=dict(clock=0.3, density=0.0, sat=0.02, sky_top="#86C8FF", sky_horizon="#D6F2F8")),
-  dict(key="c", roof="#B196EC", ice="#D3D0FF", name="Lilac Ice", stages="9-12", grass=L(94.5, 9, 305), soil="#A89AD8", rock="#8E80C0", leaf=L(70, 38, 300), path="#D6CCF2",
+  dict(key="c", roof="#B196EC", ice="#B4A8F4", cloth2="#9FB0F6", name="Lilac Ice", stages="9-12", grass=L(94.5, 9, 305), soil="#A89AD8", rock="#8E80C0", leaf=L(70, 38, 300), path="#B9ACE8",
        accent="#9AD8FF", accent2="#FFFFFF",
        b=(-5, 0.0, 1.6),
        light=dict(clock=0.6, density=0.02, sat=0.04, sky_top="#B7B8FF", sky_horizon="#EEE6FF")),
-  dict(key="d", roof="#4F6FA8", ice="#A5CCF0", name="Mirror Deep", stages="13-16", grass=L(94, 9, 245), soil="#6F9ED4", rock="#5D7FA6", leaf=L(52, 40, 252), path="#BBCFE6",
+  dict(key="d", roof="#4F6FA8", ice="#7FB2F0", cloth2="#5FA8F0", name="Mirror Deep", stages="13-16", grass=L(94, 9, 245), soil="#6F9ED4", rock="#5D7FA6", leaf=L(52, 40, 252), path="#95B6E4",
        accent="#A98FF5", accent2="#9AD8FF",
        b=(5, 0.0, 1.6),
        light=dict(clock=-0.8, density=0.03, sat=0.0, sky_top="#74B4F0", sky_horizon="#D2E8FA")),
-  dict(key="e", roof="#D898C8", ice="#E6E0F8", name="Glass Crown", stages="17-20", grass=L(96.5, 5, 85), soil="#9CC4EA", rock="#8CA3C8", leaf=L(72, 38, 330), path="#D9D2E8",
+  dict(key="e", roof="#D898C8", ice="#D3B8F2", cloth2="#E6B0DC", name="Glass Crown", stages="17-20", grass=L(96.5, 5, 85), soil="#9CC4EA", rock="#8CA3C8", leaf=L(72, 38, 330), path="#C0B0E2",
        accent="#9AD8FF", accent2="#FFFFFF", glow="#C9E8FF",
        b=(-5, 0.0, 1.6),
        light=dict(clock=1.0, density=0.0, sat=0.05, sky_top="#A9D4FF", sky_horizon="#FFF0F4")),

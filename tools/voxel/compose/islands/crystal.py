@@ -46,7 +46,8 @@ PARAMS = {
         "ground_32": ["X_Ground_Frost_32_A", "X_Ground_Frost_32_B", "X_Ground_Frost_32_C"],
         "rim": ["T_Ground_Edge_Straight_A", "T_Ground_Edge_Straight_C"],
         "welcome_arch": "G_GateArch_Crystal",
-        "waterfall": ["T_Waterfall_8x32_A", "T_Waterfall_8x32_B"],
+        "waterfall": ["X_IceFall_A", "X_IceFall_B"],
+        "pool": {"corner": "X_IcePool_CornerA", "edge": "X_IcePool_EdgeA", "centre": "X_IcePool_CentreA"},
         "bluff_vine": "X_IcicleRow_A",
         "bluff_ledge": "X_Crystal_S_A",
         "fence": ("X_ShardFence_Run_A", "X_ShardFence_Post_A"),
@@ -206,7 +207,7 @@ def finish(s, groves=None, small=None, n_small=10, patches=None, tufts=0, fill=N
         s.scatter(list(small), n_small, spacing=3, budget=budget)
     s.scatter(DRIFT + CRY_S, 4, spacing=3, budget=budget)
     s.fill_open(list(fill or LOWFILL), target=target, budget=budget + 1000,
-                low=("X_Crystal_S_A", "X_IceBoulder_A", "X_CrystalBush_A"), water=("X_IcePlate_A",))
+                low=("X_Crystal_S_A", "X_IceBoulder_A", "X_CrystalBush_A"), water=("X_SnowDrift_A",))
     fill2(s)
     return s.finish(spawn)
 
@@ -301,8 +302,6 @@ def crystal_01(spec):
     s.vista("S", along=-30, width=32)
     far_chest(s, -52, -40, 90)
     outpost_c(s, (-44, 22), 90, [(-44, 4), (-30, 4), (-16, 6), (-44, -12)], (-26, 24))
-    s.prop("O_GliderPad_A", 22, 52, 0, solid=False, force=True, cls="func", role="gliderPad")
-    s.func["gliderPad"] = {"p": [22, 0, 52], "yaw": 0}
     clusters(s, [(40, -24), (-30, -36), (-48, -4), (24, 20)], big=["X_Crystal_L_A", "X_Crystal_L_B"], mid=None)
     lamps(s, [(14, 46), (14, 12), (-14, 12)])
     return finish(s, groves=(3, PINE_M, BUSH + CRY_S), small=FLOWER[:1], n_small=3)
@@ -358,15 +357,15 @@ def crystal_04(spec):
     s.notes = ["Glint Pools: four shimmering pools (blue-ice rims) either side of the path, a pylon of the aurora in the entry cone."]
     nodes = route(s)
     m = pathmask(nodes)
-    for (a, b, c, d) in ((1, 1, 2, 2), (1, 4, 2, 5), (5, 1, 6, 2), (5, 5, 6, 6)):
+    for (a, b, c, d) in ((1, 1, 2, 2), (1, 5, 2, 6), (5, 1, 6, 2), (5, 5, 6, 6)):
         paint(s, a - 1, b - 1, c + 1, d + 1, "Ice")
-        sheet(s, a, b, c, d, "X_GlintPool_A")
+        s.pool(a, b, c, d)
     s.ground()
     s.borders()
     lay(s, nodes)
     at_cone(s, "X_AuroraPylon_A", 46, 12)
     wpoint(s, 1)
-    vista_edge(s, along=0)
+    s.vista("W", along=-8, width=32)
     far_chest(s, -50, 48, 90)
     clusters(s, [(-44, -30), (44, 30)], mid=CRY_M[:1])
     return finish(s, groves=(3, PINE_M, BUSH + CRY_S), small=FLOWER[:1], n_small=2)
@@ -417,7 +416,7 @@ def crystal_07(spec):
     s.notes = ["Geode Hollows: two sunken hollows (-8) with geode splits; the walk-in geode stands beside the path."]
     nodes = route(s, [(3, 3)])
     m = pathmask(nodes)
-    plateau(s, 1, 0, 2, 2, -8, m, steps=[(2, 2, (1, 0))] if False else [])
+    plateau(s, 1, 0, 2, 2, -8, m)
     paint(s, 1, 0, 2, 2, "Lilac")
     s.ground()
     s.borders()
@@ -456,23 +455,25 @@ def crystal_08(spec):
 
 def crystal_09(spec):
     s = Stage(spec, "Crystal_09")
-    s.notes = ["Aurora Flats: a wide flat ice field (32-stud ice tiles), aurora pylons in a long arc and bounce pads."]
+    s.notes = ["Aurora Flats: a violet ice field split by a sunken mirror pool in the north and a +8 aurora dais in the south,",
+               "pylons in a long arc between them, and two bounce pads that throw the player onto the dais."]
     nodes = route(s)
     m = pathmask(nodes)
     paint(s, 0, 0, 7, 7, "Ice")
+    s.pool(3, 1, 5, 2)
+    plateau(s, 2, 5, 5, 6, 8, m, steps=[(1, 5, (1, 0)), (6, 5, (-1, 0))])
+    paint(s, 2, 5, 5, 6, "Lilac")
     s.ground()
     s.borders()
     lay(s, nodes)
     at_cone(s, "X_AuroraPylon_B", 46, -14)
     wpoint(s, 1)
-    vista_edge(s, along=0)
+    s.vista("N", along=-44, width=32)
     far_chest(s, 50, 50, 180)
-    for x, z in ((-30, 24), (-30, -30), (30, -30), (34, 28)):
-        s.bounce_pad(x, z, (x, 0, z - 40)) if False else None
     s.bounce_pad(-30, 24, (-30, 24, 24))
     s.bounce_pad(30, -30, (30, 0, -30))
     s.func["bouncePads"] = s.func.get("bouncePads", [])
-    clusters(s, [(-44, -40), (44, 40)], mid=CRY_M[:1])
+    clusters(s, [(-44, -40), (44, 40), (0, 44), (44, -40), (-44, 40)], mid=CRY_M[:1])
     return finish(s, groves=(2, PINE_M, BUSH + CRY_S), small=FLOWER[:1], n_small=2)
 
 
@@ -548,8 +549,8 @@ def crystal_13(spec):
     lay(s, nodes)
     hero(s, "X_MirrorLakeRim_A", 28, -8, 270)
     wpoint(s, -1)
-    vista_edge(s, along=40)
-    far_chest(s, -50, 48, 90)
+    s.vista("W", along=40, width=32)
+    far_chest(s, -50, -50, 90)
     clusters(s, [(-40, -40), (-44, 36)], mid=CRY_M[:1])
     return finish(s, groves=(2, PINE_M, BUSH + CRY_S), small=FLOWER[:1], n_small=2)
 
