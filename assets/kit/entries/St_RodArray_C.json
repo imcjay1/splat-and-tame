@@ -1,0 +1,284 @@
+{
+  "name": "St_RodArray_C",
+  "kitId": "St_RodArray_C",
+  "def": "tools/voxel/defs/storm/St_RodArray.py",
+  "variant": "C",
+  "group": "storm",
+  "category": "building",
+  "example": false,
+  "tier": "S",
+  "texture": "unique",
+  "tags": [
+    "building",
+    "storm",
+    "solid",
+    "landmark"
+  ],
+  "solid": true,
+  "island": "storm",
+  "palettes": [
+    "storm_a",
+    "storm_ab",
+    "storm_b",
+    "storm_bb",
+    "storm_c",
+    "storm_cb",
+    "storm_d",
+    "storm_db",
+    "storm_e",
+    "storm_eb"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    80,
+    92,
+    56
+  ],
+  "span": 92,
+  "footprintStuds": [
+    40.0,
+    46.0,
+    28.0
+  ],
+  "meshSizeStuds": [
+    40.0,
+    45.5,
+    28.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -22.75,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 4120,
+  "budget": 5000,
+  "overBudget": false,
+  "voxelCount": 38433,
+  "roles": [
+    "glow",
+    "gold",
+    "gold.shade",
+    "grass",
+    "grass.light",
+    "grass.shade",
+    "metal",
+    "metal.light",
+    "rock",
+    "rock.shade",
+    "stone",
+    "stone.light"
+  ],
+  "atlas": {
+    "width": 1024,
+    "height": 1024,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "St_RodArray_C",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 4050,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        40.0,
+        43.5,
+        28.0
+      ],
+      "centre": [
+        0.0,
+        21.75,
+        0.0
+      ],
+      "colour": null
+    },
+    {
+      "name": "St_RodArray_C_Glow",
+      "material": "Neon",
+      "textured": false,
+      "tris": 70,
+      "transparency": 0.0,
+      "role": "glow",
+      "size": [
+        30.5,
+        15.5,
+        10.0
+      ],
+      "centre": [
+        0.25,
+        37.75,
+        0.0
+      ],
+      "colour": {
+        "storm_a": "#3FE0D0",
+        "storm_ab": "#3FE0D0",
+        "storm_b": "#3FE0D0",
+        "storm_bb": "#3FE0D0",
+        "storm_c": "#3FE0D0",
+        "storm_cb": "#3FE0D0",
+        "storm_d": "#3FE0D0",
+        "storm_db": "#3FE0D0",
+        "storm_e": "#3FE0D0",
+        "storm_eb": "#3FE0D0"
+      }
+    }
+  ],
+  "collision": [
+    {
+      "c": [
+        0.0,
+        2.0,
+        0.0
+      ],
+      "s": [
+        40.0,
+        4.0,
+        20.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        2.0,
+        -12.0
+      ],
+      "s": [
+        32.0,
+        4.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        2.0,
+        12.0
+      ],
+      "s": [
+        32.0,
+        4.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        -12.0,
+        6.0,
+        -8.0
+      ],
+      "s": [
+        8.0,
+        4.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        -14.0,
+        6.0,
+        0.0
+      ],
+      "s": [
+        4.0,
+        4.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        -10.0,
+        6.0,
+        -4.0
+      ],
+      "s": [
+        4.0,
+        4.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        12.0,
+        8.0,
+        -8.0
+      ],
+      "s": [
+        8.0,
+        8.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        12.0,
+        6.0,
+        4.0
+      ],
+      "s": [
+        8.0,
+        4.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        -14.0,
+        10.0,
+        -8.0
+      ],
+      "s": [
+        4.0,
+        4.0,
+        4.0
+      ]
+    }
+  ],
+  "geometryHash": "befd5aa1cbc4bda7",
+  "glbHash": "8878f7724cb15e8d",
+  "textureHash": {
+    "storm_a": "f1c52cd10a6868aa",
+    "storm_ab": "b82e284ac7549150",
+    "storm_b": "481c6a71fcac515d",
+    "storm_bb": "ead593737ee67789",
+    "storm_c": "a0438409f3f1ce23",
+    "storm_cb": "b1dd45cf2a39715e",
+    "storm_d": "6d345ce03dd1dc5e",
+    "storm_db": "ee4e645fb780aa61",
+    "storm_e": "6369ff8bdda65a91",
+    "storm_eb": "370a57675c5482f7"
+  },
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/St_RodArray_C.glb",
+    "texture:storm_a": "assets/kit/textures/St_RodArray_C__storm_a.png",
+    "texture:storm_ab": "assets/kit/textures/St_RodArray_C__storm_ab.png",
+    "texture:storm_b": "assets/kit/textures/St_RodArray_C__storm_b.png",
+    "texture:storm_bb": "assets/kit/textures/St_RodArray_C__storm_bb.png",
+    "texture:storm_c": "assets/kit/textures/St_RodArray_C__storm_c.png",
+    "texture:storm_cb": "assets/kit/textures/St_RodArray_C__storm_cb.png",
+    "texture:storm_d": "assets/kit/textures/St_RodArray_C__storm_d.png",
+    "texture:storm_db": "assets/kit/textures/St_RodArray_C__storm_db.png",
+    "texture:storm_e": "assets/kit/textures/St_RodArray_C__storm_e.png",
+    "texture:storm_eb": "assets/kit/textures/St_RodArray_C__storm_eb.png",
+    "preview:storm_a": "assets/kit/previews/St_RodArray_C__storm_a.png",
+    "preview:storm_ab": "assets/kit/previews/St_RodArray_C__storm_ab.png",
+    "preview:storm_b": "assets/kit/previews/St_RodArray_C__storm_b.png",
+    "preview:storm_bb": "assets/kit/previews/St_RodArray_C__storm_bb.png",
+    "preview:storm_c": "assets/kit/previews/St_RodArray_C__storm_c.png",
+    "preview:storm_cb": "assets/kit/previews/St_RodArray_C__storm_cb.png",
+    "preview:storm_d": "assets/kit/previews/St_RodArray_C__storm_d.png",
+    "preview:storm_db": "assets/kit/previews/St_RodArray_C__storm_db.png",
+    "preview:storm_e": "assets/kit/previews/St_RodArray_C__storm_e.png",
+    "preview:storm_eb": "assets/kit/previews/St_RodArray_C__storm_eb.png"
+  },
+  "timings": {
+    "build": 1.918,
+    "mesh": 0.473,
+    "bake": 10.027,
+    "render": 24.952
+  }
+}

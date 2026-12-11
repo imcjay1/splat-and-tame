@@ -1,0 +1,237 @@
+{
+  "name": "St_Observatory_B",
+  "kitId": "St_Observatory_B",
+  "def": "tools/voxel/defs/storm/St_Observatory.py",
+  "variant": "B",
+  "group": "storm",
+  "category": "building",
+  "example": false,
+  "tier": "S",
+  "texture": "unique",
+  "tags": [
+    "building",
+    "storm",
+    "solid",
+    "landmark"
+  ],
+  "solid": true,
+  "island": "storm",
+  "palettes": [
+    "storm_a",
+    "storm_ab",
+    "storm_b",
+    "storm_bb",
+    "storm_c",
+    "storm_cb",
+    "storm_d",
+    "storm_db",
+    "storm_e",
+    "storm_eb"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    64,
+    96,
+    64
+  ],
+  "span": 96,
+  "footprintStuds": [
+    32.0,
+    48.0,
+    32.0
+  ],
+  "meshSizeStuds": [
+    30.0,
+    48.0,
+    30.5
+  ],
+  "pivotOffset": [
+    -0.0,
+    -24.0,
+    0.25
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 4460,
+  "budget": 6000,
+  "overBudget": false,
+  "voxelCount": 96590,
+  "roles": [
+    "glow",
+    "grass",
+    "grass.light",
+    "grass.shade",
+    "metal",
+    "metal.light",
+    "metal.shade",
+    "rock",
+    "rock.light",
+    "rock.shade",
+    "stone",
+    "stone.light",
+    "window"
+  ],
+  "atlas": {
+    "width": 1024,
+    "height": 1024,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "St_Observatory_B",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 4446,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        30.0,
+        47.0,
+        30.5
+      ],
+      "centre": [
+        0.0,
+        23.5,
+        -0.25
+      ],
+      "colour": null
+    },
+    {
+      "name": "St_Observatory_B_Glow",
+      "material": "Neon",
+      "textured": false,
+      "tris": 14,
+      "transparency": 0.0,
+      "role": "glow",
+      "size": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "centre": [
+        5.5,
+        47.5,
+        4.5
+      ],
+      "colour": {
+        "storm_a": "#3FE0D0",
+        "storm_ab": "#3FE0D0",
+        "storm_b": "#3FE0D0",
+        "storm_bb": "#3FE0D0",
+        "storm_c": "#3FE0D0",
+        "storm_cb": "#3FE0D0",
+        "storm_d": "#3FE0D0",
+        "storm_db": "#3FE0D0",
+        "storm_e": "#3FE0D0",
+        "storm_eb": "#3FE0D0"
+      }
+    }
+  ],
+  "collision": [
+    {
+      "c": [
+        0.0,
+        4.0,
+        0.0
+      ],
+      "s": [
+        32.0,
+        8.0,
+        16.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        4.0,
+        -12.0
+      ],
+      "s": [
+        16.0,
+        8.0,
+        8.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        4.0,
+        12.0
+      ],
+      "s": [
+        16.0,
+        8.0,
+        8.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        20.0,
+        0.0
+      ],
+      "s": [
+        16.0,
+        24.0,
+        16.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        36.0,
+        4.0
+      ],
+      "s": [
+        16.0,
+        8.0,
+        8.0
+      ]
+    }
+  ],
+  "geometryHash": "93f248ecb889c1d8",
+  "glbHash": "af72e870782fb47f",
+  "textureHash": {
+    "storm_a": "14d7712b362f2ee8",
+    "storm_ab": "64f5f146dfba78e4",
+    "storm_b": "dc2e7f4398383ed0",
+    "storm_bb": "dd1b36f734bf98d6",
+    "storm_c": "95294d0c71e7a140",
+    "storm_cb": "459922492557e729",
+    "storm_d": "8183657b4dc98aff",
+    "storm_db": "f7231b91192dc37f",
+    "storm_e": "9208e0e4a08e900e",
+    "storm_eb": "b2ea35cd00aeca3b"
+  },
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/St_Observatory_B.glb",
+    "texture:storm_a": "assets/kit/textures/St_Observatory_B__storm_a.png",
+    "texture:storm_ab": "assets/kit/textures/St_Observatory_B__storm_ab.png",
+    "texture:storm_b": "assets/kit/textures/St_Observatory_B__storm_b.png",
+    "texture:storm_bb": "assets/kit/textures/St_Observatory_B__storm_bb.png",
+    "texture:storm_c": "assets/kit/textures/St_Observatory_B__storm_c.png",
+    "texture:storm_cb": "assets/kit/textures/St_Observatory_B__storm_cb.png",
+    "texture:storm_d": "assets/kit/textures/St_Observatory_B__storm_d.png",
+    "texture:storm_db": "assets/kit/textures/St_Observatory_B__storm_db.png",
+    "texture:storm_e": "assets/kit/textures/St_Observatory_B__storm_e.png",
+    "texture:storm_eb": "assets/kit/textures/St_Observatory_B__storm_eb.png",
+    "preview:storm_a": "assets/kit/previews/St_Observatory_B__storm_a.png",
+    "preview:storm_ab": "assets/kit/previews/St_Observatory_B__storm_ab.png",
+    "preview:storm_b": "assets/kit/previews/St_Observatory_B__storm_b.png",
+    "preview:storm_bb": "assets/kit/previews/St_Observatory_B__storm_bb.png",
+    "preview:storm_c": "assets/kit/previews/St_Observatory_B__storm_c.png",
+    "preview:storm_cb": "assets/kit/previews/St_Observatory_B__storm_cb.png",
+    "preview:storm_d": "assets/kit/previews/St_Observatory_B__storm_d.png",
+    "preview:storm_db": "assets/kit/previews/St_Observatory_B__storm_db.png",
+    "preview:storm_e": "assets/kit/previews/St_Observatory_B__storm_e.png",
+    "preview:storm_eb": "assets/kit/previews/St_Observatory_B__storm_eb.png"
+  },
+  "timings": {
+    "build": 4.178,
+    "mesh": 0.201,
+    "bake": 5.452,
+    "render": 19.194
+  }
+}

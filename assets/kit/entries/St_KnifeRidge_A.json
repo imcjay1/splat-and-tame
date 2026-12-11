@@ -7,9 +7,7 @@
   "category": "cliff",
   "example": false,
   "tier": "S",
-  "texture": "shared",
-  "textureReason": "default",
-  "sharedTris": 3320,
+  "texture": "unique",
   "tags": [
     "cliff",
     "storm",
@@ -53,7 +51,7 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 3320,
+  "tris": 1820,
   "budget": 3500,
   "overBudget": false,
   "voxelCount": 12188,
@@ -66,8 +64,8 @@
     "stone.light"
   ],
   "atlas": {
-    "width": 1024,
-    "height": 1024,
+    "width": 512,
+    "height": 512,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -75,7 +73,7 @@
       "name": "St_KnifeRidge_A",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 3310,
+      "tris": 1810,
       "transparency": 0.0,
       "role": null,
       "size": [
@@ -183,21 +181,50 @@
       ]
     }
   ],
-  "collisionMode": "kit",
-  "collisionLimit": 12,
-  "geometryHash": "6ef1a1f16f6497a6",
-  "glbHash": "29df17dc81c763dd",
-  "textureHash": {},
+  "geometryHash": "778fdba806aa9724",
+  "glbHash": "fb2a3866dd79cc37",
+  "textureHash": {
+    "storm_a": "035dec264d1a4013",
+    "storm_ab": "023008ae42ddc79e",
+    "storm_b": "dd1803663cd71ac2",
+    "storm_bb": "3b417423f6b06bac",
+    "storm_c": "2d5c3b9e5edcbeb3",
+    "storm_cb": "6d53b7e77713054b",
+    "storm_d": "7e6a582ef6bb3703",
+    "storm_db": "f6471b0fb0790cd8",
+    "storm_e": "59ab352c8e4731c2",
+    "storm_eb": "f95f7f6098016781"
+  },
   "spec": {},
   "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/St_KnifeRidge_A.glb"
+    "glb": "assets/kit/meshes/St_KnifeRidge_A.glb",
+    "texture:storm_a": "assets/kit/textures/St_KnifeRidge_A__storm_a.png",
+    "texture:storm_ab": "assets/kit/textures/St_KnifeRidge_A__storm_ab.png",
+    "texture:storm_b": "assets/kit/textures/St_KnifeRidge_A__storm_b.png",
+    "texture:storm_bb": "assets/kit/textures/St_KnifeRidge_A__storm_bb.png",
+    "texture:storm_c": "assets/kit/textures/St_KnifeRidge_A__storm_c.png",
+    "texture:storm_cb": "assets/kit/textures/St_KnifeRidge_A__storm_cb.png",
+    "texture:storm_d": "assets/kit/textures/St_KnifeRidge_A__storm_d.png",
+    "texture:storm_db": "assets/kit/textures/St_KnifeRidge_A__storm_db.png",
+    "texture:storm_e": "assets/kit/textures/St_KnifeRidge_A__storm_e.png",
+    "texture:storm_eb": "assets/kit/textures/St_KnifeRidge_A__storm_eb.png",
+    "preview:storm_a": "assets/kit/previews/St_KnifeRidge_A__storm_a.png",
+    "preview:storm_ab": "assets/kit/previews/St_KnifeRidge_A__storm_ab.png",
+    "preview:storm_b": "assets/kit/previews/St_KnifeRidge_A__storm_b.png",
+    "preview:storm_bb": "assets/kit/previews/St_KnifeRidge_A__storm_bb.png",
+    "preview:storm_c": "assets/kit/previews/St_KnifeRidge_A__storm_c.png",
+    "preview:storm_cb": "assets/kit/previews/St_KnifeRidge_A__storm_cb.png",
+    "preview:storm_d": "assets/kit/previews/St_KnifeRidge_A__storm_d.png",
+    "preview:storm_db": "assets/kit/previews/St_KnifeRidge_A__storm_db.png",
+    "preview:storm_e": "assets/kit/previews/St_KnifeRidge_A__storm_e.png",
+    "preview:storm_eb": "assets/kit/previews/St_KnifeRidge_A__storm_eb.png"
   },
   "timings": {
-    "build": 0.011,
+    "build": 0.003,
     "mesh": 0.037,
-    "bake": 0.0,
-    "render": 0.0
+    "bake": 1.871,
+    "render": 8.198
   },
   "roblox": {
     "model": null,

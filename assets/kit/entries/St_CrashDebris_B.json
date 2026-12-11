@@ -1,0 +1,198 @@
+{
+  "name": "St_CrashDebris_B",
+  "kitId": "St_CrashDebris_B",
+  "def": "tools/voxel/defs/storm/St_CrashDebris.py",
+  "variant": "B",
+  "group": "storm",
+  "category": "prop",
+  "example": false,
+  "tier": "S",
+  "texture": "unique",
+  "tags": [
+    "prop",
+    "storm",
+    "solid",
+    "landmark"
+  ],
+  "solid": true,
+  "island": "storm",
+  "palettes": [
+    "storm_a",
+    "storm_ab",
+    "storm_b",
+    "storm_bb",
+    "storm_c",
+    "storm_cb",
+    "storm_d",
+    "storm_db",
+    "storm_e",
+    "storm_eb"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    64,
+    26,
+    48
+  ],
+  "span": 64,
+  "footprintStuds": [
+    32.0,
+    13.0,
+    24.0
+  ],
+  "meshSizeStuds": [
+    30.0,
+    11.0,
+    22.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -5.5,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 918,
+  "budget": 3500,
+  "overBudget": false,
+  "voxelCount": 11487,
+  "roles": [
+    "accent",
+    "accent.shade",
+    "glow",
+    "metal",
+    "metal.light",
+    "rock",
+    "scorch",
+    "wood",
+    "wood.light",
+    "wood.shade"
+  ],
+  "atlas": {
+    "width": 512,
+    "height": 512,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "St_CrashDebris_B",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 908,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        30.0,
+        11.0,
+        22.0
+      ],
+      "centre": [
+        0.0,
+        5.5,
+        0.0
+      ],
+      "colour": null
+    },
+    {
+      "name": "St_CrashDebris_B_Glow",
+      "material": "Neon",
+      "textured": false,
+      "tris": 10,
+      "transparency": 0.0,
+      "role": "glow",
+      "size": [
+        1.5,
+        1.0,
+        1.5
+      ],
+      "centre": [
+        -0.25,
+        2.5,
+        6.75
+      ],
+      "colour": {
+        "storm_a": "#3FE0D0",
+        "storm_ab": "#3FE0D0",
+        "storm_b": "#3FE0D0",
+        "storm_bb": "#3FE0D0",
+        "storm_c": "#3FE0D0",
+        "storm_cb": "#3FE0D0",
+        "storm_d": "#3FE0D0",
+        "storm_db": "#3FE0D0",
+        "storm_e": "#3FE0D0",
+        "storm_eb": "#3FE0D0"
+      }
+    }
+  ],
+  "collision": [
+    {
+      "c": [
+        0.0,
+        2.0,
+        0.0
+      ],
+      "s": [
+        24.0,
+        4.0,
+        16.0
+      ]
+    },
+    {
+      "c": [
+        2.0,
+        6.0,
+        -6.0
+      ],
+      "s": [
+        4.0,
+        4.0,
+        4.0
+      ]
+    }
+  ],
+  "geometryHash": "567fc3a53a26baf9",
+  "glbHash": "69c04805700ecee7",
+  "textureHash": {
+    "storm_a": "0e201a9154e2472a",
+    "storm_ab": "0e201a9154e2472a",
+    "storm_b": "288778102d064d01",
+    "storm_bb": "288778102d064d01",
+    "storm_c": "c4a213c2ac4ab576",
+    "storm_cb": "c4a213c2ac4ab576",
+    "storm_d": "78493c69c1b59b5d",
+    "storm_db": "78493c69c1b59b5d",
+    "storm_e": "9899d27c86ac2d98",
+    "storm_eb": "9899d27c86ac2d98"
+  },
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/St_CrashDebris_B.glb",
+    "texture:storm_a": "assets/kit/textures/St_CrashDebris_B__storm_a.png",
+    "texture:storm_ab": "assets/kit/textures/St_CrashDebris_B__storm_ab.png",
+    "texture:storm_b": "assets/kit/textures/St_CrashDebris_B__storm_b.png",
+    "texture:storm_bb": "assets/kit/textures/St_CrashDebris_B__storm_bb.png",
+    "texture:storm_c": "assets/kit/textures/St_CrashDebris_B__storm_c.png",
+    "texture:storm_cb": "assets/kit/textures/St_CrashDebris_B__storm_cb.png",
+    "texture:storm_d": "assets/kit/textures/St_CrashDebris_B__storm_d.png",
+    "texture:storm_db": "assets/kit/textures/St_CrashDebris_B__storm_db.png",
+    "texture:storm_e": "assets/kit/textures/St_CrashDebris_B__storm_e.png",
+    "texture:storm_eb": "assets/kit/textures/St_CrashDebris_B__storm_eb.png",
+    "preview:storm_a": "assets/kit/previews/St_CrashDebris_B__storm_a.png",
+    "preview:storm_ab": "assets/kit/previews/St_CrashDebris_B__storm_ab.png",
+    "preview:storm_b": "assets/kit/previews/St_CrashDebris_B__storm_b.png",
+    "preview:storm_bb": "assets/kit/previews/St_CrashDebris_B__storm_bb.png",
+    "preview:storm_c": "assets/kit/previews/St_CrashDebris_B__storm_c.png",
+    "preview:storm_cb": "assets/kit/previews/St_CrashDebris_B__storm_cb.png",
+    "preview:storm_d": "assets/kit/previews/St_CrashDebris_B__storm_d.png",
+    "preview:storm_db": "assets/kit/previews/St_CrashDebris_B__storm_db.png",
+    "preview:storm_e": "assets/kit/previews/St_CrashDebris_B__storm_e.png",
+    "preview:storm_eb": "assets/kit/previews/St_CrashDebris_B__storm_eb.png"
+  },
+  "timings": {
+    "build": 0.016,
+    "mesh": 0.025,
+    "bake": 0.725,
+    "render": 4.504
+  }
+}

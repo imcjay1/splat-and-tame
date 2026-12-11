@@ -1,0 +1,252 @@
+{
+  "name": "St_TurbineFarm_B",
+  "kitId": "St_TurbineFarm_B",
+  "def": "tools/voxel/defs/storm/St_TurbineFarm.py",
+  "variant": "B",
+  "group": "storm",
+  "category": "building",
+  "example": false,
+  "tier": "S",
+  "texture": "unique",
+  "tags": [
+    "building",
+    "storm",
+    "solid",
+    "landmark"
+  ],
+  "solid": true,
+  "island": "storm",
+  "palettes": [
+    "storm_a",
+    "storm_ab",
+    "storm_b",
+    "storm_bb",
+    "storm_c",
+    "storm_cb",
+    "storm_d",
+    "storm_db",
+    "storm_e",
+    "storm_eb"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    112,
+    108,
+    72
+  ],
+  "span": 112,
+  "footprintStuds": [
+    56.0,
+    54.0,
+    36.0
+  ],
+  "meshSizeStuds": [
+    56.0,
+    47.5,
+    36.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -23.75,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 6062,
+  "budget": 8500,
+  "overBudget": false,
+  "voxelCount": 60423,
+  "roles": [
+    "glow",
+    "gold",
+    "grass",
+    "grass.light",
+    "grass.shade",
+    "leaf_alt",
+    "metal",
+    "rock",
+    "rock.shade",
+    "roof",
+    "roof.light",
+    "roof.shade",
+    "snow",
+    "stone",
+    "trim",
+    "window"
+  ],
+  "atlas": {
+    "width": 1024,
+    "height": 1024,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "St_TurbineFarm_B",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 6052,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        56.0,
+        47.5,
+        36.0
+      ],
+      "centre": [
+        0.0,
+        23.75,
+        0.0
+      ],
+      "colour": null
+    },
+    {
+      "name": "St_TurbineFarm_B_Glow",
+      "material": "Neon",
+      "textured": false,
+      "tris": 10,
+      "transparency": 0.0,
+      "role": "glow",
+      "size": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "centre": [
+        3.0,
+        14.5,
+        -7.5
+      ],
+      "colour": {
+        "storm_a": "#3FE0D0",
+        "storm_ab": "#3FE0D0",
+        "storm_b": "#3FE0D0",
+        "storm_bb": "#3FE0D0",
+        "storm_c": "#3FE0D0",
+        "storm_cb": "#3FE0D0",
+        "storm_d": "#3FE0D0",
+        "storm_db": "#3FE0D0",
+        "storm_e": "#3FE0D0",
+        "storm_eb": "#3FE0D0"
+      }
+    }
+  ],
+  "collision": [
+    {
+      "c": [
+        -12.0,
+        4.0,
+        2.0
+      ],
+      "s": [
+        16.0,
+        8.0,
+        8.0
+      ]
+    },
+    {
+      "c": [
+        8.0,
+        4.0,
+        -6.0
+      ],
+      "s": [
+        24.0,
+        8.0,
+        8.0
+      ]
+    },
+    {
+      "c": [
+        12.0,
+        4.0,
+        2.0
+      ],
+      "s": [
+        16.0,
+        8.0,
+        8.0
+      ]
+    },
+    {
+      "c": [
+        20.0,
+        4.0,
+        10.0
+      ],
+      "s": [
+        16.0,
+        8.0,
+        8.0
+      ]
+    },
+    {
+      "c": [
+        24.0,
+        12.0,
+        10.0
+      ],
+      "s": [
+        8.0,
+        8.0,
+        8.0
+      ]
+    },
+    {
+      "c": [
+        -16.0,
+        28.0,
+        2.0
+      ],
+      "s": [
+        8.0,
+        8.0,
+        8.0
+      ]
+    }
+  ],
+  "geometryHash": "cc9c35cdfc44670e",
+  "glbHash": "672525b6542651d4",
+  "textureHash": {
+    "storm_a": "c89ae76525d59b9c",
+    "storm_ab": "7788f5cb17a433f1",
+    "storm_b": "40acd00a5e6ad161",
+    "storm_bb": "15b94fddbf938cf0",
+    "storm_c": "4a059a124e9ded5e",
+    "storm_cb": "02576f21233cc194",
+    "storm_d": "0d35a5b10fbfd70a",
+    "storm_db": "d6876b6be62eac5e",
+    "storm_e": "93712de6f4bdbdf2",
+    "storm_eb": "e7458ad5c2c10771"
+  },
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/St_TurbineFarm_B.glb",
+    "texture:storm_a": "assets/kit/textures/St_TurbineFarm_B__storm_a.png",
+    "texture:storm_ab": "assets/kit/textures/St_TurbineFarm_B__storm_ab.png",
+    "texture:storm_b": "assets/kit/textures/St_TurbineFarm_B__storm_b.png",
+    "texture:storm_bb": "assets/kit/textures/St_TurbineFarm_B__storm_bb.png",
+    "texture:storm_c": "assets/kit/textures/St_TurbineFarm_B__storm_c.png",
+    "texture:storm_cb": "assets/kit/textures/St_TurbineFarm_B__storm_cb.png",
+    "texture:storm_d": "assets/kit/textures/St_TurbineFarm_B__storm_d.png",
+    "texture:storm_db": "assets/kit/textures/St_TurbineFarm_B__storm_db.png",
+    "texture:storm_e": "assets/kit/textures/St_TurbineFarm_B__storm_e.png",
+    "texture:storm_eb": "assets/kit/textures/St_TurbineFarm_B__storm_eb.png",
+    "preview:storm_a": "assets/kit/previews/St_TurbineFarm_B__storm_a.png",
+    "preview:storm_ab": "assets/kit/previews/St_TurbineFarm_B__storm_ab.png",
+    "preview:storm_b": "assets/kit/previews/St_TurbineFarm_B__storm_b.png",
+    "preview:storm_bb": "assets/kit/previews/St_TurbineFarm_B__storm_bb.png",
+    "preview:storm_c": "assets/kit/previews/St_TurbineFarm_B__storm_c.png",
+    "preview:storm_cb": "assets/kit/previews/St_TurbineFarm_B__storm_cb.png",
+    "preview:storm_d": "assets/kit/previews/St_TurbineFarm_B__storm_d.png",
+    "preview:storm_db": "assets/kit/previews/St_TurbineFarm_B__storm_db.png",
+    "preview:storm_e": "assets/kit/previews/St_TurbineFarm_B__storm_e.png",
+    "preview:storm_eb": "assets/kit/previews/St_TurbineFarm_B__storm_eb.png"
+  },
+  "timings": {
+    "build": 50.655,
+    "mesh": 0.859,
+    "bake": 18.717,
+    "render": 33.907
+  }
+}

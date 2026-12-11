@@ -7,9 +7,7 @@
   "category": "cliff",
   "example": false,
   "tier": "S",
-  "texture": "shared",
-  "textureReason": "default",
-  "sharedTris": 1042,
+  "texture": "unique",
   "tags": [
     "cliff",
     "crystal",
@@ -53,7 +51,7 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 1042,
+  "tris": 236,
   "budget": 2500,
   "overBudget": false,
   "voxelCount": 7315,
@@ -74,8 +72,8 @@
     "wood"
   ],
   "atlas": {
-    "width": 1024,
-    "height": 1024,
+    "width": 512,
+    "height": 256,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -83,7 +81,7 @@
       "name": "X_GeodeCliff_B",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 1042,
+      "tris": 236,
       "transparency": 0.0,
       "role": null,
       "size": [
@@ -197,21 +195,50 @@
       ]
     }
   ],
-  "collisionMode": "kit",
-  "collisionLimit": 12,
-  "geometryHash": "72dddb1f90f0b428",
-  "glbHash": "200f7ac58b97efab",
-  "textureHash": {},
+  "geometryHash": "48684ffef1c54c74",
+  "glbHash": "be1edfe9a7f3daeb",
+  "textureHash": {
+    "crystal_a": "ba4d7d3589c3fdea",
+    "crystal_ab": "eb3a75dd6ab47d55",
+    "crystal_b": "3925615cf5bfabab",
+    "crystal_bb": "e708a7e12f1a4845",
+    "crystal_c": "260f5f6d2e33806c",
+    "crystal_cb": "2d0fb50d8247811b",
+    "crystal_d": "00f8c06d71840d3e",
+    "crystal_db": "1e45d74d4ec91cd4",
+    "crystal_e": "18f87ec6208f96b6",
+    "crystal_eb": "7bfe20db46b388d2"
+  },
   "spec": {},
   "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/X_GeodeCliff_B.glb"
+    "glb": "assets/kit/meshes/X_GeodeCliff_B.glb",
+    "texture:crystal_a": "assets/kit/textures/X_GeodeCliff_B__crystal_a.png",
+    "texture:crystal_ab": "assets/kit/textures/X_GeodeCliff_B__crystal_ab.png",
+    "texture:crystal_b": "assets/kit/textures/X_GeodeCliff_B__crystal_b.png",
+    "texture:crystal_bb": "assets/kit/textures/X_GeodeCliff_B__crystal_bb.png",
+    "texture:crystal_c": "assets/kit/textures/X_GeodeCliff_B__crystal_c.png",
+    "texture:crystal_cb": "assets/kit/textures/X_GeodeCliff_B__crystal_cb.png",
+    "texture:crystal_d": "assets/kit/textures/X_GeodeCliff_B__crystal_d.png",
+    "texture:crystal_db": "assets/kit/textures/X_GeodeCliff_B__crystal_db.png",
+    "texture:crystal_e": "assets/kit/textures/X_GeodeCliff_B__crystal_e.png",
+    "texture:crystal_eb": "assets/kit/textures/X_GeodeCliff_B__crystal_eb.png",
+    "preview:crystal_a": "assets/kit/previews/X_GeodeCliff_B__crystal_a.png",
+    "preview:crystal_ab": "assets/kit/previews/X_GeodeCliff_B__crystal_ab.png",
+    "preview:crystal_b": "assets/kit/previews/X_GeodeCliff_B__crystal_b.png",
+    "preview:crystal_bb": "assets/kit/previews/X_GeodeCliff_B__crystal_bb.png",
+    "preview:crystal_c": "assets/kit/previews/X_GeodeCliff_B__crystal_c.png",
+    "preview:crystal_cb": "assets/kit/previews/X_GeodeCliff_B__crystal_cb.png",
+    "preview:crystal_d": "assets/kit/previews/X_GeodeCliff_B__crystal_d.png",
+    "preview:crystal_db": "assets/kit/previews/X_GeodeCliff_B__crystal_db.png",
+    "preview:crystal_e": "assets/kit/previews/X_GeodeCliff_B__crystal_e.png",
+    "preview:crystal_eb": "assets/kit/previews/X_GeodeCliff_B__crystal_eb.png"
   },
   "timings": {
     "build": 0.001,
-    "mesh": 0.011,
-    "bake": 0.0,
-    "render": 0.0
+    "mesh": 0.009,
+    "bake": 0.285,
+    "render": 5.05
   },
   "roblox": {
     "model": null,

@@ -7,9 +7,7 @@
   "category": "building",
   "example": false,
   "tier": "S",
-  "texture": "shared",
-  "textureReason": "default",
-  "sharedTris": 1590,
+  "texture": "unique",
   "tags": [
     "building",
     "decor",
@@ -54,7 +52,7 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 1590,
+  "tris": 744,
   "budget": 4000,
   "overBudget": false,
   "voxelCount": 5289,
@@ -84,8 +82,8 @@
     "wood.shade"
   ],
   "atlas": {
-    "width": 1024,
-    "height": 1024,
+    "width": 512,
+    "height": 512,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -93,7 +91,7 @@
       "name": "X_QuarryCrane_A",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 1580,
+      "tris": 734,
       "transparency": 0.0,
       "role": null,
       "size": [
@@ -213,21 +211,50 @@
       ]
     }
   ],
-  "collisionMode": "kit",
-  "collisionLimit": 12,
-  "geometryHash": "0fc24c190a086d55",
-  "glbHash": "c7f4ae097a8ac5ee",
-  "textureHash": {},
+  "geometryHash": "0ad6f7ea435c58c2",
+  "glbHash": "92dfc044b1742293",
+  "textureHash": {
+    "crystal_a": "6f2d831af88b512a",
+    "crystal_ab": "078b7032abaa7958",
+    "crystal_b": "3c35341bfe8b9bd2",
+    "crystal_bb": "b7e517e073414216",
+    "crystal_c": "2b224cb12249b8bd",
+    "crystal_cb": "8d74a7d04fcf73cc",
+    "crystal_d": "f6e5c642b34e9d4f",
+    "crystal_db": "55d8378ada1c3a39",
+    "crystal_e": "0e2801bbe460c40b",
+    "crystal_eb": "5bf0fa1a70b7597f"
+  },
   "spec": {},
   "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/X_QuarryCrane_A.glb"
+    "glb": "assets/kit/meshes/X_QuarryCrane_A.glb",
+    "texture:crystal_a": "assets/kit/textures/X_QuarryCrane_A__crystal_a.png",
+    "texture:crystal_ab": "assets/kit/textures/X_QuarryCrane_A__crystal_ab.png",
+    "texture:crystal_b": "assets/kit/textures/X_QuarryCrane_A__crystal_b.png",
+    "texture:crystal_bb": "assets/kit/textures/X_QuarryCrane_A__crystal_bb.png",
+    "texture:crystal_c": "assets/kit/textures/X_QuarryCrane_A__crystal_c.png",
+    "texture:crystal_cb": "assets/kit/textures/X_QuarryCrane_A__crystal_cb.png",
+    "texture:crystal_d": "assets/kit/textures/X_QuarryCrane_A__crystal_d.png",
+    "texture:crystal_db": "assets/kit/textures/X_QuarryCrane_A__crystal_db.png",
+    "texture:crystal_e": "assets/kit/textures/X_QuarryCrane_A__crystal_e.png",
+    "texture:crystal_eb": "assets/kit/textures/X_QuarryCrane_A__crystal_eb.png",
+    "preview:crystal_a": "assets/kit/previews/X_QuarryCrane_A__crystal_a.png",
+    "preview:crystal_ab": "assets/kit/previews/X_QuarryCrane_A__crystal_ab.png",
+    "preview:crystal_b": "assets/kit/previews/X_QuarryCrane_A__crystal_b.png",
+    "preview:crystal_bb": "assets/kit/previews/X_QuarryCrane_A__crystal_bb.png",
+    "preview:crystal_c": "assets/kit/previews/X_QuarryCrane_A__crystal_c.png",
+    "preview:crystal_cb": "assets/kit/previews/X_QuarryCrane_A__crystal_cb.png",
+    "preview:crystal_d": "assets/kit/previews/X_QuarryCrane_A__crystal_d.png",
+    "preview:crystal_db": "assets/kit/previews/X_QuarryCrane_A__crystal_db.png",
+    "preview:crystal_e": "assets/kit/previews/X_QuarryCrane_A__crystal_e.png",
+    "preview:crystal_eb": "assets/kit/previews/X_QuarryCrane_A__crystal_eb.png"
   },
   "timings": {
-    "build": 0.036,
-    "mesh": 0.034,
-    "bake": 0.0,
-    "render": 0.0
+    "build": 0.017,
+    "mesh": 0.024,
+    "bake": 0.778,
+    "render": 4.373
   },
   "roblox": {
     "model": null,

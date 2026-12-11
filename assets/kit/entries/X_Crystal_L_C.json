@@ -8,8 +8,6 @@
   "example": false,
   "tier": "S",
   "texture": "unique",
-  "textureReason": "over budget with the area atlas",
-  "sharedTris": 4148,
   "tags": [
     "crystal",
     "decor",
@@ -153,8 +151,6 @@
       ]
     }
   ],
-  "collisionMode": "kit",
-  "collisionLimit": 12,
   "geometryHash": "69b84921248369f1",
   "glbHash": "f87826b7bc92d56c",
   "textureHash": {
@@ -182,13 +178,23 @@
     "texture:crystal_d": "assets/kit/textures/X_Crystal_L_C__crystal_d.png",
     "texture:crystal_db": "assets/kit/textures/X_Crystal_L_C__crystal_db.png",
     "texture:crystal_e": "assets/kit/textures/X_Crystal_L_C__crystal_e.png",
-    "texture:crystal_eb": "assets/kit/textures/X_Crystal_L_C__crystal_eb.png"
+    "texture:crystal_eb": "assets/kit/textures/X_Crystal_L_C__crystal_eb.png",
+    "preview:crystal_a": "assets/kit/previews/X_Crystal_L_C__crystal_a.png",
+    "preview:crystal_ab": "assets/kit/previews/X_Crystal_L_C__crystal_ab.png",
+    "preview:crystal_b": "assets/kit/previews/X_Crystal_L_C__crystal_b.png",
+    "preview:crystal_bb": "assets/kit/previews/X_Crystal_L_C__crystal_bb.png",
+    "preview:crystal_c": "assets/kit/previews/X_Crystal_L_C__crystal_c.png",
+    "preview:crystal_cb": "assets/kit/previews/X_Crystal_L_C__crystal_cb.png",
+    "preview:crystal_d": "assets/kit/previews/X_Crystal_L_C__crystal_d.png",
+    "preview:crystal_db": "assets/kit/previews/X_Crystal_L_C__crystal_db.png",
+    "preview:crystal_e": "assets/kit/previews/X_Crystal_L_C__crystal_e.png",
+    "preview:crystal_eb": "assets/kit/previews/X_Crystal_L_C__crystal_eb.png"
   },
   "timings": {
-    "build": 0.032,
-    "mesh": 0.108,
-    "bake": 1.817,
-    "render": 0.0
+    "build": 0.065,
+    "mesh": 0.106,
+    "bake": 4.044,
+    "render": 10.267
   },
   "roblox": {
     "model": null,

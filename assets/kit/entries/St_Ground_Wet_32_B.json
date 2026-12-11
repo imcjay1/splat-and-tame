@@ -1,0 +1,186 @@
+{
+  "name": "St_Ground_Wet_32_B",
+  "kitId": "St_Ground_Wet_32_B",
+  "def": "tools/voxel/defs/storm/St_Ground_Wet_32.py",
+  "variant": "B",
+  "group": "storm",
+  "category": "tile",
+  "example": false,
+  "tier": "S",
+  "texture": "unique",
+  "tags": [
+    "terrain",
+    "ground",
+    "walkable",
+    "tileable"
+  ],
+  "solid": false,
+  "island": "storm",
+  "palettes": [
+    "storm_a",
+    "storm_ab",
+    "storm_b",
+    "storm_bb",
+    "storm_c",
+    "storm_cb",
+    "storm_d",
+    "storm_db",
+    "storm_e",
+    "storm_eb"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    64,
+    9,
+    64
+  ],
+  "span": 64,
+  "footprintStuds": [
+    32.0,
+    4.5,
+    32.0
+  ],
+  "meshSizeStuds": [
+    32.0,
+    4.5,
+    32.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -2.25,
+    -0.0
+  ],
+  "groundY": 4.0,
+  "closedSides": [
+    "+x",
+    "-x",
+    "+z",
+    "-z"
+  ],
+  "tris": 232,
+  "budget": 1200,
+  "overBudget": false,
+  "voxelCount": 32776,
+  "roles": [
+    "grass.shade",
+    "rock.light",
+    "soil",
+    "stone.shade",
+    "water"
+  ],
+  "atlas": {
+    "width": 512,
+    "height": 512,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "St_Ground_Wet_32_B",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 208,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        32.0,
+        4.5,
+        32.0
+      ],
+      "centre": [
+        0.0,
+        2.25,
+        0.0
+      ],
+      "colour": null
+    },
+    {
+      "name": "St_Ground_Wet_32_B_Water",
+      "material": "Glass",
+      "textured": false,
+      "tris": 24,
+      "transparency": 0.35,
+      "role": "water",
+      "size": [
+        25.5,
+        0.0,
+        24.0
+      ],
+      "centre": [
+        -1.25,
+        4.0,
+        2.0
+      ],
+      "colour": {
+        "storm_a": "#3A9AB8",
+        "storm_ab": "#3A9AB8",
+        "storm_b": "#3A9AB8",
+        "storm_bb": "#3A9AB8",
+        "storm_c": "#3A9AB8",
+        "storm_cb": "#3A9AB8",
+        "storm_d": "#3A9AB8",
+        "storm_db": "#3A9AB8",
+        "storm_e": "#3A9AB8",
+        "storm_eb": "#3A9AB8"
+      }
+    }
+  ],
+  "collision": [
+    {
+      "c": [
+        0.0,
+        2.0,
+        0.0
+      ],
+      "s": [
+        32.0,
+        4.0,
+        32.0
+      ]
+    }
+  ],
+  "geometryHash": "8987dd33319b8465",
+  "glbHash": "7cb2a045da89d429",
+  "textureHash": {
+    "storm_a": "d4b3b928a7a09d01",
+    "storm_ab": "f6d86cc5052052a8",
+    "storm_b": "a8e00430bf784fcf",
+    "storm_bb": "139c46be6f94bb5a",
+    "storm_c": "719541fb53b8f2b2",
+    "storm_cb": "56b3e3d9b361811d",
+    "storm_d": "78651a1fdf0a14af",
+    "storm_db": "f889273c933b7c55",
+    "storm_e": "a73869c1fa01cc48",
+    "storm_eb": "505ad9bcacf8b1aa"
+  },
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/St_Ground_Wet_32_B.glb",
+    "texture:storm_a": "assets/kit/textures/St_Ground_Wet_32_B__storm_a.png",
+    "texture:storm_ab": "assets/kit/textures/St_Ground_Wet_32_B__storm_ab.png",
+    "texture:storm_b": "assets/kit/textures/St_Ground_Wet_32_B__storm_b.png",
+    "texture:storm_bb": "assets/kit/textures/St_Ground_Wet_32_B__storm_bb.png",
+    "texture:storm_c": "assets/kit/textures/St_Ground_Wet_32_B__storm_c.png",
+    "texture:storm_cb": "assets/kit/textures/St_Ground_Wet_32_B__storm_cb.png",
+    "texture:storm_d": "assets/kit/textures/St_Ground_Wet_32_B__storm_d.png",
+    "texture:storm_db": "assets/kit/textures/St_Ground_Wet_32_B__storm_db.png",
+    "texture:storm_e": "assets/kit/textures/St_Ground_Wet_32_B__storm_e.png",
+    "texture:storm_eb": "assets/kit/textures/St_Ground_Wet_32_B__storm_eb.png",
+    "preview:storm_a": "assets/kit/previews/St_Ground_Wet_32_B__storm_a.png",
+    "preview:storm_ab": "assets/kit/previews/St_Ground_Wet_32_B__storm_ab.png",
+    "preview:storm_b": "assets/kit/previews/St_Ground_Wet_32_B__storm_b.png",
+    "preview:storm_bb": "assets/kit/previews/St_Ground_Wet_32_B__storm_bb.png",
+    "preview:storm_c": "assets/kit/previews/St_Ground_Wet_32_B__storm_c.png",
+    "preview:storm_cb": "assets/kit/previews/St_Ground_Wet_32_B__storm_cb.png",
+    "preview:storm_d": "assets/kit/previews/St_Ground_Wet_32_B__storm_d.png",
+    "preview:storm_db": "assets/kit/previews/St_Ground_Wet_32_B__storm_db.png",
+    "preview:storm_e": "assets/kit/previews/St_Ground_Wet_32_B__storm_e.png",
+    "preview:storm_eb": "assets/kit/previews/St_Ground_Wet_32_B__storm_eb.png"
+  },
+  "timings": {
+    "build": 0.017,
+    "mesh": 0.025,
+    "bake": 0.737,
+    "render": 6.917
+  }
+}

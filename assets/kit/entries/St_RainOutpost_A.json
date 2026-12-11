@@ -7,9 +7,7 @@
   "category": "building",
   "example": false,
   "tier": "S",
-  "texture": "shared",
-  "textureReason": "default",
-  "sharedTris": 2862,
+  "texture": "unique",
   "tags": [
     "building",
     "storm",
@@ -53,7 +51,7 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 2862,
+  "tris": 934,
   "budget": 4500,
   "overBudget": false,
   "voxelCount": 15459,
@@ -75,7 +73,7 @@
   ],
   "atlas": {
     "width": 1024,
-    "height": 1024,
+    "height": 512,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -83,7 +81,7 @@
       "name": "St_RainOutpost_A",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 2834,
+      "tris": 908,
       "transparency": 0.0,
       "role": null,
       "size": [
@@ -101,8 +99,8 @@
     {
       "name": "St_RainOutpost_A_Water",
       "material": "Glass",
-      "textured": true,
-      "tris": 28,
+      "textured": false,
+      "tris": 26,
       "transparency": 0.35,
       "role": "water",
       "size": [
@@ -115,7 +113,18 @@
         18.25,
         -1.0
       ],
-      "colour": null
+      "colour": {
+        "storm_a": "#3A9AB8",
+        "storm_ab": "#3A9AB8",
+        "storm_b": "#3A9AB8",
+        "storm_bb": "#3A9AB8",
+        "storm_c": "#3A9AB8",
+        "storm_cb": "#3A9AB8",
+        "storm_d": "#3A9AB8",
+        "storm_db": "#3A9AB8",
+        "storm_e": "#3A9AB8",
+        "storm_eb": "#3A9AB8"
+      }
     }
   ],
   "collision": [
@@ -192,21 +201,50 @@
       ]
     }
   ],
-  "collisionMode": "kit",
-  "collisionLimit": 12,
-  "geometryHash": "c09c4aaa0b162d0c",
-  "glbHash": "076c5728558069f3",
-  "textureHash": {},
+  "geometryHash": "08cf8b9ca1b48d11",
+  "glbHash": "3781b1f79a89e281",
+  "textureHash": {
+    "storm_a": "b3e99ca4e37421c7",
+    "storm_ab": "b3e99ca4e37421c7",
+    "storm_b": "b57a80c679ca0f64",
+    "storm_bb": "b57a80c679ca0f64",
+    "storm_c": "f887440754bdf9ef",
+    "storm_cb": "f887440754bdf9ef",
+    "storm_d": "d63af0b05dd2ef5f",
+    "storm_db": "d63af0b05dd2ef5f",
+    "storm_e": "5874fbd05d41240b",
+    "storm_eb": "5874fbd05d41240b"
+  },
   "spec": {},
   "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/St_RainOutpost_A.glb"
+    "glb": "assets/kit/meshes/St_RainOutpost_A.glb",
+    "texture:storm_a": "assets/kit/textures/St_RainOutpost_A__storm_a.png",
+    "texture:storm_ab": "assets/kit/textures/St_RainOutpost_A__storm_ab.png",
+    "texture:storm_b": "assets/kit/textures/St_RainOutpost_A__storm_b.png",
+    "texture:storm_bb": "assets/kit/textures/St_RainOutpost_A__storm_bb.png",
+    "texture:storm_c": "assets/kit/textures/St_RainOutpost_A__storm_c.png",
+    "texture:storm_cb": "assets/kit/textures/St_RainOutpost_A__storm_cb.png",
+    "texture:storm_d": "assets/kit/textures/St_RainOutpost_A__storm_d.png",
+    "texture:storm_db": "assets/kit/textures/St_RainOutpost_A__storm_db.png",
+    "texture:storm_e": "assets/kit/textures/St_RainOutpost_A__storm_e.png",
+    "texture:storm_eb": "assets/kit/textures/St_RainOutpost_A__storm_eb.png",
+    "preview:storm_a": "assets/kit/previews/St_RainOutpost_A__storm_a.png",
+    "preview:storm_ab": "assets/kit/previews/St_RainOutpost_A__storm_ab.png",
+    "preview:storm_b": "assets/kit/previews/St_RainOutpost_A__storm_b.png",
+    "preview:storm_bb": "assets/kit/previews/St_RainOutpost_A__storm_bb.png",
+    "preview:storm_c": "assets/kit/previews/St_RainOutpost_A__storm_c.png",
+    "preview:storm_cb": "assets/kit/previews/St_RainOutpost_A__storm_cb.png",
+    "preview:storm_d": "assets/kit/previews/St_RainOutpost_A__storm_d.png",
+    "preview:storm_db": "assets/kit/previews/St_RainOutpost_A__storm_db.png",
+    "preview:storm_e": "assets/kit/previews/St_RainOutpost_A__storm_e.png",
+    "preview:storm_eb": "assets/kit/previews/St_RainOutpost_A__storm_eb.png"
   },
   "timings": {
-    "build": 0.058,
-    "mesh": 0.046,
-    "bake": 0.0,
-    "render": 0.0
+    "build": 0.127,
+    "mesh": 0.061,
+    "bake": 2.782,
+    "render": 20.101
   },
   "roblox": {
     "model": null,

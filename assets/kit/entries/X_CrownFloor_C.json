@@ -1,0 +1,159 @@
+{
+  "name": "X_CrownFloor_C",
+  "kitId": "X_CrownFloor_C",
+  "def": "tools/voxel/defs/crystal/X_CrownFloor.py",
+  "variant": "C",
+  "group": "crystal",
+  "category": "tile",
+  "example": false,
+  "tier": "S",
+  "texture": "unique",
+  "tags": [
+    "terrain",
+    "ground",
+    "walkable",
+    "landmark"
+  ],
+  "solid": false,
+  "island": "crystal",
+  "palettes": [
+    "crystal_a",
+    "crystal_ab",
+    "crystal_b",
+    "crystal_bb",
+    "crystal_c",
+    "crystal_cb",
+    "crystal_d",
+    "crystal_db",
+    "crystal_e",
+    "crystal_eb"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    160,
+    10,
+    160
+  ],
+  "span": 160,
+  "footprintStuds": [
+    80.0,
+    5.0,
+    80.0
+  ],
+  "meshSizeStuds": [
+    80.0,
+    5.0,
+    80.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -2.5,
+    -0.0
+  ],
+  "groundY": 4.0,
+  "closedSides": [],
+  "tris": 1308,
+  "budget": 3500,
+  "overBudget": false,
+  "voxelCount": 173632,
+  "roles": [
+    "grass",
+    "ice",
+    "ice.light",
+    "ice.shade",
+    "leaf",
+    "leaf.light",
+    "leaf.shade",
+    "leaf_alt",
+    "leaf_alt.light",
+    "leaf_alt.shade",
+    "rock",
+    "snow",
+    "stone.light"
+  ],
+  "atlas": {
+    "width": 1024,
+    "height": 1024,
+    "texelsPerVoxel": 3
+  },
+  "parts": [
+    {
+      "name": "X_CrownFloor_C",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 1308,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        80.0,
+        5.0,
+        80.0
+      ],
+      "centre": [
+        0.0,
+        2.5,
+        0.0
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [
+    {
+      "c": [
+        0.0,
+        2.0,
+        0.0
+      ],
+      "s": [
+        80.0,
+        4.0,
+        80.0
+      ]
+    }
+  ],
+  "geometryHash": "47f69b66b84452f1",
+  "glbHash": "39862a1d0403815a",
+  "textureHash": {
+    "crystal_a": "34c5a17552da3e70",
+    "crystal_ab": "08572d7598aca14f",
+    "crystal_b": "14bc5ba7ab6fae61",
+    "crystal_bb": "f50eaa8bf07f034f",
+    "crystal_c": "28bf4bf7279ecd82",
+    "crystal_cb": "2d4352fb02500050",
+    "crystal_d": "ecbfcbf6379cfc4c",
+    "crystal_db": "bc88783ce9a18125",
+    "crystal_e": "7185bb77bdc08325",
+    "crystal_eb": "447fbaa5884e8177"
+  },
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/X_CrownFloor_C.glb",
+    "texture:crystal_a": "assets/kit/textures/X_CrownFloor_C__crystal_a.png",
+    "texture:crystal_ab": "assets/kit/textures/X_CrownFloor_C__crystal_ab.png",
+    "texture:crystal_b": "assets/kit/textures/X_CrownFloor_C__crystal_b.png",
+    "texture:crystal_bb": "assets/kit/textures/X_CrownFloor_C__crystal_bb.png",
+    "texture:crystal_c": "assets/kit/textures/X_CrownFloor_C__crystal_c.png",
+    "texture:crystal_cb": "assets/kit/textures/X_CrownFloor_C__crystal_cb.png",
+    "texture:crystal_d": "assets/kit/textures/X_CrownFloor_C__crystal_d.png",
+    "texture:crystal_db": "assets/kit/textures/X_CrownFloor_C__crystal_db.png",
+    "texture:crystal_e": "assets/kit/textures/X_CrownFloor_C__crystal_e.png",
+    "texture:crystal_eb": "assets/kit/textures/X_CrownFloor_C__crystal_eb.png",
+    "preview:crystal_a": "assets/kit/previews/X_CrownFloor_C__crystal_a.png",
+    "preview:crystal_ab": "assets/kit/previews/X_CrownFloor_C__crystal_ab.png",
+    "preview:crystal_b": "assets/kit/previews/X_CrownFloor_C__crystal_b.png",
+    "preview:crystal_bb": "assets/kit/previews/X_CrownFloor_C__crystal_bb.png",
+    "preview:crystal_c": "assets/kit/previews/X_CrownFloor_C__crystal_c.png",
+    "preview:crystal_cb": "assets/kit/previews/X_CrownFloor_C__crystal_cb.png",
+    "preview:crystal_d": "assets/kit/previews/X_CrownFloor_C__crystal_d.png",
+    "preview:crystal_db": "assets/kit/previews/X_CrownFloor_C__crystal_db.png",
+    "preview:crystal_e": "assets/kit/previews/X_CrownFloor_C__crystal_e.png",
+    "preview:crystal_eb": "assets/kit/previews/X_CrownFloor_C__crystal_eb.png"
+  },
+  "timings": {
+    "build": 0.214,
+    "mesh": 0.137,
+    "bake": 3.556,
+    "render": 28.054
+  }
+}

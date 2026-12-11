@@ -1,0 +1,302 @@
+{
+  "name": "X_MirrorLakeRim_A",
+  "kitId": "X_MirrorLakeRim_A",
+  "def": "tools/voxel/defs/crystal/X_MirrorLakeRim.py",
+  "variant": "A",
+  "group": "crystal",
+  "category": "prop",
+  "example": false,
+  "tier": "S",
+  "texture": "unique",
+  "tags": [
+    "prop",
+    "crystal",
+    "solid",
+    "landmark"
+  ],
+  "solid": true,
+  "island": "crystal",
+  "palettes": [
+    "crystal_a",
+    "crystal_ab",
+    "crystal_b",
+    "crystal_bb",
+    "crystal_c",
+    "crystal_cb",
+    "crystal_d",
+    "crystal_db",
+    "crystal_e",
+    "crystal_eb"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    88,
+    60,
+    72
+  ],
+  "span": 88,
+  "footprintStuds": [
+    44.0,
+    30.0,
+    36.0
+  ],
+  "meshSizeStuds": [
+    44.0,
+    30.0,
+    36.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -15.0,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 3086,
+  "budget": 6500,
+  "overBudget": false,
+  "voxelCount": 26157,
+  "roles": [
+    "glow",
+    "ice",
+    "ice.light",
+    "ice.shade",
+    "leaf",
+    "leaf.light",
+    "leaf.shade",
+    "rock",
+    "snow",
+    "stone",
+    "trim",
+    "water"
+  ],
+  "atlas": {
+    "width": 1024,
+    "height": 512,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "X_MirrorLakeRim_A",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 3002,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        44.0,
+        30.0,
+        36.0
+      ],
+      "centre": [
+        0.0,
+        15.0,
+        0.0
+      ],
+      "colour": null
+    },
+    {
+      "name": "X_MirrorLakeRim_A_Water",
+      "material": "Glass",
+      "textured": false,
+      "tris": 82,
+      "transparency": 0.35,
+      "role": "water",
+      "size": [
+        35.5,
+        0.0,
+        27.5
+      ],
+      "centre": [
+        0.25,
+        2.0,
+        0.25
+      ],
+      "colour": {
+        "crystal_a": "#7AD3EE",
+        "crystal_ab": "#7AD3EE",
+        "crystal_b": "#7AD3EE",
+        "crystal_bb": "#7AD3EE",
+        "crystal_c": "#7AD3EE",
+        "crystal_cb": "#7AD3EE",
+        "crystal_d": "#7AD3EE",
+        "crystal_db": "#7AD3EE",
+        "crystal_e": "#7AD3EE",
+        "crystal_eb": "#7AD3EE"
+      }
+    },
+    {
+      "name": "X_MirrorLakeRim_A_Glow",
+      "material": "Neon",
+      "textured": false,
+      "tris": 2,
+      "transparency": 0.0,
+      "role": "glow",
+      "size": [
+        0.5,
+        2.5,
+        0.0
+      ],
+      "centre": [
+        0.25,
+        26.25,
+        -1.5
+      ],
+      "colour": {
+        "crystal_a": "#9AD8FF",
+        "crystal_ab": "#9AD8FF",
+        "crystal_b": "#9AD8FF",
+        "crystal_bb": "#9AD8FF",
+        "crystal_c": "#9AD8FF",
+        "crystal_cb": "#9AD8FF",
+        "crystal_d": "#9AD8FF",
+        "crystal_db": "#9AD8FF",
+        "crystal_e": "#C9E8FF",
+        "crystal_eb": "#C9E8FF"
+      }
+    }
+  ],
+  "collision": [
+    {
+      "c": [
+        0.0,
+        2.0,
+        0.0
+      ],
+      "s": [
+        44.0,
+        4.0,
+        12.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        2.0,
+        -8.0
+      ],
+      "s": [
+        36.0,
+        4.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        2.0,
+        8.0
+      ],
+      "s": [
+        36.0,
+        4.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        2.0,
+        -12.0
+      ],
+      "s": [
+        28.0,
+        4.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        2.0,
+        2.0,
+        12.0
+      ],
+      "s": [
+        32.0,
+        4.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        2.0,
+        16.0
+      ],
+      "s": [
+        20.0,
+        4.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        2.0,
+        2.0,
+        -16.0
+      ],
+      "s": [
+        16.0,
+        4.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        24.0,
+        0.0
+      ],
+      "s": [
+        4.0,
+        8.0,
+        4.0
+      ]
+    }
+  ],
+  "geometryHash": "13217229722a6d2a",
+  "glbHash": "05f064a9d792e7d7",
+  "textureHash": {
+    "crystal_a": "74e791c6c0106cc9",
+    "crystal_ab": "b234ad8405aba21f",
+    "crystal_b": "be1edf5c59c6433f",
+    "crystal_bb": "32df660adc22caf4",
+    "crystal_c": "183ba939a569eebd",
+    "crystal_cb": "88467f212c96a2e5",
+    "crystal_d": "f43ed0e4a041bd17",
+    "crystal_db": "87af7a7e2dce36fc",
+    "crystal_e": "93ef41a21ec34ed0",
+    "crystal_eb": "264bc1999c3eb435"
+  },
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/X_MirrorLakeRim_A.glb",
+    "texture:crystal_a": "assets/kit/textures/X_MirrorLakeRim_A__crystal_a.png",
+    "texture:crystal_ab": "assets/kit/textures/X_MirrorLakeRim_A__crystal_ab.png",
+    "texture:crystal_b": "assets/kit/textures/X_MirrorLakeRim_A__crystal_b.png",
+    "texture:crystal_bb": "assets/kit/textures/X_MirrorLakeRim_A__crystal_bb.png",
+    "texture:crystal_c": "assets/kit/textures/X_MirrorLakeRim_A__crystal_c.png",
+    "texture:crystal_cb": "assets/kit/textures/X_MirrorLakeRim_A__crystal_cb.png",
+    "texture:crystal_d": "assets/kit/textures/X_MirrorLakeRim_A__crystal_d.png",
+    "texture:crystal_db": "assets/kit/textures/X_MirrorLakeRim_A__crystal_db.png",
+    "texture:crystal_e": "assets/kit/textures/X_MirrorLakeRim_A__crystal_e.png",
+    "texture:crystal_eb": "assets/kit/textures/X_MirrorLakeRim_A__crystal_eb.png",
+    "preview:crystal_a": "assets/kit/previews/X_MirrorLakeRim_A__crystal_a.png",
+    "preview:crystal_ab": "assets/kit/previews/X_MirrorLakeRim_A__crystal_ab.png",
+    "preview:crystal_b": "assets/kit/previews/X_MirrorLakeRim_A__crystal_b.png",
+    "preview:crystal_bb": "assets/kit/previews/X_MirrorLakeRim_A__crystal_bb.png",
+    "preview:crystal_c": "assets/kit/previews/X_MirrorLakeRim_A__crystal_c.png",
+    "preview:crystal_cb": "assets/kit/previews/X_MirrorLakeRim_A__crystal_cb.png",
+    "preview:crystal_d": "assets/kit/previews/X_MirrorLakeRim_A__crystal_d.png",
+    "preview:crystal_db": "assets/kit/previews/X_MirrorLakeRim_A__crystal_db.png",
+    "preview:crystal_e": "assets/kit/previews/X_MirrorLakeRim_A__crystal_e.png",
+    "preview:crystal_eb": "assets/kit/previews/X_MirrorLakeRim_A__crystal_eb.png"
+  },
+  "timings": {
+    "build": 0.023,
+    "mesh": 0.083,
+    "bake": 1.119,
+    "render": 6.462
+  }
+}

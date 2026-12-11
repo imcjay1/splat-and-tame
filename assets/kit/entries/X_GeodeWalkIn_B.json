@@ -1,0 +1,238 @@
+{
+  "name": "X_GeodeWalkIn_B",
+  "kitId": "X_GeodeWalkIn_B",
+  "def": "tools/voxel/defs/crystal/X_GeodeWalkIn.py",
+  "variant": "B",
+  "group": "crystal",
+  "category": "cliff",
+  "example": false,
+  "tier": "S",
+  "texture": "unique",
+  "tags": [
+    "cliff",
+    "crystal",
+    "solid",
+    "landmark",
+    "walkable"
+  ],
+  "solid": true,
+  "island": "crystal",
+  "palettes": [
+    "crystal_a",
+    "crystal_ab",
+    "crystal_b",
+    "crystal_bb",
+    "crystal_c",
+    "crystal_cb",
+    "crystal_d",
+    "crystal_db",
+    "crystal_e",
+    "crystal_eb"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    72,
+    62,
+    64
+  ],
+  "span": 72,
+  "footprintStuds": [
+    36.0,
+    31.0,
+    32.0
+  ],
+  "meshSizeStuds": [
+    35.0,
+    17.5,
+    27.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -8.75,
+    -2.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 7334,
+  "budget": 9000,
+  "overBudget": false,
+  "voxelCount": 41613,
+  "roles": [
+    "glow",
+    "grass",
+    "grass.light",
+    "grass.shade",
+    "leaf_alt",
+    "leaf_alt.light",
+    "leaf_alt.shade",
+    "rock",
+    "rock.shade",
+    "snow",
+    "stone",
+    "stone.light",
+    "trim"
+  ],
+  "atlas": {
+    "width": 1024,
+    "height": 1024,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "X_GeodeWalkIn_B",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 7324,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        35.0,
+        17.5,
+        27.0
+      ],
+      "centre": [
+        0.0,
+        8.75,
+        2.0
+      ],
+      "colour": null
+    },
+    {
+      "name": "X_GeodeWalkIn_B_Glow",
+      "material": "Neon",
+      "textured": false,
+      "tris": 10,
+      "transparency": 0.0,
+      "role": "glow",
+      "size": [
+        0.5,
+        6.0,
+        1.0
+      ],
+      "centre": [
+        0.25,
+        6.0,
+        7.0
+      ],
+      "colour": {
+        "crystal_a": "#9AD8FF",
+        "crystal_ab": "#9AD8FF",
+        "crystal_b": "#9AD8FF",
+        "crystal_bb": "#9AD8FF",
+        "crystal_c": "#9AD8FF",
+        "crystal_cb": "#9AD8FF",
+        "crystal_d": "#9AD8FF",
+        "crystal_db": "#9AD8FF",
+        "crystal_e": "#C9E8FF",
+        "crystal_eb": "#C9E8FF"
+      }
+    }
+  ],
+  "collision": [
+    {
+      "c": [
+        -10.0,
+        4.0,
+        4.0
+      ],
+      "s": [
+        16.0,
+        8.0,
+        24.0
+      ]
+    },
+    {
+      "c": [
+        8.0,
+        4.0,
+        4.0
+      ],
+      "s": [
+        20.0,
+        8.0,
+        8.0
+      ]
+    },
+    {
+      "c": [
+        6.0,
+        4.0,
+        12.0
+      ],
+      "s": [
+        16.0,
+        8.0,
+        8.0
+      ]
+    },
+    {
+      "c": [
+        10.0,
+        4.0,
+        -4.0
+      ],
+      "s": [
+        8.0,
+        8.0,
+        8.0
+      ]
+    },
+    {
+      "c": [
+        10.0,
+        12.0,
+        4.0
+      ],
+      "s": [
+        8.0,
+        8.0,
+        8.0
+      ]
+    }
+  ],
+  "geometryHash": "0a3420854d68f50c",
+  "glbHash": "d1e30b382c7b16b0",
+  "textureHash": {
+    "crystal_a": "9c0fcea4a559d9d3",
+    "crystal_ab": "d9a89931ba2d61ab",
+    "crystal_b": "ddff882b078aacde",
+    "crystal_bb": "2c7a305c4afd7318",
+    "crystal_c": "c5e7da1ff5809237",
+    "crystal_cb": "ac1d97e54a79c409",
+    "crystal_d": "e42213831ec3e1d6",
+    "crystal_db": "22c67c33d84ffbc9",
+    "crystal_e": "d85ec5851f5873f4",
+    "crystal_eb": "3d015d106e595a4b"
+  },
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/X_GeodeWalkIn_B.glb",
+    "texture:crystal_a": "assets/kit/textures/X_GeodeWalkIn_B__crystal_a.png",
+    "texture:crystal_ab": "assets/kit/textures/X_GeodeWalkIn_B__crystal_ab.png",
+    "texture:crystal_b": "assets/kit/textures/X_GeodeWalkIn_B__crystal_b.png",
+    "texture:crystal_bb": "assets/kit/textures/X_GeodeWalkIn_B__crystal_bb.png",
+    "texture:crystal_c": "assets/kit/textures/X_GeodeWalkIn_B__crystal_c.png",
+    "texture:crystal_cb": "assets/kit/textures/X_GeodeWalkIn_B__crystal_cb.png",
+    "texture:crystal_d": "assets/kit/textures/X_GeodeWalkIn_B__crystal_d.png",
+    "texture:crystal_db": "assets/kit/textures/X_GeodeWalkIn_B__crystal_db.png",
+    "texture:crystal_e": "assets/kit/textures/X_GeodeWalkIn_B__crystal_e.png",
+    "texture:crystal_eb": "assets/kit/textures/X_GeodeWalkIn_B__crystal_eb.png",
+    "preview:crystal_a": "assets/kit/previews/X_GeodeWalkIn_B__crystal_a.png",
+    "preview:crystal_ab": "assets/kit/previews/X_GeodeWalkIn_B__crystal_ab.png",
+    "preview:crystal_b": "assets/kit/previews/X_GeodeWalkIn_B__crystal_b.png",
+    "preview:crystal_bb": "assets/kit/previews/X_GeodeWalkIn_B__crystal_bb.png",
+    "preview:crystal_c": "assets/kit/previews/X_GeodeWalkIn_B__crystal_c.png",
+    "preview:crystal_cb": "assets/kit/previews/X_GeodeWalkIn_B__crystal_cb.png",
+    "preview:crystal_d": "assets/kit/previews/X_GeodeWalkIn_B__crystal_d.png",
+    "preview:crystal_db": "assets/kit/previews/X_GeodeWalkIn_B__crystal_db.png",
+    "preview:crystal_e": "assets/kit/previews/X_GeodeWalkIn_B__crystal_e.png",
+    "preview:crystal_eb": "assets/kit/previews/X_GeodeWalkIn_B__crystal_eb.png"
+  },
+  "timings": {
+    "build": 0.433,
+    "mesh": 0.3,
+    "bake": 11.489,
+    "render": 31.894
+  }
+}

@@ -1,0 +1,158 @@
+{
+  "name": "St_CloudFloor_Edge_16_C",
+  "kitId": "St_CloudFloor_Edge_16_C",
+  "def": "tools/voxel/defs/storm/St_CloudFloor_Edge_16.py",
+  "variant": "C",
+  "group": "storm",
+  "category": "tile",
+  "example": false,
+  "tier": "S",
+  "texture": "unique",
+  "tags": [
+    "terrain",
+    "ground",
+    "walkable",
+    "cloud"
+  ],
+  "solid": false,
+  "island": "storm",
+  "palettes": [
+    "storm_a",
+    "storm_ab",
+    "storm_b",
+    "storm_bb",
+    "storm_c",
+    "storm_cb",
+    "storm_d",
+    "storm_db",
+    "storm_e",
+    "storm_eb"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    32,
+    9,
+    32
+  ],
+  "span": 32,
+  "footprintStuds": [
+    16.0,
+    4.5,
+    16.0
+  ],
+  "meshSizeStuds": [
+    16.0,
+    4.5,
+    16.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -2.25,
+    -0.0
+  ],
+  "groundY": 4.0,
+  "closedSides": [
+    "+x",
+    "-x",
+    "+z"
+  ],
+  "tris": 756,
+  "budget": 1200,
+  "overBudget": false,
+  "voxelCount": 7800,
+  "roles": [
+    "cloud",
+    "cloud.light",
+    "cloud.shade",
+    "cloud_dark",
+    "cloud_grey",
+    "cloud_grey.light",
+    "ice.light",
+    "snow"
+  ],
+  "atlas": {
+    "width": 512,
+    "height": 256,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "St_CloudFloor_Edge_16_C",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 756,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        16.0,
+        4.5,
+        16.0
+      ],
+      "centre": [
+        0.0,
+        2.25,
+        0.0
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [
+    {
+      "c": [
+        0.0,
+        2.0,
+        0.0
+      ],
+      "s": [
+        16.0,
+        4.0,
+        16.0
+      ]
+    }
+  ],
+  "geometryHash": "63b3d2f20ca361d2",
+  "glbHash": "fbc959eeb2722793",
+  "textureHash": {
+    "storm_a": "8fdcbb6f865cad5b",
+    "storm_ab": "8fdcbb6f865cad5b",
+    "storm_b": "8fdcbb6f865cad5b",
+    "storm_bb": "8fdcbb6f865cad5b",
+    "storm_c": "8fdcbb6f865cad5b",
+    "storm_cb": "8fdcbb6f865cad5b",
+    "storm_d": "8fdcbb6f865cad5b",
+    "storm_db": "8fdcbb6f865cad5b",
+    "storm_e": "8fdcbb6f865cad5b",
+    "storm_eb": "8fdcbb6f865cad5b"
+  },
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/St_CloudFloor_Edge_16_C.glb",
+    "texture:storm_a": "assets/kit/textures/St_CloudFloor_Edge_16_C__storm_a.png",
+    "texture:storm_ab": "assets/kit/textures/St_CloudFloor_Edge_16_C__storm_ab.png",
+    "texture:storm_b": "assets/kit/textures/St_CloudFloor_Edge_16_C__storm_b.png",
+    "texture:storm_bb": "assets/kit/textures/St_CloudFloor_Edge_16_C__storm_bb.png",
+    "texture:storm_c": "assets/kit/textures/St_CloudFloor_Edge_16_C__storm_c.png",
+    "texture:storm_cb": "assets/kit/textures/St_CloudFloor_Edge_16_C__storm_cb.png",
+    "texture:storm_d": "assets/kit/textures/St_CloudFloor_Edge_16_C__storm_d.png",
+    "texture:storm_db": "assets/kit/textures/St_CloudFloor_Edge_16_C__storm_db.png",
+    "texture:storm_e": "assets/kit/textures/St_CloudFloor_Edge_16_C__storm_e.png",
+    "texture:storm_eb": "assets/kit/textures/St_CloudFloor_Edge_16_C__storm_eb.png",
+    "preview:storm_a": "assets/kit/previews/St_CloudFloor_Edge_16_C__storm_a.png",
+    "preview:storm_ab": "assets/kit/previews/St_CloudFloor_Edge_16_C__storm_ab.png",
+    "preview:storm_b": "assets/kit/previews/St_CloudFloor_Edge_16_C__storm_b.png",
+    "preview:storm_bb": "assets/kit/previews/St_CloudFloor_Edge_16_C__storm_bb.png",
+    "preview:storm_c": "assets/kit/previews/St_CloudFloor_Edge_16_C__storm_c.png",
+    "preview:storm_cb": "assets/kit/previews/St_CloudFloor_Edge_16_C__storm_cb.png",
+    "preview:storm_d": "assets/kit/previews/St_CloudFloor_Edge_16_C__storm_d.png",
+    "preview:storm_db": "assets/kit/previews/St_CloudFloor_Edge_16_C__storm_db.png",
+    "preview:storm_e": "assets/kit/previews/St_CloudFloor_Edge_16_C__storm_e.png",
+    "preview:storm_eb": "assets/kit/previews/St_CloudFloor_Edge_16_C__storm_eb.png"
+  },
+  "timings": {
+    "build": 0.003,
+    "mesh": 0.002,
+    "bake": 0.618,
+    "render": 4.841
+  }
+}

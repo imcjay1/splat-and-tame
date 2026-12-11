@@ -19,12 +19,8 @@ PAL = {"crystal": "crystal_a", "storm": "storm_a"}
 
 
 def _defs(setname, names=()):
-    d = os.path.join(os.path.dirname(HERE), setname)
-    out = []
-    for f in sorted(os.listdir(d)):
-        if f.endswith(".py") and not f.startswith("_") and (not names or f[:-3] in names):
-            out.append(f"{setname}/{f[:-3]}")
-    return out
+    """DefRefs of one island group (main's kit.list_defs walks the subfolders now)."""
+    return [r for r in kit.list_defs() if r.group == setname and (not names or str(r) in names)]
 
 
 def contact(setname, names=(), out=None, cols=5, cell=384):

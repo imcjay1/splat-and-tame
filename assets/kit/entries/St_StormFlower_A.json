@@ -7,9 +7,7 @@
   "category": "prop",
   "example": false,
   "tier": "S",
-  "texture": "shared",
-  "textureReason": "default",
-  "sharedTris": 444,
+  "texture": "unique",
   "tags": [
     "storm",
     "decor"
@@ -52,7 +50,7 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 444,
+  "tris": 404,
   "budget": 1000,
   "overBudget": false,
   "voxelCount": 363,
@@ -67,8 +65,8 @@
     "rock.shade"
   ],
   "atlas": {
-    "width": 1024,
-    "height": 1024,
+    "width": 256,
+    "height": 128,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -76,7 +74,7 @@
       "name": "St_StormFlower_A",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 438,
+      "tris": 398,
       "transparency": 0.0,
       "role": null,
       "size": [
@@ -160,21 +158,50 @@
       ]
     }
   ],
-  "collisionMode": "kit",
-  "collisionLimit": 12,
-  "geometryHash": "f3a66304ce4d4e35",
-  "glbHash": "821f4aed0d657f2d",
-  "textureHash": {},
+  "geometryHash": "13c77702c2f33395",
+  "glbHash": "99c28e23b47cff8e",
+  "textureHash": {
+    "storm_a": "44d3ae8f679ef053",
+    "storm_ab": "b4373cc037d38c5b",
+    "storm_b": "dcd3cb1e45f89ac9",
+    "storm_bb": "87730c3fbda68748",
+    "storm_c": "85cdce7db90f14d7",
+    "storm_cb": "f409533468180b2d",
+    "storm_d": "037d80b0974e1a96",
+    "storm_db": "1dda056fface11b2",
+    "storm_e": "29f785f476279f55",
+    "storm_eb": "99a2c2b54d07e709"
+  },
   "spec": {},
   "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/St_StormFlower_A.glb"
+    "glb": "assets/kit/meshes/St_StormFlower_A.glb",
+    "texture:storm_a": "assets/kit/textures/St_StormFlower_A__storm_a.png",
+    "texture:storm_ab": "assets/kit/textures/St_StormFlower_A__storm_ab.png",
+    "texture:storm_b": "assets/kit/textures/St_StormFlower_A__storm_b.png",
+    "texture:storm_bb": "assets/kit/textures/St_StormFlower_A__storm_bb.png",
+    "texture:storm_c": "assets/kit/textures/St_StormFlower_A__storm_c.png",
+    "texture:storm_cb": "assets/kit/textures/St_StormFlower_A__storm_cb.png",
+    "texture:storm_d": "assets/kit/textures/St_StormFlower_A__storm_d.png",
+    "texture:storm_db": "assets/kit/textures/St_StormFlower_A__storm_db.png",
+    "texture:storm_e": "assets/kit/textures/St_StormFlower_A__storm_e.png",
+    "texture:storm_eb": "assets/kit/textures/St_StormFlower_A__storm_eb.png",
+    "preview:storm_a": "assets/kit/previews/St_StormFlower_A__storm_a.png",
+    "preview:storm_ab": "assets/kit/previews/St_StormFlower_A__storm_ab.png",
+    "preview:storm_b": "assets/kit/previews/St_StormFlower_A__storm_b.png",
+    "preview:storm_bb": "assets/kit/previews/St_StormFlower_A__storm_bb.png",
+    "preview:storm_c": "assets/kit/previews/St_StormFlower_A__storm_c.png",
+    "preview:storm_cb": "assets/kit/previews/St_StormFlower_A__storm_cb.png",
+    "preview:storm_d": "assets/kit/previews/St_StormFlower_A__storm_d.png",
+    "preview:storm_db": "assets/kit/previews/St_StormFlower_A__storm_db.png",
+    "preview:storm_e": "assets/kit/previews/St_StormFlower_A__storm_e.png",
+    "preview:storm_eb": "assets/kit/previews/St_StormFlower_A__storm_eb.png"
   },
   "timings": {
-    "build": 0.002,
+    "build": 0.009,
     "mesh": 0.002,
-    "bake": 0.0,
-    "render": 0.0
+    "bake": 0.66,
+    "render": 7.973
   },
   "roblox": {
     "model": null,

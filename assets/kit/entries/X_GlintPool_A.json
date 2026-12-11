@@ -8,8 +8,6 @@
   "example": false,
   "tier": "S",
   "texture": "unique",
-  "textureReason": "over budget with the area atlas",
-  "sharedTris": 1850,
   "tags": [
     "ground",
     "water",
@@ -186,8 +184,6 @@
       ]
     }
   ],
-  "collisionMode": "kit",
-  "collisionLimit": 12,
   "geometryHash": "ce5aeb6030b31a40",
   "glbHash": "bdd9c8dc78097c31",
   "textureHash": {
@@ -215,13 +211,23 @@
     "texture:crystal_d": "assets/kit/textures/X_GlintPool_A__crystal_d.png",
     "texture:crystal_db": "assets/kit/textures/X_GlintPool_A__crystal_db.png",
     "texture:crystal_e": "assets/kit/textures/X_GlintPool_A__crystal_e.png",
-    "texture:crystal_eb": "assets/kit/textures/X_GlintPool_A__crystal_eb.png"
+    "texture:crystal_eb": "assets/kit/textures/X_GlintPool_A__crystal_eb.png",
+    "preview:crystal_a": "assets/kit/previews/X_GlintPool_A__crystal_a.png",
+    "preview:crystal_ab": "assets/kit/previews/X_GlintPool_A__crystal_ab.png",
+    "preview:crystal_b": "assets/kit/previews/X_GlintPool_A__crystal_b.png",
+    "preview:crystal_bb": "assets/kit/previews/X_GlintPool_A__crystal_bb.png",
+    "preview:crystal_c": "assets/kit/previews/X_GlintPool_A__crystal_c.png",
+    "preview:crystal_cb": "assets/kit/previews/X_GlintPool_A__crystal_cb.png",
+    "preview:crystal_d": "assets/kit/previews/X_GlintPool_A__crystal_d.png",
+    "preview:crystal_db": "assets/kit/previews/X_GlintPool_A__crystal_db.png",
+    "preview:crystal_e": "assets/kit/previews/X_GlintPool_A__crystal_e.png",
+    "preview:crystal_eb": "assets/kit/previews/X_GlintPool_A__crystal_eb.png"
   },
   "timings": {
-    "build": 0.001,
-    "mesh": 0.009,
-    "bake": 0.553,
-    "render": 0.0
+    "build": 0.004,
+    "mesh": 0.023,
+    "bake": 0.572,
+    "render": 7.794
   },
   "roblox": {
     "model": null,

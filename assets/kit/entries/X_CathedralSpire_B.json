@@ -1,0 +1,302 @@
+{
+  "name": "X_CathedralSpire_B",
+  "kitId": "X_CathedralSpire_B",
+  "def": "tools/voxel/defs/crystal/X_CathedralSpire.py",
+  "variant": "B",
+  "group": "crystal",
+  "category": "building",
+  "example": false,
+  "tier": "S",
+  "texture": "unique",
+  "tags": [
+    "building",
+    "crystal",
+    "solid",
+    "landmark"
+  ],
+  "solid": true,
+  "island": "crystal",
+  "palettes": [
+    "crystal_a",
+    "crystal_ab",
+    "crystal_b",
+    "crystal_bb",
+    "crystal_c",
+    "crystal_cb",
+    "crystal_d",
+    "crystal_db",
+    "crystal_e",
+    "crystal_eb"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    56,
+    84,
+    56
+  ],
+  "span": 84,
+  "footprintStuds": [
+    28.0,
+    42.0,
+    28.0
+  ],
+  "meshSizeStuds": [
+    26.0,
+    41.0,
+    24.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -20.5,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 1688,
+  "budget": 6500,
+  "overBudget": false,
+  "voxelCount": 47774,
+  "roles": [
+    "glow",
+    "grass",
+    "grass.light",
+    "grass.shade",
+    "leaf",
+    "leaf.light",
+    "leaf.shade",
+    "leaf_alt",
+    "leaf_alt.light",
+    "leaf_alt.shade",
+    "rock",
+    "rock.shade",
+    "snow",
+    "stone",
+    "stone.light",
+    "stone.shade",
+    "trim",
+    "window"
+  ],
+  "atlas": {
+    "width": 1024,
+    "height": 512,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "X_CathedralSpire_B",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 1686,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        26.0,
+        41.0,
+        24.0
+      ],
+      "centre": [
+        0.0,
+        20.5,
+        0.0
+      ],
+      "colour": null
+    },
+    {
+      "name": "X_CathedralSpire_B_Glow",
+      "material": "Neon",
+      "textured": false,
+      "tris": 2,
+      "transparency": 0.0,
+      "role": "glow",
+      "size": [
+        0.5,
+        13.5,
+        0.0
+      ],
+      "centre": [
+        0.25,
+        22.25,
+        -2.5
+      ],
+      "colour": {
+        "crystal_a": "#9AD8FF",
+        "crystal_ab": "#9AD8FF",
+        "crystal_b": "#9AD8FF",
+        "crystal_bb": "#9AD8FF",
+        "crystal_c": "#9AD8FF",
+        "crystal_cb": "#9AD8FF",
+        "crystal_d": "#9AD8FF",
+        "crystal_db": "#9AD8FF",
+        "crystal_e": "#C9E8FF",
+        "crystal_eb": "#C9E8FF"
+      }
+    }
+  ],
+  "collision": [
+    {
+      "c": [
+        0.0,
+        2.0,
+        0.0
+      ],
+      "s": [
+        28.0,
+        4.0,
+        20.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        8.0,
+        2.0
+      ],
+      "s": [
+        20.0,
+        8.0,
+        16.0
+      ]
+    },
+    {
+      "c": [
+        -8.0,
+        18.0,
+        -4.0
+      ],
+      "s": [
+        4.0,
+        12.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        -8.0,
+        16.0,
+        8.0
+      ],
+      "s": [
+        4.0,
+        8.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        24.0,
+        0.0
+      ],
+      "s": [
+        12.0,
+        24.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        24.0,
+        4.0
+      ],
+      "s": [
+        4.0,
+        24.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        8.0,
+        18.0,
+        -4.0
+      ],
+      "s": [
+        4.0,
+        12.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        8.0,
+        16.0,
+        8.0
+      ],
+      "s": [
+        4.0,
+        8.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        -4.0,
+        22.0,
+        4.0
+      ],
+      "s": [
+        4.0,
+        4.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        2.0,
+        38.0,
+        0.0
+      ],
+      "s": [
+        8.0,
+        4.0,
+        4.0
+      ]
+    }
+  ],
+  "geometryHash": "b57f9913a7a9d9c0",
+  "glbHash": "032d0ad9c0d4d29b",
+  "textureHash": {
+    "crystal_a": "ef9a40855880f4ed",
+    "crystal_ab": "a80e5e75e0ce181f",
+    "crystal_b": "5d84ae3145fcda08",
+    "crystal_bb": "96cecf8f0f1b4e91",
+    "crystal_c": "2cbc2552e18f8a82",
+    "crystal_cb": "f961e2f8ad04d6f5",
+    "crystal_d": "8090bd492c57f0e6",
+    "crystal_db": "778eca8043e7593a",
+    "crystal_e": "527167dad70aa93d",
+    "crystal_eb": "74903d4e5a212c39"
+  },
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/X_CathedralSpire_B.glb",
+    "texture:crystal_a": "assets/kit/textures/X_CathedralSpire_B__crystal_a.png",
+    "texture:crystal_ab": "assets/kit/textures/X_CathedralSpire_B__crystal_ab.png",
+    "texture:crystal_b": "assets/kit/textures/X_CathedralSpire_B__crystal_b.png",
+    "texture:crystal_bb": "assets/kit/textures/X_CathedralSpire_B__crystal_bb.png",
+    "texture:crystal_c": "assets/kit/textures/X_CathedralSpire_B__crystal_c.png",
+    "texture:crystal_cb": "assets/kit/textures/X_CathedralSpire_B__crystal_cb.png",
+    "texture:crystal_d": "assets/kit/textures/X_CathedralSpire_B__crystal_d.png",
+    "texture:crystal_db": "assets/kit/textures/X_CathedralSpire_B__crystal_db.png",
+    "texture:crystal_e": "assets/kit/textures/X_CathedralSpire_B__crystal_e.png",
+    "texture:crystal_eb": "assets/kit/textures/X_CathedralSpire_B__crystal_eb.png",
+    "preview:crystal_a": "assets/kit/previews/X_CathedralSpire_B__crystal_a.png",
+    "preview:crystal_ab": "assets/kit/previews/X_CathedralSpire_B__crystal_ab.png",
+    "preview:crystal_b": "assets/kit/previews/X_CathedralSpire_B__crystal_b.png",
+    "preview:crystal_bb": "assets/kit/previews/X_CathedralSpire_B__crystal_bb.png",
+    "preview:crystal_c": "assets/kit/previews/X_CathedralSpire_B__crystal_c.png",
+    "preview:crystal_cb": "assets/kit/previews/X_CathedralSpire_B__crystal_cb.png",
+    "preview:crystal_d": "assets/kit/previews/X_CathedralSpire_B__crystal_d.png",
+    "preview:crystal_db": "assets/kit/previews/X_CathedralSpire_B__crystal_db.png",
+    "preview:crystal_e": "assets/kit/previews/X_CathedralSpire_B__crystal_e.png",
+    "preview:crystal_eb": "assets/kit/previews/X_CathedralSpire_B__crystal_eb.png"
+  },
+  "timings": {
+    "build": 0.056,
+    "mesh": 0.084,
+    "bake": 1.655,
+    "render": 4.876
+  }
+}

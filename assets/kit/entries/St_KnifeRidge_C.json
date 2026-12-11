@@ -8,8 +8,6 @@
   "example": false,
   "tier": "S",
   "texture": "unique",
-  "textureReason": "over budget with the area atlas",
-  "sharedTris": 4566,
   "tags": [
     "cliff",
     "storm",
@@ -152,8 +150,6 @@
       ]
     }
   ],
-  "collisionMode": "kit",
-  "collisionLimit": 12,
   "geometryHash": "1d696d562dacf589",
   "glbHash": "c7e0e119b78b85df",
   "textureHash": {
@@ -181,13 +177,23 @@
     "texture:storm_d": "assets/kit/textures/St_KnifeRidge_C__storm_d.png",
     "texture:storm_db": "assets/kit/textures/St_KnifeRidge_C__storm_db.png",
     "texture:storm_e": "assets/kit/textures/St_KnifeRidge_C__storm_e.png",
-    "texture:storm_eb": "assets/kit/textures/St_KnifeRidge_C__storm_eb.png"
+    "texture:storm_eb": "assets/kit/textures/St_KnifeRidge_C__storm_eb.png",
+    "preview:storm_a": "assets/kit/previews/St_KnifeRidge_C__storm_a.png",
+    "preview:storm_ab": "assets/kit/previews/St_KnifeRidge_C__storm_ab.png",
+    "preview:storm_b": "assets/kit/previews/St_KnifeRidge_C__storm_b.png",
+    "preview:storm_bb": "assets/kit/previews/St_KnifeRidge_C__storm_bb.png",
+    "preview:storm_c": "assets/kit/previews/St_KnifeRidge_C__storm_c.png",
+    "preview:storm_cb": "assets/kit/previews/St_KnifeRidge_C__storm_cb.png",
+    "preview:storm_d": "assets/kit/previews/St_KnifeRidge_C__storm_d.png",
+    "preview:storm_db": "assets/kit/previews/St_KnifeRidge_C__storm_db.png",
+    "preview:storm_e": "assets/kit/previews/St_KnifeRidge_C__storm_e.png",
+    "preview:storm_eb": "assets/kit/previews/St_KnifeRidge_C__storm_eb.png"
   },
   "timings": {
-    "build": 0.003,
-    "mesh": 0.049,
-    "bake": 2.175,
-    "render": 0.0
+    "build": 0.002,
+    "mesh": 0.036,
+    "bake": 2.58,
+    "render": 11.877
   },
   "roblox": {
     "model": null,

@@ -1,0 +1,149 @@
+{
+  "name": "St_LightningLaneNF_B",
+  "kitId": "St_LightningLaneNF_B",
+  "def": "tools/voxel/defs/storm/St_LightningLaneNF.py",
+  "variant": "B",
+  "group": "storm",
+  "category": "path",
+  "example": false,
+  "tier": "S",
+  "texture": "unique",
+  "tags": [
+    "path",
+    "walkable",
+    "storm"
+  ],
+  "solid": false,
+  "island": "storm",
+  "palettes": [
+    "storm_a",
+    "storm_ab",
+    "storm_b",
+    "storm_bb",
+    "storm_c",
+    "storm_cb",
+    "storm_d",
+    "storm_db",
+    "storm_e",
+    "storm_eb"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    32,
+    3,
+    32
+  ],
+  "span": 32,
+  "footprintStuds": [
+    16.0,
+    1.5,
+    16.0
+  ],
+  "meshSizeStuds": [
+    16.0,
+    1.5,
+    16.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -0.75,
+    -0.0
+  ],
+  "groundY": 1.5,
+  "closedSides": [],
+  "tris": 12,
+  "budget": 900,
+  "overBudget": false,
+  "voxelCount": 3072,
+  "roles": [
+    "accent2",
+    "rock.shade",
+    "stone",
+    "stone.light"
+  ],
+  "atlas": {
+    "width": 512,
+    "height": 256,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "St_LightningLaneNF_B",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 12,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        16.0,
+        1.5,
+        16.0
+      ],
+      "centre": [
+        0.0,
+        0.75,
+        0.0
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [
+    {
+      "c": [
+        0.0,
+        0.75,
+        0.0
+      ],
+      "s": [
+        16.0,
+        1.5,
+        16.0
+      ]
+    }
+  ],
+  "geometryHash": "b0b1f1cfdd3c38a7",
+  "glbHash": "57c230e2107ab801",
+  "textureHash": {
+    "storm_a": "de22a106bc200efb",
+    "storm_ab": "de22a106bc200efb",
+    "storm_b": "9dbd9bb9f60b6aed",
+    "storm_bb": "9dbd9bb9f60b6aed",
+    "storm_c": "2ad515b24a09cd99",
+    "storm_cb": "2ad515b24a09cd99",
+    "storm_d": "1db6ebcb15cbb8b5",
+    "storm_db": "1db6ebcb15cbb8b5",
+    "storm_e": "94a8df8e2d27838b",
+    "storm_eb": "94a8df8e2d27838b"
+  },
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/St_LightningLaneNF_B.glb",
+    "texture:storm_a": "assets/kit/textures/St_LightningLaneNF_B__storm_a.png",
+    "texture:storm_ab": "assets/kit/textures/St_LightningLaneNF_B__storm_ab.png",
+    "texture:storm_b": "assets/kit/textures/St_LightningLaneNF_B__storm_b.png",
+    "texture:storm_bb": "assets/kit/textures/St_LightningLaneNF_B__storm_bb.png",
+    "texture:storm_c": "assets/kit/textures/St_LightningLaneNF_B__storm_c.png",
+    "texture:storm_cb": "assets/kit/textures/St_LightningLaneNF_B__storm_cb.png",
+    "texture:storm_d": "assets/kit/textures/St_LightningLaneNF_B__storm_d.png",
+    "texture:storm_db": "assets/kit/textures/St_LightningLaneNF_B__storm_db.png",
+    "texture:storm_e": "assets/kit/textures/St_LightningLaneNF_B__storm_e.png",
+    "texture:storm_eb": "assets/kit/textures/St_LightningLaneNF_B__storm_eb.png",
+    "preview:storm_a": "assets/kit/previews/St_LightningLaneNF_B__storm_a.png",
+    "preview:storm_ab": "assets/kit/previews/St_LightningLaneNF_B__storm_ab.png",
+    "preview:storm_b": "assets/kit/previews/St_LightningLaneNF_B__storm_b.png",
+    "preview:storm_bb": "assets/kit/previews/St_LightningLaneNF_B__storm_bb.png",
+    "preview:storm_c": "assets/kit/previews/St_LightningLaneNF_B__storm_c.png",
+    "preview:storm_cb": "assets/kit/previews/St_LightningLaneNF_B__storm_cb.png",
+    "preview:storm_d": "assets/kit/previews/St_LightningLaneNF_B__storm_d.png",
+    "preview:storm_db": "assets/kit/previews/St_LightningLaneNF_B__storm_db.png",
+    "preview:storm_e": "assets/kit/previews/St_LightningLaneNF_B__storm_e.png",
+    "preview:storm_eb": "assets/kit/previews/St_LightningLaneNF_B__storm_eb.png"
+  },
+  "timings": {
+    "build": 0.001,
+    "mesh": 0.009,
+    "bake": 0.109,
+    "render": 4.268
+  }
+}

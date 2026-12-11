@@ -1,0 +1,17 @@
+"""Cracked-ice ground tile: snow with hairline cracks and ice slabs. 16 x 16 studs, walkable top at 4 studs; patterns wrap so tiles abut with no seam. Variants A to C."""
+import os
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from _crystal_helpers import *  # noqa: E402,F403
+
+META = {
+    "name": "X_Ground_Cracked_16", "category": "tile", "tags": ["terrain", "ground", "walkable", "tileable"], "island": "crystal",
+    "islands": ["crystal_a", "crystal_ab", "crystal_b", "crystal_bb", "crystal_c", "crystal_cb", "crystal_d", "crystal_db", "crystal_e", "crystal_eb"],
+    "size": (32, 9, 32), "ground_y": 8, "closed": ["+x", "-x", "+z", "-z"], "preview_tile": (3, 3),
+    "budget": 600, "variants": {"A": {"bumps": 0, "seed": 1}, "B": {"bumps": 2, "seed": 2}, "C": {"bumps": 3, "seed": 3}},
+}
+
+
+def build(g, ctx):
+    ground_tile(g, ctx, "cracked", **{k: v for k, v in ctx.params.items() if k != "variant"})

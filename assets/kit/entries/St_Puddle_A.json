@@ -8,8 +8,6 @@
   "example": false,
   "tier": "S",
   "texture": "unique",
-  "textureReason": "over budget with the area atlas",
-  "sharedTris": 1066,
   "tags": [
     "storm",
     "decor",
@@ -229,8 +227,6 @@
       ]
     }
   ],
-  "collisionMode": "kit",
-  "collisionLimit": 12,
   "geometryHash": "fb0be1c2f9b66307",
   "glbHash": "b018b4fdd788d9ee",
   "textureHash": {
@@ -258,13 +254,23 @@
     "texture:storm_d": "assets/kit/textures/St_Puddle_A__storm_d.png",
     "texture:storm_db": "assets/kit/textures/St_Puddle_A__storm_db.png",
     "texture:storm_e": "assets/kit/textures/St_Puddle_A__storm_e.png",
-    "texture:storm_eb": "assets/kit/textures/St_Puddle_A__storm_eb.png"
+    "texture:storm_eb": "assets/kit/textures/St_Puddle_A__storm_eb.png",
+    "preview:storm_a": "assets/kit/previews/St_Puddle_A__storm_a.png",
+    "preview:storm_ab": "assets/kit/previews/St_Puddle_A__storm_ab.png",
+    "preview:storm_b": "assets/kit/previews/St_Puddle_A__storm_b.png",
+    "preview:storm_bb": "assets/kit/previews/St_Puddle_A__storm_bb.png",
+    "preview:storm_c": "assets/kit/previews/St_Puddle_A__storm_c.png",
+    "preview:storm_cb": "assets/kit/previews/St_Puddle_A__storm_cb.png",
+    "preview:storm_d": "assets/kit/previews/St_Puddle_A__storm_d.png",
+    "preview:storm_db": "assets/kit/previews/St_Puddle_A__storm_db.png",
+    "preview:storm_e": "assets/kit/previews/St_Puddle_A__storm_e.png",
+    "preview:storm_eb": "assets/kit/previews/St_Puddle_A__storm_eb.png"
   },
   "timings": {
-    "build": 0.002,
-    "mesh": 0.011,
-    "bake": 0.51,
-    "render": 0.0
+    "build": 0.003,
+    "mesh": 0.022,
+    "bake": 0.64,
+    "render": 11.241
   },
   "roblox": {
     "model": null,

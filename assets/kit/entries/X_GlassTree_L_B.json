@@ -8,8 +8,6 @@
   "example": false,
   "tier": "S",
   "texture": "unique",
-  "textureReason": "over budget with the area atlas",
-  "sharedTris": 4776,
   "tags": [
     "tree",
     "crystal",
@@ -202,8 +200,6 @@
       ]
     }
   ],
-  "collisionMode": "kit",
-  "collisionLimit": 12,
   "geometryHash": "b92dcdef95d8bd02",
   "glbHash": "6e47ccaad480f6fe",
   "textureHash": {
@@ -231,13 +227,23 @@
     "texture:crystal_d": "assets/kit/textures/X_GlassTree_L_B__crystal_d.png",
     "texture:crystal_db": "assets/kit/textures/X_GlassTree_L_B__crystal_db.png",
     "texture:crystal_e": "assets/kit/textures/X_GlassTree_L_B__crystal_e.png",
-    "texture:crystal_eb": "assets/kit/textures/X_GlassTree_L_B__crystal_eb.png"
+    "texture:crystal_eb": "assets/kit/textures/X_GlassTree_L_B__crystal_eb.png",
+    "preview:crystal_a": "assets/kit/previews/X_GlassTree_L_B__crystal_a.png",
+    "preview:crystal_ab": "assets/kit/previews/X_GlassTree_L_B__crystal_ab.png",
+    "preview:crystal_b": "assets/kit/previews/X_GlassTree_L_B__crystal_b.png",
+    "preview:crystal_bb": "assets/kit/previews/X_GlassTree_L_B__crystal_bb.png",
+    "preview:crystal_c": "assets/kit/previews/X_GlassTree_L_B__crystal_c.png",
+    "preview:crystal_cb": "assets/kit/previews/X_GlassTree_L_B__crystal_cb.png",
+    "preview:crystal_d": "assets/kit/previews/X_GlassTree_L_B__crystal_d.png",
+    "preview:crystal_db": "assets/kit/previews/X_GlassTree_L_B__crystal_db.png",
+    "preview:crystal_e": "assets/kit/previews/X_GlassTree_L_B__crystal_e.png",
+    "preview:crystal_eb": "assets/kit/previews/X_GlassTree_L_B__crystal_eb.png"
   },
   "timings": {
-    "build": 0.13,
-    "mesh": 0.367,
-    "bake": 4.764,
-    "render": 0.0
+    "build": 0.083,
+    "mesh": 0.133,
+    "bake": 3.747,
+    "render": 9.058
   },
   "roblox": {
     "model": null,

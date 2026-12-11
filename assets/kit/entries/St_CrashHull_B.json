@@ -1,0 +1,183 @@
+{
+  "name": "St_CrashHull_B",
+  "kitId": "St_CrashHull_B",
+  "def": "tools/voxel/defs/storm/St_CrashHull.py",
+  "variant": "B",
+  "group": "storm",
+  "category": "building",
+  "example": false,
+  "tier": "S",
+  "texture": "unique",
+  "tags": [
+    "building",
+    "storm",
+    "solid",
+    "landmark"
+  ],
+  "solid": true,
+  "island": "storm",
+  "palettes": [
+    "storm_a",
+    "storm_ab",
+    "storm_b",
+    "storm_bb",
+    "storm_c",
+    "storm_cb",
+    "storm_d",
+    "storm_db",
+    "storm_e",
+    "storm_eb"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    96,
+    72,
+    48
+  ],
+  "span": 96,
+  "footprintStuds": [
+    48.0,
+    36.0,
+    24.0
+  ],
+  "meshSizeStuds": [
+    48.0,
+    23.0,
+    24.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -11.5,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 2126,
+  "budget": 7000,
+  "overBudget": false,
+  "voxelCount": 21907,
+  "roles": [
+    "accent",
+    "accent.shade",
+    "bark",
+    "bark.shade",
+    "metal",
+    "metal.light",
+    "rock",
+    "scorch",
+    "scorch.light",
+    "window",
+    "wood",
+    "wood.light",
+    "wood.shade"
+  ],
+  "atlas": {
+    "width": 1024,
+    "height": 1024,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "St_CrashHull_B",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 2126,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        48.0,
+        23.0,
+        24.0
+      ],
+      "centre": [
+        0.0,
+        11.5,
+        0.0
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [
+    {
+      "c": [
+        0.0,
+        2.0,
+        0.0
+      ],
+      "s": [
+        48.0,
+        4.0,
+        16.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        2.0,
+        -10.0
+      ],
+      "s": [
+        40.0,
+        4.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        2.0,
+        10.0
+      ],
+      "s": [
+        40.0,
+        4.0,
+        4.0
+      ]
+    }
+  ],
+  "geometryHash": "c85d4dfa3f8fa157",
+  "glbHash": "4c3096cf1cbd657a",
+  "textureHash": {
+    "storm_a": "bd5096fb95bb4197",
+    "storm_ab": "bd5096fb95bb4197",
+    "storm_b": "e157bc4df1c078fb",
+    "storm_bb": "e157bc4df1c078fb",
+    "storm_c": "99f0b49aa26cf316",
+    "storm_cb": "99f0b49aa26cf316",
+    "storm_d": "b4b1bacec54f0965",
+    "storm_db": "b4b1bacec54f0965",
+    "storm_e": "e8fe505a3f16ad6b",
+    "storm_eb": "e8fe505a3f16ad6b"
+  },
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/St_CrashHull_B.glb",
+    "texture:storm_a": "assets/kit/textures/St_CrashHull_B__storm_a.png",
+    "texture:storm_ab": "assets/kit/textures/St_CrashHull_B__storm_ab.png",
+    "texture:storm_b": "assets/kit/textures/St_CrashHull_B__storm_b.png",
+    "texture:storm_bb": "assets/kit/textures/St_CrashHull_B__storm_bb.png",
+    "texture:storm_c": "assets/kit/textures/St_CrashHull_B__storm_c.png",
+    "texture:storm_cb": "assets/kit/textures/St_CrashHull_B__storm_cb.png",
+    "texture:storm_d": "assets/kit/textures/St_CrashHull_B__storm_d.png",
+    "texture:storm_db": "assets/kit/textures/St_CrashHull_B__storm_db.png",
+    "texture:storm_e": "assets/kit/textures/St_CrashHull_B__storm_e.png",
+    "texture:storm_eb": "assets/kit/textures/St_CrashHull_B__storm_eb.png",
+    "preview:storm_a": "assets/kit/previews/St_CrashHull_B__storm_a.png",
+    "preview:storm_ab": "assets/kit/previews/St_CrashHull_B__storm_ab.png",
+    "preview:storm_b": "assets/kit/previews/St_CrashHull_B__storm_b.png",
+    "preview:storm_bb": "assets/kit/previews/St_CrashHull_B__storm_bb.png",
+    "preview:storm_c": "assets/kit/previews/St_CrashHull_B__storm_c.png",
+    "preview:storm_cb": "assets/kit/previews/St_CrashHull_B__storm_cb.png",
+    "preview:storm_d": "assets/kit/previews/St_CrashHull_B__storm_d.png",
+    "preview:storm_db": "assets/kit/previews/St_CrashHull_B__storm_db.png",
+    "preview:storm_e": "assets/kit/previews/St_CrashHull_B__storm_e.png",
+    "preview:storm_eb": "assets/kit/previews/St_CrashHull_B__storm_eb.png"
+  },
+  "timings": {
+    "build": 0.06,
+    "mesh": 0.059,
+    "bake": 2.286,
+    "render": 6.089
+  }
+}

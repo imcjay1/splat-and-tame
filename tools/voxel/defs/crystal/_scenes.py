@@ -66,35 +66,69 @@ SCENES = {
 GROUND = {"crystal": dict(top="grass", soil="stone", path="path"), "storm": dict(top="grass", soil="soil", path="path")}
 
 
+def _patch(asset, n=3, step=16, cy=0, extra=()):
+    return [(asset, (i - (n - 1) / 2) * step, (j - (n - 1) / 2) * step, 0, 0) for i in range(n) for j in range(n)] + list(extra)
+
+
+SCENES3 = {
+    "crystal": [
+        ("ground_ice", _patch("X_Ground_Ice_16_A") + [("X_Crystal_M_A", 0, 0, 0, 0)], None),
+        ("ground_frost_lilac", [("X_Ground_Frost_32_A", -16, 0, 0, 0), ("X_Ground_Lilac_32_B", 16, 0, 0, 0),
+                                ("X_Ground_Cracked_32_C", -16, 32, 0, 0), ("X_Ground_Ice_32_B", 16, 32, 0, 0)], None),
+        ("heroes_a", [("X_FrozenFallWall_A", -18, -14, 0), ("X_CathedralSpire_A", 14, -10, 0), ("X_AuroraPylon_A", 0, 14, 0),
+                      ("X_MirrorLakeRim_A", -22, 14, 0)], "meadow"),
+        ("crown", [("X_CrownLeg_A", -22, -22, 0, 0), ("X_CrownLeg_B", 22, -22, 0, 0), ("X_CrownLeg_C", 0, 24, 0, 0), ("X_CrownFloor_A", 0, 0, 0, 88)], None),
+    ],
+    "storm": [
+        ("ground_flags", _patch("St_Ground_Flags_16_A") + [("St_BoltStoneNF_A", 0, 0, 0, 0)], None),
+        ("ground_wet_scorch", [("St_Ground_Wet_32_A", -16, 0, 0, 0), ("St_Ground_Scorch_32_B", 16, 0, 0, 0),
+                               ("St_Ground_Flags_32_C", 0, 32, 0, 0)], None),
+        ("cloud_floor", [("St_CloudFloor_32_A", -16, -16, 0, 0), ("St_CloudFloor_32_B", 16, -16, 0, 0),
+                         ("St_CloudFloor_Edge_32_A", -16, -48, 0, 0), ("St_CloudFloor_Edge_32_B", 16, -48, 0, 0),
+                         ("St_CloudTree_M_A", 0, -16, 0, 8), ("St_StormFlower_A", 10, -10, 0, 8)], None),
+        ("cliffs", [("St_CliffWall_H16_A", -16, 14, 0, 0), ("St_CliffWall_H16_B", 16, 14, 0, 0),
+                    ("St_CliffWall_H32_A", -16, -6, 0, 0), ("St_CliffWall_H48_A", 16, -6, 0, 0)], "meadow"),
+        ("crash_site", [("St_CrashHull_A", -8, -8, 0), ("St_CrashEnvelope_A", 14, 8, 0), ("St_CrashDebris_A", -18, 12, 0)], "meadow"),
+        ("heroes", [("St_RodArray_A", -16, -12, 0), ("St_Observatory_A", 18, -10, 0), ("St_TurbineFarm_A", 0, 14, 0)], "meadow"),
+        ("mooring", [("St_MooringMast_A", -10, -8, 0), ("St_Gangway_A", 8, 0, 0), ("St_MooringCrates_A", 18, 10, 0),
+                     ("St_OutpostHutStorm_A", -18, 12, 0), ("St_UpgradeStandStorm_A", 0, 14, 0)], "meadow"),
+    ],
+}
+
+GROUPS3 = {
+    "crystal": {
+        "ground_tiles": " ".join(f"Ground_{k}_{s}" for s in (16, 32) for k in ("Ice", "Frost", "Lilac", "Cracked")),
+        "heroes": "FrozenFallWall CathedralSpire GeodeWalkIn MirrorLakeRim AuroraPylon CrownFloor CrownLeg",
+    },
+    "storm": {
+        "ground_tiles": " ".join(f"Ground_{k}_{s}" for s in (16, 32) for k in ("Flags", "Wet", "Scorch")),
+        "cloud_floor": "CloudFloor_16 CloudFloor_32 CloudFloor_Edge_16 CloudFloor_Edge_32 CloudFloor_CornerOut_16 CloudFloor_CornerIn_16 CloudBridge_32 FogWall_32",
+        "cliffs_neonfree": "CliffWall_H16 CliffWall_H32 CliffWall_H48 LightningLaneNF BoltStoneNF ChargedRockNF",
+        "heroes": "RodArray Observatory CrashHull CrashEnvelope CrashDebris TurbineFarm",
+        "outpost_mooring": "UpgradeStandStorm OutpostHutStorm MooringMast Gangway MooringCrates",
+    },
+}
+
+
 def run(setname, names=()):
-    for n, pl in SCENES[setname]:
-        pl = [(a, x, -z, yaw) for (a, x, z, yaw) in pl]  # +Z is the back of the scene (the camera sees -Z faces)
+    todo = [(n, pl, g, "v2") for n, pl in SCENES[setname] for g in [None]] + [(n, pl, g, "v3") for n, pl, g in SCENES3[setname]]
+    for n, pl, gr, ver in todo:
+        if ver == "v2":
+            pl = [(a, x, -z, yaw) for (a, x, z, yaw) in pl]
+            ground = meadow(**GROUND[setname]); size = (72, 56, 56)
+        else:
+            pl = [(p[0], p[1], -p[2], p[3]) + tuple(p[4:]) for p in pl]
+            ground = meadow(**GROUND[setname]) if gr == "meadow" else None
+            size = (80, 60, 80) if n.startswith("ground") or n in ("crown", "cloud_floor") else (72, 60, 56)
         if names and n not in names:
             continue
-        out = os.path.join(OUT, f"vignette_{setname}_{n}_v2.png")
+        out = os.path.join(OUT, f"vignette_{setname}_{n}_{ver}.png")
         try:
-            t = _sheets.scene(setname, pl, size_studs=(72, 56, 56), ground=meadow(**GROUND[setname]), out=out,
-                              title=f"{setname}: {n}")
+            t = _sheets.scene(setname, pl, size_studs=size, ground=ground, out=out, title=f"{setname}: {n}")
             print(n, t, "tris ->", os.path.relpath(out, kit.REPO))
         except Exception as e:
             import traceback; traceback.print_exc()
             print(n, "FAILED", repr(e))
-
-
-GROUPS = {
-    "crystal": {
-        "clusters": "Crystal_S Crystal_M Crystal_L Crystal_XL IceSpire_L CrystalBush CrystalFlower StarSparkle",
-        "trees_rocks": "GlassTree_M GlassTree_L FrostPine_M FrostPine_L IceBoulder Geode_Split SnowDrift",
-        "terrain": "GeodeCliff CavernArch CavernWall GlacierStep FrozenFall IcePlate MirrorPool GlintPool IcicleRow IceBridge_16",
-        "structures_props": "PrismPillar PrismArch LightPillar ShardFence_Run ShardFence_Post FrostbellChapel FrostBell QuarryCrane MineCart CrystalLamp Sledge",
-    },
-    "storm": {
-        "rods_machines": "LightningRod_M LightningRod_L RodTower TeslaCoil Turbine TurbineSmall WeatherVane WindSock",
-        "rocks_terrain": "SlateSpire BoltStone ChargedRock HailMound KnifeRidge RuinTower SlateTerrace LightningLane CycloneRing CalmStones",
-        "cloud_plants": "CloudShelf_16 CloudTree_M CloudTree_L CloudTerrace CloudWisp StormFlower MarshReeds Puddle StaticPool BounceVent",
-        "airship_buildings": "Dock AirshipHull AirshipBalloon AirshipProp Anvil AnvilForge RainBarrel RainOutpost",
-    },
-}
 
 
 def sheets(setname):
@@ -102,3 +136,6 @@ def sheets(setname):
     for grp, names in GROUPS[setname].items():
         _sheets.contact(setname, [pre + n for n in names.split()],
                         out=os.path.join(OUT, f"contact_{setname}_{grp}_v2.png"), cols=6, cell=300)
+    for grp, names in GROUPS3[setname].items():
+        _sheets.contact(setname, [pre + n for n in names.split()],
+                        out=os.path.join(OUT, f"contact_{setname}_{grp}_v3.png"), cols=6, cell=300)

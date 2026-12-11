@@ -1,0 +1,157 @@
+{
+  "name": "X_Ground_Cracked_32_C",
+  "kitId": "X_Ground_Cracked_32_C",
+  "def": "tools/voxel/defs/crystal/X_Ground_Cracked_32.py",
+  "variant": "C",
+  "group": "crystal",
+  "category": "tile",
+  "example": false,
+  "tier": "S",
+  "texture": "unique",
+  "tags": [
+    "terrain",
+    "ground",
+    "walkable",
+    "tileable"
+  ],
+  "solid": false,
+  "island": "crystal",
+  "palettes": [
+    "crystal_a",
+    "crystal_ab",
+    "crystal_b",
+    "crystal_bb",
+    "crystal_c",
+    "crystal_cb",
+    "crystal_d",
+    "crystal_db",
+    "crystal_e",
+    "crystal_eb"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    64,
+    9,
+    64
+  ],
+  "span": 64,
+  "footprintStuds": [
+    32.0,
+    4.5,
+    32.0
+  ],
+  "meshSizeStuds": [
+    32.0,
+    4.5,
+    32.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -2.25,
+    -0.0
+  ],
+  "groundY": 4.0,
+  "closedSides": [
+    "+x",
+    "-x",
+    "+z",
+    "-z"
+  ],
+  "tris": 52,
+  "budget": 1200,
+  "overBudget": false,
+  "voxelCount": 32790,
+  "roles": [
+    "grass",
+    "ice",
+    "ice.light",
+    "ice.shade",
+    "snow",
+    "soil"
+  ],
+  "atlas": {
+    "width": 512,
+    "height": 512,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "X_Ground_Cracked_32_C",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 52,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        32.0,
+        4.5,
+        32.0
+      ],
+      "centre": [
+        0.0,
+        2.25,
+        0.0
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [
+    {
+      "c": [
+        0.0,
+        2.0,
+        0.0
+      ],
+      "s": [
+        32.0,
+        4.0,
+        32.0
+      ]
+    }
+  ],
+  "geometryHash": "4316450e3b589d36",
+  "glbHash": "042e94aaf4b567ee",
+  "textureHash": {
+    "crystal_a": "ab17a7564e468d79",
+    "crystal_ab": "a8f880a730120d37",
+    "crystal_b": "95a1606f684b6c26",
+    "crystal_bb": "cd65f776e54bd5b2",
+    "crystal_c": "8693a28ea90f17d3",
+    "crystal_cb": "214b1ed68a6b99a9",
+    "crystal_d": "58641069d7ef7090",
+    "crystal_db": "1f1ab72bfbc7f117",
+    "crystal_e": "7a86969782bd16bf",
+    "crystal_eb": "88d6cbfa8c0aac1d"
+  },
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/X_Ground_Cracked_32_C.glb",
+    "texture:crystal_a": "assets/kit/textures/X_Ground_Cracked_32_C__crystal_a.png",
+    "texture:crystal_ab": "assets/kit/textures/X_Ground_Cracked_32_C__crystal_ab.png",
+    "texture:crystal_b": "assets/kit/textures/X_Ground_Cracked_32_C__crystal_b.png",
+    "texture:crystal_bb": "assets/kit/textures/X_Ground_Cracked_32_C__crystal_bb.png",
+    "texture:crystal_c": "assets/kit/textures/X_Ground_Cracked_32_C__crystal_c.png",
+    "texture:crystal_cb": "assets/kit/textures/X_Ground_Cracked_32_C__crystal_cb.png",
+    "texture:crystal_d": "assets/kit/textures/X_Ground_Cracked_32_C__crystal_d.png",
+    "texture:crystal_db": "assets/kit/textures/X_Ground_Cracked_32_C__crystal_db.png",
+    "texture:crystal_e": "assets/kit/textures/X_Ground_Cracked_32_C__crystal_e.png",
+    "texture:crystal_eb": "assets/kit/textures/X_Ground_Cracked_32_C__crystal_eb.png",
+    "preview:crystal_a": "assets/kit/previews/X_Ground_Cracked_32_C__crystal_a.png",
+    "preview:crystal_ab": "assets/kit/previews/X_Ground_Cracked_32_C__crystal_ab.png",
+    "preview:crystal_b": "assets/kit/previews/X_Ground_Cracked_32_C__crystal_b.png",
+    "preview:crystal_bb": "assets/kit/previews/X_Ground_Cracked_32_C__crystal_bb.png",
+    "preview:crystal_c": "assets/kit/previews/X_Ground_Cracked_32_C__crystal_c.png",
+    "preview:crystal_cb": "assets/kit/previews/X_Ground_Cracked_32_C__crystal_cb.png",
+    "preview:crystal_d": "assets/kit/previews/X_Ground_Cracked_32_C__crystal_d.png",
+    "preview:crystal_db": "assets/kit/previews/X_Ground_Cracked_32_C__crystal_db.png",
+    "preview:crystal_e": "assets/kit/previews/X_Ground_Cracked_32_C__crystal_e.png",
+    "preview:crystal_eb": "assets/kit/previews/X_Ground_Cracked_32_C__crystal_eb.png"
+  },
+  "timings": {
+    "build": 0.016,
+    "mesh": 0.017,
+    "bake": 0.506,
+    "render": 4.366
+  }
+}

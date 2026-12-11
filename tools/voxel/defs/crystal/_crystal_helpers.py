@@ -335,3 +335,63 @@ def glass_tree2(g, cx, cz, roles, trunk_h, tw, nl, limb_h, lobe_h, reach, seed=0
     g.grass_cap("grass", depth=1, drip=1, under=("rock",))
     edge_hi(g, ("grass",), "grass.light")
     glow_dots(g, g.exposed_side() & (g.Y > ty + 4) & g.is_any("leaf", "leaf_alt", "leaf.light", "leaf_alt.light"), 5, seed=1)
+
+
+# ---------------------------------------------------------------- ground tiles (v3)
+def _band(n, centre, half):
+    return np.abs(n - centre) < half
+
+
+def ground_tile(g, ctx, kind, bumps=0, seed=0):
+    """Walkable ground tile, T x T voxels (32 = 16 studs, 64 = 32 studs), 9 tall, walkable top at row 8 (the kit's
+    ground_y), soil below a three-voxel cap. Every pattern wraps at the tile edge (noise `period=T`), so tiles abut with
+    no seam. Contrast comes from patterning, hairline cracks and tiny raised studs, never from dark ground: every top
+    colour used here stays within the island's creature-readability band (crystal tops L* 77 to 97, storm tops at or
+    below the lawn)."""
+    T = g.W
+    top = (g.Y >= 5) & (g.Y < 8)
+    surf = g.Y == 7
+    g.box(0, 0, 0, T, 5, T, "soil")
+    k = T / 32.0
+
+    def nz(scale, s, octaves=2):
+        return noise.value2d(T, T, scale * k ** 0.5 * 2 if False else scale, g.seed + s, octaves=octaves, period=T)[:, None, :]
+
+    if kind == "ice":            # blue-ice: wavy bands of ice and ice.light over frost
+        g.box(0, 5, 0, T, 8, T, "grass")
+        n = nz(8.0, seed + 1)
+        wave = (g.X * 0.5 + g.Z * 0.9 + n * 14.0) % 10.0
+        g.paint(top & (wave < 4.6), "ice")
+        g.paint(top & (wave < 0.9), "ice.shade")
+        g.paint(top & (wave >= 4.6) & (wave < 5.6), "ice.light")
+        g.paint(top & (nz(6.0, seed + 2) > 0.66), "ice.light")
+        g.paint(surf & (nz(5.0, seed + 3) > 0.78), "snow")
+        g.speckle(surf, "ice.shade", 0.012, seed=seed + 4)
+    elif kind == "frost":        # teal-frost: sky-blue frost patches with teal flecks
+        g.box(0, 5, 0, T, 8, T, "grass")
+        g.paint(top & (nz(7.0, seed + 1) > 0.55), "cloth2")
+        g.paint(top & (nz(5.0, seed + 2) > 0.7), "glass.light")
+        g.speckle(surf, "leaf.light", 0.03, seed=seed + 3)
+        g.speckle(surf, "grass.light", 0.10, seed=seed + 4)
+    elif kind == "lilac":        # lilac-crystal: lilac and pale stone patches, tiny lilac crystal studs
+        g.box(0, 5, 0, T, 8, T, "stone.light")
+        g.paint(top & (nz(7.0, seed + 1) > 0.4), "leaf_alt.light")
+        g.paint(top & (nz(5.0, seed + 4) > 0.66), "leaf_alt")
+        g.paint(top & (nz(4.5, seed + 2) > 0.74), "snow")
+        g.speckle(surf, "leaf_alt", 0.03, seed=seed + 3)
+    elif kind == "cracked":      # cracked-ice: snow with hairline ice.shade cracks and ice slabs
+        g.box(0, 5, 0, T, 8, T, "snow")
+        n = nz(9.0, seed + 1, 2)
+        g.paint(top & (nz(10.0, seed + 5) > 0.58), "grass")
+        g.paint(top & _band(n, 0.5, 0.022), "ice.shade")
+        n2 = nz(6.0, seed + 6, 2)
+        g.paint(top & _band(n2, 0.5, 0.016), "ice")
+        g.paint(top & (nz(5.0, seed + 7) > 0.74), "ice.light")
+    else:
+        raise ValueError(kind)
+    rng = np.random.default_rng(g.seed + seed + 9)
+    for i in range(bumps):
+        x, z = int(rng.integers(5, T - 7)), int(rng.integers(5, T - 7))
+        w = int(rng.integers(2, 4))
+        role = {"ice": "ice.light", "frost": "snow", "lilac": "leaf_alt", "cracked": "ice"}[kind]
+        g.box(x, 8, z, x + w, 9, z + w, role)

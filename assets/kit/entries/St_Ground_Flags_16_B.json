@@ -1,0 +1,157 @@
+{
+  "name": "St_Ground_Flags_16_B",
+  "kitId": "St_Ground_Flags_16_B",
+  "def": "tools/voxel/defs/storm/St_Ground_Flags_16.py",
+  "variant": "B",
+  "group": "storm",
+  "category": "tile",
+  "example": false,
+  "tier": "S",
+  "texture": "unique",
+  "tags": [
+    "terrain",
+    "ground",
+    "walkable",
+    "tileable"
+  ],
+  "solid": false,
+  "island": "storm",
+  "palettes": [
+    "storm_a",
+    "storm_ab",
+    "storm_b",
+    "storm_bb",
+    "storm_c",
+    "storm_cb",
+    "storm_d",
+    "storm_db",
+    "storm_e",
+    "storm_eb"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    32,
+    9,
+    32
+  ],
+  "span": 32,
+  "footprintStuds": [
+    16.0,
+    4.5,
+    16.0
+  ],
+  "meshSizeStuds": [
+    16.0,
+    4.5,
+    16.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -2.25,
+    -0.0
+  ],
+  "groundY": 4.0,
+  "closedSides": [
+    "+x",
+    "-x",
+    "+z",
+    "-z"
+  ],
+  "tris": 34,
+  "budget": 600,
+  "overBudget": false,
+  "voxelCount": 8200,
+  "roles": [
+    "grass",
+    "grass.light",
+    "grass.shade",
+    "rock.light",
+    "soil",
+    "stone.shade"
+  ],
+  "atlas": {
+    "width": 256,
+    "height": 256,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "St_Ground_Flags_16_B",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 34,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        16.0,
+        4.5,
+        16.0
+      ],
+      "centre": [
+        0.0,
+        2.25,
+        0.0
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [
+    {
+      "c": [
+        0.0,
+        2.0,
+        0.0
+      ],
+      "s": [
+        16.0,
+        4.0,
+        16.0
+      ]
+    }
+  ],
+  "geometryHash": "a6fee75c88899b15",
+  "glbHash": "32aba4140cf0d2d0",
+  "textureHash": {
+    "storm_a": "5f97844274f63e48",
+    "storm_ab": "2949c5b69a3f8fa8",
+    "storm_b": "f512b315f2e6ec8f",
+    "storm_bb": "f2dfbd03f936be26",
+    "storm_c": "2bc4831297bcd6c2",
+    "storm_cb": "7858969d8e5be256",
+    "storm_d": "129e9d11f70607ff",
+    "storm_db": "9b69c9377ae552b2",
+    "storm_e": "7e7bcfd5874d2c4b",
+    "storm_eb": "c3502e08348a7f42"
+  },
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/St_Ground_Flags_16_B.glb",
+    "texture:storm_a": "assets/kit/textures/St_Ground_Flags_16_B__storm_a.png",
+    "texture:storm_ab": "assets/kit/textures/St_Ground_Flags_16_B__storm_ab.png",
+    "texture:storm_b": "assets/kit/textures/St_Ground_Flags_16_B__storm_b.png",
+    "texture:storm_bb": "assets/kit/textures/St_Ground_Flags_16_B__storm_bb.png",
+    "texture:storm_c": "assets/kit/textures/St_Ground_Flags_16_B__storm_c.png",
+    "texture:storm_cb": "assets/kit/textures/St_Ground_Flags_16_B__storm_cb.png",
+    "texture:storm_d": "assets/kit/textures/St_Ground_Flags_16_B__storm_d.png",
+    "texture:storm_db": "assets/kit/textures/St_Ground_Flags_16_B__storm_db.png",
+    "texture:storm_e": "assets/kit/textures/St_Ground_Flags_16_B__storm_e.png",
+    "texture:storm_eb": "assets/kit/textures/St_Ground_Flags_16_B__storm_eb.png",
+    "preview:storm_a": "assets/kit/previews/St_Ground_Flags_16_B__storm_a.png",
+    "preview:storm_ab": "assets/kit/previews/St_Ground_Flags_16_B__storm_ab.png",
+    "preview:storm_b": "assets/kit/previews/St_Ground_Flags_16_B__storm_b.png",
+    "preview:storm_bb": "assets/kit/previews/St_Ground_Flags_16_B__storm_bb.png",
+    "preview:storm_c": "assets/kit/previews/St_Ground_Flags_16_B__storm_c.png",
+    "preview:storm_cb": "assets/kit/previews/St_Ground_Flags_16_B__storm_cb.png",
+    "preview:storm_d": "assets/kit/previews/St_Ground_Flags_16_B__storm_d.png",
+    "preview:storm_db": "assets/kit/previews/St_Ground_Flags_16_B__storm_db.png",
+    "preview:storm_e": "assets/kit/previews/St_Ground_Flags_16_B__storm_e.png",
+    "preview:storm_eb": "assets/kit/previews/St_Ground_Flags_16_B__storm_eb.png"
+  },
+  "timings": {
+    "build": 0.001,
+    "mesh": 0.002,
+    "bake": 0.085,
+    "render": 3.032
+  }
+}

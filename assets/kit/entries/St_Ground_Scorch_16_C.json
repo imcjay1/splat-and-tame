@@ -1,0 +1,157 @@
+{
+  "name": "St_Ground_Scorch_16_C",
+  "kitId": "St_Ground_Scorch_16_C",
+  "def": "tools/voxel/defs/storm/St_Ground_Scorch_16.py",
+  "variant": "C",
+  "group": "storm",
+  "category": "tile",
+  "example": false,
+  "tier": "S",
+  "texture": "unique",
+  "tags": [
+    "terrain",
+    "ground",
+    "walkable",
+    "tileable"
+  ],
+  "solid": false,
+  "island": "storm",
+  "palettes": [
+    "storm_a",
+    "storm_ab",
+    "storm_b",
+    "storm_bb",
+    "storm_c",
+    "storm_cb",
+    "storm_d",
+    "storm_db",
+    "storm_e",
+    "storm_eb"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    32,
+    9,
+    32
+  ],
+  "span": 32,
+  "footprintStuds": [
+    16.0,
+    4.5,
+    16.0
+  ],
+  "meshSizeStuds": [
+    16.0,
+    4.5,
+    16.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -2.25,
+    -0.0
+  ],
+  "groundY": 4.0,
+  "closedSides": [
+    "+x",
+    "-x",
+    "+z",
+    "-z"
+  ],
+  "tris": 50,
+  "budget": 600,
+  "overBudget": false,
+  "voxelCount": 8214,
+  "roles": [
+    "accent.dark",
+    "grass",
+    "rock.light",
+    "scorch",
+    "scorch.light",
+    "soil"
+  ],
+  "atlas": {
+    "width": 256,
+    "height": 256,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "St_Ground_Scorch_16_C",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 50,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        16.0,
+        4.5,
+        16.0
+      ],
+      "centre": [
+        0.0,
+        2.25,
+        0.0
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [
+    {
+      "c": [
+        0.0,
+        2.0,
+        0.0
+      ],
+      "s": [
+        16.0,
+        4.0,
+        16.0
+      ]
+    }
+  ],
+  "geometryHash": "52ec5d74b317c561",
+  "glbHash": "cfd71a7ede35d829",
+  "textureHash": {
+    "storm_a": "3d0b834abd0a166a",
+    "storm_ab": "d85f9fda3845420e",
+    "storm_b": "24454aa3c3910243",
+    "storm_bb": "a9a3557ea35ad967",
+    "storm_c": "726c5c9980128137",
+    "storm_cb": "da372c7290fc4400",
+    "storm_d": "ee67d4326d46e207",
+    "storm_db": "5ee63afe0f9b5e7f",
+    "storm_e": "890f4a2d1908eebe",
+    "storm_eb": "43fd3b961ed7fcf2"
+  },
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/St_Ground_Scorch_16_C.glb",
+    "texture:storm_a": "assets/kit/textures/St_Ground_Scorch_16_C__storm_a.png",
+    "texture:storm_ab": "assets/kit/textures/St_Ground_Scorch_16_C__storm_ab.png",
+    "texture:storm_b": "assets/kit/textures/St_Ground_Scorch_16_C__storm_b.png",
+    "texture:storm_bb": "assets/kit/textures/St_Ground_Scorch_16_C__storm_bb.png",
+    "texture:storm_c": "assets/kit/textures/St_Ground_Scorch_16_C__storm_c.png",
+    "texture:storm_cb": "assets/kit/textures/St_Ground_Scorch_16_C__storm_cb.png",
+    "texture:storm_d": "assets/kit/textures/St_Ground_Scorch_16_C__storm_d.png",
+    "texture:storm_db": "assets/kit/textures/St_Ground_Scorch_16_C__storm_db.png",
+    "texture:storm_e": "assets/kit/textures/St_Ground_Scorch_16_C__storm_e.png",
+    "texture:storm_eb": "assets/kit/textures/St_Ground_Scorch_16_C__storm_eb.png",
+    "preview:storm_a": "assets/kit/previews/St_Ground_Scorch_16_C__storm_a.png",
+    "preview:storm_ab": "assets/kit/previews/St_Ground_Scorch_16_C__storm_ab.png",
+    "preview:storm_b": "assets/kit/previews/St_Ground_Scorch_16_C__storm_b.png",
+    "preview:storm_bb": "assets/kit/previews/St_Ground_Scorch_16_C__storm_bb.png",
+    "preview:storm_c": "assets/kit/previews/St_Ground_Scorch_16_C__storm_c.png",
+    "preview:storm_cb": "assets/kit/previews/St_Ground_Scorch_16_C__storm_cb.png",
+    "preview:storm_d": "assets/kit/previews/St_Ground_Scorch_16_C__storm_d.png",
+    "preview:storm_db": "assets/kit/previews/St_Ground_Scorch_16_C__storm_db.png",
+    "preview:storm_e": "assets/kit/previews/St_Ground_Scorch_16_C__storm_e.png",
+    "preview:storm_eb": "assets/kit/previews/St_Ground_Scorch_16_C__storm_eb.png"
+  },
+  "timings": {
+    "build": 0.002,
+    "mesh": 0.006,
+    "bake": 0.097,
+    "render": 3.336
+  }
+}
