@@ -8,6 +8,7 @@ local Chests = require(script.Parent.Chests)
 local BouncePads = require(script.Parent.BouncePads)
 local Glider = require(script.Parent.Glider)
 local WalkSpeed = require(script.Parent.WalkSpeed)
+local Summit = require(script.Parent.Summit)
 local WorldLookup = require(script.Parent.WorldLookup)
 
 local WorldService = {}
@@ -47,6 +48,7 @@ function WorldService.start()
 	safeStart("BouncePads", BouncePads.start)
 	safeStart("Glider", Glider.start)
 	safeStart("WalkSpeed", WalkSpeed.start)
+	safeStart("Summit", Summit.start)
 end
 
 return WorldService

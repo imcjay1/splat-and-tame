@@ -42,6 +42,7 @@ local Placement = require(script.Parent.Placement)
 local StageRolls = require(script.Parent.StageRolls)
 local ArtReady = require(script.Parent.ArtReady)
 local AlphaLogic = require(script.Parent.AlphaLogic)
+local StageHooks = require(script.Parent.StageHooks)
 local StageActivity = require(script.Parent.StageActivity)
 
 local A = World.CreatureAttributes
@@ -49,6 +50,7 @@ local ECON = Config.Economy
 local FLOCK = ECON.flock
 local ALPHA = ECON.alpha
 local STAGE_CHECK_EVERY = 0.5 -- seconds between presence checks (stage activity is not frame-critical)
+local LEGACY_ZONE_WARN_GRACE = 60 -- seconds before a legacy island with no SpawnZone is reported
 local STAGE_ZONE_RETRY = 5 -- seconds between looks for a stage's SpawnZone parts until they exist
 local WORLD_SERVICE_RETRY = 5 -- seconds between looks for WorldService until it exists
 
@@ -185,6 +187,7 @@ local alphaLost: (live: any) -> () = function() end -- set in the Alphas section
 local counter = 0
 local outlineCount = 0
 local started = false
+local startClock = os.clock()
 local frame = 0
 local lastMaintain = 0
 local DEBUG_STATS = RunService:IsStudio() -- CreatureStepMs only exists in Studio
@@ -404,6 +407,9 @@ local function ensureZones(isl: IslandState): boolean
 	if not model then
 		return false
 	end
+	if model:FindFirstChild(World.Folders.Stages) then
+		return false -- built by BuildStages: per-stage spawning owns this island, no legacy scan or warning
+	end
 	for _, d in model:GetDescendants() do
 		-- stage SpawnZones live inside this island model too (Stages.<StageId>); they belong to per-stage
 		-- spawning, so the legacy whole-island zone list must not swallow them
@@ -412,7 +418,9 @@ local function ensureZones(isl: IslandState): boolean
 			table.insert(isl.zones, zoneFromPart(d))
 		end
 	end
-	if #isl.zones == 0 and not isl.warned then
+	-- An island with a Stages folder returned above (stage spawning owns it). The rest warn once, after a
+	-- grace for late streaming.
+	if not isl.warned and StageHooks.legacyZoneWarning(false, #isl.zones > 0, os.clock() - startClock, LEGACY_ZONE_WARN_GRACE) then
 		isl.warned = true
 		warn("CreatureService: island " .. isl.id .. " has no SpawnZone part")
 	end
@@ -868,11 +876,34 @@ local function alphaRarities(st: StageState, def: any): { string }
 	return list
 end
 
+-- The stage's AlphaSpot (tag AlphaSpot, attribute StageId, Radius) as a roaming zone: the square inscribed in
+-- the radius circle, so the Alpha spawns and wanders within Radius of the spot. nil without a spot.
+local function alphaZonesFor(stageId: string): { Zones.Zone }?
+	for _, inst in CollectionService:GetTagged(World.Tags.AlphaSpot) do
+		if inst:IsA("BasePart") and inst:GetAttribute(World.StageAttributes.StageId) == stageId then
+			local side = StageHooks.alphaBoxSide(StageHooks.alphaRadius(inst:GetAttribute("Radius")))
+			local p = inst.Position
+			return { Zones.make(p.X, p.Y, p.Z, side, 8, side, 0) }
+		end
+	end
+	return nil
+end
+
+local warnedNoSpot: { [string]: boolean } = {}
+
 local function spawnAlpha(player: Player, st: StageState, def: any, state: AlphaLogic.State)
+	local zones = alphaZonesFor(st.id)
+	if not zones then
+		if not warnedNoSpot[st.id] then
+			warnedNoSpot[st.id] = true
+			warn("CreatureService: stage " .. st.id .. " has no AlphaSpot, its Alpha uses the stage SpawnZone")
+		end
+		zones = st.zones
+	end
 	local live = spawnCreature({
 		def = def, islandId = st.cfg.island, island = nil, stage = nil, stageId = st.id, stageOrder = st.order,
 		toughness = st.cfg.toughness, homeStage = st.id, gateStageId = st.id, alpha = true,
-		scaleMul = AlphaLogic.scale(ALPHA), zones = st.zones, available = alphaRarities(st, def),
+		scaleMul = AlphaLogic.scale(ALPHA), zones = zones :: { Zones.Zone }, available = alphaRarities(st, def),
 		isFlock = false, reservedFor = player.UserId, source = "Alpha", speedMul = 0.7, ring = true,
 	})
 	if not live then
@@ -889,9 +920,7 @@ local function offerAlpha(player: Player, stageId: string, first: boolean)
 	if not st or not AlphaLogic.speciesFor(st.cfg) then
 		return
 	end
-	local data = DataService.get(player)
-	local tamedSet = if data and type((data :: any).alphasTamed) == "table" then (data :: any).alphasTamed else nil
-	if not AlphaLogic.eligible(first, tamedSet, stageId) then
+	if not StageHooks.alphaOffered(first, DataService.isAlphaTamed(player, stageId)) then
 		return
 	end
 	local byStage = alphaStates[player.UserId]
@@ -924,11 +953,8 @@ local function alphaTamed(player: Player, live: Live)
 	if state then
 		AlphaLogic.onTamed(state)
 	end
-	-- Economy may add DataService.markAlphaTamed(player, stageId) (contract request); until then the
-	-- tamed flag lives for this session only
-	local f = (DataService :: any).markAlphaTamed
-	if sid and type(f) == "function" then
-		pcall(f, player, sid)
+	if sid then
+		DataService.markAlphaTamed(player, sid) -- persisted, so a tamed Alpha is never offered again
 	end
 end
 
@@ -1790,6 +1816,54 @@ end
 -- Golden Flock per stage (world spec 3.4): perPlayer creatures in each player's current stage, in the
 -- hub ring for players at home, capped at FLOCK.maxCount in total. Members use their stage's species,
 -- toughness and incomeScale (via stageOrder).
+-- Where the flock gathers: the stage's FlockNest (tag FlockNest, attribute StageId), or at home the hub
+-- fountain's FlockRing (tag FlockRing, else the part named FlockRing under Workspace.Hub; attribute
+-- Radius). Returns minX, maxX, minZ, maxZ and the part's Y, or nil to keep the usual sweep.
+local function gatherArea(stageId: string?, referenceX: number?, referenceZ: number?): (number?, number?, number?, number?, number?)
+	local part: BasePart? = nil
+	local radius = StageHooks.NEST_DEFAULT_RADIUS
+	if stageId then
+		local found: { BasePart } = {}
+		for _, inst in CollectionService:GetTagged(World.Tags.FlockNest) do
+			if inst:IsA("BasePart") and inst:GetAttribute(World.StageAttributes.StageId) == stageId then
+				table.insert(found, inst)
+			end
+		end
+		local pts = {}
+		for _, f in found do
+			table.insert(pts, { x = f.Position.X, z = f.Position.Z })
+		end
+		local i = StageHooks.pickNearest(pts, referenceX or 0, referenceZ or 0)
+		part = if i then found[i] else nil
+		if part then
+			radius = StageHooks.radius(part:GetAttribute("Radius"), radius, 4, 60)
+		end
+	else
+		radius = StageHooks.RING_DEFAULT_RADIUS
+		for _, inst in CollectionService:GetTagged(World.Tags.FlockRing) do
+			if inst:IsA("BasePart") then
+				part = inst
+				break
+			end
+		end
+		if not part then
+			local hub = Workspace:FindFirstChild(World.Folders.Hub)
+			local named = if hub then hub:FindFirstChild(World.Tags.FlockRing, true) else nil
+			if named and named:IsA("BasePart") then
+				part = named
+			end
+		end
+		if part then
+			radius = StageHooks.radius(part:GetAttribute("Radius"), radius, 6, 80)
+		end
+	end
+	if not part then
+		return nil, nil, nil, nil, nil
+	end
+	local a, b, c, d = StageHooks.gatherBounds(part.Position.X, part.Position.Z, radius)
+	return a, b, c, d, part.Position.Y
+end
+
 local function spawnStageFlock(): number
 	local keys: { string } = {}
 	local homeOrder = 0
@@ -1821,7 +1895,10 @@ local function spawnStageFlock(): number
 			local bMinX: number?, bMaxX: number?, bMinZ: number?, bMaxZ: number?, refY: number? = nil, nil, nil, nil, nil
 			local zones: { Zones.Zone } = state.zones
 			if isHome then
-				bMinX, bMaxX, bMinZ, bMaxZ, refY = hubBounds(true)
+				bMinX, bMaxX, bMinZ, bMaxZ, refY = gatherArea(nil)
+				if not bMinX then
+					bMinX, bMaxX, bMinZ, bMaxZ, refY = hubBounds(true) -- no FlockRing built: the old flyover
+				end
 				if bMinX and bMaxX and bMinZ and bMaxZ and refY then
 					zones = { Zones.make((bMinX + bMaxX) * 0.5, refY, (bMinZ + bMaxZ) * 0.5, bMaxX - bMinX, 4, bMaxZ - bMinZ, 0) }
 				end
@@ -1831,6 +1908,12 @@ local function spawnStageFlock(): number
 					bMinX, bMaxX = math.min(bMinX :: number, z.cx - z.hx), math.max(bMaxX :: number, z.cx + z.hx)
 					bMinZ, bMaxZ = math.min(bMinZ :: number, z.cz - z.hz), math.max(bMaxZ :: number, z.cz + z.hz)
 					refY = math.max(refY :: number, Zones.floorY(z))
+				end
+				local z1 = state.zones[1]
+				local nMinX, nMaxX, nMinZ, nMaxZ, nY = gatherArea(state.id, if z1 then z1.cx else nil, if z1 then z1.cz else nil)
+				if nMinX and nMaxX and nMinZ and nMaxZ and nY then
+					bMinX, bMaxX, bMinZ, bMaxZ, refY = nMinX, nMaxX, nMinZ, nMaxZ, nY -- gather at the nest
+					zones = { Zones.make((nMinX + nMaxX) * 0.5, nY, (nMinZ + nMaxZ) * 0.5, nMaxX - nMinX, 4, nMaxZ - nMinZ, 0) }
 				end
 			end
 			if bMinX and bMaxX and bMinZ and bMaxZ and refY and #zones > 0 then
