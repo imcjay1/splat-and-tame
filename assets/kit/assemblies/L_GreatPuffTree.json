@@ -7,12 +7,12 @@
   "placement": {
     "island": "Meadow",
     "islandLocal": [
-      320,
+      280,
       125,
       192
     ],
     "yaw": 0,
-    "note": "centre of cell (2,1), the north half of the stage 20 summit, at the summit floor. The east corridor lines up with the stage 19 -> 20 gate at x 384, z 192."
+    "note": "cell (2,1), the north half of the stage 20 summit, 40 studs west of the cell centre, at the summit floor; Meadow_20.json references it at stage-local (-40, 0, 0). The stage 19 -> 20 gate (island x 384, z 192) is 104 studs due east, on the root avenue's axis. The west roots overhang the massif cliff at island x about 252."
   },
   "dimensions": {
     "heightAboveAnchor": 196.0,
@@ -587,13 +587,14 @@
   "walkable": [
     "Hollow: plank floor at y 0 inside the alcove (x -6..6, z 9..20), 14 studs of headroom; players reach about 10 studs in (the trunk collider's front face is at z 11.5). Chest or egg altar spot. The floor is art only: the summit terrain under it must reach y 0 (or add a 12 x 1 x 12 floor Part).",
     "Front steps: 0.5-stud stone steps from the hollow to the plaza (detail piece).",
-    "East corridor: x 14..80, |z| < 10 is clear of roots from the ground to y 14; the stage 19 -> 20 gate (16 wide) fits in it.",
+    "East avenue: local x 14..104, |z| < 10 is clear of roots up to y 14. The stage 19 -> 20 gate is at local x 104 (island x 384, z 192), so arriving players look straight down the avenue at the trunk, framed by the two long roots. The two long east roots sink below the plaza floor from about local x 53 (island 333) and their tips end buried at local x 72 to 74, y -16: layout must not cut the plaza terrain there. Their wedge colliders are buried the same way and only the part above y 0 matters.",
+    "West roots (v2 placement): RootW, RootNW and RootSW reach island x 238 to 244, 8 to 14 studs past the summit's west cliff edge (island x about 252), with their tips at local y -3 (island 122). They overhang the massif cliff by design. Their wedge colliders overhang with them (bottom face at local y -1), so players can walk out along those three roots over the drop, exactly as far as the art goes; the fall barrier on that edge should sit outside the root tips (island x 236 or less) or be dropped there.",
     "Roots (v2): all six roots have a walk-up wedge fitted to the root's own path (slopes 18 to 30 degrees), so players climb them instead of clipping through. The front corners of the flare either side of the hollow (x 6..20, z 6..21, below y 16) have no collider of their own (budget of 8 parts): the RootSE and RootSW ramps and the trunk cylinder cover most of it; expect a little clipping at the very corners.",
     "Nothing above y 16 is walkable; the canopy has no collision."
   ],
   "build": {
     "cavityCellsFilled": 0,
-    "seconds": 36.0
+    "seconds": 106.4
   },
   "validation": "pass: every visible voxel face meshed exactly once, every vertex on its tier's lattice, atlases at most 1024 px, every piece under 10,000 tris"
 }
