@@ -1,0 +1,103 @@
+{
+  "name": "L_SugarloafSpire_Arch",
+  "def": "tools/voxel/defs/landmarks/L_SugarloafSpire.py",
+  "variant": null,
+  "category": "landmark",
+  "tags": [
+    "landmark",
+    "landmark_piece",
+    "detail"
+  ],
+  "island": "candy",
+  "palettes": [
+    "candy"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    70,
+    48,
+    16
+  ],
+  "footprintStuds": [
+    35.0,
+    24.0,
+    8.0
+  ],
+  "meshSizeStuds": [
+    35.0,
+    24.0,
+    8.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -11.0,
+    -29.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 1408,
+  "budget": 10000,
+  "overBudget": false,
+  "voxelCount": 3148,
+  "atlas": {
+    "width": 512,
+    "height": 512,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "L_SugarloafSpire_Arch",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 1388,
+      "size": [
+        35.0,
+        24.0,
+        8.0
+      ],
+      "centre": [
+        0.0,
+        11.0,
+        29.0
+      ],
+      "transparency": 0.0,
+      "colour": null
+    },
+    {
+      "name": "L_SugarloafSpire_Arch_Glow",
+      "material": "Neon",
+      "textured": false,
+      "tris": 20,
+      "size": [
+        24.5,
+        2.5,
+        1.5
+      ],
+      "centre": [
+        -0.25,
+        10.75,
+        27.75
+      ],
+      "transparency": 0.0,
+      "colour": {
+        "candy": "#8FF0D0"
+      }
+    }
+  ],
+  "geometryHash": "c5f42cb300e7e880",
+  "textureHash": {
+    "candy": "289e5fc4344760d6"
+  },
+  "files": {
+    "glb": "assets/kit/meshes/L_SugarloafSpire_Arch.glb",
+    "texture:candy": "assets/kit/textures/L_SugarloafSpire_Arch__candy.png",
+    "preview:candy": "assets/kit/previews/L_SugarloafSpire__candy.png"
+  },
+  "landmark": "L_SugarloafSpire",
+  "piece": "Arch",
+  "assembly": "assets/kit/assemblies/L_SugarloafSpire.json",
+  "roblox": {
+    "model": null,
+    "textures": {}
+  }
+}

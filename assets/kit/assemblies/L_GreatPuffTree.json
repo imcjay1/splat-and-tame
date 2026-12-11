@@ -37,7 +37,7 @@
     "lod0Tris": 12094,
     "lod0TrisMax": 30000,
     "lod0Meshes": 7,
-    "farTris": 860,
+    "farTris": 716,
     "meshesIncludingFar": 8,
     "meshesMax": 8,
     "neonParts": 2,
@@ -291,17 +291,17 @@
   ],
   "far": {
     "kit": "L_GreatPuffTree_Far",
-    "tris": 860,
+    "tris": 716,
     "block": 8.0,
     "offset": [
-      12.0,
-      92.0,
-      -4.0
+      4.0,
+      100.0,
+      0.0
     ],
     "size": [
-      120.0,
-      216.0,
-      88.0
+      88.0,
+      200.0,
+      64.0
     ],
     "glb": "assets/kit/meshes/L_GreatPuffTree_Far.glb"
   },
@@ -461,6 +461,6 @@
   ],
   "build": {
     "cavityCellsFilled": 0,
-    "seconds": 50.7
+    "seconds": 23.9
   }
 }

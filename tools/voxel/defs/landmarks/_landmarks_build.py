@@ -167,7 +167,7 @@ def build(name, write=True, verbose=True):
 
     # far silhouette: coarse blocks, one textured part, no Neon
     fcfg = out.get("far", {})
-    fg = lk.far_grid(g, fcfg.get("block", 4), threshold=fcfg.get("threshold", 0.3))
+    fg = lk.far_grid(g, fcfg.get("block", 4), threshold=fcfg.get("threshold", 0.3), min_y=fcfg.get("min_y"))
     for fn in fcfg.get("post", []):
         fn(fg)
     lk.fill_cavities(fg)

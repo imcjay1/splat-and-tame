@@ -328,7 +328,7 @@ def upsample_occ(coarse: LGrid, fine: LGrid) -> np.ndarray:
 
 
 def far_grid(g: LGrid, f: int, threshold: float = 0.3, keep_roles_from=None, seed: int = 0,
-             skip_roles: tuple[str, ...] = ("glow",)) -> LGrid:
+             skip_roles: tuple[str, ...] = ("glow",), min_y: float | None = None) -> LGrid:
     """Downsample the mass grid by f (an f-stud voxel, still on the 1-stud lattice) for the far silhouette.
     A block is solid if at least `threshold` of it is filled; it takes the most common role among the block's
     surface voxels (what you would actually see), so the far version keeps the near version's colour layout."""
@@ -359,6 +359,12 @@ def far_grid(g: LGrid, f: int, threshold: float = 0.3, keep_roles_from=None, see
         upd = w > bestw
         best[upd] = r
         bestw[upd] = w[upd]
+    if min_y is not None:  # under the summit floor the terrain hides it anyway
+        yc = g.lo[1] + (np.arange(Hc) + 0.5) * f * g.voxel
+        solid &= (yc >= min_y)[None, :, None]
+    # drop blocks with at most one face neighbour: specks that cost triangles and read as noise at distance
+    nb = sum(np.roll(solid, s_, a) for a in range(3) for s_ in (1, -1))
+    solid &= nb >= 2
     for r in range(1, nroles):
         if r in skip:
             continue
@@ -366,6 +372,21 @@ def far_grid(g: LGrid, f: int, threshold: float = 0.3, keep_roles_from=None, see
         if m.any():
             fg.fill(m, g.roles[r])
     return fg
+
+
+def helix(y0, y1, turns, outer, tube_r, phase=0.0, per_turn=24):
+    """Points and radii of a soft-serve coil: a tube winding up from y0 to y1 with `turns` turns. outer(t) is the
+    outer radius of the coil and tube_r(t) its tube radius, for t in 0..1 along the coil."""
+    pts, rad = [], []
+    n = max(2, int(turns * per_turn))
+    for i in range(n + 1):
+        t = i / n
+        a = phase + 2 * math.pi * turns * t
+        r = tube_r(t)
+        R = max(0.0, outer(t) - r)
+        pts.append((math.cos(a) * R, y0 + (y1 - y0) * t, math.sin(a) * R))
+        rad.append(r)
+    return pts, rad
 
 
 def fill_cavities(g: LGrid) -> int:

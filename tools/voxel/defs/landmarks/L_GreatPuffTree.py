@@ -143,7 +143,7 @@ def build(ctx):
     g.paint(under_cells(g, foliage, depth=1), "leaf.dark")
     # puff blossoms: 2 x 2 cream clumps on the upper surfaces, a few lemon ones
     upper = surface(g) & foliage & ~under_cells(g, foliage, depth=4)
-    bl = hashmask(g, upper, 0.07, 51, cell=2)
+    bl = hashmask(g, upper, 0.035, 51, cell=3)
     g.paint(bl, "flower_b")
     g.paint(hashmask(g, upper & ~bl, 0.025, 53, cell=2), "leaf_alt")
 
@@ -207,7 +207,7 @@ def build(ctx):
             break
 
     return {"mass": g, "detail": [build_detail(ctx)], "collision": COLLISION, "walkable": WALKABLE,
-            "preview": PREVIEW, "far": {"block": 8, "threshold": 0.25}}
+            "preview": PREVIEW, "far": {"block": 8, "threshold": 0.25, "min_y": 0}}
 
 
 MOUTH_Z = 18.0  # front face of the root flare at the hollow

@@ -13,31 +13,31 @@
   ],
   "voxelSize": 8.0,
   "voxels": [
-    15,
-    27,
-    11
+    11,
+    25,
+    8
   ],
   "footprintStuds": [
-    120.0,
-    216.0,
-    88.0
+    88.0,
+    200.0,
+    64.0
   ],
   "meshSizeStuds": [
-    120.0,
-    216.0,
-    88.0
+    88.0,
+    200.0,
+    64.0
   ],
   "pivotOffset": [
-    -12.0,
-    -92.0,
-    4.0
+    -4.0,
+    -100.0,
+    -0.0
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 860,
+  "tris": 716,
   "budget": 10000,
   "overBudget": false,
-  "voxelCount": 628,
+  "voxelCount": 586,
   "atlas": {
     "width": 128,
     "height": 128,
@@ -48,24 +48,24 @@
       "name": "L_GreatPuffTree_Far",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 860,
+      "tris": 716,
       "size": [
-        120.0,
-        216.0,
-        88.0
+        88.0,
+        200.0,
+        64.0
       ],
       "centre": [
-        12.0,
-        92.0,
-        -4.0
+        4.0,
+        100.0,
+        0.0
       ],
       "transparency": 0.0,
       "colour": null
     }
   ],
-  "geometryHash": "5e340f69acaa2356",
+  "geometryHash": "98f919c0dfb81d02",
   "textureHash": {
-    "meadow": "51c46f2f65d91d58"
+    "meadow": "d56f413dd0f62a98"
   },
   "files": {
     "glb": "assets/kit/meshes/L_GreatPuffTree_Far.glb",

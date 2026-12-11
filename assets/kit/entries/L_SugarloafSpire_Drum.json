@@ -1,0 +1,82 @@
+{
+  "name": "L_SugarloafSpire_Drum",
+  "def": "tools/voxel/defs/landmarks/L_SugarloafSpire.py",
+  "variant": null,
+  "category": "landmark",
+  "tags": [
+    "landmark",
+    "landmark_piece"
+  ],
+  "island": "candy",
+  "palettes": [
+    "candy"
+  ],
+  "voxelSize": 1.0,
+  "voxels": [
+    54,
+    29,
+    54
+  ],
+  "footprintStuds": [
+    54.0,
+    29.0,
+    54.0
+  ],
+  "meshSizeStuds": [
+    54.0,
+    29.0,
+    54.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -12.5,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 1232,
+  "budget": 10000,
+  "overBudget": false,
+  "voxelCount": 29792,
+  "atlas": {
+    "width": 1024,
+    "height": 512,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "L_SugarloafSpire_Drum",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 1232,
+      "size": [
+        54.0,
+        29.0,
+        54.0
+      ],
+      "centre": [
+        0.0,
+        12.5,
+        0.0
+      ],
+      "transparency": 0.0,
+      "colour": null
+    }
+  ],
+  "geometryHash": "e92629456d504296",
+  "textureHash": {
+    "candy": "20b916b2abe05068"
+  },
+  "files": {
+    "glb": "assets/kit/meshes/L_SugarloafSpire_Drum.glb",
+    "texture:candy": "assets/kit/textures/L_SugarloafSpire_Drum__candy.png",
+    "preview:candy": "assets/kit/previews/L_SugarloafSpire__candy.png"
+  },
+  "landmark": "L_SugarloafSpire",
+  "piece": "Drum",
+  "assembly": "assets/kit/assemblies/L_SugarloafSpire.json",
+  "roblox": {
+    "model": null,
+    "textures": {}
+  }
+}
