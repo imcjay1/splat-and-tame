@@ -1,0 +1,99 @@
+{
+  "name": "N_Rock_S_B",
+  "def": "tools/voxel/defs/nature/N_Rock_S.py",
+  "variant": "B",
+  "category": "rock",
+  "tags": [
+    "rock",
+    "decor",
+    "solid"
+  ],
+  "island": "any",
+  "palettes": [
+    "meadow",
+    "candy",
+    "crystal",
+    "storm"
+  ],
+  "voxelSize": 0.25,
+  "voxels": [
+    16,
+    12,
+    16
+  ],
+  "footprintStuds": [
+    4.0,
+    3.0,
+    4.0
+  ],
+  "meshSizeStuds": [
+    3.75,
+    3.0,
+    3.75
+  ],
+  "pivotOffset": [
+    0.125,
+    -1.5,
+    0.125
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 194,
+  "budget": 450,
+  "overBudget": false,
+  "voxelCount": 1490,
+  "atlas": {
+    "width": 256,
+    "height": 128,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "N_Rock_S_B",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 194,
+      "size": [
+        3.75,
+        3.0,
+        3.75
+      ],
+      "centre": [
+        -0.125,
+        1.5,
+        -0.125
+      ],
+      "transparency": 0.0,
+      "colour": null
+    }
+  ],
+  "geometryHash": "c406ade21406a82b",
+  "textureHash": {
+    "meadow": "b2303e78330d9847",
+    "candy": "3507754259172fd3",
+    "crystal": "bace1d97e9d8c851",
+    "storm": "ef7a682f08cbbd25"
+  },
+  "files": {
+    "glb": "assets/kit/meshes/N_Rock_S_B.glb",
+    "texture:meadow": "assets/kit/textures/N_Rock_S_B__meadow.png",
+    "preview:meadow": "assets/kit/previews/N_Rock_S_B__meadow.png",
+    "texture:candy": "assets/kit/textures/N_Rock_S_B__candy.png",
+    "preview:candy": "assets/kit/previews/N_Rock_S_B__candy.png",
+    "texture:crystal": "assets/kit/textures/N_Rock_S_B__crystal.png",
+    "preview:crystal": "assets/kit/previews/N_Rock_S_B__crystal.png",
+    "texture:storm": "assets/kit/textures/N_Rock_S_B__storm.png",
+    "preview:storm": "assets/kit/previews/N_Rock_S_B__storm.png"
+  },
+  "timings": {
+    "build": 0.002,
+    "mesh": 0.001,
+    "bake": 0.026,
+    "render": 0.651
+  },
+  "roblox": {
+    "model": null,
+    "textures": {}
+  },
+  "spec": {}
+}

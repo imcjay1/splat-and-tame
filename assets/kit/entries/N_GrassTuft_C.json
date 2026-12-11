@@ -1,0 +1,98 @@
+{
+  "name": "N_GrassTuft_C",
+  "def": "tools/voxel/defs/nature/N_GrassTuft.py",
+  "variant": "C",
+  "category": "foliage",
+  "tags": [
+    "plant",
+    "decor"
+  ],
+  "island": "any",
+  "palettes": [
+    "meadow",
+    "candy",
+    "crystal",
+    "storm"
+  ],
+  "voxelSize": 0.25,
+  "voxels": [
+    10,
+    11,
+    10
+  ],
+  "footprintStuds": [
+    2.5,
+    2.75,
+    2.5
+  ],
+  "meshSizeStuds": [
+    1.25,
+    1.75,
+    1.25
+  ],
+  "pivotOffset": [
+    -0.125,
+    -0.875,
+    -0.125
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 114,
+  "budget": 200,
+  "overBudget": false,
+  "voxelCount": 26,
+  "atlas": {
+    "width": 64,
+    "height": 64,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "N_GrassTuft_C",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 114,
+      "size": [
+        1.25,
+        1.75,
+        1.25
+      ],
+      "centre": [
+        0.125,
+        0.875,
+        0.125
+      ],
+      "transparency": 0.0,
+      "colour": null
+    }
+  ],
+  "geometryHash": "ace3b5615f40111e",
+  "textureHash": {
+    "meadow": "288d5cf2b357b5db",
+    "candy": "ed195fabf52b7139",
+    "crystal": "0cb9de9982584829",
+    "storm": "cf723cd5effe997d"
+  },
+  "files": {
+    "glb": "assets/kit/meshes/N_GrassTuft_C.glb",
+    "texture:meadow": "assets/kit/textures/N_GrassTuft_C__meadow.png",
+    "preview:meadow": "assets/kit/previews/N_GrassTuft_C__meadow.png",
+    "texture:candy": "assets/kit/textures/N_GrassTuft_C__candy.png",
+    "preview:candy": "assets/kit/previews/N_GrassTuft_C__candy.png",
+    "texture:crystal": "assets/kit/textures/N_GrassTuft_C__crystal.png",
+    "preview:crystal": "assets/kit/previews/N_GrassTuft_C__crystal.png",
+    "texture:storm": "assets/kit/textures/N_GrassTuft_C__storm.png",
+    "preview:storm": "assets/kit/previews/N_GrassTuft_C__storm.png"
+  },
+  "timings": {
+    "build": 0.0,
+    "mesh": 0.001,
+    "bake": 0.011,
+    "render": 0.322
+  },
+  "roblox": {
+    "model": null,
+    "textures": {}
+  },
+  "spec": {}
+}

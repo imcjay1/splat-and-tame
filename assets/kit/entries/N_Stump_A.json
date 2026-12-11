@@ -1,0 +1,90 @@
+{
+  "name": "N_Stump_A",
+  "def": "tools/voxel/defs/nature/N_Stump.py",
+  "variant": "A",
+  "category": "foliage",
+  "tags": [
+    "decor",
+    "solid"
+  ],
+  "island": "any",
+  "palettes": [
+    "meadow",
+    "candy"
+  ],
+  "voxelSize": 0.25,
+  "voxels": [
+    16,
+    12,
+    16
+  ],
+  "footprintStuds": [
+    4.0,
+    3.0,
+    4.0
+  ],
+  "meshSizeStuds": [
+    4.0,
+    2.75,
+    4.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -1.375,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 162,
+  "budget": 450,
+  "overBudget": false,
+  "voxelCount": 1836,
+  "atlas": {
+    "width": 256,
+    "height": 128,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "N_Stump_A",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 162,
+      "size": [
+        4.0,
+        2.75,
+        4.0
+      ],
+      "centre": [
+        0.0,
+        1.375,
+        0.0
+      ],
+      "transparency": 0.0,
+      "colour": null
+    }
+  ],
+  "geometryHash": "d15dd9115169e56f",
+  "textureHash": {
+    "meadow": "61dd58ee01691996",
+    "candy": "519741ba47cddcb7"
+  },
+  "files": {
+    "glb": "assets/kit/meshes/N_Stump_A.glb",
+    "texture:meadow": "assets/kit/textures/N_Stump_A__meadow.png",
+    "preview:meadow": "assets/kit/previews/N_Stump_A__meadow.png",
+    "texture:candy": "assets/kit/textures/N_Stump_A__candy.png",
+    "preview:candy": "assets/kit/previews/N_Stump_A__candy.png"
+  },
+  "timings": {
+    "build": 0.001,
+    "mesh": 0.001,
+    "bake": 0.01,
+    "render": 0.294
+  },
+  "roblox": {
+    "model": null,
+    "textures": {}
+  },
+  "spec": {}
+}

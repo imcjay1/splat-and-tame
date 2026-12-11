@@ -1,0 +1,90 @@
+{
+  "name": "N_Sunflower_C",
+  "def": "tools/voxel/defs/nature/N_Sunflower.py",
+  "variant": "C",
+  "category": "foliage",
+  "tags": [
+    "plant",
+    "decor"
+  ],
+  "island": "any",
+  "palettes": [
+    "meadow",
+    "candy"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    12,
+    39,
+    12
+  ],
+  "footprintStuds": [
+    6.0,
+    19.5,
+    6.0
+  ],
+  "meshSizeStuds": [
+    6.0,
+    19.5,
+    2.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -9.75,
+    0.5
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 236,
+  "budget": 800,
+  "overBudget": false,
+  "voxelCount": 306,
+  "atlas": {
+    "width": 256,
+    "height": 256,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "N_Sunflower_C",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 236,
+      "size": [
+        6.0,
+        19.5,
+        2.0
+      ],
+      "centre": [
+        0.0,
+        9.75,
+        -0.5
+      ],
+      "transparency": 0.0,
+      "colour": null
+    }
+  ],
+  "geometryHash": "76514e41a6b053c9",
+  "textureHash": {
+    "meadow": "6f1feab69fbeb56e",
+    "candy": "be373ee75ddb4a2b"
+  },
+  "files": {
+    "glb": "assets/kit/meshes/N_Sunflower_C.glb",
+    "texture:meadow": "assets/kit/textures/N_Sunflower_C__meadow.png",
+    "preview:meadow": "assets/kit/previews/N_Sunflower_C__meadow.png",
+    "texture:candy": "assets/kit/textures/N_Sunflower_C__candy.png",
+    "preview:candy": "assets/kit/previews/N_Sunflower_C__candy.png"
+  },
+  "timings": {
+    "build": 0.001,
+    "mesh": 0.001,
+    "bake": 0.023,
+    "render": 0.204
+  },
+  "roblox": {
+    "model": null,
+    "textures": {}
+  },
+  "spec": {}
+}

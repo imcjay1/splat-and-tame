@@ -1,0 +1,90 @@
+{
+  "name": "N_Log_B",
+  "def": "tools/voxel/defs/nature/N_Log.py",
+  "variant": "B",
+  "category": "foliage",
+  "tags": [
+    "decor",
+    "solid"
+  ],
+  "island": "any",
+  "palettes": [
+    "meadow",
+    "candy"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    20,
+    7,
+    6
+  ],
+  "footprintStuds": [
+    10.0,
+    3.5,
+    3.0
+  ],
+  "meshSizeStuds": [
+    10.0,
+    3.5,
+    3.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -1.75,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 98,
+  "budget": 500,
+  "overBudget": false,
+  "voxelCount": 683,
+  "atlas": {
+    "width": 256,
+    "height": 128,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "N_Log_B",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 98,
+      "size": [
+        10.0,
+        3.5,
+        3.0
+      ],
+      "centre": [
+        0.0,
+        1.75,
+        0.0
+      ],
+      "transparency": 0.0,
+      "colour": null
+    }
+  ],
+  "geometryHash": "06df62604f15b573",
+  "textureHash": {
+    "meadow": "4076760cf629c629",
+    "candy": "12ace08067a94a7a"
+  },
+  "files": {
+    "glb": "assets/kit/meshes/N_Log_B.glb",
+    "texture:meadow": "assets/kit/textures/N_Log_B__meadow.png",
+    "preview:meadow": "assets/kit/previews/N_Log_B__meadow.png",
+    "texture:candy": "assets/kit/textures/N_Log_B__candy.png",
+    "preview:candy": "assets/kit/previews/N_Log_B__candy.png"
+  },
+  "timings": {
+    "build": 0.001,
+    "mesh": 0.001,
+    "bake": 0.007,
+    "render": 0.229
+  },
+  "roblox": {
+    "model": null,
+    "textures": {}
+  },
+  "spec": {}
+}

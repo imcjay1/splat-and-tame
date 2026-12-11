@@ -1,0 +1,98 @@
+{
+  "name": "N_Bush_S_C",
+  "def": "tools/voxel/defs/nature/N_Bush_S.py",
+  "variant": "C",
+  "category": "foliage",
+  "tags": [
+    "plant",
+    "decor"
+  ],
+  "island": "any",
+  "palettes": [
+    "meadow",
+    "candy",
+    "crystal",
+    "storm"
+  ],
+  "voxelSize": 0.25,
+  "voxels": [
+    16,
+    15,
+    16
+  ],
+  "footprintStuds": [
+    4.0,
+    3.75,
+    4.0
+  ],
+  "meshSizeStuds": [
+    4.0,
+    2.5,
+    3.75
+  ],
+  "pivotOffset": [
+    -0.0,
+    -1.25,
+    0.125
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 320,
+  "budget": 450,
+  "overBudget": false,
+  "voxelCount": 1440,
+  "atlas": {
+    "width": 256,
+    "height": 128,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "N_Bush_S_C",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 320,
+      "size": [
+        4.0,
+        2.5,
+        3.75
+      ],
+      "centre": [
+        0.0,
+        1.25,
+        -0.125
+      ],
+      "transparency": 0.0,
+      "colour": null
+    }
+  ],
+  "geometryHash": "59e96b02b45bf2d2",
+  "textureHash": {
+    "meadow": "bd2a947517fd60e6",
+    "candy": "6dfd1fdcc3b1f7ce",
+    "crystal": "a29967268490e580",
+    "storm": "ca1ecc33f1c3e7aa"
+  },
+  "files": {
+    "glb": "assets/kit/meshes/N_Bush_S_C.glb",
+    "texture:meadow": "assets/kit/textures/N_Bush_S_C__meadow.png",
+    "preview:meadow": "assets/kit/previews/N_Bush_S_C__meadow.png",
+    "texture:candy": "assets/kit/textures/N_Bush_S_C__candy.png",
+    "preview:candy": "assets/kit/previews/N_Bush_S_C__candy.png",
+    "texture:crystal": "assets/kit/textures/N_Bush_S_C__crystal.png",
+    "preview:crystal": "assets/kit/previews/N_Bush_S_C__crystal.png",
+    "texture:storm": "assets/kit/textures/N_Bush_S_C__storm.png",
+    "preview:storm": "assets/kit/previews/N_Bush_S_C__storm.png"
+  },
+  "timings": {
+    "build": 0.085,
+    "mesh": 0.135,
+    "bake": 0.095,
+    "render": 1.327
+  },
+  "roblox": {
+    "model": null,
+    "textures": {}
+  },
+  "spec": {}
+}

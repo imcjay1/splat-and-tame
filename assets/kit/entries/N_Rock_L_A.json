@@ -1,0 +1,99 @@
+{
+  "name": "N_Rock_L_A",
+  "def": "tools/voxel/defs/nature/N_Rock_L.py",
+  "variant": "A",
+  "category": "rock",
+  "tags": [
+    "rock",
+    "decor",
+    "solid"
+  ],
+  "island": "any",
+  "palettes": [
+    "meadow",
+    "candy",
+    "crystal",
+    "storm"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    24,
+    18,
+    24
+  ],
+  "footprintStuds": [
+    12.0,
+    9.0,
+    12.0
+  ],
+  "meshSizeStuds": [
+    12.0,
+    9.0,
+    11.5
+  ],
+  "pivotOffset": [
+    -0.0,
+    -4.5,
+    0.25
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 232,
+  "budget": 900,
+  "overBudget": false,
+  "voxelCount": 5488,
+  "atlas": {
+    "width": 256,
+    "height": 256,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "N_Rock_L_A",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 232,
+      "size": [
+        12.0,
+        9.0,
+        11.5
+      ],
+      "centre": [
+        0.0,
+        4.5,
+        -0.25
+      ],
+      "transparency": 0.0,
+      "colour": null
+    }
+  ],
+  "geometryHash": "e516549221fba568",
+  "textureHash": {
+    "meadow": "39351b4676b8a870",
+    "candy": "38989d06e828c4bc",
+    "crystal": "c0bfaafdf0a49fed",
+    "storm": "5b88e5ba4d10585f"
+  },
+  "files": {
+    "glb": "assets/kit/meshes/N_Rock_L_A.glb",
+    "texture:meadow": "assets/kit/textures/N_Rock_L_A__meadow.png",
+    "preview:meadow": "assets/kit/previews/N_Rock_L_A__meadow.png",
+    "texture:candy": "assets/kit/textures/N_Rock_L_A__candy.png",
+    "preview:candy": "assets/kit/previews/N_Rock_L_A__candy.png",
+    "texture:crystal": "assets/kit/textures/N_Rock_L_A__crystal.png",
+    "preview:crystal": "assets/kit/previews/N_Rock_L_A__crystal.png",
+    "texture:storm": "assets/kit/textures/N_Rock_L_A__storm.png",
+    "preview:storm": "assets/kit/previews/N_Rock_L_A__storm.png"
+  },
+  "timings": {
+    "build": 0.004,
+    "mesh": 0.002,
+    "bake": 0.049,
+    "render": 0.69
+  },
+  "roblox": {
+    "model": null,
+    "textures": {}
+  },
+  "spec": {}
+}

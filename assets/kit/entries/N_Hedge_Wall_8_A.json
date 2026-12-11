@@ -1,0 +1,90 @@
+{
+  "name": "N_Hedge_Wall_8_A",
+  "def": "tools/voxel/defs/nature/N_Hedge_Wall_8.py",
+  "variant": "A",
+  "category": "foliage",
+  "tags": [
+    "plant",
+    "decor"
+  ],
+  "island": "any",
+  "palettes": [
+    "meadow",
+    "candy"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    16,
+    10,
+    6
+  ],
+  "footprintStuds": [
+    8.0,
+    5.0,
+    3.0
+  ],
+  "meshSizeStuds": [
+    8.0,
+    5.0,
+    3.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -2.5,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 144,
+  "budget": 450,
+  "overBudget": false,
+  "voxelCount": 792,
+  "atlas": {
+    "width": 256,
+    "height": 128,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "N_Hedge_Wall_8_A",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 144,
+      "size": [
+        8.0,
+        5.0,
+        3.0
+      ],
+      "centre": [
+        0.0,
+        2.5,
+        0.0
+      ],
+      "transparency": 0.0,
+      "colour": null
+    }
+  ],
+  "geometryHash": "0c70a80a2043d8cc",
+  "textureHash": {
+    "meadow": "118b3ffde0bc3abd",
+    "candy": "0a58f2e6a9fe0ae9"
+  },
+  "files": {
+    "glb": "assets/kit/meshes/N_Hedge_Wall_8_A.glb",
+    "texture:meadow": "assets/kit/textures/N_Hedge_Wall_8_A__meadow.png",
+    "preview:meadow": "assets/kit/previews/N_Hedge_Wall_8_A__meadow.png",
+    "texture:candy": "assets/kit/textures/N_Hedge_Wall_8_A__candy.png",
+    "preview:candy": "assets/kit/previews/N_Hedge_Wall_8_A__candy.png"
+  },
+  "timings": {
+    "build": 0.002,
+    "mesh": 0.001,
+    "bake": 0.008,
+    "render": 0.249
+  },
+  "roblox": {
+    "model": null,
+    "textures": {}
+  },
+  "spec": {}
+}

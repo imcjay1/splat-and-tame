@@ -1,0 +1,158 @@
+"""Contact sheet (families, all variants side by side at one scale per cell, with a 2 x 5 stud player block) and the
+grove composition test. Output: assets/kit/previews/contact_nature_v1.png (+ _candy) and grove_nature_v1*.png."""
+from __future__ import annotations
+
+import os
+
+from PIL import Image, ImageDraw, ImageFont
+
+import _scene_nature as sc
+from voxkit import kit
+
+OUT = os.path.join(kit.KIT, "previews")
+
+FAMILIES = [  # (def, label)
+    ("N_Tree_Puff_S", "Tree Puff S"), ("N_Tree_Puff_M", "Tree Puff M"), ("N_Tree_Puff_L", "Tree Puff L"),
+    ("N_Tree_Blossom_M", "Tree Blossom M"), ("N_Tree_Blossom_L", "Tree Blossom L"), ("N_Tree_Fruit_M", "Tree Fruit M"),
+    ("N_Tree_Oak_XL", "Tree Oak XL (T)"),
+    ("N_Bush_S", "Bush S"), ("N_Bush_M", "Bush M"), ("N_Bush_L", "Bush L"),
+    ("N_Hedge_Wall_8", "Hedge Wall 8"),
+    ("N_Flower_Daisy", "Flower Daisy"), ("N_Flower_Tulip", "Flower Tulip"), ("N_Flower_Bell", "Flower Bell"),
+    ("N_Flower_Spike", "Flower Spike"), ("N_Flowers_Patch", "Flowers Patch"), ("N_Flower_Cluster", "Flower Cluster"),
+    ("N_Sunflower", "Sunflower"), ("N_GrassTuft", "Grass Tuft"), ("N_Fern", "Fern"),
+    ("N_Reeds", "Reeds"), ("N_LilyPad", "Lily Pad"), ("N_Vine_Hang", "Vine Hang"),
+    ("N_Mushroom_S", "Mushroom S"), ("N_Mushroom_L", "Mushroom L"), ("N_Mushroom_XL", "Mushroom XL (T)"),
+    ("N_Rock_S", "Rock S"), ("N_Rock_M", "Rock M"), ("N_Rock_L", "Rock L"), ("N_Boulder_XL", "Boulder XL (T)"),
+    ("N_Log", "Log"), ("N_Stump", "Stump"), ("N_HayBale", "Hay Bale"),
+]
+
+
+def variants_of(d):
+    return [a for a, _ in kit.expand(d)]
+
+
+def family_cell(d, pal, size=(720, 520)):
+    names = variants_of(d)
+    items, x, maxh = [], 0.0, 0.0
+    fp = []
+    for n in names:
+        res, atl, p = sc.load(n, pal)
+        w = float(res.bounds_max[0] - res.bounds_min[0])
+        dd = float(res.bounds_max[2] - res.bounds_min[2])
+        items.append((n, pal, (x + w / 2, 0, 0), 0))
+        x += w + max(1.2, w * 0.18)
+        maxh = max(maxh, float(res.bounds_max[1]))
+    fig = (x + 1.5, 0.0)
+    # fit: compute scene extent by a dry call is costly; render with auto fit
+    return sc.render_scene(items, size=size, figure=fig, pal=pal)
+
+
+def label(img, text):
+    d = ImageDraw.Draw(img)
+    f = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 17)
+    d.rectangle((0, 0, img.width, 28), fill=(24, 22, 48))
+    d.text((8, 4), text, fill=(240, 236, 255), font=f)
+    return img
+
+
+def sheet(pal, out, only=None, cols=3):
+    cells = []
+    for d, lab in FAMILIES:
+        if only and d not in only:
+            continue
+        names = variants_of(d)
+        tr = []
+        for n in names:
+            res, _, _ = sc.load(n, pal)
+            tr.append(res.tris)
+        meta = kit.load_def(d).META
+        W, H, D = meta["size"]({"h": 10, "variant": "A"}, 32) if callable(meta["size"]) else meta["size"]
+        v = meta.get("voxel", 0.5)
+        im = family_cell(d, pal)
+        txt = f"{lab}  {len(names)} variants  {'/'.join(map(str, tr))} tris  {W * v:g}x{D * v:g} studs"
+        cells.append(label(im, txt))
+        print("cell", d, flush=True)
+    cw, ch = cells[0].size
+    rows = (len(cells) + cols - 1) // cols
+    head = 56
+    out_im = Image.new("RGB", (cw * cols, ch * rows + head), (24, 22, 48))
+    dr = ImageDraw.Draw(out_im)
+    tf = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 24)
+    dr.text((14, 14), f"Splat and Tame nature kit v1 ({pal}): A / B / C variants left to right, grey block = 2 x 5 stud player", fill=(255, 255, 255), font=tf)
+    for i, c in enumerate(cells):
+        out_im.paste(c, ((i % cols) * cw, head + (i // cols) * ch))
+    out_im.save(out, optimize=True)
+    print("wrote", out)
+
+
+def grove(pal, out):
+    A = lambda n: n
+    items = [
+        ("N_Tree_Oak_XL_A", pal, (-34, 0, 30), 0),
+        ("N_Tree_Puff_L_B", pal, (20, 0, 34), 90),
+        ("N_Tree_Puff_L_C", pal, (-6, 0, 24), 180),
+        ("N_Tree_Blossom_L_A", pal, (44, 0, 20), 0),
+        ("N_Tree_Puff_M_A", pal, (-22, 0, 10), 90),
+        ("N_Tree_Fruit_M_A", pal, (30, 0, 6), 270),
+        ("N_Tree_Blossom_M_B", pal, (-44, 0, 8), 0),
+        ("N_Tree_Puff_M_C", pal, (6, 0, 12), 0),
+        ("N_Tree_Puff_S_A", pal, (-12, 0, -6), 0),
+        ("N_Tree_Puff_S_C", pal, (36, 0, -14), 90),
+        ("N_Bush_L_B", pal, (-30, 0, -10), 0),
+        ("N_Bush_M_C", pal, (14, 0, -4), 0),
+        ("N_Bush_M_A", pal, (-4, 0, 2), 90),
+        ("N_Bush_S_B", pal, (24, 0, -10), 0),
+        ("N_Hedge_Wall_8_A", pal, (-46, 0, -16), 90),
+        ("N_Hedge_Wall_8_B", pal, (46, 0, -6), 90),
+        ("N_Boulder_XL_A", pal, (-54, 0, 26), 0),
+        ("N_Rock_L_B", pal, (52, 0, 34), 0),
+        ("N_Rock_M_A", pal, (22, 0, -22), 0),
+        ("N_Rock_S_C", pal, (-18, 0, -22), 0),
+        ("N_Rock_S_B", pal, (-8, 0, -26), 90),
+        ("N_Log_A", pal, (-26, 0, -22), 0),
+        ("N_Stump_C", pal, (6, 0, -26), 0),
+        ("N_Mushroom_L_A", pal, (-34, 0, -26), 0),
+        ("N_Mushroom_S_B", pal, (-30, 0, -28), 0),
+        ("N_Mushroom_S_A", pal, (-38, 0, -23), 90),
+        ("N_Mushroom_XL_A", pal, (50, 0, 12), 0),
+        ("N_Sunflower_A", pal, (12, 0, -20), 0),
+        ("N_Sunflower_C", pal, (15, 0, -18), 90),
+        ("N_Sunflower_B", pal, (18, 0, -21), 0),
+        ("N_Flowers_Patch_A", pal, (-2, 0, -14), 0),
+        ("N_Flowers_Patch_C", pal, (10, 0, -12), 90),
+        ("N_Flower_Cluster_A", pal, (-14, 0, -14), 0),
+        ("N_Flower_Cluster_B", pal, (34, 0, -24), 0),
+        ("N_Flower_Spike_B", pal, (-22, 0, -6), 0),
+        ("N_Flower_Tulip_B", pal, (-24, 0, -3), 0),
+        ("N_Flower_Daisy_A", pal, (-20, 0, -2), 0),
+        ("N_Flower_Bell_B", pal, (26, 0, -3), 0),
+        ("N_GrassTuft_A", pal, (-8, 0, -10), 0),
+        ("N_GrassTuft_B", pal, (4, 0, -8), 90),
+        ("N_GrassTuft_C", pal, (30, 0, -18), 0),
+        ("N_GrassTuft_B", pal, (-40, 0, -8), 0),
+        ("N_GrassTuft_A", pal, (40, 0, -26), 90),
+        ("N_Fern_A", pal, (-28, 0, 0), 0),
+        ("N_HayBale_A", pal, (40, 0, 28), 0),
+        ("N_Reeds_A", pal, (-12, 0, -34), 0),
+        ("N_Reeds_B", pal, (-17, 0, -34), 90),
+        ("N_Reeds_C", pal, (-6, 0, -35), 0),
+        ("N_LilyPad_B", pal, (-10, 0.05, -41), 0),
+        ("N_LilyPad_C", pal, (0, 0.05, -40), 0),
+        ("N_LilyPad_A", pal, (-18, 0.05, -41), 0),
+    ]
+    shadows = [(-34, 30, 20, 17), (20, 34, 9, 8), (-6, 24, 9, 8), (44, 20, 9, 8), (-22, 10, 7, 6), (30, 6, 6, 6),
+               (-44, 8, 7, 6), (6, 12, 7, 6), (-12, -6, 4, 4), (36, -14, 4, 4)]
+    ground = (-62, -48, 62, 44, [("path", -62, -8.5, 62, -0.5, 0.25), ("water", -24, -46, 6, -32, 0.1)])
+    img = sc.render_scene(items, size=(1800, 1180), ground=ground, shadows=shadows, figure=(2, -4.5), pal=pal, az=28, el=30)
+    d = ImageDraw.Draw(img)
+    f = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 22)
+    d.text((14, 10), f"Nature kit grove test ({pal}): 124 x 92 stud clearing, grey block = 2 x 5 stud player", fill=(30, 40, 70), font=f)
+    img.save(out, optimize=True)
+    print("wrote", out)
+
+
+def make(names=None):
+    for pal in ("meadow", "candy"):
+        suffix = "" if pal == "meadow" else "_candy"
+        sheet(pal, os.path.join(OUT, f"contact_nature_v1{suffix}.png"), only=names or None)
+        grove(pal, os.path.join(OUT, f"grove_nature_v1{suffix}.png"))

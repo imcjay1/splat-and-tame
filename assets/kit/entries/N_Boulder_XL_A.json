@@ -1,0 +1,99 @@
+{
+  "name": "N_Boulder_XL_A",
+  "def": "tools/voxel/defs/nature/N_Boulder_XL.py",
+  "variant": "A",
+  "category": "rock",
+  "tags": [
+    "rock",
+    "decor",
+    "solid"
+  ],
+  "island": "any",
+  "palettes": [
+    "meadow",
+    "candy",
+    "crystal",
+    "storm"
+  ],
+  "voxelSize": 1.0,
+  "voxels": [
+    20,
+    15,
+    20
+  ],
+  "footprintStuds": [
+    20.0,
+    15.0,
+    20.0
+  ],
+  "meshSizeStuds": [
+    20.0,
+    15.0,
+    19.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -7.5,
+    0.5
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 222,
+  "budget": 900,
+  "overBudget": false,
+  "voxelCount": 3064,
+  "atlas": {
+    "width": 256,
+    "height": 256,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "N_Boulder_XL_A",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 222,
+      "size": [
+        20.0,
+        15.0,
+        19.0
+      ],
+      "centre": [
+        0.0,
+        7.5,
+        -0.5
+      ],
+      "transparency": 0.0,
+      "colour": null
+    }
+  ],
+  "geometryHash": "3936306bbe4ba438",
+  "textureHash": {
+    "meadow": "3eb3743ed5d7ba08",
+    "candy": "6b3f1201b18a18d5",
+    "crystal": "2beda4d6b4cf6e24",
+    "storm": "36c5d3875c1fe2a9"
+  },
+  "files": {
+    "glb": "assets/kit/meshes/N_Boulder_XL_A.glb",
+    "texture:meadow": "assets/kit/textures/N_Boulder_XL_A__meadow.png",
+    "preview:meadow": "assets/kit/previews/N_Boulder_XL_A__meadow.png",
+    "texture:candy": "assets/kit/textures/N_Boulder_XL_A__candy.png",
+    "preview:candy": "assets/kit/previews/N_Boulder_XL_A__candy.png",
+    "texture:crystal": "assets/kit/textures/N_Boulder_XL_A__crystal.png",
+    "preview:crystal": "assets/kit/previews/N_Boulder_XL_A__crystal.png",
+    "texture:storm": "assets/kit/textures/N_Boulder_XL_A__storm.png",
+    "preview:storm": "assets/kit/previews/N_Boulder_XL_A__storm.png"
+  },
+  "timings": {
+    "build": 0.012,
+    "mesh": 0.006,
+    "bake": 0.081,
+    "render": 1.306
+  },
+  "roblox": {
+    "model": null,
+    "textures": {}
+  },
+  "spec": {}
+}

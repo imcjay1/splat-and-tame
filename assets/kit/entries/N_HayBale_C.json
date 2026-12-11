@@ -1,0 +1,90 @@
+{
+  "name": "N_HayBale_C",
+  "def": "tools/voxel/defs/nature/N_HayBale.py",
+  "variant": "C",
+  "category": "foliage",
+  "tags": [
+    "decor",
+    "solid"
+  ],
+  "island": "any",
+  "palettes": [
+    "meadow",
+    "candy"
+  ],
+  "voxelSize": 0.25,
+  "voxels": [
+    16,
+    12,
+    12
+  ],
+  "footprintStuds": [
+    4.0,
+    3.0,
+    3.0
+  ],
+  "meshSizeStuds": [
+    4.0,
+    3.0,
+    3.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -1.5,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 60,
+  "budget": 300,
+  "overBudget": false,
+  "voxelCount": 1984,
+  "atlas": {
+    "width": 256,
+    "height": 128,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "N_HayBale_C",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 60,
+      "size": [
+        4.0,
+        3.0,
+        3.0
+      ],
+      "centre": [
+        0.0,
+        1.5,
+        0.0
+      ],
+      "transparency": 0.0,
+      "colour": null
+    }
+  ],
+  "geometryHash": "1bbcbbb1fd09316c",
+  "textureHash": {
+    "meadow": "759f214e2828b955",
+    "candy": "caa3cf9caa947069"
+  },
+  "files": {
+    "glb": "assets/kit/meshes/N_HayBale_C.glb",
+    "texture:meadow": "assets/kit/textures/N_HayBale_C__meadow.png",
+    "preview:meadow": "assets/kit/previews/N_HayBale_C__meadow.png",
+    "texture:candy": "assets/kit/textures/N_HayBale_C__candy.png",
+    "preview:candy": "assets/kit/previews/N_HayBale_C__candy.png"
+  },
+  "timings": {
+    "build": 0.001,
+    "mesh": 0.001,
+    "bake": 0.006,
+    "render": 0.27
+  },
+  "roblox": {
+    "model": null,
+    "textures": {}
+  },
+  "spec": {}
+}

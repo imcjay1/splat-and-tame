@@ -1,0 +1,90 @@
+{
+  "name": "N_Reeds_B",
+  "def": "tools/voxel/defs/nature/N_Reeds.py",
+  "variant": "B",
+  "category": "foliage",
+  "tags": [
+    "plant",
+    "decor"
+  ],
+  "island": "any",
+  "palettes": [
+    "meadow",
+    "candy"
+  ],
+  "voxelSize": 0.25,
+  "voxels": [
+    12,
+    18,
+    12
+  ],
+  "footprintStuds": [
+    3.0,
+    4.5,
+    3.0
+  ],
+  "meshSizeStuds": [
+    3.0,
+    4.5,
+    3.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -2.25,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 168,
+  "budget": 250,
+  "overBudget": false,
+  "voxelCount": 101,
+  "atlas": {
+    "width": 256,
+    "height": 128,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "N_Reeds_B",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 168,
+      "size": [
+        3.0,
+        4.5,
+        3.0
+      ],
+      "centre": [
+        0.0,
+        2.25,
+        0.0
+      ],
+      "transparency": 0.0,
+      "colour": null
+    }
+  ],
+  "geometryHash": "7ea50f5c7e96293a",
+  "textureHash": {
+    "meadow": "667a9f1dffdde753",
+    "candy": "5fe4c57479e0e9f6"
+  },
+  "files": {
+    "glb": "assets/kit/meshes/N_Reeds_B.glb",
+    "texture:meadow": "assets/kit/textures/N_Reeds_B__meadow.png",
+    "preview:meadow": "assets/kit/previews/N_Reeds_B__meadow.png",
+    "texture:candy": "assets/kit/textures/N_Reeds_B__candy.png",
+    "preview:candy": "assets/kit/previews/N_Reeds_B__candy.png"
+  },
+  "timings": {
+    "build": 0.001,
+    "mesh": 0.001,
+    "bake": 0.009,
+    "render": 0.21
+  },
+  "roblox": {
+    "model": null,
+    "textures": {}
+  },
+  "spec": {}
+}
