@@ -13,6 +13,7 @@ World.Folders = {
 	Creatures = "Creatures", -- Workspace.Creatures: live wild creatures (server-spawned)
 	PenCreatures = "PenCreatures", -- Workspace.PenCreatures.<userId>: owned creatures shown in pens
 	Stages = "Stages", -- Workspace.Islands.<IslandId>.Stages.<StageId> (Model)
+	Hub = "Hub", -- Workspace.Hub: plaza art, collision, Underside and Functional (portals, egg shop, leaderboard, fountain)
 }
 
 -- Parts inside each island model
@@ -63,7 +64,7 @@ World.PlotParts = {
 
 -- CollectionService tags
 World.Tags = {
-	UpgradeStand = "UpgradeStand", -- Model with attribute UpgradeId
+	UpgradeStand = "UpgradeStand", -- Model with attributes UpgradeId, Slot (integer), Kit (KitId of its art)
 	EggStand = "EggStand", -- Model with attribute Slot (integer)
 	DailyGiftChest = "DailyGiftChest",
 	RebirthStand = "RebirthStand",
@@ -80,7 +81,11 @@ World.Tags = {
 	Landmark = "Landmark", -- attribute IslandId
 	LandmarkFar = "LandmarkFar", -- attribute IslandId
 	SpawnZone = "SpawnZone", -- stage spawn Parts, attribute StageId (WorldService.getStageSpawnZones)
-	GliderPad = "GliderPad", -- attribute StageId
+	GliderPad = "GliderPad", -- attributes StageId, To (StageId it glides to)
+	Summit = "Summit", -- Part on each island summit, attribute Badge (badge key)
+	IslandFarLod = "IslandFarLod", -- Model Islands.<IslandId>.FarLod (Persistent), attribute IslandId; client hides it near the island
+	Leaderboard = "Leaderboard", -- Hub model, attribute Board (e.g. "HighestStage")
+	FlockRing = "FlockRing", -- Hub Part, attribute Radius: Golden Flock gathering ring at home
 	AlphaSpot = "AlphaSpot", -- Part, attribute StageId: where a stage Alpha appears
 	FlockNest = "FlockNest", -- Part, attribute StageId: Golden Flock gathering point
 }
