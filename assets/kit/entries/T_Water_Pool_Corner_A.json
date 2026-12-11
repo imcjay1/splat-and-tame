@@ -1,0 +1,114 @@
+{
+  "name": "T_Water_Pool_Corner_A",
+  "def": "tools/voxel/defs/T_Water_Pool_Corner.py",
+  "variant": "A",
+  "category": "tile",
+  "tags": [
+    "terrain",
+    "water",
+    "tileable"
+  ],
+  "island": "any",
+  "palettes": [
+    "meadow",
+    "storm"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    32,
+    8,
+    32
+  ],
+  "footprintStuds": [
+    16.0,
+    4.0,
+    16.0
+  ],
+  "meshSizeStuds": [
+    16.0,
+    4.0,
+    16.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -2.0,
+    -0.0
+  ],
+  "groundY": 4.0,
+  "closedSides": [
+    "+x",
+    "+z"
+  ],
+  "tris": 166,
+  "budget": 600,
+  "overBudget": false,
+  "voxelCount": 6357,
+  "atlas": {
+    "width": 512,
+    "height": 256,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "T_Water_Pool_Corner_A",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 152,
+      "size": [
+        16.0,
+        4.0,
+        16.0
+      ],
+      "centre": [
+        0.0,
+        2.0,
+        0.0
+      ],
+      "transparency": 0.0,
+      "colour": null
+    },
+    {
+      "name": "T_Water_Pool_Corner_A_Water",
+      "material": "Glass",
+      "textured": false,
+      "tris": 14,
+      "size": [
+        12.0,
+        0.0,
+        12.0
+      ],
+      "centre": [
+        2.0,
+        2.5,
+        2.0
+      ],
+      "transparency": 0.35,
+      "colour": {
+        "meadow": "#6EC8F0",
+        "storm": "#6EC8F0"
+      }
+    }
+  ],
+  "geometryHash": "ecc9818a65cc3310",
+  "textureHash": {
+    "meadow": "0bcaa8e5546b1f4c",
+    "storm": "afcab2947334bef6"
+  },
+  "files": {
+    "glb": "assets/kit/meshes/T_Water_Pool_Corner_A.glb",
+    "texture:meadow": "assets/kit/textures/T_Water_Pool_Corner_A__meadow.png",
+    "preview:meadow": "assets/kit/previews/T_Water_Pool_Corner_A__meadow.png",
+    "texture:storm": "assets/kit/textures/T_Water_Pool_Corner_A__storm.png",
+    "preview:storm": "assets/kit/previews/T_Water_Pool_Corner_A__storm.png"
+  },
+  "timings": {
+    "build": 0.006,
+    "mesh": 0.019,
+    "bake": 0.133,
+    "render": 2.773
+  },
+  "roblox": {
+    "model": null,
+    "textures": {}
+  }
+}

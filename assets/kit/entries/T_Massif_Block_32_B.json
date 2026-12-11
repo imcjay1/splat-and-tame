@@ -1,0 +1,90 @@
+{
+  "name": "T_Massif_Block_32_B",
+  "def": "tools/voxel/defs/T_Massif_Block_32.py",
+  "variant": "B",
+  "category": "cliff",
+  "tags": [
+    "terrain",
+    "massif",
+    "solid"
+  ],
+  "island": "any",
+  "palettes": [
+    "meadow",
+    "storm"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    64,
+    64,
+    64
+  ],
+  "footprintStuds": [
+    32.0,
+    32.0,
+    32.0
+  ],
+  "meshSizeStuds": [
+    32.0,
+    30.0,
+    32.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -15.0,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 958,
+  "budget": 2500,
+  "overBudget": false,
+  "voxelCount": 146924,
+  "atlas": {
+    "width": 1024,
+    "height": 512,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "T_Massif_Block_32_B",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 958,
+      "size": [
+        32.0,
+        30.0,
+        32.0
+      ],
+      "centre": [
+        0.0,
+        15.0,
+        0.0
+      ],
+      "transparency": 0.0,
+      "colour": null
+    }
+  ],
+  "geometryHash": "b06f0e55f07560be",
+  "textureHash": {
+    "meadow": "c0f49aa3ce9f0fa8",
+    "storm": "8e9d21f93451e492"
+  },
+  "files": {
+    "glb": "assets/kit/meshes/T_Massif_Block_32_B.glb",
+    "texture:meadow": "assets/kit/textures/T_Massif_Block_32_B__meadow.png",
+    "preview:meadow": "assets/kit/previews/T_Massif_Block_32_B__meadow.png",
+    "texture:storm": "assets/kit/textures/T_Massif_Block_32_B__storm.png",
+    "preview:storm": "assets/kit/previews/T_Massif_Block_32_B__storm.png"
+  },
+  "timings": {
+    "build": 0.348,
+    "mesh": 0.213,
+    "bake": 1.393,
+    "render": 9.172
+  },
+  "roblox": {
+    "model": null,
+    "textures": {}
+  }
+}

@@ -1,0 +1,91 @@
+{
+  "name": "T_Underside_Tip_B",
+  "def": "tools/voxel/defs/T_Underside_Tip.py",
+  "variant": "B",
+  "category": "cliff",
+  "tags": [
+    "terrain",
+    "underside"
+  ],
+  "island": "any",
+  "palettes": [
+    "meadow",
+    "storm"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    32,
+    80,
+    32
+  ],
+  "footprintStuds": [
+    16.0,
+    40.0,
+    16.0
+  ],
+  "meshSizeStuds": [
+    16.0,
+    40.0,
+    16.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -20.0,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [
+    "+y"
+  ],
+  "tris": 1212,
+  "budget": 1500,
+  "overBudget": false,
+  "voxelCount": 41245,
+  "atlas": {
+    "width": 512,
+    "height": 512,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "T_Underside_Tip_B",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 1212,
+      "size": [
+        16.0,
+        40.0,
+        16.0
+      ],
+      "centre": [
+        0.0,
+        20.0,
+        0.0
+      ],
+      "transparency": 0.0,
+      "colour": null
+    }
+  ],
+  "geometryHash": "9da880c4a9e66f8d",
+  "textureHash": {
+    "meadow": "4a5d9e556bed1bbd",
+    "storm": "f59a813cbfb2558f"
+  },
+  "files": {
+    "glb": "assets/kit/meshes/T_Underside_Tip_B.glb",
+    "texture:meadow": "assets/kit/textures/T_Underside_Tip_B__meadow.png",
+    "preview:meadow": "assets/kit/previews/T_Underside_Tip_B__meadow.png",
+    "texture:storm": "assets/kit/textures/T_Underside_Tip_B__storm.png",
+    "preview:storm": "assets/kit/previews/T_Underside_Tip_B__storm.png"
+  },
+  "timings": {
+    "build": 0.058,
+    "mesh": 0.069,
+    "bake": 0.983,
+    "render": 3.319
+  },
+  "roblox": {
+    "model": null,
+    "textures": {}
+  }
+}

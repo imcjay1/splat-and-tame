@@ -1,0 +1,91 @@
+{
+  "name": "T_Underside_Chunk_32_H72_A",
+  "def": "tools/voxel/defs/T_Underside_Chunk_32_H72.py",
+  "variant": "A",
+  "category": "cliff",
+  "tags": [
+    "terrain",
+    "underside"
+  ],
+  "island": "any",
+  "palettes": [
+    "meadow",
+    "storm"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    64,
+    144,
+    64
+  ],
+  "footprintStuds": [
+    32.0,
+    72.0,
+    32.0
+  ],
+  "meshSizeStuds": [
+    32.0,
+    72.0,
+    32.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -36.0,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [
+    "+y"
+  ],
+  "tris": 1852,
+  "budget": 2500,
+  "overBudget": false,
+  "voxelCount": 269236,
+  "atlas": {
+    "width": 1024,
+    "height": 1024,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "T_Underside_Chunk_32_H72_A",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 1852,
+      "size": [
+        32.0,
+        72.0,
+        32.0
+      ],
+      "centre": [
+        0.0,
+        36.0,
+        0.0
+      ],
+      "transparency": 0.0,
+      "colour": null
+    }
+  ],
+  "geometryHash": "40e5ebca0064bf28",
+  "textureHash": {
+    "meadow": "727e548047270770",
+    "storm": "5ec23cfd1a6bed76"
+  },
+  "files": {
+    "glb": "assets/kit/meshes/T_Underside_Chunk_32_H72_A.glb",
+    "texture:meadow": "assets/kit/textures/T_Underside_Chunk_32_H72_A__meadow.png",
+    "preview:meadow": "assets/kit/previews/T_Underside_Chunk_32_H72_A__meadow.png",
+    "texture:storm": "assets/kit/textures/T_Underside_Chunk_32_H72_A__storm.png",
+    "preview:storm": "assets/kit/previews/T_Underside_Chunk_32_H72_A__storm.png"
+  },
+  "timings": {
+    "build": 0.418,
+    "mesh": 0.265,
+    "bake": 1.222,
+    "render": 2.574
+  },
+  "roblox": {
+    "model": null,
+    "textures": {}
+  }
+}

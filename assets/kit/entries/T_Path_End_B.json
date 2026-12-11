@@ -1,0 +1,93 @@
+{
+  "name": "T_Path_End_B",
+  "def": "tools/voxel/defs/T_Path_End.py",
+  "variant": "B",
+  "category": "path",
+  "tags": [
+    "terrain",
+    "path",
+    "overlay"
+  ],
+  "island": "any",
+  "palettes": [
+    "meadow",
+    "storm"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    32,
+    1,
+    32
+  ],
+  "footprintStuds": [
+    16.0,
+    0.5,
+    16.0
+  ],
+  "meshSizeStuds": [
+    8.0,
+    0.5,
+    12.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -0.25,
+    2.0
+  ],
+  "groundY": 0.5,
+  "closedSides": [
+    "-z",
+    "-y"
+  ],
+  "tris": 28,
+  "budget": 400,
+  "overBudget": false,
+  "voxelCount": 378,
+  "atlas": {
+    "width": 128,
+    "height": 128,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "T_Path_End_B",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 28,
+      "size": [
+        8.0,
+        0.5,
+        12.0
+      ],
+      "centre": [
+        0.0,
+        0.25,
+        -2.0
+      ],
+      "transparency": 0.0,
+      "colour": null
+    }
+  ],
+  "geometryHash": "1907f903208f2777",
+  "textureHash": {
+    "meadow": "ea5e0a58c84b65ac",
+    "storm": "2ba638867fef3a37"
+  },
+  "files": {
+    "glb": "assets/kit/meshes/T_Path_End_B.glb",
+    "texture:meadow": "assets/kit/textures/T_Path_End_B__meadow.png",
+    "preview:meadow": "assets/kit/previews/T_Path_End_B__meadow.png",
+    "texture:storm": "assets/kit/textures/T_Path_End_B__storm.png",
+    "preview:storm": "assets/kit/previews/T_Path_End_B__storm.png"
+  },
+  "timings": {
+    "build": 0.001,
+    "mesh": 0.001,
+    "bake": 0.033,
+    "render": 1.787
+  },
+  "roblox": {
+    "model": null,
+    "textures": {}
+  }
+}

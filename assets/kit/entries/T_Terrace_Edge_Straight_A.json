@@ -1,0 +1,94 @@
+{
+  "name": "T_Terrace_Edge_Straight_A",
+  "def": "tools/voxel/defs/T_Terrace_Edge_Straight.py",
+  "variant": "A",
+  "category": "cliff",
+  "tags": [
+    "terrain",
+    "cliff",
+    "solid"
+  ],
+  "island": "any",
+  "palettes": [
+    "meadow",
+    "storm"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    32,
+    8,
+    8
+  ],
+  "footprintStuds": [
+    16.0,
+    4.0,
+    4.0
+  ],
+  "meshSizeStuds": [
+    16.0,
+    4.0,
+    4.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -2.0,
+    -0.0
+  ],
+  "groundY": 4.0,
+  "closedSides": [
+    "+x",
+    "-x",
+    "+z"
+  ],
+  "tris": 46,
+  "budget": 500,
+  "overBudget": false,
+  "voxelCount": 1656,
+  "atlas": {
+    "width": 256,
+    "height": 256,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "T_Terrace_Edge_Straight_A",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 46,
+      "size": [
+        16.0,
+        4.0,
+        4.0
+      ],
+      "centre": [
+        0.0,
+        2.0,
+        0.0
+      ],
+      "transparency": 0.0,
+      "colour": null
+    }
+  ],
+  "geometryHash": "a059b849d6c92d44",
+  "textureHash": {
+    "meadow": "03cadcf0c1728e7c",
+    "storm": "d745f3017f75bcec"
+  },
+  "files": {
+    "glb": "assets/kit/meshes/T_Terrace_Edge_Straight_A.glb",
+    "texture:meadow": "assets/kit/textures/T_Terrace_Edge_Straight_A__meadow.png",
+    "preview:meadow": "assets/kit/previews/T_Terrace_Edge_Straight_A__meadow.png",
+    "texture:storm": "assets/kit/textures/T_Terrace_Edge_Straight_A__storm.png",
+    "preview:storm": "assets/kit/previews/T_Terrace_Edge_Straight_A__storm.png"
+  },
+  "timings": {
+    "build": 0.043,
+    "mesh": 0.001,
+    "bake": 0.07,
+    "render": 2.008
+  },
+  "roblox": {
+    "model": null,
+    "textures": {}
+  }
+}

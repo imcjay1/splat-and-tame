@@ -1,0 +1,93 @@
+{
+  "name": "T_Rim_Parapet_16_B",
+  "def": "tools/voxel/defs/T_Rim_Parapet_16.py",
+  "variant": "B",
+  "category": "tile",
+  "tags": [
+    "terrain",
+    "rim",
+    "parapet"
+  ],
+  "island": "any",
+  "palettes": [
+    "meadow",
+    "storm"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    32,
+    6,
+    4
+  ],
+  "footprintStuds": [
+    16.0,
+    3.0,
+    2.0
+  ],
+  "meshSizeStuds": [
+    16.0,
+    3.0,
+    2.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -1.5,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [
+    "+x",
+    "-x"
+  ],
+  "tris": 60,
+  "budget": 300,
+  "overBudget": false,
+  "voxelCount": 592,
+  "atlas": {
+    "width": 256,
+    "height": 256,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "T_Rim_Parapet_16_B",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 60,
+      "size": [
+        16.0,
+        3.0,
+        2.0
+      ],
+      "centre": [
+        0.0,
+        1.5,
+        0.0
+      ],
+      "transparency": 0.0,
+      "colour": null
+    }
+  ],
+  "geometryHash": "7f805a2af69e6ff6",
+  "textureHash": {
+    "meadow": "754bda3b99ee2414",
+    "storm": "9be74d04d4b348c4"
+  },
+  "files": {
+    "glb": "assets/kit/meshes/T_Rim_Parapet_16_B.glb",
+    "texture:meadow": "assets/kit/textures/T_Rim_Parapet_16_B__meadow.png",
+    "preview:meadow": "assets/kit/previews/T_Rim_Parapet_16_B__meadow.png",
+    "texture:storm": "assets/kit/textures/T_Rim_Parapet_16_B__storm.png",
+    "preview:storm": "assets/kit/previews/T_Rim_Parapet_16_B__storm.png"
+  },
+  "timings": {
+    "build": 0.0,
+    "mesh": 0.001,
+    "bake": 0.022,
+    "render": 0.563
+  },
+  "roblox": {
+    "model": null,
+    "textures": {}
+  }
+}

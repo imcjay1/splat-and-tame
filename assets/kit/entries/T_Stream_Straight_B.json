@@ -1,0 +1,114 @@
+{
+  "name": "T_Stream_Straight_B",
+  "def": "tools/voxel/defs/T_Stream_Straight.py",
+  "variant": "B",
+  "category": "tile",
+  "tags": [
+    "terrain",
+    "water",
+    "tileable"
+  ],
+  "island": "any",
+  "palettes": [
+    "meadow",
+    "storm"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    32,
+    8,
+    32
+  ],
+  "footprintStuds": [
+    16.0,
+    4.0,
+    16.0
+  ],
+  "meshSizeStuds": [
+    16.0,
+    4.0,
+    16.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -2.0,
+    -0.0
+  ],
+  "groundY": 4.0,
+  "closedSides": [
+    "-z",
+    "+z"
+  ],
+  "tris": 86,
+  "budget": 600,
+  "overBudget": false,
+  "voxelCount": 6044,
+  "atlas": {
+    "width": 256,
+    "height": 256,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "T_Stream_Straight_B",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 84,
+      "size": [
+        16.0,
+        4.0,
+        16.0
+      ],
+      "centre": [
+        0.0,
+        2.0,
+        0.0
+      ],
+      "transparency": 0.0,
+      "colour": null
+    },
+    {
+      "name": "T_Stream_Straight_B_Water",
+      "material": "Glass",
+      "textured": false,
+      "tris": 2,
+      "size": [
+        10.0,
+        0.0,
+        16.0
+      ],
+      "centre": [
+        0.0,
+        2.5,
+        0.0
+      ],
+      "transparency": 0.35,
+      "colour": {
+        "meadow": "#6EC8F0",
+        "storm": "#6EC8F0"
+      }
+    }
+  ],
+  "geometryHash": "14bdfeec00c59d47",
+  "textureHash": {
+    "meadow": "e952aaa05757d72d",
+    "storm": "dffbc32fc4a1b769"
+  },
+  "files": {
+    "glb": "assets/kit/meshes/T_Stream_Straight_B.glb",
+    "texture:meadow": "assets/kit/textures/T_Stream_Straight_B__meadow.png",
+    "preview:meadow": "assets/kit/previews/T_Stream_Straight_B__meadow.png",
+    "texture:storm": "assets/kit/textures/T_Stream_Straight_B__storm.png",
+    "preview:storm": "assets/kit/previews/T_Stream_Straight_B__storm.png"
+  },
+  "timings": {
+    "build": 0.002,
+    "mesh": 0.01,
+    "bake": 0.093,
+    "render": 2.308
+  },
+  "roblox": {
+    "model": null,
+    "textures": {}
+  }
+}

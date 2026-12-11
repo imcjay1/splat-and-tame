@@ -1,0 +1,116 @@
+{
+  "name": "T_Water_Pool_Centre_B",
+  "def": "tools/voxel/defs/T_Water_Pool_Centre.py",
+  "variant": "B",
+  "category": "tile",
+  "tags": [
+    "terrain",
+    "water",
+    "tileable"
+  ],
+  "island": "any",
+  "palettes": [
+    "meadow",
+    "storm"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    32,
+    8,
+    32
+  ],
+  "footprintStuds": [
+    16.0,
+    4.0,
+    16.0
+  ],
+  "meshSizeStuds": [
+    16.0,
+    2.5,
+    16.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -1.25,
+    -0.0
+  ],
+  "groundY": 4.0,
+  "closedSides": [
+    "+x",
+    "-x",
+    "+z",
+    "-z"
+  ],
+  "tris": 6,
+  "budget": 600,
+  "overBudget": false,
+  "voxelCount": 5120,
+  "atlas": {
+    "width": 512,
+    "height": 256,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "T_Water_Pool_Centre_B",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 4,
+      "size": [
+        16.0,
+        1.5,
+        16.0
+      ],
+      "centre": [
+        0.0,
+        0.75,
+        0.0
+      ],
+      "transparency": 0.0,
+      "colour": null
+    },
+    {
+      "name": "T_Water_Pool_Centre_B_Water",
+      "material": "Glass",
+      "textured": false,
+      "tris": 2,
+      "size": [
+        16.0,
+        0.0,
+        16.0
+      ],
+      "centre": [
+        0.0,
+        2.5,
+        0.0
+      ],
+      "transparency": 0.35,
+      "colour": {
+        "meadow": "#6EC8F0",
+        "storm": "#6EC8F0"
+      }
+    }
+  ],
+  "geometryHash": "3d0808724b180feb",
+  "textureHash": {
+    "meadow": "be1535b00ca04eb5",
+    "storm": "aebc2e8918847064"
+  },
+  "files": {
+    "glb": "assets/kit/meshes/T_Water_Pool_Centre_B.glb",
+    "texture:meadow": "assets/kit/textures/T_Water_Pool_Centre_B__meadow.png",
+    "preview:meadow": "assets/kit/previews/T_Water_Pool_Centre_B__meadow.png",
+    "texture:storm": "assets/kit/textures/T_Water_Pool_Centre_B__storm.png",
+    "preview:storm": "assets/kit/previews/T_Water_Pool_Centre_B__storm.png"
+  },
+  "timings": {
+    "build": 0.027,
+    "mesh": 0.019,
+    "bake": 0.061,
+    "render": 2.203
+  },
+  "roblox": {
+    "model": null,
+    "textures": {}
+  }
+}

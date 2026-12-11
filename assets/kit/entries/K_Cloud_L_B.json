@@ -1,0 +1,90 @@
+{
+  "name": "K_Cloud_L_B",
+  "def": "tools/voxel/defs/K_Cloud_L.py",
+  "variant": "B",
+  "category": "prop",
+  "tags": [
+    "sky",
+    "cloud",
+    "decor"
+  ],
+  "island": "any",
+  "palettes": [
+    "meadow",
+    "storm"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    96,
+    24,
+    48
+  ],
+  "footprintStuds": [
+    48.0,
+    12.0,
+    24.0
+  ],
+  "meshSizeStuds": [
+    42.0,
+    12.0,
+    24.0
+  ],
+  "pivotOffset": [
+    -1.0,
+    -6.0,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 1374,
+  "budget": 2000,
+  "overBudget": false,
+  "voxelCount": 49608,
+  "atlas": {
+    "width": 1024,
+    "height": 512,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "K_Cloud_L_B",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 1374,
+      "size": [
+        42.0,
+        12.0,
+        24.0
+      ],
+      "centre": [
+        1.0,
+        6.0,
+        0.0
+      ],
+      "transparency": 0.0,
+      "colour": null
+    }
+  ],
+  "geometryHash": "efc015276a7b7453",
+  "textureHash": {
+    "meadow": "bfca0db33200b1f4",
+    "storm": "be819afffcc484fc"
+  },
+  "files": {
+    "glb": "assets/kit/meshes/K_Cloud_L_B.glb",
+    "texture:meadow": "assets/kit/textures/K_Cloud_L_B__meadow.png",
+    "preview:meadow": "assets/kit/previews/K_Cloud_L_B__meadow.png",
+    "texture:storm": "assets/kit/textures/K_Cloud_L_B__storm.png",
+    "preview:storm": "assets/kit/previews/K_Cloud_L_B__storm.png"
+  },
+  "timings": {
+    "build": 0.085,
+    "mesh": 0.063,
+    "bake": 0.35,
+    "render": 1.651
+  },
+  "roblox": {
+    "model": null,
+    "textures": {}
+  }
+}
