@@ -39,6 +39,8 @@ def load_piece(asset: str, pal: str):
     g = VoxelGrid(W, H, D, seed=seed)
     ctx = kit.Ctx(asset, params, kit.CONFIG["voxelSize"], tile, np.random.default_rng(seed), seed)
     mod.build(g, ctx)
+    if asset.startswith('K_Cloud'):
+        pal = {'meadow': 'meadow_a', 'storm': 'storm_b'}.get(pal, pal)  # cloud roles live in the stage palettes (v3)
     p = palmod.load(pal)
     res = mesher.mesh(g, p.materials, kit.CONFIG["voxelSize"], closed=tuple(meta.get("closed", ())),
                       k=kit.CONFIG.get("texelsPerVoxel", 4), name=asset)

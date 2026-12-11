@@ -11,7 +11,9 @@ META = {
     "name": "T_Ramp_Stairs_H5", "category": "tile", "tags": ["terrain", "stairs", "ramp"],
     "island": "any", "islands": ["meadow", "storm"],
     "size": (32, 2 * RISE, 2 * 10), "ground_y": 2 * RISE, "closed": ["+z"],
-    "variants": {"A": {}, "B": {}}, "budget": 600,
+    "variants": {"A": {}, "B": {}},
+    # one box per step (studs, about the pivot): the exact walkable collider; or use one wedge 16 x 5 x 10 rising along +Z
+    "collision": [{'shape': 'box', 'size': [16, 1, 2], 'centre': [0, 0.5, -4]}, {'shape': 'box', 'size': [16, 2, 2], 'centre': [0, 1.0, -2]}, {'shape': 'box', 'size': [16, 3, 2], 'centre': [0, 1.5, 0]}, {'shape': 'box', 'size': [16, 4, 2], 'centre': [0, 2.0, 2]}, {'shape': 'box', 'size': [16, 5, 2], 'centre': [0, 2.5, 4]}], "budget": 600,
 }
 
 

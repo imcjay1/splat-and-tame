@@ -1,0 +1,91 @@
+{
+  "name": "T_Arch_Bridge_Rock_B",
+  "def": "tools/voxel/defs/T_Arch_Bridge_Rock.py",
+  "variant": "B",
+  "category": "bridge",
+  "tags": [
+    "terrain",
+    "bridge",
+    "arch",
+    "walkable"
+  ],
+  "island": "any",
+  "palettes": [
+    "meadow",
+    "storm"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    64,
+    24,
+    16
+  ],
+  "footprintStuds": [
+    32.0,
+    12.0,
+    8.0
+  ],
+  "meshSizeStuds": [
+    32.0,
+    12.0,
+    8.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -6.0,
+    -0.0
+  ],
+  "groundY": 12.0,
+  "closedSides": [],
+  "tris": 550,
+  "budget": 2500,
+  "overBudget": false,
+  "voxelCount": 13224,
+  "atlas": {
+    "width": 512,
+    "height": 512,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "T_Arch_Bridge_Rock_B",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 550,
+      "size": [
+        32.0,
+        12.0,
+        8.0
+      ],
+      "centre": [
+        0.0,
+        6.0,
+        0.0
+      ],
+      "transparency": 0.0,
+      "colour": null
+    }
+  ],
+  "geometryHash": "bf563609b68c82f4",
+  "textureHash": {
+    "meadow": "d35ce6db3b8a9e79",
+    "storm": "05fdf095eae57fe2"
+  },
+  "files": {
+    "glb": "assets/kit/meshes/T_Arch_Bridge_Rock_B.glb",
+    "texture:meadow": "assets/kit/textures/T_Arch_Bridge_Rock_B__meadow.png",
+    "preview:meadow": "assets/kit/previews/T_Arch_Bridge_Rock_B__meadow.png",
+    "texture:storm": "assets/kit/textures/T_Arch_Bridge_Rock_B__storm.png",
+    "preview:storm": "assets/kit/previews/T_Arch_Bridge_Rock_B__storm.png"
+  },
+  "timings": {
+    "build": 0.013,
+    "mesh": 0.011,
+    "bake": 0.122,
+    "render": 1.553
+  },
+  "roblox": {
+    "model": null,
+    "textures": {}
+  }
+}

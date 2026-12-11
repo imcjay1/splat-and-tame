@@ -1,0 +1,16 @@
+"""Grass slope 1:2, 16 x 16 studs, rises along +Z, low edge flush with T_Ground_Flat. Walkable top climbs 8 studs over 16; art is 1-stud steps, collision should be the wedge in META. Variants A (clean) and B (wobbled step lines, stones)."""
+import os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from _helpers_terrain import build_slope
+
+META = {
+    "name": "T_Slope_1in2", "category": "tile", "tags": ["terrain", "slope", "walkable"],
+    "island": "any", "islands": ["meadow", "storm"],
+    "size": (32, 24, 32), "ground_y": 24, "closed": ["+x", "-x"],
+    "preview_tile": (3, 1), "variants": {"A": {}, "B": {}}, "budget": 900,
+    "collision": [{'shape': 'wedge', 'size': [16, 8, 16], 'centre': [0, 8.0, 0]}, {'shape': 'box', 'size': [16, 4, 16], 'centre': [0, 2, 0]}],
+}
+
+
+def build(g, ctx):
+    build_slope(g, ctx, 8, "straight")

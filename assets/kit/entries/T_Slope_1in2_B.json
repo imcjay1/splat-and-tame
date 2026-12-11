@@ -1,0 +1,93 @@
+{
+  "name": "T_Slope_1in2_B",
+  "def": "tools/voxel/defs/T_Slope_1in2.py",
+  "variant": "B",
+  "category": "tile",
+  "tags": [
+    "terrain",
+    "slope",
+    "walkable"
+  ],
+  "island": "any",
+  "palettes": [
+    "meadow",
+    "storm"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    32,
+    24,
+    32
+  ],
+  "footprintStuds": [
+    16.0,
+    12.0,
+    16.0
+  ],
+  "meshSizeStuds": [
+    16.0,
+    11.5,
+    16.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -5.75,
+    -0.0
+  ],
+  "groundY": 12.0,
+  "closedSides": [
+    "+x",
+    "-x"
+  ],
+  "tris": 354,
+  "budget": 900,
+  "overBudget": false,
+  "voxelCount": 15882,
+  "atlas": {
+    "width": 512,
+    "height": 256,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "T_Slope_1in2_B",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 354,
+      "size": [
+        16.0,
+        11.5,
+        16.0
+      ],
+      "centre": [
+        0.0,
+        5.75,
+        0.0
+      ],
+      "transparency": 0.0,
+      "colour": null
+    }
+  ],
+  "geometryHash": "816957abb0ed97eb",
+  "textureHash": {
+    "meadow": "d2aa5cb5e0347298",
+    "storm": "0cffa3d1d9e386f4"
+  },
+  "files": {
+    "glb": "assets/kit/meshes/T_Slope_1in2_B.glb",
+    "texture:meadow": "assets/kit/textures/T_Slope_1in2_B__meadow.png",
+    "preview:meadow": "assets/kit/previews/T_Slope_1in2_B__meadow.png",
+    "texture:storm": "assets/kit/textures/T_Slope_1in2_B__storm.png",
+    "preview:storm": "assets/kit/previews/T_Slope_1in2_B__storm.png"
+  },
+  "timings": {
+    "build": 0.012,
+    "mesh": 0.012,
+    "bake": 0.09,
+    "render": 1.678
+  },
+  "roblox": {
+    "model": null,
+    "textures": {}
+  }
+}
