@@ -1,0 +1,155 @@
+{
+  "name": "C_GroundAccent_Drift_B",
+  "kitId": "C_GroundAccent_Drift_B",
+  "def": "tools/voxel/defs/candy/C_GroundAccent.py",
+  "variant": "Drift_B",
+  "group": "candy",
+  "category": "tile",
+  "example": false,
+  "tier": "S",
+  "texture": "unique",
+  "textureReason": "over budget with the area atlas",
+  "sharedTris": 788,
+  "tags": [
+    "candy",
+    "ground",
+    "walkable",
+    "tileable"
+  ],
+  "solid": false,
+  "island": "candy",
+  "palettes": [
+    "candy_a",
+    "candy_ab",
+    "candy_b",
+    "candy_bb",
+    "candy_c",
+    "candy_cb",
+    "candy_d",
+    "candy_db",
+    "candy_e",
+    "candy_eb"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    32,
+    8,
+    32
+  ],
+  "span": 32,
+  "footprintStuds": [
+    16.0,
+    4.0,
+    16.0
+  ],
+  "meshSizeStuds": [
+    16.0,
+    4.0,
+    16.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -2.0,
+    -0.0
+  ],
+  "groundY": 4.0,
+  "closedSides": [
+    "+x",
+    "-x",
+    "+z",
+    "-z"
+  ],
+  "tris": 4,
+  "budget": 200,
+  "overBudget": false,
+  "voxelCount": 8192,
+  "roles": [
+    "cloth.shade",
+    "grass",
+    "grass.light",
+    "leaf",
+    "leaf_alt",
+    "orange",
+    "roof",
+    "soil",
+    "soil.shade",
+    "trim"
+  ],
+  "atlas": {
+    "width": 512,
+    "height": 256,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "C_GroundAccent_Drift_B",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 4,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        16.0,
+        4.0,
+        16.0
+      ],
+      "centre": [
+        0.0,
+        2.0,
+        0.0
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [
+    {
+      "c": [
+        0.0,
+        2.0,
+        0.0
+      ],
+      "s": [
+        16.0,
+        4.0,
+        16.0
+      ]
+    }
+  ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
+  "geometryHash": "719dc67ffec44ad0",
+  "glbHash": "154e6e1cb0a3b22f",
+  "textureHash": {
+    "candy_a": "e5af2f7eafb05d9a",
+    "candy_ab": "7a8009905bf69d0b",
+    "candy_b": "50e8bacc936a1d72",
+    "candy_bb": "c1943597a6a647f1",
+    "candy_c": "7ad2a65d74a70e12",
+    "candy_cb": "936cf61e906f719d",
+    "candy_d": "896e26f8a7aa564b",
+    "candy_db": "df0c8e41b34a8fa2",
+    "candy_e": "028ed4b4c5741f93",
+    "candy_eb": "8c7d1bd381e5b94d"
+  },
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/C_GroundAccent_Drift_B.glb",
+    "texture:candy_a": "assets/kit/textures/C_GroundAccent_Drift_B__candy_a.png",
+    "texture:candy_ab": "assets/kit/textures/C_GroundAccent_Drift_B__candy_ab.png",
+    "texture:candy_b": "assets/kit/textures/C_GroundAccent_Drift_B__candy_b.png",
+    "texture:candy_bb": "assets/kit/textures/C_GroundAccent_Drift_B__candy_bb.png",
+    "texture:candy_c": "assets/kit/textures/C_GroundAccent_Drift_B__candy_c.png",
+    "texture:candy_cb": "assets/kit/textures/C_GroundAccent_Drift_B__candy_cb.png",
+    "texture:candy_d": "assets/kit/textures/C_GroundAccent_Drift_B__candy_d.png",
+    "texture:candy_db": "assets/kit/textures/C_GroundAccent_Drift_B__candy_db.png",
+    "texture:candy_e": "assets/kit/textures/C_GroundAccent_Drift_B__candy_e.png",
+    "texture:candy_eb": "assets/kit/textures/C_GroundAccent_Drift_B__candy_eb.png"
+  },
+  "timings": {
+    "build": 0.008,
+    "mesh": 0.012,
+    "bake": 0.091,
+    "render": 0.133
+  }
+}

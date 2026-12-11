@@ -1344,101 +1344,112 @@
    "class": "L"
   },
   {
-   "kit": "C_Lollipop_M_A",
+   "kit": "C_WaferBlock_B",
    "p": [
-    43.0,
+    16.0,
     0.0,
-    -29.0
+    -12.0
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "M"
+  },
+  {
+   "kit": "C_WaferBlock_B",
+   "p": [
+    -12.0,
+    0.0,
+    -16.0
    ],
    "yaw": 180,
+   "solid": false,
+   "class": "M"
+  },
+  {
+   "kit": "C_WaferBlock_B",
+   "p": [
+    12.0,
+    0.0,
+    -32.0
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "M"
+  },
+  {
+   "kit": "C_WaferBlock_B",
+   "p": [
+    -12.0,
+    0.0,
+    -48.0
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "M"
+  },
+  {
+   "kit": "C_Lollipop_M_B",
+   "p": [
+    25.0,
+    0.0,
+    39.0
+   ],
+   "yaw": 270,
    "solid": false,
    "class": "L"
   },
   {
    "kit": "C_Lollipop_M_B",
    "p": [
-    -39.0,
+    -47.0,
     0.0,
-    -9.0
+    -19.0
    ],
-   "yaw": 180,
+   "yaw": 0,
    "solid": false,
    "class": "L"
   },
   {
    "kit": "C_Lollipop_M_A",
    "p": [
-    -13.0,
+    -25.0,
     0.0,
-    -45.0
+    -11.0
    ],
-   "yaw": 90,
+   "yaw": 0,
    "solid": false,
    "class": "L"
   },
   {
-   "kit": "C_SprinkleScatter_B",
-   "p": [
-    -45.0,
-    0.0,
-    -25.0
-   ],
-   "yaw": 180,
-   "solid": false,
-   "class": "S"
-  },
-  {
    "kit": "C_SprinkleScatter_C",
    "p": [
-    25.0,
+    41.0,
     0.0,
-    41.0
-   ],
-   "yaw": 90,
-   "solid": false,
-   "class": "S"
-  },
-  {
-   "kit": "C_SprinkleScatter_C",
-   "p": [
-    24.0,
-    0.0,
-    33.0
-   ],
-   "yaw": 90,
-   "solid": false,
-   "class": "S"
-  },
-  {
-   "kit": "C_SprinkleScatter_A",
-   "p": [
-    -24.0,
-    8.0,
-    25.0
-   ],
-   "yaw": 0,
-   "solid": false,
-   "class": "S"
-  },
-  {
-   "kit": "C_SprinkleScatter_C",
-   "p": [
-    16.0,
-    0.0,
-    -14.0
+    44.0
    ],
    "yaw": 270,
    "solid": false,
    "class": "S"
   },
   {
-   "kit": "C_SprinkleScatter_A",
+   "kit": "C_SprinkleScatter_C",
    "p": [
-    14.0,
+    -21.0,
     0.0,
-    -32.0
+    -40.0
    ],
-   "yaw": 90,
+   "yaw": 270,
+   "solid": false,
+   "class": "S"
+  },
+  {
+   "kit": "C_SprinkleScatter_C",
+   "p": [
+    45.0,
+    0.0,
+    -24.0
+   ],
+   "yaw": 0,
    "solid": false,
    "class": "S"
   },
@@ -1465,24 +1476,57 @@
    "class": "S"
   },
   {
-   "kit": "C_SprinkleScatter_C",
-   "p": [
-    17.0,
-    0.0,
-    -20.0
-   ],
-   "yaw": 180,
-   "solid": false,
-   "class": "S"
-  },
-  {
    "kit": "C_SprinkleScatter_B",
    "p": [
     -44.0,
     0.0,
     -43.0
    ],
+   "yaw": 90,
+   "solid": false,
+   "class": "S"
+  },
+  {
+   "kit": "C_SprinkleScatter_B",
+   "p": [
+    40.0,
+    0.0,
+    42.0
+   ],
    "yaw": 0,
+   "solid": false,
+   "class": "S"
+  },
+  {
+   "kit": "C_SprinkleScatter_A",
+   "p": [
+    -33.0,
+    0.0,
+    -21.0
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "S"
+  },
+  {
+   "kit": "C_SprinkleScatter_B",
+   "p": [
+    38.0,
+    0.0,
+    -15.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "S"
+  },
+  {
+   "kit": "C_SprinkleScatter_A",
+   "p": [
+    -45.0,
+    0.0,
+    -39.0
+   ],
+   "yaw": 270,
    "solid": false,
    "class": "S"
   },
@@ -1491,20 +1535,9 @@
    "p": [
     47.0,
     0.0,
-    47.0
+    14.0
    ],
-   "yaw": 270,
-   "solid": false,
-   "class": "M"
-  },
-  {
-   "kit": "C_GumdropBush_M_A",
-   "p": [
-    28.0,
-    0.0,
-    24.0
-   ],
-   "yaw": 90,
+   "yaw": 0,
    "solid": false,
    "class": "M"
   },
@@ -1515,17 +1548,6 @@
     0.0,
     -44.0
    ],
-   "yaw": 90,
-   "solid": false,
-   "class": "M"
-  },
-  {
-   "kit": "C_GumdropBush_M_A",
-   "p": [
-    -15.0,
-    0.0,
-    -5.0
-   ],
    "yaw": 0,
    "solid": false,
    "class": "M"
@@ -1533,31 +1555,9 @@
   {
    "kit": "C_WaferBlock_A",
    "p": [
-    44.0,
+    47.0,
     0.0,
-    12.0
-   ],
-   "yaw": 270,
-   "solid": false,
-   "class": "M"
-  },
-  {
-   "kit": "C_GumdropBush_M_A",
-   "p": [
-    24.0,
-    0.0,
-    45.0
-   ],
-   "yaw": 270,
-   "solid": false,
-   "class": "M"
-  },
-  {
-   "kit": "C_WaferBlock_A",
-   "p": [
-    17.0,
-    0.0,
-    -12.0
+    47.0
    ],
    "yaw": 0,
    "solid": false,
@@ -1568,18 +1568,7 @@
    "p": [
     47.0,
     0.0,
-    -16.0
-   ],
-   "yaw": 270,
-   "solid": false,
-   "class": "M"
-  },
-  {
-   "kit": "C_GumdropBush_M_A",
-   "p": [
-    -15.0,
-    0.0,
-    -25.0
+    -15.0
    ],
    "yaw": 90,
    "solid": false,
@@ -1688,23 +1677,9 @@
   {
    "tag": "prop",
    "c": [
-    43.0,
+    25.0,
     6.0,
-    -29.0
-   ],
-   "s": [
-    2.0,
-    12.0,
-    2.0
-   ],
-   "note": "C_Lollipop_M_A"
-  },
-  {
-   "tag": "prop",
-   "c": [
-    -39.0,
-    6.0,
-    -9.0
+    39.0
    ],
    "s": [
     2.0,
@@ -1716,9 +1691,23 @@
   {
    "tag": "prop",
    "c": [
-    -13.0,
+    -47.0,
     6.0,
-    -45.0
+    -19.0
+   ],
+   "s": [
+    2.0,
+    12.0,
+    2.0
+   ],
+   "note": "C_Lollipop_M_B"
+  },
+  {
+   "tag": "prop",
+   "c": [
+    -25.0,
+    6.0,
+    -11.0
    ],
    "s": [
     2.0,

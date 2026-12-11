@@ -38,139 +38,29 @@
    "steps": true
   },
   {
-   "kit": "C_Ground_Cookie_32_A",
+   "kit": "C_GroundAccent_Cookie_A",
    "p": [
-    -48.0,
+    -56.0,
     -4.0,
-    -48.0
+    -56.0
    ],
    "yaw": 90,
    "solid": false,
    "class": "ground"
   },
   {
-   "kit": "C_Ground_Cookie_32_B",
+   "kit": "C_GroundAccent_Cookie_A",
    "p": [
-    48.0,
+    -56.0,
     -4.0,
-    -48.0
+    -40.0
    ],
    "yaw": 90,
    "solid": false,
    "class": "ground"
   },
   {
-   "kit": "C_Ground_Sprinkle_32_B",
-   "p": [
-    -48.0,
-    -4.0,
-    16.0
-   ],
-   "yaw": 0,
-   "solid": false,
-   "class": "ground"
-  },
-  {
-   "kit": "C_Ground_Sprinkle_32_B",
-   "p": [
-    -48.0,
-    -4.0,
-    48.0
-   ],
-   "yaw": 180,
-   "solid": false,
-   "class": "ground"
-  },
-  {
-   "kit": "C_Ground_Sprinkle_32_B",
-   "p": [
-    -16.0,
-    -4.0,
-    -48.0
-   ],
-   "yaw": 270,
-   "solid": false,
-   "class": "ground"
-  },
-  {
-   "kit": "C_Ground_Sprinkle_32_A",
-   "p": [
-    -16.0,
-    -4.0,
-    16.0
-   ],
-   "yaw": 0,
-   "solid": false,
-   "class": "ground"
-  },
-  {
-   "kit": "C_Ground_Sprinkle_32_A",
-   "p": [
-    -16.0,
-    -4.0,
-    48.0
-   ],
-   "yaw": 180,
-   "solid": false,
-   "class": "ground"
-  },
-  {
-   "kit": "C_Ground_Sprinkle_32_B",
-   "p": [
-    16.0,
-    -4.0,
-    -48.0
-   ],
-   "yaw": 180,
-   "solid": false,
-   "class": "ground"
-  },
-  {
-   "kit": "C_Ground_Sprinkle_32_A",
-   "p": [
-    16.0,
-    -4.0,
-    -16.0
-   ],
-   "yaw": 270,
-   "solid": false,
-   "class": "ground"
-  },
-  {
-   "kit": "C_Ground_Sprinkle_32_B",
-   "p": [
-    48.0,
-    -4.0,
-    -16.0
-   ],
-   "yaw": 0,
-   "solid": false,
-   "class": "ground"
-  },
-  {
-   "kit": "C_Ground_Sprinkle_32_A",
-   "p": [
-    48.0,
-    0.0,
-    16.0
-   ],
-   "yaw": 270,
-   "solid": false,
-   "class": "ground"
-  },
-  {
-   "kit": "C_Ground_Sprinkle_32_B",
-   "p": [
-    48.0,
-    0.0,
-    48.0
-   ],
-   "yaw": 0,
-   "solid": false,
-   "class": "ground"
-  },
-  {
-   "kit": "C_Ground_Sprinkle_16_B",
+   "kit": "C_GroundAccent_Cookie_A",
    "p": [
     -56.0,
     -4.0,
@@ -181,99 +71,132 @@
    "class": "ground"
   },
   {
-   "kit": "C_Ground_Sprinkle_16_B",
+   "kit": "C_Ground_Sprinkle_16_A",
    "p": [
     -56.0,
     -4.0,
     -8.0
-   ],
-   "yaw": 0,
-   "solid": false,
-   "class": "ground"
-  },
-  {
-   "kit": "C_Ground_Sprinkle_16_A",
-   "p": [
-    -40.0,
-    0.0,
-    -24.0
-   ],
-   "yaw": 0,
-   "solid": false,
-   "class": "ground"
-  },
-  {
-   "kit": "C_Ground_Sprinkle_16_B",
-   "p": [
-    -40.0,
-    0.0,
-    -8.0
-   ],
-   "yaw": 0,
-   "solid": false,
-   "class": "ground"
-  },
-  {
-   "kit": "C_Ground_Sprinkle_16_A",
-   "p": [
-    -24.0,
-    0.0,
-    -24.0
    ],
    "yaw": 270,
    "solid": false,
    "class": "ground"
   },
   {
-   "kit": "C_Ground_Sprinkle_16_B",
+   "kit": "C_GroundAccent_Cookie_A",
    "p": [
-    -24.0,
-    0.0,
-    -8.0
-   ],
-   "yaw": 0,
-   "solid": false,
-   "class": "ground"
-  },
-  {
-   "kit": "C_Ground_Sprinkle_16_B",
-   "p": [
-    -8.0,
-    -4.0,
-    -24.0
-   ],
-   "yaw": 180,
-   "solid": false,
-   "class": "ground"
-  },
-  {
-   "kit": "C_Ground_Sprinkle_16_A",
-   "p": [
-    -8.0,
-    -4.0,
-    -8.0
-   ],
-   "yaw": 90,
-   "solid": false,
-   "class": "ground"
-  },
-  {
-   "kit": "C_Ground_Sprinkle_16_B",
-   "p": [
-    8.0,
+    -56.0,
     -4.0,
     8.0
    ],
+   "yaw": 270,
+   "solid": false,
+   "class": "ground"
+  },
+  {
+   "kit": "C_GroundAccent_Cookie_A",
+   "p": [
+    -56.0,
+    -4.0,
+    24.0
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "ground"
+  },
+  {
+   "kit": "C_Ground_Sprinkle_16_B",
+   "p": [
+    -56.0,
+    -4.0,
+    40.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "ground"
+  },
+  {
+   "kit": "C_GroundAccent_Drift_B",
+   "p": [
+    -56.0,
+    -4.0,
+    56.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "ground"
+  },
+  {
+   "kit": "C_GroundAccent_Cookie_A",
+   "p": [
+    -40.0,
+    -4.0,
+    -56.0
+   ],
    "yaw": 180,
+   "solid": false,
+   "class": "ground"
+  },
+  {
+   "kit": "C_GroundAccent_Cookie_A",
+   "p": [
+    -40.0,
+    -4.0,
+    -40.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "ground"
+  },
+  {
+   "kit": "C_GroundAccent_Drift_B",
+   "p": [
+    -40.0,
+    0.0,
+    -24.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "ground"
+  },
+  {
+   "kit": "C_GroundAccent_Drift_B",
+   "p": [
+    -40.0,
+    0.0,
+    -8.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "ground"
+  },
+  {
+   "kit": "C_Ground_Sprinkle_16_B",
+   "p": [
+    -40.0,
+    -4.0,
+    8.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "ground"
+  },
+  {
+   "kit": "C_GroundAccent_Drift_B",
+   "p": [
+    -40.0,
+    -4.0,
+    24.0
+   ],
+   "yaw": 90,
    "solid": false,
    "class": "ground"
   },
   {
    "kit": "C_Ground_Sprinkle_16_A",
    "p": [
-    8.0,
+    -40.0,
     -4.0,
-    24.0
+    40.0
    ],
    "yaw": 0,
    "solid": false,
@@ -282,18 +205,7 @@
   {
    "kit": "C_Ground_Sprinkle_16_A",
    "p": [
-    8.0,
-    -4.0,
-    40.0
-   ],
-   "yaw": 270,
-   "solid": false,
-   "class": "ground"
-  },
-  {
-   "kit": "C_Ground_Sprinkle_16_A",
-   "p": [
-    8.0,
+    -40.0,
     -4.0,
     56.0
    ],
@@ -304,8 +216,52 @@
   {
    "kit": "C_Ground_Sprinkle_16_A",
    "p": [
-    24.0,
+    -24.0,
+    -4.0,
+    -56.0
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "ground"
+  },
+  {
+   "kit": "C_GroundAccent_Cookie_A",
+   "p": [
+    -24.0,
+    -4.0,
+    -40.0
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "ground"
+  },
+  {
+   "kit": "C_Ground_Sprinkle_16_B",
+   "p": [
+    -24.0,
     0.0,
+    -24.0
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "ground"
+  },
+  {
+   "kit": "C_Ground_Sprinkle_16_B",
+   "p": [
+    -24.0,
+    0.0,
+    -8.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "ground"
+  },
+  {
+   "kit": "C_Ground_Sprinkle_16_A",
+   "p": [
+    -24.0,
+    -4.0,
     8.0
    ],
    "yaw": 270,
@@ -313,13 +269,255 @@
    "class": "ground"
   },
   {
+   "kit": "C_Ground_Sprinkle_16_A",
+   "p": [
+    -24.0,
+    -4.0,
+    24.0
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "ground"
+  },
+  {
    "kit": "C_Ground_Sprinkle_16_B",
    "p": [
-    24.0,
-    0.0,
+    -24.0,
+    -4.0,
+    40.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "ground"
+  },
+  {
+   "kit": "C_Ground_Sprinkle_16_B",
+   "p": [
+    -24.0,
+    -4.0,
+    56.0
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "ground"
+  },
+  {
+   "kit": "C_GroundAccent_Drift_B",
+   "p": [
+    -8.0,
+    -4.0,
+    -56.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "ground"
+  },
+  {
+   "kit": "C_Ground_Sprinkle_16_B",
+   "p": [
+    -8.0,
+    -4.0,
+    -40.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "ground"
+  },
+  {
+   "kit": "C_Ground_Sprinkle_16_A",
+   "p": [
+    -8.0,
+    -4.0,
+    -24.0
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "ground"
+  },
+  {
+   "kit": "C_Ground_Sprinkle_16_A",
+   "p": [
+    -8.0,
+    -4.0,
+    -8.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "ground"
+  },
+  {
+   "kit": "C_Ground_Sprinkle_16_A",
+   "p": [
+    -8.0,
+    -4.0,
+    8.0
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "ground"
+  },
+  {
+   "kit": "C_Ground_Sprinkle_16_B",
+   "p": [
+    -8.0,
+    -4.0,
     24.0
    ],
    "yaw": 90,
+   "solid": false,
+   "class": "ground"
+  },
+  {
+   "kit": "C_Ground_Sprinkle_16_B",
+   "p": [
+    -8.0,
+    -4.0,
+    40.0
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "ground"
+  },
+  {
+   "kit": "C_Ground_Sprinkle_16_B",
+   "p": [
+    -8.0,
+    -4.0,
+    56.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "ground"
+  },
+  {
+   "kit": "C_Ground_Sprinkle_16_B",
+   "p": [
+    8.0,
+    -4.0,
+    -56.0
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "ground"
+  },
+  {
+   "kit": "C_GroundAccent_Cookie_A",
+   "p": [
+    8.0,
+    -4.0,
+    -40.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "ground"
+  },
+  {
+   "kit": "C_Ground_Sprinkle_16_A",
+   "p": [
+    8.0,
+    -4.0,
+    -24.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "ground"
+  },
+  {
+   "kit": "C_GroundAccent_Drift_B",
+   "p": [
+    8.0,
+    -4.0,
+    -8.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "ground"
+  },
+  {
+   "kit": "C_Ground_Sprinkle_16_A",
+   "p": [
+    8.0,
+    -4.0,
+    8.0
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "ground"
+  },
+  {
+   "kit": "C_GroundAccent_Cookie_A",
+   "p": [
+    8.0,
+    -4.0,
+    24.0
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "ground"
+  },
+  {
+   "kit": "C_GroundAccent_Drift_B",
+   "p": [
+    8.0,
+    -4.0,
+    40.0
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "ground"
+  },
+  {
+   "kit": "C_Ground_Sprinkle_16_B",
+   "p": [
+    8.0,
+    -4.0,
+    56.0
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "ground"
+  },
+  {
+   "kit": "C_Ground_Sprinkle_16_B",
+   "p": [
+    24.0,
+    -4.0,
+    -56.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "ground"
+  },
+  {
+   "kit": "C_GroundAccent_Cookie_A",
+   "p": [
+    24.0,
+    -4.0,
+    -40.0
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "ground"
+  },
+  {
+   "kit": "C_GroundAccent_Cookie_A",
+   "p": [
+    24.0,
+    -4.0,
+    -24.0
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "ground"
+  },
+  {
+   "kit": "C_Ground_Sprinkle_16_B",
+   "p": [
+    24.0,
+    -4.0,
+    -8.0
+   ],
+   "yaw": 0,
    "solid": false,
    "class": "ground"
   },
@@ -328,16 +526,214 @@
    "p": [
     24.0,
     0.0,
-    40.0
+    8.0
    ],
    "yaw": 90,
    "solid": false,
    "class": "ground"
   },
   {
-   "kit": "C_Ground_Sprinkle_16_B",
+   "kit": "C_GroundAccent_Cookie_A",
    "p": [
     24.0,
+    0.0,
+    24.0
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "ground"
+  },
+  {
+   "kit": "C_GroundAccent_Cookie_A",
+   "p": [
+    24.0,
+    0.0,
+    40.0
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "ground"
+  },
+  {
+   "kit": "C_GroundAccent_Drift_B",
+   "p": [
+    24.0,
+    0.0,
+    56.0
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "ground"
+  },
+  {
+   "kit": "C_GroundAccent_Cookie_A",
+   "p": [
+    40.0,
+    -4.0,
+    -56.0
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "ground"
+  },
+  {
+   "kit": "C_GroundAccent_Cookie_A",
+   "p": [
+    40.0,
+    -4.0,
+    -40.0
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "ground"
+  },
+  {
+   "kit": "C_Ground_Sprinkle_16_A",
+   "p": [
+    40.0,
+    -4.0,
+    -24.0
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "ground"
+  },
+  {
+   "kit": "C_Ground_Sprinkle_16_A",
+   "p": [
+    40.0,
+    -4.0,
+    -8.0
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "ground"
+  },
+  {
+   "kit": "C_GroundAccent_Cookie_A",
+   "p": [
+    40.0,
+    0.0,
+    8.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "ground"
+  },
+  {
+   "kit": "C_GroundAccent_Drift_B",
+   "p": [
+    40.0,
+    0.0,
+    24.0
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "ground"
+  },
+  {
+   "kit": "C_GroundAccent_Cookie_A",
+   "p": [
+    40.0,
+    0.0,
+    40.0
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "ground"
+  },
+  {
+   "kit": "C_Ground_Sprinkle_16_A",
+   "p": [
+    40.0,
+    0.0,
+    56.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "ground"
+  },
+  {
+   "kit": "C_GroundAccent_Cookie_A",
+   "p": [
+    56.0,
+    -4.0,
+    -56.0
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "ground"
+  },
+  {
+   "kit": "C_GroundAccent_Cookie_A",
+   "p": [
+    56.0,
+    -4.0,
+    -40.0
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "ground"
+  },
+  {
+   "kit": "C_Ground_Sprinkle_16_A",
+   "p": [
+    56.0,
+    -4.0,
+    -24.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "ground"
+  },
+  {
+   "kit": "C_Ground_Sprinkle_16_A",
+   "p": [
+    56.0,
+    -4.0,
+    -8.0
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "ground"
+  },
+  {
+   "kit": "C_Ground_Sprinkle_16_B",
+   "p": [
+    56.0,
+    0.0,
+    8.0
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "ground"
+  },
+  {
+   "kit": "C_GroundAccent_Drift_B",
+   "p": [
+    56.0,
+    0.0,
+    24.0
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "ground"
+  },
+  {
+   "kit": "C_GroundAccent_Drift_B",
+   "p": [
+    56.0,
+    0.0,
+    40.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "ground"
+  },
+  {
+   "kit": "C_Ground_Sprinkle_16_B",
+   "p": [
+    56.0,
     0.0,
     56.0
    ],
@@ -1010,7 +1406,7 @@
     0.0,
     -30.0
    ],
-   "yaw": 180,
+   "yaw": 270,
    "solid": false,
    "class": "M"
   },
@@ -1021,7 +1417,7 @@
     0.0,
     20.0
    ],
-   "yaw": 180,
+   "yaw": 0,
    "solid": false,
    "class": "S"
   },
@@ -1043,7 +1439,7 @@
     0.0,
     -54.0
    ],
-   "yaw": 0,
+   "yaw": 180,
    "solid": false,
    "class": "L"
   },
@@ -1054,97 +1450,152 @@
     0.0,
     -54.0
    ],
-   "yaw": 270,
+   "yaw": 90,
    "solid": false,
    "class": "L"
   },
   {
-   "kit": "C_Lollipop_M_B",
+   "kit": "C_Lollipop_M_C",
    "p": [
-    -47.0,
+    -12.0,
     0.0,
-    -45.0
+    16.0
    ],
    "yaw": 90,
    "solid": false,
    "class": "L"
   },
   {
-   "kit": "C_Lollipop_M_B",
+   "kit": "C_GumdropBush_S_A",
    "p": [
-    -25.0,
-    0.0,
-    11.0
+    -12.0,
+    4.0,
+    -8.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "M"
+  },
+  {
+   "kit": "C_GumdropBush_S_B",
+   "p": [
+    -29.0,
+    4.0,
+    5.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "M"
+  },
+  {
+   "kit": "C_GumdropBush_S_B",
+   "p": [
+    -35.0,
+    4.0,
+    -37.0
    ],
    "yaw": 180,
    "solid": false,
+   "class": "M"
+  },
+  {
+   "kit": "C_Lollipop_M_C",
+   "p": [
+    -23.0,
+    0.0,
+    29.0
+   ],
+   "yaw": 0,
+   "solid": false,
    "class": "L"
   },
   {
-   "kit": "C_SprinkleScatter_A",
+   "kit": "C_Lollipop_M_C",
    "p": [
-    -39.0,
+    -25.0,
     0.0,
-    20.0
+    43.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "L"
+  },
+  {
+   "kit": "C_SprinkleScatter_C",
+   "p": [
+    42.0,
+    0.0,
+    -9.0
    ],
    "yaw": 270,
    "solid": false,
    "class": "S"
   },
   {
+   "kit": "C_SprinkleScatter_C",
+   "p": [
+    -36.0,
+    0.0,
+    30.0
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "S"
+  },
+  {
    "kit": "C_SprinkleScatter_A",
    "p": [
-    -39.0,
-    0.0,
-    15.0
-   ],
-   "yaw": 0,
-   "solid": false,
-   "class": "S"
-  },
-  {
-   "kit": "C_SprinkleScatter_B",
-   "p": [
-    -42.0,
-    0.0,
-    34.0
-   ],
-   "yaw": 0,
-   "solid": false,
-   "class": "S"
-  },
-  {
-   "kit": "C_SprinkleScatter_B",
-   "p": [
-    -39.0,
-    0.0,
-    28.0
-   ],
-   "yaw": 90,
-   "solid": false,
-   "class": "S"
-  },
-  {
-   "kit": "C_SprinkleScatter_B",
-   "p": [
-    -41.0,
-    0.0,
-    34.0
-   ],
-   "yaw": 90,
-   "solid": false,
-   "class": "S"
-  },
-  {
-   "kit": "C_SprinkleScatter_B",
-   "p": [
-    15.0,
+    29.0,
     0.0,
     -7.0
    ],
-   "yaw": 270,
+   "yaw": 90,
    "solid": false,
    "class": "S"
+  },
+  {
+   "kit": "C_SprinkleScatter_A",
+   "p": [
+    -39.0,
+    0.0,
+    24.0
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "S"
+  },
+  {
+   "kit": "C_SprinkleScatter_A",
+   "p": [
+    15.0,
+    0.0,
+    -12.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "S"
+  },
+  {
+   "kit": "C_SprinkleScatter_C",
+   "p": [
+    42.0,
+    4.0,
+    36.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "S"
+  },
+  {
+   "kit": "C_MarshmallowStack_C",
+   "p": [
+    22.0,
+    4.0,
+    30.0
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "L"
   },
   {
    "kit": "C_WaferCap_B",
@@ -1153,12 +1604,12 @@
     0.0,
     44.0
    ],
-   "yaw": 0,
+   "yaw": 90,
    "solid": false,
    "class": "M"
   },
   {
-   "kit": "C_WaferBlock_A",
+   "kit": "C_MarshmallowStack_C",
    "p": [
     -13.0,
     0.0,
@@ -1166,38 +1617,16 @@
    ],
    "yaw": 90,
    "solid": false,
-   "class": "M"
-  },
-  {
-   "kit": "C_Lollipop_M_C",
-   "p": [
-    16.0,
-    0.0,
-    -6.0
-   ],
-   "yaw": 90,
-   "solid": false,
    "class": "L"
   },
   {
    "kit": "C_Lollipop_M_C",
-   "p": [
-    26.0,
-    4.0,
-    28.0
-   ],
-   "yaw": 0,
-   "solid": false,
-   "class": "L"
-  },
-  {
-   "kit": "C_MarshmallowStack_C",
    "p": [
     47.0,
     4.0,
     6.0
    ],
-   "yaw": 90,
+   "yaw": 270,
    "solid": false,
    "class": "L"
   },
@@ -1208,42 +1637,42 @@
     0.0,
     8.0
    ],
-   "yaw": 0,
+   "yaw": 90,
    "solid": false,
    "class": "L"
   },
   {
-   "kit": "C_WaferBlock_A",
-   "p": [
-    -12.0,
-    0.0,
-    34.0
-   ],
-   "yaw": 180,
-   "solid": false,
-   "class": "M"
-  },
-  {
    "kit": "C_Lollipop_M_C",
    "p": [
-    -13.0,
+    -47.0,
     0.0,
-    13.0
+    -47.0
    ],
-   "yaw": 90,
+   "yaw": 270,
    "solid": false,
    "class": "L"
   },
   {
    "kit": "C_MarshmallowStack_C",
    "p": [
+    22.0,
+    4.0,
+    14.0
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "L"
+  },
+  {
+   "kit": "C_WaferBlock_A",
+   "p": [
     16.0,
     0.0,
     -47.0
    ],
-   "yaw": 0,
+   "yaw": 90,
    "solid": false,
-   "class": "L"
+   "class": "M"
   },
   {
    "kit": "C_MarshmallowStack_C",
@@ -1252,16 +1681,16 @@
     0.0,
     -44.0
    ],
-   "yaw": 270,
+   "yaw": 0,
    "solid": false,
    "class": "L"
   },
   {
    "kit": "C_WaferBlock_A",
    "p": [
-    20.0,
-    4.0,
-    4.0
+    18.0,
+    0.0,
+    -5.0
    ],
    "yaw": 180,
    "solid": false,
@@ -1370,30 +1799,30 @@
   {
    "tag": "prop",
    "c": [
-    -47.0,
+    -23.0,
     6.0,
-    -45.0
+    29.0
    ],
    "s": [
     2.0,
     12.0,
     2.0
    ],
-   "note": "C_Lollipop_M_B"
+   "note": "C_Lollipop_M_C"
   },
   {
    "tag": "prop",
    "c": [
     -25.0,
     6.0,
-    11.0
+    43.0
    ],
    "s": [
     2.0,
     12.0,
     2.0
    ],
-   "note": "C_Lollipop_M_B"
+   "note": "C_Lollipop_M_C"
   },
   {
    "tag": "ground",
