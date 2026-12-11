@@ -1,0 +1,394 @@
+{
+ "island": "Meadow",
+ "massif": [
+  [
+   1,
+   3
+  ],
+  [
+   2,
+   3
+  ],
+  [
+   1,
+   2
+  ],
+  [
+   1,
+   1
+  ]
+ ],
+ "note": "Kept in step with src/Shared/Config/Stages.luau (cell, floorY, palette, mechanics) by the Puffmeadow layout builder. Meadow_20 also covers cell (2,2). Massif cells are built from _island.json. Stage JSONs here are hand-pass output (layoutgen v1 baseline replaced; see README.md).",
+ "theme": {
+  "gate": "G_GateArch_{island}",
+  "waypoint": "O_WaypointPad_A",
+  "chest": "O_PaintChest_A",
+  "outpost": "O_OutpostHut_A"
+ },
+ "stages": {
+  "Meadow_01": {
+   "order": 1,
+   "name": "Burrow Green",
+   "cell": [
+    2,
+    4
+   ],
+   "floorY": 0,
+   "palette": "Meadow_A",
+   "prev": null,
+   "next": "Meadow_02",
+   "mechanics": [
+    "Chest",
+    "Outpost"
+   ],
+   "outpost": true,
+   "entryEdge": "S",
+   "setPiece": "T_Waterfall_8x32_A"
+  },
+  "Meadow_02": {
+   "order": 2,
+   "name": "Clover Steps",
+   "cell": [
+    1,
+    4
+   ],
+   "floorY": 5,
+   "palette": "Meadow_Ab",
+   "prev": "Meadow_01",
+   "next": "Meadow_03",
+   "mechanics": [
+    "Chest"
+   ],
+   "outpost": false,
+   "setPiece": "N_Tree_Puff_L_A"
+  },
+  "Meadow_03": {
+   "order": 3,
+   "name": "Mushroom Hollow",
+   "cell": [
+    0,
+    4
+   ],
+   "floorY": 10,
+   "palette": "Meadow_A",
+   "prev": "Meadow_02",
+   "next": "Meadow_04",
+   "mechanics": [
+    "Chest",
+    "BouncePads"
+   ],
+   "outpost": false,
+   "setPiece": "N_Mushroom_XL_A"
+  },
+  "Meadow_04": {
+   "order": 4,
+   "name": "Pebble Brook",
+   "cell": [
+    0,
+    3
+   ],
+   "floorY": 15,
+   "palette": "Meadow_Ab",
+   "prev": "Meadow_03",
+   "next": "Meadow_05",
+   "mechanics": [
+    "Chest",
+    "Spotlight"
+   ],
+   "outpost": false,
+   "setPiece": "T_Waterfall_8x32_B"
+  },
+  "Meadow_05": {
+   "order": 5,
+   "name": "Windmill Rise",
+   "cell": [
+    0,
+    2
+   ],
+   "floorY": 20,
+   "palette": "Meadow_B",
+   "prev": "Meadow_04",
+   "next": "Meadow_06",
+   "mechanics": [
+    "Chest",
+    "Outpost"
+   ],
+   "outpost": true,
+   "eggId": "WindmillPod",
+   "setPiece": "O_Windmill_A"
+  },
+  "Meadow_06": {
+   "order": 6,
+   "name": "Sunflower Rows",
+   "cell": [
+    0,
+    1
+   ],
+   "floorY": 25,
+   "palette": "Meadow_Bb",
+   "prev": "Meadow_05",
+   "next": "Meadow_07",
+   "mechanics": [
+    "Chest"
+   ],
+   "outpost": false,
+   "setPiece": "O_KiteTower_B"
+  },
+  "Meadow_07": {
+   "order": 7,
+   "name": "Beehive Orchard",
+   "cell": [
+    0,
+    0
+   ],
+   "floorY": 30,
+   "palette": "Meadow_B",
+   "prev": "Meadow_06",
+   "next": "Meadow_08",
+   "mechanics": [
+    "Chest",
+    "FlockNest",
+    "Spotlight"
+   ],
+   "outpost": false,
+   "setPiece": "N_Tree_Puff_L_B"
+  },
+  "Meadow_08": {
+   "order": 8,
+   "name": "Bramble Maze",
+   "cell": [
+    1,
+    0
+   ],
+   "floorY": 35,
+   "palette": "Meadow_Bb",
+   "prev": "Meadow_07",
+   "next": "Meadow_09",
+   "mechanics": [
+    "Chest"
+   ],
+   "outpost": false,
+   "setPiece": "N_Tree_Pine_L_B"
+  },
+  "Meadow_09": {
+   "order": 9,
+   "name": "Lily Pond",
+   "cell": [
+    2,
+    0
+   ],
+   "floorY": 40,
+   "palette": "Meadow_C",
+   "prev": "Meadow_08",
+   "next": "Meadow_10",
+   "mechanics": [
+    "Chest",
+    "Spotlight"
+   ],
+   "outpost": false,
+   "setPiece": "T_Waterfall_8x32_A"
+  },
+  "Meadow_10": {
+   "order": 10,
+   "name": "Old Oak Glade",
+   "cell": [
+    3,
+    0
+   ],
+   "floorY": 45,
+   "palette": "Meadow_Cb",
+   "prev": "Meadow_09",
+   "next": "Meadow_11",
+   "mechanics": [
+    "Chest",
+    "Outpost",
+    "Alpha"
+   ],
+   "outpost": true,
+   "eggId": "OrchardPod",
+   "setPiece": "N_Tree_Oak_XL_A"
+  },
+  "Meadow_11": {
+   "order": 11,
+   "name": "Fern Dell",
+   "cell": [
+    4,
+    0
+   ],
+   "floorY": 50,
+   "palette": "Meadow_C",
+   "prev": "Meadow_10",
+   "next": "Meadow_12",
+   "mechanics": [
+    "Chest",
+    "Spotlight"
+   ],
+   "outpost": false,
+   "setPiece": "N_Tree_Pine_L_A"
+  },
+  "Meadow_12": {
+   "order": 12,
+   "name": "Hay Bale Farm",
+   "cell": [
+    4,
+    1
+   ],
+   "floorY": 55,
+   "palette": "Meadow_Cb",
+   "prev": "Meadow_11",
+   "next": "Meadow_13",
+   "mechanics": [
+    "Chest",
+    "FlockNest"
+   ],
+   "outpost": false,
+   "setPiece": "O_Windmill_B"
+  },
+  "Meadow_13": {
+   "order": 13,
+   "name": "Blossom Hills",
+   "cell": [
+    4,
+    2
+   ],
+   "floorY": 60,
+   "palette": "Meadow_D",
+   "prev": "Meadow_12",
+   "next": "Meadow_14",
+   "mechanics": [
+    "Chest",
+    "Weather"
+   ],
+   "outpost": false,
+   "setPiece": "N_Tree_Blossom_L_A"
+  },
+  "Meadow_14": {
+   "order": 14,
+   "name": "Waterfall Ledge",
+   "cell": [
+    4,
+    3
+   ],
+   "floorY": 65,
+   "palette": "Meadow_Db",
+   "prev": "Meadow_13",
+   "next": "Meadow_15",
+   "mechanics": [
+    "Chest"
+   ],
+   "outpost": false,
+   "setPiece": "T_Waterfall_8x32_A"
+  },
+  "Meadow_15": {
+   "order": 15,
+   "name": "Cloudberry Bluffs",
+   "cell": [
+    4,
+    4
+   ],
+   "floorY": 70,
+   "palette": "Meadow_D",
+   "prev": "Meadow_14",
+   "next": "Meadow_16",
+   "mechanics": [
+    "Chest",
+    "Outpost"
+   ],
+   "outpost": true,
+   "eggId": "BluffPod",
+   "setPiece": "K_SkyRock_M_A"
+  },
+  "Meadow_16": {
+   "order": 16,
+   "name": "Kite Hill",
+   "cell": [
+    3,
+    4
+   ],
+   "floorY": 75,
+   "palette": "Meadow_Db",
+   "prev": "Meadow_15",
+   "next": "Meadow_17",
+   "mechanics": [
+    "Chest",
+    "BouncePads"
+   ],
+   "outpost": false,
+   "setPiece": "O_KiteTower_A"
+  },
+  "Meadow_17": {
+   "order": 17,
+   "name": "Mossy Ruins",
+   "cell": [
+    3,
+    3
+   ],
+   "floorY": 90,
+   "palette": "Meadow_E",
+   "prev": "Meadow_16",
+   "next": "Meadow_18",
+   "mechanics": [
+    "Chest"
+   ],
+   "outpost": false,
+   "setPiece": "G_GateArch_Meadow"
+  },
+  "Meadow_18": {
+   "order": 18,
+   "name": "Lantern Grove",
+   "cell": [
+    3,
+    2
+   ],
+   "floorY": 100,
+   "palette": "Meadow_Eb",
+   "prev": "Meadow_17",
+   "next": "Meadow_19",
+   "mechanics": [
+    "Chest",
+    "Weather"
+   ],
+   "outpost": false,
+   "setPiece": "N_Tree_Puff_L_C"
+  },
+  "Meadow_19": {
+   "order": 19,
+   "name": "Puff Tree Roots",
+   "cell": [
+    3,
+    1
+   ],
+   "floorY": 110,
+   "palette": "Meadow_E",
+   "prev": "Meadow_18",
+   "next": "Meadow_20",
+   "mechanics": [
+    "Chest"
+   ],
+   "outpost": false,
+   "setPiece": "N_Tree_Oak_XL_B"
+  },
+  "Meadow_20": {
+   "order": 20,
+   "name": "Puff Tree Crown",
+   "cell": [
+    2,
+    1
+   ],
+   "floorY": 125,
+   "palette": "Meadow_Eb",
+   "prev": "Meadow_19",
+   "next": null,
+   "mechanics": [
+    "Chest",
+    "Alpha",
+    "Outpost",
+    "Summit",
+    "FlockNest"
+   ],
+   "outpost": true,
+   "eggId": "CrownPod",
+   "setPiece": "L_GreatPuffTree_Trunk"
+  }
+ }
+}
