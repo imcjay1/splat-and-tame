@@ -7,6 +7,7 @@
 --   * at most one offer per cooldownSeconds per player
 --   (live values come from Config.Economy.offers via fromEconomy; defaults below are only for tests)
 --   * never before the pen has been full once (Remotes.OfferTrigger contract), when requirePenFull
+--   * GateStuck is just another reason: it goes through the same three rules above
 --   * only products that are for sale (robloxId > 0) and, for passes, not already owned
 
 local OfferLogic = {}
@@ -16,6 +17,7 @@ export type Config = {
 	cooldownSeconds: number,
 	requirePenFull: boolean,
 	dryStreakTames: number, -- consecutive tames below Rare before "LuckDry"
+	gateStuckOfferId: string, -- product named by the "GateStuck" reason (Economy.offers.gateStuck.offerId)
 }
 
 export type State = {
@@ -30,16 +32,23 @@ OfferLogic.defaultConfig = {
 	cooldownSeconds = 600,
 	requirePenFull = true,
 	dryStreakTames = 20,
+	gateStuckOfferId = "DoubleCoins",
 } :: Config
 
 -- Builds the config from Config.Economy.offers ({ minMinutesPlayed, requirePenFull, cooldownMinutes }).
 -- Timing is owned by Economy; the dry-streak length is the only value that stays here.
-function OfferLogic.fromEconomy(offers: { minMinutesPlayed: number, requirePenFull: boolean, cooldownMinutes: number }): Config
+function OfferLogic.fromEconomy(offers: {
+	minMinutesPlayed: number,
+	requirePenFull: boolean,
+	cooldownMinutes: number,
+	gateStuck: { offerId: string }?,
+}): Config
 	return {
 		minSecondsPlayed = offers.minMinutesPlayed * 60,
 		cooldownSeconds = offers.cooldownMinutes * 60,
 		requirePenFull = offers.requirePenFull,
 		dryStreakTames = OfferLogic.defaultConfig.dryStreakTames,
+		gateStuckOfferId = if offers.gateStuck then offers.gateStuck.offerId else OfferLogic.defaultConfig.gateStuckOfferId,
 	}
 end
 
@@ -97,10 +106,20 @@ local PREFERENCES: { [string]: { string } } = {
 	FullPenRare = { "BiggerPen", "DoubleCoins" },
 	LuckDry = { "LuckBoost30", "LuckyLure" },
 }
-local PASSES: { [string]: boolean } = { DoubleCoins = true, AutoTag = true, BiggerPen = true, VIP = true }
+local PASSES: { [string]: boolean } =
+	{ DoubleCoins = true, AutoTag = true, BiggerPen = true, VIP = true, PetSlots = true }
 
-function OfferLogic.pickOffer(reason: string, owned: { [string]: boolean }, forSale: { [string]: boolean }): string?
+-- gateStuckOfferId comes from Economy via the config; "GateStuck" has no fixed preference list.
+function OfferLogic.pickOffer(
+	reason: string,
+	owned: { [string]: boolean },
+	forSale: { [string]: boolean },
+	gateStuckOfferId: string?
+): string?
 	local prefs = PREFERENCES[reason]
+	if reason == "GateStuck" then
+		prefs = { gateStuckOfferId or OfferLogic.defaultConfig.gateStuckOfferId }
+	end
 	if not prefs then
 		return nil
 	end
@@ -124,7 +143,7 @@ function OfferLogic.tryOffer(
 	if not OfferLogic.canOffer(s, cfg, now) then
 		return nil
 	end
-	local id = OfferLogic.pickOffer(reason, owned, forSale)
+	local id = OfferLogic.pickOffer(reason, owned, forSale, cfg.gateStuckOfferId)
 	if id ~= nil then
 		s.lastOfferAt = now
 	end

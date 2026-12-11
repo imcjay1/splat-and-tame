@@ -11,6 +11,7 @@
 -- prompted, never offered, warned about once.
 
 local MarketplaceService = game:GetService("MarketplaceService")
+local CollectionService = game:GetService("CollectionService")
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
@@ -19,21 +20,28 @@ local Contracts = Shared:WaitForChild("Contracts")
 local Net = require(Contracts:WaitForChild("Net"))
 local Events = require(Contracts:WaitForChild("Events"))
 local Contract = require(Contracts:WaitForChild("Analytics"))
+local World = require(Contracts:WaitForChild("World"))
 local Config = require(Shared:WaitForChild("Config"))
 local ReceiptLogic = require(script.Parent.ReceiptLogic)
 local LuckTime = require(script.Parent.LuckTime)
 local OfferLogic = require(script.Parent.OfferLogic)
+local StuckLogic = require(script.Parent.StuckLogic)
 
 local Commerce = {}
 
 local LUCK_BOOST_SECONDS = 30 * 60
 local PASS_CHECK_RETRIES = 3
+local STUCK_SAMPLE_SECONDS = 2
 
 local started = false
 local dataService: any = nil
 local receipts = ReceiptLogic.new()
 local offerStates: { [number]: any } = {}
 local offerConfig = OfferLogic.fromEconomy((Config :: any).Economy.offers)
+local stuckConfig = StuckLogic.fromEconomy((Config :: any).Economy.offers.gateStuck)
+local stuckStates: { [number]: any } = {}
+local analyticsService: any = nil
+local petService: any = nil
 
 local products: { any } = (Config :: any).Products
 local productById: { [string]: any } = {}
@@ -59,6 +67,37 @@ local function getData(): any
 		end
 	end
 	return dataService
+end
+
+-- Same-role module; required lazily under pcall so a load order problem can never break purchases.
+local function getAnalytics(): any
+	if analyticsService == nil then
+		local ok, res = pcall(function()
+			return require(script.Parent.Parent.Analytics.AnalyticsService)
+		end)
+		if ok then
+			analyticsService = res
+		end
+	end
+	return analyticsService
+end
+
+-- PetService belongs to the Pets role and may not exist yet: nil until it does.
+local function getPets(): any
+	if petService == nil then
+		local ok, res = pcall(function()
+			local folder = script.Parent.Parent:FindFirstChild("Pets")
+			local mod = folder and folder:FindFirstChild("PetService")
+			if mod == nil then
+				return nil
+			end
+			return require(mod)
+		end)
+		if ok and res ~= nil then
+			petService = res
+		end
+	end
+	return petService
 end
 
 ------------------------------------------------------------------------ catalogue
@@ -99,6 +138,21 @@ local function ownedPasses(player: Player): { [string]: boolean }
 	return owned
 end
 
+-- Tells PetService to re-sum slots and buffs when the PetSlots pass flips (Services.PetService.recompute).
+-- A missing PetService is fine: Pets reads the pass flag itself when it starts.
+local function onPassChanged(player: Player, productId: string)
+	if productId ~= "PetSlots" then
+		return
+	end
+	local pets = getPets()
+	if pets ~= nil and pets.recompute ~= nil then
+		local ok, err = pcall(pets.recompute, player)
+		if not ok then
+			warnOnce("petsRecompute", "PetService.recompute failed: " .. tostring(err))
+		end
+	end
+end
+
 -- Checks every for-sale pass on join. DataService.setPass queues the flag if the profile is still
 -- loading, so this does not need to wait for the data.
 local function checkPasses(player: Player)
@@ -126,6 +180,10 @@ local function checkPasses(player: Player)
 				warnOnce("ownership:" .. p.id, "could not check ownership of " .. p.id .. "; will retry next join")
 			elseif owns then
 				pcall(ds.setPass, player, p.id, true)
+				-- setPass queues the flag until the profile loads; recompute only reads a loaded profile.
+				if p.id == "PetSlots" and pcall(ds.waitForData, player) and player.Parent ~= nil then
+					onPassChanged(player, p.id)
+				end
 			end
 		end
 	end
@@ -155,6 +213,27 @@ local function onPassPurchaseFinished(player: Player, gamePassId: number, wasPur
 	Events.server:emit(Events.Names.PurchaseGranted, {
 		player = player, productId = p.id, robux = p.priceRobux, kind = "Pass",
 	})
+	onPassChanged(player, p.id)
+	if p.id == "PetSlots" then
+		-- Key only; the Interface owns the wording. slots = how many this pass adds.
+		pcall(Net.fire, "Notify", player, "PetSlotGained", { slots = (Config :: any).Pets.passSlots })
+	end
+end
+
+-- Prompt path for passes. The client asks (or an offer is clicked); the server checks everything and
+-- only then opens the Roblox prompt. A robloxId of 0 is never prompted. Returns true if a prompt opened.
+function Commerce.promptPass(player: Player, productId: string): boolean
+	local p = productById[productId]
+	if p == nil or p.kind ~= "Pass" or forSale[productId] ~= true then
+		return false
+	end
+	if ownedPasses(player)[productId] then
+		return false
+	end
+	local ok = pcall(function()
+		MarketplaceService:PromptGamePassPurchase(player, p.robloxId)
+	end)
+	return ok
 end
 
 ------------------------------------------------------------------------ developer products
@@ -275,6 +354,78 @@ local function tryOffer(player: Player, reason: string)
 	end
 end
 
+-- Locked gates that still cost coins for this player: { stageId, x, y, z, coins }.
+local function lockedGates(data: any): { any }
+	local out = {}
+	for _, inst in CollectionService:GetTagged(World.Tags.StageGate) do
+		local stageId = inst:GetAttribute(World.StageAttributes.StageId)
+		local stage = if type(stageId) == "string" then (Config :: any).StageById[stageId] else nil
+		if stage ~= nil and data.stages[stageId] ~= true then
+			local coins = 0
+			for _, req in stage.gate do
+				if req.kind == "Coins" and req.amount ~= nil then
+					coins = req.amount
+				end
+			end
+			local ok, cf = pcall(function()
+				return (inst :: any):GetPivot()
+			end)
+			if ok and coins > 0 then
+				table.insert(out, { stageId = stageId, x = cf.Position.X, y = cf.Position.Y, z = cf.Position.Z, coins = coins })
+			end
+		end
+	end
+	return out
+end
+
+local function sampleStuck(player: Player, gates: { any }?, now: number)
+	local ds = getData()
+	local root = player.Character and player.Character:FindFirstChild("HumanoidRootPart")
+	if ds == nil or root == nil then
+		return
+	end
+	local data = ds.get(player)
+	if data == nil then
+		return
+	end
+	local st = stuckStates[player.UserId]
+	if st == nil then
+		st = StuckLogic.newState()
+		stuckStates[player.UserId] = st
+	end
+	local pos = (root :: any).Position
+	local near = StuckLogic.nearest(gates or lockedGates(data), pos.X, pos.Y, pos.Z, stuckConfig.radius)
+	local stuck = StuckLogic.sample(st, stuckConfig, now, near, data.coins)
+	if stuck == nil then
+		return
+	end
+	-- Logged whether or not an offer is shown (analytics contract note on GateStuck).
+	local a = getAnalytics()
+	if a ~= nil then
+		pcall(a.custom, player, "GateStuck", stuck.fraction, { stuck.stageId })
+	end
+	local id = OfferLogic.tryOffer(stateFor(player), offerConfig, now, "GateStuck", ownedPasses(player), forSale)
+	if id ~= nil then
+		Net.fire("OfferTrigger", player, id, "GateStuck")
+		pcall(Net.fire, "Notify", player, "GateStuckOffer", { stageId = stuck.stageId })
+	end
+end
+
+local function startStuckLoop()
+	task.spawn(function()
+		while true do
+			task.wait(STUCK_SAMPLE_SECONDS)
+			local now = os.clock()
+			for _, player in Players:GetPlayers() do
+				local ok, err = pcall(sampleStuck, player, nil, now)
+				if not ok then
+					warnOnce("stuck", "GateStuck sample failed: " .. tostring(err))
+				end
+			end
+		end
+	end)
+end
+
 local function subscribeOffers()
 	local N = Events.Names
 	Events.server:on(N.PenFull, function(p: any)
@@ -313,6 +464,7 @@ function Commerce.start()
 	Players.PlayerAdded:Connect(onAdded)
 	Players.PlayerRemoving:Connect(function(player)
 		offerStates[player.UserId] = nil
+		stuckStates[player.UserId] = nil
 	end)
 
 	MarketplaceService.PromptGamePassPurchaseFinished:Connect(function(player, gamePassId, wasPurchased)
@@ -333,6 +485,7 @@ function Commerce.start()
 	end
 
 	subscribeOffers()
+	startStuckLoop()
 end
 
 return Commerce
