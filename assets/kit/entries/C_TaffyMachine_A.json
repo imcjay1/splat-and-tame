@@ -1,0 +1,127 @@
+{
+  "name": "C_TaffyMachine_A",
+  "def": "tools/voxel/defs/candy/TaffyMachine.py",
+  "variant": "A",
+  "category": "building",
+  "tags": [
+    "candy",
+    "setpiece",
+    "building",
+    "solid"
+  ],
+  "island": "candy",
+  "palettes": [
+    "candy_a",
+    "candy_b",
+    "candy_c",
+    "candy_d",
+    "candy_e"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    44,
+    58,
+    36
+  ],
+  "footprintStuds": [
+    22.0,
+    29.0,
+    18.0
+  ],
+  "meshSizeStuds": [
+    22.0,
+    27.0,
+    18.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -13.5,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 1758,
+  "budget": 6000,
+  "overBudget": false,
+  "voxelCount": 28182,
+  "atlas": {
+    "width": 1024,
+    "height": 512,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "C_TaffyMachine_A",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 1748,
+      "size": [
+        22.0,
+        27.0,
+        18.0
+      ],
+      "centre": [
+        0.0,
+        13.5,
+        0.0
+      ],
+      "transparency": 0.0,
+      "colour": null
+    },
+    {
+      "name": "C_TaffyMachine_A_Glow",
+      "material": "Neon",
+      "textured": false,
+      "tris": 10,
+      "size": [
+        1.0,
+        0.5,
+        0.5
+      ],
+      "centre": [
+        -6.0,
+        6.25,
+        -6.75
+      ],
+      "transparency": 0.0,
+      "colour": {
+        "candy_a": "#8FF0D0",
+        "candy_b": "#8FF0D0",
+        "candy_c": "#8FF0D0",
+        "candy_d": "#8FF0D0",
+        "candy_e": "#C4FFEC"
+      }
+    }
+  ],
+  "geometryHash": "eea264fb02917281",
+  "textureHash": {
+    "candy_a": "3d91cf3d05a27269",
+    "candy_b": "e79460a2ca9b9e1f",
+    "candy_c": "6fee9de037539801",
+    "candy_d": "123cf77420a7119d",
+    "candy_e": "39b35d254f815412"
+  },
+  "files": {
+    "glb": "assets/kit/meshes/C_TaffyMachine_A.glb",
+    "texture:candy_a": "assets/kit/textures/C_TaffyMachine_A__candy_a.png",
+    "preview:candy_a": "assets/kit/previews/C_TaffyMachine_A__candy_a.png",
+    "texture:candy_b": "assets/kit/textures/C_TaffyMachine_A__candy_b.png",
+    "preview:candy_b": "assets/kit/previews/C_TaffyMachine_A__candy_b.png",
+    "texture:candy_c": "assets/kit/textures/C_TaffyMachine_A__candy_c.png",
+    "preview:candy_c": "assets/kit/previews/C_TaffyMachine_A__candy_c.png",
+    "texture:candy_d": "assets/kit/textures/C_TaffyMachine_A__candy_d.png",
+    "preview:candy_d": "assets/kit/previews/C_TaffyMachine_A__candy_d.png",
+    "texture:candy_e": "assets/kit/textures/C_TaffyMachine_A__candy_e.png",
+    "preview:candy_e": "assets/kit/previews/C_TaffyMachine_A__candy_e.png"
+  },
+  "timings": {
+    "build": 0.216,
+    "mesh": 0.105,
+    "bake": 2.337,
+    "render": 10.586
+  },
+  "roblox": {
+    "model": null,
+    "textures": {}
+  }
+}

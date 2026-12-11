@@ -1,0 +1,103 @@
+{
+  "name": "C_LemonadeFountain_B",
+  "def": "tools/voxel/defs/candy/LemonadeFountain.py",
+  "variant": "B",
+  "category": "building",
+  "tags": [
+    "candy",
+    "setpiece",
+    "fountain",
+    "solid"
+  ],
+  "island": "candy",
+  "palettes": [
+    "candy_a",
+    "candy_b",
+    "candy_c",
+    "candy_d",
+    "candy_e"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    38,
+    58,
+    38
+  ],
+  "footprintStuds": [
+    19.0,
+    29.0,
+    19.0
+  ],
+  "meshSizeStuds": [
+    18.0,
+    26.0,
+    18.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -13.0,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 3374,
+  "budget": 6000,
+  "overBudget": false,
+  "voxelCount": 10082,
+  "atlas": {
+    "width": 512,
+    "height": 512,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "C_LemonadeFountain_B",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 3374,
+      "size": [
+        18.0,
+        26.0,
+        18.0
+      ],
+      "centre": [
+        0.0,
+        13.0,
+        0.0
+      ],
+      "transparency": 0.0,
+      "colour": null
+    }
+  ],
+  "geometryHash": "e4be56d08e2bb7e5",
+  "textureHash": {
+    "candy_a": "893bfc11fae09d80",
+    "candy_b": "cca3d05169bf1c35",
+    "candy_c": "65c4dd3d2ec6f7b6",
+    "candy_d": "dd79c3d8a1085ddc",
+    "candy_e": "7e24078605e496c7"
+  },
+  "files": {
+    "glb": "assets/kit/meshes/C_LemonadeFountain_B.glb",
+    "texture:candy_a": "assets/kit/textures/C_LemonadeFountain_B__candy_a.png",
+    "preview:candy_a": "assets/kit/previews/C_LemonadeFountain_B__candy_a.png",
+    "texture:candy_b": "assets/kit/textures/C_LemonadeFountain_B__candy_b.png",
+    "preview:candy_b": "assets/kit/previews/C_LemonadeFountain_B__candy_b.png",
+    "texture:candy_c": "assets/kit/textures/C_LemonadeFountain_B__candy_c.png",
+    "preview:candy_c": "assets/kit/previews/C_LemonadeFountain_B__candy_c.png",
+    "texture:candy_d": "assets/kit/textures/C_LemonadeFountain_B__candy_d.png",
+    "preview:candy_d": "assets/kit/previews/C_LemonadeFountain_B__candy_d.png",
+    "texture:candy_e": "assets/kit/textures/C_LemonadeFountain_B__candy_e.png",
+    "preview:candy_e": "assets/kit/previews/C_LemonadeFountain_B__candy_e.png"
+  },
+  "timings": {
+    "build": 0.134,
+    "mesh": 0.093,
+    "bake": 5.246,
+    "render": 15.188
+  },
+  "roblox": {
+    "model": null,
+    "textures": {}
+  }
+}

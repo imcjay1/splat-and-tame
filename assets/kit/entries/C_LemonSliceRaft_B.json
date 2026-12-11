@@ -1,0 +1,102 @@
+{
+  "name": "C_LemonSliceRaft_B",
+  "def": "tools/voxel/defs/candy/LemonSliceRaft.py",
+  "variant": "B",
+  "category": "tile",
+  "tags": [
+    "candy",
+    "raft",
+    "walkable"
+  ],
+  "island": "candy",
+  "palettes": [
+    "candy_a",
+    "candy_b",
+    "candy_c",
+    "candy_d",
+    "candy_e"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    22,
+    4,
+    22
+  ],
+  "footprintStuds": [
+    11.0,
+    2.0,
+    11.0
+  ],
+  "meshSizeStuds": [
+    11.0,
+    1.5,
+    11.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -0.75,
+    -0.0
+  ],
+  "groundY": 1.5,
+  "closedSides": [],
+  "tris": 180,
+  "budget": 600,
+  "overBudget": false,
+  "voxelCount": 1044,
+  "atlas": {
+    "width": 256,
+    "height": 128,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "C_LemonSliceRaft_B",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 180,
+      "size": [
+        11.0,
+        1.5,
+        11.0
+      ],
+      "centre": [
+        0.0,
+        0.75,
+        0.0
+      ],
+      "transparency": 0.0,
+      "colour": null
+    }
+  ],
+  "geometryHash": "7e9d62275210280d",
+  "textureHash": {
+    "candy_a": "5db6b0b89b228ffc",
+    "candy_b": "90207b5c92b334b7",
+    "candy_c": "e07ddf51f4cf569b",
+    "candy_d": "8df1ef7be6e272c9",
+    "candy_e": "30e9923185f502fb"
+  },
+  "files": {
+    "glb": "assets/kit/meshes/C_LemonSliceRaft_B.glb",
+    "texture:candy_a": "assets/kit/textures/C_LemonSliceRaft_B__candy_a.png",
+    "preview:candy_a": "assets/kit/previews/C_LemonSliceRaft_B__candy_a.png",
+    "texture:candy_b": "assets/kit/textures/C_LemonSliceRaft_B__candy_b.png",
+    "preview:candy_b": "assets/kit/previews/C_LemonSliceRaft_B__candy_b.png",
+    "texture:candy_c": "assets/kit/textures/C_LemonSliceRaft_B__candy_c.png",
+    "preview:candy_c": "assets/kit/previews/C_LemonSliceRaft_B__candy_c.png",
+    "texture:candy_d": "assets/kit/textures/C_LemonSliceRaft_B__candy_d.png",
+    "preview:candy_d": "assets/kit/previews/C_LemonSliceRaft_B__candy_d.png",
+    "texture:candy_e": "assets/kit/textures/C_LemonSliceRaft_B__candy_e.png",
+    "preview:candy_e": "assets/kit/previews/C_LemonSliceRaft_B__candy_e.png"
+  },
+  "timings": {
+    "build": 0.001,
+    "mesh": 0.001,
+    "bake": 0.252,
+    "render": 11.033
+  },
+  "roblox": {
+    "model": null,
+    "textures": {}
+  }
+}

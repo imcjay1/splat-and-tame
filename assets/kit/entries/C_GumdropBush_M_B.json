@@ -1,0 +1,103 @@
+{
+  "name": "C_GumdropBush_M_B",
+  "def": "tools/voxel/defs/candy/GumdropBush.py",
+  "variant": "M_B",
+  "category": "foliage",
+  "tags": [
+    "candy",
+    "bush",
+    "decor",
+    "solid"
+  ],
+  "island": "candy",
+  "palettes": [
+    "candy_a",
+    "candy_b",
+    "candy_c",
+    "candy_d",
+    "candy_e"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    24,
+    18,
+    24
+  ],
+  "footprintStuds": [
+    12.0,
+    9.0,
+    12.0
+  ],
+  "meshSizeStuds": [
+    11.0,
+    6.0,
+    9.5
+  ],
+  "pivotOffset": [
+    -0.0,
+    -3.0,
+    -0.25
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 1296,
+  "budget": 3000,
+  "overBudget": false,
+  "voxelCount": 2142,
+  "atlas": {
+    "width": 256,
+    "height": 256,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "C_GumdropBush_M_B",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 1296,
+      "size": [
+        11.0,
+        6.0,
+        9.5
+      ],
+      "centre": [
+        0.0,
+        3.0,
+        0.25
+      ],
+      "transparency": 0.0,
+      "colour": null
+    }
+  ],
+  "geometryHash": "36aa10834fdaeefb",
+  "textureHash": {
+    "candy_a": "0c91d98760e29f04",
+    "candy_b": "b7293d2bf31ddbd1",
+    "candy_c": "44314994f050dbcc",
+    "candy_d": "082f39f97de9102b",
+    "candy_e": "eda9a98ee73e21dc"
+  },
+  "files": {
+    "glb": "assets/kit/meshes/C_GumdropBush_M_B.glb",
+    "texture:candy_a": "assets/kit/textures/C_GumdropBush_M_B__candy_a.png",
+    "preview:candy_a": "assets/kit/previews/C_GumdropBush_M_B__candy_a.png",
+    "texture:candy_b": "assets/kit/textures/C_GumdropBush_M_B__candy_b.png",
+    "preview:candy_b": "assets/kit/previews/C_GumdropBush_M_B__candy_b.png",
+    "texture:candy_c": "assets/kit/textures/C_GumdropBush_M_B__candy_c.png",
+    "preview:candy_c": "assets/kit/previews/C_GumdropBush_M_B__candy_c.png",
+    "texture:candy_d": "assets/kit/textures/C_GumdropBush_M_B__candy_d.png",
+    "preview:candy_d": "assets/kit/previews/C_GumdropBush_M_B__candy_d.png",
+    "texture:candy_e": "assets/kit/textures/C_GumdropBush_M_B__candy_e.png",
+    "preview:candy_e": "assets/kit/previews/C_GumdropBush_M_B__candy_e.png"
+  },
+  "timings": {
+    "build": 0.002,
+    "mesh": 0.017,
+    "bake": 1.317,
+    "render": 11.133
+  },
+  "roblox": {
+    "model": null,
+    "textures": {}
+  }
+}

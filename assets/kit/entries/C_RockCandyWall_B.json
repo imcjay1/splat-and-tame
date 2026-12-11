@@ -1,0 +1,103 @@
+{
+  "name": "C_RockCandyWall_B",
+  "def": "tools/voxel/defs/candy/RockCandyWall.py",
+  "variant": "B",
+  "category": "cliff",
+  "tags": [
+    "candy",
+    "wall",
+    "cliff",
+    "solid"
+  ],
+  "island": "candy",
+  "palettes": [
+    "candy_a",
+    "candy_b",
+    "candy_c",
+    "candy_d",
+    "candy_e"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    48,
+    38,
+    14
+  ],
+  "footprintStuds": [
+    24.0,
+    19.0,
+    7.0
+  ],
+  "meshSizeStuds": [
+    24.0,
+    19.0,
+    7.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -9.5,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 1028,
+  "budget": 2500,
+  "overBudget": false,
+  "voxelCount": 12060,
+  "atlas": {
+    "width": 512,
+    "height": 512,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "C_RockCandyWall_B",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 1028,
+      "size": [
+        24.0,
+        19.0,
+        7.0
+      ],
+      "centre": [
+        0.0,
+        9.5,
+        0.0
+      ],
+      "transparency": 0.0,
+      "colour": null
+    }
+  ],
+  "geometryHash": "ed88fd80c4b1c620",
+  "textureHash": {
+    "candy_a": "54a9c89769710927",
+    "candy_b": "51249c5a375197b9",
+    "candy_c": "03b0f79600638740",
+    "candy_d": "0d2b894ce1be7151",
+    "candy_e": "aa8aa06e49a5c16c"
+  },
+  "files": {
+    "glb": "assets/kit/meshes/C_RockCandyWall_B.glb",
+    "texture:candy_a": "assets/kit/textures/C_RockCandyWall_B__candy_a.png",
+    "preview:candy_a": "assets/kit/previews/C_RockCandyWall_B__candy_a.png",
+    "texture:candy_b": "assets/kit/textures/C_RockCandyWall_B__candy_b.png",
+    "preview:candy_b": "assets/kit/previews/C_RockCandyWall_B__candy_b.png",
+    "texture:candy_c": "assets/kit/textures/C_RockCandyWall_B__candy_c.png",
+    "preview:candy_c": "assets/kit/previews/C_RockCandyWall_B__candy_c.png",
+    "texture:candy_d": "assets/kit/textures/C_RockCandyWall_B__candy_d.png",
+    "preview:candy_d": "assets/kit/previews/C_RockCandyWall_B__candy_d.png",
+    "texture:candy_e": "assets/kit/textures/C_RockCandyWall_B__candy_e.png",
+    "preview:candy_e": "assets/kit/previews/C_RockCandyWall_B__candy_e.png"
+  },
+  "timings": {
+    "build": 0.171,
+    "mesh": 0.016,
+    "bake": 0.814,
+    "render": 5.618
+  },
+  "roblox": {
+    "model": null,
+    "textures": {}
+  }
+}

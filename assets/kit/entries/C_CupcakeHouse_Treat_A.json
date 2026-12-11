@@ -1,0 +1,103 @@
+{
+  "name": "C_CupcakeHouse_Treat_A",
+  "def": "tools/voxel/defs/candy/CupcakeHouse.py",
+  "variant": "Treat_A",
+  "category": "building",
+  "tags": [
+    "candy",
+    "building",
+    "outpost",
+    "solid"
+  ],
+  "island": "candy",
+  "palettes": [
+    "candy_a",
+    "candy_b",
+    "candy_c",
+    "candy_d",
+    "candy_e"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    20,
+    28,
+    20
+  ],
+  "footprintStuds": [
+    10.0,
+    14.0,
+    10.0
+  ],
+  "meshSizeStuds": [
+    10.0,
+    14.0,
+    10.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -7.0,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 1352,
+  "budget": 6000,
+  "overBudget": false,
+  "voxelCount": 4070,
+  "atlas": {
+    "width": 512,
+    "height": 256,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "C_CupcakeHouse_Treat_A",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 1352,
+      "size": [
+        10.0,
+        14.0,
+        10.0
+      ],
+      "centre": [
+        0.0,
+        7.0,
+        0.0
+      ],
+      "transparency": 0.0,
+      "colour": null
+    }
+  ],
+  "geometryHash": "705d6608718b1fdf",
+  "textureHash": {
+    "candy_a": "99eeaa3012c43c3f",
+    "candy_b": "648d9a02625d67ef",
+    "candy_c": "fd030bd4c9f71041",
+    "candy_d": "63f790f537dd14b1",
+    "candy_e": "c57bcd5a7dd724b8"
+  },
+  "files": {
+    "glb": "assets/kit/meshes/C_CupcakeHouse_Treat_A.glb",
+    "texture:candy_a": "assets/kit/textures/C_CupcakeHouse_Treat_A__candy_a.png",
+    "preview:candy_a": "assets/kit/previews/C_CupcakeHouse_Treat_A__candy_a.png",
+    "texture:candy_b": "assets/kit/textures/C_CupcakeHouse_Treat_A__candy_b.png",
+    "preview:candy_b": "assets/kit/previews/C_CupcakeHouse_Treat_A__candy_b.png",
+    "texture:candy_c": "assets/kit/textures/C_CupcakeHouse_Treat_A__candy_c.png",
+    "preview:candy_c": "assets/kit/previews/C_CupcakeHouse_Treat_A__candy_c.png",
+    "texture:candy_d": "assets/kit/textures/C_CupcakeHouse_Treat_A__candy_d.png",
+    "preview:candy_d": "assets/kit/previews/C_CupcakeHouse_Treat_A__candy_d.png",
+    "texture:candy_e": "assets/kit/textures/C_CupcakeHouse_Treat_A__candy_e.png",
+    "preview:candy_e": "assets/kit/previews/C_CupcakeHouse_Treat_A__candy_e.png"
+  },
+  "timings": {
+    "build": 0.016,
+    "mesh": 0.003,
+    "bake": 1.433,
+    "render": 6.071
+  },
+  "roblox": {
+    "model": null,
+    "textures": {}
+  }
+}

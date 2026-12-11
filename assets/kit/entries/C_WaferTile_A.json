@@ -1,0 +1,108 @@
+{
+  "name": "C_WaferTile_A",
+  "def": "tools/voxel/defs/candy/WaferTile.py",
+  "variant": "A",
+  "category": "tile",
+  "tags": [
+    "candy",
+    "ground",
+    "walkable",
+    "tileable"
+  ],
+  "island": "candy",
+  "palettes": [
+    "candy_a",
+    "candy_b",
+    "candy_c",
+    "candy_d",
+    "candy_e"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    32,
+    10,
+    32
+  ],
+  "footprintStuds": [
+    16.0,
+    5.0,
+    16.0
+  ],
+  "meshSizeStuds": [
+    16.0,
+    4.0,
+    16.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -2.0,
+    -0.0
+  ],
+  "groundY": 4.0,
+  "closedSides": [
+    "+x",
+    "-x",
+    "+z",
+    "-z"
+  ],
+  "tris": 4,
+  "budget": 600,
+  "overBudget": false,
+  "voxelCount": 8192,
+  "atlas": {
+    "width": 512,
+    "height": 256,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "C_WaferTile_A",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 4,
+      "size": [
+        16.0,
+        4.0,
+        16.0
+      ],
+      "centre": [
+        0.0,
+        2.0,
+        0.0
+      ],
+      "transparency": 0.0,
+      "colour": null
+    }
+  ],
+  "geometryHash": "4cd1562ff313e061",
+  "textureHash": {
+    "candy_a": "95a65da2c4c17cd0",
+    "candy_b": "592e25642ef7dafc",
+    "candy_c": "128b40cd4ee1f87d",
+    "candy_d": "02698c56d8f19253",
+    "candy_e": "95a65da2c4c17cd0"
+  },
+  "files": {
+    "glb": "assets/kit/meshes/C_WaferTile_A.glb",
+    "texture:candy_a": "assets/kit/textures/C_WaferTile_A__candy_a.png",
+    "preview:candy_a": "assets/kit/previews/C_WaferTile_A__candy_a.png",
+    "texture:candy_b": "assets/kit/textures/C_WaferTile_A__candy_b.png",
+    "preview:candy_b": "assets/kit/previews/C_WaferTile_A__candy_b.png",
+    "texture:candy_c": "assets/kit/textures/C_WaferTile_A__candy_c.png",
+    "preview:candy_c": "assets/kit/previews/C_WaferTile_A__candy_c.png",
+    "texture:candy_d": "assets/kit/textures/C_WaferTile_A__candy_d.png",
+    "preview:candy_d": "assets/kit/previews/C_WaferTile_A__candy_d.png",
+    "texture:candy_e": "assets/kit/textures/C_WaferTile_A__candy_e.png",
+    "preview:candy_e": "assets/kit/previews/C_WaferTile_A__candy_e.png"
+  },
+  "timings": {
+    "build": 0.004,
+    "mesh": 0.002,
+    "bake": 0.092,
+    "render": 2.633
+  },
+  "roblox": {
+    "model": null,
+    "textures": {}
+  }
+}

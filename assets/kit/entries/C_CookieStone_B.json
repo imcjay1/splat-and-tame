@@ -1,0 +1,102 @@
+{
+  "name": "C_CookieStone_B",
+  "def": "tools/voxel/defs/candy/CookieStone.py",
+  "variant": "B",
+  "category": "tile",
+  "tags": [
+    "candy",
+    "ground",
+    "walkable"
+  ],
+  "island": "candy",
+  "palettes": [
+    "candy_a",
+    "candy_b",
+    "candy_c",
+    "candy_d",
+    "candy_e"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    16,
+    4,
+    16
+  ],
+  "footprintStuds": [
+    8.0,
+    2.0,
+    8.0
+  ],
+  "meshSizeStuds": [
+    8.0,
+    1.5,
+    8.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -0.75,
+    -0.0
+  ],
+  "groundY": 1.5,
+  "closedSides": [],
+  "tris": 192,
+  "budget": 600,
+  "overBudget": false,
+  "voxelCount": 580,
+  "atlas": {
+    "width": 256,
+    "height": 64,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "C_CookieStone_B",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 192,
+      "size": [
+        8.0,
+        1.5,
+        8.0
+      ],
+      "centre": [
+        0.0,
+        0.75,
+        0.0
+      ],
+      "transparency": 0.0,
+      "colour": null
+    }
+  ],
+  "geometryHash": "5e3a412a07905cd1",
+  "textureHash": {
+    "candy_a": "94e5e57ed0bbe113",
+    "candy_b": "0d2d18c37318c0b4",
+    "candy_c": "31640e613330f13e",
+    "candy_d": "ec251a078144434c",
+    "candy_e": "0bcaa0f05073b59c"
+  },
+  "files": {
+    "glb": "assets/kit/meshes/C_CookieStone_B.glb",
+    "texture:candy_a": "assets/kit/textures/C_CookieStone_B__candy_a.png",
+    "preview:candy_a": "assets/kit/previews/C_CookieStone_B__candy_a.png",
+    "texture:candy_b": "assets/kit/textures/C_CookieStone_B__candy_b.png",
+    "preview:candy_b": "assets/kit/previews/C_CookieStone_B__candy_b.png",
+    "texture:candy_c": "assets/kit/textures/C_CookieStone_B__candy_c.png",
+    "preview:candy_c": "assets/kit/previews/C_CookieStone_B__candy_c.png",
+    "texture:candy_d": "assets/kit/textures/C_CookieStone_B__candy_d.png",
+    "preview:candy_d": "assets/kit/previews/C_CookieStone_B__candy_d.png",
+    "texture:candy_e": "assets/kit/textures/C_CookieStone_B__candy_e.png",
+    "preview:candy_e": "assets/kit/previews/C_CookieStone_B__candy_e.png"
+  },
+  "timings": {
+    "build": 0.002,
+    "mesh": 0.001,
+    "bake": 0.073,
+    "render": 4.398
+  },
+  "roblox": {
+    "model": null,
+    "textures": {}
+  }
+}

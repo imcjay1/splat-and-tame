@@ -1,0 +1,103 @@
+{
+  "name": "C_CaramelDune_A",
+  "def": "tools/voxel/defs/candy/CaramelDune.py",
+  "variant": "A",
+  "category": "cliff",
+  "tags": [
+    "candy",
+    "dune",
+    "decor",
+    "solid"
+  ],
+  "island": "candy",
+  "palettes": [
+    "candy_a",
+    "candy_b",
+    "candy_c",
+    "candy_d",
+    "candy_e"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    56,
+    18,
+    48
+  ],
+  "footprintStuds": [
+    28.0,
+    9.0,
+    24.0
+  ],
+  "meshSizeStuds": [
+    25.0,
+    8.0,
+    21.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -4.0,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 1808,
+  "budget": 2500,
+  "overBudget": false,
+  "voxelCount": 13176,
+  "atlas": {
+    "width": 512,
+    "height": 512,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "C_CaramelDune_A",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 1808,
+      "size": [
+        25.0,
+        8.0,
+        21.0
+      ],
+      "centre": [
+        0.0,
+        4.0,
+        0.0
+      ],
+      "transparency": 0.0,
+      "colour": null
+    }
+  ],
+  "geometryHash": "417f1bc9a99c30a3",
+  "textureHash": {
+    "candy_a": "91daeddec99bc440",
+    "candy_b": "a6b15df1b5a17f45",
+    "candy_c": "3d33527afe7dfd96",
+    "candy_d": "f36b470a8711bcce",
+    "candy_e": "3d33527afe7dfd96"
+  },
+  "files": {
+    "glb": "assets/kit/meshes/C_CaramelDune_A.glb",
+    "texture:candy_a": "assets/kit/textures/C_CaramelDune_A__candy_a.png",
+    "preview:candy_a": "assets/kit/previews/C_CaramelDune_A__candy_a.png",
+    "texture:candy_b": "assets/kit/textures/C_CaramelDune_A__candy_b.png",
+    "preview:candy_b": "assets/kit/previews/C_CaramelDune_A__candy_b.png",
+    "texture:candy_c": "assets/kit/textures/C_CaramelDune_A__candy_c.png",
+    "preview:candy_c": "assets/kit/previews/C_CaramelDune_A__candy_c.png",
+    "texture:candy_d": "assets/kit/textures/C_CaramelDune_A__candy_d.png",
+    "preview:candy_d": "assets/kit/previews/C_CaramelDune_A__candy_d.png",
+    "texture:candy_e": "assets/kit/textures/C_CaramelDune_A__candy_e.png",
+    "preview:candy_e": "assets/kit/previews/C_CaramelDune_A__candy_e.png"
+  },
+  "timings": {
+    "build": 0.002,
+    "mesh": 0.008,
+    "bake": 0.555,
+    "render": 5.403
+  },
+  "roblox": {
+    "model": null,
+    "textures": {}
+  }
+}

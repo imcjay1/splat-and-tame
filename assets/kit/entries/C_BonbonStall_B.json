@@ -1,0 +1,103 @@
+{
+  "name": "C_BonbonStall_B",
+  "def": "tools/voxel/defs/candy/BonbonStall.py",
+  "variant": "B",
+  "category": "building",
+  "tags": [
+    "candy",
+    "stall",
+    "building",
+    "solid"
+  ],
+  "island": "candy",
+  "palettes": [
+    "candy_a",
+    "candy_b",
+    "candy_c",
+    "candy_d",
+    "candy_e"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    40,
+    44,
+    28
+  ],
+  "footprintStuds": [
+    20.0,
+    22.0,
+    14.0
+  ],
+  "meshSizeStuds": [
+    20.0,
+    22.0,
+    14.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -11.0,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 1228,
+  "budget": 6000,
+  "overBudget": false,
+  "voxelCount": 12984,
+  "atlas": {
+    "width": 1024,
+    "height": 512,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "C_BonbonStall_B",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 1228,
+      "size": [
+        20.0,
+        22.0,
+        14.0
+      ],
+      "centre": [
+        0.0,
+        11.0,
+        0.0
+      ],
+      "transparency": 0.0,
+      "colour": null
+    }
+  ],
+  "geometryHash": "5ec6e89318144765",
+  "textureHash": {
+    "candy_a": "353df77971da0fb8",
+    "candy_b": "52382d64f6cd0287",
+    "candy_c": "cc62121ce3474574",
+    "candy_d": "2970e5fd322e7b47",
+    "candy_e": "2f4c12b1ef82cd7d"
+  },
+  "files": {
+    "glb": "assets/kit/meshes/C_BonbonStall_B.glb",
+    "texture:candy_a": "assets/kit/textures/C_BonbonStall_B__candy_a.png",
+    "preview:candy_a": "assets/kit/previews/C_BonbonStall_B__candy_a.png",
+    "texture:candy_b": "assets/kit/textures/C_BonbonStall_B__candy_b.png",
+    "preview:candy_b": "assets/kit/previews/C_BonbonStall_B__candy_b.png",
+    "texture:candy_c": "assets/kit/textures/C_BonbonStall_B__candy_c.png",
+    "preview:candy_c": "assets/kit/previews/C_BonbonStall_B__candy_c.png",
+    "texture:candy_d": "assets/kit/textures/C_BonbonStall_B__candy_d.png",
+    "preview:candy_d": "assets/kit/previews/C_BonbonStall_B__candy_d.png",
+    "texture:candy_e": "assets/kit/textures/C_BonbonStall_B__candy_e.png",
+    "preview:candy_e": "assets/kit/previews/C_BonbonStall_B__candy_e.png"
+  },
+  "timings": {
+    "build": 0.138,
+    "mesh": 0.08,
+    "bake": 1.28,
+    "render": 4.386
+  },
+  "roblox": {
+    "model": null,
+    "textures": {}
+  }
+}

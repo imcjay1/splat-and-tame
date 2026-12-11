@@ -1,0 +1,103 @@
+{
+  "name": "C_CottonCandyTree_M_C",
+  "def": "tools/voxel/defs/candy/CottonCandyTree.py",
+  "variant": "M_C",
+  "category": "foliage",
+  "tags": [
+    "candy",
+    "tree",
+    "decor",
+    "solid-trunk"
+  ],
+  "island": "candy",
+  "palettes": [
+    "candy_a",
+    "candy_b",
+    "candy_c",
+    "candy_d",
+    "candy_e"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    26,
+    42,
+    26
+  ],
+  "footprintStuds": [
+    13.0,
+    21.0,
+    13.0
+  ],
+  "meshSizeStuds": [
+    12.0,
+    15.0,
+    12.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -7.5,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 2056,
+  "budget": 3000,
+  "overBudget": false,
+  "voxelCount": 4207,
+  "atlas": {
+    "width": 512,
+    "height": 256,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "C_CottonCandyTree_M_C",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 2056,
+      "size": [
+        12.0,
+        15.0,
+        12.0
+      ],
+      "centre": [
+        0.0,
+        7.5,
+        0.0
+      ],
+      "transparency": 0.0,
+      "colour": null
+    }
+  ],
+  "geometryHash": "52abb7f28d047bba",
+  "textureHash": {
+    "candy_a": "c0e7e65cc634c4d6",
+    "candy_b": "8fb918c8e49af14e",
+    "candy_c": "f244c026891e921a",
+    "candy_d": "e389e5f47d595b12",
+    "candy_e": "5da75c29bb939ec0"
+  },
+  "files": {
+    "glb": "assets/kit/meshes/C_CottonCandyTree_M_C.glb",
+    "texture:candy_a": "assets/kit/textures/C_CottonCandyTree_M_C__candy_a.png",
+    "preview:candy_a": "assets/kit/previews/C_CottonCandyTree_M_C__candy_a.png",
+    "texture:candy_b": "assets/kit/textures/C_CottonCandyTree_M_C__candy_b.png",
+    "preview:candy_b": "assets/kit/previews/C_CottonCandyTree_M_C__candy_b.png",
+    "texture:candy_c": "assets/kit/textures/C_CottonCandyTree_M_C__candy_c.png",
+    "preview:candy_c": "assets/kit/previews/C_CottonCandyTree_M_C__candy_c.png",
+    "texture:candy_d": "assets/kit/textures/C_CottonCandyTree_M_C__candy_d.png",
+    "preview:candy_d": "assets/kit/previews/C_CottonCandyTree_M_C__candy_d.png",
+    "texture:candy_e": "assets/kit/textures/C_CottonCandyTree_M_C__candy_e.png",
+    "preview:candy_e": "assets/kit/previews/C_CottonCandyTree_M_C__candy_e.png"
+  },
+  "timings": {
+    "build": 0.101,
+    "mesh": 0.022,
+    "bake": 1.538,
+    "render": 7.528
+  },
+  "roblox": {
+    "model": null,
+    "textures": {}
+  }
+}

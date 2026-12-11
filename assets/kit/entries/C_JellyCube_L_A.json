@@ -1,0 +1,102 @@
+{
+  "name": "C_JellyCube_L_A",
+  "def": "tools/voxel/defs/candy/JellyCube.py",
+  "variant": "L_A",
+  "category": "prop",
+  "tags": [
+    "candy",
+    "decor",
+    "solid"
+  ],
+  "island": "candy",
+  "palettes": [
+    "candy_a",
+    "candy_b",
+    "candy_c",
+    "candy_d",
+    "candy_e"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    22,
+    24,
+    22
+  ],
+  "footprintStuds": [
+    11.0,
+    12.0,
+    11.0
+  ],
+  "meshSizeStuds": [
+    11.0,
+    12.0,
+    11.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -6.0,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 498,
+  "budget": 2000,
+  "overBudget": false,
+  "voxelCount": 7080,
+  "atlas": {
+    "width": 512,
+    "height": 256,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "C_JellyCube_L_A",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 498,
+      "size": [
+        11.0,
+        12.0,
+        11.0
+      ],
+      "centre": [
+        0.0,
+        6.0,
+        0.0
+      ],
+      "transparency": 0.0,
+      "colour": null
+    }
+  ],
+  "geometryHash": "ea39eae5febe5cf5",
+  "textureHash": {
+    "candy_a": "fa3cbdd91ba98b7d",
+    "candy_b": "fb7b654e122fde32",
+    "candy_c": "90296b2d273b1544",
+    "candy_d": "048686d9bff62474",
+    "candy_e": "b8f36b2d715417ce"
+  },
+  "files": {
+    "glb": "assets/kit/meshes/C_JellyCube_L_A.glb",
+    "texture:candy_a": "assets/kit/textures/C_JellyCube_L_A__candy_a.png",
+    "preview:candy_a": "assets/kit/previews/C_JellyCube_L_A__candy_a.png",
+    "texture:candy_b": "assets/kit/textures/C_JellyCube_L_A__candy_b.png",
+    "preview:candy_b": "assets/kit/previews/C_JellyCube_L_A__candy_b.png",
+    "texture:candy_c": "assets/kit/textures/C_JellyCube_L_A__candy_c.png",
+    "preview:candy_c": "assets/kit/previews/C_JellyCube_L_A__candy_c.png",
+    "texture:candy_d": "assets/kit/textures/C_JellyCube_L_A__candy_d.png",
+    "preview:candy_d": "assets/kit/previews/C_JellyCube_L_A__candy_d.png",
+    "texture:candy_e": "assets/kit/textures/C_JellyCube_L_A__candy_e.png",
+    "preview:candy_e": "assets/kit/previews/C_JellyCube_L_A__candy_e.png"
+  },
+  "timings": {
+    "build": 0.029,
+    "mesh": 0.029,
+    "bake": 0.988,
+    "render": 14.616
+  },
+  "roblox": {
+    "model": null,
+    "textures": {}
+  }
+}

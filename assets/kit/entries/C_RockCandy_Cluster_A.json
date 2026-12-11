@@ -1,0 +1,103 @@
+{
+  "name": "C_RockCandy_Cluster_A",
+  "def": "tools/voxel/defs/candy/RockCandy.py",
+  "variant": "Cluster_A",
+  "category": "rock",
+  "tags": [
+    "candy",
+    "rock",
+    "decor",
+    "solid"
+  ],
+  "island": "candy",
+  "palettes": [
+    "candy_a",
+    "candy_b",
+    "candy_c",
+    "candy_d",
+    "candy_e"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    22,
+    26,
+    22
+  ],
+  "footprintStuds": [
+    11.0,
+    13.0,
+    11.0
+  ],
+  "meshSizeStuds": [
+    11.0,
+    12.0,
+    10.5
+  ],
+  "pivotOffset": [
+    -0.0,
+    -6.0,
+    0.25
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 520,
+  "budget": 2500,
+  "overBudget": false,
+  "voxelCount": 1442,
+  "atlas": {
+    "width": 256,
+    "height": 256,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "C_RockCandy_Cluster_A",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 520,
+      "size": [
+        11.0,
+        12.0,
+        10.5
+      ],
+      "centre": [
+        0.0,
+        6.0,
+        -0.25
+      ],
+      "transparency": 0.0,
+      "colour": null
+    }
+  ],
+  "geometryHash": "0de9f81f482b89fb",
+  "textureHash": {
+    "candy_a": "68797295c8df08f6",
+    "candy_b": "6bde44457f049bd5",
+    "candy_c": "863c2664c36d44e8",
+    "candy_d": "0cea2f0b20266681",
+    "candy_e": "1a1ca6afc00998a0"
+  },
+  "files": {
+    "glb": "assets/kit/meshes/C_RockCandy_Cluster_A.glb",
+    "texture:candy_a": "assets/kit/textures/C_RockCandy_Cluster_A__candy_a.png",
+    "preview:candy_a": "assets/kit/previews/C_RockCandy_Cluster_A__candy_a.png",
+    "texture:candy_b": "assets/kit/textures/C_RockCandy_Cluster_A__candy_b.png",
+    "preview:candy_b": "assets/kit/previews/C_RockCandy_Cluster_A__candy_b.png",
+    "texture:candy_c": "assets/kit/textures/C_RockCandy_Cluster_A__candy_c.png",
+    "preview:candy_c": "assets/kit/previews/C_RockCandy_Cluster_A__candy_c.png",
+    "texture:candy_d": "assets/kit/textures/C_RockCandy_Cluster_A__candy_d.png",
+    "preview:candy_d": "assets/kit/previews/C_RockCandy_Cluster_A__candy_d.png",
+    "texture:candy_e": "assets/kit/textures/C_RockCandy_Cluster_A__candy_e.png",
+    "preview:candy_e": "assets/kit/previews/C_RockCandy_Cluster_A__candy_e.png"
+  },
+  "timings": {
+    "build": 0.062,
+    "mesh": 0.022,
+    "bake": 0.485,
+    "render": 5.316
+  },
+  "roblox": {
+    "model": null,
+    "textures": {}
+  }
+}

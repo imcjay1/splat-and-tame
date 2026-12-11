@@ -1,0 +1,102 @@
+{
+  "name": "C_MarshmallowStack_A",
+  "def": "tools/voxel/defs/candy/MarshmallowStack.py",
+  "variant": "A",
+  "category": "prop",
+  "tags": [
+    "candy",
+    "decor",
+    "solid"
+  ],
+  "island": "candy",
+  "palettes": [
+    "candy_a",
+    "candy_b",
+    "candy_c",
+    "candy_d",
+    "candy_e"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    16,
+    30,
+    16
+  ],
+  "footprintStuds": [
+    8.0,
+    15.0,
+    8.0
+  ],
+  "meshSizeStuds": [
+    7.5,
+    11.5,
+    7.0
+  ],
+  "pivotOffset": [
+    -0.25,
+    -5.75,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 952,
+  "budget": 2000,
+  "overBudget": false,
+  "voxelCount": 2648,
+  "atlas": {
+    "width": 256,
+    "height": 256,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "C_MarshmallowStack_A",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 952,
+      "size": [
+        7.5,
+        11.5,
+        7.0
+      ],
+      "centre": [
+        0.25,
+        5.75,
+        0.0
+      ],
+      "transparency": 0.0,
+      "colour": null
+    }
+  ],
+  "geometryHash": "025cc579818ed596",
+  "textureHash": {
+    "candy_a": "f46f65c41fd4794b",
+    "candy_b": "82363a05eb3feef5",
+    "candy_c": "78719e6503927b1b",
+    "candy_d": "a850355f3604a910",
+    "candy_e": "cceb5d2c1a46407f"
+  },
+  "files": {
+    "glb": "assets/kit/meshes/C_MarshmallowStack_A.glb",
+    "texture:candy_a": "assets/kit/textures/C_MarshmallowStack_A__candy_a.png",
+    "preview:candy_a": "assets/kit/previews/C_MarshmallowStack_A__candy_a.png",
+    "texture:candy_b": "assets/kit/textures/C_MarshmallowStack_A__candy_b.png",
+    "preview:candy_b": "assets/kit/previews/C_MarshmallowStack_A__candy_b.png",
+    "texture:candy_c": "assets/kit/textures/C_MarshmallowStack_A__candy_c.png",
+    "preview:candy_c": "assets/kit/previews/C_MarshmallowStack_A__candy_c.png",
+    "texture:candy_d": "assets/kit/textures/C_MarshmallowStack_A__candy_d.png",
+    "preview:candy_d": "assets/kit/previews/C_MarshmallowStack_A__candy_d.png",
+    "texture:candy_e": "assets/kit/textures/C_MarshmallowStack_A__candy_e.png",
+    "preview:candy_e": "assets/kit/previews/C_MarshmallowStack_A__candy_e.png"
+  },
+  "timings": {
+    "build": 0.008,
+    "mesh": 0.025,
+    "bake": 1.268,
+    "render": 8.22
+  },
+  "roblox": {
+    "model": null,
+    "textures": {}
+  }
+}

@@ -1,0 +1,103 @@
+{
+  "name": "C_ChocolateRock_M_C",
+  "def": "tools/voxel/defs/candy/ChocolateRock.py",
+  "variant": "M_C",
+  "category": "rock",
+  "tags": [
+    "candy",
+    "rock",
+    "decor",
+    "solid"
+  ],
+  "island": "candy",
+  "palettes": [
+    "candy_a",
+    "candy_b",
+    "candy_c",
+    "candy_d",
+    "candy_e"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    22,
+    12,
+    18
+  ],
+  "footprintStuds": [
+    11.0,
+    6.0,
+    9.0
+  ],
+  "meshSizeStuds": [
+    10.0,
+    5.5,
+    7.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -2.75,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 302,
+  "budget": 2500,
+  "overBudget": false,
+  "voxelCount": 1492,
+  "atlas": {
+    "width": 256,
+    "height": 128,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "C_ChocolateRock_M_C",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 302,
+      "size": [
+        10.0,
+        5.5,
+        7.0
+      ],
+      "centre": [
+        0.0,
+        2.75,
+        0.0
+      ],
+      "transparency": 0.0,
+      "colour": null
+    }
+  ],
+  "geometryHash": "44d17b03c8473d61",
+  "textureHash": {
+    "candy_a": "8df6bcfee3630945",
+    "candy_b": "ec3ab828942372da",
+    "candy_c": "c35aa51774c2374f",
+    "candy_d": "c00d383242077eae",
+    "candy_e": "7ce945284641cf2c"
+  },
+  "files": {
+    "glb": "assets/kit/meshes/C_ChocolateRock_M_C.glb",
+    "texture:candy_a": "assets/kit/textures/C_ChocolateRock_M_C__candy_a.png",
+    "preview:candy_a": "assets/kit/previews/C_ChocolateRock_M_C__candy_a.png",
+    "texture:candy_b": "assets/kit/textures/C_ChocolateRock_M_C__candy_b.png",
+    "preview:candy_b": "assets/kit/previews/C_ChocolateRock_M_C__candy_b.png",
+    "texture:candy_c": "assets/kit/textures/C_ChocolateRock_M_C__candy_c.png",
+    "preview:candy_c": "assets/kit/previews/C_ChocolateRock_M_C__candy_c.png",
+    "texture:candy_d": "assets/kit/textures/C_ChocolateRock_M_C__candy_d.png",
+    "preview:candy_d": "assets/kit/previews/C_ChocolateRock_M_C__candy_d.png",
+    "texture:candy_e": "assets/kit/textures/C_ChocolateRock_M_C__candy_e.png",
+    "preview:candy_e": "assets/kit/previews/C_ChocolateRock_M_C__candy_e.png"
+  },
+  "timings": {
+    "build": 0.002,
+    "mesh": 0.001,
+    "bake": 0.129,
+    "render": 2.309
+  },
+  "roblox": {
+    "model": null,
+    "textures": {}
+  }
+}

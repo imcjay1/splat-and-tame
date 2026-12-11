@@ -1,0 +1,103 @@
+{
+  "name": "C_LicoriceReeds_A",
+  "def": "tools/voxel/defs/candy/LicoriceReeds.py",
+  "variant": "A",
+  "category": "foliage",
+  "tags": [
+    "candy",
+    "bush",
+    "decor",
+    "solid"
+  ],
+  "island": "candy",
+  "palettes": [
+    "candy_a",
+    "candy_b",
+    "candy_c",
+    "candy_d",
+    "candy_e"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    16,
+    36,
+    16
+  ],
+  "footprintStuds": [
+    8.0,
+    18.0,
+    8.0
+  ],
+  "meshSizeStuds": [
+    8.0,
+    16.5,
+    7.5
+  ],
+  "pivotOffset": [
+    -0.0,
+    -8.25,
+    -0.25
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 174,
+  "budget": 3000,
+  "overBudget": false,
+  "voxelCount": 923,
+  "atlas": {
+    "width": 256,
+    "height": 256,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "C_LicoriceReeds_A",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 174,
+      "size": [
+        8.0,
+        16.5,
+        7.5
+      ],
+      "centre": [
+        0.0,
+        8.25,
+        0.25
+      ],
+      "transparency": 0.0,
+      "colour": null
+    }
+  ],
+  "geometryHash": "56a106738fb69fc4",
+  "textureHash": {
+    "candy_a": "8ad93ae9c7c563e2",
+    "candy_b": "ec12bb7cdd7e9f5e",
+    "candy_c": "284318092e67a30b",
+    "candy_d": "a19fb2b417e79e95",
+    "candy_e": "a2a6cade69ab3bdc"
+  },
+  "files": {
+    "glb": "assets/kit/meshes/C_LicoriceReeds_A.glb",
+    "texture:candy_a": "assets/kit/textures/C_LicoriceReeds_A__candy_a.png",
+    "preview:candy_a": "assets/kit/previews/C_LicoriceReeds_A__candy_a.png",
+    "texture:candy_b": "assets/kit/textures/C_LicoriceReeds_A__candy_b.png",
+    "preview:candy_b": "assets/kit/previews/C_LicoriceReeds_A__candy_b.png",
+    "texture:candy_c": "assets/kit/textures/C_LicoriceReeds_A__candy_c.png",
+    "preview:candy_c": "assets/kit/previews/C_LicoriceReeds_A__candy_c.png",
+    "texture:candy_d": "assets/kit/textures/C_LicoriceReeds_A__candy_d.png",
+    "preview:candy_d": "assets/kit/previews/C_LicoriceReeds_A__candy_d.png",
+    "texture:candy_e": "assets/kit/textures/C_LicoriceReeds_A__candy_e.png",
+    "preview:candy_e": "assets/kit/previews/C_LicoriceReeds_A__candy_e.png"
+  },
+  "timings": {
+    "build": 0.03,
+    "mesh": 0.01,
+    "bake": 0.473,
+    "render": 5.265
+  },
+  "roblox": {
+    "model": null,
+    "textures": {}
+  }
+}

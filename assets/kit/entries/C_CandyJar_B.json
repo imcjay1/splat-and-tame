@@ -1,0 +1,102 @@
+{
+  "name": "C_CandyJar_B",
+  "def": "tools/voxel/defs/candy/CandyJar.py",
+  "variant": "B",
+  "category": "prop",
+  "tags": [
+    "candy",
+    "decor",
+    "stall"
+  ],
+  "island": "candy",
+  "palettes": [
+    "candy_a",
+    "candy_b",
+    "candy_c",
+    "candy_d",
+    "candy_e"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    12,
+    18,
+    12
+  ],
+  "footprintStuds": [
+    6.0,
+    9.0,
+    6.0
+  ],
+  "meshSizeStuds": [
+    6.0,
+    8.0,
+    6.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -4.0,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 136,
+  "budget": 2000,
+  "overBudget": false,
+  "voxelCount": 1656,
+  "atlas": {
+    "width": 256,
+    "height": 128,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "C_CandyJar_B",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 136,
+      "size": [
+        6.0,
+        8.0,
+        6.0
+      ],
+      "centre": [
+        0.0,
+        4.0,
+        0.0
+      ],
+      "transparency": 0.0,
+      "colour": null
+    }
+  ],
+  "geometryHash": "7a1f9111a47b799b",
+  "textureHash": {
+    "candy_a": "d5a5655486b7c166",
+    "candy_b": "af0bd253123f0661",
+    "candy_c": "e457db452d26242d",
+    "candy_d": "0d533df3ec9c81af",
+    "candy_e": "b92c314012bd851b"
+  },
+  "files": {
+    "glb": "assets/kit/meshes/C_CandyJar_B.glb",
+    "texture:candy_a": "assets/kit/textures/C_CandyJar_B__candy_a.png",
+    "preview:candy_a": "assets/kit/previews/C_CandyJar_B__candy_a.png",
+    "texture:candy_b": "assets/kit/textures/C_CandyJar_B__candy_b.png",
+    "preview:candy_b": "assets/kit/previews/C_CandyJar_B__candy_b.png",
+    "texture:candy_c": "assets/kit/textures/C_CandyJar_B__candy_c.png",
+    "preview:candy_c": "assets/kit/previews/C_CandyJar_B__candy_c.png",
+    "texture:candy_d": "assets/kit/textures/C_CandyJar_B__candy_d.png",
+    "preview:candy_d": "assets/kit/previews/C_CandyJar_B__candy_d.png",
+    "texture:candy_e": "assets/kit/textures/C_CandyJar_B__candy_e.png",
+    "preview:candy_e": "assets/kit/previews/C_CandyJar_B__candy_e.png"
+  },
+  "timings": {
+    "build": 0.002,
+    "mesh": 0.001,
+    "bake": 0.038,
+    "render": 1.038
+  },
+  "roblox": {
+    "model": null,
+    "textures": {}
+  }
+}

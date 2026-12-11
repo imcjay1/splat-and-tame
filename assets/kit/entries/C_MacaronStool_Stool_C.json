@@ -1,0 +1,102 @@
+{
+  "name": "C_MacaronStool_Stool_C",
+  "def": "tools/voxel/defs/candy/MacaronStool.py",
+  "variant": "Stool_C",
+  "category": "prop",
+  "tags": [
+    "candy",
+    "decor",
+    "solid"
+  ],
+  "island": "candy",
+  "palettes": [
+    "candy_a",
+    "candy_b",
+    "candy_c",
+    "candy_d",
+    "candy_e"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    16,
+    12,
+    16
+  ],
+  "footprintStuds": [
+    8.0,
+    6.0,
+    8.0
+  ],
+  "meshSizeStuds": [
+    7.0,
+    6.0,
+    7.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -3.0,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 408,
+  "budget": 2000,
+  "overBudget": false,
+  "voxelCount": 1716,
+  "atlas": {
+    "width": 256,
+    "height": 128,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "C_MacaronStool_Stool_C",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 408,
+      "size": [
+        7.0,
+        6.0,
+        7.0
+      ],
+      "centre": [
+        0.0,
+        3.0,
+        0.0
+      ],
+      "transparency": 0.0,
+      "colour": null
+    }
+  ],
+  "geometryHash": "e8a3a24ca43b1e5d",
+  "textureHash": {
+    "candy_a": "59a5d6ccbaa680b3",
+    "candy_b": "5ce2d6bf66cffa15",
+    "candy_c": "eebb55357a119d33",
+    "candy_d": "bacb77b438759cac",
+    "candy_e": "5d05d9f907972cae"
+  },
+  "files": {
+    "glb": "assets/kit/meshes/C_MacaronStool_Stool_C.glb",
+    "texture:candy_a": "assets/kit/textures/C_MacaronStool_Stool_C__candy_a.png",
+    "preview:candy_a": "assets/kit/previews/C_MacaronStool_Stool_C__candy_a.png",
+    "texture:candy_b": "assets/kit/textures/C_MacaronStool_Stool_C__candy_b.png",
+    "preview:candy_b": "assets/kit/previews/C_MacaronStool_Stool_C__candy_b.png",
+    "texture:candy_c": "assets/kit/textures/C_MacaronStool_Stool_C__candy_c.png",
+    "preview:candy_c": "assets/kit/previews/C_MacaronStool_Stool_C__candy_c.png",
+    "texture:candy_d": "assets/kit/textures/C_MacaronStool_Stool_C__candy_d.png",
+    "preview:candy_d": "assets/kit/previews/C_MacaronStool_Stool_C__candy_d.png",
+    "texture:candy_e": "assets/kit/textures/C_MacaronStool_Stool_C__candy_e.png",
+    "preview:candy_e": "assets/kit/previews/C_MacaronStool_Stool_C__candy_e.png"
+  },
+  "timings": {
+    "build": 0.001,
+    "mesh": 0.03,
+    "bake": 0.706,
+    "render": 11.688
+  },
+  "roblox": {
+    "model": null,
+    "textures": {}
+  }
+}

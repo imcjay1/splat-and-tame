@@ -1,0 +1,126 @@
+{
+  "name": "C_JellyCube_M_C",
+  "def": "tools/voxel/defs/candy/JellyCube.py",
+  "variant": "M_C",
+  "category": "prop",
+  "tags": [
+    "candy",
+    "decor",
+    "solid"
+  ],
+  "island": "candy",
+  "palettes": [
+    "candy_a",
+    "candy_b",
+    "candy_c",
+    "candy_d",
+    "candy_e"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    14,
+    16,
+    14
+  ],
+  "footprintStuds": [
+    7.0,
+    8.0,
+    7.0
+  ],
+  "meshSizeStuds": [
+    7.0,
+    8.0,
+    7.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -4.0,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 296,
+  "budget": 2000,
+  "overBudget": false,
+  "voxelCount": 1376,
+  "atlas": {
+    "width": 256,
+    "height": 128,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "C_JellyCube_M_C",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 136,
+      "size": [
+        7.0,
+        8.0,
+        7.0
+      ],
+      "centre": [
+        0.0,
+        4.0,
+        0.0
+      ],
+      "transparency": 0.0,
+      "colour": null
+    },
+    {
+      "name": "C_JellyCube_M_C_Water",
+      "material": "Glass",
+      "textured": false,
+      "tris": 160,
+      "size": [
+        6.0,
+        4.0,
+        6.0
+      ],
+      "centre": [
+        0.0,
+        3.0,
+        0.0
+      ],
+      "transparency": 0.35,
+      "colour": {
+        "candy_a": "#7FD6F2",
+        "candy_b": "#7FD6F2",
+        "candy_c": "#7FD6F2",
+        "candy_d": "#7FD6F2",
+        "candy_e": "#7FD6F2"
+      }
+    }
+  ],
+  "geometryHash": "b35f34626fbefc84",
+  "textureHash": {
+    "candy_a": "5d759d72082bb8ce",
+    "candy_b": "ac8c53fdaf83f797",
+    "candy_c": "6e5cc86a0e028ba3",
+    "candy_d": "41a45b39ea1f9c05",
+    "candy_e": "43360400f806d86d"
+  },
+  "files": {
+    "glb": "assets/kit/meshes/C_JellyCube_M_C.glb",
+    "texture:candy_a": "assets/kit/textures/C_JellyCube_M_C__candy_a.png",
+    "preview:candy_a": "assets/kit/previews/C_JellyCube_M_C__candy_a.png",
+    "texture:candy_b": "assets/kit/textures/C_JellyCube_M_C__candy_b.png",
+    "preview:candy_b": "assets/kit/previews/C_JellyCube_M_C__candy_b.png",
+    "texture:candy_c": "assets/kit/textures/C_JellyCube_M_C__candy_c.png",
+    "preview:candy_c": "assets/kit/previews/C_JellyCube_M_C__candy_c.png",
+    "texture:candy_d": "assets/kit/textures/C_JellyCube_M_C__candy_d.png",
+    "preview:candy_d": "assets/kit/previews/C_JellyCube_M_C__candy_d.png",
+    "texture:candy_e": "assets/kit/textures/C_JellyCube_M_C__candy_e.png",
+    "preview:candy_e": "assets/kit/previews/C_JellyCube_M_C__candy_e.png"
+  },
+  "timings": {
+    "build": 0.001,
+    "mesh": 0.002,
+    "bake": 0.343,
+    "render": 8.828
+  },
+  "roblox": {
+    "model": null,
+    "textures": {}
+  }
+}

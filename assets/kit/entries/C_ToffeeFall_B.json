@@ -1,0 +1,103 @@
+{
+  "name": "C_ToffeeFall_B",
+  "def": "tools/voxel/defs/candy/ToffeeFall.py",
+  "variant": "B",
+  "category": "building",
+  "tags": [
+    "candy",
+    "setpiece",
+    "waterfall",
+    "solid"
+  ],
+  "island": "candy",
+  "palettes": [
+    "candy_a",
+    "candy_b",
+    "candy_c",
+    "candy_d",
+    "candy_e"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    44,
+    66,
+    34
+  ],
+  "footprintStuds": [
+    22.0,
+    33.0,
+    17.0
+  ],
+  "meshSizeStuds": [
+    22.0,
+    32.0,
+    17.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -16.0,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 1886,
+  "budget": 6000,
+  "overBudget": false,
+  "voxelCount": 54050,
+  "atlas": {
+    "width": 1024,
+    "height": 512,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "C_ToffeeFall_B",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 1886,
+      "size": [
+        22.0,
+        32.0,
+        17.0
+      ],
+      "centre": [
+        0.0,
+        16.0,
+        0.0
+      ],
+      "transparency": 0.0,
+      "colour": null
+    }
+  ],
+  "geometryHash": "ac2f63b6be6d9ccd",
+  "textureHash": {
+    "candy_a": "c9b64a307c5518f1",
+    "candy_b": "1dff309e4ebe6653",
+    "candy_c": "1b09b7c9ec448dfb",
+    "candy_d": "e5bc8cf654ffe887",
+    "candy_e": "63fe34e61b7ebfc9"
+  },
+  "files": {
+    "glb": "assets/kit/meshes/C_ToffeeFall_B.glb",
+    "texture:candy_a": "assets/kit/textures/C_ToffeeFall_B__candy_a.png",
+    "preview:candy_a": "assets/kit/previews/C_ToffeeFall_B__candy_a.png",
+    "texture:candy_b": "assets/kit/textures/C_ToffeeFall_B__candy_b.png",
+    "preview:candy_b": "assets/kit/previews/C_ToffeeFall_B__candy_b.png",
+    "texture:candy_c": "assets/kit/textures/C_ToffeeFall_B__candy_c.png",
+    "preview:candy_c": "assets/kit/previews/C_ToffeeFall_B__candy_c.png",
+    "texture:candy_d": "assets/kit/textures/C_ToffeeFall_B__candy_d.png",
+    "preview:candy_d": "assets/kit/previews/C_ToffeeFall_B__candy_d.png",
+    "texture:candy_e": "assets/kit/textures/C_ToffeeFall_B__candy_e.png",
+    "preview:candy_e": "assets/kit/previews/C_ToffeeFall_B__candy_e.png"
+  },
+  "timings": {
+    "build": 0.327,
+    "mesh": 0.063,
+    "bake": 2.188,
+    "render": 9.68
+  },
+  "roblox": {
+    "model": null,
+    "textures": {}
+  }
+}

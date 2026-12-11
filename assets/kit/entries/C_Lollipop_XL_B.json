@@ -1,0 +1,103 @@
+{
+  "name": "C_Lollipop_XL_B",
+  "def": "tools/voxel/defs/candy/Lollipop.py",
+  "variant": "XL_B",
+  "category": "foliage",
+  "tags": [
+    "candy",
+    "tree",
+    "decor",
+    "solid-trunk"
+  ],
+  "island": "candy",
+  "palettes": [
+    "candy_a",
+    "candy_b",
+    "candy_c",
+    "candy_d",
+    "candy_e"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    34,
+    62,
+    17
+  ],
+  "footprintStuds": [
+    17.0,
+    31.0,
+    8.5
+  ],
+  "meshSizeStuds": [
+    15.0,
+    30.5,
+    8.5
+  ],
+  "pivotOffset": [
+    -0.0,
+    -15.25,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 572,
+  "budget": 3000,
+  "overBudget": false,
+  "voxelCount": 7294,
+  "atlas": {
+    "width": 512,
+    "height": 256,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "C_Lollipop_XL_B",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 572,
+      "size": [
+        15.0,
+        30.5,
+        8.5
+      ],
+      "centre": [
+        0.0,
+        15.25,
+        0.0
+      ],
+      "transparency": 0.0,
+      "colour": null
+    }
+  ],
+  "geometryHash": "02b822a79defea18",
+  "textureHash": {
+    "candy_a": "a0ac82f9e10ef799",
+    "candy_b": "eef8e6952091cd43",
+    "candy_c": "4247a84bb8d5b6f8",
+    "candy_d": "e0c988ee11e6ca92",
+    "candy_e": "92c6164571f10347"
+  },
+  "files": {
+    "glb": "assets/kit/meshes/C_Lollipop_XL_B.glb",
+    "texture:candy_a": "assets/kit/textures/C_Lollipop_XL_B__candy_a.png",
+    "preview:candy_a": "assets/kit/previews/C_Lollipop_XL_B__candy_a.png",
+    "texture:candy_b": "assets/kit/textures/C_Lollipop_XL_B__candy_b.png",
+    "preview:candy_b": "assets/kit/previews/C_Lollipop_XL_B__candy_b.png",
+    "texture:candy_c": "assets/kit/textures/C_Lollipop_XL_B__candy_c.png",
+    "preview:candy_c": "assets/kit/previews/C_Lollipop_XL_B__candy_c.png",
+    "texture:candy_d": "assets/kit/textures/C_Lollipop_XL_B__candy_d.png",
+    "preview:candy_d": "assets/kit/previews/C_Lollipop_XL_B__candy_d.png",
+    "texture:candy_e": "assets/kit/textures/C_Lollipop_XL_B__candy_e.png",
+    "preview:candy_e": "assets/kit/previews/C_Lollipop_XL_B__candy_e.png"
+  },
+  "timings": {
+    "build": 0.033,
+    "mesh": 0.058,
+    "bake": 1.101,
+    "render": 7.783
+  },
+  "roblox": {
+    "model": null,
+    "textures": {}
+  }
+}
