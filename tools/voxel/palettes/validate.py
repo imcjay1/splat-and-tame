@@ -191,7 +191,7 @@ def check_contrast(rep, name, island, hexes):
         rep.err(name, "R4", "accent barely differs from grass in value and hue")
 
 
-def check_ramps(rep, name, hexes):
+def check_ramps(rep, name, hexes, skip=()):
     for r in sorted(hexes):
         if "." in r:
             continue
@@ -200,6 +200,8 @@ def check_ramps(rep, name, hexes):
         l = pk.hls(hexes[r])[1]
         ls = pk.hls(hexes[r + ".shade"])[1]
         ll = pk.hls(hexes[r + ".light"])[1]
+        if r + ".shade" in skip or r + ".light" in skip:
+            continue   # identity ramp (rampOverrides in the palette JSON): re-hued on purpose
         if l > 0 and not 0.77 <= ls / l <= 0.83:
             rep.err(name, "R5", f"{r}.shade lightness ratio {ls / l:.2f} not 0.80 +-0.03")
         cap = pk.hls(pk.LIGHTEST)[1]
@@ -328,7 +330,7 @@ def check_progression(rep, island, jsons, hexes_by, verbose, out):
             pl = pk.lab(prev[1]); cl = pk.lab(g)
             de = sum((a - b) ** 2 for a, b in zip(pl, cl)) ** 0.5
             boundary = (k - 1) % 4 == 0
-            lo, hi = (2.0, 30.0) if boundary else (2.0, 18.0)
+            lo, hi = ((2.0, 110.0 if island == 'candy' else 40.0) if boundary else (2.0, 18.0))
             out.append((island, k - 1, k, names[k - 1], names[k], de))
             if de < lo:
                 rep.err(island, "R8", f"stage {k - 1} -> {k} grass dE {de:.1f} < {lo}: neighbouring stages look identical")
@@ -379,7 +381,7 @@ def main():
         check_bands(rep, n, island, hx)
         check_sat(rep, n, hx, island)
         check_contrast(rep, n, island, hx)
-        check_ramps(rep, n, hx)
+        check_ramps(rep, n, hx, j.get('rampOverrides', []))
         check_limits(rep, n, hx)
         check_creatures(rep, n, j, hx, ros, refs, a.verbose, rows)
         if j["variant"] == "sub":

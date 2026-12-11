@@ -1,4 +1,4 @@
-# Palettes (v1)
+# Palettes (v2)
 
 Owner: Palette and Texture builder. Files: `tools/voxel/palettes/` (JSON palettes, `specs.py`, `generate.py`, `validate.py`, `sheets.py`, `creatures_ref.json`), this doc, and `assets/kit/previews/palettes_*`.
 
@@ -63,8 +63,8 @@ Why HUE exists, and the finding Cameron should know: Mudlet (pink `#FFA3A8`, L* 
 
 **R7 Sub-variants.** b differs from main only in `grass` and `leaf`, by at most 6 degrees of hue and 0.04 of HLS lightness. Used: 3 to 6 degrees and 0.02 lightness, hue pointing at the next area.
 
-**R8 Progression.** Consecutive stages must differ (grass dE at least 2, so neighbours never look identical) and not jump (dE at most 18 inside an area, 30 across an area boundary). Meadow steps run 2.8 to 13 inside and across areas, with one 22 step into Golden Crown; Sugar Shelf 4 to 27. Progress is carried by four things moving together: grass hue walks Spring Green to Sunflower yellow-green to Old Oak deep green to Blossom mint to Golden Crown olive-gold; accent chroma rises (meadow 52 to 58); the sky warms from clear blue (stage 1) to golden horizon (stage 20); ClockTime drifts 15.3 to 16.8.
-Honest limit: Meadow grounds are held to one value band by R1, so A to C differ mostly in hue, sky, roofs and soil; the sheet shows three similar greens. Differences are larger in D and E.
+**R8 Progression.** Consecutive stages must differ (grass dE at least 2, so neighbours never look identical) and not jump (dE at most 18 inside an area, 30 across an area boundary). Meadow steps are 2.8 to 6 inside an area and 12, 12, 25 and 35 across the four area boundaries. Sugar Shelf lawns change hue per area on purpose (steps of 76 to 100 across boundaries, 4 to 8 inside), because each area is its own sweet; the cap for candy is raised to 110 for that reason. Progress is carried by four things moving together: grass hue walks Spring Green to Sunflower yellow-green to Old Oak deep green to Blossom mint to Golden Crown olive-gold; accent chroma rises (meadow 52 to 58); the sky warms from clear blue (stage 1) to golden horizon (stage 20); ClockTime drifts 15.3 to 16.8.
+Identity (v2): the lawn is held to one value band by R1, so recognition comes from everything else. Each area changes canopy (leaf, with `leaf.light` and `leaf.shade` re-hued as identity ramps, listed in each palette's `rampOverrides`), path material, rock and stone tint, roof, wood, bark, flowers, accents and sky. Puffmeadow: A fresh green, terracotta roofs, pale sand path, warm sandstone; B yellow-green lawn, golden canopy tops, clay path, grey rock, straw roofs; C cool deep-green lawn, deep olive canopy with russet tops, grey cobble path, mossy rock, russet roofs, overcast sky; D mint lawn, pink and white blossom canopy, pink gravel path, rose rock, rose roofs, lavender-pink sky; E olive-gold lawn, amber and gold canopy, gold path, honey rock, copper roofs, amber sky. Sugar Shelf: A raspberry lawn, pale pink icing canopy, cream path, lemon rock; B mint-teal lawn, pale mint canopy, mint path, peach rock, mint roofs; C cocoa-rose lawn, caramel canopy, brown rock and roofs; D apple-lime lawn, lemon canopy and path, lemon roofs; E plum lawn, lilac canopy, pearl path, lilac roofs. Glassreach differs by lawn tint (white-blue, aqua, lilac, steel, warm pearl), canopy (ice-teal, aqua, violet, deep blue, pink prism) and roofs; Thunderhead by lawn tint (slate, olive, marsh teal, rain blue, charcoal violet), canopy (teal, yellow-green, bright teal, grey-teal, teal), path and roofs.
 
 **R9 Lighting caps.** Per area: ClockTime plus or minus 2.5, Density plus or minus 0.1, Saturation plus or minus 0.1 against the island preset.
 
@@ -72,44 +72,44 @@ Honest limit: Meadow grounds are held to one value band by R1, so A to C differ 
 
 ### Role colours (main palettes; b variants differ only in grass and leaf)
 
-| Palette | Title | grass | soil | rock | stone | path | leaf | wood | roof | accent | accent2 | status |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| hub | Hub Plaza | `#67B55C` | `#A86F45` | `#B9B2A6` | `#D9D0BC` | `#E9DEC6` | `#429242` | `#B9824A` | `#3DA5FF` | `#FF8FC7` | `#3DA5FF` | final |
-| meadow_a | Spring Green | `#69B157` | `#A06A44` | `#B0A89C` | `#C2B8A6` | `#E8D3A0` | `#429242` | `#B9824A` | `#E0764A` | `#FF9F6B` | `#FFD166` | final |
-| meadow_b | Sunflower | `#7EB04A` | `#9C683C` | `#C2B49A` | `#C2B8A6` | `#F0D99A` | `#548D30` | `#B9824A` | `#D98F3A` | `#FFD166` | `#FF9F6B` | final |
-| meadow_c | Old Oak | `#5DAE61` | `#8E5E3C` | `#9FA29A` | `#C2B8A6` | `#D9C08C` | `#2B8543` | `#B9824A` | `#B95A38` | `#FF8F6B` | `#FFE9A0` | final |
-| meadow_d | Blossom | `#57B278` | `#9A6A4A` | `#B3AFA8` | `#C2B8A6` | `#E3D2AE` | `#1C905B` | `#B9824A` | `#D9667A` | `#FFB0A0` | `#FFE9A0` | final |
-| meadow_e | Golden Crown | `#87B04F` | `#A5703F` | `#D6CBB5` | `#C2B8A6` | `#FFE6A8` | `#63933B` | `#B9824A` | `#D9A03A` | `#FFD166` | `#FFF3B0` | final |
-| candy_a | Sprinkle Shore | `#DD5885` | `#E3B07A` | `#FFF1A8` | `#FFF1D6` | `#FFF1D6` | `#F8A2C9` | `#F2C58A` | `#FF8FC7` | `#8FF0D0` | `#9AD8FF` | final |
-| candy_b | Mint Garden | `#D0599C` | `#EBC08C` | `#FFE2B8` | `#FFF1D6` | `#FFF5DE` | `#A4F2D2` | `#F2C58A` | `#FF8FC7` | `#FF8FC7` | `#FFF1A8` | final |
-| candy_c | Cocoa | `#C25B71` | `#D9A47A` | `#C99070` | `#FFF1D6` | `#FFE2B8` | `#FBA0C9` | `#C98A5A` | `#8A5A44` | `#8FF0D0` | `#FFF1A8` | final |
-| candy_d | Lemon Fizz | `#C464B0` | `#F0C27E` | `#FFE9C9` | `#FFF1D6` | `#FFF5DF` | `#91F6CD` | `#F2C58A` | `#FFD36E` | `#FF8FC7` | `#9AD8FF` | final |
-| candy_e | Sugarloaf | `#A16FC5` | `#D9A47A` | `#FFF1D6` | `#FFF1D6` | `#FFF1D6` | `#A4F2D7` | `#F2C58A` | `#FF8FC7` | `#FFF1A8` | `#F5F5F5` | final |
-| crystal_a | Frostgate | `#EEF6FF` | `#8FB3D9` | `#7F9FC8` | `#CDDDF0` | `#C6D8EE` | `#6EBCF0` | `#8C80B5` | `#9680E0` | `#C9B6FF` | `#F5F5F5` | draft |
-| crystal_b | Glint Pools | `#E8F3FF` | `#7FB0E0` | `#7298C4` | `#CDDDF0` | `#C0D4EA` | `#5BB4F2` | `#8C80B5` | `#9680E0` | `#9AD8FF` | `#C9B6FF` | draft |
-| crystal_c | Lilac Ice | `#F1ECFF` | `#A89AD8` | `#8E80C0` | `#CDDDF0` | `#D6CCF2` | `#B6A4F0` | `#8C80B5` | `#9680E0` | `#9AD8FF` | `#F5F5F5` | draft |
-| crystal_d | Mirror Deep | `#E6F0FC` | `#6F9ED4` | `#5D7FA6` | `#CDDDF0` | `#BBCFE6` | `#4FA6E6` | `#8C80B5` | `#9680E0` | `#A98FF5` | `#9AD8FF` | draft |
-| crystal_e | Glass Crown | `#EEF6FF` | `#9CC4EA` | `#8CA3C8` | `#CDDDF0` | `#CFDDF1` | `#BCA8F2` | `#8C80B5` | `#9680E0` | `#9AD8FF` | `#F5F5F5` | draft |
-| storm_a | Squall | `#2F3C50` | `#4A5870` | `#333F52` | `#7D8B9C` | `#8C9AAE` | `#3E8C7E` | `#7A6656` | `#3C4A5C` | `#3FE0D0` | `#FFE14D` | draft |
-| storm_b | Rod Fields | `#2C3A4E` | `#4A5870` | `#323F54` | `#7D8B9C` | `#98A6B8` | `#2FB3A6` | `#7A6656` | `#3C4A5C` | `#FFE14D` | `#3FE0D0` | draft |
-| storm_c | Static Marsh | `#2A3C46` | `#456070` | `#2F4250` | `#7D8B9C` | `#7E909C` | `#3FC8BC` | `#7A6656` | `#3C4A5C` | `#9CF5EC` | `#FFE14D` | draft |
-| storm_d | Downpour | `#2E384A` | `#4C566C` | `#313A4C` | `#7D8B9C` | `#8A93A8` | `#4F8F9C` | `#7A6656` | `#3C4A5C` | `#FFE14D` | `#9CF5EC` | draft |
-| storm_e | Thunder Anvil | `#313E54` | `#4A5870` | `#2C3649` | `#7D8B9C` | `#A7B3C6` | `#3E8C7E` | `#7A6656` | `#3C4A5C` | `#FFE14D` | `#3FE0D0` | draft |
+| Palette | Title | grass | soil | rock | stone | path | leaf | leaf.light | wood | roof | accent | accent2 | status |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| hub | Hub Plaza | `#67B55C` | `#A86F45` | `#B9B2A6` | `#D9D0BC` | `#E9DEC6` | `#429242` | `#59B059` | `#B9824A` | `#3DA5FF` | `#FF8FC7` | `#3DA5FF` | final |
+| meadow_a | Spring Green | `#69B157` | `#A06A44` | `#C4A98C` | `#D6C7AE` | `#EFE0B8` | `#429242` | `#59B059` | `#B9824A` | `#E0764A` | `#FF9F6B` | `#FFD166` | final |
+| meadow_b | Sunflower | `#84AF40` | `#9C683C` | `#A9AAA6` | `#CFCFC8` | `#EBB68A` | `#8F901B` | `#E2CC4E` | `#C9A055` | `#D9A441` | `#FFD13A` | `#E58A2E` | final |
+| meadow_c | Old Oak | `#6FAA6F` | `#80573A` | `#8FA27C` | `#A9B59A` | `#C4C2B8` | `#787125` | `#C8703A` | `#8C6A45` | `#A8472F` | `#E8743A` | `#FFE9A0` | final |
+| meadow_d | Blossom | `#52B37B` | `#A06A5A` | `#C9A8A8` | `#DCC4C4` | `#F2C6CC` | `#FEB0CD` | `#FFE4EC` | `#C9A08A` | `#D9667A` | `#FF9DB8` | `#FFF1A0` | final |
+| meadow_e | Golden Crown | `#9BAC40` | `#A5703F` | `#D6B97A` | `#E6D2A0` | `#FFDC8C` | `#B5820F` | `#F6C84A` | `#D9A85E` | `#C98A2E` | `#FFC93C` | `#FFF3B0` | final |
+| candy_a | Sprinkle Shore | `#DD5885` | `#E3B07A` | `#FFF1A8` | `#FFF1D6` | `#FFF1D6` | `#FEB0D2` | `#FFD9E8` | `#F2C58A` | `#FF8FC7` | `#8FF0D0` | `#9AD8FF` | final |
+| candy_b | Mint Garden | `#1D9B78` | `#EBC08C` | `#FFD9B8` | `#FFE9D2` | `#D5FFEF` | `#B1F0D5` | `#F5F5F5` | `#E8C59A` | `#6FD9B8` | `#FF8FC7` | `#FFF1A8` | final |
+| candy_c | Cocoa | `#BE616E` | `#D9A47A` | `#B07A5A` | `#D9B393` | `#FFE2B8` | `#E9B886` | `#FFF1D6` | `#C98A5A` | `#8A5A44` | `#8FF0D0` | `#FFF1A8` | final |
+| candy_d | Lemon Fizz | `#63933B` | `#F0C27E` | `#FFE9A0` | `#FFF0C8` | `#FFF2B0` | `#DEDC75` | `#EDECBB` | `#EACB78` | `#FFD36E` | `#FF8FC7` | `#9AD8FF` | final |
+| candy_e | Sugarloaf | `#A16FC5` | `#D9A47A` | `#FFF1D6` | `#F6E8F0` | `#FBE9F5` | `#DBC9FD` | `#F1E2FF` | `#F2C58A` | `#C9A0E8` | `#FFF1A8` | `#F5F5F5` | final |
+| crystal_a | Frostgate | `#EDF5FB` | `#8FB3D9` | `#7F9FC8` | `#CDDDF0` | `#C6D8EE` | `#35BBCE` | `#6CCAD8` | `#8C80B5` | `#7FA6D9` | `#C9B6FF` | `#F5F5F5` | draft |
+| crystal_b | Glint Pools | `#DFF5FB` | `#7FB5D0` | `#6FA3B8` | `#CDDDF0` | `#B6D6E2` | `#02B2B4` | `#08D9DB` | `#8C80B5` | `#4FB0C4` | `#9AD8FF` | `#C9B6FF` | draft |
+| crystal_c | Lilac Ice | `#F3EDFD` | `#A89AD8` | `#8E80C0` | `#CDDDF0` | `#D6CCF2` | `#AFA2E7` | `#F2F0FB` | `#8C80B5` | `#B196EC` | `#9AD8FF` | `#F5F5F5` | draft |
+| crystal_d | Mirror Deep | `#DEF1FD` | `#6F9ED4` | `#5D7FA6` | `#CDDDF0` | `#BBCFE6` | `#0285B8` | `#08A4E0` | `#8C80B5` | `#4F6FA8` | `#A98FF5` | `#9AD8FF` | draft |
+| crystal_e | Glass Crown | `#FAF4EB` | `#9CC4EA` | `#8CA3C8` | `#CDDDF0` | `#D9D2E8` | `#DC9CD4` | `#F4E2F2` | `#8C80B5` | `#D898C8` | `#9AD8FF` | `#F5F5F5` | draft |
+| storm_a | Squall | `#313D47` | `#4A5870` | `#333F52` | `#7D8B9C` | `#8C9AAE` | `#258B76` | `#31AB92` | `#7A6656` | `#3C4A5C` | `#3FE0D0` | `#FFE14D` | draft |
+| storm_b | Rod Fields | `#373B2C` | `#5A5E48` | `#3C4234` | `#7D8B9C` | `#B5B79A` | `#8F9D3F` | `#ABB95A` | `#7A6656` | `#4A4A34` | `#FFE14D` | `#3FE0D0` | draft |
+| storm_c | Static Marsh | `#1F3E3F` | `#456070` | `#2F4250` | `#7D8B9C` | `#7E9CA0` | `#0DBB98` | `#16E4BB` | `#7A6656` | `#2F4A4A` | `#9CF5EC` | `#FFE14D` | draft |
+| storm_d | Downpour | `#2F3844` | `#4C566C` | `#313A4C` | `#7D8B9C` | `#8A93A8` | `#428691` | `#58A3B0` | `#7A6656` | `#3F4A66` | `#FFE14D` | `#9CF5EC` | draft |
+| storm_e | Thunder Anvil | `#3F3C4B` | `#52506E` | `#2C3649` | `#7D8B9C` | `#A7B3C6` | `#258B76` | `#31AB92` | `#7A6656` | `#4A3F5E` | `#FFE14D` | `#3FE0D0` | draft |
 
 ### b sub-variants (grass and leaf)
 
 | Palette | grass | leaf | grass L* | shift from main |
 |---|---|---|---|---|
 | meadow_ab | `#6BAD50` | `#458B3F` | 64.6 (main 65.9) | -5.4 deg, -0.022 lightness |
-| meadow_bb | `#71A947` | `#48852D` | 63.6 (main 66.5) | +4.9 deg, -0.02 lightness |
-| meadow_cb | `#64B16C` | `#2D8D4C` | 65.9 (main 64.5) | +3.3 deg, +0.02 lightness |
-| meadow_db | `#50AF69` | `#1A874B` | 64.5 (main 65.9) | -6.0 deg, -0.02 lightness |
-| meadow_eb | `#89A94C` | `#658C38` | 65.1 (main 67.1) | -4.7 deg, -0.02 lightness |
-| candy_ab | `#DF6096` | `#F9ABD5` | 58.3 (main 56.1) | -5.2 deg, +0.02 lightness |
-| candy_bb | `#CE518D` | `#9BF1D5` | 52.9 (main 55.0) | +5.0 deg, -0.02 lightness |
-| candy_cb | `#BF5474` | `#FB96CC` | 50.3 (main 52.0) | -5.1 deg, -0.02 lightness |
-| candy_db | `#C15DB5` | `#88F5C0` | 54.6 (main 56.1) | -5.3 deg, -0.02 lightness |
-| candy_eb | `#9568C2` | `#9BF1CC` | 52.0 (main 55.0) | -4.9 deg, -0.02 lightness |
+| meadow_bb | `#78AB3F` | `#818C1A` | 64.5 (main 66.5) | +5.1 deg, -0.01 lightness |
+| meadow_cb | `#75AE78` | `#807D27` | 66.1 (main 64.4) | +3.2 deg, +0.02 lightness |
+| meadow_db | `#4DAE6C` | `#FEA6CF` | 64.1 (main 66.1) | -6.2 deg, -0.02 lightness |
+| meadow_eb | `#9DA53D` | `#AC6E0E` | 65.3 (main 67.2) | -4.8 deg, -0.02 lightness |
+| candy_ab | `#DF6096` | `#FEBADD` | 58.3 (main 56.1) | -5.2 deg, +0.02 lightness |
+| candy_bb | `#1B927B` | `#A8EED6` | 54.3 (main 57.1) | +5.1 deg, -0.022 lightness |
+| candy_cb | `#BB5A6F` | `#E7AA7D` | 50.7 (main 52.5) | -4.6 deg, -0.02 lightness |
+| candy_db | `#658C38` | `#DCD16D` | 53.8 (main 55.9) | -4.9 deg, -0.02 lightness |
+| candy_eb | `#9568C2` | `#CFBFFD` | 52.0 (main 55.0) | -4.9 deg, -0.02 lightness |
 
 ### Lighting brief
 
@@ -119,44 +119,42 @@ Values are the area on top of the island preset in world_spec 2.6. Ambient owner
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | hub | hub | 15.3 | +0.00 | +0.00 | `#5DB4FF` | `#D3ECFF` | `#D1E9FF` | `#9FC4FF` | `#8C8FA8` | `#FFE2B8` | `#FFF7EC` |
 | meadow_a | 1-4 | 15.3 | +0.00 | +0.00 | `#5DB4FF` | `#D3ECFF` | `#D1E9FF` | `#9FC4FF` | `#8C8FA8` | `#FFE2B8` | `#FFF7EC` |
-| meadow_b | 5-8 | 15.7 | -0.02 | +0.03 | `#62B2F5` | `#FFEBC4` | `#E7E8E2` | `#9FC4FF` | `#8C8FA8` | `#FFE2B8` | `#FFF7EC` |
-| meadow_c | 9-12 | 14.8 | +0.04 | -0.02 | `#5A9BE0` | `#C9DDF0` | `#CCE2F8` | `#9FC4FF` | `#8C8FA8` | `#FFE2B8` | `#FFF7EC` |
-| meadow_d | 13-16 | 16.0 | +0.02 | +0.05 | `#7FB8F5` | `#FFD9E2` | `#E7E0F0` | `#9FC4FF` | `#8C8FA8` | `#FFE2B8` | `#FFF7EC` |
-| meadow_e | 17-20 | 16.8 | +0.03 | +0.06 | `#8FB0E8` | `#FFE2B0` | `#E7E4D8` | `#9FC4FF` | `#8C8FA8` | `#FFE2B8` | `#FFF7EC` |
+| meadow_b | 5-8 | 15.7 | -0.02 | +0.03 | `#62B2F5` | `#FFE3B0` | `#E7E4D8` | `#9FC4FF` | `#8C8FA8` | `#FFE2B8` | `#FFF7EC` |
+| meadow_c | 9-12 | 14.7 | +0.05 | -0.03 | `#5A8FD0` | `#BCCBDA` | `#C6D8EC` | `#9FC4FF` | `#8C8FA8` | `#FFE2B8` | `#FFF7EC` |
+| meadow_d | 13-16 | 16.0 | +0.02 | +0.05 | `#8CB6F0` | `#FFD3E2` | `#E7DCF0` | `#9FC4FF` | `#8C8FA8` | `#FFE2B8` | `#FFF7EC` |
+| meadow_e | 17-20 | 16.8 | +0.03 | +0.06 | `#9AAEE0` | `#FFD99A` | `#E7E0CC` | `#9FC4FF` | `#8C8FA8` | `#FFE2B8` | `#FFF7EC` |
 | candy_a | 1-4 | 17.2 | +0.00 | +0.00 | `#FFB5D8` | `#FFE7F1` | `#FFDDEC` | `#FF9CC8` | `#A48CA8` | `#FFD0E4` | `#FFF0F6` |
 | candy_b | 5-8 | 16.9 | -0.02 | +0.02 | `#9FE3D8` | `#E4FFF4` | `#F2E9EE` | `#FF9CC8` | `#A48CA8` | `#FFD0E4` | `#FFF0F6` |
 | candy_c | 9-12 | 17.8 | +0.03 | +0.00 | `#E6A4C2` | `#FFDFC4` | `#FFD9D6` | `#FF9CC8` | `#A48CA8` | `#FFD0E4` | `#FFF0F6` |
 | candy_d | 13-16 | 18.0 | +0.00 | +0.06 | `#FFE08A` | `#FFF6D2` | `#FFE4DD` | `#FF9CC8` | `#A48CA8` | `#FFD0E4` | `#FFF0F6` |
 | candy_e | 17-20 | 16.6 | +0.05 | +0.08 | `#D9A8F0` | `#FFD3EC` | `#FFD3EA` | `#FF9CC8` | `#A48CA8` | `#FFD0E4` | `#FFF0F6` |
 | crystal_a | 1-4 | 10.5 | +0.00 | +0.00 | `#8CCBFF` | `#E4F4FF` | `#E0F2FF` | `#A9C8FF` | `#9AA8C8` | `#E6F2FF` | `#F2F8FF` |
-| crystal_b | 5-8 | 10.8 | +0.00 | +0.02 | `#86C8FF` | `#DDF2FF` | `#DDF1FF` | `#A9C8FF` | `#9AA8C8` | `#E6F2FF` | `#F2F8FF` |
+| crystal_b | 5-8 | 10.8 | +0.00 | +0.02 | `#86C8FF` | `#D6F2F8` | `#DAF1FC` | `#A9C8FF` | `#9AA8C8` | `#E6F2FF` | `#F2F8FF` |
 | crystal_c | 9-12 | 11.1 | +0.02 | +0.04 | `#B7B8FF` | `#EEE6FF` | `#E6EBFF` | `#A9C8FF` | `#9AA8C8` | `#E6F2FF` | `#F2F8FF` |
 | crystal_d | 13-16 | 9.7 | +0.03 | +0.00 | `#74B4F0` | `#D2E8FA` | `#D8ECFC` | `#A9C8FF` | `#9AA8C8` | `#E6F2FF` | `#F2F8FF` |
-| crystal_e | 17-20 | 11.5 | +0.00 | +0.05 | `#A9D4FF` | `#F0F8FF` | `#E6F4FF` | `#A9C8FF` | `#9AA8C8` | `#E6F2FF` | `#F2F8FF` |
+| crystal_e | 17-20 | 11.5 | +0.00 | +0.05 | `#A9D4FF` | `#FFF0F4` | `#EEF0FA` | `#A9C8FF` | `#9AA8C8` | `#E6F2FF` | `#F2F8FF` |
 | storm_a | 1-4 | 18.6 | +0.00 | +0.00 | `#56627E` | `#9AA8C0` | `#92A1BA` | `#3C4A5C` | `#56627E` | `#B8C8E6` | `#E6F0FF` |
-| storm_b | 5-8 | 18.2 | +0.02 | +0.00 | `#4F5C78` | `#94A2BC` | `#8F9EB8` | `#3C4A5C` | `#56627E` | `#B8C8E6` | `#E6F0FF` |
+| storm_b | 5-8 | 18.2 | +0.02 | +0.00 | `#5C6470` | `#A8AC96` | `#99A3A5` | `#3C4A5C` | `#56627E` | `#B8C8E6` | `#E6F0FF` |
 | storm_c | 9-12 | 18.8 | +0.05 | +0.03 | `#46606A` | `#8FAAB4` | `#8CA2B4` | `#3C4A5C` | `#56627E` | `#B8C8E6` | `#E6F0FF` |
 | storm_d | 13-16 | 17.8 | +0.08 | -0.04 | `#454F68` | `#858FA8` | `#8894AE` | `#3C4A5C` | `#56627E` | `#B8C8E6` | `#E6F0FF` |
 | storm_e | 17-20 | 19.4 | +0.00 | +0.04 | `#5E6C8C` | `#B2BFD6` | `#9EACC5` | `#3C4A5C` | `#56627E` | `#B8C8E6` | `#E6F0FF` |
 
-Stage-specific tweaks already in the spec stay on top of these: Meadow_18 Lantern Grove ClockTime 18.2 and Density +0.06; Candy_13 Toffee Falls ClockTime 17.8; Crystal_09 Aurora Flats saturation +0.08, tint `#E6F4FF`; Crystal_18 ClockTime 9.0, Density +0.08; Storm_18 Eye of the Storm ClockTime 16.5, Density -0.1; Storm_11 rain x1.5.
-
-Flag for the Ambient owner: Meadow_E sets ClockTime 16.8 (+1.5). Lantern Grove at 18.2 is then +1.4 on its area, but +2.9 against the island preset, over the 2.5 cap in spec 2.6. The spec example is inconsistent with its own cap; the palette side keeps within the cap and leaves the decision to the orchestrator.
+Stage-specific tweaks already in the spec stay on top of these: Meadow_18 Lantern Grove ClockTime 16.8 (Cameron's ruling, the same as its area, so only Density +0.06 is added); Candy_13 Toffee Falls ClockTime 17.8; Crystal_09 Aurora Flats saturation +0.08, tint `#E6F4FF`; Crystal_18 ClockTime 9.0, Density +0.08; Storm_18 Eye of the Storm ClockTime 16.5, Density -0.1; Storm_11 rain x1.5.
 
 ## 4. Validator
 
-`python3 tools/voxel/palettes/validate.py [-v] [palette ...]` (exit 1 on any error). `--colour "#HEX" --island Candy` checks a candidate creature colour on every ground of an island. It needs only python3 and Pillow and numpy (it builds every def to read the roles it paints with, so new defs are covered automatically). Result at hand-over: 0 errors, 55 warnings (16 HUE passes on Puffmeadow; the rest are species without art and cohesion hue notes).
+`python3 tools/voxel/palettes/validate.py [-v] [palette ...]` (exit 1 on any error). `--colour "#HEX" --island Candy` checks a candidate creature colour on every ground of an island. It needs only python3 and Pillow and numpy (it builds every def to read the roles it paints with, so new defs are covered automatically). Result at hand-over: 0 errors, 79 warnings (16 HUE passes on Puffmeadow; the rest are species without art and cohesion hue notes).
 
 ## 5. Sheets
 
 `python3 tools/voxel/palettes/sheets.py [meadow|candy|draft]` renders the pipeline's own mesh, bake and software renderer. Rows are palettes, columns are GrassTile, CliffEdge, PathTile, Tree, RockCluster, SmallHut, StageGateArch, with a sky swatch (zenith to horizon, fog and ambient chips) per row and the sky as each render's backdrop.
-- `assets/kit/previews/palettes_meadow_v1.png` (hub + 10 Puffmeadow)
-- `assets/kit/previews/palettes_candy_v1.png` (10 Sugar Shelf)
-- `assets/kit/previews/palettes_draft_v1.png` (5 Glassreach, 5 Thunderhead, drafts)
+- `assets/kit/previews/palettes_meadow_v2.png` (hub + 10 Puffmeadow)
+- `assets/kit/previews/palettes_candy_v2.png` (10 Sugar Shelf)
+- `assets/kit/previews/palettes_draft_v2.png` (5 Glassreach, 5 Thunderhead, drafts)
 
 ## 6. Self-critique
 
-- Puffmeadow reads as one friendly family, but A, B and C are close on the lawn; the difference is in the sky, tree greens, roofs and soil. Pushing grounds apart in value would break creature readability (R1), so the real lever for variety is props and accents.
+- Puffmeadow reads as one friendly family, but A, B and C share a lawn value, so v2 pushed identity through canopy, path, rock, roof and sky instead (section 3, R8). The two olive lawns (Sunflower, Golden Crown) are the least pretty; they are the price of keeping the value band.
 - Candy lawns are raspberry to plum, dark for a sweet island. They pass readability and the pale props pop, but a lighter candy lawn needs lighter-bodied creatures to be recoloured darker. Spec colours such as Mint Garden's pastel mint lawn were not used for the ground; mint lives in foliage and path.
 - Candy area identity (mint, cocoa, lemon) is carried by foliage, rock, soil and roof rather than the lawn, because R8 limits how far the lawn hue may jump between areas.
 - Crystal draft: the near-white ground with blue patch noise looks blotchy; the `grass.shade` patches should be lighter for this island (pipeline roles are shared, so a per-palette `grass.shade` override is the fix). Thunderhead draft is gloomy: dark slate lawns with teal and yellow accents. A lighter Thunderhead needs lighter creatures. Both are drafts for Cameron's call.

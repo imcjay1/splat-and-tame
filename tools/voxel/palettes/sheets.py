@@ -26,12 +26,12 @@ from voxkit.grid import VoxelGrid  # noqa: E402
 
 ASSETS = ["GrassTile", "CliffEdge", "PathTile", "Tree", "RockCluster", "SmallHut", "StageGateArch"]
 SHEETS = {
-    "meadow": ("palettes_meadow_v1.png", ["hub"] + [f"meadow_{k}{b}" for k in "abcde" for b in ("", "b")],
-               "Splat and Tame palettes v1: Puffmeadow (hub + areas A to E, main and b sub-variant)"),
-    "candy": ("palettes_candy_v1.png", [f"candy_{k}{b}" for k in "abcde" for b in ("", "b")],
-              "Splat and Tame palettes v1: Sugar Shelf (areas A to E, main and b sub-variant)"),
-    "draft": ("palettes_draft_v1.png", [f"{i}_{k}" for i in ("crystal", "storm") for k in "abcde"],
-              "Splat and Tame palettes v1 (DRAFT): Glassreach and Thunderhead base palettes"),
+    "meadow": ("palettes_meadow_v2.png", ["hub"] + [f"meadow_{k}{b}" for k in "abcde" for b in ("", "b")],
+               "Splat and Tame palettes v2: Puffmeadow (hub + areas A to E, main and b sub-variant)"),
+    "candy": ("palettes_candy_v2.png", [f"candy_{k}{b}" for k in "abcde" for b in ("", "b")],
+              "Splat and Tame palettes v2: Sugar Shelf (areas A to E, main and b sub-variant)"),
+    "draft": ("palettes_draft_v2.png", [f"{i}_{k}" for i in ("crystal", "storm") for k in "abcde"],
+              "Splat and Tame palettes v2 (DRAFT): Glassreach and Thunderhead base palettes"),
 }
 CELL = 270
 LABEL_W, SKY_W = 250, 150
