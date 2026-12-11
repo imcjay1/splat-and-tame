@@ -1,0 +1,141 @@
+{
+ "_note": "Body ramps copied from assets/art-direction/tools/creatures_*.py (the recolour configs). base is the dominant body colour. Mythic and Secret roll on any island and are bespoke, so they are not checked.",
+ "creatures": {
+  "PuffBun": {
+   "island": "Meadow",
+   "rarity": "Common",
+   "base": "#FFE2A8",
+   "shade": "#EFA574",
+   "light": "#FFF3D0",
+   "src": "Bunny"
+  },
+  "Sherbet": {
+   "island": "Candy",
+   "rarity": "Common",
+   "base": "#FFA860",
+   "shade": "#E8803F",
+   "light": "#FFD08A",
+   "src": "Chick"
+  },
+  "Mudlet": {
+   "island": "Meadow",
+   "rarity": "Uncommon",
+   "base": "#FFA3A8",
+   "shade": "#E67C88",
+   "light": "#FFD0CC",
+   "src": "Piglet"
+  },
+  "Emberbrush": {
+   "island": "Meadow",
+   "rarity": "Rare",
+   "base": "#E8512E",
+   "shade": "#A92E16",
+   "light": "#FFE8D0",
+   "src": "Fox"
+  },
+  "Glimmerhorn": {
+   "island": "Meadow",
+   "rarity": "Epic",
+   "base": "#FFC531",
+   "shade": "#E5901A",
+   "light": "#FFF0C4",
+   "src": "Stag"
+  },
+  "Gumdrop": {
+   "island": "Candy",
+   "rarity": "Uncommon",
+   "base": "#8FF0D0",
+   "shade": "#5ED3B0",
+   "light": "#B8FAE6",
+   "src": "Capuchin"
+  },
+  "Sugarflick": {
+   "island": "Candy",
+   "rarity": "Rare",
+   "base": "#FFEFA8",
+   "shade": "#E6C466",
+   "light": "#FFFBD2",
+   "src": "FennecFox"
+  },
+  "Taffycat": {
+   "island": "Candy",
+   "rarity": "Epic",
+   "base": "#FF8FC4",
+   "shade": "#D9609E",
+   "light": "#FFD0E6",
+   "src": "Caracal"
+  },
+  "Frostnip": {
+   "island": "Crystal",
+   "rarity": "Uncommon",
+   "base": "#7EC8FF",
+   "shade": "#4A8FE0",
+   "light": "#E0F4FF",
+   "src": "ArcticFox"
+  },
+  "Shardhorn": {
+   "island": "Crystal",
+   "rarity": "Rare",
+   "base": "#8CC8FF",
+   "shade": "#5A8CE0",
+   "light": "#DDEBFF",
+   "src": "Rhino"
+  },
+  "Glacier": {
+   "island": "Crystal",
+   "rarity": "Epic",
+   "base": "#2F66CC",
+   "shade": "#1C3F96",
+   "light": "#8DB8FF",
+   "src": "PolarBear"
+  },
+  "Tundrabell": {
+   "island": "Crystal",
+   "rarity": "Legendary",
+   "base": "#86BCFF",
+   "shade": "#5078E0",
+   "light": "#DCEBFF",
+   "src": "Mammoth"
+  },
+  "Voltstripe": {
+   "island": "Storm",
+   "rarity": "Uncommon",
+   "base": "#56708C",
+   "shade": "#33475E",
+   "light": "#9AB4CC",
+   "src": "Zebra"
+  },
+  "Nimbusneck": {
+   "island": "Storm",
+   "rarity": "Rare",
+   "base": "#6683A3",
+   "shade": "#425B78",
+   "light": "#A9C4DE",
+   "src": "Giraffe"
+  },
+  "Thunderpaw": {
+   "island": "Storm",
+   "rarity": "Epic",
+   "base": "#4E6480",
+   "shade": "#2F4058",
+   "light": "#8AA6C4",
+   "src": "ShadowPanther"
+  },
+  "Stormmane": {
+   "island": "Storm",
+   "rarity": "Legendary",
+   "base": "#7E9CBE",
+   "shade": "#566F94",
+   "light": "#BCD2EA",
+   "src": "Lion"
+  },
+  "AuroraRay": {
+   "island": "Storm",
+   "rarity": "Secret",
+   "base": "#B79CFF",
+   "shade": "#8A78F0",
+   "light": "#E6FBF4",
+   "src": "MantaRay"
+  }
+ }
+}
