@@ -72,6 +72,8 @@ Services.DataService = {
 	"addPetXp(player: Player, amount: number) -- Pets calls on each tame; Economy splits it across equipped pets and levels them (Logic/PetMath)",
 	"setPetBuffs(player: Player, buffs: { [PetTrait]: number }) -- Pets hands the summed buffs over; Economy applies Coins/Luck/Paint in income, getLuck and paint regen",
 	"getPetBuffs(player: Player) -> { [PetTrait]: number } -- Speed and Reach are read by World (walk speed) and Blaster server checks (range)",
+	"markAlphaTamed(player: Player, stageId: StageId) -- persists data.alphasTamed[stageId] = true (PlayerData v2 field, default {}); Creatures stops re-offering that Alpha",
+	"isAlphaTamed(player: Player, stageId: StageId) -> boolean",
 }
 
 -- ServerScriptService.Server.World.WorldService (owner: World systems)
