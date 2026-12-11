@@ -23,7 +23,8 @@ function TravelLogic.decide(r: Request): string
 	if r.isHome then
 		return "Ok"
 	end
-	if not (r.unlocked and r.visited) then
+	-- Any unlocked stage is a valid target (Continue jumps to the newest gate you opened); visited only attunes art
+	if not r.unlocked then
 		return "Locked"
 	end
 	return "Ok"

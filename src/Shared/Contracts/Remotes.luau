@@ -75,7 +75,7 @@ local Remotes: { [string]: RemoteSpec } = {
 		limit = { perSecond = 1, burst = 2 },
 		owner = "World",
 		returns = "{ stageId: StageId }",
-		notes = "Teleports to the stage Waypoint (or the player's plot Spawn for 'Home'). Codes: Locked (not visited, see stageVisited), Busy (Economy.stage.travelCooldownSeconds = 3 s cooldown, or a cinematic/tame in progress), Invalid.",
+		notes = "Teleports to the stage Waypoint (or the player's plot Spawn for 'Home'). Codes: Locked (stage not unlocked), Busy (Economy.stage.travelCooldownSeconds = 3 s cooldown, or a cinematic/tame in progress), Invalid.",
 	},
 	EquipPet = {
 		kind = "Function",

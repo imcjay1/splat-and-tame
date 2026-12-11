@@ -65,7 +65,7 @@ t.test("travel: Invalid, Busy, Locked, Ok in that order", function()
 	local base = { known = true, isHome = false, unlocked = true, visited = true, alive = true }
 	t.eq(TravelLogic.decide(base), "Ok")
 	t.eq(TravelLogic.decide({ known = false, isHome = false, unlocked = true, visited = true, alive = true }), "Invalid")
-	t.eq(TravelLogic.decide({ known = true, isHome = false, unlocked = true, visited = false, alive = true }), "Locked")
+	t.eq(TravelLogic.decide({ known = true, isHome = false, unlocked = true, visited = false, alive = true }), "Ok", "unlocked is enough; no prior visit needed")
 	t.eq(TravelLogic.decide({ known = true, isHome = false, unlocked = false, visited = true, alive = true }), "Locked")
 	t.eq(TravelLogic.decide({ known = true, isHome = false, unlocked = true, visited = true, alive = false }), "Busy")
 	t.eq(TravelLogic.decide({ known = true, isHome = true, unlocked = false, visited = false, alive = true }), "Ok", "Home always works")
