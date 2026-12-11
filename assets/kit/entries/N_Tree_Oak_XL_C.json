@@ -1,0 +1,91 @@
+{
+  "name": "N_Tree_Oak_XL_C",
+  "def": "tools/voxel/defs/nature/N_Tree_Oak_XL.py",
+  "variant": "C",
+  "category": "foliage",
+  "tags": [
+    "tree",
+    "landmark-small",
+    "solid-trunk"
+  ],
+  "island": "any",
+  "palettes": [
+    "meadow",
+    "candy"
+  ],
+  "voxelSize": 1.0,
+  "voxels": [
+    48,
+    60,
+    48
+  ],
+  "footprintStuds": [
+    48.0,
+    60.0,
+    48.0
+  ],
+  "meshSizeStuds": [
+    48.0,
+    60.0,
+    42.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -30.0,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 5098,
+  "budget": 8000,
+  "overBudget": false,
+  "voxelCount": 36109,
+  "atlas": {
+    "width": 1024,
+    "height": 512,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "N_Tree_Oak_XL_C",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 5098,
+      "size": [
+        48.0,
+        60.0,
+        42.0
+      ],
+      "centre": [
+        0.0,
+        30.0,
+        0.0
+      ],
+      "transparency": 0.0,
+      "colour": null
+    }
+  ],
+  "geometryHash": "a28808d1ef344d2c",
+  "textureHash": {
+    "meadow": "cc4c80b1ad8f7b85",
+    "candy": "0745810bd4d4d686"
+  },
+  "files": {
+    "glb": "assets/kit/meshes/N_Tree_Oak_XL_C.glb",
+    "texture:meadow": "assets/kit/textures/N_Tree_Oak_XL_C__meadow.png",
+    "preview:meadow": "assets/kit/previews/N_Tree_Oak_XL_C__meadow.png",
+    "texture:candy": "assets/kit/textures/N_Tree_Oak_XL_C__candy.png",
+    "preview:candy": "assets/kit/previews/N_Tree_Oak_XL_C__candy.png"
+  },
+  "timings": {
+    "build": 0.056,
+    "mesh": 0.017,
+    "bake": 0.267,
+    "render": 1.095
+  },
+  "roblox": {
+    "model": null,
+    "textures": {}
+  },
+  "spec": {}
+}

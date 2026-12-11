@@ -1,0 +1,91 @@
+{
+  "name": "N_Tree_Blossom_L_B",
+  "def": "tools/voxel/defs/nature/N_Tree_Blossom_L.py",
+  "variant": "B",
+  "category": "foliage",
+  "tags": [
+    "tree",
+    "decor",
+    "solid-trunk"
+  ],
+  "island": "any",
+  "palettes": [
+    "meadow",
+    "candy"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    40,
+    56,
+    40
+  ],
+  "footprintStuds": [
+    20.0,
+    28.0,
+    20.0
+  ],
+  "meshSizeStuds": [
+    20.0,
+    28.0,
+    20.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -14.0,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 1478,
+  "budget": 3000,
+  "overBudget": false,
+  "voxelCount": 30393,
+  "atlas": {
+    "width": 512,
+    "height": 512,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "N_Tree_Blossom_L_B",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 1478,
+      "size": [
+        20.0,
+        28.0,
+        20.0
+      ],
+      "centre": [
+        0.0,
+        14.0,
+        0.0
+      ],
+      "transparency": 0.0,
+      "colour": null
+    }
+  ],
+  "geometryHash": "996be28198848d62",
+  "textureHash": {
+    "meadow": "b08665482787519d",
+    "candy": "f0d02df42554ecf2"
+  },
+  "files": {
+    "glb": "assets/kit/meshes/N_Tree_Blossom_L_B.glb",
+    "texture:meadow": "assets/kit/textures/N_Tree_Blossom_L_B__meadow.png",
+    "preview:meadow": "assets/kit/previews/N_Tree_Blossom_L_B__meadow.png",
+    "texture:candy": "assets/kit/textures/N_Tree_Blossom_L_B__candy.png",
+    "preview:candy": "assets/kit/previews/N_Tree_Blossom_L_B__candy.png"
+  },
+  "timings": {
+    "build": 0.058,
+    "mesh": 0.012,
+    "bake": 0.132,
+    "render": 0.493
+  },
+  "roblox": {
+    "model": null,
+    "textures": {}
+  },
+  "spec": {}
+}
