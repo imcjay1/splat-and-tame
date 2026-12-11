@@ -1,0 +1,192 @@
+{
+  "name": "N_Root_Arch_B",
+  "kitId": "N_Root_Arch_B",
+  "def": "tools/voxel/defs/nature/N_Root_Arch.py",
+  "variant": "B",
+  "group": "nature",
+  "category": "foliage",
+  "example": false,
+  "tier": "T",
+  "texture": "shared",
+  "textureReason": "default",
+  "sharedTris": 5870,
+  "tags": [
+    "decor",
+    "solid"
+  ],
+  "solid": true,
+  "island": "any",
+  "palettes": [
+    "meadow_a",
+    "meadow_e",
+    "meadow",
+    "meadow_d",
+    "candy"
+  ],
+  "voxelSize": 1.0,
+  "voxels": [
+    48,
+    28,
+    24
+  ],
+  "span": 48,
+  "footprintStuds": [
+    48.0,
+    28.0,
+    24.0
+  ],
+  "meshSizeStuds": [
+    48.0,
+    28.0,
+    21.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -14.0,
+    -0.5
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 5870,
+  "budget": 6000,
+  "overBudget": false,
+  "voxelCount": 8176,
+  "roles": [
+    "bark",
+    "bark.light",
+    "bark.shade"
+  ],
+  "atlas": {
+    "width": 1024,
+    "height": 1024,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "N_Root_Arch_B",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 5870,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        48.0,
+        28.0,
+        21.0
+      ],
+      "centre": [
+        0.0,
+        14.0,
+        0.5
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [
+    {
+      "c": [
+        -20.0,
+        4.0,
+        -4.0
+      ],
+      "s": [
+        8.0,
+        8.0,
+        16.0
+      ]
+    },
+    {
+      "c": [
+        -12.0,
+        4.0,
+        4.0
+      ],
+      "s": [
+        8.0,
+        8.0,
+        16.0
+      ]
+    },
+    {
+      "c": [
+        12.0,
+        8.0,
+        -4.0
+      ],
+      "s": [
+        8.0,
+        16.0,
+        16.0
+      ]
+    },
+    {
+      "c": [
+        20.0,
+        4.0,
+        4.0
+      ],
+      "s": [
+        8.0,
+        8.0,
+        16.0
+      ]
+    },
+    {
+      "c": [
+        -8.0,
+        12.0,
+        0.0
+      ],
+      "s": [
+        32.0,
+        8.0,
+        8.0
+      ]
+    },
+    {
+      "c": [
+        12.0,
+        12.0,
+        8.0
+      ],
+      "s": [
+        8.0,
+        8.0,
+        8.0
+      ]
+    },
+    {
+      "c": [
+        -4.0,
+        20.0,
+        0.0
+      ],
+      "s": [
+        24.0,
+        8.0,
+        8.0
+      ]
+    }
+  ],
+  "collisionMode": "kit",
+  "collisionLimit": 24,
+  "geometryHash": "135c0c8c0111c6c6",
+  "glbHash": "d50d46a0706bd39a",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/N_Root_Arch_B.glb",
+    "preview:meadow_a": "assets/kit/previews/N_Root_Arch_B__meadow_a.png",
+    "preview:meadow_e": "assets/kit/previews/N_Root_Arch_B__meadow_e.png",
+    "preview:meadow": "assets/kit/previews/N_Root_Arch_B__meadow.png",
+    "preview:meadow_d": "assets/kit/previews/N_Root_Arch_B__meadow_d.png",
+    "preview:candy": "assets/kit/previews/N_Root_Arch_B__candy.png"
+  },
+  "timings": {
+    "build": 0.198,
+    "mesh": 0.07,
+    "bake": 1.225,
+    "render": 11.656
+  }
+}

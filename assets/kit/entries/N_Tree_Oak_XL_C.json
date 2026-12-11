@@ -291,20 +291,23 @@
     }
   ],
   "collisionMode": "kit",
-  "collisionLimit": 12,
+  "collisionLimit": 24,
   "geometryHash": "eab47598b023daa3",
   "glbHash": "b6aebb99de460664",
   "textureHash": {},
   "spec": {},
   "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/N_Tree_Oak_XL_C.glb"
+    "glb": "assets/kit/meshes/N_Tree_Oak_XL_C.glb",
+    "preview:meadow": "assets/kit/previews/N_Tree_Oak_XL_C__meadow.png",
+    "preview:meadow_d": "assets/kit/previews/N_Tree_Oak_XL_C__meadow_d.png",
+    "preview:candy": "assets/kit/previews/N_Tree_Oak_XL_C__candy.png"
   },
   "timings": {
-    "build": 0.211,
-    "mesh": 0.039,
+    "build": 0.298,
+    "mesh": 0.158,
     "bake": 0.0,
-    "render": 0.0
+    "render": 6.891
   },
   "roblox": {
     "model": null,

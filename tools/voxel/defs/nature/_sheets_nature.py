@@ -32,6 +32,8 @@ FAMILIES = [  # (def, label)
     ("N_Bramble_Berry", "Bramble Berry"), ("N_Hedge_Corner", "Hedge Corner"), ("N_Hedge_End", "Hedge End"),
     ("N_Rock_Arch", "Rock Arch"), ("N_Pebbles", "Pebbles"), ("N_Cattail_Cluster", "Cattail Cluster"),
     ("N_LilyPad_Cluster", "Lily Pad Cluster"),
+    ("N_Sunflower_Giant", "Sunflower Giant (T)"), ("N_Root_Arch", "Root Arch (T)"), ("N_Root_Wall", "Root Wall (T)"),
+    ("N_Root_Tunnel", "Root Tunnel (T)"),
 ]
 
 
@@ -86,7 +88,7 @@ def sheet(pal, out, only=None, cols=3):
     out_im = Image.new("RGB", (cw * cols, ch * rows + head), (24, 22, 48))
     dr = ImageDraw.Draw(out_im)
     tf = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 24)
-    dr.text((14, 14), f"Splat and Tame nature kit v2 ({pal}): A / B / C variants left to right, grey block = 2 x 5 stud player", fill=(255, 255, 255), font=tf)
+    dr.text((14, 14), f"Splat and Tame nature kit v3 ({pal}): A / B / C variants left to right, grey block = 2 x 5 stud player", fill=(255, 255, 255), font=tf)
     for i, c in enumerate(cells):
         out_im.paste(c, ((i % cols) * cw, head + (i // cols) * ch))
     out_im.save(out, optimize=True)
@@ -195,3 +197,11 @@ def make(names=None):
         sheet(pal, os.path.join(OUT, f"contact_nature_v2{suffix}.png"), only=names or None)
         grove(pal, os.path.join(OUT, f"grove_nature_v2{suffix}.png"))
         grove2(pal, os.path.join(OUT, f"grove2_nature_v2{suffix}.png"))
+
+
+V3 = ["N_Sunflower_Giant", "N_Root_Arch", "N_Root_Wall", "N_Root_Tunnel", "N_Tree_Pine_M", "N_Tree_Pine_L", "N_Tree_Oak_XL"]
+
+
+def make_v3():
+    for pal in ("meadow_a", "meadow_e", "meadow_d"):
+        sheet(pal, os.path.join(OUT, f"contact_nature_v3_{pal}.png"), only=V3, cols=2)

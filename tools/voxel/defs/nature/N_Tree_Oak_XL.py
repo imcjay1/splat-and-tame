@@ -6,7 +6,7 @@ from _trees import *  # noqa
 
 META = {
     "name": "N_Tree_Oak_XL", "category": "foliage", "tags": ["tree", "landmark-small", "solid-trunk"], "island": "any",
-    "islands": ["meadow", "meadow_d", "candy"], "size": (48, 60, 48), "budget": 8000, "tier": "T", "voxel": 1.0,
+    "islands": ["meadow", "meadow_d", "candy"], "size": (48, 60, 48), "budget": 8000, "tier": "T", "voxel": 1.0, "max_col_boxes": 24,
     "variants": {"A": {}, "B": {}, "C": {}},
 }
 

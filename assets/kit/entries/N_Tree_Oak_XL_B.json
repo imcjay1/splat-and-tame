@@ -20,7 +20,8 @@
   "palettes": [
     "meadow",
     "meadow_d",
-    "candy"
+    "candy",
+    "meadow_e"
   ],
   "voxelSize": 1.0,
   "voxels": [
@@ -206,20 +207,23 @@
     }
   ],
   "collisionMode": "kit",
-  "collisionLimit": 12,
+  "collisionLimit": 24,
   "geometryHash": "9fb0342e04663654",
   "glbHash": "8757041320a777cc",
   "textureHash": {},
   "spec": {},
   "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/N_Tree_Oak_XL_B.glb"
+    "glb": "assets/kit/meshes/N_Tree_Oak_XL_B.glb",
+    "preview:meadow": "assets/kit/previews/N_Tree_Oak_XL_B__meadow.png",
+    "preview:meadow_d": "assets/kit/previews/N_Tree_Oak_XL_B__meadow_d.png",
+    "preview:candy": "assets/kit/previews/N_Tree_Oak_XL_B__candy.png"
   },
   "timings": {
-    "build": 0.18,
-    "mesh": 0.038,
+    "build": 0.309,
+    "mesh": 0.173,
     "bake": 0.0,
-    "render": 0.0
+    "render": 5.906
   },
   "roblox": {
     "model": null,

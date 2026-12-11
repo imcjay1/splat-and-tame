@@ -1,0 +1,246 @@
+{
+  "name": "N_Sunflower_Giant_B",
+  "kitId": "N_Sunflower_Giant_B",
+  "def": "tools/voxel/defs/nature/N_Sunflower_Giant.py",
+  "variant": "B",
+  "group": "nature",
+  "category": "foliage",
+  "example": false,
+  "tier": "T",
+  "texture": "shared",
+  "textureReason": "default",
+  "sharedTris": 2454,
+  "tags": [
+    "plant",
+    "landmark-small",
+    "solid"
+  ],
+  "solid": true,
+  "island": "any",
+  "palettes": [
+    "meadow_a",
+    "meadow_e",
+    "meadow",
+    "meadow_d",
+    "candy"
+  ],
+  "voxelSize": 1.0,
+  "voxels": [
+    24,
+    30,
+    24
+  ],
+  "span": 30,
+  "footprintStuds": [
+    24.0,
+    30.0,
+    24.0
+  ],
+  "meshSizeStuds": [
+    23.0,
+    26.0,
+    19.0
+  ],
+  "pivotOffset": [
+    -0.5,
+    -13.0,
+    1.5
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 2454,
+  "budget": 5000,
+  "overBudget": false,
+  "voxelCount": 1488,
+  "roles": [
+    "bark",
+    "bark.dark",
+    "bark.shade",
+    "leaf",
+    "leaf.light",
+    "leaf.shade",
+    "leaf_alt",
+    "leaf_alt.light"
+  ],
+  "atlas": {
+    "width": 1024,
+    "height": 1024,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "N_Sunflower_Giant_B",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 2454,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        23.0,
+        26.0,
+        19.0
+      ],
+      "centre": [
+        0.5,
+        13.0,
+        -1.5
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [
+    {
+      "c": [
+        0.0,
+        2.0,
+        -2.0
+      ],
+      "s": [
+        8.0,
+        4.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        -2.0,
+        10.0,
+        2.0
+      ],
+      "s": [
+        4.0,
+        20.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        -6.0,
+        6.0,
+        2.0
+      ],
+      "s": [
+        4.0,
+        4.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        -2.0,
+        10.0,
+        -2.0
+      ],
+      "s": [
+        4.0,
+        12.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        6.0,
+        12.0,
+        -2.0
+      ],
+      "s": [
+        12.0,
+        8.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        6.0,
+        16.0,
+        -6.0
+      ],
+      "s": [
+        12.0,
+        8.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        8.0,
+        18.0,
+        -2.0
+      ],
+      "s": [
+        8.0,
+        4.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        2.0,
+        22.0,
+        2.0
+      ],
+      "s": [
+        4.0,
+        4.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        6.0,
+        22.0,
+        -10.0
+      ],
+      "s": [
+        4.0,
+        4.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        6.0,
+        22.0,
+        -2.0
+      ],
+      "s": [
+        4.0,
+        4.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        10.0,
+        22.0,
+        -6.0
+      ],
+      "s": [
+        4.0,
+        4.0,
+        4.0
+      ]
+    }
+  ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
+  "geometryHash": "ac6b05808a860544",
+  "glbHash": "7945e2350d4f68ec",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/N_Sunflower_Giant_B.glb",
+    "preview:meadow_a": "assets/kit/previews/N_Sunflower_Giant_B__meadow_a.png",
+    "preview:meadow_e": "assets/kit/previews/N_Sunflower_Giant_B__meadow_e.png",
+    "preview:meadow": "assets/kit/previews/N_Sunflower_Giant_B__meadow.png",
+    "preview:meadow_d": "assets/kit/previews/N_Sunflower_Giant_B__meadow_d.png",
+    "preview:candy": "assets/kit/previews/N_Sunflower_Giant_B__candy.png"
+  },
+  "timings": {
+    "build": 0.017,
+    "mesh": 0.018,
+    "bake": 0.02,
+    "render": 5.441
+  }
+}
