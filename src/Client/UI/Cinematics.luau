@@ -201,6 +201,28 @@ local function ensureGui()
 
 	ui.skip = Ui.button({ Name = "Skip", text = Copy.buttons.skip, width = 150, height = 56, variant = "neutral", size = 22, AnchorPoint = Vector2.zero, ZIndex = 7 }, root)
 	ui.skip.Visible = false
+	do -- Skip lives in its own gui above SplatFx (40): under the vignette it rendered as a blank dark box
+		local sg = Ui.make("ScreenGui", {
+			Name = "SplatCinematicSkip", ResetOnSpawn = false, IgnoreGuiInset = true, DisplayOrder = 45,
+			ZIndexBehavior = Enum.ZIndexBehavior.Sibling, Enabled = false,
+		}, localPlayer:WaitForChild("PlayerGui"))
+		local skipRoot = Ui.make("Frame", { Name = "Root", BackgroundTransparency = 1, Size = UDim2.fromScale(1, 1) }, sg)
+		local skipScale = Ui.make("UIScale", { Scale = ui.scale.Scale }, skipRoot)
+		ui.scale:GetPropertyChangedSignal("Scale"):Connect(function()
+			skipScale.Scale = ui.scale.Scale
+		end)
+		local holder = ui.skip.Parent
+		if holder and holder ~= root then
+			holder.Parent = skipRoot
+		else
+			ui.skip.Parent = skipRoot
+		end
+		local g2: any = gui
+		sg.Enabled = g2.Enabled
+		g2:GetPropertyChangedSignal("Enabled"):Connect(function()
+			sg.Enabled = g2.Enabled
+		end)
+	end
 end
 
 ------------------------------------------------------------------------ creature lookup
@@ -1177,5 +1199,6 @@ end
 
 Celebrations.init()
 Celebrations.setCardProbe(Cinematics.cardSpan)
+Celebrations.setBusyProbe(Cinematics.isPlaying)
 
 return Cinematics

@@ -33,8 +33,8 @@ t.test("looking straight down keeps the previous heading", function()
 end)
 
 t.test("rain streak uses a positive Squash and a visible size", function()
-	t.ok(AmbientModel.RAIN.squash > 0, "negative Squash makes particles wider and shorter")
-	t.ok(AmbientModel.RAIN.size >= 0.15 and AmbientModel.RAIN.size <= 0.3)
+	t.ok(AmbientModel.RAIN.squash < 0, "Studio retest 3: positive Squash drew horizontal hairlines; negative stretches the drop vertically")
+	t.ok(AmbientModel.RAIN.size >= 0.25 and AmbientModel.RAIN.size <= 0.35)
 	t.ok(AmbientModel.RAIN.transparency <= 0.5)
 end)
 

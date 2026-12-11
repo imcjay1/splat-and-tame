@@ -96,7 +96,31 @@ end
 -- Full-width ribbon 28 percent from the top: drops in 0.4 s back, rays behind the name, 50 confetti in the island palette,
 -- edge glow, holds 2.6 s, slides up 0.25 s.
 local lastIsland, lastIslandAt = "", -10
+-- Set by Cinematics (it requires this module, so no require back): true while a tame reveal is on screen.
+local busyProbe: (() -> boolean)? = nil
+function Celebrations.setBusyProbe(fn: () -> boolean)
+	busyProbe = fn
+end
+
+local showUnlock: (string, { number }) -> ()
 function Celebrations.islandUnlocked(name: string, palette: { number })
+	local probe = busyProbe
+	if probe and probe() then
+		-- a reveal owns the screen: hold the ribbon until it ends (up to 20 s), then play it
+		task.spawn(function()
+			local t0 = os.clock()
+			while probe() and os.clock() - t0 < 20 do
+				task.wait(0.25)
+			end
+			task.wait(0.4)
+			showUnlock(name, palette)
+		end)
+		return
+	end
+	showUnlock(name, palette)
+end
+
+showUnlock = function(name: string, palette: { number })
 	if name == lastIsland and os.clock() - lastIslandAt < 4 then
 		return -- the gate and the server Notify both report the same unlock
 	end

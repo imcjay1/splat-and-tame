@@ -137,7 +137,7 @@ end
 -- Storm rain streak. Roblox ParticleEmitter.Squash: a NEGATIVE value makes a particle wider and shorter, a POSITIVE one
 -- narrower and taller. Rain needs thin tall streaks, so Squash is positive (the first build used -3 and drew
 -- 0.08 stud flat blips that nobody could see, QA 11 Dec retest 2 issue 4).
-AmbientModel.RAIN = { size = 0.2, squash = 3, transparency = 0.4 }
+AmbientModel.RAIN = { size = 0.3, squash = -3, transparency = 0.25 } -- Studio: +3 drew horizontal hairlines, so negative Squash is the vertical stretch here
 
 ---------------------------------------------------------------- crossfade
 -- Moves each island weight towards 1 for the active island and 0 for the rest, taking `fade` seconds for a

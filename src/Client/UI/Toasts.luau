@@ -57,6 +57,21 @@ local function setRowShown(v: View, shown: boolean, dur: number)
 		Motion.cancelAll(sh)
 		Motion.tween(sh, dur, if shown then "standard" else "exit", { BackgroundTransparency = if shown then 0 else 1 })
 	end
+	-- a CanvasGroup's own UIStroke ignores GroupTransparency: without this an empty outline stays over the reveal
+	local holder = v.face.Parent
+	for _, inst in { v.face, holder } do
+		if inst then
+			for _, st in inst:GetChildren() do
+				if st:IsA("UIStroke") then
+					if st:GetAttribute("BaseTransparency") == nil then
+						st:SetAttribute("BaseTransparency", st.Transparency)
+					end
+					local base: number = st:GetAttribute("BaseTransparency")
+					Motion.tween(st, dur, if shown then "standard" else "exit", { Transparency = if shown then base else 1 })
+				end
+			end
+		end
+	end
 end
 
 -- Creature id for a toast that is about one creature (a tame); the icon is drawn on the left of the row.
