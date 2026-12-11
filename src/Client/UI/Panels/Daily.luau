@@ -65,7 +65,17 @@ local function buildTile(canvas: Instance, api: any, d: any, t: any): TileRef
 		ck.Position = UDim2.new(0.5, 0, 0.45, 0)
 		ck.ZIndex = 8
 	end
-	local amt = Kit.fit(face, amountText(d, api), Kit.type("heading"), textColour, Enum.TextXAlignment.Center, UDim2.new(1, -2 * pad, 0, 24), UDim2.new(0, pad, 1, -30))
+	-- reward text: sized here (PanelModels.dailyAmountFit), never cut with dots; two lines when one cannot fit
+	local boxW = t.w - 2 * pad
+	local fit = PanelModels.dailyAmountFit(amountText(d, api), boxW, Kit.type("heading"), math.max(11, Theme.readableFloor(Ui.scale())))
+	local lineH = fit.size + 4
+	local amt = Ui.text({
+		text = table.concat(fit.lines, "\n"), size = fit.size, colour = textColour, wrapped = false,
+		Size = UDim2.new(1, -2 * pad, 0, lineH * #fit.lines), Position = UDim2.new(0, pad, 1, -(lineH * #fit.lines) - 6),
+		outline = textColour ~= C.ink, strokeThickness = Theme.textStroke(fit.size),
+	}, face)
+	amt.TextSize = fit.size -- Ui.text raises small sizes to the readable floor; the fit already allowed for it
+	amt.TextTruncate = Enum.TextTruncate.None
 	amt.ZIndex = 6
 	amt.TextTransparency = fade
 	if big then

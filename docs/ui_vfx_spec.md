@@ -313,7 +313,7 @@ Layout stays in `Layout.hud` (pure, tested). The changes are size constants plus
 | Chips (pen, flock) | 176 x 46 | 168 x 44 | 188 x 48 | 196 x 48 |
 | Side button | max(minTouch, 60) | max(minTouch, 56) | 68 | 68 |
 | Side gap | 10 | 8 | 10 | 10 |
-| Paint meter | 260 x 56 | 240 x 52 | 300 x 60 | 300 x 60 |
+| Paint meter (removed, see 3.6; rects kept for the hidden instance) | 260 x 56 | 240 x 52 | 300 x 60 | 300 x 60 |
 
 `coins.h` grows by the sub-pill overhang (+18) for overlap purposes, so toasts stay clear.
 
@@ -361,14 +361,15 @@ Layout stays in `Layout.hud` (pure, tested). The changes are size constants plus
   - Active: `flock` gradient, `inkText`, shine every 2 s, plus a draining bar (6 px, white at 0.3 transparency) showing the time left.
 - On the switch to Active: `Motion.pop` plus 20 gold confetti from the chip.
 
-### 3.6 Paint meter (the one bar for "how close is this tame")
+### 3.6 Paint indicator (the world billboard; the HUD paint meter is removed)
 
-- Builder D removes the billboard meter in `BlasterController` (`ensureMeter`/`refreshMeter`). The HUD meter is the only bar. The creature itself shows its fill in the world (section 6.1).
-- Layout: a name row (creature name `heading` white), a rarity chip to its left (pill, rarity gradient, tier word `label` in `Theme.rarityText`), and below them a bar.
-- Bar: 18 px, radius pill, track `sunk`, ink `thick` stroke. It is split into `hitsToTame` segments by 2 px ink dividers (Common 1, Uncommon 2, Rare 3, Epic 4, Legendary 6, Mythic/Secret 8). The fill is the rarity gradient.
-- Each confirmed hit: the newly filled segment flashes white (0.08 s, then 0.12 s back) and the whole meter punches (0.06).
-- At 100 percent: the bar flashes white and the meter stays until the cinematic takes over.
-- Appear: `Motion.slideIn("bottom", 12)` plus a fade, 0.18 s. Hide: a fade of 0.2 s after 0.6 s without an aim target (the existing `HudModel.stepMeter` timing).
+Changed 11 Dec 2026, after the play-test: the HUD paint meter is removed (`Hud.PAINT_METER = false` keeps the old `PaintMeter` instance hidden and nothing draws to it). The billboard above the creature's head is the one paint indicator. Do not restore the HUD bar or add a second meter.
+
+- The billboard is built by `BlasterController` (`ensureMeter`/`refreshMeter`). It follows the creature and shows its fill as the creature is hit. It hides once the creature is tamed, revealed or fleeing, so no bar lingers.
+- The creature also shows its fill in the world (section 6.1: highlight, outline, drips).
+- Look to keep: a name row (creature name `heading` white), a rarity chip to its left (pill, rarity gradient, tier word `label` in `Theme.rarityText`), and below them a bar of 18 px, radius pill, track `sunk`, ink `thick` stroke, split into `hitsToTame` segments by 2 px ink dividers (Common 1, Uncommon 2, Rare 3, Epic 4, Legendary 6, Mythic/Secret 8), filled with the rarity gradient.
+- Each confirmed hit: the newly filled segment flashes white (0.08 s, then 0.12 s back) and the bar punches (0.06). At 100 percent the bar flashes white and stays until the cinematic takes over.
+- Appear and hide follow the existing `HudModel.stepMeter` timing (hide after 0.6 s without an aim target).
 
 ### 3.7 HUD during cinematics, panels and banners
 
@@ -624,7 +625,7 @@ All world FX are client-side and cosmetic, pooled, and respect `lowEffects` and 
   - Each confirmed hit: FillTransparency dips by 0.25 for 0.08 s (a white hit flash: FillColor lerps 50 percent to white for that frame window).
   - From paint 0.6: a drip emitter on the creature's primary part (`vfx_paint_droplet`, Rate 4 x paint, Acceleration (0, -35, 0), life 0.6, size 0.3 to 0.1).
   - Hit wobble: if the model has a root Motor6D (the `CreatureFx` joint lookup), offset its C0 by 0.2 studs along the shot direction and spring back (`wobble`). Never move the server-owned pivot.
-  - Remove the billboard paint meter (`ensureMeter`, `refreshMeter`); the HUD meter replaces it (3.6).
+  - Keep the billboard paint meter (`ensureMeter`, `refreshMeter`) as the paint indicator; the HUD meter is removed (3.6, changed 11 Dec).
 - Tame bubble (server `TameBubble` part):
   - Client look: set the local Material to Glass, Transparency 0.5, Color = paint colour lerped 40 percent to white. Add a Highlight (outline only, white, 0.3) and a `vfx_bubble_swirl` particle (Rate 3, LockedToPart, size 1.2 x bubble, RotSpeed 90, transparency 0.6 to 1).
   - Rim sparkle: `sparkle_4pt`, Rate 20 (lowEffects 8).
@@ -870,7 +871,7 @@ HUD
 - [ ] Side buttons show icon plus label, gradients, shadows and gloss. Press sinks the face 3 px and squashes to 0.92, then overshoots to 1.04. Mouse hover lifts (PC only).
 - [ ] Rebirth button is grey until affordable, then gold, breathing and shining. Daily breathes and shows a badge when claimable.
 - [ ] Flock chip: idle, warning (alternating red/gold plus a shake each second) and active (gold, shine, draining bar).
-- [ ] Paint meter: rarity chip, segmented bar (Legendary shows 6 segments), each hit flashes one segment. No second billboard meter above creatures.
+- [ ] Paint indicator: the billboard above the creature has the rarity chip and a segmented bar (Legendary shows 6 segments), each hit flashes one segment. No HUD paint meter (3.6).
 - [ ] No HUD rect overlaps any other at the five device sizes and iPhone SE landscape (Lune probe of `Layout.hud`).
 
 Panels

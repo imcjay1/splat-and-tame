@@ -120,6 +120,7 @@ for _, id in { "index", "daily", "shop", "rebirth", "settings" } do
 		Panels.open(id)
 	end)
 end
+Panels.setHudHitTest(Hud.sideRects) -- a side-button tap while a panel is open switches to that panel
 Guide.init()
 DevChecks.run()
 

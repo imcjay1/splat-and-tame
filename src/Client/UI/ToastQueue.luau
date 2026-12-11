@@ -32,6 +32,24 @@ function ToastQueue.hold(held: { Held }, h: Held, cap: number)
 	end
 end
 
+-- Pause owners. A big reveal and the rebirth sequence can both pause the toasts; the toasts stay paused until every
+-- owner has let go, so one finishing early never frees them under the other.
+export type Pause = { owners: { [string]: boolean } }
+function ToastQueue.newPause(): Pause
+	return { owners = {} }
+end
+
+function ToastQueue.isPaused(p: Pause): boolean
+	return next(p.owners) ~= nil
+end
+
+-- Returns true when this call flipped the overall paused state.
+function ToastQueue.setPause(p: Pause, owner: string, on: boolean): boolean
+	local before = ToastQueue.isPaused(p)
+	p.owners[owner] = if on then true else nil
+	return before ~= ToastQueue.isPaused(p)
+end
+
 export type Item = { id: number, key: string, text: string, tone: string, count: number, born: number, expires: number, seconds: number }
 export type Queue = { items: { Item }, nextId: number, maxVisible: number, defaultSeconds: number }
 
@@ -67,6 +85,13 @@ function ToastQueue.update(q: Queue, now: number): { Item }
 		end
 	end
 	return gone
+end
+
+-- Rows kept on screen through a pause keep the time they had left: push every expiry on by the pause length.
+function ToastQueue.shift(q: Queue, dt: number)
+	for _, it in q.items do
+		it.expires += dt
+	end
 end
 
 function ToastQueue.setMax(q: Queue, maxVisible: number)

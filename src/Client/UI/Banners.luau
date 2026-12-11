@@ -59,15 +59,10 @@ local function lowEffects(): boolean
 	return s ~= nil and s.settings ~= nil and s.settings.lowEffects == true
 end
 
--- Paint the banner for a style: rarity banners use the deep tier tint with a bright tier rim (white text reads on it),
+-- Paint the banner for a style. Gradients go on the FillBg frame under the text (Ui.setCanvasGradient), never on the
+-- CanvasGroup, which would tint the label too. Rarity banners use a rich tier face with a bright tier rim (white text reads on it),
 -- Secret adds the aurora rim, the flock uses the gold flock gradient with ink text, everything else its accent colour.
 local function skin(b: Pending)
-	for _, c in face:GetChildren() do
-		if c:IsA("UIGradient") then
-			Motion.cancelAll(c)
-			c:Destroy()
-		end
-	end
 	local oldStroke = faceStroke:FindFirstChild("RimGradient")
 	if oldStroke then
 		Motion.cancelAll(oldStroke)
@@ -77,13 +72,13 @@ local function skin(b: Pending)
 	local textColour = Theme.colours.white -- never a tier `base`: Secret's is near black
 	local strokeText = TierStyle.bannerStroke(b.style) > 0
 	if b.style == "flock" then
-		Ui.gradient(face, Theme.grad.flock.top, Theme.grad.flock.bottom, 90)
+		Ui.setCanvasGradient(face, Theme.grad.flock.top, Theme.grad.flock.bottom, 90)
 		textColour, strokeText = Theme.colours.inkText, false
 		faceStroke.Color = Ui.rgb(Theme.grad.flock.shadow)
 		shadow.BackgroundColor3 = Ui.rgb(Theme.grad.flock.shadow)
 	elseif (b.style == "rarity" or b.style == "secret") and b.rarity and (Theme.rarity :: any)[b.rarity] then
-		local g = Theme.gradFor("rarityDeep:" .. b.rarity) :: any
-		Ui.gradient(face, g.top, g.bottom, 90)
+		local faceTop, faceBottom = TierStyle.bannerFace((Theme.rarity :: any)[b.rarity])
+		Ui.setCanvasGradient(face, faceTop, faceBottom, 90)
 		faceStroke.Color = Color3.new(1, 1, 1)
 		local rim = Ui.gradientFor(faceStroke, "rarity:" .. b.rarity) -- Mythic spins, Secret sweeps the aurora
 		rim.Name = "RimGradient"
@@ -91,7 +86,7 @@ local function skin(b: Pending)
 	else
 		local flat = b.colour
 		local top, bottom = TierStyle.infoFace(flat)
-		Ui.gradient(face, top, bottom, 90)
+		Ui.setCanvasGradient(face, top, bottom, 90)
 		faceStroke.Color = Ui.rgb(Theme.darken(flat, 0.4))
 		shadow.BackgroundColor3 = Ui.rgb(Theme.colours.shadow)
 	end

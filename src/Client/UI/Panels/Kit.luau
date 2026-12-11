@@ -95,7 +95,7 @@ end
 
 export type ActionOpts = {
 	variant: string?, width: number?, height: number?, size: number?, icon: string?, order: number?,
-	Position: UDim2?, AnchorPoint: Vector2?, ZIndex: number?, shine: boolean?, breathe: boolean?, quiet: boolean?,
+	Position: UDim2?, AnchorPoint: Vector2?, ZIndex: number?, shine: boolean?, breathe: boolean?, quiet: boolean?, glowScale: number?,
 }
 
 -- Action button sized for thumbs. A disabled tap shakes the button and plays `denied`.
@@ -120,7 +120,7 @@ function Kit.action(parent: Instance, api: any, text: string, enabled: boolean, 
 		end,
 	}, parent)
 	if enabled and o.breathe then
-		Motion.breathe(btn.Parent or btn, { glow = (Kit.grad(variant)).bottom })
+		Motion.breathe(btn.Parent or btn, { glow = (Kit.grad(variant)).bottom, glowScale = o.glowScale })
 	end
 	if enabled and o.shine then
 		Motion.shine(btn, { period = 3.3 })

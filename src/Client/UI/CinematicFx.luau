@@ -224,7 +224,9 @@ function CinematicFx.layers(plan: any, preset: any, tIn: number, reduced: boolea
 		if t >= slamAt then
 			local scale, shake = CinematicFx.slam(t - slamAt, 2.4, 0.18, preset.slamShake or 6, reduced)
 			local alpha = if reduced then seg(t - slamAt, 0, 0.2) else 1
-			alpha *= 1 - seg(t, plan.cardStart, plan.cardStart + 0.25)
+			-- the word is gone by the time the card's own tier plate arrives, so the tier is never shown twice
+			-- (QA 11 Dec issue 5); the card fades in from cardStart
+			alpha *= 1 - seg(t, plan.cardStart - 0.3, plan.cardStart)
 			L.title = { alpha = alpha, scale = scale, shake = shake }
 			L.slamDone = t - slamAt >= 0.18
 		end
