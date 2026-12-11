@@ -1,0 +1,12 @@
+# Rebuildable binaries are not committed (toolsmith policy, 11 Dec 2026). The build is deterministic:
+#   python3 tools/voxel/build.py --all
+# regenerates meshes, textures and per-piece previews; the upload agent runs it before uploading.
+# Committed: entries/*.json, manifest.json, uploaded_ids.json, assemblies/*.json and the named review sheets below.
+meshes/
+textures/
+previews/*
+!previews/contact_*
+!previews/vignette_*
+!previews/grove_*
+!previews/palettes_*
+!previews/landmarks_*
