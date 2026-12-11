@@ -70,4 +70,28 @@ t.test("unlock ribbon stacks below or above the card, never over it", function()
 	t.eq(CardLayout.ribbonCentre(100, 96, { top = 300, bottom = 400 }, 650, 100), 100, "already clear")
 end)
 
+local Rig = require("../src/Client/UI/CameraRig")
+
+t.test("camera picks the clearest orbit angle and keeps it unless another is clearly better", function()
+	local function c(delta: number, len: number, blocked: boolean?): Rig.Candidate
+		return { delta = delta, len = len, wantLen = 20, blocked = blocked == true }
+	end
+	-- wanted angle is against a wall (blocked at the floor); +1.0 is open
+	local cands = { c(0, 9, true), c(0.5, 12), c(-0.5, 8, true), c(1.0, 20), c(-1.0, 15) }
+	t.eq(Rig.pickYaw(cands, 0), 1.0)
+	-- open at the wanted angle: stays there
+	t.eq(Rig.pickYaw({ c(0, 20), c(0.5, 20), c(1.0, 20) }, 0), 0)
+	-- near-equal alternatives do not flip the current choice
+	t.eq(Rig.pickYaw({ c(0, 19), c(0.5, 20) }, 0), 0)
+	-- but a blocked current angle is left even if the alternative is a little shorter
+	t.eq(Rig.pickYaw({ c(0, 20, true), c(0.5, 16) }, 0), 0.5)
+	t.ok(Rig.YAW_DELTAS[1] == 0 and #Rig.YAW_DELTAS >= 5)
+end)
+
+t.test("radius margin rays: centre plus four sides, each one margin out", function()
+	t.eq(#Rig.RAY_OFFSETS, 5)
+	t.eq(Rig.RAY_OFFSETS[1][1], 0)
+	t.ok(Rig.RADIUS > 0 and Rig.RADIUS < Rig.PULL_BACK + 0.01)
+end)
+
 return t.finish()

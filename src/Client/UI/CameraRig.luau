@@ -68,6 +68,47 @@ function CameraRig.smooth(prev: number?, target: number, dt: number): number
 	return prev + (target - prev) * math.clamp(dt * 5, 0, 1)
 end
 
+-- Radius margin: the camera is a sphere, not a point, so a single ray lets it clip a rock beside the ray (the Secret
+-- reveal on Thunderhead jammed against the wall, QA 11 Dec retest 2 issue 7). Cinematics casts one ray per offset and
+-- keeps the shortest hit. Offsets are in units of the margin along the ray's right and up axes.
+CameraRig.RADIUS = 1.2
+CameraRig.RAY_OFFSETS = { { 0, 0 }, { 1, 0 }, { -1, 0 }, { 0, 1 }, { 0, -1 } }
+
+-- Alternative orbit angles tried when the wanted one is cramped, in radians from the wanted yaw. Nearest first.
+CameraRig.YAW_DELTAS = { 0, 0.5, -0.5, 1.0, -1.0, 1.6, -1.6, math.pi }
+
+export type Candidate = { delta: number, len: number, wantLen: number, blocked: boolean }
+
+-- Higher is clearer: the share of the wanted distance that survives the pull-in, minus a small cost for turning away
+-- from the wanted angle, with a heavy penalty for a spot that is still blocked at the floor.
+function CameraRig.score(c: Candidate): number
+	local s = c.len / math.max(c.wantLen, 0.001) - 0.04 * math.abs(c.delta)
+	if c.blocked then
+		s -= 1
+	end
+	return s
+end
+
+-- Picks the yaw delta with the clearest view. `current` is the delta in use now: it is kept unless another one beats
+-- it by more than `margin`, so the camera does not flip between near-equal angles every few frames.
+function CameraRig.pickYaw(cands: { Candidate }, current: number, margin: number?): number
+	local best, bestScore = current, -math.huge
+	local curScore = -math.huge
+	for _, c in cands do
+		local sc = CameraRig.score(c)
+		if c.delta == current then
+			curScore = sc
+		end
+		if sc > bestScore + 1e-9 then
+			best, bestScore = c.delta, sc
+		end
+	end
+	if curScore > -math.huge and bestScore - curScore <= (margin or 0.08) then
+		return current
+	end
+	return best
+end
+
 -- Horizontal offset of the camera from the pivot for a yaw and radius (Roblox: yaw 0 looks down -Z from +Z).
 function CameraRig.orbitOffset(yaw: number, radius: number): (number, number)
 	return math.sin(yaw) * radius, math.cos(yaw) * radius

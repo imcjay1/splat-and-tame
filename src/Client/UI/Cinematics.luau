@@ -316,6 +316,31 @@ local function castHitLen(from: Vector3, to: Vector3, model: Model?): number?
 	return nil
 end
 
+-- Like castHitLen, but with a radius margin: casts one ray per CameraRig.RAY_OFFSETS entry (centre plus four sides) and
+-- keeps the shortest hit, so the camera cannot clip scenery that only the edge of its sphere would touch.
+local function castHitLenR(from: Vector3, to: Vector3, model: Model?): number?
+	local dir = to - from
+	if dir.Magnitude < 0.1 then
+		return nil
+	end
+	local unit = dir.Unit
+	local right = unit:Cross(Vector3.yAxis)
+	if right.Magnitude < 0.05 then
+		right = unit:Cross(Vector3.xAxis)
+	end
+	right = right.Unit
+	local up = right:Cross(unit).Unit
+	local best: number? = nil
+	for _, o in CameraRig.RAY_OFFSETS do
+		local off = right * (o[1] * CameraRig.RADIUS) + up * (o[2] * CameraRig.RADIUS)
+		local hit = castHitLen(from + off, to + off, model)
+		if hit and (best == nil or hit < best) then
+			best = hit
+		end
+	end
+	return best
+end
+
 ------------------------------------------------------------------------ one cinematic
 -- Confetti colours per tier (spec 5.1 and 5.2).
 local function confettiPalette(rank: number, rarityId: string): { number }
@@ -526,6 +551,7 @@ local function runOne(item: CinematicQueue.Item)
 	local baseYaw = if flat.Magnitude > 0.1 then math.atan2(flat.X, flat.Z) else math.atan2(-prevCf.LookVector.X, -prevCf.LookVector.Z)
 	local lookupUntil = os.clock() + (if havePivot then 0.6 else 2.0) -- eggs and lures can spawn the model a moment late
 	local camK: number? = nil -- smoothed pull-in factor (instant in, eased out)
+	local yawTarget, yawDelta, lastYawPick = 0, 0, -10 -- alternate orbit angle chosen by CameraRig.pickYaw
 
 	local finished = Instance.new("BindableEvent")
 	local done = false
@@ -1029,15 +1055,32 @@ local function runOne(item: CinematicQueue.Item)
 					local ox, oz = CameraRig.orbitOffset(yaw, dist)
 					return pivot + Vector3.new(ox, h, oz)
 				end
-				-- wanted spot, then a raycast from the look point: pull in before any wall (spec 5.2)
-				local want = spot(baseYaw + frame.orbit, height)
+				-- Wanted spot, then a radius-margin raycast from the look point: pull in before any wall (spec 5.2). When the
+				-- wanted angle is cramped (a Secret against Thunderhead rock) every 0.15 s try the alternate orbit angles and
+				-- keep the clearest; the chosen angle eases in so the camera never snaps round.
+				local function cand(delta: number): CameraRig.Candidate
+					local w = spot(baseYaw + frame.orbit + delta, height)
+					local wl = (w - look).Magnitude
+					local l, b = CameraRig.pullIn(wl, castHitLenR(look, w, model), floor)
+					return { delta = delta, len = l, wantLen = wl, blocked = b }
+				end
+				if now - lastYawPick >= 0.15 then
+					lastYawPick = now
+					local cands: { CameraRig.Candidate } = {}
+					for _, d in CameraRig.YAW_DELTAS do
+						table.insert(cands, cand(d))
+					end
+					yawTarget = CameraRig.pickYaw(cands, yawTarget)
+				end
+				yawDelta += (yawTarget - yawDelta) * math.clamp(dt * 5, 0, 1)
+				local want = spot(baseYaw + frame.orbit + yawDelta, height)
 				local wantLen = (want - look).Magnitude
-				local len, blocked = CameraRig.pullIn(wantLen, castHitLen(look, want, model), floor)
+				local len, blocked = CameraRig.pullIn(wantLen, castHitLenR(look, want, model), floor)
 				if blocked then
 					-- still no room: back to the opening yaw and four studs higher
 					want = spot(baseYaw, height + CameraRig.RAISE)
 					wantLen = (want - look).Magnitude
-					len = CameraRig.pullIn(wantLen, castHitLen(look, want, model), floor)
+					len = CameraRig.pullIn(wantLen, castHitLenR(look, want, model), floor)
 				end
 				camK = CameraRig.smooth(camK, len / math.max(wantLen, 0.001), dt)
 				local pos = look + (want - look) * (camK :: number)
