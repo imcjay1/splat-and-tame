@@ -1,0 +1,121 @@
+{
+  "name": "D_LanternCrook_C",
+  "def": "tools/voxel/defs/D_LanternCrook.py",
+  "variant": "C",
+  "category": "prop",
+  "tags": [
+    "decor",
+    "lantern",
+    "light"
+  ],
+  "island": "any",
+  "palettes": [
+    "meadow",
+    "candy",
+    "crystal",
+    "storm"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    12,
+    24,
+    8
+  ],
+  "footprintStuds": [
+    6.0,
+    12.0,
+    4.0
+  ],
+  "meshSizeStuds": [
+    4.5,
+    11.5,
+    3.0
+  ],
+  "pivotOffset": [
+    -0.75,
+    -5.75,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 136,
+  "budget": 2000,
+  "overBudget": false,
+  "voxelCount": 226,
+  "atlas": {
+    "width": 256,
+    "height": 128,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "D_LanternCrook_C",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 128,
+      "size": [
+        4.5,
+        11.5,
+        3.0
+      ],
+      "centre": [
+        0.75,
+        5.75,
+        0.0
+      ],
+      "transparency": 0.0,
+      "colour": null
+    },
+    {
+      "name": "D_LanternCrook_C_Glow",
+      "material": "Neon",
+      "textured": false,
+      "tris": 8,
+      "size": [
+        1.5,
+        2.0,
+        1.5
+      ],
+      "centre": [
+        2.25,
+        8.0,
+        0.25
+      ],
+      "transparency": 0.0,
+      "colour": {
+        "meadow": "#FFE9A0",
+        "candy": "#8FF0D0",
+        "crystal": "#9AD8FF",
+        "storm": "#3FE0D0"
+      }
+    }
+  ],
+  "geometryHash": "4c1c992f92bd45c9",
+  "textureHash": {
+    "meadow": "c354d0785e55ec99",
+    "candy": "a106ba3acfd1d955",
+    "crystal": "0325e0193cc7088e",
+    "storm": "77a736f62d6eb55c"
+  },
+  "files": {
+    "glb": "assets/kit/meshes/D_LanternCrook_C.glb",
+    "texture:meadow": "assets/kit/textures/D_LanternCrook_C__meadow.png",
+    "preview:meadow": "assets/kit/previews/D_LanternCrook_C__meadow.png",
+    "texture:candy": "assets/kit/textures/D_LanternCrook_C__candy.png",
+    "preview:candy": "assets/kit/previews/D_LanternCrook_C__candy.png",
+    "texture:crystal": "assets/kit/textures/D_LanternCrook_C__crystal.png",
+    "preview:crystal": "assets/kit/previews/D_LanternCrook_C__crystal.png",
+    "texture:storm": "assets/kit/textures/D_LanternCrook_C__storm.png",
+    "preview:storm": "assets/kit/previews/D_LanternCrook_C__storm.png"
+  },
+  "timings": {
+    "build": 0.001,
+    "mesh": 0.001,
+    "bake": 0.016,
+    "render": 0.179
+  },
+  "roblox": {
+    "model": null,
+    "textures": {}
+  }
+}

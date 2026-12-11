@@ -1,0 +1,97 @@
+{
+  "name": "D_Flag_B",
+  "def": "tools/voxel/defs/D_Flag.py",
+  "variant": "B",
+  "category": "prop",
+  "tags": [
+    "decor",
+    "flag"
+  ],
+  "island": "any",
+  "palettes": [
+    "meadow",
+    "candy",
+    "crystal",
+    "storm"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    20,
+    26,
+    6
+  ],
+  "footprintStuds": [
+    10.0,
+    13.0,
+    3.0
+  ],
+  "meshSizeStuds": [
+    9.5,
+    13.0,
+    3.0
+  ],
+  "pivotOffset": [
+    0.25,
+    -6.5,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 136,
+  "budget": 2000,
+  "overBudget": false,
+  "voxelCount": 307,
+  "atlas": {
+    "width": 256,
+    "height": 128,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "D_Flag_B",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 136,
+      "size": [
+        9.5,
+        13.0,
+        3.0
+      ],
+      "centre": [
+        -0.25,
+        6.5,
+        0.0
+      ],
+      "transparency": 0.0,
+      "colour": null
+    }
+  ],
+  "geometryHash": "1ed5d5f44966b99b",
+  "textureHash": {
+    "meadow": "90f3c93d7cda8312",
+    "candy": "3380adcce212d355",
+    "crystal": "a3af94880e4130dd",
+    "storm": "e575c86a98700dc1"
+  },
+  "files": {
+    "glb": "assets/kit/meshes/D_Flag_B.glb",
+    "texture:meadow": "assets/kit/textures/D_Flag_B__meadow.png",
+    "preview:meadow": "assets/kit/previews/D_Flag_B__meadow.png",
+    "texture:candy": "assets/kit/textures/D_Flag_B__candy.png",
+    "preview:candy": "assets/kit/previews/D_Flag_B__candy.png",
+    "texture:crystal": "assets/kit/textures/D_Flag_B__crystal.png",
+    "preview:crystal": "assets/kit/previews/D_Flag_B__crystal.png",
+    "texture:storm": "assets/kit/textures/D_Flag_B__storm.png",
+    "preview:storm": "assets/kit/previews/D_Flag_B__storm.png"
+  },
+  "timings": {
+    "build": 0.01,
+    "mesh": 0.002,
+    "bake": 0.019,
+    "render": 0.175
+  },
+  "roblox": {
+    "model": null,
+    "textures": {}
+  }
+}

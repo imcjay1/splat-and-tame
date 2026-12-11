@@ -1,0 +1,99 @@
+{
+  "name": "D_Bench_A",
+  "def": "tools/voxel/defs/D_Bench.py",
+  "variant": "A",
+  "category": "prop",
+  "tags": [
+    "decor",
+    "bench",
+    "seat",
+    "solid"
+  ],
+  "island": "any",
+  "palettes": [
+    "meadow",
+    "candy",
+    "crystal",
+    "storm"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    20,
+    16,
+    8
+  ],
+  "footprintStuds": [
+    10.0,
+    8.0,
+    4.0
+  ],
+  "meshSizeStuds": [
+    10.0,
+    8.0,
+    3.5
+  ],
+  "pivotOffset": [
+    -0.0,
+    -4.0,
+    0.25
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 104,
+  "budget": 2000,
+  "overBudget": false,
+  "voxelCount": 576,
+  "atlas": {
+    "width": 256,
+    "height": 256,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "D_Bench_A",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 104,
+      "size": [
+        10.0,
+        8.0,
+        3.5
+      ],
+      "centre": [
+        0.0,
+        4.0,
+        -0.25
+      ],
+      "transparency": 0.0,
+      "colour": null
+    }
+  ],
+  "geometryHash": "ae553e1d32bb012c",
+  "textureHash": {
+    "meadow": "712c42041a3d29b2",
+    "candy": "5e53fb94b03e5d4e",
+    "crystal": "b736b930a2c23d79",
+    "storm": "badf38fb7b4647d7"
+  },
+  "files": {
+    "glb": "assets/kit/meshes/D_Bench_A.glb",
+    "texture:meadow": "assets/kit/textures/D_Bench_A__meadow.png",
+    "preview:meadow": "assets/kit/previews/D_Bench_A__meadow.png",
+    "texture:candy": "assets/kit/textures/D_Bench_A__candy.png",
+    "preview:candy": "assets/kit/previews/D_Bench_A__candy.png",
+    "texture:crystal": "assets/kit/textures/D_Bench_A__crystal.png",
+    "preview:crystal": "assets/kit/previews/D_Bench_A__crystal.png",
+    "texture:storm": "assets/kit/textures/D_Bench_A__storm.png",
+    "preview:storm": "assets/kit/previews/D_Bench_A__storm.png"
+  },
+  "timings": {
+    "build": 0.013,
+    "mesh": 0.002,
+    "bake": 0.023,
+    "render": 0.25
+  },
+  "roblox": {
+    "model": null,
+    "textures": {}
+  }
+}

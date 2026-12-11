@@ -1,0 +1,121 @@
+{
+  "name": "D_Well_A",
+  "def": "tools/voxel/defs/D_Well.py",
+  "variant": "A",
+  "category": "prop",
+  "tags": [
+    "decor",
+    "well",
+    "solid"
+  ],
+  "island": "any",
+  "palettes": [
+    "meadow",
+    "candy",
+    "crystal",
+    "storm"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    20,
+    30,
+    20
+  ],
+  "footprintStuds": [
+    10.0,
+    15.0,
+    10.0
+  ],
+  "meshSizeStuds": [
+    9.0,
+    14.5,
+    7.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -7.25,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 414,
+  "budget": 2000,
+  "overBudget": false,
+  "voxelCount": 2078,
+  "atlas": {
+    "width": 256,
+    "height": 256,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "D_Well_A",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 398,
+      "size": [
+        9.0,
+        14.5,
+        7.0
+      ],
+      "centre": [
+        0.0,
+        7.25,
+        0.0
+      ],
+      "transparency": 0.0,
+      "colour": null
+    },
+    {
+      "name": "D_Well_A_Water",
+      "material": "Glass",
+      "textured": false,
+      "tris": 16,
+      "size": [
+        3.0,
+        0.5,
+        3.0
+      ],
+      "centre": [
+        0.0,
+        2.75,
+        0.0
+      ],
+      "transparency": 0.35,
+      "colour": {
+        "meadow": "#6EC8F0",
+        "candy": "#6EC8F0",
+        "crystal": "#6EC8F0",
+        "storm": "#6EC8F0"
+      }
+    }
+  ],
+  "geometryHash": "b7d6e82e019caef0",
+  "textureHash": {
+    "meadow": "12b9b95ba30edd1d",
+    "candy": "148db0c34d8ac4ed",
+    "crystal": "e35ab5a8d761f054",
+    "storm": "51fa172c8531f496"
+  },
+  "files": {
+    "glb": "assets/kit/meshes/D_Well_A.glb",
+    "texture:meadow": "assets/kit/textures/D_Well_A__meadow.png",
+    "preview:meadow": "assets/kit/previews/D_Well_A__meadow.png",
+    "texture:candy": "assets/kit/textures/D_Well_A__candy.png",
+    "preview:candy": "assets/kit/previews/D_Well_A__candy.png",
+    "texture:crystal": "assets/kit/textures/D_Well_A__crystal.png",
+    "preview:crystal": "assets/kit/previews/D_Well_A__crystal.png",
+    "texture:storm": "assets/kit/textures/D_Well_A__storm.png",
+    "preview:storm": "assets/kit/previews/D_Well_A__storm.png"
+  },
+  "timings": {
+    "build": 0.001,
+    "mesh": 0.003,
+    "bake": 0.052,
+    "render": 0.34
+  },
+  "roblox": {
+    "model": null,
+    "textures": {}
+  }
+}
