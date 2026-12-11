@@ -81,6 +81,8 @@ World.Tags = {
 	LandmarkFar = "LandmarkFar", -- attribute IslandId
 	SpawnZone = "SpawnZone", -- stage spawn Parts, attribute StageId (WorldService.getStageSpawnZones)
 	GliderPad = "GliderPad", -- attribute StageId
+	AlphaSpot = "AlphaSpot", -- Part, attribute StageId: where a stage Alpha appears
+	FlockNest = "FlockNest", -- Part, attribute StageId: Golden Flock gathering point
 }
 
 -- Attributes on live creature Models (server sets, client reads; never trusted from the client)
