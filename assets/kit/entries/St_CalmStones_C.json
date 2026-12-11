@@ -1,0 +1,106 @@
+{
+  "name": "St_CalmStones_C",
+  "def": "tools/voxel/defs/storm/St_CalmStones.py",
+  "variant": "C",
+  "category": "prop",
+  "tags": [
+    "storm",
+    "decor",
+    "solid"
+  ],
+  "island": "storm",
+  "palettes": [
+    "storm"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    24,
+    28,
+    24
+  ],
+  "footprintStuds": [
+    12.0,
+    14.0,
+    12.0
+  ],
+  "meshSizeStuds": [
+    12.0,
+    12.5,
+    12.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -6.25,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 542,
+  "budget": 2200,
+  "overBudget": false,
+  "voxelCount": 2823,
+  "atlas": {
+    "width": 512,
+    "height": 256,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "St_CalmStones_C",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 526,
+      "size": [
+        12.0,
+        12.5,
+        12.0
+      ],
+      "centre": [
+        0.0,
+        6.25,
+        0.0
+      ],
+      "transparency": 0.0,
+      "colour": null
+    },
+    {
+      "name": "St_CalmStones_C_Glow",
+      "material": "Neon",
+      "textured": false,
+      "tris": 16,
+      "size": [
+        8.5,
+        4.0,
+        7.5
+      ],
+      "centre": [
+        -0.25,
+        5.0,
+        -1.25
+      ],
+      "transparency": 0.0,
+      "colour": {
+        "storm": "#3FE0D0"
+      }
+    }
+  ],
+  "geometryHash": "e5071f3876732151",
+  "textureHash": {
+    "storm": "2ca87860f5b971ee"
+  },
+  "files": {
+    "glb": "assets/kit/meshes/St_CalmStones_C.glb",
+    "texture:storm": "assets/kit/textures/St_CalmStones_C__storm.png",
+    "preview:storm": "assets/kit/previews/St_CalmStones_C__storm.png"
+  },
+  "timings": {
+    "build": 0.011,
+    "mesh": 0.012,
+    "bake": 0.048,
+    "render": 0.55
+  },
+  "roblox": {
+    "model": null,
+    "textures": {}
+  }
+}

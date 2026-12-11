@@ -1,0 +1,86 @@
+{
+  "name": "St_MarshReeds_A",
+  "def": "tools/voxel/defs/storm/St_MarshReeds.py",
+  "variant": "A",
+  "category": "foliage",
+  "tags": [
+    "foliage",
+    "storm",
+    "decor"
+  ],
+  "island": "storm",
+  "palettes": [
+    "storm"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    16,
+    22,
+    16
+  ],
+  "footprintStuds": [
+    8.0,
+    11.0,
+    8.0
+  ],
+  "meshSizeStuds": [
+    7.0,
+    10.5,
+    7.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -5.25,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 220,
+  "budget": 900,
+  "overBudget": false,
+  "voxelCount": 474,
+  "atlas": {
+    "width": 256,
+    "height": 256,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "St_MarshReeds_A",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 220,
+      "size": [
+        7.0,
+        10.5,
+        7.0
+      ],
+      "centre": [
+        0.0,
+        5.25,
+        0.0
+      ],
+      "transparency": 0.0,
+      "colour": null
+    }
+  ],
+  "geometryHash": "d8b04eb5569dd594",
+  "textureHash": {
+    "storm": "4393f27a8f6d1dba"
+  },
+  "files": {
+    "glb": "assets/kit/meshes/St_MarshReeds_A.glb",
+    "texture:storm": "assets/kit/textures/St_MarshReeds_A__storm.png",
+    "preview:storm": "assets/kit/previews/St_MarshReeds_A__storm.png"
+  },
+  "timings": {
+    "build": 0.001,
+    "mesh": 0.001,
+    "bake": 0.039,
+    "render": 0.542
+  },
+  "roblox": {
+    "model": null,
+    "textures": {}
+  }
+}

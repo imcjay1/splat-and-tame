@@ -1,0 +1,106 @@
+{
+  "name": "St_SlateTerrace_B",
+  "def": "tools/voxel/defs/storm/St_SlateTerrace.py",
+  "variant": "B",
+  "category": "tile",
+  "tags": [
+    "tile",
+    "walkable",
+    "storm"
+  ],
+  "island": "storm",
+  "palettes": [
+    "storm"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    32,
+    12,
+    32
+  ],
+  "footprintStuds": [
+    16.0,
+    6.0,
+    16.0
+  ],
+  "meshSizeStuds": [
+    16.0,
+    6.0,
+    16.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -3.0,
+    -0.0
+  ],
+  "groundY": 6.0,
+  "closedSides": [],
+  "tris": 90,
+  "budget": 1500,
+  "overBudget": false,
+  "voxelCount": 7430,
+  "atlas": {
+    "width": 512,
+    "height": 256,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "St_SlateTerrace_B",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 52,
+      "size": [
+        16.0,
+        6.0,
+        16.0
+      ],
+      "centre": [
+        0.0,
+        3.0,
+        0.0
+      ],
+      "transparency": 0.0,
+      "colour": null
+    },
+    {
+      "name": "St_SlateTerrace_B_Glow",
+      "material": "Neon",
+      "textured": false,
+      "tris": 38,
+      "size": [
+        4.5,
+        0.5,
+        7.0
+      ],
+      "centre": [
+        -3.75,
+        5.75,
+        -0.5
+      ],
+      "transparency": 0.0,
+      "colour": {
+        "storm": "#3FE0D0"
+      }
+    }
+  ],
+  "geometryHash": "a43477b303cc57f3",
+  "textureHash": {
+    "storm": "f1853a5c76a19962"
+  },
+  "files": {
+    "glb": "assets/kit/meshes/St_SlateTerrace_B.glb",
+    "texture:storm": "assets/kit/textures/St_SlateTerrace_B__storm.png",
+    "preview:storm": "assets/kit/previews/St_SlateTerrace_B__storm.png"
+  },
+  "timings": {
+    "build": 0.001,
+    "mesh": 0.015,
+    "bake": 0.018,
+    "render": 0.502
+  },
+  "roblox": {
+    "model": null,
+    "textures": {}
+  }
+}

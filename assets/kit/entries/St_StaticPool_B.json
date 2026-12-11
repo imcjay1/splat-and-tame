@@ -1,0 +1,146 @@
+{
+  "name": "St_StaticPool_B",
+  "def": "tools/voxel/defs/storm/St_StaticPool.py",
+  "variant": "B",
+  "category": "prop",
+  "tags": [
+    "storm",
+    "decor",
+    "water"
+  ],
+  "island": "storm",
+  "palettes": [
+    "storm"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    24,
+    12,
+    24
+  ],
+  "footprintStuds": [
+    12.0,
+    6.0,
+    12.0
+  ],
+  "meshSizeStuds": [
+    11.5,
+    5.5,
+    7.5
+  ],
+  "pivotOffset": [
+    0.25,
+    -2.75,
+    0.25
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 526,
+  "budget": 1200,
+  "overBudget": false,
+  "voxelCount": 931,
+  "atlas": {
+    "width": 256,
+    "height": 128,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "St_StaticPool_B",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 246,
+      "size": [
+        11.5,
+        1.5,
+        7.5
+      ],
+      "centre": [
+        -0.25,
+        0.75,
+        -0.25
+      ],
+      "transparency": 0.0,
+      "colour": null
+    },
+    {
+      "name": "St_StaticPool_B_Water",
+      "material": "Glass",
+      "textured": false,
+      "tris": 40,
+      "size": [
+        9.5,
+        0.0,
+        5.5
+      ],
+      "centre": [
+        -0.25,
+        1.5,
+        -0.25
+      ],
+      "transparency": 0.35,
+      "colour": {
+        "storm": "#6EC8F0"
+      }
+    },
+    {
+      "name": "St_StaticPool_B_Glow",
+      "material": "Neon",
+      "textured": false,
+      "tris": 190,
+      "size": [
+        8.5,
+        4.5,
+        4.5
+      ],
+      "centre": [
+        -0.25,
+        3.25,
+        -0.25
+      ],
+      "transparency": 0.0,
+      "colour": {
+        "storm": "#3FE0D0"
+      }
+    },
+    {
+      "name": "St_StaticPool_B_GlowLight",
+      "material": "Neon",
+      "textured": false,
+      "tris": 50,
+      "size": [
+        7.5,
+        0.5,
+        4.5
+      ],
+      "centre": [
+        -0.25,
+        1.25,
+        -0.25
+      ],
+      "transparency": 0.0,
+      "colour": {
+        "storm": "#79E7D7"
+      }
+    }
+  ],
+  "geometryHash": "3f33a5695313d5a3",
+  "textureHash": {
+    "storm": "07ba8d53ffcfc4e1"
+  },
+  "files": {
+    "glb": "assets/kit/meshes/St_StaticPool_B.glb",
+    "texture:storm": "assets/kit/textures/St_StaticPool_B__storm.png",
+    "preview:storm": "assets/kit/previews/St_StaticPool_B__storm.png"
+  },
+  "timings": {
+    "build": 0.002,
+    "mesh": 0.024,
+    "bake": 0.091,
+    "render": 1.285
+  },
+  "roblox": {
+    "model": null,
+    "textures": {}
+  }
+}
