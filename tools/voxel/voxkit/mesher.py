@@ -1,12 +1,15 @@
-"""Greedy mesher + texture baker.
+"""Greedy mesher, two texture modes.
 
-mesh(grid, ...) merges visible faces by geometry only and lays every merged quad out in a texture atlas.
-bake(grid, layout, palette) paints that atlas for one palette: per-voxel colour, per-voxel brightness jitter,
-a slight top/side/bottom shade and soft corner AO. The quad layout depends only on the geometry, so every palette
-variant of an asset shares one mesh and one UV layout; only the PNG changes.
+shared (default, world_spec 2.3): every kit piece UVs into the area's shared 512 px atlas. Faces merge only with
+    faces of the same colour role, quads are capped at 16 x 16 voxels on a 16-voxel lattice, and each voxel face maps
+    to its own 4 px atlas cell, so per-voxel jitter survives greedy meshing. Swapping an area palette = swapping
+    TextureID; one texture per area instead of one per piece (phone memory) and no per-piece image uploads.
+unique: faces merge by geometry only and each quad gets its own block in a per-piece atlas with per-voxel jitter,
+    directional shade and corner AO baked in (bake()). Fewer triangles and richer shading, but one texture per piece
+    per palette: use for landmarks and hero pieces only.
 
-Why bake per voxel instead of one flat colour per quad: the pack's look comes from per-voxel tone jitter, which a
-colour-per-quad mesh cannot show without splitting every quad back into single voxels (10x the triangles).
+Neon roles become separate untextured parts (Color from the palette). Transparent roles (Water) become their own
+textured part so Transparency can be set on it alone.
 """
 from __future__ import annotations
 
@@ -21,12 +24,14 @@ import numpy as np
 
 from .grid import VoxelGrid
 from .palette import Palette
-from . import noise
+from . import noise, roles as R
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-DIR_SHADE = {0: 0.89, 1: 0.89, 2: 1.0, 3: 0.76, 4: 0.94, 5: 0.94}  # +X -X +Y -Y +Z -Z (baked, Roblox lights on top)
-AO_LEVELS = np.array([1.0, 0.88, 0.79, 0.70])  # 0..3 occluders at a face corner
-MAX_ATLAS = 1024  # Roblox renders textures at most 1024 px
+DIR_SHADE = {0: 0.89, 1: 0.89, 2: 1.0, 3: 0.76, 4: 0.94, 5: 0.94}  # unique mode only
+AO_LEVELS = np.array([1.0, 0.88, 0.79, 0.70])
+MAX_ATLAS = 1024
+CAP = R.CELLS  # 16
+UV_INSET = 0.5  # px: keeps bilinear sampling inside the quad's own cells (no bleed from the next swatch)
 
 _lib = None
 
@@ -39,7 +44,7 @@ def _load_lib():
     src = os.path.join(HERE, "csrc", "greedy.c")
     cache = os.environ.get("VOXKIT_CACHE", os.path.join(tempfile.gettempdir(), "voxkit"))
     os.makedirs(cache, exist_ok=True)
-    so = os.path.join(cache, f"greedy_{int(os.path.getmtime(src))}.so")
+    so = os.path.join(cache, f"greedy2_{int(os.path.getmtime(src))}_{os.path.getsize(src)}.so")
     try:
         if not os.path.exists(so):
             tmp = so + f".{os.getpid()}.tmp"
@@ -47,9 +52,9 @@ def _load_lib():
                                   stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
             os.replace(tmp, so)  # atomic, safe with parallel builders
         lib = ctypes.CDLL(so)
-        lib.greedy.restype = ctypes.c_int
-        lib.greedy.argtypes = [ctypes.c_void_p, ctypes.c_void_p, ctypes.c_int, ctypes.c_int, ctypes.c_int,
-                               ctypes.c_int, ctypes.c_void_p, ctypes.c_int]
+        lib.greedy2.restype = ctypes.c_int
+        lib.greedy2.argtypes = [ctypes.c_void_p, ctypes.c_void_p, ctypes.c_int, ctypes.c_int, ctypes.c_int,
+                                ctypes.c_int, ctypes.c_int, ctypes.c_void_p, ctypes.c_int]
         _lib = lib
     except Exception as e:  # pragma: no cover
         print(f"[voxkit] C mesher unavailable ({e}); using the slower Python mesher", file=sys.stderr)
@@ -57,15 +62,15 @@ def _load_lib():
     return _lib or None
 
 
-def _greedy_py(mask, occ, closed):
-    W, H, D = mask.shape
+def _greedy_py(key, occ, closed=0, cap=0, with_key=False):
+    W, H, D = key.shape
     dims = (W, H, D)
     quads = []
     for d in range(6):
         a, sg = d // 2, (1 if d % 2 == 0 else -1)
         ua, va = (a + 1) % 3, (a + 2) % 3
-        m = np.transpose(mask, (a, ua, va))
-        o = np.transpose(occ, (a, ua, va))
+        m = np.transpose(key, (a, ua, va))
+        o = np.transpose(occ, (a, ua, va)).astype(bool)
         nb = np.zeros_like(o)
         if sg > 0:
             nb[:-1] = o[1:]
@@ -73,43 +78,50 @@ def _greedy_py(mask, occ, closed):
         else:
             nb[1:] = o[:-1]
             nb[0] = bool((closed >> d) & 1)
-        vis = m & ~nb
+        vis = np.where(nb, 0, m)
         for s in range(dims[a]):
-            m2 = vis[s].copy()
+            m2 = vis[s].astype(np.int32).copy()
             if not m2.any():
                 continue
             U, V = m2.shape
             for u in range(U):
                 v = 0
                 while v < V:
-                    if not m2[u, v]:
+                    k = m2[u, v]
+                    if not k:
                         v += 1
                         continue
+                    vlim = min(V, (v // cap + 1) * cap) if cap else V
+                    ulim = min(U, (u // cap + 1) * cap) if cap else U
                     dv = 1
-                    while v + dv < V and m2[u, v + dv]:
+                    while v + dv < vlim and m2[u, v + dv] == k:
                         dv += 1
                     du = 1
-                    while u + du < U and m2[u + du, v:v + dv].all():
+                    while u + du < ulim and (m2[u + du, v:v + dv] == k).all():
                         du += 1
-                    m2[u:u + du, v:v + dv] = False
-                    quads.append((d, s, u, v, du, dv))
+                    m2[u:u + du, v:v + dv] = 0
+                    quads.append((d, s, u, v, du, dv, k))
                     v += dv
-    return np.array(quads, dtype=np.int32).reshape(-1, 6)
+    q = np.array(quads, dtype=np.int32).reshape(-1, 7)
+    return q if with_key else q[:, :6]
 
 
-def greedy(mask: np.ndarray, occ: np.ndarray, closed: int = 0) -> np.ndarray:
+def greedy(key: np.ndarray, occ: np.ndarray, closed: int = 0, cap: int = 0, with_key: bool = False) -> np.ndarray:
+    """key: grid, 0 = not meshed, else a merge key (a bool mask works: one key). Returns (n, 6) int32
+    dir, slice, u0, v0, du, dv (the original API), or (n, 7) with the key last when with_key=True."""
     lib = _load_lib()
+    k = np.ascontiguousarray(key, dtype=np.uint8)
     if lib is None:
-        return _greedy_py(mask, occ, closed)
-    m = np.ascontiguousarray(mask, dtype=np.uint8)
+        return _greedy_py(k, occ, closed, cap, with_key)
     o = np.ascontiguousarray(occ, dtype=np.uint8)
-    W, H, D = m.shape
-    cap = max(1024, int(m.sum()) * 6 + 16)
-    out = np.zeros(cap * 6, dtype=np.int32)
-    n = lib.greedy(m.ctypes.data, o.ctypes.data, W, H, D, int(closed), out.ctypes.data, cap)
+    W, H, D = k.shape
+    cap_n = max(1024, int((k > 0).sum()) * 6 + 16)
+    out = np.zeros(cap_n * 7, dtype=np.int32)
+    n = lib.greedy2(k.ctypes.data, o.ctypes.data, W, H, D, int(closed), int(cap), out.ctypes.data, cap_n)
     if n < 0:
         raise RuntimeError("greedy mesher overflow")
-    return out[:n * 6].reshape(n, 6).copy()
+    q = out[:n * 7].reshape(n, 7).copy()
+    return q if with_key else q[:, :6].copy()
 
 
 CLOSED_BITS = {"+x": 1, "-x": 2, "+y": 4, "-y": 8, "+z": 16, "-z": 32}
@@ -121,11 +133,10 @@ class Part:
     name: str
     material: str
     textured: bool
-    role: str | None  # untextured parts take their colour from this role
+    role: str | None  # Neon parts take their Color from this role
     quads: np.ndarray
     transparency: float = 0.0
-    # filled by layout()
-    rects: np.ndarray | None = None  # per quad: x, y (interior origin in atlas texels)
+    rects: np.ndarray | None = None  # unique mode: per quad atlas origin
     positions: np.ndarray | None = None
     normals: np.ndarray | None = None
     uvs: np.ndarray | None = None
@@ -139,12 +150,13 @@ class Part:
 @dataclass
 class MeshResult:
     parts: list[Part]
-    k: int  # texels per voxel edge
-    atlas_size: tuple[int, int]  # (width, height)
+    k: int
+    atlas_size: tuple[int, int]
     voxel: float
     grid_shape: tuple[int, int, int]
     bounds_min: np.ndarray = field(default_factory=lambda: np.zeros(3))
     bounds_max: np.ndarray = field(default_factory=lambda: np.zeros(3))
+    mode: str = "unique"  # last, so the original positional constructor still works
 
     @property
     def tris(self) -> int:
@@ -155,8 +167,7 @@ class MeshResult:
         return next((p for p in self.parts if p.textured), None)
 
 
-def _pack(sizes: list[tuple[int, int]], width: int):
-    """Shelf packer: tallest first. Returns positions and used height, or None if a rect is wider than the atlas."""
+def _pack(sizes, width):
     order = sorted(range(len(sizes)), key=lambda i: (-sizes[i][1], -sizes[i][0]))
     pos = [None] * len(sizes)
     x = y = shelf = 0
@@ -180,78 +191,109 @@ def _pow2(n: int) -> int:
     return p
 
 
-def mesh(grid: VoxelGrid, materials: dict[str, dict], voxel: float, closed: tuple[str, ...] = (), k: int = 4,
-         pad: int = 1, name: str = "Asset") -> MeshResult:
-    """Mesh a grid. materials maps base role name -> {"material", "transparency"} (from the palette); roles with
-    the default SmoothPlastic material share one textured part, every other role becomes its own flat-colour part."""
+def _part_name(name: str, role: str) -> str:
+    return f"{name}_{role.replace('.', '_').title().replace('_', '')}"  # same names as the first pipeline
+
+
+def _material(pm, role: str) -> dict:
+    if hasattr(pm, "material"):
+        return pm.material(role)
+    base = role.split(".")[0]  # old API: a materials dict keyed by base role name
+    return pm.get(base) or pm.get(R.canonical(base) if R.is_known(base) else base) or {"material": "SmoothPlastic"}
+
+
+def mesh(grid: VoxelGrid, palette, voxel: float, closed: tuple[str, ...] = (), mode: str = "unique",
+         k: int = 4, pad: int = 1, name: str = "Asset") -> MeshResult:
+    """palette: a Palette (or, as in the original API, its .materials dict). mode: 'unique' (default, per-piece
+    baked atlas) or 'shared' (world_spec 2.3 area atlas)."""
     data = grid.data
     closed_bits = sum(CLOSED_BITS[c] for c in closed)
-    role_mat = {}
+    info = {}
     for i, r in enumerate(grid.roles[1:], start=1):
-        role_mat[i] = materials.get(r.split(".")[0], {"material": "SmoothPlastic"})
+        m = _material(palette, r)
+        slot = R.slot(r) if R.is_known(r) else None
+        info[i] = (r, m.get("material", "SmoothPlastic"), float(m.get("transparency", 0)), slot)
+    if mode == "shared":
+        missing = [r for i, (r, _, _, s) in info.items() if s is None]
+        if missing:
+            raise KeyError(f"{name}: roles without an atlas slot {missing} (see voxkit/roles.py)")
     transparent = np.zeros(256, bool)
-    for i, m in role_mat.items():
-        transparent[i] = m.get("transparency", 0) > 0
+    for i, (_, mat, t, _) in info.items():
+        transparent[i] = t > 0
     solid = data > 0
     opaque = solid & ~transparent[data]
 
-    parts: list[Part] = []
-    base_ids = [i for i, m in role_mat.items() if m.get("material", "SmoothPlastic") == "SmoothPlastic"]
-    if base_ids:
-        mask = np.isin(data, base_ids)
-        q = greedy(mask, opaque, closed_bits)
-        if len(q):
-            parts.append(Part(name, "SmoothPlastic", True, None, q))
-    for i, m in role_mat.items():
-        if i in base_ids:
-            continue
-        mask = data == i
-        if not mask.any():
-            continue
-        q = greedy(mask, opaque | mask, closed_bits)
-        if len(q):
-            role = grid.roles[i]
-            pname = f"{name}_{role.replace('.', '_').title().replace('_', '')}"
-            parts.append(Part(pname, m.get("material", "SmoothPlastic"), False, role, q,
-                              transparency=float(m.get("transparency", 0))))
+    groups: dict[tuple, list[int]] = {}
+    for i, (r, mat, t, _) in info.items():
+        if mat == "Neon":
+            groups.setdefault(("neon", r), []).append(i)
+        elif mat == "SmoothPlastic" and t == 0:
+            groups.setdefault(("base",), []).append(i)
+        elif mode == "shared":
+            groups.setdefault(("special", mat, t), []).append(i)  # textured from the area atlas, own material
+        else:
+            groups.setdefault(("flat", r), []).append(i)  # unique mode: one flat-colour part per role, as before
 
-    # atlas layout for the textured part, shrinking texel density until it fits 1024
-    tex = next((p for p in parts if p.textured), None)
-    atlas = (0, 0)
-    if tex is not None:
-        while True:
-            sizes = [(int(qq[4]) * k + 2 * pad, int(qq[5]) * k + 2 * pad) for qq in tex.quads]
-            area = sum(w * h for w, h in sizes)
-            width = max(64, _pow2(int(np.ceil(np.sqrt(area * 1.15)))))
-            width = max(width, _pow2(max(w for w, _ in sizes)))
-            placed = None
-            while width <= MAX_ATLAS:
-                pos, used = _pack(sizes, width)
-                if pos is not None and used <= width:
-                    placed = (pos, used)
+    keymap = np.zeros(256, np.uint8)
+    for i, (_, _, _, s_) in info.items():
+        keymap[i] = (s_ + 1) if (mode == "shared") else 1
+    parts: list[Part] = []
+    order = {"base": 0, "special": 1, "flat": 2, "neon": 3}
+    for gk in sorted(groups, key=lambda g: (order[g[0]], str(g[1:]))):
+        ids = groups[gk]
+        member = np.isin(data, ids)
+        key = member.astype(np.uint8) if gk[0] in ("neon", "flat") else np.where(member, keymap[data], 0).astype(np.uint8)
+        occ = opaque if gk[0] == "base" else (opaque | member)
+        cap = CAP if (mode == "shared" and gk[0] in ("base", "special")) else 0
+        q = greedy(key, occ, closed_bits, cap, with_key=True)
+        if not len(q):
+            continue
+        if gk[0] == "base":
+            parts.append(Part(name, "SmoothPlastic", True, None, q))
+        elif gk[0] == "special":
+            r0 = info[ids[0]][0]
+            parts.append(Part(_part_name(name, r0.split(".")[0]), gk[1], True, r0, q, transparency=gk[2]))
+        else:
+            r = gk[1]
+            mat, t = info[ids[0]][1], info[ids[0]][2]
+            parts.append(Part(_part_name(name, r), mat, False, r, q, transparency=t))
+
+    atlas = (R.ATLAS, R.ATLAS) if mode == "shared" else (0, 0)
+    if mode == "unique":
+        tex = next((p for p in parts if p.textured), None)
+        if tex is not None:
+            while True:
+                sizes = [(int(qq[4]) * k + 2 * pad, int(qq[5]) * k + 2 * pad) for qq in tex.quads]
+                area = sum(w * h for w, h in sizes)
+                width = max(64, _pow2(int(np.ceil(np.sqrt(area * 1.15)))), _pow2(max(w for w, _ in sizes)))
+                placed = None
+                while width <= MAX_ATLAS:
+                    pos, used = _pack(sizes, width)
+                    if pos is not None and used <= width:
+                        placed = (pos, used)
+                        break
+                    width *= 2
+                if placed is not None:
+                    pos, used = placed
+                    atlas = (width, max(64, _pow2(used)))
                     break
-                width *= 2
-            if placed is not None:
-                pos, used = placed
-                height = max(64, _pow2(used))
-                break
-            if k == 1:
-                raise RuntimeError(f"{name}: surface too large for a 1024 atlas even at 1 texel per voxel; split it")
-            k -= 1
-        tex.rects = np.array([(x + pad, y + pad) for x, y in pos], dtype=np.int32)
-        atlas = (width, height)
+                if k == 1:
+                    raise RuntimeError(f"{name}: surface too large for a 1024 atlas; split it")
+                k -= 1
+            tex.rects = np.array([(x + pad, y + pad) for x, y in pos], dtype=np.int32)
 
     W, H, D = grid.shape
     origin = np.array([W / 2.0, 0.0, D / 2.0])
     for p in parts:
-        _geometry(p, origin, voxel, k, atlas)
+        _geometry(p, origin, voxel, k, atlas, mode)
     allpos = np.concatenate([p.positions for p in parts]) if parts else np.zeros((1, 3))
-    res = MeshResult(parts, k, atlas, voxel, grid.shape, allpos.min(0), allpos.max(0))
-    return res
+    return MeshResult(parts, k, atlas, voxel, grid.shape, allpos.min(0), allpos.max(0), mode=mode)
 
 
-def _geometry(p: Part, origin, voxel, k, atlas):
+def _geometry(p: Part, origin, voxel, k, atlas, mode="unique"):
     q = p.quads
+    if q.shape[1] == 6:  # quads from the original 6-column API: one merge key
+        q = np.concatenate([q, np.ones((len(q), 1), q.dtype)], axis=1)
     n = len(q)
     pos = np.zeros((n, 4, 3))
     nrm = np.zeros((n, 4, 3))
@@ -262,16 +304,30 @@ def _geometry(p: Part, origin, voxel, k, atlas):
             continue
         a, sg = d // 2, (1 if d % 2 == 0 else -1)
         ua, va = (a + 1) % 3, (a + 2) % 3
-        s, u0, v0, du, dv = (q[sel, i].astype(np.float64) for i in range(1, 6))
+        s, u0, v0, du, dv, key = (q[sel, i].astype(np.float64) for i in range(1, 7))
         c = s + (1 if sg > 0 else 0)
         cu = [u0, u0 + du, u0 + du, u0]
         cv = [v0, v0, v0 + dv, v0 + dv]
         order = [0, 1, 2, 3] if sg > 0 else [0, 3, 2, 1]
+        if p.textured and mode == "shared":
+            slot = key.astype(int) - 1
+            sx = (slot % 8) * R.SWATCH
+            sy = (slot // 8) * R.SWATCH
+            bx = sx + (u0 % R.CELLS) * R.CELL_PX
+            by = sy + (v0 % R.CELLS) * R.CELL_PX
         for j, ci in enumerate(order):
             pos[sel, j, a] = c
             pos[sel, j, ua] = cu[ci]
             pos[sel, j, va] = cv[ci]
-            if p.textured:
+            if not p.textured:
+                continue
+            if mode == "shared":
+                lo_u, lo_v = ci in (0, 3), ci in (0, 1)
+                tx = bx + (cu[ci] - u0) * R.CELL_PX + np.where(lo_u, UV_INSET, -UV_INSET)
+                ty = by + (cv[ci] - v0) * R.CELL_PX + np.where(lo_v, UV_INSET, -UV_INSET)
+                uv[sel, j, 0] = tx / atlas[0]
+                uv[sel, j, 1] = ty / atlas[1]
+            else:
                 rx = p.rects[sel, 0] + (cu[ci] - u0) * k
                 ry = p.rects[sel, 1] + (cv[ci] - v0) * k
                 uv[sel, j, 0] = rx / atlas[0]
@@ -286,13 +342,11 @@ def _geometry(p: Part, origin, voxel, k, atlas):
 
 
 def _ao_corners(opaque: np.ndarray, d: int) -> np.ndarray:
-    """For direction d, per voxel (in (s, u, v) order) the AO level 0..3 at its face's 4 corners
-    (u-,v-), (u+,v-), (u-,v+), (u+,v+)."""
     a, sg = d // 2, (1 if d % 2 == 0 else -1)
     ua, va = (a + 1) % 3, (a + 2) % 3
     o = np.transpose(opaque, (a, ua, va))
     S, U, V = o.shape
-    L = np.zeros((S, U + 2, V + 2), bool)  # layer in front of each face, padded in u and v
+    L = np.zeros((S, U + 2, V + 2), bool)
     if sg > 0:
         L[:-1, 1:-1, 1:-1] = o[1:]
     else:
@@ -305,14 +359,22 @@ def _ao_corners(opaque: np.ndarray, d: int) -> np.ndarray:
     for ci, (su, sv) in enumerate(((-1, -1), (1, -1), (-1, 1), (1, 1))):
         s1, s2, cc = at(su, 0), at(0, sv), at(su, sv)
         lvl = s1 + s2 + cc
-        lvl = np.where((s1 == 1) & (s2 == 1), 3, lvl)
-        out[..., ci] = lvl
+        out[..., ci] = np.where((s1 == 1) & (s2 == 1), 3, lvl)
     return out
+
+
+def texture(grid: VoxelGrid, res: MeshResult, palette: Palette, ao: bool = True, pad: int = 1) -> np.ndarray | None:
+    """The PNG a piece needs for this palette: the shared area atlas, or the baked per-piece atlas."""
+    if res.textured is None:
+        return None
+    if res.mode == "shared":
+        return palette.atlas()
+    return bake(grid, res, palette, ao=ao, pad=pad)
 
 
 def bake(grid: VoxelGrid, res: MeshResult, palette: Palette, ao: bool = True, jitter: float | None = None,
          pad: int = 1) -> np.ndarray | None:
-    """Paint the atlas for one palette. Returns uint8 RGB (H, W, 3) or None if the asset has no textured part."""
+    """Unique mode: paint the per-piece atlas for one palette."""
     p = res.textured
     if p is None:
         return None
@@ -325,19 +387,17 @@ def bake(grid: VoxelGrid, res: MeshResult, palette: Palette, ao: bool = True, ji
     j = palette.jitter if jitter is None else jitter
     jit = 1.0 + (noise.hash3(grid.X, grid.Y, grid.Z, grid.seed + 7) - 0.5) * 2 * j
     data = grid.data
-    solid = data > 0
     transparent = np.zeros(256, bool)
     for i, r in enumerate(grid.roles[1:], start=1):
-        transparent[i] = palette.material(r).get("transparency", 0) > 0
-    opaque = solid & ~transparent[data]
-
-    # sub-texel bilinear weights inside one voxel face (k x k)
+        transparent[i] = _material(palette, r).get("transparency", 0) > 0
+    opaque = (data > 0) & ~transparent[data]
     t = (np.arange(k) + 0.5) / k
-    tu = np.tile(t[:, None], (1, k))  # [iu, iv]
+    tu = np.tile(t[:, None], (1, k))
     tv = np.tile(t[None, :], (k, 1))
-    w = np.stack([(1 - tu) * (1 - tv), tu * (1 - tv), (1 - tu) * tv, tu * tv], -1)  # (k, k, 4)
-
+    w = np.stack([(1 - tu) * (1 - tv), tu * (1 - tv), (1 - tu) * tv, tu * tv], -1)
     q = p.quads
+    if q.shape[1] == 6:
+        q = np.concatenate([q, np.ones((len(q), 1), q.dtype)], axis=1)
     for d in range(6):
         sel = np.nonzero(q[:, 0] == d)[0]
         if len(sel) == 0:
@@ -349,15 +409,15 @@ def bake(grid: VoxelGrid, res: MeshResult, palette: Palette, ao: bool = True, ji
         aoc = AO_LEVELS[_ao_corners(opaque, d)] if ao else None
         shade = DIR_SHADE[d]
         for qi in sel:
-            _, s, u0, v0, du, dv = (int(x) for x in q[qi])
+            _, s, u0, v0, du, dv, _k = (int(x) for x in q[qi])
             cells = roles_t[s, u0:u0 + du, v0:v0 + dv]
-            col = lut[cells] * (jit_t[s, u0:u0 + du, v0:v0 + dv] * shade)[..., None]  # (du, dv, 3)
-            block = np.repeat(np.repeat(col, k, 0), k, 1)  # (du*k, dv*k, 3)
+            col = lut[cells] * (jit_t[s, u0:u0 + du, v0:v0 + dv] * shade)[..., None]
+            block = np.repeat(np.repeat(col, k, 0), k, 1)
             if aoc is not None:
-                c4 = aoc[s, u0:u0 + du, v0:v0 + dv]  # (du, dv, 4)
+                c4 = aoc[s, u0:u0 + du, v0:v0 + dv]
                 aot = np.einsum("uvc,ijc->uivj", c4, w).reshape(du * k, dv * k)
                 block = block * aot[..., None]
-            block = np.transpose(block, (1, 0, 2))  # atlas rows run along v
+            block = np.transpose(block, (1, 0, 2))
             if pad:
                 block = np.pad(block, ((pad, pad), (pad, pad), (0, 0)), mode="edge")
             x, y = p.rects[qi]

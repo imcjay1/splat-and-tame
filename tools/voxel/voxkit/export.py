@@ -21,7 +21,11 @@ def png_bytes(rgb: np.ndarray) -> bytes:
     return buf.getvalue()
 
 
-def write_glb(path: str, res: MeshResult, palette: Palette, atlas_rgb: np.ndarray | None, name: str):
+GLB_FLIP_Z = True  # Roblox's importer turns glTF 180 degrees about Y (glTF faces +Z, Roblox -Z); pre-turn to cancel it
+
+
+def write_glb(path: str, res: MeshResult, palette: Palette, atlas_rgb: np.ndarray | None, name: str,
+              embed: bool = True, flip_z: bool | None = None):
     """One node and mesh per Part. The textured part embeds the atlas; flat parts carry a colour factor (and an
     emissive factor for Neon) so the importer shows something sensible; the kit build script sets the real
     Material/Color in Studio anyway."""
@@ -51,13 +55,20 @@ def write_glb(path: str, res: MeshResult, palette: Palette, atlas_rgb: np.ndarra
 
     images, textures, samplers = [], [], []
     for p in res.parts:
-        if p.textured:
+        if p.textured and embed:
             if not textures:
                 iv = add_view(png_bytes(atlas_rgb))
                 images.append({"bufferView": iv, "mimeType": "image/png", "name": f"{name}_atlas"})
                 samplers.append({"magFilter": 9728, "minFilter": 9986, "wrapS": 33071, "wrapT": 33071})
                 textures.append({"source": 0, "sampler": 0})
             mat = {"name": p.name, "pbrMetallicRoughness": {"baseColorTexture": {"index": 0},
+                                                             "baseColorFactor": [1, 1, 1, 1.0 - p.transparency],
+                                                             "metallicFactor": 0.0, "roughnessFactor": 1.0}}
+            if p.transparency > 0:
+                mat["alphaMode"] = "BLEND"
+        elif p.textured:
+            # no embedded image: UVs still go up; BuildStages/KitLoader set TextureID to the area atlas
+            mat = {"name": p.name, "pbrMetallicRoughness": {"baseColorFactor": [1, 1, 1, 1.0 - p.transparency],
                                                              "metallicFactor": 0.0, "roughnessFactor": 1.0}}
         else:
             r, g, b = palette.rgb(p.role)
@@ -68,12 +79,17 @@ def write_glb(path: str, res: MeshResult, palette: Palette, atlas_rgb: np.ndarra
             if p.transparency > 0:
                 mat["alphaMode"] = "BLEND"
         materials.append(mat)
-        pa = add_acc(p.positions.astype(np.float32), 5126, "VEC3", 34962, minmax=True)
-        na = add_acc(p.normals.astype(np.float32), 5126, "VEC3", 34962)
+        pos, nrm, idx = p.positions.astype(np.float32), p.normals.astype(np.float32), p.indices
+        if (GLB_FLIP_Z if flip_z is None else flip_z):
+            # measured 11 Dec 2026 with EditableMesh on an imported glyph: the importer maps (x, y, z) to (-x, y, -z),
+            # a half turn about Y (no mirror). Pre-turn the same way; a rotation keeps the triangle winding.
+            pos = pos * np.array([-1, 1, -1], np.float32)
+            nrm = nrm * np.array([-1, 1, -1], np.float32)
+        pa = add_acc(pos, 5126, "VEC3", 34962, minmax=True)
+        na = add_acc(nrm, 5126, "VEC3", 34962)
         attrs = {"POSITION": pa, "NORMAL": na}
         if p.textured:
             attrs["TEXCOORD_0"] = add_acc(p.uvs.astype(np.float32), 5126, "VEC2", 34962)
-        idx = p.indices
         if idx.max() < 65536:
             ia = add_acc(idx.astype(np.uint16), 5123, "SCALAR", 34963)
         else:
@@ -83,7 +99,8 @@ def write_glb(path: str, res: MeshResult, palette: Palette, atlas_rgb: np.ndarra
         nodes.append({"name": p.name, "mesh": len(meshes) - 1})
 
     gltf = {
-        "asset": {"version": "2.0", "generator": "voxkit (Splat and Tame)"},
+        "asset": {"version": "2.0", "generator": "voxkit (Splat and Tame)",
+                  "extras": {"voxkitFlipZ": bool(GLB_FLIP_Z if flip_z is None else flip_z)}},
         "scene": 0,
         "scenes": [{"name": name, "nodes": list(range(len(nodes)))}],
         "nodes": nodes, "meshes": meshes, "materials": materials,
