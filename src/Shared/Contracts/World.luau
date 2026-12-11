@@ -37,7 +37,10 @@ World.StageParts = {
 	Chest = "Chest", -- Model with ProximityPrompt
 	EggAltar = "EggAltar", -- Model (Outpost/Summit only)
 	Stands = "Stands", -- Folder of UpgradeStand Models (Outpost only)
-	BouncePad = "BouncePad", -- Parts, attribute LaunchVelocity (Vector3)
+	BouncePad = "BouncePad", -- Parts, attribute LaunchVelocity (Vector3, server clamps magnitude to 150)
+	GliderPad = "GliderPad", -- Part (last stage of an island): glides to the next island's _01 Waypoint
+	GateBarrier = "Barrier", -- Part inside the Gate model: anchor for the client barrier
+	GateSign = "Sign", -- Part inside the Gate model with a SurfaceGui face (-Z)
 }
 
 -- Attributes on each stage Model
@@ -74,6 +77,8 @@ World.Tags = {
 	BouncePad = "BouncePad",
 	KitPiece = "KitPiece", -- attributes KitId, Palette
 	Landmark = "Landmark", -- attribute IslandId
+	SpawnZone = "SpawnZone", -- stage spawn Parts, attribute StageId (WorldService.getStageSpawnZones)
+	GliderPad = "GliderPad", -- attribute StageId
 }
 
 -- Attributes on live creature Models (server sets, client reads; never trusted from the client)
@@ -98,6 +103,10 @@ World.PlayerAttributes = {
 	DataReady = "DataReady", -- boolean
 	CurrentStage = "CurrentStage", -- string StageId whose StageZone holds the root, or "Home"; server updates every 0.5 s
 	HighestStage = "HighestStage", -- integer, PlayerData.highestStage
+	GlideStart = "GlideStart", -- number, workspace:GetServerTimeNow() when a glide began
+	GlideDuration = "GlideDuration", -- number seconds
+	GlideFrom = "GlideFrom", -- Vector3
+	GlideTo = "GlideTo", -- Vector3
 	EquippedPets = "EquippedPets", -- string "creatureId:rarity:finish:level;..." (max 7 entries), for follow rendering
 }
 
