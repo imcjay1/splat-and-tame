@@ -1,0 +1,151 @@
+{
+  "name": "C_GroundAccent_Humbug_B",
+  "kitId": "C_GroundAccent_Humbug_B",
+  "def": "tools/voxel/defs/candy/C_GroundAccent.py",
+  "variant": "Humbug_B",
+  "group": "candy",
+  "category": "tile",
+  "example": false,
+  "tier": "S",
+  "texture": "unique",
+  "textureReason": "over budget with the area atlas",
+  "sharedTris": 570,
+  "tags": [
+    "candy",
+    "ground",
+    "walkable",
+    "tileable"
+  ],
+  "solid": false,
+  "island": "candy",
+  "palettes": [
+    "candy_a",
+    "candy_ab",
+    "candy_b",
+    "candy_bb",
+    "candy_c",
+    "candy_cb",
+    "candy_d",
+    "candy_db",
+    "candy_e",
+    "candy_eb"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    32,
+    8,
+    32
+  ],
+  "span": 32,
+  "footprintStuds": [
+    16.0,
+    4.0,
+    16.0
+  ],
+  "meshSizeStuds": [
+    16.0,
+    4.0,
+    16.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -2.0,
+    -0.0
+  ],
+  "groundY": 4.0,
+  "closedSides": [
+    "+x",
+    "-x",
+    "+z",
+    "-z"
+  ],
+  "tris": 4,
+  "budget": 200,
+  "overBudget": false,
+  "voxelCount": 8192,
+  "roles": [
+    "grass",
+    "grass.light",
+    "grass.shade",
+    "soil",
+    "soil.shade",
+    "trim"
+  ],
+  "atlas": {
+    "width": 512,
+    "height": 256,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "C_GroundAccent_Humbug_B",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 4,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        16.0,
+        4.0,
+        16.0
+      ],
+      "centre": [
+        0.0,
+        2.0,
+        0.0
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [
+    {
+      "c": [
+        0.0,
+        2.0,
+        0.0
+      ],
+      "s": [
+        16.0,
+        4.0,
+        16.0
+      ]
+    }
+  ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
+  "geometryHash": "719dc67ffec44ad0",
+  "glbHash": "7e4907a354c70570",
+  "textureHash": {
+    "candy_a": "0761756ebab5ff1e",
+    "candy_ab": "87f23eeecbc5646b",
+    "candy_b": "cd05da4e47b62dd6",
+    "candy_bb": "d92ae129b89b69bd",
+    "candy_c": "a57bdacadf5f1540",
+    "candy_cb": "4badaf567ad25372",
+    "candy_d": "9612bec894c86d7f",
+    "candy_db": "469bdf15d16eca6c",
+    "candy_e": "43b9742aa6cfebf1",
+    "candy_eb": "e0a3fa1aa44f0926"
+  },
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/C_GroundAccent_Humbug_B.glb",
+    "texture:candy_a": "assets/kit/textures/C_GroundAccent_Humbug_B__candy_a.png",
+    "texture:candy_ab": "assets/kit/textures/C_GroundAccent_Humbug_B__candy_ab.png",
+    "texture:candy_b": "assets/kit/textures/C_GroundAccent_Humbug_B__candy_b.png",
+    "texture:candy_bb": "assets/kit/textures/C_GroundAccent_Humbug_B__candy_bb.png",
+    "texture:candy_c": "assets/kit/textures/C_GroundAccent_Humbug_B__candy_c.png",
+    "texture:candy_cb": "assets/kit/textures/C_GroundAccent_Humbug_B__candy_cb.png",
+    "texture:candy_d": "assets/kit/textures/C_GroundAccent_Humbug_B__candy_d.png",
+    "texture:candy_db": "assets/kit/textures/C_GroundAccent_Humbug_B__candy_db.png",
+    "texture:candy_e": "assets/kit/textures/C_GroundAccent_Humbug_B__candy_e.png",
+    "texture:candy_eb": "assets/kit/textures/C_GroundAccent_Humbug_B__candy_eb.png"
+  },
+  "timings": {
+    "build": 0.001,
+    "mesh": 0.012,
+    "bake": 0.099,
+    "render": 0.147
+  }
+}

@@ -27,6 +27,7 @@ Terrain ideas, one per stage (the kit is palette-skinned, so Candy_A..E recolour
 from __future__ import annotations
 
 import json
+import math
 import os
 
 import numpy as np
@@ -274,6 +275,8 @@ def fill_open(self, pool, target=0.12, max_add=90, budget=38500, low=("C_Gumdrop
                 if not self.level_ok(x, z, min(r, 4)):
                     continue
                 if self.prop(kk, x, z, solid=False):
+                    if kk == k and foot(k)[1] >= 6 and getattr(self, "_clump", True):
+                        self.satellites(x, z, r)
                     ok = True
                     break
             if ok:
@@ -284,7 +287,39 @@ def fill_open(self, pool, target=0.12, max_add=90, budget=38500, low=("C_Gumdrop
     return added
 
 
+ACCENT = "C_GroundAccent_"
+SAT = ("C_GumdropBush_S_A", "C_GumdropBush_S_B", "C_GumdropBush_S_C", "C_ChocolateRock_S_A")
+
+
 class CandyStage(Stage):
+    zones: list = None
+    nodes: list = None
+
+    def lay_path(self, nodes, variant="A", in_edge=None, out_edge=None):
+        self.nodes = list(nodes)
+        return Stage.lay_path(self, nodes, variant, in_edge, out_edge)
+
+    def ground(self, use_32=False):
+        """16-stud tiles only (the 32-stud sprinkle block would hide the accents); accent zones first, then dapple."""
+        for (x, z, r, style) in (self.zones or []):
+            for i in range(8):
+                for j in range(8):
+                    cx, cz = self.tile_centre(i, j)
+                    if max(abs(cx - x), abs(cz - z)) <= r and (i, j) not in self.tiles and (i, j) not in self.no_ground:
+                        self.tiles[(i, j)] = (ACCENT + style, 90 * int(self.rng.integers(4)), None, "ground")
+        Stage.ground(self, use_32=False)
+
+    def satellites(self, x, z, r, pool=SAT, n=None):
+        """A few low props round a placed centrepiece, so the fill reads as clumps rather than single props."""
+        n = int(self.rng.integers(3, 5)) if n is None else n
+        a0 = float(self.rng.uniform(0, 6.283))
+        for q in range(n):
+            ang = a0 + q * 6.283 / n
+            rr = r + 4.5
+            bx, bz = round(x + rr * math.cos(ang)), round(z + rr * math.sin(ang))
+            if self.level_ok(bx, bz, 3) and not self.in_vista(bx, bz, 4):
+                self.prop(pool[int(self.rng.integers(len(pool)))], bx, bz, solid=False)
+
     def prop(self, k, x, z, *a, **kw):
         # props under 2 studs do not count toward open-floor cover: do not let them crowd out the ones that do
         if foot(k)[1] < 2:
@@ -298,11 +333,39 @@ class CandyStage(Stage):
 
 # ---------------------------------------------------------------------------------------------------------------------
 # helpers
-def T(spec, sid, ground="sprinkle", **over):
+ZONES = {
+ 1: [(-40, -40, 16, 'Icing_A'), (0, 40, 16, 'Drift_A'), (48, 32, 16, 'Picnic_A')],
+  2: [(0, -32, 16, 'Icing_B'), (-40, 40, 16, 'Cookie_A'), (48, -40, 16, 'Drift_B')],
+  3: [(-48, 48, 16, 'Picnic_B'), (40, -40, 16, 'Cookie_B')],
+  4: [(-40, -40, 16, 'Picnic_A'), (-40, 40, 16, 'Drift_A')],
+  5: [(32, -24, 16, 'Cookie_B'), (48, 48, 16, 'Picnic_A'), (-40, -24, 16, 'Icing_A')],
+  6: [(24, -40, 16, 'Humbug_A'), (48, 48, 16, 'Humbug_B')],
+  7: [(-40, -40, 16, 'Drift_B'), (40, 40, 16, 'Icing_A'), (0, 32, 16, 'Picnic_A')],
+  8: [(30, -40, 16, 'Humbug_A'), (-40, 40, 16, 'Drift_A')],
+  9: [(16, -24, 16, 'Humbug_B'), (48, 48, 16, 'Cookie_B')],
+  10: [(16, 40, 16, 'Picnic_B'), (-40, -40, 16, 'Cookie_A'), (40, -24, 16, 'Drift_A')],
+  11: [(40, -48, 16, 'Humbug_A'), (-40, 40, 16, 'Drift_B')],
+  12: [(24, 10, 16, 'Cookie_A'), (40, -40, 16, 'Icing_B')],
+  13: [(32, 8, 16, 'Cookie_B'), (-40, 40, 16, 'Drift_A')],
+  14: [(24, 0, 16, 'Icing_A'), (-40, -40, 16, 'Picnic_B')],
+  15: [(-40, -40, 16, 'Picnic_A'), (40, -40, 16, 'Drift_B')],
+  16: [(-40, 40, 16, 'Cookie_B'), (28, 0, 16, 'Picnic_B')],
+  17: [(-32, -16, 16, 'Cookie_B'), (40, 40, 16, 'Drift_A')],
+  18: [(-40, -24, 16, 'Icing_B'), (40, -24, 16, 'Icing_A'), (0, 40, 16, 'Humbug_A')],
+  19: [(48, -40, 16, 'Humbug_B'), (-40, 40, 16, 'Drift_A')]}
+
+
+def T(spec, sid, ground="sprinkle", accents=(), frac=0.3, **over):
     th = dict(spec.params["theme"])
     th.update(GROUNDS[ground])
+    if accents:
+        th["ground_detail"] = [ACCENT + a for a in accents]
+        th["ground_detail_frac"] = frac
     th.update(over)
-    return CandyStage(spec, sid, theme=th)
+    s = CandyStage(spec, sid, theme=th)
+    s.zones = list(ZONES.get(sid, []))
+    s.heroes = []
+    return s
 
 
 def toward(x, z, tx, tz) -> int:
@@ -313,14 +376,9 @@ def toward(x, z, tx, tz) -> int:
 
 
 def patch(s, kit, bi, bj, yaw=None):
-    """A 32-stud accent tile on block (bi, bj) (0..3) of flat ground; call after terrain, before ground()."""
-    i, j = 2 * bi, 2 * bj
-    hs = {float(s.h[i + a, j + b]) for a in (0, 1) for b in (0, 1)}
-    assert len(hs) == 1, (s.sid, bi, bj, hs)
-    for a in (0, 1):
-        for b in (0, 1):
-            s.tiles[(i + a, j + b)] = (None, 0, None, "ground")
-    s.add(kit, -48 + 32 * bi, hs.pop() - 4, -48 + 32 * bj, 90 * int(s.rng.integers(4)) if yaw is None else yaw, cls="ground")
+    """An accent plaza on a 2 x 2 block of tiles (bi, bj in 0..3); kept for the v2 call sites (cookie, icing, sprinkle styles)."""
+    style = "Cookie_A" if "Cookie" in kit else "Icing_B" if "Icing" in kit else "Drift_A"
+    s.zones.append((-48 + 32 * bi, -48 + 32 * bj, 16, style))
 
 
 def tile16(s, kit, i, j, yaw=None):
@@ -328,6 +386,7 @@ def tile16(s, kit, i, j, yaw=None):
 
 
 def hero(s, kit, x, z, yaw=None, y=None, col=None):
+    s.heroes.append((x, z, kit))
     return s.prop(kit, x, z, yaw, role="setPiece", force=True, y=y, col=col, cls="XL")
 
 
@@ -344,8 +403,41 @@ def trees(s, kits, spots, col="trunk", force=True):
         s.prop(kits[n % len(kits)], sp[0], sp[1], None, col=col, force=force, **({"y": sp[2]} if len(sp) > 2 else {}))
 
 
+def avenue(s, pool, off=12, every=1, skip=()):
+    """A row of matched props down both sides of the path (the stage's signature planting)."""
+    nodes = s.nodes or []
+    for n, c in enumerate(nodes):
+        if n % every or n in skip:
+            continue
+        x, z = s.node_xz(c)
+        a = nodes[max(n - 1, 0)]
+        b = nodes[min(n + 1, len(nodes) - 1)]
+        horiz = a[1] == b[1]
+        for side in (-1, 1):
+            px, pz = (x, z + side * off) if horiz else (x + side * off, z)
+            k = pool[(n + (side > 0)) % len(pool)]
+            if s.in_vista(px, pz, 6) and foot(k)[1] > 3:
+                continue
+            if s.level_ok(px, pz, 4):
+                s.prop(k, px, pz, None, solid=False)
+
+
+def ring_round(s, x, z, r, pool, n=6, y=None):
+    """A bed of low props round a set-piece."""
+    for q in range(n):
+        ang = 6.283 * q / n + 0.4
+        px, pz = round(x + r * math.cos(ang)), round(z + r * math.sin(ang))
+        if s.level_ok(px, pz, 3):
+            s.prop(pool[q % len(pool)], px, pz, None, solid=False, **({"y": y} if y is not None else {}))
+
+
 def finish(s, groves=None, small=SPRINKLES, n_small=10, patches=None, n_patches=0, fill=("C_GumdropBush_M_A", "C_ChocolateRock_M_A"),
-           spawn=None, budget=37500, target=0.10, tufts=None):
+           spawn=None, budget=37500, target=0.10, tufts=None, lane=None, bed=BUSH_S, lane_off=12):
+    if lane:
+        avenue(s, lane, off=lane_off)
+    for (hx, hz, hk) in s.heroes[:1]:
+        w, h_, d = foot(hk)
+        ring_round(s, hx, hz, max(w, d) / 2 + 6, bed, n=6, y=s.h_at(hx, hz))
     if groves:
         s.groves(groves[0], groves[1], groves[2], budget=budget - 4000)
     if patches and n_patches:
@@ -376,7 +468,7 @@ def licorice_fence(s, x0, z0, x1, z1, gaps=()):
 
 # ---------------------------------------------------------------------------------------------------------------------
 def candy_01(spec):
-    s = T(spec, "Candy_01", "sprinkle")
+    s = T(spec, "Candy_01", "sprinkle", accents=('Drift_A', 'Icing_A'))
     s.notes = ["Sprinkle Landing: arrival by glider onto a sprinkle beach (south rim). A frosted dune (+8) in the entry cone carries",
                "the giant ice-cream cone; Sherbet Falls pour off the massif (40 studs) into a pool beside it. Outpost on the east beach."]
     s.raise_rect(0, 0, 2, 2, 8)
@@ -399,12 +491,12 @@ def candy_01(spec):
     dress(s, [("C_LicoriceReeds_A", 8, -34), ("C_ChocolateRock_M_A", 6, -46), ("C_GumdropBush_L_A", -10, -8),
               ("C_GumdropBush_M_B", 58, 8), ("C_GumdropBush_M_C", 52, 56)])
     trees(s, TREES, [(-52, 30, 0), (-52, 56, 0), (52, -22, 0), (-20, -50, 8), (-56, -50, 8)])
-    return finish(s, groves=(3, POPS_L, BUSH_M), fill=("C_GumdropBush_M_A", "C_ChocolateRock_M_A"),
+    return finish(s, lane=POPS_M, groves=(3, POPS_L, BUSH_M), fill=("C_GumdropBush_M_A", "C_ChocolateRock_M_A"),
                   spawn=[{"p": [0, 0, 32], "size": [96, 12, 56]}, {"p": [-30, 0, -4], "size": [40, 12, 24]}])
 
 
 def candy_02(spec):
-    s = T(spec, "Candy_02", "sprinkle")
+    s = T(spec, "Candy_02", "sprinkle", accents=('Cookie_A', 'Drift_B'))
     s.notes = ["Gumdrop Garden: a three-tier gumdrop mound (+4, +8) in the entry cone with the Gumdrop Tower on top, ringed by",
                "gumdrop beds; the path loops round the south of the mound; mint lawns."]
     s.raise_rect(2, 0, 5, 3, 4)
@@ -425,7 +517,7 @@ def candy_02(spec):
               ("C_GumdropBush_M_B", 32, -40, None, 4), ("C_Lollipop_M_A", -44, 30), ("C_Lollipop_M_B", -48, 56),
               ("C_CandyCane_Post_A", 14, 28), ("C_CandyCane_Post_B", -14, 28)])
     trees(s, TREES, [(-52, -48), (52, -52), (54, 6), (-56, 24)])
-    return finish(s, groves=(4, POPS_L, BUSH_M), fill=("C_GumdropBush_M_B", "C_GumdropBush_S_A"))
+    return finish(s, lane=("C_Lollipop_M_A", "C_CandyCane_Post_A"), groves=(4, POPS_L, BUSH_M), fill=("C_GumdropBush_M_B", "C_GumdropBush_S_A"))
 
 
 def candy_03(spec):
@@ -448,7 +540,7 @@ def candy_03(spec):
     dress(s, [("C_WaferBlock_A", -20, 40, 0, 8), ("C_WaferBlock_B", -20, 52, 0, 8), ("C_Lollipop_L_A", -20, 20, 0, 4),
               ("C_WaferBlock_B", 30, -30), ("C_WaferBlock_A", 38, -44), ("C_WaferBlock_C", 50, -20), ("C_Lollipop_M_B", 50, 44)])
     trees(s, TREES, [(-52, -48), (-20, -52), (24, -46), (54, -56)])
-    return finish(s, groves=(3, POPS_M, BUSH_M), fill=("C_WaferBlock_A", "C_GumdropBush_M_A"))
+    return finish(s, lane=("C_WaferBlock_B", "C_CandyCane_Post_A"), groves=(3, POPS_M, BUSH_M), fill=("C_WaferBlock_A", "C_GumdropBush_M_A"))
 
 
 
@@ -457,14 +549,14 @@ def windmill(s, x, z, yaw=0, v="A", y=None, role=None):
     pc = s.prop(f"C_CandyWindmill_{v}", x, z, yaw, role=role, force=True, y=y, cls="XL")
     fx, fz = {0: (0, -1), 90: (-1, 0), 180: (0, 1), 270: (1, 0)}[yaw]
     base = pc["p"][1]
-    s.add(f"C_CandyWindmill_Sails_{v if v != 'A' else 'A'}", x + fx * 9.5, base + 3, z + fz * 9.5, yaw, cls="detail",
+    s.add(f"C_CandyWindmill_Sails_{v if v != 'A' else 'A'}", x + fx * 8.5, base + 3, z + fz * 8.5, yaw, cls="detail",
           note="spins about local Z; hub at local (0, 12, 0)")
     return pc
 
 
 # ---------------------------------------------------------------------------------------------------------------------
 def candy_04(spec):
-    s = T(spec, "Candy_04", "sprinkle")
+    s = T(spec, "Candy_04", "sprinkle", accents=('Drift_B', 'Picnic_A'))
     s.notes = ["Lemonade Lagoon: a 20-tile fizzy lagoon fills the east of the cell; the Lemonade Fountain stands in it, reached by lemon-slice",
                "rafts (walkable) from the shore; the chest is on the last raft. The path walks the west shore."]
     s.pool(4, 1, 7, 5)
@@ -489,11 +581,11 @@ def candy_04(spec):
               ("C_CandyCane_Post_A", -14, 14), ("C_CandyCane_Post_B", -14, -14), ("C_Lollipop_M_A", -22, 30),
               ("D_Bench_A", -22, -22, 90), ("D_BalloonCluster_A", -22, 8), ("C_GumdropBush_L_A", -44, 30)])
     trees(s, TREES, [(-52, -48), (-52, 54), (-16, -50), (-24, 52)])
-    return finish(s, groves=(3, POPS_L, BUSH_M), fill=("C_GumdropBush_M_A", "C_ChocolateRock_M_A"), n_small=6)
+    return finish(s, lane=POPS_M, groves=(3, POPS_L, BUSH_M), fill=("C_GumdropBush_M_A", "C_ChocolateRock_M_A"), n_small=6)
 
 
 def candy_05(spec):
-    s = T(spec, "Candy_05", "sprinkle")
+    s = T(spec, "Candy_05", "sprinkle", accents=('Cookie_B', 'Icing_A'))
     s.notes = ["Cupcake Hill: an iced hill (+8, +12 crown) in the east carries the Cupcake Tower; the outpost (cupcake house, stands, altar)",
                "sits on the south lawn; the path loops the west side of the hill."]
     s.raise_rect(4, 1, 7, 4, 8)
@@ -514,7 +606,7 @@ def candy_05(spec):
               ("C_GumdropBush_L_A", 10, 10), ("C_GumdropBush_M_B", 58, 8), ("D_Bunting_A", -14, 52, 0),
               ("C_CandyCane_Post_A", -14, 34), ("C_CandyCane_Post_B", -14, 10)])
     trees(s, TREES, [(-52, -46), (-52, 22), (-52, 50), (-8, -52)])
-    return finish(s, groves=(2, POPS_L, BUSH_M), fill=("C_Lollipop_M_A", "C_MarshmallowStack_A", "C_GumdropBush_S_A"), n_small=6,
+    return finish(s, lane=("C_Lollipop_M_C", "C_CandyCane_Post_B"), groves=(2, POPS_L, BUSH_M), fill=("C_Lollipop_M_A", "C_MarshmallowStack_A", "C_GumdropBush_S_A"), n_small=6,
                   spawn=[{"p": [-20, 0, 8], "size": [70, 12, 96]}, {"p": [30, 0, 40], "size": [60, 12, 40]}])
 
 
@@ -544,12 +636,12 @@ def candy_06(spec):
     dress(s, [("C_Lollipop_L_A", -20, -8), ("C_Lollipop_M_C", 14, 30), ("C_ChocolateRock_L_A", -44, 6), ("C_ChocolateRock_M_A", 40, 26),
               ("C_CandyCane_M_A", -8, 24), ("C_GumdropBush_M_A", 52, 8)])
     trees(s, TREES[:2], [(-52, -50), (-8, -52), (46, 40)])
-    return finish(s, groves=(2, POPS_L, BUSH_M), small=SPRINKLES, n_small=6, fill=("C_LicoriceReeds_A", "C_ChocolateRock_M_A"),
+    return finish(s, lane=CANES_M, groves=(2, POPS_L, BUSH_M), small=SPRINKLES, n_small=6, fill=("C_LicoriceReeds_A", "C_ChocolateRock_M_A"),
                   spawn=[{"p": [-14, 0, 0], "size": [84, 12, 100]}])
 
 
 def candy_07(spec):
-    s = T(spec, "Candy_07", "sprinkle")
+    s = T(spec, "Candy_07", "sprinkle", accents=('Drift_A', 'Icing_B'))
     s.notes = ["Marshmallow Meadow: four soft pillow mounds (+4) at the corners, marshmallow stacks and the Marshmallow Gate across the path;",
                "FlockNest on the north-west pillow."]
     s.raise_rect(0, 1, 2, 2, 4)
@@ -575,11 +667,11 @@ def candy_07(spec):
     dress(s, [("C_Lollipop_M_A", -16, 40), ("C_Lollipop_M_B", 14, 40), ("D_Bunting_A", 0, 30, 0), ("C_CandyCane_Post_A", 20, 8),
               ("C_GumdropBush_L_A", 34, 20), ("D_PicnicBlanket_A", -30, 14)])
     trees(s, TREES, [(-52, -52), (-20, -52), (30, -50), (52, 46)])
-    return finish(s, groves=(2, POPS_L, BUSH_M), fill=("C_MarshmallowStack_A", "C_GumdropBush_S_A"), n_small=6)
+    return finish(s, lane=MALLOW, groves=(2, POPS_L, BUSH_M), fill=("C_MarshmallowStack_A", "C_GumdropBush_S_A"), n_small=6)
 
 
 def candy_08(spec):
-    s = T(spec, "Candy_08", "sprinkle")
+    s = T(spec, "Candy_08", "sprinkle", accents=('Humbug_B', 'Drift_B'))
     s.notes = ["Candy Cane Forest: a two-tier escarpment (+4, +8) of 20 to 33-stud candy canes along the north, the path in the valley;",
                "the tall cane (the set-piece) stands on the north bank by the exit."]
     s.raise_rect(0, 0, 7, 1, 8)
@@ -601,7 +693,7 @@ def candy_08(spec):
         s.prop(k, x, z, None, col="trunk", force=True, y=y)
         n += 1
     s.scatter(["C_CandyCane_Post_A", "C_CandyCane_Post_B"] + POPS_M, 10, spacing=3, solid=False)
-    return finish(s, groves=(4, CANES_L + POPS_L, BUSH_M), fill=("C_GumdropBush_M_B", "C_CandyCane_Post_A"), n_small=6)
+    return finish(s, lane=CANES_M, groves=(4, CANES_L + POPS_L, BUSH_M), fill=("C_GumdropBush_M_B", "C_CandyCane_Post_A"), n_small=6)
 
 def candy_09(spec):
     s = T(spec, "Candy_09", "licorice")
@@ -616,17 +708,22 @@ def candy_09(spec):
     s.vista("N", along=-34, width=40)
     for x, z in ((-10, 26), (-10, 40), (-10, 54)):
         s.bounce_pad(x, z, (30, 12, 40))
+    # ballistic launch (gravity 196.2, a root 3 studs above its feet): land on the +12 platform at (28, z) after t seconds
+    for bp in s.func["bouncePads"]:
+        px, py, pz = bp["p"]
+        t_air = (92 + math.sqrt(92 ** 2 - 2 * 196.2 * 12)) / 196.2
+        bp["launch"] = [round((28 - px) / t_air, 1), 92, 0.0]
     s.chest(44, 44, 270, y=12)
     s.prop("C_TaffyMachine_B", 40, 30, 180, solid=True, force=True, y=12, cls="L")
     dress(s, [("C_CandyJar_A", -44, -30), ("C_CandyJar_B", -40, -20), ("C_CandyJar_C", 38, -40), ("D_Crates_A", -20, -40),
               ("D_Barrels_A", -30, -44), ("D_Barrels_B", 40, -20), ("D_Crates_B", 52, -10), ("C_LicoriceFence_Post_A", -50, 10),
               ("D_Pinwheel_A", 20, 50, 0, 12), ("D_LampString_A", 30, 22, 0, 12), ("C_JellyCube_L_A", 52, 20)])
     trees(s, TREES, [(-52, -52), (-52, 52), (-22, 52), (52, -52)])
-    return finish(s, groves=(3, POPS_L, BUSH_M), fill=("C_JellyCube_M_A", "C_ChocolateRock_M_A"), n_small=6)
+    return finish(s, lane=("C_CandyJar_A", "C_LicoriceFence_Post_A"), groves=(3, POPS_L, BUSH_M), fill=("C_JellyCube_M_A", "C_ChocolateRock_M_A"), n_small=6)
 
 
 def candy_10(spec):
-    s = T(spec, "Candy_10", "sprinkle")
+    s = T(spec, "Candy_10", "sprinkle", accents=('Icing_A', 'Drift_B'))
     s.notes = ["Jelly Bay: a jelly-blue bay laps the south of the cell; a wafer peninsula carries the Candy Windmill out over the water.",
                "Outpost (Jelly Pod, Alpha Taffycat) in the north-west corner."]
     s.pool(1, 5, 3, 7)
@@ -647,7 +744,7 @@ def candy_10(spec):
     dress(s, [("C_LicoriceReeds_A", -52, 24, None, -2), ("C_LicoriceReeds_B", 56, 24), ("C_LemonSliceRaft_A", -20, 40, None, -2),
               ("D_Bench_A", 34, -10, 270), ("D_BalloonCluster_A", 20, -40), ("C_CandyJar_A", 44, -44)])
     trees(s, TREES, [(52, -54), (-20, -54), (24, -52)])
-    return finish(s, groves=(3, POPS_L, BUSH_M), fill=("C_GumdropBush_M_A", "C_JellyCube_M_A"), n_small=6)
+    return finish(s, lane=POPS_M, groves=(3, POPS_L, BUSH_M), fill=("C_GumdropBush_M_A", "C_JellyCube_M_A"), n_small=6)
 
 
 def candy_11(spec):
@@ -677,11 +774,11 @@ def candy_11(spec):
               ("C_ChocolateRock_L_B", 56, 44), ("C_ChocolateRock_M_A", 40, 30), ("C_CookieStone_B", 30, 52), ("C_LicoriceReeds_A", -16, -20),
               ("C_ChocolateRock_M_C", -50, 40), ("D_Cairn_A", 52, 10)])
     trees(s, TREES, [(-54, 54), (-20, 54), (54, 54)])
-    return finish(s, groves=(2, POPS_L, BUSH_M), fill=("C_Lollipop_M_A", "C_MarshmallowStack_A", "C_LicoriceReeds_A"), n_small=6)
+    return finish(s, lane=("C_CandyCane_Post_A", "C_ChocolateRock_M_B"), groves=(2, POPS_L, BUSH_M), fill=("C_Lollipop_M_A", "C_MarshmallowStack_A", "C_LicoriceReeds_A"), n_small=6)
 
 
 def candy_12(spec):
-    s = T(spec, "Candy_12", "sprinkle")
+    s = T(spec, "Candy_12", "sprinkle", accents=('Cookie_A', 'Drift_A'))
     s.notes = ["Rock Candy Caves: a rock-candy terrace (+8) in the north-east with cave mouths in the west wall; the Sphinx guards",
                "the S-bend path. FlockNest on the terrace."]
     s.raise_rect(5, 0, 7, 2, 8)
@@ -701,11 +798,11 @@ def candy_12(spec):
               ("C_RockCandyWall_A", 30, -20, 0, 8), ("C_RockCandy_Cluster_C", -24, 18), ("C_RockCandy_Cluster_A", -36, -10),
               ("C_RockCandyWall_B", 40, 40, 90), ("C_RockCandy_Cluster_B", 54, 52), ("D_CrystalShards_A", -16, 40)])
     trees(s, TREES, [(-54, 54), (-30, -54), (20, 54)])
-    return finish(s, groves=(2, POPS_M, BUSH_M), fill=("C_RockCandy_Cluster_A", "C_GumdropBush_M_A"), n_small=6)
+    return finish(s, lane=("C_ChocolateRock_M_B", "C_Lollipop_M_A"), groves=(2, POPS_M, BUSH_M), fill=("C_RockCandy_Cluster_A", "C_GumdropBush_M_A"), n_small=6)
 
 
 def candy_13(spec):
-    s = T(spec, "Candy_13", "sprinkle")
+    s = T(spec, "Candy_13", "sprinkle", accents=('Cookie_B', 'Icing_B'))
     s.notes = ["Toffee Falls: a 40-stud fall pours off the west wall into a plunge pool; the Toffee Fall set-piece stands east of the",
                "path. Weather stage."]
     s.pool(0, 2, 1, 3)
@@ -724,11 +821,11 @@ def candy_13(spec):
               ("C_CookieStone_A", 20, -40), ("C_CandyCane_Post_A", 14, -20), ("C_CandyCane_Post_B", -14, -20), ("C_Lollipop_L_A", 52, 30),
               ("D_Windchime_A", 50, -20), ("D_Signpost_A", -14, 52)])
     trees(s, TREES, [(-54, 54), (54, -54), (52, 54), (-20, -54)])
-    return finish(s, groves=(3, POPS_L, BUSH_M), fill=("C_ChocolateRock_M_A", "C_GumdropBush_M_A"), n_small=6)
+    return finish(s, lane=("C_CandyCane_Post_A", "C_Lollipop_M_B"), groves=(3, POPS_L, BUSH_M), fill=("C_ChocolateRock_M_A", "C_GumdropBush_M_A"), n_small=6)
 
 
 def candy_14(spec):
-    s = T(spec, "Candy_14", "sprinkle")
+    s = T(spec, "Candy_14", "sprinkle", accents=('Picnic_B', 'Icing_A'))
     s.notes = ["Sorbet Slopes: a stepped sorbet hill (+4, +8, +12) east of the path carries the Donut Stack on its crown; sorbet",
                "mounds roll across the lawn."]
     s.raise_rect(5, 1, 7, 6, 4)
@@ -749,11 +846,11 @@ def candy_14(spec):
               ("C_SorbetMound_A", 52, -30, None, 4), ("C_Lollipop_M_A", 44, 46, None, 4), ("C_Lollipop_M_B", 52, 14, None, 8),
               ("D_Flag_A", 40, 0, 0, 12)])
     trees(s, TREES, [(-54, -54), (-20, -50), (-54, 54)])
-    return finish(s, groves=(2, POPS_M, BUSH_M), fill=("C_SorbetMound_B", "C_GumdropBush_M_A"), n_small=6)
+    return finish(s, lane=POPS_M, groves=(2, POPS_M, BUSH_M), fill=("C_SorbetMound_B", "C_GumdropBush_M_A"), n_small=6)
 
 
 def candy_15(spec):
-    s = T(spec, "Candy_15", "sprinkle")
+    s = T(spec, "Candy_15", "sprinkle", accents=('Drift_B', 'Picnic_A'))
     s.notes = ["Fizz Springs: three bubbling spring pools, each with a geyser; the big Soda Geyser stands in the east pool. Fizz Pod",
                "outpost in the north-west."]
     s.pool(5, 4, 6, 5)
@@ -773,7 +870,7 @@ def candy_15(spec):
         s.prop(REEDS[n % 3] if n < 5 else "C_JellyCube_M_C", x, z, None, solid=False, force=True, y=-2)
     dress(s, [("D_Bench_A", -12, 24, 90), ("C_Lollipop_M_C", -10, -30), ("C_CandyCane_Post_A", 12, 30), ("C_GumdropBush_L_B", -52, -4)])
     trees(s, TREES, [(52, 54), (-54, 20), (-54, 56)])
-    return finish(s, groves=(2, POPS_L, BUSH_M), fill=("C_Lollipop_M_B", "C_MarshmallowStack_B", "C_GumdropBush_M_B"), n_small=6)
+    return finish(s, lane=("C_CandyCane_Post_B", "C_Lollipop_M_C"), groves=(2, POPS_L, BUSH_M), fill=("C_Lollipop_M_B", "C_MarshmallowStack_B", "C_GumdropBush_M_B"), n_small=6)
 
 
 def candy_16(spec):
@@ -795,11 +892,11 @@ def candy_16(spec):
               ("D_MarketCart_A", -30, -30), ("D_Barrels_A", -50, -20), ("D_Crates_A", 14, 40), ("C_MacaronStool_Table_A", 54, 12),
               ("C_MacaronStool_Stool_A", 50, 4), ("C_MacaronStool_Stool_B", 50, 22), ("C_CandyJar_B", -40, -44)])
     trees(s, TREES, [(52, -52), (-54, -54), (-20, -54)])
-    return finish(s, groves=(2, POPS_M, BUSH_M), fill=("D_Crates_A", "C_GumdropBush_M_A"), n_small=4)
+    return finish(s, lane=("C_CandyJar_B", "C_Lollipop_M_A"), groves=(2, POPS_M, BUSH_M), fill=("D_Crates_A", "C_GumdropBush_M_A"), n_small=4)
 
 
 def candy_17(spec):
-    s = T(spec, "Candy_17", "sprinkle")
+    s = T(spec, "Candy_17", "sprinkle", accents=('Cookie_A', 'Drift_B'))
     s.notes = ["Caramel Dunes: rolling caramel dunes on two +4 shelves; the Sphinx sits on a raised plinth at the west and looks down",
                "the path. Cookie patches show through like cracked crust."]
     s.raise_rect(1, 2, 2, 3, 4)
@@ -819,11 +916,11 @@ def candy_17(spec):
               ("C_CaramelDune_B", -30, 40), ("C_CaramelDune_C", -48, -44), ("C_CookieStone_A", 20, 18), ("C_CookieStone_C", -14, 20),
               ("C_Lollipop_M_A", 22, -20), ("D_Cairn_B", 34, 16)])
     trees(s, TREES, [(-54, 54), (-20, -54), (30, -54)])
-    return finish(s, groves=(2, POPS_M, BUSH_M), fill=("C_Lollipop_M_C", "C_MarshmallowStack_C", "C_WaferBlock_A"), n_small=6)
+    return finish(s, lane=("C_Lollipop_M_C", "C_CandyCane_Post_A"), groves=(2, POPS_M, BUSH_M), fill=("C_Lollipop_M_C", "C_MarshmallowStack_C", "C_WaferBlock_A"), n_small=6)
 
 
 def candy_18(spec):
-    s = T(spec, "Candy_18", "sprinkle")
+    s = T(spec, "Candy_18", "sprinkle", accents=('Icing_B', 'Drift_A'))
     s.notes = ["Frosting Cliffs: two +12 frosted plateaus either side of a gully; a rope bridge crosses above the path and the",
                "Cupcake Tower crowns the west plateau. Frosting drips hang from the cliff faces."]
     s.raise_rect(0, 1, 2, 3, 12)
@@ -833,8 +930,10 @@ def candy_18(spec):
     s.ground()
     s.borders()
     s.lay_path([(3, 6), (3, 5), (3, 4), (3, 3), (3, 2), (3, 1), (3, 0)], "B", "S", "N")
-    s.add("T_Bridge_Rope_32_A", 0, 12, -24, 90, solid=False, cls="XL", note="rope bridge over the path")
-    s.slab([0, 12.5, -24], [32, 1, 8], "ground", "rope bridge deck")
+    s.add("T_Bridge_Rope_32_A", 0, 3, -24, 0, solid=False, cls="XL", note="rope bridge over the path")
+    s.slab([0, 11.5, -24], [32, 1, 8], "ground", "rope bridge deck (piece groundY 9, origin y 3)")
+    s.slab([0, 14, -27.5], [32, 4, 1], "prop", "rope bridge rail")
+    s.slab([0, 14, -20.5], [32, 4, 1], "prop", "rope bridge rail")
     hero(s, "C_CupcakeTower_B", -40, -24, toward(-40, -24, 0, 60), y=12)
     s.waypoint(-30, 40)
     s.vista("W", along=40, width=34)
@@ -845,11 +944,11 @@ def candy_18(spec):
     dress(s, [("C_Lollipop_L_B", -52, -44, None, 12), ("C_GumdropBush_M_A", 40, -20, None, 12), ("C_GumdropBush_L_A", 52, -4, None, 12),
               ("C_CandyCane_L_A", -50, -4, None, 12), ("C_Lollipop_M_A", 30, 40), ("C_GumdropBush_M_B", -44, 36), ("D_Bench_A", 20, 50, 0)])
     trees(s, TREES, [(-54, 54), (54, 54), (-30, 56)])
-    return finish(s, groves=(2, POPS_L, BUSH_M), fill=("C_GumdropBush_M_C", "C_Lollipop_M_A"), n_small=6)
+    return finish(s, lane=POPS_M, groves=(2, POPS_L, BUSH_M), fill=("C_GumdropBush_M_C", "C_Lollipop_M_A"), n_small=6)
 
 
 def candy_19(spec):
-    s = T(spec, "Candy_19", "sprinkle")
+    s = T(spec, "Candy_19", "sprinkle", accents=('Humbug_A', 'Drift_A'))
     s.notes = ["Lollipop Spires: terraces spiral up the north-east (+4, +8, +12) to the giant lollipop, with a lollipop forest on every",
                "level; the path runs west to the Crown."]
     s.raise_rect(4, 0, 7, 3, 4)
@@ -869,7 +968,7 @@ def candy_19(spec):
               ("C_Lollipop_L_C", 54, -8, None, 8), ("C_Lollipop_M_B", 56, -24, None, 12), ("C_Lollipop_M_C", 38, -52, None, 8),
               ("C_Lollipop_L_A", -30, 20), ("C_Lollipop_L_B", -40, -40), ("C_Lollipop_M_C", -20, -30), ("C_CandyCane_Post_A", 14, 28)])
     trees(s, TREES, [(-54, 54), (-54, -54), (54, 54)])
-    return finish(s, groves=(2, POPS_L, BUSH_M), fill=("C_Lollipop_M_A", "C_GumdropBush_M_A"), n_small=6)
+    return finish(s, lane=POPS_M, groves=(2, POPS_L, BUSH_M), fill=("C_Lollipop_M_A", "C_GumdropBush_M_A"), n_small=6)
 
 
 def candy_20(spec):
@@ -893,7 +992,7 @@ def candy_20(spec):
                     s.add("C_WaferTile_" + "ABC"[(a + b) % 3], xx, -2, zz, 90 * ((a * b) % 4), cls="ground")
                     s.add("C_Ground_Sprinkle_16_A", xx, -6, zz, 0, cls="detail", note="under the plaza paving")
                 else:
-                    s.add("C_Ground_Sprinkle_16_" + "AB"[(a + b) % 2], xx, -4, zz, 0, cls="ground")
+                    s.add(["C_Ground_Sprinkle_16_A", "C_GroundAccent_Drift_A", "C_Ground_Sprinkle_16_B", "C_GroundAccent_Icing_A", "C_GroundAccent_Picnic_A"][(3 * a + 5 * b + a * b) % 5], xx, -4, zz, 90 * ((a + 2 * b) % 4), cls="ground")
     s.slab([0, -2, 64], [128, 4, 256], "ground", "floor, both cells")
     a = json.load(open(os.path.join(REPO, "assets", "kit", "assemblies", "L_SugarloafSpire.json")))
     for p in a["pieces"]:
