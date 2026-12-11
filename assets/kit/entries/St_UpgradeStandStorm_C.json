@@ -195,18 +195,18 @@
   "collisionMode": "kit",
   "collisionLimit": 12,
   "geometryHash": "0f43dde230e80e9b",
-  "glbHash": "a353a53e33cec281",
+  "glbHash": "b865f25b3224688d",
   "textureHash": {
-    "storm_a": "175af3580d65bbe5",
-    "storm_ab": "175af3580d65bbe5",
-    "storm_b": "74f3bb0e40b701d2",
-    "storm_bb": "74f3bb0e40b701d2",
-    "storm_c": "7036d0a7907ba879",
-    "storm_cb": "7036d0a7907ba879",
-    "storm_d": "55c97fda4a90a025",
-    "storm_db": "55c97fda4a90a025",
-    "storm_e": "16ea6cc9e9483832",
-    "storm_eb": "16ea6cc9e9483832"
+    "storm_a": "b443f9c12f416efa",
+    "storm_ab": "b443f9c12f416efa",
+    "storm_b": "9d9110e94d78675b",
+    "storm_bb": "9d9110e94d78675b",
+    "storm_c": "6613be3bfbf5d60e",
+    "storm_cb": "6613be3bfbf5d60e",
+    "storm_d": "80ad47e94aaa8817",
+    "storm_db": "80ad47e94aaa8817",
+    "storm_e": "0f79152e09596452",
+    "storm_eb": "0f79152e09596452"
   },
   "spec": {},
   "sockets": {
@@ -236,22 +236,12 @@
     "texture:storm_d": "assets/kit/textures/St_UpgradeStandStorm_C__storm_d.png",
     "texture:storm_db": "assets/kit/textures/St_UpgradeStandStorm_C__storm_db.png",
     "texture:storm_e": "assets/kit/textures/St_UpgradeStandStorm_C__storm_e.png",
-    "texture:storm_eb": "assets/kit/textures/St_UpgradeStandStorm_C__storm_eb.png",
-    "preview:storm_a": "assets/kit/previews/St_UpgradeStandStorm_C__storm_a.png",
-    "preview:storm_ab": "assets/kit/previews/St_UpgradeStandStorm_C__storm_ab.png",
-    "preview:storm_b": "assets/kit/previews/St_UpgradeStandStorm_C__storm_b.png",
-    "preview:storm_bb": "assets/kit/previews/St_UpgradeStandStorm_C__storm_bb.png",
-    "preview:storm_c": "assets/kit/previews/St_UpgradeStandStorm_C__storm_c.png",
-    "preview:storm_cb": "assets/kit/previews/St_UpgradeStandStorm_C__storm_cb.png",
-    "preview:storm_d": "assets/kit/previews/St_UpgradeStandStorm_C__storm_d.png",
-    "preview:storm_db": "assets/kit/previews/St_UpgradeStandStorm_C__storm_db.png",
-    "preview:storm_e": "assets/kit/previews/St_UpgradeStandStorm_C__storm_e.png",
-    "preview:storm_eb": "assets/kit/previews/St_UpgradeStandStorm_C__storm_eb.png"
+    "texture:storm_eb": "assets/kit/textures/St_UpgradeStandStorm_C__storm_eb.png"
   },
   "timings": {
     "build": 0.001,
     "mesh": 0.002,
-    "bake": 0.047,
-    "render": 0.997
+    "bake": 0.052,
+    "render": 0.0
   }
 }

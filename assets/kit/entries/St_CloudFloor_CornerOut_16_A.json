@@ -114,18 +114,18 @@
   "collisionMode": "kit",
   "collisionLimit": 12,
   "geometryHash": "80ccb2f403881fbd",
-  "glbHash": "c208bf2047370eba",
+  "glbHash": "262ba86570f86374",
   "textureHash": {
-    "storm_a": "4e3ef9c20a69d309",
-    "storm_ab": "4e3ef9c20a69d309",
-    "storm_b": "4e3ef9c20a69d309",
-    "storm_bb": "4e3ef9c20a69d309",
-    "storm_c": "4e3ef9c20a69d309",
-    "storm_cb": "4e3ef9c20a69d309",
-    "storm_d": "4e3ef9c20a69d309",
-    "storm_db": "4e3ef9c20a69d309",
-    "storm_e": "4e3ef9c20a69d309",
-    "storm_eb": "4e3ef9c20a69d309"
+    "storm_a": "a952883a4af1a07f",
+    "storm_ab": "a952883a4af1a07f",
+    "storm_b": "a952883a4af1a07f",
+    "storm_bb": "a952883a4af1a07f",
+    "storm_c": "a952883a4af1a07f",
+    "storm_cb": "a952883a4af1a07f",
+    "storm_d": "a952883a4af1a07f",
+    "storm_db": "a952883a4af1a07f",
+    "storm_e": "a952883a4af1a07f",
+    "storm_eb": "a952883a4af1a07f"
   },
   "spec": {},
   "sockets": null,
@@ -140,22 +140,12 @@
     "texture:storm_d": "assets/kit/textures/St_CloudFloor_CornerOut_16_A__storm_d.png",
     "texture:storm_db": "assets/kit/textures/St_CloudFloor_CornerOut_16_A__storm_db.png",
     "texture:storm_e": "assets/kit/textures/St_CloudFloor_CornerOut_16_A__storm_e.png",
-    "texture:storm_eb": "assets/kit/textures/St_CloudFloor_CornerOut_16_A__storm_eb.png",
-    "preview:storm_a": "assets/kit/previews/St_CloudFloor_CornerOut_16_A__storm_a.png",
-    "preview:storm_ab": "assets/kit/previews/St_CloudFloor_CornerOut_16_A__storm_ab.png",
-    "preview:storm_b": "assets/kit/previews/St_CloudFloor_CornerOut_16_A__storm_b.png",
-    "preview:storm_bb": "assets/kit/previews/St_CloudFloor_CornerOut_16_A__storm_bb.png",
-    "preview:storm_c": "assets/kit/previews/St_CloudFloor_CornerOut_16_A__storm_c.png",
-    "preview:storm_cb": "assets/kit/previews/St_CloudFloor_CornerOut_16_A__storm_cb.png",
-    "preview:storm_d": "assets/kit/previews/St_CloudFloor_CornerOut_16_A__storm_d.png",
-    "preview:storm_db": "assets/kit/previews/St_CloudFloor_CornerOut_16_A__storm_db.png",
-    "preview:storm_e": "assets/kit/previews/St_CloudFloor_CornerOut_16_A__storm_e.png",
-    "preview:storm_eb": "assets/kit/previews/St_CloudFloor_CornerOut_16_A__storm_eb.png"
+    "texture:storm_eb": "assets/kit/textures/St_CloudFloor_CornerOut_16_A__storm_eb.png"
   },
   "timings": {
     "build": 0.003,
-    "mesh": 0.004,
-    "bake": 0.251,
-    "render": 1.443
+    "mesh": 0.008,
+    "bake": 0.27,
+    "render": 0.0
   }
 }

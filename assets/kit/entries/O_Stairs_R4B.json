@@ -32,7 +32,8 @@
     "meadow_ab",
     "storm_a",
     "storm_ab",
-    "storm_b"
+    "storm_b",
+    "storm_cb"
   ],
   "voxelSize": 0.5,
   "voxels": [
@@ -223,9 +224,10 @@
     "crystal_ab": "b68d9d592be9e3ec",
     "meadow_a": "17edf0ba34bf1a66",
     "meadow_ab": "17edf0ba34bf1a66",
-    "storm_a": "24ebfe23ec8998af",
-    "storm_ab": "24ebfe23ec8998af",
-    "storm_b": "24ebfe23ec8998af"
+    "storm_a": "d7cc47481f966034",
+    "storm_ab": "d7cc47481f966034",
+    "storm_b": "d7cc47481f966034",
+    "storm_cb": "d7cc47481f966034"
   },
   "spec": {},
   "sockets": null,
@@ -245,12 +247,13 @@
     "texture:meadow_ab": "assets/kit/textures/O_Stairs_R4B__meadow_ab.png",
     "texture:storm_a": "assets/kit/textures/O_Stairs_R4B__storm_a.png",
     "texture:storm_ab": "assets/kit/textures/O_Stairs_R4B__storm_ab.png",
-    "texture:storm_b": "assets/kit/textures/O_Stairs_R4B__storm_b.png"
+    "texture:storm_b": "assets/kit/textures/O_Stairs_R4B__storm_b.png",
+    "texture:storm_cb": "assets/kit/textures/O_Stairs_R4B__storm_cb.png"
   },
   "timings": {
     "build": 0.001,
     "mesh": 0.002,
-    "bake": 0.051,
+    "bake": 0.063,
     "render": 0.0
   },
   "roblox": {

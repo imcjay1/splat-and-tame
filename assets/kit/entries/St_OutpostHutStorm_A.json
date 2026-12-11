@@ -174,18 +174,18 @@
   "collisionMode": "kit",
   "collisionLimit": 12,
   "geometryHash": "2d50818e5ba941e9",
-  "glbHash": "0dcd7ad5a1d526a5",
+  "glbHash": "b4a5c518ee964777",
   "textureHash": {
-    "storm_a": "ae1c619160a88439",
-    "storm_ab": "ae1c619160a88439",
-    "storm_b": "3964dfc37bb84b0a",
-    "storm_bb": "3964dfc37bb84b0a",
-    "storm_c": "2234e6cc82e1f54e",
-    "storm_cb": "2234e6cc82e1f54e",
-    "storm_d": "fccca15362f8005a",
-    "storm_db": "fccca15362f8005a",
-    "storm_e": "fc527dc454ee3f18",
-    "storm_eb": "fc527dc454ee3f18"
+    "storm_a": "923cf615370746b9",
+    "storm_ab": "923cf615370746b9",
+    "storm_b": "fc9eac5d414dd4d7",
+    "storm_bb": "fc9eac5d414dd4d7",
+    "storm_c": "66863c3da238db66",
+    "storm_cb": "66863c3da238db66",
+    "storm_d": "b7eb2daf2454fbf7",
+    "storm_db": "b7eb2daf2454fbf7",
+    "storm_e": "b639bd5c8bd5c715",
+    "storm_eb": "b639bd5c8bd5c715"
   },
   "spec": {},
   "sockets": {
@@ -207,22 +207,12 @@
     "texture:storm_d": "assets/kit/textures/St_OutpostHutStorm_A__storm_d.png",
     "texture:storm_db": "assets/kit/textures/St_OutpostHutStorm_A__storm_db.png",
     "texture:storm_e": "assets/kit/textures/St_OutpostHutStorm_A__storm_e.png",
-    "texture:storm_eb": "assets/kit/textures/St_OutpostHutStorm_A__storm_eb.png",
-    "preview:storm_a": "assets/kit/previews/St_OutpostHutStorm_A__storm_a.png",
-    "preview:storm_ab": "assets/kit/previews/St_OutpostHutStorm_A__storm_ab.png",
-    "preview:storm_b": "assets/kit/previews/St_OutpostHutStorm_A__storm_b.png",
-    "preview:storm_bb": "assets/kit/previews/St_OutpostHutStorm_A__storm_bb.png",
-    "preview:storm_c": "assets/kit/previews/St_OutpostHutStorm_A__storm_c.png",
-    "preview:storm_cb": "assets/kit/previews/St_OutpostHutStorm_A__storm_cb.png",
-    "preview:storm_d": "assets/kit/previews/St_OutpostHutStorm_A__storm_d.png",
-    "preview:storm_db": "assets/kit/previews/St_OutpostHutStorm_A__storm_db.png",
-    "preview:storm_e": "assets/kit/previews/St_OutpostHutStorm_A__storm_e.png",
-    "preview:storm_eb": "assets/kit/previews/St_OutpostHutStorm_A__storm_eb.png"
+    "texture:storm_eb": "assets/kit/textures/St_OutpostHutStorm_A__storm_eb.png"
   },
   "timings": {
-    "build": 0.002,
-    "mesh": 0.006,
-    "bake": 0.117,
-    "render": 2.583
+    "build": 0.001,
+    "mesh": 0.005,
+    "bake": 0.115,
+    "render": 0.0
   }
 }

@@ -274,18 +274,18 @@
   "collisionMode": "kit",
   "collisionLimit": 12,
   "geometryHash": "b7856098e73c5a6c",
-  "glbHash": "a3c48a842fbb55f9",
+  "glbHash": "8fcd5be7655e82e1",
   "textureHash": {
-    "storm_a": "8c8da60ccbed9cd9",
-    "storm_ab": "a0fc25d8ba7655a1",
-    "storm_b": "9060f09ee64b7464",
-    "storm_bb": "71eb5256ab41e266",
-    "storm_c": "71fa7255bc771f71",
-    "storm_cb": "75fcd005b19a4f60",
-    "storm_d": "3b39178c88afec77",
-    "storm_db": "95bc16c8cf473320",
-    "storm_e": "94bb44687f470fcb",
-    "storm_eb": "9f84c69999cc2c2a"
+    "storm_a": "8d71c24da521542d",
+    "storm_ab": "14d15b1fbbdcc74d",
+    "storm_b": "67b3d874ac30ec10",
+    "storm_bb": "26e8d49cdae43592",
+    "storm_c": "725da14ec4b7bf82",
+    "storm_cb": "d004d975ed6de922",
+    "storm_d": "2d6af21ac1e4454b",
+    "storm_db": "d804f54c364908ec",
+    "storm_e": "0d2bbc1151a244fa",
+    "storm_eb": "85fb83bf504fd82f"
   },
   "spec": {},
   "sockets": null,
@@ -300,23 +300,13 @@
     "texture:storm_d": "assets/kit/textures/St_TeslaCoil_B__storm_d.png",
     "texture:storm_db": "assets/kit/textures/St_TeslaCoil_B__storm_db.png",
     "texture:storm_e": "assets/kit/textures/St_TeslaCoil_B__storm_e.png",
-    "texture:storm_eb": "assets/kit/textures/St_TeslaCoil_B__storm_eb.png",
-    "preview:storm_a": "assets/kit/previews/St_TeslaCoil_B__storm_a.png",
-    "preview:storm_ab": "assets/kit/previews/St_TeslaCoil_B__storm_ab.png",
-    "preview:storm_b": "assets/kit/previews/St_TeslaCoil_B__storm_b.png",
-    "preview:storm_bb": "assets/kit/previews/St_TeslaCoil_B__storm_bb.png",
-    "preview:storm_c": "assets/kit/previews/St_TeslaCoil_B__storm_c.png",
-    "preview:storm_cb": "assets/kit/previews/St_TeslaCoil_B__storm_cb.png",
-    "preview:storm_d": "assets/kit/previews/St_TeslaCoil_B__storm_d.png",
-    "preview:storm_db": "assets/kit/previews/St_TeslaCoil_B__storm_db.png",
-    "preview:storm_e": "assets/kit/previews/St_TeslaCoil_B__storm_e.png",
-    "preview:storm_eb": "assets/kit/previews/St_TeslaCoil_B__storm_eb.png"
+    "texture:storm_eb": "assets/kit/textures/St_TeslaCoil_B__storm_eb.png"
   },
   "timings": {
-    "build": 0.045,
-    "mesh": 0.013,
-    "bake": 0.204,
-    "render": 1.381
+    "build": 0.018,
+    "mesh": 0.012,
+    "bake": 0.187,
+    "render": 0.0
   },
   "roblox": {
     "model": null,

@@ -1,0 +1,243 @@
+{
+  "name": "St_Stream_Bend_B",
+  "kitId": "St_Stream_Bend_B",
+  "def": "tools/voxel/defs/storm/St_Stream_Bend.py",
+  "variant": "B",
+  "group": "storm",
+  "category": "tile",
+  "example": false,
+  "tier": "S",
+  "texture": "unique",
+  "textureReason": "over budget with the area atlas",
+  "sharedTris": 1016,
+  "tags": [
+    "terrain",
+    "water",
+    "tileable"
+  ],
+  "solid": false,
+  "island": "storm",
+  "palettes": [
+    "storm_a",
+    "storm_ab",
+    "storm_b",
+    "storm_bb",
+    "storm_c",
+    "storm_cb",
+    "storm_d",
+    "storm_db",
+    "storm_e",
+    "storm_eb"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    32,
+    8,
+    32
+  ],
+  "span": 32,
+  "footprintStuds": [
+    16.0,
+    4.0,
+    16.0
+  ],
+  "meshSizeStuds": [
+    16.0,
+    4.0,
+    16.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -2.0,
+    -0.0
+  ],
+  "groundY": 4.0,
+  "closedSides": [
+    "-z",
+    "+x"
+  ],
+  "tris": 546,
+  "budget": 600,
+  "overBudget": false,
+  "voxelCount": 6420,
+  "roles": [
+    "grass",
+    "grass.light",
+    "grass.shade",
+    "rock",
+    "rock.light",
+    "rock.shade",
+    "snow",
+    "soil",
+    "stone",
+    "stone.light",
+    "water"
+  ],
+  "atlas": {
+    "width": 512,
+    "height": 256,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "St_Stream_Bend_B",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 456,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        16.0,
+        4.0,
+        16.0
+      ],
+      "centre": [
+        0.0,
+        2.0,
+        0.0
+      ],
+      "colour": null
+    },
+    {
+      "name": "St_Stream_Bend_B_Water",
+      "material": "Glass",
+      "textured": false,
+      "tris": 90,
+      "transparency": 0.35,
+      "role": "water",
+      "size": [
+        12.0,
+        0.0,
+        12.0
+      ],
+      "centre": [
+        2.0,
+        2.5,
+        -2.0
+      ],
+      "colour": {
+        "storm_a": "#2F6A82",
+        "storm_ab": "#2F6A82",
+        "storm_b": "#2F6A82",
+        "storm_bb": "#2F6A82",
+        "storm_c": "#2F6A82",
+        "storm_cb": "#2F6A82",
+        "storm_d": "#2F6A82",
+        "storm_db": "#2F6A82",
+        "storm_e": "#2F6A82",
+        "storm_eb": "#2F6A82"
+      }
+    }
+  ],
+  "collision": [
+    {
+      "c": [
+        0.0,
+        1.5,
+        0.0
+      ],
+      "s": [
+        16.0,
+        3.0,
+        16.0
+      ]
+    },
+    {
+      "c": [
+        -6.5,
+        3.5,
+        0.0
+      ],
+      "s": [
+        3.0,
+        1.0,
+        16.0
+      ]
+    },
+    {
+      "c": [
+        -4.5,
+        3.5,
+        5.5
+      ],
+      "s": [
+        1.0,
+        1.0,
+        5.0
+      ]
+    },
+    {
+      "c": [
+        -3.5,
+        3.5,
+        6.0
+      ],
+      "s": [
+        1.0,
+        1.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        2.5,
+        3.5,
+        6.5
+      ],
+      "s": [
+        11.0,
+        1.0,
+        3.0
+      ]
+    },
+    {
+      "c": [
+        6.5,
+        3.5,
+        -6.5
+      ],
+      "s": [
+        3.0,
+        1.0,
+        3.0
+      ]
+    }
+  ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
+  "geometryHash": "0b834866ace6b9e7",
+  "glbHash": "1e8b4e0544afc194",
+  "textureHash": {
+    "storm_a": "36d65136fd967412",
+    "storm_ab": "59c84c8ce1634a3a",
+    "storm_b": "a0c3f9405fb53246",
+    "storm_bb": "a8a51051f02b4af6",
+    "storm_c": "8d02b9908914516f",
+    "storm_cb": "a08e1e39c661ca2c",
+    "storm_d": "9024747bb81d9ba1",
+    "storm_db": "205c6d4d4865965a",
+    "storm_e": "38ffa2f0955276d2",
+    "storm_eb": "d59eaddd45928080"
+  },
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/St_Stream_Bend_B.glb",
+    "texture:storm_a": "assets/kit/textures/St_Stream_Bend_B__storm_a.png",
+    "texture:storm_ab": "assets/kit/textures/St_Stream_Bend_B__storm_ab.png",
+    "texture:storm_b": "assets/kit/textures/St_Stream_Bend_B__storm_b.png",
+    "texture:storm_bb": "assets/kit/textures/St_Stream_Bend_B__storm_bb.png",
+    "texture:storm_c": "assets/kit/textures/St_Stream_Bend_B__storm_c.png",
+    "texture:storm_cb": "assets/kit/textures/St_Stream_Bend_B__storm_cb.png",
+    "texture:storm_d": "assets/kit/textures/St_Stream_Bend_B__storm_d.png",
+    "texture:storm_db": "assets/kit/textures/St_Stream_Bend_B__storm_db.png",
+    "texture:storm_e": "assets/kit/textures/St_Stream_Bend_B__storm_e.png",
+    "texture:storm_eb": "assets/kit/textures/St_Stream_Bend_B__storm_eb.png"
+  },
+  "timings": {
+    "build": 0.002,
+    "mesh": 0.009,
+    "bake": 0.285,
+    "render": 0.0
+  }
+}

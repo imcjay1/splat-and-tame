@@ -108,18 +108,18 @@
   "collisionMode": "kit",
   "collisionLimit": 12,
   "geometryHash": "8c18d4a28fafc349",
-  "glbHash": "f4f6500c2433a625",
+  "glbHash": "30bfe7c0871f40bd",
   "textureHash": {
-    "storm_a": "60671753cbb51fb8",
-    "storm_ab": "60671753cbb51fb8",
-    "storm_b": "60671753cbb51fb8",
-    "storm_bb": "60671753cbb51fb8",
-    "storm_c": "60671753cbb51fb8",
-    "storm_cb": "60671753cbb51fb8",
-    "storm_d": "60671753cbb51fb8",
-    "storm_db": "60671753cbb51fb8",
-    "storm_e": "60671753cbb51fb8",
-    "storm_eb": "60671753cbb51fb8"
+    "storm_a": "8b397d88016f1a6d",
+    "storm_ab": "8b397d88016f1a6d",
+    "storm_b": "8b397d88016f1a6d",
+    "storm_bb": "8b397d88016f1a6d",
+    "storm_c": "8b397d88016f1a6d",
+    "storm_cb": "8b397d88016f1a6d",
+    "storm_d": "8b397d88016f1a6d",
+    "storm_db": "8b397d88016f1a6d",
+    "storm_e": "8b397d88016f1a6d",
+    "storm_eb": "8b397d88016f1a6d"
   },
   "spec": {},
   "sockets": null,
@@ -134,23 +134,13 @@
     "texture:storm_d": "assets/kit/textures/St_RainBarrel_B__storm_d.png",
     "texture:storm_db": "assets/kit/textures/St_RainBarrel_B__storm_db.png",
     "texture:storm_e": "assets/kit/textures/St_RainBarrel_B__storm_e.png",
-    "texture:storm_eb": "assets/kit/textures/St_RainBarrel_B__storm_eb.png",
-    "preview:storm_a": "assets/kit/previews/St_RainBarrel_B__storm_a.png",
-    "preview:storm_ab": "assets/kit/previews/St_RainBarrel_B__storm_ab.png",
-    "preview:storm_b": "assets/kit/previews/St_RainBarrel_B__storm_b.png",
-    "preview:storm_bb": "assets/kit/previews/St_RainBarrel_B__storm_bb.png",
-    "preview:storm_c": "assets/kit/previews/St_RainBarrel_B__storm_c.png",
-    "preview:storm_cb": "assets/kit/previews/St_RainBarrel_B__storm_cb.png",
-    "preview:storm_d": "assets/kit/previews/St_RainBarrel_B__storm_d.png",
-    "preview:storm_db": "assets/kit/previews/St_RainBarrel_B__storm_db.png",
-    "preview:storm_e": "assets/kit/previews/St_RainBarrel_B__storm_e.png",
-    "preview:storm_eb": "assets/kit/previews/St_RainBarrel_B__storm_eb.png"
+    "texture:storm_eb": "assets/kit/textures/St_RainBarrel_B__storm_eb.png"
   },
   "timings": {
     "build": 0.001,
     "mesh": 0.002,
-    "bake": 0.066,
-    "render": 1.193
+    "bake": 0.07,
+    "render": 0.0
   },
   "roblox": {
     "model": null,

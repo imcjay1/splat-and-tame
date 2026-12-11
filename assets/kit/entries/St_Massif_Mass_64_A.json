@@ -1,0 +1,262 @@
+{
+  "name": "St_Massif_Mass_64_A",
+  "kitId": "St_Massif_Mass_64_A",
+  "def": "tools/voxel/defs/storm/St_Massif_Mass_64.py",
+  "variant": "A",
+  "group": "storm",
+  "category": "cliff",
+  "example": false,
+  "tier": "T",
+  "texture": "unique",
+  "textureReason": "META['texture']",
+  "sharedTris": null,
+  "tags": [
+    "terrain",
+    "massif",
+    "solid"
+  ],
+  "solid": true,
+  "island": "storm",
+  "palettes": [
+    "storm_a",
+    "storm_ab",
+    "storm_b",
+    "storm_bb",
+    "storm_c",
+    "storm_cb",
+    "storm_d",
+    "storm_db",
+    "storm_e",
+    "storm_eb"
+  ],
+  "voxelSize": 1.0,
+  "voxels": [
+    64,
+    48,
+    64
+  ],
+  "span": 64,
+  "footprintStuds": [
+    64.0,
+    48.0,
+    64.0
+  ],
+  "meshSizeStuds": [
+    64.0,
+    48.0,
+    64.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -24.0,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 1004,
+  "budget": 4000,
+  "overBudget": false,
+  "voxelCount": 130837,
+  "roles": [
+    "grass",
+    "grass.shade",
+    "rock",
+    "rock.light",
+    "rock.shade",
+    "stone",
+    "stone.light",
+    "stone.shade",
+    "water"
+  ],
+  "atlas": {
+    "width": 1024,
+    "height": 512,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "St_Massif_Mass_64_A",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 996,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        64.0,
+        48.0,
+        64.0
+      ],
+      "centre": [
+        0.0,
+        24.0,
+        0.0
+      ],
+      "colour": null
+    },
+    {
+      "name": "St_Massif_Mass_64_A_Water",
+      "material": "Glass",
+      "textured": false,
+      "tris": 8,
+      "transparency": 0.35,
+      "role": "water",
+      "size": [
+        24.0,
+        2.0,
+        21.0
+      ],
+      "centre": [
+        4.0,
+        42.0,
+        0.5
+      ],
+      "colour": {
+        "storm_a": "#2F6A82",
+        "storm_ab": "#2F6A82",
+        "storm_b": "#2F6A82",
+        "storm_bb": "#2F6A82",
+        "storm_c": "#2F6A82",
+        "storm_cb": "#2F6A82",
+        "storm_d": "#2F6A82",
+        "storm_db": "#2F6A82",
+        "storm_e": "#2F6A82",
+        "storm_eb": "#2F6A82"
+      }
+    }
+  ],
+  "collision": [
+    {
+      "c": [
+        0.0,
+        16.0,
+        0.0
+      ],
+      "s": [
+        64.0,
+        32.0,
+        64.0
+      ]
+    },
+    {
+      "c": [
+        -8.0,
+        36.0,
+        -8.0
+      ],
+      "s": [
+        32.0,
+        8.0,
+        16.0
+      ]
+    },
+    {
+      "c": [
+        4.0,
+        36.0,
+        8.0
+      ],
+      "s": [
+        40.0,
+        8.0,
+        16.0
+      ]
+    },
+    {
+      "c": [
+        8.0,
+        36.0,
+        20.0
+      ],
+      "s": [
+        16.0,
+        8.0,
+        8.0
+      ]
+    },
+    {
+      "c": [
+        12.0,
+        36.0,
+        -4.0
+      ],
+      "s": [
+        8.0,
+        8.0,
+        8.0
+      ]
+    },
+    {
+      "c": [
+        4.0,
+        44.0,
+        4.0
+      ],
+      "s": [
+        24.0,
+        8.0,
+        8.0
+      ]
+    },
+    {
+      "c": [
+        4.0,
+        44.0,
+        -4.0
+      ],
+      "s": [
+        8.0,
+        8.0,
+        8.0
+      ]
+    },
+    {
+      "c": [
+        8.0,
+        44.0,
+        12.0
+      ],
+      "s": [
+        16.0,
+        8.0,
+        8.0
+      ]
+    }
+  ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
+  "geometryHash": "28e30986c7338cf2",
+  "glbHash": "74a2547b75540b13",
+  "textureHash": {
+    "storm_a": "91c36fe330a9dfa8",
+    "storm_ab": "045e5363a19bcc0a",
+    "storm_b": "4a0a3c36d37c0800",
+    "storm_bb": "c546f37d10385b74",
+    "storm_c": "dbcd0eabd481a966",
+    "storm_cb": "e64ab79f586b34d1",
+    "storm_d": "89f5051278b40011",
+    "storm_db": "b17dd94adde916d4",
+    "storm_e": "b034da8cd00af413",
+    "storm_eb": "c700b4ebcb9a4621"
+  },
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/St_Massif_Mass_64_A.glb",
+    "texture:storm_a": "assets/kit/textures/St_Massif_Mass_64_A__storm_a.png",
+    "texture:storm_ab": "assets/kit/textures/St_Massif_Mass_64_A__storm_ab.png",
+    "texture:storm_b": "assets/kit/textures/St_Massif_Mass_64_A__storm_b.png",
+    "texture:storm_bb": "assets/kit/textures/St_Massif_Mass_64_A__storm_bb.png",
+    "texture:storm_c": "assets/kit/textures/St_Massif_Mass_64_A__storm_c.png",
+    "texture:storm_cb": "assets/kit/textures/St_Massif_Mass_64_A__storm_cb.png",
+    "texture:storm_d": "assets/kit/textures/St_Massif_Mass_64_A__storm_d.png",
+    "texture:storm_db": "assets/kit/textures/St_Massif_Mass_64_A__storm_db.png",
+    "texture:storm_e": "assets/kit/textures/St_Massif_Mass_64_A__storm_e.png",
+    "texture:storm_eb": "assets/kit/textures/St_Massif_Mass_64_A__storm_eb.png"
+  },
+  "timings": {
+    "build": 0.048,
+    "mesh": 0.037,
+    "bake": 0.561,
+    "render": 0.637
+  }
+}

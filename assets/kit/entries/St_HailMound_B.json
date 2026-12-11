@@ -175,18 +175,18 @@
   "collisionMode": "kit",
   "collisionLimit": 12,
   "geometryHash": "5e7fe9e7ef36d883",
-  "glbHash": "655a47bf6ba98532",
+  "glbHash": "67e549b40fdd1594",
   "textureHash": {
-    "storm_a": "564d6555d542c32b",
-    "storm_ab": "f9e4463ecd4f9a42",
-    "storm_b": "dab2e09073a5cf92",
-    "storm_bb": "ec1e47f739ed53ee",
-    "storm_c": "28bd56a42f788ad5",
-    "storm_cb": "7af27b4e4fde90e1",
-    "storm_d": "0bf3c133131bf3db",
-    "storm_db": "8b29871293b0f59d",
-    "storm_e": "e124ea6d86026f38",
-    "storm_eb": "5d89cb86f505e9eb"
+    "storm_a": "da3135589fa4944f",
+    "storm_ab": "a8198a26113813a4",
+    "storm_b": "cadfd311f34ba947",
+    "storm_bb": "276b5ba308ec4128",
+    "storm_c": "457e8766a864633e",
+    "storm_cb": "2780f2404cfc7737",
+    "storm_d": "91d5ed71e3604379",
+    "storm_db": "35abc227623a9f38",
+    "storm_e": "09e139e325d22e0b",
+    "storm_eb": "d565e25722ec1e73"
   },
   "spec": {},
   "sockets": null,
@@ -201,23 +201,13 @@
     "texture:storm_d": "assets/kit/textures/St_HailMound_B__storm_d.png",
     "texture:storm_db": "assets/kit/textures/St_HailMound_B__storm_db.png",
     "texture:storm_e": "assets/kit/textures/St_HailMound_B__storm_e.png",
-    "texture:storm_eb": "assets/kit/textures/St_HailMound_B__storm_eb.png",
-    "preview:storm_a": "assets/kit/previews/St_HailMound_B__storm_a.png",
-    "preview:storm_ab": "assets/kit/previews/St_HailMound_B__storm_ab.png",
-    "preview:storm_b": "assets/kit/previews/St_HailMound_B__storm_b.png",
-    "preview:storm_bb": "assets/kit/previews/St_HailMound_B__storm_bb.png",
-    "preview:storm_c": "assets/kit/previews/St_HailMound_B__storm_c.png",
-    "preview:storm_cb": "assets/kit/previews/St_HailMound_B__storm_cb.png",
-    "preview:storm_d": "assets/kit/previews/St_HailMound_B__storm_d.png",
-    "preview:storm_db": "assets/kit/previews/St_HailMound_B__storm_db.png",
-    "preview:storm_e": "assets/kit/previews/St_HailMound_B__storm_e.png",
-    "preview:storm_eb": "assets/kit/previews/St_HailMound_B__storm_eb.png"
+    "texture:storm_eb": "assets/kit/textures/St_HailMound_B__storm_eb.png"
   },
   "timings": {
-    "build": 0.004,
-    "mesh": 0.005,
-    "bake": 0.127,
-    "render": 1.946
+    "build": 0.003,
+    "mesh": 0.004,
+    "bake": 0.114,
+    "render": 0.0
   },
   "roblox": {
     "model": null,

@@ -115,18 +115,18 @@
   "collisionMode": "kit",
   "collisionLimit": 12,
   "geometryHash": "e4efc758bc54787f",
-  "glbHash": "7b5c6042d6fd97d1",
+  "glbHash": "af746918f5478a62",
   "textureHash": {
-    "storm_a": "d5ea08d019bb43dd",
-    "storm_ab": "d5ea08d019bb43dd",
-    "storm_b": "d5ea08d019bb43dd",
-    "storm_bb": "d5ea08d019bb43dd",
-    "storm_c": "d5ea08d019bb43dd",
-    "storm_cb": "d5ea08d019bb43dd",
-    "storm_d": "d5ea08d019bb43dd",
-    "storm_db": "d5ea08d019bb43dd",
-    "storm_e": "d5ea08d019bb43dd",
-    "storm_eb": "d5ea08d019bb43dd"
+    "storm_a": "d471f49ae8248165",
+    "storm_ab": "d471f49ae8248165",
+    "storm_b": "d471f49ae8248165",
+    "storm_bb": "d471f49ae8248165",
+    "storm_c": "d471f49ae8248165",
+    "storm_cb": "d471f49ae8248165",
+    "storm_d": "d471f49ae8248165",
+    "storm_db": "d471f49ae8248165",
+    "storm_e": "d471f49ae8248165",
+    "storm_eb": "d471f49ae8248165"
   },
   "spec": {},
   "sockets": null,
@@ -141,22 +141,12 @@
     "texture:storm_d": "assets/kit/textures/St_CloudFloor_Edge_16_A__storm_d.png",
     "texture:storm_db": "assets/kit/textures/St_CloudFloor_Edge_16_A__storm_db.png",
     "texture:storm_e": "assets/kit/textures/St_CloudFloor_Edge_16_A__storm_e.png",
-    "texture:storm_eb": "assets/kit/textures/St_CloudFloor_Edge_16_A__storm_eb.png",
-    "preview:storm_a": "assets/kit/previews/St_CloudFloor_Edge_16_A__storm_a.png",
-    "preview:storm_ab": "assets/kit/previews/St_CloudFloor_Edge_16_A__storm_ab.png",
-    "preview:storm_b": "assets/kit/previews/St_CloudFloor_Edge_16_A__storm_b.png",
-    "preview:storm_bb": "assets/kit/previews/St_CloudFloor_Edge_16_A__storm_bb.png",
-    "preview:storm_c": "assets/kit/previews/St_CloudFloor_Edge_16_A__storm_c.png",
-    "preview:storm_cb": "assets/kit/previews/St_CloudFloor_Edge_16_A__storm_cb.png",
-    "preview:storm_d": "assets/kit/previews/St_CloudFloor_Edge_16_A__storm_d.png",
-    "preview:storm_db": "assets/kit/previews/St_CloudFloor_Edge_16_A__storm_db.png",
-    "preview:storm_e": "assets/kit/previews/St_CloudFloor_Edge_16_A__storm_e.png",
-    "preview:storm_eb": "assets/kit/previews/St_CloudFloor_Edge_16_A__storm_eb.png"
+    "texture:storm_eb": "assets/kit/textures/St_CloudFloor_Edge_16_A__storm_eb.png"
   },
   "timings": {
     "build": 0.002,
     "mesh": 0.004,
-    "bake": 0.174,
-    "render": 1.376
+    "bake": 0.172,
+    "render": 0.0
   }
 }

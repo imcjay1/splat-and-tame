@@ -251,16 +251,16 @@
     "candy": "41cb48b78de1d73a",
     "crystal": "0644059f47602820",
     "storm": "4e26aad1e2d2fd05",
-    "storm_a": "48dc183cb35cfc37",
-    "storm_ab": "48dc183cb35cfc37",
-    "storm_b": "17193894ef273faf",
-    "storm_bb": "17193894ef273faf",
-    "storm_c": "35a3cd2b255e181d",
-    "storm_cb": "35a3cd2b255e181d",
-    "storm_d": "13cfeacb55ae3d82",
-    "storm_db": "13cfeacb55ae3d82",
-    "storm_e": "e372221cd89905a1",
-    "storm_eb": "e372221cd89905a1"
+    "storm_a": "d1e30cda994210da",
+    "storm_ab": "d1e30cda994210da",
+    "storm_b": "4c536d6dd56ca83a",
+    "storm_bb": "4c536d6dd56ca83a",
+    "storm_c": "6767a5800a89cf24",
+    "storm_cb": "6767a5800a89cf24",
+    "storm_d": "1fa851d8f3700d50",
+    "storm_db": "1fa851d8f3700d50",
+    "storm_e": "8779a36a8ca0326e",
+    "storm_eb": "8779a36a8ca0326e"
   },
   "spec": {},
   "sockets": {
@@ -294,16 +294,12 @@
     "texture:storm_d": "assets/kit/textures/G_GateArch_Storm__storm_d.png",
     "texture:storm_db": "assets/kit/textures/G_GateArch_Storm__storm_db.png",
     "texture:storm_e": "assets/kit/textures/G_GateArch_Storm__storm_e.png",
-    "texture:storm_eb": "assets/kit/textures/G_GateArch_Storm__storm_eb.png",
-    "preview:meadow": "assets/kit/previews/G_GateArch_Storm__meadow.png",
-    "preview:candy": "assets/kit/previews/G_GateArch_Storm__candy.png",
-    "preview:crystal": "assets/kit/previews/G_GateArch_Storm__crystal.png",
-    "preview:storm": "assets/kit/previews/G_GateArch_Storm__storm.png"
+    "texture:storm_eb": "assets/kit/textures/G_GateArch_Storm__storm_eb.png"
   },
   "timings": {
-    "build": 0.044,
-    "mesh": 0.017,
-    "bake": 0.711,
-    "render": 0.787
+    "build": 0.043,
+    "mesh": 0.018,
+    "bake": 0.668,
+    "render": 0.0
   }
 }

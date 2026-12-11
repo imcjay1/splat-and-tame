@@ -210,18 +210,18 @@
   "collisionMode": "kit",
   "collisionLimit": 12,
   "geometryHash": "2417e1a41f67b096",
-  "glbHash": "ca9c8cbce155a629",
+  "glbHash": "7a904155e9cada34",
   "textureHash": {
-    "storm_a": "e8ae29645ca4e2af",
-    "storm_ab": "2d746892f2e7a7b6",
-    "storm_b": "adcdfab77f9958bc",
-    "storm_bb": "c9f5186c81c2cf8d",
-    "storm_c": "1b0312e140aadbdb",
-    "storm_cb": "5d35356163e5fe80",
-    "storm_d": "3b4509b754d68446",
-    "storm_db": "4deeef5a74d996b0",
-    "storm_e": "293727e850d4d303",
-    "storm_eb": "bbf1f57165bc8691"
+    "storm_a": "ffb7d6c7ea288755",
+    "storm_ab": "a0ae1e77ecf049bd",
+    "storm_b": "442265d2866eed4e",
+    "storm_bb": "ba37e42411223113",
+    "storm_c": "e54abb2caa0b3031",
+    "storm_cb": "df1b7559f42c3676",
+    "storm_d": "902202fce56d980e",
+    "storm_db": "1f482748da5c11d8",
+    "storm_e": "acc4a25533ca538f",
+    "storm_eb": "01427b62f70eb3b4"
   },
   "spec": {},
   "sockets": null,
@@ -236,22 +236,12 @@
     "texture:storm_d": "assets/kit/textures/St_TurbineFarm_A__storm_d.png",
     "texture:storm_db": "assets/kit/textures/St_TurbineFarm_A__storm_db.png",
     "texture:storm_e": "assets/kit/textures/St_TurbineFarm_A__storm_e.png",
-    "texture:storm_eb": "assets/kit/textures/St_TurbineFarm_A__storm_eb.png",
-    "preview:storm_a": "assets/kit/previews/St_TurbineFarm_A__storm_a.png",
-    "preview:storm_ab": "assets/kit/previews/St_TurbineFarm_A__storm_ab.png",
-    "preview:storm_b": "assets/kit/previews/St_TurbineFarm_A__storm_b.png",
-    "preview:storm_bb": "assets/kit/previews/St_TurbineFarm_A__storm_bb.png",
-    "preview:storm_c": "assets/kit/previews/St_TurbineFarm_A__storm_c.png",
-    "preview:storm_cb": "assets/kit/previews/St_TurbineFarm_A__storm_cb.png",
-    "preview:storm_d": "assets/kit/previews/St_TurbineFarm_A__storm_d.png",
-    "preview:storm_db": "assets/kit/previews/St_TurbineFarm_A__storm_db.png",
-    "preview:storm_e": "assets/kit/previews/St_TurbineFarm_A__storm_e.png",
-    "preview:storm_eb": "assets/kit/previews/St_TurbineFarm_A__storm_eb.png"
+    "texture:storm_eb": "assets/kit/textures/St_TurbineFarm_A__storm_eb.png"
   },
   "timings": {
-    "build": 7.705,
-    "mesh": 0.293,
-    "bake": 2.763,
-    "render": 5.097
+    "build": 7.665,
+    "mesh": 0.286,
+    "bake": 2.7,
+    "render": 0.0
   }
 }

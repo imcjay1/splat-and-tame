@@ -9,7 +9,8 @@
  "floorY": 30.0,
  "generator": "tools/voxel/compose (island composer)",
  "notes": [
-  "Thundercloud Shelf: the whole floor is cloud, one walkable shelf; a sky rock and a cloud bridge span the gap to the east."
+  "Thundercloud Shelf: the whole floor is cloud, one walkable shelf; a sky rock and a cloud bridge span the gap to",
+  "the east. Two cloud groves and wisp banks, a raised cloud shelf (+4) in the south-west."
  ],
  "pieces": [
   {
@@ -513,7 +514,7 @@
    "terrace": true
   },
   {
-   "kit": "T_Terrace_Edge_Straight_A",
+   "kit": "T_Terrace_Edge_Straight_B",
    "p": [
     -40.0,
     0.0,
@@ -595,7 +596,7 @@
    "class": "border"
   },
   {
-   "kit": "T_Terrace8_Edge_Straight_A",
+   "kit": "T_Terrace8_Edge_Straight_B",
    "p": [
     60.0,
     -3.0,
@@ -617,7 +618,7 @@
    "class": "border"
   },
   {
-   "kit": "T_Terrace8_Edge_Straight_A",
+   "kit": "T_Terrace8_Edge_Straight_B",
    "p": [
     60.0,
     -3.0,
@@ -639,7 +640,7 @@
    "class": "border"
   },
   {
-   "kit": "T_Terrace8_Edge_Straight_A",
+   "kit": "T_Terrace8_Edge_Straight_B",
    "p": [
     60.0,
     -3.0,
@@ -661,7 +662,7 @@
    "class": "border"
   },
   {
-   "kit": "T_Terrace8_Edge_Straight_A",
+   "kit": "T_Terrace8_Edge_Straight_B",
    "p": [
     60.0,
     -3.0,
@@ -886,75 +887,75 @@
    "class": "M"
   },
   {
-   "kit": "St_ChargedRockNF_A",
+   "kit": "St_CloudTree_M_A",
    "p": [
-    13.0,
+    28.0,
     0.0,
-    32.0
-   ],
-   "yaw": 270,
-   "solid": false,
-   "class": "M"
-  },
-  {
-   "kit": "St_StormFlower_A",
-   "p": [
-    16.0,
-    0.0,
-    -13.0
+    30.0
    ],
    "yaw": 270,
    "solid": false,
    "class": "L"
-  },
-  {
-   "kit": "N_Rock_M_A",
-   "p": [
-    32.0,
-    0.0,
-    13.0
-   ],
-   "yaw": 180,
-   "solid": false,
-   "class": "M"
   },
   {
    "kit": "St_CloudTree_M_C",
    "p": [
-    -1.0,
+    22.0,
     0.0,
-    -19.0
-   ],
-   "yaw": 0,
-   "solid": false,
-   "class": "L"
-  },
-  {
-   "kit": "St_CloudTree_M_A",
-   "p": [
-    -19.0,
-    0.0,
-    9.0
+    44.0
    ],
    "yaw": 270,
-   "solid": false,
-   "class": "L"
-  },
-  {
-   "kit": "St_CloudTree_M_A",
-   "p": [
-    -13.0,
-    0.0,
-    -44.0
-   ],
-   "yaw": 90,
    "solid": false,
    "class": "L"
   },
   {
    "kit": "St_CloudWisp_C",
    "p": [
-    -36.0,
+    -21.0,
+    0.0,
+    -3.0
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "M"
+  },
+  {
+   "kit": "St_CloudWisp_B",
+   "p": [
+    -3.0,
+    0.0,
+    -20.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "M"
+  },
+  {
+   "kit": "St_CloudWisp_B",
+   "p": [
+    10.0,
+    0.0,
+    -43.0
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "M"
+  },
+  {
+   "kit": "St_CloudWisp_C",
+   "p": [
+    15.0,
+    0.0,
+    21.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "M"
+  },
+  {
+   "kit": "K_Cloud_S_C",
+   "p": [
+    -35.0,
     0.0,
     -40.0
    ],
@@ -963,55 +964,11 @@
    "class": "M"
   },
   {
-   "kit": "St_CloudWisp_A",
+   "kit": "K_Cloud_S_A",
    "p": [
-    16.0,
+    -2.0,
     0.0,
-    17.0
-   ],
-   "yaw": 270,
-   "solid": false,
-   "class": "M"
-  },
-  {
-   "kit": "St_CloudWisp_C",
-   "p": [
-    32.0,
-    0.0,
-    29.0
-   ],
-   "yaw": 180,
-   "solid": false,
-   "class": "M"
-  },
-  {
-   "kit": "St_CloudWisp_C",
-   "p": [
-    23.0,
-    0.0,
-    45.0
-   ],
-   "yaw": 270,
-   "solid": false,
-   "class": "M"
-  },
-  {
-   "kit": "St_CloudWisp_C",
-   "p": [
-    -45.0,
-    0.0,
-    -23.0
-   ],
-   "yaw": 90,
-   "solid": false,
-   "class": "M"
-  },
-  {
-   "kit": "St_CloudWisp_C",
-   "p": [
-    8.0,
-    0.0,
-    -41.0
+    -36.0
    ],
    "yaw": 90,
    "solid": false,
@@ -1020,24 +977,24 @@
   {
    "kit": "K_Cloud_S_C",
    "p": [
-    44.0,
+    42.0,
     0.0,
-    23.0
+    19.0
    ],
-   "yaw": 180,
+   "yaw": 90,
    "solid": false,
    "class": "M"
   },
   {
-   "kit": "K_Cloud_S_A",
+   "kit": "St_CalmStones_C",
    "p": [
-    -14.0,
+    -16.0,
     0.0,
-    -6.0
+    -45.0
    ],
-   "yaw": 0,
+   "yaw": 90,
    "solid": false,
-   "class": "M"
+   "class": "L"
   }
  ],
  "collisionSlabs": [
@@ -1142,9 +1099,23 @@
   {
    "tag": "prop",
    "c": [
-    -1.0,
+    28.0,
     6.75,
-    -19.0
+    30.0
+   ],
+   "s": [
+    12.8,
+    13.5,
+    12.8
+   ],
+   "note": "St_CloudTree_M_A"
+  },
+  {
+   "tag": "prop",
+   "c": [
+    22.0,
+    6.75,
+    44.0
    ],
    "s": [
     12.8,
@@ -1156,30 +1127,16 @@
   {
    "tag": "prop",
    "c": [
-    -19.0,
-    6.75,
-    9.0
+    -16.0,
+    6.25,
+    -45.0
    ],
    "s": [
-    12.8,
-    13.5,
-    12.8
+    9.6,
+    12.5,
+    9.6
    ],
-   "note": "St_CloudTree_M_A"
-  },
-  {
-   "tag": "prop",
-   "c": [
-    -13.0,
-    6.75,
-    -44.0
-   ],
-   "s": [
-    12.8,
-    13.5,
-    12.8
-   ],
-   "note": "St_CloudTree_M_A"
+   "note": "St_CalmStones_C"
   },
   {
    "tag": "ground",

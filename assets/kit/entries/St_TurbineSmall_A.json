@@ -170,18 +170,18 @@
   "collisionMode": "kit",
   "collisionLimit": 12,
   "geometryHash": "e90fb4bae589f999",
-  "glbHash": "af826c1155f08705",
+  "glbHash": "230a435cf28751a2",
   "textureHash": {
-    "storm_a": "e143b51dd3645bc3",
-    "storm_ab": "9365878632dfba86",
-    "storm_b": "57a33043abbc8ac3",
-    "storm_bb": "5b8be0cceccb7064",
-    "storm_c": "655913cee20c5040",
-    "storm_cb": "2d53b77a3f2e6666",
-    "storm_d": "de014b7a034259f1",
-    "storm_db": "bbd27801c801029a",
-    "storm_e": "cda30b64ee9361c1",
-    "storm_eb": "825be8b67b406bb1"
+    "storm_a": "8cecf468b6bf9e9a",
+    "storm_ab": "d63581bbe6c06d36",
+    "storm_b": "ac3d4dc5757f091f",
+    "storm_bb": "8cf25b98f8e50ec4",
+    "storm_c": "19d4082cb9746042",
+    "storm_cb": "308b966fef14f1fe",
+    "storm_d": "c75f8e4a7818e0bd",
+    "storm_db": "ff83ddade3a15ebc",
+    "storm_e": "4d1cfa0d431e3b25",
+    "storm_eb": "ea5c6a88c2454847"
   },
   "spec": {},
   "sockets": null,
@@ -196,23 +196,13 @@
     "texture:storm_d": "assets/kit/textures/St_TurbineSmall_A__storm_d.png",
     "texture:storm_db": "assets/kit/textures/St_TurbineSmall_A__storm_db.png",
     "texture:storm_e": "assets/kit/textures/St_TurbineSmall_A__storm_e.png",
-    "texture:storm_eb": "assets/kit/textures/St_TurbineSmall_A__storm_eb.png",
-    "preview:storm_a": "assets/kit/previews/St_TurbineSmall_A__storm_a.png",
-    "preview:storm_ab": "assets/kit/previews/St_TurbineSmall_A__storm_ab.png",
-    "preview:storm_b": "assets/kit/previews/St_TurbineSmall_A__storm_b.png",
-    "preview:storm_bb": "assets/kit/previews/St_TurbineSmall_A__storm_bb.png",
-    "preview:storm_c": "assets/kit/previews/St_TurbineSmall_A__storm_c.png",
-    "preview:storm_cb": "assets/kit/previews/St_TurbineSmall_A__storm_cb.png",
-    "preview:storm_d": "assets/kit/previews/St_TurbineSmall_A__storm_d.png",
-    "preview:storm_db": "assets/kit/previews/St_TurbineSmall_A__storm_db.png",
-    "preview:storm_e": "assets/kit/previews/St_TurbineSmall_A__storm_e.png",
-    "preview:storm_eb": "assets/kit/previews/St_TurbineSmall_A__storm_eb.png"
+    "texture:storm_eb": "assets/kit/textures/St_TurbineSmall_A__storm_eb.png"
   },
   "timings": {
-    "build": 0.009,
-    "mesh": 0.005,
-    "bake": 0.112,
-    "render": 0.843
+    "build": 0.01,
+    "mesh": 0.006,
+    "bake": 0.118,
+    "render": 0.0
   },
   "roblox": {
     "model": null,

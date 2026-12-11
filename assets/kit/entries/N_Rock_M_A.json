@@ -32,7 +32,9 @@
     "storm_ab",
     "storm_b",
     "storm_bb",
+    "storm_c",
     "storm_cb",
+    "storm_d",
     "storm_db",
     "storm_e",
     "storm_eb"
@@ -248,14 +250,16 @@
     "meadow_b": "d780ceb1f1d4d1eb",
     "meadow_db": "e60350580c635ac0",
     "meadow_e": "e40ab2f30ed16ea5",
-    "storm_a": "b0ab538f8c726560",
-    "storm_ab": "369f058deee5874f",
-    "storm_b": "ee9fbd75a344c252",
-    "storm_bb": "771b45cf727fd2a0",
-    "storm_cb": "a0709c7f93cfb12b",
-    "storm_db": "d73512c92071be63",
-    "storm_e": "46a0d5df3d2016b5",
-    "storm_eb": "0423bc48ed8dcb54"
+    "storm_a": "e014ad30256d3f49",
+    "storm_ab": "51a2ed133cad98d7",
+    "storm_b": "c5ddb5e540d6e268",
+    "storm_bb": "837379bba96d8134",
+    "storm_c": "f60c13827e333416",
+    "storm_cb": "cee899c0db3262ad",
+    "storm_d": "3bae5673a49b35ef",
+    "storm_db": "23ccdb0e264171ff",
+    "storm_e": "b45175534e695967",
+    "storm_eb": "7df55c43ff9898cf"
   },
   "spec": {},
   "sockets": null,
@@ -275,21 +279,18 @@
     "texture:storm_ab": "assets/kit/textures/N_Rock_M_A__storm_ab.png",
     "texture:storm_b": "assets/kit/textures/N_Rock_M_A__storm_b.png",
     "texture:storm_bb": "assets/kit/textures/N_Rock_M_A__storm_bb.png",
+    "texture:storm_c": "assets/kit/textures/N_Rock_M_A__storm_c.png",
     "texture:storm_cb": "assets/kit/textures/N_Rock_M_A__storm_cb.png",
+    "texture:storm_d": "assets/kit/textures/N_Rock_M_A__storm_d.png",
     "texture:storm_db": "assets/kit/textures/N_Rock_M_A__storm_db.png",
     "texture:storm_e": "assets/kit/textures/N_Rock_M_A__storm_e.png",
-    "texture:storm_eb": "assets/kit/textures/N_Rock_M_A__storm_eb.png",
-    "preview:meadow": "assets/kit/previews/N_Rock_M_A__meadow.png",
-    "preview:meadow_d": "assets/kit/previews/N_Rock_M_A__meadow_d.png",
-    "preview:candy": "assets/kit/previews/N_Rock_M_A__candy.png",
-    "preview:crystal": "assets/kit/previews/N_Rock_M_A__crystal.png",
-    "preview:storm": "assets/kit/previews/N_Rock_M_A__storm.png"
+    "texture:storm_eb": "assets/kit/textures/N_Rock_M_A__storm_eb.png"
   },
   "timings": {
-    "build": 0.005,
-    "mesh": 0.005,
-    "bake": 0.171,
-    "render": 0.828
+    "build": 0.004,
+    "mesh": 0.004,
+    "bake": 0.178,
+    "render": 0.0
   },
   "roblox": {
     "model": null,

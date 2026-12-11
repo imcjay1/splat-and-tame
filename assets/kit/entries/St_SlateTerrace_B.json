@@ -136,18 +136,18 @@
   "collisionMode": "kit",
   "collisionLimit": 12,
   "geometryHash": "e8b4d8d1727842b4",
-  "glbHash": "6a5318de6bad3787",
+  "glbHash": "8e1feae6c69bd4e7",
   "textureHash": {
-    "storm_a": "482d8ec383958f18",
-    "storm_ab": "482d8ec383958f18",
-    "storm_b": "5ef582d06dedfd5e",
-    "storm_bb": "5ef582d06dedfd5e",
-    "storm_c": "6ac20ef02138dd62",
-    "storm_cb": "6ac20ef02138dd62",
-    "storm_d": "a225f0cf6fb7bc4f",
-    "storm_db": "a225f0cf6fb7bc4f",
-    "storm_e": "396c87ef70d8d377",
-    "storm_eb": "396c87ef70d8d377"
+    "storm_a": "a547696cf6fe3bab",
+    "storm_ab": "a547696cf6fe3bab",
+    "storm_b": "708f48e8ebdf65a1",
+    "storm_bb": "708f48e8ebdf65a1",
+    "storm_c": "949cce15df0f732a",
+    "storm_cb": "949cce15df0f732a",
+    "storm_d": "03b8a649058f0214",
+    "storm_db": "03b8a649058f0214",
+    "storm_e": "f4c2311355165acb",
+    "storm_eb": "f4c2311355165acb"
   },
   "spec": {},
   "sockets": null,
@@ -162,23 +162,13 @@
     "texture:storm_d": "assets/kit/textures/St_SlateTerrace_B__storm_d.png",
     "texture:storm_db": "assets/kit/textures/St_SlateTerrace_B__storm_db.png",
     "texture:storm_e": "assets/kit/textures/St_SlateTerrace_B__storm_e.png",
-    "texture:storm_eb": "assets/kit/textures/St_SlateTerrace_B__storm_eb.png",
-    "preview:storm_a": "assets/kit/previews/St_SlateTerrace_B__storm_a.png",
-    "preview:storm_ab": "assets/kit/previews/St_SlateTerrace_B__storm_ab.png",
-    "preview:storm_b": "assets/kit/previews/St_SlateTerrace_B__storm_b.png",
-    "preview:storm_bb": "assets/kit/previews/St_SlateTerrace_B__storm_bb.png",
-    "preview:storm_c": "assets/kit/previews/St_SlateTerrace_B__storm_c.png",
-    "preview:storm_cb": "assets/kit/previews/St_SlateTerrace_B__storm_cb.png",
-    "preview:storm_d": "assets/kit/previews/St_SlateTerrace_B__storm_d.png",
-    "preview:storm_db": "assets/kit/previews/St_SlateTerrace_B__storm_db.png",
-    "preview:storm_e": "assets/kit/previews/St_SlateTerrace_B__storm_e.png",
-    "preview:storm_eb": "assets/kit/previews/St_SlateTerrace_B__storm_eb.png"
+    "texture:storm_eb": "assets/kit/textures/St_SlateTerrace_B__storm_eb.png"
   },
   "timings": {
     "build": 0.001,
     "mesh": 0.006,
-    "bake": 0.051,
-    "render": 1.331
+    "bake": 0.05,
+    "render": 0.0
   },
   "roblox": {
     "model": null,

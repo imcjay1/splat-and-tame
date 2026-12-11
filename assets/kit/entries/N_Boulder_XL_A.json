@@ -195,7 +195,7 @@
     "candy": "6b3f1201b18a18d5",
     "crystal": "2beda4d6b4cf6e24",
     "storm": "36c5d3875c1fe2a9",
-    "storm_e": "b51a74292eb5dbdc"
+    "storm_e": "65a0064d483101d3"
   },
   "spec": {},
   "sockets": null,
@@ -206,18 +206,13 @@
     "texture:candy": "assets/kit/textures/N_Boulder_XL_A__candy.png",
     "texture:crystal": "assets/kit/textures/N_Boulder_XL_A__crystal.png",
     "texture:storm": "assets/kit/textures/N_Boulder_XL_A__storm.png",
-    "texture:storm_e": "assets/kit/textures/N_Boulder_XL_A__storm_e.png",
-    "preview:meadow": "assets/kit/previews/N_Boulder_XL_A__meadow.png",
-    "preview:meadow_d": "assets/kit/previews/N_Boulder_XL_A__meadow_d.png",
-    "preview:candy": "assets/kit/previews/N_Boulder_XL_A__candy.png",
-    "preview:crystal": "assets/kit/previews/N_Boulder_XL_A__crystal.png",
-    "preview:storm": "assets/kit/previews/N_Boulder_XL_A__storm.png"
+    "texture:storm_e": "assets/kit/textures/N_Boulder_XL_A__storm_e.png"
   },
   "timings": {
-    "build": 0.003,
-    "mesh": 0.003,
-    "bake": 0.043,
-    "render": 0.776
+    "build": 0.002,
+    "mesh": 0.002,
+    "bake": 0.04,
+    "render": 0.0
   },
   "roblox": {
     "model": null,

@@ -9,11 +9,12 @@
  "floorY": 50.0,
  "generator": "tools/voxel/compose (island composer)",
  "notes": [
-  "Downpour Docks: a harbour pool with piers; mooring mast, crates and a gangway. The airship hangs over the water."
+  "Downpour Docks: a river comes in from the east rim and widens into the harbour; piers, the mooring mast, crates",
+  "and a gangway. The airship hangs over the water; lamp posts line the quay."
  ],
  "pieces": [
   {
-   "kit": "St_Ground_Wet_32_A",
+   "kit": "St_Ground_Wet_32_B",
    "p": [
     -48.0,
     -4.0,
@@ -35,7 +36,7 @@
    "class": "ground"
   },
   {
-   "kit": "St_Ground_Wet_32_A",
+   "kit": "St_Ground_Wet_32_B",
    "p": [
     -48.0,
     -4.0,
@@ -46,18 +47,18 @@
    "class": "ground"
   },
   {
-   "kit": "St_Ground_Wet_32_A",
+   "kit": "St_Ground_Wet_32_B",
    "p": [
     -16.0,
     -4.0,
     -16.0
    ],
-   "yaw": 180,
+   "yaw": 0,
    "solid": false,
    "class": "ground"
   },
   {
-   "kit": "St_Ground_Wet_32_A",
+   "kit": "St_Ground_Wet_32_B",
    "p": [
     -16.0,
     -4.0,
@@ -68,46 +69,46 @@
    "class": "ground"
   },
   {
-   "kit": "St_Ground_Wet_32_A",
+   "kit": "St_Ground_Wet_32_B",
    "p": [
     -16.0,
-    -4.0,
-    48.0
-   ],
-   "yaw": 0,
-   "solid": false,
-   "class": "ground"
-  },
-  {
-   "kit": "St_Ground_Wet_32_A",
-   "p": [
-    16.0,
-    -4.0,
-    -16.0
-   ],
-   "yaw": 180,
-   "solid": false,
-   "class": "ground"
-  },
-  {
-   "kit": "St_Ground_Wet_32_A",
-   "p": [
-    16.0,
-    -4.0,
-    16.0
-   ],
-   "yaw": 0,
-   "solid": false,
-   "class": "ground"
-  },
-  {
-   "kit": "St_Ground_Wet_32_A",
-   "p": [
-    16.0,
     -4.0,
     48.0
    ],
    "yaw": 270,
+   "solid": false,
+   "class": "ground"
+  },
+  {
+   "kit": "St_Ground_Wet_32_A",
+   "p": [
+    16.0,
+    -4.0,
+    -16.0
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "ground"
+  },
+  {
+   "kit": "St_Ground_Wet_32_B",
+   "p": [
+    16.0,
+    -4.0,
+    16.0
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "ground"
+  },
+  {
+   "kit": "St_Ground_Wet_32_A",
+   "p": [
+    16.0,
+    -4.0,
+    48.0
+   ],
+   "yaw": 90,
    "solid": false,
    "class": "ground"
   },
@@ -267,26 +268,28 @@
    "rim": true
   },
   {
-   "kit": "St_Ground_Wet_16_A",
+   "kit": "St_Stream_Straight_A",
    "p": [
     40.0,
     -4.0,
     -40.0
    ],
-   "yaw": 180,
+   "yaw": 0,
    "solid": false,
-   "class": "ground"
+   "class": "ground",
+   "water": true
   },
   {
-   "kit": "St_Ground_Wet_16_A",
+   "kit": "St_Stream_Bend_A",
    "p": [
     40.0,
     -4.0,
     -24.0
    ],
-   "yaw": 180,
+   "yaw": 0,
    "solid": false,
-   "class": "ground"
+   "class": "ground",
+   "water": true
   },
   {
    "kit": "St_Ground_Wet_16_A",
@@ -295,7 +298,7 @@
     -4.0,
     -8.0
    ],
-   "yaw": 180,
+   "yaw": 90,
    "solid": false,
    "class": "ground"
   },
@@ -317,7 +320,7 @@
     -4.0,
     24.0
    ],
-   "yaw": 90,
+   "yaw": 0,
    "solid": false,
    "class": "ground"
   },
@@ -328,7 +331,7 @@
     -4.0,
     40.0
    ],
-   "yaw": 0,
+   "yaw": 90,
    "solid": false,
    "class": "ground"
   },
@@ -339,7 +342,7 @@
     -4.0,
     56.0
    ],
-   "yaw": 90,
+   "yaw": 180,
    "solid": false,
    "class": "ground"
   },
@@ -368,16 +371,16 @@
    "rim": true
   },
   {
-   "kit": "T_Ground_Edge_Straight_A",
+   "kit": "St_Stream_Straight_A",
    "p": [
     56.0,
-    -14.0,
+    -4.0,
     -24.0
    ],
-   "yaw": 270,
+   "yaw": 90,
    "solid": false,
    "class": "ground",
-   "rim": true
+   "water": true
   },
   {
    "kit": "T_Ground_Edge_Straight_A",
@@ -451,7 +454,7 @@
    "class": "border"
   },
   {
-   "kit": "T_Terrace8_Edge_Straight_A",
+   "kit": "T_Terrace8_Edge_Straight_B",
    "p": [
     -40.0,
     -3.0,
@@ -473,7 +476,7 @@
    "class": "border"
   },
   {
-   "kit": "T_Terrace8_Edge_Straight_A",
+   "kit": "T_Terrace8_Edge_Straight_B",
    "p": [
     -16.0,
     -3.0,
@@ -495,7 +498,7 @@
    "class": "border"
   },
   {
-   "kit": "T_Terrace8_Edge_Straight_A",
+   "kit": "T_Terrace8_Edge_Straight_B",
    "p": [
     24.0,
     -3.0,
@@ -517,7 +520,7 @@
    "class": "border"
   },
   {
-   "kit": "T_Terrace8_Edge_Straight_A",
+   "kit": "T_Terrace8_Edge_Straight_B",
    "p": [
     56.0,
     -3.0,
@@ -742,176 +745,99 @@
    "class": "M"
   },
   {
-   "kit": "St_StormFlower_A",
+   "kit": "St_MooringCrates_C",
    "p": [
-    13.0,
+    43.0,
     0.0,
-    0.0
+    -9.0
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "M"
+  },
+  {
+   "kit": "O_Crate_A",
+   "p": [
+    35.0,
+    0.0,
+    -5.0
    ],
    "yaw": 180,
+   "solid": false,
+   "class": "M"
+  },
+  {
+   "kit": "O_Lantern_Post_A",
+   "p": [
+    24.0,
+    0.0,
+    -8.0
+   ],
+   "yaw": 0,
    "solid": false,
    "class": "L"
   },
   {
-   "kit": "St_ChargedRockNF_A",
+   "kit": "St_WreckedKite_A",
    "p": [
-    13.0,
+    30.0,
+    0.0,
+    40.0
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "L"
+  },
+  {
+   "kit": "N_Rock_M_A",
+   "p": [
+    24.0,
     0.0,
     32.0
    ],
-   "yaw": 90,
-   "solid": false,
-   "class": "M"
-  },
-  {
-   "kit": "O_Lantern_Post_B",
-   "p": [
-    47.0,
-    0.0,
-    -25.0
-   ],
    "yaw": 0,
-   "solid": false,
-   "class": "L"
-  },
-  {
-   "kit": "O_Lantern_Post_B",
-   "p": [
-    31.0,
-    0.0,
-    38.0
-   ],
-   "yaw": 270,
-   "solid": false,
-   "class": "L"
-  },
-  {
-   "kit": "O_Lantern_Post_A",
-   "p": [
-    23.0,
-    0.0,
-    26.0
-   ],
-   "yaw": 270,
-   "solid": false,
-   "class": "L"
-  },
-  {
-   "kit": "O_Lantern_Post_B",
-   "p": [
-    -21.0,
-    0.0,
-    38.0
-   ],
-   "yaw": 270,
-   "solid": false,
-   "class": "L"
-  },
-  {
-   "kit": "O_Lantern_Post_A",
-   "p": [
-    22.0,
-    0.0,
-    20.0
-   ],
-   "yaw": 0,
-   "solid": false,
-   "class": "L"
-  },
-  {
-   "kit": "St_RainBarrel_A",
-   "p": [
-    34.0,
-    0.0,
-    29.0
-   ],
-   "yaw": 180,
-   "solid": false,
-   "class": "M"
-  },
-  {
-   "kit": "St_RainBarrel_C",
-   "p": [
-    47.0,
-    0.0,
-    37.0
-   ],
-   "yaw": 90,
-   "solid": false,
-   "class": "M"
-  },
-  {
-   "kit": "St_RainBarrel_A",
-   "p": [
-    14.0,
-    0.0,
-    11.0
-   ],
-   "yaw": 90,
-   "solid": false,
-   "class": "M"
-  },
-  {
-   "kit": "St_ChargedRockNF_A",
-   "p": [
-    31.0,
-    0.0,
-    6.0
-   ],
-   "yaw": 90,
    "solid": false,
    "class": "M"
   },
   {
    "kit": "St_ChargedRockNF_B",
    "p": [
-    41.0,
+    20.0,
     0.0,
-    -46.0
+    46.0
    ],
-   "yaw": 270,
+   "yaw": 0,
    "solid": false,
    "class": "M"
   },
   {
-   "kit": "N_GrassTuft_C",
+   "kit": "St_RainBarrel_A",
    "p": [
-    49.0,
+    -40.0,
     0.0,
-    29.0
-   ],
-   "yaw": 90,
-   "solid": false,
-   "class": "M"
-  },
-  {
-   "kit": "N_GrassTuft_C",
-   "p": [
-    -39.0,
-    0.0,
-    -11.0
-   ],
-   "yaw": 270,
-   "solid": false,
-   "class": "M"
-  },
-  {
-   "kit": "N_GrassTuft_C",
-   "p": [
-    17.0,
-    0.0,
-    45.0
+    40.0
    ],
    "yaw": 90,
    "solid": false,
    "class": "M"
   },
   {
-   "kit": "N_GrassTuft_C",
+   "kit": "St_ChargedRockNF_C",
    "p": [
-    34.0,
+    36.0,
     0.0,
-    47.0
+    13.0
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "M"
+  },
+  {
+   "kit": "St_ChargedRockNF_A",
+   "p": [
+    14.0,
+    0.0,
+    11.0
    ],
    "yaw": 0,
    "solid": false,
@@ -920,57 +846,101 @@
   {
    "kit": "N_GrassTuft_C",
    "p": [
-    -39.0,
+    -3.0,
     0.0,
-    41.0
+    -22.0
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "M"
+  },
+  {
+   "kit": "N_GrassTuft_C",
+   "p": [
+    -10.0,
+    0.0,
+    38.0
    ],
    "yaw": 180,
    "solid": false,
    "class": "M"
   },
   {
-   "kit": "St_CloudWisp_A",
+   "kit": "N_GrassTuft_C",
    "p": [
-    45.0,
+    11.0,
     0.0,
-    -12.0
+    25.0
    ],
    "yaw": 0,
    "solid": false,
    "class": "M"
   },
   {
-   "kit": "St_CloudWisp_A",
+   "kit": "N_GrassTuft_C",
    "p": [
-    45.0,
+    36.0,
     0.0,
-    16.0
+    50.0
    ],
-   "yaw": 0,
+   "yaw": 180,
    "solid": false,
    "class": "M"
   },
   {
-   "kit": "St_StormFlower_A",
-   "p": [
-    -49.0,
-    0.0,
-    19.0
-   ],
-   "yaw": 270,
-   "solid": false,
-   "class": "L"
-  },
-  {
-   "kit": "St_StormFlower_A",
+   "kit": "N_Rock_M_A",
    "p": [
     -13.0,
     0.0,
     11.0
    ],
+   "yaw": 180,
+   "solid": false,
+   "class": "M"
+  },
+  {
+   "kit": "N_Rock_M_B",
+   "p": [
+    -49.0,
+    0.0,
+    19.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "M"
+  },
+  {
+   "kit": "St_ChargedRockNF_A",
+   "p": [
+    49.0,
+    0.0,
+    29.0
+   ],
    "yaw": 270,
    "solid": false,
-   "class": "L"
+   "class": "M"
+  },
+  {
+   "kit": "N_Rock_M_A",
+   "p": [
+    -23.0,
+    0.0,
+    49.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "M"
+  },
+  {
+   "kit": "N_Reeds_A",
+   "p": [
+    -47.0,
+    -1.5,
+    -49.0
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "M"
   }
  ],
  "collisionSlabs": [
@@ -1089,30 +1059,58 @@
   {
    "tag": "prop",
    "c": [
-    31.0,
+    24.0,
+    4.5,
+    -8.0
+   ],
+   "s": [
+    2.0,
+    9.0,
+    2.0
+   ],
+   "note": "O_Lantern_Post_A"
+  },
+  {
+   "tag": "prop",
+   "c": [
+    30.0,
+    4.75,
+    40.0
+   ],
+   "s": [
+    9.6,
+    9.5,
+    9.6
+   ],
+   "note": "St_WreckedKite_A"
+  },
+  {
+   "tag": "prop",
+   "c": [
+    36.0,
     1.5,
-    6.0
+    13.0
    ],
    "s": [
     6.4,
     3.0,
     8.0
    ],
-   "note": "St_ChargedRockNF_A"
+   "note": "St_ChargedRockNF_C"
   },
   {
    "tag": "prop",
    "c": [
-    41.0,
-    1.75,
-    -46.0
+    14.0,
+    1.5,
+    11.0
    ],
    "s": [
-    6.4,
-    3.5,
-    8.0
+    8.0,
+    3.0,
+    6.4
    ],
-   "note": "St_ChargedRockNF_B"
+   "note": "St_ChargedRockNF_A"
   },
   {
    "tag": "ground",
@@ -1147,12 +1145,40 @@
    "c": [
     48.0,
     -2.0,
-    0.0
+    -56.0
    ],
    "s": [
     32.0,
     4.0,
-    128.0
+    16.0
+   ],
+   "note": "floor"
+  },
+  {
+   "tag": "ground",
+   "c": [
+    40.0,
+    -4.0,
+    -32.0
+   ],
+   "s": [
+    16.0,
+    4.0,
+    32.0
+   ],
+   "note": "floor"
+  },
+  {
+   "tag": "ground",
+   "c": [
+    56.0,
+    -2.0,
+    -40.0
+   ],
+   "s": [
+    16.0,
+    4.0,
+    16.0
    ],
    "note": "floor"
   },
@@ -1167,6 +1193,34 @@
     80.0,
     4.0,
     96.0
+   ],
+   "note": "floor"
+  },
+  {
+   "tag": "ground",
+   "c": [
+    56.0,
+    -4.0,
+    -24.0
+   ],
+   "s": [
+    16.0,
+    4.0,
+    16.0
+   ],
+   "note": "floor"
+  },
+  {
+   "tag": "ground",
+   "c": [
+    48.0,
+    -2.0,
+    24.0
+   ],
+   "s": [
+    32.0,
+    4.0,
+    80.0
    ],
    "note": "floor"
   }
@@ -1200,7 +1254,7 @@
    "c": [
     48.0,
     0,
-    0
+    20
    ],
    "size": [
     24,

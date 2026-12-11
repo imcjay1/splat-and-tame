@@ -1,0 +1,151 @@
+{
+  "name": "St_BluffWall_H48_B",
+  "kitId": "St_BluffWall_H48_B",
+  "def": "tools/voxel/defs/storm/St_BluffWall_H48.py",
+  "variant": "B",
+  "group": "storm",
+  "category": "cliff",
+  "example": false,
+  "tier": "S",
+  "texture": "unique",
+  "textureReason": "area atlas costs over 1.5x the triangles",
+  "sharedTris": 420,
+  "tags": [
+    "terrain",
+    "cliff",
+    "solid"
+  ],
+  "solid": true,
+  "island": "storm",
+  "palettes": [
+    "storm_a",
+    "storm_ab",
+    "storm_b",
+    "storm_bb",
+    "storm_c",
+    "storm_cb",
+    "storm_d",
+    "storm_db",
+    "storm_e",
+    "storm_eb"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    32,
+    96,
+    12
+  ],
+  "span": 96,
+  "footprintStuds": [
+    16.0,
+    48.0,
+    6.0
+  ],
+  "meshSizeStuds": [
+    16.0,
+    48.0,
+    6.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -24.0,
+    -0.0
+  ],
+  "groundY": 48.0,
+  "closedSides": [
+    "+x",
+    "-x",
+    "+z"
+  ],
+  "tris": 128,
+  "budget": 800,
+  "overBudget": false,
+  "voxelCount": 30072,
+  "roles": [
+    "grass",
+    "grass.shade",
+    "rock",
+    "rock.light",
+    "rock.shade",
+    "stone",
+    "stone.light",
+    "stone.shade"
+  ],
+  "atlas": {
+    "width": 512,
+    "height": 512,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "St_BluffWall_H48_B",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 128,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        16.0,
+        48.0,
+        6.0
+      ],
+      "centre": [
+        0.0,
+        24.0,
+        0.0
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [
+    {
+      "c": [
+        0.0,
+        24.0,
+        0.0
+      ],
+      "s": [
+        16.0,
+        48.0,
+        6.0
+      ]
+    }
+  ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
+  "geometryHash": "6b76f0b26f4891de",
+  "glbHash": "2be2862cd7db4bef",
+  "textureHash": {
+    "storm_a": "71d9cecf6f5e3f74",
+    "storm_ab": "5155010d328edbb6",
+    "storm_b": "581828cd96dff357",
+    "storm_bb": "2a35b192453b1566",
+    "storm_c": "4f622d6afe2a73cf",
+    "storm_cb": "8b6f7871a79deb20",
+    "storm_d": "cfa882fc61f42886",
+    "storm_db": "cd7511200d7dd225",
+    "storm_e": "93dae80f8b311f26",
+    "storm_eb": "5fdae15983b45551"
+  },
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/St_BluffWall_H48_B.glb",
+    "texture:storm_a": "assets/kit/textures/St_BluffWall_H48_B__storm_a.png",
+    "texture:storm_ab": "assets/kit/textures/St_BluffWall_H48_B__storm_ab.png",
+    "texture:storm_b": "assets/kit/textures/St_BluffWall_H48_B__storm_b.png",
+    "texture:storm_bb": "assets/kit/textures/St_BluffWall_H48_B__storm_bb.png",
+    "texture:storm_c": "assets/kit/textures/St_BluffWall_H48_B__storm_c.png",
+    "texture:storm_cb": "assets/kit/textures/St_BluffWall_H48_B__storm_cb.png",
+    "texture:storm_d": "assets/kit/textures/St_BluffWall_H48_B__storm_d.png",
+    "texture:storm_db": "assets/kit/textures/St_BluffWall_H48_B__storm_db.png",
+    "texture:storm_e": "assets/kit/textures/St_BluffWall_H48_B__storm_e.png",
+    "texture:storm_eb": "assets/kit/textures/St_BluffWall_H48_B__storm_eb.png"
+  },
+  "timings": {
+    "build": 0.003,
+    "mesh": 0.01,
+    "bake": 0.14,
+    "render": 0.22
+  }
+}

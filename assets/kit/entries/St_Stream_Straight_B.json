@@ -1,0 +1,207 @@
+{
+  "name": "St_Stream_Straight_B",
+  "kitId": "St_Stream_Straight_B",
+  "def": "tools/voxel/defs/storm/St_Stream_Straight.py",
+  "variant": "B",
+  "group": "storm",
+  "category": "tile",
+  "example": false,
+  "tier": "S",
+  "texture": "unique",
+  "textureReason": "over budget with the area atlas",
+  "sharedTris": 974,
+  "tags": [
+    "terrain",
+    "water",
+    "tileable"
+  ],
+  "solid": false,
+  "island": "storm",
+  "palettes": [
+    "storm_a",
+    "storm_ab",
+    "storm_b",
+    "storm_bb",
+    "storm_c",
+    "storm_cb",
+    "storm_d",
+    "storm_db",
+    "storm_e",
+    "storm_eb"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    32,
+    8,
+    32
+  ],
+  "span": 32,
+  "footprintStuds": [
+    16.0,
+    4.0,
+    16.0
+  ],
+  "meshSizeStuds": [
+    16.0,
+    4.0,
+    16.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -2.0,
+    -0.0
+  ],
+  "groundY": 4.0,
+  "closedSides": [
+    "-z",
+    "+z"
+  ],
+  "tris": 536,
+  "budget": 600,
+  "overBudget": false,
+  "voxelCount": 6400,
+  "roles": [
+    "grass",
+    "grass.light",
+    "grass.shade",
+    "rock",
+    "rock.light",
+    "rock.shade",
+    "snow",
+    "soil",
+    "stone",
+    "stone.light",
+    "water"
+  ],
+  "atlas": {
+    "width": 512,
+    "height": 256,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "St_Stream_Straight_B",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 446,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        16.0,
+        4.0,
+        16.0
+      ],
+      "centre": [
+        0.0,
+        2.0,
+        0.0
+      ],
+      "colour": null
+    },
+    {
+      "name": "St_Stream_Straight_B_Water",
+      "material": "Glass",
+      "textured": false,
+      "tris": 90,
+      "transparency": 0.35,
+      "role": "water",
+      "size": [
+        8.0,
+        0.0,
+        16.0
+      ],
+      "centre": [
+        0.0,
+        2.5,
+        0.0
+      ],
+      "colour": {
+        "storm_a": "#2F6A82",
+        "storm_ab": "#2F6A82",
+        "storm_b": "#2F6A82",
+        "storm_bb": "#2F6A82",
+        "storm_c": "#2F6A82",
+        "storm_cb": "#2F6A82",
+        "storm_d": "#2F6A82",
+        "storm_db": "#2F6A82",
+        "storm_e": "#2F6A82",
+        "storm_eb": "#2F6A82"
+      }
+    }
+  ],
+  "collision": [
+    {
+      "c": [
+        0.0,
+        1.5,
+        0.0
+      ],
+      "s": [
+        16.0,
+        3.0,
+        16.0
+      ]
+    },
+    {
+      "c": [
+        -6.5,
+        3.5,
+        0.0
+      ],
+      "s": [
+        3.0,
+        1.0,
+        16.0
+      ]
+    },
+    {
+      "c": [
+        6.5,
+        3.5,
+        0.0
+      ],
+      "s": [
+        3.0,
+        1.0,
+        16.0
+      ]
+    }
+  ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
+  "geometryHash": "7d6df1bfccbf5a44",
+  "glbHash": "83b16d70bdd9c320",
+  "textureHash": {
+    "storm_a": "f6e3519bd84f8ce6",
+    "storm_ab": "ab77a1d21eb3313e",
+    "storm_b": "c30f0b92b89c9b61",
+    "storm_bb": "48fb2c01e6ca1c6d",
+    "storm_c": "cfeb0591dab2740a",
+    "storm_cb": "ed0f3c998a387e83",
+    "storm_d": "e02dc133dea5314a",
+    "storm_db": "8cfd448b00be62a1",
+    "storm_e": "809653d199c68eb7",
+    "storm_eb": "0d7078bb6bc9221e"
+  },
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/St_Stream_Straight_B.glb",
+    "texture:storm_a": "assets/kit/textures/St_Stream_Straight_B__storm_a.png",
+    "texture:storm_ab": "assets/kit/textures/St_Stream_Straight_B__storm_ab.png",
+    "texture:storm_b": "assets/kit/textures/St_Stream_Straight_B__storm_b.png",
+    "texture:storm_bb": "assets/kit/textures/St_Stream_Straight_B__storm_bb.png",
+    "texture:storm_c": "assets/kit/textures/St_Stream_Straight_B__storm_c.png",
+    "texture:storm_cb": "assets/kit/textures/St_Stream_Straight_B__storm_cb.png",
+    "texture:storm_d": "assets/kit/textures/St_Stream_Straight_B__storm_d.png",
+    "texture:storm_db": "assets/kit/textures/St_Stream_Straight_B__storm_db.png",
+    "texture:storm_e": "assets/kit/textures/St_Stream_Straight_B__storm_e.png",
+    "texture:storm_eb": "assets/kit/textures/St_Stream_Straight_B__storm_eb.png"
+  },
+  "timings": {
+    "build": 0.002,
+    "mesh": 0.014,
+    "bake": 0.301,
+    "render": 0.304
+  }
+}

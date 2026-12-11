@@ -22,7 +22,10 @@
     "candy",
     "meadow_c",
     "meadow_db",
-    "storm_bb"
+    "storm_a",
+    "storm_ab",
+    "storm_bb",
+    "storm_c"
   ],
   "voxelSize": 0.25,
   "voxels": [
@@ -94,16 +97,13 @@
   "spec": {},
   "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/N_Cattail_Cluster_B.glb",
-    "preview:meadow": "assets/kit/previews/N_Cattail_Cluster_B__meadow.png",
-    "preview:meadow_d": "assets/kit/previews/N_Cattail_Cluster_B__meadow_d.png",
-    "preview:candy": "assets/kit/previews/N_Cattail_Cluster_B__candy.png"
+    "glb": "assets/kit/meshes/N_Cattail_Cluster_B.glb"
   },
   "timings": {
     "build": 0.001,
-    "mesh": 0.005,
-    "bake": 0.074,
-    "render": 0.406
+    "mesh": 0.009,
+    "bake": 0.454,
+    "render": 0.0
   },
   "roblox": {
     "model": null,

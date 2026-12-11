@@ -9,7 +9,7 @@
   "tier": "S",
   "texture": "unique",
   "textureReason": "area atlas costs over 1.5x the triangles",
-  "sharedTris": 338,
+  "sharedTris": 506,
   "tags": [
     "terrain",
     "cliff",
@@ -57,17 +57,20 @@
     "-x",
     "+z"
   ],
-  "tris": 98,
+  "tris": 270,
   "budget": 1500,
   "overBudget": false,
-  "voxelCount": 11064,
+  "voxelCount": 10720,
   "roles": [
+    "grass",
+    "grass.shade",
     "rock",
+    "rock.dark",
     "rock.light",
     "rock.shade",
-    "scorch",
     "stone",
-    "stone.light"
+    "stone.light",
+    "stone.shade"
   ],
   "atlas": {
     "width": 256,
@@ -79,7 +82,7 @@
       "name": "St_CliffWall_H16_B",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 98,
+      "tris": 270,
       "transparency": 0.0,
       "role": null,
       "size": [
@@ -99,127 +102,115 @@
     {
       "c": [
         0.0,
-        1.5,
+        3.0,
         0.0
       ],
       "s": [
         16.0,
-        3.0,
+        6.0,
         6.0
       ]
     },
     {
       "c": [
-        0.0,
-        9.5,
-        0.5
-      ],
-      "s": [
-        16.0,
-        13.0,
-        5.0
-      ]
-    },
-    {
-      "c": [
-        -1.5,
-        6.5,
-        -2.5
-      ],
-      "s": [
-        1.0,
-        3.0,
-        1.0
-      ]
-    },
-    {
-      "c": [
-        5.5,
-        6.5,
-        -2.5
-      ],
-      "s": [
-        1.0,
-        3.0,
-        1.0
-      ]
-    },
-    {
-      "c": [
         -5.0,
-        6.5,
-        -2.5
+        11.0,
+        0.0
       ],
       "s": [
         6.0,
-        1.0,
-        1.0
+        10.0,
+        6.0
       ]
     },
     {
       "c": [
-        2.0,
-        6.5,
-        -2.5
+        3.0,
+        11.0,
+        1.0
+      ],
+      "s": [
+        10.0,
+        10.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        5.0,
+        7.0,
+        -2.0
       ],
       "s": [
         6.0,
-        1.0,
-        1.0
+        2.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        3.0,
+        12.0,
+        -2.0
+      ],
+      "s": [
+        2.0,
+        8.0,
+        2.0
       ]
     },
     {
       "c": [
         7.0,
-        6.5,
-        -2.5
+        12.0,
+        -2.0
       ],
       "s": [
         2.0,
-        1.0,
-        1.0
-      ]
-    },
-    {
-      "c": [
-        2.0,
-        8.5,
-        -2.5
-      ],
-      "s": [
-        2.0,
-        3.0,
-        1.0
+        8.0,
+        2.0
       ]
     },
     {
       "c": [
         0.0,
-        14.5,
-        -2.5
+        15.0,
+        -2.0
       ],
       "s": [
-        16.0,
-        3.0,
-        1.0
+        4.0,
+        2.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        5.0,
+        15.0,
+        -2.0
+      ],
+      "s": [
+        2.0,
+        2.0,
+        2.0
       ]
     }
   ],
   "collisionMode": "kit",
   "collisionLimit": 12,
-  "geometryHash": "54c52d0efd8b021d",
-  "glbHash": "f9b3ec7fa86dc6c3",
+  "geometryHash": "2ca7ef2568a0a4c0",
+  "glbHash": "49b9cd66a7d880b4",
   "textureHash": {
-    "storm_a": "e2d337a6ba13f706",
-    "storm_ab": "e2d337a6ba13f706",
-    "storm_b": "fba388baa5d4c716",
-    "storm_bb": "fba388baa5d4c716",
-    "storm_c": "a91ce435029c4481",
-    "storm_cb": "a91ce435029c4481",
-    "storm_d": "9ca0e0e466921ab3",
-    "storm_db": "9ca0e0e466921ab3",
-    "storm_e": "3e93ce1a6be386fd",
-    "storm_eb": "3e93ce1a6be386fd"
+    "storm_a": "2226e49f6a53498a",
+    "storm_ab": "419342d73e3caa54",
+    "storm_b": "9985cdac06e77a0a",
+    "storm_bb": "250ac46221d7df05",
+    "storm_c": "b1066ad6c5813edc",
+    "storm_cb": "0897ec7c59a17415",
+    "storm_d": "e9975eb95d4bef3b",
+    "storm_db": "609e333f97cc3094",
+    "storm_e": "aca0962132d317d5",
+    "storm_eb": "8e05d31e04fbe33d"
   },
   "spec": {},
   "sockets": null,
@@ -234,22 +225,12 @@
     "texture:storm_d": "assets/kit/textures/St_CliffWall_H16_B__storm_d.png",
     "texture:storm_db": "assets/kit/textures/St_CliffWall_H16_B__storm_db.png",
     "texture:storm_e": "assets/kit/textures/St_CliffWall_H16_B__storm_e.png",
-    "texture:storm_eb": "assets/kit/textures/St_CliffWall_H16_B__storm_eb.png",
-    "preview:storm_a": "assets/kit/previews/St_CliffWall_H16_B__storm_a.png",
-    "preview:storm_ab": "assets/kit/previews/St_CliffWall_H16_B__storm_ab.png",
-    "preview:storm_b": "assets/kit/previews/St_CliffWall_H16_B__storm_b.png",
-    "preview:storm_bb": "assets/kit/previews/St_CliffWall_H16_B__storm_bb.png",
-    "preview:storm_c": "assets/kit/previews/St_CliffWall_H16_B__storm_c.png",
-    "preview:storm_cb": "assets/kit/previews/St_CliffWall_H16_B__storm_cb.png",
-    "preview:storm_d": "assets/kit/previews/St_CliffWall_H16_B__storm_d.png",
-    "preview:storm_db": "assets/kit/previews/St_CliffWall_H16_B__storm_db.png",
-    "preview:storm_e": "assets/kit/previews/St_CliffWall_H16_B__storm_e.png",
-    "preview:storm_eb": "assets/kit/previews/St_CliffWall_H16_B__storm_eb.png"
+    "texture:storm_eb": "assets/kit/textures/St_CliffWall_H16_B__storm_eb.png"
   },
   "timings": {
-    "build": 0.002,
+    "build": 0.001,
     "mesh": 0.005,
-    "bake": 0.051,
-    "render": 1.69
+    "bake": 0.11,
+    "render": 0.118
   }
 }

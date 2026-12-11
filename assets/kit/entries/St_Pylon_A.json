@@ -1,0 +1,191 @@
+{
+  "name": "St_Pylon_A",
+  "kitId": "St_Pylon_A",
+  "def": "tools/voxel/defs/storm/St_Pylon.py",
+  "variant": "A",
+  "group": "storm",
+  "category": "prop",
+  "example": false,
+  "tier": "S",
+  "texture": "unique",
+  "textureReason": "over budget with the area atlas",
+  "sharedTris": 2484,
+  "tags": [
+    "storm",
+    "decor",
+    "solid"
+  ],
+  "solid": true,
+  "island": "storm",
+  "palettes": [
+    "storm_a",
+    "storm_ab",
+    "storm_b",
+    "storm_bb",
+    "storm_c",
+    "storm_cb",
+    "storm_d",
+    "storm_db",
+    "storm_e",
+    "storm_eb"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    20,
+    56,
+    20
+  ],
+  "span": 56,
+  "footprintStuds": [
+    10.0,
+    28.0,
+    10.0
+  ],
+  "meshSizeStuds": [
+    9.5,
+    26.0,
+    7.0
+  ],
+  "pivotOffset": [
+    -0.25,
+    -13.0,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 2132,
+  "budget": 2200,
+  "overBudget": false,
+  "voxelCount": 1206,
+  "roles": [
+    "accent",
+    "glow",
+    "grass",
+    "ice",
+    "ink.light",
+    "metal",
+    "metal.shade",
+    "rock",
+    "stone",
+    "trim"
+  ],
+  "atlas": {
+    "width": 512,
+    "height": 256,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "St_Pylon_A",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 2048,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        9.5,
+        26.0,
+        7.0
+      ],
+      "centre": [
+        0.25,
+        13.0,
+        0.0
+      ],
+      "colour": null
+    },
+    {
+      "name": "St_Pylon_A_Glow",
+      "material": "Neon",
+      "textured": false,
+      "tris": 84,
+      "transparency": 0.0,
+      "role": "glow",
+      "size": [
+        9.0,
+        2.5,
+        0.5
+      ],
+      "centre": [
+        0.0,
+        22.75,
+        0.25
+      ],
+      "colour": {
+        "storm_a": "#3FE0D0",
+        "storm_ab": "#3FE0D0",
+        "storm_b": "#3FE0D0",
+        "storm_bb": "#3FE0D0",
+        "storm_c": "#3FE0D0",
+        "storm_cb": "#3FE0D0",
+        "storm_d": "#3FE0D0",
+        "storm_db": "#3FE0D0",
+        "storm_e": "#3FE0D0",
+        "storm_eb": "#3FE0D0"
+      }
+    }
+  ],
+  "collision": [
+    {
+      "c": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "s": [
+        6.0,
+        2.0,
+        6.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        23.0,
+        0.0
+      ],
+      "s": [
+        2.0,
+        6.0,
+        2.0
+      ]
+    }
+  ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
+  "geometryHash": "d423a2c038a44f48",
+  "glbHash": "c19095411310745a",
+  "textureHash": {
+    "storm_a": "ba707b390a46f32b",
+    "storm_ab": "8720ba29bdff61e8",
+    "storm_b": "fb0862824630688d",
+    "storm_bb": "642b04e7b2480f31",
+    "storm_c": "644d3baf8d8cd506",
+    "storm_cb": "f7904dbd843e7ca1",
+    "storm_d": "a823c6ffc36815d1",
+    "storm_db": "a46d61b5791ae759",
+    "storm_e": "48ded02d3872e79f",
+    "storm_eb": "3cc539f0ff7d44d7"
+  },
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/St_Pylon_A.glb",
+    "texture:storm_a": "assets/kit/textures/St_Pylon_A__storm_a.png",
+    "texture:storm_ab": "assets/kit/textures/St_Pylon_A__storm_ab.png",
+    "texture:storm_b": "assets/kit/textures/St_Pylon_A__storm_b.png",
+    "texture:storm_bb": "assets/kit/textures/St_Pylon_A__storm_bb.png",
+    "texture:storm_c": "assets/kit/textures/St_Pylon_A__storm_c.png",
+    "texture:storm_cb": "assets/kit/textures/St_Pylon_A__storm_cb.png",
+    "texture:storm_d": "assets/kit/textures/St_Pylon_A__storm_d.png",
+    "texture:storm_db": "assets/kit/textures/St_Pylon_A__storm_db.png",
+    "texture:storm_e": "assets/kit/textures/St_Pylon_A__storm_e.png",
+    "texture:storm_eb": "assets/kit/textures/St_Pylon_A__storm_eb.png"
+  },
+  "timings": {
+    "build": 0.002,
+    "mesh": 0.01,
+    "bake": 0.477,
+    "render": 0.0
+  }
+}

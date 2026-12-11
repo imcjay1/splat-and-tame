@@ -1,0 +1,301 @@
+{
+  "name": "St_Waterfall_8x32_B",
+  "kitId": "St_Waterfall_8x32_B",
+  "def": "tools/voxel/defs/storm/St_Waterfall_8x32.py",
+  "variant": "B",
+  "group": "storm",
+  "category": "tile",
+  "example": false,
+  "tier": "S",
+  "texture": "unique",
+  "textureReason": "area atlas costs over 1.5x the triangles",
+  "sharedTris": 974,
+  "tags": [
+    "terrain",
+    "water",
+    "waterfall"
+  ],
+  "solid": false,
+  "island": "storm",
+  "palettes": [
+    "storm_a",
+    "storm_ab",
+    "storm_b",
+    "storm_bb",
+    "storm_c",
+    "storm_cb",
+    "storm_d",
+    "storm_db",
+    "storm_e",
+    "storm_eb"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    16,
+    64,
+    8
+  ],
+  "span": 64,
+  "footprintStuds": [
+    8.0,
+    32.0,
+    4.0
+  ],
+  "meshSizeStuds": [
+    8.0,
+    32.0,
+    4.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -16.0,
+    -0.0
+  ],
+  "groundY": 0.0,
+  "closedSides": [
+    "+y"
+  ],
+  "tris": 552,
+  "budget": 1500,
+  "overBudget": false,
+  "voxelCount": 6276,
+  "roles": [
+    "cloud",
+    "grass",
+    "grass.shade",
+    "rock",
+    "rock.shade",
+    "snow",
+    "stone",
+    "stone.light",
+    "stone.shade",
+    "water"
+  ],
+  "atlas": {
+    "width": 512,
+    "height": 512,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "St_Waterfall_8x32_B",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 524,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        8.0,
+        32.0,
+        4.0
+      ],
+      "centre": [
+        0.0,
+        16.0,
+        0.0
+      ],
+      "colour": null
+    },
+    {
+      "name": "St_Waterfall_8x32_B_Water",
+      "material": "Glass",
+      "textured": false,
+      "tris": 28,
+      "transparency": 0.35,
+      "role": "water",
+      "size": [
+        5.0,
+        32.0,
+        2.5
+      ],
+      "centre": [
+        0.0,
+        16.0,
+        -0.75
+      ],
+      "colour": {
+        "storm_a": "#2F6A82",
+        "storm_ab": "#2F6A82",
+        "storm_b": "#2F6A82",
+        "storm_bb": "#2F6A82",
+        "storm_c": "#2F6A82",
+        "storm_cb": "#2F6A82",
+        "storm_d": "#2F6A82",
+        "storm_db": "#2F6A82",
+        "storm_e": "#2F6A82",
+        "storm_eb": "#2F6A82"
+      }
+    }
+  ],
+  "collision": [
+    {
+      "c": [
+        0.0,
+        0.5,
+        0.0
+      ],
+      "s": [
+        8.0,
+        1.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        14.0,
+        0.5
+      ],
+      "s": [
+        8.0,
+        26.0,
+        3.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        3.0,
+        -1.5
+      ],
+      "s": [
+        6.0,
+        4.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        -3.5,
+        3.0,
+        -1.5
+      ],
+      "s": [
+        1.0,
+        2.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        3.5,
+        3.0,
+        -1.5
+      ],
+      "s": [
+        1.0,
+        2.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        9.0,
+        -1.5
+      ],
+      "s": [
+        4.0,
+        8.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        -2.5,
+        11.0,
+        -1.5
+      ],
+      "s": [
+        1.0,
+        2.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        2.5,
+        11.0,
+        -1.5
+      ],
+      "s": [
+        1.0,
+        2.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        -3.0,
+        29.5,
+        0.5
+      ],
+      "s": [
+        2.0,
+        5.0,
+        3.0
+      ]
+    },
+    {
+      "c": [
+        1.0,
+        29.5,
+        1.0
+      ],
+      "s": [
+        6.0,
+        5.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        3.0,
+        29.5,
+        -0.5
+      ],
+      "s": [
+        2.0,
+        5.0,
+        1.0
+      ]
+    }
+  ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
+  "geometryHash": "5967c7d09c50e055",
+  "glbHash": "736ba6495b9b5006",
+  "textureHash": {
+    "storm_a": "a5d4611b7a8e3e6c",
+    "storm_ab": "8d367574090cc479",
+    "storm_b": "113add5cacb3650a",
+    "storm_bb": "060f2add429feafc",
+    "storm_c": "cd2b4724dbfbdb7f",
+    "storm_cb": "c1c6c6893c41e57b",
+    "storm_d": "8e9ef5e668fac651",
+    "storm_db": "eeeafdfe3198e8e6",
+    "storm_e": "a8f83104cdc717ee",
+    "storm_eb": "16ec82c2e8f931be"
+  },
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/St_Waterfall_8x32_B.glb",
+    "texture:storm_a": "assets/kit/textures/St_Waterfall_8x32_B__storm_a.png",
+    "texture:storm_ab": "assets/kit/textures/St_Waterfall_8x32_B__storm_ab.png",
+    "texture:storm_b": "assets/kit/textures/St_Waterfall_8x32_B__storm_b.png",
+    "texture:storm_bb": "assets/kit/textures/St_Waterfall_8x32_B__storm_bb.png",
+    "texture:storm_c": "assets/kit/textures/St_Waterfall_8x32_B__storm_c.png",
+    "texture:storm_cb": "assets/kit/textures/St_Waterfall_8x32_B__storm_cb.png",
+    "texture:storm_d": "assets/kit/textures/St_Waterfall_8x32_B__storm_d.png",
+    "texture:storm_db": "assets/kit/textures/St_Waterfall_8x32_B__storm_db.png",
+    "texture:storm_e": "assets/kit/textures/St_Waterfall_8x32_B__storm_e.png",
+    "texture:storm_eb": "assets/kit/textures/St_Waterfall_8x32_B__storm_eb.png"
+  },
+  "timings": {
+    "build": 0.001,
+    "mesh": 0.015,
+    "bake": 0.398,
+    "render": 0.411
+  }
+}

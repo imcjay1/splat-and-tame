@@ -23,8 +23,6 @@
     "candy",
     "crystal",
     "storm",
-    "storm_a",
-    "storm_ab",
     "storm_b",
     "storm_eb"
   ],
@@ -138,10 +136,8 @@
     "candy": "22f0d2299d460e81",
     "crystal": "e4147178b262fd6a",
     "storm": "f2cfb9df2eebb6a0",
-    "storm_a": "1949290144d21fe2",
-    "storm_ab": "5c0049e3254c6bb7",
-    "storm_b": "a811258ef9e2de3a",
-    "storm_eb": "ce4887e31673ddae"
+    "storm_b": "61c7a285d9795579",
+    "storm_eb": "79b4bde90b7f8bc6"
   },
   "spec": {},
   "sockets": null,
@@ -152,21 +148,14 @@
     "texture:candy": "assets/kit/textures/N_Rock_M_C__candy.png",
     "texture:crystal": "assets/kit/textures/N_Rock_M_C__crystal.png",
     "texture:storm": "assets/kit/textures/N_Rock_M_C__storm.png",
-    "texture:storm_a": "assets/kit/textures/N_Rock_M_C__storm_a.png",
-    "texture:storm_ab": "assets/kit/textures/N_Rock_M_C__storm_ab.png",
     "texture:storm_b": "assets/kit/textures/N_Rock_M_C__storm_b.png",
-    "texture:storm_eb": "assets/kit/textures/N_Rock_M_C__storm_eb.png",
-    "preview:meadow": "assets/kit/previews/N_Rock_M_C__meadow.png",
-    "preview:meadow_d": "assets/kit/previews/N_Rock_M_C__meadow_d.png",
-    "preview:candy": "assets/kit/previews/N_Rock_M_C__candy.png",
-    "preview:crystal": "assets/kit/previews/N_Rock_M_C__crystal.png",
-    "preview:storm": "assets/kit/previews/N_Rock_M_C__storm.png"
+    "texture:storm_eb": "assets/kit/textures/N_Rock_M_C__storm_eb.png"
   },
   "timings": {
-    "build": 0.006,
-    "mesh": 0.005,
-    "bake": 0.083,
-    "render": 0.772
+    "build": 0.004,
+    "mesh": 0.004,
+    "bake": 0.054,
+    "render": 0.0
   },
   "roblox": {
     "model": null,

@@ -9,7 +9,7 @@
   "tier": "S",
   "texture": "unique",
   "textureReason": "area atlas costs over 1.5x the triangles",
-  "sharedTris": 366,
+  "sharedTris": 946,
   "tags": [
     "exempt-span",
     "terrain",
@@ -58,21 +58,24 @@
     "-x",
     "+z"
   ],
-  "tris": 100,
+  "tris": 618,
   "budget": 2200,
   "overBudget": false,
-  "voxelCount": 31848,
+  "voxelCount": 31503,
   "roles": [
+    "grass",
+    "grass.shade",
     "rock",
+    "rock.dark",
     "rock.light",
     "rock.shade",
-    "scorch",
     "stone",
-    "stone.light"
+    "stone.light",
+    "stone.shade"
   ],
   "atlas": {
     "width": 512,
-    "height": 256,
+    "height": 512,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -80,7 +83,7 @@
       "name": "St_CliffWall_H48_A",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 100,
+      "tris": 618,
       "transparency": 0.0,
       "role": null,
       "size": [
@@ -100,163 +103,151 @@
     {
       "c": [
         0.0,
-        1.5,
+        2.0,
         0.0
       ],
       "s": [
         16.0,
-        3.0,
+        4.0,
         6.0
       ]
     },
     {
       "c": [
-        0.0,
-        25.5,
-        0.5
+        -7.0,
+        26.0,
+        0.0
       ],
       "s": [
-        16.0,
-        45.0,
-        5.0
+        2.0,
+        44.0,
+        6.0
       ]
     },
     {
       "c": [
-        0.0,
-        6.5,
-        -2.5
+        1.0,
+        26.0,
+        1.0
       ],
       "s": [
-        16.0,
-        1.0,
-        1.0
+        14.0,
+        44.0,
+        4.0
       ]
     },
     {
       "c": [
-        0.0,
-        13.5,
-        -2.5
+        -3.0,
+        26.0,
+        -2.0
       ],
       "s": [
-        16.0,
-        1.0,
-        1.0
+        2.0,
+        44.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        4.0,
+        26.0,
+        -2.0
+      ],
+      "s": [
+        8.0,
+        44.0,
+        2.0
       ]
     },
     {
       "c": [
         -5.0,
-        16.0,
-        -2.5
+        24.0,
+        -2.0
+      ],
+      "s": [
+        2.0,
+        4.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        -1.0,
+        24.0,
+        -2.0
+      ],
+      "s": [
+        2.0,
+        4.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        -5.0,
+        42.0,
+        -2.0
+      ],
+      "s": [
+        2.0,
+        4.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        -1.0,
+        42.0,
+        -2.0
+      ],
+      "s": [
+        2.0,
+        4.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        -5.0,
+        47.0,
+        -2.0
       ],
       "s": [
         2.0,
         2.0,
-        1.0
+        2.0
       ]
     },
     {
       "c": [
-        0.0,
-        20.5,
-        -2.5
-      ],
-      "s": [
-        16.0,
-        1.0,
-        1.0
-      ]
-    },
-    {
-      "c": [
-        5.5,
-        26.5,
-        -2.5
-      ],
-      "s": [
-        1.0,
-        3.0,
-        1.0
-      ]
-    },
-    {
-      "c": [
-        -1.5,
-        27.5,
-        -2.5
-      ],
-      "s": [
-        13.0,
-        1.0,
-        1.0
-      ]
-    },
-    {
-      "c": [
-        7.0,
-        27.5,
-        -2.5
+        -1.0,
+        47.0,
+        -2.0
       ],
       "s": [
         2.0,
-        1.0,
-        1.0
-      ]
-    },
-    {
-      "c": [
-        0.0,
-        34.5,
-        -2.5
-      ],
-      "s": [
-        16.0,
-        1.0,
-        1.0
-      ]
-    },
-    {
-      "c": [
-        0.0,
-        41.5,
-        -2.5
-      ],
-      "s": [
-        16.0,
-        1.0,
-        1.0
-      ]
-    },
-    {
-      "c": [
-        0.0,
-        46.5,
-        -2.5
-      ],
-      "s": [
-        16.0,
-        3.0,
-        1.0
+        2.0,
+        2.0
       ]
     }
   ],
   "collisionMode": "kit",
   "collisionLimit": 12,
-  "geometryHash": "dcf6d1e2fbe0003b",
-  "glbHash": "441ed73886a52037",
+  "geometryHash": "26e902ef812a26ae",
+  "glbHash": "4b276152549f4933",
   "textureHash": {
-    "storm_a": "941dac3d65eeba03",
-    "storm_ab": "941dac3d65eeba03",
-    "storm_b": "8f816d735afc76b8",
-    "storm_bb": "8f816d735afc76b8",
-    "storm_c": "7c4c8c1210e87177",
-    "storm_cb": "7c4c8c1210e87177",
-    "storm_d": "324afd57fc156d31",
-    "storm_db": "324afd57fc156d31",
-    "storm_e": "44852c9405ad32a3",
-    "storm_eb": "44852c9405ad32a3"
+    "storm_a": "3f210147cd57913a",
+    "storm_ab": "fd121cdc6dc6458c",
+    "storm_b": "75b78a47a668e58b",
+    "storm_bb": "24680538de37647a",
+    "storm_c": "87514d67ffac02c5",
+    "storm_cb": "724e69be005e2ea1",
+    "storm_d": "9dbf38428795ed83",
+    "storm_db": "e94335d981c440aa",
+    "storm_e": "e560d9d8b84dcf50",
+    "storm_eb": "914166a4c6d5819f"
   },
   "spec": {},
   "sockets": null,
@@ -271,22 +262,12 @@
     "texture:storm_d": "assets/kit/textures/St_CliffWall_H48_A__storm_d.png",
     "texture:storm_db": "assets/kit/textures/St_CliffWall_H48_A__storm_db.png",
     "texture:storm_e": "assets/kit/textures/St_CliffWall_H48_A__storm_e.png",
-    "texture:storm_eb": "assets/kit/textures/St_CliffWall_H48_A__storm_eb.png",
-    "preview:storm_a": "assets/kit/previews/St_CliffWall_H48_A__storm_a.png",
-    "preview:storm_ab": "assets/kit/previews/St_CliffWall_H48_A__storm_ab.png",
-    "preview:storm_b": "assets/kit/previews/St_CliffWall_H48_A__storm_b.png",
-    "preview:storm_bb": "assets/kit/previews/St_CliffWall_H48_A__storm_bb.png",
-    "preview:storm_c": "assets/kit/previews/St_CliffWall_H48_A__storm_c.png",
-    "preview:storm_cb": "assets/kit/previews/St_CliffWall_H48_A__storm_cb.png",
-    "preview:storm_d": "assets/kit/previews/St_CliffWall_H48_A__storm_d.png",
-    "preview:storm_db": "assets/kit/previews/St_CliffWall_H48_A__storm_db.png",
-    "preview:storm_e": "assets/kit/previews/St_CliffWall_H48_A__storm_e.png",
-    "preview:storm_eb": "assets/kit/previews/St_CliffWall_H48_A__storm_eb.png"
+    "texture:storm_eb": "assets/kit/textures/St_CliffWall_H48_A__storm_eb.png"
   },
   "timings": {
-    "build": 0.002,
-    "mesh": 0.009,
-    "bake": 0.093,
-    "render": 2.433
+    "build": 0.003,
+    "mesh": 0.01,
+    "bake": 0.254,
+    "render": 0.308
   }
 }

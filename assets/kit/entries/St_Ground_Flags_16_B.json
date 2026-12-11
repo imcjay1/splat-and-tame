@@ -114,18 +114,18 @@
   "collisionMode": "kit",
   "collisionLimit": 12,
   "geometryHash": "a6fee75c88899b15",
-  "glbHash": "32aba4140cf0d2d0",
+  "glbHash": "80751e8215d6577d",
   "textureHash": {
-    "storm_a": "5f97844274f63e48",
-    "storm_ab": "2949c5b69a3f8fa8",
-    "storm_b": "f512b315f2e6ec8f",
-    "storm_bb": "f2dfbd03f936be26",
-    "storm_c": "2bc4831297bcd6c2",
-    "storm_cb": "7858969d8e5be256",
-    "storm_d": "129e9d11f70607ff",
-    "storm_db": "9b69c9377ae552b2",
-    "storm_e": "7e7bcfd5874d2c4b",
-    "storm_eb": "c3502e08348a7f42"
+    "storm_a": "e0e3bd39b62375a8",
+    "storm_ab": "37f4536a67cb425d",
+    "storm_b": "8d6c369fbe6a082c",
+    "storm_bb": "8a23d2967871ec6f",
+    "storm_c": "34a1dd907ea2bd83",
+    "storm_cb": "06a9fed6e34a4bf5",
+    "storm_d": "f9869929bc2ef141",
+    "storm_db": "e136598a1b873065",
+    "storm_e": "313bd91272260fcc",
+    "storm_eb": "9173c8a60f8c01c7"
   },
   "spec": {},
   "sockets": null,
@@ -140,22 +140,12 @@
     "texture:storm_d": "assets/kit/textures/St_Ground_Flags_16_B__storm_d.png",
     "texture:storm_db": "assets/kit/textures/St_Ground_Flags_16_B__storm_db.png",
     "texture:storm_e": "assets/kit/textures/St_Ground_Flags_16_B__storm_e.png",
-    "texture:storm_eb": "assets/kit/textures/St_Ground_Flags_16_B__storm_eb.png",
-    "preview:storm_a": "assets/kit/previews/St_Ground_Flags_16_B__storm_a.png",
-    "preview:storm_ab": "assets/kit/previews/St_Ground_Flags_16_B__storm_ab.png",
-    "preview:storm_b": "assets/kit/previews/St_Ground_Flags_16_B__storm_b.png",
-    "preview:storm_bb": "assets/kit/previews/St_Ground_Flags_16_B__storm_bb.png",
-    "preview:storm_c": "assets/kit/previews/St_Ground_Flags_16_B__storm_c.png",
-    "preview:storm_cb": "assets/kit/previews/St_Ground_Flags_16_B__storm_cb.png",
-    "preview:storm_d": "assets/kit/previews/St_Ground_Flags_16_B__storm_d.png",
-    "preview:storm_db": "assets/kit/previews/St_Ground_Flags_16_B__storm_db.png",
-    "preview:storm_e": "assets/kit/previews/St_Ground_Flags_16_B__storm_e.png",
-    "preview:storm_eb": "assets/kit/previews/St_Ground_Flags_16_B__storm_eb.png"
+    "texture:storm_eb": "assets/kit/textures/St_Ground_Flags_16_B__storm_eb.png"
   },
   "timings": {
     "build": 0.001,
     "mesh": 0.003,
-    "bake": 0.058,
-    "render": 1.327
+    "bake": 0.036,
+    "render": 0.05
   }
 }

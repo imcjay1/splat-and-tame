@@ -198,18 +198,18 @@
   "collisionMode": "kit",
   "collisionLimit": 12,
   "geometryHash": "0a976fccde153ce5",
-  "glbHash": "9a5f4dddf2a2bb61",
+  "glbHash": "ff0f29b39ff5f9d4",
   "textureHash": {
-    "storm_a": "13cd788307aa04fe",
-    "storm_ab": "90e2d3d8173421dc",
-    "storm_b": "3e681093357ec360",
-    "storm_bb": "8bbbe25e976e73c4",
-    "storm_c": "0de7d6878efc6e96",
-    "storm_cb": "729c1ff5d1669f97",
-    "storm_d": "07573c3a90ac1828",
-    "storm_db": "b943c23eacecc5a8",
-    "storm_e": "6959b7c441cd044c",
-    "storm_eb": "19a1ba8d0f5d5505"
+    "storm_a": "0929abd0941f0f53",
+    "storm_ab": "c21dd40010ea976e",
+    "storm_b": "59381532e6b0b247",
+    "storm_bb": "db5e78642b047791",
+    "storm_c": "93ac9ac2866271d8",
+    "storm_cb": "e9a2ce8042bc174b",
+    "storm_d": "02903c6a440e0b3a",
+    "storm_db": "bdf688fe86ce0117",
+    "storm_e": "bb8182b20df81ab7",
+    "storm_eb": "8c24d90c6bbcc3c2"
   },
   "spec": {},
   "sockets": null,
@@ -224,22 +224,12 @@
     "texture:storm_d": "assets/kit/textures/St_Observatory_A__storm_d.png",
     "texture:storm_db": "assets/kit/textures/St_Observatory_A__storm_db.png",
     "texture:storm_e": "assets/kit/textures/St_Observatory_A__storm_e.png",
-    "texture:storm_eb": "assets/kit/textures/St_Observatory_A__storm_eb.png",
-    "preview:storm_a": "assets/kit/previews/St_Observatory_A__storm_a.png",
-    "preview:storm_ab": "assets/kit/previews/St_Observatory_A__storm_ab.png",
-    "preview:storm_b": "assets/kit/previews/St_Observatory_A__storm_b.png",
-    "preview:storm_bb": "assets/kit/previews/St_Observatory_A__storm_bb.png",
-    "preview:storm_c": "assets/kit/previews/St_Observatory_A__storm_c.png",
-    "preview:storm_cb": "assets/kit/previews/St_Observatory_A__storm_cb.png",
-    "preview:storm_d": "assets/kit/previews/St_Observatory_A__storm_d.png",
-    "preview:storm_db": "assets/kit/previews/St_Observatory_A__storm_db.png",
-    "preview:storm_e": "assets/kit/previews/St_Observatory_A__storm_e.png",
-    "preview:storm_eb": "assets/kit/previews/St_Observatory_A__storm_eb.png"
+    "texture:storm_eb": "assets/kit/textures/St_Observatory_A__storm_eb.png"
   },
   "timings": {
-    "build": 0.908,
-    "mesh": 0.138,
-    "bake": 1.827,
-    "render": 3.529
+    "build": 0.864,
+    "mesh": 0.136,
+    "bake": 1.754,
+    "render": 0.0
   }
 }

@@ -113,16 +113,16 @@
         -2.5
       ],
       "colour": {
-        "storm_a": "#3A9AB8",
-        "storm_ab": "#3A9AB8",
-        "storm_b": "#3A9AB8",
-        "storm_bb": "#3A9AB8",
-        "storm_c": "#3A9AB8",
-        "storm_cb": "#3A9AB8",
-        "storm_d": "#3A9AB8",
-        "storm_db": "#3A9AB8",
-        "storm_e": "#3A9AB8",
-        "storm_eb": "#3A9AB8"
+        "storm_a": "#2F6A82",
+        "storm_ab": "#2F6A82",
+        "storm_b": "#2F6A82",
+        "storm_bb": "#2F6A82",
+        "storm_c": "#2F6A82",
+        "storm_cb": "#2F6A82",
+        "storm_d": "#2F6A82",
+        "storm_db": "#2F6A82",
+        "storm_e": "#2F6A82",
+        "storm_eb": "#2F6A82"
       }
     }
   ],
@@ -143,18 +143,18 @@
   "collisionMode": "kit",
   "collisionLimit": 12,
   "geometryHash": "6b03a4cffc597a2b",
-  "glbHash": "e38c016564965fca",
+  "glbHash": "da8455aa9c49c06d",
   "textureHash": {
-    "storm_a": "76e1c6968c69c084",
-    "storm_ab": "dc9eca9d31eab842",
-    "storm_b": "2c2b3c5e2f5d8822",
-    "storm_bb": "5be7dbe8813cc091",
-    "storm_c": "53a61c351acb2f44",
-    "storm_cb": "37818c2591683ab5",
-    "storm_d": "f814e4577078515c",
-    "storm_db": "43b2a05f2f0bb45b",
-    "storm_e": "57a826c2e80a0c41",
-    "storm_eb": "59c9dc25ec82a596"
+    "storm_a": "5324b42ccbaa6226",
+    "storm_ab": "679d3bb98aebd627",
+    "storm_b": "2d83080fcdb64b3a",
+    "storm_bb": "78a3f9dc40cc665f",
+    "storm_c": "2993c23ec1708333",
+    "storm_cb": "57ee000c663e2a6c",
+    "storm_d": "97e09ca3c1586fd6",
+    "storm_db": "ef0cab0ab61e8f90",
+    "storm_e": "fee2b03a5494d098",
+    "storm_eb": "957eec9281d31407"
   },
   "spec": {},
   "sockets": null,
@@ -169,22 +169,12 @@
     "texture:storm_d": "assets/kit/textures/St_Ground_Wet_16_A__storm_d.png",
     "texture:storm_db": "assets/kit/textures/St_Ground_Wet_16_A__storm_db.png",
     "texture:storm_e": "assets/kit/textures/St_Ground_Wet_16_A__storm_e.png",
-    "texture:storm_eb": "assets/kit/textures/St_Ground_Wet_16_A__storm_eb.png",
-    "preview:storm_a": "assets/kit/previews/St_Ground_Wet_16_A__storm_a.png",
-    "preview:storm_ab": "assets/kit/previews/St_Ground_Wet_16_A__storm_ab.png",
-    "preview:storm_b": "assets/kit/previews/St_Ground_Wet_16_A__storm_b.png",
-    "preview:storm_bb": "assets/kit/previews/St_Ground_Wet_16_A__storm_bb.png",
-    "preview:storm_c": "assets/kit/previews/St_Ground_Wet_16_A__storm_c.png",
-    "preview:storm_cb": "assets/kit/previews/St_Ground_Wet_16_A__storm_cb.png",
-    "preview:storm_d": "assets/kit/previews/St_Ground_Wet_16_A__storm_d.png",
-    "preview:storm_db": "assets/kit/previews/St_Ground_Wet_16_A__storm_db.png",
-    "preview:storm_e": "assets/kit/previews/St_Ground_Wet_16_A__storm_e.png",
-    "preview:storm_eb": "assets/kit/previews/St_Ground_Wet_16_A__storm_eb.png"
+    "texture:storm_eb": "assets/kit/textures/St_Ground_Wet_16_A__storm_eb.png"
   },
   "timings": {
     "build": 0.002,
-    "mesh": 0.005,
-    "bake": 0.048,
-    "render": 1.814
+    "mesh": 0.004,
+    "bake": 0.043,
+    "render": 0.059
   }
 }
