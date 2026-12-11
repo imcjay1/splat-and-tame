@@ -1,0 +1,302 @@
+"""Great Puff Tree: Puffmeadow's landmark, 200 studs tall, on the summit (stage 20, Puff Tree Crown).
+
+A cloud-pruned giant: a stepped root flare whose big roots run down into stage 19 (Puff Tree Roots), a trunk with a
+lazy S-bend and ridged bark, three flat-bottomed puff pads on short branches, and a five-lobe crown 62 studs wide with
+cream puff-blossoms and warm glowing seed pods hanging underneath (the beacon at dusk, Lantern Grove). At the trunk
+foot a carved hollow faces south over the summit plaza, with a plank door frame, lanterns and steps (0.5-stud detail).
+
+Anchor: trunk centre at the summit floor (stage 20, island-local y 125). Yaw 0: hollow faces +Z (south, toward the
+centre cell and the hub); the +X side (east, toward stage 19 at cell (3,1)) is a clear 20-stud corridor between two
+long roots that end 15 studs lower, at stage 19's floor.
+"""
+from __future__ import annotations
+
+import math
+
+import numpy as np
+
+from _lmkit import LGrid, blob, box, tube, prism, top_cells, under_cells, surface, hashmask, noise2, shift, _noise3
+
+META = {
+    "name": "L_GreatPuffTree",
+    "island": "Meadow",
+    "palette": "meadow",
+    "height": 200,
+    "spec": "world_spec 2.5 and 6.3: 200 tall, 64 x 64 canopy, T tier, at most 30,000 tris in at most 8 meshes",
+    "placement": {"island": "Meadow", "islandLocal": [320, 125, 192], "yaw": 0,
+                  "note": "centre of cell (2,1), the north half of the stage 20 summit, at the summit floor. The "
+                          "east corridor lines up with the stage 19 -> 20 gate at x 384, z 192."},
+}
+
+LO, HI = (-96, -24, -72), (96, 204, 72)
+
+
+def build(ctx):
+    g = LGrid(LO, HI, 1.0, seed=ctx.seed)
+    sx = lambda y: 6.0 * math.sin(y / 120 * math.pi * 1.1)          # noqa: E731  trunk S-bend, x
+    sz = lambda y: -3.0 * math.sin(y / 120 * math.pi * 0.8)         # noqa: E731  and z
+
+    # ---- roots: stepped flare + 6 big roots; the two east ones flank the stage 19 corridor and drop 15 studs -----
+    g.piece("Roots")
+    for y0, y1, r0, r1 in ((-4, 4, 22, 20), (4, 12, 20, 18), (12, 22, 18, 16)):
+        prism(g, 0, 0, y0, y1, r0, r1, "bark", sides=8, rot=22.5, q=2)
+    roots = [  # angle (deg, 0 = +X east, 90 = +Z south), reach, end height, start radius, end radius
+        (-28, 84, -16, 8.5, 3.5), (28, 82, -16, 8.5, 3.5),           # the stage 19 pair
+        (140, 52, -3, 8.0, 3.0), (-148, 50, -3, 8.0, 3.0), (-92, 46, -3, 7.5, 3.0),
+        (178, 36, -3, 6.0, 2.5),                                       # the south (+Z) side stays clear for the hollow
+    ]
+    for ang, reach, ey, r0, r1 in roots:
+        a = math.radians(ang)
+        dx, dz = math.cos(a), math.sin(a)
+        wob = math.sin(ang * 0.37) * 4
+        pts, rad = [], []
+        n = 7
+        for i in range(n + 1):
+            t = i / n
+            rr = 12 + (reach - 12) * t
+            # the root leaves the flare high, bulges, then dives into the ground at its tip
+            y = 16 * (1 - t) ** 1.5 + ey * t ** 1.4 + 5 * math.sin(t * math.pi) * (1 - t) ** 0.5
+            side = wob * math.sin(t * math.pi)
+            pts.append((dx * rr - dz * side, y, dz * rr + dx * side))
+            rad.append(r0 + (r1 - r0) * t ** 0.8)
+        tube(g, pts, rad, "bark", q=2, squash=0.72, p=2.6)
+    rootmask = g.piece_mask("Roots")
+
+    # ---- trunk: thick, lazy S-bend, chunky 2-stud steps ---------------------------------------------------------
+    g.piece("Trunk")
+    tpts, trad = [], []
+    for i in range(11):
+        y = 14 + i * 11.0
+        tpts.append((sx(y), y, sz(y)))
+        trad.append(15.5 - 7.0 * (min(y, 120) / 120) ** 0.8)
+    tube(g, tpts, trad, "bark", q=2, p=2.6)
+
+    # ---- branches and puff pads (cloud-pruned) -----------------------------------------------------------------
+    g.piece("Canopy")
+    pads = [  # (branch base y, pad centre, pad radii, flat underside y)
+        (58, (25, 80, -6), (17, 9, 15), 74),
+        (74, (-27, 96, 9), (16, 9, 14), 90),
+    ]
+    for by, pc, pr, fy in pads:
+        bx, bz = sx(by), sz(by)
+        mid = (bx + (pc[0] - bx) * 0.6, by + (pc[1] - by) * 0.3, bz + (pc[2] - bz) * 0.6)
+        tube(g, [(bx, by, bz), mid, (pc[0] * 0.8, fy + 2, pc[2] * 0.8)], [6.0, 4.5, 3.5], "bark", q=2, p=2.6)
+        blob(g, pc, pr, "leaf", q=2, p=2.3, flat_below=fy, wobble=0.06, seed=int(pc[0] * 7))
+        for j, (ox, oz, rs) in enumerate(((-0.35, 0.15, 0.62), (0.3, -0.25, 0.55), (0.05, 0.35, 0.5))):
+            blob(g, (pc[0] + pr[0] * ox, pc[1] + pr[1] * 0.75, pc[2] + pr[2] * oz),
+                 (pr[0] * rs, pr[1] * 0.8, pr[2] * rs), "leaf", q=2, p=2.3, wobble=0.05, seed=j * 13 + int(pc[2]))
+
+    # ---- crown: a cumulus of lobes over a flat-bottomed core, 66 wide, 105 to 200 ---------------------------------
+    g.piece("Crown")
+    tube(g, [(sx(118), 112, sz(118)), (0, 140, 0)], [8.5, 6.0], "bark", q=2, p=2.6)
+    lobes = [((0, 150, 0), (27, 32, 26))]
+    ring = [(0, 18, 25, 14), (50, 26, 22, 15), (105, 20, 24, 14), (160, 28, 23, 15), (215, 18, 25, 14), (275, 26, 22, 15),
+            (330, 22, 24, 14)]
+    for k, (deg, yo, rr, rad) in enumerate(ring):
+        a = math.radians(deg)
+        lobes.append(((math.cos(a) * rr * 0.82, 136 + yo * 0.35, math.sin(a) * rr * 0.8), (rad, rad * 0.9, rad)))
+    for deg, rr, yo, rad in ((20, 15, 166, 15), (140, 16, 168, 14), (260, 15, 164, 15), (80, 0, 182, 15)):
+        a = math.radians(deg)
+        lobes.append(((math.cos(a) * rr, yo, math.sin(a) * rr), (rad, rad * 0.9, rad)))
+    for i, (c, r) in enumerate(lobes):
+        blob(g, c, r, "leaf", q=2, p=2.2, flat_below=112, wobble=0.05, seed=31 * i)
+    crownmask = g.piece_mask("Crown") & g.is_("leaf")
+
+    # ---- paint: bark (light, with ridges and crevices so the huge trunk is not a dark wall) -------------------------
+    bark = g.is_("bark")
+    g.paint(bark, "bark.light")
+    ang = np.arctan2(g.zs[None, None, :], g.xs[:, None, None])
+    col = np.floor((ang + math.pi) / (2 * math.pi) * 44 + 1.5 * _noise3(g.xs[:, None, None], g.ys[None, :, None] / 4,
+                                                                          g.zs[None, None, :], 6.0, g.seed + 3))
+    brk = _noise3(g.xs[:, None, None], np.floor(g.ys[None, :, None] / 3) * 3, g.zs[None, None, :], 6.0, g.seed + 9)
+    g.paint(bark & (col.astype(int) % 3 == 0) & (brk < 0.7), "bark")
+    g.paint(bark & (col.astype(int) % 6 == 3) & (brk < 0.45), "bark.shade")
+    # moss caps: the sky-facing cells of roots and flare, as one soft cap, with short drips
+    top = top_cells(g)
+    rootb = rootmask & g.is_any("bark", "bark.light", "bark.shade")
+    mn = noise2(g, 12, 3)
+    cap = rootb & top & (mn > 0.32)
+    g.paint(cap, "grass")
+    g.paint(cap & (noise2(g, 5, 4) > 0.6), "grass.light")
+    side = surface(g) & rootb & ~cap
+    dr = shift(cap, dy=-1) & side & hashmask(g, side, 0.55, 5)
+    g.paint(dr, "grass")
+    g.paint(shift(dr, dy=-1) & side & hashmask(g, side, 0.35, 6), "grass.shade")
+    # knots: dark eye with a light rim
+    for ky, ka in ((46, 200), (88, 330)):
+        a = math.radians(ka)
+        r = 15.5 - 7.0 * (ky / 120) ** 0.8
+        c = (sx(ky) + math.cos(a) * r, ky, sz(ky) + math.sin(a) * r)
+        g.paint(blob(g, c, (3.5, 4.5, 3.5), None, q=1, p=2, mask_only=True) & bark, "bark.shade")
+        g.paint(blob(g, c, (2, 3, 2), None, q=1, p=2, mask_only=True) & bark, "ink")
+
+    # ---- paint: foliage (lit tops, big tone clumps, shaded flat undersides) -------------------------------------------
+    leaf = g.is_("leaf")
+    n3 = _noise3(g.xs[:, None, None], g.ys[None, :, None], g.zs[None, None, :], 14.0, g.seed + 41)
+    g.paint(leaf & (n3 > 0.62), "leaf.light")
+    g.paint(leaf & (n3 < 0.28), "leaf.shade")
+    foliage = g.is_any("leaf", "leaf.light", "leaf.shade")
+    lt = top_cells(g) & foliage
+    g.paint(lt, "leaf.light")
+    g.paint(lt & (noise2(g, 9, 43) < 0.3), "leaf")
+    g.paint(under_cells(g, foliage, depth=3), "leaf.shade")
+    g.paint(under_cells(g, foliage, depth=1), "leaf.dark")
+    # puff blossoms: 2 x 2 cream clumps on the upper surfaces, a few lemon ones
+    upper = surface(g) & foliage & ~under_cells(g, foliage, depth=4)
+    bl = hashmask(g, upper, 0.07, 51, cell=2)
+    g.paint(bl, "flower_b")
+    g.paint(hashmask(g, upper & ~bl, 0.025, 53, cell=2), "leaf_alt")
+
+    # ---- bracket fungi on the trunk, ivy hanging from pads and crown (close-up detail, cheap) -------------------------
+    g.piece("Trunk")
+    for ky, ka, w in ((34, 250, 5), (38, 262, 4), (63, 20, 5), (96, 160, 4), (100, 150, 3)):
+        a = math.radians(ka)
+        r = 15.5 - 7.0 * (ky / 120) ** 0.8
+        cxk, czk = sx(ky) + math.cos(a) * (r + 1.5), sz(ky) + math.sin(a) * (r + 1.5)
+        m = blob(g, (cxk, ky, czk), (w, 1.5, w), None, q=1, p=2.2, mask_only=True) & ~g.solid
+        g.fill(m, "roof")
+        g.paint(m & top_cells(g), "roof.light")
+    rng0 = np.random.default_rng(ctx.seed + 3)
+    for pname in ("Canopy", "Crown"):
+        g.piece(pname)
+        fol = g.piece_mask(pname) & g.is_any("leaf.dark", "leaf.shade")
+        und = np.argwhere(under_cells(g, fol, depth=1) & fol)
+        rng0.shuffle(und)
+        used = []
+        for i, j, k in und[:4000]:
+            x, y, z = g.xs[i], g.ys[j], g.zs[k]
+            if any(abs(x - a) + abs(z - b) < 5 for a, b in used):
+                continue
+            ln = 3 + int(rng0.integers(0, 7))
+            col = box(g, (x - 0.5, y - ln, z - 0.5), (x + 0.5, y, z + 0.5), None, mask_only=True) & ~g.solid
+            g.fill(col, "leaf.shade")
+            g.paint(col & (g.Y % 3 == 0), "leaf")
+            used.append((x, z))
+            if len(used) >= (14 if pname == "Canopy" else 22):
+                break
+
+    # ---- the hollow: carved alcove facing south (+Z), stepped arch, plank floor ---------------------------------------
+    g.piece(None)
+    hol = box(g, (-6, 0, 8), (6, 14, 24), None, mask_only=True)
+    hol |= box(g, (-5, 14, 8), (5, 16, 24), None, mask_only=True)
+    hol |= box(g, (-3, 16, 8), (3, 17, 24), None, mask_only=True)
+    g.fill(hol, None)
+    g.piece("Roots")
+    inner = surface(g) & box(g, (-8, -1, 6), (8, 19, 24), None, mask_only=True)
+    g.paint(inner, "bark.shade")
+    box(g, (-6, -1, 8), (6, 0, 20), "wood")
+    g.paint(box(g, (-6, -1, 8), (6, 0, 20), None, mask_only=True) & ((g.X % 2) == 0), "wood.shade")
+
+    # ---- glowing seed pods hanging under the crown (one Neon part) ----------------------------------------------------
+    g.piece("Crown")
+    under = under_cells(g, crownmask & g.solid, depth=1)
+    cand = np.argwhere(under)
+    rng = np.random.default_rng(ctx.seed + 7)
+    rng.shuffle(cand)
+    placed = []
+    for i, j, k in cand:
+        x, y, z = g.xs[i], g.ys[j], g.zs[k]
+        r = math.hypot(x, z)
+        if r < 12 or r > 27 or any(math.hypot(x - a, z - b) < 10 for a, b, _ in placed):
+            continue
+        drop = 2 + int(rng.integers(0, 5))
+        box(g, (x - 0.5, y - drop, z - 0.5), (x + 0.5, y, z + 0.5), "bark.shade")
+        box(g, (x - 1.5, y - drop - 3, z - 1.5), (x + 0.5, y - drop, z + 0.5), "glow")
+        placed.append((x, z, y))
+        if len(placed) >= 10:
+            break
+
+    return {"mass": g, "detail": [build_detail(ctx)], "collision": COLLISION, "walkable": WALKABLE,
+            "preview": PREVIEW, "far": {"block": 8, "threshold": 0.25}}
+
+
+MOUTH_Z = 18.0  # front face of the root flare at the hollow
+
+
+def build_detail(ctx):
+    """0.5-stud detail at the hollow, where players stand: door frame, sign plate, lanterns, steps, mushrooms."""
+    d = LGrid((-16, -1, 6), (16, 22, 32), 0.5, seed=ctx.seed + 100)
+    d.piece("Hollow")
+    mz = MOUTH_Z
+    # door frame: two posts and a lintel just proud of the bark, planked
+    for s in (-1, 1):
+        box(d, (s * 7 - 1, 0, mz - 1), (s * 7 + 1, 15, mz + 1.5), "wood")
+        box(d, (s * 7 - 1.5, 0, mz - 1.5), (s * 7 + 1.5, 1, mz + 2), "stone")
+    box(d, (-9, 15, mz - 1.5), (9, 17, mz + 1.5), "wood")
+    box(d, (-8, 17, mz - 1), (8, 18, mz + 1), "wood.shade")
+    wood = d.is_("wood")
+    d.paint(wood & ((d.Y // 2) % 3 == 0), "wood.shade")
+    d.paint(wood & ((d.X + d.Y) % 7 == 0), "wood.light")
+    # sign plate above the lintel (text goes on a SurfaceGui, world_spec 2.4 rule 6)
+    box(d, (-4.5, 18, mz + 0.5), (4.5, 21, mz + 1.5), "trim")
+    box(d, (-5, 17.5, mz + 0.5), (5, 18, mz + 1.5), "bark")
+    box(d, (-5, 21, mz + 0.5), (5, 21.5, mz + 1.5), "bark")
+    # lanterns on brackets either side of the door
+    for s in (-1, 1):
+        x = s * 10
+        box(d, (min(x, s * 8), 12.5, mz + 0.25), (max(x, s * 8) + 0.5, 13, mz + 0.75), "metal")
+        box(d, (x - 1, 11.5, mz - 0.5), (x + 1, 12, mz + 1.5), "metal")
+        box(d, (x - 0.75, 9.5, mz - 0.25), (x + 0.75, 11.5, mz + 1.25), "glow")
+        box(d, (x - 1, 9, mz - 0.5), (x + 1, 9.5, mz + 1.5), "metal")
+    # a lantern hanging inside the hollow, so the doorway glows
+    box(d, (-0.25, 12, 12.75), (0.25, 16, 13.25), "metal")
+    box(d, (-1, 10, 12), (1, 12, 14), "glow")
+    box(d, (-1.25, 12, 11.75), (1.25, 12.5, 14.25), "metal")
+    # steps: two stone steps down from the hollow floor to the plaza
+    box(d, (-6, -1, mz + 1), (6, 0, mz + 4), "stone")
+    box(d, (-5, -1, mz + 4), (5, -0.5, mz + 6.5), "stone")
+    st = d.is_("stone")
+    d.paint(st & (((d.X // 3) + (d.Z // 3)) % 2 == 0), "stone.shade")
+    # mushrooms on the root flare either side of the door
+    for mx, mz2, h in ((-13, mz - 1, 3), (-14.5, mz - 3.5, 2), (13, mz - 0.5, 2.5)):
+        box(d, (mx - 0.5, 0, mz2 - 0.5), (mx + 0.5, h, mz2 + 0.5), "trim")
+        blob(d, (mx, h + 0.5, mz2), (1.75, 1.0, 1.75), "roof", q=0.5, p=2.2, flat_below=h)
+    d.paint(d.is_("roof") & top_cells(d) & (((d.X + d.Z) % 3) == 0), "trim")
+    # flowers hugging the front step
+    for fx, fz, role in ((-8, 1.5, "flower_a"), (-9.5, 3, "flower_b"), (8.5, 2, "flower_a"), (9.5, 3.5, "leaf_alt"),
+                         (-7, 4.5, "leaf_alt"), (7, 5, "flower_b"), (-11, 5, "flower_a"), (11, 6, "flower_b")):
+        fz = mz + fz
+        box(d, (fx - 0.25, 0, fz - 0.25), (fx + 0.25, 1.0, fz + 0.25), "leaf.shade")
+        box(d, (fx - 0.75, 1.0, fz - 0.75), (fx + 0.75, 1.5, fz + 0.75), role)
+    return d
+
+
+# Collision primitives (art never collides, world_spec 2.4). At most 8 parts (section 3.4 budget). Positions are the
+# part centre relative to the anchor; sizes in studs; Roblox shapes. CanQuery false, CanTouch false.
+COLLISION = [
+    {"name": "TrunkUpper", "shape": "Cylinder", "centre": [2, 78, -1], "size": [128, 22, 22],
+     "rotation": [0, 0, 90], "note": "Cylinder axis is the part's X, so roll it 90 degrees to stand it up"},
+    {"name": "TrunkBack", "shape": "Block", "centre": [0, 7, -4], "size": [30, 14, 20]},
+    {"name": "TrunkFrontW", "shape": "Block", "centre": [-10.5, 7, 11], "size": [9, 14, 10]},
+    {"name": "TrunkFrontE", "shape": "Block", "centre": [10.5, 7, 11], "size": [9, 14, 10]},
+    {"name": "RootRampNE", "shape": "Wedge", "centre": [34, 4, -20], "size": [8, 8, 40], "rotation": [0, -120, 0],
+     "note": "walk-up ramp onto the north-east stage 19 root; rises toward the trunk"},
+    {"name": "RootRampSE", "shape": "Wedge", "centre": [34, 4, 20], "size": [8, 8, 40], "rotation": [0, -60, 0]},
+    {"name": "RootRampSW", "shape": "Wedge", "centre": [-26, 3, 28], "size": [8, 6, 32], "rotation": [0, 38, 0]},
+    {"name": "RootRampNW", "shape": "Wedge", "centre": [-26, 3, -28], "size": [8, 6, 32], "rotation": [0, 142, 0]},
+]
+
+WALKABLE = [
+    "Hollow floor: plank floor at y 0 inside the alcove (x -5..5, z 6..16), 13 studs of headroom; chest or egg "
+    "altar spot. The floor is art only: the summit terrain under it must reach y 0 (or add a 10 x 1 x 10 floor Part).",
+    "Front steps: 0.5-stud stone steps from the hollow to the plaza (detail piece).",
+    "East corridor: x 12..80, |z| < 10 is clear of roots from y 0 up to the knuckles at y 14; the stage 19 -> 20 "
+    "gate (16 wide) fits in it.",
+    "Roots: the four diagonal roots have walk-up wedge colliders (1-stud voxel steps visually); the four short "
+    "roots have no collider (their tips are 3 to 5 studs high and players will clip them).",
+    "Nothing above y 16 is walkable; the canopy has no collision.",
+]
+
+PREVIEW = {
+    "ground": [  # (x0, z0, x1, z1, y, role) flat ground for the previews: summit plaza, stage 19 to the east
+        (-160, -128, 64, 200, 0, "grass"),
+        (64, -128, 220, 200, -15, "grass.shade"),
+    ],
+    "close": {"eye": [26, 7, 62], "target": [0, 34, 0]},
+    "mid": {"eye": [210, 140, 300], "target": [0, 100, 0]},
+    "far": {"eye": [-150, 80, 980], "target": [0, 100, 0]},
+    "hero": {"eye": [120, 120, 190], "target": [0, 95, 0]},
+    "sky": ((0x8C, 0xC8, 0xFF), (0xDD, 0xF0, 0xFF)),
+    "haze": (0xCF, 0xE6, 0xFF),
+    "player": [10, 0, 28],
+}

@@ -1,0 +1,466 @@
+{
+  "landmark": "L_GreatPuffTree",
+  "island": "Meadow",
+  "palette": "meadow",
+  "spec": "world_spec 2.5 and 6.3: 200 tall, 64 x 64 canopy, T tier, at most 30,000 tris in at most 8 meshes",
+  "anchor": "landmark base centre at the summit floor (stage 20 floorY). +Y up, -Z north. Every piece's parts are positioned relative to this anchor: spawn each piece with KitLoader at the same anchor CFrame (part CFrame = anchor * CFrame.new(part.centre)).",
+  "placement": {
+    "island": "Meadow",
+    "islandLocal": [
+      320,
+      125,
+      192
+    ],
+    "yaw": 0,
+    "note": "centre of cell (2,1), the north half of the stage 20 summit, at the summit floor. The east corridor lines up with the stage 19 -> 20 gate at x 384, z 192."
+  },
+  "dimensions": {
+    "heightAboveAnchor": 196.0,
+    "depthBelowAnchor": 18.0,
+    "boundsMin": [
+      -46.0,
+      -18.0,
+      -48.0
+    ],
+    "boundsMax": [
+      78.0,
+      196.0,
+      42.0
+    ],
+    "size": [
+      124.0,
+      214.0,
+      90.0
+    ]
+  },
+  "budget": {
+    "lod0Tris": 12094,
+    "lod0TrisMax": 30000,
+    "lod0Meshes": 7,
+    "farTris": 860,
+    "meshesIncludingFar": 8,
+    "meshesMax": 8,
+    "neonParts": 2,
+    "transparentParts": 0,
+    "ok": true
+  },
+  "pieces": [
+    {
+      "kit": "L_GreatPuffTree_Roots",
+      "piece": "Roots",
+      "voxel": 1.0,
+      "tris": 3670,
+      "atlas": {
+        "width": 1024,
+        "height": 512,
+        "texelsPerVoxel": 4
+      },
+      "offset": [
+        16.0,
+        2.0,
+        -3.0
+      ],
+      "size": [
+        124.0,
+        40.0,
+        90.0
+      ],
+      "parts": [
+        {
+          "name": "L_GreatPuffTree_Roots",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "tris": 3670,
+          "offset": [
+            16.0,
+            2.0,
+            -3.0
+          ],
+          "size": [
+            124.0,
+            40.0,
+            90.0
+          ],
+          "colour": null
+        }
+      ],
+      "glb": "assets/kit/meshes/L_GreatPuffTree_Roots.glb"
+    },
+    {
+      "kit": "L_GreatPuffTree_Trunk",
+      "piece": "Trunk",
+      "voxel": 1.0,
+      "tris": 956,
+      "atlas": {
+        "width": 1024,
+        "height": 512,
+        "texelsPerVoxel": 4
+      },
+      "offset": [
+        5.5,
+        61.0,
+        -3.0
+      ],
+      "size": [
+        35.0,
+        118.0,
+        34.0
+      ],
+      "parts": [
+        {
+          "name": "L_GreatPuffTree_Trunk",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "tris": 956,
+          "offset": [
+            5.5,
+            61.0,
+            -3.0
+          ],
+          "size": [
+            35.0,
+            118.0,
+            34.0
+          ],
+          "colour": null
+        }
+      ],
+      "glb": "assets/kit/meshes/L_GreatPuffTree_Trunk.glb"
+    },
+    {
+      "kit": "L_GreatPuffTree_Canopy",
+      "piece": "Canopy",
+      "voxel": 1.0,
+      "tris": 1760,
+      "atlas": {
+        "width": 512,
+        "height": 512,
+        "texelsPerVoxel": 4
+      },
+      "offset": [
+        -1.0,
+        84.0,
+        0.0
+      ],
+      "size": [
+        86.0,
+        52.0,
+        44.0
+      ],
+      "parts": [
+        {
+          "name": "L_GreatPuffTree_Canopy",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "tris": 1760,
+          "offset": [
+            -1.0,
+            84.0,
+            0.0
+          ],
+          "size": [
+            86.0,
+            52.0,
+            44.0
+          ],
+          "colour": null
+        }
+      ],
+      "glb": "assets/kit/meshes/L_GreatPuffTree_Canopy.glb"
+    },
+    {
+      "kit": "L_GreatPuffTree_Crown",
+      "piece": "Crown",
+      "voxel": 1.0,
+      "tris": 5034,
+      "atlas": {
+        "width": 1024,
+        "height": 1024,
+        "texelsPerVoxel": 4
+      },
+      "offset": [
+        1.0,
+        150.0,
+        0.0
+      ],
+      "size": [
+        66.0,
+        92.0,
+        64.0
+      ],
+      "parts": [
+        {
+          "name": "L_GreatPuffTree_Crown",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "tris": 4894,
+          "offset": [
+            1.0,
+            150.0,
+            0.0
+          ],
+          "size": [
+            66.0,
+            92.0,
+            64.0
+          ],
+          "colour": null
+        },
+        {
+          "name": "L_GreatPuffTree_Crown_Glow",
+          "material": "Neon",
+          "textured": false,
+          "tris": 140,
+          "offset": [
+            3.0,
+            122.5,
+            -2.0
+          ],
+          "size": [
+            46.0,
+            19.0,
+            48.0
+          ],
+          "colour": {
+            "meadow": "#FFE9A0"
+          }
+        }
+      ],
+      "glb": "assets/kit/meshes/L_GreatPuffTree_Crown.glb"
+    },
+    {
+      "kit": "L_GreatPuffTree_Hollow",
+      "piece": "Hollow",
+      "voxel": 0.5,
+      "tris": 674,
+      "atlas": {
+        "width": 512,
+        "height": 512,
+        "texelsPerVoxel": 4
+      },
+      "offset": [
+        -0.75,
+        10.25,
+        18.0
+      ],
+      "size": [
+        30.5,
+        22.5,
+        13.0
+      ],
+      "parts": [
+        {
+          "name": "L_GreatPuffTree_Hollow",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "tris": 648,
+          "offset": [
+            -0.75,
+            10.25,
+            18.0
+          ],
+          "size": [
+            30.5,
+            22.5,
+            13.0
+          ],
+          "colour": null
+        },
+        {
+          "name": "L_GreatPuffTree_Hollow_Glow",
+          "material": "Neon",
+          "textured": false,
+          "tris": 26,
+          "offset": [
+            -0.25,
+            10.75,
+            15.5
+          ],
+          "size": [
+            21.5,
+            2.5,
+            7.0
+          ],
+          "colour": {
+            "meadow": "#FFE9A0"
+          }
+        }
+      ],
+      "glb": "assets/kit/meshes/L_GreatPuffTree_Hollow.glb"
+    }
+  ],
+  "far": {
+    "kit": "L_GreatPuffTree_Far",
+    "tris": 860,
+    "block": 8.0,
+    "offset": [
+      12.0,
+      92.0,
+      -4.0
+    ],
+    "size": [
+      120.0,
+      216.0,
+      88.0
+    ],
+    "glb": "assets/kit/meshes/L_GreatPuffTree_Far.glb"
+  },
+  "streaming": {
+    "lod0": "Model 'Landmark' under Workspace.Islands.<Island>, ModelStreamingMode Atomic (the pieces always arrive together), holding the LOD0 pieces and the collision parts.",
+    "far": "The Far MeshPart in its own Model with ModelStreamingMode Persistent, so the island's landmark shows from the hub and the other islands when LOD0 is streamed out (the hub is about 560 studs from Puffmeadow's landmark; StreamingTargetRadius is 448).",
+    "swap": "Client: hide Far (LocalTransparencyModifier = 1) while the LOD0 model is present, show it when LOD0 streams out. Without the swap Far pokes through LOD0 in places. Request to the orchestrator / world systems (src/Client/World).",
+    "render": "Art MeshParts: CanCollide/CanQuery/CanTouch false, CollisionFidelity Box, RenderFidelity Automatic, CastShadow true (except Neon). Far: CastShadow false."
+  },
+  "collision": [
+    {
+      "name": "TrunkUpper",
+      "shape": "Cylinder",
+      "centre": [
+        2,
+        78,
+        -1
+      ],
+      "size": [
+        128,
+        22,
+        22
+      ],
+      "rotation": [
+        0,
+        0,
+        90
+      ],
+      "note": "Cylinder axis is the part's X, so roll it 90 degrees to stand it up"
+    },
+    {
+      "name": "TrunkBack",
+      "shape": "Block",
+      "centre": [
+        0,
+        7,
+        -4
+      ],
+      "size": [
+        30,
+        14,
+        20
+      ]
+    },
+    {
+      "name": "TrunkFrontW",
+      "shape": "Block",
+      "centre": [
+        -10.5,
+        7,
+        11
+      ],
+      "size": [
+        9,
+        14,
+        10
+      ]
+    },
+    {
+      "name": "TrunkFrontE",
+      "shape": "Block",
+      "centre": [
+        10.5,
+        7,
+        11
+      ],
+      "size": [
+        9,
+        14,
+        10
+      ]
+    },
+    {
+      "name": "RootRampNE",
+      "shape": "Wedge",
+      "centre": [
+        34,
+        4,
+        -20
+      ],
+      "size": [
+        8,
+        8,
+        40
+      ],
+      "rotation": [
+        0,
+        -120,
+        0
+      ],
+      "note": "walk-up ramp onto the north-east stage 19 root; rises toward the trunk"
+    },
+    {
+      "name": "RootRampSE",
+      "shape": "Wedge",
+      "centre": [
+        34,
+        4,
+        20
+      ],
+      "size": [
+        8,
+        8,
+        40
+      ],
+      "rotation": [
+        0,
+        -60,
+        0
+      ]
+    },
+    {
+      "name": "RootRampSW",
+      "shape": "Wedge",
+      "centre": [
+        -26,
+        3,
+        28
+      ],
+      "size": [
+        8,
+        6,
+        32
+      ],
+      "rotation": [
+        0,
+        38,
+        0
+      ]
+    },
+    {
+      "name": "RootRampNW",
+      "shape": "Wedge",
+      "centre": [
+        -26,
+        3,
+        -28
+      ],
+      "size": [
+        8,
+        6,
+        32
+      ],
+      "rotation": [
+        0,
+        142,
+        0
+      ]
+    }
+  ],
+  "walkable": [
+    "Hollow floor: plank floor at y 0 inside the alcove (x -5..5, z 6..16), 13 studs of headroom; chest or egg altar spot. The floor is art only: the summit terrain under it must reach y 0 (or add a 10 x 1 x 10 floor Part).",
+    "Front steps: 0.5-stud stone steps from the hollow to the plaza (detail piece).",
+    "East corridor: x 12..80, |z| < 10 is clear of roots from y 0 up to the knuckles at y 14; the stage 19 -> 20 gate (16 wide) fits in it.",
+    "Roots: the four diagonal roots have walk-up wedge colliders (1-stud voxel steps visually); the four short roots have no collider (their tips are 3 to 5 studs high and players will clip them).",
+    "Nothing above y 16 is walkable; the canopy has no collision."
+  ],
+  "build": {
+    "cavityCellsFilled": 0,
+    "seconds": 50.7
+  }
+}
