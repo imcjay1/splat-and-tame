@@ -47,7 +47,8 @@ GROUND_ROLES = {"grass", "soil", "rock", "stone", "path", "wood", "bark", "metal
 FOLIAGE_ROLES = {"leaf"}
 ACCENT_ROLES = {"accent", "accent2", "flower_a", "flower_b", "leaf_alt", "cloth", "cloth2", "gold", "water", "glow"}
 CORE = ["grass", "soil", "stone", "rock", "path", "wood", "bark", "leaf", "leaf_alt", "roof", "cloth", "cloth2", "metal", "gold",
-        "trim", "accent", "accent2", "glow", "water", "snow", "flower_a", "flower_b", "window", "ink"]
+        "trim", "accent", "accent2", "glow", "water", "snow", "flower_a", "flower_b", "window", "ink",
+        "ice", "glass", "cloud", "cloud_grey", "cloud_dark", "scorch"]
 
 
 def klass(island):
@@ -73,24 +74,50 @@ def generated_names():
 
 
 # ---- roles used by defs ------------------------------------------------------------------------------------------
-def roles_used_by_defs():
+def _def_files():
+    """Every def under tools/voxel/defs, including the nature, decor, structures, hub, crystal and storm folders."""
+    out = []
+    for root, _, files in os.walk(os.path.join(TOOLS, "defs")):
+        for f in sorted(files):
+            if f.endswith(".py") and not f.startswith("_"):
+                out.append(os.path.join(root, f))
+    return sorted(out)
+
+
+def roles_used_by_defs(verbose=False):
+    import importlib.util
     import numpy as np
     from voxkit import kit
     from voxkit.grid import VoxelGrid
     used: dict[str, set[str]] = {}
-    for d in kit.list_defs():
-        for asset, params in kit.expand(d):
-            mod = kit.load_def(d)
-            meta = dict(mod.META)
-            meta.update(params.get("meta", {}))
-            tile = kit.CONFIG["tileVoxels"]
-            W, H, D = meta["size"](params, tile) if callable(meta["size"]) else meta["size"]
-            seed = kit._seed(asset) + int(params.get("seed", 0))
-            g = VoxelGrid(W, H, D, seed=seed)
-            ctx = kit.Ctx(asset, params, kit.CONFIG["voxelSize"], tile, np.random.default_rng(seed), seed)
-            mod.build(g, ctx)
-            for r in g.roles[1:]:
-                used.setdefault(r, set()).add(asset)
+    failed = []
+    for path in _def_files():
+        rel = os.path.relpath(path, os.path.join(TOOLS, "defs"))
+        try:
+            spec = importlib.util.spec_from_file_location("voxdefs_" + rel.replace(os.sep, "_")[:-3], path)
+            mod = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(mod)
+            meta0 = mod.META
+            variants = meta0.get("variants")
+            jobs = [(meta0.get("name", rel), {})] if not variants else \
+                [(f"{meta0.get('name', rel)}_{k}", dict(v, variant=k)) for k, v in variants.items()]
+            for asset, params in jobs:
+                meta = dict(meta0)
+                meta.update(params.get("meta", {}))
+                tile = kit.CONFIG["tileVoxels"]
+                W, H, D = meta["size"](params, tile) if callable(meta["size"]) else meta["size"]
+                seed = kit._seed(asset) + int(params.get("seed", 0))
+                g = VoxelGrid(W, H, D, seed=seed)
+                ctx = kit.Ctx(asset, params, kit.CONFIG["voxelSize"], tile, np.random.default_rng(seed), seed)
+                mod.build(g, ctx)
+                for r in g.roles[1:]:
+                    used.setdefault(r, set()).add(asset)
+        except Exception as e:  # a def that cannot build is reported, not fatal
+            failed.append((rel, f"{type(e).__name__}: {str(e)[:80]}"))
+    if failed:
+        print(f"WARN {len(failed)} defs could not be built for role discovery:", file=sys.stderr)
+        for rel, msg in failed:
+            print(f"  {rel}: {msg}", file=sys.stderr)
     return used
 
 
@@ -264,6 +291,32 @@ def check_creatures(rep, name, pal_json, hexes, ros, refs, verbose, rows):
                  f"keep their base L* out of {pk.L(ground) - READ_STRICT:.0f}..{pk.L(ground) + READ_STRICT:.0f}")
 
 
+def check_island_tuning(rep, name, island, hexes):
+    """R11: what the crystal and storm modellers asked for (island-tuned ramps and roles)."""
+    if island == "crystal":
+        h = pk.hue_deg(hexes["leaf_alt.shade"])
+        if not 235 <= h <= 285 or pk.hsl_sat(hexes["leaf_alt.shade"]) > 0.45:
+            rep.err(name, "R11", f"leaf_alt.shade {hexes['leaf_alt.shade']} is not a soft lilac (hue {h:.0f})")
+        if pk.hsl_sat(hexes["wood"]) > 0.25 and 235 <= pk.hue_deg(hexes["wood"]) <= 330:
+            rep.err(name, "R11", f"wood {hexes['wood']} reads violet")
+        for r in ("ice", "glass"):
+            for suf in (".shade", ".light"):
+                if r + suf not in hexes:
+                    rep.err(name, "R11", f"{r}{suf} missing")
+    if island == "storm":
+        h = pk.hue_deg(hexes["accent"])
+        if not 45 <= h <= 62:
+            rep.err(name, "R11", f"accent {hexes['accent']} is not the storm yellow (hue {h:.0f})")
+        if not (pk.L(hexes["cloud"]) > pk.L(hexes["cloud_grey"]) > pk.L(hexes["cloud_dark"]) + 10):
+            rep.err(name, "R11", "cloud, cloud_grey, cloud_dark must step down in value by at least 10")
+        if pk.L(hexes["scorch"]) > 30:
+            rep.err(name, "R11", f"scorch {hexes['scorch']} is not dark")
+        for r in ("snow", "stone", "accent"):
+            for suf in (".shade", ".light"):
+                if r + suf not in hexes:
+                    rep.err(name, "R11", f"{r}{suf} missing")
+
+
 def check_variant(rep, name, pal_json, hexes, parent_hexes):
     if pal_json["variant"] != "sub" or not parent_hexes:
         return
@@ -387,6 +440,7 @@ def main():
         if j["variant"] == "sub":
             check_variant(rep, n, j, hx, hexes_by.get(n[:-1]))
         check_lighting(rep, n, j)
+        check_island_tuning(rep, n, island, hx)
         check_cohesion(rep, n, island, hx, j)
     prog = []
     if not a.palettes:

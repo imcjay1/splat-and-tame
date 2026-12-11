@@ -1,4 +1,4 @@
-# Palettes (v2)
+# Palettes (v3)
 
 Owner: Palette and Texture builder. Files: `tools/voxel/palettes/` (JSON palettes, `specs.py`, `generate.py`, `validate.py`, `sheets.py`, `creatures_ref.json`), this doc, and `assets/kit/previews/palettes_*`.
 
@@ -13,8 +13,8 @@ Read with `docs/world_spec.md` 2.3, 2.4 and 2.6, the style sheet and the `splat-
 | `hub` | final |
 | `meadow_a` .. `meadow_e`, `meadow_ab` .. `meadow_eb` | final (Puffmeadow, 10) |
 | `candy_a` .. `candy_e`, `candy_ab` .. `candy_eb` | final, ready for later (Sugar Shelf, 10) |
-| `crystal_a` .. `crystal_e` | draft, base only, no b (Glassreach) |
-| `storm_a` .. `storm_e` | draft, base only, no b (Thunderhead) |
+| `crystal_a` .. `crystal_e`, `crystal_ab` .. `crystal_eb` | Glassreach, main plus b (v3) |
+| `storm_a` .. `storm_e`, `storm_ab` .. `storm_eb` | Thunderhead, main plus b (v3) |
 
 The proof-batch palettes (`base`, `meadow`, `candy`, `crystal`, `storm`, `meadow_autumn`) are untouched so existing builds and texture hashes do not change. New defs should list the new names; `meadow` and friends can be retired once the proof batch is rebuilt.
 
@@ -150,7 +150,7 @@ Stage-specific tweaks already in the spec stay on top of these: Meadow_18 Lanter
 `python3 tools/voxel/palettes/sheets.py [meadow|candy|draft]` renders the pipeline's own mesh, bake and software renderer. Rows are palettes, columns are GrassTile, CliffEdge, PathTile, Tree, RockCluster, SmallHut, StageGateArch, with a sky swatch (zenith to horizon, fog and ambient chips) per row and the sky as each render's backdrop.
 - `assets/kit/previews/palettes_meadow_v2.png` (hub + 10 Puffmeadow)
 - `assets/kit/previews/palettes_candy_v2.png` (10 Sugar Shelf)
-- `assets/kit/previews/palettes_draft_v2.png` (5 Glassreach, 5 Thunderhead, drafts)
+- `assets/kit/previews/palettes_crystal_v3.png` and `palettes_storm_v3.png` (10 rows each, main and b, with a third chip row for the new roles)
 
 ## 6. Self-critique
 
@@ -160,3 +160,34 @@ Stage-specific tweaks already in the spec stay on top of these: Meadow_18 Lanter
 - Crystal draft: the near-white ground with blue patch noise looks blotchy; the `grass.shade` patches should be lighter for this island (pipeline roles are shared, so a per-palette `grass.shade` override is the fix). Thunderhead draft is gloomy: dark slate lawns with teal and yellow accents. A lighter Thunderhead needs lighter creatures. Both are drafts for Cameron's call.
 - The software renderer has one fixed warm sun; judge colour in Studio. Palettes are albedo; check them under the real lighting presets before tuning values.
 - Palettes use the pipeline's roles, not the spec's 8 x 8 slot atlas. If the atlas layout of spec 2.3 is adopted, the mapping in section 1 is the contract.
+
+## 7. v3: Glassreach and Thunderhead completed (80 of 80 stages covered)
+
+Every island now has A to E plus b, so stages 1 to 20 of all four islands map to a palette (odd stage = main, even = b). The contracts test fallback can go.
+
+New roles, defined in every palette (validator CORE list): `ice`, `glass`, `cloud`, `cloud_grey`, `cloud_dark`, `scorch`. Island-tuned values:
+
+| Role | Glassreach | Thunderhead |
+| --- | --- | --- |
+| `leaf_alt` | lilac `#C4B2F0`, shade `#9F90D0`, light `#E6DEFA` (explicit, not derived) | teal `#3FE0D0` |
+| `wood` / `bark` | warm stone-brown `#A8927C` / `#62564F` (not violet) | `#7A6656` / dark |
+| `metal` / `gold` | `#8FA1B8` / `#EBCB78` | `#6F7C90` / `#D9B038` |
+| `window` | cool glass blue `#5C86C8` | lit amber `#F2C84B` |
+| `water` | `#7AD3EE` | `#3A9AB8` |
+| `ice`, `glass` | per-area ice tint, `glass #7FD0F5`; shade and light explicit | same roles, slate-cool |
+| `cloud`, `cloud_grey`, `cloud_dark` | white, pale blue-grey, lilac-grey underside | `#E6ECF5`, `#9CA8BA`, `#5A667E` |
+| `snow`, `stone` ramps | explicit cool shade and light | explicit cool shade and light |
+| `accent` | per-area (lilac, cyan) with explicit shade and light | always storm yellow `#FFE14D`, shade `#E0B826`, light `#FFF0A0`; `accent2` is teal `#3FE0D0` in all five areas |
+| `scorch` | `#4A4652` | `#34303A` |
+
+Shades for these two islands use a cool path (`palkit.shade(warm=False)`): no orange nudge or saturation boost, so slate and ice do not turn brown or purple.
+
+b variants: Glassreach shifts hue by 5 degrees and boosts grass saturation by 1.6 with no lightness change, because creatures need ground at L* 93.5 or more and the near-white lawn has no lightness room to spare. Thunderhead shifts hue by 4 degrees and lightness by -0.02 (5 degrees tripped the 6 degree limit through 8-bit rounding on very dark colours). Only grass is affected by the saturation boost; leaf takes hue and lightness only.
+
+The validator now walks every `tools/voxel/defs/**` folder (nature, decor, structures, crystal, storm, hub, candy and so on), builds every variant and checks the 22 role names they paint (65 role variants) exist in every palette. Result: 0 errors, 202 warnings (species without art, HUE passes, cohesion notes). New rule R11 checks the lilac ramp, non-violet wood, ice and glass ramps, storm yellow accent, cloud steps and dark scorch.
+
+Honest critique of v3:
+- The b variants of Glassreach and Thunderhead are weak: a b row reads almost the same as its main row on the sheets. The readability limits leave no room (near-white lawns, near-black lawns). Difference is carried by hue and saturation only.
+- Thunderhead is still gloomy; all lawns are L* 20 to 26.
+- `glass` is a plain colour role, not a Glass material; hero crystals wanting transparency need a material override by the modeller.
+- Legacy proof palettes `crystal` and `storm` lack the new roles. Defs whose `islands` list names them must switch to `crystal_a` .. and `storm_a` .. names.

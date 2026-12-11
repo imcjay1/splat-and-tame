@@ -13,7 +13,7 @@ import palkit as pk
 import specs
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-ROLE_KEYS = ["grass", "soil", "stone", "rock", "path", "wood", "bark", "leaf", "leaf_alt", "roof", "cloth", "cloth2", "metal",
+ROLE_KEYS = ["ice", "glass", "cloud", "cloud_grey", "cloud_dark", "scorch", "grass", "soil", "stone", "rock", "path", "wood", "bark", "leaf", "leaf_alt", "roof", "cloth", "cloth2", "metal",
              "gold", "trim", "accent", "accent2", "glow", "water", "snow", "flower_a", "flower_b", "window", "ink"]
 RAMPED = [r for r in ROLE_KEYS if r not in ("glow",)]
 MATERIALS = {"glow": {"material": "Neon"}, "water": {"material": "Glass", "transparency": 0.35}}
@@ -25,7 +25,8 @@ def base_roles(island, a):
     for k in ("grass", "soil", "rock", "leaf", "path"):
         r[k] = pk.lch(*a[k][1:]) if isinstance(a[k], tuple) else a[k]
     r["accent"], r["accent2"] = a["accent"], a["accent2"]
-    r["leaf_alt"] = a["accent2"]
+    if island != "crystal":
+        r["leaf_alt"] = a["accent2"]   # Glassreach keeps its own lilac leaf_alt
     r.setdefault("flower_a", a["accent"])
     r["flower_b"] = a.get("flower_b", a["accent2"] if island != "meadow" else "#FFF1D6")
     for k, v in a.items():
@@ -34,16 +35,18 @@ def base_roles(island, a):
     if "flower_a" not in a:
         r["flower_a"] = a["accent"]
     r["gold"] = a.get("gold", r["gold"])
-    r["_ramps"] = dict(a.get("ramps", {}))
+    r["_ramps"] = dict(specs.ISLAND_RAMPS.get(island, {}), **a.get("ramps", {}))
+    r["_cool"] = island in specs.COOL_SHADES
     return {k: (pk.clamp_light(v) if isinstance(v, str) else v) for k, v in r.items()}
 
 
 def with_ramps(roles):
     roles = dict(roles)
     overrides = roles.pop("_ramps", {})
+    warm = not roles.pop("_cool", False)
     out = dict(roles)
     for k in RAMPED:
-        out[k + ".shade"] = pk.shade(roles[k])
+        out[k + ".shade"] = pk.shade(roles[k], warm)
         out[k + ".light"] = pk.light(roles[k])
         out[k + ".dark"] = pk.dark(roles[k])
     out["glow.light"] = pk.light(roles["glow"])
@@ -54,9 +57,10 @@ def with_ramps(roles):
 
 
 def sub_variant(roles, a):
-    hue, dl = a["b"]
+    hue, dl = a["b"][:2]
+    sat = a["b"][2] if len(a["b"]) > 2 else 1.0
     r = dict(roles)
-    r["grass"] = pk.shift(roles["grass"], hue, dl)
+    r["grass"] = pk.shift(roles["grass"], hue, dl, sat)
     r["leaf"] = pk.shift(roles["leaf"], hue, dl)
     return r
 
@@ -109,7 +113,7 @@ def main():
             status = "draft" if island in ("crystal", "storm") else "final"
             write(f"{island}_{a['key']}", island, a, roles, status, "main", lit, stage_list(island, a["key"], False))
             n += 1
-            if status == "final":
+            if True:
                 rb = with_ramps(sub_variant(base_roles(island, a), a))
                 write(f"{island}_{a['key']}b", island, a, rb, status, "sub", lit, stage_list(island, a["key"], True))
                 n += 1

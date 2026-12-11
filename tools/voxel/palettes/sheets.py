@@ -30,8 +30,10 @@ SHEETS = {
                "Splat and Tame palettes v2: Puffmeadow (hub + areas A to E, main and b sub-variant)"),
     "candy": ("palettes_candy_v2.png", [f"candy_{k}{b}" for k in "abcde" for b in ("", "b")],
               "Splat and Tame palettes v2: Sugar Shelf (areas A to E, main and b sub-variant)"),
-    "draft": ("palettes_draft_v2.png", [f"{i}_{k}" for i in ("crystal", "storm") for k in "abcde"],
-              "Splat and Tame palettes v2 (DRAFT): Glassreach and Thunderhead base palettes"),
+    "crystal": ("palettes_crystal_v3.png", [f"crystal_{k}{b}" for k in "abcde" for b in ("", "b")],
+                "Splat and Tame palettes v3: Glassreach (areas A to E, main and b sub-variant)"),
+    "storm": ("palettes_storm_v3.png", [f"storm_{k}{b}" for k in "abcde" for b in ("", "b")],
+              "Splat and Tame palettes v3: Thunderhead (areas A to E, main and b sub-variant)"),
 }
 CELL = 270
 LABEL_W, SKY_W = 250, 150
@@ -86,7 +88,7 @@ def make(key):
     dr.text((14, 10), title, fill=(255, 255, 255), font=f(22, True))
     dr.text((14, 42), "Rows: palette. Columns: sky swatch (zenith to horizon, with fog and ambient chips), then the proof batch. "
             "Backdrop of each render is that palette's sky. Software render: judge final colour in Studio.", fill=(200, 196, 235), font=f(12))
-    dr.text((14, 62), "Chips left to right: grass, soil, rock, stone, path, leaf, wood, bark, roof, accent, accent2.", fill=(200, 196, 235), font=f(12))
+    dr.text((14, 62), "Chips left to right: grass, soil, rock, stone, path, leaf, wood, bark, roof, accent, accent2. Third row: metal, gold, window, water, ice, glass, cloud, cloud grey, cloud dark, scorch.", fill=(200, 196, 235), font=f(12))
     for i, a in enumerate(ASSETS):
         dr.text((LABEL_W + SKY_W + i * CELL + 8, head - 22), a, fill=(235, 232, 255), font=f(13, True))
     for r, n in enumerate(names):
@@ -102,8 +104,9 @@ def make(key):
         dr.text((14, y + 76), f"grass L* {pk.L(pal.hex('grass')):.0f}  {pal.hex('grass')}", fill=(200, 196, 235), font=f(12))
         chip_row(dr, 14, y + 100, [pal.hex(k) for k in ("grass", "soil", "rock", "stone", "path", "leaf")], 24)
         chip_row(dr, 14, y + 132, [pal.hex(k) for k in ("wood", "bark", "roof", "accent", "accent2")], 24)
-        dr.text((14, y + 168), f"clock {lt['clockTime']}  density {lt['densityDelta']:+.2f}", fill=(200, 196, 235), font=f(12))
-        dr.text((14, y + 186), f"sat {lt['saturationDelta']:+.2f}", fill=(200, 196, 235), font=f(12))
+        chip_row(dr, 14, y + 164, [pal.hex(k) for k in ("metal", "gold", "window", "water", "ice", "glass", "cloud", "cloud_grey", "cloud_dark", "scorch")], 17, 3)
+        dr.text((14, y + 188), f"clock {lt['clockTime']}  density {lt['densityDelta']:+.2f}", fill=(200, 196, 235), font=f(12))
+        dr.text((14, y + 204), f"sat {lt['saturationDelta']:+.2f}", fill=(200, 196, 235), font=f(12))
         # sky swatch: vertical gradient, then fog and ambient chips
         sx = LABEL_W
         top, hor = np.array(pk.h2rgb(lt["skyTop"])), np.array(pk.h2rgb(lt["skyHorizon"]))
