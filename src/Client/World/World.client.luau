@@ -1,0 +1,15 @@
+--!strict
+-- Entry script for the World systems role on the client (one entry script per role).
+-- Each part starts on its own so one failing never takes down the others.
+local function safeStart(name: string, module: ModuleScript)
+	local ok, err = pcall(function()
+		(require(module) :: any).start()
+	end)
+	if not ok then
+		warn("World: " .. name .. " failed to start: " .. tostring(err))
+	end
+end
+
+task.spawn(safeStart, "Gates", script.Parent.Gates)
+task.spawn(safeStart, "ChestPrompts", script.Parent.ChestPrompts)
+task.spawn(safeStart, "GliderClient", script.Parent.GliderClient)
