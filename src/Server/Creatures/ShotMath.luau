@@ -12,6 +12,13 @@ function ShotMath.cooldownStep(tat: number, now: number, interval: number, toler
 	return true, math.max(tat, now) + interval
 end
 
+-- Blaster range with the Reach pet buff (+0.25 = +25%, DataService.getPetBuffs). The buff is clamped to
+-- [0, cap] here as well, so a bad value from outside can never stretch the server's range check.
+function ShotMath.effectiveRange(baseRange: number, reach: number, cap: number): number
+	local r = if reach ~= reach then 0 else math.clamp(reach, 0, math.max(0, cap))
+	return baseRange * (1 + r)
+end
+
 function ShotMath.intervalFor(fireRate: number): number
 	return 1 / math.max(0.1, fireRate)
 end

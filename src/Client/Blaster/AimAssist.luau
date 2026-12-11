@@ -8,6 +8,13 @@ export type Candidate = { uid: string, sx: number, sy: number, dist: number }
 -- Soft lock: the candidate whose screen position is nearest the aim point, inside `radius` pixels.
 -- Closer creatures win near-ties, and the current target is sticky (it keeps the lock out to
 -- radius * stickiness and gets a score discount), so the lock does not flicker between two creatures.
+-- Range with the Reach pet buff; the same formula as the server's ShotMath.effectiveRange (a test pins
+-- them together) so the client never aims at something the server will refuse.
+function AimAssist.reachRange(baseRange: number, reach: number, cap: number): number
+	local r = if reach ~= reach then 0 else math.clamp(reach, 0, math.max(0, cap))
+	return baseRange * (1 + r)
+end
+
 function AimAssist.pick(cands: { Candidate }, ax: number, ay: number, radius: number, currentUid: string?, stickiness: number): Candidate?
 	local best: Candidate? = nil
 	local bestScore = math.huge

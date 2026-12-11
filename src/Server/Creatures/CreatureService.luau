@@ -39,10 +39,18 @@ local MotionLogic = require(script.Parent.MotionLogic)
 local PathLogic = require(script.Parent.PathLogic)
 local AutoTagLogic = require(script.Parent.AutoTagLogic)
 local Placement = require(script.Parent.Placement)
+local StageRolls = require(script.Parent.StageRolls)
+local ArtReady = require(script.Parent.ArtReady)
+local AlphaLogic = require(script.Parent.AlphaLogic)
+local StageActivity = require(script.Parent.StageActivity)
 
 local A = World.CreatureAttributes
 local ECON = Config.Economy
 local FLOCK = ECON.flock
+local ALPHA = ECON.alpha
+local STAGE_CHECK_EVERY = 0.5 -- seconds between presence checks (stage activity is not frame-critical)
+local STAGE_ZONE_RETRY = 5 -- seconds between looks for a stage's SpawnZone parts until they exist
+local WORLD_SERVICE_RETRY = 5 -- seconds between looks for WorldService until it exists
 
 -------------------------------------------------------------------------------- tuning
 local UPDATE_BUCKETS = 3 -- each creature moves every 3rd frame (about 20 Hz at 60 fps)
@@ -79,6 +87,21 @@ type IslandState = {
 	warned: boolean,
 }
 
+-- One stage of the 80-stage world while per-stage spawning is on. Zones come from
+-- WorldService.getStageSpawnZones and are cached once found.
+type StageState = {
+	id: string,
+	order: number,
+	cfg: any,
+	zones: { Zones.Zone },
+	zoneRetryAt: number,
+	alive: number,
+	nextSpawnAt: number,
+	warnedEmpty: boolean,
+	rolls: StageRolls.RollTable?, -- cached for the current art set; cleared when a model is added
+	rollsKey: string,
+}
+
 type Live = {
 	uid: string,
 	model: Model,
@@ -86,7 +109,13 @@ type Live = {
 	def: any,
 	speciesRarity: string,
 	islandId: string,
-	island: IslandState?, -- set only for ordinary wild spawns (they count towards maxAlive)
+	island: IslandState?, -- set only for ordinary legacy wild spawns (they count towards maxAlive)
+	stage: StageState?, -- set only for ordinary per-stage wild spawns (they count towards the stage's maxAlive)
+	stageId: string?, -- the StageId attribute: income scale and toughness come from this stage
+	stageOrder: number?, -- Stage.order passed to grantTame
+	homeStage: string?, -- stage whose presence keeps this creature alive (ambient, Alpha, stage flock)
+	gateStageId: string?, -- stage the tagging player must have unlocked; nil = check the island instead
+	alpha: boolean,
 	isFlock: boolean,
 	reservedFor: number,
 	source: string, -- "Tag" | "Flock" | "Lure" | "Pity" | "FirstTame"
@@ -137,6 +166,22 @@ local playerPos: { [number]: Steering.Threat } = {}
 local threats: { Steering.Threat } = {}
 local flock: FlockClock.State
 local flockTamed: { [number]: number } = {}
+local stageStates: { [string]: StageState } = {}
+local stageList: { StageState } = {}
+local stageActivity = StageActivity.new()
+local stageModeIslands: { [string]: boolean } = {} -- islands whose stages have SpawnZone parts (sticky)
+local worldService: any = nil
+local worldServiceRetryAt = 0
+local lastStageCheck = -math.huge
+local alphaStates: { [number]: { [string]: AlphaLogic.State } } = {} -- userId -> stageId -> state
+local rarityRank: { [string]: number } = {}
+local readyCreatures: { any } = Config.Creatures -- Config.Creatures minus species with no model yet
+local readyIds: { [string]: boolean } = {}
+local artKey = "" -- missing-art signature; roll tables rebuild when it changes
+local loggedMissing: { [string]: boolean } = {}
+local warnedNoArt = false
+local artScanned = false
+local alphaLost: (live: any) -> () = function() end -- set in the Alphas section (removeLive needs it first)
 local counter = 0
 local outlineCount = 0
 local started = false
@@ -252,32 +297,80 @@ local function paintColourOf(player: Player): number
 	return colours[((if type(idx) == "number" then idx else 1) - 1) % #colours + 1]
 end
 
--------------------------------------------------------------------------------- islands
-local function setupIslands()
+-------------------------------------------------------------------------------- art readiness
+-- A species with no model must never show as a grey box, so it does not spawn until its model exists
+-- under ReplicatedStorage.CreatureModels. This is data driven: add the model and the next scan (at most
+-- MAINTAIN_EVERY seconds) turns the species on, with no code or config change.
+
+-- Rebuilds each legacy island's rarity list from the ready species.
+local function refreshIslandAvailability()
 	local byIsland: { [string]: { [string]: boolean } } = {}
-	for _, c in Config.Creatures do
+	for _, c in readyCreatures do
 		if c.island then
 			local set = byIsland[c.island] or {}
 			set[c.rarity] = true
 			byIsland[c.island] = set
 		end
 	end
+	for _, isl in islandList do
+		local set = byIsland[isl.id] or {}
+		local available: { string } = {}
+		for _, r in Config.Rarities do
+			if set[r.id] and r.spawnWeight ~= nil then
+				table.insert(available, r.id)
+			end
+		end
+		isl.availableSet = set
+		isl.available = available
+	end
+end
+
+local function scanArt()
+	local folder = ReplicatedStorage:FindFirstChild("CreatureModels")
+	local present: { [string]: boolean } = {}
+	if folder then
+		for _, child in folder:GetChildren() do
+			if child:IsA("Model") then
+				present[child.Name] = true
+			end
+		end
+	end
+	local ready, missing, unchecked = ArtReady.evaluate(Config.Creatures, present)
+	if unchecked and not warnedNoArt then
+		warnedNoArt = true
+		warn("CreatureService: ReplicatedStorage.CreatureModels is missing or empty, so the pending-art filter is off (grey boxes allowed)")
+	end
+	for _, id in ArtReady.takeUnlogged(missing, loggedMissing) do
+		local def = Config.CreatureById[id]
+		warn(string.format("CreatureService: no model '%s' for %s, excluded from spawning until it exists", def.modelKey, id))
+	end
+	local key = ArtReady.signature(missing)
+	if not artScanned or key ~= artKey then
+		artScanned = true
+		artKey = key
+		readyIds = ready
+		readyCreatures = ArtReady.filter(Config.Creatures, ready)
+		for _, st in stageList do
+			st.rolls = nil -- rebuilt on next use for the new art set
+		end
+		refreshIslandAvailability()
+	end
+end
+
+-------------------------------------------------------------------------------- islands
+local function setupIslands()
+	for _, r in Config.Rarities do
+		rarityRank[r.id] = r.rank
+	end
 	for _, cfg in Config.Islands do
 		if cfg.maxAlive > 0 then
-			local set = byIsland[cfg.id] or {}
-			local available: { string } = {}
-			for _, r in Config.Rarities do
-				if set[r.id] then
-					table.insert(available, r.id)
-				end
-			end
 			local st: IslandState = {
 				id = cfg.id,
 				order = cfg.order,
 				cfg = cfg,
 				zones = {},
-				available = available,
-				availableSet = set,
+				available = {},
+				availableSet = {},
 				alive = 0,
 				nextSpawnAt = 0,
 				warned = false,
@@ -289,6 +382,16 @@ local function setupIslands()
 	table.sort(islandList, function(a, b)
 		return a.order < b.order
 	end)
+	for _, stage in Config.Stages do
+		local st: StageState = {
+			id = stage.id, order = stage.order, cfg = stage, zones = {}, zoneRetryAt = 0,
+			alive = 0, nextSpawnAt = 0, warnedEmpty = false, rolls = nil, rollsKey = "",
+		}
+		stageStates[stage.id] = st
+		table.insert(stageList, st)
+	end
+	scanArt()
+	refreshIslandAvailability()
 end
 
 -- SpawnZone parts may stream in late, so zones are collected lazily and cached once found.
@@ -302,7 +405,10 @@ local function ensureZones(isl: IslandState): boolean
 		return false
 	end
 	for _, d in model:GetDescendants() do
-		if d:IsA("BasePart") and d.Name == World.IslandParts.SpawnZone then
+		-- stage SpawnZones live inside this island model too (Stages.<StageId>); they belong to per-stage
+		-- spawning, so the legacy whole-island zone list must not swallow them
+		if d:IsA("BasePart") and d.Name == World.IslandParts.SpawnZone
+			and d:GetAttribute(World.StageAttributes.StageId) == nil and d:FindFirstAncestor(World.Folders.Stages) == nil then
 			table.insert(isl.zones, zoneFromPart(d))
 		end
 	end
@@ -330,6 +436,14 @@ type SpawnOpts = {
 	startZ: number?,
 	path: { PathLogic.Point }?,
 	pathSpeed: number?,
+	stage: StageState?, -- ordinary per-stage spawn: counts towards that stage's maxAlive
+	stageId: string?,
+	stageOrder: number?,
+	toughness: number?, -- stage toughness (1.05 ^ (order - 1)); nil = 1 (legacy)
+	homeStage: string?,
+	gateStageId: string?,
+	alpha: boolean?,
+	scaleMul: number?,
 }
 
 local function addLive(live: Live)
@@ -361,6 +475,14 @@ local function removeLive(live: Live, destroyModel: boolean)
 		isl.alive = math.max(0, isl.alive - 1)
 		isl.nextSpawnAt = math.max(isl.nextSpawnAt, os.clock() + isl.cfg.respawnSeconds)
 	end
+	if live.stage then
+		local st = live.stage
+		st.alive = math.max(0, st.alive - 1)
+		st.nextSpawnAt = math.max(st.nextSpawnAt, os.clock() + st.cfg.respawnSeconds)
+	end
+	if live.alpha and not live.tamed then
+		alphaLost(live) -- back to waiting with the respawn delay
+	end
 	if destroyModel then
 		live.model:Destroy()
 	end
@@ -370,8 +492,13 @@ local function spawnCreature(o: SpawnOpts): Live?
 	if #o.zones == 0 then
 		return nil
 	end
+	-- last line of defence for the pending-art rule: pickers already filter, this catches any path that
+	-- does not. The first-tame starter is exempt so a bad scan can never block the very first tame.
+	if o.source ~= "FirstTame" and not readyIds[o.def.id] then
+		return nil
+	end
 	local rarityDef = Config.RarityById[o.def.rarity]
-	local modelScale = rarityDef.scale * VoxelKitAdapter.defaultScale(o.def.id)
+	local modelScale = rarityDef.scale * VoxelKitAdapter.defaultScale(o.def.id) * (o.scaleMul or 1)
 	local model = CreatureModels.build(o.def, rarityDef, modelScale)
 	if not model.PrimaryPart then
 		model:Destroy()
@@ -421,6 +548,12 @@ local function spawnCreature(o: SpawnOpts): Live?
 	model:SetAttribute(A.ReservedFor, o.reservedFor)
 	model:SetAttribute(A.Fleeing, false)
 	model:SetAttribute("AimHeight", prepared.centreOffset) -- aim point height above the pivot; the client uses the same number
+	if o.stageId then
+		model:SetAttribute(A.StageId, o.stageId)
+	end
+	if o.alpha then
+		model:SetAttribute(A.Alpha, true)
+	end
 
 	local yaw = rand() * math.pi * 2
 	model:PivotTo(CFrame.new(x, y, z) * CFrame.Angles(0, yaw, 0))
@@ -444,6 +577,12 @@ local function spawnCreature(o: SpawnOpts): Live?
 		speciesRarity = o.def.rarity,
 		islandId = o.islandId,
 		island = o.island,
+		stage = o.stage,
+		stageId = o.stageId,
+		stageOrder = o.stageOrder,
+		homeStage = o.homeStage,
+		gateStageId = o.gateStageId,
+		alpha = o.alpha == true,
 		isFlock = o.isFlock,
 		reservedFor = o.reservedFor,
 		source = o.source,
@@ -458,7 +597,11 @@ local function spawnCreature(o: SpawnOpts): Live?
 		zones = o.zones,
 		paint = 0,
 		painters = {},
-		hitsNeeded = rarityDef.hitsToTame * (if o.isFlock then FLOCK.hitsMultiplier else 1),
+		-- base hits x stage toughness, x3 for an Alpha, x0.5 for a flock member (legacy: toughness 1)
+		hitsNeeded = StageRolls.hitsNeeded(
+			rarityDef.hitsToTame, o.toughness or 1, o.alpha == true, o.isFlock,
+			AlphaLogic.hitsMultiplier(ALPHA), FLOCK.hitsMultiplier
+		),
 		footOffset = prepared.footOffset,
 		centreOffset = prepared.centreOffset,
 		radius = prepared.radius,
@@ -493,12 +636,15 @@ local function spawnCreature(o: SpawnOpts): Live?
 	if o.island then
 		o.island.alive += 1
 	end
+	if o.stage then
+		o.stage.alive += 1
+	end
 	return live
 end
 
 local function spawnWild(isl: IslandState)
 	local rarity = Rolls.pickSpawnRarity(Config.Rarities, isl.available, 1, rand)
-	local id = Rolls.pickSpecies(Config.Creatures, isl.id, rarity, rand)
+	local id = Rolls.pickSpecies(readyCreatures, isl.id, rarity, rand)
 	local def = Config.CreatureById[id]
 	if not def then
 		return
@@ -511,7 +657,9 @@ end
 
 local function maintainIslands(now: number)
 	for _, isl in islandList do
-		if ensureZones(isl) then
+		-- an island with per-stage geometry is spawned by maintainStages instead; one with no ready
+		-- species yet (all art pending) has nothing to roll
+		if not stageModeIslands[isl.id] and #isl.available > 0 and ensureZones(isl) then
 			-- first pass fills the island at once; after that one spawn per respawn interval
 			local guard = 0
 			while isl.alive < isl.cfg.maxAlive and now >= isl.nextSpawnAt and guard < 64 do
@@ -528,6 +676,324 @@ local function maintainIslands(now: number)
 			end
 		end
 	end
+end
+
+-------------------------------------------------------------------------------- per-stage spawning
+-- The 80-stage world spawns per stage instead of per island (world spec 3.4 and 4.1). Everything here is a
+-- no-op until WorldService exists and reports SpawnZone parts for some stage, so today's place keeps
+-- running the legacy island path (maintainIslands) unchanged.
+local STAGE_FILL_PER_TICK = 4 -- a freshly active stage fills over a few ticks, not in one frame
+
+local function lookupWorldService(now: number): any
+	if worldService then
+		return worldService
+	end
+	if now < worldServiceRetryAt then
+		return nil
+	end
+	worldServiceRetryAt = now + WORLD_SERVICE_RETRY
+	local server = ServerScriptService:FindFirstChild("Server")
+	local folder = server and server:FindFirstChild("World")
+	local mod = folder and folder:FindFirstChild("WorldService")
+	if mod and mod:IsA("ModuleScript") then
+		local ok, result = pcall(require, mod)
+		if ok and type(result) == "table" then
+			worldService = result
+		end -- a failed require (a cycle while World loads, say) is retried on the next look
+	end
+	return worldService
+end
+
+-- The stage the player stands in, from the server attribute World keeps (nil at the hub).
+local function currentStageOf(player: Player): string?
+	local attr = player:GetAttribute(World.PlayerAttributes.CurrentStage)
+	if type(attr) == "string" then
+		if attr == "Home" or attr == "" then
+			return nil
+		end
+		return attr
+	end
+	local ws = worldService
+	if ws and type(ws.getCurrentStage) == "function" then
+		local ok, id = pcall(ws.getCurrentStage, player)
+		if ok and type(id) == "string" then
+			return id
+		end
+	end
+	return nil
+end
+
+local function loadStageZones(st: StageState, now: number)
+	if #st.zones > 0 or now < st.zoneRetryAt then
+		return
+	end
+	st.zoneRetryAt = now + STAGE_ZONE_RETRY
+	local ws = worldService
+	if not ws or type(ws.getStageSpawnZones) ~= "function" then
+		return
+	end
+	local ok, parts = pcall(ws.getStageSpawnZones, st.id)
+	if not ok or type(parts) ~= "table" then
+		return
+	end
+	for _, part in parts do
+		if typeof(part) == "Instance" and part:IsA("BasePart") then
+			table.insert(st.zones, zoneFromPart(part))
+		end
+	end
+end
+
+local function rollsFor(st: StageState): StageRolls.RollTable
+	local tbl = st.rolls
+	if not tbl then
+		tbl = StageRolls.build(st.cfg, Config.CreatureById, readyIds, rarityRank)
+		st.rolls = tbl
+	end
+	return tbl :: StageRolls.RollTable
+end
+
+local function spawnStageWild(st: StageState): boolean
+	local tbl = rollsFor(st)
+	local id = StageRolls.pick(tbl, rand)
+	local def = if id then Config.CreatureById[id] else nil
+	if not def then
+		if not st.warnedEmpty then
+			st.warnedEmpty = true
+			warn("CreatureService: stage " .. st.id .. " has no spawnable species yet (art pending?)")
+		end
+		return false
+	end
+	spawnCreature({
+		def = def, islandId = st.cfg.island, island = nil, stage = st, stageId = st.id, stageOrder = st.order,
+		toughness = st.cfg.toughness, homeStage = st.id, zones = st.zones, available = StageRolls.rarities(tbl),
+		isFlock = false, reservedFor = 0, source = "Tag", speedMul = 1, ring = false,
+	})
+	return true
+end
+
+-- Keeps one active stage topped up: a fresh stage fills a few creatures per tick, then one spawn per
+-- respawnSeconds while under maxAlive and under the server cap (minus the flock and Alpha reserve).
+local function maintainStage(st: StageState, now: number)
+	local max = st.cfg.maxAlive
+	local filling = st.nextSpawnAt == 0
+	local limit = if filling then STAGE_FILL_PER_TICK else 1
+	local spawned = 0
+	while spawned < limit do
+		local gate = if filling then 0 else st.nextSpawnAt
+		if not StageActivity.canSpawnAmbient(st.alive, max, #liveList, World.MaxLiveCreatures, now, gate) then
+			break
+		end
+		spawned += 1
+		if not spawnStageWild(st) then
+			st.nextSpawnAt = now + st.cfg.respawnSeconds -- nothing to roll: look again after the interval
+			return
+		end
+	end
+	if filling then
+		if st.alive >= max or spawned == 0 then
+			st.nextSpawnAt = now + st.cfg.respawnSeconds -- full, or capped out: leave the fill phase
+		end
+	elseif spawned > 0 then
+		st.nextSpawnAt = now + st.cfg.respawnSeconds
+	end
+end
+
+-- Removes everything that lives because a player is near the stage (ambient, Alpha, stage flock).
+local function despawnStage(id: string)
+	for _, l in table.clone(liveList) do
+		if l.homeStage == id and not l.tamed then
+			removeLive(l, true)
+		end
+	end
+	local st = stageStates[id]
+	if st then
+		st.nextSpawnAt = 0 -- a fresh fill when a player comes back
+	end
+end
+
+-- An island switches between the legacy whole-island spawner and per-stage spawning when its stages gain
+-- (or lose) SpawnZone parts. The side being turned off is cleared once so nothing is double counted.
+local function setIslandStageMode(islandId: string, on: boolean)
+	stageModeIslands[islandId] = if on then true else nil
+	if on then
+		for _, l in table.clone(liveList) do
+			if l.island and l.island.id == islandId then
+				removeLive(l, true)
+			end
+		end
+	else
+		for _, st in stageList do
+			if st.cfg.island == islandId then
+				stageActivity.active[st.id] = nil
+				despawnStage(st.id)
+			end
+		end
+	end
+end
+
+-- Stages with a player in them or within 64 studs of one of their SpawnZones.
+local function computePresent(): { [string]: boolean }
+	local present: { [string]: boolean } = {}
+	for _, p in Players:GetPlayers() do
+		local root = rootOf(p)
+		if root then
+			local here = currentStageOf(p)
+			if here and stageStates[here] and stageModeIslands[stageStates[here].cfg.island] then
+				present[here] = true
+			end
+			local pos = root.Position
+			for _, st in stageList do
+				if not present[st.id] and #st.zones > 0 and stageModeIslands[st.cfg.island] then
+					local _, d = Zones.nearest(st.zones, pos.X, pos.Z)
+					if d <= StageActivity.NEAR_STUDS then
+						present[st.id] = true
+					end
+				end
+			end
+		end
+	end
+	return present
+end
+
+-------------------------------------------------------------------------------- alphas
+-- A bigger, tougher named creature reserved for one player (world spec 4.1): species from the stage's
+-- firstEntry "Alpha" reward, scale and hit multiplier from Economy.alpha, 3x the hits, a ground ring, a
+-- guaranteed tame (no Mythic or Secret upgrade) with source "Alpha". The nameplate and the Reveal
+-- cinematic are client work: they key off the Alpha attribute and TameResult.source.
+local function alphaRarities(st: StageState, def: any): { string }
+	local list = StageRolls.rarities(rollsFor(st))
+	if not table.find(list, def.rarity) then
+		table.insert(list, def.rarity) -- odds banner needs the Alpha's own rarity in the list
+	end
+	return list
+end
+
+local function spawnAlpha(player: Player, st: StageState, def: any, state: AlphaLogic.State)
+	local live = spawnCreature({
+		def = def, islandId = st.cfg.island, island = nil, stage = nil, stageId = st.id, stageOrder = st.order,
+		toughness = st.cfg.toughness, homeStage = st.id, gateStageId = st.id, alpha = true,
+		scaleMul = AlphaLogic.scale(ALPHA), zones = st.zones, available = alphaRarities(st, def),
+		isFlock = false, reservedFor = player.UserId, source = "Alpha", speedMul = 0.7, ring = true,
+	})
+	if not live then
+		return
+	end
+	AlphaLogic.onSpawned(state)
+	Events.server:emit(Events.Names.AlphaSpawned, { player = player, stageId = st.id, uid = live.uid })
+	Net.fire("Notify", player, "AlphaAppeared", { stageId = st.id, creatureId = def.id })
+end
+
+-- World emits StageEntered; the first entry to an Alpha stage queues the Alpha.
+local function offerAlpha(player: Player, stageId: string, first: boolean)
+	local st = stageStates[stageId]
+	if not st or not AlphaLogic.speciesFor(st.cfg) then
+		return
+	end
+	local data = DataService.get(player)
+	local tamedSet = if data and type((data :: any).alphasTamed) == "table" then (data :: any).alphasTamed else nil
+	if not AlphaLogic.eligible(first, tamedSet, stageId) then
+		return
+	end
+	local byStage = alphaStates[player.UserId]
+	if not byStage then
+		byStage = {}
+		alphaStates[player.UserId] = byStage
+	end
+	local state = byStage[stageId]
+	if not state then
+		state = AlphaLogic.new()
+		byStage[stageId] = state
+	end
+	AlphaLogic.offer(state)
+end
+
+alphaLost = function(live: Live)
+	local sid = live.stageId
+	local byStage = alphaStates[live.reservedFor]
+	local state = if sid and byStage then byStage[sid] else nil
+	local st = if sid then stageStates[sid] else nil
+	if state and st then
+		AlphaLogic.onLost(state, os.clock(), AlphaLogic.respawnSeconds(ALPHA, st.cfg.respawnSeconds))
+	end
+end
+
+local function alphaTamed(player: Player, live: Live)
+	local sid = live.stageId
+	local byStage = alphaStates[player.UserId]
+	local state = if sid and byStage then byStage[sid] else nil
+	if state then
+		AlphaLogic.onTamed(state)
+	end
+	-- Economy may add DataService.markAlphaTamed(player, stageId) (contract request); until then the
+	-- tamed flag lives for this session only
+	local f = (DataService :: any).markAlphaTamed
+	if sid and type(f) == "function" then
+		pcall(f, player, sid)
+	end
+end
+
+local function maintainAlphas(now: number)
+	for _, p in Players:GetPlayers() do
+		local byStage = alphaStates[p.UserId]
+		if byStage and rootOf(p) then
+			local here = currentStageOf(p)
+			for stageId, state in byStage do
+				local st = stageStates[stageId]
+				if st and state.phase == "Waiting" and #st.zones > 0 then
+					local speciesId = AlphaLogic.speciesFor(st.cfg)
+					local def = if speciesId then Config.CreatureById[speciesId] else nil
+					if def and AlphaLogic.shouldSpawn(state, now, here == stageId and stageActivity.active[stageId] == true, readyIds[def.id] == true) then
+						spawnAlpha(p, st, def, state)
+					end
+				end
+			end
+		end
+	end
+end
+
+-------------------------------------------------------------------------------- stage maintenance
+local function maintainStages(now: number)
+	if now - lastStageCheck < STAGE_CHECK_EVERY then
+		return
+	end
+	lastStageCheck = now
+	if not lookupWorldService(now) then
+		return
+	end
+	local override = Workspace:GetAttribute("CreatureStageSpawning")
+	local hasZones: { [string]: boolean } = {}
+	for _, st in stageList do
+		loadStageZones(st, now)
+		if #st.zones > 0 then
+			hasZones[st.cfg.island] = true
+		end
+	end
+	for _, isl in islandList do
+		local want = SpawnLogic.useStageSpawning(hasZones[isl.id] == true, override)
+		if want ~= (stageModeIslands[isl.id] == true) then
+			setIslandStageMode(isl.id, want)
+		end
+	end
+	if next(stageModeIslands) == nil then
+		return
+	end
+	local activated, deactivated = StageActivity.update(stageActivity, computePresent(), now, StageActivity.GRACE_SECONDS)
+	for _, id in deactivated do
+		despawnStage(id)
+	end
+	for _, id in activated do
+		local st = stageStates[id]
+		if st then
+			st.nextSpawnAt = 0
+		end
+	end
+	for id in stageActivity.active do
+		local st = stageStates[id]
+		if st and #st.zones > 0 then
+			maintainStage(st, now)
+		end
+	end
+	maintainAlphas(now)
 end
 
 -------------------------------------------------------------------------------- reserved spawns
@@ -579,10 +1045,13 @@ function CreatureService.spawnReservedNear(player: Player, rarityWeights: { [str
 	if source == "FirstTame" then
 		local part = getPlotPart(player, World.PlotParts.StartSpawnZone)
 		local isl = islands.Meadow
-		local def = if isl then Config.CreatureById[Rolls.pickSpecies(Config.Creatures, "Meadow", "Common", rand)] else nil
+		-- always the Meadow starter (PuffBun, the order-1 stage's first species), never a random Common:
+		-- the 80-stage species list made the old per-island pick random
+		local def = Config.CreatureById[StageRolls.starterSpecies(Config.Stages)]
 		if not part or not def or not isl then
 			return
 		end
+		local firstStage = Config.Stages[1]
 		-- near edge of the zone, 10 to 12 studs out and off the spawn line (side flips per player)
 		local zone = zoneFromPart(part)
 		local spawnPos = root.Position
@@ -592,9 +1061,19 @@ function CreatureService.spawnReservedNear(player: Player, rarityWeights: { [str
 			def = def, islandId = "Meadow", island = nil, zones = { zone }, available = isl.available,
 			isFlock = false, reservedFor = player.UserId, source = "FirstTame", speedMul = RESERVED_SPEED_MUL,
 			ring = true, lifetime = nil, startX = sx, startZ = sz,
+			stageId = firstStage.id, stageOrder = firstStage.order, toughness = firstStage.toughness,
 		})
 		return
 	end
+
+	-- on a stage, a lure or pity spawn prefers that stage's own species (and its income scale and
+	-- toughness); when the stage has none of the rolled rarity it falls back to the island pick below
+	local stageId = currentStageOf(player)
+	local stage = if stageId then stageStates[stageId] else nil
+	if stage and not stageModeIslands[stage.cfg.island] then
+		stage = nil
+	end
+	local stageTbl = if stage then rollsFor(stage) else nil
 
 	-- drop rarities no island has, then pick
 	local allowed: { [string]: boolean } = {}
@@ -607,11 +1086,27 @@ function CreatureService.spawnReservedNear(player: Player, rarityWeights: { [str
 	if not rarity then
 		return
 	end
-	local speciesIsland = islandForRarity(player, rarity)
-	if not speciesIsland then
-		return
+	local def: any = nil
+	local available: { string } = {}
+	if stage and stageTbl and not StageRolls.isEmpty(stageTbl) then
+		local stageAllowed: { [string]: boolean } = {}
+		for _, r in StageRolls.rarities(stageTbl) do
+			stageAllowed[r] = true
+		end
+		local stageRarity = SpawnLogic.weightedPick(SpawnLogic.filterWeights(rarityWeights, stageAllowed), rand)
+		local id = if stageRarity then StageRolls.pickOfRarity(stageTbl, stageRarity, rand) else nil
+		if id then
+			def, available = Config.CreatureById[id], StageRolls.rarities(stageTbl)
+		end
 	end
-	local def = Config.CreatureById[Rolls.pickSpecies(Config.Creatures, speciesIsland.id, rarity, rand)]
+	if not def then
+		local speciesIsland = islandForRarity(player, rarity)
+		if not speciesIsland then
+			return
+		end
+		def = Config.CreatureById[Rolls.pickSpecies(readyCreatures, speciesIsland.id, rarity, rand)]
+		available = speciesIsland.available
+	end
 	if not def then
 		return
 	end
@@ -624,9 +1119,11 @@ function CreatureService.spawnReservedNear(player: Player, rarityWeights: { [str
 	local zone = Zones.make(x, ground + 4, z, 40, 8, 40, 0)
 	local lifetime = if source == "Pity" then PITY_LIFETIME else LURE_LIFETIME
 	spawnCreature({
-		def = def, islandId = nearestUnlockedIsland(player, root.Position.X, root.Position.Z), island = nil,
-		zones = { zone }, available = speciesIsland.available, isFlock = false, reservedFor = player.UserId,
+		def = def, islandId = if stage then stage.cfg.island else nearestUnlockedIsland(player, root.Position.X, root.Position.Z), island = nil,
+		zones = { zone }, available = available, isFlock = false, reservedFor = player.UserId,
 		source = source, speedMul = 1, ring = true, lifetime = lifetime, startX = x, startZ = z,
+		stageId = if stage then stage.id else nil, stageOrder = if stage then stage.order else nil,
+		toughness = if stage then stage.cfg.toughness else nil, gateStageId = if stage then stage.id else nil,
 	})
 end
 
@@ -831,6 +1328,7 @@ local function tame(player: Player, live: Live)
 		luck = luck,
 		finishLuckMultiplier = if live.isFlock then FLOCK.finishLuckMultiplier else 1,
 		rng = rand,
+		noUpgrade = live.alpha, -- an Alpha tame is guaranteed to be the Alpha, never swapped for a Mythic
 	})
 	if not ok then
 		warn("CreatureService: tame roll failed: " .. tostring(planOrErr))
@@ -848,6 +1346,7 @@ local function tame(player: Player, live: Live)
 		rarity = plan.rarity,
 		finish = plan.finish,
 		islandId = live.islandId,
+		stageOrder = live.stageOrder, -- Economy scales income by Stages[stageOrder]; nil = its own default
 		source = source,
 		oddsOneIn = plan.oddsOneIn,
 		luck = luck,
@@ -880,6 +1379,9 @@ local function tame(player: Player, live: Live)
 			palette = SECRET_PALETTES[plan.creatureId] or islandsCfg.palette,
 			duration = rarityDef.cinematicSeconds + 1,
 		})
+	end
+	if live.alpha then
+		alphaTamed(player, live)
 	end
 	if live.isFlock then
 		flockTamed[player.UserId] = (flockTamed[player.UserId] or 0) + 1
@@ -950,6 +1452,42 @@ local function missPoint(origin: Vector3, dir: Vector3, range: number): Vector3
 	return if r then r.Position else origin + dir * range
 end
 
+-- Blaster range with the Reach pet buff. DataService.getPetBuffs may not exist yet (Economy), so it is
+-- looked up and called defensively; a missing or failing call means no buff. The server computes this
+-- itself: the client's own range figure is never trusted.
+local function rangeFor(player: Player): number
+	local base = DataService.getUpgradeValue(player, "BlasterRange")
+	local f = (DataService :: any).getPetBuffs
+	if type(f) ~= "function" then
+		return base
+	end
+	local ok, buffs = pcall(f, player)
+	local reach = if ok and type(buffs) == "table" and type(buffs.Reach) == "number" then buffs.Reach else 0
+	local caps = Config.Pets and Config.Pets.caps
+	return ShotMath.effectiveRange(base, reach, if caps and caps.Reach then caps.Reach else 0.3)
+end
+
+-- May this player tag this creature? A stage creature needs its stage unlocked (Economy's
+-- getStageStatus, once it exists); everything else, and any failure of that call, uses the island check.
+local function canTag(player: Player, live: Live, cache: { [string]: boolean }?): boolean
+	local stageId = live.gateStageId
+	local f = (DataService :: any).getStageStatus
+	if stageId and type(f) == "function" then
+		if cache and cache[stageId] ~= nil then
+			return cache[stageId]
+		end
+		local ok, status = pcall(f, player, stageId)
+		if ok and type(status) == "table" then
+			local unlocked = status.unlocked == true
+			if cache then
+				cache[stageId] = unlocked -- AutoTag scans every creature: ask once per stage per scan
+			end
+			return unlocked
+		end
+	end
+	return DataService.isIslandUnlocked(player, live.islandId)
+end
+
 local function onFireShot(player: Player, origin: Vector3, direction: Vector3, targetUid: string?, _clientTime: number)
 	if not isAlive(player) then
 		return
@@ -977,7 +1515,7 @@ local function onFireShot(player: Player, origin: Vector3, direction: Vector3, t
 	state.tat = tat
 
 	buildLosFilter()
-	local range = DataService.getUpgradeValue(player, "BlasterRange")
+	local range = rangeFor(player)
 	local colour = paintColourOf(player)
 	local live: Live? = if targetUid then liveByUid[targetUid] else nil
 
@@ -1020,7 +1558,7 @@ local function onFireShot(player: Player, origin: Vector3, direction: Vector3, t
 		miss()
 		return
 	end
-	if not DataService.isIslandUnlocked(player, live.islandId) then
+	if not canTag(player, live) then
 		miss()
 		return
 	end
@@ -1203,7 +1741,7 @@ end
 
 -- Area the flock sweeps: the Meadow spawn zones plus every plot, so players near their pens and on
 -- the hub all get a flyover. Returns minX, maxX, minZ, maxZ, referenceGroundY (nil without Meadow).
-local function hubBounds(): (number?, number?, number?, number?, number?)
+local function hubBounds(plotsOnly: boolean?): (number?, number?, number?, number?, number?)
 	local minX, maxX, minZ, maxZ, refY = math.huge, -math.huge, math.huge, -math.huge, -math.huge
 	local function include(pos: Vector3, halfX: number, halfZ: number)
 		minX, maxX = math.min(minX, pos.X - halfX), math.max(maxX, pos.X + halfX)
@@ -1211,11 +1749,13 @@ local function hubBounds(): (number?, number?, number?, number?, number?)
 		refY = math.max(refY, pos.Y)
 	end
 	local meadow = islands.Meadow
-	if not meadow or #meadow.zones == 0 then
+	if not plotsOnly and (not meadow or #meadow.zones == 0) then
 		return nil, nil, nil, nil, nil
 	end
-	for _, z in meadow.zones do
-		include(Vector3.new(z.cx, Zones.floorY(z), z.cz), z.hx, z.hz)
+	if not plotsOnly and meadow then
+		for _, z in meadow.zones do
+			include(Vector3.new(z.cx, Zones.floorY(z), z.cz), z.hx, z.hz)
+		end
 	end
 	local plots = Workspace:FindFirstChild(World.Folders.Plots)
 	if plots then
@@ -1225,10 +1765,103 @@ local function hubBounds(): (number?, number?, number?, number?, number?)
 			end
 		end
 	end
+	if minX == math.huge then
+		return nil, nil, nil, nil, nil -- plots-only mode and no plots
+	end
 	return minX - 10, maxX + 10, minZ - 10, maxZ + 10, refY
 end
 
+local function shuffle<T>(list: { T })
+	for i = #list, 2, -1 do
+		local j = rng:NextInteger(1, i)
+		list[i], list[j] = list[j], list[i]
+	end
+end
+
+local function playerHighestStage(p: Player): number
+	local attr = p:GetAttribute(World.PlayerAttributes.HighestStage)
+	if type(attr) == "number" then
+		return attr
+	end
+	local data = DataService.get(p)
+	return if data and type((data :: any).highestStage) == "number" then (data :: any).highestStage else 1
+end
+
+-- Golden Flock per stage (world spec 3.4): perPlayer creatures in each player's current stage, in the
+-- hub ring for players at home, capped at FLOCK.maxCount in total. Members use their stage's species,
+-- toughness and incomeScale (via stageOrder).
+local function spawnStageFlock(): number
+	local keys: { string } = {}
+	local homeOrder = 0
+	for _, p in Players:GetPlayers() do
+		if rootOf(p) then
+			local id = currentStageOf(p)
+			local st = if id then stageStates[id] else nil
+			if st and #st.zones > 0 and stageModeIslands[st.cfg.island] then
+				table.insert(keys, st.id)
+			else
+				table.insert(keys, "Home")
+				-- a hub flock draws from the stage hub eggs use: highest stage minus the offset
+				homeOrder = math.max(homeOrder, math.max(1, playerHighestStage(p) - ECON.stage.hubEggStageOffset))
+			end
+		end
+	end
+	shuffle(keys) -- the cap trims players evenly, not always the same ones
+	local plan = StageActivity.flockPlan(keys, FLOCK.perPlayer, FLOCK.minCount, FLOCK.maxCount)
+	local spawned = 0
+	for key, n in plan do
+		local isHome = key == "Home"
+		local st = if isHome then Config.Stages[math.clamp(homeOrder, 1, #Config.Stages)] else nil
+		local state: StageState? = if isHome then (if st then stageStates[st.id] else nil) else stageStates[key]
+		if state then
+			local tbl = StageRolls.build(state.cfg, Config.CreatureById, readyIds, rarityRank, FLOCK.rarityWeights)
+			if StageRolls.isEmpty(tbl) then
+				tbl = rollsFor(state) -- no Rare+ species on this stage: the flock draws any
+			end
+			local bMinX: number?, bMaxX: number?, bMinZ: number?, bMaxZ: number?, refY: number? = nil, nil, nil, nil, nil
+			local zones: { Zones.Zone } = state.zones
+			if isHome then
+				bMinX, bMaxX, bMinZ, bMaxZ, refY = hubBounds(true)
+				if bMinX and bMaxX and bMinZ and bMaxZ and refY then
+					zones = { Zones.make((bMinX + bMaxX) * 0.5, refY, (bMinZ + bMaxZ) * 0.5, bMaxX - bMinX, 4, bMaxZ - bMinZ, 0) }
+				end
+			else
+				bMinX, bMaxX, bMinZ, bMaxZ, refY = math.huge, -math.huge, math.huge, -math.huge, -math.huge
+				for _, z in state.zones do
+					bMinX, bMaxX = math.min(bMinX :: number, z.cx - z.hx), math.max(bMaxX :: number, z.cx + z.hx)
+					bMinZ, bMaxZ = math.min(bMinZ :: number, z.cz - z.hz), math.max(bMaxZ :: number, z.cz + z.hz)
+					refY = math.max(refY :: number, Zones.floorY(z))
+				end
+			end
+			if bMinX and bMaxX and bMinZ and bMaxZ and refY and #zones > 0 then
+				for _ = 1, n do
+					local id = StageRolls.pick(tbl, rand)
+					local def = if id then Config.CreatureById[id] else nil
+					if def then
+						local path = PathLogic.sweep(bMinX, bMaxX, bMinZ, bMaxZ, refY + FLOCK_ALTITUDE, FLOCK_HEIGHT_VAR, 8, rand() * 6.28, rand() < 0.5)
+						local live = spawnCreature({
+							def = def, islandId = if isHome then "Meadow" else state.cfg.island, island = nil,
+							stageId = state.id, stageOrder = state.order, toughness = state.cfg.toughness,
+							homeStage = if isHome then nil else state.id, gateStageId = if isHome then nil else state.id,
+							zones = zones, available = StageRolls.rarities(tbl), isFlock = true, reservedFor = 0,
+							source = "Flock", speedMul = 1.2, ring = false, path = path,
+							pathSpeed = FLOCK_SPEED * (0.85 + rand() * 0.3),
+						})
+						if live then
+							spawned += 1
+						end
+					end
+				end
+			end
+		end
+	end
+	return spawned
+end
+
 local function spawnFlock(): number
+	if next(stageModeIslands) ~= nil then
+		return spawnStageFlock()
+	end
 	-- islands at least one player can reach; a flock creature on a locked island stays untouchable for others
 	local reachable: { IslandState } = {}
 	for _, isl in islandList do
@@ -1266,7 +1899,7 @@ local function spawnFlock(): number
 			weights[rarity] = nil -- no reachable island has that rarity, so repick without it
 		end
 		if chosen and rarity then
-			local def = Config.CreatureById[Rolls.pickSpecies(Config.Creatures, chosen.id, rarity, rand)]
+			local def = Config.CreatureById[Rolls.pickSpecies(readyCreatures, chosen.id, rarity, rand)]
 			if def then
 				-- they cross the Meadow hub and the plots, so every player can reach them: the lock check
 				-- uses Meadow even when the species belongs to a higher island
@@ -1386,12 +2019,13 @@ local function autoTagLoop()
 					if still and ready then
 						buildLosFilter()
 						local origin = pos + Vector3.new(0, 1.5, 0)
-						local range = DataService.getUpgradeValue(p, "BlasterRange")
+						local range = rangeFor(p)
 						local cands: { AutoTagLogic.Candidate } = {}
+						local gateCache: { [string]: boolean } = {}
 						for _, l in liveList do
 							local reserved = l.reservedFor
 							if not l.tamed and l.model:GetAttribute("Revealed") ~= true and (reserved == 0 or reserved == p.UserId)
-								and DataService.isIslandUnlocked(p, l.islandId) then
+								and canTag(p, l, gateCache) then
 								table.insert(cands, { uid = l.uid, dist = (aimPoint(l) - origin).Magnitude })
 							end
 						end
@@ -1450,6 +2084,7 @@ local function onPlayerRemoving(player: Player)
 			removeLive(l, true)
 		end
 	end
+	alphaStates[player.UserId] = nil -- after the removals above, which touch it
 end
 
 local function maintainPlayers(now: number)
@@ -1504,6 +2139,13 @@ function CreatureService.start()
 		end
 	end)
 	task.spawn(autoTagLoop)
+	-- the world's first entry to a stage queues its Alpha (the event stays unheard until World exists)
+	Events.server:on(Events.Names.StageEntered, function(payload)
+		local p, stageId = payload.player, payload.stageId
+		if p and p.Parent and type(stageId) == "string" then
+			offerAlpha(p, stageId, payload.first == true)
+		end
+	end)
 
 	Players.PlayerAdded:Connect(onPlayerAdded)
 	Players.PlayerRemoving:Connect(onPlayerRemoving)
@@ -1521,9 +2163,11 @@ function CreatureService.start()
 			local now = os.clock()
 			local ok, err = pcall(function()
 				maintainIslands(now)
+				maintainStages(now)
 				tickFlock()
 				if now - lastMaintain >= MAINTAIN_EVERY then
 					lastMaintain = now
+					scanArt()
 					refreshGroundFilter()
 					maintainPlayers(now)
 				end

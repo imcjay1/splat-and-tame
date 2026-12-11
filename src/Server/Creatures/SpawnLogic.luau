@@ -46,4 +46,14 @@ function SpawnLogic.flockCount(players: number, perPlayer: number, minCount: num
 	return math.clamp(players * perPlayer, minCount, maxCount)
 end
 
+-- Which spawn path an island uses. Per-stage spawning is on for an island once any of its stages has
+-- SpawnZone parts with a StageId; until then the legacy whole-island path keeps running so today's place
+-- is untouched. Workspace attribute CreatureStageSpawning ("On" | "Off") forces it for play-testing.
+function SpawnLogic.useStageSpawning(islandHasStageZones: boolean, override: any): boolean
+	if override == "Off" then
+		return false
+	end
+	return islandHasStageZones -- "On" cannot conjure geometry: it still needs zones to spawn into
+end
+
 return SpawnLogic

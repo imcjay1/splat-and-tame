@@ -21,13 +21,14 @@ export type Input = {
 	luck: number,
 	finishLuckMultiplier: number, -- 1, or the flock bonus
 	rng: () -> number,
+	noUpgrade: boolean?, -- Alpha: the tame is guaranteed to be the species shot, so no Mythic or Secret roll
 }
 
 export type Plan = { creatureId: string, rarity: string, finish: string, oddsOneIn: number, upgraded: boolean }
 
 -- The paint "fights back": Mythic or Secret may replace the species at tame time.
 function TameLogic.resolve(d: Deps, i: Input): Plan
-	local upgrade = d.rollTameUpgrade(d.rarities, i.luck, i.rng)
+	local upgrade = if i.noUpgrade then nil else d.rollTameUpgrade(d.rarities, i.luck, i.rng)
 	local creatureId, rarity = i.speciesId, i.speciesRarity
 	if upgrade ~= nil then
 		creatureId = d.pickRareSpecies(d.creatures, upgrade, i.rng)
