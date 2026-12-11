@@ -1,0 +1,51 @@
+{
+ "island": "Crystal",
+ "budgets": {
+  "tris": 160000,
+  "meshes": 120
+ },
+ "landmark": {
+  "assembly": "L_GlassCrown",
+  "stage": 20,
+  "p": [
+   0,
+   125,
+   0
+  ],
+  "note": "island-level Persistent/Atomic model at the stage-20 local origin (cell (2,1) centre); not stage Art. Octagonal ice room ~40 across, arches on N/E/S/W, leg clusters at (+-13.4,+-13.4)."
+ },
+ "massif": {
+  "cells": [
+   [
+    1,
+    1
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    1,
+    3
+   ],
+   [
+    2,
+    3
+   ]
+  ],
+  "topY": 160,
+  "pieces": "T_Massif_Block_32 stacks, to be placed by the island builder"
+ },
+ "shell": {
+  "rimUnderside": [
+   "T_Underside_Chunk_32_H24",
+   "T_Underside_Chunk_32_H48",
+   "T_Underside_Chunk_32_H72",
+   "T_Underside_Tip"
+  ],
+  "note": "perimeter chunks every 32 studs below each rim edge, tips at corners; coverage limited by the 160k tri budget"
+ },
+ "schemaExtensions": {
+  "functional.collisionSlabs": "ground and wall pieces are solid:false and merged into slabs {tag,p,size} to stay under 120 collision parts; BuildStages must create these as invisible anchored Parts"
+ }
+}
