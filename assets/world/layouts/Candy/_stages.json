@@ -18,50 +18,17 @@
    3
   ]
  ],
+ "note": "Kept in step with src/Shared/Config/Stages.luau (cell, floorY, palette, mechanics). Candy_20 also covers cell (2,2). Layouts are built by tools/voxel/compose (python3 tools/voxel/compose/cli.py Candy); recipes in tools/voxel/compose/islands/candy.py.",
  "theme": {
-  "XL": [
-   "C_CottonCandyTree_L_A",
-   "C_CottonCandyTree_L_B",
-   "C_Lollipop_L_A",
-   "C_Lollipop_L_B",
-   "C_CandyCane_L_A"
-  ],
-  "L": [
-   "C_CottonCandyTree_M_A",
-   "C_Lollipop_M_A",
-   "C_CandyCane_M_A",
-   "C_ChocolateRock_L_A",
-   "C_MarshmallowStack_A"
-  ],
-  "M": [
-   "C_GumdropBush_M_A",
-   "C_GumdropBush_M_B",
-   "C_JellyCube_M_A",
-   "C_WaferBlock_A",
-   "C_ChocolateRock_M_A"
-  ],
-  "S": [
-   "C_SprinkleScatter_A",
-   "C_ChocolateRock_S_A",
-   "C_GumdropBush_S_A"
-  ],
-  "ground": [
-   "T_Ground_Flat_A",
-   "T_Ground_Flat_B",
-   "T_Ground_Flat_C",
-   "T_Ground_Flat_D"
-  ],
-  "edge": [
-   "T_Ground_Edge_Straight_A",
-   "T_Ground_Edge_Straight_B"
-  ],
-  "gate": "G_GateArch_Meadow",
-  "outpost": "C_CupcakeHouse_House_A",
-  "setPiece": "C_TaffyMachine_A"
+  "gate": "G_GateArch_{island}",
+  "waypoint": "O_WaypointPad_A",
+  "chest": "O_PaintChest_A",
+  "outpost": "C_CupcakeHouse_House_A"
  },
  "stages": {
   "Candy_01": {
    "order": 21,
+   "name": "Sprinkle Landing",
    "cell": [
     2,
     4
@@ -70,15 +37,17 @@
    "palette": "Candy_A",
    "prev": null,
    "next": "Candy_02",
+   "mechanics": [
+    "Chest",
+    "Outpost"
+   ],
    "outpost": true,
-   "entryEdge": "S",
-   "alpha": false,
-   "theme": {
-    "stairs": "T_Ramp_Stairs_H5_A"
-   }
+   "eggId": "CandyPod",
+   "entryEdge": "S"
   },
   "Candy_02": {
    "order": 22,
+   "name": "Gumdrop Garden",
    "cell": [
     1,
     4
@@ -87,14 +56,14 @@
    "palette": "Candy_Ab",
    "prev": "Candy_01",
    "next": "Candy_03",
-   "outpost": false,
-   "alpha": false,
-   "theme": {
-    "stairs": "T_Ramp_Stairs_H5_A"
-   }
+   "mechanics": [
+    "Chest"
+   ],
+   "outpost": false
   },
   "Candy_03": {
    "order": 23,
+   "name": "Wafer Walk",
    "cell": [
     0,
     4
@@ -103,14 +72,14 @@
    "palette": "Candy_A",
    "prev": "Candy_02",
    "next": "Candy_04",
-   "outpost": false,
-   "alpha": false,
-   "theme": {
-    "stairs": "T_Ramp_Stairs_H5_A"
-   }
+   "mechanics": [
+    "Chest"
+   ],
+   "outpost": false
   },
   "Candy_04": {
    "order": 24,
+   "name": "Lemonade Lagoon",
    "cell": [
     0,
     3
@@ -119,14 +88,14 @@
    "palette": "Candy_Ab",
    "prev": "Candy_03",
    "next": "Candy_05",
-   "outpost": false,
-   "alpha": false,
-   "theme": {
-    "stairs": "T_Ramp_Stairs_H5_A"
-   }
+   "mechanics": [
+    "Chest"
+   ],
+   "outpost": false
   },
   "Candy_05": {
    "order": 25,
+   "name": "Cupcake Hill",
    "cell": [
     0,
     2
@@ -135,14 +104,16 @@
    "palette": "Candy_B",
    "prev": "Candy_04",
    "next": "Candy_06",
+   "mechanics": [
+    "Chest",
+    "Outpost"
+   ],
    "outpost": true,
-   "alpha": false,
-   "theme": {
-    "stairs": "T_Ramp_Stairs_H5_A"
-   }
+   "eggId": "GumdropPod"
   },
   "Candy_06": {
    "order": 26,
+   "name": "Licorice Thicket",
    "cell": [
     0,
     1
@@ -151,14 +122,15 @@
    "palette": "Candy_Bb",
    "prev": "Candy_05",
    "next": "Candy_07",
-   "outpost": false,
-   "alpha": false,
-   "theme": {
-    "stairs": "T_Ramp_Stairs_H5_A"
-   }
+   "mechanics": [
+    "Chest",
+    "Spotlight"
+   ],
+   "outpost": false
   },
   "Candy_07": {
    "order": 27,
+   "name": "Marshmallow Meadow",
    "cell": [
     0,
     0
@@ -167,14 +139,16 @@
    "palette": "Candy_B",
    "prev": "Candy_06",
    "next": "Candy_08",
-   "outpost": false,
-   "alpha": false,
-   "theme": {
-    "stairs": "T_Ramp_Stairs_H5_A"
-   }
+   "mechanics": [
+    "Chest",
+    "Spotlight",
+    "FlockNest"
+   ],
+   "outpost": false
   },
   "Candy_08": {
    "order": 28,
+   "name": "Candy Cane Forest",
    "cell": [
     1,
     0
@@ -183,14 +157,14 @@
    "palette": "Candy_Bb",
    "prev": "Candy_07",
    "next": "Candy_09",
-   "outpost": false,
-   "alpha": false,
-   "theme": {
-    "stairs": "T_Ramp_Stairs_H5_A"
-   }
+   "mechanics": [
+    "Chest"
+   ],
+   "outpost": false
   },
   "Candy_09": {
    "order": 29,
+   "name": "Taffy Works",
    "cell": [
     2,
     0
@@ -199,14 +173,15 @@
    "palette": "Candy_C",
    "prev": "Candy_08",
    "next": "Candy_10",
-   "outpost": false,
-   "alpha": false,
-   "theme": {
-    "stairs": "T_Ramp_Stairs_H5_A"
-   }
+   "mechanics": [
+    "Chest",
+    "BouncePads"
+   ],
+   "outpost": false
   },
   "Candy_10": {
    "order": 30,
+   "name": "Jelly Bay",
    "cell": [
     3,
     0
@@ -215,14 +190,17 @@
    "palette": "Candy_Cb",
    "prev": "Candy_09",
    "next": "Candy_11",
+   "mechanics": [
+    "Chest",
+    "Outpost",
+    "Alpha"
+   ],
    "outpost": true,
-   "alpha": true,
-   "theme": {
-    "stairs": "T_Ramp_Stairs_H5_A"
-   }
+   "eggId": "JellyPod"
   },
   "Candy_11": {
    "order": 31,
+   "name": "Cocoa Canyon",
    "cell": [
     4,
     0
@@ -231,14 +209,15 @@
    "palette": "Candy_C",
    "prev": "Candy_10",
    "next": "Candy_12",
-   "outpost": false,
-   "alpha": false,
-   "theme": {
-    "stairs": "T_Ramp_Stairs_H5_A"
-   }
+   "mechanics": [
+    "Chest",
+    "Spotlight"
+   ],
+   "outpost": false
   },
   "Candy_12": {
    "order": 32,
+   "name": "Rock Candy Caves",
    "cell": [
     4,
     1
@@ -247,14 +226,16 @@
    "palette": "Candy_Cb",
    "prev": "Candy_11",
    "next": "Candy_13",
-   "outpost": false,
-   "alpha": false,
-   "theme": {
-    "stairs": "T_Ramp_Stairs_H5_A"
-   }
+   "mechanics": [
+    "Chest",
+    "Spotlight",
+    "FlockNest"
+   ],
+   "outpost": false
   },
   "Candy_13": {
    "order": 33,
+   "name": "Toffee Falls",
    "cell": [
     4,
     2
@@ -263,14 +244,15 @@
    "palette": "Candy_D",
    "prev": "Candy_12",
    "next": "Candy_14",
-   "outpost": false,
-   "alpha": false,
-   "theme": {
-    "stairs": "T_Ramp_Stairs_H5_A"
-   }
+   "mechanics": [
+    "Chest",
+    "Weather"
+   ],
+   "outpost": false
   },
   "Candy_14": {
    "order": 34,
+   "name": "Sorbet Slopes",
    "cell": [
     4,
     3
@@ -279,14 +261,14 @@
    "palette": "Candy_Db",
    "prev": "Candy_13",
    "next": "Candy_15",
-   "outpost": false,
-   "alpha": false,
-   "theme": {
-    "stairs": "T_Ramp_Stairs_H5_A"
-   }
+   "mechanics": [
+    "Chest"
+   ],
+   "outpost": false
   },
   "Candy_15": {
    "order": 35,
+   "name": "Fizz Springs",
    "cell": [
     4,
     4
@@ -295,14 +277,16 @@
    "palette": "Candy_D",
    "prev": "Candy_14",
    "next": "Candy_16",
+   "mechanics": [
+    "Chest",
+    "Outpost"
+   ],
    "outpost": true,
-   "alpha": false,
-   "theme": {
-    "stairs": "T_Ramp_Stairs_H5_A"
-   }
+   "eggId": "FizzPod"
   },
   "Candy_16": {
    "order": 36,
+   "name": "Bonbon Bazaar",
    "cell": [
     3,
     4
@@ -311,14 +295,14 @@
    "palette": "Candy_Db",
    "prev": "Candy_15",
    "next": "Candy_17",
-   "outpost": false,
-   "alpha": false,
-   "theme": {
-    "stairs": "T_Ramp_Stairs_H15_A"
-   }
+   "mechanics": [
+    "Chest"
+   ],
+   "outpost": false
   },
   "Candy_17": {
    "order": 37,
+   "name": "Caramel Dunes",
    "cell": [
     3,
     3
@@ -327,14 +311,14 @@
    "palette": "Candy_E",
    "prev": "Candy_16",
    "next": "Candy_18",
-   "outpost": false,
-   "alpha": false,
-   "theme": {
-    "stairs": "T_Ramp_Stairs_H10_A"
-   }
+   "mechanics": [
+    "Chest"
+   ],
+   "outpost": false
   },
   "Candy_18": {
    "order": 38,
+   "name": "Frosting Cliffs",
    "cell": [
     3,
     2
@@ -343,14 +327,14 @@
    "palette": "Candy_Eb",
    "prev": "Candy_17",
    "next": "Candy_19",
-   "outpost": false,
-   "alpha": false,
-   "theme": {
-    "stairs": "T_Ramp_Stairs_H10_A"
-   }
+   "mechanics": [
+    "Chest"
+   ],
+   "outpost": false
   },
   "Candy_19": {
    "order": 39,
+   "name": "Lollipop Spires",
    "cell": [
     3,
     1
@@ -359,14 +343,14 @@
    "palette": "Candy_E",
    "prev": "Candy_18",
    "next": "Candy_20",
-   "outpost": false,
-   "alpha": false,
-   "theme": {
-    "stairs": "T_Ramp_Stairs_H15_A"
-   }
+   "mechanics": [
+    "Chest"
+   ],
+   "outpost": false
   },
   "Candy_20": {
    "order": 40,
+   "name": "Sugarloaf Crown",
    "cell": [
     2,
     1
@@ -375,8 +359,15 @@
    "palette": "Candy_Eb",
    "prev": "Candy_19",
    "next": null,
+   "mechanics": [
+    "Chest",
+    "Alpha",
+    "Outpost",
+    "Summit",
+    "FlockNest"
+   ],
    "outpost": true,
-   "alpha": true
+   "eggId": "SugarloafPod"
   }
  }
 }
