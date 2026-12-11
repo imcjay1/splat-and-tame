@@ -7,9 +7,9 @@
   "category": "foliage",
   "example": false,
   "tier": "S",
-  "texture": "shared",
-  "textureReason": "default",
-  "sharedTris": 3666,
+  "texture": "unique",
+  "textureReason": "over budget with the area atlas",
+  "sharedTris": 5156,
   "tags": [
     "tree",
     "solid"
@@ -34,23 +34,25 @@
     17.0
   ],
   "meshSizeStuds": [
-    17.0,
-    20.0,
-    17.0
+    16.0,
+    26.0,
+    16.0
   ],
   "pivotOffset": [
     -0.0,
-    -10.0,
+    -13.0,
     -0.0
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 3666,
+  "tris": 3554,
   "budget": 4000,
   "overBudget": false,
-  "voxelCount": 11917,
+  "voxelCount": 11492,
   "roles": [
     "bark",
+    "bark.dark",
+    "bark.light",
     "bark.shade",
     "leaf",
     "leaf.dark",
@@ -58,8 +60,8 @@
     "leaf.shade"
   ],
   "atlas": {
-    "width": 1024,
-    "height": 1024,
+    "width": 512,
+    "height": 512,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -67,17 +69,17 @@
       "name": "N_Tree_Pine_L_C",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 3666,
+      "tris": 3554,
       "transparency": 0.0,
       "role": null,
       "size": [
-        17.0,
-        20.0,
-        17.0
+        16.0,
+        26.0,
+        16.0
       ],
       "centre": [
         0.0,
-        10.0,
+        13.0,
         0.0
       ],
       "colour": null
@@ -87,116 +89,44 @@
     {
       "c": [
         1.5,
-        8.0,
-        1.5
+        4.0,
+        -0.5
       ],
       "s": [
+        12.0,
+        8.0,
+        8.0
+      ]
+    },
+    {
+      "c": [
+        -0.5,
         4.0,
-        16.0,
+        5.5
+      ],
+      "s": [
+        8.0,
+        8.0,
         4.0
       ]
     },
     {
       "c": [
         -0.5,
-        6.0,
-        -2.5
-      ],
-      "s": [
-        16.0,
-        4.0,
-        4.0
-      ]
-    },
-    {
-      "c": [
-        -4.5,
-        6.0,
-        3.5
+        12.0,
+        -0.5
       ],
       "s": [
         8.0,
-        4.0,
+        8.0,
         8.0
       ]
     },
     {
       "c": [
         1.5,
-        6.0,
-        -6.5
-      ],
-      "s": [
-        12.0,
-        4.0,
-        4.0
-      ]
-    },
-    {
-      "c": [
-        3.5,
-        6.0,
-        5.5
-      ],
-      "s": [
-        8.0,
-        4.0,
-        4.0
-      ]
-    },
-    {
-      "c": [
-        5.5,
-        8.0,
+        18.0,
         1.5
-      ],
-      "s": [
-        4.0,
-        8.0,
-        4.0
-      ]
-    },
-    {
-      "c": [
-        1.5,
-        10.0,
-        -2.5
-      ],
-      "s": [
-        12.0,
-        4.0,
-        4.0
-      ]
-    },
-    {
-      "c": [
-        -2.5,
-        10.0,
-        3.5
-      ],
-      "s": [
-        4.0,
-        4.0,
-        8.0
-      ]
-    },
-    {
-      "c": [
-        1.5,
-        10.0,
-        5.5
-      ],
-      "s": [
-        4.0,
-        4.0,
-        4.0
-      ]
-    },
-    {
-      "c": [
-        1.5,
-        14.0,
-        -2.5
       ],
       "s": [
         4.0,
@@ -207,19 +137,29 @@
   ],
   "collisionMode": "kit",
   "collisionLimit": 12,
-  "geometryHash": "a9eff5da2f69963a",
-  "glbHash": "16c0786025015769",
-  "textureHash": {},
+  "geometryHash": "7fb9cfdbd1c0e7ad",
+  "glbHash": "9b0759f47b4bf189",
+  "textureHash": {
+    "meadow": "c2b3ba91ea0fe3d3",
+    "meadow_d": "105b4c57ee11f41a",
+    "candy": "5ce3107cea0d2893"
+  },
   "spec": {},
   "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/N_Tree_Pine_L_C.glb"
+    "glb": "assets/kit/meshes/N_Tree_Pine_L_C.glb",
+    "texture:meadow": "assets/kit/textures/N_Tree_Pine_L_C__meadow.png",
+    "texture:meadow_d": "assets/kit/textures/N_Tree_Pine_L_C__meadow_d.png",
+    "texture:candy": "assets/kit/textures/N_Tree_Pine_L_C__candy.png",
+    "preview:meadow": "assets/kit/previews/N_Tree_Pine_L_C__meadow.png",
+    "preview:meadow_d": "assets/kit/previews/N_Tree_Pine_L_C__meadow_d.png",
+    "preview:candy": "assets/kit/previews/N_Tree_Pine_L_C__candy.png"
   },
   "timings": {
-    "build": 0.083,
-    "mesh": 0.015,
-    "bake": 0.0,
-    "render": 0.0
+    "build": 0.203,
+    "mesh": 0.13,
+    "bake": 2.045,
+    "render": 7.057
   },
   "roblox": {
     "model": null,

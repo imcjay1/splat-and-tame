@@ -1,0 +1,335 @@
+{
+  "name": "N_Root_Tunnel_C",
+  "kitId": "N_Root_Tunnel_C",
+  "def": "tools/voxel/defs/nature/N_Root_Tunnel.py",
+  "variant": "C",
+  "group": "nature",
+  "category": "foliage",
+  "example": false,
+  "tier": "T",
+  "texture": "unique",
+  "textureReason": "area atlas costs over 1.5x the triangles",
+  "sharedTris": 4082,
+  "tags": [
+    "decor",
+    "solid"
+  ],
+  "solid": true,
+  "island": "any",
+  "palettes": [
+    "meadow_a",
+    "meadow_e",
+    "meadow",
+    "meadow_d",
+    "candy"
+  ],
+  "voxelSize": 1.0,
+  "voxels": [
+    24,
+    16,
+    32
+  ],
+  "span": 32,
+  "footprintStuds": [
+    24.0,
+    16.0,
+    32.0
+  ],
+  "meshSizeStuds": [
+    24.0,
+    16.0,
+    32.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -8.0,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 2192,
+  "budget": 7000,
+  "overBudget": false,
+  "voxelCount": 6718,
+  "roles": [
+    "bark",
+    "bark.light",
+    "bark.shade"
+  ],
+  "atlas": {
+    "width": 512,
+    "height": 512,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "N_Root_Tunnel_C",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 2192,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        24.0,
+        16.0,
+        32.0
+      ],
+      "centre": [
+        0.0,
+        8.0,
+        0.0
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [
+    {
+      "c": [
+        -8.0,
+        4.0,
+        0.0
+      ],
+      "s": [
+        8.0,
+        8.0,
+        32.0
+      ]
+    },
+    {
+      "c": [
+        8.0,
+        4.0,
+        0.0
+      ],
+      "s": [
+        8.0,
+        8.0,
+        32.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        10.0,
+        -14.0
+      ],
+      "s": [
+        24.0,
+        4.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        10.0,
+        -6.0
+      ],
+      "s": [
+        24.0,
+        4.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        10.0,
+        2.0
+      ],
+      "s": [
+        24.0,
+        4.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        10.0,
+        10.0
+      ],
+      "s": [
+        24.0,
+        4.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        10.0,
+        -10.0
+      ],
+      "s": [
+        16.0,
+        4.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        10.0,
+        -2.0
+      ],
+      "s": [
+        16.0,
+        4.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        10.0,
+        6.0
+      ],
+      "s": [
+        16.0,
+        4.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        10.0,
+        14.0
+      ],
+      "s": [
+        16.0,
+        4.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        14.0,
+        -14.0
+      ],
+      "s": [
+        16.0,
+        4.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        14.0,
+        -6.0
+      ],
+      "s": [
+        16.0,
+        4.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        14.0,
+        2.0
+      ],
+      "s": [
+        16.0,
+        4.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        14.0,
+        10.0
+      ],
+      "s": [
+        16.0,
+        4.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        14.0,
+        -10.0
+      ],
+      "s": [
+        8.0,
+        4.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        14.0,
+        -2.0
+      ],
+      "s": [
+        8.0,
+        4.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        14.0,
+        6.0
+      ],
+      "s": [
+        8.0,
+        4.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        14.0,
+        14.0
+      ],
+      "s": [
+        8.0,
+        4.0,
+        4.0
+      ]
+    }
+  ],
+  "collisionMode": "kit",
+  "collisionLimit": 24,
+  "geometryHash": "ca89dbda1ef8f9a7",
+  "glbHash": "0223655ada9ade57",
+  "textureHash": {
+    "meadow_a": "ed545a59f6de6dd1",
+    "meadow_e": "04acaafcd49af921",
+    "meadow": "77c0ca9910f22727",
+    "meadow_d": "6a7e57febb72a536",
+    "candy": "4e9304205388d679"
+  },
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/N_Root_Tunnel_C.glb",
+    "texture:meadow_a": "assets/kit/textures/N_Root_Tunnel_C__meadow_a.png",
+    "texture:meadow_e": "assets/kit/textures/N_Root_Tunnel_C__meadow_e.png",
+    "texture:meadow": "assets/kit/textures/N_Root_Tunnel_C__meadow.png",
+    "texture:meadow_d": "assets/kit/textures/N_Root_Tunnel_C__meadow_d.png",
+    "texture:candy": "assets/kit/textures/N_Root_Tunnel_C__candy.png",
+    "preview:meadow_a": "assets/kit/previews/N_Root_Tunnel_C__meadow_a.png",
+    "preview:meadow_e": "assets/kit/previews/N_Root_Tunnel_C__meadow_e.png",
+    "preview:meadow": "assets/kit/previews/N_Root_Tunnel_C__meadow.png",
+    "preview:meadow_d": "assets/kit/previews/N_Root_Tunnel_C__meadow_d.png",
+    "preview:candy": "assets/kit/previews/N_Root_Tunnel_C__candy.png"
+  },
+  "timings": {
+    "build": 0.045,
+    "mesh": 0.058,
+    "bake": 1.34,
+    "render": 10.256
+  }
+}

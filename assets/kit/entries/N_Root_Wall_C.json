@@ -1,0 +1,275 @@
+{
+  "name": "N_Root_Wall_C",
+  "kitId": "N_Root_Wall_C",
+  "def": "tools/voxel/defs/nature/N_Root_Wall.py",
+  "variant": "C",
+  "group": "nature",
+  "category": "foliage",
+  "example": false,
+  "tier": "T",
+  "texture": "unique",
+  "textureReason": "area atlas costs over 1.5x the triangles",
+  "sharedTris": 2730,
+  "tags": [
+    "decor",
+    "solid"
+  ],
+  "solid": true,
+  "island": "any",
+  "palettes": [
+    "meadow_a",
+    "meadow_e",
+    "meadow",
+    "meadow_d",
+    "candy"
+  ],
+  "voxelSize": 1.0,
+  "voxels": [
+    32,
+    22,
+    10
+  ],
+  "span": 32,
+  "footprintStuds": [
+    32.0,
+    22.0,
+    10.0
+  ],
+  "meshSizeStuds": [
+    32.0,
+    22.0,
+    10.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -11.0,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 1802,
+  "budget": 5000,
+  "overBudget": false,
+  "voxelCount": 3729,
+  "roles": [
+    "bark",
+    "bark.light",
+    "bark.shade"
+  ],
+  "atlas": {
+    "width": 512,
+    "height": 256,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "N_Root_Wall_C",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 1802,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        32.0,
+        22.0,
+        10.0
+      ],
+      "centre": [
+        0.0,
+        11.0,
+        0.0
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [
+    {
+      "c": [
+        -14.0,
+        4.0,
+        -1.0
+      ],
+      "s": [
+        4.0,
+        8.0,
+        8.0
+      ]
+    },
+    {
+      "c": [
+        2.0,
+        6.0,
+        1.0
+      ],
+      "s": [
+        28.0,
+        12.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        -8.0,
+        6.0,
+        4.0
+      ],
+      "s": [
+        8.0,
+        12.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        4.0,
+        8.0,
+        -3.0
+      ],
+      "s": [
+        24.0,
+        16.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        14.0,
+        6.0,
+        4.0
+      ],
+      "s": [
+        4.0,
+        4.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        -14.0,
+        10.0,
+        2.0
+      ],
+      "s": [
+        4.0,
+        4.0,
+        6.0
+      ]
+    },
+    {
+      "c": [
+        6.0,
+        10.0,
+        4.0
+      ],
+      "s": [
+        4.0,
+        4.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        -2.0,
+        14.0,
+        1.0
+      ],
+      "s": [
+        28.0,
+        4.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        -10.0,
+        14.0,
+        4.0
+      ],
+      "s": [
+        4.0,
+        4.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        -2.0,
+        18.0,
+        1.0
+      ],
+      "s": [
+        4.0,
+        4.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        2.0,
+        18.0,
+        -3.0
+      ],
+      "s": [
+        4.0,
+        4.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        10.0,
+        18.0,
+        -1.0
+      ],
+      "s": [
+        4.0,
+        4.0,
+        8.0
+      ]
+    },
+    {
+      "c": [
+        10.0,
+        21.0,
+        -3.0
+      ],
+      "s": [
+        4.0,
+        2.0,
+        4.0
+      ]
+    }
+  ],
+  "collisionMode": "kit",
+  "collisionLimit": 24,
+  "geometryHash": "21170cdf07945437",
+  "glbHash": "3d63c714190628a0",
+  "textureHash": {
+    "meadow_a": "22896e4737579362",
+    "meadow_e": "16f19c5870d7b107",
+    "meadow": "ba54aa0c14a8d054",
+    "meadow_d": "2680792788ace6c4",
+    "candy": "7bc0de3dff7c81c1"
+  },
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/N_Root_Wall_C.glb",
+    "texture:meadow_a": "assets/kit/textures/N_Root_Wall_C__meadow_a.png",
+    "texture:meadow_e": "assets/kit/textures/N_Root_Wall_C__meadow_e.png",
+    "texture:meadow": "assets/kit/textures/N_Root_Wall_C__meadow.png",
+    "texture:meadow_d": "assets/kit/textures/N_Root_Wall_C__meadow_d.png",
+    "texture:candy": "assets/kit/textures/N_Root_Wall_C__candy.png",
+    "preview:meadow_a": "assets/kit/previews/N_Root_Wall_C__meadow_a.png",
+    "preview:meadow_e": "assets/kit/previews/N_Root_Wall_C__meadow_e.png",
+    "preview:meadow": "assets/kit/previews/N_Root_Wall_C__meadow.png",
+    "preview:meadow_d": "assets/kit/previews/N_Root_Wall_C__meadow_d.png",
+    "preview:candy": "assets/kit/previews/N_Root_Wall_C__candy.png"
+  },
+  "timings": {
+    "build": 0.07,
+    "mesh": 0.042,
+    "bake": 1.659,
+    "render": 8.153
+  }
+}

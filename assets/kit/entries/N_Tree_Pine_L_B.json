@@ -7,9 +7,9 @@
   "category": "foliage",
   "example": false,
   "tier": "S",
-  "texture": "shared",
-  "textureReason": "default",
-  "sharedTris": 3522,
+  "texture": "unique",
+  "textureReason": "over budget with the area atlas",
+  "sharedTris": 4734,
   "tags": [
     "tree",
     "solid"
@@ -19,7 +19,8 @@
   "palettes": [
     "meadow",
     "meadow_d",
-    "candy"
+    "candy",
+    "meadow_bb"
   ],
   "voxelSize": 0.5,
   "voxels": [
@@ -34,21 +35,21 @@
     17.0
   ],
   "meshSizeStuds": [
-    13.0,
-    26.5,
-    13.0
+    14.5,
+    28.0,
+    11.0
   ],
   "pivotOffset": [
-    -0.0,
-    -13.25,
+    -1.25,
+    -14.0,
     -0.0
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 3522,
+  "tris": 3264,
   "budget": 4000,
   "overBudget": false,
-  "voxelCount": 10673,
+  "voxelCount": 7688,
   "roles": [
     "bark",
     "bark.shade",
@@ -58,8 +59,8 @@
     "leaf.shade"
   ],
   "atlas": {
-    "width": 1024,
-    "height": 1024,
+    "width": 512,
+    "height": 512,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -67,17 +68,17 @@
       "name": "N_Tree_Pine_L_B",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 3522,
+      "tris": 3264,
       "transparency": 0.0,
       "role": null,
       "size": [
-        13.0,
-        26.5,
-        13.0
+        14.5,
+        28.0,
+        11.0
       ],
       "centre": [
-        0.0,
-        13.25,
+        1.25,
+        14.0,
         0.0
       ],
       "colour": null
@@ -86,62 +87,14 @@
   "collision": [
     {
       "c": [
-        1.5,
-        10.0,
-        1.5
-      ],
-      "s": [
-        4.0,
-        20.0,
-        4.0
-      ]
-    },
-    {
-      "c": [
         -0.5,
         6.0,
-        -2.5
-      ],
-      "s": [
-        16.0,
-        4.0,
-        4.0
-      ]
-    },
-    {
-      "c": [
-        -4.5,
-        6.0,
-        1.5
+        -0.5
       ],
       "s": [
         8.0,
-        4.0,
-        4.0
-      ]
-    },
-    {
-      "c": [
-        -0.5,
-        6.0,
-        -6.5
-      ],
-      "s": [
-        8.0,
-        4.0,
-        4.0
-      ]
-    },
-    {
-      "c": [
-        -0.5,
-        6.0,
-        5.5
-      ],
-      "s": [
-        8.0,
-        4.0,
-        4.0
+        12.0,
+        8.0
       ]
     },
     {
@@ -152,51 +105,39 @@
       ],
       "s": [
         4.0,
-        8.0,
+        16.0,
         4.0
       ]
     },
     {
       "c": [
-        -0.5,
-        12.0,
+        5.5,
+        8.0,
         -2.5
       ],
       "s": [
-        8.0,
-        8.0,
-        4.0
-      ]
-    },
-    {
-      "c": [
-        -2.5,
-        14.0,
-        1.5
-      ],
-      "s": [
         4.0,
-        12.0,
+        8.0,
         4.0
       ]
     },
     {
       "c": [
         1.5,
-        10.0,
-        5.5
+        14.0,
+        -0.5
       ],
       "s": [
         4.0,
         4.0,
-        4.0
+        8.0
       ]
     },
     {
       "c": [
         1.5,
         18.0,
-        -2.5
+        1.5
       ],
       "s": [
         4.0,
@@ -207,19 +148,31 @@
   ],
   "collisionMode": "kit",
   "collisionLimit": 12,
-  "geometryHash": "ab3a65e62be97254",
-  "glbHash": "9f217ecfea45906e",
-  "textureHash": {},
+  "geometryHash": "bd8c40b5902f993f",
+  "glbHash": "2d9b52a78b50cd67",
+  "textureHash": {
+    "meadow": "b60436d9a21555d3",
+    "meadow_d": "73731938cfe98aef",
+    "candy": "551aed29fe65edd4",
+    "meadow_bb": "1d41d5471e3f510f"
+  },
   "spec": {},
   "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/N_Tree_Pine_L_B.glb"
+    "glb": "assets/kit/meshes/N_Tree_Pine_L_B.glb",
+    "texture:meadow": "assets/kit/textures/N_Tree_Pine_L_B__meadow.png",
+    "texture:meadow_d": "assets/kit/textures/N_Tree_Pine_L_B__meadow_d.png",
+    "texture:candy": "assets/kit/textures/N_Tree_Pine_L_B__candy.png",
+    "texture:meadow_bb": "assets/kit/textures/N_Tree_Pine_L_B__meadow_bb.png",
+    "preview:meadow": "assets/kit/previews/N_Tree_Pine_L_B__meadow.png",
+    "preview:meadow_d": "assets/kit/previews/N_Tree_Pine_L_B__meadow_d.png",
+    "preview:candy": "assets/kit/previews/N_Tree_Pine_L_B__candy.png"
   },
   "timings": {
-    "build": 0.102,
-    "mesh": 0.022,
-    "bake": 0.0,
-    "render": 0.0
+    "build": 0.369,
+    "mesh": 0.15,
+    "bake": 2.892,
+    "render": 6.439
   },
   "roblox": {
     "model": null,

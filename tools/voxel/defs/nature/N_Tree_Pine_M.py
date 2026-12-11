@@ -2,6 +2,7 @@
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from _extras import *  # noqa
+from _v3 import pine2  # noqa
 
 META = {
     "name": "N_Tree_Pine_M", "category": "foliage", "tags": ["tree", "solid"], "island": "any",
@@ -11,4 +12,4 @@ META = {
 
 
 def build(g, ctx):
-    pine(g, "M", ctx.params["variant"])
+    pine2(g, "M", ctx.params["variant"])
