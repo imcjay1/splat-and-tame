@@ -452,9 +452,9 @@ function Panels.init(_root: Instance, hooks: { playTame: (any) -> (), coinBurst:
 			local inset = GuiService:GetGuiInset()
 			local pos = input.Position
 			local mouse = UserInputService:GetMouseLocation()
-			id = PanelModels.hitButton({
-				{ x = mouse.X, y = mouse.Y }, { x = pos.X, y = pos.Y }, { x = pos.X + inset.X, y = pos.Y + inset.Y },
-			}, hudHit())
+			id = PanelModels.hitButton(PanelModels.tapPoints(
+				{ x = pos.X, y = pos.Y }, { x = mouse.X, y = mouse.Y }, { x = inset.X, y = inset.Y }
+			), hudHit())
 		end
 		if id and modules[id] and id ~= openName then
 			Panels.open(id)

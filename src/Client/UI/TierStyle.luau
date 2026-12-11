@@ -7,6 +7,7 @@ local TierStyle = {}
 
 local INK = 0x1B1B2F
 local PLATE_BOTTOM = 0x161233
+local BANNER_RATIO = 5.2
 
 local function split(hex: number): (number, number, number)
 	return bit32.rshift(hex, 16) % 256, bit32.rshift(hex, 8) % 256, hex % 256
@@ -45,7 +46,7 @@ function TierStyle.textStops(r: Row): { { number } }
 	if r.animated == "mythic" then
 		return { { 0, 0xFF9AD5 }, { 0.5, 0xFF7CC0 }, { 1, 0xD79BFF } }
 	elseif r.animated == "aurora" then
-		return { { 0, 0xB89BFF }, { 0.33, 0x92EFE6 }, { 0.66, 0xFF9AD0 }, { 1, 0xB89BFF } }
+		return { { 0, 0xD2C2FF }, { 0.33, 0xA8F5EE }, { 0.66, 0xFFB4DA }, { 1, 0xD2C2FF } }
 	end
 	return { { 0, r.text }, { 1, TierStyle.lerp(r.text, r.top, 0.5) } }
 end
@@ -94,7 +95,9 @@ function TierStyle.bannerFace(r: Row): (number, number)
 	else
 		top, bottom = TierStyle.lerp(r.bottom, r.top, 0.35), r.bottom
 	end
-	return TierStyle.ensureContrast(top, 0xFFFFFF, 4.5), TierStyle.ensureContrast(bottom, 0xFFFFFF, 4.5)
+	-- 5.2 rather than 4.5: the retest measured Legendary at 4.3 from pixels (anti-aliased glyph edges and the tier rim
+	-- cost a few tenths), so the design target carries that margin.
+	return TierStyle.ensureContrast(top, 0xFFFFFF, BANNER_RATIO), TierStyle.ensureContrast(bottom, 0xFFFFFF, BANNER_RATIO)
 end
 
 -- Ink outline on banner text: none on the dark tier faces (an outline centred on small glyphs eats the white fill and
@@ -104,6 +107,13 @@ function TierStyle.bannerStroke(style: string): number
 		return 0
 	end
 	return 1
+end
+
+-- Colour of the plate's lightest point once a full-screen wash (the Secret aurora flash, a tier flash) of `alpha`
+-- lies over it. The big title is drawn above the flash so this should never happen; the number is what the tests
+-- hold the design to if a wash ever does reach it.
+function TierStyle.washedPlate(r: Row, wash: number, alpha: number): number
+	return TierStyle.lerp(TierStyle.plate(r).top, wash, alpha)
 end
 
 -- Worst case contrast of the glyph fill against the plate's lightest colour.

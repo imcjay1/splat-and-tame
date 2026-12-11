@@ -37,6 +37,7 @@ local weights: { [string]: number } = { Home = 1 }
 local activeIsland = "Home"
 local boxes: { AmbientModel.Box } = {}
 local boxesAt = -100
+local headingX, headingZ = 0, 0
 local started = false
 local tickAcc = 0
 local islandAcc = 0
@@ -92,7 +93,7 @@ local function build()
 	box.CanQuery = false
 	box.CastShadow = false
 	box.Transparency = 1
-	box.Size = Vector3.new(60, 30, 60)
+	box.Size = Vector3.new(60, 30, AmbientModel.BOX_HALF_DEPTH * 2)
 	box.Parent = Workspace
 
 	newEmitter("pollen", function(e)
@@ -143,9 +144,10 @@ local function build()
 	end)
 	newEmitter("snow", function(e)
 		tex(e, AmbientAssets.amb_snowflake)
-		e.Color = ColorSequence.new(hex(0xF4F8FF))
-		e.LightEmission = 0.3
-		e.Size = seq(0.2, 0.45)
+		-- a cool blue with no emission: near-white flakes vanished against Crystal's pale floor (QA retest 2 polish)
+		e.Color = ColorSequence.new(hex(0x8FBFF5))
+		e.LightEmission = 0
+		e.Size = seq(0.25, 0.5)
 		e.Lifetime = NumberRange.new(6, 9)
 		e.Speed = NumberRange.new(1.5)
 		e.Acceleration = Vector3.new(0.3, -1.2, 0)
@@ -164,9 +166,9 @@ local function build()
 	newEmitter("rain", function(e)
 		tex(e, AmbientAssets.amb_rain_streak)
 		e.Color = ColorSequence.new(hex(0x9CB6D0))
-		e.Transparency = NumberSequence.new(0.45)
-		e.Size = NumberSequence.new(0.08)
-		e.Squash = NumberSequence.new(-3)
+		e.Transparency = NumberSequence.new(AmbientModel.RAIN.transparency)
+		e.Size = NumberSequence.new(AmbientModel.RAIN.size)
+		e.Squash = NumberSequence.new(AmbientModel.RAIN.squash) -- positive: tall streak (negative would squash it flat)
 		e.Orientation = Enum.ParticleOrientation.VelocityParallel
 		e.Lifetime = NumberRange.new(0.55)
 		e.Speed = NumberRange.new(60, 70)
@@ -432,11 +434,15 @@ local function step(dt: number)
 	local now = os.clock()
 	tickAcc += dt
 	islandAcc += dt
-	-- the box follows the camera every 0.1 s, 12 studs up
+	-- the box follows the camera every 0.1 s, 12 studs up and ahead of it so nothing spawns on the lens
 	if tickAcc >= 0.1 then
 		local step10 = tickAcc
 		tickAcc = 0
-		box.CFrame = CFrame.new(camPos + Vector3.new(0, 12, 0))
+		local look = cam.CFrame.LookVector
+		local bx, by, bz, hx, hz = AmbientModel.spawnCentre(camPos.X, camPos.Y, camPos.Z, look.X, look.Z, headingX, headingZ, 12)
+		headingX, headingZ = hx, hz
+		local centre = Vector3.new(bx, by, bz)
+		box.CFrame = CFrame.lookAt(centre, centre + Vector3.new(hx, 0, hz))
 		AmbientModel.stepWeights(weights, activeIsland, step10, FADE)
 		applyRates()
 		stepRain()

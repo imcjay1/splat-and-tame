@@ -47,12 +47,13 @@ local function buildTile(canvas: Instance, api: any, d: any, t: any): TileRef
 	local ink = today
 	local textColour = if today then C.ink elseif status == "locked" then C.faint else C.white
 	local fade = if status == "claimed" then 0.65 else 0
-	local pad = if big then 6 else 4
+	local pad = if big then 6 elseif t.w < 70 then 2 else 4 -- narrow tiles give the reward text every pixel they can
 	local lab = Kit.fit(face, Copy.render(Copy.panels.dailyDay, { day = d.day }), Kit.type("label"), textColour, Enum.TextXAlignment.Center, UDim2.new(1, -2 * pad, 0, 18), UDim2.fromOffset(pad, 6))
 	lab.ZIndex = 6
 	lab.TextTransparency = fade
 	local isz = math.min(if big then 56 else 44, t.w - 16, t.h - 58)
-	local icon = Ui.icon(iconKey(d), isz, if status == "claimed" then 0xFFFFFF elseif d.kind == "LuckBoost" then C.good elseif d.kind == "Egg" then Kit.grad("buttonAlt").top elseif today then C.ink else C.coin, face)
+	local eggTint = if d.kind == "Egg" then PanelModels.eggTint(if d.eggId then api.config.EggById[d.eggId] else nil, api.config.IslandById, Kit.grad("buttonAlt").top) else 0
+	local icon = Ui.icon(iconKey(d), isz, if status == "claimed" then 0xFFFFFF elseif d.kind == "LuckBoost" then C.good elseif d.kind == "Egg" then eggTint elseif today then C.ink else C.coin, face)
 	icon.AnchorPoint = Vector2.new(0.5, 0)
 	icon.Position = UDim2.new(0.5, 0, 0, 26)
 	icon.ZIndex = 6
@@ -67,7 +68,7 @@ local function buildTile(canvas: Instance, api: any, d: any, t: any): TileRef
 	end
 	-- reward text: sized here (PanelModels.dailyAmountFit), never cut with dots; two lines when one cannot fit
 	local boxW = t.w - 2 * pad
-	local fit = PanelModels.dailyAmountFit(amountText(d, api), boxW, Kit.type("heading"), math.max(11, Theme.readableFloor(Ui.scale())))
+	local fit = PanelModels.dailyAmountFit(amountText(d, api), boxW, Kit.type("heading"), math.max(PanelModels.DAILY_MIN_SIZE, Theme.readableFloor(Ui.scale())))
 	local lineH = fit.size + 4
 	local amt = Ui.text({
 		text = table.concat(fit.lines, "\n"), size = fit.size, colour = textColour, wrapped = false,

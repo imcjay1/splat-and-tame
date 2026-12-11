@@ -693,9 +693,11 @@ local function buildSurface(props: { [string]: any }, faceClass: string, parent:
 	}, parent)
 	holder:SetAttribute("UiHolder", true)
 
+	local softReal = false
 	if e.soft then
 		local entry = Assets.get("shadow_soft_9s")
 		if entry and Assets.isReal(entry.id) then
+			softReal = true
 			local s = Theme.SOFT_SHADOW
 			local sl: any = entry.slice or { 48, 48, 80, 80 }
 			Ui.make("ImageLabel", {
@@ -707,9 +709,12 @@ local function buildSurface(props: { [string]: any }, faceClass: string, parent:
 			}, holder)
 		end
 	end
+	-- With the soft shadow image in place the solid offset block is not drawn: its hard lower edge showed through the
+	-- soft fade (QA 11 Dec retest 2, e3 window). The frame still exists, fully transparent, because Banners, Kit.holder
+	-- and setVariant look it up by name. Without the image it stays as the visible fallback.
 	if e.shadowY > 0 then
 		local sh = Ui.make("Frame", {
-			Name = "Shadow", BorderSizePixel = 0, BackgroundColor3 = Ui.rgb(fill.shadow),
+			Name = "Shadow", BorderSizePixel = 0, BackgroundColor3 = Ui.rgb(fill.shadow), BackgroundTransparency = if softReal then 1 else 0,
 			Size = UDim2.fromScale(1, 1), Position = UDim2.fromOffset(0, e.shadowY), ZIndex = 1, Active = false,
 		}, holder)
 		Ui.corner(sh, radius)

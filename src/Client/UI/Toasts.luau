@@ -26,7 +26,7 @@ local gui: ScreenGui
 local uiScale: UIScale
 local rootFrame: Frame
 local container: Frame
-type View = { holder: Frame, face: CanvasGroup, count: TextLabel, countPill: Frame, label: TextLabel }
+type View = { holder: Frame, face: CanvasGroup, shadows: { Frame }, count: TextLabel, countPill: Frame, label: TextLabel }
 local views: { [number]: View } = {}
 local pause = ToastQueue.newPause()
 local pausedAt = 0
@@ -45,6 +45,17 @@ local function layoutRows()
 		if v then
 			Motion.tween(v.holder, Motion.dur.base, "decel", { Position = UDim2.fromOffset(0, ToastQueue.slotY(i)) })
 		end
+	end
+end
+
+-- The row's shadow frames sit in the holder beside the CanvasGroup, so fading the face alone leaves them drawn as blank
+-- coloured pills (QA 11 Dec retest 2 issue 2). Every hide and show of a row goes through here so the whole row goes.
+local function setRowShown(v: View, shown: boolean, dur: number)
+	Motion.cancelAll(v.face)
+	Motion.tween(v.face, dur, if shown then "standard" else "exit", { GroupTransparency = if shown then 0 else 1 })
+	for _, sh in v.shadows do
+		Motion.cancelAll(sh)
+		Motion.tween(sh, dur, if shown then "standard" else "exit", { BackgroundTransparency = if shown then 0 else 1 })
 	end
 end
 
@@ -76,10 +87,19 @@ local function build(item: ToastQueue.Item)
 	local pill = Ui.surface({ Name = "CountPill", Size = UDim2.fromOffset(46, 28), Position = UDim2.new(1, -54, 0.5, -14), radius = 999, elevation = 0, fill = "sunk", stroke = 0, ZIndex = 5 }, face)
 	pill.Visible = item.count > 1
 	local count = Ui.text({ text = "x" .. item.count, type = "label", colour = Theme.colours.coin, Size = UDim2.fromScale(1, 1), ZIndex = 6 }, pill)
-	views[item.id] = { holder = holder, face = face, count = count, countPill = pill, label = label }
+	local shadows: { Frame } = {}
+	local sh = holder:FindFirstChild("Shadow")
+	if sh and sh:IsA("Frame") then
+		sh.BackgroundTransparency = 1 -- fades in with the face, like the rest of the row
+		table.insert(shadows, sh)
+	end
+	views[item.id] = { holder = holder, face = face, shadows = shadows, count = count, countPill = pill, label = label }
 	-- slide in from 16 px above with a little overshoot
 	Motion.tween(holder, 0.24, "back", { Position = UDim2.fromOffset(0, ToastQueue.slotY(#queue.items)) })
 	Motion.tween(face, 0.2, "standard", { GroupTransparency = 0 })
+	for _, s in shadows do
+		Motion.tween(s, 0.2, "standard", { BackgroundTransparency = 0 })
+	end
 end
 
 local function remove(item: ToastQueue.Item)
@@ -90,6 +110,10 @@ local function remove(item: ToastQueue.Item)
 	end
 	Motion.cancelAll(v.holder)
 	Motion.tween(v.holder, 0.18, "exit", { Position = v.holder.Position - UDim2.fromOffset(0, 10) })
+	for _, sh in v.shadows do
+		Motion.cancelAll(sh)
+		Motion.tween(sh, 0.18, "exit", { BackgroundTransparency = 1 })
+	end
 	Motion.tween(v.face, 0.18, "exit", { GroupTransparency = 1 }):onDone(function()
 		v.holder:Destroy()
 	end)
@@ -157,15 +181,13 @@ function Toasts.setPaused(on: boolean, owner: string?)
 		pausedAt = os.clock()
 		for _, v in views do
 			Motion.cancelAll(v.holder)
-			Motion.cancelAll(v.face)
-			Motion.tween(v.face, 0.15, "exit", { GroupTransparency = 1 })
+			setRowShown(v, false, 0.15)
 		end
 		return
 	end
 	ToastQueue.shift(queue, os.clock() - pausedAt)
 	for _, v in views do
-		Motion.cancelAll(v.face)
-		Motion.tween(v.face, 0.25, "standard", { GroupTransparency = 0 })
+		setRowShown(v, true, 0.25)
 	end
 	layoutRows()
 	local list = held
@@ -173,6 +195,11 @@ function Toasts.setPaused(on: boolean, owner: string?)
 	for _, h in list do
 		reallyShow(h.key, h.text, h.tone, h.seconds, h.creatureId, h.count)
 	end
+end
+
+-- Rows on screen now, so a tier card can sit below them.
+function Toasts.rowCount(): number
+	return #queue.items
 end
 
 -- Notify remote entry point: unknown keys are dropped, never shown raw.

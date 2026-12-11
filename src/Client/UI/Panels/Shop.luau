@@ -140,8 +140,17 @@ local function productCard(parent: Instance, api: any, row: any, order: number, 
 	local tile = Ui.frame({ Name = "Art", Position = UDim2.fromOffset(10, tileY), Size = UDim2.fromOffset(illo, illo), BackgroundColor3 = Ui.rgb(C.sunk), ZIndex = 3 }, card)
 	Ui.corner(tile, Theme.radius.normal)
 	Ui.stroke(tile, Theme.stroke.thin, C.ink).ApplyStrokeMode = Enum.ApplyStrokeMode.Border
-	local glow = Ui.frame({ AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.fromScale(0.8, 0.8), BackgroundColor3 = Ui.rgb(if row.premium then C.coin else Kit.grad("button").top), BackgroundTransparency = 0.78, ZIndex = 4 }, tile)
-	Ui.pill(glow)
+	-- the uploaded glow_soft image behind the product, tinted by the card's accent; the flat disc (which read as a muddy
+	-- brown circle in QA 11 Dec retest 2) is only the fallback when the image is not wired
+	local glowTint = if row.premium then C.coin else Kit.grad("button").top
+	local glow = Ui.slice("glow_soft", {
+		Name = "Glow", AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.fromScale(1.05, 1.05),
+		ImageColor3 = Ui.rgb(glowTint), ImageTransparency = 0.2, ScaleType = Enum.ScaleType.Fit, ZIndex = 4,
+	}, tile)
+	if not glow then
+		local disc = Ui.frame({ AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.fromScale(0.8, 0.8), BackgroundColor3 = Ui.rgb(glowTint), BackgroundTransparency = 0.78, ZIndex = 4 }, tile)
+		Ui.pill(disc)
+	end
 	-- the product's own art (full colour, never tinted) once uploaded; until then the matching glyph at 62 percent
 	local artKey = Assets.shopKey(row.id)
 	local hasArt = artKey == "shop_" .. row.id
