@@ -36,10 +36,10 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 956,
+  "tris": 962,
   "budget": 3500,
   "overBudget": false,
-  "voxelCount": 33360,
+  "voxelCount": 25228,
   "atlas": {
     "width": 1024,
     "height": 512,
@@ -50,7 +50,7 @@
       "name": "H_EggShop_A",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 944,
+      "tris": 950,
       "size": [
         26.0,
         20.5,
@@ -86,10 +86,10 @@
       }
     }
   ],
-  "geometryHash": "32a936662dfb91e5",
+  "geometryHash": "57665ce6af07ccab",
   "textureHash": {
-    "meadow": "22165f90c67a7f49",
-    "candy": "0c954bb82f6f3b86"
+    "meadow": "6f61fae44cd4b8c6",
+    "candy": "1ed92bdd2bb35e41"
   },
   "files": {
     "glb": "assets/kit/meshes/H_EggShop_A.glb",
@@ -99,10 +99,10 @@
     "preview:candy": "assets/kit/previews/H_EggShop_A__candy.png"
   },
   "timings": {
-    "build": 0.414,
-    "mesh": 0.145,
-    "bake": 0.97,
-    "render": 11.399
+    "build": 0.189,
+    "mesh": 0.069,
+    "bake": 0.436,
+    "render": 6.975
   },
   "roblox": {
     "model": null,

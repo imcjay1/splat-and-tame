@@ -1,0 +1,111 @@
+{
+  "name": "O_Barn_B",
+  "def": "tools/voxel/defs/structures/O_Barn.py",
+  "variant": "B",
+  "category": "building",
+  "tags": [
+    "barn",
+    "farm",
+    "solid"
+  ],
+  "island": "meadow",
+  "palettes": [
+    "meadow",
+    "candy"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    44,
+    48,
+    36
+  ],
+  "footprintStuds": [
+    22.0,
+    24.0,
+    18.0
+  ],
+  "meshSizeStuds": [
+    21.5,
+    24.0,
+    18.0
+  ],
+  "pivotOffset": [
+    0.25,
+    -12.0,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 1108,
+  "budget": 4500,
+  "overBudget": false,
+  "voxelCount": 28560,
+  "atlas": {
+    "width": 512,
+    "height": 512,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "O_Barn_B",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 1106,
+      "size": [
+        21.5,
+        24.0,
+        18.0
+      ],
+      "centre": [
+        -0.25,
+        12.0,
+        0.0
+      ],
+      "transparency": 0.0,
+      "colour": null
+    },
+    {
+      "name": "O_Barn_B_Glow",
+      "material": "Neon",
+      "textured": false,
+      "tris": 2,
+      "size": [
+        1.0,
+        1.0,
+        0.0
+      ],
+      "centre": [
+        -8.0,
+        7.5,
+        -9.0
+      ],
+      "transparency": 0.0,
+      "colour": {
+        "meadow": "#FFE9A0",
+        "candy": "#8FF0D0"
+      }
+    }
+  ],
+  "geometryHash": "b1b5a930a9d542b3",
+  "textureHash": {
+    "meadow": "1e7062b03d0e32f1",
+    "candy": "2dc7805b48f7391c"
+  },
+  "files": {
+    "glb": "assets/kit/meshes/O_Barn_B.glb",
+    "texture:meadow": "assets/kit/textures/O_Barn_B__meadow.png",
+    "preview:meadow": "assets/kit/previews/O_Barn_B__meadow.png",
+    "texture:candy": "assets/kit/textures/O_Barn_B__candy.png",
+    "preview:candy": "assets/kit/previews/O_Barn_B__candy.png"
+  },
+  "timings": {
+    "build": 0.421,
+    "mesh": 0.061,
+    "bake": 0.439,
+    "render": 6.138
+  },
+  "roblox": {
+    "model": null,
+    "textures": {}
+  }
+}

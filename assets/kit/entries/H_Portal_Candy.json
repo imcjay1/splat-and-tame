@@ -28,20 +28,20 @@
   ],
   "meshSizeStuds": [
     24.0,
-    29.0,
+    27.5,
     6.0
   ],
   "pivotOffset": [
     -0.0,
-    -14.5,
+    -13.75,
     -0.0
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 1200,
+  "tris": 2494,
   "budget": 3000,
   "overBudget": false,
-  "voxelCount": 18042,
+  "voxelCount": 15422,
   "atlas": {
     "width": 512,
     "height": 512,
@@ -52,15 +52,15 @@
       "name": "H_Portal_Candy",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 944,
+      "tris": 2206,
       "size": [
         24.0,
-        29.0,
+        27.5,
         6.0
       ],
       "centre": [
         0.0,
-        14.5,
+        13.75,
         0.0
       ],
       "transparency": 0.0,
@@ -70,7 +70,7 @@
       "name": "H_Portal_Candy_Water",
       "material": "Glass",
       "textured": false,
-      "tris": 28,
+      "tris": 40,
       "size": [
         10.0,
         22.0,
@@ -93,15 +93,15 @@
       "name": "H_Portal_Candy_Glow",
       "material": "Neon",
       "textured": false,
-      "tris": 228,
+      "tris": 248,
       "size": [
         11.0,
-        20.5,
+        20.0,
         6.0
       ],
       "centre": [
         0.0,
-        14.25,
+        14.0,
         0.0
       ],
       "transparency": 0.0,
@@ -113,12 +113,12 @@
       }
     }
   ],
-  "geometryHash": "3a8daa6f0e6af30d",
+  "geometryHash": "15669c38e36f92b4",
   "textureHash": {
-    "meadow": "fa8f824ae3256a05",
-    "candy": "7c0c9243efaa897f",
-    "crystal": "3f631a1a0e0f74a5",
-    "storm": "41198d407df823c2"
+    "meadow": "c96ebce2862db593",
+    "candy": "ee3e2006a223930c",
+    "crystal": "79f52ce9bff83855",
+    "storm": "d2e5d17459130217"
   },
   "files": {
     "glb": "assets/kit/meshes/H_Portal_Candy.glb",
@@ -133,9 +133,9 @@
   },
   "timings": {
     "build": 0.049,
-    "mesh": 0.076,
-    "bake": 1.217,
-    "render": 6.156
+    "mesh": 0.026,
+    "bake": 0.756,
+    "render": 8.625
   },
   "roblox": {
     "model": null,

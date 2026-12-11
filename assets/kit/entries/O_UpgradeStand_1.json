@@ -38,10 +38,10 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 372,
+  "tris": 524,
   "budget": 1100,
   "overBudget": false,
-  "voxelCount": 1494,
+  "voxelCount": 2270,
   "atlas": {
     "width": 256,
     "height": 256,
@@ -52,7 +52,7 @@
       "name": "O_UpgradeStand_1",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 372,
+      "tris": 522,
       "size": [
         8.0,
         12.0,
@@ -65,14 +65,37 @@
       ],
       "transparency": 0.0,
       "colour": null
+    },
+    {
+      "name": "O_UpgradeStand_1_Glow",
+      "material": "Neon",
+      "textured": false,
+      "tris": 2,
+      "size": [
+        2.0,
+        0.5,
+        0.0
+      ],
+      "centre": [
+        0.0,
+        6.25,
+        -3.0
+      ],
+      "transparency": 0.0,
+      "colour": {
+        "meadow": "#FFE9A0",
+        "candy": "#8FF0D0",
+        "crystal": "#9AD8FF",
+        "storm": "#3FE0D0"
+      }
     }
   ],
-  "geometryHash": "df9c56854f9bd72e",
+  "geometryHash": "76294918349560e1",
   "textureHash": {
-    "meadow": "953b7f7e9951bce6",
-    "candy": "de29ccc610bd7fce",
-    "crystal": "22f1b4eb2943069e",
-    "storm": "b2b0b6369dc88e38"
+    "meadow": "60a2fe48543087e3",
+    "candy": "f59ba80f3e1e0ddb",
+    "crystal": "985831c36522e8bb",
+    "storm": "56300139b518b46c"
   },
   "files": {
     "glb": "assets/kit/meshes/O_UpgradeStand_1.glb",
@@ -86,10 +109,10 @@
     "preview:storm": "assets/kit/previews/O_UpgradeStand_1__storm.png"
   },
   "timings": {
-    "build": 0.015,
-    "mesh": 0.001,
-    "bake": 0.184,
-    "render": 3.064
+    "build": 0.025,
+    "mesh": 0.002,
+    "bake": 0.431,
+    "render": 2.605
   },
   "roblox": {
     "model": null,

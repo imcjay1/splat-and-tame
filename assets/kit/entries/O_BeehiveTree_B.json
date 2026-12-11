@@ -1,0 +1,86 @@
+{
+  "name": "O_BeehiveTree_B",
+  "def": "tools/voxel/defs/structures/O_BeehiveTree.py",
+  "variant": "B",
+  "category": "prop",
+  "tags": [
+    "tree",
+    "hive",
+    "solid"
+  ],
+  "island": "meadow",
+  "palettes": [
+    "meadow"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    36,
+    44,
+    28
+  ],
+  "footprintStuds": [
+    18.0,
+    22.0,
+    14.0
+  ],
+  "meshSizeStuds": [
+    18.0,
+    22.0,
+    11.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -11.0,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 3056,
+  "budget": 3200,
+  "overBudget": false,
+  "voxelCount": 6351,
+  "atlas": {
+    "width": 512,
+    "height": 512,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "O_BeehiveTree_B",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 3056,
+      "size": [
+        18.0,
+        22.0,
+        11.0
+      ],
+      "centre": [
+        0.0,
+        11.0,
+        0.0
+      ],
+      "transparency": 0.0,
+      "colour": null
+    }
+  ],
+  "geometryHash": "d8334c385d5f201e",
+  "textureHash": {
+    "meadow": "fdee05e12abc44ec"
+  },
+  "files": {
+    "glb": "assets/kit/meshes/O_BeehiveTree_B.glb",
+    "texture:meadow": "assets/kit/textures/O_BeehiveTree_B__meadow.png",
+    "preview:meadow": "assets/kit/previews/O_BeehiveTree_B__meadow.png"
+  },
+  "timings": {
+    "build": 0.579,
+    "mesh": 0.052,
+    "bake": 0.692,
+    "render": 1.386
+  },
+  "roblox": {
+    "model": null,
+    "textures": {}
+  }
+}

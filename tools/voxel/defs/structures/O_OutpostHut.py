@@ -81,13 +81,13 @@ def build(g, ctx):
     lantern(g, dc + 4, 8, z0 - 3, size=2)
     g.box(dc + 4, 11, z0 - 1, dc + 6, 12, z0, "metal")
     # roof
-    rz0, rz1 = z0 - 3, z1 + 3
-    ridge = gable_roof_x(g, x0 - 2, x1 + 2, rz0, rz1, wall_top, over=2, thick=2, wall_role="wood")
+    rz0, rz1 = z0 - 1, z1 + 1
+    ridge = gable_roof_x(g, x0 - 1, x1 + 1, rz0, rz1, wall_top, over=1, thick=2, wall_role="wood")
     roof = g.is_("roof")
     shingles(g, roof, wall_top, tile=3, rows=2, seed=1)
     g.paint(roof & (g.Y == wall_top), "roof.shade")
     ridge_y = int(np.max(np.where(roof)[1]))
-    g.box(x0 - 3, ridge_y + 1, D // 2 - 1, x1 + 3, ridge_y + 2, D // 2 + 1, "trim")
+    g.box(x0 - 2, ridge_y + 1, D // 2 - 1, x1 + 2, ridge_y + 2, D // 2 + 1, "trim")
     gab = g.is_("wood") & (g.Y >= wall_top)
     boards_y(g, gab, width=1, seed=6)
     # chimney through the back slope

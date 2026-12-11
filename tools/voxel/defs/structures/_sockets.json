@@ -75,6 +75,44 @@
    "note": "flush with the front bounding face; SurfaceGui Face = Front on the MeshPart"
   }
  },
+ "G_WelcomeArch_A": {
+  "bannerFront": {
+   "face": "Front",
+   "sizeStuds": [
+    10,
+    2.5
+   ],
+   "centreStuds": [
+    0,
+    16.75,
+    -1.5
+   ],
+   "note": "blank plate flush with the front bounding face; SurfaceGui Face = Front"
+  },
+  "passage": {
+   "widthStuds": 10,
+   "heightStuds": 14
+  }
+ },
+ "G_WelcomeArch_B": {
+  "bannerFront": {
+   "face": "Front",
+   "sizeStuds": [
+    10,
+    2.5
+   ],
+   "centreStuds": [
+    0,
+    16.75,
+    -1.5
+   ],
+   "note": "blank plate flush with the front bounding face; SurfaceGui Face = Front"
+  },
+  "passage": {
+   "widthStuds": 10,
+   "heightStuds": 14
+  }
+ },
  "O_OutpostHut_A": {
   "door": {
    "faceStuds": "-Z",
@@ -155,16 +193,49 @@
   ],
   "note": "functional pad snaps to the same grid; art never relies on it"
  },
+ "O_Windmill_A": {
+  "sailsHub": {
+   "centreStuds": [
+    0,
+    21,
+    -7.0
+   ],
+   "axis": "Z",
+   "note": "centre of O_Windmill_Sails (its hub is at 10 studs up on its own grid); spin about Z"
+  }
+ },
+ "O_Windmill_B": {
+  "sailsHub": {
+   "centreStuds": [
+    0,
+    21,
+    -7.0
+   ],
+   "axis": "Z",
+   "note": "centre of O_Windmill_Sails (its hub is at 10 studs up on its own grid); spin about Z"
+  }
+ },
+ "O_Windmill_Sails_A": {
+  "spinAxis": {
+   "hubCentreStuds": [
+    0,
+    10,
+    0
+   ],
+   "axis": "Z",
+   "note": "rotate about the hub, not the pivot"
+  }
+ },
  "H_EggShop_A": {
   "plateFront": {
    "face": "Front",
    "sizeStuds": [
-    10,
+    14,
     2.5
    ],
    "centreStuds": [
     0,
-    8.75,
+    13.25,
     -11
    ],
    "note": "fascia board, flush with front bounding face"
@@ -183,6 +254,36 @@
     -1.5
    ],
    "note": "flush with the front bounding face; SurfaceGui Face = Front"
+  }
+ },
+ "H_NoticeBoard_A": {
+  "plateFront": {
+   "face": "Front",
+   "sizeStuds": [
+    7,
+    4
+   ],
+   "centreStuds": [
+    0,
+    6,
+    -1.5
+   ],
+   "note": "blank plate flush with the front bounding face; SurfaceGui Face = Front"
+  }
+ },
+ "H_NoticeBoard_B": {
+  "plateFront": {
+   "face": "Front",
+   "sizeStuds": [
+    7,
+    4
+   ],
+   "centreStuds": [
+    0,
+    6,
+    -1.5
+   ],
+   "note": "blank plate flush with the front bounding face; SurfaceGui Face = Front"
   }
  },
  "H_Portal_Meadow": {
@@ -208,6 +309,50 @@
   "glowParts": "H_Portal_<Island>_Glow: tiny studs and gem; dim or recolour when locked"
  },
  "H_Portal_Candy": {
+  "passage": {
+   "widthStuds": 10,
+   "heightStuds": 17,
+   "axis": "Z"
+  },
+  "nameplateFront": {
+   "face": "Front",
+   "sizeStuds": [
+    12,
+    3
+   ],
+   "centreStuds": [
+    0,
+    25,
+    -3
+   ],
+   "note": "flush with the front bounding face; SurfaceGui Face = Front"
+  },
+  "portalPane": "H_Portal_<Island>_Water is the Glass pane; set Transparency 0.9 locked, 0.35 lit",
+  "glowParts": "H_Portal_<Island>_Glow: tiny studs and gem; dim or recolour when locked"
+ },
+ "H_Portal_Crystal": {
+  "passage": {
+   "widthStuds": 10,
+   "heightStuds": 17,
+   "axis": "Z"
+  },
+  "nameplateFront": {
+   "face": "Front",
+   "sizeStuds": [
+    12,
+    3
+   ],
+   "centreStuds": [
+    0,
+    25,
+    -3
+   ],
+   "note": "flush with the front bounding face; SurfaceGui Face = Front"
+  },
+  "portalPane": "H_Portal_<Island>_Water is the Glass pane; set Transparency 0.9 locked, 0.35 lit",
+  "glowParts": "H_Portal_<Island>_Glow: tiny studs and gem; dim or recolour when locked"
+ },
+ "H_Portal_Storm": {
   "passage": {
    "widthStuds": 10,
    "heightStuds": 17,

@@ -1,0 +1,89 @@
+{
+  "name": "O_Windmill_Sails_A",
+  "def": "tools/voxel/defs/structures/O_Windmill_Sails.py",
+  "variant": "A",
+  "category": "prop",
+  "tags": [
+    "windmill",
+    "spin"
+  ],
+  "island": "meadow",
+  "palettes": [
+    "meadow",
+    "candy"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    40,
+    40,
+    4
+  ],
+  "footprintStuds": [
+    20.0,
+    20.0,
+    2.0
+  ],
+  "meshSizeStuds": [
+    19.0,
+    19.0,
+    2.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -10.0,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 276,
+  "budget": 900,
+  "overBudget": false,
+  "voxelCount": 928,
+  "atlas": {
+    "width": 256,
+    "height": 256,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "O_Windmill_Sails_A",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 276,
+      "size": [
+        19.0,
+        19.0,
+        2.0
+      ],
+      "centre": [
+        0.0,
+        10.0,
+        0.0
+      ],
+      "transparency": 0.0,
+      "colour": null
+    }
+  ],
+  "geometryHash": "121660c32b56c38a",
+  "textureHash": {
+    "meadow": "0f33844baa1832fb",
+    "candy": "228340c706a8ed26"
+  },
+  "files": {
+    "glb": "assets/kit/meshes/O_Windmill_Sails_A.glb",
+    "texture:meadow": "assets/kit/textures/O_Windmill_Sails_A__meadow.png",
+    "preview:meadow": "assets/kit/previews/O_Windmill_Sails_A__meadow.png",
+    "texture:candy": "assets/kit/textures/O_Windmill_Sails_A__candy.png",
+    "preview:candy": "assets/kit/previews/O_Windmill_Sails_A__candy.png"
+  },
+  "timings": {
+    "build": 0.01,
+    "mesh": 0.002,
+    "bake": 0.076,
+    "render": 0.691
+  },
+  "roblox": {
+    "model": null,
+    "textures": {}
+  }
+}

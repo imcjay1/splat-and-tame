@@ -21,27 +21,30 @@ META = {
 
 
 def build(g, ctx):
+    """Clean membrane: flat accent panel, soft inner border, one big central splat of two blobs and a ring of
+    droplets, a few glow dots. Symmetric so World can tint and fade it freely."""
     W, Hh, D = g.shape
     g.box(0, 0, 0, W, Hh, 1, "accent")
     X, Y = g.X[:, :, 0], g.Y[:, :, 0]
-    n1 = noise.value2d(W, Hh, 7.0, g.seed + 1, octaves=2)
-    n2 = noise.value2d(W, Hh, 5.0, g.seed + 2, octaves=2)
-    n3 = noise.value2d(W, Hh, 9.0, g.seed + 3)
-    flat = g.data[:, :, 0].copy()
-    layer = np.zeros((W, Hh), dtype=object)
-    sel = np.full((W, Hh), "accent", dtype=object)
-    sel[n3 > 0.62] = "accent.light"
-    sel[n3 < 0.30] = "accent.shade"
-    sel[n1 > 0.68] = "flower_a"
-    sel[n2 > 0.70] = "flower_b"
-    sel[(n2 > 0.78) & (n1 > 0.55)] = "trim"
-    for x in range(W):
-        for y in range(Hh):
-            g.set(x, y, 0, str(sel[x, y]))
-    # drips: ragged bottom edge, cut away so the sheet looks wet
-    for x in range(W):
-        h = H(g, np.array([x]), np.array([0]), 0, 5)[0]
-        cut = 0 if h < 0.5 else int(1 + h * 5)
-        g.box(x, 0, 0, x + 1, cut, 1, None)
-    # and a rim of darker paint on the left and right edges
-    g.paint((g.X < 1) | (g.X >= W - 1), "accent.shade")
+    edge = np.minimum(np.minimum(X, W - 1 - X), np.minimum(Y, Hh - 1 - Y))
+    g.paint(np.broadcast_to((edge < 2)[:, :, None], g.shape), "accent.shade")
+    g.paint(np.broadcast_to(((edge >= 2) & (edge < 3))[:, :, None], g.shape), "accent.light")
+    cx, cy = W / 2.0, Hh / 2.0
+    dx, dy = X + 0.5 - cx, Y + 0.5 - cy
+    r = np.sqrt(dx ** 2 + dy ** 2)
+    ang = np.arctan2(dy, dx)
+    splat = r < 8.5 * (1 + 0.22 * np.cos(ang * 6 + 0.4))
+    inner = r < 4.5 * (1 + 0.18 * np.cos(ang * 6 + 0.4))
+    m = np.broadcast_to(splat[:, :, None], g.shape)
+    g.paint(m, "accent.light")
+    g.paint(np.broadcast_to(inner[:, :, None], g.shape), "trim")
+    # droplets on a ring
+    for k in range(6):
+        a = k * np.pi / 3 + 0.5
+        for rad, size in ((12.5, 1.6), ):
+            ddx, ddy = dx - rad * np.cos(a), dy - rad * np.sin(a)
+            g.paint(np.broadcast_to((np.sqrt(ddx ** 2 + ddy ** 2) < size)[:, :, None], g.shape), "accent.light")
+    # glow dots: centre and four diagonals
+    for (ox, oy) in ((0, 0), (-5, 5), (5, 5), (-5, -5), (5, -5)):
+        x, y = int(cx + ox - (1 if ox < 0 else 0)), int(cy + oy - (1 if oy < 0 else 0))
+        g.set(x, y, 0, "glow")

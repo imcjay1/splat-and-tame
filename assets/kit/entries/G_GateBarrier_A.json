@@ -38,10 +38,10 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 136,
+  "tris": 72,
   "budget": 200,
   "overBudget": false,
-  "voxelCount": 1197,
+  "voxelCount": 1280,
   "atlas": {
     "width": 512,
     "height": 256,
@@ -52,7 +52,7 @@
       "name": "G_GateBarrier_A",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 136,
+      "tris": 52,
       "size": [
         16.0,
         20.0,
@@ -65,14 +65,37 @@
       ],
       "transparency": 0.0,
       "colour": null
+    },
+    {
+      "name": "G_GateBarrier_A_Glow",
+      "material": "Neon",
+      "textured": false,
+      "tris": 20,
+      "size": [
+        6.0,
+        6.0,
+        0.5
+      ],
+      "centre": [
+        0.0,
+        10.0,
+        0.0
+      ],
+      "transparency": 0.0,
+      "colour": {
+        "meadow": "#FFE9A0",
+        "candy": "#8FF0D0",
+        "crystal": "#9AD8FF",
+        "storm": "#3FE0D0"
+      }
     }
   ],
-  "geometryHash": "43ee1c54002839b4",
+  "geometryHash": "22a0aa484f596d7d",
   "textureHash": {
-    "meadow": "e1c3557b5c2f123c",
-    "candy": "94efe31c18002a2b",
-    "crystal": "d147f5b4644a6cc5",
-    "storm": "11e8ab1a95aacb7b"
+    "meadow": "9948d1df2d5bde26",
+    "candy": "2654f5690dcf22fe",
+    "crystal": "358e39875c8fec77",
+    "storm": "d7aead2252a9c01b"
   },
   "files": {
     "glb": "assets/kit/meshes/G_GateBarrier_A.glb",
@@ -86,10 +109,10 @@
     "preview:storm": "assets/kit/previews/G_GateBarrier_A__storm.png"
   },
   "timings": {
-    "build": 0.002,
+    "build": 0.001,
     "mesh": 0.001,
-    "bake": 0.209,
-    "render": 4.172
+    "bake": 0.138,
+    "render": 3.09
   },
   "roblox": {
     "model": null,

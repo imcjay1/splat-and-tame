@@ -1,0 +1,98 @@
+{
+  "name": "G_WelcomeArch_A",
+  "def": "tools/voxel/defs/structures/G_WelcomeArch.py",
+  "variant": "A",
+  "category": "gate",
+  "tags": [
+    "gate",
+    "welcome",
+    "solid"
+  ],
+  "island": "meadow",
+  "palettes": [
+    "meadow",
+    "candy",
+    "crystal",
+    "storm"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    32,
+    40,
+    8
+  ],
+  "footprintStuds": [
+    16.0,
+    20.0,
+    4.0
+  ],
+  "meshSizeStuds": [
+    16.0,
+    18.5,
+    4.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -9.25,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 370,
+  "budget": 1500,
+  "overBudget": false,
+  "voxelCount": 2535,
+  "atlas": {
+    "width": 512,
+    "height": 256,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "G_WelcomeArch_A",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 370,
+      "size": [
+        16.0,
+        18.5,
+        4.0
+      ],
+      "centre": [
+        0.0,
+        9.25,
+        0.0
+      ],
+      "transparency": 0.0,
+      "colour": null
+    }
+  ],
+  "geometryHash": "7471630b965ac7be",
+  "textureHash": {
+    "meadow": "daa307c6075580f6",
+    "candy": "958ebdf2dfad23ff",
+    "crystal": "928c4344c0335818",
+    "storm": "a00535b520544b1c"
+  },
+  "files": {
+    "glb": "assets/kit/meshes/G_WelcomeArch_A.glb",
+    "texture:meadow": "assets/kit/textures/G_WelcomeArch_A__meadow.png",
+    "preview:meadow": "assets/kit/previews/G_WelcomeArch_A__meadow.png",
+    "texture:candy": "assets/kit/textures/G_WelcomeArch_A__candy.png",
+    "preview:candy": "assets/kit/previews/G_WelcomeArch_A__candy.png",
+    "texture:crystal": "assets/kit/textures/G_WelcomeArch_A__crystal.png",
+    "preview:crystal": "assets/kit/previews/G_WelcomeArch_A__crystal.png",
+    "texture:storm": "assets/kit/textures/G_WelcomeArch_A__storm.png",
+    "preview:storm": "assets/kit/previews/G_WelcomeArch_A__storm.png"
+  },
+  "timings": {
+    "build": 0.041,
+    "mesh": 0.01,
+    "bake": 0.278,
+    "render": 3.047
+  },
+  "roblox": {
+    "model": null,
+    "textures": {}
+  }
+}

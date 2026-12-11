@@ -16,33 +16,33 @@
   "voxelSize": 0.5,
   "voxels": [
     56,
-    18,
+    22,
     56
   ],
   "footprintStuds": [
     28.0,
-    9.0,
+    11.0,
     28.0
   ],
   "meshSizeStuds": [
     28.0,
-    8.5,
+    11.0,
     28.0
   ],
   "pivotOffset": [
     -0.0,
-    -4.25,
+    -5.5,
     -0.0
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 984,
+  "tris": 1218,
   "budget": 1500,
   "overBudget": false,
-  "voxelCount": 3040,
+  "voxelCount": 4634,
   "atlas": {
     "width": 512,
-    "height": 256,
+    "height": 512,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -50,15 +50,15 @@
       "name": "P_PenFence_A",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 968,
+      "tris": 1202,
       "size": [
         28.0,
-        8.5,
+        11.0,
         28.0
       ],
       "centre": [
         0.0,
-        4.25,
+        5.5,
         0.0
       ],
       "transparency": 0.0,
@@ -70,13 +70,13 @@
       "textured": false,
       "tris": 16,
       "size": [
-        11.0,
+        12.0,
         1.0,
         1.0
       ],
       "centre": [
         0.0,
-        7.0,
+        10.0,
         -13.0
       ],
       "transparency": 0.0,
@@ -86,10 +86,10 @@
       }
     }
   ],
-  "geometryHash": "4c8b1640c64bc9b9",
+  "geometryHash": "a9f54b944a52a4cf",
   "textureHash": {
-    "meadow": "b5c2fab3c8c71679",
-    "candy": "1f4d255b124549be"
+    "meadow": "373ca4e564ced048",
+    "candy": "f25d02d17daa7e88"
   },
   "files": {
     "glb": "assets/kit/meshes/P_PenFence_A.glb",
@@ -99,10 +99,10 @@
     "preview:candy": "assets/kit/previews/P_PenFence_A__candy.png"
   },
   "timings": {
-    "build": 1.931,
-    "mesh": 0.042,
-    "bake": 0.348,
-    "render": 1.826
+    "build": 4.289,
+    "mesh": 0.105,
+    "bake": 0.475,
+    "render": 3.724
   },
   "roblox": {
     "model": null,
