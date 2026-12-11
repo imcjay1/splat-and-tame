@@ -1057,8 +1057,9 @@ def build_slope(g: VoxelGrid, ctx, rise: int, kind: str):
     c.fill(Y < h[:, None, :], "soil")
     c.grass_cap("grass", depth=1, drip=2, drip_chance=0.3, under=("soil",), period=W)
     upscale(c, g)
-    bevel(g, c, closed=("-x", "+x") if kind == "straight" else ("+x", "+z") if kind == "outer" else ("-x", "-z"),
-          vertical=False, top=True)
+    caps = tuple(ctx.params.get("caps", ()))  # end-cap variants: those sides are finished faces, not closed
+    base_closed = ("-x", "+x") if kind == "straight" else ("+x", "+z") if kind == "outer" else ("-x", "-z")
+    bevel(g, c, closed=tuple(s_ for s_ in base_closed if s_ not in caps), vertical=bool(caps), top=True)
     strata_from_top(g, 2 * (base + rise), [(6, "soil"), (2 * rise + 16, "stone"), (10 ** 4, "rock")], exclude=GRASS, dither=0.75, seed=ctx.seed)
     g.fill(g.solid & (g.Y < 2) & ~g.is_any(*GRASS), "soil.shade")
     rock_flecks(g, seed=ctx.seed)

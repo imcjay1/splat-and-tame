@@ -2,8 +2,8 @@
 """Contact sheet for the terrain and sky kit: composed test scenes (3x3 ground patch, cliff rings with corners, rim
 island, paths, pond and stream, underside stack, massif, sky) plus a catalogue of every KitId (variant A).
 
-  python3 tools/voxel/defs/terrain/_contact.py meadow              # assets/kit/previews/contact_terrain_v3.png
-  python3 tools/voxel/defs/terrain/_contact.py storm --out assets/kit/previews/contact_terrain_v3_storm.png
+  python3 tools/voxel/defs/terrain/_contact.py meadow              # assets/kit/previews/contact_terrain_v4.png
+  python3 tools/voxel/defs/terrain/_contact.py storm --out assets/kit/previews/contact_terrain_v4_storm.png
 """
 import argparse
 import json
@@ -219,7 +219,7 @@ def p_terraces():
     items[4] = ("T_Waterfall_Lip_H8_A", (16, 0, 4), 0)
     items += wall_ring("", ("T_Terrace12_Edge_Straight_", "T_Terrace12_CornerOut_"), 12, 40, 0, 0, tile="T_Ground_Flat_32_E")
     items[13] = ("T_Waterfall_Lip_H12_B", (56, 0, 4), 0)
-    return items, dict(label="terraces +8 and +12 with a waterfall lip on each front", az=34, el=30)
+    return items, dict(label="terraces +8 and +12: irregular setbacks and grass lips, waterfall lip on each front", az=34, el=30)
 
 
 def p_ground32():
@@ -257,7 +257,32 @@ def p_bridge_pool():
     return items, dict(label="stream end into a pool; rope bridges between stepping islets", az=32, el=28)
 
 
-PANELS = [p_tall, p_terraces, p_ground32, p_shell, p_mass96, p_bridge_pool, p_ground, p_cliff_ring, p_rim, p_underside, p_massif, p_slopes, p_cave_arch, p_water]
+def p_caps():
+    items = [("T_Ground_Flat_A", cell(i, 0), 0) for i in range(6)]
+    items += [("T_Slope_1in2_C", cell(0, 1), 0), ("T_Slope_1in2_A", cell(1, 1), 0), ("T_Slope_1in2_D", cell(2, 1), 0),
+              ("T_Slope_1in2_E", cell(4, 1), 0), ("T_Slope_1in4_C", cell(5, 1), 0)]
+    for cx in (0, 1, 2, 4):
+        items += stack(cx, 2, 3, "E")
+    items += stack(5, 2, 2, "F")
+    return items, dict(label="slope end caps: C (cap -X), A runs, D (cap +X), E (both)", az=24, el=26)
+
+
+def p_wide_falls():
+    items = [("T_Waterfall_Wide_H16_A", (8, 0, 4), 0), ("T_Waterfall_Wide_H32_A", (32, 0, 4), 0),
+             ("T_Waterfall_Wide_H48_B", (56, 0, 4), 0), ("T_Waterfall_Lip_H8_A", (80, 0, 4), 0),
+             ("T_Waterfall_Wide_Lip_A", (96, 0, 4), 0), ("T_Waterfall_8x32_A", (112, 0, 4), 0)]
+    return items, dict(label="wide falls H16, H32, H48, the wide lip, the 8-stud lip and the old 8-stud fall for scale", az=22, el=20)
+
+
+def p_long_cliff():
+    items = []
+    for z, H, dep, v in ((4, 48, 8, "C"), (24, 24, 6, "B")):
+        items += [(f"T_Cliff_Straight_H{H}_A", (8, 0, z), 0), (f"T_Cliff_Straight_64_H{H}_{v}", (48, 0, z), 0),
+                  (f"T_Cliff_Straight_H{H}_B", (88, 0, z), 0)]
+    return items, dict(label="64-wide cliffs (H48 front, H24 behind) between 16-wide straights", az=28, el=24)
+
+
+PANELS = [p_caps, p_wide_falls, p_long_cliff, p_tall, p_terraces, p_ground32, p_shell, p_mass96, p_bridge_pool, p_ground, p_cliff_ring, p_rim, p_underside, p_massif, p_slopes, p_cave_arch, p_water]
 
 
 def catalogue(pal, cell_px=320, cols=8):
@@ -291,7 +316,7 @@ def main():
     ap.add_argument("--size", type=int, default=900)
     ap.add_argument("--only", nargs="*", default=None)
     a = ap.parse_args()
-    out = a.out or ("assets/kit/previews/contact_terrain_v3.png" if a.palette == "meadow" else f"assets/kit/previews/contact_terrain_v3_{a.palette}.png")
+    out = a.out or ("assets/kit/previews/contact_terrain_v4.png" if a.palette == "meadow" else f"assets/kit/previews/contact_terrain_v4_{a.palette}.png")
     panels = []
     for fn in PANELS:
         if a.only and fn.__name__ not in a.only:
@@ -311,7 +336,7 @@ def main():
         tf = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 34)
     except OSError:
         tf = ImageFont.load_default()
-    dr.text((20, 16), f"Splat and Tame kit: terrain and sky v3 ({a.palette}). Test scenes, then every KitId (variant A; tris are the min-max over variants).", fill=(255, 255, 255), font=tf)
+    dr.text((20, 16), f"Splat and Tame kit: terrain and sky v4 ({a.palette}). Test scenes, then every KitId (variant A; tris are the min-max over variants).", fill=(255, 255, 255), font=tf)
     for i, im in enumerate(panels):
         sheet.paste(im, ((i % cols) * a.size, 70 + (i // cols) * a.size))
     sheet.paste(cat, (0, 70 + rows * a.size))

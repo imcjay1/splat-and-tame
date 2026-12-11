@@ -7,7 +7,7 @@ META = {
     "name": "T_Slope_1in2", "category": "tile", "tags": ["terrain", "slope", "walkable"],
     "island": "any", "palettes": ["meadow", "candy", "crystal", "storm"],
     "size": (32, 24, 32), "ground_y": 24, "closed": ["+x", "-x"],
-    "preview_tile": (3, 1), "variants": {"A": {}, "B": {}}, "budget": 900,
+    "preview_tile": (3, 1), "variants": {"A": {}, "B": {}, "C": {"caps": ["-x"], "meta": {"closed": ["+x"]}}, "D": {"caps": ["+x"], "meta": {"closed": ["-x"]}}, "E": {"caps": ["-x", "+x"], "meta": {"closed": []}}}, "budget": 900,
     "collision": [{'shape': 'wedge', 'size': [16, 8, 16], 'centre': [0, 8.0, 0]}, {'shape': 'box', 'size': [16, 4, 16], 'centre': [0, 2, 0]}],
 }
 

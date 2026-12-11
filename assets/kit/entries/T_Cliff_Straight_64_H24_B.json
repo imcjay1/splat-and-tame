@@ -1,0 +1,255 @@
+{
+  "name": "T_Cliff_Straight_64_H24_B",
+  "kitId": "T_Cliff_Straight_64_H24_B",
+  "def": "tools/voxel/defs/terrain/T_Cliff_Straight_64_H24.py",
+  "variant": "B",
+  "group": "terrain",
+  "category": "cliff",
+  "example": false,
+  "tier": "T",
+  "texture": "unique",
+  "textureReason": "area atlas costs over 1.5x the triangles",
+  "sharedTris": 1552,
+  "tags": [
+    "terrain",
+    "cliff",
+    "solid"
+  ],
+  "solid": true,
+  "island": "any",
+  "palettes": [
+    "meadow",
+    "candy",
+    "crystal",
+    "storm"
+  ],
+  "voxelSize": 1.0,
+  "voxels": [
+    64,
+    24,
+    6
+  ],
+  "span": 64,
+  "footprintStuds": [
+    64.0,
+    24.0,
+    6.0
+  ],
+  "meshSizeStuds": [
+    64.0,
+    24.0,
+    6.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -12.0,
+    -0.0
+  ],
+  "groundY": 24.0,
+  "closedSides": [
+    "+x",
+    "-x",
+    "+z"
+  ],
+  "tris": 126,
+  "budget": 3000,
+  "overBudget": false,
+  "voxelCount": 6052,
+  "roles": [
+    "grass",
+    "grass.light",
+    "grass.shade",
+    "rock",
+    "rock.light",
+    "rock.shade",
+    "soil",
+    "soil.shade",
+    "stone",
+    "stone.light"
+  ],
+  "atlas": {
+    "width": 512,
+    "height": 512,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "T_Cliff_Straight_64_H24_B",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 126,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        64.0,
+        24.0,
+        6.0
+      ],
+      "centre": [
+        0.0,
+        12.0,
+        0.0
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [
+    {
+      "c": [
+        0.0,
+        2.0,
+        0.0
+      ],
+      "s": [
+        64.0,
+        4.0,
+        6.0
+      ]
+    },
+    {
+      "c": [
+        -26.0,
+        6.0,
+        0.0
+      ],
+      "s": [
+        12.0,
+        4.0,
+        6.0
+      ]
+    },
+    {
+      "c": [
+        6.0,
+        14.0,
+        2.0
+      ],
+      "s": [
+        52.0,
+        20.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        14.0,
+        6.0,
+        -1.0
+      ],
+      "s": [
+        20.0,
+        4.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        -30.0,
+        16.0,
+        0.0
+      ],
+      "s": [
+        4.0,
+        16.0,
+        6.0
+      ]
+    },
+    {
+      "c": [
+        -24.0,
+        16.0,
+        2.0
+      ],
+      "s": [
+        8.0,
+        16.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        18.0,
+        10.0,
+        -1.0
+      ],
+      "s": [
+        12.0,
+        4.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        -4.0,
+        18.0,
+        -1.0
+      ],
+      "s": [
+        8.0,
+        12.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        24.0,
+        18.0,
+        -1.0
+      ],
+      "s": [
+        16.0,
+        12.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        -18.0,
+        20.0,
+        -1.0
+      ],
+      "s": [
+        20.0,
+        8.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        8.0,
+        20.0,
+        -1.0
+      ],
+      "s": [
+        16.0,
+        8.0,
+        4.0
+      ]
+    }
+  ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
+  "geometryHash": "9d69043d0487aab0",
+  "glbHash": "378ef5d61029ed48",
+  "textureHash": {
+    "meadow": "c8a6a6c6cba1d8f4",
+    "candy": "6d42c4cb8358fc6c",
+    "crystal": "0eb8c2f95ce8e690",
+    "storm": "b091a7c6962ee019"
+  },
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/T_Cliff_Straight_64_H24_B.glb",
+    "texture:meadow": "assets/kit/textures/T_Cliff_Straight_64_H24_B__meadow.png",
+    "texture:candy": "assets/kit/textures/T_Cliff_Straight_64_H24_B__candy.png",
+    "texture:crystal": "assets/kit/textures/T_Cliff_Straight_64_H24_B__crystal.png",
+    "texture:storm": "assets/kit/textures/T_Cliff_Straight_64_H24_B__storm.png"
+  },
+  "timings": {
+    "build": 0.125,
+    "mesh": 0.033,
+    "bake": 0.28,
+    "render": 0.0
+  }
+}

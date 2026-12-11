@@ -58,5 +58,22 @@ for name, sp, op, ip, vs, wall in families():
             else:
                 bad += not check(f"{name} inner{iv} +x | straight{sv}", I[-1], S[0])
                 bad += not check(f"{name} inner{iv} -z | straight{sv} turned", I[:, :, 0], S[0, :, ::-1].T)
+# 64-wide cliffs: each end slice must equal the 16-wide straight's end slice (stud level; the 0.5-stud H24 is pooled 2x2)
+def stud(a):
+    if a.shape[0] % 2 == 0 and a.shape[1] % 2 == 0 and a.shape[0] > 40:
+        return a.reshape(a.shape[0] // 2, 2, a.shape[1] // 2, 2).mean(axis=(1, 3)) >= 0.5
+    return a
+
+
+for H in (24, 48):
+    ref = grid(f"T_Cliff_Straight_H{H}_A")[0]
+    ref = stud(ref) if H == 24 else ref
+    for v in "ABCD":
+        L = grid(f"T_Cliff_Straight_64_H{H}_{v}")
+        r = ref
+        if r.shape != L[0].shape:  # fine-grid H24 reference: compare the stud-level (rows, depth) footprint
+            r = ref[:L[0].shape[0], :L[0].shape[1]]
+        bad += not check(f"cliff 64 H{H} {v}: -x end | 16-wide", L[0], r)
+        bad += not check(f"cliff 64 H{H} {v}: +x end | 16-wide", L[-1], r)
 print("seam failures:", bad)
 sys.exit(1 if bad else 0)

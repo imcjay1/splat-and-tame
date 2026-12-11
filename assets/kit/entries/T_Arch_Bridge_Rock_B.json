@@ -120,13 +120,17 @@
     "texture:meadow": "assets/kit/textures/T_Arch_Bridge_Rock_B__meadow.png",
     "texture:candy": "assets/kit/textures/T_Arch_Bridge_Rock_B__candy.png",
     "texture:crystal": "assets/kit/textures/T_Arch_Bridge_Rock_B__crystal.png",
-    "texture:storm": "assets/kit/textures/T_Arch_Bridge_Rock_B__storm.png"
+    "texture:storm": "assets/kit/textures/T_Arch_Bridge_Rock_B__storm.png",
+    "preview:meadow": "assets/kit/previews/T_Arch_Bridge_Rock_B__meadow.png",
+    "preview:candy": "assets/kit/previews/T_Arch_Bridge_Rock_B__candy.png",
+    "preview:crystal": "assets/kit/previews/T_Arch_Bridge_Rock_B__crystal.png",
+    "preview:storm": "assets/kit/previews/T_Arch_Bridge_Rock_B__storm.png"
   },
   "timings": {
-    "build": 0.005,
-    "mesh": 0.007,
-    "bake": 0.113,
-    "render": 0.0
+    "build": 0.159,
+    "mesh": 0.06,
+    "bake": 0.721,
+    "render": 7.136
   },
   "roblox": {
     "model": null,
