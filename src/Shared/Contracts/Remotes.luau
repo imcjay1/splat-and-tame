@@ -262,14 +262,14 @@ local Remotes: { [string]: RemoteSpec } = {
 		dir = "S2C",
 		args = { { name = "key", type = "string" }, { name = "params", type = "table?" } },
 		owner = "any server role",
-		notes = "Toast. key is a string id in UI's copy table (e.g. PenFull, IslandUnlocked, OfflineEarnings). No raw text from the server. World spec keys (params): StageUnlocked { stageId }, StageFirstEntry { stageId }, ChestFound { stageId, coins }, PetSlotGained { slots }, PetLevelUp { uid, level }, AlphaAppeared { stageId, creatureId }, IslandOpensSoon { islandId, opensAt }.",
+		notes = "Toast. key is a string id in UI's copy table (e.g. PenFull, IslandUnlocked, OfflineEarnings). No raw text from the server. World spec keys (params): StageUnlocked { stageId }, StageFirstEntry { stageId }, ChestFound { stageId, coins }, PetSlotGained { slots } (slots = number the pass adds, not the new total), GateStuckOffer { stageId }, PetLevelUp { uid, level }, AlphaAppeared { stageId, creatureId }, IslandOpensSoon { islandId, opensAt }.",
 	},
 	OfferTrigger = {
 		kind = "Event",
 		dir = "S2C",
 		args = { { name = "offerId", type = "string" }, { name = "reason", type = "string" } },
 		owner = "Commerce",
-		notes = "Server decides when an offer may show (never before the first pen is full). UI decides how.",
+		notes = "Server decides when an offer may show (never before the first pen is full). UI decides how, and prompts the purchase itself with MarketplaceService (no purchase remote; Commerce verifies ownership server-side). reason: PenFull | Pity | Rebirth | GateStuck (and any existing reasons).",
 	},
 }
 
