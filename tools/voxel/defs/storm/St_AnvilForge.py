@@ -65,6 +65,5 @@ def build(g, ctx):
         g.box(a0x + 4, a0y + 7, a0z + 2, a0x + 16, a0y + 8, a0z + 6, "accent")
     # crates, scorch, moss
     g.box(2, 2, 22, 7, 7, 27, "wood"); g.planks(g.is_("wood"), ("wood", "wood.light", "wood.shade"), width=1, axis="y", seed=2)
-    g.patches(g.solid & (g.Y < 4), "ink", scale=3, threshold=0.62)
     g.speckle(g.exposed_top() & g.is_any(r0, r1), "grass", 0.06, seed=1)
     g.grass_cap("grass", depth=1, drip=1, under=("rock",))

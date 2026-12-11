@@ -19,7 +19,6 @@ def build(g, ctx):
     g.box(0, 26, 1, 32, 36, 3, "rock")
     g.chamfer_box(0, 34, 0, 32, 40, 10, "rock", corner=2)
     g.strata([(3, "rock.shade"), (16, "rock"), (28, "stone"), (99, "rock")], wobble=1, scale=4, under=("rock",))
-    g.speckle(g.is_any("rock", "stone"), "rock.shade", 0.1, seed=1)
     rng = ctx.rng
     for x in range(2, 31, 4):
         icicle(g, x, 2, 33, 3, int(rng.integers(5, 13)), role=ro[0])

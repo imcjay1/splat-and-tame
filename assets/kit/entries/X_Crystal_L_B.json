@@ -14,34 +14,34 @@
   ],
   "voxelSize": 0.5,
   "voxels": [
-    40,
-    56,
-    40
+    48,
+    68,
+    48
   ],
   "footprintStuds": [
-    20.0,
-    28.0,
-    20.0
+    24.0,
+    34.0,
+    24.0
   ],
   "meshSizeStuds": [
-    19.0,
-    28.0,
-    17.5
+    21.5,
+    33.5,
+    19.0
   ],
   "pivotOffset": [
-    -0.0,
-    -14.0,
-    -1.25
+    -0.25,
+    -16.75,
+    -1.5
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 2152,
-  "budget": 3000,
+  "tris": 2728,
+  "budget": 3500,
   "overBudget": false,
-  "voxelCount": 11944,
+  "voxelCount": 22819,
   "atlas": {
-    "width": 512,
-    "height": 512,
+    "width": 1024,
+    "height": 256,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -49,16 +49,16 @@
       "name": "X_Crystal_L_B",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 2136,
+      "tris": 2720,
       "size": [
-        19.0,
-        28.0,
-        17.5
+        21.5,
+        33.5,
+        19.0
       ],
       "centre": [
-        0.0,
-        14.0,
-        1.25
+        0.25,
+        16.75,
+        1.5
       ],
       "transparency": 0.0,
       "colour": null
@@ -67,16 +67,16 @@
       "name": "X_Crystal_L_B_Glow",
       "material": "Neon",
       "textured": false,
-      "tris": 16,
+      "tris": 8,
       "size": [
-        0.5,
-        9.5,
+        1.0,
+        14.0,
         0.5
       ],
       "centre": [
-        0.25,
-        11.25,
-        -3.25
+        0.0,
+        14.0,
+        -3.75
       ],
       "transparency": 0.0,
       "colour": {
@@ -84,9 +84,9 @@
       }
     }
   ],
-  "geometryHash": "62a70b050ee42357",
+  "geometryHash": "b34140a21269149b",
   "textureHash": {
-    "crystal": "9ff820b68f24a828"
+    "crystal": "a66b1a6a92d38cc2"
   },
   "files": {
     "glb": "assets/kit/meshes/X_Crystal_L_B.glb",
@@ -94,10 +94,10 @@
     "preview:crystal": "assets/kit/previews/X_Crystal_L_B__crystal.png"
   },
   "timings": {
-    "build": 0.079,
-    "mesh": 0.093,
-    "bake": 0.307,
-    "render": 1.461
+    "build": 0.218,
+    "mesh": 0.206,
+    "bake": 0.657,
+    "render": 2.366
   },
   "roblox": {
     "model": null,

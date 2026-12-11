@@ -1,5 +1,5 @@
-"""Glass tree: a faceted crystal trunk carrying a canopy of stacked gem blocks, hanging icicles under the canopy and a
-few glowing fruit. About 12 x 20 studs. Variants A ice, B lilac, C mixed. Anchor = trunk base centre."""
+"""Medium glass tree: faceted trunk, three branching glass limbs, each carrying a lobe of faceted crystals. About 13 x 21
+studs. Variants A ice, B lilac, C mixed. Anchor = trunk base centre."""
 import os
 import sys
 
@@ -8,10 +8,10 @@ from _crystal_helpers import *  # noqa: E402,F403
 
 META = {
     "name": "X_GlassTree_M", "category": "foliage", "tags": ["tree", "crystal", "decor", "solid-trunk"], "island": "crystal",
-    "islands": ["crystal"], "size": (26, 42, 26), "budget": 2000,
-    "variants": {"A": {"roles": ["leaf", "leaf"]}, "B": {"roles": ["leaf_alt", "leaf_alt"]}, "C": {"roles": ["leaf_alt", "leaf"]}},
+    "islands": ["crystal"], "size": (36, 56, 36), "budget": 2800,
+    "variants": {"A": {"roles": ["leaf", "leaf_alt"]}, "B": {"roles": ["leaf_alt", "leaf"]}, "C": {"roles": ["leaf", "leaf"]}},
 }
 
 
 def build(g, ctx):
-    glass_tree(g, 13, 13, ctx.params["roles"], trunk_h=18, cy=27, big=10, small=6)
+    glass_tree2(g, 18, 18, ctx.params["roles"], trunk_h=18, tw=4, nl=3, limb_h=9, lobe_h=12, reach=7, seed=ord(ctx.name[-1]), w=4)

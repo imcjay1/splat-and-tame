@@ -15,31 +15,31 @@
   ],
   "voxelSize": 0.5,
   "voxels": [
-    26,
-    42,
-    26
+    36,
+    56,
+    36
   ],
   "footprintStuds": [
-    13.0,
-    21.0,
-    13.0
+    18.0,
+    28.0,
+    18.0
   ],
   "meshSizeStuds": [
-    13.0,
-    21.0,
-    13.0
+    11.5,
+    17.0,
+    11.0
   ],
   "pivotOffset": [
-    -0.0,
-    -10.5,
-    -0.0
+    -1.75,
+    -8.5,
+    -0.5
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 1344,
-  "budget": 2000,
+  "tris": 1354,
+  "budget": 2800,
   "overBudget": false,
-  "voxelCount": 4828,
+  "voxelCount": 1943,
   "atlas": {
     "width": 512,
     "height": 256,
@@ -50,16 +50,16 @@
       "name": "X_GlassTree_M_A",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 1332,
+      "tris": 1334,
       "size": [
-        13.0,
-        21.0,
-        13.0
+        11.5,
+        17.0,
+        11.0
       ],
       "centre": [
-        0.0,
-        10.5,
-        0.0
+        1.75,
+        8.5,
+        0.5
       ],
       "transparency": 0.0,
       "colour": null
@@ -68,16 +68,16 @@
       "name": "X_GlassTree_M_A_Glow",
       "material": "Neon",
       "textured": false,
-      "tris": 12,
+      "tris": 20,
       "size": [
-        7.0,
-        1.5,
-        6.5
+        4.5,
+        3.0,
+        4.5
       ],
       "centre": [
-        -1.0,
-        15.25,
-        -1.75
+        -0.25,
+        13.5,
+        -0.75
       ],
       "transparency": 0.0,
       "colour": {
@@ -85,9 +85,9 @@
       }
     }
   ],
-  "geometryHash": "f91b87c414464ecd",
+  "geometryHash": "60fa69902187caac",
   "textureHash": {
-    "crystal": "3d091f556bef9601"
+    "crystal": "8a798aba4774af2a"
   },
   "files": {
     "glb": "assets/kit/meshes/X_GlassTree_M_A.glb",
@@ -95,10 +95,10 @@
     "preview:crystal": "assets/kit/previews/X_GlassTree_M_A__crystal.png"
   },
   "timings": {
-    "build": 0.003,
-    "mesh": 0.026,
-    "bake": 0.145,
-    "render": 0.769
+    "build": 0.08,
+    "mesh": 0.086,
+    "bake": 0.564,
+    "render": 1.485
   },
   "roblox": {
     "model": null,

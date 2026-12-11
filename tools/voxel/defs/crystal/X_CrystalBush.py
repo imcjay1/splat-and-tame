@@ -15,7 +15,7 @@ META = {
 
 def build(g, ctx):
     r = ctx.params["roles"]
-    mound(g, 9, 9, 8, 7, 2, "rock", seed=2, th=1)
+    mound(g, 9, 9, 6, 5, 2, "rock", seed=2, th=1)
     rng = ctx.rng
     spots = [(9, 9, 12), (5, 7, 8), (13, 8, 9), (6, 13, 7), (12, 13, 8), (9, 5, 6), (3, 11, 5), (15, 11, 5)]
     for i, (x, z, h) in enumerate(spots):

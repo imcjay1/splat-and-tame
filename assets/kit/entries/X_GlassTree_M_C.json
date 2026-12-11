@@ -15,31 +15,31 @@
   ],
   "voxelSize": 0.5,
   "voxels": [
-    26,
-    42,
-    26
+    36,
+    56,
+    36
   ],
   "footprintStuds": [
-    13.0,
-    21.0,
-    13.0
+    18.0,
+    28.0,
+    18.0
   ],
   "meshSizeStuds": [
     13.0,
-    21.0,
-    13.0
+    17.0,
+    10.5
   ],
   "pivotOffset": [
-    -0.0,
-    -10.5,
-    -0.0
+    -1.5,
+    -8.5,
+    -0.75
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 1342,
-  "budget": 2000,
+  "tris": 1258,
+  "budget": 2800,
   "overBudget": false,
-  "voxelCount": 4834,
+  "voxelCount": 1973,
   "atlas": {
     "width": 512,
     "height": 256,
@@ -50,16 +50,16 @@
       "name": "X_GlassTree_M_C",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 1328,
+      "tris": 1240,
       "size": [
         13.0,
-        21.0,
-        13.0
+        17.0,
+        10.5
       ],
       "centre": [
-        0.0,
-        10.5,
-        0.0
+        1.5,
+        8.5,
+        0.75
       ],
       "transparency": 0.0,
       "colour": null
@@ -68,16 +68,16 @@
       "name": "X_GlassTree_M_C_Glow",
       "material": "Neon",
       "textured": false,
-      "tris": 14,
+      "tris": 18,
       "size": [
-        7.5,
-        1.5,
-        8.0
+        8.5,
+        3.0,
+        7.0
       ],
       "centre": [
-        1.75,
-        15.75,
-        0.0
+        3.25,
+        13.5,
+        1.5
       ],
       "transparency": 0.0,
       "colour": {
@@ -85,9 +85,9 @@
       }
     }
   ],
-  "geometryHash": "dec27eea18585a57",
+  "geometryHash": "d77e0df5987e6dea",
   "textureHash": {
-    "crystal": "85f89c18a35af894"
+    "crystal": "5ee5075ba785a018"
   },
   "files": {
     "glb": "assets/kit/meshes/X_GlassTree_M_C.glb",
@@ -95,10 +95,10 @@
     "preview:crystal": "assets/kit/previews/X_GlassTree_M_C__crystal.png"
   },
   "timings": {
-    "build": 0.003,
-    "mesh": 0.031,
-    "bake": 0.204,
-    "render": 1.023
+    "build": 0.08,
+    "mesh": 0.093,
+    "bake": 0.197,
+    "render": 0.664
   },
   "roblox": {
     "model": null,

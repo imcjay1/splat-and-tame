@@ -23,7 +23,7 @@ def sock(g, x0, y, z, cols, ln=18, w0=7):
 
 def build(g, ctx):
     p = ctx.params
-    plinth(g, 5, 6, 4.5, 5, 3, "rock", seed=1)
+    plinth(g, 5, 6, 3.5, 4, 3, "rock", seed=1)
     pole(g, 5, 6, 3, 40, w=2, rings=(12,), ring_role="gold")
     g.box(4, 40, 5, 6, 42, 7, "gold")
     g.box(5, 36, 5, 8, 38, 7, "metal")

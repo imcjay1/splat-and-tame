@@ -24,21 +24,21 @@
     12.0
   ],
   "meshSizeStuds": [
-    12.0,
-    16.5,
-    10.5
+    9.0,
+    17.0,
+    9.5
   ],
   "pivotOffset": [
     -0.0,
-    -8.25,
-    -0.25
+    -8.5,
+    0.25
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 1144,
-  "budget": 1400,
+  "tris": 880,
+  "budget": 1800,
   "overBudget": false,
-  "voxelCount": 2913,
+  "voxelCount": 2833,
   "atlas": {
     "width": 512,
     "height": 256,
@@ -49,24 +49,44 @@
       "name": "X_Crystal_M_B",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 1144,
+      "tris": 872,
       "size": [
-        12.0,
-        16.5,
-        10.5
+        9.0,
+        17.0,
+        9.5
       ],
       "centre": [
         0.0,
-        8.25,
-        0.25
+        8.5,
+        -0.25
       ],
       "transparency": 0.0,
       "colour": null
+    },
+    {
+      "name": "X_Crystal_M_B_Glow",
+      "material": "Neon",
+      "textured": false,
+      "tris": 8,
+      "size": [
+        1.0,
+        7.0,
+        0.5
+      ],
+      "centre": [
+        0.5,
+        7.0,
+        -1.75
+      ],
+      "transparency": 0.0,
+      "colour": {
+        "crystal": "#9AD8FF"
+      }
     }
   ],
-  "geometryHash": "c5ead02501d888e3",
+  "geometryHash": "3ce251d6287d4633",
   "textureHash": {
-    "crystal": "8c4eff84dc06995a"
+    "crystal": "a5242c0b8d3b8652"
   },
   "files": {
     "glb": "assets/kit/meshes/X_Crystal_M_B.glb",
@@ -74,10 +94,10 @@
     "preview:crystal": "assets/kit/previews/X_Crystal_M_B__crystal.png"
   },
   "timings": {
-    "build": 0.017,
-    "mesh": 0.015,
-    "bake": 0.164,
-    "render": 0.985
+    "build": 0.003,
+    "mesh": 0.053,
+    "bake": 0.204,
+    "render": 1.247
   },
   "roblox": {
     "model": null,

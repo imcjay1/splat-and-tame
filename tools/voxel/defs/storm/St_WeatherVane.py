@@ -15,7 +15,7 @@ META = {
 
 def build(g, ctx):
     k = ctx.params["kind"]
-    plinth(g, 12, 12, 8, 8, 3, "rock", seed=1)
+    plinth(g, 12, 12, 6, 6, 3, "rock", seed=1)
     g.box(9, 3, 9, 15, 6, 15, "stone")
     pole(g, 12, 12, 6, 34, w=2, rings=(16, 24), ring_role="gold")
     g.box(3, 26, 11, 21, 27, 13, "metal"); g.box(11, 26, 3, 13, 27, 21, "metal")

@@ -19,7 +19,6 @@ def build(g, ctx):
     g.bricks(g.is_("stone"), ("stone", "stone.light", "rock", "stone"), length=6, height=4, seed=3)
     g.box(0, 2, 0, 32, 3, 32, None)
     g.box(0, 2, 0, 32, 3, 32, "stone")
-    g.speckle(g.exposed_top(), "rock.shade", 0.1, seed=4)
     pts = [(14, 0), (18, 6), (12, 12), (19, 18), (13, 24), (17, 32)]
     for (a, b) in zip(pts, pts[1:]):
         n = max(abs(b[1] - a[1]), 1)

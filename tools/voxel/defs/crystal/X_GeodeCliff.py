@@ -24,7 +24,6 @@ def build(g, ctx):
         front = 1 + (int(n[(x * 5) % W] * 3) % 2)
         g.box(x, 0, front, x + 1, top, D, "rock")
     g.strata([(3, "rock.shade"), (9, "rock"), (15, "stone"), (99, "rock")], wobble=1, scale=5, under=("rock",))
-    g.speckle(g.is_any("rock", "stone"), "rock.shade", 0.12, seed=1)
     g.grass_cap("grass", depth=2, drip=3, drip_chance=0.5, light_chance=0.2, under=("rock", "stone", "rock.shade"))
     role = ctx.params["role"]
     for (px, py, pw, ph) in ctx.params["pockets"]:

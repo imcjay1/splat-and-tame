@@ -15,31 +15,31 @@
   ],
   "voxelSize": 0.5,
   "voxels": [
-    26,
-    42,
-    26
+    36,
+    56,
+    36
   ],
   "footprintStuds": [
-    13.0,
-    21.0,
-    13.0
+    18.0,
+    28.0,
+    18.0
   ],
   "meshSizeStuds": [
-    13.0,
-    21.0,
-    13.0
+    12.5,
+    17.0,
+    10.0
   ],
   "pivotOffset": [
-    -0.0,
-    -10.5,
+    -1.75,
+    -8.5,
     -0.0
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 1344,
-  "budget": 2000,
+  "tris": 1322,
+  "budget": 2800,
   "overBudget": false,
-  "voxelCount": 4831,
+  "voxelCount": 1965,
   "atlas": {
     "width": 512,
     "height": 256,
@@ -50,15 +50,15 @@
       "name": "X_GlassTree_M_B",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 1324,
+      "tris": 1306,
       "size": [
-        13.0,
-        21.0,
-        13.0
+        12.5,
+        17.0,
+        10.0
       ],
       "centre": [
-        0.0,
-        10.5,
+        1.75,
+        8.5,
         0.0
       ],
       "transparency": 0.0,
@@ -68,16 +68,16 @@
       "name": "X_GlassTree_M_B_Glow",
       "material": "Neon",
       "textured": false,
-      "tris": 20,
+      "tris": 16,
       "size": [
-        3.0,
-        3.5,
-        6.0
+        8.5,
+        4.5,
+        4.5
       ],
       "centre": [
-        3.0,
-        17.75,
-        1.0
+        0.25,
+        14.25,
+        -0.25
       ],
       "transparency": 0.0,
       "colour": {
@@ -85,9 +85,9 @@
       }
     }
   ],
-  "geometryHash": "4373167aa4ba9000",
+  "geometryHash": "0735dcd2497be192",
   "textureHash": {
-    "crystal": "3624ba252e17da30"
+    "crystal": "1f0ed724a47cf12b"
   },
   "files": {
     "glb": "assets/kit/meshes/X_GlassTree_M_B.glb",
@@ -95,10 +95,10 @@
     "preview:crystal": "assets/kit/previews/X_GlassTree_M_B__crystal.png"
   },
   "timings": {
-    "build": 0.011,
-    "mesh": 0.015,
-    "bake": 0.173,
-    "render": 1.079
+    "build": 0.068,
+    "mesh": 0.106,
+    "bake": 0.383,
+    "render": 1.435
   },
   "roblox": {
     "model": null,

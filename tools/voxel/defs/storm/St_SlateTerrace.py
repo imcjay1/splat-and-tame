@@ -25,7 +25,6 @@ def build(g, ctx):
         else:
             g.box(0, 0, i * 8, 32, y1, 32, "rock")
     g.paint(g.exposed_top(), "stone")
-    g.speckle(g.exposed_top(), "stone.light", 0.12, seed=1)
     g.bricks(g.is_("rock"), ("rock", "rock.shade", "rock", "stone"), length=5, height=2, seed=2)
     g.grass_cap("grass", depth=1, drip=1, under=("rock",)) if False else None
     g.patches(g.exposed_top(), "grass", scale=4, threshold=0.66)

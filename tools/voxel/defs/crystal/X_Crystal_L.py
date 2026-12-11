@@ -1,5 +1,5 @@
-"""Large crystal cluster with a glowing vein down the main shard. About 20 x 28 x 20 studs.
-Variants: A ice blue, B lilac, C mixed. Anchor = bottom centre."""
+"""Large hero crystal: a tall faceted mother crystal with a glowing core slit, ringed by splayed satellites. About
+24 x 34 x 24 studs. Variants: A ice blue, B lilac, C mixed. Anchor = bottom centre."""
 import os
 import sys
 
@@ -8,12 +8,10 @@ from _crystal_helpers import *  # noqa: E402,F403
 
 META = {
     "name": "X_Crystal_L", "category": "rock", "tags": ["crystal", "decor", "solid"], "island": "crystal",
-    "islands": ["crystal"], "size": (40, 56, 40), "budget": 3000,
+    "islands": ["crystal"], "size": (48, 68, 48), "budget": 3500,
     "variants": {"A": {"roles": ["leaf"] * 5, "n": 5}, "B": {"roles": ["leaf_alt"] * 5, "n": 6}, "C": {"roles": ["leaf", "leaf_alt", "leaf", "leaf_alt", "leaf"], "n": 5}},
 }
 
 
 def build(g, ctx):
-    crystal_cluster(g, 20, 20, 18, 52, ctx.params["n"], ctx.params["roles"], base_h=5, seed=3, glow=True)
-    rubble(g, 20, 20, 18, 6, seed=2)
-    rock_skin(g)
+    cluster2(g, 24, 24, 22, 64, ctx.params["n"], ctx.params["roles"], base_h=4, seed=3, core=True, pk=0.5, mw=18)

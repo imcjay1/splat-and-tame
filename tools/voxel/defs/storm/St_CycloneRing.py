@@ -37,4 +37,3 @@ def build(g, ctx):
     for i in range(3):
         a = i * 2.1
         puff(g, int(23.5 + np.cos(a) * 9), 8 + i * 3, int(23.5 + np.sin(a) * 9), 4, 2, 4, "mist", ry_down=1, q=1, cut=1)
-    g.speckle(g.exposed_top() & g.is_("rock.shade"), "grass", 0.1, seed=3)

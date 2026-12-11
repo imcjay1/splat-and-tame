@@ -15,31 +15,31 @@
   ],
   "voxelSize": 0.5,
   "voxels": [
-    42,
-    66,
-    42
+    56,
+    84,
+    56
   ],
   "footprintStuds": [
-    21.0,
-    33.0,
-    21.0
+    28.0,
+    42.0,
+    28.0
   ],
   "meshSizeStuds": [
-    21.0,
-    32.5,
-    21.0
+    17.0,
+    25.5,
+    17.0
   ],
   "pivotOffset": [
-    -0.0,
-    -16.25,
+    -1.5,
+    -12.75,
     -0.0
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 2532,
-  "budget": 3000,
+  "tris": 3488,
+  "budget": 4500,
   "overBudget": false,
-  "voxelCount": 17920,
+  "voxelCount": 7261,
   "atlas": {
     "width": 512,
     "height": 512,
@@ -50,15 +50,15 @@
       "name": "X_GlassTree_L_B",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 2522,
+      "tris": 3472,
       "size": [
-        21.0,
-        32.5,
-        21.0
+        17.0,
+        25.5,
+        17.0
       ],
       "centre": [
-        0.0,
-        16.25,
+        1.5,
+        12.75,
         0.0
       ],
       "transparency": 0.0,
@@ -68,15 +68,15 @@
       "name": "X_GlassTree_L_B_Glow",
       "material": "Neon",
       "textured": false,
-      "tris": 10,
+      "tris": 16,
       "size": [
-        10.5,
-        7.0,
-        2.5
+        13.0,
+        4.0,
+        10.5
       ],
       "centre": [
-        3.25,
-        26.0,
+        2.5,
+        19.0,
         -0.25
       ],
       "transparency": 0.0,
@@ -85,9 +85,9 @@
       }
     }
   ],
-  "geometryHash": "7ecca95f8eb5a7c3",
+  "geometryHash": "ee93bc971234389a",
   "textureHash": {
-    "crystal": "6ff289da945a38ed"
+    "crystal": "94eb18641cad42c6"
   },
   "files": {
     "glb": "assets/kit/meshes/X_GlassTree_L_B.glb",
@@ -95,10 +95,10 @@
     "preview:crystal": "assets/kit/previews/X_GlassTree_L_B__crystal.png"
   },
   "timings": {
-    "build": 0.047,
-    "mesh": 0.067,
-    "bake": 0.29,
-    "render": 1.261
+    "build": 0.263,
+    "mesh": 0.291,
+    "bake": 0.894,
+    "render": 2.351
   },
   "roblox": {
     "model": null,

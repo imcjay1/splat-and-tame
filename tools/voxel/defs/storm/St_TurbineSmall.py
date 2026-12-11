@@ -16,7 +16,7 @@ META = {
 def build(g, ctx):
     p = ctx.params
     cx, cz = 14, 9
-    plinth(g, cx, cz, 6, 6, 2, "rock", seed=1)
+    plinth(g, cx, cz, 5, 5, 2, "rock", seed=1)
     for y in range(2, 30):
         hw = int(round(3 - 1.0 * (y - 2) / 28))
         g.chamfer_box(cx - hw, y, cz - hw, cx + hw, y + 1, cz + hw, p["t"][(y // 6) % 2], corner=1)

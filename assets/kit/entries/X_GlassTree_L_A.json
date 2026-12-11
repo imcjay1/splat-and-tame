@@ -15,31 +15,31 @@
   ],
   "voxelSize": 0.5,
   "voxels": [
-    42,
-    66,
-    42
+    56,
+    84,
+    56
   ],
   "footprintStuds": [
-    21.0,
-    33.0,
-    21.0
+    28.0,
+    42.0,
+    28.0
   ],
   "meshSizeStuds": [
-    21.0,
-    32.5,
-    21.0
+    17.0,
+    27.0,
+    16.5
   ],
   "pivotOffset": [
-    -0.0,
-    -16.25,
-    -0.0
+    -0.5,
+    -13.5,
+    0.25
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 2518,
-  "budget": 3000,
+  "tris": 3444,
+  "budget": 4500,
   "overBudget": false,
-  "voxelCount": 17912,
+  "voxelCount": 7186,
   "atlas": {
     "width": 512,
     "height": 512,
@@ -50,16 +50,16 @@
       "name": "X_GlassTree_L_A",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 2508,
+      "tris": 3428,
       "size": [
-        21.0,
-        32.5,
-        21.0
+        17.0,
+        27.0,
+        16.5
       ],
       "centre": [
-        0.0,
-        16.25,
-        0.0
+        0.5,
+        13.5,
+        -0.25
       ],
       "transparency": 0.0,
       "colour": null
@@ -68,16 +68,16 @@
       "name": "X_GlassTree_L_A_Glow",
       "material": "Neon",
       "textured": false,
-      "tris": 10,
+      "tris": 16,
       "size": [
-        8.5,
-        8.5,
-        12.0
+        6.0,
+        4.0,
+        8.5
       ],
       "centre": [
-        -1.75,
-        26.25,
-        2.0
+        -2.0,
+        21.0,
+        3.75
       ],
       "transparency": 0.0,
       "colour": {
@@ -85,9 +85,9 @@
       }
     }
   ],
-  "geometryHash": "1a8f43a0ba080ca9",
+  "geometryHash": "e151bdf5e6f0b634",
   "textureHash": {
-    "crystal": "f2aba11f9122e6f4"
+    "crystal": "c1dd62de4acc8be4"
   },
   "files": {
     "glb": "assets/kit/meshes/X_GlassTree_L_A.glb",
@@ -95,10 +95,10 @@
     "preview:crystal": "assets/kit/previews/X_GlassTree_L_A__crystal.png"
   },
   "timings": {
-    "build": 0.015,
-    "mesh": 0.064,
-    "bake": 0.224,
-    "render": 0.884
+    "build": 0.285,
+    "mesh": 0.292,
+    "bake": 0.82,
+    "render": 2.011
   },
   "roblox": {
     "model": null,

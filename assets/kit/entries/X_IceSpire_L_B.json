@@ -24,24 +24,24 @@
     14.0
   ],
   "meshSizeStuds": [
-    13.0,
+    11.0,
     34.5,
-    12.0
+    10.0
   ],
   "pivotOffset": [
-    -0.5,
+    -0.0,
     -17.25,
-    0.5
+    -0.5
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 1046,
+  "tris": 974,
   "budget": 2500,
   "overBudget": false,
-  "voxelCount": 7428,
+  "voxelCount": 6479,
   "atlas": {
     "width": 512,
-    "height": 512,
+    "height": 256,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -49,16 +49,16 @@
       "name": "X_IceSpire_L_B",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 1030,
+      "tris": 958,
       "size": [
-        13.0,
+        11.0,
         34.5,
-        12.0
+        10.0
       ],
       "centre": [
-        0.5,
+        0.0,
         17.25,
-        -0.5
+        0.5
       ],
       "transparency": 0.0,
       "colour": null
@@ -84,9 +84,9 @@
       }
     }
   ],
-  "geometryHash": "0d8e302604e32ca9",
+  "geometryHash": "49c69d0e68387898",
   "textureHash": {
-    "crystal": "bc8a7009589a5411"
+    "crystal": "ffc23916a33cf93e"
   },
   "files": {
     "glb": "assets/kit/meshes/X_IceSpire_L_B.glb",
@@ -94,10 +94,10 @@
     "preview:crystal": "assets/kit/previews/X_IceSpire_L_B__crystal.png"
   },
   "timings": {
-    "build": 0.026,
-    "mesh": 0.04,
-    "bake": 0.124,
-    "render": 0.553
+    "build": 0.049,
+    "mesh": 0.054,
+    "bake": 0.223,
+    "render": 1.086
   },
   "roblox": {
     "model": null,

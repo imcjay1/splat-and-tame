@@ -19,7 +19,6 @@ def build(g, ctx):
     g.box(0, 0, 9, 16, 62, 16, "rock")
     g.box(1, 62, 8, 15, 66, 16, "rock")
     g.strata([(3, "rock.shade"), (20, "rock"), (40, "rock"), (99, "stone")], wobble=1, scale=4, under=("rock",))
-    g.speckle(g.is_("rock"), "rock.shade", 0.1, seed=1)
     g.box(0, 62, 6, 16, 66, 10, "stone")  # lip overhanging the fall
     # ice curtain: 2-wide columns that hang from the lip to the pool, bulging every so often
     for i, x in enumerate(range(1, 15, 2)):

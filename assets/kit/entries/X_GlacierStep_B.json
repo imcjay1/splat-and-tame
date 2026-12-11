@@ -16,30 +16,30 @@
   "voxelSize": 0.5,
   "voxels": [
     64,
-    52,
+    56,
     48
   ],
   "footprintStuds": [
     32.0,
-    26.0,
+    28.0,
     24.0
   ],
   "meshSizeStuds": [
-    32.0,
-    26.0,
+    29.0,
+    28.0,
     24.0
   ],
   "pivotOffset": [
-    -0.0,
-    -13.0,
+    1.0,
+    -14.0,
     -0.0
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 870,
+  "tris": 880,
   "budget": 4500,
   "overBudget": false,
-  "voxelCount": 79753,
+  "voxelCount": 57389,
   "atlas": {
     "width": 1024,
     "height": 512,
@@ -50,15 +50,15 @@
       "name": "X_GlacierStep_B",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 864,
+      "tris": 868,
       "size": [
-        32.0,
-        26.0,
+        29.0,
+        28.0,
         24.0
       ],
       "centre": [
-        0.0,
-        13.0,
+        -1.0,
+        14.0,
         0.0
       ],
       "transparency": 0.0,
@@ -68,16 +68,16 @@
       "name": "X_GlacierStep_B_Glow",
       "material": "Neon",
       "textured": false,
-      "tris": 6,
+      "tris": 12,
       "size": [
-        14.0,
-        13.5,
-        13.0
+        12.0,
+        24.5,
+        16.5
       ],
       "centre": [
-        -2.0,
-        11.25,
-        -5.5
+        -3.0,
+        15.75,
+        0.25
       ],
       "transparency": 0.0,
       "colour": {
@@ -85,9 +85,9 @@
       }
     }
   ],
-  "geometryHash": "52609c64192c9e7b",
+  "geometryHash": "bb7e4396d49a3167",
   "textureHash": {
-    "crystal": "85935d0d32fc9456"
+    "crystal": "478bd9953d920568"
   },
   "files": {
     "glb": "assets/kit/meshes/X_GlacierStep_B.glb",
@@ -95,10 +95,10 @@
     "preview:crystal": "assets/kit/previews/X_GlacierStep_B__crystal.png"
   },
   "timings": {
-    "build": 0.133,
-    "mesh": 0.081,
-    "bake": 0.168,
-    "render": 1.342
+    "build": 0.242,
+    "mesh": 0.213,
+    "bake": 0.503,
+    "render": 2.729
   },
   "roblox": {
     "model": null,

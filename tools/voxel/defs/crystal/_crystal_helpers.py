@@ -87,15 +87,26 @@ def mound(g, cx, cz, rx, rz, h, role="rock", y0=0, seed=0, wobble=0.1, th=2, shr
     return m
 
 
+def edge_hi(g, mask_roles, to):
+    """Edge highlight: top-facing cells of `mask_roles` that sit on a silhouette edge (an open horizontal neighbour) go
+    to `to`. Crisp and readable, unlike speckle."""
+    m = g.is_any(*mask_roles) & g.exposed_top()
+    s = g.solid
+    open_n = np.zeros(g.shape, bool)
+    for ax, sh in ((0, 1), (0, -1), (2, 1), (2, -1)):
+        open_n |= ~np.roll(s, sh, axis=ax)
+    g.paint(m & open_n, to)
+
+
 def rock_skin(g, frost_depth=1, drip=2):
-    """Banded rock with a frost cap: shade at the foot, rock in the middle, stone on top, frost on the top faces."""
+    """Banded rock: three big bands (shade foot, rock, stone top) with a frost cap and bright edge highlights."""
     m = g.is_any("rock")
     if m.any():
-        g.strata([(2, "rock.shade"), (5, "rock"), (99, "rock")], wobble=1, scale=4, under=("rock",))
-        g.speckle(g.is_("rock"), "rock.shade", 0.12, seed=1)
-        g.speckle(g.is_("rock"), "rock.light", 0.07, seed=2)
+        g.strata([(3, "rock.shade"), (9, "rock"), (99, "rock")], wobble=0, scale=6, under=("rock",))
     g.grass_cap("grass", depth=frost_depth, drip=drip, drip_chance=0.5, light_chance=0.25, shade_chance=0.1,
                 under=("rock", "rock.shade", "rock.light", "stone"))
+    edge_hi(g, ("grass",), "grass.light")
+    edge_hi(g, ("rock", "stone"), "rock.light")
 
 
 def diamond(g, cx, cy, cz, rx, ry, rz, role, tip=None, ry_down=None, q=2):
@@ -225,3 +236,106 @@ def glass_tree(g, cx, cz, roles, trunk_h, cy, big, small, tw=4):
         x, z = cx + int(round(np.cos(a) * big * 0.7)), cz + int(round(np.sin(a) * big * 0.7))
         icicle(g, x, z, cy - int(big * 0.55), 3, int(rng.integers(4, 8)), role=roles[i % 2])
     glow_dots(g, g.exposed_side() & (g.Y > cy) & g.is_any("leaf", "leaf_alt", "leaf.light", "leaf_alt.light"), 4, seed=1)
+
+
+def facet_shard(g, cx, cz, y0, w, d, h, role="leaf", lean=(0, 0), slant=1, tipn=None, tip="trim", core=False, q=2):
+    """Faceted crystal: a w x d prism leaning by `lean` voxels over its height (stepped every `q` layers) that ends in
+    an ANGLED tip: `tipn` layers each narrower than the last, all pushed to one side (`slant` +1 or -1) so the top
+    reads as a sloped cut with a point, not a flat block. Three-tone sides (lit front, shaded right and foot). `core`
+    inlays a Neon slit up the front face. Returns (x, y, z) of the apex."""
+    light, mid, shade = ramp(role)
+    tipn = max(3, int(h * 0.24)) if tipn is None else tipn
+    bh = max(1, h - tipn)
+    ox = oz = 0
+    for i in range(bh):
+        t = i / max(1, h - 1)
+        iq = i // q * q / max(1, h - 1)
+        ox, oz = int(round(lean[0] * iq)), int(round(lean[1] * iq))
+        x0, z0 = cx - w // 2 + ox, cz - d // 2 + oz
+        cut = 1 if min(w, d) >= 5 else 0
+        base = shade if i < max(1, min(3, h // 9)) else mid
+        lay(g, x0, y0 + i, z0, x0 + w, z0 + d, base, cut)
+        if w >= 3 and base == mid:
+            g.box(x0 + cut, y0 + i, z0, x0 + w - 1, y0 + i + 1, z0 + 1, light)
+        if w >= 3:
+            g.box(x0 + w - 1, y0 + i, z0 + cut, x0 + w, y0 + i + 1, z0 + d - cut, shade)
+        if core and w >= 6 and int(h * 0.18) <= i < int(h * 0.62):
+            gx = x0 + w // 2
+            g.set(gx - 1, y0 + i, z0, shade)
+            g.set(gx + 1, y0 + i, z0, shade)
+            g.set(gx, y0 + i, z0, "glow")
+    x0, z0 = cx - w // 2 + ox, cz - d // 2 + oz
+    top = (cx, y0 + bh, cz)
+    for j in range(tipn):
+        f = (j + 1) / (tipn + 1)
+        wj, dj = max(1, int(round(w * (1 - f)))), max(1, int(round(d * (1 - 0.65 * f))))
+        xj = x0 + (w - wj if slant > 0 else 0)
+        zj = z0 + (d - dj) // 2
+        last = j == tipn - 1
+        lay(g, xj, y0 + bh + j, zj, xj + wj, zj + dj, tip if (last and tip) else (light if j < tipn - 1 else mid), 0)
+        if wj >= 2 and not last:
+            g.box(xj + (wj - 1 if slant > 0 else 0), y0 + bh + j, zj, xj + (wj if slant > 0 else 1), y0 + bh + j + 1, zj + dj, shade)
+        top = (xj + wj // 2, y0 + bh + j, zj + dj // 2)
+    return top
+
+
+def cluster2(g, cx, cz, rad, hmain, n, roles, base_h=3, seed=0, core=False, spread=0.28, pk=0.62, mw=None):
+    """Hero crystal cluster: a small frosted footing, one tall faceted mother crystal (optional glow core) and `n`
+    satellites that splay outward with alternating tip slants, plus two low stubs."""
+    rng = np.random.default_rng(g.seed + seed)
+    mound(g, cx, cz, rad * pk, rad * pk * 0.9, base_h, "rock", seed=seed + 1)
+    mw = mw or max(5, int(hmain * 0.3))
+    facet_shard(g, cx, cz, base_h - 1, mw, max(4, int(mw * 0.8)), hmain, roles[0], lean=(int(rng.integers(-2, 3)), -1), slant=1, core=core)
+    a0 = rng.random() * 6.2832
+    for i in range(n):
+        a = a0 + 6.2832 * i / n + rng.uniform(-0.2, 0.2)
+        r = rad * rng.uniform(0.38, 0.55)
+        h = int(hmain * rng.uniform(0.36, 0.72))
+        w = max(3, int(h * 0.3))
+        c, s = np.cos(a), np.sin(a)
+        facet_shard(g, cx + int(round(r * c)), cz + int(round(r * s)), base_h - 1, w, max(3, w - 1), h,
+                    roles[(i + 1) % len(roles)], lean=(c * h * spread, s * h * spread), slant=1 if i % 2 else -1)
+    for i in range(2):
+        a = a0 + 3.3 + i * 2.2
+        r = rad * 0.72
+        h = max(5, int(hmain * 0.18))
+        facet_shard(g, cx + int(round(r * np.cos(a))), cz + int(round(r * np.sin(a))), 0, max(3, h // 3), max(3, h // 3), h,
+                    roles[(i + 2) % len(roles)], lean=(np.cos(a) * 3, np.sin(a) * 3), slant=1 - 2 * i)
+    rock_skin(g)
+
+
+def lobe(g, x, y, z, h, roles, rng, spread=3, n=3, w=5):
+    """A crown lobe: 1 tall faceted crystal and `n` shorter ones splayed round it, every tip slanted a different way."""
+    facet_shard(g, x, z, y, w, max(3, w - 1), h, roles[0], lean=(int(rng.integers(-1, 2)), int(rng.integers(-1, 2))), slant=1)
+    for i in range(n):
+        a = 6.2832 * i / n + rng.uniform(0, 1.0)
+        c, s = np.cos(a), np.sin(a)
+        hh = int(h * rng.uniform(0.55, 0.8))
+        facet_shard(g, x + int(round(c * 3)), z + int(round(s * 3)), y, max(3, w - 2), max(3, w - 2), hh, roles[(i + 1) % len(roles)],
+                    lean=(c * 5, s * 5), slant=1 if i % 2 else -1)
+
+
+def glass_tree2(g, cx, cz, roles, trunk_h, tw, nl, limb_h, lobe_h, reach, seed=0, w=5):
+    """Glass tree: stocky faceted trunk, `nl` branching glass limbs that lean out (stepped), each carrying a lobe of
+    faceted crystals; irregular on purpose. Frosted footing and a couple of glow accents."""
+    rng = np.random.default_rng(g.seed + seed)
+    mound(g, cx, cz, tw * 1.7, tw * 1.5, 3, "rock", seed=seed + 2, th=1, shrink=0.2)
+    ox = 2
+    facet_shard(g, cx, cz, 2, tw + 1, tw, trunk_h, roles[0], lean=(ox, 1), slant=1, tipn=1, tip=None, q=3)
+    tx, tz = cx + ox, cz + 1
+    ty = trunk_h + 1
+    a0 = rng.random() * 6.2832
+    for i in range(nl):
+        a = a0 + 6.2832 * i / nl + rng.uniform(-0.3, 0.3)
+        c, s = np.cos(a), np.sin(a)
+        rr = reach * rng.uniform(0.8, 1.15)
+        lh = int(limb_h * rng.uniform(0.85, 1.15))
+        y0 = ty - int(rng.integers(5, 9))
+        lw = max(3, tw - 1)
+        facet_shard(g, tx, tz, y0, lw, lw, lh, roles[(i + 1) % 2], lean=(c * rr, s * rr), slant=1, tipn=1, tip=None, q=2)
+        ex, ez = tx + int(round(c * rr)), tz + int(round(s * rr))
+        lobe(g, ex, y0 + lh, ez, int(lobe_h * rng.uniform(0.8, 1.15)), [roles[(i + 1) % 2], roles[i % 2]], rng, n=3, w=w)
+    lobe(g, tx, ty, tz, int(lobe_h * 1.25), roles, rng, n=4, w=w + 1)
+    g.grass_cap("grass", depth=1, drip=1, under=("rock",))
+    edge_hi(g, ("grass",), "grass.light")
+    glow_dots(g, g.exposed_side() & (g.Y > ty + 4) & g.is_any("leaf", "leaf_alt", "leaf.light", "leaf_alt.light"), 5, seed=1)

@@ -14,7 +14,7 @@ import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(os.path.dirname(HERE), "crystal"))
 sys.path.insert(0, os.path.dirname(os.path.dirname(HERE)))
-from _crystal_helpers import lay, glow_dots  # noqa: E402,F401
+from _crystal_helpers import lay, glow_dots, edge_hi  # noqa: E402,F401
 from voxkit import noise  # noqa: E402,F401
 
 TONES = {"light": ("snow", "trim", "stone.light"), "dark": ("stone.light", "stone", "rock"),
@@ -45,12 +45,12 @@ def puff(g, cx, cy, cz, rx, ry, rz, tone="light", ry_down=None, q=2, cut=3, flat
 
 
 def slate_skin(g, moss=True, drip=2):
-    """Banded slate with storm-moss on the top faces."""
-    g.strata([(2, "rock.shade"), (7, "rock"), (13, "rock"), (99, "stone")], wobble=1, scale=5, under=("rock",))
-    g.speckle(g.is_("rock"), "rock.shade", 0.08, seed=1)
-    g.speckle(g.is_any("rock", "stone"), "stone.light", 0.04, seed=2)
+    """Slate in three big bands (dark foot, mid, pale top), a moss cap and bright edge highlights. No speckle."""
+    g.strata([(3, "rock.shade"), (9, "rock"), (99, "stone")], wobble=0, scale=6, under=("rock",))
     if moss:
         g.grass_cap("grass", depth=1, drip=drip, drip_chance=0.45, light_chance=0.25, shade_chance=0.1, under=("rock", "stone"))
+    edge_hi(g, ("grass",), "grass.light")
+    edge_hi(g, ("rock", "stone"), "stone.light")
 
 
 def plinth(g, cx, cz, rx, rz, h=3, role="rock", seed=0, th=1, shrink=0.2):

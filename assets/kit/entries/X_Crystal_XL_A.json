@@ -14,31 +14,31 @@
   ],
   "voxelSize": 0.5,
   "voxels": [
-    64,
-    84,
-    64
+    80,
+    108,
+    80
   ],
   "footprintStuds": [
-    32.0,
-    42.0,
-    32.0
+    40.0,
+    54.0,
+    40.0
   ],
   "meshSizeStuds": [
-    28.5,
-    42.0,
-    29.0
+    35.5,
+    54.0,
+    33.5
   ],
   "pivotOffset": [
-    0.25,
-    -21.0,
-    1.0
+    -2.25,
+    -27.0,
+    0.25
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 4490,
-  "budget": 5000,
+  "tris": 5468,
+  "budget": 6000,
   "overBudget": false,
-  "voxelCount": 50938,
+  "voxelCount": 145642,
   "atlas": {
     "width": 1024,
     "height": 1024,
@@ -49,16 +49,16 @@
       "name": "X_Crystal_XL_A",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 4464,
+      "tris": 5462,
       "size": [
-        28.5,
-        42.0,
-        29.0
+        35.5,
+        54.0,
+        33.5
       ],
       "centre": [
-        -0.25,
-        21.0,
-        -1.0
+        2.25,
+        27.0,
+        -0.25
       ],
       "transparency": 0.0,
       "colour": null
@@ -67,15 +67,15 @@
       "name": "X_Crystal_XL_A_Glow",
       "material": "Neon",
       "textured": false,
-      "tris": 26,
+      "tris": 6,
       "size": [
         1.0,
-        14.5,
+        23.0,
         0.5
       ],
       "centre": [
         0.5,
-        17.25,
+        22.5,
         -5.25
       ],
       "transparency": 0.0,
@@ -84,9 +84,9 @@
       }
     }
   ],
-  "geometryHash": "317d510b872c955c",
+  "geometryHash": "33329697f1a8106d",
   "textureHash": {
-    "crystal": "c4a81d3cc4b8a8a7"
+    "crystal": "cc613d48c5138c20"
   },
   "files": {
     "glb": "assets/kit/meshes/X_Crystal_XL_A.glb",
@@ -94,10 +94,10 @@
     "preview:crystal": "assets/kit/previews/X_Crystal_XL_A__crystal.png"
   },
   "timings": {
-    "build": 0.414,
-    "mesh": 0.322,
-    "bake": 0.871,
-    "render": 2.333
+    "build": 0.821,
+    "mesh": 0.819,
+    "bake": 1.921,
+    "render": 5.144
   },
   "roblox": {
     "model": null,

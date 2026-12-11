@@ -15,7 +15,7 @@ META = {
 
 def build(g, ctx):
     p = ctx.params
-    plinth(g, 16, 16, 15.5, 15.5, 3, "rock", seed=1)
+    plinth(g, 16, 16, 11, 11, 3, "rock", seed=1)
     H0, H1 = 3, 52
     for (sx, sz) in ((-1, -1), (1, -1), (-1, 1), (1, 1)):
         for y in range(H0, H1):

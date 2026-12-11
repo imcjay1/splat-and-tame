@@ -36,7 +36,7 @@
   "groundY": null,
   "closedSides": [],
   "tris": 426,
-  "budget": 1200,
+  "budget": 1500,
   "overBudget": false,
   "voxelCount": 2748,
   "atlas": {
@@ -66,7 +66,7 @@
   ],
   "geometryHash": "cc7f22f27c8be450",
   "textureHash": {
-    "crystal": "9a5dd03f1edc5fcc"
+    "crystal": "525a1070805c4877"
   },
   "files": {
     "glb": "assets/kit/meshes/X_SnowDrift_A.glb",
@@ -74,10 +74,10 @@
     "preview:crystal": "assets/kit/previews/X_SnowDrift_A__crystal.png"
   },
   "timings": {
-    "build": 0.006,
-    "mesh": 0.002,
-    "bake": 0.065,
-    "render": 0.78
+    "build": 0.021,
+    "mesh": 0.012,
+    "bake": 0.098,
+    "render": 1.511
   },
   "roblox": {
     "model": null,

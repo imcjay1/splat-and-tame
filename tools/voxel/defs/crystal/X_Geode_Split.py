@@ -29,7 +29,6 @@ def build(g, ctx):
         c = max(1, int(rad * 0.42))
         g.chamfer_box(R - rad, y, R - rad, R + rad, y + 1, R + rad, "rock", corner=c)
     g.strata([(3, "rock.shade"), (ycut - 4, "rock"), (99, "stone")], wobble=1, scale=5, under=("rock",))
-    g.speckle(g.is_("rock"), "rock.shade", 0.12, seed=1)
     # cavity: carve the top, line it with pale stone, floor in dusty violet
     depth = int(H * 0.22)
     ycav = ycut - depth

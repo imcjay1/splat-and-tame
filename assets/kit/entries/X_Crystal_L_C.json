@@ -14,33 +14,33 @@
   ],
   "voxelSize": 0.5,
   "voxels": [
-    40,
-    56,
-    40
+    48,
+    68,
+    48
   ],
   "footprintStuds": [
-    20.0,
-    28.0,
-    20.0
+    24.0,
+    34.0,
+    24.0
   ],
   "meshSizeStuds": [
-    19.5,
-    28.0,
-    17.5
+    23.5,
+    33.5,
+    20.0
   ],
   "pivotOffset": [
     0.25,
-    -14.0,
-    0.75
+    -16.75,
+    -0.0
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 2376,
-  "budget": 3000,
+  "tris": 2772,
+  "budget": 3500,
   "overBudget": false,
-  "voxelCount": 13824,
+  "voxelCount": 29351,
   "atlas": {
-    "width": 512,
+    "width": 1024,
     "height": 512,
     "texelsPerVoxel": 4
   },
@@ -49,16 +49,16 @@
       "name": "X_Crystal_L_C",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 2360,
+      "tris": 2764,
       "size": [
-        19.5,
-        28.0,
-        17.5
+        23.5,
+        33.5,
+        20.0
       ],
       "centre": [
         -0.25,
-        14.0,
-        -0.75
+        16.75,
+        0.0
       ],
       "transparency": 0.0,
       "colour": null
@@ -67,16 +67,16 @@
       "name": "X_Crystal_L_C_Glow",
       "material": "Neon",
       "textured": false,
-      "tris": 16,
+      "tris": 8,
       "size": [
-        0.5,
-        9.5,
+        1.0,
+        14.0,
         0.5
       ],
       "centre": [
-        0.25,
-        11.25,
-        -3.25
+        0.0,
+        14.0,
+        -3.75
       ],
       "transparency": 0.0,
       "colour": {
@@ -84,9 +84,9 @@
       }
     }
   ],
-  "geometryHash": "aed8aa25d2a26b9d",
+  "geometryHash": "a5058d700df93589",
   "textureHash": {
-    "crystal": "88fb9857e6ba55f2"
+    "crystal": "84b885bba1649aa1"
   },
   "files": {
     "glb": "assets/kit/meshes/X_Crystal_L_C.glb",
@@ -94,10 +94,10 @@
     "preview:crystal": "assets/kit/previews/X_Crystal_L_C__crystal.png"
   },
   "timings": {
-    "build": 0.099,
-    "mesh": 0.094,
-    "bake": 0.373,
-    "render": 1.311
+    "build": 0.081,
+    "mesh": 0.153,
+    "bake": 0.583,
+    "render": 2.473
   },
   "roblox": {
     "model": null,

@@ -27,7 +27,6 @@ def build(g, ctx):
             g.box(cx - h, y, 0, cx + h, y + 1, D, None)
             top = y
     g.strata([(3, "rock.shade"), (14, "rock"), (26, "stone"), (99, "rock")], wobble=1, scale=5, under=("rock",))
-    g.speckle(g.is_any("rock", "stone"), "rock.shade", 0.1, seed=1)
     g.paint(g.solid & (g.Y < 2), "rock.shade")
     rng = ctx.rng
     for x in range(cx - 8, cx + 9, 4):

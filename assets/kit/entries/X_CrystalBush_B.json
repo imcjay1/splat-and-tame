@@ -25,22 +25,22 @@
   "meshSizeStuds": [
     8.5,
     6.5,
-    7.5
+    6.5
   ],
   "pivotOffset": [
     -0.25,
     -3.25,
-    0.25
+    -0.25
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 596,
+  "tris": 568,
   "budget": 700,
   "overBudget": false,
-  "voxelCount": 668,
+  "voxelCount": 555,
   "atlas": {
     "width": 256,
-    "height": 256,
+    "height": 128,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -48,24 +48,24 @@
       "name": "X_CrystalBush_B",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 596,
+      "tris": 568,
       "size": [
         8.5,
         6.5,
-        7.5
+        6.5
       ],
       "centre": [
         0.25,
         3.25,
-        -0.25
+        0.25
       ],
       "transparency": 0.0,
       "colour": null
     }
   ],
-  "geometryHash": "72090ea09c4ce65d",
+  "geometryHash": "254d6e0d4bd3963e",
   "textureHash": {
-    "crystal": "68a5a6e0deceb101"
+    "crystal": "a04111d6e3a9e09a"
   },
   "files": {
     "glb": "assets/kit/meshes/X_CrystalBush_B.glb",
@@ -73,10 +73,10 @@
     "preview:crystal": "assets/kit/previews/X_CrystalBush_B__crystal.png"
   },
   "timings": {
-    "build": 0.002,
-    "mesh": 0.001,
-    "bake": 0.126,
-    "render": 0.975
+    "build": 0.097,
+    "mesh": 0.034,
+    "bake": 0.114,
+    "render": 2.113
   },
   "roblox": {
     "model": null,

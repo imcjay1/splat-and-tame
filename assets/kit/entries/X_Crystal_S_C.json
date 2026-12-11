@@ -24,24 +24,24 @@
     8.0
   ],
   "meshSizeStuds": [
-    8.0,
+    6.5,
     10.5,
-    7.0
+    6.5
   ],
   "pivotOffset": [
-    -0.0,
+    -0.25,
     -5.25,
-    -0.5
+    -0.25
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 524,
+  "tris": 388,
   "budget": 900,
   "overBudget": false,
-  "voxelCount": 854,
+  "voxelCount": 758,
   "atlas": {
     "width": 256,
-    "height": 256,
+    "height": 128,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -49,24 +49,24 @@
       "name": "X_Crystal_S_C",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 524,
+      "tris": 388,
       "size": [
-        8.0,
+        6.5,
         10.5,
-        7.0
+        6.5
       ],
       "centre": [
-        0.0,
+        0.25,
         5.25,
-        0.5
+        0.25
       ],
       "transparency": 0.0,
       "colour": null
     }
   ],
-  "geometryHash": "a0d1c6880feeb6f9",
+  "geometryHash": "09f2df04b03bbdaf",
   "textureHash": {
-    "crystal": "034c6b3e77f2c280"
+    "crystal": "2191d754f80d7bee"
   },
   "files": {
     "glb": "assets/kit/meshes/X_Crystal_S_C.glb",
@@ -74,10 +74,10 @@
     "preview:crystal": "assets/kit/previews/X_Crystal_S_C__crystal.png"
   },
   "timings": {
-    "build": 0.006,
+    "build": 0.025,
     "mesh": 0.001,
-    "bake": 0.047,
-    "render": 0.766
+    "bake": 0.088,
+    "render": 0.841
   },
   "roblox": {
     "model": null,

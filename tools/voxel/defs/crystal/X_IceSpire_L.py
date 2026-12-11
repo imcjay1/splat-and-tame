@@ -16,7 +16,7 @@ META = {
 
 def build(g, ctx):
     k, r = ctx.params["kind"], ctx.params["roles"]
-    mound(g, 14, 14, 13, 12, 4, "rock", seed=1)
+    mound(g, 14, 14, 9, 8, 4, "rock", seed=1)
     if k == "single":
         shard(g, 14, 14, 3, 11, 70, lean=(2, 0), role=r[0], taper_from=0.7, glow=True, pt=1.0)
         shard(g, 6, 18, 3, 5, 22, lean=(-4, 2), role=r[1])

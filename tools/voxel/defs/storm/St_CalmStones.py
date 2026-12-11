@@ -25,4 +25,3 @@ def build(g, ctx):
         g.box(x, 8, z - 2, x + 1, 14, z - 1, "glow") if i % 2 == 0 else g.box(x - 2, 9, z, x - 1, 13, z + 1, "glow")
     if ctx.params.get("altar"):
         g.chamfer_box(8, 3, 8, 17, 6, 17, "rock", corner=2); g.box(10, 6, 10, 15, 7, 15, "glow")
-    g.patches(g.solid & (g.Y < 5), "grass", scale=3, threshold=0.55)
