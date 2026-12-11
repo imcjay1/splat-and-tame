@@ -1,0 +1,208 @@
+{
+  "name": "T_Massif_Mass_64_D",
+  "kitId": "T_Massif_Mass_64_D",
+  "def": "tools/voxel/defs/terrain/T_Massif_Mass_64.py",
+  "variant": "D",
+  "group": "terrain",
+  "category": "cliff",
+  "example": false,
+  "tier": "T",
+  "texture": "unique",
+  "tags": [
+    "terrain",
+    "massif",
+    "solid"
+  ],
+  "solid": true,
+  "island": "any",
+  "palettes": [
+    "meadow",
+    "candy",
+    "crystal",
+    "storm"
+  ],
+  "voxelSize": 1.0,
+  "voxels": [
+    64,
+    48,
+    64
+  ],
+  "span": 64,
+  "footprintStuds": [
+    64.0,
+    48.0,
+    64.0
+  ],
+  "meshSizeStuds": [
+    64.0,
+    48.0,
+    64.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -24.0,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 812,
+  "budget": 4000,
+  "overBudget": false,
+  "voxelCount": 128209,
+  "roles": [
+    "grass",
+    "grass.light",
+    "grass.shade",
+    "rock",
+    "rock.shade",
+    "stone",
+    "stone.light"
+  ],
+  "atlas": {
+    "width": 1024,
+    "height": 512,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "T_Massif_Mass_64_D",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 812,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        64.0,
+        48.0,
+        64.0
+      ],
+      "centre": [
+        0.0,
+        24.0,
+        0.0
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [
+    {
+      "c": [
+        0.0,
+        16.0,
+        0.0
+      ],
+      "s": [
+        64.0,
+        32.0,
+        64.0
+      ]
+    },
+    {
+      "c": [
+        -12.0,
+        36.0,
+        -12.0
+      ],
+      "s": [
+        24.0,
+        8.0,
+        8.0
+      ]
+    },
+    {
+      "c": [
+        -8.0,
+        36.0,
+        8.0
+      ],
+      "s": [
+        32.0,
+        8.0,
+        16.0
+      ]
+    },
+    {
+      "c": [
+        -4.0,
+        36.0,
+        -4.0
+      ],
+      "s": [
+        24.0,
+        8.0,
+        8.0
+      ]
+    },
+    {
+      "c": [
+        8.0,
+        36.0,
+        20.0
+      ],
+      "s": [
+        16.0,
+        8.0,
+        8.0
+      ]
+    },
+    {
+      "c": [
+        16.0,
+        36.0,
+        12.0
+      ],
+      "s": [
+        16.0,
+        8.0,
+        8.0
+      ]
+    },
+    {
+      "c": [
+        -12.0,
+        44.0,
+        -4.0
+      ],
+      "s": [
+        8.0,
+        8.0,
+        8.0
+      ]
+    },
+    {
+      "c": [
+        12.0,
+        44.0,
+        12.0
+      ],
+      "s": [
+        8.0,
+        8.0,
+        8.0
+      ]
+    }
+  ],
+  "geometryHash": "0455d3e7d1b60129",
+  "glbHash": "a09734053afdc56c",
+  "textureHash": {
+    "meadow": "898a93f526e327c1",
+    "candy": "b742ef11c636f9fa",
+    "crystal": "3cf25bd626a3bdd0",
+    "storm": "1f7d98ddf7662fd1"
+  },
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/T_Massif_Mass_64_D.glb",
+    "texture:meadow": "assets/kit/textures/T_Massif_Mass_64_D__meadow.png",
+    "texture:candy": "assets/kit/textures/T_Massif_Mass_64_D__candy.png",
+    "texture:crystal": "assets/kit/textures/T_Massif_Mass_64_D__crystal.png",
+    "texture:storm": "assets/kit/textures/T_Massif_Mass_64_D__storm.png"
+  },
+  "timings": {
+    "build": 0.246,
+    "mesh": 0.119,
+    "bake": 1.244,
+    "render": 1.66
+  }
+}

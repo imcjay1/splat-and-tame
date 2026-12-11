@@ -1,0 +1,128 @@
+{
+  "name": "T_Terrace8_CornerOut_A",
+  "kitId": "T_Terrace8_CornerOut_A",
+  "def": "tools/voxel/defs/terrain/T_Terrace8_CornerOut.py",
+  "variant": "A",
+  "group": "terrain",
+  "category": "cliff",
+  "example": false,
+  "tier": "T",
+  "texture": "unique",
+  "tags": [
+    "terrain",
+    "terrace",
+    "walkable",
+    "solid"
+  ],
+  "solid": true,
+  "island": "any",
+  "palettes": [
+    "meadow",
+    "candy",
+    "crystal",
+    "storm"
+  ],
+  "voxelSize": 1.0,
+  "voxels": [
+    8,
+    8,
+    8
+  ],
+  "span": 8,
+  "footprintStuds": [
+    8.0,
+    8.0,
+    8.0
+  ],
+  "meshSizeStuds": [
+    8.0,
+    8.0,
+    8.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -4.0,
+    -0.0
+  ],
+  "groundY": 8.0,
+  "closedSides": [
+    "+x",
+    "+z"
+  ],
+  "tris": 32,
+  "budget": 900,
+  "overBudget": false,
+  "voxelCount": 348,
+  "roles": [
+    "grass",
+    "grass.shade",
+    "rock",
+    "rock.shade",
+    "soil",
+    "stone",
+    "stone.light"
+  ],
+  "atlas": {
+    "width": 128,
+    "height": 64,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "T_Terrace8_CornerOut_A",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 32,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        8.0,
+        8.0,
+        8.0
+      ],
+      "centre": [
+        0.0,
+        4.0,
+        0.0
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [
+    {
+      "c": [
+        0.0,
+        4.0,
+        0.0
+      ],
+      "s": [
+        8.0,
+        8.0,
+        8.0
+      ]
+    }
+  ],
+  "geometryHash": "ce186e3025468c70",
+  "glbHash": "9d6d238da5c00b2a",
+  "textureHash": {
+    "meadow": "8165a78b6ea35bbc",
+    "candy": "553d116ce9db327b",
+    "crystal": "df5bd5257841eed6",
+    "storm": "9beefd3678d9e956"
+  },
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/T_Terrace8_CornerOut_A.glb",
+    "texture:meadow": "assets/kit/textures/T_Terrace8_CornerOut_A__meadow.png",
+    "texture:candy": "assets/kit/textures/T_Terrace8_CornerOut_A__candy.png",
+    "texture:crystal": "assets/kit/textures/T_Terrace8_CornerOut_A__crystal.png",
+    "texture:storm": "assets/kit/textures/T_Terrace8_CornerOut_A__storm.png"
+  },
+  "timings": {
+    "build": 0.001,
+    "mesh": 0.0,
+    "bake": 0.013,
+    "render": 0.0
+  }
+}

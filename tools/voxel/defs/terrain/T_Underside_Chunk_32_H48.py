@@ -8,7 +8,7 @@ from _helpers_terrain import build_underside
 
 META = {
     "name": "T_Underside_Chunk_32_H48", "category": "cliff", "tags": ["terrain", "underside"],
-    "island": "any", "islands": ["meadow", "storm"],
+    "island": "any", "palettes": ["meadow", "candy", "crystal", "storm"],
     "size": (64, 2 * 48, 64), "ground_y": None, "closed": ["+y"],
     "variants": {"A": {}, "B": {}, "C": {}, "D": {}}, "budget": 2500,
 }

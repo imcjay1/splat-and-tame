@@ -1,0 +1,130 @@
+{
+  "name": "T_Terrace12_CornerIn_B",
+  "kitId": "T_Terrace12_CornerIn_B",
+  "def": "tools/voxel/defs/terrain/T_Terrace12_CornerIn.py",
+  "variant": "B",
+  "group": "terrain",
+  "category": "cliff",
+  "example": false,
+  "tier": "T",
+  "texture": "unique",
+  "tags": [
+    "terrain",
+    "terrace",
+    "walkable",
+    "solid"
+  ],
+  "solid": true,
+  "island": "any",
+  "palettes": [
+    "meadow",
+    "candy",
+    "crystal",
+    "storm"
+  ],
+  "voxelSize": 1.0,
+  "voxels": [
+    16,
+    12,
+    16
+  ],
+  "span": 16,
+  "footprintStuds": [
+    16.0,
+    12.0,
+    16.0
+  ],
+  "meshSizeStuds": [
+    16.0,
+    12.0,
+    16.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -6.0,
+    -0.0
+  ],
+  "groundY": 12.0,
+  "closedSides": [
+    "+x",
+    "-z"
+  ],
+  "tris": 78,
+  "budget": 900,
+  "overBudget": false,
+  "voxelCount": 1904,
+  "roles": [
+    "grass",
+    "grass.light",
+    "grass.shade",
+    "rock",
+    "rock.shade",
+    "soil",
+    "soil.shade",
+    "stone",
+    "stone.light"
+  ],
+  "atlas": {
+    "width": 256,
+    "height": 128,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "T_Terrace12_CornerIn_B",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 78,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        16.0,
+        12.0,
+        16.0
+      ],
+      "centre": [
+        0.0,
+        6.0,
+        0.0
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [
+    {
+      "c": [
+        0.0,
+        6.0,
+        0.0
+      ],
+      "s": [
+        16.0,
+        12.0,
+        16.0
+      ]
+    }
+  ],
+  "geometryHash": "d220b4d023801b0d",
+  "glbHash": "70caff1aae7d13aa",
+  "textureHash": {
+    "meadow": "8e50630ff67d6ec9",
+    "candy": "8e0ca26010f3c769",
+    "crystal": "7d63e8d779ae0a2d",
+    "storm": "cca80cb5065ff947"
+  },
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/T_Terrace12_CornerIn_B.glb",
+    "texture:meadow": "assets/kit/textures/T_Terrace12_CornerIn_B__meadow.png",
+    "texture:candy": "assets/kit/textures/T_Terrace12_CornerIn_B__candy.png",
+    "texture:crystal": "assets/kit/textures/T_Terrace12_CornerIn_B__crystal.png",
+    "texture:storm": "assets/kit/textures/T_Terrace12_CornerIn_B__storm.png"
+  },
+  "timings": {
+    "build": 0.001,
+    "mesh": 0.001,
+    "bake": 0.043,
+    "render": 0.0
+  }
+}

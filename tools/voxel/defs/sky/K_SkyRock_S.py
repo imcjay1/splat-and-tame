@@ -6,7 +6,7 @@ from _helpers_terrain import build_skyrock
 
 META = {
     "name": "K_SkyRock_S", "category": "rock", "tags": ["sky", "skyrock", "decor"],
-    "island": "any", "islands": ["meadow", "storm"],
+    "island": "any", "palettes": ["meadow", "candy", "crystal", "storm"],
     "size": (24, 28, 24), "ground_y": None, "closed": [],
     "variants": {"A": {}, "B": {}, "C": {}, "D": {}}, "budget": 600,
 }

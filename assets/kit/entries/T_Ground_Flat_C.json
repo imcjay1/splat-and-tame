@@ -1,17 +1,25 @@
 {
   "name": "T_Ground_Flat_C",
-  "def": "tools/voxel/defs/T_Ground_Flat.py",
+  "kitId": "T_Ground_Flat_C",
+  "def": "tools/voxel/defs/terrain/T_Ground_Flat.py",
   "variant": "C",
+  "group": "terrain",
   "category": "tile",
+  "example": false,
+  "tier": "S",
+  "texture": "unique",
   "tags": [
     "terrain",
     "ground",
     "walkable",
     "tileable"
   ],
+  "solid": false,
   "island": "any",
   "palettes": [
     "meadow",
+    "candy",
+    "crystal",
     "storm"
   ],
   "voxelSize": 0.5,
@@ -20,6 +28,7 @@
     9,
     32
   ],
+  "span": 32,
   "footprintStuds": [
     16.0,
     4.5,
@@ -46,6 +55,15 @@
   "budget": 500,
   "overBudget": false,
   "voxelCount": 8192,
+  "roles": [
+    "flower_a",
+    "flower_b",
+    "grass",
+    "grass.light",
+    "grass.shade",
+    "soil",
+    "soil.shade"
+  ],
   "atlas": {
     "width": 512,
     "height": 256,
@@ -57,6 +75,8 @@
       "material": "SmoothPlastic",
       "textured": true,
       "tris": 4,
+      "transparency": 0.0,
+      "role": null,
       "size": [
         16.0,
         4.0,
@@ -67,27 +87,45 @@
         2.0,
         0.0
       ],
-      "transparency": 0.0,
       "colour": null
     }
   ],
+  "collision": [
+    {
+      "c": [
+        0.0,
+        2.0,
+        0.0
+      ],
+      "s": [
+        16.0,
+        4.0,
+        16.0
+      ]
+    }
+  ],
   "geometryHash": "8882e0f6f48c5071",
+  "glbHash": "488b655dfb73e623",
   "textureHash": {
     "meadow": "ad2fe7f1d1cbc008",
+    "candy": "b53d45b4e21e613c",
+    "crystal": "d949f80d5fa128ca",
     "storm": "d26112a8a83165f5"
   },
+  "spec": {},
+  "sockets": null,
   "files": {
     "glb": "assets/kit/meshes/T_Ground_Flat_C.glb",
     "texture:meadow": "assets/kit/textures/T_Ground_Flat_C__meadow.png",
-    "preview:meadow": "assets/kit/previews/T_Ground_Flat_C__meadow.png",
-    "texture:storm": "assets/kit/textures/T_Ground_Flat_C__storm.png",
-    "preview:storm": "assets/kit/previews/T_Ground_Flat_C__storm.png"
+    "texture:candy": "assets/kit/textures/T_Ground_Flat_C__candy.png",
+    "texture:crystal": "assets/kit/textures/T_Ground_Flat_C__crystal.png",
+    "texture:storm": "assets/kit/textures/T_Ground_Flat_C__storm.png"
   },
   "timings": {
-    "build": 0.002,
-    "mesh": 0.006,
-    "bake": 0.024,
-    "render": 0.833
+    "build": 0.003,
+    "mesh": 0.015,
+    "bake": 0.063,
+    "render": 0.093
   },
   "roblox": {
     "model": null,

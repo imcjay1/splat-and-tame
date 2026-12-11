@@ -9,7 +9,7 @@ from _helpers_terrain import build_stairs
 RISE = 10
 META = {
     "name": "T_Ramp_Stairs_H10", "category": "tile", "tags": ["terrain", "stairs", "ramp"],
-    "island": "any", "islands": ["meadow", "storm"],
+    "island": "any", "palettes": ["meadow", "candy", "crystal", "storm"],
     "size": (32, 2 * RISE, 2 * 20), "ground_y": 2 * RISE, "closed": ["+z"],
     "variants": {"A": {}, "B": {}},
     # one box per step (studs, about the pivot): the exact walkable collider; or use one wedge 16 x 10 x 20 rising along +Z

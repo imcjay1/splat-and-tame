@@ -1,16 +1,24 @@
 {
   "name": "T_Stream_Straight_A",
-  "def": "tools/voxel/defs/T_Stream_Straight.py",
+  "kitId": "T_Stream_Straight_A",
+  "def": "tools/voxel/defs/terrain/T_Stream_Straight.py",
   "variant": "A",
+  "group": "terrain",
   "category": "tile",
+  "example": false,
+  "tier": "S",
+  "texture": "unique",
   "tags": [
     "terrain",
     "water",
     "tileable"
   ],
+  "solid": false,
   "island": "any",
   "palettes": [
     "meadow",
+    "candy",
+    "crystal",
     "storm"
   ],
   "voxelSize": 0.5,
@@ -19,6 +27,7 @@
     8,
     32
   ],
+  "span": 32,
   "footprintStuds": [
     16.0,
     4.0,
@@ -43,6 +52,17 @@
   "budget": 600,
   "overBudget": false,
   "voxelCount": 6037,
+  "roles": [
+    "grass",
+    "grass.light",
+    "grass.shade",
+    "path",
+    "path.light",
+    "path.shade",
+    "soil",
+    "soil.shade",
+    "water"
+  ],
   "atlas": {
     "width": 512,
     "height": 256,
@@ -54,6 +74,8 @@
       "material": "SmoothPlastic",
       "textured": true,
       "tris": 144,
+      "transparency": 0.0,
+      "role": null,
       "size": [
         16.0,
         4.0,
@@ -64,7 +86,6 @@
         2.0,
         0.0
       ],
-      "transparency": 0.0,
       "colour": null
     },
     {
@@ -72,6 +93,8 @@
       "material": "Glass",
       "textured": false,
       "tris": 12,
+      "transparency": 0.35,
+      "role": "water",
       "size": [
         10.0,
         0.0,
@@ -82,30 +105,86 @@
         2.5,
         0.0
       ],
-      "transparency": 0.35,
       "colour": {
         "meadow": "#6EC8F0",
+        "candy": "#6EC8F0",
+        "crystal": "#6EC8F0",
         "storm": "#6EC8F0"
       }
     }
   ],
-  "geometryHash": "ccfc2e72124b9a9a",
+  "collision": [
+    {
+      "c": [
+        0.0,
+        1.5,
+        0.0
+      ],
+      "s": [
+        16.0,
+        3.0,
+        16.0
+      ]
+    },
+    {
+      "c": [
+        -7.0,
+        3.5,
+        0.0
+      ],
+      "s": [
+        2.0,
+        1.0,
+        16.0
+      ]
+    },
+    {
+      "c": [
+        -5.5,
+        3.5,
+        -4.5
+      ],
+      "s": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        7.0,
+        3.5,
+        0.0
+      ],
+      "s": [
+        2.0,
+        1.0,
+        16.0
+      ]
+    }
+  ],
+  "geometryHash": "4819f77f13bc6531",
+  "glbHash": "df91cce853481ea7",
   "textureHash": {
     "meadow": "37d374566f5c0949",
+    "candy": "d7f6af3457633e85",
+    "crystal": "9a3550a67180a20f",
     "storm": "00ddf6aa1b0957e4"
   },
+  "spec": {},
+  "sockets": null,
   "files": {
     "glb": "assets/kit/meshes/T_Stream_Straight_A.glb",
     "texture:meadow": "assets/kit/textures/T_Stream_Straight_A__meadow.png",
-    "preview:meadow": "assets/kit/previews/T_Stream_Straight_A__meadow.png",
-    "texture:storm": "assets/kit/textures/T_Stream_Straight_A__storm.png",
-    "preview:storm": "assets/kit/previews/T_Stream_Straight_A__storm.png"
+    "texture:candy": "assets/kit/textures/T_Stream_Straight_A__candy.png",
+    "texture:crystal": "assets/kit/textures/T_Stream_Straight_A__crystal.png",
+    "texture:storm": "assets/kit/textures/T_Stream_Straight_A__storm.png"
   },
   "timings": {
-    "build": 0.014,
-    "mesh": 0.002,
-    "bake": 0.071,
-    "render": 1.593
+    "build": 0.002,
+    "mesh": 0.01,
+    "bake": 0.087,
+    "render": 0.124
   },
   "roblox": {
     "model": null,

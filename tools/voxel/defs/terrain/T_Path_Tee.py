@@ -8,7 +8,7 @@ from _helpers_terrain import build_path
 
 META = {
     "name": "T_Path_Tee", "category": "path", "tags": ["terrain", "path", "overlay"],
-    "island": "any", "islands": ["meadow", "storm"],
+    "island": "any", "palettes": ["meadow", "candy", "crystal", "storm"],
     "size": (32, 1, 32), "ground_y": 1, "closed": ["-z", "+z", "+x", "-y"],
     "preview_tile": None, "variants": {"A": {}, "B": {}}, "budget": 400,
 }

@@ -1,16 +1,24 @@
 {
   "name": "T_Cliff_CornerOut_H16_A",
-  "def": "tools/voxel/defs/T_Cliff_CornerOut_H16.py",
+  "kitId": "T_Cliff_CornerOut_H16_A",
+  "def": "tools/voxel/defs/terrain/T_Cliff_CornerOut_H16.py",
   "variant": "A",
+  "group": "terrain",
   "category": "cliff",
+  "example": false,
+  "tier": "S",
+  "texture": "unique",
   "tags": [
     "terrain",
     "cliff-corner",
     "solid"
   ],
+  "solid": true,
   "island": "any",
   "palettes": [
     "meadow",
+    "candy",
+    "crystal",
     "storm"
   ],
   "voxelSize": 0.5,
@@ -19,6 +27,7 @@
     32,
     12
   ],
+  "span": 32,
   "footprintStuds": [
     6.0,
     16.0,
@@ -43,6 +52,16 @@
   "budget": 1000,
   "overBudget": false,
   "voxelCount": 2012,
+  "roles": [
+    "grass.light",
+    "grass.shade",
+    "rock",
+    "rock.shade",
+    "soil",
+    "soil.shade",
+    "stone",
+    "stone.light"
+  ],
   "atlas": {
     "width": 256,
     "height": 256,
@@ -54,6 +73,8 @@
       "material": "SmoothPlastic",
       "textured": true,
       "tris": 240,
+      "transparency": 0.0,
+      "role": null,
       "size": [
         6.0,
         16.0,
@@ -64,27 +85,129 @@
         8.0,
         0.0
       ],
-      "transparency": 0.0,
       "colour": null
     }
   ],
+  "collision": [
+    {
+      "c": [
+        0.0,
+        1.0,
+        1.0
+      ],
+      "s": [
+        6.0,
+        2.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        1.0,
+        1.0,
+        -2.0
+      ],
+      "s": [
+        4.0,
+        2.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        2.0,
+        9.0,
+        2.0
+      ],
+      "s": [
+        2.0,
+        14.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        -1.0,
+        13.0,
+        2.0
+      ],
+      "s": [
+        4.0,
+        6.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        1.0,
+        13.0,
+        0.0
+      ],
+      "s": [
+        4.0,
+        6.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        2.0,
+        13.0,
+        -2.0
+      ],
+      "s": [
+        2.0,
+        6.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        -2.0,
+        15.0,
+        0.0
+      ],
+      "s": [
+        2.0,
+        2.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        15.0,
+        -2.0
+      ],
+      "s": [
+        2.0,
+        2.0,
+        2.0
+      ]
+    }
+  ],
   "geometryHash": "fdfb84f9aab8c7a0",
+  "glbHash": "d384ccb61f62307d",
   "textureHash": {
     "meadow": "a13f714cbeea4cbb",
+    "candy": "6962af013a47a370",
+    "crystal": "b21b163940b12f01",
     "storm": "e3bb3dc6ad2015b1"
   },
+  "spec": {},
+  "sockets": null,
   "files": {
     "glb": "assets/kit/meshes/T_Cliff_CornerOut_H16_A.glb",
     "texture:meadow": "assets/kit/textures/T_Cliff_CornerOut_H16_A__meadow.png",
-    "preview:meadow": "assets/kit/previews/T_Cliff_CornerOut_H16_A__meadow.png",
-    "texture:storm": "assets/kit/textures/T_Cliff_CornerOut_H16_A__storm.png",
-    "preview:storm": "assets/kit/previews/T_Cliff_CornerOut_H16_A__storm.png"
+    "texture:candy": "assets/kit/textures/T_Cliff_CornerOut_H16_A__candy.png",
+    "texture:crystal": "assets/kit/textures/T_Cliff_CornerOut_H16_A__crystal.png",
+    "texture:storm": "assets/kit/textures/T_Cliff_CornerOut_H16_A__storm.png"
   },
   "timings": {
-    "build": 0.003,
+    "build": 0.002,
     "mesh": 0.013,
-    "bake": 0.047,
-    "render": 0.813
+    "bake": 0.097,
+    "render": 0.0
   },
   "roblox": {
     "model": null,

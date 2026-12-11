@@ -1,0 +1,123 @@
+{
+  "name": "T_Bridge_Rope_32_A",
+  "kitId": "T_Bridge_Rope_32_A",
+  "def": "tools/voxel/defs/terrain/T_Bridge_Rope_32.py",
+  "variant": "A",
+  "group": "terrain",
+  "category": "bridge",
+  "example": false,
+  "tier": "S",
+  "texture": "unique",
+  "tags": [
+    "terrain",
+    "bridge",
+    "walkable",
+    "rope"
+  ],
+  "solid": false,
+  "island": "any",
+  "palettes": [
+    "meadow",
+    "candy",
+    "crystal",
+    "storm"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    64,
+    26,
+    12
+  ],
+  "span": 64,
+  "footprintStuds": [
+    32.0,
+    13.0,
+    6.0
+  ],
+  "meshSizeStuds": [
+    32.0,
+    8.0,
+    5.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -8.0,
+    -0.0
+  ],
+  "groundY": 9.0,
+  "closedSides": [],
+  "tris": 896,
+  "budget": 1500,
+  "overBudget": false,
+  "voxelCount": 1252,
+  "roles": [
+    "bark",
+    "bark.shade",
+    "path",
+    "wood",
+    "wood.light"
+  ],
+  "atlas": {
+    "width": 512,
+    "height": 256,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "T_Bridge_Rope_32_A",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 896,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        32.0,
+        8.0,
+        5.0
+      ],
+      "centre": [
+        0.0,
+        8.0,
+        0.0
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [
+    {
+      "c": [
+        0.0,
+        4.5,
+        0.0
+      ],
+      "s": [
+        32.0,
+        9.0,
+        6.0
+      ]
+    }
+  ],
+  "geometryHash": "d16a4b6049796234",
+  "glbHash": "221d27177078a79d",
+  "textureHash": {
+    "meadow": "5424a2f58e4801ea",
+    "candy": "083a9df731be4b73",
+    "crystal": "4189a10931a31940",
+    "storm": "40fe7294887c30a6"
+  },
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/T_Bridge_Rope_32_A.glb",
+    "texture:meadow": "assets/kit/textures/T_Bridge_Rope_32_A__meadow.png",
+    "texture:candy": "assets/kit/textures/T_Bridge_Rope_32_A__candy.png",
+    "texture:crystal": "assets/kit/textures/T_Bridge_Rope_32_A__crystal.png",
+    "texture:storm": "assets/kit/textures/T_Bridge_Rope_32_A__storm.png"
+  },
+  "timings": {
+    "build": 0.001,
+    "mesh": 0.019,
+    "bake": 0.53,
+    "render": 0.0
+  }
+}

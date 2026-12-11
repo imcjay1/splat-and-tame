@@ -1,15 +1,23 @@
 {
   "name": "T_Underside_Tip_B",
-  "def": "tools/voxel/defs/T_Underside_Tip.py",
+  "kitId": "T_Underside_Tip_B",
+  "def": "tools/voxel/defs/terrain/T_Underside_Tip.py",
   "variant": "B",
+  "group": "terrain",
   "category": "cliff",
+  "example": false,
+  "tier": "S",
+  "texture": "unique",
   "tags": [
     "terrain",
     "underside"
   ],
+  "solid": false,
   "island": "any",
   "palettes": [
     "meadow",
+    "candy",
+    "crystal",
     "storm"
   ],
   "voxelSize": 0.5,
@@ -18,6 +26,7 @@
     80,
     32
   ],
+  "span": 80,
   "footprintStuds": [
     16.0,
     40.0,
@@ -41,6 +50,13 @@
   "budget": 1500,
   "overBudget": false,
   "voxelCount": 41245,
+  "roles": [
+    "rock",
+    "rock.light",
+    "rock.shade",
+    "stone",
+    "stone.light"
+  ],
   "atlas": {
     "width": 512,
     "height": 512,
@@ -52,6 +68,8 @@
       "material": "SmoothPlastic",
       "textured": true,
       "tris": 1212,
+      "transparency": 0.0,
+      "role": null,
       "size": [
         16.0,
         40.0,
@@ -62,27 +80,177 @@
         20.0,
         0.0
       ],
-      "transparency": 0.0,
       "colour": null
     }
   ],
+  "collision": [
+    {
+      "c": [
+        -2.0,
+        20.0,
+        2.0
+      ],
+      "s": [
+        4.0,
+        40.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        -2.0,
+        22.0,
+        -2.0
+      ],
+      "s": [
+        4.0,
+        36.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        2.0,
+        22.0,
+        2.0
+      ],
+      "s": [
+        4.0,
+        36.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        2.0,
+        24.0,
+        -2.0
+      ],
+      "s": [
+        4.0,
+        32.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        -6.0,
+        26.0,
+        0.0
+      ],
+      "s": [
+        4.0,
+        28.0,
+        8.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        30.0,
+        -6.0
+      ],
+      "s": [
+        8.0,
+        20.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        30.0,
+        6.0
+      ],
+      "s": [
+        8.0,
+        20.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        -6.0,
+        32.0,
+        6.0
+      ],
+      "s": [
+        4.0,
+        16.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        6.0,
+        32.0,
+        0.0
+      ],
+      "s": [
+        4.0,
+        16.0,
+        8.0
+      ]
+    },
+    {
+      "c": [
+        -6.0,
+        34.0,
+        -6.0
+      ],
+      "s": [
+        4.0,
+        12.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        6.0,
+        34.0,
+        6.0
+      ],
+      "s": [
+        4.0,
+        12.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        6.0,
+        36.0,
+        -6.0
+      ],
+      "s": [
+        4.0,
+        8.0,
+        4.0
+      ]
+    }
+  ],
   "geometryHash": "9da880c4a9e66f8d",
+  "glbHash": "9df1a9a42d6c6b30",
   "textureHash": {
     "meadow": "4a5d9e556bed1bbd",
+    "candy": "b23fa95d4db54713",
+    "crystal": "e2397c84aeff19a2",
     "storm": "f59a813cbfb2558f"
   },
+  "spec": {},
+  "sockets": null,
   "files": {
     "glb": "assets/kit/meshes/T_Underside_Tip_B.glb",
     "texture:meadow": "assets/kit/textures/T_Underside_Tip_B__meadow.png",
-    "preview:meadow": "assets/kit/previews/T_Underside_Tip_B__meadow.png",
-    "texture:storm": "assets/kit/textures/T_Underside_Tip_B__storm.png",
-    "preview:storm": "assets/kit/previews/T_Underside_Tip_B__storm.png"
+    "texture:candy": "assets/kit/textures/T_Underside_Tip_B__candy.png",
+    "texture:crystal": "assets/kit/textures/T_Underside_Tip_B__crystal.png",
+    "texture:storm": "assets/kit/textures/T_Underside_Tip_B__storm.png"
   },
   "timings": {
-    "build": 0.017,
-    "mesh": 0.017,
-    "bake": 0.32,
-    "render": 1.264
+    "build": 0.012,
+    "mesh": 0.021,
+    "bake": 0.325,
+    "render": 0.0
   },
   "roblox": {
     "model": null,

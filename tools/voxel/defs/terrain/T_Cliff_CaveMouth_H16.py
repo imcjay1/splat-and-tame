@@ -5,7 +5,7 @@ from _helpers_terrain import build_cave_mouth
 
 META = {
     "name": "T_Cliff_CaveMouth_H16", "category": "cliff", "tags": ["terrain", "cliff", "cave"],
-    "island": "any", "islands": ["meadow", "storm"],
+    "island": "any", "palettes": ["meadow", "candy", "crystal", "storm"],
     "size": (32, 32, 12), "ground_y": 32, "closed": ["+x", "-x", "+z"],
     "preview_tile": (3, 1), "variants": {"A": {}, "B": {}}, "budget": 1500,
     "collision": [],

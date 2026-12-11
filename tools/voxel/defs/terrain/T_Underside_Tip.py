@@ -6,7 +6,7 @@ from _helpers_terrain import build_underside_tip
 
 META = {
     "name": "T_Underside_Tip", "category": "cliff", "tags": ["terrain", "underside"],
-    "island": "any", "islands": ["meadow", "storm"],
+    "island": "any", "palettes": ["meadow", "candy", "crystal", "storm"],
     "size": (32, 80, 32), "ground_y": None, "closed": ["+y"],
     "variants": {"A": {}, "B": {}, "C": {}}, "budget": 1500,
 }

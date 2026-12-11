@@ -1,16 +1,24 @@
 {
   "name": "T_Path_Cross_A",
-  "def": "tools/voxel/defs/T_Path_Cross.py",
+  "kitId": "T_Path_Cross_A",
+  "def": "tools/voxel/defs/terrain/T_Path_Cross.py",
   "variant": "A",
+  "group": "terrain",
   "category": "path",
+  "example": false,
+  "tier": "S",
+  "texture": "unique",
   "tags": [
     "terrain",
     "path",
     "overlay"
   ],
+  "solid": false,
   "island": "any",
   "palettes": [
     "meadow",
+    "candy",
+    "crystal",
     "storm"
   ],
   "voxelSize": 0.5,
@@ -19,6 +27,7 @@
     1,
     32
   ],
+  "span": 32,
   "footprintStuds": [
     16.0,
     0.5,
@@ -46,6 +55,12 @@
   "budget": 400,
   "overBudget": false,
   "voxelCount": 760,
+  "roles": [
+    "path",
+    "path.light",
+    "path.shade",
+    "stone"
+  ],
   "atlas": {
     "width": 256,
     "height": 128,
@@ -57,6 +72,8 @@
       "material": "SmoothPlastic",
       "textured": true,
       "tris": 128,
+      "transparency": 0.0,
+      "role": null,
       "size": [
         16.0,
         0.5,
@@ -67,27 +84,165 @@
         0.25,
         0.0
       ],
-      "transparency": 0.0,
       "colour": null
     }
   ],
+  "collision": [
+    {
+      "c": [
+        -1.5,
+        0.25,
+        0.0
+      ],
+      "s": [
+        13.0,
+        0.5,
+        8.0
+      ]
+    },
+    {
+      "c": [
+        -1.0,
+        0.25,
+        -4.5
+      ],
+      "s": [
+        8.0,
+        0.5,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        -4.5,
+        0.25,
+        4.5
+      ],
+      "s": [
+        1.0,
+        0.5,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        0.25,
+        -7.0
+      ],
+      "s": [
+        8.0,
+        0.5,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        -0.5,
+        0.25,
+        -5.5
+      ],
+      "s": [
+        7.0,
+        0.5,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        0.25,
+        7.0
+      ],
+      "s": [
+        8.0,
+        0.5,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        1.0,
+        0.25,
+        4.5
+      ],
+      "s": [
+        8.0,
+        0.5,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        0.25,
+        5.5
+      ],
+      "s": [
+        6.0,
+        0.5,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        4.5,
+        0.25,
+        -4.5
+      ],
+      "s": [
+        1.0,
+        0.5,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        6.5,
+        0.25,
+        0.5
+      ],
+      "s": [
+        3.0,
+        0.5,
+        7.0
+      ]
+    },
+    {
+      "c": [
+        7.0,
+        0.25,
+        -3.5
+      ],
+      "s": [
+        2.0,
+        0.5,
+        1.0
+      ]
+    }
+  ],
   "geometryHash": "09220c769b2dbed8",
+  "glbHash": "e2cc46bcf01982d8",
   "textureHash": {
     "meadow": "f2e9da081e7ebead",
+    "candy": "a50207e212951614",
+    "crystal": "ac8efb2c63ff2528",
     "storm": "105208f5aab4544a"
   },
+  "spec": {},
+  "sockets": null,
   "files": {
     "glb": "assets/kit/meshes/T_Path_Cross_A.glb",
     "texture:meadow": "assets/kit/textures/T_Path_Cross_A__meadow.png",
-    "preview:meadow": "assets/kit/previews/T_Path_Cross_A__meadow.png",
-    "texture:storm": "assets/kit/textures/T_Path_Cross_A__storm.png",
-    "preview:storm": "assets/kit/previews/T_Path_Cross_A__storm.png"
+    "texture:candy": "assets/kit/textures/T_Path_Cross_A__candy.png",
+    "texture:crystal": "assets/kit/textures/T_Path_Cross_A__crystal.png",
+    "texture:storm": "assets/kit/textures/T_Path_Cross_A__storm.png"
   },
   "timings": {
     "build": 0.001,
     "mesh": 0.001,
-    "bake": 0.059,
-    "render": 1.525
+    "bake": 0.056,
+    "render": 0.0
   },
   "roblox": {
     "model": null,

@@ -7,7 +7,7 @@ from _helpers_terrain import grass_flecks
 
 META = {
     "name": "T_Rim_Parapet_16", "category": "tile", "tags": ["terrain", "rim", "parapet"],
-    "island": "any", "islands": ["meadow", "storm"],
+    "island": "any", "palettes": ["meadow", "candy", "crystal", "storm"],
     "size": (32, 6, 4), "ground_y": None, "closed": ["+x", "-x"],
     "preview_tile": (3, 1), "variants": {"A": {}, "B": {}, "C": {}}, "budget": 300,
 }

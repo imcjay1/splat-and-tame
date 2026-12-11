@@ -5,7 +5,7 @@ from _helpers_terrain import build_islet
 
 META = {
     "name": "T_Islet_Step_S", "category": "rock", "tags": ["terrain", "islet", "walkable", "sky"],
-    "island": "any", "islands": ["meadow", "storm"],
+    "island": "any", "palettes": ["meadow", "candy", "crystal", "storm"],
     "size": (20, 16, 20), "ground_y": 16, "closed": [],
     "preview_tile": None, "variants": {"A": {}, "B": {}, "C": {}, "D": {}}, "budget": 700,
     "collision": [{'shape': 'cylinder', 'size': [8, 3, 8], 'centre': [0, 6.5, 0]}],

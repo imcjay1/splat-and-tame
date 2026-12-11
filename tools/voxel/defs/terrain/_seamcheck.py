@@ -15,13 +15,7 @@ def grid(asset):
     for d in kit.list_defs():
         for a, p in kit.expand(d):
             if a == asset:
-                mod = kit.load_def(d)
-                meta = dict(mod.META)
-                W, H, D = meta["size"](p, 32) if callable(meta["size"]) else meta["size"]
-                seed = kit._seed(asset)
-                g = VoxelGrid(W, H, D, seed=seed)
-                mod.build(g, kit.Ctx(asset, p, 0.5, 32, np.random.default_rng(seed), seed))
-                return g.solid
+                return kit.build_grid(d, asset, p)[0].solid
     raise KeyError(asset)
 
 
@@ -37,6 +31,10 @@ bad = 0
 def families():
     for H in (8, 16, 24):
         yield f"cliff H{H}", f"T_Cliff_Straight_H{H}_", f"T_Cliff_CornerOut_H{H}_", f"T_Cliff_CornerIn_H{H}_", "AB", True
+    for H in (32, 48):
+        yield f"cliff H{H}", f"T_Cliff_Straight_H{H}_", f"T_Cliff_CornerOut_H{H}_", f"T_Cliff_CornerIn_H{H}_", "AB", True
+    for H in (8, 12):
+        yield f"terrace +{H}", f"T_Terrace{H}_Edge_Straight_", f"T_Terrace{H}_CornerOut_", f"T_Terrace{H}_CornerIn_", "AB", True
     yield "terrace", "T_Terrace_Edge_Straight_", "T_Terrace_CornerOut_", "T_Terrace_CornerIn_", "AB", True
     yield "rim", "T_Ground_Edge_Straight_", "T_Ground_Edge_CornerOut_", "T_Ground_Edge_CornerIn_", "ABC", False
 

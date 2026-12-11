@@ -1,16 +1,24 @@
 {
   "name": "T_Path_End_B",
-  "def": "tools/voxel/defs/T_Path_End.py",
+  "kitId": "T_Path_End_B",
+  "def": "tools/voxel/defs/terrain/T_Path_End.py",
   "variant": "B",
+  "group": "terrain",
   "category": "path",
+  "example": false,
+  "tier": "S",
+  "texture": "unique",
   "tags": [
     "terrain",
     "path",
     "overlay"
   ],
+  "solid": false,
   "island": "any",
   "palettes": [
     "meadow",
+    "candy",
+    "crystal",
     "storm"
   ],
   "voxelSize": 0.5,
@@ -19,6 +27,7 @@
     1,
     32
   ],
+  "span": 32,
   "footprintStuds": [
     16.0,
     0.5,
@@ -43,6 +52,13 @@
   "budget": 400,
   "overBudget": false,
   "voxelCount": 378,
+  "roles": [
+    "path",
+    "path.light",
+    "path.shade",
+    "stone",
+    "stone.light"
+  ],
   "atlas": {
     "width": 128,
     "height": 128,
@@ -54,6 +70,8 @@
       "material": "SmoothPlastic",
       "textured": true,
       "tris": 28,
+      "transparency": 0.0,
+      "role": null,
       "size": [
         8.0,
         0.5,
@@ -64,27 +82,57 @@
         0.25,
         -2.0
       ],
-      "transparency": 0.0,
       "colour": null
     }
   ],
+  "collision": [
+    {
+      "c": [
+        0.0,
+        0.25,
+        -2.5
+      ],
+      "s": [
+        8.0,
+        0.5,
+        11.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        0.25,
+        3.5
+      ],
+      "s": [
+        6.0,
+        0.5,
+        1.0
+      ]
+    }
+  ],
   "geometryHash": "1907f903208f2777",
+  "glbHash": "767da4042ff480e7",
   "textureHash": {
     "meadow": "ea5e0a58c84b65ac",
+    "candy": "93b08aff0419cd0a",
+    "crystal": "685bbdb4c7ca6fe3",
     "storm": "2ba638867fef3a37"
   },
+  "spec": {},
+  "sockets": null,
   "files": {
     "glb": "assets/kit/meshes/T_Path_End_B.glb",
     "texture:meadow": "assets/kit/textures/T_Path_End_B__meadow.png",
-    "preview:meadow": "assets/kit/previews/T_Path_End_B__meadow.png",
-    "texture:storm": "assets/kit/textures/T_Path_End_B__storm.png",
-    "preview:storm": "assets/kit/previews/T_Path_End_B__storm.png"
+    "texture:candy": "assets/kit/textures/T_Path_End_B__candy.png",
+    "texture:crystal": "assets/kit/textures/T_Path_End_B__crystal.png",
+    "texture:storm": "assets/kit/textures/T_Path_End_B__storm.png"
   },
   "timings": {
     "build": 0.001,
     "mesh": 0.001,
-    "bake": 0.02,
-    "render": 1.248
+    "bake": 0.014,
+    "render": 0.0
   },
   "roblox": {
     "model": null,

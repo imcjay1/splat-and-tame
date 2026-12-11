@@ -8,7 +8,7 @@ from _helpers_terrain import build_rim
 
 META = {
     "name": "T_Ground_Edge_Straight", "category": "cliff", "tags": ["terrain", "rim", "walkable", "solid"],
-    "island": "any", "islands": ["meadow", "storm"],
+    "island": "any", "palettes": ["meadow", "candy", "crystal", "storm"],
     "size": (32, 28, 32), "ground_y": 28, "closed": ["+x", "-x", "+z"],
     "preview_tile": (3, 1),
     "variants": {"A": {}, "B": {}, "C": {}, "D": {}, "E": {}, "F": {}}, "budget": 900,

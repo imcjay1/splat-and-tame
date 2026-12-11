@@ -1,17 +1,25 @@
 {
   "name": "T_Ground_Edge_Straight_A",
-  "def": "tools/voxel/defs/T_Ground_Edge_Straight.py",
+  "kitId": "T_Ground_Edge_Straight_A",
+  "def": "tools/voxel/defs/terrain/T_Ground_Edge_Straight.py",
   "variant": "A",
+  "group": "terrain",
   "category": "cliff",
+  "example": false,
+  "tier": "S",
+  "texture": "unique",
   "tags": [
     "terrain",
     "rim",
     "walkable",
     "solid"
   ],
+  "solid": true,
   "island": "any",
   "palettes": [
     "meadow",
+    "candy",
+    "crystal",
     "storm"
   ],
   "voxelSize": 0.5,
@@ -20,6 +28,7 @@
     28,
     32
   ],
+  "span": 32,
   "footprintStuds": [
     16.0,
     14.0,
@@ -45,6 +54,18 @@
   "budget": 900,
   "overBudget": false,
   "voxelCount": 21686,
+  "roles": [
+    "grass",
+    "grass.light",
+    "grass.shade",
+    "rock",
+    "rock.light",
+    "rock.shade",
+    "soil",
+    "soil.shade",
+    "stone",
+    "stone.light"
+  ],
   "atlas": {
     "width": 512,
     "height": 256,
@@ -56,6 +77,8 @@
       "material": "SmoothPlastic",
       "textured": true,
       "tris": 282,
+      "transparency": 0.0,
+      "role": null,
       "size": [
         16.0,
         14.0,
@@ -66,27 +89,45 @@
         7.0,
         0.0
       ],
-      "transparency": 0.0,
       "colour": null
     }
   ],
+  "collision": [
+    {
+      "c": [
+        0.0,
+        7.0,
+        0.0
+      ],
+      "s": [
+        16.0,
+        14.0,
+        16.0
+      ]
+    }
+  ],
   "geometryHash": "4124581e08463540",
+  "glbHash": "19a1714cd6b011c5",
   "textureHash": {
     "meadow": "d8c3507a5d418ce8",
+    "candy": "89ac97c3c3331974",
+    "crystal": "82a413fcdc89b49b",
     "storm": "1b0c8ece02d80266"
   },
+  "spec": {},
+  "sockets": null,
   "files": {
     "glb": "assets/kit/meshes/T_Ground_Edge_Straight_A.glb",
     "texture:meadow": "assets/kit/textures/T_Ground_Edge_Straight_A__meadow.png",
-    "preview:meadow": "assets/kit/previews/T_Ground_Edge_Straight_A__meadow.png",
-    "texture:storm": "assets/kit/textures/T_Ground_Edge_Straight_A__storm.png",
-    "preview:storm": "assets/kit/previews/T_Ground_Edge_Straight_A__storm.png"
+    "texture:candy": "assets/kit/textures/T_Ground_Edge_Straight_A__candy.png",
+    "texture:crystal": "assets/kit/textures/T_Ground_Edge_Straight_A__crystal.png",
+    "texture:storm": "assets/kit/textures/T_Ground_Edge_Straight_A__storm.png"
   },
   "timings": {
-    "build": 0.012,
-    "mesh": 0.012,
-    "bake": 0.071,
-    "render": 1.301
+    "build": 0.017,
+    "mesh": 0.016,
+    "bake": 0.22,
+    "render": 0.31
   },
   "roblox": {
     "model": null,

@@ -1,16 +1,24 @@
 {
   "name": "K_SkyRock_M_B",
-  "def": "tools/voxel/defs/K_SkyRock_M.py",
+  "kitId": "K_SkyRock_M_B",
+  "def": "tools/voxel/defs/sky/K_SkyRock_M.py",
   "variant": "B",
+  "group": "sky",
   "category": "rock",
+  "example": false,
+  "tier": "S",
+  "texture": "unique",
   "tags": [
     "sky",
     "skyrock",
     "decor"
   ],
+  "solid": false,
   "island": "any",
   "palettes": [
     "meadow",
+    "candy",
+    "crystal",
     "storm"
   ],
   "voxelSize": 0.5,
@@ -19,6 +27,7 @@
     52,
     48
   ],
+  "span": 52,
   "footprintStuds": [
     24.0,
     26.0,
@@ -40,6 +49,17 @@
   "budget": 1500,
   "overBudget": false,
   "voxelCount": 26028,
+  "roles": [
+    "grass",
+    "grass.light",
+    "grass.shade",
+    "rock",
+    "rock.shade",
+    "soil",
+    "soil.shade",
+    "stone",
+    "stone.light"
+  ],
   "atlas": {
     "width": 512,
     "height": 512,
@@ -51,6 +71,8 @@
       "material": "SmoothPlastic",
       "textured": true,
       "tris": 1030,
+      "transparency": 0.0,
+      "role": null,
       "size": [
         24.0,
         26.0,
@@ -61,27 +83,93 @@
         13.0,
         0.0
       ],
-      "transparency": 0.0,
       "colour": null
     }
   ],
+  "collision": [
+    {
+      "c": [
+        0.0,
+        16.0,
+        0.0
+      ],
+      "s": [
+        8.0,
+        16.0,
+        8.0
+      ]
+    },
+    {
+      "c": [
+        -8.0,
+        20.0,
+        0.0
+      ],
+      "s": [
+        8.0,
+        8.0,
+        8.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        20.0,
+        -8.0
+      ],
+      "s": [
+        8.0,
+        8.0,
+        8.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        20.0,
+        8.0
+      ],
+      "s": [
+        8.0,
+        8.0,
+        8.0
+      ]
+    },
+    {
+      "c": [
+        8.0,
+        20.0,
+        0.0
+      ],
+      "s": [
+        8.0,
+        8.0,
+        8.0
+      ]
+    }
+  ],
   "geometryHash": "8f827bbe402c5533",
+  "glbHash": "a3c7b1df0cc9b92b",
   "textureHash": {
     "meadow": "504c730b63ba73fa",
+    "candy": "183fcca6026de849",
+    "crystal": "e6ecb89cbb293a19",
     "storm": "4e5a3e73be6bbf85"
   },
+  "spec": {},
+  "sockets": null,
   "files": {
     "glb": "assets/kit/meshes/K_SkyRock_M_B.glb",
     "texture:meadow": "assets/kit/textures/K_SkyRock_M_B__meadow.png",
-    "preview:meadow": "assets/kit/previews/K_SkyRock_M_B__meadow.png",
-    "texture:storm": "assets/kit/textures/K_SkyRock_M_B__storm.png",
-    "preview:storm": "assets/kit/previews/K_SkyRock_M_B__storm.png"
+    "texture:candy": "assets/kit/textures/K_SkyRock_M_B__candy.png",
+    "texture:crystal": "assets/kit/textures/K_SkyRock_M_B__crystal.png",
+    "texture:storm": "assets/kit/textures/K_SkyRock_M_B__storm.png"
   },
   "timings": {
-    "build": 0.066,
-    "mesh": 0.069,
-    "bake": 0.37,
-    "render": 1.796
+    "build": 0.108,
+    "mesh": 0.072,
+    "bake": 1.16,
+    "render": 0.0
   },
   "roblox": {
     "model": null,

@@ -5,7 +5,7 @@ from _helpers_terrain import build_slope
 
 META = {
     "name": "T_Slope_1in2_CornerOut", "category": "tile", "tags": ["terrain", "slope", "walkable"],
-    "island": "any", "islands": ["meadow", "storm"],
+    "island": "any", "palettes": ["meadow", "candy", "crystal", "storm"],
     "size": (32, 24, 32), "ground_y": 24, "closed": ["+x", "+z"],
     "preview_tile": (2, 2), "variants": {"A": {}, "B": {}}, "budget": 900,
     "collision": [{'shape': 'box', 'size': [16, 4, 16], 'centre': [0, 2, 0], 'note': 'plus per-corner wedges: use the straight slope wedge rotated, or a box at mid-height (corner is low-poly only in art)'}],

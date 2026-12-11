@@ -1,16 +1,24 @@
 {
   "name": "T_Cliff_CaveMouth_H16_A",
-  "def": "tools/voxel/defs/T_Cliff_CaveMouth_H16.py",
+  "kitId": "T_Cliff_CaveMouth_H16_A",
+  "def": "tools/voxel/defs/terrain/T_Cliff_CaveMouth_H16.py",
   "variant": "A",
+  "group": "terrain",
   "category": "cliff",
+  "example": false,
+  "tier": "S",
+  "texture": "unique",
   "tags": [
     "terrain",
     "cliff",
     "cave"
   ],
+  "solid": false,
   "island": "any",
   "palettes": [
     "meadow",
+    "candy",
+    "crystal",
     "storm"
   ],
   "voxelSize": 0.5,
@@ -19,6 +27,7 @@
     32,
     12
   ],
+  "span": 32,
   "footprintStuds": [
     16.0,
     16.0,
@@ -44,6 +53,18 @@
   "budget": 1500,
   "overBudget": false,
   "voxelCount": 8352,
+  "roles": [
+    "grass",
+    "grass.light",
+    "grass.shade",
+    "ink",
+    "rock",
+    "rock.shade",
+    "soil",
+    "soil.shade",
+    "stone",
+    "stone.light"
+  ],
   "atlas": {
     "width": 512,
     "height": 256,
@@ -55,6 +76,8 @@
       "material": "SmoothPlastic",
       "textured": true,
       "tris": 236,
+      "transparency": 0.0,
+      "role": null,
       "size": [
         16.0,
         16.0,
@@ -65,27 +88,81 @@
         8.0,
         0.0
       ],
-      "transparency": 0.0,
       "colour": null
     }
   ],
+  "collision": [
+    {
+      "c": [
+        0.0,
+        2.0,
+        0.0
+      ],
+      "s": [
+        16.0,
+        4.0,
+        6.0
+      ]
+    },
+    {
+      "c": [
+        -6.0,
+        10.0,
+        0.0
+      ],
+      "s": [
+        4.0,
+        12.0,
+        6.0
+      ]
+    },
+    {
+      "c": [
+        6.0,
+        10.0,
+        0.0
+      ],
+      "s": [
+        4.0,
+        12.0,
+        6.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        12.0,
+        0.0
+      ],
+      "s": [
+        8.0,
+        8.0,
+        6.0
+      ]
+    }
+  ],
   "geometryHash": "532e33bcd87861f0",
+  "glbHash": "e7f1f8fc267555ce",
   "textureHash": {
     "meadow": "5e603e73b4212bf8",
+    "candy": "12929799f057ca56",
+    "crystal": "bc027116c7d42cc2",
     "storm": "512abdaa727bc44a"
   },
+  "spec": {},
+  "sockets": null,
   "files": {
     "glb": "assets/kit/meshes/T_Cliff_CaveMouth_H16_A.glb",
     "texture:meadow": "assets/kit/textures/T_Cliff_CaveMouth_H16_A__meadow.png",
-    "preview:meadow": "assets/kit/previews/T_Cliff_CaveMouth_H16_A__meadow.png",
-    "texture:storm": "assets/kit/textures/T_Cliff_CaveMouth_H16_A__storm.png",
-    "preview:storm": "assets/kit/previews/T_Cliff_CaveMouth_H16_A__storm.png"
+    "texture:candy": "assets/kit/textures/T_Cliff_CaveMouth_H16_A__candy.png",
+    "texture:crystal": "assets/kit/textures/T_Cliff_CaveMouth_H16_A__crystal.png",
+    "texture:storm": "assets/kit/textures/T_Cliff_CaveMouth_H16_A__storm.png"
   },
   "timings": {
-    "build": 0.058,
-    "mesh": 0.012,
-    "bake": 0.074,
-    "render": 1.484
+    "build": 0.025,
+    "mesh": 0.002,
+    "bake": 0.203,
+    "render": 0.209
   },
   "roblox": {
     "model": null,

@@ -1,17 +1,25 @@
 {
   "name": "T_Ground_Flat_D",
-  "def": "tools/voxel/defs/T_Ground_Flat.py",
+  "kitId": "T_Ground_Flat_D",
+  "def": "tools/voxel/defs/terrain/T_Ground_Flat.py",
   "variant": "D",
+  "group": "terrain",
   "category": "tile",
+  "example": false,
+  "tier": "S",
+  "texture": "unique",
   "tags": [
     "terrain",
     "ground",
     "walkable",
     "tileable"
   ],
+  "solid": false,
   "island": "any",
   "palettes": [
     "meadow",
+    "candy",
+    "crystal",
     "storm"
   ],
   "voxelSize": 0.5,
@@ -20,6 +28,7 @@
     9,
     32
   ],
+  "span": 32,
   "footprintStuds": [
     16.0,
     4.5,
@@ -46,6 +55,13 @@
   "budget": 500,
   "overBudget": false,
   "voxelCount": 8192,
+  "roles": [
+    "grass",
+    "grass.light",
+    "grass.shade",
+    "soil",
+    "soil.shade"
+  ],
   "atlas": {
     "width": 512,
     "height": 256,
@@ -57,6 +73,8 @@
       "material": "SmoothPlastic",
       "textured": true,
       "tris": 4,
+      "transparency": 0.0,
+      "role": null,
       "size": [
         16.0,
         4.0,
@@ -67,27 +85,45 @@
         2.0,
         0.0
       ],
-      "transparency": 0.0,
       "colour": null
     }
   ],
+  "collision": [
+    {
+      "c": [
+        0.0,
+        2.0,
+        0.0
+      ],
+      "s": [
+        16.0,
+        4.0,
+        16.0
+      ]
+    }
+  ],
   "geometryHash": "8882e0f6f48c5071",
+  "glbHash": "254341934e956972",
   "textureHash": {
     "meadow": "fc4b20ec9688193f",
+    "candy": "7a3914b1c285a781",
+    "crystal": "dc0df075b819422e",
     "storm": "3e97ea6b5a92e162"
   },
+  "spec": {},
+  "sockets": null,
   "files": {
     "glb": "assets/kit/meshes/T_Ground_Flat_D.glb",
     "texture:meadow": "assets/kit/textures/T_Ground_Flat_D__meadow.png",
-    "preview:meadow": "assets/kit/previews/T_Ground_Flat_D__meadow.png",
-    "texture:storm": "assets/kit/textures/T_Ground_Flat_D__storm.png",
-    "preview:storm": "assets/kit/previews/T_Ground_Flat_D__storm.png"
+    "texture:candy": "assets/kit/textures/T_Ground_Flat_D__candy.png",
+    "texture:crystal": "assets/kit/textures/T_Ground_Flat_D__crystal.png",
+    "texture:storm": "assets/kit/textures/T_Ground_Flat_D__storm.png"
   },
   "timings": {
-    "build": 0.002,
-    "mesh": 0.002,
-    "bake": 0.023,
-    "render": 0.836
+    "build": 0.001,
+    "mesh": 0.001,
+    "bake": 0.061,
+    "render": 0.096
   },
   "roblox": {
     "model": null,

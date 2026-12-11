@@ -1,16 +1,24 @@
 {
   "name": "T_Massif_Block_32_A",
-  "def": "tools/voxel/defs/T_Massif_Block_32.py",
+  "kitId": "T_Massif_Block_32_A",
+  "def": "tools/voxel/defs/terrain/T_Massif_Block_32.py",
   "variant": "A",
+  "group": "terrain",
   "category": "cliff",
+  "example": false,
+  "tier": "S",
+  "texture": "unique",
   "tags": [
     "terrain",
     "massif",
     "solid"
   ],
+  "solid": true,
   "island": "any",
   "palettes": [
     "meadow",
+    "candy",
+    "crystal",
     "storm"
   ],
   "voxelSize": 0.5,
@@ -19,6 +27,7 @@
     64,
     64
   ],
+  "span": 64,
   "footprintStuds": [
     32.0,
     32.0,
@@ -40,6 +49,16 @@
   "budget": 2500,
   "overBudget": false,
   "voxelCount": 154968,
+  "roles": [
+    "grass",
+    "grass.light",
+    "grass.shade",
+    "rock",
+    "rock.light",
+    "rock.shade",
+    "stone",
+    "stone.light"
+  ],
   "atlas": {
     "width": 1024,
     "height": 512,
@@ -51,6 +70,8 @@
       "material": "SmoothPlastic",
       "textured": true,
       "tris": 1536,
+      "transparency": 0.0,
+      "role": null,
       "size": [
         32.0,
         32.0,
@@ -61,27 +82,165 @@
         16.0,
         0.0
       ],
-      "transparency": 0.0,
       "colour": null
     }
   ],
+  "collision": [
+    {
+      "c": [
+        0.0,
+        8.0,
+        0.0
+      ],
+      "s": [
+        32.0,
+        16.0,
+        32.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        20.0,
+        -2.0
+      ],
+      "s": [
+        24.0,
+        8.0,
+        12.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        20.0,
+        -10.0
+      ],
+      "s": [
+        16.0,
+        8.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        2.0,
+        20.0,
+        6.0
+      ],
+      "s": [
+        20.0,
+        8.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        4.0,
+        18.0,
+        10.0
+      ],
+      "s": [
+        8.0,
+        4.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        26.0,
+        0.0
+      ],
+      "s": [
+        24.0,
+        4.0,
+        8.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        28.0,
+        -6.0
+      ],
+      "s": [
+        16.0,
+        8.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        2.0,
+        26.0,
+        -10.0
+      ],
+      "s": [
+        12.0,
+        4.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        6.0,
+        26.0,
+        6.0
+      ],
+      "s": [
+        4.0,
+        4.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        -2.0,
+        30.0,
+        -2.0
+      ],
+      "s": [
+        20.0,
+        4.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        -2.0,
+        30.0,
+        2.0
+      ],
+      "s": [
+        12.0,
+        4.0,
+        4.0
+      ]
+    }
+  ],
   "geometryHash": "d84d578c46e2fca8",
+  "glbHash": "6e5fd56de0a50bef",
   "textureHash": {
     "meadow": "4b69973eb77d6ac5",
+    "candy": "cd498a911495a813",
+    "crystal": "688837d9b303b949",
     "storm": "f265b6dbfa51fc1c"
   },
+  "spec": {},
+  "sockets": null,
   "files": {
     "glb": "assets/kit/meshes/T_Massif_Block_32_A.glb",
     "texture:meadow": "assets/kit/textures/T_Massif_Block_32_A__meadow.png",
-    "preview:meadow": "assets/kit/previews/T_Massif_Block_32_A__meadow.png",
-    "texture:storm": "assets/kit/textures/T_Massif_Block_32_A__storm.png",
-    "preview:storm": "assets/kit/previews/T_Massif_Block_32_A__storm.png"
+    "texture:candy": "assets/kit/textures/T_Massif_Block_32_A__candy.png",
+    "texture:crystal": "assets/kit/textures/T_Massif_Block_32_A__crystal.png",
+    "texture:storm": "assets/kit/textures/T_Massif_Block_32_A__storm.png"
   },
   "timings": {
-    "build": 0.19,
-    "mesh": 0.125,
-    "bake": 0.73,
-    "render": 6.32
+    "build": 0.244,
+    "mesh": 0.14,
+    "bake": 1.521,
+    "render": 2.195
   },
   "roblox": {
     "model": null,

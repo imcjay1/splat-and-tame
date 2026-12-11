@@ -1,16 +1,24 @@
 {
   "name": "T_Water_Pool_Centre_B",
-  "def": "tools/voxel/defs/T_Water_Pool_Centre.py",
+  "kitId": "T_Water_Pool_Centre_B",
+  "def": "tools/voxel/defs/terrain/T_Water_Pool_Centre.py",
   "variant": "B",
+  "group": "terrain",
   "category": "tile",
+  "example": false,
+  "tier": "S",
+  "texture": "unique",
   "tags": [
     "terrain",
     "water",
     "tileable"
   ],
+  "solid": false,
   "island": "any",
   "palettes": [
     "meadow",
+    "candy",
+    "crystal",
     "storm"
   ],
   "voxelSize": 0.5,
@@ -19,6 +27,7 @@
     8,
     32
   ],
+  "span": 32,
   "footprintStuds": [
     16.0,
     4.0,
@@ -45,6 +54,11 @@
   "budget": 600,
   "overBudget": false,
   "voxelCount": 5120,
+  "roles": [
+    "soil",
+    "soil.shade",
+    "water"
+  ],
   "atlas": {
     "width": 512,
     "height": 256,
@@ -56,6 +70,8 @@
       "material": "SmoothPlastic",
       "textured": true,
       "tris": 4,
+      "transparency": 0.0,
+      "role": null,
       "size": [
         16.0,
         1.5,
@@ -66,7 +82,6 @@
         0.75,
         0.0
       ],
-      "transparency": 0.0,
       "colour": null
     },
     {
@@ -74,6 +89,8 @@
       "material": "Glass",
       "textured": false,
       "tris": 2,
+      "transparency": 0.35,
+      "role": "water",
       "size": [
         16.0,
         0.0,
@@ -84,30 +101,50 @@
         2.5,
         0.0
       ],
-      "transparency": 0.35,
       "colour": {
         "meadow": "#6EC8F0",
+        "candy": "#6EC8F0",
+        "crystal": "#6EC8F0",
         "storm": "#6EC8F0"
       }
     }
   ],
-  "geometryHash": "3d0808724b180feb",
+  "collision": [
+    {
+      "c": [
+        0.0,
+        1.5,
+        0.0
+      ],
+      "s": [
+        16.0,
+        3.0,
+        16.0
+      ]
+    }
+  ],
+  "geometryHash": "d84d3cca3c7a79f5",
+  "glbHash": "d82e7b37819c9e31",
   "textureHash": {
     "meadow": "be1535b00ca04eb5",
+    "candy": "5787d62e703431d8",
+    "crystal": "f4587039457a21ac",
     "storm": "aebc2e8918847064"
   },
+  "spec": {},
+  "sockets": null,
   "files": {
     "glb": "assets/kit/meshes/T_Water_Pool_Centre_B.glb",
     "texture:meadow": "assets/kit/textures/T_Water_Pool_Centre_B__meadow.png",
-    "preview:meadow": "assets/kit/previews/T_Water_Pool_Centre_B__meadow.png",
-    "texture:storm": "assets/kit/textures/T_Water_Pool_Centre_B__storm.png",
-    "preview:storm": "assets/kit/previews/T_Water_Pool_Centre_B__storm.png"
+    "texture:candy": "assets/kit/textures/T_Water_Pool_Centre_B__candy.png",
+    "texture:crystal": "assets/kit/textures/T_Water_Pool_Centre_B__crystal.png",
+    "texture:storm": "assets/kit/textures/T_Water_Pool_Centre_B__storm.png"
   },
   "timings": {
-    "build": 0.002,
-    "mesh": 0.014,
-    "bake": 0.019,
-    "render": 1.405
+    "build": 0.001,
+    "mesh": 0.002,
+    "bake": 0.022,
+    "render": 0.036
   },
   "roblox": {
     "model": null,
