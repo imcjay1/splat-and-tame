@@ -1,0 +1,1049 @@
+{
+ "island": "Storm",
+ "coords": "island-local studs: x = 128*cellX + 64 + stageLocalX, z = 128*cellY + 64 + stageLocalZ, y = absolute (stage floorY + local y)",
+ "budgets": {
+  "tris": 160000,
+  "meshes": 120,
+  "uniqueMeshes": 24,
+  "collision": 60,
+  "neon": 30
+ },
+ "estimate": {
+  "tris": 154790,
+  "meshParts": 97,
+  "uniqueMeshes": 18,
+  "collision": 0,
+  "neon": 0
+ },
+ "landmark": {
+  "assembly": "L_ThunderAnvil",
+  "stage": 20,
+  "p": [
+   0,
+   125,
+   0
+  ],
+  "islandLocal": [
+   320,
+   125,
+   192
+  ],
+  "yaw": 0,
+  "note": "island-level Persistent/Atomic model at the stage-20 local origin (cell (2,1) centre). Storm_20.json carries the L_ThunderAnvil_Plinth piece as a placeholder (role setPiece, assembly L_ThunderAnvil, solid false) so the sightline and set-piece checks run; BuildStages must NOT spawn it as stage Art. Keep x -30..30, z -28..26 clear; forge alcove front x -10..10, z 24..34 clear."
+ },
+ "summitPlaza": {
+  "cells": [
+   [
+    2,
+    1
+   ],
+   [
+    2,
+    2
+   ]
+  ],
+  "note": "Storm_20.json also lays the cell (2,2) half of the plaza (z +64..+192 local, flat floor 125, massif walls W and S, parapet E). collisionSlabs cover it."
+ },
+ "massif": {
+  "cells": [
+   [
+    1,
+    1
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    1,
+    3
+   ],
+   [
+    2,
+    3
+   ]
+  ],
+  "topY": 150,
+  "note": "faces are built per stage as stacked T_Cliff walls on the borders; this file adds 8 T_Massif_Block_32 crown blocks (role massifCrown) so the silhouette is not hollow. Interior of the massif is not modelled."
+ },
+ "shell": {
+  "rimUnderside": "perimeter T_Underside_Chunk_32_H24/H48 every 32 studs under the rim, tips under every fifth chunk, five H72 belly chunks under the east side and the summit, four K_Cloud_L banks beyond the rim",
+  "note": "chunk top = rim floorY - 14 (rim edge tile depth). Trimmed to the 160k tri / 120 mesh budget."
+ },
+ "schemaExtensions": {
+  "functional.collisionSlabs": "ground and wall pieces are solid:false and merged into slabs {tag,p,size} to stay under 120 collision parts; BuildStages must create these as invisible anchored Parts",
+  "pieces[].assembly": "Storm_20 placeholder only; skip when the landmark assembly is built"
+ },
+ "pieces": [
+  {
+   "kit": "T_Underside_Chunk_32_H48_C",
+   "p": [
+    16.0,
+    -32.0,
+    16.0
+   ],
+   "yaw": 0,
+   "role": "shell"
+  },
+  {
+   "kit": "T_Underside_Chunk_32_H24_D",
+   "p": [
+    16.0,
+    -28.0,
+    624.0
+   ],
+   "yaw": 90,
+   "role": "shell"
+  },
+  {
+   "kit": "T_Underside_Chunk_32_H48_C",
+   "p": [
+    48.0,
+    -32.0,
+    16.0
+   ],
+   "yaw": 90,
+   "role": "shell"
+  },
+  {
+   "kit": "T_Underside_Tip_A",
+   "p": [
+    48.0,
+    -68.0,
+    16.0
+   ],
+   "yaw": 270,
+   "role": "shell"
+  },
+  {
+   "kit": "T_Underside_Chunk_32_H48_C",
+   "p": [
+    48.0,
+    -52.0,
+    624.0
+   ],
+   "yaw": 0,
+   "role": "shell"
+  },
+  {
+   "kit": "T_Underside_Chunk_32_H24_D",
+   "p": [
+    80.0,
+    -8.0,
+    16.0
+   ],
+   "yaw": 270,
+   "role": "shell"
+  },
+  {
+   "kit": "T_Underside_Chunk_32_H48_A",
+   "p": [
+    80.0,
+    -52.0,
+    624.0
+   ],
+   "yaw": 0,
+   "role": "shell"
+  },
+  {
+   "kit": "T_Underside_Chunk_32_H24_A",
+   "p": [
+    112.0,
+    -8.0,
+    16.0
+   ],
+   "yaw": 90,
+   "role": "shell"
+  },
+  {
+   "kit": "T_Underside_Chunk_32_H48_B",
+   "p": [
+    112.0,
+    -52.0,
+    624.0
+   ],
+   "yaw": 180,
+   "role": "shell"
+  },
+  {
+   "kit": "T_Underside_Tip_C",
+   "p": [
+    112.0,
+    -88.0,
+    624.0
+   ],
+   "yaw": 180,
+   "role": "shell"
+  },
+  {
+   "kit": "T_Underside_Chunk_32_H48_B",
+   "p": [
+    144.0,
+    -27.0,
+    16.0
+   ],
+   "yaw": 270,
+   "role": "shell"
+  },
+  {
+   "kit": "T_Underside_Chunk_32_H24_B",
+   "p": [
+    144.0,
+    -33.0,
+    624.0
+   ],
+   "yaw": 90,
+   "role": "shell"
+  },
+  {
+   "kit": "T_Underside_Chunk_32_H48_B",
+   "p": [
+    176.0,
+    -27.0,
+    16.0
+   ],
+   "yaw": 270,
+   "role": "shell"
+  },
+  {
+   "kit": "T_Underside_Chunk_32_H24_D",
+   "p": [
+    176.0,
+    -33.0,
+    624.0
+   ],
+   "yaw": 270,
+   "role": "shell"
+  },
+  {
+   "kit": "T_Underside_Chunk_32_H48_C",
+   "p": [
+    208.0,
+    -27.0,
+    16.0
+   ],
+   "yaw": 180,
+   "role": "shell"
+  },
+  {
+   "kit": "T_Underside_Tip_B",
+   "p": [
+    208.0,
+    -63.0,
+    16.0
+   ],
+   "yaw": 0,
+   "role": "shell"
+  },
+  {
+   "kit": "T_Underside_Chunk_32_H48_C",
+   "p": [
+    208.0,
+    -57.0,
+    624.0
+   ],
+   "yaw": 270,
+   "role": "shell"
+  },
+  {
+   "kit": "T_Underside_Chunk_32_H24_A",
+   "p": [
+    240.0,
+    -3.0,
+    16.0
+   ],
+   "yaw": 270,
+   "role": "shell"
+  },
+  {
+   "kit": "T_Underside_Chunk_32_H48_C",
+   "p": [
+    240.0,
+    -57.0,
+    624.0
+   ],
+   "yaw": 180,
+   "role": "shell"
+  },
+  {
+   "kit": "T_Underside_Chunk_32_H24_D",
+   "p": [
+    272.0,
+    2.0,
+    16.0
+   ],
+   "yaw": 0,
+   "role": "shell"
+  },
+  {
+   "kit": "T_Underside_Chunk_32_H48_D",
+   "p": [
+    272.0,
+    -62.0,
+    624.0
+   ],
+   "yaw": 0,
+   "role": "shell"
+  },
+  {
+   "kit": "T_Underside_Tip_C",
+   "p": [
+    272.0,
+    -98.0,
+    624.0
+   ],
+   "yaw": 270,
+   "role": "shell"
+  },
+  {
+   "kit": "T_Underside_Chunk_32_H48_C",
+   "p": [
+    304.0,
+    -22.0,
+    16.0
+   ],
+   "yaw": 0,
+   "role": "shell"
+  },
+  {
+   "kit": "T_Underside_Chunk_32_H24_C",
+   "p": [
+    304.0,
+    -38.0,
+    624.0
+   ],
+   "yaw": 180,
+   "role": "shell"
+  },
+  {
+   "kit": "T_Underside_Chunk_32_H48_D",
+   "p": [
+    336.0,
+    -22.0,
+    16.0
+   ],
+   "yaw": 0,
+   "role": "shell"
+  },
+  {
+   "kit": "T_Underside_Chunk_32_H24_A",
+   "p": [
+    336.0,
+    -38.0,
+    624.0
+   ],
+   "yaw": 90,
+   "role": "shell"
+  },
+  {
+   "kit": "T_Underside_Chunk_32_H48_D",
+   "p": [
+    368.0,
+    -22.0,
+    16.0
+   ],
+   "yaw": 270,
+   "role": "shell"
+  },
+  {
+   "kit": "T_Underside_Tip_C",
+   "p": [
+    368.0,
+    -58.0,
+    16.0
+   ],
+   "yaw": 90,
+   "role": "shell"
+  },
+  {
+   "kit": "T_Underside_Chunk_32_H48_C",
+   "p": [
+    368.0,
+    -62.0,
+    624.0
+   ],
+   "yaw": 180,
+   "role": "shell"
+  },
+  {
+   "kit": "T_Underside_Chunk_32_H24_B",
+   "p": [
+    400.0,
+    7.0,
+    16.0
+   ],
+   "yaw": 270,
+   "role": "shell"
+  },
+  {
+   "kit": "T_Underside_Chunk_32_H48_C",
+   "p": [
+    400.0,
+    13.0,
+    624.0
+   ],
+   "yaw": 90,
+   "role": "shell"
+  },
+  {
+   "kit": "T_Underside_Chunk_32_H24_B",
+   "p": [
+    432.0,
+    7.0,
+    16.0
+   ],
+   "yaw": 0,
+   "role": "shell"
+  },
+  {
+   "kit": "T_Underside_Chunk_32_H48_B",
+   "p": [
+    432.0,
+    13.0,
+    624.0
+   ],
+   "yaw": 270,
+   "role": "shell"
+  },
+  {
+   "kit": "T_Underside_Tip_B",
+   "p": [
+    432.0,
+    -23.0,
+    624.0
+   ],
+   "yaw": 90,
+   "role": "shell"
+  },
+  {
+   "kit": "T_Underside_Chunk_32_H48_D",
+   "p": [
+    464.0,
+    -17.0,
+    16.0
+   ],
+   "yaw": 90,
+   "role": "shell"
+  },
+  {
+   "kit": "T_Underside_Chunk_32_H24_A",
+   "p": [
+    464.0,
+    37.0,
+    624.0
+   ],
+   "yaw": 0,
+   "role": "shell"
+  },
+  {
+   "kit": "T_Underside_Chunk_32_H48_B",
+   "p": [
+    496.0,
+    -17.0,
+    16.0
+   ],
+   "yaw": 270,
+   "role": "shell"
+  },
+  {
+   "kit": "T_Underside_Chunk_32_H24_C",
+   "p": [
+    496.0,
+    37.0,
+    624.0
+   ],
+   "yaw": 180,
+   "role": "shell"
+  },
+  {
+   "kit": "T_Underside_Chunk_32_H48_D",
+   "p": [
+    528.0,
+    -12.0,
+    16.0
+   ],
+   "yaw": 180,
+   "role": "shell"
+  },
+  {
+   "kit": "T_Underside_Tip_B",
+   "p": [
+    528.0,
+    -48.0,
+    16.0
+   ],
+   "yaw": 0,
+   "role": "shell"
+  },
+  {
+   "kit": "T_Underside_Chunk_32_H48_B",
+   "p": [
+    528.0,
+    8.0,
+    624.0
+   ],
+   "yaw": 270,
+   "role": "shell"
+  },
+  {
+   "kit": "T_Underside_Chunk_32_H24_C",
+   "p": [
+    560.0,
+    12.0,
+    16.0
+   ],
+   "yaw": 90,
+   "role": "shell"
+  },
+  {
+   "kit": "T_Underside_Chunk_32_H48_C",
+   "p": [
+    560.0,
+    8.0,
+    624.0
+   ],
+   "yaw": 270,
+   "role": "shell"
+  },
+  {
+   "kit": "T_Underside_Chunk_32_H24_A",
+   "p": [
+    592.0,
+    12.0,
+    16.0
+   ],
+   "yaw": 270,
+   "role": "shell"
+  },
+  {
+   "kit": "T_Underside_Chunk_32_H48_B",
+   "p": [
+    592.0,
+    8.0,
+    624.0
+   ],
+   "yaw": 0,
+   "role": "shell"
+  },
+  {
+   "kit": "T_Underside_Tip_C",
+   "p": [
+    592.0,
+    -28.0,
+    624.0
+   ],
+   "yaw": 270,
+   "role": "shell"
+  },
+  {
+   "kit": "T_Underside_Chunk_32_H48_A",
+   "p": [
+    624.0,
+    -12.0,
+    16.0
+   ],
+   "yaw": 270,
+   "role": "shell"
+  },
+  {
+   "kit": "T_Underside_Chunk_32_H24_C",
+   "p": [
+    624.0,
+    32.0,
+    624.0
+   ],
+   "yaw": 180,
+   "role": "shell"
+  },
+  {
+   "kit": "T_Underside_Chunk_32_H48_B",
+   "p": [
+    16.0,
+    -32.0,
+    48.0
+   ],
+   "yaw": 180,
+   "role": "shell"
+  },
+  {
+   "kit": "T_Underside_Chunk_32_H24_C",
+   "p": [
+    624.0,
+    12.0,
+    48.0
+   ],
+   "yaw": 90,
+   "role": "shell"
+  },
+  {
+   "kit": "T_Underside_Chunk_32_H48_A",
+   "p": [
+    16.0,
+    -32.0,
+    80.0
+   ],
+   "yaw": 180,
+   "role": "shell"
+  },
+  {
+   "kit": "T_Underside_Tip_B",
+   "p": [
+    16.0,
+    -68.0,
+    80.0
+   ],
+   "yaw": 90,
+   "role": "shell"
+  },
+  {
+   "kit": "T_Underside_Chunk_32_H48_D",
+   "p": [
+    624.0,
+    -12.0,
+    80.0
+   ],
+   "yaw": 90,
+   "role": "shell"
+  },
+  {
+   "kit": "T_Underside_Chunk_32_H24_A",
+   "p": [
+    16.0,
+    -8.0,
+    112.0
+   ],
+   "yaw": 180,
+   "role": "shell"
+  },
+  {
+   "kit": "T_Underside_Chunk_32_H48_D",
+   "p": [
+    624.0,
+    -12.0,
+    112.0
+   ],
+   "yaw": 90,
+   "role": "shell"
+  },
+  {
+   "kit": "T_Underside_Chunk_32_H24_D",
+   "p": [
+    16.0,
+    -13.0,
+    144.0
+   ],
+   "yaw": 180,
+   "role": "shell"
+  },
+  {
+   "kit": "T_Underside_Chunk_32_H48_A",
+   "p": [
+    624.0,
+    -7.0,
+    144.0
+   ],
+   "yaw": 270,
+   "role": "shell"
+  },
+  {
+   "kit": "T_Underside_Tip_B",
+   "p": [
+    624.0,
+    -43.0,
+    144.0
+   ],
+   "yaw": 90,
+   "role": "shell"
+  },
+  {
+   "kit": "T_Underside_Chunk_32_H48_C",
+   "p": [
+    16.0,
+    -37.0,
+    176.0
+   ],
+   "yaw": 0,
+   "role": "shell"
+  },
+  {
+   "kit": "T_Underside_Chunk_32_H24_B",
+   "p": [
+    624.0,
+    17.0,
+    176.0
+   ],
+   "yaw": 90,
+   "role": "shell"
+  },
+  {
+   "kit": "T_Underside_Chunk_32_H48_A",
+   "p": [
+    16.0,
+    -37.0,
+    208.0
+   ],
+   "yaw": 90,
+   "role": "shell"
+  },
+  {
+   "kit": "T_Underside_Chunk_32_H24_D",
+   "p": [
+    624.0,
+    17.0,
+    208.0
+   ],
+   "yaw": 180,
+   "role": "shell"
+  },
+  {
+   "kit": "T_Underside_Chunk_32_H48_C",
+   "p": [
+    16.0,
+    -37.0,
+    240.0
+   ],
+   "yaw": 90,
+   "role": "shell"
+  },
+  {
+   "kit": "T_Underside_Tip_B",
+   "p": [
+    16.0,
+    -73.0,
+    240.0
+   ],
+   "yaw": 180,
+   "role": "shell"
+  },
+  {
+   "kit": "T_Underside_Chunk_32_H48_A",
+   "p": [
+    624.0,
+    -7.0,
+    240.0
+   ],
+   "yaw": 270,
+   "role": "shell"
+  },
+  {
+   "kit": "T_Underside_Chunk_32_H24_A",
+   "p": [
+    16.0,
+    -18.0,
+    272.0
+   ],
+   "yaw": 0,
+   "role": "shell"
+  },
+  {
+   "kit": "T_Underside_Chunk_32_H48_B",
+   "p": [
+    624.0,
+    -2.0,
+    272.0
+   ],
+   "yaw": 270,
+   "role": "shell"
+  },
+  {
+   "kit": "T_Underside_Chunk_32_H24_A",
+   "p": [
+    16.0,
+    -18.0,
+    304.0
+   ],
+   "yaw": 90,
+   "role": "shell"
+  },
+  {
+   "kit": "T_Underside_Chunk_32_H48_D",
+   "p": [
+    624.0,
+    -2.0,
+    304.0
+   ],
+   "yaw": 90,
+   "role": "shell"
+  },
+  {
+   "kit": "T_Underside_Tip_C",
+   "p": [
+    624.0,
+    -38.0,
+    304.0
+   ],
+   "yaw": 180,
+   "role": "shell"
+  },
+  {
+   "kit": "T_Underside_Chunk_32_H48_D",
+   "p": [
+    16.0,
+    -42.0,
+    336.0
+   ],
+   "yaw": 0,
+   "role": "shell"
+  },
+  {
+   "kit": "T_Underside_Chunk_32_H24_B",
+   "p": [
+    624.0,
+    22.0,
+    336.0
+   ],
+   "yaw": 90,
+   "role": "shell"
+  },
+  {
+   "kit": "T_Underside_Chunk_32_H48_B",
+   "p": [
+    16.0,
+    -42.0,
+    368.0
+   ],
+   "yaw": 90,
+   "role": "shell"
+  },
+  {
+   "kit": "T_Underside_Chunk_32_H24_B",
+   "p": [
+    624.0,
+    22.0,
+    368.0
+   ],
+   "yaw": 180,
+   "role": "shell"
+  },
+  {
+   "kit": "T_Underside_Chunk_32_H48_B",
+   "p": [
+    16.0,
+    -47.0,
+    400.0
+   ],
+   "yaw": 0,
+   "role": "shell"
+  },
+  {
+   "kit": "T_Underside_Tip_A",
+   "p": [
+    16.0,
+    -83.0,
+    400.0
+   ],
+   "yaw": 0,
+   "role": "shell"
+  },
+  {
+   "kit": "T_Underside_Chunk_32_H48_A",
+   "p": [
+    624.0,
+    3.0,
+    400.0
+   ],
+   "yaw": 0,
+   "role": "shell"
+  },
+  {
+   "kit": "T_Underside_Chunk_32_H24_B",
+   "p": [
+    16.0,
+    -23.0,
+    432.0
+   ],
+   "yaw": 270,
+   "role": "shell"
+  },
+  {
+   "kit": "T_Underside_Chunk_32_H48_D",
+   "p": [
+    624.0,
+    3.0,
+    432.0
+   ],
+   "yaw": 180,
+   "role": "shell"
+  },
+  {
+   "kit": "T_Underside_Chunk_32_H24_A",
+   "p": [
+    16.0,
+    -23.0,
+    464.0
+   ],
+   "yaw": 270,
+   "role": "shell"
+  },
+  {
+   "kit": "T_Underside_Chunk_32_H48_A",
+   "p": [
+    624.0,
+    3.0,
+    464.0
+   ],
+   "yaw": 180,
+   "role": "shell"
+  },
+  {
+   "kit": "T_Underside_Tip_A",
+   "p": [
+    624.0,
+    -33.0,
+    464.0
+   ],
+   "yaw": 0,
+   "role": "shell"
+  },
+  {
+   "kit": "T_Underside_Chunk_32_H48_B",
+   "p": [
+    16.0,
+    -47.0,
+    496.0
+   ],
+   "yaw": 180,
+   "role": "shell"
+  },
+  {
+   "kit": "T_Underside_Chunk_32_H24_C",
+   "p": [
+    624.0,
+    27.0,
+    496.0
+   ],
+   "yaw": 180,
+   "role": "shell"
+  },
+  {
+   "kit": "T_Underside_Chunk_32_H48_A",
+   "p": [
+    16.0,
+    -52.0,
+    528.0
+   ],
+   "yaw": 270,
+   "role": "shell"
+  },
+  {
+   "kit": "T_Underside_Chunk_32_H24_D",
+   "p": [
+    624.0,
+    32.0,
+    528.0
+   ],
+   "yaw": 0,
+   "role": "shell"
+  },
+  {
+   "kit": "T_Underside_Chunk_32_H48_D",
+   "p": [
+    16.0,
+    -52.0,
+    560.0
+   ],
+   "yaw": 0,
+   "role": "shell"
+  },
+  {
+   "kit": "T_Underside_Tip_A",
+   "p": [
+    16.0,
+    -88.0,
+    560.0
+   ],
+   "yaw": 270,
+   "role": "shell"
+  },
+  {
+   "kit": "T_Underside_Chunk_32_H48_D",
+   "p": [
+    624.0,
+    8.0,
+    560.0
+   ],
+   "yaw": 90,
+   "role": "shell"
+  },
+  {
+   "kit": "T_Massif_Block_32_B",
+   "p": [
+    168.0,
+    118.0,
+    424.0
+   ],
+   "yaw": 0,
+   "role": "massifCrown"
+  },
+  {
+   "kit": "T_Massif_Block_32_B",
+   "p": [
+    216.0,
+    118.0,
+    472.0
+   ],
+   "yaw": 90,
+   "role": "massifCrown"
+  },
+  {
+   "kit": "T_Massif_Block_32_A",
+   "p": [
+    296.0,
+    118.0,
+    424.0
+   ],
+   "yaw": 270,
+   "role": "massifCrown"
+  },
+  {
+   "kit": "T_Massif_Block_32_C",
+   "p": [
+    344.0,
+    118.0,
+    472.0
+   ],
+   "yaw": 270,
+   "role": "massifCrown"
+  },
+  {
+   "kit": "K_Cloud_L_D",
+   "p": [
+    -40.0,
+    20.0,
+    200.0
+   ],
+   "yaw": 0,
+   "role": "skyCloud"
+  },
+  {
+   "kit": "K_Cloud_L_E",
+   "p": [
+    680.0,
+    40.0,
+    420.0
+   ],
+   "yaw": 180,
+   "role": "skyCloud"
+  },
+  {
+   "kit": "K_Cloud_L_C",
+   "p": [
+    300.0,
+    10.0,
+    690.0
+   ],
+   "yaw": 90,
+   "role": "skyCloud"
+  },
+  {
+   "kit": "K_Cloud_L_F",
+   "p": [
+    330.0,
+    -10.0,
+    -50.0
+   ],
+   "yaw": 0,
+   "role": "skyCloud"
+  }
+ ]
+}

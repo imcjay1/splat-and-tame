@@ -1,0 +1,291 @@
+{
+ "island": "Storm",
+ "massif": [
+  [
+   1,
+   1
+  ],
+  [
+   1,
+   2
+  ],
+  [
+   1,
+   3
+  ],
+  [
+   2,
+   3
+  ]
+ ],
+ "theme": {},
+ "stages": {
+  "Storm_01": {
+   "order": 61,
+   "name": "Squall Landing",
+   "cell": [
+    2,
+    4
+   ],
+   "floorY": 0,
+   "palette": "Storm_A",
+   "prev": null,
+   "next": "Storm_02",
+   "entryEdge": "S",
+   "outpost": true,
+   "themeText": "glider pad, wind socks"
+  },
+  "Storm_02": {
+   "order": 62,
+   "name": "Slate Steps",
+   "cell": [
+    1,
+    4
+   ],
+   "floorY": 5,
+   "palette": "Storm_Ab",
+   "prev": "Storm_01",
+   "next": "Storm_03",
+   "themeText": "slate terraces"
+  },
+  "Storm_03": {
+   "order": 63,
+   "name": "Puddle Flats",
+   "cell": [
+    0,
+    4
+   ],
+   "floorY": 10,
+   "palette": "Storm_A",
+   "prev": "Storm_02",
+   "next": "Storm_04",
+   "themeText": "rain puddles, ripples"
+  },
+  "Storm_04": {
+   "order": 64,
+   "name": "Rod Fields",
+   "cell": [
+    0,
+    3
+   ],
+   "floorY": 15,
+   "palette": "Storm_Ab",
+   "prev": "Storm_03",
+   "next": "Storm_05",
+   "themeText": "lightning-rod field"
+  },
+  "Storm_05": {
+   "order": 65,
+   "name": "Gust Gap",
+   "cell": [
+    0,
+    2
+   ],
+   "floorY": 20,
+   "palette": "Storm_B",
+   "prev": "Storm_04",
+   "next": "Storm_06",
+   "outpost": true,
+   "themeText": "outpost on a wind gap, bounce vents"
+  },
+  "Storm_06": {
+   "order": 66,
+   "name": "Rain Gardens",
+   "cell": [
+    0,
+    1
+   ],
+   "floorY": 25,
+   "palette": "Storm_Bb",
+   "prev": "Storm_05",
+   "next": "Storm_07",
+   "themeText": "storm-flower gardens"
+  },
+  "Storm_07": {
+   "order": 67,
+   "name": "Thundercloud Shelf",
+   "cell": [
+    0,
+    0
+   ],
+   "floorY": 30,
+   "palette": "Storm_B",
+   "prev": "Storm_06",
+   "next": "Storm_08",
+   "themeText": "walkable cloud shelf"
+  },
+  "Storm_08": {
+   "order": 68,
+   "name": "Static Marsh",
+   "cell": [
+    1,
+    0
+   ],
+   "floorY": 35,
+   "palette": "Storm_Bb",
+   "prev": "Storm_07",
+   "next": "Storm_09",
+   "themeText": "glowing teal marsh"
+  },
+  "Storm_09": {
+   "order": 69,
+   "name": "Bolt Quarry",
+   "cell": [
+    2,
+    0
+   ],
+   "floorY": 40,
+   "palette": "Storm_C",
+   "prev": "Storm_08",
+   "next": "Storm_10",
+   "themeText": "quarry, struck boulders"
+  },
+  "Storm_10": {
+   "order": 70,
+   "name": "Anvil Forge",
+   "cell": [
+    3,
+    0
+   ],
+   "floorY": 45,
+   "palette": "Storm_Cb",
+   "prev": "Storm_09",
+   "next": "Storm_11",
+   "outpost": true,
+   "themeText": "milestone forge set-piece"
+  },
+  "Storm_11": {
+   "order": 71,
+   "name": "Downpour Docks",
+   "cell": [
+    4,
+    0
+   ],
+   "floorY": 50,
+   "palette": "Storm_C",
+   "prev": "Storm_10",
+   "next": "Storm_12",
+   "themeText": "airship docks"
+  },
+  "Storm_12": {
+   "order": 72,
+   "name": "Wind Turbines",
+   "cell": [
+    4,
+    1
+   ],
+   "floorY": 55,
+   "palette": "Storm_Cb",
+   "prev": "Storm_11",
+   "next": "Storm_13",
+   "themeText": "giant turbines"
+  },
+  "Storm_13": {
+   "order": 73,
+   "name": "Lightning Lanes",
+   "cell": [
+    4,
+    2
+   ],
+   "floorY": 60,
+   "palette": "Storm_D",
+   "prev": "Storm_12",
+   "next": "Storm_14",
+   "themeText": "glowing paths"
+  },
+  "Storm_14": {
+   "order": 74,
+   "name": "Cyclone Ring",
+   "cell": [
+    4,
+    3
+   ],
+   "floorY": 65,
+   "palette": "Storm_Db",
+   "prev": "Storm_13",
+   "next": "Storm_15",
+   "themeText": "circular arena, swirling cloud"
+  },
+  "Storm_15": {
+   "order": 75,
+   "name": "Nimbus Terraces",
+   "cell": [
+    4,
+    4
+   ],
+   "floorY": 70,
+   "palette": "Storm_D",
+   "prev": "Storm_14",
+   "next": "Storm_16",
+   "outpost": true,
+   "themeText": "outpost on cloud terraces"
+  },
+  "Storm_16": {
+   "order": 76,
+   "name": "Volt Ruins",
+   "cell": [
+    3,
+    4
+   ],
+   "floorY": 75,
+   "palette": "Storm_Db",
+   "prev": "Storm_15",
+   "next": "Storm_17",
+   "themeText": "ruined towers"
+  },
+  "Storm_17": {
+   "order": 77,
+   "name": "Hailstone Hills",
+   "cell": [
+    3,
+    3
+   ],
+   "floorY": 90,
+   "palette": "Storm_E",
+   "prev": "Storm_16",
+   "next": "Storm_18",
+   "themeText": "hail mounds"
+  },
+  "Storm_18": {
+   "order": 78,
+   "name": "Eye of the Storm",
+   "cell": [
+    3,
+    2
+   ],
+   "floorY": 100,
+   "palette": "Storm_Eb",
+   "prev": "Storm_17",
+   "next": "Storm_19",
+   "themeText": "calm centre, sun shaft"
+  },
+  "Storm_19": {
+   "order": 79,
+   "name": "Skyrender Ridge",
+   "cell": [
+    3,
+    1
+   ],
+   "floorY": 110,
+   "palette": "Storm_E",
+   "prev": "Storm_18",
+   "next": "Storm_20",
+   "themeText": "knife ridge"
+  },
+  "Storm_20": {
+   "order": 80,
+   "name": "Thunder Anvil",
+   "cell": [
+    2,
+    1
+   ],
+   "floorY": 125,
+   "palette": "Storm_Eb",
+   "prev": "Storm_19",
+   "next": null,
+   "exitEdge": "N",
+   "outpost": true,
+   "themeText": "summit under the Thunder Anvil"
+  }
+ }
+}
