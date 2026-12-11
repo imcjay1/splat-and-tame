@@ -1,5 +1,5 @@
 {
- "_note": "Body ramps copied from assets/art-direction/tools/creatures_*.py (the recolour configs). base is the dominant body colour. Mythic and Secret roll on any island and are bespoke, so they are not checked.",
+ "_note": "Body ramps copied from assets/art-direction/tools/creatures_*.py (the recolour configs). base is the dominant body colour. Mythic and Secret roll on any island and are bespoke, so they are not checked. Updated 11 Dec 2026: 17 new species plus the v2 value fixes (Mudlet, Emberbrush, Voltstripe, Nimbusneck, Thunderpaw) from assets/creatures/NEW_SPECIES.md; base for the four value fixes is the atlas median.",
  "creatures": {
   "PuffBun": {
    "island": "Meadow",
@@ -20,16 +20,16 @@
   "Mudlet": {
    "island": "Meadow",
    "rarity": "Uncommon",
-   "base": "#FFA3A8",
-   "shade": "#E67C88",
-   "light": "#FFD0CC",
+   "base": "#FFCAD3",
+   "shade": "#F29CAC",
+   "light": "#FFE6EA",
    "src": "Piglet"
   },
   "Emberbrush": {
    "island": "Meadow",
    "rarity": "Rare",
-   "base": "#E8512E",
-   "shade": "#A92E16",
+   "base": "#C1461B",
+   "shade": "#8C2A12",
    "light": "#FFE8D0",
    "src": "Fox"
   },
@@ -100,25 +100,25 @@
   "Voltstripe": {
    "island": "Storm",
    "rarity": "Uncommon",
-   "base": "#56708C",
-   "shade": "#33475E",
-   "light": "#9AB4CC",
+   "base": "#9FB0C9",
+   "shade": "#6F86A2",
+   "light": "#CCDAE8",
    "src": "Zebra"
   },
   "Nimbusneck": {
    "island": "Storm",
    "rarity": "Rare",
-   "base": "#6683A3",
-   "shade": "#425B78",
-   "light": "#A9C4DE",
+   "base": "#A6BCD6",
+   "shade": "#7890B0",
+   "light": "#D2DEEC",
    "src": "Giraffe"
   },
   "Thunderpaw": {
    "island": "Storm",
    "rarity": "Epic",
-   "base": "#4E6480",
-   "shade": "#2F4058",
-   "light": "#8AA6C4",
+   "base": "#93AACB",
+   "shade": "#6880A4",
+   "light": "#C4D4E8",
    "src": "ShadowPanther"
   },
   "Stormmane": {
@@ -136,6 +136,142 @@
    "shade": "#8A78F0",
    "light": "#E6FBF4",
    "src": "MantaRay"
+  },
+  "Hopsprout": {
+   "island": "Meadow",
+   "rarity": "Common",
+   "base": "#E4F59A",
+   "shade": "#B2D266",
+   "light": "#F7FCD6",
+   "src": "TreeFrog"
+  },
+  "Pebblit": {
+   "island": "Meadow",
+   "rarity": "Common",
+   "base": "#6E625A",
+   "shade": "#4C433E",
+   "light": "#A89C90",
+   "src": "Gecko"
+  },
+  "Burrowpup": {
+   "island": "Meadow",
+   "rarity": "Uncommon",
+   "base": "#F6E7C8",
+   "shade": "#D9C29A",
+   "light": "#FFF8EA",
+   "src": "GuardDog"
+  },
+  "Mossloth": {
+   "island": "Meadow",
+   "rarity": "Rare",
+   "base": "#EDE0C6",
+   "shade": "#C4AE88",
+   "light": "#FBF4E6",
+   "src": "Sloth"
+  },
+  "Bloomtrunk": {
+   "island": "Meadow",
+   "rarity": "Legendary",
+   "base": "#FBEFE2",
+   "shade": "#DDC4B0",
+   "light": "#FFFAF2",
+   "src": "Elephant"
+  },
+  "Jellybob": {
+   "island": "Candy",
+   "rarity": "Common",
+   "base": "#FFC2DD",
+   "shade": "#EE8FBA",
+   "light": "#FFE6F1",
+   "src": "Jellyfish"
+  },
+  "Mallowseal": {
+   "island": "Candy",
+   "rarity": "Uncommon",
+   "base": "#FFF0D8",
+   "shade": "#E8CFA8",
+   "light": "#FFFAF0",
+   "src": "Seal"
+  },
+  "Swirlpus": {
+   "island": "Candy",
+   "rarity": "Rare",
+   "base": "#A6F2D8",
+   "shade": "#6CD3B4",
+   "light": "#DAFFF0",
+   "src": "Octopus"
+  },
+  "Sugarsphinx": {
+   "island": "Candy",
+   "rarity": "Legendary",
+   "base": "#F2C98A",
+   "shade": "#D49A55",
+   "light": "#FFE6BE",
+   "src": "SandSphinx"
+  },
+  "Glintpip": {
+   "island": "Crystal",
+   "rarity": "Common",
+   "base": "#6FB4EE",
+   "shade": "#3F82C8",
+   "light": "#EAF4FF",
+   "src": "Penguin"
+  },
+  "Spiralshell": {
+   "island": "Crystal",
+   "rarity": "Common",
+   "base": "#B9A4F0",
+   "shade": "#8A72D8",
+   "light": "#E2D8FF",
+   "src": "Nautilus"
+  },
+  "Lanternfin": {
+   "island": "Crystal",
+   "rarity": "Rare",
+   "base": "#6F8FE8",
+   "shade": "#4A62C0",
+   "light": "#B4C6FF",
+   "src": "Anglerfish"
+  },
+  "Geodeback": {
+   "island": "Crystal",
+   "rarity": "Epic",
+   "base": "#8C80B5",
+   "shade": "#5F558A",
+   "light": "#BDB3DE",
+   "src": "GiantIsopod"
+  },
+  "Zapwing": {
+   "island": "Storm",
+   "rarity": "Common",
+   "base": "#BFEFF2",
+   "shade": "#7FC9D6",
+   "light": "#E8FDFF",
+   "src": "Meganeura"
+  },
+  "Rumblecrab": {
+   "island": "Storm",
+   "rarity": "Common",
+   "base": "#B4C5DA",
+   "shade": "#7A90AE",
+   "light": "#DCE6F2",
+   "src": "Crab"
+  },
+  "Gustfin": {
+   "island": "Storm",
+   "rarity": "Uncommon",
+   "base": "#C8D8EA",
+   "shade": "#8FA6C4",
+   "light": "#EEF4FB",
+   "src": "Barracuda"
+  },
+  "Thunderback": {
+   "island": "Storm",
+   "rarity": "Epic",
+   "base": "#AFC0D8",
+   "shade": "#7A8EAE",
+   "light": "#DCE6F2",
+   "src": "Silverback"
   }
  }
 }

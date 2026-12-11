@@ -38,7 +38,7 @@ BANDS = {
                "wood": (45, 85), "leaf": (40, 92), "roof": (40, 88), "water": (55, 82), "metal": (40, 70)},
     "crystal": {"grass": (90, 97), "soil": (45, 82), "rock": (40, 78), "stone": (70, 95), "path": (72, 94), "bark": (25, 55),
                 "wood": (40, 70), "leaf": (45, 85), "roof": (40, 75), "water": (55, 82), "metal": (40, 70)},
-    "storm": {"grass": (18, 28), "soil": (22, 48), "rock": (20, 42), "stone": (35, 70), "path": (50, 75), "bark": (12, 35),
+    "storm": {"grass": (40, 50), "soil": (22, 48), "rock": (20, 42), "stone": (35, 70), "path": (50, 75), "bark": (12, 35),
               "wood": (30, 55), "leaf": (35, 80), "roof": (14, 40), "water": (40, 72), "metal": (40, 70)},
 }
 # R3: chroma caps (CIELAB C*). Structure roles stay quiet so creatures and accents carry the saturation.
@@ -261,8 +261,7 @@ def readability(ground_hex, body_hex):
     ab = pk.ab_dist(ground_hex, body_hex)
     if dl >= READ_STRICT:
         return "PASS", dl, ab
-    if dl >= READ_ASSIST and ab >= READ_AB:
-        return "HUE", dl, ab
+    # the v1 hue-pass rule (dL 8 and ab 45) is gone: Mudlet v2 and Emberbrush v2 pass strictly, so everything must
     return "FAIL", dl, ab
 
 

@@ -150,7 +150,7 @@ Stage-specific tweaks already in the spec stay on top of these: Meadow_18 Lanter
 `python3 tools/voxel/palettes/sheets.py [meadow|candy|draft]` renders the pipeline's own mesh, bake and software renderer. Rows are palettes, columns are GrassTile, CliffEdge, PathTile, Tree, RockCluster, SmallHut, StageGateArch, with a sky swatch (zenith to horizon, fog and ambient chips) per row and the sky as each render's backdrop.
 - `assets/kit/previews/palettes_meadow_v2.png` (hub + 10 Puffmeadow)
 - `assets/kit/previews/palettes_candy_v2.png` (10 Sugar Shelf)
-- `assets/kit/previews/palettes_crystal_v3.png` and `palettes_storm_v3.png` (10 rows each, main and b, with a third chip row for the new roles)
+- `assets/kit/previews/palettes_crystal_v3.png` and `palettes_storm_v4.png` (10 rows each, main and b, with a third chip row for the new roles)
 
 ## 6. Self-critique
 
@@ -188,7 +188,7 @@ The validator now walks every `tools/voxel/defs/**` folder (nature, decor, struc
 
 Honest critique of v3:
 - The b variants of Glassreach and Thunderhead are weak: a b row reads almost the same as its main row on the sheets. The readability limits leave no room (near-white lawns, near-black lawns). Difference is carried by hue and saturation only.
-- Thunderhead is still gloomy; all lawns are L* 20 to 26.
+- Thunderhead was gloomy at L* 20 to 26; fixed in section 9.
 - `glass` is a plain colour role, not a Glass material; hero crystals wanting transparency need a material override by the modeller.
 - Legacy proof palettes `crystal` and `storm` lack the new roles. Defs whose `islands` list names them must switch to `crystal_a` .. and `storm_a` .. names.
 
@@ -201,4 +201,12 @@ Water overrides: `candy_c` (and `candy_cb`) is a chocolate river `#6B3B26`, Glas
 Candy lawns: the generic grass ramp (x0.80 and x1.25 lightness) made the GrassTile patches and tufts loud on saturated candy greens, pinks and purples. Candy palettes now carry explicit `grass.shade` (lightness x0.92) and `grass.light` (x1.07), both 15 percent less saturated, recorded as ramp overrides, and per-voxel jitter is 0.03 instead of 0.05. Grass base colour and the L* band are unchanged, so creature readability is unchanged. The patch and tuft thresholds live in the shared `GrassTile` def (toolsmith), so any further calming there is a request to the toolsmith.
 
 The validator loader now puts each def's folder on `sys.path` so defs that import sibling helpers (`_helpers_candy`) build. Landmark defs still cannot be built by the generic loader (no `size` in META); their roles are not covered by the all-roles check. Sheet: `palettes_candy_v3.png` has a fourth chip row for the sweets roles.
+
+## 9. v4: brighter Thunderhead, strict readability everywhere (approved by Cameron, 11 Dec 2026)
+
+- Storm lawns are now L* 46 (A, B, C), 45 (D) and 47 (E), with b variants 2 to 4 L* lower (42 to 45). The cap is 48 because Stormmane (L* 63.3) needs a gap of 15. Lawns carry more chroma now (16 to 28) so they read as dramatic slate, olive, teal, indigo and plum rather than near-black. Soil is L* 31 and rock 22 to 27 so they stay darker than the lawn, and canopies are lifted to L* 59 to 68 to keep a gap of at least 8 from the grass.
+- Storm `grass.shade` and `grass.light` use the same gentle ramp as candy (lightness x0.92 and x1.07, 15 percent less saturated), so the speckle never approaches a creature's tone. R2 storm grass band is 40 to 50.
+- `creatures_ref.json` now has 34 species: the 17 new ones plus the v2 colours (Mudlet `#FFCAD3`, Emberbrush `#C1461B`, Voltstripe `#9FB0C9`, Nimbusneck `#A6BCD6`, Thunderpaw `#93AACB`). The base for the four value fixes is the atlas median reported in `NEW_SPECIES.md`; shade and light come from the recolour configs.
+- The hue-pass rule is removed: R1 is strict (L* gap of at least 15, no exceptions). Mudlet and Emberbrush now pass strictly everywhere.
+- Contact sheets use production defs (`T_Ground_Flat`, `T_Cliff_Straight_H8`, `T_Path_Straight`, `N_Tree_Puff_M`, `N_Rock_M`, `O_OutpostHut`, `G_GateArch`) because the old proof defs were removed from main. The meadow, candy and crystal sheets on disk were rendered with the older proof set and are not regenerated.
 
