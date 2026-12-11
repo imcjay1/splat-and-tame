@@ -1,0 +1,98 @@
+{
+  "name": "O_Ramp_B",
+  "def": "tools/voxel/defs/structures/O_Ramp.py",
+  "variant": "B",
+  "category": "prop",
+  "tags": [
+    "ramp",
+    "walkable",
+    "solid"
+  ],
+  "island": "meadow",
+  "palettes": [
+    "meadow",
+    "candy",
+    "crystal",
+    "storm"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    32,
+    10,
+    12
+  ],
+  "footprintStuds": [
+    16.0,
+    5.0,
+    6.0
+  ],
+  "meshSizeStuds": [
+    16.0,
+    4.5,
+    6.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -2.25,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 272,
+  "budget": 900,
+  "overBudget": false,
+  "voxelCount": 672,
+  "atlas": {
+    "width": 256,
+    "height": 256,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "O_Ramp_B",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 272,
+      "size": [
+        16.0,
+        4.5,
+        6.0
+      ],
+      "centre": [
+        0.0,
+        2.25,
+        0.0
+      ],
+      "transparency": 0.0,
+      "colour": null
+    }
+  ],
+  "geometryHash": "a0f986a8b8cec05a",
+  "textureHash": {
+    "meadow": "4cec8268d072dca8",
+    "candy": "1773fccdf05cd95f",
+    "crystal": "062ed203c996f429",
+    "storm": "f3043f6243d976c1"
+  },
+  "files": {
+    "glb": "assets/kit/meshes/O_Ramp_B.glb",
+    "texture:meadow": "assets/kit/textures/O_Ramp_B__meadow.png",
+    "preview:meadow": "assets/kit/previews/O_Ramp_B__meadow.png",
+    "texture:candy": "assets/kit/textures/O_Ramp_B__candy.png",
+    "preview:candy": "assets/kit/previews/O_Ramp_B__candy.png",
+    "texture:crystal": "assets/kit/textures/O_Ramp_B__crystal.png",
+    "preview:crystal": "assets/kit/previews/O_Ramp_B__crystal.png",
+    "texture:storm": "assets/kit/textures/O_Ramp_B__storm.png",
+    "preview:storm": "assets/kit/previews/O_Ramp_B__storm.png"
+  },
+  "timings": {
+    "build": 0.001,
+    "mesh": 0.001,
+    "bake": 0.094,
+    "render": 1.378
+  },
+  "roblox": {
+    "model": null,
+    "textures": {}
+  }
+}

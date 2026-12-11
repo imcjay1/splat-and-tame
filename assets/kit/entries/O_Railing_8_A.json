@@ -1,0 +1,98 @@
+{
+  "name": "O_Railing_8_A",
+  "def": "tools/voxel/defs/structures/O_Railing_8.py",
+  "variant": "A",
+  "category": "fence",
+  "tags": [
+    "railing",
+    "edge",
+    "solid"
+  ],
+  "island": "meadow",
+  "palettes": [
+    "meadow",
+    "candy",
+    "crystal",
+    "storm"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    16,
+    8,
+    4
+  ],
+  "footprintStuds": [
+    8.0,
+    4.0,
+    2.0
+  ],
+  "meshSizeStuds": [
+    8.0,
+    4.0,
+    2.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -2.0,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 126,
+  "budget": 300,
+  "overBudget": false,
+  "voxelCount": 208,
+  "atlas": {
+    "width": 128,
+    "height": 128,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "O_Railing_8_A",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 126,
+      "size": [
+        8.0,
+        4.0,
+        2.0
+      ],
+      "centre": [
+        0.0,
+        2.0,
+        0.0
+      ],
+      "transparency": 0.0,
+      "colour": null
+    }
+  ],
+  "geometryHash": "788583b73ccb0d7d",
+  "textureHash": {
+    "meadow": "569488d1ce1cf1f8",
+    "candy": "1c0f98fa73122ccc",
+    "crystal": "643c9a7dc0c0d186",
+    "storm": "c3c0808aebb17f8b"
+  },
+  "files": {
+    "glb": "assets/kit/meshes/O_Railing_8_A.glb",
+    "texture:meadow": "assets/kit/textures/O_Railing_8_A__meadow.png",
+    "preview:meadow": "assets/kit/previews/O_Railing_8_A__meadow.png",
+    "texture:candy": "assets/kit/textures/O_Railing_8_A__candy.png",
+    "preview:candy": "assets/kit/previews/O_Railing_8_A__candy.png",
+    "texture:crystal": "assets/kit/textures/O_Railing_8_A__crystal.png",
+    "preview:crystal": "assets/kit/previews/O_Railing_8_A__crystal.png",
+    "texture:storm": "assets/kit/textures/O_Railing_8_A__storm.png",
+    "preview:storm": "assets/kit/previews/O_Railing_8_A__storm.png"
+  },
+  "timings": {
+    "build": 0.003,
+    "mesh": 0.001,
+    "bake": 0.095,
+    "render": 1.658
+  },
+  "roblox": {
+    "model": null,
+    "textures": {}
+  }
+}

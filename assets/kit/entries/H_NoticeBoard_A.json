@@ -1,0 +1,98 @@
+{
+  "name": "H_NoticeBoard_A",
+  "def": "tools/voxel/defs/hub/H_NoticeBoard.py",
+  "variant": "A",
+  "category": "prop",
+  "tags": [
+    "board",
+    "hub",
+    "solid"
+  ],
+  "island": "hub",
+  "palettes": [
+    "meadow",
+    "candy",
+    "crystal",
+    "storm"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    20,
+    20,
+    6
+  ],
+  "footprintStuds": [
+    10.0,
+    10.0,
+    3.0
+  ],
+  "meshSizeStuds": [
+    10.0,
+    8.5,
+    3.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -4.25,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 90,
+  "budget": 1000,
+  "overBudget": false,
+  "voxelCount": 1082,
+  "atlas": {
+    "width": 256,
+    "height": 256,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "H_NoticeBoard_A",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 90,
+      "size": [
+        10.0,
+        8.5,
+        3.0
+      ],
+      "centre": [
+        0.0,
+        4.25,
+        0.0
+      ],
+      "transparency": 0.0,
+      "colour": null
+    }
+  ],
+  "geometryHash": "4b9f91e0bd8929b1",
+  "textureHash": {
+    "meadow": "d08deadd2080a6c4",
+    "candy": "4567d772580d31c0",
+    "crystal": "91fb91b268848ead",
+    "storm": "5b1de28c1d0e072c"
+  },
+  "files": {
+    "glb": "assets/kit/meshes/H_NoticeBoard_A.glb",
+    "texture:meadow": "assets/kit/textures/H_NoticeBoard_A__meadow.png",
+    "preview:meadow": "assets/kit/previews/H_NoticeBoard_A__meadow.png",
+    "texture:candy": "assets/kit/textures/H_NoticeBoard_A__candy.png",
+    "preview:candy": "assets/kit/previews/H_NoticeBoard_A__candy.png",
+    "texture:crystal": "assets/kit/textures/H_NoticeBoard_A__crystal.png",
+    "preview:crystal": "assets/kit/previews/H_NoticeBoard_A__crystal.png",
+    "texture:storm": "assets/kit/textures/H_NoticeBoard_A__storm.png",
+    "preview:storm": "assets/kit/previews/H_NoticeBoard_A__storm.png"
+  },
+  "timings": {
+    "build": 0.009,
+    "mesh": 0.001,
+    "bake": 0.105,
+    "render": 4.325
+  },
+  "roblox": {
+    "model": null,
+    "textures": {}
+  }
+}

@@ -1,0 +1,121 @@
+{
+  "name": "O_ViewPlatform_B",
+  "def": "tools/voxel/defs/structures/O_ViewPlatform.py",
+  "variant": "B",
+  "category": "prop",
+  "tags": [
+    "platform",
+    "walkable",
+    "viewpoint"
+  ],
+  "island": "meadow",
+  "palettes": [
+    "meadow",
+    "candy",
+    "crystal",
+    "storm"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    28,
+    22,
+    28
+  ],
+  "footprintStuds": [
+    14.0,
+    11.0,
+    14.0
+  ],
+  "meshSizeStuds": [
+    14.0,
+    8.0,
+    14.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -4.0,
+    -0.0
+  ],
+  "groundY": 2.0,
+  "closedSides": [],
+  "tris": 734,
+  "budget": 3200,
+  "overBudget": false,
+  "voxelCount": 4478,
+  "atlas": {
+    "width": 512,
+    "height": 256,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "O_ViewPlatform_B",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 718,
+      "size": [
+        14.0,
+        8.0,
+        14.0
+      ],
+      "centre": [
+        0.0,
+        4.0,
+        0.0
+      ],
+      "transparency": 0.0,
+      "colour": null
+    },
+    {
+      "name": "O_ViewPlatform_B_Glow",
+      "material": "Neon",
+      "textured": false,
+      "tris": 16,
+      "size": [
+        14.0,
+        1.0,
+        1.0
+      ],
+      "centre": [
+        0.0,
+        6.5,
+        6.5
+      ],
+      "transparency": 0.0,
+      "colour": {
+        "meadow": "#FFE9A0",
+        "candy": "#8FF0D0",
+        "crystal": "#9AD8FF",
+        "storm": "#3FE0D0"
+      }
+    }
+  ],
+  "geometryHash": "d3027c474d1bd664",
+  "textureHash": {
+    "meadow": "b24549b36fa9ae2b",
+    "candy": "3adfbe5683fc1d1c",
+    "crystal": "57446210c7417bdf",
+    "storm": "f4999b76e1a4a20b"
+  },
+  "files": {
+    "glb": "assets/kit/meshes/O_ViewPlatform_B.glb",
+    "texture:meadow": "assets/kit/textures/O_ViewPlatform_B__meadow.png",
+    "preview:meadow": "assets/kit/previews/O_ViewPlatform_B__meadow.png",
+    "texture:candy": "assets/kit/textures/O_ViewPlatform_B__candy.png",
+    "preview:candy": "assets/kit/previews/O_ViewPlatform_B__candy.png",
+    "texture:crystal": "assets/kit/textures/O_ViewPlatform_B__crystal.png",
+    "preview:crystal": "assets/kit/previews/O_ViewPlatform_B__crystal.png",
+    "texture:storm": "assets/kit/textures/O_ViewPlatform_B__storm.png",
+    "preview:storm": "assets/kit/previews/O_ViewPlatform_B__storm.png"
+  },
+  "timings": {
+    "build": 0.011,
+    "mesh": 0.012,
+    "bake": 0.402,
+    "render": 3.317
+  },
+  "roblox": {
+    "model": null,
+    "textures": {}
+  }
+}

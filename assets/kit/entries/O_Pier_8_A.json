@@ -1,0 +1,121 @@
+{
+  "name": "O_Pier_8_A",
+  "def": "tools/voxel/defs/structures/O_Pier_8.py",
+  "variant": "A",
+  "category": "prop",
+  "tags": [
+    "pier",
+    "walkable",
+    "hub"
+  ],
+  "island": "hub",
+  "palettes": [
+    "meadow",
+    "candy",
+    "crystal",
+    "storm"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    16,
+    17,
+    12
+  ],
+  "footprintStuds": [
+    8.0,
+    8.5,
+    6.0
+  ],
+  "meshSizeStuds": [
+    8.0,
+    8.0,
+    6.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -4.0,
+    -0.0
+  ],
+  "groundY": 2.0,
+  "closedSides": [],
+  "tris": 160,
+  "budget": 900,
+  "overBudget": false,
+  "voxelCount": 722,
+  "atlas": {
+    "width": 256,
+    "height": 256,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "O_Pier_8_A",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 152,
+      "size": [
+        8.0,
+        8.0,
+        6.0
+      ],
+      "centre": [
+        0.0,
+        4.0,
+        0.0
+      ],
+      "transparency": 0.0,
+      "colour": null
+    },
+    {
+      "name": "O_Pier_8_A_Glow",
+      "material": "Neon",
+      "textured": false,
+      "tris": 8,
+      "size": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "centre": [
+        -3.5,
+        6.5,
+        2.5
+      ],
+      "transparency": 0.0,
+      "colour": {
+        "meadow": "#FFE9A0",
+        "candy": "#8FF0D0",
+        "crystal": "#9AD8FF",
+        "storm": "#3FE0D0"
+      }
+    }
+  ],
+  "geometryHash": "a3f75cbda88a4d8c",
+  "textureHash": {
+    "meadow": "7faa3e18af369b43",
+    "candy": "bba6b42ed55fc85a",
+    "crystal": "d157290131d753dc",
+    "storm": "d23f66b4568e574d"
+  },
+  "files": {
+    "glb": "assets/kit/meshes/O_Pier_8_A.glb",
+    "texture:meadow": "assets/kit/textures/O_Pier_8_A__meadow.png",
+    "preview:meadow": "assets/kit/previews/O_Pier_8_A__meadow.png",
+    "texture:candy": "assets/kit/textures/O_Pier_8_A__candy.png",
+    "preview:candy": "assets/kit/previews/O_Pier_8_A__candy.png",
+    "texture:crystal": "assets/kit/textures/O_Pier_8_A__crystal.png",
+    "preview:crystal": "assets/kit/previews/O_Pier_8_A__crystal.png",
+    "texture:storm": "assets/kit/textures/O_Pier_8_A__storm.png",
+    "preview:storm": "assets/kit/previews/O_Pier_8_A__storm.png"
+  },
+  "timings": {
+    "build": 0.004,
+    "mesh": 0.001,
+    "bake": 0.325,
+    "render": 4.877
+  },
+  "roblox": {
+    "model": null,
+    "textures": {}
+  }
+}

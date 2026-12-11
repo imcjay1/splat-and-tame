@@ -1,0 +1,98 @@
+{
+  "name": "O_Ladder_R2",
+  "def": "tools/voxel/defs/structures/O_Ladder.py",
+  "variant": "R2",
+  "category": "prop",
+  "tags": [
+    "ladder",
+    "climb",
+    "solid"
+  ],
+  "island": "meadow",
+  "palettes": [
+    "meadow",
+    "candy",
+    "crystal",
+    "storm"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    8,
+    7,
+    4
+  ],
+  "footprintStuds": [
+    4.0,
+    3.5,
+    2.0
+  ],
+  "meshSizeStuds": [
+    4.0,
+    3.5,
+    1.5
+  ],
+  "pivotOffset": [
+    -0.0,
+    -1.75,
+    -0.25
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 80,
+  "budget": 700,
+  "overBudget": false,
+  "voxelCount": 68,
+  "atlas": {
+    "width": 128,
+    "height": 64,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "O_Ladder_R2",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 80,
+      "size": [
+        4.0,
+        3.5,
+        1.5
+      ],
+      "centre": [
+        0.0,
+        1.75,
+        0.25
+      ],
+      "transparency": 0.0,
+      "colour": null
+    }
+  ],
+  "geometryHash": "5ed4b33eaf0705ea",
+  "textureHash": {
+    "meadow": "c9ef1e1934913596",
+    "candy": "9b4a6f54622bf1aa",
+    "crystal": "f86e8e757d12cd37",
+    "storm": "f5452bb7fc37155f"
+  },
+  "files": {
+    "glb": "assets/kit/meshes/O_Ladder_R2.glb",
+    "texture:meadow": "assets/kit/textures/O_Ladder_R2__meadow.png",
+    "preview:meadow": "assets/kit/previews/O_Ladder_R2__meadow.png",
+    "texture:candy": "assets/kit/textures/O_Ladder_R2__candy.png",
+    "preview:candy": "assets/kit/previews/O_Ladder_R2__candy.png",
+    "texture:crystal": "assets/kit/textures/O_Ladder_R2__crystal.png",
+    "preview:crystal": "assets/kit/previews/O_Ladder_R2__crystal.png",
+    "texture:storm": "assets/kit/textures/O_Ladder_R2__storm.png",
+    "preview:storm": "assets/kit/previews/O_Ladder_R2__storm.png"
+  },
+  "timings": {
+    "build": 0.001,
+    "mesh": 0.001,
+    "bake": 0.041,
+    "render": 1.812
+  },
+  "roblox": {
+    "model": null,
+    "textures": {}
+  }
+}

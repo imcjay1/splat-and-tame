@@ -116,6 +116,22 @@ def scene(name, pal):
         for i in range(3):
             S.append((f"B_Bridge_16_{kind}", (16 + 16 * i, 0, 0), 0))
         S.append((f"B_Bridge_End_{kind}", (16 * 4, 0, 0), 180))
+    elif name == "pier":
+        S.append(("O_PierStart_A", (0, 0, 0), 0))
+        for i in range(3):
+            S.append(("O_Pier_8_A", (8 * (i + 1), 0, 0), 0))
+        S.append(("O_PierEnd_A", (32, 0, 0), 0))
+        S.append(("O_PierStart_B", (0, 0, 10), 0))
+        for i in range(3):
+            S.append(("O_Pier_8_B", (8 * (i + 1), 0, 10), 0))
+        S.append(("O_PierEnd_B", (32, 0, 10), 0))
+    elif name == "railing":
+        yaw = {(1, 0): 0, (0, 1): 270, (-1, 0): 180, (0, -1): 90}
+        for z0, st in ((0, "A"), (14, "B")):
+            for i in range(3):
+                S.append((f"O_Railing_8_{st}", (8 * i, 0, z0), 0))
+            S.append((f"O_RailingCorner_{st}", (24, 0, z0), 0))
+            S.append((f"O_RailingPost_{st}", (32, 0, z0), 0))
     elif name == "fence":
         yaw = {(1, 0): 0, (0, 1): 270, (-1, 0): 180, (0, -1): 90}
         P, sides = (0, 0), [((1, 0), "A"), ((0, 1), "B"), ((-1, 0), "A"), ((0, -1), "B")]

@@ -1,0 +1,98 @@
+{
+  "name": "O_Stairs_R4A",
+  "def": "tools/voxel/defs/structures/O_Stairs.py",
+  "variant": "R4A",
+  "category": "prop",
+  "tags": [
+    "stairs",
+    "walkable",
+    "solid"
+  ],
+  "island": "meadow",
+  "palettes": [
+    "meadow",
+    "candy",
+    "crystal",
+    "storm"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    20,
+    10,
+    12
+  ],
+  "footprintStuds": [
+    10.0,
+    5.0,
+    6.0
+  ],
+  "meshSizeStuds": [
+    10.0,
+    4.5,
+    6.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -2.25,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 88,
+  "budget": 1400,
+  "overBudget": false,
+  "voxelCount": 1384,
+  "atlas": {
+    "width": 256,
+    "height": 256,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "O_Stairs_R4A",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 88,
+      "size": [
+        10.0,
+        4.5,
+        6.0
+      ],
+      "centre": [
+        0.0,
+        2.25,
+        0.0
+      ],
+      "transparency": 0.0,
+      "colour": null
+    }
+  ],
+  "geometryHash": "a8dcb8a8d49fc90e",
+  "textureHash": {
+    "meadow": "ab742d657501a4ba",
+    "candy": "eebc5f7c0c0806ea",
+    "crystal": "7a7727addeecdca4",
+    "storm": "9af8c56519710d92"
+  },
+  "files": {
+    "glb": "assets/kit/meshes/O_Stairs_R4A.glb",
+    "texture:meadow": "assets/kit/textures/O_Stairs_R4A__meadow.png",
+    "preview:meadow": "assets/kit/previews/O_Stairs_R4A__meadow.png",
+    "texture:candy": "assets/kit/textures/O_Stairs_R4A__candy.png",
+    "preview:candy": "assets/kit/previews/O_Stairs_R4A__candy.png",
+    "texture:crystal": "assets/kit/textures/O_Stairs_R4A__crystal.png",
+    "preview:crystal": "assets/kit/previews/O_Stairs_R4A__crystal.png",
+    "texture:storm": "assets/kit/textures/O_Stairs_R4A__storm.png",
+    "preview:storm": "assets/kit/previews/O_Stairs_R4A__storm.png"
+  },
+  "timings": {
+    "build": 0.002,
+    "mesh": 0.001,
+    "bake": 0.08,
+    "render": 3.03
+  },
+  "roblox": {
+    "model": null,
+    "textures": {}
+  }
+}

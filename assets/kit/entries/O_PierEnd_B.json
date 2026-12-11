@@ -1,0 +1,121 @@
+{
+  "name": "O_PierEnd_B",
+  "def": "tools/voxel/defs/structures/O_PierEnd.py",
+  "variant": "B",
+  "category": "prop",
+  "tags": [
+    "pier",
+    "walkable",
+    "hub"
+  ],
+  "island": "hub",
+  "palettes": [
+    "meadow",
+    "candy",
+    "crystal",
+    "storm"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    16,
+    17,
+    12
+  ],
+  "footprintStuds": [
+    8.0,
+    8.5,
+    6.0
+  ],
+  "meshSizeStuds": [
+    8.0,
+    8.0,
+    6.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -4.0,
+    -0.0
+  ],
+  "groundY": 2.0,
+  "closedSides": [],
+  "tris": 382,
+  "budget": 900,
+  "overBudget": false,
+  "voxelCount": 930,
+  "atlas": {
+    "width": 256,
+    "height": 256,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "O_PierEnd_B",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 366,
+      "size": [
+        8.0,
+        8.0,
+        6.0
+      ],
+      "centre": [
+        0.0,
+        4.0,
+        0.0
+      ],
+      "transparency": 0.0,
+      "colour": null
+    },
+    {
+      "name": "O_PierEnd_B_Glow",
+      "material": "Neon",
+      "textured": false,
+      "tris": 16,
+      "size": [
+        1.0,
+        1.0,
+        6.0
+      ],
+      "centre": [
+        3.5,
+        6.5,
+        0.0
+      ],
+      "transparency": 0.0,
+      "colour": {
+        "meadow": "#FFE9A0",
+        "candy": "#8FF0D0",
+        "crystal": "#9AD8FF",
+        "storm": "#3FE0D0"
+      }
+    }
+  ],
+  "geometryHash": "022bcc46ac47f45b",
+  "textureHash": {
+    "meadow": "751c144b1b94db4b",
+    "candy": "2ec24615150031e0",
+    "crystal": "03121a3828acd4bb",
+    "storm": "42210ded616bfcdc"
+  },
+  "files": {
+    "glb": "assets/kit/meshes/O_PierEnd_B.glb",
+    "texture:meadow": "assets/kit/textures/O_PierEnd_B__meadow.png",
+    "preview:meadow": "assets/kit/previews/O_PierEnd_B__meadow.png",
+    "texture:candy": "assets/kit/textures/O_PierEnd_B__candy.png",
+    "preview:candy": "assets/kit/previews/O_PierEnd_B__candy.png",
+    "texture:crystal": "assets/kit/textures/O_PierEnd_B__crystal.png",
+    "preview:crystal": "assets/kit/previews/O_PierEnd_B__crystal.png",
+    "texture:storm": "assets/kit/textures/O_PierEnd_B__storm.png",
+    "preview:storm": "assets/kit/previews/O_PierEnd_B__storm.png"
+  },
+  "timings": {
+    "build": 0.001,
+    "mesh": 0.001,
+    "bake": 0.211,
+    "render": 6.934
+  },
+  "roblox": {
+    "model": null,
+    "textures": {}
+  }
+}

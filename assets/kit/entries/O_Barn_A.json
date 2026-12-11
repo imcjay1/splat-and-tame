@@ -1,0 +1,111 @@
+{
+  "name": "O_Barn_A",
+  "def": "tools/voxel/defs/structures/O_Barn.py",
+  "variant": "A",
+  "category": "building",
+  "tags": [
+    "barn",
+    "farm",
+    "solid"
+  ],
+  "island": "meadow",
+  "palettes": [
+    "meadow",
+    "candy"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    28,
+    44,
+    36
+  ],
+  "footprintStuds": [
+    14.0,
+    22.0,
+    18.0
+  ],
+  "meshSizeStuds": [
+    14.0,
+    21.5,
+    18.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -10.75,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 632,
+  "budget": 4500,
+  "overBudget": false,
+  "voxelCount": 22084,
+  "atlas": {
+    "width": 512,
+    "height": 512,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "O_Barn_A",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 630,
+      "size": [
+        14.0,
+        21.5,
+        18.0
+      ],
+      "centre": [
+        0.0,
+        10.75,
+        0.0
+      ],
+      "transparency": 0.0,
+      "colour": null
+    },
+    {
+      "name": "O_Barn_A_Glow",
+      "material": "Neon",
+      "textured": false,
+      "tris": 2,
+      "size": [
+        1.0,
+        1.0,
+        0.0
+      ],
+      "centre": [
+        -4.0,
+        7.5,
+        -9.0
+      ],
+      "transparency": 0.0,
+      "colour": {
+        "meadow": "#FFE9A0",
+        "candy": "#8FF0D0"
+      }
+    }
+  ],
+  "geometryHash": "93cb760e9f89e4b0",
+  "textureHash": {
+    "meadow": "60a230fd6f160321",
+    "candy": "a4bba14742febf16"
+  },
+  "files": {
+    "glb": "assets/kit/meshes/O_Barn_A.glb",
+    "texture:meadow": "assets/kit/textures/O_Barn_A__meadow.png",
+    "preview:meadow": "assets/kit/previews/O_Barn_A__meadow.png",
+    "texture:candy": "assets/kit/textures/O_Barn_A__candy.png",
+    "preview:candy": "assets/kit/previews/O_Barn_A__candy.png"
+  },
+  "timings": {
+    "build": 0.128,
+    "mesh": 0.039,
+    "bake": 0.256,
+    "render": 5.11
+  },
+  "roblox": {
+    "model": null,
+    "textures": {}
+  }
+}

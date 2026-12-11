@@ -1,0 +1,121 @@
+{
+  "name": "H_NoticeBoard_B",
+  "def": "tools/voxel/defs/hub/H_NoticeBoard.py",
+  "variant": "B",
+  "category": "prop",
+  "tags": [
+    "board",
+    "hub",
+    "solid"
+  ],
+  "island": "hub",
+  "palettes": [
+    "meadow",
+    "candy",
+    "crystal",
+    "storm"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    22,
+    28,
+    6
+  ],
+  "footprintStuds": [
+    11.0,
+    14.0,
+    3.0
+  ],
+  "meshSizeStuds": [
+    11.0,
+    14.0,
+    3.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -7.0,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 208,
+  "budget": 1000,
+  "overBudget": false,
+  "voxelCount": 1414,
+  "atlas": {
+    "width": 256,
+    "height": 256,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "H_NoticeBoard_B",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 192,
+      "size": [
+        11.0,
+        14.0,
+        3.0
+      ],
+      "centre": [
+        0.0,
+        7.0,
+        0.0
+      ],
+      "transparency": 0.0,
+      "colour": null
+    },
+    {
+      "name": "H_NoticeBoard_B_Glow",
+      "material": "Neon",
+      "textured": false,
+      "tris": 16,
+      "size": [
+        11.0,
+        1.0,
+        1.0
+      ],
+      "centre": [
+        0.0,
+        11.5,
+        -0.5
+      ],
+      "transparency": 0.0,
+      "colour": {
+        "meadow": "#FFE9A0",
+        "candy": "#8FF0D0",
+        "crystal": "#9AD8FF",
+        "storm": "#3FE0D0"
+      }
+    }
+  ],
+  "geometryHash": "ebd1a9b0e6a055e5",
+  "textureHash": {
+    "meadow": "f5d3ed225bd05023",
+    "candy": "423e0c59ec0e6957",
+    "crystal": "a37ce95e01e0c6a2",
+    "storm": "c080c96e4299ad65"
+  },
+  "files": {
+    "glb": "assets/kit/meshes/H_NoticeBoard_B.glb",
+    "texture:meadow": "assets/kit/textures/H_NoticeBoard_B__meadow.png",
+    "preview:meadow": "assets/kit/previews/H_NoticeBoard_B__meadow.png",
+    "texture:candy": "assets/kit/textures/H_NoticeBoard_B__candy.png",
+    "preview:candy": "assets/kit/previews/H_NoticeBoard_B__candy.png",
+    "texture:crystal": "assets/kit/textures/H_NoticeBoard_B__crystal.png",
+    "preview:crystal": "assets/kit/previews/H_NoticeBoard_B__crystal.png",
+    "texture:storm": "assets/kit/textures/H_NoticeBoard_B__storm.png",
+    "preview:storm": "assets/kit/previews/H_NoticeBoard_B__storm.png"
+  },
+  "timings": {
+    "build": 0.002,
+    "mesh": 0.03,
+    "bake": 0.252,
+    "render": 4.61
+  },
+  "roblox": {
+    "model": null,
+    "textures": {}
+  }
+}

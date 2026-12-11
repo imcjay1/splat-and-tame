@@ -1,0 +1,98 @@
+{
+  "name": "H_House_A",
+  "def": "tools/voxel/defs/hub/H_House.py",
+  "variant": "A",
+  "category": "building",
+  "tags": [
+    "house",
+    "hub",
+    "solid"
+  ],
+  "island": "hub",
+  "palettes": [
+    "meadow",
+    "candy",
+    "crystal",
+    "storm"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    24,
+    28,
+    22
+  ],
+  "footprintStuds": [
+    12.0,
+    14.0,
+    11.0
+  ],
+  "meshSizeStuds": [
+    12.0,
+    13.0,
+    11.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -6.5,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 492,
+  "budget": 2500,
+  "overBudget": false,
+  "voxelCount": 8810,
+  "atlas": {
+    "width": 512,
+    "height": 256,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "H_House_A",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 492,
+      "size": [
+        12.0,
+        13.0,
+        11.0
+      ],
+      "centre": [
+        0.0,
+        6.5,
+        0.0
+      ],
+      "transparency": 0.0,
+      "colour": null
+    }
+  ],
+  "geometryHash": "7261b84e03ad3287",
+  "textureHash": {
+    "meadow": "2b9c12f4975d1fbb",
+    "candy": "281498d7895e682e",
+    "crystal": "827c8f559ac26a31",
+    "storm": "2c2b228b18ce5836"
+  },
+  "files": {
+    "glb": "assets/kit/meshes/H_House_A.glb",
+    "texture:meadow": "assets/kit/textures/H_House_A__meadow.png",
+    "preview:meadow": "assets/kit/previews/H_House_A__meadow.png",
+    "texture:candy": "assets/kit/textures/H_House_A__candy.png",
+    "preview:candy": "assets/kit/previews/H_House_A__candy.png",
+    "texture:crystal": "assets/kit/textures/H_House_A__crystal.png",
+    "preview:crystal": "assets/kit/previews/H_House_A__crystal.png",
+    "texture:storm": "assets/kit/textures/H_House_A__storm.png",
+    "preview:storm": "assets/kit/previews/H_House_A__storm.png"
+  },
+  "timings": {
+    "build": 0.021,
+    "mesh": 0.019,
+    "bake": 0.34,
+    "render": 9.149
+  },
+  "roblox": {
+    "model": null,
+    "textures": {}
+  }
+}

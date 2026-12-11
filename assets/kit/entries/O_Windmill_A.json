@@ -1,0 +1,111 @@
+{
+  "name": "O_Windmill_A",
+  "def": "tools/voxel/defs/structures/O_Windmill.py",
+  "variant": "A",
+  "category": "building",
+  "tags": [
+    "windmill",
+    "landmark",
+    "solid"
+  ],
+  "island": "meadow",
+  "palettes": [
+    "meadow",
+    "candy"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    28,
+    58,
+    28
+  ],
+  "footprintStuds": [
+    14.0,
+    29.0,
+    14.0
+  ],
+  "meshSizeStuds": [
+    14.0,
+    29.0,
+    14.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -14.5,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 1974,
+  "budget": 3500,
+  "overBudget": false,
+  "voxelCount": 20244,
+  "atlas": {
+    "width": 512,
+    "height": 512,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "O_Windmill_A",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 1968,
+      "size": [
+        14.0,
+        29.0,
+        14.0
+      ],
+      "centre": [
+        0.0,
+        14.5,
+        0.0
+      ],
+      "transparency": 0.0,
+      "colour": null
+    },
+    {
+      "name": "O_Windmill_A_Glow",
+      "material": "Neon",
+      "textured": false,
+      "tris": 6,
+      "size": [
+        1.0,
+        1.0,
+        0.5
+      ],
+      "centre": [
+        2.5,
+        4.5,
+        -6.25
+      ],
+      "transparency": 0.0,
+      "colour": {
+        "meadow": "#FFE9A0",
+        "candy": "#8FF0D0"
+      }
+    }
+  ],
+  "geometryHash": "807805ace947aa8e",
+  "textureHash": {
+    "meadow": "5a5870487f58ad49",
+    "candy": "414cb058062d5753"
+  },
+  "files": {
+    "glb": "assets/kit/meshes/O_Windmill_A.glb",
+    "texture:meadow": "assets/kit/textures/O_Windmill_A__meadow.png",
+    "preview:meadow": "assets/kit/previews/O_Windmill_A__meadow.png",
+    "texture:candy": "assets/kit/textures/O_Windmill_A__candy.png",
+    "preview:candy": "assets/kit/previews/O_Windmill_A__candy.png"
+  },
+  "timings": {
+    "build": 0.143,
+    "mesh": 0.039,
+    "bake": 0.524,
+    "render": 2.264
+  },
+  "roblox": {
+    "model": null,
+    "textures": {}
+  }
+}

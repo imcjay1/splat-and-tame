@@ -1,0 +1,111 @@
+{
+  "name": "O_KiteTower_B",
+  "def": "tools/voxel/defs/structures/O_KiteTower.py",
+  "variant": "B",
+  "category": "building",
+  "tags": [
+    "tower",
+    "landmark",
+    "solid"
+  ],
+  "island": "meadow",
+  "palettes": [
+    "meadow",
+    "candy"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    28,
+    62,
+    24
+  ],
+  "footprintStuds": [
+    14.0,
+    31.0,
+    12.0
+  ],
+  "meshSizeStuds": [
+    10.0,
+    31.0,
+    10.0
+  ],
+  "pivotOffset": [
+    1.0,
+    -15.5,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 1426,
+  "budget": 3000,
+  "overBudget": false,
+  "voxelCount": 9310,
+  "atlas": {
+    "width": 512,
+    "height": 512,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "O_KiteTower_B",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 1420,
+      "size": [
+        10.0,
+        31.0,
+        10.0
+      ],
+      "centre": [
+        -1.0,
+        15.5,
+        0.0
+      ],
+      "transparency": 0.0,
+      "colour": null
+    },
+    {
+      "name": "O_KiteTower_B_Glow",
+      "material": "Neon",
+      "textured": false,
+      "tris": 6,
+      "size": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "centre": [
+        1.5,
+        4.5,
+        -4.0
+      ],
+      "transparency": 0.0,
+      "colour": {
+        "meadow": "#FFE9A0",
+        "candy": "#8FF0D0"
+      }
+    }
+  ],
+  "geometryHash": "582228a56b5aa2eb",
+  "textureHash": {
+    "meadow": "69e42d6bc7eeac2a",
+    "candy": "99be6a99ef022fd0"
+  },
+  "files": {
+    "glb": "assets/kit/meshes/O_KiteTower_B.glb",
+    "texture:meadow": "assets/kit/textures/O_KiteTower_B__meadow.png",
+    "preview:meadow": "assets/kit/previews/O_KiteTower_B__meadow.png",
+    "texture:candy": "assets/kit/textures/O_KiteTower_B__candy.png",
+    "preview:candy": "assets/kit/previews/O_KiteTower_B__candy.png"
+  },
+  "timings": {
+    "build": 0.26,
+    "mesh": 0.034,
+    "bake": 0.583,
+    "render": 2.044
+  },
+  "roblox": {
+    "model": null,
+    "textures": {}
+  }
+}
