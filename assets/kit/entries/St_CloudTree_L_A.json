@@ -15,31 +15,31 @@
   ],
   "voxelSize": 0.5,
   "voxels": [
-    42,
-    72,
-    42
+    56,
+    88,
+    56
   ],
   "footprintStuds": [
-    21.0,
-    36.0,
-    21.0
+    28.0,
+    44.0,
+    28.0
   ],
   "meshSizeStuds": [
-    21.0,
-    32.5,
-    21.0
+    21.5,
+    25.0,
+    22.5
   ],
   "pivotOffset": [
-    -0.0,
-    -16.25,
-    -0.0
+    -0.75,
+    -12.5,
+    -0.75
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 2400,
-  "budget": 4000,
-  "overBudget": false,
-  "voxelCount": 20202,
+  "tris": 5372,
+  "budget": 5000,
+  "overBudget": true,
+  "voxelCount": 11582,
   "atlas": {
     "width": 512,
     "height": 512,
@@ -50,16 +50,16 @@
       "name": "St_CloudTree_L_A",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 2390,
+      "tris": 5364,
       "size": [
-        21.0,
-        32.5,
-        21.0
+        21.5,
+        25.0,
+        22.5
       ],
       "centre": [
-        0.0,
-        16.25,
-        0.0
+        0.75,
+        12.5,
+        0.75
       ],
       "transparency": 0.0,
       "colour": null
@@ -68,16 +68,16 @@
       "name": "St_CloudTree_L_A_Glow",
       "material": "Neon",
       "textured": false,
-      "tris": 10,
+      "tris": 8,
       "size": [
-        15.0,
-        4.5,
-        2.0
+        18.5,
+        2.0,
+        9.0
       ],
       "centre": [
-        2.0,
-        23.25,
-        4.0
+        2.25,
+        18.5,
+        -1.5
       ],
       "transparency": 0.0,
       "colour": {
@@ -85,9 +85,9 @@
       }
     }
   ],
-  "geometryHash": "965bbee4628a6346",
+  "geometryHash": "cba5902987e35ff7",
   "textureHash": {
-    "storm": "927d4d1f5aea8212"
+    "storm": "700dd047859792d9"
   },
   "files": {
     "glb": "assets/kit/meshes/St_CloudTree_L_A.glb",
@@ -95,10 +95,10 @@
     "preview:storm": "assets/kit/previews/St_CloudTree_L_A__storm.png"
   },
   "timings": {
-    "build": 0.052,
-    "mesh": 0.114,
-    "bake": 0.297,
-    "render": 1.311
+    "build": 0.046,
+    "mesh": 0.177,
+    "bake": 0.734,
+    "render": 1.551
   },
   "roblox": {
     "model": null,

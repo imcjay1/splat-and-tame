@@ -26,7 +26,7 @@
   "meshSizeStuds": [
     12.5,
     21.0,
-    5.0
+    4.0
   ],
   "pivotOffset": [
     0.25,
@@ -35,10 +35,10 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 292,
+  "tris": 328,
   "budget": 1000,
   "overBudget": false,
-  "voxelCount": 792,
+  "voxelCount": 732,
   "atlas": {
     "width": 256,
     "height": 256,
@@ -49,11 +49,11 @@
       "name": "St_WindSock_C",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 292,
+      "tris": 328,
       "size": [
         12.5,
         21.0,
-        5.0
+        4.0
       ],
       "centre": [
         -0.25,
@@ -64,9 +64,9 @@
       "colour": null
     }
   ],
-  "geometryHash": "854df047ce8876bf",
+  "geometryHash": "f61bd0e5b1725579",
   "textureHash": {
-    "storm": "ee19e7712c18ceaa"
+    "storm": "f0d2c51b04b1933c"
   },
   "files": {
     "glb": "assets/kit/meshes/St_WindSock_C.glb",
@@ -74,10 +74,10 @@
     "preview:storm": "assets/kit/previews/St_WindSock_C__storm.png"
   },
   "timings": {
-    "build": 0.026,
+    "build": 0.024,
     "mesh": 0.002,
-    "bake": 0.097,
-    "render": 0.589
+    "bake": 0.046,
+    "render": 0.255
   },
   "roblox": {
     "model": null,

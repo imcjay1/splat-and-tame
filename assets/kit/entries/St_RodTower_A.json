@@ -25,21 +25,21 @@
     16.0
   ],
   "meshSizeStuds": [
-    16.0,
+    13.5,
     38.0,
-    16.0
+    13.5
   ],
   "pivotOffset": [
-    -0.0,
+    -0.25,
     -19.0,
-    -0.0
+    -0.25
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 1280,
+  "tris": 1180,
   "budget": 4000,
   "overBudget": false,
-  "voxelCount": 6735,
+  "voxelCount": 5627,
   "atlas": {
     "width": 512,
     "height": 512,
@@ -50,16 +50,16 @@
       "name": "St_RodTower_A",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 1278,
+      "tris": 1178,
       "size": [
-        16.0,
+        13.5,
         38.0,
-        16.0
+        13.5
       ],
       "centre": [
-        0.0,
+        0.25,
         19.0,
-        0.0
+        0.25
       ],
       "transparency": 0.0,
       "colour": null
@@ -85,9 +85,9 @@
       }
     }
   ],
-  "geometryHash": "0dec2fc83003d9b9",
+  "geometryHash": "fe1af9df956f15f2",
   "textureHash": {
-    "storm": "ba9dc0bd1bd7a091"
+    "storm": "8fcc0471172b5518"
   },
   "files": {
     "glb": "assets/kit/meshes/St_RodTower_A.glb",
@@ -95,10 +95,10 @@
     "preview:storm": "assets/kit/previews/St_RodTower_A__storm.png"
   },
   "timings": {
-    "build": 0.011,
-    "mesh": 0.015,
-    "bake": 0.042,
-    "render": 0.435
+    "build": 0.046,
+    "mesh": 0.065,
+    "bake": 0.233,
+    "render": 0.721
   },
   "roblox": {
     "model": null,

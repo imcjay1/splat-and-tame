@@ -25,9 +25,9 @@
     12.0
   ],
   "meshSizeStuds": [
-    12.0,
+    10.0,
     29.0,
-    12.0
+    8.0
   ],
   "pivotOffset": [
     -0.0,
@@ -36,10 +36,10 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 796,
+  "tris": 568,
   "budget": 2500,
   "overBudget": false,
-  "voxelCount": 4588,
+  "voxelCount": 3800,
   "atlas": {
     "width": 512,
     "height": 256,
@@ -50,11 +50,11 @@
       "name": "St_SlateSpire_B",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 784,
+      "tris": 556,
       "size": [
-        12.0,
+        10.0,
         29.0,
-        12.0
+        8.0
       ],
       "centre": [
         0.0,
@@ -85,9 +85,9 @@
       }
     }
   ],
-  "geometryHash": "f70b0aeff2c4469f",
+  "geometryHash": "cbc6fe576d5d3c9c",
   "textureHash": {
-    "storm": "5387b693457b6ca3"
+    "storm": "f629875bcf98c183"
   },
   "files": {
     "glb": "assets/kit/meshes/St_SlateSpire_B.glb",
@@ -95,10 +95,10 @@
     "preview:storm": "assets/kit/previews/St_SlateSpire_B__storm.png"
   },
   "timings": {
-    "build": 0.019,
-    "mesh": 0.016,
-    "bake": 0.063,
-    "render": 0.242
+    "build": 0.042,
+    "mesh": 0.042,
+    "bake": 0.087,
+    "render": 0.481
   },
   "roblox": {
     "model": null,

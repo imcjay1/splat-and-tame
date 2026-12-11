@@ -35,10 +35,10 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 462,
+  "tris": 370,
   "budget": 1200,
   "overBudget": false,
-  "voxelCount": 1324,
+  "voxelCount": 1088,
   "atlas": {
     "width": 256,
     "height": 256,
@@ -49,7 +49,7 @@
       "name": "St_WeatherVane_B",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 462,
+      "tris": 370,
       "size": [
         11.0,
         22.0,
@@ -64,9 +64,9 @@
       "colour": null
     }
   ],
-  "geometryHash": "7d40995db3070008",
+  "geometryHash": "c69fefae23387587",
   "textureHash": {
-    "storm": "5fc8d26a37a14662"
+    "storm": "4d8b8a99da74b969"
   },
   "files": {
     "glb": "assets/kit/meshes/St_WeatherVane_B.glb",
@@ -74,10 +74,10 @@
     "preview:storm": "assets/kit/previews/St_WeatherVane_B__storm.png"
   },
   "timings": {
-    "build": 0.003,
-    "mesh": 0.005,
-    "bake": 0.079,
-    "render": 0.628
+    "build": 0.002,
+    "mesh": 0.015,
+    "bake": 0.06,
+    "render": 0.426
   },
   "roblox": {
     "model": null,

@@ -15,30 +15,30 @@
   "voxelSize": 0.5,
   "voxels": [
     40,
-    18,
+    20,
     32
   ],
   "footprintStuds": [
     20.0,
-    9.0,
+    10.0,
     16.0
   ],
   "meshSizeStuds": [
     19.5,
-    4.5,
+    7.0,
     14.0
   ],
   "pivotOffset": [
     0.25,
-    -2.25,
-    -0.0
+    -3.5,
+    0.5
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 1428,
-  "budget": 2500,
+  "tris": 1590,
+  "budget": 3000,
   "overBudget": false,
-  "voxelCount": 4944,
+  "voxelCount": 5378,
   "atlas": {
     "width": 512,
     "height": 256,
@@ -49,24 +49,24 @@
       "name": "St_AirshipBalloon_A",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 1428,
+      "tris": 1590,
       "size": [
         19.5,
-        4.5,
+        7.0,
         14.0
       ],
       "centre": [
         -0.25,
-        2.25,
-        0.0
+        3.5,
+        -0.5
       ],
       "transparency": 0.0,
       "colour": null
     }
   ],
-  "geometryHash": "f3ef60dcdb11d144",
+  "geometryHash": "33fa974fab8496a9",
   "textureHash": {
-    "storm": "90640aa96943cd8e"
+    "storm": "9efef32aafd58b4b"
   },
   "files": {
     "glb": "assets/kit/meshes/St_AirshipBalloon_A.glb",
@@ -74,10 +74,10 @@
     "preview:storm": "assets/kit/previews/St_AirshipBalloon_A__storm.png"
   },
   "timings": {
-    "build": 0.094,
-    "mesh": 0.018,
-    "bake": 0.191,
-    "render": 1.396
+    "build": 0.062,
+    "mesh": 0.016,
+    "bake": 0.149,
+    "render": 0.8
   },
   "roblox": {
     "model": null,

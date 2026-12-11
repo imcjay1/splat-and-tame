@@ -15,31 +15,31 @@
   ],
   "voxelSize": 0.5,
   "voxels": [
-    26,
-    44,
-    26
+    32,
+    52,
+    32
   ],
   "footprintStuds": [
-    13.0,
-    22.0,
-    13.0
+    16.0,
+    26.0,
+    16.0
   ],
   "meshSizeStuds": [
     13.0,
-    19.0,
+    13.5,
     13.0
   ],
   "pivotOffset": [
-    -0.0,
-    -9.5,
-    -0.0
+    1.5,
+    -6.75,
+    0.5
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 1392,
-  "budget": 2500,
+  "tris": 1900,
+  "budget": 3000,
   "overBudget": false,
-  "voxelCount": 4355,
+  "voxelCount": 3017,
   "atlas": {
     "width": 512,
     "height": 256,
@@ -50,16 +50,16 @@
       "name": "St_CloudTree_M_B",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 1368,
+      "tris": 1890,
       "size": [
         13.0,
-        19.0,
+        13.5,
         13.0
       ],
       "centre": [
-        0.0,
-        9.5,
-        0.0
+        -1.5,
+        6.75,
+        -0.5
       ],
       "transparency": 0.0,
       "colour": null
@@ -68,16 +68,16 @@
       "name": "St_CloudTree_M_B_Glow",
       "material": "Neon",
       "textured": false,
-      "tris": 24,
+      "tris": 10,
       "size": [
-        5.5,
-        1.5,
-        6.5
+        6.0,
+        3.5,
+        5.0
       ],
       "centre": [
-        1.25,
-        11.25,
-        0.25
+        -0.5,
+        8.25,
+        -1.0
       ],
       "transparency": 0.0,
       "colour": {
@@ -85,9 +85,9 @@
       }
     }
   ],
-  "geometryHash": "a904a8814ebd4dbc",
+  "geometryHash": "1f9f4ff4e658c057",
   "textureHash": {
-    "storm": "bcc20083ced919e3"
+    "storm": "6cf7ed8678fd956f"
   },
   "files": {
     "glb": "assets/kit/meshes/St_CloudTree_M_B.glb",
@@ -95,10 +95,10 @@
     "preview:storm": "assets/kit/previews/St_CloudTree_M_B__storm.png"
   },
   "timings": {
-    "build": 0.011,
-    "mesh": 0.023,
-    "bake": 0.095,
-    "render": 0.481
+    "build": 0.01,
+    "mesh": 0.045,
+    "bake": 0.207,
+    "render": 0.962
   },
   "roblox": {
     "model": null,

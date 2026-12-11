@@ -15,33 +15,33 @@
   ],
   "voxelSize": 0.5,
   "voxels": [
-    64,
-    100,
-    36
+    72,
+    104,
+    40
   ],
   "footprintStuds": [
-    32.0,
-    50.0,
-    18.0
+    36.0,
+    52.0,
+    20.0
   ],
   "meshSizeStuds": [
-    28.5,
-    47.5,
-    12.0
+    31.5,
+    49.5,
+    14.5
   ],
   "pivotOffset": [
     -0.25,
-    -23.75,
-    -1.0
+    -24.75,
+    0.25
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 1238,
+  "tris": 3536,
   "budget": 6000,
   "overBudget": false,
-  "voxelCount": 13532,
+  "voxelCount": 23160,
   "atlas": {
-    "width": 512,
+    "width": 1024,
     "height": 512,
     "texelsPerVoxel": 4
   },
@@ -50,16 +50,16 @@
       "name": "St_Turbine_B",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 1226,
+      "tris": 3526,
       "size": [
-        28.5,
-        47.5,
-        12.0
+        31.5,
+        49.5,
+        14.0
       ],
       "centre": [
         0.25,
-        23.75,
-        1.0
+        24.75,
+        0.0
       ],
       "transparency": 0.0,
       "colour": null
@@ -68,16 +68,16 @@
       "name": "St_Turbine_B_Glow",
       "material": "Neon",
       "textured": false,
-      "tris": 12,
+      "tris": 10,
       "size": [
-        2.0,
-        19.0,
-        2.5
+        1.0,
+        1.0,
+        0.5
       ],
       "centre": [
         0.0,
-        22.5,
-        -3.75
+        31.5,
+        -7.25
       ],
       "transparency": 0.0,
       "colour": {
@@ -85,9 +85,9 @@
       }
     }
   ],
-  "geometryHash": "084a51d47d0811be",
+  "geometryHash": "9c8ec7c42e66d80a",
   "textureHash": {
-    "storm": "fd2ed8b74fcdd117"
+    "storm": "e6a29bb00098bc78"
   },
   "files": {
     "glb": "assets/kit/meshes/St_Turbine_B.glb",
@@ -95,10 +95,10 @@
     "preview:storm": "assets/kit/previews/St_Turbine_B__storm.png"
   },
   "timings": {
-    "build": 1.036,
-    "mesh": 0.102,
-    "bake": 0.186,
-    "render": 0.481
+    "build": 5.04,
+    "mesh": 0.242,
+    "bake": 0.636,
+    "render": 1.389
   },
   "roblox": {
     "model": null,

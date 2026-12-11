@@ -128,3 +128,43 @@ def blade(g, cx, cy, z, ang, length, w0, w1, body, tip):
         x, y = int(round(cx + c * t)), int(round(cy + s * t))
         r = tip if t > length - 6 else (body if (t // 3) % 2 else "trim")
         g.box(x - w_ // 2, y - w_ // 2, z, x - w_ // 2 + w_, y - w_ // 2 + w_, z + 3, r)
+
+
+def cloud_tree2(g, cx, cz, tones, trunk_h, tw, nb, reach, pr, seed=0, tall=1.0):
+    """Cloud tree: a twisted two-tone trunk spiralling up, `nb` bark limbs sweeping out and up, each tipped with an
+    irregular cluster of small cloud puffs (mixed tones), a crown puff, and wispy strands trailing from the underside."""
+    rng = np.random.default_rng(g.seed + seed)
+    g.chamfer_box(cx - tw - 1, 0, cz - tw - 1, cx + tw + 2, 2, cz + tw + 2, "bark", corner=2)
+    for y in range(2, trunk_h):
+        ox, oz = int(round(2 * np.sin(y / 4.5))), int(round(2 * np.cos(y / 4.5)))
+        g.box(cx - tw // 2 + ox, y, cz - tw // 2 + oz, cx - tw // 2 + ox + tw, y + 1, cz - tw // 2 + oz + tw, "bark" if (y // 3) % 2 == 0 else "wood")
+    tx, tz = cx + int(round(2 * np.sin(trunk_h / 4.5))), cz + int(round(2 * np.cos(trunk_h / 4.5)))
+    a0 = rng.random() * 6.2832
+    ends = []
+    for i in range(nb):
+        a = a0 + 6.2832 * i / nb + rng.uniform(-0.3, 0.3)
+        c, s = np.cos(a), np.sin(a)
+        y0 = trunk_h - 5 - int(rng.integers(0, 4))
+        rr = int(reach * rng.uniform(0.8, 1.1))
+        for t in range(rr):
+            x, z = tx + int(round(c * t)), tz + int(round(s * t))
+            y = y0 + int(t * 0.55) + (1 if t > rr // 2 else 0)
+            g.box(x - 1, y, z - 1, x + 1, y + 2, z + 1, "bark")
+        ends.append((tx + int(round(c * rr)), y0 + int(rr * 0.55) + 2, tz + int(round(s * rr))))
+    ti = 0
+    for (ex, ey, ez) in ends:
+        for k in range(5 if pr < 8 else 4):
+            dx, dz = int(rng.integers(-pr + 1, pr)), int(rng.integers(-pr + 1, pr))
+            dy = int(rng.integers(-2, pr // 2 + 2))
+            sz = int(max(3, pr * rng.uniform(0.55, 0.95)))
+            puff(g, ex + dx, ey + dy + sz // 2, ez + dz, sz, sz, sz, tones[ti % len(tones)], ry_down=max(2, sz // 2 + 1), q=1, cut=2)
+            ti += 1
+    puff(g, tx, trunk_h + pr // 2, tz, pr + 1, pr + 2, pr + 1, tones[0], ry_down=pr // 2 + 1, q=1, cut=2)
+    for i in range(int(nb * 2.5)):
+        a = 6.2832 * i / (nb * 2.5) + 0.4
+        x, z = tx + int(round(np.cos(a) * reach * 0.8)), tz + int(round(np.sin(a) * reach * 0.8))
+        ln = int(rng.integers(4, 9))
+        y0 = trunk_h - 2 + int(reach * 0.2)
+        for j in range(ln):
+            g.set(x + (1 if j > ln // 2 else 0), y0 - j, z, "leaf.light" if j < ln - 1 else "leaf_alt")
+    glow_dots(g, g.exposed_side() & g.is_any("leaf", "leaf.light") & (g.Y > 8), 3, seed=2)

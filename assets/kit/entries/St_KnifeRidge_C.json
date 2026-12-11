@@ -1,0 +1,86 @@
+{
+  "name": "St_KnifeRidge_C",
+  "def": "tools/voxel/defs/storm/St_KnifeRidge.py",
+  "variant": "C",
+  "category": "cliff",
+  "tags": [
+    "cliff",
+    "storm",
+    "solid"
+  ],
+  "island": "storm",
+  "palettes": [
+    "storm"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    64,
+    44,
+    28
+  ],
+  "footprintStuds": [
+    32.0,
+    22.0,
+    14.0
+  ],
+  "meshSizeStuds": [
+    32.0,
+    22.0,
+    10.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -11.0,
+    -0.5
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 2460,
+  "budget": 3500,
+  "overBudget": false,
+  "voxelCount": 15348,
+  "atlas": {
+    "width": 1024,
+    "height": 512,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "St_KnifeRidge_C",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 2460,
+      "size": [
+        32.0,
+        22.0,
+        10.0
+      ],
+      "centre": [
+        0.0,
+        11.0,
+        0.5
+      ],
+      "transparency": 0.0,
+      "colour": null
+    }
+  ],
+  "geometryHash": "1d696d562dacf589",
+  "textureHash": {
+    "storm": "5e8f94fd30cd8daf"
+  },
+  "files": {
+    "glb": "assets/kit/meshes/St_KnifeRidge_C.glb",
+    "texture:storm": "assets/kit/textures/St_KnifeRidge_C__storm.png",
+    "preview:storm": "assets/kit/previews/St_KnifeRidge_C__storm.png"
+  },
+  "timings": {
+    "build": 0.002,
+    "mesh": 0.069,
+    "bake": 0.482,
+    "render": 2.27
+  },
+  "roblox": {
+    "model": null,
+    "textures": {}
+  }
+}

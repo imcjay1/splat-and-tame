@@ -1,0 +1,106 @@
+{
+  "name": "St_KnifeRidge_A",
+  "def": "tools/voxel/defs/storm/St_KnifeRidge.py",
+  "variant": "A",
+  "category": "cliff",
+  "tags": [
+    "cliff",
+    "storm",
+    "solid"
+  ],
+  "island": "storm",
+  "palettes": [
+    "storm"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    64,
+    44,
+    28
+  ],
+  "footprintStuds": [
+    32.0,
+    22.0,
+    14.0
+  ],
+  "meshSizeStuds": [
+    32.0,
+    22.0,
+    6.5
+  ],
+  "pivotOffset": [
+    -0.0,
+    -11.0,
+    -0.25
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 1820,
+  "budget": 3500,
+  "overBudget": false,
+  "voxelCount": 12188,
+  "atlas": {
+    "width": 512,
+    "height": 512,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "St_KnifeRidge_A",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 1810,
+      "size": [
+        32.0,
+        22.0,
+        6.5
+      ],
+      "centre": [
+        0.0,
+        11.0,
+        0.25
+      ],
+      "transparency": 0.0,
+      "colour": null
+    },
+    {
+      "name": "St_KnifeRidge_A_Glow",
+      "material": "Neon",
+      "textured": false,
+      "tris": 10,
+      "size": [
+        0.5,
+        3.5,
+        1.0
+      ],
+      "centre": [
+        -4.25,
+        16.25,
+        -0.5
+      ],
+      "transparency": 0.0,
+      "colour": {
+        "storm": "#3FE0D0"
+      }
+    }
+  ],
+  "geometryHash": "63e2acd629239e0b",
+  "textureHash": {
+    "storm": "51a169fafe82a955"
+  },
+  "files": {
+    "glb": "assets/kit/meshes/St_KnifeRidge_A.glb",
+    "texture:storm": "assets/kit/textures/St_KnifeRidge_A__storm.png",
+    "preview:storm": "assets/kit/previews/St_KnifeRidge_A__storm.png"
+  },
+  "timings": {
+    "build": 0.011,
+    "mesh": 0.096,
+    "bake": 0.429,
+    "render": 1.728
+  },
+  "roblox": {
+    "model": null,
+    "textures": {}
+  }
+}

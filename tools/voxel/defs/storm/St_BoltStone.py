@@ -40,3 +40,4 @@ def build(g, ctx):
     if p.get("debris"):
         for (x, z) in ((2, 3), (24, 4), (25, 16)):
             g.box(x, 0, z, x + 3, 2, z + 3, "rock"); g.box(x, 2, z, x + 2, 3, z + 2, "stone")
+    edge_hi(g, ("stone", "rock"), "stone.light")

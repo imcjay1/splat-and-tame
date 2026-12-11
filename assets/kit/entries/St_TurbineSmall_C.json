@@ -26,7 +26,7 @@
   "meshSizeStuds": [
     11.0,
     22.5,
-    6.0
+    5.0
   ],
   "pivotOffset": [
     -0.0,
@@ -35,10 +35,10 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 392,
+  "tris": 368,
   "budget": 2000,
   "overBudget": false,
-  "voxelCount": 1232,
+  "voxelCount": 1160,
   "atlas": {
     "width": 256,
     "height": 256,
@@ -49,11 +49,11 @@
       "name": "St_TurbineSmall_C",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 392,
+      "tris": 368,
       "size": [
         11.0,
         22.5,
-        6.0
+        5.0
       ],
       "centre": [
         0.0,
@@ -64,9 +64,9 @@
       "colour": null
     }
   ],
-  "geometryHash": "2f39e21b0f2c746c",
+  "geometryHash": "e90fb4bae589f999",
   "textureHash": {
-    "storm": "149e14407f1ce4a1"
+    "storm": "005a24b50ead8340"
   },
   "files": {
     "glb": "assets/kit/meshes/St_TurbineSmall_C.glb",
@@ -74,10 +74,10 @@
     "preview:storm": "assets/kit/previews/St_TurbineSmall_C__storm.png"
   },
   "timings": {
-    "build": 0.017,
-    "mesh": 0.013,
-    "bake": 0.056,
-    "render": 0.18
+    "build": 0.03,
+    "mesh": 0.015,
+    "bake": 0.075,
+    "render": 0.481
   },
   "roblox": {
     "model": null,

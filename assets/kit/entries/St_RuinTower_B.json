@@ -1,0 +1,87 @@
+{
+  "name": "St_RuinTower_B",
+  "def": "tools/voxel/defs/storm/St_RuinTower.py",
+  "variant": "B",
+  "category": "building",
+  "tags": [
+    "building",
+    "storm",
+    "solid",
+    "landmark"
+  ],
+  "island": "storm",
+  "palettes": [
+    "storm"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    44,
+    52,
+    44
+  ],
+  "footprintStuds": [
+    22.0,
+    26.0,
+    22.0
+  ],
+  "meshSizeStuds": [
+    20.5,
+    23.0,
+    19.5
+  ],
+  "pivotOffset": [
+    -0.25,
+    -11.5,
+    -1.25
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 2518,
+  "budget": 5000,
+  "overBudget": false,
+  "voxelCount": 16420,
+  "atlas": {
+    "width": 1024,
+    "height": 512,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "St_RuinTower_B",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 2518,
+      "size": [
+        20.5,
+        23.0,
+        19.5
+      ],
+      "centre": [
+        0.25,
+        11.5,
+        1.25
+      ],
+      "transparency": 0.0,
+      "colour": null
+    }
+  ],
+  "geometryHash": "0d755e51933be1d7",
+  "textureHash": {
+    "storm": "858fb820235e1ca0"
+  },
+  "files": {
+    "glb": "assets/kit/meshes/St_RuinTower_B.glb",
+    "texture:storm": "assets/kit/textures/St_RuinTower_B__storm.png",
+    "preview:storm": "assets/kit/previews/St_RuinTower_B__storm.png"
+  },
+  "timings": {
+    "build": 0.066,
+    "mesh": 0.048,
+    "bake": 0.409,
+    "render": 1.381
+  },
+  "roblox": {
+    "model": null,
+    "textures": {}
+  }
+}

@@ -15,33 +15,33 @@
   ],
   "voxelSize": 0.5,
   "voxels": [
-    64,
-    100,
-    36
+    72,
+    104,
+    40
   ],
   "footprintStuds": [
-    32.0,
-    50.0,
-    18.0
+    36.0,
+    52.0,
+    20.0
   ],
   "meshSizeStuds": [
-    28.5,
-    47.5,
-    12.0
+    31.5,
+    49.5,
+    14.5
   ],
   "pivotOffset": [
     -0.25,
-    -23.75,
-    -1.0
+    -24.75,
+    0.25
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 1238,
+  "tris": 3536,
   "budget": 6000,
   "overBudget": false,
-  "voxelCount": 13532,
+  "voxelCount": 23160,
   "atlas": {
-    "width": 512,
+    "width": 1024,
     "height": 512,
     "texelsPerVoxel": 4
   },
@@ -50,44 +50,24 @@
       "name": "St_Turbine_A",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 1236,
+      "tris": 3536,
       "size": [
-        28.5,
-        47.5,
-        12.0
+        31.5,
+        49.5,
+        14.5
       ],
       "centre": [
         0.25,
-        23.75,
-        1.0
+        24.75,
+        -0.25
       ],
       "transparency": 0.0,
       "colour": null
-    },
-    {
-      "name": "St_Turbine_A_Glow",
-      "material": "Neon",
-      "textured": false,
-      "tris": 2,
-      "size": [
-        1.0,
-        2.5,
-        0.0
-      ],
-      "centre": [
-        0.0,
-        14.25,
-        -2.5
-      ],
-      "transparency": 0.0,
-      "colour": {
-        "storm": "#3FE0D0"
-      }
     }
   ],
-  "geometryHash": "084a51d47d0811be",
+  "geometryHash": "9c8ec7c42e66d80a",
   "textureHash": {
-    "storm": "793e3657190674a4"
+    "storm": "8c2e35c7e703df49"
   },
   "files": {
     "glb": "assets/kit/meshes/St_Turbine_A.glb",
@@ -95,10 +75,10 @@
     "preview:storm": "assets/kit/previews/St_Turbine_A__storm.png"
   },
   "timings": {
-    "build": 1.056,
-    "mesh": 0.103,
-    "bake": 0.188,
-    "render": 0.512
+    "build": 2.711,
+    "mesh": 0.11,
+    "bake": 0.575,
+    "render": 1.603
   },
   "roblox": {
     "model": null,

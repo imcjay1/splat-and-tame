@@ -25,3 +25,4 @@ def build(g, ctx):
     g.speckle(g.exposed_side() & g.solid & (g.Y > 1), "accent", 0.06, seed=3)
     glow_dots(g, g.exposed_top(), 3, seed=2)
     g.grass_cap("grass", depth=1, drip=0, under=("stone",))
+    edge_hi(g, ("stone", "rock"), "stone.light")

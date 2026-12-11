@@ -24,21 +24,21 @@
     8.0
   ],
   "meshSizeStuds": [
-    8.0,
+    7.0,
     27.0,
-    8.0
+    6.0
   ],
   "pivotOffset": [
-    -0.0,
+    -0.5,
     -13.5,
     -0.0
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 366,
+  "tris": 310,
   "budget": 1500,
   "overBudget": false,
-  "voxelCount": 1012,
+  "voxelCount": 704,
   "atlas": {
     "width": 256,
     "height": 256,
@@ -49,14 +49,14 @@
       "name": "St_LightningRod_M_A",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 356,
+      "tris": 300,
       "size": [
-        8.0,
+        7.0,
         26.5,
-        8.0
+        6.0
       ],
       "centre": [
-        0.0,
+        0.5,
         13.25,
         0.0
       ],
@@ -84,9 +84,9 @@
       }
     }
   ],
-  "geometryHash": "ad856ed33deee766",
+  "geometryHash": "41481d97c5e3fc2d",
   "textureHash": {
-    "storm": "d95d07b7866095de"
+    "storm": "3b9554c8e29421d4"
   },
   "files": {
     "glb": "assets/kit/meshes/St_LightningRod_M_A.glb",
@@ -94,10 +94,10 @@
     "preview:storm": "assets/kit/previews/St_LightningRod_M_A__storm.png"
   },
   "timings": {
-    "build": 0.003,
-    "mesh": 0.011,
-    "bake": 0.034,
-    "render": 0.306
+    "build": 0.019,
+    "mesh": 0.003,
+    "bake": 0.063,
+    "render": 0.458
   },
   "roblox": {
     "model": null,

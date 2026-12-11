@@ -1,0 +1,107 @@
+{
+  "name": "St_RuinTower_C",
+  "def": "tools/voxel/defs/storm/St_RuinTower.py",
+  "variant": "C",
+  "category": "building",
+  "tags": [
+    "building",
+    "storm",
+    "solid",
+    "landmark"
+  ],
+  "island": "storm",
+  "palettes": [
+    "storm"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    44,
+    52,
+    44
+  ],
+  "footprintStuds": [
+    22.0,
+    26.0,
+    22.0
+  ],
+  "meshSizeStuds": [
+    20.5,
+    26.0,
+    19.5
+  ],
+  "pivotOffset": [
+    -0.25,
+    -13.0,
+    -1.25
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 2626,
+  "budget": 5000,
+  "overBudget": false,
+  "voxelCount": 20822,
+  "atlas": {
+    "width": 1024,
+    "height": 512,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "St_RuinTower_C",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 2528,
+      "size": [
+        20.5,
+        25.0,
+        19.5
+      ],
+      "centre": [
+        0.25,
+        12.5,
+        1.25
+      ],
+      "transparency": 0.0,
+      "colour": null
+    },
+    {
+      "name": "St_RuinTower_C_Glow",
+      "material": "Neon",
+      "textured": false,
+      "tris": 98,
+      "size": [
+        8.5,
+        17.0,
+        3.5
+      ],
+      "centre": [
+        -0.75,
+        17.5,
+        -5.75
+      ],
+      "transparency": 0.0,
+      "colour": {
+        "storm": "#3FE0D0"
+      }
+    }
+  ],
+  "geometryHash": "32ead79537818559",
+  "textureHash": {
+    "storm": "3e794e8fe063d66f"
+  },
+  "files": {
+    "glb": "assets/kit/meshes/St_RuinTower_C.glb",
+    "texture:storm": "assets/kit/textures/St_RuinTower_C__storm.png",
+    "preview:storm": "assets/kit/previews/St_RuinTower_C__storm.png"
+  },
+  "timings": {
+    "build": 0.069,
+    "mesh": 0.057,
+    "bake": 0.391,
+    "render": 1.174
+  },
+  "roblox": {
+    "model": null,
+    "textures": {}
+  }
+}
