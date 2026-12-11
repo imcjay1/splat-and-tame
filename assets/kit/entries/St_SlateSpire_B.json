@@ -1,0 +1,107 @@
+{
+  "name": "St_SlateSpire_B",
+  "def": "tools/voxel/defs/storm/St_SlateSpire.py",
+  "variant": "B",
+  "category": "rock",
+  "tags": [
+    "rock",
+    "storm",
+    "solid",
+    "landmark"
+  ],
+  "island": "storm",
+  "palettes": [
+    "storm"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    24,
+    72,
+    24
+  ],
+  "footprintStuds": [
+    12.0,
+    36.0,
+    12.0
+  ],
+  "meshSizeStuds": [
+    12.0,
+    29.0,
+    12.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -14.5,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 796,
+  "budget": 2500,
+  "overBudget": false,
+  "voxelCount": 4588,
+  "atlas": {
+    "width": 512,
+    "height": 256,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "St_SlateSpire_B",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 784,
+      "size": [
+        12.0,
+        29.0,
+        12.0
+      ],
+      "centre": [
+        0.0,
+        14.5,
+        0.0
+      ],
+      "transparency": 0.0,
+      "colour": null
+    },
+    {
+      "name": "St_SlateSpire_B_Glow",
+      "material": "Neon",
+      "textured": false,
+      "tris": 12,
+      "size": [
+        0.5,
+        0.5,
+        0.5
+      ],
+      "centre": [
+        -0.25,
+        28.75,
+        0.25
+      ],
+      "transparency": 0.0,
+      "colour": {
+        "storm": "#3FE0D0"
+      }
+    }
+  ],
+  "geometryHash": "f70b0aeff2c4469f",
+  "textureHash": {
+    "storm": "5387b693457b6ca3"
+  },
+  "files": {
+    "glb": "assets/kit/meshes/St_SlateSpire_B.glb",
+    "texture:storm": "assets/kit/textures/St_SlateSpire_B__storm.png",
+    "preview:storm": "assets/kit/previews/St_SlateSpire_B__storm.png"
+  },
+  "timings": {
+    "build": 0.019,
+    "mesh": 0.016,
+    "bake": 0.063,
+    "render": 0.242
+  },
+  "roblox": {
+    "model": null,
+    "textures": {}
+  }
+}

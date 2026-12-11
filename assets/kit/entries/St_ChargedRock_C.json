@@ -1,0 +1,106 @@
+{
+  "name": "St_ChargedRock_C",
+  "def": "tools/voxel/defs/storm/St_ChargedRock.py",
+  "variant": "C",
+  "category": "rock",
+  "tags": [
+    "rock",
+    "storm",
+    "solid"
+  ],
+  "island": "storm",
+  "palettes": [
+    "storm"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    20,
+    12,
+    16
+  ],
+  "footprintStuds": [
+    10.0,
+    6.0,
+    8.0
+  ],
+  "meshSizeStuds": [
+    10.0,
+    3.0,
+    7.5
+  ],
+  "pivotOffset": [
+    -0.0,
+    -1.5,
+    0.25
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 540,
+  "budget": 1000,
+  "overBudget": false,
+  "voxelCount": 677,
+  "atlas": {
+    "width": 256,
+    "height": 128,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "St_ChargedRock_C",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 528,
+      "size": [
+        10.0,
+        3.0,
+        7.5
+      ],
+      "centre": [
+        0.0,
+        1.5,
+        -0.25
+      ],
+      "transparency": 0.0,
+      "colour": null
+    },
+    {
+      "name": "St_ChargedRock_C_Glow",
+      "material": "Neon",
+      "textured": false,
+      "tris": 12,
+      "size": [
+        4.5,
+        1.5,
+        5.0
+      ],
+      "centre": [
+        -1.75,
+        2.25,
+        0.5
+      ],
+      "transparency": 0.0,
+      "colour": {
+        "storm": "#3FE0D0"
+      }
+    }
+  ],
+  "geometryHash": "687a8809e17e030c",
+  "textureHash": {
+    "storm": "f40271f98bfef068"
+  },
+  "files": {
+    "glb": "assets/kit/meshes/St_ChargedRock_C.glb",
+    "texture:storm": "assets/kit/textures/St_ChargedRock_C__storm.png",
+    "preview:storm": "assets/kit/previews/St_ChargedRock_C__storm.png"
+  },
+  "timings": {
+    "build": 0.025,
+    "mesh": 0.002,
+    "bake": 0.071,
+    "render": 0.959
+  },
+  "roblox": {
+    "model": null,
+    "textures": {}
+  }
+}

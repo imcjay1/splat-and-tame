@@ -1,0 +1,105 @@
+{
+  "name": "St_StormFlower_A",
+  "def": "tools/voxel/defs/storm/St_StormFlower.py",
+  "variant": "A",
+  "category": "prop",
+  "tags": [
+    "storm",
+    "decor"
+  ],
+  "island": "storm",
+  "palettes": [
+    "storm"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    16,
+    22,
+    16
+  ],
+  "footprintStuds": [
+    8.0,
+    11.0,
+    8.0
+  ],
+  "meshSizeStuds": [
+    6.0,
+    8.5,
+    5.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -4.25,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 404,
+  "budget": 1000,
+  "overBudget": false,
+  "voxelCount": 363,
+  "atlas": {
+    "width": 256,
+    "height": 128,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "St_StormFlower_A",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 398,
+      "size": [
+        6.0,
+        8.5,
+        5.0
+      ],
+      "centre": [
+        0.0,
+        4.25,
+        0.0
+      ],
+      "transparency": 0.0,
+      "colour": null
+    },
+    {
+      "name": "St_StormFlower_A_Glow",
+      "material": "Neon",
+      "textured": false,
+      "tris": 6,
+      "size": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "centre": [
+        0.0,
+        6.5,
+        0.0
+      ],
+      "transparency": 0.0,
+      "colour": {
+        "storm": "#3FE0D0"
+      }
+    }
+  ],
+  "geometryHash": "e7c8da27e81d0cce",
+  "textureHash": {
+    "storm": "fea701472ee0e534"
+  },
+  "files": {
+    "glb": "assets/kit/meshes/St_StormFlower_A.glb",
+    "texture:storm": "assets/kit/textures/St_StormFlower_A__storm.png",
+    "preview:storm": "assets/kit/previews/St_StormFlower_A__storm.png"
+  },
+  "timings": {
+    "build": 0.001,
+    "mesh": 0.002,
+    "bake": 0.084,
+    "render": 0.735
+  },
+  "roblox": {
+    "model": null,
+    "textures": {}
+  }
+}

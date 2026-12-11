@@ -1,0 +1,86 @@
+{
+  "name": "St_TurbineSmall_A",
+  "def": "tools/voxel/defs/storm/St_TurbineSmall.py",
+  "variant": "A",
+  "category": "prop",
+  "tags": [
+    "storm",
+    "decor",
+    "solid"
+  ],
+  "island": "storm",
+  "palettes": [
+    "storm"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    28,
+    46,
+    18
+  ],
+  "footprintStuds": [
+    14.0,
+    23.0,
+    9.0
+  ],
+  "meshSizeStuds": [
+    11.0,
+    22.5,
+    6.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -11.25,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 392,
+  "budget": 2000,
+  "overBudget": false,
+  "voxelCount": 1232,
+  "atlas": {
+    "width": 256,
+    "height": 256,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "St_TurbineSmall_A",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 392,
+      "size": [
+        11.0,
+        22.5,
+        6.0
+      ],
+      "centre": [
+        0.0,
+        11.25,
+        0.0
+      ],
+      "transparency": 0.0,
+      "colour": null
+    }
+  ],
+  "geometryHash": "2f39e21b0f2c746c",
+  "textureHash": {
+    "storm": "c899002fa6ddc1fc"
+  },
+  "files": {
+    "glb": "assets/kit/meshes/St_TurbineSmall_A.glb",
+    "texture:storm": "assets/kit/textures/St_TurbineSmall_A__storm.png",
+    "preview:storm": "assets/kit/previews/St_TurbineSmall_A__storm.png"
+  },
+  "timings": {
+    "build": 0.023,
+    "mesh": 0.011,
+    "bake": 0.037,
+    "render": 0.272
+  },
+  "roblox": {
+    "model": null,
+    "textures": {}
+  }
+}

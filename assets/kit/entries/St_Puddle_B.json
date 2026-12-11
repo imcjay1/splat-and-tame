@@ -1,0 +1,106 @@
+{
+  "name": "St_Puddle_B",
+  "def": "tools/voxel/defs/storm/St_Puddle.py",
+  "variant": "B",
+  "category": "prop",
+  "tags": [
+    "storm",
+    "decor",
+    "water"
+  ],
+  "island": "storm",
+  "palettes": [
+    "storm"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    24,
+    4,
+    24
+  ],
+  "footprintStuds": [
+    12.0,
+    2.0,
+    12.0
+  ],
+  "meshSizeStuds": [
+    12.0,
+    1.0,
+    8.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -0.5,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 816,
+  "budget": 1000,
+  "overBudget": false,
+  "voxelCount": 508,
+  "atlas": {
+    "width": 256,
+    "height": 128,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "St_Puddle_B",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 630,
+      "size": [
+        12.0,
+        1.0,
+        8.0
+      ],
+      "centre": [
+        0.0,
+        0.5,
+        0.0
+      ],
+      "transparency": 0.0,
+      "colour": null
+    },
+    {
+      "name": "St_Puddle_B_Water",
+      "material": "Glass",
+      "textured": false,
+      "tris": 186,
+      "size": [
+        10.5,
+        0.5,
+        7.0
+      ],
+      "centre": [
+        -0.25,
+        0.75,
+        0.0
+      ],
+      "transparency": 0.35,
+      "colour": {
+        "storm": "#6EC8F0"
+      }
+    }
+  ],
+  "geometryHash": "46aebf3aaca8d818",
+  "textureHash": {
+    "storm": "10936854ac7cbfe1"
+  },
+  "files": {
+    "glb": "assets/kit/meshes/St_Puddle_B.glb",
+    "texture:storm": "assets/kit/textures/St_Puddle_B__storm.png",
+    "preview:storm": "assets/kit/previews/St_Puddle_B__storm.png"
+  },
+  "timings": {
+    "build": 0.006,
+    "mesh": 0.002,
+    "bake": 0.048,
+    "render": 0.495
+  },
+  "roblox": {
+    "model": null,
+    "textures": {}
+  }
+}
