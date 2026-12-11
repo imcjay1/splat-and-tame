@@ -1,0 +1,250 @@
+{
+ "island": "Crystal",
+ "massif": [
+  [
+   1,
+   1
+  ],
+  [
+   1,
+   2
+  ],
+  [
+   1,
+   3
+  ],
+  [
+   2,
+   3
+  ]
+ ],
+ "theme": {},
+ "stages": {
+  "Crystal_01": {
+   "cell": [
+    2,
+    4
+   ],
+   "floorY": 0,
+   "palette": "Crystal_A",
+   "order": 1,
+   "prev": null,
+   "next": "Crystal_02",
+   "entryEdge": "S",
+   "outpost": true
+  },
+  "Crystal_02": {
+   "cell": [
+    1,
+    4
+   ],
+   "floorY": 5,
+   "palette": "Crystal_Ab",
+   "order": 2,
+   "prev": "Crystal_01",
+   "next": "Crystal_03"
+  },
+  "Crystal_03": {
+   "cell": [
+    0,
+    4
+   ],
+   "floorY": 10,
+   "palette": "Crystal_A",
+   "order": 3,
+   "prev": "Crystal_02",
+   "next": "Crystal_04"
+  },
+  "Crystal_04": {
+   "cell": [
+    0,
+    3
+   ],
+   "floorY": 15,
+   "palette": "Crystal_Ab",
+   "order": 4,
+   "prev": "Crystal_03",
+   "next": "Crystal_05"
+  },
+  "Crystal_05": {
+   "cell": [
+    0,
+    2
+   ],
+   "floorY": 20,
+   "palette": "Crystal_B",
+   "order": 5,
+   "prev": "Crystal_04",
+   "next": "Crystal_06",
+   "outpost": true
+  },
+  "Crystal_06": {
+   "cell": [
+    0,
+    1
+   ],
+   "floorY": 25,
+   "palette": "Crystal_Bb",
+   "order": 6,
+   "prev": "Crystal_05",
+   "next": "Crystal_07"
+  },
+  "Crystal_07": {
+   "cell": [
+    0,
+    0
+   ],
+   "floorY": 30,
+   "palette": "Crystal_B",
+   "order": 7,
+   "prev": "Crystal_06",
+   "next": "Crystal_08"
+  },
+  "Crystal_08": {
+   "cell": [
+    1,
+    0
+   ],
+   "floorY": 35,
+   "palette": "Crystal_Bb",
+   "order": 8,
+   "prev": "Crystal_07",
+   "next": "Crystal_09"
+  },
+  "Crystal_09": {
+   "cell": [
+    2,
+    0
+   ],
+   "floorY": 40,
+   "palette": "Crystal_C",
+   "order": 9,
+   "prev": "Crystal_08",
+   "next": "Crystal_10"
+  },
+  "Crystal_10": {
+   "cell": [
+    3,
+    0
+   ],
+   "floorY": 45,
+   "palette": "Crystal_Cb",
+   "order": 10,
+   "prev": "Crystal_09",
+   "next": "Crystal_11",
+   "outpost": true
+  },
+  "Crystal_11": {
+   "cell": [
+    4,
+    0
+   ],
+   "floorY": 50,
+   "palette": "Crystal_C",
+   "order": 11,
+   "prev": "Crystal_10",
+   "next": "Crystal_12"
+  },
+  "Crystal_12": {
+   "cell": [
+    4,
+    1
+   ],
+   "floorY": 55,
+   "palette": "Crystal_Cb",
+   "order": 12,
+   "prev": "Crystal_11",
+   "next": "Crystal_13"
+  },
+  "Crystal_13": {
+   "cell": [
+    4,
+    2
+   ],
+   "floorY": 60,
+   "palette": "Crystal_D",
+   "order": 13,
+   "prev": "Crystal_12",
+   "next": "Crystal_14"
+  },
+  "Crystal_14": {
+   "cell": [
+    4,
+    3
+   ],
+   "floorY": 65,
+   "palette": "Crystal_Db",
+   "order": 14,
+   "prev": "Crystal_13",
+   "next": "Crystal_15"
+  },
+  "Crystal_15": {
+   "cell": [
+    4,
+    4
+   ],
+   "floorY": 70,
+   "palette": "Crystal_D",
+   "order": 15,
+   "prev": "Crystal_14",
+   "next": "Crystal_16",
+   "outpost": true
+  },
+  "Crystal_16": {
+   "cell": [
+    3,
+    4
+   ],
+   "floorY": 75,
+   "palette": "Crystal_Db",
+   "order": 16,
+   "prev": "Crystal_15",
+   "next": "Crystal_17"
+  },
+  "Crystal_17": {
+   "cell": [
+    3,
+    3
+   ],
+   "floorY": 90,
+   "palette": "Crystal_E",
+   "order": 17,
+   "prev": "Crystal_16",
+   "next": "Crystal_18"
+  },
+  "Crystal_18": {
+   "cell": [
+    3,
+    2
+   ],
+   "floorY": 100,
+   "palette": "Crystal_Eb",
+   "order": 18,
+   "prev": "Crystal_17",
+   "next": "Crystal_19"
+  },
+  "Crystal_19": {
+   "cell": [
+    3,
+    1
+   ],
+   "floorY": 110,
+   "palette": "Crystal_E",
+   "order": 19,
+   "prev": "Crystal_18",
+   "next": "Crystal_20"
+  },
+  "Crystal_20": {
+   "cell": [
+    2,
+    1
+   ],
+   "floorY": 125,
+   "palette": "Crystal_Eb",
+   "order": 20,
+   "prev": "Crystal_19",
+   "next": null,
+   "outpost": true
+  }
+ }
+}
