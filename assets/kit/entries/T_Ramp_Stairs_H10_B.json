@@ -1,16 +1,24 @@
 {
   "name": "T_Ramp_Stairs_H10_B",
-  "def": "tools/voxel/defs/T_Ramp_Stairs_H10.py",
+  "kitId": "T_Ramp_Stairs_H10_B",
+  "def": "tools/voxel/defs/terrain/T_Ramp_Stairs_H10.py",
   "variant": "B",
+  "group": "terrain",
   "category": "tile",
+  "example": false,
+  "tier": "S",
+  "texture": "unique",
   "tags": [
     "terrain",
     "stairs",
     "ramp"
   ],
+  "solid": false,
   "island": "any",
   "palettes": [
     "meadow",
+    "candy",
+    "crystal",
     "storm"
   ],
   "voxelSize": 0.5,
@@ -19,6 +27,7 @@
     20,
     40
   ],
+  "span": 40,
   "footprintStuds": [
     16.0,
     10.0,
@@ -42,6 +51,14 @@
   "budget": 600,
   "overBudget": false,
   "voxelCount": 14656,
+  "roles": [
+    "path",
+    "path.shade",
+    "rock",
+    "stone",
+    "stone.light",
+    "stone.shade"
+  ],
   "atlas": {
     "width": 512,
     "height": 256,
@@ -53,6 +70,8 @@
       "material": "SmoothPlastic",
       "textured": true,
       "tris": 186,
+      "transparency": 0.0,
+      "role": null,
       "size": [
         16.0,
         10.0,
@@ -63,27 +82,69 @@
         5.0,
         0.0
       ],
-      "transparency": 0.0,
       "colour": null
     }
   ],
+  "collision": [
+    {
+      "c": [
+        0.0,
+        2.0,
+        0.0
+      ],
+      "s": [
+        16.0,
+        4.0,
+        20.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        6.0,
+        4.0
+      ],
+      "s": [
+        16.0,
+        4.0,
+        12.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        9.0,
+        8.0
+      ],
+      "s": [
+        16.0,
+        2.0,
+        4.0
+      ]
+    }
+  ],
   "geometryHash": "3a0ba6c7576cc250",
+  "glbHash": "aa10029de689830d",
   "textureHash": {
     "meadow": "964a0aceb7724495",
+    "candy": "6f4fc8a4e8a6f0ae",
+    "crystal": "b9d49283ad7964b1",
     "storm": "539a8752c0b7162c"
   },
+  "spec": {},
+  "sockets": null,
   "files": {
     "glb": "assets/kit/meshes/T_Ramp_Stairs_H10_B.glb",
     "texture:meadow": "assets/kit/textures/T_Ramp_Stairs_H10_B__meadow.png",
-    "preview:meadow": "assets/kit/previews/T_Ramp_Stairs_H10_B__meadow.png",
-    "texture:storm": "assets/kit/textures/T_Ramp_Stairs_H10_B__storm.png",
-    "preview:storm": "assets/kit/previews/T_Ramp_Stairs_H10_B__storm.png"
+    "texture:candy": "assets/kit/textures/T_Ramp_Stairs_H10_B__candy.png",
+    "texture:crystal": "assets/kit/textures/T_Ramp_Stairs_H10_B__crystal.png",
+    "texture:storm": "assets/kit/textures/T_Ramp_Stairs_H10_B__storm.png"
   },
   "timings": {
-    "build": 0.002,
-    "mesh": 0.016,
-    "bake": 0.15,
-    "render": 2.65
+    "build": 0.001,
+    "mesh": 0.007,
+    "bake": 0.138,
+    "render": 0.0
   },
   "roblox": {
     "model": null,

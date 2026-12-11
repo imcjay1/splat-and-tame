@@ -1,15 +1,23 @@
 {
   "name": "T_Underside_Chunk_32_H48_C",
-  "def": "tools/voxel/defs/T_Underside_Chunk_32_H48.py",
+  "kitId": "T_Underside_Chunk_32_H48_C",
+  "def": "tools/voxel/defs/terrain/T_Underside_Chunk_32_H48.py",
   "variant": "C",
+  "group": "terrain",
   "category": "cliff",
+  "example": false,
+  "tier": "S",
+  "texture": "unique",
   "tags": [
     "terrain",
     "underside"
   ],
+  "solid": false,
   "island": "any",
   "palettes": [
     "meadow",
+    "candy",
+    "crystal",
     "storm"
   ],
   "voxelSize": 0.5,
@@ -18,6 +26,7 @@
     96,
     64
   ],
+  "span": 96,
   "footprintStuds": [
     32.0,
     48.0,
@@ -41,6 +50,16 @@
   "budget": 2500,
   "overBudget": false,
   "voxelCount": 183162,
+  "roles": [
+    "rock",
+    "rock.light",
+    "rock.shade",
+    "soil",
+    "soil.light",
+    "soil.shade",
+    "stone",
+    "stone.light"
+  ],
   "atlas": {
     "width": 1024,
     "height": 512,
@@ -52,6 +71,8 @@
       "material": "SmoothPlastic",
       "textured": true,
       "tris": 1948,
+      "transparency": 0.0,
+      "role": null,
       "size": [
         32.0,
         48.0,
@@ -62,27 +83,177 @@
         24.0,
         0.0
       ],
-      "transparency": 0.0,
       "colour": null
     }
   ],
+  "collision": [
+    {
+      "c": [
+        0.0,
+        28.0,
+        -4.0
+      ],
+      "s": [
+        16.0,
+        40.0,
+        8.0
+      ]
+    },
+    {
+      "c": [
+        4.0,
+        28.0,
+        4.0
+      ],
+      "s": [
+        8.0,
+        40.0,
+        8.0
+      ]
+    },
+    {
+      "c": [
+        -4.0,
+        32.0,
+        4.0
+      ],
+      "s": [
+        8.0,
+        32.0,
+        8.0
+      ]
+    },
+    {
+      "c": [
+        -12.0,
+        36.0,
+        -4.0
+      ],
+      "s": [
+        8.0,
+        24.0,
+        8.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        36.0,
+        -12.0
+      ],
+      "s": [
+        16.0,
+        24.0,
+        8.0
+      ]
+    },
+    {
+      "c": [
+        4.0,
+        36.0,
+        12.0
+      ],
+      "s": [
+        8.0,
+        24.0,
+        8.0
+      ]
+    },
+    {
+      "c": [
+        12.0,
+        36.0,
+        0.0
+      ],
+      "s": [
+        8.0,
+        24.0,
+        16.0
+      ]
+    },
+    {
+      "c": [
+        -12.0,
+        40.0,
+        -12.0
+      ],
+      "s": [
+        8.0,
+        16.0,
+        8.0
+      ]
+    },
+    {
+      "c": [
+        -12.0,
+        40.0,
+        8.0
+      ],
+      "s": [
+        8.0,
+        16.0,
+        16.0
+      ]
+    },
+    {
+      "c": [
+        -4.0,
+        40.0,
+        12.0
+      ],
+      "s": [
+        8.0,
+        16.0,
+        8.0
+      ]
+    },
+    {
+      "c": [
+        12.0,
+        40.0,
+        -12.0
+      ],
+      "s": [
+        8.0,
+        16.0,
+        8.0
+      ]
+    },
+    {
+      "c": [
+        12.0,
+        40.0,
+        12.0
+      ],
+      "s": [
+        8.0,
+        16.0,
+        8.0
+      ]
+    }
+  ],
   "geometryHash": "e2e18953335b36c1",
+  "glbHash": "acafeb0bc4fa4107",
   "textureHash": {
     "meadow": "94252480ce09c79a",
+    "candy": "ef3ffd0d01e68bb2",
+    "crystal": "2a978e60d575ad2f",
     "storm": "fd96bde147e03dcd"
   },
+  "spec": {},
+  "sockets": null,
   "files": {
     "glb": "assets/kit/meshes/T_Underside_Chunk_32_H48_C.glb",
     "texture:meadow": "assets/kit/textures/T_Underside_Chunk_32_H48_C__meadow.png",
-    "preview:meadow": "assets/kit/previews/T_Underside_Chunk_32_H48_C__meadow.png",
-    "texture:storm": "assets/kit/textures/T_Underside_Chunk_32_H48_C__storm.png",
-    "preview:storm": "assets/kit/previews/T_Underside_Chunk_32_H48_C__storm.png"
+    "texture:candy": "assets/kit/textures/T_Underside_Chunk_32_H48_C__candy.png",
+    "texture:crystal": "assets/kit/textures/T_Underside_Chunk_32_H48_C__crystal.png",
+    "texture:storm": "assets/kit/textures/T_Underside_Chunk_32_H48_C__storm.png"
   },
   "timings": {
-    "build": 0.294,
-    "mesh": 0.225,
-    "bake": 1.217,
-    "render": 1.402
+    "build": 0.157,
+    "mesh": 0.229,
+    "bake": 2.291,
+    "render": 0.0
   },
   "roblox": {
     "model": null,

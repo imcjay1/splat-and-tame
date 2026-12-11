@@ -1,0 +1,364 @@
+{
+  "name": "T_Massif_Mass_96_B",
+  "kitId": "T_Massif_Mass_96_B",
+  "def": "tools/voxel/defs/terrain/T_Massif_Mass_96.py",
+  "variant": "B",
+  "group": "terrain",
+  "category": "cliff",
+  "example": false,
+  "tier": "T",
+  "texture": "unique",
+  "tags": [
+    "terrain",
+    "massif",
+    "solid"
+  ],
+  "solid": true,
+  "island": "any",
+  "palettes": [
+    "meadow",
+    "candy",
+    "crystal",
+    "storm"
+  ],
+  "voxelSize": 1.0,
+  "voxels": [
+    96,
+    64,
+    96
+  ],
+  "span": 96,
+  "footprintStuds": [
+    96.0,
+    64.0,
+    96.0
+  ],
+  "meshSizeStuds": [
+    96.0,
+    64.0,
+    96.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -32.0,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 2138,
+  "budget": 6000,
+  "overBudget": false,
+  "voxelCount": 294075,
+  "roles": [
+    "grass",
+    "grass.light",
+    "grass.shade",
+    "rock",
+    "rock.shade",
+    "stone",
+    "stone.light"
+  ],
+  "atlas": {
+    "width": 1024,
+    "height": 1024,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "T_Massif_Mass_96_B",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 2138,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        96.0,
+        64.0,
+        96.0
+      ],
+      "centre": [
+        0.0,
+        32.0,
+        0.0
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [
+    {
+      "c": [
+        0.0,
+        12.0,
+        0.0
+      ],
+      "s": [
+        96.0,
+        24.0,
+        96.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        28.0,
+        -8.0
+      ],
+      "s": [
+        64.0,
+        8.0,
+        48.0
+      ]
+    },
+    {
+      "c": [
+        4.0,
+        28.0,
+        20.0
+      ],
+      "s": [
+        56.0,
+        8.0,
+        8.0
+      ]
+    },
+    {
+      "c": [
+        -12.0,
+        28.0,
+        28.0
+      ],
+      "s": [
+        24.0,
+        8.0,
+        8.0
+      ]
+    },
+    {
+      "c": [
+        20.0,
+        28.0,
+        28.0
+      ],
+      "s": [
+        24.0,
+        8.0,
+        8.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        36.0,
+        -12.0
+      ],
+      "s": [
+        64.0,
+        8.0,
+        40.0
+      ]
+    },
+    {
+      "c": [
+        4.0,
+        40.0,
+        12.0
+      ],
+      "s": [
+        56.0,
+        16.0,
+        8.0
+      ]
+    },
+    {
+      "c": [
+        8.0,
+        36.0,
+        20.0
+      ],
+      "s": [
+        48.0,
+        8.0,
+        8.0
+      ]
+    },
+    {
+      "c": [
+        -4.0,
+        36.0,
+        28.0
+      ],
+      "s": [
+        8.0,
+        8.0,
+        8.0
+      ]
+    },
+    {
+      "c": [
+        16.0,
+        36.0,
+        28.0
+      ],
+      "s": [
+        16.0,
+        8.0,
+        8.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        44.0,
+        -8.0
+      ],
+      "s": [
+        64.0,
+        8.0,
+        32.0
+      ]
+    },
+    {
+      "c": [
+        -4.0,
+        44.0,
+        -28.0
+      ],
+      "s": [
+        40.0,
+        8.0,
+        8.0
+      ]
+    },
+    {
+      "c": [
+        4.0,
+        44.0,
+        20.0
+      ],
+      "s": [
+        40.0,
+        8.0,
+        8.0
+      ]
+    },
+    {
+      "c": [
+        -4.0,
+        52.0,
+        0.0
+      ],
+      "s": [
+        56.0,
+        8.0,
+        16.0
+      ]
+    },
+    {
+      "c": [
+        -8.0,
+        52.0,
+        -20.0
+      ],
+      "s": [
+        32.0,
+        8.0,
+        24.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        52.0,
+        12.0
+      ],
+      "s": [
+        48.0,
+        8.0,
+        8.0
+      ]
+    },
+    {
+      "c": [
+        28.0,
+        52.0,
+        4.0
+      ],
+      "s": [
+        8.0,
+        8.0,
+        8.0
+      ]
+    },
+    {
+      "c": [
+        -20.0,
+        60.0,
+        -4.0
+      ],
+      "s": [
+        8.0,
+        8.0,
+        24.0
+      ]
+    },
+    {
+      "c": [
+        -12.0,
+        60.0,
+        4.0
+      ],
+      "s": [
+        8.0,
+        8.0,
+        24.0
+      ]
+    },
+    {
+      "c": [
+        -4.0,
+        60.0,
+        8.0
+      ],
+      "s": [
+        8.0,
+        8.0,
+        16.0
+      ]
+    },
+    {
+      "c": [
+        4.0,
+        60.0,
+        -12.0
+      ],
+      "s": [
+        8.0,
+        8.0,
+        8.0
+      ]
+    }
+  ],
+  "geometryHash": "357a78eb1e4f9f60",
+  "glbHash": "a8b992c874f6d453",
+  "textureHash": {
+    "meadow": "1bee13f7ba3172fb",
+    "candy": "3d93bfb93474d343",
+    "crystal": "27ab032b831333bf",
+    "storm": "7f93ee51fdabda8a"
+  },
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/T_Massif_Mass_96_B.glb",
+    "texture:meadow": "assets/kit/textures/T_Massif_Mass_96_B__meadow.png",
+    "texture:candy": "assets/kit/textures/T_Massif_Mass_96_B__candy.png",
+    "texture:crystal": "assets/kit/textures/T_Massif_Mass_96_B__crystal.png",
+    "texture:storm": "assets/kit/textures/T_Massif_Mass_96_B__storm.png"
+  },
+  "timings": {
+    "build": 0.97,
+    "mesh": 0.344,
+    "bake": 3.546,
+    "render": 4.31
+  }
+}

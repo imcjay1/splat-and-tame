@@ -16,7 +16,6 @@ sys.path.insert(0, HERE)
 
 from voxkit import kit, mesher, palette as palmod, render  # noqa: E402
 from voxkit.grid import VoxelGrid  # noqa: E402
-import _build  # noqa: E402,F401  (patches kit.load_def / list_defs for the subfolders)
 
 _cache = {}
 
@@ -25,26 +24,18 @@ def load_piece(asset: str, pal: str):
     key = (asset, pal)
     if key in _cache:
         return _cache[key]
-    base = asset
-    params = {}
+    ref, params = None, {}
     for d in kit.list_defs():
         for a, p in kit.expand(d):
             if a == asset:
-                base, params = d, p
-    mod = kit.load_def(base)
-    meta = dict(mod.META)
-    tile = kit.CONFIG["tileVoxels"]
-    W, H, D = meta["size"](params, tile) if callable(meta["size"]) else meta["size"]
-    seed = kit._seed(asset) + int(params.get("seed", 0))
-    g = VoxelGrid(W, H, D, seed=seed)
-    ctx = kit.Ctx(asset, params, kit.CONFIG["voxelSize"], tile, np.random.default_rng(seed), seed)
-    mod.build(g, ctx)
+                ref, params = d, p
+    g, meta, tier, vox = kit.build_grid(ref, asset, params)
     if asset.startswith('K_Cloud'):
         pal = {'meadow': 'meadow_a', 'storm': 'storm_b'}.get(pal, pal)  # cloud roles live in the stage palettes (v3)
     p = palmod.load(pal)
-    res = mesher.mesh(g, p.materials, kit.CONFIG["voxelSize"], closed=tuple(meta.get("closed", ())),
+    res = mesher.mesh(g, p, vox, closed=tuple(meta.get("closed", ())), mode=meta.get("texture", "unique"),
                       k=kit.CONFIG.get("texelsPerVoxel", 4), name=asset)
-    atl = mesher.bake(g, res, p, ao=kit.CONFIG.get("ao", True))
+    atl = mesher.texture(g, res, p, ao=kit.CONFIG.get("ao", True))
     _cache[key] = (res, atl, p, meta)
     return _cache[key]
 

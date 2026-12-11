@@ -1,16 +1,24 @@
 {
   "name": "T_Water_Pool_Corner_A",
-  "def": "tools/voxel/defs/T_Water_Pool_Corner.py",
+  "kitId": "T_Water_Pool_Corner_A",
+  "def": "tools/voxel/defs/terrain/T_Water_Pool_Corner.py",
   "variant": "A",
+  "group": "terrain",
   "category": "tile",
+  "example": false,
+  "tier": "S",
+  "texture": "unique",
   "tags": [
     "terrain",
     "water",
     "tileable"
   ],
+  "solid": false,
   "island": "any",
   "palettes": [
     "meadow",
+    "candy",
+    "crystal",
     "storm"
   ],
   "voxelSize": 0.5,
@@ -19,6 +27,7 @@
     8,
     32
   ],
+  "span": 32,
   "footprintStuds": [
     16.0,
     4.0,
@@ -43,6 +52,17 @@
   "budget": 600,
   "overBudget": false,
   "voxelCount": 6357,
+  "roles": [
+    "grass",
+    "grass.light",
+    "grass.shade",
+    "path",
+    "path.light",
+    "path.shade",
+    "soil",
+    "soil.shade",
+    "water"
+  ],
   "atlas": {
     "width": 512,
     "height": 256,
@@ -54,6 +74,8 @@
       "material": "SmoothPlastic",
       "textured": true,
       "tris": 152,
+      "transparency": 0.0,
+      "role": null,
       "size": [
         16.0,
         4.0,
@@ -64,7 +86,6 @@
         2.0,
         0.0
       ],
-      "transparency": 0.0,
       "colour": null
     },
     {
@@ -72,6 +93,8 @@
       "material": "Glass",
       "textured": false,
       "tris": 14,
+      "transparency": 0.35,
+      "role": "water",
       "size": [
         12.0,
         0.0,
@@ -82,30 +105,122 @@
         2.5,
         2.0
       ],
-      "transparency": 0.35,
       "colour": {
         "meadow": "#6EC8F0",
+        "candy": "#6EC8F0",
+        "crystal": "#6EC8F0",
         "storm": "#6EC8F0"
       }
     }
   ],
-  "geometryHash": "ecc9818a65cc3310",
+  "collision": [
+    {
+      "c": [
+        0.0,
+        1.5,
+        0.0
+      ],
+      "s": [
+        16.0,
+        3.0,
+        16.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        3.5,
+        -6.5
+      ],
+      "s": [
+        16.0,
+        1.0,
+        3.0
+      ]
+    },
+    {
+      "c": [
+        -4.5,
+        3.5,
+        -4.5
+      ],
+      "s": [
+        7.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        -5.0,
+        3.5,
+        -3.5
+      ],
+      "s": [
+        6.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        -5.5,
+        3.5,
+        -2.5
+      ],
+      "s": [
+        5.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        -6.0,
+        3.5,
+        -1.5
+      ],
+      "s": [
+        4.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        -6.5,
+        3.5,
+        3.5
+      ],
+      "s": [
+        3.0,
+        1.0,
+        9.0
+      ]
+    }
+  ],
+  "geometryHash": "aca96fa08a2a1069",
+  "glbHash": "cce932772d779020",
   "textureHash": {
     "meadow": "0bcaa8e5546b1f4c",
+    "candy": "94cf2476d39ba75d",
+    "crystal": "6aa16e70a4392a52",
     "storm": "afcab2947334bef6"
   },
+  "spec": {},
+  "sockets": null,
   "files": {
     "glb": "assets/kit/meshes/T_Water_Pool_Corner_A.glb",
     "texture:meadow": "assets/kit/textures/T_Water_Pool_Corner_A__meadow.png",
-    "preview:meadow": "assets/kit/previews/T_Water_Pool_Corner_A__meadow.png",
-    "texture:storm": "assets/kit/textures/T_Water_Pool_Corner_A__storm.png",
-    "preview:storm": "assets/kit/previews/T_Water_Pool_Corner_A__storm.png"
+    "texture:candy": "assets/kit/textures/T_Water_Pool_Corner_A__candy.png",
+    "texture:crystal": "assets/kit/textures/T_Water_Pool_Corner_A__crystal.png",
+    "texture:storm": "assets/kit/textures/T_Water_Pool_Corner_A__storm.png"
   },
   "timings": {
     "build": 0.002,
-    "mesh": 0.007,
-    "bake": 0.061,
-    "render": 1.779
+    "mesh": 0.002,
+    "bake": 0.06,
+    "render": 0.0
   },
   "roblox": {
     "model": null,

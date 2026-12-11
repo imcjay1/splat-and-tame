@@ -5,7 +5,7 @@ from _helpers_terrain import build_slope
 
 META = {
     "name": "T_Slope_1in4", "category": "tile", "tags": ["terrain", "slope", "walkable"],
-    "island": "any", "islands": ["meadow", "storm"],
+    "island": "any", "palettes": ["meadow", "candy", "crystal", "storm"],
     "size": (32, 16, 32), "ground_y": 16, "closed": ["+x", "-x"],
     "preview_tile": (3, 1), "variants": {"A": {}, "B": {}}, "budget": 900,
     "collision": [{'shape': 'wedge', 'size': [16, 4, 16], 'centre': [0, 6.0, 0]}, {'shape': 'box', 'size': [16, 4, 16], 'centre': [0, 2, 0]}],

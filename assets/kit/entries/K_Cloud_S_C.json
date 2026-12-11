@@ -1,16 +1,24 @@
 {
   "name": "K_Cloud_S_C",
-  "def": "tools/voxel/defs/K_Cloud_S.py",
+  "kitId": "K_Cloud_S_C",
+  "def": "tools/voxel/defs/sky/K_Cloud_S.py",
   "variant": "C",
+  "group": "sky",
   "category": "prop",
+  "example": false,
+  "tier": "S",
+  "texture": "unique",
   "tags": [
     "sky",
     "cloud",
     "decor"
   ],
+  "solid": false,
   "island": "any",
   "palettes": [
     "meadow_a",
+    "candy_a",
+    "crystal_a",
     "storm_b"
   ],
   "voxelSize": 0.5,
@@ -19,6 +27,7 @@
     12,
     16
   ],
+  "span": 24,
   "footprintStuds": [
     12.0,
     6.0,
@@ -40,6 +49,11 @@
   "budget": 600,
   "overBudget": false,
   "voxelCount": 438,
+  "roles": [
+    "cloud",
+    "cloud.light",
+    "cloud_grey"
+  ],
   "atlas": {
     "width": 128,
     "height": 128,
@@ -51,6 +65,8 @@
       "material": "SmoothPlastic",
       "textured": true,
       "tris": 246,
+      "transparency": 0.0,
+      "role": null,
       "size": [
         12.0,
         3.0,
@@ -61,27 +77,141 @@
         1.5,
         -0.5
       ],
-      "transparency": 0.0,
       "colour": null
     }
   ],
+  "collision": [
+    {
+      "c": [
+        -4.0,
+        1.0,
+        0.0
+      ],
+      "s": [
+        4.0,
+        2.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        -3.5,
+        1.0,
+        1.5
+      ],
+      "s": [
+        3.0,
+        2.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        -3.5,
+        1.0,
+        -1.5
+      ],
+      "s": [
+        1.0,
+        2.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        4.0,
+        1.0,
+        -0.5
+      ],
+      "s": [
+        4.0,
+        2.0,
+        3.0
+      ]
+    },
+    {
+      "c": [
+        4.0,
+        1.0,
+        -2.5
+      ],
+      "s": [
+        2.0,
+        2.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        -4.0,
+        2.5,
+        0.0
+      ],
+      "s": [
+        2.0,
+        1.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        -3.5,
+        2.5,
+        1.5
+      ],
+      "s": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        -2.5,
+        2.5,
+        0.5
+      ],
+      "s": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        4.0,
+        2.5,
+        -0.5
+      ],
+      "s": [
+        2.0,
+        1.0,
+        3.0
+      ]
+    }
+  ],
   "geometryHash": "33e3a68f00d4e494",
+  "glbHash": "cd37989ef59b32ba",
   "textureHash": {
     "meadow_a": "9283c2f30dc4323c",
+    "candy_a": "68f98f185cb9af83",
+    "crystal_a": "9de0d2cf1a27114f",
     "storm_b": "6efd6210c76218ad"
   },
+  "spec": {},
+  "sockets": null,
   "files": {
     "glb": "assets/kit/meshes/K_Cloud_S_C.glb",
     "texture:meadow_a": "assets/kit/textures/K_Cloud_S_C__meadow_a.png",
-    "preview:meadow_a": "assets/kit/previews/K_Cloud_S_C__meadow_a.png",
-    "texture:storm_b": "assets/kit/textures/K_Cloud_S_C__storm_b.png",
-    "preview:storm_b": "assets/kit/previews/K_Cloud_S_C__storm_b.png"
+    "texture:candy_a": "assets/kit/textures/K_Cloud_S_C__candy_a.png",
+    "texture:crystal_a": "assets/kit/textures/K_Cloud_S_C__crystal_a.png",
+    "texture:storm_b": "assets/kit/textures/K_Cloud_S_C__storm_b.png"
   },
   "timings": {
-    "build": 0.001,
-    "mesh": 0.001,
-    "bake": 0.094,
-    "render": 0.786
+    "build": 0.002,
+    "mesh": 0.002,
+    "bake": 0.286,
+    "render": 0.0
   },
   "roblox": {
     "model": null,

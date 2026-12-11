@@ -1,16 +1,24 @@
 {
   "name": "T_Path_Corner_B",
-  "def": "tools/voxel/defs/T_Path_Corner.py",
+  "kitId": "T_Path_Corner_B",
+  "def": "tools/voxel/defs/terrain/T_Path_Corner.py",
   "variant": "B",
+  "group": "terrain",
   "category": "path",
+  "example": false,
+  "tier": "S",
+  "texture": "unique",
   "tags": [
     "terrain",
     "path",
     "overlay"
   ],
+  "solid": false,
   "island": "any",
   "palettes": [
     "meadow",
+    "candy",
+    "crystal",
     "storm"
   ],
   "voxelSize": 0.5,
@@ -19,6 +27,7 @@
     1,
     32
   ],
+  "span": 32,
   "footprintStuds": [
     16.0,
     0.5,
@@ -44,6 +53,13 @@
   "budget": 400,
   "overBudget": false,
   "voxelCount": 512,
+  "roles": [
+    "path",
+    "path.light",
+    "path.shade",
+    "stone",
+    "stone.light"
+  ],
   "atlas": {
     "width": 256,
     "height": 128,
@@ -55,6 +71,8 @@
       "material": "SmoothPlastic",
       "textured": true,
       "tris": 36,
+      "transparency": 0.0,
+      "role": null,
       "size": [
         12.0,
         0.5,
@@ -65,27 +83,81 @@
         0.25,
         -2.0
       ],
-      "transparency": 0.0,
       "colour": null
     }
   ],
+  "collision": [
+    {
+      "c": [
+        0.0,
+        0.25,
+        -2.5
+      ],
+      "s": [
+        8.0,
+        0.5,
+        11.0
+      ]
+    },
+    {
+      "c": [
+        2.5,
+        0.25,
+        3.5
+      ],
+      "s": [
+        11.0,
+        0.5,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        4.5,
+        0.25,
+        -1.0
+      ],
+      "s": [
+        1.0,
+        0.5,
+        8.0
+      ]
+    },
+    {
+      "c": [
+        6.5,
+        0.25,
+        -0.5
+      ],
+      "s": [
+        3.0,
+        0.5,
+        7.0
+      ]
+    }
+  ],
   "geometryHash": "22bc5bea230d1475",
+  "glbHash": "1314d777a4242ab2",
   "textureHash": {
     "meadow": "d82a6c69607000e8",
+    "candy": "2ed0d02c0b8ce900",
+    "crystal": "a92f4cda8f262992",
     "storm": "32a345091833daad"
   },
+  "spec": {},
+  "sockets": null,
   "files": {
     "glb": "assets/kit/meshes/T_Path_Corner_B.glb",
     "texture:meadow": "assets/kit/textures/T_Path_Corner_B__meadow.png",
-    "preview:meadow": "assets/kit/previews/T_Path_Corner_B__meadow.png",
-    "texture:storm": "assets/kit/textures/T_Path_Corner_B__storm.png",
-    "preview:storm": "assets/kit/previews/T_Path_Corner_B__storm.png"
+    "texture:candy": "assets/kit/textures/T_Path_Corner_B__candy.png",
+    "texture:crystal": "assets/kit/textures/T_Path_Corner_B__crystal.png",
+    "texture:storm": "assets/kit/textures/T_Path_Corner_B__storm.png"
   },
   "timings": {
     "build": 0.001,
     "mesh": 0.001,
-    "bake": 0.024,
-    "render": 1.169
+    "bake": 0.025,
+    "render": 0.0
   },
   "roblox": {
     "model": null,

@@ -6,7 +6,7 @@ from _helpers_terrain import build_water, pool_mask, path_mask
 
 META = {
     "name": "T_Water_Pool_Centre", "category": "tile", "tags": ["terrain", "water", "tileable"],
-    "island": "any", "islands": ["meadow", "storm"],
+    "island": "any", "palettes": ["meadow", "candy", "crystal", "storm"],
     "size": (32, 8, 32), "ground_y": 8, "closed": ["+x", "-x", "+z", "-z"],
     "preview_tile": (2, 2), "variants": {"A": {}, "B": {}}, "budget": 600,
 }

@@ -7,7 +7,7 @@ from _helpers_terrain import grass_flecks, carve_dips
 
 META = {
     "name": "T_GapFill_8", "category": "tile", "tags": ["terrain", "ground", "walkable", "tileable"],
-    "island": "any", "islands": ["meadow", "storm"],
+    "island": "any", "palettes": ["meadow", "candy", "crystal", "storm"],
     "size": (16, 10, 32), "ground_y": 8, "closed": ["+x", "-x", "+z", "-z"],
     "preview_tile": (2, 2), "variants": {"A": {}, "B": {}}, "budget": 400,
 }

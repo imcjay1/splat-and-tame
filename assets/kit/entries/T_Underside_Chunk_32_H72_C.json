@@ -1,15 +1,23 @@
 {
   "name": "T_Underside_Chunk_32_H72_C",
-  "def": "tools/voxel/defs/T_Underside_Chunk_32_H72.py",
+  "kitId": "T_Underside_Chunk_32_H72_C",
+  "def": "tools/voxel/defs/terrain/T_Underside_Chunk_32_H72.py",
   "variant": "C",
+  "group": "terrain",
   "category": "cliff",
+  "example": false,
+  "tier": "S",
+  "texture": "unique",
   "tags": [
     "terrain",
     "underside"
   ],
+  "solid": false,
   "island": "any",
   "palettes": [
     "meadow",
+    "candy",
+    "crystal",
     "storm"
   ],
   "voxelSize": 0.5,
@@ -18,6 +26,7 @@
     144,
     64
   ],
+  "span": 144,
   "footprintStuds": [
     32.0,
     72.0,
@@ -41,6 +50,16 @@
   "budget": 2500,
   "overBudget": false,
   "voxelCount": 271898,
+  "roles": [
+    "rock",
+    "rock.light",
+    "rock.shade",
+    "soil",
+    "soil.light",
+    "soil.shade",
+    "stone",
+    "stone.light"
+  ],
   "atlas": {
     "width": 1024,
     "height": 1024,
@@ -52,6 +71,8 @@
       "material": "SmoothPlastic",
       "textured": true,
       "tris": 1526,
+      "transparency": 0.0,
+      "role": null,
       "size": [
         32.0,
         72.0,
@@ -62,27 +83,141 @@
         36.0,
         0.0
       ],
-      "transparency": 0.0,
       "colour": null
     }
   ],
+  "collision": [
+    {
+      "c": [
+        4.0,
+        40.0,
+        -4.0
+      ],
+      "s": [
+        8.0,
+        64.0,
+        8.0
+      ]
+    },
+    {
+      "c": [
+        4.0,
+        44.0,
+        4.0
+      ],
+      "s": [
+        8.0,
+        56.0,
+        8.0
+      ]
+    },
+    {
+      "c": [
+        -4.0,
+        48.0,
+        0.0
+      ],
+      "s": [
+        8.0,
+        48.0,
+        16.0
+      ]
+    },
+    {
+      "c": [
+        -12.0,
+        56.0,
+        0.0
+      ],
+      "s": [
+        8.0,
+        32.0,
+        16.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        56.0,
+        -12.0
+      ],
+      "s": [
+        16.0,
+        32.0,
+        8.0
+      ]
+    },
+    {
+      "c": [
+        12.0,
+        56.0,
+        0.0
+      ],
+      "s": [
+        8.0,
+        32.0,
+        16.0
+      ]
+    },
+    {
+      "c": [
+        -12.0,
+        60.0,
+        -12.0
+      ],
+      "s": [
+        8.0,
+        24.0,
+        8.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        60.0,
+        12.0
+      ],
+      "s": [
+        32.0,
+        24.0,
+        8.0
+      ]
+    },
+    {
+      "c": [
+        12.0,
+        60.0,
+        -12.0
+      ],
+      "s": [
+        8.0,
+        24.0,
+        8.0
+      ]
+    }
+  ],
   "geometryHash": "f7e2a4d09dfafc67",
+  "glbHash": "6229b30802a4d878",
   "textureHash": {
     "meadow": "2f1002e865bca9b9",
+    "candy": "ee9140b3df8e115e",
+    "crystal": "3b8f29c399fdbc82",
     "storm": "feeb713bfab27aea"
   },
+  "spec": {},
+  "sockets": null,
   "files": {
     "glb": "assets/kit/meshes/T_Underside_Chunk_32_H72_C.glb",
     "texture:meadow": "assets/kit/textures/T_Underside_Chunk_32_H72_C__meadow.png",
-    "preview:meadow": "assets/kit/previews/T_Underside_Chunk_32_H72_C__meadow.png",
-    "texture:storm": "assets/kit/textures/T_Underside_Chunk_32_H72_C__storm.png",
-    "preview:storm": "assets/kit/previews/T_Underside_Chunk_32_H72_C__storm.png"
+    "texture:candy": "assets/kit/textures/T_Underside_Chunk_32_H72_C__candy.png",
+    "texture:crystal": "assets/kit/textures/T_Underside_Chunk_32_H72_C__crystal.png",
+    "texture:storm": "assets/kit/textures/T_Underside_Chunk_32_H72_C__storm.png"
   },
   "timings": {
-    "build": 0.266,
-    "mesh": 0.189,
-    "bake": 1.062,
-    "render": 1.643
+    "build": 0.298,
+    "mesh": 0.281,
+    "bake": 1.304,
+    "render": 0.0
   },
   "roblox": {
     "model": null,

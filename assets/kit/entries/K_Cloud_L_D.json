@@ -1,24 +1,33 @@
 {
   "name": "K_Cloud_L_D",
-  "def": "tools/voxel/defs/K_Cloud_L.py",
+  "kitId": "K_Cloud_L_D",
+  "def": "tools/voxel/defs/sky/K_Cloud_L.py",
   "variant": "D",
+  "group": "sky",
   "category": "prop",
+  "example": false,
+  "tier": "T",
+  "texture": "unique",
   "tags": [
     "sky",
     "cloud",
     "decor"
   ],
+  "solid": false,
   "island": "any",
   "palettes": [
     "meadow_a",
+    "candy_a",
+    "crystal_a",
     "storm_b"
   ],
-  "voxelSize": 0.5,
+  "voxelSize": 1.0,
   "voxels": [
-    96,
-    24,
-    48
+    48,
+    12,
+    24
   ],
+  "span": 48,
   "footprintStuds": [
     48.0,
     12.0,
@@ -39,10 +48,15 @@
   "tris": 1346,
   "budget": 2000,
   "overBudget": false,
-  "voxelCount": 56140,
+  "voxelCount": 6851,
+  "roles": [
+    "cloud",
+    "cloud.light",
+    "cloud_grey"
+  ],
   "atlas": {
-    "width": 1024,
-    "height": 512,
+    "width": 512,
+    "height": 256,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -51,6 +65,8 @@
       "material": "SmoothPlastic",
       "textured": true,
       "tris": 1346,
+      "transparency": 0.0,
+      "role": null,
       "size": [
         44.0,
         12.0,
@@ -61,27 +77,177 @@
         6.0,
         0.0
       ],
-      "transparency": 0.0,
       "colour": null
     }
   ],
-  "geometryHash": "a618a5b99d3f13c2",
+  "collision": [
+    {
+      "c": [
+        0.0,
+        2.0,
+        2.0
+      ],
+      "s": [
+        48.0,
+        4.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        -2.0,
+        4.0,
+        -4.0
+      ],
+      "s": [
+        36.0,
+        8.0,
+        8.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        4.0,
+        6.0
+      ],
+      "s": [
+        40.0,
+        8.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        -6.0,
+        2.0,
+        -10.0
+      ],
+      "s": [
+        20.0,
+        4.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        2.0,
+        4.0,
+        10.0
+      ],
+      "s": [
+        12.0,
+        8.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        18.0,
+        2.0,
+        -2.0
+      ],
+      "s": [
+        4.0,
+        4.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        6.0,
+        2.0
+      ],
+      "s": [
+        40.0,
+        4.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        -4.0,
+        6.0,
+        -10.0
+      ],
+      "s": [
+        16.0,
+        4.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        -6.0,
+        10.0,
+        -2.0
+      ],
+      "s": [
+        20.0,
+        4.0,
+        12.0
+      ]
+    },
+    {
+      "c": [
+        2.0,
+        10.0,
+        6.0
+      ],
+      "s": [
+        12.0,
+        4.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        10.0,
+        10.0,
+        -2.0
+      ],
+      "s": [
+        12.0,
+        4.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        8.0,
+        10.0,
+        2.0
+      ],
+      "s": [
+        8.0,
+        4.0,
+        4.0
+      ]
+    }
+  ],
+  "geometryHash": "94e96f739a0d1d69",
+  "glbHash": "ec8a81ee15a42e5b",
   "textureHash": {
-    "meadow_a": "fcba3462fc8d7d47",
-    "storm_b": "a6430077b1b1d661"
+    "meadow_a": "2821dcc582f41a1c",
+    "candy_a": "5e747283f2c1b738",
+    "crystal_a": "59def83be717687a",
+    "storm_b": "9bd16ba4cd0b9ae2"
   },
+  "spec": {},
+  "sockets": null,
   "files": {
     "glb": "assets/kit/meshes/K_Cloud_L_D.glb",
     "texture:meadow_a": "assets/kit/textures/K_Cloud_L_D__meadow_a.png",
-    "preview:meadow_a": "assets/kit/previews/K_Cloud_L_D__meadow_a.png",
-    "texture:storm_b": "assets/kit/textures/K_Cloud_L_D__storm_b.png",
-    "preview:storm_b": "assets/kit/previews/K_Cloud_L_D__storm_b.png"
+    "texture:candy_a": "assets/kit/textures/K_Cloud_L_D__candy_a.png",
+    "texture:crystal_a": "assets/kit/textures/K_Cloud_L_D__crystal_a.png",
+    "texture:storm_b": "assets/kit/textures/K_Cloud_L_D__storm_b.png"
   },
   "timings": {
-    "build": 0.015,
-    "mesh": 0.051,
-    "bake": 0.696,
-    "render": 2.728
+    "build": 0.002,
+    "mesh": 0.01,
+    "bake": 0.431,
+    "render": 0.0
   },
   "roblox": {
     "model": null,

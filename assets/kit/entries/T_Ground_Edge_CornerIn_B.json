@@ -1,17 +1,25 @@
 {
   "name": "T_Ground_Edge_CornerIn_B",
-  "def": "tools/voxel/defs/T_Ground_Edge_CornerIn.py",
+  "kitId": "T_Ground_Edge_CornerIn_B",
+  "def": "tools/voxel/defs/terrain/T_Ground_Edge_CornerIn.py",
   "variant": "B",
+  "group": "terrain",
   "category": "cliff",
+  "example": false,
+  "tier": "S",
+  "texture": "unique",
   "tags": [
     "terrain",
     "rim",
     "walkable",
     "solid"
   ],
+  "solid": true,
   "island": "any",
   "palettes": [
     "meadow",
+    "candy",
+    "crystal",
     "storm"
   ],
   "voxelSize": 0.5,
@@ -20,6 +28,7 @@
     28,
     32
   ],
+  "span": 32,
   "footprintStuds": [
     16.0,
     14.0,
@@ -44,6 +53,16 @@
   "budget": 900,
   "overBudget": false,
   "voxelCount": 26455,
+  "roles": [
+    "grass",
+    "grass.light",
+    "rock",
+    "rock.shade",
+    "soil",
+    "soil.shade",
+    "stone",
+    "stone.light"
+  ],
   "atlas": {
     "width": 512,
     "height": 256,
@@ -55,6 +74,8 @@
       "material": "SmoothPlastic",
       "textured": true,
       "tris": 176,
+      "transparency": 0.0,
+      "role": null,
       "size": [
         16.0,
         14.0,
@@ -65,27 +86,45 @@
         7.0,
         0.0
       ],
-      "transparency": 0.0,
       "colour": null
     }
   ],
+  "collision": [
+    {
+      "c": [
+        0.0,
+        7.0,
+        0.0
+      ],
+      "s": [
+        16.0,
+        14.0,
+        16.0
+      ]
+    }
+  ],
   "geometryHash": "c329593f5702e358",
+  "glbHash": "bc17993ff14c441a",
   "textureHash": {
     "meadow": "e279439696f76467",
+    "candy": "81f5cde0d632d9ad",
+    "crystal": "436e08c18a04e64a",
     "storm": "d83895ece6462ac4"
   },
+  "spec": {},
+  "sockets": null,
   "files": {
     "glb": "assets/kit/meshes/T_Ground_Edge_CornerIn_B.glb",
     "texture:meadow": "assets/kit/textures/T_Ground_Edge_CornerIn_B__meadow.png",
-    "preview:meadow": "assets/kit/previews/T_Ground_Edge_CornerIn_B__meadow.png",
-    "texture:storm": "assets/kit/textures/T_Ground_Edge_CornerIn_B__storm.png",
-    "preview:storm": "assets/kit/previews/T_Ground_Edge_CornerIn_B__storm.png"
+    "texture:candy": "assets/kit/textures/T_Ground_Edge_CornerIn_B__candy.png",
+    "texture:crystal": "assets/kit/textures/T_Ground_Edge_CornerIn_B__crystal.png",
+    "texture:storm": "assets/kit/textures/T_Ground_Edge_CornerIn_B__storm.png"
   },
   "timings": {
-    "build": 0.011,
-    "mesh": 0.004,
-    "bake": 0.072,
-    "render": 0.81
+    "build": 0.021,
+    "mesh": 0.016,
+    "bake": 0.182,
+    "render": 0.0
   },
   "roblox": {
     "model": null,

@@ -1,0 +1,128 @@
+{
+  "name": "T_Ground_Flat_32_D",
+  "kitId": "T_Ground_Flat_32_D",
+  "def": "tools/voxel/defs/terrain/T_Ground_Flat_32.py",
+  "variant": "D",
+  "group": "terrain",
+  "category": "tile",
+  "example": false,
+  "tier": "S",
+  "texture": "unique",
+  "tags": [
+    "terrain",
+    "ground",
+    "walkable",
+    "tileable"
+  ],
+  "solid": false,
+  "island": "any",
+  "palettes": [
+    "meadow",
+    "candy",
+    "crystal",
+    "storm"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    64,
+    9,
+    64
+  ],
+  "span": 64,
+  "footprintStuds": [
+    32.0,
+    4.5,
+    32.0
+  ],
+  "meshSizeStuds": [
+    32.0,
+    4.0,
+    32.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -2.0,
+    -0.0
+  ],
+  "groundY": 4.0,
+  "closedSides": [
+    "+x",
+    "-x",
+    "+z",
+    "-z"
+  ],
+  "tris": 4,
+  "budget": 1500,
+  "overBudget": false,
+  "voxelCount": 32768,
+  "roles": [
+    "grass",
+    "grass.light",
+    "grass.shade",
+    "soil",
+    "soil.shade"
+  ],
+  "atlas": {
+    "width": 1024,
+    "height": 512,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "T_Ground_Flat_32_D",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 4,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        32.0,
+        4.0,
+        32.0
+      ],
+      "centre": [
+        0.0,
+        2.0,
+        0.0
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [
+    {
+      "c": [
+        0.0,
+        2.0,
+        0.0
+      ],
+      "s": [
+        32.0,
+        4.0,
+        32.0
+      ]
+    }
+  ],
+  "geometryHash": "1dee94eb231646fd",
+  "glbHash": "50848e76c15b82ee",
+  "textureHash": {
+    "meadow": "06adf431ff06d8f4",
+    "candy": "31e5bfc9ca491a50",
+    "crystal": "e7581099b4756c47",
+    "storm": "5479dc6d1d41461b"
+  },
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/T_Ground_Flat_32_D.glb",
+    "texture:meadow": "assets/kit/textures/T_Ground_Flat_32_D__meadow.png",
+    "texture:candy": "assets/kit/textures/T_Ground_Flat_32_D__candy.png",
+    "texture:crystal": "assets/kit/textures/T_Ground_Flat_32_D__crystal.png",
+    "texture:storm": "assets/kit/textures/T_Ground_Flat_32_D__storm.png"
+  },
+  "timings": {
+    "build": 0.002,
+    "mesh": 0.016,
+    "bake": 0.295,
+    "render": 0.354
+  }
+}

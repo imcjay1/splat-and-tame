@@ -1,16 +1,24 @@
 {
   "name": "T_Cliff_Straight_H16_B",
-  "def": "tools/voxel/defs/T_Cliff_Straight_H16.py",
+  "kitId": "T_Cliff_Straight_H16_B",
+  "def": "tools/voxel/defs/terrain/T_Cliff_Straight_H16.py",
   "variant": "B",
+  "group": "terrain",
   "category": "cliff",
+  "example": false,
+  "tier": "S",
+  "texture": "unique",
   "tags": [
     "terrain",
     "cliff",
     "solid"
   ],
+  "solid": true,
   "island": "any",
   "palettes": [
     "meadow",
+    "candy",
+    "crystal",
     "storm"
   ],
   "voxelSize": 0.5,
@@ -19,6 +27,7 @@
     32,
     12
   ],
+  "span": 32,
   "footprintStuds": [
     16.0,
     16.0,
@@ -44,6 +53,18 @@
   "budget": 1200,
   "overBudget": false,
   "voxelCount": 8086,
+  "roles": [
+    "grass",
+    "grass.light",
+    "grass.shade",
+    "rock",
+    "rock.light",
+    "rock.shade",
+    "soil",
+    "soil.shade",
+    "stone",
+    "stone.light"
+  ],
   "atlas": {
     "width": 512,
     "height": 256,
@@ -55,6 +76,8 @@
       "material": "SmoothPlastic",
       "textured": true,
       "tris": 244,
+      "transparency": 0.0,
+      "role": null,
       "size": [
         16.0,
         16.0,
@@ -65,27 +88,177 @@
         8.0,
         0.0
       ],
-      "transparency": 0.0,
       "colour": null
     }
   ],
+  "collision": [
+    {
+      "c": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "s": [
+        16.0,
+        2.0,
+        6.0
+      ]
+    },
+    {
+      "c": [
+        -6.0,
+        9.0,
+        1.0
+      ],
+      "s": [
+        4.0,
+        14.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        2.0,
+        9.0,
+        2.0
+      ],
+      "s": [
+        12.0,
+        14.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        6.0,
+        4.0,
+        0.0
+      ],
+      "s": [
+        4.0,
+        4.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        -3.0,
+        11.0,
+        0.0
+      ],
+      "s": [
+        2.0,
+        10.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        4.0,
+        11.0,
+        0.0
+      ],
+      "s": [
+        4.0,
+        10.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        -6.0,
+        13.0,
+        -2.0
+      ],
+      "s": [
+        4.0,
+        6.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        13.0,
+        0.0
+      ],
+      "s": [
+        4.0,
+        6.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        5.0,
+        13.0,
+        -2.0
+      ],
+      "s": [
+        2.0,
+        6.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        7.0,
+        13.0,
+        0.0
+      ],
+      "s": [
+        2.0,
+        6.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        15.0,
+        -2.0
+      ],
+      "s": [
+        8.0,
+        2.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        7.0,
+        15.0,
+        -2.0
+      ],
+      "s": [
+        2.0,
+        2.0,
+        2.0
+      ]
+    }
+  ],
   "geometryHash": "8cfcee70a7f4890f",
+  "glbHash": "964f19a25068fb18",
   "textureHash": {
     "meadow": "f08ec19a81776abd",
+    "candy": "2b56245d984af184",
+    "crystal": "df2a54dc9b4e5cf0",
     "storm": "eb02103c0dfa86a0"
   },
+  "spec": {},
+  "sockets": null,
   "files": {
     "glb": "assets/kit/meshes/T_Cliff_Straight_H16_B.glb",
     "texture:meadow": "assets/kit/textures/T_Cliff_Straight_H16_B__meadow.png",
-    "preview:meadow": "assets/kit/previews/T_Cliff_Straight_H16_B__meadow.png",
-    "texture:storm": "assets/kit/textures/T_Cliff_Straight_H16_B__storm.png",
-    "preview:storm": "assets/kit/previews/T_Cliff_Straight_H16_B__storm.png"
+    "texture:candy": "assets/kit/textures/T_Cliff_Straight_H16_B__candy.png",
+    "texture:crystal": "assets/kit/textures/T_Cliff_Straight_H16_B__crystal.png",
+    "texture:storm": "assets/kit/textures/T_Cliff_Straight_H16_B__storm.png"
   },
   "timings": {
-    "build": 0.004,
-    "mesh": 0.024,
-    "bake": 0.077,
-    "render": 1.95
+    "build": 0.02,
+    "mesh": 0.002,
+    "bake": 0.18,
+    "render": 0.214
   },
   "roblox": {
     "model": null,

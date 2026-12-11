@@ -1,16 +1,24 @@
 {
   "name": "T_Slope_1in2_B",
-  "def": "tools/voxel/defs/T_Slope_1in2.py",
+  "kitId": "T_Slope_1in2_B",
+  "def": "tools/voxel/defs/terrain/T_Slope_1in2.py",
   "variant": "B",
+  "group": "terrain",
   "category": "tile",
+  "example": false,
+  "tier": "S",
+  "texture": "unique",
   "tags": [
     "terrain",
     "slope",
     "walkable"
   ],
+  "solid": false,
   "island": "any",
   "palettes": [
     "meadow",
+    "candy",
+    "crystal",
     "storm"
   ],
   "voxelSize": 0.5,
@@ -19,6 +27,7 @@
     24,
     32
   ],
+  "span": 32,
   "footprintStuds": [
     16.0,
     12.0,
@@ -43,6 +52,15 @@
   "budget": 900,
   "overBudget": false,
   "voxelCount": 15882,
+  "roles": [
+    "grass",
+    "grass.light",
+    "grass.shade",
+    "soil",
+    "soil.shade",
+    "stone",
+    "stone.light"
+  ],
   "atlas": {
     "width": 512,
     "height": 256,
@@ -54,6 +72,8 @@
       "material": "SmoothPlastic",
       "textured": true,
       "tris": 354,
+      "transparency": 0.0,
+      "role": null,
       "size": [
         16.0,
         11.5,
@@ -64,27 +84,45 @@
         5.75,
         0.0
       ],
-      "transparency": 0.0,
       "colour": null
     }
   ],
+  "collision": [
+    {
+      "c": [
+        0.0,
+        6.0,
+        0.0
+      ],
+      "s": [
+        16.0,
+        12.0,
+        16.0
+      ]
+    }
+  ],
   "geometryHash": "816957abb0ed97eb",
+  "glbHash": "fce6fecaa285beb9",
   "textureHash": {
     "meadow": "d2aa5cb5e0347298",
+    "candy": "c3c22e90788e2ff8",
+    "crystal": "2503820134b78a7e",
     "storm": "0cffa3d1d9e386f4"
   },
+  "spec": {},
+  "sockets": null,
   "files": {
     "glb": "assets/kit/meshes/T_Slope_1in2_B.glb",
     "texture:meadow": "assets/kit/textures/T_Slope_1in2_B__meadow.png",
-    "preview:meadow": "assets/kit/previews/T_Slope_1in2_B__meadow.png",
-    "texture:storm": "assets/kit/textures/T_Slope_1in2_B__storm.png",
-    "preview:storm": "assets/kit/previews/T_Slope_1in2_B__storm.png"
+    "texture:candy": "assets/kit/textures/T_Slope_1in2_B__candy.png",
+    "texture:crystal": "assets/kit/textures/T_Slope_1in2_B__crystal.png",
+    "texture:storm": "assets/kit/textures/T_Slope_1in2_B__storm.png"
   },
   "timings": {
-    "build": 0.012,
-    "mesh": 0.012,
-    "bake": 0.09,
-    "render": 1.678
+    "build": 0.016,
+    "mesh": 0.003,
+    "bake": 0.257,
+    "render": 0.222
   },
   "roblox": {
     "model": null,

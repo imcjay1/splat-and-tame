@@ -5,7 +5,7 @@ from _helpers_terrain import build_cloud
 
 META = {
     "name": "K_Cloud_M", "category": "prop", "tags": ["sky", "cloud", "decor"],
-    "island": "any", "islands": ["meadow_a", "storm_b"],
+    "island": "any", "palettes": ["meadow_a", "candy_a", "crystal_a", "storm_b"],
     "size": (48, 16, 28), "ground_y": None, "closed": [],
     "variants": {"A": {}, "B": {}, "C": {}, "D": {}, "E": {}, "F": {}}, "budget": 1500,
 }

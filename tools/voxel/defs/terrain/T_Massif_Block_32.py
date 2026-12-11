@@ -6,7 +6,7 @@ from _helpers_terrain import build_massif
 
 META = {
     "name": "T_Massif_Block_32", "category": "cliff", "tags": ["terrain", "massif", "solid"],
-    "island": "any", "islands": ["meadow", "storm"],
+    "island": "any", "palettes": ["meadow", "candy", "crystal", "storm"],
     "size": (64, 64, 64), "ground_y": None, "closed": [],
     "preview_tile": (2, 2), "variants": {"A": {}, "B": {}, "C": {}, "D": {}}, "budget": 2500,
 }

@@ -6,7 +6,7 @@ from _helpers_terrain import build_cliff
 H = 8
 META = {
     "name": "T_Cliff_CornerOut_H8", "category": "cliff", "tags": ["terrain", "cliff-corner", "solid"],
-    "island": "any", "islands": ["meadow", "storm"],
+    "island": "any", "palettes": ["meadow", "candy", "crystal", "storm"],
     "size": (12, 2 * H, 12), "ground_y": 2 * H, "closed": ["+x", "+z"],
     "variants": {"A": {}, "B": {}}, "budget": 1000,
 }

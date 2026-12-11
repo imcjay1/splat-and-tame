@@ -2,8 +2,8 @@
 """Contact sheet for the terrain and sky kit: composed test scenes (3x3 ground patch, cliff rings with corners, rim
 island, paths, pond and stream, underside stack, massif, sky) plus a catalogue of every KitId (variant A).
 
-  python3 tools/voxel/defs/terrain/_contact.py meadow              # assets/kit/previews/contact_terrain_v2.png
-  python3 tools/voxel/defs/terrain/_contact.py storm --out assets/kit/previews/contact_terrain_v2_storm.png
+  python3 tools/voxel/defs/terrain/_contact.py meadow              # assets/kit/previews/contact_terrain_v3.png
+  python3 tools/voxel/defs/terrain/_contact.py storm --out assets/kit/previews/contact_terrain_v3_storm.png
 """
 import argparse
 import json
@@ -193,7 +193,71 @@ def p_cave_arch():
     return items, dict(label="cave mouths in H16 cliff, rock arch bridge, stepping islets", az=32, el=24)
 
 
-PANELS = [p_ground, p_cliff_ring, p_cliff_notch, p_rim, p_paths, p_water, p_underside, p_massif, p_slopes, p_cave_arch, p_misc, p_sky]
+def wall_ring(prefix, kinds, H, ox, oy, oz, tile=None, inner=False):
+    """32 x 32 stud ring of one straight per side and four outer corners (8 x 8), face outwards, with a 32 stud ground tile
+    on top. kinds = (straight, outer) asset prefixes; ox, oz offset the ring."""
+    st, out = kinds
+    items = [(out + "A", (ox + 4, oy, oz + 4), 0), (out + "B", (ox + 28, oy, oz + 4), 270),
+             (out + "A", (ox + 28, oy, oz + 28), 180), (out + "B", (ox + 4, oy, oz + 28), 90),
+             (st + "A", (ox + 16, oy, oz + 4), 0), (st + "B", (ox + 16, oy, oz + 28), 180),
+             (st + "B", (ox + 4, oy, oz + 16), 90), (st + "A", (ox + 28, oy, oz + 16), 270)]
+    if inner:  # terrace banks are 8 deep, so only the 16 stud middle is level ground
+        items += [(tile.replace("_32", ""), (ox + 16, oy + H - 4, oz + 16), 0)]
+    else:
+        items += [(tile or "T_Ground_Flat_32_A", (ox + 16, oy + H - 4, oz + 16), 0)]
+    return items
+
+
+def p_tall():
+    items = wall_ring("", ("T_Cliff_Straight_H32_", "T_Cliff_CornerOut_H32_"), 32, 0, 0, 0)
+    items += wall_ring("", ("T_Cliff_Straight_H48_", "T_Cliff_CornerOut_H48_"), 48, 44, 0, 0, tile="T_Ground_Flat_32_B")
+    return items, dict(label="tall cliffs: H32 ring and H48 ring (single pieces, strata, ledges, moss)", az=38, el=26)
+
+
+def p_terraces():
+    items = wall_ring("", ("T_Terrace8_Edge_Straight_", "T_Terrace8_CornerOut_"), 8, 0, 0, 0, tile="T_Ground_Flat_32_C")
+    items[4] = ("T_Waterfall_Lip_H8_A", (16, 0, 4), 0)
+    items += wall_ring("", ("T_Terrace12_Edge_Straight_", "T_Terrace12_CornerOut_"), 12, 40, 0, 0, tile="T_Ground_Flat_32_E")
+    items[13] = ("T_Waterfall_Lip_H12_B", (56, 0, 4), 0)
+    return items, dict(label="terraces +8 and +12 with a waterfall lip on each front", az=34, el=30)
+
+
+def p_ground32():
+    items = []
+    for i in range(3):
+        for j in range(3):
+            items.append((f"T_Ground_Flat_32_{'ABCDEF'[(i * 2 + j * 3 + 1) % 6]}", (32 * i + 16, 0, 32 * j + 16), 0))
+    return items, dict(label="ground 32: 3x3 patch of variants A-F", az=35, el=38)
+
+
+def p_shell():
+    items = []
+    for i, v in enumerate("ABBA"):
+        items.append((f"T_Massif_Mass_64_{v}", (32 + 64 * (i % 2), 0, 32 + 64 * (i // 2)), 0))
+    for i, v in enumerate("ABCD"):
+        items.append((f"T_Underside_Chunk_64_H96_{v}", (32 + 64 * (i % 2), -96, 32 + 64 * (i // 2)), 0))
+    items.append(("T_Underside_Keel_A", (64, -196, 64), 0))
+    return items, dict(label="island shell: four 64-stud masses over four underside chunks (H96) and the centre keel", az=30, el=12)
+
+
+def p_mass96():
+    items = [(f"T_Massif_Mass_96_{v}", (48 + 96 * (i % 2), 0, 48 + 96 * (i // 2)), 0) for i, v in enumerate("ABBA")]
+    items += [("T_Underside_Chunk_96_H144_A", (48, -144, 48), 0), ("T_Underside_Chunk_96_H48_B", (144, -48, 48), 0)]
+    return items, dict(label="mass 96 (A B B A) over underside chunks 96 at depth 144 and 48", az=32, el=14)
+
+
+def p_bridge_pool():
+    items = [("T_Ground_Flat_A", cell(i, 0), 0) for i in range(3)]
+    items += [("T_Stream_Straight_A", cell(1, 1), 0), ("T_Stream_End_Pool_A", cell(1, 2), 0),
+              ("T_Water_Pool_Edge_A", cell(0, 2), 0), ("T_Water_Pool_Edge_B", cell(2, 2), 0)]
+    items += [("T_Water_Pool_Centre_A", cell(i, 3), 0) for i in range(3)]
+    items += [("T_Islet_Step_M_A", (92, -1, 16), 0), ("T_Islet_Step_M_C", (140, -1, 16), 0),
+              ("T_Bridge_Rope_32_A", (116, 0, 16), 0), ("T_Bridge_Rope_32_B", (116, 0, 48), 0),
+              ("T_Islet_Step_M_B", (92, -1, 48), 0), ("T_Islet_Step_M_D", (140, -1, 48), 0)]
+    return items, dict(label="stream end into a pool; rope bridges between stepping islets", az=32, el=28)
+
+
+PANELS = [p_tall, p_terraces, p_ground32, p_shell, p_mass96, p_bridge_pool, p_ground, p_cliff_ring, p_rim, p_underside, p_massif, p_slopes, p_cave_arch, p_water]
 
 
 def catalogue(pal, cell_px=320, cols=8):
@@ -210,6 +274,8 @@ def catalogue(pal, cell_px=320, cols=8):
     for fam, es in fams.items():
         e = es[0]
         f = e["files"].get(f"preview:{pal}") or e["files"].get(f"preview:{e['palettes'][0]}")
+        if not f or not os.path.exists(os.path.join(kit.REPO, f)):
+            continue
         tr = [x["tris"] for x in es]
         sz = e["footprintStuds"]
         lab = f"{fam}  x{len(es)}  {min(tr)}-{max(tr)} tris  {sz[0]:g}x{sz[2]:g}x{sz[1]:g}"
@@ -225,7 +291,7 @@ def main():
     ap.add_argument("--size", type=int, default=900)
     ap.add_argument("--only", nargs="*", default=None)
     a = ap.parse_args()
-    out = a.out or ("assets/kit/previews/contact_terrain_v2.png" if a.palette == "meadow" else f"assets/kit/previews/contact_terrain_v2_{a.palette}.png")
+    out = a.out or ("assets/kit/previews/contact_terrain_v3.png" if a.palette == "meadow" else f"assets/kit/previews/contact_terrain_v3_{a.palette}.png")
     panels = []
     for fn in PANELS:
         if a.only and fn.__name__ not in a.only:
@@ -245,7 +311,7 @@ def main():
         tf = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 34)
     except OSError:
         tf = ImageFont.load_default()
-    dr.text((20, 16), f"Splat and Tame kit: terrain and sky v2 ({a.palette}). Test scenes, then every KitId (variant A; tris are the min-max over variants).", fill=(255, 255, 255), font=tf)
+    dr.text((20, 16), f"Splat and Tame kit: terrain and sky v3 ({a.palette}). Test scenes, then every KitId (variant A; tris are the min-max over variants).", fill=(255, 255, 255), font=tf)
     for i, im in enumerate(panels):
         sheet.paste(im, ((i % cols) * a.size, 70 + (i // cols) * a.size))
     sheet.paste(cat, (0, 70 + rows * a.size))

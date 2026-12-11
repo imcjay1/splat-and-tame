@@ -1,16 +1,24 @@
 {
   "name": "T_Path_Tee_B",
-  "def": "tools/voxel/defs/T_Path_Tee.py",
+  "kitId": "T_Path_Tee_B",
+  "def": "tools/voxel/defs/terrain/T_Path_Tee.py",
   "variant": "B",
+  "group": "terrain",
   "category": "path",
+  "example": false,
+  "tier": "S",
+  "texture": "unique",
   "tags": [
     "terrain",
     "path",
     "overlay"
   ],
+  "solid": false,
   "island": "any",
   "palettes": [
     "meadow",
+    "candy",
+    "crystal",
     "storm"
   ],
   "voxelSize": 0.5,
@@ -19,6 +27,7 @@
     1,
     32
   ],
+  "span": 32,
   "footprintStuds": [
     16.0,
     0.5,
@@ -45,6 +54,13 @@
   "budget": 400,
   "overBudget": false,
   "voxelCount": 646,
+  "roles": [
+    "path",
+    "path.light",
+    "path.shade",
+    "stone",
+    "stone.light"
+  ],
   "atlas": {
     "width": 256,
     "height": 256,
@@ -56,6 +72,8 @@
       "material": "SmoothPlastic",
       "textured": true,
       "tris": 34,
+      "transparency": 0.0,
+      "role": null,
       "size": [
         12.0,
         0.5,
@@ -66,27 +84,69 @@
         0.25,
         0.0
       ],
-      "transparency": 0.0,
       "colour": null
     }
   ],
+  "collision": [
+    {
+      "c": [
+        0.0,
+        0.25,
+        0.0
+      ],
+      "s": [
+        8.0,
+        0.5,
+        16.0
+      ]
+    },
+    {
+      "c": [
+        4.5,
+        0.25,
+        0.0
+      ],
+      "s": [
+        1.0,
+        0.5,
+        10.0
+      ]
+    },
+    {
+      "c": [
+        6.5,
+        0.25,
+        0.0
+      ],
+      "s": [
+        3.0,
+        0.5,
+        8.0
+      ]
+    }
+  ],
   "geometryHash": "51f6e4e0af4e0a6a",
+  "glbHash": "9b3658dd809f9713",
   "textureHash": {
     "meadow": "007ef9e4d5777c27",
+    "candy": "486894ec9d270d6f",
+    "crystal": "227c32467cafbf9b",
     "storm": "bfdbdd89e7398449"
   },
+  "spec": {},
+  "sockets": null,
   "files": {
     "glb": "assets/kit/meshes/T_Path_Tee_B.glb",
     "texture:meadow": "assets/kit/textures/T_Path_Tee_B__meadow.png",
-    "preview:meadow": "assets/kit/previews/T_Path_Tee_B__meadow.png",
-    "texture:storm": "assets/kit/textures/T_Path_Tee_B__storm.png",
-    "preview:storm": "assets/kit/previews/T_Path_Tee_B__storm.png"
+    "texture:candy": "assets/kit/textures/T_Path_Tee_B__candy.png",
+    "texture:crystal": "assets/kit/textures/T_Path_Tee_B__crystal.png",
+    "texture:storm": "assets/kit/textures/T_Path_Tee_B__storm.png"
   },
   "timings": {
     "build": 0.001,
     "mesh": 0.001,
-    "bake": 0.038,
-    "render": 1.376
+    "bake": 0.025,
+    "render": 0.0
   },
   "roblox": {
     "model": null,

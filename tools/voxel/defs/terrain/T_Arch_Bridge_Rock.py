@@ -5,7 +5,7 @@ from _helpers_terrain import build_arch_bridge
 
 META = {
     "name": "T_Arch_Bridge_Rock", "category": "bridge", "tags": ["terrain", "bridge", "arch", "walkable"],
-    "island": "any", "islands": ["meadow", "storm"],
+    "island": "any", "palettes": ["meadow", "candy", "crystal", "storm"],
     "size": (64, 24, 16), "ground_y": 24, "closed": [],
     "preview_tile": None, "variants": {"A": {}, "B": {}}, "budget": 2500,
     "collision": [{'shape': 'box', 'size': [32, 3, 8], 'centre': [0, 10.5, 0], 'note': 'deck'}, {'shape': 'box', 'size': [4, 12, 8], 'centre': [-14, 6, 0]}, {'shape': 'box', 'size': [4, 12, 8], 'centre': [14, 6, 0]}],

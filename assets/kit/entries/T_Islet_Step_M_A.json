@@ -1,17 +1,25 @@
 {
   "name": "T_Islet_Step_M_A",
-  "def": "tools/voxel/defs/T_Islet_Step_M.py",
+  "kitId": "T_Islet_Step_M_A",
+  "def": "tools/voxel/defs/terrain/T_Islet_Step_M.py",
   "variant": "A",
+  "group": "terrain",
   "category": "rock",
+  "example": false,
+  "tier": "S",
+  "texture": "unique",
   "tags": [
     "terrain",
     "islet",
     "walkable",
     "sky"
   ],
+  "solid": false,
   "island": "any",
   "palettes": [
     "meadow",
+    "candy",
+    "crystal",
     "storm"
   ],
   "voxelSize": 0.5,
@@ -20,6 +28,7 @@
     20,
     28
   ],
+  "span": 28,
   "footprintStuds": [
     14.0,
     10.0,
@@ -41,6 +50,15 @@
   "budget": 700,
   "overBudget": false,
   "voxelCount": 4400,
+  "roles": [
+    "grass",
+    "grass.light",
+    "grass.shade",
+    "rock",
+    "rock.shade",
+    "soil",
+    "soil.shade"
+  ],
   "atlas": {
     "width": 256,
     "height": 256,
@@ -52,6 +70,8 @@
       "material": "SmoothPlastic",
       "textured": true,
       "tris": 432,
+      "transparency": 0.0,
+      "role": null,
       "size": [
         12.0,
         10.0,
@@ -62,27 +82,45 @@
         5.0,
         0.0
       ],
-      "transparency": 0.0,
       "colour": null
     }
   ],
+  "collision": [
+    {
+      "c": [
+        0.0,
+        5.0,
+        0.0
+      ],
+      "s": [
+        14.0,
+        10.0,
+        14.0
+      ]
+    }
+  ],
   "geometryHash": "7b2557a76f3872c0",
+  "glbHash": "2e1b7d0e6a723c65",
   "textureHash": {
     "meadow": "30a718d0a458b06a",
+    "candy": "ef427a99e557ee8e",
+    "crystal": "2aaecc8afa2c6008",
     "storm": "500abd811bf4f59b"
   },
+  "spec": {},
+  "sockets": null,
   "files": {
     "glb": "assets/kit/meshes/T_Islet_Step_M_A.glb",
     "texture:meadow": "assets/kit/textures/T_Islet_Step_M_A__meadow.png",
-    "preview:meadow": "assets/kit/previews/T_Islet_Step_M_A__meadow.png",
-    "texture:storm": "assets/kit/textures/T_Islet_Step_M_A__storm.png",
-    "preview:storm": "assets/kit/previews/T_Islet_Step_M_A__storm.png"
+    "texture:candy": "assets/kit/textures/T_Islet_Step_M_A__candy.png",
+    "texture:crystal": "assets/kit/textures/T_Islet_Step_M_A__crystal.png",
+    "texture:storm": "assets/kit/textures/T_Islet_Step_M_A__storm.png"
   },
   "timings": {
     "build": 0.003,
-    "mesh": 0.014,
-    "bake": 0.125,
-    "render": 1.69
+    "mesh": 0.01,
+    "bake": 0.228,
+    "render": 0.0
   },
   "roblox": {
     "model": null,

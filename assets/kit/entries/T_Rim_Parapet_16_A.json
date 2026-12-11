@@ -1,16 +1,24 @@
 {
   "name": "T_Rim_Parapet_16_A",
-  "def": "tools/voxel/defs/T_Rim_Parapet_16.py",
+  "kitId": "T_Rim_Parapet_16_A",
+  "def": "tools/voxel/defs/terrain/T_Rim_Parapet_16.py",
   "variant": "A",
+  "group": "terrain",
   "category": "tile",
+  "example": false,
+  "tier": "S",
+  "texture": "unique",
   "tags": [
     "terrain",
     "rim",
     "parapet"
   ],
+  "solid": false,
   "island": "any",
   "palettes": [
     "meadow",
+    "candy",
+    "crystal",
     "storm"
   ],
   "voxelSize": 0.5,
@@ -19,6 +27,7 @@
     6,
     4
   ],
+  "span": 32,
   "footprintStuds": [
     16.0,
     3.0,
@@ -43,6 +52,11 @@
   "budget": 300,
   "overBudget": false,
   "voxelCount": 768,
+  "roles": [
+    "stone",
+    "stone.light",
+    "stone.shade"
+  ],
   "atlas": {
     "width": 256,
     "height": 256,
@@ -54,6 +68,8 @@
       "material": "SmoothPlastic",
       "textured": true,
       "tris": 8,
+      "transparency": 0.0,
+      "role": null,
       "size": [
         16.0,
         3.0,
@@ -64,27 +80,45 @@
         1.5,
         0.0
       ],
-      "transparency": 0.0,
       "colour": null
     }
   ],
+  "collision": [
+    {
+      "c": [
+        0.0,
+        1.5,
+        0.0
+      ],
+      "s": [
+        16.0,
+        3.0,
+        2.0
+      ]
+    }
+  ],
   "geometryHash": "6bd5ec80007d0ba4",
+  "glbHash": "5e21f592b079e1fa",
   "textureHash": {
     "meadow": "4c93aceebd7ad2ef",
+    "candy": "604c281c26be5a27",
+    "crystal": "cfe60c30008250bd",
     "storm": "4dbdb14d90b9d433"
   },
+  "spec": {},
+  "sockets": null,
   "files": {
     "glb": "assets/kit/meshes/T_Rim_Parapet_16_A.glb",
     "texture:meadow": "assets/kit/textures/T_Rim_Parapet_16_A__meadow.png",
-    "preview:meadow": "assets/kit/previews/T_Rim_Parapet_16_A__meadow.png",
-    "texture:storm": "assets/kit/textures/T_Rim_Parapet_16_A__storm.png",
-    "preview:storm": "assets/kit/previews/T_Rim_Parapet_16_A__storm.png"
+    "texture:candy": "assets/kit/textures/T_Rim_Parapet_16_A__candy.png",
+    "texture:crystal": "assets/kit/textures/T_Rim_Parapet_16_A__crystal.png",
+    "texture:storm": "assets/kit/textures/T_Rim_Parapet_16_A__storm.png"
   },
   "timings": {
-    "build": 0.001,
+    "build": 0.0,
     "mesh": 0.001,
-    "bake": 0.011,
-    "render": 0.392
+    "bake": 0.023,
+    "render": 0.04
   },
   "roblox": {
     "model": null,

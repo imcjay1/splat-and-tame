@@ -1,16 +1,24 @@
 {
   "name": "T_Stream_Bend_B",
-  "def": "tools/voxel/defs/T_Stream_Bend.py",
+  "kitId": "T_Stream_Bend_B",
+  "def": "tools/voxel/defs/terrain/T_Stream_Bend.py",
   "variant": "B",
+  "group": "terrain",
   "category": "tile",
+  "example": false,
+  "tier": "S",
+  "texture": "unique",
   "tags": [
     "terrain",
     "water",
     "tileable"
   ],
+  "solid": false,
   "island": "any",
   "palettes": [
     "meadow",
+    "candy",
+    "crystal",
     "storm"
   ],
   "voxelSize": 0.5,
@@ -19,6 +27,7 @@
     8,
     32
   ],
+  "span": 32,
   "footprintStuds": [
     16.0,
     4.0,
@@ -43,6 +52,17 @@
   "budget": 600,
   "overBudget": false,
   "voxelCount": 6114,
+  "roles": [
+    "grass",
+    "grass.light",
+    "grass.shade",
+    "path",
+    "path.light",
+    "path.shade",
+    "soil",
+    "soil.shade",
+    "water"
+  ],
   "atlas": {
     "width": 512,
     "height": 256,
@@ -54,6 +74,8 @@
       "material": "SmoothPlastic",
       "textured": true,
       "tris": 192,
+      "transparency": 0.0,
+      "role": null,
       "size": [
         16.0,
         4.0,
@@ -64,7 +86,6 @@
         2.0,
         0.0
       ],
-      "transparency": 0.0,
       "colour": null
     },
     {
@@ -72,6 +93,8 @@
       "material": "Glass",
       "textured": false,
       "tris": 12,
+      "transparency": 0.35,
+      "role": "water",
       "size": [
         13.0,
         0.0,
@@ -82,30 +105,182 @@
         2.5,
         -1.5
       ],
-      "transparency": 0.35,
       "colour": {
         "meadow": "#6EC8F0",
+        "candy": "#6EC8F0",
+        "crystal": "#6EC8F0",
         "storm": "#6EC8F0"
       }
     }
   ],
-  "geometryHash": "6d0a1263a99e93db",
+  "collision": [
+    {
+      "c": [
+        0.0,
+        1.5,
+        0.0
+      ],
+      "s": [
+        16.0,
+        3.0,
+        16.0
+      ]
+    },
+    {
+      "c": [
+        -6.5,
+        3.5,
+        -6.5
+      ],
+      "s": [
+        3.0,
+        1.0,
+        3.0
+      ]
+    },
+    {
+      "c": [
+        -7.0,
+        3.5,
+        1.5
+      ],
+      "s": [
+        2.0,
+        1.0,
+        13.0
+      ]
+    },
+    {
+      "c": [
+        -5.5,
+        3.5,
+        -1.5
+      ],
+      "s": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        -5.5,
+        3.5,
+        4.5
+      ],
+      "s": [
+        1.0,
+        1.0,
+        7.0
+      ]
+    },
+    {
+      "c": [
+        -4.5,
+        3.5,
+        6.0
+      ],
+      "s": [
+        1.0,
+        1.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        -3.5,
+        3.5,
+        6.5
+      ],
+      "s": [
+        1.0,
+        1.0,
+        3.0
+      ]
+    },
+    {
+      "c": [
+        2.5,
+        3.5,
+        7.0
+      ],
+      "s": [
+        11.0,
+        1.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        3.5,
+        3.5,
+        5.5
+      ],
+      "s": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        7.0,
+        3.5,
+        -7.0
+      ],
+      "s": [
+        2.0,
+        1.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        7.5,
+        3.5,
+        -5.5
+      ],
+      "s": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        7.5,
+        3.5,
+        5.5
+      ],
+      "s": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    }
+  ],
+  "geometryHash": "bde0b13ae4bdf4c9",
+  "glbHash": "36cbdd57b9a5aaef",
   "textureHash": {
     "meadow": "adfbe07fa3decf30",
+    "candy": "87f5a890e354116c",
+    "crystal": "640b43f5060a8405",
     "storm": "39eb2ea42e877d26"
   },
+  "spec": {},
+  "sockets": null,
   "files": {
     "glb": "assets/kit/meshes/T_Stream_Bend_B.glb",
     "texture:meadow": "assets/kit/textures/T_Stream_Bend_B__meadow.png",
-    "preview:meadow": "assets/kit/previews/T_Stream_Bend_B__meadow.png",
-    "texture:storm": "assets/kit/textures/T_Stream_Bend_B__storm.png",
-    "preview:storm": "assets/kit/previews/T_Stream_Bend_B__storm.png"
+    "texture:candy": "assets/kit/textures/T_Stream_Bend_B__candy.png",
+    "texture:crystal": "assets/kit/textures/T_Stream_Bend_B__crystal.png",
+    "texture:storm": "assets/kit/textures/T_Stream_Bend_B__storm.png"
   },
   "timings": {
     "build": 0.002,
-    "mesh": 0.014,
-    "bake": 0.067,
-    "render": 1.405
+    "mesh": 0.011,
+    "bake": 0.113,
+    "render": 0.0
   },
   "roblox": {
     "model": null,

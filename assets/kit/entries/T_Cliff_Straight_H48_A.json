@@ -1,0 +1,154 @@
+{
+  "name": "T_Cliff_Straight_H48_A",
+  "kitId": "T_Cliff_Straight_H48_A",
+  "def": "tools/voxel/defs/terrain/T_Cliff_Straight_H48.py",
+  "variant": "A",
+  "group": "terrain",
+  "category": "cliff",
+  "example": false,
+  "tier": "T",
+  "texture": "unique",
+  "tags": [
+    "terrain",
+    "cliff",
+    "solid"
+  ],
+  "solid": true,
+  "island": "any",
+  "palettes": [
+    "meadow",
+    "candy",
+    "crystal",
+    "storm"
+  ],
+  "voxelSize": 1.0,
+  "voxels": [
+    16,
+    48,
+    8
+  ],
+  "span": 48,
+  "footprintStuds": [
+    16.0,
+    48.0,
+    8.0
+  ],
+  "meshSizeStuds": [
+    16.0,
+    48.0,
+    8.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -24.0,
+    -0.0
+  ],
+  "groundY": 48.0,
+  "closedSides": [
+    "+x",
+    "-x",
+    "+z"
+  ],
+  "tris": 162,
+  "budget": 2500,
+  "overBudget": false,
+  "voxelCount": 3745,
+  "roles": [
+    "grass",
+    "grass.shade",
+    "rock",
+    "rock.light",
+    "rock.shade",
+    "soil",
+    "soil.shade",
+    "stone",
+    "stone.light"
+  ],
+  "atlas": {
+    "width": 256,
+    "height": 256,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "T_Cliff_Straight_H48_A",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 162,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        16.0,
+        48.0,
+        8.0
+      ],
+      "centre": [
+        0.0,
+        24.0,
+        0.0
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [
+    {
+      "c": [
+        0.0,
+        2.0,
+        0.0
+      ],
+      "s": [
+        16.0,
+        4.0,
+        8.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        26.0,
+        2.0
+      ],
+      "s": [
+        16.0,
+        44.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        40.0,
+        -2.0
+      ],
+      "s": [
+        16.0,
+        16.0,
+        4.0
+      ]
+    }
+  ],
+  "geometryHash": "712a0e7086ab4835",
+  "glbHash": "d6ff60fa7ecd062a",
+  "textureHash": {
+    "meadow": "0325e39a03cfff61",
+    "candy": "fbadc242185ad988",
+    "crystal": "789967351b7dfbe9",
+    "storm": "f18d86cdd7c41f17"
+  },
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/T_Cliff_Straight_H48_A.glb",
+    "texture:meadow": "assets/kit/textures/T_Cliff_Straight_H48_A__meadow.png",
+    "texture:candy": "assets/kit/textures/T_Cliff_Straight_H48_A__candy.png",
+    "texture:crystal": "assets/kit/textures/T_Cliff_Straight_H48_A__crystal.png",
+    "texture:storm": "assets/kit/textures/T_Cliff_Straight_H48_A__storm.png"
+  },
+  "timings": {
+    "build": 0.003,
+    "mesh": 0.017,
+    "bake": 0.124,
+    "render": 0.0
+  }
+}

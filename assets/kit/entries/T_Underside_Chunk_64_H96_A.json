@@ -1,0 +1,401 @@
+{
+  "name": "T_Underside_Chunk_64_H96_A",
+  "kitId": "T_Underside_Chunk_64_H96_A",
+  "def": "tools/voxel/defs/terrain/T_Underside_Chunk_64_H96.py",
+  "variant": "A",
+  "group": "terrain",
+  "category": "cliff",
+  "example": false,
+  "tier": "T",
+  "texture": "unique",
+  "tags": [
+    "terrain",
+    "underside"
+  ],
+  "solid": false,
+  "island": "any",
+  "palettes": [
+    "meadow",
+    "candy",
+    "crystal",
+    "storm"
+  ],
+  "voxelSize": 1.0,
+  "voxels": [
+    64,
+    96,
+    64
+  ],
+  "span": 96,
+  "footprintStuds": [
+    64.0,
+    96.0,
+    64.0
+  ],
+  "meshSizeStuds": [
+    64.0,
+    96.0,
+    64.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -48.0,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [
+    "+y"
+  ],
+  "tris": 708,
+  "budget": 3500,
+  "overBudget": false,
+  "voxelCount": 182525,
+  "roles": [
+    "rock",
+    "rock.shade",
+    "soil",
+    "soil.light",
+    "soil.shade",
+    "stone",
+    "stone.light"
+  ],
+  "atlas": {
+    "width": 1024,
+    "height": 512,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "T_Underside_Chunk_64_H96_A",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 708,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        64.0,
+        96.0,
+        64.0
+      ],
+      "centre": [
+        0.0,
+        48.0,
+        0.0
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [
+    {
+      "c": [
+        -4.0,
+        48.0,
+        0.0
+      ],
+      "s": [
+        8.0,
+        96.0,
+        16.0
+      ]
+    },
+    {
+      "c": [
+        4.0,
+        52.0,
+        0.0
+      ],
+      "s": [
+        8.0,
+        88.0,
+        16.0
+      ]
+    },
+    {
+      "c": [
+        -12.0,
+        56.0,
+        4.0
+      ],
+      "s": [
+        8.0,
+        80.0,
+        8.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        56.0,
+        12.0
+      ],
+      "s": [
+        16.0,
+        80.0,
+        8.0
+      ]
+    },
+    {
+      "c": [
+        4.0,
+        56.0,
+        -12.0
+      ],
+      "s": [
+        8.0,
+        80.0,
+        8.0
+      ]
+    },
+    {
+      "c": [
+        -12.0,
+        60.0,
+        -4.0
+      ],
+      "s": [
+        8.0,
+        72.0,
+        8.0
+      ]
+    },
+    {
+      "c": [
+        -4.0,
+        60.0,
+        -12.0
+      ],
+      "s": [
+        8.0,
+        72.0,
+        8.0
+      ]
+    },
+    {
+      "c": [
+        12.0,
+        60.0,
+        0.0
+      ],
+      "s": [
+        8.0,
+        72.0,
+        16.0
+      ]
+    },
+    {
+      "c": [
+        -12.0,
+        64.0,
+        -12.0
+      ],
+      "s": [
+        8.0,
+        64.0,
+        8.0
+      ]
+    },
+    {
+      "c": [
+        -12.0,
+        64.0,
+        12.0
+      ],
+      "s": [
+        8.0,
+        64.0,
+        8.0
+      ]
+    },
+    {
+      "c": [
+        12.0,
+        64.0,
+        -12.0
+      ],
+      "s": [
+        8.0,
+        64.0,
+        8.0
+      ]
+    },
+    {
+      "c": [
+        12.0,
+        64.0,
+        12.0
+      ],
+      "s": [
+        8.0,
+        64.0,
+        8.0
+      ]
+    },
+    {
+      "c": [
+        -20.0,
+        72.0,
+        0.0
+      ],
+      "s": [
+        8.0,
+        48.0,
+        32.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        72.0,
+        -20.0
+      ],
+      "s": [
+        32.0,
+        48.0,
+        8.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        72.0,
+        20.0
+      ],
+      "s": [
+        32.0,
+        48.0,
+        8.0
+      ]
+    },
+    {
+      "c": [
+        20.0,
+        72.0,
+        0.0
+      ],
+      "s": [
+        8.0,
+        48.0,
+        32.0
+      ]
+    },
+    {
+      "c": [
+        -20.0,
+        76.0,
+        -20.0
+      ],
+      "s": [
+        8.0,
+        40.0,
+        8.0
+      ]
+    },
+    {
+      "c": [
+        -20.0,
+        76.0,
+        20.0
+      ],
+      "s": [
+        8.0,
+        40.0,
+        8.0
+      ]
+    },
+    {
+      "c": [
+        20.0,
+        76.0,
+        -20.0
+      ],
+      "s": [
+        8.0,
+        40.0,
+        8.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        80.0,
+        -28.0
+      ],
+      "s": [
+        64.0,
+        32.0,
+        8.0
+      ]
+    },
+    {
+      "c": [
+        -28.0,
+        80.0,
+        4.0
+      ],
+      "s": [
+        8.0,
+        32.0,
+        56.0
+      ]
+    },
+    {
+      "c": [
+        4.0,
+        80.0,
+        28.0
+      ],
+      "s": [
+        56.0,
+        32.0,
+        8.0
+      ]
+    },
+    {
+      "c": [
+        24.0,
+        80.0,
+        20.0
+      ],
+      "s": [
+        16.0,
+        32.0,
+        8.0
+      ]
+    },
+    {
+      "c": [
+        28.0,
+        80.0,
+        -4.0
+      ],
+      "s": [
+        8.0,
+        32.0,
+        40.0
+      ]
+    }
+  ],
+  "geometryHash": "cd011c32d343fa8e",
+  "glbHash": "4cfb6b2b39175c1a",
+  "textureHash": {
+    "meadow": "94ca516446be158b",
+    "candy": "0a154c28da19fad3",
+    "crystal": "cba86d26e2138841",
+    "storm": "7405638799dc85f7"
+  },
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/T_Underside_Chunk_64_H96_A.glb",
+    "texture:meadow": "assets/kit/textures/T_Underside_Chunk_64_H96_A__meadow.png",
+    "texture:candy": "assets/kit/textures/T_Underside_Chunk_64_H96_A__candy.png",
+    "texture:crystal": "assets/kit/textures/T_Underside_Chunk_64_H96_A__crystal.png",
+    "texture:storm": "assets/kit/textures/T_Underside_Chunk_64_H96_A__storm.png"
+  },
+  "timings": {
+    "build": 0.174,
+    "mesh": 0.109,
+    "bake": 1.106,
+    "render": 0.0
+  }
+}

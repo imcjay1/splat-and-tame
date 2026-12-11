@@ -1,17 +1,25 @@
 {
   "name": "T_GapFill_8_B",
-  "def": "tools/voxel/defs/T_GapFill_8.py",
+  "kitId": "T_GapFill_8_B",
+  "def": "tools/voxel/defs/terrain/T_GapFill_8.py",
   "variant": "B",
+  "group": "terrain",
   "category": "tile",
+  "example": false,
+  "tier": "S",
+  "texture": "unique",
   "tags": [
     "terrain",
     "ground",
     "walkable",
     "tileable"
   ],
+  "solid": false,
   "island": "any",
   "palettes": [
     "meadow",
+    "candy",
+    "crystal",
     "storm"
   ],
   "voxelSize": 0.5,
@@ -20,6 +28,7 @@
     10,
     32
   ],
+  "span": 32,
   "footprintStuds": [
     8.0,
     5.0,
@@ -46,6 +55,14 @@
   "budget": 400,
   "overBudget": false,
   "voxelCount": 4208,
+  "roles": [
+    "grass",
+    "grass.light",
+    "rock",
+    "soil",
+    "soil.shade",
+    "stone"
+  ],
   "atlas": {
     "width": 256,
     "height": 128,
@@ -57,6 +74,8 @@
       "material": "SmoothPlastic",
       "textured": true,
       "tris": 50,
+      "transparency": 0.0,
+      "role": null,
       "size": [
         8.0,
         5.0,
@@ -67,27 +86,45 @@
         2.5,
         0.0
       ],
-      "transparency": 0.0,
       "colour": null
     }
   ],
+  "collision": [
+    {
+      "c": [
+        0.0,
+        2.0,
+        0.0
+      ],
+      "s": [
+        8.0,
+        4.0,
+        16.0
+      ]
+    }
+  ],
   "geometryHash": "0819f33bdde8d63f",
+  "glbHash": "468279b1f799b507",
   "textureHash": {
     "meadow": "407ae74671a4b530",
+    "candy": "ce138bc30d824e97",
+    "crystal": "4508c6792caa9882",
     "storm": "89a2855f5725fb05"
   },
+  "spec": {},
+  "sockets": null,
   "files": {
     "glb": "assets/kit/meshes/T_GapFill_8_B.glb",
     "texture:meadow": "assets/kit/textures/T_GapFill_8_B__meadow.png",
-    "preview:meadow": "assets/kit/previews/T_GapFill_8_B__meadow.png",
-    "texture:storm": "assets/kit/textures/T_GapFill_8_B__storm.png",
-    "preview:storm": "assets/kit/previews/T_GapFill_8_B__storm.png"
+    "texture:candy": "assets/kit/textures/T_GapFill_8_B__candy.png",
+    "texture:crystal": "assets/kit/textures/T_GapFill_8_B__crystal.png",
+    "texture:storm": "assets/kit/textures/T_GapFill_8_B__storm.png"
   },
   "timings": {
     "build": 0.001,
     "mesh": 0.001,
-    "bake": 0.022,
-    "render": 0.896
+    "bake": 0.068,
+    "render": 0.102
   },
   "roblox": {
     "model": null,

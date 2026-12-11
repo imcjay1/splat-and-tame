@@ -1,0 +1,131 @@
+{
+  "name": "T_Terrace12_Edge_Straight_B",
+  "kitId": "T_Terrace12_Edge_Straight_B",
+  "def": "tools/voxel/defs/terrain/T_Terrace12_Edge_Straight.py",
+  "variant": "B",
+  "group": "terrain",
+  "category": "cliff",
+  "example": false,
+  "tier": "T",
+  "texture": "unique",
+  "tags": [
+    "terrain",
+    "terrace",
+    "walkable",
+    "solid"
+  ],
+  "solid": true,
+  "island": "any",
+  "palettes": [
+    "meadow",
+    "candy",
+    "crystal",
+    "storm"
+  ],
+  "voxelSize": 1.0,
+  "voxels": [
+    16,
+    12,
+    8
+  ],
+  "span": 16,
+  "footprintStuds": [
+    16.0,
+    12.0,
+    8.0
+  ],
+  "meshSizeStuds": [
+    16.0,
+    12.0,
+    8.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -6.0,
+    -0.0
+  ],
+  "groundY": 12.0,
+  "closedSides": [
+    "+x",
+    "-x",
+    "+z"
+  ],
+  "tris": 26,
+  "budget": 900,
+  "overBudget": false,
+  "voxelCount": 1136,
+  "roles": [
+    "grass",
+    "grass.light",
+    "grass.shade",
+    "rock",
+    "rock.shade",
+    "soil",
+    "soil.shade",
+    "stone",
+    "stone.light"
+  ],
+  "atlas": {
+    "width": 128,
+    "height": 128,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "T_Terrace12_Edge_Straight_B",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 26,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        16.0,
+        12.0,
+        8.0
+      ],
+      "centre": [
+        0.0,
+        6.0,
+        0.0
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [
+    {
+      "c": [
+        0.0,
+        6.0,
+        0.0
+      ],
+      "s": [
+        16.0,
+        12.0,
+        8.0
+      ]
+    }
+  ],
+  "geometryHash": "62befaf4d8849f56",
+  "glbHash": "4690c97ccb26dfa4",
+  "textureHash": {
+    "meadow": "40ebe9f71a7495d4",
+    "candy": "944500eea42eacdf",
+    "crystal": "ad33deda5ba462e7",
+    "storm": "a8d2d974384c3899"
+  },
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/T_Terrace12_Edge_Straight_B.glb",
+    "texture:meadow": "assets/kit/textures/T_Terrace12_Edge_Straight_B__meadow.png",
+    "texture:candy": "assets/kit/textures/T_Terrace12_Edge_Straight_B__candy.png",
+    "texture:crystal": "assets/kit/textures/T_Terrace12_Edge_Straight_B__crystal.png",
+    "texture:storm": "assets/kit/textures/T_Terrace12_Edge_Straight_B__storm.png"
+  },
+  "timings": {
+    "build": 0.001,
+    "mesh": 0.001,
+    "bake": 0.013,
+    "render": 0.0
+  }
+}

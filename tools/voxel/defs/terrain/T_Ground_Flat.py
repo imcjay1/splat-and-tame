@@ -10,7 +10,7 @@ from _helpers_terrain import build_ground
 
 META = {
     "name": "T_Ground_Flat", "category": "tile", "tags": ["terrain", "ground", "walkable", "tileable"],
-    "island": "any", "islands": ["meadow", "storm"],
+    "island": "any", "palettes": ["meadow", "candy", "crystal", "storm"],
     "size": (32, 9, 32), "ground_y": 8, "closed": ["+x", "-x", "+z", "-z"],
     "preview_tile": (3, 3), "budget": 500,
     "variants": {

@@ -7,7 +7,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 META = {
     "name": "T_Waterfall_8x32", "category": "tile", "tags": ["terrain", "water", "waterfall"],
-    "island": "any", "islands": ["meadow", "storm"],
+    "island": "any", "palettes": ["meadow", "candy", "crystal", "storm"],
     "size": (16, 64, 8), "ground_y": 0, "closed": ["+y"],
     "preview_tile": (1, 1), "variants": {"A": {}, "B": {}}, "budget": 1500,
 }

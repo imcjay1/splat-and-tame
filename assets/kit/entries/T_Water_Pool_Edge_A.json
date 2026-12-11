@@ -1,16 +1,24 @@
 {
   "name": "T_Water_Pool_Edge_A",
-  "def": "tools/voxel/defs/T_Water_Pool_Edge.py",
+  "kitId": "T_Water_Pool_Edge_A",
+  "def": "tools/voxel/defs/terrain/T_Water_Pool_Edge.py",
   "variant": "A",
+  "group": "terrain",
   "category": "tile",
+  "example": false,
+  "tier": "S",
+  "texture": "unique",
   "tags": [
     "terrain",
     "water",
     "tileable"
   ],
+  "solid": false,
   "island": "any",
   "palettes": [
     "meadow",
+    "candy",
+    "crystal",
     "storm"
   ],
   "voxelSize": 0.5,
@@ -19,6 +27,7 @@
     8,
     32
   ],
+  "span": 32,
   "footprintStuds": [
     16.0,
     4.0,
@@ -43,6 +52,17 @@
   "budget": 600,
   "overBudget": false,
   "voxelCount": 5760,
+  "roles": [
+    "grass",
+    "grass.light",
+    "grass.shade",
+    "path",
+    "path.light",
+    "path.shade",
+    "soil",
+    "soil.shade",
+    "water"
+  ],
   "atlas": {
     "width": 512,
     "height": 256,
@@ -54,6 +74,8 @@
       "material": "SmoothPlastic",
       "textured": true,
       "tris": 20,
+      "transparency": 0.0,
+      "role": null,
       "size": [
         16.0,
         4.0,
@@ -64,7 +86,6 @@
         2.0,
         0.0
       ],
-      "transparency": 0.0,
       "colour": null
     },
     {
@@ -72,6 +93,8 @@
       "material": "Glass",
       "textured": false,
       "tris": 4,
+      "transparency": 0.35,
+      "role": "water",
       "size": [
         16.0,
         1.0,
@@ -82,30 +105,62 @@
         2.0,
         2.0
       ],
-      "transparency": 0.35,
       "colour": {
         "meadow": "#6EC8F0",
+        "candy": "#6EC8F0",
+        "crystal": "#6EC8F0",
         "storm": "#6EC8F0"
       }
     }
   ],
-  "geometryHash": "c9124dc1b23db98a",
+  "collision": [
+    {
+      "c": [
+        0.0,
+        1.5,
+        0.0
+      ],
+      "s": [
+        16.0,
+        3.0,
+        16.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        3.5,
+        -6.5
+      ],
+      "s": [
+        16.0,
+        1.0,
+        3.0
+      ]
+    }
+  ],
+  "geometryHash": "fd6e216567e5e8a8",
+  "glbHash": "afe78bb2acb22190",
   "textureHash": {
     "meadow": "fce3aa5c9a158e5f",
+    "candy": "0b1253f5b5cae671",
+    "crystal": "818438affb846905",
     "storm": "1ab58650966e0392"
   },
+  "spec": {},
+  "sockets": null,
   "files": {
     "glb": "assets/kit/meshes/T_Water_Pool_Edge_A.glb",
     "texture:meadow": "assets/kit/textures/T_Water_Pool_Edge_A__meadow.png",
-    "preview:meadow": "assets/kit/previews/T_Water_Pool_Edge_A__meadow.png",
-    "texture:storm": "assets/kit/textures/T_Water_Pool_Edge_A__storm.png",
-    "preview:storm": "assets/kit/previews/T_Water_Pool_Edge_A__storm.png"
+    "texture:candy": "assets/kit/textures/T_Water_Pool_Edge_A__candy.png",
+    "texture:crystal": "assets/kit/textures/T_Water_Pool_Edge_A__crystal.png",
+    "texture:storm": "assets/kit/textures/T_Water_Pool_Edge_A__storm.png"
   },
   "timings": {
-    "build": 0.009,
+    "build": 0.002,
     "mesh": 0.002,
-    "bake": 0.061,
-    "render": 1.157
+    "bake": 0.031,
+    "render": 0.041
   },
   "roblox": {
     "model": null,

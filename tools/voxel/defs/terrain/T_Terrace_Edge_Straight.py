@@ -6,7 +6,7 @@ from _helpers_terrain import build_cliff
 H = 4
 META = {
     "name": "T_Terrace_Edge_Straight", "category": "cliff", "tags": ["terrain", "cliff", "solid"],
-    "island": "any", "islands": ["meadow", "storm"],
+    "island": "any", "palettes": ["meadow", "candy", "crystal", "storm"],
     "size": (32, 2 * H, 8), "ground_y": 2 * H, "closed": ["+x", "-x", "+z"],
     "preview_tile": (3, 1),
     "variants": {"A": {}, "B": {}}, "budget": 500,
