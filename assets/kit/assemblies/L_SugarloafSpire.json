@@ -1,0 +1,461 @@
+{
+  "landmark": "L_SugarloafSpire",
+  "island": "Candy",
+  "palette": "candy",
+  "spec": "world_spec 2.5 and 6.3: 220 tall, 56 x 56, T tier, at most 30,000 tris in at most 8 meshes",
+  "anchor": "landmark base centre at the summit floor (stage 20 floorY). +Y up, -Z north. Every piece's parts are positioned relative to this anchor: spawn each piece with KitLoader at the same anchor CFrame (part CFrame = anchor * CFrame.new(part.centre)).",
+  "placement": {
+    "island": "Candy",
+    "islandLocal": [
+      320,
+      125,
+      192
+    ],
+    "yaw": 0,
+    "note": "centre of cell (2,1), the north half of the stage 40 summit, at the summit floor. Arches face N, E, S and W; the east arch faces the stage 39 -> 40 gate."
+  },
+  "dimensions": {
+    "heightAboveAnchor": 220.0,
+    "depthBelowAnchor": 4.0,
+    "boundsMin": [
+      -32.0,
+      -4.0,
+      -32.0
+    ],
+    "boundsMax": [
+      32.0,
+      220.0,
+      32.0
+    ],
+    "size": [
+      64.0,
+      224.0,
+      64.0
+    ]
+  },
+  "budget": {
+    "lod0Tris": 14856,
+    "lod0TrisMax": 30000,
+    "lod0Meshes": 7,
+    "farTris": 922,
+    "meshesIncludingFar": 8,
+    "meshesMax": 8,
+    "neonParts": 2,
+    "transparentParts": 0,
+    "ok": true
+  },
+  "pieces": [
+    {
+      "kit": "L_SugarloafSpire_Drum",
+      "piece": "Drum",
+      "voxel": 1.0,
+      "tris": 1232,
+      "atlas": {
+        "width": 1024,
+        "height": 512,
+        "texelsPerVoxel": 4
+      },
+      "offset": [
+        0.0,
+        12.5,
+        0.0
+      ],
+      "size": [
+        54.0,
+        29.0,
+        54.0
+      ],
+      "parts": [
+        {
+          "name": "L_SugarloafSpire_Drum",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "tris": 1232,
+          "offset": [
+            0.0,
+            12.5,
+            0.0
+          ],
+          "size": [
+            54.0,
+            29.0,
+            54.0
+          ],
+          "colour": null
+        }
+      ],
+      "glb": "assets/kit/meshes/L_SugarloafSpire_Drum.glb"
+    },
+    {
+      "kit": "L_SugarloafSpire_Canes",
+      "piece": "Canes",
+      "voxel": 1.0,
+      "tris": 958,
+      "atlas": {
+        "width": 512,
+        "height": 512,
+        "texelsPerVoxel": 4
+      },
+      "offset": [
+        0.0,
+        22.0,
+        0.0
+      ],
+      "size": [
+        64.0,
+        52.0,
+        64.0
+      ],
+      "parts": [
+        {
+          "name": "L_SugarloafSpire_Canes",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "tris": 958,
+          "offset": [
+            0.0,
+            22.0,
+            0.0
+          ],
+          "size": [
+            64.0,
+            52.0,
+            64.0
+          ],
+          "colour": null
+        }
+      ],
+      "glb": "assets/kit/meshes/L_SugarloafSpire_Canes.glb"
+    },
+    {
+      "kit": "L_SugarloafSpire_SwirlLow",
+      "piece": "SwirlLow",
+      "voxel": 1.0,
+      "tris": 6266,
+      "atlas": {
+        "width": 1024,
+        "height": 1024,
+        "texelsPerVoxel": 4
+      },
+      "offset": [
+        0.0,
+        60.5,
+        0.0
+      ],
+      "size": [
+        56.0,
+        71.0,
+        56.0
+      ],
+      "parts": [
+        {
+          "name": "L_SugarloafSpire_SwirlLow",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "tris": 6266,
+          "offset": [
+            0.0,
+            60.5,
+            0.0
+          ],
+          "size": [
+            56.0,
+            71.0,
+            56.0
+          ],
+          "colour": null
+        }
+      ],
+      "glb": "assets/kit/meshes/L_SugarloafSpire_SwirlLow.glb"
+    },
+    {
+      "kit": "L_SugarloafSpire_SwirlHigh",
+      "piece": "SwirlHigh",
+      "voxel": 1.0,
+      "tris": 4692,
+      "atlas": {
+        "width": 1024,
+        "height": 512,
+        "texelsPerVoxel": 4
+      },
+      "offset": [
+        0.0,
+        158.0,
+        0.0
+      ],
+      "size": [
+        36.0,
+        124.0,
+        36.0
+      ],
+      "parts": [
+        {
+          "name": "L_SugarloafSpire_SwirlHigh",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "tris": 4572,
+          "offset": [
+            0.0,
+            158.0,
+            0.0
+          ],
+          "size": [
+            36.0,
+            124.0,
+            36.0
+          ],
+          "colour": null
+        },
+        {
+          "name": "L_SugarloafSpire_SwirlHigh_Glow",
+          "material": "Neon",
+          "textured": false,
+          "tris": 120,
+          "offset": [
+            0.0,
+            140.5,
+            0.5
+          ],
+          "size": [
+            28.0,
+            73.0,
+            29.0
+          ],
+          "colour": {
+            "candy": "#8FF0D0"
+          }
+        }
+      ],
+      "glb": "assets/kit/meshes/L_SugarloafSpire_SwirlHigh.glb"
+    },
+    {
+      "kit": "L_SugarloafSpire_Arch",
+      "piece": "Arch",
+      "voxel": 0.5,
+      "tris": 1708,
+      "atlas": {
+        "width": 512,
+        "height": 512,
+        "texelsPerVoxel": 4
+      },
+      "offset": [
+        0.0,
+        11.0,
+        27.5
+      ],
+      "size": [
+        35.0,
+        24.0,
+        8.0
+      ],
+      "parts": [
+        {
+          "name": "L_SugarloafSpire_Arch",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "tris": 1686,
+          "offset": [
+            0.0,
+            11.0,
+            27.5
+          ],
+          "size": [
+            35.0,
+            24.0,
+            8.0
+          ],
+          "colour": null
+        },
+        {
+          "name": "L_SugarloafSpire_Arch_Glow",
+          "material": "Neon",
+          "textured": false,
+          "tris": 22,
+          "offset": [
+            -0.25,
+            10.75,
+            26.25
+          ],
+          "size": [
+            24.5,
+            2.5,
+            1.5
+          ],
+          "colour": {
+            "candy": "#8FF0D0"
+          }
+        }
+      ],
+      "glb": "assets/kit/meshes/L_SugarloafSpire_Arch.glb"
+    }
+  ],
+  "far": {
+    "kit": "L_SugarloafSpire_Far",
+    "tris": 922,
+    "block": 6.0,
+    "offset": [
+      -1.0,
+      106.0,
+      -1.0
+    ],
+    "size": [
+      66.0,
+      216.0,
+      66.0
+    ],
+    "glb": "assets/kit/meshes/L_SugarloafSpire_Far.glb"
+  },
+  "streaming": {
+    "lod0": "Model 'Landmark' under Workspace.Islands.<Island>, ModelStreamingMode Atomic (the pieces always arrive together), holding the LOD0 pieces and the collision parts.",
+    "far": "The Far MeshPart in its own Model with ModelStreamingMode Persistent, so the island's landmark shows from the hub and the other islands when LOD0 is streamed out (the hub is about 560 studs from Puffmeadow's landmark; StreamingTargetRadius is 448).",
+    "swap": "Client: hide Far (LocalTransparencyModifier = 1) while the LOD0 model is present, show it when LOD0 streams out. Without the swap Far pokes through LOD0 in places. Request to the orchestrator / world systems (src/Client/World).",
+    "render": "Art MeshParts: CanCollide/CanQuery/CanTouch false, CollisionFidelity Box, RenderFidelity Automatic, CastShadow true (except Neon). Far: CastShadow false."
+  },
+  "collision": [
+    {
+      "name": "PierNE",
+      "shape": "Block",
+      "centre": [
+        15.5,
+        11,
+        -15.5
+      ],
+      "size": [
+        14,
+        22,
+        14
+      ],
+      "rotation": [
+        0,
+        45,
+        0
+      ]
+    },
+    {
+      "name": "PierSE",
+      "shape": "Block",
+      "centre": [
+        15.5,
+        11,
+        15.5
+      ],
+      "size": [
+        14,
+        22,
+        14
+      ],
+      "rotation": [
+        0,
+        45,
+        0
+      ]
+    },
+    {
+      "name": "PierSW",
+      "shape": "Block",
+      "centre": [
+        -15.5,
+        11,
+        15.5
+      ],
+      "size": [
+        14,
+        22,
+        14
+      ],
+      "rotation": [
+        0,
+        45,
+        0
+      ]
+    },
+    {
+      "name": "PierNW",
+      "shape": "Block",
+      "centre": [
+        -15.5,
+        11,
+        -15.5
+      ],
+      "size": [
+        14,
+        22,
+        14
+      ],
+      "rotation": [
+        0,
+        45,
+        0
+      ]
+    },
+    {
+      "name": "DrumRoof",
+      "shape": "Cylinder",
+      "centre": [
+        0,
+        24,
+        0
+      ],
+      "size": [
+        8,
+        58,
+        58
+      ],
+      "rotation": [
+        0,
+        0,
+        90
+      ],
+      "note": "the ceiling over the rotunda is at y 20; this sits above it"
+    },
+    {
+      "name": "SwirlLow",
+      "shape": "Cylinder",
+      "centre": [
+        0,
+        64,
+        0
+      ],
+      "size": [
+        72,
+        44,
+        44
+      ],
+      "rotation": [
+        0,
+        0,
+        90
+      ]
+    },
+    {
+      "name": "SwirlHigh",
+      "shape": "Cylinder",
+      "centre": [
+        0,
+        150,
+        0
+      ],
+      "size": [
+        100,
+        22,
+        22
+      ],
+      "rotation": [
+        0,
+        0,
+        90
+      ]
+    }
+  ],
+  "walkable": [
+    "Rotunda: an octagonal room 34 studs across under the spire, floor y 0 (art floor at y -1..0), ceiling y 20; four arches 16 wide and 17 tall (stepped to 20 at the centre). Room for the egg altar or chest in the middle.",
+    "The arches face N, E, S, W; the summit layout should keep a 16-stud path to the east (gate) and south (plaza).",
+    "Candy-cane pillars and lollipops: no collision (thin, players brush past them).",
+    "Nothing above the drum is walkable; the swirl has box-ish cylinder colliders only so thrown paint stops."
+  ],
+  "build": {
+    "cavityCellsFilled": 0,
+    "seconds": 14.8
+  },
+  "validation": "pass: every visible voxel face meshed exactly once, every vertex on its tier's lattice, atlases at most 1024 px, every piece under 10,000 tris"
+}

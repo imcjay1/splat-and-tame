@@ -1,0 +1,82 @@
+{
+  "name": "L_SugarloafSpire_SwirlLow",
+  "def": "tools/voxel/defs/landmarks/L_SugarloafSpire.py",
+  "variant": null,
+  "category": "landmark",
+  "tags": [
+    "landmark",
+    "landmark_piece"
+  ],
+  "island": "candy",
+  "palettes": [
+    "candy"
+  ],
+  "voxelSize": 1.0,
+  "voxels": [
+    56,
+    71,
+    56
+  ],
+  "footprintStuds": [
+    56.0,
+    71.0,
+    56.0
+  ],
+  "meshSizeStuds": [
+    56.0,
+    71.0,
+    56.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -60.5,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 6266,
+  "budget": 10000,
+  "overBudget": false,
+  "voxelCount": 90960,
+  "atlas": {
+    "width": 1024,
+    "height": 1024,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "L_SugarloafSpire_SwirlLow",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 6266,
+      "size": [
+        56.0,
+        71.0,
+        56.0
+      ],
+      "centre": [
+        0.0,
+        60.5,
+        0.0
+      ],
+      "transparency": 0.0,
+      "colour": null
+    }
+  ],
+  "geometryHash": "d33128c551e8a3fa",
+  "textureHash": {
+    "candy": "25578fc49911462c"
+  },
+  "files": {
+    "glb": "assets/kit/meshes/L_SugarloafSpire_SwirlLow.glb",
+    "texture:candy": "assets/kit/textures/L_SugarloafSpire_SwirlLow__candy.png",
+    "preview:candy": "assets/kit/previews/L_SugarloafSpire__candy.png"
+  },
+  "landmark": "L_SugarloafSpire",
+  "piece": "SwirlLow",
+  "assembly": "assets/kit/assemblies/L_SugarloafSpire.json",
+  "roblox": {
+    "model": null,
+    "textures": {}
+  }
+}

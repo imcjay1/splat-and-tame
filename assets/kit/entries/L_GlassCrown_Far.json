@@ -1,0 +1,82 @@
+{
+  "name": "L_GlassCrown_Far",
+  "def": "tools/voxel/defs/landmarks/L_GlassCrown.py",
+  "variant": null,
+  "category": "landmark",
+  "tags": [
+    "landmark",
+    "landmark_far"
+  ],
+  "island": "crystal",
+  "palettes": [
+    "crystal"
+  ],
+  "voxelSize": 8.0,
+  "voxels": [
+    10,
+    25,
+    10
+  ],
+  "footprintStuds": [
+    80.0,
+    200.0,
+    80.0
+  ],
+  "meshSizeStuds": [
+    80.0,
+    200.0,
+    80.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -102.0,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 552,
+  "budget": 10000,
+  "overBudget": false,
+  "voxelCount": 284,
+  "atlas": {
+    "width": 128,
+    "height": 128,
+    "texelsPerVoxel": 2
+  },
+  "parts": [
+    {
+      "name": "L_GlassCrown_Far",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 552,
+      "size": [
+        80.0,
+        200.0,
+        80.0
+      ],
+      "centre": [
+        0.0,
+        102.0,
+        0.0
+      ],
+      "transparency": 0.0,
+      "colour": null
+    }
+  ],
+  "geometryHash": "17a271da17f502ab",
+  "textureHash": {
+    "crystal": "391cefa428a1ac83"
+  },
+  "files": {
+    "glb": "assets/kit/meshes/L_GlassCrown_Far.glb",
+    "texture:crystal": "assets/kit/textures/L_GlassCrown_Far__crystal.png",
+    "preview:crystal": "assets/kit/previews/L_GlassCrown__crystal.png"
+  },
+  "landmark": "L_GlassCrown",
+  "piece": "Far",
+  "assembly": "assets/kit/assemblies/L_GlassCrown.json",
+  "roblox": {
+    "model": null,
+    "textures": {}
+  }
+}

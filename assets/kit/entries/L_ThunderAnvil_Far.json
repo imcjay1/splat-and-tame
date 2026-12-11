@@ -1,0 +1,82 @@
+{
+  "name": "L_ThunderAnvil_Far",
+  "def": "tools/voxel/defs/landmarks/L_ThunderAnvil.py",
+  "variant": null,
+  "category": "landmark",
+  "tags": [
+    "landmark",
+    "landmark_far"
+  ],
+  "island": "storm",
+  "palettes": [
+    "storm"
+  ],
+  "voxelSize": 10.0,
+  "voxels": [
+    13,
+    24,
+    9
+  ],
+  "footprintStuds": [
+    130.0,
+    240.0,
+    90.0
+  ],
+  "meshSizeStuds": [
+    130.0,
+    240.0,
+    90.0
+  ],
+  "pivotOffset": [
+    1.0,
+    -116.0,
+    -15.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 632,
+  "budget": 10000,
+  "overBudget": false,
+  "voxelCount": 628,
+  "atlas": {
+    "width": 128,
+    "height": 128,
+    "texelsPerVoxel": 2
+  },
+  "parts": [
+    {
+      "name": "L_ThunderAnvil_Far",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 632,
+      "size": [
+        130.0,
+        240.0,
+        90.0
+      ],
+      "centre": [
+        -1.0,
+        116.0,
+        15.0
+      ],
+      "transparency": 0.0,
+      "colour": null
+    }
+  ],
+  "geometryHash": "dbc358dc7c026fad",
+  "textureHash": {
+    "storm": "1f024713010c0b7a"
+  },
+  "files": {
+    "glb": "assets/kit/meshes/L_ThunderAnvil_Far.glb",
+    "texture:storm": "assets/kit/textures/L_ThunderAnvil_Far__storm.png",
+    "preview:storm": "assets/kit/previews/L_ThunderAnvil__storm.png"
+  },
+  "landmark": "L_ThunderAnvil",
+  "piece": "Far",
+  "assembly": "assets/kit/assemblies/L_ThunderAnvil.json",
+  "roblox": {
+    "model": null,
+    "textures": {}
+  }
+}

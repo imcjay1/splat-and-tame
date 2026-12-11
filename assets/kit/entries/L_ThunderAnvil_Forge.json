@@ -1,0 +1,103 @@
+{
+  "name": "L_ThunderAnvil_Forge",
+  "def": "tools/voxel/defs/landmarks/L_ThunderAnvil.py",
+  "variant": null,
+  "category": "landmark",
+  "tags": [
+    "landmark",
+    "landmark_piece",
+    "detail"
+  ],
+  "island": "storm",
+  "palettes": [
+    "storm"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    45,
+    37,
+    37
+  ],
+  "footprintStuds": [
+    22.5,
+    18.5,
+    18.5
+  ],
+  "meshSizeStuds": [
+    22.5,
+    18.5,
+    18.5
+  ],
+  "pivotOffset": [
+    0.25,
+    -8.25,
+    -21.75
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 566,
+  "budget": 10000,
+  "overBudget": false,
+  "voxelCount": 2058,
+  "atlas": {
+    "width": 256,
+    "height": 256,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "L_ThunderAnvil_Forge",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 544,
+      "size": [
+        22.5,
+        18.5,
+        18.0
+      ],
+      "centre": [
+        -0.25,
+        8.25,
+        22.0
+      ],
+      "transparency": 0.0,
+      "colour": null
+    },
+    {
+      "name": "L_ThunderAnvil_Forge_Glow",
+      "material": "Neon",
+      "textured": false,
+      "tris": 22,
+      "size": [
+        8.0,
+        6.0,
+        1.0
+      ],
+      "centre": [
+        0.0,
+        4.0,
+        13.0
+      ],
+      "transparency": 0.0,
+      "colour": {
+        "storm": "#3FE0D0"
+      }
+    }
+  ],
+  "geometryHash": "c995b5c1b6435a0d",
+  "textureHash": {
+    "storm": "6ba6a364e88b212a"
+  },
+  "files": {
+    "glb": "assets/kit/meshes/L_ThunderAnvil_Forge.glb",
+    "texture:storm": "assets/kit/textures/L_ThunderAnvil_Forge__storm.png",
+    "preview:storm": "assets/kit/previews/L_ThunderAnvil__storm.png"
+  },
+  "landmark": "L_ThunderAnvil",
+  "piece": "Forge",
+  "assembly": "assets/kit/assemblies/L_ThunderAnvil.json",
+  "roblox": {
+    "model": null,
+    "textures": {}
+  }
+}

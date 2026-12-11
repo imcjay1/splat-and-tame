@@ -1,0 +1,102 @@
+{
+  "name": "L_SugarloafSpire_SwirlHigh",
+  "def": "tools/voxel/defs/landmarks/L_SugarloafSpire.py",
+  "variant": null,
+  "category": "landmark",
+  "tags": [
+    "landmark",
+    "landmark_piece"
+  ],
+  "island": "candy",
+  "palettes": [
+    "candy"
+  ],
+  "voxelSize": 1.0,
+  "voxels": [
+    36,
+    124,
+    36
+  ],
+  "footprintStuds": [
+    36.0,
+    124.0,
+    36.0
+  ],
+  "meshSizeStuds": [
+    36.0,
+    124.0,
+    36.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -158.0,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 4692,
+  "budget": 10000,
+  "overBudget": false,
+  "voxelCount": 31187,
+  "atlas": {
+    "width": 1024,
+    "height": 512,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "L_SugarloafSpire_SwirlHigh",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 4572,
+      "size": [
+        36.0,
+        124.0,
+        36.0
+      ],
+      "centre": [
+        0.0,
+        158.0,
+        0.0
+      ],
+      "transparency": 0.0,
+      "colour": null
+    },
+    {
+      "name": "L_SugarloafSpire_SwirlHigh_Glow",
+      "material": "Neon",
+      "textured": false,
+      "tris": 120,
+      "size": [
+        28.0,
+        73.0,
+        29.0
+      ],
+      "centre": [
+        0.0,
+        140.5,
+        0.5
+      ],
+      "transparency": 0.0,
+      "colour": {
+        "candy": "#8FF0D0"
+      }
+    }
+  ],
+  "geometryHash": "52aa52cc102488a9",
+  "textureHash": {
+    "candy": "a06cfd60c76be484"
+  },
+  "files": {
+    "glb": "assets/kit/meshes/L_SugarloafSpire_SwirlHigh.glb",
+    "texture:candy": "assets/kit/textures/L_SugarloafSpire_SwirlHigh__candy.png",
+    "preview:candy": "assets/kit/previews/L_SugarloafSpire__candy.png"
+  },
+  "landmark": "L_SugarloafSpire",
+  "piece": "SwirlHigh",
+  "assembly": "assets/kit/assemblies/L_SugarloafSpire.json",
+  "roblox": {
+    "model": null,
+    "textures": {}
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "name": "L_GreatPuffTree_Canopy",
+  "def": "tools/voxel/defs/landmarks/L_GreatPuffTree.py",
+  "variant": null,
+  "category": "landmark",
+  "tags": [
+    "landmark",
+    "landmark_piece"
+  ],
+  "island": "meadow",
+  "palettes": [
+    "meadow"
+  ],
+  "voxelSize": 1.0,
+  "voxels": [
+    86,
+    52,
+    44
+  ],
+  "footprintStuds": [
+    86.0,
+    52.0,
+    44.0
+  ],
+  "meshSizeStuds": [
+    86.0,
+    52.0,
+    44.0
+  ],
+  "pivotOffset": [
+    1.0,
+    -84.0,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 1760,
+  "budget": 10000,
+  "overBudget": false,
+  "voxelCount": 29497,
+  "atlas": {
+    "width": 512,
+    "height": 512,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "L_GreatPuffTree_Canopy",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 1760,
+      "size": [
+        86.0,
+        52.0,
+        44.0
+      ],
+      "centre": [
+        -1.0,
+        84.0,
+        0.0
+      ],
+      "transparency": 0.0,
+      "colour": null
+    }
+  ],
+  "geometryHash": "7587cd4477089da9",
+  "textureHash": {
+    "meadow": "af3067c31edfff19"
+  },
+  "files": {
+    "glb": "assets/kit/meshes/L_GreatPuffTree_Canopy.glb",
+    "texture:meadow": "assets/kit/textures/L_GreatPuffTree_Canopy__meadow.png",
+    "preview:meadow": "assets/kit/previews/L_GreatPuffTree__meadow.png"
+  },
+  "landmark": "L_GreatPuffTree",
+  "piece": "Canopy",
+  "assembly": "assets/kit/assemblies/L_GreatPuffTree.json",
+  "roblox": {
+    "model": null,
+    "textures": {}
+  }
+}

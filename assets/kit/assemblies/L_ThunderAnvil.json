@@ -1,0 +1,438 @@
+{
+  "landmark": "L_ThunderAnvil",
+  "island": "Storm",
+  "palette": "storm",
+  "spec": "world_spec 2.5 and 6.3: 240 tall, cloud anvil 120 wide (120 x 80), T tier, at most 30,000 tris in at most 8 meshes",
+  "anchor": "landmark base centre at the summit floor (stage 20 floorY). +Y up, -Z north. Every piece's parts are positioned relative to this anchor: spawn each piece with KitLoader at the same anchor CFrame (part CFrame = anchor * CFrame.new(part.centre)).",
+  "placement": {
+    "island": "Storm",
+    "islandLocal": [
+      320,
+      125,
+      192
+    ],
+    "yaw": 0,
+    "note": "centre of cell (2,1), the north half of the stage 80 summit, at the summit floor. The anvil overhangs the centre cell (the south half of the summit plaza)."
+  },
+  "dimensions": {
+    "heightAboveAnchor": 238.0,
+    "depthBelowAnchor": 3.0,
+    "boundsMin": [
+      -62.0,
+      -3.0,
+      -28.0
+    ],
+    "boundsMax": [
+      60.0,
+      238.0,
+      54.0
+    ],
+    "size": [
+      122.0,
+      241.0,
+      82.0
+    ]
+  },
+  "budget": {
+    "lod0Tris": 21294,
+    "lod0TrisMax": 30000,
+    "lod0Meshes": 7,
+    "farTris": 632,
+    "meshesIncludingFar": 8,
+    "meshesMax": 8,
+    "neonParts": 2,
+    "transparentParts": 0,
+    "ok": true
+  },
+  "pieces": [
+    {
+      "kit": "L_ThunderAnvil_Plinth",
+      "piece": "Plinth",
+      "voxel": 1.0,
+      "tris": 4364,
+      "atlas": {
+        "width": 1024,
+        "height": 512,
+        "texelsPerVoxel": 4
+      },
+      "offset": [
+        0.5,
+        17.5,
+        -0.5
+      ],
+      "size": [
+        55.0,
+        41.0,
+        51.0
+      ],
+      "parts": [
+        {
+          "name": "L_ThunderAnvil_Plinth",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "tris": 4364,
+          "offset": [
+            0.5,
+            17.5,
+            -0.5
+          ],
+          "size": [
+            55.0,
+            41.0,
+            51.0
+          ],
+          "colour": null
+        }
+      ],
+      "glb": "assets/kit/meshes/L_ThunderAnvil_Plinth.glb"
+    },
+    {
+      "kit": "L_ThunderAnvil_Stalk",
+      "piece": "Stalk",
+      "voxel": 1.0,
+      "tris": 6424,
+      "atlas": {
+        "width": 1024,
+        "height": 1024,
+        "texelsPerVoxel": 4
+      },
+      "offset": [
+        3.0,
+        98.0,
+        4.0
+      ],
+      "size": [
+        70.0,
+        128.0,
+        64.0
+      ],
+      "parts": [
+        {
+          "name": "L_ThunderAnvil_Stalk",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "tris": 6424,
+          "offset": [
+            3.0,
+            98.0,
+            4.0
+          ],
+          "size": [
+            70.0,
+            128.0,
+            64.0
+          ],
+          "colour": null
+        }
+      ],
+      "glb": "assets/kit/meshes/L_ThunderAnvil_Stalk.glb"
+    },
+    {
+      "kit": "L_ThunderAnvil_Billows",
+      "piece": "Billows",
+      "voxel": 1.0,
+      "tris": 4858,
+      "atlas": {
+        "width": 1024,
+        "height": 1024,
+        "texelsPerVoxel": 4
+      },
+      "offset": [
+        -1.0,
+        179.0,
+        7.0
+      ],
+      "size": [
+        86.0,
+        74.0,
+        66.0
+      ],
+      "parts": [
+        {
+          "name": "L_ThunderAnvil_Billows",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "tris": 4858,
+          "offset": [
+            -1.0,
+            179.0,
+            7.0
+          ],
+          "size": [
+            86.0,
+            74.0,
+            66.0
+          ],
+          "colour": null
+        }
+      ],
+      "glb": "assets/kit/meshes/L_ThunderAnvil_Billows.glb"
+    },
+    {
+      "kit": "L_ThunderAnvil_Anvil",
+      "piece": "Anvil",
+      "voxel": 1.0,
+      "tris": 3348,
+      "atlas": {
+        "width": 1024,
+        "height": 1024,
+        "texelsPerVoxel": 4
+      },
+      "offset": [
+        -1.0,
+        224.0,
+        13.0
+      ],
+      "size": [
+        122.0,
+        28.0,
+        82.0
+      ],
+      "parts": [
+        {
+          "name": "L_ThunderAnvil_Anvil",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "tris": 3348,
+          "offset": [
+            -1.0,
+            224.0,
+            13.0
+          ],
+          "size": [
+            122.0,
+            28.0,
+            82.0
+          ],
+          "colour": null
+        }
+      ],
+      "glb": "assets/kit/meshes/L_ThunderAnvil_Anvil.glb"
+    },
+    {
+      "kit": "L_ThunderAnvil_Bolt",
+      "piece": "Bolt",
+      "voxel": 1.0,
+      "tris": 1734,
+      "atlas": {
+        "width": 0,
+        "height": 0,
+        "texelsPerVoxel": 4
+      },
+      "offset": [
+        34.0,
+        150.5,
+        26.5
+      ],
+      "size": [
+        34.0,
+        145.0,
+        31.0
+      ],
+      "parts": [
+        {
+          "name": "L_ThunderAnvil_Bolt_Glow",
+          "material": "Neon",
+          "textured": false,
+          "tris": 1734,
+          "offset": [
+            34.0,
+            150.5,
+            26.5
+          ],
+          "size": [
+            34.0,
+            145.0,
+            31.0
+          ],
+          "colour": {
+            "storm": "#3FE0D0"
+          }
+        }
+      ],
+      "glb": "assets/kit/meshes/L_ThunderAnvil_Bolt.glb"
+    },
+    {
+      "kit": "L_ThunderAnvil_Forge",
+      "piece": "Forge",
+      "voxel": 0.5,
+      "tris": 566,
+      "atlas": {
+        "width": 256,
+        "height": 256,
+        "texelsPerVoxel": 4
+      },
+      "offset": [
+        -0.25,
+        8.25,
+        21.75
+      ],
+      "size": [
+        22.5,
+        18.5,
+        18.5
+      ],
+      "parts": [
+        {
+          "name": "L_ThunderAnvil_Forge",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "tris": 544,
+          "offset": [
+            -0.25,
+            8.25,
+            22.0
+          ],
+          "size": [
+            22.5,
+            18.5,
+            18.0
+          ],
+          "colour": null
+        },
+        {
+          "name": "L_ThunderAnvil_Forge_Glow",
+          "material": "Neon",
+          "textured": false,
+          "tris": 22,
+          "offset": [
+            0.0,
+            4.0,
+            13.0
+          ],
+          "size": [
+            8.0,
+            6.0,
+            1.0
+          ],
+          "colour": {
+            "storm": "#3FE0D0"
+          }
+        }
+      ],
+      "glb": "assets/kit/meshes/L_ThunderAnvil_Forge.glb"
+    }
+  ],
+  "far": {
+    "kit": "L_ThunderAnvil_Far",
+    "tris": 632,
+    "block": 10.0,
+    "offset": [
+      -1.0,
+      116.0,
+      15.0
+    ],
+    "size": [
+      130.0,
+      240.0,
+      90.0
+    ],
+    "glb": "assets/kit/meshes/L_ThunderAnvil_Far.glb"
+  },
+  "streaming": {
+    "lod0": "Model 'Landmark' under Workspace.Islands.<Island>, ModelStreamingMode Atomic (the pieces always arrive together), holding the LOD0 pieces and the collision parts.",
+    "far": "The Far MeshPart in its own Model with ModelStreamingMode Persistent, so the island's landmark shows from the hub and the other islands when LOD0 is streamed out (the hub is about 560 studs from Puffmeadow's landmark; StreamingTargetRadius is 448).",
+    "swap": "Client: hide Far (LocalTransparencyModifier = 1) while the LOD0 model is present, show it when LOD0 streams out. Without the swap Far pokes through LOD0 in places. Request to the orchestrator / world systems (src/Client/World).",
+    "render": "Art MeshParts: CanCollide/CanQuery/CanTouch false, CollisionFidelity Box, RenderFidelity Automatic, CastShadow true (except Neon). Far: CastShadow false."
+  },
+  "collision": [
+    {
+      "name": "PlinthLow",
+      "shape": "Cylinder",
+      "centre": [
+        0,
+        7,
+        -4
+      ],
+      "size": [
+        16,
+        42,
+        42
+      ],
+      "rotation": [
+        0,
+        0,
+        90
+      ],
+      "note": "set back 4 studs so the forge alcove (x -6..6, z 12..24) stays open"
+    },
+    {
+      "name": "PlinthAlcoveW",
+      "shape": "Block",
+      "centre": [
+        -13,
+        7,
+        17
+      ],
+      "size": [
+        14,
+        14,
+        10
+      ]
+    },
+    {
+      "name": "PlinthAlcoveE",
+      "shape": "Block",
+      "centre": [
+        13,
+        7,
+        17
+      ],
+      "size": [
+        14,
+        14,
+        10
+      ]
+    },
+    {
+      "name": "PlinthHigh",
+      "shape": "Cylinder",
+      "centre": [
+        0,
+        26,
+        0
+      ],
+      "size": [
+        24,
+        36,
+        36
+      ],
+      "rotation": [
+        0,
+        0,
+        90
+      ]
+    },
+    {
+      "name": "Stalk",
+      "shape": "Cylinder",
+      "centre": [
+        0,
+        95,
+        2
+      ],
+      "size": [
+        110,
+        32,
+        32
+      ],
+      "rotation": [
+        0,
+        0,
+        90
+      ],
+      "note": "only so paint and thrown things stop; nobody reaches it"
+    }
+  ],
+  "walkable": [
+    "Forge alcove: a niche 12 wide, 12 to 14 tall and 12 deep in the plinth's south face, slate floor at y 0; the small anvil and grate are decoration (no collider). Chest spot.",
+    "The plinth ledges (y 6, 16, 28) are steps of 10 to 12 studs: not walkable, deliberately (no climbing the rods).",
+    "The anvil overhangs the plaza 160 to 240 studs up; nothing up there is reachable.",
+    "Bolt: Neon, no collision, CanQuery false. It is static; Ambient can flicker its Transparency for strikes."
+  ],
+  "build": {
+    "cavityCellsFilled": 8,
+    "seconds": 49.4
+  },
+  "validation": "pass: every visible voxel face meshed exactly once, every vertex on its tier's lattice, atlases at most 1024 px, every piece under 10,000 tris"
+}

@@ -1,0 +1,102 @@
+{
+  "name": "L_GreatPuffTree_Crown",
+  "def": "tools/voxel/defs/landmarks/L_GreatPuffTree.py",
+  "variant": null,
+  "category": "landmark",
+  "tags": [
+    "landmark",
+    "landmark_piece"
+  ],
+  "island": "meadow",
+  "palettes": [
+    "meadow"
+  ],
+  "voxelSize": 1.0,
+  "voxels": [
+    66,
+    92,
+    64
+  ],
+  "footprintStuds": [
+    66.0,
+    92.0,
+    64.0
+  ],
+  "meshSizeStuds": [
+    66.0,
+    92.0,
+    64.0
+  ],
+  "pivotOffset": [
+    -1.0,
+    -150.0,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 5034,
+  "budget": 10000,
+  "overBudget": false,
+  "voxelCount": 139933,
+  "atlas": {
+    "width": 1024,
+    "height": 1024,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "L_GreatPuffTree_Crown",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 4894,
+      "size": [
+        66.0,
+        92.0,
+        64.0
+      ],
+      "centre": [
+        1.0,
+        150.0,
+        0.0
+      ],
+      "transparency": 0.0,
+      "colour": null
+    },
+    {
+      "name": "L_GreatPuffTree_Crown_Glow",
+      "material": "Neon",
+      "textured": false,
+      "tris": 140,
+      "size": [
+        46.0,
+        19.0,
+        48.0
+      ],
+      "centre": [
+        3.0,
+        122.5,
+        -2.0
+      ],
+      "transparency": 0.0,
+      "colour": {
+        "meadow": "#FFE9A0"
+      }
+    }
+  ],
+  "geometryHash": "0f2155815a611e66",
+  "textureHash": {
+    "meadow": "d9d0ae1ae78e998b"
+  },
+  "files": {
+    "glb": "assets/kit/meshes/L_GreatPuffTree_Crown.glb",
+    "texture:meadow": "assets/kit/textures/L_GreatPuffTree_Crown__meadow.png",
+    "preview:meadow": "assets/kit/previews/L_GreatPuffTree__meadow.png"
+  },
+  "landmark": "L_GreatPuffTree",
+  "piece": "Crown",
+  "assembly": "assets/kit/assemblies/L_GreatPuffTree.json",
+  "roblox": {
+    "model": null,
+    "textures": {}
+  }
+}

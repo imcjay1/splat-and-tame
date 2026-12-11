@@ -1,0 +1,417 @@
+{
+  "landmark": "L_GlassCrown",
+  "island": "Crystal",
+  "palette": "crystal",
+  "spec": "world_spec 2.5 and 6.3: 220 tall, 72 x 72, T tier, at most 30,000 tris in at most 8 meshes",
+  "anchor": "landmark base centre at the summit floor (stage 20 floorY). +Y up, -Z north. Every piece's parts are positioned relative to this anchor: spawn each piece with KitLoader at the same anchor CFrame (part CFrame = anchor * CFrame.new(part.centre)).",
+  "placement": {
+    "island": "Crystal",
+    "islandLocal": [
+      320,
+      125,
+      192
+    ],
+    "yaw": 0,
+    "note": "centre of cell (2,1), the north half of the stage 60 summit, at the summit floor. Arches face N, E, S and W; the east arch faces the stage 59 -> 60 gate."
+  },
+  "dimensions": {
+    "heightAboveAnchor": 214.0,
+    "depthBelowAnchor": 3.0,
+    "boundsMin": [
+      -38.0,
+      -3.0,
+      -38.0
+    ],
+    "boundsMax": [
+      38.0,
+      214.0,
+      38.0
+    ],
+    "size": [
+      76.0,
+      217.0,
+      76.0
+    ]
+  },
+  "budget": {
+    "lod0Tris": 22580,
+    "lod0TrisMax": 30000,
+    "lod0Meshes": 7,
+    "farTris": 552,
+    "meshesIncludingFar": 8,
+    "meshesMax": 8,
+    "neonParts": 2,
+    "transparentParts": 0,
+    "ok": true
+  },
+  "pieces": [
+    {
+      "kit": "L_GlassCrown_Base",
+      "piece": "Base",
+      "voxel": 1.0,
+      "tris": 7404,
+      "atlas": {
+        "width": 1024,
+        "height": 1024,
+        "texelsPerVoxel": 4
+      },
+      "offset": [
+        0.0,
+        17.5,
+        0.0
+      ],
+      "size": [
+        58.0,
+        41.0,
+        58.0
+      ],
+      "parts": [
+        {
+          "name": "L_GlassCrown_Base",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "tris": 7404,
+          "offset": [
+            0.0,
+            17.5,
+            0.0
+          ],
+          "size": [
+            58.0,
+            41.0,
+            58.0
+          ],
+          "colour": null
+        }
+      ],
+      "glb": "assets/kit/meshes/L_GlassCrown_Base.glb"
+    },
+    {
+      "kit": "L_GlassCrown_Stem",
+      "piece": "Stem",
+      "voxel": 1.0,
+      "tris": 2538,
+      "atlas": {
+        "width": 1024,
+        "height": 1024,
+        "texelsPerVoxel": 4
+      },
+      "offset": [
+        0.0,
+        93.0,
+        0.0
+      ],
+      "size": [
+        52.0,
+        118.0,
+        52.0
+      ],
+      "parts": [
+        {
+          "name": "L_GlassCrown_Stem",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "tris": 2538,
+          "offset": [
+            0.0,
+            93.0,
+            0.0
+          ],
+          "size": [
+            52.0,
+            118.0,
+            52.0
+          ],
+          "colour": null
+        }
+      ],
+      "glb": "assets/kit/meshes/L_GlassCrown_Stem.glb"
+    },
+    {
+      "kit": "L_GlassCrown_Crown",
+      "piece": "Crown",
+      "voxel": 1.0,
+      "tris": 7698,
+      "atlas": {
+        "width": 1024,
+        "height": 1024,
+        "texelsPerVoxel": 4
+      },
+      "offset": [
+        0.0,
+        179.0,
+        0.0
+      ],
+      "size": [
+        76.0,
+        70.0,
+        76.0
+      ],
+      "parts": [
+        {
+          "name": "L_GlassCrown_Crown",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "tris": 7698,
+          "offset": [
+            0.0,
+            179.0,
+            0.0
+          ],
+          "size": [
+            76.0,
+            70.0,
+            76.0
+          ],
+          "colour": null
+        }
+      ],
+      "glb": "assets/kit/meshes/L_GlassCrown_Crown.glb"
+    },
+    {
+      "kit": "L_GlassCrown_Jewel",
+      "piece": "Jewel",
+      "voxel": 1.0,
+      "tris": 3788,
+      "atlas": {
+        "width": 512,
+        "height": 256,
+        "texelsPerVoxel": 4
+      },
+      "offset": [
+        0.0,
+        114.0,
+        0.0
+      ],
+      "size": [
+        70.0,
+        172.0,
+        70.0
+      ],
+      "parts": [
+        {
+          "name": "L_GlassCrown_Jewel",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "tris": 3564,
+          "offset": [
+            0.0,
+            114.0,
+            0.0
+          ],
+          "size": [
+            50.0,
+            172.0,
+            50.0
+          ],
+          "colour": null
+        },
+        {
+          "name": "L_GlassCrown_Jewel_Glow",
+          "material": "Neon",
+          "textured": false,
+          "tris": 224,
+          "offset": [
+            0.0,
+            107.5,
+            0.0
+          ],
+          "size": [
+            70.0,
+            155.0,
+            70.0
+          ],
+          "colour": {
+            "crystal": "#9AD8FF"
+          }
+        }
+      ],
+      "glb": "assets/kit/meshes/L_GlassCrown_Jewel.glb"
+    },
+    {
+      "kit": "L_GlassCrown_Arch",
+      "piece": "Arch",
+      "voxel": 0.5,
+      "tris": 1152,
+      "atlas": {
+        "width": 512,
+        "height": 256,
+        "texelsPerVoxel": 4
+      },
+      "offset": [
+        0.0,
+        11.5,
+        22.5
+      ],
+      "size": [
+        32.0,
+        25.0,
+        11.0
+      ],
+      "parts": [
+        {
+          "name": "L_GlassCrown_Arch",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "tris": 1140,
+          "offset": [
+            0.0,
+            11.5,
+            22.5
+          ],
+          "size": [
+            32.0,
+            25.0,
+            11.0
+          ],
+          "colour": null
+        },
+        {
+          "name": "L_GlassCrown_Arch_Glow",
+          "material": "Neon",
+          "textured": false,
+          "tris": 12,
+          "offset": [
+            0.0,
+            8.75,
+            26.0
+          ],
+          "size": [
+            24.0,
+            2.5,
+            2.0
+          ],
+          "colour": {
+            "crystal": "#9AD8FF"
+          }
+        }
+      ],
+      "glb": "assets/kit/meshes/L_GlassCrown_Arch.glb"
+    }
+  ],
+  "far": {
+    "kit": "L_GlassCrown_Far",
+    "tris": 552,
+    "block": 8.0,
+    "offset": [
+      0.0,
+      102.0,
+      0.0
+    ],
+    "size": [
+      80.0,
+      200.0,
+      80.0
+    ],
+    "glb": "assets/kit/meshes/L_GlassCrown_Far.glb"
+  },
+  "streaming": {
+    "lod0": "Model 'Landmark' under Workspace.Islands.<Island>, ModelStreamingMode Atomic (the pieces always arrive together), holding the LOD0 pieces and the collision parts.",
+    "far": "The Far MeshPart in its own Model with ModelStreamingMode Persistent, so the island's landmark shows from the hub and the other islands when LOD0 is streamed out (the hub is about 560 studs from Puffmeadow's landmark; StreamingTargetRadius is 448).",
+    "swap": "Client: hide Far (LocalTransparencyModifier = 1) while the LOD0 model is present, show it when LOD0 streams out. Without the swap Far pokes through LOD0 in places. Request to the orchestrator / world systems (src/Client/World).",
+    "render": "Art MeshParts: CanCollide/CanQuery/CanTouch false, CollisionFidelity Box, RenderFidelity Automatic, CastShadow true (except Neon). Far: CastShadow false."
+  },
+  "collision": [
+    {
+      "name": "LegNE",
+      "shape": "Cylinder",
+      "centre": [
+        17.7,
+        21,
+        -17.7
+      ],
+      "size": [
+        46,
+        16,
+        16
+      ],
+      "rotation": [
+        0,
+        0,
+        90
+      ]
+    },
+    {
+      "name": "LegSE",
+      "shape": "Cylinder",
+      "centre": [
+        17.7,
+        21,
+        17.7
+      ],
+      "size": [
+        46,
+        16,
+        16
+      ],
+      "rotation": [
+        0,
+        0,
+        90
+      ]
+    },
+    {
+      "name": "LegSW",
+      "shape": "Cylinder",
+      "centre": [
+        -17.7,
+        21,
+        17.7
+      ],
+      "size": [
+        46,
+        16,
+        16
+      ],
+      "rotation": [
+        0,
+        0,
+        90
+      ]
+    },
+    {
+      "name": "LegNW",
+      "shape": "Cylinder",
+      "centre": [
+        -17.7,
+        21,
+        -17.7
+      ],
+      "size": [
+        46,
+        16,
+        16
+      ],
+      "rotation": [
+        0,
+        0,
+        90
+      ]
+    },
+    {
+      "name": "Circlet",
+      "shape": "Block",
+      "centre": [
+        0,
+        36,
+        0
+      ],
+      "size": [
+        62,
+        18,
+        62
+      ],
+      "note": "solid lid over the crown at y 26..44: players cannot climb into the shard ring (not needed)"
+    }
+  ],
+  "walkable": [
+    "Under the crown: an octagonal floor 48 studs across (ice tiles, art floor y -1..0), headroom 26 studs to the circlet; four arches 18 wide and 22 tall on the axes. The jewel floats at y 63..93 over the centre (no collider).",
+    "Legs: four crystal clusters on the diagonals, cylinder colliders 16 across.",
+    "The circlet is a solid lid for collision; the shard ring above is out of reach."
+  ],
+  "build": {
+    "cavityCellsFilled": 0,
+    "seconds": 30.3
+  },
+  "validation": "pass: every visible voxel face meshed exactly once, every vertex on its tier's lattice, atlases at most 1024 px, every piece under 10,000 tris"
+}
