@@ -18,233 +18,375 @@
    3
   ]
  ],
- "theme": {},
+ "note": "Kept in step with src/Shared/Config/Stages.luau. Crystal_20 also covers cell (2,2). Layouts are built by tools/voxel/compose (python3 tools/voxel/compose/cli.py Crystal).",
+ "theme": {
+  "gate": "G_GateArch_{island}",
+  "waypoint": "O_WaypointPad_A",
+  "chest": "O_PaintChest_A",
+  "outpost": "O_OutpostHut_A"
+ },
  "stages": {
   "Crystal_01": {
+   "order": 1,
+   "name": "Frostgate Landing",
    "cell": [
     2,
     4
    ],
    "floorY": 0,
    "palette": "Crystal_A",
-   "order": 1,
    "prev": null,
    "next": "Crystal_02",
+   "mechanics": [
+    "Chest",
+    "Outpost"
+   ],
+   "outpost": true,
+   "eggId": "CrystalPod",
    "entryEdge": "S",
-   "outpost": true
+   "setPiece": "X_PrismArch_A"
   },
   "Crystal_02": {
+   "order": 2,
+   "name": "Icicle Terrace",
    "cell": [
     1,
     4
    ],
    "floorY": 5,
    "palette": "Crystal_Ab",
-   "order": 2,
    "prev": "Crystal_01",
-   "next": "Crystal_03"
+   "next": "Crystal_03",
+   "mechanics": [
+    "Chest"
+   ],
+   "outpost": false,
+   "setPiece": "X_IceSpire_L_A"
   },
   "Crystal_03": {
+   "order": 3,
+   "name": "Snowdrift Steps",
    "cell": [
     0,
     4
    ],
    "floorY": 10,
    "palette": "Crystal_A",
-   "order": 3,
    "prev": "Crystal_02",
-   "next": "Crystal_04"
+   "next": "Crystal_04",
+   "mechanics": [
+    "Chest"
+   ],
+   "outpost": false,
+   "setPiece": "X_IceSpire_L_B"
   },
   "Crystal_04": {
+   "order": 4,
+   "name": "Glint Pools",
    "cell": [
     0,
     3
    ],
    "floorY": 15,
    "palette": "Crystal_Ab",
-   "order": 4,
    "prev": "Crystal_03",
-   "next": "Crystal_05"
+   "next": "Crystal_05",
+   "mechanics": [
+    "Chest"
+   ],
+   "outpost": false,
+   "setPiece": "X_AuroraPylon_A"
   },
   "Crystal_05": {
+   "order": 5,
+   "name": "Shard Gardens",
    "cell": [
     0,
     2
    ],
    "floorY": 20,
    "palette": "Crystal_B",
-   "order": 5,
    "prev": "Crystal_04",
    "next": "Crystal_06",
-   "outpost": true
+   "mechanics": [
+    "Chest",
+    "Outpost"
+   ],
+   "outpost": true,
+   "eggId": "FrostPod",
+   "setPiece": "X_Crystal_XL_A"
   },
   "Crystal_06": {
+   "order": 6,
+   "name": "Frozen Falls",
    "cell": [
     0,
     1
    ],
    "floorY": 25,
    "palette": "Crystal_Bb",
-   "order": 6,
    "prev": "Crystal_05",
-   "next": "Crystal_07"
+   "next": "Crystal_07",
+   "mechanics": [
+    "Chest"
+   ],
+   "outpost": false,
+   "setPiece": "X_FrozenFallWall_A"
   },
   "Crystal_07": {
+   "order": 7,
+   "name": "Geode Hollows",
    "cell": [
     0,
     0
    ],
    "floorY": 30,
    "palette": "Crystal_B",
-   "order": 7,
    "prev": "Crystal_06",
-   "next": "Crystal_08"
+   "next": "Crystal_08",
+   "mechanics": [
+    "Chest",
+    "FlockNest"
+   ],
+   "outpost": false,
+   "setPiece": "X_CathedralSpire_B"
   },
   "Crystal_08": {
+   "order": 8,
+   "name": "Prism Bridges",
    "cell": [
     1,
     0
    ],
    "floorY": 35,
    "palette": "Crystal_Bb",
-   "order": 8,
    "prev": "Crystal_07",
-   "next": "Crystal_09"
+   "next": "Crystal_09",
+   "mechanics": [
+    "Chest",
+    "Spotlight"
+   ],
+   "outpost": false,
+   "setPiece": "X_PrismPillar_A"
   },
   "Crystal_09": {
+   "order": 9,
+   "name": "Aurora Flats",
    "cell": [
     2,
     0
    ],
    "floorY": 40,
    "palette": "Crystal_C",
-   "order": 9,
    "prev": "Crystal_08",
-   "next": "Crystal_10"
+   "next": "Crystal_10",
+   "mechanics": [
+    "Chest",
+    "BouncePads"
+   ],
+   "outpost": false,
+   "setPiece": "X_AuroraPylon_B"
   },
   "Crystal_10": {
+   "order": 10,
+   "name": "Glass Grove",
    "cell": [
     3,
     0
    ],
    "floorY": 45,
    "palette": "Crystal_Cb",
-   "order": 10,
    "prev": "Crystal_09",
    "next": "Crystal_11",
-   "outpost": true
+   "mechanics": [
+    "Chest",
+    "Spotlight",
+    "Outpost",
+    "Alpha"
+   ],
+   "outpost": true,
+   "eggId": "GlassPod",
+   "setPiece": "X_GlassTree_L_A"
   },
   "Crystal_11": {
+   "order": 11,
+   "name": "Lilac Ice Fields",
    "cell": [
     4,
     0
    ],
    "floorY": 50,
    "palette": "Crystal_C",
-   "order": 11,
    "prev": "Crystal_10",
-   "next": "Crystal_12"
+   "next": "Crystal_12",
+   "mechanics": [
+    "Chest"
+   ],
+   "outpost": false,
+   "setPiece": "X_CathedralSpire_A"
   },
   "Crystal_12": {
+   "order": 12,
+   "name": "Echo Caverns",
    "cell": [
     4,
     1
    ],
    "floorY": 55,
    "palette": "Crystal_Cb",
-   "order": 12,
    "prev": "Crystal_11",
-   "next": "Crystal_13"
+   "next": "Crystal_13",
+   "mechanics": [
+    "Chest",
+    "Spotlight",
+    "FlockNest"
+   ],
+   "outpost": false,
+   "setPiece": "X_CavernArch_A"
   },
   "Crystal_13": {
+   "order": 13,
+   "name": "Mirror Lake",
    "cell": [
     4,
     2
    ],
    "floorY": 60,
    "palette": "Crystal_D",
-   "order": 13,
    "prev": "Crystal_12",
-   "next": "Crystal_14"
+   "next": "Crystal_14",
+   "mechanics": [
+    "Chest",
+    "Weather"
+   ],
+   "outpost": false,
+   "setPiece": "X_MirrorLakeRim_A"
   },
   "Crystal_14": {
+   "order": 14,
+   "name": "Hoarfrost Woods",
    "cell": [
     4,
     3
    ],
    "floorY": 65,
    "palette": "Crystal_Db",
-   "order": 14,
    "prev": "Crystal_13",
-   "next": "Crystal_15"
+   "next": "Crystal_15",
+   "mechanics": [
+    "Chest"
+   ],
+   "outpost": false,
+   "setPiece": "X_GlassTree_L_B"
   },
   "Crystal_15": {
+   "order": 15,
+   "name": "Shard Quarry",
    "cell": [
     4,
     4
    ],
    "floorY": 70,
    "palette": "Crystal_D",
-   "order": 15,
    "prev": "Crystal_14",
    "next": "Crystal_16",
-   "outpost": true
+   "mechanics": [
+    "Chest",
+    "Outpost"
+   ],
+   "outpost": true,
+   "eggId": "QuarryPod",
+   "setPiece": "X_QuarryCrane_A"
   },
   "Crystal_16": {
+   "order": 16,
+   "name": "Frostbell Chapel",
    "cell": [
     3,
     4
    ],
    "floorY": 75,
    "palette": "Crystal_Db",
-   "order": 16,
    "prev": "Crystal_15",
-   "next": "Crystal_17"
+   "next": "Crystal_17",
+   "mechanics": [
+    "Chest"
+   ],
+   "outpost": false,
+   "setPiece": "X_FrostbellChapel_A"
   },
   "Crystal_17": {
+   "order": 17,
+   "name": "Glacier Stair",
    "cell": [
     3,
     3
    ],
    "floorY": 90,
    "palette": "Crystal_E",
-   "order": 17,
    "prev": "Crystal_16",
-   "next": "Crystal_18"
+   "next": "Crystal_18",
+   "mechanics": [
+    "Chest"
+   ],
+   "outpost": false,
+   "setPiece": "X_GlacierStep_A"
   },
   "Crystal_18": {
+   "order": 18,
+   "name": "Lantern Ice Caves",
    "cell": [
     3,
     2
    ],
    "floorY": 100,
    "palette": "Crystal_Eb",
-   "order": 18,
    "prev": "Crystal_17",
-   "next": "Crystal_19"
+   "next": "Crystal_19",
+   "mechanics": [
+    "Chest"
+   ],
+   "outpost": false,
+   "setPiece": "X_Crystal_XL_B"
   },
   "Crystal_19": {
+   "order": 19,
+   "name": "Starfrost Ridge",
    "cell": [
     3,
     1
    ],
    "floorY": 110,
    "palette": "Crystal_E",
-   "order": 19,
    "prev": "Crystal_18",
-   "next": "Crystal_20"
+   "next": "Crystal_20",
+   "mechanics": [
+    "Chest"
+   ],
+   "outpost": false,
+   "setPiece": "X_PrismPillar_B"
   },
   "Crystal_20": {
+   "order": 20,
+   "name": "Glass Crown",
    "cell": [
     2,
     1
    ],
    "floorY": 125,
    "palette": "Crystal_Eb",
-   "order": 20,
    "prev": "Crystal_19",
    "next": null,
-   "outpost": true
+   "mechanics": [
+    "Chest",
+    "Alpha",
+    "Outpost",
+    "Summit",
+    "FlockNest"
+   ],
+   "outpost": true,
+   "eggId": "CrownShardPod",
+   "setPiece": "L_GlassCrown_Crown"
   }
  }
 }
