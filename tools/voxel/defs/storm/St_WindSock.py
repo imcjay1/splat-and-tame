@@ -8,7 +8,7 @@ from _storm_helpers import *  # noqa: E402,F403
 
 META = {
     "name": "St_WindSock", "category": "prop", "tags": ["storm", "decor", "solid"], "island": "storm",
-    "islands": ["storm"], "size": (28, 44, 12), "budget": 1000,
+    "islands": ["storm_a", "storm_ab", "storm_b", "storm_bb", "storm_c", "storm_cb", "storm_d", "storm_db", "storm_e", "storm_eb"], "size": (28, 44, 12), "budget": 1000,
     "variants": {"A": {"cols": ("accent", "snow"), "n": 1}, "B": {"cols": ("leaf", "snow"), "n": 1}, "C": {"cols": ("accent", "leaf"), "n": 2}},
 }
 

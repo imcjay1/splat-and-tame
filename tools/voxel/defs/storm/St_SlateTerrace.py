@@ -8,7 +8,7 @@ from _storm_helpers import *  # noqa: E402,F403
 
 META = {
     "name": "St_SlateTerrace", "category": "tile", "tags": ["tile", "walkable", "storm"], "island": "storm",
-    "islands": ["storm"], "size": (32, 12, 32), "budget": 1500, "ground_y": 12,
+    "islands": ["storm_a", "storm_ab", "storm_b", "storm_bb", "storm_c", "storm_cb", "storm_d", "storm_db", "storm_e", "storm_eb"], "size": (32, 12, 32), "budget": 1500, "ground_y": 12,
     "variants": {"A": {"k": 0}, "B": {"k": 1}, "C": {"k": 2}},
 }
 
@@ -27,7 +27,6 @@ def build(g, ctx):
     g.paint(g.exposed_top(), "stone")
     g.bricks(g.is_("rock"), ("rock", "rock.shade", "rock", "stone"), length=5, height=2, seed=2)
     g.grass_cap("grass", depth=1, drip=1, under=("rock",)) if False else None
-    g.patches(g.exposed_top(), "grass", scale=4, threshold=0.66)
     sx = 6 if k != 1 else 4
     for t in range(14):
         g.box(sx + t // 3 * 2, 11, 8 + t, sx + t // 3 * 2 + 1, 12, 9 + t, "glow") if k != 2 else None

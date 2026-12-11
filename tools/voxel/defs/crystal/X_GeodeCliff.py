@@ -8,7 +8,7 @@ from _crystal_helpers import *  # noqa: E402,F403
 
 META = {
     "name": "X_GeodeCliff", "category": "cliff", "tags": ["cliff", "crystal", "solid"], "island": "crystal",
-    "islands": ["crystal"], "size": (32, 28, 12), "budget": 2500,
+    "islands": ["crystal_a", "crystal_ab", "crystal_b", "crystal_bb", "crystal_c", "crystal_cb", "crystal_d", "crystal_db", "crystal_e", "crystal_eb"], "size": (32, 28, 12), "budget": 2500,
     "variants": {"A": {"pockets": [(8, 6, 7, 9), (23, 10, 6, 8)], "role": "leaf"},
                  "B": {"pockets": [(15, 5, 12, 14)], "role": "leaf_alt"},
                  "C": {"pockets": [(6, 4, 5, 6), (16, 11, 5, 7), (26, 5, 5, 6)], "role": "leaf"}},

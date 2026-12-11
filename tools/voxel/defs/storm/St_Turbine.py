@@ -8,7 +8,7 @@ from _storm_helpers import *  # noqa: E402,F403
 
 META = {
     "name": "St_Turbine", "category": "building", "tags": ["building", "landmark", "solid", "storm"], "island": "storm",
-    "islands": ["storm"], "size": (72, 104, 40), "budget": 6000,
+    "islands": ["storm_a", "storm_ab", "storm_b", "storm_bb", "storm_c", "storm_cb", "storm_d", "storm_db", "storm_e", "storm_eb"], "size": (72, 104, 40), "budget": 6000,
     "variants": {"A": {"tip": "accent", "hub": "gold"}, "B": {"tip": "leaf_alt", "hub": "glow"}},
 }
 

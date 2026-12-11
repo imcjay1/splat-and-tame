@@ -9,7 +9,7 @@ from _storm_helpers import *  # noqa: E402,F403
 
 META = {
     "name": "St_LightningRod_M", "category": "prop", "tags": ["storm", "decor", "solid"], "island": "storm",
-    "islands": ["storm"], "size": (16, 56, 16), "budget": 1500,
+    "islands": ["storm_a", "storm_ab", "storm_b", "storm_bb", "storm_c", "storm_cb", "storm_d", "storm_db", "storm_e", "storm_eb"], "size": (16, 56, 16), "budget": 1500,
     "variants": {"A": {"kind": "pennant"}, "B": {"kind": "prongs"}, "C": {"kind": "scorch"}},
 }
 

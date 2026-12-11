@@ -10,7 +10,16 @@
   ],
   "island": "storm",
   "palettes": [
-    "storm"
+    "storm_a",
+    "storm_ab",
+    "storm_b",
+    "storm_bb",
+    "storm_c",
+    "storm_cb",
+    "storm_d",
+    "storm_db",
+    "storm_e",
+    "storm_eb"
   ],
   "voxelSize": 0.5,
   "voxels": [
@@ -66,18 +75,45 @@
   ],
   "geometryHash": "1d4f2ef271c7b76c",
   "textureHash": {
-    "storm": "1f415302c476dc29"
+    "storm_a": "9f68f6c7100db52d",
+    "storm_ab": "31cd5ce18fdf5375",
+    "storm_b": "bc9e780270aedb14",
+    "storm_bb": "79dcc378294c6a92",
+    "storm_c": "f2a6e6294905937a",
+    "storm_cb": "017efa3b0f5990c4",
+    "storm_d": "1aba3ee4bcfb62d7",
+    "storm_db": "0bfb5e2178cae76c",
+    "storm_e": "3fd518c751a1b919",
+    "storm_eb": "6bf20e91f56998e2"
   },
   "files": {
     "glb": "assets/kit/meshes/St_KnifeRidge_B.glb",
-    "texture:storm": "assets/kit/textures/St_KnifeRidge_B__storm.png",
-    "preview:storm": "assets/kit/previews/St_KnifeRidge_B__storm.png"
+    "texture:storm_a": "assets/kit/textures/St_KnifeRidge_B__storm_a.png",
+    "preview:storm_a": "assets/kit/previews/St_KnifeRidge_B__storm_a.png",
+    "texture:storm_ab": "assets/kit/textures/St_KnifeRidge_B__storm_ab.png",
+    "preview:storm_ab": "assets/kit/previews/St_KnifeRidge_B__storm_ab.png",
+    "texture:storm_b": "assets/kit/textures/St_KnifeRidge_B__storm_b.png",
+    "preview:storm_b": "assets/kit/previews/St_KnifeRidge_B__storm_b.png",
+    "texture:storm_bb": "assets/kit/textures/St_KnifeRidge_B__storm_bb.png",
+    "preview:storm_bb": "assets/kit/previews/St_KnifeRidge_B__storm_bb.png",
+    "texture:storm_c": "assets/kit/textures/St_KnifeRidge_B__storm_c.png",
+    "preview:storm_c": "assets/kit/previews/St_KnifeRidge_B__storm_c.png",
+    "texture:storm_cb": "assets/kit/textures/St_KnifeRidge_B__storm_cb.png",
+    "preview:storm_cb": "assets/kit/previews/St_KnifeRidge_B__storm_cb.png",
+    "texture:storm_d": "assets/kit/textures/St_KnifeRidge_B__storm_d.png",
+    "preview:storm_d": "assets/kit/previews/St_KnifeRidge_B__storm_d.png",
+    "texture:storm_db": "assets/kit/textures/St_KnifeRidge_B__storm_db.png",
+    "preview:storm_db": "assets/kit/previews/St_KnifeRidge_B__storm_db.png",
+    "texture:storm_e": "assets/kit/textures/St_KnifeRidge_B__storm_e.png",
+    "preview:storm_e": "assets/kit/previews/St_KnifeRidge_B__storm_e.png",
+    "texture:storm_eb": "assets/kit/textures/St_KnifeRidge_B__storm_eb.png",
+    "preview:storm_eb": "assets/kit/previews/St_KnifeRidge_B__storm_eb.png"
   },
   "timings": {
     "build": 0.002,
-    "mesh": 0.032,
-    "bake": 0.327,
-    "render": 1.7
+    "mesh": 0.061,
+    "bake": 3.083,
+    "render": 14.653
   },
   "roblox": {
     "model": null,

@@ -8,7 +8,7 @@ from _storm_helpers import *  # noqa: E402,F403
 
 META = {
     "name": "St_BounceVent", "category": "prop", "tags": ["storm", "decor", "walkable"], "island": "storm",
-    "islands": ["storm"], "size": (24, 22, 24), "budget": 1500,
+    "islands": ["storm_a", "storm_ab", "storm_b", "storm_bb", "storm_c", "storm_cb", "storm_d", "storm_db", "storm_e", "storm_eb"], "size": (24, 22, 24), "budget": 1500,
     "variants": {"A": {"k": 0}, "B": {"k": 1}, "C": {"k": 2}},
 }
 

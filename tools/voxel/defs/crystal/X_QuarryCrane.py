@@ -8,7 +8,7 @@ from _crystal_helpers import *  # noqa: E402,F403
 
 META = {
     "name": "X_QuarryCrane", "category": "building", "tags": ["building", "decor", "solid", "crystal"], "island": "crystal",
-    "islands": ["crystal"], "size": (40, 60, 24), "budget": 4000,
+    "islands": ["crystal_a", "crystal_ab", "crystal_b", "crystal_bb", "crystal_c", "crystal_cb", "crystal_d", "crystal_db", "crystal_e", "crystal_eb"], "size": (40, 60, 24), "budget": 4000,
     "variants": {"A": {"block": "leaf"}, "B": {"block": "leaf_alt"}},
 }
 

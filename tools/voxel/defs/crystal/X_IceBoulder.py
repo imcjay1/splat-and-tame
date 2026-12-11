@@ -8,7 +8,7 @@ from _crystal_helpers import *  # noqa: E402,F403
 
 META = {
     "name": "X_IceBoulder", "category": "rock", "tags": ["crystal", "rock", "solid"], "island": "crystal",
-    "islands": ["crystal"], "size": (28, 20, 24), "budget": 1600,
+    "islands": ["crystal_a", "crystal_ab", "crystal_b", "crystal_bb", "crystal_c", "crystal_cb", "crystal_d", "crystal_db", "crystal_e", "crystal_eb"], "size": (28, 20, 24), "budget": 1600,
     "variants": {"A": {"shards": 0, "streak": "stone"}, "B": {"shards": 3, "streak": "stone"}, "C": {"shards": 2, "streak": "leaf_alt"}},
 }
 

@@ -10,7 +10,16 @@
   ],
   "island": "storm",
   "palettes": [
-    "storm"
+    "storm_a",
+    "storm_ab",
+    "storm_b",
+    "storm_bb",
+    "storm_c",
+    "storm_cb",
+    "storm_d",
+    "storm_db",
+    "storm_e",
+    "storm_eb"
   ],
   "voxelSize": 0.5,
   "voxels": [
@@ -66,18 +75,45 @@
   ],
   "geometryHash": "d8b04eb5569dd594",
   "textureHash": {
-    "storm": "4393f27a8f6d1dba"
+    "storm_a": "49677a1ad4fcc116",
+    "storm_ab": "ca5672791202078f",
+    "storm_b": "4e10983b7b398ee1",
+    "storm_bb": "b487db597d54d79f",
+    "storm_c": "1ebb5f59ead3ad9b",
+    "storm_cb": "2bb54803257c0944",
+    "storm_d": "44c7725cc1c3e933",
+    "storm_db": "0b27a0a32fc5c0c6",
+    "storm_e": "c742c0579569837e",
+    "storm_eb": "60c4abc7fbaa7195"
   },
   "files": {
     "glb": "assets/kit/meshes/St_MarshReeds_A.glb",
-    "texture:storm": "assets/kit/textures/St_MarshReeds_A__storm.png",
-    "preview:storm": "assets/kit/previews/St_MarshReeds_A__storm.png"
+    "texture:storm_a": "assets/kit/textures/St_MarshReeds_A__storm_a.png",
+    "preview:storm_a": "assets/kit/previews/St_MarshReeds_A__storm_a.png",
+    "texture:storm_ab": "assets/kit/textures/St_MarshReeds_A__storm_ab.png",
+    "preview:storm_ab": "assets/kit/previews/St_MarshReeds_A__storm_ab.png",
+    "texture:storm_b": "assets/kit/textures/St_MarshReeds_A__storm_b.png",
+    "preview:storm_b": "assets/kit/previews/St_MarshReeds_A__storm_b.png",
+    "texture:storm_bb": "assets/kit/textures/St_MarshReeds_A__storm_bb.png",
+    "preview:storm_bb": "assets/kit/previews/St_MarshReeds_A__storm_bb.png",
+    "texture:storm_c": "assets/kit/textures/St_MarshReeds_A__storm_c.png",
+    "preview:storm_c": "assets/kit/previews/St_MarshReeds_A__storm_c.png",
+    "texture:storm_cb": "assets/kit/textures/St_MarshReeds_A__storm_cb.png",
+    "preview:storm_cb": "assets/kit/previews/St_MarshReeds_A__storm_cb.png",
+    "texture:storm_d": "assets/kit/textures/St_MarshReeds_A__storm_d.png",
+    "preview:storm_d": "assets/kit/previews/St_MarshReeds_A__storm_d.png",
+    "texture:storm_db": "assets/kit/textures/St_MarshReeds_A__storm_db.png",
+    "preview:storm_db": "assets/kit/previews/St_MarshReeds_A__storm_db.png",
+    "texture:storm_e": "assets/kit/textures/St_MarshReeds_A__storm_e.png",
+    "preview:storm_e": "assets/kit/previews/St_MarshReeds_A__storm_e.png",
+    "texture:storm_eb": "assets/kit/textures/St_MarshReeds_A__storm_eb.png",
+    "preview:storm_eb": "assets/kit/previews/St_MarshReeds_A__storm_eb.png"
   },
   "timings": {
     "build": 0.002,
-    "mesh": 0.001,
-    "bake": 0.035,
-    "render": 0.563
+    "mesh": 0.014,
+    "bake": 0.515,
+    "render": 6.631
   },
   "roblox": {
     "model": null,

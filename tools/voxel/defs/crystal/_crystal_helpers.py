@@ -27,13 +27,9 @@ def lay(g, x0, y, z0, x1, z1, role, cut=0):
                 g.set(ax, y, az + sz * a, None)
 
 
-RAMPS = {"leaf": ("leaf.light", "leaf", "leaf.shade"), "leaf_alt": ("leaf_alt.light", "leaf_alt", "wood"),
-         "stone": ("stone.light", "stone", "stone.shade"), "grass": ("grass.light", "grass", "grass.shade")}
-
-
 def ramp(role):
-    """(light, mid, shade). Lilac takes `wood` (a dusty violet) as its shade: leaf_alt.shade derives to a hot purple."""
-    return RAMPS.get(role, (role + ".light", role, role + ".shade"))
+    """(light, mid, shade) for any role: palettes v3 define proper .light and .shade for every role, lilac included."""
+    return (role + ".light", role, role + ".shade")
 
 
 def shard(g, cx, cz, y0, fw, h, lean=(0.0, 0.0), role="leaf", tip="trim", taper_from=0.55, lit=True, depth=None,

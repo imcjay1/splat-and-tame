@@ -11,7 +11,16 @@
   ],
   "island": "storm",
   "palettes": [
-    "storm"
+    "storm_a",
+    "storm_ab",
+    "storm_b",
+    "storm_bb",
+    "storm_c",
+    "storm_cb",
+    "storm_d",
+    "storm_db",
+    "storm_e",
+    "storm_eb"
   ],
   "voxelSize": 0.5,
   "voxels": [
@@ -81,24 +90,60 @@
       ],
       "transparency": 0.0,
       "colour": {
-        "storm": "#3FE0D0"
+        "storm_a": "#3FE0D0",
+        "storm_ab": "#3FE0D0",
+        "storm_b": "#3FE0D0",
+        "storm_bb": "#3FE0D0",
+        "storm_c": "#3FE0D0",
+        "storm_cb": "#3FE0D0",
+        "storm_d": "#3FE0D0",
+        "storm_db": "#3FE0D0",
+        "storm_e": "#3FE0D0",
+        "storm_eb": "#3FE0D0"
       }
     }
   ],
   "geometryHash": "de4693ee6ead8542",
   "textureHash": {
-    "storm": "d1beeb9c602493a2"
+    "storm_a": "62e777bf37e7fac6",
+    "storm_ab": "ccebeca2b1541b5c",
+    "storm_b": "43e55e258b15c6ef",
+    "storm_bb": "b3d162b0fd1eb496",
+    "storm_c": "b3aa15a357163e24",
+    "storm_cb": "d131d000119840c2",
+    "storm_d": "6410554932a23231",
+    "storm_db": "4a2b5d6abdd457d8",
+    "storm_e": "be42be71ad76ec7a",
+    "storm_eb": "a038636543230494"
   },
   "files": {
     "glb": "assets/kit/meshes/St_SlateSpire_C.glb",
-    "texture:storm": "assets/kit/textures/St_SlateSpire_C__storm.png",
-    "preview:storm": "assets/kit/previews/St_SlateSpire_C__storm.png"
+    "texture:storm_a": "assets/kit/textures/St_SlateSpire_C__storm_a.png",
+    "preview:storm_a": "assets/kit/previews/St_SlateSpire_C__storm_a.png",
+    "texture:storm_ab": "assets/kit/textures/St_SlateSpire_C__storm_ab.png",
+    "preview:storm_ab": "assets/kit/previews/St_SlateSpire_C__storm_ab.png",
+    "texture:storm_b": "assets/kit/textures/St_SlateSpire_C__storm_b.png",
+    "preview:storm_b": "assets/kit/previews/St_SlateSpire_C__storm_b.png",
+    "texture:storm_bb": "assets/kit/textures/St_SlateSpire_C__storm_bb.png",
+    "preview:storm_bb": "assets/kit/previews/St_SlateSpire_C__storm_bb.png",
+    "texture:storm_c": "assets/kit/textures/St_SlateSpire_C__storm_c.png",
+    "preview:storm_c": "assets/kit/previews/St_SlateSpire_C__storm_c.png",
+    "texture:storm_cb": "assets/kit/textures/St_SlateSpire_C__storm_cb.png",
+    "preview:storm_cb": "assets/kit/previews/St_SlateSpire_C__storm_cb.png",
+    "texture:storm_d": "assets/kit/textures/St_SlateSpire_C__storm_d.png",
+    "preview:storm_d": "assets/kit/previews/St_SlateSpire_C__storm_d.png",
+    "texture:storm_db": "assets/kit/textures/St_SlateSpire_C__storm_db.png",
+    "preview:storm_db": "assets/kit/previews/St_SlateSpire_C__storm_db.png",
+    "texture:storm_e": "assets/kit/textures/St_SlateSpire_C__storm_e.png",
+    "preview:storm_e": "assets/kit/previews/St_SlateSpire_C__storm_e.png",
+    "texture:storm_eb": "assets/kit/textures/St_SlateSpire_C__storm_eb.png",
+    "preview:storm_eb": "assets/kit/previews/St_SlateSpire_C__storm_eb.png"
   },
   "timings": {
-    "build": 0.029,
-    "mesh": 0.011,
-    "bake": 0.063,
-    "render": 0.312
+    "build": 0.035,
+    "mesh": 0.04,
+    "bake": 1.333,
+    "render": 6.638
   },
   "roblox": {
     "model": null,

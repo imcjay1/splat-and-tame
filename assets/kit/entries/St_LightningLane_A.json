@@ -10,7 +10,16 @@
   ],
   "island": "storm",
   "palettes": [
-    "storm"
+    "storm_a",
+    "storm_ab",
+    "storm_b",
+    "storm_bb",
+    "storm_c",
+    "storm_cb",
+    "storm_d",
+    "storm_db",
+    "storm_e",
+    "storm_eb"
   ],
   "voxelSize": 0.5,
   "voxels": [
@@ -80,24 +89,60 @@
       ],
       "transparency": 0.0,
       "colour": {
-        "storm": "#3FE0D0"
+        "storm_a": "#3FE0D0",
+        "storm_ab": "#3FE0D0",
+        "storm_b": "#3FE0D0",
+        "storm_bb": "#3FE0D0",
+        "storm_c": "#3FE0D0",
+        "storm_cb": "#3FE0D0",
+        "storm_d": "#3FE0D0",
+        "storm_db": "#3FE0D0",
+        "storm_e": "#3FE0D0",
+        "storm_eb": "#3FE0D0"
       }
     }
   ],
   "geometryHash": "b0b1f1cfdd3c38a7",
   "textureHash": {
-    "storm": "d234d4d28d489ea3"
+    "storm_a": "639e84a8d4137a5c",
+    "storm_ab": "639e84a8d4137a5c",
+    "storm_b": "fb28b762854ed79e",
+    "storm_bb": "fb28b762854ed79e",
+    "storm_c": "f1431f35b0f73952",
+    "storm_cb": "f1431f35b0f73952",
+    "storm_d": "257188997dcfc5af",
+    "storm_db": "257188997dcfc5af",
+    "storm_e": "37a5f3c013697188",
+    "storm_eb": "37a5f3c013697188"
   },
   "files": {
     "glb": "assets/kit/meshes/St_LightningLane_A.glb",
-    "texture:storm": "assets/kit/textures/St_LightningLane_A__storm.png",
-    "preview:storm": "assets/kit/previews/St_LightningLane_A__storm.png"
+    "texture:storm_a": "assets/kit/textures/St_LightningLane_A__storm_a.png",
+    "preview:storm_a": "assets/kit/previews/St_LightningLane_A__storm_a.png",
+    "texture:storm_ab": "assets/kit/textures/St_LightningLane_A__storm_ab.png",
+    "preview:storm_ab": "assets/kit/previews/St_LightningLane_A__storm_ab.png",
+    "texture:storm_b": "assets/kit/textures/St_LightningLane_A__storm_b.png",
+    "preview:storm_b": "assets/kit/previews/St_LightningLane_A__storm_b.png",
+    "texture:storm_bb": "assets/kit/textures/St_LightningLane_A__storm_bb.png",
+    "preview:storm_bb": "assets/kit/previews/St_LightningLane_A__storm_bb.png",
+    "texture:storm_c": "assets/kit/textures/St_LightningLane_A__storm_c.png",
+    "preview:storm_c": "assets/kit/previews/St_LightningLane_A__storm_c.png",
+    "texture:storm_cb": "assets/kit/textures/St_LightningLane_A__storm_cb.png",
+    "preview:storm_cb": "assets/kit/previews/St_LightningLane_A__storm_cb.png",
+    "texture:storm_d": "assets/kit/textures/St_LightningLane_A__storm_d.png",
+    "preview:storm_d": "assets/kit/previews/St_LightningLane_A__storm_d.png",
+    "texture:storm_db": "assets/kit/textures/St_LightningLane_A__storm_db.png",
+    "preview:storm_db": "assets/kit/previews/St_LightningLane_A__storm_db.png",
+    "texture:storm_e": "assets/kit/textures/St_LightningLane_A__storm_e.png",
+    "preview:storm_e": "assets/kit/previews/St_LightningLane_A__storm_e.png",
+    "texture:storm_eb": "assets/kit/textures/St_LightningLane_A__storm_eb.png",
+    "preview:storm_eb": "assets/kit/previews/St_LightningLane_A__storm_eb.png"
   },
   "timings": {
-    "build": 0.008,
-    "mesh": 0.001,
-    "bake": 0.03,
-    "render": 0.78
+    "build": 0.006,
+    "mesh": 0.002,
+    "bake": 0.298,
+    "render": 6.968
   },
   "roblox": {
     "model": null,

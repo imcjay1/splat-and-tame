@@ -8,7 +8,7 @@ from _storm_helpers import *  # noqa: E402,F403
 
 META = {
     "name": "St_CloudWisp", "category": "prop", "tags": ["storm", "decor", "cloud"], "island": "storm",
-    "islands": ["storm"], "size": (24, 12, 16), "budget": 1400,
+    "islands": ["storm_a", "storm_ab", "storm_b", "storm_bb", "storm_c", "storm_cb", "storm_d", "storm_db", "storm_e", "storm_eb"], "size": (24, 12, 16), "budget": 1400,
     "variants": {"A": {"n": 3}, "B": {"n": 4}, "C": {"n": 5}},
 }
 

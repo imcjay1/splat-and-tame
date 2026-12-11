@@ -8,7 +8,7 @@ from _storm_helpers import *  # noqa: E402,F403
 
 META = {
     "name": "St_RainOutpost", "category": "building", "tags": ["building", "storm", "solid"], "island": "storm",
-    "islands": ["storm"], "size": (40, 52, 40), "budget": 4500,
+    "islands": ["storm_a", "storm_ab", "storm_b", "storm_bb", "storm_c", "storm_cb", "storm_d", "storm_db", "storm_e", "storm_eb"], "size": (40, 52, 40), "budget": 4500,
     "variants": {"A": {"flag": True}, "B": {"flag": False}},
 }
 

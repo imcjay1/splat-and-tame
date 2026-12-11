@@ -8,7 +8,7 @@ from _storm_helpers import *  # noqa: E402,F403
 
 META = {
     "name": "St_TurbineSmall", "category": "prop", "tags": ["storm", "decor", "solid"], "island": "storm",
-    "islands": ["storm"], "size": (28, 46, 18), "budget": 2000,
+    "islands": ["storm_a", "storm_ab", "storm_b", "storm_bb", "storm_c", "storm_cb", "storm_d", "storm_db", "storm_e", "storm_eb"], "size": (28, 46, 18), "budget": 2000,
     "variants": {"A": {"t": ("snow", "trim"), "b": "snow", "tip": "accent"}, "B": {"t": ("accent", "trim"), "b": "trim", "tip": "accent"}, "C": {"t": ("stone", "rock"), "b": "trim", "tip": "leaf_alt"}},
 }
 

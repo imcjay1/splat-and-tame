@@ -11,7 +11,16 @@
   ],
   "island": "storm",
   "palettes": [
-    "storm"
+    "storm_a",
+    "storm_ab",
+    "storm_b",
+    "storm_bb",
+    "storm_c",
+    "storm_cb",
+    "storm_d",
+    "storm_db",
+    "storm_e",
+    "storm_eb"
   ],
   "voxelSize": 0.5,
   "voxels": [
@@ -81,24 +90,60 @@
       ],
       "transparency": 0.0,
       "colour": {
-        "storm": "#3FE0D0"
+        "storm_a": "#3FE0D0",
+        "storm_ab": "#3FE0D0",
+        "storm_b": "#3FE0D0",
+        "storm_bb": "#3FE0D0",
+        "storm_c": "#3FE0D0",
+        "storm_cb": "#3FE0D0",
+        "storm_d": "#3FE0D0",
+        "storm_db": "#3FE0D0",
+        "storm_e": "#3FE0D0",
+        "storm_eb": "#3FE0D0"
       }
     }
   ],
   "geometryHash": "6d93d88a4815dfbd",
   "textureHash": {
-    "storm": "52dd3e0e0b7cfa3e"
+    "storm_a": "8d026759adfac55f",
+    "storm_ab": "dbb0de47455087fc",
+    "storm_b": "206739fe062437ec",
+    "storm_bb": "79ed16b611b0ce78",
+    "storm_c": "f01596b66899db21",
+    "storm_cb": "0adc45bd718b364c",
+    "storm_d": "1e8ea63c701df72f",
+    "storm_db": "7e4185c42e65e4e4",
+    "storm_e": "8d026759adfac55f",
+    "storm_eb": "dbb0de47455087fc"
   },
   "files": {
     "glb": "assets/kit/meshes/St_CloudTree_M_A.glb",
-    "texture:storm": "assets/kit/textures/St_CloudTree_M_A__storm.png",
-    "preview:storm": "assets/kit/previews/St_CloudTree_M_A__storm.png"
+    "texture:storm_a": "assets/kit/textures/St_CloudTree_M_A__storm_a.png",
+    "preview:storm_a": "assets/kit/previews/St_CloudTree_M_A__storm_a.png",
+    "texture:storm_ab": "assets/kit/textures/St_CloudTree_M_A__storm_ab.png",
+    "preview:storm_ab": "assets/kit/previews/St_CloudTree_M_A__storm_ab.png",
+    "texture:storm_b": "assets/kit/textures/St_CloudTree_M_A__storm_b.png",
+    "preview:storm_b": "assets/kit/previews/St_CloudTree_M_A__storm_b.png",
+    "texture:storm_bb": "assets/kit/textures/St_CloudTree_M_A__storm_bb.png",
+    "preview:storm_bb": "assets/kit/previews/St_CloudTree_M_A__storm_bb.png",
+    "texture:storm_c": "assets/kit/textures/St_CloudTree_M_A__storm_c.png",
+    "preview:storm_c": "assets/kit/previews/St_CloudTree_M_A__storm_c.png",
+    "texture:storm_cb": "assets/kit/textures/St_CloudTree_M_A__storm_cb.png",
+    "preview:storm_cb": "assets/kit/previews/St_CloudTree_M_A__storm_cb.png",
+    "texture:storm_d": "assets/kit/textures/St_CloudTree_M_A__storm_d.png",
+    "preview:storm_d": "assets/kit/previews/St_CloudTree_M_A__storm_d.png",
+    "texture:storm_db": "assets/kit/textures/St_CloudTree_M_A__storm_db.png",
+    "preview:storm_db": "assets/kit/previews/St_CloudTree_M_A__storm_db.png",
+    "texture:storm_e": "assets/kit/textures/St_CloudTree_M_A__storm_e.png",
+    "preview:storm_e": "assets/kit/previews/St_CloudTree_M_A__storm_e.png",
+    "texture:storm_eb": "assets/kit/textures/St_CloudTree_M_A__storm_eb.png",
+    "preview:storm_eb": "assets/kit/previews/St_CloudTree_M_A__storm_eb.png"
   },
   "timings": {
-    "build": 0.005,
-    "mesh": 0.047,
-    "bake": 0.218,
-    "render": 0.902
+    "build": 0.01,
+    "mesh": 0.054,
+    "bake": 2.528,
+    "render": 11.312
   },
   "roblox": {
     "model": null,

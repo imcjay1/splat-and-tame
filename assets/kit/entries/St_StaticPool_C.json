@@ -10,7 +10,16 @@
   ],
   "island": "storm",
   "palettes": [
-    "storm"
+    "storm_a",
+    "storm_ab",
+    "storm_b",
+    "storm_bb",
+    "storm_c",
+    "storm_cb",
+    "storm_d",
+    "storm_db",
+    "storm_e",
+    "storm_eb"
   ],
   "voxelSize": 0.5,
   "voxels": [
@@ -80,7 +89,16 @@
       ],
       "transparency": 0.35,
       "colour": {
-        "storm": "#6EC8F0"
+        "storm_a": "#3A9AB8",
+        "storm_ab": "#3A9AB8",
+        "storm_b": "#3A9AB8",
+        "storm_bb": "#3A9AB8",
+        "storm_c": "#3A9AB8",
+        "storm_cb": "#3A9AB8",
+        "storm_d": "#3A9AB8",
+        "storm_db": "#3A9AB8",
+        "storm_e": "#3A9AB8",
+        "storm_eb": "#3A9AB8"
       }
     },
     {
@@ -100,7 +118,16 @@
       ],
       "transparency": 0.0,
       "colour": {
-        "storm": "#3FE0D0"
+        "storm_a": "#3FE0D0",
+        "storm_ab": "#3FE0D0",
+        "storm_b": "#3FE0D0",
+        "storm_bb": "#3FE0D0",
+        "storm_c": "#3FE0D0",
+        "storm_cb": "#3FE0D0",
+        "storm_d": "#3FE0D0",
+        "storm_db": "#3FE0D0",
+        "storm_e": "#3FE0D0",
+        "storm_eb": "#3FE0D0"
       }
     },
     {
@@ -120,24 +147,60 @@
       ],
       "transparency": 0.0,
       "colour": {
-        "storm": "#79E7D7"
+        "storm_a": "#80E7DD",
+        "storm_ab": "#80E7DD",
+        "storm_b": "#80E7DD",
+        "storm_bb": "#80E7DD",
+        "storm_c": "#80E7DD",
+        "storm_cb": "#80E7DD",
+        "storm_d": "#80E7DD",
+        "storm_db": "#80E7DD",
+        "storm_e": "#80E7DD",
+        "storm_eb": "#80E7DD"
       }
     }
   ],
   "geometryHash": "e07d13a77f9cf54c",
   "textureHash": {
-    "storm": "57b5a6456dc57a7b"
+    "storm_a": "7b2211a0ab123126",
+    "storm_ab": "5fe84090b80c8fe0",
+    "storm_b": "d7beae9c0f4cdd64",
+    "storm_bb": "4891bb4e6e3f8c5f",
+    "storm_c": "2e814dcc2bc0d99b",
+    "storm_cb": "d93ee44a9ca4349d",
+    "storm_d": "a0d23aba314b538d",
+    "storm_db": "c1451e9892402637",
+    "storm_e": "59246d33f74d59ea",
+    "storm_eb": "f6d657b50758384e"
   },
   "files": {
     "glb": "assets/kit/meshes/St_StaticPool_C.glb",
-    "texture:storm": "assets/kit/textures/St_StaticPool_C__storm.png",
-    "preview:storm": "assets/kit/previews/St_StaticPool_C__storm.png"
+    "texture:storm_a": "assets/kit/textures/St_StaticPool_C__storm_a.png",
+    "preview:storm_a": "assets/kit/previews/St_StaticPool_C__storm_a.png",
+    "texture:storm_ab": "assets/kit/textures/St_StaticPool_C__storm_ab.png",
+    "preview:storm_ab": "assets/kit/previews/St_StaticPool_C__storm_ab.png",
+    "texture:storm_b": "assets/kit/textures/St_StaticPool_C__storm_b.png",
+    "preview:storm_b": "assets/kit/previews/St_StaticPool_C__storm_b.png",
+    "texture:storm_bb": "assets/kit/textures/St_StaticPool_C__storm_bb.png",
+    "preview:storm_bb": "assets/kit/previews/St_StaticPool_C__storm_bb.png",
+    "texture:storm_c": "assets/kit/textures/St_StaticPool_C__storm_c.png",
+    "preview:storm_c": "assets/kit/previews/St_StaticPool_C__storm_c.png",
+    "texture:storm_cb": "assets/kit/textures/St_StaticPool_C__storm_cb.png",
+    "preview:storm_cb": "assets/kit/previews/St_StaticPool_C__storm_cb.png",
+    "texture:storm_d": "assets/kit/textures/St_StaticPool_C__storm_d.png",
+    "preview:storm_d": "assets/kit/previews/St_StaticPool_C__storm_d.png",
+    "texture:storm_db": "assets/kit/textures/St_StaticPool_C__storm_db.png",
+    "preview:storm_db": "assets/kit/previews/St_StaticPool_C__storm_db.png",
+    "texture:storm_e": "assets/kit/textures/St_StaticPool_C__storm_e.png",
+    "preview:storm_e": "assets/kit/previews/St_StaticPool_C__storm_e.png",
+    "texture:storm_eb": "assets/kit/textures/St_StaticPool_C__storm_eb.png",
+    "preview:storm_eb": "assets/kit/previews/St_StaticPool_C__storm_eb.png"
   },
   "timings": {
-    "build": 0.001,
-    "mesh": 0.01,
-    "bake": 0.027,
-    "render": 0.644
+    "build": 0.002,
+    "mesh": 0.023,
+    "bake": 0.302,
+    "render": 7.372
   },
   "roblox": {
     "model": null,

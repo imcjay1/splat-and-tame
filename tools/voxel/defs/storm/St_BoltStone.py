@@ -9,7 +9,7 @@ from _storm_helpers import *  # noqa: E402,F403
 
 META = {
     "name": "St_BoltStone", "category": "rock", "tags": ["rock", "storm", "solid"], "island": "storm",
-    "islands": ["storm"], "size": (28, 22, 26), "budget": 2000,
+    "islands": ["storm_a", "storm_ab", "storm_b", "storm_bb", "storm_c", "storm_cb", "storm_d", "storm_db", "storm_e", "storm_eb"], "size": (28, 22, 26), "budget": 2000,
     "variants": {"A": {"cracks": 1, "split": False}, "B": {"cracks": 2, "split": True}, "C": {"cracks": 1, "split": False, "debris": True}},
 }
 

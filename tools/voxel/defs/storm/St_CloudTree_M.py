@@ -8,7 +8,7 @@ from _storm_helpers import *  # noqa: E402,F403
 
 META = {
     "name": "St_CloudTree_M", "category": "foliage", "tags": ["tree", "storm", "decor", "solid-trunk"], "island": "storm",
-    "islands": ["storm"], "size": (32, 52, 32), "budget": 3000,
+    "islands": ["storm_a", "storm_ab", "storm_b", "storm_bb", "storm_c", "storm_cb", "storm_d", "storm_db", "storm_e", "storm_eb"], "size": (32, 52, 32), "budget": 3000,
     "variants": {"A": {"tones": ["wisp", "light", "wisp"]}, "B": {"tones": ["dark", "wisp", "dark"]}, "C": {"tones": ["light", "dark", "wisp"]}},
 }
 

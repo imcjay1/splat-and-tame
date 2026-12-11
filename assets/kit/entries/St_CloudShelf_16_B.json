@@ -11,7 +11,16 @@
   ],
   "island": "storm",
   "palettes": [
-    "storm"
+    "storm_a",
+    "storm_ab",
+    "storm_b",
+    "storm_bb",
+    "storm_c",
+    "storm_cb",
+    "storm_d",
+    "storm_db",
+    "storm_e",
+    "storm_eb"
   ],
   "voxelSize": 0.5,
   "voxels": [
@@ -67,18 +76,45 @@
   ],
   "geometryHash": "2db91719613de3f4",
   "textureHash": {
-    "storm": "b34a762fa1c293c3"
+    "storm_a": "da8387df6a389d11",
+    "storm_ab": "da8387df6a389d11",
+    "storm_b": "da8387df6a389d11",
+    "storm_bb": "da8387df6a389d11",
+    "storm_c": "da8387df6a389d11",
+    "storm_cb": "da8387df6a389d11",
+    "storm_d": "da8387df6a389d11",
+    "storm_db": "da8387df6a389d11",
+    "storm_e": "da8387df6a389d11",
+    "storm_eb": "da8387df6a389d11"
   },
   "files": {
     "glb": "assets/kit/meshes/St_CloudShelf_16_B.glb",
-    "texture:storm": "assets/kit/textures/St_CloudShelf_16_B__storm.png",
-    "preview:storm": "assets/kit/previews/St_CloudShelf_16_B__storm.png"
+    "texture:storm_a": "assets/kit/textures/St_CloudShelf_16_B__storm_a.png",
+    "preview:storm_a": "assets/kit/previews/St_CloudShelf_16_B__storm_a.png",
+    "texture:storm_ab": "assets/kit/textures/St_CloudShelf_16_B__storm_ab.png",
+    "preview:storm_ab": "assets/kit/previews/St_CloudShelf_16_B__storm_ab.png",
+    "texture:storm_b": "assets/kit/textures/St_CloudShelf_16_B__storm_b.png",
+    "preview:storm_b": "assets/kit/previews/St_CloudShelf_16_B__storm_b.png",
+    "texture:storm_bb": "assets/kit/textures/St_CloudShelf_16_B__storm_bb.png",
+    "preview:storm_bb": "assets/kit/previews/St_CloudShelf_16_B__storm_bb.png",
+    "texture:storm_c": "assets/kit/textures/St_CloudShelf_16_B__storm_c.png",
+    "preview:storm_c": "assets/kit/previews/St_CloudShelf_16_B__storm_c.png",
+    "texture:storm_cb": "assets/kit/textures/St_CloudShelf_16_B__storm_cb.png",
+    "preview:storm_cb": "assets/kit/previews/St_CloudShelf_16_B__storm_cb.png",
+    "texture:storm_d": "assets/kit/textures/St_CloudShelf_16_B__storm_d.png",
+    "preview:storm_d": "assets/kit/previews/St_CloudShelf_16_B__storm_d.png",
+    "texture:storm_db": "assets/kit/textures/St_CloudShelf_16_B__storm_db.png",
+    "preview:storm_db": "assets/kit/previews/St_CloudShelf_16_B__storm_db.png",
+    "texture:storm_e": "assets/kit/textures/St_CloudShelf_16_B__storm_e.png",
+    "preview:storm_e": "assets/kit/previews/St_CloudShelf_16_B__storm_e.png",
+    "texture:storm_eb": "assets/kit/textures/St_CloudShelf_16_B__storm_eb.png",
+    "preview:storm_eb": "assets/kit/previews/St_CloudShelf_16_B__storm_eb.png"
   },
   "timings": {
-    "build": 0.002,
-    "mesh": 0.019,
-    "bake": 0.139,
-    "render": 1.044
+    "build": 0.003,
+    "mesh": 0.011,
+    "bake": 1.43,
+    "render": 9.49
   },
   "roblox": {
     "model": null,

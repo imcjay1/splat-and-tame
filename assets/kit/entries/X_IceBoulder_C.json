@@ -10,7 +10,16 @@
   ],
   "island": "crystal",
   "palettes": [
-    "crystal"
+    "crystal_a",
+    "crystal_ab",
+    "crystal_b",
+    "crystal_bb",
+    "crystal_c",
+    "crystal_cb",
+    "crystal_d",
+    "crystal_db",
+    "crystal_e",
+    "crystal_eb"
   ],
   "voxelSize": 0.5,
   "voxels": [
@@ -66,18 +75,45 @@
   ],
   "geometryHash": "0fc2c4a7b399f6b1",
   "textureHash": {
-    "crystal": "44b10faa9c00a6ea"
+    "crystal_a": "4cbf039e3f5c3c9e",
+    "crystal_ab": "7e2bcc157f3c8517",
+    "crystal_b": "fb0fe983784740df",
+    "crystal_bb": "a2b43e70c5608d6c",
+    "crystal_c": "19189c0f92c16c55",
+    "crystal_cb": "f36ed607898ad08c",
+    "crystal_d": "0c35adb1c2f4f875",
+    "crystal_db": "1ca32054a24ba956",
+    "crystal_e": "20c242f54e4f9295",
+    "crystal_eb": "cd7fb9bea47b99d9"
   },
   "files": {
     "glb": "assets/kit/meshes/X_IceBoulder_C.glb",
-    "texture:crystal": "assets/kit/textures/X_IceBoulder_C__crystal.png",
-    "preview:crystal": "assets/kit/previews/X_IceBoulder_C__crystal.png"
+    "texture:crystal_a": "assets/kit/textures/X_IceBoulder_C__crystal_a.png",
+    "preview:crystal_a": "assets/kit/previews/X_IceBoulder_C__crystal_a.png",
+    "texture:crystal_ab": "assets/kit/textures/X_IceBoulder_C__crystal_ab.png",
+    "preview:crystal_ab": "assets/kit/previews/X_IceBoulder_C__crystal_ab.png",
+    "texture:crystal_b": "assets/kit/textures/X_IceBoulder_C__crystal_b.png",
+    "preview:crystal_b": "assets/kit/previews/X_IceBoulder_C__crystal_b.png",
+    "texture:crystal_bb": "assets/kit/textures/X_IceBoulder_C__crystal_bb.png",
+    "preview:crystal_bb": "assets/kit/previews/X_IceBoulder_C__crystal_bb.png",
+    "texture:crystal_c": "assets/kit/textures/X_IceBoulder_C__crystal_c.png",
+    "preview:crystal_c": "assets/kit/previews/X_IceBoulder_C__crystal_c.png",
+    "texture:crystal_cb": "assets/kit/textures/X_IceBoulder_C__crystal_cb.png",
+    "preview:crystal_cb": "assets/kit/previews/X_IceBoulder_C__crystal_cb.png",
+    "texture:crystal_d": "assets/kit/textures/X_IceBoulder_C__crystal_d.png",
+    "preview:crystal_d": "assets/kit/previews/X_IceBoulder_C__crystal_d.png",
+    "texture:crystal_db": "assets/kit/textures/X_IceBoulder_C__crystal_db.png",
+    "preview:crystal_db": "assets/kit/previews/X_IceBoulder_C__crystal_db.png",
+    "texture:crystal_e": "assets/kit/textures/X_IceBoulder_C__crystal_e.png",
+    "preview:crystal_e": "assets/kit/previews/X_IceBoulder_C__crystal_e.png",
+    "texture:crystal_eb": "assets/kit/textures/X_IceBoulder_C__crystal_eb.png",
+    "preview:crystal_eb": "assets/kit/previews/X_IceBoulder_C__crystal_eb.png"
   },
   "timings": {
-    "build": 0.067,
+    "build": 0.012,
     "mesh": 0.003,
-    "bake": 0.178,
-    "render": 1.106
+    "bake": 0.374,
+    "render": 2.391
   },
   "roblox": {
     "model": null,

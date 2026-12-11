@@ -8,7 +8,7 @@ from _crystal_helpers import *  # noqa: E402,F403
 
 META = {
     "name": "X_ShardFence_Run", "category": "fence", "tags": ["fence", "boundary", "crystal"], "island": "crystal",
-    "islands": ["crystal"], "size": (32, 16, 4), "budget": 800,
+    "islands": ["crystal_a", "crystal_ab", "crystal_b", "crystal_bb", "crystal_c", "crystal_cb", "crystal_d", "crystal_db", "crystal_e", "crystal_eb"], "size": (32, 16, 4), "budget": 800,
     "variants": {"A": {"roles": ["leaf", "leaf_alt"]}, "B": {"roles": ["leaf_alt", "leaf"]}},
 }
 

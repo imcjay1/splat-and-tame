@@ -8,7 +8,7 @@ from _storm_helpers import *  # noqa: E402,F403
 
 META = {
     "name": "St_SlateSpire", "category": "rock", "tags": ["rock", "storm", "solid", "landmark"], "island": "storm",
-    "islands": ["storm"], "size": (24, 72, 24), "budget": 2500,
+    "islands": ["storm_a", "storm_ab", "storm_b", "storm_bb", "storm_c", "storm_cb", "storm_d", "storm_db", "storm_e", "storm_eb"], "size": (24, 72, 24), "budget": 2500,
     "variants": {"A": {"kind": "single"}, "B": {"kind": "twin"}, "C": {"kind": "broken"}},
 }
 

@@ -11,7 +11,16 @@
   ],
   "island": "crystal",
   "palettes": [
-    "crystal"
+    "crystal_a",
+    "crystal_ab",
+    "crystal_b",
+    "crystal_bb",
+    "crystal_c",
+    "crystal_cb",
+    "crystal_d",
+    "crystal_db",
+    "crystal_e",
+    "crystal_eb"
   ],
   "voxelSize": 0.5,
   "voxels": [
@@ -81,24 +90,60 @@
       ],
       "transparency": 0.0,
       "colour": {
-        "crystal": "#9AD8FF"
+        "crystal_a": "#9AD8FF",
+        "crystal_ab": "#9AD8FF",
+        "crystal_b": "#9AD8FF",
+        "crystal_bb": "#9AD8FF",
+        "crystal_c": "#9AD8FF",
+        "crystal_cb": "#9AD8FF",
+        "crystal_d": "#9AD8FF",
+        "crystal_db": "#9AD8FF",
+        "crystal_e": "#C9E8FF",
+        "crystal_eb": "#C9E8FF"
       }
     }
   ],
   "geometryHash": "797872c870c0d544",
   "textureHash": {
-    "crystal": "6e61319d60c0af4e"
+    "crystal_a": "47aebb3791a5fb09",
+    "crystal_ab": "cca7355e02098294",
+    "crystal_b": "cdbae8336d03a987",
+    "crystal_bb": "4763c360c8b3dca8",
+    "crystal_c": "bc12eaa2a4f75395",
+    "crystal_cb": "3fe9f5991988762f",
+    "crystal_d": "6690ca7a64e38e91",
+    "crystal_db": "84ffc9e5b98ceab9",
+    "crystal_e": "1bd866961734c94e",
+    "crystal_eb": "75a19f0615638141"
   },
   "files": {
     "glb": "assets/kit/meshes/X_FrostbellChapel_A.glb",
-    "texture:crystal": "assets/kit/textures/X_FrostbellChapel_A__crystal.png",
-    "preview:crystal": "assets/kit/previews/X_FrostbellChapel_A__crystal.png"
+    "texture:crystal_a": "assets/kit/textures/X_FrostbellChapel_A__crystal_a.png",
+    "preview:crystal_a": "assets/kit/previews/X_FrostbellChapel_A__crystal_a.png",
+    "texture:crystal_ab": "assets/kit/textures/X_FrostbellChapel_A__crystal_ab.png",
+    "preview:crystal_ab": "assets/kit/previews/X_FrostbellChapel_A__crystal_ab.png",
+    "texture:crystal_b": "assets/kit/textures/X_FrostbellChapel_A__crystal_b.png",
+    "preview:crystal_b": "assets/kit/previews/X_FrostbellChapel_A__crystal_b.png",
+    "texture:crystal_bb": "assets/kit/textures/X_FrostbellChapel_A__crystal_bb.png",
+    "preview:crystal_bb": "assets/kit/previews/X_FrostbellChapel_A__crystal_bb.png",
+    "texture:crystal_c": "assets/kit/textures/X_FrostbellChapel_A__crystal_c.png",
+    "preview:crystal_c": "assets/kit/previews/X_FrostbellChapel_A__crystal_c.png",
+    "texture:crystal_cb": "assets/kit/textures/X_FrostbellChapel_A__crystal_cb.png",
+    "preview:crystal_cb": "assets/kit/previews/X_FrostbellChapel_A__crystal_cb.png",
+    "texture:crystal_d": "assets/kit/textures/X_FrostbellChapel_A__crystal_d.png",
+    "preview:crystal_d": "assets/kit/previews/X_FrostbellChapel_A__crystal_d.png",
+    "texture:crystal_db": "assets/kit/textures/X_FrostbellChapel_A__crystal_db.png",
+    "preview:crystal_db": "assets/kit/previews/X_FrostbellChapel_A__crystal_db.png",
+    "texture:crystal_e": "assets/kit/textures/X_FrostbellChapel_A__crystal_e.png",
+    "preview:crystal_e": "assets/kit/previews/X_FrostbellChapel_A__crystal_e.png",
+    "texture:crystal_eb": "assets/kit/textures/X_FrostbellChapel_A__crystal_eb.png",
+    "preview:crystal_eb": "assets/kit/previews/X_FrostbellChapel_A__crystal_eb.png"
   },
   "timings": {
-    "build": 0.622,
-    "mesh": 0.207,
-    "bake": 0.666,
-    "render": 3.044
+    "build": 0.079,
+    "mesh": 0.041,
+    "bake": 0.89,
+    "render": 5.278
   },
   "roblox": {
     "model": null,

@@ -17,8 +17,8 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(HERE)))
 from _crystal_helpers import lay, glow_dots, edge_hi  # noqa: E402,F401
 from voxkit import noise  # noqa: E402,F401
 
-TONES = {"light": ("snow", "trim", "stone.light"), "dark": ("stone.light", "stone", "rock"),
-         "wisp": ("trim", "leaf.light", "leaf"), "mist": ("trim", "stone.light", "stone")}
+TONES = {"light": ("cloud.light", "cloud", "cloud.shade"), "dark": ("cloud_grey.light", "cloud_grey", "cloud_dark"),
+         "wisp": ("cloud", "leaf.light", "leaf"), "mist": ("cloud", "cloud_grey.light", "cloud_grey")}
 
 
 def puff(g, cx, cy, cz, rx, ry, rz, tone="light", ry_down=None, q=2, cut=3, flat_top=False):

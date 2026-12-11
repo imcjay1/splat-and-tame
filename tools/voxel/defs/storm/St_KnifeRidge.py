@@ -8,7 +8,7 @@ from _storm_helpers import *  # noqa: E402,F403
 
 META = {
     "name": "St_KnifeRidge", "category": "cliff", "tags": ["cliff", "storm", "solid"], "island": "storm",
-    "islands": ["storm"], "size": (64, 44, 28), "budget": 3500,
+    "islands": ["storm_a", "storm_ab", "storm_b", "storm_bb", "storm_c", "storm_cb", "storm_d", "storm_db", "storm_e", "storm_eb"], "size": (64, 44, 28), "budget": 3500,
     "variants": {"A": {"k": 0}, "B": {"k": 1}, "C": {"k": 2}},
 }
 

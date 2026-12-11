@@ -8,7 +8,7 @@ from _crystal_helpers import *  # noqa: E402,F403
 
 META = {
     "name": "X_Crystal_M", "category": "rock", "tags": ["crystal", "decor", "solid"], "island": "crystal",
-    "islands": ["crystal"], "size": (24, 34, 24), "budget": 1800,
+    "islands": ["crystal_a", "crystal_ab", "crystal_b", "crystal_bb", "crystal_c", "crystal_cb", "crystal_d", "crystal_db", "crystal_e", "crystal_eb"], "size": (24, 34, 24), "budget": 1800,
     "variants": {"A": {"roles": ["leaf"] * 5, "n": 4}, "B": {"roles": ["leaf_alt"] * 5, "n": 4}, "C": {"roles": ["leaf", "leaf_alt", "leaf", "leaf_alt", "leaf"], "n": 5}},
 }
 

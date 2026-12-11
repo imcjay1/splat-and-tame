@@ -10,7 +10,16 @@
   ],
   "island": "crystal",
   "palettes": [
-    "crystal"
+    "crystal_a",
+    "crystal_ab",
+    "crystal_b",
+    "crystal_bb",
+    "crystal_c",
+    "crystal_cb",
+    "crystal_d",
+    "crystal_db",
+    "crystal_e",
+    "crystal_eb"
   ],
   "voxelSize": 0.5,
   "voxels": [
@@ -80,24 +89,60 @@
       ],
       "transparency": 0.0,
       "colour": {
-        "crystal": "#9AD8FF"
+        "crystal_a": "#9AD8FF",
+        "crystal_ab": "#9AD8FF",
+        "crystal_b": "#9AD8FF",
+        "crystal_bb": "#9AD8FF",
+        "crystal_c": "#9AD8FF",
+        "crystal_cb": "#9AD8FF",
+        "crystal_d": "#9AD8FF",
+        "crystal_db": "#9AD8FF",
+        "crystal_e": "#C9E8FF",
+        "crystal_eb": "#C9E8FF"
       }
     }
   ],
   "geometryHash": "a5058d700df93589",
   "textureHash": {
-    "crystal": "84b885bba1649aa1"
+    "crystal_a": "96eff7db36d3a08a",
+    "crystal_ab": "bb642071a56eedf7",
+    "crystal_b": "1bacab569a2a419e",
+    "crystal_bb": "376c30e9d2f7bddd",
+    "crystal_c": "d511bc7ec920181e",
+    "crystal_cb": "a219231069393118",
+    "crystal_d": "185b4e6f174c7856",
+    "crystal_db": "ec5f2588a66c9ae1",
+    "crystal_e": "a99dc65eb20011e5",
+    "crystal_eb": "f04a8756212e6f4c"
   },
   "files": {
     "glb": "assets/kit/meshes/X_Crystal_L_C.glb",
-    "texture:crystal": "assets/kit/textures/X_Crystal_L_C__crystal.png",
-    "preview:crystal": "assets/kit/previews/X_Crystal_L_C__crystal.png"
+    "texture:crystal_a": "assets/kit/textures/X_Crystal_L_C__crystal_a.png",
+    "preview:crystal_a": "assets/kit/previews/X_Crystal_L_C__crystal_a.png",
+    "texture:crystal_ab": "assets/kit/textures/X_Crystal_L_C__crystal_ab.png",
+    "preview:crystal_ab": "assets/kit/previews/X_Crystal_L_C__crystal_ab.png",
+    "texture:crystal_b": "assets/kit/textures/X_Crystal_L_C__crystal_b.png",
+    "preview:crystal_b": "assets/kit/previews/X_Crystal_L_C__crystal_b.png",
+    "texture:crystal_bb": "assets/kit/textures/X_Crystal_L_C__crystal_bb.png",
+    "preview:crystal_bb": "assets/kit/previews/X_Crystal_L_C__crystal_bb.png",
+    "texture:crystal_c": "assets/kit/textures/X_Crystal_L_C__crystal_c.png",
+    "preview:crystal_c": "assets/kit/previews/X_Crystal_L_C__crystal_c.png",
+    "texture:crystal_cb": "assets/kit/textures/X_Crystal_L_C__crystal_cb.png",
+    "preview:crystal_cb": "assets/kit/previews/X_Crystal_L_C__crystal_cb.png",
+    "texture:crystal_d": "assets/kit/textures/X_Crystal_L_C__crystal_d.png",
+    "preview:crystal_d": "assets/kit/previews/X_Crystal_L_C__crystal_d.png",
+    "texture:crystal_db": "assets/kit/textures/X_Crystal_L_C__crystal_db.png",
+    "preview:crystal_db": "assets/kit/previews/X_Crystal_L_C__crystal_db.png",
+    "texture:crystal_e": "assets/kit/textures/X_Crystal_L_C__crystal_e.png",
+    "preview:crystal_e": "assets/kit/previews/X_Crystal_L_C__crystal_e.png",
+    "texture:crystal_eb": "assets/kit/textures/X_Crystal_L_C__crystal_eb.png",
+    "preview:crystal_eb": "assets/kit/previews/X_Crystal_L_C__crystal_eb.png"
   },
   "timings": {
-    "build": 0.159,
-    "mesh": 0.22,
-    "bake": 0.847,
-    "render": 1.967
+    "build": 0.013,
+    "mesh": 0.031,
+    "bake": 1.078,
+    "render": 3.103
   },
   "roblox": {
     "model": null,

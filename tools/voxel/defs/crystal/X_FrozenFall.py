@@ -8,7 +8,7 @@ from _crystal_helpers import *  # noqa: E402,F403
 
 META = {
     "name": "X_FrozenFall", "category": "cliff", "tags": ["crystal", "cliff", "waterfall", "solid"], "island": "crystal",
-    "islands": ["crystal"], "size": (16, 68, 16), "budget": 2500,
+    "islands": ["crystal_a", "crystal_ab", "crystal_b", "crystal_bb", "crystal_c", "crystal_cb", "crystal_d", "crystal_db", "crystal_e", "crystal_eb"], "size": (16, 68, 16), "budget": 2500,
     "variants": {"A": {"vein": None, "trickle": False}, "B": {"vein": "leaf_alt", "trickle": False}, "C": {"vein": None, "trickle": True}},
 }
 

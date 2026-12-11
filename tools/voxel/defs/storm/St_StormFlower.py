@@ -8,7 +8,7 @@ from _storm_helpers import *  # noqa: E402,F403
 
 META = {
     "name": "St_StormFlower", "category": "prop", "tags": ["storm", "decor"], "island": "storm",
-    "islands": ["storm"], "size": (16, 22, 16), "budget": 1000,
+    "islands": ["storm_a", "storm_ab", "storm_b", "storm_bb", "storm_c", "storm_cb", "storm_d", "storm_db", "storm_e", "storm_eb"], "size": (16, 22, 16), "budget": 1000,
     "variants": {"A": {"roles": ["accent"], "n": 1}, "B": {"roles": ["flower_b"], "n": 1}, "C": {"roles": ["accent", "flower_b"], "n": 3}},
 }
 

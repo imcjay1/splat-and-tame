@@ -7,7 +7,7 @@ from _crystal_helpers import *  # noqa: E402,F403
 
 META = {
     "name": "X_FrostPine_L", "category": "foliage", "tags": ["tree", "crystal", "decor", "solid-trunk"], "island": "crystal",
-    "islands": ["crystal"], "size": (32, 62, 32), "budget": 3000,
+    "islands": ["crystal_a", "crystal_ab", "crystal_b", "crystal_bb", "crystal_c", "crystal_cb", "crystal_d", "crystal_db", "crystal_e", "crystal_eb"], "size": (32, 62, 32), "budget": 3000,
     "variants": {"A": {"role": "leaf"}, "B": {"role": "leaf_alt"}},
 }
 

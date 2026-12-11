@@ -8,7 +8,7 @@ from _storm_helpers import *  # noqa: E402,F403
 
 META = {
     "name": "St_CloudTerrace", "category": "tile", "tags": ["tile", "walkable", "cloud", "storm"], "island": "storm",
-    "islands": ["storm"], "size": (32, 14, 32), "budget": 1800, "ground_y": 12,
+    "islands": ["storm_a", "storm_ab", "storm_b", "storm_bb", "storm_c", "storm_cb", "storm_d", "storm_db", "storm_e", "storm_eb"], "size": (32, 14, 32), "budget": 1800, "ground_y": 12,
     "variants": {"A": {"k": 0}, "B": {"k": 1}, "C": {"k": 2}},
 }
 

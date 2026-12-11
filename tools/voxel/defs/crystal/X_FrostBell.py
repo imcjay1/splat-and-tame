@@ -8,7 +8,7 @@ from _crystal_helpers import *  # noqa: E402,F403
 
 META = {
     "name": "X_FrostBell", "category": "prop", "tags": ["crystal", "decor", "solid"], "island": "crystal",
-    "islands": ["crystal"], "size": (20, 32, 12), "budget": 1500,
+    "islands": ["crystal_a", "crystal_ab", "crystal_b", "crystal_bb", "crystal_c", "crystal_cb", "crystal_d", "crystal_db", "crystal_e", "crystal_eb"], "size": (20, 32, 12), "budget": 1500,
     "variants": {"A": {"bell": "gold", "post": "leaf"}, "B": {"bell": "leaf.light", "post": "leaf_alt"}, "C": {"bell": "gold", "post": "leaf_alt"}},
 }
 

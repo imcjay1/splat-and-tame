@@ -9,7 +9,7 @@ from _storm_helpers import *  # noqa: E402,F403
 
 META = {
     "name": "St_CycloneRing", "category": "prop", "tags": ["storm", "decor", "solid"], "island": "storm",
-    "islands": ["storm"], "size": (48, 22, 48), "budget": 3800,
+    "islands": ["storm_a", "storm_ab", "storm_b", "storm_bb", "storm_c", "storm_cb", "storm_d", "storm_db", "storm_e", "storm_eb"], "size": (48, 22, 48), "budget": 3800,
     "variants": {"A": {"gap": 0, "tip": "stone.light"}, "B": {"gap": 4, "tip": "stone.light"}, "C": {"gap": 0, "tip": "accent"}},
 }
 

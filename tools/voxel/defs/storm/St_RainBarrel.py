@@ -8,7 +8,7 @@ from _storm_helpers import *  # noqa: E402,F403
 
 META = {
     "name": "St_RainBarrel", "category": "prop", "tags": ["storm", "decor", "solid"], "island": "storm",
-    "islands": ["storm"], "size": (20, 14, 20), "budget": 1200,
+    "islands": ["storm_a", "storm_ab", "storm_b", "storm_bb", "storm_c", "storm_cb", "storm_d", "storm_db", "storm_e", "storm_eb"], "size": (20, 14, 20), "budget": 1200,
     "variants": {"A": {"k": "full"}, "B": {"k": "lid"}, "C": {"k": "two"}},
 }
 

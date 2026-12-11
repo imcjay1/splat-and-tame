@@ -9,7 +9,16 @@
   ],
   "island": "crystal",
   "palettes": [
-    "crystal"
+    "crystal_a",
+    "crystal_ab",
+    "crystal_b",
+    "crystal_bb",
+    "crystal_c",
+    "crystal_cb",
+    "crystal_d",
+    "crystal_db",
+    "crystal_e",
+    "crystal_eb"
   ],
   "voxelSize": 0.5,
   "voxels": [
@@ -65,18 +74,45 @@
   ],
   "geometryHash": "aeb62f17f06bbe3b",
   "textureHash": {
-    "crystal": "021d6434cb3bc53b"
+    "crystal_a": "91e0b0d79e736d4a",
+    "crystal_ab": "569fcd203963061e",
+    "crystal_b": "4d95b26b4d0c54a8",
+    "crystal_bb": "94ce3610240ad028",
+    "crystal_c": "0dbe4d9b1f2d1a6d",
+    "crystal_cb": "9d5beac03386d241",
+    "crystal_d": "dfed8c1cf71d66b5",
+    "crystal_db": "65af264d69349a35",
+    "crystal_e": "2d9df6fb020827d5",
+    "crystal_eb": "c7b348c6616d1731"
   },
   "files": {
     "glb": "assets/kit/meshes/X_Sledge_C.glb",
-    "texture:crystal": "assets/kit/textures/X_Sledge_C__crystal.png",
-    "preview:crystal": "assets/kit/previews/X_Sledge_C__crystal.png"
+    "texture:crystal_a": "assets/kit/textures/X_Sledge_C__crystal_a.png",
+    "preview:crystal_a": "assets/kit/previews/X_Sledge_C__crystal_a.png",
+    "texture:crystal_ab": "assets/kit/textures/X_Sledge_C__crystal_ab.png",
+    "preview:crystal_ab": "assets/kit/previews/X_Sledge_C__crystal_ab.png",
+    "texture:crystal_b": "assets/kit/textures/X_Sledge_C__crystal_b.png",
+    "preview:crystal_b": "assets/kit/previews/X_Sledge_C__crystal_b.png",
+    "texture:crystal_bb": "assets/kit/textures/X_Sledge_C__crystal_bb.png",
+    "preview:crystal_bb": "assets/kit/previews/X_Sledge_C__crystal_bb.png",
+    "texture:crystal_c": "assets/kit/textures/X_Sledge_C__crystal_c.png",
+    "preview:crystal_c": "assets/kit/previews/X_Sledge_C__crystal_c.png",
+    "texture:crystal_cb": "assets/kit/textures/X_Sledge_C__crystal_cb.png",
+    "preview:crystal_cb": "assets/kit/previews/X_Sledge_C__crystal_cb.png",
+    "texture:crystal_d": "assets/kit/textures/X_Sledge_C__crystal_d.png",
+    "preview:crystal_d": "assets/kit/previews/X_Sledge_C__crystal_d.png",
+    "texture:crystal_db": "assets/kit/textures/X_Sledge_C__crystal_db.png",
+    "preview:crystal_db": "assets/kit/previews/X_Sledge_C__crystal_db.png",
+    "texture:crystal_e": "assets/kit/textures/X_Sledge_C__crystal_e.png",
+    "preview:crystal_e": "assets/kit/previews/X_Sledge_C__crystal_e.png",
+    "texture:crystal_eb": "assets/kit/textures/X_Sledge_C__crystal_eb.png",
+    "preview:crystal_eb": "assets/kit/previews/X_Sledge_C__crystal_eb.png"
   },
   "timings": {
     "build": 0.001,
-    "mesh": 0.005,
-    "bake": 0.018,
-    "render": 0.356
+    "mesh": 0.001,
+    "bake": 0.489,
+    "render": 10.401
   },
   "roblox": {
     "model": null,

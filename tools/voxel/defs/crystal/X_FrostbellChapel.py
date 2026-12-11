@@ -9,7 +9,7 @@ from _crystal_helpers import *  # noqa: E402,F403
 
 META = {
     "name": "X_FrostbellChapel", "category": "building", "tags": ["building", "landmark", "solid", "crystal"], "island": "crystal",
-    "islands": ["crystal"], "size": (44, 72, 60), "budget": 8000,
+    "islands": ["crystal_a", "crystal_ab", "crystal_b", "crystal_bb", "crystal_c", "crystal_cb", "crystal_d", "crystal_db", "crystal_e", "crystal_eb"], "size": (44, 72, 60), "budget": 8000,
     "variants": {"A": {"roof": ("roof", "roof.light", "roof.shade"), "cry": ("leaf", "leaf_alt")},
                  "B": {"roof": ("leaf", "leaf.light", "leaf.shade"), "cry": ("leaf_alt", "leaf")}},
 }

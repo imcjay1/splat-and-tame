@@ -11,7 +11,16 @@
   ],
   "island": "crystal",
   "palettes": [
-    "crystal"
+    "crystal_a",
+    "crystal_ab",
+    "crystal_b",
+    "crystal_bb",
+    "crystal_c",
+    "crystal_cb",
+    "crystal_d",
+    "crystal_db",
+    "crystal_e",
+    "crystal_eb"
   ],
   "voxelSize": 0.5,
   "voxels": [
@@ -67,18 +76,45 @@
   ],
   "geometryHash": "341a98c6d67529b6",
   "textureHash": {
-    "crystal": "32b91061e809ce6e"
+    "crystal_a": "ae9341bc96fd44c8",
+    "crystal_ab": "736671a653b998fa",
+    "crystal_b": "5a5e1b79bab3e42b",
+    "crystal_bb": "754cccbcde51601c",
+    "crystal_c": "a4bd8b16a0ff6db4",
+    "crystal_cb": "875fadafe779000c",
+    "crystal_d": "59f5262f2874f1d9",
+    "crystal_db": "a9b509375e05ef5d",
+    "crystal_e": "a0a62ea8b8dae0f0",
+    "crystal_eb": "a89581bc86ed158f"
   },
   "files": {
     "glb": "assets/kit/meshes/X_CavernArch_A.glb",
-    "texture:crystal": "assets/kit/textures/X_CavernArch_A__crystal.png",
-    "preview:crystal": "assets/kit/previews/X_CavernArch_A__crystal.png"
+    "texture:crystal_a": "assets/kit/textures/X_CavernArch_A__crystal_a.png",
+    "preview:crystal_a": "assets/kit/previews/X_CavernArch_A__crystal_a.png",
+    "texture:crystal_ab": "assets/kit/textures/X_CavernArch_A__crystal_ab.png",
+    "preview:crystal_ab": "assets/kit/previews/X_CavernArch_A__crystal_ab.png",
+    "texture:crystal_b": "assets/kit/textures/X_CavernArch_A__crystal_b.png",
+    "preview:crystal_b": "assets/kit/previews/X_CavernArch_A__crystal_b.png",
+    "texture:crystal_bb": "assets/kit/textures/X_CavernArch_A__crystal_bb.png",
+    "preview:crystal_bb": "assets/kit/previews/X_CavernArch_A__crystal_bb.png",
+    "texture:crystal_c": "assets/kit/textures/X_CavernArch_A__crystal_c.png",
+    "preview:crystal_c": "assets/kit/previews/X_CavernArch_A__crystal_c.png",
+    "texture:crystal_cb": "assets/kit/textures/X_CavernArch_A__crystal_cb.png",
+    "preview:crystal_cb": "assets/kit/previews/X_CavernArch_A__crystal_cb.png",
+    "texture:crystal_d": "assets/kit/textures/X_CavernArch_A__crystal_d.png",
+    "preview:crystal_d": "assets/kit/previews/X_CavernArch_A__crystal_d.png",
+    "texture:crystal_db": "assets/kit/textures/X_CavernArch_A__crystal_db.png",
+    "preview:crystal_db": "assets/kit/previews/X_CavernArch_A__crystal_db.png",
+    "texture:crystal_e": "assets/kit/textures/X_CavernArch_A__crystal_e.png",
+    "preview:crystal_e": "assets/kit/previews/X_CavernArch_A__crystal_e.png",
+    "texture:crystal_eb": "assets/kit/textures/X_CavernArch_A__crystal_eb.png",
+    "preview:crystal_eb": "assets/kit/previews/X_CavernArch_A__crystal_eb.png"
   },
   "timings": {
-    "build": 0.118,
-    "mesh": 0.097,
-    "bake": 0.381,
-    "render": 3.297
+    "build": 0.026,
+    "mesh": 0.011,
+    "bake": 0.547,
+    "render": 3.043
   },
   "roblox": {
     "model": null,

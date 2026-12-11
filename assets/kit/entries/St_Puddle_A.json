@@ -10,7 +10,16 @@
   ],
   "island": "storm",
   "palettes": [
-    "storm"
+    "storm_a",
+    "storm_ab",
+    "storm_b",
+    "storm_bb",
+    "storm_c",
+    "storm_cb",
+    "storm_d",
+    "storm_db",
+    "storm_e",
+    "storm_eb"
   ],
   "voxelSize": 0.5,
   "voxels": [
@@ -80,24 +89,60 @@
       ],
       "transparency": 0.35,
       "colour": {
-        "storm": "#6EC8F0"
+        "storm_a": "#3A9AB8",
+        "storm_ab": "#3A9AB8",
+        "storm_b": "#3A9AB8",
+        "storm_bb": "#3A9AB8",
+        "storm_c": "#3A9AB8",
+        "storm_cb": "#3A9AB8",
+        "storm_d": "#3A9AB8",
+        "storm_db": "#3A9AB8",
+        "storm_e": "#3A9AB8",
+        "storm_eb": "#3A9AB8"
       }
     }
   ],
   "geometryHash": "1b7d671661aaa3f8",
   "textureHash": {
-    "storm": "56636476c864f88d"
+    "storm_a": "7e3da25de8578cf0",
+    "storm_ab": "7e3da25de8578cf0",
+    "storm_b": "34c781b82fe144d1",
+    "storm_bb": "34c781b82fe144d1",
+    "storm_c": "d799b60f6ab52ace",
+    "storm_cb": "d799b60f6ab52ace",
+    "storm_d": "57d772aa783d8b48",
+    "storm_db": "57d772aa783d8b48",
+    "storm_e": "9deaa5b4dc1f970e",
+    "storm_eb": "9deaa5b4dc1f970e"
   },
   "files": {
     "glb": "assets/kit/meshes/St_Puddle_A.glb",
-    "texture:storm": "assets/kit/textures/St_Puddle_A__storm.png",
-    "preview:storm": "assets/kit/previews/St_Puddle_A__storm.png"
+    "texture:storm_a": "assets/kit/textures/St_Puddle_A__storm_a.png",
+    "preview:storm_a": "assets/kit/previews/St_Puddle_A__storm_a.png",
+    "texture:storm_ab": "assets/kit/textures/St_Puddle_A__storm_ab.png",
+    "preview:storm_ab": "assets/kit/previews/St_Puddle_A__storm_ab.png",
+    "texture:storm_b": "assets/kit/textures/St_Puddle_A__storm_b.png",
+    "preview:storm_b": "assets/kit/previews/St_Puddle_A__storm_b.png",
+    "texture:storm_bb": "assets/kit/textures/St_Puddle_A__storm_bb.png",
+    "preview:storm_bb": "assets/kit/previews/St_Puddle_A__storm_bb.png",
+    "texture:storm_c": "assets/kit/textures/St_Puddle_A__storm_c.png",
+    "preview:storm_c": "assets/kit/previews/St_Puddle_A__storm_c.png",
+    "texture:storm_cb": "assets/kit/textures/St_Puddle_A__storm_cb.png",
+    "preview:storm_cb": "assets/kit/previews/St_Puddle_A__storm_cb.png",
+    "texture:storm_d": "assets/kit/textures/St_Puddle_A__storm_d.png",
+    "preview:storm_d": "assets/kit/previews/St_Puddle_A__storm_d.png",
+    "texture:storm_db": "assets/kit/textures/St_Puddle_A__storm_db.png",
+    "preview:storm_db": "assets/kit/previews/St_Puddle_A__storm_db.png",
+    "texture:storm_e": "assets/kit/textures/St_Puddle_A__storm_e.png",
+    "preview:storm_e": "assets/kit/previews/St_Puddle_A__storm_e.png",
+    "texture:storm_eb": "assets/kit/textures/St_Puddle_A__storm_eb.png",
+    "preview:storm_eb": "assets/kit/previews/St_Puddle_A__storm_eb.png"
   },
   "timings": {
-    "build": 0.01,
+    "build": 0.005,
     "mesh": 0.002,
-    "bake": 0.092,
-    "render": 1.116
+    "bake": 1.158,
+    "render": 14.109
   },
   "roblox": {
     "model": null,

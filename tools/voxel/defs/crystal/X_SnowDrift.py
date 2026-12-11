@@ -8,7 +8,7 @@ from _crystal_helpers import *  # noqa: E402,F403
 
 META = {
     "name": "X_SnowDrift", "category": "prop", "tags": ["crystal", "decor", "walkable"], "island": "crystal",
-    "islands": ["crystal"], "size": (32, 12, 24), "budget": 1500,
+    "islands": ["crystal_a", "crystal_ab", "crystal_b", "crystal_bb", "crystal_c", "crystal_cb", "crystal_d", "crystal_db", "crystal_e", "crystal_eb"], "size": (32, 12, 24), "budget": 1500,
     "variants": {"A": {"kind": "plain"}, "B": {"kind": "track"}, "C": {"kind": "shards"}},
 }
 
@@ -28,15 +28,15 @@ def build(g, ctx):
             band = np.abs(zs - (zc + off)) < 1.0
             hgt = np.where(band & (xs > 3) & (xs < W - 4), np.maximum(hgt - 2, 2), hgt)
     g.heightfield(hgt, "snow")
-    g.paint(g.solid & (g.Y < 2), "leaf")
-    g.paint(g.solid & (g.Y >= 2) & (g.Y < 4), "leaf.light")
+    g.paint(g.solid & (g.Y < 2), "ice")
+    g.paint(g.solid & (g.Y >= 2) & (g.Y < 4), "ice.light")
     g.paint(g.exposed_top() & (g.Y >= 4), "snow")
     g.paint(g.exposed_top() & (g.Y >= 8), "snow.light")
-    edge_hi(g, ("leaf.light",), "snow")
+    edge_hi(g, ("ice.light",), "snow")
     if k == "track":
-        g.paint(g.exposed_top() & (hgt[:, None, :] < 4) & (g.Y < 4), "leaf")
+        g.paint(g.exposed_top() & (hgt[:, None, :] < 4) & (g.Y < 4), "ice")
     if k == "shards":
-        facet_shard(g, 20, 7, 3, 4, 3, 11, "leaf", lean=(2, 0), slant=1)
+        facet_shard(g, 20, 7, 3, 4, 3, 11, "ice", lean=(2, 0), slant=1)
         facet_shard(g, 10, 15, 3, 4, 3, 9, "leaf_alt", lean=(-1, 1), slant=-1)
         g.chamfer_box(5, 3, 4, 10, 6, 9, "rock", corner=1); g.chamfer_box(24, 3, 15, 29, 7, 20, "rock", corner=1)
         g.paint(g.exposed_top() & g.is_("rock"), "rock.light")

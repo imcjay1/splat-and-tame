@@ -8,7 +8,7 @@ from _storm_helpers import *  # noqa: E402,F403
 
 META = {
     "name": "St_ChargedRock", "category": "rock", "tags": ["rock", "storm", "solid"], "island": "storm",
-    "islands": ["storm"], "size": (20, 12, 16), "budget": 1000,
+    "islands": ["storm_a", "storm_ab", "storm_b", "storm_bb", "storm_c", "storm_cb", "storm_d", "storm_db", "storm_e", "storm_eb"], "size": (20, 12, 16), "budget": 1000,
     "variants": {"A": {"spots": [(6, 6, 6, 4.5, 4), (14, 5, 4, 3.5, 3.5), (13, 11, 3.5, 3, 3)]},
                  "B": {"spots": [(10, 7, 7, 5, 4.5), (4, 11, 3.5, 3.5, 3), (16, 11, 3, 3, 3)]},
                  "C": {"spots": [(5, 5, 4, 4, 3.5), (11, 9, 6, 5, 5), (17, 5, 3, 3, 3)]}},

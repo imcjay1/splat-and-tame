@@ -8,7 +8,7 @@ from _storm_helpers import *  # noqa: E402,F403
 
 META = {
     "name": "St_LightningLane", "category": "path", "tags": ["path", "walkable", "storm"], "island": "storm",
-    "islands": ["storm"], "size": (32, 3, 32), "budget": 900, "ground_y": 3,
+    "islands": ["storm_a", "storm_ab", "storm_b", "storm_bb", "storm_c", "storm_cb", "storm_d", "storm_db", "storm_e", "storm_eb"], "size": (32, 3, 32), "budget": 900, "ground_y": 3,
     "variants": {"A": {"k": 0}, "B": {"k": 1}, "C": {"k": 2}},
 }
 

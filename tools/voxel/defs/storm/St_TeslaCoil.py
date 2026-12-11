@@ -9,7 +9,7 @@ from _storm_helpers import *  # noqa: E402,F403
 
 META = {
     "name": "St_TeslaCoil", "category": "prop", "tags": ["storm", "decor", "solid"], "island": "storm",
-    "islands": ["storm"], "size": (24, 54, 24), "budget": 2000,
+    "islands": ["storm_a", "storm_ab", "storm_b", "storm_bb", "storm_c", "storm_cb", "storm_d", "storm_db", "storm_e", "storm_eb"], "size": (24, 54, 24), "budget": 2000,
     "variants": {"A": {"kind": "single"}, "B": {"kind": "twin"}, "C": {"kind": "rods"}},
 }
 

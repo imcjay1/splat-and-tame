@@ -8,7 +8,7 @@ from _crystal_helpers import *  # noqa: E402,F403
 
 META = {
     "name": "X_CavernWall", "category": "cliff", "tags": ["cliff", "crystal", "solid"], "island": "crystal",
-    "islands": ["crystal"], "size": (32, 40, 10), "budget": 2000,
+    "islands": ["crystal_a", "crystal_ab", "crystal_b", "crystal_bb", "crystal_c", "crystal_cb", "crystal_d", "crystal_db", "crystal_e", "crystal_eb"], "size": (32, 40, 10), "budget": 2000,
     "variants": {"A": {"roles": ["leaf", "leaf_alt"]}, "B": {"roles": ["leaf_alt", "leaf"]}},
 }
 

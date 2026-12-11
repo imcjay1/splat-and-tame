@@ -8,7 +8,7 @@ from _crystal_helpers import *  # noqa: E402,F403
 
 META = {
     "name": "X_MineCart", "category": "prop", "tags": ["crystal", "decor", "solid"], "island": "crystal",
-    "islands": ["crystal"], "size": (24, 18, 12), "budget": 1200,
+    "islands": ["crystal_a", "crystal_ab", "crystal_b", "crystal_bb", "crystal_c", "crystal_cb", "crystal_d", "crystal_db", "crystal_e", "crystal_eb"], "size": (24, 18, 12), "budget": 1200,
     "variants": {"A": {"roles": ["leaf"], "glow": False}, "B": {"roles": ["leaf_alt"], "glow": False}, "C": {"roles": ["leaf", "leaf_alt"], "glow": True}},
 }
 

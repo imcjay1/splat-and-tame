@@ -9,7 +9,7 @@ from _storm_helpers import *  # noqa: E402,F403
 
 META = {
     "name": "St_Dock", "category": "building", "tags": ["building", "walkable", "storm", "solid"], "island": "storm",
-    "islands": ["storm"], "size": (48, 34, 32), "ground_y": 8, "budget": 3500,
+    "islands": ["storm_a", "storm_ab", "storm_b", "storm_bb", "storm_c", "storm_cb", "storm_d", "storm_db", "storm_e", "storm_eb"], "size": (48, 34, 32), "ground_y": 8, "budget": 3500,
     "variants": {"A": {"extra": "none"}, "B": {"extra": "cargo"}, "C": {"extra": "mast"}},
 }
 

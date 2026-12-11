@@ -8,7 +8,7 @@ from _storm_helpers import *  # noqa: E402,F403
 
 META = {
     "name": "St_CalmStones", "category": "prop", "tags": ["storm", "decor", "solid"], "island": "storm",
-    "islands": ["storm"], "size": (24, 28, 24), "budget": 2200,
+    "islands": ["storm_a", "storm_ab", "storm_b", "storm_bb", "storm_c", "storm_cb", "storm_d", "storm_db", "storm_e", "storm_eb"], "size": (24, 28, 24), "budget": 2200,
     "variants": {"A": {"n": 3}, "B": {"n": 5}, "C": {"n": 3, "altar": True}},
 }
 

@@ -8,7 +8,7 @@ from _crystal_helpers import *  # noqa: E402,F403
 
 META = {
     "name": "X_Geode_Split", "category": "rock", "tags": ["crystal", "landmark", "solid"], "island": "crystal",
-    "islands": ["crystal"], "size": lambda p, t: p["size"], "budget": 6000,
+    "islands": ["crystal_a", "crystal_ab", "crystal_b", "crystal_bb", "crystal_c", "crystal_cb", "crystal_d", "crystal_db", "crystal_e", "crystal_eb"], "size": lambda p, t: p["size"], "budget": 6000,
     "variants": {"A": {"size": (32, 30, 32), "n": 7, "roles": ["leaf_alt", "leaf"]},
                  "B": {"size": (40, 36, 40), "n": 9, "roles": ["leaf", "leaf_alt"]},
                  "C": {"size": (48, 42, 48), "n": 11, "roles": ["leaf_alt", "leaf"]}},

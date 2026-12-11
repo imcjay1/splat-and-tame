@@ -9,7 +9,7 @@ from _storm_helpers import *  # noqa: E402,F403
 
 META = {
     "name": "St_RuinTower", "category": "building", "tags": ["building", "storm", "solid", "landmark"], "island": "storm",
-    "islands": ["storm"], "size": (44, 52, 44), "budget": 5000,
+    "islands": ["storm_a", "storm_ab", "storm_b", "storm_bb", "storm_c", "storm_cb", "storm_d", "storm_db", "storm_e", "storm_eb"], "size": (44, 52, 44), "budget": 5000,
     "variants": {"A": {"drop": 6, "rod": False}, "B": {"drop": 20, "rod": False}, "C": {"drop": 10, "rod": True}},
 }
 
