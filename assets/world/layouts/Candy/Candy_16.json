@@ -1,723 +1,843 @@
 {
  "stageId": "Candy_16",
+ "name": "Bonbon Bazaar",
  "palette": "Candy_Db",
  "cell": [
   3,
   4
  ],
- "floorY": 75,
- "generator": "tools/voxel/layoutgen.py v1 base + Candy hand pass (compose script)",
+ "floorY": 75.0,
+ "generator": "tools/voxel/compose (island composer)",
+ "notes": [
+  "Bonbon Bazaar: a wafer market. A raised dais (+4) in the south-west carries the stalls; the Marshmallow Gate arches the",
+  "path from the east; bunting strings the way north."
+ ],
  "pieces": [
   {
-   "kit": "T_Ground_Flat_E",
+   "kit": "O_Stairs_R4A",
    "p": [
-    -56,
-    -4.0,
-    -56
+    -24.0,
+    0.0,
+    11.0
    ],
-   "yaw": 180,
-   "solid": false,
-   "class": "ground"
+   "yaw": 270,
+   "solid": true,
+   "class": "border",
+   "steps": true
   },
   {
-   "kit": "T_Ground_Flat_E",
+   "kit": "C_WaferTile_B",
    "p": [
-    -56,
+    -56.0,
     -4.0,
-    -40
-   ],
-   "yaw": 90,
-   "solid": false,
-   "class": "ground"
-  },
-  {
-   "kit": "T_Ground_Flat_F",
-   "p": [
-    -56,
-    -4.0,
-    -24
-   ],
-   "yaw": 90,
-   "solid": false,
-   "class": "ground"
-  },
-  {
-   "kit": "T_Ground_Flat_F",
-   "p": [
-    -56,
-    -4.0,
-    -8
+    -56.0
    ],
    "yaw": 0,
    "solid": false,
    "class": "ground"
   },
   {
-   "kit": "T_Ground_Flat_F",
+   "kit": "C_WaferTile_C",
    "p": [
-    -56,
+    -56.0,
     -4.0,
-    8
+    -40.0
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "ground"
+  },
+  {
+   "kit": "C_WaferTile_B",
+   "p": [
+    -56.0,
+    -4.0,
+    -24.0
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "ground"
+  },
+  {
+   "kit": "C_WaferTile_A",
+   "p": [
+    -56.0,
+    -4.0,
+    -8.0
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "ground"
+  },
+  {
+   "kit": "C_WaferTile_B",
+   "p": [
+    -56.0,
+    -4.0,
+    8.0
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "ground"
+  },
+  {
+   "kit": "C_WaferTile_A",
+   "p": [
+    -56.0,
+    0.0,
+    24.0
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "ground"
+  },
+  {
+   "kit": "C_WaferTile_B",
+   "p": [
+    -56.0,
+    0.0,
+    40.0
    ],
    "yaw": 0,
    "solid": false,
    "class": "ground"
   },
   {
-   "kit": "T_Ground_Flat_E",
+   "kit": "C_Ground_IcingRim_B",
    "p": [
-    -56,
-    -4.0,
-    24
-   ],
-   "yaw": 270,
-   "solid": false,
-   "class": "ground"
-  },
-  {
-   "kit": "T_Ground_Flat_A",
-   "p": [
-    -56,
-    -4.0,
-    40
-   ],
-   "yaw": 90,
-   "solid": false,
-   "class": "ground"
-  },
-  {
-   "kit": "T_Ground_Edge_Straight_B",
-   "p": [
-    -56,
-    -14.0,
-    56
-   ],
-   "yaw": 180,
-   "solid": false,
-   "class": "ground"
-  },
-  {
-   "kit": "T_Ground_Flat_E",
-   "p": [
-    -40,
-    -4.0,
-    -56
-   ],
-   "yaw": 180,
-   "solid": false,
-   "class": "ground"
-  },
-  {
-   "kit": "T_Ground_Flat_E",
-   "p": [
-    -40,
-    -4.0,
-    -40
-   ],
-   "yaw": 270,
-   "solid": false,
-   "class": "ground"
-  },
-  {
-   "kit": "T_Ground_Flat_E",
-   "p": [
-    -40,
-    -4.0,
-    -24
-   ],
-   "yaw": 180,
-   "solid": false,
-   "class": "ground"
-  },
-  {
-   "kit": "T_Ground_Flat_F",
-   "p": [
-    -40,
-    -4.0,
-    -8
-   ],
-   "yaw": 90,
-   "solid": false,
-   "class": "ground"
-  },
-  {
-   "kit": "T_Ground_Flat_E",
-   "p": [
-    -40,
-    -4.0,
-    8
-   ],
-   "yaw": 90,
-   "solid": false,
-   "class": "ground"
-  },
-  {
-   "kit": "T_Ground_Flat_E",
-   "p": [
-    -40,
-    -4.0,
-    24
-   ],
-   "yaw": 0,
-   "solid": false,
-   "class": "ground"
-  },
-  {
-   "kit": "T_Ground_Flat_E",
-   "p": [
-    -40,
-    -4.0,
-    40
-   ],
-   "yaw": 0,
-   "solid": false,
-   "class": "ground"
-  },
-  {
-   "kit": "T_Ground_Edge_Straight_A",
-   "p": [
-    -40,
-    -14.0,
-    56
-   ],
-   "yaw": 180,
-   "solid": false,
-   "class": "ground"
-  },
-  {
-   "kit": "T_Ground_Flat_F",
-   "p": [
-    -24,
-    -4.0,
-    -56
-   ],
-   "yaw": 180,
-   "solid": false,
-   "class": "ground"
-  },
-  {
-   "kit": "T_Ground_Flat_A",
-   "p": [
-    -24,
-    -4.0,
-    -40
-   ],
-   "yaw": 0,
-   "solid": false,
-   "class": "ground"
-  },
-  {
-   "kit": "T_Ground_Flat_A",
-   "p": [
-    -24,
-    -4.0,
-    -24
-   ],
-   "yaw": 90,
-   "solid": false,
-   "class": "ground"
-  },
-  {
-   "kit": "T_Ground_Flat_A",
-   "p": [
-    -24,
-    -4.0,
-    -8
-   ],
-   "yaw": 0,
-   "solid": false,
-   "class": "ground"
-  },
-  {
-   "kit": "T_Ground_Flat_E",
-   "p": [
-    -24,
-    -4.0,
-    8
-   ],
-   "yaw": 0,
-   "solid": false,
-   "class": "ground"
-  },
-  {
-   "kit": "T_Ground_Flat_E",
-   "p": [
-    -24,
-    -4.0,
-    24
-   ],
-   "yaw": 90,
-   "solid": false,
-   "class": "ground"
-  },
-  {
-   "kit": "T_Ground_Flat_E",
-   "p": [
-    -24,
-    -4.0,
-    40
-   ],
-   "yaw": 270,
-   "solid": false,
-   "class": "ground"
-  },
-  {
-   "kit": "T_Ground_Edge_Straight_B",
-   "p": [
-    -24,
-    -14.0,
-    56
-   ],
-   "yaw": 180,
-   "solid": false,
-   "class": "ground"
-  },
-  {
-   "kit": "T_Ground_Flat_F",
-   "p": [
-    -8,
-    -4.0,
-    -56
-   ],
-   "yaw": 90,
-   "solid": false,
-   "class": "ground"
-  },
-  {
-   "kit": "T_Ground_Flat_E",
-   "p": [
-    -8,
-    -4.0,
-    -40
-   ],
-   "yaw": 0,
-   "solid": false,
-   "class": "ground"
-  },
-  {
-   "kit": "T_Ground_Flat_E",
-   "p": [
-    -8,
-    -4.0,
-    -24
-   ],
-   "yaw": 90,
-   "solid": false,
-   "class": "ground"
-  },
-  {
-   "kit": "T_Ground_Flat_E",
-   "p": [
-    -8,
-    -4.0,
-    -8
-   ],
-   "yaw": 270,
-   "solid": false,
-   "class": "ground"
-  },
-  {
-   "kit": "T_Ground_Flat_A",
-   "p": [
-    -8,
-    -4.0,
-    8
-   ],
-   "yaw": 90,
-   "solid": false,
-   "class": "ground"
-  },
-  {
-   "kit": "T_Ground_Flat_A",
-   "p": [
-    -8,
-    -4.0,
-    24
-   ],
-   "yaw": 90,
-   "solid": false,
-   "class": "ground"
-  },
-  {
-   "kit": "T_Ground_Flat_E",
-   "p": [
-    -8,
-    -4.0,
-    40
-   ],
-   "yaw": 270,
-   "solid": false,
-   "class": "ground"
-  },
-  {
-   "kit": "T_Ground_Edge_Straight_A",
-   "p": [
-    -8,
-    -14.0,
-    56
-   ],
-   "yaw": 180,
-   "solid": false,
-   "class": "ground"
-  },
-  {
-   "kit": "T_Ground_Flat_F",
-   "p": [
-    8,
-    -4.0,
-    -56
-   ],
-   "yaw": 180,
-   "solid": false,
-   "class": "ground"
-  },
-  {
-   "kit": "T_Ground_Flat_F",
-   "p": [
-    8,
-    -4.0,
-    -40
-   ],
-   "yaw": 270,
-   "solid": false,
-   "class": "ground"
-  },
-  {
-   "kit": "T_Ground_Flat_E",
-   "p": [
-    8,
-    -4.0,
-    -24
-   ],
-   "yaw": 270,
-   "solid": false,
-   "class": "ground"
-  },
-  {
-   "kit": "T_Ground_Flat_F",
-   "p": [
-    8,
-    -4.0,
-    -8
-   ],
-   "yaw": 180,
-   "solid": false,
-   "class": "ground"
-  },
-  {
-   "kit": "T_Ground_Flat_A",
-   "p": [
-    8,
-    -4.0,
-    8
-   ],
-   "yaw": 180,
-   "solid": false,
-   "class": "ground"
-  },
-  {
-   "kit": "T_Ground_Flat_F",
-   "p": [
-    8,
-    -4.0,
-    24
-   ],
-   "yaw": 0,
-   "solid": false,
-   "class": "ground"
-  },
-  {
-   "kit": "T_Ground_Flat_E",
-   "p": [
-    8,
-    -4.0,
-    40
-   ],
-   "yaw": 270,
-   "solid": false,
-   "class": "ground"
-  },
-  {
-   "kit": "T_Ground_Edge_Straight_B",
-   "p": [
-    8,
-    -14.0,
-    56
-   ],
-   "yaw": 180,
-   "solid": false,
-   "class": "ground"
-  },
-  {
-   "kit": "T_Ground_Flat_F",
-   "p": [
-    24,
-    -4.0,
-    -56
-   ],
-   "yaw": 270,
-   "solid": false,
-   "class": "ground"
-  },
-  {
-   "kit": "T_Ground_Flat_A",
-   "p": [
-    24,
-    -4.0,
-    -40
-   ],
-   "yaw": 270,
-   "solid": false,
-   "class": "ground"
-  },
-  {
-   "kit": "T_Ground_Flat_E",
-   "p": [
-    24,
-    -4.0,
-    -24
-   ],
-   "yaw": 270,
-   "solid": false,
-   "class": "ground"
-  },
-  {
-   "kit": "T_Ground_Flat_A",
-   "p": [
-    24,
-    -4.0,
-    -8
-   ],
-   "yaw": 180,
-   "solid": false,
-   "class": "ground"
-  },
-  {
-   "kit": "T_Ground_Flat_E",
-   "p": [
-    24,
-    -4.0,
-    8
-   ],
-   "yaw": 90,
-   "solid": false,
-   "class": "ground"
-  },
-  {
-   "kit": "T_Ground_Edge_Straight_B",
-   "p": [
-    24,
+    -56.0,
     -10.0,
-    24
-   ],
-   "yaw": 0,
-   "solid": false,
-   "class": "ground"
-  },
-  {
-   "kit": "T_Ground_Edge_Straight_B",
-   "p": [
-    24,
-    -10.0,
-    40
+    56.0
    ],
    "yaw": 180,
    "solid": false,
-   "class": "ground"
+   "class": "ground",
+   "rim": true
   },
   {
-   "kit": "T_Ground_Edge_Straight_A",
+   "kit": "C_WaferTile_A",
    "p": [
-    24,
-    -14.0,
-    56
-   ],
-   "yaw": 180,
-   "solid": false,
-   "class": "ground"
-  },
-  {
-   "kit": "T_Ground_Flat_F",
-   "p": [
-    40,
+    -40.0,
     -4.0,
-    -56
+    -56.0
    ],
    "yaw": 90,
    "solid": false,
    "class": "ground"
   },
   {
-   "kit": "T_Ground_Flat_F",
+   "kit": "C_WaferTile_A",
    "p": [
-    40,
+    -40.0,
     -4.0,
-    -40
-   ],
-   "yaw": 0,
-   "solid": false,
-   "class": "ground"
-  },
-  {
-   "kit": "T_Ground_Flat_F",
-   "p": [
-    40,
-    -4.0,
-    -24
+    -40.0
    ],
    "yaw": 180,
    "solid": false,
    "class": "ground"
   },
   {
-   "kit": "T_Ground_Flat_F",
+   "kit": "C_WaferTile_A",
    "p": [
-    40,
+    -40.0,
     -4.0,
-    -8
+    -24.0
    ],
    "yaw": 0,
    "solid": false,
    "class": "ground"
   },
   {
-   "kit": "T_Ground_Flat_F",
+   "kit": "C_WaferTile_C",
    "p": [
-    40,
+    -40.0,
     -4.0,
-    8
+    -8.0
    ],
    "yaw": 270,
    "solid": false,
    "class": "ground"
   },
   {
-   "kit": "T_Ground_Flat_E",
+   "kit": "C_WaferTile_A",
    "p": [
-    40,
+    -40.0,
     -4.0,
-    24
+    8.0
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "ground"
+  },
+  {
+   "kit": "C_WaferTile_C",
+   "p": [
+    -40.0,
+    0.0,
+    24.0
    ],
    "yaw": 0,
    "solid": false,
    "class": "ground"
   },
   {
-   "kit": "T_Ground_Edge_Straight_B",
+   "kit": "C_WaferTile_B",
    "p": [
-    40,
+    -40.0,
+    0.0,
+    40.0
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "ground"
+  },
+  {
+   "kit": "C_Ground_IcingRim_B",
+   "p": [
+    -40.0,
     -10.0,
-    40
+    56.0
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "ground",
+   "rim": true
+  },
+  {
+   "kit": "C_WaferTile_A",
+   "p": [
+    -24.0,
+    -4.0,
+    -56.0
    ],
    "yaw": 0,
    "solid": false,
    "class": "ground"
   },
   {
-   "kit": "T_Ground_Edge_Straight_A",
+   "kit": "C_WaferTile_B",
    "p": [
-    40,
-    -14.0,
-    56
+    -24.0,
+    -4.0,
+    -40.0
    ],
-   "yaw": 180,
+   "yaw": 270,
    "solid": false,
    "class": "ground"
   },
   {
-   "kit": "T_Ground_Flat_F",
+   "kit": "C_WaferTile_B",
    "p": [
-    56,
+    -24.0,
     -4.0,
-    -56
+    -24.0
    ],
-   "yaw": 180,
+   "yaw": 270,
    "solid": false,
    "class": "ground"
   },
   {
-   "kit": "T_Ground_Flat_A",
+   "kit": "C_WaferTile_B",
    "p": [
-    56,
+    -24.0,
     -4.0,
-    -40
+    -8.0
    ],
-   "yaw": 180,
+   "yaw": 270,
    "solid": false,
    "class": "ground"
   },
   {
-   "kit": "T_Ground_Flat_A",
+   "kit": "C_WaferTile_B",
    "p": [
-    56,
+    -24.0,
     -4.0,
-    -24
-   ],
-   "yaw": 0,
-   "solid": false,
-   "class": "ground"
-  },
-  {
-   "kit": "T_Ground_Flat_A",
-   "p": [
-    56,
-    -4.0,
-    -8
-   ],
-   "yaw": 0,
-   "solid": false,
-   "class": "ground"
-  },
-  {
-   "kit": "T_Ground_Flat_F",
-   "p": [
-    56,
-    -4.0,
-    8
-   ],
-   "yaw": 180,
-   "solid": false,
-   "class": "ground"
-  },
-  {
-   "kit": "T_Ground_Flat_A",
-   "p": [
-    56,
-    -4.0,
-    24
+    8.0
    ],
    "yaw": 90,
    "solid": false,
    "class": "ground"
   },
   {
-   "kit": "T_Ground_Flat_E",
+   "kit": "C_WaferTile_A",
    "p": [
-    56,
-    -4.0,
-    40
+    -24.0,
+    0.0,
+    24.0
    ],
    "yaw": 90,
    "solid": false,
    "class": "ground"
   },
   {
-   "kit": "T_Ground_Edge_Straight_A",
+   "kit": "C_WaferTile_C",
    "p": [
-    56,
-    -14.0,
-    56
+    -24.0,
+    0.0,
+    40.0
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "ground"
+  },
+  {
+   "kit": "C_Ground_IcingRim_B",
+   "p": [
+    -24.0,
+    -10.0,
+    56.0
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "ground",
+   "rim": true
+  },
+  {
+   "kit": "C_WaferTile_C",
+   "p": [
+    -8.0,
+    -4.0,
+    -56.0
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "ground"
+  },
+  {
+   "kit": "C_WaferTile_A",
+   "p": [
+    -8.0,
+    -4.0,
+    -40.0
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "ground"
+  },
+  {
+   "kit": "C_WaferTile_A",
+   "p": [
+    -8.0,
+    -4.0,
+    -24.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "ground"
+  },
+  {
+   "kit": "C_WaferTile_C",
+   "p": [
+    -8.0,
+    -4.0,
+    -8.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "ground"
+  },
+  {
+   "kit": "C_WaferTile_A",
+   "p": [
+    -8.0,
+    -4.0,
+    8.0
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "ground"
+  },
+  {
+   "kit": "C_WaferTile_A",
+   "p": [
+    -8.0,
+    0.0,
+    24.0
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "ground"
+  },
+  {
+   "kit": "C_WaferTile_B",
+   "p": [
+    -8.0,
+    0.0,
+    40.0
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "ground"
+  },
+  {
+   "kit": "C_Ground_IcingRim_B",
+   "p": [
+    -8.0,
+    -10.0,
+    56.0
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "ground",
+   "rim": true
+  },
+  {
+   "kit": "C_WaferTile_B",
+   "p": [
+    8.0,
+    -4.0,
+    -56.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "ground"
+  },
+  {
+   "kit": "C_WaferTile_B",
+   "p": [
+    8.0,
+    -4.0,
+    -40.0
    ],
    "yaw": 180,
    "solid": false,
    "class": "ground"
+  },
+  {
+   "kit": "C_WaferTile_A",
+   "p": [
+    8.0,
+    -4.0,
+    -24.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "ground"
+  },
+  {
+   "kit": "C_WaferTile_B",
+   "p": [
+    8.0,
+    -4.0,
+    -8.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "ground"
+  },
+  {
+   "kit": "C_WaferTile_B",
+   "p": [
+    8.0,
+    -4.0,
+    8.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "ground"
+  },
+  {
+   "kit": "C_WaferTile_A",
+   "p": [
+    8.0,
+    -4.0,
+    24.0
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "ground"
+  },
+  {
+   "kit": "C_WaferTile_A",
+   "p": [
+    8.0,
+    -4.0,
+    40.0
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "ground"
+  },
+  {
+   "kit": "C_Ground_IcingRim_B",
+   "p": [
+    8.0,
+    -14.0,
+    56.0
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "ground",
+   "rim": true
+  },
+  {
+   "kit": "C_WaferTile_A",
+   "p": [
+    24.0,
+    -4.0,
+    -56.0
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "ground"
+  },
+  {
+   "kit": "C_WaferTile_C",
+   "p": [
+    24.0,
+    -4.0,
+    -40.0
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "ground"
+  },
+  {
+   "kit": "C_WaferTile_C",
+   "p": [
+    24.0,
+    -4.0,
+    -24.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "ground"
+  },
+  {
+   "kit": "C_WaferTile_A",
+   "p": [
+    24.0,
+    -4.0,
+    -8.0
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "ground"
+  },
+  {
+   "kit": "C_WaferTile_A",
+   "p": [
+    24.0,
+    -4.0,
+    8.0
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "ground"
+  },
+  {
+   "kit": "C_WaferTile_A",
+   "p": [
+    24.0,
+    -4.0,
+    24.0
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "ground"
+  },
+  {
+   "kit": "C_WaferTile_B",
+   "p": [
+    24.0,
+    -4.0,
+    40.0
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "ground"
+  },
+  {
+   "kit": "C_Ground_IcingRim_A",
+   "p": [
+    24.0,
+    -14.0,
+    56.0
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "ground",
+   "rim": true
+  },
+  {
+   "kit": "C_WaferTile_A",
+   "p": [
+    40.0,
+    -4.0,
+    -56.0
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "ground"
+  },
+  {
+   "kit": "C_WaferTile_C",
+   "p": [
+    40.0,
+    -4.0,
+    -40.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "ground"
+  },
+  {
+   "kit": "C_WaferTile_B",
+   "p": [
+    40.0,
+    -4.0,
+    -24.0
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "ground"
+  },
+  {
+   "kit": "C_WaferTile_C",
+   "p": [
+    40.0,
+    -4.0,
+    -8.0
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "ground"
+  },
+  {
+   "kit": "C_WaferTile_B",
+   "p": [
+    40.0,
+    -4.0,
+    8.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "ground"
+  },
+  {
+   "kit": "C_WaferTile_A",
+   "p": [
+    40.0,
+    -4.0,
+    24.0
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "ground"
+  },
+  {
+   "kit": "C_WaferTile_C",
+   "p": [
+    40.0,
+    -4.0,
+    40.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "ground"
+  },
+  {
+   "kit": "C_Ground_IcingRim_A",
+   "p": [
+    40.0,
+    -14.0,
+    56.0
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "ground",
+   "rim": true
+  },
+  {
+   "kit": "C_WaferTile_B",
+   "p": [
+    56.0,
+    -4.0,
+    -56.0
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "ground"
+  },
+  {
+   "kit": "C_WaferTile_A",
+   "p": [
+    56.0,
+    -4.0,
+    -40.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "ground"
+  },
+  {
+   "kit": "C_WaferTile_A",
+   "p": [
+    56.0,
+    -4.0,
+    -24.0
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "ground"
+  },
+  {
+   "kit": "C_WaferTile_B",
+   "p": [
+    56.0,
+    -4.0,
+    -8.0
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "ground"
+  },
+  {
+   "kit": "C_WaferTile_A",
+   "p": [
+    56.0,
+    -4.0,
+    8.0
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "ground"
+  },
+  {
+   "kit": "C_WaferTile_A",
+   "p": [
+    56.0,
+    -4.0,
+    24.0
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "ground"
+  },
+  {
+   "kit": "C_WaferTile_A",
+   "p": [
+    56.0,
+    -4.0,
+    40.0
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "ground"
+  },
+  {
+   "kit": "C_Ground_IcingRim_A",
+   "p": [
+    56.0,
+    -14.0,
+    56.0
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "ground",
+   "rim": true
+  },
+  {
+   "kit": "T_Terrace_Edge_Straight_A",
+   "p": [
+    -56.0,
+    0.0,
+    18.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "border",
+   "terrace": true
+  },
+  {
+   "kit": "T_Terrace_Edge_Straight_B",
+   "p": [
+    -40.0,
+    0.0,
+    18.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "border",
+   "terrace": true
+  },
+  {
+   "kit": "T_Terrace_Edge_Straight_A",
+   "p": [
+    -24.0,
+    0.0,
+    18.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "border",
+   "terrace": true
+  },
+  {
+   "kit": "T_Terrace_Edge_Straight_B",
+   "p": [
+    -8.0,
+    0.0,
+    18.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "border",
+   "terrace": true
+  },
+  {
+   "kit": "T_Terrace_Edge_Straight_B",
+   "p": [
+    -2.0,
+    0.0,
+    24.0
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "border",
+   "terrace": true
+  },
+  {
+   "kit": "T_Terrace_CornerOut_A",
+   "p": [
+    -2.0,
+    0.0,
+    18.0
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "border"
+  },
+  {
+   "kit": "T_Terrace_Edge_Straight_B",
+   "p": [
+    -2.0,
+    0.0,
+    40.0
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "border",
+   "terrace": true
+  },
+  {
+   "kit": "T_Terrace_Edge_Straight_B",
+   "p": [
+    -2.0,
+    0.0,
+    56.0
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "border",
+   "terrace": true
   },
   {
    "kit": "T_Cliff_Straight_H16_A",
    "p": [
-    -56,
-    0.0,
-    -60
+    -56.0,
+    -1.0,
+    -61.0
    ],
    "yaw": 180,
    "solid": false,
@@ -726,42 +846,9 @@
   {
    "kit": "T_Cliff_Straight_H16_B",
    "p": [
-    -40,
-    0.0,
-    -60
-   ],
-   "yaw": 180,
-   "solid": false,
-   "class": "border"
-  },
-  {
-   "kit": "T_Cliff_Straight_H16_B",
-   "p": [
-    -24,
-    0.0,
-    -60
-   ],
-   "yaw": 180,
-   "solid": false,
-   "class": "border"
-  },
-  {
-   "kit": "T_Cliff_Straight_H16_B",
-   "p": [
-    24,
-    0.0,
-    -60
-   ],
-   "yaw": 180,
-   "solid": false,
-   "class": "border"
-  },
-  {
-   "kit": "T_Cliff_Straight_H16_B",
-   "p": [
-    40,
-    0.0,
-    -60
+    -40.0,
+    -1.0,
+    -61.0
    ],
    "yaw": 180,
    "solid": false,
@@ -770,196 +857,198 @@
   {
    "kit": "T_Cliff_Straight_H16_A",
    "p": [
-    56,
-    0.0,
-    -60
+    -24.0,
+    -1.0,
+    -61.0
    ],
    "yaw": 180,
+   "solid": false,
+   "class": "border"
+  },
+  {
+   "kit": "T_Cliff_Straight_H16_B",
+   "p": [
+    -16.0,
+    -1.0,
+    -61.0
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "border"
+  },
+  {
+   "kit": "T_Cliff_Straight_H16_A",
+   "p": [
+    16.0,
+    -1.0,
+    -61.0
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "border"
+  },
+  {
+   "kit": "T_Cliff_Straight_H16_B",
+   "p": [
+    24.0,
+    -1.0,
+    -61.0
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "border"
+  },
+  {
+   "kit": "T_Cliff_Straight_H16_A",
+   "p": [
+    40.0,
+    -1.0,
+    -61.0
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "border"
+  },
+  {
+   "kit": "T_Cliff_Straight_H16_B",
+   "p": [
+    56.0,
+    -1.0,
+    -61.0
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "border"
+  },
+  {
+   "kit": "T_Cliff_CornerOut_H16_A",
+   "p": [
+    -11.0,
+    -1.0,
+    -61.0
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "border"
+  },
+  {
+   "kit": "T_Cliff_CornerOut_H16_A",
+   "p": [
+    11.0,
+    -1.0,
+    -61.0
+   ],
+   "yaw": 90,
    "solid": false,
    "class": "border"
   },
   {
    "kit": "T_Ramp_Stairs_H15_A",
    "p": [
-    0,
     0.0,
-    -60
+    0.0,
+    -49.0
    ],
    "yaw": 180,
    "solid": true,
-   "class": "border"
+   "class": "border",
+   "role": "stairs"
   },
   {
-   "kit": "C_FrostingDrip_A",
+   "kit": "G_GateArch_Candy",
    "p": [
-    -56,
-    -2.0,
-    60
+    60.0,
+    0.0,
+    0.0
    ],
-   "yaw": 180,
-   "solid": false,
-   "class": "border"
+   "yaw": 90,
+   "solid": true,
+   "class": "gate",
+   "role": "gateIn"
   },
   {
-   "kit": "C_FrostingDrip_A",
+   "kit": "T_Rim_Parapet_16_A",
    "p": [
-    -40,
-    -2.0,
-    60
-   ],
-   "yaw": 180,
-   "solid": false,
-   "class": "border"
-  },
-  {
-   "kit": "C_FrostingDrip_A",
-   "p": [
-    -24,
-    -2.0,
-    60
-   ],
-   "yaw": 180,
-   "solid": false,
-   "class": "border"
-  },
-  {
-   "kit": "C_FrostingDrip_A",
-   "p": [
-    -8,
-    -2.0,
-    60
-   ],
-   "yaw": 180,
-   "solid": false,
-   "class": "border"
-  },
-  {
-   "kit": "C_FrostingDrip_A",
-   "p": [
-    8,
-    -2.0,
-    60
-   ],
-   "yaw": 180,
-   "solid": false,
-   "class": "border"
-  },
-  {
-   "kit": "C_FrostingDrip_A",
-   "p": [
-    24,
-    -2.0,
-    60
-   ],
-   "yaw": 180,
-   "solid": false,
-   "class": "border"
-  },
-  {
-   "kit": "C_FrostingDrip_A",
-   "p": [
-    40,
-    -2.0,
-    60
-   ],
-   "yaw": 180,
-   "solid": false,
-   "class": "border"
-  },
-  {
-   "kit": "C_FrostingDrip_A",
-   "p": [
-    56,
-    -2.0,
-    60
-   ],
-   "yaw": 180,
-   "solid": false,
-   "class": "border"
-  },
-  {
-   "kit": "C_FrostingDrip_A",
-   "p": [
-    -60,
-    -2.0,
-    -56
+    -63.0,
+    0.0,
+    -56.0
    ],
    "yaw": 90,
    "solid": false,
    "class": "border"
   },
   {
-   "kit": "C_FrostingDrip_A",
+   "kit": "T_Rim_Parapet_16_C",
    "p": [
-    -60,
-    -2.0,
-    -40
+    -63.0,
+    0.0,
+    -40.0
    ],
    "yaw": 90,
    "solid": false,
    "class": "border"
   },
   {
-   "kit": "C_FrostingDrip_A",
+   "kit": "T_Rim_Parapet_16_A",
    "p": [
-    -60,
-    -2.0,
-    -24
+    -63.0,
+    0.0,
+    -24.0
    ],
    "yaw": 90,
    "solid": false,
    "class": "border"
   },
   {
-   "kit": "C_FrostingDrip_A",
+   "kit": "T_Rim_Parapet_16_C",
    "p": [
-    -60,
-    -2.0,
-    -8
+    -63.0,
+    0.0,
+    -8.0
    ],
    "yaw": 90,
    "solid": false,
    "class": "border"
   },
   {
-   "kit": "C_FrostingDrip_A",
+   "kit": "T_Rim_Parapet_16_A",
    "p": [
-    -60,
-    -2.0,
-    8
+    -63.0,
+    0.0,
+    8.0
    ],
    "yaw": 90,
    "solid": false,
    "class": "border"
   },
   {
-   "kit": "C_FrostingDrip_A",
+   "kit": "T_Rim_Parapet_16_C",
    "p": [
-    -60,
-    -2.0,
-    24
+    -63.0,
+    4.0,
+    24.0
    ],
    "yaw": 90,
    "solid": false,
    "class": "border"
   },
   {
-   "kit": "C_FrostingDrip_A",
+   "kit": "T_Rim_Parapet_16_A",
    "p": [
-    -60,
-    -2.0,
-    40
+    -63.0,
+    4.0,
+    40.0
    ],
    "yaw": 90,
    "solid": false,
    "class": "border"
   },
   {
-   "kit": "C_FrostingDrip_A",
+   "kit": "T_Rim_Parapet_16_C",
    "p": [
-    -60,
-    -2.0,
-    56
+    -63.0,
+    4.0,
+    56.0
    ],
    "yaw": 90,
    "solid": false,
@@ -968,9 +1057,9 @@
   {
    "kit": "T_Path_Straight_A",
    "p": [
-    48,
+    48.0,
     0.0,
-    0
+    0.0
    ],
    "yaw": 90,
    "solid": false,
@@ -979,9 +1068,9 @@
   {
    "kit": "T_Path_Straight_A",
    "p": [
-    32,
+    32.0,
     0.0,
-    0
+    0.0
    ],
    "yaw": 90,
    "solid": false,
@@ -990,9 +1079,9 @@
   {
    "kit": "T_Path_Straight_A",
    "p": [
-    16,
+    16.0,
     0.0,
-    0
+    0.0
    ],
    "yaw": 90,
    "solid": false,
@@ -1001,65 +1090,65 @@
   {
    "kit": "T_Path_Corner_A",
    "p": [
-    0,
     0.0,
-    0
+    0.0,
+    0.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "path"
+  },
+  {
+   "kit": "T_Path_Straight_A",
+   "p": [
+    0.0,
+    0.0,
+    -16.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "path"
+  },
+  {
+   "kit": "T_Path_Straight_A",
+   "p": [
+    0.0,
+    0.0,
+    -32.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "path"
+  },
+  {
+   "kit": "T_Path_Straight_A",
+   "p": [
+    0.0,
+    0.0,
+    -48.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "path"
+  },
+  {
+   "kit": "C_MarshmallowGate_B",
+   "p": [
+    28.0,
+    0.0,
+    0.0
    ],
    "yaw": 90,
    "solid": false,
-   "class": "path"
-  },
-  {
-   "kit": "T_Path_Straight_A",
-   "p": [
-    0,
-    0.0,
-    -16
-   ],
-   "yaw": 0,
-   "solid": false,
-   "class": "path"
-  },
-  {
-   "kit": "T_Path_Straight_A",
-   "p": [
-    0,
-    0.0,
-    -32
-   ],
-   "yaw": 0,
-   "solid": false,
-   "class": "path"
-  },
-  {
-   "kit": "T_Path_Straight_A",
-   "p": [
-    0,
-    0.0,
-    -48
-   ],
-   "yaw": 0,
-   "solid": false,
-   "class": "path"
-  },
-  {
-   "kit": "G_GateArch_Meadow",
-   "p": [
-    60,
-    0.0,
-    0
-   ],
-   "yaw": 90,
-   "solid": true,
-   "class": "gate",
-   "role": "gateIn"
+   "class": "XL",
+   "role": "setPiece"
   },
   {
    "kit": "O_WaypointPad_A",
    "p": [
-    36,
+    -30.0,
     0.0,
-    14
+    -22.0
    ],
    "yaw": 0,
    "solid": false,
@@ -1067,512 +1156,533 @@
    "role": "waypoint"
   },
   {
-   "kit": "C_Lollipop_XL_B",
+   "kit": "O_PaintChest_A",
    "p": [
-    4,
-    0.0,
-    16
-   ],
-   "yaw": 270,
-   "solid": true,
-   "class": "XL",
-   "role": "setPiece"
-  },
-  {
-   "kit": "C_BonbonStall_C",
-   "p": [
-    34,
-    0.0,
-    -36
-   ],
-   "yaw": 180,
-   "solid": true,
-   "class": "XL"
-  },
-  {
-   "kit": "C_BonbonStall_C",
-   "p": [
-    37,
-    0.0,
-    -18
-   ],
-   "yaw": 180,
-   "solid": true,
-   "class": "XL"
-  },
-  {
-   "kit": "C_BonbonStall_C",
-   "p": [
-    45,
+    -52.0,
     4.0,
-    39
+    52.0
    ],
-   "yaw": 0,
-   "solid": true,
-   "class": "XL"
-  },
-  {
-   "kit": "C_BonbonStall_C",
-   "p": [
-    26,
-    4.0,
-    36
-   ],
-   "yaw": 0,
-   "solid": true,
-   "class": "XL"
-  },
-  {
-   "kit": "C_BonbonStall_C",
-   "p": [
-    16,
-    0.0,
-    -30
-   ],
-   "yaw": 180,
-   "solid": true,
-   "class": "XL"
+   "yaw": 90,
+   "solid": false,
+   "class": "M",
+   "role": "chest"
   },
   {
    "kit": "C_BonbonStall_A",
    "p": [
-    8,
-    0.0,
-    37
+    -40.0,
+    4.0,
+    44.0
    ],
-   "yaw": 0,
+   "yaw": 180,
    "solid": true,
-   "class": "XL"
+   "class": "L"
   },
   {
-   "kit": "D_Crates_B",
+   "kit": "C_BonbonStall_B",
    "p": [
-    -37,
+    -16.0,
+    4.0,
+    44.0
+   ],
+   "yaw": 180,
+   "solid": true,
+   "class": "L"
+  },
+  {
+   "kit": "C_BonbonStall_C",
+   "p": [
+    -44.0,
+    4.0,
+    24.0
+   ],
+   "yaw": 90,
+   "solid": true,
+   "class": "L"
+  },
+  {
+   "kit": "C_BonbonStall_A",
+   "p": [
+    -16.0,
+    4.0,
+    56.0
+   ],
+   "yaw": 90,
+   "solid": true,
+   "class": "L"
+  },
+  {
+   "kit": "D_MarketStall_A",
+   "p": [
+    40.0,
     0.0,
-    0
+    -34.0
    ],
    "yaw": 270,
    "solid": false,
    "class": "L"
   },
   {
-   "kit": "D_MarketCart_B",
-   "p": [
-    -28,
-    0.0,
-    48
-   ],
-   "yaw": 0,
-   "solid": false,
-   "class": "L"
-  },
-  {
    "kit": "C_CandyJar_B",
    "p": [
-    -21,
+    -40.0,
     0.0,
-    8
+    -44.0
    ],
    "yaw": 0,
    "solid": false,
    "class": "L"
   },
   {
-   "kit": "D_Crates_C",
+   "kit": "C_CottonCandyTree_M_A",
    "p": [
-    32,
+    52.0,
     0.0,
-    53
-   ],
-   "yaw": 90,
-   "solid": false,
-   "class": "M"
-  },
-  {
-   "kit": "C_CandyJar_B",
-   "p": [
-    20,
-    0.0,
-    -10
-   ],
-   "yaw": 90,
-   "solid": false,
-   "class": "L"
-  },
-  {
-   "kit": "D_MarketCart_B",
-   "p": [
-    -37,
-    0.0,
-    16
-   ],
-   "yaw": 0,
-   "solid": false,
-   "class": "L"
-  },
-  {
-   "kit": "C_CandyJar_B",
-   "p": [
-    -52,
-    0.0,
-    11
-   ],
-   "yaw": 0,
-   "solid": false,
-   "class": "L"
-  },
-  {
-   "kit": "C_CandyJar_B",
-   "p": [
-    6,
-    0.0,
-    52
-   ],
-   "yaw": 90,
-   "solid": false,
-   "class": "L"
-  },
-  {
-   "kit": "C_MacaronStool_Stool_B",
-   "p": [
-    -47,
-    0.0,
-    28
-   ],
-   "yaw": 90,
-   "solid": false,
-   "class": "M"
-  },
-  {
-   "kit": "C_MacaronStool_Stool_B",
-   "p": [
-    -6,
-    0.0,
-    38
-   ],
-   "yaw": 0,
-   "solid": false,
-   "class": "M"
-  },
-  {
-   "kit": "C_MacaronStool_Stool_C",
-   "p": [
-    35,
-    0.0,
-    -53
-   ],
-   "yaw": 180,
-   "solid": false,
-   "class": "M"
-  },
-  {
-   "kit": "C_MacaronStool_Stool_C",
-   "p": [
-    -21,
-    0.0,
-    -26
-   ],
-   "yaw": 180,
-   "solid": false,
-   "class": "M"
-  },
-  {
-   "kit": "C_MacaronStool_Stool_B",
-   "p": [
-    -40,
-    0.0,
-    53
-   ],
-   "yaw": 0,
-   "solid": false,
-   "class": "M"
-  },
-  {
-   "kit": "C_MacaronStool_Table_B",
-   "p": [
-    -24,
-    0.0,
-    -2
-   ],
-   "yaw": 0,
-   "solid": false,
-   "class": "M"
-  },
-  {
-   "kit": "C_MacaronStool_Stool_C",
-   "p": [
-    -27,
-    0.0,
-    -13
-   ],
-   "yaw": 270,
-   "solid": false,
-   "class": "M"
-  },
-  {
-   "kit": "C_MacaronStool_Stool_C",
-   "p": [
-    -15,
-    0.0,
-    52
-   ],
-   "yaw": 90,
-   "solid": false,
-   "class": "M"
-  },
-  {
-   "kit": "D_Bunting_A",
-   "p": [
-    -26,
-    0.0,
-    27
-   ],
-   "yaw": 0,
-   "solid": false,
-   "class": "L"
-  },
-  {
-   "kit": "D_Bunting_C",
-   "p": [
-    52,
-    0.0,
-    -34
+    -52.0
    ],
    "yaw": 180,
    "solid": false,
    "class": "L"
   },
   {
-   "kit": "D_Bunting_A",
+   "kit": "C_CottonCandyTree_M_B",
    "p": [
-    50,
+    -54.0,
     0.0,
-    -50
-   ],
-   "yaw": 0,
-   "solid": false,
-   "class": "L"
-  },
-  {
-   "kit": "D_Bunting_A",
-   "p": [
-    -29,
-    0.0,
-    -50
-   ],
-   "yaw": 270,
-   "solid": false,
-   "class": "L"
-  },
-  {
-   "kit": "D_Bunting_C",
-   "p": [
-    -50,
-    0.0,
-    42
-   ],
-   "yaw": 0,
-   "solid": false,
-   "class": "L"
-  },
-  {
-   "kit": "D_BalloonCluster_A",
-   "p": [
-    -12,
-    0.0,
-    25
+    -54.0
    ],
    "yaw": 180,
-   "solid": true,
+   "solid": false,
    "class": "L"
   },
   {
-   "kit": "D_BalloonCluster_A",
+   "kit": "C_CottonCandyTree_M_C",
    "p": [
-    16,
+    -20.0,
     0.0,
-    52
+    -54.0
    ],
-   "yaw": 180,
-   "solid": true,
-   "class": "L"
-  },
-  {
-   "kit": "D_BalloonCluster_A",
-   "p": [
-    -10,
-    0.0,
-    5
-   ],
-   "yaw": 0,
-   "solid": true,
-   "class": "L"
-  },
-  {
-   "kit": "D_BalloonCluster_A",
-   "p": [
-    -52,
-    0.0,
-    -51
-   ],
-   "yaw": 0,
-   "solid": true,
+   "yaw": 90,
+   "solid": false,
    "class": "L"
   },
   {
    "kit": "C_Lollipop_M_C",
    "p": [
-    -9,
+    -21.0,
     0.0,
-    -6
+    1.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "L"
+  },
+  {
+   "kit": "C_Lollipop_M_C",
+   "p": [
+    -45.0,
+    0.0,
+    -33.0
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "L"
+  },
+  {
+   "kit": "C_SprinkleScatter_B",
+   "p": [
+    32.0,
+    0.0,
+    34.0
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "S"
+  },
+  {
+   "kit": "C_SprinkleScatter_C",
+   "p": [
+    25.0,
+    0.0,
+    41.0
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "S"
+  },
+  {
+   "kit": "C_SprinkleScatter_C",
+   "p": [
+    24.0,
+    0.0,
+    33.0
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "S"
+  },
+  {
+   "kit": "C_SprinkleScatter_A",
+   "p": [
+    -24.0,
+    4.0,
+    25.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "S"
+  },
+  {
+   "kit": "C_WaferCap_C",
+   "p": [
+    44.0,
+    0.0,
+    44.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "M"
+  },
+  {
+   "kit": "D_Crates_A",
+   "p": [
+    20.0,
+    0.0,
+    -46.0
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "L"
+  },
+  {
+   "kit": "D_Crates_A",
+   "p": [
+    -16.0,
+    0.0,
+    -14.0
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "L"
+  },
+  {
+   "kit": "D_Crates_A",
+   "p": [
+    -46.0,
+    0.0,
+    -7.0
    ],
    "yaw": 270,
    "solid": false,
    "class": "L"
   },
   {
-   "kit": "C_Lollipop_M_A",
+   "kit": "C_WaferCap_C",
    "p": [
-    -11,
+    15.0,
     0.0,
-    -24
+    35.0
    ],
-   "yaw": 180,
+   "yaw": 0,
    "solid": false,
-   "class": "L"
+   "class": "M"
   },
   {
-   "kit": "C_Lollipop_M_A",
+   "kit": "C_GumdropBush_M_A",
    "p": [
-    -13,
+    19.0,
     0.0,
-    -40
+    -27.0
    ],
-   "yaw": 180,
+   "yaw": 90,
    "solid": false,
-   "class": "L"
+   "class": "M"
   },
   {
-   "kit": "O_PaintChest_A",
+   "kit": "D_Crates_A",
    "p": [
-    -44,
+    46.0,
     0.0,
-    -44
+    19.0
    ],
-   "yaw": 180,
+   "yaw": 90,
    "solid": false,
-   "class": "M",
-   "role": "chest"
+   "class": "L"
   }
  ],
  "collisionSlabs": [
   {
+   "tag": "ground",
    "c": [
-    0,
-    -2.25,
+    -40.0,
+    7.5,
+    -61.0
+   ],
+   "s": [
+    48.0,
+    15.0,
+    6.0
+   ],
+   "note": "wall N"
+  },
+  {
+   "tag": "ground",
+   "c": [
+    -16.0,
+    7.5,
+    -61.0
+   ],
+   "s": [
+    16.0,
+    15.0,
+    6.0
+   ],
+   "note": "wall N"
+  },
+  {
+   "tag": "ground",
+   "c": [
+    16.0,
+    7.5,
+    -61.0
+   ],
+   "s": [
+    16.0,
+    15.0,
+    6.0
+   ],
+   "note": "wall N"
+  },
+  {
+   "tag": "ground",
+   "c": [
+    40.0,
+    7.5,
+    -61.0
+   ],
+   "s": [
+    48.0,
+    15.0,
+    6.0
+   ],
+   "note": "wall N"
+  },
+  {
+   "tag": "prop",
+   "c": [
+    17.0,
+    17.0,
+    -0.0
+   ],
+   "s": [
+    6.0,
+    34.0,
+    8.0
+   ],
+   "note": "C_MarshmallowGate_B"
+  },
+  {
+   "tag": "prop",
+   "c": [
+    39.0,
+    17.0,
     0.0
    ],
    "s": [
-    128,
-    4.5,
-    128
-   ]
+    6.0,
+    34.0,
+    8.0
+   ],
+   "note": "C_MarshmallowGate_B"
   },
   {
+   "tag": "prop",
    "c": [
-    24.0,
+    -52.0,
+    5.5,
+    52.0
+   ],
+   "s": [
+    4.0,
+    3.0,
+    3.0
+   ],
+   "note": "chest"
+  },
+  {
+   "tag": "prop",
+   "c": [
+    52.0,
+    6.0,
+    -52.0
+   ],
+   "s": [
+    3.0,
+    12.0,
+    3.0
+   ],
+   "note": "C_CottonCandyTree_M_A"
+  },
+  {
+   "tag": "prop",
+   "c": [
+    -54.0,
+    6.0,
+    -54.0
+   ],
+   "s": [
+    3.0,
+    12.0,
+    3.0
+   ],
+   "note": "C_CottonCandyTree_M_B"
+  },
+  {
+   "tag": "prop",
+   "c": [
+    -20.0,
+    6.0,
+    -54.0
+   ],
+   "s": [
+    3.0,
+    12.0,
+    3.0
+   ],
+   "note": "C_CottonCandyTree_M_C"
+  },
+  {
+   "tag": "prop",
+   "c": [
+    -21.0,
+    6.0,
+    1.0
+   ],
+   "s": [
     2.0,
-    24
+    12.0,
+    2.0
    ],
-   "s": [
-    16,
-    4,
-    16
-   ]
+   "note": "C_Lollipop_M_C"
   },
   {
+   "tag": "prop",
    "c": [
-    32.0,
+    -45.0,
+    6.0,
+    -33.0
+   ],
+   "s": [
     2.0,
-    40
+    12.0,
+    2.0
    ],
-   "s": [
-    32,
-    4,
-    16
-   ]
+   "note": "C_Lollipop_M_C"
   },
   {
-   "c": [
-    -36.0,
-    8.0,
-    -60
-   ],
-   "s": [
-    56,
-    16,
-    6
-   ]
-  },
-  {
-   "c": [
-    36.0,
-    8.0,
-    -60
-   ],
-   "s": [
-    56,
-    16,
-    6
-   ]
-  },
-  {
+   "tag": "ground",
    "c": [
     0.0,
-    1.5,
-    60
+    -2.0,
+    -24.0
    ],
    "s": [
-    128,
-    3,
-    2
-   ]
+    128.0,
+    4.0,
+    80.0
+   ],
+   "note": "floor"
   },
   {
+   "tag": "ground",
    "c": [
-    -60,
-    1.5,
-    0.0
+    -32.0,
+    2.0,
+    40.0
    ],
    "s": [
-    2,
-    3,
-    128
-   ]
+    64.0,
+    4.0,
+    48.0
+   ],
+   "note": "floor"
+  },
+  {
+   "tag": "ground",
+   "c": [
+    32.0,
+    -2.0,
+    40.0
+   ],
+   "s": [
+    64.0,
+    4.0,
+    48.0
+   ],
+   "note": "floor"
   }
  ],
  "functional": {
-  "waypoint": [
-   36,
-   0,
-   14
-  ],
+  "eggAltar": null,
+  "stands": null,
   "gateIn": {
    "p": [
-    60.0,
+    60,
     0,
-    0.0
+    0
    ],
    "yaw": 90
   },
   "gateOut": {
    "p": [
-    0.0,
     0,
-    -60.0
+    0,
+    -60
    ],
    "yaw": 0
   },
+  "waypoint": [
+   -30,
+   0.0,
+   -22
+  ],
+  "vista": {
+   "edge": "S",
+   "c": [
+    34,
+    0,
+    48.0
+   ],
+   "size": [
+    36,
+    3,
+    24
+   ],
+   "maxHeight": 3
+  },
+  "chest": {
+   "p": [
+    -52,
+    4,
+    52
+   ],
+   "yaw": 90
+  },
+  "fallBarriers": [
+   {
+    "c": [
+     0,
+     6,
+     64.5
+    ],
+    "s": [
+     128,
+     12,
+     1
+    ],
+    "edge": "S"
+   }
+  ],
   "spawnZones": [
    {
     "p": [
@@ -1586,30 +1696,6 @@
      96
     ]
    }
-  ],
-  "chest": {
-   "p": [
-    -44,
-    0,
-    -44
-   ],
-   "yaw": 0
-  },
-  "eggAltar": null,
-  "stands": null,
-  "vista": {
-   "edge": "W",
-   "c": [
-    -44,
-    0,
-    -24.0
-   ],
-   "size": [
-    24,
-    3,
-    32
-   ],
-   "maxHeight": 3
-  }
+  ]
  }
 }
