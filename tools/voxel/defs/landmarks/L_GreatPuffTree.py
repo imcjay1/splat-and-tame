@@ -1,13 +1,15 @@
 """Great Puff Tree: Puffmeadow's landmark, 200 studs tall, on the summit (stage 20, Puff Tree Crown).
 
-A cloud-pruned giant: a stepped root flare whose big roots run down into stage 19 (Puff Tree Roots), a trunk with a
+A cloud-pruned giant: a stepped root flare whose big roots dive into the summit plaza, a trunk with a
 lazy S-bend and ridged bark, three flat-bottomed puff pads on short branches, and a five-lobe crown 62 studs wide with
 cream puff-blossoms and warm glowing seed pods hanging underneath (the beacon at dusk, Lantern Grove). At the trunk
 foot a carved hollow faces south over the summit plaza, with a plank door frame, lanterns and steps (0.5-stud detail).
 
-Anchor: trunk centre at the summit floor (stage 20, island-local y 125). Yaw 0: hollow faces +Z (south, toward the
-centre cell and the hub); the +X side (east, toward stage 19 at cell (3,1)) is a clear 20-stud corridor between two
-long roots that end 15 studs lower, at stage 19's floor.
+Anchor: trunk centre at the summit floor (stage 20, island-local y 125), placed at island-local (280, 125, 192), 24
+studs east of the summit's west cliff edge (v2 layout). Yaw 0: hollow faces +Z (south, toward the centre cell and the
+hub). East (+X) is a clear 20-stud avenue between two long roots that dive under the plaza about 50 studs short of the
+stage 19 -> 20 gate, so the entry view frames the trunk instead of hitting a wall of roots. The three west roots
+overhang the massif cliff.
 """
 from __future__ import annotations
 
@@ -24,9 +26,13 @@ META = {
     "palettes": ["meadow_a", "meadow_e"],   # A (green, the approved v1 look; reads best at 40 px) first; E (Golden Crown) alternate
     "height": 200,
     "spec": "world_spec 2.5 and 6.3: 200 tall, 64 x 64 canopy, T tier, at most 30,000 tris in at most 8 meshes",
-    "placement": {"island": "Meadow", "islandLocal": [320, 125, 192], "yaw": 0,
-                  "note": "centre of cell (2,1), the north half of the stage 20 summit, at the summit floor. The "
-                          "east corridor lines up with the stage 19 -> 20 gate at x 384, z 192."},
+    # v2 (12 Dec, layout request): 40 studs west of the centre of cell (2,1). At (320, 125, 192) the long east roots
+    # reached the stage 19 -> 20 gate at x 384 and Meadow_20's entry view was a wall of roots.
+    "placement": {"island": "Meadow", "islandLocal": [280, 125, 192], "yaw": 0,
+                  "note": "cell (2,1), the north half of the stage 20 summit, 40 studs west of the cell centre, at the "
+                          "summit floor; Meadow_20.json references it at stage-local (-40, 0, 0). The stage 19 -> 20 "
+                          "gate (island x 384, z 192) is 104 studs due east, on the root avenue's axis. The west "
+                          "roots overhang the massif cliff at island x about 252."},
 }
 
 LO, HI = (-96, -24, -72), (96, 204, 72)
@@ -38,12 +44,12 @@ def build(ctx):
     sz = lambda y: -3.0 * math.sin(y / 120 * math.pi * 0.8)         # noqa: E731  and z
     TR = lambda y: 18.5 - 7.0 * (min(max(y, 0), 125) / 125) ** 1.2   # noqa: E731  trunk radius (v2: 1.3x at mid range)
 
-    # ---- roots: stepped flare + 6 big roots; the two east ones flank the stage 19 corridor and drop 15 studs -----
+    # ---- roots: stepped flare + 6 big roots; the two east ones flank the gate avenue and dive under the plaza -----
     g.piece("Roots")
     for y0, y1, r0, r1 in ((-4, 4, 25, 23.5), (4, 12, 23.5, 22), (12, 22, 22, 20.5)):
         prism(g, 0, 0, y0, y1, r0, r1, "bark", sides=8, rot=22.5, q=2)
     roots = [  # angle (deg, 0 = +X east, 90 = +Z south), reach, end height, start radius, end radius
-        (-28, 84, -16, 8.5, 3.5), (28, 82, -16, 8.5, 3.5),           # the stage 19 pair
+        (-28, 84, -16, 8.5, 3.5), (28, 82, -16, 8.5, 3.5),           # the gate-avenue pair (tips buried in the plaza)
         (140, 52, -3, 8.0, 3.0), (-148, 50, -3, 8.0, 3.0), (-92, 46, -3, 7.5, 3.0),
         (178, 36, -3, 6.0, 2.5),                                       # the south (+Z) side stays clear for the hollow
     ]
@@ -321,8 +327,16 @@ WALKABLE = [
     "studs in (the trunk collider's front face is at z 11.5). Chest or egg altar spot. The floor is art only: the "
     "summit terrain under it must reach y 0 (or add a 12 x 1 x 12 floor Part).",
     "Front steps: 0.5-stud stone steps from the hollow to the plaza (detail piece).",
-    "East corridor: x 14..80, |z| < 10 is clear of roots from the ground to y 14; the stage 19 -> 20 gate (16 wide) "
-    "fits in it.",
+    "East avenue: local x 14..104, |z| < 10 is clear of roots up to y 14. The stage 19 -> 20 gate is at local x 104 "
+    "(island x 384, z 192), so arriving players look straight down the avenue at the trunk, framed by the two long roots. The "
+    "two long east roots sink below the plaza floor from about local x 53 (island 333) and their tips end buried "
+    "at local x 72 to 74, y -16: layout must not cut the plaza terrain there. Their wedge colliders are buried the "
+    "same way and only the part above y 0 matters.",
+    "West roots (v2 placement): RootW, RootNW and RootSW reach island x 238 to 244, 8 to 14 studs past the summit's "
+    "west cliff edge (island x about 252), with their tips at local y -3 (island 122). They overhang the massif "
+    "cliff by design. Their wedge colliders overhang with them (bottom face at local y -1), so players can walk out "
+    "along those three roots over the drop, exactly as far as the art goes; the fall barrier on that edge should "
+    "sit outside the root tips (island x 236 or less) or be dropped there.",
     "Roots (v2): all six roots have a walk-up wedge fitted to the root's own path (slopes 18 to 30 degrees), so "
     "players climb them instead of clipping through. The front corners of the flare either side of the hollow "
     "(x 6..20, z 6..21, below y 16) have no collider of their own (budget of 8 parts): the RootSE and RootSW ramps "
@@ -331,9 +345,11 @@ WALKABLE = [
 ]
 
 PREVIEW = {
-    "ground": [  # (x0, z0, x1, z1, y, role) flat ground for the previews: summit plaza, stage 19 to the east
-        (-160, -128, 64, 200, 0, "grass"),
-        (64, -128, 220, 200, -15, "grass.shade"),
+    "ground": [  # (x0, z0, x1, z1, y, role) for the previews: massif below the west cliff, the summit plaza
+        # (island x 252 to 384), stage 19 east of the gate
+        (-200, -128, -28, 200, -40, "grass.shade"),
+        (-28, -128, 104, 200, 0, "grass"),
+        (112, -128, 260, 200, -15, "grass.shade"),
     ],
     "close": {"eye": [26, 7, 62], "target": [0, 34, 0]},
     "mid": {"eye": [210, 140, 300], "target": [0, 100, 0]},
