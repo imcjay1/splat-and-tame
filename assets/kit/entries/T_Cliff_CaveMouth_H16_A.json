@@ -7,8 +7,8 @@
   "category": "cliff",
   "example": false,
   "tier": "S",
-  "texture": "shared",
-  "textureReason": "default",
+  "texture": "unique",
+  "textureReason": "area atlas costs over 1.5x the triangles",
   "sharedTris": 1420,
   "tags": [
     "terrain",
@@ -51,7 +51,7 @@
     "-x",
     "+z"
   ],
-  "tris": 1420,
+  "tris": 236,
   "budget": 1500,
   "overBudget": false,
   "voxelCount": 8352,
@@ -68,8 +68,8 @@
     "stone.light"
   ],
   "atlas": {
-    "width": 1024,
-    "height": 1024,
+    "width": 512,
+    "height": 256,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -77,7 +77,7 @@
       "name": "T_Cliff_CaveMouth_H16_A",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 1420,
+      "tris": 236,
       "transparency": 0.0,
       "role": null,
       "size": [
@@ -145,19 +145,32 @@
   ],
   "collisionMode": "kit",
   "collisionLimit": 12,
-  "geometryHash": "a2ea751e6210f49e",
-  "glbHash": "9302536faf3c7646",
-  "textureHash": {},
+  "geometryHash": "532e33bcd87861f0",
+  "glbHash": "e7f1f8fc267555ce",
+  "textureHash": {
+    "meadow": "5e603e73b4212bf8",
+    "candy": "12929799f057ca56",
+    "crystal": "bc027116c7d42cc2",
+    "storm": "512abdaa727bc44a"
+  },
   "spec": {},
   "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/T_Cliff_CaveMouth_H16_A.glb"
+    "glb": "assets/kit/meshes/T_Cliff_CaveMouth_H16_A.glb",
+    "texture:meadow": "assets/kit/textures/T_Cliff_CaveMouth_H16_A__meadow.png",
+    "texture:candy": "assets/kit/textures/T_Cliff_CaveMouth_H16_A__candy.png",
+    "texture:crystal": "assets/kit/textures/T_Cliff_CaveMouth_H16_A__crystal.png",
+    "texture:storm": "assets/kit/textures/T_Cliff_CaveMouth_H16_A__storm.png",
+    "preview:meadow": "assets/kit/previews/T_Cliff_CaveMouth_H16_A__meadow.png",
+    "preview:candy": "assets/kit/previews/T_Cliff_CaveMouth_H16_A__candy.png",
+    "preview:crystal": "assets/kit/previews/T_Cliff_CaveMouth_H16_A__crystal.png",
+    "preview:storm": "assets/kit/previews/T_Cliff_CaveMouth_H16_A__storm.png"
   },
   "timings": {
-    "build": 0.004,
-    "mesh": 0.002,
-    "bake": 0.0,
-    "render": 0.002
+    "build": 0.025,
+    "mesh": 0.017,
+    "bake": 0.263,
+    "render": 6.393
   },
   "roblox": {
     "model": null,

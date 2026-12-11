@@ -1,0 +1,249 @@
+{
+  "name": "T_Waterfall_Wide_H32_A",
+  "kitId": "T_Waterfall_Wide_H32_A",
+  "def": "tools/voxel/defs/terrain/T_Waterfall_Wide_H32.py",
+  "variant": "A",
+  "group": "terrain",
+  "category": "cliff",
+  "example": false,
+  "tier": "T",
+  "texture": "unique",
+  "textureReason": "area atlas costs over 1.5x the triangles",
+  "sharedTris": 696,
+  "tags": [
+    "terrain",
+    "water",
+    "waterfall"
+  ],
+  "solid": false,
+  "island": "any",
+  "palettes": [
+    "meadow",
+    "candy",
+    "crystal",
+    "storm"
+  ],
+  "voxelSize": 1.0,
+  "voxels": [
+    16,
+    32,
+    8
+  ],
+  "span": 32,
+  "footprintStuds": [
+    16.0,
+    32.0,
+    8.0
+  ],
+  "meshSizeStuds": [
+    16.0,
+    32.0,
+    8.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -16.0,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 140,
+  "budget": 1500,
+  "overBudget": false,
+  "voxelCount": 3038,
+  "roles": [
+    "grass",
+    "grass.shade",
+    "rock",
+    "rock.shade",
+    "snow",
+    "stone",
+    "stone.light",
+    "water"
+  ],
+  "atlas": {
+    "width": 256,
+    "height": 256,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "T_Waterfall_Wide_H32_A",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 104,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        16.0,
+        32.0,
+        8.0
+      ],
+      "centre": [
+        0.0,
+        16.0,
+        0.0
+      ],
+      "colour": null
+    },
+    {
+      "name": "T_Waterfall_Wide_H32_A_Water",
+      "material": "Glass",
+      "textured": false,
+      "tris": 36,
+      "transparency": 0.35,
+      "role": "water",
+      "size": [
+        12.0,
+        28.0,
+        5.0
+      ],
+      "centre": [
+        0.0,
+        18.0,
+        -1.5
+      ],
+      "colour": {
+        "meadow": "#6EC8F0",
+        "candy": "#6EC8F0",
+        "crystal": "#6EC8F0",
+        "storm": "#6EC8F0"
+      }
+    }
+  ],
+  "collision": [
+    {
+      "c": [
+        0.0,
+        3.0,
+        0.0
+      ],
+      "s": [
+        16.0,
+        6.0,
+        8.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        13.0,
+        -3.0
+      ],
+      "s": [
+        16.0,
+        14.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        -7.0,
+        19.0,
+        1.0
+      ],
+      "s": [
+        2.0,
+        26.0,
+        6.0
+      ]
+    },
+    {
+      "c": [
+        1.0,
+        19.0,
+        2.0
+      ],
+      "s": [
+        14.0,
+        26.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        7.0,
+        19.0,
+        -1.0
+      ],
+      "s": [
+        2.0,
+        26.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        12.0,
+        -1.0
+      ],
+      "s": [
+        12.0,
+        4.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        23.0,
+        -1.0
+      ],
+      "s": [
+        12.0,
+        10.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        -7.0,
+        26.0,
+        -3.0
+      ],
+      "s": [
+        2.0,
+        12.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        7.0,
+        26.0,
+        -3.0
+      ],
+      "s": [
+        2.0,
+        12.0,
+        2.0
+      ]
+    }
+  ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
+  "geometryHash": "73ea16fbd094242f",
+  "glbHash": "4c37b54c143ec420",
+  "textureHash": {
+    "meadow": "d4cb02fc54a92423",
+    "candy": "0b51b3f8f41e9f3e",
+    "crystal": "26b9d77b2159a58e",
+    "storm": "3de029a6e7e2faaa"
+  },
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/T_Waterfall_Wide_H32_A.glb",
+    "texture:meadow": "assets/kit/textures/T_Waterfall_Wide_H32_A__meadow.png",
+    "texture:candy": "assets/kit/textures/T_Waterfall_Wide_H32_A__candy.png",
+    "texture:crystal": "assets/kit/textures/T_Waterfall_Wide_H32_A__crystal.png",
+    "texture:storm": "assets/kit/textures/T_Waterfall_Wide_H32_A__storm.png"
+  },
+  "timings": {
+    "build": 0.001,
+    "mesh": 0.028,
+    "bake": 0.191,
+    "render": 0.0
+  }
+}

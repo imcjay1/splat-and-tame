@@ -7,8 +7,8 @@
   "category": "tile",
   "example": false,
   "tier": "S",
-  "texture": "shared",
-  "textureReason": "default",
+  "texture": "unique",
+  "textureReason": "area atlas costs over 1.5x the triangles",
   "sharedTris": 766,
   "tags": [
     "terrain",
@@ -50,7 +50,7 @@
     "+x",
     "+z"
   ],
-  "tris": 766,
+  "tris": 268,
   "budget": 900,
   "overBudget": false,
   "voxelCount": 10354,
@@ -64,8 +64,8 @@
     "stone.light"
   ],
   "atlas": {
-    "width": 1024,
-    "height": 1024,
+    "width": 512,
+    "height": 256,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -73,7 +73,7 @@
       "name": "T_Slope_1in4_CornerOut_B",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 766,
+      "tris": 268,
       "transparency": 0.0,
       "role": null,
       "size": [
@@ -105,19 +105,32 @@
   ],
   "collisionMode": "kit",
   "collisionLimit": 12,
-  "geometryHash": "9040355e48c41b9b",
-  "glbHash": "0e8e922d6f64acbf",
-  "textureHash": {},
+  "geometryHash": "820ddcccc09657a4",
+  "glbHash": "60ea8bf702f45c08",
+  "textureHash": {
+    "meadow": "1e62541ab3ace2b1",
+    "candy": "08cfba3468d34842",
+    "crystal": "03f5ec4f1c6cc02b",
+    "storm": "bcf1c452cd92785d"
+  },
   "spec": {},
   "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/T_Slope_1in4_CornerOut_B.glb"
+    "glb": "assets/kit/meshes/T_Slope_1in4_CornerOut_B.glb",
+    "texture:meadow": "assets/kit/textures/T_Slope_1in4_CornerOut_B__meadow.png",
+    "texture:candy": "assets/kit/textures/T_Slope_1in4_CornerOut_B__candy.png",
+    "texture:crystal": "assets/kit/textures/T_Slope_1in4_CornerOut_B__crystal.png",
+    "texture:storm": "assets/kit/textures/T_Slope_1in4_CornerOut_B__storm.png",
+    "preview:meadow": "assets/kit/previews/T_Slope_1in4_CornerOut_B__meadow.png",
+    "preview:candy": "assets/kit/previews/T_Slope_1in4_CornerOut_B__candy.png",
+    "preview:crystal": "assets/kit/previews/T_Slope_1in4_CornerOut_B__crystal.png",
+    "preview:storm": "assets/kit/previews/T_Slope_1in4_CornerOut_B__storm.png"
   },
   "timings": {
-    "build": 0.002,
-    "mesh": 0.002,
-    "bake": 0.0,
-    "render": 0.002
+    "build": 0.003,
+    "mesh": 0.065,
+    "bake": 0.359,
+    "render": 3.91
   },
   "roblox": {
     "model": null,

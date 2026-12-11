@@ -1,0 +1,134 @@
+{
+  "name": "T_Slope_1in2_E",
+  "kitId": "T_Slope_1in2_E",
+  "def": "tools/voxel/defs/terrain/T_Slope_1in2.py",
+  "variant": "E",
+  "group": "terrain",
+  "category": "tile",
+  "example": false,
+  "tier": "S",
+  "texture": "unique",
+  "textureReason": "over budget with the area atlas",
+  "sharedTris": 1620,
+  "tags": [
+    "terrain",
+    "slope",
+    "walkable"
+  ],
+  "solid": false,
+  "island": "any",
+  "palettes": [
+    "meadow",
+    "candy",
+    "crystal",
+    "storm"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    32,
+    24,
+    32
+  ],
+  "span": 32,
+  "footprintStuds": [
+    16.0,
+    12.0,
+    16.0
+  ],
+  "meshSizeStuds": [
+    16.0,
+    11.5,
+    16.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -5.75,
+    -0.0
+  ],
+  "groundY": 12.0,
+  "closedSides": [],
+  "tris": 344,
+  "budget": 900,
+  "overBudget": false,
+  "voxelCount": 15944,
+  "roles": [
+    "flower_a",
+    "flower_b",
+    "grass",
+    "grass.light",
+    "grass.shade",
+    "soil",
+    "soil.shade",
+    "stone",
+    "stone.light"
+  ],
+  "atlas": {
+    "width": 512,
+    "height": 512,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "T_Slope_1in2_E",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 344,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        16.0,
+        11.5,
+        16.0
+      ],
+      "centre": [
+        0.0,
+        5.75,
+        0.0
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [
+    {
+      "c": [
+        0.0,
+        6.0,
+        0.0
+      ],
+      "s": [
+        16.0,
+        12.0,
+        16.0
+      ]
+    }
+  ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
+  "geometryHash": "5fa25c19f0f2c02e",
+  "glbHash": "74276d6e8a425408",
+  "textureHash": {
+    "meadow": "91bf393519134a20",
+    "candy": "07d5e4c4abd6e668",
+    "crystal": "700c107c1bf58a2e",
+    "storm": "01d78605e0b9ab70"
+  },
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/T_Slope_1in2_E.glb",
+    "texture:meadow": "assets/kit/textures/T_Slope_1in2_E__meadow.png",
+    "texture:candy": "assets/kit/textures/T_Slope_1in2_E__candy.png",
+    "texture:crystal": "assets/kit/textures/T_Slope_1in2_E__crystal.png",
+    "texture:storm": "assets/kit/textures/T_Slope_1in2_E__storm.png",
+    "preview:meadow": "assets/kit/previews/T_Slope_1in2_E__meadow.png",
+    "preview:candy": "assets/kit/previews/T_Slope_1in2_E__candy.png",
+    "preview:crystal": "assets/kit/previews/T_Slope_1in2_E__crystal.png",
+    "preview:storm": "assets/kit/previews/T_Slope_1in2_E__storm.png"
+  },
+  "timings": {
+    "build": 0.003,
+    "mesh": 0.055,
+    "bake": 0.48,
+    "render": 9.128
+  }
+}

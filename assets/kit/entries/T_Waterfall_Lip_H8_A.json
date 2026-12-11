@@ -7,8 +7,8 @@
   "category": "cliff",
   "example": false,
   "tier": "T",
-  "texture": "shared",
-  "textureReason": "default",
+  "texture": "unique",
+  "textureReason": "area atlas costs over 1.5x the triangles",
   "sharedTris": 196,
   "tags": [
     "terrain",
@@ -53,7 +53,7 @@
     "-x",
     "+z"
   ],
-  "tris": 196,
+  "tris": 50,
   "budget": 900,
   "overBudget": false,
   "voxelCount": 832,
@@ -71,8 +71,8 @@
     "water"
   ],
   "atlas": {
-    "width": 1024,
-    "height": 1024,
+    "width": 128,
+    "height": 128,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -80,7 +80,7 @@
       "name": "T_Waterfall_Lip_H8_A",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 188,
+      "tris": 42,
       "transparency": 0.0,
       "role": null,
       "size": [
@@ -98,7 +98,7 @@
     {
       "name": "T_Waterfall_Lip_H8_A_Water",
       "material": "Glass",
-      "textured": true,
+      "textured": false,
       "tris": 8,
       "transparency": 0.35,
       "role": "water",
@@ -112,7 +112,12 @@
         6.5,
         1.0
       ],
-      "colour": null
+      "colour": {
+        "meadow": "#6EC8F0",
+        "candy": "#6EC8F0",
+        "crystal": "#6EC8F0",
+        "storm": "#6EC8F0"
+      }
     }
   ],
   "collision": [
@@ -167,18 +172,27 @@
   ],
   "collisionMode": "kit",
   "collisionLimit": 12,
-  "geometryHash": "c9ec91d2f0f9cf4f",
-  "glbHash": "511ebd8e655d7bf0",
-  "textureHash": {},
+  "geometryHash": "77d410379e80735b",
+  "glbHash": "20a6f165441e5ab1",
+  "textureHash": {
+    "meadow": "3467b869b946135c",
+    "candy": "5bb1f67918571143",
+    "crystal": "f90671e21e24149b",
+    "storm": "64a6f4c193e5cf49"
+  },
   "spec": {},
   "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/T_Waterfall_Lip_H8_A.glb"
+    "glb": "assets/kit/meshes/T_Waterfall_Lip_H8_A.glb",
+    "texture:meadow": "assets/kit/textures/T_Waterfall_Lip_H8_A__meadow.png",
+    "texture:candy": "assets/kit/textures/T_Waterfall_Lip_H8_A__candy.png",
+    "texture:crystal": "assets/kit/textures/T_Waterfall_Lip_H8_A__crystal.png",
+    "texture:storm": "assets/kit/textures/T_Waterfall_Lip_H8_A__storm.png"
   },
   "timings": {
     "build": 0.001,
-    "mesh": 0.005,
-    "bake": 0.0,
+    "mesh": 0.001,
+    "bake": 0.051,
     "render": 0.0
   }
 }

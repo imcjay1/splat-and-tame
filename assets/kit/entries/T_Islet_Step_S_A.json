@@ -7,8 +7,8 @@
   "category": "rock",
   "example": false,
   "tier": "S",
-  "texture": "shared",
-  "textureReason": "default",
+  "texture": "unique",
+  "textureReason": "area atlas costs over 1.5x the triangles",
   "sharedTris": 554,
   "tags": [
     "terrain",
@@ -48,7 +48,7 @@
   ],
   "groundY": 8.0,
   "closedSides": [],
-  "tris": 554,
+  "tris": 268,
   "budget": 700,
   "overBudget": false,
   "voxelCount": 1548,
@@ -62,8 +62,8 @@
     "soil.shade"
   ],
   "atlas": {
-    "width": 1024,
-    "height": 1024,
+    "width": 256,
+    "height": 128,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -71,7 +71,7 @@
       "name": "T_Islet_Step_S_A",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 554,
+      "tris": 268,
       "transparency": 0.0,
       "role": null,
       "size": [
@@ -103,19 +103,32 @@
   ],
   "collisionMode": "kit",
   "collisionLimit": 12,
-  "geometryHash": "705907c25686f494",
-  "glbHash": "93756d5e3b3c7d5a",
-  "textureHash": {},
+  "geometryHash": "487c4cd7cacfab75",
+  "glbHash": "3747020e53eba19f",
+  "textureHash": {
+    "meadow": "6113f38e0e86ded0",
+    "candy": "121ff60213d029c2",
+    "crystal": "8dee73fedcce6f17",
+    "storm": "43cd4ab39c6fe8b7"
+  },
   "spec": {},
   "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/T_Islet_Step_S_A.glb"
+    "glb": "assets/kit/meshes/T_Islet_Step_S_A.glb",
+    "texture:meadow": "assets/kit/textures/T_Islet_Step_S_A__meadow.png",
+    "texture:candy": "assets/kit/textures/T_Islet_Step_S_A__candy.png",
+    "texture:crystal": "assets/kit/textures/T_Islet_Step_S_A__crystal.png",
+    "texture:storm": "assets/kit/textures/T_Islet_Step_S_A__storm.png",
+    "preview:meadow": "assets/kit/previews/T_Islet_Step_S_A__meadow.png",
+    "preview:candy": "assets/kit/previews/T_Islet_Step_S_A__candy.png",
+    "preview:crystal": "assets/kit/previews/T_Islet_Step_S_A__crystal.png",
+    "preview:storm": "assets/kit/previews/T_Islet_Step_S_A__storm.png"
   },
   "timings": {
-    "build": 0.004,
-    "mesh": 0.001,
-    "bake": 0.0,
-    "render": 0.0
+    "build": 0.003,
+    "mesh": 0.047,
+    "bake": 0.201,
+    "render": 3.43
   },
   "roblox": {
     "model": null,
