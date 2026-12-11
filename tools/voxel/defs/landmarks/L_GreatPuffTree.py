@@ -21,7 +21,7 @@ from _lmkit import (LGrid, blob, box, tube, prism, top_cells, under_cells, surfa
 META = {
     "name": "L_GreatPuffTree",
     "island": "Meadow",
-    "palettes": ["meadow_e", "meadow_a"],   # E (Golden Crown, the summit area) first; A (spring green) as an alternate skin
+    "palettes": ["meadow_a", "meadow_e"],   # A (green, the approved v1 look; reads best at 40 px) first; E (Golden Crown) alternate
     "height": 200,
     "spec": "world_spec 2.5 and 6.3: 200 tall, 64 x 64 canopy, T tier, at most 30,000 tris in at most 8 meshes",
     "placement": {"island": "Meadow", "islandLocal": [320, 125, 192], "yaw": 0,
@@ -317,13 +317,16 @@ def collision(root_paths):
 
 
 WALKABLE = [
-    "Hollow floor: plank floor at y 0 inside the alcove (x -5..5, z 6..16), 13 studs of headroom; chest or egg "
-    "altar spot. The floor is art only: the summit terrain under it must reach y 0 (or add a 10 x 1 x 10 floor Part).",
+    "Hollow: plank floor at y 0 inside the alcove (x -6..6, z 9..20), 14 studs of headroom; players reach about 10 "
+    "studs in (the trunk collider's front face is at z 11.5). Chest or egg altar spot. The floor is art only: the "
+    "summit terrain under it must reach y 0 (or add a 12 x 1 x 12 floor Part).",
     "Front steps: 0.5-stud stone steps from the hollow to the plaza (detail piece).",
-    "East corridor: x 12..80, |z| < 10 is clear of roots from y 0 up to the knuckles at y 14; the stage 19 -> 20 "
-    "gate (16 wide) fits in it.",
-    "Roots: the four diagonal roots have walk-up wedge colliders (1-stud voxel steps visually); the four short "
-    "roots have no collider (their tips are 3 to 5 studs high and players will clip them).",
+    "East corridor: x 14..80, |z| < 10 is clear of roots from the ground to y 14; the stage 19 -> 20 gate (16 wide) "
+    "fits in it.",
+    "Roots (v2): all six roots have a walk-up wedge fitted to the root's own path (slopes 18 to 30 degrees), so "
+    "players climb them instead of clipping through. The front corners of the flare either side of the hollow "
+    "(x 6..20, z 6..21, below y 16) have no collider of their own (budget of 8 parts): the RootSE and RootSW ramps "
+    "and the trunk cylinder cover most of it; expect a little clipping at the very corners.",
     "Nothing above y 16 is walkable; the canopy has no collision.",
 ]
 

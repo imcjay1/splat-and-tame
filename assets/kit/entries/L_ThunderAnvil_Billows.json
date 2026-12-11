@@ -7,37 +7,38 @@
     "landmark",
     "landmark_piece"
   ],
-  "island": "storm",
+  "island": "storm_e",
   "palettes": [
-    "storm"
+    "storm_e",
+    "storm_a"
   ],
   "voxelSize": 1.0,
   "voxels": [
     86,
-    74,
-    66
+    78,
+    68
   ],
   "footprintStuds": [
     86.0,
-    74.0,
-    66.0
+    78.0,
+    68.0
   ],
   "meshSizeStuds": [
     86.0,
-    74.0,
-    66.0
+    78.0,
+    68.0
   ],
   "pivotOffset": [
-    1.0,
-    -179.0,
-    -7.0
+    -9.0,
+    -177.0,
+    -10.0
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 4858,
+  "tris": 5634,
   "budget": 10000,
   "overBudget": false,
-  "voxelCount": 194092,
+  "voxelCount": 192976,
   "atlas": {
     "width": 1024,
     "height": 1024,
@@ -48,29 +49,32 @@
       "name": "L_ThunderAnvil_Billows",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 4858,
+      "tris": 5634,
       "size": [
         86.0,
-        74.0,
-        66.0
+        78.0,
+        68.0
       ],
       "centre": [
-        -1.0,
-        179.0,
-        7.0
+        9.0,
+        177.0,
+        10.0
       ],
       "transparency": 0.0,
       "colour": null
     }
   ],
-  "geometryHash": "b322bb931619ffa4",
+  "geometryHash": "fc7223e88a73a3ff",
   "textureHash": {
-    "storm": "ce5ef5edfcc9f14b"
+    "storm_e": "99ffc47d059ae07e",
+    "storm_a": "99ffc47d059ae07e"
   },
   "files": {
     "glb": "assets/kit/meshes/L_ThunderAnvil_Billows.glb",
-    "texture:storm": "assets/kit/textures/L_ThunderAnvil_Billows__storm.png",
-    "preview:storm": "assets/kit/previews/L_ThunderAnvil__storm.png"
+    "texture:storm_e": "assets/kit/textures/L_ThunderAnvil_Billows__storm_e.png",
+    "preview:storm_e": "assets/kit/previews/L_ThunderAnvil__storm_e.png",
+    "texture:storm_a": "assets/kit/textures/L_ThunderAnvil_Billows__storm_a.png",
+    "preview:storm_a": "assets/kit/previews/L_ThunderAnvil__storm_a.png"
   },
   "landmark": "L_ThunderAnvil",
   "piece": "Billows",

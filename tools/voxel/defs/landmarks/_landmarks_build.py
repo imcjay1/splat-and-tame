@@ -47,7 +47,7 @@ PIECE_CAP = 10000       # kit hard cap per asset (Roblox decimates Open Cloud up
 LANDMARK_TRIS = 30000   # world_spec 3.4: at most 30,000 triangles in at most 8 meshes
 LANDMARK_MESHES = 8
 FAR_TARGET = 900        # "a few hundred" triangles: the Persistent silhouette
-CACHE = os.path.join(os.environ.get("TMPDIR", "/tmp"), "landmark_cache")
+CACHE = os.path.join(TOOLS, "build", "landmark_cache")   # per checkout (git-ignored), so two checkouts never mix caches
 
 
 class Ctx:
@@ -186,7 +186,8 @@ def build(name, write=True, verbose=True):
 
     # far silhouette: coarse blocks, one textured part, no Neon
     fcfg = out.get("far", {})
-    fg = lk.far_grid(g, fcfg.get("block", 4), threshold=fcfg.get("threshold", 0.3), min_y=fcfg.get("min_y"))
+    fg = lk.far_grid(g, fcfg.get("block", 4), threshold=fcfg.get("threshold", 0.3), min_y=fcfg.get("min_y"),
+                     skip_roles=tuple(fcfg.get("skip", ("glow",))))
     for fn in fcfg.get("post", []):
         fn(fg)
     lk.fill_cavities(fg)
@@ -230,18 +231,7 @@ def build(name, write=True, verbose=True):
                     "glb": p["files"].get("glb")} for p in pieces],
         "far": {"kit": far["name"], "tris": far["tris"], "block": fg.voxel, "offset": [-v for v in far["pivotOffset"]],
                 "size": far["meshSizeStuds"], "glb": far["files"].get("glb")},
-        "streaming": {
-            "lod0": "Model 'Landmark' under Workspace.Islands.<Island>, ModelStreamingMode Atomic (the pieces "
-                    "always arrive together), holding the LOD0 pieces and the collision parts.",
-            "far": "The Far MeshPart in its own Model with ModelStreamingMode Persistent, so the island's "
-                   "landmark shows from the hub and the other islands when LOD0 is streamed out (the hub is "
-                   "about 560 studs from Puffmeadow's landmark; StreamingTargetRadius is 448).",
-            "swap": "Client: hide Far (LocalTransparencyModifier = 1) while the LOD0 model is present, show it "
-                    "when LOD0 streams out. Without the swap Far pokes through LOD0 in places. Request to the "
-                    "orchestrator / world systems (src/Client/World).",
-            "render": "Art MeshParts: CanCollide/CanQuery/CanTouch false, CollisionFidelity Box, RenderFidelity "
-                      "Automatic, CastShadow true (except Neon). Far: CastShadow false.",
-        },
+        "loading": loading_plan(name, meta, pieces, far, out.get("collision", [])),
         "collision": out.get("collision", []),
         "walkable": out.get("walkable", []),
         "build": {"cavityCellsFilled": filled, "seconds": round(time.perf_counter() - t0, 1)},
@@ -319,6 +309,71 @@ def validate_piece(grid, mask, res, name, pal, occ):
     if res.tris > PIECE_CAP:
         out.append(f"{name}: {res.tris} tris over the {PIECE_CAP} cap")
     return out
+
+
+def loading_plan(name, meta, pieces, far, coll):
+    """The far-to-LOD0 swap, written for World systems (src/Client/World) and the orchestrator (BuildStages)."""
+    isl = meta["island"]
+    lod_parts = [q["name"] for p in pieces for q in p["parts"]]
+    return {
+        "summary": "LOD0 (the detailed pieces and the collision parts) streams like any other nearby content, as one "
+                   "Atomic model. The Far mesh is Persistent, so every island's landmark is on screen from anywhere "
+                   "in the world. Clients hide Far while LOD0 is present and show it when LOD0 streams out. "
+                   "The hub is about 560 to 1,000 studs from the landmarks; StreamingTargetRadius is 448.",
+        "models": [
+            {"path": f"Workspace.Islands.{isl}.Landmark", "class": "Model", "ModelStreamingMode": "Atomic",
+             "tags": ["Landmark"], "attributes": {"IslandId": isl, "LandmarkId": name, "PartCount": len(lod_parts) + len(coll)},
+             "pivot": "WorldPivot = the landmark anchor CFrame (base centre at the summit floor, yaw from placement)",
+             "children": {
+                 "meshParts": lod_parts,
+                 "meshPartProperties": "spawn each piece with KitLoader at the anchor (part CFrame = anchor * "
+                                       "CFrame.new(part.centre)); Anchored true; CanCollide, CanQuery and CanTouch "
+                                       "false; CollisionFidelity Box; RenderFidelity Automatic; CastShadow true "
+                                       "except Neon parts; textured parts take the palette's TextureID, flat parts "
+                                       "Material and Color from the manifest",
+                 "collisionParts": [f"Col_{c['name']}" for c in coll],
+                 "collisionPartProperties": "Part (Shape Block or Cylinder) or WedgePart, Size and CFrame = anchor * "
+                                            "CFrame.new(position) * CFrame.fromOrientation(rad(orientation)); "
+                                            "Transparency 1, Anchored, CanCollide true, CanQuery false, CanTouch "
+                                            "false; CollisionGroup WorldGround if walkable else WorldProp",
+             }},
+            {"path": f"Workspace.Islands.{isl}.LandmarkFar", "class": "Model", "ModelStreamingMode": "Persistent",
+             "tags": ["LandmarkFar"], "attributes": {"IslandId": isl, "LandmarkId": name},
+             "children": {"meshParts": [q["name"] for q in far["parts"]],
+                          "meshPartProperties": "same anchor; Anchored; CanCollide, CanQuery and CanTouch false; "
+                                                "CastShadow false; RenderFidelity Automatic; textured with the "
+                                                "same palette as LOD0"}},
+        ],
+        "clientSwap": {
+            "owner": "World systems, src/Client/World (suggested module LandmarkLod.luau, started from World.client)",
+            "steps": [
+                "1. For each island id in Config.Islands: island = workspace.Islands:WaitForChild(id); "
+                "farModel = island:WaitForChild(\"LandmarkFar\"); far = farModel:WaitForChild(\"" + far["parts"][0]["name"] + "\").",
+                "2. update(): local lod = island:FindFirstChild(\"Landmark\"); local ready = lod ~= nil and "
+                "#lod:GetChildren() >= lod:GetAttribute(\"PartCount\") (its MeshParts plus collision parts); "
+                "far.LocalTransparencyModifier = ready and 1 or 0. Use LocalTransparencyModifier, never "
+                "Transparency, so the server copy is untouched.",
+                "3. island.ChildAdded: if child.Name == \"Landmark\" then preload its MeshParts with "
+                "ContentProvider:PreloadAsync(child:GetChildren()) on a task (cap it at 3 s), then update(). "
+                "Hiding Far only after the meshes are loaded avoids a frame with neither version visible.",
+                "4. island.ChildRemoved: if child.Name == \"Landmark\" then update() at once (Far reappears).",
+                "5. Call update() once at start, and again after any teleport or travel (TravelToStage, glider "
+                "landing), when streaming may swap the island's LOD0 in or out.",
+            ],
+            "notes": [
+                "An Atomic model arrives and leaves whole, so there is no half-loaded state to handle.",
+                "Far overlaps LOD0 in places (it is a coarse silhouette, not nested inside LOD0); never show both.",
+                "Server: nothing to do. The server always has both models.",
+                "The island Model itself must stay on the client. A Persistent descendant (LandmarkFar) "
+                "replicates its ancestors, so it does; if World systems ever make Islands.<Id> Atomic, move "
+                "LandmarkFar under a Persistent island-level model instead.",
+            ],
+        },
+        "contractRequest": "World.IslandParts.Landmark is listed as 'Model (Persistent)'. Change it to 'Model "
+                           "(Atomic): LOD0 pieces and collision parts', and add World.IslandParts.LandmarkFar = "
+                           "'LandmarkFar' (Model, Persistent) and World.Tags.LandmarkFar = 'LandmarkFar' "
+                           "(attribute IslandId).",
+    }
 
 
 # ---- previews -------------------------------------------------------------------------------------------------
@@ -410,7 +465,7 @@ def sheet(names, out_path):
     w, h = rows[0][1][0].size
     hw = rows[0][2].size[0]
     head = 54
-    foot = 190
+    foot = 215
     W = w * 3 + hw
     img = Image.new("RGB", (W, head + len(rows) * h + foot), (20, 22, 44))
     dr = ImageDraw.Draw(img)
@@ -427,6 +482,19 @@ def sheet(names, out_path):
         s = silhouette(n)
         img.paste(s, (14 + i * (s.size[0] + 40), y + 30))
         dr.text((14 + i * (s.size[0] + 40), y + 34 + s.size[1]), n, fill=(235, 235, 255), font=lr._font(13))
+    # alternate skins (same meshes, other area palette's texture), to the right of the silhouettes
+    x0 = 860
+    dr.text((x0, y), "Alternate skins (same meshes, swap TextureID):", fill=(235, 235, 255), font=lr._font(16, True))
+    xi = x0
+    for n in names:
+        with open(os.path.join(CACHE, f"{n}.pkl"), "rb") as f:
+            pals = pickle.load(f).get("pals", [])
+        for pn in pals[1:]:
+            t = hero(n, size=(120, 150), palname=pn)
+            t = t.crop((0, 0, 120, 150))
+            img.paste(t, (xi, y + 30))
+            dr.text((xi, y + 34 + 150 - 2), pn, fill=(235, 235, 255), font=lr._font(12))
+            xi += 130
     img.save(out_path, optimize=True)
     return out_path
 

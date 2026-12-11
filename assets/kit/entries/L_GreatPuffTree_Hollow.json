@@ -8,10 +8,10 @@
     "landmark_piece",
     "detail"
   ],
-  "island": "meadow_e",
+  "island": "meadow_a",
   "palettes": [
-    "meadow_e",
-    "meadow_a"
+    "meadow_a",
+    "meadow_e"
   ],
   "voxelSize": 0.5,
   "voxels": [
@@ -81,22 +81,22 @@
       ],
       "transparency": 0.0,
       "colour": {
-        "meadow_e": "#FFE18A",
-        "meadow_a": "#FFE9A0"
+        "meadow_a": "#FFE9A0",
+        "meadow_e": "#FFE18A"
       }
     }
   ],
   "geometryHash": "297c1ddcc354fc23",
   "textureHash": {
-    "meadow_e": "3aeffda1fbd88c78",
-    "meadow_a": "0589a03ed3be6bfe"
+    "meadow_a": "0589a03ed3be6bfe",
+    "meadow_e": "3aeffda1fbd88c78"
   },
   "files": {
     "glb": "assets/kit/meshes/L_GreatPuffTree_Hollow.glb",
-    "texture:meadow_e": "assets/kit/textures/L_GreatPuffTree_Hollow__meadow_e.png",
-    "preview:meadow_e": "assets/kit/previews/L_GreatPuffTree__meadow_e.png",
     "texture:meadow_a": "assets/kit/textures/L_GreatPuffTree_Hollow__meadow_a.png",
-    "preview:meadow_a": "assets/kit/previews/L_GreatPuffTree__meadow_a.png"
+    "preview:meadow_a": "assets/kit/previews/L_GreatPuffTree__meadow_a.png",
+    "texture:meadow_e": "assets/kit/textures/L_GreatPuffTree_Hollow__meadow_e.png",
+    "preview:meadow_e": "assets/kit/previews/L_GreatPuffTree__meadow_e.png"
   },
   "landmark": "L_GreatPuffTree",
   "piece": "Hollow",

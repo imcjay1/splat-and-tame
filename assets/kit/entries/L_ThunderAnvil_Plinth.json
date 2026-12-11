@@ -7,9 +7,10 @@
     "landmark",
     "landmark_piece"
   ],
-  "island": "storm",
+  "island": "storm_e",
   "palettes": [
-    "storm"
+    "storm_e",
+    "storm_a"
   ],
   "voxelSize": 1.0,
   "voxels": [
@@ -34,10 +35,10 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 4364,
+  "tris": 4338,
   "budget": 10000,
   "overBudget": false,
-  "voxelCount": 41072,
+  "voxelCount": 40968,
   "atlas": {
     "width": 1024,
     "height": 512,
@@ -48,7 +49,7 @@
       "name": "L_ThunderAnvil_Plinth",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 4364,
+      "tris": 4338,
       "size": [
         55.0,
         41.0,
@@ -63,14 +64,17 @@
       "colour": null
     }
   ],
-  "geometryHash": "c44673db95c673bf",
+  "geometryHash": "c3eec8d024c668ff",
   "textureHash": {
-    "storm": "8ef861578df55a10"
+    "storm_e": "7d619fd668d54664",
+    "storm_a": "9a40b2ece5be0886"
   },
   "files": {
     "glb": "assets/kit/meshes/L_ThunderAnvil_Plinth.glb",
-    "texture:storm": "assets/kit/textures/L_ThunderAnvil_Plinth__storm.png",
-    "preview:storm": "assets/kit/previews/L_ThunderAnvil__storm.png"
+    "texture:storm_e": "assets/kit/textures/L_ThunderAnvil_Plinth__storm_e.png",
+    "preview:storm_e": "assets/kit/previews/L_ThunderAnvil__storm_e.png",
+    "texture:storm_a": "assets/kit/textures/L_ThunderAnvil_Plinth__storm_a.png",
+    "preview:storm_a": "assets/kit/previews/L_ThunderAnvil__storm_a.png"
   },
   "landmark": "L_ThunderAnvil",
   "piece": "Plinth",
