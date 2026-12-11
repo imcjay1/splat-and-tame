@@ -39,10 +39,10 @@
     "+x",
     "+z"
   ],
-  "tris": 228,
+  "tris": 124,
   "budget": 400,
   "overBudget": false,
-  "voxelCount": 168,
+  "voxelCount": 328,
   "atlas": {
     "width": 128,
     "height": 128,
@@ -53,7 +53,7 @@
       "name": "T_Terrace_CornerOut_B",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 228,
+      "tris": 124,
       "size": [
         4.0,
         4.0,
@@ -68,10 +68,10 @@
       "colour": null
     }
   ],
-  "geometryHash": "12c97e328b39d482",
+  "geometryHash": "5c715e7b0c2c9ef3",
   "textureHash": {
-    "meadow": "b339bea577e0391b",
-    "storm": "0174d2fb45be81fc"
+    "meadow": "016d063009402712",
+    "storm": "073a7c4b27ca53eb"
   },
   "files": {
     "glb": "assets/kit/meshes/T_Terrace_CornerOut_B.glb",
@@ -81,10 +81,10 @@
     "preview:storm": "assets/kit/previews/T_Terrace_CornerOut_B__storm.png"
   },
   "timings": {
-    "build": 0.002,
+    "build": 0.008,
     "mesh": 0.001,
-    "bake": 0.021,
-    "render": 0.436
+    "bake": 0.076,
+    "render": 2.119
   },
   "roblox": {
     "model": null,

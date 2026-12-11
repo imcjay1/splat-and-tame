@@ -39,10 +39,10 @@
     "+x",
     "-z"
   ],
-  "tris": 124,
+  "tris": 110,
   "budget": 1000,
   "overBudget": false,
-  "voxelCount": 15494,
+  "voxelCount": 15588,
   "atlas": {
     "width": 512,
     "height": 512,
@@ -53,7 +53,7 @@
       "name": "T_Cliff_CornerIn_H16_B",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 124,
+      "tris": 110,
       "size": [
         16.0,
         16.0,
@@ -68,10 +68,10 @@
       "colour": null
     }
   ],
-  "geometryHash": "e13bd271be387629",
+  "geometryHash": "c2fe2e90d8a6716c",
   "textureHash": {
-    "meadow": "a10925098a3f9824",
-    "storm": "354154cacf369660"
+    "meadow": "d5d2f83f65bc09f5",
+    "storm": "297ed3eb919eedc9"
   },
   "files": {
     "glb": "assets/kit/meshes/T_Cliff_CornerIn_H16_B.glb",
@@ -81,10 +81,10 @@
     "preview:storm": "assets/kit/previews/T_Cliff_CornerIn_H16_B__storm.png"
   },
   "timings": {
-    "build": 0.019,
-    "mesh": 0.029,
-    "bake": 0.132,
-    "render": 1.535
+    "build": 0.009,
+    "mesh": 0.02,
+    "bake": 0.077,
+    "render": 1.106
   },
   "roblox": {
     "model": null,

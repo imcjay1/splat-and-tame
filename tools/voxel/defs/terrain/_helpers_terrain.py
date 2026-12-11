@@ -299,7 +299,7 @@ def build_cliff(g: VoxelGrid, ctx, kind: str, H: int, closed=()):
         t = Hc - 1 - np.arange(Hc)
         s = np.arange(D)[None, None, :] >= F[:, t][:, :, None]
     elif kind == "outer":
-        s = solid_outer(W, Hc, D, P, chamfer=2 if var == "A" else 3)
+        s = solid_outer(W, Hc, D, P, chamfer=2 if var == "A" else 1)
     else:
         s = solid_inner_cliff(W, Hc, D, P, depth, depth, D - depth)
         if var == "B":
@@ -311,7 +311,8 @@ def build_cliff(g: VoxelGrid, ctx, kind: str, H: int, closed=()):
             low = (Y >= foot_rows(H)) & (Y < Hc - wall_courses(H)[0] - 1 - max(1, H // 4))
             s = s | (low & (X >= depth) & (X < depth + 2) & (Z >= D - depth + Pf - 2) & (Z < D - depth + Pf))
     c.fill(s, "rock")
-    finish_wall(g, c, H, drip=3, chance=0.6, seed=seed, period=g.W, closed=closed)
+    finish_wall(g, c, H, drip=3, chance=0.6, seed=seed, period=g.W,
+                closed=("+x", "-x", "+z", "-z") if kind == "inner" else closed)
 
 
 def bevel(g: VoxelGrid, c: VoxelGrid, closed=(), vertical=True, top=True, bottom=False, q: int = Q, bw: int = 1):
@@ -458,17 +459,18 @@ def build_rim(g: VoxelGrid, ctx, kind: str, closed=()):
     else:
         s = solid_inner_rim(W, Hc, D, RIM_Q)
         if var == "B":
-            # variant B: a stepped fillet in the notch, so the concave turn is not a clean right angle underneath
+            # variant B: a 2x2 stud rock fillet tucked into the notch's inner corner (kept off the tile boundaries)
             Pf = RIM_Q[Hc - 1 - np.arange(Hc)][None, :, None]
             X = np.arange(W)[:, None, None]
             Z = np.arange(D)[None, None, :]
-            s = s | ((X > (W - 1 - Pf - 2)) & (Z < Pf + 0) & (X <= (W - 1 - Pf) + 0) & (Pf >= 4)) | \
-                ((X > (W - 1 - Pf)) & (Z < Pf) & (X + (D - 1 - Z) > 2 * (W - 1) - Pf - 2) & (Pf >= 6))
+            s = s | ((Pf >= 4) & (X >= W - Pf) & (X <= W - Pf + 1) & (Z >= Pf - 2) & (Z <= Pf - 1))
     c.fill(s, "rock")
     grass_top_and_drips(c, Hc - 1, 4, 0.62, seed)
     upscale(c, g)
     # an inner corner has land on all four sides, so nothing is chipped along any tile edge
     bevel(g, c, ("+x", "-x", "+z", "-z") if kind == "inner" else closed)
+    if kind == "inner":
+        g.data[g.W - 1, g.H - 1, 0] = 0  # the straight's lip chamfer ends here; match it at the concave vertex
     strata_from_top(g, 2 * Hc, RIM_BANDS, seed=seed, dither=0.75)
     rock_flecks(g, seed=seed)
     top_faces_light(g, seed=seed, chance=0.5)

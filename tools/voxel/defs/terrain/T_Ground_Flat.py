@@ -10,7 +10,7 @@ META = {
     "island": "any", "islands": ["meadow", "storm"],
     "size": (32, 8, 32), "ground_y": 8, "closed": ["+x", "-x", "+z", "-z"],
     "preview_tile": (3, 3), "budget": 500,
-    "variants": {"A": {"dips": 5}, "B": {"dips": 8}, "C": {"dips": 4, "flowers": 5}, "D": {"dips": 0}},
+    "variants": {"A": {"dips": 3}, "B": {"dips": 5}, "C": {"dips": 2, "flowers": 5}, "D": {"dips": 0}},
 }
 
 

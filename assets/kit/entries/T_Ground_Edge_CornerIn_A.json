@@ -40,10 +40,10 @@
     "+x",
     "-z"
   ],
-  "tris": 72,
+  "tris": 80,
   "budget": 900,
   "overBudget": false,
-  "voxelCount": 26248,
+  "voxelCount": 26247,
   "atlas": {
     "width": 512,
     "height": 256,
@@ -54,7 +54,7 @@
       "name": "T_Ground_Edge_CornerIn_A",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 72,
+      "tris": 80,
       "size": [
         16.0,
         14.0,
@@ -69,10 +69,10 @@
       "colour": null
     }
   ],
-  "geometryHash": "6198498b4e05cf28",
+  "geometryHash": "4278e4844873f2c4",
   "textureHash": {
-    "meadow": "85ae8259cc31e8b2",
-    "storm": "a19127805921c69c"
+    "meadow": "9129644d61ec34ad",
+    "storm": "6a9f11c6e6d3795a"
   },
   "files": {
     "glb": "assets/kit/meshes/T_Ground_Edge_CornerIn_A.glb",
@@ -82,10 +82,10 @@
     "preview:storm": "assets/kit/previews/T_Ground_Edge_CornerIn_A__storm.png"
   },
   "timings": {
-    "build": 0.013,
-    "mesh": 0.014,
-    "bake": 0.046,
-    "render": 0.631
+    "build": 0.02,
+    "mesh": 0.02,
+    "bake": 0.095,
+    "render": 1.476
   },
   "roblox": {
     "model": null,
