@@ -12,6 +12,7 @@
   python3 tools/voxel/build.py --examples               # the toolsmith's reference pieces (tools/voxel/examples/)
   python3 tools/voxel/build.py nature --contact assets/kit/previews/contact_nature.png
   python3 tools/voxel/build.py --manifest-only          # merge entries + uploaded_ids.json into assets/kit/manifest.json
+  python3 tools/voxel/build.py farlod Meadow [--tris 6000]  # island far LOD (voxkit/farlod.py); no island = all
   python3 tools/voxel/build.py --all                    # everything, every group, plus the group drivers' extras:
                                                         # what the uploader runs, since meshes, textures and
                                                         # per-piece previews are not in git (assets/kit/.gitignore);
@@ -110,7 +111,17 @@ def main():
     ap.add_argument("--title", default="Splat and Tame voxel kit")
     ap.add_argument("--manifest-only", action="store_true")
     ap.add_argument("--all", action="store_true", help="every group plus group drivers' extras (landmarks)")
+    ap.add_argument("--tris", type=int, default=6000, help="farlod: triangle target per island")
     a = ap.parse_args()
+    if a.names and a.names[0] == "farlod":
+        from voxkit import farlod, layoutfmt
+        for isl in a.names[1:] or layoutfmt.islands():
+            e = farlod.build(isl, target_tris=a.tris)
+            print(f"{e['kitId']}: {e['tris']} tris, {e['spec']['cellStuds']}-stud cells, "
+                  f"{e['atlas']['width']}x{e['atlas']['height']} texture -> {e['files'].get('glb')}")
+        m = kit.manifest()
+        print(f"manifest: {len(m['assets'])} pieces -> assets/kit/manifest.json")
+        return
     if a.all:
         a.names = []
     if a.manifest_only:

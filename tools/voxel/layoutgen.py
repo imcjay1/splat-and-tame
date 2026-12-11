@@ -23,6 +23,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import math
 import os
 import sys
@@ -47,6 +48,9 @@ SPACING = {"XL": 24, "L": 12, "M": 6, "S": 3}
 TARGET = {"XL": 3, "L": 12, "M": 26, "S": 60}
 EST = {"XL": [16, 24, 16], "L": [8, 14, 8], "M": [4, 4, 4], "S": [2, 1, 2]}
 EDGES = {"N": (0, -1), "S": (0, 1), "W": (-1, 0), "E": (1, 0)}
+# yaw for T_Path_Corner by the two directions it opens to (the mesh opens north and east at yaw 0)
+PATH_CORNER_YAW = {frozenset({(0, -1), (1, 0)}): 0, frozenset({(-1, 0), (0, -1)}): 90,
+                   frozenset({(0, 1), (-1, 0)}): 180, frozenset({(1, 0), (0, 1)}): 270}
 DEFAULT_THEME = {
     "XL": ["N_Tree_Puff_L_A", "N_Tree_Puff_L_B", "N_Tree_Puff_L_C"],
     "L": ["N_Tree_Puff_M_A", "N_Tree_Puff_M_B", "N_Tree_Puff_M_C", "N_Tree_Fruit_M_A", "N_Rock_L_A", "N_Rock_L_B"],
@@ -56,6 +60,9 @@ DEFAULT_THEME = {
     "edge": ["T_Ground_Edge_Straight_A", "T_Ground_Edge_Straight_B"],
     "path": "T_Path_Straight_A", "pathCorner": "T_Path_Corner_A",
     "cliff": "T_Cliff_Straight_H8_A", "stairs": "T_Ramp_Stairs_H5_A", "parapet": "T_Rim_Parapet_16_A",
+    # wall heights for rises to a higher neighbour: stacked from the neighbour's floor down, so the top is flush
+    "cliffs": {"8": "T_Cliff_Straight_H8_A", "16": "T_Cliff_Straight_H16_A", "24": "T_Cliff_Straight_H24_A",
+               "32": "T_Cliff_Straight_H32_A", "48": "T_Cliff_Straight_H48_A"},
     "gate": "G_GateArch_{island}", "waypoint": "O_WaypointPad_A", "chest": "O_PaintChest_A", "outpost": "O_OutpostHut_A",
     "setPiece": "O_RuinArch_A",
 }
@@ -145,13 +152,22 @@ class Gen:
                     blocked |= {(i + di, j + dj) for i, j in cells for di in (-1, 0, 1) for dj in (-1, 0, 1)}
                     break
         ground = self.theme["ground"]
+        # outer edges (no stage or massif beyond): the island rim, edge tiles dropping outward plus a parapet
+        outer = {e for e in "NSWE" if self.neighbour(e)[0] is None}
+        gate_edges = {e for e in (prev_edge, next_edge) if e}
         for i in range(8):
             for j in range(8):
                 x, z = -HALF + TILE / 2 + i * TILE, -HALF + TILE / 2 + j * TILE
                 h = heights[i, j]
                 raised_edge = h > 0 and any(heights[i + di, j + dj] < h for di, dj in ((1, 0), (-1, 0), (0, 1), (0, -1))
                                             if 0 <= i + di < 8 and 0 <= j + dj < 8)
-                if raised_edge:
+                rim = [e for e, on in (("N", j == 0), ("S", j == 7), ("W", i == 0), ("E", i == 7))
+                       if on and e in outer and not (e in gate_edges and (i if e in "NS" else j) in (3, 4))]
+                if rim and h == 0:
+                    yaw = {"N": 0, "E": 270, "S": 180, "W": 90}[rim[0]]  # edge tile front (-Z) is the drop
+                    self.add(self.pick(self.theme["edge"]), (x, h - 14, z), yaw, solid=True, cls="ground",
+                             est=[16, 14, 16], rim=True)
+                elif raised_edge:
                     # terrace rim: an edge tile facing the lower side (front -Z is the drop)
                     for di, dj, yaw in ((0, -1, 0), (1, 0, 270), (0, 1, 180), (-1, 0, 90)):
                         ii, jj = i + di, j + dj
@@ -182,7 +198,11 @@ class Gen:
                 if nid is None:
                     self.add(self.theme["parapet"], (x, 0, z), yaw, solid=True, cls="border", est=[16, 1.5, 1])
                 elif ns["floorY"] > st["floorY"]:
-                    self.add(self.theme["cliff"], (x, 0, z), (yaw + 180) % 360, solid=True, cls="border", est=[16, 8, 3])
+                    rise = ns["floorY"] - st["floorY"]
+                    if nid == "massif":
+                        rise = min(self.isl.get("massifTopY", st["floorY"] + 48) - st["floorY"], 48)
+                    for kit_id, y0, hh in self.wall_stack(rise):
+                        self.add(kit_id, (x, y0, z), (yaw + 180) % 360, solid=True, cls="border", est=[16, hh, 3])
         # ---- path
         self.path_pieces(path_cells, prev_edge, next_edge)
         # ---- gates, waypoint, chest, set-piece, outpost
@@ -227,12 +247,43 @@ class Gen:
             "chest": {"p": [snap(chest[0]), 0, snap(chest[1])], "yaw": 0},
             "eggAltar": None, "stands": None,
             "vista": vista,
+            "fallBarriers": self.fall_barriers(outer, gate_edges),
         }
         return {"stageId": self.sid, "palette": st.get("palette", f"{self.island}_A"), "cell": st["cell"],
                 "floorY": st["floorY"], "generator": "tools/voxel/layoutgen.py v1", "pieces": self.pieces,
                 "functional": functional}
 
     # ---- helpers ------------------------------------------------------------------------------------------------
+    def wall_stack(self, rise: float) -> list[tuple[str, float, float]]:
+        """Cliff pieces (kit, base y, height) for a wall up to a neighbour `rise` studs higher, stacked down from the
+        neighbour's floor so the top is flush with it (a 5-stud rise is one H8 at y -3, not an H8 sticking 3 up). The
+        lowest piece may sink below this floor; that part is hidden."""
+        sizes = {int(k): v for k, v in (self.theme.get("cliffs") or {}).items() if v in self.index or not self.index}
+        if not sizes:
+            m = re.search(r"_H(\d+)", self.theme["cliff"])
+            sizes = {int(m.group(1)) if m else 8: self.theme["cliff"]}
+        out, top, left = [], float(rise), float(rise)
+        while left > 0.01:
+            fit = [h for h in sorted(sizes) if h >= left]
+            h = fit[0] if fit else max(sizes)
+            out.append((sizes[h], top - h, h))
+            top -= h
+            left -= h
+        return out
+
+    def fall_barriers(self, outer, gate_edges) -> list[dict]:
+        """Invisible 12-stud walls on the outer rim (spec 3.1), split round a gate passage on that edge."""
+        out = []
+        for e in sorted(outer):
+            dx, dz = EDGES[e]
+            spans = [(-HALF, -8), (8, HALF)] if e in gate_edges else [(-HALF, HALF)]
+            for a, b in spans:
+                mid, length = (a + b) / 2, b - a
+                c = [dx * (HALF + 0.5), 6, mid] if dx else [mid, 6, dz * (HALF + 0.5)]
+                sz = [1, 12, length] if dx else [length, 12, 1]
+                out.append({"c": c, "s": sz, "edge": e})
+        return out
+
     def pick(self, pool):
         return pool[int(self.rng.integers(len(pool)))]
 
@@ -297,9 +348,9 @@ class Gen:
             elif dirs <= {(1, 0), (-1, 0)}:
                 self.add(self.theme["path"], (x, h, z), 90, solid=False, cls="path", est=[16, 0.5, 16])
             else:
-                # corner: yaw so the piece's default (south and east openings) maps onto the two directions
-                yaw = {frozenset({(0, 1), (1, 0)}): 0, frozenset({(1, 0), (0, -1)}): 90,
-                       frozenset({(0, -1), (-1, 0)}): 180, frozenset({(-1, 0), (0, 1)}): 270}.get(frozenset(dirs), 0)
+                # corner: the T_Path_Corner mesh joins -Z (north) and +X (east) at yaw 0; CFrame.Angles(0, yaw) turns
+                # those openings to W+N at 90, S+W at 180 and E+S at 270
+                yaw = PATH_CORNER_YAW.get(frozenset(dirs), 0)
                 self.add(self.theme["pathCorner"], (x, h, z), yaw, solid=False, cls="path", est=[16, 0.5, 16])
 
     def h_at(self, xz):

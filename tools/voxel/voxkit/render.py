@@ -26,9 +26,9 @@ def _camera(az_deg: float, el_deg: float):
     to_cam = np.array([math.sin(az) * math.cos(el), math.sin(el), -math.cos(az) * math.cos(el)])
     f = -to_cam
     up = np.array([0.0, 1.0, 0.0])
-    right = np.cross(up, f)
+    right = np.cross(f, up)  # f x up, so the image is not mirrored (east on the right looking north)
     right /= np.linalg.norm(right)
-    upv = np.cross(f, right)
+    upv = np.cross(right, f)
     return right, upv, f
 
 

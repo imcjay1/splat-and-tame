@@ -167,8 +167,8 @@ def view_overhead(layout, index, size=768, az=30.0, el=55.0, extent=136.0):
     a, e = math.radians(az), math.radians(el)
     to_cam = np.array([math.sin(a) * math.cos(e), math.sin(e), -math.cos(a) * math.cos(e)])
     f = -to_cam
-    right = np.cross([0, 1, 0], f); right /= np.linalg.norm(right)
-    up = np.cross(f, right)
+    right = np.cross(f, [0, 1, 0]); right /= np.linalg.norm(right)  # f x up: east is on the right looking north
+    up = np.cross(right, f)
     S = size * 2
     scale = S / (extent * 1.25)
     sx = (tris @ right) * scale + S / 2
@@ -183,8 +183,8 @@ def view_from(layout, index, eye, target, size=768, fov=70.0):
     tris, nrm, uvs, cols, tex, textures, pal, missing, fallback = gather(layout, index)
     eye, target = np.array(eye, float), np.array(target, float)
     f = target - eye; f /= np.linalg.norm(f)
-    right = np.cross([0, 1, 0], f); right /= np.linalg.norm(right)
-    up = np.cross(f, right)
+    right = np.cross(f, [0, 1, 0]); right /= np.linalg.norm(right)  # f x up: east is on the right looking north
+    up = np.cross(right, f)
     W, H = size * 2, int(size * 2 * 9 / 16)
     rel = tris - eye
     depth = rel @ f

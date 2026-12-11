@@ -251,10 +251,19 @@ def run(names=None, examples: bool = False, deep: bool = True, quiet: bool = Fal
     for e in ents.values():
         e.setdefault("group", group(e))
     sel = [e for k, e in ents.items() if not names or e.get("group") in names or any(k.startswith(n) for n in names)]
+    # island far LODs (build.py farlod) are generated from layouts, not kit pieces: checked by budget only
+    far_fail = 0
+    for e in [e for e in sel if e.get("group") == "farlod"]:
+        sel.remove(e)
+        if e.get("overBudget"):
+            print(f"FAIL {e['name']:28} far LOD {e['tris']} tris > target {e['budget']}")
+            far_fail += 1
+        elif not quiet:
+            print(f"PASS {e['name']:28} far LOD {e['tris']} tris")
     if not sel:
         print("nothing built matches; run build.py first")
         return 1
-    nfail = 0
+    nfail = far_fail
     for e in sel:
         fails, warns = check_piece(e, deep)
         nfail += bool(fails)
