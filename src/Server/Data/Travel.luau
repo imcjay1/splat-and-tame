@@ -1,7 +1,7 @@
 --!strict
 -- Island travel, server-authoritative. Parts tagged "IslandGate" carry an IslandId attribute (the
--- destination). Touching one moves the character to that island's ArrivalPoint if the island is
--- unlocked; "Home" returns the player to their own plot Spawn. Otherwise a toast key explains why:
+-- destination). Touching one moves the character to that island's ArrivalPoint (legacy grey-box world) or,
+-- in the 80-stage world, to its <IslandId>_01 stage Waypoint, if the island is unlocked; "Home" returns the player to their own plot Spawn. Otherwise a toast key explains why:
 --   IslandLocked      { islandId }  the island's stage 1 gate is still shut (UnlockStage opens it)
 
 local CollectionService = game:GetService("CollectionService")
@@ -45,7 +45,18 @@ end
 local function arrivalPoint(islandId: string): Instance?
 	local islands = Workspace:FindFirstChild(World.Folders.Islands)
 	local island = islands and islands:FindFirstChild(islandId)
-	return island and island:FindFirstChild(World.IslandParts.ArrivalPoint)
+	local legacy = island and island:FindFirstChild(World.IslandParts.ArrivalPoint)
+	if legacy then
+		return legacy
+	end
+	-- 80-stage world (BuildStages): no ArrivalPoint, the island opens at its first stage's Waypoint pad
+	local firstStage = islandId .. "_01"
+	for _, inst in CollectionService:GetTagged(World.Tags.Waypoint) do
+		if inst:GetAttribute(World.StageAttributes.StageId) == firstStage and inst:IsA("BasePart") then
+			return inst
+		end
+	end
+	return nil
 end
 
 local function onGateTouched(gate: Instance, hit: BasePart)
