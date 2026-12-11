@@ -82,7 +82,8 @@ t.test("spiral path: cells and floor heights follow section 3.1", function()
 end)
 
 t.test("gate costs rise strictly and match appendix A2 exactly", function()
-	local meadow = { 0, 250, 1200, 4500, 11000, 35000, 60000, 100000, 160000, 230000, 330000, 480000, 680000, 900000,
+	-- Meadow_03..10 are the 11 Dec pacing retune (see the note in Config/Stages.luau); the rest is appendix A2.
+	local meadow = { 0, 250, 700, 2500, 6500, 24000, 42000, 80000, 140000, 210000, 330000, 480000, 680000, 900000,
 		1200000, 1500000, 1900000, 2400000, 2900000, 3500000 }
 	local function sig2(x: number): number
 		local p = 10 ^ (math.floor(math.log10(x)) - 1)
@@ -176,7 +177,8 @@ t.test("new species first appear where the spec says (spotlight stages)", functi
 		end
 	end
 	local want = {
-		Hopsprout = "Meadow_04", Burrowpup = "Meadow_07", Mossloth = "Meadow_09", Pebblit = "Meadow_11", Bloomtrunk = "Meadow_12",
+		Hopsprout = "Meadow_04", Burrowpup = "Meadow_07", Mossloth = "Meadow_09", Pebblit = "Meadow_11",
+		Bloomtrunk = "Meadow_08", -- spec 4.2 had Meadow_12; moved earlier for pacing (Economy, 11 Dec)
 		Jellybob = "Candy_06", Mallowseal = "Candy_07", Swirlpus = "Candy_11", Sugarsphinx = "Candy_12",
 		Glintpip = "Crystal_01", Spiralshell = "Crystal_08", Lanternfin = "Crystal_10", Geodeback = "Crystal_12",
 		Zapwing = "Storm_01", Rumblecrab = "Storm_06", Gustfin = "Storm_09", Thunderback = "Storm_12",
@@ -291,157 +293,40 @@ t.test("reachMinutes: rises with order and hits the section 4.4 milestones", fun
 	end
 end)
 
--- Luau port of the appendix A3 model, fed from Config (gate costs, rebirth gates, upgrades, rarity
--- hits, base incomes, income scale and toughness) so a tuning change that breaks the pacing shows up
--- here. Real Logic.Costs is used for upgrade and rebirth costs.
---
--- Weights: the A3 model rolls the section 4.1 formula with every rarity present (Epic from local
--- stage 3, Legendary from 6), ignoring which species a stage actually has. "model" reproduces that;
--- "stages" uses each Stage.rarityWeights, i.e. only rarities with a species on the stage.
-local UPGRADE_FOR = { Range = "BlasterRange", Fire = "FireRate", Paint = "PaintStrength", Pen = "PenSpace" }
-local RANKED = { "Common", "Uncommon", "Rare", "Epic", "Legendary" }
-
-local function baseIncome(): { [string]: number }
-	local m = {}
-	for _, c in Creatures do
-		m[c.rarity] = c.incomePerSecond
-	end
-	return m
+local Pacing = require("./lib/pacing")
+local SEEDS = Pacing.SEEDS
+local function simulate(seed: number, weights: Pacing.Mode): { [number]: number }
+	return Pacing.simulate(Stages, seed, weights)
+end
+local function averageReach(weights: Pacing.Mode): { [number]: number }
+	return Pacing.averageReach(Stages, weights)
 end
 
-local function modelWeights(st: any): { [string]: number }
-	local k = st.index
-	local tt = (k - 1) / 19
-	return {
-		Common = 60 - 35 * tt, Uncommon = 25 + 5 * tt, Rare = 10 + 12 * tt,
-		Epic = if k >= 3 then 4 + 10 * tt else 0, Legendary = if k >= 6 then 0.8 + 3.2 * tt else 0,
-	}
-end
-
-local function simulate(seed: number, weights: "model" | "stages"): { [number]: number }
-	local rng = Prng.new(seed)
-	local LAD = baseIncome()
-	local coins, pen, s, tm, reb = 0, {} :: { number }, 1, 0, 0
-	local level: { [string]: number } = { Range = 1, Fire = 1, Paint = 1, Pen = 1 }
-	local arrive: { [number]: number } = { [1] = 0 }
-	local function val(u: string): number
-		return Costs.upgradeValue(upgradeById[UPGRADE_FOR[u]], level[u])
-	end
-	local horizon = 2000 * 60
-	while s < 80 and tm < horizon do
-		local st = Stages[s]
-		local w: { [string]: number } = if weights == "model" then modelWeights(st) else st.rarityWeights
-		local total = 0
-		for _, r in RANKED do
-			total += w[r] or 0
-		end
-		local best = 1
-		for _ = 1, 4 do -- best of 4 visible creatures
-			local x = rng() * total
-			for i, r in RANKED do
-				x -= w[r] or 0
-				if x <= 0 and (w[r] or 0) > 0 then
-					best = math.max(best, i)
-					break
-				end
-			end
-		end
-		local r = RANKED[best]
-		local petPaint = 1 + (if s >= 3 then 0.25 else 0) + (if s >= 25 then 0.25 else 0)
-		local shots = math.ceil(rarityById[r].hitsToTame * st.toughness / (val("Paint") * petPaint))
-		local dt = (5 + shots / val("Fire") / 0.75 + (if r ~= "Common" then 2 else 0)) / 0.7
-		local mult = Costs.rebirthMultiplier(Economy, reb) * (1 + (if s >= 8 then 0.15 else 0))
-		local cap = math.floor(val("Pen"))
-		local v = LAD[r] * st.incomeScale
-		local sum = 0
-		for _, p in pen do
-			sum += p
-		end
-		coins += sum * mult * dt
-		tm += dt
-		if #pen < cap then
-			table.insert(pen, v)
-		else
-			local m = pen[1]
-			if v > m then
-				table.remove(pen, 1); table.insert(pen, v); coins += m * 30 * mult -- release weakest
-			else
-				coins += v * 30 * mult
-			end
-		end
-		table.sort(pen)
-		while true do
-			local nxt = Stages[s + 1]
-			local rg = gateOf(nxt, "Rebirths")
-			local need = if rg then rg.count else 0
-			local target
-			if reb < need then
-				local rc = Costs.rebirthCost(Economy, reb)
-				if coins >= rc then
-					coins = 0
-					for u in level do
-						level[u] = 1
-					end
-					reb += 1
-					continue
-				end
-				target = rc
-			else
-				local gc = coinsOf(nxt)
-				if coins >= gc then
-					coins -= gc; s += 1; arrive[s] = tm
-					break
-				end
-				target = gc
-			end
-			local bestCost, bestU = math.huge, nil
-			for _, u in { "Fire", "Paint", "Pen", "Range" } do
-				local c = Costs.upgradeCost(upgradeById[UPGRADE_FOR[u]], level[u] + 1)
-				if c < bestCost then
-					bestCost, bestU = c, u
-				end
-			end
-			if bestU and coins >= bestCost and bestCost <= 0.3 * target then
-				coins -= bestCost
-				level[bestU] += 1
-				continue
-			end
-			break
-		end
-	end
-	return arrive
-end
-
-local SEEDS = 8
-local function averageReach(weights: "model" | "stages"): { [number]: number }
-	local sums: { [number]: number } = {}
+-- Puffmeadow (stages 2..20) is checked with each stage's REAL species, because that is what ships and
+-- what the 11 Dec retune (Config/Stages.luau header) tuned: the section 4.4 milestones are the target.
+-- Islands 2 to 4 are checked with the model weights (every rarity from its local stage), the original
+-- appendix A3 reproduction; their real-species gap is pinned separately below.
+t.test("pacing on Config reproduces reachMinutes (appendix A3)", function()
+	local real: { [number]: number } = {}
+	local model: { [number]: number } = {}
 	for seed = 1, SEEDS do
-		local a = simulate(seed, weights)
+		local a, b = simulate(seed, "stages"), simulate(seed, "model")
 		for order = 1, 80 do
-			assert(a[order] ~= nil, "seed " .. seed .. " never reaches stage " .. order)
-			sums[order] = (sums[order] or 0) + a[order] / SEEDS / 60
+			t.ok(a[order] ~= nil and b[order] ~= nil, "seed " .. seed .. " never reaches stage " .. order)
+			real[order] = (real[order] or 0) + a[order]
+			model[order] = (model[order] or 0) + b[order]
 		end
 	end
-	return sums
-end
-
-t.test("pacing model on Config reproduces reachMinutes (appendix A3)", function()
-	local sums: { [number]: number } = {}
-	for seed = 1, SEEDS do
-		local a = simulate(seed, "model")
-		for order = 1, 80 do
-			t.ok(a[order] ~= nil, "seed " .. seed .. " never reaches stage " .. order)
-			sums[order] = (sums[order] or 0) + a[order]
-		end
+	local function minutesAt(order: number): number
+		return (if order <= 20 then real[order] else model[order]) / SEEDS / 60
 	end
 	local worst, worstAt = 0, 0
 	for order = 2, 80 do
-		local minutes = sums[order] / SEEDS / 60
+		local minutes = minutesAt(order)
 		local want = Stages[order].reachMinutes
 		-- The spec quotes a +-10% seed spread; the port uses a different random stream and the
 		-- tables round to whole minutes, so allow 12% or 1.5 minutes.
 		local tol = math.max(1.5, 0.12 * want)
-		if DEBUG then print(order, string.format("%.1f", minutes), want) end
 		t.near(minutes, want, tol, Stages[order].id .. " reach minutes")
 		-- relative error only where whole-minute rounding is small next to the value
 		local rel = if want >= 10 then math.abs(minutes - want) / want else 0
@@ -451,27 +336,28 @@ t.test("pacing model on Config reproduces reachMinutes (appendix A3)", function(
 	end
 	-- Totals: finishing each island within 5% of the spec's 69.5 / 247 / 503 / 957 minutes.
 	for order, total in { [20] = 69.5, [40] = 247, [60] = 503, [80] = 957 } do
-		t.near(sums[order] / SEEDS / 60, total, total * 0.05, "total to stage " .. order)
+		t.near(minutesAt(order), total, total * 0.05, "total to stage " .. order)
 	end
 	t.ok(worst < 0.08, string.format("worst stage %d off by %.1f%%", worstAt, worst * 100))
 end)
 
--- Known gap, reported to Economy (11 Dec): with each stage's real species the early game is slower
--- than the model, because the model assumes Epics from local stage 3 and Legendaries from 6, while
--- the tables put no Epic on Meadow_03/04, no Legendary on Meadow_06..11, and only a Common on each
--- island's stage 1. Measured with this port: stage 5 at ~11 min (model 7.3), stage 20 at ~84 (69.5),
--- stage 80 at ~1,030 (957). This test pins that gap so it cannot silently grow; Economy tightens the
--- bounds (towards the model) when it retunes costs or spawn lists.
-t.test("pacing with the stages' real species stays within the known gap", function()
+-- Real species vs the model. Before the 11 Dec retune the early game ran slow (stage 5 at 11 min, stage 7
+-- at 19, stage 20 at 84) because the model assumes Epics from local stage 3 and Legendaries from 6.
+-- Economy added Glimmerhorn to Meadow_03/04, moved Bloomtrunk to Meadow_08 and trimmed the Meadow_03..10
+-- gates. The 4 Jan kill gate needs a new player through 6 or 7 gates in one 12-minute session, so the
+-- early limits below are tight; islands 2 to 4 still run about 14 percent slow (stage 40 at ~285 vs 247,
+-- stage 80 at ~1,020 vs 957), pinned here so it cannot silently grow.
+t.test("pacing with the stages' real species meets the first-session targets", function()
 	local real = averageReach("stages")
 	local model = averageReach("model")
 	for order = 2, 80 do
 		t.ok(real[order] >= model[order] * 0.95, Stages[order].id .. ": real species should not be faster than the model")
 	end
-	t.ok(real[5] <= 13, string.format("stage 5 at %.1f min (target 7.3)", real[5]))
-	t.ok(real[20] <= 90, string.format("stage 20 at %.1f min (target 69.5)", real[20]))
-	t.ok(real[40] <= 320, string.format("stage 40 at %.1f min (target 247)", real[40]))
-	t.ok(real[80] <= 1100, string.format("stage 80 at %.1f min (target 957)", real[80]))
+	t.ok(real[5] <= 8, string.format("stage 5 at %.1f min (limit 8, target 7.3)", real[5]))
+	t.ok(real[7] <= 15, string.format("stage 7 at %.1f min (limit 15, target 13.7)", real[7]))
+	t.ok(real[20] <= 75, string.format("stage 20 at %.1f min (limit 75, target 69.5)", real[20]))
+	t.ok(real[40] <= 295, string.format("stage 40 at %.1f min (known gap, target 247)", real[40]))
+	t.ok(real[80] <= 1040, string.format("stage 80 at %.1f min (known gap, target 957)", real[80]))
 end)
 
 return t.finish()

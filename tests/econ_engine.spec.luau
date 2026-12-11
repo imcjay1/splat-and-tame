@@ -1,68 +1,18 @@
---!strict
 local serde = require("@lune/serde")
 local t = require("./lib/t")
-local Engine = require("../src/Server/Data/Engine")
+local Env = require("./lib/econ_env")
+local Engine = Env.Engine
 local SessionLock = require("../src/Server/Data/SessionLock")
 local MemoryStore = require("../src/Server/Data/MemoryStore")
 local Retry = require("../src/Server/Data/Retry")
 local PlayerData = require("../src/Shared/Contracts/PlayerData")
 local Prng = require("../src/Shared/Logic/Prng")
 
-local function byId(list: { any }): { [string]: any }
-	local m = {}
-	for _, v in list do
-		m[v.id] = v
-	end
-	return m
-end
-
-local EggsCfg = require("../src/Shared/Config/Eggs") :: any
-local Config: any = {
-	Rarities = require("../src/Shared/Config/Rarities"),
-	Finishes = require("../src/Shared/Config/Finishes"),
-	Creatures = require("../src/Shared/Config/Creatures"),
-	Islands = require("../src/Shared/Config/Islands"),
-	Upgrades = require("../src/Shared/Config/Upgrades"),
-	Eggs = EggsCfg,
-	Economy = require("../src/Shared/Config/Economy"),
-	Products = require("../src/Shared/Config/Products"),
-}
-Config.RarityById = byId(Config.Rarities)
-Config.FinishById = byId(Config.Finishes)
-Config.CreatureById = byId(Config.Creatures)
-Config.IslandById = byId(Config.Islands)
-Config.UpgradeById = byId(Config.Upgrades)
-Config.EggById = byId(EggsCfg.Eggs)
-Config.ProductById = byId(Config.Products)
-
-local Logic: any = {
-	Rolls = require("../src/Shared/Logic/Rolls"),
-	Luck = require("../src/Shared/Logic/Luck"),
-	Costs = require("../src/Shared/Logic/Costs"),
-	Income = require("../src/Shared/Logic/Income"),
-	Pen = require("../src/Shared/Logic/Pen"),
-	Daily = require("../src/Shared/Logic/Daily"),
-	IndexSets = require("../src/Shared/Logic/IndexSets"),
-	EggShop = require("../src/Shared/Logic/EggShop"),
-	Prng = Prng,
-}
-
-local E = Engine.create({ Config = Config, Logic = Logic, PlayerData = PlayerData })
-local NOW = 1_800_000_000
-
-local function newSession(now: number?, userId: number?): any
-	local s = Engine.newSession(PlayerData.default(now or NOW) :: any, userId or 1001)
-	return s
-end
-local counter = 0
-local function ctxAt(now: number, seed: number?): any
-	local rng = Prng.new(seed or 1)
-	return { now = now, rng = rng, paintStorm = false, nextUid = function() counter += 1; return "c_t_" .. counter end }
-end
+local Config, Logic, E, NOW = Env.Config, Env.Logic, Env.E, Env.NOW
+local EggsCfg = Config.Eggs
+local newSession, ctxAt = Env.newSession, Env.ctxAt
 local function tame(s: any, ctx: any, id: string, finish: string?, source: string?): any
-	local c = Config.CreatureById[id]
-	return E.grantTame(s, ctx, { creatureId = id, rarity = c.rarity, finish = finish or "None", islandId = c.island or "Meadow",
-		source = source or "Tag", oddsOneIn = 2, luck = 1 })
+	return Env.tame(s, ctx, id, finish, { source = source or "Tag" })
 end
 local function eventNames(s: any): { string }
 	local out = {}
@@ -197,34 +147,47 @@ t.test("buyUpgrade: invalid, coins, success, max level", function()
 	t.eq(E.buyUpgrade(s, ctx, "FireRate").code, "MaxLevel")
 end)
 
-t.test("Candy opens free after 3 tames, with notify and event", function()
+t.test("islands no longer unlock by tames, range or coins: only their stage 1 gate does", function()
 	local s, ctx = newSession(), ctxAt(NOW)
-	tame(s, ctx, "PuffBun"); tame(s, ctx, "PuffBun")
-	t.ok(not E.isIslandUnlocked(s, "Candy"))
-	tame(s, ctx, "PuffBun")
-	t.ok(E.isIslandUnlocked(s, "Candy"))
-	local got = false
-	for _, n in s.queue.notifies do if n.key == "IslandUnlocked" and n.params.islandId == "Candy" then got = true end end
-	t.ok(got)
-	t.eq(s.data.funnelStep, Engine.Funnel.SecondIslandUnlocked)
-	t.eq(E.unlockIsland(s, ctx, "Candy").code, "Invalid", "already unlocked")
+	for _ = 1, 5 do tame(s, ctx, "PuffBun") end
+	t.ok(not E.isIslandUnlocked(s, "Candy"), "3 tames used to open Candy")
+	for _, id in { "Candy", "Crystal", "Storm" } do
+		t.eq(E.unlockIsland(s, ctx, id).code, "Invalid", "UnlockIsland is retired: " .. id)
+		t.eq(next(Config.IslandById[id].unlock), nil, id .. " unlock is empty")
+	end
+	local st = E.islandStatus(s, "Candy")
+	t.ok(st ~= nil and not st.unlocked and not st.requirementsMet and st.coins == 5000000)
 end)
 
-t.test("unlockIsland: needs previous island, range, coins", function()
+t.test("rebirth: closed below stage 40, then cost, resets coins and upgrades only, keeps everything else", function()
 	local s, ctx = newSession(), ctxAt(NOW)
-	t.eq(E.unlockIsland(s, ctx, "Crystal").code, "Locked", "Candy first")
-	s.data.stats.tames = 3; E.autoUnlock(s)
-	t.eq(E.unlockIsland(s, ctx, "Crystal").code, "Locked", "range 4 needed")
-	s.data.upgrades.BlasterRange = 4
-	local st = E.islandStatus(s, "Crystal")
-	t.ok(st and st.requirementsMet and st.coins == 1500)
-	t.eq(E.unlockIsland(s, ctx, "Crystal").code, "NotEnoughCoins")
-	s.data.coins = 2000
-	local r = E.unlockIsland(s, ctx, "Crystal")
-	t.ok(r.ok); t.eq(s.data.coins, 500)
-	t.eq(E.unlockIsland(s, ctx, "Home").code, "Invalid")
-	t.eq(E.unlockIsland(s, ctx, "Atlantis").code, "Invalid")
-	t.eq(E.unlockIsland(s, ctx, "Storm").code, "Locked")
+	for _ = 1, 3 do tame(s, ctx, "PuffBun") end
+	s.data.upgrades.FireRate = 5
+	s.data.indexRewards.Meadow = true
+	s.data.coins = 1e12
+	t.eq(E.rebirth(s, ctx).code, "Locked", "stage 40 not reached")
+	Env.openStages(s, 40); E.syncIslands(s)
+	s.data.stageVisited.Meadow_03 = true; s.data.chests.Meadow_01 = true; s.data.lastStage = "Candy_05"
+	s.data.coins = 2e8 - 1
+	t.eq(E.rebirth(s, ctx).code, "NotEnoughCoins")
+	-- Economy rebase (world spec 4.5.4): rebirth costs 2e8 x 6 ^ rebirths.
+	s.data.coins = 2e8
+	E.takePatches(s, NOW)
+	local r = E.rebirth(s, ctx)
+	t.ok(r.ok); t.eq(r.data.rebirths, 1); t.eq(r.data.multiplier, 1.5)
+	t.eq(s.data.coins, 0); t.eq(s.data.upgrades.FireRate, 1); t.eq(#s.data.pen, 3)
+	-- Cameron, 11 Dec: stage progress survives a rebirth.
+		t.ok(s.data.stages.Candy_20, "stages kept"); t.eq(s.data.highestStage, 40); t.ok(s.data.islands.Candy, "islands kept")
+	t.ok(s.data.stageVisited.Meadow_03 and s.data.chests.Meadow_01); t.eq(s.data.lastStage, "Candy_05")
+	t.ok(s.data.indexRewards.Meadow); t.eq(s.data.index.PuffBun.count, 3)
+	t.eq(s.data.lifetimeCoins, 0)
+	local seen = {}
+	for _, p in E.takePatches(s, NOW) do seen[p.path[1]] = true end
+	t.ok(seen.coins and seen.upgrades and seen.rebirths and not seen.stages)
+	s.data.coins = 1.2e9 - 1
+	t.eq(E.rebirth(s, ctx).code, "NotEnoughCoins", "second costs 1,200,000,000")
+	s.data.coins = 1.2e9
+	t.ok(E.rebirth(s, ctx).ok)
 end)
 
 t.test("release pays 30 s of income and removes from pen, index stays", function()
@@ -374,30 +337,6 @@ t.test("index reward: needs full set, once, boosts income", function()
 	t.eq(E.claimIndexReward(s, ctx, "Meadow").code, "AlreadyClaimed")
 end)
 
-t.test("rebirth: cost, resets, keeps pen/index/rewards, multiplier", function()
-	local s, ctx = newSession(), ctxAt(NOW)
-	for _ = 1, 3 do tame(s, ctx, "PuffBun") end
-	s.data.upgrades.FireRate = 5
-	s.data.islands.Crystal = true
-	s.data.indexRewards.Meadow = true
-	t.eq(E.rebirth(s, ctx).code, "NotEnoughCoins")
-	-- Economy rebase (world spec 4.5.4): rebirth costs 2e8 x 6 ^ rebirths.
-	s.data.coins = 2e8
-	local r = E.rebirth(s, ctx)
-	t.ok(r.ok); t.eq(r.data.rebirths, 1); t.eq(r.data.multiplier, 1.5)
-	t.eq(s.data.coins, 0); t.eq(s.data.upgrades.FireRate, 1); t.eq(#s.data.pen, 3)
-	-- The live engine still resets islands here. The v2 contract (PlayerData.resetForRebirth) keeps
-	-- islands and stages: Economy flips these two lines when it moves rebirth onto that helper.
-	t.ok(s.data.islands.Meadow and s.data.islands.Home); t.ok(not s.data.islands.Crystal)
-	t.ok(s.data.islands.Candy, "free island reopens from lifetime tames")
-	t.ok(s.data.indexRewards.Meadow); t.eq(s.data.index.PuffBun.count, 3)
-	t.eq(s.data.lifetimeCoins, 0)
-	s.data.coins = 1.2e9 - 1
-	t.eq(E.rebirth(s, ctx).code, "NotEnoughCoins", "second costs 1,200,000,000")
-	s.data.coins = 1.2e9
-	t.ok(E.rebirth(s, ctx).ok)
-end)
-
 t.test("settings whitelist", function()
 	local s = newSession()
 	E.setSetting(s, "music", false)
@@ -514,7 +453,7 @@ t.test("devReset returns a profile to brand new and marks everything dirty", fun
 	t.ok(s.queue.dirty.pen and s.queue.dirty.islands)
 end)
 
-t.test("devUnlock opens an island and all earlier ones", function()
+t.test("devUnlock opens an island (through its stage 1) or a stage, and all earlier ones", function()
 	local s = newSession()
 	t.ok(E.devUnlock(s, "Storm"))
 	t.ok(s.data.islands.Candy and s.data.islands.Crystal and s.data.islands.Storm)

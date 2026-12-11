@@ -5,9 +5,8 @@
 -- Since the 80-stage world (world spec 3 and 4.5.6): an island is unlocked when its <id>_01 stage is,
 -- and that stage's gate is the island gate. Keep this file for displayName, palette, music, origin,
 -- bounds and lightingPreset.
--- unlock: DEPRECATED. It is the pre-stage rule the current Data engine still reads (UnlockIsland,
---   autoUnlock). Economy deletes the values (leaving {}) in the same change that moves unlocking to
---   stage gates; until then they stay so the live game does not open every island for free.
+-- unlock: DEPRECATED and EMPTY ({}) for every island. Stage gates (Config.Stages) decide everything now;
+--   the UnlockIsland remote answers Invalid. The field stays only so old readers still index it.
 -- maxAlive and respawnSeconds: unused once spawning is per stage (Stage.maxAlive, Stage.respawnSeconds).
 -- origin: north-west corner at stage-1 floor level; stage cells run +x (columns) and +z (rows).
 -- bounds: world-space box for Ambient lighting crossfades and fall checks. Never use model bounding
@@ -50,15 +49,15 @@ local Islands: { Island } = {
 		palette = { 0x7BC96F, 0xFFD166, 0xFF9F6B }, music = "Meadow",
 		origin = { x = -320, y = 0, z = -880 }, cellSize = 128, bounds = islandBounds(-320, 0, -880),
 		lightingPreset = "Meadow" },
-	{ id = "Candy", order = 2, displayName = "Sugar Shelf", unlock = { tames = 3 }, maxAlive = 14, respawnSeconds = 4,
+	{ id = "Candy", order = 2, displayName = "Sugar Shelf", unlock = {}, maxAlive = 14, respawnSeconds = 4,
 		palette = { 0xFF8FC7, 0x8FF0D0, 0xFFF1A8 }, music = "Candy",
 		origin = { x = 480, y = 40, z = -1360 }, cellSize = 128, bounds = islandBounds(480, 40, -1360),
 		lightingPreset = "Candy" },
-	{ id = "Crystal", order = 3, displayName = "Glassreach", unlock = { blasterRangeLevel = 4, coins = 1500 },
+	{ id = "Crystal", order = 3, displayName = "Glassreach", unlock = {},
 		maxAlive = 12, respawnSeconds = 5, palette = { 0x9AD8FF, 0xC9B6FF, 0xFFFFFF }, music = "Crystal",
 		origin = { x = -1120, y = 80, z = -1360 }, cellSize = 128, bounds = islandBounds(-1120, 80, -1360),
 		lightingPreset = "Crystal" },
-	{ id = "Storm", order = 4, displayName = "Thunderhead", unlock = { blasterRangeLevel = 8, coins = 40000 },
+	{ id = "Storm", order = 4, displayName = "Thunderhead", unlock = {},
 		maxAlive = 10, respawnSeconds = 6, palette = { 0x3C4A5C, 0x3FE0D0, 0xFFE14D }, music = "Storm",
 		origin = { x = -320, y = 140, z = -1840 }, cellSize = 128, bounds = islandBounds(-320, 140, -1840),
 		lightingPreset = "Storm" },

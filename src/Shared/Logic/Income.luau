@@ -3,8 +3,15 @@
 
 export type Creature = { id: string, incomePerSecond: number }
 export type Finish = { id: string, incomeMultiplier: number }
-export type Owned = { creatureId: string, finish: string }
-export type Multipliers = { rebirth: number, doubleCoins: boolean, invite: boolean, indexBoost: number }
+export type Owned = { creatureId: string, finish: string, stageOrder: number?, islandId: string? }
+export type Multipliers = {
+	rebirth: number,
+	doubleCoins: boolean,
+	invite: boolean,
+	indexBoost: number,
+	petCoins: number?, -- summed equipped-pet Coins buff after its cap (0.25 = +25%), applies to all income
+	islandBonus: { [string]: number }?, -- IslandId -> extra fraction for creatures tamed there (all 20 chests: +0.05)
+}
 export type OfflineConfig = { offlineRate: number, offlineCapSeconds: number, offlineMinSeconds: number }
 
 local Income = {}
@@ -13,36 +20,64 @@ function Income.creatureIncome(creature: Creature, finish: Finish): number
 	return creature.incomePerSecond * finish.incomeMultiplier
 end
 
--- Income of one owned creature at the base level (no rebirth or boosts). Unknown ids earn 0.
-function Income.ownedIncome(owned: Owned, creatureById: { [string]: Creature }, finishById: { [string]: Finish }): number
+-- World spec 4.1: income scale of the stage a creature was tamed on = incomeGrowth ^ (stageOrder - 1).
+-- Missing or invalid stageOrder reads as stage 1 (scale 1), so a corrupt entry can never earn NaN.
+function Income.stageScale(stageOrder: number?, incomeGrowth: number?): number
+	if incomeGrowth == nil or type(stageOrder) ~= "number" or stageOrder ~= stageOrder or stageOrder < 1 then
+		return 1
+	end
+	return incomeGrowth ^ (stageOrder - 1)
+end
+
+-- Income of one owned creature at the base level (no rebirth or boosts): the rarity rung x the stage
+-- scale of where it was tamed x finish. Unknown ids earn 0. Pass incomeGrowth (Economy.stage.incomeGrowth)
+-- to get the stage-scaled income; leaving it out gives the unscaled rung (stage 1).
+function Income.ownedIncome(
+	owned: Owned,
+	creatureById: { [string]: Creature },
+	finishById: { [string]: Finish },
+	incomeGrowth: number?
+): number
 	local c = creatureById[owned.creatureId]
 	local f = finishById[owned.finish] or finishById["None"]
 	if not c or not f then
 		return 0
 	end
-	return Income.creatureIncome(c, f)
+	return Income.creatureIncome(c, f) * Income.stageScale(owned.stageOrder, incomeGrowth)
 end
 
--- indexBoost is a sum of permanent set bonuses (0.1 = +10%). Boosts multiply: DoubleCoins x2,
--- Invite x2 (these stack with each other and with rebirth).
-function Income.total(
-	pen: { Owned },
-	creatureById: { [string]: Creature },
-	finishById: { [string]: Finish },
-	m: Multipliers
-): number
-	local sum = 0
-	for _, o in pen do
-		sum += Income.ownedIncome(o, creatureById, finishById)
-	end
-	local mult = m.rebirth * (1 + m.indexBoost)
+-- The pen-wide scalar: rebirth x index sets x pet Coins x DoubleCoins x Invite. (Per-island chest
+-- bonuses are per creature and handled in total.)
+function Income.multiplier(m: Multipliers): number
+	local mult = m.rebirth * (1 + m.indexBoost) * (1 + (m.petCoins or 0))
 	if m.doubleCoins then
 		mult *= 2
 	end
 	if m.invite then
 		mult *= 2
 	end
-	return sum * mult
+	return mult
+end
+
+-- indexBoost is a sum of permanent set bonuses (0.1 = +10%). Boosts multiply: DoubleCoins x2,
+-- Invite x2 (these stack with each other and with rebirth). incomeGrowth turns on stage scaling.
+function Income.total(
+	pen: { Owned },
+	creatureById: { [string]: Creature },
+	finishById: { [string]: Finish },
+	m: Multipliers,
+	incomeGrowth: number?
+): number
+	local sum = 0
+	local bonus = m.islandBonus
+	for _, o in pen do
+		local v = Income.ownedIncome(o, creatureById, finishById, incomeGrowth)
+		if bonus ~= nil and o.islandId ~= nil then
+			v *= 1 + (bonus[o.islandId] or 0)
+		end
+		sum += v
+	end
+	return sum * Income.multiplier(m)
 end
 
 -- Returns (coins, seconds credited). Away less than offlineMinSeconds earns nothing.
