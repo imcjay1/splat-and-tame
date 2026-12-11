@@ -1,0 +1,94 @@
+{
+  "name": "N_Toadstool_Ring_A",
+  "def": "tools/voxel/defs/nature/N_Toadstool_Ring.py",
+  "variant": "A",
+  "category": "foliage",
+  "tags": [
+    "plant",
+    "decor"
+  ],
+  "island": "any",
+  "palettes": [
+    "meadow",
+    "meadow_d",
+    "candy"
+  ],
+  "voxelSize": 0.25,
+  "voxels": [
+    32,
+    10,
+    32
+  ],
+  "footprintStuds": [
+    8.0,
+    2.5,
+    8.0
+  ],
+  "meshSizeStuds": [
+    7.5,
+    1.5,
+    7.25
+  ],
+  "pivotOffset": [
+    -0.0,
+    -0.75,
+    0.125
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 744,
+  "budget": 1800,
+  "overBudget": false,
+  "voxelCount": 764,
+  "atlas": {
+    "width": 256,
+    "height": 256,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "N_Toadstool_Ring_A",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 744,
+      "size": [
+        7.5,
+        1.5,
+        7.25
+      ],
+      "centre": [
+        0.0,
+        0.75,
+        -0.125
+      ],
+      "transparency": 0.0,
+      "colour": null
+    }
+  ],
+  "geometryHash": "339a48009b76de52",
+  "textureHash": {
+    "meadow": "81b67fb4d5d76a7f",
+    "meadow_d": "99072bcc19d3eded",
+    "candy": "abe19dbc42a731ef"
+  },
+  "files": {
+    "glb": "assets/kit/meshes/N_Toadstool_Ring_A.glb",
+    "texture:meadow": "assets/kit/textures/N_Toadstool_Ring_A__meadow.png",
+    "preview:meadow": "assets/kit/previews/N_Toadstool_Ring_A__meadow.png",
+    "texture:meadow_d": "assets/kit/textures/N_Toadstool_Ring_A__meadow_d.png",
+    "preview:meadow_d": "assets/kit/previews/N_Toadstool_Ring_A__meadow_d.png",
+    "texture:candy": "assets/kit/textures/N_Toadstool_Ring_A__candy.png",
+    "preview:candy": "assets/kit/previews/N_Toadstool_Ring_A__candy.png"
+  },
+  "timings": {
+    "build": 0.001,
+    "mesh": 0.002,
+    "bake": 0.191,
+    "render": 2.034
+  },
+  "roblox": {
+    "model": null,
+    "textures": {}
+  },
+  "spec": {}
+}

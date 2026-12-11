@@ -10,6 +10,7 @@
   "island": "any",
   "palettes": [
     "meadow",
+    "meadow_d",
     "candy"
   ],
   "voxelSize": 0.25,
@@ -67,20 +68,23 @@
   "geometryHash": "2afa5852d60e12ee",
   "textureHash": {
     "meadow": "a2f418b6f3a8a78c",
+    "meadow_d": "e7b9032f3139f6a0",
     "candy": "b68b18c486ecc5eb"
   },
   "files": {
     "glb": "assets/kit/meshes/N_LilyPad_A.glb",
     "texture:meadow": "assets/kit/textures/N_LilyPad_A__meadow.png",
     "preview:meadow": "assets/kit/previews/N_LilyPad_A__meadow.png",
+    "texture:meadow_d": "assets/kit/textures/N_LilyPad_A__meadow_d.png",
+    "preview:meadow_d": "assets/kit/previews/N_LilyPad_A__meadow_d.png",
     "texture:candy": "assets/kit/textures/N_LilyPad_A__candy.png",
     "preview:candy": "assets/kit/previews/N_LilyPad_A__candy.png"
   },
   "timings": {
     "build": 0.001,
     "mesh": 0.001,
-    "bake": 0.007,
-    "render": 0.187
+    "bake": 0.059,
+    "render": 1.586
   },
   "roblox": {
     "model": null,

@@ -1,0 +1,103 @@
+{
+  "name": "N_Rock_Arch_C",
+  "def": "tools/voxel/defs/nature/N_Rock_Arch.py",
+  "variant": "C",
+  "category": "rock",
+  "tags": [
+    "rock",
+    "decor",
+    "solid"
+  ],
+  "island": "any",
+  "palettes": [
+    "meadow",
+    "meadow_d",
+    "candy",
+    "crystal",
+    "storm"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    28,
+    20,
+    14
+  ],
+  "footprintStuds": [
+    14.0,
+    10.0,
+    7.0
+  ],
+  "meshSizeStuds": [
+    14.0,
+    10.0,
+    7.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -5.0,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 196,
+  "budget": 2500,
+  "overBudget": false,
+  "voxelCount": 7280,
+  "atlas": {
+    "width": 512,
+    "height": 256,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "N_Rock_Arch_C",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 196,
+      "size": [
+        14.0,
+        10.0,
+        7.0
+      ],
+      "centre": [
+        0.0,
+        5.0,
+        0.0
+      ],
+      "transparency": 0.0,
+      "colour": null
+    }
+  ],
+  "geometryHash": "1f1604e60b4b83c0",
+  "textureHash": {
+    "meadow": "27a5dfdeb1fed5d7",
+    "meadow_d": "51caf18f8b53570f",
+    "candy": "c00705cf4d0769a6",
+    "crystal": "ea0b26ec979a1281",
+    "storm": "043b307ec6b4a1a0"
+  },
+  "files": {
+    "glb": "assets/kit/meshes/N_Rock_Arch_C.glb",
+    "texture:meadow": "assets/kit/textures/N_Rock_Arch_C__meadow.png",
+    "preview:meadow": "assets/kit/previews/N_Rock_Arch_C__meadow.png",
+    "texture:meadow_d": "assets/kit/textures/N_Rock_Arch_C__meadow_d.png",
+    "preview:meadow_d": "assets/kit/previews/N_Rock_Arch_C__meadow_d.png",
+    "texture:candy": "assets/kit/textures/N_Rock_Arch_C__candy.png",
+    "preview:candy": "assets/kit/previews/N_Rock_Arch_C__candy.png",
+    "texture:crystal": "assets/kit/textures/N_Rock_Arch_C__crystal.png",
+    "preview:crystal": "assets/kit/previews/N_Rock_Arch_C__crystal.png",
+    "texture:storm": "assets/kit/textures/N_Rock_Arch_C__storm.png",
+    "preview:storm": "assets/kit/previews/N_Rock_Arch_C__storm.png"
+  },
+  "timings": {
+    "build": 0.003,
+    "mesh": 0.014,
+    "bake": 0.126,
+    "render": 2.226
+  },
+  "roblox": {
+    "model": null,
+    "textures": {}
+  },
+  "spec": {}
+}

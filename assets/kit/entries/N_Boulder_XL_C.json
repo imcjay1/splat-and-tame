@@ -11,6 +11,7 @@
   "island": "any",
   "palettes": [
     "meadow",
+    "meadow_d",
     "candy",
     "crystal",
     "storm"
@@ -70,6 +71,7 @@
   "geometryHash": "ebbef358a68da959",
   "textureHash": {
     "meadow": "b20e103fe8c7b85c",
+    "meadow_d": "4b481dcb33325426",
     "candy": "a54369bd70eb2b5f",
     "crystal": "3746b7319f5c7f63",
     "storm": "e63498a075612369"
@@ -78,6 +80,8 @@
     "glb": "assets/kit/meshes/N_Boulder_XL_C.glb",
     "texture:meadow": "assets/kit/textures/N_Boulder_XL_C__meadow.png",
     "preview:meadow": "assets/kit/previews/N_Boulder_XL_C__meadow.png",
+    "texture:meadow_d": "assets/kit/textures/N_Boulder_XL_C__meadow_d.png",
+    "preview:meadow_d": "assets/kit/previews/N_Boulder_XL_C__meadow_d.png",
     "texture:candy": "assets/kit/textures/N_Boulder_XL_C__candy.png",
     "preview:candy": "assets/kit/previews/N_Boulder_XL_C__candy.png",
     "texture:crystal": "assets/kit/textures/N_Boulder_XL_C__crystal.png",
@@ -86,10 +90,10 @@
     "preview:storm": "assets/kit/previews/N_Boulder_XL_C__storm.png"
   },
   "timings": {
-    "build": 0.003,
-    "mesh": 0.005,
-    "bake": 0.054,
-    "render": 1.182
+    "build": 0.002,
+    "mesh": 0.01,
+    "bake": 0.143,
+    "render": 2.819
   },
   "roblox": {
     "model": null,

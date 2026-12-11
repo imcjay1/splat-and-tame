@@ -10,38 +10,39 @@
   "island": "any",
   "palettes": [
     "meadow",
+    "meadow_d",
     "candy"
   ],
   "voxelSize": 0.25,
   "voxels": [
-    10,
     14,
-    10
+    17,
+    14
   ],
   "footprintStuds": [
-    2.5,
     3.5,
-    2.5
+    4.25,
+    3.5
   ],
   "meshSizeStuds": [
     2.25,
-    3.25,
+    3.75,
     1.0
   ],
   "pivotOffset": [
     -0.125,
-    -1.625,
+    -1.875,
     -0.0
   ],
   "groundY": null,
   "closedSides": [],
   "tris": 180,
-  "budget": 200,
+  "budget": 350,
   "overBudget": false,
-  "voxelCount": 68,
+  "voxelCount": 70,
   "atlas": {
     "width": 128,
-    "height": 64,
+    "height": 128,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -52,35 +53,38 @@
       "tris": 180,
       "size": [
         2.25,
-        3.25,
+        3.75,
         1.0
       ],
       "centre": [
         0.125,
-        1.625,
+        1.875,
         0.0
       ],
       "transparency": 0.0,
       "colour": null
     }
   ],
-  "geometryHash": "95252c83bedf1b49",
+  "geometryHash": "d4e94911b230e531",
   "textureHash": {
-    "meadow": "724375f53a1cb129",
-    "candy": "0eeb931788341c3b"
+    "meadow": "39b416146bf4009d",
+    "meadow_d": "d3a955200a2f9778",
+    "candy": "c3c58b36cc3e4b48"
   },
   "files": {
     "glb": "assets/kit/meshes/N_Flower_Tulip_A.glb",
     "texture:meadow": "assets/kit/textures/N_Flower_Tulip_A__meadow.png",
     "preview:meadow": "assets/kit/previews/N_Flower_Tulip_A__meadow.png",
+    "texture:meadow_d": "assets/kit/textures/N_Flower_Tulip_A__meadow_d.png",
+    "preview:meadow_d": "assets/kit/previews/N_Flower_Tulip_A__meadow_d.png",
     "texture:candy": "assets/kit/textures/N_Flower_Tulip_A__candy.png",
     "preview:candy": "assets/kit/previews/N_Flower_Tulip_A__candy.png"
   },
   "timings": {
-    "build": 0.0,
+    "build": 0.001,
     "mesh": 0.001,
-    "bake": 0.017,
-    "render": 0.429
+    "bake": 0.057,
+    "render": 0.941
   },
   "roblox": {
     "model": null,

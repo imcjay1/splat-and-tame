@@ -6,7 +6,7 @@ from _trees import *  # noqa
 
 META = {
     "name": "N_Tree_Puff_S", "category": "foliage", "tags": ["tree", "decor", "solid-trunk"], "island": "any",
-    "islands": ["meadow", "candy"], "size": (16, 24, 16), "budget": 900, "tier": "S",
+    "islands": ["meadow", "meadow_d", "candy"], "size": (16, 24, 16), "budget": 900, "tier": "S",
     "variants": {"A": {}, "B": {}, "C": {}},
 }
 

@@ -10,6 +10,7 @@
   "island": "any",
   "palettes": [
     "meadow",
+    "meadow_d",
     "candy"
   ],
   "voxelSize": 0.5,
@@ -67,20 +68,23 @@
   "geometryHash": "9272e605247657fc",
   "textureHash": {
     "meadow": "8b8e2add37e85d47",
+    "meadow_d": "9ce636abfa9c0741",
     "candy": "01f91e88cf87af83"
   },
   "files": {
     "glb": "assets/kit/meshes/N_Hedge_Wall_8_C.glb",
     "texture:meadow": "assets/kit/textures/N_Hedge_Wall_8_C__meadow.png",
     "preview:meadow": "assets/kit/previews/N_Hedge_Wall_8_C__meadow.png",
+    "texture:meadow_d": "assets/kit/textures/N_Hedge_Wall_8_C__meadow_d.png",
+    "preview:meadow_d": "assets/kit/previews/N_Hedge_Wall_8_C__meadow_d.png",
     "texture:candy": "assets/kit/textures/N_Hedge_Wall_8_C__candy.png",
     "preview:candy": "assets/kit/previews/N_Hedge_Wall_8_C__candy.png"
   },
   "timings": {
-    "build": 0.001,
+    "build": 0.004,
     "mesh": 0.001,
-    "bake": 0.009,
-    "render": 0.246
+    "bake": 0.093,
+    "render": 2.128
   },
   "roblox": {
     "model": null,

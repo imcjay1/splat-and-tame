@@ -5,7 +5,7 @@ from _misc import *  # noqa
 
 META = {
     "name": "N_Mushroom_L", "category": "foliage", "tags": ["plant", "decor"], "island": "any",
-    "islands": ["meadow", "candy"], "size": (16, 20, 16), "budget": 1200, "tier": "S", "voxel": 0.5,
+    "islands": ["meadow", "meadow_d", "candy"], "size": (16, 20, 16), "budget": 1200, "tier": "S", "voxel": 0.5,
     "variants": {"A": {}, "B": {}, "C": {}},
 }
 

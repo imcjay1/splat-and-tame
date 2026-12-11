@@ -1,5 +1,5 @@
 """Contact sheet (families, all variants side by side at one scale per cell, with a 2 x 5 stud player block) and the
-grove composition test. Output: assets/kit/previews/contact_nature_v1.png (+ _candy) and grove_nature_v1*.png."""
+grove composition test. Output: assets/kit/previews/contact_nature_v2*.png and grove_nature_v2*.png."""
 from __future__ import annotations
 
 import os
@@ -24,6 +24,14 @@ FAMILIES = [  # (def, label)
     ("N_Mushroom_S", "Mushroom S"), ("N_Mushroom_L", "Mushroom L"), ("N_Mushroom_XL", "Mushroom XL (T)"),
     ("N_Rock_S", "Rock S"), ("N_Rock_M", "Rock M"), ("N_Rock_L", "Rock L"), ("N_Boulder_XL", "Boulder XL (T)"),
     ("N_Log", "Log"), ("N_Stump", "Stump"), ("N_HayBale", "Hay Bale"),
+    ("N_TallGrass", "Tall Grass"),
+    ("N_Tree_Willow", "Tree Willow"), ("N_Tree_Pine_S", "Tree Pine S"), ("N_Tree_Pine_M", "Tree Pine M"),
+    ("N_Tree_Pine_L", "Tree Pine L"), ("N_Tree_Birch", "Tree Birch"), ("N_Tree_Dead", "Tree Dead"),
+    ("N_Tree_PalmPuff", "Tree Palm Puff"), ("N_Wall_VineFlower", "Wall Vine Flower"),
+    ("N_Clover_Patch", "Clover Patch"), ("N_Toadstool_Ring", "Toadstool Ring"), ("N_Leaves_Scatter", "Leaves Scatter"),
+    ("N_Bramble_Berry", "Bramble Berry"), ("N_Hedge_Corner", "Hedge Corner"), ("N_Hedge_End", "Hedge End"),
+    ("N_Rock_Arch", "Rock Arch"), ("N_Pebbles", "Pebbles"), ("N_Cattail_Cluster", "Cattail Cluster"),
+    ("N_LilyPad_Cluster", "Lily Pad Cluster"),
 ]
 
 
@@ -78,7 +86,7 @@ def sheet(pal, out, only=None, cols=3):
     out_im = Image.new("RGB", (cw * cols, ch * rows + head), (24, 22, 48))
     dr = ImageDraw.Draw(out_im)
     tf = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 24)
-    dr.text((14, 14), f"Splat and Tame nature kit v1 ({pal}): A / B / C variants left to right, grey block = 2 x 5 stud player", fill=(255, 255, 255), font=tf)
+    dr.text((14, 14), f"Splat and Tame nature kit v2 ({pal}): A / B / C variants left to right, grey block = 2 x 5 stud player", fill=(255, 255, 255), font=tf)
     for i, c in enumerate(cells):
         out_im.paste(c, ((i % cols) * cw, head + (i // cols) * ch))
     out_im.save(out, optimize=True)
@@ -151,8 +159,39 @@ def grove(pal, out):
     print("wrote", out)
 
 
+def grove2(pal, out):
+    """The new v2 pieces in a woodland and wetland composition."""
+    items = [
+        ("N_Tree_Pine_L_A", pal, (-40, 0, 28), 0), ("N_Tree_Pine_L_B", pal, (-20, 0, 34), 90), ("N_Tree_Pine_M_A", pal, (-30, 0, 14), 0),
+        ("N_Tree_Pine_M_C", pal, (-12, 0, 18), 0), ("N_Tree_Pine_S_B", pal, (-22, 0, 4), 0), ("N_Tree_Pine_S_A", pal, (-42, 0, 8), 0),
+        ("N_Tree_Birch_A", pal, (4, 0, 28), 0), ("N_Tree_Birch_B", pal, (14, 0, 22), 90), ("N_Tree_Birch_C", pal, (22, 0, 32), 0),
+        ("N_Tree_Willow_A", pal, (36, 0, 14), 0), ("N_Tree_Willow_C", pal, (-2, 0, 4), 90),
+        ("N_Tree_PalmPuff_B", pal, (50, 0, 30), 0), ("N_Tree_PalmPuff_A", pal, (56, 0, 12), 90),
+        ("N_Tree_Dead_A", pal, (-56, 0, 24), 0), ("N_Tree_Dead_C", pal, (-52, 0, 6), 90),
+        ("N_Rock_Arch_A", pal, (24, 0, -8), 0), ("N_Rock_Arch_C", pal, (-34, 0, -14), 0),
+        ("N_Bramble_Berry_A", pal, (6, 0, -12), 0), ("N_Bramble_Berry_C", pal, (-6, 0, -14), 90),
+        ("N_Hedge_Corner_B", pal, (44, 0, -12), 0), ("N_Hedge_End_C", pal, (56, 0, -12), 0), ("N_Wall_VineFlower_A", pal, (50, 0, -22), 0),
+        ("N_Log_B", pal, (-22, 0, -20), 0), ("N_HayBale_B", pal, (38, 0, -28), 0), ("N_HayBale_C", pal, (30, 0, -30), 90),
+        ("N_Toadstool_Ring_B", pal, (-14, 0, -30), 0), ("N_Clover_Patch_A", pal, (0, 0, -26), 0), ("N_Leaves_Scatter_A", pal, (12, 0, -24), 0),
+        ("N_Pebbles_A", pal, (-28, 0, -28), 0), ("N_Pebbles_C", pal, (-8, 0, -34), 90),
+        ("N_Cattail_Cluster_A", pal, (-46, 0, -34), 0), ("N_Cattail_Cluster_C", pal, (-52, 0, -30), 90), ("N_LilyPad_Cluster_A", pal, (-40, 0.05, -40), 0),
+        ("N_LilyPad_Cluster_B", pal, (-48, 0.05, -42), 0), ("N_TallGrass_A", pal, (10, 0, -2), 0), ("N_TallGrass_B", pal, (-16, 0, -4), 90),
+        ("N_Fern_A", pal, (-34, 0, -2), 0), ("N_Fern_C", pal, (2, 0, -6), 90),
+    ]
+    shadows = [(-40, 28, 15, 13), (-20, 34, 15, 13), (4, 28, 5, 5), (14, 22, 5, 5), (36, 14, 10, 9), (50, 30, 6, 6)]
+    ground = (-64, -48, 64, 44, [("water", -58, -46, -34, -30, 0.1)])
+    img = sc.render_scene(items, size=(1800, 1180), ground=ground, shadows=shadows, figure=(2, -4.5), pal=pal, az=28, el=30)
+    d = ImageDraw.Draw(img)
+    f = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 22)
+    d.rectangle((0, 0, img.width, 34), fill=(24, 22, 48))
+    d.text((10, 6), f"Nature v2 new pieces ({pal}): pines, birches, willows, palms, dead trees, arches, brambles, wetland", fill=(255, 255, 255), font=f)
+    img.save(out, optimize=True)
+    print("wrote", out)
+
+
 def make(names=None):
-    for pal in ("meadow", "candy"):
-        suffix = "" if pal == "meadow" else "_candy"
-        sheet(pal, os.path.join(OUT, f"contact_nature_v1{suffix}.png"), only=names or None)
-        grove(pal, os.path.join(OUT, f"grove_nature_v1{suffix}.png"))
+    for pal in ("meadow", "meadow_d", "candy"):
+        suffix = "" if pal == "meadow" else f"_{pal.replace('meadow_', 'meadow_')}"
+        sheet(pal, os.path.join(OUT, f"contact_nature_v2{suffix}.png"), only=names or None)
+        grove(pal, os.path.join(OUT, f"grove_nature_v2{suffix}.png"))
+        grove2(pal, os.path.join(OUT, f"grove2_nature_v2{suffix}.png"))

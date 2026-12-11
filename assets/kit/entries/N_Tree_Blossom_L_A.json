@@ -11,6 +11,7 @@
   "island": "any",
   "palettes": [
     "meadow",
+    "meadow_d",
     "candy"
   ],
   "voxelSize": 0.5,
@@ -36,10 +37,10 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 1442,
+  "tris": 1438,
   "budget": 3000,
   "overBudget": false,
-  "voxelCount": 29545,
+  "voxelCount": 29584,
   "atlas": {
     "width": 512,
     "height": 512,
@@ -50,7 +51,7 @@
       "name": "N_Tree_Blossom_L_A",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 1442,
+      "tris": 1438,
       "size": [
         20.0,
         27.0,
@@ -65,23 +66,26 @@
       "colour": null
     }
   ],
-  "geometryHash": "c42b1fa9131cbb1c",
+  "geometryHash": "4cf7707d55bcb3ec",
   "textureHash": {
-    "meadow": "37abc29607d69b93",
-    "candy": "0b45e63318fde388"
+    "meadow": "35c26910678d9dbd",
+    "meadow_d": "a1938570c8af5f04",
+    "candy": "7a8919f8a4817ca8"
   },
   "files": {
     "glb": "assets/kit/meshes/N_Tree_Blossom_L_A.glb",
     "texture:meadow": "assets/kit/textures/N_Tree_Blossom_L_A__meadow.png",
     "preview:meadow": "assets/kit/previews/N_Tree_Blossom_L_A__meadow.png",
+    "texture:meadow_d": "assets/kit/textures/N_Tree_Blossom_L_A__meadow_d.png",
+    "preview:meadow_d": "assets/kit/previews/N_Tree_Blossom_L_A__meadow_d.png",
     "texture:candy": "assets/kit/textures/N_Tree_Blossom_L_A__candy.png",
     "preview:candy": "assets/kit/previews/N_Tree_Blossom_L_A__candy.png"
   },
   "timings": {
-    "build": 0.047,
-    "mesh": 0.01,
-    "bake": 0.092,
-    "render": 0.54
+    "build": 0.327,
+    "mesh": 0.062,
+    "bake": 1.028,
+    "render": 3.237
   },
   "roblox": {
     "model": null,

@@ -10,40 +10,41 @@
   "island": "any",
   "palettes": [
     "meadow",
+    "meadow_d",
     "candy",
     "crystal",
     "storm"
   ],
   "voxelSize": 0.25,
   "voxels": [
-    10,
-    11,
-    10
+    16,
+    16,
+    16
   ],
   "footprintStuds": [
-    2.5,
-    2.75,
-    2.5
+    4.0,
+    4.0,
+    4.0
   ],
   "meshSizeStuds": [
-    1.75,
-    2.25,
-    1.5
+    3.75,
+    3.0,
+    3.75
   ],
   "pivotOffset": [
     -0.125,
-    -1.125,
-    -0.0
+    -1.5,
+    -0.125
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 150,
-  "budget": 200,
+  "tris": 468,
+  "budget": 550,
   "overBudget": false,
-  "voxelCount": 48,
+  "voxelCount": 108,
   "atlas": {
     "width": 128,
-    "height": 64,
+    "height": 128,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -51,32 +52,35 @@
       "name": "N_GrassTuft_B",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 150,
+      "tris": 468,
       "size": [
-        1.75,
-        2.25,
-        1.5
+        3.75,
+        3.0,
+        3.75
       ],
       "centre": [
         0.125,
-        1.125,
-        0.0
+        1.5,
+        0.125
       ],
       "transparency": 0.0,
       "colour": null
     }
   ],
-  "geometryHash": "8fb798215dec4891",
+  "geometryHash": "4e35886d153712c2",
   "textureHash": {
-    "meadow": "b94eca27e1cb1a50",
-    "candy": "8cc8a1b82cf07986",
-    "crystal": "68de3a359e2590d7",
-    "storm": "759cc2a83b128292"
+    "meadow": "def19c1b269c8b57",
+    "meadow_d": "70df212bab5e14da",
+    "candy": "6fd1d6b72367e57c",
+    "crystal": "7aa3573cef17868b",
+    "storm": "7315fc4e57e454f3"
   },
   "files": {
     "glb": "assets/kit/meshes/N_GrassTuft_B.glb",
     "texture:meadow": "assets/kit/textures/N_GrassTuft_B__meadow.png",
     "preview:meadow": "assets/kit/previews/N_GrassTuft_B__meadow.png",
+    "texture:meadow_d": "assets/kit/textures/N_GrassTuft_B__meadow_d.png",
+    "preview:meadow_d": "assets/kit/previews/N_GrassTuft_B__meadow_d.png",
     "texture:candy": "assets/kit/textures/N_GrassTuft_B__candy.png",
     "preview:candy": "assets/kit/previews/N_GrassTuft_B__candy.png",
     "texture:crystal": "assets/kit/textures/N_GrassTuft_B__crystal.png",
@@ -85,10 +89,10 @@
     "preview:storm": "assets/kit/previews/N_GrassTuft_B__storm.png"
   },
   "timings": {
-    "build": 0.0,
+    "build": 0.001,
     "mesh": 0.001,
-    "bake": 0.018,
-    "render": 0.358
+    "bake": 0.298,
+    "render": 2.951
   },
   "roblox": {
     "model": null,

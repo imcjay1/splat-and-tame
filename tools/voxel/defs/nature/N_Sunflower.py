@@ -5,7 +5,7 @@ from _misc import *  # noqa
 
 META = {
     "name": "N_Sunflower", "category": "foliage", "tags": ["plant", "decor"], "island": "any",
-    "islands": ["meadow", "candy"], "size": lambda p, t: (12, p['h'], 12), "budget": 800, "tier": "S", "voxel": 0.5,
+    "islands": ["meadow", "meadow_d", "candy"], "size": lambda p, t: (12, p['h'], 12), "budget": 800, "tier": "S", "voxel": 0.5,
     "variants": {"A": {'h': 27}, "B": {'h': 33}, "C": {'h': 39}},
 }
 

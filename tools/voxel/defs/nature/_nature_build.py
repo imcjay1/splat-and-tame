@@ -54,6 +54,10 @@ def build_all(names, write=True, palettes=None):
             e = json.load(open(p))
             e["def"] = f"{REL_DEF}{d}.py"
             e["spec"] = meta.get("spec", {})
+            if meta.get("pivot") == "top":   # hanging pieces: the anchor is the rim attachment (top centre), not the floor
+                H = e["voxels"][1]
+                e["pivotOffset"][1] = round(e["pivotOffset"][1] + H * e["voxelSize"], 4)
+                e["pivot"] = "top"
             json.dump(e, open(p, "w"), indent=2)
             open(p, "a").write("\n")
         res.append(r)

@@ -5,7 +5,7 @@ from _misc import *  # noqa
 
 META = {
     "name": "N_Stump", "category": "foliage", "tags": ["decor", "solid"], "island": "any",
-    "islands": ["meadow", "candy"], "size": (16, 12, 16), "budget": 450, "tier": "F", "voxel": 0.25,
+    "islands": ["meadow", "meadow_d", "candy"], "size": (16, 12, 16), "budget": 450, "tier": "F", "voxel": 0.25,
     "variants": {"A": {}, "B": {}, "C": {}},
 }
 

@@ -10,35 +10,36 @@
   "island": "any",
   "palettes": [
     "meadow",
+    "meadow_d",
     "candy"
   ],
   "voxelSize": 0.25,
   "voxels": [
     16,
-    17,
-    8
+    25,
+    14
   ],
   "footprintStuds": [
     4.0,
-    4.25,
-    2.0
+    6.25,
+    3.5
   ],
   "meshSizeStuds": [
-    3.75,
-    4.0,
-    1.0
+    2.25,
+    6.0,
+    0.5
   ],
   "pivotOffset": [
-    -0.125,
-    -2.0,
+    0.125,
+    -3.0,
     -0.0
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 258,
-  "budget": 300,
+  "tris": 286,
+  "budget": 350,
   "overBudget": false,
-  "voxelCount": 91,
+  "voxelCount": 134,
   "atlas": {
     "width": 128,
     "height": 128,
@@ -49,38 +50,41 @@
       "name": "N_Flower_Bell_B",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 258,
+      "tris": 286,
       "size": [
-        3.75,
-        4.0,
-        1.0
+        2.25,
+        6.0,
+        0.5
       ],
       "centre": [
-        0.125,
-        2.0,
+        -0.125,
+        3.0,
         0.0
       ],
       "transparency": 0.0,
       "colour": null
     }
   ],
-  "geometryHash": "8c41b4e504fbd523",
+  "geometryHash": "3c9e514a9438c5a9",
   "textureHash": {
-    "meadow": "75d3fe85f17af6e4",
-    "candy": "b3f08a32de75e28d"
+    "meadow": "b0189a2fa4309899",
+    "meadow_d": "c98b68c97cfffd60",
+    "candy": "dfd2f448c82f0337"
   },
   "files": {
     "glb": "assets/kit/meshes/N_Flower_Bell_B.glb",
     "texture:meadow": "assets/kit/textures/N_Flower_Bell_B__meadow.png",
     "preview:meadow": "assets/kit/previews/N_Flower_Bell_B__meadow.png",
+    "texture:meadow_d": "assets/kit/textures/N_Flower_Bell_B__meadow_d.png",
+    "preview:meadow_d": "assets/kit/previews/N_Flower_Bell_B__meadow_d.png",
     "texture:candy": "assets/kit/textures/N_Flower_Bell_B__candy.png",
     "preview:candy": "assets/kit/previews/N_Flower_Bell_B__candy.png"
   },
   "timings": {
-    "build": 0.0,
-    "mesh": 0.001,
-    "bake": 0.028,
-    "render": 0.479
+    "build": 0.001,
+    "mesh": 0.014,
+    "bake": 0.126,
+    "render": 1.322
   },
   "roblox": {
     "model": null,

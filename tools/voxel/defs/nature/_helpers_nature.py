@@ -174,3 +174,22 @@ def crack(g, mask, x, z, y0, y1, role, face="-z"):
             if 0 <= xx < g.W and 0 <= zz < g.D and 0 <= y < g.H and mask[xx, y, zz]:
                 g.data[xx, y, zz] = g.role(role)
                 break
+
+
+def seg(g, p0, p1, w, role, taper=0):
+    """A w x w square-section bar of voxels from p0 to p1 (x, y, z voxel coordinates): limbs, leaning trunks, canes.
+    taper reduces the width by that many voxels at p1."""
+    p0, p1 = np.array(p0, float), np.array(p1, float)
+    n = int(max(abs(p1 - p0)) + 1)
+    for i in range(n + 1):
+        t = i / max(1, n)
+        x, y, z = np.round(p0 + (p1 - p0) * t).astype(int)
+        ww = max(1, int(round(w - taper * t)))
+        g.box(x - ww // 2, y, z - ww // 2, x - ww // 2 + ww, y + 1, z - ww // 2 + ww, role)
+
+
+def ball(g, cx, cy, cz, r, role):
+    m = (g.X + 0.5 - cx) ** 2 + (g.Y + 0.5 - cy) ** 2 + (g.Z + 0.5 - cz) ** 2 <= r * r
+    if role is not None:
+        g.fill(m, role)
+    return m

@@ -5,7 +5,7 @@ from _rocks import *  # noqa
 
 META = {
     "name": "N_Rock_L", "category": "rock", "tags": ["rock", "decor", "solid"], "island": "any",
-    "islands": ["meadow", "candy", "crystal", "storm"], "size": (24, 18, 24), "budget": 900, "tier": "S", "voxel": 0.5,
+    "islands": ["meadow", "meadow_d", "candy", "crystal", "storm"], "size": (24, 18, 24), "budget": 900, "tier": "S", "voxel": 0.5,
     "variants": {"A": {}, "B": {}, "C": {}},
 }
 

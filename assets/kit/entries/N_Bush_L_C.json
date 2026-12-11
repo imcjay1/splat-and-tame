@@ -10,6 +10,7 @@
   "island": "any",
   "palettes": [
     "meadow",
+    "meadow_d",
     "candy",
     "crystal",
     "storm"
@@ -69,6 +70,7 @@
   "geometryHash": "dc911f2429eb2ee6",
   "textureHash": {
     "meadow": "cb62f519f07e1287",
+    "meadow_d": "41d667d47a22048a",
     "candy": "9eb15d129114214d",
     "crystal": "a9921796471e7a58",
     "storm": "5045ff878ba6d219"
@@ -77,6 +79,8 @@
     "glb": "assets/kit/meshes/N_Bush_L_C.glb",
     "texture:meadow": "assets/kit/textures/N_Bush_L_C__meadow.png",
     "preview:meadow": "assets/kit/previews/N_Bush_L_C__meadow.png",
+    "texture:meadow_d": "assets/kit/textures/N_Bush_L_C__meadow_d.png",
+    "preview:meadow_d": "assets/kit/previews/N_Bush_L_C__meadow_d.png",
     "texture:candy": "assets/kit/textures/N_Bush_L_C__candy.png",
     "preview:candy": "assets/kit/previews/N_Bush_L_C__candy.png",
     "texture:crystal": "assets/kit/textures/N_Bush_L_C__crystal.png",
@@ -85,10 +89,10 @@
     "preview:storm": "assets/kit/previews/N_Bush_L_C__storm.png"
   },
   "timings": {
-    "build": 0.01,
-    "mesh": 0.007,
-    "bake": 0.154,
-    "render": 1.572
+    "build": 0.024,
+    "mesh": 0.009,
+    "bake": 0.417,
+    "render": 3.409
   },
   "roblox": {
     "model": null,

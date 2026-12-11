@@ -1,0 +1,94 @@
+{
+  "name": "N_Bramble_Berry_A",
+  "def": "tools/voxel/defs/nature/N_Bramble_Berry.py",
+  "variant": "A",
+  "category": "foliage",
+  "tags": [
+    "plant",
+    "solid"
+  ],
+  "island": "any",
+  "palettes": [
+    "meadow",
+    "meadow_d",
+    "candy"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    20,
+    22,
+    20
+  ],
+  "footprintStuds": [
+    10.0,
+    11.0,
+    10.0
+  ],
+  "meshSizeStuds": [
+    10.0,
+    6.5,
+    10.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -3.25,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 756,
+  "budget": 2500,
+  "overBudget": false,
+  "voxelCount": 2383,
+  "atlas": {
+    "width": 256,
+    "height": 256,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "N_Bramble_Berry_A",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 756,
+      "size": [
+        10.0,
+        6.5,
+        10.0
+      ],
+      "centre": [
+        0.0,
+        3.25,
+        0.0
+      ],
+      "transparency": 0.0,
+      "colour": null
+    }
+  ],
+  "geometryHash": "4b10eff17735ef62",
+  "textureHash": {
+    "meadow": "8e3cce979ac949c8",
+    "meadow_d": "fc51a37b05eb7ec4",
+    "candy": "43489b734dfcf22f"
+  },
+  "files": {
+    "glb": "assets/kit/meshes/N_Bramble_Berry_A.glb",
+    "texture:meadow": "assets/kit/textures/N_Bramble_Berry_A__meadow.png",
+    "preview:meadow": "assets/kit/previews/N_Bramble_Berry_A__meadow.png",
+    "texture:meadow_d": "assets/kit/textures/N_Bramble_Berry_A__meadow_d.png",
+    "preview:meadow_d": "assets/kit/previews/N_Bramble_Berry_A__meadow_d.png",
+    "texture:candy": "assets/kit/textures/N_Bramble_Berry_A__candy.png",
+    "preview:candy": "assets/kit/previews/N_Bramble_Berry_A__candy.png"
+  },
+  "timings": {
+    "build": 0.021,
+    "mesh": 0.006,
+    "bake": 0.153,
+    "render": 1.154
+  },
+  "roblox": {
+    "model": null,
+    "textures": {}
+  },
+  "spec": {}
+}

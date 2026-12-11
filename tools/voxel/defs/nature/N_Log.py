@@ -2,13 +2,14 @@
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from _misc import *  # noqa
+from _extras import log_v, hay_v  # noqa
 
 META = {
     "name": "N_Log", "category": "foliage", "tags": ["decor", "solid"], "island": "any",
-    "islands": ["meadow", "candy"], "size": (20, 7, 6), "budget": 500, "tier": "S", "voxel": 0.5,
+    "islands": ["meadow", "meadow_d", "candy"], "size": (22, 14, 10), "budget": 1200, "tier": "S", "voxel": 0.5,
     "variants": {"A": {}, "B": {}, "C": {}},
 }
 
 
 def build(g, ctx):
-    log(g, ctx.params['variant'])
+    log_v(g, ctx.params['variant'])
