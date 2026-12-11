@@ -1,0 +1,90 @@
+{
+  "name": "N_Vine_Hang_B",
+  "def": "tools/voxel/defs/nature/N_Vine_Hang.py",
+  "variant": "B",
+  "category": "foliage",
+  "tags": [
+    "plant",
+    "decor"
+  ],
+  "island": "any",
+  "palettes": [
+    "meadow",
+    "candy"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    10,
+    26,
+    6
+  ],
+  "footprintStuds": [
+    5.0,
+    13.0,
+    3.0
+  ],
+  "meshSizeStuds": [
+    4.5,
+    13.0,
+    1.0
+  ],
+  "pivotOffset": [
+    -0.25,
+    -6.5,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 216,
+  "budget": 300,
+  "overBudget": false,
+  "voxelCount": 96,
+  "atlas": {
+    "width": 128,
+    "height": 128,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "N_Vine_Hang_B",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 216,
+      "size": [
+        4.5,
+        13.0,
+        1.0
+      ],
+      "centre": [
+        0.25,
+        6.5,
+        0.0
+      ],
+      "transparency": 0.0,
+      "colour": null
+    }
+  ],
+  "geometryHash": "1285a61ca77884fd",
+  "textureHash": {
+    "meadow": "55e42605f75ab1ad",
+    "candy": "1af18bc23cf56290"
+  },
+  "files": {
+    "glb": "assets/kit/meshes/N_Vine_Hang_B.glb",
+    "texture:meadow": "assets/kit/textures/N_Vine_Hang_B__meadow.png",
+    "preview:meadow": "assets/kit/previews/N_Vine_Hang_B__meadow.png",
+    "texture:candy": "assets/kit/textures/N_Vine_Hang_B__candy.png",
+    "preview:candy": "assets/kit/previews/N_Vine_Hang_B__candy.png"
+  },
+  "timings": {
+    "build": 0.001,
+    "mesh": 0.001,
+    "bake": 0.011,
+    "render": 0.161
+  },
+  "roblox": {
+    "model": null,
+    "textures": {}
+  },
+  "spec": {}
+}

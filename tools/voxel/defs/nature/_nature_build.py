@@ -116,8 +116,15 @@ def validate(names):
             ok = False; why.append("lattice")
         span = max(hi - lo)
         tier = meta.get("tier", "S")
-        if tier != "T" and not (meta.get("span_ok") or 16 <= max(W, H, D) <= 80):
+        lo_s, hi_s = (8, 32) if tier == "F" else (16, 80)   # spec 2.1 / 6.3: F is 8 to 32 voxels, S is 16 to 80, T exempt
+        if tier != "T" and not (lo_s <= max(W, H, D) <= hi_s):
             ok = False; why.append(f"span {max(W,H,D)} vox")
+        unit = 0.5 if tier == "F" else 1.0          # footprints: whole studs on S and T, multiples of 0.5 on F
+        for n_, v_ in (("W", W), ("D", D)):
+            if abs(v_ * voxel / unit - round(v_ * voxel / unit)) > 1e-9:
+                ok = False; why.append(f"footprint {n_} {v_ * voxel:g} studs")
+        if meta.get("voxel", 0.5) != {"F": 0.25, "S": 0.5, "T": 1.0}[tier]:
+            ok = False; why.append("tier/voxel mismatch")
         budget = meta.get("budget") or kit.CONFIG["budgets"].get(meta.get("category", ""), 3000)
         if res.tris > budget:
             ok = False; why.append(f"tris {res.tris}>{budget}")

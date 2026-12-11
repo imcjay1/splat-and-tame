@@ -1,0 +1,90 @@
+{
+  "name": "N_Mushroom_XL_B",
+  "def": "tools/voxel/defs/nature/N_Mushroom_XL.py",
+  "variant": "B",
+  "category": "foliage",
+  "tags": [
+    "plant",
+    "decor"
+  ],
+  "island": "any",
+  "palettes": [
+    "meadow",
+    "candy"
+  ],
+  "voxelSize": 1.0,
+  "voxels": [
+    20,
+    28,
+    20
+  ],
+  "footprintStuds": [
+    20.0,
+    28.0,
+    20.0
+  ],
+  "meshSizeStuds": [
+    20.0,
+    25.0,
+    20.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -12.5,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 454,
+  "budget": 2500,
+  "overBudget": false,
+  "voxelCount": 2922,
+  "atlas": {
+    "width": 256,
+    "height": 256,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "N_Mushroom_XL_B",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 454,
+      "size": [
+        20.0,
+        25.0,
+        20.0
+      ],
+      "centre": [
+        0.0,
+        12.5,
+        0.0
+      ],
+      "transparency": 0.0,
+      "colour": null
+    }
+  ],
+  "geometryHash": "7db536845d73fbfa",
+  "textureHash": {
+    "meadow": "d724bd9dc1278d90",
+    "candy": "bbc4dc2e47d432ab"
+  },
+  "files": {
+    "glb": "assets/kit/meshes/N_Mushroom_XL_B.glb",
+    "texture:meadow": "assets/kit/textures/N_Mushroom_XL_B__meadow.png",
+    "preview:meadow": "assets/kit/previews/N_Mushroom_XL_B__meadow.png",
+    "texture:candy": "assets/kit/textures/N_Mushroom_XL_B__candy.png",
+    "preview:candy": "assets/kit/previews/N_Mushroom_XL_B__candy.png"
+  },
+  "timings": {
+    "build": 0.001,
+    "mesh": 0.002,
+    "bake": 0.033,
+    "render": 0.347
+  },
+  "roblox": {
+    "model": null,
+    "textures": {}
+  },
+  "spec": {}
+}
