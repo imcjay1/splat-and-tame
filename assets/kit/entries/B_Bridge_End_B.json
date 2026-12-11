@@ -1,0 +1,110 @@
+{
+  "name": "B_Bridge_End_B",
+  "def": "tools/voxel/defs/structures/B_Bridge_End.py",
+  "variant": "B",
+  "category": "prop",
+  "tags": [
+    "bridge",
+    "walkable"
+  ],
+  "island": "meadow",
+  "palettes": [
+    "meadow",
+    "candy"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    32,
+    18,
+    16
+  ],
+  "footprintStuds": [
+    16.0,
+    9.0,
+    8.0
+  ],
+  "meshSizeStuds": [
+    16.0,
+    9.0,
+    8.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -4.5,
+    -0.0
+  ],
+  "groundY": 2.0,
+  "closedSides": [],
+  "tris": 410,
+  "budget": 1100,
+  "overBudget": false,
+  "voxelCount": 3160,
+  "atlas": {
+    "width": 512,
+    "height": 256,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "B_Bridge_End_B",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 394,
+      "size": [
+        16.0,
+        9.0,
+        8.0
+      ],
+      "centre": [
+        0.0,
+        4.5,
+        0.0
+      ],
+      "transparency": 0.0,
+      "colour": null
+    },
+    {
+      "name": "B_Bridge_End_B_Glow",
+      "material": "Neon",
+      "textured": false,
+      "tris": 16,
+      "size": [
+        1.0,
+        1.0,
+        7.0
+      ],
+      "centre": [
+        -4.0,
+        7.5,
+        0.0
+      ],
+      "transparency": 0.0,
+      "colour": {
+        "meadow": "#FFE9A0",
+        "candy": "#8FF0D0"
+      }
+    }
+  ],
+  "geometryHash": "8938a88485f66be3",
+  "textureHash": {
+    "meadow": "c953fee232149656",
+    "candy": "15ac152b57f56835"
+  },
+  "files": {
+    "glb": "assets/kit/meshes/B_Bridge_End_B.glb",
+    "texture:meadow": "assets/kit/textures/B_Bridge_End_B__meadow.png",
+    "preview:meadow": "assets/kit/previews/B_Bridge_End_B__meadow.png",
+    "texture:candy": "assets/kit/textures/B_Bridge_End_B__candy.png",
+    "preview:candy": "assets/kit/previews/B_Bridge_End_B__candy.png"
+  },
+  "timings": {
+    "build": 0.034,
+    "mesh": 0.023,
+    "bake": 0.121,
+    "render": 1.654
+  },
+  "roblox": {
+    "model": null,
+    "textures": {}
+  }
+}

@@ -1,0 +1,111 @@
+{
+  "name": "P_PlotBorder_B",
+  "def": "tools/voxel/defs/hub/P_PlotBorder.py",
+  "variant": "B",
+  "category": "fence",
+  "tags": [
+    "plot",
+    "border",
+    "solid"
+  ],
+  "island": "meadow",
+  "palettes": [
+    "meadow",
+    "candy"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    6,
+    14,
+    6
+  ],
+  "footprintStuds": [
+    3.0,
+    7.0,
+    3.0
+  ],
+  "meshSizeStuds": [
+    3.0,
+    7.0,
+    3.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -3.5,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 96,
+  "budget": 300,
+  "overBudget": false,
+  "voxelCount": 332,
+  "atlas": {
+    "width": 128,
+    "height": 128,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "P_PlotBorder_B",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 88,
+      "size": [
+        3.0,
+        7.0,
+        3.0
+      ],
+      "centre": [
+        0.0,
+        3.5,
+        0.0
+      ],
+      "transparency": 0.0,
+      "colour": null
+    },
+    {
+      "name": "P_PlotBorder_B_Glow",
+      "material": "Neon",
+      "textured": false,
+      "tris": 8,
+      "size": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "centre": [
+        0.0,
+        5.5,
+        0.0
+      ],
+      "transparency": 0.0,
+      "colour": {
+        "meadow": "#FFE9A0",
+        "candy": "#8FF0D0"
+      }
+    }
+  ],
+  "geometryHash": "beecc382ef02178f",
+  "textureHash": {
+    "meadow": "8599ac17190c11ff",
+    "candy": "c990ab661f0d4a8d"
+  },
+  "files": {
+    "glb": "assets/kit/meshes/P_PlotBorder_B.glb",
+    "texture:meadow": "assets/kit/textures/P_PlotBorder_B__meadow.png",
+    "preview:meadow": "assets/kit/previews/P_PlotBorder_B__meadow.png",
+    "texture:candy": "assets/kit/textures/P_PlotBorder_B__candy.png",
+    "preview:candy": "assets/kit/previews/P_PlotBorder_B__candy.png"
+  },
+  "timings": {
+    "build": 0.001,
+    "mesh": 0.001,
+    "bake": 0.04,
+    "render": 1.062
+  },
+  "roblox": {
+    "model": null,
+    "textures": {}
+  }
+}

@@ -1,0 +1,89 @@
+{
+  "name": "F_FencePost_B",
+  "def": "tools/voxel/defs/structures/F_FencePost.py",
+  "variant": "B",
+  "category": "fence",
+  "tags": [
+    "fence",
+    "boundary"
+  ],
+  "island": "meadow",
+  "palettes": [
+    "meadow",
+    "candy"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    16,
+    10,
+    4
+  ],
+  "footprintStuds": [
+    8.0,
+    5.0,
+    2.0
+  ],
+  "meshSizeStuds": [
+    2.0,
+    5.0,
+    2.0
+  ],
+  "pivotOffset": [
+    3.0,
+    -2.5,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 60,
+  "budget": 200,
+  "overBudget": false,
+  "voxelCount": 144,
+  "atlas": {
+    "width": 128,
+    "height": 64,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "F_FencePost_B",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 60,
+      "size": [
+        2.0,
+        5.0,
+        2.0
+      ],
+      "centre": [
+        -3.0,
+        2.5,
+        0.0
+      ],
+      "transparency": 0.0,
+      "colour": null
+    }
+  ],
+  "geometryHash": "9d33ef199258efd6",
+  "textureHash": {
+    "meadow": "800455cc6f5dc275",
+    "candy": "e76ad3791d997e1a"
+  },
+  "files": {
+    "glb": "assets/kit/meshes/F_FencePost_B.glb",
+    "texture:meadow": "assets/kit/textures/F_FencePost_B__meadow.png",
+    "preview:meadow": "assets/kit/previews/F_FencePost_B__meadow.png",
+    "texture:candy": "assets/kit/textures/F_FencePost_B__candy.png",
+    "preview:candy": "assets/kit/previews/F_FencePost_B__candy.png"
+  },
+  "timings": {
+    "build": 0.001,
+    "mesh": 0.0,
+    "bake": 0.046,
+    "render": 1.37
+  },
+  "roblox": {
+    "model": null,
+    "textures": {}
+  }
+}

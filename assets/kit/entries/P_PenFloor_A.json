@@ -1,0 +1,111 @@
+{
+  "name": "P_PenFloor_A",
+  "def": "tools/voxel/defs/hub/P_PenFloor.py",
+  "variant": "A",
+  "category": "tile",
+  "tags": [
+    "pen",
+    "plot",
+    "decor"
+  ],
+  "island": "meadow",
+  "palettes": [
+    "meadow",
+    "candy"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    52,
+    3,
+    52
+  ],
+  "footprintStuds": [
+    26.0,
+    1.5,
+    26.0
+  ],
+  "meshSizeStuds": [
+    26.0,
+    1.0,
+    26.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -0.5,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 790,
+  "budget": 1200,
+  "overBudget": false,
+  "voxelCount": 3273,
+  "atlas": {
+    "width": 512,
+    "height": 512,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "P_PenFloor_A",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 782,
+      "size": [
+        26.0,
+        1.0,
+        26.0
+      ],
+      "centre": [
+        0.0,
+        0.5,
+        0.0
+      ],
+      "transparency": 0.0,
+      "colour": null
+    },
+    {
+      "name": "P_PenFloor_A_Water",
+      "material": "Glass",
+      "textured": false,
+      "tris": 8,
+      "size": [
+        24.0,
+        0.0,
+        14.5
+      ],
+      "centre": [
+        0.0,
+        1.0,
+        4.75
+      ],
+      "transparency": 0.35,
+      "colour": {
+        "meadow": "#6EC8F0",
+        "candy": "#6EC8F0"
+      }
+    }
+  ],
+  "geometryHash": "463db2bada6bdf31",
+  "textureHash": {
+    "meadow": "a999c72045e653fb",
+    "candy": "6ff78eca6a017a74"
+  },
+  "files": {
+    "glb": "assets/kit/meshes/P_PenFloor_A.glb",
+    "texture:meadow": "assets/kit/textures/P_PenFloor_A__meadow.png",
+    "preview:meadow": "assets/kit/previews/P_PenFloor_A__meadow.png",
+    "texture:candy": "assets/kit/textures/P_PenFloor_A__candy.png",
+    "preview:candy": "assets/kit/previews/P_PenFloor_A__candy.png"
+  },
+  "timings": {
+    "build": 0.025,
+    "mesh": 0.003,
+    "bake": 0.325,
+    "render": 2.674
+  },
+  "roblox": {
+    "model": null,
+    "textures": {}
+  }
+}

@@ -1,0 +1,98 @@
+{
+  "name": "O_UpgradeStand_4",
+  "def": "tools/voxel/defs/structures/O_UpgradeStand.py",
+  "variant": "4",
+  "category": "prop",
+  "tags": [
+    "stand",
+    "interactable",
+    "solid"
+  ],
+  "island": "meadow",
+  "palettes": [
+    "meadow",
+    "candy",
+    "crystal",
+    "storm"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    16,
+    24,
+    12
+  ],
+  "footprintStuds": [
+    8.0,
+    12.0,
+    6.0
+  ],
+  "meshSizeStuds": [
+    8.0,
+    12.0,
+    6.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -6.0,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 420,
+  "budget": 1100,
+  "overBudget": false,
+  "voxelCount": 1601,
+  "atlas": {
+    "width": 256,
+    "height": 256,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "O_UpgradeStand_4",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 420,
+      "size": [
+        8.0,
+        12.0,
+        6.0
+      ],
+      "centre": [
+        0.0,
+        6.0,
+        0.0
+      ],
+      "transparency": 0.0,
+      "colour": null
+    }
+  ],
+  "geometryHash": "b3180178b2edac2c",
+  "textureHash": {
+    "meadow": "5cc074b1832a1320",
+    "candy": "d4be65e7594fb68d",
+    "crystal": "62ec8efedf7b4bea",
+    "storm": "895db524d78c8849"
+  },
+  "files": {
+    "glb": "assets/kit/meshes/O_UpgradeStand_4.glb",
+    "texture:meadow": "assets/kit/textures/O_UpgradeStand_4__meadow.png",
+    "preview:meadow": "assets/kit/previews/O_UpgradeStand_4__meadow.png",
+    "texture:candy": "assets/kit/textures/O_UpgradeStand_4__candy.png",
+    "preview:candy": "assets/kit/previews/O_UpgradeStand_4__candy.png",
+    "texture:crystal": "assets/kit/textures/O_UpgradeStand_4__crystal.png",
+    "preview:crystal": "assets/kit/previews/O_UpgradeStand_4__crystal.png",
+    "texture:storm": "assets/kit/textures/O_UpgradeStand_4__storm.png",
+    "preview:storm": "assets/kit/previews/O_UpgradeStand_4__storm.png"
+  },
+  "timings": {
+    "build": 0.023,
+    "mesh": 0.001,
+    "bake": 0.263,
+    "render": 5.147
+  },
+  "roblox": {
+    "model": null,
+    "textures": {}
+  }
+}

@@ -1,0 +1,121 @@
+{
+  "name": "O_EggAltar_A",
+  "def": "tools/voxel/defs/structures/O_EggAltar.py",
+  "variant": "A",
+  "category": "prop",
+  "tags": [
+    "altar",
+    "interactable",
+    "solid"
+  ],
+  "island": "meadow",
+  "palettes": [
+    "meadow",
+    "candy",
+    "crystal",
+    "storm"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    12,
+    18,
+    12
+  ],
+  "footprintStuds": [
+    6.0,
+    9.0,
+    6.0
+  ],
+  "meshSizeStuds": [
+    6.0,
+    7.5,
+    6.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -3.75,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 472,
+  "budget": 900,
+  "overBudget": false,
+  "voxelCount": 656,
+  "atlas": {
+    "width": 256,
+    "height": 128,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "O_EggAltar_A",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 464,
+      "size": [
+        6.0,
+        7.5,
+        6.0
+      ],
+      "centre": [
+        0.0,
+        3.75,
+        0.0
+      ],
+      "transparency": 0.0,
+      "colour": null
+    },
+    {
+      "name": "O_EggAltar_A_Glow",
+      "material": "Neon",
+      "textured": false,
+      "tris": 8,
+      "size": [
+        3.0,
+        0.5,
+        3.0
+      ],
+      "centre": [
+        -1.0,
+        1.75,
+        -1.0
+      ],
+      "transparency": 0.0,
+      "colour": {
+        "meadow": "#FFE9A0",
+        "candy": "#8FF0D0",
+        "crystal": "#9AD8FF",
+        "storm": "#3FE0D0"
+      }
+    }
+  ],
+  "geometryHash": "538ba043ad8b1d5e",
+  "textureHash": {
+    "meadow": "5b2f31696a5221be",
+    "candy": "71ce95d6745e03f8",
+    "crystal": "45833d83d4e61514",
+    "storm": "4cc7063ae53a4e9e"
+  },
+  "files": {
+    "glb": "assets/kit/meshes/O_EggAltar_A.glb",
+    "texture:meadow": "assets/kit/textures/O_EggAltar_A__meadow.png",
+    "preview:meadow": "assets/kit/previews/O_EggAltar_A__meadow.png",
+    "texture:candy": "assets/kit/textures/O_EggAltar_A__candy.png",
+    "preview:candy": "assets/kit/previews/O_EggAltar_A__candy.png",
+    "texture:crystal": "assets/kit/textures/O_EggAltar_A__crystal.png",
+    "preview:crystal": "assets/kit/previews/O_EggAltar_A__crystal.png",
+    "texture:storm": "assets/kit/textures/O_EggAltar_A__storm.png",
+    "preview:storm": "assets/kit/previews/O_EggAltar_A__storm.png"
+  },
+  "timings": {
+    "build": 0.001,
+    "mesh": 0.001,
+    "bake": 0.43,
+    "render": 3.835
+  },
+  "roblox": {
+    "model": null,
+    "textures": {}
+  }
+}

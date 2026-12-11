@@ -1,0 +1,121 @@
+{
+  "name": "G_GateArch_Meadow",
+  "def": "tools/voxel/defs/structures/G_GateArch.py",
+  "variant": "Meadow",
+  "category": "gate",
+  "tags": [
+    "gate",
+    "landmark",
+    "solid"
+  ],
+  "island": "meadow",
+  "palettes": [
+    "meadow",
+    "candy",
+    "crystal",
+    "storm"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    64,
+    56,
+    12
+  ],
+  "footprintStuds": [
+    32.0,
+    28.0,
+    6.0
+  ],
+  "meshSizeStuds": [
+    32.0,
+    27.0,
+    6.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -13.5,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 1138,
+  "budget": 2500,
+  "overBudget": false,
+  "voxelCount": 19664,
+  "atlas": {
+    "width": 512,
+    "height": 512,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "G_GateArch_Meadow",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 1070,
+      "size": [
+        32.0,
+        27.0,
+        6.0
+      ],
+      "centre": [
+        0.0,
+        13.5,
+        0.0
+      ],
+      "transparency": 0.0,
+      "colour": null
+    },
+    {
+      "name": "G_GateArch_Meadow_Glow",
+      "material": "Neon",
+      "textured": false,
+      "tris": 68,
+      "size": [
+        28.0,
+        18.5,
+        6.0
+      ],
+      "centre": [
+        0.0,
+        15.25,
+        0.0
+      ],
+      "transparency": 0.0,
+      "colour": {
+        "meadow": "#FFE9A0",
+        "candy": "#8FF0D0",
+        "crystal": "#9AD8FF",
+        "storm": "#3FE0D0"
+      }
+    }
+  ],
+  "geometryHash": "0c5d1d11b5ccfc15",
+  "textureHash": {
+    "meadow": "2decccdcefc1d737",
+    "candy": "691a619bdb1bf15c",
+    "crystal": "16db17bc20e8947e",
+    "storm": "b8e9f5af9b4902db"
+  },
+  "files": {
+    "glb": "assets/kit/meshes/G_GateArch_Meadow.glb",
+    "texture:meadow": "assets/kit/textures/G_GateArch_Meadow__meadow.png",
+    "preview:meadow": "assets/kit/previews/G_GateArch_Meadow__meadow.png",
+    "texture:candy": "assets/kit/textures/G_GateArch_Meadow__candy.png",
+    "preview:candy": "assets/kit/previews/G_GateArch_Meadow__candy.png",
+    "texture:crystal": "assets/kit/textures/G_GateArch_Meadow__crystal.png",
+    "preview:crystal": "assets/kit/previews/G_GateArch_Meadow__crystal.png",
+    "texture:storm": "assets/kit/textures/G_GateArch_Meadow__storm.png",
+    "preview:storm": "assets/kit/previews/G_GateArch_Meadow__storm.png"
+  },
+  "timings": {
+    "build": 0.217,
+    "mesh": 0.057,
+    "bake": 0.866,
+    "render": 7.694
+  },
+  "roblox": {
+    "model": null,
+    "textures": {}
+  }
+}

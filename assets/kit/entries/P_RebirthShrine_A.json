@@ -1,0 +1,121 @@
+{
+  "name": "P_RebirthShrine_A",
+  "def": "tools/voxel/defs/hub/P_RebirthShrine.py",
+  "variant": "A",
+  "category": "prop",
+  "tags": [
+    "shrine",
+    "plot",
+    "solid"
+  ],
+  "island": "meadow",
+  "palettes": [
+    "meadow",
+    "candy",
+    "crystal",
+    "storm"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    12,
+    40,
+    12
+  ],
+  "footprintStuds": [
+    6.0,
+    20.0,
+    6.0
+  ],
+  "meshSizeStuds": [
+    6.0,
+    20.0,
+    6.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -10.0,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 654,
+  "budget": 1500,
+  "overBudget": false,
+  "voxelCount": 1832,
+  "atlas": {
+    "width": 256,
+    "height": 256,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "P_RebirthShrine_A",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 610,
+      "size": [
+        6.0,
+        20.0,
+        6.0
+      ],
+      "centre": [
+        0.0,
+        10.0,
+        0.0
+      ],
+      "transparency": 0.0,
+      "colour": null
+    },
+    {
+      "name": "P_RebirthShrine_A_Glow",
+      "material": "Neon",
+      "textured": false,
+      "tris": 44,
+      "size": [
+        3.0,
+        8.5,
+        5.0
+      ],
+      "centre": [
+        0.0,
+        6.75,
+        0.0
+      ],
+      "transparency": 0.0,
+      "colour": {
+        "meadow": "#FFE9A0",
+        "candy": "#8FF0D0",
+        "crystal": "#9AD8FF",
+        "storm": "#3FE0D0"
+      }
+    }
+  ],
+  "geometryHash": "4c424fa26d4a058d",
+  "textureHash": {
+    "meadow": "e73da78344beb829",
+    "candy": "a0cd9853d37c784a",
+    "crystal": "fe73866cfee1d509",
+    "storm": "a3b59dd2bbb4d732"
+  },
+  "files": {
+    "glb": "assets/kit/meshes/P_RebirthShrine_A.glb",
+    "texture:meadow": "assets/kit/textures/P_RebirthShrine_A__meadow.png",
+    "preview:meadow": "assets/kit/previews/P_RebirthShrine_A__meadow.png",
+    "texture:candy": "assets/kit/textures/P_RebirthShrine_A__candy.png",
+    "preview:candy": "assets/kit/previews/P_RebirthShrine_A__candy.png",
+    "texture:crystal": "assets/kit/textures/P_RebirthShrine_A__crystal.png",
+    "preview:crystal": "assets/kit/previews/P_RebirthShrine_A__crystal.png",
+    "texture:storm": "assets/kit/textures/P_RebirthShrine_A__storm.png",
+    "preview:storm": "assets/kit/previews/P_RebirthShrine_A__storm.png"
+  },
+  "timings": {
+    "build": 0.002,
+    "mesh": 0.018,
+    "bake": 0.31,
+    "render": 1.647
+  },
+  "roblox": {
+    "model": null,
+    "textures": {}
+  }
+}

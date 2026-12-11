@@ -1,0 +1,110 @@
+{
+  "name": "H_Leaderboard_A",
+  "def": "tools/voxel/defs/hub/H_Leaderboard.py",
+  "variant": "A",
+  "category": "prop",
+  "tags": [
+    "leaderboard",
+    "solid"
+  ],
+  "island": "meadow",
+  "palettes": [
+    "meadow",
+    "candy"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    28,
+    28,
+    6
+  ],
+  "footprintStuds": [
+    14.0,
+    14.0,
+    3.0
+  ],
+  "meshSizeStuds": [
+    14.0,
+    14.0,
+    3.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -7.0,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 358,
+  "budget": 800,
+  "overBudget": false,
+  "voxelCount": 1716,
+  "atlas": {
+    "width": 512,
+    "height": 256,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "H_Leaderboard_A",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 342,
+      "size": [
+        14.0,
+        14.0,
+        3.0
+      ],
+      "centre": [
+        0.0,
+        7.0,
+        0.0
+      ],
+      "transparency": 0.0,
+      "colour": null
+    },
+    {
+      "name": "H_Leaderboard_A_Glow",
+      "material": "Neon",
+      "textured": false,
+      "tris": 16,
+      "size": [
+        12.0,
+        1.0,
+        1.0
+      ],
+      "centre": [
+        0.0,
+        12.0,
+        -0.5
+      ],
+      "transparency": 0.0,
+      "colour": {
+        "meadow": "#FFE9A0",
+        "candy": "#8FF0D0"
+      }
+    }
+  ],
+  "geometryHash": "141b9a16f40b923b",
+  "textureHash": {
+    "meadow": "49d1c1e3700fc5f2",
+    "candy": "67777f993ba4183d"
+  },
+  "files": {
+    "glb": "assets/kit/meshes/H_Leaderboard_A.glb",
+    "texture:meadow": "assets/kit/textures/H_Leaderboard_A__meadow.png",
+    "preview:meadow": "assets/kit/previews/H_Leaderboard_A__meadow.png",
+    "texture:candy": "assets/kit/textures/H_Leaderboard_A__candy.png",
+    "preview:candy": "assets/kit/previews/H_Leaderboard_A__candy.png"
+  },
+  "timings": {
+    "build": 0.001,
+    "mesh": 0.002,
+    "bake": 0.135,
+    "render": 2.302
+  },
+  "roblox": {
+    "model": null,
+    "textures": {}
+  }
+}

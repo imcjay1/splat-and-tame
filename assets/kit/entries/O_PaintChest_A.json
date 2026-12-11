@@ -1,0 +1,98 @@
+{
+  "name": "O_PaintChest_A",
+  "def": "tools/voxel/defs/structures/O_PaintChest.py",
+  "variant": "A",
+  "category": "prop",
+  "tags": [
+    "chest",
+    "interactable",
+    "solid"
+  ],
+  "island": "meadow",
+  "palettes": [
+    "meadow",
+    "candy",
+    "crystal",
+    "storm"
+  ],
+  "voxelSize": 0.25,
+  "voxels": [
+    18,
+    18,
+    14
+  ],
+  "footprintStuds": [
+    4.5,
+    4.5,
+    3.5
+  ],
+  "meshSizeStuds": [
+    4.5,
+    3.5,
+    3.5
+  ],
+  "pivotOffset": [
+    -0.0,
+    -1.75,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 104,
+  "budget": 500,
+  "overBudget": false,
+  "voxelCount": 3100,
+  "atlas": {
+    "width": 256,
+    "height": 256,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "O_PaintChest_A",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 104,
+      "size": [
+        4.5,
+        3.5,
+        3.5
+      ],
+      "centre": [
+        0.0,
+        1.75,
+        0.0
+      ],
+      "transparency": 0.0,
+      "colour": null
+    }
+  ],
+  "geometryHash": "587314ff8ecc4f06",
+  "textureHash": {
+    "meadow": "b5de61df934e7f41",
+    "candy": "7ce48a9e2a278268",
+    "crystal": "aa8ebe4f3753fb0c",
+    "storm": "be49e3c89a59a511"
+  },
+  "files": {
+    "glb": "assets/kit/meshes/O_PaintChest_A.glb",
+    "texture:meadow": "assets/kit/textures/O_PaintChest_A__meadow.png",
+    "preview:meadow": "assets/kit/previews/O_PaintChest_A__meadow.png",
+    "texture:candy": "assets/kit/textures/O_PaintChest_A__candy.png",
+    "preview:candy": "assets/kit/previews/O_PaintChest_A__candy.png",
+    "texture:crystal": "assets/kit/textures/O_PaintChest_A__crystal.png",
+    "preview:crystal": "assets/kit/previews/O_PaintChest_A__crystal.png",
+    "texture:storm": "assets/kit/textures/O_PaintChest_A__storm.png",
+    "preview:storm": "assets/kit/previews/O_PaintChest_A__storm.png"
+  },
+  "timings": {
+    "build": 0.001,
+    "mesh": 0.001,
+    "bake": 0.123,
+    "render": 4.938
+  },
+  "roblox": {
+    "model": null,
+    "textures": {}
+  }
+}

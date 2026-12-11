@@ -1,0 +1,89 @@
+{
+  "name": "F_FenceGate_B",
+  "def": "tools/voxel/defs/structures/F_FenceGate.py",
+  "variant": "B",
+  "category": "fence",
+  "tags": [
+    "fence",
+    "boundary"
+  ],
+  "island": "meadow",
+  "palettes": [
+    "meadow",
+    "candy"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    16,
+    9,
+    4
+  ],
+  "footprintStuds": [
+    8.0,
+    4.5,
+    2.0
+  ],
+  "meshSizeStuds": [
+    8.0,
+    4.5,
+    2.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -2.25,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 194,
+  "budget": 300,
+  "overBudget": false,
+  "voxelCount": 238,
+  "atlas": {
+    "width": 128,
+    "height": 128,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "F_FenceGate_B",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 194,
+      "size": [
+        8.0,
+        4.5,
+        2.0
+      ],
+      "centre": [
+        0.0,
+        2.25,
+        0.0
+      ],
+      "transparency": 0.0,
+      "colour": null
+    }
+  ],
+  "geometryHash": "4fb42e95962b5d89",
+  "textureHash": {
+    "meadow": "959fabffa53a488e",
+    "candy": "b015fb6b4ca4185f"
+  },
+  "files": {
+    "glb": "assets/kit/meshes/F_FenceGate_B.glb",
+    "texture:meadow": "assets/kit/textures/F_FenceGate_B__meadow.png",
+    "preview:meadow": "assets/kit/previews/F_FenceGate_B__meadow.png",
+    "texture:candy": "assets/kit/textures/F_FenceGate_B__candy.png",
+    "preview:candy": "assets/kit/previews/F_FenceGate_B__candy.png"
+  },
+  "timings": {
+    "build": 0.001,
+    "mesh": 0.001,
+    "bake": 0.07,
+    "render": 1.454
+  },
+  "roblox": {
+    "model": null,
+    "textures": {}
+  }
+}

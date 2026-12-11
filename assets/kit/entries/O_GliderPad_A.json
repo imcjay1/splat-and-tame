@@ -1,0 +1,120 @@
+{
+  "name": "O_GliderPad_A",
+  "def": "tools/voxel/defs/structures/O_GliderPad.py",
+  "variant": "A",
+  "category": "prop",
+  "tags": [
+    "glider",
+    "walkable"
+  ],
+  "island": "meadow",
+  "palettes": [
+    "meadow",
+    "candy",
+    "crystal",
+    "storm"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    32,
+    26,
+    32
+  ],
+  "footprintStuds": [
+    16.0,
+    13.0,
+    16.0
+  ],
+  "meshSizeStuds": [
+    16.0,
+    12.5,
+    16.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -6.25,
+    -0.0
+  ],
+  "groundY": 2.0,
+  "closedSides": [],
+  "tris": 608,
+  "budget": 2000,
+  "overBudget": false,
+  "voxelCount": 4187,
+  "atlas": {
+    "width": 512,
+    "height": 256,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "O_GliderPad_A",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 592,
+      "size": [
+        16.0,
+        12.5,
+        16.0
+      ],
+      "centre": [
+        0.0,
+        6.25,
+        0.0
+      ],
+      "transparency": 0.0,
+      "colour": null
+    },
+    {
+      "name": "O_GliderPad_A_Glow",
+      "material": "Neon",
+      "textured": false,
+      "tris": 16,
+      "size": [
+        13.5,
+        1.0,
+        1.0
+      ],
+      "centre": [
+        -0.25,
+        4.0,
+        -6.0
+      ],
+      "transparency": 0.0,
+      "colour": {
+        "meadow": "#FFE9A0",
+        "candy": "#8FF0D0",
+        "crystal": "#9AD8FF",
+        "storm": "#3FE0D0"
+      }
+    }
+  ],
+  "geometryHash": "7043e31ec085d7c6",
+  "textureHash": {
+    "meadow": "084eca0684351273",
+    "candy": "c6b8392093016f0e",
+    "crystal": "33269929ed4b2637",
+    "storm": "bc1d72c153cf19fa"
+  },
+  "files": {
+    "glb": "assets/kit/meshes/O_GliderPad_A.glb",
+    "texture:meadow": "assets/kit/textures/O_GliderPad_A__meadow.png",
+    "preview:meadow": "assets/kit/previews/O_GliderPad_A__meadow.png",
+    "texture:candy": "assets/kit/textures/O_GliderPad_A__candy.png",
+    "preview:candy": "assets/kit/previews/O_GliderPad_A__candy.png",
+    "texture:crystal": "assets/kit/textures/O_GliderPad_A__crystal.png",
+    "preview:crystal": "assets/kit/previews/O_GliderPad_A__crystal.png",
+    "texture:storm": "assets/kit/textures/O_GliderPad_A__storm.png",
+    "preview:storm": "assets/kit/previews/O_GliderPad_A__storm.png"
+  },
+  "timings": {
+    "build": 0.065,
+    "mesh": 0.035,
+    "bake": 0.716,
+    "render": 5.588
+  },
+  "roblox": {
+    "model": null,
+    "textures": {}
+  }
+}

@@ -1,0 +1,111 @@
+{
+  "name": "P_PenFence_A",
+  "def": "tools/voxel/defs/hub/P_PenFence.py",
+  "variant": "A",
+  "category": "fence",
+  "tags": [
+    "pen",
+    "fence",
+    "plot"
+  ],
+  "island": "meadow",
+  "palettes": [
+    "meadow",
+    "candy"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    56,
+    18,
+    56
+  ],
+  "footprintStuds": [
+    28.0,
+    9.0,
+    28.0
+  ],
+  "meshSizeStuds": [
+    28.0,
+    8.5,
+    28.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -4.25,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 984,
+  "budget": 1500,
+  "overBudget": false,
+  "voxelCount": 3040,
+  "atlas": {
+    "width": 512,
+    "height": 256,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "P_PenFence_A",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 968,
+      "size": [
+        28.0,
+        8.5,
+        28.0
+      ],
+      "centre": [
+        0.0,
+        4.25,
+        0.0
+      ],
+      "transparency": 0.0,
+      "colour": null
+    },
+    {
+      "name": "P_PenFence_A_Glow",
+      "material": "Neon",
+      "textured": false,
+      "tris": 16,
+      "size": [
+        11.0,
+        1.0,
+        1.0
+      ],
+      "centre": [
+        0.0,
+        7.0,
+        -13.0
+      ],
+      "transparency": 0.0,
+      "colour": {
+        "meadow": "#FFE9A0",
+        "candy": "#8FF0D0"
+      }
+    }
+  ],
+  "geometryHash": "4c8b1640c64bc9b9",
+  "textureHash": {
+    "meadow": "b5c2fab3c8c71679",
+    "candy": "1f4d255b124549be"
+  },
+  "files": {
+    "glb": "assets/kit/meshes/P_PenFence_A.glb",
+    "texture:meadow": "assets/kit/textures/P_PenFence_A__meadow.png",
+    "preview:meadow": "assets/kit/previews/P_PenFence_A__meadow.png",
+    "texture:candy": "assets/kit/textures/P_PenFence_A__candy.png",
+    "preview:candy": "assets/kit/previews/P_PenFence_A__candy.png"
+  },
+  "timings": {
+    "build": 1.931,
+    "mesh": 0.042,
+    "bake": 0.348,
+    "render": 1.826
+  },
+  "roblox": {
+    "model": null,
+    "textures": {}
+  }
+}

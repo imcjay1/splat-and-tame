@@ -1,0 +1,133 @@
+{
+  "name": "H_Fountain_A",
+  "def": "tools/voxel/defs/hub/H_Fountain.py",
+  "variant": "A",
+  "category": "prop",
+  "tags": [
+    "fountain",
+    "hub",
+    "walkable",
+    "solid"
+  ],
+  "island": "meadow",
+  "palettes": [
+    "meadow",
+    "candy"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    48,
+    30,
+    48
+  ],
+  "footprintStuds": [
+    24.0,
+    15.0,
+    24.0
+  ],
+  "meshSizeStuds": [
+    24.0,
+    13.0,
+    24.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -6.5,
+    -0.0
+  ],
+  "groundY": 1.0,
+  "closedSides": [],
+  "tris": 1686,
+  "budget": 3000,
+  "overBudget": false,
+  "voxelCount": 5274,
+  "atlas": {
+    "width": 512,
+    "height": 512,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "H_Fountain_A",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 1528,
+      "size": [
+        24.0,
+        13.0,
+        24.0
+      ],
+      "centre": [
+        0.0,
+        6.5,
+        0.0
+      ],
+      "transparency": 0.0,
+      "colour": null
+    },
+    {
+      "name": "H_Fountain_A_Water",
+      "material": "Glass",
+      "textured": false,
+      "tris": 152,
+      "size": [
+        10.0,
+        5.0,
+        10.0
+      ],
+      "centre": [
+        0.0,
+        4.0,
+        0.0
+      ],
+      "transparency": 0.35,
+      "colour": {
+        "meadow": "#6EC8F0",
+        "candy": "#6EC8F0"
+      }
+    },
+    {
+      "name": "H_Fountain_A_Glow",
+      "material": "Neon",
+      "textured": false,
+      "tris": 6,
+      "size": [
+        0.5,
+        0.5,
+        0.5
+      ],
+      "centre": [
+        1.75,
+        12.75,
+        0.25
+      ],
+      "transparency": 0.0,
+      "colour": {
+        "meadow": "#FFE9A0",
+        "candy": "#8FF0D0"
+      }
+    }
+  ],
+  "geometryHash": "1e01a0971d5e5e3a",
+  "textureHash": {
+    "meadow": "eba677278062d412",
+    "candy": "56896879183b5b1d"
+  },
+  "files": {
+    "glb": "assets/kit/meshes/H_Fountain_A.glb",
+    "texture:meadow": "assets/kit/textures/H_Fountain_A__meadow.png",
+    "preview:meadow": "assets/kit/previews/H_Fountain_A__meadow.png",
+    "texture:candy": "assets/kit/textures/H_Fountain_A__candy.png",
+    "preview:candy": "assets/kit/previews/H_Fountain_A__candy.png"
+  },
+  "timings": {
+    "build": 0.243,
+    "mesh": 0.187,
+    "bake": 0.863,
+    "render": 4.387
+  },
+  "roblox": {
+    "model": null,
+    "textures": {}
+  }
+}

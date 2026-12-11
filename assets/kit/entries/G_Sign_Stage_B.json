@@ -1,0 +1,120 @@
+{
+  "name": "G_Sign_Stage_B",
+  "def": "tools/voxel/defs/structures/G_Sign_Stage.py",
+  "variant": "B",
+  "category": "prop",
+  "tags": [
+    "sign",
+    "gate"
+  ],
+  "island": "meadow",
+  "palettes": [
+    "meadow",
+    "candy",
+    "crystal",
+    "storm"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    24,
+    20,
+    5
+  ],
+  "footprintStuds": [
+    12.0,
+    10.0,
+    2.5
+  ],
+  "meshSizeStuds": [
+    11.5,
+    10.0,
+    2.5
+  ],
+  "pivotOffset": [
+    -0.25,
+    -5.0,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 206,
+  "budget": 300,
+  "overBudget": false,
+  "voxelCount": 583,
+  "atlas": {
+    "width": 256,
+    "height": 256,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "G_Sign_Stage_B",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 198,
+      "size": [
+        11.5,
+        10.0,
+        2.5
+      ],
+      "centre": [
+        0.25,
+        5.0,
+        0.0
+      ],
+      "transparency": 0.0,
+      "colour": null
+    },
+    {
+      "name": "G_Sign_Stage_B_Glow",
+      "material": "Neon",
+      "textured": false,
+      "tris": 8,
+      "size": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "centre": [
+        5.0,
+        7.5,
+        -0.25
+      ],
+      "transparency": 0.0,
+      "colour": {
+        "meadow": "#FFE9A0",
+        "candy": "#8FF0D0",
+        "crystal": "#9AD8FF",
+        "storm": "#3FE0D0"
+      }
+    }
+  ],
+  "geometryHash": "85bb623bc4909b32",
+  "textureHash": {
+    "meadow": "d6940b0accee4b67",
+    "candy": "61221062f0ffd0fb",
+    "crystal": "ccf9861f998d970e",
+    "storm": "8f91df7efacfc363"
+  },
+  "files": {
+    "glb": "assets/kit/meshes/G_Sign_Stage_B.glb",
+    "texture:meadow": "assets/kit/textures/G_Sign_Stage_B__meadow.png",
+    "preview:meadow": "assets/kit/previews/G_Sign_Stage_B__meadow.png",
+    "texture:candy": "assets/kit/textures/G_Sign_Stage_B__candy.png",
+    "preview:candy": "assets/kit/previews/G_Sign_Stage_B__candy.png",
+    "texture:crystal": "assets/kit/textures/G_Sign_Stage_B__crystal.png",
+    "preview:crystal": "assets/kit/previews/G_Sign_Stage_B__crystal.png",
+    "texture:storm": "assets/kit/textures/G_Sign_Stage_B__storm.png",
+    "preview:storm": "assets/kit/previews/G_Sign_Stage_B__storm.png"
+  },
+  "timings": {
+    "build": 0.001,
+    "mesh": 0.001,
+    "bake": 0.243,
+    "render": 5.478
+  },
+  "roblox": {
+    "model": null,
+    "textures": {}
+  }
+}

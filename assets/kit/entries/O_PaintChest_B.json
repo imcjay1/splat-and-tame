@@ -1,0 +1,121 @@
+{
+  "name": "O_PaintChest_B",
+  "def": "tools/voxel/defs/structures/O_PaintChest.py",
+  "variant": "B",
+  "category": "prop",
+  "tags": [
+    "chest",
+    "interactable",
+    "solid"
+  ],
+  "island": "meadow",
+  "palettes": [
+    "meadow",
+    "candy",
+    "crystal",
+    "storm"
+  ],
+  "voxelSize": 0.25,
+  "voxels": [
+    18,
+    18,
+    14
+  ],
+  "footprintStuds": [
+    4.5,
+    4.5,
+    3.5
+  ],
+  "meshSizeStuds": [
+    4.5,
+    4.25,
+    3.5
+  ],
+  "pivotOffset": [
+    -0.0,
+    -2.125,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 186,
+  "budget": 500,
+  "overBudget": false,
+  "voxelCount": 2520,
+  "atlas": {
+    "width": 256,
+    "height": 256,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "O_PaintChest_B",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 156,
+      "size": [
+        4.5,
+        4.25,
+        3.5
+      ],
+      "centre": [
+        0.0,
+        2.125,
+        0.0
+      ],
+      "transparency": 0.0,
+      "colour": null
+    },
+    {
+      "name": "O_PaintChest_B_Glow",
+      "material": "Neon",
+      "textured": false,
+      "tris": 30,
+      "size": [
+        2.75,
+        0.75,
+        2.5
+      ],
+      "centre": [
+        -0.125,
+        2.375,
+        0.0
+      ],
+      "transparency": 0.0,
+      "colour": {
+        "meadow": "#FFE9A0",
+        "candy": "#8FF0D0",
+        "crystal": "#9AD8FF",
+        "storm": "#3FE0D0"
+      }
+    }
+  ],
+  "geometryHash": "d6bd725a1751d151",
+  "textureHash": {
+    "meadow": "7006e7c0aafec9dc",
+    "candy": "d84354ad78f1221e",
+    "crystal": "82a05a5d5670ce1e",
+    "storm": "8ed6e2d23e0ff761"
+  },
+  "files": {
+    "glb": "assets/kit/meshes/O_PaintChest_B.glb",
+    "texture:meadow": "assets/kit/textures/O_PaintChest_B__meadow.png",
+    "preview:meadow": "assets/kit/previews/O_PaintChest_B__meadow.png",
+    "texture:candy": "assets/kit/textures/O_PaintChest_B__candy.png",
+    "preview:candy": "assets/kit/previews/O_PaintChest_B__candy.png",
+    "texture:crystal": "assets/kit/textures/O_PaintChest_B__crystal.png",
+    "preview:crystal": "assets/kit/previews/O_PaintChest_B__crystal.png",
+    "texture:storm": "assets/kit/textures/O_PaintChest_B__storm.png",
+    "preview:storm": "assets/kit/previews/O_PaintChest_B__storm.png"
+  },
+  "timings": {
+    "build": 0.001,
+    "mesh": 0.022,
+    "bake": 0.162,
+    "render": 4.667
+  },
+  "roblox": {
+    "model": null,
+    "textures": {}
+  }
+}

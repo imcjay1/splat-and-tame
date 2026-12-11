@@ -1,0 +1,121 @@
+{
+  "name": "O_Lantern_Post_A",
+  "def": "tools/voxel/defs/structures/O_Lantern_Post.py",
+  "variant": "A",
+  "category": "prop",
+  "tags": [
+    "lamp",
+    "decor",
+    "solid"
+  ],
+  "island": "meadow",
+  "palettes": [
+    "meadow",
+    "candy",
+    "crystal",
+    "storm"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    6,
+    18,
+    6
+  ],
+  "footprintStuds": [
+    3.0,
+    9.0,
+    3.0
+  ],
+  "meshSizeStuds": [
+    3.0,
+    9.0,
+    3.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -4.5,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 212,
+  "budget": 300,
+  "overBudget": false,
+  "voxelCount": 236,
+  "atlas": {
+    "width": 128,
+    "height": 128,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "O_Lantern_Post_A",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 204,
+      "size": [
+        3.0,
+        9.0,
+        3.0
+      ],
+      "centre": [
+        0.0,
+        4.5,
+        0.0
+      ],
+      "transparency": 0.0,
+      "colour": null
+    },
+    {
+      "name": "O_Lantern_Post_A_Glow",
+      "material": "Neon",
+      "textured": false,
+      "tris": 8,
+      "size": [
+        2.0,
+        2.0,
+        2.0
+      ],
+      "centre": [
+        0.0,
+        6.5,
+        0.0
+      ],
+      "transparency": 0.0,
+      "colour": {
+        "meadow": "#FFE9A0",
+        "candy": "#8FF0D0",
+        "crystal": "#9AD8FF",
+        "storm": "#3FE0D0"
+      }
+    }
+  ],
+  "geometryHash": "f916208e7328c4a6",
+  "textureHash": {
+    "meadow": "0522ba44828582c6",
+    "candy": "c5e7511e8b4e480e",
+    "crystal": "b80230dd11deef3c",
+    "storm": "bf54323fc143bffb"
+  },
+  "files": {
+    "glb": "assets/kit/meshes/O_Lantern_Post_A.glb",
+    "texture:meadow": "assets/kit/textures/O_Lantern_Post_A__meadow.png",
+    "preview:meadow": "assets/kit/previews/O_Lantern_Post_A__meadow.png",
+    "texture:candy": "assets/kit/textures/O_Lantern_Post_A__candy.png",
+    "preview:candy": "assets/kit/previews/O_Lantern_Post_A__candy.png",
+    "texture:crystal": "assets/kit/textures/O_Lantern_Post_A__crystal.png",
+    "preview:crystal": "assets/kit/previews/O_Lantern_Post_A__crystal.png",
+    "texture:storm": "assets/kit/textures/O_Lantern_Post_A__storm.png",
+    "preview:storm": "assets/kit/previews/O_Lantern_Post_A__storm.png"
+  },
+  "timings": {
+    "build": 0.011,
+    "mesh": 0.001,
+    "bake": 0.17,
+    "render": 2.744
+  },
+  "roblox": {
+    "model": null,
+    "textures": {}
+  }
+}

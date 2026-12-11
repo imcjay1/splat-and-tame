@@ -1,0 +1,90 @@
+{
+  "name": "O_Barrel_B",
+  "def": "tools/voxel/defs/structures/O_Barrel.py",
+  "variant": "B",
+  "category": "prop",
+  "tags": [
+    "barrel",
+    "decor",
+    "solid"
+  ],
+  "island": "meadow",
+  "palettes": [
+    "meadow",
+    "candy"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    8,
+    10,
+    8
+  ],
+  "footprintStuds": [
+    4.0,
+    5.0,
+    4.0
+  ],
+  "meshSizeStuds": [
+    4.0,
+    4.5,
+    4.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -2.25,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 132,
+  "budget": 200,
+  "overBudget": false,
+  "voxelCount": 408,
+  "atlas": {
+    "width": 128,
+    "height": 128,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "O_Barrel_B",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 132,
+      "size": [
+        4.0,
+        4.5,
+        4.0
+      ],
+      "centre": [
+        0.0,
+        2.25,
+        0.0
+      ],
+      "transparency": 0.0,
+      "colour": null
+    }
+  ],
+  "geometryHash": "39f744d4cad86b68",
+  "textureHash": {
+    "meadow": "5b1b168ba568c739",
+    "candy": "fe23dc1a18c56f08"
+  },
+  "files": {
+    "glb": "assets/kit/meshes/O_Barrel_B.glb",
+    "texture:meadow": "assets/kit/textures/O_Barrel_B__meadow.png",
+    "preview:meadow": "assets/kit/previews/O_Barrel_B__meadow.png",
+    "texture:candy": "assets/kit/textures/O_Barrel_B__candy.png",
+    "preview:candy": "assets/kit/previews/O_Barrel_B__candy.png"
+  },
+  "timings": {
+    "build": 0.003,
+    "mesh": 0.001,
+    "bake": 0.092,
+    "render": 2.436
+  },
+  "roblox": {
+    "model": null,
+    "textures": {}
+  }
+}

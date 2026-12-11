@@ -1,0 +1,90 @@
+{
+  "name": "P_SpawnPad_A",
+  "def": "tools/voxel/defs/hub/P_SpawnPad.py",
+  "variant": "A",
+  "category": "tile",
+  "tags": [
+    "spawn",
+    "walkable",
+    "plot"
+  ],
+  "island": "meadow",
+  "palettes": [
+    "meadow",
+    "candy"
+  ],
+  "voxelSize": 0.25,
+  "voxels": [
+    28,
+    2,
+    28
+  ],
+  "footprintStuds": [
+    7.0,
+    0.5,
+    7.0
+  ],
+  "meshSizeStuds": [
+    6.5,
+    0.5,
+    6.5
+  ],
+  "pivotOffset": [
+    -0.0,
+    -0.25,
+    0.25
+  ],
+  "groundY": 0.5,
+  "closedSides": [],
+  "tris": 384,
+  "budget": 500,
+  "overBudget": false,
+  "voxelCount": 825,
+  "atlas": {
+    "width": 256,
+    "height": 256,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "P_SpawnPad_A",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 384,
+      "size": [
+        6.5,
+        0.5,
+        6.5
+      ],
+      "centre": [
+        0.0,
+        0.25,
+        -0.25
+      ],
+      "transparency": 0.0,
+      "colour": null
+    }
+  ],
+  "geometryHash": "14f778c3d569f83e",
+  "textureHash": {
+    "meadow": "57bd41127de4e684",
+    "candy": "56aaa08b79ad34fe"
+  },
+  "files": {
+    "glb": "assets/kit/meshes/P_SpawnPad_A.glb",
+    "texture:meadow": "assets/kit/textures/P_SpawnPad_A__meadow.png",
+    "preview:meadow": "assets/kit/previews/P_SpawnPad_A__meadow.png",
+    "texture:candy": "assets/kit/textures/P_SpawnPad_A__candy.png",
+    "preview:candy": "assets/kit/previews/P_SpawnPad_A__candy.png"
+  },
+  "timings": {
+    "build": 0.001,
+    "mesh": 0.001,
+    "bake": 0.091,
+    "render": 1.406
+  },
+  "roblox": {
+    "model": null,
+    "textures": {}
+  }
+}
