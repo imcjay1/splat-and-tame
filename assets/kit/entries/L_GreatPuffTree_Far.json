@@ -7,9 +7,10 @@
     "landmark",
     "landmark_far"
   ],
-  "island": "meadow",
+  "island": "meadow_e",
   "palettes": [
-    "meadow"
+    "meadow_e",
+    "meadow_a"
   ],
   "voxelSize": 8.0,
   "voxels": [
@@ -34,10 +35,10 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 716,
+  "tris": 740,
   "budget": 10000,
   "overBudget": false,
-  "voxelCount": 586,
+  "voxelCount": 657,
   "atlas": {
     "width": 128,
     "height": 128,
@@ -48,7 +49,7 @@
       "name": "L_GreatPuffTree_Far",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 716,
+      "tris": 740,
       "size": [
         88.0,
         200.0,
@@ -63,14 +64,17 @@
       "colour": null
     }
   ],
-  "geometryHash": "98f919c0dfb81d02",
+  "geometryHash": "498629ee0b0daaf6",
   "textureHash": {
-    "meadow": "d56f413dd0f62a98"
+    "meadow_e": "37760fe3c03701dc",
+    "meadow_a": "ba0fbd8a2482dfc8"
   },
   "files": {
     "glb": "assets/kit/meshes/L_GreatPuffTree_Far.glb",
-    "texture:meadow": "assets/kit/textures/L_GreatPuffTree_Far__meadow.png",
-    "preview:meadow": "assets/kit/previews/L_GreatPuffTree__meadow.png"
+    "texture:meadow_e": "assets/kit/textures/L_GreatPuffTree_Far__meadow_e.png",
+    "preview:meadow_e": "assets/kit/previews/L_GreatPuffTree__meadow_e.png",
+    "texture:meadow_a": "assets/kit/textures/L_GreatPuffTree_Far__meadow_a.png",
+    "preview:meadow_a": "assets/kit/previews/L_GreatPuffTree__meadow_a.png"
   },
   "landmark": "L_GreatPuffTree",
   "piece": "Far",

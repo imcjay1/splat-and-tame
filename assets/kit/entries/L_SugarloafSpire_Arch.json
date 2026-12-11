@@ -8,37 +8,38 @@
     "landmark_piece",
     "detail"
   ],
-  "island": "candy",
+  "island": "candy_a",
   "palettes": [
-    "candy"
+    "candy_a",
+    "candy_e"
   ],
   "voxelSize": 0.5,
   "voxels": [
     70,
-    48,
+    59,
     16
   ],
   "footprintStuds": [
     35.0,
-    24.0,
+    29.5,
     8.0
   ],
   "meshSizeStuds": [
     35.0,
-    24.0,
+    29.5,
     8.0
   ],
   "pivotOffset": [
     -0.0,
-    -11.0,
+    -13.75,
     -27.5
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 1708,
+  "tris": 1860,
   "budget": 10000,
   "overBudget": false,
-  "voxelCount": 3248,
+  "voxelCount": 4080,
   "atlas": {
     "width": 512,
     "height": 512,
@@ -49,15 +50,15 @@
       "name": "L_SugarloafSpire_Arch",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 1686,
+      "tris": 1838,
       "size": [
         35.0,
-        24.0,
+        29.5,
         8.0
       ],
       "centre": [
         0.0,
-        11.0,
+        13.75,
         27.5
       ],
       "transparency": 0.0,
@@ -80,18 +81,22 @@
       ],
       "transparency": 0.0,
       "colour": {
-        "candy": "#8FF0D0"
+        "candy_a": "#8FF0D0",
+        "candy_e": "#C4FFEC"
       }
     }
   ],
-  "geometryHash": "0c6148a9ba6eb491",
+  "geometryHash": "5d2cda211cca2aad",
   "textureHash": {
-    "candy": "36d1df8ac77a3e2b"
+    "candy_a": "3fed014f48eae9d0",
+    "candy_e": "831cd848ade38a9e"
   },
   "files": {
     "glb": "assets/kit/meshes/L_SugarloafSpire_Arch.glb",
-    "texture:candy": "assets/kit/textures/L_SugarloafSpire_Arch__candy.png",
-    "preview:candy": "assets/kit/previews/L_SugarloafSpire__candy.png"
+    "texture:candy_a": "assets/kit/textures/L_SugarloafSpire_Arch__candy_a.png",
+    "preview:candy_a": "assets/kit/previews/L_SugarloafSpire__candy_a.png",
+    "texture:candy_e": "assets/kit/textures/L_SugarloafSpire_Arch__candy_e.png",
+    "preview:candy_e": "assets/kit/previews/L_SugarloafSpire__candy_e.png"
   },
   "landmark": "L_SugarloafSpire",
   "piece": "Arch",

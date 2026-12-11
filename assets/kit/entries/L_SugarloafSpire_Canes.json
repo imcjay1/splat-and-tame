@@ -7,9 +7,10 @@
     "landmark",
     "landmark_piece"
   ],
-  "island": "candy",
+  "island": "candy_a",
   "palettes": [
-    "candy"
+    "candy_a",
+    "candy_e"
   ],
   "voxelSize": 1.0,
   "voxels": [
@@ -34,10 +35,10 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 958,
+  "tris": 930,
   "budget": 10000,
   "overBudget": false,
-  "voxelCount": 12816,
+  "voxelCount": 13152,
   "atlas": {
     "width": 512,
     "height": 512,
@@ -48,7 +49,7 @@
       "name": "L_SugarloafSpire_Canes",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 958,
+      "tris": 930,
       "size": [
         64.0,
         52.0,
@@ -63,14 +64,17 @@
       "colour": null
     }
   ],
-  "geometryHash": "2d49a3733d1917d4",
+  "geometryHash": "96251b1d1f120e03",
   "textureHash": {
-    "candy": "634e3bb4e4489601"
+    "candy_a": "b394cd00a9729fc6",
+    "candy_e": "27bac915c7bff35b"
   },
   "files": {
     "glb": "assets/kit/meshes/L_SugarloafSpire_Canes.glb",
-    "texture:candy": "assets/kit/textures/L_SugarloafSpire_Canes__candy.png",
-    "preview:candy": "assets/kit/previews/L_SugarloafSpire__candy.png"
+    "texture:candy_a": "assets/kit/textures/L_SugarloafSpire_Canes__candy_a.png",
+    "preview:candy_a": "assets/kit/previews/L_SugarloafSpire__candy_a.png",
+    "texture:candy_e": "assets/kit/textures/L_SugarloafSpire_Canes__candy_e.png",
+    "preview:candy_e": "assets/kit/previews/L_SugarloafSpire__candy_e.png"
   },
   "landmark": "L_SugarloafSpire",
   "piece": "Canes",

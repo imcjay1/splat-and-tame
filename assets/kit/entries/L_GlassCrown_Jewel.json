@@ -7,40 +7,41 @@
     "landmark",
     "landmark_piece"
   ],
-  "island": "crystal",
+  "island": "crystal_e",
   "palettes": [
-    "crystal"
+    "crystal_e",
+    "crystal_a"
   ],
   "voxelSize": 1.0,
   "voxels": [
     70,
-    172,
+    173,
     70
   ],
   "footprintStuds": [
     70.0,
-    172.0,
+    173.0,
     70.0
   ],
   "meshSizeStuds": [
     70.0,
-    172.0,
+    173.0,
     70.0
   ],
   "pivotOffset": [
     -0.0,
-    -114.0,
+    -113.5,
     -0.0
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 3788,
+  "tris": 5522,
   "budget": 10000,
   "overBudget": false,
-  "voxelCount": 4040,
+  "voxelCount": 10184,
   "atlas": {
     "width": 512,
-    "height": 256,
+    "height": 512,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -48,15 +49,15 @@
       "name": "L_GlassCrown_Jewel",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 3564,
+      "tris": 5378,
       "size": [
-        50.0,
-        172.0,
-        50.0
+        70.0,
+        173.0,
+        70.0
       ],
       "centre": [
         0.0,
-        114.0,
+        113.5,
         0.0
       ],
       "transparency": 0.0,
@@ -66,7 +67,7 @@
       "name": "L_GlassCrown_Jewel_Glow",
       "material": "Neon",
       "textured": false,
-      "tris": 224,
+      "tris": 144,
       "size": [
         70.0,
         155.0,
@@ -79,18 +80,22 @@
       ],
       "transparency": 0.0,
       "colour": {
-        "crystal": "#9AD8FF"
+        "crystal_e": "#C9E8FF",
+        "crystal_a": "#9AD8FF"
       }
     }
   ],
-  "geometryHash": "4c56303416ceec40",
+  "geometryHash": "70a6f51afae6f1ce",
   "textureHash": {
-    "crystal": "36b7a1dc75594bef"
+    "crystal_e": "10904231e1179e3f",
+    "crystal_a": "d30f791c1cf6c1ad"
   },
   "files": {
     "glb": "assets/kit/meshes/L_GlassCrown_Jewel.glb",
-    "texture:crystal": "assets/kit/textures/L_GlassCrown_Jewel__crystal.png",
-    "preview:crystal": "assets/kit/previews/L_GlassCrown__crystal.png"
+    "texture:crystal_e": "assets/kit/textures/L_GlassCrown_Jewel__crystal_e.png",
+    "preview:crystal_e": "assets/kit/previews/L_GlassCrown__crystal_e.png",
+    "texture:crystal_a": "assets/kit/textures/L_GlassCrown_Jewel__crystal_a.png",
+    "preview:crystal_a": "assets/kit/previews/L_GlassCrown__crystal_a.png"
   },
   "landmark": "L_GlassCrown",
   "piece": "Jewel",

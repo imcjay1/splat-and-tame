@@ -1,7 +1,7 @@
 {
   "landmark": "L_GreatPuffTree",
   "island": "Meadow",
-  "palette": "meadow",
+  "palette": "meadow_e",
   "spec": "world_spec 2.5 and 6.3: 200 tall, 64 x 64 canopy, T tier, at most 30,000 tris in at most 8 meshes",
   "anchor": "landmark base centre at the summit floor (stage 20 floorY). +Y up, -Z north. Every piece's parts are positioned relative to this anchor: spawn each piece with KitLoader at the same anchor CFrame (part CFrame = anchor * CFrame.new(part.centre)).",
   "placement": {
@@ -34,10 +34,10 @@
     ]
   },
   "budget": {
-    "lod0Tris": 12094,
+    "lod0Tris": 17710,
     "lod0TrisMax": 30000,
     "lod0Meshes": 7,
-    "farTris": 716,
+    "farTris": 740,
     "meshesIncludingFar": 8,
     "meshesMax": 8,
     "neonParts": 2,
@@ -49,7 +49,7 @@
       "kit": "L_GreatPuffTree_Roots",
       "piece": "Roots",
       "voxel": 1.0,
-      "tris": 3670,
+      "tris": 3482,
       "atlas": {
         "width": 1024,
         "height": 512,
@@ -70,7 +70,7 @@
           "name": "L_GreatPuffTree_Roots",
           "material": "SmoothPlastic",
           "textured": true,
-          "tris": 3670,
+          "tris": 3482,
           "offset": [
             16.0,
             2.0,
@@ -90,37 +90,37 @@
       "kit": "L_GreatPuffTree_Trunk",
       "piece": "Trunk",
       "voxel": 1.0,
-      "tris": 956,
+      "tris": 6952,
       "atlas": {
         "width": 1024,
         "height": 512,
         "texelsPerVoxel": 4
       },
       "offset": [
-        5.5,
-        61.0,
+        6.0,
+        59.0,
         -3.0
       ],
       "size": [
-        35.0,
-        118.0,
-        34.0
+        42.0,
+        126.0,
+        42.0
       ],
       "parts": [
         {
           "name": "L_GreatPuffTree_Trunk",
           "material": "SmoothPlastic",
           "textured": true,
-          "tris": 956,
+          "tris": 6952,
           "offset": [
-            5.5,
-            61.0,
+            6.0,
+            59.0,
             -3.0
           ],
           "size": [
-            35.0,
-            118.0,
-            34.0
+            42.0,
+            126.0,
+            42.0
           ],
           "colour": null
         }
@@ -131,7 +131,7 @@
       "kit": "L_GreatPuffTree_Canopy",
       "piece": "Canopy",
       "voxel": 1.0,
-      "tris": 1760,
+      "tris": 1636,
       "atlas": {
         "width": 512,
         "height": 512,
@@ -139,12 +139,12 @@
       },
       "offset": [
         -1.0,
-        84.0,
+        85.0,
         0.0
       ],
       "size": [
         86.0,
-        52.0,
+        50.0,
         44.0
       ],
       "parts": [
@@ -152,15 +152,15 @@
           "name": "L_GreatPuffTree_Canopy",
           "material": "SmoothPlastic",
           "textured": true,
-          "tris": 1760,
+          "tris": 1636,
           "offset": [
             -1.0,
-            84.0,
+            85.0,
             0.0
           ],
           "size": [
             86.0,
-            52.0,
+            50.0,
             44.0
           ],
           "colour": null
@@ -172,7 +172,7 @@
       "kit": "L_GreatPuffTree_Crown",
       "piece": "Crown",
       "voxel": 1.0,
-      "tris": 5034,
+      "tris": 4966,
       "atlas": {
         "width": 1024,
         "height": 1024,
@@ -193,7 +193,7 @@
           "name": "L_GreatPuffTree_Crown",
           "material": "SmoothPlastic",
           "textured": true,
-          "tris": 4894,
+          "tris": 4856,
           "offset": [
             1.0,
             150.0,
@@ -210,19 +210,20 @@
           "name": "L_GreatPuffTree_Crown_Glow",
           "material": "Neon",
           "textured": false,
-          "tris": 140,
+          "tris": 110,
           "offset": [
-            3.0,
-            122.5,
-            -2.0
+            3.5,
+            121.0,
+            -3.0
           ],
           "size": [
-            46.0,
-            19.0,
+            45.0,
+            16.0,
             48.0
           ],
           "colour": {
-            "meadow": "#FFE9A0"
+            "meadow_e": "#FFE18A",
+            "meadow_a": "#FFE9A0"
           }
         }
       ],
@@ -235,18 +236,18 @@
       "tris": 674,
       "atlas": {
         "width": 512,
-        "height": 512,
+        "height": 256,
         "texelsPerVoxel": 4
       },
       "offset": [
         -0.75,
         10.25,
-        18.0
+        19.5
       ],
       "size": [
         30.5,
         22.5,
-        13.0
+        16.0
       ],
       "parts": [
         {
@@ -257,12 +258,12 @@
           "offset": [
             -0.75,
             10.25,
-            18.0
+            19.5
           ],
           "size": [
             30.5,
             22.5,
-            13.0
+            16.0
           ],
           "colour": null
         },
@@ -274,15 +275,16 @@
           "offset": [
             -0.25,
             10.75,
-            15.5
+            17.0
           ],
           "size": [
             21.5,
             2.5,
-            7.0
+            10.0
           ],
           "colour": {
-            "meadow": "#FFE9A0"
+            "meadow_e": "#FFE18A",
+            "meadow_a": "#FFE9A0"
           }
         }
       ],
@@ -291,7 +293,7 @@
   ],
   "far": {
     "kit": "L_GreatPuffTree_Far",
-    "tris": 716,
+    "tris": 740,
     "block": 8.0,
     "offset": [
       4.0,
@@ -313,143 +315,202 @@
   },
   "collision": [
     {
-      "name": "TrunkUpper",
+      "name": "Trunk",
       "shape": "Cylinder",
-      "centre": [
-        2,
-        78,
-        -1
-      ],
       "size": [
-        128,
-        22,
-        22
+        150.0,
+        31.0,
+        31.0
       ],
-      "rotation": [
+      "position": [
+        2.0,
+        90.0,
+        -4.0
+      ],
+      "orientation": [
         0,
         0,
         90
       ],
-      "note": "Cylinder axis is the part's X, so roll it 90 degrees to stand it up"
+      "walkable": false,
+      "note": "y 15 to 165, set 4 studs back so the hollow stays open"
     },
     {
-      "name": "TrunkBack",
+      "name": "FlareBack",
       "shape": "Block",
-      "centre": [
+      "size": [
+        42.0,
+        16.0,
+        28.0
+      ],
+      "position": [
+        0.0,
+        8.0,
+        -8.0
+      ],
+      "orientation": [
         0,
-        7,
-        -4
-      ],
-      "size": [
-        30,
-        14,
-        20
-      ]
-    },
-    {
-      "name": "TrunkFrontW",
-      "shape": "Block",
-      "centre": [
-        -10.5,
-        7,
-        11
-      ],
-      "size": [
-        9,
-        14,
-        10
-      ]
-    },
-    {
-      "name": "TrunkFrontE",
-      "shape": "Block",
-      "centre": [
-        10.5,
-        7,
-        11
-      ],
-      "size": [
-        9,
-        14,
-        10
-      ]
-    },
-    {
-      "name": "RootRampNE",
-      "shape": "Wedge",
-      "centre": [
-        34,
-        4,
-        -20
-      ],
-      "size": [
-        8,
-        8,
-        40
-      ],
-      "rotation": [
-        0,
-        -120,
+        0.0,
         0
       ],
-      "note": "walk-up ramp onto the north-east stage 19 root; rises toward the trunk"
+      "walkable": false,
+      "note": "the low flare behind and beside the hollow"
     },
     {
-      "name": "RootRampSE",
+      "name": "RootNE",
       "shape": "Wedge",
-      "centre": [
-        34,
-        4,
-        20
-      ],
       "size": [
-        8,
-        8,
-        40
+        9.66,
+        28.47,
+        51.49
       ],
-      "rotation": [
+      "position": [
+        52.05,
+        0.76,
+        -26.25
+      ],
+      "orientation": [
         0,
-        -60,
+        -59.2,
         0
-      ]
+      ],
+      "lookVector": [
+        0.86,
+        0.0,
+        -0.51
+      ],
+      "walkable": true,
+      "note": "walk-up ramp onto the root; the slope rises toward the trunk"
     },
     {
-      "name": "RootRampSW",
+      "name": "RootSE",
       "shape": "Wedge",
-      "centre": [
-        -26,
-        3,
-        28
-      ],
       "size": [
-        8,
-        6,
-        32
+        9.66,
+        28.47,
+        50.06
       ],
-      "rotation": [
+      "position": [
+        50.92,
+        0.76,
+        25.65
+      ],
+      "orientation": [
         0,
-        38,
+        -120.88,
         0
-      ]
+      ],
+      "lookVector": [
+        0.86,
+        0.0,
+        0.51
+      ],
+      "walkable": true,
+      "note": "walk-up ramp onto the root; the slope rises toward the trunk"
     },
     {
-      "name": "RootRampNW",
+      "name": "RootSW",
       "shape": "Wedge",
-      "centre": [
-        -26,
-        3,
-        -28
-      ],
       "size": [
-        8,
-        6,
-        32
+        8.71,
+        17.72,
+        28.74
       ],
-      "rotation": [
+      "position": [
+        -29.9,
+        8.02,
+        23.05
+      ],
+      "orientation": [
         0,
-        142,
+        136.24,
         0
-      ]
+      ],
+      "lookVector": [
+        -0.69,
+        0.0,
+        0.72
+      ],
+      "walkable": true,
+      "note": "walk-up ramp onto the root; the slope rises toward the trunk"
+    },
+    {
+      "name": "RootNW",
+      "shape": "Wedge",
+      "size": [
+        8.71,
+        17.72,
+        27.31
+      ],
+      "position": [
+        -30.08,
+        8.02,
+        -20.6
+      ],
+      "orientation": [
+        0,
+        64.42,
+        0
+      ],
+      "lookVector": [
+        -0.9,
+        0.0,
+        -0.43
+      ],
+      "walkable": true,
+      "note": "walk-up ramp onto the root; the slope rises toward the trunk"
+    },
+    {
+      "name": "RootN",
+      "shape": "Wedge",
+      "size": [
+        8.41,
+        17.49,
+        24.33
+      ],
+      "position": [
+        -1.95,
+        7.91,
+        -33.81
+      ],
+      "orientation": [
+        0,
+        -1.65,
+        0
+      ],
+      "lookVector": [
+        0.03,
+        0.0,
+        -1.0
+      ],
+      "walkable": true,
+      "note": "walk-up ramp onto the root; the slope rises toward the trunk"
+    },
+    {
+      "name": "RootW",
+      "shape": "Wedge",
+      "size": [
+        6.85,
+        17.04,
+        17.15
+      ],
+      "position": [
+        -27.42,
+        7.32,
+        0.78
+      ],
+      "orientation": [
+        0,
+        93.18,
+        0
+      ],
+      "lookVector": [
+        -1.0,
+        0.0,
+        0.06
+      ],
+      "walkable": true,
+      "note": "walk-up ramp onto the root; the slope rises toward the trunk"
     }
   ],
   "walkable": [
@@ -461,7 +522,7 @@
   ],
   "build": {
     "cavityCellsFilled": 0,
-    "seconds": 64.0
+    "seconds": 73.3
   },
   "validation": "pass: every visible voxel face meshed exactly once, every vertex on its tier's lattice, atlases at most 1024 px, every piece under 10,000 tris"
 }

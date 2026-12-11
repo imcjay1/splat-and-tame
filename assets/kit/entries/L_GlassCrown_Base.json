@@ -7,9 +7,10 @@
     "landmark",
     "landmark_piece"
   ],
-  "island": "crystal",
+  "island": "crystal_e",
   "palettes": [
-    "crystal"
+    "crystal_e",
+    "crystal_a"
   ],
   "voxelSize": 1.0,
   "voxels": [
@@ -34,10 +35,10 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 7404,
+  "tris": 7988,
   "budget": 10000,
   "overBudget": false,
-  "voxelCount": 33210,
+  "voxelCount": 32134,
   "atlas": {
     "width": 1024,
     "height": 1024,
@@ -48,7 +49,7 @@
       "name": "L_GlassCrown_Base",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 7404,
+      "tris": 7988,
       "size": [
         58.0,
         41.0,
@@ -63,14 +64,17 @@
       "colour": null
     }
   ],
-  "geometryHash": "c70db88e2b605e3c",
+  "geometryHash": "5d978a602e55130b",
   "textureHash": {
-    "crystal": "abca59cc674235c3"
+    "crystal_e": "2b77cac22c88bb58",
+    "crystal_a": "573117258d2e9c17"
   },
   "files": {
     "glb": "assets/kit/meshes/L_GlassCrown_Base.glb",
-    "texture:crystal": "assets/kit/textures/L_GlassCrown_Base__crystal.png",
-    "preview:crystal": "assets/kit/previews/L_GlassCrown__crystal.png"
+    "texture:crystal_e": "assets/kit/textures/L_GlassCrown_Base__crystal_e.png",
+    "preview:crystal_e": "assets/kit/previews/L_GlassCrown__crystal_e.png",
+    "texture:crystal_a": "assets/kit/textures/L_GlassCrown_Base__crystal_a.png",
+    "preview:crystal_a": "assets/kit/previews/L_GlassCrown__crystal_a.png"
   },
   "landmark": "L_GlassCrown",
   "piece": "Base",

@@ -15,12 +15,13 @@ import math
 
 import numpy as np
 
-from _lmkit import LGrid, blob, box, tube, prism, top_cells, under_cells, surface, hashmask, noise2, shift, _noise3
+from _lmkit import (LGrid, blob, box, tube, prism, top_cells, under_cells, surface, hashmask, noise2, shift, _noise3,
+                    coll_box, coll_cylinder, coll_wedge)
 
 META = {
     "name": "L_GreatPuffTree",
     "island": "Meadow",
-    "palette": "meadow",
+    "palettes": ["meadow_e", "meadow_a"],   # E (Golden Crown, the summit area) first; A (spring green) as an alternate skin
     "height": 200,
     "spec": "world_spec 2.5 and 6.3: 200 tall, 64 x 64 canopy, T tier, at most 30,000 tris in at most 8 meshes",
     "placement": {"island": "Meadow", "islandLocal": [320, 125, 192], "yaw": 0,
@@ -35,16 +36,18 @@ def build(ctx):
     g = LGrid(LO, HI, 1.0, seed=ctx.seed)
     sx = lambda y: 6.0 * math.sin(y / 120 * math.pi * 1.1)          # noqa: E731  trunk S-bend, x
     sz = lambda y: -3.0 * math.sin(y / 120 * math.pi * 0.8)         # noqa: E731  and z
+    TR = lambda y: 18.5 - 7.0 * (min(max(y, 0), 125) / 125) ** 1.2   # noqa: E731  trunk radius (v2: 1.3x at mid range)
 
     # ---- roots: stepped flare + 6 big roots; the two east ones flank the stage 19 corridor and drop 15 studs -----
     g.piece("Roots")
-    for y0, y1, r0, r1 in ((-4, 4, 22, 20), (4, 12, 20, 18), (12, 22, 18, 16)):
+    for y0, y1, r0, r1 in ((-4, 4, 25, 23.5), (4, 12, 23.5, 22), (12, 22, 22, 20.5)):
         prism(g, 0, 0, y0, y1, r0, r1, "bark", sides=8, rot=22.5, q=2)
     roots = [  # angle (deg, 0 = +X east, 90 = +Z south), reach, end height, start radius, end radius
         (-28, 84, -16, 8.5, 3.5), (28, 82, -16, 8.5, 3.5),           # the stage 19 pair
         (140, 52, -3, 8.0, 3.0), (-148, 50, -3, 8.0, 3.0), (-92, 46, -3, 7.5, 3.0),
         (178, 36, -3, 6.0, 2.5),                                       # the south (+Z) side stays clear for the hollow
     ]
+    root_paths = []
     for ang, reach, ey, r0, r1 in roots:
         a = math.radians(ang)
         dx, dz = math.cos(a), math.sin(a)
@@ -60,6 +63,7 @@ def build(ctx):
             pts.append((dx * rr - dz * side, y, dz * rr + dx * side))
             rad.append(r0 + (r1 - r0) * t ** 0.8)
         tube(g, pts, rad, "bark", q=2, squash=0.72, p=2.6)
+        root_paths.append((ang, pts, rad))
     rootmask = g.piece_mask("Roots")
 
     # ---- trunk: thick, lazy S-bend, chunky 2-stud steps ---------------------------------------------------------
@@ -68,8 +72,22 @@ def build(ctx):
     for i in range(11):
         y = 14 + i * 11.0
         tpts.append((sx(y), y, sz(y)))
-        trad.append(15.5 - 7.0 * (min(y, 120) / 120) ** 0.8)
-    tube(g, tpts, trad, "bark", q=2, p=2.6)
+        trad.append(TR(y))
+    trunkmask = tube(g, tpts, trad, "bark", q=2, p=2.6)
+    # growth ridges: broken horizontal rings standing 1 to 2 studs proud, so the trunk is not only vertical stripes
+    rn = _noise3(g.xs[:, None, None] / 1.0, 0 * g.ys[None, :, None], g.zs[None, None, :], 9.0, g.seed + 61)
+    for k, ry in enumerate((30, 43, 57, 71, 86, 100, 113)):
+        cx_, cz_ = sx(ry), sz(ry)
+        dist = np.hypot(g.xs[:, None, None] - cx_, g.zs[None, None, :] - cz_)
+        band = (np.abs(np.floor(g.ys[None, :, None] / 2) * 2 + 1 - ry) < 1.5) & (dist < TR(ry) + 1.6) & ~g.solid
+        g.fill(band & (rn > 0.38 + 0.04 * (k % 3)), "bark")
+    # spiral grooves: one stud deep, a quarter turn every 40 studs of height, carved into the trunk surface
+    twist = 2 * math.pi / 160.0
+    ang_t = np.arctan2(g.zs[None, None, :] - 0, g.xs[:, None, None] - 0) + twist * g.ys[None, :, None]
+    groove = (np.floor((ang_t + 4 * math.pi) / (2 * math.pi) * 30).astype(int) % 5 == 0)
+    tsurf = surface(g) & g.piece_mask("Trunk") & (g.ys[None, :, None] > 24) & (g.ys[None, :, None] < 122)
+    g.fill(tsurf & groove & (_noise3(g.xs[:, None, None], g.ys[None, :, None], g.zs[None, None, :], 11.0,
+                                     g.seed + 67) > 0.3), None)
 
     # ---- branches and puff pads (cloud-pruned) -----------------------------------------------------------------
     g.piece("Canopy")
@@ -80,7 +98,7 @@ def build(ctx):
     for by, pc, pr, fy in pads:
         bx, bz = sx(by), sz(by)
         mid = (bx + (pc[0] - bx) * 0.6, by + (pc[1] - by) * 0.3, bz + (pc[2] - bz) * 0.6)
-        tube(g, [(bx, by, bz), mid, (pc[0] * 0.8, fy + 2, pc[2] * 0.8)], [6.0, 4.5, 3.5], "bark", q=2, p=2.6)
+        tube(g, [(bx, by, bz), mid, (pc[0] * 0.8, fy + 2, pc[2] * 0.8)], [7.5, 5.5, 4.0], "bark", q=2, p=2.6)
         blob(g, pc, pr, "leaf", q=2, p=2.3, flat_below=fy, wobble=0.06, seed=int(pc[0] * 7))
         for j, (ox, oz, rs) in enumerate(((-0.35, 0.15, 0.62), (0.3, -0.25, 0.55), (0.05, 0.35, 0.5))):
             blob(g, (pc[0] + pr[0] * ox, pc[1] + pr[1] * 0.75, pc[2] + pr[2] * oz),
@@ -88,7 +106,7 @@ def build(ctx):
 
     # ---- crown: a cumulus of lobes over a flat-bottomed core, 66 wide, 105 to 200 ---------------------------------
     g.piece("Crown")
-    tube(g, [(sx(118), 112, sz(118)), (0, 140, 0)], [8.5, 6.0], "bark", q=2, p=2.6)
+    tube(g, [(sx(118), 112, sz(118)), (0, 140, 0)], [11.0, 7.5], "bark", q=2, p=2.6)
     lobes = [((0, 150, 0), (27, 32, 26))]
     ring = [(0, 18, 25, 14), (50, 26, 22, 15), (105, 20, 24, 14), (160, 28, 23, 15), (215, 18, 25, 14), (275, 26, 22, 15),
             (330, 22, 24, 14)]
@@ -105,30 +123,46 @@ def build(ctx):
     # ---- paint: bark (light, with ridges and crevices so the huge trunk is not a dark wall) -------------------------
     bark = g.is_("bark")
     g.paint(bark, "bark.light")
-    ang = np.arctan2(g.zs[None, None, :], g.xs[:, None, None])
-    col = np.floor((ang + math.pi) / (2 * math.pi) * 44 + 1.5 * _noise3(g.xs[:, None, None], g.ys[None, :, None] / 4,
-                                                                          g.zs[None, None, :], 6.0, g.seed + 3))
+    ang = np.arctan2(g.zs[None, None, :], g.xs[:, None, None]) + twist * g.ys[None, :, None]   # follow the twist
+    col = np.floor((ang + 4 * math.pi) / (2 * math.pi) * 44 + 1.5 * _noise3(g.xs[:, None, None], g.ys[None, :, None] / 4,
+                                                                              g.zs[None, None, :], 6.0, g.seed + 3))
     brk = _noise3(g.xs[:, None, None], np.floor(g.ys[None, :, None] / 3) * 3, g.zs[None, None, :], 6.0, g.seed + 9)
     g.paint(bark & (col.astype(int) % 3 == 0) & (brk < 0.7), "bark")
     g.paint(bark & (col.astype(int) % 6 == 3) & (brk < 0.45), "bark.shade")
-    # moss caps: the sky-facing cells of roots and flare, as one soft cap, with short drips
+    # groove floors and ridge undersides dark, ridge tops light
+    g.paint(bark & under_cells(g, bark, depth=1) & g.piece_mask("Trunk"), "bark.shade")
+    g.paint(bark & top_cells(g) & g.piece_mask("Trunk"), "bark.light")
+    # moss caps (v2: smoother): one continuous cap on the sky-facing cells of roots and flare, cleaned of specks and
+    # pinholes, with drips in coherent runs (smooth noise, not per-cell dice) and big soft light patches
     top = top_cells(g)
     rootb = rootmask & g.is_any("bark", "bark.light", "bark.shade")
-    mn = noise2(g, 12, 3)
-    cap = rootb & top & (mn > 0.32)
+    cap = rootb & top & (noise2(g, 16, 3) > 0.22)
+    for _ in range(2):
+        cap2d = cap.any(1)
+        nb = sum(np.roll(cap2d, s_, a) for a in (0, 1) for s_ in (1, -1))
+        keep2d = cap2d & (nb >= 2)
+        fill2d = ~cap2d & (nb >= 3) & (rootb & top).any(1)
+        cap = (cap & keep2d[:, None, :]) | (rootb & top & fill2d[:, None, :])
     g.paint(cap, "grass")
-    g.paint(cap & (noise2(g, 5, 4) > 0.6), "grass.light")
+    g.paint(cap & (noise2(g, 10, 4) > 0.62), "grass.light")
     side = surface(g) & rootb & ~cap
-    dr = shift(cap, dy=-1) & side & hashmask(g, side, 0.55, 5)
-    g.paint(dr, "grass")
-    g.paint(shift(dr, dy=-1) & side & hashmask(g, side, 0.35, 6), "grass.shade")
-    # knots: dark eye with a light rim
-    for ky, ka in ((46, 200), (88, 330)):
+    run = noise2(g, 4, 5)
+    d1 = shift(cap, dy=-1) & side & (run > 0.45)
+    d2 = shift(d1, dy=-1) & side & (run > 0.62)
+    g.paint(d1 | d2, "grass")
+    g.paint(shift(d2, dy=-1) & side & (run > 0.78), "grass.shade")
+    # knots (v2): six burls standing proud of the bark, each a light rim, a dark ring and an ink eye
+    g.piece("Trunk")
+    for ky, ka, kr in ((36, 205, 4.5), (52, 300, 3.5), (66, 40, 4.0), (82, 150, 3.5), (96, 250, 4.5), (108, 340, 3.0)):
         a = math.radians(ka)
-        r = 15.5 - 7.0 * (ky / 120) ** 0.8
-        c = (sx(ky) + math.cos(a) * r, ky, sz(ky) + math.sin(a) * r)
-        g.paint(blob(g, c, (3.5, 4.5, 3.5), None, q=1, p=2, mask_only=True) & bark, "bark.shade")
-        g.paint(blob(g, c, (2, 3, 2), None, q=1, p=2, mask_only=True) & bark, "ink")
+        r = TR(ky)
+        c = (sx(ky) + math.cos(a) * (r + 0.5), ky, sz(ky) + math.sin(a) * (r + 0.5))
+        burl = blob(g, c, (kr, kr * 1.25, kr), None, q=1, p=2.2, mask_only=True)
+        g.fill(burl & ~g.solid, "bark.light")
+        g.paint(burl, "bark.light")
+        g.paint(blob(g, c, (kr * 0.7, kr * 0.9, kr * 0.7), None, q=1, p=2, mask_only=True), "bark.shade")
+        g.paint(blob(g, c, (kr * 0.38, kr * 0.5, kr * 0.38), None, q=1, p=2, mask_only=True), "ink")
+    g.piece(None)
 
     # ---- paint: foliage (lit tops, big tone clumps, shaded flat undersides) -------------------------------------------
     leaf = g.is_("leaf")
@@ -151,7 +185,7 @@ def build(ctx):
     g.piece("Trunk")
     for ky, ka, w in ((34, 250, 5), (38, 262, 4), (63, 20, 5), (96, 160, 4), (100, 150, 3)):
         a = math.radians(ka)
-        r = 15.5 - 7.0 * (ky / 120) ** 0.8
+        r = TR(ky)
         cxk, czk = sx(ky) + math.cos(a) * (r + 1.5), sz(ky) + math.sin(a) * (r + 1.5)
         m = blob(g, (cxk, ky, czk), (w, 1.5, w), None, q=1, p=2.2, mask_only=True) & ~g.solid
         g.fill(m, "roof")
@@ -177,15 +211,15 @@ def build(ctx):
 
     # ---- the hollow: carved alcove facing south (+Z), stepped arch, plank floor ---------------------------------------
     g.piece(None)
-    hol = box(g, (-6, 0, 8), (6, 14, 24), None, mask_only=True)
-    hol |= box(g, (-5, 14, 8), (5, 16, 24), None, mask_only=True)
-    hol |= box(g, (-3, 16, 8), (3, 17, 24), None, mask_only=True)
+    hol = box(g, (-6, 0, 9), (6, 14, 30), None, mask_only=True)
+    hol |= box(g, (-5, 14, 9), (5, 16, 30), None, mask_only=True)
+    hol |= box(g, (-3, 16, 9), (3, 17, 30), None, mask_only=True)
     g.fill(hol, None)
     g.piece("Roots")
-    inner = surface(g) & box(g, (-8, -1, 6), (8, 19, 24), None, mask_only=True)
+    inner = surface(g) & box(g, (-8, -1, 7), (8, 19, MOUTH_Z - 1), None, mask_only=True)
     g.paint(inner, "bark.shade")
-    box(g, (-6, -1, 8), (6, 0, 20), "wood")
-    g.paint(box(g, (-6, -1, 8), (6, 0, 20), None, mask_only=True) & ((g.X % 2) == 0), "wood.shade")
+    box(g, (-6, -1, 9), (6, 0, MOUTH_Z - 1), "wood")
+    g.paint(box(g, (-6, -1, 9), (6, 0, MOUTH_Z - 1), None, mask_only=True) & ((g.X % 2) == 0), "wood.shade")
 
     # ---- glowing seed pods hanging under the crown (one Neon part) ----------------------------------------------------
     g.piece("Crown")
@@ -206,11 +240,11 @@ def build(ctx):
         if len(placed) >= 10:
             break
 
-    return {"mass": g, "detail": [build_detail(ctx)], "collision": COLLISION, "walkable": WALKABLE,
+    return {"mass": g, "detail": [build_detail(ctx)], "collision": collision(root_paths), "walkable": WALKABLE,
             "preview": PREVIEW, "far": {"block": 8, "threshold": 0.25, "min_y": 0}}
 
 
-MOUTH_Z = 18.0  # front face of the root flare at the hollow
+MOUTH_Z = 21.0  # front face of the root flare at the hollow (v2: thicker base)
 
 
 def build_detail(ctx):
@@ -261,20 +295,26 @@ def build_detail(ctx):
     return d
 
 
-# Collision primitives (art never collides, world_spec 2.4). At most 8 parts (section 3.4 budget). Positions are the
-# part centre relative to the anchor; sizes in studs; Roblox shapes. CanQuery false, CanTouch false.
-COLLISION = [
-    {"name": "TrunkUpper", "shape": "Cylinder", "centre": [2, 78, -1], "size": [128, 22, 22],
-     "rotation": [0, 0, 90], "note": "Cylinder axis is the part's X, so roll it 90 degrees to stand it up"},
-    {"name": "TrunkBack", "shape": "Block", "centre": [0, 7, -4], "size": [30, 14, 20]},
-    {"name": "TrunkFrontW", "shape": "Block", "centre": [-10.5, 7, 11], "size": [9, 14, 10]},
-    {"name": "TrunkFrontE", "shape": "Block", "centre": [10.5, 7, 11], "size": [9, 14, 10]},
-    {"name": "RootRampNE", "shape": "Wedge", "centre": [34, 4, -20], "size": [8, 8, 40], "rotation": [0, -120, 0],
-     "note": "walk-up ramp onto the north-east stage 19 root; rises toward the trunk"},
-    {"name": "RootRampSE", "shape": "Wedge", "centre": [34, 4, 20], "size": [8, 8, 40], "rotation": [0, -60, 0]},
-    {"name": "RootRampSW", "shape": "Wedge", "centre": [-26, 3, 28], "size": [8, 6, 32], "rotation": [0, 38, 0]},
-    {"name": "RootRampNW", "shape": "Wedge", "centre": [-26, 3, -28], "size": [8, 6, 32], "rotation": [0, 142, 0]},
-]
+def collision(root_paths):
+    """At most 8 primitives (world_spec 3.4): a trunk cylinder, a block for the flare behind the hollow, and one
+    walk-up wedge per root (all six, v2), fitted to each root's actual path. Format: see _lmkit.coll_*."""
+    out = [
+        coll_cylinder("Trunk", (2, 15, -4), 150, 15.5, note="y 15 to 165, set 4 studs back so the hollow stays open"),
+        coll_box("FlareBack", (-21, 0, -22), (21, 16, 6), note="the low flare behind and beside the hollow"),
+    ]
+    names = {-28: "RootNE", 28: "RootSE", 140: "RootSW", -148: "RootNW", -92: "RootN", 178: "RootW"}
+    for ang, pts, rad in root_paths:
+        # inner end: where the root leaves the flare (about 30 percent along); outer end: its tip at ground level
+        i_in = 2
+        x0, y0, z0 = pts[i_in]
+        x1, y1, z1 = pts[-1]
+        top_in = y0 + rad[i_in] * 0.72
+        top_out = y1 + rad[-1] * 0.72
+        width = 2 * (rad[i_in] + rad[-1]) / 2 * 0.95
+        out.append(coll_wedge(names.get(ang, f"Root{ang}"), (x0, top_in, z0), (x1, top_out, z1), width,
+                              note="walk-up ramp onto the root; the slope rises toward the trunk"))
+    return out
+
 
 WALKABLE = [
     "Hollow floor: plank floor at y 0 inside the alcove (x -5..5, z 6..16), 13 studs of headroom; chest or egg "

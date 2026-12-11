@@ -8,30 +8,31 @@
     "landmark_piece",
     "detail"
   ],
-  "island": "meadow",
+  "island": "meadow_e",
   "palettes": [
-    "meadow"
+    "meadow_e",
+    "meadow_a"
   ],
   "voxelSize": 0.5,
   "voxels": [
     61,
     45,
-    26
+    32
   ],
   "footprintStuds": [
     30.5,
     22.5,
-    13.0
+    16.0
   ],
   "meshSizeStuds": [
     30.5,
     22.5,
-    13.0
+    16.0
   ],
   "pivotOffset": [
     0.75,
     -10.25,
-    -18.0
+    -19.5
   ],
   "groundY": null,
   "closedSides": [],
@@ -41,7 +42,7 @@
   "voxelCount": 3694,
   "atlas": {
     "width": 512,
-    "height": 512,
+    "height": 256,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -53,12 +54,12 @@
       "size": [
         30.5,
         22.5,
-        13.0
+        16.0
       ],
       "centre": [
         -0.75,
         10.25,
-        18.0
+        19.5
       ],
       "transparency": 0.0,
       "colour": null
@@ -71,27 +72,31 @@
       "size": [
         21.5,
         2.5,
-        7.0
+        10.0
       ],
       "centre": [
         -0.25,
         10.75,
-        15.5
+        17.0
       ],
       "transparency": 0.0,
       "colour": {
-        "meadow": "#FFE9A0"
+        "meadow_e": "#FFE18A",
+        "meadow_a": "#FFE9A0"
       }
     }
   ],
-  "geometryHash": "f3ca7033409de9d5",
+  "geometryHash": "297c1ddcc354fc23",
   "textureHash": {
-    "meadow": "88c374abe831e58b"
+    "meadow_e": "3aeffda1fbd88c78",
+    "meadow_a": "0589a03ed3be6bfe"
   },
   "files": {
     "glb": "assets/kit/meshes/L_GreatPuffTree_Hollow.glb",
-    "texture:meadow": "assets/kit/textures/L_GreatPuffTree_Hollow__meadow.png",
-    "preview:meadow": "assets/kit/previews/L_GreatPuffTree__meadow.png"
+    "texture:meadow_e": "assets/kit/textures/L_GreatPuffTree_Hollow__meadow_e.png",
+    "preview:meadow_e": "assets/kit/previews/L_GreatPuffTree__meadow_e.png",
+    "texture:meadow_a": "assets/kit/textures/L_GreatPuffTree_Hollow__meadow_a.png",
+    "preview:meadow_a": "assets/kit/previews/L_GreatPuffTree__meadow_a.png"
   },
   "landmark": "L_GreatPuffTree",
   "piece": "Hollow",

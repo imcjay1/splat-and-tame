@@ -7,37 +7,38 @@
     "landmark",
     "landmark_piece"
   ],
-  "island": "candy",
+  "island": "candy_a",
   "palettes": [
-    "candy"
+    "candy_a",
+    "candy_e"
   ],
   "voxelSize": 1.0,
   "voxels": [
     54,
-    29,
+    35,
     54
   ],
   "footprintStuds": [
     54.0,
-    29.0,
+    35.0,
     54.0
   ],
   "meshSizeStuds": [
     54.0,
-    29.0,
+    35.0,
     54.0
   ],
   "pivotOffset": [
     -0.0,
-    -12.5,
+    -15.5,
     -0.0
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 1232,
+  "tris": 1230,
   "budget": 10000,
   "overBudget": false,
-  "voxelCount": 29792,
+  "voxelCount": 37912,
   "atlas": {
     "width": 1024,
     "height": 512,
@@ -48,29 +49,32 @@
       "name": "L_SugarloafSpire_Drum",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 1232,
+      "tris": 1230,
       "size": [
         54.0,
-        29.0,
+        35.0,
         54.0
       ],
       "centre": [
         0.0,
-        12.5,
+        15.5,
         0.0
       ],
       "transparency": 0.0,
       "colour": null
     }
   ],
-  "geometryHash": "e92629456d504296",
+  "geometryHash": "75fa6dcd27fd942f",
   "textureHash": {
-    "candy": "20b916b2abe05068"
+    "candy_a": "764ac237597d77a2",
+    "candy_e": "9b14afc0af3189a9"
   },
   "files": {
     "glb": "assets/kit/meshes/L_SugarloafSpire_Drum.glb",
-    "texture:candy": "assets/kit/textures/L_SugarloafSpire_Drum__candy.png",
-    "preview:candy": "assets/kit/previews/L_SugarloafSpire__candy.png"
+    "texture:candy_a": "assets/kit/textures/L_SugarloafSpire_Drum__candy_a.png",
+    "preview:candy_a": "assets/kit/previews/L_SugarloafSpire__candy_a.png",
+    "texture:candy_e": "assets/kit/textures/L_SugarloafSpire_Drum__candy_e.png",
+    "preview:candy_e": "assets/kit/previews/L_SugarloafSpire__candy_e.png"
   },
   "landmark": "L_SugarloafSpire",
   "piece": "Drum",

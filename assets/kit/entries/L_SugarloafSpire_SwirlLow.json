@@ -7,40 +7,41 @@
     "landmark",
     "landmark_piece"
   ],
-  "island": "candy",
+  "island": "candy_a",
   "palettes": [
-    "candy"
+    "candy_a",
+    "candy_e"
   ],
   "voxelSize": 1.0,
   "voxels": [
-    56,
-    71,
-    56
+    48,
+    63,
+    48
   ],
   "footprintStuds": [
-    56.0,
-    71.0,
-    56.0
+    48.0,
+    63.0,
+    48.0
   ],
   "meshSizeStuds": [
-    56.0,
-    71.0,
-    56.0
+    48.0,
+    63.0,
+    48.0
   ],
   "pivotOffset": [
     -0.0,
-    -60.5,
+    -64.5,
     -0.0
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 6266,
+  "tris": 5184,
   "budget": 10000,
   "overBudget": false,
-  "voxelCount": 90960,
+  "voxelCount": 63024,
   "atlas": {
     "width": 1024,
-    "height": 1024,
+    "height": 512,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -48,29 +49,32 @@
       "name": "L_SugarloafSpire_SwirlLow",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 6266,
+      "tris": 5184,
       "size": [
-        56.0,
-        71.0,
-        56.0
+        48.0,
+        63.0,
+        48.0
       ],
       "centre": [
         0.0,
-        60.5,
+        64.5,
         0.0
       ],
       "transparency": 0.0,
       "colour": null
     }
   ],
-  "geometryHash": "d33128c551e8a3fa",
+  "geometryHash": "d5a23babe88aedd2",
   "textureHash": {
-    "candy": "25578fc49911462c"
+    "candy_a": "b708f8dcc9d4c1c3",
+    "candy_e": "6e1237ac7a71573f"
   },
   "files": {
     "glb": "assets/kit/meshes/L_SugarloafSpire_SwirlLow.glb",
-    "texture:candy": "assets/kit/textures/L_SugarloafSpire_SwirlLow__candy.png",
-    "preview:candy": "assets/kit/previews/L_SugarloafSpire__candy.png"
+    "texture:candy_a": "assets/kit/textures/L_SugarloafSpire_SwirlLow__candy_a.png",
+    "preview:candy_a": "assets/kit/previews/L_SugarloafSpire__candy_a.png",
+    "texture:candy_e": "assets/kit/textures/L_SugarloafSpire_SwirlLow__candy_e.png",
+    "preview:candy_e": "assets/kit/previews/L_SugarloafSpire__candy_e.png"
   },
   "landmark": "L_SugarloafSpire",
   "piece": "SwirlLow",

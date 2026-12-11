@@ -7,9 +7,10 @@
     "landmark",
     "landmark_piece"
   ],
-  "island": "crystal",
+  "island": "crystal_e",
   "palettes": [
-    "crystal"
+    "crystal_e",
+    "crystal_a"
   ],
   "voxelSize": 1.0,
   "voxels": [
@@ -65,12 +66,15 @@
   ],
   "geometryHash": "2b1e7096de014036",
   "textureHash": {
-    "crystal": "3710026a7320d74a"
+    "crystal_e": "1f5f647872934c50",
+    "crystal_a": "1f5f647872934c50"
   },
   "files": {
     "glb": "assets/kit/meshes/L_GlassCrown_Stem.glb",
-    "texture:crystal": "assets/kit/textures/L_GlassCrown_Stem__crystal.png",
-    "preview:crystal": "assets/kit/previews/L_GlassCrown__crystal.png"
+    "texture:crystal_e": "assets/kit/textures/L_GlassCrown_Stem__crystal_e.png",
+    "preview:crystal_e": "assets/kit/previews/L_GlassCrown__crystal_e.png",
+    "texture:crystal_a": "assets/kit/textures/L_GlassCrown_Stem__crystal_a.png",
+    "preview:crystal_a": "assets/kit/previews/L_GlassCrown__crystal_a.png"
   },
   "landmark": "L_GlassCrown",
   "piece": "Stem",

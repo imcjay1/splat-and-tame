@@ -7,9 +7,10 @@
     "landmark",
     "landmark_piece"
   ],
-  "island": "meadow",
+  "island": "meadow_e",
   "palettes": [
-    "meadow"
+    "meadow_e",
+    "meadow_a"
   ],
   "voxelSize": 1.0,
   "voxels": [
@@ -34,10 +35,10 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 5034,
+  "tris": 4966,
   "budget": 10000,
   "overBudget": false,
-  "voxelCount": 139933,
+  "voxelCount": 142911,
   "atlas": {
     "width": 1024,
     "height": 1024,
@@ -48,7 +49,7 @@
       "name": "L_GreatPuffTree_Crown",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 4894,
+      "tris": 4856,
       "size": [
         66.0,
         92.0,
@@ -66,31 +67,35 @@
       "name": "L_GreatPuffTree_Crown_Glow",
       "material": "Neon",
       "textured": false,
-      "tris": 140,
+      "tris": 110,
       "size": [
-        46.0,
-        19.0,
+        45.0,
+        16.0,
         48.0
       ],
       "centre": [
-        3.0,
-        122.5,
-        -2.0
+        3.5,
+        121.0,
+        -3.0
       ],
       "transparency": 0.0,
       "colour": {
-        "meadow": "#FFE9A0"
+        "meadow_e": "#FFE18A",
+        "meadow_a": "#FFE9A0"
       }
     }
   ],
-  "geometryHash": "0f2155815a611e66",
+  "geometryHash": "e77718333db4c59a",
   "textureHash": {
-    "meadow": "d9d0ae1ae78e998b"
+    "meadow_e": "86425ee3797ae754",
+    "meadow_a": "cd8cf90775bd99b5"
   },
   "files": {
     "glb": "assets/kit/meshes/L_GreatPuffTree_Crown.glb",
-    "texture:meadow": "assets/kit/textures/L_GreatPuffTree_Crown__meadow.png",
-    "preview:meadow": "assets/kit/previews/L_GreatPuffTree__meadow.png"
+    "texture:meadow_e": "assets/kit/textures/L_GreatPuffTree_Crown__meadow_e.png",
+    "preview:meadow_e": "assets/kit/previews/L_GreatPuffTree__meadow_e.png",
+    "texture:meadow_a": "assets/kit/textures/L_GreatPuffTree_Crown__meadow_a.png",
+    "preview:meadow_a": "assets/kit/previews/L_GreatPuffTree__meadow_a.png"
   },
   "landmark": "L_GreatPuffTree",
   "piece": "Crown",

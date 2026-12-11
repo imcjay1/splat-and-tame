@@ -459,3 +459,60 @@ def crystal(g: LGrid, base, axis, length, r0, r1, tip, role, sides=6, rot=0.0, q
     if not mask_only:
         g.fill(m, role)
     return m, facet, along
+
+
+# ---- collision primitives (assembly JSON) ---------------------------------------------------------------------
+# Every entry: name, shape (Roblox Part.Shape or "Wedge" for a WedgePart), size (Part.Size), position (relative to the
+# landmark anchor), orientation (Part.Orientation in degrees, i.e. CFrame.fromOrientation(rad(x), rad(y), rad(z)),
+# YXZ order), walkable, note. Build: part.CFrame = anchor * CFrame.new(position) * CFrame.fromOrientation(...).
+def _r(v):
+    return [round(float(x), 2) for x in v]
+
+
+def coll_box(name, lo, hi, yaw=0.0, walkable=False, note=None):
+    lo, hi = np.asarray(lo, float), np.asarray(hi, float)
+    e = {"name": name, "shape": "Block", "size": _r(hi - lo), "position": _r((lo + hi) / 2),
+         "orientation": [0, round(yaw, 2), 0], "walkable": walkable}
+    if note:
+        e["note"] = note
+    return e
+
+
+def coll_cylinder(name, base, height, radius, walkable=False, note=None):
+    """Vertical cylinder standing on `base`. Roblox's Cylinder axis is the part's X, hence orientation (0, 0, 90)."""
+    b = np.asarray(base, float)
+    e = {"name": name, "shape": "Cylinder", "size": _r((height, 2 * radius, 2 * radius)),
+         "position": _r(b + (0, height / 2, 0)), "orientation": [0, 0, 90], "walkable": walkable}
+    if note:
+        e["note"] = note
+    return e
+
+
+def coll_wedge(name, high_top, low_top, width, note=None):
+    """WedgePart ramp from low_top (outer end, at its top surface) up to high_top. A Roblox wedge's slope faces its
+    Front (-Z), so the part's LookVector points down-slope, toward the low end; its bottom face sits at low_top.y."""
+    h, l = np.asarray(high_top, float), np.asarray(low_top, float)
+    d = np.array([l[0] - h[0], 0.0, l[2] - h[2]])
+    L = float(np.linalg.norm(d)) or 1.0
+    look = d / L
+    height = max(1.0, h[1] - l[1])
+    ry = math.degrees(math.atan2(-look[0], -look[2]))
+    mid = (h + l) / 2
+    e = {"name": name, "shape": "Wedge", "size": _r((width, height, L)),
+         "position": _r((mid[0], l[1] + height / 2, mid[2])), "orientation": [0, round(ry, 2), 0],
+         "lookVector": _r(look), "walkable": True}
+    if note:
+        e["note"] = note
+    return e
+
+
+def coll_from_v1(entries):
+    """v1 entries used centre / rotation; convert to position / orientation."""
+    out = []
+    for c in entries:
+        c = dict(c)
+        c["position"] = c.pop("centre")
+        c["orientation"] = c.pop("rotation", [0, 0, 0])
+        c.setdefault("walkable", False)
+        out.append(c)
+    return out
