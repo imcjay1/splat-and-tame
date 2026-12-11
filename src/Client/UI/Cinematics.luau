@@ -39,6 +39,7 @@ local SkipPlace = require(script.Parent.SkipPlace)
 local Sounds = require(script.Parent.Sounds)
 local Theme = require(script.Parent.Theme)
 local TierWord = require(script.Parent.TierWord)
+local CardLayout = require(script.Parent.CardLayout)
 local Toasts = require(script.Parent.Toasts)
 local Ui = require(script.Parent.UiKit)
 
@@ -155,12 +156,13 @@ local function ensureGui()
 	ui.title.holder.Visible = false
 
 	-- the tier card: shadow, then a CanvasGroup face (fades as one), wrapped in an auto-sized holder
-	local holder = Ui.make("Frame", { Name = "CardHolder", BackgroundTransparency = 1, AnchorPoint = Vector2.new(0.5, 0.5), AutomaticSize = Enum.AutomaticSize.Y, Size = UDim2.fromOffset(300, 0), Visible = false, ZIndex = 5, Active = false }, root)
+	local holder = Ui.make("Frame", { Name = "CardHolder", BackgroundTransparency = 1, AnchorPoint = Vector2.new(0.5, 0.5), Size = UDim2.fromOffset(300, 200), Visible = false, ZIndex = 5, Active = false }, root)
 	ui.cardHolder = holder
+	ui.cardH = 200 -- set from CardLayout in setCard; the holder and card are never AutomaticSize (no feedback)
 	ui.cardScale = Ui.make("UIScale", { Scale = 1 }, holder)
 	ui.cardShadow = Ui.frame({ Name = "Shadow", Size = UDim2.fromScale(1, 1), Position = UDim2.fromOffset(0, 8), BackgroundColor3 = Ui.rgb(Theme.colours.shadow), ZIndex = 4 }, holder)
 	Ui.corner(ui.cardShadow, Theme.radius.xl)
-	local card = Ui.make("CanvasGroup", { Name = "Card", BackgroundColor3 = Color3.new(1, 1, 1), BackgroundTransparency = 0.05, BorderSizePixel = 0, AutomaticSize = Enum.AutomaticSize.Y, Size = UDim2.fromScale(1, 0), ZIndex = 5 }, holder)
+	local card = Ui.make("CanvasGroup", { Name = "Card", BackgroundColor3 = Color3.new(1, 1, 1), BackgroundTransparency = 0.05, BorderSizePixel = 0, Size = UDim2.fromScale(1, 1), ZIndex = 5 }, holder)
 	Ui.corner(card, Theme.radius.xl)
 	-- The face colour lives on a background frame under the content. A UIGradient on the CanvasGroup itself tints the
 	-- tier word and every text row (QA 11 Dec issue 5: dark text on a dark plate).
@@ -172,7 +174,7 @@ local function ensureGui()
 	ui.cardStroke.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
 	-- The list layout lives on an inner Content frame, never on the card itself: Ui.shineLayer (and any other overlay)
 	-- parented into a layout container becomes a list row and inflates it (QA 10 Dec issue 1).
-	local content = Ui.make("Frame", { Name = "Content", BackgroundTransparency = 1, BorderSizePixel = 0, AutomaticSize = Enum.AutomaticSize.Y, Size = UDim2.fromScale(1, 0), Active = false }, card)
+	local content = Ui.make("Frame", { Name = "Content", BackgroundTransparency = 1, BorderSizePixel = 0, Size = UDim2.fromScale(1, 1), Active = false }, card)
 	Ui.make("UIListLayout", { FillDirection = Enum.FillDirection.Vertical, HorizontalAlignment = Enum.HorizontalAlignment.Center, Padding = UDim.new(0, 2), SortOrder = Enum.SortOrder.LayoutOrder }, content)
 	Ui.make("UIPadding", { PaddingTop = UDim.new(0, 12), PaddingBottom = UDim.new(0, 14), PaddingLeft = UDim.new(0, 10), PaddingRight = UDim.new(0, 10) }, content)
 	ui.cardContent = content
@@ -343,7 +345,17 @@ local function resetCardShine()
 			end
 		end
 	end
-	ui.card.Size = UDim2.fromScale(1, 0)
+end
+
+-- Card height from the rows that are visible now; called after setCard has set every row's Visible.
+local function sizeCard()
+	local rows: { number } = {}
+	for _, r in ui.cardContent:GetChildren() do
+		if r:IsA("GuiObject") and r.Visible and not r:IsA("UIListLayout") then
+			table.insert(rows, r.Size.Y.Offset)
+		end
+	end
+	ui.cardH = CardLayout.height(rows)
 end
 
 local function setCard(result: any, rarity: any, plan: any, preset: Celebration.Preset)
@@ -420,6 +432,7 @@ local function setCard(result: any, rarity: any, plan: any, preset: Celebration.
 	end
 	ui.card.GroupTransparency = 0
 	resetCardShine()
+	sizeCard()
 end
 
 local function runOne(item: CinematicQueue.Item)
@@ -441,11 +454,14 @@ local function runOne(item: CinematicQueue.Item)
 		lowEffects = lowEffects, quick = item.quick, reduced = reduced,
 	})
 	-- celebrations draw below the coins pill and the first toast rows
-	local safeTop = 0
+	local hudInfo
+	local hudRows = 3
+	local toastRowsSeen = 2
 	do
 		local sz = g.AbsoluteSize
 		local info = Layout.compute(sz.X, sz.Y, UserInputService.TouchEnabled, nil)
-		safeTop = Layout.celebrationTop(Layout.hud(info, Hud.buttonCount()), 2)
+		hudInfo = Layout.hud(info, Hud.buttonCount())
+		hudRows = hudInfo.toastRows
 	end
 	local preset = Celebration.forRank(rarity.rank, { lowEffects = lowEffects, reduced = reduced, isFirst = isFirst })
 	if plan.id == "Card" then
@@ -600,6 +616,7 @@ local function runOne(item: CinematicQueue.Item)
 		ui.flashAurora.Enabled = false
 		ui.splat.Visible = false
 		ui.cardHolder.Visible = false
+		ui.cardSpan = nil
 		ui.title.holder.Visible = false
 		ui.skip.Visible = false
 		for _, b in ui.burst do
@@ -953,9 +970,13 @@ local function runOne(item: CinematicQueue.Item)
 		ui.cardShadow.BackgroundTransparency = 1 - 0.6 * pose.alpha * fade
 		ui.cardScale.Scale = pose.scale
 		local cw = Layout.cardWidth(screen.X, screen.Y) / scale
-		ui.cardHolder.Size = UDim2.fromOffset(cw, 0)
-		local centreY = if big then 0.70 * vh else math.max(0.30 * vh, safeTop + ui.cardHolder.AbsoluteSize.Y / scale / 2 + 4)
+		ui.cardHolder.Size = UDim2.fromOffset(cw, ui.cardH)
+		-- latch the toast rows upward only, so the card moves down for a new toast but never jitters back up
+		toastRowsSeen = math.max(toastRowsSeen, math.min(Toasts.rowCount(), hudRows))
+		local safeNow = Layout.celebrationTop(hudInfo, toastRowsSeen)
+		local centreY = if big then 0.70 * vh else CardLayout.centreY(vh, ui.cardH, safeNow)
 		ui.cardHolder.Position = UDim2.fromOffset(vw / 2, centreY + pose.dy)
+		ui.cardSpan = if pose.alpha > 0.01 then { top = centreY + pose.dy - ui.cardH / 2, bottom = centreY + pose.dy + ui.cardH / 2 } else nil
 		-- tier word slam on the card (Legendary) and the row stagger (Mythic, Secret: 60 ms apart)
 		if slamStart and preset.tierSlam and not (plan.id == "Mythic" or plan.id == "Secret") then
 			local sc, shake = CinematicFx.slam(t - slamStart, 2, 0.18, preset.slamShake, reduced)
@@ -1102,10 +1123,16 @@ function Cinematics.play(result: any)
 	end
 end
 
+-- Vertical span of the tier card in design px while it is on screen, else nil (the unlock ribbon stacks around it).
+function Cinematics.cardSpan(): CardLayout.Span?
+	return (ui :: any).cardSpan
+end
+
 function Cinematics.isPlaying(): boolean
 	return running or CinematicQueue.size(queue) > 0
 end
 
 Celebrations.init()
+Celebrations.setCardProbe(Cinematics.cardSpan)
 
 return Cinematics

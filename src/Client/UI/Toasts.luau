@@ -197,6 +197,11 @@ function Toasts.setPaused(on: boolean, owner: string?)
 	end
 end
 
+-- Rows on screen now, so a tier card can sit below them.
+function Toasts.rowCount(): number
+	return #queue.items
+end
+
 -- Notify remote entry point: unknown keys are dropped, never shown raw.
 function Toasts.show(key: string, params: { [string]: any }?)
 	local entry = Copy.toast(key)

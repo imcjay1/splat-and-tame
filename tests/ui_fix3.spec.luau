@@ -38,4 +38,36 @@ t.test("rain streak uses a positive Squash and a visible size", function()
 	t.ok(AmbientModel.RAIN.transparency <= 0.5)
 end)
 
+local CardLayout = require("../src/Client/UI/CardLayout")
+
+t.test("card height is the sum of its visible rows, independent of any overlay", function()
+	-- Common: tier plate 40, name 44, meta 22 -> 40 + 44 + 22 + 2 gaps of 2 + padding 26 = 136
+	t.eq(CardLayout.height({ 40, 44, 22 }), 136)
+	-- Rare with icon: 120 + 40 + 44 + 22
+	t.eq(CardLayout.height({ 120, 40, 44, 22 }), 120 + 40 + 44 + 22 + 6 + 26)
+	t.eq(CardLayout.height({}), 26)
+	-- the same rows always give the same height, so a Common after a tall card cannot stay 328 tall
+	t.eq(CardLayout.height({ 40, 44, 22 }), CardLayout.height({ 40, 44, 22 }))
+end)
+
+t.test("card sits below the toast rows using its real height", function()
+	local vh = 600
+	local safeTop = 140
+	local c = CardLayout.centreY(vh, 136, safeTop)
+	t.ok(c - 136 / 2 >= safeTop, "top clears the toasts")
+	t.eq(CardLayout.centreY(vh, 100, 20), 180, "30 percent when there is room")
+end)
+
+t.test("unlock ribbon stacks below or above the card, never over it", function()
+	local card = { top = 150, bottom = 290 }
+	local c = CardLayout.ribbonCentre(180, 96, card, 650, 100)
+	t.ok(c - 48 >= card.bottom or c + 48 <= card.top, "no overlap")
+	t.eq(c, 290 + 6 + 48)
+	-- no room below: go above
+	local c2 = CardLayout.ribbonCentre(400, 96, { top = 330, bottom = 560 }, 600, 100)
+	t.ok(c2 + 48 <= 330, "above the card")
+	t.eq(CardLayout.ribbonCentre(180, 96, nil, 650, 100), 180)
+	t.eq(CardLayout.ribbonCentre(100, 96, { top = 300, bottom = 400 }, 650, 100), 100, "already clear")
+end)
+
 return t.finish()

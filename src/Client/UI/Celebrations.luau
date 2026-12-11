@@ -19,6 +19,7 @@ local Theme = require(script.Parent.Theme)
 local Toasts = require(script.Parent.Toasts)
 local Ui = require(script.Parent.UiKit)
 local UnlockGate = require(script.Parent.UnlockGate)
+local CardLayout = require(script.Parent.CardLayout)
 
 local Celebrations = {}
 
@@ -27,6 +28,13 @@ local root: Frame? = nil
 local scaleObj: UIScale? = nil
 local busyUntil = 0
 local unlockGate = UnlockGate.new()
+local cardProbe: (() -> CardLayout.Span?)? = nil
+
+-- The tier card's vertical span in design px while it is on screen (set by UI.client from Cinematics), so the unlock
+-- ribbon can stack below it instead of covering it or being covered.
+function Celebrations.setCardProbe(fn: () -> CardLayout.Span?)
+	cardProbe = fn
+end
 
 -- Rebirth panel: the hold completed and the request is going out. Unlocks the reset causes must stay quiet.
 function Celebrations.rebirthStarting()
@@ -103,7 +111,8 @@ function Celebrations.islandUnlocked(name: string, palette: { number })
 	-- ribbon centre: 28 percent down, but never above the safe area under the coins pill and first toast rows
 	local sz = g.AbsoluteSize
 	local info = Layout.compute(sz.X, sz.Y, UserInputService.TouchEnabled, nil)
-	local centreY = math.max(0.28 * vh, Layout.celebrationTop(Layout.hud(info, Hud.buttonCount()), 2) + 48 + 4)
+	local safeTop = Layout.celebrationTop(Layout.hud(info, Hud.buttonCount()), 2)
+	local centreY = CardLayout.ribbonCentre(math.max(0.28 * vh, safeTop + 48 + 4), 96, if cardProbe then cardProbe() else nil, vh, safeTop + 48 + 4)
 	local holder, face = Ui.surface({
 		Name = "UnlockRibbon", Size = UDim2.fromOffset(width, 96), AnchorPoint = Vector2.new(0.5, 0.5),
 		Position = UDim2.new(0.5, 0, 0, centreY - 140), radius = Theme.radius.large, elevation = 3, fill = c1, canvas = true, ZIndex = 5,
