@@ -29,7 +29,17 @@ Read with: `AGENTS.md`, `docs/DECISIONS.md`, `docs/ui_vfx_spec.md`, `assets/art-
 | Streaming | StreamingTargetRadius 448, StreamingMinRadius 128; island undersides and landmarks Persistent as distant silhouettes |
 | Launch kit | about 70 P0 pieces, 6 palette atlases (Puffmeadow A to E plus the hub), 6 more for Sugar Shelf |
 
-**Decisions for Cameron (my recommendation first).**
+**Decisions made by Cameron, 11 Dec 2026 (these override anything below that disagrees).**
+
+1. **Scope: all 4 islands (80 stages) at launch, launch about Tue 29 Dec.** Section 7.4 is replaced by section 7.6.
+2. Pens stay at the hub: yes.
+3. Pets at launch: yes, simple version (equip, follow, 5 traits, levels, 5 slots, 249 Robux slot pass). Fusion and evolution after launch.
+4. Rebirth keeps stage progress: yes.
+5. All 17 new species from the pack, including the restyled Deep Blue and Dino Valley ones: yes.
+6. Mesh uploads by the orchestrator: yes (implied by the build; free).
+7. Economy rebase: yes.
+
+**Original decision list (kept for the record; my recommendation first).**
 
 1. **Scope at launch (the big one).** At realistic agent speed, island 1 and island 2 can be complete to this standard by Sun 20 Dec. Islands 3 and 4 cannot. **Recommend:** launch Wed 23 Dec with Puffmeadow and Sugar Shelf (40 stages, about 4 hours of play). Glassreach and Thunderhead would be visible as locked islands, releasing Wed 30 Dec and Wed 6 Jan as the weekly updates. The model says a new player needs about 4.5 hours to finish island 2, so almost nobody hits the wall before 30 Dec, and the 4 Jan kill-gate data is unaffected. The alternative is all 4 islands at launch, which moves launch to about Tue 29 Dec and misses the Christmas peak. I do not recommend it. Shipping islands 3 and 4 at today's quality is the third option, and it repeats the problem Cameron asked to fix.
 2. **Pens at the hub** rather than moving pens (section 3.5). Recommend yes.
@@ -943,6 +953,20 @@ Coordinates are stage-local: the origin is the cell centre at `floorY`, -Z is no
 4. Hand-pass density on Candy stages 11 to 19 (generator output only).
 
 Never cut: gates, the 20-stage count, landmarks, the vista and sightline rules.
+
+### 7.6 Schedule for all 4 islands at launch (Cameron's decision, replaces 7.4 dates)
+
+Island order stays: each island is complete and play-tested before its layouts are signed off, but kit and palettes for islands 3 and 4 start now, in parallel, so they are ready when layout builders reach them.
+
+| Gate | Date | Content |
+| --- | --- | --- |
+| Test 2 | Fri 18 Dec | Puffmeadow 20/20 and hub dressed, Great Puff Tree, all world systems, pets equip and follow, economy rebase, 5 Meadow species. Candy and Crystal kit at least 70 percent. |
+| Test 3 | Tue 22 Dec | Sugar Shelf 20/20 and Glassreach 20/20 built; Sugarloaf Spire and the Glassreach landmark; 8 more species; pets full P0 and pass; analytics. Storm kit complete. |
+| Test 4 (feature complete) | Sat 26 Dec | Thunderhead 20/20 and landmark; 4 Storm species; phone performance pass on all 80 stages. |
+| Friends test | 27 to 28 Dec | Fixes only. |
+| Launch | Tue 29 Dec | 80 stages, about 16 hours to finish. |
+
+Extra agents this needs, all running in parallel from 12 Dec: a themes modeller per island set (candy, crystal, storm), a landmark modeller, and four layout builders (one per island). The 7.4 cut order still applies, island by island.
 
 ### 7.5 Changes to existing work
 - `tools/studio/world/BuildWorld.luau` stays in use until BuildStages replaces it. The old `Workspace.Islands.<Island>` grey-box and art move to `ServerStorage.LegacyWorld` (not deleted) after Test 2.
