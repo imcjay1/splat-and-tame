@@ -497,4 +497,48 @@ t.test("runtime wiring: DataService builds the engine with QuestFlow, Handlers a
 	t.eq(remotes.ClaimQuest.args[1].type, "string")
 end)
 
+-- QA round 2: the reward is locked when the quest is drawn, not repriced against the gate at claim time.
+t.test("reward lock: every drawn quest stores its coins, and a later stage does not reprice it", function()
+	local s, ctx = loaded()
+	local gate1 = Logic.Progress.nextGateCoins(Config.Stages, s.data.highestStage, Config.Economy)
+	for _, q in s.data.quests.active do
+		t.eq(q.coins, math.max(Cfg.minCoins, math.floor(q.fraction * gate1)), q.def)
+	end
+	local first = s.data.quests.active[1]
+	local locked = first.coins
+	first.progress = first.target -- finished
+	s.data.highestStage = 7 -- hoarded across stages: the next gate is now far bigger
+	local gate7 = Logic.Progress.nextGateCoins(Config.Stages, 7, Config.Economy)
+	t.ok(gate7 > gate1 * 5, "the gate grew")
+	local r = E.claimQuest(s, ctx, first.id)
+	t.ok(r.ok)
+	t.eq(r.data.coins, locked, "paid what was locked at draw")
+	t.ok(r.data.coins < math.floor(first.fraction * gate7))
+end)
+
+t.test("reward lock: an old saved quest without coins is locked on load, capped at its draw-time gate", function()
+	local s, ctx = loaded()
+	local byId = Logic.Quests.defById(Cfg)
+	s.data.highestStage = 7
+	local gate7 = Logic.Progress.nextGateCoins(Config.Stages, 7, Config.Economy)
+	local drawGate = 1000
+	local target = math.floor(drawGate * byId.EarnCoins.coinsFraction)
+	s.data.quests.active = {
+		{ id = "o1", def = "EarnCoins", kind = "EarnCoins", tier = "medium", target = target, progress = 0, fraction = 0.11 },
+		{ id = "o2", def = "TameHere", kind = "Tame", tier = "easy", target = 3, progress = 0, fraction = 0.08, island = "Meadow" },
+	}
+	s.data.quests.drawn = {}
+	E.onLoad(s, ctx)
+	local a, b
+	for _, q in s.data.quests.active do
+		if q.id == "o1" then a = q elseif q.id == "o2" then b = q end
+	end
+	t.ok(a ~= nil and b ~= nil)
+	if a and b then
+		t.eq(a.coins, math.max(Cfg.minCoins, math.floor(0.11 * drawGate)), "earn-coins capped at the draw-time gate")
+		t.eq(b.coins, math.max(Cfg.minCoins, math.floor(0.08 * gate7)), "others lock at the current value")
+	end
+end)
+
+
 return t.finish()

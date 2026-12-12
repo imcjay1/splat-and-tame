@@ -128,6 +128,15 @@ function QuestFlow.create(host: Dict)
 				changed = true
 			end
 		end
+		-- Quests saved before rewards were locked at draw time: lock them now, so they stop floating with the gate.
+		local gate = nil
+		for _, q in st.active do
+			if q.coins == nil then
+				gate = gate or host.nextGate(s.data.highestStage)
+				LQ.lockLegacy(q, byId[q.def], gate, cfg.minCoins)
+				changed = true
+			end
+		end
 		if fill(s, ctx) then
 			changed = true
 		end
@@ -218,7 +227,7 @@ function QuestFlow.create(host: Dict)
 		table.remove(st.active, i)
 		st.claimedToday += 1
 		st.totalClaimed += 1
-		local coins = LQ.rewardCoins(q, host.nextGate(s.data.highestStage), cfg.minCoins)
+		local coins = LQ.rewardCoins(q, host.nextGate(s.data.highestStage), cfg.minCoins) -- q.coins, locked at draw
 		E.addCoins(s, ctx, coins, "Quest")
 		local bonus = q.bonus
 		local paid: Dict? = nil

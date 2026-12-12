@@ -18,6 +18,7 @@ export type Def = {
 }
 export type Quest = {
 	id: string, def: string, kind: string, tier: string, target: number, progress: number, fraction: number,
+	coins: number?, -- reward locked when drawn
 	island: string?, bonus: { kind: string, minutes: number?, amount: number? }?,
 }
 export type State = { day: number, claimedToday: number, totalClaimed: number, counter: number, active: { Quest }, drawn: { [string]: number } }
@@ -140,7 +141,8 @@ function Quests.draw(cfg: any, ctx: Ctx, active: { Quest }, drawn: { [string]: n
 	local tier = cfg.tiers[chosen.tier]
 	local quest: Quest = {
 		id = "", def = chosen.id, kind = chosen.kind, tier = chosen.tier, target = Quests.targetFor(chosen, ctx), progress = 0,
-		fraction = tier.fraction, island = if chosen.scope == "island" then ctx.island else nil, bonus = nil,
+		fraction = tier.fraction, coins = Quests.rewardFor(tier.fraction, ctx.nextGate, cfg.minCoins),
+		island = if chosen.scope == "island" then ctx.island else nil, bonus = nil,
 	}
 	if ctx.rng() < cfg.bonusChance then
 		if ctx.equippedCount > 0 and ctx.rng() < 0.5 then
@@ -258,10 +260,33 @@ function Quests.apply(state: State, ev: { [string]: any }, cfg: any): Applied
 end
 
 ------------------------------------------------------------------------ rewards
--- Coins for a claim: the quest's tier fraction of the next gate (Progress.nextGateCoins of the highest stage),
--- never below cfg.minCoins.
+-- The coin reward priced at a gate: the tier fraction of it, never below minCoins.
+function Quests.rewardFor(fraction: number, nextGate: number, minCoins: number): number
+	return math.max(minCoins, math.floor(fraction * math.max(0, nextGate)))
+end
+
+-- Coins for a claim and the figure the UI shows. The reward is locked into the quest when it is drawn (q.coins), so
+-- hoarding a quest across stages cannot reprice it against a later, bigger gate. Only a quest that was never locked
+-- (an unmigrated old save) falls back to pricing against the gate it is handed.
 function Quests.rewardCoins(q: Quest, nextGate: number, minCoins: number): number
-	return math.max(minCoins, math.floor(q.fraction * math.max(0, nextGate)))
+	local locked = q.coins
+	if type(locked) == "number" and locked == locked and locked >= 0 and locked ~= math.huge then
+		return math.max(minCoins, math.floor(locked))
+	end
+	return Quests.rewardFor(q.fraction, nextGate, minCoins)
+end
+
+-- Locks an old quest (saved before rewards were stored). Priced at the current gate, but when the draw-time gate is
+-- recoverable it is capped there: an earn-coins quest's target is coinsFraction x the gate it was drawn at, so
+-- gate at draw = target / coinsFraction. Returns the locked amount (also written to q.coins).
+function Quests.lockLegacy(q: Quest, def: Def?, nextGate: number, minCoins: number): number
+	local now = Quests.rewardFor(q.fraction, nextGate, minCoins)
+	if def ~= nil and def.coinsFraction ~= nil and def.coinsFraction > 0 then
+		local atDraw = Quests.rewardFor(q.fraction, q.target / def.coinsFraction, minCoins)
+		now = math.min(now, atDraw)
+	end
+	q.coins = now
+	return now
 end
 
 -- Drawn count for a def id after a draw (the glue calls this so the repeat rules see it).
