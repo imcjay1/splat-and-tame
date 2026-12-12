@@ -132,6 +132,7 @@ Copy.codeToKey = {
 	OutOfStock = "OutOfStock",
 	Busy = "Busy",
 	RateLimited = "RateLimited",
+	TooFar = "TooFar", -- BuyEgg's stand distance check (it had no toast, so the buy failed silently)
 	Invalid = "TooFar", -- the stand distance check is the usual cause of Invalid on BuyUpgrade
 }
 

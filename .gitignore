@@ -27,3 +27,6 @@ assets/**/icons_local/
 assets/**/store_local/
 src/Server/_WorldArt/
 src/Server/_WorldTools/
+
+# Analysis tools downloaded by tools/analyze.sh (pinned, checksum-verified)
+tools/.cache/

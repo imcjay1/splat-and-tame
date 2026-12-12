@@ -62,6 +62,7 @@ UI and VFX visual work follows `docs/ui_vfx_spec.md`; all UI motion goes through
 ## Code rules
 - Pure logic modules never `require` other modules (Roblox and Lune resolve paths differently) and never touch Roblox globals, so Lune can load them by path. Put Roblox wiring in a thin runtime module next to them.
 - Tests: `lune run tests/run.luau` from the repo root runs every `tests/*.spec.luau` (helper in `tests/lib/t.luau`). Name yours `tests/<role>_<thing>.spec.luau`. All tests must pass before you hand work back.
+- Static analysis: `tools/analyze.sh` (luau-lsp with Roblox types over `src/`; downloads pinned tools into `tools/.cache/` on first run) fails only on real runtime errors: unknown globals, requires that do not resolve, unknown instance or module keys, wrong argument counts, server-only containers on the client. `--all` lists the strict-mode noise too; known false positives go in `tools/analyze.baseline`.
 - Strings the player sees live in `src/Client/UI` copy tables; the server sends keys, never text.
 - Server is authoritative for coins, paint, tames, rolls and purchases. Never trust a client value.
 - Comment the why, not the what. `--!strict` at the top of every file.
