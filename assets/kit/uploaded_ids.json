@@ -5161,6 +5161,27 @@
           "operation": "pack:Storm_015",
           "uploadedAt": "2026-12-11T23:08:58Z",
           "file": "assets/kit/textures/D_Flag_A__storm_eb.png"
+        },
+        "crystal_a": {
+          "imageId": "124704547177045",
+          "textureHash": "f5050377d9929708",
+          "operation": "pack:R3Hub_001",
+          "uploadedAt": "2026-12-12T10:07:46Z",
+          "file": "assets/kit/textures/D_Flag_A__crystal_a.png"
+        },
+        "storm_a": {
+          "imageId": "133640156639178",
+          "textureHash": "90cccdddd7aa3bed",
+          "operation": "pack:R3Hub_001",
+          "uploadedAt": "2026-12-12T10:07:46Z",
+          "file": "assets/kit/textures/D_Flag_A__storm_a.png"
+        },
+        "candy_a": {
+          "imageId": "80494346819782",
+          "textureHash": "32542c9a4d209bcf",
+          "operation": "pack:R3Hub_001",
+          "uploadedAt": "2026-12-12T10:07:46Z",
+          "file": "assets/kit/textures/D_Flag_A__candy_a.png"
         }
       }
     },
@@ -13192,6 +13213,30 @@
         }
       }
     },
+    "O_UpgradeStand_1_Lite": {
+      "modelId": "130624474255619",
+      "geometryHash": "5deebfe30034ad84",
+      "glbHash": "0a3ea4af33f88234",
+      "tris": 226,
+      "operation": "dfdff195-f85a-424d-b305-c7a05eaa16a3",
+      "uploadedAt": "2026-12-12T10:07:46Z",
+      "file": "assets/kit/meshes/O_UpgradeStand_1_Lite.glb",
+      "parts": [
+        {
+          "name": "O_UpgradeStand_1_Lite",
+          "meshId": "101251407022349",
+          "textureId": "113698791990832"
+        }
+      ],
+      "textures": {
+        "meadow": {
+          "imageId": "113698791990832",
+          "textureHash": "bd0bd982b507bc16",
+          "source": "model-import",
+          "uploadedAt": "2026-12-12T10:07:46Z"
+        }
+      }
+    },
     "O_UpgradeStand_2": {
       "modelId": "75029896597302",
       "geometryHash": "87f61c949ca8f35f",
@@ -13311,6 +13356,30 @@
           "operation": "pack:Crystal_008",
           "uploadedAt": "2026-12-11T23:02:39Z",
           "file": "assets/kit/textures/O_UpgradeStand_2__crystal_eb.png"
+        }
+      }
+    },
+    "O_UpgradeStand_2_Lite": {
+      "modelId": "130624474255619",
+      "geometryHash": "b4c92c32e35e99b6",
+      "glbHash": "2e0764d41511ff82",
+      "tris": 214,
+      "operation": "dfdff195-f85a-424d-b305-c7a05eaa16a3",
+      "uploadedAt": "2026-12-12T10:07:46Z",
+      "file": "assets/kit/meshes/O_UpgradeStand_2_Lite.glb",
+      "parts": [
+        {
+          "name": "O_UpgradeStand_2_Lite",
+          "meshId": "97521271945678",
+          "textureId": "77880406861708"
+        }
+      ],
+      "textures": {
+        "meadow": {
+          "imageId": "77880406861708",
+          "textureHash": "ca7ed5add65c2056",
+          "source": "model-import",
+          "uploadedAt": "2026-12-12T10:07:46Z"
         }
       }
     },
@@ -13436,6 +13505,30 @@
         }
       }
     },
+    "O_UpgradeStand_3_Lite": {
+      "modelId": "130624474255619",
+      "geometryHash": "b92702248c7985c0",
+      "glbHash": "3d318b0aee0ace50",
+      "tris": 236,
+      "operation": "dfdff195-f85a-424d-b305-c7a05eaa16a3",
+      "uploadedAt": "2026-12-12T10:07:45Z",
+      "file": "assets/kit/meshes/O_UpgradeStand_3_Lite.glb",
+      "parts": [
+        {
+          "name": "O_UpgradeStand_3_Lite",
+          "meshId": "98187228276651",
+          "textureId": "107690895186891"
+        }
+      ],
+      "textures": {
+        "meadow": {
+          "imageId": "107690895186891",
+          "textureHash": "f1b09a1a170238c5",
+          "source": "model-import",
+          "uploadedAt": "2026-12-12T10:07:45Z"
+        }
+      }
+    },
     "O_UpgradeStand_4": {
       "modelId": "75029896597302",
       "geometryHash": "616f42878784c094",
@@ -13555,6 +13648,30 @@
           "operation": "pack:Crystal_007",
           "uploadedAt": "2026-12-11T23:02:35Z",
           "file": "assets/kit/textures/O_UpgradeStand_4__crystal_a.png"
+        }
+      }
+    },
+    "O_UpgradeStand_4_Lite": {
+      "modelId": "130624474255619",
+      "geometryHash": "90427d1cbee10fb0",
+      "glbHash": "72f171b1a4aeab35",
+      "tris": 228,
+      "operation": "dfdff195-f85a-424d-b305-c7a05eaa16a3",
+      "uploadedAt": "2026-12-12T10:07:45Z",
+      "file": "assets/kit/meshes/O_UpgradeStand_4_Lite.glb",
+      "parts": [
+        {
+          "name": "O_UpgradeStand_4_Lite",
+          "meshId": "72024149331896",
+          "textureId": "84694318531188"
+        }
+      ],
+      "textures": {
+        "meadow": {
+          "imageId": "84694318531188",
+          "textureHash": "7acf2b17e4eeb166",
+          "source": "model-import",
+          "uploadedAt": "2026-12-12T10:07:46Z"
         }
       }
     },
@@ -14082,6 +14199,30 @@
           "operation": "pack:Hub_002",
           "uploadedAt": "2026-12-11T22:30:21Z",
           "file": "assets/kit/textures/P_IndexBoard_A__hub.png"
+        }
+      }
+    },
+    "P_PenFence_A_Lite": {
+      "modelId": "130624474255619",
+      "geometryHash": "1e87ea013abf9318",
+      "glbHash": "868325ef62fc6ca1",
+      "tris": 544,
+      "operation": "dfdff195-f85a-424d-b305-c7a05eaa16a3",
+      "uploadedAt": "2026-12-12T10:07:45Z",
+      "file": "assets/kit/meshes/P_PenFence_A_Lite.glb",
+      "parts": [
+        {
+          "name": "P_PenFence_A_Lite",
+          "meshId": "94957402915810",
+          "textureId": "110667587940067"
+        }
+      ],
+      "textures": {
+        "meadow": {
+          "imageId": "110667587940067",
+          "textureHash": "5c5e09f2232f6cd4",
+          "source": "model-import",
+          "uploadedAt": "2026-12-12T10:07:45Z"
         }
       }
     },
@@ -28666,6 +28807,14 @@
       "operation": "pack:Hub_002",
       "uploadedAt": "2026-12-11T22:30:20Z",
       "file": "assets/kit/textures/atlas__hub.png"
+    },
+    "meadow": {
+      "imageId": "134352328805110",
+      "atlasHash": "d6fc1b21929ce6ed",
+      "slots": 166,
+      "operation": "pack:R3Hub_001",
+      "uploadedAt": "2026-12-12T10:07:46Z",
+      "file": "assets/kit/textures/atlas__meadow.png"
     },
     "meadow_a": {
       "imageId": "86543007477467",
