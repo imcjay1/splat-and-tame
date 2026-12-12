@@ -722,9 +722,9 @@ def candy_07(spec):
     s.ground()
     s.borders()
     s.lay_path([(3, 6), (3, 5), (3, 4), (3, 3), (4, 3), (5, 3), (6, 3)], "A", "S", "E")
-    # (v4) the Marshmallow Gate arches the east leg, 60 studs from the gate eye and to one side, so the first view is
-    # the meadow with the whole gate in it (astride the north leg 38 studs in, its legs filled the view)
-    hero(s, "C_MarshmallowGate_A", 30, 0, 90, col=[{"c": [0, 17, -11], "s": [8, 34, 6]}, {"c": [0, 17, 11], "s": [8, 34, 6]}])
+    # (v4) the Marshmallow Gate stands free past the turn, facing the entry and framing the north vista, about 80 studs
+    # from the gate eye: astride the path 38 studs in, its legs filled the first view
+    hero(s, "C_MarshmallowGate_A", 0, -26, 0, col=[{"c": [-11, 17, 0], "s": [6, 34, 8]}, {"c": [11, 17, 0], "s": [6, 34, 8]}])
     s.func["flockNest"] = {"p": [-40, 4, -24]}
     s.waypoint(24, 40)
     s.vista("N", along=-4, width=40)
@@ -954,9 +954,9 @@ def candy_16(spec):
     s.ground()
     s.borders()
     s.lay_path([(6, 3), (5, 3), (4, 3), (3, 3), (3, 2), (3, 1), (3, 0)], "A", "E", "N")
-    # (v4) the Marshmallow Gate arches the north leg, 60 studs from the gate eye and to one side, so the first view is
-    # the market with the whole gate in it (astride the east leg 28 studs in, only its legs showed)
-    hero(s, "C_MarshmallowGate_B", 0, -26, 0, col=[{"c": [-11, 17, 0], "s": [6, 34, 8]}, {"c": [11, 17, 0], "s": [6, 34, 8]}])
+    # (v4) the Marshmallow Gate stands free past the turn, facing the entry and framing the west of the market, about
+    # 88 studs from the gate eye: astride the path 28 studs in, only its legs showed
+    hero(s, "C_MarshmallowGate_B", -34, 0, 90, col=[{"c": [0, 17, -11], "s": [8, 34, 6]}, {"c": [0, 17, 11], "s": [8, 34, 6]}])
     s.waypoint(-30, -22)
     s.vista("S", along=34, width=36)
     s.chest(-52, 52, 90, y=4)

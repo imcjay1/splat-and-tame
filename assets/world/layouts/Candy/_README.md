@@ -58,5 +58,6 @@ and counts only props of 2 studs or more. Rebuilt kit entries and the manifest a
   `Candy_Bb` meadows on Candy_01, _02, _04 and _09; wafer-tile plazas; cookie stepping stones (`stones()`).
 - Underside layers from `PARAMS["underside_layers"]`: strawberry rim (Candy_A), chocolate middle ring (Candy_C),
   vanilla core and keels (Candy_E).
-- Gate views: Candy_07 and Candy_16 Marshmallow Gates arch the second path leg (60 studs out, whole in the first view);
-  Candy_04's front reed beds moved into the lagoon. Review sheet: `_review_v4.png`.
+- Gate views: the Candy_07 and Candy_16 Marshmallow Gates stand free past the path's turn, facing the entry, 80 to 88
+  studs out and whole in the first view (astride the path near the gate only their legs showed); Candy_04's front
+  reed beds moved into the lagoon. Review sheet: `_review_v4.png`.
