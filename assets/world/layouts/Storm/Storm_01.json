@@ -1284,6 +1284,90 @@
    "note": "Massif Falls into the landing pool"
   },
   {
+   "kit": "St_Waterfall_8x32_A",
+   "p": [
+    -36.0,
+    28.0,
+    -55.0
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "border",
+   "note": "Massif Falls into the landing pool (outer column)"
+  },
+  {
+   "kit": "St_Waterfall_8x32_A",
+   "p": [
+    -36.0,
+    -4.0,
+    -55.0
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "border",
+   "note": "Massif Falls into the landing pool (outer column)"
+  },
+  {
+   "kit": "St_Waterfall_8x32_A",
+   "p": [
+    -12.0,
+    28.0,
+    -55.0
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "border",
+   "note": "Massif Falls into the landing pool (outer column)"
+  },
+  {
+   "kit": "St_Waterfall_8x32_A",
+   "p": [
+    -12.0,
+    -4.0,
+    -55.0
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "border",
+   "note": "Massif Falls into the landing pool (outer column)"
+  },
+  {
+   "kit": "St_CloudWisp_A",
+   "p": [
+    -33.0,
+    0.0,
+    -53.0
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "detail",
+   "note": "falls spray and foam"
+  },
+  {
+   "kit": "St_CloudWisp_B",
+   "p": [
+    -18.0,
+    0.0,
+    -52.0
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "detail",
+   "note": "falls spray and foam"
+  },
+  {
+   "kit": "St_CloudWisp_C",
+   "p": [
+    -26.0,
+    3.0,
+    -54.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "detail",
+   "note": "falls spray and foam"
+  },
+  {
    "kit": "St_RodTower_A",
    "p": [
     -26.0,
@@ -1355,7 +1439,7 @@
    "role": "stand"
   },
   {
-   "kit": "St_UpgradeStandStorm_A",
+   "kit": "St_UpgradeStandStorm_D",
    "p": [
     52.0,
     4.0,
@@ -1379,117 +1463,84 @@
    "role": "eggAltar"
   },
   {
-   "kit": "St_WreckedKite_A",
+   "kit": "St_CloudWisp_A",
    "p": [
-    -40.0,
+    -30.0,
     0.0,
     14.0
    ],
-   "yaw": 0,
+   "yaw": 90,
    "solid": false,
-   "class": "L"
+   "class": "M"
   },
   {
-   "kit": "N_Rock_M_A",
+   "kit": "St_CloudWisp_A",
    "p": [
-    -48.0,
+    -49.0,
     0.0,
-    20.0
+    49.0
    ],
    "yaw": 270,
    "solid": false,
    "class": "M"
   },
   {
-   "kit": "St_WreckedKite_A",
+   "kit": "St_CloudWisp_A",
    "p": [
-    36.0,
+    -15.0,
     0.0,
-    -6.0
-   ],
-   "yaw": 90,
-   "solid": false,
-   "class": "L"
-  },
-  {
-   "kit": "N_Rock_M_A",
-   "p": [
-    42.0,
-    0.0,
-    2.0
-   ],
-   "yaw": 180,
-   "solid": false,
-   "class": "M"
-  },
-  {
-   "kit": "N_Rock_M_A",
-   "p": [
-    -2.0,
-    0.0,
-    -32.0
-   ],
-   "yaw": 180,
-   "solid": false,
-   "class": "M"
-  },
-  {
-   "kit": "N_Rock_M_A",
-   "p": [
-    13.0,
-    0.0,
-    19.0
-   ],
-   "yaw": 90,
-   "solid": false,
-   "class": "M"
-  },
-  {
-   "kit": "N_Rock_M_A",
-   "p": [
-    -3.0,
-    0.0,
-    -42.0
+    45.0
    ],
    "yaw": 0,
    "solid": false,
    "class": "M"
   },
   {
-   "kit": "N_Rock_M_A",
+   "kit": "O_PaintChest_A",
    "p": [
-    -13.0,
+    11.0,
     0.0,
-    31.0
+    -5.0
    ],
    "yaw": 0,
    "solid": false,
    "class": "M"
   },
   {
-   "kit": "N_Rock_M_A",
+   "kit": "St_CloudWisp_A",
+   "p": [
+    -5.0,
+    0.0,
+    -49.0
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "M"
+  },
+  {
+   "kit": "O_PaintChest_A",
    "p": [
     49.0,
     0.0,
     49.0
    ],
-   "yaw": 90,
+   "yaw": 270,
    "solid": false,
    "class": "M"
   },
   {
-   "kit": "N_Rock_M_A",
+   "kit": "O_EggAltar_A",
    "p": [
-    9.0,
+    33.0,
     0.0,
-    -11.0
+    -7.0
    ],
-   "yaw": 180,
+   "yaw": 0,
    "solid": false,
    "class": "M"
   },
   {
-   "kit": "N_Rock_M_A",
+   "kit": "St_CloudWisp_A",
    "p": [
     -49.0,
     0.0,
@@ -1500,46 +1551,24 @@
    "class": "M"
   },
   {
-   "kit": "N_Rock_M_A",
+   "kit": "St_CloudWisp_A",
    "p": [
-    -17.0,
+    1.0,
     0.0,
-    11.0
-   ],
-   "yaw": 270,
-   "solid": false,
-   "class": "M"
-  },
-  {
-   "kit": "N_Rock_M_A",
-   "p": [
-    -31.0,
-    0.0,
-    31.0
-   ],
-   "yaw": 0,
-   "solid": false,
-   "class": "M"
-  },
-  {
-   "kit": "N_Rock_M_A",
-   "p": [
-    19.0,
-    0.0,
-    3.0
+    -25.0
    ],
    "yaw": 180,
    "solid": false,
    "class": "M"
   },
   {
-   "kit": "N_Rock_M_A",
+   "kit": "O_EggAltar_A",
    "p": [
     11.0,
     0.0,
-    -49.0
+    15.0
    ],
-   "yaw": 270,
+   "yaw": 90,
    "solid": false,
    "class": "M"
   }
@@ -1753,7 +1782,7 @@
     12.0,
     4.8
    ],
-   "note": "St_UpgradeStandStorm_A"
+   "note": "St_UpgradeStandStorm_D"
   },
   {
    "tag": "prop",
@@ -1768,76 +1797,6 @@
     4.8
    ],
    "note": "O_EggAltar_A"
-  },
-  {
-   "tag": "prop",
-   "c": [
-    -40.0,
-    4.75,
-    14.0
-   ],
-   "s": [
-    9.6,
-    9.5,
-    9.6
-   ],
-   "note": "St_WreckedKite_A"
-  },
-  {
-   "tag": "prop",
-   "c": [
-    36.0,
-    4.75,
-    -6.0
-   ],
-   "s": [
-    9.6,
-    9.5,
-    9.6
-   ],
-   "note": "St_WreckedKite_A"
-  },
-  {
-   "tag": "prop",
-   "c": [
-    -2.0,
-    2.5,
-    -32.0
-   ],
-   "s": [
-    5.6,
-    5.0,
-    5.6
-   ],
-   "note": "N_Rock_M_A"
-  },
-  {
-   "tag": "prop",
-   "c": [
-    13.0,
-    2.5,
-    19.0
-   ],
-   "s": [
-    5.6,
-    5.0,
-    5.6
-   ],
-   "note": "N_Rock_M_A"
-  },
-  {
-   "tag": "prop",
-   "c": [
-    -3.0,
-    2.5,
-    -42.0
-   ],
-   "s": [
-    5.6,
-    5.0,
-    5.6
-   ],
-   "note": "N_Rock_M_A"
   },
   {
    "tag": "ground",

@@ -1269,121 +1269,132 @@
    "class": "M"
   },
   {
-   "kit": "St_HailMound_C",
+   "kit": "St_TurbineSmall_A",
    "p": [
-    23.0,
-    8.0,
-    -23.0
-   ],
-   "yaw": 180,
-   "solid": false,
-   "class": "M"
-  },
-  {
-   "kit": "St_HailMound_C",
-   "p": [
-    42.0,
+    40.0,
     4.0,
     22.0
    ],
    "yaw": 90,
    "solid": false,
-   "class": "M"
+   "class": "XL"
   },
   {
-   "kit": "St_HailMound_C",
+   "kit": "St_WeatherVane_A",
    "p": [
-    -21.0,
-    0.0,
-    -45.0
-   ],
-   "yaw": 180,
-   "solid": false,
-   "class": "M"
-  },
-  {
-   "kit": "St_HailMound_A",
-   "p": [
-    25.0,
+    24.0,
     8.0,
-    -44.0
+    -38.0
    ],
    "yaw": 270,
    "solid": false,
-   "class": "M"
+   "class": "XL"
   },
   {
-   "kit": "K_Cloud_S_C",
+   "kit": "St_RainBarrel_A",
    "p": [
-    16.0,
-    0.0,
-    -7.0
-   ],
-   "yaw": 180,
-   "solid": false,
-   "class": "M"
-  },
-  {
-   "kit": "K_Cloud_S_A",
-   "p": [
-    -40.0,
-    0.0,
-    -4.0
+    33.0,
+    8.0,
+    -43.0
    ],
    "yaw": 90,
    "solid": false,
    "class": "M"
   },
   {
-   "kit": "K_Cloud_S_C",
+   "kit": "St_LightningRod_M_A",
    "p": [
-    29.0,
-    4.0,
-    43.0
+    -24.0,
+    0.0,
+    -40.0
    ],
-   "yaw": 90,
+   "yaw": 0,
    "solid": false,
-   "class": "M"
+   "class": "XL"
   },
   {
-   "kit": "N_GrassTuft_C",
+   "kit": "St_LightningRod_M_A",
    "p": [
-    -40.0,
+    -34.0,
     0.0,
-    -15.0
+    -42.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "XL"
+  },
+  {
+   "kit": "St_BoltStoneNF_A",
+   "p": [
+    -16.0,
+    0.0,
+    -35.0
    ],
    "yaw": 0,
    "solid": false,
    "class": "M"
   },
   {
-   "kit": "N_GrassTuft_C",
+   "kit": "St_LightningRod_M_A",
    "p": [
-    31.0,
-    8.0,
-    -34.0
+    -44.0,
+    0.0,
+    -4.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "XL"
+  },
+  {
+   "kit": "St_LightningRod_M_A",
+   "p": [
+    -44.0,
+    0.0,
+    6.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "XL"
+  },
+  {
+   "kit": "St_CalmStones_B",
+   "p": [
+    22.0,
+    4.0,
+    42.0
    ],
    "yaw": 180,
+   "solid": false,
+   "class": "L"
+  },
+  {
+   "kit": "St_HailMound_C",
+   "p": [
+    33.0,
+    4.0,
+    40.0
+   ],
+   "yaw": 0,
    "solid": false,
    "class": "M"
   },
   {
-   "kit": "N_GrassTuft_C",
+   "kit": "K_Cloud_S_A",
    "p": [
-    20.0,
-    8.0,
-    -35.0
+    41.0,
+    0.0,
+    -6.0
    ],
    "yaw": 270,
    "solid": false,
    "class": "M"
   },
   {
-   "kit": "N_GrassTuft_C",
+   "kit": "K_Cloud_S_A",
    "p": [
-    34.0,
-    0.0,
-    -3.0
+    38.0,
+    8.0,
+    -31.0
    ],
    "yaw": 270,
    "solid": false,
@@ -1396,29 +1407,18 @@
     0.0,
     43.0
    ],
-   "yaw": 270,
+   "yaw": 90,
    "solid": false,
    "class": "M"
   },
   {
-   "kit": "St_CloudWisp_A",
+   "kit": "N_Rock_M_A",
    "p": [
-    49.0,
+    13.0,
     0.0,
-    -13.0
+    -11.0
    ],
-   "yaw": 0,
-   "solid": false,
-   "class": "M"
-  },
-  {
-   "kit": "N_Rock_S_A",
-   "p": [
-    47.0,
-    0.0,
-    5.0
-   ],
-   "yaw": 0,
+   "yaw": 180,
    "solid": false,
    "class": "M"
   }
@@ -1567,58 +1567,114 @@
   {
    "tag": "prop",
    "c": [
-    23.0,
-    11.25,
-    -23.0
-   ],
-   "s": [
-    9.6,
-    6.5,
-    9.6
-   ],
-   "note": "St_HailMound_C"
-  },
-  {
-   "tag": "prop",
-   "c": [
-    42.0,
-    7.25,
+    40.0,
+    10.0,
     22.0
    ],
    "s": [
-    9.6,
-    6.5,
-    9.6
+    3.0,
+    12.0,
+    3.0
    ],
-   "note": "St_HailMound_C"
+   "note": "St_TurbineSmall_A"
   },
   {
    "tag": "prop",
    "c": [
-    -21.0,
+    24.0,
+    18.5,
+    -38.0
+   ],
+   "s": [
+    9.6,
+    21.0,
+    9.6
+   ],
+   "note": "St_WeatherVane_A"
+  },
+  {
+   "tag": "prop",
+   "c": [
+    -24.0,
+    6.0,
+    -40.0
+   ],
+   "s": [
+    2.0,
+    12.0,
+    2.0
+   ],
+   "note": "St_LightningRod_M_A"
+  },
+  {
+   "tag": "prop",
+   "c": [
+    -34.0,
+    6.0,
+    -42.0
+   ],
+   "s": [
+    2.0,
+    12.0,
+    2.0
+   ],
+   "note": "St_LightningRod_M_A"
+  },
+  {
+   "tag": "prop",
+   "c": [
+    -16.0,
     3.25,
-    -45.0
+    -35.0
    ],
    "s": [
-    9.6,
+    3.0,
     6.5,
-    9.6
+    3.0
    ],
-   "note": "St_HailMound_C"
+   "note": "St_BoltStoneNF_A"
   },
   {
    "tag": "prop",
    "c": [
-    25.0,
-    10.25,
-    -44.0
+    -44.0,
+    6.0,
+    -4.0
+   ],
+   "s": [
+    2.0,
+    12.0,
+    2.0
+   ],
+   "note": "St_LightningRod_M_A"
+  },
+  {
+   "tag": "prop",
+   "c": [
+    -44.0,
+    6.0,
+    6.0
+   ],
+   "s": [
+    2.0,
+    12.0,
+    2.0
+   ],
+   "note": "St_LightningRod_M_A"
+  },
+  {
+   "tag": "prop",
+   "c": [
+    22.0,
+    10.5,
+    42.0
    ],
    "s": [
     9.6,
-    4.5,
+    13.0,
     9.6
    ],
-   "note": "St_HailMound_A"
+   "note": "St_CalmStones_B"
   },
   {
    "tag": "ground",

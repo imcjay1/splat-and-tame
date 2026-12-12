@@ -1230,6 +1230,42 @@
    "note": "Rain Falls"
   },
   {
+   "kit": "St_CloudWisp_A",
+   "p": [
+    53.0,
+    0.0,
+    -49.0
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "detail",
+   "note": "falls spray and foam"
+  },
+  {
+   "kit": "St_CloudWisp_B",
+   "p": [
+    52.0,
+    0.0,
+    -34.0
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "detail",
+   "note": "falls spray and foam"
+  },
+  {
+   "kit": "St_CloudWisp_C",
+   "p": [
+    54.0,
+    3.0,
+    -42.0
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "detail",
+   "note": "falls spray and foam"
+  },
+  {
    "kit": "St_CloudTree_L_A",
    "p": [
     -20.0,
@@ -1354,86 +1390,119 @@
   {
    "kit": "O_Lantern_Post_B",
    "p": [
-    -44.0,
+    -45.0,
     0.0,
-    48.0
+    30.0
    ],
    "yaw": 180,
-   "solid": false,
-   "class": "L"
-  },
-  {
-   "kit": "O_Lantern_Post_A",
-   "p": [
-    -44.0,
-    0.0,
-    16.0
-   ],
-   "yaw": 180,
-   "solid": false,
-   "class": "L"
-  },
-  {
-   "kit": "St_StormFlower_C",
-   "p": [
-    15.0,
-    -4.0,
-    12.0
-   ],
-   "yaw": 90,
-   "solid": false,
-   "class": "L"
-  },
-  {
-   "kit": "St_StormFlower_C",
-   "p": [
-    11.0,
-    -4.0,
-    24.0
-   ],
-   "yaw": 0,
    "solid": false,
    "class": "L"
   },
   {
    "kit": "N_GrassTuft_C",
    "p": [
+    11.0,
+    -4.0,
+    25.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "M"
+  },
+  {
+   "kit": "N_GrassTuft_C",
+   "p": [
+    11.0,
+    -4.0,
+    8.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "M"
+  },
+  {
+   "kit": "N_GrassTuft_C",
+   "p": [
     36.0,
     0.0,
-    -20.0
+    31.0
    ],
    "yaw": 180,
    "solid": false,
    "class": "M"
   },
   {
-   "kit": "St_ChargedRockNF_A",
+   "kit": "N_GrassTuft_C",
+   "p": [
+    48.0,
+    0.0,
+    18.0
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "M"
+  },
+  {
+   "kit": "N_Rock_M_B",
    "p": [
     -21.0,
     0.0,
     19.0
    ],
-   "yaw": 270,
+   "yaw": 180,
    "solid": false,
    "class": "M"
   },
   {
-   "kit": "St_ChargedRockNF_A",
+   "kit": "St_CloudWisp_A",
    "p": [
     -49.0,
     0.0,
-    -3.0
+    5.0
    ],
    "yaw": 270,
    "solid": false,
    "class": "M"
   },
   {
-   "kit": "St_ChargedRockNF_A",
+   "kit": "N_Rock_M_A",
    "p": [
-    15.0,
+    17.0,
     0.0,
-    45.0
+    47.0
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "M"
+  },
+  {
+   "kit": "N_Rock_M_A",
+   "p": [
+    -49.0,
+    0.0,
+    49.0
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "M"
+  },
+  {
+   "kit": "N_Rock_M_B",
+   "p": [
+    5.0,
+    0.0,
+    -37.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "M"
+  },
+  {
+   "kit": "St_CloudWisp_A",
+   "p": [
+    -49.0,
+    0.0,
+    -15.0
    ],
    "yaw": 0,
    "solid": false,

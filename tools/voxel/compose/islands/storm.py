@@ -114,7 +114,8 @@ CALM = ["St_CalmStones_A", "St_CalmStones_B", "St_CalmStones_C"]
 CTREE_M = ["St_CloudTree_M_A", "St_CloudTree_M_B", "St_CloudTree_M_C"]
 CLOUD_M = ["K_Cloud_M_A", "K_Cloud_M_B", "K_Cloud_M_D"]
 TURB = ["St_TurbineSmall_A", "St_TurbineSmall_B", "St_TurbineSmall_C"]
-STAND = ["St_UpgradeStandStorm_A", "St_UpgradeStandStorm_B", "St_UpgradeStandStorm_C", "St_UpgradeStandStorm_A"]
+# one stand per upgrade, in Config.Upgrades standOrder: Fire Rate, Range, Paint Power, Pen Space
+STAND = ["St_UpgradeStandStorm_A", "St_UpgradeStandStorm_B", "St_UpgradeStandStorm_C", "St_UpgradeStandStorm_D"]
 LAMP = ["O_Lantern_Post_A", "O_Lantern_Post_B"]
 STEPS = ["D_SteppingStones_A", "D_SteppingStones_B"]
 KITE = ["St_WreckedKite_A", "St_WreckedKite_B", "St_WreckedKite_C"]
@@ -251,7 +252,7 @@ def pylon_line(s, x0, z0, dx, dz, n, kits=("St_Pylon_C", "St_Pylon_A")):
     return group(s, x0, z0, 0, [(kits[i % len(kits)], dx * i, dz * i, 0 if dz else 90) for i in range(n)], col="trunk")
 
 
-def falls_in(s, e, along, drop_extra=4, note=None, role=None):
+def falls_in(s, e, along, drop_extra=4, note=None, role=None, outer=True):
     """Waterfall down this stage's wall on edge e (the wall was built with waterfall_at=along)."""
     lv = s.spec.neighbour_levels(s.cell, e)
     k = max(0, min(7, int((along + 64) // 16)))
@@ -260,19 +261,46 @@ def falls_in(s, e, along, drop_extra=4, note=None, role=None):
     yaw = yaw_for((0, -1), (-dx, -dz))
     x, z = (dx * 60, along) if dx else (along, dz * 60)
     s.falls(x, rise, z, yaw, rise + drop_extra, wide=True, cls="XL" if role else "border", first_role=role, note=note)
-    s.keep.append((x - dx * 10, z - dz * 10, 12))
+    # (v4) the 16-stud slot alone read as a thin stripe from the gates: an outer column each side spills over the wall
+    # lip in front of its face (32 studs of water in all), and spray clouds and foam wisps sit at the foot
+    for side in ((-12, 12) if outer else ()):
+        sx, sz = (x - dx * 5, along + side) if dx else (along + side, z - dz * 5)
+        y = rise - 32
+        while y + 32 > -drop_extra + 0.1:
+            s.add(s.theme["waterfall"][0], sx, y, sz, yaw, cls="border", note=(note or "falls") + " (outer column)")
+            y -= 32
+    for n, (side, out, up) in enumerate(((-9, 7, 0.0), (6, 8, 0.0), (-2, 6, 3.0))):
+        wx, wz = (x - dx * out, along + side) if dx else (along + side, z - dz * out)
+        s.add(WISP[n % 3], wx, up, wz, (yaw + 90 * n) % 360, cls="detail", note="falls spray and foam")
+    s.keep.append((x - dx * 10, z - dz * 10, 16))
 
 
 def line_path(s, pool=("St_ChargedRockNF_A", "St_ChargedRockNF_C", "St_CloudWisp_A"), stride=16, off=12):
-    """A few low props alongside the path (the 8-stud corridor keeps the fill from reaching the strips next to it)."""
+    """Low props alongside the path (the 8-stud corridor keeps the fill from reaching the strips next to it). v4: no
+    longer one prop every 16 studs, alternating sides, which read as scatter: the path runs in beats of bare stretches
+    and small clumps (a lead prop with one or two companions, tufts between), at varied distances from the edge and
+    shifted along the path, so the dressing gathers where it would collect (corners, ends) and lets the path breathe."""
     paths = [p for p in s.pieces if p.get("class") == "path"]
-    for n, p in enumerate(paths[::max(1, stride // 16)]):
+    rng = s.rng
+    for n, p in enumerate(paths):
         x, _y, z = p["p"]
-        side = 1 if n % 2 else -1
-        for sx, sz in ((side * off, 0), (0, side * off)):
-            k = pool[(n + abs(sx)) % len(pool)]
-            if s.free(x + sx, z + sz, 3, pad=1) and s.level_ok(x + sx, z + sz, 3):
-                s.prop(k, x + sx, z + sz, None, solid=False)
+        corner = "Corner" in p["kit"] or "Tee" in p["kit"]
+        if not corner and rng.random() < 0.45:
+            continue
+        side = 1 if rng.random() < 0.5 else -1
+        horiz = p.get("yaw", 0) % 180 == 90
+        along = float(rng.uniform(-6, 6))
+        d = off + float(rng.uniform(-1.5, 4))
+        ax, az = (x + along, z + side * d) if horiz else (x + side * d, z + along)
+        lead = pool[int(rng.integers(len(pool)))]
+        if not (s.free(ax, az, 3, pad=1) and s.level_ok(ax, az, 3) and s.prop(lead, round(ax), round(az), None, solid=False)):
+            continue
+        for m in range(int(rng.integers(1, 3)) + (1 if corner else 0)):
+            ang = float(rng.uniform(0, 6.283))
+            cx, cz = round(ax + 5.5 * math.cos(ang)), round(az + 5.5 * math.sin(ang))
+            k = "N_GrassTuft_C" if m == 0 else pool[(n + m) % len(pool)]
+            if s.free(cx, cz, 2, pad=0.5) and s.level_ok(cx, cz, 2):
+                s.prop(k, cx, cz, None, solid=False, r=2)
 
 
 def fill2(s, pool=("N_Rock_M_A", "St_ChargedRockNF_A", "N_Rock_M_B"), target=0.10, budget=38000, max_add=40):
@@ -303,6 +331,31 @@ def fill2(s, pool=("N_Rock_M_A", "St_ChargedRockNF_A", "N_Rock_M_B"), target=0.1
     return added
 
 
+def baked(k, pal):
+    from ..core import index as _idx
+    m = _idx().get(k)
+    return bool(m) and pal.lower() in (m.get("palettes") or [])
+
+
+# substitutes for dressing that has no texture in a stage's palette (a new palette is a new upload): a sibling variant
+# of the same family first, else these
+SUBST = {"N_Cattail_Cluster": "St_MarshReeds_A", "N_Rock_S": "St_ChargedRockNF_A", "N_Rock_L": "N_Rock_M_A",
+         "N_Rock_M": "N_Rock_M_A", "K_SkyRock_S": "N_Rock_M_B", "N_Boulder_XL": "N_Rock_M_A", "K_Cloud_S": "St_CloudWisp_A"}
+
+
+def bake_safe(s):
+    for pc in s.pieces:
+        k, pal = pc["kit"], pc.get("palette") or s.palette
+        if baked(k, pal) or pc.get("role") or pc.get("class") in ("ground", "path", "border", "gate", "func"):
+            continue
+        stem, v = k.rsplit("_", 1)
+        sib = [f"{stem}_{c}" for c in "ABCDEF" if c != v and baked(f"{stem}_{c}", pal)]
+        if sib and abs(foot(sib[0])[1] - foot(k)[1]) < 3:
+            pc["kit"] = sib[0]
+        elif stem in SUBST:
+            pc["kit"] = SUBST[stem]
+
+
 def finish(s, scat=(), fill=FILL, spawn=None, budget=37500, tufts=True, edge=None):
     if edge:
         line_path(s, edge)
@@ -316,6 +369,7 @@ def finish(s, scat=(), fill=FILL, spawn=None, budget=37500, tufts=True, edge=Non
         s.scatter(["N_GrassTuft_C"], 4, spacing=1, budget=budget)
     fill2(s, target=0.12, budget=budget + 1500)
     s.fill_open(list(fill), target=0.10, budget=budget + 1000, low=LOW)
+    bake_safe(s)
     return s.finish(spawn)
 
 
@@ -330,6 +384,24 @@ def base(s, route, ie, oe, wp, vista, chest_at, variant="A", drop="parapet", wat
             s.keep.append((s.func[q]["p"][0], s.func[q]["p"][2], 18))
     s.vista(vista[0], vista[1], 40)
     s.chest(*chest_at)
+
+
+def slate_faces(s):
+    """Swap the 8-stud turf terrace faces for St_CliffWall_H16 sunk 8 (same face line; the overlapping wall ends close
+    the outer corners, so the turf corner pieces go)."""
+    keep = []
+    for pc in s.pieces:
+        k = pc["kit"]
+        if k.startswith("T_Terrace8_Edge_Straight_"):
+            dep = foot(k)[2]
+            R = rot(pc["yaw"])
+            back = R @ [0.0, 0.0, 1.0]          # the face points along -Z of the piece; move its back to the tile edge
+            off = (dep - 6) / 2
+            pc.update(kit="St_CliffWall_H16_" + k[-1], p=[pc["p"][0] + back[0] * off, pc["p"][1] - 8, pc["p"][2] + back[2] * off])
+        elif k.startswith("T_Terrace8_CornerOut_"):
+            continue
+        keep.append(pc)
+    s.pieces[:] = keep
 
 
 # ---------------------------------------------------------------------------------------------------------------------
@@ -350,7 +422,7 @@ def storm_01(spec):
     kite_wreck(s, 36, -6, 90)
     group(s, -46, -22, 0, [(MARSH[0], 0, 0), (MARSH[1], 8, 4), ("N_Rock_M_B", -4, 8)])
     dress(s, [(VANE[0], -4, 20), ("St_RainBarrel_A", 14, 52), ("St_RainBarrel_B", 20, 52)])
-    return finish(s, [(ROCKS, 3, {"spacing": 3})], budget=35500,
+    return finish(s, [(ROCKS, 3, {"spacing": 3})], budget=37000,
                   spawn=[{"p": [0, 0, 30], "size": [90, 12, 50]}, {"p": [-20, 0, -10], "size": [50, 12, 40]}])
 
 
@@ -454,7 +526,8 @@ def storm_06(spec):
     s.stream([(7, 1), (6, 1), (5, 1)])
     s.pool(4, 2, 5, 3)
     base(s, walk((3, 6), (1, 6), (1, 0), (3, 0)), "S", "N", (-12, 36), ("W", -10, 30), (-50, -50, 90), waterfall=("E", -40))
-    falls_in(s, "E", -40, role=None, note="Rain Falls")
+    # outer columns would cost 3.7k triangles here (a three-segment drop): spray and foam only
+    falls_in(s, "E", -40, role=None, note="Rain Falls", outer=False)
     hero(s, "St_CloudTree_L_A", -20, -18)
     for i, (x, z) in enumerate([(0, 20), (32, 20), (0, -2), (34, 4)]):
         s.prop(["D_Planter_A", "D_Planter_B"][i % 2], x, z, 90, solid=False)
@@ -476,17 +549,27 @@ def storm_07(spec):
     base(s, walk((3, 6), (3, 3), (6, 3)), "S", "E", (-30, 36), ("N", 20, 30), (-48, -48, 90))
     hero(s, "K_SkyRock_M_A", -26, -22, 0)
     s.prop("St_CloudBridge_32_A", 30, -30, 0, force=True, col="foot")
-    for k, x, z in [(CLOUD_M[0], -44, 4), (CLOUD_M[1], 44, 48), (CLOUD_M[2], -10, 46)]:
-        s.prop(k, x, z, 0, solid=False, force=True)
+    # (v4) the three 23-stud low clouds that stood here vanished against the white floor and took the space the
+    # compositions below now use
     cloud_grove(s, 28, 30, 0, n=3)
-    cloud_grove(s, -46, -46, 90, n=2)
+    cloud_grove(s, -42, -42, 90, n=2)
     s.func["flockNest"] = {"p": [-30, 0, 10]}
+    # (v4) placed compositions: a wind row on the west shelf edge, a weather station on the raised shelf, a downed
+    # kite by the path corner, crackling pylons along the east leg and sky-rock outcrops by the bridge
+    group(s, -44, -4, 0, [(TURB[0], 0, 0, 90), (TURB[0], 0, 13, 90), (TURB[0], 0, -13, 90), (SOCK[0], 8, -24, 90)],
+          col="trunk", search=16)
+    group(s, 42, 42, 0, [(VANE[1], 0, 0), ("St_RainBarrel_A", -9, 6), ("St_RainBarrel_A", -9, -5), (SOCK[2], -2, -13, 90)], search=16)
+    group(s, 8, -26, 0, [(KITE[0], 0, 0, 0), (SOCK[1], -11, -6, 90), ("N_Rock_M_A", 9, 4), (CHARGED[1], -4, 10)], search=16)
+    group(s, 24, 16, 0, [("St_Pylon_C", 0, 0, 90), ("St_Pylon_C", 16, 0, 90), (CHARGED[0], 8, 8)], col="trunk", search=16)
+    group(s, 42, -18, 0, [(HAIL[1], 0, 0), ("N_Rock_M_B", -8, -8), (WISP[0], -10, 6, 90), (HAIL[2], 4, -11)], search=16)
+    group(s, -12, -44, 0, [(CALM[0], 0, 0), ("N_Rock_M_A", 10, 2), (WISP[2], -9, 7)], search=16)
     return finish(s, [(WISP, 4, {"solid": False}), (["K_Cloud_S_A", "K_Cloud_S_C"], 3, {"solid": False}),
                       (CALM, 1, {"spacing": 4})], tufts=False)
 
 
 def storm_08(spec):
-    s = Stage(spec, "Storm_08", theme=MARSHY)
+    # half the 32-stud marsh tiles dry flagstone: the wider Marsh Falls needs the translucent-part budget
+    s = Stage(spec, "Storm_08", theme=th(**{**MARSHY, "ground_32": ["St_Ground_Wet_32_A", "St_Ground_Flags_32_A", "St_Ground_Flags_32_B"]}))
     s.notes = ["Static Marsh: Marsh Falls drops 65 studs off the massif into the south pool; streams link it to the north pool",
                "across the marsh; a tall rod on the dry hummock, a line of crackling pylons wading through the reeds."]
     s.pool(1, 6, 2, 7)
@@ -528,7 +611,14 @@ def storm_10(spec):
                "and quench barrels, the outpost below. A rod row guards the dais edge."]
     s.raise_rect(1, 0, 4, 2, 8)
     s.steps(3, 3, (0, -1))
+    # (v4) the dais top is calm flagstone (scorch blotches and the turf-topped terrace faces read as noise round the
+    # forge); its faces are the columnar slate walls the stage cliffs use, sunk 8 so the tops sit flush
+    for i in range(1, 5):
+        for j in range(0, 3):
+            if not (j == 0 and "N" in s.outer):
+                s.set_tile(i, j, "St_Ground_Flags_16_A", 90 * ((i + j) % 4), kind="ground")
     base(s, walk((0, 3), (6, 3)), "W", "E", (-34, 34), ("S", 20, 30), (50, 48, 270))
+    slate_faces(s)
     hero(s, "St_AnvilForge_A", -10, -22, 0)
     s.prop("St_Anvil_A", 16, -32, 0, col="foot", force=True)
     for x in (-34, 14):
@@ -657,6 +747,16 @@ def storm_17(spec):
     cloud_grove(s, -40, -30, 0, n=2)
     group(s, 26, 2, 0, [("St_TeslaCoil_A", 0, 0, 0), (BOLT[0], -10, 6), (CHARGED[1], 8, 8)])
     group(s, -40, 40, 0, [(BOULD[0], 0, 0), (HAIL[1], 10, -4), (HAIL[2], -8, 8)])
+    # (v4) placed compositions fill the open slopes: a wind row on the east hill, hail-struck sky rocks on the west
+    # lawn, a weather station on the high hill, a rod row beside the path and a second downed kite on the south-west hill
+    # the free pockets at this point hold the verticals the slopes lacked; members reuse kits already on the stage
+    # (the unique-mesh cap is reached here) and sit just outside the anchor's footprint
+    group(s, 40, 22, 0, [(TURB[0], 0, 0, 90), (TURB[0], 0, 13, 90), (CHARGED[2], -9, 8)], col="trunk", search=16)
+    group(s, 24, -38, 0, [(VANE[0], 0, 0), ("St_RainBarrel_A", 9, 6), ("St_RainBarrel_A", 9, -5), (HAIL[1], -6, 10)], search=16)
+    group(s, -24, -40, 0, [(ROD_M[0], 0, 0, 0), (ROD_M[0], -10, -2, 0), (BOLT[0], 8, 5)], col="trunk", search=16)
+    group(s, -44, -4, 0, [(ROD_M[0], 0, 0, 0), (ROD_M[0], 0, 10, 0), (CHARGED[1], 6, -8)], col="trunk", search=16)
+    group(s, 22, 42, 0, [(CALM[1], 0, 0), (HAIL[2], 11, -2), (WISP[2], -9, 6)], search=16)
+    group(s, 20, -10, 0, [("St_Pylon_C", 0, 0, 0), (HAIL[0], 0, -10)], col="trunk", search=12)
     return finish(s, [(HAIL, 4, {"spacing": 2.5}), (BOULD, 1, {"spacing": 4}), (["K_Cloud_S_A", "K_Cloud_S_C"], 3, {"solid": False})])
 
 

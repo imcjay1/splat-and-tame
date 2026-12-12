@@ -1,0 +1,230 @@
+{
+  "name": "St_UpgradeStandStorm_D",
+  "kitId": "St_UpgradeStandStorm_D",
+  "def": "tools/voxel/defs/storm/St_UpgradeStandStorm.py",
+  "variant": "D",
+  "group": "storm",
+  "category": "prop",
+  "example": false,
+  "tier": "S",
+  "texture": "shared",
+  "textureReason": "default",
+  "sharedTris": 488,
+  "tags": [
+    "stand",
+    "interactable",
+    "solid",
+    "storm"
+  ],
+  "solid": true,
+  "island": "storm",
+  "palettes": [
+    "storm_a",
+    "storm_ab",
+    "storm_b",
+    "storm_bb",
+    "storm_c",
+    "storm_cb",
+    "storm_d",
+    "storm_db",
+    "storm_e",
+    "storm_eb"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    16,
+    24,
+    12
+  ],
+  "span": 24,
+  "footprintStuds": [
+    8.0,
+    12.0,
+    6.0
+  ],
+  "meshSizeStuds": [
+    7.0,
+    12.0,
+    6.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -6.0,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 488,
+  "budget": 1100,
+  "overBudget": false,
+  "voxelCount": 2013,
+  "roles": [
+    "accent2",
+    "bark",
+    "metal",
+    "metal.shade",
+    "path",
+    "rock",
+    "rock.light",
+    "roof",
+    "stone",
+    "stone.light",
+    "trim",
+    "wood"
+  ],
+  "atlas": {
+    "width": 1024,
+    "height": 1024,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "St_UpgradeStandStorm_D",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 488,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        7.0,
+        12.0,
+        6.0
+      ],
+      "centre": [
+        0.0,
+        6.0,
+        0.0
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [
+    {
+      "c": [
+        0.0,
+        2.0,
+        0.0
+      ],
+      "s": [
+        8.0,
+        4.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        2.0,
+        -2.0
+      ],
+      "s": [
+        4.0,
+        4.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        6.0,
+        2.0
+      ],
+      "s": [
+        4.0,
+        12.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        -3.0,
+        8.0,
+        2.0
+      ],
+      "s": [
+        2.0,
+        8.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        -1.0,
+        5.0,
+        -1.0
+      ],
+      "s": [
+        2.0,
+        2.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        1.0,
+        6.0,
+        0.0
+      ],
+      "s": [
+        2.0,
+        4.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        3.0,
+        8.0,
+        2.0
+      ],
+      "s": [
+        2.0,
+        8.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        -1.0,
+        7.0,
+        0.0
+      ],
+      "s": [
+        2.0,
+        2.0,
+        2.0
+      ]
+    }
+  ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
+  "geometryHash": "b402427afd4e3a5a",
+  "glbHash": "ddb69e59f3aee977",
+  "textureHash": {},
+  "spec": {},
+  "sockets": {
+    "plateBack": {
+      "face": "Back",
+      "sizeStuds": [
+        7,
+        4
+      ],
+      "centreStuds": [
+        0,
+        7,
+        3.0
+      ],
+      "note": "plate flush with the +Z bounding face; SurfaceGui Face = Back"
+    },
+    "standOn": "the 6 x 6 stud plinth, centred; the plinth top is 3 studs up"
+  },
+  "files": {
+    "glb": "assets/kit/meshes/St_UpgradeStandStorm_D.glb"
+  },
+  "timings": {
+    "build": 0.001,
+    "mesh": 0.002,
+    "bake": 0.0,
+    "render": 0.0
+  }
+}
