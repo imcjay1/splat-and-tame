@@ -11,10 +11,10 @@ Read with: `AGENTS.md`, `docs/DECISIONS.md`, `docs/ui_vfx_spec.md`, `assets/art-
 
 **The plan in five lines.**
 1. Rebuild every island as a large sky island of **20 stages** on a 5 x 5 grid of 128-stud cells (640 x 640 studs per island, 32 times today's total island area). The path spirals inwards and upwards round a central peak topped by one landmark 180 to 300 studs tall.
-2. Stop building the world from thousands of hand-coloured Parts. Build it from a **reusable voxel kit**: about 70 launch pieces generated as voxel meshes from Python, at three fixed voxel sizes (0.25, 0.5 and 1 stud). Every piece samples one shared palette atlas layout. Each area's colours are a palette swap: one 512 px atlas per area.
+2. Stop building the world from thousands of hand-coloured Parts. Build it from a **reusable voxel kit**: about 70 launch pieces generated as voxel meshes from Python, at three fixed voxel sizes (0.25, 0.5 and 1 stud). Every piece samples one shared palette atlas layout. Each area's colours are a palette swap: one 1024 px atlas per area (16 x 16 swatches of 64 px, `tools/voxel/README.md`).
 3. **Pens stay at the hub.** The 8 plots sit around a central plaza, linked by a short bridge to Puffmeadow stage 1, with portals to the other islands. Travel pads on every unlocked stage keep the hub one tap away.
 4. **Pets.** Players can equip tamed creatures to follow them. Each pet gives one trait buff (paint, coins, luck, speed or reach), levels up from tames, and is unlocked through 5 slots won at stages 3, 8, 15, 21 and 30.
-5. **Economy rebase.** A creature's income is its rarity rung times the scale of the stage where it was tamed (x1.16 per stage), so every new stage has better creatures. Gate costs come from a pacing model. Island 1 takes about 70 minutes; all 80 stages take about 16 hours.
+5. **Economy rebase.** A creature's income is its rarity rung times the scale of the stage where it was tamed (x1.16 per stage, and x3 at each new island since the 12 Dec rework), so every new stage has better creatures. Gate costs come from a pacing model. Island 1 takes about 70 minutes; all 80 stages take about 13 hours, then endgame rebirths.
 
 **Key numbers.**
 
@@ -24,10 +24,10 @@ Read with: `AGENTS.md`, `docs/DECISIONS.md`, `docs/ui_vfx_spec.md`, `assets/art-
 | Stage cell | 128 x 128 studs (112 x 112 playable), floor rises 5 studs per stage on the outer ring and 10 to 15 on the inner ring |
 | Island footprint | 640 x 640 studs, about 125 studs of walkable rise, landmark peak to about 300 above stage 1 |
 | World footprint | about 2,240 x 1,984 studs, about 830 studs top to bottom |
-| Minutes to reach | stage 2: 1.2; stage 5: 7; stage 10: 24; end of island 1: 69; end of island 2: 247; end of island 3: 503; end of island 4: about 957 |
+| Minutes to reach | stage 2: 1.4; stage 5: 7.1; stage 10: 23.1; end of island 1: 70.4; end of island 2: 246.8; end of island 3: 487.2; end of island 4: about 767 (12 Dec rework; was 957) |
 | Phone budget per stage | at most 40k triangles, 350 MeshParts, 50 unique meshes, 120 collision Parts |
 | Streaming | StreamingTargetRadius 448, StreamingMinRadius 128; island undersides and landmarks Persistent as distant silhouettes |
-| Launch kit | about 70 P0 pieces, 6 palette atlases (Puffmeadow A to E plus the hub), 6 more for Sugar Shelf |
+| Launch kit | about 70 P0 pieces, 6 palette atlases (Puffmeadow A to E plus the hub), 6 more for Sugar Shelf (1024 px each) |
 
 **Decisions made by Cameron, 11 Dec 2026 (these override anything below that disagrees).**
 
@@ -125,7 +125,7 @@ How this matches the pack:
 ### 2.3 Palettes, atlases and texture variants
 
 **Atlas layout (shared by every piece and island).**
-- 512 x 512 PNG, split into an 8 x 8 grid of 64 x 64 px swatches, one swatch per colour role.
+- 1024 x 1024 PNG, split into a 16 x 16 grid of 64 x 64 px swatches (the pipeline's layout, `tools/voxel/README.md`; the original 512 px 8 x 8 plan below maps onto it by role).
 - Each swatch holds 16 x 16 voxel cells of 4 x 4 px. Each cell is the role colour times (1 + j), where j is a seeded random value between -0.05 and +0.05.
 - Greedy merges are capped at 16 x 16 voxels and aligned to a 16-voxel lattice. That way each voxel face maps to exactly one atlas cell, and per-voxel jitter survives greedy meshing at no triangle cost.
 - 4 px cells keep the colour crisp under Roblox's bilinear filtering.
@@ -420,9 +420,10 @@ Why this is the better choice:
   | Legendary | 0.8 + 3.2t | k = 6, and only where a Legendary species is in that stage's list |
 
   - Weights for rarities with no species on the stage are dropped.
+  - 12 Dec rework: on islands 2 to 4 Epic is available from k = 1, and stages 1 to 4 carry the island's Rare and Epic species, so a new island does not start on Commons alone.
   - `spotlight` triples one species' weight within its rarity.
   - Luck multiplies Rare and above, as today.
-- **Income scale:** `incomeScale = 1.16 ^ (order - 1)`, where order is the global stage number 1 to 80. Stage 20: 16.7; stage 40: 377; stage 60: 7,800; stage 80: 1.6 x 10^5.
+- **Income scale:** `incomeScale = 1.16 ^ (order - 1) x 3 ^ (island - 1)`, where order is the global stage number 1 to 80 and island is 1 to 4 (`Economy.stage.islandIncomeStep`, 12 Dec rework). Stage 20: 16.8; stage 21: 58; stage 40: 979; stage 60: 57,200.0; stage 80: 3.3 x 10^6. Without the island step a new island's Commons were worth less than the old pen, and income stayed flat for 5 stages after every island gate.
 - **Toughness:** `toughness = 1.05 ^ (order - 1)`. Paint needed = `Rarities.hitsToTame` x toughness. Stage 80 needs 47 x base, so a Legendary needs 282 paint.
 - **Alpha** (stages 10 and 20 of each island, first entry only):
   - a reserved creature (`ReservedFor` = the player), scale x1.6, with a ground ring and nameplate;
@@ -431,9 +432,10 @@ Why this is the better choice:
   - the tame is guaranteed when the paint fills and plays the Reveal cinematic.
   It reuses the Lucky Lure path.
 - **Chest:** one hidden Paint Chest per stage (ProximityPrompt).
-  - The first open pays 120 s of current income (minimum 50 coins).
+  - The first open pays a fraction of the next gate's coins: 30 percent at stage 1 rising to 45 percent at stage 80 (`Economy.chest`, minimum 50). It was 120 s of income, which paid 207 percent of the next gate on Meadow_04 and 5 percent on Storm_02.
   - The Index shows "Chests 14/20" per island. All 20 adds +5 percent income for that island.
 - **Outpost** (stages 5, 10, 15, 20 and each island's stage 1): 4 shared upgrade stands, an egg altar and a waypoint. Meadow_01 has the waypoint only, because the hub stands are 96 studs away. The altar egg on stage 1 of islands 2 to 4 is that island's first-band pod.
+- **Late stages (local 13 to 20):** every tame there rolls its finish twice and keeps the better (`Stage.finishLuck` 1.5 rising to 3), so the end of each island has something new to chase without new species.
 - **FlockNest:** a decorative flock perch. The flock spawn picks a nest stage when the player's current stage has none nearby (cosmetic only for launch).
 
 ### 4.2 Stage table: Puffmeadow (island 1)
@@ -447,28 +449,30 @@ Sugar Shelf, Glassreach and Thunderhead are in the appendix.
 
 | # | Stage id | Name | Theme | Cell, floor | Spawns (bold = first appears) | Unlock | First-entry reward | New or exciting | Mechanics | Reach (min) |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 1 | Meadow_01 | Burrow Green | start lawn, rabbit burrows, the bridge from the hub | (2,4), y 0 | PuffBun (C) | start | Coins 120 s income | First stage; the bridge walk from the hub | Chest, Outpost (waypoint only) | 0 |
-| 2 | Meadow_02 | Clover Steps | 3 low clover terraces, 2-stud steps | (1,4), y 5 | PuffBun (C), **Mudlet** (U) | 250 coins | Coins 60 s income | First Uncommon (Mudlet flees) | Chest | 1 |
-| 3 | Meadow_03 | Mushroom Hollow | giant 20 to 30-stud mushrooms, shade | (0,4), y 10 | PuffBun (C), Mudlet (U), **Emberbrush** (R) | 1.2k coins + 3 tames | Pet slot 1 | First Rare; pets unlocked | Chest, BouncePads (mushroom caps) | 3 |
-| 4 | Meadow_04 | Pebble Brook | shallow stream with stepping stones | (0,3), y 15 | PuffBun (C), **Hopsprout** (C), Mudlet (U), Emberbrush (R) | 4.5k coins | Coins 60 s income | New species Hopsprout | Chest, Spotlight Hopsprout | 5 |
-| 5 | Meadow_05 | Windmill Rise | hilltop outpost, windmill set-piece | (0,2), y 20 | PuffBun (C), Hopsprout (C), Mudlet (U), Emberbrush (R), **Glimmerhorn** (E) | 11k coins + 10 tames | Free Meadow Pod | First Epic; first outpost and egg altar | Chest, Outpost | 7 |
-| 6 | Meadow_06 | Sunflower Rows | farm rows of 12 to 18-stud sunflowers | (0,1), y 25 | PuffBun (C), Hopsprout (C), Mudlet (U), Emberbrush (R), Glimmerhorn (E) | 35k coins | Coins 90 s income | Tall maze-like rows | Chest | 10 |
-| 7 | Meadow_07 | Beehive Orchard | fruit-tree rows, giant beehive tree | (0,0), y 30 | PuffBun (C), Hopsprout (C), Mudlet (U), **Burrowpup** (U), Emberbrush (R), Glimmerhorn (E) | 60k coins | Luck Boost 10 min | New species Burrowpup; Golden Flock nest | Chest, FlockNest, Spotlight Burrowpup | 14 |
-| 8 | Meadow_08 | Bramble Maze | hedge maze, 3-stud walls (shots pass over) | (1,0), y 35 | PuffBun (C), Hopsprout (C), Mudlet (U), Burrowpup (U), Emberbrush (R), Glimmerhorn (E) | 100k coins + Index 5 Meadow | Pet slot 2 | Second pet slot | Chest | 17 |
-| 9 | Meadow_09 | Lily Pond | round pond, lily pads, reeds | (2,0), y 40 | PuffBun (C), Hopsprout (C), Mudlet (U), Burrowpup (U), Emberbrush (R), **Mossloth** (R), Glimmerhorn (E) | 160k coins | Coins 90 s income | New species Mossloth | Chest, Spotlight Mossloth | 20 |
-| 10 | Meadow_10 | Old Oak Glade | milestone glade under a 60-stud oak | (3,0), y 45 | PuffBun (C), Hopsprout (C), Mudlet (U), Burrowpup (U), Emberbrush (R), Mossloth (R), Glimmerhorn (E) | 230k coins + 25 tames | Free Orchard Pod, Epic Alpha (Glimmerhorn) | First Alpha fight; outpost | Chest, Outpost, Alpha | 24 |
-| 11 | Meadow_11 | Fern Dell | sunken fern hollow, fox dens | (4,0), y 50 | Hopsprout (C), **Pebblit** (C), Mudlet (U), Burrowpup (U), Emberbrush (R), Mossloth (R), Glimmerhorn (E) | 330k coins | Coins 120 s income | New species Pebblit | Chest, Spotlight Pebblit | 27 |
-| 12 | Meadow_12 | Hay Bale Farm | barn, hay bales, fences | (4,1), y 55 | Hopsprout (C), Pebblit (C), Mudlet (U), Burrowpup (U), Emberbrush (R), Mossloth (R), Glimmerhorn (E), **Bloomtrunk** (L) | 480k coins | Luck Boost 15 min | First Legendary on the island (Bloomtrunk) | Chest, FlockNest | 31 |
-| 13 | Meadow_13 | Blossom Hills | pink blossom trees, petal drift | (4,2), y 60 | Hopsprout (C), Pebblit (C), Mudlet (U), Burrowpup (U), Emberbrush (R), Mossloth (R), Glimmerhorn (E), Bloomtrunk (L) | 680k coins + Index 7 Meadow | Coins 120 s income | Palette shift to blossom pinks | Chest, Weather (petal rate x2) | 35 |
-| 14 | Meadow_14 | Waterfall Ledge | ledge beside the massif waterfall | (4,3), y 65 | Hopsprout (C), Pebblit (C), Mudlet (U), Burrowpup (U), Emberbrush (R), Mossloth (R), Glimmerhorn (E), Bloomtrunk (L) | 900k coins | Coins 120 s income | Biggest vista: waterfall drop | Chest | 39 |
-| 15 | Meadow_15 | Cloudberry Bluffs | outpost on the south-east bluff, sea of cloud | (4,4), y 70 | Hopsprout (C), Pebblit (C), Burrowpup (U), Emberbrush (R), Mossloth (R), Glimmerhorn (E), Bloomtrunk (L) | 1.2M coins + 50 tames | Pet slot 3, Free Bluff Pod | Third pet slot; outpost | Chest, Outpost | 44 |
-| 16 | Meadow_16 | Kite Hill | windy hill, kites, bounce pads to sky ledges | (3,4), y 75 | Hopsprout (C), Pebblit (C), Burrowpup (U), Emberbrush (R), Mossloth (R), Glimmerhorn (E), Bloomtrunk (L) | 1.5M coins + Range 6 | Coins 180 s income | Bounce pads to floating ledges (chest on the top ledge) | Chest, BouncePads | 49 |
-| 17 | Meadow_17 | Mossy Ruins | ruined stone arches, moss | (3,3), y 90 | Pebblit (C), Burrowpup (U), Mossloth (R), Glimmerhorn (E), Bloomtrunk (L) | 1.9M coins | Coins 180 s income | Ruins set-piece; first inner-ring stage | Chest | 54 |
-| 18 | Meadow_18 | Lantern Grove | dusk grove, paper lanterns | (3,2), y 100 | Pebblit (C), Burrowpup (U), Mossloth (R), Glimmerhorn (E), Bloomtrunk (L) | 2.4M coins | Luck Boost 15 min | Dusk lighting (ClockTime 18.2) | Chest, Weather | 59 |
-| 19 | Meadow_19 | Puff Tree Roots | climb through the landmark's roots | (3,1), y 110 | Pebblit (C), Burrowpup (U), Mossloth (R), Glimmerhorn (E), Bloomtrunk (L) | 2.9M coins + Index 8 Meadow | Coins 180 s income | Inside the landmark | Chest | 65 |
-| 20 | Meadow_20 | Puff Tree Crown | summit plaza under the Great Puff Tree | (2,1)+(2,2), y 125 | Pebblit (C), Burrowpup (U), Mossloth (R), Glimmerhorn (E), Bloomtrunk (L) | 3.5M coins + 100 tames | Free Crown Pod, Legendary Alpha (Bloomtrunk), badge | Island finale: Legendary Alpha, glider to Sugar Shelf | Chest, Alpha, Outpost, Summit, FlockNest | 69 |
+| 1 | Meadow_01 | Burrow Green | start lawn, rabbit burrows, the bridge from the hub | (2,4), y 0 | **PuffBun** (C) | start | 50 coins (15% of next gate) | First stage; the bridge walk from the hub | Chest, Outpost (waypoint only) | 0 |
+| 2 | Meadow_02 | Clover Steps | 3 low clover terraces, 2-stud steps | (1,4), y 5 | PuffBun (C), **Mudlet** (U) | 250 coins | 106 coins (15% of next gate) | First Uncommon (Mudlet flees) | Chest | 1.4 |
+| 3 | Meadow_03 | Mushroom Hollow | giant 20 to 30-stud mushrooms, shade | (0,4), y 10 | PuffBun (C), Mudlet (U), **Emberbrush** (R), **Glimmerhorn** (E) | 700 coins + 3 tames | Pet slot 1 | First Rare; pets unlocked | Chest, BouncePads (mushroom caps) | 2.7 |
+| 4 | Meadow_04 | Pebble Brook | shallow stream with stepping stones | (0,3), y 15 | PuffBun (C), **Hopsprout** (C), Mudlet (U), Emberbrush (R), Glimmerhorn (E) | 3.3k coins | 1.6k coins (16% of next gate) | New species Hopsprout | Chest, Spotlight Hopsprout | 4.8 |
+| 5 | Meadow_05 | Windmill Rise | hilltop outpost, windmill set-piece | (0,2), y 20 | PuffBun (C), Hopsprout (C), Mudlet (U), Emberbrush (R), Glimmerhorn (E) | 10k coins + 10 tames | Free Windmill Pod, 6k coins (16% of next gate) | First Epic; first outpost and egg altar | Chest, Outpost | 7.1 |
+| 6 | Meadow_06 | Sunflower Rows | farm rows of 12 to 18-stud sunflowers | (0,1), y 25 | PuffBun (C), Hopsprout (C), Mudlet (U), Emberbrush (R), Glimmerhorn (E) | 38k coins | 13k coins (16% of next gate) | Tall maze-like rows | Chest | 9.7 |
+| 7 | Meadow_07 | Beehive Orchard | fruit-tree rows, giant beehive tree | (0,0), y 30 | PuffBun (C), Hopsprout (C), Mudlet (U), **Burrowpup** (U), Emberbrush (R), Glimmerhorn (E) | 79k coins | Luck Boost 10 min, 23k coins (16% of next gate) | New species Burrowpup; Golden Flock nest | Chest, FlockNest, Spotlight Burrowpup | 13.3 |
+| 8 | Meadow_08 | Bramble Maze | hedge maze, 3-stud walls (shots pass over) | (1,0), y 35 | PuffBun (C), Hopsprout (C), Mudlet (U), Burrowpup (U), Emberbrush (R), Glimmerhorn (E), **Bloomtrunk** (L) | 140k coins + Index 5 Meadow | Pet slot 2, 46k coins (16% of next gate) | Second pet slot | Chest | 16.2 |
+| 9 | Meadow_09 | Lily Pond | round pond, lily pads, reeds | (2,0), y 40 | PuffBun (C), Hopsprout (C), Mudlet (U), Burrowpup (U), Emberbrush (R), **Mossloth** (R), Glimmerhorn (E), Bloomtrunk (L) | 280k coins | 86k coins (17% of next gate) | New species Mossloth | Chest, Spotlight Mossloth | 19.4 |
+| 10 | Meadow_10 | Old Oak Glade | milestone glade under a 60-stud oak | (3,0), y 45 | PuffBun (C), Hopsprout (C), Mudlet (U), Burrowpup (U), Emberbrush (R), Mossloth (R), Glimmerhorn (E), Bloomtrunk (L) | 520k coins + 25 tames | Free Orchard Pod, Epic Alpha (Glimmerhorn), 150k coins (17% of next gate) | First Alpha fight; outpost | Chest, Outpost, Alpha | 23.1 |
+| 11 | Meadow_11 | Fern Dell | sunken fern hollow, fox dens | (4,0), y 50 | Hopsprout (C), **Pebblit** (C), Mudlet (U), Burrowpup (U), Emberbrush (R), Mossloth (R), Glimmerhorn (E), Bloomtrunk (L) | 900k coins | 220k coins (17% of next gate) | New species Pebblit | Chest, Spotlight Pebblit | 26.6 |
+| 12 | Meadow_12 | Hay Bale Farm | barn, hay bales, fences | (4,1), y 55 | Hopsprout (C), Pebblit (C), Mudlet (U), Burrowpup (U), Emberbrush (R), Mossloth (R), Glimmerhorn (E), Bloomtrunk (L) | 1.3M coins | Luck Boost 15 min, 308k coins (17% of next gate) | First Legendary on the island (Bloomtrunk) | Chest, FlockNest | 31.9 |
+| 13 | Meadow_13 | Blossom Hills | pink blossom trees, petal drift | (4,2), y 60 | Hopsprout (C), Pebblit (C), Mudlet (U), Burrowpup (U), Emberbrush (R), Mossloth (R), Glimmerhorn (E), Bloomtrunk (L) | 1.8M coins + Index 7 Meadow | 363k coins (17% of next gate), Pet XP 50, finish chance x1.5 | Palette shift to blossom pinks | Chest, Weather (petal rate x2) | 34.8 |
+| 14 | Meadow_14 | Waterfall Ledge | ledge beside the massif waterfall | (4,3), y 65 | Hopsprout (C), Pebblit (C), Mudlet (U), Burrowpup (U), Emberbrush (R), Mossloth (R), Glimmerhorn (E), Bloomtrunk (L) | 2.1M coins | 524k coins (17% of next gate), finish chance x1.5 | Biggest vista: waterfall drop | Chest | 38.9 |
+| 15 | Meadow_15 | Cloudberry Bluffs | outpost on the south-east bluff, sea of cloud | (4,4), y 70 | Hopsprout (C), Pebblit (C), Burrowpup (U), Emberbrush (R), Mossloth (R), Glimmerhorn (E), Bloomtrunk (L) | 3M coins + 50 tames | Pet slot 3, Free Bluff Pod, 742k coins (18% of next gate), finish chance x2 | Third pet slot; outpost | Chest, Outpost | 43.5 |
+| 16 | Meadow_16 | Kite Hill | windy hill, kites, bounce pads to sky ledges | (3,4), y 75 | Hopsprout (C), Pebblit (C), Burrowpup (U), Emberbrush (R), Mossloth (R), Glimmerhorn (E), Bloomtrunk (L) | 4.2M coins + Range 6 | 928k coins (18% of next gate), finish chance x2 | Bounce pads to floating ledges (chest on the top ledge) | Chest, BouncePads | 48.9 |
+| 17 | Meadow_17 | Mossy Ruins | ruined stone arches, moss | (3,3), y 90 | Pebblit (C), Burrowpup (U), Mossloth (R), Glimmerhorn (E), Bloomtrunk (L) | 5.2M coins | 1.1M coins (18% of next gate), Pet XP 50, finish chance x2.5 | Ruins set-piece; first inner-ring stage | Chest | 52.7 |
+| 18 | Meadow_18 | Lantern Grove | dusk grove, paper lanterns | (3,2), y 100 | Pebblit (C), Burrowpup (U), Mossloth (R), Glimmerhorn (E), Bloomtrunk (L) | 6.3M coins | Luck Boost 15 min, 1.7M coins (18% of next gate), finish chance x2.5 | Dusk lighting (ClockTime 18.2) | Chest, Weather | 58 |
+| 19 | Meadow_19 | Puff Tree Roots | climb through the landmark's roots | (3,1), y 110 | Pebblit (C), Burrowpup (U), Mossloth (R), Glimmerhorn (E), Bloomtrunk (L) | 9.2M coins + Index 8 Meadow | 2M coins (18% of next gate), finish chance x3 | Inside the landmark | Chest | 64.3 |
+| 20 | Meadow_20 | Puff Tree Crown | summit plaza under the Great Puff Tree | (2,1)+(2,2), y 125 | Pebblit (C), Burrowpup (U), Mossloth (R), Glimmerhorn (E), Bloomtrunk (L) | 11M coins + 100 tames | Free Crown Pod, Legendary Alpha (Bloomtrunk), badge, 2.8M coins (19% of next gate), finish chance x3 | Island finale: Legendary Alpha, glider to Sugar Shelf | Chest, Alpha, Outpost, Summit, FlockNest | 70.4 |
 
-Island 2 gate (Candy_01): 5M coins and Index 7 Meadow, reached at about 76 minutes.
+Island 2 gate (Candy_01): 15,000,000 coins and Index 7 Meadow, reached at about 77 minutes.
+
+Columns Spawns, Unlock, First-entry reward and Reach were regenerated from Config on 12 Dec (economy rework). Coin rewards are shown at their value (a fraction of the next gate, the same for every player); "finish chance" marks the late-stage finish bonus.
 
 ### 4.3 New species needed
 All are pack recolours (`source = "pack:<Id>"`), built with the existing recolour pipeline and approved by turntable. Sizes are template-scaled so that in-world height (template x `Rarities.scale`) is 3 to 8 studs for Common to Legendary.
@@ -484,11 +488,11 @@ All are pack recolours (`source = "pack:<Id>"`), built with the existing recolou
 | Mallowseal | Mallowseal | Uncommon | Candy | Seal | Walk | Paint | P0 if Sugar Shelf launches |
 | Swirlpus | Swirlpus | Rare | Candy | Octopus | Hover | Luck | P0 if Sugar Shelf launches |
 | Sugarsphinx | Sugarsphinx | Legendary | Candy | SandSphinx | Walk | Coins | P0 if Sugar Shelf launches |
-| Glintpip | Glintpip | Common | Crystal | Penguin | Walk | Coins | P1 (30 Dec) |
+| Glintpip | Glintpip | Common | Crystal | Penguin | Walk | Coins | P0 (launch 29 Dec) |
 | Spiralshell | Spiralshell | Common | Crystal | Nautilus | Hover | Luck | P1 |
 | Lanternfin | Lanternfin | Rare | Crystal | Anglerfish | Hover | Reach | P1 |
 | Geodeback | Geodeback | Epic | Crystal | GiantIsopod | Walk | Paint | P1 |
-| Zapwing | Zapwing | Common | Storm | Meganeura | Fly | Speed | P1 (6 Jan) |
+| Zapwing | Zapwing | Common | Storm | Meganeura | Fly | Speed | P0 (launch 29 Dec) |
 | Rumblecrab | Rumblecrab | Common | Storm | Crab | Walk | Coins | P1 |
 | Gustfin | Gustfin | Uncommon | Storm | Barracuda | Fly | Reach | P1 |
 | Thunderback | Thunderback | Epic | Storm | Silverback | Walk | Coins | P1 |
@@ -505,45 +509,48 @@ All are pack recolours (`source = "pack:<Id>"`), built with the existing recolou
 
 Results are averaged over 8 seeds (spread about plus or minus 10 percent).
 
-| Milestone | Reach (active minutes) | Sessions at 15 min |
+| Milestone | Reach (active minutes, 12 Dec rework) | Sessions at 15 min |
 | --- | --- | --- |
-| Stage 2 | 1.2 | first session |
-| Stage 3 (pets unlocked) | 2.8 | first session |
-| Stage 5 (first outpost, first Epic) | 7.3 | first session |
-| Stage 7 | 13.7 | end of first session |
-| Stage 10 (first Alpha) | 23.5 | session 2 |
-| Stage 15 | 43.6 | session 3 |
-| End of Puffmeadow (stage 20) | 69.5 | session 5 |
-| Sugar Shelf unlocked (21) | 76 | session 6 |
-| End of Sugar Shelf (40) | 247 | about day 5 to 7 |
-| Rebirth 1 (needed for Glassreach) | 254 | |
-| End of Glassreach (60) | 503 | |
-| Rebirth 2 (needed for Thunderhead) | 502 | |
-| End of Thunderhead (80) | 957 | about 16 hours |
+| Stage 2 | 1.4 | first session |
+| Stage 3 (pets unlocked) | 2.7 | first session |
+| Stage 5 (first outpost, first Epic) | 7.1 | first session |
+| Stage 7 | 13.3 | end of first session |
+| Stage 10 (first Alpha) | 23.1 | session 2 |
+| Stage 15 | 43.5 | session 3 |
+| End of Puffmeadow (stage 20) | 70.4 | session 5 |
+| Sugar Shelf unlocked (21) | 77.1 | session 6 |
+| End of Sugar Shelf (40) | 246.8 | about day 5 to 7 |
+| Rebirth 1 (needed for Glassreach) | 247 | on entering Candy_20 |
+| End of Glassreach (60) | 487.2 | |
+| Rebirth 2 (needed for Thunderhead) | 492 | on entering Crystal_20 |
+| End of Thunderhead (80) | 767.4 | about 13 hours |
+| Endgame rebirths 3+ | 19 to 51 minutes each | repeat for ever |
+
+Longest gap between gates (model): Puffmeadow 6.3, Sugar Shelf 10.9, Glassreach 13.9 (the rebirth gate; 13.5 otherwise), Thunderhead 16.5 minutes. Islands 1 to 3 end within 5 percent of the 11 Dec targets (69.5, 247, 503). Thunderhead ends at about 767 instead of 957: the 957 needed 20 to 27-minute gates, which the 12 Dec audit ruled out (cap about 15).
 
 What this means for retention:
 - A new player passes 6 to 7 gates in a 12-minute first session, an unlock about every 2 minutes, with a reward on every first entry.
-- After that, an unlock comes every 3 to 6 minutes on island 1 and every 7 to 10 minutes on island 2.
+- After that, an unlock comes every 3 to 6 minutes on island 1, every 7 to 11 minutes on island 2, about 12 on island 3 and 12 to 16 on island 4.
+- Something that is not coins (pet slot, free pod, luck boost, pet XP, Alpha, badge) is never more than 2 stages away from stage 30 on (tested).
 - This matches the research: Pet Simulator 99's first areas cost 900, 2.5k, 8k, 20k, 60k, 150k and 400k coins, rising 2.5 to 3.2 times per area. Our early ratios are 4.8, 3.8, 2.4 and 3.2, then they flatten to 1.3 to 1.5.
 - The 4 Jan kill gate needs a 12-minute session and 12 percent D1. A short goal (the next gate) is always on screen, and the D1 hook is a visible half-climbed spiral with the next pet slot two stages away.
 
 ### 4.5 Economy changes (numbers for Economy and data)
 1. **Income = rarity rung x stage scale.**
    - Base `incomePerSecond` by rarity, the same for every island: Common 1, Uncommon 2.5, Rare 6, Epic 15, Legendary 40, Mythic 400, Secret 4,000.
-   - `OwnedCreature` records `stageOrder`, the stage where it was tamed. Its income is `base x 1.16 ^ (stageOrder - 1) x finish x boosts`.
-   - Egg and flock tames use the stage they came from. Hub eggs use the player's highest stage minus 2.
+   - `OwnedCreature` records `stageOrder`, the stage where it was tamed. Its income is `base x Stages[stageOrder].incomeScale x finish x boosts` (`incomeScale` = 1.16 ^ (order - 1) x 3 ^ (island - 1) since 12 Dec).
+   - Egg and flock tames use the stage they came from. Hub eggs use the player's highest stage minus 2, kept inside the pod's own island (a Meadow Pod is at most a Meadow_20 creature).
    - Why: with today's per-island incomes, island 2's Commons (5/s) are worse than island 1's late Legendaries, so a new island looked useless for its first several stages. In the model, income stayed flat for 6 stages after each island gate.
 2. **Toughness** `1.05 ^ (stageOrder - 1)` multiplies paint needed. `Rarities.hitsToTame` (1 to 8) is unchanged as the base.
-3. **Gate costs:** the exact table is in appendix A2.
-   - Island 1: 250, 1.2k, 4.5k, 11k, 35k, 60k, 100k, 160k, 230k, 330k, 480k, 680k, 900k, 1.15M, 1.5M, 1.9M, 2.4M, 2.9M, 3.5M.
-   - Candy_01: 5M.
-   - Island 2: 5.5M x 1.20 ^ (k - 2). Island 3 gate: 250M, then 280M x 1.205 ^ (k - 2). Island 4 gate: 12B, then 14B x 1.212 ^ (k - 2).
-   - Displayed costs are rounded to 2 significant figures.
-4. **Rebirth:**
-   - Cost `2e8 x 6 ^ rebirths` (was 1e6 x 3^r). Available once `highestStage` is 40 or more.
-   - Resets coins and upgrade levels only. Keeps stages, waypoints, pen, index, pets and pet levels.
-   - Multiplier unchanged: +0.5 per rebirth.
-   - Glassreach's gate needs 1 rebirth; Thunderhead's needs 2.
+3. **Gate costs:** the exact table is in appendix A2 (12 Dec rework: tuned by `tests/lib/pacing_tune.luau` against the target curve, with the rewards below included).
+   - Displayed costs are rounded to 2 significant figures. They rise with order, except that a gate needing a rebirth may cost less than the one before it.
+4. **Rebirth** (12 Dec rework: a goal, not a toll):
+   - Costs 1,800,000,000, 500,000,000,000 and 170,000,000,000,000 for rebirths 1 to 3 (`Economy.rebirth.costSchedule`), then x 2.2 each. Available once `highestStage` is 40 or more.
+   - Resets coins and upgrade levels only, except Pen Space (`keepUpgrades`): the pen never shrinks under the creatures in it. Keeps stages, waypoints, pen, index, pets and pet levels.
+   - Income x2 per rebirth (`multiplierGrowth`; was +0.5).
+   - Each rebirth levels one permanent perk the player picks (the `Rebirth` remote's `perkId`; Income if none): Income +25 percent, Luck +10 percent, Paint +10 percent per level (max 20, 10, 10) or Pen +1 slot (max 10).
+   - Glassreach's gate needs 1 rebirth; Thunderhead's needs 2. After stage 80 rebirths repeat for ever as the endgame, about 20 to 50 minutes each in the model.
+   - A pen over capacity (old saves, a lost BiggerPen pass) keeps every creature; only the best `penCapacity` earn, the rest rest until there is room.
 5. **Upgrades:**
    - PaintStrength `maxLevel` 15 to 40 and `costGrowth` 1.65 to 1.42. Others unchanged.
    - In the model, upgrades stop mattering as a cost after island 2. Economy should review an upgrade-cost scale tied to `highestStage` after launch, using real data.
@@ -552,9 +559,16 @@ What this means for retention:
    - Sold at outpost altars: 4 per island (stages 5, 10, 15, 20).
    - Price = 0.4 x that stage's gate cost. Pool = that stage's species list.
    - `luckBonus` 1, or 1.5 on the summit pod. Stock 3 per restock, using the global restock clock.
-   - The hub Egg Shop keeps its 4 slots, rolling from unlocked islands' first-band pools.
+   - The hub Egg Shop keeps its 4 slots, rolling from unlocked islands' pools. 12 Dec: a pod costs 0.35 x the gate after the player's highest stage (an older island's pod: after that island's last stage + 2), never below its `Eggs` price; the Prism rare slot costs 1.0 x the player's next gate. Island stage-1 altars sell the island's pod at 0.4 x that stage's gate. The audit found a 150-coin pod gave a near top-tier creature late in the game and Prism was the cheapest Mythic fishing.
 8. **Offline earnings, release value and flock:** unchanged, but they use the new income formula.
-9. **Offers:** add a "GateStuck" trigger. If a player stands within 24 studs of a locked gate with less than 50 percent of its cost for 60 s, the server may offer 2x Coins. This respects the 8-minute and pen-full rules.
+9. **Rewards** (12 Dec rework, `Logic/Progress`):
+   - First entry: every stage but Meadow_03 pays coins = a fraction of the next gate, 15 percent at stage 1 rising to 30 percent at stage 80. Chests pay 30 rising to 45 percent. Both used to be seconds of income, which ran inverted.
+   - Non-coin rewards: pet slots (3, 8, 15, 21, 30), free pods (every outpost and every island's stage 1), luck boosts (local 4, 7, 12, 18), Pet XP to every equipped pet (local 3, 8, 13, 17; 50, 100, 150, 200 XP by island), Alphas and badges. From stage 30 something that is not coins is always within 2 stages.
+   - Index: the first catch of a species pays a share of the player's current gate (2 percent for a Common up to 10 percent for a Legendary, 25 and 50 percent for Mythic and Secret), and every 3 species is a milestone (coins 20 percent, Luck Boost 15 min, coins 30 percent, Pet XP 100, repeating), granted automatically and counted in `PlayerData.indexMilestone`.
+   - Pets: trait strength x the island tier of where the pet was tamed (Puffmeadow 1, Sugar Shelf 1.2, Glassreach 1.4, Thunderhead 1.6).
+10. **Spawns** scale with the players in a stage (`Logic/Spawning`, `Economy.spawn`): maxAlive +50 percent of the stage's value per extra player up to 24, respawn / (1 + 0.5 per extra player), never under 1 s. The stage values are the one-player ones. Creatures applies it.
+11. **Session lock:** a lock is stale after 4 minutes (was 15); autosave every 60 s is the heartbeat; a load that finds a live lock retries for 4 min 45 s instead of kicking after 30 s.
+12. **Offers:** add a "GateStuck" trigger. If a player stands within 24 studs of a locked gate with less than 50 percent of its cost for 60 s, the server may offer 2x Coins. This respects the 8-minute and pen-full rules.
 
 ---
 
@@ -578,7 +592,7 @@ What this means for retention:
 
   The new game pass **Pet Slots +2** (249 Robux) raises the maximum to 7.
 - **Traits.** Each species has one trait (column in section 4.3; existing species in section 5.4). Trait strength:
-  `traitBase[rarity] x finishMultiplier x (1 + 0.04 x (level - 1))`.
+  `traitBase[rarity] x finishMultiplier x (1 + 0.04 x (level - 1)) x islandTier[island it was tamed on]` (12 Dec: Puffmeadow 1, Sugar Shelf 1.2, Glassreach 1.4, Thunderhead 1.6).
 
   | Rarity | traitBase |
   | --- | --- |
@@ -670,7 +684,7 @@ Everything is pure Python 3 with numpy and Pillow, so it runs in the cloud with 
   - a greedy mesher capped at 16 x 16 and lattice-aligned;
   - OBJ export with atlas UVs, collision-box export (greedy at 1-stud resolution for T, at most 12 boxes per prop) and `meta.json`.
   Built on the existing `world.py` `Grid`.
-- `palette.py`: palette JSON to 512 px atlas PNG (seeded jitter cells); runs the cohesion and ramp checks.
+- `palette.py`: palette JSON to 1024 px atlas PNG (seeded jitter cells); runs the cohesion and ramp checks.
 - `validate_kit.py`: lattice, tier, voxel span, triangles, UV-in-swatch, pivot, smallest box. Exit code 1 on failure.
 - `preview.py`: a software rasteriser (numpy) for 3/4 contact sheets at 512 px with the area atlas applied, for Cameron's daily approval sheet.
 - `layoutgen.py`: stage layout generator (section 7.3) and `validate_layout.py` (section 2.7 checks and section 3.4 budgets).
@@ -718,7 +732,7 @@ Everything is pure Python 3 with numpy and Pillow, so it runs in the cloud with 
   | --- | --- |
   | P0 | needed for Puffmeadow and the hub by Test 2 (18 Dec) |
   | P0c | needed for Sugar Shelf by Test 3 (20 Dec) |
-  | P1 | Glassreach and Thunderhead (30 Dec and 6 Jan) |
+  | P1 | Glassreach and Thunderhead (all 4 islands ship at launch, Tue 29 Dec; section 7.6) |
   | P2 | nice-to-have |
 
 **Terrain (T tier)**
@@ -913,6 +927,8 @@ Coordinates are stage-local: the origin is the cell centre at `floorY`, -Z is no
 
 ### 7.4 What fits before each gate (honest estimate)
 
+Superseded by section 7.6 (Cameron, 11 Dec: all 4 islands at launch, Tue 29 Dec). Kept for the record.
+
 | Gate | Date | Realistic content |
 | --- | --- | --- |
 | Test 2 (art and content) | Fri 18 Dec | Puffmeadow 20/20 stages built and dressed; hub rebuilt; Great Puff Tree; gates, waypoints, chests, first-entry rewards, Alphas; 5 new Meadow species; pets equip and follow (traits on, UI basic); economy rebase live. Sugar Shelf kit 70 percent, layouts not started. Old islands still in the place but hidden from travel. |
@@ -1085,7 +1101,7 @@ export type Island = {
 	cellSize: number, -- 128
 	bounds: { min: { x: number, y: number, z: number }, max: { x: number, y: number, z: number } }, -- for Ambient and fall checks
 	lightingPreset: string, -- "Meadow" | "Candy" | "Crystal" | "Storm" | "Hub"
-	opensAt: number?, -- os.time() when the island becomes playable (30 Dec, 6 Jan); nil = now
+	opensAt: number?, -- os.time() when the island becomes playable; nil = now (all 4 islands ship at launch, 29 Dec)
 }
 ```
 
