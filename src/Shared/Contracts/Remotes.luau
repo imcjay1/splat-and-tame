@@ -104,7 +104,7 @@ local Remotes: { [string]: RemoteSpec } = {
 		returns = "TameResult",
 		notes = "Altar egg (Config.Stages[stageId].eggId) on Outpost/Summit stages. Codes: Locked (stage not unlocked), NotEnoughCoins, OutOfStock (Eggs.StageShop.stockPerRestock per restock), PenFull, TooFar (> Eggs.StageShop.altarRadius = 14 studs from the EggAltar), Invalid.",
 	},
-	-- Chests, bounce pads and the glider use ProximityPrompt/Touched handled on the server by World: no remote.
+	-- Chests and the glider use ProximityPrompt/Touched handled on the server by World: no remote. Bounce pads send BounceLaunch (S2C) so the owning client applies the launch.
 	BuyEgg = {
 		kind = "Function",
 		dir = "C2S",
@@ -272,6 +272,13 @@ local Remotes: { [string]: RemoteSpec } = {
 		args = { { name = "key", type = "string" }, { name = "params", type = "table?" } },
 		owner = "any server role",
 		notes = "Toast. key is a string id in UI's copy table (e.g. PenFull, IslandUnlocked, OfflineEarnings). No raw text from the server. World spec keys (params): StageUnlocked { stageId }, StageFirstEntry { stageId }, ChestFound { stageId, coins }, PetSlotGained { slots } (slots = number the pass adds, not the new total), GateStuckOffer { stageId }, PetLevelUp { uid, level }, AlphaAppeared { stageId, creatureId }, IslandOpensSoon { islandId, opensAt }, IndexMilestone { milestone, species, reward: { kind, coins? | minutes? | amount? } }. 12 Dec quest keys: QuestComplete { questId, kind } (a quest just finished and is ready to claim), QuestsRefreshed { } (the daily set rotated at 00:00 UTC), QuestClaimed { coins, bonusKind? } (sent after a claim, so a claim from any surface shows one toast).",
+	},
+	BounceLaunch = {
+		kind = "Event",
+		dir = "S2C",
+		args = { { name = "velocity", type = "Vector3" } },
+		owner = "World",
+		notes = "To the player who just touched a BouncePad (13 Dec QA round 2). The client owns its character physics, so a server write of AssemblyLinearVelocity does nothing; the server validates (on the pad, per-player cooldown, velocity clamped to 150) and sends the launch here. The client applies it to its own root and holds the horizontal part against Humanoid air control until it lands or about 1.5 s pass.",
 	},
 	OfferTrigger = {
 		kind = "Event",

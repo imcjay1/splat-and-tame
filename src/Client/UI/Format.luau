@@ -1,6 +1,6 @@
 --!strict
 -- Number and time formatting for every player-facing figure. Pure: Lune-testable, no requires.
--- Abbreviation truncates (never rounds up) so 999,999 reads 999K and never 1000K.
+-- Abbreviation rounds to nearest and carries (999,999 reads 1M, never 1000K).
 
 local Format = {}
 
@@ -8,11 +8,12 @@ local SUFFIXES = { "", "K", "M", "B", "T", "Qa", "Qi" }
 local EPS = 1e-7 -- guards against 5.6e9 dividing to 5.599999...
 
 local function oneDecimal(x: number): string
-	local s = string.format("%.1f", math.floor(x * 10 + EPS) / 10)
+	local s = string.format("%.1f", math.floor(x * 10 + 0.5 + EPS) / 10)
 	return (string.gsub(s, "%.0$", ""))
 end
 
--- 1234 -> "1.2K", 3.4e6 -> "3.4M", 999999 -> "999K". withDecimals keeps one decimal under 10 (rates).
+-- 1234 -> "1.2K", 3.4e6 -> "3.4M", 5990 -> "6K", 999999 -> "1M". Rounds to nearest (QA round 2: 5.99K used to read
+-- 5.9K), carrying into the next suffix when rounding reaches 1000. withDecimals keeps one decimal under 100 (rates, so 12.5 does not read 13).
 function Format.abbreviate(n: number, withDecimals: boolean?): string
 	if n ~= n then
 		return "0"
@@ -22,12 +23,6 @@ function Format.abbreviate(n: number, withDecimals: boolean?): string
 	local out: string
 	if a == math.huge then
 		out = "Max"
-	elseif a < 1000 then
-		if withDecimals and a < 10 then
-			out = oneDecimal(a)
-		else
-			out = tostring(math.floor(a + EPS))
-		end
 	else
 		local idx = 0
 		local scaled = a
@@ -35,10 +30,23 @@ function Format.abbreviate(n: number, withDecimals: boolean?): string
 			scaled /= 1000
 			idx += 1
 		end
-		if scaled < 100 then
-			out = oneDecimal(scaled) .. SUFFIXES[idx + 1]
-		else
-			out = tostring(math.floor(scaled + EPS)) .. SUFFIXES[idx + 1]
+		while true do
+			local text: string
+			local value: number
+			if (idx == 0 and withDecimals == true and scaled < 100) or (idx > 0 and scaled < 100) then
+				value = math.floor(scaled * 10 + 0.5 + EPS) / 10
+				text = oneDecimal(scaled)
+			else
+				value = math.floor(scaled + 0.5 + EPS)
+				text = tostring(value)
+			end
+			if value >= 1000 and idx < #SUFFIXES - 1 then
+				scaled = value / 1000
+				idx += 1
+			else
+				out = text .. SUFFIXES[idx + 1]
+				break
+			end
 		end
 	end
 	if neg and out ~= "0" then

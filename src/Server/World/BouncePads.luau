@@ -3,13 +3,13 @@
 -- the character that touches one. It trusts nothing about the touch: the velocity is clamped, the
 -- root must really be over the pad, and each player has a short cooldown. Roblox runtime.
 --
--- Note: the server writes the velocity of a character the client simulates. That replicates to the
--- owner, but with a ping-sized delay; the Studio play-test should confirm it feels right.
+-- The launch itself happens on the owning client (BounceLaunch remote): the server only validates.
 
 local CollectionService = game:GetService("CollectionService")
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
+local Net = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("Contracts"):WaitForChild("Net")) :: any
 local World = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("Contracts"):WaitForChild("World"))
 
 local BounceLogic = require(script.Parent.BounceLogic)
@@ -50,11 +50,9 @@ local function onTouched(pad: BasePart, hit: BasePart)
 	if not (Cooldown.try(cooldown, player.UserId, os.clock())) then
 		return
 	end
-	local hum = liveChar:FindFirstChildOfClass("Humanoid")
-	if hum then
-		hum:ChangeState(Enum.HumanoidStateType.Freefall) -- so ground friction does not eat the launch
-	end
-	root.AssemblyLinearVelocity = Vector3.new(v.x, v.y, v.z)
+	-- The client owns its character's physics: a server write of the velocity moved it 0 studs in
+	-- QA. Hand the validated launch to the owner, who applies it and holds the arc (BounceClient).
+	Net.fire("BounceLaunch", player, Vector3.new(v.x, v.y, v.z))
 end
 
 local function hookPad(pad: Instance)

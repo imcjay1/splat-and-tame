@@ -21,7 +21,49 @@ export type Ctx = {
 	upgrades: { { id: string, displayName: string, standOrder: number, maxLevel: number, base: number } },
 	goalTames: number, -- Config.Economy.onboarding.goalCardTames
 	rebirthCost: number?, -- next rebirth cost if known
+	currentStage: string?, -- the CurrentStage player attribute: a StageId, "Home" (the hub plot), or nil (not set yet = Home)
+	upgradeCost: ((upgrade: any, level: number) -> number)?, -- Costs.upgradeCost; the same formula is used when absent
 }
+
+-- Does this stage have an upgrade stand? Taken from the built layouts: Meadow has them at stages 5, 10, 15 and 20,
+-- the other islands also at stage 1. (Config.Stages mechanics lists "Outpost" on Meadow_01 too, but it has no stands.)
+function Goals.hasStand(stage: any): boolean
+	local n = stage.index
+	if type(n) ~= "number" then
+		return false
+	end
+	return n % 5 == 0 or (n == 1 and stage.island ~= "Meadow")
+end
+
+-- Is an upgrade stand within sensible reach: the player is on their hub plot, or on a stage with a stand or next to
+-- one (the stage before or after, by order).
+local function standInReach(ctx: Ctx): boolean
+	local cur = ctx.currentStage
+	if cur == nil or cur == "Home" then
+		return true
+	end
+	local here = ctx.stages.byId[cur]
+	if not here then
+		return false
+	end
+	for _, order in { here.order - 1, here.order, here.order + 1 } do
+		local st = ctx.stages.byOrder[order]
+		if st and Goals.hasStand(st) then
+			return true
+		end
+	end
+	return false
+end
+
+local function nextUpgradeCost(ctx: Ctx, upgrade: any, level: number): number
+	if ctx.upgradeCost then
+		return ctx.upgradeCost(upgrade, level)
+	end
+	if level > upgrade.maxLevel then
+		return math.huge
+	end
+	return math.floor(upgrade.costBase * upgrade.costGrowth ^ (level - 2) + 0.5)
+end
 
 local function sortedUpgrades(ctx: Ctx): { any }
 	local list = table.clone(ctx.upgrades :: any)
@@ -53,18 +95,33 @@ function Goals.current(state: any, ctx: Ctx): Goal
 		return { id = "Tame3", params = { n = ctx.goalTames, stage = if gateStage then gateStage.displayName else "" }, progress = tames / ctx.goalTames }
 	end
 
+	-- Equip your first pet: shown as soon as there is a free pet slot and a pet that is not equipped (the first slot
+	-- arrives at Meadow_03 first entry). Before the upgrade nag: it costs nothing and is one tap.
+	local pets = state.pets
+	local pen0 = state.pen or {}
+	if pets and (pets.slots or 0) > #(pets.equipped or {}) and #pen0 > 0 then
+		local worn: { [string]: boolean } = {}
+		for _, uid in pets.equipped or {} do
+			worn[uid] = true
+		end
+		for _, o in pen0 do
+			if not worn[o.uid] then
+				return { id = "EquipPet", panelId = "pets" }
+			end
+		end
+	end
+
 	-- first upgrade: the goal names one stand (the glowing one), so only that upgrade completes it. Buying another
-	-- upgrade first used to tick "Buy Fire Rate" off (QA 10 Dec issue 14).
+	-- upgrade first used to tick "Buy Fire Rate" off (QA 10 Dec issue 14). It only nags when the player can pay for it
+	-- and a stand is near, so it never pulls them away from play (QA round 2: Meadow_06 and _07 paced 20 to 24 percent
+	-- slow partly because of this); otherwise the goal falls through to the next gate.
 	local firstUpgrade = upgradesList[1]
 	local bought = ((state.upgrades and state.upgrades[firstUpgrade.id]) or 1) > 1
 	if not bought then
-		return { id = "BuyUpgrade", params = { upgrade = firstUpgrade.displayName }, standUpgradeId = firstUpgrade.id }
-	end
-
-	-- Equip your first pet: the first pet slot has arrived (Meadow_03 first entry) and nothing is equipped yet.
-	local pets = state.pets
-	if pets and (pets.slots or 0) > 0 and #(pets.equipped or {}) == 0 and #(state.pen or {}) > 0 then
-		return { id = "EquipPet", panelId = "pets" }
+		local level = (state.upgrades and state.upgrades[firstUpgrade.id]) or 1
+		if coins >= nextUpgradeCost(ctx, firstUpgrade, level + 1) and standInReach(ctx) then
+			return { id = "BuyUpgrade", params = { upgrade = firstUpgrade.displayName }, standUpgradeId = firstUpgrade.id }
+		end
 	end
 
 	local pen = state.pen or {}

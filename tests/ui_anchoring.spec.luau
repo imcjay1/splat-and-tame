@@ -28,4 +28,16 @@ t.test("our own anchors are excluded from bounds", function()
 	t.eq(A.isAnchorName("Base"), false)
 end)
 
+t.test("prompt spec: chest-height anchor over the centre, reach = server radius + the smaller half-extent", function()
+	-- a 12 tall stand whose box centre is at y 5.75 stood on y -0.25
+	local at, reach = A.promptSpec({ X = 10, Y = 5.75, Z = -4 }, { X = 8, Y = 12, Z = 6 }, 9)
+	t.eq(at.x, 10); t.eq(at.z, -4)
+	t.near(at.y, 5.75 - 6 + 3, 1e-9) -- ground + 3, not the box centre
+	t.eq(reach, 12)
+	-- a player on the edge of the server's 9 stud rule is inside the prompt's reach
+	local _, wide = A.promptSpec({ X = 0, Y = 6, Z = 0 }, { X = 5, Y = 12, Z = 20 }, 9)
+	t.eq(wide, 11.5)
+	t.eq(A.isAnchorName("PromptAnchor"), true)
+end)
+
 return t.finish()

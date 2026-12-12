@@ -101,22 +101,31 @@ local function rand(): number
 end
 
 ---------------------------------------------------------------- scanning
-local function findJoint(part: BasePart): (any?, CFrame?)
-	for _, j in part:GetJoints() do
-		if (j:IsA("Motor6D") or j:IsA("Weld")) and j.Part1 == part then
-			return j, (j :: any).C0
+-- BasePart:GetJoints() warns ("not parented to the Workspace or a WorldModel") and returns nothing for a model that
+-- is not in the world yet or lives in a ViewportFrame (QA round 2: about 40 warnings a session). The joints are just
+-- instances, so read them straight off the model: Part1 -> its Motor6D/Weld.
+local function jointsByPart1(model: Model): { [Instance]: any }
+	local map: { [Instance]: any } = {}
+	for _, d in model:GetDescendants() do
+		if d:IsA("Motor6D") or d:IsA("Weld") then
+			local p1 = (d :: any).Part1
+			if p1 ~= nil and map[p1] == nil then
+				map[p1] = d
+			end
 		end
 	end
-	return nil, nil
+	return map
 end
 
 local function scanParts(model: Model): { FxPart }
 	local list: { FxPart } = {}
+	local joints = jointsByPart1(model)
 	for _, d in model:GetDescendants() do
 		if d:IsA("BasePart") then
 			local kind = d:GetAttribute(P.FxKind)
 			if type(kind) == "string" then
-				local joint, c0 = findJoint(d)
+				local joint = joints[d]
+				local c0: CFrame? = if joint then (joint :: any).C0 else nil
 				local period = d:GetAttribute(P.FxPeriod)
 				local offset = d:GetAttribute(P.FxOffset)
 				local amount = d:GetAttribute(P.FxAmount)

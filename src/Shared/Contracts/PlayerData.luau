@@ -26,7 +26,8 @@ export type Quest = {
 	tier: string, -- "easy" | "medium" | "hard" (decides the coin fraction)
 	target: number, -- whole number >= 1 (EarnCoins: coins)
 	progress: number, -- 0..target, only the server writes it
-	fraction: number, -- share of the next gate paid in coins on claim
+	fraction: number, -- share of the next gate the coin reward was priced at (tier fraction)
+	coins: number?, -- 13 Dec QA 2: the coin reward, locked when the quest is drawn (older saves are locked on load)
 	island: string?, -- IslandId for island-scoped quests (tame on this island)
 	bonus: BonusReward?, -- occasional extra: LuckBoost minutes or PetXp amount
 }
@@ -270,7 +271,8 @@ function PlayerData.normaliseQuests(data: any)
 						local progress = if type(q.progress) == "number" and q.progress == q.progress and q.progress > 0 then math.min(q.progress, target) else 0
 						table.insert(out.active, {
 							id = q.id, def = q.def, kind = q.kind, tier = q.tier, target = target, progress = progress,
-							fraction = fraction, island = if type(q.island) == "string" then q.island else nil, bonus = cleanBonus(q.bonus),
+							fraction = fraction, coins = wholeNumber(q.coins, 0, 1e15),
+							island = if type(q.island) == "string" then q.island else nil, bonus = cleanBonus(q.bonus),
 						})
 					end
 				end

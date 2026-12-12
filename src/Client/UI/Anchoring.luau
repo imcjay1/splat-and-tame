@@ -22,7 +22,7 @@ end
 -- Our own anchor parts must not count towards the model's bounds (they sit inside it and would drag a
 -- re-anchor back to the old position).
 function Anchoring.isAnchorName(name: string): boolean
-	return name == "StandAnchor" or name == "InteractAnchor"
+	return name == "StandAnchor" or name == "InteractAnchor" or name == "PromptAnchor"
 end
 
 -- True once every required part name is present (names = {} means any part will do).
@@ -33,6 +33,20 @@ function Anchoring.hasParts(have: { [string]: boolean }, required: { string }): 
 		end
 	end
 	return true
+end
+
+-- Where a walk-up prompt sits and how far it reaches, so it matches the server's rule: the buy handlers measure from the
+-- player to the stand's NEAREST PART (box surface) and allow `radius`, but a ProximityPrompt measures to its anchor.
+-- At the bounding-box centre (y 5.75 on a tall stand) the prompt needed the player within about 7.5 studs of the
+-- stand (QA round 2). The anchor goes to chest height over the stand's centre (the player's root is about 3 studs above
+-- the ground), and the reach is radius + the stand's smaller horizontal half-extent: any point inside it is at most
+-- `radius` from the nearest surface, so the prompt never shows where the server would refuse.
+Anchoring.CHEST = 3
+
+function Anchoring.promptSpec(centre: { X: number, Y: number, Z: number }, size: { X: number, Y: number, Z: number }, radius: number): ({ x: number, y: number, z: number }, number)
+	local ground = centre.Y - size.Y / 2
+	local half = math.min(size.X, size.Z) / 2
+	return { x = centre.X, y = ground + Anchoring.CHEST, z = centre.Z }, radius + half
 end
 
 return Anchoring

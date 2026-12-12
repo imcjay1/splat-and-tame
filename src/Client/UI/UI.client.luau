@@ -93,7 +93,9 @@ Toasts.init(root)
 Banners.init(root)
 Offers.init(root)
 Panels.init(root, {
-	playTame = Cinematics.play,
+	playTame = function(r: any)
+		Cinematics.play(r, true) -- a purchase the player just made, already approved
+	end,
 	coinBurst = function(n: number)
 		Hud.coinBurst(n)
 	end,
@@ -319,8 +321,9 @@ end)
 local reveals = RevealPolicy.new()
 local deferred: { any } = {}
 
+Cinematics.setUiOwnsReveals(true)
 local function playReveal(result: any)
-	Cinematics.play(result)
+	Cinematics.play(result, true)
 	local toast = NotifyPrep.tameToast(result, function(id: string): string?
 		local c = Deps.Config.CreatureById[id]
 		return if c then c.displayName else nil
@@ -373,6 +376,7 @@ task.spawn(function()
 		if open ~= toastsOverPanel then
 			toastsOverPanel = open
 			seatToasts()
+			Toasts.setPanelOpen(open)
 		end
 		if not open then
 			while #deferred > 0 do

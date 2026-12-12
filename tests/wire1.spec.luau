@@ -177,6 +177,8 @@ t.test("next reward: nearest non-coin reward, never the very next gate, rendered
 	t.eq(RM.nextRewardLine(nil, Copy.stage, render), nil)
 	t.eq(RM.nextRewardLine({ { stageId = "x", order = 5, stagesAway = 3, kinds = { "PetSlot" } } }, Copy.stage, render), "Pet slot in 3 stages")
 	t.eq(RM.nextRewardLine({ { stageId = "x", order = 5, stagesAway = 1, kinds = { "Egg", "PetXp" } } }, Copy.stage, render), "Next gate: Free egg and Pet XP")
+	t.eq(RM.nextRewardLine({ { stageId = "x", order = 5, stagesAway = 3, kinds = { "Egg", "Alpha" } } }, Copy.stage, render), "Free egg and an Alpha in 3 stages")
+	t.eq(RM.nextRewardLine({ { stageId = "x", order = 5, stagesAway = 3, kinds = { "Alpha" } } }, Copy.stage, render), "An Alpha in 3 stages")
 	t.eq(RM.nextRewardLine({ { stageId = "x", order = 5, stagesAway = 2, kinds = { "Weird" } } }, Copy.stage, render), nil)
 end)
 

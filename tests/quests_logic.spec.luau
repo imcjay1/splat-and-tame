@@ -361,4 +361,20 @@ t.test("PlayerData: an old save without quests migrates to the defaults, the cli
 	t.eq(cs.firsts, nil)
 end)
 
+t.test("rewardCoins: a locked quest ignores the gate it is handed; lockLegacy caps at the draw-time gate", function()
+	local q = quest("TameHere", 5, { coins = 800 })
+	t.eq(Q.rewardCoins(q, 10000000, 25), 800)
+	t.eq(Q.rewardCoins(q, 0, 25), 800)
+	t.eq(Q.rewardCoins(quest("TameHere", 5, { coins = 3 }), 100, 25), 25, "still floored")
+	local eq = quest("EarnCoins", 300) -- 0.30 x a 1,000 gate
+	local def: any
+	for _, p in Cfg.pool do
+		if p.id == "EarnCoins" then def = p end
+	end
+	t.eq(Q.lockLegacy(eq, def, 1000000, 25), math.floor(eq.fraction * 1000), "capped at the draw-time gate")
+	t.eq(eq.coins, math.floor(eq.fraction * 1000))
+	local cheap = quest("EarnCoins", 300000)
+	t.eq(Q.lockLegacy(cheap, def, 1000, 25), math.max(25, math.floor(cheap.fraction * 1000)), "never raised above the current price")
+end)
+
 return t.finish()

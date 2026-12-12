@@ -6,11 +6,13 @@
 local Players = game:GetService("Players")
 local RunService = game:GetService("RunService")
 
+local ClientState = require(script.Parent.ClientState)
 local Copy = require(script.Parent.Copy)
 local Format = require(script.Parent.Format)
 local Motion = require(script.Parent.Motion)
 local Theme = require(script.Parent.Theme)
 local TierStyle = require(script.Parent.TierStyle)
+local NoticeThrottle = require(script.Parent.NoticeThrottle)
 local ToastQueue = require(script.Parent.ToastQueue)
 local Ui = require(script.Parent.UiKit)
 local Audio = require(script.Parent.Audio)
@@ -31,6 +33,9 @@ local views: { [number]: View } = {}
 local pause = ToastQueue.newPause()
 local pausedAt = 0
 local held: { ToastQueue.Held } = {}
+local throttle = NoticeThrottle.new()
+local panelOpen = false -- a panel is open: one compact row, and only critical toasts; the rest wait in `panelHeld`
+local panelHeld: { ToastQueue.Held } = {}
 
 local function numberFmt(_: string, v: any): string
 	if type(v) == "number" then
@@ -187,6 +192,10 @@ local function reallyShow(key: string, text: string, tone: string, seconds: numb
 end
 
 function Toasts.showText(key: string, text: string, tone: string, seconds: number?, creatureId: string?)
+	if panelOpen and not NoticeThrottle.isCritical(tone) then
+		ToastQueue.hold(panelHeld, { key = key, text = text, tone = tone, seconds = seconds, creatureId = creatureId, count = 1 }, 6)
+		return
+	end
 	if ToastQueue.isPaused(pause) then
 		ToastQueue.hold(held, { key = key, text = text, tone = tone, seconds = seconds, creatureId = creatureId, count = 1 }, 6)
 		return
@@ -221,6 +230,23 @@ function Toasts.setPaused(on: boolean, owner: string?)
 	end
 end
 
+-- A panel opened or closed. Open: non-critical toasts queue (they used to stack over the shop and quest cards). Closed:
+-- the queue shows, oldest first. UI.client calls this from its panel watcher, and re-seats the single compact row.
+function Toasts.setPanelOpen(on: boolean)
+	if panelOpen == on then
+		return
+	end
+	panelOpen = on
+	if on then
+		return
+	end
+	local list = panelHeld
+	panelHeld = {}
+	for _, h in list do
+		Toasts.showText(h.key, h.text, h.tone, h.seconds, h.creatureId)
+	end
+end
+
 -- Rows on screen now, so a tier card can sit below them.
 function Toasts.rowCount(): number
 	return #queue.items
@@ -234,6 +260,14 @@ function Toasts.show(key: string, params: { [string]: any }?)
 		return
 	end
 	local creatureId = if params and type(params.creatureId) == "string" then params.creatureId else nil
+	if key == "PenFull" then
+		-- the server sends this on every tame once the pen is full: once per 30 s, and again when the capacity changes
+		local state = ClientState.get()
+		local cap = if params and type(params.capacity) == "number" then params.capacity elseif state then state.penCapacity or -1 else -1
+		if not NoticeThrottle.allow(throttle, key, tostring(cap), os.clock(), NoticeThrottle.PEN_FULL_SECONDS) then
+			return
+		end
+	end
 	local okC, Celeb = pcall(require, script.Parent.Celebrations)
 	if key == "IslandUnlocked" and okC and not (Celeb :: any).allowUnlock() then
 		return -- a rebirth re-unlocked it: no toast, no ribbon
