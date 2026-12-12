@@ -3,7 +3,9 @@
 
 Budget (world_spec 3.4, hub column): 60k tris, 900 MeshParts, 60 unique meshes, 200 collision, 40 Neon, 20
 transparent, for the plaza and the 8 plots. The underside (shell) is listed separately, like an island shell.
-Plots are kept light: F_Fence pen (no Neon), sign-post upgrade stands (G_Sign_Stage_A), so the 8 plots carry
+Plots: F_Fence pen (no Neon) and four O_UpgradeStand pieces (12 Dec: they replaced the sign-post boards, which read
+as blank white walls round the spawn; they cost about 11k more triangles and 8 Neon parts than the boards, so the
+hub runs over the 60k / 40 Neon budget until the O_UpgradeStand_<n>_Lite pieces are uploaded), so the 8 plots carry
 3 Neon parts each (gift chest, rebirth shrine, Index board) and the plaza keeps its portals, shop and fountain.
 """
 from __future__ import annotations
@@ -16,7 +18,8 @@ import numpy as np
 from ..core import meta, rot, yaw_for, foot, piece_stats
 from ..spec import LAYOUTS
 
-STAND_KIT = "G_Sign_Stage_A"
+STAND_KIT = "O_UpgradeStand_{n}"  # O_UpgradeStand_<n> shows Config.Upgrades standOrder n
+STAND_PALETTE = "Meadow"  # the stands' uploaded textures (no hub-palette bake yet)
 UPGRADES = os.path.join(os.path.dirname(LAYOUTS), "..", "..", "src", "Shared", "Config", "Upgrades.luau")
 
 
@@ -29,10 +32,10 @@ def upgrade_order() -> list[str]:
 
 
 def assign_upgrades(stands: list[dict], spawn: list[float]) -> None:
-    """upgradeId on each plot stand: nearest the spawn pad gets standOrder 1, ties by slot (BuildStages reads it)."""
-    sp = np.array(spawn, float)
-    order = sorted(stands, key=lambda st: (round(float(np.linalg.norm(np.array(st["p"], float) - sp)) * 2), st["slot"]))
-    for st, uid in zip(order, upgrade_order()):
+    """upgradeId on each plot stand: Config.Upgrades standOrder left to right, front to back, as the player sees them
+    from the spawn pad facing the plot front (12 Dec: the old nearest-first rule read Paint, Fire Rate, Range, Pen from
+    the left). The stands are listed in that order already, so slot n gets standOrder n."""
+    for st, uid in zip(sorted(stands, key=lambda st: st["slot"]), upgrade_order()):
         st["upgradeId"] = uid
 
 
@@ -122,9 +125,13 @@ class Hub:
         cells = {1: (-96, -96, (0, 1)), 2: (0, -96, (0, 1)), 3: (96, -96, (0, 1)), 4: (96, 0, (-1, 0)),
                  5: (96, 96, (0, -1)), 6: (0, 96, (0, -1)), 7: (-96, 96, (0, -1)), 8: (-96, 0, (1, 0))}
         local = [("P_SpawnPad_A", 0, -20, 0, "spawn"),
-                 (STAND_KIT, -24, -26, 180, "stand1"), (STAND_KIT, -12, -28, 180, "stand2"),
-                 (STAND_KIT, 12, -28, 180, "stand3"), (STAND_KIT, 24, -26, 180, "stand4"),
-                 ("P_GiftChest_A", -22, -6, 0, "dailyGift"), ("P_RebirthShrine_A", 22, -6, 0, "rebirth"),
+                 # (12 Dec) upgrade stands in two columns either side of the spawn pad, boards facing inward, 16 apart
+                 # (12 let the server's stand radius reach the neighbour), so the first view from the pad is the plaza
+                 # and the islands. Local -x is the player's left facing the front: slot 1 left front, 2 left back,
+                 # 3 right front, 4 right back. The gift chest and rebirth shrine moved back beside the pen.
+                 ("O_UpgradeStand_1", -26, -24, 90, "stand1"), ("O_UpgradeStand_2", -26, -8, 90, "stand2"),
+                 ("O_UpgradeStand_3", 26, -24, 270, "stand3"), ("O_UpgradeStand_4", 26, -8, 270, "stand4"),
+                 ("P_GiftChest_A", -22, 24, 0, "dailyGift"), ("P_RebirthShrine_A", 22, 10, 0, "rebirth"),
                  ("P_IndexBoard_A", -24, 12, 90, "index")]
         plots = {}
         for pid, (cx, cz, front) in cells.items():
@@ -135,12 +142,13 @@ class Hub:
             stands = []
             for k, lx, lz, lyaw, role in local:
                 p = R @ np.array([lx, 0, lz], float) + o
-                pc = self.add(k, p[0], 0, p[2], (lyaw + yaw) % 360, cls="M", plot=f"Plot{pid}", role=role)
+                extra = {"palette": STAND_PALETTE} if role.startswith("stand") else {}
+                pc = self.add(k, p[0], 0, p[2], (lyaw + yaw) % 360, cls="M", plot=f"Plot{pid}", role=role, **extra)
                 if role not in ("penFloor", "spawn"):
                     self.box_for(pc, 0.8, f"Plot{pid} {role}")
                 if role.startswith("stand"):
-                    stands.append({"slot": int(role[-1]), "p": pc["p"], "yaw": pc["yaw"], "kit": STAND_KIT,
-                                   "note": "sign-post stand (SurfaceGui plate faces the plot front)"})
+                    stands.append({"slot": int(role[-1]), "p": pc["p"], "yaw": pc["yaw"], "kit": k,
+                                   "note": "O_UpgradeStand: board faces the lane beside the spawn pad"})
                 else:
                     info[role] = {"p": pc["p"], "yaw": pc["yaw"]}
             assign_upgrades(stands, info["spawn"]["p"])
@@ -203,7 +211,7 @@ class Hub:
             "generator": "tools/voxel/compose/islands/hub.py",
             "notes": [
                 "Plaza: fountain (Golden Flock ring), four island portals (Meadow and Candy on the north side, Crystal west, Storm east), egg shop with four egg stands on the west, the Highest-stage leaderboard on the east.",
-                "Plots: spawn pad at the front, F_Fence pen (26 x 26 P_PenFloor) behind it with a gate, four sign-post upgrade stands across the front, gift chest and rebirth shrine either side, Index board beside the pen, border posts.",
+                "Plots: spawn pad at the front, F_Fence pen (26 x 26 P_PenFloor) behind it with a gate, four O_UpgradeStand pieces in two columns either side of the spawn pad (boards facing inward), gift chest and rebirth shrine beside the pen, Index board beside the pen, border posts.",
                 "The Puff Bridge (rope spans) leaves the north edge between Plot2 and Plot3 (x = +48) and lands on Meadow_01's south rim.",
                 "Pieces are art (solid false); collisionSlabs hold the floor, the bridge and pier decks and one box per prop.",
                 "BuildStages has no hub builder yet: plots map to Workspace.Plots.PlotN with World.PlotParts names (functional.plots).",

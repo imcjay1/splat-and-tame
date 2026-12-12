@@ -5,7 +5,7 @@
  "generator": "tools/voxel/compose/islands/hub.py",
  "notes": [
   "Plaza: fountain (Golden Flock ring), four island portals (Meadow and Candy on the north side, Crystal west, Storm east), egg shop with four egg stands on the west, the Highest-stage leaderboard on the east.",
-  "Plots: spawn pad at the front, F_Fence pen (26 x 26 P_PenFloor) behind it with a gate, four sign-post upgrade stands across the front, gift chest and rebirth shrine either side, Index board beside the pen, border posts.",
+  "Plots: spawn pad at the front, F_Fence pen (26 x 26 P_PenFloor) behind it with a gate, four O_UpgradeStand pieces in two columns either side of the spawn pad (boards facing inward), gift chest and rebirth shrine beside the pen, Index board beside the pen, border posts.",
   "The Puff Bridge (rope spans) leaves the north edge between Plot2 and Plot3 (x = +48) and lands on Meadow_01's south rim.",
   "Pieces are art (solid false); collisionSlabs hold the floor, the bridge and pier decks and one box per prop.",
   "BuildStages has no hub builder yet: plots map to Workspace.Plots.PlotN with World.PlotParts names (functional.plots)."
@@ -2764,63 +2764,67 @@
    "role": "spawn"
   },
   {
-   "kit": "G_Sign_Stage_A",
+   "kit": "O_UpgradeStand_1",
    "p": [
-    -72.0,
+    -70.0,
     0.0,
-    -70.0
+    -72.0
    ],
-   "yaw": 0,
+   "yaw": 270,
    "solid": false,
    "class": "M",
    "plot": "Plot1",
-   "role": "stand1"
+   "role": "stand1",
+   "palette": "Meadow"
   },
   {
-   "kit": "G_Sign_Stage_A",
+   "kit": "O_UpgradeStand_2",
    "p": [
-    -84.0,
+    -70.0,
     0.0,
-    -68.0
+    -88.0
    ],
-   "yaw": 0,
+   "yaw": 270,
    "solid": false,
    "class": "M",
    "plot": "Plot1",
-   "role": "stand2"
+   "role": "stand2",
+   "palette": "Meadow"
   },
   {
-   "kit": "G_Sign_Stage_A",
+   "kit": "O_UpgradeStand_3",
    "p": [
-    -108.0,
+    -122.0,
     0.0,
-    -68.0
+    -72.0
    ],
-   "yaw": 0,
+   "yaw": 90,
    "solid": false,
    "class": "M",
    "plot": "Plot1",
-   "role": "stand3"
+   "role": "stand3",
+   "palette": "Meadow"
   },
   {
-   "kit": "G_Sign_Stage_A",
+   "kit": "O_UpgradeStand_4",
    "p": [
-    -120.0,
+    -122.0,
     0.0,
-    -70.0
+    -88.0
    ],
-   "yaw": 0,
+   "yaw": 90,
    "solid": false,
    "class": "M",
    "plot": "Plot1",
-   "role": "stand4"
+   "role": "stand4",
+   "palette": "Meadow"
   },
   {
    "kit": "P_GiftChest_A",
    "p": [
     -74.0,
     0.0,
-    -90.0
+    -120.0
    ],
    "yaw": 180,
    "solid": false,
@@ -2833,7 +2837,7 @@
    "p": [
     -118.0,
     0.0,
-    -90.0
+    -106.0
    ],
    "yaw": 180,
    "solid": false,
@@ -3084,63 +3088,67 @@
    "role": "spawn"
   },
   {
-   "kit": "G_Sign_Stage_A",
+   "kit": "O_UpgradeStand_1",
    "p": [
-    24.0,
+    26.0,
     0.0,
-    -70.0
+    -72.0
    ],
-   "yaw": 0,
+   "yaw": 270,
    "solid": false,
    "class": "M",
    "plot": "Plot2",
-   "role": "stand1"
+   "role": "stand1",
+   "palette": "Meadow"
   },
   {
-   "kit": "G_Sign_Stage_A",
+   "kit": "O_UpgradeStand_2",
    "p": [
-    12.0,
+    26.0,
     0.0,
-    -68.0
+    -88.0
    ],
-   "yaw": 0,
+   "yaw": 270,
    "solid": false,
    "class": "M",
    "plot": "Plot2",
-   "role": "stand2"
+   "role": "stand2",
+   "palette": "Meadow"
   },
   {
-   "kit": "G_Sign_Stage_A",
+   "kit": "O_UpgradeStand_3",
    "p": [
-    -12.0,
+    -26.0,
     0.0,
-    -68.0
+    -72.0
    ],
-   "yaw": 0,
+   "yaw": 90,
    "solid": false,
    "class": "M",
    "plot": "Plot2",
-   "role": "stand3"
+   "role": "stand3",
+   "palette": "Meadow"
   },
   {
-   "kit": "G_Sign_Stage_A",
+   "kit": "O_UpgradeStand_4",
    "p": [
-    -24.0,
+    -26.0,
     0.0,
-    -70.0
+    -88.0
    ],
-   "yaw": 0,
+   "yaw": 90,
    "solid": false,
    "class": "M",
    "plot": "Plot2",
-   "role": "stand4"
+   "role": "stand4",
+   "palette": "Meadow"
   },
   {
    "kit": "P_GiftChest_A",
    "p": [
     22.0,
     0.0,
-    -90.0
+    -120.0
    ],
    "yaw": 180,
    "solid": false,
@@ -3153,7 +3161,7 @@
    "p": [
     -22.0,
     0.0,
-    -90.0
+    -106.0
    ],
    "yaw": 180,
    "solid": false,
@@ -3404,63 +3412,67 @@
    "role": "spawn"
   },
   {
-   "kit": "G_Sign_Stage_A",
+   "kit": "O_UpgradeStand_1",
    "p": [
-    120.0,
+    122.0,
     0.0,
-    -70.0
+    -72.0
    ],
-   "yaw": 0,
+   "yaw": 270,
    "solid": false,
    "class": "M",
    "plot": "Plot3",
-   "role": "stand1"
+   "role": "stand1",
+   "palette": "Meadow"
   },
   {
-   "kit": "G_Sign_Stage_A",
+   "kit": "O_UpgradeStand_2",
    "p": [
-    108.0,
+    122.0,
     0.0,
-    -68.0
+    -88.0
    ],
-   "yaw": 0,
+   "yaw": 270,
    "solid": false,
    "class": "M",
    "plot": "Plot3",
-   "role": "stand2"
+   "role": "stand2",
+   "palette": "Meadow"
   },
   {
-   "kit": "G_Sign_Stage_A",
+   "kit": "O_UpgradeStand_3",
    "p": [
-    84.0,
+    70.0,
     0.0,
-    -68.0
+    -72.0
    ],
-   "yaw": 0,
+   "yaw": 90,
    "solid": false,
    "class": "M",
    "plot": "Plot3",
-   "role": "stand3"
+   "role": "stand3",
+   "palette": "Meadow"
   },
   {
-   "kit": "G_Sign_Stage_A",
+   "kit": "O_UpgradeStand_4",
    "p": [
-    72.0,
+    70.0,
     0.0,
-    -70.0
+    -88.0
    ],
-   "yaw": 0,
+   "yaw": 90,
    "solid": false,
    "class": "M",
    "plot": "Plot3",
-   "role": "stand4"
+   "role": "stand4",
+   "palette": "Meadow"
   },
   {
    "kit": "P_GiftChest_A",
    "p": [
     118.0,
     0.0,
-    -90.0
+    -120.0
    ],
    "yaw": 180,
    "solid": false,
@@ -3473,7 +3485,7 @@
    "p": [
     74.0,
     0.0,
-    -90.0
+    -106.0
    ],
    "yaw": 180,
    "solid": false,
@@ -3724,61 +3736,65 @@
    "role": "spawn"
   },
   {
-   "kit": "G_Sign_Stage_A",
+   "kit": "O_UpgradeStand_1",
    "p": [
-    70.0,
+    72.0,
     0.0,
-    24.0
+    26.0
    ],
-   "yaw": 270,
+   "yaw": 180,
    "solid": false,
    "class": "M",
    "plot": "Plot4",
-   "role": "stand1"
+   "role": "stand1",
+   "palette": "Meadow"
   },
   {
-   "kit": "G_Sign_Stage_A",
+   "kit": "O_UpgradeStand_2",
    "p": [
-    68.0,
+    88.0,
     0.0,
-    12.0
+    26.0
    ],
-   "yaw": 270,
+   "yaw": 180,
    "solid": false,
    "class": "M",
    "plot": "Plot4",
-   "role": "stand2"
+   "role": "stand2",
+   "palette": "Meadow"
   },
   {
-   "kit": "G_Sign_Stage_A",
+   "kit": "O_UpgradeStand_3",
    "p": [
-    68.0,
+    72.0,
     0.0,
-    -12.0
+    -26.0
    ],
-   "yaw": 270,
+   "yaw": 0,
    "solid": false,
    "class": "M",
    "plot": "Plot4",
-   "role": "stand3"
+   "role": "stand3",
+   "palette": "Meadow"
   },
   {
-   "kit": "G_Sign_Stage_A",
+   "kit": "O_UpgradeStand_4",
    "p": [
-    70.0,
+    88.0,
     0.0,
-    -24.0
+    -26.0
    ],
-   "yaw": 270,
+   "yaw": 0,
    "solid": false,
    "class": "M",
    "plot": "Plot4",
-   "role": "stand4"
+   "role": "stand4",
+   "palette": "Meadow"
   },
   {
    "kit": "P_GiftChest_A",
    "p": [
-    90.0,
+    120.0,
     0.0,
     22.0
    ],
@@ -3791,7 +3807,7 @@
   {
    "kit": "P_RebirthShrine_A",
    "p": [
-    90.0,
+    106.0,
     0.0,
     -22.0
    ],
@@ -4044,63 +4060,67 @@
    "role": "spawn"
   },
   {
-   "kit": "G_Sign_Stage_A",
+   "kit": "O_UpgradeStand_1",
    "p": [
-    72.0,
+    70.0,
     0.0,
-    70.0
+    72.0
    ],
-   "yaw": 180,
+   "yaw": 90,
    "solid": false,
    "class": "M",
    "plot": "Plot5",
-   "role": "stand1"
+   "role": "stand1",
+   "palette": "Meadow"
   },
   {
-   "kit": "G_Sign_Stage_A",
+   "kit": "O_UpgradeStand_2",
    "p": [
-    84.0,
+    70.0,
     0.0,
-    68.0
+    88.0
    ],
-   "yaw": 180,
+   "yaw": 90,
    "solid": false,
    "class": "M",
    "plot": "Plot5",
-   "role": "stand2"
+   "role": "stand2",
+   "palette": "Meadow"
   },
   {
-   "kit": "G_Sign_Stage_A",
+   "kit": "O_UpgradeStand_3",
    "p": [
-    108.0,
+    122.0,
     0.0,
-    68.0
+    72.0
    ],
-   "yaw": 180,
+   "yaw": 270,
    "solid": false,
    "class": "M",
    "plot": "Plot5",
-   "role": "stand3"
+   "role": "stand3",
+   "palette": "Meadow"
   },
   {
-   "kit": "G_Sign_Stage_A",
+   "kit": "O_UpgradeStand_4",
    "p": [
-    120.0,
+    122.0,
     0.0,
-    70.0
+    88.0
    ],
-   "yaw": 180,
+   "yaw": 270,
    "solid": false,
    "class": "M",
    "plot": "Plot5",
-   "role": "stand4"
+   "role": "stand4",
+   "palette": "Meadow"
   },
   {
    "kit": "P_GiftChest_A",
    "p": [
     74.0,
     0.0,
-    90.0
+    120.0
    ],
    "yaw": 0,
    "solid": false,
@@ -4113,7 +4133,7 @@
    "p": [
     118.0,
     0.0,
-    90.0
+    106.0
    ],
    "yaw": 0,
    "solid": false,
@@ -4364,63 +4384,67 @@
    "role": "spawn"
   },
   {
-   "kit": "G_Sign_Stage_A",
+   "kit": "O_UpgradeStand_1",
    "p": [
-    -24.0,
+    -26.0,
     0.0,
-    70.0
+    72.0
    ],
-   "yaw": 180,
+   "yaw": 90,
    "solid": false,
    "class": "M",
    "plot": "Plot6",
-   "role": "stand1"
+   "role": "stand1",
+   "palette": "Meadow"
   },
   {
-   "kit": "G_Sign_Stage_A",
+   "kit": "O_UpgradeStand_2",
    "p": [
-    -12.0,
+    -26.0,
     0.0,
-    68.0
+    88.0
    ],
-   "yaw": 180,
+   "yaw": 90,
    "solid": false,
    "class": "M",
    "plot": "Plot6",
-   "role": "stand2"
+   "role": "stand2",
+   "palette": "Meadow"
   },
   {
-   "kit": "G_Sign_Stage_A",
+   "kit": "O_UpgradeStand_3",
    "p": [
-    12.0,
+    26.0,
     0.0,
-    68.0
+    72.0
    ],
-   "yaw": 180,
+   "yaw": 270,
    "solid": false,
    "class": "M",
    "plot": "Plot6",
-   "role": "stand3"
+   "role": "stand3",
+   "palette": "Meadow"
   },
   {
-   "kit": "G_Sign_Stage_A",
+   "kit": "O_UpgradeStand_4",
    "p": [
-    24.0,
+    26.0,
     0.0,
-    70.0
+    88.0
    ],
-   "yaw": 180,
+   "yaw": 270,
    "solid": false,
    "class": "M",
    "plot": "Plot6",
-   "role": "stand4"
+   "role": "stand4",
+   "palette": "Meadow"
   },
   {
    "kit": "P_GiftChest_A",
    "p": [
     -22.0,
     0.0,
-    90.0
+    120.0
    ],
    "yaw": 0,
    "solid": false,
@@ -4433,7 +4457,7 @@
    "p": [
     22.0,
     0.0,
-    90.0
+    106.0
    ],
    "yaw": 0,
    "solid": false,
@@ -4684,63 +4708,67 @@
    "role": "spawn"
   },
   {
-   "kit": "G_Sign_Stage_A",
+   "kit": "O_UpgradeStand_1",
    "p": [
-    -120.0,
+    -122.0,
     0.0,
-    70.0
+    72.0
    ],
-   "yaw": 180,
+   "yaw": 90,
    "solid": false,
    "class": "M",
    "plot": "Plot7",
-   "role": "stand1"
+   "role": "stand1",
+   "palette": "Meadow"
   },
   {
-   "kit": "G_Sign_Stage_A",
+   "kit": "O_UpgradeStand_2",
    "p": [
-    -108.0,
+    -122.0,
     0.0,
-    68.0
+    88.0
    ],
-   "yaw": 180,
+   "yaw": 90,
    "solid": false,
    "class": "M",
    "plot": "Plot7",
-   "role": "stand2"
+   "role": "stand2",
+   "palette": "Meadow"
   },
   {
-   "kit": "G_Sign_Stage_A",
+   "kit": "O_UpgradeStand_3",
    "p": [
-    -84.0,
+    -70.0,
     0.0,
-    68.0
+    72.0
    ],
-   "yaw": 180,
+   "yaw": 270,
    "solid": false,
    "class": "M",
    "plot": "Plot7",
-   "role": "stand3"
+   "role": "stand3",
+   "palette": "Meadow"
   },
   {
-   "kit": "G_Sign_Stage_A",
+   "kit": "O_UpgradeStand_4",
    "p": [
-    -72.0,
+    -70.0,
     0.0,
-    70.0
+    88.0
    ],
-   "yaw": 180,
+   "yaw": 270,
    "solid": false,
    "class": "M",
    "plot": "Plot7",
-   "role": "stand4"
+   "role": "stand4",
+   "palette": "Meadow"
   },
   {
    "kit": "P_GiftChest_A",
    "p": [
     -118.0,
     0.0,
-    90.0
+    120.0
    ],
    "yaw": 0,
    "solid": false,
@@ -4753,7 +4781,7 @@
    "p": [
     -74.0,
     0.0,
-    90.0
+    106.0
    ],
    "yaw": 0,
    "solid": false,
@@ -5004,61 +5032,65 @@
    "role": "spawn"
   },
   {
-   "kit": "G_Sign_Stage_A",
+   "kit": "O_UpgradeStand_1",
    "p": [
-    -70.0,
+    -72.0,
     0.0,
-    -24.0
+    -26.0
    ],
-   "yaw": 90,
+   "yaw": 0,
    "solid": false,
    "class": "M",
    "plot": "Plot8",
-   "role": "stand1"
+   "role": "stand1",
+   "palette": "Meadow"
   },
   {
-   "kit": "G_Sign_Stage_A",
+   "kit": "O_UpgradeStand_2",
    "p": [
-    -68.0,
+    -88.0,
     0.0,
-    -12.0
+    -26.0
    ],
-   "yaw": 90,
+   "yaw": 0,
    "solid": false,
    "class": "M",
    "plot": "Plot8",
-   "role": "stand2"
+   "role": "stand2",
+   "palette": "Meadow"
   },
   {
-   "kit": "G_Sign_Stage_A",
+   "kit": "O_UpgradeStand_3",
    "p": [
-    -68.0,
+    -72.0,
     0.0,
-    12.0
+    26.0
    ],
-   "yaw": 90,
+   "yaw": 180,
    "solid": false,
    "class": "M",
    "plot": "Plot8",
-   "role": "stand3"
+   "role": "stand3",
+   "palette": "Meadow"
   },
   {
-   "kit": "G_Sign_Stage_A",
+   "kit": "O_UpgradeStand_4",
    "p": [
-    -70.0,
+    -88.0,
     0.0,
-    24.0
+    26.0
    ],
-   "yaw": 90,
+   "yaw": 180,
    "solid": false,
    "class": "M",
    "plot": "Plot8",
-   "role": "stand4"
+   "role": "stand4",
+   "palette": "Meadow"
   },
   {
    "kit": "P_GiftChest_A",
    "p": [
-    -90.0,
+    -120.0,
     0.0,
     -22.0
    ],
@@ -5071,7 +5103,7 @@
   {
    "kit": "P_RebirthShrine_A",
    "p": [
-    -90.0,
+    -106.0,
     0.0,
     22.0
    ],
@@ -5680,56 +5712,56 @@
   {
    "tag": "prop",
    "c": [
-    -72.0,
-    5.0,
-    -70.0
+    -70.0,
+    6.0,
+    -72.0
    ],
    "s": [
-    8.8,
-    10.0,
-    2.0
+    4.8,
+    12.0,
+    6.4
    ],
    "note": "Plot1 stand1"
   },
   {
    "tag": "prop",
    "c": [
-    -84.0,
-    5.0,
-    -68.0
+    -70.0,
+    6.0,
+    -88.0
    ],
    "s": [
-    8.8,
-    10.0,
-    2.0
+    4.8,
+    12.0,
+    6.4
    ],
    "note": "Plot1 stand2"
   },
   {
    "tag": "prop",
    "c": [
-    -108.0,
-    5.0,
-    -68.0
+    -122.0,
+    6.0,
+    -72.0
    ],
    "s": [
-    8.8,
-    10.0,
-    2.0
+    4.8,
+    12.0,
+    6.4
    ],
    "note": "Plot1 stand3"
   },
   {
    "tag": "prop",
    "c": [
-    -120.0,
-    5.0,
-    -70.0
+    -122.0,
+    6.0,
+    -88.0
    ],
    "s": [
-    8.8,
-    10.0,
-    2.0
+    4.8,
+    12.0,
+    6.4
    ],
    "note": "Plot1 stand4"
   },
@@ -5738,7 +5770,7 @@
    "c": [
     -74.0,
     4.5,
-    -90.0
+    -120.0
    ],
    "s": [
     4.8,
@@ -5752,7 +5784,7 @@
    "c": [
     -118.0,
     10.0,
-    -90.0
+    -106.0
    ],
    "s": [
     4.8,
@@ -5848,56 +5880,56 @@
   {
    "tag": "prop",
    "c": [
-    24.0,
-    5.0,
-    -70.0
+    26.0,
+    6.0,
+    -72.0
    ],
    "s": [
-    8.8,
-    10.0,
-    2.0
+    4.8,
+    12.0,
+    6.4
    ],
    "note": "Plot2 stand1"
   },
   {
    "tag": "prop",
    "c": [
-    12.0,
-    5.0,
-    -68.0
+    26.0,
+    6.0,
+    -88.0
    ],
    "s": [
-    8.8,
-    10.0,
-    2.0
+    4.8,
+    12.0,
+    6.4
    ],
    "note": "Plot2 stand2"
   },
   {
    "tag": "prop",
    "c": [
-    -12.0,
-    5.0,
-    -68.0
+    -26.0,
+    6.0,
+    -72.0
    ],
    "s": [
-    8.8,
-    10.0,
-    2.0
+    4.8,
+    12.0,
+    6.4
    ],
    "note": "Plot2 stand3"
   },
   {
    "tag": "prop",
    "c": [
-    -24.0,
-    5.0,
-    -70.0
+    -26.0,
+    6.0,
+    -88.0
    ],
    "s": [
-    8.8,
-    10.0,
-    2.0
+    4.8,
+    12.0,
+    6.4
    ],
    "note": "Plot2 stand4"
   },
@@ -5906,7 +5938,7 @@
    "c": [
     22.0,
     4.5,
-    -90.0
+    -120.0
    ],
    "s": [
     4.8,
@@ -5920,7 +5952,7 @@
    "c": [
     -22.0,
     10.0,
-    -90.0
+    -106.0
    ],
    "s": [
     4.8,
@@ -6016,56 +6048,56 @@
   {
    "tag": "prop",
    "c": [
-    120.0,
-    5.0,
-    -70.0
+    122.0,
+    6.0,
+    -72.0
    ],
    "s": [
-    8.8,
-    10.0,
-    2.0
+    4.8,
+    12.0,
+    6.4
    ],
    "note": "Plot3 stand1"
   },
   {
    "tag": "prop",
    "c": [
-    108.0,
-    5.0,
-    -68.0
+    122.0,
+    6.0,
+    -88.0
    ],
    "s": [
-    8.8,
-    10.0,
-    2.0
+    4.8,
+    12.0,
+    6.4
    ],
    "note": "Plot3 stand2"
   },
   {
    "tag": "prop",
    "c": [
-    84.0,
-    5.0,
-    -68.0
+    70.0,
+    6.0,
+    -72.0
    ],
    "s": [
-    8.8,
-    10.0,
-    2.0
+    4.8,
+    12.0,
+    6.4
    ],
    "note": "Plot3 stand3"
   },
   {
    "tag": "prop",
    "c": [
-    72.0,
-    5.0,
-    -70.0
+    70.0,
+    6.0,
+    -88.0
    ],
    "s": [
-    8.8,
-    10.0,
-    2.0
+    4.8,
+    12.0,
+    6.4
    ],
    "note": "Plot3 stand4"
   },
@@ -6074,7 +6106,7 @@
    "c": [
     118.0,
     4.5,
-    -90.0
+    -120.0
    ],
    "s": [
     4.8,
@@ -6088,7 +6120,7 @@
    "c": [
     74.0,
     10.0,
-    -90.0
+    -106.0
    ],
    "s": [
     4.8,
@@ -6184,63 +6216,63 @@
   {
    "tag": "prop",
    "c": [
-    70.0,
-    5.0,
-    24.0
+    72.0,
+    6.0,
+    26.0
    ],
    "s": [
-    2.0,
-    10.0,
-    8.8
+    6.4,
+    12.0,
+    4.8
    ],
    "note": "Plot4 stand1"
   },
   {
    "tag": "prop",
    "c": [
-    68.0,
-    5.0,
-    12.0
+    88.0,
+    6.0,
+    26.0
    ],
    "s": [
-    2.0,
-    10.0,
-    8.8
+    6.4,
+    12.0,
+    4.8
    ],
    "note": "Plot4 stand2"
   },
   {
    "tag": "prop",
    "c": [
-    68.0,
-    5.0,
-    -12.0
+    72.0,
+    6.0,
+    -26.0
    ],
    "s": [
-    2.0,
-    10.0,
-    8.8
+    6.4,
+    12.0,
+    4.8
    ],
    "note": "Plot4 stand3"
   },
   {
    "tag": "prop",
    "c": [
-    70.0,
-    5.0,
-    -24.0
+    88.0,
+    6.0,
+    -26.0
    ],
    "s": [
-    2.0,
-    10.0,
-    8.8
+    6.4,
+    12.0,
+    4.8
    ],
    "note": "Plot4 stand4"
   },
   {
    "tag": "prop",
    "c": [
-    90.0,
+    120.0,
     4.5,
     22.0
    ],
@@ -6254,7 +6286,7 @@
   {
    "tag": "prop",
    "c": [
-    90.0,
+    106.0,
     10.0,
     -22.0
    ],
@@ -6352,56 +6384,56 @@
   {
    "tag": "prop",
    "c": [
-    72.0,
-    5.0,
-    70.0
+    70.0,
+    6.0,
+    72.0
    ],
    "s": [
-    8.8,
-    10.0,
-    2.0
+    4.8,
+    12.0,
+    6.4
    ],
    "note": "Plot5 stand1"
   },
   {
    "tag": "prop",
    "c": [
-    84.0,
-    5.0,
-    68.0
+    70.0,
+    6.0,
+    88.0
    ],
    "s": [
-    8.8,
-    10.0,
-    2.0
+    4.8,
+    12.0,
+    6.4
    ],
    "note": "Plot5 stand2"
   },
   {
    "tag": "prop",
    "c": [
-    108.0,
-    5.0,
-    68.0
+    122.0,
+    6.0,
+    72.0
    ],
    "s": [
-    8.8,
-    10.0,
-    2.0
+    4.8,
+    12.0,
+    6.4
    ],
    "note": "Plot5 stand3"
   },
   {
    "tag": "prop",
    "c": [
-    120.0,
-    5.0,
-    70.0
+    122.0,
+    6.0,
+    88.0
    ],
    "s": [
-    8.8,
-    10.0,
-    2.0
+    4.8,
+    12.0,
+    6.4
    ],
    "note": "Plot5 stand4"
   },
@@ -6410,7 +6442,7 @@
    "c": [
     74.0,
     4.5,
-    90.0
+    120.0
    ],
    "s": [
     4.8,
@@ -6424,7 +6456,7 @@
    "c": [
     118.0,
     10.0,
-    90.0
+    106.0
    ],
    "s": [
     4.8,
@@ -6520,56 +6552,56 @@
   {
    "tag": "prop",
    "c": [
-    -24.0,
-    5.0,
-    70.0
+    -26.0,
+    6.0,
+    72.0
    ],
    "s": [
-    8.8,
-    10.0,
-    2.0
+    4.8,
+    12.0,
+    6.4
    ],
    "note": "Plot6 stand1"
   },
   {
    "tag": "prop",
    "c": [
-    -12.0,
-    5.0,
-    68.0
+    -26.0,
+    6.0,
+    88.0
    ],
    "s": [
-    8.8,
-    10.0,
-    2.0
+    4.8,
+    12.0,
+    6.4
    ],
    "note": "Plot6 stand2"
   },
   {
    "tag": "prop",
    "c": [
-    12.0,
-    5.0,
-    68.0
+    26.0,
+    6.0,
+    72.0
    ],
    "s": [
-    8.8,
-    10.0,
-    2.0
+    4.8,
+    12.0,
+    6.4
    ],
    "note": "Plot6 stand3"
   },
   {
    "tag": "prop",
    "c": [
-    24.0,
-    5.0,
-    70.0
+    26.0,
+    6.0,
+    88.0
    ],
    "s": [
-    8.8,
-    10.0,
-    2.0
+    4.8,
+    12.0,
+    6.4
    ],
    "note": "Plot6 stand4"
   },
@@ -6578,7 +6610,7 @@
    "c": [
     -22.0,
     4.5,
-    90.0
+    120.0
    ],
    "s": [
     4.8,
@@ -6592,7 +6624,7 @@
    "c": [
     22.0,
     10.0,
-    90.0
+    106.0
    ],
    "s": [
     4.8,
@@ -6688,56 +6720,56 @@
   {
    "tag": "prop",
    "c": [
-    -120.0,
-    5.0,
-    70.0
+    -122.0,
+    6.0,
+    72.0
    ],
    "s": [
-    8.8,
-    10.0,
-    2.0
+    4.8,
+    12.0,
+    6.4
    ],
    "note": "Plot7 stand1"
   },
   {
    "tag": "prop",
    "c": [
-    -108.0,
-    5.0,
-    68.0
+    -122.0,
+    6.0,
+    88.0
    ],
    "s": [
-    8.8,
-    10.0,
-    2.0
+    4.8,
+    12.0,
+    6.4
    ],
    "note": "Plot7 stand2"
   },
   {
    "tag": "prop",
    "c": [
-    -84.0,
-    5.0,
-    68.0
+    -70.0,
+    6.0,
+    72.0
    ],
    "s": [
-    8.8,
-    10.0,
-    2.0
+    4.8,
+    12.0,
+    6.4
    ],
    "note": "Plot7 stand3"
   },
   {
    "tag": "prop",
    "c": [
-    -72.0,
-    5.0,
-    70.0
+    -70.0,
+    6.0,
+    88.0
    ],
    "s": [
-    8.8,
-    10.0,
-    2.0
+    4.8,
+    12.0,
+    6.4
    ],
    "note": "Plot7 stand4"
   },
@@ -6746,7 +6778,7 @@
    "c": [
     -118.0,
     4.5,
-    90.0
+    120.0
    ],
    "s": [
     4.8,
@@ -6760,7 +6792,7 @@
    "c": [
     -74.0,
     10.0,
-    90.0
+    106.0
    ],
    "s": [
     4.8,
@@ -6856,63 +6888,63 @@
   {
    "tag": "prop",
    "c": [
-    -70.0,
-    5.0,
-    -24.0
+    -72.0,
+    6.0,
+    -26.0
    ],
    "s": [
-    2.0,
-    10.0,
-    8.8
+    6.4,
+    12.0,
+    4.8
    ],
    "note": "Plot8 stand1"
   },
   {
    "tag": "prop",
    "c": [
-    -68.0,
-    5.0,
-    -12.0
+    -88.0,
+    6.0,
+    -26.0
    ],
    "s": [
-    2.0,
-    10.0,
-    8.8
+    6.4,
+    12.0,
+    4.8
    ],
    "note": "Plot8 stand2"
   },
   {
    "tag": "prop",
    "c": [
-    -68.0,
-    5.0,
-    12.0
+    -72.0,
+    6.0,
+    26.0
    ],
    "s": [
-    2.0,
-    10.0,
-    8.8
+    6.4,
+    12.0,
+    4.8
    ],
    "note": "Plot8 stand3"
   },
   {
    "tag": "prop",
    "c": [
-    -70.0,
-    5.0,
-    24.0
+    -88.0,
+    6.0,
+    26.0
    ],
    "s": [
-    2.0,
-    10.0,
-    8.8
+    6.4,
+    12.0,
+    4.8
    ],
    "note": "Plot8 stand4"
   },
   {
    "tag": "prop",
    "c": [
-    -90.0,
+    -120.0,
     4.5,
     -22.0
    ],
@@ -6926,7 +6958,7 @@
   {
    "tag": "prop",
    "c": [
-    -90.0,
+    -106.0,
     10.0,
     22.0
    ],
@@ -7174,7 +7206,7 @@
      "p": [
       -74.0,
       0.0,
-      -90.0
+      -120.0
      ],
      "yaw": 180
     },
@@ -7182,7 +7214,7 @@
      "p": [
       -118.0,
       0.0,
-      -90.0
+      -106.0
      ],
      "yaw": 180
     },
@@ -7198,49 +7230,49 @@
      {
       "slot": 1,
       "p": [
-       -72.0,
+       -70.0,
        0.0,
-       -70.0
+       -72.0
       ],
-      "yaw": 0,
-      "kit": "G_Sign_Stage_A",
-      "note": "sign-post stand (SurfaceGui plate faces the plot front)",
-      "upgradeId": "PaintStrength"
+      "yaw": 270,
+      "kit": "O_UpgradeStand_1",
+      "note": "O_UpgradeStand: board faces the lane beside the spawn pad",
+      "upgradeId": "FireRate"
      },
      {
       "slot": 2,
       "p": [
-       -84.0,
+       -70.0,
        0.0,
-       -68.0
+       -88.0
       ],
-      "yaw": 0,
-      "kit": "G_Sign_Stage_A",
-      "note": "sign-post stand (SurfaceGui plate faces the plot front)",
-      "upgradeId": "FireRate"
+      "yaw": 270,
+      "kit": "O_UpgradeStand_2",
+      "note": "O_UpgradeStand: board faces the lane beside the spawn pad",
+      "upgradeId": "BlasterRange"
      },
      {
       "slot": 3,
       "p": [
-       -108.0,
+       -122.0,
        0.0,
-       -68.0
+       -72.0
       ],
-      "yaw": 0,
-      "kit": "G_Sign_Stage_A",
-      "note": "sign-post stand (SurfaceGui plate faces the plot front)",
-      "upgradeId": "BlasterRange"
+      "yaw": 90,
+      "kit": "O_UpgradeStand_3",
+      "note": "O_UpgradeStand: board faces the lane beside the spawn pad",
+      "upgradeId": "PaintStrength"
      },
      {
       "slot": 4,
       "p": [
-       -120.0,
+       -122.0,
        0.0,
-       -70.0
+       -88.0
       ],
-      "yaw": 0,
-      "kit": "G_Sign_Stage_A",
-      "note": "sign-post stand (SurfaceGui plate faces the plot front)",
+      "yaw": 90,
+      "kit": "O_UpgradeStand_4",
+      "note": "O_UpgradeStand: board faces the lane beside the spawn pad",
       "upgradeId": "PenSpace"
      }
     ],
@@ -7296,7 +7328,7 @@
      "p": [
       22.0,
       0.0,
-      -90.0
+      -120.0
      ],
      "yaw": 180
     },
@@ -7304,7 +7336,7 @@
      "p": [
       -22.0,
       0.0,
-      -90.0
+      -106.0
      ],
      "yaw": 180
     },
@@ -7320,49 +7352,49 @@
      {
       "slot": 1,
       "p": [
-       24.0,
+       26.0,
        0.0,
-       -70.0
+       -72.0
       ],
-      "yaw": 0,
-      "kit": "G_Sign_Stage_A",
-      "note": "sign-post stand (SurfaceGui plate faces the plot front)",
-      "upgradeId": "PaintStrength"
+      "yaw": 270,
+      "kit": "O_UpgradeStand_1",
+      "note": "O_UpgradeStand: board faces the lane beside the spawn pad",
+      "upgradeId": "FireRate"
      },
      {
       "slot": 2,
       "p": [
-       12.0,
+       26.0,
        0.0,
-       -68.0
+       -88.0
       ],
-      "yaw": 0,
-      "kit": "G_Sign_Stage_A",
-      "note": "sign-post stand (SurfaceGui plate faces the plot front)",
-      "upgradeId": "FireRate"
+      "yaw": 270,
+      "kit": "O_UpgradeStand_2",
+      "note": "O_UpgradeStand: board faces the lane beside the spawn pad",
+      "upgradeId": "BlasterRange"
      },
      {
       "slot": 3,
       "p": [
-       -12.0,
+       -26.0,
        0.0,
-       -68.0
+       -72.0
       ],
-      "yaw": 0,
-      "kit": "G_Sign_Stage_A",
-      "note": "sign-post stand (SurfaceGui plate faces the plot front)",
-      "upgradeId": "BlasterRange"
+      "yaw": 90,
+      "kit": "O_UpgradeStand_3",
+      "note": "O_UpgradeStand: board faces the lane beside the spawn pad",
+      "upgradeId": "PaintStrength"
      },
      {
       "slot": 4,
       "p": [
-       -24.0,
+       -26.0,
        0.0,
-       -70.0
+       -88.0
       ],
-      "yaw": 0,
-      "kit": "G_Sign_Stage_A",
-      "note": "sign-post stand (SurfaceGui plate faces the plot front)",
+      "yaw": 90,
+      "kit": "O_UpgradeStand_4",
+      "note": "O_UpgradeStand: board faces the lane beside the spawn pad",
       "upgradeId": "PenSpace"
      }
     ],
@@ -7418,7 +7450,7 @@
      "p": [
       118.0,
       0.0,
-      -90.0
+      -120.0
      ],
      "yaw": 180
     },
@@ -7426,7 +7458,7 @@
      "p": [
       74.0,
       0.0,
-      -90.0
+      -106.0
      ],
      "yaw": 180
     },
@@ -7442,49 +7474,49 @@
      {
       "slot": 1,
       "p": [
-       120.0,
+       122.0,
        0.0,
-       -70.0
+       -72.0
       ],
-      "yaw": 0,
-      "kit": "G_Sign_Stage_A",
-      "note": "sign-post stand (SurfaceGui plate faces the plot front)",
-      "upgradeId": "PaintStrength"
+      "yaw": 270,
+      "kit": "O_UpgradeStand_1",
+      "note": "O_UpgradeStand: board faces the lane beside the spawn pad",
+      "upgradeId": "FireRate"
      },
      {
       "slot": 2,
       "p": [
-       108.0,
+       122.0,
        0.0,
-       -68.0
+       -88.0
       ],
-      "yaw": 0,
-      "kit": "G_Sign_Stage_A",
-      "note": "sign-post stand (SurfaceGui plate faces the plot front)",
-      "upgradeId": "FireRate"
+      "yaw": 270,
+      "kit": "O_UpgradeStand_2",
+      "note": "O_UpgradeStand: board faces the lane beside the spawn pad",
+      "upgradeId": "BlasterRange"
      },
      {
       "slot": 3,
       "p": [
-       84.0,
+       70.0,
        0.0,
-       -68.0
+       -72.0
       ],
-      "yaw": 0,
-      "kit": "G_Sign_Stage_A",
-      "note": "sign-post stand (SurfaceGui plate faces the plot front)",
-      "upgradeId": "BlasterRange"
+      "yaw": 90,
+      "kit": "O_UpgradeStand_3",
+      "note": "O_UpgradeStand: board faces the lane beside the spawn pad",
+      "upgradeId": "PaintStrength"
      },
      {
       "slot": 4,
       "p": [
-       72.0,
+       70.0,
        0.0,
-       -70.0
+       -88.0
       ],
-      "yaw": 0,
-      "kit": "G_Sign_Stage_A",
-      "note": "sign-post stand (SurfaceGui plate faces the plot front)",
+      "yaw": 90,
+      "kit": "O_UpgradeStand_4",
+      "note": "O_UpgradeStand: board faces the lane beside the spawn pad",
       "upgradeId": "PenSpace"
      }
     ],
@@ -7538,7 +7570,7 @@
     },
     "dailyGift": {
      "p": [
-      90.0,
+      120.0,
       0.0,
       22.0
      ],
@@ -7546,7 +7578,7 @@
     },
     "rebirth": {
      "p": [
-      90.0,
+      106.0,
       0.0,
       -22.0
      ],
@@ -7564,49 +7596,49 @@
      {
       "slot": 1,
       "p": [
-       70.0,
+       72.0,
        0.0,
-       24.0
+       26.0
       ],
-      "yaw": 270,
-      "kit": "G_Sign_Stage_A",
-      "note": "sign-post stand (SurfaceGui plate faces the plot front)",
-      "upgradeId": "PaintStrength"
+      "yaw": 180,
+      "kit": "O_UpgradeStand_1",
+      "note": "O_UpgradeStand: board faces the lane beside the spawn pad",
+      "upgradeId": "FireRate"
      },
      {
       "slot": 2,
       "p": [
-       68.0,
+       88.0,
        0.0,
-       12.0
+       26.0
       ],
-      "yaw": 270,
-      "kit": "G_Sign_Stage_A",
-      "note": "sign-post stand (SurfaceGui plate faces the plot front)",
-      "upgradeId": "FireRate"
+      "yaw": 180,
+      "kit": "O_UpgradeStand_2",
+      "note": "O_UpgradeStand: board faces the lane beside the spawn pad",
+      "upgradeId": "BlasterRange"
      },
      {
       "slot": 3,
       "p": [
-       68.0,
+       72.0,
        0.0,
-       -12.0
+       -26.0
       ],
-      "yaw": 270,
-      "kit": "G_Sign_Stage_A",
-      "note": "sign-post stand (SurfaceGui plate faces the plot front)",
-      "upgradeId": "BlasterRange"
+      "yaw": 0,
+      "kit": "O_UpgradeStand_3",
+      "note": "O_UpgradeStand: board faces the lane beside the spawn pad",
+      "upgradeId": "PaintStrength"
      },
      {
       "slot": 4,
       "p": [
-       70.0,
+       88.0,
        0.0,
-       -24.0
+       -26.0
       ],
-      "yaw": 270,
-      "kit": "G_Sign_Stage_A",
-      "note": "sign-post stand (SurfaceGui plate faces the plot front)",
+      "yaw": 0,
+      "kit": "O_UpgradeStand_4",
+      "note": "O_UpgradeStand: board faces the lane beside the spawn pad",
       "upgradeId": "PenSpace"
      }
     ],
@@ -7662,7 +7694,7 @@
      "p": [
       74.0,
       0.0,
-      90.0
+      120.0
      ],
      "yaw": 0
     },
@@ -7670,7 +7702,7 @@
      "p": [
       118.0,
       0.0,
-      90.0
+      106.0
      ],
      "yaw": 0
     },
@@ -7686,49 +7718,49 @@
      {
       "slot": 1,
       "p": [
-       72.0,
+       70.0,
        0.0,
-       70.0
+       72.0
       ],
-      "yaw": 180,
-      "kit": "G_Sign_Stage_A",
-      "note": "sign-post stand (SurfaceGui plate faces the plot front)",
-      "upgradeId": "PaintStrength"
+      "yaw": 90,
+      "kit": "O_UpgradeStand_1",
+      "note": "O_UpgradeStand: board faces the lane beside the spawn pad",
+      "upgradeId": "FireRate"
      },
      {
       "slot": 2,
       "p": [
-       84.0,
+       70.0,
        0.0,
-       68.0
+       88.0
       ],
-      "yaw": 180,
-      "kit": "G_Sign_Stage_A",
-      "note": "sign-post stand (SurfaceGui plate faces the plot front)",
-      "upgradeId": "FireRate"
+      "yaw": 90,
+      "kit": "O_UpgradeStand_2",
+      "note": "O_UpgradeStand: board faces the lane beside the spawn pad",
+      "upgradeId": "BlasterRange"
      },
      {
       "slot": 3,
       "p": [
-       108.0,
+       122.0,
        0.0,
-       68.0
+       72.0
       ],
-      "yaw": 180,
-      "kit": "G_Sign_Stage_A",
-      "note": "sign-post stand (SurfaceGui plate faces the plot front)",
-      "upgradeId": "BlasterRange"
+      "yaw": 270,
+      "kit": "O_UpgradeStand_3",
+      "note": "O_UpgradeStand: board faces the lane beside the spawn pad",
+      "upgradeId": "PaintStrength"
      },
      {
       "slot": 4,
       "p": [
-       120.0,
+       122.0,
        0.0,
-       70.0
+       88.0
       ],
-      "yaw": 180,
-      "kit": "G_Sign_Stage_A",
-      "note": "sign-post stand (SurfaceGui plate faces the plot front)",
+      "yaw": 270,
+      "kit": "O_UpgradeStand_4",
+      "note": "O_UpgradeStand: board faces the lane beside the spawn pad",
       "upgradeId": "PenSpace"
      }
     ],
@@ -7784,7 +7816,7 @@
      "p": [
       -22.0,
       0.0,
-      90.0
+      120.0
      ],
      "yaw": 0
     },
@@ -7792,7 +7824,7 @@
      "p": [
       22.0,
       0.0,
-      90.0
+      106.0
      ],
      "yaw": 0
     },
@@ -7808,49 +7840,49 @@
      {
       "slot": 1,
       "p": [
-       -24.0,
+       -26.0,
        0.0,
-       70.0
+       72.0
       ],
-      "yaw": 180,
-      "kit": "G_Sign_Stage_A",
-      "note": "sign-post stand (SurfaceGui plate faces the plot front)",
-      "upgradeId": "PaintStrength"
+      "yaw": 90,
+      "kit": "O_UpgradeStand_1",
+      "note": "O_UpgradeStand: board faces the lane beside the spawn pad",
+      "upgradeId": "FireRate"
      },
      {
       "slot": 2,
       "p": [
-       -12.0,
+       -26.0,
        0.0,
-       68.0
+       88.0
       ],
-      "yaw": 180,
-      "kit": "G_Sign_Stage_A",
-      "note": "sign-post stand (SurfaceGui plate faces the plot front)",
-      "upgradeId": "FireRate"
+      "yaw": 90,
+      "kit": "O_UpgradeStand_2",
+      "note": "O_UpgradeStand: board faces the lane beside the spawn pad",
+      "upgradeId": "BlasterRange"
      },
      {
       "slot": 3,
       "p": [
-       12.0,
+       26.0,
        0.0,
-       68.0
+       72.0
       ],
-      "yaw": 180,
-      "kit": "G_Sign_Stage_A",
-      "note": "sign-post stand (SurfaceGui plate faces the plot front)",
-      "upgradeId": "BlasterRange"
+      "yaw": 270,
+      "kit": "O_UpgradeStand_3",
+      "note": "O_UpgradeStand: board faces the lane beside the spawn pad",
+      "upgradeId": "PaintStrength"
      },
      {
       "slot": 4,
       "p": [
-       24.0,
+       26.0,
        0.0,
-       70.0
+       88.0
       ],
-      "yaw": 180,
-      "kit": "G_Sign_Stage_A",
-      "note": "sign-post stand (SurfaceGui plate faces the plot front)",
+      "yaw": 270,
+      "kit": "O_UpgradeStand_4",
+      "note": "O_UpgradeStand: board faces the lane beside the spawn pad",
       "upgradeId": "PenSpace"
      }
     ],
@@ -7906,7 +7938,7 @@
      "p": [
       -118.0,
       0.0,
-      90.0
+      120.0
      ],
      "yaw": 0
     },
@@ -7914,7 +7946,7 @@
      "p": [
       -74.0,
       0.0,
-      90.0
+      106.0
      ],
      "yaw": 0
     },
@@ -7930,49 +7962,49 @@
      {
       "slot": 1,
       "p": [
-       -120.0,
+       -122.0,
        0.0,
-       70.0
+       72.0
       ],
-      "yaw": 180,
-      "kit": "G_Sign_Stage_A",
-      "note": "sign-post stand (SurfaceGui plate faces the plot front)",
-      "upgradeId": "PaintStrength"
+      "yaw": 90,
+      "kit": "O_UpgradeStand_1",
+      "note": "O_UpgradeStand: board faces the lane beside the spawn pad",
+      "upgradeId": "FireRate"
      },
      {
       "slot": 2,
       "p": [
-       -108.0,
+       -122.0,
        0.0,
-       68.0
+       88.0
       ],
-      "yaw": 180,
-      "kit": "G_Sign_Stage_A",
-      "note": "sign-post stand (SurfaceGui plate faces the plot front)",
-      "upgradeId": "FireRate"
+      "yaw": 90,
+      "kit": "O_UpgradeStand_2",
+      "note": "O_UpgradeStand: board faces the lane beside the spawn pad",
+      "upgradeId": "BlasterRange"
      },
      {
       "slot": 3,
       "p": [
-       -84.0,
+       -70.0,
        0.0,
-       68.0
+       72.0
       ],
-      "yaw": 180,
-      "kit": "G_Sign_Stage_A",
-      "note": "sign-post stand (SurfaceGui plate faces the plot front)",
-      "upgradeId": "BlasterRange"
+      "yaw": 270,
+      "kit": "O_UpgradeStand_3",
+      "note": "O_UpgradeStand: board faces the lane beside the spawn pad",
+      "upgradeId": "PaintStrength"
      },
      {
       "slot": 4,
       "p": [
-       -72.0,
+       -70.0,
        0.0,
-       70.0
+       88.0
       ],
-      "yaw": 180,
-      "kit": "G_Sign_Stage_A",
-      "note": "sign-post stand (SurfaceGui plate faces the plot front)",
+      "yaw": 270,
+      "kit": "O_UpgradeStand_4",
+      "note": "O_UpgradeStand: board faces the lane beside the spawn pad",
       "upgradeId": "PenSpace"
      }
     ],
@@ -8026,7 +8058,7 @@
     },
     "dailyGift": {
      "p": [
-      -90.0,
+      -120.0,
       0.0,
       -22.0
      ],
@@ -8034,7 +8066,7 @@
     },
     "rebirth": {
      "p": [
-      -90.0,
+      -106.0,
       0.0,
       22.0
      ],
@@ -8052,49 +8084,49 @@
      {
       "slot": 1,
       "p": [
-       -70.0,
+       -72.0,
        0.0,
-       -24.0
+       -26.0
       ],
-      "yaw": 90,
-      "kit": "G_Sign_Stage_A",
-      "note": "sign-post stand (SurfaceGui plate faces the plot front)",
-      "upgradeId": "PaintStrength"
+      "yaw": 0,
+      "kit": "O_UpgradeStand_1",
+      "note": "O_UpgradeStand: board faces the lane beside the spawn pad",
+      "upgradeId": "FireRate"
      },
      {
       "slot": 2,
       "p": [
-       -68.0,
+       -88.0,
        0.0,
-       -12.0
+       -26.0
       ],
-      "yaw": 90,
-      "kit": "G_Sign_Stage_A",
-      "note": "sign-post stand (SurfaceGui plate faces the plot front)",
-      "upgradeId": "FireRate"
+      "yaw": 0,
+      "kit": "O_UpgradeStand_2",
+      "note": "O_UpgradeStand: board faces the lane beside the spawn pad",
+      "upgradeId": "BlasterRange"
      },
      {
       "slot": 3,
       "p": [
-       -68.0,
+       -72.0,
        0.0,
-       12.0
+       26.0
       ],
-      "yaw": 90,
-      "kit": "G_Sign_Stage_A",
-      "note": "sign-post stand (SurfaceGui plate faces the plot front)",
-      "upgradeId": "BlasterRange"
+      "yaw": 180,
+      "kit": "O_UpgradeStand_3",
+      "note": "O_UpgradeStand: board faces the lane beside the spawn pad",
+      "upgradeId": "PaintStrength"
      },
      {
       "slot": 4,
       "p": [
-       -70.0,
+       -88.0,
        0.0,
-       24.0
+       26.0
       ],
-      "yaw": 90,
-      "kit": "G_Sign_Stage_A",
-      "note": "sign-post stand (SurfaceGui plate faces the plot front)",
+      "yaw": 180,
+      "kit": "O_UpgradeStand_4",
+      "note": "O_UpgradeStand: board faces the lane beside the spawn pad",
       "upgradeId": "PenSpace"
      }
     ],
