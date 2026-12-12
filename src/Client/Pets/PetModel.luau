@@ -54,13 +54,28 @@ end
 -- The part list is walked once: pets never collide, are never queried by the blaster, and are
 -- welded to the root so one CFrame write moves the whole thing (the same trick the server rig uses).
 local function prepare(model: Model, root: BasePart)
+	-- The model is a fresh clone, not in the Workspace yet, so BasePart:GetJoints() would warn for every part and
+	-- return nothing (QA round 2). Read the joint instances directly: any part named by a Motor6D, Weld or
+	-- WeldConstraint is already attached and gets no extra weld.
+	local jointed: { [Instance]: boolean } = {}
+	for _, d in model:GetDescendants() do
+		if d:IsA("Motor6D") or d:IsA("Weld") or d:IsA("ManualWeld") or d:IsA("WeldConstraint") then
+			local j: any = d
+			if j.Part0 ~= nil then
+				jointed[j.Part0] = true
+			end
+			if j.Part1 ~= nil then
+				jointed[j.Part1] = true
+			end
+		end
+	end
 	for _, d in model:GetDescendants() do
 		if d:IsA("BasePart") then
 			d.CanCollide = false
 			d.CanTouch = false
 			d.CanQuery = false -- the blaster and aim assist must never hit a pet
 			if d ~= root then
-				if #d:GetJoints() == 0 then
+				if not jointed[d] then
 					local weld = Instance.new("WeldConstraint")
 					weld.Part0 = root
 					weld.Part1 = d
