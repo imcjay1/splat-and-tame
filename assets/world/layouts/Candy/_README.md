@@ -50,3 +50,13 @@ and counts only props of 2 studs or more. Rebuilt kit entries and the manifest a
 - Planting: a lane of matched props down both sides of the path, a bed round each set-piece, and fill that places clumps (a centrepiece with low satellites) instead of single props.
 - Shell: `candy_a` and `candy_ab` `rock` ramp changed from yellow to strawberry rose, so the underside and stage cliffs read as layered cake.
 - Candy_09 bounce pads use ballistic launch vectors; Candy_10 sails sit 8.5 studs out on the hub socket; Candy_18 rope bridge origin y 3 (groundY 9) with deck and rail slabs.
+
+## v4 polish (12 Dec 2026)
+- `ZONES` were looked up by StageId but keyed by number, so v3 laid no accent zone (only `patch()` ones); fixed. Zones
+  and lawns keep the outer rim tiles.
+- `lawn()` + `blob()`: second lawn tones as plain tiles carrying another area palette (`pieces[].palette`), e.g. mint
+  `Candy_Bb` meadows on Candy_01, _02, _04 and _09; wafer-tile plazas; cookie stepping stones (`stones()`).
+- Underside layers from `PARAMS["underside_layers"]`: strawberry rim (Candy_A), chocolate middle ring (Candy_C),
+  vanilla core and keels (Candy_E).
+- Gate views: Candy_07 and Candy_16 Marshmallow Gates arch the second path leg (60 studs out, whole in the first view);
+  Candy_04's front reed beds moved into the lagoon. Review sheet: `_review_v4.png`.

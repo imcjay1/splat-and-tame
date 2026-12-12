@@ -36,3 +36,9 @@ No set-piece KitId family is used on more than two stages.
 - Collision follows the composer's format: terrain is art, floors and walls are merged into `collisionSlabs`.
 - Gates use `G_GateArch_Crystal`. Stage 20's crown pieces are `landmarkAssembly` references only; `Islands.Crystal.Landmark` is built from `L_GlassCrown`.
 - Neon stays at 19 or fewer per stage: crystal L, M, lamps and pylons are counted, S crystals and bushes are Neon-free.
+
+## v4 polish (12 Dec 2026)
+- Gate views: Crystal_01's Prism Arch stands free past the turn (82 studs in), Crystal_05's giant crystal sits 80 in and
+  26 off the axis, Crystal_10's outpost moved to the north lawn; each first view now shows the stage and its whole
+  set-piece. Review sheet: `_review_v4.png`.
+- Crystal_06: `lagoon()` lays a staggered seven-tile lagoon under the Frozen Falls with `shore()` dressing.

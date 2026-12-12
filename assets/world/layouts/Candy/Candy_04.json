@@ -1238,9 +1238,9 @@
   {
    "kit": "C_LicoriceReeds_A",
    "p": [
-    14.0,
+    56.0,
     -2.0,
-    36.0
+    24.0
    ],
    "yaw": 270,
    "solid": false,
@@ -1316,9 +1316,9 @@
   {
    "kit": "C_LicoriceReeds_C",
    "p": [
-    4.0,
+    36.0,
     -2.0,
-    36.0
+    -40.0
    ],
    "yaw": 0,
    "solid": false,
@@ -1457,48 +1457,81 @@
    "class": "L"
   },
   {
+   "kit": "C_Lollipop_L_A",
+   "p": [
+    -7.0,
+    0.0,
+    -31.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "XL"
+  },
+  {
    "kit": "C_Lollipop_L_B",
    "p": [
-    29.0,
+    17.0,
     0.0,
-    43.0
+    41.0
    ],
    "yaw": 90,
    "solid": false,
    "class": "XL"
   },
   {
-   "kit": "C_SprinkleScatter_B",
+   "kit": "C_Lollipop_L_C",
    "p": [
-    -7.0,
+    -9.0,
     0.0,
-    5.0
+    7.0
    ],
-   "yaw": 180,
+   "yaw": 0,
+   "solid": false,
+   "class": "XL"
+  },
+  {
+   "kit": "C_SprinkleScatter_A",
+   "p": [
+    32.0,
+    0.0,
+    41.0
+   ],
+   "yaw": 270,
    "solid": false,
    "class": "S"
   },
   {
-   "kit": "C_SprinkleScatter_C",
+   "kit": "C_SprinkleScatter_B",
    "p": [
-    -11.0,
+    34.0,
     0.0,
-    8.0
+    40.0
    ],
    "yaw": 90,
    "solid": false,
    "class": "S"
   },
   {
-   "kit": "C_LicoriceReeds_C",
+   "kit": "C_SprinkleScatter_C",
    "p": [
-    29.0,
-    -2.0,
-    -45.0
+    -7.0,
+    0.0,
+    34.0
    ],
    "yaw": 270,
    "solid": false,
-   "class": "L"
+   "class": "S"
+  },
+  {
+   "kit": "C_SprinkleScatter_A",
+   "p": [
+    38.0,
+    0.0,
+    44.0
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "S"
   }
  ],
  "collisionSlabs": [
@@ -1743,9 +1776,23 @@
   {
    "tag": "prop",
    "c": [
-    29.0,
+    -7.0,
     6.0,
-    43.0
+    -31.0
+   ],
+   "s": [
+    3.0,
+    12.0,
+    3.0
+   ],
+   "note": "C_Lollipop_L_A"
+  },
+  {
+   "tag": "prop",
+   "c": [
+    17.0,
+    6.0,
+    41.0
    ],
    "s": [
     3.0,
@@ -1753,6 +1800,20 @@
     3.0
    ],
    "note": "C_Lollipop_L_B"
+  },
+  {
+   "tag": "prop",
+   "c": [
+    -9.0,
+    6.0,
+    7.0
+   ],
+   "s": [
+    3.0,
+    12.0,
+    3.0
+   ],
+   "note": "C_Lollipop_L_C"
   },
   {
    "tag": "ground",

@@ -488,9 +488,9 @@ def ring_round(s, x, z, r, pool, n=6, y=None):
 
 
 def finish(s, groves=None, small=SPRINKLES, n_small=10, patches=None, n_patches=0, fill=("C_GumdropBush_M_A", "C_ChocolateRock_M_A"),
-           spawn=None, budget=37500, target=0.10, tufts=None, lane=None, bed=BUSH_S, lane_off=12):
+           spawn=None, budget=37500, target=0.10, tufts=None, lane=None, bed=BUSH_S, lane_off=12, lane_skip=()):
     if lane:
-        avenue(s, lane, off=lane_off)
+        avenue(s, lane, off=lane_off, skip=lane_skip)
     for (hx, hz, hk) in s.heroes[:1]:
         w, h_, d = foot(hk)
         ring_round(s, hx, hz, max(w, d) / 2 + 6, bed, n=6, y=s.h_at(hx, hz))
@@ -635,17 +635,20 @@ def candy_04(spec):
         s.slab([x, -1, z], [10, 1.5, 10], "ground", "raft")
         s.rects.append((x - 6, z - 6, x + 6, z + 6))
     s.chest(38, -26, 270, y=0.5)
-    for n, (x, z) in enumerate(((16, -34), (50, -8), (52, 6), (14, 36), (30, 26), (50, 40), (22, -22), (52, -44), (40, 14))):
+    # (v4) two reed beds that stood 18 and 23 studs from the gate eye moved out into the lagoon
+    for n, (x, z) in enumerate(((16, -34), (50, -8), (52, 6), (56, 24), (30, 26), (50, 40), (22, -22), (52, -44), (40, 14))):
         s.prop("C_LicoriceReeds_" + "ABC"[n % 3], x, z, 90 * (n % 4), solid=False, force=True, y=-2)
     s.waypoint(-14, 44)
     s.vista("W", along=-8, width=36)
     s.occ.append((26, -8, 12))
-    dress(s, [("C_LicoriceReeds_B", 58, 36, None, -2), ("C_LicoriceReeds_A", 52, -40, None, -2), ("C_LicoriceReeds_C", 4, 36, None, -2),
+    dress(s, [("C_LicoriceReeds_B", 58, 36, None, -2), ("C_LicoriceReeds_A", 52, -40, None, -2), ("C_LicoriceReeds_C", 36, -40, None, -2),
               ("C_LemonSliceRaft_C", 50, 20, None, -1), ("C_LemonSliceRaft_B", 10, -30, None, -1),
               ("C_CandyCane_Post_A", -14, 14), ("C_CandyCane_Post_B", -14, -14), ("C_Lollipop_M_A", -22, 30),
               ("D_Bench_A", -22, -22, 90), ("D_BalloonCluster_A", -22, 8), ("C_GumdropBush_L_A", -44, 30)])
     trees(s, TREES, [(-52, -48), (-52, 54), (-16, -50), (-24, 52)])
-    return finish(s, lane=POPS_M, groves=(3, POPS_L, BUSH_M), fill=("C_GumdropBush_M_A", "C_ChocolateRock_M_A"), n_small=6)
+    # the avenue's first pair would put a lollipop 18 studs in front of the gate eye
+    return finish(s, lane=POPS_M, groves=(3, POPS_L, BUSH_M), fill=("C_GumdropBush_M_A", "C_ChocolateRock_M_A"), n_small=6,
+                  lane_skip=(0,))
 
 
 def candy_05(spec):
@@ -719,7 +722,9 @@ def candy_07(spec):
     s.ground()
     s.borders()
     s.lay_path([(3, 6), (3, 5), (3, 4), (3, 3), (4, 3), (5, 3), (6, 3)], "A", "S", "E")
-    hero(s, "C_MarshmallowGate_A", 0, 18, 0, col=[{"c": [-11, 17, 0], "s": [6, 34, 8]}, {"c": [11, 17, 0], "s": [6, 34, 8]}])
+    # (v4) the Marshmallow Gate arches the east leg, 60 studs from the gate eye and to one side, so the first view is
+    # the meadow with the whole gate in it (astride the north leg 38 studs in, its legs filled the view)
+    hero(s, "C_MarshmallowGate_A", 30, 0, 90, col=[{"c": [0, 17, -11], "s": [8, 34, 6]}, {"c": [0, 17, 11], "s": [8, 34, 6]}])
     s.func["flockNest"] = {"p": [-40, 4, -24]}
     s.waypoint(24, 40)
     s.vista("N", along=-4, width=40)
@@ -949,13 +954,15 @@ def candy_16(spec):
     s.ground()
     s.borders()
     s.lay_path([(6, 3), (5, 3), (4, 3), (3, 3), (3, 2), (3, 1), (3, 0)], "A", "E", "N")
-    hero(s, "C_MarshmallowGate_B", 28, 0, 90, col=[{"c": [0, 17, -11], "s": [8, 34, 6]}, {"c": [0, 17, 11], "s": [8, 34, 6]}])
+    # (v4) the Marshmallow Gate arches the north leg, 60 studs from the gate eye and to one side, so the first view is
+    # the market with the whole gate in it (astride the east leg 28 studs in, only its legs showed)
+    hero(s, "C_MarshmallowGate_B", 0, -26, 0, col=[{"c": [-11, 17, 0], "s": [6, 34, 8]}, {"c": [11, 17, 0], "s": [6, 34, 8]}])
     s.waypoint(-30, -22)
     s.vista("S", along=34, width=36)
     s.chest(-52, 52, 90, y=4)
     for n, (x, z) in enumerate(((-40, 44), (-16, 44), (-44, 24), (-16, 56))):
         s.prop(["C_BonbonStall_A", "C_BonbonStall_B", "C_BonbonStall_C", "C_BonbonStall_A"][n], x, z, 180 if n < 2 else 90, force=True, y=4, cls="L")
-    dress(s, [("D_Bunting_A", 44, -16, 90), ("D_Bunting_B", 44, 16, 90), ("D_MarketStall_A", 40, -34), ("D_MarketStall_B", 40, 30, 180),
+    dress(s, [("D_MarketStall_A", 40, -34), ("D_MarketStall_B", 40, 30, 180),
               ("D_MarketCart_A", -30, -30), ("D_Barrels_A", -50, -20), ("D_Crates_A", 14, 40), ("C_MacaronStool_Table_A", 54, 12),
               ("C_MacaronStool_Stool_A", 50, 4), ("C_MacaronStool_Stool_B", 50, 22), ("C_CandyJar_B", -40, -44)])
     trees(s, TREES, [(52, -52), (-54, -54), (-20, -54)])

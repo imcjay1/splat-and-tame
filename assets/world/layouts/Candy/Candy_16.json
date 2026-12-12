@@ -1134,11 +1134,11 @@
   {
    "kit": "C_MarshmallowGate_B",
    "p": [
-    28.0,
     0.0,
-    0.0
+    0.0,
+    -26.0
    ],
-   "yaw": 90,
+   "yaw": 0,
    "solid": false,
    "class": "XL",
    "role": "setPiece"
@@ -1269,6 +1269,50 @@
   {
    "kit": "C_Lollipop_M_A",
    "p": [
+    32.0,
+    0.0,
+    -12.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "L"
+  },
+  {
+   "kit": "C_CandyJar_B",
+   "p": [
+    32.0,
+    0.0,
+    12.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "L"
+  },
+  {
+   "kit": "C_CandyJar_B",
+   "p": [
+    16.0,
+    0.0,
+    -12.0
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "L"
+  },
+  {
+   "kit": "C_Lollipop_M_A",
+   "p": [
+    16.0,
+    0.0,
+    12.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "L"
+  },
+  {
+   "kit": "C_Lollipop_M_A",
+   "p": [
     -12.0,
     0.0,
     0.0
@@ -1278,88 +1322,55 @@
    "class": "L"
   },
   {
-   "kit": "C_CandyJar_B",
-   "p": [
-    -12.0,
-    0.0,
-    -16.0
-   ],
-   "yaw": 0,
-   "solid": false,
-   "class": "L"
-  },
-  {
-   "kit": "C_Lollipop_M_A",
-   "p": [
-    12.0,
-    0.0,
-    -16.0
-   ],
-   "yaw": 270,
-   "solid": false,
-   "class": "L"
-  },
-  {
-   "kit": "C_GumdropBush_S_B",
-   "p": [
-    30.0,
-    0.0,
-    20.0
-   ],
-   "yaw": 0,
-   "solid": false,
-   "class": "M"
-  },
-  {
    "kit": "C_GumdropBush_S_C",
    "p": [
-    12.0,
+    -16.0,
     0.0,
-    12.0
+    -14.0
    ],
    "yaw": 0,
    "solid": false,
    "class": "M"
   },
   {
-   "kit": "C_GumdropBush_S_B",
+   "kit": "C_GumdropBush_S_A",
    "p": [
-    26.0,
+    -18.0,
     0.0,
-    -20.0
-   ],
-   "yaw": 0,
-   "solid": false,
-   "class": "M"
-  },
-  {
-   "kit": "C_GumdropBush_S_C",
-   "p": [
-    44.0,
-    0.0,
-    -12.0
+    -34.0
    ],
    "yaw": 180,
    "solid": false,
    "class": "M"
   },
   {
-   "kit": "C_Lollipop_M_A",
+   "kit": "C_GumdropBush_S_C",
    "p": [
-    23.0,
+    16.0,
     0.0,
-    -43.0
+    -38.0
    ],
-   "yaw": 270,
+   "yaw": 90,
+   "solid": false,
+   "class": "M"
+  },
+  {
+   "kit": "C_Lollipop_M_B",
+   "p": [
+    11.0,
+    0.0,
+    29.0
+   ],
+   "yaw": 90,
    "solid": false,
    "class": "L"
   },
   {
    "kit": "C_Lollipop_M_A",
    "p": [
-    -45.0,
+    -47.0,
     0.0,
-    -31.0
+    -1.0
    ],
    "yaw": 180,
    "solid": false,
@@ -1399,18 +1410,18 @@
    "class": "S"
   },
   {
-   "kit": "C_SprinkleScatter_C",
+   "kit": "C_SprinkleScatter_A",
    "p": [
-    -37.0,
+    31.0,
     0.0,
-    -5.0
+    24.0
    ],
-   "yaw": 270,
+   "yaw": 90,
    "solid": false,
    "class": "S"
   },
   {
-   "kit": "C_WaferCap_B",
+   "kit": "C_WaferCap_A",
    "p": [
     44.0,
     0.0,
@@ -1421,24 +1432,24 @@
    "class": "M"
   },
   {
-   "kit": "D_Crates_A",
+   "kit": "C_GumdropBush_M_A",
    "p": [
-    -46.0,
+    45.0,
     0.0,
-    -7.0
+    15.0
    ],
-   "yaw": 270,
+   "yaw": 0,
    "solid": false,
-   "class": "L"
+   "class": "M"
   },
   {
    "kit": "C_GumdropBush_M_A",
    "p": [
-    8.0,
+    -45.0,
     0.0,
-    45.0
+    -25.0
    ],
-   "yaw": 0,
+   "yaw": 90,
    "solid": false,
    "class": "M"
   }
@@ -1503,9 +1514,9 @@
   {
    "tag": "prop",
    "c": [
+    -11.0,
     17.0,
-    17.0,
-    -0.0
+    -26.0
    ],
    "s": [
     6.0,
@@ -1517,9 +1528,9 @@
   {
    "tag": "prop",
    "c": [
-    39.0,
+    11.0,
     17.0,
-    0.0
+    -26.0
    ],
    "s": [
     6.0,
@@ -1587,23 +1598,23 @@
   {
    "tag": "prop",
    "c": [
-    23.0,
+    11.0,
     6.0,
-    -43.0
+    29.0
    ],
    "s": [
     2.0,
     12.0,
     2.0
    ],
-   "note": "C_Lollipop_M_A"
+   "note": "C_Lollipop_M_B"
   },
   {
    "tag": "prop",
    "c": [
-    -45.0,
+    -47.0,
     6.0,
-    -31.0
+    -1.0
    ],
    "s": [
     2.0,

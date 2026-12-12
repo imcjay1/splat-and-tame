@@ -516,8 +516,10 @@ def meadow_16(spec):
     s = Stage(spec, "Meadow_16")
     s.notes = ["Kite Hill: an +8 hill with the kite tower, kites, and bounce pads up three floating sky ledges; the chest is on the top ledge.",
                "The west edge looks 75 studs straight down onto Burrow Green (fenced)."]
-    s.raise_rect(3, 4, 6, 6, 8)
-    s.steps(2, 5, (1, 0)); s.steps(4, 3, (0, 1)); s.steps(7, 5, (-1, 0))
+    # (v4) the hill is pulled back a tile from the east gate and the path: its corner stood 11 studs from the gate eye
+    # and filled half the first view
+    s.raise_rect(3, 5, 5, 6, 8)
+    s.steps(2, 5, (1, 0)); s.steps(4, 4, (0, 1)); s.steps(6, 5, (-1, 0))
     s.ground()
     s.borders(drop="fence")
     s.lay_path([(6, 3), (5, 3), (4, 3), (3, 3), (3, 2)], "A", "E", None)
@@ -539,7 +541,9 @@ def meadow_16(spec):
     for k, x, y, z in (("K_Cloud_L_B", 20, -110, 82), ("K_Cloud_M_E", -30, -80, 76)):
         s.add(k, x, y, z, 0, cls="border")
     trees(s, ["N_Tree_Puff_M_A", "N_Tree_Blossom_M_A"], [(-50, 50), (52, -48), (-20, -48), (10, -40)])
-    return finish(s, groves=(4, ["N_Tree_Puff_M_A", "N_Tree_Blossom_M_A"], ["N_Bush_M_A", "N_Bush_S_A"]))
+    # patches B and C only: A has no meadow_db texture (a new palette would be a new upload)
+    return finish(s, groves=(4, ["N_Tree_Puff_M_A", "N_Tree_Blossom_M_A"], ["N_Bush_M_A", "N_Bush_S_A"]),
+                  patches=PATCHES[1:])
 
 
 def meadow_17(spec):
