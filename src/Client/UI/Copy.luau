@@ -80,7 +80,9 @@ Copy.codeToKey = {
 -- Goal card lines (one line each). ids match Goals.current.
 Copy.goals = {
 	FirstTame = "Tag the glowing creature",
-	Tame3 = "Tame 3 to start opening stages",
+	CrossBridge = "Cross the Puff Bridge",
+	Tame3 = "Tame {n} to open {stage}",
+	EquipPet = "Equip your first pet",
 	BuyUpgrade = "Buy {upgrade} at the glowing stand",
 	PenSpace = "Pen full. Buy Pen Space",
 	TamesFor = "Tame {n} creatures to open {stage}",
@@ -102,6 +104,8 @@ Copy.needs = {
 }
 
 Copy.hud = {
+	buffNames = { Coins = "Coins", Luck = "Luck", Paint = "Paint", Speed = "Speed", Reach = "Reach" },
+	buffMore = "+{n} more",
 	pen = "Pen {count}/{cap}",
 	penFull = "Pen full",
 	income = "+{rate}/s",
@@ -281,6 +285,8 @@ Copy.stage = {
 	rewardPetSlot = "New pet slot",
 	rewardAlpha = "An Alpha is waiting",
 	rewardBadge = "New badge",
+	gives = "Gives: ",
+	slotIn = "Next pet slot in {n} stages",
 	-- gate sign
 	signOpen = "Tap to open",
 	signReady = "Ready to open",

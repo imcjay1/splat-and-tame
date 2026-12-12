@@ -12,6 +12,7 @@ local Deps = require(script.Parent.Deps)
 local Format = require(script.Parent.Format)
 local Layout = require(script.Parent.Layout)
 local Motion = require(script.Parent.Motion)
+local RewardAdapter = require(script.Parent.RewardAdapter)
 local Theme = require(script.Parent.Theme)
 local Ui = require(script.Parent.UiKit)
 
@@ -31,6 +32,7 @@ local lastKey = ""
 local readyLoops: { any } = {}
 local homeMode = false
 local gateReady: boolean? = nil
+local showCountdown = false -- the chip's reward tail alternates between "what it gives" and "next pet slot in N"
 
 local function currentStageId(): string?
 	local v = player:GetAttribute(Deps.World.PlayerAttributes.CurrentStage)
@@ -127,7 +129,7 @@ function StageStrip.applyLayout(info: Layout.Info, rect: Layout.Rect, cardH: num
 	els.mapHint.Size = UDim2.fromOffset(rect.w - contW - 34 - 8, cardH)
 	els.mapIcon.Position = UDim2.fromOffset(contW + 6, math.floor((cardH - 22) / 2))
 	-- chip
-	local chipW = math.min(rect.w - 20, 190)
+	local chipW = math.min(rect.w - 20, 300)
 	els.chip.Size = UDim2.fromOffset(chipW, 28)
 	els.chip.Position = UDim2.fromOffset(rect.w / 2, cardH - 12)
 	lastKey = "" -- force a repaint at the new size
@@ -199,6 +201,11 @@ function StageStrip.refresh()
 			chipText = Copy.stage.gateNeeds
 		else
 			chipText = Copy.render(Copy.stage.nextGate, { cost = cost })
+		end
+		-- what this gate gives, or the next pet slot, as a short tail so the player sees the prize
+		local tail = RewardAdapter.tail(nextStage.id, showCountdown)
+		if tail then
+			chipText ..= "  -  " .. tail
 		end
 	else
 		chipText = Copy.stage.allOpen
@@ -283,6 +290,13 @@ function StageStrip.refresh()
 end
 
 function StageStrip.init()
+	task.spawn(function()
+		while true do
+			task.wait(3.5)
+			showCountdown = not showCountdown
+			StageStrip.refresh()
+		end
+	end)
 	player:GetAttributeChangedSignal(Deps.World.PlayerAttributes.CurrentStage):Connect(function()
 		lastKey = ""
 		StageStrip.refresh()

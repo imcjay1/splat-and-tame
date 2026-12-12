@@ -26,6 +26,8 @@ local function state(over: any): any
 		stats = { tames = 0 },
 		upgrades = { BlasterRange = 1, FireRate = 1, PaintStrength = 1, PenSpace = 1 },
 		stages = { Meadow_01 = true },
+		stageVisited = { Meadow_01 = true },
+		pets = { equipped = {}, slots = 0 },
 		pen = {},
 		penCapacity = 8,
 	}
@@ -49,6 +51,36 @@ t.test("goals: first three minutes script in order", function()
 	t.eq(next.id, "SaveFor")
 	t.eq(next.stageId, "Meadow_02")
 	t.eq((next.params :: any).stage, "Clover Steps")
+end)
+
+t.test("goals: Cross the Puff Bridge sits between the first tame and Tame 3, and ends on first entry", function()
+	local fresh = state({ stats = { tames = 1 }, stageVisited = {} })
+	local g = Goals.current(fresh, ctx)
+	t.eq(g.id, "CrossBridge")
+	t.eq(g.stageId, "Meadow_01")
+	t.eq(Goals.current(state({ stats = { tames = 0 }, stageVisited = {} }), ctx).id, "FirstTame")
+	local across = Goals.current(state({ stats = { tames = 1 } }), ctx)
+	t.eq(across.id, "Tame3")
+	t.eq((across.params :: any).stage, "Mushroom Hollow")
+	t.eq((across.params :: any).n, 3)
+	-- an old save that already opened stage 2 is never sent back to the bridge
+	local old = state({ stats = { tames = 1 }, stageVisited = {}, stages = { Meadow_01 = true, Meadow_02 = true } })
+	t.ok(Goals.current(old, ctx).id ~= "CrossBridge")
+end)
+
+t.test("goals: Equip your first pet appears when slot 1 arrives with a pet to equip", function()
+	local base = { stats = { tames = 3 }, upgrades = { BlasterRange = 1, FireRate = 2, PaintStrength = 1, PenSpace = 1 },
+		pen = { { uid = "a" } }, pets = { equipped = {}, slots = 1 } }
+	local g = Goals.current(state(base), ctx)
+	t.eq(g.id, "EquipPet")
+	t.eq(g.panelId, "pets")
+	base.pets = { equipped = { "a" }, slots = 1 }
+	t.ok(Goals.current(state(base), ctx).id ~= "EquipPet")
+	base.pets = { equipped = {}, slots = 0 }
+	t.ok(Goals.current(state(base), ctx).id ~= "EquipPet", "no slot, no goal")
+	base.pets = { equipped = {}, slots = 1 }
+	base.pen = {}
+	t.ok(Goals.current(state(base), ctx).id ~= "EquipPet", "nothing to equip yet")
 end)
 
 t.test("goals: Buy Fire Rate is not completed by buying a different upgrade", function()
@@ -98,7 +130,7 @@ t.test("goals: pen full points at Pen Space, endgame falls through", function()
 end)
 
 t.test("goals: every goal id has copy", function()
-	for _, id in { "FirstTame", "Tame3", "BuyUpgrade", "PenSpace", "TamesFor", "UpgradeFor", "IndexFor", "RebirthFor", "SaveFor", "UnlockReady", "Rebirth", "AllStages", "Explore" } do
+	for _, id in { "FirstTame", "CrossBridge", "Tame3", "EquipPet", "BuyUpgrade", "PenSpace", "TamesFor", "UpgradeFor", "IndexFor", "RebirthFor", "SaveFor", "UnlockReady", "Rebirth", "AllStages", "Explore" } do
 		t.ok((Copy.goals :: any)[id], id)
 	end
 end)
@@ -273,7 +305,7 @@ t.test("coin change: passive ticks roll nothing, jumps roll up, spends roll down
 end)
 
 t.test("goal styles cover every goal id with an icon and accent", function()
-	for _, id in { "FirstTame", "Tame3", "BuyUpgrade", "PenSpace", "TamesFor", "UpgradeFor", "IndexFor", "RebirthFor", "SaveFor", "UnlockReady", "Rebirth", "AllStages", "Explore" } do
+	for _, id in { "FirstTame", "CrossBridge", "Tame3", "EquipPet", "BuyUpgrade", "PenSpace", "TamesFor", "UpgradeFor", "IndexFor", "RebirthFor", "SaveFor", "UnlockReady", "Rebirth", "AllStages", "Explore" } do
 		local st = HM.goalStyle(id)
 		t.ok(st.icon ~= "" and st.accent ~= "", id)
 	end
