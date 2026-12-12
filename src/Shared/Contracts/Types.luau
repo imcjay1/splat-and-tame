@@ -23,12 +23,13 @@ export type GateRequirement =
 
 -- What the first entry into a stage grants, once (Config.Stages[i].firstEntry; PlayerData.stageVisited).
 export type FirstEntryReward =
-	{ kind: "Coins", incomeSeconds: number, min: number } -- seconds of current income, never below min
+	{ kind: "Coins", incomeSeconds: number, min: number, gateFraction: number? } -- 12 Dec: gateFraction x the next gate's coins (Logic/Progress); incomeSeconds is the fallback; never below min
 	| { kind: "Egg", eggId: string } -- free egg roll (TameResult source "Egg")
 	| { kind: "LuckBoost", minutes: number }
 	| { kind: "PetSlot" } -- +1 pet slot, up to Config.Pets.slotsMax
 	| { kind: "Alpha", creatureId: CreatureId } -- reserved Alpha spawn on this stage
 	| { kind: "Badge", badgeKey: string } -- Roblox badge, id in Config.Badges
+	| { kind: "PetXp", amount: number } -- 12 Dec: every equipped pet gains `amount` XP
 
 -- A creature the player owns (lives in the pen). Saved inside PlayerData.pen.
 export type OwnedCreature = {

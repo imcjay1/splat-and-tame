@@ -153,11 +153,11 @@ local Remotes: { [string]: RemoteSpec } = {
 	Rebirth = {
 		kind = "Function",
 		dir = "C2S",
-		args = {},
+		args = { { name = "perkId", type = "string?" } }, -- 12 Dec: the perk this rebirth levels (Config.Economy.rebirth.perks); nil = defaultPerk
 		limit = { perSecond = 1, burst = 1 },
 		owner = "Economy",
-		returns = "{ rebirths: integer, multiplier: number }",
-		notes = "Codes: NotEnoughCoins.",
+		returns = "{ rebirths: integer, multiplier: number, perkId: string?, perkLevel: integer? }",
+		notes = "Codes: Locked (below Economy.rebirth.minHighestStage), NotEnoughCoins, Invalid (unknown perkId), MaxLevel (that perk is maxed). Keeps Pen Space (Economy.rebirth.keepUpgrades).",
 	},
 	RequestSnapshot = {
 		kind = "Function",
