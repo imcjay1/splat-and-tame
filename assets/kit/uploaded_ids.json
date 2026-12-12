@@ -289,6 +289,13 @@
           "operation": "pack:Candy_015",
           "uploadedAt": "2026-12-11T22:57:57Z",
           "file": "assets/kit/textures/C_CandyCane_Post_B__candy_b.png"
+        },
+        "candy_bb": {
+          "imageId": "73073980100051",
+          "textureHash": "e51f32032696bf4e",
+          "operation": "pack:R2Candy_001",
+          "uploadedAt": "2026-12-12T02:33:18Z",
+          "file": "assets/kit/textures/C_CandyCane_Post_B__candy_bb.png"
         }
       }
     },
@@ -751,6 +758,44 @@
           "operation": "pack:Candy_015",
           "uploadedAt": "2026-12-11T22:57:59Z",
           "file": "assets/kit/textures/C_CookieStone_A__candy_c.png"
+        },
+        "candy_ab": {
+          "imageId": "111438950771008",
+          "textureHash": "51ae1b2d5e5ca5c4",
+          "operation": "pack:R2Candy_002",
+          "uploadedAt": "2026-12-12T02:33:20Z",
+          "file": "assets/kit/textures/C_CookieStone_A__candy_ab.png"
+        }
+      }
+    },
+    "C_CookieStone_B": {
+      "modelId": "135646267376039",
+      "geometryHash": "5e3a412a07905cd1",
+      "glbHash": "75c551983c037da7",
+      "tris": 192,
+      "operation": "d5e8a1a4-9def-4fab-966d-c1cd8db8a51f",
+      "uploadedAt": "2026-12-12T02:33:16Z",
+      "file": "assets/kit/meshes/C_CookieStone_B.glb",
+      "parts": [
+        {
+          "name": "C_CookieStone_B",
+          "meshId": "137717155872797",
+          "textureId": "103907839729906"
+        }
+      ],
+      "textures": {
+        "candy_a": {
+          "imageId": "103907839729906",
+          "textureHash": "c03e96a4ead1f6ba",
+          "source": "model-import",
+          "uploadedAt": "2026-12-12T02:33:16Z"
+        },
+        "candy_ab": {
+          "imageId": "124416193893720",
+          "textureHash": "d0bd2941c7062c1c",
+          "operation": "pack:R2Candy_002",
+          "uploadedAt": "2026-12-12T02:33:20Z",
+          "file": "assets/kit/textures/C_CookieStone_B__candy_ab.png"
         }
       }
     },
@@ -782,6 +827,13 @@
           "operation": "pack:Candy_015",
           "uploadedAt": "2026-12-11T22:57:59Z",
           "file": "assets/kit/textures/C_CookieStone_C__candy_e.png"
+        },
+        "candy_ab": {
+          "imageId": "77814404738765",
+          "textureHash": "a9260fc908bbb84f",
+          "operation": "pack:R2Candy_002",
+          "uploadedAt": "2026-12-12T02:33:20Z",
+          "file": "assets/kit/textures/C_CookieStone_C__candy_ab.png"
         }
       }
     },
@@ -1358,6 +1410,27 @@
           "operation": "pack:Candy_014",
           "uploadedAt": "2026-12-11T22:57:52Z",
           "file": "assets/kit/textures/C_GroundAccent_Cookie_B__candy_d.png"
+        },
+        "candy_e": {
+          "imageId": "87480265959858",
+          "textureHash": "719bab383829cb1d",
+          "operation": "pack:R2Candy_001",
+          "uploadedAt": "2026-12-12T02:33:17Z",
+          "file": "assets/kit/textures/C_GroundAccent_Cookie_B__candy_e.png"
+        },
+        "candy_db": {
+          "imageId": "111932582809875",
+          "textureHash": "e2966740aafaf0f3",
+          "operation": "pack:R2Candy_001",
+          "uploadedAt": "2026-12-12T02:33:18Z",
+          "file": "assets/kit/textures/C_GroundAccent_Cookie_B__candy_db.png"
+        },
+        "candy_c": {
+          "imageId": "98396305988017",
+          "textureHash": "fcd943fd2647deaf",
+          "operation": "pack:R2Candy_001",
+          "uploadedAt": "2026-12-12T02:33:18Z",
+          "file": "assets/kit/textures/C_GroundAccent_Cookie_B__candy_c.png"
         }
       }
     },
@@ -1417,6 +1490,13 @@
           "operation": "pack:Candy_013",
           "uploadedAt": "2026-12-11T22:57:49Z",
           "file": "assets/kit/textures/C_GroundAccent_Drift_A__candy_bb.png"
+        },
+        "candy_d": {
+          "imageId": "128871064163341",
+          "textureHash": "33133d76363b4fbc",
+          "operation": "pack:R2Candy_001",
+          "uploadedAt": "2026-12-12T02:33:17Z",
+          "file": "assets/kit/textures/C_GroundAccent_Drift_A__candy_d.png"
         }
       }
     },
@@ -1476,6 +1556,20 @@
           "operation": "pack:Candy_013",
           "uploadedAt": "2026-12-11T22:57:48Z",
           "file": "assets/kit/textures/C_GroundAccent_Drift_B__candy_d.png"
+        },
+        "candy_c": {
+          "imageId": "108081325358835",
+          "textureHash": "7ad2a65d74a70e12",
+          "operation": "pack:R2Candy_001",
+          "uploadedAt": "2026-12-12T02:33:17Z",
+          "file": "assets/kit/textures/C_GroundAccent_Drift_B__candy_c.png"
+        },
+        "candy_b": {
+          "imageId": "100422419633234",
+          "textureHash": "50e8bacc936a1d72",
+          "operation": "pack:R2Candy_001",
+          "uploadedAt": "2026-12-12T02:33:17Z",
+          "file": "assets/kit/textures/C_GroundAccent_Drift_B__candy_b.png"
         }
       }
     },
@@ -1507,6 +1601,27 @@
           "operation": "pack:Candy_014",
           "uploadedAt": "2026-12-11T22:57:54Z",
           "file": "assets/kit/textures/C_GroundAccent_Humbug_A__candy_e.png"
+        },
+        "candy_eb": {
+          "imageId": "130103256026419",
+          "textureHash": "111b0e16a81dbdbd",
+          "operation": "pack:R2Candy_001",
+          "uploadedAt": "2026-12-12T02:33:18Z",
+          "file": "assets/kit/textures/C_GroundAccent_Humbug_A__candy_eb.png"
+        },
+        "candy_c": {
+          "imageId": "129058076582110",
+          "textureHash": "f4c92193f2384fd8",
+          "operation": "pack:R2Candy_001",
+          "uploadedAt": "2026-12-12T02:33:18Z",
+          "file": "assets/kit/textures/C_GroundAccent_Humbug_A__candy_c.png"
+        },
+        "candy_bb": {
+          "imageId": "124777544610558",
+          "textureHash": "2ef35b76e4349bd9",
+          "operation": "pack:R2Candy_001",
+          "uploadedAt": "2026-12-12T02:33:18Z",
+          "file": "assets/kit/textures/C_GroundAccent_Humbug_A__candy_bb.png"
         }
       }
     },
@@ -1538,6 +1653,13 @@
           "operation": "pack:Candy_015",
           "uploadedAt": "2026-12-11T22:57:58Z",
           "file": "assets/kit/textures/C_GroundAccent_Humbug_B__candy_bb.png"
+        },
+        "candy_e": {
+          "imageId": "138427908943496",
+          "textureHash": "43b9742aa6cfebf1",
+          "operation": "pack:R2Candy_002",
+          "uploadedAt": "2026-12-12T02:33:20Z",
+          "file": "assets/kit/textures/C_GroundAccent_Humbug_B__candy_e.png"
         }
       }
     },
@@ -1590,6 +1712,13 @@
           "operation": "pack:Candy_014",
           "uploadedAt": "2026-12-11T22:57:51Z",
           "file": "assets/kit/textures/C_GroundAccent_Icing_A__candy_db.png"
+        },
+        "candy_bb": {
+          "imageId": "80890802998576",
+          "textureHash": "ec8485535031435d",
+          "operation": "pack:R2Candy_001",
+          "uploadedAt": "2026-12-12T02:33:17Z",
+          "file": "assets/kit/textures/C_GroundAccent_Icing_A__candy_bb.png"
         }
       }
     },
@@ -1701,6 +1830,13 @@
           "operation": "pack:Candy_015",
           "uploadedAt": "2026-12-11T22:57:58Z",
           "file": "assets/kit/textures/C_GroundAccent_Picnic_A__candy_d.png"
+        },
+        "candy_b": {
+          "imageId": "113749941897855",
+          "textureHash": "98cae058f43cecab",
+          "operation": "pack:R2Candy_002",
+          "uploadedAt": "2026-12-12T02:33:20Z",
+          "file": "assets/kit/textures/C_GroundAccent_Picnic_A__candy_b.png"
         }
       }
     },
@@ -1732,6 +1868,13 @@
           "operation": "pack:Candy_015",
           "uploadedAt": "2026-12-11T22:57:58Z",
           "file": "assets/kit/textures/C_GroundAccent_Picnic_B__candy_db.png"
+        },
+        "candy_cb": {
+          "imageId": "111832008725705",
+          "textureHash": "090fa32bfd283a36",
+          "operation": "pack:R2Candy_001",
+          "uploadedAt": "2026-12-12T02:33:18Z",
+          "file": "assets/kit/textures/C_GroundAccent_Picnic_B__candy_cb.png"
         }
       }
     },
@@ -2391,6 +2534,13 @@
           "operation": "pack:Candy_012",
           "uploadedAt": "2026-12-11T22:57:43Z",
           "file": "assets/kit/textures/C_GumdropBush_S_A__candy_b.png"
+        },
+        "candy_ab": {
+          "imageId": "138565348364669",
+          "textureHash": "c9a9ba78ac45921b",
+          "operation": "pack:R2Candy_001",
+          "uploadedAt": "2026-12-12T02:33:17Z",
+          "file": "assets/kit/textures/C_GumdropBush_S_A__candy_ab.png"
         }
       }
     },
@@ -3087,6 +3237,13 @@
           "operation": "pack:Candy_008",
           "uploadedAt": "2026-12-11T22:57:26Z",
           "file": "assets/kit/textures/C_Lollipop_L_A__candy_c.png"
+        },
+        "candy_ab": {
+          "imageId": "80844999313207",
+          "textureHash": "2a317caa74b44fb0",
+          "operation": "pack:R2Candy_001",
+          "uploadedAt": "2026-12-12T02:33:17Z",
+          "file": "assets/kit/textures/C_Lollipop_L_A__candy_ab.png"
         }
       }
     },
@@ -3153,6 +3310,13 @@
           "operation": "pack:Candy_007",
           "uploadedAt": "2026-12-11T22:57:21Z",
           "file": "assets/kit/textures/C_Lollipop_L_B__candy_b.png"
+        },
+        "candy_c": {
+          "imageId": "73462483089037",
+          "textureHash": "10571a0fb097b51e",
+          "operation": "pack:R2Candy_001",
+          "uploadedAt": "2026-12-12T02:33:17Z",
+          "file": "assets/kit/textures/C_Lollipop_L_B__candy_c.png"
         }
       }
     },
@@ -3191,6 +3355,13 @@
           "operation": "pack:Candy_008",
           "uploadedAt": "2026-12-11T22:57:25Z",
           "file": "assets/kit/textures/C_Lollipop_L_C__candy_e.png"
+        },
+        "candy_ab": {
+          "imageId": "130751505104022",
+          "textureHash": "28c11993c5c214ad",
+          "operation": "pack:R2Candy_001",
+          "uploadedAt": "2026-12-12T02:33:17Z",
+          "file": "assets/kit/textures/C_Lollipop_L_C__candy_ab.png"
         }
       }
     },
@@ -3630,6 +3801,37 @@
           "textureId": null
         }
       ]
+    },
+    "C_SorbetMound_B": {
+      "modelId": "135646267376039",
+      "geometryHash": "5366f7d77ea90d90",
+      "glbHash": "ef5b3aeabcc0241d",
+      "tris": 376,
+      "operation": "d5e8a1a4-9def-4fab-966d-c1cd8db8a51f",
+      "uploadedAt": "2026-12-12T02:33:15Z",
+      "file": "assets/kit/meshes/C_SorbetMound_B.glb",
+      "parts": [
+        {
+          "name": "C_SorbetMound_B",
+          "meshId": "87332513072230",
+          "textureId": "96458696608776"
+        }
+      ],
+      "textures": {
+        "candy_a": {
+          "imageId": "96458696608776",
+          "textureHash": "6867a2c09622fa1d",
+          "source": "model-import",
+          "uploadedAt": "2026-12-12T02:33:16Z"
+        },
+        "candy_db": {
+          "imageId": "84012141651820",
+          "textureHash": "46f205348a4df529",
+          "operation": "pack:R2Candy_001",
+          "uploadedAt": "2026-12-12T02:33:16Z",
+          "file": "assets/kit/textures/C_SorbetMound_B__candy_db.png"
+        }
+      }
     },
     "C_SphinxStatue_A": {
       "modelId": "104333958317921",
@@ -4168,6 +4370,27 @@
           "operation": "pack:Candy_014",
           "uploadedAt": "2026-12-11T22:57:53Z",
           "file": "assets/kit/textures/C_WaferCap_A__candy_c.png"
+        },
+        "candy_ab": {
+          "imageId": "98209602924609",
+          "textureHash": "b9741fb0c6098b5b",
+          "operation": "pack:R2Candy_001",
+          "uploadedAt": "2026-12-12T02:33:17Z",
+          "file": "assets/kit/textures/C_WaferCap_A__candy_ab.png"
+        },
+        "candy_eb": {
+          "imageId": "98209602924609",
+          "textureHash": "b9741fb0c6098b5b",
+          "operation": "pack:R2Candy_001",
+          "uploadedAt": "2026-12-12T02:33:17Z",
+          "file": "assets/kit/textures/C_WaferCap_A__candy_eb.png"
+        },
+        "candy_db": {
+          "imageId": "95098704268479",
+          "textureHash": "8c89ae276f1f3005",
+          "operation": "pack:R2Candy_001",
+          "uploadedAt": "2026-12-12T02:33:17Z",
+          "file": "assets/kit/textures/C_WaferCap_A__candy_db.png"
         }
       }
     },
@@ -4213,6 +4436,27 @@
           "operation": "pack:Candy_014",
           "uploadedAt": "2026-12-11T22:57:52Z",
           "file": "assets/kit/textures/C_WaferCap_B__candy_e.png"
+        },
+        "candy_bb": {
+          "imageId": "138526040241172",
+          "textureHash": "28b863de70386a11",
+          "operation": "pack:R2Candy_001",
+          "uploadedAt": "2026-12-12T02:33:17Z",
+          "file": "assets/kit/textures/C_WaferCap_B__candy_bb.png"
+        },
+        "candy_d": {
+          "imageId": "131640185917607",
+          "textureHash": "ef5b3c8d9797ef66",
+          "operation": "pack:R2Candy_001",
+          "uploadedAt": "2026-12-12T02:33:17Z",
+          "file": "assets/kit/textures/C_WaferCap_B__candy_d.png"
+        },
+        "candy_cb": {
+          "imageId": "124071910926291",
+          "textureHash": "742eba162fa88af4",
+          "operation": "pack:R2Candy_001",
+          "uploadedAt": "2026-12-12T02:33:17Z",
+          "file": "assets/kit/textures/C_WaferCap_B__candy_cb.png"
         }
       }
     },
@@ -4334,6 +4578,20 @@
           "operation": "pack:Candy_014",
           "uploadedAt": "2026-12-11T22:57:54Z",
           "file": "assets/kit/textures/C_WaferTile_A__candy_db.png"
+        },
+        "candy_ab": {
+          "imageId": "81743981118879",
+          "textureHash": "77a65213dcd79c6e",
+          "operation": "pack:R2Candy_001",
+          "uploadedAt": "2026-12-12T02:33:18Z",
+          "file": "assets/kit/textures/C_WaferTile_A__candy_ab.png"
+        },
+        "candy_c": {
+          "imageId": "100942493097672",
+          "textureHash": "3e7a9562ee2077c3",
+          "operation": "pack:R2Candy_002",
+          "uploadedAt": "2026-12-12T02:33:20Z",
+          "file": "assets/kit/textures/C_WaferTile_A__candy_c.png"
         }
       }
     },
@@ -4372,6 +4630,27 @@
           "operation": "pack:Candy_015",
           "uploadedAt": "2026-12-11T22:57:56Z",
           "file": "assets/kit/textures/C_WaferTile_B__candy_db.png"
+        },
+        "candy_ab": {
+          "imageId": "128300387406114",
+          "textureHash": "3bcd88d8511e7113",
+          "operation": "pack:R2Candy_001",
+          "uploadedAt": "2026-12-12T02:33:18Z",
+          "file": "assets/kit/textures/C_WaferTile_B__candy_ab.png"
+        },
+        "candy_b": {
+          "imageId": "123171632170000",
+          "textureHash": "ec6be445d1246dc1",
+          "operation": "pack:R2Candy_001",
+          "uploadedAt": "2026-12-12T02:33:18Z",
+          "file": "assets/kit/textures/C_WaferTile_B__candy_b.png"
+        },
+        "candy_c": {
+          "imageId": "77484864681635",
+          "textureHash": "7e8689a7a84c83a5",
+          "operation": "pack:R2Candy_002",
+          "uploadedAt": "2026-12-12T02:33:20Z",
+          "file": "assets/kit/textures/C_WaferTile_B__candy_c.png"
         }
       }
     },
@@ -5703,98 +5982,98 @@
       }
     },
     "FarLod_Candy": {
-      "modelId": "104333958317921",
-      "geometryHash": "d238e27d98d8a2c9",
-      "glbHash": "ecff2cfb228553ca",
-      "tris": 4424,
-      "operation": "f048bbed-dab1-47cf-b008-9b814834e30a",
-      "uploadedAt": "2026-12-11T22:56:48Z",
+      "modelId": "135646267376039",
+      "geometryHash": "45a38fc04d716643",
+      "glbHash": "78600cd0572950ea",
+      "tris": 4434,
+      "operation": "d5e8a1a4-9def-4fab-966d-c1cd8db8a51f",
+      "uploadedAt": "2026-12-12T02:33:15Z",
       "file": "assets/kit/meshes/FarLod_Candy.glb",
       "parts": [
         {
           "name": "FarLod_Candy",
-          "meshId": "95215437006733",
-          "textureId": "87141862953309"
+          "meshId": "85672764288375",
+          "textureId": "85213136281273"
         }
       ],
       "textures": {
         "candy_a": {
-          "imageId": "87141862953309",
-          "textureHash": "2797eb91d5c2d93c",
+          "imageId": "85213136281273",
+          "textureHash": "f8a8a60e64036e60",
           "source": "model-import",
-          "uploadedAt": "2026-12-11T22:56:48Z"
+          "uploadedAt": "2026-12-12T02:33:15Z"
         }
       }
     },
     "FarLod_Crystal": {
-      "modelId": "99418883950467",
-      "geometryHash": "28bc4e16b4e8ad2d",
-      "glbHash": "ae60acf271a79eb2",
-      "tris": 4200,
-      "operation": "fd08a2b0-dc42-4ef6-b50f-07e4345ed948",
-      "uploadedAt": "2026-12-11T23:02:01Z",
+      "modelId": "130977402981159",
+      "geometryHash": "3371ee266c8fb206",
+      "glbHash": "11134cc215febe1a",
+      "tris": 4240,
+      "operation": "f85ce3f6-784f-4ef9-9ab1-c413c77d92a6",
+      "uploadedAt": "2026-12-12T02:33:22Z",
       "file": "assets/kit/meshes/FarLod_Crystal.glb",
       "parts": [
         {
           "name": "FarLod_Crystal",
-          "meshId": "71189835240750",
-          "textureId": "92264885016935"
+          "meshId": "116493923325106",
+          "textureId": "74364609925855"
         }
       ],
       "textures": {
         "crystal_b": {
-          "imageId": "92264885016935",
-          "textureHash": "065b450749b8d3b7",
+          "imageId": "74364609925855",
+          "textureHash": "9c5a9f5465f32551",
           "source": "model-import",
-          "uploadedAt": "2026-12-11T23:02:01Z"
+          "uploadedAt": "2026-12-12T02:33:22Z"
         }
       }
     },
     "FarLod_Meadow": {
-      "modelId": "112275160241677",
-      "geometryHash": "b91e7a3df3a08448",
-      "glbHash": "4be64853bc1b9efe",
-      "tris": 4786,
-      "operation": "9a92399a-0324-4628-9547-d999e88a520c",
-      "uploadedAt": "2026-12-11T22:56:45Z",
+      "modelId": "135620214880174",
+      "geometryHash": "111a46e1cd4e677a",
+      "glbHash": "1aaf76488bccbdd3",
+      "tris": 4724,
+      "operation": "47543111-122a-4b04-a50e-c15acc1c2ea9",
+      "uploadedAt": "2026-12-12T02:33:14Z",
       "file": "assets/kit/meshes/FarLod_Meadow.glb",
       "parts": [
         {
           "name": "FarLod_Meadow",
-          "meshId": "108461815536303",
-          "textureId": "117698240144052"
+          "meshId": "107966134659988",
+          "textureId": "73086898796229"
         }
       ],
       "textures": {
         "meadow_a": {
-          "imageId": "117698240144052",
-          "textureHash": "976bad96dcd51fa1",
+          "imageId": "73086898796229",
+          "textureHash": "9e84830d24c5a371",
           "source": "model-import",
-          "uploadedAt": "2026-12-11T22:56:45Z"
+          "uploadedAt": "2026-12-12T02:33:14Z"
         }
       }
     },
     "FarLod_Storm": {
-      "modelId": "133979020122081",
-      "geometryHash": "305db78017edd4d2",
-      "glbHash": "8b94b1a46649179d",
-      "tris": 4108,
-      "operation": "1c21b639-3586-4ab6-81b7-56c669df276f",
-      "uploadedAt": "2026-12-11T23:07:28Z",
+      "modelId": "130856379824409",
+      "geometryHash": "40a37c5627e24a63",
+      "glbHash": "ea75087b549d6d10",
+      "tris": 4132,
+      "operation": "37933740-ce00-411b-852a-dcda03799ca4",
+      "uploadedAt": "2026-12-12T02:33:24Z",
       "file": "assets/kit/meshes/FarLod_Storm.glb",
       "parts": [
         {
           "name": "FarLod_Storm",
-          "meshId": "85540325491482",
-          "textureId": "139360873064552"
+          "meshId": "130086255778502",
+          "textureId": "115728337136935"
         }
       ],
       "textures": {
         "storm_c": {
-          "imageId": "139360873064552",
-          "textureHash": "d74ab396208d1e06",
+          "imageId": "115728337136935",
+          "textureHash": "9f65c9bff2dc88a3",
           "source": "model-import",
-          "uploadedAt": "2026-12-11T23:07:28Z"
+          "uploadedAt": "2026-12-12T02:33:24Z"
         }
       }
     },
@@ -14216,6 +14495,27 @@
         }
       ]
     },
+    "St_CalmStones_B": {
+      "modelId": "130856379824409",
+      "geometryHash": "7774e49236fecb94",
+      "glbHash": "9b2d9c2713273837",
+      "tris": 824,
+      "operation": "37933740-ce00-411b-852a-dcda03799ca4",
+      "uploadedAt": "2026-12-12T02:33:24Z",
+      "file": "assets/kit/meshes/St_CalmStones_B.glb",
+      "parts": [
+        {
+          "name": "St_CalmStones_B",
+          "meshId": "98043336582790",
+          "textureId": null
+        },
+        {
+          "name": "St_CalmStones_B_Glow",
+          "meshId": "124618281182505",
+          "textureId": null
+        }
+      ]
+    },
     "St_CalmStones_C": {
       "modelId": "89449777162831",
       "geometryHash": "1d998068d076b162",
@@ -14327,6 +14627,13 @@
           "operation": "pack:Storm_010",
           "uploadedAt": "2026-12-11T23:08:29Z",
           "file": "assets/kit/textures/St_CliffWall_H16_A__storm_e.png"
+        },
+        "storm_cb": {
+          "imageId": "131668978423771",
+          "textureHash": "247d5eaf845b0b29",
+          "operation": "pack:R2Storm_001",
+          "uploadedAt": "2026-12-12T02:33:24Z",
+          "file": "assets/kit/textures/St_CliffWall_H16_A__storm_cb.png"
         }
       }
     },
@@ -14372,6 +14679,13 @@
           "operation": "pack:Storm_010",
           "uploadedAt": "2026-12-11T23:08:28Z",
           "file": "assets/kit/textures/St_CliffWall_H16_B__storm_db.png"
+        },
+        "storm_cb": {
+          "imageId": "98141110284958",
+          "textureHash": "0897ec7c59a17415",
+          "operation": "pack:R2Storm_001",
+          "uploadedAt": "2026-12-12T02:33:24Z",
+          "file": "assets/kit/textures/St_CliffWall_H16_B__storm_cb.png"
         }
       }
     },
@@ -16490,6 +16804,13 @@
           "operation": "pack:Storm_012",
           "uploadedAt": "2026-12-11T23:08:43Z",
           "file": "assets/kit/textures/St_RainBarrel_A__storm_c.png"
+        },
+        "storm_e": {
+          "imageId": "132338860037651",
+          "textureHash": "f62fe46b43476e75",
+          "operation": "pack:R2Storm_001",
+          "uploadedAt": "2026-12-12T02:33:25Z",
+          "file": "assets/kit/textures/St_RainBarrel_A__storm_e.png"
         }
       }
     },
@@ -17313,6 +17634,13 @@
           "operation": "pack:Storm_010",
           "uploadedAt": "2026-12-11T23:08:30Z",
           "file": "assets/kit/textures/St_TurbineSmall_A__storm_b.png"
+        },
+        "storm_e": {
+          "imageId": "135507424942459",
+          "textureHash": "4d1cfa0d431e3b25",
+          "operation": "pack:R2Storm_001",
+          "uploadedAt": "2026-12-12T02:33:25Z",
+          "file": "assets/kit/textures/St_TurbineSmall_A__storm_e.png"
         }
       }
     },
@@ -17348,160 +17676,104 @@
       }
     },
     "St_UpgradeStandStorm_A": {
-      "modelId": "108494956087462",
-      "geometryHash": "0f43dde230e80e9b",
-      "glbHash": "9d0f5731ac69c14e",
-      "tris": 144,
-      "operation": "6537a1ca-2fd7-4d94-9f0b-6bf962fcae67",
-      "uploadedAt": "2026-12-11T23:07:58Z",
+      "modelId": "130856379824409",
+      "geometryHash": "da40654d532f7250",
+      "glbHash": "582d06e333fdb5dd",
+      "tris": 308,
+      "operation": "37933740-ce00-411b-852a-dcda03799ca4",
+      "uploadedAt": "2026-12-12T02:33:24Z",
       "file": "assets/kit/meshes/St_UpgradeStandStorm_A.glb",
       "parts": [
         {
           "name": "St_UpgradeStandStorm_A",
-          "meshId": "92319794758539",
-          "textureId": "137360778052167"
+          "meshId": "96963811876453",
+          "textureId": "128098754080342"
         }
       ],
       "textures": {
         "storm_a": {
-          "imageId": "137360778052167",
-          "textureHash": "dc720632ca760810",
+          "imageId": "128098754080342",
+          "textureHash": "1b8eeb0c9af9dd68",
           "source": "model-import",
-          "uploadedAt": "2026-12-11T23:07:58Z"
-        },
-        "storm_b": {
-          "imageId": "86652295653079",
-          "textureHash": "845ed7844b869b59",
-          "operation": "pack:Storm_012",
-          "uploadedAt": "2026-12-11T23:08:41Z",
-          "file": "assets/kit/textures/St_UpgradeStandStorm_A__storm_b.png"
+          "uploadedAt": "2026-12-12T02:33:24Z"
         },
         "storm_cb": {
-          "imageId": "80343248504472",
-          "textureHash": "527f2799dc2fa6bd",
-          "operation": "pack:Storm_012",
-          "uploadedAt": "2026-12-11T23:08:41Z",
+          "imageId": "93100099107354",
+          "textureHash": "2725da9aacdfc89b",
+          "operation": "pack:R2Storm_001",
+          "uploadedAt": "2026-12-12T02:33:25Z",
           "file": "assets/kit/textures/St_UpgradeStandStorm_A__storm_cb.png"
         },
         "storm_d": {
-          "imageId": "139428132781241",
-          "textureHash": "930a12a1940ae17d",
-          "operation": "pack:Storm_012",
-          "uploadedAt": "2026-12-11T23:08:41Z",
+          "imageId": "91579025404734",
+          "textureHash": "00c4f71acc62537f",
+          "operation": "pack:R2Storm_001",
+          "uploadedAt": "2026-12-12T02:33:25Z",
           "file": "assets/kit/textures/St_UpgradeStandStorm_A__storm_d.png"
         },
         "storm_eb": {
-          "imageId": "110030929548942",
-          "textureHash": "cf4d0f633d17e844",
-          "operation": "pack:Storm_012",
-          "uploadedAt": "2026-12-11T23:08:41Z",
+          "imageId": "115354948501075",
+          "textureHash": "ecbaab3475a5cb13",
+          "operation": "pack:R2Storm_001",
+          "uploadedAt": "2026-12-12T02:33:25Z",
           "file": "assets/kit/textures/St_UpgradeStandStorm_A__storm_eb.png"
+        },
+        "storm_b": {
+          "imageId": "128765045616290",
+          "textureHash": "4d5402f37e4eb2ca",
+          "operation": "pack:R2Storm_001",
+          "uploadedAt": "2026-12-12T02:33:25Z",
+          "file": "assets/kit/textures/St_UpgradeStandStorm_A__storm_b.png"
         }
       }
     },
     "St_UpgradeStandStorm_B": {
-      "modelId": "108494956087462",
-      "geometryHash": "0f43dde230e80e9b",
-      "glbHash": "4e0ffd676767fbe0",
-      "tris": 144,
-      "operation": "6537a1ca-2fd7-4d94-9f0b-6bf962fcae67",
-      "uploadedAt": "2026-12-11T23:07:58Z",
+      "modelId": "130856379824409",
+      "geometryHash": "0a0ac4e4b1beaaa4",
+      "glbHash": "dcdeb6dfa5c89bca",
+      "tris": 376,
+      "operation": "37933740-ce00-411b-852a-dcda03799ca4",
+      "uploadedAt": "2026-12-12T02:33:24Z",
       "file": "assets/kit/meshes/St_UpgradeStandStorm_B.glb",
       "parts": [
         {
           "name": "St_UpgradeStandStorm_B",
-          "meshId": "99872008800642",
-          "textureId": "86451547101725"
+          "meshId": "73472265140188",
+          "textureId": null
         }
-      ],
-      "textures": {
-        "storm_a": {
-          "imageId": "86451547101725",
-          "textureHash": "afcbdd18414c8980",
-          "source": "model-import",
-          "uploadedAt": "2026-12-11T23:07:59Z"
-        },
-        "storm_cb": {
-          "imageId": "71846991453381",
-          "textureHash": "887241acc1849e38",
-          "operation": "pack:Storm_012",
-          "uploadedAt": "2026-12-11T23:08:41Z",
-          "file": "assets/kit/textures/St_UpgradeStandStorm_B__storm_cb.png"
-        },
-        "storm_b": {
-          "imageId": "79324144957839",
-          "textureHash": "be57d221100280a9",
-          "operation": "pack:Storm_012",
-          "uploadedAt": "2026-12-11T23:08:41Z",
-          "file": "assets/kit/textures/St_UpgradeStandStorm_B__storm_b.png"
-        },
-        "storm_d": {
-          "imageId": "81559918021121",
-          "textureHash": "1567ccf0a6f800d2",
-          "operation": "pack:Storm_012",
-          "uploadedAt": "2026-12-11T23:08:42Z",
-          "file": "assets/kit/textures/St_UpgradeStandStorm_B__storm_d.png"
-        },
-        "storm_eb": {
-          "imageId": "139176204936637",
-          "textureHash": "e13aaf94dcd5eeba",
-          "operation": "pack:Storm_012",
-          "uploadedAt": "2026-12-11T23:08:42Z",
-          "file": "assets/kit/textures/St_UpgradeStandStorm_B__storm_eb.png"
-        }
-      }
+      ]
     },
     "St_UpgradeStandStorm_C": {
-      "modelId": "108494956087462",
-      "geometryHash": "0f43dde230e80e9b",
-      "glbHash": "b865f25b3224688d",
-      "tris": 144,
-      "operation": "6537a1ca-2fd7-4d94-9f0b-6bf962fcae67",
-      "uploadedAt": "2026-12-11T23:07:59Z",
+      "modelId": "130856379824409",
+      "geometryHash": "c8325e7583e30603",
+      "glbHash": "403888d8094e72e4",
+      "tris": 558,
+      "operation": "37933740-ce00-411b-852a-dcda03799ca4",
+      "uploadedAt": "2026-12-12T02:33:24Z",
       "file": "assets/kit/meshes/St_UpgradeStandStorm_C.glb",
       "parts": [
         {
           "name": "St_UpgradeStandStorm_C",
-          "meshId": "112363550968449",
-          "textureId": "132597232610260"
+          "meshId": "122346165496220",
+          "textureId": null
         }
-      ],
-      "textures": {
-        "storm_a": {
-          "imageId": "132597232610260",
-          "textureHash": "b443f9c12f416efa",
-          "source": "model-import",
-          "uploadedAt": "2026-12-11T23:07:59Z"
-        },
-        "storm_d": {
-          "imageId": "101244759115231",
-          "textureHash": "80ad47e94aaa8817",
-          "operation": "pack:Storm_012",
-          "uploadedAt": "2026-12-11T23:08:41Z",
-          "file": "assets/kit/textures/St_UpgradeStandStorm_C__storm_d.png"
-        },
-        "storm_eb": {
-          "imageId": "97858001887462",
-          "textureHash": "0f79152e09596452",
-          "operation": "pack:Storm_012",
-          "uploadedAt": "2026-12-11T23:08:42Z",
-          "file": "assets/kit/textures/St_UpgradeStandStorm_C__storm_eb.png"
-        },
-        "storm_cb": {
-          "imageId": "116796799714421",
-          "textureHash": "6613be3bfbf5d60e",
-          "operation": "pack:Storm_012",
-          "uploadedAt": "2026-12-11T23:08:42Z",
-          "file": "assets/kit/textures/St_UpgradeStandStorm_C__storm_cb.png"
-        },
-        "storm_b": {
-          "imageId": "96370270433673",
-          "textureHash": "9d9110e94d78675b",
-          "operation": "pack:Storm_012",
-          "uploadedAt": "2026-12-11T23:08:42Z",
-          "file": "assets/kit/textures/St_UpgradeStandStorm_C__storm_b.png"
+      ]
+    },
+    "St_UpgradeStandStorm_D": {
+      "modelId": "130856379824409",
+      "geometryHash": "b402427afd4e3a5a",
+      "glbHash": "ddb69e59f3aee977",
+      "tris": 488,
+      "operation": "37933740-ce00-411b-852a-dcda03799ca4",
+      "uploadedAt": "2026-12-12T02:33:24Z",
+      "file": "assets/kit/meshes/St_UpgradeStandStorm_D.glb",
+      "parts": [
+        {
+          "name": "St_UpgradeStandStorm_D",
+          "meshId": "139602443167836",
+          "textureId": null
         }
-      }
+      ]
     },
     "St_Waterfall_8x32_A": {
       "modelId": "111654363780931",
@@ -17574,6 +17846,22 @@
         {
           "name": "St_WeatherVane_B",
           "meshId": "132343678971271",
+          "textureId": null
+        }
+      ]
+    },
+    "St_WindSock_A": {
+      "modelId": "130856379824409",
+      "geometryHash": "4829b6a4efc72922",
+      "glbHash": "16d3c3a4d0b3f4bb",
+      "tris": 382,
+      "operation": "37933740-ce00-411b-852a-dcda03799ca4",
+      "uploadedAt": "2026-12-12T02:33:24Z",
+      "file": "assets/kit/meshes/St_WindSock_A.glb",
+      "parts": [
+        {
+          "name": "St_WindSock_A",
+          "meshId": "115432867091807",
           "textureId": null
         }
       ]
@@ -23635,6 +23923,13 @@
           "operation": "pack:Storm_006",
           "uploadedAt": "2026-12-11T23:08:05Z",
           "file": "assets/kit/textures/T_Underside_Chunk_64_H144_A__storm_c.png"
+        },
+        "candy_e": {
+          "imageId": "136416254889834",
+          "textureHash": "419e7c20b3db04df",
+          "operation": "pack:R2Candy_001",
+          "uploadedAt": "2026-12-12T02:33:16Z",
+          "file": "assets/kit/textures/T_Underside_Chunk_64_H144_A__candy_e.png"
         }
       }
     },
@@ -23687,6 +23982,13 @@
           "operation": "pack:Storm_006",
           "uploadedAt": "2026-12-11T23:08:05Z",
           "file": "assets/kit/textures/T_Underside_Chunk_64_H144_B__storm_c.png"
+        },
+        "candy_e": {
+          "imageId": "129606802017889",
+          "textureHash": "fb216c7470c62f3f",
+          "operation": "pack:R2Candy_001",
+          "uploadedAt": "2026-12-12T02:33:16Z",
+          "file": "assets/kit/textures/T_Underside_Chunk_64_H144_B__candy_e.png"
         }
       }
     },
@@ -23739,6 +24041,13 @@
           "operation": "pack:Storm_006",
           "uploadedAt": "2026-12-11T23:08:05Z",
           "file": "assets/kit/textures/T_Underside_Chunk_64_H144_C__storm_c.png"
+        },
+        "candy_e": {
+          "imageId": "76547748913371",
+          "textureHash": "55b1b56734a6d688",
+          "operation": "pack:R2Candy_001",
+          "uploadedAt": "2026-12-12T02:33:16Z",
+          "file": "assets/kit/textures/T_Underside_Chunk_64_H144_C__candy_e.png"
         }
       }
     },
@@ -23791,6 +24100,13 @@
           "operation": "pack:Storm_006",
           "uploadedAt": "2026-12-11T23:08:05Z",
           "file": "assets/kit/textures/T_Underside_Chunk_64_H144_D__storm_c.png"
+        },
+        "candy_e": {
+          "imageId": "123281198396421",
+          "textureHash": "b02b41ac617828c5",
+          "operation": "pack:R2Candy_001",
+          "uploadedAt": "2026-12-12T02:33:16Z",
+          "file": "assets/kit/textures/T_Underside_Chunk_64_H144_D__candy_e.png"
         }
       }
     },
@@ -24051,6 +24367,13 @@
           "operation": "pack:Storm_006",
           "uploadedAt": "2026-12-11T23:08:06Z",
           "file": "assets/kit/textures/T_Underside_Chunk_64_H96_A__storm_c.png"
+        },
+        "candy_c": {
+          "imageId": "100414963931309",
+          "textureHash": "5a45eed8237926a2",
+          "operation": "pack:R2Candy_001",
+          "uploadedAt": "2026-12-12T02:33:16Z",
+          "file": "assets/kit/textures/T_Underside_Chunk_64_H96_A__candy_c.png"
         }
       }
     },
@@ -24103,6 +24426,13 @@
           "operation": "pack:Storm_006",
           "uploadedAt": "2026-12-11T23:08:06Z",
           "file": "assets/kit/textures/T_Underside_Chunk_64_H96_B__storm_c.png"
+        },
+        "candy_c": {
+          "imageId": "72525711090592",
+          "textureHash": "5df1f3d4015bedb8",
+          "operation": "pack:R2Candy_001",
+          "uploadedAt": "2026-12-12T02:33:16Z",
+          "file": "assets/kit/textures/T_Underside_Chunk_64_H96_B__candy_c.png"
         }
       }
     },
@@ -24155,6 +24485,13 @@
           "operation": "pack:Storm_006",
           "uploadedAt": "2026-12-11T23:08:06Z",
           "file": "assets/kit/textures/T_Underside_Chunk_64_H96_C__storm_c.png"
+        },
+        "candy_c": {
+          "imageId": "111611011298059",
+          "textureHash": "6e63f0886255e5d9",
+          "operation": "pack:R2Candy_001",
+          "uploadedAt": "2026-12-12T02:33:16Z",
+          "file": "assets/kit/textures/T_Underside_Chunk_64_H96_C__candy_c.png"
         }
       }
     },
@@ -24207,6 +24544,13 @@
           "operation": "pack:Storm_006",
           "uploadedAt": "2026-12-11T23:08:06Z",
           "file": "assets/kit/textures/T_Underside_Chunk_64_H96_D__storm_c.png"
+        },
+        "candy_c": {
+          "imageId": "139305789845258",
+          "textureHash": "46d75ec137c87a79",
+          "operation": "pack:R2Candy_001",
+          "uploadedAt": "2026-12-12T02:33:16Z",
+          "file": "assets/kit/textures/T_Underside_Chunk_64_H96_D__candy_c.png"
         }
       }
     },
@@ -24383,6 +24727,13 @@
           "operation": "pack:Storm_006",
           "uploadedAt": "2026-12-11T23:08:05Z",
           "file": "assets/kit/textures/T_Underside_Keel_A__storm_c.png"
+        },
+        "candy_e": {
+          "imageId": "90832498628203",
+          "textureHash": "0d8d8fe40f9c5e62",
+          "operation": "pack:R2Candy_001",
+          "uploadedAt": "2026-12-12T02:33:16Z",
+          "file": "assets/kit/textures/T_Underside_Keel_A__candy_e.png"
         }
       }
     },
@@ -24442,6 +24793,13 @@
           "operation": "pack:Storm_006",
           "uploadedAt": "2026-12-11T23:08:05Z",
           "file": "assets/kit/textures/T_Underside_Keel_B__storm_c.png"
+        },
+        "candy_e": {
+          "imageId": "119493047024950",
+          "textureHash": "53ef2b61cf62aadf",
+          "operation": "pack:R2Candy_001",
+          "uploadedAt": "2026-12-12T02:33:16Z",
+          "file": "assets/kit/textures/T_Underside_Keel_B__candy_e.png"
         }
       }
     },
@@ -24494,6 +24852,13 @@
           "operation": "pack:Storm_006",
           "uploadedAt": "2026-12-11T23:08:04Z",
           "file": "assets/kit/textures/T_Underside_Keel_C__storm_c.png"
+        },
+        "candy_e": {
+          "imageId": "127034958892776",
+          "textureHash": "a535859246012237",
+          "operation": "pack:R2Candy_001",
+          "uploadedAt": "2026-12-12T02:33:16Z",
+          "file": "assets/kit/textures/T_Underside_Keel_C__candy_e.png"
         }
       }
     },
@@ -26134,6 +26499,13 @@
           "operation": "pack:Crystal_006",
           "uploadedAt": "2026-12-11T23:02:29Z",
           "file": "assets/kit/textures/X_FrostPine_M_B__crystal_c.png"
+        },
+        "crystal_bb": {
+          "imageId": "79660288042193",
+          "textureHash": "f2b47b4cbe9753d1",
+          "operation": "pack:R2Crystal_001",
+          "uploadedAt": "2026-12-12T02:33:22Z",
+          "file": "assets/kit/textures/X_FrostPine_M_B__crystal_bb.png"
         }
       }
     },
@@ -27414,6 +27786,13 @@
           "operation": "pack:Crystal_006",
           "uploadedAt": "2026-12-11T23:02:30Z",
           "file": "assets/kit/textures/X_IceBoulder_A__crystal_d.png"
+        },
+        "crystal_bb": {
+          "imageId": "74215679786895",
+          "textureHash": "3e4b70a2aaae4009",
+          "operation": "pack:R2Crystal_001",
+          "uploadedAt": "2026-12-12T02:33:22Z",
+          "file": "assets/kit/textures/X_IceBoulder_A__crystal_bb.png"
         }
       }
     },
@@ -27445,6 +27824,13 @@
           "operation": "pack:Crystal_005",
           "uploadedAt": "2026-12-11T23:02:25Z",
           "file": "assets/kit/textures/X_IceBoulder_B__crystal_d.png"
+        },
+        "crystal_bb": {
+          "imageId": "115165126225895",
+          "textureHash": "427ac33ebcfc6d45",
+          "operation": "pack:R2Crystal_001",
+          "uploadedAt": "2026-12-12T02:33:22Z",
+          "file": "assets/kit/textures/X_IceBoulder_B__crystal_bb.png"
         }
       }
     },
@@ -27531,6 +27917,42 @@
           "operation": "pack:Crystal_007",
           "uploadedAt": "2026-12-11T23:02:36Z",
           "file": "assets/kit/textures/X_IceFall_B__crystal_bb.png"
+        }
+      }
+    },
+    "X_IcePool_CentreA": {
+      "modelId": "130977402981159",
+      "geometryHash": "85943d1415e8ca22",
+      "glbHash": "f84d4e63a725868d",
+      "tris": 6,
+      "operation": "f85ce3f6-784f-4ef9-9ab1-c413c77d92a6",
+      "uploadedAt": "2026-12-12T02:33:22Z",
+      "file": "assets/kit/meshes/X_IcePool_CentreA.glb",
+      "parts": [
+        {
+          "name": "X_IcePool_CentreA",
+          "meshId": "106830530114908",
+          "textureId": "128584281627510"
+        },
+        {
+          "name": "X_IcePool_CentreA_Water",
+          "meshId": "114954640303652",
+          "textureId": null
+        }
+      ],
+      "textures": {
+        "crystal_a": {
+          "imageId": "128584281627510",
+          "textureHash": "01d0dcf696e95450",
+          "source": "model-import",
+          "uploadedAt": "2026-12-12T02:33:22Z"
+        },
+        "crystal_bb": {
+          "imageId": "74395422748018",
+          "textureHash": "c4915a0b0183cfab",
+          "operation": "pack:R2Crystal_001",
+          "uploadedAt": "2026-12-12T02:33:22Z",
+          "file": "assets/kit/textures/X_IcePool_CentreA__crystal_bb.png"
         }
       }
     },
