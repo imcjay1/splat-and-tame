@@ -5,6 +5,7 @@
 -- Every block is a CanvasGroup (transparent, padded so shadows, badges and glow rings are not clipped) holding an
 -- inner Frame at the block's layout rect. Hud.setHidden fades the groups, which is how cinematics clear the screen.
 
+local Players = game:GetService("Players")
 local RunService = game:GetService("RunService")
 
 local Audio = require(script.Parent.Audio)
@@ -623,6 +624,11 @@ local function goalCtx(): Goals.Ctx
 		upgrades = Config.Upgrades,
 		goalTames = Config.Economy.onboarding.goalCardTames,
 		rebirthCost = nil,
+		currentStage = (function(): string?
+			local v = Players.LocalPlayer:GetAttribute(Deps.World.PlayerAttributes.CurrentStage)
+			return if type(v) == "string" then v else nil
+		end)(),
+		upgradeCost = Deps.costs.upgradeCost,
 	}
 end
 
@@ -1148,7 +1154,7 @@ function Hud.init(root: Instance)
 	ClientState.onChanged("indexRewards", refreshIndexBadge)
 	ClientState.onChanged("pen", refreshPen)
 	ClientState.onChanged("penCapacity", refreshPen)
-	for _, path in { "stats", "upgrades", "islands", "stages", "stageVisited", "index", "rebirths", "pen" } do
+	for _, path in { "stats", "upgrades", "islands", "stages", "stageVisited", "index", "rebirths", "pen", "pets" } do
 		ClientState.onChanged(path, refreshGoal)
 	end
 	StageStrip.init()

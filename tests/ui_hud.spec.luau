@@ -43,7 +43,7 @@ t.test("goals: first three minutes script in order", function()
 	t.eq(Goals.current(state({ stats = { tames = 1 } }), ctx).id, "Tame3")
 	local g = Goals.current(state({ stats = { tames = 2 } }), ctx)
 	t.near(g.progress :: number, 2 / 3, 1e-9)
-	local buy = Goals.current(state({ stats = { tames = 3 } }), ctx)
+	local buy = Goals.current(state({ stats = { tames = 3 }, coins = 100 }), ctx)
 	t.eq(buy.id, "BuyUpgrade")
 	t.eq(buy.standUpgradeId, "FireRate") -- standOrder 1 is nearest spawn
 	local bought = state({ stats = { tames = 3 }, upgrades = { BlasterRange = 1, FireRate = 2, PaintStrength = 1, PenSpace = 1 } })
@@ -51,6 +51,37 @@ t.test("goals: first three minutes script in order", function()
 	t.eq(next.id, "SaveFor")
 	t.eq(next.stageId, "Meadow_02")
 	t.eq((next.params :: any).stage, "Clover Steps")
+end)
+
+t.test("goals: Equip your first pet shows as soon as a slot is free and a pet is unequipped, before the upgrade nag", function()
+	local base = { stats = { tames = 5 }, coins = 0, pets = { equipped = {}, slots = 1 }, pen = { { uid = "a" } } }
+	t.eq(Goals.current(state(base), ctx).id, "EquipPet", "Fire Rate not bought yet")
+	local full = { stats = { tames = 5 }, pets = { equipped = { "a" }, slots = 1 }, pen = { { uid = "a" } } }
+	t.ok(Goals.current(state(full), ctx).id ~= "EquipPet", "no free slot")
+	local allWorn = { stats = { tames = 5 }, pets = { equipped = { "a" }, slots = 2 }, pen = { { uid = "a" } } }
+	t.ok(Goals.current(state(allWorn), ctx).id ~= "EquipPet", "nothing left to equip")
+	local second = { stats = { tames = 5 }, pets = { equipped = { "a" }, slots = 2 }, pen = { { uid = "a" }, { uid = "b" } } }
+	t.eq(Goals.current(state(second), ctx).id, "EquipPet", "a second slot and a second pet")
+	t.ok(Goals.current(state({ stats = { tames = 5 }, pets = { equipped = {}, slots = 0 }, pen = { { uid = "a" } } }), ctx).id ~= "EquipPet", "no slot yet")
+end)
+
+t.test("goals: Buy Fire Rate only when affordable and a stand is near, else the next gate goal", function()
+	local function at(coins: number, stage: string?): any
+		local c = table.clone(ctx)
+		c.currentStage = stage
+		return Goals.current(state({ stats = { tames = 3 }, coins = coins }), c)
+	end
+	t.eq(at(100, "Home").id, "BuyUpgrade", "hub plot, affordable")
+	t.eq(at(100, nil).id, "BuyUpgrade", "attribute not set yet counts as the hub")
+	t.ok(at(0, "Home").id ~= "BuyUpgrade", "cannot afford it")
+	t.ok(at(100, "Meadow_02").id ~= "BuyUpgrade", "no stand within a stage of Meadow_02")
+	t.eq(at(100, "Meadow_05").id, "BuyUpgrade", "outpost stand on this stage")
+	t.eq(at(100, "Meadow_04").id, "BuyUpgrade", "outpost stand on the next stage")
+	t.eq(at(100, "Meadow_06").id, "BuyUpgrade", "outpost stand on the previous stage")
+	t.ok(at(100, "Meadow_07").id ~= "BuyUpgrade", "two stages away")
+	t.eq(at(0, "Meadow_02").id, "SaveFor", "the next gate goal takes over")
+	t.eq(at(100, "Candy_02").id, "BuyUpgrade", "other islands have a stand at stage 1")
+	t.eq(Goals.hasStand({ index = 1, island = "Meadow" }), false)
 end)
 
 t.test("goals: Cross the Puff Bridge sits between the first tame and Tame 3, and ends on first entry", function()
@@ -84,7 +115,7 @@ t.test("goals: Equip your first pet appears when slot 1 arrives with a pet to eq
 end)
 
 t.test("goals: Buy Fire Rate is not completed by buying a different upgrade", function()
-	local other = state({ stats = { tames = 3 }, upgrades = { BlasterRange = 2, FireRate = 1, PaintStrength = 1, PenSpace = 1 } })
+	local other = state({ stats = { tames = 3 }, coins = 100, upgrades = { BlasterRange = 2, FireRate = 1, PaintStrength = 1, PenSpace = 1 } })
 	local g = Goals.current(other, ctx)
 	t.eq(g.id, "BuyUpgrade")
 	t.eq(g.standUpgradeId, "FireRate")
