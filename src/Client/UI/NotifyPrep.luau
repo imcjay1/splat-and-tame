@@ -8,7 +8,7 @@ local NotifyPrep = {}
 NotifyPrep.toastKeys = {
 	"Tamed", "IslandUnlocked", "IslandLocked", "Locked", "PenFull", "DailyGiftReady",
 	"StageUnlocked", "StageFirstEntry", "ChestFound", "PetSlotGained", "PetLevelUp", "AlphaAppeared", "IslandOpensSoon", "GateStuckOffer",
-	"InviteFriendJoined", "InviteWelcome", "IndexMilestone",
+	"InviteFriendJoined", "InviteWelcome", "IndexMilestone", "QuestComplete", "QuestClaimed", "QuestsRefreshed",
 }
 
 export type Action = { kind: string, key: string?, params: { [string]: any }?, panel: string?, args: any? }

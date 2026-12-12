@@ -69,6 +69,56 @@ Copy.toasts = {
 	PetInvalid = { text = "That creature is not in your pen", tone = "bad" },
 	StageEggTooFar = { text = "Move closer to the egg altar", tone = "info" },
 	StageEggBought = { text = "Egg bought", tone = "good" },
+	-- 12 Dec quests (Notify QuestComplete { questId, kind }, QuestClaimed { coins, bonusKind }, QuestsRefreshed)
+	QuestComplete = { text = "Quest complete. Tap Quests to claim.", tone = "good", seconds = 3 },
+	QuestClaimed = { text = "Quest reward: {coins} coins", tone = "good", seconds = 3 },
+	QuestsRefreshed = { text = "New daily quests are ready", tone = "info", seconds = 3 },
+}
+
+-- Rotating quests (12 Dec). defs: one line per Config.Quests pool id; {n} is the target, {island} the island name.
+Copy.quests = {
+	title = "Quests",
+	chip = "Quests {done}/{cap}",
+	chipClaim = "Claim reward",
+	chipAllDone = "All done",
+	today = "Today",
+	claimedChip = "{done}/{cap} claimed",
+	claim = "Claim",
+	progress = "{have} / {need}",
+	reward = "{coins} coins",
+	luck = "Luck boost {minutes} min",
+	petXp = "Pet XP {xp}",
+	allDoneTitle = "All done for today",
+	allDoneSub = "New quests in {h}h {m}m",
+	allDoneSubMinutes = "New quests in {m}m",
+	rotates = "New quests every day at 00:00 UTC. A claimed quest is replaced right away.",
+	loading = "Loading your quests",
+	empty = "No quests right now. Keep playing and new ones appear.",
+	expand = "Show quests",
+	collapse = "Hide quests",
+	defs = {
+		TameHere = "Tame {n} creatures on {island}",
+		TameMore = "Tame {n} creatures on {island}",
+		TameRare = "Tame {n} Rare or better",
+		TameEpic = "Tame {n} Epic or better",
+		NewSpecies = "Catch {n} new species for your Index",
+		OpenChest = "Open a paint chest",
+		EquipPet = "Equip a pet",
+		EarnCoins = "Earn {n} coins",
+		EarnBig = "Earn {n} coins",
+		VisitStage = "Visit a new stage",
+		LevelPet = "Level up pets {n} times",
+		TameAlpha = "Tame an Alpha",
+		JoinFlock = "Tame {n} in the Golden Flock",
+	},
+	-- Wording when the target is exactly 1 (no "1 times"); defs above is used for every other target.
+	defsOne = {
+		TameRare = "Tame a Rare or better",
+		TameEpic = "Tame an Epic or better",
+		NewSpecies = "Catch a new species for your Index",
+		LevelPet = "Level up a pet",
+		TameHere = "Tame a creature on {island}",
+	},
 }
 
 -- ActionResult.code -> toast key, for results of the C2S Functions.

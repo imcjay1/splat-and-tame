@@ -21,6 +21,7 @@ local PanelModels = require(script.Parent.PanelModels)
 local PenRest = require(script.Parent.PenRest)
 local RewardAdapter = require(script.Parent.RewardAdapter)
 local BuffChip = require(script.Parent.BuffChip)
+local QuestChip = require(script.Parent.QuestChip)
 local BuffModel = require(script.Parent.BuffModel)
 local Sounds = require(script.Parent.Sounds)
 local StageStrip = require(script.Parent.StageStrip)
@@ -351,6 +352,12 @@ function Hud.applyLayout(info: Layout.Info, rects: Layout.Hud)
 	setBlock(els.goalBlock, rects.goal)
 	centre(els.goalHolder, 0, 0, rects.goal.w, rects.goal.h)
 	els.goalText.TextSize = typeSize("bodyL")
+
+	-- quest chip (12 Dec): under the goal card; a zero-height rect (Layout.hud called without opts.quest) hides it
+	if els.questBlock and rects.quest then
+		setBlock(els.questBlock, rects.quest)
+		QuestChip.applyLayout(info, rects.quest)
+	end
 
 	-- chips
 	setBlock(els.flockBlock, rects.flock)
@@ -1091,6 +1098,14 @@ function Hud.init(root: Instance)
 	buildStrip(root)
 	buildMeter(root)
 	buildSide(root)
+	local questBlk = newBlock("Quests", root, 12, 2)
+	els.questBlock = questBlk
+	QuestChip.build(questBlk.inner, function()
+		local h = buttonHandlers.quests
+		if h then
+			h()
+		end
+	end)
 	local buffBlk = newBlock("Buffs", root, 12, 3)
 	els.buffBlock = buffBlk
 	BuffChip.build(buffBlk.inner, function()

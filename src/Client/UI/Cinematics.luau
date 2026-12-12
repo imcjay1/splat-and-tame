@@ -519,7 +519,7 @@ local function runOne(item: CinematicQueue.Item)
 	do
 		local sz = g.AbsoluteSize
 		local info = Layout.compute(sz.X, sz.Y, UserInputService.TouchEnabled, nil)
-		hudInfo = Layout.hud(info, Hud.buttonCount())
+		hudInfo = Layout.hud(info, Hud.buttonCount(), { quest = true })
 		hudRows = hudInfo.toastRows
 	end
 	local preset = Celebration.forRank(rarity.rank, { lowEffects = lowEffects, reduced = reduced, isFirst = isFirst })
