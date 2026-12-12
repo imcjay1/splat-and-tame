@@ -18,6 +18,7 @@ local HudModel = require(script.Parent.HudModel)
 local Layout = require(script.Parent.Layout)
 local Motion = require(script.Parent.Motion)
 local PanelModels = require(script.Parent.PanelModels)
+local PenRest = require(script.Parent.PenRest)
 local RewardAdapter = require(script.Parent.RewardAdapter)
 local BuffChip = require(script.Parent.BuffChip)
 local BuffModel = require(script.Parent.BuffModel)
@@ -781,8 +782,11 @@ local function refreshPen()
 	if not state then
 		return
 	end
-	local v = HudModel.pen(#state.pen, state.penCapacity or 0)
-	els.penText.Text = if v.full then Copy.hud.penFull else Copy.render(Copy.hud.pen, { count = v.count, cap = v.cap })
+	local v = HudModel.pen(#state.pen, state.penCapacity or 0, PenRest.get(state).count)
+	-- over capacity: say how many creatures are resting (not earning) instead of just "Pen full"
+	els.penText.Text = if v.resting > 0 then Copy.render(Copy.hud.penResting, { n = v.resting })
+		elseif v.full then Copy.hud.penFull
+		else Copy.render(Copy.hud.pen, { count = v.count, cap = v.cap })
 	els.penBar.set(v.ratio, true)
 	if els.penFull ~= v.full then
 		Ui.setVariant(els.penFace, if v.full then "bad" else "surface", 0.2)

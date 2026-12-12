@@ -1,7 +1,7 @@
 --!strict
 -- Stage entry banner: the stage name and island drop in at the top whenever the player walks or travels into a stage.
 -- The first visit is bigger: a "NEW STAGE" ribbon with rays, confetti, an edge glow and a line per first-entry reward.
--- Own ScreenGui (DisplayOrder 27, with the other celebrations). Roblox runtime; the reward lines are StageModel.
+-- Own ScreenGui (DisplayOrder 27, with the other celebrations). Roblox runtime; the reward lines are RewardAdapter.
 
 local Players = game:GetService("Players")
 local UserInputService = game:GetService("UserInputService")
@@ -10,11 +10,11 @@ local Audio = require(script.Parent.Audio)
 local ClientState = require(script.Parent.ClientState)
 local Copy = require(script.Parent.Copy)
 local Deps = require(script.Parent.Deps)
-local Format = require(script.Parent.Format)
 local FxScreen = require(script.Parent.FxScreen)
 local Hud = require(script.Parent.Hud)
 local Layout = require(script.Parent.Layout)
 local Motion = require(script.Parent.Motion)
+local RewardAdapter = require(script.Parent.RewardAdapter)
 local Theme = require(script.Parent.Theme)
 local Ui = require(script.Parent.UiKit)
 
@@ -63,27 +63,10 @@ local function viewport(): (number, number, number, Layout.Info)
 	return info.viewW, info.viewH, info.scale, info
 end
 
--- One line per first-entry reward, as text for a chip.
+-- One line per first-entry reward, as text for a chip. Amounts come from RewardAdapter (Progress.firstEntryCoins: a
+-- fraction of the next gate), the same numbers the server pays.
 local function rewardLines(stage: any): { string }
-	local state = ClientState.get() or {}
-	local out: { string } = {}
-	for _, r in Deps.StageModel.rewards(stage) do
-		if r.kind == "Coins" then
-			local coins = math.max(r.min or 0, math.floor((r.incomeSeconds or 0) * (state.incomePerSecond or 0)))
-			table.insert(out, Copy.render(Copy.stage.rewardCoins, { coins = Format.coins(coins) }))
-		elseif r.kind == "Egg" then
-			table.insert(out, Copy.stage.rewardEgg)
-		elseif r.kind == "LuckBoost" then
-			table.insert(out, Copy.render(Copy.stage.rewardLuck, { minutes = r.minutes or 0 }))
-		elseif r.kind == "PetSlot" then
-			table.insert(out, Copy.stage.rewardPetSlot)
-		elseif r.kind == "Alpha" then
-			table.insert(out, Copy.stage.rewardAlpha)
-		elseif r.kind == "Badge" then
-			table.insert(out, Copy.stage.rewardBadge)
-		end
-	end
-	return out
+	return RewardAdapter.rewardLines(stage.id)
 end
 
 local function dismiss(holder: Frame, centreY: number, up: number)

@@ -95,6 +95,23 @@ function StageActivity.activeCount(state: State): number
 	return n
 end
 
+-- Players in or near each stage. `perPlayer` has one list of stage ids per player (their own stage plus any stage
+-- they are within NEAR_STUDS of); a stage listed twice for one player counts once. Spawning.forStage scales the
+-- stage's maxAlive and respawn by this (Economy.spawn).
+function StageActivity.playersByStage(perPlayer: { { string } }): { [string]: number }
+	local out: { [string]: number } = {}
+	for _, ids in perPlayer do
+		local seen: { [string]: boolean } = {}
+		for _, id in ids do
+			if not seen[id] then
+				seen[id] = true
+				out[id] = (out[id] or 0) + 1
+			end
+		end
+	end
+	return out
+end
+
 -- One more ambient spawn on a stage? Under the stage's maxAlive, past its respawn timer, and under the
 -- server cap minus the reserve (so a full server still has room for a flock or an Alpha).
 function StageActivity.canSpawnAmbient(

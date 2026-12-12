@@ -118,7 +118,7 @@ local function valueOf(owned: any): (string, number)
 	if not def then
 		return "", 0
 	end
-	return def.petTrait, PetMath.traitValue(owned.rarity, owned.finish, levelOf(owned), PETS)
+	return def.petTrait, PetMath.traitValue(owned.rarity, owned.finish, levelOf(owned), PETS, owned.islandId)
 end
 
 -- Equipped pets as sums-and-attribute input, in slot order.

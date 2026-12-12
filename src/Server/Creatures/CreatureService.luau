@@ -21,6 +21,7 @@ local Events = require(Contracts:WaitForChild("Events")) :: any
 local World = require(Contracts:WaitForChild("World")) :: any
 local Config = require(Shared:WaitForChild("Config")) :: any
 local Rolls = require(Shared:WaitForChild("Logic"):WaitForChild("Rolls")) :: any
+local Spawning = require(Shared:WaitForChild("Logic"):WaitForChild("Spawning")) :: any
 local DataService = require(
 	ServerScriptService:WaitForChild("Server"):WaitForChild("Data"):WaitForChild("DataService")
 ) :: any
@@ -781,8 +782,9 @@ end
 
 -- Keeps one active stage topped up: a fresh stage fills a few creatures per tick, then one spawn per
 -- respawnSeconds while under maxAlive and under the server cap (minus the flock and Alpha reserve).
-local function maintainStage(st: StageState, now: number)
-	local max = st.cfg.maxAlive
+local function maintainStage(st: StageState, now: number, playersHere: number)
+	-- Caps are tuned for one player; Spawning.forStage scales them with the players in or near the stage.
+	local max, respawn = Spawning.forStage(st.cfg, playersHere, Config.Economy.spawn)
 	local filling = st.nextSpawnAt == 0
 	local limit = if filling then STAGE_FILL_PER_TICK else 1
 	local spawned = 0
@@ -793,16 +795,16 @@ local function maintainStage(st: StageState, now: number)
 		end
 		spawned += 1
 		if not spawnStageWild(st) then
-			st.nextSpawnAt = now + st.cfg.respawnSeconds -- nothing to roll: look again after the interval
+			st.nextSpawnAt = now + respawn -- nothing to roll: look again after the interval
 			return
 		end
 	end
 	if filling then
 		if st.alive >= max or spawned == 0 then
-			st.nextSpawnAt = now + st.cfg.respawnSeconds -- full, or capped out: leave the fill phase
+			st.nextSpawnAt = now + respawn -- full, or capped out: leave the fill phase
 		end
 	elseif spawned > 0 then
-		st.nextSpawnAt = now + st.cfg.respawnSeconds
+		st.nextSpawnAt = now + respawn
 	end
 end
 
@@ -839,28 +841,34 @@ local function setIslandStageMode(islandId: string, on: boolean)
 	end
 end
 
--- Stages with a player in them or within 64 studs of one of their SpawnZones.
-local function computePresent(): { [string]: boolean }
+-- Stages with a player in them or within NEAR_STUDS of one of their SpawnZones, plus how many players that is
+-- per stage (a player counts once per stage): Spawning.forStage scales the stage's caps by it.
+local function computePresent(): ({ [string]: boolean }, { [string]: number })
 	local present: { [string]: boolean } = {}
+	local perPlayer: { { string } } = {}
 	for _, p in Players:GetPlayers() do
 		local root = rootOf(p)
 		if root then
+			local mine: { string } = {}
 			local here = currentStageOf(p)
 			if here and stageStates[here] and stageModeIslands[stageStates[here].cfg.island] then
 				present[here] = true
+				table.insert(mine, here)
 			end
 			local pos = root.Position
 			for _, st in stageList do
-				if not present[st.id] and #st.zones > 0 and stageModeIslands[st.cfg.island] then
+				if st.id ~= here and #st.zones > 0 and stageModeIslands[st.cfg.island] then
 					local _, d = Zones.nearest(st.zones, pos.X, pos.Z)
 					if d <= StageActivity.NEAR_STUDS then
 						present[st.id] = true
+						table.insert(mine, st.id)
 					end
 				end
 			end
+			table.insert(perPlayer, mine)
 		end
 	end
-	return present
+	return present, StageActivity.playersByStage(perPlayer)
 end
 
 -------------------------------------------------------------------------------- alphas
@@ -1003,7 +1011,7 @@ local function maintainStages(now: number)
 	if next(stageModeIslands) == nil then
 		return
 	end
-	local present = computePresent()
+	local present, playerCounts = computePresent()
 	local activated = StageActivity.update(stageActivity, present, now, StageActivity.GRACE_SECONDS)
 	-- Deactivated stages only stop spawning here; their creatures go after DESPAWN_SECONDS (sweep below).
 	local homes: { string } = {}
@@ -1030,7 +1038,7 @@ local function maintainStages(now: number)
 	for id in stageActivity.active do
 		local st = stageStates[id]
 		if st and #st.zones > 0 then
-			maintainStage(st, now)
+			maintainStage(st, now, playerCounts[id] or 1)
 		end
 	end
 	maintainAlphas(now)

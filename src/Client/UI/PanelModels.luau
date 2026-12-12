@@ -135,6 +135,62 @@ function PanelModels.rebirth(state: any, economy: any, costs: CostFns)
 	}
 end
 
+-- Rebirth perks (Economy.rebirth.perks, 12 Dec): each rebirth levels the one the player picks. state.rebirthPerks is
+-- perk id -> level. now / next are the bonus at the current level and at the next one (perLevel x level); the panel
+-- turns them into text ("+25% income", "+1 pen slot").
+export type PerkRow = { id: string, level: number, maxLevel: number, perLevel: number, maxed: boolean, now: number, next: number }
+function PanelModels.rebirthPerks(state: any, economy: any): { PerkRow }
+	local out: { PerkRow } = {}
+	local levels = (state and state.rebirthPerks) or {}
+	for _, p in (economy.rebirth.perks or {}) do
+		local lv = math.clamp(math.floor(levels[p.id] or 0), 0, p.maxLevel)
+		local maxed = lv >= p.maxLevel
+		table.insert(out, {
+			id = p.id, level = lv, maxLevel = p.maxLevel, perLevel = p.perLevel, maxed = maxed,
+			now = lv * p.perLevel, next = if maxed then lv * p.perLevel else (lv + 1) * p.perLevel,
+		})
+	end
+	return out
+end
+
+-- Which perk the next rebirth levels: the player's pick when it is still open, else Economy's default, else the first
+-- perk that is not maxed. nil when every perk is maxed (the server then levels nothing and still doubles income).
+function PanelModels.chosenPerk(rows: { PerkRow }, picked: string?, defaultId: string?): string?
+	local function open(id: string?): boolean
+		if id == nil then
+			return false
+		end
+		for _, r in rows do
+			if r.id == id then
+				return not r.maxed
+			end
+		end
+		return false
+	end
+	if open(picked) then
+		return picked
+	end
+	if open(defaultId) then
+		return defaultId
+	end
+	for _, r in rows do
+		if not r.maxed then
+			return r.id
+		end
+	end
+	return nil
+end
+
+-- Toast key for a failed Rebirth: MaxLevel and Invalid are about the perk, the rest use the common table.
+function PanelModels.rebirthFailKey(code: string?): string?
+	if code == "MaxLevel" then
+		return "PerkMaxed"
+	elseif code == "Invalid" then
+		return "PerkInvalid"
+	end
+	return nil
+end
+
 ------------------------------------------------------------------------ daily gift
 export type DailyDay = { day: number, kind: string, status: string, amount: number?, minutes: number?, eggId: string? }
 
@@ -598,20 +654,23 @@ function PanelModels.rebirthNeed(cost: number, coins: number): number
 	return math.max(0, math.ceil(cost - coins))
 end
 
-export type RebirthLayout = { tier: string, hero: number, lists: number, cost: number, bar: number, button: number, count: number }
+export type RebirthLayout = { tier: string, hero: number, lists: number, cost: number, bar: number, button: number, count: number, perks: number }
 -- Row heights from the room there is, so the hold button never leaves the window. Tiers: full (hero at least 120),
 -- compact (shorter hero, lists kept), tight (one-line keep/lose note).
-function PanelModels.rebirthLayout(avail: number, minTouch: number): RebirthLayout
+-- withPerks: leave room for the perk picker (a row of chips at the touch minimum plus a line of text). The default
+-- (false) is the pre-perk layout.
+function PanelModels.rebirthLayout(avail: number, minTouch: number, withPerks: boolean?): RebirthLayout
 	local gap = 8
 	local btn = math.max(68, minTouch + 8)
+	local perks = if withPerks then minTouch + 26 else 0
 	local tiers: { RebirthLayout } = {
-		{ tier = "full", hero = 132, lists = 84, cost = 32, bar = 16, button = btn, count = 22 },
-		{ tier = "compact", hero = 92, lists = 68, cost = 28, bar = 14, button = math.max(minTouch, 60), count = 0 },
-		{ tier = "tight", hero = 64, lists = 34, cost = 24, bar = 12, button = minTouch, count = 0 },
+		{ tier = "full", hero = 132, lists = 84, cost = 32, bar = 16, button = btn, count = 22, perks = perks },
+		{ tier = "compact", hero = 92, lists = 68, cost = 28, bar = 14, button = math.max(minTouch, 60), count = 0, perks = perks },
+		{ tier = "tight", hero = 64, lists = 34, cost = 24, bar = 12, button = minTouch, count = 0, perks = perks },
 	}
 	for _, r in tiers do
 		local n, sum = 0, 0
-		for _, h in { r.hero, r.lists, r.cost, r.bar, r.button, r.count } do
+		for _, h in { r.hero, r.lists, r.cost, r.bar, r.button, r.count, r.perks } do
 			if h > 0 then
 				n += 1
 				sum += h

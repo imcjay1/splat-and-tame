@@ -37,6 +37,11 @@ if logic then
 		end
 	end
 end
+-- 12 Dec economy pure logic: the UI shows the same reward amounts, chest counts, milestones and resting creatures
+-- the server works out (Shared/Logic/Progress, Pen, Income, Spawning).
+Deps.Progress = require(shared:WaitForChild("Logic"):WaitForChild("Progress")) :: any
+Deps.Pen = require(shared:WaitForChild("Logic"):WaitForChild("Pen")) :: any
+Deps.Income = require(shared:WaitForChild("Logic"):WaitForChild("Income")) :: any
 Deps.costs = costs :: StandInfo.Costs
 Deps.rebirthCosts = rebirthCosts :: PanelModels.CostFns
 
