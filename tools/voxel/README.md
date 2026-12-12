@@ -27,7 +27,7 @@ batch`). Add new sheet families to the `!previews/...` lines there, or they will
 | `validate_kit.py [names]` | world_spec 2.1/2.2/2.4/2.7/6.2 checks per tier, plus mesher and freshness rebuild checks (`--fast` skips those) |
 | `selftest.py [names]` | C vs Python mesher, face coverage, GLB, pivot, seams, budget |
 | `layoutgen.py <StageId>` | stage layout generator (spec 7.3); `--preview`; `--example` prints a sample `_stages.json` |
-| `validate_layout.py <layout.json ...>` | snap, yaw, walkable floor, path corridor and length, set-piece sightline, vista, clearances, open floor, per-stage budgets |
+| `validate_layout.py <layout.json ...>` | snap, yaw, walkable floor, path corridor and length, set-piece sightline, vista, clearances, open floor, per-stage budgets; world checks: entry-clear, gate-steps, bridge-walk, reach, alpha-spot, egg-id, stand-spacing (below); `hub.json` gets the hub checks |
 | `preview.py --stage <layout.json ...>` | overhead and entry-gate views of stages; `preview.py <names> --palette <p>` for piece sheets |
 | `upload.py batch / record-batch / rbxm-batch / record / status` | upload bookkeeping (below) |
 | `rbxm_ids.py <file.rbxm>` | mesh and texture ids inside an uploaded Model |
@@ -213,7 +213,7 @@ it built, attribute `BuiltBy = "BuildStages"`), `setStreaming()`. Output follows
 - `Islands.<Island>.Stages.<StageId>` (attributes StageId, Order, IslandId, Palette): `Art` (quadrant Models NW,
   NE, SW, SE, Atomic; a piece outside the cell goes to the quadrant on its side), `Collision` (merged manifest boxes
   of pieces with `boxes`, the layout's `collision` list, fall barriers) and `Functional` (Persistent: StageZone,
-  SpawnZone, Waypoint, Gate with the arch, Barrier and Sign + SurfaceGui, Chest and EggAltar (EggId) with a
+  SpawnZone, Waypoint, Gate with the arch, Barrier and Sign + SurfaceGui, Chest and EggAltar (EggId: the layout's, else Config.Stages eggId) with a
   ProximityPrompt, Stands (UpgradeId, Slot, Kit), BouncePad (LaunchVelocity), GliderPad (To), AlphaSpot (Radius),
   FlockNest, Summit (tag Summit, Badge)).
 - `Islands.<Island>.Shell`: `Underside` (Persistent; every shell piece in its own palette, no collision), one Atomic
@@ -225,7 +225,8 @@ it built, attribute `BuiltBy = "BuildStages"`), `setStreaming()`. Output follows
   (collisionSlabs, fall barriers split at the Puff Bridge gap), `Underside` (Persistent) and `Functional`
   (Persistent): `Portals.Portal_<Island>` (arch + `Pad` 10 x 17 x 2 in the passage, tag IslandGate, IslandId: the
   Travel.luau gate), `EggShop` (shop art + `EggSlot1..4` Models, tag EggStand, Slot, with a Prompt anchor part),
-  `Leaderboard` (tag Leaderboard, Board = HighestStage), `Fountain` with `FlockRing` (tag FlockRing, Radius), `PuffBridge` (ToStage).
+  `Leaderboard` (tag Leaderboard, Board = HighestStage; a `Screen` Part on the art's plateFront socket, front face
+  out, for the board SurfaceGui), `Fountain` with `FlockRing` (tag FlockRing, Radius), `PuffBridge` (ToStage).
 - `Workspace.Plots.Plot1..8` (`buildHub`), per World.PlotParts: `Art.Plot` (Atomic), `Spawn` (SpawnLocation on the
   pad top, Neutral, invisible), `Pen` (invisible, top at the pen floor), `StartSpawnZone`, `Stands` (one Model per
   stand, named `<UpgradeId>Stand`, tag UpgradeStand, attributes UpgradeId, Slot, Kit; the kit piece inside),
@@ -332,6 +333,28 @@ studs = world studs: (0, 0, 0) is the plaza floor centre, -Z north.
 | `functional.leaderboard`, `flockRing {p, radius}`, `puffBridge {from, to, toStage}` | as named |
 | `functional.fallBarriers[]` | `{c, s, gap?}`: `gap {x: [a, b]}` or `{z: [a, b]}` leaves an opening (the Puff Bridge); normalised into the boxes either side |
 | `shell {streaming, pieces}` | hub underside and keel: Persistent, no collision |
+
+### World checks (validate_layout.py, voxkit/reach.py)
+
+Walkability is modelled from the colliders BuildStages builds (layout collision, manifest boxes of pieces that take
+them, fall barriers): a 1-stud column grid of surfaces with 5 studs of head room, walked by a 2 x 2 stud body from knee
+height (2 studs) up, rising at most 6 studs a move (a jump), dropping any amount, plus each bounce pad's ballistic
+path under gravity 196.2. KitLoader.isWalkable counts kits tagged "stairs" as walkable: the T_Ramp_Stairs_H5/H10/H15
+gate ramps carry "stairs" and "ramp" but neither "walkable" nor solid, so until 12 Dec 2026 they got no collision and
+every stage gate was a bare 5 to 15 stud step.
+
+| Check | Fails when |
+| --- | --- |
+| `entry-clear` | a fall barrier or prop collider cuts the 6-stud corridor (16 long) through a gateIn, gateOut, the Puff Bridge landing or a glider landing (an island's first gate on an open rim is checked inward only); hub: portals and both bridge ends |
+| `gate-steps` | the walk from the previous stage through this stage's gateIn (both stages' colliders, island space, 6-stud strip) needs a rise over 2 studs |
+| `bridge-walk` | (Meadow_01, hub) the walk from the plaza over the Puff Bridge onto Meadow_01 needs a rise over 2 studs |
+| `reach` | from the waypoint, by walking and bounce pads, nothing gets the root within 9 of the chest or egg altar prompt, or onto a stand's approach (3 studs in front of its board, at its floor); hub: plot stands from the spawn pad |
+| `alpha-spot` | Config.Stages gives the stage an Alpha and there is no functional.alphaSpot on its floor |
+| `egg-id` | the egg altar's eggId differs from Config.Stages eggId (or a stage with one has no altar) |
+| `stand-spacing` | two stands are closer than 16 studs |
+| hub `stand-kit`, `stand-order`, `stand-view` | a plot stand is not the O_UpgradeStand_<standOrder>, the standOrder does not run left to right then front to back from the spawn pad, or a stand stands in the 90-degree view ahead of a spawn pad |
+
+`voxkit/stagecfg.py` reads Config Stages, Islands and Upgrades straight from the Luau files.
 
 ## Known limits
 

@@ -93,8 +93,11 @@ function KitLoader.asset(manifest: any, kitId: string): any
 	return a
 end
 
+-- Stairs count as walkable: the T_Ramp_Stairs_H5/H10/H15 gate ramps are tagged "stairs" and "ramp" but neither
+-- "walkable" nor solid, so their step boxes were never built and every stage gate was a bare 5 to 15 stud step
+-- (QA, 12 Dec 2026). validate_layout.py and voxkit/reach.py follow the same rule.
 function KitLoader.isWalkable(a: any): boolean
-	return table.find(a.tags, "walkable") ~= nil
+	return table.find(a.tags, "walkable") ~= nil or table.find(a.tags, "stairs") ~= nil
 end
 
 -- Collision boxes of a placed piece in world space: { { cframe, size, walkable } }. Empty for pieces that are
