@@ -1090,7 +1090,7 @@ def candy_20(spec):
     s.outpost((-40, 160), 90, [(-48, 104), (-48, 116), (-48, 128), (-48, 140)], altar_xz=(-24, 160), altar_yaw=90, stand_yaw=90)
     s.func["alphaSpot"] = {"p": [0, 0, 128], "ring": 18}
     s.func["flockNest"] = {"p": [40, 0, 90]}
-    s.func["summit"] = {"badge": "SummitSugarloaf", "p": [0, 0, 128]}
+    s.func["summit"] = {"badge": "SummitCandy", "p": [0, 0, 128]}
     s.chest(-22, 0, 270)
     s.waypoint(36, 14)
     s.func["vista"] = {"edge": "S", "c": [0, 0, 180], "size": [40, 3, 24], "maxHeight": 3}
