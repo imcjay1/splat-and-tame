@@ -45,7 +45,7 @@ end)
 t.test("stand buy radius is under the 12 stud stand spacing and shared by server and client", function()
 	t.ok(World.StandBuyRadius <= 10 and World.StandBuyRadius >= 8, "about 9 studs")
 	t.ok(string.find(read("src/Server/Data/Handlers.luau"), "STAND_RANGE = World.StandBuyRadius", 1, true) ~= nil)
-	t.ok(string.find(read("src/Client/UI/Stands.luau"), "distance = Deps.World.StandBuyRadius", 1, true) ~= nil)
+	t.ok(string.find(read("src/Client/UI/Stands.luau"), "Anchoring.promptSpec(cf.Position, size, Deps.World.StandBuyRadius)", 1, true) ~= nil)
 end)
 
 -- 7. BuyEgg proximity -------------------------------------------------------------------------------------------

@@ -9,6 +9,7 @@ local Players = game:GetService("Players")
 
 local Audio = require(script.Parent.Audio)
 local AnchorTrack = require(script.Parent.AnchorTrack)
+local Anchoring = require(script.Parent.Anchoring)
 local ClientState = require(script.Parent.ClientState)
 local Copy = require(script.Parent.Copy)
 local Deps = require(script.Parent.Deps)
@@ -299,7 +300,10 @@ local watching: { [Instance]: boolean } = {}
 local function build(inst: Instance, id: string, upgrade: any, cf: CFrame, size: Vector3)
 	local anchor = Ui.anchor(inst, cf.Position, "StandAnchor")
 	local gui, refs = buildGui(anchor, size.Y)
-	local prompt = Ui.prompt(anchor, { action = Copy.stand.prompt, object = upgrade.displayName .. " Lv 1", distance = Deps.World.StandBuyRadius, hold = 0.15 })
+	-- the prompt has its own anchor at chest height, with a reach that matches the server's nearest-part rule
+	local at, reach = Anchoring.promptSpec(cf.Position, size, Deps.World.StandBuyRadius)
+	local promptAnchor = Ui.anchor(inst, Vector3.new(at.x, at.y, at.z), "PromptAnchor")
+	local prompt = Ui.prompt(promptAnchor, { action = Copy.stand.prompt, object = upgrade.displayName .. " Lv 1", distance = reach, hold = 0.15 })
 	PromptUi.style(prompt)
 	local e: Entry = { model = inst, upgradeId = id, upgrade = upgrade, gui = gui, refs = refs, prompt = prompt, highlight = nil, busy = false, lastKey = "", full = true, standHeight = size.Y }
 	entries[inst] = e
@@ -335,6 +339,12 @@ local function attach(inst: Instance)
 			local anchor = e.gui.Parent :: Part?
 			if anchor then
 				anchor.Position = cf.Position
+				local pa = e.prompt.Parent :: Part?
+				if pa then
+					local at, reach = Anchoring.promptSpec(cf.Position, size, Deps.World.StandBuyRadius)
+					pa.Position = Vector3.new(at.x, at.y, at.z)
+					e.prompt.MaxActivationDistance = reach
+				end
 				e.standHeight = size.Y
 				e.gui.StudsOffsetWorldSpace = Vector3.new(0, StandBoard.centreOffset(size.Y, e.full), 0)
 				e.refs.arrowGui.StudsOffsetWorldSpace = Vector3.new(0, StandBoard.centreOffset(size.Y, true) + StandBoard.FULL.h / 2 + 1.2, 0)

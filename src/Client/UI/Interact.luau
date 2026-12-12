@@ -5,6 +5,7 @@
 local CollectionService = game:GetService("CollectionService")
 
 local AnchorTrack = require(script.Parent.AnchorTrack)
+local Anchoring = require(script.Parent.Anchoring)
 local Audio = require(script.Parent.Audio)
 local Copy = require(script.Parent.Copy)
 local Deps = require(script.Parent.Deps)
@@ -24,7 +25,8 @@ local Tags = Deps.World.Tags
 
 -- Anchors wait for the model's parts to stream in and follow it if more arrive (never placed at the origin).
 -- `parts`: names a Model should have first (Pad for the Sky Ladder); nil means any part will do.
-local function hook(tag: string, build: (Instance, Part) -> (), parts: { string }?)
+-- `place`: where the anchor sits and how far its prompt may reach, from the model's bounds (default: the centre).
+local function hook(tag: string, build: (Instance, Part) -> (), parts: { string }?, place: ((CFrame, Vector3) -> (Vector3, number?))?)
 	local watching: { [Instance]: boolean } = {}
 	local function attach(inst: Instance)
 		if watching[inst] or not (inst:IsA("Model") or inst:IsA("BasePart")) then
@@ -32,12 +34,20 @@ local function hook(tag: string, build: (Instance, Part) -> (), parts: { string 
 		end
 		watching[inst] = true
 		local anchor: Part? = nil
-		AnchorTrack.watch(inst, if inst:IsA("Model") then parts else nil, function(cf, _size, first)
+		AnchorTrack.watch(inst, if inst:IsA("Model") then parts else nil, function(cf, size, first)
+			local at, reach = cf.Position, nil :: number?
+			if place then
+				at, reach = place(cf, size)
+			end
 			if first or not anchor then
-				anchor = Ui.anchor(inst, cf.Position, "InteractAnchor")
+				anchor = Ui.anchor(inst, at, "InteractAnchor")
 				build(inst, anchor :: Part)
 			else
-				anchor.Position = cf.Position
+				anchor.Position = at
+			end
+			local pr = if anchor then anchor:FindFirstChildOfClass("ProximityPrompt") else nil
+			if pr and reach then
+				pr.MaxActivationDistance = reach
 			end
 		end)
 		inst.Destroying:Once(function()
@@ -52,11 +62,15 @@ end
 
 function Interact.init(openPanel: (string, any?) -> ())
 	hook(Tags.EggStand, function(inst, anchor)
-		local prompt = makePrompt(anchor, { action = Copy.prompts.eggs.action, object = Copy.prompts.eggs.object, distance = 12 })
+		local prompt = makePrompt(anchor, { action = Copy.prompts.eggs.action, object = Copy.prompts.eggs.object, distance = Deps.World.EggStandBuyRadius })
 		prompt.Triggered:Connect(function()
 			Audio.play("uiOpen", 0.7)
 			openPanel("eggs", { slot = inst:GetAttribute("Slot") })
 		end)
+	end, nil, function(cf: CFrame, size: Vector3): (Vector3, number?)
+		-- same rule as the upgrade stands: chest-height anchor, reach matching the server's nearest-part check
+		local at, reach = Anchoring.promptSpec(cf.Position, size, Deps.World.EggStandBuyRadius)
+		return Vector3.new(at.x, at.y, at.z), reach
 	end)
 	hook(Tags.DailyGiftChest, function(_, anchor)
 		local prompt = makePrompt(anchor, { action = Copy.prompts.daily.action, object = Copy.prompts.daily.object, distance = 12 })
