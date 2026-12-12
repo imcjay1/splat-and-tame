@@ -23,7 +23,7 @@ local function claimRow(api: any, row: any, button: GuiObject)
 	local res = api.net.invoke("ClaimQuest", row.id)
 	claiming[row.id] = nil
 	if not res.ok then
-		api.toasts.showCode(res.code)
+		api.toasts.show((Copy.questCodeToKey :: any)[res.code] or "Busy")
 		return
 	end
 	api.audio.play("bannerRare", 0.5)

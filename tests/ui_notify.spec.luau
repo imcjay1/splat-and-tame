@@ -48,4 +48,43 @@ t.test("every toast key NotifyPrep can return exists in Copy", function()
 	t.ok(Copy.hud.ladderBanner ~= nil and Copy.hud.penFullNudge ~= nil)
 end)
 
+t.test("ClaimQuest Invalid has its own message, never 'Move closer to the stand'", function()
+	t.eq((Copy.questCodeToKey :: any).Invalid, "QuestChanged")
+	t.eq(Copy.toast("QuestChanged").text, "That quest has changed. Check your new quests.")
+	for _, key in Copy.questCodeToKey :: any do
+		t.ok(Copy.toast(key) ~= nil, key)
+	end
+end)
+
+t.test("pen full notice: once per 30 s, plus once when the capacity changes", function()
+	local TH = require("../src/Client/UI/NoticeThrottle")
+	local s = TH.new()
+	t.ok(TH.allow(s, "PenFull", "8", 100, TH.PEN_FULL_SECONDS))
+	t.ok(not TH.allow(s, "PenFull", "8", 101, TH.PEN_FULL_SECONDS), "next tame")
+	t.ok(not TH.allow(s, "PenFull", "8", 129.9, TH.PEN_FULL_SECONDS))
+	t.ok(TH.allow(s, "PenFull", "10", 130, TH.PEN_FULL_SECONDS) , "30 s later")
+	t.ok(TH.allow(s, "PenFull", "12", 131, TH.PEN_FULL_SECONDS), "capacity changed")
+	t.ok(TH.allow(s, "Other", "8", 131, TH.PEN_FULL_SECONDS), "keys are independent")
+end)
+
+t.test("panel open: failures still show, everything else waits", function()
+	local TH = require("../src/Client/UI/NoticeThrottle")
+	t.ok(TH.isCritical("bad"))
+	for _, tone in { "good", "info", "warn" } do
+		t.ok(not TH.isCritical(tone), tone)
+	end
+end)
+
+t.test("reveals: a bare Cinematics.play (the Blaster forward) is dropped once the UI owns reveals", function()
+	local RP = require("../src/Client/UI/RevealPolicy")
+	t.ok(RP.mayPlay(false, nil), "before the UI starts")
+	t.ok(not RP.mayPlay(true, nil), "Blaster forward while the UI decides")
+	t.ok(not RP.mayPlay(true, false))
+	t.ok(RP.mayPlay(true, true), "after the policy approved it")
+	-- an Auto Tag Common with a panel open is only counted, never played
+	local s = RP.new()
+	t.eq(RP.decide(s, 1, true, 10, true), "count")
+	t.eq(RP.decide(s, 1, true, 10, false), "defer")
+end)
+
 return t.finish()

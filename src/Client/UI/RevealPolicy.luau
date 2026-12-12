@@ -34,6 +34,13 @@ function RevealPolicy.isPlain(result: any): boolean
 		and result.source == "Tag" and (result.finish == nil or result.finish == "None")
 end
 
+-- Cinematics.play is reachable from three places: UI.client (after `decide`), the Panels hooks (a purchase the player just
+-- made) and BlasterController, which forwards every TameResult on its own. The last one used to bypass this policy, so an
+-- Auto Tag Common played its card over an open Shop (QA round 2). While the UI owns reveals, only an approved call plays.
+function RevealPolicy.mayPlay(uiOwnsReveals: boolean, approved: boolean?): boolean
+	return approved == true or not uiOwnsReveals
+end
+
 -- "play" | "defer" | "count". `now` is os.clock().
 function RevealPolicy.decide(s: State, rank: number, panelOpen: boolean, now: number, plain: boolean?): string
 	local ordinary = plain ~= false

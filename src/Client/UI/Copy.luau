@@ -15,6 +15,7 @@ Copy.toasts = {
 	UpgradeBought = { text = "{upgrade} level {level}", tone = "good" },
 	Locked = { text = "Not unlocked yet", tone = "bad" },
 	TooFar = { text = "Move closer to the stand", tone = "info" },
+	QuestChanged = { text = "That quest has changed. Check your new quests.", tone = "info", seconds = 3 },
 	Busy = { text = "Busy, try again in a moment", tone = "info" },
 	OutOfStock = { text = "Sold out until the next restock", tone = "bad" },
 	EggBought = { text = "Pod bought", tone = "good" },
@@ -468,6 +469,8 @@ Copy.offerKickers = {
 }
 
 -- Result code of a failed stage Function -> toast key, per call.
+-- ClaimQuest: Invalid means the quest is gone or was replaced (the shared map would say "Move closer to the stand").
+Copy.questCodeToKey = { Invalid = "QuestChanged", NotReady = "NotReady", Busy = "Busy", RateLimited = "RateLimited" }
 Copy.gateCodeToKey = { NotEnoughCoins = "GateNeedCoins", Locked = "GateLocked", TooFar = "GateTooFar", Invalid = "GateAlreadyOpen", Busy = "Busy", RateLimited = "RateLimited" }
 Copy.travelCodeToKey = { Locked = "TravelLocked", Busy = "TravelBusy", Invalid = "TravelLocked", RateLimited = "TravelBusy" }
 Copy.petCodeToKey = { NoSlot = "PetNoSlot", Invalid = "PetInvalid", RateLimited = "RateLimited", Busy = "Busy" }

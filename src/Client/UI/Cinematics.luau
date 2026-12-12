@@ -34,6 +34,7 @@ local Hud = require(script.Parent.Hud)
 local Layout = require(script.Parent.Layout)
 local Motion = require(script.Parent.Motion)
 local Panels = require(script.Parent.Panels)
+local RevealPolicy = require(script.Parent.RevealPolicy)
 local Sky = require(script.Parent.Sky)
 local SkipPlace = require(script.Parent.SkipPlace)
 local Sounds = require(script.Parent.Sounds)
@@ -1181,7 +1182,17 @@ end
 
 ------------------------------------------------------------------------ public API
 -- Queues one tame. Safe to call twice for the same uid (the Blaster may forward TameResult too).
-function Cinematics.play(result: any)
+-- `approved`: the caller has already run RevealPolicy (UI.client, the Panels hooks). A bare call (BlasterController's
+-- forward of the same TameResult) is dropped once the UI owns reveals, so it cannot skip the panel-open deferral.
+local uiOwnsReveals = false
+function Cinematics.setUiOwnsReveals(on: boolean)
+	uiOwnsReveals = on
+end
+
+function Cinematics.play(result: any, approved: boolean?)
+	if not RevealPolicy.mayPlay(uiOwnsReveals, approved) then
+		return
+	end
 	if type(result) ~= "table" or type(result.uid) ~= "string" then
 		return
 	end
