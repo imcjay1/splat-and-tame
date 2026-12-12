@@ -154,7 +154,8 @@ function RewardAdapter.tail(stageId: string?, countdown: boolean): string?
 	if #lines == 0 then
 		return nil
 	end
-	return table.concat(lines, ", ")
+	-- labelled, so the chip never reads like "Next gate: 250 - 106 coins" (what the gate costs vs what it pays)
+	return Copy.render(Copy.stage.givesTail, { what = table.concat(lines, ", ") })
 end
 
 function RewardAdapter.chestCounts(): { [string]: { opened: number, total: number } }

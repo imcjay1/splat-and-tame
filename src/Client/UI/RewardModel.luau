@@ -116,6 +116,10 @@ function RewardModel.nextRewardLine(rows: { any }?, copy: any, render: (string, 
 	for _, k in row.kinds or {} do
 		local t = copy.kindName[k]
 		if t then
+			-- joined with "and": only the first name keeps its capital ("Free egg and an Alpha", not "An Alpha")
+			if #names > 0 and (string.sub(t, 1, 3) == "An " or string.sub(t, 1, 2) == "A ") then
+				t = string.lower(string.sub(t, 1, 1)) .. string.sub(t, 2)
+			end
 			table.insert(names, t)
 		end
 	end

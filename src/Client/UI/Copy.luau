@@ -383,6 +383,7 @@ Copy.stage = {
 	nextRewardIn = "{what} in {n} stages",
 	kindName = { Egg = "Free egg", PetSlot = "Pet slot", Alpha = "An Alpha", LuckBoost = "Luck boost", Badge = "New badge", PetXp = "Pet XP" },
 	gives = "Gives: ",
+	givesTail = "Gives {what}", -- the strip chip and goal card tail: "Next gate: 250  -  Gives 106 coins"
 	slotIn = "Next pet slot in {n} stages",
 	-- gate sign
 	signOpen = "Tap to open",
