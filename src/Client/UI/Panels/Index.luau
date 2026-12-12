@@ -9,6 +9,7 @@ local PanelModels = require(script.Parent.Parent.PanelModels)
 local Theme = require(script.Parent.Parent.Theme)
 local Kit = require(script.Parent.Kit)
 local Motion = require(script.Parent.Parent.Motion)
+local RewardAdapter = require(script.Parent.Parent.RewardAdapter)
 local Ui: any = require(script.Parent.Parent.UiKit)
 
 local C = Theme.colours :: any
@@ -100,6 +101,51 @@ local function setCard(content: Instance, api: any, g: PanelModels.IndexGroup, o
 			Motion.floatText(at, Copy.render(Copy.panels.indexBoostEach, { percent = Format.percent(each) }), C.good, {})
 			api.toasts.show("IndexRewardClaimed")
 		end, { variant = "gold", width = rightW, height = api.minTouch, size = Kit.type("label"), Position = UDim2.fromOffset(rx, by), breathe = true, shine = true })
+	end
+	return Kit.holder(card)
+end
+
+-- Chests opened on this island (state.chests; the economy's own counters replace it behind RewardAdapter) with a bar in
+-- the island palette. Island tabs only.
+local function chestCard(content: Instance, api: any, g: PanelModels.IndexGroup, order: number): GuiObject?
+	local counts = RewardAdapter.chestCounts()[g.id]
+	if not counts then
+		return nil
+	end
+	local isl = island(api, g.id)
+	local p1, p2 = PanelModels.islandHeader(isl)
+	p1, p2 = p1 or Kit.grad("button").top, p2 or Kit.grad("button").bottom
+	local W = api.contentW
+	local card = Kit.card(content, 64, nil, order)
+	local done = counts.total > 0 and counts.opened >= counts.total
+	local text = if done then Copy.panels.indexChestsAll else Copy.render(Copy.panels.indexChests, { opened = counts.opened, total = counts.total })
+	local ic = Ui.icon("chest_daily", 30, C.coin, card)
+	ic.AnchorPoint = Vector2.new(0, 0.5)
+	ic.Position = UDim2.new(0, 14, 0.5, -6)
+	ic.ZIndex = 5
+	Kit.fit(card, text, Kit.type("body"), C.white, Enum.TextXAlignment.Left, UDim2.fromOffset(W - 70, 22), UDim2.fromOffset(54, 8)).ZIndex = 5
+	paletteBar(card, if counts.total > 0 then counts.opened / counts.total else 0, p1, p2, UDim2.fromOffset(W - 70, 12), UDim2.fromOffset(54, 38))
+	return Kit.holder(card)
+end
+
+-- Index milestones, from the economy's data when it exists. Until then one quiet line, so the slot is not empty.
+local function milestoneCard(content: Instance, api: any, order: number): GuiObject
+	local list = RewardAdapter.milestones()
+	local rowH = 24
+	local n = if list then math.min(#list, 4) else 0
+	local card = Kit.card(content, 40 + math.max(n, 1) * rowH, nil, order)
+	local W = api.contentW
+	Kit.fit(card, Copy.panels.indexMilestonesTitle, Kit.type("body"), C.white, Enum.TextXAlignment.Left, UDim2.fromOffset(W - 28, 22), UDim2.fromOffset(14, 8)).ZIndex = 5
+	if not list then
+		Kit.fit(card, Copy.panels.indexMilestonesSoon, Kit.type("micro"), C.faint, Enum.TextXAlignment.Left, UDim2.fromOffset(W - 28, rowH), UDim2.fromOffset(14, 34)).ZIndex = 5
+		return Kit.holder(card)
+	end
+	for i = 1, n do
+		local m = list[i]
+		local label = m.label or m.id
+		local line = if m.done then label else Copy.render(Copy.panels.indexMilestone, { label = label, have = math.min(m.have, m.need), need = m.need })
+		local colour = if m.done then C.good else C.muted
+		Kit.fit(card, line, Kit.type("micro"), colour, Enum.TextXAlignment.Left, UDim2.fromOffset(W - 28, rowH), UDim2.fromOffset(14, 32 + (i - 1) * rowH)).ZIndex = 5
 	end
 	return Kit.holder(card)
 end
@@ -298,7 +344,7 @@ return {
 	title = Copy.panels.indexTitle,
 	accent = "button",
 	icon = "index",
-	watch = { "index", "indexRewards" },
+	watch = { "index", "indexRewards", "chests" },
 	tabs = function(api: any): { string }
 		local tabs = PanelModels.indexTabs(groupsFor(api), Copy.panels.indexTabRares)
 		local out = {}
@@ -315,8 +361,13 @@ return {
 		local g = groups[math.clamp(api.tab or 1, 1, #groups)]
 		local items: { GuiObject } = {}
 		table.insert(items, setCard(content, api, g, 1))
+		local chests = chestCard(content, api, g, 2)
+		if chests then
+			table.insert(items, chests)
+		end
+		table.insert(items, milestoneCard(content, api, 3))
 		local metrics = PanelModels.indexCell(api.form)
-		local grid = Ui.make("Frame", { Name = "Grid", BackgroundTransparency = 1, Size = UDim2.new(1, 0, 0, 0), AutomaticSize = Enum.AutomaticSize.Y, LayoutOrder = 2 }, content)
+		local grid = Ui.make("Frame", { Name = "Grid", BackgroundTransparency = 1, Size = UDim2.new(1, 0, 0, 0), AutomaticSize = Enum.AutomaticSize.Y, LayoutOrder = 4 }, content)
 		Ui.make("UIGridLayout", {
 			CellSize = UDim2.fromOffset(metrics.w, metrics.h), CellPadding = UDim2.fromOffset(metrics.pad, metrics.pad),
 			SortOrder = Enum.SortOrder.LayoutOrder, HorizontalAlignment = Enum.HorizontalAlignment.Center,

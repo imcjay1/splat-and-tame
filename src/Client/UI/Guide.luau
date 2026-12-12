@@ -6,12 +6,13 @@ local Players = game:GetService("Players")
 local RunService = game:GetService("RunService")
 local Workspace = game:GetService("Workspace")
 
+local GuideModel = require(script.Parent.GuideModel)
 local Theme = require(script.Parent.Theme)
 local Ui = require(script.Parent.UiKit)
 
 local Guide = {}
 
-type Entry = { target: Instance, anchor: Part, beam: Beam, glow: Beam, a1: Attachment, arrow: GuiObject, hideWithin: number }
+type Entry = { target: Instance, anchor: Part, beam: Beam, glow: Beam, a1: Attachment, arrow: GuiObject, hideWithin: number, glowBase: number, style: string }
 local entries: { [string]: Entry } = {}
 local folder: Folder
 local playerAtt: Attachment? = nil
@@ -57,8 +58,14 @@ function Guide.clear(key: string)
 	end
 end
 
--- Points at `target` (Model or BasePart). Replaces any existing guide with the same key.
-function Guide.set(key: string, target: Instance, colour: number, hideWithin: number?)
+-- Points at `target` (Model or BasePart). Replaces any existing guide with the same key. `style` is "bright"
+-- (default) or "dim" (GuideModel.styles): a dim beam says "that way, when you are ready".
+function Guide.set(key: string, target: Instance, colour: number, hideWithin: number?, style: string?)
+	local look = GuideModel.styles[style or "bright"] or GuideModel.styles.bright
+	local existing = entries[key]
+	if existing and existing.target == target and existing.style == (style or "bright") then
+		return -- same target, same look: keep the live beam instead of rebuilding it every second
+	end
 	Guide.clear(key)
 	local pos = pivotOf(target)
 	if not pos then
@@ -70,20 +77,23 @@ function Guide.set(key: string, target: Instance, colour: number, hideWithin: nu
 	local beam = Ui.make("Beam", {
 		Attachment0 = ensurePlayerAttachment(), Attachment1 = a1, Width0 = 0.5, Width1 = 0.5,
 		Color = ColorSequence.new(Ui.rgb(colour)), LightEmission = 1, FaceCamera = true,
-		Segments = 1, Transparency = NumberSequence.new(0.25),
+		Segments = 1, Transparency = NumberSequence.new(look.beam),
 	}, anchor)
 	-- soft wide glow beam under the crisp one, so the line reads against bright sky and grass
 	local glow = Ui.make("Beam", {
 		Attachment0 = ensurePlayerAttachment(), Attachment1 = a1, Width0 = 1.6, Width1 = 1.6,
 		Color = ColorSequence.new(Ui.rgb(colour)), LightEmission = 1, FaceCamera = true,
-		Segments = 1, Transparency = NumberSequence.new(0.75),
+		Segments = 1, Transparency = NumberSequence.new(look.glow),
 	}, anchor)
 	local gui = Ui.make("BillboardGui", { Size = UDim2.fromOffset(64, 64), StudsOffset = Vector3.new(0, 5, 0), AlwaysOnTop = true, MaxDistance = 400, LightInfluence = 0 }, anchor)
 	-- ink-outlined arrow glyph in the accent colour; the bob runs from Heartbeat so it follows the anchor
-	local arrow = Ui.icon("arrowDown", 56, colour, gui)
+	local arrow = Ui.icon("arrowDown", math.floor(56 * look.arrowScale), colour, gui)
+	if arrow:IsA("ImageLabel") then
+		arrow.ImageTransparency = look.arrowAlpha
+	end
 	arrow.AnchorPoint = Vector2.new(0.5, 0.5)
 	arrow.Position = UDim2.fromScale(0.5, 0.5)
-	entries[key] = { target = target, anchor = anchor, beam = beam, glow = glow, a1 = a1, arrow = arrow, hideWithin = hideWithin or 8 }
+	entries[key] = { target = target, anchor = anchor, beam = beam, glow = glow, a1 = a1, arrow = arrow, hideWithin = hideWithin or 8, glowBase = look.glow, style = style or "bright" }
 end
 
 function Guide.has(key: string): boolean
@@ -110,7 +120,7 @@ function Guide.init()
 					-- 0.6 s sine bob, 8 px; the glow beam breathes in step
 					local ph = math.sin(t * (2 * math.pi / 1.2))
 					e.arrow.Position = UDim2.new(0.5, 0, 0.5, ph * 8)
-					e.glow.Transparency = NumberSequence.new(0.75 + ph * 0.08)
+					e.glow.Transparency = NumberSequence.new(math.min(1, e.glowBase + ph * 0.08))
 				end
 			end
 		end

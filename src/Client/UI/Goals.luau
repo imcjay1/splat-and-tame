@@ -9,7 +9,8 @@ export type Goal = {
 	params: { [string]: any }?,
 	progress: number?, -- 0..1 for the bar, nil = no bar
 	standUpgradeId: string?, -- the stand to point at
-	stageId: string?, -- the gate the goal is about (the next locked stage)
+	stageId: string?, -- the gate the goal is about (the next locked stage); for CrossBridge the stage to walk to
+	panelId: string?, -- the HUD button to point at (EquipPet -> "pets")
 }
 
 export type Ctx = {
@@ -39,16 +40,31 @@ function Goals.current(state: any, ctx: Ctx): Goal
 	if tames < 1 then
 		return { id = "FirstTame", progress = 0 }
 	end
+	-- Cross the Puff Bridge: the first tame happens on the plot, the stages start across the bridge. Done on the
+	-- first entry into Meadow_01 (the server marks stageVisited). A save from before the bridge had no visit, so a
+	-- player who already unlocked stage 2 is never sent back.
+	local first = ctx.stages.byOrder[1]
+	local visited = state.stageVisited or {}
+	if first and visited[first.id] ~= true and not (state.stages and state.stages[(ctx.stages.byOrder[2] or {}).id or ""]) then
+		return { id = "CrossBridge", stageId = first.id }
+	end
 	if tames < ctx.goalTames then
-		return { id = "Tame3", progress = tames / ctx.goalTames }
+		local gateStage = ctx.stages.byOrder[3]
+		return { id = "Tame3", params = { n = ctx.goalTames, stage = if gateStage then gateStage.displayName else "" }, progress = tames / ctx.goalTames }
 	end
 
 	-- first upgrade: the goal names one stand (the glowing one), so only that upgrade completes it. Buying another
 	-- upgrade first used to tick "Buy Fire Rate" off (QA 10 Dec issue 14).
-	local first = upgradesList[1]
-	local bought = ((state.upgrades and state.upgrades[first.id]) or 1) > 1
+	local firstUpgrade = upgradesList[1]
+	local bought = ((state.upgrades and state.upgrades[firstUpgrade.id]) or 1) > 1
 	if not bought then
-		return { id = "BuyUpgrade", params = { upgrade = first.displayName }, standUpgradeId = first.id }
+		return { id = "BuyUpgrade", params = { upgrade = firstUpgrade.displayName }, standUpgradeId = firstUpgrade.id }
+	end
+
+	-- Equip your first pet: the first pet slot has arrived (Meadow_03 first entry) and nothing is equipped yet.
+	local pets = state.pets
+	if pets and (pets.slots or 0) > 0 and #(pets.equipped or {}) == 0 and #(state.pen or {}) > 0 then
+		return { id = "EquipPet", panelId = "pets" }
 	end
 
 	local pen = state.pen or {}

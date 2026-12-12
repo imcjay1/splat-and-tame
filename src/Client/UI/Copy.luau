@@ -54,6 +54,9 @@ Copy.toasts = {
 	TravelLocked = { text = "Walk there once to unlock travel", tone = "bad", seconds = 3 },
 	TravelBusy = { text = "Travel is cooling down. Try again in a moment.", tone = "info", seconds = 2 },
 	TravelStageLocked = { text = "Open this stage's gate first", tone = "bad", seconds = 3 },
+	InviteFriendJoined = { text = "{friend} joined. Double coins started.", tone = "good", seconds = 4 },
+	InviteWelcome = { text = "{friend} invited you. Double coins started.", tone = "good", seconds = 4 },
+	InviteUnavailable = { text = "Invites are not available right now", tone = "info", seconds = 2.5 },
 	PetNoSlot = { text = "No free pet slot", tone = "bad", seconds = 2.5 },
 	PetSlotLocked = { text = "Reach {stage} to open this slot", tone = "info", seconds = 3 },
 	PetSlotHint = { text = "Tap a creature below to equip it", tone = "info", seconds = 2.5 },
@@ -80,7 +83,9 @@ Copy.codeToKey = {
 -- Goal card lines (one line each). ids match Goals.current.
 Copy.goals = {
 	FirstTame = "Tag the glowing creature",
-	Tame3 = "Tame 3 to start opening stages",
+	CrossBridge = "Cross the Puff Bridge",
+	Tame3 = "Tame {n} to open {stage}",
+	EquipPet = "Equip your first pet",
 	BuyUpgrade = "Buy {upgrade} at the glowing stand",
 	PenSpace = "Pen full. Buy Pen Space",
 	TamesFor = "Tame {n} creatures to open {stage}",
@@ -102,6 +107,8 @@ Copy.needs = {
 }
 
 Copy.hud = {
+	buffNames = { Coins = "Coins", Luck = "Luck", Paint = "Paint", Speed = "Speed", Reach = "Reach" },
+	buffMore = "+{n} more",
 	pen = "Pen {count}/{cap}",
 	penFull = "Pen full",
 	income = "+{rate}/s",
@@ -251,6 +258,15 @@ Copy.panels = {
 	rebirthTight = "Keeps creatures, pets, Index and stages. Resets coins and upgrades.",
 	settingsReducedMotion = "Reduce motion",
 	settingsBuild = "Build {version}",
+	inviteTitle = "Invite friends",
+	inviteBody = "When a friend joins, you each earn double coins for {minutes} minutes.",
+	inviteMessage = "Come and tame sky creatures with me in Splat and Tame",
+	-- Index panel: chest counters and milestones
+	indexChests = "Chests {opened}/{total}",
+	indexChestsAll = "All chests found",
+	indexMilestonesTitle = "Milestones",
+	indexMilestonesSoon = "Milestone rewards are coming soon",
+	indexMilestone = "{label} {have}/{need}",
 	-- Index detail popover (second polish pass)
 	indexDetailIsland = "Island",
 	indexDetailCaught = "Caught",
@@ -281,6 +297,8 @@ Copy.stage = {
 	rewardPetSlot = "New pet slot",
 	rewardAlpha = "An Alpha is waiting",
 	rewardBadge = "New badge",
+	gives = "Gives: ",
+	slotIn = "Next pet slot in {n} stages",
 	-- gate sign
 	signOpen = "Tap to open",
 	signReady = "Ready to open",

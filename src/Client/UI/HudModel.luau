@@ -150,6 +150,8 @@ end
 HudModel.goalStyles = {
 	FirstTame = { icon = "paint", accent = "good" },
 	Tame3 = { icon = "paint", accent = "good" },
+	CrossBridge = { icon = "island", accent = "buttonAlt" },
+	EquipPet = { icon = "heart", accent = "good" },
 	BuyUpgrade = { icon = "plus", accent = "button" },
 	PenSpace = { icon = "pen", accent = "button" },
 	TamesFor = { icon = "paint", accent = "good" },

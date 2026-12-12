@@ -11,6 +11,7 @@ local Copy = require(script.Parent.Copy)
 local Deps = require(script.Parent.Deps)
 local Format = require(script.Parent.Format)
 local Motion = require(script.Parent.Motion)
+local RewardAdapter = require(script.Parent.RewardAdapter)
 local StageActions = require(script.Parent.StageActions)
 local Theme = require(script.Parent.Theme)
 local Ui = require(script.Parent.UiKit)
@@ -45,7 +46,7 @@ end
 
 -- What the sign shows, as a string: it repaints only when this changes.
 local function keyFor(state: any, stage: any, gate: any): string
-	local bits = { tostring(Model.isUnlocked(state, stage.id)), tostring(gate.ready), tostring(math.floor(Model.coinRatio(gate.coins, gate.cost) * 50)) }
+	local bits = { RewardAdapter.gives(stage.id) or "-", RewardAdapter.slotCountdown() or "-", tostring(Model.isUnlocked(state, stage.id)), tostring(gate.ready), tostring(math.floor(Model.coinRatio(gate.coins, gate.cost) * 50)) }
 	for _, r in gate.reqs do
 		table.insert(bits, r.kind .. tostring(r.ok) .. tostring(math.min(r.have, r.need)))
 	end
@@ -109,6 +110,19 @@ local function paint(s: Sign, state: any, stage: any, gate: any)
 			Ui.text({ text = reqLine(r), font = "heavy", size = 14, fit = true, minSize = 11, align = Enum.TextXAlignment.Left, colour = if r.ok then Theme.grad.good.top else C.white, Size = UDim2.new(1, -26, 1, 0), Position = UDim2.fromOffset(24, 0), ZIndex = 7 }, row)
 			y += 22
 		end
+	end
+
+	-- what the gate gives, and when the next pet slot comes
+	local gives = RewardAdapter.gives(stage.id)
+	local nextLocked = Model.nextLocked(state, idx)
+	local countdown = if nextLocked and nextLocked.id == stage.id then RewardAdapter.slotCountdown() else nil
+	for _, line in { gives, countdown } do
+		local row = Ui.text({
+			Name = "Gives", text = line, font = "heavy", size = 14, fit = true, minSize = 11, colour = Theme.grad.gold.top,
+			Size = UDim2.new(1, -24, 0, 18), Position = UDim2.fromOffset(12, y + 2), ZIndex = 6,
+		}, face)
+		part(row)
+		y += 20
 	end
 
 	-- beyond the gate: silhouettes, rarest first, and the best rarity

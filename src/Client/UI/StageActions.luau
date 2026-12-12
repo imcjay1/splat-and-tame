@@ -52,7 +52,7 @@ end
 local function celebrate(stage: any)
 	local isl = Config.IslandById[stage.island]
 	local p = if isl then isl.palette else { Theme.colours.button }
-	Audio.play("goalDone", 0.9)
+	Audio.play("gateFanfare", 0.9) -- the same key FeedbackFx plays from the barrier hook; its cap of one keeps them from doubling
 	Motion.flash(Theme.grad.gold.top, 0.25, 0.35)
 	Motion.confetti(fraction(), 36, { p[1] or 0xFFC93C, p[2] or 0xFFFFFF, Theme.grad.gold.top, 0xFFFFFF })
 end

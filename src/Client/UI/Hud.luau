@@ -18,6 +18,9 @@ local HudModel = require(script.Parent.HudModel)
 local Layout = require(script.Parent.Layout)
 local Motion = require(script.Parent.Motion)
 local PanelModels = require(script.Parent.PanelModels)
+local RewardAdapter = require(script.Parent.RewardAdapter)
+local BuffChip = require(script.Parent.BuffChip)
+local BuffModel = require(script.Parent.BuffModel)
 local Sounds = require(script.Parent.Sounds)
 local StageStrip = require(script.Parent.StageStrip)
 local Theme = require(script.Parent.Theme)
@@ -211,6 +214,12 @@ local function buildGoal(root: Instance)
 	bar.frame.Size = UDim2.new(1, -90, 0, 10)
 	bar.frame.ZIndex = 5
 	els.goalBar = bar
+	-- what the goal's gate gives (and the next pet slot), right of the bar; hidden when the goal has no gate
+	els.goalReward = Ui.text({
+		Name = "GoalReward", text = "", font = "heavy", size = 12, fit = true, minSize = 9, colour = Theme.grad.gold.top, outline = false,
+		align = Enum.TextXAlignment.Right, Size = UDim2.new(0.5, -44, 0, 14), Position = UDim2.new(0.5, 34, 1, -23), ZIndex = 5, Active = false,
+	}, face)
+	els.goalReward.Visible = false
 end
 
 local function buildChips(root: Instance)
@@ -359,6 +368,13 @@ function Hud.applyLayout(info: Layout.Info, rects: Layout.Hud)
 	els.meterBar.frame.Position = UDim2.fromOffset(0, rects.paint.h - 18)
 	setLabelCap(els.meterName, typeSize("heading"))
 
+	local buffRect = BuffModel.place(info.landscape, info.viewW, info.margin.right, z.gap, rects :: any)
+	if buffRect then
+		setBlock(els.buffBlock, buffRect)
+	end
+	els.buffBlock.group.Visible = buffRect ~= nil
+	BuffChip.applyLayout(buffRect)
+
 	-- side buttons
 	setBlock(els.sideBlock, rects.side)
 	for i, def in buttonDefs do
@@ -440,6 +456,11 @@ end
 
 -- On-screen rects of the side buttons (AbsolutePosition space), for Panels' backdrop: a tap on a side button while
 -- another panel is open must switch to that panel (spec 4.1), but the panel backdrop sits above the HUD and takes the tap.
+-- The side button block, for gamepad focus (PadNav).
+function Hud.sideGroup(): GuiObject?
+	return if els.sideBlock then els.sideBlock.group else nil
+end
+
 function Hud.sideRects(): { { id: string, x: number, y: number, w: number, h: number } }
 	local out = {}
 	for _, def in buttonDefs do
@@ -597,6 +618,20 @@ local function goalCtx(): Goals.Ctx
 	}
 end
 
+-- The reward tail on the goal card: only for goals about a gate. The bar shrinks to make room for it.
+local goalRewardAlt = false
+local function paintGoalReward()
+	local text: string? = nil
+	if goal.stageId and goal.id ~= "CrossBridge" and goal.id ~= "AllStages" then
+		text = RewardAdapter.tail(goal.stageId, goalRewardAlt)
+	end
+	els.goalReward.Visible = text ~= nil
+	if text and els.goalReward.Text ~= text then
+		els.goalReward.Text = text
+	end
+	els.goalBar.frame.Size = if text then UDim2.new(0.5, -50, 0, 10) else UDim2.new(1, -90, 0, 10)
+end
+
 local function goalTextFor(g: Goals.Goal): string
 	local template = (Copy.goals :: any)[g.id] or ""
 	return Copy.render(template, g.params, function(_: string, v: any): string
@@ -621,6 +656,7 @@ local function applyGoalVisuals(g: Goals.Goal)
 	icon.ZIndex = 5
 	els.goalAccent.BackgroundColor3 = Ui.rgb(accent.top)
 	els.goalText.Text = goalTextFor(g)
+	paintGoalReward()
 	if g.progress ~= nil then
 		els.goalBar.frame.Visible = true
 		els.goalBar.set(math.clamp(g.progress, 0, 1), false)
@@ -681,12 +717,14 @@ local function refreshGoal()
 		else
 			playGoalComplete()
 		end
+		Hud.setBadge("pets", goal.id == "EquipPet") -- the dot on Pets while the first-pet goal is up
 		for _, fn in goalListeners do
 			fn(goal)
 		end
 	elseif not goalAnimating then
 		goalInitialised = true
 		els.goalText.Text = goalTextFor(goal)
+		paintGoalReward()
 		if goal.progress ~= nil then
 			els.goalBar.frame.Visible = true
 			els.goalBar.set(math.clamp(goal.progress, 0, 1), true)
@@ -1031,6 +1069,23 @@ function Hud.init(root: Instance)
 	buildStrip(root)
 	buildMeter(root)
 	buildSide(root)
+	local buffBlk = newBlock("Buffs", root, 12, 3)
+	els.buffBlock = buffBlk
+	BuffChip.build(buffBlk.inner, function()
+		local h = buttonHandlers.pets
+		if h then
+			h()
+		end
+	end)
+	task.spawn(function()
+		while true do
+			task.wait(3.5)
+			goalRewardAlt = not goalRewardAlt
+			if goalInitialised and not goalAnimating then
+				paintGoalReward()
+			end
+		end
+	end)
 
 	-- permanent slow shine on the premium entry point; it never breathes, so it does not compete with Daily
 	Motion.shine(els.buttons.shop.button, { period = 5 })

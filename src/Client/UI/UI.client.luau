@@ -17,8 +17,12 @@ local ClientState = require(UI.ClientState)
 local Cinematics = require(UI.Cinematics)
 local Copy = require(UI.Copy)
 local Deps = require(UI.Deps)
+local FeedbackFx = require(UI.FeedbackFx)
 local DevChecks = require(UI.DevChecks)
 local Guide = require(UI.Guide)
+local GuideModel = require(UI.GuideModel)
+local PadNav = require(UI.PadNav)
+local ChestHint = require(UI.ChestHint)
 local Hud = require(UI.Hud)
 local Interact = require(UI.Interact)
 local Layout = require(UI.Layout)
@@ -103,7 +107,12 @@ task.spawn(function()
 		local ok, Gates = pcall(require, gatesModule)
 		if ok then
 			(Gates :: any).onUnlockResult(GateSigns.onResult)
+			FeedbackFx.init(Gates)
+		else
+			FeedbackFx.init(nil)
 		end
+	else
+		FeedbackFx.init(nil)
 	end
 end)
 Interact.init(Panels.open)
@@ -160,6 +169,8 @@ Hud.onButton("continue", function()
 end)
 Panels.setHudHitTest(Hud.sideRects) -- a side-button tap while a panel is open switches to that panel
 Guide.init()
+ChestHint.init()
+PadNav.init(Panels, Hud.sideGroup)
 DevChecks.run()
 
 local World = Deps.World
@@ -167,9 +178,9 @@ local gold = 0xFFB31A
 local penNudged = false
 local gateAnnounced: string? = nil
 
--- The gate part of a stage (tag StageGate, attribute StageId), for the beam.
-local function findGate(stageId: string): Instance?
-	for _, inst in CollectionService:GetTagged(World.Tags.StageGate) do
+-- A tagged world part of a stage (tag StageGate or Waypoint, attribute StageId), for the beams.
+local function findTagged(tag: string, stageId: string): Instance?
+	for _, inst in CollectionService:GetTagged(tag) do
 		if inst:GetAttribute("StageId") == stageId then
 			return inst
 		end
@@ -177,20 +188,28 @@ local function findGate(stageId: string): Instance?
 	return nil
 end
 
--- Beam targets: the next gate once the goal says it can be opened, the Pen Space stand while the pen is full.
+-- Beam targets (GuideModel decides): the Puff Bridge goal points at Meadow_01; after the first minutes the next gate
+-- always has a beam, dim until the gate can be opened, bright when one tap opens it. The Pen Space stand while full.
 local function refreshGuides()
 	local goal = Hud.currentGoal()
-	if goal.id == "UnlockReady" and goal.stageId then
-		local gate = findGate(goal.stageId)
-		if gate and not Guide.has("gate") then
-			Guide.set("gate", gate, gold, 10)
+	local st = ClientState.get()
+	local nextLocked = if st then Deps.StageModel.nextLocked(st, Deps.stages) else nil
+	local wanted: { [string]: boolean } = {}
+	for _, b in GuideModel.beams(goal.id, goal.stageId, if nextLocked then nextLocked.id else nil, goal.id == "UnlockReady") do
+		local target = findTagged(if b.part == "Waypoint" then World.Tags.Waypoint else World.Tags.StageGate, b.stageId)
+		if target then
+			wanted[b.key] = true
+			Guide.set(b.key, target, gold, if b.key == "bridge" then 12 else 10, b.style)
 		end
-		if gateAnnounced ~= goal.stageId then
-			gateAnnounced = goal.stageId
-			Banners.showText(Copy.hud.ladderBanner, gold, 5, 2)
+	end
+	for _, key in { "bridge", "gate" } do
+		if not wanted[key] then
+			Guide.clear(key)
 		end
-	else
-		Guide.clear("gate")
+	end
+	if goal.id == "UnlockReady" and goal.stageId and gateAnnounced ~= goal.stageId then
+		gateAnnounced = goal.stageId
+		Banners.showText(Copy.hud.ladderBanner, gold, 5, 2)
 	end
 	local s = ClientState.get()
 	local full = s ~= nil and #s.pen >= (s.penCapacity or math.huge)
@@ -324,6 +343,7 @@ task.spawn(function()
 	local function applyMotionSettings(st: any)
 		Motion.setReduced(type(st) == "table" and st.reducedMotion == true)
 		Motion.setLowEffects(type(st) == "table" and st.lowEffects == true)
+		ChestHint.setLowEffects(type(st) == "table" and st.lowEffects == true)
 	end
 	applyMotionSettings(state.settings)
 	Music.start()
