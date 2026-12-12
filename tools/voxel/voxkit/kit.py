@@ -433,6 +433,12 @@ def build_asset(d, asset: str, params: dict, voxel: float | None = None, palette
                 old = {}
             if old.get("roblox"):  # legacy per-entry ids (proof batch): kept; manifest checks the hashes
                 entry["roblox"] = old["roblox"]
+            # timings change on every build; keep the old file when nothing else did, so rebuilds give clean diffs
+            if old and old.get("timings") is not None and \
+                    {k: v for k, v in old.items() if k != "timings"} == \
+                    json.loads(json.dumps({k: v for k, v in entry.items() if k != "timings"})):
+                write = False
+    if write:
         tmp = f"{path}.{os.getpid()}.tmp"
         with open(tmp, "w") as f:
             json.dump(entry, f, indent=2)

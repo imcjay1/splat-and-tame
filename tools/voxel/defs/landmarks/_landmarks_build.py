@@ -249,7 +249,16 @@ def build(name, write=True, verbose=True):
                     if stem not in keep:
                         os.remove(os.path.join(d, fn))
         os.makedirs(os.path.join(KIT, "assemblies"), exist_ok=True)
-        with open(os.path.join(KIT, "assemblies", f"{name}.json"), "w") as f:
+        apath = os.path.join(KIT, "assemblies", f"{name}.json")
+        try:  # keep the old build seconds when nothing else changed, so rebuilds give clean diffs
+            prev = json.load(open(apath))
+            if prev.get("build", {}).get("cavityCellsFilled") == filled and \
+                    {k: v for k, v in prev.items() if k != "build"} == \
+                    json.loads(json.dumps({k: v for k, v in assembly.items() if k != "build"})):
+                assembly["build"] = prev["build"]
+        except (OSError, ValueError):
+            pass
+        with open(apath, "w") as f:
             json.dump(assembly, f, indent=2)
             f.write("\n")
     if verbose:
