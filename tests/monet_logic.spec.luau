@@ -236,6 +236,7 @@ t.test("robloxId 0 products are never offered", function()
 			forSale[p.id] = true
 		end
 	end
+	forSale = {} -- every product as if its robloxId were still 0
 	local s = O.newState(0)
 	O.notePenFull(s)
 	t.eq(O.tryOffer(s, cfg, 400, "PenFull", {}, forSale), nil)

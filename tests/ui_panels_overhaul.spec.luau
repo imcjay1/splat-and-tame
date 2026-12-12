@@ -140,9 +140,12 @@ t.test("shop ribbons: VIP is best value, 2x Coins most popular", function()
 end)
 
 t.test("shop states: robloxId 0 is Coming soon, owned wins, live is buy", function()
-	local rows = PM.shop(Products :: any, { DoubleCoins = true }, nil)
+	local unset: any = {}
+	for _, p in Products :: any do table.insert(unset, table.clone(p)); unset[#unset].robloxId = 0 end
+	local rows = PM.shop(unset, { DoubleCoins = true }, nil)
 	t.eq(rows[1].state, "owned")
 	t.eq(rows[2].state, "soon")
+	t.eq(PM.shop(Products :: any, {}, nil)[2].state, "buy", "real ids are live")
 	local live: any = { { id = "X", kind = "Product", displayName = "X", priceRobux = 5, robloxId = 123, grants = "" } }
 	t.eq(PM.shop(live, {})[1].state, "buy")
 	local ownedLive: any = { { id = "Y", kind = "Pass", displayName = "Y", priceRobux = 5, robloxId = 9, grants = "" } }

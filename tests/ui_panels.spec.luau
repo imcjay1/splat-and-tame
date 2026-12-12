@@ -93,7 +93,9 @@ t.test("offline popup only above the minimum away time", function()
 end)
 
 t.test("shop never offers an unset robloxId", function()
-	local rows = PM.shop(Products :: any, { DoubleCoins = true })
+	local unset: any = {}
+	for _, p in Products :: any do table.insert(unset, table.clone(p)); unset[#unset].robloxId = 0 end
+	local rows = PM.shop(unset, { DoubleCoins = true })
 	t.eq(#rows, #Products)
 	for _, r in rows do
 		t.ok(not r.buyable, r.id .. " has robloxId 0 so it is not buyable")

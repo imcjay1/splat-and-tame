@@ -10,10 +10,10 @@ export type Badge = {
 }
 
 local Badges: { Badge } = {
-	{ id = "SummitMeadow", displayName = "Puff Tree Crown", robloxId = 0 },
-	{ id = "SummitCandy", displayName = "Sugarloaf Crown", robloxId = 0 },
-	{ id = "SummitCrystal", displayName = "Glass Crown", robloxId = 0 },
-	{ id = "SummitStorm", displayName = "Thunder Anvil", robloxId = 0 },
+	{ id = "SummitMeadow", displayName = "Puff Tree Crown", robloxId = 999559228703166 },
+	{ id = "SummitCandy", displayName = "Sugarloaf Crown", robloxId = 3345702845131776 },
+	{ id = "SummitCrystal", displayName = "Glass Crown", robloxId = 464252960918705 },
+	{ id = "SummitStorm", displayName = "Thunder Anvil", robloxId = 1531740296456013 },
 }
 
 return Badges

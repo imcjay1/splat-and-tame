@@ -71,7 +71,7 @@ t.test("slots: 5 from stages (3, 8, 15, 21, 30), +2 from the pass, max 7", funct
 		if p.id == Pets.passProductId then pass = p end
 	end
 	t.ok(pass ~= nil, "PetSlots product")
-	t.eq(pass.kind, "Pass"); t.eq(pass.priceRobux, 249); t.eq(pass.robloxId, 0, "not for sale until Cameron creates it")
+	t.eq(pass.kind, "Pass"); t.eq(pass.priceRobux, 249); t.ok(pass.robloxId > 0, "created on Roblox (12 Dec 2026)")
 	t.eq(PlayerData.default(0).pets.slots, 0, "new players start with no slots")
 end)
 
