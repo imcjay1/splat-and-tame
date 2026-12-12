@@ -125,6 +125,6 @@ return {
 		local noteLabel = Kit.label(note, Copy.quests.rotates, Kit.type("label"), C.faint, Enum.TextXAlignment.Center, true)
 		noteLabel.ZIndex = 5
 		Kit.enter(items, api)
-		_ = Format
+		local _ = Format
 	end,
 }

@@ -93,20 +93,19 @@ local function distanceToOwnPart(inst: Instance, pos: Vector3): number?
 	return best
 end
 
--- True if the player is within radius of an EggStand slot. Skipped (one warning) when none is tagged at all.
+-- True if the player is within radius of any EggStand. Skipped (one warning) when none is tagged at all.
+-- Any stand, not the bought slot's own: the hub has one pedestal per slot (up to 36 studs apart) and the Eggs
+-- panel a pedestal opens lists and sells every slot, so a slot match refused three of the four buttons.
 local warnedNoEggStand = false
-local function nearEggStand(player: Player, slot: number): boolean
+local function nearEggStand(player: Player, _slot: number): boolean
 	local pos = rootPosition(player)
 	local any = false
 	for _, inst in CollectionService:GetTagged(World.Tags.EggStand) do
-		local s = inst:GetAttribute("Slot")
-		if s == nil or s == slot then
-			any = true
-			if pos ~= nil then
-				local d = distanceToOwnPart(inst, pos)
-				if d ~= nil and d <= World.EggStandBuyRadius then
-					return true
-				end
+		any = true
+		if pos ~= nil then
+			local d = distanceToOwnPart(inst, pos)
+			if d ~= nil and d <= World.EggStandBuyRadius then
+				return true
 			end
 		end
 	end

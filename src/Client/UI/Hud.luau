@@ -393,7 +393,7 @@ function Hud.applyLayout(info: Layout.Info, rects: Layout.Hud)
 	if hudHidden then
 		Hud.setHidden(true, true)
 	end
-	_ = z
+	local _ = z
 end
 
 ------------------------------------------------------------------------ side buttons
