@@ -68,6 +68,8 @@ PARAMS = {
         (1, 1): quarters(72, 72, 72, 72),
     },
     "massif_palette": "Candy_A",
+    # (v4) the underside reads as a Neapolitan cake: strawberry rim, chocolate middle ring, vanilla core and keels
+    "underside_layers": {1: "Candy_C", 2: "Candy_E", "keel": "Candy_E"},
     "summit_cells": [(2, 2)],
     "entry_edge": "S",
     "landmark_palette": "candy_eb",
@@ -299,15 +301,42 @@ class CandyStage(Stage):
         self.nodes = list(nodes)
         return Stage.lay_path(self, nodes, variant, in_edge, out_edge)
 
+    lawns: list = None
+
     def ground(self, use_32=False):
-        """16-stud tiles only (the 32-stud sprinkle block would hide the accents); accent zones first, then dapple."""
-        for (x, z, r, style) in (self.zones or []):
+        """16-stud tiles only (the 32-stud sprinkle block would hide the accents); accent zones first, then the second
+        lawns, then dapple. A zone or lawn may name a palette (Config spelling, e.g. Candy_Bb): its tiles carry it as
+        their own `palette`, so a pink stage can hold a mint lawn or a caramel floor without new pieces."""
+        pal_of = {}
+
+        def outer(i, j):   # rim tiles stay rims: a zone or lawn never replaces the island edge
+            return ((i == 0 and "W" in self.outer) or (i == 7 and "E" in self.outer) or (j == 0 and "N" in self.outer)
+                    or (j == 7 and "S" in self.outer))
+        for zn in (self.zones or []):
+            x, z, r, style = zn[:4]
             for i in range(8):
                 for j in range(8):
                     cx, cz = self.tile_centre(i, j)
-                    if max(abs(cx - x), abs(cz - z)) <= r and (i, j) not in self.tiles and (i, j) not in self.no_ground:
-                        self.tiles[(i, j)] = (ACCENT + style, 90 * int(self.rng.integers(4)), None, "ground")
+                    if (max(abs(cx - x), abs(cz - z)) <= r and (i, j) not in self.tiles and (i, j) not in self.no_ground
+                            and not outer(i, j)):
+                        kit = style if style.startswith("C_") else ACCENT + style
+                        self.tiles[(i, j)] = (kit, 90 * int(self.rng.integers(4)), None, "ground")
+                        if len(zn) > 4:
+                            pal_of[(i, j)] = zn[4]
+        for (cells, kits, pal) in (self.lawns or []):
+            for n, (i, j) in enumerate(sorted(cells)):
+                if (i, j) in self.tiles or (i, j) in self.no_ground or not (0 <= i < 8 and 0 <= j < 8) or outer(i, j):
+                    continue
+                self.tiles[(i, j)] = (kits[(3 * i + 5 * j + n) % len(kits)], 90 * int(self.rng.integers(4)), None, "ground")
+                pal_of[(i, j)] = pal
+        n0 = len(self.pieces)
         Stage.ground(self, use_32=False)
+        for pc in self.pieces[n0:]:
+            if pc.get("class") != "ground" or pc.get("rim"):
+                continue
+            ij = self.tile_ij(pc["p"][0], pc["p"][2])
+            if ij in pal_of and self.tile_centre(*ij) == (pc["p"][0], pc["p"][2]):
+                pc["palette"] = pal_of[ij]
 
     def satellites(self, x, z, r, pool=SAT, n=None):
         """A few low props round a placed centrepiece, so the fill reads as clumps rather than single props."""
@@ -334,15 +363,15 @@ class CandyStage(Stage):
 # ---------------------------------------------------------------------------------------------------------------------
 # helpers
 ZONES = {
- 1: [(-40, -40, 16, 'Icing_A'), (0, 40, 16, 'Drift_A'), (48, 32, 16, 'Picnic_A')],
-  2: [(0, -32, 16, 'Icing_B'), (-40, 40, 16, 'Cookie_A'), (48, -40, 16, 'Drift_B')],
+ 1: [(-40, -40, 16, 'Icing_A'), (40, 32, 16, 'C_WaferTile_A'), (8, -28, 8, 'Cookie_A')],
+  2: [(0, -32, 16, 'Icing_B'), (40, 32, 16, 'C_WaferTile_B'), (48, -40, 16, 'Drift_B')],
   3: [(-48, 48, 16, 'Picnic_B'), (40, -40, 16, 'Cookie_B')],
-  4: [(-40, -40, 16, 'Picnic_A'), (-40, 40, 16, 'Drift_A')],
+  4: [(-40, -40, 16, 'Picnic_A'), (24, 48, 16, 'C_WaferTile_A')],
   5: [(32, -24, 16, 'Cookie_B'), (48, 48, 16, 'Picnic_A'), (-40, -24, 16, 'Icing_A')],
   6: [(24, -40, 16, 'Humbug_A'), (48, 48, 16, 'Humbug_B')],
   7: [(-40, -40, 16, 'Drift_B'), (40, 40, 16, 'Icing_A'), (0, 32, 16, 'Picnic_A')],
   8: [(30, -40, 16, 'Humbug_A'), (-40, 40, 16, 'Drift_A')],
-  9: [(16, -24, 16, 'Humbug_B'), (48, 48, 16, 'Cookie_B')],
+  9: [(16, -24, 16, 'C_WaferTile_A'), (-40, -40, 16, 'C_WaferTile_B', 'Candy_B'), (-40, 40, 8, 'Cookie_B')],
   10: [(16, 40, 16, 'Picnic_B'), (-40, -40, 16, 'Cookie_A'), (40, -24, 16, 'Drift_A')],
   11: [(40, -48, 16, 'Humbug_A'), (-40, 40, 16, 'Drift_B')],
   12: [(24, 10, 16, 'Cookie_A'), (40, -40, 16, 'Icing_B')],
@@ -363,9 +392,36 @@ def T(spec, sid, ground="sprinkle", accents=(), frac=0.3, **over):
         th["ground_detail_frac"] = frac
     th.update(over)
     s = CandyStage(spec, sid, theme=th)
-    s.zones = list(ZONES.get(sid, []))
+    # ZONES is keyed by stage number; v3 looked it up by StageId, so only patch() zones were ever laid
+    s.zones = list(ZONES.get(int(sid.split("_")[1]), []))
     s.heroes = []
     return s
+
+
+def blob(cx, cz, rx, rz, cut=(), wob=10.0):
+    """Tiles whose centres fall inside a wobbled ellipse (stage-local studs): each row and column shifts the centre a
+    little, so the lawn edge steps in and out on the 16-stud grid instead of making a rectangle."""
+    out = []
+    for i in range(8):
+        for j in range(8):
+            x, z = -56 + 16 * i, -56 + 16 * j
+            ex, ez = cx + wob * math.sin(1.9 * j + cx), cz + 0.7 * wob * math.cos(1.7 * i + cz)
+            if ((x - ex) / rx) ** 2 + ((z - ez) / rz) ** 2 <= 1.0 and (i, j) not in cut:
+                out.append((i, j))
+    return out
+
+
+def lawn(s, cells, pal, kits=("C_Ground_Sprinkle_16_A", "C_Ground_Sprinkle_16_B", "C_GroundAccent_Drift_A")):
+    """A second lawn tone: plain lawn tiles in another area palette over the given tiles (before s.ground())."""
+    s.lawns = (s.lawns or []) + [(list(cells), list(kits), pal)]
+
+
+def stones(s, pts, y=None):
+    """A cookie stepping-stone walk along the given points (side paths to an outpost or a set-piece)."""
+    for n, (x, z) in enumerate(pts):
+        s.add("C_CookieStone_" + "ABC"[n % 3], x, s.h_at(x, z) if y is None else y, z, 90 * (n % 4), cls="S",
+              note="stepping stones")
+        s.rects.append((x - 4.5, z - 4.5, x + 4.5, z + 4.5))
 
 
 def toward(x, z, tx, tz) -> int:
@@ -475,6 +531,9 @@ def candy_01(spec):
     s.pool(4, 0, 6, 1)
     s.steps(1, 3, (0, -1))
     patch(s, "C_Ground_Cookie_32_A", 3, 3)
+    # second lawn tone (v4): mint meadows in the Candy_Bb colours break up the strawberry lawn
+    lawn(s, blob(-30, 46, 36, 22), "Candy_Bb")
+    lawn(s, blob(36, -10, 26, 12), "Candy_Bb", kits=("C_Ground_Sprinkle_16_B", "C_GroundAccent_Humbug_A"))
     s.ground()
     s.borders(waterfall=("N", 24))
     s.falls16(24, 40, -60, 180, 48, cls="XL", note="Sherbet Falls")
@@ -504,9 +563,12 @@ def candy_02(spec):
     s.steps(3, 4, (0, -1))
     s.steps(3, 3, (0, -1))
     patch(s, "C_Ground_Icing_32_A", 0, 0)
+    lawn(s, blob(-8, 44, 52, 14), "Candy_Bb", kits=("C_Ground_Sprinkle_16_A", "C_GroundAccent_Icing_A", "C_Ground_Sprinkle_16_B"))
+    lawn(s, blob(-52, -24, 12, 20), "Candy_Bb")
     s.ground()
     s.borders()
     s.lay_path([(6, 3), (6, 4), (5, 4), (4, 4), (3, 4), (2, 4), (1, 4), (0, 4), (0, 3)], "B", "E", "W")
+    stones(s, [(-8, 30), (-14, 40), (-22, 48)])
     hero(s, "C_GumdropTower_A", 0, -28, toward(0, -28, 60, 0), y=8)
     s.waypoint(44, 28)
     s.vista("S", along=-8, width=40)
@@ -561,6 +623,8 @@ def candy_04(spec):
                "rafts (walkable) from the shore; the chest is on the last raft. The path walks the west shore."]
     s.pool(4, 1, 7, 5)
     patch(s, "C_Ground_Icing_32_A", 0, 3)
+    lawn(s, blob(-12, 0, 18, 44), "Candy_Bb")
+    lawn(s, blob(-44, -40, 12, 10), "Candy_Bb", kits=("C_GroundAccent_Humbug_B",))
     s.ground()
     s.borders()
     s.lay_path([(3, 6), (2, 6), (1, 6), (1, 5), (1, 4), (1, 3), (1, 2), (1, 1), (1, 0), (2, 0), (3, 0)], "A", "S", "N")
@@ -700,6 +764,9 @@ def candy_09(spec):
     s.notes = ["Taffy Works: a licorice factory floor with taffy machines on the north side; a +12 gantry platform in the south-east is",
                "reached by four bounce pads (the stage mechanic), with the chest on top."]
     s.raise_rect(4, 5, 7, 7, 12)
+    # (v4) the gantry deck is wafer plate like the machine floor; a mint lawn by the bounce pads is the second tone
+    lawn(s, [(i, j) for i in range(4, 8) for j in range(5, 8)], "Candy_C", kits=("C_WaferTile_A", "C_WaferTile_B"))
+    lawn(s, blob(-34, 34, 22, 18), "Candy_Bb", kits=("C_Ground_Sprinkle_16_A", "C_Ground_Sprinkle_16_B", "C_GroundAccent_Drift_B"))
     s.ground()
     s.borders()
     s.lay_path([(0, 3), (1, 3), (2, 3), (3, 3), (4, 3), (5, 3), (6, 3)], "A", "W", "E")

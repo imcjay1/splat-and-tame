@@ -22,8 +22,10 @@ from .core import meta, foot, yaw_for, yaw_two, piece_stats
 from .spec import CELL, EDGES, HALF, IslandSpec
 
 
-def piece(k, x, y, z, yaw=0, role=None, palette=None, solid=False, **kw) -> dict:
-    palette = None  # BuildStages skins the whole shell with the island palette (_island.json "palette")
+def piece(k, x, y, z, yaw=0, role=None, palette=None, solid=False, own_palette=None, **kw) -> dict:
+    # BuildStages skins the shell with the island palette (_island.json "palette") unless a piece names its own;
+    # only an island's explicit layer palettes (own_palette) are written
+    palette = own_palette
     meta(k)
     d = {"kit": k, "p": [round(x), round(y * 2) / 2, round(z)], "yaw": int(yaw) % 360, "solid": solid}
     if role:
@@ -112,6 +114,8 @@ class Shell:
         th = self.theme
         und = th["underside"]
         vs = th["underside_variants"]
+        # optional layer colours by ring (0 rim, 1, 2 and in) and for the keels: PARAMS["underside_layers"]
+        layers = self.spec.params.get("underside_layers") or {}
         n = 10
         cs = [round(40 + k * 560 / 9) for k in range(n)]
         tops = {}
@@ -132,10 +136,11 @@ class Shell:
                     depth = 96 if ring == 1 else 144
                 k = und[depth].format(v=vs[int(self.rng.integers(len(vs)))])
                 self.pieces.append(piece(k, x, T - depth, z, 90 * int(self.rng.integers(4)), "underside",
-                                         self.pal_at(x, z), ring=ring))
+                                         self.pal_at(x, z), ring=ring, own_palette=layers.get(min(ring, 2))))
         for i, (x, z) in enumerate(keels):
             k = th["keel"][i % len(th["keel"])]
-            self.pieces.append(piece(k, x, self.core_top - 144 - foot(k)[1] + 6, z, 90 * i, "underside", self.pal_at(x, z)))
+            self.pieces.append(piece(k, x, self.core_top - 144 - foot(k)[1] + 6, z, 90 * i, "underside", self.pal_at(x, z),
+                                     own_palette=layers.get("keel")))
 
     # ---- massif ----------------------------------------------------------------------------------------------
     def massif(self, recipe):
