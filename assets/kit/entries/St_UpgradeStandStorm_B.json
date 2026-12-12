@@ -7,9 +7,9 @@
   "category": "prop",
   "example": false,
   "tier": "S",
-  "texture": "unique",
-  "textureReason": "area atlas costs over 1.5x the triangles",
-  "sharedTris": 222,
+  "texture": "shared",
+  "textureReason": "default",
+  "sharedTris": 376,
   "tags": [
     "stand",
     "interactable",
@@ -54,23 +54,26 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 144,
+  "tris": 376,
   "budget": 1100,
   "overBudget": false,
-  "voxelCount": 1604,
+  "voxelCount": 1864,
   "roles": [
     "accent2",
+    "bark",
+    "gold",
     "metal",
-    "metal.light",
     "metal.shade",
     "rock",
     "rock.light",
     "stone",
-    "stone.light"
+    "stone.light",
+    "window",
+    "wood"
   ],
   "atlas": {
-    "width": 256,
-    "height": 256,
+    "width": 1024,
+    "height": 1024,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -78,7 +81,7 @@
       "name": "St_UpgradeStandStorm_B",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 144,
+      "tris": 376,
       "transparency": 0.0,
       "role": null,
       "size": [
@@ -102,112 +105,89 @@
         0.0
       ],
       "s": [
-        6.0,
+        8.0,
         4.0,
-        4.0
+        2.0
       ]
     },
     {
       "c": [
         0.0,
         2.0,
-        -2.5
+        -2.0
       ],
       "s": [
         4.0,
         4.0,
-        1.0
+        2.0
       ]
     },
     {
       "c": [
         0.0,
         6.0,
-        2.5
+        2.0
       ],
       "s": [
         4.0,
         12.0,
-        1.0
+        2.0
+      ]
+    },
+    {
+      "c": [
+        -3.0,
+        8.0,
+        2.0
+      ],
+      "s": [
+        2.0,
+        8.0,
+        2.0
       ]
     },
     {
       "c": [
         0.0,
-        8.0,
-        1.5
-      ],
-      "s": [
         6.0,
-        8.0,
-        1.0
+        0.0
+      ],
+      "s": [
+        4.0,
+        4.0,
+        2.0
       ]
     },
     {
       "c": [
-        -2.5,
+        3.0,
         8.0,
-        2.5
+        2.0
       ],
       "s": [
-        1.0,
+        2.0,
         8.0,
-        1.0
+        2.0
       ]
     },
     {
       "c": [
-        2.5,
-        8.0,
-        2.5
+        0.0,
+        7.0,
+        -2.0
       ],
       "s": [
-        1.0,
-        8.0,
-        1.0
-      ]
-    },
-    {
-      "c": [
-        -3.5,
-        7.5,
-        2.5
-      ],
-      "s": [
-        1.0,
-        5.0,
-        1.0
-      ]
-    },
-    {
-      "c": [
-        3.5,
-        7.5,
-        2.5
-      ],
-      "s": [
-        1.0,
-        5.0,
-        1.0
+        4.0,
+        2.0,
+        2.0
       ]
     }
   ],
   "collisionMode": "kit",
   "collisionLimit": 12,
-  "geometryHash": "0f43dde230e80e9b",
-  "glbHash": "4e0ffd676767fbe0",
-  "textureHash": {
-    "storm_a": "afcbdd18414c8980",
-    "storm_ab": "afcbdd18414c8980",
-    "storm_b": "be57d221100280a9",
-    "storm_bb": "be57d221100280a9",
-    "storm_c": "887241acc1849e38",
-    "storm_cb": "887241acc1849e38",
-    "storm_d": "1567ccf0a6f800d2",
-    "storm_db": "1567ccf0a6f800d2",
-    "storm_e": "e13aaf94dcd5eeba",
-    "storm_eb": "e13aaf94dcd5eeba"
-  },
+  "geometryHash": "0a0ac4e4b1beaaa4",
+  "glbHash": "dcdeb6dfa5c89bca",
+  "textureHash": {},
   "spec": {},
   "sockets": {
     "plateBack": {
@@ -226,22 +206,12 @@
     "standOn": "the 6 x 6 stud plinth, centred; the plinth top is 3 studs up"
   },
   "files": {
-    "glb": "assets/kit/meshes/St_UpgradeStandStorm_B.glb",
-    "texture:storm_a": "assets/kit/textures/St_UpgradeStandStorm_B__storm_a.png",
-    "texture:storm_ab": "assets/kit/textures/St_UpgradeStandStorm_B__storm_ab.png",
-    "texture:storm_b": "assets/kit/textures/St_UpgradeStandStorm_B__storm_b.png",
-    "texture:storm_bb": "assets/kit/textures/St_UpgradeStandStorm_B__storm_bb.png",
-    "texture:storm_c": "assets/kit/textures/St_UpgradeStandStorm_B__storm_c.png",
-    "texture:storm_cb": "assets/kit/textures/St_UpgradeStandStorm_B__storm_cb.png",
-    "texture:storm_d": "assets/kit/textures/St_UpgradeStandStorm_B__storm_d.png",
-    "texture:storm_db": "assets/kit/textures/St_UpgradeStandStorm_B__storm_db.png",
-    "texture:storm_e": "assets/kit/textures/St_UpgradeStandStorm_B__storm_e.png",
-    "texture:storm_eb": "assets/kit/textures/St_UpgradeStandStorm_B__storm_eb.png"
+    "glb": "assets/kit/meshes/St_UpgradeStandStorm_B.glb"
   },
   "timings": {
-    "build": 0.001,
-    "mesh": 0.002,
-    "bake": 0.051,
+    "build": 0.06,
+    "mesh": 0.007,
+    "bake": 0.533,
     "render": 0.0
   }
 }

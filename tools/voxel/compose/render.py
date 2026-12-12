@@ -50,8 +50,15 @@ def island_items(spec: IslandSpec, include=None, shell=True, landmark=True, offs
         if not os.path.exists(p):
             continue
         L = layoutfmt.load(p)
-        out.append(({"stageId": sid, "palette": L["palette"], "pieces": L["pieces"], "functional": L["functional"]},
-                    np.array(spec.stage_origin(sid), float) + off))
+        # pieces with their own palette (README "Layout format": pieces[].palette) are drawn in that palette, as
+        # BuildStages skins them
+        groups: dict = {}
+        for pc in L["pieces"]:
+            groups.setdefault(pc.get("palette") or L["palette"], []).append(pc)
+        for n, (pal, pcs) in enumerate(sorted(groups.items(), key=lambda kv: kv[0] != L["palette"])):
+            out.append(({"stageId": sid if n == 0 else f"{sid}_{pal}", "palette": pal, "pieces": pcs,
+                         "functional": L["functional"] if n == 0 else {}},
+                        np.array(spec.stage_origin(sid), float) + off))
     isl = os.path.join(spec.dir, "_island.json")
     if shell and os.path.exists(isl):
         I = json.load(open(isl))

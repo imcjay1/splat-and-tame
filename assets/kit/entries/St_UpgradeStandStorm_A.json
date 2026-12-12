@@ -9,7 +9,7 @@
   "tier": "S",
   "texture": "unique",
   "textureReason": "area atlas costs over 1.5x the triangles",
-  "sharedTris": 222,
+  "sharedTris": 482,
   "tags": [
     "stand",
     "interactable",
@@ -54,12 +54,14 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 144,
+  "tris": 308,
   "budget": 1100,
   "overBudget": false,
-  "voxelCount": 1604,
+  "voxelCount": 2026,
   "roles": [
     "accent",
+    "accent2",
+    "bark",
     "metal",
     "metal.light",
     "metal.shade",
@@ -78,7 +80,7 @@
       "name": "St_UpgradeStandStorm_A",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 144,
+      "tris": 308,
       "transparency": 0.0,
       "role": null,
       "size": [
@@ -102,111 +104,87 @@
         0.0
       ],
       "s": [
-        6.0,
+        8.0,
         4.0,
-        4.0
+        2.0
       ]
     },
     {
       "c": [
         0.0,
-        2.0,
-        -2.5
+        4.0,
+        -2.0
       ],
       "s": [
         4.0,
-        4.0,
-        1.0
+        8.0,
+        2.0
       ]
     },
     {
       "c": [
         0.0,
         6.0,
-        2.5
+        2.0
       ],
       "s": [
         4.0,
         12.0,
-        1.0
+        2.0
+      ]
+    },
+    {
+      "c": [
+        -3.0,
+        8.0,
+        2.0
+      ],
+      "s": [
+        2.0,
+        8.0,
+        2.0
       ]
     },
     {
       "c": [
         0.0,
-        8.0,
-        1.5
-      ],
-      "s": [
         6.0,
-        8.0,
-        1.0
+        0.0
+      ],
+      "s": [
+        4.0,
+        4.0,
+        2.0
       ]
     },
     {
       "c": [
-        -2.5,
+        3.0,
         8.0,
-        2.5
+        2.0
       ],
       "s": [
-        1.0,
+        2.0,
         8.0,
-        1.0
-      ]
-    },
-    {
-      "c": [
-        2.5,
-        8.0,
-        2.5
-      ],
-      "s": [
-        1.0,
-        8.0,
-        1.0
-      ]
-    },
-    {
-      "c": [
-        -3.5,
-        7.5,
-        2.5
-      ],
-      "s": [
-        1.0,
-        5.0,
-        1.0
-      ]
-    },
-    {
-      "c": [
-        3.5,
-        7.5,
-        2.5
-      ],
-      "s": [
-        1.0,
-        5.0,
-        1.0
+        2.0
       ]
     }
   ],
   "collisionMode": "kit",
   "collisionLimit": 12,
-  "geometryHash": "0f43dde230e80e9b",
-  "glbHash": "9d0f5731ac69c14e",
+  "geometryHash": "da40654d532f7250",
+  "glbHash": "582d06e333fdb5dd",
   "textureHash": {
-    "storm_a": "dc720632ca760810",
-    "storm_ab": "dc720632ca760810",
-    "storm_b": "845ed7844b869b59",
-    "storm_bb": "845ed7844b869b59",
-    "storm_c": "527f2799dc2fa6bd",
-    "storm_cb": "527f2799dc2fa6bd",
-    "storm_d": "930a12a1940ae17d",
-    "storm_db": "930a12a1940ae17d",
-    "storm_e": "cf4d0f633d17e844",
-    "storm_eb": "cf4d0f633d17e844"
+    "storm_a": "1b8eeb0c9af9dd68",
+    "storm_ab": "1b8eeb0c9af9dd68",
+    "storm_b": "4d5402f37e4eb2ca",
+    "storm_bb": "4d5402f37e4eb2ca",
+    "storm_c": "2725da9aacdfc89b",
+    "storm_cb": "2725da9aacdfc89b",
+    "storm_d": "00c4f71acc62537f",
+    "storm_db": "00c4f71acc62537f",
+    "storm_e": "ecbaab3475a5cb13",
+    "storm_eb": "ecbaab3475a5cb13"
   },
   "spec": {},
   "sockets": {
@@ -239,9 +217,9 @@
     "texture:storm_eb": "assets/kit/textures/St_UpgradeStandStorm_A__storm_eb.png"
   },
   "timings": {
-    "build": 0.001,
-    "mesh": 0.002,
-    "bake": 0.052,
+    "build": 0.012,
+    "mesh": 0.003,
+    "bake": 0.069,
     "render": 0.0
   }
 }

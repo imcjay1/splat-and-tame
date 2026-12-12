@@ -22,6 +22,7 @@
     "crystal",
     "storm",
     "candy_a",
+    "candy_c",
     "crystal_b",
     "meadow_a",
     "storm_c"
@@ -102,6 +103,7 @@
     "crystal": "3ecbd9711e51a8e5",
     "storm": "a92b810f00fb82bd",
     "candy_a": "1fe95b4778977bce",
+    "candy_c": "6e63f0886255e5d9",
     "crystal_b": "05a8e917b2cc0644",
     "meadow_a": "f4866e3b0a0be90c",
     "storm_c": "c39c377c1ff14404"
@@ -115,14 +117,15 @@
     "texture:crystal": "assets/kit/textures/T_Underside_Chunk_64_H96_C__crystal.png",
     "texture:storm": "assets/kit/textures/T_Underside_Chunk_64_H96_C__storm.png",
     "texture:candy_a": "assets/kit/textures/T_Underside_Chunk_64_H96_C__candy_a.png",
+    "texture:candy_c": "assets/kit/textures/T_Underside_Chunk_64_H96_C__candy_c.png",
     "texture:crystal_b": "assets/kit/textures/T_Underside_Chunk_64_H96_C__crystal_b.png",
     "texture:meadow_a": "assets/kit/textures/T_Underside_Chunk_64_H96_C__meadow_a.png",
     "texture:storm_c": "assets/kit/textures/T_Underside_Chunk_64_H96_C__storm_c.png"
   },
   "timings": {
-    "build": 0.129,
-    "mesh": 0.199,
-    "bake": 1.117,
+    "build": 0.048,
+    "mesh": 0.059,
+    "bake": 0.411,
     "render": 0.0
   }
 }

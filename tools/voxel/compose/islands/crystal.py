@@ -168,6 +168,30 @@ def fringe(s, lat=13.5):
                 s.prop(FRINGE[n % len(FRINGE)], px, pz, solid=False)
 
 
+def lagoon(s, cells, edge_land=()):
+    """A water body over any set of tiles: corner, edge or centre pool tiles by which of the four neighbours are land
+    (outside the set). Staggered rows give a stepped, organic shoreline instead of a rectangle. A cell with land on two
+    opposite sides or on three sides has no pool tile, so the shapes avoid one-tile necks and spurs."""
+    p = s.theme["pool"]
+    cells = set(cells)
+    for (i, j) in sorted(cells):
+        rims = [d for d in ((-1, 0), (1, 0), (0, -1), (0, 1)) if (i + d[0], j + d[1]) not in cells]
+        assert len(rims) <= 2 and not (len(rims) == 2 and rims[0][0] == -rims[1][0] and rims[0][1] == -rims[1][1]), (i, j)
+        if len(rims) == 2:
+            s.set_tile(i, j, p["corner"], yaw_two((0, -1), (-1, 0), rims[0], rims[1]), kind="water")
+        elif rims:
+            s.set_tile(i, j, p["edge"], yaw_for((0, -1), rims[0]), kind="water")
+        else:
+            s.set_tile(i, j, p["centre"], 0, kind="water")
+
+
+def shore(s, spots):
+    """Shoreline dressing: drifts, boulders and low crystals sitting on the lagoon's lip, breaking its straight runs."""
+    for n, (x, z) in enumerate(spots):
+        k = [DRIFT[0], BOULD[0], CRY_S[0], DRIFT[1], BOULD[1], CRY_S[1]][n % 6]
+        s.prop(k, x, z, solid=False, force=True)
+
+
 def hero(s, k, x, z, yaw=0, y=None, **kw):
     return s.prop(k, x, z, yaw, role="setPiece", force=True, y=y, **kw)
 
@@ -296,13 +320,16 @@ def crystal_01(spec):
     s.add("G_GateArch_Crystal", 0, 0, 60, 0, solid=True, cls="gate", role="gateIn")
     s.keep.append((0, 58, 14))
     s.func["gateIn"] = {"p": [0, 0, 60], "yaw": 0}
-    hero(s, "X_PrismArch_A", 0, 30, 0)
+    # The arch stands free on the lawn past the turn, about 76 studs from the gate eye, so the first view runs up the
+    # runway to the whole arch; at 30 studs in, only its two legs filled the screen.
+    hero(s, "X_PrismArch_A", 0, -22, 0)
+    s.keep.append((0, 30, 10))
     s.waypoint(-24, 40)
     s.keep.append((-24, 40, 13))
     s.vista("S", along=-30, width=32)
     far_chest(s, -52, -40, 90)
     outpost_c(s, (-44, 22), 90, [(-44, 4), (-30, 4), (-16, 6), (-44, -12)], (-26, 24))
-    clusters(s, [(40, -24), (-30, -36), (-48, -4), (24, 20)], big=["X_Crystal_L_A", "X_Crystal_L_B"], mid=None)
+    clusters(s, [(40, -24), (-30, -36), (-48, -4), (36, -4)], big=["X_Crystal_L_A", "X_Crystal_L_B"], mid=None)
     lamps(s, [(14, 46), (14, 12), (-14, 12)])
     return finish(s, groves=(3, PINE_M, BUSH + CRY_S), small=FLOWER[:1], n_small=3)
 
@@ -382,12 +409,14 @@ def crystal_05(spec):
     s.ground()
     s.borders()
     lay(s, nodes)
-    at_cone(s, "X_Crystal_XL_A", 52, -30)
+    # 80 studs in and 26 off the axis, so the whole 39-stud crystal sits inside the first view (it was cut by the
+    # frame edge at 30 off the axis, 46 in).
+    at_cone(s, "X_Crystal_XL_A", 80, 26)
     wpoint(s, 1)
     vista_edge(s, along=30)
     far_chest(s, -48, -48, 90)
     outpost_c(s, (40, 40), 270, [(40, 18), (40, 8), (28, 18), (28, 8)], (24, 40), ayaw=270)
-    clusters(s, [(-36, 20), (-30, -20), (28, -30), (-44, 44)], big=CRY_L, mid=CRY_M[:1], small=CRY_S)
+    clusters(s, [(-36, 20), (-44, -2), (28, -30), (-44, 44)], big=CRY_L, mid=CRY_M[:1], small=CRY_S)
     return finish(s, groves=(2, PINE_M, BUSH + CRY_S), small=FLOWER[:1], n_small=2)
 
 
@@ -396,13 +425,15 @@ def crystal_06(spec):
     s.notes = ["Frozen Falls: the massif wall to the east carries a frozen fall into an ice lagoon; the frozen-fall wall frames the path."]
     nodes = route(s)
     m = pathmask(nodes)
-    s.pool(5, 1, 6, 3)
+    # The lagoon is a staggered blob that reaches the foot of the fall (east tiles), not a 2 x 3 rectangle.
+    lagoon(s, [(5, 1), (6, 1), (5, 2), (6, 2), (7, 2), (6, 3), (7, 3)])
     paint(s, 4, 0, 6, 4, "Ice")
     s.ground()
     s.borders(waterfall=("E", -16))
     s.falls(57, 47, -16, 90, 47, wide=True, cls="XL", note="Frozen Falls")
     lay(s, nodes)
     s.keep.append((50, -16, 12))
+    shore(s, [(14, -46), (28, -52), (50, -40), (13, -22), (27, -12), (40, 3), (58, 3)])
     hero(s, "X_FrozenFallWall_A", -24, 10, 270)
     wpoint(s, -1)
     vista_edge(s, along=0)
@@ -486,11 +517,13 @@ def crystal_10(spec):
     s.ground()
     s.borders()
     lay(s, nodes)
-    at_cone(s, "X_GlassTree_L_A", 46, -16)
+    at_cone(s, "X_GlassTree_L_A", 58, -15)
     wpoint(s, 1)
     vista_edge(s, along=0)
-    far_chest(s, -50, -48, 90)
-    outpost_c(s, (-40, 40), 90, [(-40, 20), (-28, 20), (-16, 20), (-40, 4)], (-24, 44))
+    far_chest(s, -50, 48, 90)
+    # The outpost clearing is on the north lawn with its stands fanned away from the path: the fourth stand stood
+    # 15 studs from the gate eye and filled the first view.
+    outpost_c(s, (-40, -40), 90, [(-44, -22), (-32, -24), (-20, -26), (-8, -28)], (-24, -44))
     s.func["alphaSpot"] = {"p": [30, 0, -30], "ring": 14}
     return finish(s, groves=(6, ["X_GlassTree_M_A", "X_GlassTree_M_B", "X_GlassTree_M_C"], BUSH + CRY_S), small=FLOWER[:1], n_small=2)
 

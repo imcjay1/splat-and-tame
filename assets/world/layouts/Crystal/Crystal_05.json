@@ -1100,9 +1100,9 @@
   {
    "kit": "X_Crystal_XL_A",
    "p": [
-    30.0,
+    -26.0,
     0.0,
-    8.0
+    -20.0
    ],
    "yaw": 180,
    "solid": true,
@@ -1217,26 +1217,26 @@
    "class": "M"
   },
   {
-   "kit": "X_Crystal_L_B",
-   "p": [
-    -30.0,
-    0.0,
-    -20.0
-   ],
-   "yaw": 0,
-   "solid": true,
-   "class": "XL"
-  },
-  {
    "kit": "X_Crystal_S_B",
    "p": [
     39.0,
     8.0,
     -41.0
    ],
-   "yaw": 270,
+   "yaw": 0,
    "solid": false,
    "class": "L"
+  },
+  {
+   "kit": "X_CrystalBush_A",
+   "p": [
+    32.0,
+    8.0,
+    -16.0
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "M"
   },
   {
    "kit": "X_CrystalBush_A",
@@ -1261,9 +1261,9 @@
    "class": "M"
   },
   {
-   "kit": "X_Crystal_S_A",
+   "kit": "X_Crystal_S_B",
    "p": [
-    -14.0,
+    14.0,
     0.0,
     16.0
    ],
@@ -1272,24 +1272,13 @@
    "class": "L"
   },
   {
-   "kit": "X_Crystal_S_B",
-   "p": [
-    -14.0,
-    0.0,
-    0.0
-   ],
-   "yaw": 270,
-   "solid": false,
-   "class": "L"
-  },
-  {
    "kit": "X_Crystal_S_A",
    "p": [
     -14.0,
     0.0,
-    -32.0
+    16.0
    ],
-   "yaw": 0,
+   "yaw": 270,
    "solid": false,
    "class": "L"
   },
@@ -1300,40 +1289,18 @@
     0.0,
     -46.0
    ],
-   "yaw": 270,
+   "yaw": 0,
    "solid": false,
    "class": "L"
   },
   {
    "kit": "X_FrostPine_M_B",
    "p": [
-    -29.0,
+    -27.0,
     0.0,
-    1.0
-   ],
-   "yaw": 180,
-   "solid": false,
-   "class": "L"
-  },
-  {
-   "kit": "X_FrostPine_M_B",
-   "p": [
-    -33.0,
-    0.0,
-    -47.0
+    11.0
    ],
    "yaw": 90,
-   "solid": false,
-   "class": "L"
-  },
-  {
-   "kit": "X_Crystal_S_B",
-   "p": [
-    -35.0,
-    0.0,
-    -37.0
-   ],
-   "yaw": 0,
    "solid": false,
    "class": "L"
   },
@@ -1344,16 +1311,16 @@
     8.0,
     -46.0
    ],
-   "yaw": 180,
+   "yaw": 270,
    "solid": false,
    "class": "L"
   },
   {
    "kit": "X_CrystalFlower_A",
    "p": [
-    21.0,
+    47.0,
     8.0,
-    -35.0
+    -16.0
    ],
    "yaw": 270,
    "solid": false,
@@ -1362,55 +1329,66 @@
   {
    "kit": "X_Crystal_S_A",
    "p": [
-    25.0,
+    28.0,
     8.0,
-    -22.0
+    -29.0
    ],
    "yaw": 0,
-   "solid": true,
-   "class": "L"
-  },
-  {
-   "kit": "X_Crystal_S_A",
-   "p": [
-    44.0,
-    8.0,
-    -31.0
-   ],
-   "yaw": 90,
    "solid": true,
    "class": "L"
   },
   {
    "kit": "X_Crystal_S_B",
    "p": [
-    -26.0,
-    0.0,
-    20.0
-   ],
-   "yaw": 0,
-   "solid": true,
-   "class": "L"
-  },
-  {
-   "kit": "X_Crystal_S_A",
-   "p": [
-    -48.0,
-    0.0,
-    -35.0
+    41.0,
+    8.0,
+    -28.0
    ],
    "yaw": 180,
    "solid": true,
    "class": "L"
   },
   {
-   "kit": "X_Crystal_S_B",
+   "kit": "X_Crystal_S_A",
+   "p": [
+    42.0,
+    8.0,
+    -6.0
+   ],
+   "yaw": 90,
+   "solid": true,
+   "class": "L"
+  },
+  {
+   "kit": "X_Crystal_S_A",
+   "p": [
+    20.0,
+    8.0,
+    -17.0
+   ],
+   "yaw": 0,
+   "solid": true,
+   "class": "L"
+  },
+  {
+   "kit": "X_CrystalBush_B",
    "p": [
     -31.0,
     0.0,
     47.0
    ],
-   "yaw": 90,
+   "yaw": 0,
+   "solid": false,
+   "class": "M"
+  },
+  {
+   "kit": "X_Crystal_S_A",
+   "p": [
+    -31.0,
+    0.0,
+    29.0
+   ],
+   "yaw": 0,
    "solid": false,
    "class": "L"
   }
@@ -1587,23 +1565,9 @@
   {
    "tag": "prop",
    "c": [
-    -29.0,
+    -27.0,
     6.0,
-    1.0
-   ],
-   "s": [
-    2.0,
-    12.0,
-    2.0
-   ],
-   "note": "X_FrostPine_M_B"
-  },
-  {
-   "tag": "prop",
-   "c": [
-    -33.0,
-    6.0,
-    -47.0
+    11.0
    ],
    "s": [
     2.0,

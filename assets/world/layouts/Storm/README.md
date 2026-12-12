@@ -24,3 +24,16 @@ role setPiece): the assembly places the real landmark.
 `python3 tools/voxel/compose/cli.py Storm --review` fails on main (sheets.stage_line reads `collisionSlabs`, which
 layoutfmt now normalises to `collision`); `_review_v3.png` was rendered through the same `island_sheet` with that one
 line patched. Request for the toolsmith: read `L.get("collision")` there.
+
+v4 polish (12 Dec 2026, review sheet `_review_v4.png`):
+- Upgrade stands: `St_UpgradeStandStorm_A` to `_D` each read as their upgrade (A Fire Rate blaster, B Range telescope,
+  C Paint Power pails, D Pen Space pen and coop, each with its own trim and crest); every outpost uses A, B, C, D in
+  standOrder (v3 used A twice and the three differed only in trim).
+- Falls: an outer column each side spills over the wall lip (32 studs of water) plus spray and foam wisps at the foot;
+  Rain Falls (Storm_06) keeps the 16-stud slot plus spray (triangle budget).
+- Path dressing comes in clumps at irregular beats, not one rock every 16 studs.
+- Storm_10 dais: flagstone top and columnar slate faces (`slate_faces()`).
+- Storm_07 and Storm_17: more placed compositions (wind rows, weather stations, rod pairs, pylons, kites); Storm_07's
+  three low clouds, which vanished against the white floor, gave up their space to them.
+- `bake_safe()` swaps dressing that has no texture in its stage palette for a baked sibling, so a polish pass does not
+  add uploads by accident.

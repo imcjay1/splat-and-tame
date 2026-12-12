@@ -1172,7 +1172,7 @@
    "p": [
     0.0,
     0.0,
-    30.0
+    -22.0
    ],
    "yaw": 0,
    "solid": true,
@@ -1298,6 +1298,28 @@
    "class": "XL"
   },
   {
+   "kit": "X_Crystal_S_A",
+   "p": [
+    46.0,
+    0.0,
+    9.0
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "L"
+  },
+  {
+   "kit": "X_CrystalBush_B",
+   "p": [
+    22.0,
+    0.0,
+    -2.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "M"
+  },
+  {
    "kit": "X_CrystalLamp_A",
    "p": [
     14.0,
@@ -1325,28 +1347,6 @@
     -14.0,
     0.0,
     12.0
-   ],
-   "yaw": 0,
-   "solid": false,
-   "class": "L"
-  },
-  {
-   "kit": "X_Crystal_S_B",
-   "p": [
-    -14.0,
-    0.0,
-    -14.0
-   ],
-   "yaw": 90,
-   "solid": false,
-   "class": "L"
-  },
-  {
-   "kit": "X_Crystal_S_B",
-   "p": [
-    -32.0,
-    0.0,
-    14.0
    ],
    "yaw": 0,
    "solid": false,
@@ -1386,46 +1386,57 @@
    "class": "L"
   },
   {
-   "kit": "X_Crystal_S_B",
+   "kit": "X_Crystal_S_A",
    "p": [
-    -4.0,
+    35.0,
     0.0,
-    -46.0
-   ],
-   "yaw": 180,
-   "solid": true,
-   "class": "L"
-  },
-  {
-   "kit": "X_Crystal_S_B",
-   "p": [
-    1.0,
-    0.0,
-    -35.0
+    10.0
    ],
    "yaw": 0,
    "solid": true,
    "class": "L"
   },
   {
-   "kit": "X_CrystalBush_A",
+   "kit": "X_Crystal_S_A",
    "p": [
-    47.0,
-    0.0,
-    9.0
+    21.0,
+    8.0,
+    -29.0
    ],
    "yaw": 270,
+   "solid": true,
+   "class": "L"
+  },
+  {
+   "kit": "X_CrystalBush_A",
+   "p": [
+    49.0,
+    0.0,
+    55.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "M"
+  },
+  {
+   "kit": "X_CrystalBush_B",
+   "p": [
+    -7.0,
+    0.0,
+    -49.0
+   ],
+   "yaw": 0,
    "solid": false,
    "class": "M"
   },
   {
    "kit": "X_Crystal_S_A",
    "p": [
-    11.0,
+    31.0,
     0.0,
-    -13.0
+    51.0
    ],
-   "yaw": 90,
+   "yaw": 180,
    "solid": false,
    "class": "L"
   }
