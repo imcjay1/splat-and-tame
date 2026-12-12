@@ -8,8 +8,9 @@ local AmbientModel = {}
 ---------------------------------------------------------------- island detection
 export type Box = { id: string, cx: number, cy: number, cz: number, hx: number, hy: number, hz: number } -- centre and half-extents
 
--- The island whose bounding box, grown by `pad` studs, contains the point. If boxes overlap the nearest
--- centre wins. Outside every island is "Home".
+-- The island whose box, grown by `pad` studs, contains the point. If boxes overlap the nearest centre wins.
+-- Outside every island is "Home". Kept for its tests; the controller now uses AmbientZone (CurrentStage plus
+-- Config.Islands bounds), because model bounding boxes change as models stream.
 function AmbientModel.islandAt(px: number, py: number, pz: number, boxes: { Box }, pad: number): string
 	local best = "Home"
 	local bestD = math.huge
@@ -91,6 +92,21 @@ function AmbientModel.blend(weights: { [string]: number }, form: string, low: bo
 				out[k] += r[k] * w
 			end
 		end
+	end
+	return out
+end
+
+-- Stage multipliers by emitter group (petal, pollen, sprinkle, twinkle, snow, glint, rain): a key "petal"
+-- scales petal1..3. Returns a new table; nil scales leaves the rates alone. The budget clamp runs after this.
+function AmbientModel.scaleGroups(rates: { [string]: number }, scales: { [string]: number }?): { [string]: number }
+	if not scales then
+		return rates
+	end
+	local out: { [string]: number } = {}
+	for k, v in rates do
+		local group = string.gsub(k, "%d+$", "")
+		local f = scales[group]
+		out[k] = if type(f) == "number" then v * math.max(0, f) else v
 	end
 	return out
 end
