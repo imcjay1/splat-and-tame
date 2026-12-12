@@ -19,7 +19,6 @@
   "palettes": [
     "meadow",
     "candy",
-    "hub",
     "meadow_bb",
     "meadow_cb",
     "meadow_db"
@@ -116,7 +115,6 @@
   "textureHash": {
     "meadow": "2c8a3345ef79831f",
     "candy": "a25f545c2d7a9161",
-    "hub": "3ddb8a0718f00c14",
     "meadow_bb": "9a85f9cd79ef2228",
     "meadow_cb": "5c09595db499ca69",
     "meadow_db": "f3a18d9f79154b12"
@@ -127,7 +125,6 @@
     "glb": "assets/kit/meshes/F_Fence_8_A.glb",
     "texture:meadow": "assets/kit/textures/F_Fence_8_A__meadow.png",
     "texture:candy": "assets/kit/textures/F_Fence_8_A__candy.png",
-    "texture:hub": "assets/kit/textures/F_Fence_8_A__hub.png",
     "texture:meadow_bb": "assets/kit/textures/F_Fence_8_A__meadow_bb.png",
     "texture:meadow_cb": "assets/kit/textures/F_Fence_8_A__meadow_cb.png",
     "texture:meadow_db": "assets/kit/textures/F_Fence_8_A__meadow_db.png"
@@ -135,7 +132,7 @@
   "timings": {
     "build": 0.001,
     "mesh": 0.001,
-    "bake": 0.026,
+    "bake": 0.009,
     "render": 0.0
   },
   "roblox": {

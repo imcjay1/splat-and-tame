@@ -22,6 +22,7 @@
     "candy",
     "crystal",
     "storm",
+    "hub",
     "storm_bb",
     "storm_cb"
   ],
@@ -107,6 +108,7 @@
         "candy": "#8FF0D0",
         "crystal": "#9AD8FF",
         "storm": "#3FE0D0",
+        "hub": "#FFE9A0",
         "storm_bb": "#3FE0D0",
         "storm_cb": "#3FE0D0"
       }
@@ -198,8 +200,8 @@
   },
   "timings": {
     "build": 0.001,
-    "mesh": 0.002,
-    "bake": 0.062,
+    "mesh": 0.001,
+    "bake": 0.047,
     "render": 0.0
   },
   "roblox": {

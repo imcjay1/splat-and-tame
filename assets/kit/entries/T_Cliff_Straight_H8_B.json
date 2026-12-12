@@ -21,8 +21,7 @@
     "meadow",
     "candy",
     "crystal",
-    "storm",
-    "hub"
+    "storm"
   ],
   "voxelSize": 0.5,
   "voxels": [
@@ -235,8 +234,7 @@
     "meadow": "c4b028a75ced9304",
     "candy": "e721e2cf08cc229c",
     "crystal": "ca589db99675281d",
-    "storm": "f700479824df9d36",
-    "hub": "fddfefe05081caeb"
+    "storm": "f700479824df9d36"
   },
   "spec": {},
   "sockets": null,
@@ -245,14 +243,13 @@
     "texture:meadow": "assets/kit/textures/T_Cliff_Straight_H8_B__meadow.png",
     "texture:candy": "assets/kit/textures/T_Cliff_Straight_H8_B__candy.png",
     "texture:crystal": "assets/kit/textures/T_Cliff_Straight_H8_B__crystal.png",
-    "texture:storm": "assets/kit/textures/T_Cliff_Straight_H8_B__storm.png",
-    "texture:hub": "assets/kit/textures/T_Cliff_Straight_H8_B__hub.png"
+    "texture:storm": "assets/kit/textures/T_Cliff_Straight_H8_B__storm.png"
   },
   "timings": {
-    "build": 0.007,
-    "mesh": 0.004,
-    "bake": 0.059,
-    "render": 0.082
+    "build": 0.002,
+    "mesh": 0.002,
+    "bake": 0.014,
+    "render": 0.022
   },
   "roblox": {
     "model": null,

@@ -23,7 +23,6 @@
     "candy",
     "crystal",
     "storm",
-    "hub",
     "meadow_a",
     "meadow_ab",
     "meadow_b",
@@ -126,7 +125,6 @@
     "candy": "b53d45b4e21e613c",
     "crystal": "d949f80d5fa128ca",
     "storm": "d26112a8a83165f5",
-    "hub": "a478f9fce78fe389",
     "meadow_a": "7a52c2c363528def",
     "meadow_ab": "04876fc400d91371",
     "meadow_b": "8e5b2157abefb6b7",
@@ -146,7 +144,6 @@
     "texture:candy": "assets/kit/textures/T_Ground_Flat_C__candy.png",
     "texture:crystal": "assets/kit/textures/T_Ground_Flat_C__crystal.png",
     "texture:storm": "assets/kit/textures/T_Ground_Flat_C__storm.png",
-    "texture:hub": "assets/kit/textures/T_Ground_Flat_C__hub.png",
     "texture:meadow_a": "assets/kit/textures/T_Ground_Flat_C__meadow_a.png",
     "texture:meadow_ab": "assets/kit/textures/T_Ground_Flat_C__meadow_ab.png",
     "texture:meadow_b": "assets/kit/textures/T_Ground_Flat_C__meadow_b.png",
@@ -160,9 +157,9 @@
   },
   "timings": {
     "build": 0.001,
-    "mesh": 0.003,
-    "bake": 0.052,
-    "render": 0.16
+    "mesh": 0.002,
+    "bake": 0.028,
+    "render": 0.047
   },
   "roblox": {
     "model": null,
