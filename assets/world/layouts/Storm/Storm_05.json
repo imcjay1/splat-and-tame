@@ -969,9 +969,9 @@
   {
    "kit": "St_UpgradeStandStorm_A",
    "p": [
-    -48.0,
+    -50.0,
     8.0,
-    40.0
+    -8.0
    ],
    "yaw": 0,
    "solid": false,
@@ -981,9 +981,9 @@
   {
    "kit": "St_UpgradeStandStorm_B",
    "p": [
-    -48.0,
+    -46.0,
     8.0,
-    50.0
+    8.0
    ],
    "yaw": 0,
    "solid": false,
@@ -993,9 +993,9 @@
   {
    "kit": "St_UpgradeStandStorm_C",
    "p": [
-    -34.0,
+    -52.0,
     8.0,
-    44.0
+    34.0
    ],
    "yaw": 0,
    "solid": false,
@@ -1005,9 +1005,9 @@
   {
    "kit": "St_UpgradeStandStorm_D",
    "p": [
-    -34.0,
+    -38.0,
     8.0,
-    54.0
+    42.0
    ],
    "yaw": 0,
    "solid": false,
@@ -1139,33 +1139,22 @@
    "class": "M"
   },
   {
-   "kit": "St_ChargedRockNF_B",
+   "kit": "St_ChargedRockNF_C",
    "p": [
-    -46.0,
-    8.0,
-    -17.0
+    -27.0,
+    0.0,
+    11.0
    ],
-   "yaw": 270,
+   "yaw": 0,
    "solid": false,
    "class": "M"
   },
   {
    "kit": "N_Rock_M_C",
    "p": [
-    -41.0,
-    8.0,
-    -3.0
-   ],
-   "yaw": 270,
-   "solid": false,
-   "class": "M"
-  },
-  {
-   "kit": "N_Rock_M_B",
-   "p": [
-    -23.0,
+    -25.0,
     0.0,
-    10.0
+    -40.0
    ],
    "yaw": 90,
    "solid": false,
@@ -1178,40 +1167,51 @@
     0.0,
     47.0
    ],
-   "yaw": 180,
+   "yaw": 270,
    "solid": false,
    "class": "M"
   },
   {
-   "kit": "N_GrassTuft_C",
+   "kit": "N_Rock_M_C",
    "p": [
-    36.0,
-    0.0,
-    50.0
-   ],
-   "yaw": 180,
-   "solid": false,
-   "class": "M"
-  },
-  {
-   "kit": "N_GrassTuft_C",
-   "p": [
-    40.0,
-    0.0,
-    6.0
-   ],
-   "yaw": 0,
-   "solid": false,
-   "class": "M"
-  },
-  {
-   "kit": "N_GrassTuft_C",
-   "p": [
-    26.0,
+    25.0,
     0.0,
     -11.0
    ],
+   "yaw": 90,
+   "solid": false,
+   "class": "M"
+  },
+  {
+   "kit": "N_GrassTuft_C",
+   "p": [
+    11.0,
+    0.0,
+    2.0
+   ],
    "yaw": 180,
+   "solid": false,
+   "class": "M"
+  },
+  {
+   "kit": "N_GrassTuft_C",
+   "p": [
+    28.0,
+    0.0,
+    -38.0
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "M"
+  },
+  {
+   "kit": "N_GrassTuft_C",
+   "p": [
+    -40.0,
+    8.0,
+    0.0
+   ],
+   "yaw": 0,
    "solid": false,
    "class": "M"
   },
@@ -1227,44 +1227,55 @@
    "class": "M"
   },
   {
-   "kit": "N_Rock_M_B",
+   "kit": "St_ChargedRockNF_A",
    "p": [
-    -11.0,
+    49.0,
     0.0,
-    -41.0
+    49.0
    ],
-   "yaw": 90,
+   "yaw": 180,
    "solid": false,
    "class": "M"
   },
   {
    "kit": "St_ChargedRockNF_A",
    "p": [
-    49.0,
+    11.0,
     0.0,
-    33.0
+    -25.0
    ],
-   "yaw": 0,
+   "yaw": 90,
    "solid": false,
    "class": "M"
   },
   {
    "kit": "N_Rock_M_B",
    "p": [
-    11.0,
+    49.0,
     0.0,
-    -25.0
+    29.0
    ],
-   "yaw": 0,
+   "yaw": 90,
+   "solid": false,
+   "class": "M"
+  },
+  {
+   "kit": "N_Rock_M_B",
+   "p": [
+    -11.0,
+    0.0,
+    3.0
+   ],
+   "yaw": 90,
    "solid": false,
    "class": "M"
   },
   {
    "kit": "N_Rock_M_A",
    "p": [
-    11.0,
+    -11.0,
     0.0,
-    -9.0
+    -33.0
    ],
    "yaw": 0,
    "solid": false,
@@ -1387,9 +1398,9 @@
   {
    "tag": "prop",
    "c": [
-    -48.0,
+    -50.0,
     14.0,
-    40.0
+    -8.0
    ],
    "s": [
     6.4,
@@ -1401,9 +1412,9 @@
   {
    "tag": "prop",
    "c": [
-    -48.0,
+    -46.0,
     14.0,
-    50.0
+    8.0
    ],
    "s": [
     6.4,
@@ -1415,9 +1426,9 @@
   {
    "tag": "prop",
    "c": [
-    -34.0,
+    -52.0,
     14.0,
-    44.0
+    34.0
    ],
    "s": [
     6.4,
@@ -1429,9 +1440,9 @@
   {
    "tag": "prop",
    "c": [
-    -34.0,
+    -38.0,
     14.0,
-    54.0
+    42.0
    ],
    "s": [
     6.4,
@@ -1541,23 +1552,23 @@
   {
    "tag": "prop",
    "c": [
-    -46.0,
-    9.75,
-    -17.0
+    -27.0,
+    1.5,
+    11.0
    ],
    "s": [
-    6.4,
-    3.5,
-    8.0
+    8.0,
+    3.0,
+    6.4
    ],
-   "note": "St_ChargedRockNF_B"
+   "note": "St_ChargedRockNF_C"
   },
   {
    "tag": "prop",
    "c": [
-    -41.0,
-    10.5,
-    -3.0
+    -25.0,
+    2.5,
+    -40.0
    ],
    "s": [
     5.6,
@@ -1565,20 +1576,6 @@
     5.6
    ],
    "note": "N_Rock_M_C"
-  },
-  {
-   "tag": "prop",
-   "c": [
-    -23.0,
-    2.5,
-    10.0
-   ],
-   "s": [
-    5.6,
-    5.0,
-    5.6
-   ],
-   "note": "N_Rock_M_B"
   },
   {
    "tag": "prop",
@@ -1593,6 +1590,20 @@
     5.6
    ],
    "note": "N_Rock_M_B"
+  },
+  {
+   "tag": "prop",
+   "c": [
+    25.0,
+    2.5,
+    -11.0
+   ],
+   "s": [
+    5.6,
+    5.0,
+    5.6
+   ],
+   "note": "N_Rock_M_C"
   },
   {
    "tag": "ground",
@@ -1659,41 +1670,41 @@
     12.0
    ],
    "yaw": 90,
-   "eggId": null
+   "eggId": "SquallPod"
   },
   "stands": [
    {
     "p": [
-     -48.0,
+     -50.0,
      8.0,
-     40.0
+     -8.0
     ],
     "yaw": 0,
     "slot": 1
    },
    {
     "p": [
-     -48.0,
+     -46.0,
      8.0,
-     50.0
+     8.0
     ],
     "yaw": 0,
     "slot": 2
    },
    {
     "p": [
-     -34.0,
+     -52.0,
      8.0,
-     44.0
+     34.0
     ],
     "yaw": 0,
     "slot": 3
    },
    {
     "p": [
-     -34.0,
+     -38.0,
      8.0,
-     54.0
+     42.0
     ],
     "yaw": 0,
     "slot": 4

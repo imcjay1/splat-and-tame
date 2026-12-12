@@ -1319,9 +1319,9 @@
   {
    "kit": "O_UpgradeStand_1",
    "p": [
-    26.0,
+    24.0,
     0.0,
-    14.0
+    4.0
    ],
    "yaw": 90,
    "solid": false,
@@ -1331,9 +1331,9 @@
   {
    "kit": "O_UpgradeStand_2",
    "p": [
-    26.0,
+    24.0,
     0.0,
-    26.0
+    20.0
    ],
    "yaw": 90,
    "solid": false,
@@ -1343,9 +1343,9 @@
   {
    "kit": "O_UpgradeStand_3",
    "p": [
-    26.0,
+    24.0,
     0.0,
-    38.0
+    36.0
    ],
    "yaw": 90,
    "solid": false,
@@ -1355,9 +1355,9 @@
   {
    "kit": "O_UpgradeStand_4",
    "p": [
-    26.0,
+    24.0,
     0.0,
-    50.0
+    52.0
    ],
    "yaw": 90,
    "solid": false,
@@ -1445,20 +1445,31 @@
   {
    "kit": "O_EggAltar_A",
    "p": [
-    -44.0,
+    -48.0,
     0.0,
-    32.0
+    28.0
    ],
    "yaw": 270,
    "solid": false,
    "class": "M"
   },
   {
-   "kit": "C_LicoriceReeds_B",
+   "kit": "O_EggAltar_A",
    "p": [
-    42.0,
+    -15.0,
+    0.0,
+    48.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "M"
+  },
+  {
+   "kit": "C_LicoriceReeds_C",
+   "p": [
+    47.0,
     -2.0,
-    -42.0
+    -47.0
    ],
    "yaw": 180,
    "solid": false,
@@ -1467,7 +1478,29 @@
   {
    "kit": "O_PaintChest_A",
    "p": [
-    -15.0,
+    -27.0,
+    0.0,
+    3.0
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "M"
+  },
+  {
+   "kit": "C_GumdropBush_L_A",
+   "p": [
+    42.0,
+    0.0,
+    5.0
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "M"
+  },
+  {
+   "kit": "O_PaintChest_A",
+   "p": [
+    49.0,
     0.0,
     49.0
    ],
@@ -1476,103 +1509,59 @@
    "class": "M"
   },
   {
-   "kit": "O_UpgradeStand_1",
-   "p": [
-    -25.0,
-    0.0,
-    3.0
-   ],
-   "yaw": 180,
-   "solid": false,
-   "class": "L"
-  },
-  {
-   "kit": "O_UpgradeStand_3",
-   "p": [
-    25.0,
-    0.0,
-    -13.0
-   ],
-   "yaw": 270,
-   "solid": false,
-   "class": "L"
-  },
-  {
    "kit": "O_PaintChest_A",
    "p": [
-    49.0,
+    -37.0,
     0.0,
-    5.0
+    33.0
    ],
-   "yaw": 180,
+   "yaw": 270,
    "solid": false,
    "class": "M"
   },
   {
-   "kit": "O_UpgradeStand_3",
+   "kit": "O_EggAltar_A",
    "p": [
-    47.0,
+    27.0,
     0.0,
-    47.0
+    -19.0
    ],
-   "yaw": 180,
+   "yaw": 0,
    "solid": false,
-   "class": "L"
+   "class": "M"
   },
   {
-   "kit": "O_EggAltar_A",
+   "kit": "O_UpgradeStand_4",
    "p": [
     14.0,
     0.0,
     26.0
    ],
-   "yaw": 0,
-   "solid": false,
-   "class": "M"
-  },
-  {
-   "kit": "O_UpgradeStand_1",
-   "p": [
-    16.0,
-    0.0,
-    47.0
-   ],
-   "yaw": 180,
+   "yaw": 90,
    "solid": false,
    "class": "L"
   },
   {
    "kit": "O_PaintChest_A",
    "p": [
-    -49.0,
-    0.0,
-    27.0
+    -37.0,
+    8.0,
+    -20.0
    ],
-   "yaw": 0,
+   "yaw": 180,
    "solid": false,
    "class": "M"
   },
   {
-   "kit": "O_UpgradeStand_3",
+   "kit": "O_UpgradeStand_2",
    "p": [
-    -43.0,
-    8.0,
-    -21.0
+    14.0,
+    0.0,
+    44.0
    ],
    "yaw": 270,
    "solid": false,
    "class": "L"
-  },
-  {
-   "kit": "O_PaintChest_A",
-   "p": [
-    -33.0,
-    0.0,
-    33.0
-   ],
-   "yaw": 90,
-   "solid": false,
-   "class": "M"
   }
  ],
  "collisionSlabs": [
@@ -1705,9 +1694,9 @@
   {
    "tag": "prop",
    "c": [
-    26.0,
+    24.0,
     6.0,
-    14.0
+    4.0
    ],
    "s": [
     4.8,
@@ -1719,9 +1708,9 @@
   {
    "tag": "prop",
    "c": [
-    26.0,
+    24.0,
     6.0,
-    26.0
+    20.0
    ],
    "s": [
     4.8,
@@ -1733,9 +1722,9 @@
   {
    "tag": "prop",
    "c": [
-    26.0,
+    24.0,
     6.0,
-    38.0
+    36.0
    ],
    "s": [
     4.8,
@@ -1747,9 +1736,9 @@
   {
    "tag": "prop",
    "c": [
-    26.0,
+    24.0,
     6.0,
-    50.0
+    52.0
    ],
    "s": [
     4.8,
@@ -1912,36 +1901,36 @@
   "stands": [
    {
     "p": [
-     26.0,
+     24.0,
      0.0,
-     14.0
+     4.0
     ],
     "yaw": 90,
     "slot": 1
    },
    {
     "p": [
-     26.0,
+     24.0,
      0.0,
-     26.0
+     20.0
     ],
     "yaw": 90,
     "slot": 2
    },
    {
     "p": [
-     26.0,
+     24.0,
      0.0,
-     38.0
+     36.0
     ],
     "yaw": 90,
     "slot": 3
    },
    {
     "p": [
-     26.0,
+     24.0,
      0.0,
-     50.0
+     52.0
     ],
     "yaw": 90,
     "slot": 4

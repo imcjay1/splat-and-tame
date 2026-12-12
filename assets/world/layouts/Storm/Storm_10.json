@@ -1097,11 +1097,11 @@
   {
    "kit": "St_UpgradeStandStorm_A",
    "p": [
-    22.0,
+    26.0,
     0.0,
-    -48.0
+    -20.0
    ],
-   "yaw": 0,
+   "yaw": 90,
    "solid": false,
    "class": "L",
    "role": "stand"
@@ -1109,11 +1109,11 @@
   {
    "kit": "St_UpgradeStandStorm_B",
    "p": [
-    32.0,
+    42.0,
     0.0,
-    -48.0
+    -18.0
    ],
-   "yaw": 0,
+   "yaw": 90,
    "solid": false,
    "class": "L",
    "role": "stand"
@@ -1121,11 +1121,11 @@
   {
    "kit": "St_UpgradeStandStorm_C",
    "p": [
-    42.0,
+    32.0,
     0.0,
-    -48.0
+    -42.0
    ],
-   "yaw": 0,
+   "yaw": 90,
    "solid": false,
    "class": "L",
    "role": "stand"
@@ -1133,11 +1133,11 @@
   {
    "kit": "St_UpgradeStandStorm_D",
    "p": [
-    52.0,
+    46.0,
     0.0,
-    -48.0
+    -34.0
    ],
-   "yaw": 0,
+   "yaw": 90,
    "solid": false,
    "class": "L",
    "role": "stand"
@@ -1287,22 +1287,22 @@
    "class": "M"
   },
   {
-   "kit": "St_CloudWisp_A",
+   "kit": "N_Rock_M_B",
    "p": [
-    25.0,
+    -49.0,
     0.0,
-    49.0
+    21.0
    ],
-   "yaw": 180,
+   "yaw": 270,
    "solid": false,
    "class": "M"
   },
   {
    "kit": "N_Rock_M_B",
    "p": [
-    -49.0,
+    -43.0,
     0.0,
-    21.0
+    -13.0
    ],
    "yaw": 180,
    "solid": false,
@@ -1311,11 +1311,11 @@
   {
    "kit": "St_ChargedRockNF_A",
    "p": [
-    -43.0,
+    31.0,
     0.0,
-    -13.0
+    49.0
    ],
-   "yaw": 0,
+   "yaw": 180,
    "solid": false,
    "class": "M"
   },
@@ -1326,7 +1326,7 @@
     0.0,
     49.0
    ],
-   "yaw": 180,
+   "yaw": 270,
    "solid": false,
    "class": "M"
   },
@@ -1342,13 +1342,13 @@
    "class": "M"
   },
   {
-   "kit": "N_Rock_M_B",
+   "kit": "St_ChargedRockNF_C",
    "p": [
-    27.0,
+    15.0,
     0.0,
-    -11.0
+    13.0
    ],
-   "yaw": 0,
+   "yaw": 90,
    "solid": false,
    "class": "M"
   }
@@ -1511,56 +1511,56 @@
   {
    "tag": "prop",
    "c": [
-    22.0,
+    26.0,
     6.0,
-    -48.0
+    -20.0
    ],
    "s": [
-    6.4,
+    4.8,
     12.0,
-    4.8
+    6.4
    ],
    "note": "St_UpgradeStandStorm_A"
   },
   {
    "tag": "prop",
    "c": [
-    32.0,
+    42.0,
     6.0,
-    -48.0
+    -18.0
    ],
    "s": [
-    6.4,
+    4.8,
     12.0,
-    4.8
+    6.4
    ],
    "note": "St_UpgradeStandStorm_B"
   },
   {
    "tag": "prop",
    "c": [
-    42.0,
+    32.0,
     6.0,
-    -48.0
+    -42.0
    ],
    "s": [
-    6.4,
+    4.8,
     12.0,
-    4.8
+    6.4
    ],
    "note": "St_UpgradeStandStorm_C"
   },
   {
    "tag": "prop",
    "c": [
-    52.0,
+    46.0,
     6.0,
-    -48.0
+    -34.0
    ],
    "s": [
-    6.4,
+    4.8,
     12.0,
-    4.8
+    6.4
    ],
    "note": "St_UpgradeStandStorm_D"
   },
@@ -1685,43 +1685,43 @@
     34.0
    ],
    "yaw": 0,
-   "eggId": null
+   "eggId": "AnvilPod"
   },
   "stands": [
    {
     "p": [
-     22.0,
+     26.0,
      0.0,
-     -48.0
+     -20.0
     ],
-    "yaw": 0,
+    "yaw": 90,
     "slot": 1
-   },
-   {
-    "p": [
-     32.0,
-     0.0,
-     -48.0
-    ],
-    "yaw": 0,
-    "slot": 2
    },
    {
     "p": [
      42.0,
      0.0,
-     -48.0
+     -18.0
     ],
-    "yaw": 0,
+    "yaw": 90,
+    "slot": 2
+   },
+   {
+    "p": [
+     32.0,
+     0.0,
+     -42.0
+    ],
+    "yaw": 90,
     "slot": 3
    },
    {
     "p": [
-     52.0,
+     46.0,
      0.0,
-     -48.0
+     -34.0
     ],
-    "yaw": 0,
+    "yaw": 90,
     "slot": 4
    }
   ],
@@ -1767,6 +1767,14 @@
     48
    ],
    "yaw": 270
+  },
+  "alphaSpot": {
+   "p": [
+    24,
+    0,
+    38
+   ],
+   "ring": 14
   },
   "fallBarriers": [
    {

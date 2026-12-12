@@ -698,10 +698,20 @@ class Stage:
             pc = self.prop(th["egg_altar"], altar_xz[0], altar_xz[1], altar_yaw, col="foot", force=True, role="eggAltar")
             self.func["eggAltar"] = {"p": pc["p"], "yaw": pc["yaw"], "eggId": self.st.get("eggId")}
 
-    def bounce_pad(self, x, z, target_xyz, speed_y=92, scale=1.1):
+    def bounce_pad(self, x, z, target_xyz, speed_y=92, scale=1.1, apex=None):
+        """A pad launching toward target_xyz. apex (studs): aim ballistically instead, so the path tops out `apex`
+        above the target floor (target y) and comes down onto it (Roblox gravity 196.2). Without it the old rule
+        (speed_y up, horizontal = distance x scale) stands, which only clears about 21 studs of rise."""
         y = self.h_at(x, z)
         self.prop(self.theme["bounce_pad"], x, z, 0, solid=False, force=True, cls="func", role="bouncePad", y=y)
         launch = [round((target_xyz[0] - x) * scale, 1), speed_y, round((target_xyz[2] - z) * scale, 1)]
+        if apex is not None:
+            g = 196.2
+            top = y + float(meta(self.theme["bounce_pad"]).get("groundY") or 1.0)
+            dh = target_xyz[1] - top
+            vy = math.sqrt(2 * g * (max(dh, 0) + apex))
+            t = (vy + math.sqrt(max(vy * vy - 2 * g * dh, 0))) / g
+            launch = [round((target_xyz[0] - x) / t, 1), round(vy, 1), round((target_xyz[2] - z) / t, 1)]
         self.func.setdefault("bouncePads", []).append({"p": [x, y, z], "yaw": 0, "launch": launch})
 
     # ---- placement helpers -----------------------------------------------------------------------------------
@@ -855,10 +865,15 @@ class Stage:
     def finish(self, spawn=None):
         self.floor_slabs()
         fb = []
+        bl = (self.func.get("bridgeLanding") or {}).get("p")
         for e in sorted(self.outer):
             dx, dz = EDGES[e]
-            fb.append({"c": [dx * 64.5, 6, 0], "s": [1, 12, 128], "edge": e} if dx else
-                      {"c": [0, 6, dz * 64.5], "s": [128, 12, 1], "edge": e})
+            b = ({"c": [dx * 64.5, 6, 0], "s": [1, 12, 128], "edge": e} if dx else
+                 {"c": [0, 6, dz * 64.5], "s": [128, 12, 1], "edge": e})
+            # the Puff Bridge lands on this rim: a 12-stud opening centred on it (validate_layout entry-clear)
+            if bl and ((dx and abs(bl[0] - dx * 64) <= 2) or (dz and abs(bl[2] - dz * 64) <= 2)):
+                b["gap"] = {"z": [bl[2] - 6, bl[2] + 6]} if dx else {"x": [bl[0] - 6, bl[0] + 6]}
+            fb.append(b)
         self.func["fallBarriers"] = fb
         self.func["spawnZones"] = spawn or [{"p": [0, 0, 0], "size": [96, 12, 96]}]
         return self

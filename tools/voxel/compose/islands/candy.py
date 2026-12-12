@@ -488,7 +488,8 @@ def ring_round(s, x, z, r, pool, n=6, y=None):
 
 
 def finish(s, groves=None, small=SPRINKLES, n_small=10, patches=None, n_patches=0, fill=("C_GumdropBush_M_A", "C_ChocolateRock_M_A"),
-           spawn=None, budget=37500, target=0.10, tufts=None, lane=None, bed=BUSH_S, lane_off=12, lane_skip=()):
+           spawn=None, budget=37500, target=0.10, tufts=None, lane=None, bed=BUSH_S, lane_off=12, lane_skip=(),
+           low=("C_WaferCap_A", "C_WaferCap_B", "C_WaferCap_C")):
     if lane:
         avenue(s, lane, off=lane_off, skip=lane_skip)
     for (hx, hz, hk) in s.heroes[:1]:
@@ -501,7 +502,7 @@ def finish(s, groves=None, small=SPRINKLES, n_small=10, patches=None, n_patches=
     if small:
         s.scatter(list(small), n_small, spacing=2, budget=budget, solid=False)
     s.fill_open(list(fill), target=target, budget=budget + 1000, max_add=90,
-                low=("C_WaferCap_A", "C_WaferCap_B", "C_WaferCap_C"), water=("C_LicoriceReeds_B", "C_LicoriceReeds_C"))
+                low=low, water=("C_LicoriceReeds_B", "C_LicoriceReeds_C"))
     return s.finish(spawn)
 
 
@@ -545,7 +546,7 @@ def candy_01(spec):
     s.waypoint(-28, 44)
     s.vista("S", along=-36, width=36)
     s.chest(-54, -22, 90, y=8)
-    s.outpost((46, 30), 90, [(26, 14), (26, 26), (26, 38), (26, 50)], altar_xz=(36, 20), altar_yaw=90, stand_yaw=90)
+    s.outpost((46, 30), 90, [(24, 4), (24, 20), (24, 36), (24, 52)], altar_xz=(36, 20), altar_yaw=90, stand_yaw=90)
     s.func["gliderLanding"] = {"p": [0, 0, 44], "note": "arrival by glider from Puffmeadow summit; land on the beach south of the welcome arch"}
     dress(s, [("C_LicoriceReeds_A", 8, -34), ("C_ChocolateRock_M_A", 6, -46), ("C_GumdropBush_L_A", -10, -8),
               ("C_GumdropBush_M_B", 58, 8), ("C_GumdropBush_M_C", 52, 56)])
@@ -665,15 +666,15 @@ def candy_05(spec):
     s.borders()
     s.lay_path([(3, 6), (2, 6), (1, 6), (1, 5), (1, 4), (1, 3), (1, 2), (1, 1), (1, 0), (2, 0), (3, 0)], "B", "S", "N")
     hero(s, "C_CupcakeTower_A", 32, -16, toward(32, -16, 0, 60), y=12)
-    s.outpost((50, 44), 90, [(14, 26), (26, 26), (38, 26), (50, 26)], altar_xz=(28, 42), altar_yaw=270, stand_yaw=0)
+    s.outpost((50, 44), 90, [(0, 22), (16, 22), (32, 22), (48, 22)], altar_xz=(28, 42), altar_yaw=270, stand_yaw=0)
     s.waypoint(-14, 44)
     s.vista("W", along=-8, width=36)
     s.chest(44, -26, 180, y=12)
-    dress(s, [("C_Lollipop_L_A", 20, -50, None, 8), ("C_Lollipop_M_B", 52, -42, None, 8), ("C_CandyCane_L_A", 6, -8, None, 0),
+    dress(s, [("C_Lollipop_L_B", 20, -50, None, 8), ("C_Lollipop_M_B", 52, -42, None, 8), ("C_CandyCane_L_A", 6, -8, None, 0),
               ("C_GumdropBush_L_A", 10, 10), ("C_GumdropBush_M_B", 58, 8), ("D_Bunting_A", -14, 52, 0),
               ("C_CandyCane_Post_A", -14, 34), ("C_CandyCane_Post_B", -14, 10)])
     trees(s, TREES, [(-52, -46), (-52, 22), (-52, 50), (-8, -52)])
-    return finish(s, lane=("C_Lollipop_M_C", "C_CandyCane_Post_B"), groves=(2, POPS_L, BUSH_M), fill=("C_Lollipop_M_A", "C_MarshmallowStack_A", "C_GumdropBush_S_A"), n_small=6,
+    return finish(s, lane=("C_Lollipop_M_C", "C_CandyCane_Post_B"), groves=(2, ["C_Lollipop_L_B"], BUSH_M), fill=("C_Lollipop_M_A", "C_MarshmallowStack_A", "C_GumdropBush_S_A"), n_small=6,
                   spawn=[{"p": [-20, 0, 8], "size": [70, 12, 96]}, {"p": [30, 0, 40], "size": [60, 12, 40]}])
 
 
@@ -806,7 +807,7 @@ def candy_10(spec):
     s.lay_path([(0, 3), (1, 3), (2, 3), (3, 3), (4, 3), (5, 3), (6, 3)], "B", "W", "E")
     windmill(s, 16, 32, toward(16, 32, -60, 0), role="setPiece")
     s.occ.append((16, 32, 12))
-    s.outpost((-44, -38), 90, [(-24, -46), (-24, -34), (-24, -22), (-24, -10)], altar_xz=(-44, -18), altar_yaw=90, stand_yaw=90)
+    s.outpost((-44, -38), 90, [(-24, -36), (-8, -36), (-24, -20), (-8, -20)], altar_xz=(-44, -18), altar_yaw=90, stand_yaw=90)
     s.func["alphaSpot"] = {"p": [44, 0, -28], "ring": 18}
     s.waypoint(-30, 26)
     s.vista("N", along=30, width=36)
@@ -934,7 +935,7 @@ def candy_15(spec):
     hero(s, "C_SodaGeyser_A", 32, 16, toward(32, 16, 0, -60), y=-2)
     s.slab([32, 6, 16], [18, 12, 18], "prop", "geyser")
     s.prop("C_SodaGeyser_B", 32, -48, 0, solid=False, force=True, y=-2)
-    s.outpost((-46, -40), 90, [(-26, -48), (-26, -36), (-26, -24), (-26, -12)], altar_xz=(-46, -20), altar_yaw=90, stand_yaw=90)
+    s.outpost((-46, -40), 90, [(-30, -36), (-34, -52), (-18, -48), (-38, -22)], altar_xz=(-46, -20), altar_yaw=90, stand_yaw=90)
     s.waypoint(-30, 22)
     s.vista("S", along=34, width=34)
     s.chest(52, -20, 270)
@@ -942,7 +943,9 @@ def candy_15(spec):
         s.prop(REEDS[n % 3] if n < 5 else "C_JellyCube_M_C", x, z, None, solid=False, force=True, y=-2)
     dress(s, [("D_Bench_A", -12, 24, 90), ("C_Lollipop_M_C", -10, -30), ("C_CandyCane_Post_A", 12, 30), ("C_GumdropBush_L_B", -52, -4)])
     trees(s, TREES, [(52, 54), (-54, 20), (-54, 56)])
-    return finish(s, lane=("C_CandyCane_Post_B", "C_Lollipop_M_C"), groves=(2, POPS_L, BUSH_M), fill=("C_Lollipop_M_B", "C_MarshmallowStack_B", "C_GumdropBush_M_B"), n_small=6)
+    # (12 Dec) pools held to pieces already uploaded in candy_d after the outpost moved
+    return finish(s, lane=("C_CandyCane_Post_B", "C_Lollipop_M_C"), groves=(2, POPS_L, BUSH_M), fill=("C_Lollipop_M_B", "C_JellyCube_M_C", "C_GumdropBush_M_B"), n_small=6,
+                  low=("C_WaferCap_A", "C_WaferCap_C"))
 
 
 def candy_16(spec):
@@ -1087,7 +1090,7 @@ def candy_20(spec):
     s.func["gliderPad"] = {"p": [44, 0, 168], "yaw": 270, "to": "Crystal_01"}
     s.occ += [(44, 168, 9)]
     s.keep += [(0, 128, 16)]
-    s.outpost((-40, 160), 90, [(-48, 104), (-48, 116), (-48, 128), (-48, 140)], altar_xz=(-24, 160), altar_yaw=90, stand_yaw=90)
+    s.outpost((-40, 160), 90, [(-42, 98), (-42, 114), (-42, 130), (-42, 146)], altar_xz=(-24, 160), altar_yaw=90, stand_yaw=90)
     s.func["alphaSpot"] = {"p": [0, 0, 128], "ring": 18}
     s.func["flockNest"] = {"p": [40, 0, 90]}
     s.func["summit"] = {"badge": "SummitCandy", "p": [0, 0, 128]}
