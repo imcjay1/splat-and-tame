@@ -90,11 +90,12 @@ function HudModel.flock(phase: string?, phaseEndsAt: number, nextFlockAt: number
 end
 
 ------------------------------------------------------------------------ pen chip
-export type PenView = { count: number, cap: number, full: boolean, ratio: number }
+export type PenView = { count: number, cap: number, full: boolean, ratio: number, resting: number }
 
-function HudModel.pen(count: number, cap: number): PenView
+-- resting: creatures over capacity that earn nothing (RestingModel); 0 when the pen is within capacity.
+function HudModel.pen(count: number, cap: number, resting: number?): PenView
 	local c = math.max(1, cap)
-	return { count = count, cap = cap, full = count >= cap and cap > 0, ratio = math.clamp(count / c, 0, 1) }
+	return { count = count, cap = cap, full = count >= cap and cap > 0, ratio = math.clamp(count / c, 0, 1), resting = math.max(0, math.floor(resting or 0)) }
 end
 
 ------------------------------------------------------------------------ paint meter

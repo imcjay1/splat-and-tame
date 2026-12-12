@@ -19,6 +19,7 @@ local RevealPolicy = require(UI.RevealPolicy)
 local Copy = require(UI.Copy)
 local Deps = require(UI.Deps)
 local FeedbackFx = require(UI.FeedbackFx)
+local Format = require(UI.Format)
 local DevChecks = require(UI.DevChecks)
 local Guide = require(UI.Guide)
 local GuideModel = require(UI.GuideModel)
@@ -273,6 +274,7 @@ local notifyCtx: NotifyPrep.Ctx = {
 		return if island then island.displayName else nil
 	end,
 	copy = Copy,
+	coins = Format.coins,
 	hasToast = function(key: string): boolean
 		return Copy.toast(key) ~= nil
 	end,

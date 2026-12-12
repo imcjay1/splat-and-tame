@@ -8,6 +8,7 @@ local Players = game:GetService("Players")
 
 local Copy = require(script.Parent.Parent.Copy)
 local Deps = require(script.Parent.Parent.Deps)
+local PenRest = require(script.Parent.Parent.PenRest)
 local PetView = require(script.Parent.Parent.PetView)
 local Theme = require(script.Parent.Parent.Theme)
 local Kit = require(script.Parent.Kit)
@@ -140,7 +141,7 @@ local function slotsCard(content: Instance, api: any, state: any, rows: { PetVie
 	return items
 end
 
-local function petCell(grid: Instance, api: any, r: PetView.Row, i: number, w: number, h: number): GuiObject
+local function petCell(grid: Instance, api: any, r: PetView.Row, i: number, w: number, h: number, resting: boolean): GuiObject
 	local holder = Ui.make("Frame", { Name = "Pet", BackgroundTransparency = 1, LayoutOrder = i }, grid)
 	local f = Ui.frame({ Name = "Face", Size = UDim2.fromScale(1, 1), BackgroundColor3 = Ui.rgb(if r.equipped then C.cardTop else C.panelLight) }, holder)
 	Ui.corner(f, Theme.radius.large)
@@ -169,6 +170,13 @@ local function petCell(grid: Instance, api: any, r: PetView.Row, i: number, w: n
 		chip.Position = UDim2.new(1, -4, 0, 4)
 		chip.ZIndex = 8
 	end
+	if resting then
+		-- over capacity: this creature earns nothing until there is room (it still works as a pet)
+		local tag = Ui.chip({ text = Copy.panels.restingTag, variant = "buttonAlt", width = math.min(w - 8, 86), height = 22, stroke = Theme.stroke.thin }, f)
+		tag.AnchorPoint = Vector2.new(0, 0)
+		tag.Position = UDim2.fromOffset(4, 4)
+		tag.ZIndex = 8
+	end
 	local hit = Ui.make("TextButton", { Name = "Hit", BackgroundTransparency = 1, Text = "", AutoButtonColor = false, Size = UDim2.fromScale(1, 1), ZIndex = 10 }, f)
 	Motion.press(hit, { face = holder })
 	hit.Activated:Connect(function()
@@ -176,6 +184,13 @@ local function petCell(grid: Instance, api: any, r: PetView.Row, i: number, w: n
 		call(api, "EquipPet", r.uid, not r.equipped)
 	end)
 	return holder
+end
+
+-- Shown only when the pen is over capacity: how many creatures are resting (not earning).
+local function restingCard(content: Instance, api: any, count: number, order: number): GuiObject
+	local card = Kit.card(content, 44, nil, order)
+	Kit.fit(card, Copy.render(Copy.panels.restingBody, { n = count }), Kit.type("body"), C.white, Enum.TextXAlignment.Left, UDim2.new(1, -28, 0, 24), UDim2.fromOffset(14, 10)).ZIndex = 5
+	return Kit.holder(card)
 end
 
 local function passCard(content: Instance, api: any, order: number): GuiObject?
@@ -213,14 +228,18 @@ return {
 		for _, it in slotsCard(content, api, state, rows, 2) do
 			table.insert(items, it)
 		end
-		local pass = passCard(content, api, 3)
+		local rest = PenRest.get(state)
+		if rest.count > 0 then
+			table.insert(items, restingCard(content, api, rest.count, 3))
+		end
+		local pass = passCard(content, api, 4)
 		if pass then
 			table.insert(items, pass)
 		end
-		local head = Kit.section(content, Copy.pets.gridTitle, 4)
+		local head = Kit.section(content, Copy.pets.gridTitle, 5)
 		table.insert(items, head)
 		if #rows == 0 then
-			local r = Kit.row(content, 48, 5)
+			local r = Kit.row(content, 48, 6)
 			Kit.label(r, Copy.pets.empty, Kit.type("body"), C.muted, Enum.TextXAlignment.Center, true)
 			return
 		end
@@ -229,10 +248,10 @@ return {
 		local cols = math.clamp(math.floor((W + gap) / (104 + gap)), 2, 6)
 		local cw = math.floor((W - (cols - 1) * gap) / cols)
 		local ch = math.floor(cw * 1.28)
-		local grid = Ui.make("Frame", { Name = "Grid", BackgroundTransparency = 1, Size = UDim2.new(1, 0, 0, 0), AutomaticSize = Enum.AutomaticSize.Y, LayoutOrder = 5 }, content)
+		local grid = Ui.make("Frame", { Name = "Grid", BackgroundTransparency = 1, Size = UDim2.new(1, 0, 0, 0), AutomaticSize = Enum.AutomaticSize.Y, LayoutOrder = 6 }, content)
 		Ui.make("UIGridLayout", { CellSize = UDim2.fromOffset(cw, ch), CellPadding = UDim2.fromOffset(gap, gap), SortOrder = Enum.SortOrder.LayoutOrder, HorizontalAlignment = Enum.HorizontalAlignment.Left }, grid)
 		for i, r in rows do
-			petCell(grid, api, r, i, cw, ch)
+			petCell(grid, api, r, i, cw, ch, rest.set[r.uid] == true)
 		end
 		Kit.enter(items, api)
 	end,

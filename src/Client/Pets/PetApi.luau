@@ -122,8 +122,8 @@ function PetApi.info(owned: any): PetInfo?
 		isMax = level >= PETS.maxLevel,
 		xpInto = into,
 		xpNeed = need,
-		value = PetMath.traitValue(owned.rarity, owned.finish, level, PETS),
-		valueAtMax = PetMath.traitValue(owned.rarity, owned.finish, PETS.maxLevel, PETS),
+		value = PetMath.traitValue(owned.rarity, owned.finish, level, PETS, owned.islandId),
+		valueAtMax = PetMath.traitValue(owned.rarity, owned.finish, PETS.maxLevel, PETS, owned.islandId),
 		equipped = PetApi.isEquipped(owned.uid),
 	}
 end

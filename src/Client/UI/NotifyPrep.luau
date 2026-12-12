@@ -8,7 +8,7 @@ local NotifyPrep = {}
 NotifyPrep.toastKeys = {
 	"Tamed", "IslandUnlocked", "IslandLocked", "Locked", "PenFull", "DailyGiftReady",
 	"StageUnlocked", "StageFirstEntry", "ChestFound", "PetSlotGained", "PetLevelUp", "AlphaAppeared", "IslandOpensSoon", "GateStuckOffer",
-	"InviteFriendJoined", "InviteWelcome",
+	"InviteFriendJoined", "InviteWelcome", "IndexMilestone",
 }
 
 export type Action = { kind: string, key: string?, params: { [string]: any }?, panel: string?, args: any? }
@@ -19,6 +19,7 @@ export type Ctx = {
 	stageName: ((string) -> string?)?, -- StageId -> display name
 	creatureName: ((string) -> string?)?,
 	petName: ((string) -> string?)?, -- pen uid -> species name
+	coins: ((number) -> string)?, -- abbreviates a coin amount (Format.coins); plain tostring without it
 }
 
 local function render(copy: any, template: string, params: { [string]: any }): string
@@ -31,6 +32,25 @@ function NotifyPrep.tameToast(result: any, creatureName: (string) -> string?): A
 		return nil
 	end
 	return { kind = "toast", key = "Tamed", params = { creature = creatureName(result.creatureId) or result.creatureId, creatureId = result.creatureId } }
+end
+
+-- Text of a reward the server granted ({ kind, coins? | minutes? | amount? }), from Copy.stage. "" when unknown.
+function NotifyPrep.rewardText(reward: any, copy: any, fmt: ((number) -> string)?): string
+	if type(reward) ~= "table" then
+		return ""
+	end
+	local f = fmt or function(n: number): string
+		return tostring(n)
+	end
+	local st = copy.stage
+	if reward.kind == "Coins" and type(reward.coins) == "number" then
+		return copy.render(st.rewardCoins, { coins = f(reward.coins) })
+	elseif reward.kind == "LuckBoost" and type(reward.minutes) == "number" then
+		return copy.render(st.rewardLuck, { minutes = reward.minutes })
+	elseif reward.kind == "PetXp" and type(reward.amount) == "number" then
+		return copy.render(st.rewardPetXp, { xp = f(reward.amount) })
+	end
+	return ""
 end
 
 function NotifyPrep.prepare(key: string, params: { [string]: any }?, ctx: Ctx): Action
@@ -52,6 +72,16 @@ function NotifyPrep.prepare(key: string, params: { [string]: any }?, ctx: Ctx): 
 	end
 	if type(p.islandId) == "string" then
 		p.island = ctx.islandName(p.islandId :: string) or p.islandId
+	end
+
+	if key == "IndexMilestone" then
+		-- { milestone, species, reward = { kind, coins | minutes | amount } }: the reward becomes text here
+		local text = NotifyPrep.rewardText(p.reward, ctx.copy, ctx.coins)
+		if text == "" or type(p.species) ~= "number" then
+			return { kind = "none" }
+		end
+		p.reward = text
+		return { kind = "toast", key = key, params = p }
 	end
 
 	if key == "StageFirstEntry" and type(stageId) == "string" then

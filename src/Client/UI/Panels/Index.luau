@@ -105,7 +105,7 @@ local function setCard(content: Instance, api: any, g: PanelModels.IndexGroup, o
 	return Kit.holder(card)
 end
 
--- Chests opened on this island (state.chests; the economy's own counters replace it behind RewardAdapter) with a bar in
+-- Chests opened on this island (Progress.chestCounts through RewardAdapter) and what the next one pays, with a bar in
 -- the island palette. Island tabs only.
 local function chestCard(content: Instance, api: any, g: PanelModels.IndexGroup, order: number): GuiObject?
 	local counts = RewardAdapter.chestCounts()[g.id]
@@ -118,7 +118,10 @@ local function chestCard(content: Instance, api: any, g: PanelModels.IndexGroup,
 	local W = api.contentW
 	local card = Kit.card(content, 64, nil, order)
 	local done = counts.total > 0 and counts.opened >= counts.total
-	local text = if done then Copy.panels.indexChestsAll else Copy.render(Copy.panels.indexChests, { opened = counts.opened, total = counts.total })
+	local _, nextCoins = RewardAdapter.nextChest(g.id)
+	local text = if done then Copy.panels.indexChestsAll
+		elseif nextCoins > 0 then Copy.render(Copy.panels.indexChestsNext, { opened = counts.opened, total = counts.total, coins = Format.coins(nextCoins) })
+		else Copy.render(Copy.panels.indexChests, { opened = counts.opened, total = counts.total })
 	local ic = Ui.icon("chest_daily", 30, C.coin, card)
 	ic.AnchorPoint = Vector2.new(0, 0.5)
 	ic.Position = UDim2.new(0, 14, 0.5, -6)
@@ -128,24 +131,31 @@ local function chestCard(content: Instance, api: any, g: PanelModels.IndexGroup,
 	return Kit.holder(card)
 end
 
--- Index milestones, from the economy's data when it exists. Until then one quiet line, so the slot is not empty.
+-- Index milestones (Progress.milestoneList through RewardAdapter): the last one reached and the next few, each with its
+-- reward. A first catch of any species is paid on the tame; a milestone is granted automatically on the tame that
+-- reaches it. Falls back to one quiet line only if the data cannot be read.
 local function milestoneCard(content: Instance, api: any, order: number): GuiObject
-	local list = RewardAdapter.milestones()
+	local list = RewardAdapter.milestoneWindow(4)
+	local status = RewardAdapter.indexStatus()
 	local rowH = 24
-	local n = if list then math.min(#list, 4) else 0
+	local n = if list then #list else 0
 	local card = Kit.card(content, 40 + math.max(n, 1) * rowH, nil, order)
 	local W = api.contentW
 	Kit.fit(card, Copy.panels.indexMilestonesTitle, Kit.type("body"), C.white, Enum.TextXAlignment.Left, UDim2.fromOffset(W - 28, 22), UDim2.fromOffset(14, 8)).ZIndex = 5
-	if not list then
+	if not list or n == 0 then
 		Kit.fit(card, Copy.panels.indexMilestonesSoon, Kit.type("micro"), C.faint, Enum.TextXAlignment.Left, UDim2.fromOffset(W - 28, rowH), UDim2.fromOffset(14, 34)).ZIndex = 5
 		return Kit.holder(card)
 	end
 	for i = 1, n do
 		local m = list[i]
 		local label = m.label or m.id
-		local line = if m.done then label else Copy.render(Copy.panels.indexMilestone, { label = label, have = math.min(m.have, m.need), need = m.need })
+		local line = if m.done then Copy.render(Copy.panels.indexMilestoneDone, { need = m.need, label = label })
+			else Copy.render(Copy.panels.indexMilestone, { label = label, have = math.min(m.have, m.need), need = m.need })
 		local colour = if m.done then C.good else C.muted
 		Kit.fit(card, line, Kit.type("micro"), colour, Enum.TextXAlignment.Left, UDim2.fromOffset(W - 28, rowH), UDim2.fromOffset(14, 32 + (i - 1) * rowH)).ZIndex = 5
+	end
+	if status and status.nextAt == nil then
+		Kit.fit(card, Copy.panels.indexMilestoneAll, Kit.type("micro"), C.good, Enum.TextXAlignment.Right, UDim2.fromOffset(W - 28, 22), UDim2.fromOffset(14, 8)).ZIndex = 5
 	end
 	return Kit.holder(card)
 end
@@ -344,7 +354,7 @@ return {
 	title = Copy.panels.indexTitle,
 	accent = "button",
 	icon = "index",
-	watch = { "index", "indexRewards", "chests" },
+	watch = { "index", "indexRewards", "chests", "indexMilestone", "highestStage" },
 	tabs = function(api: any): { string }
 		local tabs = PanelModels.indexTabs(groupsFor(api), Copy.panels.indexTabRares)
 		local out = {}

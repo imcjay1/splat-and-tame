@@ -17,11 +17,56 @@ end
 
 local C = Theme.colours :: any
 
--- What the server really does (Engine.rebirth): coins, upgrades and islands reset; creatures, the index, the pen and
--- the multiplier stay. Local copy on purpose: the spec's "Pen space" under Resets does not match the server.
-local KEEP = { "Creatures", "Index", "Rebirth bonus" }
-local LOSE = { "Coins", "Upgrades", "Islands" }
-local TIGHT = "Keeps creatures and Index. Resets coins, upgrades and islands."
+-- What the server really does (Engine.rebirth, 12 Dec): coins and upgrade levels reset, except the upgrades in
+-- Economy.rebirth.keepUpgrades (Pen Space); stages, creatures, pets and the Index stay. The words live in Copy.
+local KEEP = Copy.panels.rebirthKeep
+local LOSE = Copy.panels.rebirthLose
+local TIGHT = Copy.panels.rebirthTight
+
+-- The perk the player tapped; kept between renders (a coin tick rebuilds the panel). Reset when the panel opens fresh.
+local picked: string? = nil
+
+local function perkEffect(row: PanelModels.PerkRow, amountOf: number): string
+	local amount = if row.id == "Pen" then amountOf else math.floor(amountOf * 100 + 0.5)
+	return Copy.render((Copy.panels :: any).rebirthPerkEffect[row.id] or "+{amount}", { amount = amount })
+end
+
+-- The perk picker: one chip per perk (gold when it is the one the next rebirth levels, disabled when maxed) and a
+-- line under them for the picked perk: its level and what the next level adds.
+local function perkRow(content: Instance, api: any, rows: { PanelModels.PerkRow }, chosen: string?, r: PanelModels.RebirthLayout, order: number): GuiObject
+	local row = Kit.row(content, r.perks, order)
+	if #rows == 0 then
+		return row
+	end
+	local W = api.contentW
+	local gap = 6
+	local cw = math.floor((W - gap * (#rows - 1)) / #rows)
+	local chipH = r.perks - 26
+	for i, p in rows do
+		local on = p.id == chosen
+		Kit.action(row, api, (Copy.panels :: any).rebirthPerkNames[p.id] or p.id, not p.maxed, function()
+			picked = p.id
+			api.refresh()
+		end, {
+			variant = if on then "gold" elseif p.maxed then "disabled" else "buttonAlt", width = cw, height = chipH,
+			Position = UDim2.fromOffset((i - 1) * (cw + gap), 0), size = Kit.type("label"), quiet = false,
+		})
+	end
+	local info: string
+	local sel: PanelModels.PerkRow? = nil
+	for _, p in rows do
+		if p.id == chosen then
+			sel = p
+		end
+	end
+	if sel then
+		info = Copy.render(Copy.panels.rebirthPerkLevel, { level = sel.level, max = sel.maxLevel }) .. ". " .. Copy.render(Copy.panels.rebirthPerkNext, { effect = perkEffect(sel, sel.next) })
+	else
+		info = Copy.panels.rebirthAllMaxed
+	end
+	Kit.fit(row, info, Kit.type("micro"), C.muted, Enum.TextXAlignment.Center, UDim2.new(1, 0, 0, 20), UDim2.fromOffset(0, chipH + 4))
+	return row
+end
 
 local function heroCard(parent: Instance, x: number, w: number, h: number, title: string, value: string, after: boolean, api: any): GuiObject
 	local holder, face = Ui.surface({
@@ -54,11 +99,16 @@ return {
 	title = Copy.panels.rebirthTitle,
 	accent = "gold",
 	icon = "rebirth",
-	watch = { "coins", "rebirths" },
+	watch = { "coins", "rebirths", "rebirthPerks" },
+	onClose = function()
+		picked = nil
+	end,
 	render = function(content: Instance, api: any, _args: any)
 		local state = api.state()
 		local v = PanelModels.rebirth(state, api.config.Economy, api.rebirthCosts)
-		local r = PanelModels.rebirthLayout(api.contentH - 8, api.minTouch)
+		local perkRows = PanelModels.rebirthPerks(state, api.config.Economy)
+		local chosen = PanelModels.chosenPerk(perkRows, picked, api.config.Economy.rebirth.defaultPerk)
+		local r = PanelModels.rebirthLayout(api.contentH - 8, api.minTouch, #perkRows > 0)
 		local W = api.contentW
 		local items: { GuiObject } = {}
 
@@ -112,8 +162,13 @@ return {
 		end
 		table.insert(items, lists)
 
+		-- perk picker: which perk this rebirth levels
+		if r.perks > 0 then
+			table.insert(items, perkRow(content, api, perkRows, chosen, r, 4))
+		end
+
 		-- cost row: coin icon plus the cost, green when affordable and red when not
-		local costRow = Kit.row(content, r.cost, 4)
+		local costRow = Kit.row(content, r.cost, 5)
 		local inner = Ui.make("Frame", { Name = "Inner", BackgroundTransparency = 1, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.fromOffset(0, r.cost), AutomaticSize = Enum.AutomaticSize.X }, costRow)
 		Ui.make("UIListLayout", { FillDirection = Enum.FillDirection.Horizontal, Padding = UDim.new(0, 6), VerticalAlignment = Enum.VerticalAlignment.Center, HorizontalAlignment = Enum.HorizontalAlignment.Center, SortOrder = Enum.SortOrder.LayoutOrder }, inner)
 		local coin = Ui.coin(math.min(26, r.cost - 2), inner)
@@ -123,12 +178,12 @@ return {
 		ct.LayoutOrder = 2
 		table.insert(items, costRow)
 
-		local barRow = Kit.row(content, r.bar + 4, 5)
+		local barRow = Kit.row(content, r.bar + 4, 6)
 		Kit.bar(barRow, v.ratio, if v.canAfford then "good" else "gold", r.bar)
 		table.insert(items, barRow)
 
 		-- confirm
-		local btnRow = Kit.row(content, r.button + 6, 6)
+		local btnRow = Kit.row(content, r.button + 6, 7)
 		local bw = math.min(320, W)
 		if not v.canAfford then
 			Kit.action(btnRow, api, Copy.render(Copy.panels.rebirthNeed, { coins = Format.coins(PanelModels.rebirthNeed(v.cost, state.coins or 0)) }), false, function() end, {
@@ -169,7 +224,7 @@ return {
 				finished = true
 				startedAt = nil
 				celebrations().rebirthStarting()
-				local res = api.net.invoke("Rebirth")
+				local res = if chosen ~= nil then api.net.invoke("Rebirth", chosen) else api.net.invoke("Rebirth")
 				if res.ok then
 					local d = res.data or {}
 					api.toasts.show("RebirthDone", { rebirths = d.rebirths or "", multiplier = Format.value(d.multiplier or 0) })
@@ -177,7 +232,12 @@ return {
 				else
 					finished = false
 					celebrations().rebirthFailed()
-					api.toasts.showCode(res.code)
+					local failKey = PanelModels.rebirthFailKey(res.code)
+					if failKey then
+						api.toasts.show(failKey)
+					else
+						api.toasts.showCode(res.code)
+					end
 					drain()
 					task.delay(PanelModels.HOLD_DRAIN + 0.05, function()
 						if startedAt == nil then

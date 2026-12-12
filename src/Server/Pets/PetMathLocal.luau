@@ -20,6 +20,7 @@ export type Cfg = {
 	traits: { string },
 	slotsMax: number,
 	passSlots: number,
+	islandTier: { [string]: number }?, -- IslandId -> trait multiplier for creatures tamed there (Config.Pets.islandTier, 12 Dec)
 }
 
 -- One equipped or candidate pet reduced to what the sums need.
@@ -61,12 +62,27 @@ function PetMath.levelFromXp(xp: number, cfg: Cfg): (number, number, number)
 	return level, 0, 0
 end
 
--- One pet's value for its trait: traitBase x finish multiplier x (1 + levelBonus x (level - 1)).
-function PetMath.traitValue(rarity: string, finish: string, level: number, cfg: Cfg): number
+-- Island tier (Config.Pets.islandTier): a pet from a later island is stronger. Unknown or missing islands read
+-- as 1. Same rule as Shared/Logic/PetMath.islandTier (tests/pets_logic.spec.luau pins the two together).
+function PetMath.islandTier(islandId: string?, cfg: Cfg): number
+	local tiers = cfg.islandTier
+	if tiers == nil or islandId == nil then
+		return 1
+	end
+	local v = tiers[islandId]
+	if type(v) ~= "number" or v ~= v or v <= 0 then
+		return 1
+	end
+	return v
+end
+
+-- One pet's value for its trait: traitBase x finish multiplier x (1 + levelBonus x (level - 1)) x island tier.
+-- Pass owned.islandId, or Equip Best ranks a Meadow pet like a Storm one.
+function PetMath.traitValue(rarity: string, finish: string, level: number, cfg: Cfg, islandId: string?): number
 	local base = cfg.traitBase[rarity] or 0
 	local mul = cfg.finishMultiplier[finish] or 1
 	local lv = math.clamp(math.floor(level), 1, cfg.maxLevel)
-	return base * mul * (1 + cfg.levelBonus * (lv - 1))
+	return base * mul * (1 + cfg.levelBonus * (lv - 1)) * PetMath.islandTier(islandId, cfg)
 end
 
 -- Adds the equipped pets' values per trait, then applies each trait's cap. Every trait is present

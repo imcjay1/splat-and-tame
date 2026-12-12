@@ -22,11 +22,20 @@ function PetView.level(petXp: number, cfg: any): Level
 	return { level = level, into = 0, need = 0, ratio = 1, max = true }
 end
 
--- traitBase[rarity] x finishMultiplier[finish] x (1 + levelBonus x (level - 1))
-function PetView.traitValue(rarity: string, finish: string, level: number, cfg: any): number
+-- traitBase[rarity] x finishMultiplier[finish] x (1 + levelBonus x (level - 1)) x island tier (cfg.islandTier[islandId],
+-- 1 when unknown), the same as Shared/Logic/PetMath.traitValue.
+function PetView.traitValue(rarity: string, finish: string, level: number, cfg: any, islandId: string?): number
 	local base = cfg.traitBase[rarity] or 0
 	local fin = cfg.finishMultiplier[finish] or 1
-	return base * fin * (1 + cfg.levelBonus * (level - 1))
+	local tier = 1
+	local tiers = cfg.islandTier
+	if tiers ~= nil and islandId ~= nil then
+		local v = tiers[islandId]
+		if type(v) == "number" and v == v and v > 0 then
+			tier = v
+		end
+	end
+	return base * fin * (1 + cfg.levelBonus * (level - 1)) * tier
 end
 
 export type Row = {
@@ -49,7 +58,7 @@ function PetView.rows(state: any, cfg: any, creatureById: { [string]: any }, rar
 			local lv = PetView.level(p.petXp or 0, cfg)
 			table.insert(out, {
 				uid = p.uid, creatureId = p.creatureId, name = c.displayName, rarity = p.rarity, rank = r.rank, finish = p.finish or "None",
-				trait = c.petTrait, value = PetView.traitValue(p.rarity, p.finish or "None", lv.level, cfg), level = lv.level,
+				trait = c.petTrait, value = PetView.traitValue(p.rarity, p.finish or "None", lv.level, cfg, p.islandId), level = lv.level,
 				ratio = lv.ratio, maxLevel = lv.max, equipped = equipped[p.uid] == true,
 			})
 		end
