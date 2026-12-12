@@ -8,6 +8,8 @@ local Theme = require(script.Parent.Parent.Theme)
 local Kit = require(script.Parent.Kit)
 local Motion = require(script.Parent.Parent.Motion)
 local Ui: any = require(script.Parent.Parent.UiKit)
+local Invite = require(script.Parent.Parent.Invite)
+local InviteModel = require(script.Parent.Parent.InviteModel)
 
 local C = Theme.colours :: any
 
@@ -30,6 +32,28 @@ return {
 		local rows = PanelModels.settingsRows(api.state().settings)
 		local h = PanelModels.settingsRowHeight(api.minTouch)
 		local items: { GuiObject } = {}
+
+		-- Invite friends: Roblox's invite prompt; the server rewards both players when the friend joins
+		local invCard = Kit.card(content, math.max(h, 92), nil, 0)
+		table.insert(items, Kit.holder(invCard))
+		local invIcon = Ui.icon("heart", 28, C.good, invCard)
+		invIcon.AnchorPoint = Vector2.new(0, 0.5)
+		invIcon.Position = UDim2.new(0, 14, 0.5, 0)
+		invIcon.ZIndex = 5
+		local btnW = math.min(150, math.floor(api.contentW * 0.4))
+		local textW = api.contentW - 54 - btnW - 24
+		Kit.fit(invCard, Copy.panels.inviteTitle, Kit.type("heading"), C.white, Enum.TextXAlignment.Left, UDim2.fromOffset(textW, 26), UDim2.fromOffset(54, 10)).ZIndex = 5
+		local body = Kit.label(invCard, Copy.render(Copy.panels.inviteBody, { minutes = InviteModel.minutes(api.config.Economy.inviteDoubleSeconds) }), Kit.type("micro"), C.muted, Enum.TextXAlignment.Left, true)
+		body.Size = UDim2.fromOffset(textW, 40)
+		body.Position = UDim2.fromOffset(54, 38)
+		body.ZIndex = 5
+		local invBtn = Kit.action(invCard, api, Copy.panels.inviteTitle, true, function()
+			if not Invite.prompt(Copy.panels.inviteMessage) then
+				api.toasts.show("InviteUnavailable")
+			end
+		end, { variant = "gold", width = btnW, height = api.minTouch, size = Kit.type("label"), AnchorPoint = Vector2.new(1, 0.5), Position = UDim2.new(1, -12, 0.5, 0), breathe = true })
+		invBtn.ZIndex = 8
+
 		for i, def in rows do
 			local card = Kit.card(content, h, nil, i)
 			table.insert(items, Kit.holder(card))

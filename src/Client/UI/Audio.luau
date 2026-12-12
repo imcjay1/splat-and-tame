@@ -147,6 +147,10 @@ end
 function Audio.play(key: string, volume: number?, minGap: number?): Sound?
 	local id = (Sounds.ids :: any)[key]
 	if type(id) ~= "string" or id == "" then
+		local fb = (Sounds.fallback :: any)[key]
+		if type(fb) == "string" and fb ~= key then
+			return Audio.play(fb, volume, minGap)
+		end
 		return nil
 	end
 	ensure()

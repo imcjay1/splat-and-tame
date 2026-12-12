@@ -17,6 +17,7 @@ local ClientState = require(UI.ClientState)
 local Cinematics = require(UI.Cinematics)
 local Copy = require(UI.Copy)
 local Deps = require(UI.Deps)
+local FeedbackFx = require(UI.FeedbackFx)
 local DevChecks = require(UI.DevChecks)
 local Guide = require(UI.Guide)
 local GuideModel = require(UI.GuideModel)
@@ -105,7 +106,12 @@ task.spawn(function()
 		local ok, Gates = pcall(require, gatesModule)
 		if ok then
 			(Gates :: any).onUnlockResult(GateSigns.onResult)
+			FeedbackFx.init(Gates)
+		else
+			FeedbackFx.init(nil)
 		end
+	else
+		FeedbackFx.init(nil)
 	end
 end)
 Interact.init(Panels.open)

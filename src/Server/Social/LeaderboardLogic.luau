@@ -1,0 +1,94 @@
+--!strict
+-- Pure rules for the highest-stage leaderboard. No requires, no Roblox globals (Lune tests load it by path).
+--
+-- OrderedDataStore holds one integer per player, so the score packs two numbers: stage * 1000 + rebirths. Ranking by
+-- the packed value ranks by stage first and breaks ties by rebirths. The board shows "Stage N".
+
+local LeaderboardLogic = {}
+
+LeaderboardLogic.PACK = 1000
+LeaderboardLogic.MAX_STAGE = 80
+LeaderboardLogic.MAX_REBIRTHS = 999
+LeaderboardLogic.REFRESH_SECONDS = 180 -- the board redraws this often (a few minutes keeps GetSortedAsync well inside budget)
+LeaderboardLogic.WRITE_GAP = 60 -- one write per player per minute at most
+LeaderboardLogic.ROWS = 10
+
+local function whole(n: any): number
+	if type(n) ~= "number" or n ~= n or n == math.huge or n == -math.huge then
+		return 0
+	end
+	return math.floor(n)
+end
+
+function LeaderboardLogic.encode(stage: any, rebirths: any): number
+	local s = math.clamp(whole(stage), 0, LeaderboardLogic.MAX_STAGE)
+	local r = math.clamp(whole(rebirths), 0, LeaderboardLogic.MAX_REBIRTHS)
+	return s * LeaderboardLogic.PACK + r
+end
+
+function LeaderboardLogic.decode(score: any): (number, number)
+	local v = math.max(whole(score), 0)
+	return v // LeaderboardLogic.PACK, v % LeaderboardLogic.PACK
+end
+
+-- UpdateAsync transform: the stored score only ever goes up (a failed or stale write cannot lower a rank).
+function LeaderboardLogic.merge(old: any, new: number): number
+	return math.max(whole(old), new)
+end
+
+-- Write when the score rose above what was last written and the gap has passed (or `force` on leaving).
+function LeaderboardLogic.shouldWrite(lastWritten: number?, score: number, lastAt: number?, now: number, force: boolean?): boolean
+	if score <= 0 then
+		return false
+	end
+	if lastWritten ~= nil and score <= lastWritten then
+		return false
+	end
+	if force then
+		return true
+	end
+	return lastAt == nil or now - lastAt >= LeaderboardLogic.WRITE_GAP
+end
+
+-- Seconds until the next refresh: the normal interval, doubling after each failure up to 15 minutes.
+function LeaderboardLogic.nextDelay(failures: number): number
+	if failures <= 0 then
+		return LeaderboardLogic.REFRESH_SECONDS
+	end
+	return math.min(LeaderboardLogic.REFRESH_SECONDS * 2 ^ failures, 900)
+end
+
+export type Entry = { key: string, value: number }
+export type Row = { rank: number, userId: number, stage: number, rebirths: number }
+
+-- Turn one page of GetSortedAsync results into rows. Skips junk keys and empty scores; ranks stay 1..n in order.
+function LeaderboardLogic.rows(entries: { Entry }, limit: number?): { Row }
+	local out: { Row } = {}
+	local cap = limit or LeaderboardLogic.ROWS
+	for _, e in entries do
+		if #out >= cap then
+			break
+		end
+		local id = tonumber(e.key)
+		local stage, rebirths = LeaderboardLogic.decode(e.value)
+		if id and id > 0 and id == math.floor(id) and stage > 0 then
+			table.insert(out, { rank = #out + 1, userId = id, stage = stage, rebirths = rebirths })
+		end
+	end
+	return out
+end
+
+-- Left and right text for a board row. `name` may be nil when the lookup failed.
+function LeaderboardLogic.rowText(row: Row, name: string?, stageWord: string): (string, string)
+	return string.format("%d  %s", row.rank, name or "Player"), string.format("%s %d", stageWord, row.stage)
+end
+
+-- Leaderstats values for a player from their saved data: nil-safe, clamped to the same range as the board.
+function LeaderboardLogic.stats(data: any): (number, number)
+	if type(data) ~= "table" then
+		return 1, 0
+	end
+	return math.clamp(whole(data.highestStage), 1, LeaderboardLogic.MAX_STAGE), math.clamp(whole(data.rebirths), 0, LeaderboardLogic.MAX_REBIRTHS)
+end
+
+return LeaderboardLogic

@@ -168,7 +168,7 @@ local function build(stage: any, first: boolean)
 	Motion.pop(mHolder, { delay = 0.15, peak = 1.3 })
 	local hold = if first then 3.6 else 2.2
 	if first then
-		Audio.play("goalDone", 0.9)
+		Audio.play("stageBanner", 0.9)
 		task.delay(0.55, function()
 			if mine == token then
 				Motion.rays(rayHost, c2)

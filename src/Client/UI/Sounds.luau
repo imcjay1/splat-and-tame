@@ -40,12 +40,25 @@ local Sounds = {
 		thunder = "rbxassetid://9120018172", -- skyRumble's asset, pitched down a touch
 		rainLoop = "rbxassetid://9112854469", -- loop: Rain On Water 1 (ProSoundEffects, 61 s)
 		flockSparkle = "rbxassetid://9120750073", -- loop: Wind Chimes 3 (ProSoundEffects, 41 s)
+		-- feedback moments (12 Dec). Empty until an id is verified free in Studio (search_asset); `fallback` below
+		-- keeps the old sound in the meantime, so nothing goes silent.
+		gateFanfare = "",
+		stageBanner = "",
+		chestOpen = "",
+		petLevelUp = "",
+		gliderWhoosh = "",
+		bounceBoing = "",
 		-- music: one long library track per island, looped with a faded seam (see Music)
 		musicMeadow = "rbxassetid://1839993539",
 		musicCandy = "rbxassetid://1842373862",
 		musicCrystal = "rbxassetid://9046743045",
 		musicStorm = "rbxassetid://9039705206",
 	},
+	-- A key with no id plays this key instead (one level, no chains).
+	fallback = {
+		gateFanfare = "goalDone", stageBanner = "goalDone", chestOpen = "coinBurst", petLevelUp = "upgradeBuy",
+		gliderWhoosh = "orbitWhoosh", bounceBoing = "bubbleLaunch",
+	} :: { [string]: string },
 	-- Default volumes (assets/audio/README.md). Callers may pass their own.
 	volumes = {
 		music = 0.3, ui = 0.5, coinTick = 0.35, penIncomeTick = 0.25, cinematic = 0.8,
@@ -81,6 +94,13 @@ local Sounds = {
 		coinBurst = { trim = 0.85, maxActive = 3 },
 		upgradeBuy = { trim = 0.85, maxActive = 2 },
 		goalDone = { trim = 0.9, maxActive = 1 },
+		-- feedback moments: one at a time each; the fanfare and banner duck the music a little, boing and whoosh repeat
+		gateFanfare = { trim = 0.9, maxActive = 1, duck = 2 },
+		stageBanner = { trim = 0.9, maxActive = 1, duck = 2.5 },
+		chestOpen = { trim = 0.85, maxActive = 2 },
+		petLevelUp = { trim = 0.8, maxActive = 2 },
+		gliderWhoosh = { trim = 0.8, maxActive = 1 },
+		bounceBoing = { pitchJitter = 0.08, volumeJitter = 0.1, trim = 0.8, maxActive = 2 },
 		flockWarning = { trim = 0.8, maxActive = 1 },
 		flockStart = { trim = 0.85, maxActive = 1 },
 		bannerRare = { trim = 0.9, maxActive = 1, duck = 4 },
