@@ -117,7 +117,7 @@ end)
 
 t.test("invite: a clean friend join passes, every farming shortcut fails", function()
 	t.ok((IL.check(facts())))
-	local cases: { { string, any } } = {
+	local cases: { { any } } = {
 		{ "Self", { joinerId = 10 } },
 		{ "InviterAway", { inviterInServer = false } },
 		{ "NotFriends", { areFriends = false } },

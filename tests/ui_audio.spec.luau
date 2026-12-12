@@ -85,13 +85,13 @@ t.test("Sounds holds every key from sounds.json, with README volumes", function(
 		t.eq((Sounds.ids :: any)[key], id, key)
 		t.ok(id == "" or string.match(id, "^rbxassetid://%d+$") ~= nil, key .. " is an asset id or empty")
 	end
-	t.eq(n, 36)
+	t.eq(n, 42)
 	local inSounds = 0
 	for key in Sounds.ids do
 		inSounds += 1
 		t.ok(seen[key], key .. " is in Sounds.ids but not sounds.json")
 	end
-	t.eq(inSounds, 36)
+	t.eq(inSounds, 42)
 	t.eq(Sounds.volumes.music, 0.3)
 	t.eq(Sounds.volumes.coinTick, 0.35)
 end)
@@ -102,7 +102,8 @@ t.test("every key other code plays has an entry, and the every key has an id", f
 	end
 	local empty = {}
 	for key, id in Sounds.ids do
-		if id == "" then
+		-- an empty id is allowed only where Audio.play has a fallback sound to use
+		if id == "" and (Sounds.fallback :: any)[key] == nil then
 			table.insert(empty, key)
 		end
 	end

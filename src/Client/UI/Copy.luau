@@ -259,7 +259,7 @@ Copy.panels = {
 	settingsReducedMotion = "Reduce motion",
 	settingsBuild = "Build {version}",
 	inviteTitle = "Invite friends",
-	inviteBody = "When a friend joins, you both earn double coins for {minutes} minutes.",
+	inviteBody = "When a friend joins, you each earn double coins for {minutes} minutes.",
 	inviteMessage = "Come and tame sky creatures with me in Splat and Tame",
 	-- Index panel: chest counters and milestones
 	indexChests = "Chests {opened}/{total}",

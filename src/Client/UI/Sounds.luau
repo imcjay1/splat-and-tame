@@ -40,13 +40,13 @@ local Sounds = {
 		thunder = "rbxassetid://9120018172", -- skyRumble's asset, pitched down a touch
 		rainLoop = "rbxassetid://9112854469", -- loop: Rain On Water 1 (ProSoundEffects, 61 s)
 		flockSparkle = "rbxassetid://9120750073", -- loop: Wind Chimes 3 (ProSoundEffects, 41 s)
-		-- feedback moments (12 Dec). Empty until an id is verified free in Studio (search_asset); `fallback` below
-		-- keeps the old sound in the meantime, so nothing goes silent.
-		gateFanfare = "",
-		stageBanner = "",
+		-- feedback moments (12 Dec). chestOpen, petLevelUp and bounceBoing stay empty: no free id from an accepted
+		-- creator turned up in search_asset yet; `fallback` below keeps the old sound so nothing goes silent.
+		gateFanfare = "rbxassetid://1844584907", -- Glamour Fanfare 7 (APMOfficial)
+		stageBanner = "rbxassetid://1848287311", -- The Little Things - Hit (APMOfficial, 2 s)
 		chestOpen = "",
 		petLevelUp = "",
-		gliderWhoosh = "",
+		gliderWhoosh = "rbxassetid://9114156829", -- Doppler Whooshes Crackly Airy Bursts 2 (ProSoundEffects, 2.2 s)
 		bounceBoing = "",
 		-- music: one long library track per island, looped with a faded seam (see Music)
 		musicMeadow = "rbxassetid://1839993539",
