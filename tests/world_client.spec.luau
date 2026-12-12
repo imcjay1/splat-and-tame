@@ -71,4 +71,20 @@ t.test("a zero-length glide still gives a valid heading", function()
 	t.near(math.sqrt(d.x * d.x + d.y * d.y + d.z * d.z), 1, 1e-6)
 end)
 
+local FarLodLogic = require("../src/Client/World/FarLodLogic")
+
+t.test("far LOD: distance to bounds is 0 inside and Euclidean outside", function()
+	local b = { min = { x = 0, y = 0, z = 0 }, max = { x = 10, y = 10, z = 10 } }
+	t.eq(FarLodLogic.distanceToBounds({ x = 5, y = 5, z = 5 }, b), 0)
+	t.eq(FarLodLogic.distanceToBounds({ x = 13, y = 5, z = 14 }, b), 5)
+end)
+
+t.test("far LOD: hysteresis between hide and show distances", function()
+	t.eq(FarLodLogic.nextShown(true, 500), true)
+	t.eq(FarLodLogic.nextShown(true, 400), true, "still shown inside the show band")
+	t.eq(FarLodLogic.nextShown(true, 300), false)
+	t.eq(FarLodLogic.nextShown(false, 400), false, "stays hidden until past the show distance")
+	t.eq(FarLodLogic.nextShown(false, 430), true)
+end)
+
 return t.finish()
