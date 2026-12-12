@@ -3,7 +3,8 @@
 --   Chat (TextChatService): /grant N, /reset, /unlock <IslandId or StageId> (opens every stage up to it)
 --   ServerStorage.DevHooks.Call (BindableFunction): (userId, action, arg) -> plain table
 --     actions: "grant" (arg = coins), "reset", "unlock" (arg = IslandId or StageId), "flock" (arg = seconds until a Golden Flock), "forceRare" (arg = Mythic/Secret
---     CreatureId; the next tame rolls it, nil clears), "state"
+--     CreatureId; the next tame rolls it, nil clears), "passes" (arg = "none" | "all" | comma list such as "AutoTag,VIP": sets pass
+--     ownership for that player to exactly that set, so a free-player run is possible; Studio only), "state"
 -- The hook exists because command-bar code gets its own copy of every module, so it cannot require
 -- DataService and see the live profiles.
 
@@ -13,8 +14,39 @@ local ServerStorage = game:GetService("ServerStorage")
 local TextChatService = game:GetService("TextChatService")
 
 local DataService = require(script.Parent.DataService)
+local Config = require(game:GetService("ReplicatedStorage"):WaitForChild("Shared"):WaitForChild("Config")) :: any
 
 local DevCommands = {}
+
+-- Pass ids named by a "passes" arg. nil = invalid (an id that is not a pass).
+local function parsePasses(arg: any): { [string]: boolean }?
+	local want: { [string]: boolean } = {}
+	local text = if type(arg) == "string" then string.lower(arg) else "none"
+	if text == "all" then
+		for _, p in Config.Products do
+			if p.kind == "Pass" then
+				want[p.id] = true
+			end
+		end
+		return want
+	end
+	if text == "none" or text == "" then
+		return want
+	end
+	for token in string.gmatch(tostring(arg), "[^,%s]+") do
+		local found: string? = nil
+		for _, p in Config.Products do
+			if p.kind == "Pass" and string.lower(p.id) == string.lower(token) then
+				found = p.id
+			end
+		end
+		if not found then
+			return nil
+		end
+		want[found] = true
+	end
+	return want
+end
 
 local function run(player: Player, action: string, arg: any): { [string]: any }
 	if action == "grant" then
@@ -33,6 +65,27 @@ local function run(player: Player, action: string, arg: any): { [string]: any }
 		-- required lazily: CreatureService requires DataService, so a top-level require would be circular
 		local CreatureService = require(script.Parent.Parent.Creatures.CreatureService) :: any
 		CreatureService.setForcedRare(player.UserId, if type(arg) == "string" and arg ~= "" then arg else nil)
+	elseif action == "passes" then
+		-- Studio test accounts own every pass, which hides free-player problems. Guarded again here so the
+		-- action can never run on a live server even if start() were bypassed.
+		if not RunService:IsStudio() then
+			return { ok = false, error = "passes is Studio only" }
+		end
+		local want = parsePasses(arg)
+		if want == nil then
+			return { ok = false, error = "unknown pass in " .. tostring(arg) }
+		end
+		for _, p in Config.Products do
+			if p.kind == "Pass" then
+				DataService.setPass(player, p.id, want[p.id] == true)
+			end
+		end
+		do -- re-sum pet slots and buffs for the new PetSlots state
+			local PetService = require(script.Parent.Parent.Pets.PetService) :: any
+			if PetService.recompute then
+				pcall(PetService.recompute, player)
+			end
+		end
 	elseif action == "flock" then
 		local CreatureService = require(script.Parent.Parent.Creatures.CreatureService) :: any
 		CreatureService.devFlockIn(tonumber(arg) or 15)
@@ -75,6 +128,9 @@ function DevCommands.start()
 	end)
 	addCommand("unlock", function(player, arg)
 		run(player, "unlock", arg)
+	end)
+	addCommand("passes", function(player, arg)
+		run(player, "passes", arg)
 	end)
 	addCommand("rare", function(player, arg)
 		run(player, "forceRare", arg)

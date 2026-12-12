@@ -250,6 +250,16 @@ function Panels.isOpen(): boolean
 	return openName ~= nil
 end
 
+-- Bottom edge of the open window's header and tab bands in design px (toasts stay below it), or nil while closed.
+function Panels.bandsBottom(): number?
+	if openName == nil or layoutInfo == nil then
+		return nil
+	end
+	local b = PanelModels.frame(winW, winH, layoutInfo.minTouch, tabsApi ~= nil)
+	local _, y = PanelModels.windowOrigin(layoutInfo.viewW, layoutInfo.viewH, layoutInfo.margin, winW, winH, b.closeSize)
+	return y + b.contentTop
+end
+
 -- The open panel's window, for gamepad focus (PadNav). nil while closed.
 function Panels.window(): GuiObject?
 	return if openName ~= nil then window else nil

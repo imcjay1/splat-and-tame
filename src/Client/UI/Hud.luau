@@ -632,9 +632,27 @@ local function paintGoalReward()
 	els.goalBar.frame.Size = if text then UDim2.new(0.5, -50, 0, 10) else UDim2.new(1, -90, 0, 10)
 end
 
-local function goalTextFor(g: Goals.Goal): string
+-- "hub" | "outpost": where the Buy goal's stand is, set by UI.client from the player's position.
+local goalWhere = "hub"
+local goalTextFor: (Goals.Goal) -> string
+function Hud.setGoalWhere(where: string)
+	if where == goalWhere then
+		return
+	end
+	goalWhere = where
+	if goal.id == "BuyUpgrade" and goalInitialised and not goalAnimating then
+		els.goalText.Text = goalTextFor(goal)
+	end
+end
+
+goalTextFor = function(g: Goals.Goal): string
 	local template = (Copy.goals :: any)[g.id] or ""
-	return Copy.render(template, g.params, function(_: string, v: any): string
+	local params = g.params
+	if g.id == "BuyUpgrade" then
+		params = table.clone(params or {})
+		params.where = (Copy.standWhere :: any)[goalWhere] or Copy.standWhere.hub
+	end
+	return Copy.render(template, params, function(_: string, v: any): string
 		if type(v) == "number" then
 			return Format.coins(v)
 		end

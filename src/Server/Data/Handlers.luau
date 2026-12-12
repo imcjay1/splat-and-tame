@@ -15,7 +15,7 @@ local Gates = require(Shared:WaitForChild("Logic"):WaitForChild("Gates"))
 local DataService = require(script.Parent.DataService)
 local E = DataService.engine
 
-local STAND_RANGE = 14
+local STAND_RANGE = World.StandBuyRadius -- was 14 with stands 12 apart
 
 local Handlers = {}
 
@@ -69,6 +69,57 @@ local function nearStageTagged(player: Player, tag: string, stageId: string, rad
 	return false
 end
 
+-- Distance to the stand's own nearest part (box surface), not its whole model bounding box, so stray
+-- decoration inside the model cannot stretch the reach.
+local function distanceToOwnPart(inst: Instance, pos: Vector3): number?
+	local best: number? = nil
+	local function consider(part: BasePart)
+		local rel = part.CFrame:PointToObjectSpace(pos)
+		local half = part.Size / 2
+		local d = Gates.distanceToBox({ x = rel.X, y = rel.Y, z = rel.Z }, { x = half.X, y = half.Y, z = half.Z })
+		if best == nil or d < best then
+			best = d
+		end
+	end
+	if inst:IsA("BasePart") then
+		consider(inst)
+	else
+		for _, d in inst:GetDescendants() do
+			if d:IsA("BasePart") and d.Name ~= "InteractAnchor" and d.Name ~= "StandAnchor" then
+				consider(d)
+			end
+		end
+	end
+	return best
+end
+
+-- True if the player is within radius of an EggStand slot. Skipped (one warning) when none is tagged at all.
+local warnedNoEggStand = false
+local function nearEggStand(player: Player, slot: number): boolean
+	local pos = rootPosition(player)
+	local any = false
+	for _, inst in CollectionService:GetTagged(World.Tags.EggStand) do
+		local s = inst:GetAttribute("Slot")
+		if s == nil or s == slot then
+			any = true
+			if pos ~= nil then
+				local d = distanceToOwnPart(inst, pos)
+				if d ~= nil and d <= World.EggStandBuyRadius then
+					return true
+				end
+			end
+		end
+	end
+	if not any then
+		if not warnedNoEggStand then
+			warnedNoEggStand = true
+			warn("Economy: no EggStand tagged, skipping the BuyEgg distance check")
+		end
+		return true
+	end
+	return false
+end
+
 -- True if the player may use the stand for upgradeId. Any plot's stand counts. With no stand for
 -- that upgrade in the world at all, the check is skipped (grey-box maps) with a single warning.
 local function nearStand(player: Player, upgradeId: string): boolean
@@ -79,7 +130,7 @@ local function nearStand(player: Player, upgradeId: string): boolean
 		if stand:GetAttribute("UpgradeId") == upgradeId then
 			any = true
 			if root and root:IsA("BasePart") then
-				local d = distanceToInstance(stand, root.Position)
+				local d = distanceToOwnPart(stand, root.Position)
 				if d ~= nil and d <= STAND_RANGE then
 					return true
 				end
@@ -152,6 +203,9 @@ function Handlers.start()
 	end)
 
 	Net.onInvoke("BuyEgg", function(player: Player, slot: number)
+		if not nearEggStand(player, slot) then
+			return { ok = false, code = "TooFar" }
+		end
 		local result = DataService.act(player, function(s, ctx)
 			return E.buyEgg(s, ctx, slot)
 		end)

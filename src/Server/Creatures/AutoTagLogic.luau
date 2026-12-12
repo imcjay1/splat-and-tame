@@ -8,6 +8,20 @@ export type Still = { ax: number, ay: number, az: number, since: number }
 AutoTagLogic.HOLD_SECONDS = 1.5
 AutoTagLogic.MOVE_TOLERANCE = 0.6 -- studs of drift that still counts as standing still
 
+-- Never faster than a skilled manual player (QA measured about 3.5 s per tame), whatever the blaster's own
+-- cooldown allows.
+AutoTagLogic.MIN_INTERVAL = 3.5
+
+-- Auto Tag is for the ordinary sky: the stage Alpha and Golden Flock creatures stay hand-tagged.
+function AutoTagLogic.eligible(isAlpha: boolean, isFlock: boolean): boolean
+	return not isAlpha and not isFlock
+end
+
+-- lastShotAt is nil before the player's first automatic shot.
+function AutoTagLogic.intervalReady(lastShotAt: number?, now: number): boolean
+	return lastShotAt == nil or now - lastShotAt >= AutoTagLogic.MIN_INTERVAL
+end
+
 function AutoTagLogic.newStill(now: number, x: number, y: number, z: number): Still
 	return { ax = x, ay = y, az = z, since = now }
 end

@@ -299,7 +299,7 @@ local watching: { [Instance]: boolean } = {}
 local function build(inst: Instance, id: string, upgrade: any, cf: CFrame, size: Vector3)
 	local anchor = Ui.anchor(inst, cf.Position, "StandAnchor")
 	local gui, refs = buildGui(anchor, size.Y)
-	local prompt = Ui.prompt(anchor, { action = Copy.stand.prompt, object = upgrade.displayName .. " Lv 1", distance = 12, hold = 0.15 })
+	local prompt = Ui.prompt(anchor, { action = Copy.stand.prompt, object = upgrade.displayName .. " Lv 1", distance = Deps.World.StandBuyRadius, hold = 0.15 })
 	PromptUi.style(prompt)
 	local e: Entry = { model = inst, upgradeId = id, upgrade = upgrade, gui = gui, refs = refs, prompt = prompt, highlight = nil, busy = false, lastKey = "", full = true, standHeight = size.Y }
 	entries[inst] = e
@@ -350,6 +350,34 @@ function Stands.getModel(upgradeId: string): Instance?
 		end
 	end
 	return nil
+end
+
+-- Stands for one upgrade the player could walk to: their own plot's, and every outpost stand. Other players'
+-- plots are left out. Position is the stand's anchor.
+function Stands.candidates(upgradeId: string, plotIndex: any): { any }
+	local out: { any } = {}
+	local plots = Deps.World.Folders.Plots
+	for inst, e in entries do
+		if e.upgradeId == upgradeId then
+			local anchor = e.gui.Parent :: BasePart?
+			if anchor then
+				local plot = inst:FindFirstAncestor(plots)
+				local outpost = plot == nil
+				local mine = true
+				if plot ~= nil and type(plotIndex) == "number" then
+					local owner = inst
+					while owner.Parent ~= nil and owner.Parent ~= plot do
+						owner = owner.Parent :: Instance
+					end
+					mine = owner.Name == "Plot" .. tostring(plotIndex)
+				end
+				if mine then
+					table.insert(out, { key = inst, x = anchor.Position.X, z = anchor.Position.Z, outpost = outpost })
+				end
+			end
+		end
+	end
+	return out
 end
 
 function Stands.setGoalStand(upgradeId: string?)

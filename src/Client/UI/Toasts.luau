@@ -108,6 +108,15 @@ local function build(item: ToastQueue.Item)
 		sh.BackgroundTransparency = 1 -- fades in with the face, like the rest of the row
 		table.insert(shadows, sh)
 	end
+	-- Toasts never take clicks: they sit over panels and the HUD (QA: they blocked clicks under Auto Tag).
+	holder.Active = false
+	for _, d in holder:GetDescendants() do
+		if d:IsA("GuiObject") then
+			d.Active = false
+			d.Interactable = false
+		end
+	end
+	holder.Interactable = false
 	views[item.id] = { holder = holder, face = face, shadows = shadows, count = count, countPill = pill, label = label }
 	-- slide in from 16 px above with a little overshoot
 	Motion.tween(holder, 0.24, "back", { Position = UDim2.fromOffset(0, ToastQueue.slotY(#queue.items)) })

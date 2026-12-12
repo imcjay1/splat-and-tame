@@ -15,6 +15,7 @@ local Music = require(UI.Music)
 local Banners = require(UI.Banners)
 local ClientState = require(UI.ClientState)
 local Cinematics = require(UI.Cinematics)
+local RevealPolicy = require(UI.RevealPolicy)
 local Copy = require(UI.Copy)
 local Deps = require(UI.Deps)
 local FeedbackFx = require(UI.FeedbackFx)
@@ -211,6 +212,21 @@ local function refreshGuides()
 		gateAnnounced = goal.stageId
 		Banners.showText(Copy.hud.ladderBanner, gold, 5, 2)
 	end
+	-- The first Buy goal: name and point at the hub plot stand, or the nearest outpost stand when one is closer.
+	local char = player.Character
+	local root = if char then char:FindFirstChild("HumanoidRootPart") else nil
+	if goal.id == "BuyUpgrade" and goal.standUpgradeId and root and root:IsA("BasePart") then
+		local cands = Stands.candidates(goal.standUpgradeId, player:GetAttribute(World.PlayerAttributes.PlotIndex))
+		local pick, where = GuideModel.pickStand(cands, root.Position.X, root.Position.Z)
+		Hud.setGoalWhere(where)
+		if pick then
+			Guide.set("stand", pick.key, gold, 8)
+		else
+			Guide.clear("stand")
+		end
+	else
+		Guide.clear("stand")
+	end
 	local s = ClientState.get()
 	local full = s ~= nil and #s.pen >= (s.penCapacity or math.huge)
 	local penStand = Stands.getModel("PenSpace")
@@ -294,7 +310,11 @@ Net.onEvent("Notify", function(key: string, params: any)
 	end
 end)
 
-Net.onEvent("TameResult", function(result: any)
+-- Tame reveals (RevealPolicy): an open panel or a run of Commons no longer gets a card and a toast per tame.
+local reveals = RevealPolicy.new()
+local deferred: { any } = {}
+
+local function playReveal(result: any)
 	Cinematics.play(result)
 	local toast = NotifyPrep.tameToast(result, function(id: string): string?
 		local c = Deps.Config.CreatureById[id]
@@ -302,6 +322,62 @@ Net.onEvent("TameResult", function(result: any)
 	end)
 	if toast then
 		Toasts.show(toast.key :: string, toast.params)
+	end
+end
+
+Net.onEvent("TameResult", function(result: any)
+	if type(result) ~= "table" then
+		return
+	end
+	local rarity = Deps.Config.RarityById[result.rarity]
+	local rank = if rarity then rarity.rank else 1
+	local verdict = RevealPolicy.decide(reveals, rank, Panels.isOpen(), os.clock(), RevealPolicy.isPlain(result))
+	if verdict == "play" then
+		playReveal(result)
+	elseif verdict == "defer" then
+		local pushed = RevealPolicy.defer(deferred, result)
+		if pushed then
+			RevealPolicy.addCount(reveals, os.clock())
+		end
+	else
+		RevealPolicy.addCount(reveals, os.clock())
+	end
+end)
+
+-- Counter toast and the queue behind a closed panel; also re-seats the toast stack away from a panel's header.
+local toastsOverPanel = false
+local function seatToasts()
+	local size = gui.AbsoluteSize
+	if size.X < 10 or size.Y < 10 then
+		return
+	end
+	local info = Layout.compute(size.X, size.Y, UserInputService.TouchEnabled, nil)
+	local rects = Layout.hud(info, Hud.buttonCount())
+	local bottom = Panels.bandsBottom()
+	if bottom then
+		local r, rows = Layout.toastsOverPanel(info, rects, bottom)
+		Toasts.applyLayout(r, rows)
+	else
+		Toasts.applyLayout(rects.toasts, rects.toastRows)
+	end
+end
+task.spawn(function()
+	while true do
+		task.wait(0.25)
+		local open = Panels.isOpen()
+		if open ~= toastsOverPanel then
+			toastsOverPanel = open
+			seatToasts()
+		end
+		if not open then
+			while #deferred > 0 do
+				playReveal(table.remove(deferred, 1))
+			end
+		end
+		local n = RevealPolicy.flush(reveals, os.clock())
+		if n > 0 then
+			Toasts.show("TamedMany", { n = n })
+		end
 	end
 end)
 

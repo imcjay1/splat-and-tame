@@ -232,6 +232,19 @@ end
 
 -- Safe area for celebrations (tier card, unlock ribbon): the design-px y below which they may draw. Clears the coins
 -- pill with its income sub-pill and the first `toastRows` toast rows (QA 10 Dec issue 8). Pure.
+-- Where the toast stack goes while a panel is open. The usual column (under the coins pill) lands on the panel's
+-- title and tab row, so it moves to the bottom of the safe area, centred, and uses only the rows that fit below
+-- `bandsBottom` (the bottom edge of the panel's header and tab bands, design px). Returns the rect and row count.
+function Layout.toastsOverPanel(info: Info, h: Hud, bandsBottom: number): (Rect, number)
+	local W, H, m = info.viewW, info.viewH, info.margin
+	local gap = 8
+	local free = H - m.bottom - bandsBottom - gap
+	local rows = math.clamp(math.floor((free + 6) / 58), 1, 3)
+	local w = math.min(h.toasts.w, W - m.left - m.right)
+	local height = rows * 52 + (rows - 1) * 6
+	return { x = (W - w) / 2, y = H - m.bottom - height, w = w, h = height }, rows
+end
+
 function Layout.celebrationTop(h: Hud, toastRows: number?): number
 	local rows = math.clamp(toastRows or 2, 0, h.toastRows)
 	local toastsBottom = h.toasts.y + (if rows > 0 then rows * 52 + (rows - 1) * 6 else 0)

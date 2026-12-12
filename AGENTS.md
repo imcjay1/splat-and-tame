@@ -78,3 +78,7 @@ UI and VFX visual work follows `docs/ui_vfx_spec.md`; all UI motion goes through
 - Mobile first: every UI is checked at iPhone 14 and iPad sizes.
 - Report honestly: what is done, what is untested, what is broken. Nothing is "ready" until the tester passes it.
 - UK English in docs; game text in plain English.
+
+## Studio testing: DevHooks
+`ServerStorage.DevHooks.Call` (BindableFunction, Studio only) takes `(userId, action, arg)`; the same actions exist as chat commands where noted. Actions: `grant` (coins), `reset`, `unlock` (IslandId or StageId), `flock` (seconds), `forceRare` (CreatureId), `state`, and `passes`.
+`passes` sets the player's game pass ownership to exactly the set in `arg`: `"none"` (free player), `"all"`, or a comma list such as `"AutoTag,VIP"` (ids from `Config.Products`). The Studio test account owns all 5 passes, which hides free-player problems (pen size, pet slots, Auto Tag, 2x coins); run `passes none` first for any balance or tutorial test. Chat: `/passes none`. It refuses outside Studio (`RunService:IsStudio()`), and it lasts for the session: the join-time pass check in Commerce runs again on the next join.
