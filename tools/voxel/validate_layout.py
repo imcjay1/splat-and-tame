@@ -19,6 +19,7 @@ from __future__ import annotations
 import json
 import math
 import os
+import re
 import sys
 
 import numpy as np
@@ -675,7 +676,9 @@ def validate_hub(path: str) -> list[tuple[str, bool, str]]:
         for st in stands:
             k = str(st.get("kit") or "")
             uid = st.get("upgradeId")
-            num = k.rsplit("_", 1)[-1] if k.startswith("O_UpgradeStand_") else None
+            # O_UpgradeStand_<n> or its cheap O_UpgradeStand_<n>_Lite: n is the standOrder it shows
+            mnum = re.match(r"O_UpgradeStand_(\d+)(?:_Lite)?$", k)
+            num = mnum.group(1) if mnum else ("?" if k.startswith("O_UpgradeStand_") else None)
             if not (k.startswith("O_UpgradeStand_") or k.startswith("St_UpgradeStand")) or (
                     num and uid in order and num != str(order.index(uid) + 1)):
                 kit_bad.append(f"{pid} slot {st.get('slot')} {k} ({uid})")
