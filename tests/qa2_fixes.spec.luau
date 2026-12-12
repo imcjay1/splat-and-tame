@@ -8,8 +8,13 @@ local function read(path: string): string
 end
 
 t.test("no client code asks an unparented part for GetJoints (it warns and returns nothing)", function()
-	t.eq(string.find(read("src/Client/Pets/PetModel.luau"), ":GetJoints()", 1, true), nil)
-	t.eq(string.find(read("src/Client/Blaster/CreatureFx.luau"), ":GetJoints()", 1, true), nil)
+	for _, path in { "src/Client/Pets/PetModel.luau", "src/Client/Blaster/CreatureFx.luau" } do
+		for line in string.gmatch(read(path), "[^\n]+") do
+			if not string.match(line, "^%s*%-%-") then
+				t.eq(string.find(line, "GetJoints", 1, true), nil, path)
+			end
+		end
+	end
 end)
 
 t.test("bounce pads: the server hands the launch to the owning client instead of writing the velocity", function()
