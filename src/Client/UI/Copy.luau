@@ -27,6 +27,7 @@ Copy.toasts = {
 	IndexRewardClaimed = { text = "Set complete. Income boost claimed.", tone = "good", seconds = 3.5 },
 	BoostStarted = { text = "{boost} boost started", tone = "good" },
 	Tamed = { text = "{creature} tamed", tone = "good", seconds = 2.4 },
+	TamedMany = { text = "{n} more tamed", tone = "good", seconds = 2.4 },
 	FlockCaught = { text = "Flock creature tamed", tone = "good" },
 	SettingSaved = { text = "Saved", tone = "info", seconds = 1.2 },
 	PurchaseThanks = { text = "Thank you", tone = "good" },
@@ -86,7 +87,7 @@ Copy.goals = {
 	CrossBridge = "Cross the Puff Bridge",
 	Tame3 = "Tame {n} to open {stage}",
 	EquipPet = "Equip your first pet",
-	BuyUpgrade = "Buy {upgrade} at the glowing stand",
+	BuyUpgrade = "Buy {upgrade} {where}",
 	PenSpace = "Pen full. Buy Pen Space",
 	TamesFor = "Tame {n} creatures to open {stage}",
 	UpgradeFor = "Raise {upgrade} to level {level} for {stage}",
@@ -97,6 +98,12 @@ Copy.goals = {
 	Rebirth = "Rebirth is ready",
 	AllStages = "Every stage is open. Chase rarer creatures.",
 	Explore = "Tame rarer creatures to grow your income",
+}
+
+-- {where} in the Buy goal: says where the glowing stand is (GuideModel.pickStand decides which).
+Copy.standWhere = {
+	hub = "at the hub plot stand",
+	outpost = "at the nearest outpost stand",
 }
 
 -- Pieces used by NotifyPrep to build the IslandLocked line.

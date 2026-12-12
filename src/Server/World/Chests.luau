@@ -61,7 +61,8 @@ local function onTriggered(player: Player, chest: Instance, prompt: ProximityPro
 			coins = res.data.coins
 		end
 		Events.server:emit(Events.Names.ChestOpened, { player = player, stageId = stageId, coins = coins })
-		Net.fire("Notify", player, "ChestFound", { stageId = stageId, coins = coins })
+		-- No Notify here: Engine.claimChest already sends ChestFound { stageId, coins } (sending it twice
+		-- showed the toast and burst twice at the same timestamp).
 	elseif TOAST_CODES[res.code] then
 		Net.fire("Notify", player, res.code, { stageId = stageId })
 	end

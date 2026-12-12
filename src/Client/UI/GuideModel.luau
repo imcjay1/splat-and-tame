@@ -33,6 +33,25 @@ function GuideModel.beams(goalId: string, goalStageId: string?, nextLockedId: st
 	return out
 end
 
+------------------------------------------------------------------------ which stand a goal points at
+export type StandCand = { key: any, x: number, z: number, outpost: boolean }
+
+-- The stand a stand goal should name and the beam should point at: the player's own hub plot stand, or an
+-- outpost stand when one is closer. cands holds the player's plot stand and every outpost stand for that
+-- upgrade. Returns the winner and "hub" | "outpost". Nearest wins; a tie goes to the hub plot.
+function GuideModel.pickStand(cands: { StandCand }, px: number, pz: number): (StandCand?, string)
+	local best: StandCand? = nil
+	local bestD = math.huge
+	for _, c in cands do
+		local dx, dz = c.x - px, c.z - pz
+		local d = math.sqrt(dx * dx + dz * dz)
+		if d < bestD or (d == bestD and best ~= nil and best.outpost and not c.outpost) then
+			best, bestD = c, d
+		end
+	end
+	return best, if best and best.outpost then "outpost" else "hub"
+end
+
 -- Beam look per style, used by Guide.set. transparency is for the crisp beam; the glow beam is fainter still.
 GuideModel.styles = {
 	bright = { beam = 0.25, glow = 0.75, arrowScale = 1, arrowAlpha = 0 },

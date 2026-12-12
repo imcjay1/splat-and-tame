@@ -11,7 +11,6 @@ local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Contracts = Shared:WaitForChild("Contracts")
 local World = require(Contracts:WaitForChild("World"))
 local Events = require(Contracts:WaitForChild("Events")) :: any
-local Net = require(Contracts:WaitForChild("Net")) :: any
 
 local ZoneMap = require(script.Parent.ZoneMap)
 local StageZoneLogic = require(script.Parent.StageZoneLogic)
@@ -46,9 +45,7 @@ local function setCurrent(player: Player, zone: StageZoneLogic.Zone, data: any)
 		first = res ~= nil and res.firstVisit == true
 	end
 	Events.server:emit(Events.Names.StageEntered, { player = player, stageId = zone.id, first = first })
-	if first then
-		Net.fire("Notify", player, "StageFirstEntry", { stageId = zone.id })
-	end
+	-- StageFirstEntry { stageId } is sent by Engine.markStageVisited; firing it here too doubled it.
 end
 
 local function step(player: Player)

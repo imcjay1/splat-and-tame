@@ -1003,9 +1003,23 @@ local function maintainStages(now: number)
 	if next(stageModeIslands) == nil then
 		return
 	end
-	local activated, deactivated = StageActivity.update(stageActivity, computePresent(), now, StageActivity.GRACE_SECONDS)
-	for _, id in deactivated do
-		despawnStage(id)
+	local present = computePresent()
+	local activated = StageActivity.update(stageActivity, present, now, StageActivity.GRACE_SECONDS)
+	-- Deactivated stages only stop spawning here; their creatures go after DESPAWN_SECONDS (sweep below).
+	local homes: { string } = {}
+	local seenHome: { [string]: boolean } = {}
+	for _, l in liveList do
+		local h = l.homeStage
+		if h and not seenHome[h] then
+			seenHome[h] = true
+			table.insert(homes, h)
+		end
+	end
+	StageActivity.trackEmpty(stageActivity, present, homes, now)
+	for _, l in table.clone(liveList) do
+		if StageActivity.shouldDespawn(stageActivity, l.homeStage, l.reservedFor, l.alpha, l.tamed, now, StageActivity.DESPAWN_SECONDS) then
+			removeLive(l, true)
+		end
 	end
 	for _, id in activated do
 		local st = stageStates[id]
@@ -2054,6 +2068,7 @@ end
 -------------------------------------------------------------------------------- lure queue and AutoTag
 local pendingLure: { [number]: boolean } = {}
 local stillStates: { [Player]: AutoTagLogic.Still } = {}
+local lastAutoShot: { [Player]: number } = {}
 
 -- Spawns a queued lure once the player has a character; the flag is cleared first so it can never
 -- spawn twice.
@@ -2099,7 +2114,7 @@ local function autoTagLoop()
 					local still = AutoTagLogic.step(s, now, pos.X, pos.Y, pos.Z, hum.MoveDirection.Magnitude > 0.01)
 					local st = shooters[p]
 					local ready = st == nil or now >= st.tat - COOLDOWN_TOLERANCE
-					if still and ready then
+					if still and ready and AutoTagLogic.intervalReady(lastAutoShot[p], now) then
 						buildLosFilter()
 						local origin = pos + Vector3.new(0, 1.5, 0)
 						local range = rangeFor(p)
@@ -2107,7 +2122,7 @@ local function autoTagLoop()
 						local gateCache: { [string]: boolean } = {}
 						for _, l in liveList do
 							local reserved = l.reservedFor
-							if not l.tamed and l.model:GetAttribute("Revealed") ~= true and (reserved == 0 or reserved == p.UserId)
+							if not l.tamed and AutoTagLogic.eligible(l.alpha, l.isFlock) and l.model:GetAttribute("Revealed") ~= true and (reserved == 0 or reserved == p.UserId)
 								and canTag(p, l, gateCache) then
 								table.insert(cands, { uid = l.uid, dist = (aimPoint(l) - origin).Magnitude })
 							end
@@ -2118,6 +2133,7 @@ local function autoTagLoop()
 						end, 6)
 						local target = if uid then liveByUid[uid] else nil
 						if target then
+							lastAutoShot[p] = now
 							onFireShot(p, origin, (aimPoint(target) - origin).Unit, target.uid, serverNow())
 						end
 					end
@@ -2156,6 +2172,7 @@ local function onPlayerAdded(player: Player)
 end
 
 local function onPlayerRemoving(player: Player)
+	lastAutoShot[player] = nil
 	pendingLure[player.UserId] = nil
 	stillStates[player] = nil
 	shooters[player] = nil
