@@ -137,7 +137,7 @@ end
 -- Where the face goes: a part of the model called "LeaderboardScreen" if the art has one, else an invisible plate
 -- on the front face (H_Leaderboard's plate socket: 11 x 6.5 studs, centred 4.75 up, model pivot at bottom centre).
 local function screenPart(model: Instance): BasePart?
-	local named = model:FindFirstChild("LeaderboardScreen", true)
+	local named = model:FindFirstChild("Screen", true) or model:FindFirstChild("LeaderboardScreen", true)
 	if named and named:IsA("BasePart") then
 		return named
 	end
