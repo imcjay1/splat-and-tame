@@ -25,7 +25,6 @@
     "storm",
     "meadow_a",
     "meadow_ab",
-    "meadow_b",
     "meadow_db",
     "meadow_e",
     "storm_a",
@@ -247,7 +246,6 @@
     "storm": "b369666eae418aa3",
     "meadow_a": "75e4b3c0143dc873",
     "meadow_ab": "35d30b208d41d9c6",
-    "meadow_b": "d780ceb1f1d4d1eb",
     "meadow_db": "e60350580c635ac0",
     "meadow_e": "e40ab2f30ed16ea5",
     "storm_a": "e014ad30256d3f49",
@@ -272,7 +270,6 @@
     "texture:storm": "assets/kit/textures/N_Rock_M_A__storm.png",
     "texture:meadow_a": "assets/kit/textures/N_Rock_M_A__meadow_a.png",
     "texture:meadow_ab": "assets/kit/textures/N_Rock_M_A__meadow_ab.png",
-    "texture:meadow_b": "assets/kit/textures/N_Rock_M_A__meadow_b.png",
     "texture:meadow_db": "assets/kit/textures/N_Rock_M_A__meadow_db.png",
     "texture:meadow_e": "assets/kit/textures/N_Rock_M_A__meadow_e.png",
     "texture:storm_a": "assets/kit/textures/N_Rock_M_A__storm_a.png",
@@ -287,9 +284,9 @@
     "texture:storm_eb": "assets/kit/textures/N_Rock_M_A__storm_eb.png"
   },
   "timings": {
-    "build": 0.004,
-    "mesh": 0.005,
-    "bake": 0.215,
+    "build": 0.003,
+    "mesh": 0.003,
+    "bake": 0.124,
     "render": 0.0
   },
   "roblox": {

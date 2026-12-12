@@ -23,7 +23,6 @@
     "crystal_a",
     "storm_a",
     "hub",
-    "meadow_db",
     "storm_b"
   ],
   "voxelSize": 0.5,
@@ -175,9 +174,9 @@
     "glb": "assets/kit/meshes/D_Windchime_A.glb"
   },
   "timings": {
-    "build": 0.001,
-    "mesh": 0.003,
-    "bake": 0.069,
+    "build": 0.0,
+    "mesh": 0.001,
+    "bake": 0.022,
     "render": 0.0
   },
   "roblox": {
