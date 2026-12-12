@@ -16,7 +16,7 @@ AmbientAudio.tracks = {
 
 -- Ids for keys Sounds.luau does not carry yet (verified in Studio; "" = none).
 AmbientAudio.extraIds = {
-	musicHub = "",
+	musicHub = "rbxassetid://9038622067", -- APMOfficial "Lakefront Days (Ukulele Version)", 138 s, free library music (search_asset 12 Dec 2026)
 } :: { [string]: string }
 
 AmbientAudio.FALLBACK = "musicMeadow"
