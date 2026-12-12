@@ -50,6 +50,7 @@ local Logic: any = {
 	Prng = Prng,
 	Gates = require("../../src/Shared/Logic/Gates"),
 	PetMath = require("../../src/Shared/Logic/PetMath"),
+	Progress = require("../../src/Shared/Logic/Progress"),
 }
 
 local Env = {}

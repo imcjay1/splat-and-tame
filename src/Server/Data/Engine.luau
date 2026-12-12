@@ -53,6 +53,29 @@ function Engine.create(deps: Deps)
 	local E = {}
 	local incomeGrowth: number = Config.Economy.stage.incomeGrowth
 	local stageCount: number = #Config.Stages
+	-- Income scale by stage order, straight from Config.Stages (it carries the island step since 12 Dec).
+	local scales: { number } = {}
+	for i, st in Config.Stages do
+		scales[i] = st.incomeScale
+	end
+	-- IslandId -> { first, last } stage orders (hub pods stay inside their own island's stages).
+	local islandRange: { [string]: { first: number, last: number } } = {}
+	for _, st in Config.Stages do
+		local r = islandRange[st.island]
+		if r == nil then
+			islandRange[st.island] = { first = st.order, last = st.order }
+		else
+			r.first = math.min(r.first, st.order)
+			r.last = math.max(r.last, st.order)
+		end
+	end
+	local rebirthCfg = Config.Economy.rebirth
+	local function perkBonus(s: Dict, perkId: string): number
+		return L.Costs.perkBonus(rebirthCfg.perks, s.data.rebirthPerks, perkId)
+	end
+	local function nextGate(order: number): number
+		return L.Progress.nextGateCoins(Config.Stages, order, Config.Economy)
+	end
 	-- StageId -> IslandId and stages per island, for the all-chests island bonus.
 	local stageIsland: { [string]: string } = {}
 	local islandStageCount: { [string]: number } = {}
@@ -84,7 +107,45 @@ function Engine.create(deps: Deps)
 	------------------------------------------------------------------ derived values
 	function E.penCapacity(s: Dict): number
 		local level = s.data.upgrades.PenSpace or 1
-		return L.Costs.penCapacity(Config.UpgradeById.PenSpace, level, s.passes.BiggerPen == true)
+		return L.Costs.penCapacity(Config.UpgradeById.PenSpace, level, s.passes.BiggerPen == true) + math.floor(perkBonus(s, "Pen"))
+	end
+
+	local function baseIncomeOf(o: Dict): number
+		return L.Income.ownedIncome(o, Config.CreatureById, Config.FinishById, incomeGrowth, scales)
+	end
+
+	-- Over capacity, only the best penCapacity creatures earn (Logic/Pen.earningSet); the rest rest.
+	function E.earningPen(s: Dict): { Dict }
+		local pen = s.data.pen
+		local cap = E.penCapacity(s)
+		if #pen <= cap then
+			return pen
+		end
+		local set = L.Pen.earningSet(pen, cap, baseIncomeOf)
+		local out = {}
+		for _, o in pen do
+			if set[o.uid] then
+				table.insert(out, o)
+			end
+		end
+		return out
+	end
+
+	-- Uids that are resting (in the pen, over capacity, earning nothing). Empty within capacity.
+	function E.restingUids(s: Dict): { string }
+		local pen = s.data.pen
+		local cap = E.penCapacity(s)
+		local out = {}
+		if #pen <= cap then
+			return out
+		end
+		local set = L.Pen.earningSet(pen, cap, baseIncomeOf)
+		for _, o in pen do
+			if not set[o.uid] then
+				table.insert(out, o.uid)
+			end
+		end
+		return out
 	end
 
 	-- Island -> extra income fraction once all of its Paint Chests are open (Economy.chest.islandSetBonus).
@@ -108,7 +169,8 @@ function Engine.create(deps: Deps)
 	function E.multipliers(s: Dict, now: number): Dict
 		local d = s.data
 		return {
-			rebirth = L.Costs.rebirthMultiplier(Config.Economy, d.rebirths),
+			-- Rebirth multiplier x the Income perk (Economy.rebirth.perks).
+			rebirth = L.Costs.rebirthMultiplier(Config.Economy, d.rebirths) * (1 + perkBonus(s, "Income")),
 			doubleCoins = s.passes.DoubleCoins == true,
 			invite = d.boosts.inviteUntil > now,
 			indexBoost = L.IndexSets.totalBoost(d.indexRewards, Config.Economy.indexSetBoost),
@@ -117,9 +179,10 @@ function Engine.create(deps: Deps)
 		}
 	end
 
-	-- Income = rarity rung x 1.16 ^ (stageOrder - 1) x finish x multipliers (world spec 4.5.1).
+	-- Income = rarity rung x Stages[stageOrder].incomeScale x finish x multipliers (world spec 4.5.1; the
+	-- scale carries the 12 Dec island step). Resting creatures (over capacity) earn nothing.
 	function E.incomePerSecond(s: Dict, now: number): number
-		return L.Income.total(s.data.pen, Config.CreatureById, Config.FinishById, E.multipliers(s, now), incomeGrowth)
+		return L.Income.total(E.earningPen(s), Config.CreatureById, Config.FinishById, E.multipliers(s, now), incomeGrowth, scales)
 	end
 
 	function E.luck(s: Dict, ctx: Dict, extra: number?): number
@@ -127,14 +190,15 @@ function Engine.create(deps: Deps)
 			vip = s.passes.VIP == true,
 			luckBoost = s.data.boosts.luckUntil > ctx.now,
 			paintStorm = ctx.paintStorm == true,
-			extra = extra,
+			-- The Luck rebirth perk multiplies like any other source (the global cap still applies).
+			extra = (extra or 1) * (1 + perkBonus(s, "Luck")),
 			pet = s.petBuffs.Luck,
 		}, Config.Economy)
 	end
 
 	-- Income an owned creature adds to the pen right now (with all multipliers).
 	local function contribution(s: Dict, owned: Dict, now: number): number
-		return L.Income.total({ owned }, Config.CreatureById, Config.FinishById, E.multipliers(s, now), incomeGrowth)
+		return L.Income.total({ owned }, Config.CreatureById, Config.FinishById, E.multipliers(s, now), incomeGrowth, scales)
 	end
 
 	-- Equipped pets are protected from auto-replace (world spec 5.1).
@@ -158,7 +222,7 @@ function Engine.create(deps: Deps)
 		end
 		local cs = E.clientState(s, now)
 		if dirty.pen or dirty.upgrades or dirty.rebirths or dirty.boosts or dirty.indexRewards or dirty.passes
-			or dirty.chests or dirty.petBuffs then
+			or dirty.chests or dirty.petBuffs or dirty.rebirthPerks then
 			dirty.incomePerSecond = true
 			dirty.penCapacity = true
 		end
@@ -368,7 +432,8 @@ function Engine.create(deps: Deps)
 		if upgradeId == "PaintStrength" then
 			-- The pet Paint trait is "paint per hit" (Config.Pets): it multiplies the paint a hit applies, so
 			-- every caller that asks for the live PaintStrength value gets it. Callers must not apply it again.
-			value *= 1 + s.petBuffs.Paint
+			-- The Paint rebirth perk works the same way.
+			value *= (1 + s.petBuffs.Paint) * (1 + perkBonus(s, "Paint"))
 		end
 		return value
 	end
@@ -404,6 +469,32 @@ function Engine.create(deps: Deps)
 		return math.max(1, s.data.highestStage - Config.Economy.stage.hubEggStageOffset)
 	end
 
+	local grantReward -- forward: index milestones grant through the same reward code as first entries
+
+	-- Index rewards on a tame (Economy, 12 Dec): a first catch pays Economy.index.firstCatchGateFraction of the
+	-- player's current gate, and every milestoneEvery species found grants the next milestone reward once.
+	local function indexRewards(s: Dict, ctx: Dict, rarity: string, isNew: boolean)
+		if not isNew then
+			return
+		end
+		local d = s.data
+		local base = L.Progress.indexRewardBase(Config.Stages, d.highestStage, Config.Economy)
+		local coins = L.Progress.firstCatchCoins(rarity, base, Config.Economy)
+		if coins > 0 then
+			E.addCoins(s, ctx, coins, "IndexReward")
+		end
+		local reached = math.floor(L.Progress.indexCount(Config.Creatures, d.index) / Config.Economy.index.milestoneEvery)
+		local granted = if type(d.indexMilestone) == "number" then d.indexMilestone else 0
+		while granted < reached do
+			granted += 1
+			d.indexMilestone = granted
+			touch(s, "indexMilestone")
+			local r = L.Progress.milestoneReward(granted, Config.Economy)
+			local got = grantReward(s, ctx, r, nil, base)
+			notify(s, "IndexMilestone", { milestone = granted, species = granted * Config.Economy.index.milestoneEvery, reward = got })
+		end
+	end
+
 	function E.grantTame(s: Dict, ctx: Dict, input: Dict): Dict
 		local creature = Config.CreatureById[input.creatureId]
 		assert(creature, "grantTame: unknown creatureId " .. tostring(input.creatureId))
@@ -412,11 +503,22 @@ function Engine.create(deps: Deps)
 		assert(Config.IslandById[input.islandId], "grantTame: unknown island " .. tostring(input.islandId))
 		local d, now = s.data, ctx.now
 
+		-- Late-stage finish bonus (Stage.finishLuck, local stages 13 to 20): a second finish roll for tames on
+		-- that stage. Eggs roll their own bonus in rollStageEgg, so they are skipped here.
+		local finish = input.finish
+		if input.source ~= "Egg" and type(input.stageOrder) == "number" and input.stageOrder == input.stageOrder then
+			local st = Config.Stages[math.floor(input.stageOrder)]
+			if st ~= nil and st.finishLuck ~= nil then
+				local luck = if type(input.luck) == "number" and input.luck == input.luck and input.luck > 0 then input.luck else 1
+				finish = L.Rolls.stageFinishBonus(Config.Finishes, finish, luck, st.finishLuck, ctx.rng)
+			end
+		end
+
 		local owned = {
 			uid = input.uid or ctx.nextUid(),
 			creatureId = input.creatureId,
 			rarity = input.rarity,
-			finish = input.finish,
+			finish = finish,
 			tamedAt = now,
 			islandId = input.islandId,
 			stageOrder = tameStageOrder(s, input.stageOrder),
@@ -452,9 +554,7 @@ function Engine.create(deps: Deps)
 		local capacity = E.penCapacity(s)
 		local wasFull = #d.pen >= capacity
 		-- Stage-scaled income decides who is "weakest"; equipped pets are never replaced.
-		local res = L.Pen.add(d.pen, owned, capacity, function(o: Dict): number
-			return L.Income.ownedIncome(o, Config.CreatureById, Config.FinishById, incomeGrowth)
-		end, Config.Economy.releaseValueSeconds, equippedSet(s))
+		local res = L.Pen.add(d.pen, owned, capacity, baseIncomeOf, Config.Economy.releaseValueSeconds, equippedSet(s))
 		touch(s, "pen")
 
 		if res.releaseCoins > 0 then
@@ -482,6 +582,8 @@ function Engine.create(deps: Deps)
 			incomePerSecond = if res.added then contribution(s, owned, now) else 0,
 			source = input.source,
 		}
+
+		indexRewards(s, ctx, owned.rarity, isNew)
 
 		E.funnel(s, Engine.Funnel.FirstTame)
 		if d.stats.tames >= 3 then
@@ -526,6 +628,8 @@ function Engine.create(deps: Deps)
 		local d = s.data
 		local rng = L.Prng.new(L.Prng.seed(s.userId, rid))
 		local slots = L.EggShop.build(shop, Config.Eggs.Eggs, Config.Islands, d.islands, rng)
+		-- 12 Dec: prices follow progress and each pod's tame stays inside its island (Logic/EggShop).
+		L.EggShop.applyProgress(slots, d.highestStage, Config.Economy.stage.hubEggStageOffset, islandRange, nextGate, shop)
 		for _, slot in slots do
 			slot.stock = math.max(0, slot.stock - (d.eggShop.bought[tostring(slot.slot)] or 0))
 		end
@@ -543,7 +647,7 @@ function Engine.create(deps: Deps)
 
 	-- One egg roll: species from the pool island at/above minRarity, then the normal Mythic/Secret
 	-- tame roll and the finish roll. Returns the grantTame input (without spending anything).
-	local function rollEgg(s: Dict, ctx: Dict, poolIsland: string, luckBonus: number, minRarity: string?): Dict?
+	local function rollEgg(s: Dict, ctx: Dict, poolIsland: string, luckBonus: number, minRarity: string?, stageOrder: number?): Dict?
 		local minRank = if minRarity then Config.RarityById[minRarity].rank else 1
 		local avail = L.Rolls.availableRarities(Config.Rarities, Config.Creatures, poolIsland, minRank)
 		if #avail == 0 then
@@ -563,6 +667,8 @@ function Engine.create(deps: Deps)
 			rarity = rarity,
 			finish = L.Rolls.rollFinish(Config.Finishes, luck, ctx.rng),
 			islandId = islandId,
+			-- Hub pods: the player's highest stage minus the offset, kept inside the pod island's stages.
+			stageOrder = stageOrder or L.EggShop.podStageOrder(poolIsland, s.data.highestStage, Config.Economy.stage.hubEggStageOffset, islandRange),
 			source = "Egg",
 			oddsOneIn = L.Rolls.oddsOneIn(Config.Rarities, rarity, avail, luck),
 			luck = luck,
@@ -581,7 +687,7 @@ function Engine.create(deps: Deps)
 		if s.data.coins < slot.price then
 			return fail("NotEnoughCoins")
 		end
-		local input = rollEgg(s, ctx, slot.poolIsland, slot.luckBonus, slot.minRarity)
+		local input = rollEgg(s, ctx, slot.poolIsland, slot.luckBonus, slot.minRarity, slot.stageOrder)
 		if not input then
 			return fail("Invalid")
 		end
@@ -603,10 +709,12 @@ function Engine.create(deps: Deps)
 			rarity = upgrade
 			creatureId = L.Rolls.pickRareSpecies(Config.Creatures, upgrade, ctx.rng)
 		end
+		local finish = L.Rolls.rollFinish(Config.Finishes, luck, ctx.rng)
+		finish = L.Rolls.stageFinishBonus(Config.Finishes, finish, luck, stage.finishLuck, ctx.rng)
 		return {
 			creatureId = creatureId,
 			rarity = rarity,
-			finish = L.Rolls.rollFinish(Config.Finishes, luck, ctx.rng),
+			finish = finish,
 			islandId = stage.island,
 			stageOrder = stage.order,
 			source = "Egg",
@@ -646,7 +754,11 @@ function Engine.create(deps: Deps)
 		local eggId: string = stage.eggId
 		local stageEgg = Config.StageEggById[eggId]
 		local podEgg = Config.EggById[eggId]
-		local price: number = if stageEgg then stageEgg.price elseif podEgg then podEgg.price else math.huge
+		-- An island's stage-1 altar sells its pod at StageShop.priceGateFraction x that stage's gate (12 Dec: the
+		-- fixed Eggs price made a Candy_01-level creature cost 2,500), never below the pod's own price.
+		local price: number = if stageEgg then stageEgg.price
+			elseif podEgg then math.max(podEgg.price, L.EggShop.sig2(Config.Eggs.StageShop.priceGateFraction * L.Progress.gateCoins(stage)))
+			else math.huge
 		if price == math.huge then
 			return fail("Invalid")
 		end
@@ -669,9 +781,60 @@ function Engine.create(deps: Deps)
 		return ok(E.grantTame(s, ctx, input))
 	end
 
-	-- Seconds-of-income coin payouts (first entry, chests): never below the reward's minimum.
-	local function incomePayout(s: Dict, ctx: Dict, incomeSeconds: number, minimum: number): number
-		return math.max(minimum, math.floor(E.incomePerSecond(s, ctx.now) * incomeSeconds))
+	-- Every equipped pet gains `amount` XP (no per-call cap: rewards are Config numbers, not hand-overs).
+	local function grantPetXp(s: Dict, amount: number): { Dict }
+		local ups: { Dict } = {}
+		local equipped = s.data.pets.equipped
+		local each = L.PetMath.splitXp(amount, #equipped)
+		if each <= 0 then
+			return ups
+		end
+		local byUid: { [string]: Dict } = {}
+		for _, o in s.data.pen do
+			byUid[o.uid] = o
+		end
+		for _, uid in equipped do
+			local owned = byUid[uid]
+			if owned then
+				local xp, oldLevel, newLevel = L.PetMath.addXp(owned.petXp, each, Config.Pets)
+				owned.petXp = xp
+				if newLevel > oldLevel then
+					table.insert(ups, { uid = uid, level = newLevel })
+					notify(s, "PetLevelUp", { uid = uid, level = newLevel })
+				end
+			end
+		end
+		touch(s, "pen")
+		if #ups > 0 then
+			s.petBuffs = E.computePetBuffs(s)
+			touch(s, "petBuffs")
+		end
+		return ups
+	end
+	E.grantPetXp = grantPetXp
+
+	-- One reward row (first-entry rewards and Index milestones share kinds). stage: where it is granted (nil
+	-- for milestones); indexBase: the gate a milestone's Coins fraction applies to. Returns what was given.
+	grantReward = function(s: Dict, ctx: Dict, r: Dict, stage: Dict?, indexBase: number?): Dict
+		local got: Dict = { kind = r.kind }
+		if r.kind == "Coins" then
+			local coins
+			if stage ~= nil then
+				coins = L.Progress.firstEntryCoins(stage, r, Config.Stages, Config.Economy, E.incomePerSecond(s, ctx.now))
+				E.addCoins(s, ctx, coins, "StageReward")
+			else
+				coins = L.Progress.milestoneCoins(r, indexBase or 0)
+				E.addCoins(s, ctx, coins, "IndexReward")
+			end
+			got.coins = coins
+		elseif r.kind == "LuckBoost" then
+			E.addBoost(s, ctx, "Luck", r.minutes * 60)
+			got.minutes = r.minutes
+		elseif r.kind == "PetXp" then
+			grantPetXp(s, r.amount)
+			got.amount = r.amount
+		end
+		return got
 	end
 
 	------------------------------------------------------------------ first entry, chests
@@ -690,9 +853,12 @@ function Engine.create(deps: Deps)
 		local reward: Dict = {}
 		for _, r in stage.firstEntry do
 			if r.kind == "Coins" then
-				local coins = incomePayout(s, ctx, r.incomeSeconds, r.min)
-				E.addCoins(s, ctx, coins, "StageReward")
-				reward.coins = (reward.coins or 0) + coins
+				-- 12 Dec: a fraction of the next gate (Logic/Progress), never seconds of income.
+				local got = grantReward(s, ctx, r, stage)
+				reward.coins = (reward.coins or 0) + got.coins
+			elseif r.kind == "PetXp" then
+				grantReward(s, ctx, r, stage)
+				reward.petXp = r.amount
 			elseif r.kind == "Egg" then
 				local input = rollEggAt(s, ctx, r.eggId, stage)
 				if input then
@@ -735,8 +901,8 @@ function Engine.create(deps: Deps)
 		if s.data.chests[stageId] == true then
 			return fail("AlreadyClaimed")
 		end
-		local c = Config.Economy.chest
-		local coins = incomePayout(s, ctx, c.incomeSeconds, c.min)
+		-- 12 Dec: a fraction of the next gate rising with stage order (Logic/Progress.chestCoins).
+		local coins = L.Progress.chestCoins(stage, Config.Stages, Config.Economy)
 		s.data.chests[stageId] = true
 		touch(s, "chests")
 		E.addCoins(s, ctx, coins, "Chest")
@@ -782,7 +948,10 @@ function Engine.create(deps: Deps)
 			local owned = byUid[uid]
 			local creature = if owned then Config.CreatureById[owned.creatureId] else nil
 			if owned and creature then
-				table.insert(entries, { trait = creature.petTrait, rarity = owned.rarity, finish = owned.finish, level = petLevel(owned) })
+				table.insert(entries, {
+					trait = creature.petTrait, rarity = owned.rarity, finish = owned.finish, level = petLevel(owned),
+					islandId = owned.islandId, -- 12 Dec: Config.Pets.islandTier
+				})
 			end
 		end
 		return L.PetMath.sumPets(entries, Config.Pets)
@@ -798,8 +967,17 @@ function Engine.create(deps: Deps)
 	end
 
 	-- Pets hands over the summed buffs; they are sanitised and capped again here (never trust a hand-over).
+	-- Each trait is the larger of the hand-over and Economy's own sum from the save: Economy's sum carries
+	-- the island tier (Config.Pets.islandTier, 12 Dec), which a hand-over computed without it would drop.
 	function E.setPetBuffs(s: Dict, buffs: any)
-		applyPetBuffs(s, L.PetMath.sanitiseBuffs(buffs, Config.Pets))
+		local handed = L.PetMath.sanitiseBuffs(buffs, Config.Pets)
+		local own = E.computePetBuffs(s)
+		for trait, v in own do
+			if v > (handed[trait] or 0) then
+				handed[trait] = v
+			end
+		end
+		applyPetBuffs(s, handed)
 	end
 
 	-- Equipped uids, in order. Every uid must be in the pen, appear once and fit the slot limit
@@ -839,30 +1017,11 @@ function Engine.create(deps: Deps)
 		if type(amount) ~= "number" then
 			return ups
 		end
-		local each = L.PetMath.splitXp(math.min(amount, 100), #equipped)
-		if each <= 0 then
+		if L.PetMath.splitXp(math.min(amount, 100), #equipped) <= 0 then
 			return ups
 		end
-		local byUid: { [string]: Dict } = {}
-		for _, o in s.data.pen do
-			byUid[o.uid] = o
-		end
-		for _, uid in equipped do
-			local owned = byUid[uid]
-			if owned then
-				local xp, oldLevel, newLevel = L.PetMath.addXp(owned.petXp, each, Config.Pets)
-				owned.petXp = xp
-				if newLevel > oldLevel then
-					table.insert(ups, { uid = uid, level = newLevel })
-					notify(s, "PetLevelUp", { uid = uid, level = newLevel })
-				end
-			end
-		end
-		touch(s, "pen")
-		if #ups > 0 then
-			applyPetBuffs(s, E.computePetBuffs(s))
-		end
-		return ups
+		-- Pets' per-tame hand-over is capped at 100 (a rank is 1..7); Config rewards go through grantPetXp.
+		return grantPetXp(s, math.min(amount, 100))
 	end
 
 	------------------------------------------------------------------ daily gift, offline, index, rebirth
@@ -892,7 +1051,7 @@ function Engine.create(deps: Deps)
 		elseif def.kind == "Egg" then
 			local egg = Config.EggById[def.eggId]
 			reward.eggId = def.eggId
-			local input = if egg then rollEgg(s, ctx, egg.island, egg.luckBonus, egg.minRarity) else nil
+			local input = if egg then rollEgg(s, ctx, egg.island, egg.luckBonus, egg.minRarity, nil) else nil
 			if input then
 				reward.tame = E.grantTame(s, ctx, input)
 			end
@@ -953,27 +1112,105 @@ function Engine.create(deps: Deps)
 		return ok({ islandId = islandId, boost = Config.Economy.indexSetBoost })
 	end
 
+	local function perkDef(perkId: string): Dict?
+		for _, p in rebirthCfg.perks or {} do
+			if p.id == perkId then
+				return p
+			end
+		end
+		return nil
+	end
+
+	local function perkMaxed(s: Dict, p: Dict): boolean
+		local levels = s.data.rebirthPerks
+		return type(levels) == "table" and (levels[p.id] or 0) >= p.maxLevel
+	end
+
+	-- The perk a rebirth levels: the one asked for (Invalid if unknown, MaxLevel if maxed), else defaultPerk,
+	-- else the first perk not yet maxed, else none (every perk maxed: the rebirth still goes through).
+	local function choosePerk(s: Dict, perkId: any): (string?, string?)
+		if perkId ~= nil then
+			local p = if type(perkId) == "string" then perkDef(perkId) else nil
+			if p == nil then
+				return nil, "Invalid"
+			end
+			if perkMaxed(s, p) then
+				return nil, "MaxLevel"
+			end
+			return p.id, nil
+		end
+		local def = perkDef(rebirthCfg.defaultPerk or "")
+		if def and not perkMaxed(s, def) then
+			return def.id, nil
+		end
+		for _, p in rebirthCfg.perks or {} do
+			if not perkMaxed(s, p) then
+				return p.id, nil
+			end
+		end
+		return nil, nil
+	end
+
+	-- What the rebirth stand shows: cost, multiplier now and after, perk levels and whether it is open.
+	function E.rebirthInfo(s: Dict): Dict
+		local d = s.data
+		local perks = {}
+		for _, p in rebirthCfg.perks or {} do
+			table.insert(perks, { id = p.id, level = (d.rebirthPerks or {})[p.id] or 0, maxLevel = p.maxLevel, perLevel = p.perLevel })
+		end
+		return {
+			rebirths = d.rebirths,
+			cost = L.Costs.rebirthCost(Config.Economy, d.rebirths),
+			open = d.highestStage >= rebirthCfg.minHighestStage,
+			multiplier = L.Costs.rebirthMultiplier(Config.Economy, d.rebirths),
+			nextMultiplier = L.Costs.rebirthMultiplier(Config.Economy, d.rebirths + 1),
+			perks = perks,
+			defaultPerk = rebirthCfg.defaultPerk,
+			keepUpgrades = rebirthCfg.keepUpgrades,
+		}
+	end
+
 	-- Rebirth opens at highestStage >= Economy.rebirth.minHighestStage (40) and resets coins and upgrade levels
 	-- ONLY (PlayerData.resetForRebirth): stages, waypoints, chests, pen, index and pets are kept (Cameron, 11 Dec).
-	function E.rebirth(s: Dict, ctx: Dict): ActionResult
+	-- 12 Dec: upgrades in Economy.rebirth.keepUpgrades (Pen Space) keep their level, so the pen never drops below
+	-- the creatures in it; income x multiplierGrowth; one perk levels up (perkId, or the default).
+	function E.rebirth(s: Dict, ctx: Dict, perkId: any): ActionResult
 		local d = s.data
-		if d.highestStage < Config.Economy.rebirth.minHighestStage then
+		if d.highestStage < rebirthCfg.minHighestStage then
 			return fail("Locked")
+		end
+		local perk, perkErr = choosePerk(s, perkId)
+		if perkErr then
+			return fail(perkErr)
 		end
 		local cost = L.Costs.rebirthCost(Config.Economy, d.rebirths)
 		if d.coins < cost then
 			return fail("NotEnoughCoins")
 		end
 		local before = d.coins
+		local kept: { [string]: number } = {}
+		for _, id in rebirthCfg.keepUpgrades or {} do
+			kept[id] = d.upgrades[id]
+		end
 		for _, path in PlayerData.resetForRebirth(d, Config.Economy.startCoins) do
 			touch(s, path)
 		end
+		for id, level in kept do
+			d.upgrades[id] = level
+		end
 		d.rebirths += 1
 		touch(s, "rebirths")
+		if perk then
+			if type(d.rebirthPerks) ~= "table" then
+				d.rebirthPerks = {}
+			end
+			d.rebirthPerks[perk] = (d.rebirthPerks[perk] or 0) + 1
+			touch(s, "rebirthPerks")
+		end
 		emit(s, "CoinsChanged", { coins = d.coins, delta = d.coins - before, reason = "Rebirth" })
 		local mult = L.Costs.rebirthMultiplier(Config.Economy, d.rebirths)
-		emit(s, "Rebirth", { rebirths = d.rebirths, multiplier = mult })
-		return ok({ rebirths = d.rebirths, multiplier = mult })
+		emit(s, "Rebirth", { rebirths = d.rebirths, multiplier = mult, perkId = perk })
+		return ok({ rebirths = d.rebirths, multiplier = mult, perkId = perk, perkLevel = if perk then d.rebirthPerks[perk] else nil })
 	end
 
 	function E.setSetting(s: Dict, key: string, value: boolean)
@@ -997,7 +1234,7 @@ function Engine.create(deps: Deps)
 		for _, path in {
 			"coins", "rebirths", "upgrades", "islands", "indexRewards", "stages", "stageVisited", "chests",
 			"highestStage", "lastStage", "pets", "pen", "index", "pity", "daily", "boosts", "offline", "stats",
-			"settings", "petBuffs",
+			"settings", "petBuffs", "rebirthPerks", "indexMilestone",
 		} do
 			touch(s, path)
 		end

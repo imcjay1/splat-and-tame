@@ -29,21 +29,34 @@ function Income.stageScale(stageOrder: number?, incomeGrowth: number?): number
 	return incomeGrowth ^ (stageOrder - 1)
 end
 
+-- Scale from a per-order table (Config.Stages[order].incomeScale, which also carries the island step since
+-- the 12 Dec rework). Orders outside the table clamp to its ends; a bad order reads as stage 1.
+function Income.tableScale(stageOrder: number?, scales: { number }): number
+	if type(stageOrder) ~= "number" or stageOrder ~= stageOrder or #scales == 0 then
+		return scales[1] or 1
+	end
+	local o = math.clamp(math.floor(stageOrder), 1, #scales)
+	return scales[o]
+end
+
 -- Income of one owned creature at the base level (no rebirth or boosts): the rarity rung x the stage
 -- scale of where it was tamed x finish. Unknown ids earn 0. Pass incomeGrowth (Economy.stage.incomeGrowth)
--- to get the stage-scaled income; leaving it out gives the unscaled rung (stage 1).
+-- to get the stage-scaled income; leaving it out gives the unscaled rung (stage 1). scales (optional, the
+-- Config.Stages incomeScale column by order) wins over incomeGrowth when given.
 function Income.ownedIncome(
 	owned: Owned,
 	creatureById: { [string]: Creature },
 	finishById: { [string]: Finish },
-	incomeGrowth: number?
+	incomeGrowth: number?,
+	scales: { number }?
 ): number
 	local c = creatureById[owned.creatureId]
 	local f = finishById[owned.finish] or finishById["None"]
 	if not c or not f then
 		return 0
 	end
-	return Income.creatureIncome(c, f) * Income.stageScale(owned.stageOrder, incomeGrowth)
+	local scale = if scales ~= nil then Income.tableScale(owned.stageOrder, scales) else Income.stageScale(owned.stageOrder, incomeGrowth)
+	return Income.creatureIncome(c, f) * scale
 end
 
 -- The pen-wide scalar: rebirth x index sets x pet Coins x DoubleCoins x Invite. (Per-island chest
@@ -66,12 +79,13 @@ function Income.total(
 	creatureById: { [string]: Creature },
 	finishById: { [string]: Finish },
 	m: Multipliers,
-	incomeGrowth: number?
+	incomeGrowth: number?,
+	scales: { number }?
 ): number
 	local sum = 0
 	local bonus = m.islandBonus
 	for _, o in pen do
-		local v = Income.ownedIncome(o, creatureById, finishById, incomeGrowth)
+		local v = Income.ownedIncome(o, creatureById, finishById, incomeGrowth, scales)
 		if bonus ~= nil and o.islandId ~= nil then
 			v *= 1 + (bonus[o.islandId] or 0)
 		end

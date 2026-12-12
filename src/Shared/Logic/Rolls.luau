@@ -250,6 +250,31 @@ function Rolls.rollFinish(finishes: { Finish }, luck: number, rng: Rng): string
 	return fallback
 end
 
+-- The finish worth more (by incomeMultiplier); ties keep `a`.
+function Rolls.betterFinish(finishes: { Finish }, a: string, b: string): string
+	local va, vb = 0, 0
+	for _, f in finishes do
+		if f.id == a then
+			va = f.incomeMultiplier
+		end
+		if f.id == b then
+			vb = f.incomeMultiplier
+		end
+	end
+	return if vb > va then b else a
+end
+
+-- Late-stage finish bonus (Stage.finishLuck, local stages 13 to 20, Economy 12 Dec): a second finish roll
+-- at luck x (finishLuck - 1); the better of `rolled` and the bonus wins. finishLuck 3 roughly triples the
+-- chance of any finish. No bonus (and no rng use) when finishLuck is nil or <= 1.
+function Rolls.stageFinishBonus(finishes: { Finish }, rolled: string, luck: number, finishLuck: number?, rng: Rng): string
+	if finishLuck == nil or finishLuck ~= finishLuck or finishLuck <= 1 then
+		return rolled
+	end
+	local bonus = Rolls.rollFinish(finishes, luck * (finishLuck - 1), rng)
+	return Rolls.betterFinish(finishes, rolled, bonus)
+end
+
 -- "1 in N" for the banner, after luck, rounded to a whole number (never below 1).
 function Rolls.oddsOneIn(rarities: { Rarity }, rarity: string, available: { string }, luck: number): number
 	local r = rarityById(rarities, rarity)

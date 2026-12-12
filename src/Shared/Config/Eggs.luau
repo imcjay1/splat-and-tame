@@ -39,22 +39,22 @@ export type StageEgg = {
 }
 
 local StageEggs: { StageEgg } = {
-	{ id = "WindmillPod", displayName = "Windmill Pod", stageId = "Meadow_05", island = "Meadow", price = 2600, luckBonus = 1 },
-	{ id = "OrchardPod", displayName = "Orchard Pod", stageId = "Meadow_10", island = "Meadow", price = 84000, luckBonus = 1 },
-	{ id = "BluffPod", displayName = "Bluff Pod", stageId = "Meadow_15", island = "Meadow", price = 480000, luckBonus = 1 },
-	{ id = "CrownPod", displayName = "Crown Pod", stageId = "Meadow_20", island = "Meadow", price = 1400000, luckBonus = 1.5 },
-	{ id = "GumdropPod", displayName = "Gumdrop Pod", stageId = "Candy_05", island = "Candy", price = 3800000, luckBonus = 1 },
-	{ id = "JellyPod", displayName = "Jelly Pod", stageId = "Candy_10", island = "Candy", price = 9600000, luckBonus = 1 },
-	{ id = "FizzPod", displayName = "Fizz Pod", stageId = "Candy_15", island = "Candy", price = 24000000, luckBonus = 1 },
-	{ id = "SugarloafPod", displayName = "Sugarloaf Pod", stageId = "Candy_20", island = "Candy", price = 60000000, luckBonus = 1.5 },
-	{ id = "FrostPod", displayName = "Frost Pod", stageId = "Crystal_05", island = "Crystal", price = 200000000, luckBonus = 1 },
-	{ id = "GlassPod", displayName = "Glass Pod", stageId = "Crystal_10", island = "Crystal", price = 480000000, luckBonus = 1 },
-	{ id = "QuarryPod", displayName = "Quarry Pod", stageId = "Crystal_15", island = "Crystal", price = 1300000000, luckBonus = 1 },
-	{ id = "CrownShardPod", displayName = "Crown Shard Pod", stageId = "Crystal_20", island = "Crystal", price = 3200000000, luckBonus = 1.5 },
-	{ id = "SquallPod", displayName = "Squall Pod", stageId = "Storm_05", island = "Storm", price = 10000000000, luckBonus = 1 },
-	{ id = "AnvilPod", displayName = "Anvil Pod", stageId = "Storm_10", island = "Storm", price = 26000000000, luckBonus = 1 },
-	{ id = "NimbusPod", displayName = "Nimbus Pod", stageId = "Storm_15", island = "Storm", price = 68000000000, luckBonus = 1 },
-	{ id = "ThunderPod", displayName = "Thunder Pod", stageId = "Storm_20", island = "Storm", price = 180000000000, luckBonus = 1.5 },
+	{ id = "WindmillPod", displayName = "Windmill Pod", stageId = "Meadow_05", island = "Meadow", price = 4000, luckBonus = 1 },
+	{ id = "OrchardPod", displayName = "Orchard Pod", stageId = "Meadow_10", island = "Meadow", price = 210000, luckBonus = 1 },
+	{ id = "BluffPod", displayName = "Bluff Pod", stageId = "Meadow_15", island = "Meadow", price = 1200000, luckBonus = 1 },
+	{ id = "CrownPod", displayName = "Crown Pod", stageId = "Meadow_20", island = "Meadow", price = 4400000, luckBonus = 1.5 },
+	{ id = "GumdropPod", displayName = "Gumdrop Pod", stageId = "Candy_05", island = "Candy", price = 17000000, luckBonus = 1 },
+	{ id = "JellyPod", displayName = "Jelly Pod", stageId = "Candy_10", island = "Candy", price = 48000000, luckBonus = 1 },
+	{ id = "FizzPod", displayName = "Fizz Pod", stageId = "Candy_15", island = "Candy", price = 260000000, luckBonus = 1 },
+	{ id = "SugarloafPod", displayName = "Sugarloaf Pod", stageId = "Candy_20", island = "Candy", price = 920000000, luckBonus = 1.5 },
+	{ id = "FrostPod", displayName = "Frost Pod", stageId = "Crystal_05", island = "Crystal", price = 6400000000, luckBonus = 1 },
+	{ id = "GlassPod", displayName = "Glass Pod", stageId = "Crystal_10", island = "Crystal", price = 28000000000, luckBonus = 1 },
+	{ id = "QuarryPod", displayName = "Quarry Pod", stageId = "Crystal_15", island = "Crystal", price = 72000000000, luckBonus = 1 },
+	{ id = "CrownShardPod", displayName = "Crown Shard Pod", stageId = "Crystal_20", island = "Crystal", price = 240000000000, luckBonus = 1.5 },
+	{ id = "SquallPod", displayName = "Squall Pod", stageId = "Storm_05", island = "Storm", price = 1300000000000, luckBonus = 1 },
+	{ id = "AnvilPod", displayName = "Anvil Pod", stageId = "Storm_10", island = "Storm", price = 6000000000000, luckBonus = 1 },
+	{ id = "NimbusPod", displayName = "Nimbus Pod", stageId = "Storm_15", island = "Storm", price = 19000000000000, luckBonus = 1 },
+	{ id = "ThunderPod", displayName = "Thunder Pod", stageId = "Storm_20", island = "Storm", price = 52000000000000, luckBonus = 1.5 },
 }
 
 local StageShop = {
@@ -67,7 +67,13 @@ local Shop = {
 	restockSeconds = 900, -- global clock: restockId = floor(os.time() / restockSeconds)
 	slots = 4, -- slots 1-3 roll from unlocked islands' pods (an island is unlocked when its _01 stage is), slot 4 is the rare slot (PrismPod scaled)
 	stockPerSlot = { 3, 3, 2, 1 },
-	rareSlotPriceMultiplierPerIsland = 5, -- PrismPod price = highest unlocked island pod price x this
+	rareSlotPriceMultiplierPerIsland = 5, -- PrismPod floor price = highest unlocked island pod price x this
+	-- 12 Dec: prices follow progress (Logic/EggShop.applyProgress). A pod costs podGateFraction x the gate after
+	-- its reference stage (the player's highest stage; an older island's pod uses that island's last stage),
+	-- never below its Eggs price, and its tame counts for that pod island's stages only. The rare slot (Prism:
+	-- Rare or better, triple luck) costs rareGateFraction x the player's next gate.
+	podGateFraction = 0.35,
+	rareGateFraction = 1.0,
 }
 
 return { Eggs = Eggs, Shop = Shop, StageEggs = StageEggs, StageShop = StageShop }

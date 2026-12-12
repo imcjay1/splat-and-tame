@@ -245,9 +245,9 @@ function Handlers.start()
 		end)
 	end)
 
-	Net.onInvoke("Rebirth", function(player: Player)
+	Net.onInvoke("Rebirth", function(player: Player, perkId: string?)
 		return DataService.act(player, function(s, ctx)
-			return E.rebirth(s, ctx)
+			return E.rebirth(s, ctx, perkId)
 		end)
 	end)
 

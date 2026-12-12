@@ -11,7 +11,7 @@ local MOVEMENTS = { Walk = true, Hover = true, Fly = true }
 local PET_TRAITS = { "Paint", "Coins", "Luck", "Speed", "Reach" }
 local SPECIES_RARITIES = { Common = true, Uncommon = true, Rare = true, Epic = true, Legendary = true }
 local GATE_KINDS = { Coins = true, Tames = true, IndexSpecies = true, Rebirths = true, Upgrade = true }
-local REWARD_KINDS = { Coins = true, Egg = true, LuckBoost = true, PetSlot = true, Alpha = true, Badge = true }
+local REWARD_KINDS = { Coins = true, Egg = true, LuckBoost = true, PetSlot = true, Alpha = true, Badge = true, PetXp = true }
 local MECHANICS = { Outpost = true, Alpha = true, Chest = true, FlockNest = true, BouncePads = true, Spotlight = true, Weather = true, Summit = true }
 local STAGE_ISLANDS = { "Meadow", "Candy", "Crystal", "Storm" }
 local STAGES_PER_ISLAND = 20
@@ -338,6 +338,70 @@ function Schema.validate(c: Config): { string }
 	if e.offers.minMinutesPlayed < 8 then
 		err("Economy.offers: plan says no offer before ~8 minutes")
 	end
+	-- 12 Dec economy rework
+	local reb = e.rebirth
+	if reb.costSchedule ~= nil then
+		local last = 0
+		for i, v in reb.costSchedule do
+			if not (type(v) == "number" and v > last) then
+				err("Economy.rebirth.costSchedule[%d] must rise", i)
+			end
+			last = v
+		end
+		if not (type(reb.endgameGrowth) == "number" and reb.endgameGrowth > 1) then
+			err("Economy.rebirth.endgameGrowth must be > 1")
+		end
+	end
+	if reb.multiplierGrowth ~= nil and not (type(reb.multiplierGrowth) == "number" and reb.multiplierGrowth > 1) then
+		err("Economy.rebirth.multiplierGrowth must be > 1")
+	end
+	local perkIds: { [string]: boolean } = {}
+	for _, p in reb.perks or {} do
+		if perkIds[p.id] then
+			err("Economy.rebirth.perks: duplicate %s", tostring(p.id))
+		end
+		perkIds[p.id] = true
+		if not (type(p.perLevel) == "number" and p.perLevel > 0 and type(p.maxLevel) == "number" and p.maxLevel >= 1) then
+			err("Economy.rebirth.perks.%s: perLevel > 0 and maxLevel >= 1", tostring(p.id))
+		end
+	end
+	if reb.defaultPerk ~= nil and not perkIds[reb.defaultPerk] then
+		err("Economy.rebirth.defaultPerk %s is not a perk", tostring(reb.defaultPerk))
+	end
+	local upgradeIds: { [string]: boolean } = {}
+	for _, u in c.Upgrades do
+		upgradeIds[u.id] = true
+	end
+	for _, id in reb.keepUpgrades or {} do
+		if not upgradeIds[id] then
+			err("Economy.rebirth.keepUpgrades: unknown upgrade %s", tostring(id))
+		end
+	end
+	local ch = e.chest
+	if ch.gateFractionFirst ~= nil then
+		if not (ch.gateFractionFirst > 0 and ch.gateFractionLast >= ch.gateFractionFirst and ch.gateFractionLast < 1) then
+			err("Economy.chest: 0 < gateFractionFirst <= gateFractionLast < 1")
+		end
+	end
+	if e.index ~= nil then
+		if not (type(e.index.milestoneEvery) == "number" and e.index.milestoneEvery >= 1) then
+			err("Economy.index.milestoneEvery >= 1")
+		end
+		for i, r in e.index.milestoneRewards or {} do
+			if r.kind ~= "Coins" and r.kind ~= "LuckBoost" and r.kind ~= "PetXp" then
+				err("Economy.index.milestoneRewards[%d]: kind must be Coins, LuckBoost or PetXp", i)
+			end
+		end
+		if #(e.index.milestoneRewards or {}) == 0 then
+			err("Economy.index.milestoneRewards: need at least one")
+		end
+	end
+	if e.spawn ~= nil then
+		local sp = e.spawn
+		if not (sp.maxAliveCap >= 12 and sp.extraAlivePerPlayer >= 0 and sp.respawnSpeedupPerPlayer >= 0 and sp.minRespawnSeconds > 0) then
+			err("Economy.spawn: maxAliveCap >= 12, non-negative scaling, minRespawnSeconds > 0")
+		end
+	end
 
 	-- Products
 	local productIds = {}
@@ -478,8 +542,13 @@ function Schema.validate(c: Config): { string }
 		if not (type(st.respawnSeconds) == "number" and st.respawnSeconds > 0) then
 			err("Stages.%s: respawnSeconds > 0", sid)
 		end
-		if not relClose(st.incomeScale, econStage.incomeGrowth ^ (i - 1), 1e-6) then
-			err("Stages.%s: incomeScale must be %s ^ %d", sid, tostring(econStage.incomeGrowth), i - 1)
+		-- 12 Dec: x islandIncomeStep at every new island (island 1 = x1).
+		local step = (econStage.islandIncomeStep or 1) ^ math.floor((i - 1) / STAGES_PER_ISLAND)
+		if not relClose(st.incomeScale, econStage.incomeGrowth ^ (i - 1) * step, 1e-6) then
+			err("Stages.%s: incomeScale must be %s ^ %d x %s", sid, tostring(econStage.incomeGrowth), i - 1, tostring(step))
+		end
+		if st.finishLuck ~= nil and not (type(st.finishLuck) == "number" and st.finishLuck >= 1 and st.finishLuck <= 10) then
+			err("Stages.%s: finishLuck must be 1..10", sid)
 		end
 		if not relClose(st.toughness, econStage.toughnessGrowth ^ (i - 1), 1e-6) then
 			err("Stages.%s: toughness must be %s ^ %d", sid, tostring(econStage.toughnessGrowth), i - 1)
@@ -580,6 +649,12 @@ function Schema.validate(c: Config): { string }
 			err("Stages.%s: needs a gate", sid)
 		end
 		local coins = nil
+		local needsRebirth = false
+		for _, g in st.gate do
+			if g.kind == "Rebirths" then
+				needsRebirth = true
+			end
+		end
 		for _, g in st.gate do
 			if not GATE_KINDS[g.kind] then
 				err("Stages.%s: unknown gate kind %s", sid, tostring(g.kind))
@@ -630,6 +705,12 @@ function Schema.validate(c: Config): { string }
 		if i > 1 then
 			if coins == nil then
 				err("Stages.%s: every gate after the first costs coins", sid)
+			elseif needsRebirth then
+				-- A gate that needs a rebirth may be cheaper: the rebirth has just reset coins (Economy, 12 Dec).
+				-- It is the one exception; the stage after it must again be above every gate before it.
+				if coins <= 0 then
+					err("Stages.%s: gate coins must be > 0", sid)
+				end
 			elseif coins <= lastCoins then
 				err("Stages.%s: gate coins %s must be above the previous stage's %s", sid, tostring(coins), tostring(lastCoins))
 			else
@@ -647,6 +728,13 @@ function Schema.validate(c: Config): { string }
 			elseif r.kind == "Coins" then
 				if not (type(r.incomeSeconds) == "number" and r.incomeSeconds > 0 and type(r.min) == "number" and r.min >= 0) then
 					err("Stages.%s: Coins reward needs incomeSeconds > 0 and min >= 0", sid)
+				end
+				if r.gateFraction ~= nil and not (type(r.gateFraction) == "number" and r.gateFraction > 0 and r.gateFraction < 1) then
+					err("Stages.%s: Coins gateFraction must be in (0, 1)", sid)
+				end
+			elseif r.kind == "PetXp" then
+				if not (type(r.amount) == "number" and r.amount > 0 and r.amount == math.floor(r.amount)) then
+					err("Stages.%s: PetXp amount must be a whole number > 0", sid)
 				end
 			elseif r.kind == "Egg" then
 				if not eggIds[r.eggId] and not stageEggIds[r.eggId] then

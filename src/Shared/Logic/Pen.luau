@@ -5,8 +5,9 @@
 -- one swaps in, and the weakest is auto-released for releaseValueSeconds x its income. Otherwise
 -- the new creature itself is auto-released (penFull = true) and the pen is untouched.
 -- Protected uids (equipped pets, world spec 5.1) are never the creature that gets replaced.
--- A pen can be over capacity (rebirth resets PenSpace but keeps the pen): then nothing is added,
--- swaps still work, and nothing is ever deleted silently.
+-- A pen can be over capacity (a save from before rebirth kept Pen Space, or a lost BiggerPen pass): then
+-- nothing is added, swaps still work, and nothing is ever deleted silently. Only the best `capacity`
+-- creatures earn; the rest are "resting" (earningSet) until there is room again (Economy, 12 Dec).
 
 export type Owned = { uid: string, creatureId: string, rarity: string, finish: string, tamedAt: number, islandId: string }
 export type AddResult = {
@@ -52,6 +53,35 @@ function Pen.add(
 		end
 	end
 	return { added = false, penFull = true, released = new, releaseCoins = math.floor(incomeOf(new) * releaseSeconds), becameFull = false }
+end
+
+-- Uids that earn: every creature when the pen is within capacity, else the `capacity` highest earners
+-- (ties: pen order). The rest rest: they stay in the pen, earn nothing and can still be released.
+function Pen.earningSet(pen: { Owned }, capacity: number, incomeOf: (Owned) -> number): { [string]: boolean }
+	local set: { [string]: boolean } = {}
+	if #pen <= capacity then
+		for _, o in pen do
+			set[o.uid] = true
+		end
+		return set
+	end
+	local order = {}
+	for i, o in pen do
+		table.insert(order, { i = i, v = incomeOf(o), uid = o.uid })
+	end
+	table.sort(order, function(a, b)
+		if a.v ~= b.v then
+			return a.v > b.v
+		end
+		return a.i < b.i
+	end)
+	for k = 1, math.max(0, math.floor(capacity)) do
+		local e = order[k]
+		if e then
+			set[e.uid] = true
+		end
+	end
+	return set
 end
 
 function Pen.remove(pen: { Owned }, uid: string): Owned?

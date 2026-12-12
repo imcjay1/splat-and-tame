@@ -158,7 +158,9 @@ t.test("income scales by tame stage for every rarity and island (the regression)
 	t.near(E.incomePerSecond(s, NOW), 400 * 1.16 ^ 9, 1e-6)
 	s = newSession()
 	Env.tame(s, ctx, "Taffycat", "Prism", { stageOrder = 30 })
-	t.near(E.incomePerSecond(s, NOW), 15 * 3 * 1.16 ^ 29, 1e-6, "Prism x3")
+	-- 12 Dec: the scale is Config.Stages[order].incomeScale, which carries the island step (Candy x3)
+	t.near(E.incomePerSecond(s, NOW), 15 * 3 * Config.Stages[30].incomeScale, 1e-6, "Prism x3")
+	t.near(Config.Stages[30].incomeScale, 1.16 ^ 29 * Config.Economy.stage.islandIncomeStep, 1e-6)
 	t.eq(E.penCapacity(s), 8)
 end)
 
@@ -214,7 +216,8 @@ t.test("unlockStage: Invalid, Locked with missing list, NotEnoughCoins, then suc
 	t.eq(locked.code, "Locked"); t.eq(locked.data.missing[1].kind, "Tames"); t.ok(not locked.data.previousLocked)
 	t.eq(s.data.coins, 5000, "nothing spent")
 	for _ = 1, 3 do tame(s, ctx, "PuffBun") end
-	t.ok(E.unlockStage(s, ctx, "Meadow_03").ok); t.eq(s.data.coins, 4300)
+	local before = s.data.coins -- 5000 plus the PuffBun first-catch bonus
+	t.ok(E.unlockStage(s, ctx, "Meadow_03").ok); t.eq(s.data.coins, before - 700)
 	t.eq(s.data.funnelStep >= 10, true); t.eq(s.data.highestStage, 3)
 end)
 
@@ -230,10 +233,10 @@ t.test("funnel step 10 (Stage3Unlocked) fires on stage 3, not on Candy", functio
 	t.eq(s.data.funnelStep, 10)
 end)
 
-t.test("island gate: Candy_01 needs Index 7 Meadow and 5M, opens the island and tells legacy listeners", function()
+t.test("island gate: Candy_01 needs Index 7 Meadow and its coins, opens the island and tells legacy listeners", function()
 	local s, ctx = newSession(), ctxAt(NOW)
 	Env.openStages(s, 20)
-	s.data.coins = 5e6
+	s.data.coins = Config.StageById.Candy_01.gate[1].amount
 	t.eq(E.unlockStage(s, ctx, "Candy_01").code, "Locked")
 	for _, id in { "PuffBun", "Mudlet", "Emberbrush", "Glimmerhorn", "Hopsprout", "Burrowpup", "Mossloth" } do tame(s, ctx, id) end
 	s.queue.events = {}; s.queue.notifies = {}
@@ -241,7 +244,7 @@ t.test("island gate: Candy_01 needs Index 7 Meadow and 5M, opens the island and 
 	t.ok(s.data.islands.Candy and E.isIslandUnlocked(s, "Candy")); t.eq(s.data.highestStage, 21)
 	t.ok(emitted(s, "IslandUnlocked") ~= nil and notified(s, "IslandUnlocked") ~= nil)
 	local st = E.stageStatus(s, "Candy_02") :: any
-	t.ok(st.previousUnlocked and not st.unlocked and st.coinCost == 5500000)
+	t.ok(st.previousUnlocked and not st.unlocked and st.coinCost == Config.StageById.Candy_02.gate[1].amount)
 end)
 
 t.test("Crystal_01 and Storm_01 need rebirths; every stage status is answerable", function()
@@ -270,13 +273,20 @@ t.test("markStageVisited: Coins reward once, repeat calls are safe", function()
 	t.ok(table.find(reasons, "StageReward") ~= nil)
 end)
 
-t.test("markStageVisited: coins follow current income (seconds of income)", function()
+t.test("markStageVisited: coins are a fraction of the next gate, whatever the income (12 Dec)", function()
 	local s, ctx = newSession(), ctxAt(NOW)
 	Env.openStages(s, 6)
 	for _ = 1, 4 do tame(s, ctx, "Emberbrush", nil, { stageOrder = 6 }) end
-	local income = E.incomePerSecond(s, NOW)
-	local r = E.markStageVisited(s, ctx, "Meadow_06") -- Coins 90 s of income
-	t.eq(r.reward.coins, math.floor(income * 90))
+	local st = Config.StageById.Meadow_06
+	local frac = 0
+	for _, r in st.firstEntry do if r.kind == "Coins" then frac = r.gateFraction end end
+	local r = E.markStageVisited(s, ctx, "Meadow_06")
+	t.eq(r.reward.coins, math.floor(frac * Config.StageById.Meadow_07.gate[1].amount))
+	-- the same for a player with a huge income
+	local rich = newSession()
+	Env.openStages(rich, 6)
+	for _ = 1, 8 do tame(rich, ctx, "Glimmerhorn", "Stormglass", { stageOrder = 6 }) end
+	t.eq(E.markStageVisited(rich, ctx, "Meadow_06").reward.coins, r.reward.coins)
 end)
 
 t.test("pet slots come from visiting stages 3, 8, 15, 21, 30 and never double count", function()
@@ -323,16 +333,18 @@ t.test("setCurrentStage: stores unlocked stages into lastStage, ignores the rest
 	E.setCurrentStage(s, "Bogus"); t.eq(s.currentStage, nil)
 end)
 
-t.test("claimChest: pays seconds of income once, data.coins, Locked and AlreadyClaimed", function()
+t.test("claimChest: pays a fraction of the next gate once, data.coins, Locked and AlreadyClaimed", function()
 	local s, ctx = newSession(), ctxAt(NOW)
 	t.eq(E.claimChest(s, ctx, "Meadow_02").code, "Locked"); t.eq(E.claimChest(s, ctx, "Zz_01").code, "Invalid")
+	local want1 = math.max(50, math.floor(Config.Economy.chest.gateFractionFirst * Config.StageById.Meadow_02.gate[1].amount))
 	local r = E.claimChest(s, ctx, "Meadow_01")
-	t.ok(r.ok); t.eq(r.data.coins, 50, "minimum when income is 0"); t.eq(s.data.coins, 50)
-	t.ok(s.data.chests.Meadow_01); t.eq(notified(s, "ChestFound").params.coins, 50)
-	t.eq(E.claimChest(s, ctx, "Meadow_01").code, "AlreadyClaimed"); t.eq(s.data.coins, 50)
-	for _ = 1, 8 do tame(s, ctx, "Emberbrush") end -- 48 income/s
+	t.ok(r.ok); t.eq(r.data.coins, want1); t.eq(s.data.coins, want1)
+	t.ok(s.data.chests.Meadow_01); t.eq(notified(s, "ChestFound").params.coins, want1)
+	t.eq(E.claimChest(s, ctx, "Meadow_01").code, "AlreadyClaimed"); t.eq(s.data.coins, want1)
+	for _ = 1, 8 do tame(s, ctx, "Emberbrush") end
 	Env.openStages(s, 2)
-	t.eq(E.claimChest(s, ctx, "Meadow_02").data.coins, 48 * 120)
+	t.eq(E.claimChest(s, ctx, "Meadow_02").data.coins, Logic.Progress.chestCoins(Config.StageById.Meadow_02, Config.Stages, Config.Economy),
+		"income does not matter")
 end)
 
 t.test("all 20 chests of an island add +5 percent to that island's creatures only", function()
@@ -344,7 +356,7 @@ t.test("all 20 chests of an island add +5 percent to that island's creatures onl
 	t.eq(E.incomePerSecond(s, NOW), before, "19 chests: nothing yet")
 	t.ok(E.claimChest(s, ctx, "Meadow_20").ok)
 	-- Only the Meadow creature (Emberbrush, rung 6) is boosted, at its own tame stage.
-	local bonus = 6 * 1.16 ^ (s.data.pen[1].stageOrder - 1) * 0.05
+	local bonus = 6 * Config.Stages[s.data.pen[1].stageOrder].incomeScale * 0.05
 	t.near(E.incomePerSecond(s, NOW), before + bonus, 1e-6)
 	local seen = {}
 	for _, p in E.takePatches(s, NOW) do seen[p.path[1]] = p.value end
@@ -358,26 +370,33 @@ t.test("buyStageEgg: Invalid, Locked, price, stock per restock, stage tame", fun
 	t.eq(E.buyStageEgg(s, ctx, "Meadow_05").code, "Locked")
 	Env.openStages(s, 5)
 	t.eq(E.buyStageEgg(s, ctx, "Meadow_05").code, "NotEnoughCoins")
-	s.data.coins = 2600 * 4
+	local price = Config.StageEggById.WindmillPod.price
+	s.data.coins = price * 4
 	for i = 1, 3 do
 		local r = E.buyStageEgg(s, ctx, "Meadow_05")
 		t.ok(r.ok, "buy " .. i)
 		t.eq(r.data.source, "Egg"); t.eq(s.data.pen[#s.data.pen].stageOrder, 5)
 	end
-	t.eq(s.data.coins, 2600)
+	local left = s.data.coins -- price, plus any first-catch bonuses
+	t.ok(left >= price)
 	t.eq(E.buyStageEgg(s, ctx, "Meadow_05").code, "OutOfStock")
-	t.eq(s.data.coins, 2600, "nothing taken when out of stock")
+	t.eq(s.data.coins, left, "nothing taken when out of stock")
 	local later = ctxAt(NOW + Config.Eggs.Shop.restockSeconds, 5)
 	t.ok(E.buyStageEgg(s, later, "Meadow_05").ok, "restock clears it")
-	local ev = emitted(s, "EggBought"); t.ok(ev ~= nil and ev.eggId == "WindmillPod" and ev.price == 2600)
+	local ev = emitted(s, "EggBought"); t.ok(ev ~= nil and ev.eggId == "WindmillPod" and ev.price == price)
 end)
 
 t.test("buyStageEgg: stage 1 altars sell the island pod and the summit pod rolls better", function()
 	local s, ctx = newSession(), ctxAt(NOW, 9)
 	Env.openStages(s, 21)
-	s.data.coins = 1e6
+	s.data.coins = 1e12
+	local before = s.data.coins
 	local r = E.buyStageEgg(s, ctx, "Candy_01")
-	t.ok(r.ok); t.eq(s.data.coins, 1e6 - 2500)
+	-- 12 Dec: priced at StageShop.priceGateFraction x Candy_01's gate, like the other altars
+	local want = Logic.EggShop.sig2(Config.Eggs.StageShop.priceGateFraction * Config.StageById.Candy_01.gate[1].amount)
+	t.ok(r.ok); t.ok(want > Config.EggById.CandyPod.price)
+	local ev = emitted(s, "EggBought"); t.eq(ev.price, want)
+	t.ok(before - s.data.coins <= want, "spent the price (first-catch bonuses may come back)")
 	t.eq(Config.CreatureById[r.data.creatureId].island, "Candy", "pool is the island")
 	for _, st in Config.Stages do
 		if st.eggId ~= nil then t.ok(Config.StageEggById[st.eggId] ~= nil or Config.EggById[st.eggId] ~= nil, st.id) end
@@ -454,6 +473,10 @@ t.test("pet buffs: Coins in income, Luck in luck (cap kept), Paint in the paint 
 	local seen = {}
 	for _, p in E.takePatches(s, NOW) do seen[p.path[1]] = true end
 	t.ok(seen.petBuffs and seen.incomePerSecond)
+	-- A hand-over below Economy's own sum (e.g. computed without the island tier) never lowers it.
+	E.setPetBuffs(s, nil)
+	t.near(E.getPetBuffs(s).Coins, E.computePetBuffs(s).Coins, 1e-12)
+	E.setPetEquipped(s, ctx, {})
 	E.setPetBuffs(s, nil)
 	t.eq(E.getPetBuffs(s).Coins, 0)
 end)

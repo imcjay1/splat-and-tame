@@ -8,7 +8,14 @@
 
 export type Egg = { id: string, island: string, price: number, luckBonus: number, minRarity: string? }
 export type Island = { id: string, order: number }
-export type ShopConfig = { slots: number, stockPerSlot: { number }, rareSlotPriceMultiplierPerIsland: number, restockSeconds: number }
+export type ShopConfig = {
+	slots: number,
+	stockPerSlot: { number },
+	rareSlotPriceMultiplierPerIsland: number,
+	restockSeconds: number,
+	podGateFraction: number?, -- 12 Dec: pod price = this x the player's next gate (Eggs.price is the floor)
+	rareGateFraction: number?, -- 12 Dec: rare slot price = this x the player's next gate
+}
 export type Slot = {
 	slot: number,
 	eggId: string,
@@ -17,9 +24,49 @@ export type Slot = {
 	stock: number,
 	luckBonus: number,
 	minRarity: string?,
+	stageOrder: number?, -- set by applyProgress: the stage the tame counts for (income scale)
 }
 
 local EggShop = {}
+
+-- Two significant figures, like every displayed gate cost.
+function EggShop.sig2(x: number): number
+	if x <= 0 or x ~= x or x == math.huge then
+		return x
+	end
+	local p = 10 ^ (math.floor(math.log10(x)) - 1)
+	return math.floor(x / p + 0.5) * p
+end
+
+-- Stage a hub pod's tame counts for: the player's highest stage minus offset, kept inside the pod island's
+-- own stages. A Meadow Pod bought on Thunderhead is a Meadow_20 creature, not a near-Thunderhead one (the
+-- 12 Dec audit: a 150-coin pod gave a near top-tier creature). ranges: IslandId -> { first, last } orders.
+export type Range = { first: number, last: number }
+function EggShop.podStageOrder(poolIsland: string, highestStage: number, offset: number, ranges: { [string]: Range }): number
+	local o = math.max(1, math.floor(highestStage) - offset)
+	local r = ranges[poolIsland]
+	if r ~= nil then
+		o = math.clamp(o, r.first, r.last)
+	end
+	return o
+end
+
+-- Re-prices built slots relative to progress and records each slot's stageOrder. A pod costs
+-- podGateFraction x the gate after its reference stage (the player's highest stage, or the pod island's
+-- last stage + offset for an older island's pod), never below the Eggs price; the rare slot costs
+-- rareGateFraction x the player's next gate. nextGate(order) = coin cost of the gate after `order`.
+function EggShop.applyProgress(slots: { Slot }, highestStage: number, offset: number, ranges: { [string]: Range },
+	nextGate: (number) -> number, shop: ShopConfig)
+	for _, slot in slots do
+		local o = EggShop.podStageOrder(slot.poolIsland, highestStage, offset, ranges)
+		slot.stageOrder = o
+		local frac = if slot.minRarity ~= nil then shop.rareGateFraction else shop.podGateFraction
+		if frac ~= nil then
+			local ref = math.min(math.max(1, math.floor(highestStage)), o + offset)
+			slot.price = math.max(slot.price, EggShop.sig2(frac * nextGate(ref)))
+		end
+	end
+end
 
 function EggShop.restockId(now: number, shop: ShopConfig): number
 	return math.floor(now / shop.restockSeconds)
