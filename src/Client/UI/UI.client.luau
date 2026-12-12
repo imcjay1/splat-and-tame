@@ -21,6 +21,7 @@ local FeedbackFx = require(UI.FeedbackFx)
 local DevChecks = require(UI.DevChecks)
 local Guide = require(UI.Guide)
 local GuideModel = require(UI.GuideModel)
+local PadNav = require(UI.PadNav)
 local ChestHint = require(UI.ChestHint)
 local Hud = require(UI.Hud)
 local Interact = require(UI.Interact)
@@ -169,6 +170,7 @@ end)
 Panels.setHudHitTest(Hud.sideRects) -- a side-button tap while a panel is open switches to that panel
 Guide.init()
 ChestHint.init()
+PadNav.init(Panels, Hud.sideGroup)
 DevChecks.run()
 
 local World = Deps.World

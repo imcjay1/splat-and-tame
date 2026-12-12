@@ -456,6 +456,11 @@ end
 
 -- On-screen rects of the side buttons (AbsolutePosition space), for Panels' backdrop: a tap on a side button while
 -- another panel is open must switch to that panel (spec 4.1), but the panel backdrop sits above the HUD and takes the tap.
+-- The side button block, for gamepad focus (PadNav).
+function Hud.sideGroup(): GuiObject?
+	return if els.sideBlock then els.sideBlock.group else nil
+end
+
 function Hud.sideRects(): { { id: string, x: number, y: number, w: number, h: number } }
 	local out = {}
 	for _, def in buttonDefs do

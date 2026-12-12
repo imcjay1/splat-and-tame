@@ -250,6 +250,11 @@ function Panels.isOpen(): boolean
 	return openName ~= nil
 end
 
+-- The open panel's window, for gamepad focus (PadNav). nil while closed.
+function Panels.window(): GuiObject?
+	return if openName ~= nil then window else nil
+end
+
 -- Re-renders of watched state wait this long (a celebration is on screen). One render happens afterwards.
 function Panels.pauseRender(seconds: number)
 	holdUntil = math.max(holdUntil, os.clock() + seconds)

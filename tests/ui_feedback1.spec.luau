@@ -4,6 +4,7 @@ local RM = require("../src/Client/UI/RewardModel")
 local GM = require("../src/Client/UI/GuideModel")
 local FL = require("../src/Client/UI/FeedbackLogic")
 local BM = require("../src/Client/UI/BuffModel")
+local PN = require("../src/Client/UI/PadNavModel")
 local SM = require("../src/Client/UI/StageModel")
 local Copy = require("../src/Client/UI/Copy")
 local Format = require("../src/Client/UI/Format")
@@ -215,6 +216,34 @@ t.test("buffs: fitCount scales with width", function()
 	t.eq(BM.fitCount(90), 1)
 	t.eq(BM.fitCount(190), 2)
 	t.eq(BM.fitCount(400), 3)
+end)
+
+---------------------------------------------------------------- gamepad navigation
+t.test("padnav: focus the first usable button in reading order", function()
+	local items = {
+		{ id = 1, x = 200, y = 100, w = 80, h = 40, visible = true, selectable = true },
+		{ id = 2, x = 20, y = 104, w = 80, h = 40, visible = true, selectable = true }, -- same row, further left
+		{ id = 3, x = 20, y = 10, w = 80, h = 40, visible = false, selectable = true }, -- hidden
+		{ id = 4, x = 20, y = 10, w = 80, h = 40, visible = true, selectable = false }, -- not selectable
+		{ id = 5, x = 20, y = 300, w = 80, h = 40, visible = true, selectable = true },
+		{ id = 6, x = 0, y = 0, w = 2, h = 2, visible = true, selectable = true }, -- a speck
+	}
+	t.eq(PN.first(items), 2)
+	t.eq(PN.first({}), nil)
+	t.eq(PN.first({ { id = 9, x = 0, y = 0, w = 50, h = 50, visible = false, selectable = true } }), nil)
+end)
+
+t.test("padnav: focus on open only when on a gamepad, release on close", function()
+	t.eq(PN.step(true, false, true), "focus")
+	t.eq(PN.step(false, false, true), "none")
+	t.eq(PN.step(true, true, true), "none")
+	t.eq(PN.step(true, true, false), "release")
+	t.eq(PN.step(false, true, false), "release")
+	t.ok(PN.isGamepad("Gamepad1"))
+	t.ok(not PN.isGamepad("Touch"))
+	t.ok(not PN.isGamepad("Keyboard"))
+	t.ok(PN.coversWindow({ id = 1, x = 0, y = 0, w = 600, h = 400, visible = true, selectable = true }, 600, 400))
+	t.ok(not PN.coversWindow({ id = 1, x = 0, y = 0, w = 100, h = 60, visible = true, selectable = true }, 600, 400))
 end)
 
 return t.finish()
