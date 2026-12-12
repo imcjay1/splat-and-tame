@@ -1,0 +1,5 @@
+# Known false positives of tools/analyze.sh, one "<path>: <message>" per line (no line numbers, so edits elsewhere in
+# the file do not invalidate them). Add a line only after checking the code is right; say why on the line above.
+
+# The autosave list is { { Player, Session } }: luau-lsp types the pair as { Player }, so pair[2] reads as a Player.
+src/Server/Data/DataService.luau: Key 'leaving' not found in external type 'Player'
