@@ -14,6 +14,11 @@ local newSession, ctxAt = Env.newSession, Env.ctxAt
 local function tame(s: any, ctx: any, id: string, finish: string?, source: string?): any
 	return Env.tame(s, ctx, id, finish, { source = source or "Tag" })
 end
+-- Index first-catch coins (12 Dec) for a rarity at the session's current progress.
+local function firstCatch(s: any, rarity: string): number
+	local base = Logic.Progress.indexRewardBase(Config.Stages, s.data.highestStage, Config.Economy)
+	return Logic.Progress.firstCatchCoins(rarity, base, Config.Economy)
+end
 local function eventNames(s: any): { string }
 	local out = {}
 	for _, e in s.queue.events do table.insert(out, e.name) end
@@ -61,13 +66,13 @@ t.test("pen full: ReplaceWeakest swaps up, auto-releases down, notifies once on 
 	local better = tame(s, ctx, "Emberbrush")
 	t.eq(better.penFull, false); t.eq(#s.data.pen, 8)
 	t.eq(s.data.index.Emberbrush.count, 1, "index counts it either way")
-	t.eq(s.data.coins - coinsBefore, 60)
+	t.eq(s.data.coins - coinsBefore, 60 + firstCatch(s, "Rare"), "release 30 + 30, plus the first-catch bonus")
 	local hasEmber = false
 	for _, o in s.data.pen do if o.creatureId == "Emberbrush" then hasEmber = true end end
 	t.ok(hasEmber)
 end)
 
-t.test("pen over capacity after rebirth never deletes, never grows", function()
+t.test("pen over capacity (old save, lost pass) never deletes, never grows", function()
 	local s, ctx = newSession(), ctxAt(NOW)
 	for _ = 1, 8 do tame(s, ctx, "PuffBun") end
 	s.data.upgrades.PenSpace = 1
@@ -89,10 +94,13 @@ t.test("income: multipliers, passes and boosts", function()
 	E.addBoost(s, ctx, "Invite", 1800)
 	t.eq(E.incomePerSecond(s, NOW), 72)
 	t.eq(E.incomePerSecond(s, NOW + 1801), 36, "invite expires")
-	s.data.rebirths = 2
-	t.eq(E.incomePerSecond(s, NOW + 1801), 72)
+	s.data.rebirths = 2 -- 12 Dec: x2 per rebirth
+	t.eq(E.incomePerSecond(s, NOW + 1801), 144)
+	s.data.rebirthPerks = { Income = 2 } -- +25% per level
+	t.near(E.incomePerSecond(s, NOW + 1801), 216, 1e-9)
+	s.data.rebirthPerks = {}
 	s.data.indexRewards.Meadow = true
-	t.near(E.incomePerSecond(s, NOW + 1801), 79.2, 1e-9)
+	t.near(E.incomePerSecond(s, NOW + 1801), 158.4, 1e-9)
 	E.setPass(s, "Nonsense", true)
 	E.setPass(s, "LuckyLure", true) -- a Product, not a pass
 	t.eq(s.passes.Nonsense, nil); t.eq(s.passes.LuckyLure, nil)
@@ -124,6 +132,7 @@ t.test("tick pays pen income silently and moves funnel", function()
 	local s, ctx = newSession(), ctxAt(NOW)
 	t.eq(E.tick(s, ctx, 1), 0)
 	tame(s, ctx, "PuffBun")
+	s.data.coins, s.data.lifetimeCoins = 0, 0 -- drop the first-catch bonus
 	s.queue.dirty = {}
 	t.eq(E.tick(s, ctx, 1), 1)
 	t.eq(s.data.coins, 1); t.eq(s.data.lifetimeCoins, 1)
@@ -156,43 +165,91 @@ t.test("islands no longer unlock by tames, range or coins: only their stage 1 ga
 		t.eq(next(Config.IslandById[id].unlock), nil, id .. " unlock is empty")
 	end
 	local st = E.islandStatus(s, "Candy")
-	t.ok(st ~= nil and not st.unlocked and not st.requirementsMet and st.coins == 5000000)
+	t.ok(st ~= nil and not st.unlocked and not st.requirementsMet and st.coins == Config.StageById.Candy_01.gate[1].amount)
 end)
 
 t.test("rebirth: closed below stage 40, then cost, resets coins and upgrades only, keeps everything else", function()
 	local s, ctx = newSession(), ctxAt(NOW)
 	for _ = 1, 3 do tame(s, ctx, "PuffBun") end
 	s.data.upgrades.FireRate = 5
+	s.data.upgrades.PenSpace = 4
 	s.data.indexRewards.Meadow = true
-	s.data.coins = 1e12
+	s.data.coins = 1e15
 	t.eq(E.rebirth(s, ctx).code, "Locked", "stage 40 not reached")
 	Env.openStages(s, 40); E.syncIslands(s)
 	s.data.stageVisited.Meadow_03 = true; s.data.chests.Meadow_01 = true; s.data.lastStage = "Candy_05"
-	s.data.coins = 2e8 - 1
+	local cost1 = Config.Economy.rebirth.costSchedule[1]
+	s.data.coins = cost1 - 1
 	t.eq(E.rebirth(s, ctx).code, "NotEnoughCoins")
-	-- Economy rebase (world spec 4.5.4): rebirth costs 2e8 x 6 ^ rebirths.
-	s.data.coins = 2e8
+	s.data.coins = cost1
+	t.eq(E.rebirth(s, ctx, "Bogus").code, "Invalid", "unknown perk")
+	t.eq(s.data.coins, cost1, "nothing spent on a refused rebirth")
+	local lifetime = s.data.lifetimeCoins
 	E.takePatches(s, NOW)
 	local r = E.rebirth(s, ctx)
-	t.ok(r.ok); t.eq(r.data.rebirths, 1); t.eq(r.data.multiplier, 1.5)
+	t.ok(r.ok); t.eq(r.data.rebirths, 1); t.eq(r.data.multiplier, 2)
+	t.eq(r.data.perkId, "Income", "no perk asked: the default"); t.eq(r.data.perkLevel, 1)
 	t.eq(s.data.coins, 0); t.eq(s.data.upgrades.FireRate, 1); t.eq(#s.data.pen, 3)
+	t.eq(s.data.upgrades.PenSpace, 4, "Pen Space is kept (tester, 12 Dec)")
 	-- Cameron, 11 Dec: stage progress survives a rebirth.
-		t.ok(s.data.stages.Candy_20, "stages kept"); t.eq(s.data.highestStage, 40); t.ok(s.data.islands.Candy, "islands kept")
+	t.ok(s.data.stages.Candy_20, "stages kept"); t.eq(s.data.highestStage, 40); t.ok(s.data.islands.Candy, "islands kept")
 	t.ok(s.data.stageVisited.Meadow_03 and s.data.chests.Meadow_01); t.eq(s.data.lastStage, "Candy_05")
 	t.ok(s.data.indexRewards.Meadow); t.eq(s.data.index.PuffBun.count, 3)
-	t.eq(s.data.lifetimeCoins, 0)
+	t.eq(s.data.lifetimeCoins, lifetime)
 	local seen = {}
 	for _, p in E.takePatches(s, NOW) do seen[p.path[1]] = true end
-	t.ok(seen.coins and seen.upgrades and seen.rebirths and not seen.stages)
-	s.data.coins = 1.2e9 - 1
-	t.eq(E.rebirth(s, ctx).code, "NotEnoughCoins", "second costs 1,200,000,000")
-	s.data.coins = 1.2e9
-	t.ok(E.rebirth(s, ctx).ok)
+	t.ok(seen.coins and seen.upgrades and seen.rebirths and seen.rebirthPerks and seen.incomePerSecond and not seen.stages)
+	local cost2 = Config.Economy.rebirth.costSchedule[2]
+	s.data.coins = cost2 - 1
+	t.eq(E.rebirth(s, ctx, "Luck").code, "NotEnoughCoins")
+	s.data.coins = cost2
+	local r2 = E.rebirth(s, ctx, "Luck")
+	t.ok(r2.ok); t.eq(r2.data.multiplier, 4); t.eq(s.data.rebirthPerks.Luck, 1); t.eq(s.data.rebirthPerks.Income, 1)
+	-- a maxed perk cannot be picked; the default falls through to the next perk that is not maxed
+	s.data.rebirthPerks.Luck = 10
+	s.data.coins = 1e300
+	t.eq(E.rebirth(s, ctx, "Luck").code, "MaxLevel")
+	s.data.rebirthPerks.Income = 20
+	local r3 = E.rebirth(s, ctx)
+	t.ok(r3.ok); t.eq(r3.data.perkId, "Paint")
+	-- endgame: rebirths repeat for ever, each dearer
+	t.ok(E.rebirthInfo(s).cost > Config.Economy.rebirth.costSchedule[3])
+end)
+
+t.test("rebirth perks feed income, luck, paint and pen capacity", function()
+	local s, ctx = newSession(), ctxAt(NOW)
+	tame(s, ctx, "Emberbrush")
+	local income, luck, paint, cap = E.incomePerSecond(s, NOW), E.luck(s, ctx), E.getUpgradeValue(s, "PaintStrength"), E.penCapacity(s)
+	s.data.rebirthPerks = { Income = 1, Luck = 2, Paint = 3, Pen = 2 }
+	t.near(E.incomePerSecond(s, NOW), income * 1.25, 1e-9)
+	t.near(E.luck(s, ctx), luck * 1.2, 1e-9)
+	t.near(E.luck(s, ctx, 100), 10, 0, "global cap kept")
+	t.near(E.getUpgradeValue(s, "PaintStrength"), paint * 1.3, 1e-9)
+	t.eq(E.penCapacity(s), cap + 2)
+	local info = E.rebirthInfo(s)
+	t.eq(info.open, false); t.eq(info.nextMultiplier, 2); t.eq(#info.perks, #Config.Economy.rebirth.perks)
+end)
+
+t.test("over capacity: the best penCapacity creatures earn, the rest rest (shown by restingUids)", function()
+	local s, ctx = newSession(), ctxAt(NOW)
+	for _ = 1, 8 do tame(s, ctx, "PuffBun") end
+	t.eq(#E.restingUids(s), 0)
+	-- an old save: 3 extra Emberbrush pushed in over capacity
+	for i = 1, 3 do
+		table.insert(s.data.pen, { uid = "e" .. i, creatureId = "Emberbrush", rarity = "Rare", finish = "None", tamedAt = 0, islandId = "Meadow", stageOrder = 1, petXp = 0 })
+	end
+	t.eq(#s.data.pen, 11); t.eq(E.penCapacity(s), 8)
+	t.eq(E.incomePerSecond(s, NOW), 3 * 6 + 5 * 1, "the 3 Rares and the 5 best Commons earn")
+	t.eq(#E.restingUids(s), 3)
+	s.passes.BiggerPen = true
+	t.eq(E.incomePerSecond(s, NOW), 3 * 6 + 8, "room again: everyone earns")
+	t.eq(#E.restingUids(s), 0)
 end)
 
 t.test("release pays 30 s of income and removes from pen, index stays", function()
 	local s, ctx = newSession(), ctxAt(NOW)
 	local r = tame(s, ctx, "Emberbrush")
+	s.data.coins = 0
 	local out = E.release(s, ctx, r.uid)
 	t.ok(out.ok); t.eq(out.data.coinsGained, 180); t.eq(s.data.coins, 180); t.eq(#s.data.pen, 0)
 	t.eq(s.data.index.Emberbrush.count, 1)
@@ -296,6 +353,7 @@ end)
 t.test("offline: computed on load, capped, claimable once", function()
 	local s, ctx = newSession(), ctxAt(NOW)
 	for _ = 1, 4 do tame(s, ctx, "PuffBun") end -- 4/s
+	s.data.coins = 0
 	s.data.lastOnlineAt = NOW - 3600
 	E.onLoad(s, ctx)
 	t.eq(s.data.offline.pendingCoins, 4 * 0.5 * 3600)

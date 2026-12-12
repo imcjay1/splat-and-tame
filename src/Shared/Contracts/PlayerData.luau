@@ -60,6 +60,10 @@ export type Data = {
 	-- pets (v2)
 	pets: { equipped: { string }, slots: number }, -- equipped CreatureUids (each in pen); slots from stage rewards (pass slots are not saved: Commerce owns the pass)
 
+	-- 12 Dec economy rework (additive, filled by fillMissing on load; no version bump)
+	rebirthPerks: { [string]: number }, -- Economy.rebirth.perks id -> level (one level per rebirth); kept across rebirths
+	indexMilestone: number, -- Index milestones already granted (every Economy.index.milestoneEvery species)
+
 	-- creatures
 	pen: { OwnedCreature },
 	index: { [string]: IndexEntry }, -- CreatureId -> entry
@@ -109,6 +113,8 @@ function PlayerData.default(now: number): Data
 		highestStage = 1,
 		lastStage = PlayerData.FIRST_STAGE,
 		pets = { equipped = {}, slots = 0 },
+		rebirthPerks = {},
+		indexMilestone = 0,
 		pen = {},
 		index = {},
 		pity = { sinceLegendary = 0 },
@@ -237,6 +243,19 @@ local function normalise(data: any)
 	if type(data.highestStage) ~= "number" or data.highestStage < 1 then
 		data.highestStage = 1
 	end
+	-- 12 Dec: perk levels are whole numbers >= 0 keyed by string; the milestone count is a whole number >= 0.
+	local perks: { [string]: number } = {}
+	if type(data.rebirthPerks) == "table" then
+		for k, v in data.rebirthPerks do
+			if type(k) == "string" and type(v) == "number" and v == v and v >= 1 then
+				perks[k] = math.floor(v)
+			end
+		end
+	end
+	data.rebirthPerks = perks
+	if type(data.indexMilestone) ~= "number" or data.indexMilestone ~= data.indexMilestone or data.indexMilestone < 0 then
+		data.indexMilestone = 0
+	end
 end
 
 -- Accepts nil (new player), an older version or the current version. Returns a valid Data.
@@ -264,7 +283,8 @@ function PlayerData.migrate(stored: any, now: number): Data
 end
 
 -- Rebirth (world spec 4.5.4, Cameron 11 Dec): resets coins and upgrade levels ONLY. Keeps islands,
--- stages, stageVisited, chests, highestStage, lastStage, pen, index, pets and pet XP. Economy calls this
+-- stages, stageVisited, chests, highestStage, lastStage, pen, index, pets and pet XP. (12 Dec: Economy then
+-- restores the upgrades in Economy.rebirth.keepUpgrades, i.e. Pen Space, and levels a rebirth perk.) Economy calls this
 -- from its rebirth handler (after checking the cost) and patches the returned ClientState paths.
 function PlayerData.resetForRebirth(d: Data, startCoins: number): { string }
 	d.coins = startCoins
@@ -287,6 +307,8 @@ export type ClientState = {
 	highestStage: number,
 	lastStage: string,
 	pets: { equipped: { string }, slots: number },
+	rebirthPerks: { [string]: number }, -- 12 Dec: perk id -> level
+	indexMilestone: number, -- 12 Dec: Index milestones granted so far
 	pen: { OwnedCreature },
 	index: { [string]: IndexEntry },
 	pity: { sinceLegendary: number },
@@ -325,6 +347,8 @@ function PlayerData.toClientState(
 		highestStage = d.highestStage,
 		lastStage = d.lastStage,
 		pets = { equipped = table.clone(d.pets.equipped), slots = d.pets.slots },
+		rebirthPerks = table.clone(d.rebirthPerks or {}),
+		indexMilestone = d.indexMilestone or 0,
 		pen = table.clone(d.pen),
 		index = table.clone(d.index),
 		pity = table.clone(d.pity),

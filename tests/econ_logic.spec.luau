@@ -208,12 +208,34 @@ t.test("pen capacity with and without BiggerPen", function()
 	t.eq(Costs.penCapacity(u, 12, false), 30)
 end)
 
-t.test("rebirth cost and multiplier", function()
-	-- Economy rebase (world spec 4.5.4): 2e8 x 6 ^ rebirths
-	t.eq(Costs.rebirthCost(Economy, 0), 2e8)
-	t.eq(Costs.rebirthCost(Economy, 2), 7.2e9)
+t.test("rebirth cost and multiplier (12 Dec: schedule, then endgameGrowth; income doubles)", function()
+	local r = Economy.rebirth
+	t.eq(Costs.rebirthCost(Economy, 0), r.costSchedule[1])
+	t.eq(Costs.rebirthCost(Economy, 1), r.costSchedule[2])
+	t.eq(Costs.rebirthCost(Economy, 2), r.costSchedule[3])
+	t.near(Costs.rebirthCost(Economy, 3), r.costSchedule[3] * r.endgameGrowth, 1)
+	t.near(Costs.rebirthCost(Economy, 5), r.costSchedule[3] * r.endgameGrowth ^ 3, r.costSchedule[3] * 1e-9)
 	t.eq(Costs.rebirthMultiplier(Economy, 0), 1)
-	t.eq(Costs.rebirthMultiplier(Economy, 4), 3)
+	t.eq(Costs.rebirthMultiplier(Economy, 1), 2)
+	t.eq(Costs.rebirthMultiplier(Economy, 4), 16)
+	-- each rebirth costs more than the one before, for ever
+	for n = 1, 30 do
+		t.ok(Costs.rebirthCost(Economy, n) > Costs.rebirthCost(Economy, n - 1), "rebirth " .. n)
+	end
+	-- the pre-rework formula is still the fallback without a schedule
+	local legacy = { rebirth = { baseCost = 2e8, costGrowth = 6, multiplierPerRebirth = 0.5 } }
+	t.eq(Costs.rebirthCost(legacy :: any, 2), 7.2e9)
+	t.eq(Costs.rebirthMultiplier(legacy :: any, 4), 3)
+end)
+
+t.test("rebirth perks: per level, capped at maxLevel, unknown or missing reads 0", function()
+	local perks = Economy.rebirth.perks
+	t.eq(Costs.perkBonus(perks, { Income = 2 }, "Income"), 0.5)
+	t.eq(Costs.perkBonus(perks, { Pen = 3 }, "Pen"), 3)
+	t.eq(Costs.perkBonus(perks, { Income = 999 }, "Income"), 0.25 * 20)
+	t.eq(Costs.perkBonus(perks, { Income = 0 / 0 }, "Income"), 0)
+	t.eq(Costs.perkBonus(perks, nil, "Income"), 0)
+	t.eq(Costs.perkBonus(perks, { Ghost = 4 }, "Ghost"), 0)
 end)
 
 t.test("income: creature, total, multipliers", function()

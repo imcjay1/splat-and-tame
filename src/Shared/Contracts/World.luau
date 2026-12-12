@@ -20,7 +20,7 @@ World.Folders = {
 World.IslandParts = {
 	SpawnZone = "SpawnZone", -- one or more invisible, non-colliding Parts; creatures spawn and wander inside
 	Gate = "Gate", -- part that blocks travel until the island is unlocked for that player
-	ArrivalPoint = "ArrivalPoint", -- where the Sky Ladder or launch pad drops the player (legacy grey-box world)
+	ArrivalPoint = "ArrivalPoint", -- legacy grey-box world only: where the retired Sky Ladder or launch pad dropped the player
 	Shell = "Shell", -- Model: underside, massif, rim (Persistent)
 	Landmark = "Landmark", -- Model (Atomic): LOD0 MeshParts + Col_* collision parts; attributes IslandId, LandmarkId, PartCount
 	LandmarkFar = "LandmarkFar", -- Model (Persistent): one far MeshPart L_<Landmark>_Far; client hides it while Landmark is fully streamed in (assets/kit/assemblies/L_*.json loading block)
@@ -59,7 +59,7 @@ World.PlotParts = {
 	Pen = "Pen", -- Part: pen floor; pen creatures wander on top of it
 	StartSpawnZone = "StartSpawnZone", -- Part: where the first-tame Common appears (15 studs from spawn)
 	Stands = "Stands", -- Folder: one Model per upgrade stand
-	LadderToNext = "SkyLadder", -- Model: opens to the next island
+	LadderToNext = "SkyLadder", -- legacy: the Sky Ladder is retired (world spec 3.3); islands open through their stage 1 gate
 }
 
 -- CollectionService tags

@@ -27,13 +27,37 @@ Services.Logic = {
 		"upgradeValue(upgrade: Upgrade, level: number) -> number",
 		"upgradeCost(upgrade: Upgrade, level: number) -> number -- cost to reach `level` from level-1",
 		"rebirthCost(economy, rebirths: number) -> number",
-		"rebirthMultiplier(economy, rebirths: number) -> number",
+		"rebirthMultiplier(economy, rebirths: number) -> number -- x2 per rebirth since 12 Dec (multiplierGrowth)",
+		"perkBonus(perks, levels, perkId) -> number -- 12 Dec rebirth perks",
 		"penCapacity(upgrade: Upgrade, level: number, biggerPenPass: boolean) -> number",
 	},
 	Income = {
 		"creatureIncome(creature: Creature, finish: Finish) -> number",
 		"total(pen: {OwnedCreature}, creatureById, finishById, multipliers: { rebirth: number, doubleCoins: boolean, invite: boolean, indexBoost: number }) -> number",
 		"offline(incomePerSecond: number, secondsAway: number, economy) -> (coins: number, seconds: number)",
+	},
+	-- 12 Dec economy rework (additive)
+	Progress = {
+		"nextGateCoins(stages, order, economy) -> number -- the gate rewards are a fraction of",
+		"firstEntryCoins(stage, reward, stages, economy, incomePerSecond?) -> number -- exact first-entry coins",
+		"chestCoins(stage, stages, economy) -> number",
+		"chestCounts(stages, chests) -> { [IslandId | 'all']: { found, opened, total } }",
+		"nextRewards(stages, highestStage, limit?) -> { { stageId, order, stagesAway, kinds: { string } } } -- non-coin rewards ahead",
+		"indexStatus(creatures, index, economy) -> { species, total, reached, nextAt?, nextReward? }",
+		"milestoneList(creatures, index, economy) -> { { id, need, have, done, kind, reward } }",
+		"indexRewardBase / firstCatchCoins / milestoneCoins / milestoneReward -- Index reward maths",
+	},
+	Spawning = {
+		"maxAlive(base, playersPresent, economy.spawn) -> number",
+		"respawnSeconds(base, playersPresent, economy.spawn) -> number",
+		"forStage(stage, playersPresent, economy.spawn) -> (maxAlive, respawnSeconds) -- Creatures: per-stage caps scaled by players present",
+	},
+	Pen = {
+		"earningSet(pen, capacity, incomeOf) -> { [CreatureUid]: true } -- over capacity only the best `capacity` earn; the rest rest",
+	},
+	EggShop = {
+		"podStageOrder(poolIsland, highestStage, offset, ranges) -> number",
+		"applyProgress(slots, highestStage, offset, ranges, nextGate, shop) -- hub prices follow progress",
 	},
 }
 
@@ -74,6 +98,10 @@ Services.DataService = {
 	"getPetBuffs(player: Player) -> { [PetTrait]: number } -- Speed and Reach are read by World (walk speed) and Blaster server checks (range)",
 	"markAlphaTamed(player: Player, stageId: StageId) -- persists data.alphasTamed[stageId] = true (PlayerData v2 field, default {}); Creatures stops re-offering that Alpha",
 	"isAlphaTamed(player: Player, stageId: StageId) -> boolean",
+	-- 12 Dec economy rework
+	"getProgress(player: Player) -> { chests: { [IslandId | 'all']: { found, opened, total } }, index: { species, total, reached, nextAt?, nextReward? }, milestones: { { id, need, have, done, kind, reward } }, nextRewards: { { stageId, order, stagesAway, kinds } }, resting: { CreatureUid } }? -- the same numbers the client gets from Shared/Logic/Progress",
+	"getRebirthInfo(player: Player) -> { rebirths, cost, open, multiplier, nextMultiplier, perks: { { id, level, maxLevel, perLevel } }, defaultPerk, keepUpgrades }?",
+	"stageRewardCoins(stageId: StageId) -> { firstEntry: number, chest: number } -- exact coin rewards (fractions of the next gate)",
 }
 
 -- ServerScriptService.Server.World.WorldService (owner: World systems)

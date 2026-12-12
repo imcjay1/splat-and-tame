@@ -18,8 +18,9 @@ export type Cfg = {
 	traits: { string },
 	slotsMax: number,
 	passSlots: number,
+	islandTier: { [string]: number }?, -- IslandId -> trait multiplier for creatures tamed there (12 Dec)
 }
-export type PetEntry = { trait: string, rarity: string, finish: string, level: number }
+export type PetEntry = { trait: string, rarity: string, finish: string, level: number, islandId: string? }
 export type Progress = { level: number, xpIntoLevel: number, xpToNext: number, maxed: boolean }
 export type StageRow = { order: number, id: string, firstEntry: { { kind: string } } }
 
@@ -93,14 +94,29 @@ function PetMath.addXp(xp: any, gain: number, cfg: Cfg): (number, number, number
 	return new, PetMath.levelOf(old, cfg), PetMath.levelOf(new, cfg)
 end
 
-function PetMath.traitValue(rarity: string, finish: string, level: number, cfg: Cfg): number
+-- Island tier (Config.Pets.islandTier): a pet from a later island is stronger, so better islands give
+-- better pets. Unknown or missing islands read as 1.
+function PetMath.islandTier(islandId: string?, cfg: Cfg): number
+	local tiers = cfg.islandTier
+	if tiers == nil or islandId == nil then
+		return 1
+	end
+	local v = tiers[islandId]
+	if type(v) ~= "number" or v ~= v or v <= 0 then
+		return 1
+	end
+	return v
+end
+
+-- islandId (optional, where the creature was tamed) applies the island tier; leaving it out gives tier 1.
+function PetMath.traitValue(rarity: string, finish: string, level: number, cfg: Cfg, islandId: string?): number
 	local base = cfg.traitBase[rarity]
 	local mult = cfg.finishMultiplier[finish] or cfg.finishMultiplier["None"] or 1
 	if base == nil then
 		return 0
 	end
 	local lv = math.max(1, math.min(cfg.maxLevel, math.floor(level)))
-	return base * mult * (1 + cfg.levelBonus * (lv - 1))
+	return base * mult * (1 + cfg.levelBonus * (lv - 1)) * PetMath.islandTier(islandId, cfg)
 end
 
 -- Pets' name for totalXpForLevel.
@@ -136,7 +152,7 @@ end
 function PetMath.sumPets(pets: { PetEntry }, cfg: Cfg): { [string]: number }
 	local entries: { Entry } = {}
 	for _, p in pets do
-		table.insert(entries, { trait = p.trait, value = PetMath.traitValue(p.rarity, p.finish, p.level, cfg) })
+		table.insert(entries, { trait = p.trait, value = PetMath.traitValue(p.rarity, p.finish, p.level, cfg, p.islandId) })
 	end
 	return PetMath.sumBuffs(entries, cfg)
 end

@@ -41,11 +41,13 @@ local Logic = {
 	Prng = require(LogicFolder:WaitForChild("Prng")),
 	Gates = require(LogicFolder:WaitForChild("Gates")),
 	PetMath = require(LogicFolder:WaitForChild("PetMath")),
+	Progress = require(LogicFolder:WaitForChild("Progress")),
 }
 
 local E = Engine.create({ Config = Config, Logic = Logic, PlayerData = PlayerData })
 
-local AUTOSAVE_SECONDS = 60
+local AUTOSAVE_SECONDS = 60 -- also the session-lock heartbeat (SessionLock.HEARTBEAT_SECONDS)
+assert(AUTOSAVE_SECONDS <= SessionLock.HEARTBEAT_SECONDS, "autosave must refresh the session lock at least every HEARTBEAT_SECONDS")
 local LOAD_ATTEMPTS = 6
 local SAVE_ATTEMPTS = 5
 local CLOSE_WAIT_SECONDS = 25
@@ -346,27 +348,40 @@ end
 
 local function loadProfile(player: Player)
 	local loaded: any = nil
-	local ok, err = Retry.run(LOAD_ATTEMPTS, 1, task.wait, function()
-		if not player.Parent then
-			return false, "Fatal: player left"
-		end
-		local reason: string? = nil
-		local success, e = StoreAdapter.update(keyFor(player), function(old: any)
-			local rec, why = SessionLock.acquire(old, JOB_ID, os.time())
-			reason = why
-			if rec then
-				loaded = rec
+	-- A live lock from another server (usually one that crashed) is waited out: retry until the lock is
+	-- stale (SessionLock.LOAD_WAIT_SECONDS outlasts STALE_SECONDS), instead of kicking after ~30 s.
+	local deadline = os.time() + SessionLock.LOAD_WAIT_SECONDS
+	local ok, err
+	while true do
+		local lockedRec: any = nil
+		ok, err = Retry.run(LOAD_ATTEMPTS, 1, task.wait, function()
+			if not player.Parent then
+				return false, "Fatal: player left"
 			end
-			return rec
+			local reason: string? = nil
+			local success, e = StoreAdapter.update(keyFor(player), function(old: any)
+				local rec, why = SessionLock.acquire(old, JOB_ID, os.time())
+				reason = why
+				if rec then
+					loaded = rec
+				else
+					lockedRec = old
+				end
+				return rec
+			end)
+			if not success then
+				return false, e
+			end
+			if reason == "Locked" then
+				return false, "Fatal: locked by another server"
+			end
+			return true, loaded
 		end)
-		if not success then
-			return false, e
+		if ok or err ~= "Fatal: locked by another server" or os.time() >= deadline or not player.Parent then
+			break
 		end
-		if reason == "Locked" then
-			return false, "Locked by another server"
-		end
-		return true, loaded
-	end)
+		task.wait(SessionLock.retryAfter(lockedRec, os.time()))
+	end
 
 	if not ok then
 		if err ~= "Fatal: player left" then
@@ -894,6 +909,44 @@ function DataService.devState(player: Player): { [string]: any }?
 		tames = s.data.stats.tames,
 		incomePerSecond = E.incomePerSecond(s, os.time()),
 	}
+end
+
+------------------------------------------------------------------------------- 12 Dec economy rework
+-- Progress for UI panels and other roles: chests per island, Index milestones, the next non-coin rewards
+-- and resting (over-capacity) creatures. The client computes the same from Shared/Logic/Progress.
+function DataService.getProgress(player: Player): { [string]: any }?
+	local s = loadedSession(player)
+	if not s then
+		return nil
+	end
+	local d = s.data
+	return {
+		chests = Logic.Progress.chestCounts(Config.Stages, d.chests),
+		index = Logic.Progress.indexStatus(Config.Creatures, d.index, Config.Economy),
+		milestones = Logic.Progress.milestoneList(Config.Creatures, d.index, Config.Economy),
+		nextRewards = Logic.Progress.nextRewards(Config.Stages, d.highestStage, 3),
+		resting = E.restingUids(s),
+	}
+end
+
+function DataService.getRebirthInfo(player: Player): { [string]: any }?
+	local s = loadedSession(player)
+	return if s then E.rebirthInfo(s) else nil
+end
+
+-- Exact coin rewards of a stage (fractions of the next gate; the same for every player).
+function DataService.stageRewardCoins(stageId: string): { firstEntry: number, chest: number }
+	local stage = Config.StageById[stageId]
+	if not stage then
+		return { firstEntry = 0, chest = 0 }
+	end
+	local fe = 0
+	for _, r in stage.firstEntry do
+		if r.kind == "Coins" then
+			fe += Logic.Progress.firstEntryCoins(stage, r, Config.Stages, Config.Economy, 0)
+		end
+	end
+	return { firstEntry = fe, chest = Logic.Progress.chestCoins(stage, Config.Stages, Config.Economy) }
 end
 
 -- Extra: Engine and context for Handlers and Travel (same role, same folder).

@@ -3,7 +3,8 @@
 -- +2 slots pass). Fusion and evolution come after launch. Pure data; the maths lives in
 -- Shared/Logic/PetMath (Economy), equip and follow in Server/Pets and Client/Pets (Pets).
 --
--- Trait value of one pet = traitBase[rarity] x finishMultiplier[finish] x (1 + levelBonus x (level - 1)).
+-- Trait value of one pet = traitBase[rarity] x finishMultiplier[finish] x (1 + levelBonus x (level - 1))
+--   x islandTier[island it was tamed on] (12 Dec).
 -- Equipped pets' values add up per trait, then caps[trait] applies. Example: 3 Epic Paint pets at
 -- level 10 give 3 x 0.12 x 1.36 = +0.49 paint (+49%).
 -- Traits: Paint = paint per hit, Coins = all income including offline, Luck = multiplies luck (the
@@ -33,6 +34,7 @@ export type PetsConfig = {
 	groundSampleSeconds: number, -- ground raycast interval
 	walkClipSpeed: number, -- Walk clip above this speed (studs/s), Idle below
 	heightCap: { [string]: number }, -- RarityId -> max pet height in studs
+	islandTier: { [string]: number }, -- 12 Dec: IslandId (where tamed) -> trait multiplier; later islands give better pets
 }
 
 local Pets: PetsConfig = {
@@ -55,6 +57,9 @@ local Pets: PetsConfig = {
 	groundSampleSeconds = 0.2,
 	walkClipSpeed = 2,
 	heightCap = { Common = 3.5, Uncommon = 3.5, Rare = 3.5, Epic = 3.5, Legendary = 4.5, Mythic = 6, Secret = 6 },
+	-- A Thunderhead Epic Paint pet at level 10 is 0.12 x 1.36 x 1.6 = +26% where a Puffmeadow one is +16%.
+	-- The caps below are unchanged, so tiers speed up reaching them rather than raising them.
+	islandTier = { Home = 1, Meadow = 1, Candy = 1.2, Crystal = 1.4, Storm = 1.6 },
 }
 
 return Pets
