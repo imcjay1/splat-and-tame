@@ -198,6 +198,46 @@ function AnalyticsLogic.cleanValue(v: any): number?
 	return nil
 end
 
+------------------------------------------------------------------------ retention funnel (12 Dec)
+-- Island 2 to 4 reached = the first stage of Candy, Crystal and Storm opening. Names are Analytics.Funnel entries.
+AnalyticsLogic.ISLAND_FUNNEL = { Candy = "Island2Reached", Crystal = "Island3Reached", Storm = "Island4Reached" } :: { [string]: string }
+-- The player attribute World/Glider sets when a glide starts (Glider.Attributes.Start). A change to a value
+-- (not nil) is a flight; clearing it at the end is not.
+AnalyticsLogic.GLIDE_ATTRIBUTE = "GlideStart"
+
+-- Whether a funnel step is the once-ever kind that is tracked in PlayerData.firsts.
+function AnalyticsLogic.isFirstsStep(step: { [string]: any }?): boolean
+	return step ~= nil and step.once == "firsts"
+end
+
+-- "<n>m": the label of a session bucket (minutes). A session below the first bucket is "0m".
+function AnalyticsLogic.bucketLabel(bucket: number): string
+	return string.format("%dm", math.max(0, math.floor(bucket)))
+end
+
+-- The highest bucket a session of `minutes` has passed (0 when none).
+function AnalyticsLogic.bucketFor(minutes: number, buckets: { number }): number
+	local out = 0
+	for _, b in buckets do
+		if minutes >= b then
+			out = b
+		end
+	end
+	return out
+end
+
+-- Buckets newly passed since `lastBucket` (the highest already logged, 0 = none), in order. A long gap between
+-- checks (a hitch, a throttled server) logs every bucket it crossed, each exactly once.
+function AnalyticsLogic.newBuckets(minutes: number, lastBucket: number, buckets: { number }): { number }
+	local out: { number } = {}
+	for _, b in buckets do
+		if b > lastBucket and minutes >= b then
+			table.insert(out, b)
+		end
+	end
+	return out
+end
+
 function AnalyticsLogic.minutes(seconds: number): number
 	return math.floor(math.max(0, seconds) / 6 + 0.5) / 10 -- one decimal
 end

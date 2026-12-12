@@ -134,7 +134,7 @@ local function applyLayout()
 	Ui.setLayout(info)
 	uiScale.Scale = info.scale
 	root.Size = UDim2.fromScale(1 / info.scale, 1 / info.scale)
-	local rects = Layout.hud(info, Hud.buttonCount())
+	local rects = Layout.hud(info, Hud.buttonCount(), { quest = true })
 	Hud.applyLayout(info, rects)
 	Toasts.applyLayout(rects.toasts, rects.toastRows)
 	Banners.applyLayout(info)
@@ -165,6 +165,9 @@ local function currentIslandTab(): number
 end
 Hud.onButton("map", function()
 	Panels.open("map", { tab = currentIslandTab() })
+end)
+Hud.onButton("quests", function()
+	Panels.open("quests")
 end)
 Hud.onButton("continue", function()
 	StageActions.continue()
@@ -354,7 +357,7 @@ local function seatToasts()
 		return
 	end
 	local info = Layout.compute(size.X, size.Y, UserInputService.TouchEnabled, nil)
-	local rects = Layout.hud(info, Hud.buttonCount())
+	local rects = Layout.hud(info, Hud.buttonCount(), { quest = true })
 	local bottom = Panels.bandsBottom()
 	if bottom then
 		local r, rows = Layout.toastsOverPanel(info, rects, bottom)

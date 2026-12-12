@@ -10,7 +10,7 @@
 -- ctx = { now: number, rng: () -> number, nextUid: () -> string, paintStorm: boolean }
 
 type Dict = { [string]: any }
-export type Deps = { Config: any, Logic: any, PlayerData: any }
+export type Deps = { Config: any, Logic: any, PlayerData: any, QuestFlow: any? } -- QuestFlow: 12 Dec quests, optional (no hooks without it)
 export type ActionResult = { ok: boolean, code: string, data: any? }
 
 local Engine = {}
@@ -92,6 +92,20 @@ function Engine.create(deps: Deps)
 	end
 	local function notify(s: Dict, key: string, params: Dict?)
 		table.insert(s.queue.notifies, { key = key, params = params })
+	end
+
+	-- 12 Dec quests: session glue in QuestFlow, hooked below at the few places a quest can advance (`if Q then`).
+	local Q: any = nil
+	if deps.QuestFlow ~= nil and Config.Quests ~= nil and L.Quests ~= nil then
+		Q = deps.QuestFlow.create({
+			Config = Config, Logic = L, E = E, touch = touch, emit = emit, notify = notify,
+			nextGate = function(order: number): number
+				return L.Progress.nextGateCoins(Config.Stages, order, Config.Economy)
+			end,
+			slotLimit = function(s: Dict): number
+				return L.PetMath.slotLimit(s.data.pets.slots, s.passes[Config.Pets.passProductId] == true, Config.Pets)
+			end,
+		})
 	end
 
 	-- Returns true if the step moved forward (and queues it for the analytics logger).
@@ -249,6 +263,9 @@ function Engine.create(deps: Deps)
 			touch(s, "coins")
 		end
 		emit(s, "CoinsChanged", { coins = d.coins, delta = amount, reason = reason })
+		if Q then
+			Q.onCoins(s, amount, reason)
+		end
 	end
 
 	local function spend(s: Dict, amount: number, reason: string)
@@ -284,6 +301,9 @@ function Engine.create(deps: Deps)
 		end
 		if d.stats.playSeconds >= 600 then
 			E.funnel(s, Engine.Funnel.TenMinutesPlayed)
+		end
+		if Q then
+			Q.tick(s, ctx)
 		end
 		return gained
 	end
@@ -593,6 +613,9 @@ function Engine.create(deps: Deps)
 			E.funnel(s, Engine.Funnel.FirstFlockTame)
 		end
 		emit(s, "CreatureTamed", { result = result })
+		if Q then
+			Q.onTame(s, result, input)
+		end
 		return result
 	end
 
@@ -808,6 +831,9 @@ function Engine.create(deps: Deps)
 		if #ups > 0 then
 			s.petBuffs = E.computePetBuffs(s)
 			touch(s, "petBuffs")
+			if Q then
+				Q.onPetLevels(s, #ups)
+			end
 		end
 		return ups
 	end
@@ -884,6 +910,9 @@ function Engine.create(deps: Deps)
 			end
 		end
 		notify(s, "StageFirstEntry", { stageId = stageId })
+		if Q then
+			Q.onVisit(s)
+		end
 		return { firstVisit = true, reward = reward }
 	end
 
@@ -907,6 +936,9 @@ function Engine.create(deps: Deps)
 		touch(s, "chests")
 		E.addCoins(s, ctx, coins, "Chest")
 		notify(s, "ChestFound", { stageId = stageId, coins = coins })
+		if Q then
+			Q.onChest(s)
+		end
 		return ok({ stageId = stageId, coins = coins })
 	end
 
@@ -924,6 +956,15 @@ function Engine.create(deps: Deps)
 		if tamed[stageId] ~= true then
 			tamed[stageId] = true
 			touch(s, "alphasTamed")
+			-- 12 Dec: analytics (first Alpha ever) and quests hear about it once per stage.
+			local count = 0
+			for _ in tamed do
+				count += 1
+			end
+			emit(s, "AlphaTamed", { stageId = stageId, first = count == 1 })
+			if Q then
+				Q.onAlpha(s)
+			end
 		end
 	end
 
@@ -1003,9 +1044,19 @@ function Engine.create(deps: Deps)
 		if #list > limit then
 			return fail("NoSlot")
 		end
+		local before = equippedSet(s)
+		local added = 0
+		for _, uid in list do
+			if not before[uid] then
+				added += 1
+			end
+		end
 		s.data.pets.equipped = list
 		touch(s, "pets")
 		applyPetBuffs(s, E.computePetBuffs(s))
+		if Q and added > 0 then
+			Q.onEquip(s, added)
+		end
 		return ok({ equipped = table.clone(list) })
 	end
 
@@ -1071,6 +1122,9 @@ function Engine.create(deps: Deps)
 		local earned = L.PetMath.slotsEarned(d.stageVisited, Config.Stages, Config.Pets)
 		if earned > d.pets.slots then
 			d.pets.slots = earned
+		end
+		if Q then
+			Q.onLoad(s, ctx)
 		end
 		if d.lastOnlineAt > 0 then
 			local away = math.max(0, ctx.now - d.lastOnlineAt)
@@ -1213,6 +1267,32 @@ function Engine.create(deps: Deps)
 		return ok({ rebirths = d.rebirths, multiplier = mult, perkId = perk, perkLevel = if perk then d.rebirthPerks[perk] else nil })
 	end
 
+	-- 12 Dec quests: claim a finished quest (the ClaimQuest remote and DataService.claimQuest).
+	function E.claimQuest(s: Dict, ctx: Dict, questId: any): ActionResult
+		if Q == nil then
+			return fail("Invalid")
+		end
+		return Q.claim(s, ctx, questId)
+	end
+
+	-- 12 Dec analytics firsts: true the first time ever for this key (saved in data.firsts, never sent to the
+	-- client). AnalyticsService logs each retention-funnel step once through it.
+	function E.markFirst(s: Dict, key: any): boolean
+		if type(key) ~= "string" or #key == 0 or #key > 40 then
+			return false
+		end
+		local firsts = s.data.firsts
+		if type(firsts) ~= "table" then
+			firsts = {}
+			s.data.firsts = firsts
+		end
+		if firsts[key] == true then
+			return false
+		end
+		firsts[key] = true
+		return true
+	end
+
 	function E.setSetting(s: Dict, key: string, value: boolean)
 		if SETTINGS[key] == true and type(value) == "boolean" then
 			s.data.settings[key] = value
@@ -1234,7 +1314,7 @@ function Engine.create(deps: Deps)
 		for _, path in {
 			"coins", "rebirths", "upgrades", "islands", "indexRewards", "stages", "stageVisited", "chests",
 			"highestStage", "lastStage", "pets", "pen", "index", "pity", "daily", "boosts", "offline", "stats",
-			"settings", "petBuffs", "rebirthPerks", "indexMilestone",
+			"settings", "petBuffs", "rebirthPerks", "indexMilestone", "quests",
 		} do
 			touch(s, path)
 		end

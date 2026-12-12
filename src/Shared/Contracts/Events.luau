@@ -39,6 +39,8 @@ Events.Names = {
 	PetEquipped = "PetEquipped", -- Pets.     { player, uid, equipped: boolean }
 	PetLevelUp = "PetLevelUp", -- Pets.     { player, uid, level }
 	AlphaSpawned = "AlphaSpawned", -- Creatures. { player, stageId, uid }
+	AlphaTamed = "AlphaTamed", -- Economy (12 Dec). { player, stageId, first: boolean } first = the player's first Alpha ever
+	QuestClaimed = "QuestClaimed", -- Economy (12 Dec). { player, questId, kind, coins, totalClaimed }
 
 	-- client bus
 	StateChanged = "StateChanged", -- client state store. { path: {string}, value }
@@ -64,6 +66,7 @@ Events.CoinReason = {
 	StageReward = "StageReward", -- source (first-entry Coins reward)
 	Chest = "Chest", -- source (Paint Chest)
 	StageEgg = "StageEgg", -- sink (altar egg)
+	Quest = "Quest", -- source (a claimed quest, 12 Dec); never counts toward an earn-coins quest
 }
 
 -- Announcement kinds for the Announcement remote: data shape per kind.

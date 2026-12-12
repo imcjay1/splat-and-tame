@@ -30,6 +30,7 @@ export type Config = {
 	Stages: { any },
 	Pets: any,
 	Badges: { any },
+	Quests: any?, -- 12 Dec quests (absent in configs built before it)
 }
 
 local function relClose(a: number, b: number, tol: number): boolean
@@ -790,6 +791,45 @@ function Schema.validate(c: Config): { string }
 					err("Stages.%s: needs a rebirth but rebirth opens at stage %d", st.id, minStage)
 				end
 			end
+		end
+	end
+
+	-- Quests (12 Dec)
+	local q: any = c.Quests
+	if q ~= nil then
+		if not (type(q.slots) == "number" and q.slots >= 1 and q.slots <= 6) then
+			err("Quests.slots must be 1..6")
+		end
+		if not (type(q.dailyClaimCap) == "number" and q.dailyClaimCap >= q.slots) then
+			err("Quests.dailyClaimCap must be at least slots")
+		end
+		local kinds = { Tame = true, Chest = true, EquipPet = true, EarnCoins = true, VisitStage = true, PetLevel = true, Alpha = true }
+		local needs = { chest = true, equip = true, income = true, visit = true, species = true, levelable = true, alpha = true }
+		local seenQ: { [string]: boolean } = {}
+		for _, d in q.pool do
+			if seenQ[d.id] then
+				err("Quests.pool: duplicate id %s", tostring(d.id))
+			end
+			seenQ[d.id] = true
+			if not kinds[d.kind] then
+				err("Quests.%s: unknown kind %s", tostring(d.id), tostring(d.kind))
+			end
+			local tier = q.tiers[d.tier]
+			if tier == nil or not (tier.fraction >= 0.08 and tier.fraction <= 0.15) then
+				err("Quests.%s: tier %s must exist with a coin fraction of 8 to 15 percent", tostring(d.id), tostring(d.tier))
+			end
+			if not (type(d.weight) == "number" and d.weight > 0) then
+				err("Quests.%s: weight must be > 0", tostring(d.id))
+			end
+			if d.needs ~= nil and not needs[d.needs] then
+				err("Quests.%s: unknown needs %s", tostring(d.id), tostring(d.needs))
+			end
+			if d.coinsFraction == nil and not (d.target and d.target.min >= 1 and d.target.max >= d.target.min) then
+				err("Quests.%s: needs target { min, max } or coinsFraction", tostring(d.id))
+			end
+		end
+		if q.petXpBonus == nil or q.petXpBonus.easy == nil or q.petXpBonus.medium == nil or q.petXpBonus.hard == nil then
+			err("Quests.petXpBonus needs easy, medium and hard")
 		end
 	end
 

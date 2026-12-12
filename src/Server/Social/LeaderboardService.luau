@@ -35,6 +35,8 @@ local lastGood: { Logic.Row }? = nil
 local names: { [number]: string } = {}
 local boards: { [Instance]: { gui: SurfaceGui, rows: { { left: TextLabel, right: TextLabel } }, status: TextLabel } } = {}
 local failures = 0
+local probed = false -- Studio only: the one probe of the ordered store has run
+local offline = false -- the probe failed: no store call is made for the rest of the session (no repeating 502s)
 local warned: { [string]: boolean } = {}
 
 local function warnOnce(key: string, msg: string)
@@ -45,6 +47,9 @@ local function warnOnce(key: string, msg: string)
 end
 
 local function getStore(): OrderedDataStore?
+	if offline then
+		return nil
+	end
 	if store then
 		return store
 	end
@@ -55,6 +60,19 @@ local function getStore(): OrderedDataStore?
 		store = res :: OrderedDataStore
 	else
 		warnOnce("store", "ordered store unavailable: " .. tostring(res))
+		return nil
+	end
+	-- Studio without API access: probe once, say so once, then stay quiet (the way StoreAdapter does)
+	if Logic.shouldProbe(RunService:IsStudio(), probed) then
+		probed = true
+		local probeOk, probeErr = pcall(function()
+			return (store :: OrderedDataStore):GetSortedAsync(false, 1):GetCurrentPage()
+		end)
+		if not probeOk then
+			offline = true
+			store = nil
+			warnOnce("offline", "leaderboard offline in Studio, no DataStore access (" .. tostring(probeErr) .. ")")
+		end
 	end
 	return store
 end
@@ -159,6 +177,8 @@ local function screenPart(model: Instance): BasePart?
 	return plate
 end
 
+local nameOf: (number) -> string -- defined below; buildBoard uses it for the saved rows
+
 local function buildBoard(model: Instance)
 	if boards[model] then
 		return
@@ -210,7 +230,7 @@ local function buildBoard(model: Instance)
 	end
 end
 
-local function nameOf(userId: number): string
+function nameOf(userId: number): string
 	local cached = names[userId]
 	if cached then
 		return cached
@@ -245,6 +265,9 @@ end
 local function refresh(): boolean
 	local s = getStore()
 	if not s then
+		if offline then
+			paint({}, Logic.OFFLINE_NOTE)
+		end
 		return false
 	end
 	local ok, res = pcall(function()
@@ -341,7 +364,7 @@ function LeaderboardService.start()
 			else
 				failures += 1
 			end
-			task.wait(Logic.nextDelay(failures))
+			task.wait(if offline then Logic.OFFLINE_RETRY else Logic.nextDelay(failures))
 		end
 	end)
 end

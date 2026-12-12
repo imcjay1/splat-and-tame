@@ -39,6 +39,8 @@ for _, f in Contract.Funnel do
 end
 
 local sessionStart: { [number]: number } = {} -- userId -> os.clock() at join
+local sessionBucket: { [number]: number } = {} -- userId -> highest session-length bucket already logged
+local glideConn: { [number]: RBXScriptConnection } = {}
 local sessionTames: { [number]: number } = {}
 local sessionEnded: { [number]: boolean } = {}
 
@@ -144,6 +146,24 @@ function AnalyticsService.funnel(player: Player, stepName: string)
 	end
 end
 
+-- Retention funnel steps (Analytics.Funnel entries with once = "firsts", 12 Dec): each is logged once per player
+-- EVER, however many sessions it takes. DataService.markFirst keeps the marker in the save (PlayerData.firsts);
+-- they can happen in any order, so they do not touch the ordered funnelStep high-water mark.
+function AnalyticsService.first(player: Player, stepName: string)
+	if not Logic.isFirstsStep(funnelByName[stepName]) then
+		warnOnce("first:" .. tostring(stepName), "'" .. tostring(stepName) .. "' is not a once-ever funnel step")
+		return
+	end
+	local ds = getData()
+	if ds == nil or ds.markFirst == nil then
+		return
+	end
+	local ok, isFirst = pcall(ds.markFirst, player, stepName)
+	if ok and isFirst == true then
+		AnalyticsService.funnel(player, stepName)
+	end
+end
+
 function AnalyticsService.custom(player: Player, name: string, value: number, fields: { string }?)
 	local spec = Contract.Custom[name]
 	if spec == nil then
@@ -217,16 +237,42 @@ local function endSession(player: Player)
 			funnelStep = d.funnelStep or 0
 		end
 	end
-	AnalyticsService.custom(player, "SessionEnd", sessionMinutes(player), {
+	local minutes = sessionMinutes(player)
+	AnalyticsService.custom(player, "SessionEnd", minutes, {
 		tostring(sessionTames[uid] or 0),
 		tostring(funnelStep),
+		Logic.bucketLabel(Logic.bucketFor(minutes, Contract.SessionBuckets)),
 	})
+end
+
+-- Session length buckets (Analytics.SessionBuckets): logged live as each is passed, so a crash or a closed tab
+-- still leaves the length behind. Checked every 10 s; a late check logs every bucket crossed, once each.
+local function checkBuckets()
+	for uid, t0 in sessionStart do
+		local player = Players:GetPlayerByUserId(uid)
+		if player ~= nil and not sessionEnded[uid] then
+			local minutes = Logic.minutes(os.clock() - t0)
+			for _, b in Logic.newBuckets(minutes, sessionBucket[uid] or 0, Contract.SessionBuckets) do
+				sessionBucket[uid] = b
+				AnalyticsService.custom(player, "SessionBucket", b, { Logic.bucketLabel(b) })
+			end
+		end
+	end
 end
 
 local function onPlayerAdded(player: Player)
 	sessionStart[player.UserId] = os.clock()
+	sessionBucket[player.UserId] = 0
 	sessionTames[player.UserId] = 0
 	sessionEnded[player.UserId] = nil
+	-- First glider flight: World/Glider sets this attribute when a glide starts (no World edit needed).
+	glideConn[player.UserId] = player:GetAttributeChangedSignal(Logic.GLIDE_ATTRIBUTE):Connect(function()
+		if player:GetAttribute(Logic.GLIDE_ATTRIBUTE) ~= nil then
+			safe("firstGlide", function()
+				AnalyticsService.first(player, "FirstGliderFlight")
+			end)
+		end
+	end)
 end
 
 local function onPlayerRemoving(player: Player)
@@ -240,8 +286,14 @@ local function onPlayerRemoving(player: Player)
 		Logic.forgetLimiter(perNameLimiter, tostring(uid) .. ":" .. name)
 	end
 	sessionStart[uid] = nil
+	sessionBucket[uid] = nil
 	sessionTames[uid] = nil
 	sessionEnded[uid] = nil
+	local conn = glideConn[uid]
+	if conn ~= nil then
+		conn:Disconnect()
+		glideConn[uid] = nil
+	end
 end
 
 ------------------------------------------------------------------------ remotes
@@ -307,6 +359,31 @@ local function subscribe()
 	bus(N.IslandUnlocked, function(p)
 		local isl = (Config :: any).IslandById[p.islandId]
 		rawProgression(p.player, Contract.Progression.IslandReached, if isl then isl.order else 0, tostring(p.islandId))
+		local step = Logic.ISLAND_FUNNEL[tostring(p.islandId)]
+		if step ~= nil then
+			AnalyticsService.first(p.player, step)
+		end
+	end)
+
+	-- 12 Dec retention funnel: first pet equip, first chest, first Alpha, first rebirth, first quest claimed
+	-- (island 2 to 4 above, first glider flight on the player attribute in onPlayerAdded).
+	bus(N.PetEquipped, function(p)
+		if p.equipped == true then
+			AnalyticsService.first(p.player, "FirstPetEquip")
+		end
+	end)
+	bus(N.ChestOpened, function(p)
+		AnalyticsService.first(p.player, "FirstChestFound")
+	end)
+	bus(N.AlphaTamed, function(p)
+		AnalyticsService.first(p.player, "FirstAlphaTamed")
+	end)
+	bus(N.QuestClaimed, function(p)
+		AnalyticsService.custom(p.player, "QuestClaimed", p.coins, { tostring(p.kind), tostring(p.tier), tostring(p.totalClaimed) })
+		AnalyticsService.first(p.player, "FirstQuestClaimed")
+		if type(p.claimedToday) == "number" and type(p.cap) == "number" and p.claimedToday >= p.cap then
+			AnalyticsService.custom(p.player, "QuestsCompletedDay", p.claimedToday, { tostring(p.cap) })
+		end
 	end)
 
 	-- World spec 7.5: every stage unlock logs a custom event, a progression event and (stage 3) the funnel
@@ -336,6 +413,7 @@ local function subscribe()
 	end)
 
 	bus(N.Rebirth, function(p)
+		AnalyticsService.first(p.player, "FirstRebirth")
 		rawProgression(p.player, Contract.Progression.Rebirth, p.rebirths, "Rebirth" .. tostring(p.rebirths))
 		AnalyticsService.custom(p.player, "Rebirth", p.rebirths, nil)
 	end)
@@ -406,6 +484,7 @@ function AnalyticsService.start()
 		while true do
 			task.wait(10)
 			safe("flushDue", flushDue)
+			safe("sessionBuckets", checkBuckets)
 		end
 	end)
 	game:BindToClose(function()

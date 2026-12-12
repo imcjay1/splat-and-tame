@@ -40,6 +40,7 @@ end
 -- 12 Dec economy pure logic: the UI shows the same reward amounts, chest counts, milestones and resting creatures
 -- the server works out (Shared/Logic/Progress, Pen, Income, Spawning).
 Deps.Progress = require(shared:WaitForChild("Logic"):WaitForChild("Progress")) :: any
+Deps.Quests = require(shared:WaitForChild("Logic"):WaitForChild("Quests")) :: any -- 12 Dec rotating quests
 Deps.Pen = require(shared:WaitForChild("Logic"):WaitForChild("Pen")) :: any
 Deps.Income = require(shared:WaitForChild("Logic"):WaitForChild("Income")) :: any
 Deps.costs = costs :: StandInfo.Costs

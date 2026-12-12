@@ -42,6 +42,7 @@ local modules: { [string]: any } = {
 	map = require(script.Map),
 	pets = require(script.Pets),
 	stageEgg = require(script.StageEgg),
+	quests = require(script.Quests),
 }
 
 local gui: ScreenGui

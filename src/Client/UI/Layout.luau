@@ -97,6 +97,7 @@ export type Hud = {
 	goal: Rect,
 	flock: Rect,
 	pen: Rect,
+	quest: Rect, -- 12 Dec: the quest chip under the goal card (zero height unless Layout.hud was asked for it)
 	strip: Rect, -- stage strip: the card plus the next-gate chip hanging below it
 	side: Rect, -- bounding box of the side button block
 	sideCols: number,
@@ -136,9 +137,23 @@ function Layout.hudSizes(info: Info): HudSizes
 		btn = math.max(touchMin, 60), gap = 10, paintW = 260, paintH = 56, stripW = 340, stripH = 56 }
 end
 
+-- The quest chip's reserved height under the goal card (12 Dec). Phones keep a one-line pill (the list opens as a
+-- popover when tapped); tablets and desktop have room for the header and the three quests below it.
+Layout.QUEST_ROW_H = 28
+Layout.QUEST_HEADER_H = 36
+Layout.QUEST_PHONE_H = 40
+function Layout.questHeight(info: Info): number
+	if info.form == "phone" then
+		return Layout.QUEST_PHONE_H
+	end
+	return Layout.QUEST_HEADER_H + 3 * Layout.QUEST_ROW_H + 3 * 4 + 6
+end
+
 -- Positions for the always-on HUD blocks. Landscape: goal card top-left, coins top-centre, chips top-right,
 -- buttons down the left. Portrait: one centred column. `buttonCount` sets the side button block.
-function Layout.hud(info: Info, buttonCount: number): Hud
+-- opts.quest (12 Dec) reserves the quest chip right under the goal card; the blocks below move down to make room.
+-- Without it the layout is exactly what it was, so older callers and tests see no change.
+function Layout.hud(info: Info, buttonCount: number, opts: { quest: boolean? }?): Hud
 	local W, H, m = info.viewW, info.viewH, info.margin
 	local z = Layout.hudSizes(info)
 	local btn, gap = z.btn, z.gap
@@ -147,8 +162,9 @@ function Layout.hud(info: Info, buttonCount: number): Hud
 	local income: Rect = { x = (W - z.incW) / 2, y = pill.y + pill.h - INCOME_OVERLAP, w = z.incW, h = z.incH }
 	local coins: Rect = { x = pill.x, y = pill.y, w = pill.w, h = pill.h + math.max(OVERHANG, z.incH - INCOME_OVERLAP) }
 
-	local goal: Rect, flock: Rect, pen: Rect, strip: Rect
+	local goal: Rect, flock: Rect, pen: Rect, strip: Rect, quest: Rect
 	local chipW, chipH = z.chipW, z.chipH
+	local questH = if opts ~= nil and opts.quest == true then Layout.questHeight(info) else 0
 	local top = coins.y + coins.h + gap
 	local stripH = z.stripH + Layout.STRIP_OVERHANG
 	local sideTop: number
@@ -160,17 +176,20 @@ function Layout.hud(info: Info, buttonCount: number): Hud
 		-- the strip sits under the chips, right-aligned, clear of the centred toast column and the fire zone
 		local stripW = math.min(z.stripW, W - m.left - m.right)
 		strip = { x = W - m.right - stripW, y = pen.y + pen.h + gap, w = stripW, h = stripH }
-		sideTop = goal.y + goal.h + gap
+		quest = { x = goal.x, y = goal.y + goal.h + gap, w = goal.w, h = questH }
+		sideTop = goal.y + goal.h + gap + (if questH > 0 then questH + gap else 0)
 	else
 		local goalW = math.min(W - m.left - m.right, z.goalMaxW)
 		goal = { x = (W - goalW) / 2, y = top, w = goalW, h = z.goalH }
+		quest = { x = goal.x, y = goal.y + goal.h + gap, w = goal.w, h = questH }
+		local belowGoal = goal.y + goal.h + gap + (if questH > 0 then questH + gap else 0)
 		-- chips side by side when the pair fits: it buys back a row of height for the strip
 		local pairW = chipW * 2 + gap
 		if pairW <= W - m.left - m.right then
-			flock = { x = (W - pairW) / 2, y = goal.y + goal.h + gap, w = chipW, h = chipH }
+			flock = { x = (W - pairW) / 2, y = belowGoal, w = chipW, h = chipH }
 			pen = { x = flock.x + chipW + gap, y = flock.y, w = chipW, h = chipH }
 		else
-			flock = { x = (W - chipW) / 2, y = goal.y + goal.h + gap, w = chipW, h = chipH }
+			flock = { x = (W - chipW) / 2, y = belowGoal, w = chipW, h = chipH }
 			pen = { x = (W - chipW) / 2, y = flock.y + chipH + gap, w = chipW, h = chipH }
 		end
 		local stripW = math.min(z.stripW, W - m.left - m.right)
@@ -222,9 +241,14 @@ function Layout.hud(info: Info, buttonCount: number): Hud
 		toastRows = math.clamp(math.floor((fireZone.y - toastTop - gap + 6) / 58), 1, 3)
 	end
 	local toasts: Rect = { x = toastX, y = toastTop, w = toastW, h = toastRows * 52 + (toastRows - 1) * 6 }
+	-- Landscape: the toast column begins just right of the goal card, so the quest chip under the card stops short
+	-- of it (never below 150 px, the width a "Quests 3/9" pill needs).
+	if info.landscape and quest.h > 0 and Layout.overlaps(quest, toasts) then
+		quest.w = math.max(150, toasts.x - gap - quest.x)
+	end
 
 	return {
-		coins = coins, pill = pill, income = income, goal = goal, flock = flock, pen = pen, strip = strip, side = side,
+		coins = coins, pill = pill, income = income, goal = goal, flock = flock, pen = pen, quest = quest, strip = strip, side = side,
 		sideCols = cols, sideRows = sideRows, sideSize = btn, sideGap = gap,
 		paint = paint, toasts = toasts, toastRows = toastRows, fireZone = fireZone,
 	}

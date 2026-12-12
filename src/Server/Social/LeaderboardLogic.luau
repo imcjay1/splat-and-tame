@@ -91,4 +91,14 @@ function LeaderboardLogic.stats(data: any): (number, number)
 	return math.clamp(whole(data.highestStage), 1, LeaderboardLogic.MAX_STAGE), math.clamp(whole(data.rebirths), 0, LeaderboardLogic.MAX_REBIRTHS)
 end
 
+-- 12 Dec: Studio without "Enable Studio Access to API Services" fails every DataStore call (HTTP 502 in the output).
+-- The service probes once there; a failed probe means the board runs quietly offline for the rest of the session.
+-- Live servers never probe: a transient failure there is the normal back-off path.
+function LeaderboardLogic.shouldProbe(isStudio: boolean, probed: boolean): boolean
+	return isStudio and not probed
+end
+
+LeaderboardLogic.OFFLINE_RETRY = 3600 -- seconds between idle checks of an offline board (it never calls the store)
+LeaderboardLogic.OFFLINE_NOTE = "Leaderboard is offline in Studio"
+
 return LeaderboardLogic
