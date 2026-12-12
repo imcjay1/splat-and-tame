@@ -36,6 +36,13 @@ Services.Logic = {
 		"total(pen: {OwnedCreature}, creatureById, finishById, multipliers: { rebirth: number, doubleCoins: boolean, invite: boolean, indexBoost: number }) -> number",
 		"offline(incomePerSecond: number, secondsAway: number, economy) -> (coins: number, seconds: number)",
 	},
+	-- 12 Dec quests (additive). Config.Quests holds the pool; Logic/Quests draws, advances and prices quests.
+	Quests = {
+		"draw(cfg, ctx, rng, active, drawn) -> Quest? -- one quest from the eligible pool, scaled to the player's progress",
+		"apply(quests, event, cfg) -> { changed: boolean, completed: { Quest } } -- advance matching quests (server events only)",
+		"rewardCoins(quest, stages, highestStage, economy) -> number -- fraction of the next gate (Logic/Progress)",
+		"secondsToRotation(now) -> number -- seconds to the next 00:00 UTC",
+	},
 	-- 12 Dec economy rework (additive)
 	Progress = {
 		"nextGateCoins(stages, order, economy) -> number -- the gate rewards are a fraction of",
@@ -102,6 +109,10 @@ Services.DataService = {
 	"getProgress(player: Player) -> { chests: { [IslandId | 'all']: { found, opened, total } }, index: { species, total, reached, nextAt?, nextReward? }, milestones: { { id, need, have, done, kind, reward } }, nextRewards: { { stageId, order, stagesAway, kinds } }, resting: { CreatureUid } }? -- the same numbers the client gets from Shared/Logic/Progress",
 	"getRebirthInfo(player: Player) -> { rebirths, cost, open, multiplier, nextMultiplier, perks: { { id, level, maxLevel, perLevel } }, defaultPerk, keepUpgrades }?",
 	"stageRewardCoins(stageId: StageId) -> { firstEntry: number, chest: number } -- exact coin rewards (fractions of the next gate)",
+	-- 12 Dec quests and analytics firsts (additive)
+	"claimQuest(player: Player, questId: string) -> ActionResult -- same rules as the ClaimQuest remote",
+	"getQuests(player: Player) -> QuestState? -- read only",
+	"markFirst(player: Player, key: string) -> boolean -- true the first time ever for this key (PlayerData.firsts); AnalyticsService uses it to log each retention-funnel step once",
 }
 
 -- ServerScriptService.Server.World.WorldService (owner: World systems)

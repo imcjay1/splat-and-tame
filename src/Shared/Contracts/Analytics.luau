@@ -29,6 +29,18 @@ Analytics.Funnel = {
 	{ step = 12, name = "PenFull", clientReported = false },
 	{ step = 13, name = "FirstFlockTame", clientReported = false },
 	{ step = 14, name = "TenMinutesPlayed", clientReported = false },
+	-- 12 Dec retention funnel. These can happen in any order, so they are NOT part of the persisted high-water
+	-- mark (PlayerData.funnelStep): `once = "firsts"` means each is logged once per player ever, tracked in
+	-- PlayerData.firsts. Steps 15 to 23.
+	{ step = 15, name = "FirstPetEquip", clientReported = false, once = "firsts" },
+	{ step = 16, name = "FirstChestFound", clientReported = false, once = "firsts" },
+	{ step = 17, name = "FirstAlphaTamed", clientReported = false, once = "firsts" },
+	{ step = 18, name = "FirstGliderFlight", clientReported = false, once = "firsts" },
+	{ step = 19, name = "Island2Reached", clientReported = false, once = "firsts" },
+	{ step = 20, name = "Island3Reached", clientReported = false, once = "firsts" },
+	{ step = 21, name = "Island4Reached", clientReported = false, once = "firsts" },
+	{ step = 22, name = "FirstRebirth", clientReported = false, once = "firsts" },
+	{ step = 23, name = "FirstQuestClaimed", clientReported = false, once = "firsts" },
 }
 
 -- Economy events (flowType Source or Sink, transactionType = Events.CoinReason value).
@@ -56,7 +68,14 @@ Analytics.Custom = {
 	FlockJoined = { value = "tames", fields = {}, clientReported = false, notes = "Logged at FlockEnded if the player tamed at least one." },
 	IndexOpened = { value = "entries", fields = {}, clientReported = true },
 	ShopOpened = { value = "minutesPlayed", fields = { "source" }, clientReported = true },
-	SessionEnd = { value = "minutes", fields = { "tames", "funnelStep" }, clientReported = false },
+	SessionEnd = { value = "minutes", fields = { "tames", "funnelStep", "bucket" }, clientReported = false,
+		notes = "bucket = the session length bucket label (12 Dec), see SessionBucket." },
+	SessionBucket = { value = "bucketMinutes", fields = { "bucket" }, clientReported = false,
+		notes = "12 Dec. Logged live when a session first passes each of Analytics.SessionBuckets (so a crash or a closed tab still counts), once per bucket per session. value = the bucket's lower bound in minutes, bucket = its label (e.g. 5m, 10m, 20m)." },
+	QuestClaimed = { value = "coins", fields = { "kind", "tier", "totalClaimed" }, clientReported = false,
+		notes = "12 Dec. Every quest claim. value = coins paid; kind = the quest kind (Tame, Chest, ...); totalClaimed = lifetime claims after this one." },
+	QuestsCompletedDay = { value = "claimed", fields = { "cap" }, clientReported = false,
+		notes = "12 Dec. Logged when a player claims their last quest of the UTC day (the daily cap is reached): value = claims that day." },
 	PenFull = { value = "minutesPlayed", fields = { "capacity" }, clientReported = false },
 	StageUnlocked = { value = "stageOrder", fields = { "stageId", "minutesPlayed" }, clientReported = false,
 		notes = "Every stage unlock. minutesPlayed = stats.playSeconds / 60, rounded to 0.1, compared with Stage.reachMinutes to re-tune pacing." },
@@ -71,6 +90,9 @@ Analytics.Progression = {
 	StageReached = "StageReached",
 	Rebirth = "Rebirth",
 }
+
+-- Session length buckets in minutes (12 Dec): the label of the highest bucket passed is "<n>m".
+Analytics.SessionBuckets = { 1, 3, 5, 10, 20, 30, 45, 60, 90, 120 }
 
 -- Parses a ClientEvent value string ("<number>|f1|f2|f3"). Returns value, fields; nil if malformed.
 function Analytics.parseClientValue(name: string, raw: string?): (number?, { string }?)

@@ -17,6 +17,28 @@ export type OwnedCreature = {
 	petXp: number, -- v2: lifetime pet XP (level from Config.Pets)
 }
 
+-- 12 Dec quests (additive, no version bump). One rotating quest; see Config/Quests and Logic/Quests.
+export type BonusReward = { kind: string, minutes: number?, amount: number? }
+export type Quest = {
+	id: string, -- unique per player, "q<counter>"
+	def: string, -- Config.Quests.pool id
+	kind: string, -- event kind that advances it (Config.Quests.kinds)
+	tier: string, -- "easy" | "medium" | "hard" (decides the coin fraction)
+	target: number, -- whole number >= 1 (EarnCoins: coins)
+	progress: number, -- 0..target, only the server writes it
+	fraction: number, -- share of the next gate paid in coins on claim
+	island: string?, -- IslandId for island-scoped quests (tame on this island)
+	bonus: BonusReward?, -- occasional extra: LuckBoost minutes or PetXp amount
+}
+export type QuestState = {
+	day: number, -- UTC day (floor(os.time() / 86400)) the set was drawn for
+	claimedToday: number, -- claims this UTC day (capped by Config.Quests.dailyClaimCap)
+	totalClaimed: number, -- lifetime
+	counter: number, -- ids drawn so far (also seeds the draw)
+	active: { Quest }, -- up to Config.Quests.slots; finished quests stay until claimed
+	drawn: { [string]: number }, -- def id -> times drawn today (keeps repeats down)
+}
+
 local PlayerData = {}
 
 -- v2 (world spec 8.5, 11 Dec): stages, first visits, chests, highest/last stage, pets; pen entries
@@ -63,6 +85,10 @@ export type Data = {
 	-- 12 Dec economy rework (additive, filled by fillMissing on load; no version bump)
 	rebirthPerks: { [string]: number }, -- Economy.rebirth.perks id -> level (one level per rebirth); kept across rebirths
 	indexMilestone: number, -- Index milestones already granted (every Economy.index.milestoneEvery species)
+
+	-- 12 Dec quests and analytics firsts (additive, filled by fillMissing on load; no version bump)
+	quests: QuestState,
+	firsts: { [string]: boolean }, -- analytics "first time" markers (FirstPetEquip, FirstChest, ...), never shown to the client
 
 	-- creatures
 	pen: { OwnedCreature },
@@ -115,6 +141,8 @@ function PlayerData.default(now: number): Data
 		pets = { equipped = {}, slots = 0 },
 		rebirthPerks = {},
 		indexMilestone = 0,
+		quests = { day = 0, claimedToday = 0, totalClaimed = 0, counter = 0, active = {}, drawn = {} },
+		firsts = {},
 		pen = {},
 		index = {},
 		pity = { sinceLegendary = 0 },
@@ -188,6 +216,79 @@ local MIGRATIONS: { [number]: (any, number) -> () } = {
 	end,
 }
 
+
+-- Quests (12 Dec). A hand-edited or corrupt save must never block the quest system or crash a reader, so every
+-- field is rebuilt from what is valid. Defined before `normalise` runs (it is called at load, not at require).
+local MAX_ACTIVE_QUESTS = 6 -- hard cap on stored quests, above any Config.Quests.slots
+local function wholeNumber(v: any, min: number, max: number): number?
+	if type(v) == "number" and v == v and v >= min and v <= max then
+		return math.floor(v)
+	end
+	return nil
+end
+local function cleanBonus(b: any): BonusReward?
+	if type(b) ~= "table" or type(b.kind) ~= "string" then
+		return nil
+	end
+	if b.kind == "LuckBoost" then
+		local m = wholeNumber(b.minutes, 1, 120)
+		return if m then { kind = "LuckBoost", minutes = m } else nil
+	elseif b.kind == "PetXp" then
+		local a = wholeNumber(b.amount, 1, 100000)
+		return if a then { kind = "PetXp", amount = a } else nil
+	end
+	return nil
+end
+function PlayerData.normaliseQuests(data: any)
+	local raw = data.quests
+	local out: QuestState = { day = 0, claimedToday = 0, totalClaimed = 0, counter = 0, active = {}, drawn = {} }
+	if type(raw) == "table" then
+		out.day = wholeNumber(raw.day, 0, 1e7) or 0
+		out.claimedToday = wholeNumber(raw.claimedToday, 0, 1000) or 0
+		out.totalClaimed = wholeNumber(raw.totalClaimed, 0, 1e9) or 0
+		out.counter = wholeNumber(raw.counter, 0, 1e9) or 0
+		if type(raw.drawn) == "table" then
+			for k, v in raw.drawn do
+				local n = wholeNumber(v, 1, 100)
+				if type(k) == "string" and #k <= 40 and n then
+					out.drawn[k] = n
+				end
+			end
+		end
+		if type(raw.active) == "table" then
+			local seen: { [string]: boolean } = {}
+			for _, q in raw.active do
+				if #out.active >= MAX_ACTIVE_QUESTS then
+					break
+				end
+				if type(q) == "table" and type(q.id) == "string" and #q.id <= 24 and not seen[q.id]
+					and type(q.def) == "string" and type(q.kind) == "string" and type(q.tier) == "string" then
+					local target = wholeNumber(q.target, 1, 1e12)
+					local fraction = if type(q.fraction) == "number" and q.fraction == q.fraction and q.fraction >= 0 and q.fraction <= 1 then q.fraction else nil
+					if target and fraction then
+						seen[q.id] = true
+						local progress = if type(q.progress) == "number" and q.progress == q.progress and q.progress > 0 then math.min(q.progress, target) else 0
+						table.insert(out.active, {
+							id = q.id, def = q.def, kind = q.kind, tier = q.tier, target = target, progress = progress,
+							fraction = fraction, island = if type(q.island) == "string" then q.island else nil, bonus = cleanBonus(q.bonus),
+						})
+					end
+				end
+			end
+		end
+	end
+	data.quests = out
+	local firsts: { [string]: boolean } = {}
+	if type(data.firsts) == "table" then
+		for k, v in data.firsts do
+			if type(k) == "string" and #k <= 40 and v == true then
+				firsts[k] = true
+			end
+		end
+	end
+	data.firsts = firsts
+end
+
 -- Invariants that hold after every load, whatever the stored data looked like.
 local function normalise(data: any)
 	if type(data.stages) ~= "table" then
@@ -256,6 +357,7 @@ local function normalise(data: any)
 	if type(data.indexMilestone) ~= "number" or data.indexMilestone ~= data.indexMilestone or data.indexMilestone < 0 then
 		data.indexMilestone = 0
 	end
+	PlayerData.normaliseQuests(data)
 end
 
 -- Accepts nil (new player), an older version or the current version. Returns a valid Data.
@@ -309,6 +411,7 @@ export type ClientState = {
 	pets: { equipped: { string }, slots: number },
 	rebirthPerks: { [string]: number }, -- 12 Dec: perk id -> level
 	indexMilestone: number, -- 12 Dec: Index milestones granted so far
+	quests: QuestState, -- 12 Dec: rotating quests (drawn is server-side bookkeeping, sent anyway)
 	pen: { OwnedCreature },
 	index: { [string]: IndexEntry },
 	pity: { sinceLegendary: number },
@@ -325,6 +428,19 @@ export type ClientState = {
 }
 
 export type PetBuffs = { Paint: number, Coins: number, Luck: number, Speed: number, Reach: number }
+
+-- Copy of the quest state for the client (the active list is replaced whole on every patch, arrays are never
+-- patched per index). Old saves without the field read as an empty state.
+function PlayerData.questsForClient(q: QuestState?): QuestState
+	if q == nil then
+		return { day = 0, claimedToday = 0, totalClaimed = 0, counter = 0, active = {}, drawn = {} }
+	end
+	local active: { Quest } = {}
+	for i, quest in q.active do
+		active[i] = table.clone(quest)
+	end
+	return { day = q.day, claimedToday = q.claimedToday, totalClaimed = q.totalClaimed, counter = q.counter, active = active, drawn = {} }
+end
 
 -- petBuffs is optional so callers written before v2 keep working; missing traits read as 0.
 function PlayerData.toClientState(
@@ -349,6 +465,7 @@ function PlayerData.toClientState(
 		pets = { equipped = table.clone(d.pets.equipped), slots = d.pets.slots },
 		rebirthPerks = table.clone(d.rebirthPerks or {}),
 		indexMilestone = d.indexMilestone or 0,
+		quests = PlayerData.questsForClient(d.quests),
 		pen = table.clone(d.pen),
 		index = table.clone(d.index),
 		pity = table.clone(d.pity),

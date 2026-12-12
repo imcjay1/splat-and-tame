@@ -159,6 +159,15 @@ local Remotes: { [string]: RemoteSpec } = {
 		returns = "{ rebirths: integer, multiplier: number, perkId: string?, perkLevel: integer? }",
 		notes = "Codes: Locked (below Economy.rebirth.minHighestStage), NotEnoughCoins, Invalid (unknown perkId), MaxLevel (that perk is maxed). Keeps Pen Space (Economy.rebirth.keepUpgrades).",
 	},
+	ClaimQuest = {
+		kind = "Function",
+		dir = "C2S",
+		args = { { name = "questId", type = "string" } },
+		limit = { perSecond = 2, burst = 4 },
+		owner = "Economy",
+		returns = "{ questId: string, coins: number, bonus: { kind: string, minutes: number?, amount: number? }?, claimedToday: integer, remaining: integer }",
+		notes = "12 Dec quests. Claims a finished quest in PlayerData.quests.active: pays coins (a fraction of the next gate, Logic/Quests) plus the occasional LuckBoost or PetXp bonus, then draws the slot's replacement while the daily claim cap (Config.Quests.dailyClaimCap) allows. Codes: Invalid (unknown quest id), NotReady (not finished yet), AlreadyClaimed (already paid; the id is gone).",
+	},
 	RequestSnapshot = {
 		kind = "Function",
 		dir = "C2S",
@@ -262,7 +271,7 @@ local Remotes: { [string]: RemoteSpec } = {
 		dir = "S2C",
 		args = { { name = "key", type = "string" }, { name = "params", type = "table?" } },
 		owner = "any server role",
-		notes = "Toast. key is a string id in UI's copy table (e.g. PenFull, IslandUnlocked, OfflineEarnings). No raw text from the server. World spec keys (params): StageUnlocked { stageId }, StageFirstEntry { stageId }, ChestFound { stageId, coins }, PetSlotGained { slots } (slots = number the pass adds, not the new total), GateStuckOffer { stageId }, PetLevelUp { uid, level }, AlphaAppeared { stageId, creatureId }, IslandOpensSoon { islandId, opensAt }, IndexMilestone { milestone, species, reward: { kind, coins? | minutes? | amount? } }.",
+		notes = "Toast. key is a string id in UI's copy table (e.g. PenFull, IslandUnlocked, OfflineEarnings). No raw text from the server. World spec keys (params): StageUnlocked { stageId }, StageFirstEntry { stageId }, ChestFound { stageId, coins }, PetSlotGained { slots } (slots = number the pass adds, not the new total), GateStuckOffer { stageId }, PetLevelUp { uid, level }, AlphaAppeared { stageId, creatureId }, IslandOpensSoon { islandId, opensAt }, IndexMilestone { milestone, species, reward: { kind, coins? | minutes? | amount? } }. 12 Dec quest keys: QuestComplete { questId, kind } (a quest just finished and is ready to claim), QuestsRefreshed { } (the daily set rotated at 00:00 UTC), QuestClaimed { coins, bonusKind? } (sent after a claim, so a claim from any surface shows one toast).",
 	},
 	OfferTrigger = {
 		kind = "Event",
