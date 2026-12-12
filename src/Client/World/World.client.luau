@@ -13,4 +13,5 @@ end
 task.spawn(safeStart, "Gates", script.Parent.Gates)
 task.spawn(safeStart, "ChestPrompts", script.Parent.ChestPrompts)
 task.spawn(safeStart, "GliderClient", script.Parent.GliderClient)
+task.spawn(safeStart, "BounceClient", script.Parent.BounceClient)
 task.spawn(safeStart, "FarLodSwap", script.Parent.FarLodSwap)

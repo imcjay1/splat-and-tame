@@ -130,4 +130,49 @@ t.test("walk speed from the Speed pet buff", function()
 	t.eq(WalkSpeedLogic.needsUpdate(16, 20), true)
 end)
 
+-- QA round 2: bounce pads launch from the owning client (server writes moved the character 0 studs).
+do
+	local BounceArc = require("../src/Client/World/BounceArc")
+	local launch = { x = 12, y = 60, z = -30 }
+
+	t.test("bounce arc: the horizontal part is re-applied while airborne, vertical left to gravity", function()
+		local out = BounceArc.step(launch, { x = 9, y = 41, z = -22 }, 0.5, false)
+		t.ok(out ~= nil)
+		if out then
+			t.eq(out.x, 12); t.eq(out.z, -30); t.eq(out.y, 41)
+		end
+	end)
+
+	t.test("bounce arc: the hold ends on landing, but not on the launch frame", function()
+		t.ok(BounceArc.step(launch, { x = 12, y = 60, z = -30 }, 0.05, true) ~= nil, "still on the pad the first frames")
+		t.eq(BounceArc.step(launch, { x = 0, y = 0, z = 0 }, 0.8, true), nil)
+	end)
+
+	t.test("bounce arc: the hold times out at 1.5 s and stops when a wall blocks the drift", function()
+		t.eq(BounceArc.step(launch, { x = 12, y = -20, z = -30 }, 1.5, false), nil)
+		t.ok(BounceArc.step(launch, { x = 12, y = -20, z = -30 }, 1.4, false) ~= nil)
+		t.eq(BounceArc.step(launch, { x = 0.5, y = 10, z = -1 }, 0.6, false), nil, "stalled against a wall")
+		t.ok(BounceArc.step(launch, { x = 0.5, y = 10, z = -1 }, 0.1, false) ~= nil, "too early to call it blocked")
+	end)
+
+	t.test("bounce arc: clamp rejects non-finite and zero, caps the magnitude at 150", function()
+		t.eq(BounceArc.clamp({ x = 0 / 0, y = 1, z = 1 }), nil)
+		t.eq(BounceArc.clamp({ x = 0, y = 0, z = 0 }), nil)
+		t.eq(BounceArc.clamp({ x = math.huge, y = 1, z = 1 }), nil)
+		local c = BounceArc.clamp({ x = 300, y = 0, z = 400 })
+		t.ok(c ~= nil)
+		if c then
+			t.near(math.sqrt(c.x * c.x + c.z * c.z), 150, 1e-6)
+		end
+		t.eq(BounceArc.clamp(nil), nil)
+	end)
+
+	t.test("bounce arc: apex and range match the ballistic formulas (Meadow_03 pad vy 92 reaches ~ 13 + 21)", function()
+		t.near(BounceArc.apexHeight(60, 196.2), 60 * 60 / (2 * 196.2), 1e-9)
+		t.eq(BounceArc.apexHeight(-5, 196.2), 0)
+		t.near(BounceArc.rangeAtLaunchHeight({ x = 30, y = 60, z = 40 }, 196.2), 50 * (120 / 196.2), 1e-9)
+		t.eq(BounceArc.rangeAtLaunchHeight({ x = 30, y = 0, z = 40 }, 196.2), 0)
+	end)
+end
+
 return t.finish()
