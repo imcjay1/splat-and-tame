@@ -20,6 +20,7 @@ local Config = {
 	Stages = require(script.Stages),
 	Pets = require(script.Pets),
 	Badges = require(script.Badges),
+	Quests = require(script.Quests),
 }
 
 -- Lookups by id (built once)

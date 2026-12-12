@@ -251,6 +251,10 @@ function Handlers.start()
 		end)
 	end)
 
+	Net.onInvoke("ClaimQuest", function(player: Player, questId: string)
+		return DataService.claimQuest(player, questId)
+	end)
+
 	Net.onInvoke("RequestSnapshot", function(player: Player)
 		local cs = DataService.snapshot(player)
 		if not cs then

@@ -42,9 +42,10 @@ local Logic = {
 	Gates = require(LogicFolder:WaitForChild("Gates")),
 	PetMath = require(LogicFolder:WaitForChild("PetMath")),
 	Progress = require(LogicFolder:WaitForChild("Progress")),
+	Quests = require(LogicFolder:WaitForChild("Quests")),
 }
 
-local E = Engine.create({ Config = Config, Logic = Logic, PlayerData = PlayerData })
+local E = Engine.create({ Config = Config, Logic = Logic, PlayerData = PlayerData, QuestFlow = require(script.Parent.QuestFlow) })
 
 local AUTOSAVE_SECONDS = 60 -- also the session-lock heartbeat (SessionLock.HEARTBEAT_SECONDS)
 assert(AUTOSAVE_SECONDS <= SessionLock.HEARTBEAT_SECONDS, "autosave must refresh the session lock at least every HEARTBEAT_SECONDS")
@@ -826,6 +827,27 @@ end
 function DataService.getPetBuffs(player: Player): { [string]: number }
 	local s = loadedSession(player)
 	return if s then E.getPetBuffs(s) else { Paint = 0, Coins = 0, Luck = 0, Speed = 0, Reach = 0 }
+end
+
+-- 12 Dec quests. Same rules as the ClaimQuest remote (Handlers.start wires that to this).
+function DataService.claimQuest(player: Player, questId: string): { [string]: any }
+	return DataService.act(player, function(s, ctx)
+		return E.claimQuest(s, ctx, questId)
+	end)
+end
+
+function DataService.getQuests(player: Player): { [string]: any }?
+	local s = loadedSession(player)
+	return if s then s.data.quests else nil
+end
+
+-- True the first time ever for this key (PlayerData.firsts); AnalyticsService logs each funnel step once through it.
+function DataService.markFirst(player: Player, key: string): boolean
+	local s = loadedSession(player)
+	if not s then
+		return false
+	end
+	return E.markFirst(s, key)
 end
 
 -- The caller (usually Analytics) logs the step itself, so it is not re-logged here.

@@ -40,7 +40,7 @@ Services.Logic = {
 	Quests = {
 		"draw(cfg, ctx, rng, active, drawn) -> Quest? -- one quest from the eligible pool, scaled to the player's progress",
 		"apply(quests, event, cfg) -> { changed: boolean, completed: { Quest } } -- advance matching quests (server events only)",
-		"rewardCoins(quest, stages, highestStage, economy) -> number -- fraction of the next gate (Logic/Progress)",
+		"rewardCoins(quest, nextGate, minCoins) -> number -- tier fraction of the next gate (nextGate = Logic/Progress.nextGateCoins of the highest stage)",
 		"secondsToRotation(now) -> number -- seconds to the next 00:00 UTC",
 	},
 	-- 12 Dec economy rework (additive)

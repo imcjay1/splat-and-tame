@@ -26,6 +26,7 @@ local Config: any = {
 	Stages = require("../../src/Shared/Config/Stages"),
 	Pets = require("../../src/Shared/Config/Pets"),
 	Badges = require("../../src/Shared/Config/Badges"),
+	Quests = require("../../src/Shared/Config/Quests"),
 }
 Config.RarityById = byId(Config.Rarities)
 Config.FinishById = byId(Config.Finishes)
@@ -51,13 +52,14 @@ local Logic: any = {
 	Gates = require("../../src/Shared/Logic/Gates"),
 	PetMath = require("../../src/Shared/Logic/PetMath"),
 	Progress = require("../../src/Shared/Logic/Progress"),
+	Quests = require("../../src/Shared/Logic/Quests"),
 }
 
 local Env = {}
 Env.Config = Config
 Env.Logic = Logic
 Env.Engine = Engine
-Env.E = Engine.create({ Config = Config, Logic = Logic, PlayerData = PlayerData })
+Env.E = Engine.create({ Config = Config, Logic = Logic, PlayerData = PlayerData, QuestFlow = require("../../src/Server/Data/QuestFlow") })
 Env.NOW = 1_800_000_000
 
 local counter = 0
