@@ -78,7 +78,6 @@ local function applyGlobals()
 		Lighting.ShadowSoftness = g.shadowSoftness
 		Lighting.EnvironmentDiffuseScale = g.environmentDiffuseScale
 		Lighting.EnvironmentSpecularScale = g.environmentSpecularScale
-		Lighting.GeographicLatitude = g.geographicLatitude
 	end)
 end
 

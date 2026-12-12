@@ -109,15 +109,22 @@ t.test("palette areas: four stages each", function()
 	t.eq(LM.areaForIndex(99), 5)
 end)
 
-t.test("Toffee Falls renders at ClockTime 17.8 (Stage.lighting)", function()
+local G = Cfg.readableClock
+
+t.test("Toffee Falls uses ClockTime 17.8 from Stage.lighting (rendered through the guard)", function()
 	local s = byId.Candy_13
 	local look = LM.target(Cfg, "Candy", LM.areaForIndex(s.index), s.lighting, s.id)
-	t.near(look.clockTime, 17.8, 1e-9)
+	t.near(look.clockTime, LM.renderClock(17.8, G), 1e-9)
+	t.ok(look.clockTime > LM.target(Cfg, "Candy", 1).clockTime, "still later than Sugar Shelf's 17.2")
+	t.near(LM.target(Cfg, "Candy", 4, nil).clockTime, LM.renderClock(18.0, G), 1e-9, "Lemon Fizz area 18.0 without the tweak")
 end)
 
 t.test("Golden Crown area clock is 16.8; Old Oak is 14.7", function()
-	t.near(LM.target(Cfg, "Meadow", 5).clockTime, 16.8, 1e-9)
-	t.near(LM.target(Cfg, "Meadow", 3).clockTime, 14.7, 1e-9)
+	t.near(LM.target(Cfg, "Meadow", 5).clockTime, LM.renderClock(16.8, G), 1e-9)
+	t.near(LM.target(Cfg, "Meadow", 3).clockTime, 14.7, 1e-9, "below the knee: raw")
+	local raw = LM.target(Cfg, "Meadow", 5)
+	t.near(LM.target({ presets = Cfg.presets, areas = Cfg.areas, caps = Cfg.caps, skyTopIntoDecay = 0, skies = Cfg.skies }, "Meadow", 5).clockTime, 16.8, 1e-9, "no guard: raw palette clock")
+	t.ok(raw.clockTime < 16.8)
 end)
 
 t.test("stage tweaks: density and saturation add, tint replaces", function()
@@ -135,17 +142,27 @@ t.test("stage tweaks are clamped to the spec caps around the island preset", fun
 	local wild = { clockTime = 23, atmosphereDensityAdd = 0.9, saturationAdd = -0.9 }
 	local base = LM.target(Cfg, "Crystal", 1)
 	local look = LM.target(Cfg, "Crystal", 1, wild)
-	t.near(look.clockTime, math.min(10.5 + 2.5, Cfg.readableClock.max), 1e-9, "clock capped at preset + 2.5")
+	t.near(look.clockTime, LM.renderClock(10.5 + 2.5, G), 1e-9, "clock capped at preset + 2.5")
 	t.near(look.atmoDensity, base.atmoDensity + 0.1, 1e-9)
 	t.near(look.ccSaturation, base.ccSaturation - 0.1, 1e-9)
 	local early = LM.target(Cfg, "Crystal", 1, { clockTime = 1 })
 	t.near(early.clockTime, 8.0, 1e-9, "clock floor at preset - 2.5")
 end)
 
-t.test("the readability guard keeps late clocks above the horizon and leaves the rest alone", function()
-	t.near(LM.target(Cfg, "Storm", 5).clockTime, Cfg.readableClock.max, 1e-9, "Storm_E 19.4 is guarded")
+t.test("the readability guard compresses late clocks, keeps their order and leaves the day alone", function()
+	t.ok(LM.target(Cfg, "Storm", 5).clockTime <= G.max, "Storm_E 19.4 is guarded")
+	t.ok(G.max < 17.2, "the sun stays well above the horizon (11 degrees at 17.2)")
 	t.near(LM.target(Cfg, "Crystal", 4).clockTime, 9.7, 1e-9, "Mirror Deep untouched")
 	t.near(LM.renderClock(12, nil), 12, 1e-9)
+	t.near(LM.renderClock(G.knee, G), G.knee, 1e-9, "continuous at the knee")
+	local prev = -1
+	for c = 6, 20, 0.1 do
+		local r = LM.renderClock(c, G)
+		t.ok(r >= prev - 1e-9, "monotonic at " .. c)
+		prev = r
+	end
+	t.ok(LM.renderClock(17.8, G) > LM.renderClock(17.2, G), "order kept above the knee")
+	t.eq(LM.renderClock(3, G), G.min, "floor")
 end)
 
 t.test("Eye of the Storm gets its sun shaft from stageLooks", function()

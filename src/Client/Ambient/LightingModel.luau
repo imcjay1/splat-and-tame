@@ -80,12 +80,19 @@ function LightingModel.areaForIndex(index: number?): number
 	return math.clamp(math.floor((index - 1) / 4) + 1, 1, 5)
 end
 
--- The ClockTime actually rendered: the readability guard keeps the sun above the horizon.
-function LightingModel.renderClock(clock: number, guard: { min: number, max: number }?): number
+-- The ClockTime actually rendered (Config.Lighting.readableClock): clocks past `knee` are compressed by `slope`
+-- and capped at `max`, so late palette clocks keep their order but the sun stays high enough to light the
+-- ground; `min` is a floor. Monotonic, so a crossfade between two clocks never doubles back.
+function LightingModel.renderClock(clock: number, guard: { min: number, max: number, knee: number?, slope: number? }?): number
 	if not guard then
 		return clock
 	end
-	return math.clamp(clock, guard.min, guard.max)
+	local c = clock
+	local knee = guard.knee
+	if knee and c > knee then
+		c = knee + (c - knee) * (guard.slope or 1)
+	end
+	return math.clamp(c, guard.min, guard.max)
 end
 
 -- Builds the look for `presetKey` (Config.Lighting.presets key), palette area `area`, with an optional

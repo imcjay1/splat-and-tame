@@ -74,7 +74,7 @@ Lighting.global = {
 	shadowSoftness = 0.2,
 	environmentDiffuseScale = 0.4,
 	environmentSpecularScale = 0.2,
-	geographicLatitude = 23.5, -- a higher sun at golden hour than the default 41.7, so late clocks stay lit
+	-- GeographicLatitude stays as the place sets it: measured in Studio, sunset is ClockTime 18.0 at any latitude
 }
 
 -- Crossfade seconds (spec 2.6): island change, stage tweak change inside an island.
@@ -83,10 +83,13 @@ Lighting.fade = { island = 2.0, stage = 1.5 }
 -- Stage tweak caps (spec 2.6), measured against the island preset.
 Lighting.caps = { clock = 2.5, saturation = 0.1, density = 0.1 }
 
--- Readability guard: the sun sets just after ClockTime 18 in Roblox, and past it everything goes flat and
--- dark. Clocks above this are rendered at the guard (the warm low sun stays, the murk does not). Thunderhead's
--- 18.6 and Storm_E's 19.4 are the values it catches; Toffee Falls' 17.8 passes untouched.
-Lighting.readableClock = { min = 7.0, max = 17.85 }
+-- Readability guard on the rendered ClockTime. Measured in Studio (12 Dec): the sun sits at 19 degrees at
+-- ClockTime 16.6, 11 at 17.2, 2.8 at 17.8, 0 at 18.0 and -8 at 18.6, at any latitude. At 17.8 the voxel ground
+-- falls into shadow and reads flat and olive (screenshot check on Toffee Falls); at 16.6 it is bright and
+-- vibrant. So palette clocks above `knee` are compressed by `slope` and capped at `max`: their order is kept
+-- (Toffee Falls 17.8 still renders later than Sugar Shelf's 17.2), but the sun never drops below about
+-- 15 degrees. min is a plain floor. Set Lighting.readableClock = nil to render the palette clocks raw.
+Lighting.readableClock = { min = 7.0, knee = 16.0, slope = 0.3, max = 17.0 }
 
 Lighting.presets = {
 	-- Hub and Puffmeadow share the spec row. Warm sun, cool sky, gentle grade.
