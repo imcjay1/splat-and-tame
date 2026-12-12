@@ -1,6 +1,7 @@
 --!strict
 -- Island ambience (spec 6.3): one invisible box follows the camera and carries a small set of emitters whose
--- rates crossfade as the camera moves between islands; Storm adds lightning; the home plot adds soft sparkles
+-- rates crossfade as the player moves between islands (AmbientZone: the CurrentStage attribute, with
+-- Config.Islands bounds as the fallback; never model bounding boxes, which stream); Storm adds lightning; the home plot adds soft sparkles
 -- over the pen and coin glints above pen creatures while the pen earns. All cosmetic, rates clamped to the
 -- ambient particle budget, lowEffects and reduced motion respected.
 
@@ -20,11 +21,12 @@ local StateView = require(Blaster:WaitForChild("StateView"))
 local VfxMath = require(Blaster:WaitForChild("VfxMath"))
 local AmbientAssets = require(script.Parent.AmbientAssets)
 local AmbientModel = require(script.Parent.AmbientModel)
+local AmbientZone = require(script.Parent.AmbientZone)
+local LightingCfg = require(Shared:WaitForChild("Config"):WaitForChild("Lighting")) :: any
 
 local AmbientController = {}
 
 local FADE = 2.0
-local ISLAND_PAD = 40
 local player = Players.LocalPlayer
 local rng = Random.new()
 local function rand(): number
@@ -35,8 +37,7 @@ local box: Part
 local emitters: { [string]: ParticleEmitter } = {}
 local weights: { [string]: number } = { Home = 1 }
 local activeIsland = "Home"
-local boxes: { AmbientModel.Box } = {}
-local boxesAt = -100
+local stageScale: { [string]: number }? = nil -- Config.Lighting.stageAmbience for the current stage
 local headingX, headingZ = 0, 0
 local started = false
 local tickAcc = 0
@@ -180,37 +181,17 @@ local function build()
 end
 
 -------------------------------------------------------------------------------- islands
-local function refreshBoxes()
-	boxesAt = os.clock()
-	boxes = {}
-	local islands = Workspace:FindFirstChild(World.Folders.Islands)
-	if not islands then
-		return
-	end
-	for _, m in islands:GetChildren() do
-		if m:IsA("Model") then
-			local ok, cf, size = pcall(function()
-				local c, s = m:GetBoundingBox()
-				return c, s
-			end)
-			if ok then
-				table.insert(boxes, { id = m.Name, cx = cf.Position.X, cy = cf.Position.Y, cz = cf.Position.Z, hx = size.X / 2, hy = size.Y / 2, hz = size.Z / 2 })
-			end
-		end
-	end
-end
-
-local function detectIsland(camPos: Vector3)
-	if os.clock() - boxesAt > 5 then
-		refreshBoxes()
-	end
-	activeIsland = AmbientModel.islandAt(camPos.X, camPos.Y, camPos.Z, boxes, ISLAND_PAD)
+local function detectIsland()
+	local place = AmbientZone.get()
+	activeIsland = place.island
+	stageScale = if place.stageId then LightingCfg.stageAmbience[place.stageId] else nil
 end
 
 local function applyRates()
 	local low = FxSettings.low()
 	local form = FxSettings.form()
 	local rates = AmbientModel.blend(weights, form, low)
+	rates = AmbientModel.scaleGroups(rates, stageScale)
 	rates = AmbientModel.fitBudget(rates, VfxMath.budget(form, "ambient", low))
 	for key, e in emitters do
 		local r = rates[key] or 0
@@ -449,9 +430,9 @@ local function step(dt: number)
 		stepRain()
 		stepPen(now, camPos)
 	end
-	if islandAcc >= 0.5 then
+	if islandAcc >= 0.25 then
 		islandAcc = 0
-		detectIsland(camPos)
+		detectIsland()
 	end
 	stepLightning(now, camPos)
 end

@@ -1,16 +1,19 @@
 --!strict
--- Island music: plays the track of the island the player stands on, crossfading over 2 s when it changes.
+-- Island music: plays the track of the island the player is on, crossfading over 2 s when it changes. The island
+-- comes from Ambient's AmbientZone (the CurrentStage attribute, Config.Islands bounds as fallback; the old
+-- Ground-part search found only one collision box in the stage world, so music never switched). Track per
+-- island: Ambient/AmbientAudio (hub track, meadow fallback).
 -- Tracks are long library tracks, so each loops with its seam faded out and in (MusicCurve). Sounds live in the
--- music SoundGroup, so the Settings music toggle silences them; Audio.musicDuck lowers them under cinematics. Pure rules: IslandPick, MusicCurve. Roblox runtime.
+-- music SoundGroup, so the Settings music toggle silences them; Audio.musicDuck lowers them under cinematics. Pure rules: AmbientAudio, MusicCurve. Roblox runtime.
 
-local Players = game:GetService("Players")
 local RunService = game:GetService("RunService")
 
 local Audio = require(script.Parent.Audio)
-local Deps = require(script.Parent.Deps)
-local IslandPick = require(script.Parent.IslandPick)
 local MusicCurve = require(script.Parent.MusicCurve)
 local Sounds = require(script.Parent.Sounds)
+local AmbientFolder = script.Parent.Parent:WaitForChild("Ambient")
+local AmbientAudio = require(AmbientFolder:WaitForChild("AmbientAudio"))
+local AmbientZone = require(AmbientFolder:WaitForChild("AmbientZone"))
 
 local Music = {}
 
@@ -20,16 +23,13 @@ local tracks: { [string]: Track } = {}
 local current: string? = nil
 local fadeFrom: string? = nil
 local fadeElapsed = 0
-local grounds: { IslandPick.Ground } = {}
-local groundsAt = -math.huge
 local started = false
 
-local function track(key: string): Track?
+local function track(key: string, id: string?): Track?
 	local t = tracks[key]
 	if t then
 		return t
 	end
-	local id = (Sounds.ids :: any)[key]
 	if type(id) ~= "string" or id == "" then
 		return nil
 	end
@@ -46,41 +46,12 @@ local function track(key: string): Track?
 	return t
 end
 
-local function groundOf(model: Instance?, id: string)
-	local part = if model then model:FindFirstChild("Ground", true) else nil
-	if part and part:IsA("BasePart") then
-		local p, sz = part.Position, part.Size
-		table.insert(grounds, { id = id, x = p.X, z = p.Z, hx = sz.X / 2, hz = sz.Z / 2, topY = p.Y + sz.Y / 2 })
-	end
-end
-
--- Island Grounds are found in the world (Workspace.Islands.<id>, plus the player's plot as Home); refreshed every
--- few seconds because streaming can bring parts in late.
-local function refreshGrounds(now: number)
-	if now - groundsAt < 3 then
-		return
-	end
-	groundsAt = now
-	grounds = {}
-	local islands = workspace:FindFirstChild(Deps.World.Folders.Islands)
-	if islands then
-		for _, m in islands:GetChildren() do
-			groundOf(m, m.Name)
-		end
-	end
-	local lp = Players.LocalPlayer
-	local idx = if lp then lp:GetAttribute(Deps.World.PlayerAttributes.PlotIndex) else nil
-	local plots = workspace:FindFirstChild(Deps.World.Folders.Plots)
-	if plots and idx ~= nil then
-		groundOf(plots:FindFirstChild("Plot" .. tostring(idx)), "Home")
-	end
-end
-
-local function switchTo(key: string)
+local function switchTo(islandId: string?)
+	local key, id = AmbientAudio.trackFor(islandId, Sounds.ids :: any)
 	if key == current then
 		return
 	end
-	local incoming = track(key)
+	local incoming = track(key, id)
 	if not incoming then
 		return
 	end
@@ -92,19 +63,7 @@ local function switchTo(key: string)
 end
 
 local function step(dt: number)
-	local lp = Players.LocalPlayer
-	local root = lp and lp.Character and lp.Character:FindFirstChild("HumanoidRootPart")
-	if root and root:IsA("BasePart") then
-		refreshGrounds(os.clock())
-		local p = root.Position
-		local island = IslandPick.pick(p.X, p.Y, p.Z, grounds)
-		if island then
-			switchTo(IslandPick.trackKey(island))
-		end
-	end
-	if not current then
-		switchTo(IslandPick.trackKey("Home")) -- spawn on the home plot before any ground is known
-	end
+	switchTo(AmbientZone.get().island) -- "Home" until the server places us, so the hub track starts at once
 	fadeElapsed += dt
 	local out, into = MusicCurve.crossfade(MusicCurve.progress(fadeElapsed))
 	local duckLevel = Audio.musicDuck() -- eases down under cinematics and rare reveals, and back after
