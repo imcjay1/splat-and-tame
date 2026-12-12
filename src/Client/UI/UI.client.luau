@@ -376,12 +376,20 @@ task.spawn(function()
 		end
 		if not open then
 			while #deferred > 0 do
-				playReveal(table.remove(deferred, 1))
+				local ok, err = pcall(playReveal, table.remove(deferred, 1))
+				if not ok then
+					warn("UI: reveal failed: " .. tostring(err))
+				end
 			end
 		end
-		local n = RevealPolicy.flush(reveals, os.clock())
-		if n > 0 then
-			Toasts.show("TamedMany", { n = n })
+		local ok, err = pcall(function()
+			local n = RevealPolicy.flush(reveals, os.clock())
+			if n > 0 then
+				Toasts.show("TamedMany", { n = n })
+			end
+		end)
+		if not ok then
+			warn("UI: tame counter failed: " .. tostring(err))
 		end
 	end
 end)
