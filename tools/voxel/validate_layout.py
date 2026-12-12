@@ -33,6 +33,7 @@ if __name__ == "__main__" and os.environ.get("PYTHONHASHSEED") != "0":
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from voxkit import kit, layoutfmt  # noqa: E402
 from voxkit import palette as palmod  # noqa: E402
+from voxkit import reach, stagecfg  # noqa: E402
 
 LIMITS = {"tris": 40000, "meshParts": 350, "uniqueMeshes": 50, "collision": 120, "neon": 20, "transparent": 30}
 PAD = 112
@@ -131,13 +132,14 @@ def corner_problems(L: dict) -> list[tuple[int, int | None]]:
 
 def merged_collision(pcs) -> tuple[int, int]:
     """(collision Parts after BuildStages merges face-sharing boxes, boxes before). Same rule as BuildStages: a piece
-    placed solid gets its boxes when the kit marks it solid or walkable; boxes that share a face exactly and agree on
+    placed solid gets its boxes when the kit marks it solid or walkable (walkable includes "stairs"); boxes that share a face exactly and agree on
     walkable merge along X, then along Z."""
     boxes = []
     for p in pcs:
         if not p.takes_boxes:
             continue
-        walk = bool(p.meta and "walkable" in p.meta.get("tags", []))
+        tags = p.meta.get("tags", []) if p.meta else []
+        walk = "walkable" in tags or "stairs" in tags  # KitLoader.isWalkable
         if p.meta and not (p.meta.get("solid") or walk):
             continue
         for lo, hi in (p.boxes() if p.col else []):
@@ -344,6 +346,7 @@ def validate(path: str) -> list[tuple[str, bool, str]]:
         check(f"budget-{k}", v <= LIMITS[k], f"{v} / {LIMITS[k]}"
               + (f" ({slabs} layout colliders + {col - slabs} piece boxes merged from {col_raw}, as BuildStages builds them)"
                  if k == "collision" else ""))
+    world_checks(L, path, index, check)
     if L["landmarkPieces"]:
         res.append(("note", True, f"{len(L['landmarkPieces'])} landmark-assembly pieces left to the island Landmark "
                     f"(not in the stage budgets): {', '.join(sorted({p['kit'] for p in L['landmarkPieces']}))}"))
@@ -351,6 +354,364 @@ def validate(path: str) -> list[tuple[str, bool, str]]:
     if est:
         res.append(("note", True, f"{len(est)} kit ids not built yet, measured from est sizes: {', '.join(est[:8])}"
                     + (" ..." if len(est) > 8 else "")))
+    return res
+
+
+# ---------------------------------------------------------------- world checks (QA fix pass, 12 Dec 2026)
+# entry-clear  no fall barrier or prop collider in a 6-stud corridor through a gate, the Puff Bridge landing, a glider
+#              landing or (hub) a portal or bridge end
+# gate-steps   the walk through the incoming gate from the previous stage needs no rise over 2 studs (stairs or a
+#              ramp wherever the floors differ by more), checked on both stages' colliders in island space
+# bridge-walk  (Meadow_01 and the hub) the Puff Bridge walks from the plaza onto Meadow_01 with rises of 2 or less
+# reach        chest, egg altar and every stand reachable from the waypoint by walking (rises up to 6 studs, a jump)
+#              or by the stage's bounce pads: a reachable HumanoidRootPart within prompt range (chest and altar 9,
+#              stand: its approach, 3 studs in front of the board at the stand's floor; the prompts take 10). The
+#              walker is 2 x 2 studs from knee height up, so a slot it cannot fit through is shut
+# alpha-spot   every stage with an Alpha in Config.Stages has a functional.alphaSpot standing on the stage floor
+# egg-id       the egg altar's eggId equals Config.Stages eggId (and a stage with an eggId has an altar)
+# stand-spacing stands at least 16 studs apart (the server buys from the nearest stand within its radius)
+
+STAND_GAP = 16.0
+CORRIDOR_HALF = 3.0
+PROMPT_REACH = {"chest": 9.0, "eggAltar": 9.0, "stand": 8.0}
+PROMPT_UP = {"chest": 2.0, "eggAltar": 3.0}
+_island_cache: dict = {}
+
+
+def island_ctx(island_dir: str):
+    if island_dir not in _island_cache:
+        _island_cache[island_dir] = layoutfmt.load_island(os.path.basename(island_dir))
+    return _island_cache[island_dir]
+
+
+def axis_of(yaw) -> tuple[int, int]:
+    v = rot(yaw or 0) @ np.array([0, 0, 1.0])
+    return int(round(v[0])), int(round(v[2]))
+
+
+def stage_entries(L: dict) -> list[tuple[str, np.ndarray, tuple | None, bool]]:
+    """(name, p, axis or None, check the outer side): the functional entries of a stage."""
+    f = L.get("functional") or {}
+    idx = int(str(L.get("stageId", "x_0")).split("_")[-1] or 0)
+    out = []
+    for key in ("gateIn", "gateOut"):
+        g = f.get(key)
+        if g:
+            # an island's first gate faces the open rim unless the Puff Bridge lands there
+            outer = not (key == "gateIn" and idx == 1 and not f.get("bridgeLanding"))
+            out.append((key, np.array(g["p"], float), axis_of(g.get("yaw")), outer))
+    bl = f.get("bridgeLanding")
+    if bl:
+        p = np.array(bl["p"], float)
+        out.append(("bridgeLanding", p, (0, 1) if abs(p[2]) >= abs(p[0]) else (1, 0), True))
+    gl = f.get("gliderLanding")
+    gl_pcs = [pc for pc in L["pieces"] if pc.get("role") == "gliderLanding"]
+    if gl or gl_pcs:
+        out.append(("gliderLanding", np.array((gl or gl_pcs[0])["p"], float), None, True))
+    return out
+
+
+def entry_clear(cols, entries, skip=()) -> list[str]:
+    bad = []
+    for name, p, axis, outer in entries:
+        if axis is None:  # a landing from the air: nothing in a 6 x 6 column up to 40 studs
+            hits = reach.corridor_hits(cols, p, None, CORRIDOR_HALF, y1=40, skip=skip)
+        else:
+            # along the axis both ways; an outer-rim gate only up to the cell edge (its barrier is wanted)
+            sgn = 1 if (p[0] * axis[0] + p[2] * axis[1]) >= 0 else -1
+            fwd, back = (8.0, 8.0) if outer else ((63.5 - abs(p[0] * axis[0] + p[2] * axis[1])), 8.0)
+            ax = (axis[0] * sgn, axis[1] * sgn)
+            hits = reach.corridor_hits(cols, p, ax, CORRIDOR_HALF, back=back, front=fwd, skip=skip)
+        for h in hits:
+            bad.append(f"{h.note or h.group} across {name}@{[float(v) for v in p]}")
+    return bad
+
+
+def surface_start(F, x, z, y):
+    return F.surface_near(x, z, y + 1, up=3, down=3, r=2) or F.surface_near(x, z, y, up=8, down=12, r=4)
+
+
+def pad_launches(f: dict, pieces: list, index: dict) -> list:
+    pads = [dict(b) for b in f.get("bouncePads") or []]
+    for pc in pieces:  # role pieces without an entry launch straight up (BuildStages)
+        if pc.get("role") == "bouncePad" and not any(
+                np.hypot(pc["p"][0] - b["p"][0], pc["p"][2] - b["p"][2]) < 1.5 for b in pads):
+            pads.append({"p": pc["p"], "kit": pc["kit"], "launch": [0, 70, 0]})
+    out = []
+    for b in pads:
+        e = index.get(b.get("kit") or "O_BouncePad_A") or {}
+        top = b["p"][1] + float(e.get("groundY") or 1.0)
+        out.append(([b["p"][0], top, b["p"][2]], b.get("launch") or [0, 70, 0]))
+    return out
+
+
+def stand_box(st: dict, index: dict):
+    e = index.get(st.get("kit") or "O_UpgradeStand_1") or {}
+    w, h, d = (e.get("footprintStuds") or [8, 12, 6])
+    R = np.abs(rot(st.get("yaw", 0)))
+    s = R @ np.array([w, h, d], float)
+    p = np.array(st["p"], float)
+    return p - np.array([s[0] / 2, 0, s[2] / 2]), p + np.array([s[0] / 2, s[1], s[2] / 2])
+
+
+def plate_side(st: dict, index: dict):
+    """(stand p, unit xz vector the stand's board faces, half its depth): O_UpgradeStand boards face local +Z
+    (socket plateBack), sign boards local -Z (plateFront)."""
+    e = index.get(st.get("kit") or "O_UpgradeStand_1") or {}
+    sock = e.get("sockets") or {}
+    local = np.array([0, 0, -1.0]) if "plateFront" in sock and "plateBack" not in sock else np.array([0, 0, 1.0])
+    v = rot(st.get("yaw", 0)) @ local
+    d = float((e.get("footprintStuds") or [8, 12, 6])[2])
+    return np.array(st["p"], float), v[[0, 2]], d / 2
+
+
+def reach_targets(F, reached, f: dict, index: dict, stands=None) -> list[str]:
+    """Names of the chest, egg altar and stands no reached node can use."""
+    bad = []
+    for key in ("chest", "eggAltar"):
+        t = f.get(key)
+        if not t:
+            continue
+        c = np.array(t["p"], float) + np.array([0, PROMPT_UP[key], 0])
+        d = reach.nearest(F, reached, lambda q: float(np.linalg.norm(q - c)), PROMPT_REACH[key])
+        if d > PROMPT_REACH[key]:
+            bad.append(f"{key}@{t['p']} ({d:.0f} studs from the nearest reachable spot)")
+    for st in (f.get("stands") if stands is None else stands) or []:
+        p, fwd, half = plate_side(st, index)
+        # the approach: a spot 3 studs in front of the board, at the stand's own floor, that the walker reaches
+        a = p[[0, 2]] + fwd * (half + 3)
+        ok = any(abs(F.xz(i, j)[0] - a[0]) <= 1.5 and abs(F.xz(i, j)[1] - a[1]) <= 1.5 and abs(h - p[1]) <= 1.5
+                 for i, j, h in reached)
+        if not ok:
+            bad.append(f"stand{st.get('slot', '')}@{st['p']} approach {[float(v) for v in a]}")
+    return bad
+
+
+def gate_walk(L: dict, path: str, index: dict):
+    """(rise needed, message) for the walk from the previous stage through this stage's gateIn; None if no such gate."""
+    sid = str(L.get("stageId"))
+    isl_name, n = sid.rsplit("_", 1)
+    f = L.get("functional") or {}
+    if int(n) <= 1 or not f.get("gateIn"):
+        return None
+    isl, stages = island_ctx(os.path.dirname(os.path.abspath(path)))
+    prev_id = f"{isl_name}_{int(n) - 1:02d}"
+    prev = stages.get(prev_id)
+    if not prev:
+        return None
+    O = np.array(isl["stageOrigins"][sid], float)
+    Op = np.array(isl["stageOrigins"][prev_id], float)
+    g = f["gateIn"]
+    gp = O + np.array(g["p"], float)
+    ax = np.array(axis_of(g.get("yaw")), float)
+    sgn = 1 if float(np.array(g["p"])[[0, 2]] @ ax) >= 0 else -1
+    nrm = ax * sgn  # outward from this stage, toward the previous one
+    S = gp + np.array([nrm[0], 0, nrm[1]]) * 16
+    E = gp - np.array([nrm[0], 0, nrm[1]]) * 12
+    lo2 = np.minimum(S[[0, 2]], E[[0, 2]]) - 12
+    hi2 = np.maximum(S[[0, 2]], E[[0, 2]]) + 12
+    cols = reach.window(reach.colliders(L, index, O) + reach.colliders(prev, index, Op), lo2, hi2)
+    F = reach.Field(cols, lo2[0], lo2[1], hi2[0], hi2[1])
+    perp = np.array([-nrm[1], nrm[0]])
+
+    def lim(i, j):
+        x, z = F.xz(i, j)
+        return abs((x - gp[0]) * perp[0] + (z - gp[2]) * perp[1]) <= CORRIDOR_HALF
+
+    # start: the highest floor at S no higher than the gate (the previous stage sits lower)
+    cands = []
+    c = F.ij(S[0], S[2])
+    for di in range(-2, 3):
+        for dj in range(-2, 3):
+            i, j = c[0] + di, c[1] + dj
+            if 0 <= i < F.nx and 0 <= j < F.nz and lim(i, j):
+                cands += [(i, j, h) for h in F.surf[i][j] if h <= gp[1] + 1]
+    if not cands:
+        return (None, f"no floor in {prev_id} before the gate")
+    start = max(cands, key=lambda t: t[2])
+
+    def done(nd):
+        x, z = F.xz(nd[0], nd[1])
+        return np.hypot(x - E[0], z - E[2]) <= 3 and nd[2] >= gp[1] - 3
+
+    need = reach.min_step(F, start, done, limit=lim)
+    return (need, f"{prev_id} -> {sid} at {[float(v) for v in g['p']]}: "
+            + (f"largest rise {need:g} studs" if need else "no walk through the gate"))
+
+
+def world_origin(island: str, stage_origin) -> np.ndarray:
+    o = stagecfg.island_origins().get(island, (0.0, 0.0, 0.0))
+    return np.array(o, float) + np.array(stage_origin, float)
+
+
+def bridge_walk(index: dict):
+    """(rise needed, message) for the walk over the Puff Bridge from the hub plaza onto Meadow_01."""
+    H = layoutfmt.load_hub()
+    if not H or not (H.get("functional") or {}).get("puffBridge"):
+        return None
+    pb = H["functional"]["puffBridge"]
+    to_id = pb.get("toStage") or "Meadow_01"
+    isl_name = to_id.split("_")[0]
+    isl, stages = island_ctx(os.path.join(layoutfmt.LAYOUTS, isl_name))
+    st = stages.get(to_id)
+    if not st:
+        return (None, f"{to_id} missing")
+    O = world_origin(isl_name, isl["stageOrigins"][to_id])
+    a, b = np.array(pb["from"], float), np.array(pb["to"], float)
+    d = (b - a) / (np.linalg.norm(b - a) or 1)
+    S, E = a - d * 12, b + d * 12
+    lo2 = np.minimum(S[[0, 2]], E[[0, 2]]) - 12
+    hi2 = np.maximum(S[[0, 2]], E[[0, 2]]) + 12
+    cols = reach.window(reach.colliders(H, index) + reach.colliders(st, index, O), lo2, hi2)
+    F = reach.Field(cols, lo2[0], lo2[1], hi2[0], hi2[1])
+    perp = np.array([-d[2], d[0]])
+
+    def lim(i, j):
+        x, z = F.xz(i, j)
+        return abs((x - a[0]) * perp[0] + (z - a[2]) * perp[1]) <= CORRIDOR_HALF
+
+    start = surface_start(F, S[0], S[2], S[1])
+    if not start:
+        return (None, "no plaza floor at the bridge end")
+
+    def done(nd):
+        x, z = F.xz(nd[0], nd[1])
+        return np.hypot(x - E[0], z - E[2]) <= 3 and abs(nd[2] - E[1]) <= 3
+
+    need = reach.min_step(F, start, done, limit=lim)
+    return (need, f"hub {pb['from']} -> {to_id} {pb['to']}: " + (f"largest rise {need:g} studs" if need else "blocked"))
+
+
+def world_checks(L: dict, path: str, index: dict, check) -> None:
+    f = L.get("functional") or {}
+    sid = str(L.get("stageId"))
+    cfg = stagecfg.stages().get(sid)
+    cols = reach.colliders(L, index)
+
+    # entries: barriers and props out of the corridors (gate arches stand beside theirs)
+    arch = {pc["kit"] for pc in L["pieces"] if pc.get("role") in ("gateIn", "gateSign")}
+    bad = entry_clear(cols, stage_entries(L), skip=arch)
+    check("entry-clear", not bad, "; ".join(bad[:3]) if bad else f"{len(stage_entries(L))} entries clear (6-stud corridors)")
+
+    gw = gate_walk(L, path, index)
+    if gw is not None:
+        need, msg = gw
+        check("gate-steps", need is not None and need <= reach.WALK_STEP, msg + " (2 max: stairs or a ramp)")
+    if f.get("bridgeLanding"):
+        bw = bridge_walk(index)
+        if bw is not None:
+            check("bridge-walk", bw[0] is not None and bw[0] <= reach.WALK_STEP, bw[1])
+
+    # reach from the waypoint, over the stage's own colliders (a summit also covers the cell south of it)
+    lo2 = np.minimum([-66.0, -66.0], np.min([c.lo[[0, 2]] for c in cols], axis=0) - 1) if cols else np.array([-66.0, -66])
+    hi2 = np.maximum([66.0, 66.0], np.max([c.hi[[0, 2]] for c in cols], axis=0) + 1) if cols else np.array([66.0, 66])
+    lo2, hi2 = np.floor(np.maximum(lo2, -200)), np.ceil(np.minimum(hi2, 200))
+    F = reach.Field(cols, lo2[0], lo2[1], hi2[0], hi2[1])
+    wp = f.get("waypoint")
+    if wp:
+        start = surface_start(F, wp[0], wp[2], wp[1])
+        reached = F.flood([start], pads=pad_launches(f, L["pieces"], index)) if start else set()
+        bad = reach_targets(F, reached, f, index)
+        n = sum(1 for k in ("chest", "eggAltar") if f.get(k)) + len(f.get("stands") or [])
+        check("reach", start is not None and not bad, ("unreachable: " + "; ".join(bad[:4])) if bad else
+              f"{n} targets reachable from the waypoint" if start else "no floor under the waypoint")
+    elif f.get("chest") or f.get("stands") or f.get("eggAltar"):
+        check("reach", False, "no waypoint to walk from")
+
+    if cfg:
+        if cfg.get("alpha"):
+            a = f.get("alphaSpot")
+            ok = bool(a) and bool(F.surface_near(a["p"][0], a["p"][2], a["p"][1], up=6, down=6, r=2))
+            check("alpha-spot", ok, f"Alpha {cfg['alpha']}: " + (f"spot at {a['p']}" + ("" if ok else " has no floor under it")
+                                                                if a else "no functional.alphaSpot"))
+        want = cfg.get("eggId")
+        alt = f.get("eggAltar")
+        have = alt.get("eggId") if alt else None
+        if want or alt:
+            check("egg-id", bool(alt) and have == want, f"altar eggId {have!r}, Config {want!r}")
+
+    stands = f.get("stands") or []
+    close = [(a.get("slot"), b.get("slot")) for k, a in enumerate(stands) for b in stands[k + 1:]
+             if np.hypot(a["p"][0] - b["p"][0], a["p"][2] - b["p"][2]) < STAND_GAP - 1e-6]
+    if stands:
+        check("stand-spacing", not close, f"stands closer than {STAND_GAP:.0f}: {close[:4]}" if close
+              else f"{len(stands)} stands {STAND_GAP:.0f}+ apart")
+
+
+def validate_hub(path: str) -> list[tuple[str, bool, str]]:
+    """Hub checks: entry-clear (portals, Puff Bridge ends), bridge-walk, plot stands (O_UpgradeStand of their
+    standOrder, 16 apart, standOrder left to right then front to back as seen from the spawn pad facing the plot front,
+    out of the spawn pad's first view, approach reachable from the spawn), leaderboard."""
+    H = layoutfmt.normalise_hub(json.load(open(path)))
+    index = kit.all_entries(include_examples=True)
+    res = []
+
+    def check(name, ok, msg=""):
+        res.append((name, bool(ok), msg))
+
+    f = H.get("functional") or {}
+    plot_pcs = [pc for pl in H["plots"].values() for pc in pl["pieces"]]
+    cols = reach.colliders(dict(H, pieces=H["pieces"] + plot_pcs), index)
+    entries = [(f"portal {po['islandId']}", np.array(po["p"], float), axis_of(po.get("yaw")), True)
+               for po in f.get("portals") or []]
+    pb = f.get("puffBridge")
+    if pb:
+        d = np.array(pb["to"], float) - np.array(pb["from"], float)
+        ax = (0, 1) if abs(d[2]) >= abs(d[0]) else (1, 0)
+        entries += [("puffBridge from", np.array(pb["from"], float), ax, True),
+                    ("puffBridge to", np.array(pb["to"], float), ax, True)]
+    skip = {pc["kit"] for pc in H["pieces"] if pc.get("role") in ("portal", "bridge")}
+    bad = entry_clear(cols, entries, skip=skip)
+    check("entry-clear", not bad, "; ".join(bad[:3]) if bad else f"{len(entries)} entries clear (6-stud corridors)")
+    bw = bridge_walk(index)
+    if bw is not None:
+        check("bridge-walk", bw[0] is not None and bw[0] <= reach.WALK_STEP, bw[1])
+
+    order = stagecfg.stand_order()
+    kit_bad, space_bad, order_bad, reach_bad, view_bad = [], [], [], [], []
+    F = reach.Field(cols, -146, -146, 146, 146)
+    for pid, pl in sorted(H["plots"].items()):
+        stands = pl.get("stands") or []
+        for st in stands:
+            k = str(st.get("kit") or "")
+            uid = st.get("upgradeId")
+            num = k.rsplit("_", 1)[-1] if k.startswith("O_UpgradeStand_") else None
+            if not (k.startswith("O_UpgradeStand_") or k.startswith("St_UpgradeStand")) or (
+                    num and uid in order and num != str(order.index(uid) + 1)):
+                kit_bad.append(f"{pid} slot {st.get('slot')} {k} ({uid})")
+        for a_i, a in enumerate(stands):
+            for b in stands[a_i + 1:]:
+                if np.hypot(a["p"][0] - b["p"][0], a["p"][2] - b["p"][2]) < STAND_GAP - 1e-6:
+                    space_bad.append(f"{pid} {a.get('slot')}-{b.get('slot')}")
+        fr = np.array(pl.get("front") or [0, 1], float)
+        right = np.array([-fr[1], fr[0]])  # facing the front from the spawn pad
+        sp = np.array(pl["spawn"]["p"], float)[[0, 2]]
+        # left to right, then front to back, as seen from the spawn pad facing the plot front
+        seen = [st.get("upgradeId") for st in sorted(stands, key=lambda st: (
+            round(float((np.array(st["p"])[[0, 2]] - sp) @ right)), -float((np.array(st["p"])[[0, 2]] - sp) @ fr)))]
+        if seen != order[:len(seen)]:
+            order_bad.append(f"{pid} {seen}")
+        for st in stands:
+            v = np.array(st["p"], float)[[0, 2]] - sp
+            if float(v @ fr) > 0 and abs(float(v @ right)) < float(v @ fr) + 6:
+                view_bad.append(f"{pid} slot {st.get('slot')}")
+        start = surface_start(F, pl["spawn"]["p"][0], pl["spawn"]["p"][2], pl["spawn"]["p"][1])
+        reached = F.flood([start], limit=lambda i, j, c=np.array(pl["centre"], float): (
+            abs(F.xz(i, j)[0] - c[0]) <= 48 and abs(F.xz(i, j)[1] - c[2]) <= 48)) if start else set()
+        reach_bad += [f"{pid} {b}" for b in reach_targets(F, reached, {}, index, stands)]
+    check("stand-kit", not kit_bad, f"not an O_UpgradeStand of its standOrder: {kit_bad[:3]}" if kit_bad
+          else "every plot stand is the O_UpgradeStand of its upgrade")
+    check("stand-spacing", not space_bad, f"closer than {STAND_GAP:.0f}: {space_bad[:4]}" if space_bad
+          else f"plot stands {STAND_GAP:.0f}+ apart")
+    check("stand-order", not order_bad, f"left to right from the spawn: {order_bad[:2]} (want {order})" if order_bad
+          else f"left to right, front to back from the spawn: {order}")
+    check("stand-view", not view_bad, f"in the first view ahead of the spawn pad: {view_bad[:4]}" if view_bad
+          else "no stand in the 90-degree view ahead of a spawn pad")
+    check("reach", not reach_bad, f"unreachable from the spawn: {reach_bad[:4]}" if reach_bad
+          else "every plot stand reachable from its spawn pad")
+    lb = f.get("leaderboard")
+    lbp = [pc for pc in H["pieces"] if pc.get("role") == "leaderboard"]
+    check("leaderboard", bool(lb) and bool(lbp), f"{lbp[0]['kit']} at {lb['p']}" if lb and lbp else "missing")
     return res
 
 
@@ -383,7 +744,7 @@ def main():
         return
     bad = 0
     for path in sys.argv[1:]:
-        res = validate(path)
+        res = validate_hub(path) if os.path.basename(path) == "hub.json" else validate(path)
         fails = [r for r in res if not r[1]]
         bad += bool(fails)
         print(f"{'FAIL' if fails else 'PASS'} {os.path.basename(path)}")

@@ -417,7 +417,7 @@ def storm_01(spec):
     falls_in(s, "N", -24, note="Massif Falls into the landing pool")
     hero(s, "St_RodTower_A", -26, -14)
     s.prop("O_GliderPad_A", 34, 22, 0, force=True, col="foot")
-    storm_outpost(s, (44, -48), 0, [(22, -36), (32, -36), (42, -36), (52, -36)], (52, -20), 270, y=4)
+    storm_outpost(s, (44, -48), 0, [(22, -28), (36, -36), (52, -38), (32, -52)], (52, -20), 270, y=4)
     kite_wreck(s, -44, 14, 0)
     kite_wreck(s, 36, -6, 90)
     group(s, -46, -22, 0, [(MARSH[0], 0, 0), (MARSH[1], 8, 4), ("N_Rock_M_B", -4, 8)])
@@ -507,7 +507,7 @@ def storm_05(spec):
     s.steps(5, 2, (1, 0))
     base(s, walk((3, 6), (3, 0)), "S", "N", (22, 38), ("E", -20, 24), (50, -50, 0))
     hero(s, "St_RainOutpost_A", -26, -16, 90)
-    storm_outpost(s, (-46, 24), 90, [(-48, 40), (-48, 50), (-34, 44), (-34, 54)], (-38, 12), 90)
+    storm_outpost(s, (-46, 24), 90, [(-50, -8), (-46, 8), (-52, 34), (-38, 42)], (-38, 12), 90)
     s.func["bouncePads"] = []
     for x, z in [(-16, -28), (16, -4)]:
         s.bounce_pad(x, z, (x, 14, z))
@@ -623,7 +623,10 @@ def storm_10(spec):
     s.prop("St_Anvil_A", 16, -32, 0, col="foot", force=True)
     for x in (-34, 14):
         s.prop("St_TeslaCoil_A", x, -40, 0, col="trunk", force=True, y=8)
-    storm_outpost(s, (36, -30), 180, [(22, -48), (32, -48), (42, -48), (52, -48)], (-10, 34), 0)
+    storm_outpost(s, (36, -30), 180, [(26, -20), (42, -18), (32, -42), (46, -34)], (-10, 34), 0, 90)
+    # Thunderpaw's Alpha (Config.Stages Storm_10): the open south-east floor (12 Dec: it fell back to the SpawnZone)
+    s.func["alphaSpot"] = {"p": [24, 0, 38], "ring": 14}
+    s.keep.append((24, 38, 10))
     group(s, -34, 22, 0, [("D_Campfire_A", 0, 0), ("D_Barrels_A", 10, -2), ("D_Crates_B", -12, 6), ("St_Anvil_B", 6, 10, 90)])
     group(s, 30, 22, 0, [("St_RainBarrel_B", 0, 0), ("St_RainBarrel_A", 6, 4), (CHARGED[0], -8, 2)])
     pylon_line(s, -50, -4, 0, 20, 2, kits=("St_Pylon_C",))
@@ -708,7 +711,7 @@ def storm_15(spec):
     s.raise_rect(0, 6, 2, 7, 8)
     base(s, walk((3, 0), (3, 3), (0, 3)), "N", "W", (22, -34), ("E", 0, 30), (50, 48, 90))
     hero(s, "St_CloudTree_L_B", -18, -14)
-    storm_outpost(s, (-40, 52), 90, [(-8, 50), (2, 50), (12, 50), (22, 50)], (-26, 44), 90)
+    storm_outpost(s, (-40, 52), 90, [(-46, 28), (-22, 26), (-10, 38), (-10, 54)], (-26, 44), 90, 180)
     cloud_grove(s, 30, -10, 0, n=2)
     cloud_grove(s, -40, -44, 90, n=1)
     return finish(s, [(WISP, 3, {"solid": False}), (CLOUD_M, 2, {"solid": False})], tufts=False, budget=35500)
@@ -806,7 +809,7 @@ def storm_20(spec):
     s.func["gateIn"] = {"p": [60, 0, 0], "yaw": 90}
     s.prop("O_GliderPad_A", 44, 168, 270, force=True, col="foot")
     s.func["gliderPad"] = {"p": [44, 0, 168], "yaw": 270}
-    storm_outpost(s, (-40, 160), 90, [(-48, 104), (-48, 116), (-48, 128), (-48, 140)], (-24, 160), 90, 90)
+    storm_outpost(s, (-40, 160), 90, [(-48, 98), (-48, 114), (-48, 130), (-48, 146)], (-24, 160), 90, 90)
     s.chest(0, 18, 180)
     s.waypoint(44, 128)
     s.func["alphaSpot"] = {"p": [0, 0, 128], "ring": 18}

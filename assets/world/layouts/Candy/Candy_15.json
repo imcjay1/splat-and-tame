@@ -1004,19 +1004,7 @@
   {
    "kit": "O_UpgradeStand_1",
    "p": [
-    -26.0,
-    0.0,
-    -48.0
-   ],
-   "yaw": 90,
-   "solid": false,
-   "class": "L",
-   "role": "stand"
-  },
-  {
-   "kit": "O_UpgradeStand_2",
-   "p": [
-    -26.0,
+    -30.0,
     0.0,
     -36.0
    ],
@@ -1026,11 +1014,23 @@
    "role": "stand"
   },
   {
+   "kit": "O_UpgradeStand_2",
+   "p": [
+    -34.0,
+    0.0,
+    -52.0
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "L",
+   "role": "stand"
+  },
+  {
    "kit": "O_UpgradeStand_3",
    "p": [
-    -26.0,
+    -18.0,
     0.0,
-    -24.0
+    -48.0
    ],
    "yaw": 90,
    "solid": false,
@@ -1040,9 +1040,9 @@
   {
    "kit": "O_UpgradeStand_4",
    "p": [
-    -26.0,
+    -38.0,
     0.0,
-    -12.0
+    -22.0
    ],
    "yaw": 90,
    "solid": false,
@@ -1240,33 +1240,44 @@
    "class": "L"
   },
   {
-   "kit": "C_Lollipop_L_A",
+   "kit": "C_Lollipop_M_C",
    "p": [
-    3.0,
+    -32.0,
     0.0,
-    43.0
+    -12.0
    ],
-   "yaw": 180,
+   "yaw": 0,
    "solid": false,
-   "class": "XL"
+   "class": "L"
   },
   {
    "kit": "C_Lollipop_L_C",
    "p": [
     35.0,
     0.0,
-    -13.0
+    -9.0
    ],
-   "yaw": 0,
+   "yaw": 180,
    "solid": false,
    "class": "XL"
   },
   {
-   "kit": "C_SprinkleScatter_A",
+   "kit": "C_Lollipop_L_B",
    "p": [
-    5.0,
+    -1.0,
     0.0,
-    21.0
+    35.0
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "XL"
+  },
+  {
+   "kit": "C_SprinkleScatter_C",
+   "p": [
+    41.0,
+    0.0,
+    44.0
    ],
    "yaw": 270,
    "solid": false,
@@ -1279,29 +1290,40 @@
     0.0,
     42.0
    ],
-   "yaw": 0,
+   "yaw": 180,
    "solid": false,
    "class": "S"
   },
   {
-   "kit": "C_SprinkleScatter_C",
+   "kit": "C_SprinkleScatter_A",
    "p": [
     3.0,
     0.0,
     20.0
    ],
-   "yaw": 0,
+   "yaw": 270,
    "solid": false,
    "class": "S"
   },
   {
-   "kit": "C_SprinkleScatter_C",
+   "kit": "C_SprinkleScatter_A",
    "p": [
-    32.0,
+    36.0,
     0.0,
-    41.0
+    -26.0
    ],
-   "yaw": 0,
+   "yaw": 180,
+   "solid": false,
+   "class": "S"
+  },
+  {
+   "kit": "C_SprinkleScatter_B",
+   "p": [
+    -21.0,
+    0.0,
+    -24.0
+   ],
+   "yaw": 270,
    "solid": false,
    "class": "S"
   },
@@ -1317,24 +1339,24 @@
    "class": "S"
   },
   {
-   "kit": "C_SprinkleScatter_C",
-   "p": [
-    42.0,
-    0.0,
-    44.0
-   ],
-   "yaw": 270,
-   "solid": false,
-   "class": "S"
-  },
-  {
-   "kit": "C_WaferCap_A",
+   "kit": "C_WaferCap_C",
    "p": [
     44.0,
     0.0,
     44.0
    ],
    "yaw": 180,
+   "solid": false,
+   "class": "M"
+  },
+  {
+   "kit": "C_JellyCube_M_C",
+   "p": [
+    -20.0,
+    0.0,
+    -14.0
+   ],
+   "yaw": 90,
    "solid": false,
    "class": "M"
   }
@@ -1427,9 +1449,9 @@
   {
    "tag": "prop",
    "c": [
-    -26.0,
+    -30.0,
     6.0,
-    -48.0
+    -36.0
    ],
    "s": [
     4.8,
@@ -1441,9 +1463,9 @@
   {
    "tag": "prop",
    "c": [
-    -26.0,
+    -34.0,
     6.0,
-    -36.0
+    -52.0
    ],
    "s": [
     4.8,
@@ -1455,9 +1477,9 @@
   {
    "tag": "prop",
    "c": [
-    -26.0,
+    -18.0,
     6.0,
-    -24.0
+    -48.0
    ],
    "s": [
     4.8,
@@ -1469,9 +1491,9 @@
   {
    "tag": "prop",
    "c": [
-    -26.0,
+    -38.0,
     6.0,
-    -12.0
+    -22.0
    ],
    "s": [
     4.8,
@@ -1539,23 +1561,9 @@
   {
    "tag": "prop",
    "c": [
-    3.0,
-    6.0,
-    43.0
-   ],
-   "s": [
-    3.0,
-    12.0,
-    3.0
-   ],
-   "note": "C_Lollipop_L_A"
-  },
-  {
-   "tag": "prop",
-   "c": [
     35.0,
     6.0,
-    -13.0
+    -9.0
    ],
    "s": [
     3.0,
@@ -1563,6 +1571,20 @@
     3.0
    ],
    "note": "C_Lollipop_L_C"
+  },
+  {
+   "tag": "prop",
+   "c": [
+    -1.0,
+    6.0,
+    35.0
+   ],
+   "s": [
+    3.0,
+    12.0,
+    3.0
+   ],
+   "note": "C_Lollipop_L_B"
   },
   {
    "tag": "ground",
@@ -1718,36 +1740,36 @@
   "stands": [
    {
     "p": [
-     -26.0,
+     -30.0,
      0.0,
-     -48.0
+     -36.0
     ],
     "yaw": 90,
     "slot": 1
    },
    {
     "p": [
-     -26.0,
+     -34.0,
      0.0,
-     -36.0
+     -52.0
     ],
     "yaw": 90,
     "slot": 2
    },
    {
     "p": [
-     -26.0,
+     -18.0,
      0.0,
-     -24.0
+     -48.0
     ],
     "yaw": 90,
     "slot": 3
    },
    {
     "p": [
-     -26.0,
+     -38.0,
      0.0,
-     -12.0
+     -22.0
     ],
     "yaw": 90,
     "slot": 4

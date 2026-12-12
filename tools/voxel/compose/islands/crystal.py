@@ -328,7 +328,7 @@ def crystal_01(spec):
     s.keep.append((-24, 40, 13))
     s.vista("S", along=-30, width=32)
     far_chest(s, -52, -40, 90)
-    outpost_c(s, (-44, 22), 90, [(-44, 4), (-30, 4), (-16, 6), (-44, -12)], (-26, 24))
+    outpost_c(s, (-44, 22), 90, [(-34, 14), (-34, 30), (-50, 34), (-50, 50)], (-26, 24))
     clusters(s, [(40, -24), (-30, -36), (-48, -4), (36, -4)], big=["X_Crystal_L_A", "X_Crystal_L_B"], mid=None)
     lamps(s, [(14, 46), (14, 12), (-14, 12)])
     return finish(s, groves=(3, PINE_M, BUSH + CRY_S), small=FLOWER[:1], n_small=3)
@@ -415,7 +415,7 @@ def crystal_05(spec):
     wpoint(s, 1)
     vista_edge(s, along=30)
     far_chest(s, -48, -48, 90)
-    outpost_c(s, (40, 40), 270, [(40, 18), (40, 8), (28, 18), (28, 8)], (24, 40), ayaw=270)
+    outpost_c(s, (40, 40), 270, [(26, 9), (42, 9), (26, 25), (42, 25)], (24, 40), ayaw=270)
     clusters(s, [(-36, 20), (-44, -2), (28, -30), (-44, 44)], big=CRY_L, mid=CRY_M[:1], small=CRY_S)
     return finish(s, groves=(2, PINE_M, BUSH + CRY_S), small=FLOWER[:1], n_small=2)
 
@@ -523,7 +523,7 @@ def crystal_10(spec):
     far_chest(s, -50, 48, 90)
     # The outpost clearing is on the north lawn with its stands fanned away from the path: the fourth stand stood
     # 15 studs from the gate eye and filled the first view.
-    outpost_c(s, (-40, -40), 90, [(-44, -22), (-32, -24), (-20, -26), (-8, -28)], (-24, -44))
+    outpost_c(s, (-40, -40), 90, [(-50, -29), (-34, -29), (-18, -29), (-2, -29)], (-24, -44))
     s.func["alphaSpot"] = {"p": [30, 0, -30], "ring": 14}
     return finish(s, groves=(6, ["X_GlassTree_M_A", "X_GlassTree_M_B", "X_GlassTree_M_C"], BUSH + CRY_S), small=FLOWER[:1], n_small=2)
 
@@ -619,7 +619,7 @@ def crystal_15(spec):
     wpoint(s, -1)
     vista_edge(s, along=0)
     far_chest(s, -50, -48, 90)
-    outpost_c(s, (-40, 34), 90, [(-40, 14), (-28, 14), (-16, 14), (-40, -2)], (-24, 38))
+    outpost_c(s, (-40, 34), 90, [(-50, 24), (-30, 24), (-50, 44), (-34, 44)], (-24, 38))
     dress(s, [("X_MineCart_A", 30, 30, 90), ("X_MineCart_B", 42, 42, 0)], force=False, solid=True)
     clusters(s, [(-40, -36)], mid=CRY_M[:1])
     return finish(s, groves=(2, PINE_M, BUSH + CRY_S), small=BOULD, n_small=4)
@@ -759,7 +759,7 @@ def crystal_20(spec):
     s.prop("O_GliderPad_A", 44, 168, 270, solid=False, force=True, cls="func", role="gliderPad")
     s.occ += [(44, 168, 9)]
     s.keep += [(0, 128, 16)]
-    s.outpost((-40, 160), 90, [(-48, 104), (-48, 116), (-48, 128), (-48, 140)], altar_xz=(-24, 160), altar_yaw=90, stand_yaw=90)
+    s.outpost((-40, 160), 90, [(-48, 114), (-32, 114), (-48, 130), (-32, 130)], altar_xz=(-24, 160), altar_yaw=90, stand_yaw=90)
     s.func["alphaSpot"] = {"p": [0, 0, 128], "ring": 18}
     s.func["flockNest"] = {"p": [-40, 0, 64]}
     s.func["summit"] = {"badge": "SummitCrystal", "p": [0, 0, 128]}

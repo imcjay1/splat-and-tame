@@ -142,8 +142,9 @@ def meadow_03(spec):
     s.prop("N_Mushroom_XL_C", -40, 32, 90, force=True, col=[{"c": [0, 6, 0], "s": [5, 12, 5]}])
     s.prop("N_Mushroom_XL_B", 30, -36, 180, force=True, col=[{"c": [0, 6, 0], "s": [5, 12, 5]}])
     s.chest(-26, -4, 90, y=26)
-    s.bounce_pad(-12, 12, (-26, 26, -6))
-    s.bounce_pad(-46, 8, (-26, 26, -6))
+    # (12 Dec) aimed ballistically: the old 92-stud/s launch topped out 21 studs up, 5 short of the cap
+    s.bounce_pad(-12, 12, (-26, 26, -6), apex=6)
+    s.bounce_pad(-46, 8, (-26, 26, -6), apex=6)
     s.waypoint(44, 22)
     s.vista("W", along=-30, width=36)
     dress(s, [("N_Mushroom_L_A", 18, 22), ("N_Mushroom_L_C", -10, -42), ("N_Mushroom_L_B", 42, -10),
@@ -200,14 +201,15 @@ def meadow_05(spec):
     s.add("O_Windmill_Sails_A", -24, 20, -16, 180, cls="detail", note="spins about local Z; hub at local (0, 10, 0)")
     s.slab([-24, 18.5, -24], [11, 21, 11], "prop", "windmill")
     s.occ.append((-24, -24, 10))
-    s.outpost((-40, 40), 90, [(-52, 0), (-52, 12), (-52, 24), (-26, 52)], altar_xz=(-24, 34), altar_yaw=90, stand_yaw=90)
+    # stands 16 apart (12 Dec): the server buys from any stand in reach, 12 apart let you buy the neighbour's upgrade
+    s.outpost((-40, 40), 90, [(-52, 4), (-52, 20), (-36, 52), (-20, 52)], altar_xz=(-24, 34), altar_yaw=90, stand_yaw=90)
     s.waypoint(22, 40)
     s.vista("W", along=-46, width=32)
     s.chest(-34, -40, 90, y=8)
     trees(s, ["N_Tree_Fruit_M_A", "N_Tree_Puff_M_B"], [(40, -44), (44, 12), (-50, -52), (24, -22)])
     dress(s, [("N_HayBale_A", 32, -8), ("N_HayBale_A", 40, 26), ("D_Wheelbarrow_A", -8, -48)])
     s.scatter(["N_Sunflower_A", "N_Sunflower_B"], 6, spacing=3, solid=False)
-    return finish(s, groves=(4, ["N_Tree_Fruit_M_A", "N_Tree_Puff_S_A"], ["N_Bush_M_A", "N_HayBale_A", "N_Bush_S_B"]),
+    return finish(s, groves=(4, ["N_Tree_Fruit_M_A", "N_Tree_Puff_S_A"], ["N_Bush_M_A", "N_HayBale_A"]),
                   spawn=[{"p": [20, 0, -14], "size": [56, 12, 72]}, {"p": [-30, 0, -10], "size": [40, 12, 20]}])
 
 
@@ -358,7 +360,7 @@ def meadow_10(spec):
     s.borders()
     s.lay_path([(0, 3), (0, 4), (1, 4), (2, 4), (3, 4), (4, 4), (5, 4), (6, 4), (6, 3)], "B", "W", "E")
     s.prop("N_Tree_Oak_XL_A", 8, -20, 0, role="setPiece", force=True, col=[{"c": [0, 7, 0], "s": [8, 14, 8]}])
-    s.outpost((-42, 44), 90, [(-24, 52), (-12, 52), (0, 52), (12, 52)], altar_xz=(28, 50), altar_yaw=180, stand_yaw=180)
+    s.outpost((-42, 44), 90, [(-30, 52), (-14, 52), (2, 52), (18, 52)], altar_xz=(28, 50), altar_yaw=180, stand_yaw=180)
     s.func["alphaSpot"] = {"p": [40, 0, -30], "ring": 16}
     s.keep.append((40, -30, 12))
     s.waypoint(-42, 22)
@@ -496,7 +498,8 @@ def meadow_15(spec):
     s.add("K_SkyRock_M_A", 14, -14, 92, 0, cls="XL", role="setPiece", note="floats beyond the south rim")
     s.add("K_Cloud_L_D", 40, -30, 88, 0, cls="border")
     s.add("K_Cloud_M_A", 86, -24, 20, 0, cls="border")
-    s.outpost((38, 26), 270, [(14, 50), (26, 50), (38, 50), (50, 50)], altar_xz=(16, 30), altar_yaw=270, stand_yaw=180)
+    # stands on the bluff top with the hut, 16 apart, boards facing the steps up (12 Dec: below the bluff they faced its wall)
+    s.outpost((38, 26), 270, [(28, 16), (44, 16), (28, 40), (52, 40)], altar_xz=(16, 30), altar_yaw=270, stand_yaw=180)
     for p in s.pieces:
         if p.get("role") in ("outpost", "stand", "eggAltar"):
             p["p"][1] = s.h_at(p["p"][0], p["p"][2])
@@ -530,9 +533,10 @@ def meadow_16(spec):
         s.add(k, x, top - foot(k)[1], z, 0, cls="detail", note="floating sky ledge, walkable top")
         s.slab([x, top - 1, z], [10, 2, 10], "ground", "sky ledge top")
     s.chest(-28, -20, 0, y=36)
-    s.bounce_pad(-16, 30, (-36, 12, 30))
-    s.bounce_pad(-36, 14, (-46, 24, 6))
-    s.bounce_pad(-42, -8, (-28, 36, -20))
+    # (12 Dec) aimed ballistically: the 92-stud/s launches topped out 21 studs up, so the 24 and 36 ledges were out of reach
+    s.bounce_pad(-16, 30, (-36, 12, 30), apex=6)
+    s.bounce_pad(-36, 14, (-46, 24, 6), apex=6)
+    s.bounce_pad(-42, -8, (-28, 36, -20), apex=6)
     for k, x, z in (("D_Kite_A", 40, 20), ("D_Kite_B", 12, 30), ("D_Kite_C", 50, 24), ("D_Windchime_A", 28, 12),
                     ("D_Flag_A", 14, 26), ("D_Pinwheel_C", -14, 12)):
         s.prop(k, x, z, 0, solid=False)
@@ -581,7 +585,7 @@ def meadow_17(spec):
           force=False)
     s.waypoint(28, 44)
     s.vista("W", along=24, width=32)
-    s.chest(-6, -50, 0, y=8)
+    s.chest(-16, -50, 0, y=8)  # (12 Dec) out of the Old Keep's collider, on the open mound top
     trees(s, ["N_Tree_Dead_A", "N_Tree_Pine_M_C", "N_Tree_Puff_M_B"], [(48, -48), (-52, 4), (52, 46), (-36, -52)])
     return finish(s, groves=(7, ["N_Tree_Pine_M_C", "N_Tree_Puff_S_A", "N_Tree_Dead_B"], ["N_Rock_M_A", "N_Bush_M_C", "N_Rock_S_A"]),
                   small=["N_Flower_Bell_C", "N_Pebbles_A"], n_small=14, fill=("N_Rock_M_A", "N_Bush_M_C", "N_Rock_S_A"))
@@ -677,7 +681,7 @@ def meadow_20(spec):
     s.func["gliderPad"] = {"p": [44, 0, 168], "yaw": 270, "to": "Candy_01"}
     s.occ += [(44, 168, 9)]
     s.keep += [(0, 128, 16)]
-    s.outpost((-40, 160), 90, [(-48, 104), (-48, 116), (-48, 128), (-48, 140)], altar_xz=(-24, 160), altar_yaw=90, stand_yaw=90)
+    s.outpost((-40, 160), 90, [(-44, 98), (-44, 114), (-44, 130), (-44, 146)], altar_xz=(-24, 160), altar_yaw=90, stand_yaw=90)
     s.func["alphaSpot"] = {"p": [0, 0, 128], "ring": 18}
     s.func["flockNest"] = {"p": [-40, 0, 64]}
     s.func["summit"] = {"badge": "SummitMeadow", "p": [0, 0, 128]}

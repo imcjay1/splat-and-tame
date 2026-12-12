@@ -590,7 +590,8 @@ function BuildStages.buildStage(stageId: string, layoutOverride: any?): (Model, 
 	local altar: Model? = nil
 	if f.eggAltar then
 		altar = newModel("EggAltar", func)
-		tag(altar :: Model, "EggAltar", { StageId = stageId, EggId = f.eggAltar.eggId })
+		-- EggId: the layout's, else Config.Stages eggId (12 Dec: Storm altars carried none)
+		tag(altar :: Model, "EggAltar", { StageId = stageId, EggId = f.eggAltar.eggId or (cfg and cfg.eggId) })
 		roleParent.eggAltar = altar :: Model
 	end
 	local stands = newFolder("Stands", func)
@@ -1191,8 +1192,30 @@ function BuildStages.buildHub(force: boolean?): (Model?, any)
 	-- leaderboard (tag Leaderboard, attribute Board), fountain and the Golden Flock ring (tag FlockRing)
 	if f.leaderboard then
 		local m = newModel("Leaderboard", func)
-		adopt(placed, "leaderboard", f.leaderboard.p, m)
-		m.WorldPivot = at(f.leaderboard.p, f.leaderboard.yaw)
+		local r = adopt(placed, "leaderboard", f.leaderboard.p, m)
+		local pivot = at(f.leaderboard.p, f.leaderboard.yaw)
+		m.WorldPivot = pivot
+		-- Screen: the board's face for the leaderboard SurfaceGui (Face = Front), on the art's plateFront socket
+		-- (H_Leaderboard_A: 11 x 6.5 studs, centred 4.75 up on the front face), a hair proud of the mesh
+		local a = asset(if r then r.pc.kit else "H_Leaderboard_A")
+		local plate = a and a.sockets and a.sockets.plateFront
+		local pw, ph, pc = 11, 6.5, Vector3.new(0, 4.75, -1.5)
+		if plate then
+			pw, ph, pc = plate.sizeStuds[1], plate.sizeStuds[2], v3(plate.centreStuds)
+		end
+		local screen = Instance.new("Part")
+		screen.Name = "Screen"
+		screen.Anchored = true
+		screen.CanCollide = false
+		screen.CanQuery = false
+		screen.CanTouch = false
+		screen.CastShadow = false
+		screen.Material = Enum.Material.SmoothPlastic
+		screen.Color = Color3.fromRGB(28, 32, 44)
+		screen.Size = Vector3.new(pw, ph, 0.2)
+		screen.CFrame = pivot * CFrame.new(pc + Vector3.new(0, 0, -0.1))
+		screen:SetAttribute("Face", "Front")
+		screen.Parent = m
 		tag(m, "Leaderboard", { Board = f.leaderboard.board or "HighestStage" })
 	end
 	local fountain = rolePiece(placed, "fountain", nil)

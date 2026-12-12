@@ -33,6 +33,7 @@
    "next": "Storm_02",
    "entryEdge": "S",
    "outpost": true,
+   "eggId": "StormPod",
    "themeText": "glider pad, wind socks"
   },
   "Storm_02": {
@@ -86,6 +87,7 @@
    "prev": "Storm_04",
    "next": "Storm_06",
    "outpost": true,
+   "eggId": "SquallPod",
    "themeText": "outpost on a wind gap, bounce vents"
   },
   "Storm_06": {
@@ -152,6 +154,7 @@
    "prev": "Storm_09",
    "next": "Storm_11",
    "outpost": true,
+   "eggId": "AnvilPod",
    "themeText": "milestone forge set-piece"
   },
   "Storm_11": {
@@ -218,6 +221,7 @@
    "prev": "Storm_14",
    "next": "Storm_16",
    "outpost": true,
+   "eggId": "NimbusPod",
    "themeText": "outpost on cloud terraces"
   },
   "Storm_16": {
@@ -285,6 +289,7 @@
    "next": null,
    "exitEdge": "N",
    "outpost": true,
+   "eggId": "ThunderPod",
    "themeText": "summit under the Thunder Anvil"
   }
  }
