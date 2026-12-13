@@ -20,6 +20,10 @@ local GUI_NAME = "BoardGui"
 local FONT_HEAVY = Enum.Font.FredokaOne
 
 local ctx: BoardText.Ctx = {
+	stageName = function(id: string): string?
+		local st = Config.StageById[id]
+		return if st then st.displayName else nil
+	end,
 	islandName = function(id: string): string?
 		local isl = Config.IslandById[id]
 		return if isl then isl.displayName else nil
@@ -53,7 +57,7 @@ local function label(parent: Instance, name: string, text: string, colour: numbe
 end
 
 -- A fresh BoardGui on `part` with a dark rounded panel, an accent border and a content Frame inset by the border.
-local function newGui(part: BasePart, islandId: string?): Frame
+local function newGui(part: BasePart, islandId: string?, face: Enum.NormalId?): Frame
 	local old = part:FindFirstChild(GUI_NAME)
 	if old then
 		old:Destroy()
@@ -61,7 +65,7 @@ local function newGui(part: BasePart, islandId: string?): Frame
 	local pal = BoardText.palette(islandId)
 	local gui = Instance.new("SurfaceGui")
 	gui.Name = GUI_NAME
-	gui.Face = Enum.NormalId.Front
+	gui.Face = face or Enum.NormalId.Front
 	gui.SizingMode = Enum.SurfaceGuiSizingMode.PixelsPerStud
 	gui.PixelsPerStud = PIXELS_PER_STUD
 	gui.LightInfluence = 0.05
@@ -96,7 +100,7 @@ local function newGui(part: BasePart, islandId: string?): Frame
 end
 
 -- The plate Part for a socket on `pivot` (CFrame of the piece), made once and reused. A hair proud of the art.
-local function plateFor(parent: Instance, name: string, pivot: CFrame, socket: { size: { number }, centre: { number } }, kind: string, key: string): Part
+local function plateFor(parent: Instance, name: string, pivot: CFrame, socket: { size: { number }, centre: { number }, back: boolean? }, kind: string, key: string): Part
 	local part = parent:FindFirstChild(name)
 	if not part or not part:IsA("Part") then
 		local p = Instance.new("Part")
@@ -108,7 +112,7 @@ local function plateFor(parent: Instance, name: string, pivot: CFrame, socket: {
 		p.CastShadow = false
 		p.Transparency = 1
 		p.Size = Vector3.new(socket.size[1], socket.size[2], 0.2)
-		p.CFrame = pivot * CFrame.new(socket.centre[1], socket.centre[2], socket.centre[3] + 0.05)
+		p.CFrame = pivot * CFrame.new(socket.centre[1], socket.centre[2], socket.centre[3] + (if socket.back then -0.05 else 0.05))
 		p.Parent = parent
 		CollectionService:AddTag(p, World.Tags.Board)
 		part = p
@@ -175,6 +179,102 @@ function BoardPainter.paintPlot(piece: Model, plotIndex: number, owner: string?)
 	end
 	local p = newGui(part, nil)
 	label(p, "Name", text, BoardText.palette(nil).text, FONT_HEAVY, UDim2.fromScale(0, 0), UDim2.fromScale(1, 1))
+	return part
+end
+
+
+------------------------------------------------------------------------ upgrade stand boards
+local function box(parent: Instance, name: string, colour: Color3, pos: UDim2, size: UDim2, round: boolean?): Frame
+	local f = Instance.new("Frame")
+	f.Name = name
+	f.BackgroundColor3 = colour
+	f.BorderSizePixel = 0
+	f.Position = pos
+	f.Size = size
+	f.Parent = parent
+	if round then
+		local c = Instance.new("UICorner")
+		c.CornerRadius = UDim.new(1, 0)
+		c.Parent = f
+	end
+	return f
+end
+
+local function ring(parent: Instance, name: string, colour: Color3, pos: UDim2, size: UDim2, thickness: number): Frame
+	local f = box(parent, name, colour, pos, size, true)
+	f.BackgroundTransparency = 1
+	local st = Instance.new("UIStroke")
+	st.Color = colour
+	st.Thickness = thickness
+	st.Parent = f
+	return f
+end
+
+-- A big flat glyph for each stat inside a square holder: bars (Fire Rate), target (Range), drop (Paint Power),
+-- fence (Pen Space), padlock (locked). Frames only, so there is no asset to go missing.
+local function glyph(parent: Instance, upgradeId: string, locked: boolean, c: Color3, dark: Color3)
+	local h = Instance.new("Frame")
+	h.Name = "Glyph"
+	h.BackgroundTransparency = 1
+	h.AnchorPoint = Vector2.new(0, 0.5)
+	h.Position = UDim2.fromScale(0.02, 0.5)
+	h.Size = UDim2.fromScale(0.4, 0.9)
+	h.SizeConstraint = Enum.SizeConstraint.RelativeYY
+	h.Parent = parent
+	if locked then
+		ring(h, "Shackle", c, UDim2.fromScale(0.24, 0.06), UDim2.fromScale(0.52, 0.5), 8)
+		local body = box(h, "Body", c, UDim2.fromScale(0.12, 0.38), UDim2.fromScale(0.76, 0.54))
+		local bc = Instance.new("UICorner")
+		bc.CornerRadius = UDim.new(0.12, 0)
+		bc.Parent = body
+		box(h, "Keyhole", dark, UDim2.fromScale(0.44, 0.54), UDim2.fromScale(0.12, 0.22), true)
+	elseif upgradeId == "FireRate" then
+		for i = 1, 3 do
+			box(h, "Bar" .. i, c, UDim2.fromScale(0.06 + (i - 1) * 0.32, 0.9 - i * 0.26), UDim2.fromScale(0.24, i * 0.26))
+		end
+	elseif upgradeId == "BlasterRange" then
+		ring(h, "Outer", c, UDim2.fromScale(0.04, 0.04), UDim2.fromScale(0.92, 0.92), 7)
+		ring(h, "Mid", c, UDim2.fromScale(0.27, 0.27), UDim2.fromScale(0.46, 0.46), 7)
+		box(h, "Dot", c, UDim2.fromScale(0.44, 0.44), UDim2.fromScale(0.12, 0.12), true)
+	elseif upgradeId == "PaintStrength" then
+		box(h, "Drop", c, UDim2.fromScale(0.16, 0.34), UDim2.fromScale(0.68, 0.62), true)
+		local tip = box(h, "Tip", c, UDim2.fromScale(0.32, 0.06), UDim2.fromScale(0.36, 0.36))
+		tip.Rotation = 45
+		box(h, "Shine", dark, UDim2.fromScale(0.3, 0.52), UDim2.fromScale(0.12, 0.18), true)
+	else -- PenSpace and anything new: a fence
+		for i = 1, 4 do
+			box(h, "Post" .. i, c, UDim2.fromScale(0.04 + (i - 1) * 0.3, 0.2), UDim2.fromScale(0.16, 0.7))
+		end
+		box(h, "Rail1", c, UDim2.fromScale(0.04, 0.34), UDim2.fromScale(0.92, 0.12))
+		box(h, "Rail2", c, UDim2.fromScale(0.04, 0.62), UDim2.fromScale(0.92, 0.12))
+	end
+end
+
+-- Upgrade stand board: stat name, a big glyph, the owner's level and the next price. Locked: padlock and the line
+-- "Unlocks at X". `view` comes from BoardText.standSign. Safe to call again on every change (it rebuilds the gui).
+function BoardPainter.paintStand(model: Model, upgradeId: string, view: BoardText.StandSign): Part
+	local part = plateFor(model, "StandSign", model:GetPivot(), BoardText.SOCKETS.stand, "stand", upgradeId)
+	local pal = BoardText.palette(nil)
+	local panel = newGui(part, nil, Enum.NormalId.Back)
+	local text, accent = rgb(pal.text), rgb(if view.locked then 0xC9C2B4 else pal.accent)
+	glyph(panel, upgradeId, view.locked, accent, rgb(pal.panel))
+	local name = label(panel, "Name", view.name, pal.text, FONT_HEAVY, UDim2.fromScale(0.46, 0.02), UDim2.fromScale(0.54, 0.3))
+	name.TextXAlignment = Enum.TextXAlignment.Left
+	if view.locked then
+		local l = label(panel, "Lock", view.lockLine or "Locked", pal.accent, Enum.Font.GothamBold, UDim2.fromScale(0.46, 0.38), UDim2.fromScale(0.54, 0.5))
+		l.TextXAlignment = Enum.TextXAlignment.Left
+		l.TextColor3 = text
+		return part
+	end
+	local lvl = label(panel, "Level", view.level, pal.accent, FONT_HEAVY, UDim2.fromScale(0.46, 0.34), UDim2.fromScale(0.54, 0.34))
+	lvl.TextXAlignment = Enum.TextXAlignment.Left
+	if view.price then
+		local pr = label(panel, "Price", view.price .. " coins", pal.text, FONT_HEAVY, UDim2.fromScale(0.46, 0.7), UDim2.fromScale(0.54, 0.26))
+		pr.TextXAlignment = Enum.TextXAlignment.Left
+	else
+		local pr = label(panel, "Price", "Fully upgraded", pal.text, Enum.Font.GothamBold, UDim2.fromScale(0.46, 0.7), UDim2.fromScale(0.54, 0.26))
+		pr.TextXAlignment = Enum.TextXAlignment.Left
+	end
 	return part
 end
 

@@ -15,10 +15,14 @@ local Shared = ReplicatedStorage:WaitForChild("Shared")
 local World = require(Shared:WaitForChild("Contracts"):WaitForChild("World")) :: any
 local BoardText = require(Shared:WaitForChild("Logic"):WaitForChild("BoardText"))
 local BoardPainter = require(Shared:WaitForChild("Boards"):WaitForChild("BoardPainter"))
+local Config = require(Shared:WaitForChild("Config")) :: any
+local Costs = require(Shared:WaitForChild("Logic"):WaitForChild("Costs")) :: any
+local DataService = require(script.Parent.Parent:WaitForChild("Data"):WaitForChild("DataService"))
 
 local BoardService = {}
 
 local plotSigns: { [Model]: number } = {} -- fence piece -> plot index
+local stands: { [Model]: { upgradeId: string, key: string } } = {} -- upgrade stand -> what it last drew
 local started = false
 
 local function ownerOf(index: number): string?
@@ -34,6 +38,56 @@ local function repaintPlot(piece: Model, index: number)
 	if piece.Parent then
 		BoardPainter.paintPlot(piece, index, ownerOf(index))
 	end
+end
+
+-- One upgrade stand board from its plot owner's data: level, next price and the owner's Unlock_<feature> attribute.
+local function paintStand(m: Model, rec: { upgradeId: string, key: string })
+	local u = Config.UpgradeById[rec.upgradeId]
+	if not u or not m.Parent then
+		return
+	end
+	local index = BoardPainter.plotIndexOf(m)
+	local owner: Player? = nil
+	for _, p in Players:GetPlayers() do
+		if index and p:GetAttribute(World.PlayerAttributes.PlotIndex) == index then
+			owner = p
+		end
+	end
+	local level = 1
+	local attr: any = nil
+	if owner then
+		local d = DataService.get(owner)
+		local lv = d and d.upgrades and d.upgrades[rec.upgradeId]
+		level = if type(lv) == "number" then math.max(1, lv) else 1
+		local feature = BoardText.STAND_FEATURE[rec.upgradeId]
+		attr = if feature then owner:GetAttribute(World.UnlockAttributePrefix .. feature) else nil
+	end
+	local nextCost = if level < u.maxLevel then Costs.upgradeCost(u, level + 1) else nil
+	local view = BoardText.standSign(u.displayName, level, u.maxLevel, nextCost, attr, BoardPainter.ctx)
+	local key = table.concat({ view.name, view.level, view.price or "-", tostring(view.lockLine) }, "|")
+	if key ~= rec.key or not m:FindFirstChild("StandSign") then
+		rec.key = key
+		BoardPainter.paintStand(m, rec.upgradeId, view)
+	end
+end
+
+local function onStand(m: Instance)
+	if not m:IsA("Model") or stands[m] then
+		return
+	end
+	local id = m:GetAttribute("UpgradeId")
+	if type(id) ~= "string" then
+		m:GetAttributeChangedSignal("UpgradeId"):Once(function()
+			onStand(m)
+		end)
+		return
+	end
+	local rec = { upgradeId = id, key = "" }
+	stands[m] = rec
+	m.Destroying:Once(function()
+		stands[m] = nil
+	end)
+	paintStand(m, rec)
 end
 
 local function repaintPlots()
@@ -105,6 +159,20 @@ function BoardService.start()
 	started = true
 	CollectionService:GetInstanceAddedSignal(World.Tags.KitPiece):Connect(onPiece)
 	CollectionService:GetInstanceAddedSignal(World.Tags.StageGate):Connect(onGate)
+	CollectionService:GetInstanceAddedSignal(World.Tags.UpgradeStand):Connect(onStand)
+	for _, m in CollectionService:GetTagged(World.Tags.UpgradeStand) do
+		task.spawn(onStand, m)
+	end
+	-- stands show their owner's levels: a purchase, a join, a plot change or an unlock only needs the next poll
+	-- (it redraws only when the text changes)
+	task.spawn(function()
+		while true do
+			task.wait(1)
+			for m, rec in stands do
+				paintStand(m, rec)
+			end
+		end
+	end)
 	for _, gate in CollectionService:GetTagged(World.Tags.StageGate) do
 		task.spawn(onGate, gate)
 	end
