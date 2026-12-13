@@ -85,6 +85,7 @@ Copy.quests = {
 	today = "Today",
 	claimedChip = "{done}/{cap} claimed",
 	claim = "Claim",
+	expired = "Expired",
 	progress = "{have} / {need}",
 	reward = "{coins} coins",
 	luck = "Luck boost {minutes} min",

@@ -39,7 +39,8 @@ end
 local function buildCard(content: Instance, api: any, row: any, order: number): any
 	local card = Kit.card(content, CARD_H, if row.done then "gold" else "card", order, Theme.stroke.normal)
 	local ink = row.done
-	local textColour = if ink then C.ink else C.white
+	local dim = row.expired
+	local textColour = if ink then C.ink elseif dim then C.muted else C.white
 	local claimW = math.clamp(math.floor(api.contentW * 0.26), api.minTouch + 10, 124)
 	local textW = api.contentW - 64 - claimW - 24
 	local ic = Kit.icon(card, row.icon, 40, if ink then C.ink else Kit.grad("good").top)
@@ -50,9 +51,9 @@ local function buildCard(content: Instance, api: any, row: any, order: number): 
 		Size = UDim2.fromOffset(textW, 40), Position = UDim2.fromOffset(64, 8), outline = not ink, strokeThickness = Theme.textStroke(Kit.type("bodyL")), ZIndex = 6,
 	}, card)
 	label.TextTruncate = Enum.TextTruncate.AtEnd
-	local reward = Kit.fit(card, QuestAdapter.rewardText(row), Kit.type("label"), if ink then C.ink else C.coin, Enum.TextXAlignment.Left, UDim2.fromOffset(textW, 18), UDim2.fromOffset(64, 50))
+	local reward = Kit.fit(card, QuestAdapter.rewardText(row), Kit.type("label"), if ink then C.ink elseif dim then C.muted else C.coin, Enum.TextXAlignment.Left, UDim2.fromOffset(textW, 18), UDim2.fromOffset(64, 50))
 	reward.ZIndex = 6
-	local bar = Kit.bar(card, row.ratio, if row.done then "good" else "buttonAlt", 12)
+	local bar = Kit.bar(card, if dim then 0 else row.ratio, if row.done then "good" else "buttonAlt", 12)
 	bar.frame.Position = UDim2.fromOffset(64, CARD_H - 26)
 	bar.frame.Size = UDim2.fromOffset(textW, 12)
 	bar.frame.ZIndex = 6

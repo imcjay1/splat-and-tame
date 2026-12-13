@@ -28,12 +28,18 @@ function QuestAdapter.text(row: QuestModel.Row): string
 end
 
 function QuestAdapter.rewardText(row: QuestModel.Row): string
+	if row.expired then
+		return Copy.quests.expired
+	end
 	local coins = string.gsub(Copy.quests.reward, "{coins}", Format.coins(row.coins))
 	local bonus = QuestModel.bonusText(row.bonus, Copy.quests)
 	return if bonus ~= "" then coins .. "  +  " .. bonus else coins
 end
 
 function QuestAdapter.progressText(row: QuestModel.Row): string
+	if row.expired then
+		return Copy.quests.expired
+	end
 	local out = string.gsub(Copy.quests.progress, "{have}", Format.coins(row.progress))
 	return (string.gsub(out, "{need}", Format.coins(row.target)))
 end

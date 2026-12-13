@@ -102,6 +102,7 @@ function QuestFlow.create(host: Dict)
 			if quest == nil or def == nil then
 				break
 			end
+			LQ.fresh(quest) -- a new quest never starts with progress (QA round 3 issue 5)
 			st.counter += 1
 			quest.id = "q" .. st.counter
 			LQ.noteDrawn(st, def.id)
@@ -137,6 +138,10 @@ function QuestFlow.create(host: Dict)
 				changed = true
 			end
 		end
+		-- A reward locked long ago may now be far below a fresh draw's: those quests are replaced here (QA round 3 issue 6).
+		if LQ.dropExpired(st, host.nextGate(s.data.highestStage), cfg) > 0 then
+			changed = true
+		end
 		if fill(s, ctx) then
 			changed = true
 		end
@@ -157,6 +162,13 @@ function QuestFlow.create(host: Dict)
 		end
 		if LQ.needsRotation(st, ctx.now) then
 			Q.ensure(s, ctx)
+		elseif (s.questExpireAt or 0) <= ctx.now and #st.active > 0 then
+			-- the refresh: expired quests are swapped for fresh draws every retrySeconds, and the slot is filled at once
+			s.questExpireAt = ctx.now + cfg.retrySeconds
+			local dropped = LQ.dropExpired(st, host.nextGate(s.data.highestStage), cfg)
+			if fill(s, ctx) or dropped > 0 then
+				touch(s, "quests")
+			end
 		elseif LQ.openSlots(st, cfg) > 0 and (s.questRetryAt or 0) <= ctx.now then
 			s.questRetryAt = ctx.now + cfg.retrySeconds
 			if fill(s, ctx) then

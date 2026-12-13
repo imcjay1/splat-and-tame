@@ -9,6 +9,7 @@ export type Row = {
 	id: string, def: string, kind: string, tier: string, icon: string,
 	params: { [string]: any }, -- n (target), island (IslandId), for the Copy.quests.defs template
 	progress: number, target: number, ratio: number, done: boolean,
+	expired: boolean, -- locked reward fell below a quarter of a fresh draw's and the quest is not finished: shown as Expired
 	coins: number, bonus: { kind: string, minutes: number?, amount: number? }?,
 }
 export type View = {
@@ -63,6 +64,7 @@ function QuestModel.view(state: any, logic: any, cfg: any, nextGate: number, now
 			progress = QuestModel.shownProgress(quest.kind, quest.progress, quest.target), target = quest.target,
 			ratio = math.clamp(quest.progress / math.max(quest.target, 1), 0, 1), done = done,
 			coins = logic.rewardCoins(quest, nextGate, cfg.minCoins), bonus = quest.bonus,
+			expired = not done and logic.isExpired(quest, nextGate, cfg),
 		}
 		table.insert(view.rows, row)
 		if done then
@@ -71,9 +73,10 @@ function QuestModel.view(state: any, logic: any, cfg: any, nextGate: number, now
 	end
 	view.held = #view.rows
 	view.allDone = view.known and logic.allDone(q, cfg)
-	-- lead: a finished quest first, else the highest ratio
+	-- lead: a finished quest first, else the highest ratio; an expired one never leads while another is live
 	for _, row in view.rows do
-		if view.lead == nil or (row.done and not view.lead.done) or (row.done == view.lead.done and row.ratio > view.lead.ratio) then
+		local lead = view.lead
+		if lead == nil or (lead.expired and not row.expired) or (row.expired == lead.expired and ((row.done and not lead.done) or (row.done == lead.done and row.ratio > lead.ratio))) then
 			view.lead = row
 		end
 	end

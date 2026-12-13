@@ -524,7 +524,8 @@ t.test("reward lock: an old saved quest without coins is locked on load, capped 
 	local drawGate = 1000
 	local target = math.floor(drawGate * byId.EarnCoins.coinsFraction)
 	s.data.quests.active = {
-		{ id = "o1", def = "EarnCoins", kind = "EarnCoins", tier = "medium", target = target, progress = 0, fraction = 0.11 },
+		-- finished: an unfinished one this far behind the gate would now be Expired and replaced on load (QA round 3 issue 6)
+		{ id = "o1", def = "EarnCoins", kind = "EarnCoins", tier = "medium", target = target, progress = target, fraction = 0.11 },
 		{ id = "o2", def = "TameHere", kind = "Tame", tier = "easy", target = 3, progress = 0, fraction = 0.08, island = "Meadow" },
 	}
 	s.data.quests.drawn = {}

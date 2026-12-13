@@ -139,6 +139,8 @@ function Quests.draw(cfg: any, ctx: Ctx, active: { Quest }, drawn: { [string]: n
 		end
 	end
 	local tier = cfg.tiers[chosen.tier]
+	-- QA round 3 issue 5: a new quest starts at zero, always. Progress is a field of THIS quest only; nothing is carried
+	-- over from the quest that held the slot, and `fresh` re-asserts it for any caller that builds one by hand.
 	local quest: Quest = {
 		id = "", def = chosen.id, kind = chosen.kind, tier = chosen.tier, target = Quests.targetFor(chosen, ctx), progress = 0,
 		fraction = tier.fraction, coins = Quests.rewardFor(tier.fraction, ctx.nextGate, cfg.minCoins),
@@ -152,6 +154,13 @@ function Quests.draw(cfg: any, ctx: Ctx, active: { Quest }, drawn: { [string]: n
 		end
 	end
 	return quest, chosen
+end
+
+-- A quest as it must look the moment it is drawn: no progress. QuestFlow runs every draw through this before the quest
+-- is stored, so a future change to `draw` (or a copied table) can never hand a slot a started quest.
+function Quests.fresh(q: Quest): Quest
+	q.progress = 0
+	return q
 end
 
 ------------------------------------------------------------------------ rotation and slots
@@ -287,6 +296,37 @@ function Quests.lockLegacy(q: Quest, def: Def?, nextGate: number, minCoins: numb
 	end
 	q.coins = now
 	return now
+end
+
+-- QA round 3 issue 6. A reward is locked when the quest is drawn, so an early quest left unclaimed pays its old, small
+-- amount while a fresh draw of the same tier pays far more. The lock stays (it is never raised); a quest whose locked
+-- reward has fallen below EXPIRE_BELOW of what a fresh draw of its tier pays now is "Expired".
+Quests.EXPIRE_BELOW = 0.25
+
+-- What a fresh draw of this quest's tier would pay at `nextGate` now.
+function Quests.freshReward(q: Quest, nextGate: number, cfg: any): number
+	local tier = cfg.tiers[q.tier]
+	local fraction = if tier ~= nil then tier.fraction else q.fraction
+	return Quests.rewardFor(fraction, nextGate, cfg.minCoins)
+end
+
+function Quests.isExpired(q: Quest, nextGate: number, cfg: any): boolean
+	local paid = Quests.rewardCoins(q, nextGate, cfg.minCoins)
+	return paid < Quests.EXPIRE_BELOW * Quests.freshReward(q, nextGate, cfg)
+end
+
+-- Removes expired quests the player has not finished (the slot is refilled by the caller). A finished one stays and
+-- pays its locked amount: the work is done, so it is never taken away. Returns how many were removed.
+function Quests.dropExpired(state: State, nextGate: number, cfg: any): number
+	local dropped = 0
+	for i = #state.active, 1, -1 do
+		local q = state.active[i]
+		if not Quests.isDone(q) and Quests.isExpired(q, nextGate, cfg) then
+			table.remove(state.active, i)
+			dropped += 1
+		end
+	end
+	return dropped
 end
 
 -- Drawn count for a def id after a draw (the glue calls this so the repeat rules see it).
