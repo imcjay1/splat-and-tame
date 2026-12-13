@@ -5,9 +5,16 @@
 --   * Common to Legendary is a SPECIES property. When a creature spawns on an island, the
 --     island picks a rarity with spawnWeight (over the rarities that island has), then a
 --     species of that rarity. Players see what they are chasing.
---   * Mythic and Secret are rolled AT TAME TIME on any tag, egg or flock tame: the paint
---     "fights back" and the creature transforms. Chance = 1 / tameOneIn x luck.
---   * Luck multiplies spawnWeight for luckAffected rarities and the Mythic/Secret tame rolls.
+--   * Mythic and Secret are rolled AT TAME TIME on a tag, egg or flock tame: the paint
+--     "fights back" and the creature transforms.
+--   * Pass 4 (docs/pass4_design.md section 2): WHERE decides the odds. Config.RarityTables holds, per island and
+--     band of 5 stages, the spawn weights, the ceiling (the best rarity that band can ever give) and the Mythic
+--     and Secret odds (never in early Puffmeadow, 1 in 1,000 and 1 in 50,000 at the Thunderhead summit).
+--     Logic/Rolls.rollTameUpgradeAt is the roll. spawnWeight below is only the island-less fallback, and
+--     tameOneIn is set so high that the old island-less roll (Rolls.rollTameUpgrade) never gives one: a
+--     caller that has not moved to the band roll cannot hand out a super-rare on the first lawn.
+--   * Luck multiplies the weights of luckAffected rarities at or under the ceiling; on the Mythic and Secret
+--     rolls it is capped per island (RarityTables.rareLuckCap).
 --
 -- cinematic: id of the client presentation (UI and Blaster build these):
 --   "Pop" no camera take-over | "Flash" short zoom | "Reveal" camera pull-in + slow-mo |
@@ -40,9 +47,9 @@ local Rarities: { Rarity } = {
 		hitsToTame = 4, scale = 1.2, cinematic = "Flash", cinematicSeconds = 2.5, announce = "None", aura = "Ring" },
 	{ id = "Legendary", rank = 5, displayName = "Legendary", colour = 0xFFB31A, spawnWeight = 0.8, luckAffected = true,
 		hitsToTame = 6, scale = 1.5, cinematic = "Reveal", cinematicSeconds = 4.0, announce = "Server", aura = "Haze" },
-	{ id = "Mythic", rank = 6, displayName = "Mythic", colour = 0xFF4FA3, tameOneIn = 5000, luckAffected = true,
+	{ id = "Mythic", rank = 6, displayName = "Mythic", colour = 0xFF4FA3, tameOneIn = 1e12, luckAffected = true,
 		hitsToTame = 8, scale = 2.5, cinematic = "Mythic", cinematicSeconds = 7.0, announce = "Server", aura = "Full" },
-	{ id = "Secret", rank = 7, displayName = "Secret", colour = 0x1B1B2F, tameOneIn = 250000, luckAffected = true,
+	{ id = "Secret", rank = 7, displayName = "Secret", colour = 0x1B1B2F, tameOneIn = 1e12, luckAffected = true,
 		hitsToTame = 8, scale = 4.0, cinematic = "Secret", cinematicSeconds = 9.0, announce = "Server", aura = "Weather" },
 }
 

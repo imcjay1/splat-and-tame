@@ -98,7 +98,7 @@ export type Data = {
 	-- creatures
 	pen: { OwnedCreature },
 	index: { [string]: IndexEntry }, -- CreatureId -> entry
-	pity: { sinceLegendary: number }, -- tames since last Legendary or better
+	pity: { sinceLegendary: number, sinceMythic: number }, -- tames since last Legendary or better; pass 4 (additive, econ4): wild tames since the last Mythic or better where Mythic pity runs
 
 	-- time-based
 	daily: { streak: number, lastClaimDay: number, best: number, graceDay: number }, -- lastClaimDay = floor(os.time()/86400) UTC; v3: best streak, UTC day the grace was last used (0 = never)
@@ -196,7 +196,7 @@ function PlayerData.default(now: number): Data
 		firsts = {},
 		pen = {},
 		index = {},
-		pity = { sinceLegendary = 0 },
+		pity = { sinceLegendary = 0, sinceMythic = 0 },
 		daily = { streak = 0, lastClaimDay = 0, best = 0, graceDay = 0 },
 		boosts = { luckUntil = 0, doubleCoinsUntil = 0, inviteUntil = 0 },
 		eggShop = { restockId = 0, bought = {} },
@@ -591,7 +591,7 @@ export type ClientState = {
 	quests: QuestState, -- 12 Dec: rotating quests (drawn is server-side bookkeeping, sent anyway)
 	pen: { OwnedCreature },
 	index: { [string]: IndexEntry },
-	pity: { sinceLegendary: number },
+	pity: { sinceLegendary: number, sinceMythic: number },
 	daily: { streak: number, lastClaimDay: number, best: number, graceDay: number },
 	boosts: { luckUntil: number, doubleCoinsUntil: number, inviteUntil: number },
 	offline: { pendingCoins: number, pendingSeconds: number },

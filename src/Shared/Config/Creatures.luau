@@ -5,7 +5,9 @@
 -- own: never the pack's names, never "Catching Animals" wording.
 -- source: "pack:<PackId>" = recoloured from the licensed voxel pack (git-ignored, never pushed);
 --         "original" = built by us with the splat-voxel-creatures skill.
--- modelKey: name of the Model under ReplicatedStorage.CreatureModels (the orchestrator uploads them).
+-- modelKey: name of the Model under ReplicatedStorage.CreatureModels (the orchestrator uploads them). A species
+--   whose template is not there yet is skipped by the spawner (Server/Creatures/ArtReady) and shows the
+--   fallback model everywhere else, so rows can land before the art does.
 -- incomePerSecond: BASE coins per second at Finish None, before rebirth and boosts. Since the economy
 --   rebase (world spec 4.5) it is the rarity rung, the same on every island: Common 1, Uncommon 2.5,
 --   Rare 6, Epic 15, Legendary 40, Mythic 400, Secret 4000. An owned creature earns
@@ -26,6 +28,7 @@ export type Creature = {
 	fleeSpeed: number, -- studs/s when fleeing a painter
 	fleeRadius: number, -- starts fleeing when a player with paint on it is this close (0 = never flees)
 	petTrait: "Paint" | "Coins" | "Luck" | "Speed" | "Reach",
+	evolvesFrom: string?, -- pass 4, art metadata: the species this one is the grown form of (its own Index entry all the same)
 	artBrief: string,
 }
 
@@ -60,6 +63,52 @@ local Creatures: { Creature } = {
 		source = "pack:Elephant", modelKey = "Bloomtrunk", movement = "Walk", walkSpeed = 4, fleeSpeed = 9, fleeRadius = 20, petTrait = "Coins",
 		artBrief = "Legendary: blossoms grow along the trunk and ears; aura plus petal trail." },
 
+	-- Pass 4 pets (13 Dec, assets/creatures/pass4_manifest.json). Island, rarity and stage band are final here
+	-- (the manifest only suggests): higher islands and later bands always carry the better rarities. modelKey is
+	-- the pet id; until the orchestrator uploads a template the species is held back from spawning (ArtReady).
+	{ id = "Clovertoe", displayName = "Clovertoe", rarity = "Common", island = "Meadow", incomePerSecond = 1,
+		source = "pack:Compy", modelKey = "Clovertoe", movement = "Walk", walkSpeed = 4, fleeSpeed = 6, fleeRadius = 8, petTrait = "Speed",
+		artBrief = "Tiny spring-green dino with a pink blossom crest; scampers in the grass." },
+	{ id = "Dandywing", displayName = "Dandywing", rarity = "Common", island = "Meadow", incomePerSecond = 1,
+		source = "pack:Archaeopteryx", modelKey = "Dandywing", movement = "Hover", walkSpeed = 4, fleeSpeed = 6, fleeRadius = 8, petTrait = "Luck",
+		artBrief = "Butter-yellow dino bird with dandelion-fluff wings." },
+	{ id = "Mushbelly", displayName = "Mushbelly", rarity = "Common", island = "Meadow", incomePerSecond = 1,
+		source = "pack:Beelzebufo", modelKey = "Mushbelly", movement = "Walk", walkSpeed = 4, fleeSpeed = 6, fleeRadius = 8, petTrait = "Coins",
+		artBrief = "Round meadow frog with a cap of spotted toadstools on its back." },
+	{ id = "Bonkle", displayName = "Bonkle", rarity = "Uncommon", island = "Meadow", incomePerSecond = 2.5,
+		source = "pack:Pachy", modelKey = "Bonkle", movement = "Walk", walkSpeed = 5, fleeSpeed = 8, fleeRadius = 12, petTrait = "Paint",
+		artBrief = "Oat-cream dome-head with peach freckles (Uncommon pattern); headbutts dandelions." },
+	{ id = "Frillbud", displayName = "Frillbud", rarity = "Uncommon", island = "Meadow", incomePerSecond = 2.5,
+		source = "pack:Protoceratops", modelKey = "Frillbud", movement = "Walk", walkSpeed = 5, fleeSpeed = 8, fleeRadius = 12, petTrait = "Luck",
+		artBrief = "Leafy-green baby horned dino whose frill is a ring of pink petals; striped back (Uncommon pattern)." },
+	{ id = "Thistledome", displayName = "Thistledome", rarity = "Uncommon", island = "Meadow", incomePerSecond = 2.5,
+		source = "pack:Glyptodon", modelKey = "Thistledome", movement = "Walk", walkSpeed = 5, fleeSpeed = 8, fleeRadius = 12, petTrait = "Coins",
+		artBrief = "Honey-shelled armadillo dome dotted with thistle-purple tufts (Uncommon pattern)." },
+	{ id = "Bloomnewt", displayName = "Bloomnewt", rarity = "Rare", island = "Meadow", incomePerSecond = 6,
+		source = "pack:Diplocaulus", modelKey = "Bloomnewt", movement = "Walk", walkSpeed = 6, fleeSpeed = 10, fleeRadius = 14, petTrait = "Reach",
+		artBrief = "Blossom-pink boomerang-head newt with buttercup head-blades that glow at the tips (Rare trim)." },
+	{ id = "Puddlepaw", displayName = "Puddlepaw", rarity = "Rare", island = "Meadow", incomePerSecond = 6,
+		source = "pack:SeaOtter", modelKey = "Puddlepaw", movement = "Hover", walkSpeed = 6, fleeSpeed = 10, fleeRadius = 14, petTrait = "Coins",
+		artBrief = "Hazel otter floating on its back hugging a dandelion; daisy crown and glowing tail tip (Rare trim)." },
+	{ id = "Puffling", displayName = "Puffling", rarity = "Rare", island = "Meadow", incomePerSecond = 6,
+		source = "original", modelKey = "Puffling", movement = "Walk", walkSpeed = 6, fleeSpeed = 10, fleeRadius = 14, petTrait = "Coins",
+		artBrief = "Puffmeadow mascot: a cloud-wool lamb with a peach face, cloud ears and a two-leaf sprout." },
+	{ id = "Hedgeback", displayName = "Hedgeback", rarity = "Epic", island = "Meadow", incomePerSecond = 15,
+		source = "pack:Stegosaurus", modelKey = "Hedgeback", movement = "Walk", walkSpeed = 6, fleeSpeed = 12, fleeRadius = 16, petTrait = "Paint",
+		artBrief = "Hedge-green stegosaur whose back plates are blooming petals with glowing pollen (Epic animated part)." },
+	{ id = "Islandback", displayName = "Islandback", rarity = "Legendary", island = "Meadow", incomePerSecond = 40,
+		source = "pack:WhaleShark", modelKey = "Islandback", movement = "Fly", walkSpeed = 5, fleeSpeed = 10, fleeRadius = 20, petTrait = "Coins",
+		artBrief = "Sky whale-shark carrying a tiny meadow island with a lighthouse; cloud spots, halo and petal aura (Legendary)." },
+	{ id = "BurrowpupT2", displayName = "Burrowpup Scout", rarity = "Rare", island = "Meadow", incomePerSecond = 6,
+		source = "pack:GuardDog_Scout", modelKey = "BurrowpupT2", movement = "Walk", walkSpeed = 6, fleeSpeed = 10, fleeRadius = 14, petTrait = "Coins", evolvesFrom = "Burrowpup",
+		artBrief = "Burrowpup fuse tier 2: the same pup with goggles, scarf and backpack." },
+	{ id = "BurrowpupT3", displayName = "Burrowpup Chief", rarity = "Epic", island = "Meadow", incomePerSecond = 15,
+		source = "pack:GuardDog_Alpha", modelKey = "BurrowpupT3", movement = "Walk", walkSpeed = 6, fleeSpeed = 12, fleeRadius = 16, petTrait = "Coins", evolvesFrom = "Burrowpup",
+		artBrief = "Burrowpup fuse tier 3: the same pup with a crown, cape and pendant." },
+	{ id = "Puffram", displayName = "Puffram", rarity = "Epic", island = "Meadow", incomePerSecond = 15,
+		source = "original", modelKey = "Puffram", movement = "Walk", walkSpeed = 6, fleeSpeed = 12, fleeRadius = 16, petTrait = "Coins", evolvesFrom = "Puffling",
+		artBrief = "Puffling evolved: a bigger cloud ram with golden curled horns and little cloud wings." },
+
 	-------------------------------------------------- Candy (island 2, pinks and mint)
 	{ id = "Sherbet", displayName = "Sherbet", rarity = "Common", island = "Candy", incomePerSecond = 1,
 		source = "pack:Chick", modelKey = "Sherbet", movement = "Hover", walkSpeed = 4, fleeSpeed = 6, fleeRadius = 8, petTrait = "Speed",
@@ -86,6 +135,46 @@ local Creatures: { Creature } = {
 	{ id = "Sugarsphinx", displayName = "Sugarsphinx", rarity = "Legendary", island = "Candy", incomePerSecond = 40,
 		source = "pack:SandSphinx", modelKey = "Sugarsphinx", movement = "Walk", walkSpeed = 4, fleeSpeed = 9, fleeRadius = 20, petTrait = "Coins",
 		artBrief = "Legendary: caramel and icing sphinx; aura plus sugar-sparkle trail." },
+
+	-- Pass 4 pets (13 Dec, assets/creatures/pass4_manifest.json). Island, rarity and stage band are final here
+	-- (the manifest only suggests): higher islands and later bands always carry the better rarities. modelKey is
+	-- the pet id; until the orchestrator uploads a template the species is held back from spawning (ArtReady).
+	{ id = "Gumguppy", displayName = "Gumguppy", rarity = "Common", island = "Candy", incomePerSecond = 1,
+		source = "pack:Clownfish", modelKey = "Gumguppy", movement = "Hover", walkSpeed = 4, fleeSpeed = 6, fleeRadius = 8, petTrait = "Speed",
+		artBrief = "Bubblegum-pink sky guppy with mint fins and a lemon-drop crown; bobs through the air." },
+	{ id = "Mochipig", displayName = "Mochipig", rarity = "Common", island = "Candy", incomePerSecond = 1,
+		source = "pack:SeaPig", modelKey = "Mochipig", movement = "Walk", walkSpeed = 4, fleeSpeed = 6, fleeRadius = 8, petTrait = "Coins",
+		artBrief = "Squishy strawberry-mochi pig with a mint ribbon sash." },
+	{ id = "Cupcrab", displayName = "Cupcrab", rarity = "Uncommon", island = "Candy", incomePerSecond = 2.5,
+		source = "pack:HermitCrab", modelKey = "Cupcrab", movement = "Walk", walkSpeed = 5, fleeSpeed = 8, fleeRadius = 12, petTrait = "Luck",
+		artBrief = "Peach hermit crab living in a cupcake: caramel case with pink stripes (Uncommon pattern) and an icing lid." },
+	{ id = "Gummiboo", displayName = "Gummiboo", rarity = "Rare", island = "Candy", incomePerSecond = 6,
+		source = "original", modelKey = "Gummiboo", movement = "Walk", walkSpeed = 6, fleeSpeed = 10, fleeRadius = 14, petTrait = "Luck",
+		artBrief = "Sugar Shelf mascot: a strawberry gummy bear cub with a mint belly and a candy swirl on its head." },
+	{ id = "Jamclaw", displayName = "Jamclaw", rarity = "Rare", island = "Candy", incomePerSecond = 6,
+		source = "pack:Lobster", modelKey = "Jamclaw", movement = "Walk", walkSpeed = 6, fleeSpeed = 10, fleeRadius = 14, petTrait = "Paint",
+		artBrief = "Raspberry-jam lobster with icing-tipped claws and a lemon-drop crown (Rare)." },
+	{ id = "Taffyhorse", displayName = "Taffyhorse", rarity = "Rare", island = "Candy", incomePerSecond = 6,
+		source = "pack:LeafySeaDragon", modelKey = "Taffyhorse", movement = "Hover", walkSpeed = 6, fleeSpeed = 10, fleeRadius = 14, petTrait = "Reach",
+		artBrief = "Mint sea-horse dragon twisted with lemon taffy stripes; ribbon fins and a glowing curl tip (Rare trim)." },
+	{ id = "Shellcake", displayName = "Shellcake", rarity = "Epic", island = "Candy", incomePerSecond = 15,
+		source = "pack:SeaTurtle", modelKey = "Shellcake", movement = "Hover", walkSpeed = 6, fleeSpeed = 12, fleeRadius = 16, petTrait = "Coins",
+		artBrief = "Mint sky turtle with a layer-cake shell topped with frosting and glowing sugar crystals (Epic animated part)." },
+	{ id = "Sprinkletops", displayName = "Sprinkletops", rarity = "Epic", island = "Candy", incomePerSecond = 15,
+		source = "pack:Triceratops", modelKey = "Sprinkletops", movement = "Walk", walkSpeed = 6, fleeSpeed = 12, fleeRadius = 16, petTrait = "Paint",
+		artBrief = "Strawberry-ice triceratops covered in sprinkles; its frill runes glow mint and pulse (Epic)." },
+	{ id = "Gumdragon", displayName = "Gumdragon", rarity = "Legendary", island = "Candy", incomePerSecond = 40,
+		source = "pack:Kraken", modelKey = "Gumdragon", movement = "Hover", walkSpeed = 5, fleeSpeed = 10, fleeRadius = 20, petTrait = "Paint",
+		artBrief = "Grape-gummy sky kraken with bubblegum arms tipped in glowing lemon, a sugar halo (Legendary)." },
+	{ id = "Sugarneck", displayName = "Sugarneck", rarity = "Legendary", island = "Candy", incomePerSecond = 40,
+		source = "pack:Brachiosaurus", modelKey = "Sugarneck", movement = "Walk", walkSpeed = 5, fleeSpeed = 10, fleeRadius = 20, petTrait = "Luck",
+		artBrief = "Caramel long-neck carrying a candyfloss canopy; candy wings and crown, sugar-sparkle aura (Legendary)." },
+	{ id = "Gummigrizz", displayName = "Gummigrizz", rarity = "Epic", island = "Candy", incomePerSecond = 15,
+		source = "original", modelKey = "Gummigrizz", movement = "Walk", walkSpeed = 6, fleeSpeed = 12, fleeRadius = 16, petTrait = "Luck", evolvesFrom = "Gummiboo",
+		artBrief = "Gummiboo evolved: a bigger gummy bear with a lemon-drop crown and wafer wings." },
+	{ id = "Fortunepaw", displayName = "Fortune Paw", rarity = "Epic", island = "Candy", incomePerSecond = 15,
+		source = "pack:LuckyCat", modelKey = "Fortunepaw", movement = "Walk", walkSpeed = 6, fleeSpeed = 12, fleeRadius = 16, petTrait = "Coins",
+		artBrief = "Cream beckoning cat on a pink cushion holding a paint coin; suggested daily-reward or event pet (Epic)." },
 
 	-------------------------------------------------- Crystal (island 3, ice blues and lilac)
 	{ id = "Frostnip", displayName = "Frostnip", rarity = "Uncommon", island = "Crystal", incomePerSecond = 2.5,
@@ -114,6 +203,46 @@ local Creatures: { Creature } = {
 		source = "pack:GiantIsopod", modelKey = "Geodeback", movement = "Walk", walkSpeed = 6, fleeSpeed = 12, fleeRadius = 16, petTrait = "Paint",
 		artBrief = "Restyled Dino Valley isopod: crystal geode plates that pulse (animated part)." },
 
+	-- Pass 4 pets (13 Dec, assets/creatures/pass4_manifest.json). Island, rarity and stage band are final here
+	-- (the manifest only suggests): higher islands and later bands always carry the better rarities. modelKey is
+	-- the pet id; until the orchestrator uploads a template the species is held back from spawning (ArtReady).
+	{ id = "Floeneck", displayName = "Floeneck", rarity = "Uncommon", island = "Crystal", incomePerSecond = 2.5,
+		source = "pack:Plesiosaurus", modelKey = "Floeneck", movement = "Hover", walkSpeed = 5, fleeSpeed = 8, fleeRadius = 12, petTrait = "Luck",
+		artBrief = "Pale-aqua long-neck floater with an ice-floe saddle and frost freckles (Uncommon)." },
+	{ id = "Frostflit", displayName = "Frostflit", rarity = "Uncommon", island = "Crystal", incomePerSecond = 2.5,
+		source = "pack:Microraptor", modelKey = "Frostflit", movement = "Fly", walkSpeed = 5, fleeSpeed = 8, fleeRadius = 12, petTrait = "Speed",
+		artBrief = "Ice-blue four-winged glider with lilac frost feathers and a frost-striped tail (Uncommon)." },
+	{ id = "Facetkit", displayName = "Facetkit", rarity = "Rare", island = "Crystal", incomePerSecond = 6,
+		source = "original", modelKey = "Facetkit", movement = "Walk", walkSpeed = 6, fleeSpeed = 10, fleeRadius = 14, petTrait = "Reach",
+		artBrief = "Glassreach mascot: an ice-blue fox kit with lilac crystal ears and a frost-tipped tail." },
+	{ id = "Glaciblade", displayName = "Glaciblade", rarity = "Rare", island = "Crystal", incomePerSecond = 6,
+		source = "pack:Swordfish", modelKey = "Glaciblade", movement = "Fly", walkSpeed = 6, fleeSpeed = 10, fleeRadius = 14, petTrait = "Reach",
+		artBrief = "Periwinkle sky swordfish with an icicle bill and frosted lilac fins that glow (Rare)." },
+	{ id = "Glintclaw", displayName = "Glintclaw", rarity = "Rare", island = "Crystal", incomePerSecond = 6,
+		source = "pack:Velociraptor", modelKey = "Glintclaw", movement = "Walk", walkSpeed = 6, fleeSpeed = 10, fleeRadius = 14, petTrait = "Speed",
+		artBrief = "Lilac raptor with an aqua crystal crest and tail fan that glow at the tips (Rare trim)." },
+	{ id = "Rimewolf", displayName = "Rimewolf", rarity = "Rare", island = "Crystal", incomePerSecond = 6,
+		source = "pack:DireWolf", modelKey = "Rimewolf", movement = "Walk", walkSpeed = 6, fleeSpeed = 10, fleeRadius = 14, petTrait = "Paint",
+		artBrief = "Frost-white wolf with an icicle mane, ice crown and glowing tail tip (Rare)." },
+	{ id = "Frostfang", displayName = "Frostfang", rarity = "Epic", island = "Crystal", incomePerSecond = 15,
+		source = "pack:Sabertooth", modelKey = "Frostfang", movement = "Walk", walkSpeed = 6, fleeSpeed = 12, fleeRadius = 16, petTrait = "Paint",
+		artBrief = "Snow sabre-cat in ice-crystal armour; shards along its spine pulse aqua (Epic)." },
+	{ id = "Gemcloak", displayName = "Gemcloak", rarity = "Epic", island = "Crystal", incomePerSecond = 15,
+		source = "pack:VampireSquid", modelKey = "Gemcloak", movement = "Hover", walkSpeed = 6, fleeSpeed = 12, fleeRadius = 16, petTrait = "Luck",
+		artBrief = "Amethyst cloak-squid whose mantle sprouts pulsing pink geodes (Epic animated part)." },
+	{ id = "Lumicoil", displayName = "Lumicoil", rarity = "Epic", island = "Crystal", incomePerSecond = 15,
+		source = "pack:SeaSerpent", modelKey = "Lumicoil", movement = "Fly", walkSpeed = 6, fleeSpeed = 12, fleeRadius = 16, petTrait = "Reach",
+		artBrief = "Aqua sky serpent with a pink gem brow and glowing ice spines along its coils (Epic)." },
+	{ id = "Gemwing", displayName = "Gemwing", rarity = "Legendary", island = "Crystal", incomePerSecond = 40,
+		source = "pack:Quetzalcoatlus", modelKey = "Gemwing", movement = "Fly", walkSpeed = 5, fleeSpeed = 10, fleeRadius = 20, petTrait = "Luck",
+		artBrief = "Giant frost-lilac sky pterosaur with gem-crusted wings, an ice crown and halo, crystal aura (Legendary)." },
+	{ id = "Lanterngator", displayName = "Lanterngator", rarity = "Legendary", island = "Crystal", incomePerSecond = 40,
+		source = "pack:Sarcosuchus", modelKey = "Lanterngator", movement = "Walk", walkSpeed = 5, fleeSpeed = 10, fleeRadius = 20, petTrait = "Coins",
+		artBrief = "Glacier-blue sky gator with a glowing ice lantern, crystal spine and frost wings (Legendary)." },
+	{ id = "Facetfox", displayName = "Facetfox", rarity = "Epic", island = "Crystal", incomePerSecond = 15,
+		source = "original", modelKey = "Facetfox", movement = "Walk", walkSpeed = 6, fleeSpeed = 12, fleeRadius = 16, petTrait = "Reach", evolvesFrom = "Facetkit",
+		artBrief = "Facetkit evolved: a bigger crystal fox with a gem crown and frost wings." },
+
 	-------------------------------------------------- Storm (island 4, slate, teal, electric yellow)
 	{ id = "Voltstripe", displayName = "Voltstripe", rarity = "Uncommon", island = "Storm", incomePerSecond = 2.5,
 		source = "pack:Zebra", modelKey = "Voltstripe", movement = "Walk", walkSpeed = 8, fleeSpeed = 14, fleeRadius = 16, petTrait = "Speed",
@@ -140,6 +269,46 @@ local Creatures: { Creature } = {
 	{ id = "Thunderback", displayName = "Thunderback", rarity = "Epic", island = "Storm", incomePerSecond = 15,
 		source = "pack:Silverback", modelKey = "Thunderback", movement = "Walk", walkSpeed = 6, fleeSpeed = 12, fleeRadius = 16, petTrait = "Coins",
 		artBrief = "Storm-grey silverback whose back crackles with lightning (animated part)." },
+
+	-- Pass 4 pets (13 Dec, assets/creatures/pass4_manifest.json). Island, rarity and stage band are final here
+	-- (the manifest only suggests): higher islands and later bands always carry the better rarities. modelKey is
+	-- the pet id; until the orchestrator uploads a template the species is held back from spawning (ArtReady).
+	{ id = "Boltcub", displayName = "Boltcub", rarity = "Rare", island = "Storm", incomePerSecond = 6,
+		source = "original", modelKey = "Boltcub", movement = "Walk", walkSpeed = 6, fleeSpeed = 12, fleeRadius = 16, petTrait = "Paint",
+		artBrief = "Thunderhead mascot: a storm-silver kitten with a little thundercloud cap and a lightning-bolt tail." },
+	{ id = "Duskfin", displayName = "Duskfin", rarity = "Rare", island = "Storm", incomePerSecond = 6,
+		source = "pack:GhostShark", modelKey = "Duskfin", movement = "Fly", walkSpeed = 6, fleeSpeed = 12, fleeRadius = 16, petTrait = "Speed",
+		artBrief = "Pale storm shark with lightning seams down its sides and a sparking fin tip (Rare)." },
+	{ id = "Squallwing", displayName = "Squallwing", rarity = "Rare", island = "Storm", incomePerSecond = 6,
+		source = "pack:Pteranodon", modelKey = "Squallwing", movement = "Fly", walkSpeed = 6, fleeSpeed = 12, fleeRadius = 16, petTrait = "Reach",
+		artBrief = "Silver sky pterosaur with teal wing tips and a crest that crackles yellow (Rare)." },
+	{ id = "Boltclub", displayName = "Boltclub", rarity = "Epic", island = "Storm", incomePerSecond = 15,
+		source = "pack:Ankylosaurus", modelKey = "Boltclub", movement = "Walk", walkSpeed = 6, fleeSpeed = 14, fleeRadius = 18, petTrait = "Coins",
+		artBrief = "Armoured storm ankylosaur whose plates and tail club crackle with yellow lightning (Epic)." },
+	{ id = "Sparkfrill", displayName = "Sparkfrill", rarity = "Epic", island = "Storm", incomePerSecond = 15,
+		source = "pack:Dilophosaurus", modelKey = "Sparkfrill", movement = "Walk", walkSpeed = 6, fleeSpeed = 14, fleeRadius = 18, petTrait = "Paint",
+		artBrief = "Pale teal crested dino ringed by spark fireflies; its crests glow and the spine pulses (Epic)." },
+	{ id = "Thunderbeak", displayName = "Thunderbeak", rarity = "Epic", island = "Storm", incomePerSecond = 15,
+		source = "pack:TerrorBird", modelKey = "Thunderbeak", movement = "Walk", walkSpeed = 6, fleeSpeed = 14, fleeRadius = 18, petTrait = "Speed",
+		artBrief = "Storm-silver runner bird with a bolt crest; lightning flickers along its back (Epic)." },
+	{ id = "Thunderhammer", displayName = "Thunderhammer", rarity = "Epic", island = "Storm", incomePerSecond = 15,
+		source = "pack:Hammerhead", modelKey = "Thunderhammer", movement = "Fly", walkSpeed = 6, fleeSpeed = 14, fleeRadius = 18, petTrait = "Reach",
+		artBrief = "Storm-blue sky hammerhead with cloud stripes and a storm chain that glows (Epic)." },
+	{ id = "Stormsail", displayName = "Stormsail", rarity = "Legendary", island = "Storm", incomePerSecond = 40,
+		source = "pack:Spinosaurus", modelKey = "Stormsail", movement = "Walk", walkSpeed = 5, fleeSpeed = 12, fleeRadius = 22, petTrait = "Paint",
+		artBrief = "Silver spinosaur with a teal storm sail edged in lightning, a thunder halo and storm aura (Legendary)." },
+	{ id = "Tempestacle", displayName = "Tempestacle", rarity = "Legendary", island = "Storm", incomePerSecond = 40,
+		source = "pack:Mosasaurus", modelKey = "Tempestacle", movement = "Fly", walkSpeed = 5, fleeSpeed = 12, fleeRadius = 22, petTrait = "Luck",
+		artBrief = "Sky mosasaur striped with lightning, wearing a thunder halo; storm aura (Legendary)." },
+	{ id = "Thunderjaw", displayName = "Thunderjaw", rarity = "Legendary", island = "Storm", incomePerSecond = 40,
+		source = "pack:TRex", modelKey = "Thunderjaw", movement = "Walk", walkSpeed = 5, fleeSpeed = 12, fleeRadius = 22, petTrait = "Coins",
+		artBrief = "Chunky storm-silver T-rex with cloud wings and a lightning crown; storm aura (Legendary)." },
+	{ id = "Voltjaw", displayName = "Voltjaw", rarity = "Legendary", island = "Storm", incomePerSecond = 40,
+		source = "pack:Megalodon", modelKey = "Voltjaw", movement = "Fly", walkSpeed = 5, fleeSpeed = 12, fleeRadius = 22, petTrait = "Paint",
+		artBrief = "Storm-cloud megalodon with a lightning crown and cloud wings, flies in a storm aura (Legendary)." },
+	{ id = "Boltking", displayName = "Boltking", rarity = "Legendary", island = "Storm", incomePerSecond = 40,
+		source = "original", modelKey = "Boltking", movement = "Walk", walkSpeed = 5, fleeSpeed = 12, fleeRadius = 22, petTrait = "Paint", evolvesFrom = "Boltcub",
+		artBrief = "Boltcub evolved: a bigger storm lion cub with a rolling cloud mane, bolt crown and cloud wings." },
 
 	-------------------------------------------------- Mythic and Secret (original, bespoke voxel)
 	-- Ribbon Kite (Mythic) is held for a post-launch update (DECISIONS 10 Dec, rares round 5).

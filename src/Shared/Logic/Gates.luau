@@ -25,6 +25,7 @@ export type Player = {
 	upgrades: { [string]: number },
 	index: { [string]: { count: number } },
 	stages: { [string]: boolean },
+	level: number?, -- pass 4: PlayerData.level (nil reads as 1)
 }
 export type Status = {
 	previousUnlocked: boolean,
@@ -72,6 +73,10 @@ function Gates.requirementMet(req: Requirement, p: Player, creatures: { Creature
 		return Gates.indexSpeciesCount(creatures, req.islandId or "", p.index) >= (req.count or math.huge)
 	elseif kind == "Upgrade" then
 		return (p.upgrades[req.upgradeId or ""] or 1) >= (req.level or math.huge)
+	elseif kind == "PlayerLevel" then
+		-- pass 4: the island gates and every 5th stage need a player level, so coins alone (a gift, a pass, a
+		-- long offline stack) never open them. A requirement without a level never opens.
+		return (p.level or 1) >= (req.level or math.huge)
 	elseif kind == "Coins" then
 		return p.coins >= (req.amount or math.huge)
 	end

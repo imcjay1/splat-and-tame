@@ -10,7 +10,7 @@ local UPGRADE_IDS = { "BlasterRange", "FireRate", "PaintStrength", "PenSpace" }
 local MOVEMENTS = { Walk = true, Hover = true, Fly = true }
 local PET_TRAITS = { "Paint", "Coins", "Luck", "Speed", "Reach" }
 local SPECIES_RARITIES = { Common = true, Uncommon = true, Rare = true, Epic = true, Legendary = true }
-local GATE_KINDS = { Coins = true, Tames = true, IndexSpecies = true, Rebirths = true, Upgrade = true }
+local GATE_KINDS = { Coins = true, Tames = true, IndexSpecies = true, Rebirths = true, Upgrade = true, PlayerLevel = true }
 local REWARD_KINDS = { Coins = true, Egg = true, LuckBoost = true, PetSlot = true, Alpha = true, Badge = true, PetXp = true }
 local MECHANICS = { Outpost = true, Alpha = true, Chest = true, FlockNest = true, BouncePads = true, Spotlight = true, Weather = true, Summit = true }
 local STAGE_ISLANDS = { "Meadow", "Candy", "Crystal", "Storm" }
@@ -382,7 +382,8 @@ function Schema.validate(c: Config): { string }
 		if not (f.incomeMultiplier > 1) then
 			err("Finishes.%s: incomeMultiplier must be > 1", tostring(f.id))
 		end
-		for _, banned in { "Gold", "Rainbow", "Shiny", "Diamond", "Huge", "Titanic" } do
+		-- Shiny and Gold are allowed since pass 4 (Cameron, 13 Dec: "you can also make Shiny and gold versions").
+		for _, banned in { "Rainbow", "Diamond", "Huge", "Titanic" } do
 			if string.find(f.displayName, banned) then
 				err("Finishes.%s: name uses banned word %s", f.id, banned)
 			end
@@ -539,6 +540,9 @@ function Schema.validate(c: Config): { string }
 		upgradeSeen[u.id] = true
 		if not (u.maxLevel >= 2 and u.costBase > 0 and u.costGrowth > 1 and u.perLevel > 0) then
 			err("Upgrades.%s: needs maxLevel >= 2, costBase > 0, costGrowth > 1, perLevel > 0", tostring(u.id))
+		end
+		if u.valueGrowth ~= nil and not (type(u.valueGrowth) == "number" and u.valueGrowth > 1 and u.valueGrowth <= 2) then
+			err("Upgrades.%s: valueGrowth must be in (1, 2]", tostring(u.id))
 		end
 	end
 	for _, id in UPGRADE_IDS do
@@ -850,8 +854,25 @@ function Schema.validate(c: Config): { string }
 		if st.finishLuck ~= nil and not (type(st.finishLuck) == "number" and st.finishLuck >= 1 and st.finishLuck <= 10) then
 			err("Stages.%s: finishLuck must be 1..10", sid)
 		end
-		if not relClose(st.toughness, econStage.toughnessGrowth ^ (i - 1), 1e-6) then
-			err("Stages.%s: toughness must be %s ^ %d", sid, tostring(econStage.toughnessGrowth), i - 1)
+		-- Pass 4: toughness is folded from Config.Rebalance.gates (Meadow_01 = 1) and always rises.
+		local rebGate = if type(c.Rebalance) == "table" and i > 1 then c.Rebalance.gates[i - 1] else nil
+		local wantTough = if i == 1 then 1 elseif rebGate ~= nil then rebGate.toughness else nil
+		if wantTough ~= nil and not relClose(st.toughness, wantTough, 1e-6) then
+			err("Stages.%s: toughness must be %s (Config.Rebalance.gates)", sid, tostring(wantTough))
+		end
+		if i > 1 and not (type(st.toughness) == "number" and st.toughness > stages[i - 1].toughness) then
+			err("Stages.%s: toughness must rise with order", sid)
+		end
+		-- The PlayerLevel requirement is exactly the one Rebalance asks for (none where it asks for none).
+		local wantLevel = if rebGate ~= nil then rebGate.playerLevel else nil
+		local gotLevel = nil
+		for _, g in if type(st.gate) == "table" then st.gate else {} do
+			if g.kind == "PlayerLevel" then
+				gotLevel = g.level
+			end
+		end
+		if c.Rebalance ~= nil and gotLevel ~= wantLevel then
+			err("Stages.%s: PlayerLevel requirement %s should be %s (Config.Rebalance.gates)", sid, tostring(gotLevel), tostring(wantLevel))
 		end
 		if not (type(st.reachMinutes) == "number" and st.reachMinutes >= 0) then
 			err("Stages.%s: reachMinutes >= 0", sid)
@@ -885,6 +906,20 @@ function Schema.validate(c: Config): { string }
 		for rid in stageRarities do
 			if (st.rarityWeights or {})[rid] == nil then
 				err("Stages.%s: species of rarity %s can never spawn (no weight)", sid, rid)
+			end
+		end
+		-- Pass 4: the weights ARE the island band's row (Config.RarityTables) for the rarities on the stage, and no
+		-- species sits above the band's ceiling: higher islands and later bands always give the better creatures.
+		local bands = if type(c.RarityTables) == "table" then c.RarityTables.bands[st.island] else nil
+		local band = if bands ~= nil then bands[math.clamp(math.floor((st.index - 1) / 5) + 1, 1, 4)] else nil
+		if band ~= nil then
+			for rid in stageRarities do
+				local want = band.weights[rid]
+				if not (type(want) == "number" and want > 0) then
+					err("Stages.%s: %s species are above what band %s of %s can give", sid, rid, tostring(math.floor((st.index - 1) / 5) + 1), st.island)
+				elseif (st.rarityWeights or {})[rid] ~= want then
+					err("Stages.%s: rarityWeights.%s should be %s (Config.RarityTables)", sid, rid, tostring(want))
+				end
 			end
 		end
 		if st.spotlight ~= nil and not table.find(st.species, st.spotlight) then
@@ -992,6 +1027,11 @@ function Schema.validate(c: Config): { string }
 				if not (type(g.count) == "number" and g.count >= 1 and g.count <= n) then
 					err("Stages.%s: IndexSpecies %s %s but only %d can be found before this stage", sid,
 						tostring(g.islandId), tostring(g.count), n)
+				end
+			elseif g.kind == "PlayerLevel" then
+				local cap = if type(c.Progression) == "table" then c.Progression.levelCap else 100
+				if not (type(g.level) == "number" and g.level >= 2 and g.level <= cap and g.level == math.floor(g.level)) then
+					err("Stages.%s: PlayerLevel level must be a whole number 2..%d", sid, cap)
 				end
 			elseif g.kind == "Upgrade" then
 				local u = upgradeById[g.upgradeId]
