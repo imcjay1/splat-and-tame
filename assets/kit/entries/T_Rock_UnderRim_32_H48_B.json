@@ -22,7 +22,8 @@
     "meadow",
     "candy",
     "crystal",
-    "storm"
+    "storm",
+    "hub"
   ],
   "voxelSize": 1.0,
   "voxels": [
@@ -95,8 +96,8 @@
     "glb": "assets/kit/meshes/T_Rock_UnderRim_32_H48_B.glb"
   },
   "timings": {
-    "build": 0.042,
-    "mesh": 0.065,
+    "build": 0.008,
+    "mesh": 0.01,
     "bake": 0.0,
     "render": 0.0
   }

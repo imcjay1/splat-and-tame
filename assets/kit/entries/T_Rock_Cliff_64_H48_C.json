@@ -26,8 +26,7 @@
     "crystal_a",
     "crystal_c",
     "crystal_cb",
-    "meadow_a",
-    "storm_c"
+    "meadow_a"
   ],
   "voxelSize": 1.0,
   "voxels": [
@@ -105,8 +104,8 @@
     "glb": "assets/kit/meshes/T_Rock_Cliff_64_H48_C.glb"
   },
   "timings": {
-    "build": 0.028,
-    "mesh": 0.042,
+    "build": 0.005,
+    "mesh": 0.006,
     "bake": 0.0,
     "render": 0.0
   }

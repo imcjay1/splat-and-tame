@@ -22,7 +22,9 @@
     "meadow",
     "candy",
     "crystal",
-    "storm"
+    "storm",
+    "crystal_b",
+    "storm_c"
   ],
   "voxelSize": 1.0,
   "voxels": [
@@ -96,9 +98,9 @@
     "glb": "assets/kit/meshes/T_Rock_UnderRimOut_H96_C.glb"
   },
   "timings": {
-    "build": 0.184,
-    "mesh": 0.213,
-    "bake": 0.004,
+    "build": 0.032,
+    "mesh": 0.044,
+    "bake": 0.0,
     "render": 0.0
   }
 }

@@ -23,7 +23,11 @@
     "meadow",
     "candy",
     "crystal",
-    "storm"
+    "storm",
+    "candy_c",
+    "crystal_b",
+    "hub",
+    "meadow_a"
   ],
   "voxelSize": 1.0,
   "voxels": [
@@ -54,11 +58,11 @@
   "overBudget": false,
   "voxelCount": 88577,
   "roles": [
+    "cliff",
+    "cliff.light",
+    "cliff.shade",
     "grass",
     "leaf.shade",
-    "rock",
-    "rock.light",
-    "rock.shade",
     "soil",
     "stone"
   ],
@@ -91,22 +95,18 @@
   "collision": [],
   "collisionMode": "none",
   "collisionLimit": 12,
-  "geometryHash": "1d790c4ad842628e",
-  "glbHash": "56aa19c8e135ec32",
+  "geometryHash": "2bceac0598cb881c",
+  "glbHash": "96e7f75ab97ad1c3",
   "textureHash": {},
   "spec": {},
   "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/T_Rock_Bastion_H32_B.glb",
-    "preview:meadow": "assets/kit/previews/T_Rock_Bastion_H32_B__meadow.png",
-    "preview:candy": "assets/kit/previews/T_Rock_Bastion_H32_B__candy.png",
-    "preview:crystal": "assets/kit/previews/T_Rock_Bastion_H32_B__crystal.png",
-    "preview:storm": "assets/kit/previews/T_Rock_Bastion_H32_B__storm.png"
+    "glb": "assets/kit/meshes/T_Rock_Bastion_H32_B.glb"
   },
   "timings": {
-    "build": 0.281,
-    "mesh": 0.188,
-    "bake": 1.392,
-    "render": 5.145
+    "build": 0.014,
+    "mesh": 0.028,
+    "bake": 0.0,
+    "render": 0.0
   }
 }

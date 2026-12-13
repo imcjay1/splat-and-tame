@@ -22,7 +22,8 @@
     "meadow",
     "candy",
     "crystal",
-    "storm"
+    "storm",
+    "storm_c"
   ],
   "voxelSize": 1.0,
   "voxels": [
@@ -97,8 +98,8 @@
     "glb": "assets/kit/meshes/T_Rock_Core_Corner_A.glb"
   },
   "timings": {
-    "build": 0.739,
-    "mesh": 1.44,
+    "build": 0.085,
+    "mesh": 0.255,
     "bake": 0.0,
     "render": 0.0
   }

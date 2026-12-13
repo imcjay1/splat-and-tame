@@ -22,7 +22,9 @@
     "meadow",
     "candy",
     "crystal",
-    "storm"
+    "storm",
+    "meadow_a",
+    "storm_c"
   ],
   "voxelSize": 1.0,
   "voxels": [
@@ -53,11 +55,11 @@
   "overBudget": false,
   "voxelCount": 78911,
   "roles": [
+    "cliff",
+    "cliff.dark",
+    "cliff.light",
+    "cliff.shade",
     "grass",
-    "rock",
-    "rock.dark",
-    "rock.light",
-    "rock.shade",
     "soil",
     "stone"
   ],
@@ -90,22 +92,18 @@
   "collision": [],
   "collisionMode": "none",
   "collisionLimit": 12,
-  "geometryHash": "31b00fd5ab0beb89",
-  "glbHash": "df89d75467d4b395",
+  "geometryHash": "2ff47e675db66ab8",
+  "glbHash": "f28ed0d1d4e89cc5",
   "textureHash": {},
   "spec": {},
   "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/T_Rock_Headland_64_H48_C.glb",
-    "preview:meadow": "assets/kit/previews/T_Rock_Headland_64_H48_C__meadow.png",
-    "preview:candy": "assets/kit/previews/T_Rock_Headland_64_H48_C__candy.png",
-    "preview:crystal": "assets/kit/previews/T_Rock_Headland_64_H48_C__crystal.png",
-    "preview:storm": "assets/kit/previews/T_Rock_Headland_64_H48_C__storm.png"
+    "glb": "assets/kit/meshes/T_Rock_Headland_64_H48_C.glb"
   },
   "timings": {
-    "build": 0.033,
-    "mesh": 0.065,
+    "build": 0.008,
+    "mesh": 0.016,
     "bake": 0.0,
-    "render": 3.219
+    "render": 0.0
   }
 }

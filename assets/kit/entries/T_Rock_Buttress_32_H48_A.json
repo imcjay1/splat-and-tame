@@ -22,7 +22,8 @@
     "meadow",
     "candy",
     "crystal",
-    "storm"
+    "storm",
+    "candy_d"
   ],
   "voxelSize": 1.0,
   "voxels": [
@@ -53,12 +54,12 @@
   "overBudget": false,
   "voxelCount": 29049,
   "roles": [
+    "cliff",
+    "cliff.dark",
+    "cliff.light",
+    "cliff.shade",
     "grass",
     "leaf.shade",
-    "rock",
-    "rock.dark",
-    "rock.light",
-    "rock.shade",
     "soil",
     "stone"
   ],
@@ -91,22 +92,18 @@
   "collision": [],
   "collisionMode": "none",
   "collisionLimit": 12,
-  "geometryHash": "007ac0d78529d1bf",
-  "glbHash": "7384407e81bc08e0",
+  "geometryHash": "f123803d5361e540",
+  "glbHash": "d0343b465456dddd",
   "textureHash": {},
   "spec": {},
   "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/T_Rock_Buttress_32_H48_A.glb",
-    "preview:meadow": "assets/kit/previews/T_Rock_Buttress_32_H48_A__meadow.png",
-    "preview:candy": "assets/kit/previews/T_Rock_Buttress_32_H48_A__candy.png",
-    "preview:crystal": "assets/kit/previews/T_Rock_Buttress_32_H48_A__crystal.png",
-    "preview:storm": "assets/kit/previews/T_Rock_Buttress_32_H48_A__storm.png"
+    "glb": "assets/kit/meshes/T_Rock_Buttress_32_H48_A.glb"
   },
   "timings": {
-    "build": 0.032,
-    "mesh": 0.033,
+    "build": 0.004,
+    "mesh": 0.007,
     "bake": 0.0,
-    "render": 3.031
+    "render": 0.0
   }
 }
