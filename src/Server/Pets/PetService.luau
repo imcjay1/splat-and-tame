@@ -52,7 +52,7 @@ local ATTACK: any = Config.PetPower.attack
 local COMBAT_PETS: any = Config.Combat.pets
 local A = World.CreatureAttributes
 local REFRESH_SECONDS = 2 -- catches releases, pass changes and anything changed outside this module
-local ATTACK_TICK = 0.1
+local ATTACK_TICK = 0.2 -- 5 Hz: under Combat's 0.35 s spacing a pet hit lands every 0.4 s at most
 
 type Team = {
 	attr: string,
@@ -334,8 +334,8 @@ local function findOwned(data: any, uid: any): any?
 end
 
 local function failed(player: Player, what: string, r: PetOps.Result): any
-	if r.step and string.find(r.step, ":rollback", 1, true) then
-		warn(string.format("PetService: %s for %s failed at %s and could not be fully undone", what, player.Name, r.step))
+	if r.step and string.find(r.step, ":refund", 1, true) then
+		warn(string.format("PetService: %s for %s failed at %s and a refund call errored", what, player.Name, r.step))
 	end
 	return { ok = false, code = r.code }
 end
@@ -449,70 +449,37 @@ end
 ------------------------------------------------------------------------ auto-attack
 local creaturesFolder: Instance? = nil
 
-local function creatures(): { Instance }
+-- Every live creature read once into plain rows (PetAttack.index buckets them by stage). Called at most
+-- once per tick, and only when some player's pet is due.
+local function scanCreatures(): PetAttack.Index
 	local folder = creaturesFolder
 	if not folder or folder.Parent ~= Workspace then
 		folder = Workspace:FindFirstChild(World.Folders.Creatures)
 		creaturesFolder = folder
 	end
-	return if folder then folder:GetChildren() else {}
-end
-
-local function attackable(model: Instance, userId: number): boolean
-	if not model:IsA("Model") then
-		return false
-	end
-	local reserved = model:GetAttribute(A.ReservedFor)
-	if type(reserved) == "number" and reserved ~= 0 and reserved ~= userId then
-		return false
-	end
-	local paint = model:GetAttribute(A.Paint)
-	return not (type(paint) == "number" and paint >= 1)
-end
-
-local function findCreature(uid: string): Model?
-	for _, model in creatures() do
-		if model:GetAttribute(A.Uid) == uid and model:IsA("Model") then
-			return model
-		end
-	end
-	return nil
-end
-
--- The creature the pets should paint: the owner's last target while it is alive and in range, else
--- the nearest creature on the owner's stage within range.
-local function pickTarget(player: Player, state: PetAttack.State, origin: Vector3, range: number): Model?
-	if state.targetUid then
-		local model = findCreature(state.targetUid)
-		if model and attackable(model, player.UserId) then
-			local p = model:GetPivot().Position
-			if PetAttack.inRange(origin.X, origin.Y, origin.Z, p.X, p.Y, p.Z, range) then
-				return model
+	local rows: { PetAttack.Creature } = {}
+	if folder then
+		for _, model in folder:GetChildren() do
+			local uid = model:GetAttribute(A.Uid)
+			if type(uid) == "string" and model:IsA("Model") then
+				local p = model:GetPivot().Position
+				local stageId = model:GetAttribute(A.StageId)
+				local reserved = model:GetAttribute(A.ReservedFor)
+				local paint = model:GetAttribute(A.Paint)
+				table.insert(rows, {
+					uid = uid, stageId = if type(stageId) == "string" then stageId else nil,
+					x = p.X, y = p.Y, z = p.Z,
+					reservedFor = if type(reserved) == "number" then reserved else 0,
+					paint = if type(paint) == "number" then paint else 0,
+					ref = model,
+				})
 			end
 		end
-		state.targetUid = nil
 	end
-	local stageId = player:GetAttribute(World.PlayerAttributes.CurrentStage)
-	local cands: { PetAttack.Candidate } = {}
-	local models: { [string]: Model } = {}
-	for _, model in creatures() do
-		local uid = model:GetAttribute(A.Uid)
-		local onStage = model:GetAttribute(A.StageId)
-		if type(uid) == "string" and attackable(model, player.UserId) and (type(stageId) ~= "string" or type(onStage) ~= "string" or onStage == stageId) then
-			local p = (model :: Model):GetPivot().Position
-			table.insert(cands, { uid = uid, x = p.X, y = p.Y, z = p.Z })
-			models[uid] = model :: Model
-		end
-	end
-	local uid = PetAttack.nearest(cands, origin.X, origin.Y, origin.Z, range)
-	if uid then
-		state.targetUid = uid
-		return models[uid]
-	end
-	return nil
+	return PetAttack.index(rows)
 end
 
-local function attackStep(player: Player, now: number)
+local function attackStep(player: Player, now: number, getIndex: () -> PetAttack.Index)
 	local state = attackStates[player]
 	local team = teams[player]
 	if not state or not team or #team.uids == 0 or not PetAttack.active(state, now, ATTACK.targetMemorySeconds) then
@@ -532,8 +499,11 @@ local function attackStep(player: Player, now: number)
 		return
 	end
 	local range = PetAttack.range(ATTACK.range or COMBAT_PETS.range, PetDeps.treeStat(player, "PetRange"), COMBAT_PETS.rangeMax or COMBAT_PETS.range)
-	local target = pickTarget(player, state, root.Position, range)
-	if not target then
+	local origin = root.Position
+	local stageId = player:GetAttribute(World.PlayerAttributes.CurrentStage)
+	local found = PetAttack.target(state, getIndex(), player.UserId, if type(stageId) == "string" then stageId else nil, origin.X, origin.Y, origin.Z, range)
+	local target: Model? = if found then found.ref else nil
+	if not found or not target or target.Parent == nil then
 		PetAttack.missed(state, now)
 		return
 	end
@@ -548,7 +518,7 @@ local function attackStep(player: Player, now: number)
 	end
 	local ox, oz = PetAttack.slotOffset(slot, #team.uids, PETS.followRadius, PETS.followSpacing)
 	local fromPos = (root.CFrame * CFrame.new(ox, 0, oz)).Position
-	local targetUid = target:GetAttribute(A.Uid) :: string
+	local targetUid = found.uid
 	local res = combat.applyDamage(player, target, amount, "pet", { fromPos = fromPos })
 	if type(res) == "table" and res.ok then
 		PetAttack.fired(state, petUid, now, interval)
@@ -656,10 +626,20 @@ function PetService.start()
 			task.wait(ATTACK_TICK)
 			if hookCombat() then
 				local now = os.clock()
-				for _, player in Players:GetPlayers() do
-					local ok, err = pcall(attackStep, player, now)
-					if not ok then
-						warn("PetService: pet attack failed: " .. tostring(err))
+				local index: PetAttack.Index? = nil
+				local function getIndex(): PetAttack.Index
+					local i = index or scanCreatures()
+					index = i
+					return i
+				end
+				-- Only players who landed a hit in the last few seconds have a state that is active; the
+				-- rest cost one table read each and never cause a scan.
+				for player, state in attackStates do
+					if PetAttack.active(state, now, ATTACK.targetMemorySeconds) then
+						local ok, err = pcall(attackStep, player, now, getIndex)
+						if not ok then
+							warn("PetService: pet attack failed: " .. tostring(err))
+						end
 					end
 				end
 			end
