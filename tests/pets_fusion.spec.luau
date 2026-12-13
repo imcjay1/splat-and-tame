@@ -345,6 +345,81 @@ t.test("2,000 random fuses and upgrades with random faults: conserved or cleanly
 	t.ok(okCount > 100 and failCount > 100, string.format("both paths ran (%d ok, %d failed)", okCount, failCount))
 end)
 
+------------------------------------------------------------------------ against the real Engine
+-- The same commit over Economy's own writes (Server/Data/Pass4): the store PetService uses in the game.
+local Env = require("./lib/econ_env") :: any
+local function engineStore(sess: any, ctx: any, breakStep: string?): PetOps.Store
+	local E = Env.E
+	local function find(uid: string): any?
+		for _, o in sess.data.pen do
+			if o.uid == uid then
+				return o
+			end
+		end
+		return nil
+	end
+	return {
+		getCoins = function()
+			return sess.data.coins
+		end,
+		getCopies = function(id)
+			return sess.data.copies[id] or 0
+		end,
+		getPet = find,
+		spendCopies = function(spend)
+			return breakStep ~= "spendCopies" and E.spendCopies(sess, spend) == true
+		end,
+		addCopies = function(id, n)
+			E.addCopies(sess, id, n)
+		end,
+		trySpend = function(coins, reason)
+			return breakStep ~= "trySpend" and E.trySpend(sess, coins, reason) == true
+		end,
+		refund = function(coins, reason)
+			E.addCoins(sess, ctx, coins, reason)
+		end,
+		setProgress = function(uid, patch)
+			return breakStep ~= "setProgress" and E.setPetProgress(sess, uid, patch)
+		end,
+	}
+end
+
+t.test("real Engine: a fuse spends copies and coins and stars the pet; any refused step leaves the save as it was", function()
+	local sess, ctx = Env.newSession(), Env.ctxAt(Env.NOW)
+	table.insert(sess.data.pen, { uid = "e1", creatureId = "PuffBun", rarity = "Common", finish = "None", tamedAt = 0, islandId = "Meadow", stageOrder = 1, petXp = 500, petLevel = 1, star = 0 })
+	sess.data.coins = 100000
+	sess.data.copies.PuffBun = 40
+	local function state(): string
+		local o = sess.data.pen[#sess.data.pen]
+		return string.format("%d|%d|%s|%d|%d|%d", sess.data.coins, sess.data.copies.PuffBun, o.finish, o.star, o.petLevel, #sess.data.pen)
+	end
+	for _, step in { "spendCopies", "trySpend", "setProgress" } do
+		local before = state()
+		local owned = sess.data.pen[#sess.data.pen]
+		local plan = PetMath.planFuse(CTX, owned, "Star", false, sess.data.copies, sess.data.coins, 0)
+		local r = PetOps.commit(engineStore(sess, ctx, step), { uid = "e1", coins = plan.cost, reason = "Fuse", spend = plan.spend, patch = { star = plan.star } })
+		t.ok(not r.ok, step); t.eq(state(), before, step)
+	end
+	local owned = sess.data.pen[#sess.data.pen]
+	local star = PetMath.planFuse(CTX, owned, "Star", false, sess.data.copies, sess.data.coins, 0)
+	t.ok(PetOps.commit(engineStore(sess, ctx), { uid = "e1", coins = star.cost, reason = "Fuse", spend = star.spend, patch = { star = star.star } }).ok)
+	t.eq(state(), string.format("%d|35|None|1|1|%d", 100000 - star.cost, #sess.data.pen))
+	local shiny = PetMath.planFuse(CTX, owned, "Shiny", false, sess.data.copies, sess.data.coins, 0)
+	t.ok(PetOps.commit(engineStore(sess, ctx), { uid = "e1", coins = shiny.cost, reason = "Fuse", spend = shiny.spend, patch = { finish = shiny.finish } }).ok)
+	t.eq(owned.finish, "WetPaint"); t.eq(sess.data.copies.PuffBun, 15)
+	local up = PetMath.planUpgrade(CTX, owned, 10, sess.data.coins, 0)
+	local coins = sess.data.coins
+	t.ok(PetOps.commit(engineStore(sess, ctx), { uid = "e1", coins = up.cost, reason = "PetUpgrade", patch = { petLevel = up.toLevel } }).ok)
+	t.eq(owned.petLevel, up.toLevel); t.eq(sess.data.coins, coins - up.cost)
+	t.ok(up.toLevel > 1 and up.toLevel <= 15, "a 1-star Common caps at 15")
+	-- copies short by one: Engine refuses, nothing moves
+	sess.data.copies.PuffBun = 9
+	local before = state()
+	t.eq(PetMath.planFuse(CTX, owned, "Star", false, sess.data.copies, sess.data.coins, 0).code, "NotEnoughCopies")
+	t.ok(not PetOps.commit(engineStore(sess, ctx), { uid = "e1", coins = 10, reason = "Fuse", spend = { PuffBun = 10 }, patch = { star = 2 } }).ok)
+	t.eq(state(), before)
+end)
+
 ------------------------------------------------------------------------ upgrades and the lock
 t.test("upgrade: coins for exactly the levels bought, or nothing at all", function()
 	local w = newWorld()
@@ -373,9 +448,10 @@ t.test("the per-player lock refuses a second request while one is running and fr
 		return { ok = true, code = "Ok" }
 	end)
 	t.ok(outer.ok); t.eq(inner.ok, false); t.eq(inner.code, "Busy")
-	t.eq(PetOps.withLock(locks, "player", function()
+	local res, err = PetOps.withLock(locks, "player", function()
 		error("boom")
-	end).code, "Busy")
+	end)
+	t.eq(res.code, "Busy"); t.eq(res.error, nil, "the error text never goes to the client"); t.ok(string.find(err, "boom") ~= nil)
 	t.ok(PetOps.withLock(locks, "player", function()
 		return { ok = true, code = "Ok" }
 	end).ok, "the lock was released after the error")

@@ -197,17 +197,19 @@ function PetOps.newLocks(): Locks
 	return {}
 end
 
-function PetOps.withLock(locks: Locks, key: any, fn: () -> any): any
+-- Returns fn's result, or Busy when the key is already held or fn threw (the error text comes back as a
+-- second value for the caller to log; it is never part of the result a client sees).
+function PetOps.withLock(locks: Locks, key: any, fn: () -> any): (any, string?)
 	if locks[key] then
-		return { ok = false, code = "Busy" }
+		return { ok = false, code = "Busy" }, nil
 	end
 	locks[key] = true
 	local ok, result = pcall(fn)
 	locks[key] = nil
 	if not ok then
-		return { ok = false, code = "Busy", error = tostring(result) }
+		return { ok = false, code = "Busy" }, tostring(result)
 	end
-	return result
+	return result, nil
 end
 
 return PetOps

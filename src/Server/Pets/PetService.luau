@@ -78,6 +78,15 @@ for _, stage in Config.Stages do
 end
 
 ------------------------------------------------------------------------ helpers
+-- One pet request per player at a time (PetOps.withLock); an error inside is logged, never sent.
+local function locked(player: Player, fn: () -> any): any
+	local result, err = PetOps.withLock(locks, player, fn)
+	if err then
+		warn("PetService: request failed for " .. player.Name .. ": " .. err)
+	end
+	return result
+end
+
 local function penIndex(data: any): { [string]: any }
 	local byUid: { [string]: any } = {}
 	for _, owned in data.pen do
@@ -278,7 +287,7 @@ local function onEquipPet(player: Player, uid: string, equip: boolean): any
 	if equip and not PetDeps.isUnlocked(player, "Pets") then
 		return { ok = false, code = "Locked" }
 	end
-	return PetOps.withLock(locks, player, function()
+	return locked(player, function()
 		local decision = PetRules.decide(data.pets.equipped, inPenSet(penIndex(data)), uid, equip, slotTotal(player, data))
 		if not decision.ok then
 			return { ok = false, code = decision.code }
@@ -300,7 +309,7 @@ local function onEquipBest(player: Player): any
 	if not PetDeps.isUnlocked(player, "Pets") then
 		return { ok = false, code = "Locked" }
 	end
-	return PetOps.withLock(locks, player, function()
+	return locked(player, function()
 		local best = PetMath.bestByPower(CTX, data.pen, slotTotal(player, data))
 		local applied = applyEquipped(player, data, best)
 		if not applied.ok then
@@ -335,7 +344,7 @@ local function onUpgradePet(player: Player, uid: string, levels: number): any
 	if not PetDeps.isUnlocked(player, "PetUpgrade") then
 		return { ok = false, code = "Locked" }
 	end
-	return PetOps.withLock(locks, player, function()
+	return locked(player, function()
 		local data = DataService.get(player)
 		local owned = if data then findOwned(data, uid) else nil
 		if not data or not owned then
@@ -371,7 +380,7 @@ local function onFusePet(player: Player, uid: string, action: string, substitute
 	if not PetDeps.isUnlocked(player, "Fusion") or not PetDeps.isUnlocked(player, feature) then
 		return { ok = false, code = "Locked" }
 	end
-	return PetOps.withLock(locks, player, function()
+	return locked(player, function()
 		local data = DataService.get(player)
 		local owned = if data then findOwned(data, uid) else nil
 		if not data or not owned then
