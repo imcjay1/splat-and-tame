@@ -23,6 +23,8 @@
     "crystal",
     "storm",
     "meadow_a",
+    "meadow_c",
+    "meadow_cb",
     "meadow_db"
   ],
   "voxelSize": 0.5,
@@ -197,6 +199,8 @@
     "crystal": "90e8be16c07ee9cc",
     "storm": "4b0cdb1f490bb39a",
     "meadow_a": "d5730a69515b8459",
+    "meadow_c": "12cbd6b36f641791",
+    "meadow_cb": "272dddd965cdc3f2",
     "meadow_db": "8604071591de30fa"
   },
   "spec": {},
@@ -209,12 +213,14 @@
     "texture:crystal": "assets/kit/textures/N_Bush_M_B__crystal.png",
     "texture:storm": "assets/kit/textures/N_Bush_M_B__storm.png",
     "texture:meadow_a": "assets/kit/textures/N_Bush_M_B__meadow_a.png",
+    "texture:meadow_c": "assets/kit/textures/N_Bush_M_B__meadow_c.png",
+    "texture:meadow_cb": "assets/kit/textures/N_Bush_M_B__meadow_cb.png",
     "texture:meadow_db": "assets/kit/textures/N_Bush_M_B__meadow_db.png"
   },
   "timings": {
     "build": 0.002,
-    "mesh": 0.003,
-    "bake": 0.081,
+    "mesh": 0.009,
+    "bake": 0.198,
     "render": 0.0
   },
   "roblox": {
