@@ -82,6 +82,100 @@ local function isMine(model: Model): boolean
 	return type(key) == "string" and string.sub(key, 1, #("pet:" .. player.UserId .. ":")) == "pet:" .. player.UserId .. ":"
 end
 
+---------------------------------------------------------------- star pips
+-- Fusion stars as small gold pips over a pet: from its Star (or PetStar) attribute, else from the owner's
+-- EquippedPets entry for its slot. Rebuilt only when the count changes.
+local function slotOf(model: Model): (number?, number?)
+	local key = model:GetAttribute("PenUid")
+	if type(key) ~= "string" then
+		return nil, nil
+	end
+	local uid, slot = string.match(key, "^pet:(%d+):(%d+)$")
+	return tonumber(uid), tonumber(slot)
+end
+
+local function starsOf(model: Model): number
+	local S = Cfg.stars
+	local raw = model:GetAttribute("Star")
+	if raw == nil then
+		raw = model:GetAttribute("PetStar")
+	end
+	if raw ~= nil then
+		return FxRarity.starCount(raw, S.max)
+	end
+	local userId, slot = slotOf(model)
+	local owner = if userId then Players:GetPlayerByUserId(userId) else nil
+	if owner and slot then
+		local e = FxRarity.parseEquipped(owner:GetAttribute("EquippedPets"))[slot]
+		if e then
+			return FxRarity.starCount(e.star, S.max)
+		end
+	end
+	return 0
+end
+
+function FxPets.setStars(model: Model, count: number)
+	local S = Cfg.stars
+	local centre = FxKit.centrePart(model)
+	if not centre then
+		return
+	end
+	local old = centre:FindFirstChild("FxStarPips")
+	local n = math.clamp(count, 0, S.max)
+	if old and old:GetAttribute("Count") == n then
+		return
+	end
+	if old then
+		old:Destroy()
+	end
+	if n <= 0 then
+		return
+	end
+	local ext = FxKit.extent(model)
+	local g = Instance.new("BillboardGui")
+	g.Name = "FxStarPips"
+	g:SetAttribute("Count", n)
+	g.LightInfluence = 0
+	g.MaxDistance = S.maxDistance
+	g.Size = UDim2.fromScale(n * S.pip + (n - 1) * S.gap, S.pip)
+	g.StudsOffsetWorldSpace = Vector3.new(0, ext.Y * 0.5 + S.above, 0)
+	g.Parent = centre
+	local list = Instance.new("UIListLayout")
+	list.FillDirection = Enum.FillDirection.Horizontal
+	list.HorizontalAlignment = Enum.HorizontalAlignment.Center
+	list.Padding = UDim.new(S.gap / (n * S.pip + (n - 1) * S.gap), 0)
+	list.Parent = g
+	for i = 1, n do
+		local img = Instance.new("ImageLabel")
+		img.Name = "Pip" .. i
+		img.BackgroundTransparency = 1
+		img.Size = UDim2.fromScale(S.pip / (n * S.pip + (n - 1) * S.gap), 1)
+		img.Image = FxKit.texture("sparkle_4pt")
+		img.ImageColor3 = FxKit.c3(S.colour)
+		img.LayoutOrder = i
+		img.Parent = g
+	end
+end
+
+local function watchStars(model: Model)
+	local function read()
+		FxPets.setStars(model, starsOf(model))
+	end
+	read()
+	model:GetAttributeChangedSignal("Star"):Connect(read)
+	model:GetAttributeChangedSignal("PetStar"):Connect(read)
+	local userId = slotOf(model)
+	local owner = if userId then Players:GetPlayerByUserId(userId) else nil
+	if owner then
+		local conn = owner:GetAttributeChangedSignal("EquippedPets"):Connect(read)
+		model.AncestryChanged:Connect(function()
+			if not model.Parent then
+				conn:Disconnect()
+			end
+		end)
+	end
+end
+
 local seen: { [Model]: boolean } = {}
 
 local function onPetModel(inst: Instance)
@@ -105,6 +199,7 @@ local function onPetModel(inst: Instance)
 			FxPets.petTrail(model, if type(r) == "string" then r else nil)
 		end
 		FxAura.watchFinish(model)
+		watchStars(model)
 	end)
 end
 
@@ -362,6 +457,28 @@ function FxPets.start()
 			watchBox(c)
 		end
 		pens.ChildAdded:Connect(watchBox)
+	end
+	-- pen display copies with fusion stars get pips too
+	if pens then
+		local function penModel(m: Instance)
+			if m:IsA("Model") and (m:GetAttribute("Star") ~= nil or m:GetAttribute("PetStar") ~= nil) then
+				watchStars(m)
+			end
+		end
+		local function penFolder(f: Instance)
+			if f:IsA("Folder") then
+				for _, m in f:GetChildren() do
+					penModel(m)
+				end
+				f.ChildAdded:Connect(function(m)
+					task.defer(penModel, m)
+				end)
+			end
+		end
+		for _, f in pens:GetChildren() do
+			penFolder(f)
+		end
+		pens.ChildAdded:Connect(penFolder)
 	end
 	-- pass 4: pets tagged FollowerPet anywhere
 	for _, m in CollectionService:GetTagged("FollowerPet") do

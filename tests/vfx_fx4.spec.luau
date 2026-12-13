@@ -143,6 +143,32 @@ t.test("auras: ring and sparkles from Rare up, sky beam only for Mythic and Secr
 	end
 end)
 
+t.test("variant rates follow the art spec and the variant power", function()
+	t.eq(FxRarity.variantRate(Cfg, "Shiny", "desktop", false, nil), 6)
+	t.eq(FxRarity.variantRate(Cfg, "Shiny", "phone", false, nil), 4)
+	t.eq(FxRarity.variantRate(Cfg, "Shiny", "desktop", true, nil), 2)
+	t.eq(FxRarity.variantRate(Cfg, "Gold", "desktop", false, 2.5), 3)
+	t.near(FxRarity.variantRate(Cfg, "Gold", "desktop", false, 10), 6, 1e-9, "capped at x2")
+	t.eq(FxRarity.variantRate(Cfg, "Nope", "desktop", false, nil), 0)
+	local RT = require("../src/Shared/Config/RarityTables")
+	t.eq(FxRarity.variantPower(RT.variants, "WetPaint"), 1.5)
+	t.eq(FxRarity.variantPower(RT.variants, "Prism"), 2.5)
+	for _, v in RT.variants do
+		t.ok(Cfg.variant[FxRarity.variantOf(Cfg, v.finishId) or ""], "every RarityTables variant has a look: " .. v.finishId)
+	end
+	t.eq(FxRarity.modelVariant(Cfg, "Gold", "WetPaint"), "Gold", "PetVariant wins over Finish")
+	t.eq(FxRarity.modelVariant(Cfg, nil, "WetPaint"), "Shiny")
+end)
+
+t.test("star pips and light pulse", function()
+	t.eq(FxRarity.starCount(3, 5), 3)
+	t.eq(FxRarity.starCount(9, 5), 5)
+	t.eq(FxRarity.starCount("2", 5), 2)
+	t.eq(FxRarity.starCount(nil, 5), 0)
+	t.eq(FxRarity.pulse(1, 3.5, 0.5), 0)
+	t.near(FxRarity.pulse(0.25, 3.5, 0.5), 1, 1e-9)
+end)
+
 t.test("variants map from finishes and names", function()
 	t.eq(FxRarity.variantOf(Cfg, "WetPaint"), "Shiny")
 	t.eq(FxRarity.variantOf(Cfg, "Prism"), "Gold")

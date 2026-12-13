@@ -20,8 +20,12 @@
 --   coins         { pos?, count? | coins? }                   coin burst that magnets to the player
 --   chestOpen     { pos?, coins? }
 --   offlineShower { coins }
--- Also: Fx.petShot(fromPos, target, rarity), Fx.applyVariant(model, "Shiny" | "Gold"), Fx.clearVariant(model),
--- Fx.petTrail(model, rarity), Fx.stats().
+--   unlockBeam    { target? | pos? }                          sky beam onto what unlocked, ring, sparkles
+--   (aliases from the design doc: fuseBurst = fuse, levelUpBurst = levelUp, petAttack = petShot)
+-- Also: Fx.petShot(fromPos, target, rarity), Fx.applyVariant(model, "Shiny" | "Gold" | "Aurora" | "Stormglass"),
+-- Fx.clearVariant(model), Fx.petTrail(model, rarity), Fx.setStars(model, n), Fx.guideBeam(target) ->
+-- { setTarget, destroy }, Fx.styleGuideBeam(beam), Fx.stats().
+-- Vfx.play(name, target, opts) (src/Client/Vfx/Vfx.luau) is the same call with the target split out.
 -- Most effects also start by themselves from server events (see Fx.start), so callers rarely need these.
 
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
@@ -57,6 +61,15 @@ local handlers: { [string]: (any) -> () } = {
 	chestOpen = FxRewards.chestOpen,
 	chestFound = FxRewards.chestFound,
 	offlineShower = FxRewards.offlineShower,
+	unlockBeam = FxRewards.unlockBeam,
+	-- names used in docs/pass4_design.md (row vfx4)
+	fuseBurst = FxPets.fuse,
+	levelUpBurst = FxRewards.levelUp,
+	petAttack = function(o: any)
+		if typeof(o.from) == "Vector3" then
+			FxPets.petShot(o.from, o.target, o.rarity, o)
+		end
+	end,
 }
 
 -- Plays a named effect. Unknown names and bad options never throw: effects are cosmetic.
@@ -96,6 +109,51 @@ end
 function Fx.petTrail(model: Model, rarity: string?): () -> ()
 	local ok, res = pcall(FxPets.petTrail, model, rarity)
 	return if ok then res else function() end
+end
+
+function Fx.setStars(model: Model, count: number)
+	pcall(FxPets.setStars, model, count)
+end
+
+-- The onboarding guide beam: from the player's feet to target, with a pulsing end ring.
+function Fx.guideBeam(target: any): any
+	local ok, res = pcall(FxRewards.guideBeam, target)
+	if ok then
+		return res
+	end
+	warn("Fx.guideBeam failed: " .. tostring(res))
+	return { setTarget = function(_t: any) end, destroy = function() end }
+end
+
+-- The guide-beam material on a Beam someone else owns.
+function Fx.styleGuideBeam(beam: Beam)
+	pcall(FxRewards.styleGuideBeam, beam)
+end
+
+-- Vfx.play(name, target, opts): target goes where each effect expects it (pos for a Vector3, model or part
+-- for an Instance; petShot keeps it as its target), so callers never need to know the field name.
+function Fx.playAt(name: string, target: any, opts: any?)
+	local o = table.clone(opts or {})
+	if target ~= nil then
+		if name == "petShot" or name == "petAttack" or name == "unlockBeam" then
+			o.target = o.target or target
+		elseif typeof(target) == "Vector3" then
+			o.pos = o.pos or target
+		elseif typeof(target) == "Instance" then
+			if target:IsA("Player") then
+				local r = FxKit.root(target)
+				o.pos = o.pos or (if r then r.Position else nil)
+			elseif target:IsA("Model") then
+				o.model = o.model or target
+				local c = FxKit.centrePart(target)
+				o.pos = o.pos or (if c then c.Position else nil)
+			elseif target:IsA("BasePart") then
+				o.part = o.part or target
+				o.pos = o.pos or target.Position
+			end
+		end
+	end
+	Fx.play(name, o)
 end
 
 -- Live particles, cap and pool use, for DevChecks.
@@ -174,6 +232,13 @@ function Fx.start()
 	if remoteExists("LevelUp") then
 		Net.onEvent("LevelUp", function()
 			Fx.play("levelUp")
+		end)
+	end
+	if remoteExists("FeatureUnlocked") then
+		Net.onEvent("FeatureUnlocked", function(featureId: any)
+			if type(featureId) == "string" then
+				Fx.play("unlockBeam", { target = FxRewards.unlockTarget(featureId) })
+			end
 		end)
 	end
 	if remoteExists("TreeState") then

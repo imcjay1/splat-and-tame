@@ -31,7 +31,7 @@ Fx.textures = {
 	fx_sky_beam = "",
 	fx_rain_sheet = "",
 	fx_wind_streak = "",
-	fx_shine_band = "",
+	fx_guide_chevrons = "",
 }
 
 -- When a pass-4 texture has no id yet, draw with this one instead.
@@ -40,7 +40,7 @@ Fx.fallback = {
 	fx_sky_beam = "glow_soft",
 	fx_rain_sheet = "amb_rain_streak",
 	fx_wind_streak = "vfx_paint_streak",
-	fx_shine_band = "glow_soft",
+	fx_guide_chevrons = "vfx_paint_streak",
 }
 
 ---------------------------------------------------------------- budget
@@ -126,13 +126,37 @@ Fx.beam = { height = 260, width = 3.2, widthTop = 0.6, alpha = 0.35, pulse = 2.5
 Fx.ringPulse = 2.2 -- seconds per breathe of the ground ring
 Fx.auraRefresh = 0.5 -- seconds between nearest-first re-ranks
 
----------------------------------------------------------------- variants (Shiny = WetPaint, Gold = Prism)
-Fx.variantOfFinish = { WetPaint = "Shiny", Prism = "Gold", Shiny = "Shiny", Gold = "Gold" }
+---------------------------------------------------------------- variants
+-- Saved finish ids and the names players see (Config.RarityTables.variants): WetPaint IS Shiny, Prism IS Gold.
+-- Aurora and Stormglass are roll-only variants and get their own shimmer too. A model's variant is read
+-- from its PetVariant attribute first, then Finish. Looks follow assets/creatures/pass4_variants.json
+-- (art/pets4): rate is particles per second on desktop, phoneRate and lowRate replace it there. The rate
+-- also climbs with the variant's RarityTables petMultiplier (rateByPower: rate x (mult / baseMult) ^ 0.5).
+Fx.variantOfFinish = { WetPaint = "Shiny", Prism = "Gold", Aurora = "Aurora", Stormglass = "Stormglass",
+	Shiny = "Shiny", Gold = "Gold" }
+Fx.variantFinish = { Shiny = "WetPaint", Gold = "Prism", Aurora = "Aurora", Stormglass = "Stormglass" }
 Fx.variant = {
-	Shiny = { hueSpeed = 0.25, fill = 0.82, outline = 0.45, sparkles = 4, sparkleLife = { 0.6, 1.0 }, size = 0.35 },
-	Gold = { colour = 0xFFD54A, glint = 0xFFF3B0, fill = 0.7, fillPeak = 0.45, outline = 0.35, sweepEvery = 3.0,
-		sweepTime = 0.6, glints = 3, glintLife = { 0.3, 0.55 }, size = 0.45 },
+	Shiny = { kind = "shimmer", colours = { 0xFFFFFF, 0xBFF6FF }, rate = 6, phoneRate = 4, lowRate = 2, life = { 0.6, 1.0 },
+		size = 0.35, speed = { 0.4, 0.8 }, light = 0xFFFFFF, lightMin = 0.6, lightMax = 1.2, lightRange = 7, pulseEvery = 3.5,
+		pulseTime = 0.5, hueSpeed = 0.25, fill = 0.72, outline = 0.55, prism = true, baseMult = 1.5 },
+	Gold = { kind = "sheen", colours = { 0xFFF4C4, 0xFFD86A }, rate = 3, phoneRate = 2, lowRate = 1, life = { 0.4, 0.7 },
+		size = 0.45, speed = { 0, 0.2 }, light = 0xFFD86A, lightMin = 0.7, lightMax = 1.1, lightRange = 8, pulseEvery = 4,
+		pulseTime = 0.5, colour = 0xFFD54A, glint = 0xFFF3B0, fill = 0.78, fillPeak = 0.5, outline = 0.45,
+		sweepEvery = 4.0, sweepTime = 0.35, baseMult = 2.5 },
+	Aurora = { kind = "shimmer", colours = { 0x7A3CFF, 0x3FE0D0, 0xFF4FA3 }, rate = 7, phoneRate = 4, lowRate = 2, life = { 0.8, 1.3 },
+		size = 0.4, speed = { 0.3, 0.7 }, light = 0x3FE0D0, lightMin = 0.6, lightMax = 1.4, lightRange = 9, pulseEvery = 3,
+		pulseTime = 0.6, hueSpeed = 0.12, fill = 0.75, outline = 0.4, prism = true, baseMult = 4 },
+	Stormglass = { kind = "sheen", colours = { 0xE1EBFA, 0x9AD8FF }, rate = 6, phoneRate = 4, lowRate = 2, life = { 0.2, 0.4 },
+		size = 0.4, speed = { 1, 3 }, light = 0x9AD8FF, lightMin = 0.5, lightMax = 1.6, lightRange = 9, pulseEvery = 2.2,
+		pulseTime = 0.25, colour = 0x9CB6D0, glint = 0xFFFFFF, fill = 0.8, fillPeak = 0.5, outline = 0.35,
+		sweepEvery = 2.2, sweepTime = 0.25, baseMult = 6 },
 }
+Fx.variantRange = 120 -- variant FX pause on models further than this from the camera
+Fx.variantLights = { desktop = 6, tablet = 3, phone = 0 }
+
+---------------------------------------------------------------- star pips (fusion stars 1..5)
+-- Read from the model's Star (or PetStar) attribute, or from EquippedPets for follower pets.
+Fx.stars = { max = 5, pip = 0.55, gap = 0.08, above = 1.2, colour = 0xFFD84D, maxDistance = 70, ink = 0x1B1B2F }
 
 ---------------------------------------------------------------- pets
 Fx.pet = {
@@ -152,6 +176,15 @@ Fx.fuse = {
 	forgeRange = 40,
 	actionColours = { Star = 0xFFE36B, Shiny = 0x9AF0FF, Gold = 0xFFC93C },
 }
+
+---------------------------------------------------------------- unlock and guide beams
+-- unlock: a beam drops from the sky onto something that just unlocked (forge, shrine, gate), then a ring
+-- and sparkles. guide: the onboarding guide beam's look (Fx.guideBeam or Fx.styleGuideBeam): a scrolling
+-- chevron strip from the player to the target.
+Fx.unlockBeam = { height = 120, width = 6, time = 1.6, drop = 0.25, colour = 0xFFE36B, colour2 = 0xFFFFFF, ringSize = 18,
+	sparkles = 30 }
+Fx.guide = { tex = "fx_guide_chevrons", colour = 0x8FF0D0, colour2 = 0xFFFFFF, width = 1.6, textureLength = 3, speed = 1.2,
+	alpha = 0.15, light = 0.6, curve = 6, endRing = 5, endPulse = 1.4 }
 
 ---------------------------------------------------------------- player progression
 Fx.levelUp = { pillarHeight = 46, pillarWidth = 7, pillarTime = 1.4, ringSize = 26, ringTime = 0.7,

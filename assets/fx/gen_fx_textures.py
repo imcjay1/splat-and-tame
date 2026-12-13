@@ -104,35 +104,26 @@ def wind_streak():
     s.write_to_png(os.path.join(OUT, "fx_wind_streak.png"))
 
 
-def shine_band():
-    # a soft diagonal light band for the Gold shine sweep
-    w, h = 256, 256
+def guide_chevrons():
+    # one chevron per tile (Beam TextureLength repeats it), soft-edged, pointing along +u (towards the target)
+    w, h = 128, 128
     s, c = surface(w, h)
-    c.translate(w / 2, h / 2)
-    c.rotate(math.radians(-25))
-    g = cairo.LinearGradient(-60, 0, 60, 0)
-    g.add_color_stop_rgba(0, 1, 1, 1, 0)
-    g.add_color_stop_rgba(0.42, 1, 1, 1, 0.5)
-    g.add_color_stop_rgba(0.5, 1, 1, 1, 1)
-    g.add_color_stop_rgba(0.58, 1, 1, 1, 0.5)
-    g.add_color_stop_rgba(1, 1, 1, 1, 0)
-    c.set_source(g)
-    c.rectangle(-60, -200, 120, 400)
-    c.fill()
-    c.identity_matrix()
-    mask = cairo.RadialGradient(w / 2, h / 2, 50, w / 2, h / 2, w / 2)
-    mask.add_color_stop_rgba(0, 0, 0, 0, 1)
-    mask.add_color_stop_rgba(1, 0, 0, 0, 0)
-    out, oc = surface(w, h)
-    oc.set_source_surface(s, 0, 0)
-    oc.mask(mask)
-    out.write_to_png(os.path.join(OUT, "fx_shine_band.png"))
+    c.set_line_cap(cairo.LINE_CAP_ROUND)
+    c.set_line_join(cairo.LINE_JOIN_ROUND)
+    for lw, a in ((26, 0.25), (16, 1.0)):
+        c.set_source_rgba(1, 1, 1, a)
+        c.set_line_width(lw)
+        c.move_to(40, 22)
+        c.line_to(82, 64)
+        c.line_to(40, 106)
+        c.stroke()
+    s.write_to_png(os.path.join(OUT, "fx_guide_chevrons.png"))
 
 
 if __name__ == "__main__":
+    guide_chevrons()
     confetti()
     sky_beam()
     rain_sheet()
     wind_streak()
-    shine_band()
     print("wrote", sorted(f for f in os.listdir(OUT) if f.endswith(".png")))

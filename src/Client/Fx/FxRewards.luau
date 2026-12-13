@@ -237,6 +237,179 @@ function FxRewards.stageGate(opts: any)
 	FxKit.flash(p + Vector3.new(0, 3, 0), FxKit.c3(0xFFF3B0), 4, 30, 0.6)
 end
 
+---------------------------------------------------------------- unlock and guide beams
+-- Fx.play("unlockBeam", { target? | pos? }): a beam of light drops from the sky onto what just unlocked,
+-- then a ring and a sparkle fountain. target: a Model, BasePart or Vector3 (default: the player).
+function FxRewards.unlockBeam(opts: any)
+	local U = Cfg.unlockBeam
+	local pos: Vector3? = opts.pos
+	local target = opts.target
+	if not pos and typeof(target) == "Instance" then
+		if target:IsA("Model") then
+			local cf, size = target:GetBoundingBox()
+			pos = cf.Position - Vector3.new(0, size.Y * 0.5, 0)
+		elseif target:IsA("BasePart") then
+			pos = target.Position - Vector3.new(0, target.Size.Y * 0.5, 0)
+		end
+	elseif not pos and typeof(target) == "Vector3" then
+		pos = target
+	end
+	if not pos then
+		local r = FxKit.root(player)
+		pos = if r then r.Position - Vector3.new(0, 2.8, 0) else nil
+	end
+	if not pos then
+		return
+	end
+	local b = pos :: Vector3
+	local col, col2 = FxKit.c3(U.colour), FxKit.c3(U.colour2)
+	local top = b + Vector3.new(0, U.height, 0)
+	local rig = FxKit.beam(top, top, "fx_sky_beam", ColorSequence.new(col, col2), U.width * 0.4, U.width, 1)
+	rig.beam.TextureSpeed = -1.5
+	local landed = false
+	FxKit.every(function(_dt, age)
+		local drop = math.clamp(age / U.drop, 0, 1)
+		rig.b.CFrame = CFrame.new(top:Lerp(b, 1 - (1 - drop) ^ 3))
+		if drop >= 1 and not landed then
+			landed = true
+			FxKit.ring(b + Vector3.new(0, 0.2, 0), col, 2, U.ringSize, 0.7)
+			FxKit.burst(b + Vector3.new(0, 1, 0), { tex = "sparkle_4pt", size = { 0.8, 0 }, life = { 0.8, 1.3 }, speed = { 8, 16 },
+				spread = 30, accel = { 0, -8, 0 }, light = 1 }, U.sparkles, { priority = "cinematic", colour = { U.colour, U.colour2 },
+				perParticle = true })
+			FxKit.flash(b + Vector3.new(0, 3, 0), col, 4, 24, 0.6)
+		end
+		local fade = math.clamp((age - U.time * 0.5) / (U.time * 0.5), 0, 1)
+		rig.beam.Transparency = FxKit.seq(0.05 + 0.95 * fade, 0.3 + 0.7 * fade)
+		rig.beam.Width1 = U.width * (1 - 0.5 * fade)
+		if age >= U.time then
+			FxKit.releaseBeam(rig)
+			return false
+		end
+		return true
+	end)
+end
+
+-- The world object for a Config.Unlocks feature, when one is near (FusionForge, SkillShrine, or anything
+-- tagged FeatureLock with that FeatureId); nil means the beam lands on the player.
+function FxRewards.unlockTarget(featureId: string): Instance?
+	local me = playerPos()
+	local tags = { World.Tags.FeatureLock or "FeatureLock" }
+	if featureId == "Fusion" then
+		table.insert(tags, World.Tags.FusionForge or "FusionForge")
+	elseif featureId == "StatTree" then
+		table.insert(tags, World.Tags.SkillShrine or "SkillShrine")
+	end
+	for _, tag in tags do
+		for _, inst in CollectionService:GetTagged(tag) do
+			if tag ~= (World.Tags.FeatureLock or "FeatureLock") or inst:GetAttribute("FeatureId") == featureId then
+				local p = if inst:IsA("BasePart") then inst.Position elseif inst:IsA("Model") then inst:GetPivot().Position else nil
+				if p and me and (p - me).Magnitude < 200 then
+					return inst
+				end
+			end
+		end
+	end
+	return nil
+end
+
+-- Gives any Beam the guide-beam look (scrolling chevrons, teal to white, glowing). For onboarding's own
+-- beams: Fx.styleGuideBeam(beam).
+function FxRewards.styleGuideBeam(beam: Beam)
+	local G = Cfg.guide
+	beam.Texture = FxKit.texture(G.tex)
+	beam.TextureMode = Enum.TextureMode.Static
+	beam.TextureLength = G.textureLength
+	beam.TextureSpeed = G.speed
+	beam.Color = ColorSequence.new(FxKit.c3(G.colour2), FxKit.c3(G.colour))
+	beam.Transparency = NumberSequence.new({
+		NumberSequenceKeypoint.new(0, 1),
+		NumberSequenceKeypoint.new(0.08, G.alpha),
+		NumberSequenceKeypoint.new(0.9, G.alpha),
+		NumberSequenceKeypoint.new(1, 1),
+	})
+	beam.Width0 = G.width
+	beam.Width1 = G.width
+	beam.LightEmission = G.light
+	beam.LightInfluence = 0
+	beam.FaceCamera = true
+	beam.Segments = 12
+	beam.CurveSize0 = G.curve
+	beam.CurveSize1 = -G.curve * 0.5
+end
+
+-- Fx.guideBeam(target): a guide beam from the local player's feet to target (Model, BasePart, Attachment
+-- or Vector3) with a pulsing ring at the end. Returns { setTarget(t), destroy() }.
+function FxRewards.guideBeam(target: any)
+	local G = Cfg.guide
+	local current = target
+	local pa, pb = FxKit.quietPart("FxGuideA"), FxKit.quietPart("FxGuideB")
+	local a0, a1 = Instance.new("Attachment"), Instance.new("Attachment")
+	a0.Parent = pa
+	a1.Parent = pb
+	local beam = Instance.new("Beam")
+	beam.Name = "FxGuideBeam"
+	beam.Attachment0 = a0
+	beam.Attachment1 = a1
+	FxRewards.styleGuideBeam(beam)
+	beam.Parent = pa
+	local ringPart = FxKit.quietPart("FxGuideRing")
+	local decal = Instance.new("Decal")
+	decal.Face = Enum.NormalId.Top
+	decal.Texture = FxKit.texture("vfx_ring")
+	decal.Color3 = FxKit.c3(G.colour)
+	decal.Parent = ringPart
+	pa.Parent = FxKit.folder()
+	pb.Parent = FxKit.folder()
+	ringPart.Parent = FxKit.folder()
+	local alive = true
+	local function targetPos(): Vector3?
+		local t = current
+		if typeof(t) == "Vector3" then
+			return t
+		elseif typeof(t) == "Instance" then
+			if t:IsA("Attachment") then
+				return t.WorldPosition
+			elseif t:IsA("BasePart") then
+				return t.Position
+			elseif t:IsA("Model") then
+				return t:GetPivot().Position
+			end
+		end
+		return nil
+	end
+	FxKit.every(function(_dt, age)
+		if not alive then
+			return false
+		end
+		local root = FxKit.root(player)
+		local to = targetPos()
+		beam.Enabled = root ~= nil and to ~= nil
+		if root and to then
+			pa.CFrame = CFrame.new(root.Position - Vector3.new(0, 2.5, 0))
+			pb.CFrame = CFrame.new(to)
+			local pulse = 0.5 + 0.5 * math.sin(age * math.pi * 2 / G.endPulse)
+			local s = G.endRing * (0.85 + 0.3 * pulse)
+			ringPart.Size = Vector3.new(s, 0.05, s)
+			ringPart.CFrame = CFrame.new(to + Vector3.new(0, 0.15, 0))
+			decal.Transparency = 0.2 + 0.4 * pulse
+		else
+			decal.Transparency = 1
+		end
+		return true
+	end)
+	local handle = {}
+	function handle.setTarget(t: any)
+		current = t
+	end
+	function handle.destroy()
+		alive = false
+		pa:Destroy()
+		pb:Destroy()
+		ringPart:Destroy()
+	end
+	return handle
+end
+
 -- Fx.play("chestFound", { stageId, coins }): the nearest chest of that stage opens.
 function FxRewards.chestFound(opts: any)
 	local pos: Vector3? = nil

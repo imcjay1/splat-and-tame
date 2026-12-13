@@ -218,22 +218,50 @@ local function watch(inst: Instance)
 end
 
 ---------------------------------------------------------------- variants
+-- Shiny (WetPaint), Gold (Prism), Aurora and Stormglass looks, per assets/creatures/pass4_variants.json:
+-- an Attachment "VariantFX" at the body centre raised a quarter of the height, one sparkle emitter (a
+-- budgeted standing load), one pulsing PointLight (capped per device), a Highlight tint only on follower
+-- pets (the 31-Highlight limit), and for Gold and Stormglass a thin Neon glint that sweeps across the body.
+-- Paused beyond Config.Fx.variantRange. Texture swaps (the baked Shiny and Gold atlases) are the pets
+-- builder's job; this is the shimmer on top.
+
+local RarityTables: any = nil
+do
+	local cfgFolder = ReplicatedStorage:WaitForChild("Shared"):WaitForChild("Config")
+	local mod = cfgFolder:FindFirstChild("RarityTables")
+	if mod and mod:IsA("ModuleScript") then
+		local ok, m = pcall(require, mod)
+		if ok then
+			RarityTables = m
+		end
+	end
+end
+
 type Variant = {
 	model: Model,
 	kind: string,
-	hl: Highlight?,
-	stream: any?,
-	sweep: Attachment?,
-	sweepEmitter: ParticleEmitter?,
-	half: number,
+	spec: any,
 	centre: BasePart,
+	ext: Vector3,
+	fx: Attachment,
+	stream: any,
+	rate: number,
+	light: PointLight?,
+	hl: Highlight?,
+	sweep: Part?,
 	offset: number,
 	key: string,
+	paused: boolean,
 }
 
 local variants: { [Model]: Variant } = {}
 local highlights = 0
+local lightCount = 0
 local vseq = 0
+
+local function isFollower(model: Model): boolean
+	return model:GetAttribute("PetClone") == true or CollectionService:HasTag(model, "FollowerPet")
+end
 
 function FxAura.clearVariant(model: Model)
 	local v = variants[model]
@@ -245,62 +273,76 @@ function FxAura.clearVariant(model: Model)
 		highlights = math.max(0, highlights - 1)
 		v.hl:Destroy()
 	end
-	if v.stream then
-		v.stream.stop()
+	if v.light then
+		lightCount = math.max(0, lightCount - 1)
 	end
 	if v.sweep then
 		v.sweep:Destroy()
 	end
+	v.stream.stop()
+	task.delay(1.5, function()
+		v.fx:Destroy()
+	end)
 end
 
--- Gives a model the Shiny shimmer (prismatic outline and sparkles) or the Gold shine (gold fill, a shine
--- sweep up the body every few seconds, gold glints). Replaces an earlier variant on the same model.
--- variant may also be a finish id (WetPaint, Prism). Returns a function that removes it.
+-- Gives a model a variant look: "Shiny" | "Gold" | "Aurora" | "Stormglass", or a finish id (WetPaint, Prism).
+-- Replaces an earlier variant on the same model. Returns a function that removes it.
 function FxAura.applyVariant(model: Model, variant: string): () -> ()
 	local kind = FxRarity.variantOf(Cfg, variant)
 	FxAura.clearVariant(model)
 	local centre = FxKit.centrePart(model)
-	if not kind or not centre then
+	if not kind or not centre or not Cfg.variant[kind] then
 		return function() end
 	end
 	local spec = Cfg.variant[kind]
 	local ext = FxKit.extent(model)
 	vseq += 1
-	local v: Variant = { model = model, kind = kind, half = ext.Y * 0.5, centre = centre, offset = math.random(), key = "variant:" .. vseq }
-	if highlights < Cfg.caps.highlights then
+	local fx = Instance.new("Attachment")
+	fx.Name = "VariantFX"
+	fx.Position = Vector3.new(0, ext.Y * 0.25, 0)
+	fx.Parent = centre
+	local power = FxRarity.variantPower(RarityTables and RarityTables.variants, Cfg.variantFinish[kind])
+	local rate = FxRarity.variantRate(Cfg, kind, FxKit.form(), FxKit.low(), power)
+	local colours = if spec.prism then FxKit.prism else spec.colours
+	local stream = FxKit.stream(centre, { tex = "sparkle_4pt", size = { spec.size, 0 }, life = spec.life, speed = spec.speed,
+		light = 1 }, rate, "variant:" .. vseq, "reward", colours)
+	stream.emitter.Name = "VariantSparkles"
+	stream.emitter.Shape = Enum.ParticleEmitterShape.Box
+	stream.emitter.ShapeStyle = Enum.ParticleEmitterShapeStyle.Volume
+	local v: Variant = { model = model, kind = kind, spec = spec, centre = centre, ext = ext, fx = fx, stream = stream,
+		rate = rate, offset = math.random() * 10, key = "variant:" .. vseq, paused = false }
+	local lightCap = Cfg.variantLights[FxKit.form()] or 0
+	if lightCount < lightCap and not FxKit.low() then
+		lightCount += 1
+		local l = Instance.new("PointLight")
+		l.Name = "VariantGlow"
+		l.Shadows = false
+		l.Color = FxKit.c3(spec.light)
+		l.Range = spec.lightRange
+		l.Brightness = spec.lightMin
+		l.Parent = fx
+		v.light = l
+	end
+	if isFollower(model) and highlights < Cfg.caps.highlights then
 		highlights += 1
 		local hl = Instance.new("Highlight")
-		hl.Name = "FxVariant"
+		hl.Name = "VariantTint"
 		hl.DepthMode = Enum.HighlightDepthMode.Occluded
 		hl.FillTransparency = spec.fill
 		hl.OutlineTransparency = spec.outline
-		if kind == "Gold" then
-			hl.FillColor = FxKit.c3(spec.colour)
-			hl.OutlineColor = FxKit.c3(spec.glint)
-		end
+		hl.FillColor = FxKit.c3(spec.colour or spec.colours[2])
+		hl.OutlineColor = FxKit.c3(spec.glint or 0xFFFFFF)
 		hl.Adornee = model
 		hl.Parent = model
 		v.hl = hl
 	end
-	local sparkSpec = if kind == "Shiny"
-		then { tex = "sparkle_4pt", size = { spec.size, 0 }, life = spec.sparkleLife, speed = { 0.2, 0.8 }, light = 1, accel = { 0, 0.8, 0 } }
-		else { tex = "sparkle_4pt", size = { spec.size, 0 }, life = spec.glintLife, speed = { 0, 0.3 }, light = 1 }
-	local stream = FxKit.stream(centre, sparkSpec, if kind == "Shiny" then spec.sparkles else spec.glints, v.key, "reward",
-		if kind == "Shiny" then FxKit.prism else { spec.glint, spec.colour })
-	stream.emitter.Name = "FxVariantSparkles"
-	stream.emitter.Shape = Enum.ParticleEmitterShape.Box
-	v.stream = stream
-	if kind == "Gold" then
-		local a = Instance.new("Attachment")
-		a.Name = "FxShineSweep"
-		a.Parent = centre
-		local se = Instance.new("ParticleEmitter")
-		FxKit.apply(se, { tex = "fx_shine_band", size = { math.max(ext.X, ext.Z) * 0.9, math.max(ext.X, ext.Z) * 1.1 },
-			alpha = { 0.55, 1 }, life = { 0.18, 0.22 }, speed = { 0, 0 }, light = 1, rot = { -20, -20 } }, spec.glint)
-		se.Rate = 0
-		se.Parent = a
-		v.sweep = a
-		v.sweepEmitter = se
+	if spec.kind == "sheen" then
+		local p = FxKit.quietPart("VariantGlint")
+		p.Material = Enum.Material.Neon
+		p.Color = Color3.new(1, 1, 1)
+		p.Size = Vector3.new(0.15, math.max(0.5, ext.Y), 0.15)
+		p.Parent = FxKit.folder()
+		v.sweep = p
 	end
 	variants[model] = v
 	return function()
@@ -311,26 +353,44 @@ function FxAura.applyVariant(model: Model, variant: string): () -> ()
 end
 
 local function stepVariants(_dt: number, age: number): boolean
+	local cam = Workspace.CurrentCamera
+	local cp = if cam then cam.CFrame.Position else Vector3.zero
+	local low = FxKit.low()
 	for model, v in variants do
-		if not model.Parent then
+		if not model.Parent or not v.centre.Parent then
 			FxAura.clearVariant(model)
-		elseif v.kind == "Shiny" then
-			if v.hl then
-				local h = FxRarity.hue(age, Cfg.variant.Shiny.hueSpeed, v.offset)
-				v.hl.OutlineColor = Color3.fromHSV(h, 0.55, 1)
-				v.hl.FillColor = Color3.fromHSV((h + 0.33) % 1, 0.35, 1)
-			end
-		else
-			local g = Cfg.variant.Gold
-			local s = FxRarity.sweep(age + v.offset * g.sweepEvery, g.sweepEvery, g.sweepTime)
-			if v.hl then
-				local peak = if s then math.sin(s * math.pi) else 0
-				v.hl.FillTransparency = g.fill - (g.fill - g.fillPeak) * peak
-			end
-			if v.sweep and v.sweepEmitter then
-				if s and not FxKit.low() then
-					v.sweep.Position = Vector3.new(0, -v.half + s * v.half * 2, 0)
-					v.sweepEmitter:Emit(1)
+			continue
+		end
+		local spec = v.spec
+		local far = (v.centre.Position - cp).Magnitude > Cfg.variantRange
+		if far ~= v.paused then
+			v.paused = far
+			v.stream.setRate(if far then 0 else v.rate)
+		end
+		local t = age + v.offset
+		if v.light then
+			v.light.Enabled = not far
+			v.light.Brightness = spec.lightMin + (spec.lightMax - spec.lightMin) * FxRarity.pulse(t, spec.pulseEvery, spec.pulseTime)
+		end
+		if v.hl and spec.hueSpeed then
+			local h = FxRarity.hue(t, spec.hueSpeed, 0)
+			v.hl.OutlineColor = Color3.fromHSV(h, 0.5, 1)
+		end
+		if v.sweep then
+			local s = if far or low then nil else FxRarity.sweep(t, spec.sweepEvery, spec.sweepTime)
+			if s then
+				-- across the front of the body, left to right, tilted a little
+				local cf = v.centre.CFrame
+				local x = (s - 0.5) * v.ext.X
+				v.sweep.CFrame = cf * CFrame.new(x, 0, -v.ext.Z * 0.5 - 0.05) * CFrame.Angles(0, 0, math.rad(-20))
+				v.sweep.Transparency = 0.35 + 0.65 * (math.abs(s - 0.5) * 2) ^ 2
+				if v.hl then
+					v.hl.FillTransparency = spec.fill - (spec.fill - spec.fillPeak) * math.sin(s * math.pi)
+				end
+			else
+				v.sweep.Transparency = 1
+				if v.hl then
+					v.hl.FillTransparency = spec.fill
 				end
 			end
 		end
@@ -338,18 +398,59 @@ local function stepVariants(_dt: number, age: number): boolean
 	return true
 end
 
--- Applies the variant look whenever a model carries a Finish attribute of WetPaint or Prism.
+-- Applies the variant look from the PetVariant or Finish attribute, and follows changes.
+local watchedFinish: { [Model]: boolean } = {}
 function FxAura.watchFinish(model: Model)
+	if watchedFinish[model] then
+		return
+	end
+	watchedFinish[model] = true
 	local function read()
-		local f = model:GetAttribute("Finish")
-		if FxRarity.variantOf(Cfg, f) then
-			FxAura.applyVariant(model, f :: string)
-		else
+		local kind = FxRarity.modelVariant(Cfg, model:GetAttribute("PetVariant"), model:GetAttribute("Finish"))
+		local cur = variants[model]
+		if kind then
+			if not cur or cur.kind ~= kind then
+				FxAura.applyVariant(model, kind)
+			end
+		elseif cur then
 			FxAura.clearVariant(model)
 		end
 	end
 	read()
+	model:GetAttributeChangedSignal("PetVariant"):Connect(read)
 	model:GetAttributeChangedSignal("Finish"):Connect(read)
+	model.AncestryChanged:Connect(function()
+		if not model.Parent then
+			watchedFinish[model] = nil
+		end
+	end)
+end
+
+-- Pen display copies (Workspace.PenCreatures.<userId>) get the variant shimmer too.
+local function watchPens()
+	local pens = Workspace:WaitForChild(World.Folders.PenCreatures, 60)
+	if not pens then
+		return
+	end
+	local function onModel(m: Instance)
+		if m:IsA("Model") then
+			FxAura.watchFinish(m)
+		end
+	end
+	local function onPen(folder: Instance)
+		if folder:IsA("Model") and folder.Name ~= "LocalPets" then
+			onModel(folder) -- a model straight in PenCreatures
+			return
+		end
+		for _, m in folder:GetChildren() do
+			onModel(m)
+		end
+		folder.ChildAdded:Connect(onModel)
+	end
+	for _, f in pens:GetChildren() do
+		onPen(f)
+	end
+	pens.ChildAdded:Connect(onPen)
 end
 
 function FxAura.start()
@@ -369,6 +470,7 @@ function FxAura.start()
 	end)
 	FxKit.every(step)
 	FxKit.every(stepVariants)
+	task.spawn(watchPens)
 	task.spawn(function()
 		while true do
 			local ok, err = pcall(rerank)

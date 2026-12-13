@@ -77,6 +77,61 @@ function FxRarity.variantOf(cfg: any, finish: any): string?
 	return cfg.variantOfFinish[finish]
 end
 
+-- Variant of a model from its attributes: PetVariant first (a name or a finish id), then Finish.
+function FxRarity.modelVariant(cfg: any, petVariant: any, finish: any): string?
+	return FxRarity.variantOf(cfg, petVariant) or FxRarity.variantOf(cfg, finish)
+end
+
+-- Sparkle rate for a variant: phone and Low effects use the art spec's own rates; the rest climbs gently
+-- with the variant's pet multiplier from Config.RarityTables.variants (nil keeps the base rate).
+function FxRarity.variantRate(cfg: any, kind: string, form: string, low: boolean, petMultiplier: number?): number
+	local v = cfg.variant[kind]
+	if not v then
+		return 0
+	end
+	local r = v.rate
+	if low then
+		r = v.lowRate
+	elseif form == "phone" then
+		r = v.phoneRate
+	end
+	if petMultiplier and petMultiplier > 0 and v.baseMult and v.baseMult > 0 then
+		r *= math.clamp(math.sqrt(petMultiplier / v.baseMult), 0.5, 2)
+	end
+	return r
+end
+
+-- petMultiplier per finish id from Config.RarityTables.variants (a list of { finishId, petMultiplier }).
+function FxRarity.variantPower(variants: any, finishId: string?): number?
+	if type(variants) ~= "table" or not finishId then
+		return nil
+	end
+	for _, v in variants do
+		if v.finishId == finishId then
+			return v.petMultiplier
+		end
+	end
+	return nil
+end
+
+-- Star pips to draw: 0..max, from a number attribute or a numeric string.
+function FxRarity.starCount(raw: any, max: number): number
+	local n = if type(raw) == "number" then raw elseif type(raw) == "string" then tonumber(raw) else nil
+	if not n then
+		return 0
+	end
+	return math.clamp(math.floor(n), 0, max)
+end
+
+-- Pulse 0..1 for a light that swells every `every` seconds over `dur` (sine hump), else 0.
+function FxRarity.pulse(t: number, every: number, dur: number): number
+	local phase = t % every
+	if phase > dur then
+		return 0
+	end
+	return math.sin(phase / dur * math.pi)
+end
+
 -- How many coin billboards stand for `coins`: one per perCoin up to 4, then a log curve to the device cap.
 function FxRarity.coinCount(cfg: any, coins: number, form: string, low: boolean): number
 	local cap = cfg.coins.max[form] or cfg.coins.max.phone
