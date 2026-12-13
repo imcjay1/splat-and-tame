@@ -131,6 +131,10 @@ local function buildCard(spec: PopupSpec)
 		y += h + 8
 		return l
 	end
+	-- QA pass 4 B3: the title was the accent darkened (ensureContrast darkens a fill under white text), which is
+	-- unreadable on the dark card. It is now the accent lightened until it reads on both ends of the surface gradient.
+	local surface = Theme.grad.surface
+	local titleColour = TierStyle.readableOn(accent[1], { surface.top, surface.bottom }, NotifyStack.TITLE_CONTRAST)
 	local staged: { GuiObject } = {}
 	if spec.icon then
 		local ic = Ui.icon(spec.icon, 56, nil, face)
@@ -141,7 +145,7 @@ local function buildCard(spec: PopupSpec)
 		table.insert(staged, ic)
 	end
 	if spec.title then
-		table.insert(staged, line(spec.title, "heading", TierStyle.ensureContrast(accent[1], Theme.grad.surface.bottom, 3), 34))
+		table.insert(staged, line(spec.title, "heading", titleColour, 34))
 	end
 	local amountLabel: TextLabel? = nil
 	local am = spec.amount
@@ -158,7 +162,9 @@ local function buildCard(spec: PopupSpec)
 		y += 52 + 8
 	end
 	if spec.body then
-		table.insert(staged, line(spec.body, "body", Theme.colours.text, if #spec.body > 48 then 44 else 26))
+		local bodySize = Theme.type("body", Ui.form(), Ui.scale())
+		local bodyH = NotifyStack.textHeight(#spec.body, w - pad * 2, bodySize)
+		table.insert(staged, line(spec.body, "body", Theme.colours.text, bodyH))
 	end
 	for _, r in spec.rows or {} do
 		local row = Ui.make("Frame", { Name = "Row", BackgroundTransparency = 1, Size = UDim2.new(1, -pad * 2, 0, 30), Position = UDim2.fromOffset(pad, y), ZIndex = 5 }, face)

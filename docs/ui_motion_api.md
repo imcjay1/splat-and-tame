@@ -53,8 +53,9 @@ local open = Locks.guard("PetFusion", function() ... end) -- wrap an action that
   1. player attribute `Unlock_<featureId>` set by the server: `true` (open), `false` (locked), `5` (until Level 5), `"Level:5"`, `"Rebirth:1"`, `"Tames:20"`, `"Stage:Meadow_05"`, `"Island:Candy"`, or any text;
   2. `Locks.set(featureId, locked, { kind, value } | { kind = "Text", label })`;
   3. `Locks.setResolver(function(featureId, state) return locked, requirement end)`, one function for the whole schedule;
-  4. `defaultLocked` (default open).
-- Also: `Locks.isLocked(id)`, `Locks.onChanged(id, fn)`, `Locks.text(id)`, `Locks.refresh()`.
+  4. `defaultLocked`. With none given the feature is locked: the server pushes an attribute for every feature, so a missing one means "not pushed yet". Pass `defaultLocked = false` for a client-only feature.
+- `Locks.isLocked(id)` reads that state fresh on every call, whether or not anything is bound.
+- Also: `Locks.onChanged(id, fn)`, `Locks.text(id)`, `Locks.refresh()`.
 - The unlock celebration (shine sweep, bounce, chime, toast) plays once per feature, only when the lock was on screen first. It never plays on join.
 - The lock is presentation. The server must still refuse the action.
 

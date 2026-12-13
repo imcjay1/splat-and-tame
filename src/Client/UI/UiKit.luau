@@ -10,6 +10,8 @@
 local TweenService = game:GetService("TweenService")
 
 local Assets = require(script.Parent.Assets)
+local TapModel = require(script.Parent.TapModel)
+local Curves = require(script.Parent.MotionCurves)
 local Motion = require(script.Parent.Motion)
 local Theme = require(script.Parent.Theme)
 local CreatureIcon = require(script.Parent.CreatureIcon)
@@ -876,7 +878,9 @@ function Ui.button(props: { [string]: any }, parent: Instance?): any
 	local FILL, CENTRE = UDim2.fromScale(1, 1), Vector2.new(0.5, 0.5)
 	face:GetPropertyChangedSignal("Size"):Connect(function()
 		local s = face.Size
-		if s ~= FILL and not Motion.isSquashing(face) then
+		-- A squash is Motion's own write to the face and must never reach the holder (QA pass 4 B2). Two guards: the
+		-- flag Motion holds while it squashes, and the value itself (Curves.isSquashSize), which no timing can defeat.
+		if s ~= FILL and not Motion.isSquashing(face) and not Curves.isSquashSize(s.X.Scale, s.X.Offset, s.Y.Scale, s.Y.Offset) then
 			holder.Size = s
 			face.Size = FILL
 		end
@@ -917,8 +921,21 @@ end
 -- 52 px (never below the touch minimum) red close button with an X built from two rotated Frames.
 function Ui.closeButton(parent: Instance, onClick: () -> ()): TextButton
 	local size = math.max(52, Ui.minTouch())
+	-- Closes on Activated or on its own press-and-release, whichever comes first, once (TapModel, QA pass 4 B4).
+	local tap = TapModel.new()
+	local function fire()
+		local ok, err = pcall(onClick)
+		if not ok then
+			warn("Ui.closeButton: " .. tostring(err))
+		end
+	end
 	local face = Ui.button({
-		Name = "Close", variant = "bad", width = size, height = size, minSize = size, radius = 16, elevation = 2, onClick = onClick,
+		Name = "Close", variant = "bad", width = size, height = size, minSize = size, radius = 16, elevation = 2,
+		onClick = function()
+			if TapModel.activated(tap, os.clock()) then
+				fire()
+			end
+		end,
 		sound = false, -- the host plays uiClose itself (a backdrop tap closes too), so no second click
 	}, parent)
 	for _, rot in { 45, -45 } do
@@ -930,6 +947,22 @@ function Ui.closeButton(parent: Instance, onClick: () -> ()): TextButton
 		Ui.corner(bar, Theme.radius.xs)
 		Ui.stroke(bar, 2, C.ink)
 	end
+	local function isPress(input: InputObject): boolean
+		return input.UserInputType == Enum.UserInputType.MouseButton1 or input.UserInputType == Enum.UserInputType.Touch
+	end
+	face.InputBegan:Connect(function(input: InputObject)
+		if isPress(input) then
+			TapModel.down(tap, os.clock())
+		end
+	end)
+	face.InputEnded:Connect(function(input: InputObject)
+		if isPress(input) and TapModel.up(tap, os.clock()) then
+			fire()
+		end
+	end)
+	face.MouseLeave:Connect(function()
+		TapModel.cancel(tap)
+	end)
 	return face
 end
 

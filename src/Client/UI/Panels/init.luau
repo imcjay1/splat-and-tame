@@ -573,7 +573,8 @@ function Panels.init(_root: Instance, hooks: { playTame: (any) -> (), coinBurst:
 	if closeHolder == face then
 		closeHolder = face -- fallback for a real UiKit that returns the holder itself
 	end
-	closeHolder.ZIndex = 8
+	-- above the Overlay layer (30): whatever a panel draws over itself, the X stays on top and takes the tap
+	closeHolder.ZIndex = 31
 	overlay = Ui.make("Frame", { Name = "Overlay", BackgroundTransparency = 1, Size = UDim2.fromScale(1, 1), ZIndex = 30, Active = false }, face)
 
 	api = {

@@ -278,6 +278,18 @@ function M.squash(amount: number): (number, number)
 	return 1 + a, 1 / (1 + a)
 end
 
+-- True for any Size a squash can put on a face: scale only (no offsets), both axes near 1, area near 1. Every frame
+-- of a squash tween fits, at rest or between two squashes. UiKit's "a Size written to a button face belongs to its
+-- holder" shim must never forward such a Size: forwarded, the holder becomes 106 percent of its PARENT (QA pass 4
+-- B2: a skill node blown up to the size of the tree). The test is on the value, so it holds whatever the timing.
+function M.isSquashSize(xScale: number, xOffset: number, yScale: number, yOffset: number): boolean
+	if xOffset ~= 0 or yOffset ~= 0 then
+		return false
+	end
+	local lo, hi = 0.7 - 1e-6, 1 / 0.7 + 1e-6 -- M.squash clamps to 0.7..1.3 on x, so 1/1.3..1/0.7 on y
+	return xScale >= lo and xScale <= hi and yScale >= lo and yScale <= hi and math.abs(xScale * yScale - 1) <= 0.06
+end
+
 -- Button press: squashed while held, a quick stretch on release, then back to rest.
 -- releaseKick is the starting velocity (scale units per second) of the release spring: about +0.04 of overshoot past rest.
 M.press = { downScale = 0.93, downSquash = 0.06, releaseStretch = -0.05, releaseKick = 6, hoverScale = 1.05, hoverLift = 2, sink = 3 }

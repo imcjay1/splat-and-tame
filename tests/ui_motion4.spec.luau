@@ -495,4 +495,156 @@ t.test("a counted row keeps counting when its wording changes (collect copies)",
 	t.eq(#q.items, 2)
 end)
 
+------------------------------------------------------------------------ QA pass 4 fixes
+t.test("popup titles read on the card for every accent (B3)", function()
+	local TierStyle = require("../src/Client/UI/TierStyle")
+	local Theme = require("../src/Client/UI/Theme")
+	local surface = Theme.grad.surface
+	for name, tone in ToastQueue.TONES :: any do
+		local c = TierStyle.readableOn(tone[1], { surface.top, surface.bottom }, NotifyStack.TITLE_CONTRAST)
+		t.ok(TierStyle.contrast(c, surface.top) >= 4.5, name .. " on the top of the card")
+		t.ok(TierStyle.contrast(c, surface.bottom) >= 4.5, name .. " on the bottom of the card")
+	end
+	-- a colour that already reads is left alone; a hopeless one ends at white
+	t.eq(TierStyle.readableOn(0xFFFFFF, { 0x000000 }, 4.5), 0xFFFFFF)
+	t.eq(TierStyle.readableOn(0x86EE92, { 0x101010 }, 4.5), 0x86EE92)
+	t.eq(TierStyle.readableOn(0x000000, { 0x202020 }, 15), 0xFFFFFF)
+end)
+
+t.test("the close X counts one tap from either signal, once (B4)", function()
+	local TapModel = require("../src/Client/UI/TapModel")
+	-- Activated never arrives: the press and release still close
+	local s = TapModel.new()
+	TapModel.down(s, 0)
+	t.ok(TapModel.up(s, 0.08))
+	-- both arrive, in either order: one close
+	TapModel.down(s, 1)
+	t.ok(TapModel.up(s, 1.05)); t.ok(not TapModel.activated(s, 1.06))
+	TapModel.down(s, 2)
+	t.ok(TapModel.activated(s, 2.05)); t.ok(not TapModel.up(s, 2.06))
+	-- Activated alone (gamepad select) closes
+	t.ok(TapModel.activated(s, 3))
+	-- a release with no press, a press dragged off, and a long hold are not taps
+	t.ok(not TapModel.up(s, 4))
+	TapModel.down(s, 5); TapModel.cancel(s)
+	t.ok(not TapModel.up(s, 5.1))
+	TapModel.down(s, 6)
+	t.ok(not TapModel.up(s, 6 + TapModel.MAX_HOLD + 0.1))
+	-- two quick separate taps past the dedupe window both count
+	TapModel.down(s, 8); t.ok(TapModel.up(s, 8.05))
+	TapModel.down(s, 8.5); t.ok(TapModel.up(s, 8.55))
+end)
+
+t.test("a popup body gets as many lines as its text needs (B7)", function()
+	local body = "Your pen earned 4.3K coins in 3 hours. The Night Shift and your streak make it longer."
+	local h, lines = NotifyStack.textHeight(#body, 324, 16)
+	t.ok(lines >= 3, "three lines for the welcome-back body, got " .. lines)
+	t.ok(h >= 3 * 20)
+	local _, one = NotifyStack.textHeight(12, 324, 16)
+	t.eq(one, 1)
+	local _, capped = NotifyStack.textHeight(5000, 324, 16)
+	t.eq(capped, 6)
+	local _, narrow = NotifyStack.textHeight(#body, 200, 16)
+	t.ok(narrow > lines, "a narrower card needs more lines")
+end)
+
+t.test("counts pick their word: 1 tame, 2 tames (B12)", function()
+	local Copy = require("../src/Client/UI/Copy")
+	local PetsCopy = require("../src/Client/UI/PetsUi/PetsCopy")
+	local RC = require("../src/Client/Retention/RetentionCopy")
+	t.eq(Copy.plural("{n} {n|tame|tames}", { n = 1 }), "{n} tame")
+	t.eq(Copy.render("{n} {n|tame|tames}", { n = 1 }), "1 tame")
+	t.eq(Copy.render("{n} {n|tame|tames}", { n = 2 }), "2 tames")
+	t.eq(Copy.render("{n} {n|tame|tames}", { n = 0 }), "0 tames")
+	t.eq(Copy.render("{n|tame|tames}", nil), "tames")
+	t.eq(Copy.render(RC.nextUnlock.Tames, { feature = "Fire Rate", n = 1 }), "Fire Rate unlocks after 1 tame")
+	t.eq(Copy.render(RC.nextUnlock.Tames, { feature = "Fire Rate", n = 6 }), "Fire Rate unlocks after 6 tames")
+	t.eq(Copy.render(Copy.toasts.PetSlotGained.text, { slots = 1 }), "1 new pet slot")
+	t.eq(Copy.render(Copy.toasts.PetSlotGained.text, { slots = 2 }), "2 new pet slots")
+	t.eq(Copy.render(Copy.stage.needTames, { n = 1 }), "1 tame")
+	t.eq(LockModel.text({ kind = "Tames", value = 1 }, Copy.locks), "Reach 1 tame to unlock")
+	t.eq(LockModel.text({ kind = "Tames", value = 20 }, Copy.locks), "Reach 20 tames to unlock")
+	t.eq(LockModel.text({ kind = "Level", value = 3 }, Copy.locks), "Reach level 3 to unlock")
+	t.eq(PetsCopy.render(PetsCopy.fuse.needStars, { n = 1 }), "Needs 1 star")
+	t.eq(PetsCopy.render(PetsCopy.fuse.revealStar, { star = 3 }), "3 stars")
+	-- no template shows a raw token after rendering with a count
+	for _, text in Copy.all() do
+		if string.find(text, "|", 1, true) then
+			local out = Copy.render(text, { n = 1, slots = 1, minutes = 1 })
+			t.ok(not string.find(out, "|", 1, true), "token left in: " .. out)
+		end
+	end
+	-- Copy.quests is rendered by QuestModel, which has its own singular table: no plural tokens there
+	for _, text in Copy.quests.defs :: any do
+		t.ok(not string.find(text, "|", 1, true), "plural token in a quest line: " .. text)
+	end
+end)
+
+t.test("a squash Size is never one the button shim may forward to the holder (B2)", function()
+	-- every frame of every squash tween: rest <-> pressed, pressed <-> stretched, stretched <-> rest, and the extremes
+	local states = { { 1, 1 } }
+	for _, a in { M.press.downSquash, M.press.releaseStretch, 0.04, 0.05, 0.08, 0.3, -0.3 } do
+		local sx, sy = M.squash(a)
+		table.insert(states, { sx, sy })
+	end
+	for _, from in states do
+		for _, to in states do
+			if math.abs(from[1] - to[1]) < 0.45 then -- one tween never spans both extremes
+				for i = 0, 20 do
+					local k = i / 20
+					local x, y = from[1] + (to[1] - from[1]) * k, from[2] + (to[2] - from[2]) * k
+					t.ok(M.isSquashSize(x, 0, y, 0), string.format("squash frame %.3f x %.3f", x, y))
+				end
+			end
+		end
+	end
+	-- the exact Size QA saw on the skill node's holder
+	t.ok(M.isSquashSize(1.06, 0, 0.943, 0))
+	-- real layout sizes still reach the holder
+	t.ok(not M.isSquashSize(0, 120, 0, 56), "fromOffset")
+	t.ok(not M.isSquashSize(1, -16, 1, -8), "scale with insets")
+	t.ok(not M.isSquashSize(1, 0, 0, 56), "full width, fixed height")
+	t.ok(not M.isSquashSize(0.5, 0, 1, 0), "half width")
+	t.ok(not M.isSquashSize(0.9, 0, 0.9, 0), "uniform 90 percent")
+	t.ok(not M.isSquashSize(2, 0, 0.5, 0), "outside the squash range")
+end)
+
+t.test("a feature is locked until the server says otherwise, bound or not", function()
+	local function r(attr: any, manual: any, resolved: any, default: boolean?): (boolean, any, boolean)
+		return LockModel.resolve(attr, manual, resolved, default)
+	end
+	-- nothing pushed yet: locked, and not an explicit statement
+	local locked, req, explicit = r(nil, nil, nil, nil)
+	t.eq(locked, true); t.eq(req, nil); t.eq(explicit, false)
+	-- the attribute decides, whatever else is set
+	locked, req, explicit = r(true, { locked = true }, { locked = true }, true)
+	t.eq(locked, false); t.eq(explicit, true)
+	locked, req, explicit = r("Stage:Meadow_08", { locked = false }, nil, false)
+	t.eq(locked, true); t.eq(req.kind, "Stage"); t.eq(req.value, "Meadow_08"); t.eq(explicit, true)
+	-- then client code, then the resolver
+	locked = r(nil, { locked = false }, { locked = true }, nil)
+	t.eq(locked, false)
+	locked, req = r(nil, nil, { locked = true, req = { kind = "Level", value = 3 } }, false)
+	t.eq(locked, true); t.eq(req.value, 3)
+	-- a client-only feature can opt out of the default
+	locked, req, explicit = r(nil, nil, nil, false)
+	t.eq(locked, false); t.eq(explicit, false)
+	t.eq((r("", nil, nil, nil)), true, "an empty attribute says nothing")
+end)
+
+t.test("a default lock opens quietly; only a stated lock celebrates", function()
+	local m = LockModel.new()
+	-- join: nothing pushed, locked by default; ten seconds later the server says it is open
+	t.eq(LockModel.set(m, "Shop", true, nil, 0, false), "lock")
+	t.eq(LockModel.set(m, "Shop", false, nil, 10, true), "open")
+	-- join: default lock, then the server states the lock, then it opens for real
+	t.eq(LockModel.set(m, "Fusion", true, nil, 0, false), "lock")
+	t.eq(LockModel.set(m, "Fusion", true, { kind = "Stage", value = "Meadow_08" }, 8, true), "none")
+	t.eq((LockModel.requirement(m, "Fusion") :: any).kind, "Stage")
+	t.eq(LockModel.set(m, "Fusion", false, nil, 9, true), "open", "stated only a second ago")
+	t.eq(LockModel.set(m, "Pets", true, nil, 0, false), "lock")
+	t.eq(LockModel.set(m, "Pets", true, { kind = "Level", value = 3 }, 8, true), "none")
+	t.eq(LockModel.set(m, "Pets", false, nil, 60, true), "celebrate")
+end)
+
 return t.finish()
