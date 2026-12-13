@@ -173,10 +173,9 @@ function PetOps.commit(store: Store, tx: Tx): Result
 	end
 
 	------------------------------------------------------------------ 3. the pet
-	local okCall, answer = call(store.setProgress, tx.uid, table.clone(tx.patch))
-	if not okCall or answer == false or (type(answer) == "table" and answer.ok == false) then
-		return undo("Invalid", "setProgress")
-	end
+	-- What the pet holds afterwards decides, not what the call reported: a write that landed is a paid
+	-- upgrade even if the call then errored, and a reported success that did not land is undone.
+	call(store.setProgress, tx.uid, table.clone(tx.patch))
 	local okAfter, after = call(store.getPet, tx.uid)
 	if not okAfter or type(after) ~= "table" then
 		return undo("Invalid", "setProgress")

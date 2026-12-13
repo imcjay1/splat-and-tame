@@ -128,9 +128,6 @@ local function refresh(player: Player, force: boolean)
 	-- not-yet-confirmed total would unequip pets 6 and 7 for good.
 	local clean = PetRules.sanitize(data.pets.equipped, inPenSet(penIndex(data)), PETS.slotsMax + PETS.passSlots)
 	if not PetRules.sameList(clean, data.pets.equipped) then
-		if not PetDeps.has("setPetEquipped") then
-			return
-		end
 		local r = DataService.setPetEquipped(player, clean)
 		if not r.ok then
 			return
@@ -180,9 +177,7 @@ local function refresh(player: Player, force: boolean)
 	if force or sig ~= team.sig then
 		team.sig = sig
 		-- Economy reads Coins and Luck, World reads Speed, the blaster reads Reach from this hand-over.
-		if PetDeps.has("setPetBuffs") then
-			DataService.setPetBuffs(player, table.clone(boosts))
-		end
+		DataService.setPetBuffs(player, table.clone(boosts))
 	end
 end
 
@@ -218,7 +213,7 @@ end
 
 -- Read-only view of one owned creature as a pet: power, level, star, variant, fuse tier. nil = not in the pen.
 function PetService.getPet(player: Player, uid: string): { [string]: any }?
-	local data = PetDeps.profile(player)
+	local data = DataService.get(player)
 	if not data or type(data.pen) ~= "table" then
 		return nil
 	end
@@ -247,9 +242,6 @@ local function applyEquipped(player: Player, data: any, nextList: { string }): a
 		return { ok = true, code = "Ok" }
 	end
 	local before = table.clone(data.pets.equipped)
-	if not PetDeps.has("setPetEquipped") then
-		return { ok = false, code = "Busy" }
-	end
 	local result = DataService.setPetEquipped(player, nextList)
 	if not result.ok then
 		return result
@@ -343,9 +335,6 @@ local function onUpgradePet(player: Player, uid: string, levels: number): any
 	if not PetDeps.isUnlocked(player, "PetUpgrade") then
 		return { ok = false, code = "Locked" }
 	end
-	if not PetDeps.dataReady() then
-		return { ok = false, code = "Busy" }
-	end
 	return PetOps.withLock(locks, player, function()
 		local data = DataService.get(player)
 		local owned = if data then findOwned(data, uid) else nil
@@ -362,7 +351,7 @@ local function onUpgradePet(player: Player, uid: string, levels: number): any
 		end
 		Events.server:emit(Events.Names.PetUpgraded, { player = player, uid = uid, level = plan.toLevel, cost = plan.cost })
 		Events.server:emit(Events.Names.PetLevelUp, { player = player, uid = uid, level = plan.toLevel })
-		Net.fire("Notify", player, "PetUpgraded", { uid = uid, level = plan.toLevel })
+		-- No Notify here: the caller gets the result of its own invoke, which is all the panel needs.
 		refresh(player, true)
 		local after = DataService.get(player)
 		return { ok = true, code = "Ok", data = {
@@ -382,9 +371,6 @@ local function onFusePet(player: Player, uid: string, action: string, substitute
 	if not PetDeps.isUnlocked(player, "Fusion") or not PetDeps.isUnlocked(player, feature) then
 		return { ok = false, code = "Locked" }
 	end
-	if not PetDeps.dataReady() then
-		return { ok = false, code = "Busy" }
-	end
 	return PetOps.withLock(locks, player, function()
 		local data = DataService.get(player)
 		local owned = if data then findOwned(data, uid) else nil
@@ -401,7 +387,6 @@ local function onFusePet(player: Player, uid: string, action: string, substitute
 			return failed(player, "FusePet", r)
 		end
 		Events.server:emit(Events.Names.PetFused, { player = player, uid = uid, action = action, star = plan.star, finish = plan.finish })
-		Net.fire("Notify", player, "PetFused", { uid = uid, action = action, star = plan.star })
 		refresh(player, true)
 		local after = DataService.get(player) or data
 		local copies: { [string]: number } = {}
@@ -445,7 +430,7 @@ local function onTamed(payload: any)
 		return
 	end
 	local xp = PetMath.tameXp(CTX, result.rarity, tameIsland(player, data, result), PetDeps.treeStat(player, "PetXp"))
-	if xp <= 0 or not PetDeps.has("addPetXp") then
+	if xp <= 0 then
 		return
 	end
 	DataService.addPetXp(player, xp)
@@ -599,8 +584,19 @@ local function hookCombat(): boolean
 	end)
 	combat.registerStatProvider("Pets", function(player: Player): any
 		local team = teams[player]
-		local damage = if team then team.boosts.Paint else 0
-		return if damage and damage > 0 then { damage = { percent = damage } } else nil
+		if not team then
+			return nil
+		end
+		-- Economy's getUpgradeValue("PaintStrength") still multiplies the handed-over Paint buff in (held at
+		-- the old Config.Pets cap), and that value is the base of the damage stat. Until Economy drops that
+		-- and says so (DataService.petPaintInUpgradeValue = false), add only what it has not applied.
+		local folded = 0
+		if DataService.petPaintInUpgradeValue ~= false and type(DataService.getPetBuffs) == "function" then
+			local ok, buffs = pcall(DataService.getPetBuffs, player)
+			folded = if ok and type(buffs) == "table" then buffs.Paint else 0
+		end
+		local percent = PetMath.damagePercent(team.boosts.Paint, folded)
+		return if percent > 1e-9 then { damage = { percent = percent } } else nil
 	end)
 	return true
 end

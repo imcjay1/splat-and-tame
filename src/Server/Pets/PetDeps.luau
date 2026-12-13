@@ -1,9 +1,8 @@
 --!strict
 -- The other roles' services as the pets server sees them. Pass 4 builders land in parallel, so every
 -- dependency here is looked up lazily and has a safe stand-in until it exists:
---   DataService pass 4 calls (trySpend, spendCopies, addCopies, setPetProgress, getProfileView): econ4.
---     Missing -> PetDeps.dataReady() is false and the upgrade and fuse remotes answer Busy. Nothing is
---     ever written to the profile from here; Economy owns saving.
+--   DataService (trySpend, spendCopies, addCopies, setPetProgress, getProfileView): merged, called
+--     directly. Nothing is ever written to the profile from here; Economy owns saving.
 --   UnlockService.isUnlocked: retention4. Missing -> the same rule computed locally from the profile
 --     (Logic/Design4.featureUnlocked on Config.Unlocks), so a lock is never skipped.
 --   StatTreeService.getStat: stattree4. Missing -> 0 (no bonus).
@@ -59,33 +58,6 @@ function PetDeps.combat(): any?
 end
 
 ------------------------------------------------------------------------ profile
-function PetDeps.has(name: string): boolean
-	if type(DataService[name]) == "function" then
-		return true
-	end
-	warnOnce("ds." .. name, "DataService." .. name .. " is not available yet")
-	return false
-end
-
--- Read-only profile. getProfileView (a copy) when econ4 has landed it, else the live table, which this
--- role only ever reads.
-function PetDeps.profile(player: Player): any?
-	local view = DataService.getProfileView
-	if type(view) == "function" then
-		local ok, data = pcall(view, player)
-		if ok and type(data) == "table" then
-			return data
-		end
-		return nil
-	end
-	return DataService.get(player)
-end
-
--- True when every write an upgrade or a fuse needs is there.
-function PetDeps.dataReady(): boolean
-	return PetDeps.has("trySpend") and PetDeps.has("spendCopies") and PetDeps.has("addCopies") and PetDeps.has("setPetProgress")
-end
-
 -- The PetOps store for one player, over DataService. Reads go to the live profile on every call so
 -- each check in a commit sees what the last write really did.
 function PetDeps.store(player: Player): PetOps.Store
@@ -134,7 +106,7 @@ function PetDeps.isUnlocked(player: Player, featureId: string): boolean
 		local ok, open = pcall(unlocks.isUnlocked, player, featureId)
 		return ok and open == true
 	end
-	local data = PetDeps.profile(player)
+	local data = DataService.get(player)
 	if not data then
 		return false
 	end

@@ -441,7 +441,8 @@ end)
 
 t.test("pets: callers pass owned.islandId and the two PetMathLocal copies stay identical", function()
 	t.ok(read("src/Server/Pets/PetMathLocal.luau") == read("src/Client/Pets/PetMathLocal.luau"))
-	t.ok(string.find(read("src/Server/Pets/PetService.luau"), "levelOf(owned), PETS, owned.islandId)", 1, true) ~= nil)
+	-- pass 4: the pets server values pets by power (Logic/PetMath over Config.PetPower), island and stage included
+	t.ok(string.find(read("src/Server/Pets/PetService.luau"), "PetMath.teamBoosts(CTX, owned,", 1, true) ~= nil)
 	local api = read("src/Client/Pets/PetApi.luau")
 	t.ok(string.find(api, "level, PETS, owned.islandId)", 1, true) ~= nil)
 	t.ok(string.find(api, "PETS.maxLevel, PETS, owned.islandId)", 1, true) ~= nil)

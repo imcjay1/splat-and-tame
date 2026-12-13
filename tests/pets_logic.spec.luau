@@ -138,15 +138,16 @@ t.test("every creature's trait is one the buff sums know", function()
 end)
 
 ------------------------------------------------------------------------ attribute codec
-t.test("EquippedPets round-trips and caps at 7 entries", function()
+t.test("EquippedPets round-trips level, star and uid, and caps at 7 entries", function()
 	local pets = {
 		{ creatureId = "PuffBun", rarity = "Common", finish = "None", level = 1 },
-		{ creatureId = "HaloRam", rarity = "Legendary", finish = "Stormglass", level = 25 },
+		{ creatureId = "HaloRam", rarity = "Legendary", finish = "Stormglass", level = 25, star = 3, uid = "c_a1b2-c_77" },
 	}
 	local text = PetAttr.encode(pets)
-	t.eq(text, "PuffBun:Common:None:1;HaloRam:Legendary:Stormglass:25")
+	t.eq(text, "PuffBun:Common:None:1:0:;HaloRam:Legendary:Stormglass:25:3:c_a1b2-c_77")
 	local back = PetAttr.parse(text)
 	t.eq(#back, 2); t.eq(back[2].creatureId, "HaloRam"); t.eq(back[2].finish, "Stormglass"); t.eq(back[2].level, 25)
+	t.eq(back[2].star, 3); t.eq(back[2].uid, "c_a1b2-c_77"); t.eq(back[1].star, 0); t.eq(back[1].uid, "")
 	local many = {}
 	for i = 1, 10 do
 		many[i] = { creatureId = "PuffBun", rarity = "Common", finish = "None", level = i }
@@ -155,9 +156,21 @@ t.test("EquippedPets round-trips and caps at 7 entries", function()
 	t.eq(#PetAttr.parse(string.rep("PuffBun:Common:None:1;", 12)), 7, "a long string is capped on parse too")
 end)
 
+t.test("EquippedPets still reads the pre-pass-4 form and never lets a field break the format", function()
+	local old = PetAttr.parse("PuffBun:Common:None:4;Mudlet:Uncommon:WetPaint:2:1")
+	t.eq(#old, 2); t.eq(old[1].level, 4); t.eq(old[1].star, 0); t.eq(old[1].uid, ""); t.eq(old[2].star, 1)
+	local odd = PetAttr.encode({ { creatureId = "PuffBun", rarity = "Common", finish = "None", level = 2, star = 99, uid = "a:b;c" } })
+	t.eq(odd, "PuffBun:Common:None:2:5:", "a uid with a separator is left out, stars clamp to 5")
+	t.eq(#PetAttr.parse(odd), 1)
+	t.eq(PetAttr.encode({ { creatureId = "PuffBun", rarity = "Common", finish = "None", level = 2, star = 0 / 0, uid = 7 :: any } }), "PuffBun:Common:None:2:0:")
+	t.eq(PetAttr.parse("PuffBun:Common:None:1:77:x")[1].star, 5)
+	t.ok(PetAttr.sameStar({ creatureId = "a", rarity = "b", finish = "c", level = 1 }, { creatureId = "a", rarity = "b", finish = "c", level = 1, star = 0 }))
+	t.ok(not PetAttr.sameStar(old[1], old[2]))
+end)
+
 t.test("EquippedPets parse drops malformed entries and non-strings", function()
 	t.eq(#PetAttr.parse(nil), 0); t.eq(#PetAttr.parse(""), 0); t.eq(#PetAttr.parse(42), 0)
-	local got = PetAttr.parse("PuffBun:Common:None:1;;bad;Fox:Rare:None:x;Mudlet:Common:None:3")
+	local got = PetAttr.parse("PuffBun:Common:None:1;;bad;Fox:Rare:None:x;Fox:Rare:None:1:x:u;Fox:Rare:None:1:2:u:extra;Mudlet:Common:None:3")
 	t.eq(#got, 2); t.eq(got[2].creatureId, "Mudlet"); t.eq(got[2].level, 3)
 	t.ok(PetAttr.sameLook(got[1], { creatureId = "PuffBun", rarity = "Common", finish = "None", level = 9 }), "level ignored")
 	t.ok(not PetAttr.sameLook(got[1], got[2]))
@@ -378,13 +391,23 @@ local function read(path: string): string
 	return fs.readFile(path)
 end
 
-t.test("client and server copies of PetMathLocal and PetAttr are byte-identical", function()
+t.test("client and server copies of PetMathLocal are byte-identical", function()
 	t.ok(read("src/Server/Pets/PetMathLocal.luau") == read("src/Client/Pets/PetMathLocal.luau"), "PetMathLocal drifted")
-	t.ok(read("src/Server/Pets/PetAttr.luau") == read("src/Client/Pets/PetAttr.luau"), "PetAttr drifted")
+end)
+
+-- The server now writes "id:rarity:finish:level:star:uid". The client's copy of PetAttr belongs to the pets
+-- UI builder: until it is updated it is the pre-pass-4 file (4 fields only); once it knows about the star
+-- field it must be this exact file again, so the two parsers can never disagree.
+t.test("the client copy of PetAttr is either the pre-pass-4 file or byte-identical to the server's", function()
+	local client = read("src/Client/Pets/PetAttr.luau")
+	if string.find(client, "star", 1, true) then
+		t.ok(client == read("src/Server/Pets/PetAttr.luau"), "PetAttr drifted")
+	end
 end)
 
 local PURE = {
 	"src/Server/Pets/PetMathLocal.luau", "src/Server/Pets/PetAttr.luau", "src/Server/Pets/PetRules.luau",
+	"src/Server/Pets/PetOps.luau", "src/Server/Pets/PetAttack.luau", "src/Shared/Logic/PetMath.luau",
 	"src/Client/Pets/PetMathLocal.luau", "src/Client/Pets/PetAttr.luau", "src/Client/Pets/FormationMath.luau", "src/Client/Pets/RenderBudget.luau",
 }
 local FORBIDDEN = { "require%(", "game:", "game%.", "workspace", "task%.", "Instance%.", "Enum%.", "script%.", "Vector3", "CFrame" }

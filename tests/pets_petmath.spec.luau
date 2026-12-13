@@ -70,7 +70,7 @@ end)
 t.test("power: the stage decides the island; a missing stage falls back to islandId; bad saves are safe", function()
 	local viaStage = PetMath.powerOf(CTX, pet("PuffBun", { islandId = "Home", stageOrder = 21 }))
 	t.eq(viaStage, 250, "a hub pod priced from Candy_01 is a Sugar Shelf pet")
-	t.eq(PetMath.powerOf(CTX, pet("PuffBun", { islandId = "Candy", stageOrder = nil })), 250)
+	t.eq(PetMath.powerOf(CTX, pet("PuffBun", { islandId = "Candy", stageOrder = 0 })), 250)
 	t.eq(PetMath.powerOf(CTX, pet("PuffBun", { petLevel = nil, star = nil })), 100, "a pre-pass-4 pen entry is level 1, no stars")
 	t.eq(PetMath.powerOf(CTX, pet("PuffBun", { petLevel = 0 / 0, star = -3, stageOrder = 0 / 0 })), 100)
 	t.eq(PetMath.powerOf(CTX, pet("PuffBun", { petLevel = 9999 })), PetMath.powerOf(CTX, pet("PuffBun", { petLevel = 10 })), "level clamps to the cap")
@@ -87,11 +87,20 @@ t.test("power: stars multiply it and raise the level cap by 5 each", function()
 end)
 
 ------------------------------------------------------------------------ pass 4: boosts
-t.test("boosts: a pet boosts its own trait; power 100 gives the table's first column", function()
+t.test("boosts: a pet boosts its own trait only; power 100 gives the table's first column", function()
+	t.near(PetMath.teamBoosts(CTX, { pet("PuffBun") }, 0).Coins, 0.04, 1e-9)
 	for trait, scale in PetPower.traitScale do
-		local c = firstOf("Common", trait)
-		local b = PetMath.teamBoosts(CTX, { pet(c.id) }, 0)
-		t.near(b[trait], scale, 1e-9, trait)
+		local c = nil
+		for _, def in Creatures do
+			if def.petTrait == trait then
+				c = def
+				break
+			end
+		end
+		t.ok(c ~= nil, "no creature has the trait " .. trait)
+		local p = pet(c.id)
+		local b = PetMath.teamBoosts(CTX, { p }, 0)
+		t.near(b[trait], scale * (PetMath.powerOf(CTX, p) / 100) ^ PetPower.traitExponent[trait], 1e-9, trait)
 		for other in PetPower.traitScale do
 			if other ~= trait then
 				t.eq(b[other], 0, other .. " gets nothing from a pet with no stars")
@@ -120,7 +129,12 @@ t.test("boosts: the tree's PetBoost multiplies, the PetPower caps hold, Damage c
 	local c = firstOf("Common", "Coins")
 	local base = PetMath.teamBoosts(CTX, { pet(c.id) }, 0).Coins
 	t.near(PetMath.teamBoosts(CTX, { pet(c.id) }, 0.45).Coins, base * 1.45, 1e-9)
-	local paint = firstOf("Legendary", "Paint") or firstOf("Epic", "Paint")
+	local paint = nil
+	for _, def in Creatures do
+		if def.petTrait == "Paint" then
+			paint = def
+		end
+	end
 	local team = {}
 	for _ = 1, 7 do
 		table.insert(team, pet(paint.id, { finish = "Stormglass", star = 5, petLevel = 55, stageOrder = 80 }))
@@ -293,6 +307,13 @@ t.test("attack: 25% of the owner's damage, by rarity and stars; 3.1 s, faster wi
 	t.near(PetMath.attackSeconds(CTX, 99), 2.48, 1e-9, "attack speed is capped")
 	local Combat = require("../src/Shared/Config/Combat") :: any
 	t.ok(PetMath.attackSeconds(CTX, 99) / 7 >= Combat.pets.minIntervalPerOwner, "7 pets at full Frenzy stay inside Combat's limit")
+end)
+
+t.test("damage percent for the Pets stat provider: full boost, or only what Economy has not already applied", function()
+	t.near(PetMath.damagePercent(0.5, 0), 0.5, 1e-12)
+	t.near((1 + 0.5) * (1 + PetMath.damagePercent(3, 0.5)), 1 + 3, 1e-9, "folded part and provider part multiply to the boost")
+	t.eq(PetMath.damagePercent(0.5, 0.5), 0); t.eq(PetMath.damagePercent(0.2, 2), 0, "never negative")
+	t.eq(PetMath.damagePercent(0 / 0, 0), 0); t.near(PetMath.damagePercent(1, 0 / 0), 1, 1e-12); t.eq(PetMath.damagePercent(-1, -1), 0)
 end)
 
 ------------------------------------------------------------------------ legacy (Config.Pets)

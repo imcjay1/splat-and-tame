@@ -684,6 +684,15 @@ function PetMath.attackDamage(ctx: Ctx, owned: Owned, ownerDamage: number, treeP
 	return ctx.D.petHitDamage(ctx.power.attack, ownerDamage, owned.rarity, PetMath.starOf(ctx, owned), treePetDamage or 0)
 end
 
+-- damage.percent for the "Pets" combat stat provider. `folded` is the pet Paint buff Economy already
+-- multiplies into the PaintStrength value it reports (0 once it stops): the provider then adds only the
+-- rest, so the Damage boost is applied once in total, never twice.
+function PetMath.damagePercent(boost: any, folded: any): number
+	local b = if type(boost) == "number" and boost == boost and boost > 0 and boost ~= math.huge then boost else 0
+	local f = if type(folded) == "number" and folded == folded and folded > 0 and folded ~= math.huge then folded else 0
+	return math.max(0, (1 + b) / (1 + f) - 1)
+end
+
 function PetMath.attackSeconds(ctx: Ctx, treePetAttackSpeed: number?): number
 	return ctx.D.petAttackSeconds(ctx.power.attack, treePetAttackSpeed or 0)
 end
