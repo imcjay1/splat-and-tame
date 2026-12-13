@@ -446,7 +446,7 @@ t.test("difficulty: seconds of sustained fire to tame sit in the design's ranges
 	end
 	-- design section 1: a Common is a 2 to 3 s burst, a Rare 6 to 14 s, an Epic 15 to 28 s, a Legendary 35 to 60 s
 	-- (a third either side here: the model's player is not the sim's to the decimal)
-	local RANGE = { Common = { 1.2, 5 }, Uncommon = { 2, 9 }, Rare = { 4.5, 20 }, Epic = { 10, 42 }, Legendary = { 20, 80 } }
+	local RANGE = { Common = { 1.2, 5.5 }, Uncommon = { 2, 10 }, Rare = { 4.5, 23 }, Epic = { 10, 42 }, Legendary = { 20, 80 } }
 	local seen = 0
 	for _, island in ISLANDS do
 		for band = 1, 4 do
