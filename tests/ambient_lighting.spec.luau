@@ -295,10 +295,57 @@ t.test("haze: every preset lets distant islands keep their silhouette (review it
 		t.ok(p.atmoOffset >= 0.2, name .. " offset at least 0.2")
 		t.ok(p.ccContrast >= 0.12, name .. " contrast at least 0.12")
 	end
-	t.near(Cfg.presets.Hub.atmoHaze, 0.6, 1e-9)
+	t.near(Cfg.presets.Hub.atmoHaze, 0.8, 1e-9) -- render5: 0.6 -> 0.8 softens the horizon line
 	t.near(Cfg.presets.Hub.atmoDensity, 0.2, 1e-9)
 	t.ok(Cfg.presets.Storm.atmoDensity > Cfg.presets.Crystal.atmoDensity, "Storm stays the densest")
 	t.ok(Cfg.presets.Crystal.atmoHaze < Cfg.presets.Candy.atmoHaze, "Crystal stays the clearest")
+end)
+
+t.test("cloud bank: clouds scatter, wrap round the camera and fade out before they wrap", function()
+	local cb = Cfg.cloudBank
+	t.ok(cb and cb.enabled, "the cloud bank is on")
+	t.ok(#cb.layers >= 2 and #cb.layers <= 3, "2 or 3 layers (review item 7)")
+	local n = 0
+	for li, l in cb.layers do
+		n += l.count
+		t.ok(l.y <= -300 and l.y >= -600, "layer " .. li .. " between y -300 and -600")
+		for _, isl in Islands do
+			t.ok(l.y < isl.bounds.min.y, "layer " .. li .. " under " .. isl.id)
+		end
+		t.ok(l.fadeStart > 0 and l.fadeStart < 1)
+		local seen = {}
+		for i = 1, l.count do
+			local x, z = LM.cloudBase(li, i, l.count, l.tile)
+			t.ok(math.abs(x) <= l.tile / 2 and math.abs(z) <= l.tile / 2, "inside the tile")
+			for _, q in seen do
+				t.ok(math.abs(q[1] - x) + math.abs(q[2] - z) > l.tile * 0.05, "no two clouds on top of each other")
+			end
+			table.insert(seen, { x, z })
+		end
+	end
+	t.ok(n <= 40, "cheap: at most 40 billboards")
+	local low = 0
+	for li = 1, cb.lowEffectsLayers do
+		low += cb.layers[li].count
+	end
+	t.ok(low < n, "lowEffects draws fewer")
+	-- wrapping keeps a cloud within half a tile of the camera, whatever the drift
+	for _, p in { -5000, -1, 0, 123.4, 9999 } do
+		local w = LM.cloudWrap(p, 300, 1800)
+		t.ok(w >= 300 - 900 and w < 300 + 900, "wrapped into the tile round the camera")
+		local k = (w - p) / 1800
+		t.near(k, math.floor(k + 0.5), 1e-6, "by whole tiles")
+	end
+	-- fade: own transparency near, clear at the half tile, never popping in between
+	t.eq(LM.cloudFade(0, 1800, 0.5, 0.2), 0.2)
+	t.near(LM.cloudFade(900, 1800, 0.5, 0.2), 1, 1e-9, "clear where it wraps")
+	t.near(LM.cloudFade(2000, 1800, 0.5, 0.2), 1, 1e-9)
+	local prev = 0
+	for d = 0, 900, 30 do
+		local v = LM.cloudFade(d, 1800, 0.5, 0.2)
+		t.ok(v >= prev - 1e-9, "fades monotonically")
+		prev = v
+	end
 end)
 
 ---------------------------------------------------------------- where am I

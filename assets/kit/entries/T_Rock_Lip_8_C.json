@@ -37,7 +37,8 @@
     "crystal_d",
     "crystal_e",
     "hub",
-    "meadow_d"
+    "meadow_d",
+    "meadow_e"
   ],
   "voxelSize": 0.5,
   "voxels": [
@@ -109,9 +110,9 @@
     "glb": "assets/kit/meshes/T_Rock_Lip_8_C.glb"
   },
   "timings": {
-    "build": 0.001,
+    "build": 0.003,
     "mesh": 0.001,
-    "bake": 0.0,
+    "bake": 0.641,
     "render": 0.0
   }
 }

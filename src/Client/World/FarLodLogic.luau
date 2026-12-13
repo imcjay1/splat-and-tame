@@ -11,7 +11,7 @@ local FarLodLogic = {}
 -- numbers drifted from the radius before (380/420 against 448); render3 (13 Dec 2026) derives them instead.
 FarLodLogic.HIDE_MARGIN = 40 -- hide this far inside the streaming radius (the nearest stages are in by then)
 FarLodLogic.SHOW_MARGIN = 10 -- show this far outside it; the 50-stud band between is the hysteresis
-FarLodLogic.DEFAULT_RADIUS = 448 -- World.Streaming.targetRadius when the contract is not readable
+FarLodLogic.DEFAULT_RADIUS = 512 -- World.Streaming.targetRadius when the contract is not readable
 FarLodLogic.HIDE_INSIDE = FarLodLogic.DEFAULT_RADIUS - FarLodLogic.HIDE_MARGIN -- 408: closer than this, hide the far mesh
 FarLodLogic.SHOW_OUTSIDE = FarLodLogic.DEFAULT_RADIUS + FarLodLogic.SHOW_MARGIN -- 458: farther than this, show it
 

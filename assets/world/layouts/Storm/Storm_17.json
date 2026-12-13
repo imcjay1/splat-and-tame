@@ -69,7 +69,7 @@
    "class": "ground"
   },
   {
-   "kit": "St_Ground_Flags_16_A",
+   "kit": "St_Ground_Flags_16_D",
    "p": [
     -56.0,
     -4.0,
@@ -91,7 +91,7 @@
    "class": "ground"
   },
   {
-   "kit": "St_Ground_Flags_16_A",
+   "kit": "St_Ground_Flags_16_D",
    "p": [
     -56.0,
     0.0,
@@ -113,7 +113,7 @@
    "class": "ground"
   },
   {
-   "kit": "St_Ground_Flags_16_A",
+   "kit": "St_Ground_Flags_16_D",
    "p": [
     -40.0,
     -4.0,
@@ -124,7 +124,7 @@
    "class": "ground"
   },
   {
-   "kit": "St_Ground_Flags_16_A",
+   "kit": "St_Ground_Flags_16_D",
    "p": [
     -40.0,
     -4.0,
@@ -135,7 +135,7 @@
    "class": "ground"
   },
   {
-   "kit": "St_Ground_Flags_16_A",
+   "kit": "St_Ground_Flags_16_D",
    "p": [
     -40.0,
     0.0,
@@ -157,7 +157,7 @@
    "class": "ground"
   },
   {
-   "kit": "St_Ground_Flags_16_A",
+   "kit": "St_Ground_Flags_16_D",
    "p": [
     -24.0,
     -4.0,
@@ -179,7 +179,7 @@
    "class": "ground"
   },
   {
-   "kit": "St_Ground_Flags_16_A",
+   "kit": "St_Ground_Flags_16_D",
    "p": [
     -24.0,
     0.0,
@@ -234,7 +234,7 @@
    "class": "ground"
   },
   {
-   "kit": "St_Ground_Flags_16_A",
+   "kit": "St_Ground_Flags_16_D",
    "p": [
     -8.0,
     -4.0,
@@ -245,7 +245,7 @@
    "class": "ground"
   },
   {
-   "kit": "St_Ground_Flags_16_A",
+   "kit": "St_Ground_Flags_16_D",
    "p": [
     -8.0,
     -4.0,
@@ -267,7 +267,7 @@
    "class": "ground"
   },
   {
-   "kit": "St_Ground_Flags_16_A",
+   "kit": "St_Ground_Flags_16_D",
    "p": [
     -8.0,
     -4.0,
@@ -300,7 +300,7 @@
    "class": "ground"
   },
   {
-   "kit": "St_Ground_Flags_16_A",
+   "kit": "St_Ground_Flags_16_D",
    "p": [
     8.0,
     -4.0,
@@ -333,7 +333,7 @@
    "class": "ground"
   },
   {
-   "kit": "St_Ground_Flags_16_A",
+   "kit": "St_Ground_Flags_16_D",
    "p": [
     8.0,
     -4.0,
@@ -344,7 +344,7 @@
    "class": "ground"
   },
   {
-   "kit": "St_Ground_Flags_16_A",
+   "kit": "St_Ground_Flags_16_D",
    "p": [
     8.0,
     -4.0,
@@ -355,7 +355,7 @@
    "class": "ground"
   },
   {
-   "kit": "St_Ground_Flags_16_A",
+   "kit": "St_Ground_Flags_16_D",
    "p": [
     8.0,
     -4.0,
@@ -377,7 +377,7 @@
    "class": "ground"
   },
   {
-   "kit": "St_Ground_Flags_16_A",
+   "kit": "St_Ground_Flags_16_D",
    "p": [
     24.0,
     4.0,
@@ -388,7 +388,7 @@
    "class": "ground"
   },
   {
-   "kit": "St_Ground_Flags_16_A",
+   "kit": "St_Ground_Flags_16_D",
    "p": [
     24.0,
     4.0,
@@ -542,7 +542,7 @@
    "class": "ground"
   },
   {
-   "kit": "St_Ground_Flags_16_A",
+   "kit": "St_Ground_Flags_16_D",
    "p": [
     56.0,
     4.0,
@@ -940,18 +940,23 @@
    ]
   },
   {
-   "kit": "St_BasaltCliff_32_H16_A",
+   "kit": "St_BasaltCliff_32_H16_B",
    "p": [
     -48.0,
     -7.0,
-    -66.0
+    -66.05
    ],
    "yaw": 180,
    "solid": false,
-   "class": "border"
+   "class": "border",
+   "nudge": [
+    0.0,
+    0.0,
+    -0.05
+   ]
   },
   {
-   "kit": "St_BasaltCliff_16_H16_A",
+   "kit": "St_BasaltCliff_16_H16_B",
    "p": [
     -24.0,
     -7.0,
@@ -962,18 +967,23 @@
    "class": "border"
   },
   {
-   "kit": "St_BasaltCliff_8_H16_A",
+   "kit": "St_BasaltCliff_8_H16_B",
    "p": [
-    -12.0,
-    -7.0,
-    -66.0
+    -12.05,
+    -6.95,
+    -66.05
    ],
    "yaw": 180,
    "solid": false,
-   "class": "border"
+   "class": "border",
+   "nudge": [
+    -0.05,
+    0.05,
+    -0.05
+   ]
   },
   {
-   "kit": "St_BasaltCliff_32_H16_A",
+   "kit": "St_BasaltCliff_32_H16_B",
    "p": [
     24.05,
     -7.0,
@@ -989,7 +999,7 @@
    ]
   },
   {
-   "kit": "St_BasaltCliff_16_H16_A",
+   "kit": "St_BasaltCliff_16_H16_B",
    "p": [
     47.95,
     -7.05,
@@ -1005,7 +1015,7 @@
    ]
   },
   {
-   "kit": "St_BasaltCliff_8_H16_A",
+   "kit": "St_BasaltCliff_8_H16_B",
    "p": [
     59.95,
     -7.05,
@@ -1169,7 +1179,7 @@
     8.0,
     -44.0
    ],
-   "yaw": 0,
+   "yaw": 90,
    "solid": false,
    "class": "M"
   },
@@ -1180,7 +1190,7 @@
     4.0,
     44.0
    ],
-   "yaw": 0,
+   "yaw": 270,
    "solid": false,
    "class": "M"
   },
@@ -1202,7 +1212,7 @@
     0.0,
     26.0
    ],
-   "yaw": 180,
+   "yaw": 270,
    "solid": false,
    "class": "M"
   },
@@ -1224,7 +1234,7 @@
     0.0,
     -30.0
    ],
-   "yaw": 180,
+   "yaw": 0,
    "solid": false,
    "class": "L"
   },
@@ -1235,7 +1245,7 @@
     0.0,
     -24.0
    ],
-   "yaw": 0,
+   "yaw": 90,
    "solid": false,
    "class": "L"
   },
@@ -1246,7 +1256,7 @@
     0.0,
     -12.0
    ],
-   "yaw": 90,
+   "yaw": 270,
    "solid": false,
    "class": "M"
   },
@@ -1268,7 +1278,7 @@
     0.0,
     8.0
    ],
-   "yaw": 90,
+   "yaw": 270,
    "solid": false,
    "class": "M"
   },
@@ -1290,7 +1300,7 @@
     8.0,
     -38.0
    ],
-   "yaw": 270,
+   "yaw": 0,
    "solid": false,
    "class": "XL"
   },
@@ -1301,7 +1311,7 @@
     8.0,
     -43.0
    ],
-   "yaw": 90,
+   "yaw": 180,
    "solid": false,
    "class": "M"
   },
@@ -1334,7 +1344,7 @@
     0.0,
     -35.0
    ],
-   "yaw": 90,
+   "yaw": 180,
    "solid": false,
    "class": "M"
   },
@@ -1367,7 +1377,7 @@
     4.0,
     42.0
    ],
-   "yaw": 180,
+   "yaw": 0,
    "solid": false,
    "class": "L"
   },
@@ -1378,7 +1388,7 @@
     4.0,
     40.0
    ],
-   "yaw": 270,
+   "yaw": 180,
    "solid": false,
    "class": "M"
   },
@@ -1400,29 +1410,7 @@
     8.0,
     -20.0
    ],
-   "yaw": 180,
-   "solid": false,
-   "class": "M"
-  },
-  {
-   "kit": "K_Cloud_S_A",
-   "p": [
-    41.0,
-    0.0,
-    -6.0
-   ],
-   "yaw": 180,
-   "solid": false,
-   "class": "M"
-  },
-  {
-   "kit": "K_Cloud_S_A",
-   "p": [
-    31.0,
-    8.0,
-    -25.0
-   ],
-   "yaw": 180,
+   "yaw": 0,
    "solid": false,
    "class": "M"
   },

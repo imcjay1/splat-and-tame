@@ -8,6 +8,8 @@ from __future__ import annotations
 
 import math
 
+from voxkit import noise
+
 import numpy as np
 
 # ---- masks -------------------------------------------------------------------------------------------------------
@@ -442,3 +444,38 @@ def poisson(rng, w: float, d: float, r: float, k: int = 24, margin: float = 0.0,
         else:
             active.remove(i)
     return pts
+
+
+def ground_decals(g, top: np.ndarray, spot_role: str, tone_role: str | None = None, seed: int = 0, worn_role: str | None = None,
+                  cluster_roles: tuple[str, ...] = ()) -> None:
+    """Second texture layer for a tileable ground tile (pass 5): breaks the repeat of the base speckle. All of it is
+    painted flush on `top` cells, so it costs no triangles in unique-texture mode.
+    - a broad, low-frequency tone layer (tone_role) that wraps at the tile edge (period = tile size);
+    - 1 to 3 small soft spots (spot_role) per 32-stud tile area, kept 4 voxels in from the edge so tiles stay seamless;
+    - optionally a short worn streak (worn_role) and a few 3 to 5 cell clusters of specks (cluster_roles, e.g. flowers).
+    The count, size and position of every decal come from g.seed + seed, so the variants of a tile differ."""
+    T = g.W
+    rng = np.random.default_rng((g.seed * 2654435761 + seed * 40503 + 17) % (2 ** 32))
+    if tone_role:
+        g.patches(top, tone_role, scale=max(10.0, T * 0.45), threshold=0.64, seed=seed + 31, period=T)
+    big = T >= 64
+    for _ in range(int(rng.integers(1, 3 if not big else 5))):
+        cx, cz = int(rng.integers(6, T - 6)), int(rng.integers(6, T - 6))
+        rx, rz = int(rng.integers(2, 5)), int(rng.integers(2, 5))
+        m = (((g.X - cx) / (rx + 0.4)) ** 2 + ((g.Z - cz) / (rz + 0.4)) ** 2 <= 1.0)
+        g.paint(m & top, spot_role)
+    if worn_role and rng.random() < 0.5:
+        x0, z0 = int(rng.integers(6, T - 6)), int(rng.integers(6, T - 6))
+        ln, w = int(rng.integers(8, T // 2)), int(rng.integers(1, 3))
+        if rng.random() < 0.5:
+            m = (g.X >= x0) & (g.X < min(x0 + ln, T - 4)) & (g.Z >= z0) & (g.Z < z0 + w)
+        else:
+            m = (g.Z >= z0) & (g.Z < min(z0 + ln, T - 4)) & (g.X >= x0) & (g.X < x0 + w)
+        g.paint(m & top & (noise.hash3(g.X, g.Y, g.Z, g.seed + seed + 5) < 0.75), worn_role)
+    if cluster_roles:
+        for _ in range(int(rng.integers(0, 3 if not big else 5))):
+            cx, cz = int(rng.integers(6, T - 6)), int(rng.integers(6, T - 6))
+            for _ in range(int(rng.integers(3, 6))):
+                x, z = cx + int(rng.integers(-2, 3)), cz + int(rng.integers(-2, 3))
+                m = top & (g.X == x) & (g.Z == z)
+                g.paint(m, cluster_roles[int(rng.integers(len(cluster_roles)))])

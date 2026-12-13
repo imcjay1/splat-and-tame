@@ -141,6 +141,96 @@ local function buildSea()
 	fx.seaLayers = layers
 end
 
+-- Cloud bank (render5): see Config.Lighting.cloudBank. One anchored invisible holder part; each cloud is an
+-- Attachment carrying a BillboardGui (halo and puff ImageLabels), moved every 1/updateHz seconds.
+type Cloud = { att: Attachment, puff: ImageLabel, halo: ImageLabel, layer: number, bx: number, bz: number }
+local clouds: { Cloud } = {}
+local cloudClock, cloudAcc = 0, 0
+local cloudTint = Color3.new(1, 1, 1)
+
+local function buildClouds()
+	local cb = Cfg.cloudBank
+	if not cb or not cb.enabled then
+		return
+	end
+	local holder = Instance.new("Part")
+	holder.Name = "SplatCloudBank"
+	holder.Anchored = true
+	holder.CanCollide = false
+	holder.CanQuery = false
+	holder.CanTouch = false
+	holder.CastShadow = false
+	holder.Transparency = 1
+	holder.Size = Vector3.new(1, 1, 1)
+	holder.Position = Vector3.new(0, cb.layers[1].y, 0)
+	local puffImg = (FxAssets :: any)[cb.image] or FxAssets.glow_soft
+	local haloImg = (FxAssets :: any)[cb.halo] or FxAssets.glow_soft
+	for li, l in cb.layers do
+		for i = 1, l.count do
+			local bx, bz = LightingModel.cloudBase(li, i, l.count, l.tile)
+			local att = Instance.new("Attachment")
+			att.Name = "Cloud" .. li .. "_" .. i
+			att.Parent = holder
+			local gui = Instance.new("BillboardGui")
+			gui.Name = "Cloud"
+			gui.LightInfluence = 0
+			gui.AlwaysOnTop = false -- islands hide the clouds behind them
+			gui.MaxDistance = math.huge
+			gui.ResetOnSpawn = false
+			local scale = 0.75 + ((i * 0.618) % 1) * 0.5 -- sizes vary a little within a layer
+			gui.Size = UDim2.fromScale(l.size * scale, l.size * scale * 0.6)
+			gui.Parent = att
+			local halo = Instance.new("ImageLabel")
+			halo.Name = "Halo"
+			halo.BackgroundTransparency = 1
+			halo.Image = haloImg
+			halo.Size = UDim2.fromScale(1.5, 1.6)
+			halo.Position = UDim2.fromScale(-0.25, -0.3)
+			halo.ImageTransparency = 1
+			halo.Parent = gui
+			local puff = Instance.new("ImageLabel")
+			puff.Name = "Puff"
+			puff.BackgroundTransparency = 1
+			puff.Image = puffImg
+			puff.Size = UDim2.fromScale(1, 1)
+			puff.ImageTransparency = 1
+			puff.ZIndex = 2
+			puff.Parent = gui
+			table.insert(clouds, { att = att, puff = puff, halo = halo, layer = li, bx = bx, bz = bz })
+		end
+	end
+	holder.Parent = Workspace
+end
+
+local function stepClouds(dt: number)
+	local cb = Cfg.cloudBank
+	local cam = Workspace.CurrentCamera
+	if #clouds == 0 or not cam then
+		return
+	end
+	local reduced = FxSettings.reduced()
+	cloudClock += if reduced then dt * 0.3 else dt
+	cloudAcc += dt
+	if cloudAcc < 1 / cb.updateHz then
+		return
+	end
+	cloudAcc = 0
+	local low = FxSettings.low()
+	local p = cam.CFrame.Position
+	for _, c in clouds do
+		local l = cb.layers[c.layer]
+		local on = not low or c.layer <= cb.lowEffectsLayers
+		local x = LightingModel.cloudWrap(c.bx + l.drift[1] * cloudClock, p.X, l.tile)
+		local z = LightingModel.cloudWrap(c.bz + l.drift[2] * cloudClock, p.Z, l.tile)
+		c.att.WorldPosition = Vector3.new(x, l.y, z)
+		local tr = if on then LightingModel.cloudFade(math.sqrt((x - p.X) ^ 2 + (z - p.Z) ^ 2), l.tile, l.fadeStart, l.transparency) else 1
+		c.puff.ImageTransparency = tr
+		c.halo.ImageTransparency = 1 - (1 - tr) * (1 - cb.haloTransparency)
+		c.puff.ImageColor3 = cloudTint
+		c.halo.ImageColor3 = cloudTint
+	end
+end
+
 local function build()
 	fx = {
 		atmosphere = findOrMake(Lighting, "Atmosphere", "SplatAtmosphere"),
@@ -164,6 +254,7 @@ local function build()
 		end
 	end
 	buildSea()
+	buildClouds()
 end
 
 local function write(look: LightingModel.Look)
@@ -217,6 +308,8 @@ local function write(look: LightingModel.Look)
 		end
 		seaTransparency = look.seaTransparency
 	end
+	-- clouds take the puff colour, lifted toward white so they stay clouds on every island
+	cloudTint = c3(look.seaPuff):Lerp(Color3.new(1, 1, 1), 0.5)
 
 	applySky(look.sky)
 end
@@ -284,6 +377,7 @@ function IslandLighting.start()
 			write(LightingModel.current(fade))
 		end
 		stepSea(dt)
+		stepClouds(dt)
 	end)
 end
 

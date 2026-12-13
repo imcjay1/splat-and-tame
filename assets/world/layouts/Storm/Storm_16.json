@@ -400,11 +400,16 @@
    "p": [
     -48.0,
     -2.0,
-    -66.0
+    -66.05
    ],
    "yaw": 180,
    "solid": false,
-   "class": "border"
+   "class": "border",
+   "nudge": [
+    0.0,
+    0.0,
+    -0.05
+   ]
   },
   {
    "kit": "St_BasaltCliff_16_H16_C",

@@ -41,23 +41,24 @@
  ],
  "groundY": null,
  "closedSides": [],
- "tris": 19416,
+ "tris": 19790,
  "budget": 20000,
  "overBudget": false,
  "voxelCount": 0,
  "roles": [],
  "atlas": {
-  "width": 768,
-  "height": 384,
+  "width": 1024,
+  "height": 1024,
   "texelsPerVoxel": 0,
-  "cellStuds": 8
+  "cellStuds": 4,
+  "facingBand": 96
  },
  "parts": [
   {
    "name": "FarLod_Storm",
    "material": "SmoothPlastic",
    "textured": true,
-   "tris": 19416,
+   "tris": 19790,
    "transparency": 0,
    "role": null,
    "size": [
@@ -77,11 +78,12 @@
  "collisionMode": "none",
  "collisionLimit": 0,
  "spec": {
-  "cellStuds": 8,
+  "cellStuds": 4,
+  "facingBand": 96,
   "pxStuds": 1.0,
   "heightStep": 1.0,
   "silhouette": 90,
-  "texStuds": 2,
+  "texStuds": 1,
   "skirt": 8.0,
   "inset": 1.5,
   "offLattice": 0.15,
@@ -130,9 +132,9 @@
   "glb": "assets/kit/meshes/FarLod_Storm.glb",
   "texture:storm_c": "assets/kit/textures/FarLod_Storm__storm_c.png"
  },
- "glbHash": "9cfda4a618208258",
- "geometryHash": "821903c97abe7616",
+ "glbHash": "28b36295ffa78863",
+ "geometryHash": "dadeb8c27f35fa47",
  "textureHash": {
-  "storm_c": "52e53a5caaa18f54"
+  "storm_c": "ae3d8c5e31da8591"
  }
 }

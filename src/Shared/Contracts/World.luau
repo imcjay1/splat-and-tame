@@ -153,7 +153,7 @@ World.CollisionGroups = {
 	Players = "Players",
 }
 
-World.Streaming = { minRadius = 128, targetRadius = 448 } -- the orchestrator sets Workspace properties to these
+World.Streaming = { minRadius = 128, targetRadius = 512 } -- the orchestrator sets Workspace properties to these
 World.FallBelowFloor = 30 -- studs under the current stage floorY: send to its Waypoint
 World.MaxLiveCreatures = 120 -- server-wide cap on live wild creatures (all stages, flock and Alphas)
 -- Buy radii in studs. Stands are 12 apart, so 14 let a player buy from the next stand. The server measures

@@ -9,7 +9,7 @@
   "tier": "S",
   "texture": "unique",
   "textureReason": "area atlas costs over 1.5x the triangles",
-  "sharedTris": 456,
+  "sharedTris": 162,
   "tags": [
     "terrain",
     "ground",
@@ -59,11 +59,12 @@
     "+z",
     "-z"
   ],
-  "tris": 114,
+  "tris": 52,
   "budget": 600,
   "overBudget": false,
   "voxelCount": 8210,
   "roles": [
+    "grass.dark",
     "grass.shade",
     "rock.light",
     "soil",
@@ -80,7 +81,7 @@
       "name": "St_Ground_Wet_16_B",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 104,
+      "tris": 50,
       "transparency": 0.0,
       "role": null,
       "size": [
@@ -99,18 +100,18 @@
       "name": "St_Ground_Wet_16_B_Water",
       "material": "Glass",
       "textured": false,
-      "tris": 10,
+      "tris": 2,
       "transparency": 0.35,
       "role": "water",
       "size": [
-        13.5,
+        3.5,
         0.0,
-        4.0
+        1.5
       ],
       "centre": [
-        -0.25,
+        4.75,
         4.0,
-        4.0
+        2.75
       ],
       "colour": {
         "storm_a": "#2F6A82",
@@ -142,19 +143,19 @@
   ],
   "collisionMode": "kit",
   "collisionLimit": 12,
-  "geometryHash": "86448720b3c8b05d",
-  "glbHash": "c3228d565792429b",
+  "geometryHash": "ea5c9b43e81da87b",
+  "glbHash": "a3981cb56197942c",
   "textureHash": {
-    "storm_a": "3f7e3b9841196101",
-    "storm_ab": "cb1c45524cee5a6f",
-    "storm_b": "1dab50624cec0988",
-    "storm_bb": "e33ed931df5f6420",
-    "storm_c": "48644b7b90b08d92",
-    "storm_cb": "0135bd2c2742d033",
-    "storm_d": "6ae4619d1d8d3b60",
-    "storm_db": "c82141e7968e0537",
-    "storm_e": "34e5a859c3fe657d",
-    "storm_eb": "cd798f87b80c650e"
+    "storm_a": "29605bf89b498b4e",
+    "storm_ab": "536e5222896ea86c",
+    "storm_b": "df31d4aeb8aead6b",
+    "storm_bb": "001591fcf1438f98",
+    "storm_c": "8955c76f4bf54f65",
+    "storm_cb": "c5a92ff57b57af76",
+    "storm_d": "c10e292f7c031c58",
+    "storm_db": "72b2eb22c6ace962",
+    "storm_e": "d0f30ded043407df",
+    "storm_eb": "562342c41060ad35"
   },
   "spec": {},
   "sockets": null,
@@ -172,9 +173,9 @@
     "texture:storm_eb": "assets/kit/textures/St_Ground_Wet_16_B__storm_eb.png"
   },
   "timings": {
-    "build": 0.002,
-    "mesh": 0.006,
-    "bake": 0.276,
-    "render": 0.257
+    "build": 0.016,
+    "mesh": 0.018,
+    "bake": 0.51,
+    "render": 0.588
   }
 }

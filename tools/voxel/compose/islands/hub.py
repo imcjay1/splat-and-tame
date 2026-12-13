@@ -29,7 +29,11 @@ PATH_PALETTE = "Meadow"  # T_Path_Straight_B and T_Path_Corner_B both have meado
 HUB_EXTERIOR = True
 # (hub5, review pass 5 item 3) the plaza is a dais 3 studs over the lawn (H_PlazaDais_A: three 1-stud steps round the
 # whole edge, corners notched 8), so the hub has three levels: lawn, plaza and the hero fountain's spire
-PY = 3
+# (hub5b) the plaza dais stands on a grass terrace (H_LawnTerrace_A, 3 over the lawn), so the plaza top is at +6:
+# lawn and plots 0, inner lawn ring +3, plaza +6, then the hero fountain's spire
+TERRACE = 3
+TERRACE_LEVELS = ((64, 1), (62, 2), (60, 3))
+PY = 6
 DAIS_LEVELS = ((48, 1), (46, 2), (44, 3))   # (half size, top) per step, as H_PlazaDais
 DAIS_NOTCH = 8
 BRIDGE_WALK = 20   # Puff Bridge walkable width between the rails (bridges4)
@@ -116,6 +120,8 @@ class Hub:
     def path(self, x, z, along_x, corner=None):
         """One 16-stud path tile (T_Path_Straight_B, an 8-stud stone strip, 6 tris) or a corner (corner = the two world
         directions its arms open to). Paths sit on the lawn, top half a stud up."""
+        if max(abs(x), abs(z)) < 72:
+            return None     # (hub5b) on or against the lawn terrace: the terrace steps are the way up
         if corner:
             yaw = yaw_two((0, -1), (1, 0), corner[0], corner[1])
             return self.add("T_Path_Corner_B", x, 0, z, yaw, cls="path", palette=PATH_PALETTE)
@@ -215,8 +221,8 @@ class Hub:
         out = []
         for k, name, role, x, z, yaw, tag, prompt in (
                 ("H_SkillShrine_A", "SkillShrine", "skillShrine", 24, 36, 0, "SkillShrine", [12, 10, 12]),
-                ("H_FusionForge_A", "FusionForge", "fusionForge", 48, 64, 0, "FusionForge", [12, 8, 10])):
-            y = PY if name == "SkillShrine" else 0              # (hub5) the shrine stands on the plaza dais
+                ("H_FusionForge_A", "FusionForge", "fusionForge", 50, 54, 0, "FusionForge", [12, 8, 10])):
+            y = PY if name == "SkillShrine" else TERRACE      # shrine on the plaza, forge on the lawn terrace by the pens
             pc = self.add(k, x, y, z, yaw, cls="L", role=role)
             self.box_for(pc, 0.85, name)
             out.append({"name": name, "role": role, "p": pc["p"], "yaw": yaw, "promptSize": prompt, "tags": [tag],
@@ -263,10 +269,13 @@ class Hub:
         # slots (0 and 64: the deck lands at x 48) plain, so the Puff Bridge rope spans clear the rock
         # (4 headlands and a buttress: what the hub's rim budget, 31.8k before the pass, pays for; the slots next to
         # the corners stay plain beside the bastions)
-        plan = {"N": {-128: None, -64: "headland", 0: None, 64: None},
-                "S": {-128: None, -64: "headland", 0: "buttress", 64: None},
-                "W": {-128: None, -64: None, 0: "headland", 64: None},
-                "E": {-128: None, -64: "headland", 0: None, 64: None}}
+        # (hub5b) per side: (start, width, feature); 96-wide headlands (T_Rock_Headland_96, 30 to 34 out) are the big
+        # lobes, the north keeps its bridge stretch (x 0 to 128) plain
+        plan = {"N": [(-128, 32, None), (-96, 96, "head96"), (0, 64, None), (64, 64, None)],
+                "S": [(-128, 32, None), (-96, 96, "head96"), (0, 32, "buttress"), (32, 64, "headland"), (96, 32, None)],
+                "W": [(-128, 64, None), (-64, 96, "head96"), (32, 32, "buttress"), (64, 64, None)],
+                "E": [(-128, 32, None), (-96, 64, "headland"), (-32, 96, "head96"), (64, 64, None)]}
+        ext = dict(ext, head96="T_Rock_Headland_96_H{h}_{v}")
         plain_n = [0]
 
         def plain_v():
@@ -277,32 +286,29 @@ class Hub:
             out = np.array([dx, dz], float)
             along = np.array([0.0, 1.0]) if dx else np.array([1.0, 0.0])
             yaw = yaw_for((0, -1), (dx, dz))
-            for a in (-128, -64, 0, 64):
-                feat = plan[e][a]
-                v = plain_v() if not feat else "B"
-                lv = "CA"[(a // 64) % 2]                            # lips C and A (456, 484; B is 536)
-                if feat == "buttress":           # a 32 buttress and a 32 cliff, the rib on the side away from the corner
-                    parts = [(a, 32, None), (a + 32, 32, "buttress")] if a < 0 else [(a, 32, "buttress"), (a + 32, 32, None)]
-                else:
-                    parts = [(a, 64, feat)]
-                for a2, w, ft in parts:
+            for a2, w, ft in plan[e]:
+                v = plain_v()
+                if True:
                     bp = out * 144 + along * (a2 + w / 2)
                     if ft:
                         # (hub5) headland D: its turf shelf 2 under the lawn, so from above the lawn's edge bulges
                         # out in lobes; boulders on the shelf make the rocky lip (and say "not walkable")
-                        k = ext[ft].format(h=H, v="D" if ft == "headland" else fpick.pick(["A", "B"]))
+                        k = ext[ft].format(h=H, v={"headland": "D", "head96": "AB"[int(a2 > 0)]}.get(ft) or fpick.pick(["A", "B"]))
                         fw, _, fd = foot(k)
                         fh = meta(k)["footprintStuds"][1]   # grid height: the pivot is the grid bottom
                         pp = bp + out * (fd / 2 - X.BACK)
                         put(k, pp[0], top - fh, pp[1], yaw, "bluff")
-                        if ft == "headland":
-                            for off, dd, rk in ((-14, 12, "N_Rock_L_A"), (12, 16, "N_Rock_M_B")):
+                        if ft in ("headland", "head96"):
+                            sc = 1.5 if ft == "head96" else 1.0
+                            for off, dd, rk in ((-14 * sc, 12 * sc, "N_Rock_L_A"), (12 * sc, 16 * sc, "N_Rock_M_B")):
                                 q = out * (144 + dd) + along * (a2 + w / 2 + off)
                                 self.shell.append({"kit": rk, "p": [round(q[0]), -2.5, round(q[1])], "yaw": int(off * 7) % 4 * 90,
                                                    "solid": False, "role": "bluff", "palette": "Meadow"})
                     else:
                         p = bp - out * (X.BACK - (X.BACK + X.JUT) / 2)
                         put(ext["cliff"].format(w=w, h=H, v=v), p[0], top - H, p[1], yaw, "bluff")
+            for a in (-128, -64, 0, 64):
+                lv = "CA"[(a // 64) % 2]                            # lips C and A (456, 484; B is 536)
                 lips = [(a, 64)] if not (e == "N" and a == 0) else [(0, 32), (32, 8), (56, 8)]
                 if e == "N" and a == 64:
                     lips = [(64, 64)]
@@ -357,25 +363,31 @@ class Hub:
                 x, z = -HALF + 8 + 16 * i, -HALF + 8 + 16 * j
                 if abs(x) < PLAZA and abs(z) < PLAZA:
                     pass   # (hub5) the plaza dais replaces the 36 paving tiles
-        for i in range(9):
-            for j in range(9):
-                x, z = -HALF + 16 + 32 * i, -HALF + 16 + 32 * j
-                if abs(x) < PLAZA and abs(z) < PLAZA:
-                    continue   # under the dais
-                self.add("T_Ground_Flat_32_D", x, -4, z, 90 * ((i * j) % 4), cls="ground")
+        # (hub5b) the lawn: 8 panels of 96 on the shared atlas (H_Lawn_A) instead of 72 T_Ground_Flat_32_D tiles, whose
+        # texture bled soil and black along every tile edge (a dark grid across the lawn); the centre cell is the
+        # terrace's
+        for x in (-96, 0, 96):
+            for z in (-96, 0, 96):
+                if x or z:
+                    self.add("H_Lawn_A", x, -4, z, 0, cls="ground")
         self.slab([0, -2, 0], [288, 4, 288], "ground", "hub floor")
         # the plaza dais: one mesh, and per step two boxes (a cross) that match its notched corners
-        self.add("H_PlazaDais_A", 0, -2, 0, 0, cls="ground", note="plaza dais, top +3")
+        self.add("H_LawnTerrace_A", 0, -4, 0, 0, cls="ground", note="inner lawn terrace, top +3")
+        for h, top in TERRACE_LEVELS:
+            self.slab([0, top / 2, 0], [2 * (h - DAIS_NOTCH), top, 2 * h], "ground", f"lawn terrace step {top}")
+            self.slab([0, top / 2, 0], [2 * h, top, 2 * (h - DAIS_NOTCH)], "ground", f"lawn terrace step {top}")
+        self.add("H_PlazaDais_A", 0, TERRACE - 2, 0, 0, cls="ground", note="plaza dais, top +6")
         for h, top in DAIS_LEVELS:
-            self.slab([0, top / 2, 0], [2 * (h - DAIS_NOTCH), top, 2 * h], "ground", f"plaza dais step {top}")
-            self.slab([0, top / 2, 0], [2 * h, top, 2 * (h - DAIS_NOTCH)], "ground", f"plaza dais step {top}")
+            c = TERRACE + top / 2
+            self.slab([0, c, 0], [2 * (h - DAIS_NOTCH), top, 2 * h], "ground", f"plaza dais step {top}")
+            self.slab([0, c, 0], [2 * h, top, 2 * (h - DAIS_NOTCH)], "ground", f"plaza dais step {top}")
         if HUB_EXTERIOR:
             self.rock_edge()
         else:
             self.edge()
 
         # bridge lane north from the plaza between Plot2 and Plot3
-        for z in (-56, -72, -88, -104, -120, -136):
+        for z in (-72, -88, -104, -120, -136):     # (hub5b) from the terrace's foot
             self.add("T_Path_Straight_B", 48, 0, z, 0, cls="path")
 
         # plaza

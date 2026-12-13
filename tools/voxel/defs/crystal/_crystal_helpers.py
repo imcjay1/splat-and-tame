@@ -388,6 +388,12 @@ def ground_tile(g, ctx, kind, bumps=0, seed=0):
         g.paint(top & (nz(5.0, seed + 7) > 0.7), "ice")
     else:
         raise ValueError(kind)
+    # (pass 5) second texture layer: soft spots, a broad tone, worn streaks and glint specks
+    from voxkit import shapes as _sh
+    _spot, _tone = {"ice": ("ice.shade", "ice.light"), "frost": ("cloth2.shade", "glass.light"), "lilac": ("leaf_alt.shade", "leaf_alt.light"),
+                    "cracked": ("ice", "ice.light")}[kind]
+    _sh.ground_decals(g, top, _spot, _tone, seed=seed, worn_role="ice.light" if kind != "cracked" else None,
+                      cluster_roles=("snow",) if kind in ("frost", "lilac") else ())
     rng = np.random.default_rng(g.seed + seed + 9)
     for i in range(bumps):
         x, z = int(rng.integers(5, T - 7)), int(rng.integers(5, T - 7))

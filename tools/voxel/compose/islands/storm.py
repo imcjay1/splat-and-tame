@@ -73,7 +73,7 @@ WALL_EXT = dict(EXT, walls=True, cliff="St_BasaltCliff_{w}_H{h}_{v}", heights=[4
 
 BASE = {
     "exterior": WALL_EXT,
-    "ground_flat": ["St_Ground_Flags_16_A"],
+    "ground_flat": ["St_Ground_Flags_16_A", "St_Ground_Flags_16_D"],
     "ground_detail": ["St_Ground_Flags_16_A"],
     "ground_detail_frac": 0.0,
     "ground_32": ["St_Ground_Flags_32_A", "St_Ground_Flags_32_B"],
@@ -429,8 +429,8 @@ def base(s, route, ie, oe, wp, vista, chest_at, variant="A", drop="parapet", wat
 
 
 def slate_faces(s):
-    """Swap the 8-stud turf terrace faces for St_CliffWall_H16 sunk 8 (same face line; the overlapping wall ends close
-    the outer corners, so the turf corner pieces go)."""
+    """Swap the 8-stud turf terrace faces for St_BasaltCliff_16_H8 (same face line; the overlapping ends inside the
+    dais close the outer corners, so the turf corner pieces go)."""
     keep = []
     for pc in s.pieces:
         k = pc["kit"]
@@ -439,7 +439,11 @@ def slate_faces(s):
             R = rot(pc["yaw"])
             back = R @ [0.0, 0.0, 1.0]          # the face points along -Z of the piece; move its back to the tile edge
             off = (dep - 6) / 2
-            pc.update(kit="St_CliffWall_H16_" + k[-1], p=[pc["p"][0] + back[0] * off, pc["p"][1] - 8, pc["p"][2] + back[2] * off])
+            # (storm5) basalt instead of the 6-deep St_CliffWall_H16: the column fronts on the old face line (the
+            # path runs along the south face, so nothing juts onto the lower floor), the piece 20 deep under the
+            # dais, top 1 under the tiles (one variant: unique-mesh budget)
+            off += 10 - 3
+            pc.update(kit="St_BasaltCliff_16_H8_A", p=[pc["p"][0] + back[0] * off, pc["p"][1] - 1, pc["p"][2] + back[2] * off])
         elif k.startswith("T_Terrace8_CornerOut_"):
             continue
         keep.append(pc)

@@ -9,7 +9,7 @@
   "tier": "S",
   "texture": "unique",
   "textureReason": "area atlas costs over 1.5x the triangles",
-  "sharedTris": 210,
+  "sharedTris": 300,
   "tags": [
     "terrain",
     "ground",
@@ -72,6 +72,7 @@
     "grass.light",
     "grass.shade",
     "soil",
+    "soil.light",
     "soil.shade"
   ],
   "atlas": {
@@ -117,20 +118,20 @@
   "collisionMode": "kit",
   "collisionLimit": 12,
   "geometryHash": "8882e0f6f48c5071",
-  "glbHash": "463ace983f606b8f",
+  "glbHash": "7c4c37791fc91043",
   "textureHash": {
-    "meadow": "6ce25d219db67266",
-    "candy": "697e9ab58d65da7b",
-    "crystal": "acb5bda6241055e8",
-    "storm": "4c96766c51646b5d",
-    "meadow_a": "6895dd2bd68df6f3",
-    "meadow_ab": "60d8f31027527b17",
-    "meadow_b": "2080788d2079c418",
-    "meadow_c": "d2a1abdec2afa8eb",
-    "meadow_d": "e57f5635bed125a0",
-    "meadow_db": "6bef3134c6b51448",
-    "meadow_e": "60759cc4f65a6206",
-    "meadow_eb": "3f670638c9b3baec"
+    "meadow": "e1e8d2660061a358",
+    "candy": "a0fc49584321914f",
+    "crystal": "2bd2d6139ee93a1a",
+    "storm": "82d6a5d7d1d11224",
+    "meadow_a": "bdcc17cd4921d1ee",
+    "meadow_ab": "a3e7d2d1cb7d4ce8",
+    "meadow_b": "e2886ce242b4af0f",
+    "meadow_c": "61ce5820b9ace790",
+    "meadow_d": "717a8f08b5c2cafb",
+    "meadow_db": "68839d92ad48f28c",
+    "meadow_e": "cb90beb041ab11d9",
+    "meadow_eb": "184ac7dd6a96d948"
   },
   "spec": {},
   "sockets": null,
@@ -150,10 +151,10 @@
     "texture:meadow_eb": "assets/kit/textures/T_Ground_Flat_C__meadow_eb.png"
   },
   "timings": {
-    "build": 0.001,
-    "mesh": 0.007,
-    "bake": 0.132,
-    "render": 0.183
+    "build": 0.002,
+    "mesh": 0.027,
+    "bake": 0.45,
+    "render": 0.535
   },
   "roblox": {
     "model": null,

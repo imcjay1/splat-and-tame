@@ -7,9 +7,9 @@
   "category": "tile",
   "example": false,
   "tier": "S",
-  "texture": "shared",
-  "textureReason": "default",
-  "sharedTris": 734,
+  "texture": "unique",
+  "textureReason": "META['texture']",
+  "sharedTris": null,
   "tags": [
     "candy",
     "ground",
@@ -59,7 +59,7 @@
     "+z",
     "-z"
   ],
-  "tris": 734,
+  "tris": 526,
   "budget": 2400,
   "overBudget": false,
   "voxelCount": 7752,
@@ -84,7 +84,7 @@
       "name": "C_Ground_Icing_16_A",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 734,
+      "tris": 526,
       "transparency": 0.0,
       "role": null,
       "size": [
@@ -116,18 +116,39 @@
   ],
   "collisionMode": "kit",
   "collisionLimit": 12,
-  "geometryHash": "1628012a9f975578",
-  "glbHash": "493a6bfbd0908a4c",
-  "textureHash": {},
+  "geometryHash": "bcc58caf3ea1a003",
+  "glbHash": "416d3659bf621b80",
+  "textureHash": {
+    "candy_a": "5397c067512348ff",
+    "candy_ab": "9e2d526a3985564c",
+    "candy_b": "596a4a03b6b88f09",
+    "candy_bb": "8628636e2138db11",
+    "candy_c": "410433b8abaa1f92",
+    "candy_cb": "4d5eae2a80aeb109",
+    "candy_d": "3d4414466a6d3e6c",
+    "candy_db": "e47f43541aa76cf6",
+    "candy_e": "dd2c0173f74016eb",
+    "candy_eb": "eedb8a48a96fa8b1"
+  },
   "spec": {},
   "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/C_Ground_Icing_16_A.glb"
+    "glb": "assets/kit/meshes/C_Ground_Icing_16_A.glb",
+    "texture:candy_a": "assets/kit/textures/C_Ground_Icing_16_A__candy_a.png",
+    "texture:candy_ab": "assets/kit/textures/C_Ground_Icing_16_A__candy_ab.png",
+    "texture:candy_b": "assets/kit/textures/C_Ground_Icing_16_A__candy_b.png",
+    "texture:candy_bb": "assets/kit/textures/C_Ground_Icing_16_A__candy_bb.png",
+    "texture:candy_c": "assets/kit/textures/C_Ground_Icing_16_A__candy_c.png",
+    "texture:candy_cb": "assets/kit/textures/C_Ground_Icing_16_A__candy_cb.png",
+    "texture:candy_d": "assets/kit/textures/C_Ground_Icing_16_A__candy_d.png",
+    "texture:candy_db": "assets/kit/textures/C_Ground_Icing_16_A__candy_db.png",
+    "texture:candy_e": "assets/kit/textures/C_Ground_Icing_16_A__candy_e.png",
+    "texture:candy_eb": "assets/kit/textures/C_Ground_Icing_16_A__candy_eb.png"
   },
   "timings": {
-    "build": 0.001,
-    "mesh": 0.004,
-    "bake": 0.0,
+    "build": 0.022,
+    "mesh": 0.002,
+    "bake": 2.704,
     "render": 0.0
   }
 }

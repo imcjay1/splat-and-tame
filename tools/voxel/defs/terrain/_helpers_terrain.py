@@ -483,6 +483,8 @@ def build_ground(g: VoxelGrid, ctx, bumps=0, flowers=0, tone="mixed", clusters=0
         m = ((g.X - cx) / (rx + 0.3)) ** 2 + ((g.Z - cz) / (rz + 0.3)) ** 2 <= 1.0
         g.paint(m & (g.Y == 8), "grass.light")
     g.speckle(top, "grass.light", 0.012, seed=seed + 2)
+    from voxkit import shapes as _sh
+    _sh.ground_decals(g, top, "grass.shade", "grass.light", seed=seed, worn_role="soil.light", cluster_roles=("flower_a", "flower_b"))
     # flowers: single specks, and a few clusters of 3 to 5
     pts = []
     for _ in range(flowers):
