@@ -15,7 +15,7 @@ import _exterior as X
 META = {{
     "name": "{name}", "category": "cliff", "tags": {tags}, "island": "{island}", "palettes": {pals},
     "voxel": {voxel}, "size": {size}, "variants": {variants}, "budget": {budget},
-    "texture": "unique", "collision": "none",{extra}
+    "texture": "unique",{collision}{extra}
 }}
 
 
@@ -66,12 +66,13 @@ DEFS.append(dict(name="T_Rock_LipIn", doc="Turf lip for T_Rock_CornerIn_*: follo
                  tags='["terrain", "rim", "exterior", "lip", "corner", "floating"]', voxel=0.5, size=(56, 12, 56), variants=ABC,
                  budget=1150, extra="", call='X.build_lip(g, ctx, "in")'))
 for H in (48, 72, 96, 120):
-    DEFS.append(dict(
-        name=f"T_Rock_UnderRim_64_H{H}",
-        doc=f"Under-rim lobe, 64 wide, {H} deep: hangs from a rim cliff's bottom, its face 2 studs behind the cliff plane, "
-            f"curving in under the island to full depth 64 studs in; strata ledges and stalactites.",
-        tags='["terrain", "underside", "exterior", "floating"]', voxel=1.0, size=(64, H, 72), variants=ABC,
-        budget=1400 + 14 * H, extra="", call='X.build_under_rim(g, ctx, "straight")'))
+    for W in (32, 64):
+        DEFS.append(dict(
+            name=f"T_Rock_UnderRim_{W}_H{H}",
+            doc=f"Under-rim lobe, {W} wide, {H} deep: hangs from a rim cliff's bottom, its face 2 studs behind the cliff "
+                f"plane, curving in under the island to full depth 64 studs in; strata ledges and stalactites.",
+            tags='["terrain", "underside", "exterior", "floating"]', voxel=1.0, size=(W, H, 72), variants=ABC,
+            budget=int((1400 + 14 * H) * (0.5 + 0.5 * W / 64)), extra="", call='X.build_under_rim(g, ctx, "straight")'))
     DEFS.append(dict(
         name=f"T_Rock_UnderRimOut_H{H}",
         doc=f"Under-rim lobe for an outer corner, {H} deep (72 x 72; island corner 8 in from -X and -Z).",
@@ -91,6 +92,22 @@ for size, (W, H) in (("L", (40, 100)), ("XL", (56, 140))):
             f"tucks into the core above.",
         tags='["terrain", "underside", "exterior", "floating", "hero"]', voxel=1.0, size=(W, H, W), variants=ABC,
         budget=4000 if size == "L" else 4600, extra='\n    "closed": ["+y"],', call=f'X.build_pinnacle(g, ctx, "{size}")'))
+for size, (W, H) in (("M", (80, 110)), ("L", (112, 140)), ("XL", (160, 130))):
+    DEFS.append(dict(
+        name=f"T_Rock_Mass_{size}",
+        doc=f"Major hanging mass {size} ({W} wide, {H} deep): a bulging hanging mountain tapering to a point or two, with "
+            f"sub-lobes, overhanging strata, a hollow and stalactites; the flat top tucks into the core (XL: the hub's "
+            f"centre).",
+        tags='["terrain", "underside", "exterior", "floating", "hero"]', voxel=1.0, size=(W, H, W), variants=ABC,
+        budget={"M": 4000, "L": 6200, "XL": 8800}[size], extra='\n    "closed": ["+y"],',
+        call=f'X.build_mass(g, ctx, "{size}")'))
+DEFS.append(dict(
+    name="T_Rock_MassifTop_64",
+    doc="Massif quarter for exterior islands: 64 x 64 turf top, border at exactly 16 (A, B) or 28 (C, D) above the "
+        "pivot, rolling with mossy outcrops, sides closed (rock walls do every rise). Replaces T_Massif_Mass_64 there.",
+    tags='["terrain", "massif", "exterior", "solid"]', voxel=1.0, size=(64, 40, 64),
+    variants='{"A": {}, "B": {}, "C": {}, "D": {}}', budget=1400, collision="",
+    extra='\n    "closed": ["+x", "-x", "+z", "-z"], "max_col_boxes": 24,', call='X.build_massif_top(g, ctx)'))
 for size, (W, H) in (("S", (16, 24)), ("M", (28, 44))):
     DEFS.append(dict(
         name=f"T_Rock_Stalactites_{size}",
@@ -126,6 +143,7 @@ def main():
     for d in DEFS:
         d.setdefault("island", "any")
         d.setdefault("pals", "X.PAL4")
+        d.setdefault("collision", ' "collision": "none",')
         with open(os.path.join(HERE, d["name"] + ".py"), "w") as fh:
             fh.write(HEAD.format(**d))
     print(len(DEFS), "defs")

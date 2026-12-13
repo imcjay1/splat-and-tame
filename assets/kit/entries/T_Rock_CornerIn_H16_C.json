@@ -48,20 +48,18 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 486,
+  "tris": 516,
   "budget": 1025,
   "overBudget": false,
-  "voxelCount": 6493,
+  "voxelCount": 6486,
   "roles": [
     "grass",
     "grass.light",
     "grass.shade",
-    "rock",
+    "leaf.shade",
     "rock.dark",
-    "rock.light",
     "rock.shade",
     "soil",
-    "soil.shade",
     "stone",
     "stone.light"
   ],
@@ -75,7 +73,7 @@
       "name": "T_Rock_CornerIn_H16_C",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 486,
+      "tris": 516,
       "transparency": 0.0,
       "role": null,
       "size": [
@@ -94,13 +92,13 @@
   "collision": [],
   "collisionMode": "none",
   "collisionLimit": 12,
-  "geometryHash": "48543ea68ca62453",
-  "glbHash": "7d152e8ae01633ff",
+  "geometryHash": "42810b6dfeda738c",
+  "glbHash": "631ac9dfbb847cb4",
   "textureHash": {
-    "meadow": "696bd98f0000f5ae",
-    "candy": "9aed99069205aa31",
-    "crystal": "c2795a11100d35ab",
-    "storm": "7b53ebee83cb393b"
+    "meadow": "38c791c20d8847d6",
+    "candy": "6cc3b84683615382",
+    "crystal": "fb57b76a98ae7808",
+    "storm": "1ac54a7613100678"
   },
   "spec": {},
   "sockets": null,
@@ -109,12 +107,16 @@
     "texture:meadow": "assets/kit/textures/T_Rock_CornerIn_H16_C__meadow.png",
     "texture:candy": "assets/kit/textures/T_Rock_CornerIn_H16_C__candy.png",
     "texture:crystal": "assets/kit/textures/T_Rock_CornerIn_H16_C__crystal.png",
-    "texture:storm": "assets/kit/textures/T_Rock_CornerIn_H16_C__storm.png"
+    "texture:storm": "assets/kit/textures/T_Rock_CornerIn_H16_C__storm.png",
+    "preview:meadow": "assets/kit/previews/T_Rock_CornerIn_H16_C__meadow.png",
+    "preview:candy": "assets/kit/previews/T_Rock_CornerIn_H16_C__candy.png",
+    "preview:crystal": "assets/kit/previews/T_Rock_CornerIn_H16_C__crystal.png",
+    "preview:storm": "assets/kit/previews/T_Rock_CornerIn_H16_C__storm.png"
   },
   "timings": {
-    "build": 0.005,
+    "build": 0.004,
     "mesh": 0.002,
     "bake": 0.053,
-    "render": 0.0
+    "render": 0.414
   }
 }

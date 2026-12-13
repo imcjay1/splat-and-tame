@@ -21,10 +21,7 @@
     "meadow",
     "candy",
     "crystal",
-    "storm",
-    "crystal_b",
-    "crystal_d",
-    "storm_c"
+    "storm"
   ],
   "voxelSize": 1.0,
   "voxels": [
@@ -58,12 +55,10 @@
     "grass",
     "grass.light",
     "grass.shade",
-    "rock",
+    "leaf.shade",
+    "rock.dark",
     "rock.light",
-    "rock.shade",
     "soil",
-    "soil.light",
-    "soil.shade",
     "stone",
     "stone.light"
   ],
@@ -97,15 +92,12 @@
   "collisionMode": "none",
   "collisionLimit": 12,
   "geometryHash": "6688f9208e705806",
-  "glbHash": "e038088e33be478b",
+  "glbHash": "9cc846efcd3c0cf0",
   "textureHash": {
-    "meadow": "8924996f987a51db",
-    "candy": "e6e2e64c242a9efc",
-    "crystal": "91cf304e08c4627a",
-    "storm": "2cf31b2fcef4289f",
-    "crystal_b": "10bf67e8bb467f9b",
-    "crystal_d": "06d00e94075425cd",
-    "storm_c": "c93e1c9fac4b41ac"
+    "meadow": "320fe694621b040f",
+    "candy": "7564c0c6b8849966",
+    "crystal": "11085dd2ba8df8c0",
+    "storm": "2e34d441b2f71a94"
   },
   "spec": {},
   "sockets": null,
@@ -115,14 +107,15 @@
     "texture:candy": "assets/kit/textures/T_Rock_Fragment_L_A__candy.png",
     "texture:crystal": "assets/kit/textures/T_Rock_Fragment_L_A__crystal.png",
     "texture:storm": "assets/kit/textures/T_Rock_Fragment_L_A__storm.png",
-    "texture:crystal_b": "assets/kit/textures/T_Rock_Fragment_L_A__crystal_b.png",
-    "texture:crystal_d": "assets/kit/textures/T_Rock_Fragment_L_A__crystal_d.png",
-    "texture:storm_c": "assets/kit/textures/T_Rock_Fragment_L_A__storm_c.png"
+    "preview:meadow": "assets/kit/previews/T_Rock_Fragment_L_A__meadow.png",
+    "preview:candy": "assets/kit/previews/T_Rock_Fragment_L_A__candy.png",
+    "preview:crystal": "assets/kit/previews/T_Rock_Fragment_L_A__crystal.png",
+    "preview:storm": "assets/kit/previews/T_Rock_Fragment_L_A__storm.png"
   },
   "timings": {
-    "build": 0.003,
-    "mesh": 0.003,
-    "bake": 0.252,
-    "render": 0.0
+    "build": 0.007,
+    "mesh": 0.007,
+    "bake": 0.336,
+    "render": 0.772
   }
 }

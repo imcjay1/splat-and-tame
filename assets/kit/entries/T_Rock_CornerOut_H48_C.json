@@ -22,10 +22,7 @@
     "meadow",
     "candy",
     "crystal",
-    "storm",
-    "candy_d",
-    "crystal_b",
-    "storm_c"
+    "storm"
   ],
   "voxelSize": 1.0,
   "voxels": [
@@ -51,20 +48,20 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 1178,
+  "tris": 1028,
   "budget": 2150,
   "overBudget": false,
-  "voxelCount": 16525,
+  "voxelCount": 16608,
   "roles": [
     "grass",
     "grass.light",
     "grass.shade",
+    "leaf.shade",
     "rock",
     "rock.dark",
     "rock.light",
     "rock.shade",
     "soil",
-    "soil.shade",
     "stone",
     "stone.light"
   ],
@@ -78,7 +75,7 @@
       "name": "T_Rock_CornerOut_H48_C",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 1178,
+      "tris": 1028,
       "transparency": 0.0,
       "role": null,
       "size": [
@@ -97,16 +94,13 @@
   "collision": [],
   "collisionMode": "none",
   "collisionLimit": 12,
-  "geometryHash": "68bce0216a23521e",
-  "glbHash": "4f58b7cfd9f55832",
+  "geometryHash": "177c5975f8891b05",
+  "glbHash": "e51e9a32af1a913e",
   "textureHash": {
-    "meadow": "d8408131d4d6df03",
-    "candy": "f26bcf77318ab730",
-    "crystal": "0cc90a2b4689d582",
-    "storm": "1e5207263c06f2e7",
-    "candy_d": "7272f3650668eb9c",
-    "crystal_b": "0baf8046a94c244d",
-    "storm_c": "7ef09b1518a60e19"
+    "meadow": "9468cbd24a1c9796",
+    "candy": "5e17a7a150b3624c",
+    "crystal": "44f895a92ea012fe",
+    "storm": "138268f3d81bd889"
   },
   "spec": {},
   "sockets": null,
@@ -116,14 +110,15 @@
     "texture:candy": "assets/kit/textures/T_Rock_CornerOut_H48_C__candy.png",
     "texture:crystal": "assets/kit/textures/T_Rock_CornerOut_H48_C__crystal.png",
     "texture:storm": "assets/kit/textures/T_Rock_CornerOut_H48_C__storm.png",
-    "texture:candy_d": "assets/kit/textures/T_Rock_CornerOut_H48_C__candy_d.png",
-    "texture:crystal_b": "assets/kit/textures/T_Rock_CornerOut_H48_C__crystal_b.png",
-    "texture:storm_c": "assets/kit/textures/T_Rock_CornerOut_H48_C__storm_c.png"
+    "preview:meadow": "assets/kit/previews/T_Rock_CornerOut_H48_C__meadow.png",
+    "preview:candy": "assets/kit/previews/T_Rock_CornerOut_H48_C__candy.png",
+    "preview:crystal": "assets/kit/previews/T_Rock_CornerOut_H48_C__crystal.png",
+    "preview:storm": "assets/kit/previews/T_Rock_CornerOut_H48_C__storm.png"
   },
   "timings": {
-    "build": 0.007,
-    "mesh": 0.004,
-    "bake": 0.241,
-    "render": 0.0
+    "build": 0.016,
+    "mesh": 0.008,
+    "bake": 0.249,
+    "render": 0.676
   }
 }

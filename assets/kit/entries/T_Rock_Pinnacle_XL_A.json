@@ -24,10 +24,7 @@
     "candy",
     "crystal",
     "storm",
-    "candy_e",
-    "crystal_b",
-    "meadow_a",
-    "storm_c"
+    "meadow_a"
   ],
   "voxelSize": 1.0,
   "voxels": [
@@ -61,14 +58,10 @@
   "voxelCount": 111899,
   "roles": [
     "grass.shade",
-    "rock",
+    "leaf.shade",
     "rock.dark",
-    "rock.light",
+    "rock.dark.dark",
     "rock.shade",
-    "soil",
-    "soil.light",
-    "soil.shade",
-    "stone",
     "stone.light"
   ],
   "atlas": {
@@ -101,16 +94,13 @@
   "collisionMode": "none",
   "collisionLimit": 12,
   "geometryHash": "5de4171bf9d04355",
-  "glbHash": "05f1a9b5196d0877",
+  "glbHash": "423e668554794d24",
   "textureHash": {
-    "meadow": "932c7a961a999366",
-    "candy": "105c17e66ecd8d7c",
-    "crystal": "0e2950b99b408e90",
-    "storm": "206e96bd0632c95e",
-    "candy_e": "86defa42bec7882f",
-    "crystal_b": "0164e2de09946a3d",
-    "meadow_a": "118f902b3366a12e",
-    "storm_c": "c43fa37971488f4d"
+    "meadow": "612c24e763a491a7",
+    "candy": "a0001abf6329cdef",
+    "crystal": "33b6e7361a2b7963",
+    "storm": "dcd3432b860ad800",
+    "meadow_a": "0ee9498d6052ebf4"
   },
   "spec": {},
   "sockets": null,
@@ -120,15 +110,16 @@
     "texture:candy": "assets/kit/textures/T_Rock_Pinnacle_XL_A__candy.png",
     "texture:crystal": "assets/kit/textures/T_Rock_Pinnacle_XL_A__crystal.png",
     "texture:storm": "assets/kit/textures/T_Rock_Pinnacle_XL_A__storm.png",
-    "texture:candy_e": "assets/kit/textures/T_Rock_Pinnacle_XL_A__candy_e.png",
-    "texture:crystal_b": "assets/kit/textures/T_Rock_Pinnacle_XL_A__crystal_b.png",
     "texture:meadow_a": "assets/kit/textures/T_Rock_Pinnacle_XL_A__meadow_a.png",
-    "texture:storm_c": "assets/kit/textures/T_Rock_Pinnacle_XL_A__storm_c.png"
+    "preview:meadow": "assets/kit/previews/T_Rock_Pinnacle_XL_A__meadow.png",
+    "preview:candy": "assets/kit/previews/T_Rock_Pinnacle_XL_A__candy.png",
+    "preview:crystal": "assets/kit/previews/T_Rock_Pinnacle_XL_A__crystal.png",
+    "preview:storm": "assets/kit/previews/T_Rock_Pinnacle_XL_A__storm.png"
   },
   "timings": {
-    "build": 0.112,
-    "mesh": 0.045,
-    "bake": 1.327,
-    "render": 0.0
+    "build": 0.398,
+    "mesh": 0.123,
+    "bake": 2.223,
+    "render": 1.721
   }
 }

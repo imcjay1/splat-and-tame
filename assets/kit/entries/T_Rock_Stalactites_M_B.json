@@ -56,14 +56,10 @@
   "voxelCount": 4031,
   "roles": [
     "grass.shade",
+    "leaf.shade",
     "rock",
     "rock.dark",
-    "rock.light",
     "rock.shade",
-    "soil",
-    "soil.light",
-    "soil.shade",
-    "stone",
     "stone.light"
   ],
   "atlas": {
@@ -96,12 +92,12 @@
   "collisionMode": "none",
   "collisionLimit": 12,
   "geometryHash": "381b6bfd7b1e6276",
-  "glbHash": "61af7dcdfc8f3882",
+  "glbHash": "c48ac1ae010537b2",
   "textureHash": {
-    "meadow": "797bb8cfdcb4453d",
-    "candy": "a910b1bc7a19f0e8",
-    "crystal": "636653f147a8ec73",
-    "storm": "d32cfae881adda80"
+    "meadow": "40e02dc53185b1de",
+    "candy": "47bc284277a0e3aa",
+    "crystal": "0debff6fc1655710",
+    "storm": "6d2f0c2e932a18a9"
   },
   "spec": {},
   "sockets": null,
@@ -110,12 +106,16 @@
     "texture:meadow": "assets/kit/textures/T_Rock_Stalactites_M_B__meadow.png",
     "texture:candy": "assets/kit/textures/T_Rock_Stalactites_M_B__candy.png",
     "texture:crystal": "assets/kit/textures/T_Rock_Stalactites_M_B__crystal.png",
-    "texture:storm": "assets/kit/textures/T_Rock_Stalactites_M_B__storm.png"
+    "texture:storm": "assets/kit/textures/T_Rock_Stalactites_M_B__storm.png",
+    "preview:meadow": "assets/kit/previews/T_Rock_Stalactites_M_B__meadow.png",
+    "preview:candy": "assets/kit/previews/T_Rock_Stalactites_M_B__candy.png",
+    "preview:crystal": "assets/kit/previews/T_Rock_Stalactites_M_B__crystal.png",
+    "preview:storm": "assets/kit/previews/T_Rock_Stalactites_M_B__storm.png"
   },
   "timings": {
-    "build": 0.008,
-    "mesh": 0.004,
-    "bake": 0.156,
-    "render": 0.0
+    "build": 0.033,
+    "mesh": 0.017,
+    "bake": 0.647,
+    "render": 1.387
   }
 }

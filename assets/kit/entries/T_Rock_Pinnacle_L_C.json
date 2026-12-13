@@ -23,11 +23,7 @@
     "meadow",
     "candy",
     "crystal",
-    "storm",
-    "candy_e",
-    "crystal_b",
-    "meadow_a",
-    "storm_c"
+    "storm"
   ],
   "voxelSize": 1.0,
   "voxels": [
@@ -61,14 +57,10 @@
   "voxelCount": 38798,
   "roles": [
     "grass.shade",
-    "rock",
+    "leaf.shade",
     "rock.dark",
-    "rock.light",
+    "rock.dark.dark",
     "rock.shade",
-    "soil",
-    "soil.light",
-    "soil.shade",
-    "stone",
     "stone.light"
   ],
   "atlas": {
@@ -101,16 +93,12 @@
   "collisionMode": "none",
   "collisionLimit": 12,
   "geometryHash": "a2277883ce90bf36",
-  "glbHash": "9f2d008f6f2220bd",
+  "glbHash": "2d37f423b648989d",
   "textureHash": {
-    "meadow": "00a7b067dce659aa",
-    "candy": "b387fc609cfe1729",
-    "crystal": "f56df5836fc981ff",
-    "storm": "75164a3b7a11eef6",
-    "candy_e": "14267033d0cbd4e7",
-    "crystal_b": "69550a795acb47f4",
-    "meadow_a": "88b32a991c722b5f",
-    "storm_c": "b9133661c85a6ba1"
+    "meadow": "e59251e5f676bbab",
+    "candy": "3f530742641e494c",
+    "crystal": "43c8a0364eaf43e6",
+    "storm": "1b68f1eb58938755"
   },
   "spec": {},
   "sockets": null,
@@ -120,15 +108,15 @@
     "texture:candy": "assets/kit/textures/T_Rock_Pinnacle_L_C__candy.png",
     "texture:crystal": "assets/kit/textures/T_Rock_Pinnacle_L_C__crystal.png",
     "texture:storm": "assets/kit/textures/T_Rock_Pinnacle_L_C__storm.png",
-    "texture:candy_e": "assets/kit/textures/T_Rock_Pinnacle_L_C__candy_e.png",
-    "texture:crystal_b": "assets/kit/textures/T_Rock_Pinnacle_L_C__crystal_b.png",
-    "texture:meadow_a": "assets/kit/textures/T_Rock_Pinnacle_L_C__meadow_a.png",
-    "texture:storm_c": "assets/kit/textures/T_Rock_Pinnacle_L_C__storm_c.png"
+    "preview:meadow": "assets/kit/previews/T_Rock_Pinnacle_L_C__meadow.png",
+    "preview:candy": "assets/kit/previews/T_Rock_Pinnacle_L_C__candy.png",
+    "preview:crystal": "assets/kit/previews/T_Rock_Pinnacle_L_C__crystal.png",
+    "preview:storm": "assets/kit/previews/T_Rock_Pinnacle_L_C__storm.png"
   },
   "timings": {
-    "build": 0.041,
-    "mesh": 0.017,
-    "bake": 0.674,
-    "render": 0.0
+    "build": 0.131,
+    "mesh": 0.047,
+    "bake": 0.808,
+    "render": 1.113
   }
 }

@@ -23,10 +23,7 @@
     "candy",
     "crystal",
     "storm",
-    "candy_c",
-    "crystal_b",
-    "meadow_a",
-    "storm_c"
+    "meadow_a"
   ],
   "voxelSize": 1.0,
   "voxels": [
@@ -59,13 +56,11 @@
   "roles": [
     "grass",
     "grass.shade",
+    "leaf.shade",
     "rock",
     "rock.dark",
     "rock.light",
     "rock.shade",
-    "soil",
-    "soil.light",
-    "soil.shade",
     "stone",
     "stone.light"
   ],
@@ -99,16 +94,13 @@
   "collisionMode": "none",
   "collisionLimit": 12,
   "geometryHash": "ad7c443607e281d3",
-  "glbHash": "990f8a1b8937e4c8",
+  "glbHash": "2b5e41ed2327c087",
   "textureHash": {
-    "meadow": "62e4ddbe17b7df56",
-    "candy": "b870c75e2ed4cf39",
-    "crystal": "e83165f723466836",
-    "storm": "d83df2f27fd36363",
-    "candy_c": "3a541a9feb14df8a",
-    "crystal_b": "a9c87ef442b40e59",
-    "meadow_a": "6da0b5df90bd6f3b",
-    "storm_c": "12c5b24871491435"
+    "meadow": "db8a7b9f76d339c5",
+    "candy": "b8fc908889ba2436",
+    "crystal": "2481bc3c467090ad",
+    "storm": "2dffc7b2a1ca9a20",
+    "meadow_a": "8a13419d071af1be"
   },
   "spec": {},
   "sockets": null,
@@ -118,15 +110,16 @@
     "texture:candy": "assets/kit/textures/T_Rock_UnderRim_64_H72_A__candy.png",
     "texture:crystal": "assets/kit/textures/T_Rock_UnderRim_64_H72_A__crystal.png",
     "texture:storm": "assets/kit/textures/T_Rock_UnderRim_64_H72_A__storm.png",
-    "texture:candy_c": "assets/kit/textures/T_Rock_UnderRim_64_H72_A__candy_c.png",
-    "texture:crystal_b": "assets/kit/textures/T_Rock_UnderRim_64_H72_A__crystal_b.png",
     "texture:meadow_a": "assets/kit/textures/T_Rock_UnderRim_64_H72_A__meadow_a.png",
-    "texture:storm_c": "assets/kit/textures/T_Rock_UnderRim_64_H72_A__storm_c.png"
+    "preview:meadow": "assets/kit/previews/T_Rock_UnderRim_64_H72_A__meadow.png",
+    "preview:candy": "assets/kit/previews/T_Rock_UnderRim_64_H72_A__candy.png",
+    "preview:crystal": "assets/kit/previews/T_Rock_UnderRim_64_H72_A__crystal.png",
+    "preview:storm": "assets/kit/previews/T_Rock_UnderRim_64_H72_A__storm.png"
   },
   "timings": {
-    "build": 0.134,
-    "mesh": 0.077,
-    "bake": 1.244,
-    "render": 0.0
+    "build": 0.267,
+    "mesh": 0.097,
+    "bake": 1.129,
+    "render": 0.953
   }
 }

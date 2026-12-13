@@ -23,10 +23,8 @@
     "candy",
     "crystal",
     "storm",
-    "candy_c",
-    "crystal_b",
-    "meadow_a",
-    "storm_c"
+    "hub",
+    "meadow_a"
   ],
   "voxelSize": 1.0,
   "voxels": [
@@ -59,13 +57,11 @@
   "roles": [
     "grass",
     "grass.shade",
+    "leaf.shade",
     "rock",
     "rock.dark",
     "rock.light",
     "rock.shade",
-    "soil",
-    "soil.light",
-    "soil.shade",
     "stone",
     "stone.light"
   ],
@@ -99,16 +95,14 @@
   "collisionMode": "none",
   "collisionLimit": 12,
   "geometryHash": "336ae85d696f497d",
-  "glbHash": "4b6fc5a4ec13bf0e",
+  "glbHash": "bfb5007447271033",
   "textureHash": {
-    "meadow": "defbb7429f9998c3",
-    "candy": "0a0d5c277e995888",
-    "crystal": "13fbfec3320284d3",
-    "storm": "5e36eac9a6b27754",
-    "candy_c": "fd344822fc90e6bd",
-    "crystal_b": "a074a4d99f25abaa",
-    "meadow_a": "0eb03ae3dd98e4a0",
-    "storm_c": "cbd76a4747b418c6"
+    "meadow": "126c3ccc2d89b201",
+    "candy": "09950d1b3482ab7e",
+    "crystal": "6aef536f8188fd3a",
+    "storm": "59d13ee4158fdf37",
+    "hub": "3d1d34b01f7153de",
+    "meadow_a": "959076dc79b8bd1d"
   },
   "spec": {},
   "sockets": null,
@@ -118,15 +112,17 @@
     "texture:candy": "assets/kit/textures/T_Rock_UnderRim_64_H72_B__candy.png",
     "texture:crystal": "assets/kit/textures/T_Rock_UnderRim_64_H72_B__crystal.png",
     "texture:storm": "assets/kit/textures/T_Rock_UnderRim_64_H72_B__storm.png",
-    "texture:candy_c": "assets/kit/textures/T_Rock_UnderRim_64_H72_B__candy_c.png",
-    "texture:crystal_b": "assets/kit/textures/T_Rock_UnderRim_64_H72_B__crystal_b.png",
+    "texture:hub": "assets/kit/textures/T_Rock_UnderRim_64_H72_B__hub.png",
     "texture:meadow_a": "assets/kit/textures/T_Rock_UnderRim_64_H72_B__meadow_a.png",
-    "texture:storm_c": "assets/kit/textures/T_Rock_UnderRim_64_H72_B__storm_c.png"
+    "preview:meadow": "assets/kit/previews/T_Rock_UnderRim_64_H72_B__meadow.png",
+    "preview:candy": "assets/kit/previews/T_Rock_UnderRim_64_H72_B__candy.png",
+    "preview:crystal": "assets/kit/previews/T_Rock_UnderRim_64_H72_B__crystal.png",
+    "preview:storm": "assets/kit/previews/T_Rock_UnderRim_64_H72_B__storm.png"
   },
   "timings": {
-    "build": 0.142,
-    "mesh": 0.056,
-    "bake": 0.663,
-    "render": 0.0
+    "build": 0.249,
+    "mesh": 0.086,
+    "bake": 1.171,
+    "render": 0.541
   }
 }

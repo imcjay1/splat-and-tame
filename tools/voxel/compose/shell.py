@@ -187,7 +187,14 @@ class Shell:
             s.tiles, s.no_ground, s.func, s.notes = {}, set(), {}, []
             s.prev_edge = s.next_edge = None
             s.outer = set()
+            ext = ext_mod.ext_of(self.theme)
+            if ext and ext.get("massif_top"):
+                # exterior islands: rock-walled turf tops instead of the flat-bordered masses, rock walls between
+                # quarters at different levels
+                s.theme = dict(self.theme, massif_mass=ext["massif_top"])
             recipe(s)
+            if ext and ext.get("massif_top"):
+                ext_mod.massif_joins(s, ext)
             ox, oz = cell[0] * CELL + HALF, cell[1] * CELL + HALF
             for pc in s.pieces:
                 q = dict(pc)
