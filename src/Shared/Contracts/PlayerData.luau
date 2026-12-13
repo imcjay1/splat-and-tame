@@ -14,7 +14,9 @@ export type OwnedCreature = {
 	tamedAt: number,
 	islandId: string,
 	stageOrder: number, -- v2: Stage.order where tamed; income = base x Stages[stageOrder].incomeScale
-	petXp: number, -- v2: lifetime pet XP (level from Config.Pets)
+	petXp: number, -- v2: lifetime pet XP banked from tames (v3: it only QUALIFIES a level; petLevel is the level)
+	petLevel: number, -- v3: 1..Config.PetPower.levelCap[rarity] + 5 x star, bought with coins once the XP is there
+	star: number, -- v3: fusion stars 0..5
 }
 
 -- 12 Dec quests (additive, no version bump). One rotating quest; see Config/Quests and Logic/Quests.
@@ -44,7 +46,9 @@ local PlayerData = {}
 
 -- v2 (world spec 8.5, 11 Dec): stages, first visits, chests, highest/last stage, pets; pen entries
 -- gain stageOrder and petXp. Rebirth keeps stages (Cameron's decision): see resetForRebirth.
-PlayerData.VERSION = 2
+-- v3 (pass 4, 13 Dec): pet levels and stars on pen entries, copies, player level and XP, the stat tree, streak
+-- grace, milestones, rush and weekly quests, onboarding, unlock baseline, pods. Nothing is removed.
+PlayerData.VERSION = 3
 -- The DataStore name stays "PlayerData_v1": profiles carry their own version and migrate on load.
 PlayerData.DATASTORE_NAME = "PlayerData_v1" -- Economy: one key per player, "u_<userId>"
 
@@ -97,7 +101,7 @@ export type Data = {
 	pity: { sinceLegendary: number }, -- tames since last Legendary or better
 
 	-- time-based
-	daily: { streak: number, lastClaimDay: number }, -- lastClaimDay = floor(os.time()/86400) UTC
+	daily: { streak: number, lastClaimDay: number, best: number, graceDay: number }, -- lastClaimDay = floor(os.time()/86400) UTC; v3: best streak, UTC day the grace was last used (0 = never)
 	boosts: { luckUntil: number, doubleCoinsUntil: number, inviteUntil: number }, -- os.time()
 	eggShop: { restockId: number, bought: { [string]: number } }, -- slot index (as string) -> bought count
 	offline: { pendingCoins: number, pendingSeconds: number },
@@ -122,7 +126,53 @@ export type Data = {
 	},
 
 	settings: { lowEffects: boolean, music: boolean, sfx: boolean, skipCinematics: boolean, reducedMotion: boolean },
+
+	-- pass 4 (v3)
+	copies: { [string]: number }, -- CreatureId -> unspent copies (Config.PetPower: what fusion spends)
+	level: number, -- player level, 1..Config.Progression.levelCap; never resets
+	xp: number, -- XP into the current level
+	tree: { ranks: { [string]: number }, respecs: number, lastRespecAt: number }, -- Config.StatTree node id -> rank
+	bonusPoints: number, -- skill points from summits and the weekly chest (level and rebirth points are derived)
+	milestones: { [string]: boolean }, -- claimed, "<track>:<threshold>" e.g. "tames:100"
+	rush: { def: string, target: number, progress: number, endsAt: number, nextAt: number, accepted: boolean }, -- def "" = none
+	weekly: { week: number, progress: { [string]: number }, claimed: { [string]: boolean } }, -- week = floor((day + 3) / 7); claimed.Chest = the chest
+	onboarding: { step: number, done: boolean }, -- index into Config.Onboarding.steps
+	unlockSeen: { [string]: boolean }, -- Config.Unlocks id -> the unlock moment was shown
+	unlockBaseline: { stage: number, level: number, tames: number }, -- features open at or below this were open before pass 4: no unlock moment
+	pods: { shiny: number, goldChance: number }, -- pending special pods (streak day 7, weekly chest)
 }
+
+-- Constants mirrored from Config (pure modules cannot require it); tests/design4_contract.spec.luau checks them.
+PlayerData.PET_XP_BASE = 6 -- Config.Pets.xpBase
+PlayerData.PET_XP_STEP = 4 -- Config.Pets.xpStep
+PlayerData.PET_LEVEL_CAP = { Common = 10, Uncommon = 15, Rare = 20, Epic = 25, Legendary = 30, Mythic = 40, Secret = 50 } :: { [string]: number } -- Config.PetPower.levelCap
+PlayerData.STAR_LEVEL_CAP = 5 -- Config.PetPower.starLevelCap
+PlayerData.MAX_STAR = 5
+PlayerData.COPIES_CAP = 9999
+PlayerData.LEVEL_CAP = 100 -- Config.Progression.levelCap
+-- A v2 save gets a starting level from its progress, so the new PlayerLevel gate requirements never lock out
+-- a player who is already past them: level = floor(1 + highestStage x this), at most SEED_LEVEL_MAX.
+PlayerData.SEED_LEVEL_PER_STAGE = 0.55
+PlayerData.SEED_LEVEL_MAX = 45
+
+function PlayerData.seedLevel(highestStage: number): number
+	return math.clamp(math.floor(1 + highestStage * PlayerData.SEED_LEVEL_PER_STAGE), 1, PlayerData.SEED_LEVEL_MAX)
+end
+
+-- Level a banked pet XP total qualifies for (same curve as Logic/PetMath), capped.
+function PlayerData.petLevelForXp(xp: any, cap: number): number
+	local left = if type(xp) == "number" and xp == xp and xp > 0 and xp ~= math.huge then xp else 0
+	local level = 1
+	while level < cap do
+		local need = PlayerData.PET_XP_BASE + PlayerData.PET_XP_STEP * level
+		if left < need then
+			break
+		end
+		left -= need
+		level += 1
+	end
+	return level
+end
 
 function PlayerData.default(now: number): Data
 	return {
@@ -147,7 +197,7 @@ function PlayerData.default(now: number): Data
 		pen = {},
 		index = {},
 		pity = { sinceLegendary = 0 },
-		daily = { streak = 0, lastClaimDay = 0 },
+		daily = { streak = 0, lastClaimDay = 0, best = 0, graceDay = 0 },
 		boosts = { luckUntil = 0, doubleCoinsUntil = 0, inviteUntil = 0 },
 		eggShop = { restockId = 0, bought = {} },
 		offline = { pendingCoins = 0, pendingSeconds = 0 },
@@ -167,6 +217,18 @@ function PlayerData.default(now: number): Data
 			robuxSpent = 0,
 		},
 		settings = { lowEffects = false, music = true, sfx = true, skipCinematics = false, reducedMotion = false },
+		copies = {},
+		level = 1,
+		xp = 0,
+		tree = { ranks = {}, respecs = 0, lastRespecAt = 0 },
+		bonusPoints = 0,
+		milestones = {},
+		rush = { def = "", target = 0, progress = 0, endsAt = 0, nextAt = 0, accepted = false },
+		weekly = { week = 0, progress = {}, claimed = {} },
+		onboarding = { step = 1, done = false },
+		unlockSeen = {},
+		unlockBaseline = { stage = 0, level = 0, tames = 0 },
+		pods = { shiny = 0, goldChance = 0 },
 	}
 end
 
@@ -214,6 +276,40 @@ local MIGRATIONS: { [number]: (any, number) -> () } = {
 				end
 			end
 		end
+	end,
+	-- v2 -> v3 (pass 4). Additive: nothing a player owns is removed or weakened.
+	--   * pets keep the level their XP had earned (free; later levels cost coins), capped by the new per-rarity cap;
+	--   * every species starts with copies = lifetime tames - 1, so old duplicates count for fusion;
+	--   * the player level is seeded from stage progress so no new level gate can lock an old save out;
+	--   * onboarding is skipped for anyone past Meadow_02, and every feature already reachable is marked as
+	--     seen through unlockBaseline (no burst of unlock popups on the first load).
+	[2] = function(data, _now)
+		if type(data.pen) == "table" then
+			for _, owned in data.pen do
+				if type(owned) == "table" then
+					local cap = PlayerData.PET_LEVEL_CAP[owned.rarity] or 10
+					owned.petLevel = PlayerData.petLevelForXp(owned.petXp, cap)
+					owned.star = 0
+				end
+			end
+		end
+		local copies: { [string]: number } = {}
+		if type(data.index) == "table" then
+			for creatureId, entry in data.index do
+				if type(creatureId) == "string" and type(entry) == "table" and type(entry.count) == "number" and entry.count == entry.count and entry.count > 1 then
+					copies[creatureId] = math.min(PlayerData.COPIES_CAP, math.floor(entry.count) - 1)
+				end
+			end
+		end
+		data.copies = copies
+		local highest = if type(data.highestStage) == "number" and data.highestStage == data.highestStage then data.highestStage else 1
+		local tames = if type(data.stats) == "table" and type(data.stats.tames) == "number" then data.stats.tames else 0
+		data.level = PlayerData.seedLevel(highest)
+		data.xp = 0
+		data.tree = { ranks = {}, respecs = 0, lastRespecAt = 0 }
+		data.onboarding = { step = 1, done = highest >= 3 }
+		data.unlockSeen = {}
+		data.unlockBaseline = { stage = highest, level = data.level, tames = tames }
 	end,
 }
 
@@ -291,6 +387,83 @@ function PlayerData.normaliseQuests(data: any)
 	data.firsts = firsts
 end
 
+-- Pass 4 fields (v3): rebuilt from what is valid, like the quests above.
+local function cleanMap(raw: any, maxKey: number, clean: (any) -> any?): { [string]: any }
+	local out: { [string]: any } = {}
+	if type(raw) == "table" then
+		for k, v in raw do
+			if type(k) == "string" and #k <= maxKey then
+				local c = clean(v)
+				if c ~= nil then
+					out[k] = c
+				end
+			end
+		end
+	end
+	return out
+end
+local function trueOnly(v: any): any?
+	return if v == true then true else nil
+end
+function PlayerData.normalisePass4(data: any)
+	for _, owned in data.pen do
+		if type(owned) == "table" then
+			local star = wholeNumber(owned.star, 0, PlayerData.MAX_STAR) or 0
+			local cap = (PlayerData.PET_LEVEL_CAP[owned.rarity] or 10) + PlayerData.STAR_LEVEL_CAP * star
+			owned.star = star
+			owned.petLevel = wholeNumber(owned.petLevel, 1, cap) or math.min(cap, math.max(1, wholeNumber(owned.petLevel, 1, 1e6) or 1))
+		end
+	end
+	data.copies = cleanMap(data.copies, 40, function(v)
+		local n = wholeNumber(v, 1, 1e15)
+		return if n then math.min(n, PlayerData.COPIES_CAP) else nil
+	end)
+	data.level = wholeNumber(data.level, 1, PlayerData.LEVEL_CAP) or 1
+	data.xp = if type(data.xp) == "number" and data.xp == data.xp and data.xp >= 0 and data.xp ~= math.huge then data.xp else 0
+	local tree = if type(data.tree) == "table" then data.tree else {}
+	data.tree = {
+		ranks = cleanMap(tree.ranks, 40, function(v)
+			return wholeNumber(v, 1, 100)
+		end),
+		respecs = wholeNumber(tree.respecs, 0, 1e6) or 0,
+		lastRespecAt = wholeNumber(tree.lastRespecAt, 0, 1e11) or 0,
+	}
+	data.bonusPoints = wholeNumber(data.bonusPoints, 0, 1000) or 0
+	data.milestones = cleanMap(data.milestones, 40, trueOnly)
+	data.unlockSeen = cleanMap(data.unlockSeen, 40, trueOnly)
+	local rush = if type(data.rush) == "table" then data.rush else {}
+	data.rush = {
+		def = if type(rush.def) == "string" and #rush.def <= 40 then rush.def else "",
+		target = wholeNumber(rush.target, 0, 1e15) or 0,
+		progress = if type(rush.progress) == "number" and rush.progress == rush.progress and rush.progress > 0 then rush.progress else 0,
+		endsAt = wholeNumber(rush.endsAt, 0, 1e11) or 0,
+		nextAt = wholeNumber(rush.nextAt, 0, 1e11) or 0,
+		accepted = rush.accepted == true,
+	}
+	local weekly = if type(data.weekly) == "table" then data.weekly else {}
+	data.weekly = {
+		week = wholeNumber(weekly.week, 0, 1e7) or 0,
+		progress = cleanMap(weekly.progress, 40, function(v)
+			return if type(v) == "number" and v == v and v > 0 and v ~= math.huge then v else nil
+		end),
+		claimed = cleanMap(weekly.claimed, 40, trueOnly),
+	}
+	local ob = if type(data.onboarding) == "table" then data.onboarding else {}
+	data.onboarding = { step = wholeNumber(ob.step, 1, 1000) or 1, done = ob.done == true }
+	local base = if type(data.unlockBaseline) == "table" then data.unlockBaseline else {}
+	data.unlockBaseline = {
+		stage = wholeNumber(base.stage, 0, 1000) or 0,
+		level = wholeNumber(base.level, 0, PlayerData.LEVEL_CAP) or 0,
+		tames = wholeNumber(base.tames, 0, 1e12) or 0,
+	}
+	local pods = if type(data.pods) == "table" then data.pods else {}
+	data.pods = { shiny = wholeNumber(pods.shiny, 0, 1000) or 0, goldChance = wholeNumber(pods.goldChance, 0, 1000) or 0 }
+	if type(data.daily) == "table" then
+		data.daily.best = math.max(wholeNumber(data.daily.best, 0, 1e6) or 0, wholeNumber(data.daily.streak, 0, 1e6) or 0)
+		data.daily.graceDay = wholeNumber(data.daily.graceDay, 0, 1e7) or 0
+	end
+end
+
 -- Invariants that hold after every load, whatever the stored data looked like.
 local function normalise(data: any)
 	if type(data.stages) ~= "table" then
@@ -360,6 +533,7 @@ local function normalise(data: any)
 		data.indexMilestone = 0
 	end
 	PlayerData.normaliseQuests(data)
+	PlayerData.normalisePass4(data)
 end
 
 -- Accepts nil (new player), an older version or the current version. Returns a valid Data.
@@ -387,7 +561,8 @@ function PlayerData.migrate(stored: any, now: number): Data
 end
 
 -- Rebirth (world spec 4.5.4, Cameron 11 Dec): resets coins and upgrade levels ONLY. Keeps islands,
--- stages, stageVisited, chests, highestStage, lastStage, pen, index, pets and pet XP. (12 Dec: Economy then
+-- stages, stageVisited, chests, highestStage, lastStage, pen, index, pets and pet XP, and (v3) the player level,
+-- XP, stat tree, copies, pet levels and stars. (12 Dec: Economy then
 -- restores the upgrades in Economy.rebirth.keepUpgrades, i.e. Pen Space, and levels a rebirth perk.) Economy calls this
 -- from its rebirth handler (after checking the cost) and patches the returned ClientState paths.
 function PlayerData.resetForRebirth(d: Data, startCoins: number): { string }
@@ -417,7 +592,7 @@ export type ClientState = {
 	pen: { OwnedCreature },
 	index: { [string]: IndexEntry },
 	pity: { sinceLegendary: number },
-	daily: { streak: number, lastClaimDay: number },
+	daily: { streak: number, lastClaimDay: number, best: number, graceDay: number },
 	boosts: { luckUntil: number, doubleCoinsUntil: number, inviteUntil: number },
 	offline: { pendingCoins: number, pendingSeconds: number },
 	stats: { tames: number, mythics: number, secrets: number },
@@ -427,6 +602,20 @@ export type ClientState = {
 	penCapacity: number,
 	passes: { [string]: boolean }, -- ProductId -> owned (game passes only), filled by Commerce
 	petBuffs: PetBuffs, -- summed equipped-pet buffs after Config.Pets.caps, derived by Pets/Economy
+	-- pass 4 (v3), all saved fields copied as they are:
+	copies: { [string]: number },
+	level: number,
+	xp: number,
+	tree: { ranks: { [string]: number }, respecs: number, lastRespecAt: number },
+	bonusPoints: number,
+	milestones: { [string]: boolean },
+	rush: { def: string, target: number, progress: number, endsAt: number, nextAt: number, accepted: boolean },
+	weekly: { week: number, progress: { [string]: number }, claimed: { [string]: boolean } },
+	onboarding: { step: number, done: boolean },
+	unlockSeen: { [string]: boolean },
+	unlockBaseline: { stage: number, level: number, tames: number },
+	pods: { shiny: number, goldChance: number },
+	lastOnlineAt: number, -- for the "while you were away" line
 }
 
 export type PetBuffs = { Paint: number, Coins: number, Luck: number, Speed: number, Reach: number }
@@ -480,6 +669,19 @@ function PlayerData.toClientState(
 		penCapacity = penCapacity,
 		passes = table.clone(passes),
 		petBuffs = { Paint = b.Paint or 0, Coins = b.Coins or 0, Luck = b.Luck or 0, Speed = b.Speed or 0, Reach = b.Reach or 0 },
+		copies = table.clone(d.copies),
+		level = d.level,
+		xp = d.xp,
+		tree = { ranks = table.clone(d.tree.ranks), respecs = d.tree.respecs, lastRespecAt = d.tree.lastRespecAt },
+		bonusPoints = d.bonusPoints,
+		milestones = table.clone(d.milestones),
+		rush = table.clone(d.rush),
+		weekly = { week = d.weekly.week, progress = table.clone(d.weekly.progress), claimed = table.clone(d.weekly.claimed) },
+		onboarding = table.clone(d.onboarding),
+		unlockSeen = table.clone(d.unlockSeen),
+		unlockBaseline = table.clone(d.unlockBaseline),
+		pods = table.clone(d.pods),
+		lastOnlineAt = d.lastOnlineAt,
 	}
 end
 

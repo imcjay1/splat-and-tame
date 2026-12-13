@@ -62,9 +62,9 @@
   "overBudget": false,
   "voxelCount": 735,
   "roles": [
+    "cliff.dark",
     "grass",
     "leaf.shade",
-    "rock.dark",
     "soil",
     "stone"
   ],
@@ -97,8 +97,8 @@
   "collision": [],
   "collisionMode": "none",
   "collisionLimit": 12,
-  "geometryHash": "cfac6ce5346e6588",
-  "glbHash": "48048249b52d3f78",
+  "geometryHash": "7011d2e67ba843f0",
+  "glbHash": "ec6954bd07d275a7",
   "textureHash": {},
   "spec": {},
   "sockets": null,
@@ -106,9 +106,9 @@
     "glb": "assets/kit/meshes/T_Rock_Cliff_16_H8_A.glb"
   },
   "timings": {
-    "build": 0.007,
-    "mesh": 0.001,
-    "bake": 0.553,
+    "build": 0.003,
+    "mesh": 0.021,
+    "bake": 0.662,
     "render": 0.0
   }
 }

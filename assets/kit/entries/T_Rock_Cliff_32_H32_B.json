@@ -24,6 +24,7 @@
     "storm",
     "candy_c",
     "candy_e",
+    "hub",
     "meadow_a",
     "storm_c"
   ],
@@ -56,11 +57,11 @@
   "overBudget": false,
   "voxelCount": 11346,
   "roles": [
+    "cliff",
+    "cliff.dark",
+    "cliff.light",
+    "cliff.shade",
     "grass",
-    "rock",
-    "rock.dark",
-    "rock.light",
-    "rock.shade",
     "soil",
     "stone"
   ],
@@ -93,8 +94,8 @@
   "collision": [],
   "collisionMode": "none",
   "collisionLimit": 12,
-  "geometryHash": "aa9e0cca7e5c52f8",
-  "glbHash": "620da24792bd4fb5",
+  "geometryHash": "51cdae663f17558d",
+  "glbHash": "5f4a0c010c089bc4",
   "textureHash": {},
   "spec": {},
   "sockets": null,
@@ -102,8 +103,8 @@
     "glb": "assets/kit/meshes/T_Rock_Cliff_32_H32_B.glb"
   },
   "timings": {
-    "build": 0.003,
-    "mesh": 0.011,
+    "build": 0.002,
+    "mesh": 0.003,
     "bake": 0.0,
     "render": 0.0
   }

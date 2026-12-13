@@ -54,6 +54,22 @@ Services.Logic = {
 		"milestoneList(creatures, index, economy) -> { { id, need, have, done, kind, reward } }",
 		"indexRewardBase / firstCatchCoins / milestoneCoins / milestoneReward -- Index reward maths",
 	},
+	-- pass 4 (additive). The contract maths every pass 4 builder shares; Config tables are passed in.
+	Design4 = {
+		"bandOf(stageIndex) -> 1..4; bandFor(tables, islandId, stageIndex) -> Band?",
+		"creatureHp(combat, rarity, toughness, isAlpha, isFlock) -> number",
+		"petPower(cfg, variants, pet: { rarity, finish, petLevel, star, islandId, stageIndex }) -> number",
+		"petBoosts(cfg, trait, power, star) -> { [PetTrait]: number } -- one pet, before caps; sumBoosts(cfg, list, petBoostStat) applies them",
+		"petLevelCap(cfg, rarity, star) -> number; petUpgradeCost(cfg, rarity, level, incomeScale) -> number",
+		"fuseCopies(cfg, action, rarity, star) -> number?; fuseCost(cfg, action, rarity, star, incomeScale) -> number",
+		"xpToNext(progression, level) -> number; addXp(progression, level, xp, gain) -> (level, xp, levelsGained)",
+		"pointsTotal(progression, level, rebirths, bonusPoints) -> number; pointsSpent(tree, ranks) -> number",
+		"treeStats(tree, ranks) -> StatTotals; canBuyNode(tree, ranks, nodeId, level, highestStage, pointsLeft) -> (boolean, reason?)",
+		"featureUnlocked(unlocks, featureId, highestStage, level, tames) -> boolean; nextLocked(unlocks, highestStage, level, tames) -> Feature?",
+		"presentation(collect, rarity, finish, isNewSpecies, isNewVariant) -> 'Reveal' | 'Toast'",
+		"offlineCoins(retention, income, secondsAway, treeRate, treeHours, streakHours) -> (coins, seconds, capSeconds, rate)",
+		"streakTier(retention, streak) -> tier?",
+	},
 	Spawning = {
 		"maxAlive(base, playersPresent, economy.spawn) -> number",
 		"respawnSeconds(base, playersPresent, economy.spawn) -> number",
@@ -138,6 +154,33 @@ Services.PetService = {
 Services.CreatureService = {
 	"spawnReservedNear(player: Player, rarityWeights: { [RarityId]: number }, source: 'Lure' | 'Pity' | 'FirstTame')",
 	"getFlockState() -> { phase: string, phaseEndsAt: number, nextFlockAt: number }",
+}
+
+-- pass 4. ServerScriptService.Server.Creatures.CombatService (owner: Creatures and combat, merged from combat/feel4).
+-- The one path for every source of damage on a wild creature.
+Services.CombatService = {
+	"applyDamage(source: Player, creature: Model | CreatureUid, amount: number, kind: 'pet' | 'blaster' | 'other'?, opts: { fromPos: Vector3?, crit: boolean?, canDodge: boolean? }?) -> { ok: boolean, code: string, drops: number?, paint: number?, tamed: boolean? } -- codes Ok | Tamed | NoCreature | NotAllowed | TooFar | RateLimited | Invalid | NotReady. Pet hits: Config.Combat.pets limits",
+	"getStats(player: Player) -> { damage, fireRate, range, critChance, critMultiplier } -- upgrades + providers, clamped to Config.Combat.blaster.caps",
+	"registerStatProvider(name: string, fn: (player) -> { [stat]: { flat: number?, percent: number? } }?) -- stat = (base + flat) x (1 + percent); percents from all providers add. Names in use: 'StatTree' (stat tree builder), 'Pets' (pets server), 'Perks' (econ4: rebirth Paint perk)",
+	"onDamaged(fn: (info: { player, uid, creatureId, rarity, kind, damage, crit, paint, tamed }) -> ()) -> disconnect -- quests, pet XP, the pet target (kind 'blaster' = the owner's own hit), onboarding PetHit (kind 'pet')",
+}
+
+-- pass 4. ServerScriptService.Server.StatTree.StatTreeService (owner: stat tree builder)
+Services.StatTreeService = {
+	"getStats(player: Player) -> StatTotals -- summed Config.StatTree effects; every stat present, 0 when nothing feeds it",
+	"getStat(player: Player, stat: string) -> number",
+	"-- emits Events.server TreeStatsChanged; Economy, Creatures and Pets read stats through these two calls only",
+}
+
+-- pass 4. ServerScriptService.Server.Retention.UnlockService (owner: retention builder)
+Services.UnlockService = {
+	"isUnlocked(player: Player, featureId: string) -> boolean -- Logic/Design4.featureUnlocked on the live profile; every pass 4 remote handler calls it first",
+}
+
+-- pass 4. ServerScriptService.Server.Pets.PetService additions (owner: pets server builder)
+Services.PetService = {
+	"teamPower(player: Player) -> number -- summed Logic/Design4.petPower of the equipped pets",
+	"getBoosts(player: Player) -> PetBuffs -- replaces the trait buffs hand-off; Config.PetPower caps applied, tree PetBoost included",
 }
 
 -- ServerScriptService.Server.Analytics.AnalyticsService (owner: Monetisation and analytics)

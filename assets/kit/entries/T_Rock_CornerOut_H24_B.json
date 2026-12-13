@@ -23,9 +23,7 @@
     "candy",
     "crystal",
     "storm",
-    "candy_c",
-    "crystal_b",
-    "hub"
+    "crystal_b"
   ],
   "voxelSize": 1.0,
   "voxels": [
@@ -56,10 +54,10 @@
   "overBudget": false,
   "voxelCount": 8022,
   "roles": [
+    "cliff",
+    "cliff.dark",
+    "cliff.light",
     "grass",
-    "rock",
-    "rock.dark",
-    "rock.light",
     "soil",
     "stone"
   ],
@@ -92,8 +90,8 @@
   "collision": [],
   "collisionMode": "none",
   "collisionLimit": 12,
-  "geometryHash": "b85c456df911aa13",
-  "glbHash": "8955000568076a8b",
+  "geometryHash": "1bf33f979a8633b6",
+  "glbHash": "e09ea5fede3f96e8",
   "textureHash": {},
   "spec": {},
   "sockets": null,
@@ -101,7 +99,7 @@
     "glb": "assets/kit/meshes/T_Rock_CornerOut_H24_B.glb"
   },
   "timings": {
-    "build": 0.007,
+    "build": 0.002,
     "mesh": 0.002,
     "bake": 0.0,
     "render": 0.0

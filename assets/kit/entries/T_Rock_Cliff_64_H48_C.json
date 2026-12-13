@@ -26,8 +26,7 @@
     "crystal_a",
     "crystal_c",
     "crystal_cb",
-    "meadow_a",
-    "storm_c"
+    "meadow_a"
   ],
   "voxelSize": 1.0,
   "voxels": [
@@ -58,12 +57,12 @@
   "overBudget": false,
   "voxelCount": 36287,
   "roles": [
+    "cliff",
+    "cliff.dark",
+    "cliff.light",
+    "cliff.shade",
     "grass",
     "leaf.shade",
-    "rock",
-    "rock.dark",
-    "rock.light",
-    "rock.shade",
     "soil",
     "stone"
   ],
@@ -96,8 +95,8 @@
   "collision": [],
   "collisionMode": "none",
   "collisionLimit": 12,
-  "geometryHash": "6dedd428e563c466",
-  "glbHash": "4e0a84a5543070d6",
+  "geometryHash": "2c61c06d1c52feb0",
+  "glbHash": "c9f6f5806232daf4",
   "textureHash": {},
   "spec": {},
   "sockets": null,
@@ -105,8 +104,8 @@
     "glb": "assets/kit/meshes/T_Rock_Cliff_64_H48_C.glb"
   },
   "timings": {
-    "build": 0.013,
-    "mesh": 0.023,
+    "build": 0.005,
+    "mesh": 0.006,
     "bake": 0.0,
     "render": 0.0
   }

@@ -92,16 +92,18 @@ class Hub:
             self.add("T_Cliff_CornerOut_H24_A", sx * 141, -24, sz * 141, yaw, cls="border", palette=EDGE_PALETTE)
 
     def rim(self):
-        """A low stone parapet round the rim (8 tris a piece), open at the Puff Bridge. The west and
-        east runs sit half a stud lower so the corners, where the runs cross, do not z-fight."""
-        for e, (dx, dz) in (("N", (0, -1)), ("S", (0, 1)), ("W", (-1, 0)), ("E", (1, 0))):
-            for a in range(-136, 137, 16):
-                if e == "N" and a == 40:
-                    continue
-                if dx:
-                    self.add("T_Rim_Parapet_16_A", dx * 140, -0.5, a, 90, cls="border", palette=EDGE_PALETTE)
-                else:
-                    self.add("T_Rim_Parapet_16_A", a, 0, dz * 140, 0, cls="border", palette=EDGE_PALETTE)
+        """(silhouette3) The grey stone parapet went (review pass 3: it read as a plain kerb round a tile). The rock
+        rim's turf lip is the edge now, the fall barriers (functional.fallBarriers, 12 high on all four sides) keep it
+        fall-safe, and short hedge runs stand behind the pens on the south, west and east rims. The north rim stays
+        open: it is the view from the plot 1 to 3 spawn pads to the islands."""
+        runs = [("S", x) for x in (-100, -4, 92)] + [("W", 0), ("E", 0)]
+        for e, c in runs:
+            dx, dz = {"S": (0, 1), "W": (-1, 0), "E": (1, 0)}[e]
+            for o in (-4, 4):
+                x, z = (dx * 137.5, c + o) if dx else (c + o, dz * 137.5)
+                self.add("N_Hedge_Wall_8_A", x, 0, z, 90 if dx else 0, cls="M", palette="Meadow", note="rim hedge")
+            sx, sz = (3, 16) if dx else (16, 3)
+            self.slab([dx * 137.5 if dx else c, 2.5, c if dx else dz * 137.5], [sx, 5, sz], "prop", "rim hedge")
 
     def path(self, x, z, along_x, corner=None):
         """One 16-stud path tile (T_Path_Straight_B, an 8-stud stone strip, 6 tris) or a corner (corner = the two world
@@ -111,7 +113,7 @@ class Hub:
             return self.add("T_Path_Corner_B", x, 0, z, yaw, cls="path", palette=PATH_PALETTE)
         return self.add("T_Path_Straight_B", x, 0, z, 90 if along_x else 0, cls="path", palette=PATH_PALETTE)
 
-    def plot_path(self, pid, o, R, front):
+    def plot_path(self, pid, o, R, front, m=1):
         """Stone path from the spawn pad to the plaza. Middle plots: straight on, the last tile running 8 studs onto
         the paving. Corner plots (their front faces along the lane, not the plaza): ahead 16 studs, a corner toward the
         plaza, then along the gap beside the side plot onto the plaza's edge."""
@@ -119,17 +121,19 @@ class Hub:
             v = R @ np.array([lx, 0, lz], float) + o
             return float(v[0]), float(v[2])
         fx = abs(front[0]) > 0
+        # m = -1: a plot turned to face away from the plaza (plots 1 to 3, silhouette3): its spawn pad is on the
+        # plaza side of the plot, so the path leaves the pad backwards (local +z)
         if pid % 2 == 0:
             for lz in (-32, -48):
-                self.path(*w(0, lz), along_x=fx)
+                self.path(*w(0, m * lz), along_x=fx)
             return
         toward = np.array([-np.sign(o[0]), 0, 0])         # the plaza side, across the plot front
         s = 1 if (R.T @ toward)[0] > 0 else -1             # local x sign of that side
-        self.path(*w(0, -36), along_x=fx)
-        back = R @ np.array([0, 0, 1.0])                   # toward the pad
-        self.path(*w(0, -52), along_x=fx, corner=((round(back[0]), round(back[2])), (int(toward[0]), 0)))
+        self.path(*w(0, m * -36), along_x=fx)
+        back = R @ np.array([0, 0, 1.0 * m])               # toward the pad
+        self.path(*w(0, m * -52), along_x=fx, corner=((round(back[0]), round(back[2])), (int(toward[0]), 0)))
         for lx in (16, 32, 48):
-            self.path(*w(s * lx, -52), along_x=not fx)
+            self.path(*w(s * lx, m * -52), along_x=not fx)
 
     def plaza(self):
         """Fountain garden ring, benches, island banners by each portal, lamps at the Puff Bridge lane, market stalls
@@ -184,14 +188,16 @@ class Hub:
 
     def islets(self):
         """Mini-islets and low clouds beyond the edge, in the shell (Persistent, no collision): south, east and west,
-        where the hub has no island on its skyline; the north stays clear for Puffmeadow and the islands behind it."""
+        where the hub has no island on its skyline; the north stays clear for Puffmeadow and the islands behind it.
+        (silhouette3: the east and west sky rocks went to pay for the new rim; the bastions and headlands now break
+        those edges.)"""
         for k, x, y, z, pal in (
                 ("K_SkyRock_M_A", -70, -40, 205, "Meadow"), ("T_Islet_Step_M_A", 30, -8, 190, "Meadow"),
                 ("T_Islet_Step_S_B", 78, 6, 176, "Meadow"), ("K_SkyRock_M_B", 132, -32, 232, "Meadow"),
                 ("T_Islet_Step_M_C", -132, -2, 184, "Meadow"),
-                ("T_Islet_Step_M_C", 190, -4, -30, "Meadow"), ("K_SkyRock_M_A", 226, -38, 52, "Meadow"),
+                ("T_Islet_Step_M_C", 190, -4, -30, "Meadow"),
                 ("T_Islet_Step_S_B", 180, 10, 96, "Meadow"),
-                ("T_Islet_Step_M_A", -190, -6, 40, "Meadow"), ("K_SkyRock_M_B", -226, -30, 122, "Meadow"),
+                ("T_Islet_Step_M_A", -190, -6, 40, "Meadow"),
                 ("T_Islet_Step_S_B", -178, 8, -40, "Meadow"),
                 ("K_Cloud_S_A", -40, -20, 176, "Meadow_A"), ("K_Cloud_S_C", 160, -12, 18, "Meadow_A"),
                 ("K_Cloud_S_C", -160, -16, -100, "Meadow_A"), ("K_Cloud_S_A", 100, -26, 204, "Meadow_A")):
@@ -202,54 +208,83 @@ class Hub:
             self.shell.append({"kit": "N_Tree_Puff_S_A", "p": [x, y, z], "yaw": 0, "solid": False, "role": "islet"})
 
     def rock_edge(self):
-        """Exterior kit rim (shell, hub palette): H24 rock cliffs with their face plane on the plaza edge (+-144), top
-        0.5 under the lawn, rounded outer corners, turf lips (none across the Puff Bridge exit, x 40 to 56 on the
-        north edge, where the deck meets the lawn), lobes under the rim and T_Rock_Mass_XL under the middle."""
+        """Exterior kit rim (shell, hub palette), silhouette3 (13 Dec 2026, art review pass 3 item 13): H32 rock cliffs
+        with their face plane on the plaza edge (+-144), top 0.5 under the lawn, turf lips (none across the Puff
+        Bridge exit, x 40 to 56 on the north edge), headlands and buttresses breaking every side (seeded, never two
+        together, none at the bridge), rounded corner bastions instead of the CornerOuts, H48 lobes under the rim
+        set 6 in (no ledge at the cliff foot) and two hanging masses of different sizes and depths under the middle
+        (the old single T_Rock_Mass_XL read as one slab)."""
         from .. import exterior as X
         ext = X.preset("meadow")
-        H, top, f = 24, -0.5, 0.0
+        H, top, f = 32, -0.5, 0.0
         pick = X.NoRepeat(self.rng)
+        fpick = X.NoRepeat(self.rng)
+        rng = np.random.default_rng(1313)
+
         def put(k, x, y, z, yaw, role):
             self.shell.append({"kit": k, "p": [round(x), round(y * 2) / 2, round(z)], "yaw": int(yaw) % 360,
                                "solid": False, "role": role})
-        runs = {"N": [(-128, 64), (-64, 64), (0, 32), (32, 8), (40, 16), (56, 8), (64, 64)]}
-        for e in "SWE":
-            runs[e] = None
+        # which 64-stud slots (a = -128, -64, 0, 64 along each side) carry a feature; the north side keeps the bridge
+        # slots (0 and 64: the deck lands at x 48) plain, so the Puff Bridge rope spans clear the rock
+        # (4 headlands and a buttress: what the hub's rim budget, 31.8k before the pass, pays for; the slots next to
+        # the corners stay plain beside the bastions)
+        plan = {"N": {-128: None, -64: "headland", 0: None, 64: None},
+                "S": {-128: None, -64: "headland", 0: "buttress", 64: None},
+                "W": {-128: None, -64: None, 0: "headland", 64: None},
+                "E": {-128: None, -64: "headland", 0: None, 64: None}}
+        plain_n = [0]
+
+        def plain_v():
+            # B is the cheapest H32 face (992 triangles against A 1254, C 1538): B, with an A every fifth plain slot
+            plain_n[0] += 1
+            return "A" if plain_n[0] % 5 == 3 else "B"
         for e, (dx, dz) in (("N", (0, -1)), ("S", (0, 1)), ("W", (-1, 0)), ("E", (1, 0))):
             out = np.array([dx, dz], float)
             along = np.array([0.0, 1.0]) if dx else np.array([1.0, 0.0])
             yaw = yaw_for((0, -1), (dx, dz))
-            if runs[e] is None:
-                seq, a = [], -128
-                for w, v in X.partition(256, ext, pick):
-                    seq.append((a, w, v))
-                    a += w
-            else:
-                seq = [(a, w, ext["variants"][(n * 2 + 1) % 3]) for n, (a, w) in enumerate(runs[e])]
-            for a, w, v in seq:
-                bp = out * 144 + along * (a + w / 2)
-                p = bp - out * (X.BACK - (X.BACK + X.JUT) / 2)
-                if w >= 8:
-                    put(ext["cliff"].format(w=w, h=H, v=v), p[0], top - H, p[1], yaw, "bluff")
-                if not (e == "N" and a == 40):
-                    lp = bp - out * 1.0
-                    put(ext["lip"].format(w=w, v=v), lp[0], f - X.LIP_DROP, lp[1], yaw, "bluff")
+            for a in (-128, -64, 0, 64):
+                feat = plan[e][a]
+                v = plain_v() if not feat else "B"
+                lv = "CA"[(a // 64) % 2]                            # lips C and A (456, 484; B is 536)
+                if feat == "buttress":           # a 32 buttress and a 32 cliff, the rib on the side away from the corner
+                    parts = [(a, 32, None), (a + 32, 32, "buttress")] if a < 0 else [(a, 32, "buttress"), (a + 32, 32, None)]
+                else:
+                    parts = [(a, 64, feat)]
+                for a2, w, ft in parts:
+                    bp = out * 144 + along * (a2 + w / 2)
+                    if ft:
+                        k = ext[ft].format(h=H, v=fpick.pick(["A", "B", "C"] if ft == "headland" else ["A", "B"]))
+                        fw, _, fd = foot(k)
+                        fh = meta(k)["footprintStuds"][1]   # grid height: the pivot is the grid bottom
+                        pp = bp + out * (fd / 2 - X.BACK)
+                        put(k, pp[0], top - fh, pp[1], yaw, "bluff")
+                    else:
+                        p = bp - out * (X.BACK - (X.BACK + X.JUT) / 2)
+                        put(ext["cliff"].format(w=w, h=H, v=v), p[0], top - H, p[1], yaw, "bluff")
+                lips = [(a, 64)] if not (e == "N" and a == 0) else [(0, 32), (32, 8), (56, 8)]
+                if e == "N" and a == 64:
+                    lips = [(64, 64)]
+                for a2, w in lips:
+                    lp = out * 144 + along * (a2 + w / 2) - out * 1.0
+                    put(ext["lip"].format(w=w, v=lv), lp[0], f - X.LIP_DROP, lp[1], yaw, "bluff")
+        # corners: a bastion (rounded, 20 past the square corner; it carries the corner's cliff top and turf)
         for (sx, sz) in ((-1, -1), (1, -1), (1, 1), (-1, 1)):
             e1, e2 = (0, sz), (sx, 0)
             cyaw = yaw_two((0, -1), (-1, 0), e1, e2)
             cp = np.array([sx * 144.0, sz * 144.0])
-            p = cp - np.array(e1, float) * 4 - np.array(e2, float) * 4
-            v = pick.pick(ext["variants"])
-            put(ext["corner_out"].format(h=H, v=v), p[0], top - H, p[1], cyaw, "bluff")
-            put(ext["lip_out"].format(v=v), p[0], f - X.LIP_DROP, p[1], cyaw, "bluff")
-        # under the rim: corner lobes, then 64 + 64 + 32 along each side; their inner edges meet the mass at +-80
-        LH = 48
+            bk = ext["bastion"].format(h=H, v=fpick.pick(["A", "B"]))
+            cin = foot(bk)[0] / 2 - 28
+            bpv = cp - (np.array(e1, float) + np.array(e2, float)) * cin
+            put(bk, bpv[0], top - meta(bk)["footprintStuds"][1], bpv[1], cyaw, "bluff")
+            # no LipOut: the bastion's corner cap is turfed, and its 3k triangles pay for the headlands
+        # under the rim: corner lobes, then 64 + 32 + 64 along each side, all 6 in from the plane
+        LH, LI = 48, float(ext["lobe_in"])
         ltop = top - H
         for (sx, sz) in ((-1, -1), (1, -1), (1, 1), (-1, 1)):
             e1, e2 = (0, sz), (sx, 0)
             cyaw = yaw_two((0, -1), (-1, 0), e1, e2)
             cp = np.array([sx * 144.0, sz * 144.0])
-            p = cp - np.array(e1, float) * 28 - np.array(e2, float) * 28
+            p = cp - (np.array(e1, float) + np.array(e2, float)) * (28 + LI)
             put(f"T_Rock_UnderRimOut_H{LH}_{pick.pick(ext['variants'])}", p[0], ltop - LH, p[1], cyaw, "underside")
         for e, (dx, dz) in (("N", (0, -1)), ("S", (0, 1)), ("W", (-1, 0)), ("E", (1, 0))):
             out = np.array([dx, dz], float)
@@ -258,11 +293,13 @@ class Hub:
             a = -80
             for w in (64, 32, 64):
                 bp = out * 144 + along * (a + w / 2)
-                p = bp - out * 28
+                p = bp - out * (28 + LI)
                 put(f"T_Rock_UnderRim_{w}_H{LH}_{pick.pick(ext['variants'])}", p[0], ltop - LH, p[1], yaw, "underside")
                 a += w
-        mk = "T_Rock_Mass_XL_B"
-        put(mk, 0, ltop + 0.5 - meta(mk)["footprintStuds"][1] + 0, 0, 90, "underside")
+        # two masses under the middle, off-centre and at different depths (the old single T_Rock_Mass_XL read as one
+        # slab): the large one under the north-west, toward the islands, the medium one under the south-east, lower
+        for mk, x, z, sink, yaw in (("T_Rock_Mass_L_B", -20, -14, 0, 90), ("T_Rock_Mass_M_C", 38, 36, 16, 180)):
+            put(mk, x, ltop + 0.5 - meta(mk)["footprintStuds"][1] - sink, z, yaw, "underside")
 
     def build(self):
         HALF, PLAZA = 144, 48
@@ -316,8 +353,13 @@ class Hub:
         self.plaza()
 
         # plots: front faces the plaza (corner plots face along the north-south axis)
-        cells = {1: (-96, -96, (0, 1)), 2: (0, -96, (0, 1)), 3: (96, -96, (0, 1)), 4: (96, 0, (-1, 0)),
+        # (silhouette3, review pass 3 item 13) plots 1 to 3 used to face south across the plaza at empty sea; they are
+        # turned to face north, to the islands: front (0, -1), and their layout mirrored front to back (TURNED), so
+        # the spawn pad stays on the plaza side and the pen lies ahead of it, with the rim and Puffmeadow, Sugar
+        # Shelf, Glassreach and Thunderhead beyond. Every plot now has its spawn by the plaza and its pen outward.
+        cells = {1: (-96, -96, (0, -1)), 2: (0, -96, (0, -1)), 3: (96, -96, (0, -1)), 4: (96, 0, (-1, 0)),
                  5: (96, 96, (0, -1)), 6: (0, 96, (0, -1)), 7: (-96, 96, (0, -1)), 8: (-96, 0, (1, 0))}
+        TURNED = {1, 2, 3}
         local = [("P_SpawnPad_A", 0, -20, 0, "spawn"),
                  # (12 Dec) upgrade stands in two columns either side of the spawn pad, boards facing inward, 16 apart
                  # (12 let the server's stand radius reach the neighbour), so the first view from the pad is the plaza
@@ -330,13 +372,22 @@ class Hub:
                  ("P_GiftChest_A", -22, 24, 0, "dailyGift"), ("P_RebirthShrine_A", 22, 10, 0, "rebirth"),
                  ("P_IndexBoard_A", -24, 12, 90, "index")]
         plots = {}
+        # the turned plots' local layout, mirrored front to back: the pad on the far (+z) side, the pen ahead of it
+        # (its gate turned to face the pad), stands beside the pad with slot 1 and 3 the nearer the front, gift chest
+        # and rebirth shrine turned to face the pad
+        mirror = {"spawn": (0, 20, 0), "stand1": (-26, 8, 90), "stand2": (-26, 24, 90), "stand3": (26, 8, 270),
+                  "stand4": (26, 24, 270), "dailyGift": (-22, -24, 180), "rebirth": (22, -10, 180),
+                  "index": (-24, -12, 90)}
         for pid, (cx, cz, front) in cells.items():
             yaw = yaw_for((0, -1), front)
             R = rot(yaw)
+            m = -1 if pid in TURNED else 1
             o = np.array([cx, 0, cz], float)
             info = {"plotId": f"Plot{pid}", "centre": [cx, 0, cz], "yaw": yaw, "front": list(front)}
             stands = []
             for k, lx, lz, lyaw, role in local:
+                if m < 0:
+                    lx, lz, lyaw = mirror[role]
                 p = R @ np.array([lx, 0, lz], float) + o
                 extra = {"palette": STAND_PALETTE} if role.startswith("stand") else {}
                 pc = self.add(k, p[0], 0, p[2], (lyaw + yaw) % 360, cls="M", plot=f"Plot{pid}", role=role, **extra)
@@ -352,21 +403,21 @@ class Hub:
             # pen fence (hub2): one P_PenFence_A_Lite ring (28 x 28, 8-stud gate gap and lintel on its front, four
             # planters, no Neon) instead of 11 F_Fence_8 panels and a gate: 544 tris a plot instead of 950. Its
             # colliders follow the ring and leave the gate open, so the gap is not an invisible wall.
-            p = R @ np.array([0, 0, 12.0]) + o
-            self.add("P_PenFence_A_Lite", p[0], 0, p[2], yaw, cls="M", plot=f"Plot{pid}", role="penFence",
-                     palette=STAND_PALETTE)
+            p = R @ np.array([0, 0, 12.0 * m]) + o
+            self.add("P_PenFence_A_Lite", p[0], 0, p[2], (yaw + (180 if m < 0 else 0)) % 360, cls="M", plot=f"Plot{pid}",
+                     role="penFence", palette=STAND_PALETTE)
             for sx, sz, sw, sd in ((-9, -1, 10, 1), (9, -1, 10, 1), (0, 25, 28, 1), (-13, 12, 1, 26), (13, 12, 1, 26)):
-                c = R @ np.array([sx, 2.5, sz]) + o
+                c = R @ np.array([sx, 2.5, sz * m]) + o
                 self.slab(c, np.abs(R) @ np.array([sw, 5, sd]), "prop", f"Plot{pid} pen fence")
-            pen = R @ np.array([0, 0, 12.0]) + o
+            pen = R @ np.array([0, 0, 12.0 * m]) + o
             info["pen"] = {"p": [round(pen[0]), 0, round(pen[2])], "size": [22, 1, 22], "note": "Pen part: the fenced lawn (pen floor top at y 0)"}
-            ss = R @ np.array([0, 0, -5.0]) + o
+            ss = R @ np.array([0, 0, -5.0 * m]) + o
             info["startSpawnZone"] = {"p": [round(ss[0]), 3, round(ss[2])], "size": [12, 6, 6], "yaw": 0,
                                       "note": "15 studs from the spawn pad, axis-aligned (spec 3.3)"}
             # hub2: the white P_PlotBorder kerbs went (they read as blank bars); the gardens between plots and the
             # stone paths now mark the plots
-            self.plot_path(pid, o, R, front)
-            t = R @ np.array([24, 0, 24.0]) + o
+            self.plot_path(pid, o, R, front, m)
+            t = R @ np.array([24, 0, 24.0 * m]) + o
             self.add("N_Tree_Puff_S_A", t[0], 0, t[2], 90 * (pid % 4), cls="L", plot=f"Plot{pid}")
             self.slab([t[0], 4, t[2]], [2, 8, 2], "prop", f"Plot{pid} tree trunk")
             plots[f"Plot{pid}"] = info

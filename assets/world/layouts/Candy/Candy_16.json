@@ -733,7 +733,7 @@
    "kit": "T_Terrace_Edge_Straight_A",
    "p": [
     -56.0,
-    -0.05,
+    -0.1,
     18.0
    ],
    "yaw": 0,
@@ -742,7 +742,7 @@
    "terrace": true,
    "nudge": [
     0.0,
-    -0.05,
+    -0.1,
     0.0
    ]
   },
@@ -1073,11 +1073,63 @@
    "role": "gateIn"
   },
   {
-   "kit": "T_Rock_Cliff_64_H8_C",
+   "kit": "T_Rock_CornerOut_H8_C",
    "p": [
-    -32.05,
+    -60.0,
     -5.0,
-    61.95
+    60.0
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "border",
+   "riser": true,
+   "palette": "Candy_D"
+  },
+  {
+   "kit": "T_Rock_LipOut_C",
+   "p": [
+    -60.0,
+    -1.0,
+    60.0
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "border",
+   "riser": true,
+   "palette": "Candy_D"
+  },
+  {
+   "kit": "T_Rock_Cliff_32_H8_C",
+   "p": [
+    -32.0,
+    -5.0,
+    62.0
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "border",
+   "riser": true,
+   "palette": "Candy_D"
+  },
+  {
+   "kit": "T_Rock_Lip_32_C",
+   "p": [
+    -32.0,
+    -1.0,
+    63.0
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "border",
+   "riser": true,
+   "palette": "Candy_D"
+  },
+  {
+   "kit": "T_Rock_Cliff_16_H8_C",
+   "p": [
+    -8.05,
+    -4.95,
+    62.05
    ],
    "yaw": 180,
    "solid": false,
@@ -1086,27 +1138,22 @@
    "palette": "Candy_D",
    "nudge": [
     -0.05,
-    0.0,
-    -0.05
+    0.05,
+    0.05
    ]
   },
   {
-   "kit": "T_Rock_Lip_64_C",
+   "kit": "T_Rock_Lip_16_C",
    "p": [
-    -32.05,
+    -8.0,
     -1.0,
-    62.9
+    63.0
    ],
    "yaw": 180,
    "solid": false,
    "class": "border",
    "riser": true,
-   "palette": "Candy_D",
-   "nudge": [
-    -0.05,
-    0.0,
-    -0.1
-   ]
+   "palette": "Candy_D"
   },
   {
    "kit": "T_Path_Straight_A",

@@ -156,10 +156,10 @@ t.test("difficulty: rarer and higher-island creatures take clearly more work", f
 	local rareStorm = shotsToTame("Rare", "Storm")
 	local legendStorm = shotsToTame("Legendary", "Storm")
 	print(string.format("    shots to tame at level 1: Common Meadow %.1f, Rare Meadow %.1f, Rare Storm %.1f, Legendary Storm %.1f", common, rareMeadow, rareStorm, legendStorm))
-	t.ok(common >= 2.5 and common <= 3.5, "a Common is about 3 shots")
+	t.ok(common >= 3.2 and common <= 4.5, "a Common is about 4 shots (design pass, 13 Dec)")
 	t.ok(rareMeadow > common, "Rare harder than Common")
 	t.ok(rareStorm > rareMeadow, "Storm harder than Meadow")
-	t.ok(legendStorm > rareStorm and legendStorm < 20, "Legendary hardest but still fair")
+	t.ok(legendStorm > rareStorm and legendStorm < 90, "Legendary hardest: a boss fight at level 1 power, but it ends")
 end)
 
 return t.finish()

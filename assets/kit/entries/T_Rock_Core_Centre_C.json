@@ -59,9 +59,9 @@
   "overBudget": false,
   "voxelCount": 1973170,
   "roles": [
-    "rock.dark",
-    "rock.dark.dark",
-    "rock.shade"
+    "cliff.dark",
+    "cliff.dark.dark",
+    "cliff.shade"
   ],
   "atlas": {
     "width": 1024,
@@ -92,8 +92,8 @@
   "collision": [],
   "collisionMode": "none",
   "collisionLimit": 12,
-  "geometryHash": "76dd37e001e3485a",
-  "glbHash": "a74d610c67070d76",
+  "geometryHash": "e0f35a3676836045",
+  "glbHash": "8445ad04a95be7a1",
   "textureHash": {},
   "spec": {},
   "sockets": null,
@@ -101,8 +101,8 @@
     "glb": "assets/kit/meshes/T_Rock_Core_Centre_C.glb"
   },
   "timings": {
-    "build": 0.35,
-    "mesh": 0.99,
+    "build": 0.733,
+    "mesh": 2.043,
     "bake": 0.0,
     "render": 0.0
   }

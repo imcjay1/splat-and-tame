@@ -24,6 +24,7 @@
     "storm",
     "candy_c",
     "candy_d",
+    "candy_e",
     "crystal_b",
     "meadow_a",
     "storm_c"
@@ -57,10 +58,10 @@
   "overBudget": false,
   "voxelCount": 1613,
   "roles": [
+    "cliff",
+    "cliff.light",
     "grass",
     "leaf.shade",
-    "rock",
-    "rock.light",
     "stone"
   ],
   "atlas": {
@@ -92,8 +93,8 @@
   "collision": [],
   "collisionMode": "none",
   "collisionLimit": 12,
-  "geometryHash": "87c8077005da22b6",
-  "glbHash": "1e26f3f1302f1adf",
+  "geometryHash": "8e92785079b350a7",
+  "glbHash": "658d0a0ad69cde43",
   "textureHash": {},
   "spec": {},
   "sockets": null,
@@ -101,7 +102,7 @@
     "glb": "assets/kit/meshes/T_Rock_Fragment_M_A.glb"
   },
   "timings": {
-    "build": 0.005,
+    "build": 0.001,
     "mesh": 0.001,
     "bake": 0.0,
     "render": 0.0

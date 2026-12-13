@@ -23,7 +23,6 @@
     "crystal",
     "storm",
     "candy_c",
-    "candy_e",
     "crystal_a",
     "crystal_b",
     "meadow_a",
@@ -58,8 +57,8 @@
   "overBudget": false,
   "voxelCount": 224,
   "roles": [
+    "cliff.light",
     "grass",
-    "rock.light",
     "stone"
   ],
   "atlas": {
@@ -91,8 +90,8 @@
   "collision": [],
   "collisionMode": "none",
   "collisionLimit": 12,
-  "geometryHash": "455a118817265bbc",
-  "glbHash": "4c9f5453fc5751f9",
+  "geometryHash": "81babeebf08ecbf2",
+  "glbHash": "fdc183fb665f2e9b",
   "textureHash": {},
   "spec": {},
   "sockets": null,

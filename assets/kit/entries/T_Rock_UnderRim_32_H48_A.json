@@ -22,8 +22,7 @@
     "meadow",
     "candy",
     "crystal",
-    "storm",
-    "hub"
+    "storm"
   ],
   "voxelSize": 1.0,
   "voxels": [
@@ -54,10 +53,10 @@
   "overBudget": false,
   "voxelCount": 44755,
   "roles": [
-    "rock",
-    "rock.dark",
-    "rock.dark.dark",
-    "rock.shade"
+    "cliff",
+    "cliff.dark",
+    "cliff.dark.dark",
+    "cliff.shade"
   ],
   "atlas": {
     "width": 1024,
@@ -88,8 +87,8 @@
   "collision": [],
   "collisionMode": "none",
   "collisionLimit": 12,
-  "geometryHash": "ece2ed13a121de1f",
-  "glbHash": "d8d9055c2259371f",
+  "geometryHash": "53244e1f63e453db",
+  "glbHash": "5dba2077daca0316",
   "textureHash": {},
   "spec": {},
   "sockets": null,
@@ -97,8 +96,8 @@
     "glb": "assets/kit/meshes/T_Rock_UnderRim_32_H48_A.glb"
   },
   "timings": {
-    "build": 0.029,
-    "mesh": 0.039,
+    "build": 0.007,
+    "mesh": 0.01,
     "bake": 0.0,
     "render": 0.0
   }
