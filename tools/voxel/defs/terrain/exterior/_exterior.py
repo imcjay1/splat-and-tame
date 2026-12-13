@@ -866,40 +866,9 @@ def build_stalactites(g: VoxelGrid, ctx):
 
 
 def build_fragment(g: VoxelGrid, ctx):
-    """Floating rock fragment: a turfed top over a lumpy body that tapers to a point or two; dangling root strands."""
-    var = ctx.params.get("variant", "A")
-    W, H, D = g.shape
-    rng = np.random.default_rng(ctx.seed)
-    sol = np.zeros(g.shape, bool)
-    top = H - 1
-    cap_h = max(2, H // 8)
-    X = np.arange(W)[:, None] + 0.5
-    Z = np.arange(D)[None, :] + 0.5
-    ang = np.arctan2(Z - D / 2, X - W / 2)
-    ph = rng.uniform(0, 6.3, 2)
-    R = W / 2 - 0.5
-    for y in range(H):
-        k = top - y
-        k = k - (k % 2) if k >= cap_h else k
-        if k < cap_h:
-            r = R * (0.86 + 0.14 * k / cap_h)
-        else:
-            f = (k - cap_h) / (H - cap_h)
-            r = R * (1 - f) ** 0.75
-        rr = r * (1 + 0.16 * np.sin(3 * ang + ph[0]) + 0.1 * np.sin(5 * ang + ph[1]))
-        sol[:, y, :] |= np.hypot(X - W / 2, Z - D / 2) <= rr
-    if var == "B":  # a second, shorter point
-        spike(sol, W * 0.32, D * 0.62, top - cap_h, int(H * 0.45), W * 0.2, rng, band=4, ledge=0.6)
-    g.fill(sol, "rock")
-    paint_rock(g, H, ctx.seed, ledge_cells=None, crack_n=2, stain=0.03, depth0=4.0, moss_top=3, snap=2)
-    t = g.exposed_top()
-    g.fill(t & (g.Y >= top - 1), "grass")
-    # turf spills over the rim of the cap
-    side = g.exposed_side()
-    sp = side & (g.Y >= top - 1 - 2) & (noise.hash3(g.X, 0 * g.Y, g.Z, ctx.seed + 3) < 0.55)
-    g.fill(sp, "grass")
-    if not SHARED:
-        g.speckle(g.is_("grass"), "grass.light", 0.2, seed=ctx.seed + 4)
+    """Floating rock fragment (kit/under3): four shapes, see _underside_families.build_fragment."""
+    import _underside_families
+    return _underside_families.build_fragment(g, ctx)
 
 
 # ---- 4. family dressing (0.5-stud tier) ---------------------------------------------------------------------------
@@ -985,7 +954,11 @@ def build_hang(g: VoxelGrid, ctx, family: str):
 
 def build_under_hang(g: VoxelGrid, ctx, family: str):
     """Underside cluster, hung from a lobe or core tip: roots tangle (meadow), crystal cluster with glowing tips
-    (crystal), candy drips (candy) or slate shards with rain (storm)."""
+    (crystal), candy drips (candy) or slate shards with rain (storm). (kit/under3: roots are the clustered tangle in
+    _underside_families.build_root_tangle.)"""
+    if family == "roots":
+        import _underside_families
+        return _underside_families.build_root_tangle(g, ctx)
     var = ctx.params.get("variant", "A")
     W, H, D = g.shape
     rng = np.random.default_rng(ctx.seed)

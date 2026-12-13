@@ -117,8 +117,8 @@ for size, (W, H) in (("S", (16, 24)), ("M", (28, 44))):
 for size, (W, H) in (("S", (8, 10)), ("M", (16, 18)), ("L", (24, 28))):
     DEFS.append(dict(
         name=f"T_Rock_Fragment_{size}",
-        doc=f"Floating rock fragment {size}: a turfed cap over a lumpy body that tapers to a point (B: two points).",
-        tags='["terrain", "exterior", "floating"]', voxel=1.0, size=(W, H, W), variants=AB,
+        doc=f"Floating rock fragment {size}: A turfed cone, B twin point, C broken slab, D leaning shard.",
+        tags='["terrain", "exterior", "floating"]', voxel=1.0, size=(W, H, W), variants='{"A": {}, "B": {}, "C": {}, "D": {}}',
         budget={"S": 400, "M": 900, "L": 2000}[size], extra="", call='X.build_fragment(g, ctx)'))
 for fam, title in (("Roots", "roots and leafy vines (Meadow)"), ("Icicles", "a snow pad with icicles (Crystal)"),
                    ("Drips", "icing and chocolate drips with sprinkles (Candy)"),

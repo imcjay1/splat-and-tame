@@ -242,27 +242,15 @@ class Hub:
             v = pick.pick(ext["variants"])
             put(ext["corner_out"].format(h=H, v=v), p[0], top - H, p[1], cyaw, "bluff")
             put(ext["lip_out"].format(v=v), p[0], f - X.LIP_DROP, p[1], cyaw, "bluff")
-        # under the rim: corner lobes, then 64 + 64 + 32 along each side; their inner edges meet the mass at +-80
-        LH = 48
+        # (kit/under3) under the rim: the hub's own belly (T_Rock_Belly_Hub_*, 2 x 2 cells of 152, yaw 0) hangs from
+        # the cliffs' bottoms: an irregular rock lip that sweeps in to an off-centre keel and three boulder lobes
+        # (replaces the ring of rim lobes and T_Rock_Mass_XL, whose square stepped rings read as a ziggurat and
+        # whose corners showed the ground tiles from below)
         ltop = top - H
-        for (sx, sz) in ((-1, -1), (1, -1), (1, 1), (-1, 1)):
-            e1, e2 = (0, sz), (sx, 0)
-            cyaw = yaw_two((0, -1), (-1, 0), e1, e2)
-            cp = np.array([sx * 144.0, sz * 144.0])
-            p = cp - np.array(e1, float) * 28 - np.array(e2, float) * 28
-            put(f"T_Rock_UnderRimOut_H{LH}_{pick.pick(ext['variants'])}", p[0], ltop - LH, p[1], cyaw, "underside")
-        for e, (dx, dz) in (("N", (0, -1)), ("S", (0, 1)), ("W", (-1, 0)), ("E", (1, 0))):
-            out = np.array([dx, dz], float)
-            along = np.array([0.0, 1.0]) if dx else np.array([1.0, 0.0])
-            yaw = yaw_for((0, -1), (dx, dz))
-            a = -80
-            for w in (64, 32, 64):
-                bp = out * 144 + along * (a + w / 2)
-                p = bp - out * 28
-                put(f"T_Rock_UnderRim_{w}_H{LH}_{pick.pick(ext['variants'])}", p[0], ltop - LH, p[1], yaw, "underside")
-                a += w
-        mk = "T_Rock_Mass_XL_B"
-        put(mk, 0, ltop + 0.5 - meta(mk)["footprintStuds"][1] + 0, 0, 90, "underside")
+        for j in range(2):
+            for i in range(2):
+                k = f"T_Rock_Belly_Hub_R{j}C{i}"
+                put(k, -76 + 152 * i, ltop - meta(k)["footprintStuds"][1], -76 + 152 * j, 0, "underside")
 
     def build(self):
         HALF, PLAZA = 144, 48
