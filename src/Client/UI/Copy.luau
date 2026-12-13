@@ -492,6 +492,12 @@ Copy.petCodeToKey = { NoSlot = "PetNoSlot", Invalid = "PetInvalid", RateLimited 
 Copy.stageEggCodeToKey = { Locked = "TravelStageLocked", NotEnoughCoins = "NotEnoughCoins", OutOfStock = "OutOfStock", PenFull = "PenFull", TooFar = "StageEggTooFar", Invalid = "StageEggTooFar", Busy = "Busy", RateLimited = "RateLimited" }
 
 -- Fill {placeholders}. fmt(name, value) -> string lets the caller abbreviate numbers per field.
+-- Words the blaster floats over a creature (Blaster/CombatCopy reads these).
+Copy.combat = {
+	dodged = "Dodged",
+	crit = "Crit",
+}
+
 -- Pass 4: locked features (Locks.luau) and the notification stack (Notify.luau).
 Copy.locks = {
 	locked = "Locked",

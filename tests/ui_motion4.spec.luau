@@ -463,4 +463,21 @@ t.test("side notices merge by key, cap, expire and are rate-limited", function()
 	t.eq(NotifyStack.sideY(2), NotifyStack.config.sideRowH + NotifyStack.config.sideGap)
 end)
 
+t.test("HUD entrance: a block scaled about its centre stays centred, and the stagger is short", function()
+	local dx, dy = M.centrePivot(200, 80, 0.7)
+	t.near(dx, 30, 1e-9); t.near(dy, 12, 1e-9)
+	-- the scaled box (140 x 56 at +30, +12) has the same centre as the resting box
+	t.near(dx + 200 * 0.7 / 2, 100, 1e-9); t.near(dy + 80 * 0.7 / 2, 40, 1e-9)
+	local zx, zy = M.centrePivot(200, 80, 1)
+	t.eq(zx, 0); t.eq(zy, 0)
+	local E = M.hudEntrance
+	t.ok(E.from > 0.5 and E.from < 1)
+	t.ok(5 * E.step + E.dur <= 0.8, "six blocks are all in within 0.8 s")
+end)
+
+t.test("combat words live in the UI copy tables", function()
+	local Copy = require("../src/Client/UI/Copy")
+	t.eq(Copy.combat.dodged, "Dodged"); t.eq(Copy.combat.crit, "Crit")
+end)
+
 return t.finish()
