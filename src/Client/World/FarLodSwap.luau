@@ -2,8 +2,9 @@
 -- Client side of the island far LOD (tools/voxel/README.md "Island far LOD"). The far meshes live out of the world
 -- in ReplicatedStorage.WorldLod.<IslandId> (BuildStages.buildFarLod), so Edit mode and the server never draw them.
 -- Here each one is cloned into a client-only Workspace folder and parented in only while the camera is beyond the
--- hide distance. While an island's far mesh is in, that island's own detail (Stages, Shell except Underside,
--- Landmark) is hidden locally with LocalTransparencyModifier: set once on the swap, and on parts that stream in
+-- hide distance. While an island's far mesh is in, that island's own detail (Stages, the Shell's massif cells and
+-- chunks, Landmark; never Shell.Rim or Shell.Underside, the island's outside) is hidden locally with
+-- LocalTransparencyModifier: set once on the swap, and on parts that stream in
 -- afterwards (DescendantAdded), so the far mesh and the detail never draw together and z-fight. When the far mesh
 -- goes, the detail comes back. LandmarkFar is the mirror image: shown with the far mesh, hidden near the island
 -- once the Landmark has streamed in. Checked twice a second. Roblox runtime; the rules are in FarLodLogic.

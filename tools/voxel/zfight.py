@@ -580,6 +580,125 @@ def describe(c: dict) -> str:
             f"{c['a'].label()} vs {c['b'].label()}")
 
 
+# ---------------------------------------------------------------- the far mesh against what stays drawn
+# From afar FarLodSwap shows FarLod_<Island> and hides the stages, the massif cells and the Landmark; the rim (role
+# "bluff"), the rest of the shell and LandmarkFar stay drawn. Two ways that goes wrong:
+#   overlap  a far-mesh face coplanar with one of those (z-fighting from the hub);
+#   gap      an outer edge of the far mesh with no rim under it, or a rim whose top is below the bottom of the far
+#            mesh's skirt there: a band of sky between the far mesh and the island's side (13 Dec 2026, H32 and H48
+#            rims with a 24-stud skirt).
+
+FAR_GAP_STEP = 4  # studs between samples along the far mesh's outer edge
+
+
+def far_scene(island: str, index: dict) -> list[Placed]:
+    """The far mesh plus every piece drawn with it, island-local; [] when FarLod_<Island> is not built."""
+    kid = f"FarLod_{island}"
+    e = index.get(kid)
+    if not e or not os.path.exists(os.path.join(kit.REPO, (e.get("files") or {}).get("glb") or "-")):
+        return []
+    out = [Placed(kid, [0, 0, 0], 0, "farlod", "farlod", 0)]
+    for pc in island_scene(island):
+        if pc.owner == "shell" or (pc.owner == "massif" and (pc.raw or {}).get("role") in RIM_ROLES):
+            out.append(pc)
+    a = _assembly(island)
+    if a and (a.get("far") or {}).get("kit"):
+        pl = a.get("placement") or {}
+        out.append(Placed(a["far"]["kit"], pl.get("islandLocal") or [0, 0, 0], pl.get("yaw", 0), "landmarkFar", "far", 0))
+    return out
+
+
+RIM_ROLES = {"bluff"}
+
+
+def _aabb(pc: Placed, index: dict):
+    e = index.get(pc.kid) or {}
+    parts = e.get("parts") or []
+    if not parts:
+        return None
+    lo = np.min([np.array(q["centre"]) - np.array(q["size"]) / 2 for q in parts], axis=0)
+    hi = np.max([np.array(q["centre"]) + np.array(q["size"]) / 2 for q in parts], axis=0)
+    c = np.array([[lo[0], lo[2]], [hi[0], lo[2]], [lo[0], hi[2]], [hi[0], hi[2]]])
+    R = _rot(pc.yaw)
+    xz = c @ np.array([[R[0, 0], R[2, 0]], [R[0, 2], R[2, 2]]])
+    return (np.array([xz[:, 0].min(), lo[1], xz[:, 1].min()]) + pc.p, np.array([xz[:, 0].max(), hi[1], xz[:, 1].max()]) + pc.p)
+
+
+def far_issues(island: str, index: dict | None = None) -> list[dict]:
+    """Overlaps and gaps between the far mesh and what is drawn with it: [{kind, centre, text}]."""
+    index = index or kit.all_entries(include_examples=True)
+    sc = far_scene(island, index)
+    if not sc:
+        return []
+    out = []
+    for c in conflicts(sc, index):
+        if "farlod" in (c["a"].owner, c["b"].owner):
+            out.append({"kind": "overlap", "centre": c["centre"], "text": describe(c)})
+    # gap: sample the far mesh's outer edges (top quads, from the GLB) just outside, against the rim boxes
+    e = index[f"FarLod_{island}"]
+    g = glb.read(os.path.join(kit.REPO, e["files"]["glb"]))
+    m = g["meshes"][0]
+    tri = m["positions"][m["indices"].reshape(-1, 3)]
+    up = m["normals"][m["indices"].reshape(-1, 3)[:, 0], 1] > 0.9
+    tops = tri[up]
+    side = tri[~up]
+    sn = m["normals"][m["indices"].reshape(-1, 3)[~up, 0]]
+    walls = []  # (axis 0 or 2, plane, along lo, along hi, bottom y)
+    for t, n in zip(side, sn):
+        ax = 0 if abs(n[0]) > 0.9 else 2
+        o = 2 - ax
+        walls.append((ax, float(t[:, ax].mean()), float(t[:, o].min()), float(t[:, o].max()), float(t[:, 1].min())))
+    W = np.array(walls) if walls else np.zeros((0, 5))
+
+    def skirt_bottom(ax, plane, along, top):
+        sel = (W[:, 0] == ax) & (np.abs(W[:, 1] - plane) < 0.01) & (W[:, 2] <= along + 1e-6) & (along <= W[:, 3] + 1e-6)
+        return float(W[sel, 4].min()) if sel.any() else top
+    rects = {}
+    for t in tops:
+        k = (round(float(t[:, 0].min()), 3), round(float(t[:, 2].min()), 3), round(float(t[:, 0].max()), 3),
+             round(float(t[:, 2].max()), 3), round(float(t[0, 1]), 3))
+        rects[k] = True
+    rim = [b for b in (_aabb(pc, index) for pc in sc if pc.owner == "massif") if b is not None]
+    rlo = np.array([b[0] for b in rim]) if rim else np.zeros((0, 3))
+    rhi = np.array([b[1] for b in rim]) if rim else np.zeros((0, 3))
+    cover = [(x0, z0, x1, z1) for (x0, z0, x1, z1, _) in rects]
+
+    def covered(x, z):
+        return any(a - 1e-6 <= x <= c + 1e-6 and b - 1e-6 <= z <= d + 1e-6 for a, b, c, d in cover)
+    for (x0, z0, x1, z1, y) in rects:
+        for side in ("W", "E", "N", "S"):
+            if side in "WE":
+                xs = x0 if side == "W" else x1
+                pts = [(xs, z) for z in np.arange(z0 + FAR_GAP_STEP / 2, z1, FAR_GAP_STEP)]
+                d = (-1, 0) if side == "W" else (1, 0)
+            else:
+                zs = z0 if side == "N" else z1
+                pts = [(x, zs) for x in np.arange(x0 + FAR_GAP_STEP / 2, x1, FAR_GAP_STEP)]
+                d = (0, -1) if side == "N" else (0, 1)
+            for (px, pz) in pts:
+                if covered(px + d[0] * 0.5, pz + d[1] * 0.5):
+                    continue  # another top quad continues there: not an outer edge
+                qx, qz = px + d[0] * 1.0, pz + d[1] * 1.0
+                inside = (rlo[:, 0] <= qx) & (qx <= rhi[:, 0]) & (rlo[:, 2] <= qz) & (qz <= rhi[:, 2])
+                top = float(rhi[inside, 1].max()) if inside.any() else None
+                bottom = skirt_bottom(0, px, pz, y) if side in "WE" else skirt_bottom(2, pz, px, y)
+                if top is None or top < bottom - 0.01:
+                    out.append({"kind": "gap", "centre": [round(qx, 2), round(y, 2), round(qz, 2)],
+                                "text": f"far mesh edge at {[round(qx, 1), round(y, 2), round(qz, 1)]}: "
+                                        + ("no rim under it" if top is None else
+                                           f"rim top {top:g} below the skirt bottom {bottom:g}")})
+    return out
+
+
+_far_cache: dict = {}
+
+
+def island_far_issues(island: str, index: dict | None = None) -> list[dict]:
+    if island not in _far_cache:
+        _far_cache[island] = far_issues(island, index)
+    return _far_cache[island]
+
+
 def main():
     import argparse
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -602,6 +721,15 @@ def main():
             kinds[kind(c)] += 1
         ks = ", ".join(f"{k} {v}" for k, v in sorted(kinds.items()))
         print(f"{isl:8} {len(found):5} conflicts  ({ks or 'none'})")
+        if isl != "Hub":
+            far = island_far_issues(isl, index)
+            nk = defaultdict(int)
+            for f in far:
+                nk[f["kind"]] += 1
+            print(f"         far mesh: {nk['overlap']} overlaps, {nk['gap']} gaps"
+                  + ("" if far_scene(isl, index) else " (FarLod not built: build.py farlod)"))
+            for f in far[:a.list]:
+                print("    " + f["text"])
         if isl != "Hub" and found:
             per = by_stage(isl, found)
             print("         " + ", ".join(f"{s.split('_')[-1]}:{len(v)}" for s, v in sorted(per.items())))

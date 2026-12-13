@@ -4,8 +4,9 @@
 --     Collision (invisible Parts, WorldGround or WorldProp), Functional (Model, Persistent: StageZone, SpawnZone,
 --     Waypoint, Gate with Barrier and Sign, Chest, EggAltar, Stands, BouncePad, GliderPad, AlphaSpot, FlockNest,
 --     Summit) with the World tags and attributes;
---   Workspace.Islands.<IslandId>.Shell    Underside (Persistent), one Atomic Model per massif cell, and the island's
---     chunks (massif cells laid out like stages: Art quadrants and Collision, no StageZone);
+--   Workspace.Islands.<IslandId>.Shell    Underside and Rim (Persistent: the island's outside, seen from the hub; Rim
+--     holds the role "bluff" pieces), one Atomic Model per massif cell, and the island's chunks (massif cells laid
+--     out like stages: Art quadrants and Collision, no StageZone);
 --   Workspace.Islands.<IslandId>.Landmark (Atomic) and LandmarkFar (Persistent) from the landmark assembly;
 --   ReplicatedStorage.WorldLod.<IslandId> the island's coarse far mesh (build.py farlod <Island>), kept out of
 --     Workspace so Edit mode never draws it over the island; the client clones it in from afar (FarLodSwap);
@@ -833,15 +834,25 @@ function BuildStages.buildShell(islandId: string, force: boolean?): (Model?, any
 	local cells: { [string]: Model } = {}
 	local boxes: { Box } = {}
 	local col = newFolder("Collision", shell)
+	-- the rim (role "bluff": rim cliffs, lips, corners, hangs; no collision) is the island's outside, seen from the
+	-- hub: Persistent in Shell.Rim, drawn with the far mesh (FarLodSwap hides the stages and massif cells instead)
+	local rim: Model? = nil
 	for i, pc in d.massif or {} do
 		local cx, cz = math.floor(pc.p[1] / CELL), math.floor(pc.p[3] / CELL)
 		local key = string.format("Massif_%d_%d", cx, cz)
-		if not cells[key] then
+		if pc.role == "bluff" then
+			if not rim then
+				rim = newModel("Rim", shell, Enum.ModelStreamingMode.Persistent)
+				;(rim :: Model).WorldPivot = origin
+			end
+			key = ""
+		end
+		if key ~= "" and not cells[key] then
 			cells[key] = newModel(key, shell, Enum.ModelStreamingMode.Atomic)
 			cells[key].WorldPivot = origin * CFrame.new(cx * CELL + CELL / 2, 0, cz * CELL + CELL / 2)
 		end
 		local cf = origin * CFrame.new(v3(pc.p)) * CFrame.Angles(0, math.rad(pc.yaw or 0), 0)
-		spawnPiece(pc.kit, paletteKey(pc.palette) or pal, cf, cells[key], pc.est, "border")
+		spawnPiece(pc.kit, paletteKey(pc.palette) or pal, cf, if key == "" then rim :: Model else cells[key], pc.est, "border")
 		stats.pieces += 1
 		if pc.boxes then
 			for _, b in S().kitLoader.collisionBoxes(S().manifest, pc.kit, cf) do
