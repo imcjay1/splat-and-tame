@@ -1379,6 +1379,18 @@
    "class": "XL"
   },
   {
+   "kit": "X_GlassBridge_32_A",
+   "p": [
+    0.0,
+    3.0,
+    -26.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "XL",
+   "note": "glass bridge over the gully"
+  },
+  {
    "kit": "X_Crystal_M_A",
    "p": [
     -28.0,
@@ -1504,66 +1516,60 @@
    "p": [
     -3.0,
     0.0,
-    37.0
+    45.0
    ],
    "yaw": 90,
    "solid": false,
    "class": "L"
   },
   {
-   "kit": "X_FrostPine_M_B",
+   "kit": "X_FrostPine_M_A",
    "p": [
-    13.0,
+    -9.0,
     0.0,
-    47.0
+    29.0
    ],
-   "yaw": 270,
+   "yaw": 90,
    "solid": false,
    "class": "L"
   },
   {
    "kit": "X_FrostPine_M_A",
    "p": [
-    -17.0,
+    11.0,
     0.0,
-    29.0
+    47.0
    ],
-   "yaw": 270,
+   "yaw": 180,
    "solid": false,
    "class": "L"
   },
   {
-   "kit": "X_CrystalBush_A",
-   "p": [
-    -24.0,
-    0.0,
-    21.0
-   ],
-   "yaw": 270,
-   "solid": false,
-   "class": "M"
-  },
-  {
    "kit": "X_Crystal_S_A",
    "p": [
-    30.0,
-    8.0,
-    -38.0
+    15.0,
+    0.0,
+    37.0
    ],
-   "yaw": 270,
-   "solid": true,
+   "yaw": 0,
+   "solid": false,
    "class": "L"
   },
   {
    "kit": "X_Crystal_S_B",
    "p": [
     -9.0,
-    0.0,
-    -32.0
+    -0.05,
+    -31.95
    ],
    "yaw": 0,
    "solid": true,
-   "class": "L"
+   "class": "L",
+   "nudge": [
+    0.0,
+    -0.05,
+    0.05
+   ]
   },
   {
    "kit": "X_Crystal_S_A",
@@ -1579,9 +1585,9 @@
   {
    "kit": "X_Crystal_S_A",
    "p": [
-    23.0,
+    25.0,
     8.0,
-    -47.0
+    -44.0
    ],
    "yaw": 270,
    "solid": true,
@@ -1590,12 +1596,12 @@
   {
    "kit": "X_Crystal_S_A",
    "p": [
-    11.0,
-    0.0,
-    -31.0
+    -23.0,
+    8.0,
+    -32.0
    ],
    "yaw": 180,
-   "solid": false,
+   "solid": true,
    "class": "L"
   }
  ],
@@ -1657,11 +1663,53 @@
    "note": "chest"
   },
   {
+   "tag": "ground",
+   "c": [
+    0.0,
+    7.0,
+    -26.0
+   ],
+   "s": [
+    32.0,
+    2.0,
+    12.0
+   ],
+   "note": "glass bridge over the gully: deck"
+  },
+  {
+   "tag": "prop",
+   "c": [
+    0.0,
+    10.5,
+    -32.75
+   ],
+   "s": [
+    32.0,
+    5.0,
+    1.5
+   ],
+   "note": "glass bridge over the gully: rail"
+  },
+  {
+   "tag": "prop",
+   "c": [
+    0.0,
+    10.5,
+    -19.25
+   ],
+   "s": [
+    32.0,
+    5.0,
+    1.5
+   ],
+   "note": "glass bridge over the gully: rail"
+  },
+  {
    "tag": "prop",
    "c": [
     -3.0,
     6.0,
-    37.0
+    45.0
    ],
    "s": [
     2.0,
@@ -1673,23 +1721,23 @@
   {
    "tag": "prop",
    "c": [
-    13.0,
+    -9.0,
     6.0,
-    47.0
+    29.0
    ],
    "s": [
     2.0,
     12.0,
     2.0
    ],
-   "note": "X_FrostPine_M_B"
+   "note": "X_FrostPine_M_A"
   },
   {
    "tag": "prop",
    "c": [
-    -17.0,
+    11.0,
     6.0,
-    29.0
+    47.0
    ],
    "s": [
     2.0,
@@ -1843,6 +1891,22 @@
    ],
    "yaw": 90
   },
+  "bridges": [
+   {
+    "from": [
+     -16.0,
+     8,
+     -26
+    ],
+    "to": [
+     16.0,
+     8,
+     -26
+    ],
+    "width": 12,
+    "kit": "X_GlassBridge_32_A"
+   }
+  ],
   "fallBarriers": [
    {
     "c": [

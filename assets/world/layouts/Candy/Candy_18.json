@@ -1465,16 +1465,16 @@
    ]
   },
   {
-   "kit": "T_Bridge_Rope_32_A",
+   "kit": "C_WaferBridge_32_A",
    "p": [
     0.0,
-    3.0,
+    7.0,
     -24.0
    ],
    "yaw": 0,
    "solid": false,
    "class": "XL",
-   "note": "rope bridge over the path"
+   "note": "wafer bridge over the path"
   },
   {
    "kit": "C_CupcakeTower_B",
@@ -1706,12 +1706,17 @@
    "kit": "C_Lollipop_M_B",
    "p": [
     -12.0,
-    0.0,
+    -0.05,
     -16.0
    ],
    "yaw": 0,
    "solid": false,
-   "class": "L"
+   "class": "L",
+   "nudge": [
+    0.0,
+    -0.05,
+    0.0
+   ]
   },
   {
    "kit": "C_Lollipop_M_C",
@@ -2007,43 +2012,43 @@
    "tag": "ground",
    "c": [
     0.0,
-    11.5,
+    11.0,
     -24.0
    ],
    "s": [
     32.0,
-    1.0,
-    8.0
+    2.0,
+    12.0
    ],
-   "note": "rope bridge deck (piece groundY 9, origin y 3)"
+   "note": "wafer bridge over the path: deck"
   },
   {
    "tag": "prop",
    "c": [
     0.0,
-    14.0,
-    -27.5
+    14.5,
+    -30.75
    ],
    "s": [
     32.0,
-    4.0,
-    1.0
+    5.0,
+    1.5
    ],
-   "note": "rope bridge rail"
+   "note": "wafer bridge over the path: rail"
   },
   {
    "tag": "prop",
    "c": [
     0.0,
-    14.0,
-    -20.5
+    14.5,
+    -17.25
    ],
    "s": [
     32.0,
-    4.0,
-    1.0
+    5.0,
+    1.5
    ],
-   "note": "rope bridge rail"
+   "note": "wafer bridge over the path: rail"
   },
   {
    "tag": "prop",
@@ -2205,6 +2210,22 @@
    ],
    "yaw": 0
   },
+  "bridges": [
+   {
+    "from": [
+     -16.0,
+     12,
+     -24
+    ],
+    "to": [
+     16.0,
+     12,
+     -24
+    ],
+    "width": 12,
+    "kit": "C_WaferBridge_32_A"
+   }
+  ],
   "waypoint": [
    -30,
    0.0,

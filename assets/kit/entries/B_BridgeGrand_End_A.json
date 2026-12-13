@@ -1,0 +1,142 @@
+{
+  "name": "B_BridgeGrand_End_A",
+  "kitId": "B_BridgeGrand_End_A",
+  "def": "tools/voxel/defs/structures/B_BridgeGrand_End.py",
+  "variant": "A",
+  "group": "structures",
+  "category": "prop",
+  "example": false,
+  "tier": "S",
+  "texture": "unique",
+  "textureReason": "over budget with the area atlas",
+  "sharedTris": 2692,
+  "tags": [
+    "bridge",
+    "deck"
+  ],
+  "solid": false,
+  "island": "meadow",
+  "palettes": [
+    "meadow",
+    "hub"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    32,
+    46,
+    48
+  ],
+  "span": 48,
+  "footprintStuds": [
+    16.0,
+    23.0,
+    24.0
+  ],
+  "meshSizeStuds": [
+    16.0,
+    22.0,
+    24.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -11.0,
+    -0.0
+  ],
+  "groundY": 10.0,
+  "closedSides": [],
+  "tris": 1566,
+  "budget": 2200,
+  "overBudget": false,
+  "voxelCount": 13854,
+  "roles": [
+    "bark",
+    "bark.dark",
+    "bark.light",
+    "bark.shade",
+    "glow",
+    "metal",
+    "path",
+    "path.shade",
+    "stone",
+    "stone.light",
+    "wood",
+    "wood.dark",
+    "wood.light",
+    "wood.shade"
+  ],
+  "atlas": {
+    "width": 1024,
+    "height": 512,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "B_BridgeGrand_End_A",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 1550,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        16.0,
+        22.0,
+        24.0
+      ],
+      "centre": [
+        0.0,
+        11.0,
+        0.0
+      ],
+      "colour": null
+    },
+    {
+      "name": "B_BridgeGrand_End_A_Glow",
+      "material": "Neon",
+      "textured": false,
+      "tris": 16,
+      "transparency": 0.0,
+      "role": "glow",
+      "size": [
+        1.0,
+        1.0,
+        21.0
+      ],
+      "centre": [
+        -6.0,
+        20.5,
+        0.0
+      ],
+      "colour": {
+        "meadow": "#FFE9A0",
+        "hub": "#FFE9A0"
+      }
+    }
+  ],
+  "collision": [],
+  "collisionMode": "layout",
+  "collisionLimit": 12,
+  "geometryHash": "d577b1c53e1b1be7",
+  "glbHash": "58395d2566ec4645",
+  "textureHash": {
+    "meadow": "1c4287e8202b1105",
+    "hub": "638793cc83020d9d"
+  },
+  "spec": {},
+  "sockets": {
+    "deckTopStuds": 10,
+    "mouthStuds": 16,
+    "landFace": "-X",
+    "jointFace": "+X"
+  },
+  "files": {
+    "glb": "assets/kit/meshes/B_BridgeGrand_End_A.glb",
+    "texture:meadow": "assets/kit/textures/B_BridgeGrand_End_A__meadow.png",
+    "texture:hub": "assets/kit/textures/B_BridgeGrand_End_A__hub.png"
+  },
+  "timings": {
+    "build": 0.046,
+    "mesh": 0.078,
+    "bake": 0.219,
+    "render": 0.0
+  }
+}

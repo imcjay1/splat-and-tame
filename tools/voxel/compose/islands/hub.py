@@ -27,6 +27,8 @@ PATH_PALETTE = "Meadow"  # T_Path_Straight_B and T_Path_Corner_B both have meado
 # under it and one great hanging mass under the middle, in the hub palette, all in the shell (Persistent, no
 # collision). False keeps the old H24 cliffs and underside chunks.
 HUB_EXTERIOR = True
+BRIDGE_WALK = 20   # Puff Bridge walkable width between the rails (bridges4)
+BRIDGE_MOUTH = 16  # between the gate posts at each end: the hub and Meadow rim lip openings, x 40 to 56
 UPGRADES = os.path.join(os.path.dirname(LAYOUTS), "..", "..", "src", "Shared", "Config", "Upgrades.luau")
 
 
@@ -286,6 +288,23 @@ class Hub:
                 k = f"T_Rock_Belly_Hub_R{j}C{i}"
                 put(k, -76 + 152 * i, ltop - meta(k)["footprintStuds"][1], -76 + 152 * j, 0, "underside")
 
+    # ---- Puff Bridge (world/bridges4, 13 Dec 2026; owned by the bridge builder) ----
+    def puff_bridge(self):
+        """Puff Bridge to Meadow_01 (z -144 to -240 at x = +48): B_BridgeGrand_End at both ends (gate posts and
+        lanterns, a 16-stud mouth that matches the rim lip openings), two B_BridgeGrand_32 spans between them: 20
+        studs walkable between the rails. Art is solid false; collision is ONE flat deck slab (top y 0, flush with the
+        plaza and Meadow_01's floor), a rail box each side and a box per gate post (validate_layout bridge-deck)."""
+        y = -10  # the kits' deck top is 10 studs above their anchor
+        self.add("B_BridgeGrand_End_A", 48, y, -152, 90, cls="detail", role="bridge")
+        for z in (-176, -208):
+            self.add("B_BridgeGrand_32_A", 48, y, z, 90, cls="detail", role="bridge")
+        self.add("B_BridgeGrand_End_A", 48, y, -232, 270, cls="detail", role="bridge")
+        self.slab([48, -1, -192], [BRIDGE_WALK, 2, 96], "ground", "Puff Bridge deck")
+        for sx in (-1, 1):
+            self.slab([48 + sx * (BRIDGE_WALK / 2 + 1), 2.5, -192], [2, 5, 96], "prop", "Puff Bridge rail")
+            for z in (-146, -238):
+                self.slab([48 + sx * (BRIDGE_MOUTH / 2 + 2), 6, z], [4, 12, 4], "prop", "Puff Bridge gate post")
+
     def build(self):
         HALF, PLAZA = 144, 48
         # ground: plaza paving in the centre cell, 32-stud tiles elsewhere; the edge is an 8-stud grass-lipped cliff
@@ -407,16 +426,7 @@ class Hub:
             self.slab([t[0], 4, t[2]], [2, 8, 2], "prop", f"Plot{pid} tree trunk")
             plots[f"Plot{pid}"] = info
 
-        # Puff Bridge to Meadow_01 (z -144 to -240 at x = +48): rope bridge spans on posts
-        self.add("B_Bridge_End_A", 48, -2, -148, 90, cls="detail", role="bridge")
-        for n in range(3):
-            self.add("T_Bridge_Rope_32_A", 48, -9 + 2, -168 - 32 * n + 0, 90, cls="detail", role="bridge")
-        self.slab([48, -1, -192], [8, 2, 96], "ground", "Puff Bridge deck")
-        for sx in (-4.5, 4.5):
-            self.slab([48 + sx, 2, -192], [1, 4, 96], "prop", "bridge rope rail")
-        arch = self.add("G_WelcomeArch_A", 48, 0, -134, 0, cls="gate", note="hub side of the Puff Bridge")
-        self.slab([40, 9, -134], [3, 18, 3], "prop", "arch post")
-        self.slab([56, 9, -134], [3, 18, 3], "prop", "arch post")
+        self.puff_bridge()
 
         # edge dressing: cottages at the outer corners (hub2: the sky pier went; it stood behind the fall barrier,
         # carried a Neon part and two meshes, and the parapet and islets now dress the south edge)
@@ -447,7 +457,7 @@ class Hub:
             "notes": [
                 "Plaza: fountain (Golden Flock ring), four island portals (Meadow and Candy on the north side, Crystal west, Storm east), egg shop with four egg stands on the west, the Highest-stage leaderboard on the east.",
                 "Plots: spawn pad at the front, P_PenFence_A_Lite pen behind it (gate gap toward the spawn), four O_UpgradeStand_<n>_Lite pieces in two columns either side of the spawn pad (boards facing inward), gift chest and rebirth shrine beside the pen, Index board beside the pen, border posts.",
-                "The Puff Bridge (rope spans) leaves the north edge between Plot2 and Plot3 (x = +48) and lands on Meadow_01's south rim.",
+                "The Puff Bridge (bridges4: two B_BridgeGrand_32 spans between B_BridgeGrand_End heads, 20 studs walkable, 16-stud gate mouths, one flat deck slab) leaves the north edge between Plot2 and Plot3 (x = +48) and lands on Meadow_01's south rim.",
                 "Dressing (hub2): stone paths from every spawn pad to the plaza (corner plots turn along the gap beside the side plot), hedges, planters and trees in the gaps between plots, a planter ring round the fountain, benches, island-colour banners at each portal, two lamps at the Puff Bridge lane, market stalls by the egg shop, H24 rim cliffs with a low parapet, and mini-islets and clouds beyond the south, east and west edges (shell).",
                 "Pieces are art (solid false); collisionSlabs hold the floor, the bridge deck and one box per prop.",
                 "BuildStages has no hub builder yet: plots map to Workspace.Plots.PlotN with World.PlotParts names (functional.plots).",
@@ -459,8 +469,9 @@ class Hub:
                 "eggShop": {"p": shop["p"], "yaw": shop["yaw"], "eggStands": egg},
                 "leaderboard": {"p": lb["p"], "yaw": lb["yaw"]},
                 "flockRing": {"p": [0, 0, 6], "radius": 22},
-                "puffBridge": {"from": [48, 0, -144], "to": [48, 0, -240], "toStage": "Meadow_01"},
-                "fallBarriers": [{"c": [0, 6, -144.5], "s": [288, 12, 1], "gap": {"x": [44, 52]}},
+                "puffBridge": {"from": [48, 0, -144], "to": [48, 0, -240], "toStage": "Meadow_01", "width": BRIDGE_WALK,
+                               "mouth": BRIDGE_MOUTH, "note": "flat deck slab, top y 0; bridge-deck check"},
+                "fallBarriers": [{"c": [0, 6, -144.5], "s": [288, 12, 1], "gap": {"x": [40, 56]}},
                                  {"c": [0, 6, 144.5], "s": [288, 12, 1]}, {"c": [-144.5, 6, 0], "s": [1, 12, 288]},
                                  {"c": [144.5, 6, 0], "s": [1, 12, 288]}],
             },

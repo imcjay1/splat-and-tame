@@ -6,7 +6,7 @@
  "notes": [
   "Plaza: fountain (Golden Flock ring), four island portals (Meadow and Candy on the north side, Crystal west, Storm east), egg shop with four egg stands on the west, the Highest-stage leaderboard on the east.",
   "Plots: spawn pad at the front, P_PenFence_A_Lite pen behind it (gate gap toward the spawn), four O_UpgradeStand_<n>_Lite pieces in two columns either side of the spawn pad (boards facing inward), gift chest and rebirth shrine beside the pen, Index board beside the pen, border posts.",
-  "The Puff Bridge (rope spans) leaves the north edge between Plot2 and Plot3 (x = +48) and lands on Meadow_01's south rim.",
+  "The Puff Bridge (bridges4: two B_BridgeGrand_32 spans between B_BridgeGrand_End heads, 20 studs walkable, 16-stud gate mouths, one flat deck slab) leaves the north edge between Plot2 and Plot3 (x = +48) and lands on Meadow_01's south rim.",
   "Dressing (hub2): stone paths from every spawn pad to the plaza (corner plots turn along the gap beside the side plot), hedges, planters and trees in the gaps between plots, a planter ring round the fountain, benches, island-colour banners at each portal, two lamps at the Puff Bridge lane, market stalls by the egg shop, H24 rim cliffs with a low parapet, and mini-islets and clouds beyond the south, east and west edges (shell).",
   "Pieces are art (solid false); collisionSlabs hold the floor, the bridge deck and one box per prop.",
   "BuildStages has no hub builder yet: plots map to Workspace.Plots.PlotN with World.PlotParts names (functional.plots)."
@@ -1366,18 +1366,13 @@
   {
    "kit": "T_Path_Straight_B",
    "p": [
-    48.05,
+    48.0,
     0.0,
     -136.0
    ],
    "yaw": 0,
    "solid": false,
-   "class": "path",
-   "nudge": [
-    0.05,
-    0.0,
-    0.0
-   ]
+   "class": "path"
   },
   {
    "kit": "H_Fountain_A",
@@ -3169,28 +3164,11 @@
    "plot": "Plot8"
   },
   {
-   "kit": "B_Bridge_End_A",
+   "kit": "B_BridgeGrand_End_A",
    "p": [
     48.0,
-    -2.05,
-    -148.0
-   ],
-   "yaw": 90,
-   "solid": false,
-   "class": "detail",
-   "role": "bridge",
-   "nudge": [
-    0.0,
-    -0.05,
-    0.0
-   ]
-  },
-  {
-   "kit": "T_Bridge_Rope_32_A",
-   "p": [
-    48.0,
-    -7.0,
-    -168.0
+    -10.0,
+    -152.0
    ],
    "yaw": 90,
    "solid": false,
@@ -3198,11 +3176,11 @@
    "role": "bridge"
   },
   {
-   "kit": "T_Bridge_Rope_32_A",
+   "kit": "B_BridgeGrand_32_A",
    "p": [
     48.0,
-    -7.0,
-    -200.0
+    -10.0,
+    -176.0
    ],
    "yaw": 90,
    "solid": false,
@@ -3210,28 +3188,28 @@
    "role": "bridge"
   },
   {
-   "kit": "T_Bridge_Rope_32_A",
+   "kit": "B_BridgeGrand_32_A",
    "p": [
     48.0,
-    -7.0,
+    -10.0,
+    -208.0
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "detail",
+   "role": "bridge"
+  },
+  {
+   "kit": "B_BridgeGrand_End_A",
+   "p": [
+    48.0,
+    -10.0,
     -232.0
    ],
-   "yaw": 90,
+   "yaw": 270,
    "solid": false,
    "class": "detail",
    "role": "bridge"
-  },
-  {
-   "kit": "G_WelcomeArch_A",
-   "p": [
-    48.0,
-    0.0,
-    -134.0
-   ],
-   "yaw": 0,
-   "solid": false,
-   "class": "gate",
-   "note": "hub side of the Puff Bridge"
   },
   {
    "kit": "H_House_A",
@@ -5427,7 +5405,7 @@
     -192.0
    ],
    "s": [
-    8.0,
+    20.0,
     2.0,
     96.0
    ],
@@ -5436,58 +5414,86 @@
   {
    "tag": "prop",
    "c": [
-    43.5,
-    2.0,
+    37.0,
+    2.5,
     -192.0
    ],
    "s": [
-    1.0,
-    4.0,
+    2.0,
+    5.0,
     96.0
    ],
-   "note": "bridge rope rail"
+   "note": "Puff Bridge rail"
   },
   {
    "tag": "prop",
    "c": [
-    52.5,
-    2.0,
+    38.0,
+    6.0,
+    -146.0
+   ],
+   "s": [
+    4.0,
+    12.0,
+    4.0
+   ],
+   "note": "Puff Bridge gate post"
+  },
+  {
+   "tag": "prop",
+   "c": [
+    38.0,
+    6.0,
+    -238.0
+   ],
+   "s": [
+    4.0,
+    12.0,
+    4.0
+   ],
+   "note": "Puff Bridge gate post"
+  },
+  {
+   "tag": "prop",
+   "c": [
+    59.0,
+    2.5,
     -192.0
    ],
    "s": [
-    1.0,
-    4.0,
+    2.0,
+    5.0,
     96.0
    ],
-   "note": "bridge rope rail"
+   "note": "Puff Bridge rail"
   },
   {
    "tag": "prop",
    "c": [
-    40.0,
-    9.0,
-    -134.0
+    58.0,
+    6.0,
+    -146.0
    ],
    "s": [
-    3.0,
-    18.0,
-    3.0
+    4.0,
+    12.0,
+    4.0
    ],
-   "note": "arch post"
+   "note": "Puff Bridge gate post"
   },
   {
    "tag": "prop",
    "c": [
-    56.0,
-    9.0,
-    -134.0
+    58.0,
+    6.0,
+    -238.0
    ],
    "s": [
-    3.0,
-    18.0,
-    3.0
+    4.0,
+    12.0,
+    4.0
    ],
-   "note": "arch post"
+   "note": "Puff Bridge gate post"
   },
   {
    "tag": "prop",
@@ -6920,7 +6926,10 @@
     0,
     -240
    ],
-   "toStage": "Meadow_01"
+   "toStage": "Meadow_01",
+   "width": 20,
+   "mouth": 16,
+   "note": "flat deck slab, top y 0; bridge-deck check"
   },
   "fallBarriers": [
    {
@@ -6936,8 +6945,8 @@
     ],
     "gap": {
      "x": [
-      44,
-      52
+      40,
+      56
      ]
     }
    },
@@ -7056,24 +7065,34 @@
    {
     "kit": "T_Rock_Lip_8_C",
     "p": [
-     36,
-     -5.0,
-     -143
+     35.95,
+     -5.05,
+     -143.05
     ],
     "yaw": 0,
     "solid": false,
-    "role": "bluff"
+    "role": "bluff",
+    "nudge": [
+     -0.05,
+     -0.05,
+     -0.05
+    ]
    },
    {
     "kit": "T_Rock_Lip_8_C",
     "p": [
-     60,
-     -5.0,
-     -143
+     60.05,
+     -4.95,
+     -143.05
     ],
     "yaw": 0,
     "solid": false,
-    "role": "bluff"
+    "role": "bluff",
+    "nudge": [
+     0.05,
+     0.05,
+     -0.05
+    ]
    },
    {
     "kit": "T_Rock_Cliff_64_H32_A",
