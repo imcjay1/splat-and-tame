@@ -7,7 +7,7 @@ import _silhouette as S
 META = {
     "name": "T_Rock_Bastion_H32", "category": "cliff", "tags": ["terrain", "cliff", "exterior", "corner", "floating"], "island": "any",
     "palettes": X.PAL4, "voxel": 1.0, "size": (84, 52, 84),
-    "variants": {"A": {"cliff": 32, "corner": 28, "centre": 14, "radius": 40}, "B": {"cliff": 32, "corner": 28, "centre": 14, "radius": 40}},
+    "variants": {"A": {"cliff": 32, "corner": 28, "centre": 14, "radius": 40}, "B": {"cliff": 32, "corner": 28, "centre": 14, "radius": 40}, "C": {"cliff": 32, "corner": 28, "centre": 14, "radius": 40, "shelf": 2}},
     "budget": 5200, "texture": "shared", "collision": "none",
 }
 

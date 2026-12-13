@@ -240,6 +240,16 @@ It yields every 20 pieces and returns per-stage budget counts.
 
 ### Island far LOD
 
+render5 (13 Dec 2026, review of v112: "still blocky, smeared pastel boxes, a huge plain pink block"): a 4-stud grid
+everywhere, full 4-stud heights within 160 studs of the hub-facing edge (the silhouette the hub sees; the band
+narrows to fit `--tris`), 8-stud block heights elsewhere; walls merged along their plane; one 1024 x 1024 texture with
+the tops at 1 stud a texel from the real top-down render and every wall in its own atlas rectangle painted from a
+side render of the art just behind it (cliff and strata atlases, trunks, wall paint), falling back to the shaded top
+colour only where nothing stands there. The "plain pink block" was the Candy massif's walls painted one colour per
+band; they now carry the massif art. Today: Meadow 19,692 tris, Candy 15,296, Crystal 15,962, Storm 17,564.
+The swap distance is still tied to the streaming radius (448): beyond it the stages are not streamed, so a wider
+swap on the facing side would show holes; `streamcost.py` puts 512 at +15 MB mean and 640 at +40 MB (+102 worst).
+
 From the hub most of an island is beyond StreamingTargetRadius (448), so only Persistent models show: the island's
 outside (`Shell.Rim`, `Shell.Underside`), LandmarkFar, and the far LOD. `python3 tools/voxel/build.py farlod
 <Island> [--tris 20000] [--skirt 8] [--inset 1.5]` (no island: all) rasterises what the far mesh stands in for (the

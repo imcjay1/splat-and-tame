@@ -30,7 +30,8 @@ import _exterior as X
 from _exterior import field, hold, noise
 
 TAPER = {48: 24, 32: 20, 24: 20}
-SHELF = {"A": 6, "B": 9, "C": 5}
+SHELF = {"A": 6, "B": 9, "C": 5}          # turf shelf depth under the cliff top per variant (a variant's "shelf" param
+                                          # overrides it: the hub's lobes, hub5, sit 2 under the lawn)
 
 
 def _vprofile(dtop: np.ndarray, Hc: int, Hg: int, keep: float = 0.55) -> np.ndarray:
@@ -52,6 +53,7 @@ def _paint(g, Hg: int, seed: int, sol: np.ndarray, deep: np.ndarray, shelf_top: 
 def build_jut(g, ctx, kind: str):
     """Headland ("head") or buttress ("rib") on a straight rim run."""
     var = ctx.params.get("variant", "A")
+    shape_var = var if var in ("A", "B", "C") else "A"    # extra variants (shelf overrides) take A's outline
     W, Hg, D = g.shape
     Hc = int(ctx.params["cliff"])
     J = float(ctx.params["jut"])
@@ -60,23 +62,23 @@ def build_jut(g, ctx, kind: str):
     s = np.arange(W)[:, None] + 0.5
     n = plane - (np.arange(D)[None, :] + 0.5)
     # the cliff band: the rock2 field over the top Hc rows (strata, buttresses, caves), on the plane
-    F, _led = X.cliff_field(W, Hc, ctx.seed, var)
+    F, _led = X.cliff_field(W, Hc, ctx.seed, shape_var)
     Ff = np.zeros((W, Hg))
     Ff[:, Hg - Hc:] = F
     # the nose outline: a rounded bump, off-centre per variant, edges held in 4-stud runs
     if kind == "head":
-        c = W * {"A": 0.5, "B": 0.42, "C": 0.58}[var]
-        hw = W * {"A": 0.40, "B": 0.36, "C": 0.42}[var]
+        c = W * {"A": 0.5, "B": 0.42, "C": 0.58}[shape_var]
+        hw = W * {"A": 0.40, "B": 0.36, "C": 0.42}[shape_var]
         p = 2.6
     else:
-        c = W * {"A": 0.5, "B": 0.46, "C": 0.54}[var]
+        c = W * {"A": 0.5, "B": 0.46, "C": 0.54}[shape_var]
         hw = W * 0.30
         p = 1.8
     u = np.abs((np.arange(W) + 0.5 - c) / hw)
     bump = np.clip(1 - u ** p, 0, 1) ** 0.55
     wob = 0.82 + 0.3 * hold(noise.value2d(W, 1, 10.0, ctx.seed + 41)[:, 0], 4)
     o = hold(J * bump * wob, 4)                                       # (W,) nose offset at the top
-    shelf = SHELF[var] + (4 if kind == "rib" else 0)
+    shelf = int(ctx.params.get("shelf", SHELF.get(var, 6) + (4 if kind == "rib" else 0)))
     Y = np.arange(Hg)
     dtop = (Hg - 1 - Y).astype(float)
     v = _vprofile(dtop, Hc, Hg, 0.5 if kind == "head" else 0.35)     # (Hg,)
@@ -134,7 +136,7 @@ def build_bastion(g, ctx):
     Rz = a + (Rr[:, :, None] - a) * v[None, None, :]
     Rz = np.round(Rz / 4) * 4
     sol = (q[:, :, None] <= Rz) & (outside | collar)[:, :, None]
-    shelf = SHELF[var] + 2
+    shelf = int(ctx.params.get("shelf", SHELF.get(var, 6) + 2))
     sol &= ~(dtop[None, None, :] < shelf)
     # the corner cap above the shelf (it stands in for the rim's CornerOut): the cliff top band round the square corner,
     # rounded 8 past it, 12 back under the ground, TRIM under the top behind the faces as on a cliff

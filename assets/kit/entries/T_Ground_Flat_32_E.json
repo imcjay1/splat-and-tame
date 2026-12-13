@@ -8,8 +8,8 @@
   "example": false,
   "tier": "S",
   "texture": "unique",
-  "textureReason": "area atlas costs over 1.5x the triangles",
-  "sharedTris": 1468,
+  "textureReason": "over budget with the area atlas",
+  "sharedTris": 1526,
   "tags": [
     "terrain",
     "ground",
@@ -109,12 +109,12 @@
   "collisionMode": "kit",
   "collisionLimit": 12,
   "geometryHash": "169d95b9a54a5d61",
-  "glbHash": "652f0859e3806103",
+  "glbHash": "81e79b2ee5be25bc",
   "textureHash": {
-    "meadow": "93d2710bc6c79197",
-    "candy": "f65e5ec23c70f1bc",
-    "crystal": "1e1f9fb062c73004",
-    "storm": "2682ed5a9df85316"
+    "meadow": "7757bd6646d3df20",
+    "candy": "c46d53be583f7c5f",
+    "crystal": "9f74cb604fc2f5ea",
+    "storm": "34df5b9456e1742b"
   },
   "spec": {},
   "sockets": null,
@@ -126,9 +126,9 @@
     "texture:storm": "assets/kit/textures/T_Ground_Flat_32_E__storm.png"
   },
   "timings": {
-    "build": 0.026,
-    "mesh": 0.041,
-    "bake": 0.998,
-    "render": 1.099
+    "build": 0.066,
+    "mesh": 0.076,
+    "bake": 1.399,
+    "render": 1.613
   }
 }

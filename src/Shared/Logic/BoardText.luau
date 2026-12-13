@@ -13,7 +13,11 @@ BoardText.SOCKETS = {
 	portal = { size = { 12, 3 }, centre = { 0, 25, -3 } },
 	stage = { size = { 7, 4.5 }, centre = { 0, 6.75, -1.5 } },
 	plot = { size = { 7, 2.2 }, centre = { 0, 8.25, -14 } }, -- P_PenFence_A plateFront (plate 7 x 2.5 studs)
+	stand = { size = { 7, 4 }, centre = { 0, 7, 3.0 }, back = true }, -- O_UpgradeStand plateBack: faces +Z (SurfaceGui Face = Back)
 }
+
+-- Upgrade id -> the Unlocks feature that gates its stand (Engine and Retention use the same map).
+BoardText.STAND_FEATURE = { FireRate = "StandFireRate", PaintStrength = "StandPaint", BlasterRange = "StandRange", PenSpace = "StandPen" }
 
 -- Board colours per island (hex). The panel is dark and the text light so it reads at night on Storm; accent is the
 -- island's own colour for the trim and the sub line.
@@ -61,7 +65,76 @@ end
 export type Ctx = {
 	islandName: (string) -> string?,
 	upgradeName: (string) -> string?,
+	stageName: ((string) -> string?)?,
 }
+
+local SUFFIXES = { "K", "M", "B", "T", "Qa", "Qi" }
+
+-- Short coin amounts for a board seen from afar: 950, 1.2K, 34M, 2.5B.
+function BoardText.abbrev(n: number): string
+	n = math.max(0, math.floor(n + 0.5))
+	if n < 1000 then
+		return tostring(n)
+	end
+	local i, v = 0, n :: number
+	while v >= 1000 and i < #SUFFIXES do
+		v /= 1000
+		i += 1
+	end
+	if v >= 100 then
+		return string.format("%d%s", math.floor(v), SUFFIXES[i])
+	end
+	local t = if v >= 10 then tostring(math.floor(v)) else string.format("%.1f", math.floor(v * 10) / 10)
+	t = string.gsub(t, "%.0$", "")
+	return t .. SUFFIXES[i]
+end
+
+-- "Unlocks at ..." from the server's Unlock_<feature> attribute (true open; false, "Tames:N", "Level:N", "Stage:<id>", a
+-- number for a level, or free text). Returns nil when open or when the attribute says nothing yet.
+function BoardText.unlockLine(attr: any, ctx: Ctx): string?
+	if attr == nil or attr == true then
+		return nil
+	end
+	if attr == false then
+		return "Locked"
+	end
+	if type(attr) == "number" then
+		return string.format("Unlocks at level %d", attr)
+	end
+	if type(attr) == "string" and attr ~= "" then
+		local kind, rest = string.match(attr, "^(%a+):(.+)$")
+		if kind == "Tames" then
+			return string.format("Unlocks at %s tames", rest)
+		elseif kind == "Level" then
+			return string.format("Unlocks at level %s", rest)
+		elseif kind == "Rebirth" then
+			return string.format("Unlocks at rebirth %s", rest)
+		elseif kind == "Stage" then
+			local nm = if ctx.stageName then ctx.stageName(rest :: string) else nil
+			return "Unlocks at " .. (nm or (rest :: string))
+		elseif kind == "Island" then
+			return "Unlocks at " .. (ctx.islandName(rest :: string) or (rest :: string))
+		end
+		return "Unlocks at " .. attr
+	end
+	return nil
+end
+
+export type StandSign = { name: string, locked: boolean, lockLine: string?, level: string, price: string?, isMax: boolean }
+
+-- What an upgrade stand board shows. `level` is the owner's level, `nextCost` the price of the next level (nil at max).
+function BoardText.standSign(name: string, level: number, maxLevel: number, nextCost: number?, unlockAttr: any, ctx: Ctx): StandSign
+	local lockLine = BoardText.unlockLine(unlockAttr, ctx)
+	local isMax = level >= maxLevel
+	return {
+		name = name,
+		locked = lockLine ~= nil,
+		lockLine = lockLine,
+		level = if isMax then "MAX" else string.format("Level %d", level),
+		price = if isMax or nextCost == nil then nil else BoardText.abbrev(nextCost),
+		isMax = isMax,
+	}
+end
 
 -- One gate requirement as a short line, e.g. "1,250 coins", "30 tames", "Level 5 Fire Rate".
 function BoardText.reqLine(r: any, ctx: Ctx): string

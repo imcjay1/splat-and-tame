@@ -74,6 +74,27 @@ function TierStyle.infoFace(flat: number): (number, number)
 end
 
 -- Darkens `fill` toward black in small steps until `text` reads on it at `minRatio` (white on a bright toast tone).
+-- A text colour that reads on every one of `backgrounds`: `colour` itself when it already has `minRatio` against all
+-- of them, otherwise lightened towards white until it does. For text on dark surfaces; ensureContrast below goes the
+-- other way and darkens a fill under white text.
+function TierStyle.readableOn(colour: number, backgrounds: { number }, minRatio: number): number
+	local function worst(c: number): number
+		local w = math.huge
+		for _, bg in backgrounds do
+			w = math.min(w, TierStyle.contrast(c, bg))
+		end
+		return w
+	end
+	local out = colour
+	for i = 1, 20 do
+		if worst(out) >= minRatio then
+			return out
+		end
+		out = TierStyle.lerp(colour, 0xFFFFFF, i * 0.05)
+	end
+	return out
+end
+
 function TierStyle.ensureContrast(fill: number, text: number, minRatio: number): number
 	local out = fill
 	for i = 1, 20 do

@@ -9,7 +9,7 @@
   "tier": "S",
   "texture": "unique",
   "textureReason": "area atlas costs over 1.5x the triangles",
-  "sharedTris": 388,
+  "sharedTris": 430,
   "tags": [
     "terrain",
     "ground",
@@ -109,12 +109,12 @@
   "collisionMode": "kit",
   "collisionLimit": 12,
   "geometryHash": "9899b2c7e8fa7c00",
-  "glbHash": "e90e2d7169457f6a",
+  "glbHash": "1c447b125a75a21b",
   "textureHash": {
-    "meadow": "e4dae134180a0abd",
-    "candy": "29210819ebf15369",
-    "crystal": "5a551dc6f6569ddf",
-    "storm": "961627fda36ca4fa"
+    "meadow": "3e7081abe902d168",
+    "candy": "4d48372790dd9098",
+    "crystal": "64b6c8461a5362d9",
+    "storm": "5de8087d0973d6f5"
   },
   "spec": {},
   "sockets": null,
@@ -126,10 +126,10 @@
     "texture:storm": "assets/kit/textures/T_Ground_Flat_E__storm.png"
   },
   "timings": {
-    "build": 0.002,
-    "mesh": 0.012,
-    "bake": 0.142,
-    "render": 0.39
+    "build": 0.02,
+    "mesh": 0.025,
+    "bake": 0.447,
+    "render": 0.753
   },
   "roblox": {
     "model": null,

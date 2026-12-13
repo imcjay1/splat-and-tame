@@ -16,9 +16,10 @@ META = {
     "islands": ISLANDS,
     "size": lambda p, tile: (p["n"], 8, p["n"]),
     "ground_y": 8,
+    "texture": "unique",   # (ground5b) never the shared area atlas: its swatches have no gutter, so far-off tile edges bled into the next swatch
     "closed": ["+x", "-x", "+z", "-z"],
     "budget": 2400,
-    "variants": {f"{s}_{n // 2}_{v}": {"style": s, "n": n, "v": v} for s in STYLES for n in (32, 64) for v in "AB"},
+    "variants": {f"{s}_{n // 2}_{v}": {"style": s, "n": n, "v": v} for s in STYLES for n in (32, 64) for v in ("ABC" if s in ("Sprinkle", "Licorice") else "AB")},
 }
 
 
@@ -84,3 +85,10 @@ def build(g, ctx):
         g.paint(top & (patch < 0.25), "grass.shade")
         sprinkles(g, top, [PINK, MINT, LEMON, LILAC, CREAM, ORANGE], chance=0.04 if v == "A" else 0.08, seed=7)
         g.speckle(top, "grass.light", 0.06, seed=9)
+    # (pass 5) second texture layer: soft spots, a broad tone, worn streaks and sprinkle clusters break the repeat
+    if st in ("Sprinkle", "Licorice"):
+        from voxkit import shapes as _sh
+        _sh.ground_decals(g, top & g.is_any("grass", "grass.light", "grass.shade", "grass.dark"),
+                          "grass.shade" if st == "Licorice" else "grass.dark", None if st == "Licorice" else "grass.light",
+                          seed=ord(v), worn_role="grass.shade" if st == "Sprinkle" else None,
+                          cluster_roles=(PINK, MINT, LEMON) if st == "Sprinkle" else ())

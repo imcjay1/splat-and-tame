@@ -9,7 +9,7 @@
   "tier": "S",
   "texture": "unique",
   "textureReason": "over budget with the area atlas",
-  "sharedTris": 2534,
+  "sharedTris": 2546,
   "tags": [
     "terrain",
     "ground",
@@ -69,6 +69,7 @@
     "glass.light",
     "grass",
     "grass.light",
+    "ice.light",
     "snow",
     "soil"
   ],
@@ -115,18 +116,18 @@
   "collisionMode": "kit",
   "collisionLimit": 12,
   "geometryHash": "c61933919e92a99e",
-  "glbHash": "829e33b97e1b2268",
+  "glbHash": "1c506ff5bf443725",
   "textureHash": {
-    "crystal_a": "f72bc56bc4be5248",
-    "crystal_ab": "7ba536a363c0f5ad",
-    "crystal_b": "33a71e07267600ef",
-    "crystal_bb": "a4948f37c15743f4",
-    "crystal_c": "c604868447d5d2b3",
-    "crystal_cb": "1c8f92a75b0ca476",
-    "crystal_d": "7cf8924eef9bd347",
-    "crystal_db": "d60d2a5079e9dbfa",
-    "crystal_e": "a7b06336fe2def8e",
-    "crystal_eb": "acd1c480c0b3dec0"
+    "crystal_a": "30a5081f386aaed3",
+    "crystal_ab": "8c0c689279482ccf",
+    "crystal_b": "901750cb2feb233f",
+    "crystal_bb": "081f80a80b362660",
+    "crystal_c": "93dfe7d7204cd2db",
+    "crystal_cb": "788ab4f4a3512276",
+    "crystal_d": "7c9968bb7726a977",
+    "crystal_db": "4bbcb2febafe709f",
+    "crystal_e": "413953282c483582",
+    "crystal_eb": "a8512a2fd42d3334"
   },
   "spec": {},
   "sockets": null,
@@ -144,9 +145,9 @@
     "texture:crystal_eb": "assets/kit/textures/X_Ground_Frost_32_B__crystal_eb.png"
   },
   "timings": {
-    "build": 0.007,
-    "mesh": 0.025,
-    "bake": 0.876,
-    "render": 1.047
+    "build": 0.029,
+    "mesh": 0.041,
+    "bake": 1.446,
+    "render": 1.488
   }
 }

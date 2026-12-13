@@ -9,7 +9,7 @@
   "tier": "S",
   "texture": "unique",
   "textureReason": "over budget with the area atlas",
-  "sharedTris": 1204,
+  "sharedTris": 1228,
   "tags": [
     "terrain",
     "ground",
@@ -114,18 +114,18 @@
   "collisionMode": "kit",
   "collisionLimit": 12,
   "geometryHash": "b45fd8a6be0e9322",
-  "glbHash": "f0bcf51f6bbef652",
+  "glbHash": "75f4816503369e2b",
   "textureHash": {
-    "storm_a": "f8abf33644b55b84",
-    "storm_ab": "bb51496df0f96063",
-    "storm_b": "11143680c3b8e932",
-    "storm_bb": "eb4b5bb96cdbfef2",
-    "storm_c": "bff9df12c7d2a5da",
-    "storm_cb": "0d74a64342f3da71",
-    "storm_d": "634eb56616072859",
-    "storm_db": "bf8bde8d467bc007",
-    "storm_e": "1e7651ab6f08585e",
-    "storm_eb": "5010df47e34813b4"
+    "storm_a": "b964d0a4e1e6ab79",
+    "storm_ab": "2a10ee285b251a69",
+    "storm_b": "a23b8553768a85d1",
+    "storm_bb": "4773729d0114f00d",
+    "storm_c": "901cbe57ac52cdef",
+    "storm_cb": "c21bf200330b9e54",
+    "storm_d": "6ba62716d6e3b4c9",
+    "storm_db": "51d173a77441f275",
+    "storm_e": "ca446498853e5bc5",
+    "storm_eb": "9b9c1ee7a9cd00ea"
   },
   "spec": {},
   "sockets": null,
@@ -143,9 +143,9 @@
     "texture:storm_eb": "assets/kit/textures/St_Ground_Scorch_32_C__storm_eb.png"
   },
   "timings": {
-    "build": 0.007,
-    "mesh": 0.023,
-    "bake": 0.643,
-    "render": 0.42
+    "build": 0.018,
+    "mesh": 0.041,
+    "bake": 1.251,
+    "render": 1.259
   }
 }

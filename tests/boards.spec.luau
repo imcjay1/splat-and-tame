@@ -113,7 +113,7 @@ end)
 t.test("sockets have a positive size and the plate faces -Z", function()
 	for k, s in Text.SOCKETS do
 		t.ok(s.size[1] > 0 and s.size[2] > 0, k)
-		t.ok(s.centre[3] < 0, k)
+		t.ok((s.centre[3] < 0) ~= (s.back == true), k)
 	end
 end)
 
@@ -152,6 +152,60 @@ t.test("board source: no emoji, no bot wording, tagged and instance-added", func
 	t.ok(string.find(gs, "Enabled = true", 1, true) ~= nil)
 	local lbs = fs.readFile("src/Server/Social/LeaderboardService.luau")
 	t.ok(string.find(lbs, "BackgroundColor3 = INK", 1, true) ~= nil, "leaderboard has its own backing panel")
+end)
+
+t.test("abbrev keeps boards short", function()
+	t.eq(Text.abbrev(0), "0")
+	t.eq(Text.abbrev(950), "950")
+	t.eq(Text.abbrev(1000), "1K")
+	t.eq(Text.abbrev(1500), "1.5K")
+	t.eq(Text.abbrev(99999), "99K")
+	t.eq(Text.abbrev(34000000), "34M")
+	t.eq(Text.abbrev(2500000000), "2.5B")
+end)
+
+t.test("unlock lines read the server's Unlock_ attribute", function()
+	local c: any = ctx()
+	c.stageName = function(id: string): string?
+		return if id == "Meadow_05" then "Fern Hollow" else nil
+	end
+	t.eq(Text.unlockLine(true, c), nil)
+	t.eq(Text.unlockLine(nil, c), nil)
+	t.eq(Text.unlockLine(false, c), "Locked")
+	t.eq(Text.unlockLine("Tames:1", c), "Unlocks at 1 tames")
+	t.eq(Text.unlockLine("Level:3", c), "Unlocks at level 3")
+	t.eq(Text.unlockLine(4, c), "Unlocks at level 4")
+	t.eq(Text.unlockLine("Stage:Meadow_05", c), "Unlocks at Fern Hollow")
+	t.eq(Text.unlockLine("Stage:Odd_01", c), "Unlocks at Odd_01")
+	t.eq(Text.unlockLine("Island:Candy", c), "Unlocks at Sugar Shelf")
+	t.eq(Text.unlockLine("Chapter two", c), "Unlocks at Chapter two")
+end)
+
+t.test("stand sign: level, next price, max and locked", function()
+	local c: any = ctx()
+	local a = Text.standSign("Fire Rate", 3, 12, 360, true, c)
+	t.eq(a.level, "Level 3")
+	t.eq(a.price, "360")
+	t.eq(a.locked, false)
+	local m = Text.standSign("Range", 12, 12, nil, true, c)
+	t.eq(m.level, "MAX")
+	t.eq(m.price, nil)
+	local l = Text.standSign("Pen Space", 1, 12, 216, "Stage:Meadow_04", c)
+	t.eq(l.locked, true)
+	t.ok(l.lockLine ~= nil and string.find(l.lockLine, "Unlocks at") ~= nil)
+	for _, id in { "FireRate", "PaintStrength", "BlasterRange", "PenSpace" } do
+		t.ok(Text.STAND_FEATURE[id] ~= nil, id)
+	end
+	t.ok(Text.SOCKETS.stand.back == true)
+end)
+
+t.test("stand boards are wired and update live", function()
+	local svc = fs.readFile("src/Server/World/BoardService.luau")
+	t.ok(string.find(svc, "GetInstanceAddedSignal(World.Tags.UpgradeStand)", 1, true) ~= nil)
+	t.ok(string.find(svc, "UnlockAttributePrefix", 1, true) ~= nil)
+	t.ok(string.find(svc, "task.wait(1)", 1, true) ~= nil)
+	local pt = fs.readFile("src/Shared/Boards/BoardPainter.luau")
+	t.ok(string.find(pt, "Enum.NormalId.Back", 1, true) ~= nil)
 end)
 
 return t.finish()

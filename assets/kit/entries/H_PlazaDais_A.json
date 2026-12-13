@@ -1,0 +1,118 @@
+{
+  "name": "H_PlazaDais_A",
+  "kitId": "H_PlazaDais_A",
+  "def": "tools/voxel/defs/hub/H_PlazaDais.py",
+  "variant": "A",
+  "group": "hub",
+  "category": "terrain",
+  "example": false,
+  "tier": "T",
+  "texture": "unique",
+  "textureReason": "area atlas costs over 1.5x the triangles",
+  "sharedTris": 1008,
+  "tags": [
+    "hub",
+    "walkable",
+    "terrain"
+  ],
+  "solid": false,
+  "island": "hub",
+  "palettes": [
+    "hub"
+  ],
+  "voxelSize": 1.0,
+  "voxels": [
+    96,
+    5,
+    96
+  ],
+  "span": 96,
+  "footprintStuds": [
+    96.0,
+    5.0,
+    96.0
+  ],
+  "meshSizeStuds": [
+    96.0,
+    5.0,
+    96.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -2.5,
+    -0.0
+  ],
+  "groundY": 5.0,
+  "closedSides": [],
+  "tris": 132,
+  "budget": 2600,
+  "overBudget": false,
+  "voxelCount": 42576,
+  "roles": [
+    "gold",
+    "gold.light",
+    "path",
+    "stone",
+    "stone.shade"
+  ],
+  "atlas": {
+    "width": 1024,
+    "height": 512,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "H_PlazaDais_A",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 132,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        96.0,
+        5.0,
+        96.0
+      ],
+      "centre": [
+        0.0,
+        2.5,
+        0.0
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [
+    {
+      "c": [
+        0.0,
+        2.5,
+        0.0
+      ],
+      "s": [
+        96.0,
+        5.0,
+        96.0
+      ]
+    }
+  ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
+  "geometryHash": "1106cd5a425be633",
+  "glbHash": "0c95e3369fa30c6d",
+  "textureHash": {
+    "hub": "bd7da6264062eae1"
+  },
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/H_PlazaDais_A.glb",
+    "texture:hub": "assets/kit/textures/H_PlazaDais_A__hub.png",
+    "preview:hub": "assets/kit/previews/H_PlazaDais_A__hub.png"
+  },
+  "timings": {
+    "build": 0.062,
+    "mesh": 0.031,
+    "bake": 0.118,
+    "render": 0.687
+  }
+}

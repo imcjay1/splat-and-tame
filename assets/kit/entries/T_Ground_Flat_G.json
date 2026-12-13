@@ -9,7 +9,7 @@
   "tier": "S",
   "texture": "unique",
   "textureReason": "area atlas costs over 1.5x the triangles",
-  "sharedTris": 312,
+  "sharedTris": 342,
   "tags": [
     "terrain",
     "ground",
@@ -58,6 +58,8 @@
   "overBudget": false,
   "voxelCount": 8300,
   "roles": [
+    "flower_a",
+    "flower_b",
     "grass",
     "grass.light",
     "grass.shade",
@@ -107,12 +109,12 @@
   "collisionMode": "kit",
   "collisionLimit": 12,
   "geometryHash": "0eac3bc21cd34627",
-  "glbHash": "586c90a5821ca1f8",
+  "glbHash": "183b37c01e800530",
   "textureHash": {
-    "meadow": "7a53eaefa10c9165",
-    "candy": "174ccbea5a173af6",
-    "crystal": "b2fb549f32ff8b90",
-    "storm": "52793c56c20b3ce8"
+    "meadow": "5818020be81935f0",
+    "candy": "ee09b8abe80de5a9",
+    "crystal": "6728f330f2a5363c",
+    "storm": "050fda6284cac099"
   },
   "spec": {},
   "sockets": null,
@@ -124,10 +126,10 @@
     "texture:storm": "assets/kit/textures/T_Ground_Flat_G__storm.png"
   },
   "timings": {
-    "build": 0.002,
-    "mesh": 0.022,
-    "bake": 0.234,
-    "render": 0.297
+    "build": 0.003,
+    "mesh": 0.027,
+    "bake": 0.384,
+    "render": 0.393
   },
   "roblox": {
     "model": null,

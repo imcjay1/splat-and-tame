@@ -10,7 +10,8 @@
 --   1. the player attribute Unlock_<featureId> set by the server (LockModel.parse: true, false, 5, "Level:5", ...);
 --   2. Locks.set(featureId, locked, requirement) from client code that already knows;
 --   3. the resolver from Locks.setResolver, called with (featureId, ClientState);
---   4. opts.defaultLocked (default: open, so a feature with no schedule yet is never blocked).
+--   4. opts.defaultLocked. With none given the feature is LOCKED: the server pushes an attribute for every feature,
+--      so a missing one means "not pushed yet". Pass defaultLocked = false for a client-only feature with no schedule.
 -- The lock is presentation only: the server still refuses the action behind it.
 
 local Players = game:GetService("Players")
@@ -58,13 +59,27 @@ local function reqName(kind: string, value: any): string?
 	return nil
 end
 
+-- Reads the state fresh every time (LockModel.resolve): the Unlock_<featureId> attribute, Locks.set, the resolver,
+-- then the default. Nothing has to be bound first, and a feature the server has not pushed yet is locked.
+local function current(featureId: string): (boolean, Requirement?, boolean)
+	local resolved: { locked: boolean, req: Requirement? }? = nil
+	if resolver then
+		local ok, l, r = pcall(resolver, featureId, ClientState.get())
+		if ok and type(l) == "boolean" then
+			resolved = { locked = l, req = r }
+		end
+	end
+	return LockModel.resolve(player:GetAttribute(LockModel.attributeName(featureId)), manual[featureId], resolved, defaults[featureId])
+end
+
 -- "Reach Level 5 to unlock" for a feature, or "Locked".
 function Locks.text(featureId: string): string
-	return LockModel.text(LockModel.requirement(model, featureId), Copy.locks, reqName)
+	local _, req = current(featureId)
+	return LockModel.text(req, Copy.locks, reqName)
 end
 
 function Locks.isLocked(featureId: string): boolean
-	return LockModel.isLocked(model, featureId, defaults[featureId])
+	return (current(featureId))
 end
 
 local function removeOverlay(b: Bound, celebrate: boolean)
@@ -174,23 +189,8 @@ local function refreshLabel(featureId: string, b: Bound)
 end
 
 local function evaluate(featureId: string)
-	local locked, req = LockModel.parse(player:GetAttribute(LockModel.attributeName(featureId)))
-	if locked == nil then
-		local m = manual[featureId]
-		if m then
-			locked, req = m.locked, m.req
-		end
-	end
-	if locked == nil and resolver then
-		local ok, l, r = pcall(resolver, featureId, ClientState.get())
-		if ok and type(l) == "boolean" then
-			locked, req = l, r
-		end
-	end
-	if locked == nil then
-		locked = defaults[featureId] == true
-	end
-	local verdict = LockModel.set(model, featureId, locked :: boolean, req, os.clock())
+	local locked, req, explicit = current(featureId)
+	local verdict = LockModel.set(model, featureId, locked, req, os.clock(), explicit)
 	local list = bound[featureId] or {}
 	if verdict == "none" then
 		for _, b in list do

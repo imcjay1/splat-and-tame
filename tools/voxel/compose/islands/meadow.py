@@ -534,6 +534,9 @@ def meadow_15(spec):
     cove = {(i, j) for i in range(4, 8) for j in range(4, 8)}
     s.no_ground |= cove
     s.rects.append((0, 0, 64, 64))
+    # (pass 5) the south row of the west half steps down with the rim (islands/meadow_ext.py SOUTH_DROP)
+    s.raise_rect(0, 7, 3, 7, -8)
+    s.raise_rect(4, 4, 7, 7, -64)  # the cove is sky: no terrace face toward the dropped row (no stem for 56)
     s.ground()
     s.borders()
     s.lay_path([(3, 0), (3, 1), (3, 2), (2, 2), (1, 2), (1, 3), (0, 3)], "B", "N", "W")
@@ -552,6 +555,8 @@ def meadow_15(spec):
     s.falls(2, 0, 40, 270, 48, cls="border", note="Cloudberry Spring, down the cove's west face")
     s.falls(8, -64, 40, 270, 64, cls="border", note="Cloudberry Spring, lower fall")
     s.pieces[-1]["kit"] = "T_Waterfall_8x32_C"  # the tapered fall end (spray) at the bottom
+    # (pass 5, review item 10) its mist cloud is a shell piece (islands/meadow_ext.py MISTS): stage pieces are baked
+    # into the far mesh, where a cloud in the cove opens a gap in the rim
     dress(s, [("N_Bramble_Berry_A", -30, 6), ("N_Bramble_Berry_A", -44, 24), ("N_Bramble_Berry_A", 10, -4),
               ("N_Bramble_Berry_A", 58, -40)], force=False)
     trees(s, ["N_Tree_Blossom_M_A", "N_Tree_Puff_M_B", "N_Tree_Blossom_M_A"], [(-50, -14), (-20, 46), (56, -4)])
@@ -579,6 +584,9 @@ def meadow_16(spec):
     # and filled half the first view
     s.raise_rect(3, 5, 5, 6, 8)
     s.steps(2, 5, (1, 0)); s.steps(4, 4, (0, 1)); s.steps(6, 5, (-1, 0))
+    # (pass 5) the south row of the east two columns steps 8 down to the rim, which drops with it (islands/meadow_ext.py
+    # SOUTH_DROP); its steps and the Meadow_15 row beside it keep it reachable
+    s.raise_rect(6, 7, 7, 7, -8)
     s.ground()
     s.borders(drop=None)
     s.fence_run(-47, -56, -47, 56)
@@ -806,7 +814,7 @@ def massif(s: Stage):
     pines = ["N_Tree_Pine_L_A", "N_Tree_Pine_M_A", "N_Tree_Pine_M_B", "N_Tree_Pine_M_C", "N_Tree_Puff_M_B"]
     n = 0
     for _ in range(80):
-        if n >= 6:  # (pass 3b: 9 -> 6, pays for the stepped walls, their ledges and dressing)
+        if n >= 5:  # (pass 3b: 9 -> 6, pass 5: 5; pays for the stepped walls, ledge trees and falls)
             break
         x, z = [round(float(v)) for v in s.rng.uniform(-50, 50, 2)]
         qi, qj = int(x > 0), int(z > 0)

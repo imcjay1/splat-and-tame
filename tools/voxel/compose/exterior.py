@@ -1079,3 +1079,73 @@ def orphan_hangs(pieces: list[dict]) -> list[tuple]:
         if not ok:
             bad.append((p["kit"], p["p"][0], p["p"][1], p["p"][2]))
     return bad
+
+
+# ---- massif chips (hub5, review pass 5 item 8) ------------------------------------------------------------------------
+CHIP_DROP = 12      # a massif quarter's side whose neighbour is at least this much lower gets chipped
+
+
+def chip_massif(s, ext: dict, palette: str | None = None) -> int:
+    """Break the box outline of a massif cell (Storm's flat-topped blocks read as square boxes, review pass 5): on
+    every quarter (64 x 64, its own top level) a boulder crown over each convex corner whose two sides drop CHIP_DROP
+    or more, and a rock on the edge of every such side, both proud of the top and overhanging the drop, so the top edge
+    reads chipped and the corners rounded. s is the massif cell's Stage (levels set); returns pieces added."""
+    spec = s.spec
+    L = s.levels
+
+    def level(cell, qi, qj):
+        if cell == s.cell:
+            return float(L[qi * 4][qj * 4])
+        if cell in spec.massif_levels:
+            return float(spec.massif_levels[cell][qi * 4][qj * 4])
+        f = spec.cell_floor(cell) if spec.cell_kind(cell) != "outer" else None
+        return -1e9 if f is None else float(f)
+
+    def nb(qi, qj, di, dj):
+        """Level of the quarter-sized area across the side (di, dj) of quarter (qi, qj)."""
+        ni, nj = qi + di, qj + dj
+        cell = (s.cell[0] + (ni // 2), s.cell[1] + (nj // 2))
+        return level(cell, ni % 2, nj % 2)
+
+    crowns = ["N_Boulder_XL_A", "N_Boulder_XL_B", "N_Boulder_XL_C"]
+    spires = []     # (St_SlateSpire carries Neon tips: left out)
+    n = 0
+    extra = {"palette": palette} if palette else {}
+    for qi in (0, 1):
+        for qj in (0, 1):
+            top = float(L[qi * 4][qj * 4])
+            cx, cz = -32 + 64 * qi, -32 + 64 * qj
+            drop = {(di, dj): top - nb(qi, qj, di, dj) for di, dj in ((1, 0), (-1, 0), (0, 1), (0, -1))}
+            for (di, dj), d in drop.items():
+                if d < CHIP_DROP:
+                    continue
+                # a boulder on the edge, half over the drop, proud of the top: a broken crown, not a ruler line
+                for t in ((-18,) if (qi + qj) % 2 else (14,)):
+                    x = cx + di * 29 + (0 if di else t + 4 * (n % 2))
+                    z = cz + dj * 29 + (0 if dj else t + 4 * (n % 2))
+                    s.add(crowns[n % 3], x, top - 9 - s.floor, z, 90 * (n % 4), cls="massif_chip", **extra)
+                    n += 1
+            for di in (-1, 1):
+                for dj in (-1, 1):
+                    da, db = drop[(di, 0)], drop[(0, dj)]
+                    if da < CHIP_DROP or db < CHIP_DROP:
+                        continue
+                    bk = ext.get("bastion", "T_Rock_Bastion_H{h}_{v}").format(h=32, v="AB"[n % 2])
+                    if min(da, db) >= grid_h(bk) + 4:
+                        # a deep drop on both sides: a rounded rock bastion over the corner (radius 40)
+                        cin = foot(bk)[0] / 2 - 28
+                        out = np.array([di, 0.0]), np.array([0.0, dj])
+                        cyaw = yaw_two((0, -1), (-1, 0), (di, 0), (0, dj))
+                        corner = np.array([cx + di * 32, cz + dj * 32], float)
+                        pv = corner - (out[0] + out[1]) * cin
+                        s.add(bk, pv[0], top - 0.5 - grid_h(bk) - s.floor, pv[1], cyaw, cls="massif_chip", **extra)
+                        n += 1
+                    # spires and a boulder crown on the corner
+                    s.add(crowns[n % 3], cx + di * 27, top - 7 - s.floor, cz + dj * 27, 90 * (n % 4),
+                          cls="massif_chip", **extra)
+                    n += 1
+                    for k, (ox, oz, sink) in enumerate(((-6, 2, 14), (3, -7, 20))[:len(spires) and 2]):
+                        s.add(spires[(n + k) % 3], cx + di * (24 + ox), top - sink - s.floor, cz + dj * (24 + oz),
+                              90 * ((n + k) % 4), cls="massif_chip", **extra)
+                    n += 1
+    return n

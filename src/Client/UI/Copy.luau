@@ -46,7 +46,7 @@ Copy.toasts = {
 	StageUnlocked = { text = "{stage} unlocked", tone = "good", seconds = 3 },
 	StageFirstEntry = { text = "Welcome to {stage}", tone = "good", seconds = 2.5 },
 	ChestFound = { text = "Chest found: {coins} coins", tone = "good", seconds = 3 },
-	PetSlotGained = { text = "{slots} new pet slots", tone = "good", seconds = 3.5 },
+	PetSlotGained = { text = "{slots} new pet {slots|slot|slots}", tone = "good", seconds = 3.5 },
 	PetSlotGainedOne = { text = "New pet slot unlocked", tone = "good", seconds = 3.5 }, -- NotifyPrep picks this for slots = 1
 	PetSlotEarned = { text = "New pet slot", tone = "good", seconds = 3.5 },
 	PetLevelUp = { text = "{pet} is level {level}", tone = "good", seconds = 2.5 },
@@ -150,10 +150,10 @@ Copy.goals = {
 	EquipPet = "Equip your first pet",
 	BuyUpgrade = "Buy {upgrade} {where}",
 	PenSpace = "Pen full. Buy Pen Space",
-	TamesFor = "Tame {n} creatures to open {stage}",
+	TamesFor = "Tame {n} {n|creature|creatures} to open {stage}",
 	UpgradeFor = "Raise {upgrade} to level {level} for {stage}",
 	IndexFor = "Find {n} {island} species for {stage}",
-	RebirthFor = "Rebirth {n} times to open {stage}",
+	RebirthFor = "Rebirth {n} {n|time|times} to open {stage}",
 	SaveFor = "Save {coins} coins for {stage}",
 	UnlockReady = "Open {stage} at its gate",
 	Rebirth = "Rebirth is ready",
@@ -169,7 +169,7 @@ Copy.standWhere = {
 
 -- Pieces used by NotifyPrep to build the IslandLocked line.
 Copy.needs = {
-	tames = "{n} tames",
+	tames = "{n} {n|tame|tames}",
 	range = "Range level {n}",
 	join = " and ",
 }
@@ -353,7 +353,7 @@ Copy.panels = {
 	settingsSkipTutorial = "Skip tutorial",
 	settingsBuild = "Build {version}",
 	inviteTitle = "Invite friends",
-	inviteBody = "When a friend joins, you each earn double coins for {minutes} minutes.",
+	inviteBody = "When a friend joins, you each earn double coins for {minutes} {minutes|minute|minutes}.",
 	inviteMessage = "Come and tame sky creatures with me in Splat and Tame",
 	-- Index panel: chest counters and milestones
 	indexChests = "Chests {opened}/{total}",
@@ -398,11 +398,11 @@ Copy.stage = {
 	rewardPetXp = "Pet XP {xp}",
 	finishLuck = "Finish chance x{n}",
 	nextRewardNext = "Next gate: {what}",
-	nextRewardIn = "{what} in {n} stages",
+	nextRewardIn = "{what} in {n} {n|stage|stages}",
 	kindName = { Egg = "Free egg", PetSlot = "Pet slot", Alpha = "An Alpha", LuckBoost = "Luck boost", Badge = "New badge", PetXp = "Pet XP" },
 	gives = "Gives: ",
 	givesTail = "Gives {what}", -- the strip chip and goal card tail: "Next gate: 250  -  Gives 106 coins"
-	slotIn = "Next pet slot in {n} stages",
+	slotIn = "Next pet slot in {n} {n|stage|stages}",
 	-- gate sign
 	signOpen = "Tap to open",
 	signReady = "Ready to open",
@@ -416,9 +416,9 @@ Copy.stage = {
 	signDone = "Done",
 	signOpened = "Open",
 	-- toast fragments for a failed gate (Locked with the missing list)
-	needTames = "{n} tames",
+	needTames = "{n} {n|tame|tames}",
 	needIndex = "{n} {island} species",
-	needRebirths = "{n} rebirths",
+	needRebirths = "{n} {n|rebirth|rebirths}",
 	needUpgrade = "{upgrade} level {n}",
 	needJoin = ", ",
 	-- travel map
@@ -506,7 +506,7 @@ Copy.locks = {
 	reach = "Reach {what} to unlock",
 	unlocked = "{feature} unlocked",
 	unlockedPlain = "New feature unlocked",
-	kinds = { Level = "level {n}", Rebirth = "rebirth {n}", Tames = "{n} tames", Stage = "stage {n}", Pets = "{n} pets" },
+	kinds = { Level = "level {n}", Rebirth = "rebirth {n}", Tames = "{n} {n|tame|tames}", Stage = "stage {n}", Pets = "{n} {n|pet|pets}" },
 }
 Copy.notify = {
 	ok = "OK",
@@ -517,7 +517,19 @@ Copy.notify = {
 	offlineOn = "Your pets keep earning while you are away",
 }
 
+-- Only for templates that go through Copy.render, PetsCopy.render or LockModel. Copy.quests has its own renderer
+-- (QuestModel.text with defsOne); a plural token there would show raw.
+-- Picks the word for a count: "{n|tame|tames}" becomes "tame" when params.n is 1 and "tames" otherwise (0, 2, a
+-- missing or non-number value). It writes the word only; put "{n}" in front for the number: "{n} {n|tame|tames}".
+function Copy.plural(template: string, params: { [string]: any }?): string
+	return (string.gsub(template, "{(%w+)|([^|{}]*)|([^|{}]*)}", function(name: string, one: string, many: string): string
+		local n = if params then tonumber(params[name]) else nil
+		return if n == 1 then one else many
+	end))
+end
+
 function Copy.render(template: string, params: { [string]: any }?, fmt: ((string, any) -> string)?): string
+	template = Copy.plural(template, params)
 	if not params then
 		return template
 	end
