@@ -87,6 +87,8 @@ A themed island overrides the theme for terrain and props. For example Candy set
 
 `theme["exterior"] = exterior.preset("meadow")` (or `"candy"`, `"crystal"`, `"storm"`) switches an island to the rock1
 floating-island exterior: plain tiles to the edge, rock-cliff walls with turf lips, and `Shell.exterior()` for the rim,
-underside and extras. Without the key nothing changes (the layouts come out identical). `cli.py <Island> --exterior
+underside and extras. Without the key nothing changes (the layouts come out identical). v2 (rock2) adds hanging
+masses, step caps, rock massif tops and joins, and `Stage.rim_risers()` (in `core.py`, every island; Candy's old
+copy stands down), and the hub's rock rim (`hub.py` `HUB_EXTERIOR`). `cli.py <Island> --exterior
 <family> --exterior-views <prefix>` tries it and renders the review views. Details, budgets and knobs: README
 "Exterior kit" in `tools/voxel/README.md`.

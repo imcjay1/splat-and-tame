@@ -24,7 +24,6 @@
     "crystal",
     "storm",
     "candy_c",
-    "hub",
     "storm_c"
   ],
   "voxelSize": 1.0,
@@ -100,9 +99,9 @@
     "glb": "assets/kit/meshes/T_Rock_UnderRimOut_H72_B.glb"
   },
   "timings": {
-    "build": 0.031,
-    "mesh": 0.029,
-    "bake": 0.042,
+    "build": 0.025,
+    "mesh": 0.031,
+    "bake": 0.001,
     "render": 0.0
   }
 }

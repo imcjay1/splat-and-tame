@@ -570,17 +570,12 @@
    "kit": "T_Rock_Cliff_32_H16_B",
    "p": [
     -48.0,
-    -2.05,
+    -2.0,
     -66.0
    ],
    "yaw": 180,
    "solid": false,
-   "class": "border",
-   "nudge": [
-    0.0,
-    -0.05,
-    0.0
-   ]
+   "class": "border"
   },
   {
    "kit": "T_Rock_Lip_32_B",
@@ -602,17 +597,12 @@
    "kit": "T_Rock_Cliff_16_H16_B",
    "p": [
     -24.0,
-    -2.05,
+    -2.0,
     -66.0
    ],
    "yaw": 180,
    "solid": false,
-   "class": "border",
-   "nudge": [
-    0.0,
-    -0.05,
-    0.0
-   ]
+   "class": "border"
   },
   {
    "kit": "T_Rock_Lip_16_B",
@@ -629,17 +619,12 @@
    "kit": "T_Rock_Cliff_8_H16_B",
    "p": [
     -12.0,
-    -2.05,
+    -2.0,
     -66.0
    ],
    "yaw": 180,
    "solid": false,
-   "class": "border",
-   "nudge": [
-    0.0,
-    -0.05,
-    0.0
-   ]
+   "class": "border"
   },
   {
    "kit": "T_Rock_Lip_8_B",
@@ -661,17 +646,12 @@
    "kit": "T_Rock_Cliff_32_H16_B",
    "p": [
     24.0,
-    -2.05,
+    -2.0,
     -66.0
    ],
    "yaw": 180,
    "solid": false,
-   "class": "border",
-   "nudge": [
-    0.0,
-    -0.05,
-    0.0
-   ]
+   "class": "border"
   },
   {
    "kit": "T_Rock_Lip_32_B",
@@ -724,7 +704,7 @@
   {
    "kit": "T_Rock_Cliff_8_H16_B",
    "p": [
-    59.95,
+    59.9,
     -1.95,
     -66.1
    ],
@@ -732,7 +712,7 @@
    "solid": false,
    "class": "border",
    "nudge": [
-    -0.05,
+    -0.1,
     0.05,
     -0.1
    ]
@@ -942,50 +922,6 @@
    "yaw": 0,
    "solid": false,
    "class": "L"
-  },
-  {
-   "kit": "T_Rock_CornerOut_H24_B",
-   "p": [
-    -60.0,
-    -24.5,
-    60.0
-   ],
-   "yaw": 90,
-   "solid": false,
-   "class": "border",
-   "palette": "Crystal_B",
-   "note": "step corner over Crystal_01"
-  },
-  {
-   "kit": "T_Rock_CornerOut_H48_C",
-   "p": [
-    -60.0,
-    -72.5,
-    60.0
-   ],
-   "yaw": 90,
-   "solid": false,
-   "class": "border",
-   "palette": "Crystal_B",
-   "note": "step corner, lower"
-  },
-  {
-   "kit": "T_Rock_LipOut_A",
-   "p": [
-    -60.05,
-    -5.05,
-    60.0
-   ],
-   "yaw": 90,
-   "solid": false,
-   "class": "border",
-   "palette": "Crystal_B",
-   "note": "step corner lip",
-   "nudge": [
-    -0.05,
-    -0.05,
-    0.0
-   ]
   },
   {
    "kit": "X_Crystal_S_B",

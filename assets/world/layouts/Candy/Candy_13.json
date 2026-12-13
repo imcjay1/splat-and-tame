@@ -727,7 +727,7 @@
    "kit": "T_Rock_Cliff_32_H8_A",
    "p": [
     -48.0,
-    -4.05,
+    -3.95,
     66.0
    ],
    "yaw": 0,
@@ -736,7 +736,7 @@
    "palette": "Candy_D",
    "nudge": [
     0.0,
-    -0.05,
+    0.05,
     0.0
    ]
   },
@@ -772,26 +772,9 @@
   {
    "kit": "T_Rock_Lip_16_A",
    "p": [
-    -24.05,
+    -24.0,
     0.1,
-    65.05
-   ],
-   "yaw": 0,
-   "solid": false,
-   "class": "border",
-   "palette": "Candy_D",
-   "nudge": [
-    -0.05,
-    0.1,
-    0.05
-   ]
-  },
-  {
-   "kit": "T_Rock_Cliff_8_H8_A",
-   "p": [
-    -12.0,
-    -4.05,
-    66.0
+    65.0
    ],
    "yaw": 0,
    "solid": false,
@@ -799,9 +782,21 @@
    "palette": "Candy_D",
    "nudge": [
     0.0,
-    -0.05,
+    0.1,
     0.0
    ]
+  },
+  {
+   "kit": "T_Rock_Cliff_8_H8_A",
+   "p": [
+    -12.0,
+    -4.0,
+    66.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "border",
+   "palette": "Candy_D"
   },
   {
    "kit": "T_Rock_Lip_8_A",
@@ -858,7 +853,7 @@
    "kit": "T_Rock_Cliff_16_H8_A",
    "p": [
     48.0,
-    -4.05,
+    -3.95,
     66.0
    ],
    "yaw": 0,
@@ -867,7 +862,7 @@
    "palette": "Candy_D",
    "nudge": [
     0.0,
-    -0.05,
+    0.05,
     0.0
    ]
   },
@@ -875,7 +870,7 @@
    "kit": "T_Rock_Lip_16_A",
    "p": [
     47.95,
-    0.05,
+    0.1,
     65.05
    ],
    "yaw": 0,
@@ -884,7 +879,7 @@
    "palette": "Candy_D",
    "nudge": [
     -0.05,
-    0.05,
+    0.1,
     0.05
    ]
   },
@@ -892,18 +887,13 @@
    "kit": "T_Rock_Cliff_8_H8_A",
    "p": [
     60.0,
-    -4.05,
+    -4.0,
     66.0
    ],
    "yaw": 0,
    "solid": false,
    "class": "border",
-   "palette": "Candy_D",
-   "nudge": [
-    0.0,
-    -0.05,
-    0.0
-   ]
+   "palette": "Candy_D"
   },
   {
    "kit": "T_Rock_Lip_8_A",
@@ -1033,18 +1023,18 @@
   {
    "kit": "T_Rock_Lip_16_A",
    "p": [
-    -65.05,
+    -65.0,
     35.05,
-    55.95
+    56.0
    ],
    "yaw": 270,
    "solid": false,
    "class": "border",
    "palette": "Candy_E",
    "nudge": [
-    -0.05,
+    0.0,
     0.05,
-    -0.05
+    0.0
    ]
   },
   {

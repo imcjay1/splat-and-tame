@@ -884,14 +884,19 @@
   {
    "kit": "T_Rock_Lip_32_C",
    "p": [
-    -48.0,
+    -47.95,
     10.0,
-    -65.0
+    -65.05
    ],
    "yaw": 180,
    "solid": false,
    "class": "border",
-   "palette": "Candy_E"
+   "palette": "Candy_E",
+   "nudge": [
+    0.05,
+    0.0,
+    -0.05
+   ]
   },
   {
    "kit": "T_Rock_Cliff_16_H16_C",
@@ -909,20 +914,8 @@
    "kit": "T_Rock_Lip_16_C",
    "p": [
     -24.0,
-    10.0,
+    9.95,
     -65.0
-   ],
-   "yaw": 180,
-   "solid": false,
-   "class": "border",
-   "palette": "Candy_E"
-  },
-  {
-   "kit": "T_Rock_Cliff_8_H16_C",
-   "p": [
-    -12.0,
-    -2.05,
-    -66.0
    ],
    "yaw": 180,
    "solid": false,
@@ -933,6 +926,18 @@
     -0.05,
     0.0
    ]
+  },
+  {
+   "kit": "T_Rock_Cliff_8_H16_C",
+   "p": [
+    -12.0,
+    -2.0,
+    -66.0
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "border",
+   "palette": "Candy_E"
   },
   {
    "kit": "T_Rock_Lip_8_C",
@@ -955,25 +960,20 @@
    "kit": "T_Rock_Cliff_32_H16_C",
    "p": [
     24.0,
-    -2.05,
+    -2.0,
     -66.0
    ],
    "yaw": 180,
    "solid": false,
    "class": "border",
-   "palette": "Candy_E",
-   "nudge": [
-    0.0,
-    -0.05,
-    0.0
-   ]
+   "palette": "Candy_E"
   },
   {
    "kit": "T_Rock_Lip_32_C",
    "p": [
     24.05,
     10.0,
-    -65.0
+    -65.05
    ],
    "yaw": 180,
    "solid": false,
@@ -982,7 +982,7 @@
    "nudge": [
     0.05,
     0.0,
-    0.0
+    -0.05
    ]
   },
   {
@@ -1007,7 +1007,7 @@
    "p": [
     48.0,
     9.95,
-    -65.05
+    -65.0
    ],
    "yaw": 180,
    "solid": false,
@@ -1016,7 +1016,7 @@
    "nudge": [
     0.0,
     -0.05,
-    -0.05
+    0.0
    ]
   },
   {
@@ -1082,7 +1082,7 @@
    "p": [
     -32.05,
     -5.0,
-    61.9
+    61.95
    ],
    "yaw": 180,
    "solid": false,
@@ -1092,13 +1092,13 @@
    "nudge": [
     -0.05,
     0.0,
-    -0.1
+    -0.05
    ]
   },
   {
    "kit": "T_Rock_Lip_64_C",
    "p": [
-    -32.0,
+    -32.1,
     -1.0,
     63.0
    ],
@@ -1106,7 +1106,12 @@
    "solid": false,
    "class": "border",
    "riser": true,
-   "palette": "Candy_D"
+   "palette": "Candy_D",
+   "nudge": [
+    -0.1,
+    0.0,
+    0.0
+   ]
   },
   {
    "kit": "T_Path_Straight_A",

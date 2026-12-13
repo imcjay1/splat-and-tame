@@ -503,14 +503,72 @@ Meadow; none of them are between two exterior pieces of the same run, lip and fl
 stacked courses. The remainder are mostly older pieces (terraces over ground tiles) and stage walls meeting the
 massif masses' faces on the cell boundary; `zfight.fix_island` settles them to 0, as for every island.
 
+### Exterior kit v2 (rock2, 13 Dec 2026)
+
+Same API (theme key, `Shell.exterior()`, cli flags); the changes are in shapes, materials and composer internals.
+
+- Material: every T_Rock piece is `"texture": "shared"` on the island's area atlas (`_exterior.SHARED = True`). Paint
+  is coarse and geometry-aligned: a value ramp by depth below the rim (soil, light stone, stone, rock down to a dark
+  base), 6 to 8 stud strata that drift by region, turf on ledges with a one-row spill, moss in 4-column blocks under
+  lips and in hollows, dark hollow floors. No speckle, cracks or streaks (the swatch grain does the mottling).
+  `SHARED = False` brings back the per-piece painting for unique textures. The atlas splits faces on its 16-voxel
+  lattice, so shared pieces cost about 1.4x the triangles of the same shape in unique mode: `_gen_defs.ATLAS_FACTOR`
+  (1.5) scales every budget.
+- Underside: concave lobes (`T_Rock_UnderRim_<32,64>_H<48..120>`, 32-wide added for step fillers), a core dome with
+  lumpier relief, hollows and spires, and 2 to 3 hanging masses (`T_Rock_Mass_<M,L,XL>`, A B C: bulbous sub-lobes,
+  drum-lip overhangs, a flank hollow and tips) tucked 14 to 34 studs into the dome, so an island reads as a floating
+  mountain with 3 to 5 masses at different depths.
+- Step caps: where a rim cell stands `step_min` (12) or more above its neighbour along the edge, the rim treats the
+  end as convex (CornerOut and LipOut, straights shortened by 16) and the underside adds a filler lobe facing the
+  lower cell; no flat end faces. (Crystal's `step_corner()` and Meadow's `step_caps()` stand down when `step_min` is
+  set.)
+- Massif: with the exterior on, `Shell.massif()` lays `T_Rock_MassifTop_64` (A B low, C D high; turf top, rock sides,
+  2 to 4 outcrops, collision) instead of `T_Massif_Mass_*`, and `exterior.massif_joins()` puts rock walls between
+  massif quarters of different heights.
+- Rim risers: `Stage.rim_risers()` (in `core.py`, called by `borders()` with the exterior on) is Candy's riser logic
+  for every island: rock courses and lips under raised tiles on outer edges, CornerOut and LipOut at island corners,
+  and a CornerOut turned in along a mid-edge drop (closes the notch beside the terrace face). Idempotent; `riser`
+  pieces make `Shell.exterior()` drop the rim lips they bury.
+- Hub: `compose/islands/hub.py` `HUB_EXTERIOR = True` gives the hub H24 rock cliffs, lips (none at the Puff Bridge
+  exit), CornerOut and LipOut, H48 lobes and `T_Rock_Mass_XL_B` under the centre, all in the hub shell, in the hub
+  palette; the old edge, underside chunks and keel go.
+- New BASE keys: `masses`, `n_masses` (3; LITE 2), `step_min` (12), `massif_top` {low, high}, `wall_caps` (False:
+  CornerOut caps where a tall stage wall meets the rim; on, they can push a stage past its unique-mesh cap).
+- Contact sheets: `assets/kit/previews/contact_rock2_<meadow|candy|crystal|storm|hub>.png`.
+
+Rock texture memory (13 Dec 2026, layouts on main daae8bd4 vs v2):
+
+| Island | Before: unique T_Rock textures | v2 |
+| --- | --- | --- |
+| Meadow | 180, 229 MB RGBA | 0; 210 placements on its 10 area atlases |
+| Candy | 198, 209.5 MB | 0; 5 atlases |
+| Crystal | 214, 228 MB | 0; 10 atlases |
+| Storm | 77, 118.5 MB | 0; 5 atlases |
+| Hub | 0 | 0; the hub atlas |
+
+(Mips add a third to the before figures. The atlases are already loaded for the islands' other pieces.)
+
+Triangles (main's entries and layouts vs v2, both after the composer):
+
+| Island | Shell | Whole island |
+| --- | --- | --- |
+| Meadow | 269.1k -> 317.0k (+18%) | 801.0k -> 863.7k (+8%) |
+| Candy | 218.8k -> 284.4k (+30%) | 724.5k -> 824.1k (+14%) |
+| Crystal | 237.0k -> 302.9k (+28%) | 737.2k -> 836.4k (+13%) |
+| Storm | 190.1k -> 250.4k (+32%) | 721.3k -> 795.3k (+10%) |
+| Hub | shell 20.6k -> 60.0k | pieces 59.7k -> 55.7k |
+
+World spec section 3.4 caps a shell at 160k: every island was over it on main and v2 adds to that. Levers, cheapest
+first: `preset(family, lite=True)`, fewer `n_masses`, `SHARED = False` (back to unique textures, about 30% fewer
+triangles, at the texture memory above).
+
 ### Known limits of the exterior
 
-- A rim cell next to a much lower one shows its cliff and lobe end faces flat across the step (Meadow_16 over
-  Meadow_01, 75 studs): the composer has no step cap piece yet.
-- Seen straight on from rim height the lobes under high rim cells (floor 60 and up) still read as a tall striped
-  band; the strata are softer than the cliffs' but the profile is steep there.
-- Massif masses (`T_Massif_Mass_*`) keep their flat border walls where they rise above a neighbour; the rock walls
-  cover stage-to-stage and stage-to-massif rises only.
+- Shells are over the world spec's 160k (above).
+- From straight below, the core dome's outer ring reads as a broad flat shelf between the lobes and the masses; the
+  relief is strongest near the centre.
+- The hub from below is a square slab with one mass: the H48 lobes stop short of a full mountain inside 60k.
+- Moss blocks on the cliffs read as scattered squares at mid distance.
 - The preview renderer has no fog; Studio's haze will soften the underside's strata from far away.
 
 ## Known limits
