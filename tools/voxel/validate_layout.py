@@ -640,6 +640,22 @@ def zfight_check(island: str, sid: str | None, index: dict, check) -> None:
           else "no coplanar overlapping faces with any other piece")
 
 
+def far_check(island: str, sid: str, index: dict, check) -> None:
+    """zfight.py far mesh: FarLod_<Island> against what is drawn with it from afar (the rim, the underside,
+    LandmarkFar): no coplanar faces, no band of sky under its outer edge. Issues go to the stage whose cell holds
+    them, else the island's _01 stage. Skipped (passes, with a note) while the far mesh is not built."""
+    if not zfight.far_scene(island, index):
+        check("far-lod", True, f"FarLod_{island} not built here (python3 tools/voxel/build.py farlod {island}): not checked")
+        return
+    _, stages = zfight._island_load(island)
+    first = sorted(stages)[0] if stages else None
+    mine = [f for f in zfight.island_far_issues(island, index)
+            if (zfight.stage_of_point(island, stages, f["centre"]) or first) == sid]
+    check("far-lod", not mine, (f"{len(mine)} far-mesh issues (rebuild: build.py farlod {island}): "
+                                + "; ".join(f["text"] for f in mine[:2])) if mine
+          else "far mesh meets the rim with no gap and no coplanar faces here")
+
+
 def world_checks(L: dict, path: str, index: dict, check) -> None:
     f = L.get("functional") or {}
     sid = str(L.get("stageId"))
@@ -699,6 +715,7 @@ def world_checks(L: dict, path: str, index: dict, check) -> None:
         check("stand-spacing", not close, f"stands closer than {STAND_GAP:.0f}: {close[:4]}" if close
               else f"{len(stands)} stands {STAND_GAP:.0f}+ apart")
     zfight_check(os.path.basename(os.path.dirname(os.path.abspath(path))), sid, index, check)
+    far_check(os.path.basename(os.path.dirname(os.path.abspath(path))), sid, index, check)
 
 
 def validate_hub(path: str) -> list[tuple[str, bool, str]]:

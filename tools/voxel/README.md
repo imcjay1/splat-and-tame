@@ -218,7 +218,8 @@ it built, attribute `BuiltBy = "BuildStages"`), `setStreaming()`. Output follows
   SpawnZone, Waypoint, Gate with the arch, Barrier and Sign + SurfaceGui, Chest and EggAltar (EggId: the layout's, else Config.Stages eggId) with a
   ProximityPrompt, Stands (UpgradeId, Slot, Kit), BouncePad (LaunchVelocity), GliderPad (To), AlphaSpot (Radius),
   FlockNest, Summit (tag Summit, Badge)).
-- `Islands.<Island>.Shell`: `Underside` (Persistent; every shell piece in its own palette, no collision), one Atomic
+- `Islands.<Island>.Shell`: `Underside` (Persistent; every shell piece in its own palette, no collision), `Rim`
+  (Persistent, the `_island.json` pieces with role `bluff`: rim cliffs, lips, corners, hangs; no collision), one Atomic
   `Massif_<col>_<row>` per cell for massif pieces (merged WorldGround collision), and the island's chunks, each built
   like a stage without a StageZone.
 - `Islands.<Island>.Landmark` (Atomic) and `LandmarkFar` (Persistent) from the landmark assembly.
@@ -239,15 +240,24 @@ It yields every 20 pieces and returns per-stage budget counts.
 
 ### Island far LOD
 
-From the hub most of an island is beyond StreamingTargetRadius (448), so only Persistent models show: the shell
-underside, LandmarkFar, and the far LOD. `python3 tools/voxel/build.py farlod <Island> [--tris 6000]` (no island:
-all) rasterises the island's stages, massif and chunks straight down, averages the height and colour into square
-cells (4 studs, doubling to 8, 16, 32 until the mesh is within the triangle target), merges equal heights into top
-quads, closes every drop with a skirt (24 studs at the edges), and bakes one texture (top colours, plus a shaded copy
-for the walls). It writes the kit entry `FarLod_<Island>` (island-local, anchor = the island origin, unique texture
-in the island's first palette), so the manifest, `upload.py` (a `--layouts` batch includes it) and KitLoader treat it
-like any piece. Re-run it after layout changes. Today: Candy 5,676 tris, Crystal 3,498, Meadow 4,776, Storm 3,960, all
-at 16-stud cells.
+From the hub most of an island is beyond StreamingTargetRadius (448), so only Persistent models show: the island's
+outside (`Shell.Rim`, `Shell.Underside`), LandmarkFar, and the far LOD. `python3 tools/voxel/build.py farlod
+<Island> [--tris 6000] [--skirt 8] [--inset 1.5]` (no island: all) rasterises what the far mesh stands in for (the
+stages, the massif interior and chunks; not the rim, role `bluff`, which stays drawn) straight down, keeps only the
+island's footprint (128-stud cells at least half covered, so rim waterfalls and jetties outside it are left out),
+averages the height and colour into square cells (4 studs, doubling to 8, 16, 32 until the mesh is within the
+triangle target), merges equal heights into top quads, closes every step between cells, and bakes one texture (top
+colours, plus a shaded copy for the walls). It writes the kit entry `FarLod_<Island>` (island-local, anchor = the
+island origin, unique texture in the island's first palette), so the manifest, `upload.py` (a `--layouts` batch
+includes it) and KitLoader treat it like any piece. Re-run it after layout changes.
+
+At the rim (13 Dec 2026, render2): the outer edges stop `--inset` studs inside the island boundary, under the rim's
+turf lips, and drop a skirt `--skirt` studs deep (default 8; 0: none), and always at least 2 below the cell's lowest
+art and 1 below the lowest rim top in that cell, so it tucks behind the rim cliffs (their tops are 0.5 below the
+floor) whatever stands in the edge cell. No far-mesh face can be coplanar with a kit face: every kit face lies on the
+0.25-stud lattice, and the far mesh keeps off it (tops 0.15 below their 2-stud steps, the cell grid shifted 0.125,
+outer edges 1.625 or 1.375 in). `zfight.py` checks both (`far mesh: overlaps, gaps`; validate_layout `far-lod`). Today:
+Meadow 5,252 tris, Candy 5,082, Crystal 4,786, Storm 4,036, all at 16-stud cells.
 
 Where it lives (13 Dec 2026): `ReplicatedStorage.WorldLod.<Island>`, not Workspace. In Workspace it drew at full
 strength in Edit mode (and in any client before the swap ran) as big flat untextured blocks sitting on the islands,
@@ -259,9 +269,10 @@ Client swap (World systems, `src/Client/World/FarLodSwap.luau`, rules and tests 
 far mesh is cloned into `Workspace.ClientWorldLod` (a folder the client makes, so it never replicates) and parented
 in only while the camera is farther than `SHOW_OUTSIDE` (420) studs from `Config.Islands[id].bounds`; it leaves again
 inside `HIDE_INSIDE` (380), the hysteresis band. Checked twice a second. While the far mesh is in, that island's own
-detail is hidden locally (`LocalTransparencyModifier = 1`) on every part under `Stages`, `Shell` (except
-`Shell.Underside`, which the far mesh does not contain) and `Landmark`: once on the swap, then on each part that
-streams in (`DescendantAdded`), so the far mesh and the detail are never drawn together. When the far mesh leaves,
+detail is hidden locally (`LocalTransparencyModifier = 1`) on every part under `Stages`, `Landmark` and the Shell's
+massif cells and chunks (what the far mesh contains); `Shell.Rim` and `Shell.Underside` (the island's outside) stay
+drawn: once on the swap, then on each part that streams in (`DescendantAdded`), so the far mesh and the detail are
+never drawn together. When the far mesh leaves,
 the detail is restored to 0. `LandmarkFar` is shown with the far mesh and hidden near the island once the `Landmark`
 has parts on the client. `Transparency` is never changed.
 
@@ -366,6 +377,7 @@ every stage gate was a bare 5 to 15 stud step.
 | `egg-id` | the egg altar's eggId differs from Config.Stages eggId (or a stage with one has no altar) |
 | `stand-spacing` | two stands are closer than 16 studs |
 | `walk-steps` | two neighbouring 1-stud columns of the walked floor (reached from the waypoint; hub: from the spawn pads and portals) differ by 0.1 to 0.6 studs: a seam the Humanoid hitches on (slabs or walkable kit boxes not flush). Columns under a wedge ramp are slopes and left out |
+| `far-lod` | `FarLod_<Island>` (built locally) has a face coplanar with the rim, underside or LandmarkFar, or an outer edge with no rim under it or a rim top below its skirt (a band of sky from the hub); per stage by cell. Passes with a note when the far mesh is not built |
 | `zfight` | a piece of this stage shares a face plane with another piece (any stage, the shell, massif, chunks or the landmark), both facing the same way and overlapping by 0.05 square studs or more (see "Z-fighting"); shell-against-shell conflicts count for the stage whose cell holds them |
 | hub `stand-kit`, `stand-order`, `stand-view` | a plot stand is not the O_UpgradeStand_<standOrder>, the standOrder does not run left to right then front to back from the spawn pad, or a stand stands in the 90-degree view ahead of a spawn pad |
 
@@ -394,7 +406,9 @@ the offset nearest 0 that puts its shared face behind the other's (a top sinks, 
 (path tile, decal, scatter) on a top, which rises above what it lies on. A piece whose walkable kit boxes are walked on
 keeps its height (walk surfaces stay flush), the landmark never moves, exact duplicates are dropped. An offset can open
 a sliver where two pieces only touched, so it plans again with every conflict seen until none is left. The result is
-written as `nudge` on the piece (Layout format). It is idempotent. Meadow's layouts have drifted from
+written as `nudge` on the piece (Layout format). It is idempotent. The far mesh is checked too (`far mesh: overlaps, gaps` per island, validate_layout `far-lod`):
+`FarLod_<Island>` against what stays drawn with it from afar (the rim, the underside, LandmarkFar) for coplanar faces,
+and every 4 studs of its outer edge for a rim whose top reaches its skirt (no band of sky). Meadow's layouts have drifted from
 `compose/islands/meadow.py`, so they were fixed with `zfight.py --fix Meadow` on the JSON, not by re-composing.
 
 ## Exterior kit (rock1): floating-island rims and undersides

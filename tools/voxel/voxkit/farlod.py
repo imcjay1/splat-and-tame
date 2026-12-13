@@ -24,6 +24,20 @@ from .mesher import MeshResult, Part
 
 ISLAND = 640  # 5 x 5 cells of 128
 MARGIN = 64   # bluffs and rim falls hang outside the grid
+# The far mesh stands in for what the client hides from afar: the stages and the massif cells (FarLodSwap). The rim
+# (role "bluff": cliffs, lips, corners, hangs) and the underside stay drawn (Persistent), so they are not rasterised
+# and the far mesh stops just inside the rim.
+RIM_ROLES = {"bluff"}
+# Every kit face lies on the 0.25-stud lattice. The far mesh keeps off it, so none of its faces can ever be coplanar
+# with a rim, lip or landmark face (zfight.py far-mesh check): tops sit OFF_LATTICE below their quantised height, the
+# cell grid is shifted GRID_SHIFT (steps between cells at 16k + 0.125), and outer edges stop INSET inside the island
+# boundary (1.625 in on the low side, 1.375 on the high side).
+OFF_LATTICE = 0.15
+GRID_SHIFT = 0.125
+INSET = 1.5
+FOOTPRINT = 0.5  # a 128-stud cell is part of the island when this much of it has stage or massif art
+SKIRT = 8.0   # default outer skirt depth: from the top down into the rim rock (cliff tops are 0.5 below the floor,
+              # the rock more than 1 stud behind the face plane stops 5 below that), hidden behind cliff and lip
 
 
 def _raster_top(tris, uvs, cols, tex, textures, px, x0, z0, W, H):
@@ -52,7 +66,9 @@ def _raster_top(tris, uvs, cols, tex, textures, px, x0, z0, W, H):
     return out, h
 
 
-def _gather_island(island: str, index):
+def _gather_island(island: str, index, rim: bool = False):
+    """Top-facing triangles of the stages and the massif interior (rim=False), or of the rim pieces only (rim=True:
+    used to reach the far mesh's skirt down behind the rim's top)."""
     isl, stages = layoutfmt.load_island(island)
     T, UV, C, TX, textures = [], [], [], [], []
 
@@ -73,11 +89,16 @@ def _gather_island(island: str, index):
         TX.append(np.where(tx[keep] >= 0, tx[keep] + base, -1))
         textures.extend(texs)
 
+    if rim:
+        add({"palette": isl.get("palette"), "pieces": [pc for pc in isl.get("massif") or [] if pc.get("role") in RIM_ROLES]},
+            [0, 0, 0])
+        return isl, np.concatenate(T), np.concatenate(UV), np.concatenate(C), np.concatenate(TX), textures
     for sid, L in sorted(stages.items()):
         org = L.get("origin") or [L["cell"][0] * 128 + 64, L.get("floorY", 0), L["cell"][1] * 128 + 64]
         add({"palette": L.get("palette"), "pieces": L["pieces"]}, org)
-    if isl.get("massif"):
-        add({"palette": isl.get("palette"), "pieces": isl["massif"]}, [0, 0, 0])
+    interior = [pc for pc in isl.get("massif") or [] if pc.get("role") not in RIM_ROLES]
+    if interior:
+        add({"palette": isl.get("palette"), "pieces": interior}, [0, 0, 0])
     for ch in isl.get("chunks") or []:
         add({"palette": ch.get("palette") or isl.get("palette"), "pieces": ch["pieces"]}, ch["origin"])
     return isl, np.concatenate(T), np.concatenate(UV), np.concatenate(C), np.concatenate(TX), textures
@@ -104,11 +125,33 @@ def _greedy(mask: np.ndarray, key: np.ndarray) -> list[tuple[int, int, int, int]
     return out
 
 
-def _mesh(hc, colc, cell, x0, z0, skirt, tex_px):
-    """Top quads and skirts for cell heights hc (nan = empty), as (positions, normals, uvs, indices, image)."""
+def _mesh(hc, colc, cell, x0, z0, skirt, tex_px, inset=INSET, low=None):
+    """Top quads and skirts for cell heights hc (nan = empty), as (positions, normals, uvs, indices, image).
+    Outer edges (no neighbour) stop `inset` studs inside the cell boundary, under the rim's lip, and drop a skirt
+    `skirt` studs deep there, and at least 2 below the cell's lowest art (`low`), so a cell raised by a wall, a gate
+    or big props still reaches down behind the rim's cliff top (0 and no `low`: none); steps between cells are
+    closed down to the lower neighbour."""
     ni, nj = hc.shape  # i along x, j along z
     present = np.isfinite(hc)
-    key = np.where(present, hc, -1e9)
+
+    def outer(i, j, di, dj):
+        ii, jj = i + di, j + dj
+        return not (0 <= ii < ni and 0 <= jj < nj and present[ii, jj])
+    # outer flags per cell (W, E, N, S): cells merge into one top quad only with equal height and equal flags, so a
+    # quad's inset sides are whole sides
+    flags = np.zeros((ni, nj), np.int64)
+    for i in range(ni):
+        for j in range(nj):
+            if present[i, j]:
+                flags[i, j] = sum(b << k for k, b in enumerate(
+                    (outer(i, j, -1, 0), outer(i, j, 1, 0), outer(i, j, 0, -1), outer(i, j, 0, 1))))
+    key = np.where(present, hc * 16 + flags, -1e12)
+
+    def span(i, j):
+        f = flags[i, j]
+        xa, xb = x0 + i * cell + (inset if f & 1 else 0), x0 + (i + 1) * cell - (inset if f & 2 else 0)
+        za, zb = z0 + j * cell + (inset if f & 4 else 0), z0 + (j + 1) * cell - (inset if f & 8 else 0)
+        return xa, xb, za, zb
     # texture: top colours left half, shaded walls right half, tex_px texels per cell
     img = np.zeros((nj * tex_px, ni * tex_px * 2, 3), np.float32)
     top = np.repeat(np.repeat(colc.transpose(1, 0, 2), tex_px, 0), tex_px, 1)
@@ -126,8 +169,8 @@ def _mesh(hc, colc, cell, x0, z0, skirt, tex_px):
 
     for i0, j0, i1, j1 in _greedy(present, key):
         y = float(hc[i0, j0])
-        xa, xb = x0 + i0 * cell, x0 + i1 * cell
-        za, zb = z0 + j0 * cell, z0 + j1 * cell
+        xa, _, za, _ = span(i0, j0)
+        _, xb, _, zb = span(i1 - 1, j1 - 1)
         ua, ub = (i0 * tex_px + 0.5) / TW, (i1 * tex_px - 0.5) / TW
         va, vb = (j0 * tex_px + 0.5) / TH, (j1 * tex_px - 0.5) / TH
         # wound counter-clockwise seen from above (+Y)
@@ -138,18 +181,21 @@ def _mesh(hc, colc, cell, x0, z0, skirt, tex_px):
         v = (j * tex_px + tex_px / 2) / TH
         return [(u, v)] * 4
 
-    # skirts: per cell edge, from the lower side (neighbour height or the skirt bottom) up to this cell's top
+    # skirts: per cell edge, from the lower side (neighbour height, or `skirt` below at an outer edge) up to the top
     for i in range(ni):
         for j in range(nj):
             if not present[i, j]:
                 continue
             y = float(hc[i, j])
-            xa, xb = x0 + i * cell, x0 + (i + 1) * cell
-            za, zb = z0 + j * cell, z0 + (j + 1) * cell
+            xa, xb, za, zb = span(i, j)
             for di, dj, n in ((1, 0, (1, 0, 0)), (-1, 0, (-1, 0, 0)), (0, 1, (0, 0, 1)), (0, -1, (0, 0, -1))):
-                ii, jj = i + di, j + dj
-                inside = 0 <= ii < ni and 0 <= jj < nj and present[ii, jj]
-                lo = float(hc[ii, jj]) if inside else y - skirt
+                out = outer(i, j, di, dj)
+                if out:
+                    lo = y - skirt
+                    if low is not None and skirt > 0 and np.isfinite(low[i, j]):
+                        lo = min(lo, float(low[i, j]) - 2.0)
+                else:
+                    lo = float(hc[i + di, j + dj])
                 if lo >= y - 0.01:
                     continue
                 if di == 1:
@@ -165,13 +211,24 @@ def _mesh(hc, colc, cell, x0, z0, skirt, tex_px):
             (np.clip(img, 0, 1) * 255 + 0.5).astype(np.uint8))
 
 
-def build(island: str, target_tris: int = 6000, px: float = 1.0, quant: float = 2.0, skirt: float = 24.0,
-          write: bool = True) -> dict:
+def build(island: str, target_tris: int = 6000, px: float = 1.0, quant: float = 2.0, skirt: float = SKIRT,
+          inset: float = INSET, write: bool = True) -> dict:
     index = scene.piece_index()
     isl, tris, uvs, cols, tex, textures = _gather_island(island, index)
-    x0 = z0 = -MARGIN
+    x0 = z0 = -MARGIN + GRID_SHIFT
     W = H = int((ISLAND + 2 * MARGIN) / px)
     rgb, height = _raster_top(tris, uvs, cols, tex, textures, px, x0, z0, W, H)
+    has_rim = any(pc.get("role") in RIM_ROLES for pc in isl.get("massif") or [])
+    rim_h = _raster_top(*_gather_island(island, index, rim=True)[1:], px, x0, z0, W, H)[1] if has_rim else None
+    # the island's footprint: 128-stud cells mostly covered by stage or massif art. Pieces hanging outside it (rim
+    # waterfalls, jetties, bridges) are left out, so the far mesh ends at the rim and never pokes through the cliffs
+    k128 = int(128 / px)
+    m0 = int(round(MARGIN / px))
+    foot = np.zeros((ISLAND // 128, ISLAND // 128), bool)
+    for c in range(foot.shape[0]):
+        for r in range(foot.shape[1]):
+            blk = height[m0 + r * k128:m0 + (r + 1) * k128, m0 + c * k128:m0 + (c + 1) * k128]
+            foot[c, r] = np.isfinite(blk).mean() >= FOOTPRINT
     for cell in (4, 8, 16, 32):
         k = int(cell / px)
         ni, nj = W // k, H // k
@@ -180,10 +237,24 @@ def build(island: str, target_tris: int = 6000, px: float = 1.0, quant: float = 
         cover = np.isfinite(hb).mean(2)
         with np.errstate(all="ignore"):
             hc = np.nanpercentile(np.where(np.isfinite(hb), hb, np.nan), 75, axis=2)
-        hc = np.where(cover >= 0.25, np.round(hc / quant) * quant, np.nan)
+        hc = np.where(cover >= 0.25, np.round(hc / quant) * quant - OFF_LATTICE, np.nan)
+        cx = (x0 + (np.arange(ni) + 0.5) * cell) // 128
+        cz = (z0 + (np.arange(nj) + 0.5) * cell) // 128
+        inside = np.zeros((ni, nj), bool)
+        for a in range(ni):
+            for b in range(nj):
+                c, r = int(cx[a]), int(cz[b])
+                inside[a, b] = 0 <= c < foot.shape[0] and 0 <= r < foot.shape[1] and foot[c, r]
+        hc = np.where(inside, hc, np.nan)
         w = np.isfinite(hb)[..., None]
         colc = (cb * w).sum(2) / np.maximum(w.sum(2), 1)
-        P, N, UV, I, img = _mesh(hc, colc, cell, x0, z0, skirt, tex_px=max(2, 16 // cell * 2))
+        with np.errstate(all="ignore"):
+            low = np.nanmin(np.where(np.isfinite(hb), hb, np.nan), axis=2)
+            if rim_h is not None:  # the skirt also reaches 1 below the lowest rim top in the cell
+                rb = rim_h[:nj * k, :ni * k].reshape(nj, k, ni, k).transpose(2, 0, 3, 1).reshape(ni, nj, k * k)
+                rl = np.nanmin(np.where(np.isfinite(rb), rb, np.nan), axis=2) + 1.0
+                low = np.where(np.isfinite(rl), np.fmin(low, rl), low)
+        P, N, UV, I, img = _mesh(hc, colc, cell, x0, z0, skirt, tex_px=max(2, 16 // cell * 2), inset=inset, low=low)
         if len(I) // 3 <= target_tris:
             break
     ntri = len(I) // 3
@@ -207,7 +278,9 @@ def build(island: str, target_tris: int = 6000, px: float = 1.0, quant: float = 
                    "role": None, "size": [round(float(v), 4) for v in (hi - lo)],
                    "centre": [round(float(v), 4) for v in (lo + hi) / 2], "colour": None}],
         "collision": [], "collisionMode": "none", "collisionLimit": 0,
-        "spec": {"cellStuds": cell, "pxStuds": px, "heightStep": quant, "skirt": skirt, "targetTris": target_tris},
+        "spec": {"cellStuds": cell, "pxStuds": px, "heightStep": quant, "skirt": skirt, "inset": inset,
+                 "offLattice": OFF_LATTICE, "gridShift": GRID_SHIFT, "footprint": foot.T.astype(int).tolist(),
+                 "targetTris": target_tris},
         "sockets": None, "files": {},
     }
     if write:

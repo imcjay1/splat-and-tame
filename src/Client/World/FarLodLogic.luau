@@ -10,11 +10,13 @@ FarLodLogic.HIDE_INSIDE = 380 -- studs from the bounds: closer than this, hide t
 FarLodLogic.SHOW_OUTSIDE = 420 -- studs from the bounds: farther than this, show it
 
 -- Children of Workspace.Islands.<Island> whose parts the far mesh stands in for (build.py farlod rasterises the
--- stages, the massif and the chunks; the Landmark has its own far mesh, LandmarkFar).
+-- stages, the massif interior and the chunks; the Landmark has its own far mesh, LandmarkFar).
 FarLodLogic.DETAIL = { Stages = true, Shell = true, Landmark = true }
--- Under a DETAIL child but not in the far mesh, so it stays drawn: the island underside (the far mesh is only the
--- top surface and a short skirt; hiding the underside would leave a floating sheet from the hub).
-FarLodLogic.KEEP = { Shell = { Underside = true } }
+-- Under a DETAIL child but not in the far mesh, so it stays drawn: the island's outside, Shell.Rim (rim cliffs, lips,
+-- corners, hangs) and Shell.Underside (lobes, core, dressing, fragments), both Persistent. The far mesh stops just
+-- inside the rim and its skirt tucks behind the rim's cliff tops (13 Dec 2026: hiding the rim left a band of sky
+-- between the far mesh and the underside under H32 and H48 rims). Collision is invisible either way.
+FarLodLogic.KEEP = { Shell = { Underside = true, Rim = true, Collision = true } }
 
 export type Vec = { x: number, y: number, z: number }
 export type Bounds = { min: Vec, max: Vec }
@@ -44,7 +46,10 @@ function FarLodLogic.hidesDetail(names: { string }): boolean
 		return false
 	end
 	local keep = FarLodLogic.KEEP[top]
-	return not (keep and names[2] ~= nil and keep[names[2]])
+	if keep and (names[2] == nil or keep[names[2]]) then
+		return false
+	end
+	return true
 end
 
 -- What to draw for one island. farShown: the far mesh is shown (FarLodLogic.nextShown). landmarkStreamed: the

@@ -61,12 +61,21 @@ def island_items(spec: IslandSpec, include=None, shell=True, landmark=True, offs
                         np.array(spec.stage_origin(sid), float) + off))
     isl = os.path.join(spec.dir, "_island.json")
     if shell and os.path.exists(isl):
-        I = json.load(open(isl))
+        # every piece BuildStages spawns for the island file, read through layoutfmt: the top-level pieces (massif,
+        # rim, underside), `shell {origin, palette, pieces}` (hand-placed shell pieces such as Storm's hero
+        # fragments; they were left out of review renders before 13 Dec 2026) and chunks at their origins
+        raw = json.load(open(isl))
+        I = layoutfmt.normalise_island(raw)
+        base = raw.get("palette") or "meadow_a"
         groups = {}
-        for pc in I.get("pieces") or []:
-            groups.setdefault(pc.get("palette") or I.get("palette") or "meadow_a", []).append(pc)
-        for pal, pcs in sorted(groups.items()):
-            out.append(({"stageId": f"shell_{pal}", "palette": pal, "pieces": pcs, "functional": {}}, off.copy()))
+        for pc in (I.get("massif") or []) + (I.get("shell") or []):
+            groups.setdefault(((pc.get("palette") or base), (0.0, 0.0, 0.0)), []).append(pc)
+        for ch in I.get("chunks") or []:
+            for pc in ch["pieces"]:
+                groups.setdefault(((pc.get("palette") or ch.get("palette") or base), tuple(ch["origin"])), []).append(pc)
+        for n, ((pal, org), pcs) in enumerate(sorted(groups.items())):
+            out.append(({"stageId": f"shell_{pal}_{n}", "palette": pal, "pieces": pcs, "functional": {}},
+                        np.array(org, float) + off))
     if landmark:
         pcs, pl, pal = landmark_pieces(spec.island)
         # a stage that lists the landmark (landmarkAssembly references) at an offset shows a requested move
