@@ -56,9 +56,14 @@ BASE = {
     "stalactites": ["T_Rock_Stalactites_M_A", "T_Rock_Stalactites_S_A", "T_Rock_Stalactites_S_B",
                     "T_Rock_Stalactites_S_C", "T_Rock_Stalactites_M_C", "T_Rock_Stalactites_S_A"],
     "n_stalactites": 3,
-    "fragments": ["T_Rock_Fragment_S_A", "T_Rock_Fragment_S_B", "T_Rock_Fragment_M_A", "T_Rock_Fragment_M_B",
-                  "T_Rock_Fragment_S_A", "T_Rock_Fragment_L_B"],
+    # (kit/under3) four shapes (cone, twin point, broken slab, leaning shard) in three sizes
+    "fragments": ["T_Rock_Fragment_S_A", "T_Rock_Fragment_S_C", "T_Rock_Fragment_M_B", "T_Rock_Fragment_M_D",
+                  "T_Rock_Fragment_L_C", "T_Rock_Fragment_S_D", "T_Rock_Fragment_M_A", "T_Rock_Fragment_L_D",
+                  "T_Rock_Fragment_M_C", "T_Rock_Fragment_S_B"],
     "n_fragments": 8,
+    # (kit/under3) the island's own belly (T_Rock_Belly_<Island>_*: family shape, its own seed) replaces the core dome,
+    # the hanging masses, the pinnacles and the inner stalactites, when it is built; False keeps the old recipe
+    "belly": True,
     "rim_hang": [],                 # family dressing under the lips (preset fills it)
     "rim_hang_every": 6,            # about one hang per this many rim pieces
     "under_hang": [],
@@ -489,6 +494,11 @@ def under_layout(spec, ext: dict, rng, place, bottoms: dict, core_top: float):
     # core: the island interior inside the 64-stud ring, 4 x 4 cells of 128 around the island centre
     n = int(round(spec.params.get("grid", 5)))
     half = n * CELL / 2
+    cells = belly_cells(spec, ext)
+    if cells:
+        for k, u, v in cells:
+            place(k, u + half, core_top - grid_h(k), v + half, 0, "underside")
+        return
     centres = {"Centre": (64, 64), "EdgeA": (192, 64), "EdgeB": (64, 192), "Corner": (192, 192)}
     cpick = NoRepeat(rng)
     for i in range(4):
@@ -509,6 +519,25 @@ def under_layout(spec, ext: dict, rng, place, bottoms: dict, core_top: float):
             place(k, cx + half, core_top - H, cz + half, y, "underside")
 
 
+BELLY_CELLS = 4    # the belly's cells per side (128 studs; _underside_families.ISLANDS)
+
+
+def belly_cells(spec, ext: dict) -> list[tuple[str, float, float]]:
+    """[(KitId, u, v)] of the island's own belly cells (island-centred centres, yaw 0), or [] when the theme turns it
+    off or the island has none built (then the old core dome)."""
+    if not ext.get("belly", True):
+        return []
+    from .core import index
+    out = []
+    for j in range(BELLY_CELLS):
+        for i in range(BELLY_CELLS):
+            k = f"T_Rock_Belly_{spec.island}_R{j}C{i}"
+            if k not in index():
+                return []
+            out.append((k, -256 + 128 * i + 64, -256 + 128 * j + 64))
+    return out
+
+
 def dome_depth(u, v):
     """_exterior.dome_depth, for placing pinnacles: depth below the core top at island-centred (u, v)."""
     m = 2.2
@@ -526,10 +555,12 @@ def extras_layout(spec, ext: dict, rng, place, bottoms: dict, core_top: float, s
     def far_enough(x, z, r):
         return all(math.hypot(x - a, z - b) > r + c for a, b, c in placed)
 
+    belly = bool(belly_cells(spec, ext))   # the belly carries its own masses, spikes, drips and roots
+
     # major hanging masses first: different sizes, spread round the core, each hung a different depth into it
     tries, got = 0, 0
     mk = list(ext.get("masses") or [])
-    while mk and got < ext.get("n_masses", 0) and tries < 300:
+    while mk and not belly and got < ext.get("n_masses", 0) and tries < 300:
         tries += 1
         a, r = rng.uniform(0, 2 * np.pi), rng.uniform(40, 190)
         x, z = half + r * math.cos(a), half + r * math.sin(a)
@@ -551,7 +582,7 @@ def extras_layout(spec, ext: dict, rng, place, bottoms: dict, core_top: float, s
     tries = 0
     pk = list(ext["pinnacles"])
     got = 0
-    while got < ext["n_pinnacles"] and tries < 200:
+    while not belly and got < ext["n_pinnacles"] and tries < 200:
         tries += 1
         a, r = rng.uniform(0, 2 * np.pi), rng.uniform(20, 150)
         x, z = half + r * math.cos(a), half + r * math.sin(a)
@@ -592,14 +623,27 @@ def extras_layout(spec, ext: dict, rng, place, bottoms: dict, core_top: float, s
             placed.append((x, z, fw / 2))
             got += 1
 
-    scatter(ext["stalactites"], ext["n_stalactites"] // 2, True, 3.5)
+    if not belly:
+        scatter(ext["stalactites"], ext["n_stalactites"] // 2, True, 3.5)
     scatter(ext["stalactites"], ext["n_stalactites"] - ext["n_stalactites"] // 2, False, 3.5)
     if ext["under_hang"]:
         scatter(ext["under_hang"], ext["n_under_hang"], False, 2.5)
-    # fragments: round the rim, out 14 to 70 studs, below the cliff tops; a few deep under the island
+    # fragments: round the rim, at least fragment_clear (40) studs out from the outermost rock (the face plane
+    # plus the cliff jut and lip, 10), below the cliff tops; a few deep under the island
     got, tries = 0, 0
     frag = ext["fragments"]
     keep = ext.get("keepout") or []
+    clear = float(ext.get("fragment_clear", 40)) + JUT + 2.0   # (kit/under3) also checked against the lobes below
+
+    def rim_clear(x, z, fw):
+        """No island underside (lobes follow the rim, headlands included) within clear of the fragment's edge."""
+        for rr in (fw / 2 + clear, fw / 2 + clear * 0.5, 0.0):
+            for k8 in range(16 if rr else 1):
+                a8 = k8 * np.pi / 8
+                if surface(x + rr * math.cos(a8), z + rr * math.sin(a8)) is not None:
+                    return False
+        return True
+
     while got < ext["n_fragments"] and tries < 600:
         tries += 1
         k = frag[int(rng.integers(len(frag)))]
@@ -628,6 +672,8 @@ def extras_layout(spec, ext: dict, rng, place, bottoms: dict, core_top: float, s
             if fl is None:
                 continue
             y = fl - rng.uniform(18, 110) - fh
+            if not rim_clear(x, z, fw):
+                continue
         if any(math.hypot(x - a, z - b) < r + fw for a, b, r in keep):
             continue
         if not deep and any(math.hypot(x - a, z - b) < r + ext.get("fragment_clear", 0) + fw / 2

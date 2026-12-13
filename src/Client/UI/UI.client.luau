@@ -154,6 +154,7 @@ local function applyLayout()
 end
 gui:GetPropertyChangedSignal("AbsoluteSize"):Connect(applyLayout)
 UserInputService:GetPropertyChangedSignal("TouchEnabled"):Connect(applyLayout)
+require(script.Parent.HudSlots).onChanged(applyLayout)
 applyLayout()
 
 ------------------------------------------------------------------------ buttons and goal

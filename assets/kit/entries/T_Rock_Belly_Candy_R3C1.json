@@ -1,0 +1,121 @@
+{
+  "name": "T_Rock_Belly_Candy_R3C1",
+  "kitId": "T_Rock_Belly_Candy_R3C1",
+  "def": "tools/voxel/defs/terrain/exterior/T_Rock_Belly_Candy_R3C1.py",
+  "variant": null,
+  "group": "terrain",
+  "category": "cliff",
+  "example": false,
+  "tier": "T",
+  "texture": "shared",
+  "textureReason": "META['texture']",
+  "sharedTris": 3034,
+  "tags": [
+    "terrain",
+    "underside",
+    "exterior",
+    "floating"
+  ],
+  "solid": false,
+  "island": "candy",
+  "palettes": [
+    "candy_a",
+    "candy_ab",
+    "candy_b",
+    "candy_bb",
+    "candy_c",
+    "candy_cb",
+    "candy_d",
+    "candy_db",
+    "candy_e",
+    "candy_eb"
+  ],
+  "voxelSize": 1.0,
+  "voxels": [
+    128,
+    220,
+    128
+  ],
+  "span": 220,
+  "footprintStuds": [
+    128.0,
+    220.0,
+    128.0
+  ],
+  "meshSizeStuds": [
+    128.0,
+    152.0,
+    128.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -144.0,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [
+    "+y",
+    "-x",
+    "+x",
+    "-z"
+  ],
+  "tris": 3034,
+  "budget": 7500,
+  "overBudget": false,
+  "voxelCount": 1536356,
+  "roles": [
+    "choc",
+    "choc.dark",
+    "choc.light",
+    "choc.shade",
+    "grass",
+    "grass.light",
+    "rock.dark",
+    "rock.dark.dark",
+    "rock.shade",
+    "soil"
+  ],
+  "atlas": {
+    "width": 1024,
+    "height": 1024,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "T_Rock_Belly_Candy_R3C1",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 3034,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        128.0,
+        152.0,
+        128.0
+      ],
+      "centre": [
+        0.0,
+        144.0,
+        0.0
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [],
+  "collisionMode": "none",
+  "collisionLimit": 12,
+  "geometryHash": "5b8158ad614c8fe8",
+  "glbHash": "96fdac5a15fc07eb",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/T_Rock_Belly_Candy_R3C1.glb"
+  },
+  "timings": {
+    "build": 1.776,
+    "mesh": 1.635,
+    "bake": 0.012,
+    "render": 0.0
+  }
+}

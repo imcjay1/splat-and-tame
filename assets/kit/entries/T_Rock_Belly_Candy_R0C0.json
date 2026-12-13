@@ -1,0 +1,116 @@
+{
+  "name": "T_Rock_Belly_Candy_R0C0",
+  "kitId": "T_Rock_Belly_Candy_R0C0",
+  "def": "tools/voxel/defs/terrain/exterior/T_Rock_Belly_Candy_R0C0.py",
+  "variant": null,
+  "group": "terrain",
+  "category": "cliff",
+  "example": false,
+  "tier": "T",
+  "texture": "shared",
+  "textureReason": "META['texture']",
+  "sharedTris": 1262,
+  "tags": [
+    "terrain",
+    "underside",
+    "exterior",
+    "floating"
+  ],
+  "solid": false,
+  "island": "candy",
+  "palettes": [
+    "candy_a",
+    "candy_ab",
+    "candy_b",
+    "candy_bb",
+    "candy_c",
+    "candy_cb",
+    "candy_d",
+    "candy_db",
+    "candy_e",
+    "candy_eb"
+  ],
+  "voxelSize": 1.0,
+  "voxels": [
+    128,
+    220,
+    128
+  ],
+  "span": 220,
+  "footprintStuds": [
+    128.0,
+    220.0,
+    128.0
+  ],
+  "meshSizeStuds": [
+    128.0,
+    84.0,
+    128.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -178.0,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [
+    "+y",
+    "+x",
+    "+z"
+  ],
+  "tris": 1262,
+  "budget": 7500,
+  "overBudget": false,
+  "voxelCount": 1095548,
+  "roles": [
+    "choc",
+    "choc.dark",
+    "choc.light",
+    "grass",
+    "grass.light",
+    "soil"
+  ],
+  "atlas": {
+    "width": 1024,
+    "height": 1024,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "T_Rock_Belly_Candy_R0C0",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 1262,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        128.0,
+        84.0,
+        128.0
+      ],
+      "centre": [
+        0.0,
+        178.0,
+        0.0
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [],
+  "collisionMode": "none",
+  "collisionLimit": 12,
+  "geometryHash": "b7a2c4fdd71c0f72",
+  "glbHash": "12e4730306404863",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/T_Rock_Belly_Candy_R0C0.glb"
+  },
+  "timings": {
+    "build": 4.403,
+    "mesh": 1.755,
+    "bake": 1.487,
+    "render": 0.0
+  }
+}

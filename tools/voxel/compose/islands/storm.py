@@ -869,7 +869,7 @@ HERO_FRAGMENTS = [
     ("T_Rock_Fragment_L_A", 196, -86, 724, 90, "St_Pylon_C", 0),
     ("T_Rock_Fragment_S_A", 238, -58, 700, 0, None, 0),
     ("T_Rock_Fragment_L_B", 566, -22, 716, 270, "St_LightningRod_M_A", 0),
-    ("T_Rock_Fragment_M_B", 620, 6, 692, 0, "St_ChargedRockNF_A", 90),
+    ("T_Rock_Fragment_M_B", 620, 6, 698, 0, "St_ChargedRockNF_A", 90),   # (pass 3) out 6: 40 clear of the rim
 ]
 
 

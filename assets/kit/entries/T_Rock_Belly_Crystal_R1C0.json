@@ -1,0 +1,118 @@
+{
+  "name": "T_Rock_Belly_Crystal_R1C0",
+  "kitId": "T_Rock_Belly_Crystal_R1C0",
+  "def": "tools/voxel/defs/terrain/exterior/T_Rock_Belly_Crystal_R1C0.py",
+  "variant": null,
+  "group": "terrain",
+  "category": "cliff",
+  "example": false,
+  "tier": "T",
+  "texture": "shared",
+  "textureReason": "META['texture']",
+  "sharedTris": 2810,
+  "tags": [
+    "terrain",
+    "underside",
+    "exterior",
+    "floating"
+  ],
+  "solid": false,
+  "island": "crystal",
+  "palettes": [
+    "crystal_a",
+    "crystal_ab",
+    "crystal_b",
+    "crystal_bb",
+    "crystal_c",
+    "crystal_cb",
+    "crystal_d",
+    "crystal_db",
+    "crystal_e",
+    "crystal_eb"
+  ],
+  "voxelSize": 1.0,
+  "voxels": [
+    128,
+    220,
+    128
+  ],
+  "span": 220,
+  "footprintStuds": [
+    128.0,
+    220.0,
+    128.0
+  ],
+  "meshSizeStuds": [
+    128.0,
+    174.0,
+    128.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -133.0,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [
+    "+y",
+    "+x",
+    "-z",
+    "+z"
+  ],
+  "tris": 2810,
+  "budget": 7500,
+  "overBudget": false,
+  "voxelCount": 1332916,
+  "roles": [
+    "glass",
+    "glass.dark",
+    "glass.light",
+    "rock",
+    "rock.dark",
+    "rock.dark.dark",
+    "rock.shade"
+  ],
+  "atlas": {
+    "width": 1024,
+    "height": 1024,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "T_Rock_Belly_Crystal_R1C0",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 2810,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        128.0,
+        174.0,
+        128.0
+      ],
+      "centre": [
+        0.0,
+        133.0,
+        0.0
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [],
+  "collisionMode": "none",
+  "collisionLimit": 12,
+  "geometryHash": "c0fc04104dd9675c",
+  "glbHash": "127d8abb16027355",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/T_Rock_Belly_Crystal_R1C0.glb"
+  },
+  "timings": {
+    "build": 1.937,
+    "mesh": 0.797,
+    "bake": 0.0,
+    "render": 0.0
+  }
+}
