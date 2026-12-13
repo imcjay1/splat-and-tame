@@ -8,8 +8,8 @@
   "example": false,
   "tier": "S",
   "texture": "unique",
-  "textureReason": "area atlas costs over 1.5x the triangles",
-  "sharedTris": 2266,
+  "textureReason": "META['texture']",
+  "sharedTris": null,
   "tags": [
     "candy",
     "ground",
@@ -66,6 +66,7 @@
   "roles": [
     "cloth.shade",
     "grass",
+    "grass.dark",
     "grass.light",
     "grass.shade",
     "leaf",
@@ -119,18 +120,18 @@
   "collisionMode": "kit",
   "collisionLimit": 12,
   "geometryHash": "f3f21cf551277156",
-  "glbHash": "3e24cf547d4d3248",
+  "glbHash": "1101a01139bd4e2e",
   "textureHash": {
-    "candy_a": "49aaa078c2362f39",
-    "candy_ab": "9871551bb1939be2",
-    "candy_b": "6b42cb4880b47025",
-    "candy_bb": "590eade4b6a5bb84",
-    "candy_c": "1bd2a85f6cc446b6",
-    "candy_cb": "c95323d889c3c07d",
-    "candy_d": "b21ef02745672b4c",
-    "candy_db": "2eb588004d4796a9",
-    "candy_e": "7cc124c493749531",
-    "candy_eb": "ea3692d09f244d5f"
+    "candy_a": "ffd15a30376bce72",
+    "candy_ab": "9ba009688e9d30e2",
+    "candy_b": "5d41c8f931b22379",
+    "candy_bb": "160d88bd3871e1f0",
+    "candy_c": "ee7805ea28e0196b",
+    "candy_cb": "8c3a226844622ad9",
+    "candy_d": "3aa90540a1728915",
+    "candy_db": "f884f2901994c1d6",
+    "candy_e": "c62442b2355b892b",
+    "candy_eb": "4078226c8514ba80"
   },
   "spec": {},
   "sockets": null,
@@ -148,9 +149,9 @@
     "texture:candy_eb": "assets/kit/textures/C_Ground_Sprinkle_32_A__candy_eb.png"
   },
   "timings": {
-    "build": 0.013,
-    "mesh": 0.01,
-    "bake": 0.187,
+    "build": 0.073,
+    "mesh": 0.024,
+    "bake": 1.368,
     "render": 0.0
   }
 }

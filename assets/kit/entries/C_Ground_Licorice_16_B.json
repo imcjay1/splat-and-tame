@@ -8,8 +8,8 @@
   "example": false,
   "tier": "S",
   "texture": "unique",
-  "textureReason": "area atlas costs over 1.5x the triangles",
-  "sharedTris": 568,
+  "textureReason": "META['texture']",
+  "sharedTris": null,
   "tags": [
     "candy",
     "ground",
@@ -113,18 +113,18 @@
   "collisionMode": "kit",
   "collisionLimit": 12,
   "geometryHash": "719dc67ffec44ad0",
-  "glbHash": "2f2ca90514200e35",
+  "glbHash": "b67dcaf8133ed6ba",
   "textureHash": {
-    "candy_a": "5ad75a2957d36566",
-    "candy_ab": "3ebebd37e5e112a4",
-    "candy_b": "77bb33caec31b9df",
-    "candy_bb": "f36507447a09fceb",
-    "candy_c": "90d5fcb1c9a70c7d",
-    "candy_cb": "2ab3c7e7eb3f2827",
-    "candy_d": "f9b8e7bacea417c2",
-    "candy_db": "afbc32ccd6acb5bf",
-    "candy_e": "2ffe524db5e8a3aa",
-    "candy_eb": "f1b08c50c31291c6"
+    "candy_a": "4cfb9e1325dc19ca",
+    "candy_ab": "605ed380fed063a7",
+    "candy_b": "cc50ffb3a51a21a6",
+    "candy_bb": "7e88aad76cb8957b",
+    "candy_c": "777ee2afb8146b28",
+    "candy_cb": "8bf025330297771f",
+    "candy_d": "eb449d1664c1038d",
+    "candy_db": "ec66df5a1469ec1b",
+    "candy_e": "63c63db6c58bdadd",
+    "candy_eb": "f4c3b6ca54181025"
   },
   "spec": {},
   "sockets": null,
@@ -143,8 +143,8 @@
   },
   "timings": {
     "build": 0.001,
-    "mesh": 0.007,
-    "bake": 0.088,
+    "mesh": 0.001,
+    "bake": 0.313,
     "render": 0.0
   }
 }

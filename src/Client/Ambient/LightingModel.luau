@@ -242,6 +242,35 @@ function LightingModel.seaCentre(camX: number, camZ: number, tile: number): (num
 	return math.floor(camX / tile + 0.5) * tile, math.floor(camZ / tile + 0.5) * tile
 end
 
+-- Cloud bank (render5). Cloud i of `count` in a layer sits at a fixed point of the layer's tile (a low-discrepancy
+-- scatter, so clouds never bunch), in [-tile/2, tile/2) on x and z.
+function LightingModel.cloudBase(layer: number, i: number, count: number, tile: number): (number, number)
+	local g1, g2 = 0.7548776662466927, 0.5698402909980532 -- the R2 sequence
+	local u = (0.5 + layer * 0.317 + i * g1) % 1
+	local v = (0.5 + layer * 0.611 + i * g2) % 1
+	return (u - 0.5) * tile, (v - 0.5) * tile
+end
+
+-- Where a drifting point (base + drift) shows for a camera at cam: wrapped into the tile centred on the camera.
+function LightingModel.cloudWrap(p: number, cam: number, tile: number): number
+	if tile <= 0 then
+		return p
+	end
+	return cam + ((p - cam + tile / 2) % tile) - tile / 2
+end
+
+-- A cloud's ImageTransparency at horizontal distance d from the camera: its own transparency up to fadeStart of the
+-- half tile, then a smooth fade to fully clear at the half tile, so a cloud is invisible before it wraps.
+function LightingModel.cloudFade(d: number, tile: number, fadeStart: number, base: number): number
+	local r = if tile > 0 then d / (tile / 2) else 0
+	if r <= fadeStart then
+		return base
+	end
+	local t = math.clamp((r - fadeStart) / math.max(1 - fadeStart, 1e-6), 0, 1)
+	t = t * t * (3 - 2 * t)
+	return base + (1 - base) * t
+end
+
 -- A sea layer's Decal.Transparency: its own, and the look's seaTransparency on top (both fractions let through).
 function LightingModel.seaLayerTransparency(layer: number, look: number): number
 	return 1 - (1 - math.clamp(layer, 0, 1)) * (1 - math.clamp(look, 0, 1))

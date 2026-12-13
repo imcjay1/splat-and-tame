@@ -9,7 +9,7 @@
   "tier": "S",
   "texture": "unique",
   "textureReason": "over budget with the area atlas",
-  "sharedTris": 630,
+  "sharedTris": 618,
   "tags": [
     "terrain",
     "ground",
@@ -115,18 +115,18 @@
   "collisionMode": "kit",
   "collisionLimit": 12,
   "geometryHash": "1f340b6c02283038",
-  "glbHash": "20dbb689962d53a5",
+  "glbHash": "227af43796ea15fc",
   "textureHash": {
-    "crystal_a": "6d3c3e6634988881",
-    "crystal_ab": "28f025d1c253b0b7",
-    "crystal_b": "331aaf84b07a1c0f",
-    "crystal_bb": "675cc10a4d6d635e",
-    "crystal_c": "bfa2f333a702e9c0",
-    "crystal_cb": "fbeed43e90a5436e",
-    "crystal_d": "efd795e7e4ac4daf",
-    "crystal_db": "a0bd5b1f5c5c7f9a",
-    "crystal_e": "ba6f17974f151565",
-    "crystal_eb": "6e1893dc098967a0"
+    "crystal_a": "5dc16805f40a371f",
+    "crystal_ab": "7ec627556d3138ba",
+    "crystal_b": "b8e3b61bae5a41bb",
+    "crystal_bb": "725f73a07ea850a7",
+    "crystal_c": "69b6eb802a4fb552",
+    "crystal_cb": "25df186d513b226a",
+    "crystal_d": "6f3920e8c9225038",
+    "crystal_db": "a9e1072ccb7a3747",
+    "crystal_e": "14201bb4a9ad5d82",
+    "crystal_eb": "464a782648bf3971"
   },
   "spec": {},
   "sockets": null,
@@ -145,8 +145,8 @@
   },
   "timings": {
     "build": 0.002,
-    "mesh": 0.011,
-    "bake": 0.194,
-    "render": 0.328
+    "mesh": 0.024,
+    "bake": 0.436,
+    "render": 0.796
   }
 }

@@ -9,7 +9,7 @@
   "tier": "S",
   "texture": "unique",
   "textureReason": "area atlas costs over 1.5x the triangles",
-  "sharedTris": 404,
+  "sharedTris": 442,
   "tags": [
     "terrain",
     "ground",
@@ -109,12 +109,12 @@
   "collisionMode": "kit",
   "collisionLimit": 12,
   "geometryHash": "acba5efeace7da1f",
-  "glbHash": "9e9c963c9ecc4008",
+  "glbHash": "8b711be1c088d81b",
   "textureHash": {
-    "meadow": "4f0eae2f286d5887",
-    "candy": "6e0334786644469d",
-    "crystal": "4b7582a8d6c7155c",
-    "storm": "1a106b471c76115f"
+    "meadow": "185a8dddf2c9de20",
+    "candy": "6f065b5a92bec1c2",
+    "crystal": "a475320fdfb3631d",
+    "storm": "2ecb88c9d14822a9"
   },
   "spec": {},
   "sockets": null,
@@ -127,9 +127,9 @@
   },
   "timings": {
     "build": 0.002,
-    "mesh": 0.008,
-    "bake": 0.431,
-    "render": 0.518
+    "mesh": 0.023,
+    "bake": 0.628,
+    "render": 0.665
   },
   "roblox": {
     "model": null,

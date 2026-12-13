@@ -9,7 +9,7 @@
   "tier": "S",
   "texture": "unique",
   "textureReason": "area atlas costs over 1.5x the triangles",
-  "sharedTris": 298,
+  "sharedTris": 296,
   "tags": [
     "terrain",
     "ground",
@@ -114,18 +114,18 @@
   "collisionMode": "kit",
   "collisionLimit": 12,
   "geometryHash": "8882e0f6f48c5071",
-  "glbHash": "c4f2ae3640d8b285",
+  "glbHash": "dd2e37e4b1bd555d",
   "textureHash": {
-    "storm_a": "703fc4fc244fe0a7",
-    "storm_ab": "37176fc857b4d609",
-    "storm_b": "580a2bd6d4271e14",
-    "storm_bb": "d326e3a14ddc7d1b",
-    "storm_c": "cfbb29940020a411",
-    "storm_cb": "6eafb0d74179c1f6",
-    "storm_d": "cadbefc6d30ad21a",
-    "storm_db": "28dc5bdf83d8c2df",
-    "storm_e": "c4d81a4f60241da2",
-    "storm_eb": "921b4d316861522c"
+    "storm_a": "879a7f390b187fcf",
+    "storm_ab": "a085b21eda65b191",
+    "storm_b": "2281472473eaf066",
+    "storm_bb": "875fc70264bea309",
+    "storm_c": "c6ebfe055eb436ad",
+    "storm_cb": "795ac272203faef3",
+    "storm_d": "ddfa2f6a88b839f1",
+    "storm_db": "1c8bfdffec686aae",
+    "storm_e": "4fd1e1c67d181fd9",
+    "storm_eb": "0709997511630aca"
   },
   "spec": {},
   "sockets": null,
@@ -143,9 +143,9 @@
     "texture:storm_eb": "assets/kit/textures/St_Ground_Scorch_16_A__storm_eb.png"
   },
   "timings": {
-    "build": 0.002,
-    "mesh": 0.005,
-    "bake": 0.088,
-    "render": 0.107
+    "build": 0.011,
+    "mesh": 0.015,
+    "bake": 0.237,
+    "render": 0.268
   }
 }

@@ -204,6 +204,9 @@ class Shell:
             recipe(s)
             if ext and ext.get("massif_top"):
                 ext_mod.massif_joins(s, ext)
+            if ext and ext.get("massif_chips", self.spec.island == "Storm"):
+                # (hub5) chipped crowns and rounded corners on the flat massif blocks (Storm's read as boxes)
+                ext_mod.chip_massif(s, ext, "Storm" if self.spec.island == "Storm" else None)
             ox, oz = cell[0] * CELL + HALF, cell[1] * CELL + HALF
             for pc in s.pieces:
                 q = dict(pc)

@@ -283,6 +283,15 @@ def _crystal(B: Body):
     for _ in range(10):   # flank clusters, most of them out near the rim where the side view sees them
         a, rr = rng.uniform(0, 2 * math.pi), B.half * rng.uniform(0.55, 0.88)
         sites.append((B.c + rr * math.cos(a), B.c + rr * math.sin(a), False))
+    # (pass 5b) a ring of clusters right under the cliff foot, leaning out and down, so the band under the high H24
+    # cliffs breaks up at once instead of reading as a flat dark wall before the taper
+    k_ = 0
+    while k_ < 18:
+        k_ += 1
+        side = int(rng.integers(4))
+        a_, d_ = rng.uniform(B.lo + 40, B.hi - 40), rng.uniform(8, 26)
+        px, pz = [(a_, B.lo + d_), (B.hi - d_, a_), (a_, B.hi - d_), (B.lo + d_, a_)][side]
+        sites.append((px, pz, False))
     for (px, pz, main) in sites:
         i, j = int(px - B.b["x0"]), int(pz - B.b["x0"])
         if not (0 <= i < B.b["N"] and 0 <= j < B.b["N"]) or not B.inside[i, j]:
@@ -295,9 +304,11 @@ def _crystal(B: Body):
             ii, jj = int(x - B.b["x0"]), int(z - B.b["x0"])
             if not (0 <= ii < B.b["N"] and 0 <= jj < B.b["N"]) or not B.inside[ii, jj]:
                 continue
-            r0 = rng.uniform(11, 19) if k == 0 else rng.uniform(5, 11)
+            rimsite = B.r[i, j] < 30
+            r0 = (rng.uniform(6, 10) if k == 0 else rng.uniform(4, 7)) if rimsite else \
+                (rng.uniform(11, 19) if k == 0 else rng.uniform(5, 11))
             L = r0 * rng.uniform(4.5, 7.0) * (1.3 if main and k == 0 else 1.0)
-            ln = (0.0 if main and k == 0 else rng.uniform(0.15, 0.45))
+            ln = (0.0 if main and k == 0 else rng.uniform(0.35, 0.6) if rimsite else rng.uniform(0.15, 0.45))
             lean = (out[0] * ln + rng.uniform(-0.12, 0.12), out[1] * ln + rng.uniform(-0.12, 0.12))
             # root: 10 studs up inside the rock above this column's bottom
             yroot = float(B.top[ii, jj] - t[ii, jj]) + 10.0

@@ -31,6 +31,18 @@ function NotifyStack.new(): State
 	return { queue = {}, current = nil, seq = 0, closedAt = -math.huge, side = {}, sideSeq = 0, sideLast = {} }
 end
 
+-- Height in px for a wrapped block of text on a popup card: enough lines for `chars` characters at `textSize` in a
+-- column `width` px wide, with slack for words that wrap early, up to maxLines. QA pass 4 B7: the welcome-back body
+-- was given two lines and needed three.
+NotifyStack.GLYPH = 0.55 -- average glyph width as a share of the text size (Theme.glyphWidth.body)
+function NotifyStack.textHeight(chars: number, width: number, textSize: number, maxLines: number?): (number, number)
+	local perLine = math.max(8, math.floor(width / (textSize * NotifyStack.GLYPH)))
+	local lines = math.clamp(math.ceil(chars * 1.2 / perLine), 1, maxLines or 6)
+	return lines * math.ceil(textSize * 1.3) + 4, lines
+end
+
+NotifyStack.TITLE_CONTRAST = 4.5 -- a popup title against the card surface (TierStyle.readableOn)
+
 ------------------------------------------------------------------------ centre popups
 -- "queued": waiting its turn. "updated": the same id was already waiting, its content is replaced (the newest numbers
 -- win and it keeps its place). "showing": that id is on screen now; the caller may refresh it.

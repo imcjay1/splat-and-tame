@@ -66,7 +66,7 @@ EXT = exterior.preset("storm", lite=True, walls=False, n_pinnacles=3, n_stalacti
 
 BASE = {
     "exterior": EXT,
-    "ground_flat": ["St_Ground_Flags_16_A"],
+    "ground_flat": ["St_Ground_Flags_16_A", "St_Ground_Flags_16_D"],
     "ground_detail": ["St_Ground_Flags_16_A"],
     "ground_detail_frac": 0.0,
     "ground_32": ["St_Ground_Flags_32_A", "St_Ground_Flags_32_B"],

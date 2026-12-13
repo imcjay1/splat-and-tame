@@ -9,7 +9,7 @@
   "tier": "S",
   "texture": "unique",
   "textureReason": "area atlas costs over 1.5x the triangles",
-  "sharedTris": 914,
+  "sharedTris": 978,
   "tags": [
     "terrain",
     "ground",
@@ -119,22 +119,22 @@
   "collisionMode": "kit",
   "collisionLimit": 12,
   "geometryHash": "1dee94eb231646fd",
-  "glbHash": "1131d027cdf471ca",
+  "glbHash": "9aafe3ee14140697",
   "textureHash": {
-    "meadow": "d02b0ce418890176",
-    "candy": "329cd4df54ffdd1f",
-    "crystal": "ab328a3a43606a5d",
-    "storm": "f72f350aff8cb322",
-    "meadow_a": "1a8b765a57af32db",
-    "meadow_ab": "b14921d9d8ef0548",
-    "meadow_b": "dd44c8a177f6ef08",
-    "meadow_bb": "ae6725da54701b35",
-    "meadow_c": "e67598fde0a6f3cf",
-    "meadow_cb": "f5cdd0f542184fe8",
-    "meadow_d": "5fdfe559236a4615",
-    "meadow_db": "eceffbc59b6af257",
-    "meadow_e": "67dd62e4b89c7c7e",
-    "meadow_eb": "fdd490e288f96100"
+    "meadow": "d550bde7f36cf2e1",
+    "candy": "24780ea5ecf82677",
+    "crystal": "f2836e667cf0494d",
+    "storm": "6557ae724f49023f",
+    "meadow_a": "6d761b1fe9ba77e3",
+    "meadow_ab": "a4efb598266887c7",
+    "meadow_b": "ed34a24cca4300c9",
+    "meadow_bb": "354537f38b693f3d",
+    "meadow_c": "984b9ea3d811bbab",
+    "meadow_cb": "3b1465a5ad259baf",
+    "meadow_d": "de33d63e10d76a33",
+    "meadow_db": "3db52dcd945e253d",
+    "meadow_e": "c5d9ec57a2e5ccfd",
+    "meadow_eb": "076cb8fa80d059d8"
   },
   "spec": {},
   "sockets": null,
@@ -156,9 +156,9 @@
     "texture:meadow_eb": "assets/kit/textures/T_Ground_Flat_32_C__meadow_eb.png"
   },
   "timings": {
-    "build": 0.007,
-    "mesh": 0.032,
-    "bake": 1.255,
-    "render": 1.629
+    "build": 0.024,
+    "mesh": 0.067,
+    "bake": 2.197,
+    "render": 2.555
   }
 }

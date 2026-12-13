@@ -39,6 +39,7 @@
     "meadow_a",
     "meadow_d",
     "meadow_e",
+    "meadow_eb",
     "storm_c"
   ],
   "voxelSize": 0.5,
@@ -111,9 +112,9 @@
     "glb": "assets/kit/meshes/T_Rock_Lip_16_C.glb"
   },
   "timings": {
-    "build": 0.001,
-    "mesh": 0.001,
-    "bake": 0.0,
+    "build": 0.014,
+    "mesh": 0.002,
+    "bake": 0.927,
     "render": 0.0
   }
 }

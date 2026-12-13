@@ -70,20 +70,17 @@ t.test("first upgrade affordable in under 2 minutes at 3 Commons", function()
 end)
 
 
-t.test("every launch creature has an icon (new species pending art excepted)", function()
+t.test("every creature has an icon (14 Dec 2026: the pass 4 icons landed; pending_art now only gates models and spawning)", function()
 	local Icons = require("../src/Shared/Config/Icons")
 	local Creatures = require("../src/Shared/Config/Creatures")
 	local pending = require("./lib/pending_art") :: { [string]: boolean }
 	local ids = {}
 	for _, c in Creatures do
 		ids[c.id] = true
-		if not pending[c.id] then
-			t.ok(Icons[c.id] ~= nil and string.match(Icons[c.id], "^rbxassetid://%d+$") ~= nil, "icon for " .. c.id)
-		end
+		t.ok(Icons[c.id] ~= nil and string.match(Icons[c.id], "^rbxassetid://%d+$") ~= nil, "icon for " .. c.id)
 	end
 	for id in pending do
 		t.ok(ids[id], "pending art id " .. id .. " is not a creature")
-		t.ok(Icons[id] == nil, id .. " has an icon now: remove it from tests/lib/pending_art.luau")
 	end
 end)
 

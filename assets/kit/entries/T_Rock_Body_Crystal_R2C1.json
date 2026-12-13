@@ -9,7 +9,7 @@
   "tier": "T",
   "texture": "shared",
   "textureReason": "META['texture']",
-  "sharedTris": 9130,
+  "sharedTris": 9074,
   "tags": [
     "terrain",
     "underside",
@@ -59,10 +59,10 @@
     "+x",
     "-z"
   ],
-  "tris": 9130,
+  "tris": 9074,
   "budget": 10000,
   "overBudget": false,
-  "voxelCount": 6639080,
+  "voxelCount": 6659172,
   "roles": [
     "glass",
     "glass.dark",
@@ -81,7 +81,7 @@
       "name": "T_Rock_Body_Crystal_R2C1",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 9130,
+      "tris": 9074,
       "transparency": 0.0,
       "role": null,
       "size": [
@@ -100,8 +100,8 @@
   "collision": [],
   "collisionMode": "none",
   "collisionLimit": 12,
-  "geometryHash": "7485057ca3e9255d",
-  "glbHash": "8575133cb06df480",
+  "geometryHash": "0eaeb18c64c4b48e",
+  "glbHash": "0055bd22be48cff1",
   "textureHash": {},
   "spec": {},
   "sockets": null,
@@ -109,8 +109,8 @@
     "glb": "assets/kit/meshes/T_Rock_Body_Crystal_R2C1.glb"
   },
   "timings": {
-    "build": 1.093,
-    "mesh": 5.457,
+    "build": 1.194,
+    "mesh": 4.795,
     "bake": 0.0,
     "render": 0.0
   }

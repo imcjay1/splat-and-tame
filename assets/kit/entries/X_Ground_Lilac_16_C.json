@@ -9,7 +9,7 @@
   "tier": "S",
   "texture": "unique",
   "textureReason": "area atlas costs over 1.5x the triangles",
-  "sharedTris": 460,
+  "sharedTris": 498,
   "tags": [
     "terrain",
     "ground",
@@ -64,6 +64,7 @@
   "overBudget": false,
   "voxelCount": 8209,
   "roles": [
+    "ice.light",
     "leaf_alt",
     "leaf_alt.light",
     "leaf_alt.shade",
@@ -113,18 +114,18 @@
   "collisionMode": "kit",
   "collisionLimit": 12,
   "geometryHash": "004e03b194e1db2d",
-  "glbHash": "da0b25d1ed9c1dd4",
+  "glbHash": "38d9a889b13dab74",
   "textureHash": {
-    "crystal_a": "f905dfece14208d2",
-    "crystal_ab": "f905dfece14208d2",
-    "crystal_b": "58a95f5814724bd1",
-    "crystal_bb": "58a95f5814724bd1",
-    "crystal_c": "7b189addc2b01c05",
-    "crystal_cb": "7b189addc2b01c05",
-    "crystal_d": "1ce893521d1b548b",
-    "crystal_db": "1ce893521d1b548b",
-    "crystal_e": "9cccbaa42a5d8669",
-    "crystal_eb": "9cccbaa42a5d8669"
+    "crystal_a": "7d7ce5e6ded6068f",
+    "crystal_ab": "7d7ce5e6ded6068f",
+    "crystal_b": "83d9e5304a7eae51",
+    "crystal_bb": "83d9e5304a7eae51",
+    "crystal_c": "4e15e8fb76b7d839",
+    "crystal_cb": "4e15e8fb76b7d839",
+    "crystal_d": "361289f3ef63821f",
+    "crystal_db": "361289f3ef63821f",
+    "crystal_e": "151e7747ab44d653",
+    "crystal_eb": "151e7747ab44d653"
   },
   "spec": {},
   "sockets": null,
@@ -142,9 +143,9 @@
     "texture:crystal_eb": "assets/kit/textures/X_Ground_Lilac_16_C__crystal_eb.png"
   },
   "timings": {
-    "build": 0.003,
-    "mesh": 0.012,
-    "bake": 0.224,
-    "render": 0.441
+    "build": 0.002,
+    "mesh": 0.023,
+    "bake": 0.37,
+    "render": 0.674
   }
 }

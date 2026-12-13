@@ -215,6 +215,14 @@ def storm_ground_tile(g, ctx, kind, bumps=0, seed=0):
         g.speckle(surf & g.is_any("scorch", "scorch.light"), "accent.dark", 0.02, seed=seed + 4)
     else:
         raise ValueError(kind)
+    # (pass 5) second texture layer: soft dark spots, a broad tone, worn streaks and (flags) pale lichen specks
+    from voxkit import shapes as _sh
+    if kind == "flags":
+        _sh.ground_decals(g, top, "grass.dark", "grass.light", seed=seed, worn_role="rock.light", cluster_roles=("stone.light",))
+    elif kind == "wet":
+        _sh.ground_decals(g, top, "grass.dark", "rock.light", seed=seed)
+    else:
+        _sh.ground_decals(g, top, "scorch", "scorch.light", seed=seed)
     rng = np.random.default_rng(g.seed + seed + 9)
     for i in range(bumps):
         x, z = int(rng.integers(5, T - 7)), int(rng.integers(5, T - 7))
