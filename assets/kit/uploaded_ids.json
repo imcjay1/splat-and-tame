@@ -23347,6 +23347,38 @@
         }
       ]
     },
+    "T_Rock_Cliff_8_H24_B": {
+      "modelId": "71103123789660",
+      "geometryHash": "ddffdfea8a74450b",
+      "glbHash": "aa7b611e0145ae65",
+      "tris": 336,
+      "operation": "9e5b4077-dc47-43ca-a9a7-84564531986f",
+      "uploadedAt": "2026-12-13T17:07:59Z",
+      "file": "assets/kit/meshes/T_Rock_Cliff_8_H24_B.glb",
+      "parts": [
+        {
+          "name": "T_Rock_Cliff_8_H24_B",
+          "meshId": "122857232230672",
+          "textureId": null
+        }
+      ]
+    },
+    "T_Rock_Cliff_8_H24_C": {
+      "modelId": "71103123789660",
+      "geometryHash": "e2c09b740c2bdc74",
+      "glbHash": "25d2996071b15f53",
+      "tris": 344,
+      "operation": "9e5b4077-dc47-43ca-a9a7-84564531986f",
+      "uploadedAt": "2026-12-13T17:07:59Z",
+      "file": "assets/kit/meshes/T_Rock_Cliff_8_H24_C.glb",
+      "parts": [
+        {
+          "name": "T_Rock_Cliff_8_H24_C",
+          "meshId": "119732421231029",
+          "textureId": null
+        }
+      ]
+    },
     "T_Rock_Cliff_8_H32_A": {
       "modelId": "99015554082739",
       "geometryHash": "6f74c9c7e38c10b6",
@@ -24323,6 +24355,22 @@
         }
       ]
     },
+    "T_Rock_Mass_XL_B": {
+      "modelId": "71103123789660",
+      "geometryHash": "896038d43fc9fe05",
+      "glbHash": "095329a34aa9b466",
+      "tris": 8726,
+      "operation": "9e5b4077-dc47-43ca-a9a7-84564531986f",
+      "uploadedAt": "2026-12-13T17:07:58Z",
+      "file": "assets/kit/meshes/T_Rock_Mass_XL_B.glb",
+      "parts": [
+        {
+          "name": "T_Rock_Mass_XL_B",
+          "meshId": "107176873617245",
+          "textureId": null
+        }
+      ]
+    },
     "T_Rock_MassifTop_64_A": {
       "modelId": "140391250431633",
       "geometryHash": "e3d89e05bbdef350",
@@ -24733,6 +24781,22 @@
         }
       ]
     },
+    "T_Rock_UnderRimOut_H48_C": {
+      "modelId": "71103123789660",
+      "geometryHash": "a06b43b37f3f948e",
+      "glbHash": "dd50a66d05bea93e",
+      "tris": 752,
+      "operation": "9e5b4077-dc47-43ca-a9a7-84564531986f",
+      "uploadedAt": "2026-12-13T17:07:58Z",
+      "file": "assets/kit/meshes/T_Rock_UnderRimOut_H48_C.glb",
+      "parts": [
+        {
+          "name": "T_Rock_UnderRimOut_H48_C",
+          "meshId": "96328826688755",
+          "textureId": null
+        }
+      ]
+    },
     "T_Rock_UnderRimOut_H72_A": {
       "modelId": "140391250431633",
       "geometryHash": "933b88c76405ad4a",
@@ -24793,6 +24857,22 @@
         {
           "name": "T_Rock_UnderRimOut_H96_C",
           "meshId": "102996285129350",
+          "textureId": null
+        }
+      ]
+    },
+    "T_Rock_UnderRim_32_H48_A": {
+      "modelId": "71103123789660",
+      "geometryHash": "931294749e58e360",
+      "glbHash": "117b7019760bd09c",
+      "tris": 502,
+      "operation": "9e5b4077-dc47-43ca-a9a7-84564531986f",
+      "uploadedAt": "2026-12-13T17:07:59Z",
+      "file": "assets/kit/meshes/T_Rock_UnderRim_32_H48_A.glb",
+      "parts": [
+        {
+          "name": "T_Rock_UnderRim_32_H48_A",
+          "meshId": "98190767536923",
           "textureId": null
         }
       ]
@@ -31491,19 +31571,19 @@
       "file": "assets/kit/textures/atlas__crystal_eb.png"
     },
     "hub": {
-      "imageId": "102432169305459",
-      "atlasHash": "7266717dbcafa3f4",
-      "slots": 166,
-      "operation": "pack:Hub_002",
-      "uploadedAt": "2026-12-11T22:30:20Z",
+      "imageId": "72860587574167",
+      "atlasHash": "666acebd0191c752",
+      "slots": 167,
+      "operation": "pack:R4Hub_001",
+      "uploadedAt": "2026-12-13T17:07:59Z",
       "file": "assets/kit/textures/atlas__hub.png"
     },
     "meadow": {
-      "imageId": "134352328805110",
-      "atlasHash": "d6fc1b21929ce6ed",
-      "slots": 166,
-      "operation": "pack:R3Hub_001",
-      "uploadedAt": "2026-12-12T10:07:46Z",
+      "imageId": "91021218817306",
+      "atlasHash": "e7d2d5063e96c2f8",
+      "slots": 167,
+      "operation": "pack:R4Hub_001",
+      "uploadedAt": "2026-12-13T17:07:59Z",
       "file": "assets/kit/textures/atlas__meadow.png"
     },
     "meadow_a": {
