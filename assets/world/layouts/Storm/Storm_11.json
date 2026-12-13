@@ -20,7 +20,7 @@
     -4.0,
     -16.0
    ],
-   "yaw": 180,
+   "yaw": 270,
    "solid": false,
    "class": "ground"
   },
@@ -31,12 +31,12 @@
     -4.0,
     16.0
    ],
-   "yaw": 180,
+   "yaw": 0,
    "solid": false,
    "class": "ground"
   },
   {
-   "kit": "St_Ground_Flags_32_A",
+   "kit": "St_Ground_Wet_32_A",
    "p": [
     -48.0,
     -4.0,
@@ -47,9 +47,42 @@
    "class": "ground"
   },
   {
+   "kit": "St_Ground_Flags_32_B",
+   "p": [
+    -16.0,
+    -4.0,
+    -16.0
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "ground"
+  },
+  {
+   "kit": "St_Ground_Flags_32_B",
+   "p": [
+    -16.0,
+    -4.0,
+    16.0
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "ground"
+  },
+  {
    "kit": "St_Ground_Flags_32_A",
    "p": [
     -16.0,
+    -4.0,
+    48.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "ground"
+  },
+  {
+   "kit": "St_Ground_Flags_32_A",
+   "p": [
+    16.0,
     -4.0,
     -16.0
    ],
@@ -58,57 +91,13 @@
    "class": "ground"
   },
   {
-   "kit": "St_Ground_Wet_32_B",
-   "p": [
-    -16.0,
-    -4.0,
-    16.0
-   ],
-   "yaw": 180,
-   "solid": false,
-   "class": "ground"
-  },
-  {
-   "kit": "St_Ground_Wet_32_B",
-   "p": [
-    -16.0,
-    -4.0,
-    48.0
-   ],
-   "yaw": 270,
-   "solid": false,
-   "class": "ground"
-  },
-  {
    "kit": "St_Ground_Flags_32_A",
-   "p": [
-    16.0,
-    -4.0,
-    -16.0
-   ],
-   "yaw": 270,
-   "solid": false,
-   "class": "ground"
-  },
-  {
-   "kit": "St_Ground_Flags_32_A",
-   "p": [
-    16.0,
-    -4.0,
-    16.0
-   ],
-   "yaw": 180,
-   "solid": false,
-   "class": "ground"
-  },
-  {
-   "kit": "St_Ground_Wet_32_A",
    "p": [
     16.0,
     -4.0,
     48.0
    ],
-   "yaw": 90,
+   "yaw": 270,
    "solid": false,
    "class": "ground"
   },
@@ -119,23 +108,12 @@
     -4.0,
     16.0
    ],
-   "yaw": 270,
+   "yaw": 0,
    "solid": false,
    "class": "ground"
   },
   {
-   "kit": "St_Ground_Flags_32_A",
-   "p": [
-    48.0,
-    -4.0,
-    48.0
-   ],
-   "yaw": 90,
-   "solid": false,
-   "class": "ground"
-  },
-  {
-   "kit": "St_Ground_Wet_16_A",
+   "kit": "St_Ground_Flags_16_A",
    "p": [
     -56.0,
     -4.0,
@@ -146,13 +124,13 @@
    "class": "ground"
   },
   {
-   "kit": "St_Ground_Wet_16_A",
+   "kit": "St_Ground_Flags_16_A",
    "p": [
     -56.0,
     -4.0,
     -40.0
    ],
-   "yaw": 180,
+   "yaw": 0,
    "solid": false,
    "class": "ground"
   },
@@ -253,6 +231,28 @@
    "water": true
   },
   {
+   "kit": "St_Ground_Flags_16_A",
+   "p": [
+    8.0,
+    -4.0,
+    8.0
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "ground"
+  },
+  {
+   "kit": "St_Ground_Flags_16_A",
+   "p": [
+    8.0,
+    -4.0,
+    24.0
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "ground"
+  },
+  {
    "kit": "T_Water_Pool_Corner_A",
    "p": [
     24.0,
@@ -278,6 +278,28 @@
   },
   {
    "kit": "St_Ground_Wet_16_A",
+   "p": [
+    24.0,
+    -4.0,
+    8.0
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "ground"
+  },
+  {
+   "kit": "St_Ground_Flags_16_A",
+   "p": [
+    24.0,
+    -4.0,
+    24.0
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "ground"
+  },
+  {
+   "kit": "St_Ground_Flags_16_A",
    "p": [
     40.0,
     -4.0,
@@ -312,7 +334,7 @@
    "water": true
   },
   {
-   "kit": "St_Ground_Wet_16_A",
+   "kit": "St_Ground_Flags_16_A",
    "p": [
     40.0,
     -4.0,
@@ -324,6 +346,28 @@
   },
   {
    "kit": "St_Ground_Wet_16_A",
+   "p": [
+    40.0,
+    -4.0,
+    40.0
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "ground"
+  },
+  {
+   "kit": "St_Ground_Flags_16_A",
+   "p": [
+    40.0,
+    -4.0,
+    56.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "ground"
+  },
+  {
+   "kit": "St_Ground_Flags_16_A",
    "p": [
     56.0,
     -4.0,
@@ -340,7 +384,7 @@
     -4.0,
     -40.0
    ],
-   "yaw": 180,
+   "yaw": 90,
    "solid": false,
    "class": "ground"
   },
@@ -357,11 +401,33 @@
    "water": true
   },
   {
-   "kit": "St_Ground_Wet_16_A",
+   "kit": "St_Ground_Flags_16_A",
    "p": [
     56.0,
     -4.0,
     -8.0
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "ground"
+  },
+  {
+   "kit": "St_Ground_Wet_16_A",
+   "p": [
+    56.0,
+    -4.0,
+    40.0
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "ground"
+  },
+  {
+   "kit": "St_Ground_Flags_16_A",
+   "p": [
+    56.0,
+    -4.0,
+    56.0
    ],
    "yaw": 180,
    "solid": false,
@@ -721,7 +787,7 @@
     0.0,
     -9.0
    ],
-   "yaw": 90,
+   "yaw": 180,
    "solid": false,
    "class": "M"
   },
@@ -732,7 +798,7 @@
     0.0,
     -5.0
    ],
-   "yaw": 270,
+   "yaw": 90,
    "solid": false,
    "class": "M"
   },
@@ -765,7 +831,7 @@
     0.0,
     32.0
    ],
-   "yaw": 0,
+   "yaw": 180,
    "solid": false,
    "class": "M"
   },
@@ -776,7 +842,7 @@
     0.0,
     46.0
    ],
-   "yaw": 180,
+   "yaw": 270,
    "solid": false,
    "class": "M"
   },
@@ -787,7 +853,7 @@
     0.0,
     40.0
    ],
-   "yaw": 270,
+   "yaw": 90,
    "solid": false,
    "class": "M"
   },

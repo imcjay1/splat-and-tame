@@ -116,18 +116,18 @@
   "collisionMode": "kit",
   "collisionLimit": 12,
   "geometryHash": "1dee94eb231646fd",
-  "glbHash": "b62469dbe43952a1",
+  "glbHash": "a81709c308c4ab6d",
   "textureHash": {
-    "storm_a": "d223663a6863a509",
-    "storm_ab": "d223663a6863a509",
-    "storm_b": "d223663a6863a509",
-    "storm_bb": "d223663a6863a509",
-    "storm_c": "d223663a6863a509",
-    "storm_cb": "d223663a6863a509",
-    "storm_d": "d223663a6863a509",
-    "storm_db": "d223663a6863a509",
-    "storm_e": "d223663a6863a509",
-    "storm_eb": "d223663a6863a509"
+    "storm_a": "a4fa346dd2c2002d",
+    "storm_ab": "a4fa346dd2c2002d",
+    "storm_b": "a4fa346dd2c2002d",
+    "storm_bb": "a4fa346dd2c2002d",
+    "storm_c": "a4fa346dd2c2002d",
+    "storm_cb": "a4fa346dd2c2002d",
+    "storm_d": "a4fa346dd2c2002d",
+    "storm_db": "a4fa346dd2c2002d",
+    "storm_e": "a4fa346dd2c2002d",
+    "storm_eb": "a4fa346dd2c2002d"
   },
   "spec": {},
   "sockets": null,
@@ -145,9 +145,9 @@
     "texture:storm_eb": "assets/kit/textures/St_CloudFloor_32_A__storm_eb.png"
   },
   "timings": {
-    "build": 0.005,
-    "mesh": 0.011,
-    "bake": 0.127,
-    "render": 0.19
+    "build": 0.014,
+    "mesh": 0.031,
+    "bake": 0.684,
+    "render": 0.75
   }
 }

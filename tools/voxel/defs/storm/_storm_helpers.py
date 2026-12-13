@@ -190,10 +190,13 @@ def storm_ground_tile(g, ctx, kind, bumps=0, seed=0):
         r = noise.hash3(col, row, np.zeros_like(col), g.seed + seed + 5)
         g.paint(top & (r < 0.28), "grass.light")
         g.paint(top & (r >= 0.28) & (r < 0.5), "grass.shade")
-        g.paint(top & (r >= 0.86), "stone.shade")
+        # (ground3) no whole pale-grey flags (they read as a chequerboard from the rim) and a broken mortar line instead of
+        # a ruler-straight grid; the pale stone only shows as specks inside a flag
+        g.paint(top & (r >= 0.86), "grass.light")
         seam = (g.Z % cell == 0) | (((g.X + (row % 2) * (cell // 2)) % cell) == 0)
-        g.paint(top & seam, "rock.light")
-        g.speckle(surf, "stone.shade", 0.02, seed=seed + 2)
+        broken = noise.hash3(g.X, g.Y, g.Z, g.seed + seed + 6) < 0.5
+        g.paint(top & seam & broken, "grass.shade")
+        g.speckle(surf, "stone.shade", 0.03, seed=seed + 2)
     elif kind == "wet":
         g.box(0, 5, 0, T, 8, T, "stone.shade")
         g.paint(top & (nz(7.0, seed + 1) > 0.52), "grass.shade")

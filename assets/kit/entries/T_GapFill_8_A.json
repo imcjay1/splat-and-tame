@@ -68,7 +68,7 @@
   ],
   "atlas": {
     "width": 256,
-    "height": 128,
+    "height": 256,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -109,12 +109,12 @@
   "collisionMode": "kit",
   "collisionLimit": 12,
   "geometryHash": "1c5d64f3fd01b749",
-  "glbHash": "4682c101b0436252",
+  "glbHash": "c6cd1c0de7cb6e95",
   "textureHash": {
-    "meadow": "ad27102cd5608c7c",
-    "candy": "704168a07d6f55a1",
-    "crystal": "1ed61985dcbd4fe1",
-    "storm": "662ccdf4e8bb40e7"
+    "meadow": "6008cc200ccd6876",
+    "candy": "2e8d22aedf254f11",
+    "crystal": "ffaf05ac0ea896f4",
+    "storm": "a4bbc3ed66646acb"
   },
   "spec": {},
   "sockets": null,
@@ -126,10 +126,10 @@
     "texture:storm": "assets/kit/textures/T_GapFill_8_A__storm.png"
   },
   "timings": {
-    "build": 0.002,
-    "mesh": 0.007,
-    "bake": 0.013,
-    "render": 0.029
+    "build": 0.004,
+    "mesh": 0.002,
+    "bake": 0.052,
+    "render": 0.147
   },
   "roblox": {
     "model": null,

@@ -23,7 +23,8 @@
     "meadow_a",
     "meadow_ab",
     "meadow_c",
-    "meadow_db"
+    "meadow_db",
+    "storm_a"
   ],
   "voxelSize": 0.25,
   "voxels": [
@@ -98,7 +99,8 @@
     "meadow_a": "6c2d0e8bdbe06b32",
     "meadow_ab": "809455473951c692",
     "meadow_c": "4666210d8a437aee",
-    "meadow_db": "cb16841575ed88d4"
+    "meadow_db": "cb16841575ed88d4",
+    "storm_a": "30450f74feae6486"
   },
   "spec": {},
   "sockets": null,
@@ -110,12 +112,13 @@
     "texture:meadow_a": "assets/kit/textures/N_Reeds_A__meadow_a.png",
     "texture:meadow_ab": "assets/kit/textures/N_Reeds_A__meadow_ab.png",
     "texture:meadow_c": "assets/kit/textures/N_Reeds_A__meadow_c.png",
-    "texture:meadow_db": "assets/kit/textures/N_Reeds_A__meadow_db.png"
+    "texture:meadow_db": "assets/kit/textures/N_Reeds_A__meadow_db.png",
+    "texture:storm_a": "assets/kit/textures/N_Reeds_A__storm_a.png"
   },
   "timings": {
-    "build": 0.0,
-    "mesh": 0.001,
-    "bake": 0.027,
+    "build": 0.012,
+    "mesh": 0.003,
+    "bake": 0.048,
     "render": 0.0
   },
   "roblox": {

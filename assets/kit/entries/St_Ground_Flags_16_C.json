@@ -9,7 +9,7 @@
   "tier": "S",
   "texture": "unique",
   "textureReason": "area atlas costs over 1.5x the triangles",
-  "sharedTris": 276,
+  "sharedTris": 526,
   "tags": [
     "terrain",
     "ground",
@@ -67,13 +67,12 @@
     "grass",
     "grass.light",
     "grass.shade",
-    "rock.light",
     "soil",
     "stone.shade"
   ],
   "atlas": {
-    "width": 256,
-    "height": 256,
+    "width": 512,
+    "height": 512,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -114,18 +113,18 @@
   "collisionMode": "kit",
   "collisionLimit": 12,
   "geometryHash": "95dd107f643ea5ff",
-  "glbHash": "4708f154c95e7d81",
+  "glbHash": "0e899dda4deaefb3",
   "textureHash": {
-    "storm_a": "bd25ee9826dbeef1",
-    "storm_ab": "8405cb94bee8c636",
-    "storm_b": "17e2ed0a74b60a6c",
-    "storm_bb": "3f8a44f2928578f2",
-    "storm_c": "e3ebb2c8ed4c9b96",
-    "storm_cb": "63a8384e14bddde8",
-    "storm_d": "ddaa2c5c08723608",
-    "storm_db": "cbdf4a2bdf9cdec7",
-    "storm_e": "a8c0762a365891f8",
-    "storm_eb": "0b471420c1a353c6"
+    "storm_a": "edec27a3b3b57fcd",
+    "storm_ab": "6927c89cb01c4472",
+    "storm_b": "6d6621f2971e9025",
+    "storm_bb": "66ff8a1ab065d09a",
+    "storm_c": "17c0af2dcf5ba31a",
+    "storm_cb": "827d96b0cd6e0e0b",
+    "storm_d": "0cf02b45ba124851",
+    "storm_db": "5af7d9ab5b21f77e",
+    "storm_e": "fde2fda7b4698f2f",
+    "storm_eb": "3537f631763dad63"
   },
   "spec": {},
   "sockets": null,
@@ -144,8 +143,8 @@
   },
   "timings": {
     "build": 0.001,
-    "mesh": 0.004,
-    "bake": 0.042,
-    "render": 0.069
+    "mesh": 0.003,
+    "bake": 0.088,
+    "render": 0.098
   }
 }

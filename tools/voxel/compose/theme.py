@@ -43,6 +43,7 @@ DEFAULT_THEME = {
     "stream_bend": "T_Stream_Bend_A",
     "stream_end_pool": "T_Stream_End_Pool_A",
     "waterfall": ["T_Waterfall_8x32_A", "T_Waterfall_8x32_B"],
+    "waterfall_end": "T_Waterfall_8x32_C",
     "waterfall_lip": {8: "T_Waterfall_Lip_H8_A", 12: "T_Waterfall_Lip_H12_A"},
     "cave": ["T_Cliff_CaveMouth_H16_A", "T_Cliff_CaveMouth_H16_B"],
     # functional art

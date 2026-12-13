@@ -72,7 +72,7 @@
     "soil"
   ],
   "atlas": {
-    "width": 512,
+    "width": 1024,
     "height": 512,
     "texelsPerVoxel": 4
   },
@@ -114,18 +114,18 @@
   "collisionMode": "kit",
   "collisionLimit": 12,
   "geometryHash": "b45fd8a6be0e9322",
-  "glbHash": "4fcd9ea087f47809",
+  "glbHash": "f0bcf51f6bbef652",
   "textureHash": {
-    "storm_a": "b4afb7a35363fec4",
-    "storm_ab": "019bb19bdf691a7e",
-    "storm_b": "98e40286705ce40b",
-    "storm_bb": "55acc2a91ff8448b",
-    "storm_c": "e1fb7689073505af",
-    "storm_cb": "a5904dc68d764e92",
-    "storm_d": "7ef9d64fba91ad86",
-    "storm_db": "887ebf7a42ea27d2",
-    "storm_e": "c386eb852e355bd8",
-    "storm_eb": "0f8b8f7bf0a1a487"
+    "storm_a": "f8abf33644b55b84",
+    "storm_ab": "bb51496df0f96063",
+    "storm_b": "11143680c3b8e932",
+    "storm_bb": "eb4b5bb96cdbfef2",
+    "storm_c": "bff9df12c7d2a5da",
+    "storm_cb": "0d74a64342f3da71",
+    "storm_d": "634eb56616072859",
+    "storm_db": "bf8bde8d467bc007",
+    "storm_e": "1e7651ab6f08585e",
+    "storm_eb": "5010df47e34813b4"
   },
   "spec": {},
   "sockets": null,
@@ -143,9 +143,9 @@
     "texture:storm_eb": "assets/kit/textures/St_Ground_Scorch_32_C__storm_eb.png"
   },
   "timings": {
-    "build": 0.004,
-    "mesh": 0.011,
-    "bake": 0.14,
-    "render": 0.16
+    "build": 0.007,
+    "mesh": 0.023,
+    "bake": 0.643,
+    "render": 0.42
   }
 }

@@ -71,7 +71,7 @@
     "soil"
   ],
   "atlas": {
-    "width": 256,
+    "width": 512,
     "height": 256,
     "texelsPerVoxel": 4
   },
@@ -113,18 +113,18 @@
   "collisionMode": "kit",
   "collisionLimit": 12,
   "geometryHash": "60bcc75456c6d448",
-  "glbHash": "b435efb4ce3fefbe",
+  "glbHash": "a1cacd5aaedc6791",
   "textureHash": {
-    "crystal_a": "f32852dc416fd801",
-    "crystal_ab": "f32852dc416fd801",
-    "crystal_b": "d96e1b1aaeb33bcd",
-    "crystal_bb": "d96e1b1aaeb33bcd",
-    "crystal_c": "2359e444e5b542a4",
-    "crystal_cb": "2359e444e5b542a4",
-    "crystal_d": "f277e2ac5746e057",
-    "crystal_db": "f277e2ac5746e057",
-    "crystal_e": "72c42d1253b221a5",
-    "crystal_eb": "72c42d1253b221a5"
+    "crystal_a": "b1b83b3ef002dd34",
+    "crystal_ab": "b1b83b3ef002dd34",
+    "crystal_b": "92b27c52b7d8dcc1",
+    "crystal_bb": "92b27c52b7d8dcc1",
+    "crystal_c": "fc0c1744021a872e",
+    "crystal_cb": "fc0c1744021a872e",
+    "crystal_d": "ef7489f460f11d93",
+    "crystal_db": "ef7489f460f11d93",
+    "crystal_e": "b79d8256c6945002",
+    "crystal_eb": "b79d8256c6945002"
   },
   "spec": {},
   "sockets": null,
@@ -142,9 +142,9 @@
     "texture:crystal_eb": "assets/kit/textures/X_Ground_Cracked_16_B__crystal_eb.png"
   },
   "timings": {
-    "build": 0.007,
-    "mesh": 0.012,
-    "bake": 0.071,
-    "render": 0.089
+    "build": 0.003,
+    "mesh": 0.016,
+    "bake": 0.419,
+    "render": 0.448
   }
 }

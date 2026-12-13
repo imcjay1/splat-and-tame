@@ -74,8 +74,8 @@
     "snow"
   ],
   "atlas": {
-    "width": 512,
-    "height": 512,
+    "width": 1024,
+    "height": 1024,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -116,18 +116,18 @@
   "collisionMode": "kit",
   "collisionLimit": 12,
   "geometryHash": "b3a483b16eda2281",
-  "glbHash": "2dc4c5bd5d733055",
+  "glbHash": "334d8c748e30b910",
   "textureHash": {
-    "storm_a": "b4e868349868e393",
-    "storm_ab": "b4e868349868e393",
-    "storm_b": "b4e868349868e393",
-    "storm_bb": "b4e868349868e393",
-    "storm_c": "b4e868349868e393",
-    "storm_cb": "b4e868349868e393",
-    "storm_d": "b4e868349868e393",
-    "storm_db": "b4e868349868e393",
-    "storm_e": "b4e868349868e393",
-    "storm_eb": "b4e868349868e393"
+    "storm_a": "787b03f57c123adf",
+    "storm_ab": "787b03f57c123adf",
+    "storm_b": "787b03f57c123adf",
+    "storm_bb": "787b03f57c123adf",
+    "storm_c": "787b03f57c123adf",
+    "storm_cb": "787b03f57c123adf",
+    "storm_d": "787b03f57c123adf",
+    "storm_db": "787b03f57c123adf",
+    "storm_e": "787b03f57c123adf",
+    "storm_eb": "787b03f57c123adf"
   },
   "spec": {},
   "sockets": null,
@@ -145,9 +145,9 @@
     "texture:storm_eb": "assets/kit/textures/St_CloudFloor_32_C__storm_eb.png"
   },
   "timings": {
-    "build": 0.008,
-    "mesh": 0.011,
-    "bake": 0.183,
-    "render": 0.214
+    "build": 0.014,
+    "mesh": 0.029,
+    "bake": 1.908,
+    "render": 1.753
   }
 }

@@ -66,8 +66,8 @@
     "stone"
   ],
   "atlas": {
-    "width": 256,
-    "height": 128,
+    "width": 512,
+    "height": 256,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -108,12 +108,12 @@
   "collisionMode": "kit",
   "collisionLimit": 12,
   "geometryHash": "0819f33bdde8d63f",
-  "glbHash": "468279b1f799b507",
+  "glbHash": "b7907dd86c368910",
   "textureHash": {
-    "meadow": "407ae74671a4b530",
-    "candy": "ce138bc30d824e97",
-    "crystal": "4508c6792caa9882",
-    "storm": "89a2855f5725fb05"
+    "meadow": "19da1ffc231aba3e",
+    "candy": "2a398704147c78ef",
+    "crystal": "2491b950637ca3f3",
+    "storm": "194e8c14dc90a9bf"
   },
   "spec": {},
   "sockets": null,
@@ -126,9 +126,9 @@
   },
   "timings": {
     "build": 0.001,
-    "mesh": 0.003,
-    "bake": 0.024,
-    "render": 0.045
+    "mesh": 0.008,
+    "bake": 0.082,
+    "render": 0.118
   },
   "roblox": {
     "model": null,
