@@ -623,6 +623,11 @@ def finish_shell(spec, sh):
     sh.pieces += [piece(k, x, y, z, yaw, "underside") for k, x, y, z, yaw in HERO]
     sh.pieces += [piece(k, x, y, z, 0, "underside") for k, x, y, z in MISTS]
     sh.pieces = break_rim_lips(sh.pieces)
+    # (meadow5b) the rim root hangs go (the lips' moss curtains dress the rim now), paying for the bridgehead plinth (Rim + Underside may not rise)
+    hangs = sorted((p for p in sh.pieces if p.get("role") == "bluff" and p["kit"].startswith("T_Rock_Hang")),
+                   key=lambda p: (p["p"][0], p["p"][2]))
+    drop = {id(p) for p in hangs}
+    sh.pieces = [p for p in sh.pieces if id(p) not in drop]
     cx = cz = 2.5 * CELL
     out = []
     for p in sh.pieces:
@@ -898,6 +903,15 @@ def south_east(spec, sh, ext):
     rim("T_Rock_CornerOut_H32_" + vC, 384 + SETBACK + 4, f16 + south_drop(404) - 0.5 - 32, 636, 90)
     rim(ext["lip_out"].format(v=vC), 384 + SETBACK + 4, f16 + south_drop(404) - exterior.LIP_DROP, 636, 90)
     rim(ext["cliff"].format(w=16, h=16, v=vC), 384 + SETBACK + 8, ledge_top + 0.5 - 16, 638, 180)
+    # (meadow5b, 14 Dec: Studio showed a dark slot here, right of the Puff Bridge landing) under that corner the face
+    # stopped at ledge_top - 48 and the lobe swept in behind Meadow_01's deeper rim: a plinth of courses carries the
+    # face down to Meadow_01's cliff foot and a corner turns it, so the bridgehead sits in solid rock
+    foot01 = spec.floor("Meadow_01") - 0.5 - exterior.bluff_height(ext, spec.floor("Meadow_01"))
+    y = ledge_top - 48
+    h = 16    # one course down to 2.5 above Meadow_01's cliff foot, where its lobe's bulge takes over
+    # straights only: Meadow_01's rim on the same plane closes the west side (x 384), no corner needed
+    rim(ext["cliff"].format(w=16, h=h, v=vC), 392, y - h, 638, 180)
+    rim(ext["cliff"].format(w=32, h=h, v=vC), 416, y - h, 638, 180)
     # south rims, stepped
     rim_run(ext, pick, rim, 384 + SETBACK + 16, 512, 640, (1, 0), (0, 1), f16, True, drop=south_drop)
     rim_run(ext, pick, rim, 512, x0 - 16, 640, (1, 0), (0, 1), f15, True, drop=south_drop)
