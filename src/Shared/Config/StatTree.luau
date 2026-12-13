@@ -37,7 +37,9 @@ export type Node = {
 local StatTree = {
 	branches = { "Blaster", "Taming", "Fortune", "Companion" },
 	splashRadius = 8,
-	pendingCombatStats = { "TamePower", "AlphaDamage", "Splash", "FleeSlow", "PaintHold", "DodgeDown" },
+	-- Stats whose nodes show "Coming soon" and cannot be bought. Empty since combat/feel4b (13 Dec) reads TamePower,
+	-- AlphaDamage, Splash, FleeSlow, PaintHold and DodgeDown per target; list a stat here to hold its nodes back.
+	pendingCombatStats = {} :: { string },
 	-- Respec refunds every point. The first is free; after that it costs gateFraction x the next gate's coins
 	-- (never below minCoins) and can be done once per cooldownSeconds.
 	respec = { freeCount = 1, gateFraction = 0.10, minCoins = 500, cooldownSeconds = 600 },
