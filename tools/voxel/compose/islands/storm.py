@@ -18,6 +18,7 @@ from __future__ import annotations
 
 import math
 
+from .. import exterior
 from ..core import Stage, foot, EDGES, surface_y, yaw_for, rot  # noqa: F401
 from ..spec import bands  # noqa: F401
 
@@ -46,6 +47,7 @@ PARAMS = {
     "summit_cells": [(2, 2)],
     "entry_edge": "S",
     "landmark_palette": "storm_e",
+    "core_top": -10.0,
 }
 
 CLIFFS = {
@@ -56,7 +58,14 @@ CLIFFS = {
     32: ("St_CliffWall_H32", "T_Cliff_CornerOut_H32", 8),
     48: ("St_CliffWall_H48", "T_Cliff_CornerOut_H48", 8),
 }
+# rock1 floating-island exterior (tools/voxel/README.md "Exterior kit"): the lite rim (cliffs at most H32, fewer
+# extras) and the island's own columnar slate walls (walls=False), so the shell lands at about +20%. Every theme below
+# is built from BASE, so every stage lays plain tiles to the cell edge and the shell's cliffs and lips are the rim.
+EXT = exterior.preset("storm", lite=True, walls=False, n_pinnacles=3, n_stalactites=8, n_fragments=8, rim_hang_every=5,
+                       n_under_hang=6, bluff_height=[(60, 48), (16, 32), (-1e9, 24)])
+
 BASE = {
+    "exterior": EXT,
     "ground_flat": ["St_Ground_Flags_16_A"],
     "ground_detail": ["St_Ground_Wet_16_A"],
     "ground_detail_frac": 0.12,
@@ -454,6 +463,9 @@ def storm_02(spec):
     group(s, 52, 48, 0, [("St_RuinTower_A", 0, 0, 0), (BOLT[0], -12, -6), (ROCKS[1], -4, -14)])
     group(s, -40, 34, 0, [("N_Rock_Arch_A", 0, 0, 0), ("D_Cairn_A", 14, 6), (DEAD[1], -10, 12)])
     kite_wreck(s, 10, 42, 270)
+    # (ext) the south strip (rim tiles until the exterior) is walkable floor now: storm-struck rocks along the turf lip,
+    # west of the vista opening (they also break the rim line seen from the hub and the glide in)
+    dress(s, [(BOLT[2], -44, 55, 0), (CHARGED[0], -27, 56, 90), ("N_Rock_M_B", -12, 54, 0)], force=True)
     return finish(s, [(ROCKS, 3, {"spacing": 3})], edge=("D_Cairn_A", CHARGED[1], "N_Rock_M_A", "D_Cairn_B"))
 
 
@@ -634,7 +646,9 @@ def storm_10(spec):
 
 
 def storm_11(spec):
-    s = Stage(spec, "Storm_11", theme=WET)
+    # (ext) the exterior lays plain tiles to the rim, so more 32-stud wet tiles (one translucent part each) fit: mix
+    # in dry flagstone 32s to stay inside the 30-part transparent budget
+    s = Stage(spec, "Storm_11", theme=th(**{**WET, "ground_32": ["St_Ground_Wet_32_A", "St_Ground_Flags_32_A", "St_Ground_Wet_32_B"]}))
     s.notes = ["Downpour Docks: a river comes in from the east rim and widens into the harbour; piers, the mooring mast, crates",
                "and a gangway. The airship hangs over the water; lamp posts line the quay."]
     s.pool(1, 0, 5, 1)
@@ -838,6 +852,45 @@ def storm_20(spec):
     s.floor_slabs = lambda: None  # one floor slab for both cells above
     s.finish(s.func["spawnZones"])
     return s
+
+
+# ---- exterior: storm-struck fragments ---------------------------------------------------------------------------------
+# Floating fragments that carry the island's own storm gear, placed where players look at the exterior: under the glide
+# in from Glassreach (it arcs in over the south-west corner and lands on Storm_01), in front of the landing, and before
+# the tall rim and lobe band under Storm_15 and Storm_16 that faces the hub. The kit's own fragments are random; these
+# are set by hand. Island-local; y is the fragment's pivot (the bottom of its grid; the top is flat at the grid height),
+# the prop stands 0.5 into the top. All sit 30 or more studs outside the rim and well under the glide curve.
+HERO_FRAGMENTS = [
+    # (fragment, x, y, z, yaw, prop on top or None, prop yaw)
+    ("T_Rock_Fragment_L_B", -72, -58, 694, 0, "St_LightningRod_L_A", 0),
+    ("T_Rock_Fragment_M_A", -40, -84, 732, 90, "St_ChargedRockNF_B", 0),
+    ("T_Rock_Fragment_S_A", -102, -34, 728, 180, None, 0),
+    ("T_Rock_Fragment_L_A", 196, -86, 724, 90, "St_Pylon_C", 0),
+    ("T_Rock_Fragment_S_A", 238, -58, 700, 0, None, 0),
+    ("T_Rock_Fragment_L_B", 566, -22, 716, 270, "St_LightningRod_M_A", 0),
+    ("T_Rock_Fragment_M_B", 620, 6, 692, 0, "St_ChargedRockNF_A", 90),
+]
+
+
+def hero_fragments() -> list[dict]:
+    from ..core import meta
+    out = []
+    for k, x, y, z, yaw, prop, pyaw in HERO_FRAGMENTS:
+        top = y + float(meta(k)["footprintStuds"][1])
+        out.append({"kit": k, "p": [x, y, z], "yaw": yaw, "solid": False, "role": "underside", "note": "storm-struck fragment"})
+        if prop:
+            meta(prop)
+            out.append({"kit": prop, "p": [x, top - 0.5, z], "yaw": pyaw, "solid": False, "role": "underside",
+                        "note": "storm gear on a fragment"})
+    return out
+
+
+def __getattr__(name):
+    # cli.build_shell reads ISLAND_EXTRA when it writes _island.json; the shell {pieces} list is merged into the shell
+    # by layoutfmt.normalise_island (Persistent, like the rest of the underside)
+    if name == "ISLAND_EXTRA":
+        return {"shell": {"origin": [0, 0, 0], "pieces": hero_fragments()}}
+    raise AttributeError(name)
 
 
 def massif(s: Stage):

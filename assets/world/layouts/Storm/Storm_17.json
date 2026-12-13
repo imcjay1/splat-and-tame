@@ -1010,187 +1010,6 @@
    "role": "gateIn"
   },
   {
-   "kit": "T_Rim_Parapet_16_A",
-   "p": [
-    -63.0,
-    -0.1,
-    -56.0
-   ],
-   "yaw": 90,
-   "solid": false,
-   "class": "border",
-   "nudge": [
-    0.0,
-    -0.1,
-    0.0
-   ]
-  },
-  {
-   "kit": "T_Rim_Parapet_16_C",
-   "p": [
-    -63.0,
-    0.0,
-    -40.0
-   ],
-   "yaw": 90,
-   "solid": false,
-   "class": "border"
-  },
-  {
-   "kit": "T_Rim_Parapet_16_A",
-   "p": [
-    -63.0,
-    0.0,
-    -24.0
-   ],
-   "yaw": 90,
-   "solid": false,
-   "class": "border"
-  },
-  {
-   "kit": "T_Rim_Parapet_16_C",
-   "p": [
-    -63.0,
-    0.0,
-    -8.0
-   ],
-   "yaw": 90,
-   "solid": false,
-   "class": "border"
-  },
-  {
-   "kit": "T_Rim_Parapet_16_A",
-   "p": [
-    -63.0,
-    0.0,
-    8.0
-   ],
-   "yaw": 90,
-   "solid": false,
-   "class": "border"
-  },
-  {
-   "kit": "T_Rim_Parapet_16_C",
-   "p": [
-    -63.0,
-    4.0,
-    24.0
-   ],
-   "yaw": 90,
-   "solid": false,
-   "class": "border"
-  },
-  {
-   "kit": "T_Rim_Parapet_16_A",
-   "p": [
-    -63.0,
-    4.0,
-    40.0
-   ],
-   "yaw": 90,
-   "solid": false,
-   "class": "border"
-  },
-  {
-   "kit": "T_Rim_Parapet_16_C",
-   "p": [
-    -63.0,
-    4.0,
-    56.0
-   ],
-   "yaw": 90,
-   "solid": false,
-   "class": "border"
-  },
-  {
-   "kit": "T_Rim_Parapet_16_A",
-   "p": [
-    63.0,
-    8.0,
-    -56.0
-   ],
-   "yaw": 270,
-   "solid": false,
-   "class": "border"
-  },
-  {
-   "kit": "T_Rim_Parapet_16_C",
-   "p": [
-    63.0,
-    8.0,
-    -40.0
-   ],
-   "yaw": 270,
-   "solid": false,
-   "class": "border"
-  },
-  {
-   "kit": "T_Rim_Parapet_16_A",
-   "p": [
-    63.0,
-    8.0,
-    -24.0
-   ],
-   "yaw": 270,
-   "solid": false,
-   "class": "border"
-  },
-  {
-   "kit": "T_Rim_Parapet_16_C",
-   "p": [
-    63.0,
-    0.0,
-    -8.0
-   ],
-   "yaw": 270,
-   "solid": false,
-   "class": "border"
-  },
-  {
-   "kit": "T_Rim_Parapet_16_A",
-   "p": [
-    63.0,
-    0.0,
-    8.0
-   ],
-   "yaw": 270,
-   "solid": false,
-   "class": "border"
-  },
-  {
-   "kit": "T_Rim_Parapet_16_C",
-   "p": [
-    63.0,
-    4.0,
-    24.0
-   ],
-   "yaw": 270,
-   "solid": false,
-   "class": "border"
-  },
-  {
-   "kit": "T_Rim_Parapet_16_A",
-   "p": [
-    63.0,
-    4.0,
-    40.0
-   ],
-   "yaw": 270,
-   "solid": false,
-   "class": "border"
-  },
-  {
-   "kit": "T_Rim_Parapet_16_C",
-   "p": [
-    63.0,
-    4.0,
-    56.0
-   ],
-   "yaw": 270,
-   "solid": false,
-   "class": "border"
-  },
-  {
    "kit": "T_Path_Straight_A",
    "p": [
     0.0,
@@ -1529,11 +1348,22 @@
    "class": "M"
   },
   {
-   "kit": "K_Cloud_S_A",
+   "kit": "St_Pylon_C",
    "p": [
-    41.0,
+    20.0,
     0.0,
-    -6.0
+    -10.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "XL"
+  },
+  {
+   "kit": "St_HailMound_A",
+   "p": [
+    20.0,
+    8.0,
+    -20.0
    ],
    "yaw": 270,
    "solid": false,
@@ -1542,22 +1372,33 @@
   {
    "kit": "K_Cloud_S_A",
    "p": [
-    38.0,
-    8.0,
-    -31.0
+    35.0,
+    0.0,
+    -8.0
    ],
-   "yaw": 270,
+   "yaw": 90,
    "solid": false,
    "class": "M"
   },
   {
-   "kit": "N_Rock_M_B",
+   "kit": "K_Cloud_S_A",
+   "p": [
+    44.0,
+    8.0,
+    -24.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "M"
+  },
+  {
+   "kit": "N_Rock_M_A",
    "p": [
     -13.0,
     0.1,
     43.0
    ],
-   "yaw": 90,
+   "yaw": 270,
    "solid": false,
    "class": "M",
    "nudge": [
@@ -1565,17 +1406,6 @@
     0.1,
     0.0
    ]
-  },
-  {
-   "kit": "N_Rock_M_A",
-   "p": [
-    13.0,
-    0.0,
-    -11.0
-   ],
-   "yaw": 180,
-   "solid": false,
-   "class": "M"
   }
  ],
  "collisionSlabs": [
@@ -1830,6 +1660,34 @@
     9.6
    ],
    "note": "St_CalmStones_B"
+  },
+  {
+   "tag": "prop",
+   "c": [
+    20.0,
+    6.0,
+    -10.0
+   ],
+   "s": [
+    2.0,
+    12.0,
+    2.0
+   ],
+   "note": "St_Pylon_C"
+  },
+  {
+   "tag": "prop",
+   "c": [
+    20.0,
+    10.25,
+    -20.0
+   ],
+   "s": [
+    3.0,
+    4.5,
+    3.0
+   ],
+   "note": "St_HailMound_A"
   },
   {
    "tag": "ground",

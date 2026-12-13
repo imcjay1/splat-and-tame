@@ -37,3 +37,26 @@ v4 polish (12 Dec 2026, review sheet `_review_v4.png`):
   three low clouds, which vanished against the white floor, gave up their space to them.
 - `bake_safe()` swaps dressing that has no texture in its stage palette for a baked sibling, so a polish pass does not
   add uploads by accident.
+
+Exterior (13 Dec 2026, rock1 kit; renders `/mnt/user-data/outputs/s/ext_storm_*.png`, not in git):
+- Opted in: `EXT = exterior.preset("storm", lite=True, walls=False, ...)` sits in `BASE`, so every stage theme (BASE,
+  WET, SCORCH, MARSHY, CLOUD, the Storm_08 and Storm_11 variants) and the shell theme carry it. Stages lay plain tiles
+  to the rim; the shell's rock cliffs, turf lips, corners, lobes and dome core are the rim and underside. Stage and
+  massif walls stay the island's columnar slate (`walls=False`).
+- Knobs over the lite preset: 3 pinnacles, 8 stalactite clusters, 8 kit fragments, a storm hang under every 5th lip,
+  6 underside storm hangs; H48 rim cliffs on cells at floor 60 and up (the south-east quarter that faces the hub and
+  Puffmeadow gets the caves and buttresses instead of more lobe); `PARAMS["core_top"] = -10` (was the default -30),
+  which keeps the dome under every floor and shortens the lobes, about 6k triangles cheaper.
+- Storm-struck fragments (`HERO_FRAGMENTS`, written as `_island.json` `shell {origin, pieces}` through
+  `ISLAND_EXTRA`): a tall lightning rod, a pylon and charged rocks on floating rock off the south-west corner under
+  the glide in from Glassreach (68 or more studs below the glide curve), in front of the landing, and before the
+  south-east band. Note: `compose/render.py` `island_items` draws only `_island.json` `pieces`, so the stock review
+  sheets leave these out; layoutfmt, zfight, validate_layout, farlod and BuildStages all read them.
+- Stage fallout: Storm_02's south strip (rim tiles before) counted as open floor (21%): storm-struck rocks on the
+  lip west of the vista. Storm_11's wider wet tiles went to 31 transparent parts: dry flagstone 32s mixed in (25).
+  No rim falls, jetties or props sat in the 8-stud jut zone (every fall is a massif fall on an inner edge).
+- Budgets: shell 149.1k -> 190.1k (+27%: rim 63.7k, lobes and core 53.8k, kit extras 16.6k, hero fragments 10.6k,
+  massif 45.3k unchanged); stages 573.0k -> 531.2k (rim tiles gone); island 722.1k -> 721.3k.
+- Known: the south-east rim (Storm_15 and 16, floors 70 and 75) is a sheer 130-stud band of cliff and lobe from the
+  hub and Puffmeadow; the 75-stud step between Storm_01 and Storm_16 shows the lobe end faces close up (kit README
+  "Known limits"). Both are kit-level; re-run `cli.py Storm` when the kit v2 lands.
