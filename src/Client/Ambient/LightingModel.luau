@@ -242,6 +242,11 @@ function LightingModel.seaCentre(camX: number, camZ: number, tile: number): (num
 	return math.floor(camX / tile + 0.5) * tile, math.floor(camZ / tile + 0.5) * tile
 end
 
+-- A sea layer's Decal.Transparency: its own, and the look's seaTransparency on top (both fractions let through).
+function LightingModel.seaLayerTransparency(layer: number, look: number): number
+	return 1 - (1 - math.clamp(layer, 0, 1)) * (1 - math.clamp(look, 0, 1))
+end
+
 -- Texture offset after `t` seconds of scrolling at `speed` studs per second, wrapped into one tile.
 function LightingModel.seaOffset(t: number, speed: number, studsPerTile: number): number
 	if studsPerTile <= 0 then

@@ -80,11 +80,39 @@ t.test("far LOD: distance to bounds is 0 inside and Euclidean outside", function
 end)
 
 t.test("far LOD: hysteresis between hide and show distances", function()
-	t.eq(FarLodLogic.nextShown(true, 500), true)
-	t.eq(FarLodLogic.nextShown(true, 400), true, "still shown inside the show band")
-	t.eq(FarLodLogic.nextShown(true, 300), false)
-	t.eq(FarLodLogic.nextShown(false, 400), false, "stays hidden until past the show distance")
-	t.eq(FarLodLogic.nextShown(false, 430), true)
+	t.eq(FarLodLogic.nextShown(true, 500, 380, 420), true)
+	t.eq(FarLodLogic.nextShown(true, 400, 380, 420), true, "still shown inside the show band")
+	t.eq(FarLodLogic.nextShown(true, 300, 380, 420), false)
+	t.eq(FarLodLogic.nextShown(false, 400, 380, 420), false, "stays hidden until past the show distance")
+	t.eq(FarLodLogic.nextShown(false, 430, 380, 420), true)
+end)
+
+t.test("far LOD: swap distances follow the streaming radius", function()
+	local h, s = FarLodLogic.thresholds(448)
+	t.eq(h, 408)
+	t.eq(s, 458)
+	h, s = FarLodLogic.thresholds(640)
+	t.eq(h, 600, "640: hide at 600")
+	t.eq(s, 650, "640: show at 650")
+	h, s = FarLodLogic.thresholds(nil)
+	t.eq(h, FarLodLogic.HIDE_INSIDE, "no radius: the defaults")
+	t.eq(s, FarLodLogic.SHOW_OUTSIDE)
+	for _, r in { 256, 448, 512, 640, 1024 } do
+		local hh, ss = FarLodLogic.thresholds(r)
+		t.ok(hh < r and r < ss, "the streaming radius sits inside the hysteresis band at " .. r)
+		t.ok(ss - hh >= 40, "a band wide enough not to flicker at " .. r)
+	end
+	t.eq(FarLodLogic.nextShown(true, 620, 600, 650), true, "640: still the far mesh at 620 once shown")
+	t.eq(FarLodLogic.nextShown(true, 590, 600, 650), false)
+	t.eq(FarLodLogic.nextShown(false, 640, 600, 650), false, "640: stays detail until 650")
+	t.eq(FarLodLogic.nextShown(false, 651, 600, 650), true)
+end)
+
+t.test("far LOD: the contract radius gives the defaults", function()
+	local World = require("../src/Shared/Contracts/World")
+	local h, s = FarLodLogic.thresholds(World.Streaming.targetRadius)
+	t.ok(h < World.Streaming.targetRadius and World.Streaming.targetRadius < s)
+	t.eq(FarLodLogic.DEFAULT_RADIUS, World.Streaming.targetRadius, "default radius matches World.Streaming")
 end)
 
 t.test("far LOD: the far mesh stands in for Stages, massif cells and Landmark, never the Rim, Underside or LandmarkFar", function()
@@ -121,7 +149,7 @@ t.test("far LOD: walking out and back swaps once each way", function()
 	local swaps = 0
 	local path = { 600, 450, 410, 390, 379, 300, 0, 300, 400, 419, 421, 600 }
 	for _, d in path do
-		local now = FarLodLogic.nextShown(shown, d)
+		local now = FarLodLogic.nextShown(shown, d, 380, 420)
 		if now ~= shown then
 			swaps += 1
 		end
