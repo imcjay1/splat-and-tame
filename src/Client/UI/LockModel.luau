@@ -1,0 +1,136 @@
+--!strict
+-- Locked features (pass 4): what is locked, what unlocks it, when a tap may toast and when an unlock celebrates. Pure.
+-- The runtime is Locks.luau. The unlock schedule itself belongs to the design pass; this only presents it.
+
+local LockModel = {}
+
+LockModel.config = {
+	attributePrefix = "Unlock_", -- player attribute per feature: Unlock_<featureId>
+	tapToastSeconds = 2.5, -- a tap on a locked feature toasts at most this often
+	celebrateAfter = 3, -- an unlock celebrates only when the lock was shown for at least this long (not on join)
+	celebrateGap = 0.35, -- several features opening at once celebrate one after another
+	shakeAmplitude = 8,
+	confetti = 10,
+	sound = "goalDone",
+}
+
+export type Requirement = { kind: string, value: any?, label: string? }
+export type Entry = { locked: boolean, req: Requirement?, since: number }
+export type Model = { entries: { [string]: Entry }, lastToast: { [string]: number }, celebrateAt: number }
+
+function LockModel.new(): Model
+	return { entries = {}, lastToast = {}, celebrateAt = -math.huge }
+end
+
+function LockModel.attributeName(featureId: string): string
+	return LockModel.config.attributePrefix .. featureId
+end
+
+-- Reads the server's attribute value. Returns (locked, requirement); locked is nil when the value says nothing.
+--   true                         unlocked
+--   false                        locked, no stated requirement
+--   5                            locked until Level 5
+--   "Level:5" "Rebirth:1" "Tames:20" "Stage:Meadow_05" "Island:Candy"   locked until that
+--   any other text               locked, shown as written ("Reach <text> to unlock")
+function LockModel.parse(value: any): (boolean?, Requirement?)
+	if value == true then
+		return false, nil
+	elseif value == false then
+		return true, nil
+	elseif type(value) == "number" then
+		return true, { kind = "Level", value = math.floor(value) }
+	elseif type(value) == "string" and value ~= "" then
+		local kind, rest = string.match(value, "^(%a+):(.+)$")
+		if kind and rest then
+			local n = tonumber(rest)
+			return true, { kind = kind :: string, value = if n then n else rest }
+		end
+		return true, { kind = "Text", label = value }
+	end
+	return nil, nil
+end
+
+-- Records a feature's state. Returns what the view should do:
+--   "lock"      show the padlock
+--   "celebrate" it was locked on screen and has just opened: play the unlock
+--   "open"      it is open and nothing needs celebrating (first sighting, or it opened too soon after joining)
+--   "none"      no change
+function LockModel.set(m: Model, featureId: string, locked: boolean, req: Requirement?, now: number): string
+	local e = m.entries[featureId]
+	if e == nil then
+		m.entries[featureId] = { locked = locked, req = req, since = now }
+		return if locked then "lock" else "open"
+	end
+	if e.locked == locked then
+		e.req = if locked then req else nil
+		return "none"
+	end
+	local wasSince = e.since
+	e.locked, e.req, e.since = locked, if locked then req else nil, now
+	if locked then
+		return "lock"
+	end
+	return if now - wasSince >= LockModel.config.celebrateAfter then "celebrate" else "open"
+end
+
+function LockModel.isLocked(m: Model, featureId: string, default: boolean?): boolean
+	local e = m.entries[featureId]
+	if e == nil then
+		return default == true
+	end
+	return e.locked
+end
+
+function LockModel.requirement(m: Model, featureId: string): Requirement?
+	local e = m.entries[featureId]
+	return if e then e.req else nil
+end
+
+-- When this unlock's celebration may start: unlocks that land together play `celebrateGap` apart.
+function LockModel.celebrateDelay(m: Model, now: number): number
+	local at = math.max(now, m.celebrateAt + LockModel.config.celebrateGap)
+	m.celebrateAt = at
+	return at - now
+end
+
+-- A tap on a locked feature always shakes; the toast is rate-limited so mashing does not stack it.
+function LockModel.tap(m: Model, featureId: string, now: number): { shake: boolean, toast: boolean }
+	local last = m.lastToast[featureId]
+	local toast = last == nil or now - last >= LockModel.config.tapToastSeconds
+	if toast then
+		m.lastToast[featureId] = now
+	end
+	return { shake = true, toast = toast }
+end
+
+-- "Level 5", "Rebirth 1", a stage or island name... `names` resolves ids to display names (optional).
+function LockModel.what(req: Requirement?, copy: any, names: ((string, any) -> string?)?): string?
+	if req == nil then
+		return nil
+	end
+	if req.kind == "Text" then
+		return req.label
+	end
+	local named = if names then names(req.kind, req.value) else nil
+	if named then
+		return named
+	end
+	local template = copy.kinds[req.kind]
+	if type(template) == "string" then
+		return (string.gsub(template, "{n}", tostring(req.value)))
+	end
+	return if req.value ~= nil then tostring(req.value) else nil
+end
+
+-- "Reach Level 5 to unlock", or plain "Locked" when the server gave no requirement.
+function LockModel.text(req: Requirement?, copy: any, names: ((string, any) -> string?)?): string
+	local what = LockModel.what(req, copy, names)
+	if what == nil or what == "" then
+		return copy.locked
+	end
+	return (string.gsub(copy.reach, "{what}", function(): string
+		return what :: string
+	end))
+end
+
+return LockModel

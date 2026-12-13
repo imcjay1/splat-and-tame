@@ -2,7 +2,6 @@
 -- Pass 4 contract maths (Shared/Logic/Design4) against the numbers quoted in docs/pass4_design.md.
 local t = require("./lib/t")
 local D = require("../src/Shared/Logic/Design4")
-local Combat = require("../src/Shared/Config/Combat") :: any
 local Tables = require("../src/Shared/Config/RarityTables") :: any
 local PetPower = require("../src/Shared/Config/PetPower") :: any
 local Progression = require("../src/Shared/Config/Progression") :: any
@@ -16,18 +15,12 @@ t.test("bands", function()
 	t.eq(D.bandFor(Tables, "Candy", 12).weights.Rare, 19); t.eq(D.bandFor(Tables, "Nowhere", 1), nil)
 end)
 
-t.test("creature hp: a Common on Meadow_01 takes 4 hits, not 1", function()
-	t.eq(D.creatureHp(Combat, "Common", 1), 4)
-	t.eq(D.creatureHp(Combat, "Legendary", 91.5), 45 * 91.5)
-	t.eq(D.creatureHp(Combat, "Epic", 10, true), 24 * 10 * 4, "Alpha")
-	t.eq(D.creatureHp(Combat, "Rare", 10, false, true), 70, "flock creatures are half")
-	t.eq(D.creatureHp(Combat, "Common", 0 / 0), 4, "bad toughness reads as 1")
-end)
-
 t.test("pet attacks: slower and weaker than the player", function()
-	t.near(D.petHitPaint(Combat, 10, "Common", 0, 0), 1.2, 1e-9)
-	t.near(D.petHitPaint(Combat, 10, "Legendary", 3, 0.5), 0.12 * 10 * 1.8 * 1.3 * 1.5, 1e-9)
-	t.ok(Combat.pet.attackSeconds > 1 / 2.5, "a pet attacks less often than the starting blaster fires")
+	local a = PetPower.attack
+	t.near(D.petHitDamage(a, 10, "Common", 0, 0), 2.5, 1e-9)
+	t.near(D.petHitDamage(a, 10, "Legendary", 3, 0.5), 0.25 * 10 * 1.8 * 1.3 * 1.5, 1e-9)
+	t.eq(D.petHitDamage(a, 0 / 0, "Common", 0, 0), 0)
+	t.eq(D.petAttackSeconds(a, 0), 3.1); t.near(D.petAttackSeconds(a, 0.25), 2.48, 1e-9); t.near(D.petAttackSeconds(a, 9), 2.48, 1e-9, "attack speed is capped")
 end)
 
 t.test("pet power: the doc's examples", function()
@@ -110,15 +103,15 @@ t.test("feature gating", function()
 	t.eq(D.nextLocked(Unlocks, 80, 100, 1e6), nil)
 end)
 
-t.test("collect presentation: a full reveal once, then a toast", function()
-	local c = Retention.collect
-	t.eq(D.presentation(c, "Common", "None", true, false), "Reveal", "first of a species")
-	t.eq(D.presentation(c, "Common", "None", false, false), "Toast")
-	t.eq(D.presentation(c, "Legendary", "None", false, false), "Toast", "even a Legendary the second time")
-	t.eq(D.presentation(c, "Common", "WetPaint", false, true), "Reveal", "first Shiny of a species")
-	t.eq(D.presentation(c, "Common", "WetPaint", false, false), "Toast")
-	t.eq(D.presentation(c, "Rare", "Prism", false, true), "Reveal", "first Gold")
-	t.eq(D.presentation(c, "Mythic", "None", false, false), "Reveal", "Mythic always")
+t.test("unlock attributes for the UI locks", function()
+	local ids = { [3] = "Meadow_03", [8] = "Meadow_08" }
+	local by: { [string]: any } = {}
+	for _, f in Unlocks do
+		by[f.id] = f
+	end
+	t.eq(D.unlockAttribute(by.Fusion, 7, 9, 99, ids), "Stage:Meadow_08"); t.eq(D.unlockAttribute(by.Fusion, 8, 1, 0, ids), true)
+	t.eq(D.unlockAttribute(by.StatTree, 1, 2, 0, ids), "Level:3"); t.eq(D.unlockAttribute(by.StandFireRate, 1, 1, 0, ids), "Tames:1")
+	t.eq(D.unlockAttribute(by.Pets, 2, 50, 500, ids), "Stage:Meadow_03")
 end)
 
 t.test("offline earnings and streak tiers", function()

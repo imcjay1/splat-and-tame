@@ -92,16 +92,10 @@ local Retention = {
 		"GateCoins", -- progress to the next gate: percent and time left at the current income
 	},
 	nextUnlockLine = true, -- second line under the chip: the next locked feature and where it opens
-	-- Collect presentation (section 8). The SERVER decides and sends TameResult.presentation.
-	--   Reveal: the species is new to the Index, OR this variant (Shiny, Gold, Aurora, Stormglass) is new for the
-	--           species, OR the rarity is Mythic or Secret (always). Tier = Rarities[rarity].cinematic, raised to at
-	--           least variantMinCinematic for a first variant.
-	--   Toast:  everything else. "<Pet> collected", tinted Rarities[rarity].colour, top centre.
-	collect = {
-		alwaysReveal = { Mythic = true, Secret = true },
-		variantMinCinematic = { WetPaint = "Flash", Prism = "Reveal", Aurora = "Reveal", Stormglass = "Mythic" },
-		toast = { seconds = 1.6, maxStack = 3, mergeSeconds = 2, showCopies = true },
-	},
+	-- Collect presentation (section 8) is decided on the client by UI/CollectRule (ui/motion4) from
+	-- TameResult.isNewToIndex and isNewVariant; its thresholds are CollectRule.config. Nothing to tune here but
+	-- whether the small toast shows the copies count:
+	collectToastShowsCopies = true,
 }
 
 return Retention

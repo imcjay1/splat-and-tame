@@ -1,10 +1,21 @@
 --!strict
--- Client blaster: input (tap/hold on touch, mouse, gamepad R2), aim assist, firing, prediction
--- visuals, paint feedback on creatures and the tame pop. The server validates everything; this
--- only decides what to aim at and when to ask.
+-- Client blaster: input, aim, firing, prediction visuals and hit feedback. The server validates and
+-- decides everything (hits, damage, crits, dodges, tames); this decides what to aim at, when to ask,
+-- and makes every shot feel good.
 --
--- Public API (Services.BlasterController): setEnabled, getAimTarget. start() is called by
--- Blaster.client.luau.
+-- Pass 4 (combat/feel4) changes, and why:
+--  * Aim is camera-aligned: a ray from the camera through the reticle finds the real world point and
+--    the glob flies from the muzzle to THAT point (it used to fly at a fixed point 300 studs out, so
+--    close shots landed off to the side of the cursor).
+--  * Touch: a press that starts on a creature paints it and follows the finger; a press on empty sky or
+--    ground is a camera drag and never fires (every camera swipe used to spray paint). A quick tap on
+--    nothing fires once. A hold-to-fire button shoots at the crosshair (just above screen centre).
+--  * Aim assist reads Config.Combat.aim per device, magnetises the drawn reticle on touch and gamepad,
+--    and leads moving creatures by the glob's travel time.
+--  * Hits are confirmed by the server's ShotResult (CombatNet), with damage numbers, crits, dodges,
+--    hit markers, the paint ring, camera kick and distinct shoot / hit / crit / tame / dodge sounds.
+--
+-- Public API (Services.BlasterController): setEnabled, getAimTarget. start() is called by Blaster.client.luau.
 
 local Players = game:GetService("Players")
 local Workspace = game:GetService("Workspace")
@@ -20,12 +31,12 @@ local Net = require(Contracts:WaitForChild("Net")) :: any
 local Events = require(Contracts:WaitForChild("Events")) :: any
 local World = require(Contracts:WaitForChild("World")) :: any
 local Config = require(Shared:WaitForChild("Config")) :: any
+local Combat = require(Shared:WaitForChild("Config"):WaitForChild("Combat")) :: any
 
 local AimAssist = require(script.Parent.AimAssist)
 local StateView = require(script.Parent.StateView)
 local Effects = require(script.Parent.Effects)
 local PoseSmoother = require(script.Parent.PoseSmoother)
-local MeterMath = require(script.Parent.MeterMath)
 local Sfx = require(script.Parent.Sfx)
 local SfxLogic = require(script.Parent.SfxLogic)
 local RingPulse = require(script.Parent.RingPulse)
@@ -35,33 +46,59 @@ local CreatureHit = require(script.Parent.CreatureHit)
 local BubbleFx = require(script.Parent.BubbleFx)
 local SkyTakeover = require(script.Parent.SkyTakeover)
 local HeldGuard = require(script.Parent.HeldGuard)
+local Reticle = require(script.Parent.Reticle)
+local HitNumbers = require(script.Parent.HitNumbers)
+local HealthRing = require(script.Parent.HealthRing)
+local CameraKick = require(script.Parent.CameraKick)
+local CombatLink = require(script.Parent.CombatLink)
+local CombatCopy = require(script.Parent.CombatCopy)
 
 local A = World.CreatureAttributes
+local AIM = Combat.aim
+local BL = Combat.blaster
+local SND = Combat.sounds
 local player = Players.LocalPlayer
 local clientFolder = script.Parent.Parent
 
-local STICKINESS = 1.3
 local RANGE_PAD = 2 -- aim at things the server will still accept at the edge of range
+local MAX_LEAD_TAN = math.tan(math.rad(5)) -- lead never bends the shot past the server's 6 degree cone
 local FALLBACK_COLOURS = Config.Economy.paintColours
 
 local BlasterController = {}
+
+type Cand = AimAssist.Candidate
+type Shot = { id: number, at: number, dir: Vector3, model: Model?, landed: boolean, landPos: Vector3?, missed: boolean, result: any? }
 
 local enabled = true
 local started = false
 local mouseHeld = false
 local padHeld = false
-local touchInput: InputObject? = nil
-local touchPos = Vector2.zero
-local lastInputAt = os.clock() -- any input event; the touch safety stop reads it
+local worldTouch: InputObject? = nil -- a press that started on a creature: fires while held, follows the finger
+local worldTouchPos = Vector2.zero
+local pendingTouches: { [InputObject]: { t0: number, start: Vector2, pos: Vector2, moved: number } } = {}
+local lastInputAt = os.clock()
 local lastKind = if UserInputService.TouchEnabled and not UserInputService.KeyboardEnabled then "Touch" else "Mouse"
 local nextFireAt = 0
+local bloom = 0
 local aimUid: string? = nil
 local aimModel: Model? = nil
 local aimPointWorld: Vector3? = nil
+local aimScreen = Vector2.zero
+local drawPos: Vector2? = nil
+local lastCands: { Cand } = {}
+local candInfo: { [string]: { model: Model, point: Vector3 } } = {}
+local track = { model = nil :: Model?, pos = Vector3.zero, t = 0, vx = 0, vy = 0, vz = 0 }
+local uidModel: { [string]: Model } = {}
+local ownShots: { [string]: { Shot } } = {}
+local lastOwnShotAt: { [string]: number } = {}
+local lastPaintSeen: { [Model]: number } = setmetatable({}, { __mode = "k" }) :: any
+local fleeLast: { [string]: number } = {}
 local centreCache: { [Model]: number } = setmetatable({}, { __mode = "k" }) :: any
+local mouseIconHidden = false
 local rayParams = RaycastParams.new()
 rayParams.FilterType = Enum.RaycastFilterType.Exclude
 rayParams.RespectCanCollide = true
+local rng = Random.new()
 
 -------------------------------------------------------------------------------- helpers
 local function paintColour(): number
@@ -71,6 +108,12 @@ local function paintColour(): number
 	end
 	local idx = player:GetAttribute(World.PlayerAttributes.PlotIndex)
 	return FALLBACK_COLOURS[((if type(idx) == "number" then idx else 1) - 1) % #FALLBACK_COLOURS + 1]
+end
+
+local function colourOfUser(userId: number): number
+	local p = Players:GetPlayerByUserId(userId)
+	local c = p and p:GetAttribute(World.PlayerAttributes.PaintColour)
+	return if type(c) == "number" then c else paintColour()
 end
 
 local function rangeNow(): number
@@ -83,7 +126,7 @@ end
 
 local function fireRateNow(): number
 	local u = Config.UpgradeById.FireRate
-	return AimAssist.upgradeValue(u.base, u.perLevel, StateView.upgradeLevel("FireRate"))
+	return math.min(BL.caps.fireRate, AimAssist.upgradeValue(u.base, u.perLevel, StateView.upgradeLevel("FireRate")))
 end
 
 local function charRoot(): BasePart?
@@ -93,6 +136,12 @@ local function charRoot(): BasePart?
 		return hrp
 	end
 	return nil
+end
+
+local function alive(): boolean
+	local char = player.Character
+	local hum = char and char:FindFirstChildOfClass("Humanoid")
+	return hum ~= nil and hum.Health > 0
 end
 
 local function muzzlePosition(): Vector3?
@@ -113,31 +162,53 @@ local function viewportSize(): Vector2
 	return if cam then cam.ViewportSize else Vector2.new(800, 600)
 end
 
+local function minSide(): number
+	local s = viewportSize()
+	return math.min(s.X, s.Y)
+end
+
+local function crosshairPoint(): Vector2
+	local s = viewportSize()
+	return Vector2.new(s.X * 0.5, s.Y * AIM.crosshairY)
+end
+
+local function mouseLocked(): boolean
+	return UserInputService.MouseBehavior == Enum.MouseBehavior.LockCenter
+end
+
+-- Where the player is aiming on screen right now.
 local function aimScreenPoint(): Vector2
-	local size = viewportSize()
 	if lastKind == "Touch" then
-		if touchInput then
-			return touchPos
+		if worldTouch then
+			return worldTouchPos
 		end
-		return size * 0.5
+		return crosshairPoint()
 	elseif lastKind == "Gamepad" then
-		return size * 0.5
+		return crosshairPoint()
+	end
+	if mouseLocked() then
+		return viewportSize() * 0.5 -- shift lock: the engine's own crosshair is the screen centre
 	end
 	return UserInputService:GetMouseLocation()
 end
 
-local function wantsToFire(): boolean
-	return mouseHeld or padHeld or touchInput ~= nil
+local function aimCfg(): any
+	return AIM[lastKind] or AIM.Mouse
+end
+
+local function touchPos(input: InputObject): Vector2
+	return Vector2.new(input.Position.X, input.Position.Y) + GuiService:GetGuiInset()
 end
 
 -- Drops every held state. Called for every way a release can be lost: window focus, a text box taking
 -- focus, a GUI swallowing the press, death, reset, or a touch that went quiet.
 local function releaseAll(_reason: string)
-	mouseHeld, padHeld, touchInput = false, false, nil
+	mouseHeld, padHeld, worldTouch = false, false, nil
+	table.clear(pendingTouches)
 end
 
--- Aim point on a creature: its root plus the model's centre height, measured once per model.
-local function aimPointOf(model: Model, root: BasePart): Vector3
+-- Aim point on a creature: its pivot plus the model's centre height, measured once per model.
+local function aimPointOf(model: Model): Vector3
 	local attr = model:GetAttribute("AimHeight")
 	local off = if type(attr) == "number" then attr else centreCache[model]
 	if not off then
@@ -152,90 +223,145 @@ local function aimPointOf(model: Model, root: BasePart): Vector3
 	return model:GetPivot().Position + Vector3.new(0, off, 0)
 end
 
--------------------------------------------------------------------------------- paint feedback
-local meter: BillboardGui? = nil
-local meterFill: Frame? = nil
-
-local function ensureMeter()
-	if meter then
-		return
-	end
-	local gui = Instance.new("BillboardGui")
-	gui.Name = "PaintMeter"
-	gui.Size = UDim2.fromOffset(84, 10)
-	gui.AlwaysOnTop = true
-	gui.ResetOnSpawn = false
-	gui.Enabled = false
-	local back = Instance.new("Frame")
-	back.Size = UDim2.fromScale(1, 1)
-	back.BackgroundColor3 = Color3.fromRGB(20, 20, 30)
-	back.BackgroundTransparency = 0.35
-	back.BorderSizePixel = 0
-	back.Parent = gui
-	local fill = Instance.new("Frame")
-	fill.Size = UDim2.fromScale(0, 1)
-	fill.BorderSizePixel = 0
-	fill.Parent = back
-	meter, meterFill = gui, fill
-	gui.Parent = player:WaitForChild("PlayerGui")
+local function wantsToFire(): boolean
+	return mouseHeld or padHeld or worldTouch ~= nil or Reticle.fireButtonHeld()
 end
 
-local function refreshMeter()
-	ensureMeter()
-	local gui, fill = meter :: BillboardGui, meterFill :: Frame
-	if not aimModel or not aimModel.Parent then
-		gui.Enabled = false
-		return
-	end
-	local paint = aimModel:GetAttribute(A.Paint)
-	-- tamed (full bar), revealed or running away: nothing left to show above its head
-	if (type(paint) == "number" and paint >= 1) or aimModel:GetAttribute("Revealed") == true or aimModel:GetAttribute(A.Fleeing) == true then
-		gui.Enabled = false
-		return
-	end
-	local by = aimModel:GetAttribute(A.PaintedBy)
-	local painter = if type(by) == "number" and by ~= 0 then Players:GetPlayerByUserId(by) else nil
-	local colour = if painter then painter:GetAttribute(World.PlayerAttributes.PaintColour) else nil
-	fill.BackgroundColor3 = Effects.colour3(if type(colour) == "number" then colour else paintColour())
-	fill.Size = UDim2.fromScale(if type(paint) == "number" then paint else 0, 1)
-	local root = aimModel.PrimaryPart
-	gui.Adornee = root
-	-- above the head: bounding-box top plus a margin that scales with size (world space, so a turning
-	-- creature never swings the bar round onto the player)
-	local ok, cf, size = pcall(function()
-		local c, s = (aimModel :: Model):GetBoundingBox()
-		return c, s
-	end)
-	if ok and root then
-		gui.StudsOffsetWorldSpace = Vector3.new(0, MeterMath.worldOffsetY(cf.Position.Y, size.Y, root.Position.Y), 0)
-		local w, h = MeterMath.pixelSize(math.max(size.X, size.Y, size.Z))
-		gui.Size = UDim2.fromOffset(w, h)
-	elseif root then
-		gui.StudsOffsetWorldSpace = Vector3.new(0, 6, 0)
-	end
-	gui.Enabled = root ~= nil
-end
-
-local fleeLast: { [string]: number } = {}
-local pendingHit: { [string]: { at: number, pos: Vector3, dir: Vector3 } } = {}
-local lastPaintSeen: { [Model]: number } = {}
-local HIT_CONFIRM_WINDOW = 1.0
-
--- The painter's colour for a creature, else ours. CreatureHit paints the fill with it.
+-- The painter's colour for a creature, else ours. CreatureHit and the paint ring use it.
 local function paintColourOf(model: Model): Color3
 	local by = model:GetAttribute(A.PaintedBy)
-	local painter = if type(by) == "number" and by ~= 0 then Players:GetPlayerByUserId(by) else nil
-	local colour = if painter then painter:GetAttribute(World.PlayerAttributes.PaintColour) else nil
-	return Effects.colour3(if type(colour) == "number" then colour else paintColour())
+	return Effects.colour3(if type(by) == "number" and by ~= 0 then colourOfUser(by) else paintColour())
 end
 
-local function updateHighlight(model: Model)
-	CreatureHit.refresh(model)
+-------------------------------------------------------------------------------- hit feedback
+local function shotsFor(uid: string): { Shot }
+	local q = ownShots[uid]
+	if not q then
+		q = {}
+		ownShots[uid] = q
+	end
+	-- forget shots whose answer never came (a lost packet, a server without CombatNet)
+	local now = os.clock()
+	while #q > 0 and now - q[1].at > 2.5 do
+		table.remove(q, 1)
+	end
+	return q
 end
 
-local function watchCreature(model: Instance)
-	if not model:IsA("Model") then
+local function feedbackPos(shot: Shot?, model: Model?): Vector3?
+	if shot and shot.landPos then
+		return shot.landPos
+	end
+	if model and model.Parent then
+		return aimPointOf(model)
+	end
+	return nil
+end
+
+-- The glob landed on a creature we expected to hit: the instant part of the feel (predicted). The
+-- server's answer adds the number, the crit and the tame on top (applyResult).
+local function onPredictedLand(shot: Shot)
+	if shot.missed then
 		return
+	end
+	local model = shot.model
+	Reticle.hit("Hit")
+	if model and model.Parent then
+		CreatureHit.onHit(model, shot.dir, false)
+		HealthRing.bump(model)
+	end
+	Sfx.cue(SND.hit, shot.landPos)
+end
+
+local function applyResult(shot: Shot?, uid: string, result: string, drops: number, crit: boolean)
+	local model = uidModel[uid]
+	local pos = feedbackPos(shot, model)
+	if result == "Dodged" then
+		if pos then
+			HitNumbers.word(pos, CombatCopy.dodged)
+		end
+		Sfx.cue(SND.dodge, pos)
+		return
+	end
+	if result == "Miss" then
+		return
+	end
+	if pos and drops > 0 then
+		HitNumbers.damage(pos, drops, crit)
+	end
+	if result == "Tamed" then
+		Reticle.hit("Tamed")
+		Sfx.cue(SND.tame, pos)
+	elseif crit then
+		Reticle.hit("Crit")
+		Sfx.cue(SND.crit, pos)
+		CameraKick.add(true)
+		if model and model.Parent and shot then
+			CreatureHit.onHit(model, shot.dir, true)
+		end
+	end
+	if not shot then
+		-- no local prediction for this one (it came from Auto Tag or the queue was lost): do the basics
+		Reticle.hit(if crit then "Crit" else "Hit")
+		if model and model.Parent then
+			CreatureHit.onHit(model, nil, crit)
+			HealthRing.bump(model)
+		end
+		if not crit then
+			Sfx.cue(SND.hit, pos)
+		end
+	end
+end
+
+local function onShotResult(uid: string, result: string, drops: number, _paint: number, crit: boolean)
+	local q = shotsFor(uid)
+	local shot = table.remove(q, 1)
+	if result == "Dodged" or result == "Miss" then
+		if shot then
+			shot.missed = true
+			Effects.setMiss(shot.id)
+		end
+		if shot and not shot.landed then
+			-- show the word where the creature is now; the glob carries on into the world
+			applyResult(nil :: Shot?, uid, result, drops, crit)
+			return
+		end
+	end
+	if shot and not shot.landed then
+		shot.result = { result = result, drops = drops, crit = crit }
+		return
+	end
+	applyResult(shot, uid, result, drops, crit)
+end
+
+local function onPetShot(ownerUserId: number, fromPos: Vector3, uid: string, drops: number)
+	local model = uidModel[uid]
+	if not model or not model.Parent then
+		return
+	end
+	local id = Effects.shoot(fromPos, aimPointOf(model), colourOfUser(ownerUserId), true, model, true)
+	local mine = ownerUserId == player.UserId
+	Effects.onImpact(id, function(pos: Vector3?)
+		if not model.Parent then
+			return
+		end
+		CreatureHit.onHit(model, nil, false)
+		if mine then
+			HitNumbers.damage(pos or aimPointOf(model), drops, false, true)
+			HealthRing.bump(model)
+		end
+	end)
+end
+
+-------------------------------------------------------------------------------- creatures
+local function watchCreature(inst: Instance)
+	if not inst:IsA("Model") then
+		return
+	end
+	local model = inst :: Model
+	local uid0 = model:GetAttribute(A.Uid)
+	if type(uid0) == "string" then
+		uidModel[uid0] = model
 	end
 	-- flee cry: the server sets Fleeing when the creature starts fleeing (at most once per 3 s each)
 	model:GetAttributeChangedSignal(A.Fleeing):Connect(function()
@@ -258,40 +384,40 @@ local function watchCreature(model: Instance)
 		else
 			CreatureHit.setFleeing(model, false)
 		end
-		if model == aimModel then
-			refreshMeter()
+	end)
+	-- a dodge dash or a low-health burst: a puff of dust as it darts away
+	model:GetAttributeChangedSignal("Evade"):Connect(function()
+		local mode = model:GetAttribute("Evade")
+		if (mode == "Dash" or mode == "Burst") and model.Parent then
+			CreatureHit.fleePuff(model)
+			if mode == "Burst" then
+				local pr = model.PrimaryPart
+				if pr then
+					Sfx.play("creatureFlee", pr.Position, 0.6, 0.05)
+				end
+			end
 		end
 	end)
 	model:GetAttributeChangedSignal(A.Paint):Connect(function()
-		-- confirm a local shot: the server raised this creature's paint shortly after we fired
 		local paintNow = model:GetAttribute(A.Paint)
 		local uidNow = model:GetAttribute(A.Uid)
 		if type(paintNow) == "number" and type(uidNow) == "string" then
-			local pend = pendingHit[uidNow]
-			if pend and os.clock() - pend.at <= HIT_CONFIRM_WINDOW and paintNow > (lastPaintSeen[model] or 0) then
-				pendingHit[uidNow] = nil
-				Sfx.play("paintHit", pend.pos, 0.7, 0.05)
-				CreatureHit.onHit(model, pend.dir)
-			elseif paintNow > (lastPaintSeen[model] or 0) then
-				CreatureHit.onHit(model, nil) -- someone else's hit: flash only
+			-- someone else's hit (ours have their own feedback): a flash only
+			local mineRecently = os.clock() - (lastOwnShotAt[uidNow] or -10) < 1.5
+			if paintNow > (lastPaintSeen[model] or 0) + 1e-4 and not mineRecently then
+				CreatureHit.onHit(model, nil)
 			end
 			lastPaintSeen[model] = paintNow
 		end
-		updateHighlight(model)
-		if model == aimModel then
-			refreshMeter()
-		end
+		CreatureHit.refresh(model)
 	end)
 	model:GetAttributeChangedSignal("Revealed"):Connect(function()
-		updateHighlight(model)
-		if model == aimModel then
-			refreshMeter()
-		end
+		CreatureHit.refresh(model)
 	end)
 	model:GetAttributeChangedSignal(A.PaintedBy):Connect(function()
-		updateHighlight(model)
+		CreatureHit.refresh(model)
 	end)
-	updateHighlight(model)
+	CreatureHit.refresh(model)
 end
 
 -------------------------------------------------------------------------------- aiming
@@ -301,163 +427,300 @@ local function setAim(model: Model?, uid: string?, point: Vector3?)
 		aimUid = uid
 		aimModel = model
 		Events.client:emit(Events.Names.AimTargetChanged, { uid = uid })
-		refreshMeter()
+		HealthRing.setAimed(model)
+		track.model = model
+		track.vx, track.vy, track.vz = 0, 0, 0
+		if model and point then
+			track.pos, track.t = point, os.clock()
+		end
 	end
 end
 
-local function updateAim()
+-- Rebuilds the on-screen candidate list (every frame).
+local function gatherCandidates(): boolean
 	local cam = Workspace.CurrentCamera
 	local root = charRoot()
+	table.clear(lastCands)
+	table.clear(candInfo)
 	if not cam or not root then
-		setAim(nil, nil, nil)
-		return
+		return false
 	end
-	local ax, ay = aimScreenPoint().X, aimScreenPoint().Y
 	local range = rangeNow() + RANGE_PAD
 	local myId = player.UserId
-	local cands: { AimAssist.Candidate } = {}
-	local byUid: { [string]: { model: Model, point: Vector3 } } = {}
-
 	for _, inst in CollectionService:GetTagged(World.Tags.LiveCreature) do
 		local model = inst :: Model
 		local primary = model.PrimaryPart
 		local uid = model:GetAttribute(A.Uid)
 		if primary and type(uid) == "string" then
 			local reserved = model:GetAttribute(A.ReservedFor)
-			local revealed = model:GetAttribute("Revealed") == true
 			local paint = model:GetAttribute(A.Paint)
 			local island = model:GetAttribute(A.IslandId)
 			if
-				not revealed
+				model:GetAttribute("Revealed") ~= true
 				and (reserved == nil or reserved == 0 or reserved == myId)
 				and (type(paint) ~= "number" or paint < 1)
 				and (type(island) ~= "string" or StateView.islandUnlocked(island))
 			then
-				local point = aimPointOf(model, primary)
+				local point = aimPointOf(model)
 				local dist = (point - root.Position).Magnitude
 				if dist <= range then
 					local vp, onScreen = cam:WorldToViewportPoint(point)
 					if onScreen and vp.Z > 0 then
-						table.insert(cands, { uid = uid, sx = vp.X, sy = vp.Y, dist = dist })
-						byUid[uid] = { model = model, point = point }
+						table.insert(lastCands, { uid = uid, sx = vp.X, sy = vp.Y, dist = dist })
+						candInfo[uid] = { model = model, point = point }
 					end
 				end
 			end
 		end
 	end
+	return true
+end
 
-	local radius = AimAssist.radiusFor(lastKind, math.min(viewportSize().X, viewportSize().Y))
-	local best = AimAssist.pick(cands, ax, ay, radius, aimUid, STICKINESS)
+local function pickAt(p: Vector2, radius: number, currentUid: string?): Cand?
+	return AimAssist.pick(lastCands, p.X, p.Y, radius, currentUid, aimCfg().stickiness)
+end
+
+local function updateAim(dt: number)
+	if not gatherCandidates() then
+		setAim(nil, nil, nil)
+		return
+	end
+	aimScreen = aimScreenPoint()
+	local radius = AimAssist.radiusFromCfg(aimCfg(), minSide())
+	local best = pickAt(aimScreen, radius, aimUid)
 	if best then
-		local info = byUid[best.uid]
+		local info = candInfo[best.uid]
 		setAim(info.model, best.uid, info.point)
+		-- velocity for leading the shot
+		local now = os.clock()
+		local tdt = now - track.t
+		if tdt > 0.02 then
+			local p = info.point
+			track.vx = AimAssist.velocity(track.vx, track.pos.X, p.X, tdt, 0.35)
+			track.vy = AimAssist.velocity(track.vy, track.pos.Y, p.Y, tdt, 0.35)
+			track.vz = AimAssist.velocity(track.vz, track.pos.Z, p.Z, tdt, 0.35)
+			track.pos, track.t = p, now
+		end
 	else
 		setAim(nil, nil, nil)
+	end
+	-- the drawn reticle: magnetised towards the lock on touch and gamepad, eased so it glides
+	local target = aimScreen
+	if best then
+		local mx, my = AimAssist.magnet(aimScreen.X, aimScreen.Y, best.sx, best.sy, aimCfg().magnet)
+		target = Vector2.new(mx, my)
+	end
+	local dp = drawPos
+	if not dp or lastKind == "Mouse" then
+		drawPos = target
+	else
+		drawPos = dp:Lerp(target, math.min(1, dt * 22))
 	end
 end
 
 -------------------------------------------------------------------------------- firing
-local function fire()
+-- Camera ray through a screen point -> the world point under it (or a far point along the ray).
+local function worldPointAt(p: Vector2, range: number): Vector3?
 	local cam = Workspace.CurrentCamera
+	if not cam then
+		return nil
+	end
+	local ray = cam:ViewportPointToRay(p.X, p.Y)
+	local ex: { Instance } = {}
+	if player.Character then
+		table.insert(ex, player.Character)
+	end
+	local fx = Workspace:FindFirstChild("BlasterEffects")
+	if fx then
+		table.insert(ex, fx)
+	end
+	rayParams.FilterDescendantsInstances = ex
+	local reach = range + (cam.CFrame.Position - cam.Focus.Position).Magnitude + 10
+	local r = Workspace:Raycast(ray.Origin, ray.Direction * reach, rayParams)
+	return if r then r.Position else ray.Origin + ray.Direction * reach
+end
+
+-- One shot. tapAt: a touch tap fires once at that screen point instead of the current aim.
+local function fire(tapAt: Vector2?)
 	local origin = muzzlePosition()
-	local root = charRoot()
-	if not cam or not origin or not root then
+	if not origin or not charRoot() then
 		return
 	end
 	local range = rangeNow()
+	local model, uid, point = aimModel, aimUid, aimPointWorld
+	if tapAt then
+		local c = pickAt(tapAt, AimAssist.radiusFromCfg(AIM.Touch, minSide()), nil)
+		local info = c and candInfo[c.uid]
+		model, uid, point = if info then info.model else nil, if c then c.uid else nil, if info then info.point else nil
+	end
+
 	local dir: Vector3
-	local uid: string? = nil
 	local hitPos: Vector3
-	if aimPointWorld and aimUid then
-		dir = (aimPointWorld - origin).Unit
-		uid = aimUid
-		hitPos = aimPointWorld
+	if model and uid and point then
+		-- lead a moving creature by the glob's flight time, never past the server's cone
+		local target = point
+		if model == track.model then
+			local lx, ly, lz = AimAssist.lead(point.X, point.Y, point.Z, track.vx, track.vy, track.vz, origin.X, origin.Y, origin.Z, BL.projectileSpeed, BL.maxTravelSeconds)
+			local lead = Vector3.new(lx, ly, lz) - point
+			local maxLead = (point - origin).Magnitude * MAX_LEAD_TAN
+			if lead.Magnitude > maxLead and lead.Magnitude > 1e-3 then
+				lead = lead.Unit * maxLead
+			end
+			target = point + lead
+		end
+		dir = (target - origin).Unit
+		hitPos = target
 	else
-		local p = aimScreenPoint()
-		local ray = cam:ViewportPointToRay(p.X, p.Y)
-		dir = ((ray.Origin + ray.Direction * 300) - origin).Unit
+		uid, model = nil, nil
+		local wp = worldPointAt(tapAt or aimScreen, range) or (origin + Vector3.zAxis)
+		local base = (wp - origin)
+		base = if base.Magnitude > 1e-3 then base.Unit else Vector3.zAxis
+		local yaw, pitch = AimAssist.spreadAngles(BL.spreadDeg + bloom, rng:NextNumber(), rng:NextNumber())
+		dir = (CFrame.lookAt(Vector3.zero, base) * CFrame.Angles(pitch, yaw, 0)).LookVector
 		local ex: { Instance } = {}
 		if player.Character then
 			table.insert(ex, player.Character)
 		end
-		local live = Workspace:FindFirstChild(World.Folders.Creatures)
-		if live then
-			table.insert(ex, live)
+		local fx = Workspace:FindFirstChild("BlasterEffects")
+		if fx then
+			table.insert(ex, fx)
 		end
 		rayParams.FilterDescendantsInstances = ex
 		local r = Workspace:Raycast(origin, dir * range, rayParams)
 		hitPos = if r then r.Position else origin + dir * range
 	end
+
 	Net.send("FireShot", origin, dir, uid, Workspace:GetServerTimeNow())
-	Effects.shoot(origin, hitPos, paintColour(), uid ~= nil)
+	local id = Effects.shoot(origin, hitPos, paintColour(), uid ~= nil, model)
 	Effects.kick()
-	Sfx.play("blasterFire", nil, 0.6, 0.05)
-	Sfx.play("muzzlePop", nil, 0.6)
+	CameraKick.add(false)
+	Sfx.cue(SND.shoot)
+	Sfx.cue(SND.shootLayer)
+	bloom = AimAssist.bloomAfterShot(bloom, BL.bloomPerShotDeg, BL.bloomMaxDeg)
 	if uid then
-		-- the hit sound waits for the server: the target's Paint attribute rising (see watchCreature)
-		pendingHit[uid] = { at = os.clock(), pos = hitPos, dir = dir }
+		lastOwnShotAt[uid] = os.clock()
+		local shot: Shot = { id = id, at = os.clock(), dir = dir, model = model, landed = false, landPos = nil, missed = false, result = nil }
+		table.insert(shotsFor(uid), shot)
+		local shotUid = uid
+		Effects.onImpact(id, function(pos: Vector3?)
+			shot.landed = true
+			shot.landPos = pos
+			onPredictedLand(shot)
+			local r = shot.result
+			if r then
+				shot.result = nil
+				applyResult(shot, shotUid, r.result, r.drops, r.crit)
+			end
+		end)
 	end
 end
 
-local function onRender()
+local function updateReticle()
+	local show = enabled and alive()
+	Reticle.setVisible(show)
+	Reticle.setTouchMode(lastKind == "Touch")
+	-- the reticle replaces the arrow on PC while the blaster is live (menus give the arrow back)
+	local hideIcon = show and lastKind == "Mouse" and not mouseLocked()
+	if hideIcon ~= mouseIconHidden then
+		mouseIconHidden = hideIcon
+		UserInputService.MouseIconEnabled = not hideIcon
+	end
+	if show then
+		local dp = drawPos or aimScreen
+		local cam = Workspace.CurrentCamera
+		local pxPerDeg = if cam then viewportSize().Y / math.max(1, cam.FieldOfView) else 10
+		Reticle.update(dp.X, dp.Y, aimModel ~= nil, Effects.colour3(paintColour()), (BL.spreadDeg + bloom) * pxPerDeg * 0.5)
+	end
+end
+
+local function onRender(dt: number)
 	if not enabled then
+		updateReticle()
 		return
 	end
 	-- the engine's own button state and the touch object's state beat our flags
 	if mouseHeld and not HeldGuard.mouseStillHeld(mouseHeld, UserInputService:IsMouseButtonPressed(Enum.UserInputType.MouseButton1)) then
 		mouseHeld = false
 	end
-	local ti = touchInput
-	if ti and HeldGuard.stateFinished(ti.UserInputState.Name) then
-		touchInput = nil
+	local wt = worldTouch
+	if wt and HeldGuard.stateFinished(wt.UserInputState.Name) then
+		worldTouch = nil
 	end
-	if HeldGuard.touchIdleExpired(touchInput ~= nil, lastInputAt, os.clock()) then
+	if HeldGuard.touchIdleExpired(worldTouch ~= nil, lastInputAt, os.clock()) then
 		releaseAll(HeldGuard.Reasons.Idle)
 	end
-	updateAim()
-	if wantsToFire() then
+	for input in pendingTouches do
+		if HeldGuard.stateFinished(input.UserInputState.Name) then
+			pendingTouches[input] = nil
+		end
+	end
+	updateAim(dt)
+	local firing = wantsToFire() and alive()
+	if firing then
 		local now = os.clock()
 		if now >= nextFireAt then
 			nextFireAt = now + AimAssist.fireInterval(fireRateNow())
-			fire()
+			fire(nil)
 		end
+	else
+		bloom = AimAssist.bloomRecover(bloom, dt, BL.bloomRecoverPerSecond)
 	end
+	updateReticle()
 end
 
 -------------------------------------------------------------------------------- input
 local function onInputBegan(input: InputObject, processed: boolean)
 	lastInputAt = os.clock()
+	local t = input.UserInputType
+	if t == Enum.UserInputType.Touch then
+		lastKind = "Touch"
+	elseif (t == Enum.UserInputType.MouseButton1 or t == Enum.UserInputType.Keyboard) and UserInputService.MouseEnabled then
+		lastKind = "Mouse" -- phones can report emulated mouse events: only a real mouse switches modes
+	elseif string.sub(t.Name, 1, 7) == "Gamepad" then
+		lastKind = "Gamepad"
+	end
 	if processed then
-		-- a GUI took this press (a button, a panel, the jump pad): any hold is over, its release may not reach us
-		local ut = input.UserInputType
-		if (ut == Enum.UserInputType.MouseButton1 or ut == Enum.UserInputType.Touch) and HeldGuard.pressClearsHold(processed) then
-			releaseAll(HeldGuard.Reasons.Gui)
+		-- a GUI took this press (a button, a panel, the jump pad, the fire button): any world hold is over,
+		-- its release may not reach us. The fire button tracks its own hold.
+		if (t == Enum.UserInputType.MouseButton1 or t == Enum.UserInputType.Touch) and HeldGuard.pressClearsHold(processed) then
+			mouseHeld, worldTouch = false, nil
 		end
 		return
 	end
 	if not enabled then
 		return
 	end
-	local t = input.UserInputType
 	if t == Enum.UserInputType.MouseButton1 then
 		mouseHeld = true
-		lastKind = "Mouse"
 	elseif t == Enum.UserInputType.Touch then
-		if not touchInput then
-			touchInput = input
-			touchPos = Vector2.new(input.Position.X, input.Position.Y) + GuiService:GetGuiInset()
+		local pos = touchPos(input)
+		-- a press that starts on a creature paints it; anything else may be a camera drag or a tap
+		gatherCandidates()
+		local onCreature = pickAt(pos, AIM.touchStartRadiusFrac * minSide(), nil) ~= nil
+		if onCreature and not worldTouch then
+			worldTouch = input
+			worldTouchPos = pos
+		else
+			pendingTouches[input] = { t0 = os.clock(), start = pos, pos = pos, moved = 0 }
 		end
-		lastKind = "Touch"
 	elseif input.KeyCode == Enum.KeyCode.ButtonR2 then
 		padHeld = true
-		lastKind = "Gamepad"
 	end
 end
 
 local function onInputChanged(input: InputObject, _processed: boolean)
 	lastInputAt = os.clock()
-	if input == touchInput then
-		touchPos = Vector2.new(input.Position.X, input.Position.Y) + GuiService:GetGuiInset()
+	if input.UserInputType == Enum.UserInputType.MouseMovement and lastKind ~= "Mouse" and UserInputService.MouseEnabled and not worldTouch then
+		lastKind = "Mouse"
+	end
+	if input == worldTouch then
+		worldTouchPos = touchPos(input)
+	else
+		local p = pendingTouches[input]
+		if p then
+			p.pos = touchPos(input)
+			p.moved = math.max(p.moved, (p.pos - p.start).Magnitude)
+		end
 	end
 end
 
@@ -466,10 +729,21 @@ local function onInputEnded(input: InputObject, _processed: boolean)
 	local t = input.UserInputType
 	if t == Enum.UserInputType.MouseButton1 then
 		mouseHeld = false
-	elseif input == touchInput then
-		touchInput = nil
+	elseif input == worldTouch then
+		worldTouch = nil
 	elseif input.KeyCode == Enum.KeyCode.ButtonR2 then
 		padHeld = false
+	else
+		local p = pendingTouches[input]
+		if p then
+			pendingTouches[input] = nil
+			local kind = AimAssist.classifyTouch(false, os.clock() - p.t0, p.moved, AIM.tapMaxSeconds, AIM.tapMaxMovePx)
+			if kind == "Tap" and enabled and alive() and os.clock() >= nextFireAt then
+				nextFireAt = os.clock() + AimAssist.fireInterval(fireRateNow())
+				gatherCandidates()
+				fire(p.pos)
+			end
+		end
 	end
 end
 
@@ -513,6 +787,7 @@ function BlasterController.setEnabled(value: boolean)
 		releaseAll(HeldGuard.Reasons.Released)
 		setAim(nil, nil, nil)
 	end
+	updateReticle()
 end
 
 function BlasterController.getAimTarget(): Model?
@@ -531,6 +806,7 @@ function BlasterController.start()
 	started = true
 	StateView.start()
 	Effects.start()
+	Effects.setTargetResolver(aimPointOf)
 	PoseSmoother.start()
 	RingPulse.start()
 	FlockFx.start()
@@ -539,6 +815,12 @@ function BlasterController.start()
 	CreatureHit.setColourResolver(paintColourOf)
 	CreatureHit.start()
 	BubbleFx.start()
+	Reticle.start()
+	HitNumbers.start()
+	HealthRing.setColourResolver(paintColourOf)
+	HealthRing.start()
+	CameraKick.start()
+	CombatLink.start(onShotResult, onPetShot)
 
 	UserInputService.InputBegan:Connect(onInputBegan)
 	UserInputService.InputChanged:Connect(onInputChanged)
@@ -574,7 +856,7 @@ function BlasterController.start()
 		if shooterUserId ~= player.UserId then
 			Effects.shoot(origin, hitPos, colour, hit)
 			if hit then
-				Sfx.play("paintHit", hitPos, 0.7, 0.05)
+				Sfx.play("paintHit", hitPos, 0.5, 0.05)
 			end
 		end
 	end)
@@ -587,6 +869,17 @@ function BlasterController.start()
 		if inst:IsA("Model") then
 			if inst == aimModel then
 				setAim(nil, nil, nil)
+			end
+			local uid = inst:GetAttribute(A.Uid)
+			if type(uid) == "string" and uidModel[uid] == inst then
+				-- keep the model a moment so a late ShotResult ("Tamed") can still place its number
+				task.delay(3, function()
+					if uidModel[uid] == inst then
+						uidModel[uid] = nil
+						ownShots[uid] = nil
+						lastOwnShotAt[uid] = nil
+					end
+				end)
 			end
 		end
 	end)

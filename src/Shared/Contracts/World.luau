@@ -113,9 +113,10 @@ World.CreatureAttributes = {
 	StageId = "StageId", -- string, the stage it spawned on (income scale and toughness come from it)
 	Alpha = "Alpha", -- boolean, a stage Alpha (reserved, x1.6 scale, hp x Config.Combat.alpha.hpMultiplier)
 	-- pass 4
-	MaxPaint = "MaxPaint", -- number: the creature's hp in paint (Config.Combat); Paint stays the 0..1 fraction
-	Evasion = "Evasion", -- string: the Config.Combat.evasion tier it uses
-	Escaping = "Escaping", -- boolean: giving up (Config.Combat.evasion escapeSeconds); the client plays the leave FX
+	MaxHp = "MaxHp", -- number: full bar in hp units (hits at damage 1; Config.Combat.hp); Paint stays the 0..1 fraction
+	EvasionTier = "EvasionTier", -- integer 0..Config.Combat.evasion.maxTier
+	Evade = "Evade", -- string "None" | the current evasion move (dash, burst): client FX, written only on change
+	DodgeAt = "DodgeAt", -- number: workspace:GetServerTimeNow() of the last dodge (client plays the puff once per change)
 }
 
 -- Player attributes (server sets on the Player instance, for quick reads by any script)
@@ -134,6 +135,10 @@ World.PlayerAttributes = {
 	Level = "Level", -- integer, PlayerData.level (overhead tag, leaderboards)
 	TeamPower = "TeamPower", -- integer, summed power of the equipped pets
 }
+-- Feature locks (ui/motion4 Locks): the server sets one player attribute per Config.Unlocks feature, named
+-- UnlockAttributePrefix .. featureId, to true (open) or the requirement text Logic/Design4.unlockAttribute builds
+-- ("Stage:Meadow_08", "Level:3", "Tames:1"). Set them all before DataReady so no lock flickers on join.
+World.UnlockAttributePrefix = "Unlock_"
 
 -- Attributes on kit pieces placed by BuildStages (tag KitPiece)
 World.KitAttributes = {

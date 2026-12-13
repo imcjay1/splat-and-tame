@@ -95,6 +95,31 @@ t.test("the constants PlayerData mirrors match Config", function()
 	end
 end)
 
+t.test("combat: Config.Combat is the one source of creature hp, and the design's hits hold", function()
+	local want = { Common = 4, Uncommon = 7, Rare = 14, Epic = 24, Legendary = 45 }
+	for _, r in C.Rarities do
+		if want[r.id] then
+			t.near(r.hitsToTame * C.Combat.hp.hpMultiplier[r.id], want[r.id], 1e-9, r.id)
+		end
+	end
+	-- 7 pets at the fastest attack speed still fit the combat pipeline's pet rate limit
+	local a = C.PetPower.attack
+	t.ok(a.attackSeconds / (1 + a.maxAttackSpeedBonus) / 7 >= C.Combat.pets.minIntervalPerOwner)
+	t.ok(a.attackSeconds > 1 / 2.5, "a pet attacks less often than the starting blaster fires")
+	t.ok(string.find(errorsWith(function(c) c.PetPower.attack.attackSeconds = 1 end), "combat limit", 1, true))
+	-- every combat stat the tree feeds through registerStatProvider is one the pipeline has, or is listed as pending
+	local direct = { PaintDamage = true, FireRate = true, Range = true, CritChance = true, CritDamage = true }
+	local pending = {}
+	for _, s in C.StatTree.pendingCombatStats do
+		pending[s] = true
+	end
+	for _, n in C.StatTree.nodes do
+		if n.branch == "Blaster" or n.stat == "TamePower" or n.stat == "AlphaDamage" then
+			t.ok(direct[n.stat] or pending[n.stat], n.id .. " stat " .. n.stat)
+		end
+	end
+end)
+
 t.test("the +2 pet slot pass is kept", function()
 	t.eq(C.Pets.passSlots, 2); t.eq(C.Pets.passProductId, "PetSlots")
 	local found = false
@@ -105,7 +130,7 @@ t.test("the +2 pet slot pass is kept", function()
 		end
 	end
 	t.ok(found)
-	t.eq(C.Combat.pet.maxAttackers, C.Pets.slotsMax + C.Pets.passSlots)
+	t.eq(C.Pets.slotsMax + C.Pets.passSlots, 7)
 end)
 
 t.test("gates: the first-session curve and real requirements", function()
@@ -165,10 +190,10 @@ t.test("remotes and events of pass 4 exist with limits", function()
 		t.ok(r ~= nil, name)
 		t.eq(r.dir, "C2S", name); t.ok(r.limit ~= nil and r.limit.perSecond > 0 and r.limit.burst >= 1, name .. " limit")
 	end
-	for _, name in { "XpGained", "LevelUp", "PetAttackFx", "OfflineSummary", "OnboardingStep", "FeatureUnlocked", "RushOffer", "TreeState" } do
+	for _, name in { "XpGained", "LevelUp", "ShotResult", "PetShotFx", "OfflineSummary", "OnboardingStep", "FeatureUnlocked", "RushOffer", "TreeState" } do
 		t.ok(Remotes[name] ~= nil and Remotes[name].dir == "S2C", name)
 	end
-	t.eq(Remotes.PetAttackFx.kind, "Unreliable")
+	t.eq(Remotes.PetShotFx.kind, "Unreliable"); t.eq(Remotes.ShotResult.kind, "Event")
 	for _, name in { "PlayerXpGained", "PlayerLevelUp", "PetUpgraded", "PetFused", "PetHit", "NodeBought", "TreeRespec", "TreeStatsChanged", "FeatureUnlocked", "OnboardingAdvanced", "MilestoneClaimed", "StreakChanged", "RushFinished", "CopiesChanged", "CollectToast", "CelebrationQueued" } do
 		t.eq(Events.Names[name], name)
 		Events.Bus.new():emit(name, {})
@@ -176,7 +201,8 @@ t.test("remotes and events of pass 4 exist with limits", function()
 	for _, reason in { "PetUpgrade", "Fuse", "Respec", "Milestone", "Rush" } do
 		t.eq(Events.CoinReason[reason], reason)
 	end
-	t.ok(World.Tags.FusionForge and World.Tags.FeatureLock and World.Tags.OnboardingTarget and World.CreatureAttributes.MaxPaint and World.PlayerAttributes.Level)
+	t.ok(World.Tags.FusionForge and World.Tags.FeatureLock and World.Tags.OnboardingTarget and World.CreatureAttributes.MaxHp and World.CreatureAttributes.EvasionTier and World.CreatureAttributes.Evade and World.CreatureAttributes.DodgeAt and World.PlayerAttributes.Level)
+	t.eq(World.UnlockAttributePrefix, "Unlock_")
 end)
 
 return t.finish()

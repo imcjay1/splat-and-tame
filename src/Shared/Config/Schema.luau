@@ -69,22 +69,28 @@ function Schema.validatePass4(c: Config, err: (string, ...any) -> ())
 		finishIds[f.id] = true
 	end
 	-- Combat
+	-- Combat.luau is owned by Creatures and combat (tests/combat_config.spec.luau pins its shape); here only what
+	-- the design depends on: hits strictly rise with rarity, and the pets' own rate fits inside the combat limits.
 	local lastHp = 0
-	for _, rid in P4_SPAWN do
-		local hp = combat.rarityHp[rid]
-		if type(hp) ~= "number" or hp <= lastHp then
-			err("Combat.rarityHp: %s must be above the rarity below it", rid)
-		end
-		lastHp = hp or lastHp
-		if combat.evasion[rid] == nil then
-			err("Combat.evasion: missing %s", rid)
+	for _, r in c.Rarities do
+		if P4_RANK[r.id] <= 5 then
+			local hp = r.hitsToTame * (combat.hp.hpMultiplier[r.id] or 0)
+			if hp <= lastHp then
+				err("Combat.hp: %s must take more hits than the rarity below it", r.id)
+			end
+			lastHp = hp
 		end
 	end
-	if combat.fireRateCap > 12 then
-		err("Combat.fireRateCap: above the FireShot rate limit")
+	if combat.blaster.caps.fireRate > 12 then
+		err("Combat.blaster.caps.fireRate: above the FireShot rate limit")
 	end
-	if not (combat.pet.hitShare > 0 and combat.pet.hitShare * combat.pet.maxAttackers / combat.pet.attackSeconds < 1.5) then
-		err("Combat.pet: pets together must stay under 1.5 player hits a second")
+	local attack = pet.attack
+	local slots = c.Pets.slotsMax + c.Pets.passSlots
+	if not (attack.hitShare > 0 and attack.attackSeconds / (1 + attack.maxAttackSpeedBonus) / slots >= combat.pets.minIntervalPerOwner) then
+		err("PetPower.attack: %d pets at full attack speed must fit the combat limit of one pet hit per %s s", slots, tostring(combat.pets.minIntervalPerOwner))
+	end
+	if attack.hitShare * slots / attack.attackSeconds >= 1.5 then
+		err("PetPower.attack: pets together must stay under 1.5 player hits a second")
 	end
 	-- RarityTables: sums, monotone odds, ceilings
 	local prev: any = nil
@@ -264,11 +270,6 @@ function Schema.validatePass4(c: Config, err: (string, ...any) -> ())
 			err("Retention.streak.tiers: days must rise")
 		end
 		lastDays = tier.days
-	end
-	for finish in ret.collect.variantMinCinematic do
-		if not finishIds[finish] then
-			err("Retention.collect: %s is not a FinishId", finish)
-		end
 	end
 	-- Unlocks and Onboarding
 	local unlockIds: { [string]: boolean } = {}

@@ -70,12 +70,27 @@ end)
 
 t.test("the Motion and Ui entry points other builders rely on still exist", function()
 	local m = defs.Motion
-	for _, n in { "pop", "punch", "breathe", "shine", "rays", "countTo", "loop", "shake", "floatText", "flash", "confetti", "tween", "cancelAll", "scaleOf", "press", "badge", "closeInstant" } do
+	for _, n in { "pop", "punch", "breathe", "shine", "rays", "countTo", "loop", "shake", "floatText", "flash", "confetti", "tween", "cancelAll", "scaleOf", "press", "badge", "closeInstant",
+		-- pass 4 (docs/ui_motion_api.md): wave 2 builders code against these
+		"spring", "popIn", "entrance", "swap", "squash", "isSquashing", "flyTo", "flyFrom", "flyFromWorld", "effects", "stagger", "open", "close" } do
 		t.ok(m[n] == true, "Motion." .. n)
 	end
 	local u = defs.UiKit
 	for _, n in { "surface", "button", "text", "icon", "prompt", "fitLine", "slice", "badge", "chip", "progress" } do
 		t.ok(u[n] == true, "Ui." .. n)
+	end
+end)
+
+t.test("pass 4 modules keep the entry points the wave 2 builders were given", function()
+	local want: { [string]: { string } } = {
+		Locks = { "bind", "guard", "set", "setResolver", "refresh", "isLocked", "onChanged", "text" },
+		Notify = { "toast", "text", "popup", "cancelPopup", "side", "offlineEarnings", "levelUp", "pending", "init", "applyLayout" },
+		Toasts = { "show", "showText", "showCollect", "showCode", "setPaused", "setPanelOpen" },
+	}
+	for mod, list in want do
+		for _, n in list do
+			t.ok(defs[mod] ~= nil and defs[mod][n] == true, mod .. "." .. n)
+		end
 	end
 end)
 

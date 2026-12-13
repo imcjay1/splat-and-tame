@@ -282,6 +282,8 @@ Rules:
 - Motions on the same instance and property replace each other (the newer wins, the older is cancelled without snapping).
 - Motion owns exactly one `RenderStepped` connection (springs, countTo, flyTo, confetti, visibility checks). No other UI file adds per-motion connections.
 
+Pass 4 (13 Dec) additions: springs by preset or `{ stiffness, damping }`, squash and stretch on press, `popIn`, `entrance`, `swap`, `flyFrom`, `flyFromWorld`, `effects`, plus the lock component (`Locks`), the notification stack (`Notify`) and the first-time collect rule (`CollectRule`). The builder-facing reference is `docs/ui_motion_api.md`.
+
 ### 2.5 Performance rules
 
 - Concurrent tween cap (TweenService tweens plus driver motions): phone 48, tablet 64, desktop 96. When the cap is hit, cosmetic loops (`breathe`, `shine`, badge idle) are skipped first. A new one-shot motion snaps to its end values instead of animating. `Motion.activeCount()` exposes the count for tests and DevChecks.

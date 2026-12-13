@@ -400,12 +400,19 @@ local Remotes: { [string]: RemoteSpec } = {
 		owner = "Economy",
 		notes = "The level-up moment. points = unspent skill points now. rewards: list of { kind = 'Egg' | 'LuckBoost', eggId?, minutes? } (Config.Progression.levelRewards). One per level gained, in order.",
 	},
-	PetAttackFx = {
+	ShotResult = {
+		kind = "Event",
+		dir = "S2C",
+		args = { { name = "uid", type = "string" }, { name = "result", type = "string" }, { name = "drops", type = "integer" }, { name = "paint", type = "number" }, { name = "crit", type = "boolean" } },
+		owner = "Creatures",
+		notes = "To the shooter only, once per shot that reached the server. result: Hit | Crit | Dodged | Miss | Tamed. drops = the damage number shown (Config.Combat.hp.dropsPerHp per hp), paint = the bar after the hit (0..1). Moved here from ReplicatedStorage.CombatNet (combat/feel4): the orchestrator switches Server/Creatures/CombatNet and Client/Blaster/CombatLink to Net when it wires this.",
+	},
+	PetShotFx = {
 		kind = "Unreliable",
 		dir = "S2C",
-		args = { { name = "ownerUserId", type = "integer" }, { name = "petUid", type = "string" }, { name = "targetUid", type = "string" }, { name = "crit", type = "boolean" } },
-		owner = "Pets",
-		notes = "To clients within Config.Pets.renderRadius of the owner. Cosmetic: the pet lunges and a small splat lands on the target. The paint itself is applied on the server through CreatureService.applyPetHit.",
+		args = { { name = "ownerUserId", type = "integer" }, { name = "fromPos", type = "Vector3" }, { name = "uid", type = "string" }, { name = "drops", type = "integer" } },
+		owner = "Creatures",
+		notes = "To all clients when a pet hit lands (CombatService.applyDamage kind 'pet' with opts.fromPos). Cosmetic: the pet's lunge, the paint blob and the small number. Also from CombatNet, same move.",
 	},
 	OfflineSummary = {
 		kind = "Event",

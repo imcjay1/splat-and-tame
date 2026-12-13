@@ -154,10 +154,15 @@ Services.PetService = {
 Services.CreatureService = {
 	"spawnReservedNear(player: Player, rarityWeights: { [RarityId]: number }, source: 'Lure' | 'Pity' | 'FirstTame')",
 	"getFlockState() -> { phase: string, phaseEndsAt: number, nextFlockAt: number }",
-	-- pass 4 (owner: combat/feel4). Pets server calls these; it never touches creature state itself.
-	"applyPetHit(player: Player, petUid: CreatureUid, targetUid: CreatureUid, paint: number) -> boolean -- adds paint for the owner as if they had hit; false when the target is gone, reserved for another player or out of Config.Combat.pet.range",
-	"getPetTarget(player: Player) -> CreatureUid? -- the creature the player last hit within Config.Combat.pet.targetMemorySeconds, if it is still alive and in range",
-	"getHitPaint(player: Player) -> number -- the player's paint per hit right now, before crit (stand x tree x pets x perk)",
+}
+
+-- pass 4. ServerScriptService.Server.Creatures.CombatService (owner: Creatures and combat, merged from combat/feel4).
+-- The one path for every source of damage on a wild creature.
+Services.CombatService = {
+	"applyDamage(source: Player, creature: Model | CreatureUid, amount: number, kind: 'pet' | 'blaster' | 'other'?, opts: { fromPos: Vector3?, crit: boolean?, canDodge: boolean? }?) -> { ok: boolean, code: string, drops: number?, paint: number?, tamed: boolean? } -- codes Ok | Tamed | NoCreature | NotAllowed | TooFar | RateLimited | Invalid | NotReady. Pet hits: Config.Combat.pets limits",
+	"getStats(player: Player) -> { damage, fireRate, range, critChance, critMultiplier } -- upgrades + providers, clamped to Config.Combat.blaster.caps",
+	"registerStatProvider(name: string, fn: (player) -> { [stat]: { flat: number?, percent: number? } }?) -- stat = (base + flat) x (1 + percent); percents from all providers add. Names in use: 'StatTree' (stat tree builder), 'Pets' (pets server), 'Perks' (econ4: rebirth Paint perk)",
+	"onDamaged(fn: (info: { player, uid, creatureId, rarity, kind, damage, crit, paint, tamed }) -> ()) -> disconnect -- quests, pet XP, the pet target (kind 'blaster' = the owner's own hit), onboarding PetHit (kind 'pet')",
 }
 
 -- pass 4. ServerScriptService.Server.StatTree.StatTreeService (owner: stat tree builder)

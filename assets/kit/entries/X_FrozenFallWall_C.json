@@ -229,18 +229,18 @@
   "collisionMode": "kit",
   "collisionLimit": 12,
   "geometryHash": "9432f96a23418d97",
-  "glbHash": "cdb8cb7ac91ff44b",
+  "glbHash": "8ee2614432c6be98",
   "textureHash": {
-    "crystal_a": "c04fbf1b794e3a3f",
-    "crystal_ab": "04ec5b99816c7991",
-    "crystal_b": "22715646b36ed6e8",
-    "crystal_bb": "38263835e771cce6",
-    "crystal_c": "a6d282c979852266",
-    "crystal_cb": "675980d0e47b4576",
-    "crystal_d": "cc29d14c53657d67",
-    "crystal_db": "655556cf9258148d",
-    "crystal_e": "5a6b57abcd004177",
-    "crystal_eb": "6258934c2bc1707a"
+    "crystal_a": "519dcf8ade588a50",
+    "crystal_ab": "1e1c07deb6c72ce8",
+    "crystal_b": "6daf51d70130058a",
+    "crystal_bb": "1e2f5b4c1a7c7c14",
+    "crystal_c": "d1584f95c4e8c76b",
+    "crystal_cb": "63e0430ef3449347",
+    "crystal_d": "bde9877669019340",
+    "crystal_db": "d8cfd356f6cde9e0",
+    "crystal_e": "27ce6f3e460138cb",
+    "crystal_eb": "9e79c440b3973a67"
   },
   "spec": {},
   "sockets": null,
@@ -258,9 +258,9 @@
     "texture:crystal_eb": "assets/kit/textures/X_FrozenFallWall_C__crystal_eb.png"
   },
   "timings": {
-    "build": 0.111,
-    "mesh": 0.048,
-    "bake": 0.685,
+    "build": 0.24,
+    "mesh": 0.117,
+    "bake": 1.982,
     "render": 0.0
   }
 }

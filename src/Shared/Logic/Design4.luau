@@ -28,22 +28,15 @@ function Design4.bandFor(tables: any, islandId: string, stageIndex: number): any
 end
 
 ------------------------------------------------------------------------ combat
-function Design4.creatureHp(combat: any, rarity: string, toughness: number, isAlpha: boolean?, isFlock: boolean?): number
-	local hp = (combat.rarityHp[rarity] or combat.rarityHp.Common) * math.max(1, num(toughness, 1))
-	if isAlpha then
-		hp *= combat.alpha.hpMultiplier
-	end
-	if isFlock then
-		hp *= combat.flock.hpMultiplier
-	end
-	return hp
+-- Creature health is Server/Creatures/CombatMath (Config.Combat.hp); this module only prices a pet's attack.
+-- ownerDamage = CombatService.getStats(owner).damage. attack = Config.PetPower.attack.
+function Design4.petHitDamage(attack: any, ownerDamage: number, rarity: string, star: number, treePetDamage: number): number
+	return attack.hitShare * math.max(0, num(ownerDamage, 0)) * (attack.rarityAttack[rarity] or 1) * (1 + attack.starAttack * math.max(0, num(star, 0)))
+		* (1 + math.max(0, num(treePetDamage, 0)))
 end
 
--- Paint one pet attack applies, from the owner's paint per hit.
-function Design4.petHitPaint(combat: any, ownerHitPaint: number, rarity: string, star: number, treePetDamage: number): number
-	local p = combat.pet
-	return p.hitShare * math.max(0, num(ownerHitPaint, 0)) * (p.rarityAttack[rarity] or 1) * (1 + p.starAttack * math.max(0, num(star, 0)))
-		* (1 + math.max(0, num(treePetDamage, 0)))
+function Design4.petAttackSeconds(attack: any, treePetAttackSpeed: number): number
+	return attack.attackSeconds / (1 + math.clamp(num(treePetAttackSpeed, 0), 0, attack.maxAttackSpeedBonus))
 end
 
 ------------------------------------------------------------------------ pets
@@ -250,15 +243,19 @@ function Design4.nextLocked(unlocks: { any }, highestStage: number, level: numbe
 	return nil
 end
 
------------------------------------------------------------------------- collect presentation
-function Design4.presentation(collect: any, rarity: string, finish: string, isNewSpecies: boolean, isNewVariant: boolean): string
-	if isNewSpecies or collect.alwaysReveal[rarity] == true then
-		return "Reveal"
+-- Value of the player attribute "Unlock_<featureId>" the UI locks read (UI/LockModel.parse): true when open,
+-- else "Tames:N", "Level:N" or "Stage:<StageId>" for the first rule that is not met. stageIdByOrder[order] = StageId.
+function Design4.unlockAttribute(feature: any, highestStage: number, level: number, tames: number, stageIdByOrder: { [number]: string }): any
+	if feature.tames ~= nil and tames < feature.tames then
+		return "Tames:" .. tostring(feature.tames)
 	end
-	if isNewVariant and collect.variantMinCinematic[finish] ~= nil then
-		return "Reveal"
+	if feature.level ~= nil and level < feature.level then
+		return "Level:" .. tostring(feature.level)
 	end
-	return "Toast"
+	if feature.stage ~= nil and highestStage < feature.stage then
+		return "Stage:" .. (stageIdByOrder[feature.stage] or tostring(feature.stage))
+	end
+	return true
 end
 
 ------------------------------------------------------------------------ retention

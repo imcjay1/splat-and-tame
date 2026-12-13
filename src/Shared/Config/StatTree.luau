@@ -5,7 +5,7 @@
 -- (the capstones, row 6, are gated by island progress), and the feature StatTree is unlocked (Config.Unlocks).
 -- Effects add up per stat: total[stat] = sum of perRank x ranks. Stats (all fractions unless noted):
 --   PaintDamage, FireRate, Range, CritChance, CritDamage, Splash (share of a hit that also paints creatures within
---   splashRadius studs), TamePower (damage to Rare and above), FleeSlow, PaintHold (slower paint decay), EscapeTime,
+--   splashRadius studs), TamePower (damage to Rare and above), FleeSlow, PaintHold (slower paint decay), DodgeDown (creatures dodge less),
 --   AlphaDamage, PlayerXp, SecondVariantRoll (flag: Legendary and above roll the variant twice, best kept), Coins,
 --   Luck, ShinyLuck, OfflineRate (added to Retention.offline.rate), OfflineHours (hours added to the cap),
 --   RewardCoins (chest, quest and first-entry coins), PetBoost, PetDamage, PetXp, PetAttackSpeed, PetRange,
@@ -13,6 +13,11 @@
 -- The whole tree costs 259 points; a level 50 player with 2 rebirths and 3 summits holds 59, so a build is a
 -- choice, never a checklist. The walk-up stands stay: stands are the COIN sink, the tree is the POINT sink, and the
 -- tree multiplies what the stands give. Rebirth never touches the tree.
+-- Combat stats reach the blaster through CombatService.registerStatProvider("StatTree", fn), where
+--   stat = (base + flat) x (1 + percent) and percents from every provider ADD: PaintDamage -> damage.percent,
+--   FireRate -> fireRate.percent, Range -> range.percent, CritChance -> critChance.flat, CritDamage -> critMultiplier.flat.
+-- TamePower, AlphaDamage, Splash, FleeSlow, PaintHold and DodgeDown need the combat pipeline to read them per target
+-- (the combat follow-up in the design doc, section 10); until then those nodes show "Coming soon" and cannot be bought.
 -- row and col place the node in its branch panel (row 1 at the top, col 1 to 3).
 
 export type Node = {
@@ -32,6 +37,7 @@ export type Node = {
 local StatTree = {
 	branches = { "Blaster", "Taming", "Fortune", "Companion" },
 	splashRadius = 8,
+	pendingCombatStats = { "TamePower", "AlphaDamage", "Splash", "FleeSlow", "PaintHold", "DodgeDown" },
 	-- Respec refunds every point. The first is free; after that it costs gateFraction x the next gate's coins
 	-- (never below minCoins) and can be done once per cooldownSeconds.
 	respec = { freeCount = 1, gateFraction = 0.10, minCoins = 500, cooldownSeconds = 600 },
@@ -51,7 +57,7 @@ local StatTree = {
 		{ id = "QuickStudy", branch = "Taming", row = 3, col = 1, maxRank = 5, cost = 1, stat = "PlayerXp", perRank = 0.04, requires = { "Lasso" }, level = 8, stage = 0 },
 		{ id = "AlphaHunter", branch = "Taming", row = 3, col = 3, maxRank = 5, cost = 2, stat = "AlphaDamage", perRank = 0.1, requires = { "StickyPaint" }, level = 12, stage = 0 },
 		{ id = "Tracker", branch = "Taming", row = 4, col = 1, maxRank = 5, cost = 2, stat = "TamePower", perRank = 0.08, requires = { "QuickStudy" }, level = 16, stage = 0 },
-		{ id = "Patience", branch = "Taming", row = 4, col = 3, maxRank = 5, cost = 2, stat = "EscapeTime", perRank = 0.1, requires = { "AlphaHunter" }, level = 20, stage = 0 },
+		{ id = "Patience", branch = "Taming", row = 4, col = 3, maxRank = 5, cost = 2, stat = "DodgeDown", perRank = 0.04, requires = { "AlphaHunter" }, level = 20, stage = 0 },
 		{ id = "Scholar", branch = "Taming", row = 5, col = 2, maxRank = 5, cost = 2, stat = "PlayerXp", perRank = 0.04, requires = { "Tracker" }, level = 26, stage = 0 },
 		{ id = "MasterTamer", branch = "Taming", row = 6, col = 2, maxRank = 1, cost = 5, stat = "SecondVariantRoll", perRank = 1, requires = { "Patience", "Scholar" }, level = 0, stage = 40 },
 		{ id = "CoinSense", branch = "Fortune", row = 1, col = 2, maxRank = 5, cost = 1, stat = "Coins", perRank = 0.04, requires = {}, level = 0, stage = 0 },

@@ -62,13 +62,12 @@ export type TameResult = {
 	oddsOneIn: number, -- shown on the banner, after luck, rounded
 	luckMultiplier: number, -- luck that applied to this roll
 	isNewToIndex: boolean,
+	isNewFinish: boolean?, -- pass 4: first time the player gets this finish (variant) of the creature; false for "None"
 	penFull: boolean, -- true: creature was not added to the pen (see Economy rules)
 	incomePerSecond: number, -- this creature's contribution
 	source: "Tag" | "Egg" | "Flock" | "Lure" | "Pity" | "Alpha", -- chests pay coins only, never a TameResult
 	-- pass 4 (optional so older senders still type-check; Economy fills all of them):
-	presentation: ("Reveal" | "Toast")?, -- the SERVER's choice (Config.Retention.collect); nil reads as Reveal
-	firstVariant: boolean?, -- this finish is new for the species (isNewToIndex covers the species)
-	cinematic: string?, -- the tier to play for a Reveal (Rarities.cinematic, raised for a first Shiny or Gold)
+	isNewVariant: boolean?, -- same value as isNewFinish, under the name UI/CollectRule prefers; Economy sends both
 	copies: number?, -- the species' copies after this tame
 	copiesGained: number?,
 	playerXp: number?, -- player XP this tame paid

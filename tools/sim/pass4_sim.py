@@ -22,15 +22,17 @@ ISLANDS = ["Meadow", "Candy", "Crystal", "Storm"]
 RAR = ["Common", "Uncommon", "Rare", "Epic", "Legendary"]
 INCOME = {"Common": 1, "Uncommon": 2.5, "Rare": 6, "Epic": 15, "Legendary": 40}
 
-# ---- Config/Combat.luau
+# ---- Config/Combat.luau (hp = Rarities.hitsToTame x Combat.hp.hpMultiplier)
 HP = {"Common": 4, "Uncommon": 7, "Rare": 14, "Epic": 24, "Legendary": 45}
 # Seconds of sustained fire the TYPICAL player needs for a Common, by island and band (the difficulty target).
 # Stage toughness is derived from it, the same way gate coins are derived from REACH.
 COMMON_TTK = {"Meadow": [1.6, 1.8, 2.0, 2.2], "Candy": [2.2, 2.3, 2.4, 2.5], "Crystal": [2.5, 2.6, 2.7, 2.8], "Storm": [2.8, 2.9, 3.0, 3.0]}
 TOUGHNESS_MIN_STEP = 1.03  # a later stage is always at least this much tougher than the one before
-EVADE = {"Common": 1.0, "Uncommon": 1.1, "Rare": 1.25, "Epic": 1.4, "Legendary": 1.6}  # time lost to flee/dodge
-PET_HIT_SHARE = 0.12
-PET_INTERVAL = 1.5
+EVADE = {"Common": 1.0, "Uncommon": 1.0, "Rare": 1.25, "Epic": 1.43, "Legendary": 1.43}  # shots lost to dodges: 1 / (1 - dodgeChance of the tier)
+CRIT_CHANCE, CRIT_MULT = 0.08, 2  # Combat.blaster
+PET_HIT_SHARE = 0.25  # Config/PetPower.attack
+PET_INTERVAL = 3.1
+PET_MIN_INTERVAL = 0.35  # Combat.pets.minIntervalPerOwner
 
 # ---- Config/RarityTables.luau (island x band -> weights, percent)
 WEIGHTS = {
@@ -215,13 +217,15 @@ class Sim:
     def hit_damage(self):
         pet = min(8.0, sum(pet_damage_boost(pw) for pw in self.pets()))
         perk = 1.0
-        return self.stand_value("Paint") * (1 + self.tree_damage()) * (1 + pet) * perk
+        # CombatService stat providers: percents from the tree and the pets ADD
+        return self.stand_value("Paint") * (1 + self.tree_damage() + pet) * perk
 
     def dps(self):
         d = self.hit_damage()
         rate = self.stand_value("FireRate") * (1 + self.tree_rate())
-        pets = len(self.pets()) * PET_HIT_SHARE * d / PET_INTERVAL
-        return d * rate * self.p.acc + pets
+        n = len(self.pets())
+        pets = PET_HIT_SHARE * d * min(n / PET_INTERVAL, 1 / PET_MIN_INTERVAL)
+        return d * rate * self.p.acc * (1 + CRIT_CHANCE * (CRIT_MULT - 1)) + pets
 
     def income(self):
         cap = int(self.stand_value("Pen"))

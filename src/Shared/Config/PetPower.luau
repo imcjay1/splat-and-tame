@@ -60,6 +60,20 @@ local PetPower = {
 	fuseCostGrowth = 4,
 	shinyCostStar = 2, -- Make Shiny costs coins like reaching 2 stars
 	goldCostStar = 5, -- Make Gold costs coins like reaching 5 stars
+	-- Auto-attack. Each equipped pet attacks the creature its owner last hit (within targetMemorySeconds) through
+	-- CombatService.applyDamage(owner, creature, amount, "pet", { fromPos }):
+	--   amount = hitShare x CombatService.getStats(owner).damage x rarityAttack[rarity] x (1 + starAttack x star) x (1 + tree PetDamage)
+	--   interval = attackSeconds / (1 + tree PetAttackSpeed), pets staggered evenly: 7 pets land one hit about every 0.44 s (0.35 s with Frenzy maxed)
+	-- Config.Combat.pets holds the hard limits the combat pipeline enforces (one pet hit per 0.35 s per owner, 25% of a
+	-- bar per hit, 40 studs); these numbers sit inside them.
+	attack = {
+		hitShare = 0.25,
+		attackSeconds = 3.1,
+		targetMemorySeconds = 6,
+		rarityAttack = { Common = 1, Uncommon = 1.15, Rare = 1.3, Epic = 1.5, Legendary = 1.8, Mythic = 2.2, Secret = 3 },
+		starAttack = 0.10,
+		maxAttackSpeedBonus = 0.25, -- tree PetAttackSpeed tops out here so 7 pets stay under the combat limit
+	},
 	-- Pet XP (replaces "XP = rarity rank"): rank x Progression.islandXp[island of the tame] x (1 + tree PetXp).
 	-- Equip slots: unchanged. One per PetSlot stage reward (Meadow_03, Meadow_08, Meadow_15, Candy_01, Candy_10),
 	-- plus Config.Pets.passSlots for the PetSlots pass (product 2121176626, already sold: never remove it).

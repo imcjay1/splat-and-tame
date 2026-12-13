@@ -1,69 +1,179 @@
 --!strict
--- Pass 4 difficulty and combat numbers (docs/pass4_design.md section 1). Pure data.
--- Readers: combat/feel4 (Server/Creatures, Client/Blaster), pets server (auto-attack), econ4 (pacing model).
+-- Combat tuning: blaster feel, creature health, evasion tiers, aim assist, server shot validation, hit
+-- feedback and the pet damage hook. Pure data, no requires.
 --
--- Health of a wild creature, in paint:
---   hp = rarityHp[rarity] x toughness(stage) x (alpha.hpMultiplier if Alpha) x (flock.hpMultiplier if flock)
--- toughness(stage) is Config.Stages[order].toughness once econ4 has folded Config.Rebalance.gates into Stages;
--- until then read Rebalance.gates[order - 1].toughness (Meadow_01 = 1). rarityHp replaces Rarities.hitsToTame.
--- Paint per blaster hit:
---   hit = PaintStrength stand value x (1 + tree PaintDamage) x (1 + pet Paint boost) x (1 + rebirth Paint perk)
---   a crit (tree CritChance) multiplies it by crit.baseMultiplier + tree CritDamage
---   Rare and above take hit x (1 + tree TamePower); Alphas take hit x (1 + tree AlphaDamage)
--- Shots per second = FireRate stand value x (1 + tree FireRate), never above fireRateCap (FireShot's limit is 12/s).
+-- Owner: Creatures and combat (branch combat/feel4). The design director tunes the NUMBERS here
+-- (branch design/pass4); new fields go through Creatures and combat so the runtime reads them.
+-- Read by: Server/Creatures (CombatMath, EvasionLogic, CreatureService, CombatService) and
+-- Client/Blaster (AimAssist, BlasterController, Effects, Reticle, HitNumbers, HealthRing, CameraKick).
+-- Lune: tests/combat_config.spec.luau pins the shape and the sane ranges.
+--
+-- Units: "hp" is hits at damage 1. A player's damage per shot is their PaintStrength upgrade value
+-- (1 at level 1), times any stat-tree, pet or skin multipliers, times critMultiplier on a crit.
 
-export type EvasionTier = {
-	fleeSpeedMultiplier: number, -- x Creatures.fleeSpeed
-	fleeRadiusMultiplier: number, -- x Creatures.fleeRadius
-	dodgeChance: number, -- chance a hit triggers a sidestep burst (the hit still lands)
-	dodgeStuds: number,
-	paintDecayPerSecond: number, -- fraction of max hp lost per second once unhit for decayDelaySeconds
-	decayDelaySeconds: number,
-	escapeSeconds: number, -- fleeing this long without being hit: it gives up, heals fully and despawns (0 = never)
+local Combat = {}
+
+-------------------------------------------------------------------------------- blaster
+-- Fire rate and range still come from the Upgrades stands (FireRate, BlasterRange) and damage from
+-- PaintStrength. Later sources (stat tree, pets, blaster skins) add modifiers through
+-- CombatService.registerStatProvider: stat = (base + flat) * (1 + percent), then clamped to caps.
+Combat.blaster = {
+	baseCritChance = 0.08, -- 8 percent of shots crit
+	critMultiplier = 2, -- crit damage multiplier
+	caps = {
+		critChance = 0.6,
+		critMultiplier = 5,
+		fireRate = 10, -- shots per second; Remotes.FireShot allows 12/s with a burst of 16
+		range = 160, -- studs
+		damage = 1e7,
+	},
+	projectileSpeed = 190, -- studs per second; the server lands the hit after the same travel time
+	maxTravelSeconds = 0.6, -- longest flight the server waits for (very long shots land at this)
+	arcPerStud = 0.03, -- visual lob: arc height per stud of distance (0 = dead straight)
+	arcMax = 3, -- studs
+	spreadDeg = 1.0, -- random cone on shots with no target (guided shots fly true)
+	bloomPerShotDeg = 0.35, -- held fire widens the free-aim cone...
+	bloomMaxDeg = 2.5,
+	bloomRecoverPerSecond = 6, -- ...and it closes again this fast when you stop
 }
 
-local Combat = {
-	rarityHp = { Common = 4, Uncommon = 7, Rare = 14, Epic = 24, Legendary = 45, Mythic = 45, Secret = 45 },
-	onboardingFirstCreatureHp = 3, -- the reserved first Puff Bun: exactly 3 hits
-	fireRateCap = 9,
-	crit = { baseChance = 0, baseMultiplier = 1.5 },
-	alpha = { hpMultiplier = 4, evasion = "Legendary" },
-	flock = { hpMultiplier = 0.5 },
-	-- Seconds of sustained fire for the TYPICAL player (70% accuracy, the power the sim says they hold there).
-	-- The design target; toughness per stage is derived from the Common row (tools/sim/pass4_sim.py).
-	targetSecondsToTame = {
-		Meadow = { Common = { 1.6, 2.2 }, Uncommon = { 2.7, 3.9 }, Rare = { 5.6, 8.8 }, Epic = { 14, 18 }, Legendary = { 39, 39 } },
-		Candy = { Common = { 2.2, 2.5 }, Uncommon = { 3.7, 4.5 }, Rare = { 8.6, 10 }, Epic = { 16, 20 }, Legendary = { 37, 45 } },
-		Crystal = { Common = { 2.5, 2.8 }, Uncommon = { 4.4, 5.3 }, Rare = { 10, 12 }, Epic = { 19, 23 }, Legendary = { 42, 50 } },
-		Storm = { Common = { 2.8, 3.6 }, Uncommon = { 5.3, 6.8 }, Rare = { 12, 16 }, Epic = { 23, 30 }, Legendary = { 50, 65 } },
+-------------------------------------------------------------------------------- creature health
+-- Hits to tame at damage 1 = Rarities.hitsToTame x hpMultiplier[rarity] x speciesMultiplier x stage
+-- toughness (x3 Alpha, x0.5 flock member, from Economy). Before pass 4 a Common took ONE hit.
+Combat.hp = {
+	-- Design pass (13 Dec, docs/pass4_design.md section 1): hits at damage 1 on Meadow_01 are Common 4,
+	-- Uncommon 7, Rare 14, Epic 24, Legendary 45, so a Legendary is a boss fight, not three Commons.
+	hpMultiplier = {
+		Common = 4, -- 4 hits
+		Uncommon = 3.5, -- 7 hits
+		Rare = 14 / 3, -- 14 hits
+		Epic = 6, -- 24 hits
+		Legendary = 7.5, -- 45 hits
+		Mythic = 45 / 8, -- 45 hits (rolled at tame time, so only seen on forced spawns)
+		Secret = 45 / 8,
 	},
-	-- Evasion by rarity. Commons stand still or amble; a Legendary is a chase.
-	evasion = {
-		Common = { fleeSpeedMultiplier = 1, fleeRadiusMultiplier = 1, dodgeChance = 0, dodgeStuds = 0, paintDecayPerSecond = 0, decayDelaySeconds = 0, escapeSeconds = 0 },
-		Uncommon = { fleeSpeedMultiplier = 1.1, fleeRadiusMultiplier = 1.25, dodgeChance = 0, dodgeStuds = 0, paintDecayPerSecond = 0.02, decayDelaySeconds = 4, escapeSeconds = 0 },
-		Rare = { fleeSpeedMultiplier = 1.25, fleeRadiusMultiplier = 1.5, dodgeChance = 0.10, dodgeStuds = 6, paintDecayPerSecond = 0.04, decayDelaySeconds = 3, escapeSeconds = 0 },
-		Epic = { fleeSpeedMultiplier = 1.4, fleeRadiusMultiplier = 1.75, dodgeChance = 0.18, dodgeStuds = 8, paintDecayPerSecond = 0.05, decayDelaySeconds = 3, escapeSeconds = 25 },
-		Legendary = { fleeSpeedMultiplier = 1.6, fleeRadiusMultiplier = 2, dodgeChance = 0.25, dodgeStuds = 10, paintDecayPerSecond = 0.06, decayDelaySeconds = 2.5, escapeSeconds = 20 },
-	} :: { [string]: EvasionTier },
-	-- Later islands add to the tier: x fleeSpeed, and a flee speed ceiling so nothing outruns a player for ever
-	-- (WalkSpeed 16, up to 22.4 with pets).
-	islandFleeSpeed = { Meadow = 1, Candy = 1.1, Crystal = 1.2, Storm = 1.3 },
-	fleeSpeedCap = 21,
-	-- The first two stages teach aiming: nothing flees or decays there.
-	calmStages = 2,
-	-- Equipped pets attack (section 3). One hit per pet every attackSeconds on the owner's current target:
-	--   damage = hitShare x owner's paint per hit x rarityAttack[pet rarity] x (1 + starAttack x star) x (1 + tree PetDamage)
-	--   interval = attackSeconds / (1 + tree PetAttackSpeed)
-	-- A pet only attacks a creature its owner has hit in the last targetMemorySeconds, within range studs of the owner.
-	pet = {
-		hitShare = 0.12,
-		attackSeconds = 1.5,
-		range = 30,
-		targetMemorySeconds = 6,
-		rarityAttack = { Common = 1, Uncommon = 1.15, Rare = 1.3, Epic = 1.5, Legendary = 1.8, Mythic = 2.2, Secret = 3 },
-		starAttack = 0.10,
-		maxAttackers = 7, -- slotsMax + passSlots
+	speciesMultiplier = {} :: { [string]: number }, -- [creatureId] = extra multiplier (tankier species)
+	firstTameHits = 2, -- the reserved first-ever tame: quick, but teaches "hold to keep painting"
+	-- Paint wears off when nobody hits a creature for a while, so tag-and-walk-away does not work.
+	decayDelay = 4, -- seconds without a hit before the paint starts to fade
+	decayPerSecond = 0.1, -- fraction of the full bar lost per second after that
+	dropsPerHp = 10, -- damage numbers read as paint drops: damage 1 shows "10"
+}
+
+-------------------------------------------------------------------------------- evasion
+-- Tier = byRarity + islandBonus + (alphaBonus on an Alpha), capped at maxTier; a speciesTier entry
+-- replaces the rarity part. The reserved first tame is always tier 0. Flock members use flockTier.
+--
+-- alertSeconds   how long a creature stays wary after a shot at it or a hit (strafing, flock alert)
+-- strafeSpeedMul sidestep speed while wary, x its walkSpeed (0 = no strafing)
+-- strafeSwitch   seconds between strafe direction changes, { min, max }
+-- dodgeChance    chance per incoming shot to dash aside; the shot misses if the dash starts before it lands
+-- dodgeCooldown  seconds between dashes
+-- reaction       seconds from the shot arriving at the server to the dash starting
+-- dashSpeed      studs per second during a dash; dashSeconds how long it lasts
+-- burstAtPaint   when the paint bar reaches this (0..1) the creature sprints away once (0 = never)
+-- burstSpeedMul  x max(walkSpeed, fleeSpeed) during the burst; burstSeconds how long
+-- fleeSpeedMul   x the species fleeSpeed when it runs from a painter
+-- fleeMin        minimum flee speed for creatures whose species never fled before (0 = keep species value)
+Combat.evasion = {
+	byRarity = { Common = 1, Uncommon = 1, Rare = 2, Epic = 3, Legendary = 3, Mythic = 4, Secret = 4 },
+	islandBonus = { Meadow = 0, Candy = 0, Crystal = 1, Storm = 1 },
+	speciesTier = {} :: { [string]: number },
+	alphaBonus = 1,
+	flockTier = 1, -- Golden Flock members follow their sweep path; tier 1 only makes them wary
+	maxTier = 4,
+	tiers = {
+		[0] = { name = "Calm", alertSeconds = 0, strafeSpeedMul = 0, strafeSwitch = { 1, 1 }, dodgeChance = 0, dodgeCooldown = 99,
+			reaction = 0.1, dashSpeed = 0, dashSeconds = 0, burstAtPaint = 0, burstSpeedMul = 1, burstSeconds = 0, fleeSpeedMul = 1, fleeMin = 0 },
+		[1] = { name = "Skittish", alertSeconds = 3, strafeSpeedMul = 0.7, strafeSwitch = { 0.9, 1.6 }, dodgeChance = 0, dodgeCooldown = 99,
+			reaction = 0.1, dashSpeed = 0, dashSeconds = 0, burstAtPaint = 0, burstSpeedMul = 1, burstSeconds = 0, fleeSpeedMul = 1, fleeMin = 0 },
+		[2] = { name = "Nimble", alertSeconds = 4, strafeSpeedMul = 1.0, strafeSwitch = { 0.7, 1.3 }, dodgeChance = 0.2, dodgeCooldown = 2.5,
+			reaction = 0.06, dashSpeed = 24, dashSeconds = 0.22, burstAtPaint = 0.75, burstSpeedMul = 1.6, burstSeconds = 1.2, fleeSpeedMul = 1.1, fleeMin = 6 },
+		[3] = { name = "Slippery", alertSeconds = 5, strafeSpeedMul = 1.2, strafeSwitch = { 0.55, 1.1 }, dodgeChance = 0.3, dodgeCooldown = 2.0,
+			reaction = 0.05, dashSpeed = 28, dashSeconds = 0.24, burstAtPaint = 0.7, burstSpeedMul = 1.8, burstSeconds = 1.5, fleeSpeedMul = 1.2, fleeMin = 8 },
+		[4] = { name = "Elusive", alertSeconds = 6, strafeSpeedMul = 1.4, strafeSwitch = { 0.45, 0.9 }, dodgeChance = 0.38, dodgeCooldown = 1.6,
+			reaction = 0.04, dashSpeed = 32, dashSeconds = 0.26, burstAtPaint = 0.6, burstSpeedMul = 2.0, burstSeconds = 1.8, fleeSpeedMul = 1.35, fleeMin = 10 },
 	},
+	-- Flock behaviour: on higher islands a creature that is shot at warns its stage-mates within this
+	-- radius, and they turn wary and scatter too. 0 = off.
+	flockAlertRadius = { Meadow = 0, Candy = 14, Crystal = 20, Storm = 26 },
+	flockAlertMax = 6, -- neighbours warned per alert
+	flockAlertDelay = { 0.1, 0.45 }, -- seconds, so the scatter ripples outwards
+	-- Knockback: each hit shoves the creature along the shot, a crit shoves it further.
+	knockbackStuds = 0.9,
+	critKnockbackStuds = 2.0,
+	knockbackSeconds = 0.15,
+}
+
+-------------------------------------------------------------------------------- aim assist (client)
+-- radiusFrac x the viewport's short side = the snap radius in pixels (never under minRadiusPx).
+-- magnet: how far the reticle slides towards the locked creature (0 none, 1 sits on it).
+-- stickiness: the locked creature keeps the lock out to radius x stickiness.
+-- distanceWeight: pixels added to a candidate's score per stud of distance (nearer wins ties).
+Combat.aim = {
+	Touch = { radiusFrac = 0.13, minRadiusPx = 44, magnet = 0.45, stickiness = 1.45 },
+	Gamepad = { radiusFrac = 0.12, minRadiusPx = 40, magnet = 0.4, stickiness = 1.4 },
+	Mouse = { radiusFrac = 0.05, minRadiusPx = 26, magnet = 0, stickiness = 1.25 },
+	distanceWeight = 0.15,
+	crosshairY = 0.42, -- crosshair height (fraction from the top) on touch and gamepad: just above centre
+	-- Touch: a press that starts on (or near) a creature paints it and follows the finger; a press on
+	-- empty sky or ground is a camera drag and never fires. A quick tap on nothing fires one shot.
+	touchStartRadiusFrac = 0.09,
+	tapMaxSeconds = 0.22,
+	tapMaxMovePx = 16,
+	fireButton = true, -- touch: a hold-to-fire button that shoots at the crosshair
+}
+
+-------------------------------------------------------------------------------- server validation
+-- Lag compensation rewinds a creature up to maxRewindSeconds (its position history at historyHz) and
+-- accepts the shot if any sampled position fits the cone. Exploit limits: the cooldown from the
+-- player's own fire rate, range from their own range, muzzle within maxOriginOffset of the root, and
+-- line of sight from the muzzle to the target (clear if any probe height is clear).
+Combat.validation = {
+	coneDeg = 6, -- Remotes.FireShot contract
+	maxOriginOffset = 12, -- Remotes.FireShot contract
+	rangeSlack = 4, -- studs
+	speedSlackSeconds = 0.25, -- extra target radius = creature speed x this
+	maxRewindSeconds = 0.35,
+	historyHz = 20,
+	losProbes = { 0, 0.5, -0.4 }, -- probe heights in creature radii above the aim point
+	cooldownTolerance = 0.12, -- seconds of burst allowance (network jitter)
+}
+
+-------------------------------------------------------------------------------- feedback (client)
+Combat.feedback = {
+	cameraKickDeg = 0.7, -- camera pitch kick per shot (off with reduced motion)
+	cameraKickCritDeg = 1.4,
+	cameraKickMaxDeg = 2.5,
+	cameraKickRecover = 12, -- per second, exponential
+	hitMarkerSeconds = 0.16,
+	critMarkerSeconds = 0.28,
+	numberSeconds = 0.75,
+	numberRiseStuds = 2.6,
+	maxNumbers = 10,
+	ringSegments = 20,
+	ringShowSeconds = 2.5, -- a hit creature keeps its ring this long after the last hit
+	maxRings = 6,
+}
+
+-- Sound keys come from UI.Sounds (the audio library); pitch multiplies the profile's own.
+Combat.sounds = {
+	shoot = { key = "blasterFire", volume = 0.55, pitch = 1 },
+	shootLayer = { key = "muzzlePop", volume = 0.45, pitch = 1 },
+	hit = { key = "paintHit", volume = 0.7, pitch = 1 },
+	crit = { key = "splatPop", volume = 0.75, pitch = 1.45 },
+	tame = { key = "bubblePop", volume = 0.85, pitch = 0.8 },
+	dodge = { key = "fleePuff", volume = 0.65, pitch = 1.2 },
+}
+
+-------------------------------------------------------------------------------- pets
+-- CombatService.applyDamage(owner, creature, amount, "pet"): pets paint wild creatures slower than
+-- the blaster and never crit or trigger dodges unless the caller says so.
+Combat.pets = {
+	minIntervalPerOwner = 0.35, -- seconds between pet hits per owner (all their pets together)
+	maxDamageFraction = 0.25, -- one pet hit never takes more than this share of a creature's full bar
+	range = 40, -- studs from the owner's character to the creature
+	alertsCreature = true, -- a pet hit makes the creature wary (strafe), like a blaster hit
 }
 
 return Combat
