@@ -9,7 +9,7 @@
   "tier": "T",
   "texture": "shared",
   "textureReason": "META['texture']",
-  "sharedTris": 1728,
+  "sharedTris": 1704,
   "tags": [
     "terrain",
     "cliff",
@@ -51,19 +51,18 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 1728,
+  "tris": 1704,
   "budget": 3200,
   "overBudget": false,
   "voxelCount": 17622,
   "roles": [
     "grass",
-    "grass.shade",
-    "leaf.shade",
+    "rock",
     "rock.dark",
     "rock.light",
+    "rock.shade",
     "soil",
-    "stone",
-    "stone.light"
+    "stone"
   ],
   "atlas": {
     "width": 1024,
@@ -75,7 +74,7 @@
       "name": "T_Rock_CornerOut_H48_B",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 1728,
+      "tris": 1704,
       "transparency": 0.0,
       "role": null,
       "size": [
@@ -94,8 +93,8 @@
   "collision": [],
   "collisionMode": "none",
   "collisionLimit": 12,
-  "geometryHash": "e8e4c60aa710353e",
-  "glbHash": "66953af829bbd0d9",
+  "geometryHash": "d124a80d50532ef0",
+  "glbHash": "df0dbf32ef5911dd",
   "textureHash": {},
   "spec": {},
   "sockets": null,
@@ -103,8 +102,8 @@
     "glb": "assets/kit/meshes/T_Rock_CornerOut_H48_B.glb"
   },
   "timings": {
-    "build": 0.004,
-    "mesh": 0.004,
+    "build": 0.003,
+    "mesh": 0.012,
     "bake": 0.0,
     "render": 0.0
   }

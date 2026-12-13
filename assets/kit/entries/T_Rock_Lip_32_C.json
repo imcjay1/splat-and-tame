@@ -9,7 +9,7 @@
   "tier": "S",
   "texture": "shared",
   "textureReason": "META['texture']",
-  "sharedTris": 316,
+  "sharedTris": 304,
   "tags": [
     "terrain",
     "rim",
@@ -51,30 +51,30 @@
   "voxels": [
     64,
     12,
-    12
+    20
   ],
   "span": 64,
   "footprintStuds": [
     32.0,
     6.0,
-    6.0
+    10.0
   ],
   "meshSizeStuds": [
     32.0,
     5.0,
-    6.0
+    8.0
   ],
   "pivotOffset": [
     -0.0,
     -3.5,
-    -0.0
+    1.0
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 316,
+  "tris": 304,
   "budget": 1050,
   "overBudget": false,
-  "voxelCount": 1784,
+  "voxelCount": 2444,
   "roles": [
     "grass",
     "grass.shade"
@@ -89,18 +89,18 @@
       "name": "T_Rock_Lip_32_C",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 316,
+      "tris": 304,
       "transparency": 0.0,
       "role": null,
       "size": [
         32.0,
         5.0,
-        6.0
+        8.0
       ],
       "centre": [
         0.0,
         3.5,
-        0.0
+        -1.0
       ],
       "colour": null
     }
@@ -108,8 +108,8 @@
   "collision": [],
   "collisionMode": "none",
   "collisionLimit": 12,
-  "geometryHash": "575328eeb6363fe5",
-  "glbHash": "77c01751104e7fd5",
+  "geometryHash": "8c53360195f0eb24",
+  "glbHash": "be683c76cbb7a2fe",
   "textureHash": {},
   "spec": {},
   "sockets": null,
@@ -117,8 +117,8 @@
     "glb": "assets/kit/meshes/T_Rock_Lip_32_C.glb"
   },
   "timings": {
-    "build": 0.001,
-    "mesh": 0.001,
+    "build": 0.005,
+    "mesh": 0.002,
     "bake": 0.0,
     "render": 0.0
   }

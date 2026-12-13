@@ -9,7 +9,7 @@
   "tier": "T",
   "texture": "shared",
   "textureReason": "META['texture']",
-  "sharedTris": 428,
+  "sharedTris": 412,
   "tags": [
     "terrain",
     "underside",
@@ -54,13 +54,12 @@
   "closedSides": [
     "+y"
   ],
-  "tris": 428,
+  "tris": 412,
   "budget": 900,
   "overBudget": false,
   "voxelCount": 924,
   "roles": [
-    "rock.dark",
-    "rock.shade"
+    "rock.dark.dark"
   ],
   "atlas": {
     "width": 1024,
@@ -72,7 +71,7 @@
       "name": "T_Rock_Stalactites_S_C",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 428,
+      "tris": 412,
       "transparency": 0.0,
       "role": null,
       "size": [
@@ -91,8 +90,8 @@
   "collision": [],
   "collisionMode": "none",
   "collisionLimit": 12,
-  "geometryHash": "8618df85b9b50e73",
-  "glbHash": "45942223d4ab780f",
+  "geometryHash": "ddbe9de3fc377d82",
+  "glbHash": "a996667f2c0a6f03",
   "textureHash": {},
   "spec": {},
   "sockets": null,

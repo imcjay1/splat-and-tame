@@ -1226,14 +1226,19 @@
   {
    "kit": "T_Rock_Lip_16_C",
    "p": [
-    -65.0,
+    -64.95,
     20.0,
     40.0
    ],
    "yaw": 270,
    "solid": false,
    "class": "border",
-   "palette": "Meadow_E"
+   "palette": "Meadow_E",
+   "nudge": [
+    0.05,
+    0.0,
+    0.0
+   ]
   }
  ],
  "collisionSlabs": [

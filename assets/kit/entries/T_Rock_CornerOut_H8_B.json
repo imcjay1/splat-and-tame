@@ -9,7 +9,7 @@
   "tier": "T",
   "texture": "shared",
   "textureReason": "META['texture']",
-  "sharedTris": 656,
+  "sharedTris": 588,
   "tags": [
     "terrain",
     "cliff",
@@ -22,8 +22,7 @@
     "meadow",
     "candy",
     "crystal",
-    "storm",
-    "meadow_d"
+    "storm"
   ],
   "voxelSize": 1.0,
   "voxels": [
@@ -49,17 +48,15 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 656,
+  "tris": 588,
   "budget": 1100,
   "overBudget": false,
-  "voxelCount": 1870,
+  "voxelCount": 1836,
   "roles": [
     "grass",
-    "grass.shade",
-    "leaf.shade",
     "rock.dark",
     "soil",
-    "stone.light"
+    "stone"
   ],
   "atlas": {
     "width": 1024,
@@ -71,7 +68,7 @@
       "name": "T_Rock_CornerOut_H8_B",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 656,
+      "tris": 588,
       "transparency": 0.0,
       "role": null,
       "size": [
@@ -90,8 +87,8 @@
   "collision": [],
   "collisionMode": "none",
   "collisionLimit": 12,
-  "geometryHash": "c3c279edeadacd60",
-  "glbHash": "21471868040e7548",
+  "geometryHash": "69baa2e8802fbc37",
+  "glbHash": "2c8a1fe42173e4e9",
   "textureHash": {},
   "spec": {},
   "sockets": null,

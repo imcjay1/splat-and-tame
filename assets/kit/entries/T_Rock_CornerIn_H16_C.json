@@ -9,7 +9,7 @@
   "tier": "T",
   "texture": "shared",
   "textureReason": "META['texture']",
-  "sharedTris": 762,
+  "sharedTris": 668,
   "tags": [
     "terrain",
     "cliff",
@@ -48,18 +48,16 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 762,
+  "tris": 668,
   "budget": 1550,
   "overBudget": false,
   "voxelCount": 6486,
   "roles": [
     "grass",
-    "grass.shade",
-    "leaf.shade",
     "rock.dark",
+    "rock.light",
     "soil",
-    "stone",
-    "stone.light"
+    "stone"
   ],
   "atlas": {
     "width": 1024,
@@ -71,7 +69,7 @@
       "name": "T_Rock_CornerIn_H16_C",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 762,
+      "tris": 668,
       "transparency": 0.0,
       "role": null,
       "size": [
@@ -90,8 +88,8 @@
   "collision": [],
   "collisionMode": "none",
   "collisionLimit": 12,
-  "geometryHash": "f1431b766369a809",
-  "glbHash": "75e76a81623700e1",
+  "geometryHash": "8ba40e3d47137239",
+  "glbHash": "6da9d1d01fb94804",
   "textureHash": {},
   "spec": {},
   "sockets": null,
@@ -100,7 +98,7 @@
   },
   "timings": {
     "build": 0.002,
-    "mesh": 0.003,
+    "mesh": 0.002,
     "bake": 0.0,
     "render": 0.0
   }
