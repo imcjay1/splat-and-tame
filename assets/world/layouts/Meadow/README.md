@@ -1,7 +1,31 @@
 # Puffmeadow layouts (v2)
 
-These are built by the island composer: `python3 tools/voxel/compose/cli.py Meadow`. The recipes are in
-`tools/voxel/compose/islands/meadow.py` and the hub is in `tools/voxel/compose/islands/hub.py`.
+These were built by the island composer (`tools/voxel/compose/cli.py`; recipes in
+`tools/voxel/compose/islands/meadow.py`, the hub in `islands/hub.py`). The stage files have since had hand passes
+(Meadow_01's view-line tree, Meadow_09's willow, Meadow_11's fern budget pass), so do not re-compose them with
+`cli.py Meadow`: that would move props in every stage.
+
+## Exterior (rock1 kit, 13 Dec 2026)
+
+Puffmeadow uses the rock1 floating-island exterior (`tools/voxel/README.md` "Exterior kit"). Apply or refresh it with
+
+    python3 tools/voxel/compose/islands/meadow_ext.py
+
+which keeps every stage interior as it is on disk and swaps only what the exterior owns: rim tiles become plain tiles,
+the stage walls become rock walls with turf lips (lips in the upper cell's palette), drop-edge parapets go (not on the
+summit), `_island.json` is rebuilt with the exterior, then z-fighting is settled and every stage validated. Rebuild the
+T_Rock pieces afterwards (`build.py <the exterior defs> --no-preview`) so new palettes are baked. Meadow specifics:
+- `PARAMS["core_top"]` -14 (default -30): shorter lobes under the high east and south cells;
+- rim cliffs, corners and lips take their stage cell's palette (turf matches the stage's grass); lobes, core and
+  extras stay `Meadow_A`, so the underside reads as one rock mass;
+- the Puff Bridge has a 16-stud opening in the lip (island x 360 to 376); fragments keep out of the bridge and the
+  glide lane toward Sugar Shelf (`keepout`);
+- a corner stack caps the 75-stud rim step of Meadow_16 over Meadow_01 (the kit has no step cap);
+- roots hang from the ledge at the foot of every second tall (H48) rim cliff, and six hand-placed grassy fragments
+  float off the south-east and east faces (seen from the hub, the bridge and the glide lane);
+- moved for the cliffs' jut zone: Meadow_09's sky jetty 8 studs out (it now overhangs the lip), Meadow_14's lower two
+  rim-fall pieces 7 studs out (clear of the lobe ledge). Meadow_04's brook fall stays at x = -66: it reads as a gully
+  between the buttresses.
 
 The files follow the official layout format (`tools/voxel/README.md` "Layout format"):
 - `Meadow_01.json` to `Meadow_20.json`;

@@ -4,6 +4,7 @@ Run: python3 tools/voxel/compose/cli.py Meadow [--stages Meadow_01 ...] [--shell
 """
 from __future__ import annotations
 
+from .. import exterior
 from ..core import Stage, foot, EDGES, surface_y  # noqa: F401
 from ..spec import bands  # noqa: F401
 
@@ -32,8 +33,21 @@ PARAMS = {
     "massif_palette": "Meadow_A",  # the whole shell (massif, bluffs, underside) in one skin
     "summit_cells": [(2, 2)],
     "entry_edge": "S",
-    "theme": {},
+    # rock1 exterior (13 Dec 2026): rim cliffs, turf lips, lobes, core dome and extras. The committed stage files have
+    # drifted from these recipes, so the stages are not re-composed: islands/meadow_ext.py splices the exterior into
+    # them (rim tiles to plain tiles, old walls to rock walls) and rebuilds _island.json. Run that, not cli.py Meadow.
+    "theme": {"exterior": exterior.preset(
+        "meadow",
+        n_pinnacles=3, n_fragments=6, n_stalactites=6, n_under_hang=6, rim_hang_every=3,
+        # fragments stay out of the Puff Bridge (lands at island (368, 640) from the south) and the glide lane from
+        # the summit glider pad (364, 360) toward Sugar Shelf (east, slightly north; leaves the rim near z 264)
+        keepout=[(368, 660, 36), (368, 720, 36), (368, 790, 40),
+                 (440, 335, 34), (520, 305, 36), (600, 280, 38), (680, 252, 40), (740, 232, 40)])},
     "landmark_palette": "meadow_e",
+    # (13 Dec, exterior) the core dome hangs from here: -14 (was the default -30) shortens the rim lobes under the
+    # high east and south cells (floors 50 to 75), whose cliff + lobe faces read as one flat 170-stud band from the
+    # hub and the glide lane; every floor is 0 or higher, so the core still sits under the 4-stud ground tiles
+    "core_top": -14.0,
 }
 
 PUFF_M = ["N_Tree_Puff_M_A", "N_Tree_Puff_M_B", "N_Tree_Puff_M_C"]
