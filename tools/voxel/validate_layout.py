@@ -383,6 +383,10 @@ def validate(path: str) -> list[tuple[str, bool, str]]:
 # gate-steps   the walk through the incoming gate from the previous stage needs no rise over 2 studs (stairs or a
 #              ramp wherever the floors differ by more), checked on both stages' colliders in island space
 # bridge-walk  (Meadow_01 and the hub) the Puff Bridge walks from the plaza onto Meadow_01 with rises of 2 or less
+# bridge-deck  (bridges4, 13 Dec 2026) every bridge (hub functional.puffBridge, stage functional.bridges) has a walk
+#              surface with no step over BRIDGE_STEP (0.2 studs) on any lane across its mouth, from 2 studs before
+#              one end to 2 studs past the other (so a lip at either end fails too), with head room on every lane, and
+#              is at least BRIDGE_MIN wide (hub crossing 16, stage bridges 10) between its rails
 # reach        chest, egg altar and every stand reachable from the waypoint by walking (rises up to 6 studs, a jump)
 #              or by the stage's bounce pads: a reachable HumanoidRootPart within prompt range (chest and altar 9,
 #              stand: its approach, 3 studs in front of the board at the stand's floor; the prompts take 10). The
@@ -564,8 +568,9 @@ def world_origin(island: str, stage_origin) -> np.ndarray:
     return np.array(o, float) + np.array(stage_origin, float)
 
 
-def bridge_walk(index: dict):
-    """(rise needed, message) for the walk over the Puff Bridge from the hub plaza onto Meadow_01."""
+def puff_cols(index: dict, lo2, hi2):
+    """Colliders round the Puff Bridge in world space: the hub's (plots too) and its landing stage's; None if the hub
+    or the stage is missing."""
     H = layoutfmt.load_hub()
     if not H or not (H.get("functional") or {}).get("puffBridge"):
         return None
@@ -575,14 +580,28 @@ def bridge_walk(index: dict):
     isl, stages = island_ctx(os.path.join(layoutfmt.LAYOUTS, isl_name))
     st = stages.get(to_id)
     if not st:
-        return (None, f"{to_id} missing")
+        return None
     O = world_origin(isl_name, isl["stageOrigins"][to_id])
+    plot_pcs = [pc for pl in (H.get("plots") or {}).values() for pc in pl["pieces"]]
+    return reach.window(reach.colliders(dict(H, pieces=H["pieces"] + plot_pcs), index)
+                        + reach.colliders(st, index, O), lo2, hi2)
+
+
+def bridge_walk(index: dict):
+    """(rise needed, message) for the walk over the Puff Bridge from the hub plaza onto Meadow_01."""
+    H = layoutfmt.load_hub()
+    if not H or not (H.get("functional") or {}).get("puffBridge"):
+        return None
+    pb = H["functional"]["puffBridge"]
+    to_id = pb.get("toStage") or "Meadow_01"
     a, b = np.array(pb["from"], float), np.array(pb["to"], float)
     d = (b - a) / (np.linalg.norm(b - a) or 1)
     S, E = a - d * 12, b + d * 12
     lo2 = np.minimum(S[[0, 2]], E[[0, 2]]) - 12
     hi2 = np.maximum(S[[0, 2]], E[[0, 2]]) + 12
-    cols = reach.window(reach.colliders(H, index) + reach.colliders(st, index, O), lo2, hi2)
+    cols = puff_cols(index, lo2, hi2)
+    if cols is None:
+        return (None, f"{to_id} missing")
     F = reach.Field(cols, lo2[0], lo2[1], hi2[0], hi2[1])
     perp = np.array([-d[2], d[0]])
 
@@ -631,6 +650,73 @@ def stutter_steps(F, cols, reached) -> list[str]:
     return [f"{x:g},{z:g} {d:.2f}" for (x, z), d in sorted(out.items(), key=lambda kv: -kv[1])]
 
 
+BRIDGE_STEP = 0.2  # largest step a bridge's walk surface may have (bridges4: "you bump over each wood piece")
+BRIDGE_MIN = {"hub": 16.0, "stage": 10.0}  # walkable width between the rails (mouth for the hub crossing)
+BRIDGE_HEAD = (0.5, 4.5)  # head room kept clear above the deck on every lane (knee to head)
+
+
+def _floor_tops(cols, x, z):
+    out = []
+    for c in cols:
+        if c.floor and c.lo[0] - 1e-6 <= x <= c.hi[0] + 1e-6 and c.lo[2] - 1e-6 <= z <= c.hi[2] + 1e-6:
+            out.append(float(c.top_at(np.array(x), np.array(z))))
+    return out
+
+
+def bridge_deck(cols, a, b, width, mouth=None, min_width=10.0, ext=2.0, dl=0.25):
+    """(ok, message) for one bridge from a to b (x, y, z; y the deck top): lanes 1 stud apart across the mouth (or
+    the width) are walked at dl steps from ext studs before a to ext past b. On each lane the walked surface is the
+    highest floor top within 2.1 over (and 3 under) the last one; a change over BRIDGE_STEP between two samples is a
+    step (a wedge ramp changes by under 0.2 per 0.25 stud unless steeper than 38 degrees). Head room: no collider
+    across BRIDGE_HEAD above the surface. Past the two ends a lane may stop (no floor) without failing; on the deck
+    it may not. Pure: tests/run of validate_layout's selftest pins it."""
+    a, b = np.asarray(a, float), np.asarray(b, float)
+    d3 = b - a
+    n = float(np.hypot(d3[0], d3[2])) or 1.0
+    d = np.array([d3[0], d3[2]]) / n
+    perp = np.array([-d[1], d[0]])
+    wid = float(mouth if mouth else width)
+    half = wid / 2 - 0.5
+    lanes = [k - half for k in np.arange(0, 2 * half + 1e-6, 1.0)] if half > 0 else [0.0]
+    worst, where, blocked, holes = 0.0, None, [], []
+    for off in lanes:
+        prev = None
+        for s in np.arange(-ext, n + ext + 1e-6, dl):
+            q = np.array([a[0], a[2]]) + d * s + perp * off
+            ref = a[1] if prev is None else prev
+            tops = [t for t in _floor_tops(cols, q[0], q[1]) if ref - 3 <= t <= ref + 2.1]
+            on_deck = 0 <= s <= n
+            if not tops:
+                if on_deck:
+                    holes.append(f"{q[0]:.1f},{q[1]:.1f}")
+                    break
+                if prev is not None:
+                    break
+                continue
+            h = max(tops)
+            if prev is not None and abs(h - prev) > worst:
+                worst, where = abs(h - prev), f"{q[0]:.1f},{q[1]:.1f} {prev:.2f}->{h:.2f}"
+            if on_deck:
+                for c in cols:
+                    if c.kind != "wedge" and c.lo[0] < q[0] < c.hi[0] and c.lo[2] < q[1] < c.hi[2] and \
+                            c.lo[1] < h + BRIDGE_HEAD[1] and c.hi[1] > h + BRIDGE_HEAD[0]:
+                        blocked.append(f"{q[0]:.1f},{q[1]:.1f} ({c.note})")
+                        break
+            prev = h
+    bad = []
+    if worst > BRIDGE_STEP + 1e-6:
+        bad.append(f"step {worst:.2f} at {where}")
+    if holes:
+        bad.append(f"no deck under {len(holes)} lane(s), e.g. {holes[0]}")
+    if blocked:
+        bad.append(f"{len(blocked)} lane sample(s) without head room, e.g. {blocked[0]}")
+    if wid < min_width - 1e-6:
+        bad.append(f"{wid:g} studs walkable, under {min_width:g}")
+    msg = (f"{len(lanes)} lanes over {n:g} studs, {wid:g} walkable" + (f" (span {width:g})" if mouth else "")
+           + f", largest step {worst:.2f}")
+    return (not bad, msg + ("" if not bad else ": " + "; ".join(bad)))
+
+
 def zfight_check(island: str, sid: str | None, index: dict, check) -> None:
     """zfight.py on the whole island (or the hub): coplanar, same-facing, overlapping faces of different pieces."""
     found = zfight.island_conflicts(island, index)
@@ -675,6 +761,9 @@ def world_checks(L: dict, path: str, index: dict, check) -> None:
         bw = bridge_walk(index)
         if bw is not None:
             check("bridge-walk", bw[0] is not None and bw[0] <= reach.WALK_STEP, bw[1])
+    for k, br in enumerate(f.get("bridges") or []):
+        ok, msg = bridge_deck(cols, br["from"], br["to"], br.get("width", 0), br.get("mouth"), BRIDGE_MIN["stage"])
+        check("bridge-deck", ok, f"{br.get('kit', 'bridge')} {k + 1}: {msg}")
 
     # reach from the waypoint, over the stage's own colliders (a summit also covers the cell south of it)
     lo2 = np.minimum([-66.0, -66.0], np.min([c.lo[[0, 2]] for c in cols], axis=0) - 1) if cols else np.array([-66.0, -66])
@@ -746,6 +835,14 @@ def validate_hub(path: str) -> list[tuple[str, bool, str]]:
     bw = bridge_walk(index)
     if bw is not None:
         check("bridge-walk", bw[0] is not None and bw[0] <= reach.WALK_STEP, bw[1])
+    if pb:
+        a, b = np.array(pb["from"], float), np.array(pb["to"], float)
+        pcols = puff_cols(index, np.minimum(a, b)[[0, 2]] - 20, np.maximum(a, b)[[0, 2]] + 20)
+        if pcols is None:
+            check("bridge-deck", False, "Puff Bridge landing stage missing")
+        else:
+            ok, msg = bridge_deck(pcols, a, b, pb.get("width", 0), pb.get("mouth"), BRIDGE_MIN["hub"])
+            check("bridge-deck", ok, f"Puff Bridge: {msg}")
 
     order = stagecfg.stand_order()
     kit_bad, space_bad, order_bad, reach_bad, view_bad = [], [], [], [], []

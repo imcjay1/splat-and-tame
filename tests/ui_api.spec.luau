@@ -85,6 +85,7 @@ t.test("pass 4 modules keep the entry points the wave 2 builders were given", fu
 	local want: { [string]: { string } } = {
 		Locks = { "bind", "guard", "set", "setResolver", "refresh", "isLocked", "onChanged", "text" },
 		Notify = { "toast", "text", "popup", "cancelPopup", "side", "offlineEarnings", "levelUp", "pending", "init", "applyLayout" },
+		Panels = { "open", "close", "setTab", "current", "isOpen" },
 		Toasts = { "show", "showText", "showCollect", "showCode", "setPaused", "setPanelOpen" },
 	}
 	for mod, list in want do

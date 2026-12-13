@@ -1268,6 +1268,18 @@ def candy_17(spec):
     return finish(s, lane=("C_Lollipop_M_C", "C_CandyCane_Post_A"), groves=(2, POPS_M, BUSH_M), fill=("C_Lollipop_M_C", "C_MarshmallowStack_C", "C_WaferBlock_A"), n_small=6)
 
 
+def stage_bridge(s, kit, x, z, deck, note, walk=12, length=32):
+    """bridges4 (13 Dec 2026): a 32-stud stage bridge along X between two plateaus whose tops are at `deck`. The kit
+    (C_WaferBridge_32, X_GlassBridge_32: deck top 5 studs above its anchor, 12 walkable) is art only; collision is one
+    flat deck slab flush with both plateau tops and a rail box each side (validate_layout bridge-deck)."""
+    s.add(kit, x, deck - 5, z, 0, solid=False, cls="XL", note=note)
+    s.slab([x, deck - 1, z], [length, 2, walk], "ground", f"{note}: deck")
+    for sz in (-1, 1):
+        s.slab([x, deck + 2.5, z + sz * (walk / 2 + 0.75)], [length, 5, 1.5], "prop", f"{note}: rail")
+    s.func.setdefault("bridges", []).append({"from": [x - length / 2, deck, z], "to": [x + length / 2, deck, z],
+                                             "width": walk, "kit": kit})
+
+
 def candy_18(spec):
     s = T(spec, "Candy_18", "sprinkle", accents=('Icing_B', 'Drift_A'))
     s.notes = ["Frosting Cliffs: two +12 frosted plateaus either side of a gully; a rope bridge crosses above the path and the",
@@ -1279,10 +1291,7 @@ def candy_18(spec):
     s.ground()
     s.borders()
     s.lay_path([(3, 6), (3, 5), (3, 4), (3, 3), (3, 2), (3, 1), (3, 0)], "B", "S", "N")
-    s.add("T_Bridge_Rope_32_A", 0, 3, -24, 0, solid=False, cls="XL", note="rope bridge over the path")
-    s.slab([0, 11.5, -24], [32, 1, 8], "ground", "rope bridge deck (piece groundY 9, origin y 3)")
-    s.slab([0, 14, -27.5], [32, 4, 1], "prop", "rope bridge rail")
-    s.slab([0, 14, -20.5], [32, 4, 1], "prop", "rope bridge rail")
+    stage_bridge(s, "C_WaferBridge_32_A", 0, -24, 12, "wafer bridge over the path")
     hero(s, "C_CupcakeTower_B", -40, -24, toward(-40, -24, 0, 60), y=12)
     s.waypoint(-30, 40)
     s.vista("W", along=40, width=34)

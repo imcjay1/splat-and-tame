@@ -50,6 +50,7 @@ local meter = HudModel.newMeter()
 local flock = { phase = nil :: string?, phaseEndsAt = 0, nextFlockAt = 0 }
 local goal: Goals.Goal = { id = "FirstTame" }
 local goalListeners: { (Goals.Goal) -> () } = {}
+local goalTapHandlers: { (Goals.Goal) -> () } = {}
 local goalInitialised = false
 local goalAnimating = false
 local goalReported = false
@@ -220,6 +221,15 @@ local function buildGoal(root: Instance)
 		align = Enum.TextXAlignment.Right, Size = UDim2.new(0.5, -44, 0, 14), Position = UDim2.new(0.5, 34, 1, -23), ZIndex = 5, Active = false,
 	}, face)
 	els.goalReward.Visible = false
+	-- pass 4: tapping the goal card asks the retention layer to point the guide at the goal
+	local tap = Ui.make("TextButton", { Name = "Tap", Text = "", BackgroundTransparency = 1, AutoButtonColor = false, Size = UDim2.fromScale(1, 1), ZIndex = 9 }, face)
+	tap.Activated:Connect(function()
+		Motion.squash(face, 0.08)
+		Audio.play("uiClick", 0.5)
+		for _, fn in goalTapHandlers do
+			task.spawn(fn, goal)
+		end
+	end)
 end
 
 local function buildChips(root: Instance)
@@ -396,6 +406,14 @@ function Hud.applyLayout(info: Layout.Info, rects: Layout.Hud)
 	end
 	els.buffBlock.group.Visible = buffRect ~= nil
 	BuffChip.applyLayout(buffRect)
+
+	-- the stat tree's XP bar (StatTree/XpBar mounted into this block): clear of the thumbstick and the fire zone
+	if els.xpBlock then
+		setBlock(els.xpBlock, HudModel.xpRect({
+			viewW = info.viewW, viewH = info.viewH, margin = info.margin, touch = info.form ~= "desktop",
+			side = rects.side, fireX = rects.fireZone.x, coins = rects.coins,
+		}))
+	end
 
 	-- side buttons: every HudSlots slot in order (the HUD's own and the features')
 	setBlock(els.sideBlock, rects.side)
@@ -643,6 +661,11 @@ function Hud.onGoalChanged(fn: (Goals.Goal) -> ())
 end
 
 -- Three quick punches on the goal card (first tame: draws the eye to the new goal).
+-- A tap on the goal card (Client/Retention points the guide beam, or opens the claim).
+function Hud.onGoalTap(fn: (Goals.Goal) -> ())
+	table.insert(goalTapHandlers, fn)
+end
+
 function Hud.pulseGoal()
 	local holder = els.goalHolder
 	for i = 0, 2 do
@@ -1227,6 +1250,40 @@ function Hud.init(root: Instance)
 		local h = buttonHandlers.quests
 		if h then
 			h()
+		end
+	end)
+	-- XP bar block (pass 4): a Hud block, so it hides with the HUD during cinematics and pops in with the entrance
+	local xpBlk = newBlock("Xp", root, 8, 3)
+	els.xpBlock = xpBlk
+	task.spawn(function()
+		local client = script.Parent.Parent
+		local folder = client:WaitForChild("StatTree", 20)
+		local mod = folder and folder:WaitForChild("XpBar", 10)
+		if not mod then
+			return
+		end
+		local ok, XpBar = pcall(require, mod)
+		if not ok or type(XpBar) ~= "table" then
+			return
+		end
+		local x: any = XpBar
+		x.start() -- idempotent: builds the widget if StatTree.client has not yet
+		x.mount(xpBlk.inner)
+		-- XpBar still re-runs its own layout on screen changes; keep the widget filling this block
+		for _, w in xpBlk.inner:GetChildren() do
+			if w:IsA("GuiObject") then
+				local function hold()
+					if w.Position ~= UDim2.new() then
+						w.Position = UDim2.new()
+					end
+					if w.Size ~= UDim2.fromScale(1, 1) then
+						w.Size = UDim2.fromScale(1, 1)
+					end
+				end
+				w:GetPropertyChangedSignal("Position"):Connect(hold)
+				w:GetPropertyChangedSignal("Size"):Connect(hold)
+				hold()
+			end
 		end
 	end)
 	local buffBlk = newBlock("Buffs", root, 12, 3)

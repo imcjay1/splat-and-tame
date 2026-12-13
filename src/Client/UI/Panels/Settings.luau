@@ -13,6 +13,20 @@ local InviteModel = require(script.Parent.Parent.InviteModel)
 
 local C = Theme.colours :: any
 
+-- Onboarding's client state (src/Client/Onboarding/OnboardingState), optional so Settings never breaks without it.
+local OnboardingState: any = nil
+do
+	local client = script.Parent.Parent.Parent -- Settings -> Panels -> UI -> Client
+	local ob = client:FindFirstChild("Onboarding")
+	local mod = ob and ob:FindFirstChild("OnboardingState")
+	if mod then
+		local ok, m = pcall(require, mod)
+		if ok then
+			OnboardingState = m
+		end
+	end
+end
+
 local ICONS = { lowEffects = "lightning", reducedMotion = "clock", music = "note", sfx = "sparkle", skipCinematics = "arrowRight" }
 local LABELS: { [string]: string } = {
 	settingsLowEffects = Copy.panels.settingsLowEffects, settingsMusic = Copy.panels.settingsMusic,
@@ -84,9 +98,18 @@ return {
 				end
 			end)
 		end
+		-- pass 4: "Skip tutorial" while the onboarding flow runs (ends it on the server; grants and unlocks nothing)
+		if OnboardingState and OnboardingState.isActive() then
+			local skipRow = Kit.row(content, math.max(64, api.minTouch + 8), #rows + 1)
+			local skipBtn = Kit.action(skipRow, api, Copy.panels.settingsSkipTutorial, true, function()
+				OnboardingState.skip()
+				api.refresh()
+			end, { variant = "neutral", width = math.min(260, api.contentW), height = api.minTouch, size = Kit.type("label"), AnchorPoint = Vector2.new(0.5, 0), Position = UDim2.fromScale(0.5, 0) })
+			table.insert(items, Kit.holder(skipBtn))
+		end
 		local version = game.PlaceVersion
 		if version > 0 then
-			local foot = Kit.row(content, 22, #rows + 1)
+			local foot = Kit.row(content, 22, #rows + 2)
 			Kit.label(foot, Copy.render(Copy.panels.settingsBuild, { version = Format.withCommas(version) }), Kit.type("micro"), C.faint, Enum.TextXAlignment.Center)
 		end
 		Kit.enter(items, api)

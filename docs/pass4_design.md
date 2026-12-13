@@ -323,9 +323,11 @@ tree, the level or the points.
 **Events.** `PlayerXpGained`, `PlayerLevelUp`, `NodeBought`, `TreeRespec`, `TreeStatsChanged`.
 **Feeding combat.** `CombatService.registerStatProvider("StatTree", fn)`: PaintDamage -> `damage.percent`, FireRate
 -> `fireRate.percent`, Range -> `range.percent`, CritChance -> `critChance.flat`, CritDamage ->
-`critMultiplier.flat`. The per-target stats (TamePower, AlphaDamage, Splash, FleeSlow, PaintHold, DodgeDown:
-`StatTree.pendingCombatStats`) need a small combat follow-up; until it lands those seven nodes show "Coming soon"
-and cannot be bought. Every other reader uses `StatTreeService.getStat(player, stat)`.
+`critMultiplier.flat`. The per-target stats go the same way since combat/feel4b (13 Dec): TamePower and AlphaDamage
+as `tamePower.percent` and `alphaDamage.percent`, Splash, FleeSlow, PaintHold and DodgeDown as `splash`, `fleeSlow`,
+`paintHold` and `dodgeDown` `.flat`, capped by `Combat.blaster.targetCaps`. `StatTree.pendingCombatStats` is empty,
+so all 36 nodes can be bought; a stat listed there shows its nodes as "Coming soon" and the server refuses them.
+Every other reader uses `StatTreeService.getStat(player, stat)`.
 **Unlock.** XP from the first tame (the bar is on the HUD at once); the tree at level 3.
 **Owner.** stattree4 (server and UI); econ4 awards XP inside `Engine.grantTame` and the other reward paths.
 
@@ -676,8 +678,8 @@ then pets4-ui, onboarding4, vfx4; combat follow-up any time.
 ## 11. Open items and known gaps
 
 1. Rebirth keeping stands (9.4): needs Cameron's yes.
-2. Seven tree nodes (Firm Grip, Tracker, Alpha Hunter, Splash, Lasso, Sticky Paint, Patience: `pendingCombatStats`)
-   need the combat follow-up before they do anything; the tree shows them as "Coming soon" until it lands.
+2. Resolved 13 Dec: combat/feel4b reads the per-target stats, `StatTree.pendingCombatStats` is empty and all 36
+   nodes can be bought. Listing a stat there again holds its nodes back as "Coming soon" (server refuses them).
 3. The sim is not the in-repo pacing model. Gate coins will move when econ4 re-tunes; `reachMinutes` and the time
    to tame targets are the contract, the coin numbers are the first cut.
 4. `tests/combat_math.spec.luau` and `tests/combat_evasion.spec.luau` (combat's tests) had the old hit counts
