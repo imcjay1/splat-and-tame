@@ -1,0 +1,448 @@
+--!strict
+-- The onboarding guide in the world (Roblox runtime; the maths is GuideMath):
+--   * a soft glowing strip on the ground from the player to the target, in the player's paint colour, that hugs
+--     the ground and fades out as the player arrives;
+--   * chevrons flowing along it toward the target;
+--   * a ring pulsing at the target's feet and a bouncing arrow over it (squash on landing);
+--   * small bouncing arrows over extra targets (the nearest creatures);
+--   * an arrow on the screen edge pointing at the target whenever it is off screen or behind the camera.
+-- Client-only parts under Workspace.SplatOnboardingGuide, moved in one BulkMoveTo per frame. Positions follow the
+-- target every frame (world tracking, like UI/Guide); every screen element's own motion goes through Motion.
+
+local Players = game:GetService("Players")
+local RunService = game:GetService("RunService")
+local Workspace = game:GetService("Workspace")
+
+local UI = script.Parent.Parent:WaitForChild("UI")
+local Motion = require(UI:WaitForChild("Motion"))
+local Ui: any = require(UI:WaitForChild("UiKit"))
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local Config = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("Config")) :: any
+
+local GuideMath = require(script.Parent.GuideMath)
+
+local GuidePath = {}
+
+local BEAM = Config.Onboarding.beam -- width, bobStuds, bobSeconds, arrowHeight, fadeDistance
+local LOOK = GuideMath.look
+local GOLD = 0xFFC93C
+
+type Marker = { target: Instance, anchor: Part, gui: BillboardGui, holder: Frame, icon: GuiObject, phase: number }
+
+local folder: Folder? = nil
+local edgeHolder: Frame? = nil
+local edgeShown = false
+local chevrons: { { left: Part, right: Part } } = {}
+local strip: { Part } = {}
+local ring: Part? = nil
+local main: Marker? = nil
+local extras: { Marker } = {}
+local target: Instance? = nil
+local colour = GOLD
+local hideWithin = BEAM.fadeDistance
+local heights: { number } = {}
+local heightsAt = 0.0
+local hiddenAll = false
+local rayParams = RaycastParams.new()
+rayParams.FilterType = Enum.RaycastFilterType.Exclude
+rayParams.IgnoreWater = true
+
+local function make(className: string, props: { [string]: any }, parent: Instance?): any
+	return Ui.make(className, props, parent)
+end
+
+local function neon(name: string, size: Vector3): Part
+	local p = make("Part", {
+		Name = name, Anchored = true, CanCollide = false, CanQuery = false, CanTouch = false, CastShadow = false,
+		Material = Enum.Material.Neon, Size = size, Transparency = 1, Color = Ui.rgb(colour),
+	}, folder)
+	return p :: Part
+end
+
+-- Where the target stands and how tall it is.
+local function footOf(inst: Instance): (Vector3?, number)
+	if inst:IsA("Model") then
+		local ok, cf, size = pcall(function()
+			return inst:GetBoundingBox()
+		end)
+		if ok and cf then
+			return (cf :: CFrame).Position - Vector3.new(0, (size :: Vector3).Y / 2, 0), (size :: Vector3).Y
+		end
+		return inst:GetPivot().Position, 4
+	elseif inst:IsA("BasePart") then
+		return inst.Position - Vector3.new(0, inst.Size.Y / 2, 0), inst.Size.Y
+	end
+	return nil, 0
+end
+
+local function rootPart(): BasePart?
+	local char = Players.LocalPlayer.Character
+	local root = if char then char:FindFirstChild("HumanoidRootPart") else nil
+	return if root and root:IsA("BasePart") then root else nil
+end
+
+local function makeMarker(t: Instance, size: number): Marker
+	local anchor = Ui.anchor(folder, Vector3.zero, "GuideArrow") :: Part
+	local gui = make("BillboardGui", {
+		Size = UDim2.fromOffset(size, size), AlwaysOnTop = true, LightInfluence = 0, MaxDistance = 600,
+		StudsOffsetWorldSpace = Vector3.new(0, BEAM.arrowHeight, 0),
+	}, anchor) :: BillboardGui
+	local holder = make("Frame", { BackgroundTransparency = 1, AnchorPoint = Vector2.new(0.5, 1), Position = UDim2.fromScale(0.5, 1), Size = UDim2.fromScale(1, 1) }, gui) :: Frame
+	local icon = Ui.icon("arrowDown", size, colour, holder)
+	icon.AnchorPoint = Vector2.new(0.5, 1)
+	icon.Position = UDim2.fromScale(0.5, 1)
+	icon.Size = UDim2.fromScale(1, 1)
+	-- arrive with a springy pop instead of appearing
+	Motion.popIn(holder :: any, { from = 0.2, spring = "bouncy" })
+	return { target = t, anchor = anchor, gui = gui, holder = holder, icon = icon, phase = math.random() * 0.5 }
+end
+
+local function dropMarker(m: Marker?)
+	if m then
+		Motion.cancelAll(m.holder)
+		m.anchor:Destroy()
+	end
+end
+
+local function setPartsVisible(alpha: number)
+	local a = math.clamp(alpha, 0, 1)
+	for _, s in strip do
+		s.Transparency = 1 - a * 0.42
+	end
+	if ring then
+		ring.Transparency = 1 - a * 0.5
+	end
+end
+
+local function ensureParts()
+	local f = folder
+	if not f then
+		return
+	end
+	local want = if Motion.isLowEffects() then math.floor(LOOK.maxChevrons / 2) else LOOK.maxChevrons
+	while #chevrons < want do
+		local arm = Vector3.new(0.34, 0.12, 1.5)
+		table.insert(chevrons, { left = neon("ChevronL", arm), right = neon("ChevronR", arm) })
+	end
+	while #strip < LOOK.segments do
+		table.insert(strip, neon("Strip", Vector3.new(BEAM.width, 0.06, 1)))
+	end
+	if not ring then
+		local r = neon("Ring", Vector3.new(0.12, 6, 6))
+		r.Shape = Enum.PartType.Cylinder
+		ring = r
+	end
+end
+
+local function recolour()
+	local c = Ui.rgb(colour)
+	for _, ch in chevrons do
+		ch.left.Color = c
+		ch.right.Color = c
+	end
+	for _, s in strip do
+		s.Color = c
+	end
+	if ring then
+		ring.Color = c
+	end
+	if main then
+		Ui.tintIcon(main.icon, colour)
+	end
+	for _, m in extras do
+		Ui.tintIcon(m.icon, colour)
+	end
+end
+
+-- Ground height under a point (cached for a moment; the path does not need per-frame rays).
+local function groundAt(x: number, y: number, z: number): number
+	local hit = Workspace:Raycast(Vector3.new(x, y + 12, z), Vector3.new(0, -40, 0), rayParams)
+	return if hit then hit.Position.Y else y
+end
+
+local function hideAll()
+	local parts, cfs = {}, {}
+	local away = CFrame.new(0, -1e4, 0)
+	for _, ch in chevrons do
+		table.insert(parts, ch.left); table.insert(cfs, away)
+		table.insert(parts, ch.right); table.insert(cfs, away)
+	end
+	for _, s in strip do
+		table.insert(parts, s); table.insert(cfs, away)
+	end
+	if ring then
+		table.insert(parts, ring); table.insert(cfs, away)
+	end
+	if #parts > 0 then
+		Workspace:BulkMoveTo(parts, cfs, Enum.BulkMoveMode.FireCFrameChanged)
+	end
+end
+
+local function updateEdge(pos: Vector3?)
+	local holder = edgeHolder
+	if not holder then
+		return
+	end
+	local cam = Workspace.CurrentCamera
+	local shown, x, y, rot = false, 0, 0, 0
+	if pos and cam then
+		local v = cam:WorldToViewportPoint(pos)
+		local vp = cam.ViewportSize
+		shown, x, y, rot = GuideMath.edgeArrow(v.X, v.Y, v.Z > 0, vp.X, vp.Y)
+	end
+	if shown then
+		holder.Position = UDim2.fromOffset(x, y)
+		holder.Rotation = rot
+	end
+	if shown ~= edgeShown then
+		edgeShown = shown
+		Motion.cancelAll(holder)
+		if shown then
+			holder.Visible = true
+			Motion.popIn(holder :: any, { from = 0.4, spring = "bouncy" })
+		else
+			holder.Visible = false
+		end
+	end
+end
+
+local function step()
+	local t = os.clock()
+	local reduced = Motion.isReduced()
+	local tgt = target
+	local root = rootPart()
+	local foot: Vector3? = nil
+	local tall = 0
+	if tgt and tgt.Parent then
+		foot, tall = footOf(tgt)
+	elseif tgt then
+		GuidePath.clear()
+		return
+	end
+	-- main arrow: bounce over the target
+	if main and foot then
+		local y, squash, stretch = GuideMath.bounce(t + main.phase, if reduced then BEAM.bobSeconds * 2 else BEAM.bobSeconds, if reduced then BEAM.bobStuds * 0.4 else BEAM.bobStuds)
+		main.anchor.Position = foot + Vector3.new(0, tall, 0)
+		main.gui.StudsOffsetWorldSpace = Vector3.new(0, BEAM.arrowHeight * 0.5 + y, 0)
+		main.icon.Size = UDim2.fromScale(stretch, squash)
+	end
+	for _, m in extras do
+		if m.target.Parent then
+			local f, h = footOf(m.target)
+			if f then
+				local y, squash, stretch = GuideMath.bounce(t + m.phase, BEAM.bobSeconds, BEAM.bobStuds * 0.7)
+				m.anchor.Position = f + Vector3.new(0, h, 0)
+				m.gui.StudsOffsetWorldSpace = Vector3.new(0, 2.5 + y, 0)
+				m.icon.Size = UDim2.fromScale(stretch, squash)
+			end
+		end
+	end
+	updateEdge(if foot then foot + Vector3.new(0, tall * 0.5, 0) else nil)
+	if not (foot and root) then
+		hideAll()
+		return
+	end
+	local from = root.Position - Vector3.new(0, root.Size.Y / 2 + 2.6, 0) -- about the feet
+	local flat = Vector3.new(foot.X - from.X, 0, foot.Z - from.Z)
+	local length = flat.Magnitude
+	local alpha = GuideMath.pathAlpha(length, hideWithin)
+	if alpha <= 0 or length < 0.5 then
+		hideAll()
+		return
+	end
+	setPartsVisible(alpha)
+	local dir = flat.Unit
+	local drawn = GuideMath.drawnLength(length)
+	local n = LOOK.segments
+	-- refresh the ground heights a few times a second
+	if t - heightsAt > 0.15 or #heights ~= n + 1 then
+		heightsAt = t
+		local filter: { Instance } = { folder :: Instance }
+		local char = Players.LocalPlayer.Character
+		if char then
+			table.insert(filter, char)
+		end
+		local creatures = Workspace:FindFirstChild("Creatures")
+		if creatures then
+			table.insert(filter, creatures)
+		end
+		rayParams.FilterDescendantsInstances = filter
+		for i = 0, n do
+			local a = i / n
+			local p = from + dir * (drawn * a)
+			local yGuess = from.Y + (foot.Y - from.Y) * (drawn * a / length)
+			heights[i + 1] = groundAt(p.X, yGuess, p.Z)
+		end
+	end
+	local function pointAt(d: number): Vector3
+		local a = math.clamp(d / drawn, 0, 1) * n
+		local i = math.floor(a)
+		local frac = a - i
+		local h0 = heights[i + 1] or from.Y
+		local h1 = heights[math.min(i + 2, n + 1)] or h0
+		local p = from + dir * d
+		return Vector3.new(p.X, h0 + (h1 - h0) * frac + 0.12, p.Z)
+	end
+	local parts: { BasePart } = {}
+	local cfs: { CFrame } = {}
+	-- the strip, one piece per segment, each lying on the ground between its two ends
+	local seg = drawn / n
+	for i, s in strip do
+		local a, b = pointAt((i - 1) * seg), pointAt(i * seg)
+		local mid = (a + b) / 2
+		local len = (b - a).Magnitude
+		if s.Size.Z ~= len then
+			s.Size = Vector3.new(BEAM.width, 0.06, math.max(len, 0.1))
+		end
+		table.insert(parts, s)
+		table.insert(cfs, if len > 1e-3 then CFrame.lookAt(mid, b) else CFrame.new(mid))
+	end
+	-- chevrons flowing toward the target; each is two arms in a forward-pointing V that shrinks in at the ends
+	local list = GuideMath.chevrons(length, if reduced then 0 else t)
+	for i, ch in chevrons do
+		local d = list[i]
+		if d then
+			local p = pointAt(d)
+			local ahead = pointAt(d + 0.6)
+			local base = CFrame.lookAt(p, Vector3.new(ahead.X, ahead.Y, ahead.Z) + dir * 0.01)
+			local k = GuideMath.chevronAlpha(d, length) * alpha
+			local spread = 0.55 * k
+			ch.left.Transparency = 1 - k * 0.9
+			ch.right.Transparency = ch.left.Transparency
+			table.insert(parts, ch.left)
+			table.insert(cfs, base * CFrame.new(-spread, 0.04, 0) * CFrame.Angles(0, math.rad(-40), 0))
+			table.insert(parts, ch.right)
+			table.insert(cfs, base * CFrame.new(spread, 0.04, 0) * CFrame.Angles(0, math.rad(40), 0))
+		else
+			table.insert(parts, ch.left); table.insert(cfs, CFrame.new(0, -1e4, 0))
+			table.insert(parts, ch.right); table.insert(cfs, CFrame.new(0, -1e4, 0))
+		end
+	end
+	-- the target ring breathes
+	local r = ring
+	if r then
+		local pulse = if reduced then 1 else 1 + 0.12 * math.sin(t * 2 * math.pi / 1.1)
+		local d = math.clamp(tall * 0.9, 4, 10) * pulse
+		r.Size = Vector3.new(0.12, d, d)
+		local g = groundAt(foot.X, foot.Y + 1, foot.Z)
+		table.insert(parts, r)
+		table.insert(cfs, CFrame.new(foot.X, g + 0.1, foot.Z) * CFrame.Angles(0, 0, math.rad(90)))
+	end
+	Workspace:BulkMoveTo(parts, cfs, Enum.BulkMoveMode.FireCFrameChanged)
+end
+
+function GuidePath.init()
+	if folder then
+		return
+	end
+	local f = Instance.new("Folder")
+	f.Name = "SplatOnboardingGuide"
+	f.Parent = Workspace
+	folder = f
+	local gui = make("ScreenGui", {
+		Name = "SplatOnboardingEdge", ResetOnSpawn = false, IgnoreGuiInset = true, DisplayOrder = 18,
+		ZIndexBehavior = Enum.ZIndexBehavior.Sibling,
+	}, Players.LocalPlayer:WaitForChild("PlayerGui")) :: ScreenGui
+	local holder = make("Frame", { Name = "EdgeArrow", BackgroundTransparency = 1, AnchorPoint = Vector2.new(0.5, 0.5), Size = UDim2.fromOffset(56, 56), Visible = false, Active = false }, gui) :: Frame
+	local disc = make("Frame", { Name = "Disc", BackgroundColor3 = Ui.rgb(0x1B1B2F), BackgroundTransparency = 0.35, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.fromScale(0.9, 0.9) }, holder)
+	Ui.pill(disc)
+	Ui.stroke(disc, 2, 0xFFFFFF, 0.4)
+	local ic = Ui.icon("arrowUp", 36, colour, holder)
+	ic.AnchorPoint = Vector2.new(0.5, 0.5)
+	ic.Position = UDim2.fromScale(0.5, 0.5)
+	edgeHolder = holder
+	local pc = Players.LocalPlayer:GetAttribute("PaintColour")
+	if type(pc) == "number" then
+		colour = pc
+	end
+	Players.LocalPlayer:GetAttributeChangedSignal("PaintColour"):Connect(function()
+		local v = Players.LocalPlayer:GetAttribute("PaintColour")
+		if type(v) == "number" then
+			colour = v
+			recolour()
+		end
+	end)
+	RunService.Heartbeat:Connect(function()
+		if (target or #extras > 0) and not hiddenAll then
+			local ok, err = pcall(step)
+			if not ok then
+				warn("GuidePath: " .. tostring(err))
+			end
+		end
+	end)
+end
+
+-- Points the path, ring and arrow at `inst` (a Model or BasePart). Same target again keeps the live guide.
+function GuidePath.point(inst: Instance, opts: { hideWithin: number? }?)
+	if target == inst then
+		return
+	end
+	GuidePath.clear()
+	ensureParts()
+	recolour()
+	target = inst
+	hideWithin = (opts and opts.hideWithin) or BEAM.fadeDistance
+	main = makeMarker(inst, 64)
+	main.gui.Enabled = not hiddenAll
+	heights = {}
+end
+
+-- Small bouncing arrows over extra targets (the next nearest creatures). Replaces the previous set.
+function GuidePath.markers(list: { Instance })
+	local keep: { [Instance]: Marker } = {}
+	for _, m in extras do
+		keep[m.target] = m
+	end
+	local nextList: { Marker } = {}
+	for _, inst in list do
+		local m = keep[inst]
+		if m then
+			keep[inst] = nil
+		else
+			m = makeMarker(inst, 40)
+			m.gui.Enabled = not hiddenAll
+		end
+		table.insert(nextList, m :: Marker)
+	end
+	for _, m in keep do
+		dropMarker(m)
+	end
+	extras = nextList
+end
+
+-- Hides everything while a reveal or another big moment owns the screen; the guide comes back as it was.
+function GuidePath.setHidden(on: boolean)
+	if hiddenAll == on then
+		return
+	end
+	hiddenAll = on
+	if main then
+		main.gui.Enabled = not on
+	end
+	for _, m in extras do
+		m.gui.Enabled = not on
+	end
+	if on then
+		hideAll()
+		updateEdge(nil)
+	end
+end
+
+function GuidePath.current(): Instance?
+	return target
+end
+
+function GuidePath.clear()
+	target = nil
+	dropMarker(main)
+	main = nil
+	hideAll()
+	updateEdge(nil)
+end
+
+function GuidePath.clearAll()
+	GuidePath.clear()
+	GuidePath.markers({})
+end
+
+return GuidePath
