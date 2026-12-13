@@ -56485,7 +56485,7 @@
         -320.125
       ],
       "groundY": null,
-      "tris": 17254,
+      "tris": 17160,
       "parts": [
         {
           "name": "FarLod_Meadow",
@@ -68299,6 +68299,7 @@
         "candy": null,
         "crystal": null,
         "storm": null,
+        "meadow_a": null,
         "meadow_eb": "98423480564820"
       },
       "variants": [
@@ -68307,6 +68308,7 @@
         "candy",
         "crystal",
         "storm",
+        "meadow_a",
         "meadow_eb"
       ],
       "voxelSize": 0.5,
@@ -68701,6 +68703,7 @@
         "crystal": null,
         "storm": null,
         "meadow_a": "81250991838588",
+        "meadow_db": null,
         "meadow_eb": "84478030021304"
       },
       "variants": [
@@ -68710,6 +68713,7 @@
         "crystal",
         "storm",
         "meadow_a",
+        "meadow_db",
         "meadow_eb"
       ],
       "voxelSize": 0.5,
@@ -68828,14 +68832,18 @@
         "meadow_d": null,
         "candy": null,
         "crystal": null,
-        "storm": null
+        "storm": null,
+        "meadow_a": null,
+        "meadow_db": null
       },
       "variants": [
         "meadow",
         "meadow_d",
         "candy",
         "crystal",
-        "storm"
+        "storm",
+        "meadow_a",
+        "meadow_db"
       ],
       "voxelSize": 0.5,
       "voxels": [
@@ -80774,14 +80782,16 @@
         "meadow_d": "72882168996350",
         "candy": null,
         "meadow_b": "76433373111610",
-        "meadow_bb": "76433373111610"
+        "meadow_bb": "76433373111610",
+        "meadow_db": null
       },
       "variants": [
         "meadow",
         "meadow_d",
         "candy",
         "meadow_b",
-        "meadow_bb"
+        "meadow_bb",
+        "meadow_db"
       ],
       "voxelSize": 0.25,
       "voxels": [
@@ -88555,6 +88565,7 @@
         "meadow_ab": "116823280172161",
         "meadow_b": "112834345359184",
         "meadow_bb": "120128137126462",
+        "meadow_db": null,
         "meadow_e": "126318862694422"
       },
       "variants": [
@@ -88566,6 +88577,7 @@
         "meadow_ab",
         "meadow_b",
         "meadow_bb",
+        "meadow_db",
         "meadow_e"
       ],
       "voxelSize": 0.5,
@@ -152233,8 +152245,7 @@
         "storm",
         "candy_e",
         "crystal_eb",
-        "meadow_e",
-        "meadow_eb"
+        "meadow_a"
       ],
       "voxelSize": 1.0,
       "voxels": [
@@ -152309,8 +152320,7 @@
         "candy_e",
         "crystal_db",
         "crystal_e",
-        "meadow_db",
-        "meadow_e"
+        "meadow_a"
       ],
       "voxelSize": 1.0,
       "voxels": [
@@ -152605,7 +152615,7 @@
         "storm",
         "crystal_b",
         "hub",
-        "meadow_db"
+        "meadow_a"
       ],
       "voxelSize": 1.0,
       "voxels": [
@@ -153209,8 +153219,7 @@
         "candy_c",
         "candy_d",
         "crystal_ab",
-        "meadow_b",
-        "meadow_d"
+        "meadow_a"
       ],
       "voxelSize": 1.0,
       "voxels": [
@@ -153291,9 +153300,7 @@
         "crystal_c",
         "crystal_cb",
         "crystal_d",
-        "meadow_ab",
-        "meadow_c",
-        "meadow_db"
+        "meadow_a"
       ],
       "voxelSize": 1.0,
       "voxels": [
@@ -153368,9 +153375,7 @@
         "candy_e",
         "crystal_b",
         "crystal_eb",
-        "meadow_cb",
-        "meadow_e",
-        "meadow_eb"
+        "meadow_a"
       ],
       "voxelSize": 1.0,
       "voxels": [
@@ -153445,8 +153450,7 @@
         "candy_e",
         "crystal_db",
         "crystal_e",
-        "meadow_db",
-        "meadow_e"
+        "meadow_a"
       ],
       "voxelSize": 1.0,
       "voxels": [
@@ -154455,9 +154459,7 @@
         "crystal_c",
         "crystal_cb",
         "crystal_d",
-        "meadow_ab",
-        "meadow_c",
-        "meadow_db"
+        "meadow_a"
       ],
       "voxelSize": 1.0,
       "voxels": [
@@ -154530,7 +154532,7 @@
         "storm",
         "candy_c",
         "crystal_b",
-        "meadow_cb"
+        "meadow_a"
       ],
       "voxelSize": 1.0,
       "voxels": [
@@ -155681,8 +155683,7 @@
         "storm",
         "candy_e",
         "crystal_eb",
-        "meadow_e",
-        "meadow_eb"
+        "meadow_a"
       ],
       "voxelSize": 1.0,
       "voxels": [
@@ -155756,8 +155757,7 @@
         "candy_e",
         "crystal_db",
         "crystal_e",
-        "meadow_db",
-        "meadow_e"
+        "meadow_a"
       ],
       "voxelSize": 1.0,
       "voxels": [
@@ -156182,7 +156182,8 @@
         "meadow",
         "candy",
         "crystal",
-        "storm"
+        "storm",
+        "meadow_a"
       ],
       "voxelSize": 1.0,
       "voxels": [
@@ -156618,8 +156619,7 @@
         "candy_c",
         "candy_d",
         "crystal_ab",
-        "meadow_b",
-        "meadow_d"
+        "meadow_a"
       ],
       "voxelSize": 1.0,
       "voxels": [
@@ -156700,9 +156700,7 @@
         "crystal_c",
         "crystal_cb",
         "crystal_d",
-        "meadow_ab",
-        "meadow_c",
-        "meadow_db"
+        "meadow_a"
       ],
       "voxelSize": 1.0,
       "voxels": [
@@ -158296,7 +158294,8 @@
         "meadow",
         "candy",
         "crystal",
-        "storm"
+        "storm",
+        "meadow_a"
       ],
       "voxelSize": 1.0,
       "voxels": [
@@ -158940,6 +158939,7 @@
         "storm",
         "crystal_b",
         "hub",
+        "meadow_a",
         "storm_c"
       ],
       "voxelSize": 1.0,
@@ -159159,7 +159159,8 @@
         "meadow",
         "candy",
         "crystal",
-        "storm"
+        "storm",
+        "meadow_a"
       ],
       "voxelSize": 1.0,
       "voxels": [
@@ -159305,6 +159306,7 @@
         "storm",
         "candy_b",
         "candy_c",
+        "meadow_a",
         "storm_c"
       ],
       "voxelSize": 1.0,
@@ -159452,6 +159454,7 @@
         "crystal",
         "storm",
         "candy_d",
+        "meadow_a",
         "storm_c"
       ],
       "voxelSize": 1.0,
@@ -159893,6 +159896,7 @@
         "crystal_a",
         "crystal_b",
         "crystal_cb",
+        "meadow_a",
         "storm_c"
       ],
       "voxelSize": 1.0,
@@ -160121,6 +160125,7 @@
         "candy_e",
         "crystal_a",
         "crystal_b",
+        "meadow_a",
         "storm_c"
       ],
       "voxelSize": 1.0,
@@ -160883,7 +160888,8 @@
         "meadow",
         "candy",
         "crystal",
-        "storm"
+        "storm",
+        "meadow_d"
       ],
       "voxelSize": 0.5,
       "voxels": [
@@ -161106,7 +161112,7 @@
         "candy_b",
         "crystal_b",
         "hub",
-        "meadow_a",
+        "meadow_db",
         "storm_b",
         "storm_c",
         "storm_cb",
@@ -161189,7 +161195,8 @@
         "candy_d",
         "crystal_b",
         "hub",
-        "meadow_a",
+        "meadow_b",
+        "meadow_c",
         "meadow_d",
         "storm_c"
       ],
@@ -161272,6 +161279,7 @@
         "crystal_cb",
         "hub",
         "meadow_a",
+        "meadow_d",
         "storm_c"
       ],
       "voxelSize": 0.5,
@@ -161359,7 +161367,10 @@
         "meadow_ab",
         "meadow_b",
         "meadow_bb",
+        "meadow_c",
         "meadow_cb",
+        "meadow_d",
+        "meadow_db",
         "meadow_e",
         "meadow_eb",
         "storm_c",
@@ -161447,10 +161458,14 @@
         "crystal_e",
         "hub",
         "meadow_a",
+        "meadow_ab",
         "meadow_b",
+        "meadow_bb",
+        "meadow_c",
+        "meadow_cb",
         "meadow_d",
-        "meadow_db",
         "meadow_e",
+        "meadow_eb",
         "storm_c"
       ],
       "voxelSize": 0.5,
@@ -161537,10 +161552,12 @@
         "crystal_d",
         "crystal_e",
         "hub",
-        "meadow_a",
-        "meadow_ab",
+        "meadow_b",
+        "meadow_bb",
         "meadow_c",
-        "meadow_db",
+        "meadow_cb",
+        "meadow_d",
+        "meadow_e",
         "storm_c"
       ],
       "voxelSize": 0.5,
@@ -161627,7 +161644,10 @@
         "meadow_ab",
         "meadow_b",
         "meadow_bb",
+        "meadow_c",
         "meadow_cb",
+        "meadow_d",
+        "meadow_db",
         "meadow_e",
         "meadow_eb",
         "storm_b",
@@ -161716,10 +161736,14 @@
         "crystal_e",
         "hub",
         "meadow_a",
+        "meadow_ab",
         "meadow_b",
+        "meadow_bb",
+        "meadow_cb",
         "meadow_d",
         "meadow_db",
         "meadow_e",
+        "meadow_eb",
         "storm_c"
       ],
       "voxelSize": 0.5,
@@ -161808,8 +161832,12 @@
         "hub",
         "meadow_a",
         "meadow_ab",
+        "meadow_b",
+        "meadow_bb",
         "meadow_c",
-        "meadow_db",
+        "meadow_cb",
+        "meadow_d",
+        "meadow_e",
         "storm_c"
       ],
       "voxelSize": 0.5,
@@ -161895,8 +161923,9 @@
         "hub",
         "meadow_a",
         "meadow_ab",
-        "meadow_bb",
         "meadow_cb",
+        "meadow_d",
+        "meadow_e",
         "meadow_eb",
         "storm_b",
         "storm_c",
@@ -161981,7 +162010,11 @@
         "hub",
         "meadow_a",
         "meadow_b",
+        "meadow_bb",
+        "meadow_c",
         "meadow_d",
+        "meadow_db",
+        "meadow_eb",
         "storm_c"
       ],
       "voxelSize": 0.5,
@@ -162066,9 +162099,12 @@
         "crystal_cb",
         "hub",
         "meadow_a",
-        "meadow_ab",
+        "meadow_b",
+        "meadow_bb",
         "meadow_c",
         "meadow_db",
+        "meadow_e",
+        "meadow_eb",
         "storm_c"
       ],
       "voxelSize": 0.5,
@@ -162149,11 +162185,13 @@
         "crystal_d",
         "crystal_db",
         "crystal_eb",
-        "meadow_a",
         "meadow_ab",
         "meadow_b",
         "meadow_bb",
+        "meadow_c",
         "meadow_cb",
+        "meadow_d",
+        "meadow_db",
         "meadow_e",
         "meadow_eb"
       ],
@@ -162236,10 +162274,13 @@
         "crystal_db",
         "crystal_e",
         "hub",
+        "meadow_a",
+        "meadow_ab",
         "meadow_b",
-        "meadow_d",
-        "meadow_db",
-        "meadow_e"
+        "meadow_bb",
+        "meadow_cb",
+        "meadow_e",
+        "meadow_eb"
       ],
       "voxelSize": 0.5,
       "voxels": [
@@ -162325,9 +162366,7 @@
         "crystal_d",
         "crystal_e",
         "hub",
-        "meadow_ab",
-        "meadow_c",
-        "meadow_db"
+        "meadow_d"
       ],
       "voxelSize": 0.5,
       "voxels": [
@@ -164924,6 +164963,7 @@
         "storm",
         "candy_e",
         "crystal_b",
+        "meadow_a",
         "storm_c"
       ],
       "voxelSize": 1.0,
@@ -166040,7 +166080,8 @@
         "candy",
         "crystal",
         "storm",
-        "hub"
+        "hub",
+        "meadow_a"
       ],
       "voxelSize": 1.0,
       "voxels": [
@@ -166258,7 +166299,8 @@
         "meadow",
         "candy",
         "crystal",
-        "storm"
+        "storm",
+        "meadow_a"
       ],
       "voxelSize": 1.0,
       "voxels": [
@@ -166332,6 +166374,7 @@
         "storm",
         "candy_c",
         "crystal_b",
+        "meadow_a",
         "storm_c"
       ],
       "voxelSize": 1.0,
@@ -177430,8 +177473,8 @@
         "crystal": null,
         "storm": null,
         "meadow_a": "119177759274809",
-        "meadow_ab": "134129585069460",
         "meadow_c": "125796091925467",
+        "meadow_d": null,
         "meadow_db": "80956412564307"
       },
       "variants": [
@@ -177440,8 +177483,8 @@
         "crystal",
         "storm",
         "meadow_a",
-        "meadow_ab",
         "meadow_c",
+        "meadow_d",
         "meadow_db"
       ],
       "voxelSize": 0.5,
@@ -177499,8 +177542,8 @@
             "crystal": "#6EC8F0",
             "storm": "#6EC8F0",
             "meadow_a": "#5FBDEB",
-            "meadow_ab": "#5FBDEB",
             "meadow_c": "#5FBDEB",
+            "meadow_d": "#5FBDEB",
             "meadow_db": "#5FBDEB"
           },
           "size": [
@@ -177640,6 +177683,7 @@
         "meadow_a": "106164098191906",
         "meadow_ab": "72528776541579",
         "meadow_c": "80621289004084",
+        "meadow_d": null,
         "meadow_db": "82923976438668"
       },
       "variants": [
@@ -177650,6 +177694,7 @@
         "meadow_a",
         "meadow_ab",
         "meadow_c",
+        "meadow_d",
         "meadow_db"
       ],
       "voxelSize": 0.5,
@@ -177709,6 +177754,7 @@
             "meadow_a": "#5FBDEB",
             "meadow_ab": "#5FBDEB",
             "meadow_c": "#5FBDEB",
+            "meadow_d": "#5FBDEB",
             "meadow_db": "#5FBDEB"
           },
           "size": [
@@ -177882,6 +177928,7 @@
         "crystal": null,
         "storm": null,
         "meadow_ab": null,
+        "meadow_d": null,
         "meadow_db": null
       },
       "variants": [
@@ -177890,6 +177937,7 @@
         "crystal",
         "storm",
         "meadow_ab",
+        "meadow_d",
         "meadow_db"
       ],
       "voxelSize": 0.5,
@@ -177947,6 +177995,7 @@
             "crystal": "#6EC8F0",
             "storm": "#6EC8F0",
             "meadow_ab": "#5FBDEB",
+            "meadow_d": "#5FBDEB",
             "meadow_db": "#5FBDEB"
           },
           "size": [
