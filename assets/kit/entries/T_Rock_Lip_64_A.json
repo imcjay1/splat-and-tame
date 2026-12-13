@@ -24,12 +24,10 @@
     "candy",
     "crystal",
     "storm",
-    "meadow_a",
-    "meadow_b",
-    "meadow_d",
-    "meadow_db",
-    "meadow_e",
-    "meadow_eb"
+    "candy_b",
+    "candy_c",
+    "candy_d",
+    "candy_e"
   ],
   "voxelSize": 0.5,
   "voxels": [
@@ -100,12 +98,10 @@
     "candy": "dc96ae5eb5ecfa28",
     "crystal": "345033ba64e99341",
     "storm": "b37efebaa3b04a0a",
-    "meadow_a": "c1e53fc3786083f6",
-    "meadow_b": "4ce5dc532d5728ec",
-    "meadow_d": "e7216ae4c08f7add",
-    "meadow_db": "7546cf28b4b45372",
-    "meadow_e": "ba00482417022d8d",
-    "meadow_eb": "fc417236d3fc66b0"
+    "candy_b": "d18ba756b13dcc8d",
+    "candy_c": "0abc7d3a26230c6f",
+    "candy_d": "33011f015ef28def",
+    "candy_e": "391ab7970e28c370"
   },
   "spec": {},
   "sockets": null,
@@ -115,17 +111,19 @@
     "texture:candy": "assets/kit/textures/T_Rock_Lip_64_A__candy.png",
     "texture:crystal": "assets/kit/textures/T_Rock_Lip_64_A__crystal.png",
     "texture:storm": "assets/kit/textures/T_Rock_Lip_64_A__storm.png",
-    "texture:meadow_a": "assets/kit/textures/T_Rock_Lip_64_A__meadow_a.png",
-    "texture:meadow_b": "assets/kit/textures/T_Rock_Lip_64_A__meadow_b.png",
-    "texture:meadow_d": "assets/kit/textures/T_Rock_Lip_64_A__meadow_d.png",
-    "texture:meadow_db": "assets/kit/textures/T_Rock_Lip_64_A__meadow_db.png",
-    "texture:meadow_e": "assets/kit/textures/T_Rock_Lip_64_A__meadow_e.png",
-    "texture:meadow_eb": "assets/kit/textures/T_Rock_Lip_64_A__meadow_eb.png"
+    "preview:meadow": "assets/kit/previews/T_Rock_Lip_64_A__meadow.png",
+    "preview:candy": "assets/kit/previews/T_Rock_Lip_64_A__candy.png",
+    "preview:crystal": "assets/kit/previews/T_Rock_Lip_64_A__crystal.png",
+    "preview:storm": "assets/kit/previews/T_Rock_Lip_64_A__storm.png",
+    "texture:candy_b": "assets/kit/textures/T_Rock_Lip_64_A__candy_b.png",
+    "texture:candy_c": "assets/kit/textures/T_Rock_Lip_64_A__candy_c.png",
+    "texture:candy_d": "assets/kit/textures/T_Rock_Lip_64_A__candy_d.png",
+    "texture:candy_e": "assets/kit/textures/T_Rock_Lip_64_A__candy_e.png"
   },
   "timings": {
     "build": 0.002,
     "mesh": 0.01,
-    "bake": 0.75,
+    "bake": 0.603,
     "render": 0.0
   }
 }

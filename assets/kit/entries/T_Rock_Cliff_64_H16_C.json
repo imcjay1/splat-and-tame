@@ -22,7 +22,7 @@
     "candy",
     "crystal",
     "storm",
-    "meadow_a"
+    "candy_c"
   ],
   "voxelSize": 1.0,
   "voxels": [
@@ -101,7 +101,7 @@
     "candy": "49eff5c4eecd7b50",
     "crystal": "89ffd37eea28b6ad",
     "storm": "91e86677623e5703",
-    "meadow_a": "ab718d958510dcc5"
+    "candy_c": "4c09737f5357b917"
   },
   "spec": {},
   "sockets": null,
@@ -111,12 +111,16 @@
     "texture:candy": "assets/kit/textures/T_Rock_Cliff_64_H16_C__candy.png",
     "texture:crystal": "assets/kit/textures/T_Rock_Cliff_64_H16_C__crystal.png",
     "texture:storm": "assets/kit/textures/T_Rock_Cliff_64_H16_C__storm.png",
-    "texture:meadow_a": "assets/kit/textures/T_Rock_Cliff_64_H16_C__meadow_a.png"
+    "preview:meadow": "assets/kit/previews/T_Rock_Cliff_64_H16_C__meadow.png",
+    "preview:candy": "assets/kit/previews/T_Rock_Cliff_64_H16_C__candy.png",
+    "preview:crystal": "assets/kit/previews/T_Rock_Cliff_64_H16_C__crystal.png",
+    "preview:storm": "assets/kit/previews/T_Rock_Cliff_64_H16_C__storm.png",
+    "texture:candy_c": "assets/kit/textures/T_Rock_Cliff_64_H16_C__candy_c.png"
   },
   "timings": {
-    "build": 0.02,
-    "mesh": 0.005,
-    "bake": 0.392,
+    "build": 0.022,
+    "mesh": 0.011,
+    "bake": 0.405,
     "render": 0.0
   }
 }

@@ -23,7 +23,7 @@
     "candy",
     "crystal",
     "storm",
-    "meadow_a"
+    "candy_e"
   ],
   "voxelSize": 1.0,
   "voxels": [
@@ -102,7 +102,7 @@
     "candy": "656a90b3a2c686b5",
     "crystal": "53b3389f8162dcea",
     "storm": "f6bf2148d592a093",
-    "meadow_a": "3e302bf5368df4fa"
+    "candy_e": "857b00f6976b8721"
   },
   "spec": {},
   "sockets": null,
@@ -112,12 +112,16 @@
     "texture:candy": "assets/kit/textures/T_Rock_Stalactites_S_B__candy.png",
     "texture:crystal": "assets/kit/textures/T_Rock_Stalactites_S_B__crystal.png",
     "texture:storm": "assets/kit/textures/T_Rock_Stalactites_S_B__storm.png",
-    "texture:meadow_a": "assets/kit/textures/T_Rock_Stalactites_S_B__meadow_a.png"
+    "preview:meadow": "assets/kit/previews/T_Rock_Stalactites_S_B__meadow.png",
+    "preview:candy": "assets/kit/previews/T_Rock_Stalactites_S_B__candy.png",
+    "preview:crystal": "assets/kit/previews/T_Rock_Stalactites_S_B__crystal.png",
+    "preview:storm": "assets/kit/previews/T_Rock_Stalactites_S_B__storm.png",
+    "texture:candy_e": "assets/kit/textures/T_Rock_Stalactites_S_B__candy_e.png"
   },
   "timings": {
-    "build": 0.05,
-    "mesh": 0.002,
-    "bake": 0.202,
+    "build": 0.003,
+    "mesh": 0.01,
+    "bake": 0.21,
     "render": 0.0
   }
 }

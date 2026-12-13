@@ -32,6 +32,7 @@ import os
 
 import numpy as np
 
+from .. import exterior
 from ..core import Stage, foot, meta, surface_y, yaw_for, yaw_two  # noqa: F401
 from ..spec import EDGES, HALF, REPO, bands  # noqa: F401
 
@@ -80,6 +81,18 @@ PARAMS = {
         "gate": "G_GateArch_{island}",
         "bluff_vine": "C_FrostingDrip_A",
         "bluff_ledge": "C_ChocolateRock_S_A",
+        # (13 Dec, exterior) rock1 floating-island rim and underside, candy family (icing lips, toffee drips). Every
+        # stage theme is a copy of this one (T(), Candy_20, massif cells), so the key reaches all 20 stages.
+        "exterior": exterior.preset(
+            "candy",
+            # glide lanes kept clear of fragments (island-local x, z, r): Meadow summit pad -> Candy_01 beach over the
+            # south-west rim, and Candy_20's pad -> Crystal_01 out over the west rim
+            keepout=[(300, 660, 44), (200, 700, 44), (90, 740, 44), (-20, 780, 44),
+                     (20, 400, 40), (-40, 408, 40)],
+            # toffee drips under the lips about every third rim piece (140 triangles each); six plain fragments,
+            # since candy_extras adds six iced islets carrying candy
+            rim_hang_every=3, n_fragments=6,
+        ),
     },
 }
 
@@ -229,6 +242,248 @@ def wall64(self, e, rise=None, gate=False, waterfall_at=None, base=None):
     return segs
 
 
+# ---------------------------------------------------------------------------------------------------------------------
+# exterior colours (13 Dec): the rock1 pieces are skinned by area palettes. Candy_A and Candy_Ab have rose rock under rose
+# icing, so a rim in them reads as one pink mass; those areas take the caramel Candy_C rock (dusky rose icing) instead.
+# The rim takes the colours of the cell above it, so it changes round the island with the areas (caramel, peach,
+# lemon, vanilla); under it the cake is Neapolitan as in v4: chocolate lobes, vanilla core, pinnacles and stalactites.
+# The b variants share their main area's rock and nearly its icing, so they take the main palette: every T_Rock piece
+# is a unique 256 to 1024 px texture per palette, and this keeps Candy at 4 rock palettes instead of 8.
+ROCK_PAL = {"Candy_A": "Candy_C", "Candy_Ab": "Candy_C", "Candy_Bb": "Candy_B", "Candy_Cb": "Candy_C",
+            "Candy_Db": "Candy_D", "Candy_Eb": "Candy_E"}
+LOBE_PAL = "Candy_C"
+CORE_PAL = "Candy_E"
+
+
+def rock_pal(pal: str) -> str:
+    return ROCK_PAL.get(pal, pal)
+
+
+def cell_pal(spec, c) -> str | None:
+    sid = spec.by_cell.get(tuple(c))
+    if sid:
+        return spec.stage(sid)["palette"]
+    if spec.cell_kind(tuple(c)) == "massif":
+        return spec.params["massif_palette"]
+    return None
+
+
+def wall_any(self, e, rise=None, gate=False, waterfall_at=None, base=None):
+    """Rock-cliff walls with lips (core.Stage.wall) when the theme opts in to the rock1 exterior, else the 64-wide
+    candy cliff blocks (wall64). Rock walls take the colours of the higher side, whose floor the lip edges."""
+    ext = exterior.ext_of(self.theme)
+    if not (ext and ext.get("walls", True)):
+        return wall64(self, e, rise, gate=gate, waterfall_at=waterfall_at, base=base)
+    n0 = len(self.pieces)
+    segs = Stage.wall(self, e, rise, gate=gate, waterfall_at=waterfall_at, base=base)
+    dx, dz = EDGES[e]
+    up = cell_pal(self.spec, (self.cell[0] + dx, self.cell[1] + dz))
+    own = getattr(self, "palette", None) or (self.st or {}).get("palette") or self.spec.params["massif_palette"]
+    for pc in self.pieces[n0:]:
+        if pc["kit"].startswith("T_Rock_"):
+            pc["palette"] = rock_pal(up or own)
+    return segs
+
+
+def rim_risers(self):
+    """Rock risers on outer edges whose tiles stand above the floor (the Candy_03 ziggurat, Candy_08 and Candy_11
+    banks, mounds and daises that run to the rim). The shell's rim cliff tops out at the floor, so without them the
+    raised tiles float over an open side. Each run of equal height gets rock-cliff courses facing out, face plane on
+    the boundary, the top 1 under the tiles and a lip; island corners get CornerOut and LipOut. Pieces carry
+    `riser`, which shell_post reads to drop the rim lips they bury."""
+    ext = exterior.ext_of(self.theme)
+    if not ext or not self.outer:
+        return
+    from ..core import yaw_two as _y2
+    rng = np.random.default_rng(int.from_bytes(self.sid.encode(), "little") % (2 ** 32))
+    if hasattr(self, "_rock_ext"):
+        rext = self._rock_ext
+    else:
+        vs = list(ext["variants"])
+        rext = dict(ext, variants=[vs[int(rng.integers(len(vs)))]])
+    pick = exterior.NoRepeat(rng)
+    pal = rock_pal(self.palette)
+    done_corner = set()
+    for e in sorted(self.outer):
+        dx, dz = EDGES[e]
+        out = np.array([dx, dz], float)
+        yaw = yaw_for((0, -1), (dx, dz))
+        hs = []
+        for k in range(8):
+            i, j = {"W": (0, k), "E": (7, k), "N": (k, 0), "S": (k, 7)}[e]
+            hs.append(float(self.h[i, j]))
+        runs, k = [], 0
+        while k < 8:
+            k2 = k
+            while k2 + 1 < 8 and hs[k2 + 1] == hs[k]:
+                k2 += 1
+            if hs[k] > 0.5:
+                runs.append([-HALF + 16 * k, -HALF + 16 * (k2 + 1), hs[k]])
+            k = k2 + 1
+        for lo, hi, h in runs:
+            courses = exterior.wall_courses(h, ext["heights"], self.theme["max_sink"])
+            for side, end in ((-1, lo), (1, hi)):
+                if abs(end) < HALF - 0.5:
+                    continue
+                perp = (0, side) if dx else (side, 0)
+                pe = next(q for q, v in EDGES.items() if v == perp)
+                if pe not in self.outer:
+                    continue
+                if side < 0:
+                    lo += 16
+                else:
+                    hi -= 16
+                key = (e, pe) if e < pe else (pe, e)
+                if key in done_corner:
+                    continue
+                done_corner.add(key)
+                cpt = out * HALF + np.array(perp, float) * HALF
+                cyaw = _y2((0, -1), (-1, 0), (dx, dz), perp)
+                cp = cpt - out * 4 - np.array(perp, float) * 4
+                v = rext["variants"][0]
+                for hgt, ly in courses:
+                    self.add(ext["corner_out"].format(h=hgt, v=v), cp[0], ly, cp[1], cyaw, cls="border", riser=True,
+                             palette=pal)
+                self.add(ext["lip_out"].format(v=v), cp[0], h - exterior.LIP_DROP, cp[1], cyaw, cls="border",
+                         riser=True, palette=pal)
+            a = lo
+            for w, v in exterior.partition(int(round(hi - lo)), rext, pick, ext.get("wall_widths")):
+                mid = a + w / 2
+                bp = np.array([dx * HALF, mid]) if dx else np.array([mid, dz * HALF])
+                cp = bp - out * (exterior.BACK - (exterior.BACK + exterior.JUT) / 2)
+                for hgt, ly in courses:
+                    self.add(ext["cliff"].format(w=w, h=hgt, v=v), cp[0], ly, cp[1], yaw, cls="border", riser=True,
+                             palette=pal)
+                lp = bp - out * 1.0
+                self.add(ext["lip"].format(w=w, v=v), lp[0], h - exterior.LIP_DROP, lp[1], yaw, cls="border",
+                         riser=True, palette=pal)
+                a += w
+
+
+def _nearest_cell(spec, x, z):
+    """The stage or massif cell nearest an island-local point (rim pieces sit on or just outside the boundary)."""
+    best = None
+    for c in list(spec.by_cell) + list(spec.massif_levels):
+        x0, z0 = c[0] * 128, c[1] * 128
+        d = math.hypot(max(x0 - x, 0, x - x0 - 128), max(z0 - z, 0, z - z0 - 128))
+        if best is None or d < best[0] - 1e-6:
+            best = (d, tuple(c))
+    return best[1]
+
+
+def _riser_lips(spec):
+    """Island-local riser lips from the stage files on disk: [(yaw, perpendicular coordinate, lo, hi)] for straight
+    lips and [(x, z)] for corner lips."""
+    straight, corners = [], []
+    for sid in spec.stage_ids:
+        path = os.path.join(spec.dir, sid + ".json")
+        if not os.path.exists(path):
+            continue
+        st = json.load(open(path))
+        c = st["cell"]
+        ox, oz = c[0] * 128 + HALF, c[1] * 128 + HALF
+        for pc in st["pieces"]:
+            if not pc.get("riser"):
+                continue
+            x, z = pc["p"][0] + ox, pc["p"][2] + oz
+            if pc["kit"].startswith("T_Rock_LipOut"):
+                corners.append((x, z))
+            elif pc["kit"].startswith("T_Rock_Lip_"):
+                w = foot(pc["kit"])[0]
+                horiz = pc["yaw"] in (0, 180)   # an N or S edge: the lip runs along x
+                straight.append((pc["yaw"], z if horiz else x, (x if horiz else z) - w / 2, (x if horiz else z) + w / 2))
+    return straight, corners
+
+
+def shell_post(sh):
+    """cli.build_shell hook: per-piece palettes on the exterior (see ROCK_PAL), and no rim lip where a stage's rim
+    riser stands on it (the riser carries its own lip at the raised floor; the buried one poked out between its
+    buttresses)."""
+    spec = sh.spec
+    straight, corners = _riser_lips(spec)
+    keep = []
+    for pc in sh.pieces:
+        k = pc["kit"]
+        if pc.get("role") == "bluff" and k.startswith("T_Rock_LipOut"):
+            if any(abs(pc["p"][0] - x) < 1.5 and abs(pc["p"][2] - z) < 1.5 for x, z in corners):
+                continue
+        elif pc.get("role") == "bluff" and k.startswith("T_Rock_Lip_"):
+            w = foot(k)[0]
+            horiz = pc["yaw"] in (0, 180)
+            perp = pc["p"][2] if horiz else pc["p"][0]
+            a0 = (pc["p"][0] if horiz else pc["p"][2]) - w / 2
+            spans = sorted((lo, hi) for y, q, lo, hi in straight if y == pc["yaw"] and abs(q - perp) < 1.0)
+            reach = a0
+            for lo, hi in spans:
+                if lo <= reach + 0.5:
+                    reach = max(reach, hi)
+            if reach >= a0 + w - 0.5:
+                continue
+        keep.append(pc)
+    sh.pieces[:] = keep
+    candy_extras(sh)
+
+
+# floating candy islets (island-local x, z; prop on top): a rock fragment iced in the area's colours carrying one
+# candy prop, round the rim where the glide from Puffmeadow, the hub and the gate views see them; clear of the
+# glide keepouts
+ISLETS = [(560, 704, "T_Rock_Fragment_M_A", "C_Lollipop_L_A"), (424, 692, "T_Rock_Fragment_M_B", "C_GumdropBush_M_B"),
+          (-46, 296, "T_Rock_Fragment_M_B", "C_CandyCane_L_A"), (-64, 488, "T_Rock_Fragment_M_A", "C_Lollipop_M_B"),
+          (702, 296, "T_Rock_Fragment_M_A", "C_Lollipop_L_B"), (296, -52, "T_Rock_Fragment_M_B", "C_GumdropBush_M_A")]
+ISLET_DROP = (34, 26, 30, 22, 38, 28)      # below the nearest cell's floor
+# stalactite clusters and toffee drips on the core's shallow rim ring (64 to 110 studs in from the edge), whose
+# flat underside showed between the lobes and the dome from below
+RING_PICKS = ["T_Rock_Stalactites_S_A", "T_Rock_UnderHangDrips_A", "T_Rock_Stalactites_S_C", "T_Rock_UnderHangDrips_B",
+              "T_Rock_Stalactites_S_B"]
+
+
+def candy_extras(sh):
+    from ..shell import piece
+    spec = sh.spec
+    surface = exterior.make_surface(sh.pieces)
+    taken = [(p["p"][0], p["p"][2], foot(p["kit"])[0] / 2) for p in sh.pieces
+             if p.get("role") == "underside" and ("Stalactites" in p["kit"] or "UnderHang" in p["kit"]
+                                                  or "Pinnacle" in p["kit"])]
+    spots = []
+    for t in (192, 448):
+        for side in range(4):
+            d = 84 + 10 * ((t // 128 + side) % 3)
+            spots.append([(t, d), (640 - d, t), (t, 640 - d), (d, t)][side])
+    for c in ((92, 92), (548, 92), (92, 548), (548, 548)):
+        spots.append(c)
+    n = 0
+    for x, z in spots:
+        k = RING_PICKS[n % len(RING_PICKS)]
+        r = foot(k)[0] / 2
+        if any(math.hypot(x - a, z - b) < r + c + 6 for a, b, c in taken):
+            continue
+        y = surface(x, z)
+        if y is None:
+            continue
+        sh.pieces.append(piece(k, x, y + 3.5 - exterior.grid_h(k), z, 90 * (n % 4), "underside",
+                               own_palette=LOBE_PAL if "UnderHang" in k else CORE_PAL))
+        taken.append((x, z, r))
+        n += 1
+    for (x, z, fk, prop), drop in zip(ISLETS, ISLET_DROP):
+        c = _nearest_cell(spec, x, z)
+        pal = cell_pal(spec, c)
+        fy = spec.cell_floor(c) - drop - exterior.grid_h(fk)
+        sh.pieces.append(piece(fk, x, fy, z, 90 * (len(sh.pieces) % 4), "underside", own_palette=rock_pal(pal)))
+        top = fy + meta(fk)["meshSizeStuds"][1]
+        sh.pieces.append(piece(prop, x, top - 1.0, z, 90 * ((x + z) // 64 % 4), "underside", own_palette=pal))
+    for pc in sh.pieces:
+        k = pc["kit"]
+        if not k.startswith("T_Rock_") or pc.get("role") == "massif":
+            continue
+        rim = rock_pal(cell_pal(spec, _nearest_cell(spec, pc["p"][0], pc["p"][2])))
+        if pc.get("role") == "bluff" or "Fragment" in k:
+            pc["palette"] = rim
+        elif "UnderRim" in k or "UnderHang" in k:
+            pc["palette"] = LOBE_PAL
+        else:   # core dome, pinnacles, stalactites
+            pc["palette"] = CORE_PAL
+
+
 def falls16(self, x, y_top, z, yaw, drop, cls="border", first_role=None, note=None):
     """A 16-wide fall (T_Waterfall_Wide H48/H32/H16 stacked, top flush with y_top) down `drop` studs; the face looks
     toward yaw's -Z. The last piece may sink into the pool below."""
@@ -355,7 +610,11 @@ class CandyStage(Stage):
             kw["occupy"] = False
         return Stage.prop(self, k, x, z, *a, **kw)
 
-    wall = wall64
+    wall = wall_any
+
+    def borders(self, *a, **kw):
+        Stage.borders(self, *a, **kw)
+        rim_risers(self)
     falls16 = falls16
     fill_open = fill_open
 
@@ -1139,7 +1398,7 @@ def massif(s: Stage):
             s.add(k, -32 + 64 * qi, top - hb - s.floor, -32 + 64 * qj, 90 * ((qi * 3 + qj + s.cell[1]) % 4), solid=True,
                   cls="massif")
     for e in "NSWE":
-        wall64(s, e)
+        wall_any(s, e)
     woods = POPS_L + TREES + CANES_L + BUSH_L
     n = 0
     for _ in range(120):
