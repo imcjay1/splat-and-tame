@@ -1,22 +1,29 @@
 --!strict
 -- ServerScriptService.Server.Pets.PetService (owner: Pets). Services.PetService in the contracts:
 --   getEquipped(player) -> { CreatureUid }
---   recompute(player)   -- re-sums buffs and calls DataService.setPetBuffs
+--   recompute(player)   -- re-sums boosts, republishes the attributes and the hand-over
+--   teamPower(player) -> number          -- summed power of the equipped pets
+--   getBoosts(player) -> PetBuffs        -- Config.PetPower caps applied, tree PetBoost included
+--   getPet(player, uid) / getTeam(player) -- read-only views: power, star, variant, fuse tier (extras)
 --
--- What the server does for pets, and only this:
---   * EquipPet / EquipBestPets: validate (slots, pen membership), persist through DataService.
---   * XP: every tame by the owner gives each equipped pet XP = the tamed creature's rarity rank.
---   * Buffs: sum the equipped pets' trait values, cap them, hand them to DataService.setPetBuffs.
---   * The Player attribute EquippedPets, which is all a client needs to draw a player's pets.
--- Following is rendered entirely on each client from that attribute, so there is no pet Instance,
--- no network ownership and no physics here.
+-- Pass 4 (docs/pass4_design.md section 3). What the server does for pets:
+--   * EquipPet / EquipBestPets: validate (slots, pen membership), persist through DataService. Best = by power.
+--   * UpgradePet: pet levels bought with coins once the banked XP qualifies.
+--   * FusePet: stars, Make Shiny, Make Gold from copies and coins, all-or-nothing (PetOps).
+--   * XP: every tame banks rarity rank x island XP x (1 + tree PetXp) on each equipped pet.
+--   * Boosts from power (Logic/PetMath over Config.PetPower), published through getBoosts, the
+--     DataService hand-over and the "Pets" combat stat provider (damage.percent = the Damage boost).
+--   * Auto-attack: equipped pets paint the creature their owner is painting, slower than the blaster,
+--     through CombatService.applyDamage(owner, creature, amount, "pet", { fromPos }).
+--   * Player attributes EquippedPets ("id:rarity:finish:level:star:uid;...") and TeamPower.
+-- Following is rendered on each client from the attribute, so there is no pet Instance here.
 --
 -- An equipped creature never leaves the pen in Data: it keeps earning and counts for capacity; it
--- is only hidden from the pen DISPLAY (PenHide). DataService owns saving, level-ups and the XP split.
+-- is only hidden from the pen DISPLAY (PenHide). DataService owns saving.
 
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
-local ServerScriptService = game:GetService("ServerScriptService")
+local Workspace = game:GetService("Workspace")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Contracts = Shared:WaitForChild("Contracts")
@@ -24,25 +31,41 @@ local Net = require(Contracts:WaitForChild("Net")) :: any
 local Events = require(Contracts:WaitForChild("Events")) :: any
 local World = require(Contracts:WaitForChild("World")) :: any
 local Config = require(Shared:WaitForChild("Config")) :: any
-local DataService = require(
-	ServerScriptService:WaitForChild("Server"):WaitForChild("Data"):WaitForChild("DataService")
-) :: any
+local Logic = Shared:WaitForChild("Logic")
+local PetMath = require(Logic:WaitForChild("PetMath"))
+local Design4 = require(Logic:WaitForChild("Design4")) :: any
 
-local PetMath = require(script.Parent.PetMathLocal)
 local PetAttr = require(script.Parent.PetAttr)
 local PetRules = require(script.Parent.PetRules)
+local PetOps = require(script.Parent.PetOps)
+local PetAttack = require(script.Parent.PetAttack)
+local PetDeps = require(script.Parent.PetDeps)
 local PenHide = require(script.Parent.PenHide)
+
+local DataService = PetDeps.DataService
 
 local PetService = {}
 
-local PETS: PetMath.Cfg = Config.Pets
-local PET_CONFIG: any = Config.Pets -- the fields PetMath.Cfg does not declare (passProductId)
-local REFRESH_SECONDS = 2 -- catches releases, pass changes and any level change made outside a tame
+local CTX: PetMath.Ctx = PetMath.context(Design4, Config)
+local PETS: any = Config.Pets -- slots, the pass, follow layout (unchanged in pass 4)
+local ATTACK: any = Config.PetPower.attack
+local COMBAT_PETS: any = Config.Combat.pets
+local A = World.CreatureAttributes
+local REFRESH_SECONDS = 2 -- catches releases, pass changes and anything changed outside this module
+local ATTACK_TICK = 0.1
 
-type Cache = { attr: string, buffs: string }
-local cache: { [Player]: Cache } = {}
+type Team = {
+	attr: string,
+	sig: string,
+	uids: { string },
+	byUid: { [string]: any }, -- uid -> the live pen entry (read only)
+	boosts: { [string]: number },
+	power: number,
+}
+local teams: { [Player]: Team } = {}
+local attackStates: { [Player]: PetAttack.State } = {}
+local locks = PetOps.newLocks()
 local started = false
-local warned: { [string]: boolean } = {}
 
 -- Stage ids that grant a pet slot on first entry, from Config.Stages (built once).
 local slotStageIds: { string } = {}
@@ -55,19 +78,6 @@ for _, stage in Config.Stages do
 end
 
 ------------------------------------------------------------------------ helpers
--- DataService's pet functions land with Economy's v2 work. Until then a missing one must not take
--- the whole role down: warn once and report Busy to the caller.
-local function dsHas(name: string): boolean
-	if type(DataService[name]) == "function" then
-		return true
-	end
-	if not warned[name] then
-		warned[name] = true
-		warn("PetService: DataService." .. name .. " is not available yet")
-	end
-	return false
-end
-
 local function penIndex(data: any): { [string]: any }
 	local byUid: { [string]: any } = {}
 	for _, owned in data.pen do
@@ -91,64 +101,22 @@ local function slotTotal(player: Player, data: any): number
 			visited += 1
 		end
 	end
-	local pass = DataService.hasPass(player, PET_CONFIG.passProductId or "PetSlots")
+	local pass = DataService.hasPass(player, PETS.passProductId or "PetSlots")
 	return PetMath.slotTotal(data.pets.slots, visited, pass, PETS)
 end
 
--- Level of one owned creature, from its lifetime pet XP.
-local function levelOf(owned: any): number
-	local level = PetMath.levelFromXp(owned.petXp or 0, PETS)
-	return level
-end
-
-local function levelsOf(data: any, uids: { string }): { [string]: number }
-	local byUid = penIndex(data)
-	local out: { [string]: number } = {}
-	for _, uid in uids do
-		local owned = byUid[uid]
-		if owned then
-			out[uid] = levelOf(owned)
-		end
-	end
-	return out
-end
-
-local function valueOf(owned: any): (string, number)
-	local def = Config.CreatureById[owned.creatureId]
-	if not def then
-		return "", 0
-	end
-	return def.petTrait, PetMath.traitValue(owned.rarity, owned.finish, levelOf(owned), PETS, owned.islandId)
-end
-
--- Equipped pets as sums-and-attribute input, in slot order.
-local function equippedView(data: any): ({ PetMath.Entry }, { PetAttr.Pet })
-	local byUid = penIndex(data)
-	local entries: { PetMath.Entry } = {}
-	local pets: { PetAttr.Pet } = {}
-	for _, uid in data.pets.equipped do
-		local owned = byUid[uid]
-		if owned and Config.CreatureById[owned.creatureId] then
-			local trait, value = valueOf(owned)
-			table.insert(entries, { trait = trait, value = value })
-			table.insert(pets, { creatureId = owned.creatureId, rarity = owned.rarity, finish = owned.finish, level = levelOf(owned) })
-		end
-	end
-	return entries, pets
-end
-
-local function buffsSignature(buffs: { [string]: number }): string
-	local parts: { string } = {}
+local function boostsSignature(boosts: { [string]: number }, power: number): string
+	local parts: { string } = { tostring(power) }
 	for _, trait in PETS.traits do
-		table.insert(parts, string.format("%s=%.6f", trait, buffs[trait] or 0))
+		table.insert(parts, string.format("%s=%.6f", trait, boosts[trait] or 0))
 	end
 	return table.concat(parts, ",")
 end
 
 ------------------------------------------------------------------------ refresh
 -- Brings everything derived from the equipped list in line with Data: trims stale or surplus
--- entries, recomputes and publishes the buffs, and writes the EquippedPets attribute. Writes only
--- what changed, so the 2 s poll costs a few table reads per player. force re-sends the buffs.
+-- entries, recomputes boosts and team power, and writes the attributes. Writes only what changed,
+-- so the 2 s poll costs a few table reads per player. force re-sends the hand-over.
 local function refresh(player: Player, force: boolean)
 	local data = DataService.get(player)
 	if not data or not data.pets then
@@ -160,8 +128,8 @@ local function refresh(player: Player, force: boolean)
 	-- not-yet-confirmed total would unequip pets 6 and 7 for good.
 	local clean = PetRules.sanitize(data.pets.equipped, inPenSet(penIndex(data)), PETS.slotsMax + PETS.passSlots)
 	if not PetRules.sameList(clean, data.pets.equipped) then
-		if not dsHas("setPetEquipped") then
-			return -- Economy not ready: leave it, the next pass retries
+		if not PetDeps.has("setPetEquipped") then
+			return
 		end
 		local r = DataService.setPetEquipped(player, clean)
 		if not r.ok then
@@ -173,24 +141,56 @@ local function refresh(player: Player, force: boolean)
 		end
 	end
 
-	local entries, pets = equippedView(data)
-	local buffs = PetMath.sumBuffs(entries, PETS)
-	local attr = PetAttr.encode(pets)
-	local mine = cache[player]
-	if not mine then
-		mine = { attr = "\0", buffs = "" }
-		cache[player] = mine
+	local byUid = penIndex(data)
+	local owned: { any } = {}
+	local uids: { string } = {}
+	local kept: { [string]: any } = {}
+	local attrPets: { PetAttr.Pet } = {}
+	for _, uid in data.pets.equipped do
+		local o = byUid[uid]
+		if o and PetMath.traitOf(CTX, o) then
+			table.insert(owned, o)
+			table.insert(uids, uid)
+			kept[uid] = o
+			table.insert(attrPets, {
+				creatureId = o.creatureId, rarity = o.rarity, finish = o.finish,
+				level = PetMath.petLevel(CTX, o), star = PetMath.starOf(CTX, o), uid = uid,
+			})
+		end
 	end
+	local boosts = PetMath.teamBoosts(CTX, owned, PetDeps.treeStat(player, "PetBoost"))
+	local power = PetMath.teamPower(CTX, owned)
+	local attr = PetAttr.encode(attrPets)
 
-	if attr ~= mine.attr then
-		mine.attr = attr
+	local team = teams[player]
+	if not team then
+		team = { attr = "\0", sig = "", uids = {}, byUid = {}, boosts = PetMath.zeroBoosts(CTX), power = -1 }
+		teams[player] = team
+	end
+	team.uids, team.byUid, team.boosts = uids, kept, boosts
+	if attr ~= team.attr then
+		team.attr = attr
 		player:SetAttribute(World.PlayerAttributes.EquippedPets, if attr == "" then nil else attr)
 	end
-	local sig = buffsSignature(buffs)
-	if (force or sig ~= mine.buffs) and dsHas("setPetBuffs") then
-		DataService.setPetBuffs(player, buffs)
-		mine.buffs = sig
+	if power ~= team.power then
+		team.power = power
+		player:SetAttribute(World.PlayerAttributes.TeamPower, power)
 	end
+	local sig = boostsSignature(boosts, power)
+	if force or sig ~= team.sig then
+		team.sig = sig
+		-- Economy reads Coins and Luck, World reads Speed, the blaster reads Reach from this hand-over.
+		if PetDeps.has("setPetBuffs") then
+			DataService.setPetBuffs(player, table.clone(boosts))
+		end
+	end
+end
+
+local function teamOf(player: Player): Team?
+	if not teams[player] then
+		refresh(player, false)
+	end
+	return teams[player]
 end
 
 ------------------------------------------------------------------------ public API
@@ -206,13 +206,48 @@ function PetService.recompute(player: Player)
 	refresh(player, true)
 end
 
+function PetService.getBoosts(player: Player): { [string]: number }
+	local team = teamOf(player)
+	return if team then table.clone(team.boosts) else PetMath.zeroBoosts(CTX)
+end
+
+function PetService.teamPower(player: Player): number
+	local team = teamOf(player)
+	return if team then math.max(0, team.power) else 0
+end
+
+-- Read-only view of one owned creature as a pet: power, level, star, variant, fuse tier. nil = not in the pen.
+function PetService.getPet(player: Player, uid: string): { [string]: any }?
+	local data = PetDeps.profile(player)
+	if not data or type(data.pen) ~= "table" then
+		return nil
+	end
+	for _, owned in data.pen do
+		if owned.uid == uid then
+			return PetMath.petView(CTX, owned)
+		end
+	end
+	return nil
+end
+
+function PetService.getTeam(player: Player): { { [string]: any } }
+	local out = {}
+	local team = teamOf(player)
+	if team then
+		for _, uid in team.uids do
+			table.insert(out, PetMath.petView(CTX, team.byUid[uid]))
+		end
+	end
+	return out
+end
+
 ------------------------------------------------------------------------ equip
 local function applyEquipped(player: Player, data: any, nextList: { string }): any
 	if PetRules.sameList(nextList, data.pets.equipped) then
 		return { ok = true, code = "Ok" }
 	end
 	local before = table.clone(data.pets.equipped)
-	if not dsHas("setPetEquipped") then
+	if not PetDeps.has("setPetEquipped") then
 		return { ok = false, code = "Busy" }
 	end
 	local result = DataService.setPetEquipped(player, nextList)
@@ -239,7 +274,7 @@ local function applyEquipped(player: Player, data: any, nextList: { string }): a
 end
 
 local function equippedResult(player: Player): any
-	return { ok = true, code = "Ok", data = { equipped = PetService.getEquipped(player) } }
+	return { ok = true, code = "Ok", data = { equipped = PetService.getEquipped(player), teamPower = PetService.teamPower(player) } }
 end
 
 local function onEquipPet(player: Player, uid: string, equip: boolean): any
@@ -247,16 +282,22 @@ local function onEquipPet(player: Player, uid: string, equip: boolean): any
 	if not data or not data.pets then
 		return { ok = false, code = "Busy" }
 	end
-	local decision = PetRules.decide(data.pets.equipped, inPenSet(penIndex(data)), uid, equip, slotTotal(player, data))
-	if not decision.ok then
-		return { ok = false, code = decision.code }
+	-- Unequip is never locked: a pet must always be removable.
+	if equip and not PetDeps.isUnlocked(player, "Pets") then
+		return { ok = false, code = "Locked" }
 	end
-	local applied = applyEquipped(player, data, decision.equipped :: { string })
-	if not applied.ok then
-		return applied
-	end
-	refresh(player, true)
-	return equippedResult(player)
+	return PetOps.withLock(locks, player, function()
+		local decision = PetRules.decide(data.pets.equipped, inPenSet(penIndex(data)), uid, equip, slotTotal(player, data))
+		if not decision.ok then
+			return { ok = false, code = decision.code }
+		end
+		local applied = applyEquipped(player, data, decision.equipped :: { string })
+		if not applied.ok then
+			return applied
+		end
+		refresh(player, true)
+		return equippedResult(player)
+	end)
 end
 
 local function onEquipBest(player: Player): any
@@ -264,27 +305,135 @@ local function onEquipBest(player: Player): any
 	if not data or not data.pets then
 		return { ok = false, code = "Busy" }
 	end
-	local cands: { PetMath.Candidate } = {}
+	if not PetDeps.isUnlocked(player, "Pets") then
+		return { ok = false, code = "Locked" }
+	end
+	return PetOps.withLock(locks, player, function()
+		local best = PetMath.bestByPower(CTX, data.pen, slotTotal(player, data))
+		local applied = applyEquipped(player, data, best)
+		if not applied.ok then
+			return applied
+		end
+		refresh(player, true)
+		return equippedResult(player)
+	end)
+end
+
+------------------------------------------------------------------------ upgrade and fuse
+local function findOwned(data: any, uid: any): any?
+	if type(uid) ~= "string" or uid == "" or #uid > 64 or type(data.pen) ~= "table" then
+		return nil
+	end
 	for _, owned in data.pen do
-		local trait, value = valueOf(owned)
-		local rarity = Config.RarityById[owned.rarity]
-		if trait ~= "" and rarity then
-			table.insert(cands, { uid = owned.uid, trait = trait, value = value, rank = rarity.rank })
+		if owned.uid == uid then
+			return owned
 		end
 	end
-	local best = PetMath.bestSet(cands, slotTotal(player, data), PETS)
-	local applied = applyEquipped(player, data, best)
-	if not applied.ok then
-		return applied
+	return nil
+end
+
+local function failed(player: Player, what: string, r: PetOps.Result): any
+	if r.step and string.find(r.step, ":rollback", 1, true) then
+		warn(string.format("PetService: %s for %s failed at %s and could not be fully undone", what, player.Name, r.step))
 	end
-	refresh(player, true)
-	return equippedResult(player)
+	return { ok = false, code = r.code }
+end
+
+local function onUpgradePet(player: Player, uid: string, levels: number): any
+	if not PetDeps.isUnlocked(player, "PetUpgrade") then
+		return { ok = false, code = "Locked" }
+	end
+	if not PetDeps.dataReady() then
+		return { ok = false, code = "Busy" }
+	end
+	return PetOps.withLock(locks, player, function()
+		local data = DataService.get(player)
+		local owned = if data then findOwned(data, uid) else nil
+		if not data or not owned then
+			return { ok = false, code = "Invalid" }
+		end
+		local plan = PetMath.planUpgrade(CTX, owned, levels, data.coins, PetDeps.treeStat(player, "PetUpgradeDiscount"))
+		if not plan.ok then
+			return { ok = false, code = plan.code, data = plan.data }
+		end
+		local r = PetOps.commit(PetDeps.store(player), { uid = uid, coins = plan.cost, reason = Events.CoinReason.PetUpgrade, patch = { petLevel = plan.toLevel } })
+		if not r.ok then
+			return failed(player, "UpgradePet", r)
+		end
+		Events.server:emit(Events.Names.PetUpgraded, { player = player, uid = uid, level = plan.toLevel, cost = plan.cost })
+		Events.server:emit(Events.Names.PetLevelUp, { player = player, uid = uid, level = plan.toLevel })
+		Net.fire("Notify", player, "PetUpgraded", { uid = uid, level = plan.toLevel })
+		refresh(player, true)
+		local after = DataService.get(player)
+		return { ok = true, code = "Ok", data = {
+			uid = uid, petLevel = plan.toLevel, coins = if after then after.coins else 0,
+			levels = plan.levels, cost = plan.cost, power = PetMath.powerOf(CTX, owned),
+		} }
+	end)
+end
+
+local FUSE_FEATURE = { Star = "Fusion", Shiny = "MakeShiny", Gold = "MakeGold" }
+
+local function onFusePet(player: Player, uid: string, action: string, substitute: boolean): any
+	local feature = FUSE_FEATURE[action]
+	if not feature then
+		return { ok = false, code = "Invalid" }
+	end
+	if not PetDeps.isUnlocked(player, "Fusion") or not PetDeps.isUnlocked(player, feature) then
+		return { ok = false, code = "Locked" }
+	end
+	if not PetDeps.dataReady() then
+		return { ok = false, code = "Busy" }
+	end
+	return PetOps.withLock(locks, player, function()
+		local data = DataService.get(player)
+		local owned = if data then findOwned(data, uid) else nil
+		if not data or not owned then
+			return { ok = false, code = "Invalid" }
+		end
+		local plan = PetMath.planFuse(CTX, owned, action, substitute == true, data.copies, data.coins, PetDeps.treeStat(player, "FuseDiscount"))
+		if not plan.ok then
+			return { ok = false, code = plan.code, data = plan.data }
+		end
+		local patch: { [string]: any } = if action == "Star" then { star = plan.star } else { finish = plan.finish }
+		local r = PetOps.commit(PetDeps.store(player), { uid = uid, coins = plan.cost, reason = Events.CoinReason.Fuse, spend = plan.spend, patch = patch })
+		if not r.ok then
+			return failed(player, "FusePet", r)
+		end
+		Events.server:emit(Events.Names.PetFused, { player = player, uid = uid, action = action, star = plan.star, finish = plan.finish })
+		Net.fire("Notify", player, "PetFused", { uid = uid, action = action, star = plan.star })
+		refresh(player, true)
+		local after = DataService.get(player) or data
+		local copies: { [string]: number } = {}
+		for id in plan.spend do
+			copies[id] = if type(after.copies) == "table" and type(after.copies[id]) == "number" then after.copies[id] else 0
+		end
+		local view = PetMath.petView(CTX, owned)
+		return { ok = true, code = "Ok", data = {
+			uid = uid, star = view.star, finish = view.finish, copies = copies, coins = after.coins, power = view.power,
+			variant = view.variant, fuseTier = view.fuseTier, cost = plan.cost,
+		} }
+	end)
 end
 
 ------------------------------------------------------------------------ xp
--- Spec 5.1: each tame by the owner gives EVERY equipped pet XP equal to the tamed creature's rarity
--- rank. Economy applies and levels it (addPetXp); this side only works out the level-ups afterwards
--- so the toast and the PetLevelUp event fire, then refreshes the buffs (a level raises trait value).
+-- The island a tame happened on: the stage saved on the new pen entry, else the stage the player is
+-- standing on, else the species' home island.
+local function tameIsland(player: Player, data: any, result: any): string?
+	local owned = if type(result.uid) == "string" then findOwned(data, result.uid) else nil
+	if owned then
+		return PetMath.petInfo(CTX, owned).islandId
+	end
+	local stage = Config.StageById[player:GetAttribute(World.PlayerAttributes.CurrentStage) :: any]
+	if stage then
+		return stage.island
+	end
+	local def = Config.CreatureById[result.creatureId]
+	return if def then def.island else nil
+end
+
+-- Every tame banks XP on each equipped pet. XP only QUALIFIES a level now (UpgradePet buys it), so
+-- there is no level-up here; the refresh keeps the attribute and boosts in step with the profile.
 local function onTamed(payload: any)
 	local player: Player = payload.player
 	local result = payload.result
@@ -295,25 +444,165 @@ local function onTamed(payload: any)
 	if not data or not data.pets or #data.pets.equipped == 0 then
 		return
 	end
-	local rarity = Config.RarityById[result.rarity]
-	if not rarity then
+	local xp = PetMath.tameXp(CTX, result.rarity, tameIsland(player, data, result), PetDeps.treeStat(player, "PetXp"))
+	if xp <= 0 or not PetDeps.has("addPetXp") then
 		return
 	end
-	local order = table.clone(data.pets.equipped)
-	local before = levelsOf(data, order)
-	if not dsHas("addPetXp") then
+	DataService.addPetXp(player, xp)
+	refresh(player, false)
+end
+
+------------------------------------------------------------------------ auto-attack
+local creaturesFolder: Instance? = nil
+
+local function creatures(): { Instance }
+	local folder = creaturesFolder
+	if not folder or folder.Parent ~= Workspace then
+		folder = Workspace:FindFirstChild(World.Folders.Creatures)
+		creaturesFolder = folder
+	end
+	return if folder then folder:GetChildren() else {}
+end
+
+local function attackable(model: Instance, userId: number): boolean
+	if not model:IsA("Model") then
+		return false
+	end
+	local reserved = model:GetAttribute(A.ReservedFor)
+	if type(reserved) == "number" and reserved ~= 0 and reserved ~= userId then
+		return false
+	end
+	local paint = model:GetAttribute(A.Paint)
+	return not (type(paint) == "number" and paint >= 1)
+end
+
+local function findCreature(uid: string): Model?
+	for _, model in creatures() do
+		if model:GetAttribute(A.Uid) == uid and model:IsA("Model") then
+			return model
+		end
+	end
+	return nil
+end
+
+-- The creature the pets should paint: the owner's last target while it is alive and in range, else
+-- the nearest creature on the owner's stage within range.
+local function pickTarget(player: Player, state: PetAttack.State, origin: Vector3, range: number): Model?
+	if state.targetUid then
+		local model = findCreature(state.targetUid)
+		if model and attackable(model, player.UserId) then
+			local p = model:GetPivot().Position
+			if PetAttack.inRange(origin.X, origin.Y, origin.Z, p.X, p.Y, p.Z, range) then
+				return model
+			end
+		end
+		state.targetUid = nil
+	end
+	local stageId = player:GetAttribute(World.PlayerAttributes.CurrentStage)
+	local cands: { PetAttack.Candidate } = {}
+	local models: { [string]: Model } = {}
+	for _, model in creatures() do
+		local uid = model:GetAttribute(A.Uid)
+		local onStage = model:GetAttribute(A.StageId)
+		if type(uid) == "string" and attackable(model, player.UserId) and (type(stageId) ~= "string" or type(onStage) ~= "string" or onStage == stageId) then
+			local p = (model :: Model):GetPivot().Position
+			table.insert(cands, { uid = uid, x = p.X, y = p.Y, z = p.Z })
+			models[uid] = model :: Model
+		end
+	end
+	local uid = PetAttack.nearest(cands, origin.X, origin.Y, origin.Z, range)
+	if uid then
+		state.targetUid = uid
+		return models[uid]
+	end
+	return nil
+end
+
+local function attackStep(player: Player, now: number)
+	local state = attackStates[player]
+	local team = teams[player]
+	if not state or not team or #team.uids == 0 or not PetAttack.active(state, now, ATTACK.targetMemorySeconds) then
 		return
 	end
-	DataService.addPetXp(player, rarity.rank)
-	data = DataService.get(player)
-	if not data then
+	local interval = PetMath.attackSeconds(CTX, PetDeps.treeStat(player, "PetAttackSpeed"))
+	PetAttack.sync(state, team.uids, now, interval)
+	local petUid, slot = PetAttack.pick(state, team.uids, now, COMBAT_PETS.minIntervalPerOwner)
+	local owned = if petUid then team.byUid[petUid] else nil
+	if not petUid or not slot or not owned then
 		return
 	end
-	for _, up in PetRules.levelUps(before, levelsOf(data, order), order) do
-		Events.server:emit(Events.Names.PetLevelUp, { player = player, uid = up.uid, level = up.level })
-		Net.fire("Notify", player, "PetLevelUp", { uid = up.uid, level = up.level })
+	local combat = PetDeps.combat()
+	local character = player.Character
+	local root = if character then character:FindFirstChild("HumanoidRootPart") else nil
+	if not combat or not root or not root:IsA("BasePart") then
+		return
 	end
-	refresh(player, true)
+	local range = PetAttack.range(ATTACK.range or COMBAT_PETS.range, PetDeps.treeStat(player, "PetRange"), COMBAT_PETS.rangeMax or COMBAT_PETS.range)
+	local target = pickTarget(player, state, root.Position, range)
+	if not target then
+		PetAttack.missed(state, now)
+		return
+	end
+	local stats = combat.getStats(player)
+	local amount = PetAttack.clampDamage(
+		PetMath.attackDamage(CTX, owned, stats.damage, PetDeps.treeStat(player, "PetDamage")),
+		target:GetAttribute(A.MaxHp), COMBAT_PETS.maxDamageFraction
+	)
+	if amount <= 0 then
+		PetAttack.missed(state, now)
+		return
+	end
+	local ox, oz = PetAttack.slotOffset(slot, #team.uids, PETS.followRadius, PETS.followSpacing)
+	local fromPos = (root.CFrame * CFrame.new(ox, 0, oz)).Position
+	local targetUid = target:GetAttribute(A.Uid) :: string
+	local res = combat.applyDamage(player, target, amount, "pet", { fromPos = fromPos })
+	if type(res) == "table" and res.ok then
+		PetAttack.fired(state, petUid, now, interval)
+		if res.code == "Ok" or res.code == "Tamed" then
+			if res.tamed then
+				PetAttack.clearTarget(state, targetUid)
+			end
+			Events.server:emit(Events.Names.PetHit, { player = player, petUid = petUid, targetUid = targetUid, paint = res.paint, tamed = res.tamed == true })
+		end
+		return
+	end
+	PetAttack.missed(state, now)
+	local code = if type(res) == "table" then res.code else nil
+	if code == "NoCreature" or code == "NotAllowed" or code == "TooFar" then
+		PetAttack.clearTarget(state, targetUid)
+	end
+end
+
+-- CombatService hooks: the owner's own hits pick the pets' target, and the Pets stat provider feeds the
+-- Damage boost into the blaster. Tried again from the loop until CombatService is there.
+local combatHooked = false
+local function hookCombat(): boolean
+	if combatHooked then
+		return true
+	end
+	local combat = PetDeps.combat()
+	if not combat or type(combat.onDamaged) ~= "function" or type(combat.registerStatProvider) ~= "function" then
+		return false
+	end
+	combatHooked = true
+	combat.onDamaged(function(info: any)
+		local player = info.player
+		if info.kind ~= "blaster" or typeof(player) ~= "Instance" or type(info.uid) ~= "string" then
+			return
+		end
+		local state = attackStates[player]
+		if not state then
+			state = PetAttack.newState()
+			attackStates[player] = state
+		end
+		PetAttack.noteOwnerHit(state, info.uid, os.clock(), info.tamed == true)
+	end)
+	combat.registerStatProvider("Pets", function(player: Player): any
+		local team = teams[player]
+		local damage = if team then team.boosts.Paint else 0
+		return if damage and damage > 0 then { damage = { percent = damage } } else nil
+	end)
+	return true
 end
 
 ------------------------------------------------------------------------ start
@@ -329,12 +618,21 @@ function PetService.start()
 
 	Net.onInvoke("EquipPet", onEquipPet)
 	Net.onInvoke("EquipBestPets", onEquipBest)
+	Net.onInvoke("UpgradePet", onUpgradePet)
+	Net.onInvoke("FusePet", onFusePet)
 	Events.server:on(Events.Names.CreatureTamed, onTamed)
 	Events.server:on(Events.Names.PlayerDataLoaded, function(payload: any)
 		refresh(payload.player, true)
 	end)
+	Events.server:on(Events.Names.TreeStatsChanged, function(payload: any)
+		if payload and payload.player then
+			refresh(payload.player, true) -- PetBoost multiplies every boost
+		end
+	end)
 	Players.PlayerRemoving:Connect(function(player)
-		cache[player] = nil
+		teams[player] = nil
+		attackStates[player] = nil
+		locks[player] = nil
 	end)
 
 	for _, player in Players:GetPlayers() do
@@ -345,6 +643,20 @@ function PetService.start()
 			task.wait(REFRESH_SECONDS)
 			for _, player in Players:GetPlayers() do
 				refresh(player, false)
+			end
+		end
+	end)
+	task.spawn(function()
+		while true do
+			task.wait(ATTACK_TICK)
+			if hookCombat() then
+				local now = os.clock()
+				for _, player in Players:GetPlayers() do
+					local ok, err = pcall(attackStep, player, now)
+					if not ok then
+						warn("PetService: pet attack failed: " .. tostring(err))
+					end
+				end
 			end
 		end
 	end)
