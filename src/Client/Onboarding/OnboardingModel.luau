@@ -39,6 +39,11 @@ Model.hudIds = { Quests = "quests", Skills = "skills", Pets = "pets" } :: { [str
 
 -- Seconds a card may sit before it closes by itself, so no card ever holds the player up for long.
 Model.cardAutoClose = 9
+-- The Welcome card goes faster: intro plus card plus walk plus 2 hits must fit the 20 s first-tame budget (QA pass 4
+-- measured about 20 s with 6 s here).
+Model.welcomeAutoClose = 4
+-- Seconds a card waits before it queues, so a reveal that is about to start goes first.
+Model.cardDelay = 0.8
 
 function Model.fill(text: string, params: { [string]: any }?): string
 	local p = params or {}

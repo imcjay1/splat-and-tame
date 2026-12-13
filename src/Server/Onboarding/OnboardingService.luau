@@ -35,6 +35,8 @@ type Session = {
 	sentDone: boolean?,
 	active: number?,
 	ready: boolean,
+	lastTames: number,
+	lastSaved: number,
 }
 local sessions: { [Player]: Session } = {}
 local started = false
@@ -84,6 +86,16 @@ local function analytics(player: Player, stepIndex: number, id: string)
 	end
 end
 
+local function resetSession(sess: Session)
+	sess.seen = {}
+	sess.completed = {}
+	sess.active = nil
+	sess.sentStep = nil
+	sess.sentDone = nil
+	sess.lastTames = 0
+	sess.lastSaved = 0
+end
+
 -- Re-resolves and publishes the step; sends nothing when the shown step has not changed.
 local function refresh(player: Player)
 	local sess = sessions[player]
@@ -96,12 +108,18 @@ local function refresh(player: Player)
 	end
 	local ob = if type(data.onboarding) == "table" then data.onboarding else { step = 1, done = false }
 	local p = progressOf(data)
+	-- The profile went back (DevHooks reset, QA B16): the events remembered this session belong to the old run.
+	if p.tames < sess.lastTames or ((ob.step or 1) < sess.lastSaved and ob.done ~= true) then
+		resetSession(sess)
+	end
+	sess.lastTames = p.tames
 	local r = Machine.resolve(STEPS, ob.step or 1, ob.done == true, p, sess.seen, sess.completed, function(featureId: string): boolean
 		return UnlockGate.isUnlocked(player, data, featureId)
 	end)
 	if r.saved ~= ob.step or r.done ~= (ob.done == true) then
 		persist(player, r.saved, r.done)
 	end
+	sess.lastSaved = r.saved
 	sess.active = r.active
 	local show = r.active or r.waiting or (N + 1)
 	if show == sess.sentStep and r.done == sess.sentDone then
@@ -131,7 +149,7 @@ local function begin(player: Player)
 	if sessions[player] then
 		return
 	end
-	local sess: Session = { seen = {}, completed = {}, sentStep = nil, sentDone = nil, active = nil, ready = false }
+	local sess: Session = { seen = {}, completed = {}, sentStep = nil, sentDone = nil, active = nil, ready = false, lastTames = 0, lastSaved = 0 }
 	sessions[player] = sess
 	task.spawn(function()
 		local data = DataService.waitForData(player)
@@ -191,7 +209,14 @@ function OnboardingService.start()
 		end)
 	end
 	on(N_.PlayerDataLoaded, function(e)
-		begin(e.player)
+		-- a re-fire for a player already here is a fresh profile: start the session over
+		local old = sessions[e.player]
+		if old and old.ready then
+			resetSession(old)
+			refresh(e.player)
+		else
+			begin(e.player)
+		end
 	end)
 
 	-- A pet hit also arrives through CombatService.onDamaged (kind 'pet') until pets4-server emits PetHit.

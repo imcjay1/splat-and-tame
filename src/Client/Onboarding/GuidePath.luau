@@ -9,6 +9,7 @@
 -- Client-only parts under Workspace.SplatOnboardingGuide, moved in one BulkMoveTo per frame. Positions follow the
 -- target every frame (world tracking, like UI/Guide); every screen element's own motion goes through Motion.
 
+local GuiService = game:GetService("GuiService")
 local Players = game:GetService("Players")
 local RunService = game:GetService("RunService")
 local Workspace = game:GetService("Workspace")
@@ -178,6 +179,94 @@ local function hideAll()
 	end
 end
 
+------------------------------------------------------------------------ safe play area for the edge arrow
+-- The edge arrow stays clear of the HUD: the side rail (HudSlots and the side button block), the top bar (the coin
+-- pill's block) and the XP bar. Read once a second; the arrow is drawn in a full-screen (IgnoreGuiInset) layer, so
+-- rects from inset-respecting HUD layers are shifted down by the top inset.
+local insets: GuideMath.Insets = { left = 0, top = 0, right = 0, bottom = 0 }
+local insetsAt = -math.huge
+local xpBar: GuiObject? = nil
+local xpLookedAt = -math.huge
+
+local function screenRect(g: GuiObject): { x: number, y: number, w: number, h: number }
+	local p, sz = g.AbsolutePosition, g.AbsoluteSize
+	local sg = g:FindFirstAncestorWhichIsA("ScreenGui")
+	local dy = 0
+	if sg and not sg.IgnoreGuiInset then
+		dy = GuiService:GetGuiInset().Y
+	end
+	return { x = p.X, y = p.Y + dy, w = sz.X, h = sz.Y }
+end
+
+local function isShown(g: Instance?): boolean
+	return g ~= nil and g:IsA("GuiObject") and g.Visible and g.AbsoluteSize.X > 2
+end
+
+local function lazyUi(name: string): any
+	local m = UI:FindFirstChild(name)
+	if m and m:IsA("ModuleScript") then
+		local ok, res = pcall(require, m)
+		if ok and type(res) == "table" then
+			return res
+		end
+	end
+	return nil
+end
+
+local function refreshInsets(vw: number, vh: number)
+	local rects = {}
+	local slots = lazyUi("HudSlots")
+	if slots and type(slots.list) == "function" then
+		local ok, list = pcall(slots.list)
+		if ok and type(list) == "table" then
+			for _, e in list do
+				local h = e.holder or e.button
+				if typeof(h) == "Instance" and isShown(h) then
+					table.insert(rects, screenRect(h))
+				end
+			end
+		end
+	end
+	local hud = lazyUi("Hud")
+	if hud then
+		if type(hud.sideGroup) == "function" then
+			local ok, g = pcall(hud.sideGroup)
+			if ok and typeof(g) == "Instance" and isShown(g) then
+				table.insert(rects, screenRect(g :: GuiObject))
+			end
+		end
+		if type(hud.coinsTarget) == "function" then
+			-- the top bar: the largest block around the coin icon that is still a bar, not the whole screen
+			local ok, icon = pcall(hud.coinsTarget)
+			local g: Instance? = if ok and typeof(icon) == "Instance" then icon else nil
+			local best: GuiObject? = nil
+			while g and g:IsA("GuiObject") do
+				local sz = g.AbsoluteSize
+				if sz.X < vw * 0.7 and sz.Y < vh * 0.3 then
+					best = g
+				else
+					break
+				end
+				g = g.Parent
+			end
+			if best and isShown(best) then
+				table.insert(rects, screenRect(best))
+			end
+		end
+	end
+	local now = os.clock()
+	if (not xpBar or not xpBar.Parent) and now - xpLookedAt > 3 then
+		xpLookedAt = now
+		local pg = Players.LocalPlayer:FindFirstChild("PlayerGui")
+		local found = pg and pg:FindFirstChild("XpBar", true)
+		xpBar = if found and found:IsA("GuiObject") then found else nil
+	end
+	if xpBar and isShown(xpBar) then
+		table.insert(rects, screenRect(xpBar))
+	end
+	insets = GuideMath.insetsFrom(rects, vw, vh)
+end
+
 local function updateEdge(pos: Vector3?)
 	local holder = edgeHolder
 	if not holder then
@@ -188,7 +277,12 @@ local function updateEdge(pos: Vector3?)
 	if pos and cam then
 		local v = cam:WorldToViewportPoint(pos)
 		local vp = cam.ViewportSize
-		shown, x, y, rot = GuideMath.edgeArrow(v.X, v.Y, v.Z > 0, vp.X, vp.Y)
+		local now = os.clock()
+		if now - insetsAt > 1 then
+			insetsAt = now
+			pcall(refreshInsets, vp.X, vp.Y)
+		end
+		shown, x, y, rot = GuideMath.edgeArrow(v.X, v.Y, v.Z > 0, vp.X, vp.Y, nil, insets)
 	end
 	if shown then
 		holder.Position = UDim2.fromOffset(x, y)

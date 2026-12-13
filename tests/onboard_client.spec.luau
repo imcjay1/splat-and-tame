@@ -173,6 +173,30 @@ t.test("edge arrow: hidden on screen, clamped and aimed off screen", function()
 	t.eq(s4, true); t.near(x4, 40, 1e-6); t.near(rot4, -90, 1e-6)
 end)
 
+t.test("edge arrow stays clear of the HUD rail, top bar and XP bar", function()
+	local ins = G.insetsFrom({
+		{ x = 4, y = 120, w = 70, h = 300 }, -- left side rail
+		{ x = 300, y = 0, w = 200, h = 50 }, -- top bar
+		{ x = 250, y = 560, w = 300, h = 24 }, -- XP bar
+		{ x = 350, y = 280, w = 100, h = 40 }, -- something in the middle: ignored
+	}, 800, 600)
+	t.eq(ins.left, 82); t.eq(ins.top, 58); t.eq(ins.bottom, 48); t.eq(ins.right, 0)
+	local shown, x, _, rot = G.edgeArrow(-500, 300, true, 800, 600, 40, ins)
+	t.eq(shown, true); t.near(x, 122, 1e-6, "inside the rail"); t.near(rot, -90, 1)
+	local _, _, y2 = G.edgeArrow(400, -900, true, 800, 600, 40, ins)
+	t.near(y2, 98, 1e-6, "under the top bar")
+	local _, _, y3 = G.edgeArrow(400, 5000, true, 800, 600, 40, ins)
+	t.near(y3, 512, 1e-6, "above the XP bar")
+	-- absurd insets never collapse the box
+	local s4 = G.edgeArrow(-10, 300, true, 800, 600, 40, { left = 900, top = 900, right = 900, bottom = 900 })
+	t.eq(s4, true)
+end)
+
+t.test("welcome card is quick", function()
+	t.ok(Model.welcomeAutoClose <= 4)
+	t.ok(Model.cardDelay < 1.5)
+end)
+
 t.test("nearest creatures", function()
 	local list = G.nearest({ x = 0, y = 0, z = 0 }, { { x = 50, y = 0, z = 0 }, { x = 5, y = 0, z = 0 }, { x = 500, y = 0, z = 0 }, { x = 20, y = 0, z = 0 } }, 3, 100)
 	t.eq(#list, 3); t.eq(list[1], 2); t.eq(list[2], 4); t.eq(list[3], 1)
