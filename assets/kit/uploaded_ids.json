@@ -5147,6 +5147,58 @@
         }
       ]
     },
+    "D_CrystalShards_B": {
+      "modelId": "140671835381043",
+      "geometryHash": "fd42fd986a9ecde2",
+      "glbHash": "6897357db9e85efb",
+      "tris": 312,
+      "operation": "c08c87d8-3ea9-46dd-8e17-e50094ef45cc",
+      "uploadedAt": "2026-12-13T17:05:55Z",
+      "file": "assets/kit/meshes/D_CrystalShards_B.glb",
+      "parts": [
+        {
+          "name": "D_CrystalShards_B",
+          "meshId": "92028122796406",
+          "textureId": "70743718393508"
+        },
+        {
+          "name": "D_CrystalShards_B_Glow",
+          "meshId": "88702106574578",
+          "textureId": null
+        }
+      ],
+      "textures": {
+        "meadow_a": {
+          "imageId": "70743718393508",
+          "textureHash": "c3ab8cebfccb74fc",
+          "source": "model-import",
+          "uploadedAt": "2026-12-13T17:05:55Z"
+        },
+        "crystal_bb": {
+          "imageId": "78883019209883",
+          "textureHash": "3c20aa4a355b7e28",
+          "operation": "pack:R4Crystal_001",
+          "uploadedAt": "2026-12-13T17:05:57Z",
+          "file": "assets/kit/textures/D_CrystalShards_B__crystal_bb.png"
+        }
+      }
+    },
+    "D_CrystalShards_C": {
+      "modelId": "140671835381043",
+      "geometryHash": "b129d37d9e170bf7",
+      "glbHash": "41113be28cb70e06",
+      "tris": 512,
+      "operation": "c08c87d8-3ea9-46dd-8e17-e50094ef45cc",
+      "uploadedAt": "2026-12-13T17:05:55Z",
+      "file": "assets/kit/meshes/D_CrystalShards_C.glb",
+      "parts": [
+        {
+          "name": "D_CrystalShards_C",
+          "meshId": "116901867546082",
+          "textureId": null
+        }
+      ]
+    },
     "D_Flag_A": {
       "modelId": "124288567706813",
       "geometryHash": "85f0a83bb8788be7",
@@ -6069,26 +6121,26 @@
       }
     },
     "FarLod_Crystal": {
-      "modelId": "130977402981159",
-      "geometryHash": "3371ee266c8fb206",
-      "glbHash": "11134cc215febe1a",
-      "tris": 4240,
-      "operation": "f85ce3f6-784f-4ef9-9ab1-c413c77d92a6",
-      "uploadedAt": "2026-12-12T02:33:22Z",
+      "modelId": "140671835381043",
+      "geometryHash": "c422c7dfe3aae161",
+      "glbHash": "78e1484bc01880a7",
+      "tris": 4536,
+      "operation": "c08c87d8-3ea9-46dd-8e17-e50094ef45cc",
+      "uploadedAt": "2026-12-13T17:05:53Z",
       "file": "assets/kit/meshes/FarLod_Crystal.glb",
       "parts": [
         {
           "name": "FarLod_Crystal",
-          "meshId": "116493923325106",
-          "textureId": "74364609925855"
+          "meshId": "107980272519814",
+          "textureId": "103655123720541"
         }
       ],
       "textures": {
         "crystal_b": {
-          "imageId": "74364609925855",
-          "textureHash": "9c5a9f5465f32551",
+          "imageId": "103655123720541",
+          "textureHash": "7f003c6d1ceb9b54",
           "source": "model-import",
-          "uploadedAt": "2026-12-12T02:33:22Z"
+          "uploadedAt": "2026-12-13T17:05:53Z"
         }
       }
     },
@@ -23297,6 +23349,22 @@
         }
       ]
     },
+    "T_Rock_Cliff_8_H48_A": {
+      "modelId": "140671835381043",
+      "geometryHash": "b40265355608c2df",
+      "glbHash": "4e3d079de50582e3",
+      "tris": 416,
+      "operation": "c08c87d8-3ea9-46dd-8e17-e50094ef45cc",
+      "uploadedAt": "2026-12-13T17:05:55Z",
+      "file": "assets/kit/meshes/T_Rock_Cliff_8_H48_A.glb",
+      "parts": [
+        {
+          "name": "T_Rock_Cliff_8_H48_A",
+          "meshId": "124643409264760",
+          "textureId": null
+        }
+      ]
+    },
     "T_Rock_Cliff_8_H8_A": {
       "modelId": "99015554082739",
       "geometryHash": "546ca237068fdc9a",
@@ -23553,6 +23621,22 @@
         }
       ]
     },
+    "T_Rock_CornerOut_H24_A": {
+      "modelId": "140671835381043",
+      "geometryHash": "2d5b74e123474e7f",
+      "glbHash": "254048e9bb44361c",
+      "tris": 914,
+      "operation": "c08c87d8-3ea9-46dd-8e17-e50094ef45cc",
+      "uploadedAt": "2026-12-13T17:05:54Z",
+      "file": "assets/kit/meshes/T_Rock_CornerOut_H24_A.glb",
+      "parts": [
+        {
+          "name": "T_Rock_CornerOut_H24_A",
+          "meshId": "91646564746100",
+          "textureId": null
+        }
+      ]
+    },
     "T_Rock_CornerOut_H24_B": {
       "modelId": "98668794852653",
       "geometryHash": "c04692796e40e40a",
@@ -23681,6 +23765,38 @@
         }
       ]
     },
+    "T_Rock_CornerOut_H8_C": {
+      "modelId": "140671835381043",
+      "geometryHash": "e7d49083d51e6377",
+      "glbHash": "7522d060f3906250",
+      "tris": 590,
+      "operation": "c08c87d8-3ea9-46dd-8e17-e50094ef45cc",
+      "uploadedAt": "2026-12-13T17:05:55Z",
+      "file": "assets/kit/meshes/T_Rock_CornerOut_H8_C.glb",
+      "parts": [
+        {
+          "name": "T_Rock_CornerOut_H8_C",
+          "meshId": "110718523993734",
+          "textureId": null
+        }
+      ]
+    },
+    "T_Rock_Fragment_L_A": {
+      "modelId": "140671835381043",
+      "geometryHash": "73a63d91e1992135",
+      "glbHash": "63dfbb34b13ceb55",
+      "tris": 1918,
+      "operation": "c08c87d8-3ea9-46dd-8e17-e50094ef45cc",
+      "uploadedAt": "2026-12-13T17:05:53Z",
+      "file": "assets/kit/meshes/T_Rock_Fragment_L_A.glb",
+      "parts": [
+        {
+          "name": "T_Rock_Fragment_L_A",
+          "meshId": "99254487730410",
+          "textureId": null
+        }
+      ]
+    },
     "T_Rock_Fragment_L_B": {
       "modelId": "98668794852653",
       "geometryHash": "2a556d90c49a5804",
@@ -23789,6 +23905,38 @@
         {
           "name": "T_Rock_HangDrips_B",
           "meshId": "121027759636162",
+          "textureId": null
+        }
+      ]
+    },
+    "T_Rock_HangIcicles_A": {
+      "modelId": "140671835381043",
+      "geometryHash": "15b230557441e81c",
+      "glbHash": "c048540b905d0b9c",
+      "tris": 300,
+      "operation": "c08c87d8-3ea9-46dd-8e17-e50094ef45cc",
+      "uploadedAt": "2026-12-13T17:05:55Z",
+      "file": "assets/kit/meshes/T_Rock_HangIcicles_A.glb",
+      "parts": [
+        {
+          "name": "T_Rock_HangIcicles_A",
+          "meshId": "107351973489977",
+          "textureId": null
+        }
+      ]
+    },
+    "T_Rock_HangIcicles_B": {
+      "modelId": "140671835381043",
+      "geometryHash": "497e4b03eb418d69",
+      "glbHash": "90d7281dcfd250b2",
+      "tris": 292,
+      "operation": "c08c87d8-3ea9-46dd-8e17-e50094ef45cc",
+      "uploadedAt": "2026-12-13T17:05:56Z",
+      "file": "assets/kit/meshes/T_Rock_HangIcicles_B.glb",
+      "parts": [
+        {
+          "name": "T_Rock_HangIcicles_B",
+          "meshId": "105369266045051",
           "textureId": null
         }
       ]
@@ -24193,6 +24341,38 @@
         }
       ]
     },
+    "T_Rock_Pinnacle_XL_B": {
+      "modelId": "140671835381043",
+      "geometryHash": "911143e235175b8b",
+      "glbHash": "52bd7456fecb9396",
+      "tris": 4480,
+      "operation": "c08c87d8-3ea9-46dd-8e17-e50094ef45cc",
+      "uploadedAt": "2026-12-13T17:05:53Z",
+      "file": "assets/kit/meshes/T_Rock_Pinnacle_XL_B.glb",
+      "parts": [
+        {
+          "name": "T_Rock_Pinnacle_XL_B",
+          "meshId": "100707242104824",
+          "textureId": null
+        }
+      ]
+    },
+    "T_Rock_Pinnacle_XL_C": {
+      "modelId": "140671835381043",
+      "geometryHash": "94cf641dd4e4d88a",
+      "glbHash": "888241b538843d32",
+      "tris": 5324,
+      "operation": "c08c87d8-3ea9-46dd-8e17-e50094ef45cc",
+      "uploadedAt": "2026-12-13T17:05:52Z",
+      "file": "assets/kit/meshes/T_Rock_Pinnacle_XL_C.glb",
+      "parts": [
+        {
+          "name": "T_Rock_Pinnacle_XL_C",
+          "meshId": "135645150281202",
+          "textureId": null
+        }
+      ]
+    },
     "T_Rock_Stalactites_M_A": {
       "modelId": "140391250431633",
       "geometryHash": "871b03da8987c449",
@@ -24273,6 +24453,48 @@
         }
       ]
     },
+    "T_Rock_UnderHangCrystals_A": {
+      "modelId": "140671835381043",
+      "geometryHash": "2a427990a462fd2a",
+      "glbHash": "5cf6c73fd7c4eea5",
+      "tris": 606,
+      "operation": "c08c87d8-3ea9-46dd-8e17-e50094ef45cc",
+      "uploadedAt": "2026-12-13T17:05:54Z",
+      "file": "assets/kit/meshes/T_Rock_UnderHangCrystals_A.glb",
+      "parts": [
+        {
+          "name": "T_Rock_UnderHangCrystals_A",
+          "meshId": "94415719474369",
+          "textureId": null
+        },
+        {
+          "name": "T_Rock_UnderHangCrystals_A_Glow",
+          "meshId": "113617954833907",
+          "textureId": null
+        }
+      ]
+    },
+    "T_Rock_UnderHangCrystals_B": {
+      "modelId": "140671835381043",
+      "geometryHash": "17f0af717981191a",
+      "glbHash": "785918e970f170c9",
+      "tris": 670,
+      "operation": "c08c87d8-3ea9-46dd-8e17-e50094ef45cc",
+      "uploadedAt": "2026-12-13T17:05:54Z",
+      "file": "assets/kit/meshes/T_Rock_UnderHangCrystals_B.glb",
+      "parts": [
+        {
+          "name": "T_Rock_UnderHangCrystals_B",
+          "meshId": "139143754709208",
+          "textureId": null
+        },
+        {
+          "name": "T_Rock_UnderHangCrystals_B_Glow",
+          "meshId": "70855632640141",
+          "textureId": null
+        }
+      ]
+    },
     "T_Rock_UnderHangDrips_A": {
       "modelId": "98668794852653",
       "geometryHash": "7079f64b7eb4085b",
@@ -24333,6 +24555,22 @@
         {
           "name": "T_Rock_UnderHangRoots_B",
           "meshId": "130354924090744",
+          "textureId": null
+        }
+      ]
+    },
+    "T_Rock_UnderRimOut_H120_B": {
+      "modelId": "140671835381043",
+      "geometryHash": "e91e540e69ff29f3",
+      "glbHash": "5a5b8ccc4fe467dd",
+      "tris": 918,
+      "operation": "c08c87d8-3ea9-46dd-8e17-e50094ef45cc",
+      "uploadedAt": "2026-12-13T17:05:54Z",
+      "file": "assets/kit/meshes/T_Rock_UnderRimOut_H120_B.glb",
+      "parts": [
+        {
+          "name": "T_Rock_UnderRimOut_H120_B",
+          "meshId": "75816972635410",
           "textureId": null
         }
       ]
@@ -28240,6 +28478,13 @@
           "operation": "pack:Crystal_004",
           "uploadedAt": "2026-12-11T23:02:20Z",
           "file": "assets/kit/textures/X_Crystal_L_A__crystal_b.png"
+        },
+        "crystal_cb": {
+          "imageId": "95506803417557",
+          "textureHash": "2184c4c556a3febd",
+          "operation": "pack:R4Crystal_001",
+          "uploadedAt": "2026-12-13T17:05:56Z",
+          "file": "assets/kit/textures/X_Crystal_L_A__crystal_cb.png"
         }
       }
     },
@@ -28283,6 +28528,13 @@
           "operation": "pack:Crystal_004",
           "uploadedAt": "2026-12-11T23:02:20Z",
           "file": "assets/kit/textures/X_Crystal_L_B__crystal_b.png"
+        },
+        "crystal_d": {
+          "imageId": "101158002788028",
+          "textureHash": "3405574a9613f64a",
+          "operation": "pack:R4Crystal_001",
+          "uploadedAt": "2026-12-13T17:05:56Z",
+          "file": "assets/kit/textures/X_Crystal_L_B__crystal_d.png"
         }
       }
     },
@@ -29091,6 +29343,42 @@
         }
       }
     },
+    "X_GlassTree_M_B": {
+      "modelId": "140671835381043",
+      "geometryHash": "db602e8934bb7329",
+      "glbHash": "caf11d9ae46c40b3",
+      "tris": 1322,
+      "operation": "c08c87d8-3ea9-46dd-8e17-e50094ef45cc",
+      "uploadedAt": "2026-12-13T17:05:53Z",
+      "file": "assets/kit/meshes/X_GlassTree_M_B.glb",
+      "parts": [
+        {
+          "name": "X_GlassTree_M_B",
+          "meshId": "138241821696185",
+          "textureId": "77377316603305"
+        },
+        {
+          "name": "X_GlassTree_M_B_Glow",
+          "meshId": "138698332756894",
+          "textureId": null
+        }
+      ],
+      "textures": {
+        "crystal_a": {
+          "imageId": "77377316603305",
+          "textureHash": "f9343025ffa6f80f",
+          "source": "model-import",
+          "uploadedAt": "2026-12-13T17:05:53Z"
+        },
+        "crystal_cb": {
+          "imageId": "70493007837810",
+          "textureHash": "eb4b4c6e5549e10c",
+          "operation": "pack:R4Crystal_001",
+          "uploadedAt": "2026-12-13T17:05:57Z",
+          "file": "assets/kit/textures/X_GlassTree_M_B__crystal_cb.png"
+        }
+      }
+    },
     "X_GlassTree_M_C": {
       "modelId": "99232878406833",
       "geometryHash": "ec9786b569426e63",
@@ -29204,6 +29492,13 @@
           "operation": "pack:Crystal_012",
           "uploadedAt": "2026-12-11T23:03:03Z",
           "file": "assets/kit/textures/X_Ground_Cracked_16_A__crystal_db.png"
+        },
+        "crystal_c": {
+          "imageId": "123772773101697",
+          "textureHash": "89078a86a76b744f",
+          "operation": "pack:R4Crystal_001",
+          "uploadedAt": "2026-12-13T17:05:57Z",
+          "file": "assets/kit/textures/X_Ground_Cracked_16_A__crystal_c.png"
         }
       }
     },
@@ -29381,6 +29676,13 @@
           "operation": "pack:Crystal_013",
           "uploadedAt": "2026-12-11T23:03:05Z",
           "file": "assets/kit/textures/X_Ground_Frost_16_A__crystal_db.png"
+        },
+        "crystal_c": {
+          "imageId": "139061130659500",
+          "textureHash": "bc2c5225835995aa",
+          "operation": "pack:R4Crystal_001",
+          "uploadedAt": "2026-12-13T17:05:57Z",
+          "file": "assets/kit/textures/X_Ground_Frost_16_A__crystal_c.png"
         }
       }
     },
@@ -29461,6 +29763,13 @@
           "operation": "pack:Crystal_012",
           "uploadedAt": "2026-12-11T23:03:00Z",
           "file": "assets/kit/textures/X_Ground_Frost_16_B__crystal_d.png"
+        },
+        "crystal_c": {
+          "imageId": "81713886506835",
+          "textureHash": "b927bac7eeabcc00",
+          "operation": "pack:R4Crystal_001",
+          "uploadedAt": "2026-12-13T17:05:57Z",
+          "file": "assets/kit/textures/X_Ground_Frost_16_B__crystal_c.png"
         }
       }
     },
@@ -29541,6 +29850,13 @@
           "operation": "pack:Crystal_011",
           "uploadedAt": "2026-12-11T23:02:56Z",
           "file": "assets/kit/textures/X_Ground_Frost_16_C__crystal_db.png"
+        },
+        "crystal_c": {
+          "imageId": "127651300872757",
+          "textureHash": "c9a979c9255190ca",
+          "operation": "pack:R4Crystal_001",
+          "uploadedAt": "2026-12-13T17:05:57Z",
+          "file": "assets/kit/textures/X_Ground_Frost_16_C__crystal_c.png"
         }
       }
     },
@@ -29614,6 +29930,13 @@
           "operation": "pack:Crystal_006",
           "uploadedAt": "2026-12-11T23:02:30Z",
           "file": "assets/kit/textures/X_Ground_Frost_32_A__crystal_d.png"
+        },
+        "crystal_ab": {
+          "imageId": "110620756098643",
+          "textureHash": "8c0aaa43a85cde79",
+          "operation": "pack:R4Crystal_001",
+          "uploadedAt": "2026-12-13T17:05:57Z",
+          "file": "assets/kit/textures/X_Ground_Frost_32_A__crystal_ab.png"
         }
       }
     },
@@ -30946,83 +31269,83 @@
       "file": "assets/kit/textures/atlas__candy_eb.png"
     },
     "crystal_a": {
-      "imageId": "112320037079237",
-      "atlasHash": "cba2c747a3d66ce8",
-      "slots": 166,
-      "operation": "pack:Crystal_004",
-      "uploadedAt": "2026-12-11T23:02:19Z",
+      "imageId": "107731949522773",
+      "atlasHash": "9850d1edab884538",
+      "slots": 167,
+      "operation": "pack:R4Crystal_001",
+      "uploadedAt": "2026-12-13T17:05:56Z",
       "file": "assets/kit/textures/atlas__crystal_a.png"
     },
     "crystal_ab": {
-      "imageId": "132573026642629",
-      "atlasHash": "03917cd091baf79d",
-      "slots": 166,
-      "operation": "pack:Crystal_004",
-      "uploadedAt": "2026-12-11T23:02:18Z",
+      "imageId": "92242498299831",
+      "atlasHash": "7b7cd58a9a7169e4",
+      "slots": 167,
+      "operation": "pack:R4Crystal_001",
+      "uploadedAt": "2026-12-13T17:05:56Z",
       "file": "assets/kit/textures/atlas__crystal_ab.png"
     },
     "crystal_b": {
-      "imageId": "94466591828868",
-      "atlasHash": "d9497ab5a84f61a5",
-      "slots": 166,
-      "operation": "pack:Crystal_004",
-      "uploadedAt": "2026-12-11T23:02:18Z",
+      "imageId": "127088917672535",
+      "atlasHash": "28835df8642e4509",
+      "slots": 167,
+      "operation": "pack:R4Crystal_001",
+      "uploadedAt": "2026-12-13T17:05:56Z",
       "file": "assets/kit/textures/atlas__crystal_b.png"
     },
     "crystal_bb": {
-      "imageId": "98217459996333",
-      "atlasHash": "a2639414c3b81d60",
-      "slots": 166,
-      "operation": "pack:Crystal_004",
-      "uploadedAt": "2026-12-11T23:02:18Z",
+      "imageId": "89600909914723",
+      "atlasHash": "32ff38363bd45bdf",
+      "slots": 167,
+      "operation": "pack:R4Crystal_001",
+      "uploadedAt": "2026-12-13T17:05:56Z",
       "file": "assets/kit/textures/atlas__crystal_bb.png"
     },
     "crystal_c": {
-      "imageId": "76404815679338",
-      "atlasHash": "c5c065c7858e8dd9",
-      "slots": 166,
-      "operation": "pack:Crystal_004",
-      "uploadedAt": "2026-12-11T23:02:19Z",
+      "imageId": "71271676801338",
+      "atlasHash": "43f25110db420891",
+      "slots": 167,
+      "operation": "pack:R4Crystal_001",
+      "uploadedAt": "2026-12-13T17:05:56Z",
       "file": "assets/kit/textures/atlas__crystal_c.png"
     },
     "crystal_cb": {
-      "imageId": "80557411113496",
-      "atlasHash": "3e0696ba81e0dedc",
-      "slots": 166,
-      "operation": "pack:Crystal_004",
-      "uploadedAt": "2026-12-11T23:02:19Z",
+      "imageId": "130361764558982",
+      "atlasHash": "567b31169b9c2735",
+      "slots": 167,
+      "operation": "pack:R4Crystal_001",
+      "uploadedAt": "2026-12-13T17:05:56Z",
       "file": "assets/kit/textures/atlas__crystal_cb.png"
     },
     "crystal_d": {
-      "imageId": "94157608390174",
-      "atlasHash": "901eb3dfea1c702e",
-      "slots": 166,
-      "operation": "pack:Crystal_004",
-      "uploadedAt": "2026-12-11T23:02:18Z",
+      "imageId": "87814400865215",
+      "atlasHash": "5161c969761a1336",
+      "slots": 167,
+      "operation": "pack:R4Crystal_001",
+      "uploadedAt": "2026-12-13T17:05:56Z",
       "file": "assets/kit/textures/atlas__crystal_d.png"
     },
     "crystal_db": {
-      "imageId": "89871809098136",
-      "atlasHash": "4360882270e8e836",
-      "slots": 166,
-      "operation": "pack:Crystal_004",
-      "uploadedAt": "2026-12-11T23:02:18Z",
+      "imageId": "129572476316313",
+      "atlasHash": "2c329864a69a0a85",
+      "slots": 167,
+      "operation": "pack:R4Crystal_001",
+      "uploadedAt": "2026-12-13T17:05:56Z",
       "file": "assets/kit/textures/atlas__crystal_db.png"
     },
     "crystal_e": {
-      "imageId": "125115554136890",
-      "atlasHash": "f1b294afe13a4bfa",
-      "slots": 166,
-      "operation": "pack:Crystal_004",
-      "uploadedAt": "2026-12-11T23:02:18Z",
+      "imageId": "81494793291812",
+      "atlasHash": "c31781d6e25c3ede",
+      "slots": 167,
+      "operation": "pack:R4Crystal_001",
+      "uploadedAt": "2026-12-13T17:05:56Z",
       "file": "assets/kit/textures/atlas__crystal_e.png"
     },
     "crystal_eb": {
-      "imageId": "78861201017029",
-      "atlasHash": "ea7e3f6c43db1f12",
-      "slots": 166,
-      "operation": "pack:Crystal_004",
-      "uploadedAt": "2026-12-11T23:02:18Z",
+      "imageId": "122823046997796",
+      "atlasHash": "a1058d1d9a6595fb",
+      "slots": 167,
+      "operation": "pack:R4Crystal_001",
+      "uploadedAt": "2026-12-13T17:05:56Z",
       "file": "assets/kit/textures/atlas__crystal_eb.png"
     },
     "hub": {
