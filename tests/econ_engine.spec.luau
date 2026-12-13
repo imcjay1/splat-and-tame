@@ -87,20 +87,20 @@ end)
 
 t.test("income: multipliers, passes and boosts", function()
 	local s, ctx = newSession(), ctxAt(NOW)
-	tame(s, ctx, "Emberbrush", "Prism") -- 6 x 3 = 18
-	t.eq(E.incomePerSecond(s, NOW), 18)
+	tame(s, ctx, "Emberbrush", "Prism") -- 6 x 5 (Gold) = 30
+	t.eq(E.incomePerSecond(s, NOW), 30)
 	E.setPass(s, "DoubleCoins", true)
-	t.eq(E.incomePerSecond(s, NOW), 36)
+	t.eq(E.incomePerSecond(s, NOW), 60)
 	E.addBoost(s, ctx, "Invite", 1800)
-	t.eq(E.incomePerSecond(s, NOW), 72)
-	t.eq(E.incomePerSecond(s, NOW + 1801), 36, "invite expires")
+	t.eq(E.incomePerSecond(s, NOW), 120)
+	t.eq(E.incomePerSecond(s, NOW + 1801), 60, "invite expires")
 	s.data.rebirths = 2 -- 12 Dec: x2 per rebirth
-	t.eq(E.incomePerSecond(s, NOW + 1801), 144)
+	t.eq(E.incomePerSecond(s, NOW + 1801), 240)
 	s.data.rebirthPerks = { Income = 2 } -- +25% per level
-	t.near(E.incomePerSecond(s, NOW + 1801), 216, 1e-9)
+	t.near(E.incomePerSecond(s, NOW + 1801), 360, 1e-9)
 	s.data.rebirthPerks = {}
 	s.data.indexRewards.Meadow = true
-	t.near(E.incomePerSecond(s, NOW + 1801), 158.4, 1e-9)
+	t.near(E.incomePerSecond(s, NOW + 1801), 264, 1e-9) -- 30 x 2 (pass) x 4 (rebirths) x 1.1 (Meadow set)
 	E.setPass(s, "Nonsense", true)
 	E.setPass(s, "LuckyLure", true) -- a Product, not a pass
 	t.eq(s.passes.Nonsense, nil); t.eq(s.passes.LuckyLure, nil)
@@ -144,8 +144,18 @@ end)
 t.test("buyUpgrade: invalid, coins, success, max level", function()
 	local s, ctx = newSession(), ctxAt(NOW)
 	t.eq(E.buyUpgrade(s, ctx, "Bogus").code, "Invalid")
+	-- pass 4: the Fire Rate stand opens with the first tame, the others with their stage (Config.Unlocks)
+	s.data.coins = 1e6
+	local locked = E.buyUpgrade(s, ctx, "FireRate")
+	t.eq(locked.code, "Locked"); t.eq(locked.data.featureId, "StandFireRate"); t.eq(s.data.coins, 1e6)
+	tame(s, ctx, "PuffBun")
+	t.eq(E.buyUpgrade(s, ctx, "PaintStrength").code, "Locked", "Paint Power opens at Clover Steps")
+	Env.openStages(s, 2)
+	s.data.coins = 1e6
+	t.ok(E.buyUpgrade(s, ctx, "PaintStrength").ok)
+	s.data.coins = 0
 	t.eq(E.buyUpgrade(s, ctx, "FireRate").code, "NotEnoughCoins")
-	s.data.coins = 25
+	s.data.coins = 40
 	local r = E.buyUpgrade(s, ctx, "FireRate")
 	t.ok(r.ok); t.eq(r.data.newLevel, 2); t.eq(r.data.coins, 0); t.eq(s.data.upgrades.FireRate, 2)
 	t.eq(s.data.funnelStep, Engine.Funnel.FirstUpgrade)
@@ -189,7 +199,8 @@ t.test("rebirth: closed below stage 40, then cost, resets coins and upgrades onl
 	local r = E.rebirth(s, ctx)
 	t.ok(r.ok); t.eq(r.data.rebirths, 1); t.eq(r.data.multiplier, 2)
 	t.eq(r.data.perkId, "Income", "no perk asked: the default"); t.eq(r.data.perkLevel, 1)
-	t.eq(s.data.coins, 0); t.eq(s.data.upgrades.FireRate, 1); t.eq(#s.data.pen, 3)
+	t.eq(s.data.coins, 0); t.eq(#s.data.pen, 3)
+	t.eq(s.data.upgrades.FireRate, 5, "pass 4 (design 9.4): a rebirth keeps every stand")
 	t.eq(s.data.upgrades.PenSpace, 4, "Pen Space is kept (tester, 12 Dec)")
 	-- Cameron, 11 Dec: stage progress survives a rebirth.
 	t.ok(s.data.stages.Candy_20, "stages kept"); t.eq(s.data.highestStage, 40); t.ok(s.data.islands.Candy, "islands kept")
@@ -224,7 +235,9 @@ t.test("rebirth perks feed income, luck, paint and pen capacity", function()
 	t.near(E.incomePerSecond(s, NOW), income * 1.25, 1e-9)
 	t.near(E.luck(s, ctx), luck * 1.2, 1e-9)
 	t.near(E.luck(s, ctx, 100), 10, 0, "global cap kept")
-	t.near(E.getUpgradeValue(s, "PaintStrength"), paint * 1.3, 1e-9)
+	-- pass 4: the stand value is the stand alone; the Paint perk reaches the blaster through the Perks stat provider
+	t.near(E.getUpgradeValue(s, "PaintStrength"), paint, 1e-9)
+	t.near(E.damageBonus(s), 0.3, 1e-9)
 	t.eq(E.penCapacity(s), cap + 2)
 	local info = E.rebirthInfo(s)
 	t.eq(info.open, false); t.eq(info.nextMultiplier, 2); t.eq(#info.perks, #Config.Economy.rebirth.perks)
@@ -293,9 +306,10 @@ end)
 
 t.test("buyEgg: not enough coins leaves everything untouched; rare slot never below Rare", function()
 	local s, ctx = newSession(), ctxAt(NOW)
-	s.data.coins = 149
+	local price = E.eggShopState(s, ctx).slots[1].price
+	s.data.coins = price - 1
 	t.eq(E.buyEgg(s, ctx, 1).code, "NotEnoughCoins")
-	t.eq(s.data.coins, 149); t.eq(#s.data.pen, 0)
+	t.eq(s.data.coins, price - 1); t.eq(#s.data.pen, 0)
 	s.data.coins = 1e9
 	for seed = 1, 60 do
 		local s2 = newSession(NOW, 5000 + seed)
@@ -308,18 +322,22 @@ t.test("buyEgg: not enough coins leaves everything untouched; rare slot never be
 	end
 end)
 
-t.test("egg luck: odds and rarity stay consistent over many Meadow pods", function()
+t.test("egg odds: a hub pod rolls the band of the stage it is priced from (pass 4)", function()
 	local counts = { Common = 0, Uncommon = 0, Rare = 0, Epic = 0 }
 	local n = 6000
 	for i = 1, n do
 		local s = newSession(NOW, 1)
+		Env.openStages(s, 10) -- hub pods roll Meadow_08: band B, 68 / 25 / 6 / 1
 		s.data.coins = 1e9
 		local r = E.buyEgg(s, ctxAt(NOW, i), 1)
 		t.ok(r.ok)
 		counts[r.data.rarity] = (counts[r.data.rarity] or 0) + 1
 	end
-	t.near(counts.Common / n, 60 / 99, 0.03)
-	t.near(counts.Epic / n, 4 / 99, 0.015)
+	t.near(counts.Common / n, 0.68, 0.03)
+	t.near(counts.Uncommon / n, 0.25, 0.03)
+	t.near(counts.Epic / n, 0.01, 0.006)
+	t.eq(counts.Legendary, nil, "no Legendary before Meadow_11")
+	t.eq(counts.Mythic, nil); t.eq(counts.Secret, nil)
 end)
 
 t.test("daily gift: streak, reset, cycle, rewards", function()
@@ -337,14 +355,21 @@ t.test("daily gift: streak, reset, cycle, rewards", function()
 	t.eq(r3.data.day, 3)
 	local r4 = E.claimDaily(s, ctxAt((day0 + 3) * 86400))
 	t.eq(r4.data.reward.kind, "Egg"); t.ok(r4.data.reward.tame ~= nil); t.eq(r4.data.reward.tame.source, "Egg")
-	-- miss a day: back to day 1
+	-- pass 4: one missed day is forgiven once a week (the grace), a second miss in the same week resets
 	local r5 = E.claimDaily(s, ctxAt((day0 + 5) * 86400))
-	t.eq(r5.data.day, 1)
+	t.eq(r5.data.day, 5); t.eq(r5.data.reward.grace, true); t.eq(s.data.daily.graceDay, day0 + 5)
+	local r6 = E.claimDaily(s, ctxAt((day0 + 7) * 86400))
+	t.eq(r6.data.day, 1, "the grace was used this week"); t.eq(r6.data.reward.grace, false)
+	t.eq(s.data.daily.best, 5)
+	-- two missed days always reset
+	t.eq(E.claimDaily(s, ctxAt((day0 + 10) * 86400)).data.day, 1)
 	-- full cycle wraps
-	local d = day0 + 5
+	local d = day0 + 10
 	for i = 1, 6 do E.claimDaily(s, ctxAt((d + i) * 86400)) end
 	t.eq(s.data.daily.streak, 7)
-	t.eq(E.claimDaily(s, ctxAt((d + 7) * 86400)).data.day, 1)
+	t.eq(s.data.pods.shiny, 1, "every 7th day banks a Shiny Pod")
+	local r8 = E.claimDaily(s, ctxAt((d + 7) * 86400))
+	t.eq(r8.data.day, 1); t.eq(s.data.daily.streak, 8, "the streak keeps counting past 7")
 end)
 
 t.test("daily gift coins scale with income, min applies", function()
@@ -360,17 +385,22 @@ t.test("offline: computed on load, capped, claimable once", function()
 	s.data.coins = 0
 	s.data.lastOnlineAt = NOW - 3600
 	E.onLoad(s, ctx)
-	t.eq(s.data.offline.pendingCoins, 4 * 0.5 * 3600)
+	-- pass 4 (Retention.offline): 40% for up to 2 hours
+	t.eq(s.data.offline.pendingCoins, 4 * 0.4 * 3600)
 	t.eq(s.data.offline.pendingSeconds, 3600)
 	t.eq(s.data.stats.sessions, 1)
 	local c = E.claimOffline(s, ctx)
-	t.ok(c.ok); t.eq(c.data.coins, 7200); t.eq(s.data.coins, 7200)
+	t.ok(c.ok); t.eq(c.data.coins, 5760); t.eq(s.data.coins, 5760)
 	t.eq(E.claimOffline(s, ctx).code, "NotReady")
 	-- cap
 	s.data.lastOnlineAt = NOW - 100 * 3600
 	E.onLoad(s, ctx)
-	t.eq(s.data.offline.pendingSeconds, 8 * 3600)
-	t.eq(s.data.offline.pendingCoins, 4 * 0.5 * 8 * 3600)
+	t.eq(s.data.offline.pendingSeconds, 2 * 3600)
+	t.eq(s.data.offline.pendingCoins, 4 * 0.4 * 2 * 3600)
+	-- under two minutes away: nothing
+	local quick = newSession(); tame(quick, ctx, "PuffBun"); quick.data.lastOnlineAt = NOW - 119
+	E.onLoad(quick, ctx)
+	t.eq(quick.data.offline.pendingCoins, 0)
 	-- brand new player: nothing
 	local fresh = newSession()
 	E.onLoad(fresh, ctx)
@@ -386,9 +416,9 @@ t.test("index reward: needs full set, once, boosts income", function()
 	t.eq(E.claimIndexReward(s, ctx, "Meadow").code, "NotReady")
 	t.eq(E.claimIndexReward(s, ctx, "Home").code, "Invalid")
 	t.eq(E.claimIndexReward(s, ctx, "Narnia").code, "Invalid")
-	-- The Meadow set is 9 species since the world spec (4.3).
-	for _, id in { "PuffBun", "Hopsprout", "Pebblit", "Mudlet", "Burrowpup", "Emberbrush", "Mossloth", "Glimmerhorn" } do
-		tame(s, ctx, id)
+	-- The Meadow set is every Common..Legendary Meadow species (23 since the pass 4 pets).
+	for _, c in Config.Creatures do
+		if c.island == "Meadow" and c.id ~= "Bloomtrunk" then tame(s, ctx, c.id) end
 	end
 	t.eq(E.claimIndexReward(s, ctx, "Meadow").code, "NotReady", "Bloomtrunk still missing")
 	tame(s, ctx, "Bloomtrunk")

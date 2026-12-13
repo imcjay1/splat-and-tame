@@ -37,9 +37,11 @@ local Quests = {
 	petXpBonus = { easy = 20, medium = 40, hard = 80 },
 	retrySeconds = 30, -- how often a slot left empty (nothing eligible yet) is tried again
 	tiers = {
-		easy = { fraction = 0.08 },
-		medium = { fraction = 0.11 },
-		hard = { fraction = 0.15 },
+		-- Pass 4 (design 9.3): 4 / 6 / 9% of the next gate (was 8 / 11 / 15, which with chests and first entries
+		-- paid 45 to 75% of every gate before a single tame). Player XP per claim is Progression.questXp.
+		easy = { fraction = 0.04 },
+		medium = { fraction = 0.06 },
+		hard = { fraction = 0.09 },
 	},
 	-- Only these CoinReasons count toward an earn-coins quest: income earned by playing, never gifts, rewards,
 	-- refunds or quest payouts (which would let one quest feed another).

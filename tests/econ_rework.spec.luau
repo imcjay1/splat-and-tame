@@ -73,7 +73,9 @@ t.test("a brand-new player's pods still cost the floor price", function()
 	local state = E.eggShopState(s, ctx)
 	for _, slot in state.slots do
 		if slot.minRarity == nil then
-			t.eq(slot.price, Config.EggById[slot.eggId].price)
+			-- never below the pod's own price, and well under the first gate (pass 4: 640)
+			t.ok(slot.price >= Config.EggById[slot.eggId].price, "floor")
+			t.ok(slot.price < Config.StageById.Meadow_02.gate[1].amount, "a pod costs less than the first gate")
 			t.eq(slot.stageOrder, 1)
 		end
 	end
@@ -83,11 +85,22 @@ t.test("daily pod tames use the same island-capped stage", function()
 	local s = newSession()
 	Env.openStages(s, 70); E.syncIslands(s)
 	local d = 20000
-	s.data.daily = { streak = 3, lastClaimDay = d - 1 } -- next claim is day 4: CandyPod
+	s.data.daily = { streak = 3, lastClaimDay = d - 1, best = 3, graceDay = 0 } -- next claim is day 4: CandyPod
 	local r = E.claimDaily(s, ctxAt(d * 86400 + 10, 7))
 	t.ok(r.ok and r.data.reward.tame ~= nil)
-	local o = s.data.pen[#s.data.pen]
-	t.ok(o.stageOrder >= 21 and o.stageOrder <= 40, "a Candy pod stays a Candy creature")
+	t.eq(r.data.reward.eggId, "CandyPod")
+	local o
+	for _, owned in s.data.pen do
+		if owned.uid == r.data.reward.tame.uid then o = owned end
+	end
+	t.ok(o ~= nil and o.stageOrder >= 21 and o.stageOrder <= 40, "a Candy pod stays a Candy creature")
+	-- pass 4: a player who has not reached Sugar Shelf gets their own island's pod instead
+	local early = newSession()
+	Env.openStages(early, 6)
+	early.data.daily = { streak = 3, lastClaimDay = d - 1, best = 3, graceDay = 0 }
+	local re = E.claimDaily(early, ctxAt(d * 86400 + 10, 7))
+	t.eq(re.data.reward.eggId, "MeadowPod")
+	t.eq(Config.CreatureById[re.data.reward.tame.creatureId].island, "Meadow")
 end)
 
 ------------------------------------------------------------------------------ rewards
@@ -121,8 +134,9 @@ t.test("Engine pays the Progress numbers on first entry and chests", function()
 	t.eq(E.claimChest(s, ctx, "Candy_13").data.coins, Progress.chestCoins(st, Stages, Economy))
 end)
 
-t.test("PetXp first-entry reward levels every equipped pet", function()
+t.test("PetXp first-entry reward banks XP on every equipped pet", function()
 	local s, ctx = newSession(), ctxAt(NOW)
+	s.data.level = Config.Progression.levelCap -- no level-up pods: the pen holds only the two pets
 	Env.openStages(s, 23)
 	local a = tame(s, ctx, "Glimmerhorn"); local b = tame(s, ctx, "Emberbrush")
 	s.data.pets.slots = 2
@@ -132,8 +146,11 @@ t.test("PetXp first-entry reward levels every equipped pet", function()
 	for _, o in s.data.pen do
 		t.eq(o.petXp, 100, o.creatureId)
 	end
-	t.ok(notified(s, "PetLevelUp") ~= nil)
-	t.ok(PetMath.levelOf(100, Config.Pets) > 1)
+	-- pass 4: banked XP only qualifies a level; the level is bought (UpgradePet), so nothing levels up here
+	t.eq(notified(s, "PetLevelUp"), nil)
+	for _, o in s.data.pen do
+		t.eq(o.petLevel, 1, o.creatureId)
+	end
 end)
 
 t.test("nextRewards and chestCounts for the UI", function()
@@ -208,12 +225,13 @@ t.test("Rolls.stageFinishBonus: no bonus at 1, the better finish wins", function
 end)
 
 t.test("late stages roughly multiply finish chances by finishLuck", function()
-	local F = Config.Finishes
+	-- pass 4: the live roll is the island's variant roll (Rolls.rollTameVariant); finishLuck adds a second roll
+	local T = Config.RarityTables
 	local r = require("../src/Shared/Logic/Prng").new(42)
 	local base, boosted = 0, 0
-	for _ = 1, 20000 do
-		if Rolls.rollFinish(F, 1, r) ~= "None" then base += 1 end
-		if Rolls.stageFinishBonus(F, Rolls.rollFinish(F, 1, r), 1, 3, r) ~= "None" then boosted += 1 end
+	for _ = 1, 400000 do
+		if Rolls.rollTameVariant(T, "Storm", 1, nil, false, r) ~= "None" then base += 1 end
+		if Rolls.rollTameVariant(T, "Storm", 1, 3, false, r) ~= "None" then boosted += 1 end
 	end
 	t.ok(boosted > base * 2.4 and boosted < base * 3.4, string.format("%d vs %d", boosted, base))
 end)
@@ -225,7 +243,7 @@ t.test("grantTame applies the stage bonus to tag tames on late stages only", fun
 	local early = tame(s, ctx, "PuffBun", "None", { stageOrder = 5 })
 	t.eq(early.finish, "None", "stage 5 has no bonus")
 	local late = tame(s, ctx, "Pebblit", "None", { stageOrder = 19 })
-	t.eq(late.finish, "Stormglass", "Meadow_19 rolls again")
+	t.eq(late.finish, "Prism", "Meadow_19 rolls again: Gold is the best variant Puffmeadow has (pass 4)")
 	local egg = tame(s, ctx, "Pebblit", "None", { stageOrder = 19, source = "Egg" })
 	t.eq(egg.finish, "None", "eggs roll their own bonus")
 end)
@@ -246,16 +264,24 @@ t.test("pet traits scale with the island the creature came from", function()
 	end
 end)
 
-t.test("Engine pet buffs carry the tier; a hand-over without it never lowers them", function()
+t.test("Engine pet buffs come from pet power (pass 4); a hand-over can neither raise nor lower them", function()
+	local D4 = require("../src/Shared/Logic/Design4")
 	local s, ctx = newSession(), ctxAt(NOW)
 	local a = tame(s, ctx, "Thunderpaw", "None", { islandId = "Storm", stageOrder = 70 })
 	s.data.pets.slots = 1
 	E.setPetEquipped(s, ctx, { a.uid })
-	t.near(E.getPetBuffs(s).Paint, 0.12 * Config.Pets.islandTier.Storm, 1e-9)
-	E.setPetBuffs(s, { Paint = 0.12 }) -- Pets' local maths, no tier
-	t.near(E.getPetBuffs(s).Paint, 0.12 * Config.Pets.islandTier.Storm, 1e-9)
-	E.setPetBuffs(s, { Paint = 0.5 }) -- a bigger hand-over still wins (capped)
-	t.near(E.getPetBuffs(s).Paint, 0.5, 1e-9)
+	local power = D4.petPower(Config.PetPower, Config.RarityTables.variants, { rarity = "Epic", finish = "None", petLevel = 1, star = 0, islandId = "Storm", stageIndex = 10 })
+	local want = D4.petBoosts(Config.PetPower, "Paint", power, 0).Paint
+	t.near(E.getPetBuffs(s).Paint, want, 1e-9)
+	t.ok(want > D4.petBoosts(Config.PetPower, "Paint", D4.petPower(Config.PetPower, Config.RarityTables.variants, { rarity = "Epic", finish = "None", petLevel = 1, star = 0, islandId = "Meadow", stageIndex = 10 }), 0).Paint, "a Thunderhead pet beats the same Puffmeadow one")
+	E.setPetBuffs(s, { Paint = 0.01 })
+	t.near(E.getPetBuffs(s).Paint, want, 1e-9)
+	E.setPetBuffs(s, { Paint = 7.5 })
+	t.near(E.getPetBuffs(s).Paint, want, 1e-9)
+	-- a bought level and a star raise it; a star also spreads to the other traits
+	t.ok(E.setPetProgress(s, a.uid, { petLevel = 10, star = 1 }))
+	local buffs = E.getPetBuffs(s)
+	t.ok(buffs.Paint > want); t.ok(buffs.Coins > 0 and buffs.Luck > 0)
 end)
 
 ------------------------------------------------------------------------------ spawns

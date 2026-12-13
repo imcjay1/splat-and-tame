@@ -335,19 +335,21 @@ local function onShotResult(uid: string, result: string, drops: number, _paint: 
 end
 
 local function onPetShot(ownerUserId: number, fromPos: Vector3, uid: string, drops: number)
+	-- pass 4: Client/Fx draws the pet projectile and impact (Config.Fx.pet.listenPetShotFx); this keeps only
+	-- the hit feedback, timed to the Fx orb's flight (260 studs/s), and culls beyond 150 studs.
 	local model = uidModel[uid]
-	if not model or not model.Parent then
+	local cam = Workspace.CurrentCamera
+	if not model or not model.Parent or not cam or (cam.CFrame.Position - fromPos).Magnitude > 150 then
 		return
 	end
-	local id = Effects.shoot(fromPos, aimPointOf(model), colourOfUser(ownerUserId), true, model, true)
 	local mine = ownerUserId == player.UserId
-	Effects.onImpact(id, function(pos: Vector3?)
+	task.delay((aimPointOf(model) - fromPos).Magnitude / 260, function()
 		if not model.Parent then
 			return
 		end
 		CreatureHit.onHit(model, nil, false)
 		if mine then
-			HitNumbers.damage(pos or aimPointOf(model), drops, false, true)
+			HitNumbers.damage(aimPointOf(model), drops, false, true)
 			HealthRing.bump(model)
 		end
 	end)

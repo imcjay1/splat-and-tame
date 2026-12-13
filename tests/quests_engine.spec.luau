@@ -105,7 +105,7 @@ t.test("claim: pays the tier fraction of the next gate, refills the slot, cannot
 	local gate = Logic.Progress.nextGateCoins(Config.Stages, s.data.highestStage, Config.Economy)
 	local r = E.claimQuest(s, ctx, "t1")
 	t.ok(r.ok)
-	local want = math.max(Cfg.minCoins, math.floor(0.08 * gate))
+	local want = math.max(Cfg.minCoins, math.floor(Cfg.tiers.easy.fraction * gate))
 	t.eq(r.data.coins, want)
 	t.near(s.data.coins - before - (s.data.coins - before - want), want, 1e-9)
 	t.eq(s.data.coins >= before + want, true)
@@ -142,15 +142,15 @@ t.test("a client cannot raise progress: only server hooks move it, and a faked f
 	t.ok(E.claimQuest(s, ctx, "t1").ok)
 end)
 
-t.test("coin bonus matches the claimed tier: medium pays 11 percent, hard 15", function()
+t.test("coin bonus matches the claimed tier: medium and hard pay their own share of the gate", function()
 	local s, ctx = loaded()
 	Env.openStages(s, 10)
 	local gate = Logic.Progress.nextGateCoins(Config.Stages, 10, Config.Economy)
 	give(s, { { "TameRare", 1 }, { "TameAlpha", 1 } })
 	s.data.quests.active[1].progress = 1
 	s.data.quests.active[2].progress = 1
-	t.eq(E.claimQuest(s, ctx, "t1").data.coins, math.max(Cfg.minCoins, math.floor(0.11 * gate)))
-	t.eq(E.claimQuest(s, ctx, "t2").data.coins, math.max(Cfg.minCoins, math.floor(0.15 * gate)))
+	t.eq(E.claimQuest(s, ctx, "t1").data.coins, math.max(Cfg.minCoins, math.floor(Cfg.tiers.medium.fraction * gate)))
+	t.eq(E.claimQuest(s, ctx, "t2").data.coins, math.max(Cfg.minCoins, math.floor(Cfg.tiers.hard.fraction * gate)))
 end)
 
 t.test("the bonus: LuckBoost starts the boost, PetXp levels equipped pets, and falls back without a pet", function()
@@ -257,15 +257,16 @@ t.test("VisitStage: the first entry counts, a repeat visit does not", function()
 	t.eq(s.data.quests.active[1].progress, 0)
 end)
 
-t.test("LevelPet: a pet level-up counts, XP without a level does not", function()
+t.test("LevelPet: a bought pet level counts, banked XP alone does not (pass 4)", function()
 	local s, ctx = loaded()
 	local a = Env.tame(s, ctx, "PuffBun")
 	s.data.pets.slots = 1
 	E.setPetEquipped(s, ctx, { a.uid })
 	give(s, { { "LevelPet", 1 } })
-	E.addPetXp(s, ctx, 1)
-	t.eq(s.data.quests.active[1].progress, 0)
 	E.addPetXp(s, ctx, 100)
+	t.eq(s.data.quests.active[1].progress, 0)
+	t.eq(s.data.pen[1].petXp, 100); t.eq(s.data.pen[1].petLevel, 1)
+	t.ok(E.setPetProgress(s, a.uid, { petLevel = 2 }))
 	t.eq(s.data.quests.active[1].progress, 1)
 end)
 

@@ -172,12 +172,12 @@ t.test("rolls: pending species never roll on any stage, and rarities with none d
 			end
 		end
 	end
-	-- Meadow_05 has Epic Glimmerhorn (approved) and Hopsprout (pending): Epic stays, Hopsprout goes
-	local m5 = StageRolls.build(Stages[5], byId, ready, rank)
-	t.ok(table.find(StageRolls.rarities(m5), "Epic") ~= nil)
-	-- Meadow_20 Legendary Bloomtrunk is pending: no Legendary bucket
-	local m20 = StageRolls.build(Stages[20], byId, ready, rank)
-	t.ok(table.find(StageRolls.rarities(m20), "Legendary") == nil)
+	-- Pass 4 bands: Meadow_06 is the first stage with an Epic. Glimmerhorn (approved) stays, Hopsprout (pending) goes
+	local m6 = StageRolls.build(Stages[6], byId, ready, rank)
+	t.ok(table.find(StageRolls.rarities(m6), "Epic") ~= nil)
+	-- Meadow_12 has one Legendary, Bloomtrunk, and it is pending: no Legendary bucket
+	local m12 = StageRolls.build(Stages[12], byId, ready, rank)
+	t.ok(table.find(StageRolls.rarities(m12), "Legendary") == nil)
 end)
 
 t.test("rolls: a stage whose only species are pending gives an empty table, not an error", function()
@@ -217,9 +217,9 @@ end)
 t.test("toughness: paint needed = base hits x stage toughness", function()
 	local rarity = Rarities[5] -- Legendary, 6 hits
 	t.near(StageRolls.hitsNeeded(rarity.hitsToTame, 1, false, false, 3, 0.5), 6, 1e-9)
-	t.near(StageRolls.hitsNeeded(rarity.hitsToTame, Stages[80].toughness, false, false, 3, 0.5), 6 * 1.05 ^ 79, 1e-6)
-	-- spec 4.1: stage 80 needs 47 x base, so a Legendary needs about 282
-	t.near(6 * Stages[80].toughness, 282, 2)
+	t.near(StageRolls.hitsNeeded(rarity.hitsToTame, Stages[80].toughness, false, false, 3, 0.5), 6 * Stages[80].toughness, 1e-6)
+	-- pass 4 (design section 1): Storm_20 is x12,100, from Config.Rebalance.gates
+	t.near(Stages[80].toughness, 12140, 1)
 end)
 
 t.test("toughness: Alpha x3, flock x0.5, both compose with the stage", function()

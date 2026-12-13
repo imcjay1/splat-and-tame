@@ -10,6 +10,7 @@ export type Multipliers = {
 	invite: boolean,
 	indexBoost: number,
 	petCoins: number?, -- summed equipped-pet Coins buff after its cap (0.25 = +25%), applies to all income
+	bonus: number?, -- pass 4: tree Coins + streak tier + Index set steps (fractions, already summed)
 	islandBonus: { [string]: number }?, -- IslandId -> extra fraction for creatures tamed there (all 20 chests: +0.05)
 }
 export type OfflineConfig = { offlineRate: number, offlineCapSeconds: number, offlineMinSeconds: number }
@@ -59,10 +60,12 @@ function Income.ownedIncome(
 	return Income.creatureIncome(c, f) * scale
 end
 
--- The pen-wide scalar: rebirth x index sets x pet Coins x DoubleCoins x Invite. (Per-island chest
+-- The pen-wide scalar: rebirth x (1 + index sets + pet Coins + bonus) x DoubleCoins x Invite. (Per-island chest
 -- bonuses are per creature and handled in total.)
 function Income.multiplier(m: Multipliers): number
-	local mult = m.rebirth * (1 + m.indexBoost) * (1 + (m.petCoins or 0))
+	-- Pass 4 (design 9.2): one bracket, every standing bonus ADDS: index sets + pet Coins + bonus (tree Coins,
+	-- streak tier, set steps). They multiplied each other before, which compounded past the design's ceilings.
+	local mult = m.rebirth * (1 + m.indexBoost + (m.petCoins or 0) + (m.bonus or 0))
 	if m.doubleCoins then
 		mult *= 2
 	end

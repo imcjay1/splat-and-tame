@@ -132,13 +132,13 @@ t.test("goals: the next gate asks for tames, then coins, then the unlock", funct
 	t.eq(g.stageId, "Meadow_03")
 	t.near(g.progress :: number, 0, 1e-9)
 	local rich = state(base)
-	rich.coins = 1500
+	rich.coins = 2500 -- Meadow_03's gate is 1,900 since pass 4
 	g = Goals.current(rich, ctx)
 	t.eq(g.id, "UnlockReady")
 	t.eq(g.stageId, "Meadow_03")
 	local short = state(base)
 	short.stats.tames = 3
-	short.coins = 350 -- half of Meadow_03's 700-coin gate (retuned by Economy v2)
+	short.coins = 950 -- half of Meadow_03's 1,900-coin gate (pass 4)
 	t.near(Goals.current(short, ctx).progress :: number, 0.5, 1e-9)
 end)
 
@@ -231,12 +231,12 @@ t.test("stand info with the fallback formulas", function()
 	local u: any = Upgrades[2] -- FireRate
 	t.eq(u.id, "FireRate")
 	local v = SI.compute(u, 1, 10, SI.fallbackCosts)
-	t.eq(v.cost, 25) -- costBase 25 * 1.6^0
+	t.eq(v.cost, 40) -- costBase 40 * 3.0^0 (pass 4 stand prices)
 	t.near(v.valueNow, 2.5, 1e-9)
 	t.near(v.valueNext :: number, 2.9, 1e-9)
-	t.ok(not v.canAfford); t.eq(v.missing, 15)
-	local v2 = SI.compute(u, 2, 100, SI.fallbackCosts)
-	t.eq(v2.cost, 40) -- 25 * 1.6
+	t.ok(not v.canAfford); t.eq(v.missing, 30)
+	local v2 = SI.compute(u, 2, 200, SI.fallbackCosts)
+	t.eq(v2.cost, 120) -- 40 * 3.0
 	t.ok(v2.canAfford)
 	local max = SI.compute(u, 12, 1e9, SI.fallbackCosts)
 	t.ok(max.isMax); t.eq(max.cost, nil); t.eq(max.missing, 0)
@@ -299,7 +299,7 @@ t.test("announcement: rare tame by someone else", function()
 	local b = AM.build("RareTame", { userId = 2, displayName = "Alex", creatureId = "Glimmerhorn", rarity = "Legendary", finish = "Prism", oddsOneIn = 125 }, amCtx)
 	t.ok(b ~= nil)
 	local banner = b :: any
-	t.eq(banner.text, "Alex tamed a Prism Glimmerhorn (Legendary). 1 in 125")
+	t.eq(banner.text, "Alex tamed a Gold Glimmerhorn (Legendary). 1 in 125")
 	t.eq(banner.colour, rar.Legendary.colour)
 	t.eq(AM.build("RareTame", { userId = 1, displayName = "Me", creatureId = "Glimmerhorn", rarity = "Legendary", finish = "None", oddsOneIn = 125 }, amCtx), nil)
 	local plain = AM.build("RareTame", { userId = 2, displayName = "Alex", creatureId = "Glimmerhorn", rarity = "Legendary", finish = "None", oddsOneIn = 125 }, amCtx) :: any

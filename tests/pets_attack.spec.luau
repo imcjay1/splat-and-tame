@@ -145,6 +145,49 @@ t.test("target: the owner's last hit; a tame clears it; nearest picks inside the
 	t.eq(PetAttack.nearest({}, 0, 0, 0, 40), nil)
 end)
 
+t.test("one scan, bucketed by stage: targets come from the owner's stage, reserved and tamed are skipped", function()
+	local function c(uid: string, stageId: string?, x: number, fields: any?): any
+		local row: any = { uid = uid, stageId = stageId, x = x, y = 0, z = 0, reservedFor = 0, paint = 0, ref = uid }
+		for k, v in fields or {} do
+			row[k] = v
+		end
+		return row
+	end
+	local index = PetAttack.index({
+		c("m1", "Meadow_01", 30), c("m2", "Meadow_01", 12), c("other", "Meadow_02", 2), c("mine", "Meadow_01", 5, { reservedFor = 7 }),
+		c("theirs", "Meadow_01", 4, { reservedFor = 9 }), c("done", "Meadow_01", 3, { paint = 1 }), c("loose", nil, 20),
+	})
+	t.eq(index.count, 7); t.eq(#index.byStage.Meadow_01, 5); t.eq(#index.byStage[""], 1)
+	local state = PetAttack.newState()
+	t.eq((PetAttack.target(state, index, 7, "Meadow_01", 0, 0, 0, 40) :: any).uid, "mine", "own reserved creature counts")
+	t.eq(state.targetUid, "mine")
+	state.targetUid = nil
+	t.eq((PetAttack.target(state, index, 1, "Meadow_01", 0, 0, 0, 40) :: any).uid, "m2", "another stage, reserved and tamed are skipped")
+	state.targetUid = "m1"
+	t.eq((PetAttack.target(state, index, 1, "Meadow_01", 0, 0, 0, 40) :: any).uid, "m1", "the remembered target wins while in range")
+	t.eq((PetAttack.target(state, index, 1, "Meadow_01", 0, 0, 0, 25) :: any).uid, "m2", "out of range: nearest instead")
+	state.targetUid = "done"
+	t.eq((PetAttack.target(state, index, 1, "Meadow_01", 0, 0, 0, 40) :: any).uid, "m2", "a tamed target is dropped")
+	state.targetUid = nil
+	t.eq((PetAttack.target(state, index, 1, "Meadow_03", 0, 0, 0, 40) :: any).uid, "loose", "only stage-less creatures from elsewhere")
+	state.targetUid = nil
+	t.eq((PetAttack.target(state, index, 1, nil, 0, 0, 0, 40) :: any).uid, "other", "no known stage: every bucket")
+	state.targetUid = nil
+	t.eq(PetAttack.target(state, index, 1, "Meadow_01", 500, 0, 0, 40), nil); t.eq(state.targetUid, nil)
+end)
+
+t.test("at the 5 Hz loop rate hits still keep Combat's spacing and every pet still gets its turn", function()
+	local hits, perPet = simulate(teamOf(7), 62, 0.2, 3.1, function()
+		return true
+	end)
+	for i = 2, #hits do
+		t.ok(hits[i] - hits[i - 1] >= GAP - 1e-9)
+	end
+	for uid, n in perPet do
+		t.ok(n >= 17, uid .. " only attacked " .. n .. " times")
+	end
+end)
+
 t.test("range: 40 studs from the owner, in 3D, and no tree stat takes it past Combat's limit", function()
 	local hard = Combat.pets.range
 	t.eq(hard, 40)

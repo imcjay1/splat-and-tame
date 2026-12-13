@@ -65,7 +65,9 @@ function QuestFlow.create(host: Dict)
 		local levelable = false
 		for _, uid in equipped do
 			local o = byUid[uid]
-			if o and L.PetMath.levelOf(o.petXp, Config.Pets) < Config.Pets.maxLevel then
+			-- Pass 4: a pet is levelable while its bought level is under its cap (rarity + 5 a star).
+			local cap = if L.Design4 ~= nil and Config.PetPower ~= nil then L.Design4.petLevelCap(Config.PetPower, o and o.rarity or "Common", o and o.star or 0) else nil
+			if o and ((cap ~= nil and (o.petLevel or 1) < cap) or (cap == nil and L.PetMath.levelOf(o.petXp, Config.Pets) < Config.Pets.maxLevel)) then
 				levelable = true
 				break
 			end
@@ -240,6 +242,9 @@ function QuestFlow.create(host: Dict)
 		st.claimedToday += 1
 		st.totalClaimed += 1
 		local coins = LQ.rewardCoins(q, host.nextGate(s.data.highestStage), cfg.minCoins) -- q.coins, locked at draw
+		if host.rewardBonus ~= nil then
+			coins = math.floor(coins * (1 + host.rewardBonus(s))) -- pass 4: the tree's Treasure Nose
+		end
 		E.addCoins(s, ctx, coins, "Quest")
 		local bonus = q.bonus
 		local paid: Dict? = nil
@@ -262,7 +267,7 @@ function QuestFlow.create(host: Dict)
 		})
 		notify(s, "QuestClaimed", { coins = coins, bonusKind = if paid then paid.kind else nil })
 		return ok({
-			questId = q.id, coins = coins, bonus = paid, claimedToday = st.claimedToday,
+			questId = q.id, tier = q.tier, coins = coins, bonus = paid, claimedToday = st.claimedToday,
 			remaining = math.max(0, cfg.dailyClaimCap - st.claimedToday),
 		})
 	end

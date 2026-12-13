@@ -165,13 +165,19 @@ t.test("server: incomeEach equals the mean of the real roll through Income.total
 	for i, st in Config.Stages do scales[i] = st.incomeScale end
 	local luck = E.luck(s, ctx, slot4.luckBonus)
 	local minRank = Config.RarityById[slot4.minRarity].rank
+	-- Pass 4: a pod rolls the stage it is priced from (its band's weights, Mythic and Secret odds, variants).
+	local Tables = Config.RarityTables
+	local stage = Config.Stages[slot4.stageOrder]
+	local weights = {}
+	for id, w in stage.rarityWeights do
+		if Config.RarityById[id].rank >= minRank then weights[id] = w end
+	end
 	for _ = 1, n do
-		local avail = Rolls.availableRarities(Rarities, Creatures, slot4.poolIsland, minRank)
-		local rarity = Rolls.pickSpawnRarity(Rarities, avail, luck, rng)
-		local id = Rolls.pickSpecies(Creatures, slot4.poolIsland, rarity, rng)
-		local up = Rolls.rollTameUpgrade(Rarities, luck, rng)
+		local rarity = Rolls.pickStageRarity(Rarities, weights, luck, rng)
+		local id = Rolls.pickStageSpecies(Creatures, stage.species, rarity, nil, rng)
+		local up = Rolls.rollTameUpgradeAt(Rarities, Tables, stage.island, stage.index, luck, rng, false)
 		if up then id = Rolls.pickRareSpecies(Creatures, up, rng) end
-		local owned = { creatureId = id, finish = Rolls.rollFinish(Finishes, luck, rng), stageOrder = slot4.stageOrder, islandId = slot4.poolIsland }
+		local owned = { creatureId = id, finish = Rolls.rollVariant(Tables, stage.island, luck, rng), stageOrder = slot4.stageOrder, islandId = slot4.poolIsland }
 		sum += Logic.Income.total({ owned }, Config.CreatureById, Config.FinishById, mult, Config.Economy.stage.incomeGrowth, scales)
 	end
 	t.near(sum / n / slot4.incomeEach, 1, 0.08)
@@ -220,7 +226,17 @@ t.test("panel rows: a Candy player's Meadow pod is labelled, sorted after the be
 	t.eq(meadow.markerText, "Earlier island: lower value")
 	t.eq(meadow.islandName, Config.IslandById.Meadow.displayName)
 	t.ok(string.find(meadow.valueText :: string, "About ", 1, true) ~= nil and string.find(meadow.valueText :: string, "pays back in about", 1, true) ~= nil, meadow.valueText)
-	t.ok(#meadow.confirm >= 1, "far worse payback needs a second tap")
+	-- The second tap is asked for exactly when the Meadow pod pays back CONFIRM_PAYBACK_RATIO times slower than
+	-- the best pod (or eats the wallet). Since pass 4 an old island's summit band is closer in value than it was.
+	local function payback(island: string): number
+		local bestSeconds = math.huge
+		for _, w in wire do
+			if w.poolIsland == island then bestSeconds = math.min(bestSeconds, EggValue.paybackSeconds(w.price, w.incomeEach)) end
+		end
+		return bestSeconds
+	end
+	local farWorse = payback("Meadow") >= EggValue.CONFIRM_PAYBACK_RATIO * payback("Candy")
+	t.eq(#meadow.confirm >= 1, farWorse, "a second tap exactly when the payback is far worse")
 	t.eq(#best.confirm, 0)
 end)
 

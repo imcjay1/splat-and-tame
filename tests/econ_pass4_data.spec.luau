@@ -47,9 +47,15 @@ end)
 
 t.test("addPlayerXp: the tree's PlayerXp bonus applies once; the level cap holds", function()
 	local s, ctx = newSession(), ctxAt(NOW)
-	E.setTreeStats(s, { PlayerXp = 0.4, Junk = -1, Bad = 0 / 0 })
-	t.eq(E.treeStat(s, "PlayerXp"), 0.4); t.eq(E.treeStat(s, "Junk"), 0); t.eq(E.treeStat(s, "Nope"), 0)
-	t.eq(E.addPlayerXp(s, ctx, 10, "Quest").amount, 14)
+	-- tree stats are derived from the saved ranks (Design4.treeStats), never from a hand-over
+	local xpNode
+	for _, n in Config.StatTree.nodes do
+		if n.stat == "PlayerXp" then xpNode = n break end
+	end
+	s.data.tree.ranks = { [xpNode.id] = 5 }
+	E.setTreeStats(s, { PlayerXp = 99 })
+	t.near(E.treeStat(s, "PlayerXp"), xpNode.perRank * 5, 1e-9); t.eq(E.treeStat(s, "Nope"), 0)
+	t.eq(E.addPlayerXp(s, ctx, 100, "Quest").amount, math.floor(100 * (1 + xpNode.perRank * 5) + 0.5))
 	s.data.level, s.data.xp = P.levelCap, 0
 	t.eq(E.addPlayerXp(s, ctx, 1e9, "Quest").amount, 0)
 	t.eq(s.data.level, P.levelCap)

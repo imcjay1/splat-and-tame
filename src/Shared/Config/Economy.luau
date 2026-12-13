@@ -11,9 +11,11 @@ local Economy = {
 	-- (the weakest is auto-released for coins); otherwise the new tame is auto-released. Index always counts it.
 	releaseValueSeconds = 30, -- release pays this many seconds of that creature's income
 
-	-- Offline
-	offlineRate = 0.5, -- fraction of income earned while away
-	offlineCapSeconds = 8 * 3600,
+	-- Offline. Pass 4: the rate and the cap are Config.Retention.offline (40% for 2 hours, raised by the tree's
+	-- Night Shift and Long Nap and by the daily streak, ceilings 60% and 12 hours; Logic/Design4.offlineCoins).
+	-- offlineRate and offlineCapSeconds mirror its base values for readers that only show the starting numbers.
+	offlineRate = 0.4, -- = Retention.offline.rate
+	offlineCapSeconds = 2 * 3600, -- = Retention.offline.capHours
 	offlineMinSeconds = 120, -- below this nothing is shown
 	offlineAutoClaimSeconds = 60,
 
@@ -31,13 +33,16 @@ local Economy = {
 		multiplierPerRebirth = 0.5, -- legacy: income multiplier = 1 + rebirths * this when multiplierGrowth is nil
 		minHighestStage = 40, -- rebirth is offered once PlayerData.highestStage >= this
 		multiplierGrowth = 2, -- income multiplier = multiplierGrowth ^ rebirths
-		costSchedule = { 1.8e9, 5e11, 1.7e14 }, -- cost of rebirth 1, 2, 3 (tuned by tests/lib/pacing_tune.luau)
+		costSchedule = { 1e10, 5.5e12, 1.4e15 }, -- cost of rebirth 1, 2, 3 (tuned by tests/lib/pacing_tune.luau: the rebirth lands 25 and 35 minutes before its island gate)
 		endgameGrowth = 2.2, -- rebirth 4+ costs the previous x this (income doubles each time, so each takes a little longer)
 		defaultPerk = "Income",
 		-- Upgrades a rebirth keeps (tester, 12 Dec: Pen Space reset left 26 creatures in an 18-slot pen). The
 		-- pen is the player's collection, so it never shrinks; over-capacity pens (old saves, a lost pass) rest
 		-- their weakest creatures instead (Logic/Pen.earningSet).
-		keepUpgrades = { "PenSpace" },
+		-- Pass 4 (design 9.4, the orchestrator confirms it with Cameron): a rebirth keeps EVERY stand. With
+		-- geometric toughness a reset Paint Power was 100 taps at a stand with coins the pen earns in seconds: a
+		-- chore, not a cost. The coin wipe and the price are the cost; the doubling and the perk are the prize.
+		keepUpgrades = { "PenSpace", "PaintStrength", "FireRate", "BlasterRange" },
 		-- Each rebirth adds one level to the chosen perk (up to maxLevel; a maxed perk cannot be picked).
 		perks = {
 			{ id = "Income", perLevel = 0.25, maxLevel = 20 }, -- +25% all income per level
@@ -50,7 +55,7 @@ local Economy = {
 	-- Stages (world spec 4.1). Config.Stages holds the per-stage values; these are the formulas they follow.
 	stage = {
 		incomeGrowth = 1.16, -- Stage.incomeScale = incomeGrowth ^ (order - 1)
-		toughnessGrowth = 1.05, -- Stage.toughness = toughnessGrowth ^ (order - 1)
+		toughnessGrowth = 1.05, -- pre pass 4 rule (x47 at Storm_20). Stage.toughness now comes from Config.Rebalance.gates (x12,100)
 		-- 12 Dec: income also steps up x islandIncomeStep at every new island (Stage.incomeScale =
 		-- incomeGrowth ^ (order - 1) x islandIncomeStep ^ (island - 1)), so a new island's first creatures
 		-- beat the old pen at once instead of income going flat for 5 stages.
@@ -67,15 +72,15 @@ local Economy = {
 		incomeSeconds = 120, -- legacy (pre 12 Dec): seconds of current income
 		min = 50, -- never below this
 		islandSetBonus = 0.05, -- all 20 chests of an island: +5% income for that island's creatures
-		gateFractionFirst = 0.30,
-		gateFractionLast = 0.45,
+		gateFractionFirst = 0.15, -- pass 4: 15% rising to 20% (was 30 to 45)
+		gateFractionLast = 0.20,
 	},
 
 	-- First-entry coin rewards (12 Dec): Config.Stages Coins rewards carry gateFraction (this range, by order).
 	-- lastStageGrowth: the "next gate" of Storm_20 (and of a player past it) is its own gate x this.
 	rewards = {
-		firstEntryGateFractionFirst = 0.15,
-		firstEntryGateFractionLast = 0.30,
+		firstEntryGateFractionFirst = 0.10, -- pass 4: 10% rising to 15% (was 15 to 30)
+		firstEntryGateFractionLast = 0.15,
 		lastStageGrowth = 1.25,
 	},
 
@@ -84,7 +89,8 @@ local Economy = {
 	-- every milestoneEvery species found is a milestone whose reward cycles through milestoneRewards
 	-- (granted automatically on the tame that reaches it; PlayerData.indexMilestone records the last one).
 	index = {
-		firstCatchGateFraction = { Common = 0.02, Uncommon = 0.03, Rare = 0.04, Epic = 0.06, Legendary = 0.10, Mythic = 0.25, Secret = 0.5 },
+		-- Pass 4: halved. With 20 or more species an island, first catches alone were paying most of a gate.
+		firstCatchGateFraction = { Common = 0.01, Uncommon = 0.015, Rare = 0.02, Epic = 0.03, Legendary = 0.05, Mythic = 0.15, Secret = 0.30 },
 		milestoneEvery = 3,
 		milestoneRewards = {
 			{ kind = "Coins", gateFraction = 0.20, min = 100 },
@@ -117,10 +123,14 @@ local Economy = {
 		paintStormMultiplier = 2,
 	},
 
-	-- Pity: after this many tames without Legendary or better, a Legendary spawns reserved for the player
-	pity = { legendaryEvery = 300 },
+	-- Pity: after this many tames without Legendary or better, a Legendary spawns reserved for the player.
+	-- Pass 4: the threshold is per island and band (Config.RarityTables.pity, Logic/Rolls.pityThreshold; off in
+	-- early Puffmeadow) and DataService.pityDue answers it. legendaryEvery is the Puffmeadow number, the slowest,
+	-- for a reader that has not moved over.
+	pity = { legendaryEvery = 400 },
 
-	-- Golden Flock (plan name kept; the finish names avoid Gold)
+	-- Golden Flock (plan name kept). finishLuckMultiplier multiplies the Shiny and Gold luck of a flock tame
+	-- (the variant luck cap, RarityTables.variantLuckCap, still applies).
 	flock = {
 		intervalSeconds = 600,
 		warningSeconds = 10,

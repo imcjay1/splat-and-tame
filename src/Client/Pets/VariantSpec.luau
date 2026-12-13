@@ -20,7 +20,7 @@ local VariantSpec = {}
 VariantSpec.version = 1 -- pass4_variants.json "version"
 
 VariantSpec.shiny = {
-	shinyTint = { Meadow = 0x9AF0FF, Candy = 0xB8A6FF, Crystal = 0xFFB8E8, Storm = 0xFFD6F0, Hub = 0x9AF0FF },
+	shinyTint = { Meadow = 0x9AF0FF, Candy = 0xB8A6FF, Crystal = 0xFFB8E8, Storm = 0x7FF4FF, Hub = 0x9AF0FF },
 	highlight = { fillTransparency = 0.72, outline = 0xFFFFFF, outlineTransparency = 0.55 }, -- DepthMode Occluded
 	neonHueShift = 0.42, -- Neon add-on parts rotate hue by this much of a turn
 	light = { colour = 0xFFFFFF, brightness = 0.6, range = 7, pulseTo = 1.2, pulseEvery = 3.5, pulseSeconds = 0.5 },

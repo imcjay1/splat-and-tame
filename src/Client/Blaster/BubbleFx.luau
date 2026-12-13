@@ -14,6 +14,8 @@ local Sfx = require(script.Parent.Sfx)
 
 local BubbleFx = {}
 
+local LAUNCH_FX = false -- pass 4: Client/Fx draws the launch trail and sparkle stream
+
 type Bubble = { part: Part, born: number, baseSize: Vector3, colour: Color3, trail: Trail?, ringRoot: Instance? }
 
 local live: { [Part]: Bubble } = {}
@@ -103,8 +105,9 @@ local function build(part: Part)
 	suck.Parent = part
 	suck:Emit(if low then 8 else 18)
 
-	-- launch: trail plus a rising sparkle stream
-	if not low then
+	-- launch: trail plus a rising sparkle stream. Pass 4: Client/Fx (FxTame) owns both, scaled by rarity,
+	-- so these stay off (LAUNCH_FX) to avoid two trails and two streams on every bubble.
+	if LAUNCH_FX and not low then
 		local a0 = Instance.new("Attachment")
 		a0.Position = Vector3.new(0, size * 0.3, 0)
 		a0.Parent = part
@@ -127,6 +130,7 @@ local function build(part: Part)
 	end
 	local stream = Instance.new("ParticleEmitter")
 	stream:SetAttribute("FxOwned", true) -- not a baked template effect: CreatureFx leaves it alone
+	stream.Enabled = LAUNCH_FX
 	stream.Name = "BubbleStream"
 	FxSettings.texture(stream, FxAssets.sparkle_4pt)
 	stream.Rate = if low then 12 else 30
