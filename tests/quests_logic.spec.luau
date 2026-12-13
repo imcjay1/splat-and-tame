@@ -53,10 +53,10 @@ t.test("time helpers: UTC day, countdown to 00:00 and the rounded-up Hh Mm", fun
 	t.eq(h, 0); t.eq(m, 0)
 end)
 
-t.test("Config.Quests: three slots, nine claims a day, every tier pays 8 to 15 percent", function()
+t.test("Config.Quests: three slots, nine claims a day, every tier pays 3 to 15 percent", function()
 	t.eq(Cfg.slots, 3); t.eq(Cfg.dailyClaimCap, 9)
 	for name, tier in Cfg.tiers do
-		t.ok(tier.fraction >= 0.08 and tier.fraction <= 0.15, name)
+		t.ok(tier.fraction >= 0.03 and tier.fraction <= 0.15, name)
 	end
 	t.ok(Cfg.tiers.easy.fraction < Cfg.tiers.medium.fraction and Cfg.tiers.medium.fraction < Cfg.tiers.hard.fraction)
 	t.ok(Cfg.earnReasons.PenIncome and Cfg.earnReasons.Flock)
@@ -134,7 +134,7 @@ t.test("draw: tier fraction, island scope, target and no two quests of one group
 		local qq = q :: any
 		qq.id = "q" .. (#active + 1)
 		t.eq(qq.fraction, Cfg.tiers[qq.tier].fraction)
-		t.ok(qq.fraction >= 0.08 and qq.fraction <= 0.15)
+		t.ok(qq.fraction >= 0.03 and qq.fraction <= 0.15)
 		t.eq(qq.progress, 0)
 		if (d :: any).scope == "island" then
 			t.eq(qq.island, "Candy")
@@ -306,9 +306,9 @@ t.test("open slots obey the slot count and the daily claim cap; allDone at the c
 end)
 
 t.test("rewardCoins: tier fraction of the next gate with a floor", function()
-	t.eq(Q.rewardCoins(quest("TameHere", 5), 10000, 25), 800)
-	t.eq(Q.rewardCoins(quest("TameRare", 1), 10000, 25), 1100)
-	t.eq(Q.rewardCoins(quest("TameAlpha", 1), 10000, 25), 1500)
+	t.eq(Q.rewardCoins(quest("TameHere", 5), 10000, 25), 10000 * Cfg.tiers.easy.fraction)
+	t.eq(Q.rewardCoins(quest("TameRare", 1), 10000, 25), 10000 * Cfg.tiers.medium.fraction)
+	t.eq(Q.rewardCoins(quest("TameAlpha", 1), 10000, 25), 10000 * Cfg.tiers.hard.fraction)
 	t.eq(Q.rewardCoins(quest("TameHere", 5), 100, 25), 25, "floor")
 	t.eq(Q.rewardCoins(quest("TameHere", 5), -50, 25), 25)
 end)

@@ -27,6 +27,8 @@ local STAGE3_ORDER = 3
 local SETTINGS: { [string]: boolean } = { lowEffects = true, music = true, sfx = true, skipCinematics = true, reducedMotion = true }
 local BOOST_FIELD: { [string]: string } = { Luck = "luckUntil", DoubleCoins = "doubleCoinsUntil", Invite = "inviteUntil" }
 local LEGENDARY_RANK = 5
+-- Config.Unlocks feature that opens each walk-up stand.
+local STAND_FEATURE: { [string]: string } = { FireRate = "StandFireRate", PaintStrength = "StandPaint", BlasterRange = "StandRange", PenSpace = "StandPen" }
 
 local function ok(data: any?): ActionResult
 	return { ok = true, code = "Ok", data = data }
@@ -529,6 +531,12 @@ function Engine.create(deps: Deps)
 		if not u then
 			return fail("Invalid")
 		end
+		-- Pass 4: each stand opens with progress (Config.Unlocks; the same rule UnlockService publishes).
+		local feature = STAND_FEATURE[upgradeId]
+		if pass4 and feature ~= nil and Config.Unlocks ~= nil
+			and not D4.featureUnlocked(Config.Unlocks, feature, s.data.highestStage, s.data.level, s.data.stats.tames) then
+			return { ok = false, code = "Locked", data = { featureId = feature } }
+		end
 		local level = s.data.upgrades[upgradeId] or 1
 		if level >= u.maxLevel then
 			return fail("MaxLevel")
@@ -795,6 +803,7 @@ function Engine.create(deps: Deps)
 	end
 
 	local flooredWeights: (weights: { [string]: number }, minRank: number) -> { [string]: number }
+	local podValue: (stage: Dict, minRank: number, luck: number) -> number
 
 	function E.eggShopState(s: Dict, ctx: Dict): Dict
 		local shop = Config.Eggs.Shop
@@ -816,7 +825,7 @@ function Engine.create(deps: Deps)
 			local podStage = Config.Stages[math.clamp(slot.stageOrder or 1, 1, stageCount)]
 			-- Pass 4: a pod rolls its reference stage's band, so its value is read from the same weights.
 			local base = if pass4 and L.EggValue.expectedStage ~= nil
-				then L.EggValue.expectedStage(Config.Rarities, Config.Creatures, Tables, podStage, flooredWeights(podStage.rarityWeights, minRank), podLuck)
+				then podValue(podStage, minRank, podLuck)
 				else L.EggValue.expectedBase(Config.Rarities, Config.Creatures, Config.Finishes, slot.poolIsland, minRank, podLuck)
 			slot.incomeEach = L.EggValue.scaleIncome(base, slot.stageOrder or 1, scales, bonus[slot.poolIsland], mult)
 		end
@@ -855,6 +864,40 @@ function Engine.create(deps: Deps)
 		return out
 	end
 
+	-- The rare slot's pool: weights at or above the floor and the species to pick from. A stage early in its
+	-- band may not list anything that high yet (Meadow_01 has only Puff Bun), so the floor looks across the
+	-- stages of the SAME band: same island, same ceiling, so the band's rule still holds.
+	local function flooredPool(stage: Dict, minRank: number): ({ [string]: number }, { string })
+		local own = flooredWeights(stage.rarityWeights, minRank)
+		local top = next(own)
+		if top ~= nil and Config.RarityById[top].rank >= minRank then
+			return own, stage.species
+		end
+		local band = math.floor((stage.index - 1) / 5)
+		local weights: { [string]: number } = {}
+		local species: { string } = {}
+		local seen: { [string]: boolean } = {}
+		for _, st in Config.Stages do
+			if st.island == stage.island and math.floor((st.index - 1) / 5) == band then
+				for id, w in st.rarityWeights do
+					if Config.RarityById[id].rank >= minRank then
+						weights[id] = w
+					end
+				end
+				for _, id in st.species do
+					if not seen[id] then
+						seen[id] = true
+						table.insert(species, id)
+					end
+				end
+			end
+		end
+		if next(weights) == nil then
+			return own, stage.species
+		end
+		return weights, species
+	end
+
 	-- The variant (Shiny, Gold...) of a pod's creature: the island's odds, the tree's Glint, and for Legendary
 	-- and above Master Tamer's second roll. finishLuck: the stage's late-stage bonus roll (stage pods only).
 	local function eggVariant(s: Dict, ctx: Dict, islandId: string, luck: number, rarity: string, finishLuck: number?): string
@@ -865,17 +908,30 @@ function Engine.create(deps: Deps)
 		return L.Rolls.rollTameVariant(Tables, islandId, luck * (1 + tree(s, "ShinyLuck")), finishLuck, second, ctx.rng)
 	end
 
+	-- Expected base income of one creature from a pod on that stage (Logic/EggValue.expectedStage on the same
+	-- weights and species the roll uses).
+	podValue = function(stage: Dict, minRank: number, luck: number): number
+		local weights, species = stage.rarityWeights, stage.species
+		if minRank > 1 then
+			weights, species = flooredPool(stage, minRank)
+		end
+		return L.EggValue.expectedStage(Config.Rarities, Config.Creatures, Tables, { island = stage.island, index = stage.index, species = species }, weights, luck)
+	end
+
 	-- One roll from a stage's own species list and weights, then that band's Mythic and Secret roll and the
 	-- island's variant roll. Returns the grantTame input (without spending anything). Pass 4: EVERY pod rolls
 	-- this way, so a pod can never give more than the band of the stage it is priced from.
 	local function rollFromStage(s: Dict, ctx: Dict, stage: Dict, luckBonus: number, minRank: number, useSpotlight: boolean, useFinishLuck: boolean): Dict?
 		local luck = E.luck(s, ctx, luckBonus)
-		local weights = flooredWeights(stage.rarityWeights, minRank)
+		local weights, species = stage.rarityWeights, stage.species
+		if minRank > 1 then
+			weights, species = flooredPool(stage, minRank)
+		end
 		if next(weights) == nil then
 			return nil
 		end
 		local rarity = L.Rolls.pickStageRarity(Config.Rarities, weights, luck, ctx.rng)
-		local creatureId = L.Rolls.pickStageSpecies(Config.Creatures, stage.species, rarity, if useSpotlight then stage.spotlight else nil, ctx.rng)
+		local creatureId = L.Rolls.pickStageSpecies(Config.Creatures, species, rarity, if useSpotlight then stage.spotlight else nil, ctx.rng)
 		local oddsOneIn
 		if pass4 then
 			local upgrade = L.Rolls.rollTameUpgradeAt(Config.Rarities, Tables, stage.island, stage.index, luck, ctx.rng, false)
@@ -1391,15 +1447,11 @@ function Engine.create(deps: Deps)
 				touch(s, "pods")
 				reward.shinyPod = true
 			end
+			-- Retention shows the streak (the StreakKept and StreakTier toasts) from this event and the result.
 			local tierAfter = D4.streakTier(Retention, st.newStreak)
-			if tierAfter ~= nil and (tierBefore == nil or tierAfter.days > tierBefore.days) then
-				notify(s, "StreakTier", { days = tierAfter.days })
-			end
-			if st.grace then
-				notify(s, "StreakKept", { streak = st.newStreak, grace = true })
-			end
-			emit(s, "StreakChanged", { streak = st.newStreak, grace = st.grace })
-			reward.streak, reward.grace = st.newStreak, st.grace
+			local newTier = if tierAfter ~= nil and (tierBefore == nil or tierAfter.days > tierBefore.days) then tierAfter.days else nil
+			emit(s, "StreakChanged", { streak = st.newStreak, grace = st.grace, tierDays = newTier })
+			reward.streak, reward.grace, reward.tierDays = st.newStreak, st.grace, newTier
 		end
 		emit(s, "DailyGiftClaimed", { day = st.rewardDay })
 		return ok({ day = st.rewardDay, reward = reward, nextClaimAt = L.Daily.nextClaimAt(today) })
@@ -1629,6 +1681,22 @@ function Engine.create(deps: Deps)
 			return false
 		end
 		firsts[key] = true
+		return true
+	end
+
+	-- Onboarding only: the step machine's place (PlayerData.onboarding). The step never moves back and a
+	-- finished flow never reopens.
+	function E.setOnboarding(s: Dict, step: any, done: any): boolean
+		local ob = s.data.onboarding
+		if type(step) ~= "number" or step ~= step or step < 1 or step > 1000 then
+			return false
+		end
+		local newStep = math.max(ob.step, math.floor(step))
+		local newDone = ob.done or done == true
+		if newStep ~= ob.step or newDone ~= ob.done then
+			ob.step, ob.done = newStep, newDone
+			touch(s, "onboarding")
+		end
 		return true
 	end
 

@@ -27,13 +27,21 @@ t.test("Gates.status: previous stage, non-coin requirements and the coin cost", 
 	local stage = Config.StageById.Meadow_03
 	local p: any = { coins = 0, tames = 2, rebirths = 0, upgrades = {}, index = {}, stages = { Meadow_01 = true } }
 	local st = G.status(stage, "Meadow_02", p, Config.Creatures)
-	t.ok(not st.previousUnlocked and not st.requirementsMet); t.eq(st.coinCost, 700); t.eq(#st.missing, 1)
+	t.ok(not st.previousUnlocked and not st.requirementsMet); t.eq(st.coinCost, 1900); t.eq(#st.missing, 1)
 	t.eq(st.missing[1].kind, "Tames")
 	p.stages.Meadow_02 = true; p.tames = 3
 	st = G.status(stage, "Meadow_02", p, Config.Creatures)
 	t.ok(st.requirementsMet and #st.missing == 0 and not st.canAfford)
-	p.coins = 700
+	p.coins = 1900
 	t.ok(G.status(stage, "Meadow_02", p, Config.Creatures).canAfford)
+	-- pass 4: PlayerLevel requirements (Meadow_05 needs level 3); a missing level reads as 1
+	local five = Config.StageById.Meadow_05
+	p.stages.Meadow_04 = true; p.tames = 10
+	local lv = G.status(five, "Meadow_04", p, Config.Creatures)
+	t.ok(not lv.requirementsMet); t.eq(lv.missing[1].kind, "PlayerLevel"); t.eq(lv.missing[1].level, 3)
+	p.level = 3
+	t.ok(G.status(five, "Meadow_04", p, Config.Creatures).requirementsMet)
+	t.ok(not G.requirementMet({ kind = "PlayerLevel" }, p, Config.Creatures), "no level given: never opens")
 	t.ok(G.status(Config.StageById.Meadow_01, nil, p, Config.Creatures).requirementsMet, "first stage has no previous or gate")
 end)
 
@@ -75,7 +83,8 @@ t.test("Income: stage-scaled rungs, pet Coins, island bonus", function()
 	t.eq(I.ownedIncome({ creatureId = "PuffBun", finish = "None", stageOrder = 0 / 0 }, Config.CreatureById, Config.FinishById, g), 1)
 	local m = { rebirth = 1, doubleCoins = false, invite = false, indexBoost = 0, petCoins = 0.5, islandBonus = { Meadow = 0.05 } }
 	t.near(I.total({ owned }, Config.CreatureById, Config.FinishById, m, g), 40 * 1.16 ^ 19 * 1.05 * 1.5, 1e-9)
-	t.near(I.multiplier({ rebirth = 1.5, doubleCoins = true, invite = false, indexBoost = 0.1, petCoins = 0.2 }), 1.5 * 1.1 * 1.2 * 2, 1e-12)
+	-- pass 4: sets and pet Coins add in one bracket (1 + 0.1 + 0.2), they no longer multiply each other
+	t.near(I.multiplier({ rebirth = 1.5, doubleCoins = true, invite = false, indexBoost = 0.1, petCoins = 0.2 }), 1.5 * 1.3 * 2, 1e-12)
 	-- Mythic and Secret rungs scale too (they used to earn only base).
 	local secret = { creatureId = "TempestWhale", finish = "None", stageOrder = 40, islandId = "Candy" }
 	t.near(I.ownedIncome(secret, Config.CreatureById, Config.FinishById, g), 4000 * 1.16 ^ 39, 1)
@@ -105,7 +114,7 @@ end)
 
 t.test("Rolls: stage rarity and species come only from the stage's own list", function()
 	local R = Logic.Rolls
-	local st = Config.StageById.Meadow_03
+	local st = Config.StageById.Meadow_08 -- band B: the first band with an Epic, none with a Legendary
 	local rng = Prng.new(7)
 	local seen: { [string]: number } = {}
 	for _ = 1, 4000 do
@@ -115,7 +124,8 @@ t.test("Rolls: stage rarity and species come only from the stage's own list", fu
 		t.ok(table.find(st.species, sp) ~= nil, sp)
 		seen[r] = (seen[r] or 0) + 1
 	end
-	t.ok(seen.Epic ~= nil and seen.Common > seen.Rare, "Epic exists on Meadow_03 and Common dominates")
+	t.ok(seen.Epic ~= nil and seen.Common > seen.Rare, "Epic exists on Meadow_08 and Common dominates")
+	t.eq(Config.StageById.Meadow_03.rarityWeights.Epic, nil, "pass 4: no Epic in Puffmeadow's first band")
 	t.eq(seen.Legendary, nil)
 	-- luck pushes weight to Rare and above
 	local lucky = 0
@@ -129,10 +139,13 @@ t.test("Rolls: stage rarity and species come only from the stage's own list", fu
 	for _ = 1, 3000 do
 		if R.pickStageSpecies(Config.Creatures, hop.species, "Common", hop.spotlight, rng) == "Hopsprout" then hops += 1 end
 	end
-	t.near(hops / 3000, 0.75, 0.04, "Hopsprout 3 of 4 shares")
+	-- Meadow_04's Commons are Puff Bun, Clovertoe and Hopsprout (spotlight): 3 of 5 shares
+	t.near(hops / 3000, 0.6, 0.04, "Hopsprout 3 of 5 shares")
 	t.ok(not pcall(R.pickStageSpecies, Config.Creatures, st.species, "Legendary", nil, rng))
-	t.eq(R.stageOddsOneIn(Config.Rarities, st.rarityWeights, "Common", 1), 2)
-	t.eq(R.stageOddsOneIn(Config.Rarities, st.rarityWeights, "Mythic", 1), 5000)
+	t.eq(R.stageOddsOneIn(Config.Rarities, st.rarityWeights, "Common", 1), 1) -- 68 in 100
+	-- pass 4: Mythic odds are the band's (never on Meadow_08), not one number for the whole game
+	t.eq(R.bandOddsOneIn(Config.Rarities, Config.RarityTables, st.rarityWeights, "Mythic", "Meadow", 8, 10), math.huge)
+	t.eq(R.bandOddsOneIn(Config.Rarities, Config.RarityTables, Config.StageById.Storm_20.rarityWeights, "Mythic", "Storm", 20, 1), 1000)
 end)
 
 ------------------------------------------------------------------------------ Engine: income and tames
@@ -154,12 +167,14 @@ end)
 
 t.test("income scales by tame stage for every rarity and island (the regression)", function()
 	local s, ctx = newSession(), ctxAt(NOW)
+	s.data.level = Config.Progression.levelCap -- no level-up pods in this test: the pen holds only what is tamed
 	Env.tame(s, ctx, "HaloRam", nil, { stageOrder = 10 })
 	t.near(E.incomePerSecond(s, NOW), 400 * 1.16 ^ 9, 1e-6)
 	s = newSession()
+	s.data.level = Config.Progression.levelCap
 	Env.tame(s, ctx, "Taffycat", "Prism", { stageOrder = 30 })
 	-- 12 Dec: the scale is Config.Stages[order].incomeScale, which carries the island step (Candy x3)
-	t.near(E.incomePerSecond(s, NOW), 15 * 3 * Config.Stages[30].incomeScale, 1e-6, "Prism x3")
+	t.near(E.incomePerSecond(s, NOW), 15 * 5 * Config.Stages[30].incomeScale, 1e-6, "Gold x5")
 	t.near(Config.Stages[30].incomeScale, 1.16 ^ 29 * Config.Economy.stage.islandIncomeStep, 1e-6)
 	t.eq(E.penCapacity(s), 8)
 end)
@@ -201,14 +216,14 @@ t.test("unlockStage: Invalid, Locked with missing list, NotEnoughCoins, then suc
 	t.eq(E.unlockStage(s, ctx, "Nope_01").code, "Invalid"); t.eq(E.unlockStage(s, ctx, "Meadow_01").code, "Invalid", "already open")
 	local skip = E.unlockStage(s, ctx, "Meadow_03")
 	t.eq(skip.code, "Locked"); t.ok(skip.data.previousLocked)
-	s.data.coins = 249
+	s.data.coins = 639
 	t.eq(E.unlockStage(s, ctx, "Meadow_02").code, "NotEnoughCoins")
-	s.data.coins = 250
+	s.data.coins = 640
 	local r = E.unlockStage(s, ctx, "Meadow_02")
 	t.ok(r.ok); t.eq(r.data.stageId, "Meadow_02"); t.eq(r.data.coins, 0)
 	t.ok(s.data.stages.Meadow_02); t.eq(s.data.highestStage, 2)
 	local ev = emitted(s, "StageUnlocked")
-	t.ok(ev ~= nil and ev.stageId == "Meadow_02" and ev.order == 2 and ev.cost == 250)
+	t.ok(ev ~= nil and ev.stageId == "Meadow_02" and ev.order == 2 and ev.cost == 640)
 	t.ok(notified(s, "StageUnlocked") ~= nil)
 	t.eq(s.data.funnelStep, 0 + 0, "stage 2 is not the funnel step")
 	s.data.coins = 5000
@@ -217,7 +232,7 @@ t.test("unlockStage: Invalid, Locked with missing list, NotEnoughCoins, then suc
 	t.eq(s.data.coins, 5000, "nothing spent")
 	for _ = 1, 3 do tame(s, ctx, "PuffBun") end
 	local before = s.data.coins -- 5000 plus the PuffBun first-catch bonus
-	t.ok(E.unlockStage(s, ctx, "Meadow_03").ok); t.eq(s.data.coins, before - 700)
+	t.ok(E.unlockStage(s, ctx, "Meadow_03").ok); t.eq(s.data.coins, before - 1900)
 	t.eq(s.data.funnelStep >= 10, true); t.eq(s.data.highestStage, 3)
 end)
 
@@ -236,9 +251,16 @@ end)
 t.test("island gate: Candy_01 needs Index 7 Meadow and its coins, opens the island and tells legacy listeners", function()
 	local s, ctx = newSession(), ctxAt(NOW)
 	Env.openStages(s, 20)
-	s.data.coins = Config.StageById.Candy_01.gate[1].amount
+	s.data.level = Config.Progression.levelCap -- XP off for the tames below
 	t.eq(E.unlockStage(s, ctx, "Candy_01").code, "Locked")
 	for _, id in { "PuffBun", "Mudlet", "Emberbrush", "Glimmerhorn", "Hopsprout", "Burrowpup", "Mossloth" } do tame(s, ctx, id) end
+	s.data.coins = Config.StageById.Candy_01.gate[1].amount
+	-- pass 4: the island gate also needs a player level, so coins alone never open it
+	s.data.level = 9
+	local short = E.unlockStage(s, ctx, "Candy_01")
+	t.eq(short.code, "Locked"); t.eq(short.data.missing[1].kind, "PlayerLevel"); t.eq(short.data.missing[1].level, 10)
+	t.eq(s.data.coins, Config.StageById.Candy_01.gate[1].amount, "nothing spent")
+	s.data.level = 10
 	s.queue.events = {}; s.queue.notifies = {}
 	t.ok(E.unlockStage(s, ctx, "Candy_01").ok)
 	t.ok(s.data.islands.Candy and E.isIslandUnlocked(s, "Candy")); t.eq(s.data.highestStage, 21)
@@ -262,10 +284,10 @@ end)
 t.test("markStageVisited: Coins reward once, repeat calls are safe", function()
 	local s, ctx = newSession(), ctxAt(NOW)
 	local r = E.markStageVisited(s, ctx, "Meadow_01")
-	t.ok(r.firstVisit); t.eq(r.reward.coins, 50, "income 0: the minimum"); t.eq(s.data.coins, 50)
+	t.ok(r.firstVisit); t.eq(r.reward.coins, 64, "10% of Clover Steps' 640-coin gate"); t.eq(s.data.coins, 64)
 	t.ok(s.data.stageVisited.Meadow_01); t.ok(notified(s, "StageFirstEntry") ~= nil)
 	local again = E.markStageVisited(s, ctx, "Meadow_01")
-	t.eq(again.firstVisit, false); t.eq(again.reward, nil); t.eq(s.data.coins, 50)
+	t.eq(again.firstVisit, false); t.eq(again.reward, nil); t.eq(s.data.coins, 64)
 	t.eq(E.markStageVisited(s, ctx, "Meadow_02").firstVisit, false, "locked stage")
 	t.eq(E.markStageVisited(s, ctx, "Nowhere").firstVisit, false)
 	local reasons = {}
@@ -423,8 +445,16 @@ t.test("stage egg odds: 1,000 Meadow_10 pods only roll that stage's species (or 
 end)
 
 ------------------------------------------------------------------------------ Engine: pets
+local D4 = require("../src/Shared/Logic/Design4")
+-- One pet's boost on its own trait at level 1, no stars, tamed on Meadow_01 (pass 4: Design4.petPower).
+local function boostOf(rarity: string, trait: string): number
+	local power = D4.petPower(Config.PetPower, Config.RarityTables.variants, { rarity = rarity, finish = "None", petLevel = 1, star = 0, islandId = "Meadow", stageIndex = 1 })
+	return D4.petBoosts(Config.PetPower, trait, power, 0)[trait]
+end
+
 local function petSession(): (any, any, { string })
 	local s, ctx = newSession(), ctxAt(NOW)
+	s.data.level = Config.Progression.levelCap -- no level-up pods: the pen holds only these three
 	local uids = {}
 	for _, id in { "Emberbrush", "Mossloth", "HaloRam" } do -- Paint, Coins, Luck
 		table.insert(uids, tame(s, ctx, id).uid)
@@ -445,70 +475,97 @@ t.test("setPetEquipped: validates ownership, duplicates and slots, persists, re-
 	local r = E.setPetEquipped(s, ctx, { uids[1], uids[2] })
 	t.ok(r.ok); t.eq(s.data.pets.equipped[2], uids[2]); t.ok(s.queue.dirty.pets and s.queue.dirty.petBuffs)
 	local b = E.getPetBuffs(s)
-	t.near(b.Paint, 0.08, 1e-12); t.near(b.Coins, 0.08, 1e-12); t.eq(b.Luck, 0)
+	t.near(b.Paint, boostOf("Rare", "Paint"), 1e-12); t.near(b.Coins, boostOf("Rare", "Coins"), 1e-12); t.eq(b.Luck, 0)
 	s.passes.PetSlots = true
 	t.ok(E.setPetEquipped(s, ctx, { uids[1], uids[2], uids[3] }).ok, "the pass adds 2 slots")
-	t.near(E.getPetBuffs(s).Luck, 0.30, 1e-12)
+	t.near(E.getPetBuffs(s).Luck, boostOf("Mythic", "Luck"), 1e-12)
 	t.ok(E.setPetEquipped(s, ctx, {}).ok)
 	t.eq(E.getPetBuffs(s).Paint, 0)
 end)
 
-t.test("pet buffs: Coins in income, Luck in luck (cap kept), Paint in the paint upgrade value", function()
+t.test("pet buffs: Coins in income, Luck in luck (cap kept); Damage reaches the blaster through the Pets provider", function()
 	local s, ctx, uids = petSession()
 	s.data.pets.slots = 3
 	local base = E.incomePerSecond(s, NOW)
 	local paintBase = E.getUpgradeValue(s, "PaintStrength")
 	local luckBase = E.luck(s, ctx)
 	E.setPetEquipped(s, ctx, uids)
-	t.near(E.incomePerSecond(s, NOW), base * 1.08, 1e-9, "Coins +8%")
-	t.near(E.getUpgradeValue(s, "PaintStrength"), paintBase * 1.08, 1e-9)
-	t.near(E.getUpgradeValue(s, "FireRate"), E.getUpgradeValue(s, "FireRate"), 0)
-	t.near(E.luck(s, ctx), luckBase * 1.3, 1e-9, "Mythic Luck +30%")
+	t.near(E.incomePerSecond(s, NOW), base * (1 + boostOf("Rare", "Coins")), 1e-9, "the Coins boost")
+	-- pass 4: the stand value is the stand alone (pet Damage is a CombatService stat provider, never counted twice)
+	t.near(E.getUpgradeValue(s, "PaintStrength"), paintBase, 1e-12)
+	t.near(E.luck(s, ctx), luckBase * (1 + boostOf("Mythic", "Luck")), 1e-9, "the Mythic's Luck boost")
 	t.eq(E.luck(s, ctx, 100), 10, "cap")
+	-- a hand-over is only the signal to re-derive: it can neither raise nor lower the boosts
+	local own = E.computePetBuffs(s)
 	E.setPetBuffs(s, { Paint = 9, Coins = 9, Luck = 9, Speed = 9, Reach = 9 })
 	local b = E.getPetBuffs(s)
-	t.eq(b.Paint, 2.0); t.eq(b.Coins, 1.5); t.eq(b.Luck, 1.0); t.eq(b.Speed, 0.4); t.eq(b.Reach, 0.3)
+	for trait, v in own do t.near(b[trait], v, 1e-12, trait) end
+	for trait, cap in Config.PetPower.caps do t.ok(b[trait] <= cap, trait) end
 	local cs = E.clientState(s, NOW) :: any
-	t.eq(cs.petBuffs.Coins, 1.5); t.eq(cs.pets.slots, 3)
+	t.near(cs.petBuffs.Coins, own.Coins, 1e-12); t.eq(cs.pets.slots, 3)
 	local seen = {}
 	for _, p in E.takePatches(s, NOW) do seen[p.path[1]] = true end
 	t.ok(seen.petBuffs and seen.incomePerSecond)
-	-- A hand-over below Economy's own sum (e.g. computed without the island tier) never lowers it.
 	E.setPetBuffs(s, nil)
-	t.near(E.getPetBuffs(s).Coins, E.computePetBuffs(s).Coins, 1e-12)
+	t.near(E.getPetBuffs(s).Coins, own.Coins, 1e-12)
 	E.setPetEquipped(s, ctx, {})
 	E.setPetBuffs(s, nil)
 	t.eq(E.getPetBuffs(s).Coins, 0)
 end)
 
-t.test("addPetXp: every equipped pet gets the amount, level-ups come back and re-derive buffs", function()
+t.test("pet buffs: the caps of Config.PetPower hold and the tree's Pack Bond scales the sum", function()
+	local s, ctx = newSession(), ctxAt(NOW)
+	s.data.level = Config.Progression.levelCap
+	local uid = tame(s, ctx, "TempestWhale", "Stormglass", { islandId = "Storm", stageOrder = 80 }).uid -- Secret, Coins
+	s.data.pets.slots = 1
+	E.setPetEquipped(s, ctx, { uid })
+	local plain = E.getPetBuffs(s).Coins
+	t.ok(E.setPetProgress(s, uid, { star = 5, petLevel = 75 }))
+	local b = E.getPetBuffs(s)
+	t.ok(b.Coins > plain and b.Coins <= Config.PetPower.caps.Coins)
+	t.ok(b.Paint > 0 and b.Speed > 0, "stars spread to the other traits")
+	for _, n in Config.StatTree.nodes do
+		if n.stat == "PetBoost" and #n.requires == 0 then
+			local before = E.getPetBuffs(s).Speed
+			s.data.tree.ranks = { [n.id] = 1 }
+			E.refreshTreeStats(s)
+			t.near(E.getPetBuffs(s).Speed, math.min(Config.PetPower.caps.Speed, before * (1 + n.perRank)), 1e-9)
+		end
+	end
+end)
+
+t.test("addPetXp: every equipped pet banks the amount; nothing levels up without a purchase (pass 4)", function()
 	local s, ctx, uids = petSession()
 	s.data.pets.slots = 2
 	t.eq(#E.addPetXp(s, ctx, 3), 0, "nobody equipped")
 	E.setPetEquipped(s, ctx, { uids[1], uids[2] })
 	local ups = E.addPetXp(s, ctx, 4)
 	t.eq(#ups, 0); t.eq(s.data.pen[1].petXp, 4); t.eq(s.data.pen[2].petXp, 4); t.eq(s.data.pen[3].petXp, 0)
+	local before = E.getPetBuffs(s).Paint
 	ups = E.addPetXp(s, ctx, 6)
-	t.eq(#ups, 2); t.eq(ups[1].level, 2)
-	t.ok(notified(s, "PetLevelUp") ~= nil)
-	t.near(E.getPetBuffs(s).Paint, 0.08 * 1.04, 1e-12, "level 2 trait")
+	t.eq(#ups, 0, "XP only qualifies a level"); t.eq(s.data.pen[1].petXp, 10); t.eq(s.data.pen[1].petLevel, 1)
+	t.eq(notified(s, "PetLevelUp"), nil)
+	t.eq(E.getPetBuffs(s).Paint, before)
 	t.eq(#E.addPetXp(s, ctx, -5), 0); t.eq(#E.addPetXp(s, ctx, 0 / 0), 0); t.eq(#E.addPetXp(s, ctx, "9" :: any), 0)
 	E.addPetXp(s, ctx, 1e9)
-	t.ok(s.data.pen[1].petXp <= 10 + 4 + 6 + 100 + 0, "one call is capped")
-	for _ = 1, 20 do E.addPetXp(s, ctx, 100) end
-	t.eq(Logic.PetMath.levelOf(s.data.pen[1].petXp, Config.Pets), 25)
+	t.ok(s.data.pen[1].petXp <= 10 + 100, "one call is capped")
 	t.ok(s.queue.dirty.pen)
+	-- the bought level is what raises the boost
+	t.ok(E.setPetProgress(s, uids[1], { petLevel = 5 }))
+	t.ok(E.getPetBuffs(s).Paint > before)
 end)
 
 t.test("onLoad derives pet buffs and slots, so offline earnings include the Coins buff", function()
 	local s, ctx = newSession(), ctxAt(NOW)
+	s.data.level = Config.Progression.levelCap
 	local uid = tame(s, ctx, "Mossloth").uid
 	s.data.pets.equipped = { uid }
 	s.data.stageVisited.Meadow_03 = true; s.data.stageVisited.Meadow_08 = true
 	s.data.lastOnlineAt = NOW - 3600
 	E.onLoad(s, ctxAt(NOW))
-	t.near(s.petBuffs.Coins, 0.08, 1e-12); t.eq(s.data.pets.slots, 2)
-	t.eq(s.data.offline.pendingCoins, math.floor(6 * 1.08 * 0.5 * 3600))
+	local coinsBoost = boostOf("Rare", "Coins")
+	t.near(s.petBuffs.Coins, coinsBoost, 1e-12); t.eq(s.data.pets.slots, 2)
+	t.eq(s.data.offline.pendingCoins, math.floor(6 * (1 + coinsBoost) * 0.4 * 3600))
 end)
 
 ------------------------------------------------------------------------------ Engine: reset, dev, save

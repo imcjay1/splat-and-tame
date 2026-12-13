@@ -478,7 +478,6 @@ local function loadProfile(player: Player)
 	local ctx = makeCtx()
 	E.onLoad(s, ctx)
 	s.loaded = true
-	player:SetAttribute(World.PlayerAttributes.DataReady, true)
 	setRespawn(player)
 
 	-- Funnel: Joined belongs to Analytics itself; DataLoaded is ours.
@@ -488,14 +487,15 @@ local function loadProfile(player: Player)
 	if E.dailyStatus(s, ctx.now).claimable then
 		table.insert(s.heldNotifies, { key = "DailyGiftReady" })
 	end
-	if s.data.offline.pendingCoins > 0 then
-		table.insert(s.heldNotifies, {
-			key = "OfflineEarnings",
-			params = { coins = s.data.offline.pendingCoins, seconds = s.data.offline.pendingSeconds },
-		})
-	end
+	-- Pass 4: the welcome-back card is Retention's (OfflineSummary, sent from PlayerDataLoaded). Data no longer
+	-- sends the old "OfflineEarnings" toast as well, which queued the old panel and a second coin shower.
 	flushQueue(player, s)
 	Events.server:emit(Events.Names.PlayerDataLoaded, { player = player, data = s.data })
+	-- DataReady is the client's cue to draw. It is set AFTER PlayerDataLoaded so every listener (the Unlock_
+	-- attributes, pets, the tree) has published its state first and locks do not flicker on join.
+	if player.Parent then
+		player:SetAttribute(World.PlayerAttributes.DataReady, true)
+	end
 end
 
 local function onPlayerAdded(player: Player)
@@ -725,6 +725,17 @@ function DataService.grantTame(player: Player, input: { [string]: any }): { [str
 	end
 	return result
 end
+
+-- Onboarding only: saves the step machine's place (never back; done never reopens). true when accepted.
+function DataService.setOnboarding(player: Player, step: number, done: boolean): boolean
+	return DataService.act(player, function(s)
+		return E.setOnboarding(s, step, done)
+	end) == true
+end
+
+-- Pets server reads this: the pet Damage boost is NOT inside getUpgradeValue("PaintStrength") any more (it
+-- reaches the blaster only through the "Pets" combat stat provider), so the provider adds all of it.
+DataService.petPaintInUpgradeValue = false
 
 -- "Legendary" when the player's pity is due where they stand (Config.RarityTables.pity: per island and band,
 -- off in early Puffmeadow), else nil. Creatures spawns the reserved creature.

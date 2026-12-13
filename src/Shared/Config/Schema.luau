@@ -172,6 +172,19 @@ function Schema.validatePass4(c: Config, err: (string, ...any) -> ())
 			end
 		end
 	end
+	-- The fold: Config.Finishes carries the same names and pen multipliers as the variant table.
+	for _, v in tables.variants do
+		for _, f in c.Finishes do
+			if f.id == v.finishId then
+				if f.displayName ~= v.displayName then
+					err("Finishes.%s: displayName must be %s (RarityTables.variants)", f.id, v.displayName)
+				end
+				if f.incomeMultiplier ~= v.incomeMultiplier then
+					err("Finishes.%s: incomeMultiplier must be %s (RarityTables.variants)", f.id, tostring(v.incomeMultiplier))
+				end
+			end
+		end
+	end
 	if tables.variants[1].displayName ~= "Shiny" or tables.variants[2].displayName ~= "Gold" then
 		err("RarityTables.variants: the first two are Shiny and Gold (Cameron, 13 Dec)")
 	end
@@ -1154,8 +1167,9 @@ function Schema.validate(c: Config): { string }
 				err("Quests.%s: unknown kind %s", tostring(d.id), tostring(d.kind))
 			end
 			local tier = q.tiers[d.tier]
-			if tier == nil or not (tier.fraction >= 0.08 and tier.fraction <= 0.15) then
-				err("Quests.%s: tier %s must exist with a coin fraction of 8 to 15 percent", tostring(d.id), tostring(d.tier))
+			-- Pass 4: 4 / 6 / 9 percent of the next gate (design 9.3); the old floor of 8 percent is gone.
+			if tier == nil or not (tier.fraction >= 0.03 and tier.fraction <= 0.15) then
+				err("Quests.%s: tier %s must exist with a coin fraction of 3 to 15 percent", tostring(d.id), tostring(d.tier))
 			end
 			if not (type(d.weight) == "number" and d.weight > 0) then
 				err("Quests.%s: weight must be > 0", tostring(d.id))

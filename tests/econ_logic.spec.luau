@@ -92,14 +92,15 @@ end)
 
 t.test("pickSpecies stays on island and rarity, falls back sanely", function()
 	local rng = Prng.new(3)
-	-- Candy has two Rares since the world spec (Sugarflick, Swirlpus): both come up, nothing else does.
+	-- Candy has five Rares since the pass 4 pets: every one comes up, nothing else does.
+	local want = { Sugarflick = true, Swirlpus = true, Gummiboo = true, Jamclaw = true, Taffyhorse = true }
 	local seen = {}
-	for _ = 1, 100 do
+	for _ = 1, 300 do
 		local id = Rolls.pickSpecies(creatures, "Candy", "Rare", rng)
-		t.ok(id == "Sugarflick" or id == "Swirlpus", id)
+		t.ok(want[id], id)
 		seen[id] = true
 	end
-	t.ok(seen.Sugarflick and seen.Swirlpus)
+	for id in want do t.ok(seen[id], id) end
 	-- An island with no species of that rarity falls back to any creature of the island (fixture,
 	-- since every shipped island now has all five rarities).
 	local fixture: any = { { id = "A", rarity = "Uncommon", island = "X" }, { id = "C", rarity = "Common", island = "Y" } }
@@ -107,24 +108,39 @@ t.test("pickSpecies stays on island and rarity, falls back sanely", function()
 	t.ok(not pcall(Rolls.pickSpecies, creatures, "Nowhere", "Common", rng))
 end)
 
+-- The island-less tame roll on a fixture ladder (the shipped ladder's tameOneIn is set so high since pass 4 that
+-- this roll never fires: the band roll, Rolls.rollTameUpgradeAt, is the live one; tests/econ_pass4_fold.spec).
+local oldLadder: any = table.clone(rarities)
+for i, r in oldLadder do
+	if r.id == "Mythic" then oldLadder[i] = table.clone(r); oldLadder[i].tameOneIn = 5000 end
+	if r.id == "Secret" then oldLadder[i] = table.clone(r); oldLadder[i].tameOneIn = 250000 end
+end
+
 t.test("tame upgrade rate: Mythic 1/5000, Secret 1/250000, luck scales", function()
 	local rng = Prng.new(11)
 	local n, m, s = 2000000, 0, 0
 	for _ = 1, n do
-		local r = Rolls.rollTameUpgrade(rarities, 1, rng)
+		local r = Rolls.rollTameUpgrade(oldLadder, 1, rng)
 		if r == "Mythic" then m += 1 elseif r == "Secret" then s += 1 end
 	end
 	t.near(m / n, 1 / 5000, 0.00006)
 	t.ok(s >= 1 and s <= 25, "secret count " .. s)
-	local pM, pS = Rolls.tameUpgradeChances(rarities, 10)
+	local pM, pS = Rolls.tameUpgradeChances(oldLadder, 10)
 	t.near(pM, 10 / 5000, 1e-12)
 	t.near(pS, 10 / 250000, 1e-12)
 end)
 
 t.test("rollTameUpgrade bands: forced rng values", function()
-	t.eq(Rolls.rollTameUpgrade(rarities, 1, function() return 0 end), "Secret")
-	t.eq(Rolls.rollTameUpgrade(rarities, 1, function() return 1 / 250000 + 1e-9 end), "Mythic")
-	t.eq(Rolls.rollTameUpgrade(rarities, 1, function() return 0.5 end), nil)
+	t.eq(Rolls.rollTameUpgrade(oldLadder, 1, function() return 0 end), "Secret")
+	t.eq(Rolls.rollTameUpgrade(oldLadder, 1, function() return 1 / 250000 + 1e-9 end), "Mythic")
+	t.eq(Rolls.rollTameUpgrade(oldLadder, 1, function() return 0.5 end), nil)
+end)
+
+t.test("the shipped ladder's island-less roll never gives a Mythic or Secret (pass 4)", function()
+	local rng = Prng.new(12)
+	for _ = 1, 200000 do
+		t.eq(Rolls.rollTameUpgrade(rarities, 10, rng), nil)
+	end
 end)
 
 t.test("pickRareSpecies picks the right rarity, launch Mythic reachable", function()
@@ -145,11 +161,12 @@ t.test("finish roll distribution at luck 1", function()
 		local f = Rolls.rollFinish(finishes, 1, rng)
 		c[f] = (c[f] or 0) + 1
 	end
-	t.near((c.WetPaint or 0) / n, 1 / 12, 0.004)
-	t.near((c.Prism or 0) / n, 1 / 60, 0.0015)
-	t.near((c.Aurora or 0) / n, 1 / 400, 0.0007)
-	t.ok((c.Stormglass or 0) >= 40 and (c.Stormglass or 0) <= 170)
-	t.near((c.None or 0) / n, 1 - 0.0833 - 0.0166 - 0.0025, 0.01)
+	-- pass 4: Shiny 1 in 200, Gold 1 in 5,000 (the Puffmeadow odds; per island: Rolls.rollVariant)
+	t.near((c.WetPaint or 0) / n, 1 / 200, 0.0006)
+	t.near((c.Prism or 0) / n, 1 / 5000, 0.00012)
+	t.ok((c.Aurora or 0) <= 40)
+	t.ok((c.Stormglass or 0) <= 15)
+	t.near((c.None or 0) / n, 1 - 0.005 - 0.0002, 0.001)
 end)
 
 t.test("finish luck never makes None more likely and caps at certainty", function()
@@ -163,9 +180,9 @@ t.test("oddsOneIn", function()
 	local avail = Rolls.availableRarities(rarities, creatures, "Meadow")
 	t.eq(Rolls.oddsOneIn(rarities, "Common", avail, 1), 2) -- 60/99 = 1 in 1.65 -> 2
 	t.eq(Rolls.oddsOneIn(rarities, "Epic", avail, 1), 25) -- 99/4 = 24.75
-	t.eq(Rolls.oddsOneIn(rarities, "Mythic", avail, 1), 5000)
-	t.eq(Rolls.oddsOneIn(rarities, "Mythic", avail, 2), 2500)
-	t.eq(Rolls.oddsOneIn(rarities, "Secret", avail, 10), 25000)
+	t.eq(Rolls.oddsOneIn(oldLadder, "Mythic", avail, 1), 5000)
+	t.eq(Rolls.oddsOneIn(oldLadder, "Mythic", avail, 2), 2500)
+	t.eq(Rolls.oddsOneIn(oldLadder, "Secret", avail, 10), 25000)
 	t.eq(Rolls.oddsOneIn(rarities, "Legendary", avail, 1), 125) -- 99.8/0.8 = 124.75 (Meadow has Bloomtrunk now)
 	t.eq(Rolls.oddsOneIn(rarities, "Legendary", { "Common", "Uncommon", "Rare", "Epic" }, 1), math.huge, "not on this island")
 	t.ok(Rolls.oddsOneIn(rarities, "Epic", avail, 3) < Rolls.oddsOneIn(rarities, "Epic", avail, 1))
@@ -240,24 +257,26 @@ end)
 
 t.test("income: creature, total, multipliers", function()
 	local cb, fb = byId(creatures), byId(finishes)
-	t.eq(Income.creatureIncome(cb.Emberbrush, fb.Prism), 18)
+	t.eq(Income.creatureIncome(cb.Emberbrush, fb.Prism), 30) -- Gold x5
 	local pen = {
 		{ creatureId = "PuffBun", finish = "None" },
 		{ creatureId = "Emberbrush", finish = "WetPaint" },
 		{ creatureId = "Ghost", finish = "None" }, -- unknown id earns nothing
 	}
 	local base = { rebirth = 1, doubleCoins = false, invite = false, indexBoost = 0 }
-	t.eq(Income.total(pen :: any, cb, fb, base), 1 + 9)
-	t.eq(Income.total(pen :: any, cb, fb, { rebirth = 2, doubleCoins = true, invite = false, indexBoost = 0.1 }), 10 * 2 * 2 * 1.1)
+	t.eq(Income.total(pen :: any, cb, fb, base), 1 + 12) -- Shiny x2
+	t.eq(Income.total(pen :: any, cb, fb, { rebirth = 2, doubleCoins = true, invite = false, indexBoost = 0.1 }), 13 * 2 * 2 * 1.1)
+	-- pass 4: sets, pet Coins and the bonus (tree, streak, set steps) add in ONE bracket
+	t.near(Income.total(pen :: any, cb, fb, { rebirth = 2, doubleCoins = false, invite = false, indexBoost = 0.1, petCoins = 0.2, bonus = 0.3 }), 13 * 2 * 1.6, 1e-9)
 	t.eq(Income.total({}, cb, fb, base), 0)
 end)
 
 t.test("offline: rate, cap, minimum", function()
 	t.eq(select(1, Income.offline(10, 60, Economy)), 0)
 	local c, s = Income.offline(10, 3600, Economy)
-	t.eq(c, 18000); t.eq(s, 3600)
+	t.eq(c, 14400); t.eq(s, 3600) -- 40% (pass 4)
 	local c2, s2 = Income.offline(10, 30 * 3600, Economy)
-	t.eq(s2, 8 * 3600); t.eq(c2, 10 * 0.5 * 8 * 3600)
+	t.eq(s2, 2 * 3600); t.eq(c2, 10 * 0.4 * 2 * 3600)
 	t.eq(select(1, Income.offline(0, 99999, Economy)), 0)
 	t.eq(select(1, Income.offline(5, -10, Economy)), 0)
 end)

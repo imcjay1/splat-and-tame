@@ -184,6 +184,9 @@ end
 -- The equipped team: the best pen creatures by rarity in the open slots. Returns { power, trait }.
 local function team(state: any, stages: { any }): { any }
 	local slots = 0
+	if state.slotOrders == nil then
+		state.slotOrders = slotOrders(stages)
+	end
 	for _, o in state.slotOrders do
 		if state.s >= o then
 			slots += 1

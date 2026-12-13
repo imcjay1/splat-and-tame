@@ -26,7 +26,7 @@ t.test("shipped config is valid", function()
 end)
 
 -- World spec 4.3 (Cameron, 11 Dec): 16 launch species + 17 new ones for the 80 stages.
-t.test("33 species plus 1 Mythic and 2 Secret", function()
+t.test("83 species plus 1 Mythic and 2 Secret", function()
 	local c = load()
 	local counts = {}
 	for _, cr in c.Creatures do
@@ -36,7 +36,7 @@ t.test("33 species plus 1 Mythic and 2 Secret", function()
 	for _, r in { "Common", "Uncommon", "Rare", "Epic", "Legendary" } do
 		species += counts[r] or 0
 	end
-	t.eq(species, 33, "species")
+	t.eq(species, 83, "species (33 at launch plus the 50 pass 4 pets)")
 	t.eq(counts.Mythic, 1, "mythic (Ribbon Kite post-launch)")
 	t.eq(counts.Secret, 2, "secret")
 end)

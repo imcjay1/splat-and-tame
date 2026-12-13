@@ -1,42 +1,31 @@
 --!strict
--- Gate-cost tuner for the pacing model (Economy, 12 Dec). Not a test: run it after changing rewards,
--- weights, income or rebirth rules, then copy the printed gate costs into Config/Stages.luau.
+-- Gate-cost tuner for the pacing model (pass 4). Not a test: run it after changing rewards, weights, income,
+-- stands, toughness or rebirth rules, then write the printed gate costs into Config/Stages.luau.
 --   lune run tests/lib/pacing_tune.luau [out.json]
--- For each stage in order it searches the coin gate (2 significant figures, strictly rising) so the
--- average first entry over Pacing.SEEDS seeds lands on TARGET (minutes). Rewards paid on entering a stage
--- are a fraction of the NEXT gate, so each search starts from the states just before the previous stage's
--- rewards. Rebirths 1 and 2 are priced so the rebirth lands REBIRTH_SHARE of the way through its gap, and
--- rebirth 3 (the first endgame one) so it takes ENDGAME_FIRST_MINUTES after stage 80.
+-- The targets are the design's: Config.Rebalance.gates[].reachMinutes (minutes of play to first entry for the
+-- typical free player). For each stage in order it searches the coin gate (2 significant figures, rising inside
+-- an island) so the average first entry over Pacing.SEEDS seeds lands on the target. Rewards paid on entering a
+-- stage are a fraction of the NEXT gate, so each search starts from the states just before the previous
+-- stage's rewards. Rebirths 1 and 2 are priced so the rebirth lands REBIRTH_BEFORE minutes ahead of its gate,
+-- and rebirth 3 (the first endgame one) so it takes ENDGAME_FIRST_MINUTES after stage 80.
 local fs = require("@lune/fs")
 local process = require("@lune/process")
 local Pacing = require("./pacing")
 local Stages = require("../../src/Shared/Config/Stages") :: { any }
 local Economy = require("../../src/Shared/Config/Economy") :: any
+local Rebalance = require("../../src/Shared/Config/Rebalance") :: any
 local Progress = require("../../src/Shared/Logic/Progress")
 
-local REBIRTH_SHARE = 0.3
--- Gates kept as they are: Meadow_02 and Meadow_03 are the first goals of the first session (the onboarding
--- copy and the UI's goal card use them).
-local FIXED: { [string]: number } = { Meadow_02 = 250, Meadow_03 = 700 }
-local ENDGAME_FIRST_MINUTES = 20
+-- Minutes before its island gate that the rebirth happens (tools/sim/pass4_sim.py REBIRTH_BEFORE).
+local REBIRTH_BEFORE: { [number]: number } = { [1] = 25, [2] = 35 }
+-- The first two goals of the first session are the design's own numbers (onboarding copy quotes them).
+local FIXED: { [string]: number } = { Meadow_02 = 640, Meadow_03 = 1900 }
+local ENDGAME_FIRST_MINUTES = 45
 
--- Target minutes to first entry. Island 1: the world spec 4.4 milestones. Island 2: gaps 7 then 7.5 -> 10.5
--- (ends at 247 as the spec). Island 3: 14 for the rebirth gate, then 11 -> 12.8. Island 4: 15 for the
--- rebirth gate, then 12.5 -> 15.5 (the 12 Dec audit caps; the spec's 957 needed 20 to 27-minute gates).
-local function targets(): { number }
-	local t = { 0, 1.2, 2.8, 5, 7.3, 10, 13.7, 17, 20, 23.5, 27, 31, 35, 39, 43.6, 49, 54, 59, 65, 69.5 }
-	local function island(first: number, a: number, b: number)
-		table.insert(t, t[#t] + first)
-		for k = 2, 20 do
-			table.insert(t, t[#t] + a + (b - a) * (k - 2) / 18)
-		end
-	end
-	island(7, 7.5, 10.45)
-	island(14, 11, 12.8)
-	island(15, 12.5, 15.5)
-	return t
+local TARGET: { number } = { 0 }
+for i, g in Rebalance.gates do
+	TARGET[i + 1] = g.reachMinutes
 end
-local TARGET = targets()
 
 local function sig2(x: number): number
 	local p = 10 ^ (math.floor(math.log10(x)) - 1)
@@ -71,7 +60,7 @@ local function segment(states: { any }, s: number, rebirthOnly: boolean?): (numb
 		local st = Pacing.clone(st0)
 		Pacing.arrivalRewards(st, Stages)
 		local rebBefore = st.reb
-		local ok = Pacing.runToNext(st, Stages, st.tm + 600 * 60, rebirthOnly)
+		local ok = Pacing.runToNext(st, Stages, st.tm + 900 * 60, rebirthOnly)
 		local t = if ok then st.tm else st.tm + 1e6
 		total += t
 		if st.reb > rebBefore then
@@ -94,7 +83,7 @@ local function search(f: (number) -> number, target: number, lo: number): number
 		guard += 1
 		assert(guard < 200, "search: target never reached")
 	end
-	for _ = 1, 30 do
+	for _ = 1, 24 do
 		local mid = math.sqrt(lo * hi)
 		if f(mid) < target then
 			lo = mid
@@ -107,7 +96,7 @@ end
 
 local states = {}
 for seed = 1, Pacing.SEEDS do
-	states[seed] = Pacing.newState(seed, "stages")
+	states[seed] = Pacing.newState(seed, Pacing.TYPICAL)
 end
 
 local schedule = Economy.rebirth.costSchedule
@@ -117,11 +106,11 @@ local prev = 0
 local actualPrev = 0
 for s = 2, #Stages do
 	local st = Stages[s]
-	-- Aim at the designed GAP from where the previous stage actually landed, pulling 30% of any drift back
-	-- towards the absolute target (capped to +-30% of the gap), so one fast stage is not paid for by one
-	-- very slow one.
+	-- Aim at the designed GAP from where the previous stage actually landed, pulling half of any drift back
+	-- towards the absolute target (capped to +-40% of the gap), so one fast stage is not paid for by one
+	-- very slow one and the run never wanders off the design's clock.
 	local gap = TARGET[s] - TARGET[s - 1]
-	local drift = math.clamp(0.3 * (TARGET[s - 1] - actualPrev), -0.3 * gap, 0.3 * gap)
+	local drift = math.clamp(0.5 * (TARGET[s - 1] - actualPrev), -0.4 * gap, 0.4 * gap)
 	local target = actualPrev + gap + drift
 	local rg = nil
 	for _, g in st.gate do
@@ -134,35 +123,18 @@ for s = 2, #Stages do
 		local m = segment(states, s)
 		return m
 	end
-	-- Gates rise 1.05 to 1.6 x the previous gate (Puffmeadow up to 5 x, as the spec's early ratios; an
-	-- island's first gate up to 4 x and its second up to 6 x: entering an island pays a burst of rewards,
-	-- a free pod and first catches, all scaled on the second gate). Without the cap, rewards that are a fraction of the next gate let the search inflate one
-	-- gate and stall the next.
-	local maxRatio = if st.island == "Meadow" then 5 elseif st.index == 1 then 4 elseif st.index == 2 then 6 else 1.6
-	-- A gate that needs a rebirth may cost less than the one before: the rebirth has just reset coins, and
-	-- pricing it above the previous gate made the rebirth stage a 20-minute wall (Schema allows this).
-	local needsRebirth = false
-	for _, g in st.gate do
-		if g.kind == "Rebirths" then
-			needsRebirth = true
-		end
-	end
-	local minCost = if needsRebirth then sig2Above(prev * 0.02) else sig2Above(math.max(prev * 1.05, prev))
-	local function bounded(c: number): number
-		if prev <= 0 then
-			return c
-		end
-		return math.min(c, math.max(minCost, prev * maxRatio))
-	end
-	local cost = bounded(search(gateTime, target, minCost))
+	-- A gate rises at least 5% on the one before it inside an island. An island's first gate may cost less only
+	-- when it needs a rebirth (the rebirth has just reset coins; Schema allows this).
+	local minCost = if rg then sig2Above(prev * 0.02) else sig2Above(prev * 1.05)
+	local cost = search(gateTime, target, minCost)
 	if FIXED[st.id] then
 		cost = FIXED[st.id]
 	end
 	if rg then
 		-- Two passes: the rebirth price moves the gate price and the gate price moves the rewards before it.
-		local rebTarget = actualPrev + REBIRTH_SHARE * (target - actualPrev)
+		local rebTarget = target - REBIRTH_BEFORE[rg.count]
 		for _ = 1, 2 do
-			setGate(st, sig2Above(math.max(cost, prev)))
+			setGate(st, sig2(cost))
 			local i = rg.count
 			schedule[i] = sig2(search(function(c: number): number
 				schedule[i] = c
@@ -172,7 +144,7 @@ for s = 2, #Stages do
 				end
 				return rt
 			end, rebTarget, 1000))
-			cost = bounded(search(gateTime, target, minCost))
+			cost = search(gateTime, target, minCost)
 		end
 	end
 	cost = sig2(cost)
@@ -184,11 +156,9 @@ for s = 2, #Stages do
 	states = out
 	gates[st.id] = cost
 	reach[st.id] = math.floor(m * 10 + 0.5) / 10
-	if not needsRebirth then
-		prev = cost -- the next gate rises from the last ordinary gate, not from a cheap rebirth gate
-	end
+	prev = cost
 	actualPrev = m
-	print(string.format("%-11s target %6.1f got %6.1f  gate %.3g", st.id, target, m, cost))
+	print(string.format("%-11s target %7.1f got %7.1f  gate %.3g", st.id, TARGET[s], m, cost))
 end
 
 -- First endgame rebirth: ENDGAME_FIRST_MINUTES after the last stage's rewards.
@@ -217,7 +187,7 @@ local outPath = process.args[1]
 if outPath then
 	local parts = {}
 	for id, c in gates do
-		table.insert(parts, string.format('"%s": %d', id, c))
+		table.insert(parts, string.format('"%s": %.17g', id, c))
 	end
 	local rparts = {}
 	for id, m in reach do

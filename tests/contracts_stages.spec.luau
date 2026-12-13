@@ -89,7 +89,8 @@ t.test("gate costs: 2 significant figures, rising (a rebirth gate may dip), firs
 		local p = 10 ^ (math.floor(math.log10(x)) - 1)
 		return math.floor(x / p + 0.5) * p
 	end
-	t.eq(coinsOf(Stages[2]), 250); t.eq(coinsOf(Stages[3]), 700)
+	-- pass 4 (design section 1): Clover Steps 640, Mushroom Hollow 1,900 (the onboarding copy quotes them)
+	t.eq(coinsOf(Stages[2]), 640); t.eq(coinsOf(Stages[3]), 1900)
 	local highest = 0
 	for _, st in Stages do
 		local c = coinsOf(st)
@@ -167,7 +168,7 @@ t.test("new species first appear where the spec says (spotlight stages)", functi
 	end
 	local want = {
 		Hopsprout = "Meadow_04", Burrowpup = "Meadow_07", Mossloth = "Meadow_09", Pebblit = "Meadow_11",
-		Bloomtrunk = "Meadow_08", -- spec 4.2 had Meadow_12; moved earlier for pacing (Economy, 11 Dec)
+		Bloomtrunk = "Meadow_11", -- pass 4: no Legendary on Puffmeadow's first ten stages (design section 2)
 		Jellybob = "Candy_06", Mallowseal = "Candy_07", Swirlpus = "Candy_11", Sugarsphinx = "Candy_12",
 		Glintpip = "Crystal_01", Spiralshell = "Crystal_08", Lanternfin = "Crystal_10", Geodeback = "Crystal_12",
 		Zapwing = "Storm_01", Rumblecrab = "Storm_06", Gustfin = "Storm_09", Thunderback = "Storm_12",
@@ -204,32 +205,63 @@ t.test("palettes: band and odd/even rule, and every palette has a file", functio
 	t.ok(haveDir, "tools/voxel/palettes is missing (palette builder's folder)")
 end)
 
-t.test("rarity weights follow section 4.1 (Epic from stage 1 on islands 2 to 4)", function()
+t.test("rarity weights are the island band's row (pass 4 design section 2), for the rarities on the stage", function()
+	local Tables = require("../src/Shared/Config/RarityTables") :: any
+	local Rolls = require("../src/Shared/Logic/Rolls")
 	for _, st in Stages do
-		local tt = (st.index - 1) / 19
-		local formula = {
-			Common = 60 - 35 * tt, Uncommon = 25 + 5 * tt, Rare = 10 + 12 * tt,
-			-- 12 Dec flat-start fix: islands 2 to 4 have Rare and Epic species from their first stage
-			Epic = if st.index >= 3 or st.island ~= "Meadow" then 4 + 10 * tt else nil,
-			Legendary = if st.index >= 6 then 0.8 + 3.2 * tt else nil,
-		}
+		local band = Tables.bands[st.island][math.floor((st.index - 1) / 5) + 1]
+		local want = Rolls.stageWeights(Tables, Creatures, st)
+		local n = 0
 		for rid, w in st.rarityWeights do
-			t.ok(formula[rid] ~= nil, st.id .. ": " .. rid .. " not allowed yet")
-			t.near(w, formula[rid], 1e-4, st.id .. " " .. rid)
+			t.eq(w, band.weights[rid], st.id .. " " .. rid)
+			t.eq(want[rid], w, st.id .. " " .. rid .. " (Rolls.stageWeights)")
+			n += 1
+		end
+		for _ in want do n -= 1 end
+		t.eq(n, 0, st.id .. " lists exactly the rarities it has species for")
+		-- every rarity the band can give has a species here, so the band's odds are the stage's odds
+		if st.order > 4 then
+			for rid, w in band.weights do
+				t.ok(w == 0 or st.rarityWeights[rid] ~= nil, st.id .. " has no " .. rid .. " species")
+			end
 		end
 	end
+	-- the rule Cameron asked for: nothing Epic before Meadow_06, nothing Legendary before Meadow_11
+	for k = 1, 5 do t.eq(Stages[k].rarityWeights.Epic, nil, Stages[k].id) end
+	for k = 1, 10 do t.eq(Stages[k].rarityWeights.Legendary, nil, Stages[k].id) end
 end)
 
-t.test("income scale (x1.16 a stage, x islandIncomeStep an island) and toughness", function()
+t.test("income scale (x1.16 a stage, x islandIncomeStep an island) and toughness (Config.Rebalance)", function()
+	local Rebalance = require("../src/Shared/Config/Rebalance") :: any
 	t.near(Stages[20].incomeScale, 16.78, 0.01)
-	t.near(Stages[80].toughness, 47.2, 0.1) -- "stage 80 needs 47 x base"
-	t.near(Stages[80].toughness * rarityById.Legendary.hitsToTame, 282, 1.5) -- "a Legendary needs 282 paint"
+	t.eq(Stages[1].toughness, 1)
+	for i, g in Rebalance.gates do
+		t.eq(Stages[i + 1].toughness, g.toughness, g.stageId)
+		t.ok(Stages[i + 1].toughness > Stages[i].toughness, g.stageId .. " is tougher than the stage before")
+	end
+	t.near(Stages[10].toughness, 12.1, 0.05); t.near(Stages[20].toughness, 95.1, 0.05); t.near(Stages[80].toughness, 12140, 1)
 	local step = Economy.stage.islandIncomeStep
 	t.ok(step > 1)
 	for _, st in Stages do
 		local want = Economy.stage.incomeGrowth ^ (st.order - 1) * step ^ (table.find(ISLANDS, st.island) :: number - 1)
 		t.near(st.incomeScale, want, st.incomeScale * 1e-9, st.id)
 	end
+end)
+
+t.test("player level gates: every island gate and every 5th stage, exactly as Config.Rebalance asks", function()
+	local Rebalance = require("../src/Shared/Config/Rebalance") :: any
+	local last = 0
+	for i, g in Rebalance.gates do
+		local st = Stages[i + 1]
+		local req = gateOf(st, "PlayerLevel")
+		t.eq(if req then req.level else nil, g.playerLevel, st.id)
+		t.eq(req ~= nil, st.index == 1 or st.index % 5 == 0, st.id)
+		if req then
+			t.ok(req.level >= last, st.id .. " level never falls")
+			last = req.level
+		end
+	end
+	t.eq(gateOf(Stages[21], "PlayerLevel").level, 10); t.eq(gateOf(Stages[80], "PlayerLevel").level, 41)
 end)
 
 t.test("no flat start: every island's first stages have Rare and Epic species, and a new island's Rare beats the old Epic", function()
@@ -269,14 +301,14 @@ t.test("rewards: coins on every stage but Meadow_03, as a rising fraction of the
 			if r.kind == "Coins" then
 				t.ok(r.gateFraction ~= nil, st.id .. " gateFraction")
 				fe = r.gateFraction
-				t.ok(fe >= 0.15 - 1e-9 and fe <= 0.35, st.id .. " first entry 15 to 35 percent")
+				t.ok(fe >= 0.10 - 1e-9 and fe <= 0.15 + 1e-9, st.id .. " first entry 10 to 15 percent (pass 4)")
 				t.ok(fe >= lastFe, st.id .. " first-entry fraction never falls")
 				lastFe = fe
 			end
 		end
 		t.ok(fe > 0 or st.id == "Meadow_03", st.id .. " pays first-entry coins")
 		local ch = Progress.chestFraction(st.order, #Stages, Economy)
-		t.ok(ch >= 0.30 - 1e-9 and ch <= 0.60 and ch >= lastCh, st.id .. " chest 30 to 60 percent, rising")
+		t.ok(ch >= 0.15 - 1e-9 and ch <= 0.20 + 1e-9 and ch >= lastCh, st.id .. " chest 15 to 20 percent, rising (pass 4)")
 		lastCh = ch
 		-- the audit's inversion: Meadow_04's chest paid 207% of the next gate, Storm_02's 5%
 		local next = Progress.nextGateCoins(Stages, st.order, Economy)
@@ -339,77 +371,142 @@ t.test("PlayerData's island first-stage orders match Config.Stages", function()
 end)
 
 ------------------------------------------------------------------------------------------- pacing
--- Spec milestones (section 4.4) for the reachMinutes column itself.
--- 12 Dec retune targets (tests/lib/pacing_tune.luau): islands 1 to 3 end within 5% of the spec (69.5, 247,
--- 503); island gaps stay at or under about 12 minutes on islands 2 and 3 and about 15 on Thunderhead. The spec's
--- 957 for Thunderhead needed 20 to 27-minute gates, so Thunderhead ends earlier (about 770) by design.
-local ISLAND_END = { Meadow = { 69.5, 0.05 }, Candy = { 247, 0.05 }, Crystal = { 503, 0.05 } }
-local MAX_GAP = { Meadow = 7, Candy = 12, Crystal = 14, Storm = 17 }
+-- Pass 4 (docs/pass4_design.md section 9): the targets are Config.Rebalance.gates[].reachMinutes, the design's
+-- minutes of play to first entry for a typical free player. Gate coins are tuned by tests/lib/pacing_tune.luau so
+-- the in-repo model (tests/lib/pacing.luau, real Config and Logic) lands on them; Stage.reachMinutes records what
+-- the model gives. The contract: within 15% of the design everywhere.
+local Rebalance = require("../src/Shared/Config/Rebalance") :: any
+local Pacing = require("./lib/pacing")
 
-t.test("reachMinutes: rises with order and hits the first-session milestones", function()
+t.test("reachMinutes: rises with order and stays within 15% of the design's targets", function()
 	local last = -1
 	for _, st in Stages do
 		t.ok(st.reachMinutes >= last, st.id .. " reach does not go backwards")
 		last = st.reachMinutes
 	end
-	for order, minutes in { [2] = 1.2, [3] = 2.8, [5] = 7.3, [7] = 13.7, [10] = 23.5, [15] = 43.6, [20] = 69.5 } do
-		t.near(Stages[order].reachMinutes, minutes, math.max(1, 0.08 * minutes), "stage " .. order)
+	for i, g in Rebalance.gates do
+		local got = Stages[i + 1].reachMinutes
+		t.near(got, g.reachMinutes, math.max(0.5, 0.15 * g.reachMinutes), g.stageId)
+	end
+	-- the first session, as the design's table reads
+	for order, minutes in { [2] = 2.5, [3] = 5, [4] = 8, [5] = 11.5, [6] = 15, [10] = 32, [20] = 89, [21] = 102 } do
+		t.near(Stages[order].reachMinutes, minutes, math.max(0.5, 0.08 * minutes), "stage " .. order)
 	end
 end)
 
-local Pacing = require("./lib/pacing")
-local SEEDS = Pacing.SEEDS
-local function simulate(seed: number, weights: Pacing.Mode): { [number]: number }
-	return Pacing.simulate(Stages, seed, weights)
-end
-local function averageReach(weights: Pacing.Mode): { [number]: number }
-	return Pacing.averageReach(Stages, weights)
-end
+local reachTypical = Pacing.averageReach(Stages, Pacing.TYPICAL)
 
-t.test("pacing on Config reproduces reachMinutes, island ends and the gap caps", function()
-	local reach = averageReach("stages")
+t.test("pacing on Config reproduces reachMinutes and the design targets (typical player)", function()
 	for order = 2, 80 do
 		local want = Stages[order].reachMinutes
-		t.near(reach[order], want, math.max(1.5, 0.05 * want), Stages[order].id .. " reach minutes")
+		t.near(reachTypical[order], want, math.max(1.5, 0.05 * want), Stages[order].id .. " reach minutes")
+		local target = Rebalance.gates[order - 1].reachMinutes
+		t.near(reachTypical[order], target, math.max(1, 0.15 * target), Stages[order].id .. " against the design target")
 	end
-	for _, row in Pacing.islandSummary(Stages, reach) do
-		local e = ISLAND_END[row.island]
-		if e then
-			t.near(row.endMinutes, e[1], e[1] * e[2], row.island .. " ends within 5% of the spec")
+	-- no gate is a wall: the longest wait inside an island stays near the design's own longest step
+	local MAX_GAP = { Meadow = 9, Candy = 30, Crystal = 45, Storm = 60 }
+	for _, row in Pacing.islandSummary(Stages, reachTypical) do
+		local firstOrder = (table.find(ISLANDS, row.island) :: number - 1) * 20 + 1
+		local inside = 0
+		for order = firstOrder + 1, firstOrder + 19 do
+			inside = math.max(inside, reachTypical[order] - reachTypical[order - 1])
 		end
-		t.ok(row.maxGap <= MAX_GAP[row.island], string.format("%s: longest gate %.1f min at %s (cap %d)", row.island, row.maxGap, row.maxGapAt, MAX_GAP[row.island]))
+		t.ok(inside <= MAX_GAP[row.island], string.format("%s: longest gate %.1f min (cap %d)", row.island, inside, MAX_GAP[row.island]))
 	end
-	t.ok(reach[80] < 957, "Thunderhead ends before the spec's 957 (gap caps)")
-	t.ok(reach[5] <= 8, string.format("stage 5 at %.1f min (limit 8, target 7.3)", reach[5]))
-	t.ok(reach[7] <= 15, string.format("stage 7 at %.1f min (limit 15, target 13.7)", reach[7]))
+	t.near(reachTypical[80] / 60, 31.8, 31.8 * 0.1, "Storm_20 at about 31.8 hours (was 12.8)")
+end)
+
+t.test("pacing: every seed finishes, level gates never stop a typical player, the level curve is the design's", function()
+	for seed = 1, 3 do
+		local st = Pacing.run(Stages, seed, Pacing.TYPICAL)
+		t.eq(st.s, 80, "seed " .. seed .. " stopped at " .. st.s .. " on " .. tostring(st.stuckOn))
+		for _, stage in Stages do
+			local req = gateOf(stage, "PlayerLevel")
+			if req then
+				t.ok(st.arriveLevel[stage.order] >= req.level, stage.id)
+				-- 80% of the level held: playing normally never notices the gate
+				t.ok(st.arriveLevel[stage.order] >= req.level + 1 or stage.order <= 5, stage.id .. " has headroom")
+			end
+		end
+		-- design 4.1: level 3 at about 4.4 minutes, 10 at about 54, 20 at 4.5 hours, 50 at about 29 hours
+		t.ok(st.levelAt[3] / 60 <= 6, "level 3 by 6 minutes")
+		t.near(st.levelAt[10] / 60, 54, 15); t.near(st.levelAt[20] / 3600, 4.5, 1.2); t.near(st.levelAt[50] / 3600, 29, 5)
+	end
+end)
+
+t.test("difficulty: seconds of sustained fire to tame sit in the design's ranges on every island band", function()
+	local st = Pacing.run(Stages, 1, Pacing.TYPICAL)
+	local function median(key: string): number?
+		local list = st.ttk[key]
+		if list == nil or #list < 5 then
+			return nil
+		end
+		table.sort(list)
+		return list[math.floor(#list / 2) + 1]
+	end
+	-- design section 1: a Common is a 2 to 3 s burst, a Rare 6 to 14 s, an Epic 15 to 28 s, a Legendary 35 to 60 s
+	-- (a third either side here: the model's player is not the sim's to the decimal)
+	local RANGE = { Common = { 1.2, 5 }, Uncommon = { 2, 9 }, Rare = { 4.5, 20 }, Epic = { 10, 42 }, Legendary = { 20, 80 } }
+	local seen = 0
+	for _, island in ISLANDS do
+		for band = 1, 4 do
+			for rarity, range in RANGE do
+				local m = median(island .. ":" .. band .. ":" .. rarity)
+				if m then
+					seen += 1
+					t.ok(m >= range[1] and m <= range[2], string.format("%s band %d %s: %.1f s", island, band, rarity, m))
+				end
+			end
+		end
+	end
+	t.ok(seen >= 60, "bands measured: " .. seen)
+	-- and it was "really easy": a Meadow_01 Common is no longer one shot
+	t.ok((median("Meadow:1:Common") :: number) >= 1.2)
+end)
+
+t.test("an engaged player is faster through the first session and never slower than 1.4 x the typical clock", function()
+	local reachEngaged = Pacing.averageReach(Stages, Pacing.ENGAGED)
+	for _, order in { 2, 3, 6, 8, 11 } do
+		t.ok(reachEngaged[order] < reachTypical[order], Stages[order].id .. " engaged is faster early")
+	end
+	-- later the once-a-day player leans on away earnings and the streak (per minute played); the engaged player
+	-- plays 4 times as long a day and still finishes in a fraction of the calendar days
+	for order = 12, 80 do
+		t.ok(reachEngaged[order] <= reachTypical[order] * 1.4, Stages[order].id)
+	end
 end)
 
 t.test("income never goes flat after an island gate (pen income at entry rises every stage)", function()
 	for seed = 1, 3 do
-		local st = Pacing.newState(seed, "stages")
+		local st = Pacing.newState(seed, Pacing.TYPICAL)
 		Pacing.arrivalRewards(st, Stages)
 		local last = 0
 		while st.s < #Stages do
 			t.ok(Pacing.runToNext(st, Stages), "seed " .. seed .. " stuck at " .. st.s)
-			local sum = 0
-			for _, v in st.pen do sum += v end
+			local income = Pacing.income(st, Stages)
 			if Stages[st.s].index <= 6 and Stages[st.s].island ~= "Meadow" then
-				t.ok(sum > last, string.format("seed %d %s: pen %.3g after %.3g", seed, Stages[st.s].id, sum, last))
+				t.ok(income > last, string.format("seed %d %s: income %.3g after %.3g", seed, Stages[st.s].id, income, last))
 			end
-			last = sum
+			last = income
 			Pacing.arrivalRewards(st, Stages)
 		end
 	end
 end)
 
 t.test("rebirths: Glassreach and Thunderhead rebirths happen in their gap, endgame rebirths repeat", function()
-	local r = Pacing.run(Stages, 1, 6)
-	t.eq(#r.rebirthAt, 2 + 6)
-	t.ok(r.rebirthAt[1] > r.arrive[40] and r.rebirthAt[1] < r.arrive[41], "rebirth 1 between Candy_20 and Crystal_01")
-	t.ok(r.rebirthAt[2] > r.arrive[60] and r.rebirthAt[2] < r.arrive[61], "rebirth 2 between Crystal_20 and Storm_01")
-	t.eq(#r.endgame, 6)
-	for i, m in r.endgame do
-		t.ok(m > 5 and m < 90, string.format("endgame rebirth %d takes %.1f min", i, m))
+	local st = Pacing.run(Stages, 1, Pacing.TYPICAL)
+	t.eq(#st.rebirthAt, 2)
+	t.ok(st.rebirthAt[1] > st.arrive[40] and st.rebirthAt[1] < st.arrive[41], "rebirth 1 between Candy_20 and Crystal_01")
+	t.ok(st.rebirthAt[2] > st.arrive[60] and st.rebirthAt[2] < st.arrive[61], "rebirth 2 between Crystal_20 and Storm_01")
+	-- the rebirth comes well before its island gate (design: about 25 and 35 minutes)
+	t.ok(st.arrive[41] - st.rebirthAt[1] >= 10 * 60 and st.arrive[61] - st.rebirthAt[2] >= 15 * 60)
+	-- stands survive a rebirth (design 9.4)
+	t.ok(st.stand.PaintStrength > 50 and st.stand.FireRate > 6)
+	Pacing.arrivalRewards(st, Stages)
+	local endgame = Pacing.runEndgame(st, Stages, 4)
+	t.eq(#endgame, 4)
+	for i, m in endgame do
+		t.ok(m > 5 and m < 240, string.format("endgame rebirth %d takes %.1f min", i, m))
 	end
 end)
 

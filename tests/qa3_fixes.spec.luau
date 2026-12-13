@@ -224,14 +224,14 @@ local GATE = 10000 -- a late gate
 
 t.test("expiry: a locked reward under a quarter of a fresh draw's is expired; the payout never rises", function()
 	local early = { id = "a", def = "TameHere", kind = "Tame", tier = "medium", target = 5, progress = 2, fraction = 0.11, coins = 25 }
-	-- fresh medium at GATE is 1,100: 25 < 275
-	t.eq(LQ.freshReward(early, GATE, QCfg), 1100)
+	-- fresh medium at GATE is 600 (6 percent since pass 4): 25 < 150
+	t.eq(LQ.freshReward(early, GATE, QCfg), 600)
 	t.ok(LQ.isExpired(early, GATE, QCfg))
 	t.eq(LQ.rewardCoins(early, GATE, QCfg.minCoins), 25, "the lock stays: payout unchanged")
 	-- exactly a quarter is not expired (below 25 percent only)
-	local edge = { id = "b", def = "TameHere", kind = "Tame", tier = "medium", target = 5, progress = 0, fraction = 0.11, coins = 275 }
-	t.ok(not LQ.isExpired(edge, GATE, QCfg), "275 is exactly 25 percent")
-	edge.coins = 274
+	local edge = { id = "b", def = "TameHere", kind = "Tame", tier = "medium", target = 5, progress = 0, fraction = 0.11, coins = 150 }
+	t.ok(not LQ.isExpired(edge, GATE, QCfg), "150 is exactly 25 percent")
+	edge.coins = 149
 	t.ok(LQ.isExpired(edge, GATE, QCfg))
 	-- a recent quest and a quest at the same gate are fine; the minimum reward floor never expires a cheap early game
 	t.ok(not LQ.isExpired({ id = "c", def = "TameHere", kind = "Tame", tier = "easy", target = 5, progress = 0, fraction = 0.08, coins = 800 }, GATE, QCfg))
