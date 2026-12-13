@@ -637,7 +637,7 @@ local function creatureByUid(uid: string): Model?
 end
 
 -- PetShotFx(ownerUserId, fromPos, uid, drops): the owner's pet nearest fromPos that is not mid-lunge jumps at the
--- creature. Both the Contracts remote and the older CombatNet copy call this; the per-pet cooldown stops a double.
+-- creature. Fed by the Contracts remote PetShotFx (Net); the per-pet cooldown keeps it to one lunge per hit window.
 function PetController.onPetShot(ownerUserId: number, fromPos: Vector3, uid: string)
 	local owner = owners[ownerUserId]
 	if not owner or not owner.pos then
@@ -694,14 +694,6 @@ local function listenPetShots()
 		end)
 		if not ok then
 			warn("PetController: PetShotFx via Net unavailable: " .. tostring(err))
-		end
-	end)
-	-- combat/feel4 still fires it from ReplicatedStorage.CombatNet until the orchestrator moves it to Net
-	task.spawn(function()
-		local folder = ReplicatedStorage:WaitForChild("CombatNet", 60)
-		local r = folder and folder:WaitForChild("PetShotFx", 10)
-		if r and r:IsA("UnreliableRemoteEvent") then
-			r.OnClientEvent:Connect(handler)
 		end
 	end)
 end
