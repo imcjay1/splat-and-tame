@@ -297,24 +297,37 @@ function FxPets.petShot(fromPos: Vector3, target: any, rarity: string?, opts: an
 	end)
 end
 
--- Handler for Remotes.PetShotFx (via Net) (ownerUserId, fromPos, uid, drops).
-function FxPets.onPetShotFx(ownerUserId: number, fromPos: Vector3, uid: string, _drops: number)
-	local target: Model? = nil
-	for _, inst in CollectionService:GetTagged("LiveCreature") do
-		if inst:IsA("Model") and inst:GetAttribute("Uid") == uid then
-			target = inst
-			break
+-- uid -> live creature, kept from the LiveCreature tag signals so a pet shot never scans every creature.
+local byUid: { [string]: Model } = {}
+
+local function trackCreature(inst: Instance)
+	if inst:IsA("Model") then
+		local uid = inst:GetAttribute("Uid")
+		if type(uid) == "string" then
+			byUid[uid] = inst
 		end
 	end
-	if not target then
+end
+
+-- Handler for Remotes.PetShotFx (via Net) (ownerUserId, fromPos, uid, drops). The server sends it to
+-- everyone, so the cull happens here: beyond Config.Fx.pet.shotRange from the camera nothing is drawn, and
+-- on phone (or Low effects) other players' shots are dropped while the budget is busy.
+function FxPets.onPetShotFx(ownerUserId: number, fromPos: Vector3, uid: string, _drops: number)
+	local cam = Workspace.CurrentCamera
+	if not cam or (cam.CFrame.Position - fromPos).Magnitude > Cfg.pet.shotRange then
 		return
 	end
 	local mine = ownerUserId == player.UserId
-	if not mine then
-		local cam = Workspace.CurrentCamera
-		if not cam or (cam.CFrame.Position - fromPos).Magnitude > Cfg.othersRange then
+	if not mine and (FxKit.low() or FxKit.form() == "phone") then
+		local b = FxKit.budget
+		if b:live() > b:cap() * Cfg.pet.phoneOthersBusy then
 			return
 		end
+	end
+	local target = byUid[uid]
+	if not target or not target.Parent then
+		byUid[uid] = nil
+		return
 	end
 	local pet = nearestPet(ownerUserId, fromPos)
 	local rarity = if pet then pet:GetAttribute("Rarity") else nil
@@ -437,6 +450,18 @@ function FxPets.fuse(opts: any)
 end
 
 function FxPets.start()
+	for _, inst in CollectionService:GetTagged("LiveCreature") do
+		trackCreature(inst)
+	end
+	CollectionService:GetInstanceAddedSignal("LiveCreature"):Connect(trackCreature)
+	CollectionService:GetInstanceRemovedSignal("LiveCreature"):Connect(function(inst)
+		if inst:IsA("Model") then
+			local uid = inst:GetAttribute("Uid")
+			if type(uid) == "string" and byUid[uid] == inst then
+				byUid[uid] = nil
+			end
+		end
+	end)
 	-- LocalPets sits in Workspace.PenCreatures, or straight in Workspace when that folder is missing
 	local function watchBox(box: Instance)
 		if box.Name ~= "LocalPets" then

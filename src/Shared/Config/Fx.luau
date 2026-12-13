@@ -166,7 +166,9 @@ Fx.pet = {
 	shotSize = 0.5, shotTrailLife = 0.14,
 	impact = { Common = 6, Uncommon = 7, Rare = 8, Epic = 10, Legendary = 12, Mythic = 14, Secret = 16 },
 	levelUp = { sparkles = 18, ringSize = 7, life = 0.9 },
-	listenPetShotFx = true, -- draw a pet shot for every CombatNet.PetShotFx
+	listenPetShotFx = true, -- Fx is the only drawer of CombatNet.PetShotFx (Blaster keeps hit numbers only)
+	shotRange = 150, -- pet shots further than this from the camera are not drawn
+	phoneOthersBusy = 0.6, -- on phone, other players' pet shots are dropped once live particles pass this share of the cap
 }
 
 Fx.fuse = {
