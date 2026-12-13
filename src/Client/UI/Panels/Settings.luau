@@ -26,7 +26,6 @@ do
 		end
 	end
 end
-local SKIP_TUTORIAL = "Skip tutorial"
 
 local ICONS = { lowEffects = "lightning", reducedMotion = "clock", music = "note", sfx = "sparkle", skipCinematics = "arrowRight" }
 local LABELS: { [string]: string } = {
@@ -102,7 +101,7 @@ return {
 		-- pass 4: "Skip tutorial" while the onboarding flow runs (ends it on the server; grants and unlocks nothing)
 		if OnboardingState and OnboardingState.isActive() then
 			local skipRow = Kit.row(content, math.max(64, api.minTouch + 8), #rows + 1)
-			local skipBtn = Kit.action(skipRow, api, SKIP_TUTORIAL, true, function()
+			local skipBtn = Kit.action(skipRow, api, Copy.panels.settingsSkipTutorial, true, function()
 				OnboardingState.skip()
 				api.refresh()
 			end, { variant = "neutral", width = math.min(260, api.contentW), height = api.minTouch, size = Kit.type("label"), AnchorPoint = Vector2.new(0.5, 0), Position = UDim2.fromScale(0.5, 0) })

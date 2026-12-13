@@ -19,6 +19,7 @@ local PetDress = {}
 
 local DRESS_FOLDER = "PetDressing"
 local HIGHLIGHT = "VariantHighlight"
+local FX_HIGHLIGHT = "VariantTint" -- the Highlight Client/Fx/FxAura puts on a follower pet
 local FX_ATTACHMENT = "VariantFX"
 
 type Orig = { textureId: string?, colour: Color3, material: Enum.Material, reflectance: number }
@@ -110,7 +111,10 @@ local function applySurface(model: Model, creatureId: string, variant: string, i
 			part.Material = Enum.Material.Metal
 		end
 	end
-	if variant == "Shiny" and not atlas and highlight then
+	-- One Highlight per pet. Client/Fx (FxAura.applyVariant) tints follower pets with its own "VariantTint"; when it
+	-- has (or later adds) one, that is the one kept, and this fallback is only for a place without Fx or a pet Fx
+	-- skipped. Two stacked Highlights doubled the fill and spent two of the 31 the engine draws.
+	if variant == "Shiny" and not atlas and highlight and model:FindFirstChild(FX_HIGHLIGHT) == nil then
 		local hs = VariantSpec.shiny.highlight
 		local hl = Instance.new("Highlight")
 		hl.Name = HIGHLIGHT
@@ -121,6 +125,16 @@ local function applySurface(model: Model, creatureId: string, variant: string, i
 		hl.OutlineTransparency = hs.outlineTransparency
 		hl.Adornee = model
 		hl.Parent = model
+		local conn: RBXScriptConnection
+		conn = model.ChildAdded:Connect(function(child: Instance)
+			if child.Name == FX_HIGHLIGHT and child:IsA("Highlight") then
+				conn:Disconnect()
+				hl:Destroy()
+			end
+		end)
+		hl.Destroying:Once(function()
+			conn:Disconnect()
+		end)
 	end
 end
 
