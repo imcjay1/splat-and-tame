@@ -64,8 +64,15 @@ CLIFFS = {
 EXT = exterior.preset("storm", lite=True, walls=False, n_pinnacles=3, n_stalactites=8, n_fragments=8, rim_hang_every=5,
                        n_under_hang=6, bluff_height=[(60, 48), (16, 32), (-1e9, 24)])
 
+# (layout/storm5, review pass 5 items 8 and 12) stage and massif walls: St_BasaltCliff on the rock-cliff contract
+# (exterior _rock_wall: runs of 64/32 pieces, fillers of 16 and 8) instead of the straight 6-deep St_CliffWall
+# courses. Columns set back in bays and buttresses with broken tops, one variant a stage (seeded; unique-mesh budget),
+# and a sealed dark-lined cavity so a camera that clips in sees a dark face. rim_rock() drops the turf lips (the columns
+# carry their own tops) and turns outer-edge risers back to T_Rock. The outer rim (the shell) keeps EXT's T_Rock cliffs.
+WALL_EXT = dict(EXT, walls=True, cliff="St_BasaltCliff_{w}_H{h}_{v}", heights=[48, 32, 16, 8], wall_variants=1)
+
 BASE = {
-    "exterior": EXT,
+    "exterior": WALL_EXT,
     "ground_flat": ["St_Ground_Flags_16_A", "St_Ground_Flags_16_D"],
     "ground_detail": ["St_Ground_Flags_16_A"],
     "ground_detail_frac": 0.0,
@@ -93,7 +100,7 @@ def th(**kw):
 
 # The shell (outer bluffs, massif inner walls) is seen from far off and runs to ~130 wall pieces: it takes the lite
 # bluff walls. Stages pass their own theme (BASE or a variant), so their walls keep the full columnar cliff.
-SHELL = th(cliffs={**CLIFFS, 32: ("St_BluffWall_H32", "T_Cliff_CornerOut_H32", 8), 48: ("St_BluffWall_H48", "T_Cliff_CornerOut_H48", 8)})
+SHELL = th(exterior=EXT, cliffs={**CLIFFS, 32: ("St_BluffWall_H32", "T_Cliff_CornerOut_H32", 8), 48: ("St_BluffWall_H48", "T_Cliff_CornerOut_H48", 8)})
 PARAMS["theme"] = SHELL
 
 
@@ -382,9 +389,35 @@ def finish(s, scat=(), fill=FILL, spawn=None, budget=37500, tufts=True, edge=Non
     return s.finish(spawn)
 
 
+def rim_rock(s):
+    """Outer-edge risers (Stage.rim_risers, built with the stage theme's wall cliff) go back to the rim's T_Rock
+    cliffs: they stand on the shell's rock rim and meet its CornerOut caps, so basalt there would mix two rocks."""
+    keep = []
+    for pc in s.pieces:
+        k = pc["kit"]
+        if pc.get("riser") and k.startswith("St_BasaltCliff_"):
+            k = pc["kit"] = "T_Rock_Cliff_" + k[len("St_BasaltCliff_"):]
+        if pc.get("riser") and k.startswith("T_Rock_"):
+            # the riser variants follow the stage's wall pick: prefer a variant already baked in this palette (a new
+            # palette on a T_ piece is a new atlas bake in another modeller's entries)
+            pal = pc.get("palette") or s.palette
+            stem, v = k.rsplit("_", 1)
+            if not baked(k, pal):
+                sib = [f"{stem}_{c}" for c in "ABC" if baked(f"{stem}_{c}", pal)]
+                if sib:
+                    pc["kit"] = sib[0]
+        elif pc.get("class") == "border" and k.startswith("T_Rock_Lip_") and not pc.get("riser"):
+            # no turf lips on the basalt walls: the columns carry their own broken, mossy tops (and the lips were
+            # T_ meshes in ten new palettes, over the stages' unique-mesh budget)
+            continue
+        keep.append(pc)
+    s.pieces[:] = keep
+
+
 def base(s, route, ie, oe, wp, vista, chest_at, variant="A", drop="parapet", waterfall=None):
     s.ground()
     s.borders(drop=drop, waterfall=waterfall)
+    rim_rock(s)
     s.lay_path(route, variant, ie, oe)
     s.waypoint(*wp)
     s.keep.append((wp[0], wp[1], 16))
@@ -396,8 +429,8 @@ def base(s, route, ie, oe, wp, vista, chest_at, variant="A", drop="parapet", wat
 
 
 def slate_faces(s):
-    """Swap the 8-stud turf terrace faces for St_CliffWall_H16 sunk 8 (same face line; the overlapping wall ends close
-    the outer corners, so the turf corner pieces go)."""
+    """Swap the 8-stud turf terrace faces for St_BasaltCliff_16_H8 (same face line; the overlapping ends inside the
+    dais close the outer corners, so the turf corner pieces go)."""
     keep = []
     for pc in s.pieces:
         k = pc["kit"]
@@ -406,7 +439,11 @@ def slate_faces(s):
             R = rot(pc["yaw"])
             back = R @ [0.0, 0.0, 1.0]          # the face points along -Z of the piece; move its back to the tile edge
             off = (dep - 6) / 2
-            pc.update(kit="St_CliffWall_H16_" + k[-1], p=[pc["p"][0] + back[0] * off, pc["p"][1] - 8, pc["p"][2] + back[2] * off])
+            # (storm5) basalt instead of the 6-deep St_CliffWall_H16: the column fronts on the old face line (the
+            # path runs along the south face, so nothing juts onto the lower floor), the piece 20 deep under the
+            # dais, top 1 under the tiles (one variant: unique-mesh budget)
+            off += 10 - 3
+            pc.update(kit="St_BasaltCliff_16_H8_A", p=[pc["p"][0] + back[0] * off, pc["p"][1] - 1, pc["p"][2] + back[2] * off])
         elif k.startswith("T_Terrace8_CornerOut_"):
             continue
         keep.append(pc)
@@ -540,6 +577,11 @@ def storm_06(spec):
     base(s, walk((3, 6), (1, 6), (1, 0), (3, 0)), "S", "N", (-12, 36), ("W", -10, 30), (-50, -50, 90), waterfall=("E", -40))
     # outer columns would cost 3.7k triangles here (a three-segment drop): spray and foam only
     falls_in(s, "E", -40, role=None, note="Rain Falls", outer=False)
+    # (storm5) the upper course at the north-east corner: its end face shared the cell-boundary plane with a massif
+    # crown boulder (exterior.chip_massif) that the z-fight solver could not settle; one stud in from the corner
+    for pc in s.pieces:
+        if pc["kit"].startswith("St_BasaltCliff_16_H32_") and pc["p"][0] > 60 and pc["p"][2] == -56:
+            pc["p"][2] = -55
     hero(s, "St_CloudTree_L_A", -20, -18)
     for i, (x, z) in enumerate([(0, 20), (32, 20), (0, -2), (34, 4)]):
         s.prop(["D_Planter_A", "D_Planter_B"][i % 2], x, z, 90, solid=False)
@@ -845,6 +887,20 @@ def storm_20(spec):
     for x, z in ((-54, 40), (-54, 84), (54, -40)):
         s.prop("St_Pylon_C", x, z, 0, col="trunk", force=True)
     group(s, 26, -46, 0, [("St_TeslaCoil_A", 0, 0, 0), (BOLT[0], 12, 4), (CHARGED[2], -10, 6)])
+    # (storm5) basalt crowns on the summit's rim, set in from the drop and sunk, so the plateau's skyline breaks into
+    # columns of varying height instead of the square block the review saw (item 8); kept off the gate, the path, the
+    # vista and the props (s.prop checks), with a foot slab each
+    crowns = [("W", -56, z) for z in range(-46, 182, 18)] + [("N", x, -56) for x in range(-40, 44, 18)] + \
+             [("E", 56, z) for z in range(-46, 182, 18)] + [("S", x, 184) for x in range(-44, 48, 18)]
+    for n, (e, x, z) in enumerate(crowns):
+        dx, dz = EDGES[e]
+        k = f"St_BasaltCrown_{(24, 16)[n % 2]}_{'ABC'[n % 3]}"
+        # Stage.free assumes one 128 cell (|x|, |z| <= 52): the summit spans two, so check the rest by hand
+        if (any(math.hypot(x - ox, z - oz) < 9 + orr for ox, oz, orr in s.occ + s.keep)
+                or any(x + 9 > x0 and x - 9 < x1 and z + 9 > z0 and z - 9 < z1 for x0, z0, x1, z1 in s.rects)
+                or s.in_vista(x, z, 9) or not s.kit_ok(k)):
+            continue
+        s.prop(k, x, z, yaw_for((0, -1), (dx, dz)), col="foot", y=-float(4 + 3 * (n % 3)), r=8, force=True)
     s.scatter(ROCKS + ROCK_L, 6, region=(-52, -52, 52, 52), spacing=3, col="foot")
     s.scatter(WISP + CHARGED, 4, region=(-52, -52, 52, 52), spacing=3, solid=False)
     line_path(s)
@@ -894,6 +950,40 @@ def __getattr__(name):
     raise AttributeError(name)
 
 
+def crown_massif(s: Stage) -> int:
+    """(storm5) Basalt crowns along every massif quarter edge that drops 8 or more: two clusters of columns a side,
+    set back 1 to 6 from the edge and sunk 4 to 12, so the flat block tops end in a broken columnar skyline of
+    varying height instead of a ruler line (review pass 5 item 8). Returns pieces added."""
+    spec, L = s.spec, s.levels
+    rng = s.rng
+
+    def level(cell, qi, qj):
+        if cell == s.cell:
+            return float(L[qi * 4][qj * 4])
+        if cell in spec.massif_levels:
+            return float(spec.massif_levels[cell][qi * 4][qj * 4])
+        return -1e9 if spec.cell_kind(cell) == "outer" else float(spec.cell_floor(cell))
+
+    n = 0
+    for qi in (0, 1):
+        for qj in (0, 1):
+            top = float(L[qi * 4][qj * 4])
+            cx, cz = -32 + 64 * qi, -32 + 64 * qj
+            for di, dj in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                ni, nj = qi + di, qj + dj
+                if top - level((s.cell[0] + ni // 2, s.cell[1] + nj // 2), ni % 2, nj % 2) < 8:
+                    continue
+                yaw = yaw_for((0, -1), (di, dj))
+                for t in (float(rng.uniform(-24, -10)), float(rng.uniform(8, 22))):
+                    k = f"St_BasaltCrown_{(16, 24)[int(rng.integers(2))]}_{'ABC'[n % 3]}"
+                    back = float(rng.uniform(1, 6)) + 6
+                    x = cx + di * (32 - back) + (0 if di else t)
+                    z = cz + dj * (32 - back) + (0 if dj else t)
+                    s.add(k, x, top - float(rng.uniform(4, 12)) - s.floor, z, yaw, cls="massif_chip")
+                    n += 1
+    return n
+
+
 def massif(s: Stage):
     """Massif cell: 2 x 2 storm masses (64 studs) at the quarter levels, cliffs up to higher neighbours, then slate
     spires, dead trees and a crackling pylon on the wet slate."""
@@ -905,8 +995,13 @@ def massif(s: Stage):
             hb = th_["massif_border"]["high"]
             k = th_["massif_mass"]["high"][(qi + 2 * qj + s.cell[0]) % 2]
             s.add(k, -32 + 64 * qi, top - hb - s.floor, -32 + 64 * qj, 90 * ((qi * 3 + qj + s.cell[1]) % 4), solid=True, cls="massif")
+    # (storm5) the inner walls between massif quarters and up to higher cells: basalt cliffs like the stages'
+    s.theme = dict(th_, exterior=WALL_EXT)
     for e in "NSWE":
         s.wall(e)
+    rim_rock(s)
+    s.theme = th_
+    crown_massif(s)
     pool = ["N_Tree_Dead_A", "St_SlateSpire_A", "N_Tree_Dead_B", "St_SlateSpire_C", "N_Rock_L_A", "St_Pylon_C"]
     n = 0
     for _ in range(80):
