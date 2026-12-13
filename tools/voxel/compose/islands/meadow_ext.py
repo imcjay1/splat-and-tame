@@ -604,9 +604,7 @@ def break_rim_lips(pieces) -> list:
 
 # (pass 5, review item 10) mist clouds round the tapered ends of the falls seen from the hub and Sugar Shelf, island-
 # local; shell pieces (role underside, drawn with the far mesh, not baked into it)
-MISTS = [("K_Cloud_M_A", 588, -62, 616),       # Cloudberry Spring, down the cove (Meadow_15)
-         ("K_Cloud_M_E", 652, -35, 488),       # Meadow_14's east rim fall
-         ("K_Cloud_M_A", 496, -65, 664)]       # Meadow_16's south fall
+MISTS: list = []   # (meadow5c) the three mist clouds read as solid voxel clouds stuck to the cliff in Studio: gone
 
 
 def finish_shell(spec, sh):
@@ -930,6 +928,16 @@ def south_east(spec, sh, ext):
     H, top = exterior.lobe_fit(ext, bottom, f15, sh.core_top)
     under(ext["under_rim"].format(h=H, v="B"), x0 - 28, top - H, (z0 + z1) / 2, yaw_for((0, -1), (1, 0)))
     under(ext["under_rim"].format(h=H, v="C"), (x0 + x1) / 2, top - H, z0 - 28, yaw_for((0, -1), (0, 1)))
+    # (meadow5c) under Meadow_16's stepped south rim the deep body showed navy through a cave at bridge level: lobes
+    # hang from the rim's lower course, 28 in from the face (as under_layout), so the face reads as lit rock down to
+    # well under the bridge deck
+    # under the stepped run's lower course (STEP out from the face): an H16 course carries that face on down toward
+    # bridge level, then lobes hang from it, so no overhang or cave is left at the landing
+    for lx, fl in ((416, f16), (480, f16), (544, f15)):
+        tp = fl + south_drop(lx) - 0.5 - 48
+        v = ("A", "C")[lx // 64 % 2]
+        rim(ext["cliff"].format(w=64, h=16, v=v), lx, tp - 16, 640 + STEP - 2, 180)
+        under(ext["under_rim"].format(h=72, v=v), lx, tp - 16 - 72, 640 + STEP - 28, yaw_for((0, -1), (0, 1)))
     sh.pieces += add
     return len(add)
 
@@ -976,8 +984,12 @@ def rim_only(mod, spec) -> dict:
         build_shell(mod, spec, getattr(mod, "ISLAND_EXTRA", None))
     finally:
         shell_mod.Shell.write = orig
-    keep = [p for p in cur["pieces"] if not rim_owned(p)]
-    new = [p for p in got["pieces"] if rim_owned(p) and not in_south_east(p)]
+    def mist(p):  # the shell's mist clouds (MISTS) come from the composed shell, like the rim
+        return p.get("role") == "underside" and p["kit"].startswith("K_Cloud")
+    def landing_frag(p):  # (meadow5c) the big fragment below the landing pays for the plinth under Meadow_16
+        return p["kit"] == "T_Rock_Fragment_L_B" and abs(p["p"][0] - 538) < 2 and abs(p["p"][2] - 736) < 2
+    keep = [p for p in cur["pieces"] if not rim_owned(p) and not mist(p) and not landing_frag(p)]
+    new = [p for p in got["pieces"] if (rim_owned(p) and not in_south_east(p)) or mist(p)]
     cur["pieces"] = keep + new
     # the kept fragments clear the new rim art by 40 (review pass 3 item 15)
     moved = exterior.push_fragments(cur["pieces"], exterior.BASE["fragment_clear"], 5 * CELL)

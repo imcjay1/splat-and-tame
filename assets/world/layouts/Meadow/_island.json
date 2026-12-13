@@ -171,17 +171,6 @@
    "role": "underside"
   },
   {
-   "kit": "T_Rock_Fragment_L_B",
-   "p": [
-    538,
-    -62.5,
-    736
-   ],
-   "yaw": 270,
-   "solid": false,
-   "role": "underside"
-  },
-  {
    "kit": "T_Rock_Fragment_M_A",
    "p": [
     94,
@@ -2489,44 +2478,6 @@
    ]
   },
   {
-   "kit": "K_Cloud_M_A",
-   "p": [
-    588,
-    -62.0,
-    616
-   ],
-   "yaw": 0,
-   "solid": false,
-   "role": "underside"
-  },
-  {
-   "kit": "K_Cloud_M_E",
-   "p": [
-    652.05,
-    -35.1,
-    487.95
-   ],
-   "yaw": 0,
-   "solid": false,
-   "role": "underside",
-   "nudge": [
-    0.05,
-    -0.1,
-    -0.05
-   ]
-  },
-  {
-   "kit": "K_Cloud_M_A",
-   "p": [
-    496,
-    -65.0,
-    664
-   ],
-   "yaw": 0,
-   "solid": false,
-   "role": "underside"
-  },
-  {
    "kit": "T_Ground_Flat_C",
    "p": [
     424,
@@ -4619,6 +4570,92 @@
     0.05,
     0.0,
     0.0
+   ]
+  },
+  {
+   "kit": "T_Rock_Cliff_64_H16_A",
+   "p": [
+    416,
+    10.5,
+    654
+   ],
+   "yaw": 180,
+   "solid": false,
+   "role": "bluff"
+  },
+  {
+   "kit": "T_Rock_UnderRim_64_H72_A",
+   "p": [
+    415.95,
+    -61.4,
+    627.9
+   ],
+   "yaw": 180,
+   "solid": false,
+   "role": "underside",
+   "nudge": [
+    -0.05,
+    0.1,
+    -0.1
+   ]
+  },
+  {
+   "kit": "T_Rock_Cliff_64_H16_C",
+   "p": [
+    479.95,
+    2.5,
+    653.95
+   ],
+   "yaw": 180,
+   "solid": false,
+   "role": "bluff",
+   "nudge": [
+    -0.05,
+    0.0,
+    -0.05
+   ]
+  },
+  {
+   "kit": "T_Rock_UnderRim_64_H72_C",
+   "p": [
+    480.05,
+    -69.45,
+    627.9
+   ],
+   "yaw": 180,
+   "solid": false,
+   "role": "underside",
+   "nudge": [
+    0.05,
+    0.05,
+    -0.1
+   ]
+  },
+  {
+   "kit": "T_Rock_Cliff_64_H16_A",
+   "p": [
+    544,
+    -2.5,
+    654
+   ],
+   "yaw": 180,
+   "solid": false,
+   "role": "bluff"
+  },
+  {
+   "kit": "T_Rock_UnderRim_64_H72_A",
+   "p": [
+    544.05,
+    -74.45,
+    627.9
+   ],
+   "yaw": 180,
+   "solid": false,
+   "role": "underside",
+   "nudge": [
+    0.05,
+    0.05,
+    -0.1
    ]
   }
  ]
