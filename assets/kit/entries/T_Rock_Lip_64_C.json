@@ -40,6 +40,7 @@
     "meadow_c",
     "meadow_db",
     "meadow_e",
+    "meadow_eb",
     "storm_c"
   ],
   "voxelSize": 0.5,
@@ -113,8 +114,8 @@
   },
   "timings": {
     "build": 0.002,
-    "mesh": 0.003,
-    "bake": 0.0,
+    "mesh": 0.006,
+    "bake": 0.055,
     "render": 0.0
   }
 }
