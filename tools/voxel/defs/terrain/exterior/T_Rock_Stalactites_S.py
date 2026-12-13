@@ -5,7 +5,7 @@ import _exterior as X
 
 META = {
     "name": "T_Rock_Stalactites_S", "category": "cliff", "tags": ["terrain", "underside", "exterior", "floating"], "island": "any", "palettes": X.PAL4,
-    "voxel": 1.0, "size": (16, 24, 16), "variants": {"A": {}, "B": {}, "C": {}}, "budget": 500,
+    "voxel": 1.0, "size": (16, 24, 16), "variants": {"A": {}, "B": {}, "C": {}}, "budget": 600,
     "texture": "unique", "collision": "none",
     "closed": ["+y"],
 }

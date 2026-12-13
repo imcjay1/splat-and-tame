@@ -74,3 +74,23 @@ def island_sheet(spec: IslandSpec, out, info=None, title=None, views=None, cols=
     S = S.resize((2048, int(S.height * 2048 / W)), Image.LANCZOS)
     S.quantize(colors=256, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE).save(out, optimize=True)
     print(out, S.size)
+
+
+# Exterior review (rock1 kit): the island's rim and underside from the places players see them. Island-local frame;
+# the hub sits south of every island (world origin), so "hub" looks north from the hub's north edge at plaza height.
+EXTERIOR_VIEWS = {
+    "side": ((-420, 60, 900), (320, -40, 320), 50, "side, from the south-west at rim height"),
+    "below": ((900, -420, 1000), (320, -60, 320), 55, "from below the south-east (glide paths)"),
+    "hub": ((330, 26, 820), (330, 0, 480), 70, "from the hub (plaza north edge, eye 26 up)"),
+    "corner": ((-150, 20, 790), (60, -20, 580), 55, "the south-west corner, rim and underside"),
+}
+
+
+def exterior_views(spec: IslandSpec, prefix: str, views=None, size=(1600, 900)):
+    """<prefix>_<view>.png for each view (EXTERIOR_VIEWS by default), labelled."""
+    items = island_items(spec)
+    for name, (eye, tgt, fov, cap) in (views or EXTERIOR_VIEWS).items():
+        img = render(items, np.array(eye, float), np.array(tgt, float), size=size, fov=fov)
+        label(img, f"{spec.island}: {cap}")
+        img.save(f"{prefix}_{name}.png", optimize=True)
+        print(f"{prefix}_{name}.png")

@@ -1,0 +1,145 @@
+{
+  "name": "T_Rock_UnderHangStorm_B",
+  "kitId": "T_Rock_UnderHangStorm_B",
+  "def": "tools/voxel/defs/terrain/exterior/T_Rock_UnderHangStorm.py",
+  "variant": "B",
+  "group": "terrain",
+  "category": "cliff",
+  "example": false,
+  "tier": "S",
+  "texture": "unique",
+  "textureReason": "META['texture']",
+  "sharedTris": null,
+  "tags": [
+    "terrain",
+    "underside",
+    "exterior",
+    "decor",
+    "floating"
+  ],
+  "solid": false,
+  "island": "storm",
+  "palettes": [
+    "storm_a",
+    "storm_ab",
+    "storm_b",
+    "storm_bb",
+    "storm_c",
+    "storm_cb",
+    "storm_d",
+    "storm_db",
+    "storm_e",
+    "storm_eb"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    32,
+    48,
+    32
+  ],
+  "span": 48,
+  "footprintStuds": [
+    16.0,
+    24.0,
+    16.0
+  ],
+  "meshSizeStuds": [
+    14.0,
+    22.5,
+    14.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -12.75,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [
+    "+y"
+  ],
+  "tris": 400,
+  "budget": 1500,
+  "overBudget": false,
+  "voxelCount": 2520,
+  "roles": [
+    "glass",
+    "glass.light",
+    "rock.dark",
+    "rock.shade",
+    "stone.dark"
+  ],
+  "atlas": {
+    "width": 512,
+    "height": 256,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "T_Rock_UnderHangStorm_B",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 400,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        14.0,
+        22.5,
+        14.0
+      ],
+      "centre": [
+        0.0,
+        12.75,
+        0.0
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [],
+  "collisionMode": "none",
+  "collisionLimit": 12,
+  "geometryHash": "c2012b238d89e704",
+  "glbHash": "079662db480762b1",
+  "textureHash": {
+    "storm_a": "218caf9b7f4aaaf9",
+    "storm_ab": "218caf9b7f4aaaf9",
+    "storm_b": "de96a0a4cd096994",
+    "storm_bb": "de96a0a4cd096994",
+    "storm_c": "b8303c2264e7ceab",
+    "storm_cb": "b8303c2264e7ceab",
+    "storm_d": "2d136b59d54cfd82",
+    "storm_db": "2d136b59d54cfd82",
+    "storm_e": "d8f1b3d1e69e3983",
+    "storm_eb": "d8f1b3d1e69e3983"
+  },
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/T_Rock_UnderHangStorm_B.glb",
+    "texture:storm_a": "assets/kit/textures/T_Rock_UnderHangStorm_B__storm_a.png",
+    "texture:storm_ab": "assets/kit/textures/T_Rock_UnderHangStorm_B__storm_ab.png",
+    "texture:storm_b": "assets/kit/textures/T_Rock_UnderHangStorm_B__storm_b.png",
+    "texture:storm_bb": "assets/kit/textures/T_Rock_UnderHangStorm_B__storm_bb.png",
+    "texture:storm_c": "assets/kit/textures/T_Rock_UnderHangStorm_B__storm_c.png",
+    "texture:storm_cb": "assets/kit/textures/T_Rock_UnderHangStorm_B__storm_cb.png",
+    "texture:storm_d": "assets/kit/textures/T_Rock_UnderHangStorm_B__storm_d.png",
+    "texture:storm_db": "assets/kit/textures/T_Rock_UnderHangStorm_B__storm_db.png",
+    "texture:storm_e": "assets/kit/textures/T_Rock_UnderHangStorm_B__storm_e.png",
+    "texture:storm_eb": "assets/kit/textures/T_Rock_UnderHangStorm_B__storm_eb.png",
+    "preview:storm_a": "assets/kit/previews/T_Rock_UnderHangStorm_B__storm_a.png",
+    "preview:storm_ab": "assets/kit/previews/T_Rock_UnderHangStorm_B__storm_ab.png",
+    "preview:storm_b": "assets/kit/previews/T_Rock_UnderHangStorm_B__storm_b.png",
+    "preview:storm_bb": "assets/kit/previews/T_Rock_UnderHangStorm_B__storm_bb.png",
+    "preview:storm_c": "assets/kit/previews/T_Rock_UnderHangStorm_B__storm_c.png",
+    "preview:storm_cb": "assets/kit/previews/T_Rock_UnderHangStorm_B__storm_cb.png",
+    "preview:storm_d": "assets/kit/previews/T_Rock_UnderHangStorm_B__storm_d.png",
+    "preview:storm_db": "assets/kit/previews/T_Rock_UnderHangStorm_B__storm_db.png",
+    "preview:storm_e": "assets/kit/previews/T_Rock_UnderHangStorm_B__storm_e.png",
+    "preview:storm_eb": "assets/kit/previews/T_Rock_UnderHangStorm_B__storm_eb.png"
+  },
+  "timings": {
+    "build": 0.001,
+    "mesh": 0.004,
+    "bake": 0.121,
+    "render": 0.346
+  }
+}

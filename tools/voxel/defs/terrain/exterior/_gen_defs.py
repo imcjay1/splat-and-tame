@@ -32,7 +32,7 @@ def fam_pals(f):
 
 CLIFF_TRIS = {8: 700, 16: 1100, 24: 1500, 32: 1900, 48: 2600}
 for H in (8, 16, 24, 32, 48):
-    for W in (16, 32, 64):
+    for W in (8, 16, 32, 64):
         DEFS.append(dict(
             name=f"T_Rock_Cliff_{W}_H{H}",
             doc=f"Rim cliff, {W} wide, {H} high (exterior kit, see _exterior.py): an irregular face with buttresses, "
@@ -52,19 +52,19 @@ for H in (8, 16, 24, 32, 48):
             f"straights attach 16 studs from it).",
         tags='["terrain", "cliff", "exterior", "corner"]', voxel=1.0, size=(28, H, 28), variants=ABC,
         budget=int(CLIFF_TRIS[H] * 0.75) + 200, extra="", call='X.build_rim_cliff(g, ctx, "in")'))
-for W in (16, 32, 64):
+for W in (8, 16, 32, 64):
     DEFS.append(dict(
         name=f"T_Rock_Lip_{W}",
         doc=f"Turf lip, {W} wide (0.5-stud tier): a mat over the ground edge and a roll overhanging the cliff by 1.5 to 3 "
             f"studs with drips. Top 6 above the pivot: place at floor - 5.5.",
-        tags='["terrain", "rim", "exterior", "lip"]', voxel=0.5, size=(2 * W, 12, 12), variants=ABC,
+        tags='["terrain", "rim", "exterior", "lip", "floating"]', voxel=0.5, size=(2 * W, 12, 12), variants=ABC,
         budget=300 + 12 * W, extra="", call='X.build_lip(g, ctx, "straight")'))
 DEFS.append(dict(name="T_Rock_LipOut", doc="Turf lip for T_Rock_CornerOut_*: follows its rounded bulge.",
-                 tags='["terrain", "rim", "exterior", "lip", "corner"]', voxel=0.5, size=(48, 12, 48), variants=ABC,
-                 budget=900, extra="", call='X.build_lip(g, ctx, "out")'))
+                 tags='["terrain", "rim", "exterior", "lip", "corner", "floating"]', voxel=0.5, size=(48, 12, 48), variants=ABC,
+                 budget=1150, extra="", call='X.build_lip(g, ctx, "out")'))
 DEFS.append(dict(name="T_Rock_LipIn", doc="Turf lip for T_Rock_CornerIn_*: follows its fillet.",
-                 tags='["terrain", "rim", "exterior", "lip", "corner"]', voxel=0.5, size=(56, 12, 56), variants=ABC,
-                 budget=900, extra="", call='X.build_lip(g, ctx, "in")'))
+                 tags='["terrain", "rim", "exterior", "lip", "corner", "floating"]', voxel=0.5, size=(56, 12, 56), variants=ABC,
+                 budget=1150, extra="", call='X.build_lip(g, ctx, "in")'))
 for H in (48, 72, 96, 120):
     DEFS.append(dict(
         name=f"T_Rock_UnderRim_64_H{H}",
@@ -96,7 +96,7 @@ for size, (W, H) in (("S", (16, 24)), ("M", (28, 44))):
         name=f"T_Rock_Stalactites_{size}",
         doc=f"Stalactite cluster {size}: a cap that tucks into the surface above and 4 to 8 hanging cones.",
         tags='["terrain", "underside", "exterior", "floating"]', voxel=1.0, size=(W, H, W), variants=ABC,
-        budget=500 if size == "S" else 1600, extra='\n    "closed": ["+y"],', call='X.build_stalactites(g, ctx)'))
+        budget=600 if size == "S" else 1800, extra='\n    "closed": ["+y"],', call='X.build_stalactites(g, ctx)'))
 for size, (W, H) in (("S", (8, 10)), ("M", (16, 18)), ("L", (24, 28))):
     DEFS.append(dict(
         name=f"T_Rock_Fragment_{size}",

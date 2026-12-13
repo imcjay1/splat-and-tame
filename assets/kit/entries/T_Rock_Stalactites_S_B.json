@@ -1,0 +1,124 @@
+{
+  "name": "T_Rock_Stalactites_S_B",
+  "kitId": "T_Rock_Stalactites_S_B",
+  "def": "tools/voxel/defs/terrain/exterior/T_Rock_Stalactites_S.py",
+  "variant": "B",
+  "group": "terrain",
+  "category": "cliff",
+  "example": false,
+  "tier": "T",
+  "texture": "unique",
+  "textureReason": "META['texture']",
+  "sharedTris": null,
+  "tags": [
+    "terrain",
+    "underside",
+    "exterior",
+    "floating"
+  ],
+  "solid": false,
+  "island": "any",
+  "palettes": [
+    "meadow",
+    "candy",
+    "crystal",
+    "storm"
+  ],
+  "voxelSize": 1.0,
+  "voxels": [
+    16,
+    24,
+    16
+  ],
+  "span": 24,
+  "footprintStuds": [
+    16.0,
+    24.0,
+    16.0
+  ],
+  "meshSizeStuds": [
+    14.0,
+    23.0,
+    14.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -12.5,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [
+    "+y"
+  ],
+  "tris": 414,
+  "budget": 600,
+  "overBudget": false,
+  "voxelCount": 991,
+  "roles": [
+    "rock",
+    "rock.dark",
+    "rock.light",
+    "rock.shade",
+    "soil",
+    "soil.light",
+    "soil.shade",
+    "stone",
+    "stone.light"
+  ],
+  "atlas": {
+    "width": 256,
+    "height": 128,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "T_Rock_Stalactites_S_B",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 414,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        14.0,
+        23.0,
+        14.0
+      ],
+      "centre": [
+        0.0,
+        12.5,
+        0.0
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [],
+  "collisionMode": "none",
+  "collisionLimit": 12,
+  "geometryHash": "d0854b946cc9ce0e",
+  "glbHash": "ff050f272072c53e",
+  "textureHash": {
+    "meadow": "d2f4ee041c486497",
+    "candy": "656a90b3a2c686b5",
+    "crystal": "53b3389f8162dcea",
+    "storm": "f6bf2148d592a093"
+  },
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/T_Rock_Stalactites_S_B.glb",
+    "texture:meadow": "assets/kit/textures/T_Rock_Stalactites_S_B__meadow.png",
+    "texture:candy": "assets/kit/textures/T_Rock_Stalactites_S_B__candy.png",
+    "texture:crystal": "assets/kit/textures/T_Rock_Stalactites_S_B__crystal.png",
+    "texture:storm": "assets/kit/textures/T_Rock_Stalactites_S_B__storm.png",
+    "preview:meadow": "assets/kit/previews/T_Rock_Stalactites_S_B__meadow.png",
+    "preview:candy": "assets/kit/previews/T_Rock_Stalactites_S_B__candy.png",
+    "preview:crystal": "assets/kit/previews/T_Rock_Stalactites_S_B__crystal.png",
+    "preview:storm": "assets/kit/previews/T_Rock_Stalactites_S_B__storm.png"
+  },
+  "timings": {
+    "build": 0.002,
+    "mesh": 0.001,
+    "bake": 0.036,
+    "render": 0.145
+  }
+}

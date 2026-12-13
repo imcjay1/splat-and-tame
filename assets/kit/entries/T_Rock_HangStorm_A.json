@@ -1,0 +1,143 @@
+{
+  "name": "T_Rock_HangStorm_A",
+  "kitId": "T_Rock_HangStorm_A",
+  "def": "tools/voxel/defs/terrain/exterior/T_Rock_HangStorm.py",
+  "variant": "A",
+  "group": "terrain",
+  "category": "cliff",
+  "example": false,
+  "tier": "S",
+  "texture": "unique",
+  "textureReason": "META['texture']",
+  "sharedTris": null,
+  "tags": [
+    "terrain",
+    "exterior",
+    "decor",
+    "floating"
+  ],
+  "solid": false,
+  "island": "storm",
+  "palettes": [
+    "storm_a",
+    "storm_ab",
+    "storm_b",
+    "storm_bb",
+    "storm_c",
+    "storm_cb",
+    "storm_d",
+    "storm_db",
+    "storm_e",
+    "storm_eb"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    32,
+    28,
+    6
+  ],
+  "span": 32,
+  "footprintStuds": [
+    16.0,
+    14.0,
+    3.0
+  ],
+  "meshSizeStuds": [
+    16.0,
+    10.0,
+    2.5
+  ],
+  "pivotOffset": [
+    -0.0,
+    -9.0,
+    -0.25
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 128,
+  "budget": 700,
+  "overBudget": false,
+  "voxelCount": 387,
+  "roles": [
+    "glass",
+    "glass.light",
+    "leaf",
+    "rock.dark",
+    "rock.shade",
+    "stone.dark"
+  ],
+  "atlas": {
+    "width": 256,
+    "height": 256,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "T_Rock_HangStorm_A",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 128,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        16.0,
+        10.0,
+        2.5
+      ],
+      "centre": [
+        0.0,
+        9.0,
+        0.25
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [],
+  "collisionMode": "none",
+  "collisionLimit": 12,
+  "geometryHash": "acba3fe22337546a",
+  "glbHash": "0c296026667370bf",
+  "textureHash": {
+    "storm_a": "57543fc4b6d6cefb",
+    "storm_ab": "8ed806a512669ba6",
+    "storm_b": "b0da67cf2cbe7aa7",
+    "storm_bb": "18cbad90869ce24d",
+    "storm_c": "7024dfb9bbd4eb29",
+    "storm_cb": "f48ed32da5d7ae9c",
+    "storm_d": "b9d368ed5e1ea5f4",
+    "storm_db": "626de3c12357ec2f",
+    "storm_e": "94d6fdd5b3701fdc",
+    "storm_eb": "d7368f41415a0bbb"
+  },
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/T_Rock_HangStorm_A.glb",
+    "texture:storm_a": "assets/kit/textures/T_Rock_HangStorm_A__storm_a.png",
+    "texture:storm_ab": "assets/kit/textures/T_Rock_HangStorm_A__storm_ab.png",
+    "texture:storm_b": "assets/kit/textures/T_Rock_HangStorm_A__storm_b.png",
+    "texture:storm_bb": "assets/kit/textures/T_Rock_HangStorm_A__storm_bb.png",
+    "texture:storm_c": "assets/kit/textures/T_Rock_HangStorm_A__storm_c.png",
+    "texture:storm_cb": "assets/kit/textures/T_Rock_HangStorm_A__storm_cb.png",
+    "texture:storm_d": "assets/kit/textures/T_Rock_HangStorm_A__storm_d.png",
+    "texture:storm_db": "assets/kit/textures/T_Rock_HangStorm_A__storm_db.png",
+    "texture:storm_e": "assets/kit/textures/T_Rock_HangStorm_A__storm_e.png",
+    "texture:storm_eb": "assets/kit/textures/T_Rock_HangStorm_A__storm_eb.png",
+    "preview:storm_a": "assets/kit/previews/T_Rock_HangStorm_A__storm_a.png",
+    "preview:storm_ab": "assets/kit/previews/T_Rock_HangStorm_A__storm_ab.png",
+    "preview:storm_b": "assets/kit/previews/T_Rock_HangStorm_A__storm_b.png",
+    "preview:storm_bb": "assets/kit/previews/T_Rock_HangStorm_A__storm_bb.png",
+    "preview:storm_c": "assets/kit/previews/T_Rock_HangStorm_A__storm_c.png",
+    "preview:storm_cb": "assets/kit/previews/T_Rock_HangStorm_A__storm_cb.png",
+    "preview:storm_d": "assets/kit/previews/T_Rock_HangStorm_A__storm_d.png",
+    "preview:storm_db": "assets/kit/previews/T_Rock_HangStorm_A__storm_db.png",
+    "preview:storm_e": "assets/kit/previews/T_Rock_HangStorm_A__storm_e.png",
+    "preview:storm_eb": "assets/kit/previews/T_Rock_HangStorm_A__storm_eb.png"
+  },
+  "timings": {
+    "build": 0.001,
+    "mesh": 0.001,
+    "bake": 0.044,
+    "render": 0.3
+  }
+}

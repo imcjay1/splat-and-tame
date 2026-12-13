@@ -496,31 +496,45 @@ class Stage:
         no neighbour repeats), stacked in courses with the top 0.5 under the upper floor, face plane on the cell
         boundary (buttresses jut up to 8 studs into this stage), and a turf lip on the upper edge. One slab per run,
         8 deep, so the jut zone is solid."""
-        from .exterior import NoRepeat, partition, wall_courses, JUT, BACK
+        from .exterior import NoRepeat, partition, wall_courses, JUT, BACK, LIP_DROP
         dx, dz = EDGES[e]
         yaw = yaw_for((0, -1), (-dx, -dz))
         if not hasattr(self, "_rock_pick"):
             self._rock_pick = NoRepeat(self.rng)
             self._lip_pick = NoRepeat(self.rng)
+            # a stage uses two of the three variants (seeded): enough for no neighbour repeats, and it keeps the
+            # stage under its unique-mesh budget (world_spec 2.7)
+            vs = list(ext["variants"])
+            n = int(ext.get("wall_variants", 1))
+            self._rock_ext = dict(ext, variants=[vs[i] for i in sorted(self.rng.choice(len(vs), min(n, len(vs)),
+                                                                                         replace=False))])
+        ext = self._rock_ext
+        # merge touching or overlapping 16-stud segments into runs (a gate or fall slot shifts its neighbours by 8,
+        # so they overlap); a run of another height starts where the previous ends. Runs stay inside the edge, so
+        # they never overlap the next stage's wall. Lengths come out in multiples of 8 (partition() adds an 8).
         runs = []
         for a, r, b in segs:
-            if runs and abs(runs[-1][1] - (a - 8)) < 0.5 and runs[-1][2] == r and runs[-1][3] == b:
-                runs[-1][1] = a + 8
-            else:
-                runs.append([a - 8, a + 8, r, b])
+            lo, hi = max(a - 8, -HALF), min(a + 8, HALF)
+            if runs and lo <= runs[-1][1] + 0.5 and runs[-1][2] == r and runs[-1][3] == b:
+                runs[-1][1] = max(runs[-1][1], hi)
+                continue
+            if runs:
+                lo = max(lo, runs[-1][1])
+            if hi - lo >= 8:
+                runs.append([lo, hi, r, b])
         inward = np.array([dx, dz], float)        # from this (lower) stage toward the higher neighbour
         for lo, hi, r, b in runs:
             courses = wall_courses(r, ext["heights"], self.theme["max_sink"])
             a = lo
-            for w, v in partition(int(round(hi - lo)), ext, self._rock_pick):
+            for w, v in partition(int(round(hi - lo)), ext, self._rock_pick, ext.get("wall_widths")):
                 mid = a + w / 2
                 bp = np.array([dx * HALF, mid]) if dx else np.array([mid, dz * HALF])
                 p = bp + inward * (BACK - (BACK + JUT) / 2)
                 for hgt, ly in courses:
                     self.add(ext["cliff"].format(w=w, h=hgt, v=v), p[0], b - self.floor + ly, p[1], yaw, cls="border")
-                lw, lv = self._lip_pick.pick([(w, x) for x in ext["variants"]])
+                lw, lv = w, v
                 lp = bp + inward * 1.0
-                self.add(ext["lip"].format(w=lw, v=lv), lp[0], b + r - 5.5 - self.floor, lp[1], yaw, cls="border")
+                self.add(ext["lip"].format(w=lw, v=lv), lp[0], b + r - LIP_DROP - self.floor, lp[1], yaw, cls="border")
                 a += w
             c_al, l_al = (lo + hi) / 2, hi - lo
             y0 = b - self.floor
@@ -570,6 +584,9 @@ class Stage:
                         self.stairs(e, nf - self.floor)
         if self.st.get("prev"):
             self.gate_arch(self.prev_edge)
+        from .exterior import ext_of
+        if drop == "parapet" and ext_of(self.theme):
+            drop = None  # exterior kit: the lower stage's rock wall carries a turf lip on this edge instead
         if drop:
             self.drop_edges(drop, gaps=drop_gaps)
         self.gate_funcs()

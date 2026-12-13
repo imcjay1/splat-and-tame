@@ -4,7 +4,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import _exterior as X
 
 META = {
-    "name": "T_Rock_Lip_16", "category": "cliff", "tags": ["terrain", "rim", "exterior", "lip"], "island": "any", "palettes": X.PAL4,
+    "name": "T_Rock_Lip_16", "category": "cliff", "tags": ["terrain", "rim", "exterior", "lip", "floating"], "island": "any", "palettes": X.PAL4,
     "voxel": 0.5, "size": (32, 12, 12), "variants": {"A": {}, "B": {}, "C": {}}, "budget": 492,
     "texture": "unique", "collision": "none",
 }

@@ -95,6 +95,11 @@ def main():
     ap.add_argument("--no-validate", action="store_true")
     ap.add_argument("--review", default=None)
     ap.add_argument("--views", default=None)
+    ap.add_argument("--exterior", default=None,
+                    help="try the rock1 exterior kit on an island that has not opted in: a family (meadow, candy, "
+                         "crystal, storm); writes the layouts like any run")
+    ap.add_argument("--exterior-views", default=None,
+                    help="write <prefix>_side.png, _below.png and _hub.png exterior review renders")
     a = ap.parse_args()
     if a.island.lower() == "hub":
         from compose.islands import hub
@@ -104,6 +109,9 @@ def main():
             validate([os.path.join(os.path.dirname(HERE), "..", "..", "assets", "world", "layouts", "Hub", "hub.json")])
         return
     mod, spec = load_island(a.island)
+    if a.exterior:
+        from compose import exterior
+        spec.params["theme"] = dict(spec.params.get("theme") or {}, exterior=exterior.preset(a.exterior))
     ids = a.stages if a.stages else ([] if a.shell else spec.stage_ids)
     paths = build_stages(mod, spec, ids) if ids else []
     if a.shell or not a.stages:
@@ -112,6 +120,9 @@ def main():
     zfight.fix_island(spec.island)
     if paths and not a.no_validate:
         validate(paths)
+    if a.exterior_views:
+        from compose import sheets
+        sheets.exterior_views(spec, a.exterior_views)
     if a.views or a.review:
         from compose import sheets
         if a.views:

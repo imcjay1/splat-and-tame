@@ -397,6 +397,108 @@ a sliver where two pieces only touched, so it plans again with every conflict se
 written as `nudge` on the piece (Layout format). It is idempotent. Meadow's layouts have drifted from
 `compose/islands/meadow.py`, so they were fixed with `zfight.py --fix Meadow` on the JSON, not by re-composing.
 
+## Exterior kit (rock1): floating-island rims and undersides
+
+One premium exterior for all four islands (13 Dec 2026, Cameron: "very blocky around the outside", "under the islands
+... more rocky and island like"). Defs: `tools/voxel/defs/terrain/exterior/` (shapes in `_exterior.py`; the def files
+are written by `_gen_defs.py`, so change sizes or budgets there and rerun it). Composer: `compose/exterior.py`, opt-in.
+Every piece is T tier (1 stud) except lips and dressing (S tier), unique texture (strata, cracks, moss and rain
+stains are texture, not triangles), no collision (`"collision": "none"`: the layout's slabs and fall barriers do it).
+Shared pieces are skinned by the island palettes: `grass` is turf, pink icing, snow or storm turf; `rock` and `stone`
+the island's stone. Contact sheets: `assets/kit/previews/contact_rock1_<meadow|candy|crystal|storm>.png`.
+
+| Family | KitIds (variants) | Count | Triangles (typical) |
+| --- | --- | --- | --- |
+| Rim cliffs | `T_Rock_Cliff_<8,16,32,64>_H<8,16,24,32,48>` (A B C) | 60 | 64 x H48 850 to 1,200; 64 x H24 about 600 |
+| Outer corners | `T_Rock_CornerOut_H<h>` (A B C): a rounded bulge over the square corner | 15 | H48 about 900 |
+| Inner corners | `T_Rock_CornerIn_H<h>` (A B C): a filleted cove | 15 | H32 about 800 |
+| Turf lips | `T_Rock_Lip_<8,16,32,64>`, `T_Rock_LipOut`, `T_Rock_LipIn` (A B C) | 18 | 64-wide about 300; corners 600 to 1,000 |
+| Under-rim lobes | `T_Rock_UnderRim_64_H<48,72,96,120>`, `T_Rock_UnderRimOut_H<h>` (A B C) | 24 | 600 to 1,100 |
+| Core dome | `T_Rock_Core_<Centre,EdgeA,EdgeB,Corner>` (A B C), 128 x 128 cells | 12 | about 1,800 |
+| Hero pinnacles | `T_Rock_Pinnacle_<L,XL>` (A B C) | 6 | L 1,600 to 1,800; XL 3,400 to 4,300 |
+| Stalactite clusters | `T_Rock_Stalactites_<S,M>` (A B C) | 6 | S 300 to 500; M 1,200 to 1,600 |
+| Floating fragments | `T_Rock_Fragment_<S,M,L>` (A B) | 6 | 200 to 1,700 |
+| Rim dressing | `T_Rock_Hang<Roots,Drips,Icicles,Storm>` (A B), per family | 8 | 130 to 360 |
+| Underside dressing | `T_Rock_UnderHang<Roots,Drips,Crystals,Storm>` (A B), per family | 8 | 300 to 700 |
+
+Geometry contract (piece-local, front -Z, n = outward from the face plane):
+- Cliffs are 20 deep: the face plane is 8 behind the front (buttresses jut up to 8), rock runs 12 back. The composer puts
+  the plane on the cell boundary with the top 0.5 below the floor; columns more than 1 behind the plane stop 5 below
+  the top, under the 4-stud ground tiles, so no top is coplanar with a ground top. Ends are on the plane and open
+  (not `closed`), so a run of different heights stays closed. Stacked wall courses touch top to bottom (opposite
+  faces), never side by side. Variants: A buttresses, B strata overhangs, C caves and broken ledges.
+- Corners: CornerOut is a 24 box with the island corner 8 in from -X and -Z, CornerIn a 28 box with the inside corner
+  16 in; on both, straights attach 16 studs from the corner point.
+- Lips: top 1 stud above the floor (pivot y = floor - 5). The mat is half a stud thick over the ground (its underside
+  meets the ground tiles' half-stud hummocks face to face; nothing standing on the floor shares its plane), the roll
+  overhangs the face plane by 1.5 to 3 studs and hangs 2 down over the cliff top, drips run 0 to 4 studs.
+- Lobes hang from a rim cliff's bottom: 72 deep (n = +8 to -64), the top edge bulging 6 past and 10 behind the plane,
+  then sweeping in under the island to full depth at n = -64, where the core starts.
+- Core masses sample one island-wide inverted dome (40 deep at the core rim, 130 at the centre, below `core_top`) and
+  one rotation-symmetric relief field, so any variant turned into any cell meets its neighbours on the same surface.
+- Nothing hangs below `floor` (-255, inside Config.Islands bounds).
+
+### Using it on an island (island agents)
+
+1. Opt in through the theme: `PARAMS["theme"]["exterior"] = exterior.preset("<family>")` (`from compose import
+   exterior`). Every theme your recipes pass to `Stage(..., theme=...)` needs the same key, or those stages keep their
+   rim tiles under the new cliffs (Storm passes BASE and variants: add it there).
+2. What changes: `Stage.ground()` lays plain tiles to the cell edge on outer edges (the shell's cliffs and lips are
+   the rim); `Stage.wall()` builds rock-cliff walls with lips (each stage draws from one variant, widths 64 and 32,
+   fillers of 16 and 8, so runs never overlap); `borders()` drops parapets on drop edges (the lower stage's wall lip
+   is there); `cli.build_shell()` calls `Shell.exterior()` instead of `bluffs()` and `underside()`.
+3. `Shell.exterior()` lays, island-wide: rim cliffs and lips round every outer cell edge (seeded no-repeat picker:
+   never the same width and variant as either of the last two pieces), CornerOut or CornerIn wherever the perimeter
+   turns (convex, concave or straight-on, detected from the cells), a family hang under every few lips, a lobe under
+   every 64 studs of rim (corner lobes at convex corners), the 4 x 4 core dome, then 3 pinnacles near the centre,
+   stalactites and family dressing on the underside (placed on the real underside surface) and fragments round the
+   rim and under the island. Roles: rim pieces `bluff`, the rest `underside` (Persistent), as before.
+4. Knobs (override in `preset(family, **over)`): `bluff_height` [(floor at least, cliff height)], `n_pinnacles`,
+   `n_stalactites`, `n_fragments`, `n_under_hang`, `rim_hang_every`, `walls` (False keeps the island's own walls),
+   `wall_variants`, `wall_widths`, `keepout` [(x, z, r)] island-local columns kept free of fragments (the Puff
+   Bridge, glide lanes), `floor`. `preset(family, lite=True)` is about 15k triangles cheaper (cliffs at most H32,
+   fewer extras).
+5. Try it without touching the island module: `python3 tools/voxel/compose/cli.py Meadow --exterior meadow
+   --exterior-views /tmp/m` (writes the layouts like any run, then `<prefix>_side.png`, `_below.png`, `_hub.png` and
+   `_corner.png`). Rebuild the T_Rock pieces after writing layouts so their stage palettes are baked (validate_layout
+   `palettes`).
+6. Check: anything you placed on an outer edge within 8 studs outside the boundary (rim waterfalls at x = -66, sky
+   jetties, view platforms) now sits in the cliffs' jut zone: move it out to 9 or more, or accept rock around it.
+
+### Budgets (measured 13 Dec 2026, `--exterior` on today's layouts)
+
+Shell = bluff + underside + massif in `_island.json`. Today's shells: Meadow 206.5k, Candy 160.9k, Crystal 201.8k,
+Storm 149.1k, each with an 83.8k underside; the stages also carried about 30k of rim tiles each, which the exterior
+removes.
+
+| Island | Rim (cliffs, lips, corners, hangs) | Lobes + core | Extras | Shell, today -> exterior | Whole island (stages + shell) |
+| --- | --- | --- | --- | --- | --- |
+| Meadow | 69.2k | 58.1k | 20.6k | 206.5k -> 258.1k (+25%) | 750.5k -> 769.9k (+2.6%) |
+| Candy | 65.7k | 60.1k | 21.8k | 160.9k -> 201.3k (+25%) | 625.6k -> 658.3k (+5%) * |
+| Crystal | 66.0k | 59.6k | 15.6k | 201.8k -> 230.3k (+14%) | 686.5k -> 705.6k (+3%) * |
+| Storm, `lite=True, walls=False` | 58.8k | 61.8k | 13.2k | 149.1k -> 179.1k (+20%) | (+20% of shell) * |
+
+* Candy, Crystal and Storm rows are trial runs from earlier in the day (within about 2k of the final pieces). They pass their own stage themes, so the trial run left their stage rim tiles in: once they
+opt in properly the island totals drop by roughly the rim tiles. Plan per island: rim about 70k, underside about 60k,
+extras about 15 to 20k (the camera sees the rim from the hub and spawn, the underside from the glide paths; the core
+is in 4-stud plan blocks and 8-stud strata, the lobes in 4-stud blocks and 6-stud strata). Storm's shell is the
+tightest: use `lite=True` and keep its own St_BluffWall massif walls (`walls=False` in the shell theme).
+
+Z-fighting (Meadow trial, before the composer's fix): 1,976 coplanar overlaps island-wide, against 3,256 for today's
+Meadow; none of them are between two exterior pieces of the same run, lip and floor props, lips and ground tops, or
+stacked courses. The remainder are mostly older pieces (terraces over ground tiles) and stage walls meeting the
+massif masses' faces on the cell boundary; `zfight.fix_island` settles them to 0, as for every island.
+
+### Known limits of the exterior
+
+- A rim cell next to a much lower one shows its cliff and lobe end faces flat across the step (Meadow_16 over
+  Meadow_01, 75 studs): the composer has no step cap piece yet.
+- Seen straight on from rim height the lobes under high rim cells (floor 60 and up) still read as a tall striped
+  band; the strata are softer than the cliffs' but the profile is steep there.
+- Massif masses (`T_Massif_Mass_*`) keep their flat border walls where they rise above a neighbour; the rock walls
+  cover stage-to-stage and stage-to-massif rises only.
+- The preview renderer has no fog; Studio's haze will soften the underside's strata from far away.
+
 ## Known limits
 
 - T-junctions from greedy merging can show 1-pixel sparkles at some angles.

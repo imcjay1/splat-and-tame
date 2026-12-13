@@ -1,0 +1,142 @@
+{
+  "name": "T_Rock_HangRoots_A",
+  "kitId": "T_Rock_HangRoots_A",
+  "def": "tools/voxel/defs/terrain/exterior/T_Rock_HangRoots.py",
+  "variant": "A",
+  "group": "terrain",
+  "category": "cliff",
+  "example": false,
+  "tier": "S",
+  "texture": "unique",
+  "textureReason": "META['texture']",
+  "sharedTris": null,
+  "tags": [
+    "terrain",
+    "exterior",
+    "decor",
+    "floating"
+  ],
+  "solid": false,
+  "island": "meadow",
+  "palettes": [
+    "meadow_a",
+    "meadow_ab",
+    "meadow_b",
+    "meadow_bb",
+    "meadow_c",
+    "meadow_cb",
+    "meadow_d",
+    "meadow_db",
+    "meadow_e",
+    "meadow_eb"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    32,
+    28,
+    6
+  ],
+  "span": 32,
+  "footprintStuds": [
+    16.0,
+    14.0,
+    3.0
+  ],
+  "meshSizeStuds": [
+    16.0,
+    11.5,
+    2.5
+  ],
+  "pivotOffset": [
+    -0.0,
+    -8.25,
+    -0.25
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 254,
+  "budget": 700,
+  "overBudget": false,
+  "voxelCount": 422,
+  "roles": [
+    "bark",
+    "bark.dark",
+    "leaf",
+    "leaf.light",
+    "soil"
+  ],
+  "atlas": {
+    "width": 256,
+    "height": 256,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "T_Rock_HangRoots_A",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 254,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        16.0,
+        11.5,
+        2.5
+      ],
+      "centre": [
+        0.0,
+        8.25,
+        0.25
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [],
+  "collisionMode": "none",
+  "collisionLimit": 12,
+  "geometryHash": "289b8e25e2fe61fa",
+  "glbHash": "fd863fec1722445a",
+  "textureHash": {
+    "meadow_a": "12b78402af5f81ae",
+    "meadow_ab": "7142434d8c1bf635",
+    "meadow_b": "3c5f05a20264ab68",
+    "meadow_bb": "cd3c6a3c7461e330",
+    "meadow_c": "dc973cb743b6f48d",
+    "meadow_cb": "4fbc38c2bedc04a5",
+    "meadow_d": "365fd8c1b6d50f47",
+    "meadow_db": "76f882b08a5b9935",
+    "meadow_e": "79cbfa3cb4ae0893",
+    "meadow_eb": "5473a981f656e02b"
+  },
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/T_Rock_HangRoots_A.glb",
+    "texture:meadow_a": "assets/kit/textures/T_Rock_HangRoots_A__meadow_a.png",
+    "texture:meadow_ab": "assets/kit/textures/T_Rock_HangRoots_A__meadow_ab.png",
+    "texture:meadow_b": "assets/kit/textures/T_Rock_HangRoots_A__meadow_b.png",
+    "texture:meadow_bb": "assets/kit/textures/T_Rock_HangRoots_A__meadow_bb.png",
+    "texture:meadow_c": "assets/kit/textures/T_Rock_HangRoots_A__meadow_c.png",
+    "texture:meadow_cb": "assets/kit/textures/T_Rock_HangRoots_A__meadow_cb.png",
+    "texture:meadow_d": "assets/kit/textures/T_Rock_HangRoots_A__meadow_d.png",
+    "texture:meadow_db": "assets/kit/textures/T_Rock_HangRoots_A__meadow_db.png",
+    "texture:meadow_e": "assets/kit/textures/T_Rock_HangRoots_A__meadow_e.png",
+    "texture:meadow_eb": "assets/kit/textures/T_Rock_HangRoots_A__meadow_eb.png",
+    "preview:meadow_a": "assets/kit/previews/T_Rock_HangRoots_A__meadow_a.png",
+    "preview:meadow_ab": "assets/kit/previews/T_Rock_HangRoots_A__meadow_ab.png",
+    "preview:meadow_b": "assets/kit/previews/T_Rock_HangRoots_A__meadow_b.png",
+    "preview:meadow_bb": "assets/kit/previews/T_Rock_HangRoots_A__meadow_bb.png",
+    "preview:meadow_c": "assets/kit/previews/T_Rock_HangRoots_A__meadow_c.png",
+    "preview:meadow_cb": "assets/kit/previews/T_Rock_HangRoots_A__meadow_cb.png",
+    "preview:meadow_d": "assets/kit/previews/T_Rock_HangRoots_A__meadow_d.png",
+    "preview:meadow_db": "assets/kit/previews/T_Rock_HangRoots_A__meadow_db.png",
+    "preview:meadow_e": "assets/kit/previews/T_Rock_HangRoots_A__meadow_e.png",
+    "preview:meadow_eb": "assets/kit/previews/T_Rock_HangRoots_A__meadow_eb.png"
+  },
+  "timings": {
+    "build": 0.001,
+    "mesh": 0.001,
+    "bake": 0.067,
+    "render": 0.406
+  }
+}

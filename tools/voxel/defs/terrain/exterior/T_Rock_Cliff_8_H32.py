@@ -1,0 +1,14 @@
+"""Rim cliff, 8 wide, 32 high (exterior kit, see _exterior.py): an irregular face with buttresses, overhanging strata, caves and turfed broken ledges; face plane 8 studs behind the front, rock 12 back."""
+import os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import _exterior as X
+
+META = {
+    "name": "T_Rock_Cliff_8_H32", "category": "cliff", "tags": ["terrain", "cliff", "exterior"], "island": "any", "palettes": X.PAL4,
+    "voxel": 1.0, "size": (8, 32, 20), "variants": {"A": {}, "B": {}, "C": {}}, "budget": 1185,
+    "texture": "unique", "collision": "none",
+}
+
+
+def build(g, ctx):
+    X.build_rim_cliff(g, ctx, "straight")

@@ -31,7 +31,8 @@ after you first write layouts, rebuild the pieces you place.
 | `spec.py` | `IslandSpec`: the 5 x 5 grid from `_stages.json` plus the island params. It answers cell kinds, floors, neighbour levels per 16-stud tile and stage origins. `bands()` makes massif level maps. |
 | `theme.py` | `DEFAULT_THEME`: which KitIds do each structural job (ground, rims, cliff courses by height, terraces, stairs, steps, paths, water, falls, functional art, bluff dressing, underside, massif). An island overrides it key by key. |
 | `core.py` | `Stage`, the composer for one stage (see below). |
-| `shell.py` | `Shell`: bluffs, underside and massif into `_island.json`. |
+| `shell.py` | `Shell`: bluffs, underside and massif into `_island.json`; `exterior()` for islands that opt in to the rock1 kit. |
+| `exterior.py` | The rock1 exterior: presets per family, the no-repeat picker, corner detection, rim, lobes, core dome and extras (README "Exterior kit" in `tools/voxel/README.md`). |
 | `render.py` | The island renderer, mirror-correct (`voxkit/scene.py`'s views are mirrored). It draws all stages, the shell and the landmark in island coordinates, each stage in its own palette. |
 | `sheets.py` | Review sheets. |
 | `cli.py` | The command line. |
@@ -81,3 +82,11 @@ after you first write layouts, rebuild the pieces you place.
 3. Run `cli.py <Island>`, fix what `validate_layout` reports, render `--views`, look, iterate.
 
 A themed island overrides the theme for terrain and props. For example Candy sets `"rim"`, `"ground_flat"`, `"cliffs"` and `"path"` to its own pieces if it has them, and `"gate": "G_GateArch_{island}"` already resolves per island.
+
+## Exterior kit (opt-in)
+
+`theme["exterior"] = exterior.preset("meadow")` (or `"candy"`, `"crystal"`, `"storm"`) switches an island to the rock1
+floating-island exterior: plain tiles to the edge, rock-cliff walls with turf lips, and `Shell.exterior()` for the rim,
+underside and extras. Without the key nothing changes (the layouts come out identical). `cli.py <Island> --exterior
+<family> --exterior-views <prefix>` tries it and renders the review views. Details, budgets and knobs: README
+"Exterior kit" in `tools/voxel/README.md`.

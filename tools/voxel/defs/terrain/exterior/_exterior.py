@@ -13,8 +13,8 @@ Frames (piece-local, front = -Z as everywhere in the kit; n = outward distance f
 - Corner in T_Rock_CornerIn_H<h>: 28 x 28; the inside corner is 16 studs in from -X and -Z; a filleted cove (straights
   attach 16 studs from the corner on both faces).
 - Lip T_Rock_Lip_<W>, T_Rock_LipOut, T_Rock_LipIn (0.5-stud tier): a turf roll 6 studs tall whose top is 6 above the
-  pivot. Place the top 0.5 above the floor (pivot y = floor - 5.5); the mat runs 4 studs back over the ground tile
-  and the roll overhangs the face plane by 1.5 to 3 studs, with drips down the cliff.
+  pivot. Place the top 1 above the floor (pivot y = floor - 5): the mat (0.5 thick, so its underside clears the
+  ground top) runs 4 studs back, the roll overhangs the face plane by 1.5 to 3 studs and hangs 2 down, with drips down the cliff.
 - Under-rim lobe T_Rock_UnderRim_64_H<h>, T_Rock_UnderRimOut_H<h>: 64 (or 72) wide, 72 deep (n = +8 .. -64), h deep;
   hangs from a cliff's bottom and curves in under the island to the core.
 - Core masses T_Rock_Core_{Centre,EdgeA,EdgeB,Corner}: 128 x 128 cells of one island-wide inverted dome, deepest at
@@ -44,8 +44,9 @@ def island_palettes(family: str) -> list[str]:
 JUT, BACK = 8, 12
 DEPTH = JUT + BACK
 TRIM = 5
-CORE_DEPTH = {"edge": 40, "centre": 150}   # island-wide dome: depth below the core top at the core rim and centre
+CORE_DEPTH = {"edge": 40, "centre": 130}   # island-wide dome: depth below the core top at the core rim and centre
 CORE_HALF = 256                            # the core covers the island interior inside the 64-stud rim ring
+DOME_M = 2.2                               # dome plan norm: near-round contours (a squarer norm drew square frames)
 
 
 # ---- small field tools -------------------------------------------------------------------------------------------
@@ -167,7 +168,9 @@ def cliff_field(L: int, H: int, seed: int, var: str) -> tuple[np.ndarray, np.nda
         yy = np.arange(H)[None, :]
         e = ((s - c) / w) ** 2 + ((yy - yc) / hy) ** 2
         F = np.where(e < 1, np.minimum(F, -2.0 - 3.0 * (1 - e)), F)
-    # the top band stays near the plane for the lip; the ends meet the neighbours on the canonical plane
+    # the top band stays near the plane for the lip; the rows over the trimmed back stay on or in front of the plane
+    # (a recess there would open a hole through to the trimmed gap); the ends meet the neighbours on the plane
+    F[:, H - TRIM - 1:] = np.maximum(F[:, H - TRIM - 1:], 0)
     F[:, H - 3:] = np.clip(np.round(field(L, 3, 5.0, 3.0, seed + 31)), 0, 1)
     win = end_window(L, 3.0)[:, None]
     F = hold(hold(F, P["run"], 0), P["yrun"], 1) * win
@@ -178,8 +181,14 @@ def cliff_field(L: int, H: int, seed: int, var: str) -> tuple[np.ndarray, np.nda
 
 
 # ---- painting --------------------------------------------------------------------------------------------------------
+CLIFF_ROLES = ["soil", "stone", "rock", "rock.light", "rock", "stone", "rock.shade", "rock", "stone.light", "rock"]
+# undersides: wider, softer bands (from far below a busy stripe reads as a layer cake), more rain streaks
+UNDER_ROLES = ["soil", "rock", "stone", "rock", "rock.shade", "rock", "rock.light", "rock", "rock.shade", "rock"]
+
+
 def paint_rock(g: VoxelGrid, top: int, seed: int, ledge_cells: np.ndarray | None = None, spill: int = 3,
-               crack_n: int = 5, stain: float = 0.02, deep: np.ndarray | None = None):
+               crack_n: int = 5, stain: float = 0.02, deep: np.ndarray | None = None, bands=(3, 8), roles=None,
+               streak: int = 12):
     """Strata, cracks, ledge turf with spills, rain stains and moss streaks on a rock mass whose top row is top-1.
     Colour only: on unique-texture pieces none of it costs triangles."""
     W, H, D = g.shape
@@ -188,10 +197,10 @@ def paint_rock(g: VoxelGrid, top: int, seed: int, ledge_cells: np.ndarray | None
     # strata: bands of 3 to 7 rows with a wandering edge, cycling the island's stone tones
     wander = np.round((noise.value2d(W, D, 11.0, seed + 61) - 0.5) * 4).astype(int)
     depth = (top - 1 - g.Y) + wander[:, None, :] + np.round((noise.hash3(g.X, g.Y, g.Z, seed + 5) - 0.5) * 1.2).astype(int)
-    roles = ["soil", "stone", "rock", "rock.light", "rock", "stone", "rock.shade", "rock", "stone.light", "rock"]
+    roles = roles or CLIFF_ROLES
     edges = [2]
     while edges[-1] < H + 40:
-        edges.append(edges[-1] + int(rng.integers(3, 8)))
+        edges.append(edges[-1] + int(rng.integers(bands[0], bands[1])))
     m = s.copy()
     g.fill(m & (depth < edges[0]), "soil")
     for i in range(len(edges) - 1):
@@ -215,9 +224,9 @@ def paint_rock(g: VoxelGrid, top: int, seed: int, ledge_cells: np.ndarray | None
             x += int(rng.integers(-1, 2)) if rng.random() < 0.3 else 0
     # rain stains: darker streaks running down from ledges and overhang lips
     start = side & (noise.hash3(g.X, g.Y, g.Z, seed + 91) < stain)
-    cur, ln = start, 3 + np.floor(noise.hash3(g.X, 0 * g.Y, g.Z, seed + 93) * 9).astype(int)
+    cur, ln = start, 3 + np.floor(noise.hash3(g.X, 0 * g.Y, g.Z, seed + 93) * (streak - 3)).astype(int)
     paint = start.copy()
-    for i in range(1, 12):
+    for i in range(1, streak):
         nxt = np.zeros(g.shape, bool)
         nxt[:, :-1, :] = cur[:, 1:, :]
         cur = nxt & side & (ln > i)
@@ -338,7 +347,10 @@ def build_rim_cliff(g: VoxelGrid, ctx, kind: str):
 
 
 # ---- 2. turf lips (0.5-stud tier) ------------------------------------------------------------------------------------
-LIP_H, LIP_PLANE, LIP_BACK = 6.0, 2.0, 4.0     # studs: height, face plane from the front, mat depth behind it
+# studs: height, face plane from the front, mat depth behind it. The top sits 1 stud above the floor (pivot y =
+# floor - 5): the half-stud hummocks of the ground tiles meet the mat's underside face to face (opposite facing,
+# no z-fight), and nothing standing on the floor shares a plane with the mat.
+LIP_H, LIP_PLANE, LIP_BACK = 6.0, 2.0, 4.0
 LIP_P = dict(run=4, drip_run=2)                # outline runs in voxels (fewer triangles)
 
 
@@ -372,8 +384,10 @@ def build_lip(g: VoxelGrid, ctx, kind: str):
     top = LIP_H
     mat = (n <= 0) & (n >= -bk)
     roll = (n > 0) & (n <= e)
-    # roll thickness: 1.5 studs, thinner in the last half stud (rounded nose)
-    thick = np.where(roll, np.where(n > e - 0.5, 1.0, 1.5), np.where(mat, 1.0, 0.0))
+    # the mat is half a stud thick over the ground (its underside clears the ground top, so props standing on the
+    # floor never share a face with it), a stud thick on the last stud before the edge; the roll is 2 studs, 1.5 at
+    # its nose
+    thick = np.where(roll, np.where(n > e - 0.5, 1.5, 2.0), np.where(mat, np.where(n > -1.0, 1.5, 0.5), 0.0))
     sol = (Y[None, :, None] >= top - thick[:, None, :]) & (Y[None, :, None] < top) & (mat | roll)[:, None, :]
     g.fill(sol, "grass")
     # drips on the roll's front: runs of columns hanging 0 to 4 studs
@@ -471,17 +485,21 @@ def build_under_rim(g: VoxelGrid, ctx, kind: str):
         s = np.clip(th, 0, np.pi / 2) * 64
         L = int(64 * np.pi / 2) + 1
     reach = 64.0 + JUT - 2.0
-    n0 = -2.0 + (noise.value2d(L, 1, 10.0, ctx.seed + 1, octaves=2)[:, 0] - 0.45) * {"A": 8, "B": 6, "C": 10}[var]
+    # the top edge bulges out past the cliff and tucks back under it in broad lobes, so the rim's foot is not a line
+    n0 = -2.0 + (noise.value2d(L, 1, 22.0, ctx.seed + 1, octaves=2)[:, 0] - 0.45) * {"A": 16, "B": 12, "C": 18}[var]
     sl = np.clip(np.floor(s).astype(int), 0, L - 1)
     u = np.clip((n0[sl] - n) / (n0[sl] + 64.0), 0, 1)
-    # profile: the underside drops a little steeper than 45 degrees under the cliff, then runs in under the island
-    q = {"A": 1.0, "B": 0.8, "C": 1.25}[var]
-    t = H * (0.12 + 0.88 * u ** q)
+    # profile: a short drop under the cliff, then the underside sweeps in under the island, steepening toward the core
+    # (concave), so from rim height it reads as the island tapering, not as a second wall below the cliff
+    q = {"A": 1.5, "B": 1.25, "C": 1.9}[var]
+    t = H * (0.08 + 0.92 * u ** q)
     lump = noise.value2d(W, D, 14.0, ctx.seed + 2, octaves=2)
-    t = t * (0.8 + 0.4 * lump)
+    # vertical fluting: ribs and gullies down the face, held in 4-stud runs
+    rib = hold(noise.value2d(L, 1, 7.0, ctx.seed + 9)[:, 0], 4)[sl]
+    # lumps fade out over the last 20 studs, so the inner edge meets the core at depth H all along
+    fade = smoothstep((n + 64.0) / 20.0)
+    t = np.minimum(t * (1.0 + fade * (-0.3 + 0.3 * lump + 0.25 * (rib - 0.5))), H)
     t = np.where(n > n0[sl], 0.0, np.maximum(t, 4.0))
-    # full depth along the inner edge so the lobe meets the core with no gap
-    t = np.where(n < -56, np.maximum(t, H * smoothstep((-56 - n) / 8.0)), t)
     t = coarse_plan(t, LOBE_P["q"])
     st = LOBE_P["step"]
     t = np.where(t > 0, np.clip(np.round(t / st) * st, st, H), 0).astype(int)
@@ -489,7 +507,7 @@ def build_under_rim(g: VoxelGrid, ctx, kind: str):
     nt = LOBE_P["tips"]["ABC".index(var)] * max(1, W // 64)
     add_tips(sol, t, H, rng, nt, (6, 6 + H // 4), (1.5, 4.0), 3, where=(u > 0.15) & (u < 0.85), band=3)
     g.fill(sol, "rock")
-    paint_rock(g, H, ctx.seed, ledge_cells=None, crack_n=6, stain=0.03)
+    paint_rock(g, H, ctx.seed, ledge_cells=None, crack_n=6, stain=0.045, bands=(6, 14), roles=UNDER_ROLES, streak=18)
     # the lobe's top in front of the cliff (where it bulges past it): a mossy ledge
     lt = g.exposed_top() & (g.Y == H - 1) & (n[:, None, :] > -1.0)
     g.fill(lt, "grass")
@@ -499,8 +517,8 @@ def build_under_rim(g: VoxelGrid, ctx, kind: str):
 
 def dome_depth(u, v):
     """Island-wide core depth below the core top at island-centred (u, v) studs: CORE_DEPTH edge at the core rim,
-    deepest at the centre, superellipse plan so the corners stay full."""
-    m = 3.0
+    deepest at the centre; near-round contours (the plan corners stay at the rim depth)."""
+    m = DOME_M
     rho = np.clip(((np.abs(u) ** m + np.abs(v) ** m) ** (1 / m)) / CORE_HALF, 0, 1)
     e, c = CORE_DEPTH["edge"], CORE_DEPTH["centre"]
     return e + (c - e) * (1 - rho ** 2) ** 0.85
@@ -531,7 +549,10 @@ def build_core(g: VoxelGrid, ctx, kind: str):
     win = smoothstep(win / 14.0)
     # island-wide relief (identical in every core piece, any variant or turn), then variant sub-lobes inside the cell
     lump = (vnoise4(U, V, P["lump"], 4242) - 0.5) * 2.0
-    t = base + P["amp"][vi] * lump
+    # no relief on the core rim: it stays at CORE_DEPTH["edge"], just above the lobes' inner edges
+    m = DOME_M
+    rho = ((np.abs(U) ** m + np.abs(V) ** m) ** (1 / m)) / CORE_HALF
+    t = base + P["amp"][vi] * lump * smoothstep((1.0 - rho) / 0.06)
     # sub-lobes: a few rounded bulges that hang lower
     for _ in range((3, 4, 2)[vi]):
         cx, cz = rng.uniform(20, W - 20), rng.uniform(20, D - 20)
@@ -544,7 +565,7 @@ def build_core(g: VoxelGrid, ctx, kind: str):
     sol = hang_depth_to_solid(t, H)
     add_tips(sol, t, H, rng, P["tips"][vi], (12, 30), (3.0, 7.0), 10, band=P["tip_band"])
     g.fill(sol, "rock")
-    paint_rock(g, H, ctx.seed, ledge_cells=None, crack_n=10, stain=0.03)
+    paint_rock(g, H, ctx.seed, ledge_cells=None, crack_n=10, stain=0.045, bands=(8, 16), roles=UNDER_ROLES, streak=20)
     g.fill(g.solid & ~np.concatenate([np.zeros_like(g.solid[:, :1, :]), g.solid[:, :-1, :]], axis=1)
            & g.is_any("rock", "stone", "rock.light", "stone.light"), "rock.shade")
 
@@ -590,7 +611,7 @@ def build_pinnacle(g: VoxelGrid, ctx, size: str):
     sol = np.zeros(g.shape, bool)
     r0 = W / 2 - 3
     lean = {"A": (0.05, 0.02), "B": (-0.04, 0.06), "C": (0.02, -0.07)}[var]
-    q = 2 if size == "XL" else 1
+    q = 2
     spike(sol, W / 2, D / 2, H - 1, H - 2, r0, rng, wobble=0.22, lean=lean, band=8, ledge=2.0, q=q)
     # twin / broken tips and spurs off the ledges
     for i in range({"A": 3, "B": 4, "C": 5}[var]):
@@ -603,7 +624,7 @@ def build_pinnacle(g: VoxelGrid, ctx, size: str):
         Ls = int(rng.uniform(0.2, 0.45) * H)
         spike(sol, cx, cz, H - 1 - k, Ls, max(2.0, r0 * f * rng.uniform(0.25, 0.45)), rng, wobble=0.2, band=6, ledge=1.0)
     g.fill(sol, "rock")
-    paint_rock(g, H, ctx.seed, ledge_cells=None, crack_n=14, stain=0.04)
+    paint_rock(g, H, ctx.seed, ledge_cells=None, crack_n=14, stain=0.05, bands=(5, 12), roles=UNDER_ROLES, streak=16)
     g.fill(g.solid & ~np.concatenate([np.zeros_like(g.solid[:, :1, :]), g.solid[:, :-1, :]], axis=1)
            & g.is_any("rock", "stone", "rock.light", "stone.light"), "rock.shade")
 
@@ -719,16 +740,16 @@ def build_hang(g: VoxelGrid, ctx, family: str):
     pad = {"roots": "soil", "icicles": "snow", "drips": "grass", "storm": "rock.shade"}[family]
     # a thin pad that tucks under the lip
     g.box(0, top - 1, max(0, zc - 2), W, top + 1, min(D, zc + 3), pad)
-    n = {"A": 9, "B": 12}[var]
+    n = {"A": 7, "B": 9}[var]
     xs = np.sort(rng.choice(np.arange(1, W - 2), size=min(n, W - 3), replace=False))
     for x in xs:
         L = int(rng.integers(H // 5, H - 2))
         if family == "roots":
             if rng.random() < 0.55:
-                strand(g, int(x), top - 1, zc, L, "bark", rng, thick=1, wander=0.25, tip="bark.dark")
+                strand(g, int(x), top - 1, zc, L, "bark", rng, thick=1, wander=0.12, tip="bark.dark")
             else:
-                strand(g, int(x), top - 1, zc + 1, L, "leaf", rng, thick=1, wander=0.15, tip="leaf.light",
-                       leaf="leaf.light", leaf_p=0.35)
+                strand(g, int(x), top - 1, zc + 1, L, "leaf", rng, thick=1, wander=0.08, tip="leaf.light",
+                       leaf="leaf.light", leaf_p=0.2)
         elif family == "icicles":
             cone_down(g, x + 0.5, zc + 0.5, top - 1, max(3, L), rng.uniform(0.6, 1.6), "ice", tip="ice.light")
         elif family == "drips":
@@ -763,7 +784,7 @@ def build_under_hang(g: VoxelGrid, ctx, family: str):
     capr = W / 2 - 2
     for y in range(top - 2, top + 1):
         g.data[:, y, :][d < capr] = g.role("rock.shade" if family != "drips" else "grass")
-    n = {"A": 7, "B": 10}[var]
+    n = {"A": 5, "B": 7}[var]
     for i in range(n):
         a = rng.uniform(0, 2 * np.pi)
         rad = rng.uniform(0, capr - 2)
@@ -771,7 +792,7 @@ def build_under_hang(g: VoxelGrid, ctx, family: str):
         L = int(rng.uniform(0.3, 1.0) * (H - 4))
         if family == "roots":
             strand(g, int(cx), top - 2, int(cz), L, "bark" if i % 3 else "bark.dark", rng, thick=2 if i < 3 else 1,
-                   wander=0.3, tip="bark.dark", leaf="leaf" if i % 2 else None, leaf_p=0.2)
+                   wander=0.12, tip="bark.dark", leaf="leaf" if i % 2 else None, leaf_p=0.12)
         elif family == "crystals":
             r = rng.uniform(1.2, 2.6)
             cone_down(g, cx, cz, top - 2, max(4, L), r, "glass" if i % 2 else "ice", tip="glass.light")

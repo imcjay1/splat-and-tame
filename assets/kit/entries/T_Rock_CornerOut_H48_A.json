@@ -1,0 +1,124 @@
+{
+  "name": "T_Rock_CornerOut_H48_A",
+  "kitId": "T_Rock_CornerOut_H48_A",
+  "def": "tools/voxel/defs/terrain/exterior/T_Rock_CornerOut_H48.py",
+  "variant": "A",
+  "group": "terrain",
+  "category": "cliff",
+  "example": false,
+  "tier": "T",
+  "texture": "unique",
+  "textureReason": "META['texture']",
+  "sharedTris": null,
+  "tags": [
+    "terrain",
+    "cliff",
+    "exterior",
+    "corner"
+  ],
+  "solid": false,
+  "island": "any",
+  "palettes": [
+    "meadow",
+    "candy",
+    "crystal",
+    "storm"
+  ],
+  "voxelSize": 1.0,
+  "voxels": [
+    24,
+    48,
+    24
+  ],
+  "span": 48,
+  "footprintStuds": [
+    24.0,
+    48.0,
+    24.0
+  ],
+  "meshSizeStuds": [
+    24.0,
+    48.0,
+    24.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -24.0,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 836,
+  "budget": 2150,
+  "overBudget": false,
+  "voxelCount": 17993,
+  "roles": [
+    "grass",
+    "grass.light",
+    "grass.shade",
+    "rock",
+    "rock.dark",
+    "rock.light",
+    "rock.shade",
+    "soil",
+    "soil.shade",
+    "stone",
+    "stone.light"
+  ],
+  "atlas": {
+    "width": 512,
+    "height": 512,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "T_Rock_CornerOut_H48_A",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 836,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        24.0,
+        48.0,
+        24.0
+      ],
+      "centre": [
+        0.0,
+        24.0,
+        0.0
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [],
+  "collisionMode": "none",
+  "collisionLimit": 12,
+  "geometryHash": "1f6770eabfb5ea56",
+  "glbHash": "4dfd7a512caf7f51",
+  "textureHash": {
+    "meadow": "0c9afe4061856fa9",
+    "candy": "3e87c163ff2f1ad6",
+    "crystal": "2c19f079c9c4cb0e",
+    "storm": "3236c1a4982c970f"
+  },
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/T_Rock_CornerOut_H48_A.glb",
+    "texture:meadow": "assets/kit/textures/T_Rock_CornerOut_H48_A__meadow.png",
+    "texture:candy": "assets/kit/textures/T_Rock_CornerOut_H48_A__candy.png",
+    "texture:crystal": "assets/kit/textures/T_Rock_CornerOut_H48_A__crystal.png",
+    "texture:storm": "assets/kit/textures/T_Rock_CornerOut_H48_A__storm.png",
+    "preview:meadow": "assets/kit/previews/T_Rock_CornerOut_H48_A__meadow.png",
+    "preview:candy": "assets/kit/previews/T_Rock_CornerOut_H48_A__candy.png",
+    "preview:crystal": "assets/kit/previews/T_Rock_CornerOut_H48_A__crystal.png",
+    "preview:storm": "assets/kit/previews/T_Rock_CornerOut_H48_A__storm.png"
+  },
+  "timings": {
+    "build": 0.006,
+    "mesh": 0.004,
+    "bake": 0.093,
+    "render": 0.299
+  }
+}

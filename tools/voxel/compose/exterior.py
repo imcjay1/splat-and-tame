@@ -9,7 +9,7 @@ of it). Then:
 Without theme["exterior"] nothing changes.
 
 Geometry contract (see _exterior.py in the kit folder): the cliffs' face plane sits on the cell boundary, the top
-0.5 below the floor; lips top out 0.5 above the floor and overhang the plane by 1.5 to 3 studs; lobes hang from
+0.5 below the floor; lips top out 1 above the floor and overhang the plane by 1.5 to 3 studs; lobes hang from
 each rim cell's cliff bottom and reach the core's rim depth; core masses hang from PARAMS core_top.
 """
 from __future__ import annotations
@@ -22,7 +22,10 @@ from .core import foot, meta, rot, yaw_for, yaw_two
 from .spec import CELL, EDGES, HALF
 
 JUT, BACK = 8, 12          # rock cliff: jut space in front of the face plane, rock behind it (studs)
+LIP_DROP = 5.0             # lip pivot below the floor: its top 1 stud above it (see _exterior.py, lips)
 CORE_EDGE_DEPTH = 40       # T_Rock_Core_* depth below the core top at the core rim (_exterior.CORE_DEPTH["edge"])
+LOBE_SHALLOW = -4          # lobes end at least this much below the core rim, so the step between them faces inward
+                           # (hidden from outside); the core rim itself has no relief
 
 BASE = {
     "cliff": "T_Rock_Cliff_{w}_H{h}_{v}",
@@ -41,18 +44,21 @@ BASE = {
     "core": "T_Rock_Core_{kind}_{v}",
     "pinnacles": ["T_Rock_Pinnacle_XL_A", "T_Rock_Pinnacle_L_B", "T_Rock_Pinnacle_L_C", "T_Rock_Pinnacle_XL_C"],
     "n_pinnacles": 3,
-    "stalactites": ["T_Rock_Stalactites_M_A", "T_Rock_Stalactites_M_B", "T_Rock_Stalactites_S_A",
-                    "T_Rock_Stalactites_S_B", "T_Rock_Stalactites_S_C", "T_Rock_Stalactites_M_C"],
-    "n_stalactites": 8,
+    "stalactites": ["T_Rock_Stalactites_M_A", "T_Rock_Stalactites_S_A", "T_Rock_Stalactites_S_B",
+                    "T_Rock_Stalactites_S_C", "T_Rock_Stalactites_M_C", "T_Rock_Stalactites_S_A"],
+    "n_stalactites": 6,
     "fragments": ["T_Rock_Fragment_S_A", "T_Rock_Fragment_S_B", "T_Rock_Fragment_M_A", "T_Rock_Fragment_M_B",
-                  "T_Rock_Fragment_L_A", "T_Rock_Fragment_L_B"],
-    "n_fragments": 10,
+                  "T_Rock_Fragment_S_A", "T_Rock_Fragment_L_B"],
+    "n_fragments": 9,
     "rim_hang": [],                 # family dressing under the lips (preset fills it)
-    "rim_hang_every": 3,            # about one hang per this many rim pieces
+    "rim_hang_every": 5,            # about one hang per this many rim pieces
     "under_hang": [],
     "n_under_hang": 6,
     "walls": True,                  # Stage.wall() uses the rock cliffs
+    "wall_variants": 1,             # variants one stage's walls draw from (unique-mesh budget; widths still alternate)
+    "wall_widths": {64: 0.6, 32: 0.4},  # widths stage walls draw from (fillers of 16 and 8 close the runs)
     "keepout": [],                  # [(x, z, r)] island-local columns kept clear of fragments (bridges, glide lanes)
+    "floor": -255,                  # nothing hangs below this (Config.Islands bounds: 260 below the origin)
 }
 
 FAMILY = {
@@ -67,12 +73,26 @@ FAMILY = {
 }
 
 
-def preset(family: str, **over) -> dict:
-    """The exterior theme for an island family ("meadow", "candy", "crystal", "storm"), with overrides."""
+# a cheaper rim and fewer extras, for an island whose shell budget is tight (Storm: README "Exterior kit")
+LITE = {"bluff_height": [(16, 32), (-1e9, 24)], "n_pinnacles": 2, "n_stalactites": 4, "n_fragments": 6,
+        "rim_hang_every": 8, "n_under_hang": 4}
+
+
+def preset(family: str, lite: bool = False, **over) -> dict:
+    """The exterior theme for an island family ("meadow", "candy", "crystal", "storm"), with overrides; lite=True
+    takes LITE first (about 15k triangles fewer)."""
     d = dict(BASE)
     d.update(FAMILY[family])
+    if lite:
+        d.update(LITE)
     d.update(over)
     return d
+
+
+def grid_h(k: str) -> float:
+    """Grid height of a kit piece: its pivot is the bottom of the grid, wherever the art ends (hanging pieces' art
+    rarely reaches the bottom row, so the mesh height is not the place to measure from)."""
+    return float(meta(k)["footprintStuds"][1])
 
 
 def ext_of(theme: dict) -> dict | None:
@@ -109,16 +129,26 @@ class NoRepeat:
         self.hist = []
 
 
-def partition(length: int, ext: dict, picker: NoRepeat) -> list[tuple[int, str]]:
-    """Split a run of `length` studs (a multiple of 16) into (width, variant) pieces, no neighbour repeats."""
+def partition(length: int, ext: dict, picker: NoRepeat, widths: dict | None = None) -> list[tuple[int, str]]:
+    """Split a run of `length` studs (a multiple of 8) into (width, variant) pieces with no neighbour repeats, drawing
+    widths from `widths` (default ext["widths"]); what those cannot cover becomes fillers of 32, 16 or 8 at the end of
+    the run (a wall beside a 16-stud gate passage is 56 long), so pieces never overlap (overlapping copies of a piece
+    are coplanar everywhere: z-fighting)."""
+    ws = widths or ext["widths"]
     out = []
     left = int(length)
-    ws = ext["widths"]
-    while left > 0:
-        cands = [(w, v) for w in ws for v in ext["variants"] if w <= left]
+    small = min(ws)
+    while left >= small:
+        cands = [(w, v) for w in ws for v in ext["variants"] if w <= left and (left - w) % 8 == 0]
+        if not cands:
+            break
         wts = [ws[w] for w, v in cands]
         out.append(picker.pick(cands, wts))
         left -= out[-1][0]
+    for f in (32, 16, 8):
+        while left >= f:
+            out.append((f, ext["variants"][int(picker.rng.integers(len(ext["variants"])))]))
+            left -= f
     return out
 
 
@@ -129,10 +159,14 @@ def bluff_height(ext: dict, floor: float) -> int:
     return int(ext["bluff_height"][-1][1])
 
 
+WALL_TOP_DROP = 1.0  # wall tops sit 1 below the upper floor: never coplanar with a rim cliff top (0.5 below)
+
+
 def wall_courses(rise: float, heights, max_sink: float) -> list[tuple[int, float]]:
-    """Fewest rock-cliff courses that cover `rise` with the top 0.5 below the upper floor (the lip covers the joint),
-    sinking at most max_sink into the lower ground. [(height, base y relative to the wall foot)], bottom first."""
-    target = rise - 0.5
+    """Fewest rock-cliff courses that cover `rise` with the top WALL_TOP_DROP below the upper floor (the lip's roll
+    covers the joint), sinking at most max_sink into the lower ground. [(height, base y relative to the wall foot)],
+    bottom first."""
+    target = rise - WALL_TOP_DROP
     best = None
     hs = sorted(set(heights), reverse=True)
     for a in [0] + hs:
@@ -216,14 +250,14 @@ def rim_layout(spec, ext: dict, rng, place):
             place(k, p[0], top - H, p[1], yaw, "bluff")
             lw, lv = lip_pick.pick([(w, x) for x in ext["variants"]])
             lp = bp - out * 1.0
-            place(ext["lip"].format(w=lw, v=lv), lp[0], f - 5.5, lp[1], yaw, "bluff")
+            place(ext["lip"].format(w=lw, v=lv), lp[0], f - LIP_DROP, lp[1], yaw, "bluff")
             hang_n += 1
             if ext["rim_hang"] and hang_n % max(1, ext["rim_hang_every"]) == 0:
                 hk = ext["rim_hang"][int(rng.integers(len(ext["rim_hang"])))]
                 hw = foot(hk)[0]
                 off = float(rng.uniform(-(w - hw) / 2, (w - hw) / 2)) if w > hw else 0.0
                 hp = bp + along * off + out * 2.0
-                place(hk, hp[0], f - 1.0 - foot(hk)[1], hp[1], yaw, "bluff")
+                place(hk, hp[0], f - 1.0 - grid_h(hk), hp[1], yaw, "bluff")
             a += w
         # corners, each once
         for s in (-1, 1):
@@ -240,27 +274,25 @@ def rim_layout(spec, ext: dict, rng, place):
                 cyaw = yaw_two((0, -1), (-1, 0), (dx, dz), perp)
                 p = corner_pt - out * 4 - np.array(perp, float) * 4
                 place(ext["corner_out"].format(h=H, v=v), p[0], top - H, p[1], cyaw, "bluff")
-                place(ext["lip_out"].format(v=corner_pick.pick(ext["variants"])), p[0], f - 5.5, p[1], cyaw, "bluff")
+                place(ext["lip_out"].format(v=corner_pick.pick(ext["variants"])), p[0], f - LIP_DROP, p[1], cyaw, "bluff")
             else:
                 # concave: the other face belongs to the diagonal cell, whose outward normal is -perp
                 o2 = (-perp[0], -perp[1])
                 cyaw = yaw_two((0, -1), (-1, 0), (dx, dz), o2)
                 p = corner_pt + out * 2 + np.array(o2, float) * 2
                 place(ext["corner_in"].format(h=H, v=v), p[0], top - H, p[1], cyaw, "bluff")
-                place(ext["lip_in"].format(v=corner_pick.pick(ext["variants"])), p[0], f - 5.5, p[1], cyaw, "bluff")
+                place(ext["lip_in"].format(v=corner_pick.pick(ext["variants"])), p[0], f - LIP_DROP, p[1], cyaw, "bluff")
     return bottoms
 
 
 def lobe_fit(ext: dict, top: float, floor: float, core_top: float) -> tuple[int, float]:
-    """(height, top y) of the lobe under a rim cell whose cliff ends at `top`: its inner edge should end level with the
-    core rim (core_top - CORE_EDGE_DEPTH), so the lobe is the smallest that reaches it and is raised into the cliff
-    (never above floor - 6) to make up the difference."""
-    target = core_top - CORE_EDGE_DEPTH
-    need = top - target
+    """(height, top y) of the lobe under a rim cell whose cliff ends at `top`: the smallest whose inner edge reaches
+    below the core rim (core_top - CORE_EDGE_DEPTH - 4). It always hangs from the cliff bottom (raising it would show
+    its end faces above a lower neighbour's floor)."""
+    need = top - (core_top - CORE_EDGE_DEPTH + LOBE_SHALLOW)
     hs = ext["under_heights"]
     H = next((h for h in hs if h >= need), hs[-1])
-    raise_by = min(max(0.0, H - need), max(0.0, (floor - 6) - top))
-    return int(H), top + raise_by
+    return int(H), top
 
 
 def under_layout(spec, ext: dict, rng, place, bottoms: dict, core_top: float):
@@ -311,15 +343,15 @@ def under_layout(spec, ext: dict, rng, place, bottoms: dict, core_top: float):
                     break
             kind, y = hit
             k = ext["core"].format(kind=kind, v=cpick.pick(ext["variants"]))
-            H = foot(k)[1]
+            H = grid_h(k)
             place(k, cx + half, core_top - H, cz + half, y, "underside")
 
 
 def dome_depth(u, v):
     """_exterior.dome_depth, for placing pinnacles: depth below the core top at island-centred (u, v)."""
-    m = 3.0
+    m = 2.2
     rho = min(1.0, ((abs(u) ** m + abs(v) ** m) ** (1 / m)) / 256.0)
-    return 40 + 110 * (1 - rho ** 2) ** 0.85
+    return 40 + 90 * (1 - rho ** 2) ** 0.85
 
 
 def extras_layout(spec, ext: dict, rng, place, bottoms: dict, core_top: float, surface):
@@ -341,13 +373,17 @@ def extras_layout(spec, ext: dict, rng, place, bottoms: dict, core_top: float, s
         a, r = rng.uniform(0, 2 * np.pi), rng.uniform(20, 150)
         x, z = half + r * math.cos(a), half + r * math.sin(a)
         k = pk[got % len(pk)]
-        fw, fh, _ = foot(k)
+        fw, _, _ = foot(k)
+        fh = grid_h(k)
         if not far_enough(x, z, fw * 0.8):
             continue
         y = surface(x, z)
         if y is None:
             continue
-        place(k, x, y + 10 - fh, z, int(rng.integers(4)) * 90, "underside")
+        py = y + 10.5 - fh
+        art = fh - meta(k)["meshSizeStuds"][1]          # empty rows under the art (pivot = grid bottom)
+        py = max(py, ext["floor"] - art)                # tuck deeper rather than hang below the island bounds
+        place(k, x, py, z, int(rng.integers(4)) * 90, "underside")
         placed.append((x, z, fw / 2))
         got += 1
     # stalactite clusters and dressing on the underside: lobes (outer 110 studs) and core
@@ -369,14 +405,14 @@ def extras_layout(spec, ext: dict, rng, place, bottoms: dict, core_top: float, s
             y = surface(x, z)
             if y is None:
                 continue
-            place(k, x, y + tuck - foot(k)[1], z, int(rng.integers(4)) * 90, "underside")
+            place(k, x, y + tuck - grid_h(k), z, int(rng.integers(4)) * 90, "underside")
             placed.append((x, z, fw / 2))
             got += 1
 
-    scatter(ext["stalactites"], ext["n_stalactites"] // 2, True, 3)
-    scatter(ext["stalactites"], ext["n_stalactites"] - ext["n_stalactites"] // 2, False, 3)
+    scatter(ext["stalactites"], ext["n_stalactites"] // 2, True, 3.5)
+    scatter(ext["stalactites"], ext["n_stalactites"] - ext["n_stalactites"] // 2, False, 3.5)
     if ext["under_hang"]:
-        scatter(ext["under_hang"], ext["n_under_hang"], False, 2)
+        scatter(ext["under_hang"], ext["n_under_hang"], False, 2.5)
     # fragments: round the rim, out 14 to 70 studs, below the cliff tops; a few deep under the island
     got, tries = 0, 0
     frag = ext["fragments"]
@@ -384,7 +420,8 @@ def extras_layout(spec, ext: dict, rng, place, bottoms: dict, core_top: float, s
     while got < ext["n_fragments"] and tries < 600:
         tries += 1
         k = frag[int(rng.integers(len(frag)))]
-        fw, fh, _ = foot(k)
+        fw, _, _ = foot(k)
+        fh = grid_h(k)
         deep = got % 4 == 3
         if deep:
             a, r = rng.uniform(0, 2 * np.pi), rng.uniform(60, 200)
@@ -393,7 +430,7 @@ def extras_layout(spec, ext: dict, rng, place, bottoms: dict, core_top: float, s
             if s is None:
                 continue
             y = s - rng.uniform(25, 60) - fh
-            if y < -250:
+            if y < ext["floor"]:
                 continue
         else:
             side = int(rng.integers(4))
