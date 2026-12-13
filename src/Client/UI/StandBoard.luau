@@ -7,9 +7,11 @@ local StandBoard = {}
 
 StandBoard.SPACING = 9 -- studs between neighbouring stands (World layout)
 StandBoard.FULL = { w = 6.8, h = 3.9 } -- studs
-StandBoard.COMPACT = { w = 5.4, h = 1.4 } -- studs
-StandBoard.MAX_DISTANCE = 32 -- studs from the camera; further stands show nothing
+StandBoard.COMPACT = { w = 4.4, h = 1.15 } -- studs; QA round 3: smaller, so the pair seen from the spawn pad no longer crowd the screen edges
+StandBoard.MAX_DISTANCE = 30 -- studs from the camera; further stands show nothing
 StandBoard.FOCUS_RANGE = 16 -- studs from the player; beyond this no stand is "the nearest"
+StandBoard.COMPACT_RANGE = 22 -- studs from the player; a compact (not nearest) board hides beyond this
+StandBoard.EDGE = 0.1 -- a compact board whose centre is within this fraction of a side edge is hidden instead of clipped
 
 StandBoard.GAP = 3.3 -- studs of clear air between the grey-box stand top and the card: the stand art (WorldArt) rises about 2.3 studs above it
 -- Rows of the full card as { y, h } fractions of the card, top to bottom. They never overlap and leave a margin
@@ -38,6 +40,22 @@ function StandBoard.pickFocus<K>(dists: { [K]: number }): K?
 		end
 	end
 	return best
+end
+
+-- Whether a stand's board shows. The nearest stand (full board) shows out to MAX_DISTANCE from the player; the compact
+-- ones only close in and only while their centre is clear of the side edges (nx is the centre's x as 0..1 across the
+-- viewport, nil when it is off screen). From the spawn pad this keeps the first view to the nearest stand or none.
+function StandBoard.shown(distance: number, full: boolean, nx: number?): boolean
+	if distance > StandBoard.MAX_DISTANCE then
+		return false
+	end
+	if full then
+		return true
+	end
+	if distance > StandBoard.COMPACT_RANGE or nx == nil then
+		return false
+	end
+	return nx >= StandBoard.EDGE and nx <= 1 - StandBoard.EDGE
 end
 
 function StandBoard.size(full: boolean): { w: number, h: number }

@@ -96,7 +96,7 @@ function QuestChip.refresh()
 	-- rebuild rows only when something visible changed
 	local parts = { st, label, tostring(r.w), tostring(r.h) }
 	for _, row in view.rows do
-		table.insert(parts, row.id .. ":" .. row.progress .. ":" .. tostring(row.done))
+		table.insert(parts, row.id .. ":" .. row.progress .. ":" .. tostring(row.done) .. ":" .. tostring(row.expired))
 	end
 	local key = table.concat(parts, "|")
 	if key == lastKey then
@@ -131,11 +131,11 @@ function QuestChip.refresh()
 		}, rowHolder)
 		rightLabel.Name = "Right"
 		local text = Ui.text({
-			text = QuestAdapter.text(row), type = "label", colour = if row.done then C.coin else C.white, align = Enum.TextXAlignment.Left, fit = true, minSize = 10,
+			text = QuestAdapter.text(row), type = "label", colour = if row.done then C.coin elseif row.expired then C.muted else C.white, align = Enum.TextXAlignment.Left, fit = true, minSize = 10,
 			Size = UDim2.new(1, -70, 0, 16), Position = UDim2.fromOffset(0, 0), ZIndex = 6,
 		}, rowHolder)
 		text.Name = "Text"
-		local bar = Ui.progress(rowHolder, { height = 6, variant = if row.done then "gold" else "good", ratio = row.ratio, stroke = 0 })
+		local bar = Ui.progress(rowHolder, { height = 6, variant = if row.done then "gold" else "good", ratio = if row.expired then 0 else row.ratio, stroke = 0 })
 		bar.frame.Position = UDim2.new(0, 0, 1, -7)
 		bar.frame.ZIndex = 6
 		table.insert(els.rows, { holder = rowHolder })

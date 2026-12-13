@@ -371,6 +371,17 @@ function Hud.applyLayout(info: Layout.Info, rects: Layout.Hud)
 	-- stage strip
 	setBlock(els.stripBlock, rects.strip)
 	StageStrip.applyLayout(info, rects.strip, z.stripH)
+	-- Belt and braces for QA round 3 issue 2: measure the real card and pull it back inside the gui's safe area.
+	local stripGui = els.stripBlock.group:FindFirstAncestorOfClass("ScreenGui")
+	if stripGui then
+		local card = StageStrip.holder()
+		local pos, size = card.AbsolutePosition, card.AbsoluteSize
+		local gp, gs = stripGui.AbsolutePosition, stripGui.AbsoluteSize
+		local dx = Layout.overshoot(pos.X, pos.X + size.X, gp.X + info.margin.left * info.scale, gp.X + gs.X - info.margin.right * info.scale, info.scale)
+		if math.abs(dx) > 0.5 then
+			setBlock(els.stripBlock, { x = rects.strip.x + dx, y = rects.strip.y, w = rects.strip.w, h = rects.strip.h })
+		end
+	end
 
 	-- paint meter
 	setBlock(els.meterBlock, rects.paint)

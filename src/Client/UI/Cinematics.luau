@@ -31,6 +31,7 @@ local Deps = require(script.Parent.Deps)
 local Format = require(script.Parent.Format)
 local FxScreen = require(script.Parent.FxScreen)
 local Hud = require(script.Parent.Hud)
+local HudFrame = require(script.Parent.HudFrame)
 local Layout = require(script.Parent.Layout)
 local Motion = require(script.Parent.Motion)
 local Panels = require(script.Parent.Panels)
@@ -514,15 +515,8 @@ local function runOne(item: CinematicQueue.Item)
 		lowEffects = lowEffects, quick = item.quick, reduced = reduced,
 	})
 	-- celebrations draw below the coins pill and the first toast rows
-	local hudInfo
-	local hudRows = 3
-	local toastRowsSeen = 2
-	do
-		local sz = g.AbsoluteSize
-		local info = Layout.compute(sz.X, sz.Y, UserInputService.TouchEnabled, nil)
-		hudInfo = Layout.hud(info, Hud.buttonCount(), { quest = true })
-		hudRows = hudInfo.toastRows
-	end
+	local hudRows = HudFrame.toastRows(g.AbsoluteSize)
+	local toastRowsSeen = math.min(2, hudRows)
 	local preset = Celebration.forRank(rarity.rank, { lowEffects = lowEffects, reduced = reduced, isFirst = isFirst })
 	if plan.id == "Card" then
 		-- skip setting or a backed-up queue: the short card only, no extras
@@ -1034,7 +1028,7 @@ local function runOne(item: CinematicQueue.Item)
 		ui.cardHolder.Size = UDim2.fromOffset(cw, ui.cardH)
 		-- latch the toast rows upward only, so the card moves down for a new toast but never jitters back up
 		toastRowsSeen = math.max(toastRowsSeen, math.min(Toasts.rowCount(), hudRows))
-		local safeNow = Layout.celebrationTop(hudInfo, toastRowsSeen)
+		local safeNow = HudFrame.safeTop(screen, toastRowsSeen, scale)
 		local centreY = if big then 0.70 * vh else CardLayout.centreY(vh, ui.cardH, safeNow)
 		ui.cardHolder.Position = UDim2.fromOffset(vw / 2, centreY + pose.dy)
 		ui.cardSpan = if pose.alpha > 0.01 then { top = centreY + pose.dy - ui.cardH / 2, bottom = centreY + pose.dy + ui.cardH / 2 } else nil

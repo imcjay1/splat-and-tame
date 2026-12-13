@@ -441,8 +441,20 @@ function Stands.init()
 			end
 		end
 		local focus = StandBoard.pickFocus(dists)
+		local cam = workspace.CurrentCamera
 		for _, e in entries do
 			setMode(e, e == focus)
+			local d = dists[e]
+			if d then
+				local nx: number? = nil
+				if cam and not e.full then
+					local v, on = cam:WorldToViewportPoint((e.gui.Parent :: Part).Position + e.gui.StudsOffsetWorldSpace)
+					if on and cam.ViewportSize.X > 0 then
+						nx = v.X / cam.ViewportSize.X
+					end
+				end
+				e.gui.Enabled = StandBoard.shown(d, e.full, nx)
+			end
 		end
 	end)
 	local acc = 0

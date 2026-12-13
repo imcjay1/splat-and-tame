@@ -1,6 +1,6 @@
 --!strict
 -- Gamepad navigation for the main panels. When a panel opens while the last input was a gamepad, focus moves to its
--- first button (reading order) so the D-pad and stick walk the panel; B closes it; Y focuses the HUD side buttons when
+-- first button (reading order) so the D-pad and stick walk the panel; B closes it (see Panels); Y focuses the HUD side buttons when
 -- nothing is open. Buttons are GuiButtons, so Roblox's own selection handles the movement; a gold rounded outline
 -- replaces the default white box. Roblox runtime; the choices are PadNavModel (Lune-tested).
 
@@ -101,15 +101,8 @@ function PadNav.init(panels: any, hudRoot: () -> GuiObject?)
 			end
 		end
 	end)
-	-- B closes the open panel; Y puts the focus on the HUD buttons. Sunk only while a panel is open (B) so the
-	-- default back behaviour is untouched otherwise.
-	ContextActionService:BindActionAtPriority("SplatPadBack", function(_, state)
-		if state == Enum.UserInputState.Begin and panels.isOpen() then
-			panels.close()
-			return Enum.ContextActionResult.Sink
-		end
-		return Enum.ContextActionResult.Pass
-	end, false, Enum.ContextActionPriority.High.Value, Enum.KeyCode.ButtonB)
+	-- B closes the open panel through Panels.requestClose (bound in Panels.init with Escape, so every close route is one
+	-- path). Y puts the focus on the HUD buttons.
 	ContextActionService:BindActionAtPriority("SplatPadHud", function(_, state)
 		if state == Enum.UserInputState.Begin and not panels.isOpen() then
 			PadNav.focus(hudRoot())

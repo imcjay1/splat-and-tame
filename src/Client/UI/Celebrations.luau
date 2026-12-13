@@ -13,6 +13,7 @@ local Deps = require(script.Parent.Deps)
 local Format = require(script.Parent.Format)
 local FxScreen = require(script.Parent.FxScreen)
 local Hud = require(script.Parent.Hud)
+local HudFrame = require(script.Parent.HudFrame)
 local Layout = require(script.Parent.Layout)
 local Motion = require(script.Parent.Motion)
 local Theme = require(script.Parent.Theme)
@@ -133,9 +134,7 @@ showUnlock = function(name: string, palette: { number })
 	local c1, c2 = palette[1] or 0x6B5BFF, palette[2] or palette[1] or 0xFFC93C
 	local width = math.min(vw - 24, 620)
 	-- ribbon centre: 28 percent down, but never above the safe area under the coins pill and first toast rows
-	local sz = g.AbsoluteSize
-	local info = Layout.compute(sz.X, sz.Y, UserInputService.TouchEnabled, nil)
-	local safeTop = Layout.celebrationTop(Layout.hud(info, Hud.buttonCount()), 2)
+	local safeTop = HudFrame.safeTop(g.AbsoluteSize, 2, select(3, viewport()))
 	local centreY = CardLayout.ribbonCentre(math.max(0.28 * vh, safeTop + 48 + 4), 96, if cardProbe then cardProbe() else nil, vh, safeTop + 48 + 4)
 	local holder, face = Ui.surface({
 		Name = "UnlockRibbon", Size = UDim2.fromOffset(width, 96), AnchorPoint = Vector2.new(0.5, 0.5),
