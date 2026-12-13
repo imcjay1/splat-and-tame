@@ -54,9 +54,9 @@
   "overBudget": false,
   "voxelCount": 231,
   "roles": [
+    "cliff.light",
     "grass",
     "leaf.shade",
-    "rock.light",
     "stone"
   ],
   "atlas": {
@@ -88,8 +88,8 @@
   "collision": [],
   "collisionMode": "none",
   "collisionLimit": 12,
-  "geometryHash": "4ae973c9a6d95cba",
-  "glbHash": "bf1fd9a75a0b6cbd",
+  "geometryHash": "4fd430d4c7f2d5a9",
+  "glbHash": "5b33523781ca8342",
   "textureHash": {},
   "spec": {},
   "sockets": null,
@@ -97,7 +97,7 @@
     "glb": "assets/kit/meshes/T_Rock_Fragment_S_B.glb"
   },
   "timings": {
-    "build": 0.004,
+    "build": 0.001,
     "mesh": 0.001,
     "bake": 0.0,
     "render": 0.0

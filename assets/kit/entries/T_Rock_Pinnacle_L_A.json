@@ -56,7 +56,7 @@
   "overBudget": false,
   "voxelCount": 38467,
   "roles": [
-    "rock.dark.dark"
+    "cliff.dark.dark"
   ],
   "atlas": {
     "width": 1024,
@@ -87,8 +87,8 @@
   "collision": [],
   "collisionMode": "none",
   "collisionLimit": 12,
-  "geometryHash": "be702f47b77a6451",
-  "glbHash": "5057caaf375a86b0",
+  "geometryHash": "f46ceac93df8e976",
+  "glbHash": "cabe2428997e6c50",
   "textureHash": {},
   "spec": {},
   "sockets": null,
@@ -96,8 +96,8 @@
     "glb": "assets/kit/meshes/T_Rock_Pinnacle_L_A.glb"
   },
   "timings": {
-    "build": 0.018,
-    "mesh": 0.054,
+    "build": 0.019,
+    "mesh": 0.081,
     "bake": 0.0,
     "render": 0.0
   }

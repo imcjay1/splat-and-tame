@@ -199,8 +199,12 @@ UNDER_ROLES = ["soil", "rock", "stone", "rock", "rock.shade", "rock", "rock.ligh
 # rock through the cliffs, darkening down the underside so the island reads as mid-to-dark rock against the sky
 # (pass 3: the old stone.light / stone bands made the cliffs near-white). No stone.light on rock pieces. Bands widen
 # below the rim (fewer, larger strata where the island tapers away).
-GRADE = [(3, "soil"), (8, "stone"), (18, "rock.light"), (36, "rock"), (64, "rock.shade"), (110, "rock.dark"),
-         (1e9, "rock.dark.dark")]
+# Exterior rock uses its own roles (cliff.*, palettes: a copy of the rock ramp unless the area sets darker cake-rock or
+# mid-value strata), so rim colours never move the island's prop rock (paint3b).
+GRADE = [(3, "soil"), (8, "stone"), (18, "cliff.light"), (36, "cliff"), (64, "cliff.shade"), (110, "cliff.dark"),
+         (1e9, "cliff.dark.dark")]
+ROCK_TO_CLIFF = (("rock.dark.dark", "cliff.dark.dark"), ("rock.dark", "cliff.dark"), ("rock.shade", "cliff.shade"),
+                 ("rock.light", "cliff.light"), ("rock", "cliff"))
 GRADE_ROLES = [r for _, r in GRADE]
 
 
@@ -276,7 +280,9 @@ def paint_shared(g: VoxelGrid, top: int, seed: int, ledge_cells=None, deep=None,
                 continue
             g.fill(m & (band == i), GRADE[i + 1][1])
     if deep is not None:
-        g.fill(s & deep, "rock.dark")
+        g.fill(s & deep, "cliff.dark")
+    for r, c in ROCK_TO_CLIFF:  # rock left unpainted (rows above a piece's grade start, pre-paint fills) joins the ramp
+        g.fill(g.is_(r), c)
     if ledge_cells is not None:
         tops = g.exposed_top() & ledge_cells
         if ledge_wide is not None:  # narrow ledges stay rock: a 1 to 3 stud turf strip reads as a green speck

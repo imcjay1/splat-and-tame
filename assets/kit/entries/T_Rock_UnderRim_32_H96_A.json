@@ -53,10 +53,10 @@
   "overBudget": false,
   "voxelCount": 82000,
   "roles": [
-    "rock",
-    "rock.dark",
-    "rock.dark.dark",
-    "rock.shade"
+    "cliff",
+    "cliff.dark",
+    "cliff.dark.dark",
+    "cliff.shade"
   ],
   "atlas": {
     "width": 1024,
@@ -87,8 +87,8 @@
   "collision": [],
   "collisionMode": "none",
   "collisionLimit": 12,
-  "geometryHash": "53eeabf4a759ca47",
-  "glbHash": "401897f73676b4d4",
+  "geometryHash": "910a6f6760790440",
+  "glbHash": "732c6fca239d8133",
   "textureHash": {},
   "spec": {},
   "sockets": null,
@@ -96,8 +96,8 @@
     "glb": "assets/kit/meshes/T_Rock_UnderRim_32_H96_A.glb"
   },
   "timings": {
-    "build": 0.089,
-    "mesh": 0.076,
+    "build": 0.097,
+    "mesh": 0.1,
     "bake": 0.0,
     "render": 0.0
   }

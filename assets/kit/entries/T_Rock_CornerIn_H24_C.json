@@ -53,11 +53,11 @@
   "overBudget": false,
   "voxelCount": 10815,
   "roles": [
+    "cliff",
+    "cliff.dark",
+    "cliff.light",
     "grass",
     "leaf.shade",
-    "rock",
-    "rock.dark",
-    "rock.light",
     "soil",
     "stone"
   ],
@@ -90,8 +90,8 @@
   "collision": [],
   "collisionMode": "none",
   "collisionLimit": 12,
-  "geometryHash": "c9c3060e1723aacc",
-  "glbHash": "0e1a04d5c7d35924",
+  "geometryHash": "cfaf10e0d48af537",
+  "glbHash": "c763627000ba8144",
   "textureHash": {},
   "spec": {},
   "sockets": null,
@@ -99,8 +99,8 @@
     "glb": "assets/kit/meshes/T_Rock_CornerIn_H24_C.glb"
   },
   "timings": {
-    "build": 0.007,
-    "mesh": 0.003,
+    "build": 0.012,
+    "mesh": 0.019,
     "bake": 0.0,
     "render": 0.0
   }

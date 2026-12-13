@@ -58,9 +58,9 @@
   "overBudget": false,
   "voxelCount": 1303760,
   "roles": [
-    "rock.dark",
-    "rock.dark.dark",
-    "rock.shade"
+    "cliff.dark",
+    "cliff.dark.dark",
+    "cliff.shade"
   ],
   "atlas": {
     "width": 1024,
@@ -91,8 +91,8 @@
   "collision": [],
   "collisionMode": "none",
   "collisionLimit": 12,
-  "geometryHash": "c7981397f977e175",
-  "glbHash": "ceb434c789ca7044",
+  "geometryHash": "66da2146de76b7aa",
+  "glbHash": "8e99d9dcd4a2a36e",
   "textureHash": {},
   "spec": {},
   "sockets": null,
@@ -100,8 +100,8 @@
     "glb": "assets/kit/meshes/T_Rock_Core_EdgeA_B.glb"
   },
   "timings": {
-    "build": 0.325,
-    "mesh": 0.867,
+    "build": 0.624,
+    "mesh": 1.675,
     "bake": 0.0,
     "render": 0.0
   }

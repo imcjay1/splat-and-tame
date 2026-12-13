@@ -57,7 +57,7 @@
   "overBudget": false,
   "voxelCount": 991,
   "roles": [
-    "rock.dark.dark"
+    "cliff.dark.dark"
   ],
   "atlas": {
     "width": 1024,
@@ -88,8 +88,8 @@
   "collision": [],
   "collisionMode": "none",
   "collisionLimit": 12,
-  "geometryHash": "cf5dbd749f8ecdf8",
-  "glbHash": "dc59624d5fc34a65",
+  "geometryHash": "06bf2dccd8f6be62",
+  "glbHash": "6d29cf687fc8d88b",
   "textureHash": {},
   "spec": {},
   "sockets": null,
@@ -98,7 +98,7 @@
   },
   "timings": {
     "build": 0.001,
-    "mesh": 0.005,
+    "mesh": 0.017,
     "bake": 0.0,
     "render": 0.0
   }
