@@ -375,7 +375,8 @@ local function showCard(view: Model.View, step: any, my: number)
 				end
 			end,
 		},
-		autoClose = Model.cardAutoClose,
+		-- the welcome card goes quickly: the first tame must land inside 20 s even for a player who never taps it
+		autoClose = if view.id == "Welcome" then 6 else Model.cardAutoClose,
 		confetti = if view.id == "Welcome" or view.id == "GoalChip" then 30 else nil,
 		sound = "uiOpen",
 		onShow = function()
