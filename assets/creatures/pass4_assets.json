@@ -1,431 +1,489 @@
 {
- "_note": "Image ids (rbxassetid) for pass 4 atlases, uploaded to Cameron's account via texture-carrier GLB Models p4tex01..12. Licensed pack art: never publish to the Creator Store. 'pass4' = 42 pack pets (Base/Shiny/Gold), 'original' = 8 originals plus RibbonKite/TempestWhale (Base), 'live' = Shiny/Gold for 37 live species. Pass 4b re-upload (13 Dec 2026): 44 atlases replaced via carrier models pb01..03.",
- "carrierModels": {
-  "fxtex": 79948399962766,
-  "p4tex01": 140045377278601,
-  "p4tex02": 100417338139126,
-  "p4tex03": 137540540134245,
-  "p4tex04": 123266904461567,
-  "p4tex05": 132473448751160,
-  "p4tex06": 122008454757639,
-  "p4tex07": 103831584371030,
-  "p4tex08": 121010195735577,
-  "p4tex09": 90738873729710,
-  "p4tex10": 84223651602216,
-  "p4tex11": 115053634206727,
-  "p4tex12": 93340962756559,
-  "pb01": 71225868046458,
-  "pb02": 84164339274548,
-  "pb03": 127740013437934
- },
- "live": {
-  "AuroraRay": {
-   "Gold": "rbxassetid://83064209034278",
-   "Shiny": "rbxassetid://101411369790864"
+  "_note": "Image ids (rbxassetid) for pass 4 atlases, uploaded to Cameron's account via texture-carrier GLB Models p4tex01..12. Licensed pack art: never publish to the Creator Store. 'pass4' = 42 pack pets (Base/Shiny/Gold), 'original' = 8 originals plus RibbonKite/TempestWhale (Base), 'live' = Shiny/Gold for 37 live species. Pass 4b re-upload (13 Dec 2026): 44 atlases replaced via carrier models pb01..03.",
+  "carrierModels": {
+    "fxtex": 79948399962766,
+    "p4tex01": 140045377278601,
+    "p4tex02": 100417338139126,
+    "p4tex03": 137540540134245,
+    "p4tex04": 123266904461567,
+    "p4tex05": 132473448751160,
+    "p4tex06": 122008454757639,
+    "p4tex07": 103831584371030,
+    "p4tex08": 121010195735577,
+    "p4tex09": 90738873729710,
+    "p4tex10": 84223651602216,
+    "p4tex11": 115053634206727,
+    "p4tex12": 93340962756559,
+    "pb01": 71225868046458,
+    "pb02": 84164339274548,
+    "pb03": 127740013437934
   },
-  "Bloomtrunk": {
-   "Gold": "rbxassetid://102456396215647",
-   "Shiny": "rbxassetid://83603175172894"
+  "live": {
+    "AuroraRay": {
+      "Gold": "rbxassetid://83064209034278",
+      "Shiny": "rbxassetid://101411369790864"
+    },
+    "Bloomtrunk": {
+      "Gold": "rbxassetid://102456396215647",
+      "Shiny": "rbxassetid://83603175172894"
+    },
+    "Burrowpup": {
+      "Gold": "rbxassetid://108195274343864",
+      "Shiny": "rbxassetid://90048320477872"
+    },
+    "Emberbrush": {
+      "Gold": "rbxassetid://74965093107558",
+      "Shiny": "rbxassetid://138872213335108"
+    },
+    "Frostnip": {
+      "Gold": "rbxassetid://103090346326287",
+      "Shiny": "rbxassetid://101199364169706"
+    },
+    "Geodeback": {
+      "Gold": "rbxassetid://82949338094073",
+      "Shiny": "rbxassetid://91874024509125"
+    },
+    "Glacier": {
+      "Gold": "rbxassetid://140635069693164",
+      "Shiny": "rbxassetid://100937096233860"
+    },
+    "Glimmerhorn": {
+      "Gold": "rbxassetid://120037177236445",
+      "Shiny": "rbxassetid://72178244064598"
+    },
+    "Glintpip": {
+      "Gold": "rbxassetid://120789728973671",
+      "Shiny": "rbxassetid://122189213151206"
+    },
+    "Gumdrop": {
+      "Gold": "rbxassetid://111884253544380",
+      "Shiny": "rbxassetid://126201861682301"
+    },
+    "Gustfin": {
+      "Gold": "rbxassetid://72016073683824",
+      "Shiny": "rbxassetid://87135985366048"
+    },
+    "HaloRam": {
+      "Gold": "rbxassetid://84386359393381",
+      "Shiny": "rbxassetid://99771822958481"
+    },
+    "Hopsprout": {
+      "Gold": "rbxassetid://123007530693271",
+      "Shiny": "rbxassetid://97597064730775"
+    },
+    "Jellybob": {
+      "Gold": "rbxassetid://115982245496672",
+      "Shiny": "rbxassetid://117952689612206"
+    },
+    "Lanternfin": {
+      "Gold": "rbxassetid://87773313166134",
+      "Shiny": "rbxassetid://79457352807934"
+    },
+    "Mallowseal": {
+      "Gold": "rbxassetid://70919362197347",
+      "Shiny": "rbxassetid://122744235097319"
+    },
+    "Mossloth": {
+      "Gold": "rbxassetid://129508162723499",
+      "Shiny": "rbxassetid://126469818312752"
+    },
+    "Mudlet": {
+      "Gold": "rbxassetid://108851054962915",
+      "Shiny": "rbxassetid://108740548246166"
+    },
+    "Nimbusneck": {
+      "Gold": "rbxassetid://130596401902716",
+      "Shiny": "rbxassetid://119381701365365"
+    },
+    "Pebblit": {
+      "Gold": "rbxassetid://107982590812932",
+      "Shiny": "rbxassetid://90526322587670"
+    },
+    "PuffBun": {
+      "Gold": "rbxassetid://130097052474259",
+      "Shiny": "rbxassetid://130098467393570"
+    },
+    "RibbonKite": {
+      "Gold": "rbxassetid://118762464313617",
+      "Shiny": "rbxassetid://80683514274180"
+    },
+    "Rumblecrab": {
+      "Gold": "rbxassetid://126725507515660",
+      "Shiny": "rbxassetid://103080004440703"
+    },
+    "Shardhorn": {
+      "Gold": "rbxassetid://70433825019841",
+      "Shiny": "rbxassetid://75481413822172"
+    },
+    "Sherbet": {
+      "Gold": "rbxassetid://139154612174251",
+      "Shiny": "rbxassetid://107665830493393"
+    },
+    "Spiralshell": {
+      "Gold": "rbxassetid://90872837461745",
+      "Shiny": "rbxassetid://129361303044153"
+    },
+    "Stormmane": {
+      "Gold": "rbxassetid://107321013638831",
+      "Shiny": "rbxassetid://97324757612974"
+    },
+    "Sugarflick": {
+      "Gold": "rbxassetid://128403250164464",
+      "Shiny": "rbxassetid://126762897441935"
+    },
+    "Sugarsphinx": {
+      "Gold": "rbxassetid://103120791134198",
+      "Shiny": "rbxassetid://76889711272721"
+    },
+    "Swirlpus": {
+      "Gold": "rbxassetid://121004325314362",
+      "Shiny": "rbxassetid://89488439211943"
+    },
+    "Taffycat": {
+      "Gold": "rbxassetid://132230180799847",
+      "Shiny": "rbxassetid://106096941125814"
+    },
+    "TempestWhale": {
+      "Gold": "rbxassetid://128737861800694",
+      "Shiny": "rbxassetid://135621926164427"
+    },
+    "Thunderback": {
+      "Gold": "rbxassetid://129431765451258",
+      "Shiny": "rbxassetid://73359075094321"
+    },
+    "Thunderpaw": {
+      "Gold": "rbxassetid://85656970121135",
+      "Shiny": "rbxassetid://105832707415755"
+    },
+    "Tundrabell": {
+      "Gold": "rbxassetid://137940725660683",
+      "Shiny": "rbxassetid://96726718726337"
+    },
+    "Voltstripe": {
+      "Gold": "rbxassetid://116974726766986",
+      "Shiny": "rbxassetid://124073907843153"
+    },
+    "Zapwing": {
+      "Gold": "rbxassetid://127091135302343",
+      "Shiny": "rbxassetid://132199945731929"
+    }
   },
-  "Burrowpup": {
-   "Gold": "rbxassetid://108195274343864",
-   "Shiny": "rbxassetid://90048320477872"
+  "original": {
+    "Boltcub": {
+      "Base": "rbxassetid://73133361369655",
+      "Gold": "rbxassetid://126760868353057",
+      "Shiny": "rbxassetid://103551655366370"
+    },
+    "Boltking": {
+      "Base": "rbxassetid://76285898806781",
+      "Gold": "rbxassetid://122124697871283",
+      "Shiny": "rbxassetid://71540956813627"
+    },
+    "Facetfox": {
+      "Base": "rbxassetid://108712204081549",
+      "Gold": "rbxassetid://132535526245805",
+      "Shiny": "rbxassetid://132428655396448"
+    },
+    "Facetkit": {
+      "Base": "rbxassetid://111636838153858",
+      "Gold": "rbxassetid://91720181019016",
+      "Shiny": "rbxassetid://90259898699418"
+    },
+    "Gummiboo": {
+      "Base": "rbxassetid://89046223803471",
+      "Gold": "rbxassetid://104863705147399",
+      "Shiny": "rbxassetid://87274312470635"
+    },
+    "Gummigrizz": {
+      "Base": "rbxassetid://128388291091845",
+      "Gold": "rbxassetid://139101838291893",
+      "Shiny": "rbxassetid://81466932696626"
+    },
+    "Puffling": {
+      "Base": "rbxassetid://106826084642419",
+      "Gold": "rbxassetid://91169694499311",
+      "Shiny": "rbxassetid://89400822535723"
+    },
+    "Puffram": {
+      "Base": "rbxassetid://89509304047989",
+      "Gold": "rbxassetid://103832583362513",
+      "Shiny": "rbxassetid://91670384306200"
+    },
+    "RibbonKite": {
+      "Base": "rbxassetid://107393798714290"
+    },
+    "TempestWhale": {
+      "Base": "rbxassetid://95843627531092"
+    }
   },
-  "Emberbrush": {
-   "Gold": "rbxassetid://74965093107558",
-   "Shiny": "rbxassetid://138872213335108"
+  "pass4": {
+    "Bloomnewt": {
+      "Base": "rbxassetid://84948078457933",
+      "Gold": "rbxassetid://72231522598001",
+      "Shiny": "rbxassetid://113075113761434"
+    },
+    "Boltclub": {
+      "Base": "rbxassetid://84286796404888",
+      "Gold": "rbxassetid://79503130464984",
+      "Shiny": "rbxassetid://132171583727060"
+    },
+    "Bonkle": {
+      "Base": "rbxassetid://71650699215706",
+      "Gold": "rbxassetid://117811811738805",
+      "Shiny": "rbxassetid://76507642287534"
+    },
+    "BurrowpupT2": {
+      "Base": "rbxassetid://105840900577650",
+      "Gold": "rbxassetid://71578184566673",
+      "Shiny": "rbxassetid://132411444429979"
+    },
+    "BurrowpupT3": {
+      "Base": "rbxassetid://93704188687432",
+      "Gold": "rbxassetid://113331715872436",
+      "Shiny": "rbxassetid://120517050313639"
+    },
+    "Clovertoe": {
+      "Base": "rbxassetid://136199737142548",
+      "Gold": "rbxassetid://72397010873079",
+      "Shiny": "rbxassetid://123502958688619"
+    },
+    "Cupcrab": {
+      "Base": "rbxassetid://132487459924805",
+      "Gold": "rbxassetid://133181318836518",
+      "Shiny": "rbxassetid://95477663017832"
+    },
+    "Dandywing": {
+      "Base": "rbxassetid://76607916682455",
+      "Gold": "rbxassetid://134826780569134",
+      "Shiny": "rbxassetid://91137995706497"
+    },
+    "Duskfin": {
+      "Base": "rbxassetid://112235370155509",
+      "Gold": "rbxassetid://91308910315733",
+      "Shiny": "rbxassetid://75430039628992"
+    },
+    "Floeneck": {
+      "Base": "rbxassetid://83022771947774",
+      "Gold": "rbxassetid://115097218714735",
+      "Shiny": "rbxassetid://96962369744858"
+    },
+    "Fortunepaw": {
+      "Base": "rbxassetid://96395498337677",
+      "Gold": "rbxassetid://138457481661197",
+      "Shiny": "rbxassetid://138213554261742"
+    },
+    "Frillbud": {
+      "Base": "rbxassetid://129289991705777",
+      "Gold": "rbxassetid://124949946239214",
+      "Shiny": "rbxassetid://109058051782434"
+    },
+    "Frostfang": {
+      "Base": "rbxassetid://106365853213678",
+      "Gold": "rbxassetid://106635572435750",
+      "Shiny": "rbxassetid://138621306870727"
+    },
+    "Frostflit": {
+      "Base": "rbxassetid://76432949304886",
+      "Gold": "rbxassetid://78703401181188",
+      "Shiny": "rbxassetid://138098098383998"
+    },
+    "Gemcloak": {
+      "Base": "rbxassetid://114529016402833",
+      "Gold": "rbxassetid://99378134625605",
+      "Shiny": "rbxassetid://79954336099352"
+    },
+    "Gemwing": {
+      "Base": "rbxassetid://73639943730212",
+      "Gold": "rbxassetid://106954519372572",
+      "Shiny": "rbxassetid://127543975539827"
+    },
+    "Glaciblade": {
+      "Base": "rbxassetid://137335007318742",
+      "Gold": "rbxassetid://84130135096058",
+      "Shiny": "rbxassetid://80281563385121"
+    },
+    "Glintclaw": {
+      "Base": "rbxassetid://114140359593075",
+      "Gold": "rbxassetid://76906459272271",
+      "Shiny": "rbxassetid://78342468253144"
+    },
+    "Gumdragon": {
+      "Base": "rbxassetid://118491084765094",
+      "Gold": "rbxassetid://71328016668227",
+      "Shiny": "rbxassetid://94858598562959"
+    },
+    "Gumguppy": {
+      "Base": "rbxassetid://87802547408320",
+      "Gold": "rbxassetid://97074463909240",
+      "Shiny": "rbxassetid://122329811036073"
+    },
+    "Hedgeback": {
+      "Base": "rbxassetid://101223973211164",
+      "Gold": "rbxassetid://75758671335714",
+      "Shiny": "rbxassetid://81750205423941"
+    },
+    "Islandback": {
+      "Base": "rbxassetid://72190982286901",
+      "Gold": "rbxassetid://108180756399920",
+      "Shiny": "rbxassetid://129488174262964"
+    },
+    "Jamclaw": {
+      "Base": "rbxassetid://83826474563435",
+      "Gold": "rbxassetid://74467469537931",
+      "Shiny": "rbxassetid://106716976020279"
+    },
+    "Lanterngator": {
+      "Base": "rbxassetid://87005051698033",
+      "Gold": "rbxassetid://86905918351836",
+      "Shiny": "rbxassetid://111812774630490"
+    },
+    "Lumicoil": {
+      "Base": "rbxassetid://127330895788457",
+      "Gold": "rbxassetid://74444651459478",
+      "Shiny": "rbxassetid://136623102590865"
+    },
+    "Mochipig": {
+      "Base": "rbxassetid://77801446067331",
+      "Gold": "rbxassetid://104955178379712",
+      "Shiny": "rbxassetid://80435998595713"
+    },
+    "Mushbelly": {
+      "Base": "rbxassetid://120593929377105",
+      "Gold": "rbxassetid://100249313681818",
+      "Shiny": "rbxassetid://77646606684393"
+    },
+    "Puddlepaw": {
+      "Base": "rbxassetid://90717375189964",
+      "Gold": "rbxassetid://97819237224131",
+      "Shiny": "rbxassetid://108509475053625"
+    },
+    "Rimewolf": {
+      "Base": "rbxassetid://99557687862420",
+      "Gold": "rbxassetid://103702527254578",
+      "Shiny": "rbxassetid://118354139448053"
+    },
+    "Shellcake": {
+      "Base": "rbxassetid://86363694757451",
+      "Gold": "rbxassetid://96731952439501",
+      "Shiny": "rbxassetid://80483262466227"
+    },
+    "Sparkfrill": {
+      "Base": "rbxassetid://138744628309626",
+      "Gold": "rbxassetid://132216921292918",
+      "Shiny": "rbxassetid://85144996131834"
+    },
+    "Sprinkletops": {
+      "Base": "rbxassetid://81989301250447",
+      "Gold": "rbxassetid://82003164313458",
+      "Shiny": "rbxassetid://132227876163600"
+    },
+    "Squallwing": {
+      "Base": "rbxassetid://122360337153580",
+      "Gold": "rbxassetid://116695176091422",
+      "Shiny": "rbxassetid://122905587843231"
+    },
+    "Stormsail": {
+      "Base": "rbxassetid://101745387830781",
+      "Gold": "rbxassetid://136873884400562",
+      "Shiny": "rbxassetid://78959746104039"
+    },
+    "Sugarneck": {
+      "Base": "rbxassetid://136288409120952",
+      "Gold": "rbxassetid://133495159254194",
+      "Shiny": "rbxassetid://117642630498555"
+    },
+    "Taffyhorse": {
+      "Base": "rbxassetid://87339701858985",
+      "Gold": "rbxassetid://100148043042037",
+      "Shiny": "rbxassetid://118223682176130"
+    },
+    "Tempestacle": {
+      "Base": "rbxassetid://98902928694604",
+      "Gold": "rbxassetid://137817880064229",
+      "Shiny": "rbxassetid://117913491219663"
+    },
+    "Thistledome": {
+      "Base": "rbxassetid://135874263814663",
+      "Gold": "rbxassetid://82889253146342",
+      "Shiny": "rbxassetid://82232392824240"
+    },
+    "Thunderbeak": {
+      "Base": "rbxassetid://99843260582478",
+      "Gold": "rbxassetid://133343412463116",
+      "Shiny": "rbxassetid://99612704295085"
+    },
+    "Thunderhammer": {
+      "Base": "rbxassetid://78328305925852",
+      "Gold": "rbxassetid://111864467267220",
+      "Shiny": "rbxassetid://81091255656351"
+    },
+    "Thunderjaw": {
+      "Base": "rbxassetid://71232963285256",
+      "Gold": "rbxassetid://131079866150522",
+      "Shiny": "rbxassetid://78851648019212"
+    },
+    "Voltjaw": {
+      "Base": "rbxassetid://138706287892892",
+      "Gold": "rbxassetid://76561410120654",
+      "Shiny": "rbxassetid://120366976541366"
+    }
   },
-  "Frostnip": {
-   "Gold": "rbxassetid://103090346326287",
-   "Shiny": "rbxassetid://101199364169706"
-  },
-  "Geodeback": {
-   "Gold": "rbxassetid://82949338094073",
-   "Shiny": "rbxassetid://91874024509125"
-  },
-  "Glacier": {
-   "Gold": "rbxassetid://140635069693164",
-   "Shiny": "rbxassetid://100937096233860"
-  },
-  "Glimmerhorn": {
-   "Gold": "rbxassetid://120037177236445",
-   "Shiny": "rbxassetid://72178244064598"
-  },
-  "Glintpip": {
-   "Gold": "rbxassetid://120789728973671",
-   "Shiny": "rbxassetid://122189213151206"
-  },
-  "Gumdrop": {
-   "Gold": "rbxassetid://111884253544380",
-   "Shiny": "rbxassetid://126201861682301"
-  },
-  "Gustfin": {
-   "Gold": "rbxassetid://72016073683824",
-   "Shiny": "rbxassetid://87135985366048"
-  },
-  "HaloRam": {
-   "Gold": "rbxassetid://84386359393381",
-   "Shiny": "rbxassetid://99771822958481"
-  },
-  "Hopsprout": {
-   "Gold": "rbxassetid://123007530693271",
-   "Shiny": "rbxassetid://97597064730775"
-  },
-  "Jellybob": {
-   "Gold": "rbxassetid://115982245496672",
-   "Shiny": "rbxassetid://117952689612206"
-  },
-  "Lanternfin": {
-   "Gold": "rbxassetid://87773313166134",
-   "Shiny": "rbxassetid://79457352807934"
-  },
-  "Mallowseal": {
-   "Gold": "rbxassetid://70919362197347",
-   "Shiny": "rbxassetid://122744235097319"
-  },
-  "Mossloth": {
-   "Gold": "rbxassetid://129508162723499",
-   "Shiny": "rbxassetid://126469818312752"
-  },
-  "Mudlet": {
-   "Gold": "rbxassetid://108851054962915",
-   "Shiny": "rbxassetid://108740548246166"
-  },
-  "Nimbusneck": {
-   "Gold": "rbxassetid://130596401902716",
-   "Shiny": "rbxassetid://119381701365365"
-  },
-  "Pebblit": {
-   "Gold": "rbxassetid://107982590812932",
-   "Shiny": "rbxassetid://90526322587670"
-  },
-  "PuffBun": {
-   "Gold": "rbxassetid://130097052474259",
-   "Shiny": "rbxassetid://130098467393570"
-  },
-  "RibbonKite": {
-   "Gold": "rbxassetid://118762464313617",
-   "Shiny": "rbxassetid://80683514274180"
-  },
-  "Rumblecrab": {
-   "Gold": "rbxassetid://126725507515660",
-   "Shiny": "rbxassetid://103080004440703"
-  },
-  "Shardhorn": {
-   "Gold": "rbxassetid://70433825019841",
-   "Shiny": "rbxassetid://75481413822172"
-  },
-  "Sherbet": {
-   "Gold": "rbxassetid://139154612174251",
-   "Shiny": "rbxassetid://107665830493393"
-  },
-  "Spiralshell": {
-   "Gold": "rbxassetid://90872837461745",
-   "Shiny": "rbxassetid://129361303044153"
-  },
-  "Stormmane": {
-   "Gold": "rbxassetid://107321013638831",
-   "Shiny": "rbxassetid://97324757612974"
-  },
-  "Sugarflick": {
-   "Gold": "rbxassetid://128403250164464",
-   "Shiny": "rbxassetid://126762897441935"
-  },
-  "Sugarsphinx": {
-   "Gold": "rbxassetid://103120791134198",
-   "Shiny": "rbxassetid://76889711272721"
-  },
-  "Swirlpus": {
-   "Gold": "rbxassetid://121004325314362",
-   "Shiny": "rbxassetid://89488439211943"
-  },
-  "Taffycat": {
-   "Gold": "rbxassetid://132230180799847",
-   "Shiny": "rbxassetid://106096941125814"
-  },
-  "TempestWhale": {
-   "Gold": "rbxassetid://128737861800694",
-   "Shiny": "rbxassetid://135621926164427"
-  },
-  "Thunderback": {
-   "Gold": "rbxassetid://129431765451258",
-   "Shiny": "rbxassetid://73359075094321"
-  },
-  "Thunderpaw": {
-   "Gold": "rbxassetid://85656970121135",
-   "Shiny": "rbxassetid://105832707415755"
-  },
-  "Tundrabell": {
-   "Gold": "rbxassetid://137940725660683",
-   "Shiny": "rbxassetid://96726718726337"
-  },
-  "Voltstripe": {
-   "Gold": "rbxassetid://116974726766986",
-   "Shiny": "rbxassetid://124073907843153"
-  },
-  "Zapwing": {
-   "Gold": "rbxassetid://127091135302343",
-   "Shiny": "rbxassetid://132199945731929"
+  "animations": {
+    "Boltcub": {
+      "Idle": 119361761834409,
+      "Celebrate": 86012717939075,
+      "Run": 109864310820090,
+      "Spawn": 91997958234426,
+      "Walk": 130836366135016
+    },
+    "Boltking": {
+      "Celebrate": 127747961317490,
+      "Idle": 118778843716889,
+      "Run": 135957584077825,
+      "Spawn": 107359719557822,
+      "Walk": 92068186583782
+    },
+    "Facetfox": {
+      "Celebrate": 110657553978472,
+      "Idle": 111155749205231,
+      "Run": 92796450786749,
+      "Spawn": 73582698086525,
+      "Walk": 128519578716890
+    },
+    "Facetkit": {
+      "Celebrate": 112345019341759,
+      "Idle": 99944806975814,
+      "Run": 112266783538089,
+      "Spawn": 83941554308561,
+      "Walk": 84620968918432
+    },
+    "Gummiboo": {
+      "Celebrate": 110085278794799,
+      "Idle": 81359424102498,
+      "Run": 71186824030905,
+      "Spawn": 72321708237616,
+      "Walk": 76690194445260
+    },
+    "Gummigrizz": {
+      "Celebrate": 84223654751470,
+      "Idle": 131228819280423,
+      "Run": 87269745899193,
+      "Spawn": 127551542724487,
+      "Walk": 109986493232842
+    },
+    "Puffling": {
+      "Celebrate": 108024728151858,
+      "Idle": 89106676754851,
+      "Run": 139698903951868,
+      "Spawn": 134535742762992,
+      "Walk": 134556492039765
+    },
+    "Puffram": {
+      "Celebrate": 92403980354342,
+      "Idle": 113167601744453,
+      "Run": 139855902281416,
+      "Spawn": 90366388905370,
+      "Walk": 95702541510735
+    }
   }
- },
- "original": {
-  "Boltcub": {
-   "Base": "rbxassetid://73133361369655",
-   "Gold": "rbxassetid://126760868353057",
-   "Shiny": "rbxassetid://103551655366370"
-  },
-  "Boltking": {
-   "Base": "rbxassetid://76285898806781",
-   "Gold": "rbxassetid://122124697871283",
-   "Shiny": "rbxassetid://71540956813627"
-  },
-  "Facetfox": {
-   "Base": "rbxassetid://108712204081549",
-   "Gold": "rbxassetid://132535526245805",
-   "Shiny": "rbxassetid://132428655396448"
-  },
-  "Facetkit": {
-   "Base": "rbxassetid://111636838153858",
-   "Gold": "rbxassetid://91720181019016",
-   "Shiny": "rbxassetid://90259898699418"
-  },
-  "Gummiboo": {
-   "Base": "rbxassetid://89046223803471",
-   "Gold": "rbxassetid://104863705147399",
-   "Shiny": "rbxassetid://87274312470635"
-  },
-  "Gummigrizz": {
-   "Base": "rbxassetid://128388291091845",
-   "Gold": "rbxassetid://139101838291893",
-   "Shiny": "rbxassetid://81466932696626"
-  },
-  "Puffling": {
-   "Base": "rbxassetid://106826084642419",
-   "Gold": "rbxassetid://91169694499311",
-   "Shiny": "rbxassetid://89400822535723"
-  },
-  "Puffram": {
-   "Base": "rbxassetid://89509304047989",
-   "Gold": "rbxassetid://103832583362513",
-   "Shiny": "rbxassetid://91670384306200"
-  },
-  "RibbonKite": {
-   "Base": "rbxassetid://107393798714290"
-  },
-  "TempestWhale": {
-   "Base": "rbxassetid://95843627531092"
-  }
- },
- "pass4": {
-  "Bloomnewt": {
-   "Base": "rbxassetid://84948078457933",
-   "Gold": "rbxassetid://72231522598001",
-   "Shiny": "rbxassetid://113075113761434"
-  },
-  "Boltclub": {
-   "Base": "rbxassetid://84286796404888",
-   "Gold": "rbxassetid://79503130464984",
-   "Shiny": "rbxassetid://132171583727060"
-  },
-  "Bonkle": {
-   "Base": "rbxassetid://71650699215706",
-   "Gold": "rbxassetid://117811811738805",
-   "Shiny": "rbxassetid://76507642287534"
-  },
-  "BurrowpupT2": {
-   "Base": "rbxassetid://105840900577650",
-   "Gold": "rbxassetid://71578184566673",
-   "Shiny": "rbxassetid://132411444429979"
-  },
-  "BurrowpupT3": {
-   "Base": "rbxassetid://93704188687432",
-   "Gold": "rbxassetid://113331715872436",
-   "Shiny": "rbxassetid://120517050313639"
-  },
-  "Clovertoe": {
-   "Base": "rbxassetid://136199737142548",
-   "Gold": "rbxassetid://72397010873079",
-   "Shiny": "rbxassetid://123502958688619"
-  },
-  "Cupcrab": {
-   "Base": "rbxassetid://132487459924805",
-   "Gold": "rbxassetid://133181318836518",
-   "Shiny": "rbxassetid://95477663017832"
-  },
-  "Dandywing": {
-   "Base": "rbxassetid://76607916682455",
-   "Gold": "rbxassetid://134826780569134",
-   "Shiny": "rbxassetid://91137995706497"
-  },
-  "Duskfin": {
-   "Base": "rbxassetid://112235370155509",
-   "Gold": "rbxassetid://91308910315733",
-   "Shiny": "rbxassetid://75430039628992"
-  },
-  "Floeneck": {
-   "Base": "rbxassetid://83022771947774",
-   "Gold": "rbxassetid://115097218714735",
-   "Shiny": "rbxassetid://96962369744858"
-  },
-  "Fortunepaw": {
-   "Base": "rbxassetid://96395498337677",
-   "Gold": "rbxassetid://138457481661197",
-   "Shiny": "rbxassetid://138213554261742"
-  },
-  "Frillbud": {
-   "Base": "rbxassetid://129289991705777",
-   "Gold": "rbxassetid://124949946239214",
-   "Shiny": "rbxassetid://109058051782434"
-  },
-  "Frostfang": {
-   "Base": "rbxassetid://106365853213678",
-   "Gold": "rbxassetid://106635572435750",
-   "Shiny": "rbxassetid://138621306870727"
-  },
-  "Frostflit": {
-   "Base": "rbxassetid://76432949304886",
-   "Gold": "rbxassetid://78703401181188",
-   "Shiny": "rbxassetid://138098098383998"
-  },
-  "Gemcloak": {
-   "Base": "rbxassetid://114529016402833",
-   "Gold": "rbxassetid://99378134625605",
-   "Shiny": "rbxassetid://79954336099352"
-  },
-  "Gemwing": {
-   "Base": "rbxassetid://73639943730212",
-   "Gold": "rbxassetid://106954519372572",
-   "Shiny": "rbxassetid://127543975539827"
-  },
-  "Glaciblade": {
-   "Base": "rbxassetid://137335007318742",
-   "Gold": "rbxassetid://84130135096058",
-   "Shiny": "rbxassetid://80281563385121"
-  },
-  "Glintclaw": {
-   "Base": "rbxassetid://114140359593075",
-   "Gold": "rbxassetid://76906459272271",
-   "Shiny": "rbxassetid://78342468253144"
-  },
-  "Gumdragon": {
-   "Base": "rbxassetid://118491084765094",
-   "Gold": "rbxassetid://71328016668227",
-   "Shiny": "rbxassetid://94858598562959"
-  },
-  "Gumguppy": {
-   "Base": "rbxassetid://87802547408320",
-   "Gold": "rbxassetid://97074463909240",
-   "Shiny": "rbxassetid://122329811036073"
-  },
-  "Hedgeback": {
-   "Base": "rbxassetid://101223973211164",
-   "Gold": "rbxassetid://75758671335714",
-   "Shiny": "rbxassetid://81750205423941"
-  },
-  "Islandback": {
-   "Base": "rbxassetid://72190982286901",
-   "Gold": "rbxassetid://108180756399920",
-   "Shiny": "rbxassetid://129488174262964"
-  },
-  "Jamclaw": {
-   "Base": "rbxassetid://83826474563435",
-   "Gold": "rbxassetid://74467469537931",
-   "Shiny": "rbxassetid://106716976020279"
-  },
-  "Lanterngator": {
-   "Base": "rbxassetid://87005051698033",
-   "Gold": "rbxassetid://86905918351836",
-   "Shiny": "rbxassetid://111812774630490"
-  },
-  "Lumicoil": {
-   "Base": "rbxassetid://127330895788457",
-   "Gold": "rbxassetid://74444651459478",
-   "Shiny": "rbxassetid://136623102590865"
-  },
-  "Mochipig": {
-   "Base": "rbxassetid://77801446067331",
-   "Gold": "rbxassetid://104955178379712",
-   "Shiny": "rbxassetid://80435998595713"
-  },
-  "Mushbelly": {
-   "Base": "rbxassetid://120593929377105",
-   "Gold": "rbxassetid://100249313681818",
-   "Shiny": "rbxassetid://77646606684393"
-  },
-  "Puddlepaw": {
-   "Base": "rbxassetid://90717375189964",
-   "Gold": "rbxassetid://97819237224131",
-   "Shiny": "rbxassetid://108509475053625"
-  },
-  "Rimewolf": {
-   "Base": "rbxassetid://99557687862420",
-   "Gold": "rbxassetid://103702527254578",
-   "Shiny": "rbxassetid://118354139448053"
-  },
-  "Shellcake": {
-   "Base": "rbxassetid://86363694757451",
-   "Gold": "rbxassetid://96731952439501",
-   "Shiny": "rbxassetid://80483262466227"
-  },
-  "Sparkfrill": {
-   "Base": "rbxassetid://138744628309626",
-   "Gold": "rbxassetid://132216921292918",
-   "Shiny": "rbxassetid://85144996131834"
-  },
-  "Sprinkletops": {
-   "Base": "rbxassetid://81989301250447",
-   "Gold": "rbxassetid://82003164313458",
-   "Shiny": "rbxassetid://132227876163600"
-  },
-  "Squallwing": {
-   "Base": "rbxassetid://122360337153580",
-   "Gold": "rbxassetid://116695176091422",
-   "Shiny": "rbxassetid://122905587843231"
-  },
-  "Stormsail": {
-   "Base": "rbxassetid://101745387830781",
-   "Gold": "rbxassetid://136873884400562",
-   "Shiny": "rbxassetid://78959746104039"
-  },
-  "Sugarneck": {
-   "Base": "rbxassetid://136288409120952",
-   "Gold": "rbxassetid://133495159254194",
-   "Shiny": "rbxassetid://117642630498555"
-  },
-  "Taffyhorse": {
-   "Base": "rbxassetid://87339701858985",
-   "Gold": "rbxassetid://100148043042037",
-   "Shiny": "rbxassetid://118223682176130"
-  },
-  "Tempestacle": {
-   "Base": "rbxassetid://98902928694604",
-   "Gold": "rbxassetid://137817880064229",
-   "Shiny": "rbxassetid://117913491219663"
-  },
-  "Thistledome": {
-   "Base": "rbxassetid://135874263814663",
-   "Gold": "rbxassetid://82889253146342",
-   "Shiny": "rbxassetid://82232392824240"
-  },
-  "Thunderbeak": {
-   "Base": "rbxassetid://99843260582478",
-   "Gold": "rbxassetid://133343412463116",
-   "Shiny": "rbxassetid://99612704295085"
-  },
-  "Thunderhammer": {
-   "Base": "rbxassetid://78328305925852",
-   "Gold": "rbxassetid://111864467267220",
-   "Shiny": "rbxassetid://81091255656351"
-  },
-  "Thunderjaw": {
-   "Base": "rbxassetid://71232963285256",
-   "Gold": "rbxassetid://131079866150522",
-   "Shiny": "rbxassetid://78851648019212"
-  },
-  "Voltjaw": {
-   "Base": "rbxassetid://138706287892892",
-   "Gold": "rbxassetid://76561410120654",
-   "Shiny": "rbxassetid://120366976541366"
-  }
- }
 }
