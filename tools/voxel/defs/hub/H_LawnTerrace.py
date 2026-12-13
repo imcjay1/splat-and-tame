@@ -16,7 +16,7 @@ META = {
     "voxel": 1.0,
     "size": (128, 7, 128),
     "ground_y": 7,
-    "budget": 2000,
+    "budget": 4200,
     "variants": {"A": {}},
 }
 
