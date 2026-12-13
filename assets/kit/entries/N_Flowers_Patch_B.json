@@ -24,9 +24,10 @@
     "meadow_ab",
     "meadow_b",
     "meadow_bb",
-    "meadow_c",
     "meadow_cb",
-    "meadow_db"
+    "meadow_db",
+    "meadow_e",
+    "meadow_eb"
   ],
   "voxelSize": 0.25,
   "voxels": [
@@ -102,9 +103,10 @@
     "meadow_ab": "a2a6016c99d39920",
     "meadow_b": "16da3bf8806f48bc",
     "meadow_bb": "2e8d5f4016a5863f",
-    "meadow_c": "6a3f143cb4a7b3ef",
     "meadow_cb": "7f805b83c1a74571",
-    "meadow_db": "cf8051fffe606518"
+    "meadow_db": "cf8051fffe606518",
+    "meadow_e": "c80bc4a20e6ab3af",
+    "meadow_eb": "7a0862f7e4a89b85"
   },
   "spec": {},
   "sockets": null,
@@ -117,14 +119,15 @@
     "texture:meadow_ab": "assets/kit/textures/N_Flowers_Patch_B__meadow_ab.png",
     "texture:meadow_b": "assets/kit/textures/N_Flowers_Patch_B__meadow_b.png",
     "texture:meadow_bb": "assets/kit/textures/N_Flowers_Patch_B__meadow_bb.png",
-    "texture:meadow_c": "assets/kit/textures/N_Flowers_Patch_B__meadow_c.png",
     "texture:meadow_cb": "assets/kit/textures/N_Flowers_Patch_B__meadow_cb.png",
-    "texture:meadow_db": "assets/kit/textures/N_Flowers_Patch_B__meadow_db.png"
+    "texture:meadow_db": "assets/kit/textures/N_Flowers_Patch_B__meadow_db.png",
+    "texture:meadow_e": "assets/kit/textures/N_Flowers_Patch_B__meadow_e.png",
+    "texture:meadow_eb": "assets/kit/textures/N_Flowers_Patch_B__meadow_eb.png"
   },
   "timings": {
-    "build": 0.001,
+    "build": 0.0,
     "mesh": 0.002,
-    "bake": 0.199,
+    "bake": 0.216,
     "render": 0.0
   },
   "roblox": {

@@ -19,9 +19,7 @@
   "palettes": [
     "meadow",
     "meadow_d",
-    "candy",
-    "meadow_a",
-    "storm_c"
+    "candy"
   ],
   "voxelSize": 0.5,
   "voxels": [
@@ -143,9 +141,9 @@
     "glb": "assets/kit/meshes/N_Vine_Hang_A.glb"
   },
   "timings": {
-    "build": 0.0,
-    "mesh": 0.001,
-    "bake": 0.032,
+    "build": 0.001,
+    "mesh": 0.002,
+    "bake": 0.0,
     "render": 0.0
   },
   "roblox": {

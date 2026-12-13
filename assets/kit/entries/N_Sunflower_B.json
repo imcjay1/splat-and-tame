@@ -20,8 +20,7 @@
     "meadow",
     "meadow_d",
     "candy",
-    "meadow_b",
-    "meadow_bb"
+    "meadow_b"
   ],
   "voxelSize": 0.5,
   "voxels": [
@@ -144,8 +143,7 @@
     "meadow": "d9270da84e0ab2a3",
     "meadow_d": "d09d4b054b0735ca",
     "candy": "16b5da5664e0ebbf",
-    "meadow_b": "4aebc7721dbc790a",
-    "meadow_bb": "5fb7de60b415eaef"
+    "meadow_b": "4aebc7721dbc790a"
   },
   "spec": {},
   "sockets": null,
@@ -154,13 +152,12 @@
     "texture:meadow": "assets/kit/textures/N_Sunflower_B__meadow.png",
     "texture:meadow_d": "assets/kit/textures/N_Sunflower_B__meadow_d.png",
     "texture:candy": "assets/kit/textures/N_Sunflower_B__candy.png",
-    "texture:meadow_b": "assets/kit/textures/N_Sunflower_B__meadow_b.png",
-    "texture:meadow_bb": "assets/kit/textures/N_Sunflower_B__meadow_bb.png"
+    "texture:meadow_b": "assets/kit/textures/N_Sunflower_B__meadow_b.png"
   },
   "timings": {
-    "build": 0.001,
+    "build": 0.0,
     "mesh": 0.002,
-    "bake": 0.046,
+    "bake": 0.023,
     "render": 0.0
   },
   "roblox": {

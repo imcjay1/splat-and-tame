@@ -26,9 +26,7 @@
     "meadow_a",
     "meadow_ab",
     "meadow_b",
-    "meadow_bb",
     "meadow_c",
-    "meadow_cb",
     "meadow_d",
     "meadow_db",
     "meadow_e"
@@ -125,9 +123,7 @@
     "meadow_a": "b071ce442ba1789e",
     "meadow_ab": "9f1d068a3f53edb8",
     "meadow_b": "4ac0ac4420c407cb",
-    "meadow_bb": "055e21c29e31cf86",
     "meadow_c": "f1b4aaf60ad1bfde",
-    "meadow_cb": "64641c70bd9c9a3a",
     "meadow_d": "46f4a546be2a5047",
     "meadow_db": "7ac24007eaa0ee42",
     "meadow_e": "0bda8711cb34ee2d"
@@ -143,18 +139,16 @@
     "texture:meadow_a": "assets/kit/textures/T_Ground_Flat_D__meadow_a.png",
     "texture:meadow_ab": "assets/kit/textures/T_Ground_Flat_D__meadow_ab.png",
     "texture:meadow_b": "assets/kit/textures/T_Ground_Flat_D__meadow_b.png",
-    "texture:meadow_bb": "assets/kit/textures/T_Ground_Flat_D__meadow_bb.png",
     "texture:meadow_c": "assets/kit/textures/T_Ground_Flat_D__meadow_c.png",
-    "texture:meadow_cb": "assets/kit/textures/T_Ground_Flat_D__meadow_cb.png",
     "texture:meadow_d": "assets/kit/textures/T_Ground_Flat_D__meadow_d.png",
     "texture:meadow_db": "assets/kit/textures/T_Ground_Flat_D__meadow_db.png",
     "texture:meadow_e": "assets/kit/textures/T_Ground_Flat_D__meadow_e.png"
   },
   "timings": {
     "build": 0.001,
-    "mesh": 0.007,
-    "bake": 0.079,
-    "render": 0.128
+    "mesh": 0.002,
+    "bake": 0.024,
+    "render": 0.043
   },
   "roblox": {
     "model": null,

@@ -21,10 +21,7 @@
     "meadow",
     "candy",
     "crystal",
-    "storm",
-    "candy_a",
-    "crystal_b",
-    "meadow_a"
+    "storm"
   ],
   "voxelSize": 1.0,
   "voxels": [
@@ -267,10 +264,7 @@
     "meadow": "a4e938710c83eff0",
     "candy": "15293fc02e574966",
     "crystal": "ade3640f57cf6850",
-    "storm": "bbb4ee6abe33d668",
-    "candy_a": "363ae1ef9e651a04",
-    "crystal_b": "439128c49585afa1",
-    "meadow_a": "8148e6770513b25e"
+    "storm": "bbb4ee6abe33d668"
   },
   "spec": {},
   "sockets": null,
@@ -279,15 +273,12 @@
     "texture:meadow": "assets/kit/textures/T_Massif_Mass_64_A__meadow.png",
     "texture:candy": "assets/kit/textures/T_Massif_Mass_64_A__candy.png",
     "texture:crystal": "assets/kit/textures/T_Massif_Mass_64_A__crystal.png",
-    "texture:storm": "assets/kit/textures/T_Massif_Mass_64_A__storm.png",
-    "texture:candy_a": "assets/kit/textures/T_Massif_Mass_64_A__candy_a.png",
-    "texture:crystal_b": "assets/kit/textures/T_Massif_Mass_64_A__crystal_b.png",
-    "texture:meadow_a": "assets/kit/textures/T_Massif_Mass_64_A__meadow_a.png"
+    "texture:storm": "assets/kit/textures/T_Massif_Mass_64_A__storm.png"
   },
   "timings": {
-    "build": 0.085,
-    "mesh": 0.091,
-    "bake": 0.949,
-    "render": 0.946
+    "build": 0.034,
+    "mesh": 0.036,
+    "bake": 0.19,
+    "render": 0.202
   }
 }

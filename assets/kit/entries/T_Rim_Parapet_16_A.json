@@ -22,17 +22,9 @@
     "candy",
     "crystal",
     "storm",
-    "candy_db",
-    "candy_e",
     "candy_eb",
-    "crystal_db",
-    "crystal_e",
     "crystal_eb",
-    "meadow_e",
-    "meadow_eb",
-    "storm_db",
-    "storm_e",
-    "storm_eb"
+    "meadow_eb"
   ],
   "voxelSize": 0.5,
   "voxels": [
@@ -119,17 +111,9 @@
     "candy": "604c281c26be5a27",
     "crystal": "cfe60c30008250bd",
     "storm": "4dbdb14d90b9d433",
-    "candy_db": "ce2ede52a4d0ebd2",
-    "candy_e": "561d91f654780bd9",
     "candy_eb": "561d91f654780bd9",
-    "crystal_db": "3f3c73ba4e7a6f80",
-    "crystal_e": "3f3c73ba4e7a6f80",
     "crystal_eb": "3f3c73ba4e7a6f80",
-    "meadow_e": "9a56a040872aada1",
-    "meadow_eb": "9a56a040872aada1",
-    "storm_db": "5bbc7f7642964ec1",
-    "storm_e": "5bbc7f7642964ec1",
-    "storm_eb": "5bbc7f7642964ec1"
+    "meadow_eb": "9a56a040872aada1"
   },
   "spec": {},
   "sockets": null,
@@ -139,23 +123,15 @@
     "texture:candy": "assets/kit/textures/T_Rim_Parapet_16_A__candy.png",
     "texture:crystal": "assets/kit/textures/T_Rim_Parapet_16_A__crystal.png",
     "texture:storm": "assets/kit/textures/T_Rim_Parapet_16_A__storm.png",
-    "texture:candy_db": "assets/kit/textures/T_Rim_Parapet_16_A__candy_db.png",
-    "texture:candy_e": "assets/kit/textures/T_Rim_Parapet_16_A__candy_e.png",
     "texture:candy_eb": "assets/kit/textures/T_Rim_Parapet_16_A__candy_eb.png",
-    "texture:crystal_db": "assets/kit/textures/T_Rim_Parapet_16_A__crystal_db.png",
-    "texture:crystal_e": "assets/kit/textures/T_Rim_Parapet_16_A__crystal_e.png",
     "texture:crystal_eb": "assets/kit/textures/T_Rim_Parapet_16_A__crystal_eb.png",
-    "texture:meadow_e": "assets/kit/textures/T_Rim_Parapet_16_A__meadow_e.png",
-    "texture:meadow_eb": "assets/kit/textures/T_Rim_Parapet_16_A__meadow_eb.png",
-    "texture:storm_db": "assets/kit/textures/T_Rim_Parapet_16_A__storm_db.png",
-    "texture:storm_e": "assets/kit/textures/T_Rim_Parapet_16_A__storm_e.png",
-    "texture:storm_eb": "assets/kit/textures/T_Rim_Parapet_16_A__storm_eb.png"
+    "texture:meadow_eb": "assets/kit/textures/T_Rim_Parapet_16_A__meadow_eb.png"
   },
   "timings": {
-    "build": 0.001,
-    "mesh": 0.001,
-    "bake": 0.043,
-    "render": 0.049
+    "build": 0.0,
+    "mesh": 0.002,
+    "bake": 0.015,
+    "render": 0.014
   },
   "roblox": {
     "model": null,
