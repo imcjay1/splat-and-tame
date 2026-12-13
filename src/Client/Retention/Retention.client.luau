@@ -27,7 +27,14 @@ local R = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("Logic")
 local RC = require(script.Parent:WaitForChild("RetentionCopy"))
 local GoalsPanel = require(script.Parent:WaitForChild("GoalsPanel"))
 
+-- Onboarding (onboarding4) owns the tutorial's state, its unlock cards and the guide path.
+local Onboarding = Client:WaitForChild("Onboarding")
+local OnboardingState = require(Onboarding:WaitForChild("OnboardingState")) :: any
+local UnlockCards = require(Onboarding:WaitForChild("UnlockCards")) :: any
+local GuidePath = require(Onboarding:WaitForChild("GuidePath")) :: any
+
 local Net = Deps.Net
+local onGoalTap: (any) -> ()
 local Config = Deps.Config
 local Events = Deps.Events
 local Ret = Config.Retention
@@ -112,16 +119,12 @@ Net.onEvent("FeatureUnlocked", function(featureId: any)
 			slot.pulse(4)
 		end
 	end
-	local card = (RC.unlockCards :: any)[featureId]
-	if card then
+	-- The one card is onboarding's (UnlockCards); features without one unlock with the lock's own shine and chime
+	-- on the button or board. UnlockSeen goes out when the card closes.
+	local shown = UnlockCards.show(featureId, seen)
+	if shown then
 		Events.client:emit(Events.Names.CelebrationQueued, { kind = "Unlock", id = featureId })
-		Notify.popup({
-			id = "unlock:" .. featureId, priority = Notify.priority.high, accent = "gold", icon = "star", sound = "goalDone", confetti = 30,
-			title = card.title, body = card.body, button = { text = RC.unlockButton, variant = "good" }, onClose = seen,
-		})
 	else
-		-- the lock on the button or board plays its own shine and chime; the onboarding steps carry the cards for
-		-- Quests, Skills and Pets
 		seen()
 	end
 end)
@@ -328,10 +331,10 @@ local function refreshGoalChip()
 	end
 	Hud.setNextUnlockLine(line)
 
-	-- the onboarding flow owns the chip while it runs
-	local onboarding = s.onboarding
-	if type(onboarding) == "table" and onboarding.done == false and (s.stats and s.stats.tames or 0) < 10 then
-		Hud.setGoalOverride(nil)
+	-- rule 1: while the tutorial runs, the chip is its coach line; the old Goals tutorial ids never show
+	if OnboardingState.isActive() then
+		local hint = OnboardingState.get().hint
+		Hud.setGoalOverride({ id = "Onboarding", text = if type(hint) == "string" and hint ~= "" then hint else RC.goals.Onboarding } :: any)
 		return
 	end
 	local c = GoalsPanel.counts(s)
@@ -351,6 +354,77 @@ local function refreshGoalChip()
 	else
 		Hud.setGoalOverride(nil)
 	end
+end
+
+------------------------------------------------------------------------ goal chip tap
+-- Points the guide at what the goal is about: the gate, the stand, or the HUD button. A claim opens the Goals
+-- panel; skill points open the tree. While the tutorial runs, onboarding already drives the guide.
+local tapClear = 0
+local function findTagged(tag: string, stageId: string): Instance?
+	for _, inst in CollectionService:GetTagged(tag) do
+		if inst:GetAttribute("StageId") == stageId then
+			return inst
+		end
+	end
+	return nil
+end
+
+local function standFor(upgradeId: string): Instance?
+	local best, bestD = nil, math.huge
+	local root = player.Character and player.Character:FindFirstChild("HumanoidRootPart") :: BasePart?
+	for _, m in CollectionService:GetTagged("UpgradeStand") do
+		if m:GetAttribute("UpgradeId") == upgradeId then
+			local pos = if m:IsA("Model") then m:GetPivot().Position elseif m:IsA("BasePart") then m.Position else nil
+			local d = if pos and root then (pos - root.Position).Magnitude else 0
+			if d < bestD then
+				best, bestD = m, d
+			end
+		end
+	end
+	return best
+end
+
+onGoalTap = function(g: any)
+	if g.id == "Claim" then
+		GoalsPanel.open()
+		return
+	end
+	local slotId = g.panelId
+	if slotId then
+		local slot = HudSlots.get(slotId)
+		if slot then
+			slot.pulse(3)
+		end
+		if g.id == "SpendPoints" then
+			local okP, Panels = pcall(require, UI:WaitForChild("Panels"))
+			if okP and type(Panels) == "table" and (Panels :: any).open then
+				(Panels :: any).open("skills")
+			end
+		end
+		return
+	end
+	if OnboardingState.isActive() then
+		return
+	end
+	local target: Instance? = nil
+	if g.standUpgradeId then
+		target = standFor(g.standUpgradeId)
+	elseif g.stageId then
+		target = findTagged("StageGate", g.stageId) or findTagged("Waypoint", g.stageId)
+	end
+	if not target then
+		Hud.pulseGoal()
+		return
+	end
+	Audio.play("toast", 0.5)
+	GuidePath.point(target)
+	tapClear += 1
+	local mine = tapClear
+	task.delay(20, function()
+		if tapClear == mine and not OnboardingState.isActive() and GuidePath.current() == target then
+			GuidePath.clear()
+		end
+	end)
 end
 
 ------------------------------------------------------------------------ away earnings notifier
@@ -439,6 +513,10 @@ task.spawn(function()
 		checkAway(s)
 		refreshGoalChip()
 	end
+	OnboardingState.onChanged(function()
+		refreshGoalChip()
+	end)
+	Hud.onGoalTap(onGoalTap)
 	for _, path in { "stats", "index", "pen", "milestones", "weekly", "indexRewards", "offline", "rush", "level", "highestStage", "onboarding", "incomePerSecond", "daily" } do
 		ClientState.onChanged(path, onState)
 	end
