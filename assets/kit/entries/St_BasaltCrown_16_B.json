@@ -1,0 +1,131 @@
+{
+  "name": "St_BasaltCrown_16_B",
+  "kitId": "St_BasaltCrown_16_B",
+  "def": "tools/voxel/defs/storm/St_BasaltCrown_16.py",
+  "variant": "B",
+  "group": "storm",
+  "category": "rock",
+  "example": false,
+  "tier": "T",
+  "texture": "unique",
+  "textureReason": "area atlas costs over 1.5x the triangles",
+  "sharedTris": 336,
+  "tags": [
+    "terrain",
+    "rock"
+  ],
+  "solid": false,
+  "island": "storm",
+  "palettes": [
+    "storm_a",
+    "storm_ab",
+    "storm_b",
+    "storm_bb",
+    "storm_c",
+    "storm_cb",
+    "storm_d",
+    "storm_db",
+    "storm_e",
+    "storm_eb"
+  ],
+  "voxelSize": 1.0,
+  "voxels": [
+    16,
+    24,
+    12
+  ],
+  "span": 24,
+  "footprintStuds": [
+    16.0,
+    24.0,
+    12.0
+  ],
+  "meshSizeStuds": [
+    16.0,
+    23.0,
+    12.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -11.5,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 178,
+  "budget": 2500,
+  "overBudget": false,
+  "voxelCount": 2073,
+  "roles": [
+    "grass",
+    "rock",
+    "rock.light",
+    "rock.shade",
+    "stone",
+    "stone.light"
+  ],
+  "atlas": {
+    "width": 256,
+    "height": 256,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "St_BasaltCrown_16_B",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 178,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        16.0,
+        23.0,
+        12.0
+      ],
+      "centre": [
+        0.0,
+        11.5,
+        0.0
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [],
+  "collisionMode": "none",
+  "collisionLimit": 12,
+  "geometryHash": "f6f9df221b6db909",
+  "glbHash": "f256ce4faed10ca9",
+  "textureHash": {
+    "storm_a": "04edd91bb516e9d1",
+    "storm_ab": "baf04deacfff90bf",
+    "storm_b": "ae4a21ded99b6b7b",
+    "storm_bb": "10f41b3cb23e39c4",
+    "storm_c": "39c1e5f08d70bfd1",
+    "storm_cb": "530c763e929d6bef",
+    "storm_d": "201542dcded49d1c",
+    "storm_db": "05cd5cac1812ee94",
+    "storm_e": "6a7ed894bfb3b210",
+    "storm_eb": "c2066ae7de8be2e5"
+  },
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/St_BasaltCrown_16_B.glb",
+    "texture:storm_a": "assets/kit/textures/St_BasaltCrown_16_B__storm_a.png",
+    "texture:storm_ab": "assets/kit/textures/St_BasaltCrown_16_B__storm_ab.png",
+    "texture:storm_b": "assets/kit/textures/St_BasaltCrown_16_B__storm_b.png",
+    "texture:storm_bb": "assets/kit/textures/St_BasaltCrown_16_B__storm_bb.png",
+    "texture:storm_c": "assets/kit/textures/St_BasaltCrown_16_B__storm_c.png",
+    "texture:storm_cb": "assets/kit/textures/St_BasaltCrown_16_B__storm_cb.png",
+    "texture:storm_d": "assets/kit/textures/St_BasaltCrown_16_B__storm_d.png",
+    "texture:storm_db": "assets/kit/textures/St_BasaltCrown_16_B__storm_db.png",
+    "texture:storm_e": "assets/kit/textures/St_BasaltCrown_16_B__storm_e.png",
+    "texture:storm_eb": "assets/kit/textures/St_BasaltCrown_16_B__storm_eb.png"
+  },
+  "timings": {
+    "build": 0.048,
+    "mesh": 0.012,
+    "bake": 0.2,
+    "render": 0.0
+  }
+}

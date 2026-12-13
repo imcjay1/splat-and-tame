@@ -57538,7 +57538,7 @@
         -320.125
       ],
       "groundY": null,
-      "tris": 17564,
+      "tris": 19790,
       "parts": [
         {
           "name": "FarLod_Storm",
@@ -105922,6 +105922,4698 @@
       ],
       "sockets": null,
       "glb": "assets/kit/meshes/St_Anvil_C.glb"
+    },
+    "St_BasaltCliff_16_H16_A": {
+      "category": "cliff",
+      "group": "storm",
+      "tier": "T",
+      "tags": [
+        "terrain",
+        "cliff",
+        "exterior"
+      ],
+      "solid": false,
+      "island": "storm",
+      "texture": "unique",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": {
+        "storm_a": null,
+        "storm_ab": null,
+        "storm_b": null,
+        "storm_bb": null,
+        "storm_c": null,
+        "storm_cb": null,
+        "storm_d": null,
+        "storm_db": null,
+        "storm_e": null,
+        "storm_eb": null
+      },
+      "variants": [
+        "storm_a",
+        "storm_ab",
+        "storm_b",
+        "storm_bb",
+        "storm_c",
+        "storm_cb",
+        "storm_d",
+        "storm_db",
+        "storm_e",
+        "storm_eb"
+      ],
+      "voxelSize": 1.0,
+      "voxels": [
+        16,
+        16,
+        20
+      ],
+      "sizeStuds": [
+        16.0,
+        16.0,
+        18.0
+      ],
+      "footprintStuds": [
+        16.0,
+        16.0,
+        20.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -8.0,
+        -1.0
+      ],
+      "groundY": null,
+      "tris": 94,
+      "parts": [
+        {
+          "name": "St_BasaltCliff_16_H16_A",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            16.0,
+            16.0,
+            18.0
+          ],
+          "centre": [
+            0.0,
+            8.0,
+            1.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/St_BasaltCliff_16_H16_A.glb"
+    },
+    "St_BasaltCliff_16_H16_B": {
+      "category": "cliff",
+      "group": "storm",
+      "tier": "T",
+      "tags": [
+        "terrain",
+        "cliff",
+        "exterior"
+      ],
+      "solid": false,
+      "island": "storm",
+      "texture": "unique",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": {
+        "storm_a": null,
+        "storm_ab": null,
+        "storm_b": null,
+        "storm_bb": null,
+        "storm_c": null,
+        "storm_cb": null,
+        "storm_d": null,
+        "storm_db": null,
+        "storm_e": null,
+        "storm_eb": null
+      },
+      "variants": [
+        "storm_a",
+        "storm_ab",
+        "storm_b",
+        "storm_bb",
+        "storm_c",
+        "storm_cb",
+        "storm_d",
+        "storm_db",
+        "storm_e",
+        "storm_eb"
+      ],
+      "voxelSize": 1.0,
+      "voxels": [
+        16,
+        16,
+        20
+      ],
+      "sizeStuds": [
+        16.0,
+        16.0,
+        19.0
+      ],
+      "footprintStuds": [
+        16.0,
+        16.0,
+        20.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -8.0,
+        -0.5
+      ],
+      "groundY": null,
+      "tris": 98,
+      "parts": [
+        {
+          "name": "St_BasaltCliff_16_H16_B",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            16.0,
+            16.0,
+            19.0
+          ],
+          "centre": [
+            0.0,
+            8.0,
+            0.5
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/St_BasaltCliff_16_H16_B.glb"
+    },
+    "St_BasaltCliff_16_H16_C": {
+      "category": "cliff",
+      "group": "storm",
+      "tier": "T",
+      "tags": [
+        "terrain",
+        "cliff",
+        "exterior"
+      ],
+      "solid": false,
+      "island": "storm",
+      "texture": "unique",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": {
+        "storm_a": null,
+        "storm_ab": null,
+        "storm_b": null,
+        "storm_bb": null,
+        "storm_c": null,
+        "storm_cb": null,
+        "storm_d": null,
+        "storm_db": null,
+        "storm_e": null,
+        "storm_eb": null
+      },
+      "variants": [
+        "storm_a",
+        "storm_ab",
+        "storm_b",
+        "storm_bb",
+        "storm_c",
+        "storm_cb",
+        "storm_d",
+        "storm_db",
+        "storm_e",
+        "storm_eb"
+      ],
+      "voxelSize": 1.0,
+      "voxels": [
+        16,
+        16,
+        20
+      ],
+      "sizeStuds": [
+        16.0,
+        16.0,
+        19.0
+      ],
+      "footprintStuds": [
+        16.0,
+        16.0,
+        20.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -8.0,
+        -0.5
+      ],
+      "groundY": null,
+      "tris": 62,
+      "parts": [
+        {
+          "name": "St_BasaltCliff_16_H16_C",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            16.0,
+            16.0,
+            19.0
+          ],
+          "centre": [
+            0.0,
+            8.0,
+            0.5
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/St_BasaltCliff_16_H16_C.glb"
+    },
+    "St_BasaltCliff_16_H32_A": {
+      "category": "cliff",
+      "group": "storm",
+      "tier": "T",
+      "tags": [
+        "terrain",
+        "cliff",
+        "exterior"
+      ],
+      "solid": false,
+      "island": "storm",
+      "texture": "unique",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": {
+        "storm_a": null,
+        "storm_ab": null,
+        "storm_b": null,
+        "storm_bb": null,
+        "storm_c": null,
+        "storm_cb": null,
+        "storm_d": null,
+        "storm_db": null,
+        "storm_e": null,
+        "storm_eb": null
+      },
+      "variants": [
+        "storm_a",
+        "storm_ab",
+        "storm_b",
+        "storm_bb",
+        "storm_c",
+        "storm_cb",
+        "storm_d",
+        "storm_db",
+        "storm_e",
+        "storm_eb"
+      ],
+      "voxelSize": 1.0,
+      "voxels": [
+        16,
+        32,
+        20
+      ],
+      "sizeStuds": [
+        16.0,
+        32.0,
+        18.0
+      ],
+      "footprintStuds": [
+        16.0,
+        32.0,
+        20.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -16.0,
+        -1.0
+      ],
+      "groundY": null,
+      "tris": 114,
+      "parts": [
+        {
+          "name": "St_BasaltCliff_16_H32_A",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            16.0,
+            32.0,
+            18.0
+          ],
+          "centre": [
+            0.0,
+            16.0,
+            1.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/St_BasaltCliff_16_H32_A.glb"
+    },
+    "St_BasaltCliff_16_H32_B": {
+      "category": "cliff",
+      "group": "storm",
+      "tier": "T",
+      "tags": [
+        "terrain",
+        "cliff",
+        "exterior"
+      ],
+      "solid": false,
+      "island": "storm",
+      "texture": "unique",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": {
+        "storm_a": null,
+        "storm_ab": null,
+        "storm_b": null,
+        "storm_bb": null,
+        "storm_c": null,
+        "storm_cb": null,
+        "storm_d": null,
+        "storm_db": null,
+        "storm_e": null,
+        "storm_eb": null
+      },
+      "variants": [
+        "storm_a",
+        "storm_ab",
+        "storm_b",
+        "storm_bb",
+        "storm_c",
+        "storm_cb",
+        "storm_d",
+        "storm_db",
+        "storm_e",
+        "storm_eb"
+      ],
+      "voxelSize": 1.0,
+      "voxels": [
+        16,
+        32,
+        20
+      ],
+      "sizeStuds": [
+        16.0,
+        32.0,
+        19.0
+      ],
+      "footprintStuds": [
+        16.0,
+        32.0,
+        20.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -16.0,
+        -0.5
+      ],
+      "groundY": null,
+      "tris": 94,
+      "parts": [
+        {
+          "name": "St_BasaltCliff_16_H32_B",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            16.0,
+            32.0,
+            19.0
+          ],
+          "centre": [
+            0.0,
+            16.0,
+            0.5
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/St_BasaltCliff_16_H32_B.glb"
+    },
+    "St_BasaltCliff_16_H32_C": {
+      "category": "cliff",
+      "group": "storm",
+      "tier": "T",
+      "tags": [
+        "terrain",
+        "cliff",
+        "exterior"
+      ],
+      "solid": false,
+      "island": "storm",
+      "texture": "unique",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": {
+        "storm_a": null,
+        "storm_ab": null,
+        "storm_b": null,
+        "storm_bb": null,
+        "storm_c": null,
+        "storm_cb": null,
+        "storm_d": null,
+        "storm_db": null,
+        "storm_e": null,
+        "storm_eb": null
+      },
+      "variants": [
+        "storm_a",
+        "storm_ab",
+        "storm_b",
+        "storm_bb",
+        "storm_c",
+        "storm_cb",
+        "storm_d",
+        "storm_db",
+        "storm_e",
+        "storm_eb"
+      ],
+      "voxelSize": 1.0,
+      "voxels": [
+        16,
+        32,
+        20
+      ],
+      "sizeStuds": [
+        16.0,
+        32.0,
+        16.0
+      ],
+      "footprintStuds": [
+        16.0,
+        32.0,
+        20.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -16.0,
+        -2.0
+      ],
+      "groundY": null,
+      "tris": 94,
+      "parts": [
+        {
+          "name": "St_BasaltCliff_16_H32_C",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            16.0,
+            32.0,
+            16.0
+          ],
+          "centre": [
+            0.0,
+            16.0,
+            2.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/St_BasaltCliff_16_H32_C.glb"
+    },
+    "St_BasaltCliff_16_H48_A": {
+      "category": "cliff",
+      "group": "storm",
+      "tier": "T",
+      "tags": [
+        "terrain",
+        "cliff",
+        "exterior"
+      ],
+      "solid": false,
+      "island": "storm",
+      "texture": "unique",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": {
+        "storm_a": null,
+        "storm_ab": null,
+        "storm_b": null,
+        "storm_bb": null,
+        "storm_c": null,
+        "storm_cb": null,
+        "storm_d": null,
+        "storm_db": null,
+        "storm_e": null,
+        "storm_eb": null
+      },
+      "variants": [
+        "storm_a",
+        "storm_ab",
+        "storm_b",
+        "storm_bb",
+        "storm_c",
+        "storm_cb",
+        "storm_d",
+        "storm_db",
+        "storm_e",
+        "storm_eb"
+      ],
+      "voxelSize": 1.0,
+      "voxels": [
+        16,
+        48,
+        20
+      ],
+      "sizeStuds": [
+        16.0,
+        48.0,
+        16.0
+      ],
+      "footprintStuds": [
+        16.0,
+        48.0,
+        20.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -24.0,
+        -2.0
+      ],
+      "groundY": null,
+      "tris": 114,
+      "parts": [
+        {
+          "name": "St_BasaltCliff_16_H48_A",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            16.0,
+            48.0,
+            16.0
+          ],
+          "centre": [
+            0.0,
+            24.0,
+            2.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/St_BasaltCliff_16_H48_A.glb"
+    },
+    "St_BasaltCliff_16_H48_B": {
+      "category": "cliff",
+      "group": "storm",
+      "tier": "T",
+      "tags": [
+        "terrain",
+        "cliff",
+        "exterior"
+      ],
+      "solid": false,
+      "island": "storm",
+      "texture": "unique",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": {
+        "storm_a": null,
+        "storm_ab": null,
+        "storm_b": null,
+        "storm_bb": null,
+        "storm_c": null,
+        "storm_cb": null,
+        "storm_d": null,
+        "storm_db": null,
+        "storm_e": null,
+        "storm_eb": null
+      },
+      "variants": [
+        "storm_a",
+        "storm_ab",
+        "storm_b",
+        "storm_bb",
+        "storm_c",
+        "storm_cb",
+        "storm_d",
+        "storm_db",
+        "storm_e",
+        "storm_eb"
+      ],
+      "voxelSize": 1.0,
+      "voxels": [
+        16,
+        48,
+        20
+      ],
+      "sizeStuds": [
+        16.0,
+        48.0,
+        16.0
+      ],
+      "footprintStuds": [
+        16.0,
+        48.0,
+        20.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -24.0,
+        -2.0
+      ],
+      "groundY": null,
+      "tris": 106,
+      "parts": [
+        {
+          "name": "St_BasaltCliff_16_H48_B",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            16.0,
+            48.0,
+            16.0
+          ],
+          "centre": [
+            0.0,
+            24.0,
+            2.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/St_BasaltCliff_16_H48_B.glb"
+    },
+    "St_BasaltCliff_16_H48_C": {
+      "category": "cliff",
+      "group": "storm",
+      "tier": "T",
+      "tags": [
+        "terrain",
+        "cliff",
+        "exterior"
+      ],
+      "solid": false,
+      "island": "storm",
+      "texture": "unique",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": {
+        "storm_a": null,
+        "storm_ab": null,
+        "storm_b": null,
+        "storm_bb": null,
+        "storm_c": null,
+        "storm_cb": null,
+        "storm_d": null,
+        "storm_db": null,
+        "storm_e": null,
+        "storm_eb": null
+      },
+      "variants": [
+        "storm_a",
+        "storm_ab",
+        "storm_b",
+        "storm_bb",
+        "storm_c",
+        "storm_cb",
+        "storm_d",
+        "storm_db",
+        "storm_e",
+        "storm_eb"
+      ],
+      "voxelSize": 1.0,
+      "voxels": [
+        16,
+        48,
+        20
+      ],
+      "sizeStuds": [
+        16.0,
+        48.0,
+        16.0
+      ],
+      "footprintStuds": [
+        16.0,
+        48.0,
+        20.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -24.0,
+        -2.0
+      ],
+      "groundY": null,
+      "tris": 102,
+      "parts": [
+        {
+          "name": "St_BasaltCliff_16_H48_C",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            16.0,
+            48.0,
+            16.0
+          ],
+          "centre": [
+            0.0,
+            24.0,
+            2.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/St_BasaltCliff_16_H48_C.glb"
+    },
+    "St_BasaltCliff_16_H8_A": {
+      "category": "cliff",
+      "group": "storm",
+      "tier": "T",
+      "tags": [
+        "terrain",
+        "cliff",
+        "exterior"
+      ],
+      "solid": false,
+      "island": "storm",
+      "texture": "unique",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": {
+        "storm_a": null,
+        "storm_ab": null,
+        "storm_b": null,
+        "storm_bb": null,
+        "storm_c": null,
+        "storm_cb": null,
+        "storm_d": null,
+        "storm_db": null,
+        "storm_e": null,
+        "storm_eb": null
+      },
+      "variants": [
+        "storm_a",
+        "storm_ab",
+        "storm_b",
+        "storm_bb",
+        "storm_c",
+        "storm_cb",
+        "storm_d",
+        "storm_db",
+        "storm_e",
+        "storm_eb"
+      ],
+      "voxelSize": 1.0,
+      "voxels": [
+        16,
+        8,
+        20
+      ],
+      "sizeStuds": [
+        16.0,
+        8.0,
+        18.0
+      ],
+      "footprintStuds": [
+        16.0,
+        8.0,
+        20.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -4.0,
+        -1.0
+      ],
+      "groundY": null,
+      "tris": 94,
+      "parts": [
+        {
+          "name": "St_BasaltCliff_16_H8_A",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            16.0,
+            8.0,
+            18.0
+          ],
+          "centre": [
+            0.0,
+            4.0,
+            1.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/St_BasaltCliff_16_H8_A.glb"
+    },
+    "St_BasaltCliff_16_H8_B": {
+      "category": "cliff",
+      "group": "storm",
+      "tier": "T",
+      "tags": [
+        "terrain",
+        "cliff",
+        "exterior"
+      ],
+      "solid": false,
+      "island": "storm",
+      "texture": "unique",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": {
+        "storm_a": null,
+        "storm_ab": null,
+        "storm_b": null,
+        "storm_bb": null,
+        "storm_c": null,
+        "storm_cb": null,
+        "storm_d": null,
+        "storm_db": null,
+        "storm_e": null,
+        "storm_eb": null
+      },
+      "variants": [
+        "storm_a",
+        "storm_ab",
+        "storm_b",
+        "storm_bb",
+        "storm_c",
+        "storm_cb",
+        "storm_d",
+        "storm_db",
+        "storm_e",
+        "storm_eb"
+      ],
+      "voxelSize": 1.0,
+      "voxels": [
+        16,
+        8,
+        20
+      ],
+      "sizeStuds": [
+        16.0,
+        8.0,
+        16.0
+      ],
+      "footprintStuds": [
+        16.0,
+        8.0,
+        20.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -4.0,
+        -2.0
+      ],
+      "groundY": null,
+      "tris": 78,
+      "parts": [
+        {
+          "name": "St_BasaltCliff_16_H8_B",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            16.0,
+            8.0,
+            16.0
+          ],
+          "centre": [
+            0.0,
+            4.0,
+            2.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/St_BasaltCliff_16_H8_B.glb"
+    },
+    "St_BasaltCliff_16_H8_C": {
+      "category": "cliff",
+      "group": "storm",
+      "tier": "T",
+      "tags": [
+        "terrain",
+        "cliff",
+        "exterior"
+      ],
+      "solid": false,
+      "island": "storm",
+      "texture": "unique",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": {
+        "storm_a": null,
+        "storm_ab": null,
+        "storm_b": null,
+        "storm_bb": null,
+        "storm_c": null,
+        "storm_cb": null,
+        "storm_d": null,
+        "storm_db": null,
+        "storm_e": null,
+        "storm_eb": null
+      },
+      "variants": [
+        "storm_a",
+        "storm_ab",
+        "storm_b",
+        "storm_bb",
+        "storm_c",
+        "storm_cb",
+        "storm_d",
+        "storm_db",
+        "storm_e",
+        "storm_eb"
+      ],
+      "voxelSize": 1.0,
+      "voxels": [
+        16,
+        8,
+        20
+      ],
+      "sizeStuds": [
+        16.0,
+        8.0,
+        19.0
+      ],
+      "footprintStuds": [
+        16.0,
+        8.0,
+        20.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -4.0,
+        -0.5
+      ],
+      "groundY": null,
+      "tris": 102,
+      "parts": [
+        {
+          "name": "St_BasaltCliff_16_H8_C",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            16.0,
+            8.0,
+            19.0
+          ],
+          "centre": [
+            0.0,
+            4.0,
+            0.5
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/St_BasaltCliff_16_H8_C.glb"
+    },
+    "St_BasaltCliff_32_H16_A": {
+      "category": "cliff",
+      "group": "storm",
+      "tier": "T",
+      "tags": [
+        "terrain",
+        "cliff",
+        "exterior"
+      ],
+      "solid": false,
+      "island": "storm",
+      "texture": "unique",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": {
+        "storm_a": null,
+        "storm_ab": null,
+        "storm_b": null,
+        "storm_bb": null,
+        "storm_c": null,
+        "storm_cb": null,
+        "storm_d": null,
+        "storm_db": null,
+        "storm_e": null,
+        "storm_eb": null
+      },
+      "variants": [
+        "storm_a",
+        "storm_ab",
+        "storm_b",
+        "storm_bb",
+        "storm_c",
+        "storm_cb",
+        "storm_d",
+        "storm_db",
+        "storm_e",
+        "storm_eb"
+      ],
+      "voxelSize": 1.0,
+      "voxels": [
+        32,
+        16,
+        20
+      ],
+      "sizeStuds": [
+        32.0,
+        16.0,
+        19.0
+      ],
+      "footprintStuds": [
+        32.0,
+        16.0,
+        20.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -8.0,
+        -0.5
+      ],
+      "groundY": null,
+      "tris": 166,
+      "parts": [
+        {
+          "name": "St_BasaltCliff_32_H16_A",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            32.0,
+            16.0,
+            19.0
+          ],
+          "centre": [
+            0.0,
+            8.0,
+            0.5
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/St_BasaltCliff_32_H16_A.glb"
+    },
+    "St_BasaltCliff_32_H16_B": {
+      "category": "cliff",
+      "group": "storm",
+      "tier": "T",
+      "tags": [
+        "terrain",
+        "cliff",
+        "exterior"
+      ],
+      "solid": false,
+      "island": "storm",
+      "texture": "unique",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": {
+        "storm_a": null,
+        "storm_ab": null,
+        "storm_b": null,
+        "storm_bb": null,
+        "storm_c": null,
+        "storm_cb": null,
+        "storm_d": null,
+        "storm_db": null,
+        "storm_e": null,
+        "storm_eb": null
+      },
+      "variants": [
+        "storm_a",
+        "storm_ab",
+        "storm_b",
+        "storm_bb",
+        "storm_c",
+        "storm_cb",
+        "storm_d",
+        "storm_db",
+        "storm_e",
+        "storm_eb"
+      ],
+      "voxelSize": 1.0,
+      "voxels": [
+        32,
+        16,
+        20
+      ],
+      "sizeStuds": [
+        32.0,
+        16.0,
+        19.0
+      ],
+      "footprintStuds": [
+        32.0,
+        16.0,
+        20.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -8.0,
+        -0.5
+      ],
+      "groundY": null,
+      "tris": 196,
+      "parts": [
+        {
+          "name": "St_BasaltCliff_32_H16_B",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            32.0,
+            16.0,
+            19.0
+          ],
+          "centre": [
+            0.0,
+            8.0,
+            0.5
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/St_BasaltCliff_32_H16_B.glb"
+    },
+    "St_BasaltCliff_32_H16_C": {
+      "category": "cliff",
+      "group": "storm",
+      "tier": "T",
+      "tags": [
+        "terrain",
+        "cliff",
+        "exterior"
+      ],
+      "solid": false,
+      "island": "storm",
+      "texture": "unique",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": {
+        "storm_a": null,
+        "storm_ab": null,
+        "storm_b": null,
+        "storm_bb": null,
+        "storm_c": null,
+        "storm_cb": null,
+        "storm_d": null,
+        "storm_db": null,
+        "storm_e": null,
+        "storm_eb": null
+      },
+      "variants": [
+        "storm_a",
+        "storm_ab",
+        "storm_b",
+        "storm_bb",
+        "storm_c",
+        "storm_cb",
+        "storm_d",
+        "storm_db",
+        "storm_e",
+        "storm_eb"
+      ],
+      "voxelSize": 1.0,
+      "voxels": [
+        32,
+        16,
+        20
+      ],
+      "sizeStuds": [
+        32.0,
+        16.0,
+        19.0
+      ],
+      "footprintStuds": [
+        32.0,
+        16.0,
+        20.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -8.0,
+        -0.5
+      ],
+      "groundY": null,
+      "tris": 158,
+      "parts": [
+        {
+          "name": "St_BasaltCliff_32_H16_C",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            32.0,
+            16.0,
+            19.0
+          ],
+          "centre": [
+            0.0,
+            8.0,
+            0.5
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/St_BasaltCliff_32_H16_C.glb"
+    },
+    "St_BasaltCliff_32_H32_A": {
+      "category": "cliff",
+      "group": "storm",
+      "tier": "T",
+      "tags": [
+        "terrain",
+        "cliff",
+        "exterior"
+      ],
+      "solid": false,
+      "island": "storm",
+      "texture": "unique",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": {
+        "storm_a": null,
+        "storm_ab": null,
+        "storm_b": null,
+        "storm_bb": null,
+        "storm_c": null,
+        "storm_cb": null,
+        "storm_d": null,
+        "storm_db": null,
+        "storm_e": null,
+        "storm_eb": null
+      },
+      "variants": [
+        "storm_a",
+        "storm_ab",
+        "storm_b",
+        "storm_bb",
+        "storm_c",
+        "storm_cb",
+        "storm_d",
+        "storm_db",
+        "storm_e",
+        "storm_eb"
+      ],
+      "voxelSize": 1.0,
+      "voxels": [
+        32,
+        32,
+        20
+      ],
+      "sizeStuds": [
+        32.0,
+        32.0,
+        19.0
+      ],
+      "footprintStuds": [
+        32.0,
+        32.0,
+        20.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -16.0,
+        -0.5
+      ],
+      "groundY": null,
+      "tris": 220,
+      "parts": [
+        {
+          "name": "St_BasaltCliff_32_H32_A",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            32.0,
+            32.0,
+            19.0
+          ],
+          "centre": [
+            0.0,
+            16.0,
+            0.5
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/St_BasaltCliff_32_H32_A.glb"
+    },
+    "St_BasaltCliff_32_H32_B": {
+      "category": "cliff",
+      "group": "storm",
+      "tier": "T",
+      "tags": [
+        "terrain",
+        "cliff",
+        "exterior"
+      ],
+      "solid": false,
+      "island": "storm",
+      "texture": "unique",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": {
+        "storm_a": null,
+        "storm_ab": null,
+        "storm_b": null,
+        "storm_bb": null,
+        "storm_c": null,
+        "storm_cb": null,
+        "storm_d": null,
+        "storm_db": null,
+        "storm_e": null,
+        "storm_eb": null
+      },
+      "variants": [
+        "storm_a",
+        "storm_ab",
+        "storm_b",
+        "storm_bb",
+        "storm_c",
+        "storm_cb",
+        "storm_d",
+        "storm_db",
+        "storm_e",
+        "storm_eb"
+      ],
+      "voxelSize": 1.0,
+      "voxels": [
+        32,
+        32,
+        20
+      ],
+      "sizeStuds": [
+        32.0,
+        32.0,
+        19.0
+      ],
+      "footprintStuds": [
+        32.0,
+        32.0,
+        20.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -16.0,
+        -0.5
+      ],
+      "groundY": null,
+      "tris": 190,
+      "parts": [
+        {
+          "name": "St_BasaltCliff_32_H32_B",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            32.0,
+            32.0,
+            19.0
+          ],
+          "centre": [
+            0.0,
+            16.0,
+            0.5
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/St_BasaltCliff_32_H32_B.glb"
+    },
+    "St_BasaltCliff_32_H32_C": {
+      "category": "cliff",
+      "group": "storm",
+      "tier": "T",
+      "tags": [
+        "terrain",
+        "cliff",
+        "exterior"
+      ],
+      "solid": false,
+      "island": "storm",
+      "texture": "unique",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": {
+        "storm_a": null,
+        "storm_ab": null,
+        "storm_b": null,
+        "storm_bb": null,
+        "storm_c": null,
+        "storm_cb": null,
+        "storm_d": null,
+        "storm_db": null,
+        "storm_e": null,
+        "storm_eb": null
+      },
+      "variants": [
+        "storm_a",
+        "storm_ab",
+        "storm_b",
+        "storm_bb",
+        "storm_c",
+        "storm_cb",
+        "storm_d",
+        "storm_db",
+        "storm_e",
+        "storm_eb"
+      ],
+      "voxelSize": 1.0,
+      "voxels": [
+        32,
+        32,
+        20
+      ],
+      "sizeStuds": [
+        32.0,
+        32.0,
+        19.0
+      ],
+      "footprintStuds": [
+        32.0,
+        32.0,
+        20.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -16.0,
+        -0.5
+      ],
+      "groundY": null,
+      "tris": 216,
+      "parts": [
+        {
+          "name": "St_BasaltCliff_32_H32_C",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            32.0,
+            32.0,
+            19.0
+          ],
+          "centre": [
+            0.0,
+            16.0,
+            0.5
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/St_BasaltCliff_32_H32_C.glb"
+    },
+    "St_BasaltCliff_32_H48_A": {
+      "category": "cliff",
+      "group": "storm",
+      "tier": "T",
+      "tags": [
+        "terrain",
+        "cliff",
+        "exterior"
+      ],
+      "solid": false,
+      "island": "storm",
+      "texture": "unique",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": {
+        "storm_a": null,
+        "storm_ab": null,
+        "storm_b": null,
+        "storm_bb": null,
+        "storm_c": null,
+        "storm_cb": null,
+        "storm_d": null,
+        "storm_db": null,
+        "storm_e": null,
+        "storm_eb": null
+      },
+      "variants": [
+        "storm_a",
+        "storm_ab",
+        "storm_b",
+        "storm_bb",
+        "storm_c",
+        "storm_cb",
+        "storm_d",
+        "storm_db",
+        "storm_e",
+        "storm_eb"
+      ],
+      "voxelSize": 1.0,
+      "voxels": [
+        32,
+        48,
+        20
+      ],
+      "sizeStuds": [
+        32.0,
+        48.0,
+        19.0
+      ],
+      "footprintStuds": [
+        32.0,
+        48.0,
+        20.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -24.0,
+        -0.5
+      ],
+      "groundY": null,
+      "tris": 220,
+      "parts": [
+        {
+          "name": "St_BasaltCliff_32_H48_A",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            32.0,
+            48.0,
+            19.0
+          ],
+          "centre": [
+            0.0,
+            24.0,
+            0.5
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/St_BasaltCliff_32_H48_A.glb"
+    },
+    "St_BasaltCliff_32_H48_B": {
+      "category": "cliff",
+      "group": "storm",
+      "tier": "T",
+      "tags": [
+        "terrain",
+        "cliff",
+        "exterior"
+      ],
+      "solid": false,
+      "island": "storm",
+      "texture": "unique",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": {
+        "storm_a": null,
+        "storm_ab": null,
+        "storm_b": null,
+        "storm_bb": null,
+        "storm_c": null,
+        "storm_cb": null,
+        "storm_d": null,
+        "storm_db": null,
+        "storm_e": null,
+        "storm_eb": null
+      },
+      "variants": [
+        "storm_a",
+        "storm_ab",
+        "storm_b",
+        "storm_bb",
+        "storm_c",
+        "storm_cb",
+        "storm_d",
+        "storm_db",
+        "storm_e",
+        "storm_eb"
+      ],
+      "voxelSize": 1.0,
+      "voxels": [
+        32,
+        48,
+        20
+      ],
+      "sizeStuds": [
+        32.0,
+        48.0,
+        19.0
+      ],
+      "footprintStuds": [
+        32.0,
+        48.0,
+        20.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -24.0,
+        -0.5
+      ],
+      "groundY": null,
+      "tris": 198,
+      "parts": [
+        {
+          "name": "St_BasaltCliff_32_H48_B",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            32.0,
+            48.0,
+            19.0
+          ],
+          "centre": [
+            0.0,
+            24.0,
+            0.5
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/St_BasaltCliff_32_H48_B.glb"
+    },
+    "St_BasaltCliff_32_H48_C": {
+      "category": "cliff",
+      "group": "storm",
+      "tier": "T",
+      "tags": [
+        "terrain",
+        "cliff",
+        "exterior"
+      ],
+      "solid": false,
+      "island": "storm",
+      "texture": "unique",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": {
+        "storm_a": null,
+        "storm_ab": null,
+        "storm_b": null,
+        "storm_bb": null,
+        "storm_c": null,
+        "storm_cb": null,
+        "storm_d": null,
+        "storm_db": null,
+        "storm_e": null,
+        "storm_eb": null
+      },
+      "variants": [
+        "storm_a",
+        "storm_ab",
+        "storm_b",
+        "storm_bb",
+        "storm_c",
+        "storm_cb",
+        "storm_d",
+        "storm_db",
+        "storm_e",
+        "storm_eb"
+      ],
+      "voxelSize": 1.0,
+      "voxels": [
+        32,
+        48,
+        20
+      ],
+      "sizeStuds": [
+        32.0,
+        48.0,
+        19.0
+      ],
+      "footprintStuds": [
+        32.0,
+        48.0,
+        20.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -24.0,
+        -0.5
+      ],
+      "groundY": null,
+      "tris": 214,
+      "parts": [
+        {
+          "name": "St_BasaltCliff_32_H48_C",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            32.0,
+            48.0,
+            19.0
+          ],
+          "centre": [
+            0.0,
+            24.0,
+            0.5
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/St_BasaltCliff_32_H48_C.glb"
+    },
+    "St_BasaltCliff_32_H8_A": {
+      "category": "cliff",
+      "group": "storm",
+      "tier": "T",
+      "tags": [
+        "terrain",
+        "cliff",
+        "exterior"
+      ],
+      "solid": false,
+      "island": "storm",
+      "texture": "unique",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": {
+        "storm_a": null,
+        "storm_ab": null,
+        "storm_b": null,
+        "storm_bb": null,
+        "storm_c": null,
+        "storm_cb": null,
+        "storm_d": null,
+        "storm_db": null,
+        "storm_e": null,
+        "storm_eb": null
+      },
+      "variants": [
+        "storm_a",
+        "storm_ab",
+        "storm_b",
+        "storm_bb",
+        "storm_c",
+        "storm_cb",
+        "storm_d",
+        "storm_db",
+        "storm_e",
+        "storm_eb"
+      ],
+      "voxelSize": 1.0,
+      "voxels": [
+        32,
+        8,
+        20
+      ],
+      "sizeStuds": [
+        32.0,
+        8.0,
+        19.0
+      ],
+      "footprintStuds": [
+        32.0,
+        8.0,
+        20.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -4.0,
+        -0.5
+      ],
+      "groundY": null,
+      "tris": 122,
+      "parts": [
+        {
+          "name": "St_BasaltCliff_32_H8_A",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            32.0,
+            8.0,
+            19.0
+          ],
+          "centre": [
+            0.0,
+            4.0,
+            0.5
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/St_BasaltCliff_32_H8_A.glb"
+    },
+    "St_BasaltCliff_32_H8_B": {
+      "category": "cliff",
+      "group": "storm",
+      "tier": "T",
+      "tags": [
+        "terrain",
+        "cliff",
+        "exterior"
+      ],
+      "solid": false,
+      "island": "storm",
+      "texture": "unique",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": {
+        "storm_a": null,
+        "storm_ab": null,
+        "storm_b": null,
+        "storm_bb": null,
+        "storm_c": null,
+        "storm_cb": null,
+        "storm_d": null,
+        "storm_db": null,
+        "storm_e": null,
+        "storm_eb": null
+      },
+      "variants": [
+        "storm_a",
+        "storm_ab",
+        "storm_b",
+        "storm_bb",
+        "storm_c",
+        "storm_cb",
+        "storm_d",
+        "storm_db",
+        "storm_e",
+        "storm_eb"
+      ],
+      "voxelSize": 1.0,
+      "voxels": [
+        32,
+        8,
+        20
+      ],
+      "sizeStuds": [
+        32.0,
+        8.0,
+        16.0
+      ],
+      "footprintStuds": [
+        32.0,
+        8.0,
+        20.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -4.0,
+        -2.0
+      ],
+      "groundY": null,
+      "tris": 168,
+      "parts": [
+        {
+          "name": "St_BasaltCliff_32_H8_B",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            32.0,
+            8.0,
+            16.0
+          ],
+          "centre": [
+            0.0,
+            4.0,
+            2.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/St_BasaltCliff_32_H8_B.glb"
+    },
+    "St_BasaltCliff_32_H8_C": {
+      "category": "cliff",
+      "group": "storm",
+      "tier": "T",
+      "tags": [
+        "terrain",
+        "cliff",
+        "exterior"
+      ],
+      "solid": false,
+      "island": "storm",
+      "texture": "unique",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": {
+        "storm_a": null,
+        "storm_ab": null,
+        "storm_b": null,
+        "storm_bb": null,
+        "storm_c": null,
+        "storm_cb": null,
+        "storm_d": null,
+        "storm_db": null,
+        "storm_e": null,
+        "storm_eb": null
+      },
+      "variants": [
+        "storm_a",
+        "storm_ab",
+        "storm_b",
+        "storm_bb",
+        "storm_c",
+        "storm_cb",
+        "storm_d",
+        "storm_db",
+        "storm_e",
+        "storm_eb"
+      ],
+      "voxelSize": 1.0,
+      "voxels": [
+        32,
+        8,
+        20
+      ],
+      "sizeStuds": [
+        32.0,
+        8.0,
+        19.0
+      ],
+      "footprintStuds": [
+        32.0,
+        8.0,
+        20.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -4.0,
+        -0.5
+      ],
+      "groundY": null,
+      "tris": 152,
+      "parts": [
+        {
+          "name": "St_BasaltCliff_32_H8_C",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            32.0,
+            8.0,
+            19.0
+          ],
+          "centre": [
+            0.0,
+            4.0,
+            0.5
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/St_BasaltCliff_32_H8_C.glb"
+    },
+    "St_BasaltCliff_64_H16_A": {
+      "category": "cliff",
+      "group": "storm",
+      "tier": "T",
+      "tags": [
+        "terrain",
+        "cliff",
+        "exterior"
+      ],
+      "solid": false,
+      "island": "storm",
+      "texture": "unique",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": {
+        "storm_a": null,
+        "storm_ab": null,
+        "storm_b": null,
+        "storm_bb": null,
+        "storm_c": null,
+        "storm_cb": null,
+        "storm_d": null,
+        "storm_db": null,
+        "storm_e": null,
+        "storm_eb": null
+      },
+      "variants": [
+        "storm_a",
+        "storm_ab",
+        "storm_b",
+        "storm_bb",
+        "storm_c",
+        "storm_cb",
+        "storm_d",
+        "storm_db",
+        "storm_e",
+        "storm_eb"
+      ],
+      "voxelSize": 1.0,
+      "voxels": [
+        64,
+        16,
+        20
+      ],
+      "sizeStuds": [
+        64.0,
+        16.0,
+        19.0
+      ],
+      "footprintStuds": [
+        64.0,
+        16.0,
+        20.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -8.0,
+        -0.5
+      ],
+      "groundY": null,
+      "tris": 352,
+      "parts": [
+        {
+          "name": "St_BasaltCliff_64_H16_A",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            64.0,
+            16.0,
+            19.0
+          ],
+          "centre": [
+            0.0,
+            8.0,
+            0.5
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/St_BasaltCliff_64_H16_A.glb"
+    },
+    "St_BasaltCliff_64_H16_B": {
+      "category": "cliff",
+      "group": "storm",
+      "tier": "T",
+      "tags": [
+        "terrain",
+        "cliff",
+        "exterior"
+      ],
+      "solid": false,
+      "island": "storm",
+      "texture": "unique",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": {
+        "storm_a": null,
+        "storm_ab": null,
+        "storm_b": null,
+        "storm_bb": null,
+        "storm_c": null,
+        "storm_cb": null,
+        "storm_d": null,
+        "storm_db": null,
+        "storm_e": null,
+        "storm_eb": null
+      },
+      "variants": [
+        "storm_a",
+        "storm_ab",
+        "storm_b",
+        "storm_bb",
+        "storm_c",
+        "storm_cb",
+        "storm_d",
+        "storm_db",
+        "storm_e",
+        "storm_eb"
+      ],
+      "voxelSize": 1.0,
+      "voxels": [
+        64,
+        16,
+        20
+      ],
+      "sizeStuds": [
+        64.0,
+        16.0,
+        19.0
+      ],
+      "footprintStuds": [
+        64.0,
+        16.0,
+        20.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -8.0,
+        -0.5
+      ],
+      "groundY": null,
+      "tris": 340,
+      "parts": [
+        {
+          "name": "St_BasaltCliff_64_H16_B",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            64.0,
+            16.0,
+            19.0
+          ],
+          "centre": [
+            0.0,
+            8.0,
+            0.5
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/St_BasaltCliff_64_H16_B.glb"
+    },
+    "St_BasaltCliff_64_H16_C": {
+      "category": "cliff",
+      "group": "storm",
+      "tier": "T",
+      "tags": [
+        "terrain",
+        "cliff",
+        "exterior"
+      ],
+      "solid": false,
+      "island": "storm",
+      "texture": "unique",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": {
+        "storm_a": null,
+        "storm_ab": null,
+        "storm_b": null,
+        "storm_bb": null,
+        "storm_c": null,
+        "storm_cb": null,
+        "storm_d": null,
+        "storm_db": null,
+        "storm_e": null,
+        "storm_eb": null
+      },
+      "variants": [
+        "storm_a",
+        "storm_ab",
+        "storm_b",
+        "storm_bb",
+        "storm_c",
+        "storm_cb",
+        "storm_d",
+        "storm_db",
+        "storm_e",
+        "storm_eb"
+      ],
+      "voxelSize": 1.0,
+      "voxels": [
+        64,
+        16,
+        20
+      ],
+      "sizeStuds": [
+        64.0,
+        16.0,
+        19.0
+      ],
+      "footprintStuds": [
+        64.0,
+        16.0,
+        20.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -8.0,
+        -0.5
+      ],
+      "groundY": null,
+      "tris": 348,
+      "parts": [
+        {
+          "name": "St_BasaltCliff_64_H16_C",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            64.0,
+            16.0,
+            19.0
+          ],
+          "centre": [
+            0.0,
+            8.0,
+            0.5
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/St_BasaltCliff_64_H16_C.glb"
+    },
+    "St_BasaltCliff_64_H32_A": {
+      "category": "cliff",
+      "group": "storm",
+      "tier": "T",
+      "tags": [
+        "terrain",
+        "cliff",
+        "exterior"
+      ],
+      "solid": false,
+      "island": "storm",
+      "texture": "unique",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": {
+        "storm_a": null,
+        "storm_ab": null,
+        "storm_b": null,
+        "storm_bb": null,
+        "storm_c": null,
+        "storm_cb": null,
+        "storm_d": null,
+        "storm_db": null,
+        "storm_e": null,
+        "storm_eb": null
+      },
+      "variants": [
+        "storm_a",
+        "storm_ab",
+        "storm_b",
+        "storm_bb",
+        "storm_c",
+        "storm_cb",
+        "storm_d",
+        "storm_db",
+        "storm_e",
+        "storm_eb"
+      ],
+      "voxelSize": 1.0,
+      "voxels": [
+        64,
+        32,
+        20
+      ],
+      "sizeStuds": [
+        64.0,
+        32.0,
+        19.0
+      ],
+      "footprintStuds": [
+        64.0,
+        32.0,
+        20.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -16.0,
+        -0.5
+      ],
+      "groundY": null,
+      "tris": 380,
+      "parts": [
+        {
+          "name": "St_BasaltCliff_64_H32_A",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            64.0,
+            32.0,
+            19.0
+          ],
+          "centre": [
+            0.0,
+            16.0,
+            0.5
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/St_BasaltCliff_64_H32_A.glb"
+    },
+    "St_BasaltCliff_64_H32_B": {
+      "category": "cliff",
+      "group": "storm",
+      "tier": "T",
+      "tags": [
+        "terrain",
+        "cliff",
+        "exterior"
+      ],
+      "solid": false,
+      "island": "storm",
+      "texture": "unique",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": {
+        "storm_a": null,
+        "storm_ab": null,
+        "storm_b": null,
+        "storm_bb": null,
+        "storm_c": null,
+        "storm_cb": null,
+        "storm_d": null,
+        "storm_db": null,
+        "storm_e": null,
+        "storm_eb": null
+      },
+      "variants": [
+        "storm_a",
+        "storm_ab",
+        "storm_b",
+        "storm_bb",
+        "storm_c",
+        "storm_cb",
+        "storm_d",
+        "storm_db",
+        "storm_e",
+        "storm_eb"
+      ],
+      "voxelSize": 1.0,
+      "voxels": [
+        64,
+        32,
+        20
+      ],
+      "sizeStuds": [
+        64.0,
+        32.0,
+        19.0
+      ],
+      "footprintStuds": [
+        64.0,
+        32.0,
+        20.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -16.0,
+        -0.5
+      ],
+      "groundY": null,
+      "tris": 398,
+      "parts": [
+        {
+          "name": "St_BasaltCliff_64_H32_B",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            64.0,
+            32.0,
+            19.0
+          ],
+          "centre": [
+            0.0,
+            16.0,
+            0.5
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/St_BasaltCliff_64_H32_B.glb"
+    },
+    "St_BasaltCliff_64_H32_C": {
+      "category": "cliff",
+      "group": "storm",
+      "tier": "T",
+      "tags": [
+        "terrain",
+        "cliff",
+        "exterior"
+      ],
+      "solid": false,
+      "island": "storm",
+      "texture": "unique",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": {
+        "storm_a": null,
+        "storm_ab": null,
+        "storm_b": null,
+        "storm_bb": null,
+        "storm_c": null,
+        "storm_cb": null,
+        "storm_d": null,
+        "storm_db": null,
+        "storm_e": null,
+        "storm_eb": null
+      },
+      "variants": [
+        "storm_a",
+        "storm_ab",
+        "storm_b",
+        "storm_bb",
+        "storm_c",
+        "storm_cb",
+        "storm_d",
+        "storm_db",
+        "storm_e",
+        "storm_eb"
+      ],
+      "voxelSize": 1.0,
+      "voxels": [
+        64,
+        32,
+        20
+      ],
+      "sizeStuds": [
+        64.0,
+        32.0,
+        19.0
+      ],
+      "footprintStuds": [
+        64.0,
+        32.0,
+        20.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -16.0,
+        -0.5
+      ],
+      "groundY": null,
+      "tris": 388,
+      "parts": [
+        {
+          "name": "St_BasaltCliff_64_H32_C",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            64.0,
+            32.0,
+            19.0
+          ],
+          "centre": [
+            0.0,
+            16.0,
+            0.5
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/St_BasaltCliff_64_H32_C.glb"
+    },
+    "St_BasaltCliff_64_H48_A": {
+      "category": "cliff",
+      "group": "storm",
+      "tier": "T",
+      "tags": [
+        "terrain",
+        "cliff",
+        "exterior"
+      ],
+      "solid": false,
+      "island": "storm",
+      "texture": "unique",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": {
+        "storm_a": null,
+        "storm_ab": null,
+        "storm_b": null,
+        "storm_bb": null,
+        "storm_c": null,
+        "storm_cb": null,
+        "storm_d": null,
+        "storm_db": null,
+        "storm_e": null,
+        "storm_eb": null
+      },
+      "variants": [
+        "storm_a",
+        "storm_ab",
+        "storm_b",
+        "storm_bb",
+        "storm_c",
+        "storm_cb",
+        "storm_d",
+        "storm_db",
+        "storm_e",
+        "storm_eb"
+      ],
+      "voxelSize": 1.0,
+      "voxels": [
+        64,
+        48,
+        20
+      ],
+      "sizeStuds": [
+        64.0,
+        48.0,
+        19.0
+      ],
+      "footprintStuds": [
+        64.0,
+        48.0,
+        20.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -24.0,
+        -0.5
+      ],
+      "groundY": null,
+      "tris": 390,
+      "parts": [
+        {
+          "name": "St_BasaltCliff_64_H48_A",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            64.0,
+            48.0,
+            19.0
+          ],
+          "centre": [
+            0.0,
+            24.0,
+            0.5
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/St_BasaltCliff_64_H48_A.glb"
+    },
+    "St_BasaltCliff_64_H48_B": {
+      "category": "cliff",
+      "group": "storm",
+      "tier": "T",
+      "tags": [
+        "terrain",
+        "cliff",
+        "exterior"
+      ],
+      "solid": false,
+      "island": "storm",
+      "texture": "unique",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": {
+        "storm_a": null,
+        "storm_ab": null,
+        "storm_b": null,
+        "storm_bb": null,
+        "storm_c": null,
+        "storm_cb": null,
+        "storm_d": null,
+        "storm_db": null,
+        "storm_e": null,
+        "storm_eb": null
+      },
+      "variants": [
+        "storm_a",
+        "storm_ab",
+        "storm_b",
+        "storm_bb",
+        "storm_c",
+        "storm_cb",
+        "storm_d",
+        "storm_db",
+        "storm_e",
+        "storm_eb"
+      ],
+      "voxelSize": 1.0,
+      "voxels": [
+        64,
+        48,
+        20
+      ],
+      "sizeStuds": [
+        64.0,
+        48.0,
+        19.0
+      ],
+      "footprintStuds": [
+        64.0,
+        48.0,
+        20.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -24.0,
+        -0.5
+      ],
+      "groundY": null,
+      "tris": 412,
+      "parts": [
+        {
+          "name": "St_BasaltCliff_64_H48_B",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            64.0,
+            48.0,
+            19.0
+          ],
+          "centre": [
+            0.0,
+            24.0,
+            0.5
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/St_BasaltCliff_64_H48_B.glb"
+    },
+    "St_BasaltCliff_64_H48_C": {
+      "category": "cliff",
+      "group": "storm",
+      "tier": "T",
+      "tags": [
+        "terrain",
+        "cliff",
+        "exterior"
+      ],
+      "solid": false,
+      "island": "storm",
+      "texture": "unique",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": {
+        "storm_a": null,
+        "storm_ab": null,
+        "storm_b": null,
+        "storm_bb": null,
+        "storm_c": null,
+        "storm_cb": null,
+        "storm_d": null,
+        "storm_db": null,
+        "storm_e": null,
+        "storm_eb": null
+      },
+      "variants": [
+        "storm_a",
+        "storm_ab",
+        "storm_b",
+        "storm_bb",
+        "storm_c",
+        "storm_cb",
+        "storm_d",
+        "storm_db",
+        "storm_e",
+        "storm_eb"
+      ],
+      "voxelSize": 1.0,
+      "voxels": [
+        64,
+        48,
+        20
+      ],
+      "sizeStuds": [
+        64.0,
+        48.0,
+        19.0
+      ],
+      "footprintStuds": [
+        64.0,
+        48.0,
+        20.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -24.0,
+        -0.5
+      ],
+      "groundY": null,
+      "tris": 382,
+      "parts": [
+        {
+          "name": "St_BasaltCliff_64_H48_C",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            64.0,
+            48.0,
+            19.0
+          ],
+          "centre": [
+            0.0,
+            24.0,
+            0.5
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/St_BasaltCliff_64_H48_C.glb"
+    },
+    "St_BasaltCliff_64_H8_A": {
+      "category": "cliff",
+      "group": "storm",
+      "tier": "T",
+      "tags": [
+        "terrain",
+        "cliff",
+        "exterior"
+      ],
+      "solid": false,
+      "island": "storm",
+      "texture": "unique",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": {
+        "storm_a": null,
+        "storm_ab": null,
+        "storm_b": null,
+        "storm_bb": null,
+        "storm_c": null,
+        "storm_cb": null,
+        "storm_d": null,
+        "storm_db": null,
+        "storm_e": null,
+        "storm_eb": null
+      },
+      "variants": [
+        "storm_a",
+        "storm_ab",
+        "storm_b",
+        "storm_bb",
+        "storm_c",
+        "storm_cb",
+        "storm_d",
+        "storm_db",
+        "storm_e",
+        "storm_eb"
+      ],
+      "voxelSize": 1.0,
+      "voxels": [
+        64,
+        8,
+        20
+      ],
+      "sizeStuds": [
+        64.0,
+        8.0,
+        19.0
+      ],
+      "footprintStuds": [
+        64.0,
+        8.0,
+        20.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -4.0,
+        -0.5
+      ],
+      "groundY": null,
+      "tris": 320,
+      "parts": [
+        {
+          "name": "St_BasaltCliff_64_H8_A",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            64.0,
+            8.0,
+            19.0
+          ],
+          "centre": [
+            0.0,
+            4.0,
+            0.5
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/St_BasaltCliff_64_H8_A.glb"
+    },
+    "St_BasaltCliff_64_H8_B": {
+      "category": "cliff",
+      "group": "storm",
+      "tier": "T",
+      "tags": [
+        "terrain",
+        "cliff",
+        "exterior"
+      ],
+      "solid": false,
+      "island": "storm",
+      "texture": "unique",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": {
+        "storm_a": null,
+        "storm_ab": null,
+        "storm_b": null,
+        "storm_bb": null,
+        "storm_c": null,
+        "storm_cb": null,
+        "storm_d": null,
+        "storm_db": null,
+        "storm_e": null,
+        "storm_eb": null
+      },
+      "variants": [
+        "storm_a",
+        "storm_ab",
+        "storm_b",
+        "storm_bb",
+        "storm_c",
+        "storm_cb",
+        "storm_d",
+        "storm_db",
+        "storm_e",
+        "storm_eb"
+      ],
+      "voxelSize": 1.0,
+      "voxels": [
+        64,
+        8,
+        20
+      ],
+      "sizeStuds": [
+        64.0,
+        8.0,
+        18.0
+      ],
+      "footprintStuds": [
+        64.0,
+        8.0,
+        20.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -4.0,
+        -1.0
+      ],
+      "groundY": null,
+      "tris": 316,
+      "parts": [
+        {
+          "name": "St_BasaltCliff_64_H8_B",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            64.0,
+            8.0,
+            18.0
+          ],
+          "centre": [
+            0.0,
+            4.0,
+            1.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/St_BasaltCliff_64_H8_B.glb"
+    },
+    "St_BasaltCliff_64_H8_C": {
+      "category": "cliff",
+      "group": "storm",
+      "tier": "T",
+      "tags": [
+        "terrain",
+        "cliff",
+        "exterior"
+      ],
+      "solid": false,
+      "island": "storm",
+      "texture": "unique",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": {
+        "storm_a": null,
+        "storm_ab": null,
+        "storm_b": null,
+        "storm_bb": null,
+        "storm_c": null,
+        "storm_cb": null,
+        "storm_d": null,
+        "storm_db": null,
+        "storm_e": null,
+        "storm_eb": null
+      },
+      "variants": [
+        "storm_a",
+        "storm_ab",
+        "storm_b",
+        "storm_bb",
+        "storm_c",
+        "storm_cb",
+        "storm_d",
+        "storm_db",
+        "storm_e",
+        "storm_eb"
+      ],
+      "voxelSize": 1.0,
+      "voxels": [
+        64,
+        8,
+        20
+      ],
+      "sizeStuds": [
+        64.0,
+        8.0,
+        19.0
+      ],
+      "footprintStuds": [
+        64.0,
+        8.0,
+        20.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -4.0,
+        -0.5
+      ],
+      "groundY": null,
+      "tris": 320,
+      "parts": [
+        {
+          "name": "St_BasaltCliff_64_H8_C",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            64.0,
+            8.0,
+            19.0
+          ],
+          "centre": [
+            0.0,
+            4.0,
+            0.5
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/St_BasaltCliff_64_H8_C.glb"
+    },
+    "St_BasaltCliff_8_H16_A": {
+      "category": "cliff",
+      "group": "storm",
+      "tier": "T",
+      "tags": [
+        "terrain",
+        "cliff",
+        "exterior"
+      ],
+      "solid": false,
+      "island": "storm",
+      "texture": "unique",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": {
+        "storm_a": null,
+        "storm_ab": null,
+        "storm_b": null,
+        "storm_bb": null,
+        "storm_c": null,
+        "storm_cb": null,
+        "storm_d": null,
+        "storm_db": null,
+        "storm_e": null,
+        "storm_eb": null
+      },
+      "variants": [
+        "storm_a",
+        "storm_ab",
+        "storm_b",
+        "storm_bb",
+        "storm_c",
+        "storm_cb",
+        "storm_d",
+        "storm_db",
+        "storm_e",
+        "storm_eb"
+      ],
+      "voxelSize": 1.0,
+      "voxels": [
+        8,
+        16,
+        20
+      ],
+      "sizeStuds": [
+        8.0,
+        16.0,
+        19.0
+      ],
+      "footprintStuds": [
+        8.0,
+        16.0,
+        20.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -8.0,
+        -0.5
+      ],
+      "groundY": null,
+      "tris": 54,
+      "parts": [
+        {
+          "name": "St_BasaltCliff_8_H16_A",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            8.0,
+            16.0,
+            19.0
+          ],
+          "centre": [
+            0.0,
+            8.0,
+            0.5
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/St_BasaltCliff_8_H16_A.glb"
+    },
+    "St_BasaltCliff_8_H16_B": {
+      "category": "cliff",
+      "group": "storm",
+      "tier": "T",
+      "tags": [
+        "terrain",
+        "cliff",
+        "exterior"
+      ],
+      "solid": false,
+      "island": "storm",
+      "texture": "unique",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": {
+        "storm_a": null,
+        "storm_ab": null,
+        "storm_b": null,
+        "storm_bb": null,
+        "storm_c": null,
+        "storm_cb": null,
+        "storm_d": null,
+        "storm_db": null,
+        "storm_e": null,
+        "storm_eb": null
+      },
+      "variants": [
+        "storm_a",
+        "storm_ab",
+        "storm_b",
+        "storm_bb",
+        "storm_c",
+        "storm_cb",
+        "storm_d",
+        "storm_db",
+        "storm_e",
+        "storm_eb"
+      ],
+      "voxelSize": 1.0,
+      "voxels": [
+        8,
+        16,
+        20
+      ],
+      "sizeStuds": [
+        8.0,
+        16.0,
+        16.0
+      ],
+      "footprintStuds": [
+        8.0,
+        16.0,
+        20.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -8.0,
+        -2.0
+      ],
+      "groundY": null,
+      "tris": 58,
+      "parts": [
+        {
+          "name": "St_BasaltCliff_8_H16_B",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            8.0,
+            16.0,
+            16.0
+          ],
+          "centre": [
+            0.0,
+            8.0,
+            2.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/St_BasaltCliff_8_H16_B.glb"
+    },
+    "St_BasaltCliff_8_H16_C": {
+      "category": "cliff",
+      "group": "storm",
+      "tier": "T",
+      "tags": [
+        "terrain",
+        "cliff",
+        "exterior"
+      ],
+      "solid": false,
+      "island": "storm",
+      "texture": "unique",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": {
+        "storm_a": null,
+        "storm_ab": null,
+        "storm_b": null,
+        "storm_bb": null,
+        "storm_c": null,
+        "storm_cb": null,
+        "storm_d": null,
+        "storm_db": null,
+        "storm_e": null,
+        "storm_eb": null
+      },
+      "variants": [
+        "storm_a",
+        "storm_ab",
+        "storm_b",
+        "storm_bb",
+        "storm_c",
+        "storm_cb",
+        "storm_d",
+        "storm_db",
+        "storm_e",
+        "storm_eb"
+      ],
+      "voxelSize": 1.0,
+      "voxels": [
+        8,
+        16,
+        20
+      ],
+      "sizeStuds": [
+        8.0,
+        16.0,
+        16.0
+      ],
+      "footprintStuds": [
+        8.0,
+        16.0,
+        20.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -8.0,
+        -2.0
+      ],
+      "groundY": null,
+      "tris": 50,
+      "parts": [
+        {
+          "name": "St_BasaltCliff_8_H16_C",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            8.0,
+            16.0,
+            16.0
+          ],
+          "centre": [
+            0.0,
+            8.0,
+            2.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/St_BasaltCliff_8_H16_C.glb"
+    },
+    "St_BasaltCliff_8_H32_A": {
+      "category": "cliff",
+      "group": "storm",
+      "tier": "T",
+      "tags": [
+        "terrain",
+        "cliff",
+        "exterior"
+      ],
+      "solid": false,
+      "island": "storm",
+      "texture": "unique",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": {
+        "storm_a": null,
+        "storm_ab": null,
+        "storm_b": null,
+        "storm_bb": null,
+        "storm_c": null,
+        "storm_cb": null,
+        "storm_d": null,
+        "storm_db": null,
+        "storm_e": null,
+        "storm_eb": null
+      },
+      "variants": [
+        "storm_a",
+        "storm_ab",
+        "storm_b",
+        "storm_bb",
+        "storm_c",
+        "storm_cb",
+        "storm_d",
+        "storm_db",
+        "storm_e",
+        "storm_eb"
+      ],
+      "voxelSize": 1.0,
+      "voxels": [
+        8,
+        32,
+        20
+      ],
+      "sizeStuds": [
+        8.0,
+        32.0,
+        16.0
+      ],
+      "footprintStuds": [
+        8.0,
+        32.0,
+        20.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -16.0,
+        -2.0
+      ],
+      "groundY": null,
+      "tris": 50,
+      "parts": [
+        {
+          "name": "St_BasaltCliff_8_H32_A",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            8.0,
+            32.0,
+            16.0
+          ],
+          "centre": [
+            0.0,
+            16.0,
+            2.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/St_BasaltCliff_8_H32_A.glb"
+    },
+    "St_BasaltCliff_8_H32_B": {
+      "category": "cliff",
+      "group": "storm",
+      "tier": "T",
+      "tags": [
+        "terrain",
+        "cliff",
+        "exterior"
+      ],
+      "solid": false,
+      "island": "storm",
+      "texture": "unique",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": {
+        "storm_a": null,
+        "storm_ab": null,
+        "storm_b": null,
+        "storm_bb": null,
+        "storm_c": null,
+        "storm_cb": null,
+        "storm_d": null,
+        "storm_db": null,
+        "storm_e": null,
+        "storm_eb": null
+      },
+      "variants": [
+        "storm_a",
+        "storm_ab",
+        "storm_b",
+        "storm_bb",
+        "storm_c",
+        "storm_cb",
+        "storm_d",
+        "storm_db",
+        "storm_e",
+        "storm_eb"
+      ],
+      "voxelSize": 1.0,
+      "voxels": [
+        8,
+        32,
+        20
+      ],
+      "sizeStuds": [
+        8.0,
+        32.0,
+        16.0
+      ],
+      "footprintStuds": [
+        8.0,
+        32.0,
+        20.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -16.0,
+        -2.0
+      ],
+      "groundY": null,
+      "tris": 60,
+      "parts": [
+        {
+          "name": "St_BasaltCliff_8_H32_B",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            8.0,
+            32.0,
+            16.0
+          ],
+          "centre": [
+            0.0,
+            16.0,
+            2.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/St_BasaltCliff_8_H32_B.glb"
+    },
+    "St_BasaltCliff_8_H32_C": {
+      "category": "cliff",
+      "group": "storm",
+      "tier": "T",
+      "tags": [
+        "terrain",
+        "cliff",
+        "exterior"
+      ],
+      "solid": false,
+      "island": "storm",
+      "texture": "unique",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": {
+        "storm_a": null,
+        "storm_ab": null,
+        "storm_b": null,
+        "storm_bb": null,
+        "storm_c": null,
+        "storm_cb": null,
+        "storm_d": null,
+        "storm_db": null,
+        "storm_e": null,
+        "storm_eb": null
+      },
+      "variants": [
+        "storm_a",
+        "storm_ab",
+        "storm_b",
+        "storm_bb",
+        "storm_c",
+        "storm_cb",
+        "storm_d",
+        "storm_db",
+        "storm_e",
+        "storm_eb"
+      ],
+      "voxelSize": 1.0,
+      "voxels": [
+        8,
+        32,
+        20
+      ],
+      "sizeStuds": [
+        8.0,
+        32.0,
+        19.0
+      ],
+      "footprintStuds": [
+        8.0,
+        32.0,
+        20.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -16.0,
+        -0.5
+      ],
+      "groundY": null,
+      "tris": 54,
+      "parts": [
+        {
+          "name": "St_BasaltCliff_8_H32_C",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            8.0,
+            32.0,
+            19.0
+          ],
+          "centre": [
+            0.0,
+            16.0,
+            0.5
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/St_BasaltCliff_8_H32_C.glb"
+    },
+    "St_BasaltCliff_8_H48_A": {
+      "category": "cliff",
+      "group": "storm",
+      "tier": "T",
+      "tags": [
+        "terrain",
+        "cliff",
+        "exterior"
+      ],
+      "solid": false,
+      "island": "storm",
+      "texture": "unique",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": {
+        "storm_a": null,
+        "storm_ab": null,
+        "storm_b": null,
+        "storm_bb": null,
+        "storm_c": null,
+        "storm_cb": null,
+        "storm_d": null,
+        "storm_db": null,
+        "storm_e": null,
+        "storm_eb": null
+      },
+      "variants": [
+        "storm_a",
+        "storm_ab",
+        "storm_b",
+        "storm_bb",
+        "storm_c",
+        "storm_cb",
+        "storm_d",
+        "storm_db",
+        "storm_e",
+        "storm_eb"
+      ],
+      "voxelSize": 1.0,
+      "voxels": [
+        8,
+        48,
+        20
+      ],
+      "sizeStuds": [
+        8.0,
+        48.0,
+        19.0
+      ],
+      "footprintStuds": [
+        8.0,
+        48.0,
+        20.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -24.0,
+        -0.5
+      ],
+      "groundY": null,
+      "tris": 54,
+      "parts": [
+        {
+          "name": "St_BasaltCliff_8_H48_A",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            8.0,
+            48.0,
+            19.0
+          ],
+          "centre": [
+            0.0,
+            24.0,
+            0.5
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/St_BasaltCliff_8_H48_A.glb"
+    },
+    "St_BasaltCliff_8_H48_B": {
+      "category": "cliff",
+      "group": "storm",
+      "tier": "T",
+      "tags": [
+        "terrain",
+        "cliff",
+        "exterior"
+      ],
+      "solid": false,
+      "island": "storm",
+      "texture": "unique",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": {
+        "storm_a": null,
+        "storm_ab": null,
+        "storm_b": null,
+        "storm_bb": null,
+        "storm_c": null,
+        "storm_cb": null,
+        "storm_d": null,
+        "storm_db": null,
+        "storm_e": null,
+        "storm_eb": null
+      },
+      "variants": [
+        "storm_a",
+        "storm_ab",
+        "storm_b",
+        "storm_bb",
+        "storm_c",
+        "storm_cb",
+        "storm_d",
+        "storm_db",
+        "storm_e",
+        "storm_eb"
+      ],
+      "voxelSize": 1.0,
+      "voxels": [
+        8,
+        48,
+        20
+      ],
+      "sizeStuds": [
+        8.0,
+        48.0,
+        16.0
+      ],
+      "footprintStuds": [
+        8.0,
+        48.0,
+        20.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -24.0,
+        -2.0
+      ],
+      "groundY": null,
+      "tris": 62,
+      "parts": [
+        {
+          "name": "St_BasaltCliff_8_H48_B",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            8.0,
+            48.0,
+            16.0
+          ],
+          "centre": [
+            0.0,
+            24.0,
+            2.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/St_BasaltCliff_8_H48_B.glb"
+    },
+    "St_BasaltCliff_8_H48_C": {
+      "category": "cliff",
+      "group": "storm",
+      "tier": "T",
+      "tags": [
+        "terrain",
+        "cliff",
+        "exterior"
+      ],
+      "solid": false,
+      "island": "storm",
+      "texture": "unique",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": {
+        "storm_a": null,
+        "storm_ab": null,
+        "storm_b": null,
+        "storm_bb": null,
+        "storm_c": null,
+        "storm_cb": null,
+        "storm_d": null,
+        "storm_db": null,
+        "storm_e": null,
+        "storm_eb": null
+      },
+      "variants": [
+        "storm_a",
+        "storm_ab",
+        "storm_b",
+        "storm_bb",
+        "storm_c",
+        "storm_cb",
+        "storm_d",
+        "storm_db",
+        "storm_e",
+        "storm_eb"
+      ],
+      "voxelSize": 1.0,
+      "voxels": [
+        8,
+        48,
+        20
+      ],
+      "sizeStuds": [
+        8.0,
+        48.0,
+        17.0
+      ],
+      "footprintStuds": [
+        8.0,
+        48.0,
+        20.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -24.0,
+        -1.5
+      ],
+      "groundY": null,
+      "tris": 58,
+      "parts": [
+        {
+          "name": "St_BasaltCliff_8_H48_C",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            8.0,
+            48.0,
+            17.0
+          ],
+          "centre": [
+            0.0,
+            24.0,
+            1.5
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/St_BasaltCliff_8_H48_C.glb"
+    },
+    "St_BasaltCliff_8_H8_A": {
+      "category": "cliff",
+      "group": "storm",
+      "tier": "T",
+      "tags": [
+        "terrain",
+        "cliff",
+        "exterior"
+      ],
+      "solid": false,
+      "island": "storm",
+      "texture": "unique",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": {
+        "storm_a": null,
+        "storm_ab": null,
+        "storm_b": null,
+        "storm_bb": null,
+        "storm_c": null,
+        "storm_cb": null,
+        "storm_d": null,
+        "storm_db": null,
+        "storm_e": null,
+        "storm_eb": null
+      },
+      "variants": [
+        "storm_a",
+        "storm_ab",
+        "storm_b",
+        "storm_bb",
+        "storm_c",
+        "storm_cb",
+        "storm_d",
+        "storm_db",
+        "storm_e",
+        "storm_eb"
+      ],
+      "voxelSize": 1.0,
+      "voxels": [
+        8,
+        8,
+        20
+      ],
+      "sizeStuds": [
+        8.0,
+        8.0,
+        19.0
+      ],
+      "footprintStuds": [
+        8.0,
+        8.0,
+        20.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -4.0,
+        -0.5
+      ],
+      "groundY": null,
+      "tris": 54,
+      "parts": [
+        {
+          "name": "St_BasaltCliff_8_H8_A",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            8.0,
+            8.0,
+            19.0
+          ],
+          "centre": [
+            0.0,
+            4.0,
+            0.5
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/St_BasaltCliff_8_H8_A.glb"
+    },
+    "St_BasaltCliff_8_H8_B": {
+      "category": "cliff",
+      "group": "storm",
+      "tier": "T",
+      "tags": [
+        "terrain",
+        "cliff",
+        "exterior"
+      ],
+      "solid": false,
+      "island": "storm",
+      "texture": "unique",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": {
+        "storm_a": null,
+        "storm_ab": null,
+        "storm_b": null,
+        "storm_bb": null,
+        "storm_c": null,
+        "storm_cb": null,
+        "storm_d": null,
+        "storm_db": null,
+        "storm_e": null,
+        "storm_eb": null
+      },
+      "variants": [
+        "storm_a",
+        "storm_ab",
+        "storm_b",
+        "storm_bb",
+        "storm_c",
+        "storm_cb",
+        "storm_d",
+        "storm_db",
+        "storm_e",
+        "storm_eb"
+      ],
+      "voxelSize": 1.0,
+      "voxels": [
+        8,
+        8,
+        20
+      ],
+      "sizeStuds": [
+        8.0,
+        8.0,
+        17.0
+      ],
+      "footprintStuds": [
+        8.0,
+        8.0,
+        20.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -4.0,
+        -1.5
+      ],
+      "groundY": null,
+      "tris": 54,
+      "parts": [
+        {
+          "name": "St_BasaltCliff_8_H8_B",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            8.0,
+            8.0,
+            17.0
+          ],
+          "centre": [
+            0.0,
+            4.0,
+            1.5
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/St_BasaltCliff_8_H8_B.glb"
+    },
+    "St_BasaltCliff_8_H8_C": {
+      "category": "cliff",
+      "group": "storm",
+      "tier": "T",
+      "tags": [
+        "terrain",
+        "cliff",
+        "exterior"
+      ],
+      "solid": false,
+      "island": "storm",
+      "texture": "unique",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": {
+        "storm_a": null,
+        "storm_ab": null,
+        "storm_b": null,
+        "storm_bb": null,
+        "storm_c": null,
+        "storm_cb": null,
+        "storm_d": null,
+        "storm_db": null,
+        "storm_e": null,
+        "storm_eb": null
+      },
+      "variants": [
+        "storm_a",
+        "storm_ab",
+        "storm_b",
+        "storm_bb",
+        "storm_c",
+        "storm_cb",
+        "storm_d",
+        "storm_db",
+        "storm_e",
+        "storm_eb"
+      ],
+      "voxelSize": 1.0,
+      "voxels": [
+        8,
+        8,
+        20
+      ],
+      "sizeStuds": [
+        8.0,
+        8.0,
+        19.0
+      ],
+      "footprintStuds": [
+        8.0,
+        8.0,
+        20.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -4.0,
+        -0.5
+      ],
+      "groundY": null,
+      "tris": 54,
+      "parts": [
+        {
+          "name": "St_BasaltCliff_8_H8_C",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            8.0,
+            8.0,
+            19.0
+          ],
+          "centre": [
+            0.0,
+            4.0,
+            0.5
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/St_BasaltCliff_8_H8_C.glb"
+    },
+    "St_BasaltCrown_16_A": {
+      "category": "rock",
+      "group": "storm",
+      "tier": "T",
+      "tags": [
+        "terrain",
+        "rock"
+      ],
+      "solid": false,
+      "island": "storm",
+      "texture": "unique",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": {
+        "storm_a": null,
+        "storm_ab": null,
+        "storm_b": null,
+        "storm_bb": null,
+        "storm_c": null,
+        "storm_cb": null,
+        "storm_d": null,
+        "storm_db": null,
+        "storm_e": null,
+        "storm_eb": null
+      },
+      "variants": [
+        "storm_a",
+        "storm_ab",
+        "storm_b",
+        "storm_bb",
+        "storm_c",
+        "storm_cb",
+        "storm_d",
+        "storm_db",
+        "storm_e",
+        "storm_eb"
+      ],
+      "voxelSize": 1.0,
+      "voxels": [
+        16,
+        24,
+        12
+      ],
+      "sizeStuds": [
+        16.0,
+        24.0,
+        12.0
+      ],
+      "footprintStuds": [
+        16.0,
+        24.0,
+        12.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -12.0,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 188,
+      "parts": [
+        {
+          "name": "St_BasaltCrown_16_A",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            16.0,
+            24.0,
+            12.0
+          ],
+          "centre": [
+            0.0,
+            12.0,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/St_BasaltCrown_16_A.glb"
+    },
+    "St_BasaltCrown_16_B": {
+      "category": "rock",
+      "group": "storm",
+      "tier": "T",
+      "tags": [
+        "terrain",
+        "rock"
+      ],
+      "solid": false,
+      "island": "storm",
+      "texture": "unique",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": {
+        "storm_a": null,
+        "storm_ab": null,
+        "storm_b": null,
+        "storm_bb": null,
+        "storm_c": null,
+        "storm_cb": null,
+        "storm_d": null,
+        "storm_db": null,
+        "storm_e": null,
+        "storm_eb": null
+      },
+      "variants": [
+        "storm_a",
+        "storm_ab",
+        "storm_b",
+        "storm_bb",
+        "storm_c",
+        "storm_cb",
+        "storm_d",
+        "storm_db",
+        "storm_e",
+        "storm_eb"
+      ],
+      "voxelSize": 1.0,
+      "voxels": [
+        16,
+        24,
+        12
+      ],
+      "sizeStuds": [
+        16.0,
+        23.0,
+        12.0
+      ],
+      "footprintStuds": [
+        16.0,
+        24.0,
+        12.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -11.5,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 178,
+      "parts": [
+        {
+          "name": "St_BasaltCrown_16_B",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            16.0,
+            23.0,
+            12.0
+          ],
+          "centre": [
+            0.0,
+            11.5,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/St_BasaltCrown_16_B.glb"
+    },
+    "St_BasaltCrown_16_C": {
+      "category": "rock",
+      "group": "storm",
+      "tier": "T",
+      "tags": [
+        "terrain",
+        "rock"
+      ],
+      "solid": false,
+      "island": "storm",
+      "texture": "unique",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": {
+        "storm_a": null,
+        "storm_ab": null,
+        "storm_b": null,
+        "storm_bb": null,
+        "storm_c": null,
+        "storm_cb": null,
+        "storm_d": null,
+        "storm_db": null,
+        "storm_e": null,
+        "storm_eb": null
+      },
+      "variants": [
+        "storm_a",
+        "storm_ab",
+        "storm_b",
+        "storm_bb",
+        "storm_c",
+        "storm_cb",
+        "storm_d",
+        "storm_db",
+        "storm_e",
+        "storm_eb"
+      ],
+      "voxelSize": 1.0,
+      "voxels": [
+        16,
+        24,
+        12
+      ],
+      "sizeStuds": [
+        16.0,
+        22.0,
+        12.0
+      ],
+      "footprintStuds": [
+        16.0,
+        24.0,
+        12.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -11.0,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 160,
+      "parts": [
+        {
+          "name": "St_BasaltCrown_16_C",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            16.0,
+            22.0,
+            12.0
+          ],
+          "centre": [
+            0.0,
+            11.0,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/St_BasaltCrown_16_C.glb"
+    },
+    "St_BasaltCrown_24_A": {
+      "category": "rock",
+      "group": "storm",
+      "tier": "T",
+      "tags": [
+        "terrain",
+        "rock"
+      ],
+      "solid": false,
+      "island": "storm",
+      "texture": "unique",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": {
+        "storm_a": null,
+        "storm_ab": null,
+        "storm_b": null,
+        "storm_bb": null,
+        "storm_c": null,
+        "storm_cb": null,
+        "storm_d": null,
+        "storm_db": null,
+        "storm_e": null,
+        "storm_eb": null
+      },
+      "variants": [
+        "storm_a",
+        "storm_ab",
+        "storm_b",
+        "storm_bb",
+        "storm_c",
+        "storm_cb",
+        "storm_d",
+        "storm_db",
+        "storm_e",
+        "storm_eb"
+      ],
+      "voxelSize": 1.0,
+      "voxels": [
+        24,
+        24,
+        12
+      ],
+      "sizeStuds": [
+        24.0,
+        22.0,
+        12.0
+      ],
+      "footprintStuds": [
+        24.0,
+        24.0,
+        12.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -11.0,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 268,
+      "parts": [
+        {
+          "name": "St_BasaltCrown_24_A",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            24.0,
+            22.0,
+            12.0
+          ],
+          "centre": [
+            0.0,
+            11.0,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/St_BasaltCrown_24_A.glb"
+    },
+    "St_BasaltCrown_24_B": {
+      "category": "rock",
+      "group": "storm",
+      "tier": "T",
+      "tags": [
+        "terrain",
+        "rock"
+      ],
+      "solid": false,
+      "island": "storm",
+      "texture": "unique",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": {
+        "storm_a": null,
+        "storm_ab": null,
+        "storm_b": null,
+        "storm_bb": null,
+        "storm_c": null,
+        "storm_cb": null,
+        "storm_d": null,
+        "storm_db": null,
+        "storm_e": null,
+        "storm_eb": null
+      },
+      "variants": [
+        "storm_a",
+        "storm_ab",
+        "storm_b",
+        "storm_bb",
+        "storm_c",
+        "storm_cb",
+        "storm_d",
+        "storm_db",
+        "storm_e",
+        "storm_eb"
+      ],
+      "voxelSize": 1.0,
+      "voxels": [
+        24,
+        24,
+        12
+      ],
+      "sizeStuds": [
+        24.0,
+        24.0,
+        12.0
+      ],
+      "footprintStuds": [
+        24.0,
+        24.0,
+        12.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -12.0,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 254,
+      "parts": [
+        {
+          "name": "St_BasaltCrown_24_B",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            24.0,
+            24.0,
+            12.0
+          ],
+          "centre": [
+            0.0,
+            12.0,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/St_BasaltCrown_24_B.glb"
+    },
+    "St_BasaltCrown_24_C": {
+      "category": "rock",
+      "group": "storm",
+      "tier": "T",
+      "tags": [
+        "terrain",
+        "rock"
+      ],
+      "solid": false,
+      "island": "storm",
+      "texture": "unique",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": {
+        "storm_a": null,
+        "storm_ab": null,
+        "storm_b": null,
+        "storm_bb": null,
+        "storm_c": null,
+        "storm_cb": null,
+        "storm_d": null,
+        "storm_db": null,
+        "storm_e": null,
+        "storm_eb": null
+      },
+      "variants": [
+        "storm_a",
+        "storm_ab",
+        "storm_b",
+        "storm_bb",
+        "storm_c",
+        "storm_cb",
+        "storm_d",
+        "storm_db",
+        "storm_e",
+        "storm_eb"
+      ],
+      "voxelSize": 1.0,
+      "voxels": [
+        24,
+        24,
+        12
+      ],
+      "sizeStuds": [
+        24.0,
+        23.0,
+        12.0
+      ],
+      "footprintStuds": [
+        24.0,
+        24.0,
+        12.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -11.5,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 230,
+      "parts": [
+        {
+          "name": "St_BasaltCrown_24_C",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            24.0,
+            23.0,
+            12.0
+          ],
+          "centre": [
+            0.0,
+            11.5,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/St_BasaltCrown_24_C.glb"
     },
     "St_BluffWall_H32_A": {
       "category": "cliff",
@@ -160219,7 +164911,8 @@
         "storm",
         "candy_c",
         "candy_e",
-        "crystal_e"
+        "crystal_e",
+        "meadow_a"
       ],
       "voxelSize": 1.0,
       "voxels": [
@@ -161335,7 +166028,8 @@
         "storm",
         "candy_e",
         "crystal_cb",
-        "crystal_e"
+        "crystal_e",
+        "meadow_a"
       ],
       "voxelSize": 1.0,
       "voxels": [
@@ -163597,7 +168291,8 @@
         "crystal",
         "storm",
         "candy_e",
-        "crystal_e"
+        "crystal_e",
+        "meadow_a"
       ],
       "voxelSize": 1.0,
       "voxels": [
@@ -170252,10 +174947,9 @@
         "meadow_ab",
         "meadow_b",
         "meadow_bb",
-        "meadow_c",
         "meadow_cb",
         "meadow_d",
-        "meadow_e",
+        "meadow_db",
         "meadow_eb"
       ],
       "voxelSize": 0.5,
@@ -170344,6 +175038,7 @@
         "meadow_a",
         "meadow_d",
         "meadow_e",
+        "meadow_eb",
         "storm_c"
       ],
       "voxelSize": 0.5,
@@ -170617,12 +175312,12 @@
         "hub",
         "meadow_a",
         "meadow_ab",
-        "meadow_b",
         "meadow_c",
         "meadow_cb",
         "meadow_d",
         "meadow_db",
         "meadow_e",
+        "meadow_eb",
         "storm_c"
       ],
       "voxelSize": 0.5,
@@ -170892,6 +175587,7 @@
         "meadow_c",
         "meadow_db",
         "meadow_e",
+        "meadow_eb",
         "storm_c"
       ],
       "voxelSize": 0.5,
@@ -171065,7 +175761,7 @@
         "meadow_b",
         "meadow_bb",
         "meadow_cb",
-        "meadow_e",
+        "meadow_db",
         "meadow_eb"
       ],
       "voxelSize": 0.5,
@@ -171152,7 +175848,8 @@
         "crystal_d",
         "crystal_e",
         "hub",
-        "meadow_d"
+        "meadow_d",
+        "meadow_e"
       ],
       "voxelSize": 0.5,
       "voxels": [

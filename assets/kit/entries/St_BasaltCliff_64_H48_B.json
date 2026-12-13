@@ -1,0 +1,136 @@
+{
+  "name": "St_BasaltCliff_64_H48_B",
+  "kitId": "St_BasaltCliff_64_H48_B",
+  "def": "tools/voxel/defs/storm/St_BasaltCliff_64_H48.py",
+  "variant": "B",
+  "group": "storm",
+  "category": "cliff",
+  "example": false,
+  "tier": "T",
+  "texture": "unique",
+  "textureReason": "area atlas costs over 1.5x the triangles",
+  "sharedTris": 2470,
+  "tags": [
+    "terrain",
+    "cliff",
+    "exterior"
+  ],
+  "solid": false,
+  "island": "storm",
+  "palettes": [
+    "storm_a",
+    "storm_ab",
+    "storm_b",
+    "storm_bb",
+    "storm_c",
+    "storm_cb",
+    "storm_d",
+    "storm_db",
+    "storm_e",
+    "storm_eb"
+  ],
+  "voxelSize": 1.0,
+  "voxels": [
+    64,
+    48,
+    20
+  ],
+  "span": 64,
+  "footprintStuds": [
+    64.0,
+    48.0,
+    20.0
+  ],
+  "meshSizeStuds": [
+    64.0,
+    48.0,
+    19.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -24.0,
+    -0.5
+  ],
+  "groundY": null,
+  "closedSides": [
+    "+z"
+  ],
+  "tris": 412,
+  "budget": 2500,
+  "overBudget": false,
+  "voxelCount": 22413,
+  "roles": [
+    "grass",
+    "rock",
+    "rock.dark",
+    "rock.light",
+    "rock.shade",
+    "stone",
+    "stone.light",
+    "stone.shade"
+  ],
+  "atlas": {
+    "width": 1024,
+    "height": 512,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "St_BasaltCliff_64_H48_B",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 412,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        64.0,
+        48.0,
+        19.0
+      ],
+      "centre": [
+        0.0,
+        24.0,
+        0.5
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [],
+  "collisionMode": "none",
+  "collisionLimit": 12,
+  "geometryHash": "c4a0ff0a22c8689a",
+  "glbHash": "3f77e270760bb06c",
+  "textureHash": {
+    "storm_a": "b7659c527af145c3",
+    "storm_ab": "9da654eb54dff8b1",
+    "storm_b": "6bbe72fed1d292e0",
+    "storm_bb": "2bfc6ffaa2302d56",
+    "storm_c": "406fb042ad99d6da",
+    "storm_cb": "1a9a9de9484b9386",
+    "storm_d": "548aed2efa35fc1d",
+    "storm_db": "56397dcfba937a95",
+    "storm_e": "45c28984dfb82c48",
+    "storm_eb": "de1c2f1d082db93d"
+  },
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/St_BasaltCliff_64_H48_B.glb",
+    "texture:storm_a": "assets/kit/textures/St_BasaltCliff_64_H48_B__storm_a.png",
+    "texture:storm_ab": "assets/kit/textures/St_BasaltCliff_64_H48_B__storm_ab.png",
+    "texture:storm_b": "assets/kit/textures/St_BasaltCliff_64_H48_B__storm_b.png",
+    "texture:storm_bb": "assets/kit/textures/St_BasaltCliff_64_H48_B__storm_bb.png",
+    "texture:storm_c": "assets/kit/textures/St_BasaltCliff_64_H48_B__storm_c.png",
+    "texture:storm_cb": "assets/kit/textures/St_BasaltCliff_64_H48_B__storm_cb.png",
+    "texture:storm_d": "assets/kit/textures/St_BasaltCliff_64_H48_B__storm_d.png",
+    "texture:storm_db": "assets/kit/textures/St_BasaltCliff_64_H48_B__storm_db.png",
+    "texture:storm_e": "assets/kit/textures/St_BasaltCliff_64_H48_B__storm_e.png",
+    "texture:storm_eb": "assets/kit/textures/St_BasaltCliff_64_H48_B__storm_eb.png"
+  },
+  "timings": {
+    "build": 0.1,
+    "mesh": 0.081,
+    "bake": 1.959,
+    "render": 0.0
+  }
+}
