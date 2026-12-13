@@ -207,6 +207,7 @@ local function buildGoal(root: Instance)
 		Size = UDim2.new(1, -86, 1, -26), Position = UDim2.fromOffset(76, 4),
 	}, face)
 	els.goalText.TextTruncate = Enum.TextTruncate.AtEnd
+	els.goalText.RichText = true -- the next-unlock line (pass 4) is a smaller second line in the same label
 	local bar = Ui.progress(face, { height = 10, variant = "good", stripes = true, ratio = 0, stroke = Theme.stroke.thin })
 	bar.frame.AnchorPoint = Vector2.new(0, 1)
 	bar.frame.Position = UDim2.new(0, 76, 1, -9)
@@ -698,17 +699,40 @@ end
 -- "hub" | "outpost": where the Buy goal's stand is, set by UI.client from the player's position.
 local goalWhere = "hub"
 local goalTextFor: (Goals.Goal) -> string
+local cardText: (string) -> string
 function Hud.setGoalWhere(where: string)
 	if where == goalWhere then
 		return
 	end
 	goalWhere = where
 	if goal.id == "BuyUpgrade" and goalInitialised and not goalAnimating then
-		els.goalText.Text = goalTextFor(goal)
+		els.goalText.Text = cardText(goalTextFor(goal))
 	end
 end
 
+-- Pass 4 retention layer (Client/Retention): a goal that outranks the stage goals (something to claim, unspent
+-- skill points) and the always-visible next-unlock line under the goal.
+local goalOverride: Goals.Goal? = nil
+local nextUnlockLine: string? = nil
+local refreshGoalFn: () -> () = function() end
+
+local function richEscape(text: string): string
+	return (string.gsub(string.gsub(string.gsub(text, "&", "&amp;"), "<", "&lt;"), ">", "&gt;"))
+end
+
+-- The goal card text: the goal, then the next locked feature in a smaller, muted line.
+cardText = function(main: string): string
+	if not nextUnlockLine or nextUnlockLine == "" then
+		return richEscape(main)
+	end
+	local size = math.max(11, math.floor(els.goalText.TextSize * 0.72))
+	return string.format('%s\n<font size="%d" color="#%06X">%s</font>', richEscape(main), size, Theme.grad.gold.top, richEscape(nextUnlockLine))
+end
+
 goalTextFor = function(g: Goals.Goal): string
+	if (g :: any).text then
+		return (g :: any).text
+	end
 	local template = (Copy.goals :: any)[g.id] or ""
 	local params = g.params
 	if g.id == "BuyUpgrade" then
@@ -736,7 +760,7 @@ local function applyGoalVisuals(g: Goals.Goal)
 	icon.Position = UDim2.fromScale(0.5, 0.5)
 	icon.ZIndex = 5
 	els.goalAccent.BackgroundColor3 = Ui.rgb(accent.top)
-	els.goalText.Text = goalTextFor(g)
+	els.goalText.Text = cardText(goalTextFor(g))
 	paintGoalReward()
 	if g.progress ~= nil then
 		els.goalBar.frame.Visible = true
@@ -784,7 +808,7 @@ local function refreshGoal()
 	if not state then
 		return
 	end
-	local next = Goals.current(state, goalCtx())
+	local next = goalOverride or Goals.current(state, goalCtx())
 	local changed = not goalInitialised or next.id ~= goal.id or (next.stageId ~= goal.stageId)
 	goal = next
 	if changed then
@@ -804,7 +828,7 @@ local function refreshGoal()
 		end
 	elseif not goalAnimating then
 		goalInitialised = true
-		els.goalText.Text = goalTextFor(goal)
+		els.goalText.Text = cardText(goalTextFor(goal))
 		paintGoalReward()
 		if goal.progress ~= nil then
 			els.goalBar.frame.Visible = true
@@ -827,6 +851,37 @@ local function refreshGoal()
 	end
 end
 
+refreshGoalFn = refreshGoal
+
+-- Retention: a goal that outranks the stage goals ({ id, text, progress?, panelId? }; id picks the icon from
+-- HudModel.goalStyles), or nil to hand back to Goals.current. A change animates like a finished goal.
+function Hud.setGoalOverride(g: Goals.Goal?)
+	local same = (g == nil and goalOverride == nil)
+		or (g ~= nil and goalOverride ~= nil and g.id == goalOverride.id and (g :: any).text == (goalOverride :: any).text and g.progress == goalOverride.progress)
+	if same then
+		return
+	end
+	goalOverride = g
+	refreshGoalFn()
+end
+
+-- The goal the stage rules pick, ignoring the retention override (Client/Retention ranks its own goals against it).
+function Hud.baseGoal(): Goals.Goal?
+	local state = ClientState.get()
+	return if state then Goals.current(state, goalCtx()) else nil
+end
+
+-- Retention: the second, smaller line on the goal card ("Fusion unlocks at Bramble Maze"); nil hides it.
+function Hud.setNextUnlockLine(text: string?)
+	if text == nextUnlockLine then
+		return
+	end
+	nextUnlockLine = text
+	if goalInitialised and not goalAnimating then
+		els.goalText.Text = cardText(goalTextFor(goal))
+	end
+end
+
 ------------------------------------------------------------------------ chips
 local function setPenPulse(on: boolean)
 	if on and not penPulse then
@@ -839,6 +894,10 @@ local function setPenPulse(on: boolean)
 	end
 end
 
+-- Retention (pass 4): the away-earnings hint ("Earns 2h while away") takes turns with the pen count on the chip.
+local penHint: string? = nil
+local penHintShowing = false
+
 local function refreshPen()
 	local state = ClientState.get()
 	if not state then
@@ -848,6 +907,7 @@ local function refreshPen()
 	-- over capacity: say how many creatures are resting (not earning) instead of just "Pen full"
 	els.penText.Text = if v.resting > 0 then Copy.render(Copy.hud.penResting, { n = v.resting })
 		elseif v.full then Copy.hud.penFull
+		elseif penHint and penHintShowing then penHint
 		else Copy.render(Copy.hud.pen, { count = v.count, cap = v.cap })
 	els.penBar.set(v.ratio, true)
 	if els.penFull ~= v.full then
@@ -867,6 +927,11 @@ local function refreshPen()
 		hudFloat(screenCentre(els.penHolder), "+1", Theme.grad.good.top)
 	end
 	lastPenCount = v.count
+end
+
+function Hud.setPenHint(text: string?)
+	penHint = text
+	refreshPen()
 end
 
 function Hud.setFlock(phase: string, phaseEndsAt: number, nextFlockAt: number)
@@ -1170,6 +1235,18 @@ function Hud.init(root: Instance)
 		local h = buttonHandlers.pets
 		if h then
 			h()
+		end
+	end)
+	task.spawn(function()
+		while true do
+			task.wait(4)
+			if penHint then
+				penHintShowing = not penHintShowing
+				refreshPen()
+				Motion.punch(els.penHolder, 0.06)
+			elseif penHintShowing then
+				penHintShowing = false
+			end
 		end
 	end)
 	task.spawn(function()
