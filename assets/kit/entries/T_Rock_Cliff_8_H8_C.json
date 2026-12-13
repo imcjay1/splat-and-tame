@@ -22,13 +22,9 @@
     "candy",
     "crystal",
     "storm",
-    "crystal_a",
-    "crystal_ab",
-    "crystal_b",
-    "crystal_bb",
-    "crystal_c",
-    "crystal_cb",
-    "crystal_d"
+    "meadow_ab",
+    "meadow_c",
+    "meadow_db"
   ],
   "voxelSize": 1.0,
   "voxels": [
@@ -105,13 +101,9 @@
     "candy": "46b77ce7defe8e56",
     "crystal": "91c1a2938460e95b",
     "storm": "776d6bc47294bcd9",
-    "crystal_a": "d8ced9062aa28a85",
-    "crystal_ab": "f3d44ae3640ce705",
-    "crystal_b": "8fc28221e2a5faac",
-    "crystal_bb": "25385f8658bbb015",
-    "crystal_c": "2164c80d92b8faff",
-    "crystal_cb": "24f334c2ae9d9259",
-    "crystal_d": "cd389c3d77c9222a"
+    "meadow_ab": "884c48b566af4b59",
+    "meadow_c": "7a52d049e1064547",
+    "meadow_db": "980963ace44a50d9"
   },
   "spec": {},
   "sockets": null,
@@ -121,18 +113,14 @@
     "texture:candy": "assets/kit/textures/T_Rock_Cliff_8_H8_C__candy.png",
     "texture:crystal": "assets/kit/textures/T_Rock_Cliff_8_H8_C__crystal.png",
     "texture:storm": "assets/kit/textures/T_Rock_Cliff_8_H8_C__storm.png",
-    "texture:crystal_a": "assets/kit/textures/T_Rock_Cliff_8_H8_C__crystal_a.png",
-    "texture:crystal_ab": "assets/kit/textures/T_Rock_Cliff_8_H8_C__crystal_ab.png",
-    "texture:crystal_b": "assets/kit/textures/T_Rock_Cliff_8_H8_C__crystal_b.png",
-    "texture:crystal_bb": "assets/kit/textures/T_Rock_Cliff_8_H8_C__crystal_bb.png",
-    "texture:crystal_c": "assets/kit/textures/T_Rock_Cliff_8_H8_C__crystal_c.png",
-    "texture:crystal_cb": "assets/kit/textures/T_Rock_Cliff_8_H8_C__crystal_cb.png",
-    "texture:crystal_d": "assets/kit/textures/T_Rock_Cliff_8_H8_C__crystal_d.png"
+    "texture:meadow_ab": "assets/kit/textures/T_Rock_Cliff_8_H8_C__meadow_ab.png",
+    "texture:meadow_c": "assets/kit/textures/T_Rock_Cliff_8_H8_C__meadow_c.png",
+    "texture:meadow_db": "assets/kit/textures/T_Rock_Cliff_8_H8_C__meadow_db.png"
   },
   "timings": {
     "build": 0.002,
     "mesh": 0.001,
-    "bake": 0.144,
+    "bake": 0.028,
     "render": 0.0
   }
 }
