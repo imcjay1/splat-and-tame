@@ -7158,24 +7158,34 @@
    {
     "kit": "T_Rock_Lip_8_C",
     "p": [
-     36,
-     -5.0,
-     -143
+     35.95,
+     -5.05,
+     -143.05
     ],
     "yaw": 0,
     "solid": false,
-    "role": "bluff"
+    "role": "bluff",
+    "nudge": [
+     -0.05,
+     -0.05,
+     -0.05
+    ]
    },
    {
     "kit": "T_Rock_Lip_8_C",
     "p": [
-     60,
-     -5.0,
-     -143
+     60.05,
+     -4.95,
+     -143.05
     ],
     "yaw": 0,
     "solid": false,
-    "role": "bluff"
+    "role": "bluff",
+    "nudge": [
+     0.05,
+     0.05,
+     -0.05
+    ]
    },
    {
     "kit": "T_Rock_Cliff_64_H32_A",
