@@ -46,6 +46,7 @@ local modules: { [string]: any } = {
 	pets = require(script.Pets),
 	stageEgg = require(script.StageEgg),
 	quests = require(script.Quests),
+	skills = require(script.Skills),
 }
 
 local gui: ScreenGui
@@ -217,11 +218,12 @@ local function buildTabs(mod: any)
 	end
 	tabsFor = openName
 	tabsApi = Ui.tabs(tabsRow, labels, function(i: number)
+		local dir = if i > tabIndex then -1 elseif i < tabIndex then 1 else 0 -- a later tab pushes the content left
 		tabIndex = i
 		pendingFirst = true
 		Audio.play("uiClick", 0.5)
 		overlay:ClearAllChildren()
-		-- the old tab fades out (0.08 s), the new one renders and staggers in; a quick second tap just replaces it
+		-- a quick second tap just replaces the swap in flight
 		tabToken += 1
 		local token = tabToken
 		Motion.cancelAll(contentGroup)
@@ -230,12 +232,13 @@ local function buildTabs(mod: any)
 			render()
 			return
 		end
-		Motion.tween(contentGroup, 0.08, "exit", { GroupTransparency = 1 }):onDone(function()
+		-- pass 4: a connected swap. The old tab slides out towards the side the new tab is on, the new one arrives
+		-- from the other side, then its items pop in.
+		Motion.swap(contentGroup, dir, function()
 			if token ~= tabToken or not openName then
 				return
 			end
 			content.CanvasPosition = Vector2.zero
-			contentGroup.GroupTransparency = 0
 			render()
 		end)
 	end)
@@ -252,6 +255,10 @@ end
 
 function Panels.isOpen(): boolean
 	return openName ~= nil
+end
+
+function Panels.current(): string?
+	return openName
 end
 
 -- Bottom edge of the open window's header and tab bands in design px (toasts stay below it), or nil while closed.

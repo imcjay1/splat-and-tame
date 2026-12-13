@@ -32,6 +32,7 @@ type State = {
 	hitAt: number, -- os.clock of the last confirmed hit, -1 none
 	wobbleT: number, -- seconds since the wobble started, -1 idle
 	wobbleDir: Vector3,
+	wobbleAmp: number, -- studs; a crit shoves harder
 	joint: Motor6D?,
 	jointBase: CFrame?,
 	lastPos: Vector3?,
@@ -57,7 +58,7 @@ end
 local function stateOf(model: Model): State
 	local s = states[model]
 	if not s then
-		s = { model = model, hitAt = -1, wobbleT = -1, wobbleDir = Vector3.zero }
+		s = { model = model, hitAt = -1, wobbleT = -1, wobbleDir = Vector3.zero, wobbleAmp = 0.2 }
 		states[model] = s
 	end
 	return s :: State
@@ -173,8 +174,9 @@ local function findJoint(model: Model, root: BasePart): (Motor6D?, CFrame?)
 	return nil, nil
 end
 
--- A confirmed hit: the fill flashes and the body wobbles along the shot direction (not in reduced motion).
-function CreatureHit.onHit(model: Model, shotDir: Vector3?)
+-- A confirmed hit: the fill flashes and the body wobbles along the shot direction and squashes down
+-- (not in reduced motion). crit: a bigger shove.
+function CreatureHit.onHit(model: Model, shotDir: Vector3?, crit: boolean?)
 	local s = stateOf(model)
 	s.hitAt = os.clock()
 	applyFill(s)
@@ -191,6 +193,7 @@ function CreatureHit.onHit(model: Model, shotDir: Vector3?)
 	end
 	if s.joint then
 		s.wobbleT = 0
+		s.wobbleAmp = if crit then 0.42 else 0.22
 		s.wobbleDir = root.CFrame:VectorToObjectSpace(shotDir.Unit)
 	end
 end
@@ -355,7 +358,9 @@ local function step(dt: number)
 				if s.wobbleT > 0.8 or not joint or not base or not joint.Parent then
 					restoreJoint(s)
 				else
-					joint.C0 = CFrame.new(s.wobbleDir * VfxMath.wobble(s.wobbleT, 0.2)) * base
+					local w = VfxMath.wobble(s.wobbleT, s.wobbleAmp)
+					-- along the shot, plus a little dip so the body reads as squashed by the splat
+					joint.C0 = CFrame.new(s.wobbleDir * w - Vector3.new(0, math.abs(w) * 0.45, 0)) * base
 					busy = true
 				end
 			end

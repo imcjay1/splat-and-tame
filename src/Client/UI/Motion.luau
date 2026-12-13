@@ -11,6 +11,11 @@
 --  * reduced motion (setting or GuiService.ReducedMotionEnabled): no overshoot, no breathe, no shine, no badge wobble,
 --    no shake movement, flyTo is 3 straight icons, confetti is 0. countTo still runs because it carries information.
 --
+-- Pass 4 (the bouncy pass): springs take a preset name or { stiffness, damping }; press squashes and stretches;
+-- popIn, entrance, swap, flyFrom and flyFromWorld join the standard set. Low effects (Curves.effects) drops blur,
+-- halves particles and skips shine sweeps; reduced motion drops overshoot, squash, hover lift and travel.
+-- The API is documented for other builders in docs/ui_motion_api.md.
+--
 -- Scale effects (pop, punch, breathe, stagger) pivot on the element's AnchorPoint: give animated elements (0.5, 0.5).
 -- For a button or surface built by UiKit the effect lands on the holder (the face has attribute UiFace).
 
@@ -19,6 +24,7 @@ local Lighting = game:GetService("Lighting")
 local RunService = game:GetService("RunService")
 local TweenService = game:GetService("TweenService")
 local UserInputService = game:GetService("UserInputService")
+local Workspace = game:GetService("Workspace")
 
 local Assets = require(script.Parent.Assets)
 local Audio = require(script.Parent.Audio)
@@ -88,6 +94,12 @@ end
 
 function Motion.isLowEffects(): boolean
 	return settings.low
+end
+
+-- What the two settings allow right now (Curves.effects): blur, dim, overshoot, squash, hover, travel, particles,
+-- loops, shine. Builders read this instead of testing the settings themselves.
+function Motion.effects(): Curves.Effects
+	return Curves.effects(settings.low, Motion.isReduced())
 end
 
 local function curForm(): string
@@ -536,20 +548,24 @@ local function offsetPos(p: UDim2, dx: number, dy: number): UDim2
 end
 
 ------------------------------------------------------------------------ spring
-function Motion.spring(inst: Instance, prop: string, target: number, preset: "press" | "soft" | "wobble"): Handle
-	local cfg = (Curves.springs :: any)[preset] or Curves.springs.press
-	local z = cfg.z
-	if Motion.isReduced() then
-		z = 1 -- no overshoot
-	end
+export type SpringSpec = string | { stiffness: number?, damping: number?, mass: number?, f: number?, z: number? }
+
+-- Number properties only (UIScale.Scale, Rotation, GroupTransparency...). `spec` is a preset name (press, soft,
+-- wobble, panel, bouncy, gentle) or { stiffness, damping, mass? } or { f, z }. `kick` is a starting velocity in
+-- units per second (a release that should overshoot); without it the spring inherits the velocity of the motion it
+-- replaces, so an interrupted bounce carries on smoothly.
+function Motion.spring(inst: Instance, prop: string, target: number, spec: SpringSpec?, kick: number?): Handle
+	local reduced = Motion.isReduced()
+	local f, z = Curves.springConfig(spec, reduced)
+	local cfg = { f = f }
 	if atCap() then
 		setProp(inst, prop, target)
 		return doneHandle()
 	end
-	local v = 0
+	local v = if reduced then 0 else (kick or 0)
 	local c = claims[inst]
 	local old = if c then c[prop] else nil
-	if old and old._velocity then
+	if old and old._velocity and kick == nil then
 		v = old._velocity()
 	end
 	local x: number = (inst :: any)[prop]
@@ -565,7 +581,7 @@ function Motion.spring(inst: Instance, prop: string, target: number, preset: "pr
 	claim(h, inst, { prop })
 	ensureLoop()
 	addDriver(h, function(dt: number): boolean
-		x, v = Curves.springStep(x, v, target, cfg.f, z, dt)
+		x, v = Curves.springAdvance(x, v, target, cfg.f, z, dt)
 		setProp(inst, prop, x)
 		if Curves.springSettled(x, v, target) then
 			setProp(inst, prop, target)
@@ -761,7 +777,7 @@ function Motion.open(frame: GuiObject, opts: { backdrop: GuiObject?, blur: boole
 		local base = frame.Position
 		sc.Scale = 0.85
 		frame.Position = offsetPos(base, 0, 24)
-		table.insert(hs, Motion.tween(sc, 0.32, "back", { Scale = 1 }))
+		table.insert(hs, Motion.spring(sc, "Scale", 1, "panel"))
 		table.insert(hs, Motion.tween(frame, 0.32, "decel", { Position = base }))
 		if canvas then
 			(frame :: any).GroupTransparency = 1
@@ -771,7 +787,7 @@ function Motion.open(frame: GuiObject, opts: { backdrop: GuiObject?, blur: boole
 	local back = o.backdrop
 	if back then
 		(back :: any).BackgroundTransparency = 1
-		table.insert(hs, Motion.tween(back, if reduced then 0.15 else 0.20, "standard", { BackgroundTransparency = 0.40 }))
+		table.insert(hs, Motion.tween(back, if reduced then 0.15 else 0.20, "standard", { BackgroundTransparency = Curves.effects(settings.low, reduced).dim }))
 	end
 	if o.blur ~= false then
 		table.insert(hs, setBlur(frame, true, if reduced then 0.15 else 0.20, "standard"))
@@ -856,7 +872,7 @@ function Motion.countTo(label: TextLabel, from: number, to: number, dur: number?
 		if t >= 1 then
 			label.Text = fmt(to)
 			if to > from then
-				Motion.punch(label, 0.12)
+				Motion.punch(label, Curves.tickPunch(from, to))
 			end
 			return true
 		end
@@ -1470,17 +1486,21 @@ function Motion.stagger(children: { GuiObject }, fn: ((GuiObject, number) -> ())
 			task.delay(d + 0.01, function()
 				finishHandle(ph)
 			end)
-		elseif child:IsA("CanvasGroup") then
-			(child :: any).GroupTransparency = 1
-			table.insert(hs, Motion.tween(child, 0.22, "decel", { GroupTransparency = 0 }, d))
-		elseif not reduced then
-			local sc = uiScaleOf(scaleHost(child))
-			sc.Scale = 0.94
-			table.insert(hs, Motion.tween(sc, 0.22, "decel", { Scale = 1 }, d))
-			if not inLayout(child) then
-				local base = child.Position
-				child.Position = offsetPos(base, 0, 12)
-				table.insert(hs, Motion.tween(child, 0.22, "decel", { Position = base }, d))
+		else
+			if child:IsA("CanvasGroup") then
+				(child :: any).GroupTransparency = 1
+				table.insert(hs, Motion.tween(child, 0.2, "decel", { GroupTransparency = 0 }, d))
+			end
+			if not reduced then
+				-- pass 4: every item pops in with a small overshoot (0.88 to 1 on Back), not a flat ease
+				local sc = uiScaleOf(scaleHost(child))
+				sc.Scale = Curves.popIn.staggerFrom
+				table.insert(hs, Motion.tween(sc, 0.3, "back", { Scale = 1 }, d))
+				if not inLayout(child) and not child:IsA("CanvasGroup") then
+					local base = child.Position
+					child.Position = offsetPos(base, 0, Curves.popIn.rise)
+					table.insert(hs, Motion.tween(child, 0.24, "decel", { Position = base }, d))
+				end
 			end
 		end
 	end
@@ -1549,9 +1569,72 @@ function Motion.rays(behind: GuiObject, colour: number): Handle
 	return h
 end
 
+------------------------------------------------------------------------ squash and stretch
+-- A UiKit face is centred in its holder with Size (1, 1) scale, so its Size can squash about the centre without
+-- moving anything around it. UiKit's "face.Size moves the holder" shim asks isSquashing and stands aside.
+local squashing: { [Instance]: boolean } = setmetatable({}, { __mode = "k" }) :: any
+
+function Motion.isSquashing(inst: Instance): boolean
+	return squashing[inst] == true
+end
+
+local function canSquash(inst: Instance): boolean
+	return inst:GetAttribute("UiFace") == true and inst:IsA("GuiObject")
+end
+
+local squashGen: { [Instance]: number } = setmetatable({}, { __mode = "k" }) :: any
+
+local function squashTo(face: GuiObject, amount: number, dur: number, ease: Ease): any
+	squashing[face] = true
+	local gen = (squashGen[face] or 0) + 1
+	squashGen[face] = gen
+	local sx, sy = Curves.squash(amount)
+	local h: any = Motion.tween(face, dur, ease, { Size = UDim2.fromScale(sx, sy) })
+	h:onDone(function()
+		-- back at rest, or cancelled from outside (cancelAll on a hidden HUD block) with no newer squash to take
+		-- over: never leave a face stuck part-squashed
+		local orphaned = h._cancelled and squashGen[face] == gen
+		if (amount == 0 and not h._cancelled) or orphaned then
+			face.Size = UDim2.fromScale(1, 1)
+			squashing[face] = nil
+		end
+	end)
+	return h
+end
+
+-- One squash-and-recover on a UiKit surface or button face (a landing, a tap on something locked). amount > 0 is
+-- wider and flatter, < 0 taller and thinner. Does nothing in reduced motion or on a plain instance.
+function Motion.squash(inst: GuiObject, amount: number?): Handle
+	if Motion.isReduced() or not canSquash(inst) then
+		return doneHandle()
+	end
+	local h = newHandle(inst, false)
+	local first = squashTo(inst, amount or 0.08, 0.07, "snap")
+	local cur: any = first
+	h._stop = function(_snap: boolean)
+		if cur and not cur.done then
+			cur:cancel(false)
+		end
+		inst.Size = UDim2.fromScale(1, 1)
+		squashing[inst] = nil
+	end
+	first:onDone(function()
+		if h.done then
+			return
+		end
+		cur = squashTo(inst, 0, 0.22, "back")
+		cur:onDone(function()
+			finishHandle(h)
+		end)
+	end)
+	return h
+end
+
 ------------------------------------------------------------------------ press (buttons)
--- Wires press, release and hover on a button once (idempotent). Down: scale 0.92 and the face sinks 3 px.
--- Up: overshoot to 1.04 then settle to 1. Plays opts.sound (default "uiClick") on Activated; "" for none.
+-- Wires press, release and hover on a button once (idempotent). Numbers: Curves.press.
+-- Down: scale 0.93, the face sinks 3 px and squashes (wider, flatter). Up: the scale springs back with a kick so it
+-- overshoots, and the face stretches once before settling. Hover (mouse only) lifts 2 px and scales to 1.05.
+-- Plays opts.sound (default "uiClick") on Activated; "" for none.
 function Motion.press(btn: GuiButton, opts: { face: GuiObject?, sound: string? }?)
 	if btn:GetAttribute("MotionPress") then
 		return
@@ -1560,21 +1643,26 @@ function Motion.press(btn: GuiButton, opts: { face: GuiObject?, sound: string? }
 	local o = opts or {}
 	local face: GuiObject = o.face or btn
 	local sound = if o.sound == nil then "uiClick" else o.sound
+	local P = Curves.press
+	local squashy = canSquash(face)
 	local baseY: number? = nil
 	local held, hovering = false, false
 	-- hover is for a mouse only: on touch a MouseEnter fires on tap and would leave the button lifted
 	local mouseOnly = UserInputService.MouseEnabled and not UserInputService.TouchEnabled
+	local function restScale(): number
+		return if hovering and mouseOnly and not Motion.isReduced() then P.hoverScale else 1
+	end
 	local function sink(on: boolean)
 		if baseY == nil then
 			baseY = face.Position.Y.Offset
 		end
 		local p = face.Position
-		local lift = if on then 3 elseif hovering and mouseOnly then -2 else 0
+		local lift = if on then P.sink elseif hovering and mouseOnly and not Motion.isReduced() then -P.hoverLift else 0
 		local y = (baseY :: number) + lift
 		if Motion.isReduced() then
 			face.Position = UDim2.new(p.X.Scale, p.X.Offset, p.Y.Scale, y)
 		else
-			Motion.tween(face, if on then 0.07 else 0.12, if on then "snap" else "back",
+			Motion.tween(face, if on then 0.07 else 0.14, if on then "snap" else "back",
 				{ Position = UDim2.new(p.X.Scale, p.X.Offset, p.Y.Scale, y) })
 		end
 	end
@@ -1597,12 +1685,14 @@ function Motion.press(btn: GuiButton, opts: { face: GuiObject?, sound: string? }
 			sc.Scale = 1
 			return
 		end
-		local h = Motion.tween(sc, 0.09, "standard", { Scale = 1.04 })
-		h:onDone(function()
-			if not held then
-				Motion.tween(sc, 0.12, "sine", { Scale = if hovering and mouseOnly then 1.05 else 1 })
-			end
-		end)
+		Motion.spring(sc, "Scale", restScale(), "press", P.releaseKick)
+		if squashy then
+			squashTo(face, P.releaseStretch, 0.08, "standard"):onDone(function()
+				if not held then
+					squashTo(face, 0, 0.2, "back")
+				end
+			end)
+		end
 	end
 	btn.InputBegan:Connect(function(input: InputObject)
 		local t = input.UserInputType
@@ -1612,7 +1702,10 @@ function Motion.press(btn: GuiButton, opts: { face: GuiObject?, sound: string? }
 			end
 			held = true
 			sink(true)
-			scaleTo(0.92, 0.07, "snap")
+			scaleTo(P.downScale, 0.07, "snap")
+			if squashy and not Motion.isReduced() then
+				squashTo(face, P.downSquash, 0.07, "snap")
+			end
 		end
 	end)
 	btn.InputEnded:Connect(function(input: InputObject)
@@ -1627,7 +1720,7 @@ function Motion.press(btn: GuiButton, opts: { face: GuiObject?, sound: string? }
 		end
 		hovering = true
 		if not held then
-			scaleTo(1.05, 0.12, "standard")
+			scaleTo(P.hoverScale, 0.12, "standard")
 			sink(false)
 		end
 	end)
@@ -1648,6 +1741,137 @@ function Motion.press(btn: GuiButton, opts: { face: GuiObject?, sound: string? }
 			Audio.play(sound :: string, 0.7)
 		end)
 	end
+end
+
+------------------------------------------------------------------------ pop-in and staggered entrances
+-- Runs `start` after `delay` seconds and finishes when the motion it returns does. Cancelling before the delay is up
+-- stops it from ever starting.
+local function after(anchor: Instance, delay: number, start: () -> any): any
+	if delay <= 0 then
+		return start()
+	end
+	local h = newHandle(anchor, false)
+	local inner: any = nil
+	local timer = task.delay(delay, function()
+		if h.done then
+			return
+		end
+		inner = start()
+		inner:onDone(function()
+			finishHandle(h)
+		end)
+	end)
+	h._stop = function(snap: boolean)
+		pcall(task.cancel, timer)
+		if inner and not inner.done then
+			inner:cancel(snap)
+		end
+	end
+	return h
+end
+
+-- Pop-in with an overshoot bounce: the element springs from `from` (default 0.6) to full size and fades in when it is
+-- a CanvasGroup. The element is put in its start state at once, so it never flashes at full size before its delay.
+function Motion.popIn(inst: GuiObject, opts: { from: number?, delay: number?, spring: SpringSpec? }?): Handle
+	local o = opts or {}
+	local host = scaleHost(inst)
+	local sc = uiScaleOf(host)
+	local canvas = host:IsA("CanvasGroup")
+	local reduced = Motion.isReduced()
+	if canvas then
+		(host :: any).GroupTransparency = 1
+	end
+	sc.Scale = if reduced then 1 else (o.from or Curves.popIn.from)
+	return after(host, o.delay or 0, function(): any
+		local hs: { any } = {}
+		if canvas then
+			table.insert(hs, Motion.tween(host, if reduced then 0.15 else Curves.popIn.fade, "standard", { GroupTransparency = 0 }))
+		end
+		if not reduced then
+			table.insert(hs, Motion.spring(sc, "Scale", 1, o.spring or "bouncy"))
+		end
+		return group(host, hs)
+	end)
+end
+
+-- Staggered pop-in for a row or grid of things (HUD buttons, reward tiles, onboarding steps). Stronger than the list
+-- stagger: each item springs in from 0.6 scale, 40 ms apart, capped at the 12th item's delay.
+function Motion.entrance(children: { GuiObject }, opts: { step: number?, cap: number?, from: number?, spring: SpringSpec?, delay: number? }?): Handle
+	local o = opts or {}
+	local hs: { any } = {}
+	for i, child in children do
+		local d = (o.delay or 0) + Curves.staggerDelay(i, o.step or Curves.dur.stagger, o.cap or 12)
+		table.insert(hs, Motion.popIn(child, { from = o.from, delay = d, spring = o.spring }))
+	end
+	return group(children[1], hs)
+end
+
+------------------------------------------------------------------------ connected swap (tab to tab)
+local swapRest: { [Instance]: UDim2 } = setmetatable({}, { __mode = "k" }) :: any
+
+-- The content leaves towards `dir` (-1 left, 1 right; 0 fades in place), `render` rebuilds it, and it arrives from the
+-- other side. `group` should be a CanvasGroup. Cancelling leaves it at rest and visible.
+function Motion.swap(grp: GuiObject, dir: number, render: () -> ()): Handle
+	local rest = swapRest[grp] or grp.Position
+	swapRest[grp] = rest
+	local canvas = grp:IsA("CanvasGroup")
+	local outDx, inDx = Curves.swapOffsets(dir, Motion.isReduced())
+	local h = newHandle(grp, false)
+	local cur: { any } = {}
+	h._stop = function(_snap: boolean)
+		for _, c in cur do
+			c:cancel(false)
+		end
+		grp.Position = rest
+		if canvas then
+			(grp :: any).GroupTransparency = 0
+		end
+		swapRest[grp] = nil
+	end
+	local out = Motion.tween(grp, 0.09, "exit", if canvas then { GroupTransparency = 1, Position = offsetPos(rest, outDx, 0) } else { Position = offsetPos(rest, outDx, 0) })
+	cur = { out }
+	out:onDone(function()
+		if h.done then
+			return
+		end
+		grp.Position = offsetPos(rest, inDx, 0)
+		local ok, err = pcall(render)
+		if not ok then
+			warn("Motion.swap render: " .. tostring(err))
+		end
+		local back = Motion.tween(grp, 0.26, "decel", { Position = rest })
+		cur = { back }
+		if canvas then
+			table.insert(cur, Motion.tween(grp, 0.14, "standard", { GroupTransparency = 0 }))
+		end
+		back:onDone(function()
+			if not h.done then
+				swapRest[grp] = nil
+				finishHandle(h)
+			end
+		end)
+	end)
+	return h
+end
+
+------------------------------------------------------------------------ shared-element fly-to
+-- From one GuiObject to another (a reward tile to its counter, a pet card to the equip slot).
+function Motion.flyFrom(from: GuiObject, to: GuiObject, icon: string, count: number, opts: { onArrive: ((number) -> ())?, onDone: (() -> ())?, size: number? }?): Handle
+	return Motion.flyTo(centreOf(from), to, icon, count, opts)
+end
+
+-- From a point in the world (a coin drop, a tamed creature) to a HUD element. A point behind the camera or off
+-- screen launches from the nearest screen edge, so the reward still visibly lands in its counter.
+function Motion.flyFromWorld(worldPos: Vector3, to: GuiObject, icon: string, count: number, opts: { onArrive: ((number) -> ())?, onDone: (() -> ())?, size: number? }?): Handle
+	local cam = Workspace.CurrentCamera
+	local fx = fxLayer
+	if not cam or not fx then
+		return Motion.flyTo(centreOf(to), to, icon, count, opts)
+	end
+	local v = cam:WorldToViewportPoint(worldPos)
+	local view = cam.ViewportSize
+	local x, y = Curves.clampToView(v.X, v.Y, v.Z, view.X, view.Y, 24)
+	return Motion.flyTo(Vector2.new(x, y) + fx.AbsolutePosition, to, icon, count, opts)
 end
 
 return Motion

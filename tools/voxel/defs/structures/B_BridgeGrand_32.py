@@ -18,7 +18,7 @@ STYLE = {
     "rib": "bark", "rib_light": "bark.light", "strut": "bark.shade",
     "pier": "stone", "pier_band": "stone.light", "pier_foot": 0,
     "post": ["bark"], "cap": "bark.light", "finial": "metal",
-    "rope": ("path", "path.shade"), "sag": 1.8, "lamp_cap": "metal", "hanger_every": 6,
+    "rope": ("path", "path.shade"), "sag": 1.8, "lamp_cap": "metal", "hanger_every": 16,
 }
 META = {
     "name": "B_BridgeGrand_32", "category": "prop", "tags": ["bridge", "deck"], "island": "meadow",

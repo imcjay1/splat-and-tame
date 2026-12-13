@@ -674,7 +674,11 @@ def meadow_18(spec):
 def meadow_19(spec):
     s = Stage(spec, "Meadow_19")
     s.notes = ["Puff Tree Roots: the Great Puff Tree's roots reach in from the west; the Root Oak (an old oak grown through them) is",
-               "the set-piece; a rock root-arch over the path, fallen root-logs. The H15 stairs run up the landmark's clear corridor."]
+               "the set-piece; a rock root-arch over the path, fallen root-logs. The H15 stairs run up the landmark's clear corridor.",
+               "(pass 3b, 14 Dec) The middle of the north row and of the east column is open: the walls up from Meadow_10 and",
+               "Meadow_12 step back 16 there (lower course at the cell edge, turf ledge, upper course 16 in; islands/meadow_ext.py)."]
+    s.no_ground |= {(i, 0) for i in range(1, 7)} | {(7, j) for j in range(1, 7)}
+    s.rects += [(-48, -64, 48, -46), (46, -48, 64, 48)]
     s.ground()
     s.borders()
     s.lay_path([(3, 6), (3, 5), (3, 4), (3, 3), (2, 3)], "B", "S", None)
@@ -687,7 +691,7 @@ def meadow_19(spec):
     s.waypoint(30, 44)
     s.vista("N", along=28, width=36)
     s.chest(-52, 52, 90)
-    trees(s, ["N_Tree_Puff_M_B", "N_Tree_Pine_M_C", "N_Tree_Puff_M_A"], [(48, -20), (-6, -50), (40, 14), (-20, 48)])
+    trees(s, ["N_Tree_Puff_M_B", "N_Tree_Pine_M_C", "N_Tree_Puff_M_A"], [(36, -24), (-6, -38), (36, 14), (-20, 48)])
     return finish(s, groves=(4, ["N_Tree_Puff_M_B", "N_Tree_Pine_M_C"], ["N_Bush_M_A", "N_Fern_C", "N_Rock_M_A"]))
 
 
@@ -713,9 +717,18 @@ def meadow_20(spec):
                     xx, zz = -56 + 16 * a, -56 + 16 * b
                     s.add(["H_PlazaTile_A", "H_PlazaTile_C"][(a + b) % 2], xx, -2, zz, 90 * ((a * b) % 4), cls="ground")
                     s.add("T_Ground_Flat_C", xx, -6, zz, 0, cls="detail", note="under the plaza paving")
+            elif j == 0:
+                # (pass 3b) the north row's middle is open: the wall up from Meadow_09 steps back 16 there
+                for (a_, b_) in sorted(blk):
+                    if b_ == 0 and 1 <= a_ <= 5:  # x -48 to 32: the last 16 before Summit Falls keeps its edge
+                        continue
+                    s.add(["T_Ground_Flat_C", "T_Ground_Flat_D"][(a_ + b_) % 2], -56 + 16 * a_, -4, -56 + 16 * b_,
+                          90 * ((a_ + 2 * b_) % 4), cls="ground")
             else:
                 s.add(["T_Ground_Flat_32_C", "T_Ground_Flat_32_D"][(i + j) % 2], x, -4, z, 90 * ((i + j) % 4), cls="ground")
-    s.slab([0, -2, 64], [128, 4, 256], "ground", "floor, both cells")
+    s.slab([0, -2, 72], [128, 4, 240], "ground", "floor, both cells")
+    s.slab([-56, -2, -56], [16, 4, 16], "ground", "floor, north-west corner")
+    s.slab([48, -2, -56], [32, 4, 16], "ground", "floor, north-east corner")
     a = json.load(open(os.path.join(REPO, "assets", "kit", "assemblies", "L_GreatPuffTree.json")))
     LX = -40
     for p in a["pieces"]:
@@ -752,11 +765,12 @@ def meadow_20(spec):
     for x, z in ((-52, 80), (52, 92), (-52, 176), (30, 184), (54, 40)):
         s.prop(["N_Tree_Blossom_M_B", "N_Tree_Puff_M_C"][(x + z) % 2], x, z, col="trunk", force=True)
     for k, x, z in (("N_Bush_L_A", -24, 64), ("N_Bush_M_A", 24, 56), ("N_Bush_L_A", -56, 140), ("N_Bush_M_A", 56, 140),
-                    ("N_Bush_M_A", -8, 64), ("N_Bush_M_A", 56, 20), ("N_Rock_L_B", 30, -52)):
+                    ("N_Bush_M_A", -8, 64), ("N_Bush_M_A", 56, 20), ("N_Rock_L_B", 30, -38)):
         s.prop(k, x, z, solid=False, force=True)
     for along in range(-56, 57, 16):
         if abs(along) > 8:
-            s.add("T_Rim_Parapet_16_A", along, 0, -63, 0, cls="border")
+            # (pass 3b) along the open middle of the north row the edge is 16 in
+            s.add("T_Rim_Parapet_16_A", along, 0, -47 if -48 < along < 32 else -63, 0, cls="border")
         if abs(along) > 24:
             s.add("T_Rim_Parapet_16_C", along, 0, 191, 180, cls="border")
     for z in range(-56, 185, 16):
@@ -792,7 +806,7 @@ def massif(s: Stage):
     pines = ["N_Tree_Pine_L_A", "N_Tree_Pine_M_A", "N_Tree_Pine_M_B", "N_Tree_Pine_M_C", "N_Tree_Puff_M_B"]
     n = 0
     for _ in range(80):
-        if n >= 9:
+        if n >= 6:  # (pass 3b: 9 -> 6, pays for the stepped walls, their ledges and dressing)
             break
         x, z = [round(float(v)) for v in s.rng.uniform(-50, 50, 2)]
         qi, qj = int(x > 0), int(z > 0)

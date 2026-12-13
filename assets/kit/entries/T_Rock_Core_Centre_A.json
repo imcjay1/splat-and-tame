@@ -22,11 +22,7 @@
     "meadow",
     "candy",
     "crystal",
-    "storm",
-    "candy_e",
-    "crystal_b",
-    "meadow_a",
-    "storm_c"
+    "storm"
   ],
   "voxelSize": 1.0,
   "voxels": [
@@ -59,9 +55,9 @@
   "overBudget": false,
   "voxelCount": 1979436,
   "roles": [
-    "rock.dark",
-    "rock.dark.dark",
-    "rock.shade"
+    "cliff.dark",
+    "cliff.dark.dark",
+    "cliff.shade"
   ],
   "atlas": {
     "width": 1024,
@@ -92,8 +88,8 @@
   "collision": [],
   "collisionMode": "none",
   "collisionLimit": 12,
-  "geometryHash": "3e92899c0b2b213e",
-  "glbHash": "505f399ec027f170",
+  "geometryHash": "0dea7fe899cbf4d8",
+  "glbHash": "c618464f02160af3",
   "textureHash": {},
   "spec": {},
   "sockets": null,
@@ -101,8 +97,8 @@
     "glb": "assets/kit/meshes/T_Rock_Core_Centre_A.glb"
   },
   "timings": {
-    "build": 0.593,
-    "mesh": 1.122,
+    "build": 0.145,
+    "mesh": 0.6,
     "bake": 0.0,
     "render": 0.0
   }

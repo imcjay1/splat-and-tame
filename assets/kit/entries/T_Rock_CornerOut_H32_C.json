@@ -22,11 +22,7 @@
     "meadow",
     "candy",
     "crystal",
-    "storm",
-    "candy_b",
-    "candy_c",
-    "meadow_a",
-    "storm_c"
+    "storm"
   ],
   "voxelSize": 1.0,
   "voxels": [
@@ -57,11 +53,11 @@
   "overBudget": false,
   "voxelCount": 11631,
   "roles": [
+    "cliff",
+    "cliff.dark",
+    "cliff.light",
     "grass",
     "leaf.shade",
-    "rock",
-    "rock.dark",
-    "rock.light",
     "soil",
     "stone"
   ],
@@ -94,8 +90,8 @@
   "collision": [],
   "collisionMode": "none",
   "collisionLimit": 12,
-  "geometryHash": "f3890fc6c6dbf5a9",
-  "glbHash": "6d000e992fe9c9ec",
+  "geometryHash": "832bc1767861b9ff",
+  "glbHash": "88f6d3c9d4cdcffe",
   "textureHash": {},
   "spec": {},
   "sockets": null,
@@ -103,7 +99,7 @@
     "glb": "assets/kit/meshes/T_Rock_CornerOut_H32_C.glb"
   },
   "timings": {
-    "build": 0.003,
+    "build": 0.002,
     "mesh": 0.003,
     "bake": 0.0,
     "render": 0.0

@@ -24,8 +24,7 @@
     "crystal",
     "storm",
     "candy_d",
-    "meadow_a",
-    "storm_c"
+    "meadow_a"
   ],
   "voxelSize": 1.0,
   "voxels": [
@@ -56,11 +55,11 @@
   "overBudget": false,
   "voxelCount": 17622,
   "roles": [
+    "cliff",
+    "cliff.dark",
+    "cliff.light",
+    "cliff.shade",
     "grass",
-    "rock",
-    "rock.dark",
-    "rock.light",
-    "rock.shade",
     "soil",
     "stone"
   ],
@@ -93,8 +92,8 @@
   "collision": [],
   "collisionMode": "none",
   "collisionLimit": 12,
-  "geometryHash": "d124a80d50532ef0",
-  "glbHash": "df0dbf32ef5911dd",
+  "geometryHash": "9f1496dc9d763dcd",
+  "glbHash": "5c50ac7637bd14b0",
   "textureHash": {},
   "spec": {},
   "sockets": null,
@@ -103,7 +102,7 @@
   },
   "timings": {
     "build": 0.003,
-    "mesh": 0.012,
+    "mesh": 0.004,
     "bake": 0.0,
     "render": 0.0
   }

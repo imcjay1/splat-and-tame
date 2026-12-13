@@ -9,7 +9,7 @@
   "tier": "S",
   "texture": "unique",
   "textureReason": "over budget with the area atlas",
-  "sharedTris": 3880,
+  "sharedTris": 3656,
   "tags": [
     "bridge",
     "deck"
@@ -44,10 +44,10 @@
   ],
   "groundY": 10.0,
   "closedSides": [],
-  "tris": 2036,
+  "tris": 1796,
   "budget": 2200,
   "overBudget": false,
-  "voxelCount": 16174,
+  "voxelCount": 16150,
   "roles": [
     "bark",
     "bark.dark",
@@ -73,7 +73,7 @@
       "name": "B_BridgeGrand_32_A",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 2036,
+      "tris": 1796,
       "transparency": 0.0,
       "role": null,
       "size": [
@@ -92,11 +92,11 @@
   "collision": [],
   "collisionMode": "layout",
   "collisionLimit": 12,
-  "geometryHash": "e85a76a7a35ed153",
-  "glbHash": "cdafba1bf1fdbd6b",
+  "geometryHash": "9d5f2a5922562d9b",
+  "glbHash": "2b842afa5f3fff0d",
   "textureHash": {
-    "meadow": "a215c27079111e24",
-    "hub": "5858d80041640e62"
+    "meadow": "18166f77f3e2f9b5",
+    "hub": "7b8e2e0e3312d363"
   },
   "spec": {},
   "sockets": {
@@ -112,9 +112,9 @@
     "texture:hub": "assets/kit/textures/B_BridgeGrand_32_A__hub.png"
   },
   "timings": {
-    "build": 0.113,
-    "mesh": 0.127,
-    "bake": 0.91,
+    "build": 0.042,
+    "mesh": 0.054,
+    "bake": 0.306,
     "render": 0.0
   }
 }

@@ -13,16 +13,23 @@ ToastQueue.TONES = {
 	warn = { 0xF0A020, 0xC07400 },
 }
 
+ToastQueue.COMPACT_H = 38 -- the small one-line row ("Puff Bun collected")
+
 function ToastQueue.slotY(index: number): number
 	return (index - 1) * (ToastQueue.ROW_H + ToastQueue.ROW_GAP)
 end
 
+-- How a row looks and groups (pass 4). tint: a 0xRRGGBB fill instead of the tone gradient (collect toasts are tinted
+-- by rarity). compact: the small one-line row. group and groupMax: at most groupMax rows of that group show at once;
+-- one more replaces the group's oldest row, so a run of collects never pushes out an error toast.
+export type Style = { tint: number?, compact: boolean?, group: string?, groupMax: number? }
+
 -- Toasts raised while a big reveal plays wait here and show when it ends (oldest first, capped, repeats merged).
-export type Held = { key: string, text: string, tone: string, seconds: number?, creatureId: string?, count: number }
+export type Held = { key: string, text: string, tone: string, seconds: number?, creatureId: string?, count: number, style: Style? }
 function ToastQueue.hold(held: { Held }, h: Held, cap: number)
 	for _, o in held do
 		if o.key == h.key and o.text == h.text then
-			o.count += 1
+			o.count += h.count
 			return
 		end
 	end
@@ -50,7 +57,7 @@ function ToastQueue.setPause(p: Pause, owner: string, on: boolean): boolean
 	return before ~= ToastQueue.isPaused(p)
 end
 
-export type Item = { id: number, key: string, text: string, tone: string, count: number, born: number, expires: number, seconds: number }
+export type Item = { id: number, key: string, text: string, tone: string, count: number, born: number, expires: number, seconds: number, h: number, group: string?, style: Style? }
 export type Queue = { items: { Item }, nextId: number, maxVisible: number, defaultSeconds: number }
 
 function ToastQueue.new(maxVisible: number, defaultSeconds: number?): Queue
@@ -58,7 +65,7 @@ function ToastQueue.new(maxVisible: number, defaultSeconds: number?): Queue
 end
 
 -- Same key already showing -> bump its count and restart its timer (returns that item, isNew = false).
-function ToastQueue.push(q: Queue, key: string, text: string, tone: string, now: number, seconds: number?): (Item, boolean)
+function ToastQueue.push(q: Queue, key: string, text: string, tone: string, now: number, seconds: number?, style: Style?): (Item, boolean)
 	for _, it in q.items do
 		if it.key == key and it.text == text then
 			it.count += 1
@@ -68,12 +75,42 @@ function ToastQueue.push(q: Queue, key: string, text: string, tone: string, now:
 	end
 	q.nextId += 1
 	local secs = seconds or q.defaultSeconds
-	local item: Item = { id = q.nextId, key = key, text = text, tone = tone, count = 1, born = now, expires = now + secs, seconds = secs }
+	local st: Style = style or {}
+	local item: Item = {
+		id = q.nextId, key = key, text = text, tone = tone, count = 1, born = now, expires = now + secs, seconds = secs,
+		h = if st.compact then ToastQueue.COMPACT_H else ToastQueue.ROW_H, group = st.group, style = style,
+	}
+	if st.group and st.groupMax then
+		local n = 0
+		for _, it in q.items do
+			if it.group == st.group then
+				n += 1
+			end
+		end
+		while n >= math.max(1, st.groupMax) do
+			for i, it in q.items do
+				if it.group == st.group then
+					table.remove(q.items, i)
+					break
+				end
+			end
+			n -= 1
+		end
+	end
 	table.insert(q.items, item)
 	while #q.items > q.maxVisible do
 		table.remove(q.items, 1) -- drop the oldest
 	end
 	return item, true
+end
+
+-- Top of row `index` in px: rows can have different heights (compact collect rows under full ones).
+function ToastQueue.yOf(q: Queue, index: number): number
+	local y = 0
+	for i = 1, math.min(index, #q.items + 1) - 1 do
+		y += q.items[i].h + ToastQueue.ROW_GAP
+	end
+	return y
 end
 
 -- Returns items that just expired (so the view can fade them out).

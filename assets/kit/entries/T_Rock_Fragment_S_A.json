@@ -9,7 +9,7 @@
   "tier": "T",
   "texture": "shared",
   "textureReason": "META['texture']",
-  "sharedTris": 258,
+  "sharedTris": 348,
   "tags": [
     "terrain",
     "exterior",
@@ -22,11 +22,8 @@
     "candy",
     "crystal",
     "storm",
-    "candy_c",
-    "candy_e",
     "crystal_a",
     "crystal_b",
-    "meadow_a",
     "storm_c"
   ],
   "voxelSize": 1.0,
@@ -53,14 +50,16 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 258,
+  "tris": 348,
   "budget": 600,
   "overBudget": false,
-  "voxelCount": 224,
+  "voxelCount": 212,
   "roles": [
     "grass",
-    "rock.light",
-    "stone"
+    "rock",
+    "rock.dark",
+    "rock.shade",
+    "soil"
   ],
   "atlas": {
     "width": 1024,
@@ -72,7 +71,7 @@
       "name": "T_Rock_Fragment_S_A",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 258,
+      "tris": 348,
       "transparency": 0.0,
       "role": null,
       "size": [
@@ -91,8 +90,8 @@
   "collision": [],
   "collisionMode": "none",
   "collisionLimit": 12,
-  "geometryHash": "455a118817265bbc",
-  "glbHash": "4c9f5453fc5751f9",
+  "geometryHash": "4714093a6240c228",
+  "glbHash": "9c94008a37cce37b",
   "textureHash": {},
   "spec": {},
   "sockets": null,

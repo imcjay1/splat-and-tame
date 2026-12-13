@@ -22,7 +22,9 @@
     "meadow",
     "candy",
     "crystal",
-    "storm"
+    "storm",
+    "crystal_b",
+    "storm_c"
   ],
   "voxelSize": 1.0,
   "voxels": [
@@ -53,10 +55,10 @@
   "overBudget": false,
   "voxelCount": 88432,
   "roles": [
-    "rock",
-    "rock.dark",
-    "rock.dark.dark",
-    "rock.shade"
+    "cliff",
+    "cliff.dark",
+    "cliff.dark.dark",
+    "cliff.shade"
   ],
   "atlas": {
     "width": 1024,
@@ -87,8 +89,8 @@
   "collision": [],
   "collisionMode": "none",
   "collisionLimit": 12,
-  "geometryHash": "c328f2791c835bbc",
-  "glbHash": "2cbae6707495009f",
+  "geometryHash": "00a7224a4b9c9b88",
+  "glbHash": "216dea4aba4ab77e",
   "textureHash": {},
   "spec": {},
   "sockets": null,
@@ -96,8 +98,8 @@
     "glb": "assets/kit/meshes/T_Rock_UnderRimOut_H96_C.glb"
   },
   "timings": {
-    "build": 0.073,
-    "mesh": 0.079,
+    "build": 0.032,
+    "mesh": 0.044,
     "bake": 0.0,
     "render": 0.0
   }

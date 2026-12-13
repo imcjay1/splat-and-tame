@@ -57,10 +57,10 @@
   "overBudget": false,
   "voxelCount": 5334,
   "roles": [
+    "cliff.dark",
+    "cliff.light",
     "grass",
     "leaf.shade",
-    "rock.dark",
-    "rock.light",
     "soil",
     "stone"
   ],
@@ -93,8 +93,8 @@
   "collision": [],
   "collisionMode": "none",
   "collisionLimit": 12,
-  "geometryHash": "d41ae07c4dbadd20",
-  "glbHash": "ea8fe28f168f9b08",
+  "geometryHash": "7cc2b65ad70dd292",
+  "glbHash": "c26280b1a3905c96",
   "textureHash": {},
   "spec": {},
   "sockets": null,
@@ -103,8 +103,8 @@
   },
   "timings": {
     "build": 0.002,
-    "mesh": 0.014,
-    "bake": 0.0,
+    "mesh": 0.018,
+    "bake": 0.142,
     "render": 0.0
   }
 }

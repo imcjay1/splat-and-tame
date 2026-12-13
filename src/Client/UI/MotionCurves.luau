@@ -205,9 +205,152 @@ function M.springStep(x: number, v: number, target: number, f: number, z: number
 	return x, v
 end
 
+-- Pass 4 presets (the "premium bounce"): panel = window scale on open, bouncy = pop-ins and unlock bounces,
+-- gentle = fly-to arrivals and re-layout. Tune here; nothing else hard-codes a spring.
+M.springs.panel = { f = 3.4, z = 0.5 }
+M.springs.bouncy = { f = 4.2, z = 0.42 }
+M.springs.gentle = { f = 2.4, z = 0.9 }
+
+-- Stiffness k and damping c (mass m, default 1) to the frequency f (Hz) and damping ratio z the stepper uses:
+-- w = sqrt(k / m), f = w / 2 pi, z = c / (2 sqrt(k m)).
+function M.kdToFz(stiffness: number, damping: number, mass: number?): (number, number)
+	local m = math.max(mass or 1, 1e-6)
+	local k = math.max(stiffness, 1e-6)
+	return math.sqrt(k / m) / (2 * PI), math.max(damping, 0) / (2 * math.sqrt(k * m))
+end
+
+function M.fzToKd(f: number, z: number, mass: number?): (number, number)
+	local m = mass or 1
+	local w = 2 * PI * f
+	return w * w * m, 2 * z * w * m
+end
+
+-- One step of a spring given as stiffness and damping (same integrator as springStep).
+function M.springStepKD(x: number, v: number, target: number, stiffness: number, damping: number, dt: number, mass: number?): (number, number)
+	local f, z = M.kdToFz(stiffness, damping, mass)
+	return M.springStep(x, v, target, f, z, dt)
+end
+
+-- A preset name, { f, z } or { stiffness, damping, mass? } -> f, z. Reduced motion is critically damped (no overshoot).
+function M.springConfig(spec: any, reduced: boolean?): (number, number)
+	local f, z = M.springs.press.f, M.springs.press.z
+	if type(spec) == "string" then
+		local p = (M.springs :: any)[spec]
+		if p then
+			f, z = p.f, p.z
+		end
+	elseif type(spec) == "table" then
+		if type(spec.stiffness) == "number" then
+			f, z = M.kdToFz(spec.stiffness, if type(spec.damping) == "number" then spec.damping else 0, spec.mass)
+		elseif type(spec.f) == "number" then
+			f, z = spec.f, if type(spec.z) == "number" then spec.z else 1
+		end
+	end
+	if reduced then
+		z = math.max(z, 1)
+	end
+	return f, z
+end
+
+-- What Motion.spring runs each frame: the same integrator in steps of at most 1/240 s. One 1/60 step is too lossy
+-- for a 6 Hz spring (most of a release kick is damped away in the first frame) and bounces differently at 30 and
+-- 120 fps; sub-stepping makes the overshoot match the damping ratio on every device. dt is clamped to 1/30.
+M.SPRING_SUBSTEP = 1 / 240
+function M.springAdvance(x: number, v: number, target: number, f: number, z: number, dt: number): (number, number)
+	local left = math.min(math.max(dt, 0), 1 / 30)
+	while left > 1e-9 do
+		local h = math.min(left, M.SPRING_SUBSTEP)
+		x, v = M.springStep(x, v, target, f, z, h)
+		left -= h
+	end
+	return x, v
+end
+
 function M.springSettled(x: number, v: number, target: number, eps: number?): boolean
 	local e = eps or 1e-3
 	return math.abs(x - target) < e and math.abs(v) < e * 4
+end
+
+------------------------------------------------------------------------ pass 4: squash, pop-in, ticks, effect levels
+-- Squash and stretch keeps the area: x grows by `amount`, y shrinks to match (amount < 0 stretches upwards).
+function M.squash(amount: number): (number, number)
+	local a = math.clamp(amount, -0.3, 0.3)
+	return 1 + a, 1 / (1 + a)
+end
+
+-- Button press: squashed while held, a quick stretch on release, then back to rest.
+-- releaseKick is the starting velocity (scale units per second) of the release spring: about +0.04 of overshoot past rest.
+M.press = { downScale = 0.93, downSquash = 0.06, releaseStretch = -0.05, releaseKick = 6, hoverScale = 1.05, hoverLift = 2, sink = 3 }
+
+-- Pop-in: scale starts here and springs to 1 ("bouncy" overshoots about 20 percent of the gap).
+M.popIn = { from = 0.6, staggerFrom = 0.86, rise = 14, fade = 0.14 }
+
+-- Punch size when a counter lands: bigger gains hit harder. 0.10 for a tiny gain up to 0.26 for 10x or more.
+function M.tickPunch(from: number, to: number): number
+	if to <= from then
+		return 0
+	end
+	local ratio = (to - from) / math.max(math.abs(from), 1)
+	return math.clamp(0.10 + 0.08 * math.log10(1 + ratio * 9), 0.10, 0.26)
+end
+
+-- What each setting switches off. `low` is the Low effects setting (performance), `reduced` is Reduce motion (comfort).
+export type Effects = {
+	blur: boolean, -- panel backdrop blur (low: dim only)
+	dim: number, -- backdrop BackgroundTransparency behind an open panel or popup
+	overshoot: boolean, -- springs and back eases may overshoot
+	squash: boolean, -- squash and stretch on press
+	hover: boolean, -- hover lift (the caller still checks for a mouse)
+	travel: boolean, -- slides and rises (reduced: fades only)
+	particles: number, -- multiplier on confetti and fly-to counts
+	loops: boolean, -- breathe, shine, badge wobble
+	shine: boolean, -- one-shot shine sweeps (unlocks)
+}
+function M.effects(low: boolean, reduced: boolean): Effects
+	return {
+		blur = not low,
+		dim = if low then 0.30 else 0.40, -- no blur behind it, so the scrim does more of the work
+		overshoot = not reduced,
+		squash = not reduced,
+		hover = not reduced,
+		travel = not reduced,
+		particles = if reduced then 0 elseif low then 0.5 else 1,
+		loops = not reduced,
+		shine = not reduced and not low,
+	}
+end
+
+-- A world point projected to the viewport (x, y in px, z = depth; z <= 0 is behind the camera) clamped to the screen
+-- with a margin, so a fly-to from off screen starts at the nearest edge. Behind the camera: mirrored, then clamped.
+function M.clampToView(x: number, y: number, z: number, w: number, h: number, margin: number?): (number, number)
+	local m = margin or 0
+	if x ~= x or y ~= y then
+		return w / 2, h - m
+	end
+	if z <= 0 then
+		x, y = w - x, h - y
+	end
+	return math.clamp(x, m, math.max(m, w - m)), math.clamp(y, m, math.max(m, h - m))
+end
+
+-- HUD first show after the intro: each block pops from `from` scale, `step` seconds apart by block order.
+M.hudEntrance = { from = 0.7, step = 0.07, dur = 0.36, fade = 0.16 }
+
+-- A UIScale grows from the element's AnchorPoint. For a top-left anchored box of w x h at `scale`, this is the
+-- Position offset that keeps it centred on where it rests; tween it to 0 with the same ease as the scale.
+function M.centrePivot(w: number, h: number, scale: number): (number, number)
+	return w * (1 - scale) / 2, h * (1 - scale) / 2
+end
+
+-- Connected content swap (tab to tab): the old content leaves towards `dir` (-1 left, 1 right), the new arrives from
+-- the other side. Returns the leave offset and the arrive offset in px.
+M.SWAP_DISTANCE = 28
+function M.swapOffsets(dir: number, reduced: boolean?): (number, number)
+	if reduced or dir == 0 then
+		return 0, 0
+	end
+	local d = if dir < 0 then -1 else 1
+	return d * M.SWAP_DISTANCE, -d * M.SWAP_DISTANCE
 end
 
 ------------------------------------------------------------------------ confetti

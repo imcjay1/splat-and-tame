@@ -15,6 +15,9 @@ local Guide = {}
 type Entry = { target: Instance, anchor: Part, beam: Beam, glow: Beam, a1: Attachment, arrow: GuiObject, hideWithin: number, glowBase: number, style: string }
 local entries: { [string]: Entry } = {}
 local folder: Folder
+-- While the onboarding flow runs it owns the guidance (Onboarding/GuidePath): these beams stay hidden so the player
+-- follows one thing at a time. They come back the moment the flow ends.
+local suppressed = false
 local playerAtt: Attachment? = nil
 local playerRoot: BasePart? = nil
 
@@ -96,6 +99,15 @@ function Guide.set(key: string, target: Instance, colour: number, hideWithin: nu
 	entries[key] = { target = target, anchor = anchor, beam = beam, glow = glow, a1 = a1, arrow = arrow, hideWithin = hideWithin or 8, glowBase = look.glow, style = style or "bright" }
 end
 
+-- The onboarding flow hides these beams while it runs (see `suppressed`).
+function Guide.setSuppressed(on: boolean)
+	suppressed = on
+end
+
+function Guide.isSuppressed(): boolean
+	return suppressed
+end
+
 function Guide.has(key: string): boolean
 	return entries[key] ~= nil
 end
@@ -115,8 +127,9 @@ function Guide.init()
 				if pos then
 					e.anchor.Position = pos + Vector3.new(0, 2, 0)
 					local near = playerRoot ~= nil and (playerRoot.Position - pos).Magnitude < e.hideWithin
-					e.beam.Enabled = att ~= nil and not near
+					e.beam.Enabled = att ~= nil and not near and not suppressed
 					e.glow.Enabled = e.beam.Enabled
+					e.arrow.Visible = not suppressed
 					-- 0.6 s sine bob, 8 px; the glow beam breathes in step
 					local ph = math.sin(t * (2 * math.pi / 1.2))
 					e.arrow.Position = UDim2.new(0.5, 0, 0.5, ph * 8)

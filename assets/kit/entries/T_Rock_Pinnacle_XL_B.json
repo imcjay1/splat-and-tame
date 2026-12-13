@@ -23,8 +23,7 @@
     "meadow",
     "candy",
     "crystal",
-    "storm",
-    "crystal_b"
+    "storm"
   ],
   "voxelSize": 1.0,
   "voxels": [
@@ -57,7 +56,7 @@
   "overBudget": false,
   "voxelCount": 112683,
   "roles": [
-    "rock.dark.dark"
+    "cliff.dark.dark"
   ],
   "atlas": {
     "width": 1024,
@@ -88,8 +87,8 @@
   "collision": [],
   "collisionMode": "none",
   "collisionLimit": 12,
-  "geometryHash": "2ea9d798428ad98e",
-  "glbHash": "e41f2cd9e95eba29",
+  "geometryHash": "4a3f5b23627c2b04",
+  "glbHash": "b7363f266e0989f2",
   "textureHash": {},
   "spec": {},
   "sockets": null,
@@ -97,8 +96,8 @@
     "glb": "assets/kit/meshes/T_Rock_Pinnacle_XL_B.glb"
   },
   "timings": {
-    "build": 0.044,
-    "mesh": 0.151,
+    "build": 0.033,
+    "mesh": 0.074,
     "bake": 0.0,
     "render": 0.0
   }

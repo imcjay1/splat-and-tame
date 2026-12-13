@@ -1,0 +1,108 @@
+{
+  "name": "T_Rock_Buttress_32_H48_B",
+  "kitId": "T_Rock_Buttress_32_H48_B",
+  "def": "tools/voxel/defs/terrain/exterior/T_Rock_Buttress_32_H48.py",
+  "variant": "B",
+  "group": "terrain",
+  "category": "cliff",
+  "example": false,
+  "tier": "T",
+  "texture": "shared",
+  "textureReason": "META['texture']",
+  "sharedTris": 928,
+  "tags": [
+    "terrain",
+    "cliff",
+    "exterior",
+    "floating"
+  ],
+  "solid": false,
+  "island": "any",
+  "palettes": [
+    "meadow",
+    "candy",
+    "crystal",
+    "storm",
+    "storm_c"
+  ],
+  "voxelSize": 1.0,
+  "voxels": [
+    32,
+    72,
+    32
+  ],
+  "span": 72,
+  "footprintStuds": [
+    32.0,
+    72.0,
+    32.0
+  ],
+  "meshSizeStuds": [
+    32.0,
+    72.0,
+    28.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -36.0,
+    -2.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 928,
+  "budget": 2600,
+  "overBudget": false,
+  "voxelCount": 24695,
+  "roles": [
+    "cliff",
+    "cliff.dark",
+    "cliff.light",
+    "cliff.shade",
+    "grass",
+    "soil",
+    "stone"
+  ],
+  "atlas": {
+    "width": 1024,
+    "height": 1024,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "T_Rock_Buttress_32_H48_B",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 928,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        32.0,
+        72.0,
+        28.0
+      ],
+      "centre": [
+        0.0,
+        36.0,
+        2.0
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [],
+  "collisionMode": "none",
+  "collisionLimit": 12,
+  "geometryHash": "c4946e3bfaa67513",
+  "glbHash": "3130f4ce10147b68",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/T_Rock_Buttress_32_H48_B.glb"
+  },
+  "timings": {
+    "build": 0.004,
+    "mesh": 0.007,
+    "bake": 0.0,
+    "render": 0.0
+  }
+}

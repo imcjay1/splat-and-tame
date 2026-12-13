@@ -1,0 +1,1583 @@
+{
+ "version": 1,
+ "date": "2026-12-13",
+ "branch": "art/pets4",
+ "note": "Pass 4 pets. Metadata only: no pack files, no pack renders. Every file path is on Cameron's Mac and git-ignored. Island and rarity are suggestions; the design director (design/pass4) assigns the final ones. Not uploaded: the orchestrator uploads via Open Cloud.",
+ "routes": {
+  "packTemplate+atlas": "Recommended for pack-based pets (same route as the 17 world-spec species): insert the pack template model from the licensed pack rbxm into ReplicatedStorage.CreatureModels under the pet id, set every MeshPart TextureID to the uploaded <Id>_Base.png, weld the add-on parts from <Id>_roblox.json (offsets at default scale), then ScaleTo(suggestedTemplateScale). Rig and the six clips come with the template. Upload cost: 1 image (3 with baked Shiny and Gold atlases).",
+  "fbx": "Originals: upload <Id>.fbx (armature, skinned parts, six clips as takes) plus <Id>_Base.png. The FBX for pack-based pets is also exported (same rig and clips) if the orchestrator prefers a mesh upload."
+ },
+ "variants": "See assets/creatures/PASS4_VARIANTS.md and pass4_variants.json.",
+ "counts": {
+  "packBased": 40,
+  "packBasedEvolutions": 2,
+  "originals": 8,
+  "fuseTierAddOnSets": 12
+ },
+ "species": [
+  {
+   "id": "Clovertoe",
+   "displayName": "Clovertoe",
+   "source": "pack:Compy",
+   "islandSuggestion": "Meadow",
+   "raritySuggestion": "Common",
+   "movement": "Walk",
+   "petTrait": "Speed",
+   "animations": [
+    "Idle",
+    "Walk",
+    "Run",
+    "Eat",
+    "Celebrate",
+    "Spawn"
+   ],
+   "evolvesFrom": null,
+   "fuseTier": null,
+   "brief": "Tiny spring-green dino with a pink blossom crest; scampers in the grass.",
+   "files": {
+    "fbx": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/pass4/Clovertoe/Clovertoe.fbx",
+    "atlasBase": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/pass4/Clovertoe/Clovertoe_Base.png",
+    "atlasShiny": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/pass4/Clovertoe/Clovertoe_Shiny.png",
+    "atlasGold": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/pass4/Clovertoe/Clovertoe_Gold.png",
+    "addonsJson": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/pass4/Clovertoe/Clovertoe_roblox.json"
+   },
+   "route": "packTemplate+atlas",
+   "suggestedTemplateScale": 0.7084
+  },
+  {
+   "id": "Dandywing",
+   "displayName": "Dandywing",
+   "source": "pack:Archaeopteryx",
+   "islandSuggestion": "Meadow",
+   "raritySuggestion": "Common",
+   "movement": "Hover",
+   "petTrait": "Luck",
+   "animations": [
+    "Idle",
+    "Walk",
+    "Run",
+    "Eat",
+    "Celebrate",
+    "Spawn"
+   ],
+   "evolvesFrom": null,
+   "fuseTier": null,
+   "brief": "Butter-yellow dino bird with dandelion-fluff wings.",
+   "files": {
+    "fbx": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/pass4/Dandywing/Dandywing.fbx",
+    "atlasBase": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/pass4/Dandywing/Dandywing_Base.png",
+    "atlasShiny": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/pass4/Dandywing/Dandywing_Shiny.png",
+    "atlasGold": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/pass4/Dandywing/Dandywing_Gold.png",
+    "addonsJson": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/pass4/Dandywing/Dandywing_roblox.json"
+   },
+   "route": "packTemplate+atlas",
+   "suggestedTemplateScale": 0.6939
+  },
+  {
+   "id": "Mushbelly",
+   "displayName": "Mushbelly",
+   "source": "pack:Beelzebufo",
+   "islandSuggestion": "Meadow",
+   "raritySuggestion": "Common",
+   "movement": "Walk",
+   "petTrait": "Coins",
+   "animations": [
+    "Idle",
+    "Walk",
+    "Run",
+    "Eat",
+    "Celebrate",
+    "Spawn"
+   ],
+   "evolvesFrom": null,
+   "fuseTier": null,
+   "brief": "Round meadow frog with a cap of spotted toadstools on its back.",
+   "files": {
+    "fbx": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/pass4/Mushbelly/Mushbelly.fbx",
+    "atlasBase": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/pass4/Mushbelly/Mushbelly_Base.png",
+    "atlasShiny": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/pass4/Mushbelly/Mushbelly_Shiny.png",
+    "atlasGold": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/pass4/Mushbelly/Mushbelly_Gold.png",
+    "addonsJson": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/pass4/Mushbelly/Mushbelly_roblox.json"
+   },
+   "route": "packTemplate+atlas",
+   "suggestedTemplateScale": 0.7083
+  },
+  {
+   "id": "Bonkle",
+   "displayName": "Bonkle",
+   "source": "pack:Pachy",
+   "islandSuggestion": "Meadow",
+   "raritySuggestion": "Uncommon",
+   "movement": "Walk",
+   "petTrait": "Paint",
+   "animations": [
+    "Idle",
+    "Walk",
+    "Run",
+    "Eat",
+    "Celebrate",
+    "Spawn"
+   ],
+   "evolvesFrom": null,
+   "fuseTier": null,
+   "brief": "Oat-cream dome-head with peach freckles (Uncommon pattern); headbutts dandelions.",
+   "files": {
+    "fbx": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/pass4/Bonkle/Bonkle.fbx",
+    "atlasBase": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/pass4/Bonkle/Bonkle_Base.png",
+    "atlasShiny": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/pass4/Bonkle/Bonkle_Shiny.png",
+    "atlasGold": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/pass4/Bonkle/Bonkle_Gold.png",
+    "addonsJson": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/pass4/Bonkle/Bonkle_roblox.json"
+   },
+   "route": "packTemplate+atlas",
+   "suggestedTemplateScale": 0.8086
+  },
+  {
+   "id": "Frillbud",
+   "displayName": "Frillbud",
+   "source": "pack:Protoceratops",
+   "islandSuggestion": "Meadow",
+   "raritySuggestion": "Uncommon",
+   "movement": "Walk",
+   "petTrait": "Luck",
+   "animations": [
+    "Idle",
+    "Walk",
+    "Run",
+    "Eat",
+    "Celebrate",
+    "Spawn"
+   ],
+   "evolvesFrom": null,
+   "fuseTier": null,
+   "brief": "Leafy-green baby horned dino whose frill is a ring of pink petals; striped back (Uncommon pattern).",
+   "files": {
+    "fbx": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/pass4/Frillbud/Frillbud.fbx",
+    "atlasBase": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/pass4/Frillbud/Frillbud_Base.png",
+    "atlasShiny": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/pass4/Frillbud/Frillbud_Shiny.png",
+    "atlasGold": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/pass4/Frillbud/Frillbud_Gold.png",
+    "addonsJson": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/pass4/Frillbud/Frillbud_roblox.json"
+   },
+   "route": "packTemplate+atlas",
+   "suggestedTemplateScale": 0.76
+  },
+  {
+   "id": "Thistledome",
+   "displayName": "Thistledome",
+   "source": "pack:Glyptodon",
+   "islandSuggestion": "Meadow",
+   "raritySuggestion": "Uncommon",
+   "movement": "Walk",
+   "petTrait": "Coins",
+   "animations": [
+    "Idle",
+    "Walk",
+    "Run",
+    "Eat",
+    "Celebrate",
+    "Spawn"
+   ],
+   "evolvesFrom": null,
+   "fuseTier": null,
+   "brief": "Honey-shelled armadillo dome dotted with thistle-purple tufts (Uncommon pattern).",
+   "files": {
+    "fbx": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/pass4/Thistledome/Thistledome.fbx",
+    "atlasBase": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/pass4/Thistledome/Thistledome_Base.png",
+    "atlasShiny": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/pass4/Thistledome/Thistledome_Shiny.png",
+    "atlasGold": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/pass4/Thistledome/Thistledome_Gold.png",
+    "addonsJson": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/pass4/Thistledome/Thistledome_roblox.json"
+   },
+   "route": "packTemplate+atlas",
+   "suggestedTemplateScale": 0.8639
+  },
+  {
+   "id": "Bloomnewt",
+   "displayName": "Bloomnewt",
+   "source": "pack:Diplocaulus",
+   "islandSuggestion": "Meadow",
+   "raritySuggestion": "Rare",
+   "movement": "Walk",
+   "petTrait": "Reach",
+   "animations": [
+    "Idle",
+    "Walk",
+    "Run",
+    "Eat",
+    "Celebrate",
+    "Spawn"
+   ],
+   "evolvesFrom": null,
+   "fuseTier": null,
+   "brief": "Blossom-pink boomerang-head newt with buttercup head-blades that glow at the tips (Rare trim).",
+   "files": {
+    "fbx": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/pass4/Bloomnewt/Bloomnewt.fbx",
+    "atlasBase": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/pass4/Bloomnewt/Bloomnewt_Base.png",
+    "atlasShiny": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/pass4/Bloomnewt/Bloomnewt_Shiny.png",
+    "atlasGold": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/pass4/Bloomnewt/Bloomnewt_Gold.png",
+    "addonsJson": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/pass4/Bloomnewt/Bloomnewt_roblox.json"
+   },
+   "route": "packTemplate+atlas",
+   "suggestedTemplateScale": 1.1116
+  },
+  {
+   "id": "Puddlepaw",
+   "displayName": "Puddlepaw",
+   "source": "pack:SeaOtter",
+   "islandSuggestion": "Meadow",
+   "raritySuggestion": "Rare",
+   "movement": "Hover",
+   "petTrait": "Coins",
+   "animations": [
+    "Idle",
+    "Walk",
+    "Run",
+    "Eat",
+    "Celebrate",
+    "Spawn"
+   ],
+   "evolvesFrom": null,
+   "fuseTier": null,
+   "brief": "Hazel otter floating on its back hugging a dandelion; daisy crown and glowing tail tip (Rare trim).",
+   "files": {
+    "fbx": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/pass4/Puddlepaw/Puddlepaw.fbx",
+    "atlasBase": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/pass4/Puddlepaw/Puddlepaw_Base.png",
+    "atlasShiny": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/pass4/Puddlepaw/Puddlepaw_Shiny.png",
+    "atlasGold": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/pass4/Puddlepaw/Puddlepaw_Gold.png",
+    "addonsJson": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/pass4/Puddlepaw/Puddlepaw_roblox.json"
+   },
+   "route": "packTemplate+atlas",
+   "suggestedTemplateScale": 0.64,
+   "hideTemplateParts": [
+    "Bubble"
+   ]
+  },
+  {
+   "id": "Puffling",
+   "displayName": "Puffling",
+   "source": "original",
+   "islandSuggestion": "Meadow",
+   "raritySuggestion": "Rare",
+   "movement": "Walk",
+   "petTrait": "Coins",
+   "animations": [
+    "Idle",
+    "Walk",
+    "Run",
+    "Eat",
+    "Celebrate",
+    "Spawn"
+   ],
+   "evolvesFrom": null,
+   "fuseTier": null,
+   "brief": "Puffmeadow mascot: a cloud-wool lamb with a peach face, cloud ears and a two-leaf sprout.",
+   "files": {
+    "fbx": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/original/Puffling/Puffling.fbx",
+    "atlasBase": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/original/Puffling/Puffling_Base.png",
+    "atlasShiny": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/original/Puffling/Puffling_Shiny.png",
+    "atlasGold": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/original/Puffling/Puffling_Gold.png",
+    "addonsJson": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/original/Puffling/Puffling_roblox.json"
+   },
+   "route": "fbx"
+  },
+  {
+   "id": "Hedgeback",
+   "displayName": "Hedgeback",
+   "source": "pack:Stegosaurus",
+   "islandSuggestion": "Meadow",
+   "raritySuggestion": "Epic",
+   "movement": "Walk",
+   "petTrait": "Paint",
+   "animations": [
+    "Idle",
+    "Walk",
+    "Run",
+    "Eat",
+    "Celebrate",
+    "Spawn"
+   ],
+   "evolvesFrom": null,
+   "fuseTier": null,
+   "brief": "Hedge-green stegosaur whose back plates are blooming petals with glowing pollen (Epic animated part).",
+   "files": {
+    "fbx": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/pass4/Hedgeback/Hedgeback.fbx",
+    "atlasBase": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/pass4/Hedgeback/Hedgeback_Base.png",
+    "atlasShiny": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/pass4/Hedgeback/Hedgeback_Shiny.png",
+    "atlasGold": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/pass4/Hedgeback/Hedgeback_Gold.png",
+    "addonsJson": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/pass4/Hedgeback/Hedgeback_roblox.json"
+   },
+   "route": "packTemplate+atlas",
+   "suggestedTemplateScale": 1.0201
+  },
+  {
+   "id": "Islandback",
+   "displayName": "Islandback",
+   "source": "pack:WhaleShark",
+   "islandSuggestion": "Meadow",
+   "raritySuggestion": "Legendary",
+   "movement": "Fly",
+   "petTrait": "Coins",
+   "animations": [
+    "Idle",
+    "Walk",
+    "Run",
+    "Eat",
+    "Celebrate",
+    "Spawn"
+   ],
+   "evolvesFrom": null,
+   "fuseTier": null,
+   "brief": "Sky whale-shark carrying a tiny meadow island with a lighthouse; cloud spots, halo and petal aura (Legendary).",
+   "files": {
+    "fbx": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/pass4/Islandback/Islandback.fbx",
+    "atlasBase": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/pass4/Islandback/Islandback_Base.png",
+    "atlasShiny": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/pass4/Islandback/Islandback_Shiny.png",
+    "atlasGold": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/pass4/Islandback/Islandback_Gold.png",
+    "addonsJson": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/pass4/Islandback/Islandback_roblox.json"
+   },
+   "route": "packTemplate+atlas",
+   "suggestedTemplateScale": 1.2558,
+   "aura": true
+  },
+  {
+   "id": "BurrowpupT2",
+   "displayName": "Burrowpup Scout",
+   "source": "pack:GuardDog_Scout",
+   "islandSuggestion": "Meadow",
+   "raritySuggestion": "Uncommon",
+   "movement": "Walk",
+   "petTrait": "Coins",
+   "animations": [
+    "Idle",
+    "Walk",
+    "Run",
+    "Eat",
+    "Celebrate",
+    "Spawn"
+   ],
+   "evolvesFrom": "Burrowpup",
+   "fuseTier": 2,
+   "brief": "Burrowpup fuse tier 2: the same pup with goggles, scarf and backpack.",
+   "files": {
+    "fbx": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/pass4/BurrowpupT2/BurrowpupT2.fbx",
+    "atlasBase": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/pass4/BurrowpupT2/BurrowpupT2_Base.png",
+    "atlasShiny": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/pass4/BurrowpupT2/BurrowpupT2_Shiny.png",
+    "atlasGold": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/pass4/BurrowpupT2/BurrowpupT2_Gold.png",
+    "addonsJson": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/pass4/BurrowpupT2/BurrowpupT2_roblox.json"
+   },
+   "route": "packTemplate+atlas",
+   "suggestedTemplateScale": 1.642
+  },
+  {
+   "id": "BurrowpupT3",
+   "displayName": "Burrowpup Chief",
+   "source": "pack:GuardDog_Alpha",
+   "islandSuggestion": "Meadow",
+   "raritySuggestion": "Uncommon",
+   "movement": "Walk",
+   "petTrait": "Coins",
+   "animations": [
+    "Idle",
+    "Walk",
+    "Run",
+    "Eat",
+    "Celebrate",
+    "Spawn"
+   ],
+   "evolvesFrom": "Burrowpup",
+   "fuseTier": 3,
+   "brief": "Burrowpup fuse tier 3: the same pup with a crown, cape and pendant.",
+   "files": {
+    "fbx": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/pass4/BurrowpupT3/BurrowpupT3.fbx",
+    "atlasBase": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/pass4/BurrowpupT3/BurrowpupT3_Base.png",
+    "atlasShiny": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/pass4/BurrowpupT3/BurrowpupT3_Shiny.png",
+    "atlasGold": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/pass4/BurrowpupT3/BurrowpupT3_Gold.png",
+    "addonsJson": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/pass4/BurrowpupT3/BurrowpupT3_roblox.json"
+   },
+   "route": "packTemplate+atlas",
+   "suggestedTemplateScale": 1.642
+  },
+  {
+   "id": "Puffram",
+   "displayName": "Puffram",
+   "source": "original",
+   "islandSuggestion": "Meadow",
+   "raritySuggestion": "Rare",
+   "movement": "Walk",
+   "petTrait": "Coins",
+   "animations": [
+    "Idle",
+    "Walk",
+    "Run",
+    "Eat",
+    "Celebrate",
+    "Spawn"
+   ],
+   "evolvesFrom": "Puffling",
+   "fuseTier": 2,
+   "brief": "Puffling evolved: a bigger cloud ram with golden curled horns and little cloud wings.",
+   "files": {
+    "fbx": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/original/Puffram/Puffram.fbx",
+    "atlasBase": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/original/Puffram/Puffram_Base.png",
+    "atlasShiny": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/original/Puffram/Puffram_Shiny.png",
+    "atlasGold": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/original/Puffram/Puffram_Gold.png",
+    "addonsJson": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/original/Puffram/Puffram_roblox.json"
+   },
+   "route": "fbx"
+  },
+  {
+   "id": "Gumguppy",
+   "displayName": "Gumguppy",
+   "source": "pack:Clownfish",
+   "islandSuggestion": "Candy",
+   "raritySuggestion": "Common",
+   "movement": "Hover",
+   "petTrait": "Speed",
+   "animations": [
+    "Idle",
+    "Walk",
+    "Run",
+    "Eat",
+    "Celebrate",
+    "Spawn"
+   ],
+   "evolvesFrom": null,
+   "fuseTier": null,
+   "brief": "Bubblegum-pink sky guppy with mint fins and a lemon-drop crown; bobs through the air.",
+   "files": {
+    "fbx": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/pass4/Gumguppy/Gumguppy.fbx",
+    "atlasBase": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/pass4/Gumguppy/Gumguppy_Base.png",
+    "atlasShiny": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/pass4/Gumguppy/Gumguppy_Shiny.png",
+    "atlasGold": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/pass4/Gumguppy/Gumguppy_Gold.png",
+    "addonsJson": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/pass4/Gumguppy/Gumguppy_roblox.json"
+   },
+   "route": "packTemplate+atlas",
+   "suggestedTemplateScale": 0.735
+  },
+  {
+   "id": "Mochipig",
+   "displayName": "Mochipig",
+   "source": "pack:SeaPig",
+   "islandSuggestion": "Candy",
+   "raritySuggestion": "Common",
+   "movement": "Walk",
+   "petTrait": "Coins",
+   "animations": [
+    "Idle",
+    "Walk",
+    "Run",
+    "Eat",
+    "Celebrate",
+    "Spawn"
+   ],
+   "evolvesFrom": null,
+   "fuseTier": null,
+   "brief": "Squishy strawberry-mochi pig with a mint ribbon sash.",
+   "files": {
+    "fbx": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/pass4/Mochipig/Mochipig.fbx",
+    "atlasBase": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/pass4/Mochipig/Mochipig_Base.png",
+    "atlasShiny": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/pass4/Mochipig/Mochipig_Shiny.png",
+    "atlasGold": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/pass4/Mochipig/Mochipig_Gold.png",
+    "addonsJson": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/pass4/Mochipig/Mochipig_roblox.json"
+   },
+   "route": "packTemplate+atlas",
+   "suggestedTemplateScale": 0.5232
+  },
+  {
+   "id": "Cupcrab",
+   "displayName": "Cupcrab",
+   "source": "pack:HermitCrab",
+   "islandSuggestion": "Candy",
+   "raritySuggestion": "Uncommon",
+   "movement": "Walk",
+   "petTrait": "Luck",
+   "animations": [
+    "Idle",
+    "Walk",
+    "Run",
+    "Eat",
+    "Celebrate",
+    "Spawn"
+   ],
+   "evolvesFrom": null,
+   "fuseTier": null,
+   "brief": "Peach hermit crab living in a cupcake: caramel case with pink stripes (Uncommon pattern) and an icing lid.",
+   "files": {
+    "fbx": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/pass4/Cupcrab/Cupcrab.fbx",
+    "atlasBase": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/pass4/Cupcrab/Cupcrab_Base.png",
+    "atlasShiny": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/pass4/Cupcrab/Cupcrab_Shiny.png",
+    "atlasGold": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/pass4/Cupcrab/Cupcrab_Gold.png",
+    "addonsJson": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/pass4/Cupcrab/Cupcrab_roblox.json"
+   },
+   "route": "packTemplate+atlas",
+   "suggestedTemplateScale": 0.5736
+  },
+  {
+   "id": "Gummiboo",
+   "displayName": "Gummiboo",
+   "source": "original",
+   "islandSuggestion": "Candy",
+   "raritySuggestion": "Rare",
+   "movement": "Walk",
+   "petTrait": "Luck",
+   "animations": [
+    "Idle",
+    "Walk",
+    "Run",
+    "Eat",
+    "Celebrate",
+    "Spawn"
+   ],
+   "evolvesFrom": null,
+   "fuseTier": null,
+   "brief": "Sugar Shelf mascot: a strawberry gummy bear cub with a mint belly and a candy swirl on its head.",
+   "files": {
+    "fbx": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/original/Gummiboo/Gummiboo.fbx",
+    "atlasBase": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/original/Gummiboo/Gummiboo_Base.png",
+    "atlasShiny": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/original/Gummiboo/Gummiboo_Shiny.png",
+    "atlasGold": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/original/Gummiboo/Gummiboo_Gold.png",
+    "addonsJson": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/original/Gummiboo/Gummiboo_roblox.json"
+   },
+   "route": "fbx"
+  },
+  {
+   "id": "Jamclaw",
+   "displayName": "Jamclaw",
+   "source": "pack:Lobster",
+   "islandSuggestion": "Candy",
+   "raritySuggestion": "Rare",
+   "movement": "Walk",
+   "petTrait": "Paint",
+   "animations": [
+    "Idle",
+    "Walk",
+    "Run",
+    "Eat",
+    "Celebrate",
+    "Spawn"
+   ],
+   "evolvesFrom": null,
+   "fuseTier": null,
+   "brief": "Raspberry-jam lobster with icing-tipped claws and a lemon-drop crown (Rare).",
+   "files": {
+    "fbx": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/pass4/Jamclaw/Jamclaw.fbx",
+    "atlasBase": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/pass4/Jamclaw/Jamclaw_Base.png",
+    "atlasShiny": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/pass4/Jamclaw/Jamclaw_Shiny.png",
+    "atlasGold": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/pass4/Jamclaw/Jamclaw_Gold.png",
+    "addonsJson": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/pass4/Jamclaw/Jamclaw_roblox.json"
+   },
+   "route": "packTemplate+atlas",
+   "suggestedTemplateScale": 0.5614
+  },
+  {
+   "id": "Taffyhorse",
+   "displayName": "Taffyhorse",
+   "source": "pack:LeafySeaDragon",
+   "islandSuggestion": "Candy",
+   "raritySuggestion": "Rare",
+   "movement": "Hover",
+   "petTrait": "Reach",
+   "animations": [
+    "Idle",
+    "Walk",
+    "Run",
+    "Eat",
+    "Celebrate",
+    "Spawn"
+   ],
+   "evolvesFrom": null,
+   "fuseTier": null,
+   "brief": "Mint sea-horse dragon twisted with lemon taffy stripes; ribbon fins and a glowing curl tip (Rare trim).",
+   "files": {
+    "fbx": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/pass4/Taffyhorse/Taffyhorse.fbx",
+    "atlasBase": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/pass4/Taffyhorse/Taffyhorse_Base.png",
+    "atlasShiny": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/pass4/Taffyhorse/Taffyhorse_Shiny.png",
+    "atlasGold": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/pass4/Taffyhorse/Taffyhorse_Gold.png",
+    "addonsJson": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/pass4/Taffyhorse/Taffyhorse_roblox.json"
+   },
+   "route": "packTemplate+atlas",
+   "suggestedTemplateScale": 0.5161
+  },
+  {
+   "id": "Shellcake",
+   "displayName": "Shellcake",
+   "source": "pack:SeaTurtle",
+   "islandSuggestion": "Candy",
+   "raritySuggestion": "Epic",
+   "movement": "Hover",
+   "petTrait": "Coins",
+   "animations": [
+    "Idle",
+    "Walk",
+    "Run",
+    "Eat",
+    "Celebrate",
+    "Spawn"
+   ],
+   "evolvesFrom": null,
+   "fuseTier": null,
+   "brief": "Mint sky turtle with a layer-cake shell topped with frosting and glowing sugar crystals (Epic animated part).",
+   "files": {
+    "fbx": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/pass4/Shellcake/Shellcake.fbx",
+    "atlasBase": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/pass4/Shellcake/Shellcake_Base.png",
+    "atlasShiny": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/pass4/Shellcake/Shellcake_Shiny.png",
+    "atlasGold": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/pass4/Shellcake/Shellcake_Gold.png",
+    "addonsJson": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/pass4/Shellcake/Shellcake_roblox.json"
+   },
+   "route": "packTemplate+atlas",
+   "suggestedTemplateScale": 0.851
+  },
+  {
+   "id": "Sprinkletops",
+   "displayName": "Sprinkletops",
+   "source": "pack:Triceratops",
+   "islandSuggestion": "Candy",
+   "raritySuggestion": "Epic",
+   "movement": "Walk",
+   "petTrait": "Paint",
+   "animations": [
+    "Idle",
+    "Walk",
+    "Run",
+    "Eat",
+    "Celebrate",
+    "Spawn"
+   ],
+   "evolvesFrom": null,
+   "fuseTier": null,
+   "brief": "Strawberry-ice triceratops covered in sprinkles; its frill runes glow mint and pulse (Epic).",
+   "files": {
+    "fbx": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/pass4/Sprinkletops/Sprinkletops.fbx",
+    "atlasBase": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/pass4/Sprinkletops/Sprinkletops_Base.png",
+    "atlasShiny": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/pass4/Sprinkletops/Sprinkletops_Shiny.png",
+    "atlasGold": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/pass4/Sprinkletops/Sprinkletops_Gold.png",
+    "addonsJson": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/pass4/Sprinkletops/Sprinkletops_roblox.json"
+   },
+   "route": "packTemplate+atlas",
+   "suggestedTemplateScale": 1.0418
+  },
+  {
+   "id": "Gumdragon",
+   "displayName": "Gumdragon",
+   "source": "pack:Kraken",
+   "islandSuggestion": "Candy",
+   "raritySuggestion": "Legendary",
+   "movement": "Hover",
+   "petTrait": "Paint",
+   "animations": [
+    "Idle",
+    "Walk",
+    "Run",
+    "Eat",
+    "Celebrate",
+    "Spawn"
+   ],
+   "evolvesFrom": null,
+   "fuseTier": null,
+   "brief": "Grape-gummy sky kraken with bubblegum arms tipped in glowing lemon, a sugar halo (Legendary).",
+   "files": {
+    "fbx": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/pass4/Gumdragon/Gumdragon.fbx",
+    "atlasBase": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/pass4/Gumdragon/Gumdragon_Base.png",
+    "atlasShiny": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/pass4/Gumdragon/Gumdragon_Shiny.png",
+    "atlasGold": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/pass4/Gumdragon/Gumdragon_Gold.png",
+    "addonsJson": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/pass4/Gumdragon/Gumdragon_roblox.json"
+   },
+   "route": "packTemplate+atlas",
+   "suggestedTemplateScale": 0.6968,
+   "aura": true
+  },
+  {
+   "id": "Sugarneck",
+   "displayName": "Sugarneck",
+   "source": "pack:Brachiosaurus",
+   "islandSuggestion": "Candy",
+   "raritySuggestion": "Legendary",
+   "movement": "Walk",
+   "petTrait": "Luck",
+   "animations": [
+    "Idle",
+    "Walk",
+    "Run",
+    "Eat",
+    "Celebrate",
+    "Spawn"
+   ],
+   "evolvesFrom": null,
+   "fuseTier": null,
+   "brief": "Caramel long-neck carrying a candyfloss canopy; candy wings and crown, sugar-sparkle aura (Legendary).",
+   "files": {
+    "fbx": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/pass4/Sugarneck/Sugarneck.fbx",
+    "atlasBase": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/pass4/Sugarneck/Sugarneck_Base.png",
+    "atlasShiny": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/pass4/Sugarneck/Sugarneck_Shiny.png",
+    "atlasGold": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/pass4/Sugarneck/Sugarneck_Gold.png",
+    "addonsJson": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/pass4/Sugarneck/Sugarneck_roblox.json"
+   },
+   "route": "packTemplate+atlas",
+   "suggestedTemplateScale": 0.7827,
+   "aura": true
+  },
+  {
+   "id": "Gummigrizz",
+   "displayName": "Gummigrizz",
+   "source": "original",
+   "islandSuggestion": "Candy",
+   "raritySuggestion": "Rare",
+   "movement": "Walk",
+   "petTrait": "Luck",
+   "animations": [
+    "Idle",
+    "Walk",
+    "Run",
+    "Eat",
+    "Celebrate",
+    "Spawn"
+   ],
+   "evolvesFrom": "Gummiboo",
+   "fuseTier": 2,
+   "brief": "Gummiboo evolved: a bigger gummy bear with a lemon-drop crown and wafer wings.",
+   "files": {
+    "fbx": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/original/Gummigrizz/Gummigrizz.fbx",
+    "atlasBase": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/original/Gummigrizz/Gummigrizz_Base.png",
+    "atlasShiny": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/original/Gummigrizz/Gummigrizz_Shiny.png",
+    "atlasGold": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/original/Gummigrizz/Gummigrizz_Gold.png",
+    "addonsJson": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/original/Gummigrizz/Gummigrizz_roblox.json"
+   },
+   "route": "fbx"
+  },
+  {
+   "id": "Floeneck",
+   "displayName": "Floeneck",
+   "source": "pack:Plesiosaurus",
+   "islandSuggestion": "Crystal",
+   "raritySuggestion": "Uncommon",
+   "movement": "Hover",
+   "petTrait": "Luck",
+   "animations": [
+    "Idle",
+    "Walk",
+    "Run",
+    "Eat",
+    "Celebrate",
+    "Spawn"
+   ],
+   "evolvesFrom": null,
+   "fuseTier": null,
+   "brief": "Pale-aqua long-neck floater with an ice-floe saddle and frost freckles (Uncommon).",
+   "files": {
+    "fbx": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/pass4/Floeneck/Floeneck.fbx",
+    "atlasBase": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/pass4/Floeneck/Floeneck_Base.png",
+    "atlasShiny": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/pass4/Floeneck/Floeneck_Shiny.png",
+    "atlasGold": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/pass4/Floeneck/Floeneck_Gold.png",
+    "addonsJson": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/pass4/Floeneck/Floeneck_roblox.json"
+   },
+   "route": "packTemplate+atlas",
+   "suggestedTemplateScale": 0.6552
+  },
+  {
+   "id": "Frostflit",
+   "displayName": "Frostflit",
+   "source": "pack:Microraptor",
+   "islandSuggestion": "Crystal",
+   "raritySuggestion": "Uncommon",
+   "movement": "Fly",
+   "petTrait": "Speed",
+   "animations": [
+    "Idle",
+    "Walk",
+    "Run",
+    "Eat",
+    "Celebrate",
+    "Spawn"
+   ],
+   "evolvesFrom": null,
+   "fuseTier": null,
+   "brief": "Ice-blue four-winged glider with lilac frost feathers and a frost-striped tail (Uncommon).",
+   "files": {
+    "fbx": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/pass4/Frostflit/Frostflit.fbx",
+    "atlasBase": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/pass4/Frostflit/Frostflit_Base.png",
+    "atlasShiny": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/pass4/Frostflit/Frostflit_Shiny.png",
+    "atlasGold": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/pass4/Frostflit/Frostflit_Gold.png",
+    "addonsJson": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/pass4/Frostflit/Frostflit_roblox.json"
+   },
+   "route": "packTemplate+atlas",
+   "suggestedTemplateScale": 1.225
+  },
+  {
+   "id": "Facetkit",
+   "displayName": "Facetkit",
+   "source": "original",
+   "islandSuggestion": "Crystal",
+   "raritySuggestion": "Rare",
+   "movement": "Walk",
+   "petTrait": "Reach",
+   "animations": [
+    "Idle",
+    "Walk",
+    "Run",
+    "Eat",
+    "Celebrate",
+    "Spawn"
+   ],
+   "evolvesFrom": null,
+   "fuseTier": null,
+   "brief": "Glassreach mascot: an ice-blue fox kit with lilac crystal ears and a frost-tipped tail.",
+   "files": {
+    "fbx": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/original/Facetkit/Facetkit.fbx",
+    "atlasBase": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/original/Facetkit/Facetkit_Base.png",
+    "atlasShiny": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/original/Facetkit/Facetkit_Shiny.png",
+    "atlasGold": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/original/Facetkit/Facetkit_Gold.png",
+    "addonsJson": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/original/Facetkit/Facetkit_roblox.json"
+   },
+   "route": "fbx"
+  },
+  {
+   "id": "Glaciblade",
+   "displayName": "Glaciblade",
+   "source": "pack:Swordfish",
+   "islandSuggestion": "Crystal",
+   "raritySuggestion": "Rare",
+   "movement": "Fly",
+   "petTrait": "Reach",
+   "animations": [
+    "Idle",
+    "Walk",
+    "Run",
+    "Eat",
+    "Celebrate",
+    "Spawn"
+   ],
+   "evolvesFrom": null,
+   "fuseTier": null,
+   "brief": "Periwinkle sky swordfish with an icicle bill and frosted lilac fins that glow (Rare).",
+   "files": {
+    "fbx": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/pass4/Glaciblade/Glaciblade.fbx",
+    "atlasBase": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/pass4/Glaciblade/Glaciblade_Base.png",
+    "atlasShiny": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/pass4/Glaciblade/Glaciblade_Shiny.png",
+    "atlasGold": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/pass4/Glaciblade/Glaciblade_Gold.png",
+    "addonsJson": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/pass4/Glaciblade/Glaciblade_roblox.json"
+   },
+   "route": "packTemplate+atlas",
+   "suggestedTemplateScale": 1.0527
+  },
+  {
+   "id": "Glintclaw",
+   "displayName": "Glintclaw",
+   "source": "pack:Velociraptor",
+   "islandSuggestion": "Crystal",
+   "raritySuggestion": "Rare",
+   "movement": "Walk",
+   "petTrait": "Speed",
+   "animations": [
+    "Idle",
+    "Walk",
+    "Run",
+    "Eat",
+    "Celebrate",
+    "Spawn"
+   ],
+   "evolvesFrom": null,
+   "fuseTier": null,
+   "brief": "Lilac raptor with an aqua crystal crest and tail fan that glow at the tips (Rare trim).",
+   "files": {
+    "fbx": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/pass4/Glintclaw/Glintclaw.fbx",
+    "atlasBase": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/pass4/Glintclaw/Glintclaw_Base.png",
+    "atlasShiny": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/pass4/Glintclaw/Glintclaw_Shiny.png",
+    "atlasGold": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/pass4/Glintclaw/Glintclaw_Gold.png",
+    "addonsJson": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/pass4/Glintclaw/Glintclaw_roblox.json"
+   },
+   "route": "packTemplate+atlas",
+   "suggestedTemplateScale": 0.7143
+  },
+  {
+   "id": "Rimewolf",
+   "displayName": "Rimewolf",
+   "source": "pack:DireWolf",
+   "islandSuggestion": "Crystal",
+   "raritySuggestion": "Rare",
+   "movement": "Walk",
+   "petTrait": "Paint",
+   "animations": [
+    "Idle",
+    "Walk",
+    "Run",
+    "Eat",
+    "Celebrate",
+    "Spawn"
+   ],
+   "evolvesFrom": null,
+   "fuseTier": null,
+   "brief": "Frost-white wolf with an icicle mane, ice crown and glowing tail tip (Rare).",
+   "files": {
+    "fbx": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/pass4/Rimewolf/Rimewolf.fbx",
+    "atlasBase": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/pass4/Rimewolf/Rimewolf_Base.png",
+    "atlasShiny": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/pass4/Rimewolf/Rimewolf_Shiny.png",
+    "atlasGold": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/pass4/Rimewolf/Rimewolf_Gold.png",
+    "addonsJson": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/pass4/Rimewolf/Rimewolf_roblox.json"
+   },
+   "route": "packTemplate+atlas",
+   "suggestedTemplateScale": 0.9092
+  },
+  {
+   "id": "Frostfang",
+   "displayName": "Frostfang",
+   "source": "pack:Sabertooth",
+   "islandSuggestion": "Crystal",
+   "raritySuggestion": "Epic",
+   "movement": "Walk",
+   "petTrait": "Paint",
+   "animations": [
+    "Idle",
+    "Walk",
+    "Run",
+    "Eat",
+    "Celebrate",
+    "Spawn"
+   ],
+   "evolvesFrom": null,
+   "fuseTier": null,
+   "brief": "Snow sabre-cat in ice-crystal armour; shards along its spine pulse aqua (Epic).",
+   "files": {
+    "fbx": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/pass4/Frostfang/Frostfang.fbx",
+    "atlasBase": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/pass4/Frostfang/Frostfang_Base.png",
+    "atlasShiny": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/pass4/Frostfang/Frostfang_Shiny.png",
+    "atlasGold": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/pass4/Frostfang/Frostfang_Gold.png",
+    "addonsJson": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/pass4/Frostfang/Frostfang_roblox.json"
+   },
+   "route": "packTemplate+atlas",
+   "suggestedTemplateScale": 1.0871
+  },
+  {
+   "id": "Gemcloak",
+   "displayName": "Gemcloak",
+   "source": "pack:VampireSquid",
+   "islandSuggestion": "Crystal",
+   "raritySuggestion": "Epic",
+   "movement": "Hover",
+   "petTrait": "Luck",
+   "animations": [
+    "Idle",
+    "Walk",
+    "Run",
+    "Eat",
+    "Celebrate",
+    "Spawn"
+   ],
+   "evolvesFrom": null,
+   "fuseTier": null,
+   "brief": "Amethyst cloak-squid whose mantle sprouts pulsing pink geodes (Epic animated part).",
+   "files": {
+    "fbx": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/pass4/Gemcloak/Gemcloak.fbx",
+    "atlasBase": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/pass4/Gemcloak/Gemcloak_Base.png",
+    "atlasShiny": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/pass4/Gemcloak/Gemcloak_Shiny.png",
+    "atlasGold": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/pass4/Gemcloak/Gemcloak_Gold.png",
+    "addonsJson": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/pass4/Gemcloak/Gemcloak_roblox.json"
+   },
+   "route": "packTemplate+atlas",
+   "suggestedTemplateScale": 0.6557
+  },
+  {
+   "id": "Lumicoil",
+   "displayName": "Lumicoil",
+   "source": "pack:SeaSerpent",
+   "islandSuggestion": "Crystal",
+   "raritySuggestion": "Epic",
+   "movement": "Fly",
+   "petTrait": "Reach",
+   "animations": [
+    "Idle",
+    "Walk",
+    "Run",
+    "Eat",
+    "Celebrate",
+    "Spawn"
+   ],
+   "evolvesFrom": null,
+   "fuseTier": null,
+   "brief": "Aqua sky serpent with a pink gem brow and glowing ice spines along its coils (Epic).",
+   "files": {
+    "fbx": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/pass4/Lumicoil/Lumicoil.fbx",
+    "atlasBase": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/pass4/Lumicoil/Lumicoil_Base.png",
+    "atlasShiny": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/pass4/Lumicoil/Lumicoil_Shiny.png",
+    "atlasGold": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/pass4/Lumicoil/Lumicoil_Gold.png",
+    "addonsJson": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/pass4/Lumicoil/Lumicoil_roblox.json"
+   },
+   "route": "packTemplate+atlas",
+   "suggestedTemplateScale": 0.6558
+  },
+  {
+   "id": "Gemwing",
+   "displayName": "Gemwing",
+   "source": "pack:Quetzalcoatlus",
+   "islandSuggestion": "Crystal",
+   "raritySuggestion": "Legendary",
+   "movement": "Fly",
+   "petTrait": "Luck",
+   "animations": [
+    "Idle",
+    "Walk",
+    "Run",
+    "Eat",
+    "Celebrate",
+    "Spawn"
+   ],
+   "evolvesFrom": null,
+   "fuseTier": null,
+   "brief": "Giant frost-lilac sky pterosaur with gem-crusted wings, an ice crown and halo, crystal aura (Legendary).",
+   "files": {
+    "fbx": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/pass4/Gemwing/Gemwing.fbx",
+    "atlasBase": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/pass4/Gemwing/Gemwing_Base.png",
+    "atlasShiny": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/pass4/Gemwing/Gemwing_Shiny.png",
+    "atlasGold": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/pass4/Gemwing/Gemwing_Gold.png",
+    "addonsJson": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/pass4/Gemwing/Gemwing_roblox.json"
+   },
+   "route": "packTemplate+atlas",
+   "suggestedTemplateScale": 0.7714,
+   "aura": true
+  },
+  {
+   "id": "Lanterngator",
+   "displayName": "Lanterngator",
+   "source": "pack:Sarcosuchus",
+   "islandSuggestion": "Crystal",
+   "raritySuggestion": "Legendary",
+   "movement": "Walk",
+   "petTrait": "Coins",
+   "animations": [
+    "Idle",
+    "Walk",
+    "Run",
+    "Eat",
+    "Celebrate",
+    "Spawn"
+   ],
+   "evolvesFrom": null,
+   "fuseTier": null,
+   "brief": "Glacier-blue sky gator with a glowing ice lantern, crystal spine and frost wings (Legendary).",
+   "files": {
+    "fbx": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/pass4/Lanterngator/Lanterngator.fbx",
+    "atlasBase": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/pass4/Lanterngator/Lanterngator_Base.png",
+    "atlasShiny": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/pass4/Lanterngator/Lanterngator_Shiny.png",
+    "atlasGold": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/pass4/Lanterngator/Lanterngator_Gold.png",
+    "addonsJson": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/pass4/Lanterngator/Lanterngator_roblox.json"
+   },
+   "route": "packTemplate+atlas",
+   "suggestedTemplateScale": 1.4212,
+   "aura": true
+  },
+  {
+   "id": "Facetfox",
+   "displayName": "Facetfox",
+   "source": "original",
+   "islandSuggestion": "Crystal",
+   "raritySuggestion": "Rare",
+   "movement": "Walk",
+   "petTrait": "Reach",
+   "animations": [
+    "Idle",
+    "Walk",
+    "Run",
+    "Eat",
+    "Celebrate",
+    "Spawn"
+   ],
+   "evolvesFrom": "Facetkit",
+   "fuseTier": 2,
+   "brief": "Facetkit evolved: a bigger crystal fox with a gem crown and frost wings.",
+   "files": {
+    "fbx": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/original/Facetfox/Facetfox.fbx",
+    "atlasBase": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/original/Facetfox/Facetfox_Base.png",
+    "atlasShiny": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/original/Facetfox/Facetfox_Shiny.png",
+    "atlasGold": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/original/Facetfox/Facetfox_Gold.png",
+    "addonsJson": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/original/Facetfox/Facetfox_roblox.json"
+   },
+   "route": "fbx"
+  },
+  {
+   "id": "Boltcub",
+   "displayName": "Boltcub",
+   "source": "original",
+   "islandSuggestion": "Storm",
+   "raritySuggestion": "Rare",
+   "movement": "Walk",
+   "petTrait": "Paint",
+   "animations": [
+    "Idle",
+    "Walk",
+    "Run",
+    "Eat",
+    "Celebrate",
+    "Spawn"
+   ],
+   "evolvesFrom": null,
+   "fuseTier": null,
+   "brief": "Thunderhead mascot: a storm-silver kitten with a little thundercloud cap and a lightning-bolt tail.",
+   "files": {
+    "fbx": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/original/Boltcub/Boltcub.fbx",
+    "atlasBase": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/original/Boltcub/Boltcub_Base.png",
+    "atlasShiny": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/original/Boltcub/Boltcub_Shiny.png",
+    "atlasGold": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/original/Boltcub/Boltcub_Gold.png",
+    "addonsJson": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/original/Boltcub/Boltcub_roblox.json"
+   },
+   "route": "fbx"
+  },
+  {
+   "id": "Duskfin",
+   "displayName": "Duskfin",
+   "source": "pack:GhostShark",
+   "islandSuggestion": "Storm",
+   "raritySuggestion": "Rare",
+   "movement": "Fly",
+   "petTrait": "Speed",
+   "animations": [
+    "Idle",
+    "Walk",
+    "Run",
+    "Eat",
+    "Celebrate",
+    "Spawn"
+   ],
+   "evolvesFrom": null,
+   "fuseTier": null,
+   "brief": "Pale storm shark with lightning seams down its sides and a sparking fin tip (Rare).",
+   "files": {
+    "fbx": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/pass4/Duskfin/Duskfin.fbx",
+    "atlasBase": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/pass4/Duskfin/Duskfin_Base.png",
+    "atlasShiny": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/pass4/Duskfin/Duskfin_Shiny.png",
+    "atlasGold": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/pass4/Duskfin/Duskfin_Gold.png",
+    "addonsJson": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/pass4/Duskfin/Duskfin_roblox.json"
+   },
+   "route": "packTemplate+atlas",
+   "suggestedTemplateScale": 1.1111
+  },
+  {
+   "id": "Squallwing",
+   "displayName": "Squallwing",
+   "source": "pack:Pteranodon",
+   "islandSuggestion": "Storm",
+   "raritySuggestion": "Rare",
+   "movement": "Fly",
+   "petTrait": "Reach",
+   "animations": [
+    "Idle",
+    "Walk",
+    "Run",
+    "Eat",
+    "Celebrate",
+    "Spawn"
+   ],
+   "evolvesFrom": null,
+   "fuseTier": null,
+   "brief": "Silver sky pterosaur with teal wing tips and a crest that crackles yellow (Rare).",
+   "files": {
+    "fbx": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/pass4/Squallwing/Squallwing.fbx",
+    "atlasBase": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/pass4/Squallwing/Squallwing_Base.png",
+    "atlasShiny": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/pass4/Squallwing/Squallwing_Shiny.png",
+    "atlasGold": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/pass4/Squallwing/Squallwing_Gold.png",
+    "addonsJson": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/pass4/Squallwing/Squallwing_roblox.json"
+   },
+   "route": "packTemplate+atlas",
+   "suggestedTemplateScale": 0.6898
+  },
+  {
+   "id": "Boltclub",
+   "displayName": "Boltclub",
+   "source": "pack:Ankylosaurus",
+   "islandSuggestion": "Storm",
+   "raritySuggestion": "Epic",
+   "movement": "Walk",
+   "petTrait": "Coins",
+   "animations": [
+    "Idle",
+    "Walk",
+    "Run",
+    "Eat",
+    "Celebrate",
+    "Spawn"
+   ],
+   "evolvesFrom": null,
+   "fuseTier": null,
+   "brief": "Armoured storm ankylosaur whose plates and tail club crackle with yellow lightning (Epic).",
+   "files": {
+    "fbx": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/pass4/Boltclub/Boltclub.fbx",
+    "atlasBase": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/pass4/Boltclub/Boltclub_Base.png",
+    "atlasShiny": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/pass4/Boltclub/Boltclub_Shiny.png",
+    "atlasGold": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/pass4/Boltclub/Boltclub_Gold.png",
+    "addonsJson": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/pass4/Boltclub/Boltclub_roblox.json"
+   },
+   "route": "packTemplate+atlas",
+   "suggestedTemplateScale": 1.3514
+  },
+  {
+   "id": "Sparkfrill",
+   "displayName": "Sparkfrill",
+   "source": "pack:Dilophosaurus",
+   "islandSuggestion": "Storm",
+   "raritySuggestion": "Epic",
+   "movement": "Walk",
+   "petTrait": "Paint",
+   "animations": [
+    "Idle",
+    "Walk",
+    "Run",
+    "Eat",
+    "Celebrate",
+    "Spawn"
+   ],
+   "evolvesFrom": null,
+   "fuseTier": null,
+   "brief": "Pale teal crested dino ringed by spark fireflies; its crests glow and the spine pulses (Epic).",
+   "files": {
+    "fbx": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/pass4/Sparkfrill/Sparkfrill.fbx",
+    "atlasBase": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/pass4/Sparkfrill/Sparkfrill_Base.png",
+    "atlasShiny": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/pass4/Sparkfrill/Sparkfrill_Shiny.png",
+    "atlasGold": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/pass4/Sparkfrill/Sparkfrill_Gold.png",
+    "addonsJson": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/pass4/Sparkfrill/Sparkfrill_roblox.json"
+   },
+   "route": "packTemplate+atlas",
+   "suggestedTemplateScale": 0.8772
+  },
+  {
+   "id": "Thunderbeak",
+   "displayName": "Thunderbeak",
+   "source": "pack:TerrorBird",
+   "islandSuggestion": "Storm",
+   "raritySuggestion": "Epic",
+   "movement": "Walk",
+   "petTrait": "Speed",
+   "animations": [
+    "Idle",
+    "Walk",
+    "Run",
+    "Eat",
+    "Celebrate",
+    "Spawn"
+   ],
+   "evolvesFrom": null,
+   "fuseTier": null,
+   "brief": "Storm-silver runner bird with a bolt crest; lightning flickers along its back (Epic).",
+   "files": {
+    "fbx": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/pass4/Thunderbeak/Thunderbeak.fbx",
+    "atlasBase": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/pass4/Thunderbeak/Thunderbeak_Base.png",
+    "atlasShiny": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/pass4/Thunderbeak/Thunderbeak_Shiny.png",
+    "atlasGold": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/pass4/Thunderbeak/Thunderbeak_Gold.png",
+    "addonsJson": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/pass4/Thunderbeak/Thunderbeak_roblox.json"
+   },
+   "route": "packTemplate+atlas",
+   "suggestedTemplateScale": 0.8196
+  },
+  {
+   "id": "Thunderhammer",
+   "displayName": "Thunderhammer",
+   "source": "pack:Hammerhead",
+   "islandSuggestion": "Storm",
+   "raritySuggestion": "Epic",
+   "movement": "Fly",
+   "petTrait": "Reach",
+   "animations": [
+    "Idle",
+    "Walk",
+    "Run",
+    "Eat",
+    "Celebrate",
+    "Spawn"
+   ],
+   "evolvesFrom": null,
+   "fuseTier": null,
+   "brief": "Storm-blue sky hammerhead with cloud stripes and a storm chain that glows (Epic).",
+   "files": {
+    "fbx": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/pass4/Thunderhammer/Thunderhammer.fbx",
+    "atlasBase": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/pass4/Thunderhammer/Thunderhammer_Base.png",
+    "atlasShiny": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/pass4/Thunderhammer/Thunderhammer_Shiny.png",
+    "atlasGold": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/pass4/Thunderhammer/Thunderhammer_Gold.png",
+    "addonsJson": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/pass4/Thunderhammer/Thunderhammer_roblox.json"
+   },
+   "route": "packTemplate+atlas",
+   "suggestedTemplateScale": 0.8621
+  },
+  {
+   "id": "Stormsail",
+   "displayName": "Stormsail",
+   "source": "pack:Spinosaurus",
+   "islandSuggestion": "Storm",
+   "raritySuggestion": "Legendary",
+   "movement": "Walk",
+   "petTrait": "Paint",
+   "animations": [
+    "Idle",
+    "Walk",
+    "Run",
+    "Eat",
+    "Celebrate",
+    "Spawn"
+   ],
+   "evolvesFrom": null,
+   "fuseTier": null,
+   "brief": "Silver spinosaur with a teal storm sail edged in lightning, a thunder halo and storm aura (Legendary).",
+   "files": {
+    "fbx": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/pass4/Stormsail/Stormsail.fbx",
+    "atlasBase": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/pass4/Stormsail/Stormsail_Base.png",
+    "atlasShiny": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/pass4/Stormsail/Stormsail_Shiny.png",
+    "atlasGold": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/pass4/Stormsail/Stormsail_Gold.png",
+    "addonsJson": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/pass4/Stormsail/Stormsail_roblox.json"
+   },
+   "route": "packTemplate+atlas",
+   "suggestedTemplateScale": 1.1492,
+   "aura": true
+  },
+  {
+   "id": "Tempestacle",
+   "displayName": "Tempestacle",
+   "source": "pack:Mosasaurus",
+   "islandSuggestion": "Storm",
+   "raritySuggestion": "Legendary",
+   "movement": "Fly",
+   "petTrait": "Luck",
+   "animations": [
+    "Idle",
+    "Walk",
+    "Run",
+    "Eat",
+    "Celebrate",
+    "Spawn"
+   ],
+   "evolvesFrom": null,
+   "fuseTier": null,
+   "brief": "Sky mosasaur striped with lightning, wearing a thunder halo; storm aura (Legendary).",
+   "files": {
+    "fbx": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/pass4/Tempestacle/Tempestacle.fbx",
+    "atlasBase": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/pass4/Tempestacle/Tempestacle_Base.png",
+    "atlasShiny": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/pass4/Tempestacle/Tempestacle_Shiny.png",
+    "atlasGold": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/pass4/Tempestacle/Tempestacle_Gold.png",
+    "addonsJson": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/pass4/Tempestacle/Tempestacle_roblox.json"
+   },
+   "route": "packTemplate+atlas",
+   "suggestedTemplateScale": 1.3846,
+   "aura": true
+  },
+  {
+   "id": "Thunderjaw",
+   "displayName": "Thunderjaw",
+   "source": "pack:TRex",
+   "islandSuggestion": "Storm",
+   "raritySuggestion": "Legendary",
+   "movement": "Walk",
+   "petTrait": "Coins",
+   "animations": [
+    "Idle",
+    "Walk",
+    "Run",
+    "Eat",
+    "Celebrate",
+    "Spawn"
+   ],
+   "evolvesFrom": null,
+   "fuseTier": null,
+   "brief": "Chunky storm-silver T-rex with cloud wings and a lightning crown; storm aura (Legendary).",
+   "files": {
+    "fbx": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/pass4/Thunderjaw/Thunderjaw.fbx",
+    "atlasBase": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/pass4/Thunderjaw/Thunderjaw_Base.png",
+    "atlasShiny": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/pass4/Thunderjaw/Thunderjaw_Shiny.png",
+    "atlasGold": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/pass4/Thunderjaw/Thunderjaw_Gold.png",
+    "addonsJson": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/pass4/Thunderjaw/Thunderjaw_roblox.json"
+   },
+   "route": "packTemplate+atlas",
+   "suggestedTemplateScale": 1.125,
+   "aura": true
+  },
+  {
+   "id": "Voltjaw",
+   "displayName": "Voltjaw",
+   "source": "pack:Megalodon",
+   "islandSuggestion": "Storm",
+   "raritySuggestion": "Legendary",
+   "movement": "Fly",
+   "petTrait": "Paint",
+   "animations": [
+    "Idle",
+    "Walk",
+    "Run",
+    "Eat",
+    "Celebrate",
+    "Spawn"
+   ],
+   "evolvesFrom": null,
+   "fuseTier": null,
+   "brief": "Storm-cloud megalodon with a lightning crown and cloud wings, flies in a storm aura (Legendary).",
+   "files": {
+    "fbx": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/pass4/Voltjaw/Voltjaw.fbx",
+    "atlasBase": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/pass4/Voltjaw/Voltjaw_Base.png",
+    "atlasShiny": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/pass4/Voltjaw/Voltjaw_Shiny.png",
+    "atlasGold": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/pass4/Voltjaw/Voltjaw_Gold.png",
+    "addonsJson": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/pass4/Voltjaw/Voltjaw_roblox.json"
+   },
+   "route": "packTemplate+atlas",
+   "suggestedTemplateScale": 1.2,
+   "aura": true
+  },
+  {
+   "id": "Boltking",
+   "displayName": "Boltking",
+   "source": "original",
+   "islandSuggestion": "Storm",
+   "raritySuggestion": "Rare",
+   "movement": "Walk",
+   "petTrait": "Paint",
+   "animations": [
+    "Idle",
+    "Walk",
+    "Run",
+    "Eat",
+    "Celebrate",
+    "Spawn"
+   ],
+   "evolvesFrom": "Boltcub",
+   "fuseTier": 2,
+   "brief": "Boltcub evolved: a bigger storm lion cub with a rolling cloud mane, bolt crown and cloud wings.",
+   "files": {
+    "fbx": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/original/Boltking/Boltking.fbx",
+    "atlasBase": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/original/Boltking/Boltking_Base.png",
+    "atlasShiny": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/original/Boltking/Boltking_Shiny.png",
+    "atlasGold": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/original/Boltking/Boltking_Gold.png",
+    "addonsJson": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/original/Boltking/Boltking_roblox.json"
+   },
+   "route": "fbx"
+  },
+  {
+   "id": "Fortunepaw",
+   "displayName": "Fortune Paw",
+   "source": "pack:LuckyCat",
+   "islandSuggestion": "Hub",
+   "raritySuggestion": "Epic",
+   "movement": "Walk",
+   "petTrait": "Coins",
+   "animations": [
+    "Idle",
+    "Walk",
+    "Run",
+    "Eat",
+    "Celebrate",
+    "Spawn"
+   ],
+   "evolvesFrom": null,
+   "fuseTier": null,
+   "brief": "Cream beckoning cat on a pink cushion holding a paint coin; suggested daily-reward or event pet (Epic).",
+   "files": {
+    "fbx": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/pass4/Fortunepaw/Fortunepaw.fbx",
+    "atlasBase": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/pass4/Fortunepaw/Fortunepaw_Base.png",
+    "atlasShiny": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/pass4/Fortunepaw/Fortunepaw_Shiny.png",
+    "atlasGold": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/pass4/Fortunepaw/Fortunepaw_Gold.png",
+    "addonsJson": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/pass4/Fortunepaw/Fortunepaw_roblox.json"
+   },
+   "route": "packTemplate+atlas",
+   "suggestedTemplateScale": 0.98
+  }
+ ],
+ "fuseTiers": [
+  {
+   "id": "EmberbrushT2",
+   "livePet": "Emberbrush",
+   "tier": 2,
+   "scaleMultiplier": 1.15,
+   "addOnParts": 8,
+   "aura": false,
+   "addonsJson": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/pass4/fuse/EmberbrushT2_roblox.json"
+  },
+  {
+   "id": "EmberbrushT3",
+   "livePet": "Emberbrush",
+   "tier": 3,
+   "scaleMultiplier": 1.3,
+   "addOnParts": 22,
+   "aura": true,
+   "addonsJson": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/pass4/fuse/EmberbrushT3_roblox.json"
+  },
+  {
+   "id": "GlimmerhornT2",
+   "livePet": "Glimmerhorn",
+   "tier": 2,
+   "scaleMultiplier": 1.15,
+   "addOnParts": 8,
+   "aura": false,
+   "addonsJson": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/pass4/fuse/GlimmerhornT2_roblox.json"
+  },
+  {
+   "id": "GlimmerhornT3",
+   "livePet": "Glimmerhorn",
+   "tier": 3,
+   "scaleMultiplier": 1.3,
+   "addOnParts": 22,
+   "aura": true,
+   "addonsJson": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/pass4/fuse/GlimmerhornT3_roblox.json"
+  },
+  {
+   "id": "GlintpipT2",
+   "livePet": "Glintpip",
+   "tier": 2,
+   "scaleMultiplier": 1.15,
+   "addOnParts": 8,
+   "aura": false,
+   "addonsJson": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/pass4/fuse/GlintpipT2_roblox.json"
+  },
+  {
+   "id": "GlintpipT3",
+   "livePet": "Glintpip",
+   "tier": 3,
+   "scaleMultiplier": 1.3,
+   "addOnParts": 22,
+   "aura": true,
+   "addonsJson": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/pass4/fuse/GlintpipT3_roblox.json"
+  },
+  {
+   "id": "PuffBunT2",
+   "livePet": "PuffBun",
+   "tier": 2,
+   "scaleMultiplier": 1.15,
+   "addOnParts": 6,
+   "aura": false,
+   "addonsJson": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/pass4/fuse/PuffBunT2_roblox.json"
+  },
+  {
+   "id": "PuffBunT3",
+   "livePet": "PuffBun",
+   "tier": 3,
+   "scaleMultiplier": 1.3,
+   "addOnParts": 22,
+   "aura": true,
+   "addonsJson": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/pass4/fuse/PuffBunT3_roblox.json"
+  },
+  {
+   "id": "SugarflickT2",
+   "livePet": "Sugarflick",
+   "tier": 2,
+   "scaleMultiplier": 1.15,
+   "addOnParts": 8,
+   "aura": false,
+   "addonsJson": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/pass4/fuse/SugarflickT2_roblox.json"
+  },
+  {
+   "id": "SugarflickT3",
+   "livePet": "Sugarflick",
+   "tier": 3,
+   "scaleMultiplier": 1.3,
+   "addOnParts": 22,
+   "aura": true,
+   "addonsJson": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/pass4/fuse/SugarflickT3_roblox.json"
+  },
+  {
+   "id": "ThunderpawT2",
+   "livePet": "Thunderpaw",
+   "tier": 2,
+   "scaleMultiplier": 1.15,
+   "addOnParts": 8,
+   "aura": false,
+   "addonsJson": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/pass4/fuse/ThunderpawT2_roblox.json"
+  },
+  {
+   "id": "ThunderpawT3",
+   "livePet": "Thunderpaw",
+   "tier": 3,
+   "scaleMultiplier": 1.3,
+   "addOnParts": 22,
+   "aura": true,
+   "addonsJson": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/pass4/fuse/ThunderpawT3_roblox.json"
+  }
+ ]
+}

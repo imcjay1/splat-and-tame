@@ -45,6 +45,11 @@ local ArtReady = require(script.Parent.ArtReady)
 local AlphaLogic = require(script.Parent.AlphaLogic)
 local StageHooks = require(script.Parent.StageHooks)
 local StageActivity = require(script.Parent.StageActivity)
+local CombatMath = require(script.Parent.CombatMath)
+local EvasionLogic = require(script.Parent.EvasionLogic)
+local CombatService = require(script.Parent.CombatService)
+local CombatNet = require(script.Parent.CombatNet)
+local Combat = require(Shared:WaitForChild("Config"):WaitForChild("Combat")) :: any
 
 local A = World.CreatureAttributes
 local ECON = Config.Economy
@@ -58,11 +63,16 @@ local WORLD_SERVICE_RETRY = 5 -- seconds between looks for WorldService until it
 -------------------------------------------------------------------------------- tuning
 local UPDATE_BUCKETS = 3 -- each creature moves every 3rd frame (about 20 Hz at 60 fps)
 local GROUND_RAY_EVERY = 0.35 -- seconds between ground checks per creature
-local MAX_ORIGIN_OFFSET = 12 -- studs from the character root (contract)
-local AIM_CONE_DEG = 6 -- contract
-local RANGE_SLACK = 2 -- studs of latency tolerance
-local COOLDOWN_TOLERANCE = 0.12 -- seconds of burst allowance
-local TARGET_SPEED_SLACK = 0.25 -- seconds of creature movement added to the aim cone
+local MAX_ORIGIN_OFFSET = Combat.validation.maxOriginOffset -- studs from the character root (contract, 12)
+local VALID = Combat.validation
+local AIM_CONE_DEG = VALID.coneDeg -- contract (6)
+local RANGE_SLACK = VALID.rangeSlack -- studs of latency tolerance
+local COOLDOWN_TOLERANCE = VALID.cooldownTolerance -- seconds of burst allowance
+local TARGET_SPEED_SLACK = VALID.speedSlackSeconds -- seconds of creature movement added to the aim cone
+local HISTORY_CAP = math.max(2, math.ceil(VALID.maxRewindSeconds * VALID.historyHz) + 2)
+local HISTORY_EVERY = 1 / VALID.historyHz
+local EV = Combat.evasion
+local HP = Combat.hp
 local RESERVED_SPEED_MUL = 0.5 -- first-tame Common is slow
 local LURE_LIFETIME = 120
 local PITY_LIFETIME = 180
@@ -149,6 +159,17 @@ type Live = {
 	path: { PathLogic.Point }?, -- flock flight path
 	walker: PathLogic.Walker?,
 	pathSpeed: number,
+	-- combat (pass 4)
+	maxHp: number, -- hits at damage 1 (same number as hitsNeeded; hitsNeeded kept for older readers)
+	ev: EvasionLogic.State,
+	evCfg: any, -- Combat.evasion.tiers[ev.tier]
+	hist: { CombatMath.Sample }, -- aim-point history for lag compensation (os.clock times)
+	nextHistAt: number,
+	lastHitAt: number,
+	evMode: string, -- mirrors the Evade attribute
+	slowUntil: number, -- Flee Slow (stat tree): movement x slowFactor until then
+	slowFactor: number,
+	paintHold: number, -- Paint Hold of the last player to hit it (slower fade)
 }
 
 type Flight = { model: Model, root: BasePart, pivotToRoot: CFrame, rot: CFrame, p0: Vector3, p1: Vector3, p2: Vector3, t0: number, dur: number }
@@ -546,8 +567,24 @@ local function spawnCreature(o: SpawnOpts): Live?
 		x, y, z = PathLogic.advance(walker :: PathLogic.Walker, o.path, rand() * 40)
 	end
 
+	-- combat health (Combat.hp): base hits x rarity and species multipliers x stage toughness, x3 for an
+	-- Alpha, x0.5 for a flock member; the reserved first tame is a fixed, quick number
+	local firstTame = o.reservedFor ~= 0 and o.source == "FirstTame"
+	local hp = if firstTame
+		then HP.firstTameHits
+		else StageRolls.hitsNeeded(
+			CombatMath.maxHp(rarityDef.hitsToTame, o.def.rarity, o.def.id, 1, 1, 1, HP),
+			o.toughness or 1, o.alpha == true, o.isFlock,
+			AlphaLogic.hitsMultiplier(ALPHA), FLOCK.hitsMultiplier
+		)
+	local tier = EvasionLogic.resolveTier(EV, o.def.rarity, o.islandId, o.def.id, o.alpha == true, o.isFlock, firstTame)
+	local tierCfg = EV.tiers[tier] or EV.tiers[0]
+
 	local uid = nextUid()
 	model:SetAttribute(A.Uid, uid)
+	model:SetAttribute("MaxHp", hp)
+	model:SetAttribute("EvasionTier", tier)
+	model:SetAttribute("Evade", "None")
 	model:SetAttribute(A.CreatureId, o.def.id)
 	model:SetAttribute(A.Rarity, o.def.rarity)
 	model:SetAttribute(A.Paint, 0)
@@ -598,7 +635,7 @@ local function spawnCreature(o: SpawnOpts): Live?
 		st = st,
 		params = {
 			walkSpeed = o.def.walkSpeed * o.speedMul,
-			fleeSpeed = if o.reservedFor ~= 0 and o.source == "FirstTame" then 0 else o.def.fleeSpeed,
+			fleeSpeed = if firstTame then 0 else EvasionLogic.fleeSpeed(o.def.fleeSpeed, tierCfg),
 			fleeRadius = o.def.fleeRadius,
 			margin = margin,
 			turnRate = 5,
@@ -606,11 +643,7 @@ local function spawnCreature(o: SpawnOpts): Live?
 		zones = o.zones,
 		paint = 0,
 		painters = {},
-		-- base hits x stage toughness, x3 for an Alpha, x0.5 for a flock member (legacy: toughness 1)
-		hitsNeeded = StageRolls.hitsNeeded(
-			rarityDef.hitsToTame, o.toughness or 1, o.alpha == true, o.isFlock,
-			AlphaLogic.hitsMultiplier(ALPHA), FLOCK.hitsMultiplier
-		),
+		hitsNeeded = hp,
 		footOffset = prepared.footOffset,
 		centreOffset = prepared.centreOffset,
 		radius = prepared.radius,
@@ -632,6 +665,16 @@ local function spawnCreature(o: SpawnOpts): Live?
 		path = o.path,
 		walker = walker,
 		pathSpeed = o.pathSpeed or FLOCK_SPEED,
+		maxHp = hp,
+		ev = EvasionLogic.newState(tier),
+		evCfg = tierCfg,
+		hist = {},
+		nextHistAt = 0,
+		lastHitAt = -math.huge,
+		evMode = "None",
+		slowUntil = -math.huge,
+		slowFactor = 1,
+		paintHold = 0,
 	}
 	CollectionService:AddTag(model, World.Tags.LiveCreature)
 	addLive(live)
@@ -1500,19 +1543,10 @@ local function missPoint(origin: Vector3, dir: Vector3, range: number): Vector3
 	return if r then r.Position else origin + dir * range
 end
 
--- Blaster range with the Reach pet buff. DataService.getPetBuffs may not exist yet (Economy), so it is
--- looked up and called defensively; a missing or failing call means no buff. The server computes this
--- itself: the client's own range figure is never trusted.
+-- Blaster range (upgrade, Reach pet buff and any stat provider), computed on the server: the client's
+-- own range figure is never trusted.
 local function rangeFor(player: Player): number
-	local base = DataService.getUpgradeValue(player, "BlasterRange")
-	local f = (DataService :: any).getPetBuffs
-	if type(f) ~= "function" then
-		return base
-	end
-	local ok, buffs = pcall(f, player)
-	local reach = if ok and type(buffs) == "table" and type(buffs.Reach) == "number" then buffs.Reach else 0
-	local caps = Config.Pets and Config.Pets.caps
-	return ShotMath.effectiveRange(base, reach, if caps and caps.Reach then caps.Reach else 0.3)
+	return CombatService.getStats(player).range
 end
 
 -- May this player tag this creature? A stage creature needs its stage unlocked (Economy's
@@ -1536,7 +1570,128 @@ local function canTag(player: Player, live: Live, cache: { [string]: boolean }?)
 	return DataService.isIslandUnlocked(player, live.islandId)
 end
 
-local function onFireShot(player: Player, origin: Vector3, direction: Vector3, targetUid: string?, _clientTime: number)
+-------------------------------------------------------------------------------- damage pipeline
+local petNextAt: { [Player]: number } = {}
+
+-- Warn stage-mates on higher islands (Combat.evasion.flockAlertRadius): they turn wary and scatter.
+local function flockAlert(live: Live, tx: number, tz: number)
+	local radius = EV.flockAlertRadius[live.islandId] or 0
+	if radius <= 0 or live.isFlock then
+		return
+	end
+	local others: { { x: number, z: number } } = {}
+	local refs: { Live } = {}
+	for _, l in liveList do
+		if l ~= live and not l.tamed and not l.path and l.stageId == live.stageId and l.ev.tier > 0 and not EvasionLogic.isWary(l.ev, os.clock()) then
+			table.insert(others, { x = l.st.x, z = l.st.z })
+			table.insert(refs, l)
+		end
+	end
+	local d = EV.flockAlertDelay
+	for _, i in EvasionLogic.flockPick(live.st.x, live.st.z, others, radius, EV.flockAlertMax) do
+		local l = refs[i]
+		task.delay(d[1] + (d[2] - d[1]) * rand(), function()
+			if liveByUid[l.uid] == l and not l.tamed then
+				EvasionLogic.alert(l.ev, l.evCfg, os.clock(), tx, tz, rand)
+			end
+		end)
+	end
+end
+
+-- The one place paint lands on a wild creature (blaster, Auto Tag, pets). fromPos: where the attack came
+-- from. Returns the paint drops shown, the new paint and whether this hit tamed it.
+local function damageCreature(player: Player, live: Live, damage: number, crit: boolean, kind: string, fromPos: Vector3?, ts: CombatMath.TargetStats?): (number, number, boolean)
+	local now = os.clock()
+	if kind ~= "splash" then
+		-- Tame Power (Rare and above) and Alpha Damage from the stat tree
+		local rank = (Config.RarityById[live.speciesRarity] or { rank = 1 }).rank
+		damage = CombatMath.targetDamage(damage, ts, rank, live.alpha, Combat.blaster.tamePowerMinRank)
+	end
+	if ts then
+		live.paintHold = ts.paintHold
+		if ts.fleeSlow > 0 then
+			live.slowUntil = now + Combat.blaster.slowSeconds
+			live.slowFactor = CombatMath.slowFactor(ts.fleeSlow)
+		end
+	end
+	local paint, added, done = CombatMath.applyDamage(live.paint, damage, live.maxHp)
+	local first = next(live.painters) == nil
+	live.painters[player.UserId] = (live.painters[player.UserId] or 0) + added
+	live.paint = paint
+	live.lastHitAt = now
+	live.model:SetAttribute(A.Paint, paint)
+	live.model:SetAttribute(A.PaintedBy, ShotMath.topPainter(live.painters))
+	if first then
+		Events.server:emit(Events.Names.CreaturePainted, { player = player, uid = live.uid, paint = paint })
+	end
+	if not done and not live.path then
+		local fx, fz = live.st.x, live.st.z
+		if fromPos then
+			fx, fz = fromPos.X, fromPos.Z
+		end
+		local ax, az = live.st.x - fx, live.st.z - fz
+		EvasionLogic.knock(live.ev, now, ax, az, if crit then EV.critKnockbackStuds else EV.knockbackStuds, EV.knockbackSeconds)
+		if kind ~= "pet" or Combat.pets.alertsCreature then
+			local wasWary = EvasionLogic.isWary(live.ev, now)
+			EvasionLogic.alert(live.ev, live.evCfg, now, fx, fz, rand)
+			if not wasWary then
+				flockAlert(live, fx, fz)
+			end
+		end
+		EvasionLogic.onDamaged(live.ev, live.evCfg, now, paint, ax, az, math.max(live.params.walkSpeed, live.params.fleeSpeed))
+	end
+	local drops = CombatMath.drops(damage, HP.dropsPerHp)
+	CombatService._emitDamaged({
+		player = player, uid = live.uid, creatureId = live.def.id, rarity = live.speciesRarity,
+		kind = kind, damage = damage, crit = crit, paint = paint, tamed = done,
+	})
+	if done then
+		tame(player, live) -- the player who lands the finishing hit gets the tame
+	end
+	return drops, paint, done
+end
+
+-- Line of sight with tolerance: clear when any probe (aim point raised or lowered by a share of the
+-- body radius) is clear, so a creature half behind a fence or a bump in the ground can still be hit.
+local function losClear(origin: Vector3, target: Vector3, radius: number): boolean
+	local probes: { boolean } = {}
+	for _, k in VALID.losProbes do
+		table.insert(probes, blocked(origin, target + Vector3.new(0, radius * k, 0)))
+		if not probes[#probes] then
+			return true
+		end
+	end
+	return CombatMath.losClear(probes)
+end
+
+-- Splash (stat tree): a share of a blaster hit also paints up to splashMax other creatures near the hit.
+local function splashFrom(player: Player, source: Live, at: Vector3, amount: number, ts: CombatMath.TargetStats)
+	if amount <= 0 then
+		return
+	end
+	local pts: { { x: number, y: number, z: number } } = {}
+	local refs: { Live } = {}
+	local r = Combat.blaster.splashRadius
+	for _, l in liveList do
+		if l ~= source and not l.tamed and l.model:GetAttribute("Revealed") ~= true
+			and (l.reservedFor == 0 or l.reservedFor == player.UserId) then
+			local p = aimPoint(l)
+			if math.abs(p.X - at.X) <= r and math.abs(p.Z - at.Z) <= r then
+				table.insert(pts, { x = p.X, y = p.Y, z = p.Z })
+				table.insert(refs, l)
+			end
+		end
+	end
+	local gate: { [string]: boolean } = {}
+	for _, i in CombatMath.splashTargets(at.X, at.Y, at.Z, pts, r, Combat.blaster.splashMax) do
+		local l = refs[i]
+		if liveByUid[l.uid] == l and not l.tamed and canTag(player, l, gate) then
+			damageCreature(player, l, amount, false, "splash", at, ts)
+		end
+	end
+end
+
+local function onFireShot(player: Player, origin: Vector3, direction: Vector3, targetUid: string?, clientTime: number)
 	if not isAlive(player) then
 		return
 	end
@@ -1545,7 +1700,7 @@ local function onFireShot(player: Player, origin: Vector3, direction: Vector3, t
 	if not root or not data then
 		return
 	end
-	if direction.Magnitude < 1e-3 then
+	if direction.Magnitude < 1e-3 or direction.Magnitude ~= direction.Magnitude then
 		return
 	end
 	local dir = direction.Unit
@@ -1555,7 +1710,8 @@ local function onFireShot(player: Player, origin: Vector3, direction: Vector3, t
 		state = { tat = 0 }
 		shooters[player] = state
 	end
-	local interval = ShotMath.intervalFor(DataService.getUpgradeValue(player, "FireRate"))
+	local stats = CombatService.getStats(player)
+	local interval = ShotMath.intervalFor(stats.fireRate)
 	local okCd, tat = ShotMath.cooldownStep(state.tat, os.clock(), interval, COOLDOWN_TOLERANCE)
 	if not okCd then
 		return
@@ -1563,75 +1719,177 @@ local function onFireShot(player: Player, origin: Vector3, direction: Vector3, t
 	state.tat = tat
 
 	buildLosFilter()
-	local range = rangeFor(player)
+	local range = stats.range
 	local colour = paintColourOf(player)
 	local live: Live? = if targetUid then liveByUid[targetUid] else nil
 
-	local function miss()
+	local function miss(result: string?)
 		DataService.recordShot(player, false)
 		Events.server:emit(Events.Names.ShotFired, { player = player, hit = false, targetUid = targetUid })
 		local to = missPoint(origin, dir, range)
 		Net.fireAllExcept("ShotFx", player, player.UserId, origin, to, colour, false)
+		if result and targetUid then
+			CombatNet.shotResult(player, targetUid, result, 0, if live then live.paint else 0, false)
+		end
 	end
 
 	if not live or live.tamed then
 		-- no claimed target, or it has just been tamed by someone else: a plain miss
 		if (origin - root.Position).Magnitude <= MAX_ORIGIN_OFFSET then
-			miss()
+			miss(if targetUid then "Miss" else nil)
 		end
 		return
 	end
-
 	local target = aimPoint(live)
-	local speed = if live.path then live.pathSpeed else live.params.walkSpeed
-	local reason = ShotMath.validate({
+
+	-- lag compensation: the creature now plus its recent positions back to the client's fire time
+	local nowClock = os.clock()
+	local claimed = nowClock - math.clamp(serverNow() - (if type(clientTime) == "number" then clientTime else serverNow()), 0, VALID.maxRewindSeconds)
+	local cands = CombatMath.rewindCandidates(live.hist, nowClock, claimed, VALID.maxRewindSeconds, { t = nowClock, x = target.X, y = target.Y, z = target.Z })
+	local speed = if live.path then live.pathSpeed else math.max(live.params.walkSpeed, live.params.fleeSpeed)
+	local reason, idx = CombatMath.validateRewound({
 		ox = origin.X, oy = origin.Y, oz = origin.Z,
 		rx = root.Position.X, ry = root.Position.Y, rz = root.Position.Z,
 		dx = dir.X, dy = dir.Y, dz = dir.Z,
-		tx = target.X, ty = target.Y, tz = target.Z,
 		radius = live.radius + speed * TARGET_SPEED_SLACK,
 		range = range,
 		coneDeg = AIM_CONE_DEG,
 		maxOriginOffset = MAX_ORIGIN_OFFSET,
 		rangeSlack = RANGE_SLACK,
-	})
+	}, cands)
 	if reason == "OriginTooFar" or reason == "BadDirection" then
 		return -- cannot be an honest shot, record nothing
 	end
 	if reason ~= nil then
-		miss()
+		miss("Miss")
 		return
 	end
 	if live.reservedFor ~= 0 and live.reservedFor ~= player.UserId then
-		miss()
+		miss("Miss")
 		return
 	end
 	if not canTag(player, live) then
-		miss()
+		miss("Miss")
 		return
 	end
-	if blocked(origin, target) then
-		miss()
+	local matched = cands[idx or 1]
+	local matchedPos = Vector3.new(matched.x, matched.y, matched.z)
+	if not losClear(origin, target, live.radius) and not losClear(origin, matchedPos, live.radius) then
+		miss("Miss")
 		return
 	end
 
-	-- a valid hit
+	-- the glob flies: the hit lands after the same travel time the client draws, and a nimble creature
+	-- may dash out of the way before then
+	local dist = (target - origin).Magnitude
+	local travel = CombatMath.travelTime(dist, Combat.blaster.projectileSpeed, Combat.blaster.maxTravelSeconds)
+	local dodged = false
+	if not live.path then
+		local ts = stats.target
+		dodged = EvasionLogic.onShotIncoming(live.ev, live.evCfg, nowClock, nowClock + travel, live.st.x, live.st.z, dir.X, dir.Z, rand,
+			if ts then CombatMath.dodgeFactor(ts.dodgeDown) else 1)
+		local wasWary = EvasionLogic.isWary(live.ev, nowClock)
+		EvasionLogic.alert(live.ev, live.evCfg, nowClock, root.Position.X, root.Position.Z, rand)
+		if not wasWary then
+			flockAlert(live, root.Position.X, root.Position.Z)
+		end
+	end
+	if dodged then
+		live.model:SetAttribute("DodgeAt", serverNow())
+		miss("Dodged")
+		return
+	end
+
 	DataService.recordShot(player, true)
 	Events.server:emit(Events.Names.ShotFired, { player = player, hit = true, targetUid = live.uid })
 	Net.fireAllExcept("ShotFx", player, player.UserId, origin, target, colour, true)
+	local damage, crit = CombatMath.rollDamage(stats, rand())
+	local hitLive = live
+	task.delay(travel, function()
+		if liveByUid[hitLive.uid] ~= hitLive or hitLive.tamed or not player.Parent then
+			CombatNet.shotResult(player, hitLive.uid, "Miss", 0, hitLive.paint, false)
+			return
+		end
+		local hitAt = aimPoint(hitLive)
+		local drops, paint, done = damageCreature(player, hitLive, damage, crit, "blaster", root.Position, stats.target)
+		local ts = stats.target
+		if ts and ts.splash > 0 then
+			splashFrom(player, hitLive, hitAt, damage * ts.splash, ts)
+		end
+		CombatNet.shotResult(player, hitLive.uid, if done then "Tamed" elseif crit then "Crit" else "Hit", drops, paint, crit)
+	end)
+end
 
-	local perHit = ShotMath.paintPerHit(DataService.getUpgradeValue(player, "PaintStrength"), live.hitsNeeded, 1)
-	local first = next(live.painters) == nil
-	live.painters[player.UserId] = (live.painters[player.UserId] or 0) + perHit
-	local paint, done = ShotMath.applyPaint(live.paint, perHit)
-	live.paint = paint
-	live.model:SetAttribute(A.Paint, paint)
-	live.model:SetAttribute(A.PaintedBy, ShotMath.topPainter(live.painters))
-	if first then
-		Events.server:emit(Events.Names.CreaturePainted, { player = player, uid = live.uid, paint = paint })
+-- CombatService.applyDamage's implementation (see CombatService for the contract).
+local function applyDamageImpl(player: Player, creature: any, amount: number, kind: string, opts: any): any
+	local live: Live? = nil
+	if typeof(creature) == "Instance" and creature:IsA("Model") then
+		local uid = creature:GetAttribute(A.Uid)
+		live = if type(uid) == "string" then liveByUid[uid] else nil
+	elseif type(creature) == "string" then
+		live = liveByUid[creature]
 	end
-	if done then
-		tame(player, live) -- the player who lands the finishing hit gets the tame
+	if not live or live.tamed or live.model:GetAttribute("Revealed") == true then
+		return { ok = false, code = "NoCreature" }
+	end
+	if (live.reservedFor ~= 0 and live.reservedFor ~= player.UserId) or not canTag(player, live) then
+		return { ok = false, code = "NotAllowed" }
+	end
+	local root = rootOf(player)
+	local now = os.clock()
+	local dmg = amount
+	if kind == "pet" then
+		if not root or (aimPoint(live) - root.Position).Magnitude > Combat.pets.range then
+			return { ok = false, code = "TooFar" }
+		end
+		local okGate, nextAt = CombatMath.gate(petNextAt[player], now, Combat.pets.minIntervalPerOwner)
+		if not okGate then
+			return { ok = false, code = "RateLimited" }
+		end
+		petNextAt[player] = nextAt
+		dmg = CombatMath.petDamage(amount, live.maxHp, Combat.pets.maxDamageFraction)
+		if dmg <= 0 then
+			return { ok = false, code = "Invalid" }
+		end
+	end
+	local fromPos: Vector3? = if typeof(opts.fromPos) == "Vector3" then opts.fromPos elseif root then root.Position else nil
+	if opts.canDodge == true and not live.path and fromPos then
+		local d = aimPoint(live) - fromPos
+		local dts = CombatService.getStats(player).target
+		if d.Magnitude > 1e-3 and EvasionLogic.onShotIncoming(live.ev, live.evCfg, now, now + 0.15, live.st.x, live.st.z, d.Unit.X, d.Unit.Z, rand,
+			if dts then CombatMath.dodgeFactor(dts.dodgeDown) else 1) then
+			live.model:SetAttribute("DodgeAt", serverNow())
+			return { ok = true, code = "Dodged", drops = 0, paint = live.paint, tamed = false }
+		end
+	end
+	local uid = live.uid
+	local ts = CombatService.getStats(player).target
+	local drops, paint, done = damageCreature(player, live, dmg, opts.crit == true, kind, fromPos, ts)
+	if kind == "pet" and fromPos then
+		CombatNet.petShot(player.UserId, fromPos, uid, drops)
+	end
+	return { ok = true, code = if done then "Tamed" else "Ok", drops = drops, paint = paint, tamed = done }
+end
+
+-- Paint fades on creatures nobody has hit for a while (Combat.hp.decayDelay / decayPerSecond).
+local function decayPaint(now: number, dt: number)
+	for _, l in liveList do
+		if not l.tamed and l.paint > 0 and l.paint < 1 then
+			local p = CombatMath.decay(l.paint, now - l.lastHitAt, dt, HP.decayDelay, CombatMath.holdRate(HP.decayPerSecond, l.paintHold))
+			if p < l.paint then
+				local k = if l.paint > 0 then p / l.paint else 0
+				for userId, amount in l.painters do
+					l.painters[userId] = amount * k
+				end
+				l.paint = p
+				if p <= 0.001 then
+					l.paint = 0
+					table.clear(l.painters)
+					l.model:SetAttribute(A.PaintedBy, 0)
+				end
+				l.model:SetAttribute(A.Paint, l.paint)
+			end
+		end
 	end
 end
 
@@ -1664,6 +1922,33 @@ local function updatePath(c: Live, dt: number)
 	updateMotion(c, c.pathSpeed)
 end
 
+-- Aim-point history for lag-compensated shot checks (Combat.validation.historyHz).
+local function pushHistory(c: Live, now: number)
+	if now < c.nextHistAt then
+		return
+	end
+	c.nextHistAt = now + HISTORY_EVERY
+	local p = aimPoint(c)
+	CombatMath.pushSample(c.hist, HISTORY_CAP, now, p.X, p.Y, p.Z)
+end
+
+-- Moves a creature by an evasion velocity (dash, burst, strafe or knockback), kept inside its zones.
+local function evadeMove(c: Live, vx: number, vz: number, dt: number): boolean
+	local st = c.st
+	local nx, nz = st.x + vx * dt, st.z + vz * dt
+	if not Zones.insideAny(c.zones, nx, nz, c.params.margin) then
+		nx, nz = Zones.clampToAny(c.zones, nx, nz, c.params.margin)
+		c.ev.strafeDir = -c.ev.strafeDir -- bounce off the edge instead of grinding along it
+	end
+	local mdx, mdz = nx - st.x, nz - st.z
+	if mdx * mdx + mdz * mdz < 1e-8 then
+		return false
+	end
+	st.yaw = Steering.angleLerp(st.yaw, math.atan2(-mdx, -mdz), c.params.turnRate * 2 * dt)
+	st.x, st.z = nx, nz
+	return true
+end
+
 local function updateCreature(c: Live, now: number)
 	local dt = math.min(now - c.lastT, 0.5)
 	c.lastT = now
@@ -1671,6 +1956,7 @@ local function updateCreature(c: Live, now: number)
 
 	if c.path then
 		updatePath(c, dt)
+		pushHistory(c, now)
 		return
 	end
 
@@ -1692,7 +1978,36 @@ local function updateCreature(c: Live, now: number)
 	end
 
 	local px, pz = st.x, st.z
-	local moved = Steering.step(st, dt, c.params, threats, n, c.zones, rand, Zones)
+	-- Flee Slow (stat tree): a slowed creature moves in slow motion, flee, strafe and dash alike
+	if now < c.slowUntil then
+		dt *= c.slowFactor
+	end
+	-- evasion first: a dash or burst always wins, strafing wins unless a painter is close enough to flee
+	local evx, evz, evMode = EvasionLogic.step(c.ev, c.evCfg, now, st.x, st.z, c.params.walkSpeed, rand)
+	if evMode == "Strafe" and n > 0 then
+		local fx, fz = Steering.fleeVector(st.x, st.z, threats, n, c.params.fleeRadius, rand)
+		if fx ~= 0 or fz ~= 0 then
+			evMode = "None"
+		end
+	end
+	local moved: boolean
+	if evMode ~= "None" then
+		moved = evadeMove(c, evx, evz, dt)
+		st.mode = "Wander"
+		st.tx, st.tz = st.x, st.z -- resume wandering from here afterwards
+	else
+		moved = Steering.step(st, dt, c.params, threats, n, c.zones, rand, Zones)
+		if evx ~= 0 or evz ~= 0 then
+			-- knockback on top of ordinary steering
+			local yaw = st.yaw
+			moved = evadeMove(c, evx, evz, dt) or moved
+			st.yaw = yaw
+		end
+	end
+	if evMode ~= c.evMode then
+		c.evMode = evMode
+		c.model:SetAttribute("Evade", evMode) -- client FX: dash puffs, burst trail (written only on change)
+	end
 	if dt > 0 then
 		local mx, mz = st.x - px, st.z - pz
 		updateMotion(c, math.sqrt(mx * mx + mz * mz) / dt)
@@ -1734,6 +2049,7 @@ local function updateCreature(c: Live, now: number)
 	if moved then
 		place(c, CFrame.new(st.x, y, st.z) * CFrame.Angles(0, st.yaw, 0))
 	end
+	pushHistory(c, now)
 end
 
 local function onHeartbeat(_dt: number)
@@ -2184,6 +2500,7 @@ local function onPlayerRemoving(player: Player)
 	pendingLure[player.UserId] = nil
 	stillStates[player] = nil
 	shooters[player] = nil
+	petNextAt[player] = nil
 	playerPos[player.UserId] = nil
 	PenDisplay.clear(player)
 	local list = table.clone(liveList)
@@ -2237,6 +2554,8 @@ function CreatureService.start()
 	flock = FlockClock.new(serverNow(), FLOCK)
 
 	BlasterRig.start()
+	CombatNet.start()
+	CombatService._bind(applyDamageImpl)
 	Net.onEvent("FireShot", onFireShot)
 	Events.server:on(Events.Names.LureRequested, function(payload)
 		local p = payload.player
@@ -2272,6 +2591,7 @@ function CreatureService.start()
 			local ok, err = pcall(function()
 				maintainIslands(now)
 				maintainStages(now)
+				decayPaint(now, 0.25)
 				tickFlock()
 				if now - lastMaintain >= MAINTAIN_EVERY then
 					lastMaintain = now

@@ -1,0 +1,121 @@
+{
+  "name": "T_Rock_Belly_Meadow_R2C1",
+  "kitId": "T_Rock_Belly_Meadow_R2C1",
+  "def": "tools/voxel/defs/terrain/exterior/T_Rock_Belly_Meadow_R2C1.py",
+  "variant": null,
+  "group": "terrain",
+  "category": "cliff",
+  "example": false,
+  "tier": "T",
+  "texture": "shared",
+  "textureReason": "META['texture']",
+  "sharedTris": 4004,
+  "tags": [
+    "terrain",
+    "underside",
+    "exterior",
+    "floating"
+  ],
+  "solid": false,
+  "island": "meadow",
+  "palettes": [
+    "meadow_a",
+    "meadow_ab",
+    "meadow_b",
+    "meadow_bb",
+    "meadow_c",
+    "meadow_cb",
+    "meadow_d",
+    "meadow_db",
+    "meadow_e",
+    "meadow_eb"
+  ],
+  "voxelSize": 1.0,
+  "voxels": [
+    128,
+    236,
+    128
+  ],
+  "span": 236,
+  "footprintStuds": [
+    128.0,
+    236.0,
+    128.0
+  ],
+  "meshSizeStuds": [
+    128.0,
+    141.0,
+    128.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -77.5,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [
+    "+y",
+    "-x",
+    "+x",
+    "-z",
+    "+z"
+  ],
+  "tris": 4004,
+  "budget": 7500,
+  "overBudget": false,
+  "voxelCount": 2393303,
+  "roles": [
+    "bark",
+    "bark.dark",
+    "bark.light",
+    "rock.dark",
+    "rock.dark.dark",
+    "rock.shade",
+    "soil",
+    "soil.dark",
+    "soil.shade"
+  ],
+  "atlas": {
+    "width": 1024,
+    "height": 1024,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "T_Rock_Belly_Meadow_R2C1",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 4004,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        128.0,
+        141.0,
+        128.0
+      ],
+      "centre": [
+        0.0,
+        77.5,
+        0.0
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [],
+  "collisionMode": "none",
+  "collisionLimit": 12,
+  "geometryHash": "4ca8b7ec3a183466",
+  "glbHash": "c2abc6203293f20c",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/T_Rock_Belly_Meadow_R2C1.glb"
+  },
+  "timings": {
+    "build": 1.883,
+    "mesh": 1.447,
+    "bake": 0.0,
+    "render": 0.0
+  }
+}

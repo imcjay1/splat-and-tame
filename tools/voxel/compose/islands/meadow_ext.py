@@ -20,6 +20,8 @@ interior exactly as it is on disk and swaps only what the exterior owns:
 Idempotent: run it again after a kit or recipe change.
 
   python3 tools/voxel/compose/islands/meadow_ext.py [--no-validate]
+  python3 tools/voxel/compose/islands/meadow_ext.py --rim-only    # (silhouette3) only the rim footprint in
+                                                                  # _island.json; stages and the rest untouched
 """
 from __future__ import annotations
 
@@ -103,7 +105,7 @@ def move_props(sid, pieces) -> int:
 
 # stages whose recipes changed in pass 3 (14 Dec): taken whole from the recipe. Every stage on disk on main c46decd7
 # equalled its recipe (pieces, slabs and functional), so this moves nothing the recipe did not change.
-RECOMPOSE = {"Meadow_15", "Meadow_16"}
+RECOMPOSE = {"Meadow_15", "Meadow_16", "Meadow_19", "Meadow_20"}
 
 
 def splice_stage(mod, spec, sid: str, widths=None) -> dict:
@@ -116,6 +118,8 @@ def splice_stage(mod, spec, sid: str, widths=None) -> dict:
     out, n_rim, n_wall, n_par = [], 0, 0, 0
     for p in cur["pieces"]:
         p = strip_nudge(dict(p))
+        if p.get("stepFrom"):
+            p["p"] = p.pop("stepFrom")  # a fall step_wall moved on an earlier run: from where it was, again
         if p.get("rim"):
             # rim tile (pivot 14 below the tile top) -> plain tile (pivot 4 below)
             x, y, z = p["p"]
@@ -137,25 +141,27 @@ def splice_stage(mod, spec, sid: str, widths=None) -> dict:
         out.append(p)
     n_moved = move_props(sid, out)
     rock = [strip_nudge(dict(p)) for p in gen["pieces"] if p["kit"].startswith("T_Rock_")]
-    # a wall's turf lip lies on the upper side (its pivot is 1 stud into the higher cell): it takes that cell's
-    # palette, or the lip of a lower stage in another area paints the wrong grass on the upper stage's edge
-    # The rock of every wall is in the island rock palette, so walls and the shell's rim read as one rock mass and
-    # only the turf changes colour between areas.
-    o = spec.stage_origin(sid)
-    rock_pal = spec.params.get("massif_palette")
-    for p in rock:
-        p.pop("palette", None)
-        if p["kit"].startswith(TURF):
-            pal = cell_palette(spec, o[0] + p["p"][0], o[2] + p["p"][2])
-            if pal and pal != cur["palette"]:
-                p["palette"] = pal
-        elif rock_pal and rock_pal != cur["palette"]:
-            p["palette"] = rock_pal
     out += rock
     slabs = [s for s in cur.get("collisionSlabs", []) if not str(s.get("note", "")).startswith("wall ")]
     slabs += [s for s in gen["collisionSlabs"] if str(s.get("note", "")).startswith("wall ")]
     cur["pieces"], cur["collisionSlabs"] = out, slabs
     post_stage(spec, sid, cur)
+    # palettes, after post_stage has stepped the walls: a turf lip or ledge tile takes the palette of the cell it lies in
+    # (a wall's top lip is 1 stud into the higher cell), every rock piece the island rock palette, so walls and the
+    # shell's rim read as one rock mass and only the turf changes colour between areas
+    o = spec.stage_origin(sid)
+    rock_pal = spec.params.get("massif_palette")
+    for p in cur["pieces"]:
+        k = p["kit"]
+        if not ((k.startswith("T_Rock_") and p.get("class") == "border") or p.get("note") == "wall ledge turf"):
+            continue
+        p.pop("palette", None)
+        if k.startswith(TURF):
+            pal = cell_palette(spec, o[0] + p["p"][0], o[2] + p["p"][2])
+            if pal and pal != cur["palette"]:
+                p["palette"] = pal
+        elif rock_pal and rock_pal != cur["palette"]:
+            p["palette"] = rock_pal
     out = cur["pieces"]
     with open(path, "w") as fh:
         json.dump(cur, fh, indent=1)
@@ -232,9 +238,252 @@ def ledge_y(spec, sid, x, z) -> float:
 def post_stage(spec, sid, cur) -> None:
     if sid == "Meadow_01":
         setback_01(spec, cur)
+    if sid == "Meadow_06":
+        # the forward step's buttresses reach x 48: the chest steps 4 in (piece, functional entry and its slab)
+        for p in cur["pieces"]:
+            if p.get("role") == "chest" and abs(p["p"][0] - 48) < 0.2:
+                p["p"][0] = 44.0
+        ch = cur["functional"].get("chest")
+        if ch and abs(ch["p"][0] - 48) < 0.2:
+            ch["p"][0] = 44
+        for sl in cur["collisionSlabs"]:
+            if sl.get("note") == "chest" and abs(sl["c"][0] - 48) < 0.2:
+                sl["c"][0] = 44.0
+    for (wsid, e), (mode, S) in WALL_STEPS.items():
+        if wsid == sid:
+            step_wall(cur["pieces"], cur["collisionSlabs"], 0.0, 0.0, e, mode, S)
     for k, x, z, yaw in LEDGE_DRESS.get(sid, []):
         cur["pieces"].append({"kit": k, "p": [float(x), ledge_y(spec, sid, x, z), float(z)], "yaw": yaw, "solid": False,
                               "class": "detail", "note": "ledge dressing (pass 3)"})
+
+
+# ---- pass 3b (14 Dec): the other tall walls ---------------------------------------------------------------------------
+# Every wall over 40 studs between two cells becomes two steps with a turf ledge between:
+# - "back": the upper courses stand STEP studs back inside the higher stage (its recipe leaves that strip without
+#   ground: Meadow_19's north and east rows, Meadow_20's north row);
+# - "forward": the lower courses stand STEP studs out into the lower cell (Meadow_06, whose higher neighbour is a massif
+#   cell; and the massif walls themselves, whose lower cell is massif rock and wood).
+# (lower stage, edge): (mode, step); massif walls: (massif cell, edge): step, always forward.
+WALL_STEPS = {
+    ("Meadow_06", "E"): ("forward", 8),
+    ("Meadow_09", "S"): ("back", 16),
+    ("Meadow_10", "S"): ("back", 16),
+    ("Meadow_12", "W"): ("back", 16),
+}
+MASSIF_STEPS = {((2, 3), "N"): 16, ((2, 3), "E"): 16, ((1, 2), "E"): 16, ((1, 1), "E"): 16}
+COURSES = (48, 32, 24, 16, 8)
+
+
+def split_courses(T: float) -> tuple[list[int], list[int]]:
+    """A wall T studs tall in two parts: the lower about 55% of it, each part one or two course heights."""
+    def combos(h):
+        out = [[c] for c in COURSES if c == h]
+        out += [[a, b] for a in COURSES for b in COURSES if a >= b and a + b == h]
+        return out
+    best = None
+    for low in range(8, int(T) - 7, 8):
+        lc, uc = combos(low), combos(int(T) - low)
+        if not lc or not uc:
+            continue
+        key = (len(lc[0]) + len(uc[0]), abs(low - 0.55 * T))
+        if best is None or key < best[0]:
+            best = (key, lc[0], uc[0])
+    return best[1], best[2]
+
+
+MID = 48   # only the middle of a wall steps (|along| < MID): its 16-stud ends keep the full-height face at the cell edge,
+           # so the cell corners, where three or four walls meet, stay as they were; short return faces close the step
+
+
+def step_wall(pieces, slabs, ox, oz, e, mode, S, role=None, cls="border"):
+    """Re-lay the rock wall on edge e of the (lower) cell centred at (ox, oz) as two steps over its middle 96 studs.
+    pieces/slabs are edited in place (slabs None: massif walls have no layout collision). Returns pieces added."""
+    import numpy as np
+    dx, dz = EDGES[e]
+    wyaw = yaw_for((0, -1), (-dx, -dz))
+
+    def na(p):
+        x, z = p["p"][0] - ox, p["p"][2] - oz
+        return x * dx + z * dz, (z if dx else x)
+
+    def xz(n, a):
+        return (ox + n * dx + (0 if dx else a), oz + n * dz + (a if dx else 0))
+
+    wall, rest = [], []
+    for p in pieces:
+        n, a = na(p)
+        if (p["kit"].startswith(("T_Rock_Cliff_", "T_Rock_Lip_")) and p["yaw"] == wyaw and 60 <= n <= 70
+                and abs(a) <= HALF + 0.5):
+            wall.append(strip_nudge(dict(p)))
+        else:
+            rest.append(p)
+    cliffs = [p for p in wall if p["kit"].startswith("T_Rock_Cliff_")]
+    if not cliffs:
+        return 0
+    base = min(p["p"][1] for p in cliffs)
+    top = max(p["p"][1] + foot(p["kit"])[1] for p in cliffs)
+    lip_y = max(p["p"][1] for p in wall if p["kit"].startswith("T_Rock_Lip_"))
+    v = cliffs[0]["kit"][-1]
+    # the wall's coverage along the edge (bottom course), gaps (fall slots) kept
+    iv = sorted((na(p)[1] - foot(p["kit"])[0] / 2, na(p)[1] + foot(p["kit"])[0] / 2) for p in cliffs
+                if abs(p["p"][1] - base) < 0.3)
+    runs = []
+    for lo, hi in iv:
+        if runs and lo <= runs[-1][1] + 0.5:
+            runs[-1][1] = max(runs[-1][1], hi)
+        else:
+            runs.append([lo, hi])
+    low, up = split_courses(top - base)
+    ledge = base + sum(low) + 1.0                   # walk level of the ledge (course tops sit 1 under a floor)
+    extra = {"role": role} if role else {"class": cls}
+    add = []
+    rng = np.random.default_rng(int(abs(ox * 7 + oz * 13 + dx * 3 + dz)) + 17)
+    pick = exterior.NoRepeat(rng)
+    ext = dict(exterior.BASE, variants=[v])
+
+    def put(k, n, y, a, yaw=wyaw, **kw):
+        x, z = xz(n, a)
+        add.append(dict({"kit": k, "p": [round(x, 3), round(y * 2) / 2, round(z, 3)], "yaw": yaw, "solid": False},
+                        **extra, **kw))
+
+    def lay(a0, a1, n_lo, n_hi, tiles):
+        a = a0
+        for w, _v in exterior.partition(int(round(a1 - a0)), ext, pick, {64: 0.6, 32: 0.4}):
+            mid = a + w / 2
+            y = base
+            for h in low:
+                put(f"T_Rock_Cliff_{w}_H{h}_{v}", n_lo, y, mid)
+                y += h
+            for h in up:
+                put(f"T_Rock_Cliff_{w}_H{h}_{v}", n_hi, y, mid)
+                y += h
+            put(f"T_Rock_Lip_{w}_{v}", n_hi - 1, lip_y, mid)
+            if tiles:
+                put(f"T_Rock_Lip_{w}_{v}", n_lo - 1, ledge - exterior.LIP_DROP, mid)
+                for t in range(w // 16):
+                    at = a + 8 + 16 * t
+                    h_ = int(abs(at * 7 + ox * 3 + oz)) % 4
+                    # one 16-deep tile row whose outer edge is the lower step's face plane (a narrower step buries the
+                    # tile's back half in the upper course)
+                    nt = 64 + S - 8 if mode == "back" else 64 - S + 8
+                    put(("T_Ground_Flat_C", "T_Ground_Flat_D")[h_ % 2], nt, ledge - 4, at, 90 * h_,
+                        note="wall ledge turf")
+            a += w
+
+    n_low = 66 - (S if mode == "forward" else 0)
+    n_up = 66 + (S if mode == "back" else 0)
+    stepped = []
+    for lo, hi in runs:
+        # a run that ends inside the middle (a fall slot) keeps 16 full-height studs beside the slot
+        m0 = max(lo + 16, -MID) if lo > -HALF + 0.5 else -MID
+        m1 = min(hi - 16, MID) if hi < HALF - 0.5 else MID
+        for a0, a1, mid in ((lo, m0, False), (m0, m1, True), (m1, hi, False)):
+            if a1 - a0 < 7.9:
+                continue
+            if mid:
+                lay(a0, a1, n_low, n_up, True)
+                stepped.append((a0, a1))
+            else:
+                lay(a0, a1, 66, 66, False)
+    # ledge dressing: two low plants per stepped stretch (nothing tall: the ledges are seen from below)
+    dk = ("N_Bush_M_A", "N_Bush_M_B", "N_Tree_Puff_S_A") if S >= 16 else ("N_Bush_S_A", "N_Bush_S_B")
+    for i_, (a0, a1) in enumerate(stepped):
+        for t, frac in enumerate((0.3, 0.72)):
+            at = a0 + (a1 - a0) * frac + (int(abs(ox + oz + 31 * t)) % 7 - 3)
+            k = dk[(i_ + t + int(abs(ox * 3 + oz))) % len(dk)]
+            nd = 64 + S / 2 if mode == "back" else 64 - S / 2
+            x, z = xz(nd, at)
+            add.append(dict({"kit": k, "p": [round(x), ledge, round(z)], "yaw": 90 * ((t + i_) % 4), "solid": False,
+                             "note": "ledge dressing (pass 3)"}, **({"role": role} if role else {"class": "detail"})))
+    # return faces where a stepped part meets a full-height end: 16 long, across the step, facing away from the end
+    for a0, a1 in stepped:
+        for at, sgn in ((a0, 1), (a1, -1)):
+            if not any(lo - 0.5 <= at - sgn * 8 <= hi + 0.5 for lo, hi in runs):
+                continue                                   # a slot or the run's own end: nothing to close
+            # back: the recess's side faces its middle; forward: the step's side faces away from its middle
+            fs = sgn if mode == "back" else -sgn
+            face = (fs, 0) if not dx else (0, fs)
+            ryaw = yaw_for((0, -1), face)
+            if mode == "back":
+                hs, y0, n0 = up, ledge - 1, 64           # the recess side, from the ledge up, in the higher cell
+            else:
+                hs, y0, n0 = low, base, 64 - S           # the step's side, from the foot up, in the lower cell
+            nc = n0 + S / 2
+            pa = at - fs * 2                               # pivot 2 behind the face plane at `at`
+            x, z = xz(nc, pa)
+            y = y0
+            for h in hs:
+                add.append(dict({"kit": f"T_Rock_Cliff_16_H{h}_{v}", "p": [round(x, 3), y, round(z, 3)], "yaw": ryaw,
+                                 "solid": False}, **extra))
+                y += h
+            if mode == "back":
+                x, z = xz(nc, at - fs * 1)
+                add.append(dict({"kit": f"T_Rock_Lip_16_{v}", "p": [round(x, 3), lip_y, round(z, 3)], "yaw": ryaw,
+                                 "solid": False}, **extra))
+    # falls on the stepped part: what hangs below the ledge stands in front of the lower step (forward), what is above
+    # it falls from the recessed top (back)
+    for p in rest:
+        n, a = na(p)
+        if p["kit"].startswith("T_Waterfall") and 54 <= n <= 66 and any(a0 + 4 <= a <= a1 - 4 for a0, a1 in stepped):
+            strip_nudge(p)
+            if (mode == "forward" and p["p"][1] + 16 < ledge) or (mode == "back" and p["p"][1] + 16 >= ledge):
+                p.setdefault("stepFrom", list(p["p"]))
+                p["p"][0], p["p"][2] = xz(n + (S if mode == "back" else -S), a)
+    if mode == "forward":
+        keep = []
+        for p in rest:
+            n, a = na(p)
+            r = max(foot(p["kit"])[0], foot(p["kit"])[2]) / 2
+            prop = p.get("role") in (None, "massif") and (
+                p.get("class") in ("L", "M", "S", "XL", "detail")
+                or p["kit"].startswith(("N_Tree", "N_Bush", "N_Rock", "N_Sunflower", "N_Flower", "F_Fence")))
+            if prop and n + r > 64 - S - 8 and n - r < 64 and any(a0 - r < a < a1 + r for a0, a1 in stepped):
+                if slabs is not None:
+                    slabs[:] = [sl for sl in slabs if not (sl.get("note") == p["kit"] and "c" in sl
+                                and abs(sl["c"][0] - p["p"][0]) < 0.6 and abs(sl["c"][2] - p["p"][2]) < 0.6)]
+                continue
+            keep.append(p)
+        rest = keep
+    pieces[:] = rest + add
+    if slabs is not None:
+        old = [sl for sl in slabs if sl.get("note") == f"wall {e}"]
+        slabs[:] = [sl for sl in slabs if sl.get("note") != f"wall {e}"]
+        for sl in old:
+            c, sz = sl["c"], sl["s"]
+            y0, y1 = c[1] - sz[1] / 2, c[1] + sz[1] / 2
+            ac, al = (c[2], sz[2]) if dx else (c[0], sz[0])
+            A0, A1 = ac - al / 2, ac + al / 2
+
+            def box(n0, n1, a0, a1, ya, yb, note):
+                if a1 - a0 < 0.5 or yb - ya < 0.5:
+                    return
+                nc, nl, acc = (n0 + n1) / 2, n1 - n0, (a0 + a1) / 2
+                cx, cz = (nc * dx, acc) if dx else (acc, nc * dz)
+                s_ = [nl, yb - ya, a1 - a0] if dx else [a1 - a0, yb - ya, nl]
+                slabs.append({"tag": "ground", "c": [round(cx, 2), round((ya + yb) / 2, 2), round(cz, 2)],
+                              "s": [round(q, 2) for q in s_], "note": note})
+            m0, m1 = max(A0, -MID), min(A1, MID)
+            box(56, 64, A0, min(A1, -MID), y0, y1, f"wall {e}")
+            box(56, 64, max(A0, MID), A1, y0, y1, f"wall {e}")
+            if mode == "back":
+                box(56, 64 + S, m0, m1, y0, ledge, f"wall {e} (ledge)")
+                box(56 + S, 64 + S, m0, m1, ledge, y1, f"wall {e} (upper step)")
+            else:
+                box(64 - S - 8, 64, m0, m1, y0, ledge, f"wall {e} (lower step)")
+                box(56, 64, m0, m1, ledge, y1, f"wall {e} (upper)")
+    return len(add)
+
+
+def step_massif_walls(spec, sh) -> int:
+    n = 0
+    for (cell, e), S in MASSIF_STEPS.items():
+        ox, oz = cell[0] * CELL + HALF, cell[1] * CELL + HALF
+        mine = [p for p in sh.pieces if p.get("role") == "massif"
+                and abs(p["p"][0] - ox) <= HALF + 8 and abs(p["p"][2] - oz) <= HALF + 8]
+        others = [p for p in sh.pieces if not any(p is q for q in mine)]
+        n += step_wall(mine, None, ox, oz, e, "forward", S, role="massif")
+        sh.pieces = others + mine
+    return n
 
 
 def merged_theme(spec):
@@ -292,6 +541,7 @@ def finish_shell(spec, sh):
     ext = exterior.ext_of(merged_theme(spec))
     sh.pieces += step_caps(spec, ext)
     south_east(spec, sh, ext)
+    step_massif_walls(spec, sh)
     if LEDGE_EVERY:
         sh.pieces += ledge_hangs(sh)
     sh.pieces += [piece(k, x, y, z, yaw, "underside") for k, x, y, z, yaw in HERO]
@@ -513,7 +763,67 @@ def south_east(spec, sh, ext):
     return len(add)
 
 
+RIM_KITS = ("T_Rock_Cliff_", "T_Rock_Corner", "T_Rock_Lip", "T_Rock_Hang", "T_Rock_Headland", "T_Rock_Buttress",
+            "T_Rock_Bastion")
+
+
+def rim_owned(p: dict) -> bool:
+    """A shell piece the rim footprint owns: the rim (role bluff: cliffs, corners, lips, hangs, headlands,
+    buttresses, bastions) and the lobes under it. (The committed shell carries no ledge roots: they stay out.)"""
+    k = p["kit"]
+    if p.get("role") == "bluff":
+        return k.startswith(RIM_KITS)
+    return p.get("role") == "underside" and k.startswith("T_Rock_UnderRim")
+
+
+def in_south_east(p: dict) -> bool:
+    """A silhouette feature (headland, buttress, bastion) on the hub-facing south-east rim, which south_east()
+    rebuilds stepped (Meadow pass 3): the south rim from x 384, the east rim from z 512 and the cove. That rim keeps
+    its own design; south_east() already laid its cliffs."""
+    if not p["kit"].startswith(("T_Rock_Headland", "T_Rock_Buttress", "T_Rock_Bastion")):
+        return False
+    x, z = p["p"][0], p["p"][2]
+    return (z > 600 and x >= 384) or (x > 600 and z >= 512)
+
+
+def rim_only(mod, spec) -> dict:
+    """(silhouette3) Rebuild only the outer rim footprint in the committed _island.json: the shell is composed in
+    memory as main() would (finish_shell included), then its rim, lobes and ledge roots replace the committed ones;
+    the core, extras, hero fragments and massif stay exactly as committed, and no stage file is touched."""
+    from compose import shell as shell_mod
+    path = os.path.join(spec.dir, "_island.json")
+    cur = json.load(open(path))
+    got = {}
+    orig = shell_mod.Shell.write
+
+    def grab(self, extra=None):
+        finish_shell(spec, self)
+        got["pieces"] = self.pieces
+        return path
+    shell_mod.Shell.write = grab
+    try:
+        build_shell(mod, spec, getattr(mod, "ISLAND_EXTRA", None))
+    finally:
+        shell_mod.Shell.write = orig
+    keep = [p for p in cur["pieces"] if not rim_owned(p)]
+    new = [p for p in got["pieces"] if rim_owned(p) and not in_south_east(p)]
+    cur["pieces"] = keep + new
+    # the kept fragments clear the new rim art by 40 (review pass 3 item 15)
+    moved = exterior.push_fragments(cur["pieces"], exterior.BASE["fragment_clear"], 5 * CELL)
+    with open(path, "w") as fh:
+        json.dump(cur, fh, indent=1)
+        fh.write("\n")
+    return {"kept": len(keep), "rim": len(new), "fragments moved": moved}
+
+
 def main():
+    if "--rim-only" in sys.argv:
+        mod, spec = load_island("Meadow")
+        print("rim-only:", rim_only(mod, spec))
+        zfight.fix_island(spec.island)
+        if "--no-validate" not in sys.argv:
+            validate([spec.layout_path(sid) for sid in spec.stage_ids])
+        return
     mod, spec = load_island("Meadow")
     assert exterior.ext_of(merged_theme(spec)), "islands/meadow.py PARAMS theme has no exterior"
     paths = []

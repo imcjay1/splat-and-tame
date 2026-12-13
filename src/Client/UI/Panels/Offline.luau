@@ -17,6 +17,10 @@ return {
 	watch = { "offline" },
 	render = function(content: Instance, api: any, _args: any)
 		local m = PanelModels.offline(api.state(), api.config.Economy.offlineMinSeconds)
+		if m.coins <= 0 and api.firstRender then
+			-- the welcome-back card (Client/Retention) already paid these coins: never show an empty card
+			task.defer(api.close)
+		end
 		local card = Kit.card(content, 150, nil, 1)
 		Kit.fit(card, Copy.render(Copy.panels.offlineAway, { away = Format.away(m.seconds) }), Kit.type("bodyL"), C.muted, Enum.TextXAlignment.Center, UDim2.new(1, -24, 0, 26), UDim2.fromOffset(12, 14)).ZIndex = 5
 		local row = Ui.make("Frame", { Name = "Amount", BackgroundTransparency = 1, AnchorPoint = Vector2.new(0.5, 0), Position = UDim2.new(0.5, 0, 0, 50), Size = UDim2.fromOffset(0, 60), AutomaticSize = Enum.AutomaticSize.X, ZIndex = 5 }, card)

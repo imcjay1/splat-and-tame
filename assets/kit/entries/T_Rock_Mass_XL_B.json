@@ -23,8 +23,7 @@
     "meadow",
     "candy",
     "crystal",
-    "storm",
-    "hub"
+    "storm"
   ],
   "voxelSize": 1.0,
   "voxels": [
@@ -57,8 +56,8 @@
   "overBudget": false,
   "voxelCount": 1105317,
   "roles": [
-    "rock.dark",
-    "rock.dark.dark"
+    "cliff.dark",
+    "cliff.dark.dark"
   ],
   "atlas": {
     "width": 1024,
@@ -89,8 +88,8 @@
   "collision": [],
   "collisionMode": "none",
   "collisionLimit": 12,
-  "geometryHash": "ecc3f348d5be124d",
-  "glbHash": "27bf4e701400967f",
+  "geometryHash": "6c1c1249ff634754",
+  "glbHash": "0f3754f62395a432",
   "textureHash": {},
   "spec": {},
   "sockets": null,
@@ -98,8 +97,8 @@
     "glb": "assets/kit/meshes/T_Rock_Mass_XL_B.glb"
   },
   "timings": {
-    "build": 1.71,
-    "mesh": 1.576,
+    "build": 0.407,
+    "mesh": 0.354,
     "bake": 0.0,
     "render": 0.0
   }

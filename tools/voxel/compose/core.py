@@ -644,7 +644,7 @@ class Stage:
         boundary, top 1 under the tiles) and a lip; island corners get CornerOut and LipOut; where a run ends mid-edge
         a CornerOut turns the face in along the drop, closing the notch beside the terrace face. Pieces carry `riser`
         (Shell.exterior drops the rim lips they bury). Runs once per stage (an island module may call it again)."""
-        from .exterior import ext_of, NoRepeat, partition, wall_courses, JUT, BACK, LIP_DROP
+        from .exterior import ext_of, NoRepeat, partition, wall_courses, end_kind, JUT, BACK, LIP_DROP
         ext = ext_of(self.theme)
         if not ext or not self.outer or getattr(self, "_risers_done", False):
             return
@@ -683,8 +683,14 @@ class Stage:
                     if abs(end) >= HALF - 0.5:
                         pe = next(q for q, v in EDGES.items() if v == perp)
                         if pe not in self.outer:
-                            continue
-                        key = tuple(sorted((e, pe)))
+                            # (silhouette3, review pass 3 item 6d) the rim steps down to the next cell here: the
+                            # shell caps the step with a CornerOut and its straights stop 16 short, so a riser run
+                            # to the cell end left its cliff and lip hanging past the cap's rounded corner (Candy_16's
+                            # Lip_64 to x 384). Cap the riser the same way, 16 short.
+                            if end_kind(self.spec, self.cell, e, side, ext.get("step_min")) != "step":
+                                continue
+                            pe = ("step", side)
+                        key = tuple(sorted((e, str(pe))))
                         if key in done_corner:
                             if side < 0:
                                 lo += 16

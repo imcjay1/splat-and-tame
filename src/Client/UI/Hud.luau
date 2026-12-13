@@ -16,7 +16,9 @@ local Deps = require(script.Parent.Deps)
 local Format = require(script.Parent.Format)
 local Goals = require(script.Parent.Goals)
 local HudModel = require(script.Parent.HudModel)
+local HudSlots = require(script.Parent.HudSlots)
 local Layout = require(script.Parent.Layout)
+local Curves = require(script.Parent.MotionCurves)
 local Motion = require(script.Parent.Motion)
 local PanelModels = require(script.Parent.PanelModels)
 local PenRest = require(script.Parent.PenRest)
@@ -68,24 +70,18 @@ local flockShine: any = nil
 local penPulse: any = nil
 local penShakeAt = 0
 
+-- The HUD's own side buttons, registered through HudSlots like every feature's (pass 4). `featureId` puts the
+-- Config.Unlocks lock on the button; order comes from HudModel.slotOrder.
 local buttonDefs = {
-	{ id = "index", label = Copy.buttons.index, variant = "button", icon = "index" },
-	{ id = "daily", label = Copy.buttons.daily, variant = "buttonAlt", icon = "daily" },
+	{ id = "quests", label = Copy.quests.title, variant = "button", icon = "note", featureId = "Quests" },
+	{ id = "pets", label = Copy.buttons.pets, variant = "good", icon = "heart", featureId = "Pets" },
+	{ id = "index", label = Copy.buttons.index, variant = "button", icon = "index", featureId = "Index" },
+	{ id = "map", label = Copy.buttons.map, variant = "button", icon = "island", featureId = "TravelMap" },
+	{ id = "daily", label = Copy.buttons.daily, variant = "buttonAlt", icon = "daily", featureId = "DailyGift" },
 	{ id = "shop", label = Copy.buttons.shop, variant = "pink", icon = "shop" },
-	{ id = "pets", label = Copy.buttons.pets, variant = "good", icon = "heart" },
 	{ id = "settings", label = Copy.buttons.settings, variant = "neutral", icon = "settings" },
-	{ id = "rebirth", label = Copy.buttons.rebirth, variant = "disabled", icon = "rebirth" }, -- quiet until affordable
+	{ id = "rebirth", label = Copy.buttons.rebirth, variant = "disabled", icon = "rebirth", featureId = "Rebirth" }, -- quiet until affordable
 }
--- keep the order HudModel defines (tested) while the table above carries the looks
-local orderedDefs: { any } = {}
-for _, id in HudModel.sideOrder do
-	for _, d in buttonDefs do
-		if d.id == id then
-			table.insert(orderedDefs, d)
-		end
-	end
-end
-buttonDefs = orderedDefs
 local buttonHandlers: { [string]: () -> () } = {}
 local badgeOn: { [string]: number } = {} -- side button id -> badge count (0 = no badge)
 local attentionId: string? = nil
@@ -211,6 +207,7 @@ local function buildGoal(root: Instance)
 		Size = UDim2.new(1, -86, 1, -26), Position = UDim2.fromOffset(76, 4),
 	}, face)
 	els.goalText.TextTruncate = Enum.TextTruncate.AtEnd
+	els.goalText.RichText = true -- the next-unlock line (pass 4) is a smaller second line in the same label
 	local bar = Ui.progress(face, { height = 10, variant = "good", stripes = true, ratio = 0, stroke = Theme.stroke.thin })
 	bar.frame.AnchorPoint = Vector2.new(0, 1)
 	bar.frame.Position = UDim2.new(0, 76, 1, -9)
@@ -310,26 +307,31 @@ local function buildMeter(root: Instance)
 	els.meterTarget = nil
 end
 
+local relayoutSlots: () -> () = function() end
+
 local function buildSide(root: Instance)
 	local blk = newBlock("Side", root, 28, 4)
 	els.sideBlock = blk
 	els.buttons = {}
 	for _, def in buttonDefs do
-		local face = Ui.button({
-			Name = def.id, label = def.label, variant = def.variant, icon = def.icon, layout = "stack", width = 60, height = 60, minSize = 56,
-			radius = Theme.radius.normal, elevation = 2,
-			onClick = function()
+		local slot = HudSlots.register({
+			id = def.id, featureId = def.featureId, icon = def.icon, label = def.label, variant = def.variant,
+			order = (HudModel.slotOrder :: any)[def.id],
+			onActivated = function()
 				local h = buttonHandlers[def.id]
 				if h then
 					h()
 				end
 			end,
-		}, blk.inner)
-		local holder = face.Parent
-		holder.AnchorPoint = Vector2.new(0.5, 0.5)
-		local badge = Ui.badge(face)
-		els.buttons[def.id] = { button = face, holder = holder, badge = badge }
+		})
+		local face = slot.button
+		els.buttons[def.id] = { button = face, holder = face.Parent, badge = nil, slot = slot }
 	end
+	HudSlots.attach(blk.inner)
+	-- a feature registering its own slot later (Skills, retention panels) re-flows the side block
+	HudSlots.onChanged(function()
+		relayoutSlots()
+	end)
 end
 
 ------------------------------------------------------------------------ layout
@@ -395,12 +397,12 @@ function Hud.applyLayout(info: Layout.Info, rects: Layout.Hud)
 	els.buffBlock.group.Visible = buffRect ~= nil
 	BuffChip.applyLayout(buffRect)
 
-	-- side buttons
+	-- side buttons: every HudSlots slot in order (the HUD's own and the features')
 	setBlock(els.sideBlock, rects.side)
-	for i, def in buttonDefs do
-		local col, row = Layout.sideCell(i, #buttonDefs, rects.sideCols)
-		local b = els.buttons[def.id]
-		centre(b.holder, col * (rects.sideSize + rects.sideGap), row * (rects.sideSize + rects.sideGap), rects.sideSize, rects.sideSize)
+	local slots = HudSlots.list()
+	for i, sl in slots do
+		local col, row = Layout.sideCell(i, #slots, rects.sideCols)
+		centre(sl.holder, col * (rects.sideSize + rects.sideGap), row * (rects.sideSize + rects.sideGap), rects.sideSize, rects.sideSize)
 	end
 	if hudHidden then
 		Hud.setHidden(true, true)
@@ -471,7 +473,16 @@ local function refreshIndexBadge()
 end
 
 function Hud.buttonCount(): number
-	return #buttonDefs
+	return math.max(HudSlots.count(), #buttonDefs)
+end
+
+-- Re-flow after a slot is added or removed. UI.client also re-runs its whole layout on size changes; this keeps the
+-- side block right in between (other blocks that read rects.side catch up on the next full layout).
+relayoutSlots = function()
+	if not layoutInfo or not els.sideBlock then
+		return
+	end
+	Hud.applyLayout(layoutInfo, Layout.hud(layoutInfo, Hud.buttonCount(), { quest = true }))
 end
 
 -- On-screen rects of the side buttons (AbsolutePosition space), for Panels' backdrop: a tap on a side button while
@@ -482,12 +493,12 @@ function Hud.sideGroup(): GuiObject?
 end
 
 function Hud.sideRects(): { { id: string, x: number, y: number, w: number, h: number } }
+	-- a locked slot is left out, so a tap on it over an open panel never opens what the lock refuses
 	local out = {}
-	for _, def in buttonDefs do
-		local b = els.buttons and els.buttons[def.id]
-		if b and b.holder and b.holder.Visible then
-			local p, sz = b.holder.AbsolutePosition, b.holder.AbsoluteSize
-			table.insert(out, { id = def.id, x = p.X, y = p.Y, w = sz.X, h = sz.Y })
+	for _, sl in HudSlots.list() do
+		if sl.holder and sl.holder.Visible and HudSlots.isOpen(sl.id) then
+			local p, sz = sl.holder.AbsolutePosition, sl.holder.AbsoluteSize
+			table.insert(out, { id = sl.id, x = p.X, y = p.Y, w = sz.X, h = sz.Y })
 		end
 	end
 	return out
@@ -527,11 +538,7 @@ function Hud.setBadge(id: string, on: boolean, count: number?)
 		return
 	end
 	badgeOn[id] = n
-	if n == 0 then
-		b.badge.show(false)
-	else
-		b.badge.set(if n > 1 then n else nil)
-	end
+	b.slot.setBadge(n)
 	applyAttention()
 end
 
@@ -540,6 +547,7 @@ function Hud.coinsTarget(): GuiObject?
 	return els.coinIcon
 end
 
+local entrancePlayed = false
 ------------------------------------------------------------------------ hide and show
 -- Fades every HUD block out (cinematics) or back in staggered 40 ms: coins, goal, chips, side buttons. The paint
 -- meter simply stays hidden while the HUD is hidden. Side buttons also slide 24 px to the left.
@@ -558,6 +566,9 @@ function Hud.setHidden(hidden: boolean, instant: boolean?)
 			local isSide = blk == els.sideBlock
 			local away = UDim2.new(blk.base.X.Scale, blk.base.X.Offset - 24, blk.base.Y.Scale, blk.base.Y.Offset)
 			Motion.cancelAll(g)
+			if entrancePlayed then
+				Motion.scaleOf(g).Scale = 1 -- an entrance cut short must not leave a block part-scaled
+			end
 			if hidden then
 				if instant then
 					g.GroupTransparency = 1
@@ -584,7 +595,7 @@ function Hud.setHidden(hidden: boolean, instant: boolean?)
 				else
 					if isSide then
 						g.Position = away
-						Motion.tween(g, 0.24, "decel", { Position = blk.base }, delay)
+						Motion.tween(g, 0.28, "back", { Position = blk.base }, delay) -- pass 4: lands with a small overshoot
 					end
 					Motion.tween(g, 0.2, "standard", { GroupTransparency = 0 }, delay)
 				end
@@ -594,6 +605,34 @@ function Hud.setHidden(hidden: boolean, instant: boolean?)
 	if hidden then
 		els.meterBlock.group.Visible = false
 		els.meterShown = false
+	end
+end
+
+-- First show after the intro (pass 4): the coin counter, goal card, chips, strip and buttons pop in one after
+-- another. Each block scales about its own centre (the Position tween keeps the pivot there) and fades in.
+-- Once per session; does nothing while a cinematic has the HUD hidden. Reduced motion: a staggered fade.
+function Hud.playEntrance()
+	if entrancePlayed or hudHidden or not els.coinsBlock then
+		return
+	end
+	entrancePlayed = true
+	local E = Curves.hudEntrance
+	local reduced = Motion.isReduced()
+	for _, blk in blocks do
+		if blk ~= els.meterBlock and blk.group.Visible then
+			local g = blk.group
+			local delay = (blk.order - 1) * E.step
+			g.GroupTransparency = 1
+			Motion.tween(g, E.fade, "standard", { GroupTransparency = 0 }, delay)
+			if not reduced then
+				local sc = Motion.scaleOf(g)
+				local dx, dy = Curves.centrePivot(g.Size.X.Offset, g.Size.Y.Offset, E.from)
+				sc.Scale = E.from
+				g.Position = UDim2.new(blk.base.X.Scale, blk.base.X.Offset + dx, blk.base.Y.Scale, blk.base.Y.Offset + dy)
+				Motion.tween(sc, E.dur, "back", { Scale = 1 }, delay)
+				Motion.tween(g, E.dur, "back", { Position = blk.base }, delay)
+			end
+		end
 	end
 end
 
@@ -660,17 +699,40 @@ end
 -- "hub" | "outpost": where the Buy goal's stand is, set by UI.client from the player's position.
 local goalWhere = "hub"
 local goalTextFor: (Goals.Goal) -> string
+local cardText: (string) -> string
 function Hud.setGoalWhere(where: string)
 	if where == goalWhere then
 		return
 	end
 	goalWhere = where
 	if goal.id == "BuyUpgrade" and goalInitialised and not goalAnimating then
-		els.goalText.Text = goalTextFor(goal)
+		els.goalText.Text = cardText(goalTextFor(goal))
 	end
 end
 
+-- Pass 4 retention layer (Client/Retention): a goal that outranks the stage goals (something to claim, unspent
+-- skill points) and the always-visible next-unlock line under the goal.
+local goalOverride: Goals.Goal? = nil
+local nextUnlockLine: string? = nil
+local refreshGoalFn: () -> () = function() end
+
+local function richEscape(text: string): string
+	return (string.gsub(string.gsub(string.gsub(text, "&", "&amp;"), "<", "&lt;"), ">", "&gt;"))
+end
+
+-- The goal card text: the goal, then the next locked feature in a smaller, muted line.
+cardText = function(main: string): string
+	if not nextUnlockLine or nextUnlockLine == "" then
+		return richEscape(main)
+	end
+	local size = math.max(11, math.floor(els.goalText.TextSize * 0.72))
+	return string.format('%s\n<font size="%d" color="#%06X">%s</font>', richEscape(main), size, Theme.grad.gold.top, richEscape(nextUnlockLine))
+end
+
 goalTextFor = function(g: Goals.Goal): string
+	if (g :: any).text then
+		return (g :: any).text
+	end
 	local template = (Copy.goals :: any)[g.id] or ""
 	local params = g.params
 	if g.id == "BuyUpgrade" then
@@ -698,7 +760,7 @@ local function applyGoalVisuals(g: Goals.Goal)
 	icon.Position = UDim2.fromScale(0.5, 0.5)
 	icon.ZIndex = 5
 	els.goalAccent.BackgroundColor3 = Ui.rgb(accent.top)
-	els.goalText.Text = goalTextFor(g)
+	els.goalText.Text = cardText(goalTextFor(g))
 	paintGoalReward()
 	if g.progress ~= nil then
 		els.goalBar.frame.Visible = true
@@ -746,7 +808,7 @@ local function refreshGoal()
 	if not state then
 		return
 	end
-	local next = Goals.current(state, goalCtx())
+	local next = goalOverride or Goals.current(state, goalCtx())
 	local changed = not goalInitialised or next.id ~= goal.id or (next.stageId ~= goal.stageId)
 	goal = next
 	if changed then
@@ -766,7 +828,7 @@ local function refreshGoal()
 		end
 	elseif not goalAnimating then
 		goalInitialised = true
-		els.goalText.Text = goalTextFor(goal)
+		els.goalText.Text = cardText(goalTextFor(goal))
 		paintGoalReward()
 		if goal.progress ~= nil then
 			els.goalBar.frame.Visible = true
@@ -789,6 +851,37 @@ local function refreshGoal()
 	end
 end
 
+refreshGoalFn = refreshGoal
+
+-- Retention: a goal that outranks the stage goals ({ id, text, progress?, panelId? }; id picks the icon from
+-- HudModel.goalStyles), or nil to hand back to Goals.current. A change animates like a finished goal.
+function Hud.setGoalOverride(g: Goals.Goal?)
+	local same = (g == nil and goalOverride == nil)
+		or (g ~= nil and goalOverride ~= nil and g.id == goalOverride.id and (g :: any).text == (goalOverride :: any).text and g.progress == goalOverride.progress)
+	if same then
+		return
+	end
+	goalOverride = g
+	refreshGoalFn()
+end
+
+-- The goal the stage rules pick, ignoring the retention override (Client/Retention ranks its own goals against it).
+function Hud.baseGoal(): Goals.Goal?
+	local state = ClientState.get()
+	return if state then Goals.current(state, goalCtx()) else nil
+end
+
+-- Retention: the second, smaller line on the goal card ("Fusion unlocks at Bramble Maze"); nil hides it.
+function Hud.setNextUnlockLine(text: string?)
+	if text == nextUnlockLine then
+		return
+	end
+	nextUnlockLine = text
+	if goalInitialised and not goalAnimating then
+		els.goalText.Text = cardText(goalTextFor(goal))
+	end
+end
+
 ------------------------------------------------------------------------ chips
 local function setPenPulse(on: boolean)
 	if on and not penPulse then
@@ -801,6 +894,10 @@ local function setPenPulse(on: boolean)
 	end
 end
 
+-- Retention (pass 4): the away-earnings hint ("Earns 2h while away") takes turns with the pen count on the chip.
+local penHint: string? = nil
+local penHintShowing = false
+
 local function refreshPen()
 	local state = ClientState.get()
 	if not state then
@@ -810,6 +907,7 @@ local function refreshPen()
 	-- over capacity: say how many creatures are resting (not earning) instead of just "Pen full"
 	els.penText.Text = if v.resting > 0 then Copy.render(Copy.hud.penResting, { n = v.resting })
 		elseif v.full then Copy.hud.penFull
+		elseif penHint and penHintShowing then penHint
 		else Copy.render(Copy.hud.pen, { count = v.count, cap = v.cap })
 	els.penBar.set(v.ratio, true)
 	if els.penFull ~= v.full then
@@ -829,6 +927,11 @@ local function refreshPen()
 		hudFloat(screenCentre(els.penHolder), "+1", Theme.grad.good.top)
 	end
 	lastPenCount = v.count
+end
+
+function Hud.setPenHint(text: string?)
+	penHint = text
+	refreshPen()
 end
 
 function Hud.setFlock(phase: string, phaseEndsAt: number, nextFlockAt: number)
@@ -1021,6 +1124,7 @@ local function showMeter(on: boolean)
 	end
 end
 
+-- Pass 4: combat draws the paint ring on the creature itself (Blaster/HealthRing), so this stays off.
 -- The creature's head billboard shows paint progress, so the HUD bar (which sat across the avatar's torso, QA 10 Dec
 -- issue 6) is retired. The block stays built, hidden, so the layout and tests keep their shape.
 Hud.PAINT_METER = false
@@ -1061,7 +1165,9 @@ local function updateMeter(dt: number)
 			Ui.setVariant(els.meterChipFace, "rarityDeep:" .. rid)
 			els.meterTier.TextColor3 = Ui.rgb(Theme.rarityText(rid)) -- setVariant recolours the label for contrast: put the tier colour back
 			els.meterBar.setVariant("rarity:" .. rid)
-			els.meterSegments = HudModel.segments(if rdef then rdef.hitsToTame else 1)
+			-- combat pass 4: a creature's toughness is its MaxHp attribute (stage-scaled), not the rarity's hitsToTame
+			local maxHp = target:GetAttribute("MaxHp")
+			els.meterSegments = HudModel.segments(if type(maxHp) == "number" then maxHp elseif rdef then rdef.hitsToTame else 1)
 			els.meterBar.setSegments(els.meterSegments)
 			els.meterFilled = HudModel.filledSegments(meter.fill, els.meterSegments)
 		end
@@ -1129,6 +1235,18 @@ function Hud.init(root: Instance)
 		local h = buttonHandlers.pets
 		if h then
 			h()
+		end
+	end)
+	task.spawn(function()
+		while true do
+			task.wait(4)
+			if penHint then
+				penHintShowing = not penHintShowing
+				refreshPen()
+				Motion.punch(els.penHolder, 0.06)
+			elseif penHintShowing then
+				penHintShowing = false
+			end
 		end
 	end)
 	task.spawn(function()
