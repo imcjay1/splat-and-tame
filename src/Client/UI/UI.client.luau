@@ -17,6 +17,7 @@ local ClientState = require(UI.ClientState)
 local Cinematics = require(UI.Cinematics)
 local CollectRule = require(UI.CollectRule)
 local Notify = require(UI.Notify)
+local CollectHook = require(script.Parent.PetsUi.CollectHook)
 local Copy = require(UI.Copy)
 local Deps = require(UI.Deps)
 local FeedbackFx = require(UI.FeedbackFx)
@@ -357,7 +358,7 @@ local function collectToast(result: any)
 	-- Secret's base colour is near black (Theme.rarity): its glow reads as the tier on a small row
 	local look = (Theme.rarity :: any)[result.rarity]
 	local tint = if look then (if result.rarity == "Secret" then look.glow else look.base) else Deps.rarityColour(result.rarity)
-	Toasts.showCollect(t.key, Copy.render(entry.text, t.params), tint, result.creatureId, c.toastSeconds, c.toastRows)
+	Toasts.showCollect(t.key, CollectHook.decorate(result, Copy.render(entry.text, t.params)), tint, result.creatureId, c.toastSeconds, c.toastRows)
 end
 
 Net.onEvent("TameResult", function(result: any)

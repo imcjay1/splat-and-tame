@@ -206,18 +206,23 @@ local function applyBands(hasTabs: boolean)
 	Kit.form = layoutInfo.form
 end
 
+local selectTab: ((number) -> ())? = nil -- what a tap on tab i does (the connected swap and re-render)
+local tabCount = 0
+
 local function buildTabs(mod: any)
 	if tabsApi then
 		tabsApi.frame:Destroy()
 		tabsApi = nil
 	end
 	tabsFor = nil
+	selectTab, tabCount = nil, 0
 	local labels = if mod.tabs then mod.tabs(api) else nil
 	if not labels or #labels == 0 then
 		return
 	end
 	tabsFor = openName
-	tabsApi = Ui.tabs(tabsRow, labels, function(i: number)
+	tabCount = #labels
+	selectTab = function(i: number)
 		local dir = if i > tabIndex then -1 elseif i < tabIndex then 1 else 0 -- a later tab pushes the content left
 		tabIndex = i
 		pendingFirst = true
@@ -241,7 +246,8 @@ local function buildTabs(mod: any)
 			content.CanvasPosition = Vector2.zero
 			render()
 		end)
-	end)
+	end
+	tabsApi = Ui.tabs(tabsRow, labels, selectTab :: (number) -> ())
 	tabsApi.frame.Size = UDim2.fromScale(1, 1)
 	tabsApi.select(tabIndex, false)
 end
@@ -255,6 +261,21 @@ end
 
 function Panels.isOpen(): boolean
 	return openName ~= nil
+end
+
+-- Switches the open panel to tab i exactly as a tap on the tab would (the bar slides, the content swaps), without
+-- closing the panel. Returns false when no panel with tabs is open or i is not one of its tabs. Panel modules reach
+-- it as api.setTab(i).
+function Panels.setTab(i: number): boolean
+	local fn = selectTab
+	if not openName or not tabsApi or not fn or type(i) ~= "number" or i < 1 or i > tabCount then
+		return false
+	end
+	if i ~= tabIndex then
+		tabsApi.select(i, true)
+		fn(i)
+	end
+	return true
 end
 
 function Panels.current(): string?
@@ -583,6 +604,9 @@ function Panels.init(_root: Instance, hooks: { playTame: (any) -> (), coinBurst:
 		end,
 		eggShop = function(): any
 			return eggShop
+		end,
+		setTab = function(i: number): boolean
+			return Panels.setTab(i)
 		end,
 		close = function()
 			Panels.close()

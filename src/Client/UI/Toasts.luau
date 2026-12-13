@@ -190,6 +190,7 @@ local function reallyShow(key: string, text: string, tone: string, seconds: numb
 	else
 		local v = views[item.id]
 		if v then
+			v.label.Text = item.text -- the wording can change between repeats (collect copies)
 			v.count.Text = "x" .. item.count
 			v.countPill.Visible = true
 			Motion.punch(v.countPill, 0.3)
@@ -303,7 +304,11 @@ function Toasts.show(key: string, params: { [string]: any }?)
 	if ok then
 		(Celebrations :: any).onToast(key, params)
 	end
-	Toasts.showText(key, Copy.render(entry.text, params, numberFmt), entry.tone, entry.seconds, creatureId)
+	-- The queue merges on the key alone and takes the newest text. A Copy toast whose wording comes from params
+	-- ("Stage 4 unlocked", "Stage 5 unlocked") is a different message each time, so its text is part of its key:
+	-- two different unlocks stay two rows instead of becoming "Stage 5 unlocked x2".
+	local text = Copy.render(entry.text, params, numberFmt)
+	Toasts.showText(if params then key .. "|" .. text else key, text, entry.tone, entry.seconds, creatureId)
 end
 
 -- Result code of a failed C2S Function -> toast.

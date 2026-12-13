@@ -244,15 +244,7 @@ local function openFuse(api: any, uid: string)
 	if Locks.isLocked("Fusion") then
 		return
 	end
-	if type(api.setTab) == "function" then
-		api.setTab(2)
-		return
-	end
-	-- the host has no tab setter yet: reopen on the Fuse tab
-	api.close()
-	task.delay(0.08, function()
-		api.open("pets", { tab = 2, uid = uid })
-	end)
+	api.setTab(2) -- the Fuse tab reads session.fuseUid; the panel stays open and the content swaps across
 end
 
 local function renderPets(content: Instance, api: any, state: any, deps: PetsModel.Deps, cards: { PetsModel.Card }): { GuiObject }
@@ -359,11 +351,8 @@ task.defer(function()
 	-- the hub Fusion Forge opens straight onto the Fuse tab (closing any other panel first)
 	Forge.start(function()
 		local P = panels()
-		if P.current and P.current() == "pets" then
-			P.close()
-			task.delay(0.08, function()
-				P.open("pets", { tab = 2 })
-			end)
+		if P.current() == "pets" then
+			P.setTab(2) -- already open: slide to the Fuse tab
 		else
 			P.open("pets", { tab = 2 })
 		end

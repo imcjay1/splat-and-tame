@@ -349,6 +349,7 @@ Copy.panels = {
 	restingChip = "{n} resting",
 	restingTag = "Resting",
 	settingsReducedMotion = "Reduce motion",
+	settingsSkipTutorial = "Skip tutorial",
 	settingsBuild = "Build {version}",
 	inviteTitle = "Invite friends",
 	inviteBody = "When a friend joins, you each earn double coins for {minutes} minutes.",

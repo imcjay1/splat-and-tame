@@ -28,8 +28,9 @@ export type Style = { tint: number?, compact: boolean?, group: string?, groupMax
 export type Held = { key: string, text: string, tone: string, seconds: number?, creatureId: string?, count: number, style: Style? }
 function ToastQueue.hold(held: { Held }, h: Held, cap: number)
 	for _, o in held do
-		if o.key == h.key and o.text == h.text then
+		if o.key == h.key then
 			o.count += h.count
+			o.text = h.text
 			return
 		end
 	end
@@ -67,8 +68,11 @@ end
 -- Same key already showing -> bump its count and restart its timer (returns that item, isNew = false).
 function ToastQueue.push(q: Queue, key: string, text: string, tone: string, now: number, seconds: number?, style: Style?): (Item, boolean)
 	for _, it in q.items do
-		if it.key == key and it.text == text then
+		-- merge on the key alone: the text of a counted row may change ("Copies 3/5" then "Copies 4/5"), and the
+		-- row takes the newest wording
+		if it.key == key then
 			it.count += 1
+			it.text = text
 			it.expires = now + it.seconds
 			return it, false
 		end
