@@ -9,7 +9,7 @@
   "tier": "S",
   "texture": "unique",
   "textureReason": "area atlas costs over 1.5x the triangles",
-  "sharedTris": 452,
+  "sharedTris": 472,
   "tags": [
     "terrain",
     "cliff",
@@ -54,10 +54,9 @@
   "groundY": 16.0,
   "closedSides": [
     "+x",
-    "-x",
-    "+z"
+    "-x"
   ],
-  "tris": 218,
+  "tris": 220,
   "budget": 1500,
   "overBudget": false,
   "voxelCount": 10446,
@@ -82,7 +81,7 @@
       "name": "St_CliffWall_H16_A",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 218,
+      "tris": 220,
       "transparency": 0.0,
       "role": null,
       "size": [
@@ -210,19 +209,19 @@
   ],
   "collisionMode": "kit",
   "collisionLimit": 12,
-  "geometryHash": "f3b5f697c9c59a38",
-  "glbHash": "312925782c52bc5d",
+  "geometryHash": "827d63eab847e88c",
+  "glbHash": "639bb002ea45ae07",
   "textureHash": {
-    "storm_a": "69955e49a4b6d573",
-    "storm_ab": "15020d9346d23905",
-    "storm_b": "65aabe4d55382e2c",
-    "storm_bb": "fecd10dad941581a",
-    "storm_c": "6af2624ee295e637",
-    "storm_cb": "247d5eaf845b0b29",
-    "storm_d": "1271f8ac03c144aa",
-    "storm_db": "92ff0330ee231e54",
-    "storm_e": "35949c785e526769",
-    "storm_eb": "1e6fa97efcc50733"
+    "storm_a": "5995681e3c522bdd",
+    "storm_ab": "90cffb5a21c19262",
+    "storm_b": "7e664fdc59bfd8db",
+    "storm_bb": "0e4e58ed72c16a99",
+    "storm_c": "be14353bae73460c",
+    "storm_cb": "b28b21f0f0c72393",
+    "storm_d": "d562a0284348cc97",
+    "storm_db": "d922b4a423d66c53",
+    "storm_e": "f039d6de6e954dfc",
+    "storm_eb": "11921e05eb135894"
   },
   "spec": {},
   "sockets": null,
@@ -241,8 +240,8 @@
   },
   "timings": {
     "build": 0.001,
-    "mesh": 0.005,
-    "bake": 0.092,
-    "render": 0.1
+    "mesh": 0.031,
+    "bake": 0.427,
+    "render": 0.458
   }
 }

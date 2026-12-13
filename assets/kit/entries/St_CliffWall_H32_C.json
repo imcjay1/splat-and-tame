@@ -9,7 +9,7 @@
   "tier": "S",
   "texture": "unique",
   "textureReason": "area atlas costs over 1.5x the triangles",
-  "sharedTris": 740,
+  "sharedTris": 768,
   "tags": [
     "terrain",
     "cliff",
@@ -54,10 +54,9 @@
   "groundY": 32.0,
   "closedSides": [
     "+x",
-    "-x",
-    "+z"
+    "-x"
   ],
-  "tris": 442,
+  "tris": 444,
   "budget": 1500,
   "overBudget": false,
   "voxelCount": 20708,
@@ -74,7 +73,7 @@
   ],
   "atlas": {
     "width": 512,
-    "height": 256,
+    "height": 512,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -82,7 +81,7 @@
       "name": "St_CliffWall_H32_C",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 442,
+      "tris": 444,
       "transparency": 0.0,
       "role": null,
       "size": [
@@ -198,19 +197,19 @@
   ],
   "collisionMode": "kit",
   "collisionLimit": 12,
-  "geometryHash": "c82a7495884fed5b",
-  "glbHash": "68f2a6fd15439feb",
+  "geometryHash": "be56aff0074c2ec2",
+  "glbHash": "124b3a6f61fd1db1",
   "textureHash": {
-    "storm_a": "0d0480781f6fd228",
-    "storm_ab": "37f988e087517dcb",
-    "storm_b": "273c190348da6542",
-    "storm_bb": "6c02cbee28884608",
-    "storm_c": "22f95b1937c42291",
-    "storm_cb": "c0da4869405470d7",
-    "storm_d": "1c2fd7d19ec2a4b1",
-    "storm_db": "d4b6531553521072",
-    "storm_e": "ffec9c18bb1ff096",
-    "storm_eb": "a4596a49175b2aec"
+    "storm_a": "b53a55c3c57ea5bf",
+    "storm_ab": "e847b23c0aa1335d",
+    "storm_b": "7d1908413d9267d2",
+    "storm_bb": "98cd3cf224a1a641",
+    "storm_c": "4e045bfbed84a02e",
+    "storm_cb": "a45ab8d3df099826",
+    "storm_d": "249405ce0680e1f7",
+    "storm_db": "1723ae1a8565fe65",
+    "storm_e": "68987ac50245778f",
+    "storm_eb": "b9c8a7b428c0f8ae"
   },
   "spec": {},
   "sockets": null,
@@ -228,9 +227,9 @@
     "texture:storm_eb": "assets/kit/textures/St_CliffWall_H32_C__storm_eb.png"
   },
   "timings": {
-    "build": 0.002,
-    "mesh": 0.007,
-    "bake": 0.167,
-    "render": 0.203
+    "build": 0.003,
+    "mesh": 0.029,
+    "bake": 1.065,
+    "render": 1.131
   }
 }

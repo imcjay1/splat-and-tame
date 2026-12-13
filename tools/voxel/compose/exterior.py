@@ -336,6 +336,61 @@ def feature_ok(x, z, ext: dict, blockers) -> bool:
     return all(math.hypot(x - a, z - b) >= clear + 20 for a, b in blockers)
 
 
+# ---- strata dip and warp (pass 5) ---------------------------------------------------------------------------------------
+# The rim pieces are instanced, so their strata cannot follow world XZ inside a mesh. Instead the rim cliffs, corners and
+# lobes come in level variants (_exterior.band_levels: A/B/C at 0, F6 and F12 flat, U0/U6/D6/D12 ramps of 6 studs over 64,
+# about 5 degrees) and strata_variants() picks them from one island-wide field: a dipping plane plus a slow warp,
+# quantised to 0/6/12 at each piece's ends. Neighbours share their joint point, so they share its level, and the bands
+# step and tilt across the island instead of lining up. Per island: dip direction (degrees), rise across the island
+# (studs), warp amplitude (studs) and wavelength.
+STRATA = {"meadow": dict(dir=25.0, rise=13.0, warp=5.0, wave=300.0, ph=0.3),
+          "candy": dict(dir=140.0, rise=11.0, warp=6.0, wave=220.0, ph=1.1),
+          "crystal": dict(dir=70.0, rise=14.0, warp=4.0, wave=340.0, ph=2.0),
+          "storm": dict(dir=205.0, rise=12.0, warp=7.0, wave=200.0, ph=2.7)}
+LEVEL_STEP = 6
+LEVEL_NAMES = {(6, 6): "F6", (12, 12): "F12", (0, 6): "U0", (6, 12): "U6", (6, 0): "D6", (12, 6): "D12"}
+STRATA_KITS = ("T_Rock_Cliff_", "T_Rock_CornerOut_", "T_Rock_CornerIn_", "T_Rock_UnderRim_", "T_Rock_UnderRimOut_")
+
+
+def strata_level(island: str, n: float, x: float, z: float) -> int:
+    """Strata level (0, 6 or 12 studs) of the island's field at island-local (x, z); n = island size in studs."""
+    st = STRATA.get(island.lower())
+    if not st:
+        return 0
+    th = math.radians(st["dir"])
+    u = ((x - n / 2) * math.cos(th) + (z - n / 2) * math.sin(th)) / n + 0.5          # 0..1 across the island
+    w = math.sin(2 * math.pi * x / st["wave"] + st["ph"]) * math.cos(2 * math.pi * z / (st["wave"] * 1.3) - st["ph"])
+    return int(min(12, max(0, round((st["rise"] * u + st["warp"] * w) / LEVEL_STEP) * LEVEL_STEP)))
+
+
+def strata_variants(pieces: list, island: str, n: float) -> int:
+    """Rename the level-0 A/B/C rim cliffs, corners and lobes in `pieces` (island-local, role bluff or underside) to the
+    variant of their strata levels: a straight's start and end come from the field at its two joint points (64-wide
+    pieces ramp by 6; narrower ones stay flat at their start level), corners and corner lobes take the level at their
+    pivot. Returns how many changed. Placement is untouched."""
+    changed = 0
+    for p in pieces:
+        k = p["kit"]
+        if p.get("role") not in ("bluff", "underside") or not k.startswith(STRATA_KITS) or k[-2:] not in ("_A", "_B", "_C"):
+            continue
+        stem, v = k[:-2], k[-1]
+        x, _, z = p["p"]
+        if k.startswith(("T_Rock_Cliff_", "T_Rock_UnderRim_")):
+            w = foot(k)[0]
+            lx = rot(p["yaw"]) @ np.array([1.0, 0.0, 0.0])
+            a = strata_level(island, n, x - lx[0] * w / 2, z - lx[2] * w / 2)
+            b = strata_level(island, n, x + lx[0] * w / 2, z + lx[2] * w / 2)
+            if w != 64 or abs(b - a) != LEVEL_STEP:
+                b = a
+        else:
+            a = b = strata_level(island, n, x, z)
+        nv = LEVEL_NAMES.get((a, b))
+        if nv:
+            p["kit"] = f"{stem}_{nv}"
+            changed += 1
+    return changed
+
+
 def rim_layout(spec, ext: dict, rng, place, features: list | None = None):
     """Rim cliffs, lips, corners and hangs around the island perimeter, with the silhouette features (headlands,
     buttresses, corner bastions; BASE "headland" and on). place(kit, x, y, z, yaw, role) adds a piece

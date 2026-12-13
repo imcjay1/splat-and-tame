@@ -25,8 +25,7 @@
     "candy_c",
     "candy_e",
     "hub",
-    "meadow_a",
-    "storm_c"
+    "meadow_a"
   ],
   "voxelSize": 1.0,
   "voxels": [
@@ -103,9 +102,9 @@
     "glb": "assets/kit/meshes/T_Rock_Cliff_32_H32_B.glb"
   },
   "timings": {
-    "build": 0.002,
+    "build": 0.003,
     "mesh": 0.003,
-    "bake": 0.0,
+    "bake": 0.036,
     "render": 0.0
   }
 }
