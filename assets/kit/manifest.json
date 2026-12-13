@@ -36447,7 +36447,9 @@
         "crystal_a",
         "storm_a",
         "hub",
-        "candy_cb"
+        "candy_cb",
+        "crystal_ab",
+        "crystal_b"
       ],
       "voxelSize": 0.5,
       "voxels": [
@@ -36603,14 +36605,16 @@
         "candy_a": null,
         "crystal_a": null,
         "storm_a": null,
-        "hub": null
+        "hub": null,
+        "crystal_bb": null
       },
       "variants": [
         "meadow_a",
         "candy_a",
         "crystal_a",
         "storm_a",
-        "hub"
+        "hub",
+        "crystal_bb"
       ],
       "voxelSize": 0.5,
       "voxels": [
@@ -36666,7 +36670,8 @@
             "candy_a": "#8FF0D0",
             "crystal_a": "#9AD8FF",
             "storm_a": "#3FE0D0",
-            "hub": "#FFE9A0"
+            "hub": "#FFE9A0",
+            "crystal_bb": "#9AD8FF"
           },
           "size": [
             3.0,
@@ -36720,7 +36725,8 @@
         "candy_a",
         "crystal_a",
         "storm_a",
-        "hub"
+        "hub",
+        "crystal_d"
       ],
       "voxelSize": 0.5,
       "voxels": [
@@ -56382,38 +56388,38 @@
       "solid": false,
       "island": "Crystal",
       "texture": "unique",
-      "modelAssetId": "130977402981159",
-      "meshId": "116493923325106",
-      "stale": false,
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": true,
       "textures": {
-        "crystal_b": "74364609925855"
+        "crystal_b": null
       },
       "variants": [
         "crystal_b"
       ],
       "voxelSize": 1.0,
       "voxels": [
-        640,
-        176,
-        640
+        736,
+        196,
+        720
       ],
       "sizeStuds": [
-        640.0,
-        176.0,
-        640.0
+        736.0,
+        196.0,
+        720.0
       ],
       "footprintStuds": [
-        640.0,
-        176.0,
-        640.0
+        736.0,
+        196.0,
+        720.0
       ],
       "pivotOffset": [
         -320.0,
-        -64.0,
-        -320.0
+        -54.0,
+        -312.0
       ],
       "groundY": null,
-      "tris": 4240,
+      "tris": 5606,
       "parts": [
         {
           "name": "FarLod_Crystal",
@@ -56423,16 +56429,16 @@
           "transparency": 0,
           "colour": null,
           "size": [
-            640.0,
-            176.0,
-            640.0
+            736.0,
+            196.0,
+            720.0
           ],
           "centre": [
             320.0,
-            64.0,
-            320.0
+            54.0,
+            312.0
           ],
-          "meshId": "116493923325106"
+          "meshId": null
         }
       ],
       "collision": [],
@@ -153067,13 +153073,15 @@
         "meadow": null,
         "candy": null,
         "crystal": null,
-        "storm": null
+        "storm": null,
+        "meadow_db": null
       },
       "variants": [
         "meadow",
         "candy",
         "crystal",
-        "storm"
+        "storm",
+        "meadow_db"
       ],
       "voxelSize": 1.0,
       "voxels": [
@@ -156685,13 +156693,15 @@
         "meadow": null,
         "candy": null,
         "crystal": null,
-        "storm": null
+        "storm": null,
+        "meadow_a": null
       },
       "variants": [
         "meadow",
         "candy",
         "crystal",
-        "storm"
+        "storm",
+        "meadow_a"
       ],
       "voxelSize": 1.0,
       "voxels": [
@@ -157611,13 +157621,15 @@
         "meadow": null,
         "candy": null,
         "crystal": null,
-        "storm": null
+        "storm": null,
+        "meadow_a": null
       },
       "variants": [
         "meadow",
         "candy",
         "crystal",
-        "storm"
+        "storm",
+        "meadow_a"
       ],
       "voxelSize": 1.0,
       "voxels": [
@@ -157919,13 +157931,15 @@
         "meadow": null,
         "candy": null,
         "crystal": null,
-        "storm": null
+        "storm": null,
+        "meadow_a": null
       },
       "variants": [
         "meadow",
         "candy",
         "crystal",
-        "storm"
+        "storm",
+        "meadow_a"
       ],
       "voxelSize": 1.0,
       "voxels": [
@@ -158151,13 +158165,15 @@
         "meadow": null,
         "candy": null,
         "crystal": null,
-        "storm": null
+        "storm": null,
+        "meadow_a": null
       },
       "variants": [
         "meadow",
         "candy",
         "crystal",
-        "storm"
+        "storm",
+        "meadow_a"
       ],
       "voxelSize": 1.0,
       "voxels": [
@@ -159831,13 +159847,15 @@
         "meadow": null,
         "candy": null,
         "crystal": null,
-        "storm": null
+        "storm": null,
+        "meadow_a": null
       },
       "variants": [
         "meadow",
         "candy",
         "crystal",
-        "storm"
+        "storm",
+        "meadow_a"
       ],
       "voxelSize": 1.0,
       "voxels": [
@@ -159983,13 +160001,15 @@
         "meadow": null,
         "candy": null,
         "crystal": null,
-        "storm": null
+        "storm": null,
+        "meadow_b": null
       },
       "variants": [
         "meadow",
         "candy",
         "crystal",
-        "storm"
+        "storm",
+        "meadow_b"
       ],
       "voxelSize": 1.0,
       "voxels": [
@@ -160215,13 +160235,17 @@
         "meadow": null,
         "candy": null,
         "crystal": null,
-        "storm": null
+        "storm": null,
+        "meadow_d": null,
+        "meadow_db": null
       },
       "variants": [
         "meadow",
         "candy",
         "crystal",
-        "storm"
+        "storm",
+        "meadow_d",
+        "meadow_db"
       ],
       "voxelSize": 1.0,
       "voxels": [
@@ -165195,13 +165219,15 @@
         "meadow": null,
         "candy": null,
         "crystal": null,
-        "storm": null
+        "storm": null,
+        "meadow_a": null
       },
       "variants": [
         "meadow",
         "candy",
         "crystal",
-        "storm"
+        "storm",
+        "meadow_a"
       ],
       "voxelSize": 1.0,
       "voxels": [
@@ -165501,13 +165527,15 @@
         "meadow": null,
         "candy": null,
         "crystal": null,
-        "storm": null
+        "storm": null,
+        "meadow_a": null
       },
       "variants": [
         "meadow",
         "candy",
         "crystal",
-        "storm"
+        "storm",
+        "meadow_a"
       ],
       "voxelSize": 1.0,
       "voxels": [
@@ -166115,13 +166143,15 @@
         "meadow": null,
         "candy": null,
         "crystal": null,
-        "storm": null
+        "storm": null,
+        "meadow_a": null
       },
       "variants": [
         "meadow",
         "candy",
         "crystal",
-        "storm"
+        "storm",
+        "meadow_a"
       ],
       "voxelSize": 1.0,
       "voxels": [
@@ -166191,13 +166221,15 @@
         "meadow": null,
         "candy": null,
         "crystal": null,
-        "storm": null
+        "storm": null,
+        "meadow_a": null
       },
       "variants": [
         "meadow",
         "candy",
         "crystal",
-        "storm"
+        "storm",
+        "meadow_a"
       ],
       "voxelSize": 1.0,
       "voxels": [
@@ -166267,13 +166299,15 @@
         "meadow": null,
         "candy": null,
         "crystal": null,
-        "storm": null
+        "storm": null,
+        "meadow_a": null
       },
       "variants": [
         "meadow",
         "candy",
         "crystal",
-        "storm"
+        "storm",
+        "meadow_a"
       ],
       "voxelSize": 1.0,
       "voxels": [
