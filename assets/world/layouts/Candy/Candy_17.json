@@ -1080,13 +1080,18 @@
    "kit": "T_Rock_Cliff_32_H16_A",
    "p": [
     -48.0,
-    -7.0,
+    -6.95,
     -66.0
    ],
    "yaw": 180,
    "solid": false,
    "class": "border",
-   "palette": "Candy_E"
+   "palette": "Candy_E",
+   "nudge": [
+    0.0,
+    0.05,
+    0.0
+   ]
   },
   {
    "kit": "T_Rock_Lip_32_A",
@@ -1104,37 +1109,52 @@
    "kit": "T_Rock_Cliff_16_H16_A",
    "p": [
     -24.0,
-    -7.0,
+    -6.95,
     -66.0
    ],
    "yaw": 180,
    "solid": false,
    "class": "border",
-   "palette": "Candy_E"
+   "palette": "Candy_E",
+   "nudge": [
+    0.0,
+    0.05,
+    0.0
+   ]
   },
   {
    "kit": "T_Rock_Lip_16_A",
    "p": [
-    -24.0,
-    5.0,
-    -65.0
+    -24.05,
+    4.95,
+    -65.05
    ],
    "yaw": 180,
    "solid": false,
    "class": "border",
-   "palette": "Candy_E"
+   "palette": "Candy_E",
+   "nudge": [
+    -0.05,
+    -0.05,
+    -0.05
+   ]
   },
   {
    "kit": "T_Rock_Cliff_8_H16_A",
    "p": [
     -12.0,
-    -7.0,
+    -6.95,
     -66.0
    ],
    "yaw": 180,
    "solid": false,
    "class": "border",
-   "palette": "Candy_E"
+   "palette": "Candy_E",
+   "nudge": [
+    0.0,
+    0.05,
+    0.0
+   ]
   },
   {
    "kit": "T_Rock_Lip_8_A",
@@ -1157,13 +1177,18 @@
    "kit": "T_Rock_Cliff_32_H16_A",
    "p": [
     24.0,
-    -7.0,
+    -6.95,
     -66.0
    ],
    "yaw": 180,
    "solid": false,
    "class": "border",
-   "palette": "Candy_E"
+   "palette": "Candy_E",
+   "nudge": [
+    0.0,
+    0.05,
+    0.0
+   ]
   },
   {
    "kit": "T_Rock_Lip_32_A",
@@ -1186,7 +1211,7 @@
    "kit": "T_Rock_Cliff_16_H16_A",
    "p": [
     48.0,
-    -7.05,
+    -6.95,
     -66.05
    ],
    "yaw": 180,
@@ -1195,14 +1220,14 @@
    "palette": "Candy_E",
    "nudge": [
     0.0,
-    -0.05,
+    0.05,
     -0.05
    ]
   },
   {
    "kit": "T_Rock_Lip_16_A",
    "p": [
-    48.0,
+    47.95,
     4.95,
     -65.05
    ],
@@ -1211,7 +1236,7 @@
    "class": "border",
    "palette": "Candy_E",
    "nudge": [
-    0.0,
+    -0.05,
     -0.05,
     -0.05
    ]
@@ -1220,7 +1245,7 @@
    "kit": "T_Rock_Cliff_8_H16_A",
    "p": [
     59.95,
-    -7.1,
+    -6.9,
     -66.1
    ],
    "yaw": 180,
@@ -1229,7 +1254,7 @@
    "palette": "Candy_E",
    "nudge": [
     -0.05,
-    -0.1,
+    0.1,
     -0.1
    ]
   },

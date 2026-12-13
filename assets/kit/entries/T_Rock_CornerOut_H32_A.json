@@ -7,9 +7,9 @@
   "category": "cliff",
   "example": false,
   "tier": "T",
-  "texture": "unique",
+  "texture": "shared",
   "textureReason": "META['texture']",
-  "sharedTris": null,
+  "sharedTris": 1116,
   "tags": [
     "terrain",
     "cliff",
@@ -48,26 +48,23 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 660,
-  "budget": 1625,
+  "tris": 1116,
+  "budget": 2450,
   "overBudget": false,
-  "voxelCount": 11369,
+  "voxelCount": 11395,
   "roles": [
     "grass",
-    "grass.light",
     "grass.shade",
-    "rock",
+    "leaf.shade",
     "rock.dark",
     "rock.light",
-    "rock.shade",
     "soil",
-    "soil.shade",
     "stone",
     "stone.light"
   ],
   "atlas": {
-    "width": 512,
-    "height": 256,
+    "width": 1024,
+    "height": 1024,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -75,7 +72,7 @@
       "name": "T_Rock_CornerOut_H32_A",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 660,
+      "tris": 1116,
       "transparency": 0.0,
       "role": null,
       "size": [
@@ -94,27 +91,18 @@
   "collision": [],
   "collisionMode": "none",
   "collisionLimit": 12,
-  "geometryHash": "a910901f32b0b45b",
-  "glbHash": "7b5de3adc72ad4ed",
-  "textureHash": {
-    "meadow": "7721dc41a071a7a3",
-    "candy": "9517c4fc8b73d79b",
-    "crystal": "73a83e9b37f107aa",
-    "storm": "d14d7f9d3fb70718"
-  },
+  "geometryHash": "e823f4805d9cf21e",
+  "glbHash": "9a22ad88ba460aa9",
+  "textureHash": {},
   "spec": {},
   "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/T_Rock_CornerOut_H32_A.glb",
-    "texture:meadow": "assets/kit/textures/T_Rock_CornerOut_H32_A__meadow.png",
-    "texture:candy": "assets/kit/textures/T_Rock_CornerOut_H32_A__candy.png",
-    "texture:crystal": "assets/kit/textures/T_Rock_CornerOut_H32_A__crystal.png",
-    "texture:storm": "assets/kit/textures/T_Rock_CornerOut_H32_A__storm.png"
+    "glb": "assets/kit/meshes/T_Rock_CornerOut_H32_A.glb"
   },
   "timings": {
-    "build": 0.004,
+    "build": 0.003,
     "mesh": 0.003,
-    "bake": 0.061,
+    "bake": 0.0,
     "render": 0.0
   }
 }

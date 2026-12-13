@@ -37,26 +37,35 @@ BASE = {
     "variants": ["A", "B", "C"],
     "widths": {64: 0.55, 32: 0.33, 16: 0.12},       # width weights for the no-repeat picker
     "heights": [48, 32, 24, 16, 8],                 # cliff course heights (walls stack them)
-    "bluff_height": [(40, 48), (16, 32), (-1e9, 24)],  # (floor at least, cliff height) for the outer rim
+    "bluff_height": [(56, 48), (20, 32), (-1e9, 24)],  # (floor at least, cliff height) for the outer rim
     "under_rim": "T_Rock_UnderRim_64_H{h}_{v}",
     "under_rim_out": "T_Rock_UnderRimOut_H{h}_{v}",
     "under_heights": [48, 72, 96, 120],
     "core": "T_Rock_Core_{kind}_{v}",
     "pinnacles": ["T_Rock_Pinnacle_XL_A", "T_Rock_Pinnacle_L_B", "T_Rock_Pinnacle_L_C", "T_Rock_Pinnacle_XL_C"],
-    "n_pinnacles": 3,
+    "n_pinnacles": 2,
+    # 3 to 5 major hanging masses of different sizes and depths under the core: the floating-mountain silhouette
+    "masses": ["T_Rock_Mass_L_A", "T_Rock_Mass_M_B", "T_Rock_Mass_M_C", "T_Rock_Mass_L_C", "T_Rock_Mass_M_A"],
+    "n_masses": 3,
+    "step_min": 12,                 # a rim cell this much above its neighbour along the edge gets a step cap
+    # massif quarters: rock-walled turf tops instead of T_Massif_Mass (no flat border walls); Shell.massif swaps them
+    "massif_top": {"low": ["T_Rock_MassifTop_64_A", "T_Rock_MassifTop_64_B"],
+                   "high": ["T_Rock_MassifTop_64_C", "T_Rock_MassifTop_64_D"]},
     "stalactites": ["T_Rock_Stalactites_M_A", "T_Rock_Stalactites_S_A", "T_Rock_Stalactites_S_B",
                     "T_Rock_Stalactites_S_C", "T_Rock_Stalactites_M_C", "T_Rock_Stalactites_S_A"],
-    "n_stalactites": 6,
+    "n_stalactites": 3,
     "fragments": ["T_Rock_Fragment_S_A", "T_Rock_Fragment_S_B", "T_Rock_Fragment_M_A", "T_Rock_Fragment_M_B",
                   "T_Rock_Fragment_S_A", "T_Rock_Fragment_L_B"],
-    "n_fragments": 9,
+    "n_fragments": 8,
     "rim_hang": [],                 # family dressing under the lips (preset fills it)
-    "rim_hang_every": 5,            # about one hang per this many rim pieces
+    "rim_hang_every": 6,            # about one hang per this many rim pieces
     "under_hang": [],
-    "n_under_hang": 6,
+    "n_under_hang": 4,
     "walls": True,                  # Stage.wall() uses the rock cliffs
     "wall_variants": 1,             # variants one stage's walls draw from (unique-mesh budget; widths still alternate)
     "wall_widths": {64: 0.6, 32: 0.4},  # widths stage walls draw from (fillers of 16 and 8 close the runs)
+    "wall_caps": False,             # CornerOut caps where a tall stage wall meets the outer rim (new meshes in the
+                                    # stage: off by default, the shell's step cap and step lobe cover the drop)
     "keepout": [],                  # [(x, z, r)] island-local columns kept clear of fragments (bridges, glide lanes)
     "floor": -255,                  # nothing hangs below this (Config.Islands bounds: 260 below the origin)
 }
@@ -74,8 +83,8 @@ FAMILY = {
 
 
 # a cheaper rim and fewer extras, for an island whose shell budget is tight (Storm: README "Exterior kit")
-LITE = {"bluff_height": [(16, 32), (-1e9, 24)], "n_pinnacles": 2, "n_stalactites": 4, "n_fragments": 6,
-        "rim_hang_every": 8, "n_under_hang": 4}
+LITE = {"bluff_height": [(16, 32), (-1e9, 24)], "n_pinnacles": 1, "n_masses": 2, "n_stalactites": 3,
+        "n_fragments": 6, "rim_hang_every": 8, "n_under_hang": 3}
 
 
 def preset(family: str, lite: bool = False, **over) -> dict:
@@ -203,8 +212,10 @@ def perimeter(spec):
     return out
 
 
-def end_kind(spec, cell, e, side) -> str:
-    """At the end of cell's outer edge e on `side` (-1 or +1 along the edge): convex, concave or continue."""
+def end_kind(spec, cell, e, side, step_min: float | None = None) -> str:
+    """At the end of cell's outer edge e on `side` (-1 or +1 along the edge): convex, concave, step (the rim carries
+    on into a neighbour at least step_min lower: this end gets a rounded cap like a convex corner, so no flat end
+    face shows across the drop) or continue."""
     dx, dz = EDGES[e]
     perp = (0, side) if dx else (side, 0)
     nb = (cell[0] + perp[0], cell[1] + perp[1])
@@ -213,6 +224,10 @@ def end_kind(spec, cell, e, side) -> str:
     diag = (nb[0] + dx, nb[1] + dz)
     if spec.cell_kind(diag) != "outer":
         return "concave"
+    if step_min is not None:
+        f, fn = spec.cell_floor(cell), spec.cell_floor(nb)
+        if f is not None and fn is not None and f - fn >= step_min:
+            return "step"
     return "continue"
 
 
@@ -235,10 +250,10 @@ def rim_layout(spec, ext: dict, rng, place):
         ctr = np.array([cell[0] * CELL + HALF, cell[1] * CELL + HALF], float)
         yaw = yaw_for((0, -1), (dx, dz))
         a0, a1 = -HALF, HALF
-        kinds = {s: end_kind(spec, cell, e, s) for s in (-1, 1)}
-        if kinds[-1] in ("convex", "concave"):
+        kinds = {s: end_kind(spec, cell, e, s, ext.get("step_min")) for s in (-1, 1)}
+        if kinds[-1] in ("convex", "concave", "step"):
             a0 += 16
-        if kinds[1] in ("convex", "concave"):
+        if kinds[1] in ("convex", "concave", "step"):
             a1 -= 16
         pieces = partition(int(a1 - a0), ext, pick)
         a = a0
@@ -261,7 +276,7 @@ def rim_layout(spec, ext: dict, rng, place):
             a += w
         # corners, each once
         for s in (-1, 1):
-            if kinds[s] not in ("convex", "concave"):
+            if kinds[s] not in ("convex", "concave", "step"):
                 continue
             perp = (0, s) if dx else (s, 0)
             corner_pt = ctr + out * HALF + np.array(perp, float) * HALF
@@ -270,7 +285,7 @@ def rim_layout(spec, ext: dict, rng, place):
                 continue
             done_corners.add(key)
             v = corner_pick.pick(ext["variants"])
-            if kinds[s] == "convex":
+            if kinds[s] in ("convex", "step"):
                 cyaw = yaw_two((0, -1), (-1, 0), (dx, dz), perp)
                 p = corner_pt - out * 4 - np.array(perp, float) * 4
                 place(ext["corner_out"].format(h=H, v=v), p[0], top - H, p[1], cyaw, "bluff")
@@ -308,7 +323,16 @@ def under_layout(spec, ext: dict, rng, place, bottoms: dict, core_top: float):
         yaw = yaw_for((0, -1), (dx, dz))
         for k, mid in enumerate((-32.0, 32.0)):
             s = -1 if k == 0 else 1
-            kind = end_kind(spec, cell, e, s)
+            kind = end_kind(spec, cell, e, s, ext.get("step_min"))
+            if kind == "step":
+                # a step down to the neighbour along the rim: a second lobe turned to face the lower cell, hanging
+                # from this cell's cliff bottom, so the drop shows rock tapering in, not a flat end face or a gap
+                perp = (0, s) if dx else (s, 0)
+                corner_pt = ctr + out * HALF + np.array(perp, float) * HALF
+                bp2 = corner_pt - out * 32
+                p2 = bp2 - np.array(perp, float) * 28
+                place(ext["under_rim"].format(h=H, v=pick.pick(ext["variants"])), p2[0], top - H + 0.5, p2[1],
+                      yaw_for((0, -1), perp), "underside")
             if kind == "convex":
                 perp = (0, s) if dx else (s, 0)
                 corner_pt = ctr + out * HALF + np.array(perp, float) * HALF
@@ -364,7 +388,28 @@ def extras_layout(spec, ext: dict, rng, place, bottoms: dict, core_top: float, s
     def far_enough(x, z, r):
         return all(math.hypot(x - a, z - b) > r + c for a, b, c in placed)
 
-    # pinnacles: 2 to 4 within 150 studs of the centre, not symmetric
+    # major hanging masses first: different sizes, spread round the core, each hung a different depth into it
+    tries, got = 0, 0
+    mk = list(ext.get("masses") or [])
+    while mk and got < ext.get("n_masses", 0) and tries < 300:
+        tries += 1
+        a, r = rng.uniform(0, 2 * np.pi), rng.uniform(40, 190)
+        x, z = half + r * math.cos(a), half + r * math.sin(a)
+        k = mk[got % len(mk)]
+        fw = foot(k)[0]
+        if not far_enough(x, z, fw * 0.45):
+            continue
+        y = surface(x, z)
+        if y is None:
+            continue
+        fh = grid_h(k)
+        art = fh - meta(k)["meshSizeStuds"][1]
+        py = y + float(rng.uniform(14, 34)) + 0.5 - fh       # tucked 14 to 34 into the dome: varied depths
+        py = max(py, ext["floor"] - art)
+        place(k, x, py, z, int(rng.integers(4)) * 90, "underside")
+        placed.append((x, z, fw * 0.45))
+        got += 1
+    # pinnacles: within 150 studs of the centre, not symmetric
     tries = 0
     pk = list(ext["pinnacles"])
     got = 0
@@ -375,7 +420,7 @@ def extras_layout(spec, ext: dict, rng, place, bottoms: dict, core_top: float, s
         k = pk[got % len(pk)]
         fw, _, _ = foot(k)
         fh = grid_h(k)
-        if not far_enough(x, z, fw * 0.8):
+        if not far_enough(x, z, fw * 0.6):
             continue
         y = surface(x, z)
         if y is None:
@@ -505,3 +550,92 @@ def make_surface(pieces: list[dict]):
                 best = y if best is None else min(best, y)
         return best
     return surface
+
+
+def massif_joins(s, ext: dict) -> int:
+    """Rock walls between the quarters of a massif cell whose tops differ (the T_Massif_Mass border used to show as a
+    flat wall there; the exterior massif tops have closed sides). s is the massif cell's Stage; its levels give the
+    quarter tops. Returns the number of walls added."""
+    L = s.levels
+    pick = NoRepeat(s.rng)
+    n = 0
+    for qi in (0, 1):
+        for qj in (0, 1):
+            top = float(L[qi * 4][qj * 4])
+            for di, dj in ((1, 0), (0, 1)):
+                ni, nj = qi + di, qj + dj
+                if ni > 1 or nj > 1:
+                    continue
+                other = float(L[ni * 4][nj * 4])
+                if abs(top - other) < 0.5:
+                    continue
+                hi_q, lo_v, hi_v = ((qi, qj), other, top) if top > other else ((ni, nj), top, other)
+                # the join line runs through the cell middle; the face looks from the higher quarter to the lower
+                face = (-di, -dj) if hi_q == (ni, nj) else (di, dj)
+                yaw = yaw_for((0, -1), face)
+                rise = hi_v - lo_v
+                a = -HALF + 64 * (qj if di else qi)
+                for w, v in partition(64, ext, pick, ext.get("wall_widths")):
+                    mid = a + w / 2
+                    bp = np.array([0.0, mid]) if di else np.array([mid, 0.0])
+                    p = bp - np.array(face, float) * (BACK - (BACK + JUT) / 2)
+                    for hgt, ly in wall_courses(rise, ext["heights"], 8):
+                        s.add(ext["cliff"].format(w=w, h=hgt, v=v), p[0], lo_v + ly - s.floor, p[1], yaw, cls="border")
+                    lp = bp - np.array(face, float) * 1.0
+                    s.add(ext["lip"].format(w=w, v=v), lp[0], hi_v - LIP_DROP - s.floor, lp[1], yaw, cls="border")
+                    a += w
+                n += 1
+    return n
+
+
+def riser_lips(spec):
+    """Island-local lips of the stages' rim risers (Stage.rim_risers), from the stage files on disk: straight
+    [(yaw, perpendicular coordinate, lo, hi)] and corner [(x, z)]."""
+    import json
+    import os
+    straight, corners = [], []
+    for sid in spec.stage_ids:
+        path = spec.layout_path(sid)
+        if not os.path.exists(path):
+            continue
+        st = json.load(open(path))
+        c = st["cell"]
+        ox, oz = c[0] * CELL + HALF, c[1] * CELL + HALF
+        for pc in st["pieces"]:
+            if not pc.get("riser"):
+                continue
+            x, z = pc["p"][0] + ox, pc["p"][2] + oz
+            if pc["kit"].startswith("T_Rock_LipOut"):
+                corners.append((x, z))
+            elif pc["kit"].startswith("T_Rock_Lip_"):
+                w = foot(pc["kit"])[0]
+                horiz = pc["yaw"] in (0, 180)
+                straight.append((pc["yaw"], z if horiz else x, (x if horiz else z) - w / 2, (x if horiz else z) + w / 2))
+    return straight, corners
+
+
+def drop_buried_lips(pieces: list, spec) -> list:
+    """The rim lips a stage's riser stands on (the riser carries its own lip at the raised floor; the buried one
+    pokes out between its buttresses): returns pieces without them."""
+    straight, corners = riser_lips(spec)
+    if not straight and not corners:
+        return pieces
+    keep = []
+    for pc in pieces:
+        k = pc["kit"]
+        if pc.get("role") == "bluff" and k.startswith("T_Rock_LipOut"):
+            if any(abs(pc["p"][0] - x) < 1.5 and abs(pc["p"][2] - z) < 1.5 for x, z in corners):
+                continue
+        elif pc.get("role") == "bluff" and k.startswith("T_Rock_Lip_"):
+            w = foot(k)[0]
+            horiz = pc["yaw"] in (0, 180)
+            perp = pc["p"][2] if horiz else pc["p"][0]
+            a0 = (pc["p"][0] if horiz else pc["p"][2]) - w / 2
+            reach = a0
+            for lo, hi in sorted((lo, hi) for y, q, lo, hi in straight if y == pc["yaw"] and abs(q - perp) < 1.0):
+                if lo <= reach + 0.5:
+                    reach = max(reach, hi)
+            if reach >= a0 + w - 0.5:
+                continue
+        keep.append(pc)
+    return keep

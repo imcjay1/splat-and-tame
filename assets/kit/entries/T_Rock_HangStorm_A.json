@@ -7,9 +7,9 @@
   "category": "cliff",
   "example": false,
   "tier": "S",
-  "texture": "unique",
+  "texture": "shared",
   "textureReason": "META['texture']",
-  "sharedTris": null,
+  "sharedTris": 548,
   "tags": [
     "terrain",
     "exterior",
@@ -54,8 +54,8 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 128,
-  "budget": 700,
+  "tris": 548,
+  "budget": 1050,
   "overBudget": false,
   "voxelCount": 387,
   "roles": [
@@ -67,8 +67,8 @@
     "stone.dark"
   ],
   "atlas": {
-    "width": 256,
-    "height": 256,
+    "width": 1024,
+    "height": 1024,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -76,7 +76,7 @@
       "name": "T_Rock_HangStorm_A",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 128,
+      "tris": 548,
       "transparency": 0.0,
       "role": null,
       "size": [
@@ -95,39 +95,18 @@
   "collision": [],
   "collisionMode": "none",
   "collisionLimit": 12,
-  "geometryHash": "acba3fe22337546a",
-  "glbHash": "0c296026667370bf",
-  "textureHash": {
-    "storm_a": "57543fc4b6d6cefb",
-    "storm_ab": "8ed806a512669ba6",
-    "storm_b": "b0da67cf2cbe7aa7",
-    "storm_bb": "18cbad90869ce24d",
-    "storm_c": "7024dfb9bbd4eb29",
-    "storm_cb": "f48ed32da5d7ae9c",
-    "storm_d": "b9d368ed5e1ea5f4",
-    "storm_db": "626de3c12357ec2f",
-    "storm_e": "94d6fdd5b3701fdc",
-    "storm_eb": "d7368f41415a0bbb"
-  },
+  "geometryHash": "a624e80573abf58c",
+  "glbHash": "35ba10e645767dcf",
+  "textureHash": {},
   "spec": {},
   "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/T_Rock_HangStorm_A.glb",
-    "texture:storm_a": "assets/kit/textures/T_Rock_HangStorm_A__storm_a.png",
-    "texture:storm_ab": "assets/kit/textures/T_Rock_HangStorm_A__storm_ab.png",
-    "texture:storm_b": "assets/kit/textures/T_Rock_HangStorm_A__storm_b.png",
-    "texture:storm_bb": "assets/kit/textures/T_Rock_HangStorm_A__storm_bb.png",
-    "texture:storm_c": "assets/kit/textures/T_Rock_HangStorm_A__storm_c.png",
-    "texture:storm_cb": "assets/kit/textures/T_Rock_HangStorm_A__storm_cb.png",
-    "texture:storm_d": "assets/kit/textures/T_Rock_HangStorm_A__storm_d.png",
-    "texture:storm_db": "assets/kit/textures/T_Rock_HangStorm_A__storm_db.png",
-    "texture:storm_e": "assets/kit/textures/T_Rock_HangStorm_A__storm_e.png",
-    "texture:storm_eb": "assets/kit/textures/T_Rock_HangStorm_A__storm_eb.png"
+    "glb": "assets/kit/meshes/T_Rock_HangStorm_A.glb"
   },
   "timings": {
     "build": 0.001,
-    "mesh": 0.002,
-    "bake": 0.047,
+    "mesh": 0.001,
+    "bake": 0.478,
     "render": 0.0
   }
 }

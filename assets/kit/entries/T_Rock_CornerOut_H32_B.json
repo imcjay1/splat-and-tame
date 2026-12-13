@@ -7,9 +7,9 @@
   "category": "cliff",
   "example": false,
   "tier": "T",
-  "texture": "unique",
+  "texture": "shared",
   "textureReason": "META['texture']",
-  "sharedTris": null,
+  "sharedTris": 1372,
   "tags": [
     "terrain",
     "cliff",
@@ -23,8 +23,7 @@
     "candy",
     "crystal",
     "storm",
-    "meadow_a",
-    "storm_c"
+    "meadow_a"
   ],
   "voxelSize": 1.0,
   "voxels": [
@@ -50,26 +49,23 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 1006,
-  "budget": 1625,
+  "tris": 1372,
+  "budget": 2450,
   "overBudget": false,
-  "voxelCount": 11217,
+  "voxelCount": 10894,
   "roles": [
     "grass",
-    "grass.light",
     "grass.shade",
-    "rock",
+    "leaf.shade",
     "rock.dark",
     "rock.light",
-    "rock.shade",
     "soil",
-    "soil.shade",
     "stone",
     "stone.light"
   ],
   "atlas": {
-    "width": 512,
-    "height": 512,
+    "width": 1024,
+    "height": 1024,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -77,7 +73,7 @@
       "name": "T_Rock_CornerOut_H32_B",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 1006,
+      "tris": 1372,
       "transparency": 0.0,
       "role": null,
       "size": [
@@ -96,31 +92,18 @@
   "collision": [],
   "collisionMode": "none",
   "collisionLimit": 12,
-  "geometryHash": "feb79d2b8f78fdc8",
-  "glbHash": "aabc32801eeb8c79",
-  "textureHash": {
-    "meadow": "1977a0cae0b691c2",
-    "candy": "ef47b74d70e86dd3",
-    "crystal": "ae107b380b822e13",
-    "storm": "5c7231b2d47f6617",
-    "meadow_a": "2201f965dcbb3f06",
-    "storm_c": "6cf195124435d276"
-  },
+  "geometryHash": "df9c5721c99cacbd",
+  "glbHash": "a59473600c5d89f4",
+  "textureHash": {},
   "spec": {},
   "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/T_Rock_CornerOut_H32_B.glb",
-    "texture:meadow": "assets/kit/textures/T_Rock_CornerOut_H32_B__meadow.png",
-    "texture:candy": "assets/kit/textures/T_Rock_CornerOut_H32_B__candy.png",
-    "texture:crystal": "assets/kit/textures/T_Rock_CornerOut_H32_B__crystal.png",
-    "texture:storm": "assets/kit/textures/T_Rock_CornerOut_H32_B__storm.png",
-    "texture:meadow_a": "assets/kit/textures/T_Rock_CornerOut_H32_B__meadow_a.png",
-    "texture:storm_c": "assets/kit/textures/T_Rock_CornerOut_H32_B__storm_c.png"
+    "glb": "assets/kit/meshes/T_Rock_CornerOut_H32_B.glb"
   },
   "timings": {
-    "build": 0.005,
+    "build": 0.002,
     "mesh": 0.003,
-    "bake": 0.192,
+    "bake": 0.0,
     "render": 0.0
   }
 }

@@ -7,9 +7,9 @@
   "category": "cliff",
   "example": false,
   "tier": "S",
-  "texture": "unique",
+  "texture": "shared",
   "textureReason": "META['texture']",
-  "sharedTris": null,
+  "sharedTris": 710,
   "tags": [
     "terrain",
     "rim",
@@ -26,9 +26,11 @@
     "crystal",
     "storm",
     "candy_c",
+    "candy_d",
     "crystal_b",
+    "hub",
     "meadow_a",
-    "meadow_db",
+    "meadow_d",
     "storm_c"
   ],
   "voxelSize": 0.5,
@@ -46,27 +48,26 @@
   "meshSizeStuds": [
     22.0,
     4.0,
-    22.5
+    22.0
   ],
   "pivotOffset": [
     -1.0,
     -4.0,
-    -0.75
+    -1.0
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 1012,
-  "budget": 1150,
+  "tris": 710,
+  "budget": 1700,
   "overBudget": false,
-  "voxelCount": 1804,
+  "voxelCount": 1832,
   "roles": [
     "grass",
-    "grass.light",
     "grass.shade"
   ],
   "atlas": {
-    "width": 512,
-    "height": 256,
+    "width": 1024,
+    "height": 1024,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -74,18 +75,18 @@
       "name": "T_Rock_LipOut_B",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 1012,
+      "tris": 710,
       "transparency": 0.0,
       "role": null,
       "size": [
         22.0,
         4.0,
-        22.5
+        22.0
       ],
       "centre": [
         1.0,
         4.0,
-        0.75
+        1.0
       ],
       "colour": null
     }
@@ -93,37 +94,18 @@
   "collision": [],
   "collisionMode": "none",
   "collisionLimit": 12,
-  "geometryHash": "31cb857b2c520a42",
-  "glbHash": "ec26a3823ac29e57",
-  "textureHash": {
-    "meadow": "b0e419da43f20a0f",
-    "candy": "117bfff835758a36",
-    "crystal": "d33fc7f7dba5df23",
-    "storm": "c907ccb0b181992d",
-    "candy_c": "47f870d15394e4b8",
-    "crystal_b": "0aa96de5bc13de6e",
-    "meadow_a": "43a61ce0774e52e3",
-    "meadow_db": "d6d6f89e8b036f7e",
-    "storm_c": "499bea964b104572"
-  },
+  "geometryHash": "4318c2ad607f2efb",
+  "glbHash": "0cdc6bd91e592255",
+  "textureHash": {},
   "spec": {},
   "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/T_Rock_LipOut_B.glb",
-    "texture:meadow": "assets/kit/textures/T_Rock_LipOut_B__meadow.png",
-    "texture:candy": "assets/kit/textures/T_Rock_LipOut_B__candy.png",
-    "texture:crystal": "assets/kit/textures/T_Rock_LipOut_B__crystal.png",
-    "texture:storm": "assets/kit/textures/T_Rock_LipOut_B__storm.png",
-    "texture:candy_c": "assets/kit/textures/T_Rock_LipOut_B__candy_c.png",
-    "texture:crystal_b": "assets/kit/textures/T_Rock_LipOut_B__crystal_b.png",
-    "texture:meadow_a": "assets/kit/textures/T_Rock_LipOut_B__meadow_a.png",
-    "texture:meadow_db": "assets/kit/textures/T_Rock_LipOut_B__meadow_db.png",
-    "texture:storm_c": "assets/kit/textures/T_Rock_LipOut_B__storm_c.png"
+    "glb": "assets/kit/meshes/T_Rock_LipOut_B.glb"
   },
   "timings": {
     "build": 0.002,
     "mesh": 0.003,
-    "bake": 0.216,
+    "bake": 0.0,
     "render": 0.0
   }
 }

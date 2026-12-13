@@ -5,8 +5,8 @@ import _exterior as X
 
 META = {
     "name": "T_Rock_Fragment_M", "category": "cliff", "tags": ["terrain", "exterior", "floating"], "island": "any", "palettes": X.PAL4,
-    "voxel": 1.0, "size": (16, 18, 16), "variants": {"A": {}, "B": {}}, "budget": 900,
-    "texture": "unique", "collision": "none",
+    "voxel": 1.0, "size": (16, 18, 16), "variants": {"A": {}, "B": {}}, "budget": 1350,
+    "texture": "shared", "collision": "none",
 }
 
 

@@ -1094,7 +1094,7 @@
    "kit": "T_Terrace_Edge_Straight_B",
    "p": [
     56.0,
-    -0.1,
+    -0.05,
     -2.05
    ],
    "yaw": 180,
@@ -1103,7 +1103,7 @@
    "terrace": true,
    "nudge": [
     0.0,
-    -0.1,
+    -0.05,
     -0.05
    ]
   },
@@ -1112,7 +1112,7 @@
    "p": [
     -66.05,
     -2.05,
-    -47.95
+    -47.9
    ],
    "yaw": 270,
    "solid": false,
@@ -1121,7 +1121,7 @@
    "nudge": [
     -0.05,
     -0.05,
-    0.05
+    0.1
    ]
   },
   {
@@ -1145,8 +1145,20 @@
    "kit": "T_Rock_Cliff_16_H16_A",
    "p": [
     -66.0,
-    -2.1,
+    -2.0,
     -24.0
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "border",
+   "palette": "Candy_E"
+  },
+  {
+   "kit": "T_Rock_Lip_16_A",
+   "p": [
+    -65.0,
+    10.0,
+    -23.95
    ],
    "yaw": 270,
    "solid": false,
@@ -1154,21 +1166,9 @@
    "palette": "Candy_E",
    "nudge": [
     0.0,
-    -0.1,
-    0.0
+    0.0,
+    0.05
    ]
-  },
-  {
-   "kit": "T_Rock_Lip_16_A",
-   "p": [
-    -65.0,
-    10.0,
-    -24.0
-   ],
-   "yaw": 270,
-   "solid": false,
-   "class": "border",
-   "palette": "Candy_E"
   },
   {
    "kit": "T_Rock_Cliff_8_H16_A",
@@ -1203,18 +1203,13 @@
    "kit": "T_Rock_Cliff_32_H16_A",
    "p": [
     -66.0,
-    -2.05,
+    -2.0,
     24.0
    ],
    "yaw": 270,
    "solid": false,
    "class": "border",
-   "palette": "Candy_E",
-   "nudge": [
-    0.0,
-    -0.05,
-    0.0
-   ]
+   "palette": "Candy_E"
   },
   {
    "kit": "T_Rock_Lip_32_A",
@@ -1237,8 +1232,20 @@
    "kit": "T_Rock_Cliff_16_H16_A",
    "p": [
     -66.0,
-    -2.05,
+    -2.0,
     48.0
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "border",
+   "palette": "Candy_E"
+  },
+  {
+   "kit": "T_Rock_Lip_16_A",
+   "p": [
+    -65.0,
+    10.0,
+    48.05
    ],
    "yaw": 270,
    "solid": false,
@@ -1246,25 +1253,8 @@
    "palette": "Candy_E",
    "nudge": [
     0.0,
-    -0.05,
-    0.0
-   ]
-  },
-  {
-   "kit": "T_Rock_Lip_16_A",
-   "p": [
-    -65.05,
-    9.9,
-    47.95
-   ],
-   "yaw": 270,
-   "solid": false,
-   "class": "border",
-   "palette": "Candy_E",
-   "nudge": [
-    -0.05,
-    -0.1,
-    -0.05
+    0.0,
+    0.05
    ]
   },
   {
@@ -1282,14 +1272,19 @@
   {
    "kit": "T_Rock_Lip_8_A",
    "p": [
-    -65.0,
-    10.0,
+    -65.05,
+    9.95,
     60.0
    ],
    "yaw": 270,
    "solid": false,
    "class": "border",
-   "palette": "Candy_E"
+   "palette": "Candy_E",
+   "nudge": [
+    -0.05,
+    -0.05,
+    0.0
+   ]
   },
   {
    "kit": "T_Ramp_Stairs_H15_A",

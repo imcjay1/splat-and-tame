@@ -5,8 +5,8 @@ import _exterior as X
 
 META = {
     "name": "T_Rock_Core_EdgeB", "category": "cliff", "tags": ["terrain", "underside", "exterior", "floating"], "island": "any", "palettes": X.PAL4,
-    "voxel": 1.0, "size": (128, 188, 128), "variants": {"A": {}, "B": {}, "C": {}}, "budget": 5000,
-    "texture": "unique", "collision": "none",
+    "voxel": 1.0, "size": (128, 188, 128), "variants": {"A": {}, "B": {}, "C": {}}, "budget": 7500,
+    "texture": "shared", "collision": "none",
     "closed": ["+y"],
 }
 

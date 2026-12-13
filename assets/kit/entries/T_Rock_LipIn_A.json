@@ -7,9 +7,9 @@
   "category": "cliff",
   "example": false,
   "tier": "S",
-  "texture": "unique",
+  "texture": "shared",
   "textureReason": "META['texture']",
-  "sharedTris": null,
+  "sharedTris": 400,
   "tags": [
     "terrain",
     "rim",
@@ -39,29 +39,28 @@
     28.0
   ],
   "meshSizeStuds": [
-    19.5,
+    20.0,
     6.0,
-    19.5
+    19.0
   ],
   "pivotOffset": [
-    4.25,
+    4.0,
     -3.0,
-    4.25
+    4.5
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 600,
-  "budget": 1150,
+  "tris": 400,
+  "budget": 1700,
   "overBudget": false,
-  "voxelCount": 1707,
+  "voxelCount": 1700,
   "roles": [
     "grass",
-    "grass.light",
     "grass.shade"
   ],
   "atlas": {
-    "width": 256,
-    "height": 256,
+    "width": 1024,
+    "height": 1024,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -69,18 +68,18 @@
       "name": "T_Rock_LipIn_A",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 600,
+      "tris": 400,
       "transparency": 0.0,
       "role": null,
       "size": [
-        19.5,
+        20.0,
         6.0,
-        19.5
+        19.0
       ],
       "centre": [
-        -4.25,
+        -4.0,
         3.0,
-        -4.25
+        -4.5
       ],
       "colour": null
     }
@@ -88,27 +87,18 @@
   "collision": [],
   "collisionMode": "none",
   "collisionLimit": 12,
-  "geometryHash": "11a67dfc91d8cbc1",
-  "glbHash": "d48aaa1def9e8380",
-  "textureHash": {
-    "meadow": "0eb59629568564e3",
-    "candy": "d1c2ed93bc775703",
-    "crystal": "c0ef00e064d1682b",
-    "storm": "4ad834d911a4cc47"
-  },
+  "geometryHash": "6778efd94161e0d7",
+  "glbHash": "36fa99d7c300a3e3",
+  "textureHash": {},
   "spec": {},
   "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/T_Rock_LipIn_A.glb",
-    "texture:meadow": "assets/kit/textures/T_Rock_LipIn_A__meadow.png",
-    "texture:candy": "assets/kit/textures/T_Rock_LipIn_A__candy.png",
-    "texture:crystal": "assets/kit/textures/T_Rock_LipIn_A__crystal.png",
-    "texture:storm": "assets/kit/textures/T_Rock_LipIn_A__storm.png"
+    "glb": "assets/kit/meshes/T_Rock_LipIn_A.glb"
   },
   "timings": {
-    "build": 0.003,
-    "mesh": 0.004,
-    "bake": 0.067,
+    "build": 0.002,
+    "mesh": 0.003,
+    "bake": 0.0,
     "render": 0.0
   }
 }

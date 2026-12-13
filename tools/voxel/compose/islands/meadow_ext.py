@@ -271,6 +271,8 @@ def step_caps(spec, ext) -> list[dict]:
     75 studs): where two neighbouring rim cells differ by more than STEP_CAP, stack CornerOut courses on the upper
     cell's corner from its cliff top down to the lower floor, so the step turns a rounded rock corner instead of
     showing the straights' and lobes' flat end faces."""
+    if (ext or {}).get("step_min") is not None:
+        return []  # (v2) the core exterior caps rim steps itself (exterior.end_kind "step": CornerOut, LipOut, step lobe)
     from compose.shell import piece
     out = []
     for cell, e, f in exterior.perimeter(spec):

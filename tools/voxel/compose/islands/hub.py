@@ -23,6 +23,10 @@ STAND_KIT = "O_UpgradeStand_{n}_Lite"  # O_UpgradeStand_<n>[_Lite] shows Config.
 STAND_PALETTE = "Meadow"  # the stands' and pen fence's textures (their defs bake meadow and candy, no hub)
 EDGE_PALETTE = "Meadow"  # rim cliffs and parapet: uploaded with meadow textures (no hub bake)
 PATH_PALETTE = "Meadow"  # T_Path_Straight_B and T_Path_Corner_B both have meadow textures uploaded
+# rock1/rock2 exterior kit (compose/exterior.py, README "Exterior kit"): rock rim with turf lips round the hub, lobes
+# under it and one great hanging mass under the middle, in the hub palette, all in the shell (Persistent, no
+# collision). False keeps the old H24 cliffs and underside chunks.
+HUB_EXTERIOR = True
 UPGRADES = os.path.join(os.path.dirname(LAYOUTS), "..", "..", "src", "Shared", "Config", "Upgrades.luau")
 
 
@@ -197,6 +201,69 @@ class Hub:
         for x, y, z in ((30, 2, 190), (-190, 4, 40)):
             self.shell.append({"kit": "N_Tree_Puff_S_A", "p": [x, y, z], "yaw": 0, "solid": False, "role": "islet"})
 
+    def rock_edge(self):
+        """Exterior kit rim (shell, hub palette): H24 rock cliffs with their face plane on the plaza edge (+-144), top
+        0.5 under the lawn, rounded outer corners, turf lips (none across the Puff Bridge exit, x 40 to 56 on the
+        north edge, where the deck meets the lawn), lobes under the rim and T_Rock_Mass_XL under the middle."""
+        from .. import exterior as X
+        ext = X.preset("meadow")
+        H, top, f = 24, -0.5, 0.0
+        pick = X.NoRepeat(self.rng)
+        def put(k, x, y, z, yaw, role):
+            self.shell.append({"kit": k, "p": [round(x), round(y * 2) / 2, round(z)], "yaw": int(yaw) % 360,
+                               "solid": False, "role": role})
+        runs = {"N": [(-128, 64), (-64, 64), (0, 32), (32, 8), (40, 16), (56, 8), (64, 64)]}
+        for e in "SWE":
+            runs[e] = None
+        for e, (dx, dz) in (("N", (0, -1)), ("S", (0, 1)), ("W", (-1, 0)), ("E", (1, 0))):
+            out = np.array([dx, dz], float)
+            along = np.array([0.0, 1.0]) if dx else np.array([1.0, 0.0])
+            yaw = yaw_for((0, -1), (dx, dz))
+            if runs[e] is None:
+                seq, a = [], -128
+                for w, v in X.partition(256, ext, pick):
+                    seq.append((a, w, v))
+                    a += w
+            else:
+                seq = [(a, w, ext["variants"][(n * 2 + 1) % 3]) for n, (a, w) in enumerate(runs[e])]
+            for a, w, v in seq:
+                bp = out * 144 + along * (a + w / 2)
+                p = bp - out * (X.BACK - (X.BACK + X.JUT) / 2)
+                if w >= 8:
+                    put(ext["cliff"].format(w=w, h=H, v=v), p[0], top - H, p[1], yaw, "bluff")
+                if not (e == "N" and a == 40):
+                    lp = bp - out * 1.0
+                    put(ext["lip"].format(w=w, v=v), lp[0], f - X.LIP_DROP, lp[1], yaw, "bluff")
+        for (sx, sz) in ((-1, -1), (1, -1), (1, 1), (-1, 1)):
+            e1, e2 = (0, sz), (sx, 0)
+            cyaw = yaw_two((0, -1), (-1, 0), e1, e2)
+            cp = np.array([sx * 144.0, sz * 144.0])
+            p = cp - np.array(e1, float) * 4 - np.array(e2, float) * 4
+            v = pick.pick(ext["variants"])
+            put(ext["corner_out"].format(h=H, v=v), p[0], top - H, p[1], cyaw, "bluff")
+            put(ext["lip_out"].format(v=v), p[0], f - X.LIP_DROP, p[1], cyaw, "bluff")
+        # under the rim: corner lobes, then 64 + 64 + 32 along each side; their inner edges meet the mass at +-80
+        LH = 48
+        ltop = top - H
+        for (sx, sz) in ((-1, -1), (1, -1), (1, 1), (-1, 1)):
+            e1, e2 = (0, sz), (sx, 0)
+            cyaw = yaw_two((0, -1), (-1, 0), e1, e2)
+            cp = np.array([sx * 144.0, sz * 144.0])
+            p = cp - np.array(e1, float) * 28 - np.array(e2, float) * 28
+            put(f"T_Rock_UnderRimOut_H{LH}_{pick.pick(ext['variants'])}", p[0], ltop - LH, p[1], cyaw, "underside")
+        for e, (dx, dz) in (("N", (0, -1)), ("S", (0, 1)), ("W", (-1, 0)), ("E", (1, 0))):
+            out = np.array([dx, dz], float)
+            along = np.array([0.0, 1.0]) if dx else np.array([1.0, 0.0])
+            yaw = yaw_for((0, -1), (dx, dz))
+            a = -80
+            for w in (64, 32, 64):
+                bp = out * 144 + along * (a + w / 2)
+                p = bp - out * 28
+                put(f"T_Rock_UnderRim_{w}_H{LH}_{pick.pick(ext['variants'])}", p[0], ltop - LH, p[1], yaw, "underside")
+                a += w
+        mk = "T_Rock_Mass_XL_B"
+        put(mk, 0, ltop + 0.5 - meta(mk)["footprintStuds"][1] + 0, 0, 90, "underside")
+
     def build(self):
         HALF, PLAZA = 144, 48
         # ground: plaza paving in the centre cell, 32-stud tiles elsewhere; the edge is an 8-stud grass-lipped cliff
@@ -215,7 +282,10 @@ class Hub:
                     continue
                 self.add("T_Ground_Flat_32_D", x, -4, z, 90 * ((i * j) % 4), cls="ground")
         self.slab([0, -2, 0], [288, 4, 288], "ground", "hub floor")
-        self.edge()
+        if HUB_EXTERIOR:
+            self.rock_edge()
+        else:
+            self.edge()
 
         # bridge lane north from the plaza between Plot2 and Plot3
         for z in (-56, -72, -88, -104, -120, -136):
@@ -321,14 +391,17 @@ class Hub:
         self.gardens()
         self.rim()
 
-        # underside (Persistent): 3 x 3 of 96-stud chunks under the plaza ring, keel under the centre
-        for i, x in enumerate((-96, 0, 96)):
+        # underside (Persistent): 3 x 3 of 96-stud chunks under the plaza ring, keel under the centre (rock_edge() does
+        # the exterior kit's instead)
+        for i, x in enumerate((-96, 0, 96) if not HUB_EXTERIOR else ()):
             for j, z in enumerate((-96, 0, 96)):
                 centre = (i, j) == (1, 1)
                 k = f"T_Underside_Chunk_96_H{'144' if centre else '96'}_{'ABCD'[(i + 2 * j) % 4]}"
                 h = 144 if centre else 96
                 self.shell.append({"kit": k, "p": [x, -8 - h, z], "yaw": 90 * ((i + j) % 4), "solid": False, "role": "underside"})
-        self.shell.append({"kit": "T_Underside_Keel_B", "p": [0, -8 - 144 - 104 + 6, 0], "yaw": 0, "solid": False, "role": "underside"})
+        if not HUB_EXTERIOR:
+            self.shell.append({"kit": "T_Underside_Keel_B", "p": [0, -8 - 144 - 104 + 6, 0], "yaw": 0, "solid": False,
+                               "role": "underside"})
         self.islets()
 
         return {

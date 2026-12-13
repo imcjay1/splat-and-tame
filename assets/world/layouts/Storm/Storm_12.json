@@ -841,6 +841,88 @@
    "role": "gateIn"
   },
   {
+   "kit": "T_Rock_Cliff_64_H8_A",
+   "p": [
+    62.0,
+    -5.0,
+    -32.0
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "border",
+   "riser": true
+  },
+  {
+   "kit": "T_Rock_Lip_64_A",
+   "p": [
+    63.0,
+    -1.0,
+    -32.0
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "border",
+   "riser": true
+  },
+  {
+   "kit": "T_Rock_Cliff_32_H8_A",
+   "p": [
+    62.0,
+    -5.0,
+    16.0
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "border",
+   "riser": true
+  },
+  {
+   "kit": "T_Rock_Lip_32_A",
+   "p": [
+    63.0,
+    -1.0,
+    16.0
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "border",
+   "riser": true
+  },
+  {
+   "kit": "T_Rock_Cliff_32_H8_A",
+   "p": [
+    61.95,
+    -5.05,
+    48.0
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "border",
+   "riser": true,
+   "nudge": [
+    -0.05,
+    -0.05,
+    0.0
+   ]
+  },
+  {
+   "kit": "T_Rock_Lip_32_A",
+   "p": [
+    63.0,
+    -1.05,
+    48.0
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "border",
+   "riser": true,
+   "nudge": [
+    0.0,
+    -0.05,
+    0.0
+   ]
+  },
+  {
    "kit": "T_Path_Straight_A",
    "p": [
     0.0,

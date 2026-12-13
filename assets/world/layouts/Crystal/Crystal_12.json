@@ -859,18 +859,18 @@
   {
    "kit": "T_Terrace8_Edge_Straight_B",
    "p": [
-    56.0,
+    56.05,
     -0.05,
-    -44.0
+    -43.95
    ],
    "yaw": 0,
    "solid": false,
    "class": "border",
    "terrace": true,
    "nudge": [
-    0.0,
+    0.05,
     -0.05,
-    0.0
+    0.05
    ]
   },
   {
@@ -878,7 +878,7 @@
    "p": [
     56.0,
     -0.05,
-    44.0
+    43.95
    ],
    "yaw": 180,
    "solid": false,
@@ -887,14 +887,14 @@
    "nudge": [
     0.0,
     -0.05,
-    0.0
+    -0.05
    ]
   },
   {
    "kit": "T_Rock_Cliff_32_H8_C",
    "p": [
     -48.0,
-    -4.05,
+    -3.95,
     66.0
    ],
    "yaw": 0,
@@ -902,7 +902,7 @@
    "class": "border",
    "nudge": [
     0.0,
-    -0.05,
+    0.05,
     0.0
    ]
   },
@@ -921,17 +921,12 @@
    "kit": "T_Rock_Cliff_16_H8_C",
    "p": [
     -24.0,
-    -4.05,
+    -4.0,
     66.0
    ],
    "yaw": 0,
    "solid": false,
-   "class": "border",
-   "nudge": [
-    0.0,
-    -0.05,
-    0.0
-   ]
+   "class": "border"
   },
   {
    "kit": "T_Rock_Lip_16_C",
@@ -948,17 +943,12 @@
    "kit": "T_Rock_Cliff_8_H8_C",
    "p": [
     -12.0,
-    -4.05,
+    -4.0,
     66.0
    ],
    "yaw": 0,
    "solid": false,
-   "class": "border",
-   "nudge": [
-    0.0,
-    -0.05,
-    0.0
-   ]
+   "class": "border"
   },
   {
    "kit": "T_Rock_Lip_8_C",
@@ -980,7 +970,7 @@
    "kit": "T_Rock_Cliff_32_H8_C",
    "p": [
     24.0,
-    -4.05,
+    -3.95,
     66.0
    ],
    "yaw": 0,
@@ -988,7 +978,7 @@
    "class": "border",
    "nudge": [
     0.0,
-    -0.05,
+    0.05,
     0.0
    ]
   },
@@ -1012,17 +1002,12 @@
    "kit": "T_Rock_Cliff_16_H8_C",
    "p": [
     48.0,
-    -4.05,
+    -4.0,
     66.0
    ],
    "yaw": 0,
    "solid": false,
-   "class": "border",
-   "nudge": [
-    0.0,
-    -0.05,
-    0.0
-   ]
+   "class": "border"
   },
   {
    "kit": "T_Rock_Lip_16_C",
@@ -1044,17 +1029,12 @@
    "kit": "T_Rock_Cliff_8_H8_C",
    "p": [
     60.0,
-    -4.05,
+    -4.0,
     66.0
    ],
    "yaw": 0,
    "solid": false,
-   "class": "border",
-   "nudge": [
-    0.0,
-    -0.05,
-    0.0
-   ]
+   "class": "border"
   },
   {
    "kit": "T_Rock_Lip_8_C",
@@ -1116,7 +1096,7 @@
    "p": [
     -65.0,
     49.95,
-    -32.0
+    -31.9
    ],
    "yaw": 270,
    "solid": false,
@@ -1124,14 +1104,14 @@
    "nudge": [
     0.0,
     -0.05,
-    0.0
+    0.1
    ]
   },
   {
    "kit": "T_Rock_Cliff_64_H48_C",
    "p": [
     -66.0,
-    -2.1,
+    -2.0,
     31.95
    ],
    "yaw": 270,
@@ -1139,7 +1119,7 @@
    "class": "border",
    "nudge": [
     0.0,
-    -0.1,
+    0.0,
     -0.05
    ]
   },
@@ -1157,13 +1137,18 @@
   {
    "kit": "T_Rock_Lip_64_C",
    "p": [
-    -65.0,
-    50.0,
-    32.0
+    -65.05,
+    50.05,
+    32.05
    ],
    "yaw": 270,
    "solid": false,
-   "class": "border"
+   "class": "border",
+   "nudge": [
+    -0.05,
+    0.05,
+    0.05
+   ]
   },
   {
    "kit": "G_GateArch_Crystal",
@@ -1176,6 +1161,88 @@
    "solid": true,
    "class": "gate",
    "role": "gateIn"
+  },
+  {
+   "kit": "T_Rock_CornerOut_H8_C",
+   "p": [
+    60.0,
+    -1.0,
+    -44.0
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "border",
+   "riser": true
+  },
+  {
+   "kit": "T_Rock_LipOut_C",
+   "p": [
+    59.95,
+    3.0,
+    -44.05
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "border",
+   "riser": true,
+   "nudge": [
+    -0.05,
+    0.0,
+    -0.05
+   ]
+  },
+  {
+   "kit": "T_Rock_CornerOut_H8_C",
+   "p": [
+    60.0,
+    -1.0,
+    44.0
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "border",
+   "riser": true
+  },
+  {
+   "kit": "T_Rock_LipOut_C",
+   "p": [
+    60.0,
+    3.0,
+    44.0
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "border",
+   "riser": true
+  },
+  {
+   "kit": "T_Rock_Cliff_64_H8_C",
+   "p": [
+    62.0,
+    -1.0,
+    0.0
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "border",
+   "riser": true
+  },
+  {
+   "kit": "T_Rock_Lip_64_C",
+   "p": [
+    63.05,
+    2.95,
+    0.05
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "border",
+   "riser": true,
+   "nudge": [
+    0.05,
+    -0.05,
+    0.05
+   ]
   },
   {
    "kit": "T_Path_Straight_A",

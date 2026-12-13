@@ -7,9 +7,9 @@
   "category": "cliff",
   "example": false,
   "tier": "T",
-  "texture": "unique",
+  "texture": "shared",
   "textureReason": "META['texture']",
-  "sharedTris": null,
+  "sharedTris": 496,
   "tags": [
     "terrain",
     "cliff",
@@ -48,24 +48,21 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 288,
-  "budget": 725,
+  "tris": 496,
+  "budget": 1100,
   "overBudget": false,
-  "voxelCount": 2111,
+  "voxelCount": 2082,
   "roles": [
     "grass",
-    "grass.light",
     "grass.shade",
+    "leaf.shade",
     "rock.dark",
-    "rock.shade",
     "soil",
-    "soil.shade",
-    "stone",
     "stone.light"
   ],
   "atlas": {
-    "width": 256,
-    "height": 256,
+    "width": 1024,
+    "height": 1024,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -73,7 +70,7 @@
       "name": "T_Rock_CornerIn_H8_A",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 288,
+      "tris": 496,
       "transparency": 0.0,
       "role": null,
       "size": [
@@ -92,27 +89,18 @@
   "collision": [],
   "collisionMode": "none",
   "collisionLimit": 12,
-  "geometryHash": "7dd69fd1cebe9a71",
-  "glbHash": "ec4f9ae2fb2f87cf",
-  "textureHash": {
-    "meadow": "b3cb997e83703638",
-    "candy": "8b765f4bbcbe934e",
-    "crystal": "f52768da1c08d88b",
-    "storm": "6d909e7871b1fecf"
-  },
+  "geometryHash": "11bdc6e6f330d860",
+  "glbHash": "4ee8fe6ba2ced151",
+  "textureHash": {},
   "spec": {},
   "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/T_Rock_CornerIn_H8_A.glb",
-    "texture:meadow": "assets/kit/textures/T_Rock_CornerIn_H8_A__meadow.png",
-    "texture:candy": "assets/kit/textures/T_Rock_CornerIn_H8_A__candy.png",
-    "texture:crystal": "assets/kit/textures/T_Rock_CornerIn_H8_A__crystal.png",
-    "texture:storm": "assets/kit/textures/T_Rock_CornerIn_H8_A__storm.png"
+    "glb": "assets/kit/meshes/T_Rock_CornerIn_H8_A.glb"
   },
   "timings": {
-    "build": 0.003,
+    "build": 0.002,
     "mesh": 0.001,
-    "bake": 0.048,
+    "bake": 0.0,
     "render": 0.0
   }
 }

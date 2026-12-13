@@ -525,8 +525,34 @@ class Stage:
         inward = np.array([dx, dz], float)        # from this (lower) stage toward the higher neighbour
         for lo, hi, r, b in runs:
             courses = wall_courses(r, ext["heights"], self.theme["max_sink"])
-            a = lo
-            for w, v in partition(int(round(hi - lo)), ext, self._rock_pick, ext.get("wall_widths")):
+            # a run that reaches the island's outer edge would show its end face over the rim: round it off with
+            # outer-corner caps (the rim's own cliff comes up to the same corner from outside)
+            caps = []
+            for side, at in ((-1, lo), (1, hi)):
+                perp = (0, side) if dx else (side, 0)
+                pe = next(q for q, v in EDGES.items() if v == perp)
+                if (ext.get("wall_caps") and abs(at) >= HALF - 0.5 and pe in self.outer and hi - lo >= 32
+                        and r >= ext.get("step_min", 12)):
+                    caps.append((side, perp))
+            if caps:
+                # caps are new meshes: never let them squeeze the stage's props out of its unique-mesh budget
+                have = {pc["kit"] for pc in self.pieces}
+                need = {ext["corner_out"].format(h=hgt, v=ext["variants"][0]) for hgt, _ in courses} - have
+                if len(have) + len(need) > 40:
+                    caps = []
+            lo2 = lo + (16 if any(c[0] == -1 for c in caps) else 0)
+            hi2 = hi - (16 if any(c[0] == 1 for c in caps) else 0)
+            for side, perp in caps:
+                face = (-dx, -dz)
+                cyaw = yaw_two((0, -1), (-1, 0), face, perp)
+                cp = (np.array([dx * HALF, side * HALF]) if dx else np.array([side * HALF, dz * HALF]))
+                pc_ = cp - np.array(face, float) * 4 - np.array(perp, float) * 4
+                v = ext["variants"][0]
+                # (no corner lip: the cap stays inside the stage's unique-mesh budget; its top is the rock band)
+                for hgt, ly in courses:
+                    self.add(ext["corner_out"].format(h=hgt, v=v), pc_[0], b - self.floor + ly, pc_[1], cyaw, cls="border")
+            a = lo2
+            for w, v in partition(int(round(hi2 - lo2)), ext, self._rock_pick, ext.get("wall_widths")):
                 mid = a + w / 2
                 bp = np.array([dx * HALF, mid]) if dx else np.array([mid, dz * HALF])
                 p = bp + inward * (BACK - (BACK + JUT) / 2)
@@ -548,6 +574,96 @@ class Stage:
             else:
                 self.rects.append((-64, min(dz * 64, dz * 54), 64, max(dz * 64, dz * 54)))
         return segs
+
+    def rim_risers(self, palette=None):
+        """Exterior kit: rock risers on outer edges whose tiles stand above the floor (terraces, banks, mounds and
+        daises that run to the rim; the shell's rim cliff tops out at the floor, so without them the raised tiles
+        float over an open side). Each run of equal height gets outward rock-cliff courses (face plane on the
+        boundary, top 1 under the tiles) and a lip; island corners get CornerOut and LipOut; where a run ends mid-edge
+        a CornerOut turns the face in along the drop, closing the notch beside the terrace face. Pieces carry `riser`
+        (Shell.exterior drops the rim lips they bury). Runs once per stage (an island module may call it again)."""
+        from .exterior import ext_of, NoRepeat, partition, wall_courses, JUT, BACK, LIP_DROP
+        ext = ext_of(self.theme)
+        if not ext or not self.outer or getattr(self, "_risers_done", False):
+            return
+        self._risers_done = True
+        rng = np.random.default_rng(int.from_bytes(("riser" + self.sid).encode(), "little") % (2 ** 32))
+        if hasattr(self, "_rock_ext"):
+            rext = self._rock_ext
+        else:
+            vs = list(ext["variants"])
+            rext = dict(ext, variants=[vs[int(rng.integers(len(vs)))]])
+        pick = NoRepeat(rng)
+        v0 = rext["variants"][0]
+        extra = {"palette": palette} if palette else {}
+        done_corner = set()
+        for e in sorted(self.outer):
+            dx, dz = EDGES[e]
+            out = np.array([dx, dz], float)
+            yaw = yaw_for((0, -1), (dx, dz))
+            hs = []
+            for k in range(8):
+                i, j = {"W": (0, k), "E": (7, k), "N": (k, 0), "S": (k, 7)}[e]
+                hs.append(float(self.h[i, j]))
+            runs, k = [], 0
+            while k < 8:
+                k2 = k
+                while k2 + 1 < 8 and hs[k2 + 1] == hs[k]:
+                    k2 += 1
+                if hs[k] > 0.5:
+                    runs.append([-HALF + 16 * k, -HALF + 16 * (k2 + 1), hs[k],
+                                 hs[k - 1] if k > 0 else None, hs[k2 + 1] if k2 < 7 else None])
+                k = k2 + 1
+            for lo, hi, h, before, after in runs:
+                courses = wall_courses(h, ext["heights"], self.theme["max_sink"])
+                for side, end, nxt in ((-1, lo, before), (1, hi, after)):
+                    perp = (0, side) if dx else (side, 0)
+                    if abs(end) >= HALF - 0.5:
+                        pe = next(q for q, v in EDGES.items() if v == perp)
+                        if pe not in self.outer:
+                            continue
+                        key = tuple(sorted((e, pe)))
+                        if key in done_corner:
+                            if side < 0:
+                                lo += 16
+                            else:
+                                hi -= 16
+                            continue
+                        done_corner.add(key)
+                        cpt = out * HALF + np.array(perp, float) * HALF
+                        lip = True
+                    else:
+                        if nxt is not None and nxt >= h:
+                            continue
+                        if hi - lo < 32:
+                            continue
+                        # the run drops mid-edge: turn the face in along the drop (the face toward the lower run)
+                        cpt = out * HALF + (np.array([0.0, end]) if dx else np.array([end, 0.0]))
+                        lip = True
+                    if side < 0:
+                        lo += 16
+                    else:
+                        hi -= 16
+                    cyaw = yaw_two((0, -1), (-1, 0), (dx, dz), perp)
+                    cp = cpt - out * 4 - np.array(perp, float) * 4
+                    for hgt, ly in courses:
+                        self.add(ext["corner_out"].format(h=hgt, v=v0), cp[0], ly, cp[1], cyaw, cls="border",
+                                 riser=True, **extra)
+                    if lip:
+                        self.add(ext["lip_out"].format(v=v0), cp[0], h - LIP_DROP, cp[1], cyaw, cls="border",
+                                 riser=True, **extra)
+                a = lo
+                for w, v in partition(int(round(hi - lo)), rext, pick, ext.get("wall_widths")):
+                    mid = a + w / 2
+                    bp = np.array([dx * HALF, mid]) if dx else np.array([mid, dz * HALF])
+                    cp = bp - out * (BACK - (BACK + JUT) / 2)
+                    for hgt, ly in courses:
+                        self.add(ext["cliff"].format(w=w, h=hgt, v=v), cp[0], ly, cp[1], yaw, cls="border",
+                                 riser=True, **extra)
+                    lp = bp - out * 1.0
+                    self.add(ext["lip"].format(w=w, v=v), lp[0], h - LIP_DROP, lp[1], yaw, cls="border",
+                             riser=True, **extra)
+                    a += w
 
     def stairs(self, e, rise):
         """Gate-passage stairs on edge e climbing to the neighbour (kit collision: one box per step)."""
@@ -589,6 +705,8 @@ class Stage:
             drop = None  # exterior kit: the lower stage's rock wall carries a turf lip on this edge instead
         if drop:
             self.drop_edges(drop, gaps=drop_gaps)
+        if ext_of(self.theme):
+            self.rim_risers()
         self.gate_funcs()
 
     def same_stage(self, e) -> bool:

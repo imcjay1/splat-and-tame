@@ -7,9 +7,9 @@
   "category": "cliff",
   "example": false,
   "tier": "T",
-  "texture": "unique",
+  "texture": "shared",
   "textureReason": "META['texture']",
-  "sharedTris": null,
+  "sharedTris": 656,
   "tags": [
     "terrain",
     "cliff",
@@ -22,7 +22,8 @@
     "meadow",
     "candy",
     "crystal",
-    "storm"
+    "storm",
+    "meadow_d"
   ],
   "voxelSize": 1.0,
   "voxels": [
@@ -48,25 +49,21 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 326,
-  "budget": 725,
+  "tris": 656,
+  "budget": 1100,
   "overBudget": false,
-  "voxelCount": 1841,
+  "voxelCount": 1870,
   "roles": [
     "grass",
-    "grass.light",
     "grass.shade",
-    "rock",
+    "leaf.shade",
     "rock.dark",
-    "rock.shade",
     "soil",
-    "soil.shade",
-    "stone",
     "stone.light"
   ],
   "atlas": {
-    "width": 256,
-    "height": 256,
+    "width": 1024,
+    "height": 1024,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -74,7 +71,7 @@
       "name": "T_Rock_CornerOut_H8_B",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 326,
+      "tris": 656,
       "transparency": 0.0,
       "role": null,
       "size": [
@@ -93,27 +90,18 @@
   "collision": [],
   "collisionMode": "none",
   "collisionLimit": 12,
-  "geometryHash": "6316edb39002e917",
-  "glbHash": "649d5eab462b25de",
-  "textureHash": {
-    "meadow": "fb212264718802f5",
-    "candy": "90f51f0f61ed721e",
-    "crystal": "d8c06b784f437ca9",
-    "storm": "f2888f2c52106a0f"
-  },
+  "geometryHash": "c3c279edeadacd60",
+  "glbHash": "21471868040e7548",
+  "textureHash": {},
   "spec": {},
   "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/T_Rock_CornerOut_H8_B.glb",
-    "texture:meadow": "assets/kit/textures/T_Rock_CornerOut_H8_B__meadow.png",
-    "texture:candy": "assets/kit/textures/T_Rock_CornerOut_H8_B__candy.png",
-    "texture:crystal": "assets/kit/textures/T_Rock_CornerOut_H8_B__crystal.png",
-    "texture:storm": "assets/kit/textures/T_Rock_CornerOut_H8_B__storm.png"
+    "glb": "assets/kit/meshes/T_Rock_CornerOut_H8_B.glb"
   },
   "timings": {
     "build": 0.002,
     "mesh": 0.001,
-    "bake": 0.031,
+    "bake": 0.0,
     "render": 0.0
   }
 }

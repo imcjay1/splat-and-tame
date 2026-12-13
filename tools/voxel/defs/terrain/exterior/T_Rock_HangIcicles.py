@@ -5,8 +5,8 @@ import _exterior as X
 
 META = {
     "name": "T_Rock_HangIcicles", "category": "cliff", "tags": ["terrain", "exterior", "decor", "floating"], "island": "crystal", "palettes": X.island_palettes('crystal'),
-    "voxel": 0.5, "size": (32, 28, 6), "variants": {"A": {}, "B": {}}, "budget": 700,
-    "texture": "unique", "collision": "none",
+    "voxel": 0.5, "size": (32, 28, 6), "variants": {"A": {}, "B": {}}, "budget": 1050,
+    "texture": "shared", "collision": "none",
 }
 
 

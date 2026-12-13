@@ -93,7 +93,7 @@ def end_window(L: int, soft: float = 4.0) -> np.ndarray:
     return smoothstep(np.minimum(s, L - 1 - s) / soft)
 
 
-CLIFF_P = dict(fine=0.0, macro_oct=1, run=2, wob_run=4, yrun=2)
+CLIFF_P = dict(fine=0.0, macro_oct=1, run=2, wob_run=4, yrun=3)
 
 
 def hold(a: np.ndarray, run: int, axis: int = 0) -> np.ndarray:
@@ -186,52 +186,131 @@ CLIFF_ROLES = ["soil", "stone", "rock", "rock.light", "rock", "stone", "rock.sha
 UNDER_ROLES = ["soil", "rock", "stone", "rock", "rock.shade", "rock", "rock.light", "rock", "rock.shade", "rock"]
 
 
+# Value grade by depth below the island rim (studs): a warm, light top band under the turf, the island's stone through
+# the cliffs, darkening down the underside so the island reads against the sky. Bands are wide (fewer, larger strata)
+# with a calm wandering edge; thin broken accent lines give the strata without the old stripe.
+GRADE = [(3, "soil"), (12, "stone.light"), (28, "stone"), (48, "rock.light"), (84, "rock"), (128, "rock.shade"),
+         (185, "rock.dark"), (1e9, "rock.dark.dark")]
+
+
+def _band_role(dep):
+    for end, role in GRADE:
+        if dep < end:
+            return role
+    return GRADE[-1][1]
+
+
+# Texture mode (13 Dec, v2): the rock family paints for the shared area atlas (one texture per palette, shared with
+# every other kit piece; the atlas swatches carry the per-texel grain). On the atlas every colour change splits faces,
+# so painting is coarse and geometry-aligned: grade bands snap to the piece's strata step, moss runs in column blocks,
+# no speckle, cracks or streaks. SHARED = False brings back the per-piece painting for unique textures.
+SHARED = True
+
+
+def paint_shared(g: VoxelGrid, top: int, seed: int, ledge_cells=None, deep=None, depth0: float = 0.0,
+                 soil: bool = True, moss_top: int = 0, snap: int = 3, spill: int = 1, run: int = 4):
+    """Atlas painting: GRADE bands by depth below the rim, snapped to `snap` rows (the piece's own strata step, so the
+    band edges sit on its ledges and add almost no faces); turf on ledge tops with a one-row spill; moss and vines
+    hanging under the lip in blocks `run` columns wide; dark hollows with mossy floors."""
+    W, H, D = g.shape
+    s = g.solid
+    excl = g.is_any(*GRASS)
+    dep = depth0 + np.floor((top - 1 - g.Y) / snap) * snap
+    lo = -1e9
+    for end, role in GRADE:
+        if not soil and role == "soil":
+            lo = end
+            continue
+        g.fill(s & ~excl & (dep >= lo) & (dep < end), role)
+        lo = end
+    if deep is not None:
+        g.fill(s & deep, "rock.dark")
+    side = g.exposed_side()
+    if ledge_cells is not None:
+        tops = g.exposed_top() & ledge_cells
+        cap = tops.copy()
+        cur = tops
+        for i in range(1, spill + 1):
+            nxt = np.zeros(g.shape, bool)
+            nxt[:, :-1, :] = cur[:, 1:, :]
+            cur = nxt & side
+            cap |= cur
+        g.fill(cap, "grass")
+    if moss_top > 0:
+        cx = (np.arange(W) // run)[:, None, None]
+        cz = (np.arange(D) // run)[None, None, :]
+        r = noise.hash3(cx + 0 * g.Y, 0 * g.Y, cz + 0 * g.Y, seed + 111)
+        ln = 2 + np.floor(noise.hash3(cx + 0 * g.Y, 1 + 0 * g.Y, cz + 0 * g.Y, seed + 113) * (moss_top + 6) / 2) * 2
+        m = side & ~g.is_any(*GRASS) & (r < 0.35) & ((top - 1 - g.Y) < ln)
+        g.fill(m, "leaf.shade")
+    if deep is not None:
+        g.fill(g.exposed_top() & deep & s, "grass.shade")
+
+
 def paint_rock(g: VoxelGrid, top: int, seed: int, ledge_cells: np.ndarray | None = None, spill: int = 3,
-               crack_n: int = 5, stain: float = 0.02, deep: np.ndarray | None = None, bands=(3, 8), roles=None,
-               streak: int = 12):
-    """Strata, cracks, ledge turf with spills, rain stains and moss streaks on a rock mass whose top row is top-1.
-    Colour only: on unique-texture pieces none of it costs triangles."""
+               crack_n: int = 5, stain: float = 0.02, deep: np.ndarray | None = None, bands=None, roles=None,
+               streak: int = 12, depth0: float = 0.0, soil: bool = True, moss_top: int = 0, glint: float = 0.004,
+               snap: int = 3):
+    """Grade, strata lines, cracks, rain stains, ledge turf, moss under the lip and in hollows, and glints on a rock
+    mass whose top row is top-1 and whose top sits depth0 studs below the island rim. Colour only: on unique-texture
+    pieces none of it costs triangles. (bands and roles are kept for old callers and ignored.) With SHARED, the
+    atlas painting (paint_shared) instead."""
+    if SHARED:
+        return paint_shared(g, top, seed, ledge_cells=ledge_cells, deep=deep, depth0=depth0, soil=soil,
+                            moss_top=moss_top, snap=snap, spill=min(spill, 1))
     W, H, D = g.shape
     s = g.solid
     rng = np.random.default_rng(seed + 7)
-    # strata: bands of 3 to 7 rows with a wandering edge, cycling the island's stone tones
-    wander = np.round((noise.value2d(W, D, 11.0, seed + 61) - 0.5) * 4).astype(int)
-    depth = (top - 1 - g.Y) + wander[:, None, :] + np.round((noise.hash3(g.X, g.Y, g.Z, seed + 5) - 0.5) * 1.2).astype(int)
-    roles = roles or CLIFF_ROLES
-    edges = [2]
-    while edges[-1] < H + 40:
-        edges.append(edges[-1] + int(rng.integers(bands[0], bands[1])))
-    m = s.copy()
-    g.fill(m & (depth < edges[0]), "soil")
-    for i in range(len(edges) - 1):
-        g.fill(m & (depth >= edges[i]) & (depth < edges[i + 1]), roles[1 + i % (len(roles) - 1)])
+    wander = np.round((noise.value2d(W, D, 24.0, seed + 61, octaves=2) - 0.5) * 7).astype(int)
+    depth = depth0 + (top - 1 - g.Y) + wander[:, None, :] + np.round((noise.hash3(g.X, g.Y, g.Z, seed + 5) - 0.5) * 1.1)
+    excl = g.is_any(*GRASS)
+    lo = -1e9
+    for end, role in GRADE:
+        if not soil and role == "soil":
+            lo = end
+            continue
+        g.fill(s & ~excl & (depth >= lo) & (depth < end), role)
+        lo = end
+    # thin broken strata lines, one every 9 to 15 rows, a step lighter than the band they cross
+    patch = noise.value2d(W, D, 9.0, seed + 63) > 0.42
+    y = 4
+    lighter = {"stone": "stone.light", "rock.light": "stone", "rock": "rock.light", "rock.shade": "rock",
+               "rock.dark": "rock.shade", "rock.dark.dark": "rock.dark"}
+    while y < H + depth0 + 20:
+        line = (np.round(depth) == y) & s & ~excl & patch[:, None, :]
+        for r, l in lighter.items():
+            g.fill(line & g.is_(r), l)
+        y += int(rng.integers(9, 16))
     if deep is not None:  # recesses and cave mouths read dark
         g.fill(s & deep, "rock.dark")
-    rock_flecks(g, seed=seed)
-    top_faces_light(g, seed=seed, chance=0.3)
+    g.speckle(g.is_any("rock", "rock.shade"), "rock.dark", 0.015, seed=seed)
+    top_faces_light(g, seed=seed, chance=0.12)
     side = g.exposed_side()
-    # cracks: wandering dark seams down the exposed faces
     for _ in range(crack_n):
         x, z = int(rng.integers(1, W - 1)), int(rng.integers(0, D))
-        cols = np.where(side[x, :, z])[0] if 0 <= z < D else []
+        cols = np.where(side[x, :, z])[0]
         if len(cols) < 6:
             continue
-        y = int(rng.choice(cols))
-        for _k in range(int(rng.integers(4, 14))):
-            if 0 <= x < W and 0 <= y < H and side[x, y, z]:
-                g.data[x, y, z] = g.role("rock.dark")
-            y -= 1
+        yy = int(rng.choice(cols))
+        for _k in range(int(rng.integers(5, 15))):
+            if 0 <= x < W and 0 <= yy < H and side[x, yy, z]:
+                g.data[x, yy, z] = g.role("rock.dark.dark" if depth[x, yy, z] > 100 else "rock.dark")
+            yy -= 1
             x += int(rng.integers(-1, 2)) if rng.random() < 0.3 else 0
-    # rain stains: darker streaks running down from ledges and overhang lips
+    # rain stains: long darker streaks from ledges and lips (wet slate on Storm)
     start = side & (noise.hash3(g.X, g.Y, g.Z, seed + 91) < stain)
-    cur, ln = start, 3 + np.floor(noise.hash3(g.X, 0 * g.Y, g.Z, seed + 93) * (streak - 3)).astype(int)
+    cur, ln = start, 4 + np.floor(noise.hash3(g.X, 0 * g.Y, g.Z, seed + 93) * (streak - 4)).astype(int)
     paint = start.copy()
     for i in range(1, streak):
         nxt = np.zeros(g.shape, bool)
         nxt[:, :-1, :] = cur[:, 1:, :]
         cur = nxt & side & (ln > i)
         paint |= cur
-    g.fill(paint & ~g.is_("rock.dark") & ~g.is_any(*GRASS), "rock.shade")
+    for r, d in (("stone.light", "stone"), ("stone", "rock.light"), ("rock.light", "rock"), ("rock", "rock.shade"),
+                 ("rock.shade", "rock.dark")):
+        g.fill(paint & g.is_(r), d)
+    # glints: a few bright flecks in the stone (sugar on Candy, ice on Crystal, wet sheen on Storm)
+    g.speckle(side & g.is_any("rock", "rock.shade", "rock.light"), "stone.light", glint, seed=seed + 41)
     # turf on ledges and buttress tops, spilling down the faces (moss, icing, snow or storm turf by palette)
     if ledge_cells is not None:
         tops = g.exposed_top() & ledge_cells
@@ -246,16 +325,23 @@ def paint_rock(g: VoxelGrid, top: int, seed: int, ledge_cells: np.ndarray | None
         g.fill(cap, "grass")
         g.speckle(cap, "grass.light", 0.25, seed=seed + 3)
         g.speckle(cap & g.is_("grass"), "grass.shade", 0.15, seed=seed + 4)
-    # moss streaks
-    st = side & g.is_any("rock", "stone", "rock.shade") & (noise.hash3(g.X, g.Y, g.Z, seed + 111) < 0.006)
+    # moss and trailing vines: thick under the lip (top moss_top rows), a few elsewhere, and on hollow floors
+    rnd = noise.hash3(g.X, g.Y, g.Z, seed + 111)
+    st = side & ~g.is_any(*GRASS) & (rnd < 0.003)
+    if moss_top > 0:
+        st |= side & ~g.is_any(*GRASS) & (g.Y >= top - 1 - moss_top) & (rnd < 0.13)
     cur = st
     paint = st.copy()
-    for i in range(1, 6):
+    ln = 3 + np.floor(noise.hash3(g.X, 0 * g.Y, g.Z, seed + 113) * 12).astype(int)
+    for i in range(1, 15):
         nxt = np.zeros(g.shape, bool)
         nxt[:, :-1, :] = cur[:, 1:, :]
-        cur = nxt & side
+        cur = nxt & side & (ln > i)
         paint |= cur
-    g.fill(paint & g.is_any("rock", "stone", "rock.shade", "rock.light", "stone.light"), "grass.shade")
+    g.fill(paint & ~g.is_any(*GRASS), "leaf.shade")
+    g.speckle(paint & g.is_("leaf.shade"), "grass.shade", 0.35, seed=seed + 115)
+    if deep is not None:
+        g.fill(g.exposed_top() & deep & s, "grass.shade")
 
 
 # ---- plan geometry: (s, n) per column for straights and corners -------------------------------------------------------
@@ -339,11 +425,13 @@ def build_rim_cliff(g: VoxelGrid, ctx, kind: str):
     si = np.clip(np.floor(s).astype(int), 0, L - 1)
     led = np.transpose(ledge2[si], (0, 2, 1)) & (n[:, None, :] > 0)
     deep = np.transpose((F[si] <= -2), (0, 2, 1)) & (n[:, None, :] > -4)
-    paint_rock(g, H, ctx.seed, ledge_cells=led, spill={"A": 3, "B": 4, "C": 2}[var], crack_n=3 + W // 10, deep=deep)
+    paint_rock(g, H, ctx.seed, ledge_cells=led, spill={"A": 3, "B": 4, "C": 2}[var], crack_n=2 + W // 16, deep=deep,
+               depth0=0.0, moss_top=6, snap=CLIFF_P["yrun"])
     # the top band: soil under the turf, a grass edge where no lip covers it
     t = g.exposed_top() & (g.Y == H - 1)
     g.fill(t, "grass")
-    g.fill(g.solid & (g.Y == 0) & g.is_any("rock", "stone", "rock.light", "stone.light"), "rock.shade")
+    if not SHARED:
+        g.fill(g.solid & (g.Y == 0) & g.is_any("rock", "stone", "rock.light", "stone.light"), "rock.shade")
 
 
 # ---- 2. turf lips (0.5-stud tier) ------------------------------------------------------------------------------------
@@ -351,7 +439,7 @@ def build_rim_cliff(g: VoxelGrid, ctx, kind: str):
 # floor - 5): the half-stud hummocks of the ground tiles meet the mat's underside face to face (opposite facing,
 # no z-fight), and nothing standing on the floor shares a plane with the mat.
 LIP_H, LIP_PLANE, LIP_BACK = 6.0, 2.0, 4.0
-LIP_P = dict(run=4, drip_run=2)                # outline runs in voxels (fewer triangles)
+LIP_P = dict(run=8, drip_run=4, corner_block=2)  # outline runs in voxels (fewer triangles on the atlas)
 
 
 def build_lip(g: VoxelGrid, ctx, kind: str):
@@ -372,6 +460,9 @@ def build_lip(g: VoxelGrid, ctx, kind: str):
         P = W - BACK / v
         s, n, L = plan_corner_in(W, P, 10.0 / v)
         L = int(math.ceil(L)) + 1
+    if kind != "straight" and LIP_P.get("corner_block", 1) > 1:  # the corner arc steps in 1-stud blocks
+        cb = LIP_P["corner_block"]
+        n, s = hold(hold(n, cb, 0), cb, 1), hold(hold(s, cb, 0), cb, 1)
     n = n * v  # studs
     sl = np.clip(np.floor(s).astype(int), 0, L - 1)
     run = LIP_P["run"]
@@ -405,7 +496,8 @@ def build_lip(g: VoxelGrid, ctx, kind: str):
     # tufts along the roll
     tops = g.exposed_top() & (n[:, None, :] > -1.0) & (n[:, None, :] < e[:, None, :] - 0.5)
     tuft = tops & (noise.hash3(g.X, g.Y, g.Z, ctx.seed + 9) < 0.05)
-    g.patches(g.is_("grass") & g.exposed_top(), "grass.light", scale=8 / v, threshold=0.6, seed=ctx.seed + 11)
+    if not SHARED:  # on the atlas the swatch grain does the mottling; patches would split the top into pieces
+        g.patches(g.is_("grass") & g.exposed_top(), "grass.light", scale=8 / v, threshold=0.6, seed=ctx.seed + 11)
     for x, y, z in zip(*np.where(tuft)):
         if y + 2 < H:
             g.data[x, y + 1, z] = g.role("grass.light")
@@ -463,7 +555,7 @@ def hang_depth_to_solid(t: np.ndarray, H: int) -> np.ndarray:
     return Y >= (H - t)[:, None, :]
 
 
-LOBE_P = dict(q=4, step=6, tips=(3, 2, 4))
+LOBE_P = dict(q=8, step=4, tips=(3, 2, 4))
 
 
 def build_under_rim(g: VoxelGrid, ctx, kind: str):
@@ -507,12 +599,13 @@ def build_under_rim(g: VoxelGrid, ctx, kind: str):
     nt = LOBE_P["tips"]["ABC".index(var)] * max(1, W // 64)
     add_tips(sol, t, H, rng, nt, (6, 6 + H // 4), (1.5, 4.0), 3, where=(u > 0.15) & (u < 0.85), band=3)
     g.fill(sol, "rock")
-    paint_rock(g, H, ctx.seed, ledge_cells=None, crack_n=6, stain=0.045, bands=(6, 14), roles=UNDER_ROLES, streak=18)
+    paint_rock(g, H, ctx.seed, ledge_cells=None, crack_n=5, stain=0.03, streak=18, depth0=30.0, soil=False, moss_top=5, snap=LOBE_P["step"])
     # the lobe's top in front of the cliff (where it bulges past it): a mossy ledge
     lt = g.exposed_top() & (g.Y == H - 1) & (n[:, None, :] > -1.0)
     g.fill(lt, "grass")
-    g.fill(g.solid & ~np.concatenate([np.zeros_like(g.solid[:, :1, :]), g.solid[:, :-1, :]], axis=1)
-           & g.is_any("rock", "stone", "rock.light", "stone.light"), "rock.shade")
+    if not SHARED:
+        g.fill(g.solid & ~np.concatenate([np.zeros_like(g.solid[:, :1, :]), g.solid[:, :-1, :]], axis=1)
+               & g.is_any("rock", "stone", "rock.light", "stone.light"), "rock.shade")
 
 
 def dome_depth(u, v):
@@ -527,7 +620,7 @@ def dome_depth(u, v):
 CORE_CELLS = {"Centre": (0, 0), "EdgeA": (128, 0), "EdgeB": (0, 128), "Corner": (128, 128)}  # canonical (u0, v0)
 
 
-CORE_P = dict(q=4, step=8, lump=40.0, amp=(34, 34, 34), tips=(3, 2, 4), tip_band=4)
+CORE_P = dict(q=8, step=6, lump=40.0, amp=(34, 34, 34), tips=(1, 1, 2), tip_band=4, hollows=(2, 3, 2))
 
 
 def build_core(g: VoxelGrid, ctx, kind: str):
@@ -559,15 +652,28 @@ def build_core(g: VoxelGrid, ctx, kind: str):
         R = rng.uniform(14, 26)
         d = np.hypot(np.arange(W)[:, None] - cx, np.arange(D)[None, :] - cz)
         t = t + rng.uniform(10, 26) * np.clip(1 - (d / R) ** 2, 0, 1) ** 0.7 * win
+    # hollows: pockets that rise into the mass (dark, mossy floors), away from the cell seams
+    pocket = np.zeros((W, D))
+    for _ in range(P["hollows"][vi]):
+        cx, cz = rng.uniform(26, W - 26), rng.uniform(26, D - 26)
+        R = rng.uniform(9, 17)
+        d = np.hypot(np.arange(W)[:, None] - cx, np.arange(D)[None, :] - cz)
+        pocket = np.maximum(pocket, rng.uniform(14, 28) * np.clip(1 - (d / R) ** 2, 0, 1) ** 0.5)
+    t = t - pocket * win
     t = coarse_plan(t, P["q"])
+    # strata steps of P["step"] studs whose levels drift region by region (a slow offset held per plan block), so
+    # the dome is not ringed by even terraces
     st = P["step"]
-    t = np.clip(np.round(t / st) * st, 8, H - 8).astype(int)
+    off = coarse_plan(vnoise4(U, V, 52.0, 4343, 1) * st * 1.999, P["q"])
+    t = np.clip(np.round((t + off) / st) * st - np.floor(off), 8, H - 8).astype(int)
     sol = hang_depth_to_solid(t, H)
     add_tips(sol, t, H, rng, P["tips"][vi], (12, 30), (3.0, 7.0), 10, band=P["tip_band"])
+    hollow = (pocket > 3)[:, None, :] & (np.arange(H)[None, :, None] >= (H - t - 6)[:, None, :])
     g.fill(sol, "rock")
-    paint_rock(g, H, ctx.seed, ledge_cells=None, crack_n=10, stain=0.045, bands=(8, 16), roles=UNDER_ROLES, streak=20)
-    g.fill(g.solid & ~np.concatenate([np.zeros_like(g.solid[:, :1, :]), g.solid[:, :-1, :]], axis=1)
-           & g.is_any("rock", "stone", "rock.light", "stone.light"), "rock.shade")
+    paint_rock(g, H, ctx.seed, ledge_cells=None, crack_n=8, stain=0.03, streak=20, depth0=55.0, soil=False, deep=hollow, snap=CORE_P["step"])
+    if not SHARED:
+        g.fill(g.solid & ~np.concatenate([np.zeros_like(g.solid[:, :1, :]), g.solid[:, :-1, :]], axis=1)
+               & g.is_any("rock", "stone", "rock.light", "stone.light"), "rock.shade")
 
 
 def spike(sol: np.ndarray, cx: float, cz: float, y_top: int, length: int, r0: float, rng, wobble: float = 0.25,
@@ -624,9 +730,114 @@ def build_pinnacle(g: VoxelGrid, ctx, size: str):
         Ls = int(rng.uniform(0.2, 0.45) * H)
         spike(sol, cx, cz, H - 1 - k, Ls, max(2.0, r0 * f * rng.uniform(0.25, 0.45)), rng, wobble=0.2, band=6, ledge=1.0)
     g.fill(sol, "rock")
-    paint_rock(g, H, ctx.seed, ledge_cells=None, crack_n=14, stain=0.05, bands=(5, 12), roles=UNDER_ROLES, streak=16)
-    g.fill(g.solid & ~np.concatenate([np.zeros_like(g.solid[:, :1, :]), g.solid[:, :-1, :]], axis=1)
-           & g.is_any("rock", "stone", "rock.light", "stone.light"), "rock.shade")
+    paint_rock(g, H, ctx.seed, ledge_cells=None, crack_n=10, stain=0.03, streak=16, depth0=130.0, soil=False, snap=8)
+    if not SHARED:
+        g.fill(g.solid & ~np.concatenate([np.zeros_like(g.solid[:, :1, :]), g.solid[:, :-1, :]], axis=1)
+               & g.is_any("rock", "stone", "rock.light", "stone.light"), "rock.shade")
+
+
+MASS_P = dict(band=6, q=4)
+
+
+def build_mass(g: VoxelGrid, ctx, size: str):
+    """Major hanging mass: a rounded hanging mountain that bulges under its flat top (tucked into the core) and tapers
+    to one or two points, with 2 to 4 sub-lobes hanging at different depths, overhanging strata ledges (drum lips),
+    a hollow bitten into one flank and stalactites. Drums change every 6 rows on a 4-stud plan grid, so it stays
+    voxel-chunky at a few thousand triangles. The island composer hangs 3 to 5 of these, of different sizes and
+    depths, under the core: the underside reads as a floating mountain, not a bowl."""
+    var = ctx.params.get("variant", "A")
+    W, H, D = g.shape
+    rng = np.random.default_rng(ctx.seed)
+    sol = np.zeros(g.shape, bool)
+    band, q = MASS_P["band"], MASS_P["q"]
+    X = (np.floor(np.arange(W) / q) * q + q / 2.0)[:, None]
+    Z = (np.floor(np.arange(D) / q) * q + q / 2.0)[None, :]
+
+    def body(cx, cz, y_top, L, R, bulge, lean, ph, ledge_every):
+        ang = np.arctan2(Z - cz, X - cx)
+        for k in range(L):
+            y = y_top - k
+            if y < 0:
+                break
+            kb = k - k % band
+            f = kb / L
+            # bulbous under the top, then a long taper: the classic floating-island belly
+            r = R * (0.82 + bulge * np.sin(np.pi * min(f * 1.6, 1.0)) * (1 - f)) * (1 - f ** 1.7) ** 0.8
+            if r < 0.8:
+                r = 0.8 if k < L - 1 else 0
+            if r <= 0:
+                break
+            j = kb // band
+            rr = r * (1 + 0.16 * np.sin(3 * ang + ph[0] + j * 0.35) + 0.1 * np.sin(5 * ang + ph[1] - j * 0.2)
+                      + 0.07 * np.sin(2 * ang + ph[2]))
+            if j % ledge_every == 0 and k % band == 0:
+                rr = rr + 1.5 * (1 - f)          # a proud drum lip: the strata overhang the band below
+            d = np.hypot(X - cx - lean[0] * kb, Z - cz - lean[1] * kb)
+            sol[:, y, :] |= d <= rr
+
+    R = W / 2 - 3
+    lean = {"A": (0.04, 0.0), "B": (-0.03, 0.05), "C": (0.0, -0.06)}[var]
+    body(W / 2, D / 2, H - 1, H - 2, R, {"A": 0.25, "B": 0.18, "C": 0.3}[var], lean, rng.uniform(0, 6.3, 3), 3)
+    for i in range({"A": 3, "B": 4, "C": 2}[var]):
+        a = rng.uniform(0, 2 * np.pi)
+        rad = R * rng.uniform(0.35, 0.6)
+        top = H - 1 - int(rng.uniform(0.05, 0.3) * H)
+        L = int(rng.uniform(0.35, 0.75) * H)
+        body(W / 2 + rad * np.cos(a), D / 2 + rad * np.sin(a), top, L, R * rng.uniform(0.35, 0.5),
+             0.2, (0.0, 0.0), rng.uniform(0, 6.3, 3), 2)
+    # a hollow bitten into one flank under an overhang
+    a = rng.uniform(0, 2 * np.pi)
+    hx, hz = W / 2 + R * 0.75 * np.cos(a), D / 2 + R * 0.75 * np.sin(a)
+    hy, hr = H * rng.uniform(0.55, 0.75), R * 0.4
+    Xg = np.arange(W)[:, None, None] + 0.5
+    Yg = np.arange(H)[None, :, None] + 0.5
+    Zg = np.arange(D)[None, None, :] + 0.5
+    cave = ((Xg - hx) ** 2 + ((Yg - hy) * 1.6) ** 2 + (Zg - hz) ** 2) < hr ** 2
+    cave = hold(hold(cave, q, 0), q, 2)
+    sol &= ~cave
+    t = np.where(sol.any(1), H - np.argmax(sol[:, ::-1, :] == 0, axis=1), 0)
+    add_tips(sol, np.where(sol.any(1), H - np.argmax(sol, axis=1), 0), H, rng, {"A": 5, "B": 6, "C": 4}[var],
+             (8, 22), (2.0, 4.5), 6, band=4)
+    deep = cave | (np.roll(cave, 2, 1) & ~cave)
+    g.fill(sol, "rock")
+    paint_rock(g, H, ctx.seed, ledge_cells=None, crack_n=10, stain=0.03, streak=18, depth0=95.0, soil=False, deep=deep, snap=MASS_P["band"])
+
+
+MASSIF_HB = {"A": 16, "B": 16, "C": 28, "D": 28}
+
+
+def build_massif_top(g: VoxelGrid, ctx):
+    """Massif quarter for exterior islands (replaces T_Massif_Mass_64 there): a 64 x 64 turf top at exactly hb above
+    the pivot on every border (16 for A, B; 28 for C, D, the T_Massif_Mass join rule), rolling a few studs over the
+    middle with rounded rock outcrops and boulders, and NO side walls: its sides are closed, because every rise round
+    a massif quarter is a rock wall (Stage.wall from the cells, Shell.massif between quarters). No flat border wall."""
+    var = ctx.params.get("variant", "A")
+    W, H, D = g.shape
+    rng = np.random.default_rng(ctx.seed)
+    hb = MASSIF_HB[var]
+    win = smoothstep(np.minimum(np.minimum(np.arange(W)[:, None], W - 1 - np.arange(W)[:, None]),
+                                np.minimum(np.arange(D)[None, :], D - 1 - np.arange(D)[None, :])) / 10.0)
+    roll = hold(hold(noise.value2d(W, D, 22.0, ctx.seed + 3, octaves=1), 8, 0), 8, 1)
+    h = hb + np.round(roll * 3 * win)
+    # rounded outcrops: stepped boulders 3 to 7 high
+    for _ in range(int(rng.integers(2, 5))):
+        cx, cz = rng.uniform(12, W - 12), rng.uniform(12, D - 12)
+        R = rng.uniform(3.5, 7.0)
+        top = rng.uniform(3, 7)
+        d = np.hypot(np.arange(W)[:, None] + 0.5 - cx, np.arange(D)[None, :] + 0.5 - cz)
+        bump = np.where(d < R, np.ceil(top * np.sqrt(np.clip(1 - (d / R) ** 2, 0, 1)) / 2) * 2, 0)
+        h = np.maximum(h, np.where(bump > 0, h + bump, h))
+    h = np.clip(h, 1, H - 1).astype(int)
+    Y = np.arange(H)[None, :, None]
+    g.fill(Y < h[:, None, :], "rock")
+    base = (Y < (hb + np.round(roll * 3 * win))[:, None, :])
+    paint_rock(g, H, ctx.seed, ledge_cells=None, crack_n=2, stain=0.0, depth0=-(H - hb) + 6, soil=True)
+    top_m = g.exposed_top()
+    g.fill(top_m & base, "grass")
+    g.fill(top_m & ~base, "grass")  # moss on the outcrops
+    if not SHARED:
+        g.patches(g.is_("grass"), "grass.light", scale=10, threshold=0.6, period=W, seed=ctx.seed + 5)
+        g.patches(g.is_("grass"), "grass.shade", scale=14, threshold=0.72, period=W, seed=ctx.seed + 6)
 
 
 def build_stalactites(g: VoxelGrid, ctx):
@@ -651,7 +862,7 @@ def build_stalactites(g: VoxelGrid, ctx):
         spike(sol, W / 2 + rad * np.cos(a), D / 2 + rad * np.sin(a), H - cap, L, rng.uniform(1.8, 2.2 + W / 10), rng,
               wobble=0.18, band=4, ledge=0.7)
     g.fill(sol, "rock")
-    paint_rock(g, H, ctx.seed, ledge_cells=None, crack_n=3, stain=0.04)
+    paint_rock(g, H, ctx.seed, ledge_cells=None, crack_n=3, stain=0.03, depth0=110.0, soil=False, snap=4)
 
 
 def build_fragment(g: VoxelGrid, ctx):
@@ -680,14 +891,15 @@ def build_fragment(g: VoxelGrid, ctx):
     if var == "B":  # a second, shorter point
         spike(sol, W * 0.32, D * 0.62, top - cap_h, int(H * 0.45), W * 0.2, rng, band=4, ledge=0.6)
     g.fill(sol, "rock")
-    paint_rock(g, H, ctx.seed, ledge_cells=None, crack_n=2, stain=0.03)
+    paint_rock(g, H, ctx.seed, ledge_cells=None, crack_n=2, stain=0.03, depth0=4.0, moss_top=3, snap=2)
     t = g.exposed_top()
     g.fill(t & (g.Y >= top - 1), "grass")
     # turf spills over the rim of the cap
     side = g.exposed_side()
     sp = side & (g.Y >= top - 1 - 2) & (noise.hash3(g.X, 0 * g.Y, g.Z, ctx.seed + 3) < 0.55)
     g.fill(sp, "grass")
-    g.speckle(g.is_("grass"), "grass.light", 0.2, seed=ctx.seed + 4)
+    if not SHARED:
+        g.speckle(g.is_("grass"), "grass.light", 0.2, seed=ctx.seed + 4)
 
 
 # ---- 4. family dressing (0.5-stud tier) ---------------------------------------------------------------------------

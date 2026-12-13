@@ -128,6 +128,8 @@ class Shell:
             self.pieces.append(piece(k, x, y, z, yaw, role))
 
         bottoms = ext_mod.rim_layout(self.spec, ext, rng, place)
+        # rim lips under the stages' rim risers (Stage.rim_risers) would poke out between the riser's buttresses
+        self.pieces[start:] = ext_mod.drop_buried_lips(self.pieces[start:], self.spec)
         n_rim = len(self.pieces)
         ext_mod.under_layout(self.spec, ext, rng, place, bottoms, self.core_top)
         n_under = len(self.pieces)
@@ -187,7 +189,14 @@ class Shell:
             s.tiles, s.no_ground, s.func, s.notes = {}, set(), {}, []
             s.prev_edge = s.next_edge = None
             s.outer = set()
+            ext = ext_mod.ext_of(self.theme)
+            if ext and ext.get("massif_top"):
+                # exterior islands: rock-walled turf tops instead of the flat-bordered masses, rock walls between
+                # quarters at different levels
+                s.theme = dict(self.theme, massif_mass=ext["massif_top"])
             recipe(s)
+            if ext and ext.get("massif_top"):
+                ext_mod.massif_joins(s, ext)
             ox, oz = cell[0] * CELL + HALF, cell[1] * CELL + HALF
             for pc in s.pieces:
                 q = dict(pc)

@@ -7,9 +7,9 @@
   "category": "cliff",
   "example": false,
   "tier": "S",
-  "texture": "unique",
+  "texture": "shared",
   "textureReason": "META['texture']",
-  "sharedTris": null,
+  "sharedTris": 492,
   "tags": [
     "terrain",
     "underside",
@@ -57,8 +57,8 @@
   "closedSides": [
     "+y"
   ],
-  "tris": 312,
-  "budget": 1500,
+  "tris": 492,
+  "budget": 2250,
   "overBudget": false,
   "voxelCount": 2174,
   "roles": [
@@ -69,8 +69,8 @@
     "stone.dark"
   ],
   "atlas": {
-    "width": 512,
-    "height": 256,
+    "width": 1024,
+    "height": 1024,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -78,7 +78,7 @@
       "name": "T_Rock_UnderHangStorm_A",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 312,
+      "tris": 492,
       "transparency": 0.0,
       "role": null,
       "size": [
@@ -97,39 +97,18 @@
   "collision": [],
   "collisionMode": "none",
   "collisionLimit": 12,
-  "geometryHash": "6a6b418bd19d6664",
-  "glbHash": "91ad4ad84a760194",
-  "textureHash": {
-    "storm_a": "c061054846f8761c",
-    "storm_ab": "c061054846f8761c",
-    "storm_b": "c45a3c0988248b17",
-    "storm_bb": "c45a3c0988248b17",
-    "storm_c": "86b70f1beaff4475",
-    "storm_cb": "86b70f1beaff4475",
-    "storm_d": "b98e8a11acc53561",
-    "storm_db": "b98e8a11acc53561",
-    "storm_e": "6895ea4bfc0b650e",
-    "storm_eb": "6895ea4bfc0b650e"
-  },
+  "geometryHash": "b6d6b29eee72edf0",
+  "glbHash": "a62874a7cf6aacff",
+  "textureHash": {},
   "spec": {},
   "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/T_Rock_UnderHangStorm_A.glb",
-    "texture:storm_a": "assets/kit/textures/T_Rock_UnderHangStorm_A__storm_a.png",
-    "texture:storm_ab": "assets/kit/textures/T_Rock_UnderHangStorm_A__storm_ab.png",
-    "texture:storm_b": "assets/kit/textures/T_Rock_UnderHangStorm_A__storm_b.png",
-    "texture:storm_bb": "assets/kit/textures/T_Rock_UnderHangStorm_A__storm_bb.png",
-    "texture:storm_c": "assets/kit/textures/T_Rock_UnderHangStorm_A__storm_c.png",
-    "texture:storm_cb": "assets/kit/textures/T_Rock_UnderHangStorm_A__storm_cb.png",
-    "texture:storm_d": "assets/kit/textures/T_Rock_UnderHangStorm_A__storm_d.png",
-    "texture:storm_db": "assets/kit/textures/T_Rock_UnderHangStorm_A__storm_db.png",
-    "texture:storm_e": "assets/kit/textures/T_Rock_UnderHangStorm_A__storm_e.png",
-    "texture:storm_eb": "assets/kit/textures/T_Rock_UnderHangStorm_A__storm_eb.png"
+    "glb": "assets/kit/meshes/T_Rock_UnderHangStorm_A.glb"
   },
   "timings": {
     "build": 0.001,
-    "mesh": 0.004,
-    "bake": 0.12,
+    "mesh": 0.005,
+    "bake": 0.0,
     "render": 0.0
   }
 }

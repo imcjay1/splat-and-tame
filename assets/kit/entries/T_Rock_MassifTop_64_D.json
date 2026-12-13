@@ -1,0 +1,364 @@
+{
+  "name": "T_Rock_MassifTop_64_D",
+  "kitId": "T_Rock_MassifTop_64_D",
+  "def": "tools/voxel/defs/terrain/exterior/T_Rock_MassifTop_64.py",
+  "variant": "D",
+  "group": "terrain",
+  "category": "cliff",
+  "example": false,
+  "tier": "T",
+  "texture": "shared",
+  "textureReason": "META['texture']",
+  "sharedTris": 986,
+  "tags": [
+    "terrain",
+    "massif",
+    "exterior",
+    "solid"
+  ],
+  "solid": true,
+  "island": "any",
+  "palettes": [
+    "meadow",
+    "candy",
+    "crystal",
+    "storm",
+    "storm_c"
+  ],
+  "voxelSize": 1.0,
+  "voxels": [
+    64,
+    40,
+    64
+  ],
+  "span": 64,
+  "footprintStuds": [
+    64.0,
+    40.0,
+    64.0
+  ],
+  "meshSizeStuds": [
+    64.0,
+    38.0,
+    64.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -19.0,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [
+    "+x",
+    "-x",
+    "+z",
+    "-z"
+  ],
+  "tris": 986,
+  "budget": 2100,
+  "overBudget": false,
+  "voxelCount": 120804,
+  "roles": [
+    "grass",
+    "rock.light",
+    "soil",
+    "stone",
+    "stone.light"
+  ],
+  "atlas": {
+    "width": 1024,
+    "height": 1024,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "T_Rock_MassifTop_64_D",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 986,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        64.0,
+        38.0,
+        64.0
+      ],
+      "centre": [
+        0.0,
+        19.0,
+        0.0
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [
+    {
+      "c": [
+        0.0,
+        14.0,
+        0.0
+      ],
+      "s": [
+        64.0,
+        28.0,
+        64.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        29.0,
+        12.0
+      ],
+      "s": [
+        56.0,
+        2.0,
+        8.0
+      ]
+    },
+    {
+      "c": [
+        -1.0,
+        29.0,
+        21.0
+      ],
+      "s": [
+        54.0,
+        2.0,
+        10.0
+      ]
+    },
+    {
+      "c": [
+        -10.0,
+        29.0,
+        27.0
+      ],
+      "s": [
+        36.0,
+        2.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        1.0,
+        29.0,
+        4.0
+      ],
+      "s": [
+        54.0,
+        2.0,
+        8.0
+      ]
+    },
+    {
+      "c": [
+        2.0,
+        29.0,
+        -13.0
+      ],
+      "s": [
+        52.0,
+        2.0,
+        26.0
+      ]
+    },
+    {
+      "c": [
+        6.0,
+        29.0,
+        -27.0
+      ],
+      "s": [
+        44.0,
+        2.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        -10.0,
+        32.0,
+        -4.0
+      ],
+      "s": [
+        12.0,
+        4.0,
+        8.0
+      ]
+    },
+    {
+      "c": [
+        -10.0,
+        32.0,
+        -9.0
+      ],
+      "s": [
+        8.0,
+        4.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        -10.0,
+        32.0,
+        1.0
+      ],
+      "s": [
+        8.0,
+        4.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        11.0,
+        31.0,
+        -9.0
+      ],
+      "s": [
+        14.0,
+        2.0,
+        6.0
+      ]
+    },
+    {
+      "c": [
+        11.0,
+        31.0,
+        -13.0
+      ],
+      "s": [
+        10.0,
+        2.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        11.0,
+        31.0,
+        -5.0
+      ],
+      "s": [
+        10.0,
+        2.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        11.0,
+        31.0,
+        -15.0
+      ],
+      "s": [
+        6.0,
+        2.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        11.0,
+        31.0,
+        -3.0
+      ],
+      "s": [
+        6.0,
+        2.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        11.0,
+        33.0,
+        -9.0
+      ],
+      "s": [
+        10.0,
+        2.0,
+        6.0
+      ]
+    },
+    {
+      "c": [
+        11.0,
+        33.0,
+        -13.0
+      ],
+      "s": [
+        6.0,
+        2.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        11.0,
+        33.0,
+        -5.0
+      ],
+      "s": [
+        6.0,
+        2.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        -11.0,
+        35.0,
+        -4.0
+      ],
+      "s": [
+        10.0,
+        2.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        -10.0,
+        35.0,
+        -7.0
+      ],
+      "s": [
+        8.0,
+        2.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        -10.0,
+        35.0,
+        -1.0
+      ],
+      "s": [
+        8.0,
+        2.0,
+        2.0
+      ]
+    }
+  ],
+  "collisionMode": "kit",
+  "collisionLimit": 24,
+  "geometryHash": "d3649e1c3c85e0d2",
+  "glbHash": "da28f3de0e91ddef",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/T_Rock_MassifTop_64_D.glb"
+  },
+  "timings": {
+    "build": 0.004,
+    "mesh": 0.016,
+    "bake": 0.0,
+    "render": 0.0
+  }
+}

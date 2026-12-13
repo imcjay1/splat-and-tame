@@ -7,9 +7,9 @@
   "category": "cliff",
   "example": false,
   "tier": "T",
-  "texture": "unique",
+  "texture": "shared",
   "textureReason": "META['texture']",
-  "sharedTris": null,
+  "sharedTris": 414,
   "tags": [
     "terrain",
     "cliff",
@@ -48,25 +48,21 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 250,
-  "budget": 725,
+  "tris": 414,
+  "budget": 1100,
   "overBudget": false,
-  "voxelCount": 1971,
+  "voxelCount": 1875,
   "roles": [
     "grass",
-    "grass.light",
     "grass.shade",
-    "rock",
+    "leaf.shade",
     "rock.dark",
-    "rock.shade",
     "soil",
-    "soil.shade",
-    "stone",
     "stone.light"
   ],
   "atlas": {
-    "width": 256,
-    "height": 256,
+    "width": 1024,
+    "height": 1024,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -74,7 +70,7 @@
       "name": "T_Rock_CornerIn_H8_B",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 250,
+      "tris": 414,
       "transparency": 0.0,
       "role": null,
       "size": [
@@ -93,27 +89,18 @@
   "collision": [],
   "collisionMode": "none",
   "collisionLimit": 12,
-  "geometryHash": "3dbed72d4d9cd92e",
-  "glbHash": "3a9d6a072b5cd19f",
-  "textureHash": {
-    "meadow": "ccf0de07fc3cce57",
-    "candy": "cad3603206f58af3",
-    "crystal": "7c7b3f1713bf0b5e",
-    "storm": "cba072ec23918c44"
-  },
+  "geometryHash": "6a36fc9b99cb00dd",
+  "glbHash": "52a44f36f7ea675a",
+  "textureHash": {},
   "spec": {},
   "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/T_Rock_CornerIn_H8_B.glb",
-    "texture:meadow": "assets/kit/textures/T_Rock_CornerIn_H8_B__meadow.png",
-    "texture:candy": "assets/kit/textures/T_Rock_CornerIn_H8_B__candy.png",
-    "texture:crystal": "assets/kit/textures/T_Rock_CornerIn_H8_B__crystal.png",
-    "texture:storm": "assets/kit/textures/T_Rock_CornerIn_H8_B__storm.png"
+    "glb": "assets/kit/meshes/T_Rock_CornerIn_H8_B.glb"
   },
   "timings": {
-    "build": 0.003,
+    "build": 0.005,
     "mesh": 0.001,
-    "bake": 0.03,
+    "bake": 0.0,
     "render": 0.0
   }
 }

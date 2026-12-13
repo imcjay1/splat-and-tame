@@ -1,0 +1,233 @@
+{
+  "name": "T_Rock_MassifTop_64_B",
+  "kitId": "T_Rock_MassifTop_64_B",
+  "def": "tools/voxel/defs/terrain/exterior/T_Rock_MassifTop_64.py",
+  "variant": "B",
+  "group": "terrain",
+  "category": "cliff",
+  "example": false,
+  "tier": "T",
+  "texture": "shared",
+  "textureReason": "META['texture']",
+  "sharedTris": 1184,
+  "tags": [
+    "terrain",
+    "massif",
+    "exterior",
+    "solid"
+  ],
+  "solid": true,
+  "island": "any",
+  "palettes": [
+    "meadow",
+    "candy",
+    "crystal",
+    "storm",
+    "candy_a",
+    "crystal_b",
+    "meadow_a"
+  ],
+  "voxelSize": 1.0,
+  "voxels": [
+    64,
+    40,
+    64
+  ],
+  "span": 64,
+  "footprintStuds": [
+    64.0,
+    40.0,
+    64.0
+  ],
+  "meshSizeStuds": [
+    64.0,
+    27.0,
+    64.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -13.5,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [
+    "+x",
+    "-x",
+    "+z",
+    "-z"
+  ],
+  "tris": 1184,
+  "budget": 2100,
+  "overBudget": false,
+  "voxelCount": 70140,
+  "roles": [
+    "grass",
+    "soil",
+    "stone",
+    "stone.light"
+  ],
+  "atlas": {
+    "width": 1024,
+    "height": 1024,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "T_Rock_MassifTop_64_B",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 1184,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        64.0,
+        27.0,
+        64.0
+      ],
+      "centre": [
+        0.0,
+        13.5,
+        0.0
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [
+    {
+      "c": [
+        0.0,
+        8.0,
+        0.0
+      ],
+      "s": [
+        64.0,
+        16.0,
+        64.0
+      ]
+    },
+    {
+      "c": [
+        -20.0,
+        18.0,
+        -12.0
+      ],
+      "s": [
+        8.0,
+        4.0,
+        24.0
+      ]
+    },
+    {
+      "c": [
+        2.0,
+        18.0,
+        -16.0
+      ],
+      "s": [
+        12.0,
+        4.0,
+        8.0
+      ]
+    },
+    {
+      "c": [
+        2.0,
+        18.0,
+        -10.0
+      ],
+      "s": [
+        4.0,
+        4.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        12.0,
+        18.0,
+        16.0
+      ],
+      "s": [
+        24.0,
+        4.0,
+        16.0
+      ]
+    },
+    {
+      "c": [
+        16.0,
+        18.0,
+        -4.0
+      ],
+      "s": [
+        16.0,
+        4.0,
+        24.0
+      ]
+    },
+    {
+      "c": [
+        16.0,
+        18.0,
+        26.0
+      ],
+      "s": [
+        16.0,
+        4.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        2.0,
+        22.0,
+        -16.0
+      ],
+      "s": [
+        4.0,
+        4.0,
+        8.0
+      ]
+    },
+    {
+      "c": [
+        4.0,
+        22.0,
+        16.0
+      ],
+      "s": [
+        8.0,
+        4.0,
+        8.0
+      ]
+    },
+    {
+      "c": [
+        2.0,
+        26.0,
+        -14.0
+      ],
+      "s": [
+        4.0,
+        4.0,
+        4.0
+      ]
+    }
+  ],
+  "collisionMode": "kit",
+  "collisionLimit": 24,
+  "geometryHash": "63f5a4e88c2445b6",
+  "glbHash": "cbceeba0c85c4147",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/T_Rock_MassifTop_64_B.glb"
+  },
+  "timings": {
+    "build": 0.006,
+    "mesh": 0.016,
+    "bake": 0.0,
+    "render": 0.0
+  }
+}

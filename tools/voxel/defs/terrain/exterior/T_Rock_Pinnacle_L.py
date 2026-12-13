@@ -5,8 +5,8 @@ import _exterior as X
 
 META = {
     "name": "T_Rock_Pinnacle_L", "category": "cliff", "tags": ["terrain", "underside", "exterior", "floating", "hero"], "island": "any", "palettes": X.PAL4,
-    "voxel": 1.0, "size": (40, 100, 40), "variants": {"A": {}, "B": {}, "C": {}}, "budget": 4000,
-    "texture": "unique", "collision": "none",
+    "voxel": 1.0, "size": (40, 100, 40), "variants": {"A": {}, "B": {}, "C": {}}, "budget": 6000,
+    "texture": "shared", "collision": "none",
     "closed": ["+y"],
 }
 

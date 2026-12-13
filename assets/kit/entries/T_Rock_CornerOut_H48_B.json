@@ -7,9 +7,9 @@
   "category": "cliff",
   "example": false,
   "tier": "T",
-  "texture": "unique",
+  "texture": "shared",
   "textureReason": "META['texture']",
-  "sharedTris": null,
+  "sharedTris": 1728,
   "tags": [
     "terrain",
     "cliff",
@@ -23,7 +23,8 @@
     "candy",
     "crystal",
     "storm",
-    "meadow_a"
+    "candy_d",
+    "storm_c"
   ],
   "voxelSize": 1.0,
   "voxels": [
@@ -49,26 +50,23 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 1446,
-  "budget": 2150,
+  "tris": 1728,
+  "budget": 3200,
   "overBudget": false,
-  "voxelCount": 17823,
+  "voxelCount": 17622,
   "roles": [
     "grass",
-    "grass.light",
     "grass.shade",
-    "rock",
+    "leaf.shade",
     "rock.dark",
     "rock.light",
-    "rock.shade",
     "soil",
-    "soil.shade",
     "stone",
     "stone.light"
   ],
   "atlas": {
-    "width": 512,
-    "height": 512,
+    "width": 1024,
+    "height": 1024,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -76,7 +74,7 @@
       "name": "T_Rock_CornerOut_H48_B",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 1446,
+      "tris": 1728,
       "transparency": 0.0,
       "role": null,
       "size": [
@@ -95,29 +93,18 @@
   "collision": [],
   "collisionMode": "none",
   "collisionLimit": 12,
-  "geometryHash": "38740a1697b5e3b6",
-  "glbHash": "c4c457aee6427b5f",
-  "textureHash": {
-    "meadow": "9445e229780a8b83",
-    "candy": "9c3be132519631e4",
-    "crystal": "76fba0662df4ba7c",
-    "storm": "f28790971d8dd80d",
-    "meadow_a": "67d08b9b220331bd"
-  },
+  "geometryHash": "e8e4c60aa710353e",
+  "glbHash": "66953af829bbd0d9",
+  "textureHash": {},
   "spec": {},
   "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/T_Rock_CornerOut_H48_B.glb",
-    "texture:meadow": "assets/kit/textures/T_Rock_CornerOut_H48_B__meadow.png",
-    "texture:candy": "assets/kit/textures/T_Rock_CornerOut_H48_B__candy.png",
-    "texture:crystal": "assets/kit/textures/T_Rock_CornerOut_H48_B__crystal.png",
-    "texture:storm": "assets/kit/textures/T_Rock_CornerOut_H48_B__storm.png",
-    "texture:meadow_a": "assets/kit/textures/T_Rock_CornerOut_H48_B__meadow_a.png"
+    "glb": "assets/kit/meshes/T_Rock_CornerOut_H48_B.glb"
   },
   "timings": {
-    "build": 0.007,
-    "mesh": 0.005,
-    "bake": 0.179,
+    "build": 0.003,
+    "mesh": 0.004,
+    "bake": 0.0,
     "render": 0.0
   }
 }

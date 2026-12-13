@@ -7,9 +7,9 @@
   "category": "cliff",
   "example": false,
   "tier": "S",
-  "texture": "unique",
+  "texture": "shared",
   "textureReason": "META['texture']",
-  "sharedTris": null,
+  "sharedTris": 476,
   "tags": [
     "terrain",
     "exterior",
@@ -54,8 +54,8 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 358,
-  "budget": 700,
+  "tris": 476,
+  "budget": 1050,
   "overBudget": false,
   "voxelCount": 464,
   "roles": [
@@ -66,8 +66,8 @@
     "soil"
   ],
   "atlas": {
-    "width": 256,
-    "height": 256,
+    "width": 1024,
+    "height": 1024,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -75,7 +75,7 @@
       "name": "T_Rock_HangRoots_B",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 358,
+      "tris": 476,
       "transparency": 0.0,
       "role": null,
       "size": [
@@ -94,39 +94,18 @@
   "collision": [],
   "collisionMode": "none",
   "collisionLimit": 12,
-  "geometryHash": "b53bd16f8cbcdcd6",
-  "glbHash": "74599285e8a07aba",
-  "textureHash": {
-    "meadow_a": "68d2eecd966458b9",
-    "meadow_ab": "b9bd7adeafed3377",
-    "meadow_b": "2c4b6d5fc17ff784",
-    "meadow_bb": "6c8a12f850cac867",
-    "meadow_c": "6922d41bc5ce8a21",
-    "meadow_cb": "59a07aad4f8ac0e7",
-    "meadow_d": "832835db41e12b7c",
-    "meadow_db": "96976736d537a216",
-    "meadow_e": "4c9cd275cdca29d7",
-    "meadow_eb": "ed89fa968a2e57ce"
-  },
+  "geometryHash": "31f50c22cfdf7e60",
+  "glbHash": "d609890584d40708",
+  "textureHash": {},
   "spec": {},
   "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/T_Rock_HangRoots_B.glb",
-    "texture:meadow_a": "assets/kit/textures/T_Rock_HangRoots_B__meadow_a.png",
-    "texture:meadow_ab": "assets/kit/textures/T_Rock_HangRoots_B__meadow_ab.png",
-    "texture:meadow_b": "assets/kit/textures/T_Rock_HangRoots_B__meadow_b.png",
-    "texture:meadow_bb": "assets/kit/textures/T_Rock_HangRoots_B__meadow_bb.png",
-    "texture:meadow_c": "assets/kit/textures/T_Rock_HangRoots_B__meadow_c.png",
-    "texture:meadow_cb": "assets/kit/textures/T_Rock_HangRoots_B__meadow_cb.png",
-    "texture:meadow_d": "assets/kit/textures/T_Rock_HangRoots_B__meadow_d.png",
-    "texture:meadow_db": "assets/kit/textures/T_Rock_HangRoots_B__meadow_db.png",
-    "texture:meadow_e": "assets/kit/textures/T_Rock_HangRoots_B__meadow_e.png",
-    "texture:meadow_eb": "assets/kit/textures/T_Rock_HangRoots_B__meadow_eb.png"
+    "glb": "assets/kit/meshes/T_Rock_HangRoots_B.glb"
   },
   "timings": {
     "build": 0.001,
-    "mesh": 0.002,
-    "bake": 0.084,
+    "mesh": 0.001,
+    "bake": 0.0,
     "render": 0.0
   }
 }

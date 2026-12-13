@@ -7,9 +7,9 @@
   "category": "cliff",
   "example": false,
   "tier": "T",
-  "texture": "unique",
+  "texture": "shared",
   "textureReason": "META['texture']",
-  "sharedTris": null,
+  "sharedTris": 1430,
   "tags": [
     "terrain",
     "underside",
@@ -37,36 +37,31 @@
     72.0
   ],
   "meshSizeStuds": [
-    68.0,
+    72.0,
     66.0,
     64.0
   ],
   "pivotOffset": [
-    -2.0,
+    -0.0,
     -39.0,
     -4.0
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 970,
-  "budget": 2752,
+  "tris": 1430,
+  "budget": 4150,
   "overBudget": false,
-  "voxelCount": 59343,
+  "voxelCount": 58756,
   "roles": [
     "grass",
-    "grass.shade",
+    "leaf.shade",
     "rock",
     "rock.light",
-    "rock.shade",
-    "soil",
-    "soil.light",
-    "soil.shade",
-    "stone",
-    "stone.light"
+    "rock.shade"
   ],
   "atlas": {
     "width": 1024,
-    "height": 512,
+    "height": 1024,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -74,16 +69,16 @@
       "name": "T_Rock_UnderRimOut_H72_C",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 970,
+      "tris": 1430,
       "transparency": 0.0,
       "role": null,
       "size": [
-        68.0,
+        72.0,
         66.0,
         64.0
       ],
       "centre": [
-        2.0,
+        0.0,
         39.0,
         4.0
       ],
@@ -93,27 +88,18 @@
   "collision": [],
   "collisionMode": "none",
   "collisionLimit": 12,
-  "geometryHash": "8234147a54640815",
-  "glbHash": "c4ab0bb039578bff",
-  "textureHash": {
-    "meadow": "11400d0d41bcbda7",
-    "candy": "ac4915f3d3be2d03",
-    "crystal": "51079cd334823000",
-    "storm": "4e8520b900b599bb"
-  },
+  "geometryHash": "e6213accee45da8d",
+  "glbHash": "7816d46916b2291a",
+  "textureHash": {},
   "spec": {},
   "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/T_Rock_UnderRimOut_H72_C.glb",
-    "texture:meadow": "assets/kit/textures/T_Rock_UnderRimOut_H72_C__meadow.png",
-    "texture:candy": "assets/kit/textures/T_Rock_UnderRimOut_H72_C__candy.png",
-    "texture:crystal": "assets/kit/textures/T_Rock_UnderRimOut_H72_C__crystal.png",
-    "texture:storm": "assets/kit/textures/T_Rock_UnderRimOut_H72_C__storm.png"
+    "glb": "assets/kit/meshes/T_Rock_UnderRimOut_H72_C.glb"
   },
   "timings": {
-    "build": 0.299,
-    "mesh": 0.127,
-    "bake": 1.139,
+    "build": 0.029,
+    "mesh": 0.029,
+    "bake": 0.0,
     "render": 0.0
   }
 }

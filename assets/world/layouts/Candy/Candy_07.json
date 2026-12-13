@@ -1356,7 +1356,7 @@
   {
    "kit": "T_Rock_Lip_32_B",
    "p": [
-    65.0,
+    65.05,
     0.1,
     -48.05
    ],
@@ -1365,7 +1365,7 @@
    "class": "border",
    "palette": "Candy_B",
    "nudge": [
-    0.0,
+    0.05,
     0.1,
     -0.05
    ]
@@ -1374,18 +1374,13 @@
    "kit": "T_Rock_Cliff_16_H8_B",
    "p": [
     66.0,
-    -4.05,
+    -4.0,
     -24.0
    ],
    "yaw": 90,
    "solid": false,
    "class": "border",
-   "palette": "Candy_B",
-   "nudge": [
-    0.0,
-    -0.05,
-    0.0
-   ]
+   "palette": "Candy_B"
   },
   {
    "kit": "T_Rock_Lip_16_B",
@@ -1403,18 +1398,13 @@
    "kit": "T_Rock_Cliff_8_H8_B",
    "p": [
     66.0,
-    -4.05,
+    -4.0,
     -12.0
    ],
    "yaw": 90,
    "solid": false,
    "class": "border",
-   "palette": "Candy_B",
-   "nudge": [
-    0.0,
-    -0.05,
-    0.0
-   ]
+   "palette": "Candy_B"
   },
   {
    "kit": "T_Rock_Lip_8_B",
@@ -1453,18 +1443,18 @@
   {
    "kit": "T_Rock_Lip_32_B",
    "p": [
-    65.0,
+    65.05,
     0.1,
-    24.05
+    23.95
    ],
    "yaw": 90,
    "solid": false,
    "class": "border",
    "palette": "Candy_B",
    "nudge": [
-    0.0,
+    0.05,
     0.1,
-    0.05
+    -0.05
    ]
   },
   {
@@ -1482,7 +1472,7 @@
   {
    "kit": "T_Rock_Lip_16_B",
    "p": [
-    65.05,
+    65.0,
     0.0,
     47.95
    ],
@@ -1491,7 +1481,7 @@
    "class": "border",
    "palette": "Candy_B",
    "nudge": [
-    0.05,
+    0.0,
     0.0,
     -0.05
    ]
@@ -1500,18 +1490,13 @@
    "kit": "T_Rock_Cliff_8_H8_B",
    "p": [
     66.0,
-    -4.05,
+    -4.0,
     60.0
    ],
    "yaw": 90,
    "solid": false,
    "class": "border",
-   "palette": "Candy_B",
-   "nudge": [
-    0.0,
-    -0.05,
-    0.0
-   ]
+   "palette": "Candy_B"
   },
   {
    "kit": "T_Rock_Lip_8_B",
@@ -1570,22 +1555,27 @@
   {
    "kit": "T_Rock_Lip_32_B",
    "p": [
-    32.0,
+    32.1,
     -1.0,
-    -63.0
+    -62.95
    ],
    "yaw": 0,
    "solid": false,
    "class": "border",
    "riser": true,
-   "palette": "Candy_B"
+   "palette": "Candy_B",
+   "nudge": [
+    0.1,
+    0.0,
+    0.05
+   ]
   },
   {
    "kit": "T_Rock_Cliff_16_H8_B",
    "p": [
     56.0,
     -4.95,
-    -62.0
+    -61.95
    ],
    "yaw": 0,
    "solid": false,
@@ -1595,7 +1585,7 @@
    "nudge": [
     0.0,
     0.05,
-    0.0
+    0.05
    ]
   },
   {
@@ -1603,7 +1593,7 @@
    "p": [
     55.95,
     -1.05,
-    -62.95
+    -63.0
    ],
    "yaw": 0,
    "solid": false,
@@ -1613,7 +1603,7 @@
    "nudge": [
     -0.05,
     -0.05,
-    0.05
+    0.0
    ]
   },
   {
@@ -1637,15 +1627,20 @@
   {
    "kit": "T_Rock_Lip_32_B",
    "p": [
-    -63.0,
+    -62.95,
     -1.0,
-    -32.0
+    -32.1
    ],
    "yaw": 90,
    "solid": false,
    "class": "border",
    "riser": true,
-   "palette": "Candy_B"
+   "palette": "Candy_B",
+   "nudge": [
+    0.05,
+    0.0,
+    -0.1
+   ]
   },
   {
    "kit": "T_Rock_Cliff_32_H8_B",
@@ -1668,15 +1663,20 @@
   {
    "kit": "T_Rock_Lip_32_B",
    "p": [
-    -63.0,
+    -62.95,
     -1.0,
-    32.0
+    31.9
    ],
    "yaw": 90,
    "solid": false,
    "class": "border",
    "riser": true,
-   "palette": "Candy_B"
+   "palette": "Candy_B",
+   "nudge": [
+    0.05,
+    0.0,
+    -0.1
+   ]
   },
   {
    "kit": "T_Path_Straight_A",

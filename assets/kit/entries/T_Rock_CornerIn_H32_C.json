@@ -7,9 +7,9 @@
   "category": "cliff",
   "example": false,
   "tier": "T",
-  "texture": "unique",
+  "texture": "shared",
   "textureReason": "META['texture']",
-  "sharedTris": null,
+  "sharedTris": 1200,
   "tags": [
     "terrain",
     "cliff",
@@ -48,27 +48,23 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 946,
-  "budget": 1625,
+  "tris": 1200,
+  "budget": 2450,
   "overBudget": false,
-  "voxelCount": 15529,
+  "voxelCount": 15589,
   "roles": [
     "grass",
-    "grass.light",
     "grass.shade",
-    "rock",
+    "leaf.shade",
     "rock.dark",
     "rock.light",
-    "rock.shade",
     "soil",
-    "soil.light",
-    "soil.shade",
     "stone",
     "stone.light"
   ],
   "atlas": {
-    "width": 512,
-    "height": 512,
+    "width": 1024,
+    "height": 1024,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -76,7 +72,7 @@
       "name": "T_Rock_CornerIn_H32_C",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 946,
+      "tris": 1200,
       "transparency": 0.0,
       "role": null,
       "size": [
@@ -95,27 +91,18 @@
   "collision": [],
   "collisionMode": "none",
   "collisionLimit": 12,
-  "geometryHash": "caa51e0a3bd58831",
-  "glbHash": "15c99eb6623f2780",
-  "textureHash": {
-    "meadow": "2f4724ec74a1c76e",
-    "candy": "36bf5edacc3aa11f",
-    "crystal": "32a8e9c66b290a01",
-    "storm": "6f529f8a7d9c2049"
-  },
+  "geometryHash": "cdd2396d5f495c07",
+  "glbHash": "8546b5557f76bd06",
+  "textureHash": {},
   "spec": {},
   "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/T_Rock_CornerIn_H32_C.glb",
-    "texture:meadow": "assets/kit/textures/T_Rock_CornerIn_H32_C__meadow.png",
-    "texture:candy": "assets/kit/textures/T_Rock_CornerIn_H32_C__candy.png",
-    "texture:crystal": "assets/kit/textures/T_Rock_CornerIn_H32_C__crystal.png",
-    "texture:storm": "assets/kit/textures/T_Rock_CornerIn_H32_C__storm.png"
+    "glb": "assets/kit/meshes/T_Rock_CornerIn_H32_C.glb"
   },
   "timings": {
-    "build": 0.006,
-    "mesh": 0.004,
-    "bake": 0.101,
+    "build": 0.003,
+    "mesh": 0.007,
+    "bake": 0.0,
     "render": 0.0
   }
 }

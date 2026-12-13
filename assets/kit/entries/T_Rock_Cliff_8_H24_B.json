@@ -7,9 +7,9 @@
   "category": "cliff",
   "example": false,
   "tier": "T",
-  "texture": "unique",
+  "texture": "shared",
   "textureReason": "META['texture']",
-  "sharedTris": null,
+  "sharedTris": 336,
   "tags": [
     "terrain",
     "cliff",
@@ -21,7 +21,8 @@
     "meadow",
     "candy",
     "crystal",
-    "storm"
+    "storm",
+    "hub"
   ],
   "voxelSize": 1.0,
   "voxels": [
@@ -47,24 +48,22 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 326,
-  "budget": 978,
+  "tris": 336,
+  "budget": 1450,
   "overBudget": false,
-  "voxelCount": 1914,
+  "voxelCount": 1879,
   "roles": [
     "grass",
-    "grass.light",
     "grass.shade",
-    "rock",
+    "leaf.shade",
     "rock.dark",
-    "rock.light",
-    "rock.shade",
+    "soil",
     "stone",
     "stone.light"
   ],
   "atlas": {
-    "width": 256,
-    "height": 256,
+    "width": 1024,
+    "height": 1024,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -72,7 +71,7 @@
       "name": "T_Rock_Cliff_8_H24_B",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 326,
+      "tris": 336,
       "transparency": 0.0,
       "role": null,
       "size": [
@@ -91,27 +90,18 @@
   "collision": [],
   "collisionMode": "none",
   "collisionLimit": 12,
-  "geometryHash": "c97ff4344c848afd",
-  "glbHash": "eb08eead88dc1bee",
-  "textureHash": {
-    "meadow": "776494bff1d7e7d1",
-    "candy": "a7c39ecbca89c41c",
-    "crystal": "91cbc7bb28b1a29b",
-    "storm": "3c7e843e605da15f"
-  },
+  "geometryHash": "ddffdfea8a74450b",
+  "glbHash": "aa7b611e0145ae65",
+  "textureHash": {},
   "spec": {},
   "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/T_Rock_Cliff_8_H24_B.glb",
-    "texture:meadow": "assets/kit/textures/T_Rock_Cliff_8_H24_B__meadow.png",
-    "texture:candy": "assets/kit/textures/T_Rock_Cliff_8_H24_B__candy.png",
-    "texture:crystal": "assets/kit/textures/T_Rock_Cliff_8_H24_B__crystal.png",
-    "texture:storm": "assets/kit/textures/T_Rock_Cliff_8_H24_B__storm.png"
+    "glb": "assets/kit/meshes/T_Rock_Cliff_8_H24_B.glb"
   },
   "timings": {
     "build": 0.002,
     "mesh": 0.001,
-    "bake": 0.069,
+    "bake": 0.0,
     "render": 0.0
   }
 }
