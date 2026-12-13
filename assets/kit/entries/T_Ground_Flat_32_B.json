@@ -9,7 +9,7 @@
   "tier": "S",
   "texture": "unique",
   "textureReason": "area atlas costs over 1.5x the triangles",
-  "sharedTris": 1336,
+  "sharedTris": 1424,
   "tags": [
     "terrain",
     "ground",
@@ -62,6 +62,7 @@
     "grass.light",
     "grass.shade",
     "soil",
+    "soil.light",
     "soil.shade"
   ],
   "atlas": {
@@ -107,12 +108,12 @@
   "collisionMode": "kit",
   "collisionLimit": 12,
   "geometryHash": "a098fa8d37bcb243",
-  "glbHash": "9be00e5f15141a70",
+  "glbHash": "c3a16c349159d5c5",
   "textureHash": {
-    "meadow": "b51a3a8b8843b3fa",
-    "candy": "b7588ed0e0ee6e4a",
-    "crystal": "797585c9fa6880b0",
-    "storm": "ec691b2cc146b01e"
+    "meadow": "4576534702569374",
+    "candy": "74233dfc12d7ef64",
+    "crystal": "554620176617adc1",
+    "storm": "692e25ef5a9676f7"
   },
   "spec": {},
   "sockets": null,
@@ -124,9 +125,9 @@
     "texture:storm": "assets/kit/textures/T_Ground_Flat_32_B__storm.png"
   },
   "timings": {
-    "build": 0.033,
-    "mesh": 0.048,
-    "bake": 1.199,
-    "render": 0.964
+    "build": 0.051,
+    "mesh": 0.086,
+    "bake": 1.66,
+    "render": 1.556
   }
 }

@@ -9,7 +9,7 @@
   "tier": "S",
   "texture": "unique",
   "textureReason": "area atlas costs over 1.5x the triangles",
-  "sharedTris": 324,
+  "sharedTris": 378,
   "tags": [
     "terrain",
     "ground",
@@ -64,6 +64,7 @@
     "grass.light",
     "grass.shade",
     "soil",
+    "soil.light",
     "soil.shade"
   ],
   "atlas": {
@@ -109,12 +110,12 @@
   "collisionMode": "kit",
   "collisionLimit": 12,
   "geometryHash": "c75af3cfc6170836",
-  "glbHash": "45d3b32b3d753650",
+  "glbHash": "8463ce2b5d93f192",
   "textureHash": {
-    "meadow": "28652f98b1c4764c",
-    "candy": "983a20bab4865fbd",
-    "crystal": "275b3bf4c2551b62",
-    "storm": "21e733477e095ed9"
+    "meadow": "fbc19099174eb550",
+    "candy": "4f09840777028148",
+    "crystal": "38c84a8f8f094ffc",
+    "storm": "4a9a2cd7ab38a4cb"
   },
   "spec": {},
   "sockets": null,
@@ -127,9 +128,9 @@
   },
   "timings": {
     "build": 0.002,
-    "mesh": 0.016,
-    "bake": 0.272,
-    "render": 0.269
+    "mesh": 0.042,
+    "bake": 0.379,
+    "render": 0.419
   },
   "roblox": {
     "model": null,

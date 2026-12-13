@@ -247,7 +247,17 @@ def mesh_piece(g, meta: dict, asset: str, primary, vox: float, budget: int):
     kw = dict(closed=tuple(meta.get("closed", ())), k=CONFIG.get("texelsPerVoxel", 4), name=asset)
     if is_ground_tile(meta):
         kw.update(pad=CONFIG.get("groundGutter", 16), wrap=True)
-    res = mesher.mesh(g, primary, vox, mode=mode, **kw)
+    try:
+        res = mesher.mesh(g, primary, vox, mode=mode, **kw)
+    except RuntimeError:
+        if not kw.get("wrap"):
+            raise
+        kw["pad"] = 4  # a ground tile cut into many quads (icing dents) cannot carry the wide gutter in 1024 texels
+        try:
+            res = mesher.mesh(g, primary, vox, mode=mode, **kw)
+        except RuntimeError:
+            kw.update(pad=1, wrap=False)
+            res = mesher.mesh(g, primary, vox, mode=mode, **kw)
     shared_tris = res.tris if mode == "shared" else None
     ratio = CONFIG.get("uniqueWhenTrisRatio")
     over = res.tris > budget and CONFIG.get("uniqueWhenOverBudget", True)
