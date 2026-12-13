@@ -16,6 +16,7 @@ local Deps = require(script.Parent.Deps)
 local Format = require(script.Parent.Format)
 local Goals = require(script.Parent.Goals)
 local HudModel = require(script.Parent.HudModel)
+local HudSlots = require(script.Parent.HudSlots)
 local Layout = require(script.Parent.Layout)
 local Curves = require(script.Parent.MotionCurves)
 local Motion = require(script.Parent.Motion)
@@ -69,24 +70,18 @@ local flockShine: any = nil
 local penPulse: any = nil
 local penShakeAt = 0
 
+-- The HUD's own side buttons, registered through HudSlots like every feature's (pass 4). `featureId` puts the
+-- Config.Unlocks lock on the button; order comes from HudModel.slotOrder.
 local buttonDefs = {
-	{ id = "index", label = Copy.buttons.index, variant = "button", icon = "index" },
-	{ id = "daily", label = Copy.buttons.daily, variant = "buttonAlt", icon = "daily" },
+	{ id = "quests", label = Copy.quests.title, variant = "button", icon = "note", featureId = "Quests" },
+	{ id = "pets", label = Copy.buttons.pets, variant = "good", icon = "heart", featureId = "Pets" },
+	{ id = "index", label = Copy.buttons.index, variant = "button", icon = "index", featureId = "Index" },
+	{ id = "map", label = Copy.buttons.map, variant = "button", icon = "island", featureId = "TravelMap" },
+	{ id = "daily", label = Copy.buttons.daily, variant = "buttonAlt", icon = "daily", featureId = "DailyGift" },
 	{ id = "shop", label = Copy.buttons.shop, variant = "pink", icon = "shop" },
-	{ id = "pets", label = Copy.buttons.pets, variant = "good", icon = "heart" },
 	{ id = "settings", label = Copy.buttons.settings, variant = "neutral", icon = "settings" },
-	{ id = "rebirth", label = Copy.buttons.rebirth, variant = "disabled", icon = "rebirth" }, -- quiet until affordable
+	{ id = "rebirth", label = Copy.buttons.rebirth, variant = "disabled", icon = "rebirth", featureId = "Rebirth" }, -- quiet until affordable
 }
--- keep the order HudModel defines (tested) while the table above carries the looks
-local orderedDefs: { any } = {}
-for _, id in HudModel.sideOrder do
-	for _, d in buttonDefs do
-		if d.id == id then
-			table.insert(orderedDefs, d)
-		end
-	end
-end
-buttonDefs = orderedDefs
 local buttonHandlers: { [string]: () -> () } = {}
 local badgeOn: { [string]: number } = {} -- side button id -> badge count (0 = no badge)
 local attentionId: string? = nil
@@ -311,26 +306,31 @@ local function buildMeter(root: Instance)
 	els.meterTarget = nil
 end
 
+local relayoutSlots: () -> () = function() end
+
 local function buildSide(root: Instance)
 	local blk = newBlock("Side", root, 28, 4)
 	els.sideBlock = blk
 	els.buttons = {}
 	for _, def in buttonDefs do
-		local face = Ui.button({
-			Name = def.id, label = def.label, variant = def.variant, icon = def.icon, layout = "stack", width = 60, height = 60, minSize = 56,
-			radius = Theme.radius.normal, elevation = 2,
-			onClick = function()
+		local slot = HudSlots.register({
+			id = def.id, featureId = def.featureId, icon = def.icon, label = def.label, variant = def.variant,
+			order = (HudModel.slotOrder :: any)[def.id],
+			onActivated = function()
 				local h = buttonHandlers[def.id]
 				if h then
 					h()
 				end
 			end,
-		}, blk.inner)
-		local holder = face.Parent
-		holder.AnchorPoint = Vector2.new(0.5, 0.5)
-		local badge = Ui.badge(face)
-		els.buttons[def.id] = { button = face, holder = holder, badge = badge }
+		})
+		local face = slot.button
+		els.buttons[def.id] = { button = face, holder = face.Parent, badge = nil, slot = slot }
 	end
+	HudSlots.attach(blk.inner)
+	-- a feature registering its own slot later (Skills, retention panels) re-flows the side block
+	HudSlots.onChanged(function()
+		relayoutSlots()
+	end)
 end
 
 ------------------------------------------------------------------------ layout
@@ -396,12 +396,12 @@ function Hud.applyLayout(info: Layout.Info, rects: Layout.Hud)
 	els.buffBlock.group.Visible = buffRect ~= nil
 	BuffChip.applyLayout(buffRect)
 
-	-- side buttons
+	-- side buttons: every HudSlots slot in order (the HUD's own and the features')
 	setBlock(els.sideBlock, rects.side)
-	for i, def in buttonDefs do
-		local col, row = Layout.sideCell(i, #buttonDefs, rects.sideCols)
-		local b = els.buttons[def.id]
-		centre(b.holder, col * (rects.sideSize + rects.sideGap), row * (rects.sideSize + rects.sideGap), rects.sideSize, rects.sideSize)
+	local slots = HudSlots.list()
+	for i, sl in slots do
+		local col, row = Layout.sideCell(i, #slots, rects.sideCols)
+		centre(sl.holder, col * (rects.sideSize + rects.sideGap), row * (rects.sideSize + rects.sideGap), rects.sideSize, rects.sideSize)
 	end
 	if hudHidden then
 		Hud.setHidden(true, true)
@@ -472,7 +472,16 @@ local function refreshIndexBadge()
 end
 
 function Hud.buttonCount(): number
-	return #buttonDefs
+	return math.max(HudSlots.count(), #buttonDefs)
+end
+
+-- Re-flow after a slot is added or removed. UI.client also re-runs its whole layout on size changes; this keeps the
+-- side block right in between (other blocks that read rects.side catch up on the next full layout).
+relayoutSlots = function()
+	if not layoutInfo or not els.sideBlock then
+		return
+	end
+	Hud.applyLayout(layoutInfo, Layout.hud(layoutInfo, Hud.buttonCount(), { quest = true }))
 end
 
 -- On-screen rects of the side buttons (AbsolutePosition space), for Panels' backdrop: a tap on a side button while
@@ -483,12 +492,12 @@ function Hud.sideGroup(): GuiObject?
 end
 
 function Hud.sideRects(): { { id: string, x: number, y: number, w: number, h: number } }
+	-- a locked slot is left out, so a tap on it over an open panel never opens what the lock refuses
 	local out = {}
-	for _, def in buttonDefs do
-		local b = els.buttons and els.buttons[def.id]
-		if b and b.holder and b.holder.Visible then
-			local p, sz = b.holder.AbsolutePosition, b.holder.AbsoluteSize
-			table.insert(out, { id = def.id, x = p.X, y = p.Y, w = sz.X, h = sz.Y })
+	for _, sl in HudSlots.list() do
+		if sl.holder and sl.holder.Visible and HudSlots.isOpen(sl.id) then
+			local p, sz = sl.holder.AbsolutePosition, sl.holder.AbsoluteSize
+			table.insert(out, { id = sl.id, x = p.X, y = p.Y, w = sz.X, h = sz.Y })
 		end
 	end
 	return out
@@ -528,11 +537,7 @@ function Hud.setBadge(id: string, on: boolean, count: number?)
 		return
 	end
 	badgeOn[id] = n
-	if n == 0 then
-		b.badge.show(false)
-	else
-		b.badge.set(if n > 1 then n else nil)
-	end
+	b.slot.setBadge(n)
 	applyAttention()
 end
 
