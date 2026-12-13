@@ -180,7 +180,7 @@ class Sim:
         self.out_gates, self.out_levels, self.out_rebirth = {}, {}, []
         self.marks = {}
         self.ttk_log = {}
-        self.pet_levels = []
+        self.income_at = {}
 
     # ---- derived power
     def stand_value(self, k):
@@ -324,6 +324,7 @@ class Sim:
             want = self.dps() * COMMON_TTK[isl][band(self.order)] / HP["Common"]
             self.toughness[self.order] = max(self.toughness[self.order - 1] * TOUGHNESS_MIN_STEP, want)
         self.marks[self.order] = (self.t / 60, self.day, self.level)
+        self.income_at[self.order] = (self.income(), int(self.stand_value("Pen")), self.hit_damage(), self.stand_value("FireRate") * (1 + self.tree_rate()))
         self.reward(first_entry_fraction(self.order))
         if self.rng.random() < self.p.chest:
             self.reward(chest_fraction(self.order))
@@ -431,6 +432,14 @@ def main():
                 v = sorted(typ.ttk_log.get((isl, b, r), []))
                 row += f"{v[len(v) // 2]:11.1f}" if v else f"{'-':>11}"
             print(row)
+    print()
+    print("Typical player on arrival: pen income, blaster and the gate ahead")
+    print(f"{'stage':12} {'pen':>4} {'coins/s':>10} {'paint/hit':>10} {'shots/s':>8} {'next gate':>10} {'min of income':>14}")
+    for order in (2, 5, 10, 15, 20, 21, 30, 40, 41, 50, 60, 61, 70, 79):
+        inc, pen, dmg, rate = typ.income_at[order]
+        nxt = gates[order + 1]
+        isl, idx = ISLANDS[(order - 1) // 20], (order - 1) % 20 + 1
+        print(f"{isl + '_' + format(idx, '02d'):12} {pen:4d} {inc:10.3g} {dmg:10.3g} {rate:8.1f} {nxt:10.3g} {nxt / inc / 60:14.1f}")
     print()
     print("Gate coins and toughness (first 10, then every 5th):")
     for order in list(range(2, 12)) + list(range(15, 81, 5)):
