@@ -23,7 +23,17 @@
     "meadow",
     "candy",
     "crystal",
-    "storm"
+    "storm",
+    "meadow_a",
+    "meadow_ab",
+    "meadow_b",
+    "meadow_bb",
+    "meadow_c",
+    "meadow_cb",
+    "meadow_d",
+    "meadow_db",
+    "meadow_e",
+    "meadow_eb"
   ],
   "voxelSize": 0.5,
   "voxels": [
@@ -93,7 +103,17 @@
     "meadow": "51432fd7c3439642",
     "candy": "1663824ed1c1321a",
     "crystal": "77f1461c6340024c",
-    "storm": "cb1f716461308982"
+    "storm": "cb1f716461308982",
+    "meadow_a": "7492df512fee5c81",
+    "meadow_ab": "e23ae74c3ebd8689",
+    "meadow_b": "df0811542a8fd883",
+    "meadow_bb": "e4ba7f320c098b30",
+    "meadow_c": "352eeacb3bf68d9d",
+    "meadow_cb": "9202e4ed104db789",
+    "meadow_d": "13b3a49b99160d0d",
+    "meadow_db": "fa412c364d3e4e95",
+    "meadow_e": "bbbc945de91cc56c",
+    "meadow_eb": "9d18194ba97b903e"
   },
   "spec": {},
   "sockets": null,
@@ -103,15 +123,21 @@
     "texture:candy": "assets/kit/textures/T_Rock_Lip_32_B__candy.png",
     "texture:crystal": "assets/kit/textures/T_Rock_Lip_32_B__crystal.png",
     "texture:storm": "assets/kit/textures/T_Rock_Lip_32_B__storm.png",
-    "preview:meadow": "assets/kit/previews/T_Rock_Lip_32_B__meadow.png",
-    "preview:candy": "assets/kit/previews/T_Rock_Lip_32_B__candy.png",
-    "preview:crystal": "assets/kit/previews/T_Rock_Lip_32_B__crystal.png",
-    "preview:storm": "assets/kit/previews/T_Rock_Lip_32_B__storm.png"
+    "texture:meadow_a": "assets/kit/textures/T_Rock_Lip_32_B__meadow_a.png",
+    "texture:meadow_ab": "assets/kit/textures/T_Rock_Lip_32_B__meadow_ab.png",
+    "texture:meadow_b": "assets/kit/textures/T_Rock_Lip_32_B__meadow_b.png",
+    "texture:meadow_bb": "assets/kit/textures/T_Rock_Lip_32_B__meadow_bb.png",
+    "texture:meadow_c": "assets/kit/textures/T_Rock_Lip_32_B__meadow_c.png",
+    "texture:meadow_cb": "assets/kit/textures/T_Rock_Lip_32_B__meadow_cb.png",
+    "texture:meadow_d": "assets/kit/textures/T_Rock_Lip_32_B__meadow_d.png",
+    "texture:meadow_db": "assets/kit/textures/T_Rock_Lip_32_B__meadow_db.png",
+    "texture:meadow_e": "assets/kit/textures/T_Rock_Lip_32_B__meadow_e.png",
+    "texture:meadow_eb": "assets/kit/textures/T_Rock_Lip_32_B__meadow_eb.png"
   },
   "timings": {
     "build": 0.002,
-    "mesh": 0.001,
-    "bake": 0.035,
-    "render": 0.159
+    "mesh": 0.01,
+    "bake": 0.404,
+    "render": 0.0
   }
 }

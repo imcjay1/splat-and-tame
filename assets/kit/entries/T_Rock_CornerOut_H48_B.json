@@ -22,7 +22,9 @@
     "meadow",
     "candy",
     "crystal",
-    "storm"
+    "storm",
+    "meadow_d",
+    "meadow_db"
   ],
   "voxelSize": 1.0,
   "voxels": [
@@ -100,7 +102,9 @@
     "meadow": "9445e229780a8b83",
     "candy": "9c3be132519631e4",
     "crystal": "76fba0662df4ba7c",
-    "storm": "f28790971d8dd80d"
+    "storm": "f28790971d8dd80d",
+    "meadow_d": "64f442685a16ed51",
+    "meadow_db": "b11baa34a1648e76"
   },
   "spec": {},
   "sockets": null,
@@ -110,15 +114,13 @@
     "texture:candy": "assets/kit/textures/T_Rock_CornerOut_H48_B__candy.png",
     "texture:crystal": "assets/kit/textures/T_Rock_CornerOut_H48_B__crystal.png",
     "texture:storm": "assets/kit/textures/T_Rock_CornerOut_H48_B__storm.png",
-    "preview:meadow": "assets/kit/previews/T_Rock_CornerOut_H48_B__meadow.png",
-    "preview:candy": "assets/kit/previews/T_Rock_CornerOut_H48_B__candy.png",
-    "preview:crystal": "assets/kit/previews/T_Rock_CornerOut_H48_B__crystal.png",
-    "preview:storm": "assets/kit/previews/T_Rock_CornerOut_H48_B__storm.png"
+    "texture:meadow_d": "assets/kit/textures/T_Rock_CornerOut_H48_B__meadow_d.png",
+    "texture:meadow_db": "assets/kit/textures/T_Rock_CornerOut_H48_B__meadow_db.png"
   },
   "timings": {
-    "build": 0.007,
-    "mesh": 0.004,
-    "bake": 0.14,
-    "render": 0.41
+    "build": 0.015,
+    "mesh": 0.021,
+    "bake": 0.734,
+    "render": 0.0
   }
 }

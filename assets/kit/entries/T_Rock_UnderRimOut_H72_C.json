@@ -108,16 +108,12 @@
     "texture:meadow": "assets/kit/textures/T_Rock_UnderRimOut_H72_C__meadow.png",
     "texture:candy": "assets/kit/textures/T_Rock_UnderRimOut_H72_C__candy.png",
     "texture:crystal": "assets/kit/textures/T_Rock_UnderRimOut_H72_C__crystal.png",
-    "texture:storm": "assets/kit/textures/T_Rock_UnderRimOut_H72_C__storm.png",
-    "preview:meadow": "assets/kit/previews/T_Rock_UnderRimOut_H72_C__meadow.png",
-    "preview:candy": "assets/kit/previews/T_Rock_UnderRimOut_H72_C__candy.png",
-    "preview:crystal": "assets/kit/previews/T_Rock_UnderRimOut_H72_C__crystal.png",
-    "preview:storm": "assets/kit/previews/T_Rock_UnderRimOut_H72_C__storm.png"
+    "texture:storm": "assets/kit/textures/T_Rock_UnderRimOut_H72_C__storm.png"
   },
   "timings": {
-    "build": 0.067,
-    "mesh": 0.028,
-    "bake": 0.243,
-    "render": 0.235
+    "build": 0.299,
+    "mesh": 0.127,
+    "bake": 1.139,
+    "render": 0.0
   }
 }
