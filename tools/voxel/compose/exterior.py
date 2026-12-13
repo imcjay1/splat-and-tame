@@ -35,7 +35,9 @@ BASE = {
     "lip_out": "T_Rock_LipOut_{v}",
     "lip_in": "T_Rock_LipIn_{v}",
     "variants": ["A", "B", "C"],
-    "widths": {64: 0.55, 32: 0.33, 16: 0.12},       # width weights for the no-repeat picker
+    # width weights for the no-repeat picker (silhouette3: mostly 64s, about 30% fewer triangles per stud than 32s and
+    # 16s, which pays for the headlands, buttresses and corner bastions below)
+    "widths": {64: 0.85, 32: 0.15},
     "heights": [48, 32, 24, 16, 8],                 # cliff course heights (walls stack them)
     "bluff_height": [(56, 48), (20, 32), (-1e9, 24)],  # (floor at least, cliff height) for the outer rim
     "under_rim": "T_Rock_UnderRim_64_H{h}_{v}",
@@ -68,6 +70,22 @@ BASE = {
                                     # stage: off by default, the shell's step cap and step lobe cover the drop)
     "keepout": [],                  # [(x, z, r)] island-local columns kept clear of fragments (bridges, glide lanes)
     "floor": -255,                  # nothing hangs below this (Config.Islands bounds: 260 below the origin)
+    # silhouette3 (13 Dec 2026, art review pass 3 item 5): the rim outline breaks every 64 to 128 studs. A 64-wide rim
+    # cliff becomes a headland (T_Rock_Headland_64: a rounded nose 20 to 26 out of the face plane, turf shelf under the
+    # rim, sweeping back in below the cliff foot), a 32-wide one a buttress (T_Rock_Buttress_32: a rib about 20 out);
+    # the plain runs between read as coves. Convex island corners get a bastion (T_Rock_Bastion: radius 40, 20 past the
+    # square corner). Seeded per island (Shell.exterior's seed), so no two islands share an outline.
+    "headland": "T_Rock_Headland_64_H{h}_{v}",
+    "buttress": "T_Rock_Buttress_32_H{h}_{v}",
+    "bastion": "T_Rock_Bastion_H{h}_{v}",
+    "feature_heights": {48: 48, 32: 32, 24: 32},   # rim cliff height -> feature piece height (H24 rims take H32)
+    "p_headland": 0.8,              # chance a 64-wide rim piece after a plain stretch is a headland
+    "p_buttress": 0.85,            # chance a 32-wide one is a buttress
+    "bastions": True,
+    "feature_clear": 40,            # features keep this far (studs, from the jut zone) from keepouts and outside props
+    "lobe_in": 6,                   # lobes sit this much further in: their top bulge (up to +7) ends on the face plane,
+                                    # so the face runs straight into the sweep with no ledge at the cliff foot
+    "fragment_clear": 40,           # fragments keep at least this far outside the rim outline (features included)
 }
 
 FAMILY = {
@@ -231,15 +249,100 @@ def end_kind(spec, cell, e, side, step_min: float | None = None) -> str:
     return "continue"
 
 
-def rim_layout(spec, ext: dict, rng, place):
-    """Rim cliffs, lips, corners and hangs around the island perimeter. place(kit, x, y, z, yaw, role) adds a piece
-    (island-local). Returns {cell: cliff bottom y} for the lobes."""
+def outside_points(spec) -> list[tuple[float, float]]:
+    """Island-local (x, z) of stage pieces that stand on or outside the island's outer boundary (rim waterfalls, sky
+    jetties, view platforms, glider pads by the rim): rim features keep clear of them."""
+    import json
+    import os
+    n = int(round(spec.params.get("grid", 5)))
+    size = n * CELL
+    out = []
+    for sid in spec.stage_ids:
+        path = spec.layout_path(sid)
+        if not os.path.exists(path):
+            continue
+        st = json.load(open(path))
+        o = spec.stage_origin(sid)
+        for pc in st["pieces"]:
+            if pc.get("riser") or pc["kit"].startswith("T_Rock_"):
+                continue
+            x, z = o[0] + pc["p"][0], o[2] + pc["p"][2]
+            if min(x, z, size - x, size - z) < 2:
+                out.append((x, z))
+        for key in ("gliderPad", "gliderLanding"):
+            g = (st.get("functional") or {}).get(key)
+            if g and g.get("p"):
+                out.append((o[0] + g["p"][0], o[2] + g["p"][2]))
+    return out
+
+
+# Shell.Rim triangle ceilings (always loaded): the rims on main 4fa96fbc before the silhouette pass. Shell.exterior()
+# drops rim hangs, last first, until the rim fits (phones: the rim must never cost more than it did).
+RIM_BUDGET = {"Meadow": 89502, "Candy": 80846, "Crystal": 73300, "Storm": 82670}
+
+
+def trim_rim(pieces: list, budget: int | None) -> int:
+    """Drop rim hangs (last first) from a rim piece list until its triangles fit `budget`; returns how many went."""
+    from .core import piece_stats
+    if not budget:
+        return 0
+    n = 0
+    while piece_stats(pieces)["tris"] > budget:
+        idx = [i for i, p in enumerate(pieces) if "_Hang" in p["kit"]]
+        if not idx:
+            print(f"rim over budget: {piece_stats(pieces)['tris']} > {budget} with no hangs left")
+            break
+        pieces.pop(idx[len(idx) // 2] if len(idx) > 2 else idx[-1])
+        n += 1
+    return n
+
+
+def hand_fragments(spec) -> list[tuple[float, float]]:
+    """Island-local (x, z) of the fragments an island module places by hand round its rim (Candy ISLETS, Storm
+    HERO_FRAGMENTS, Meadow meadow_ext.HERO): rim features keep 40 clear of them, as the kit's fragments keep clear of
+    the features."""
+    import importlib
+    out = []
+    for mod in (f"compose.islands.{spec.island.lower()}", f"compose.islands.{spec.island.lower()}_ext"):
+        try:
+            m = importlib.import_module(mod)
+        except ImportError:
+            continue
+        for name in ("ISLETS", "HERO_FRAGMENTS", "HERO"):
+            for row in m.__dict__.get(name) or []:
+                nums = [v for v in row if isinstance(v, (int, float))]
+                if len(nums) >= 3 and name != "ISLETS":
+                    out.append((float(nums[0]), float(nums[2])))
+                elif len(nums) >= 2:
+                    out.append((float(nums[0]), float(nums[1])))
+    return out
+
+
+def feature_ok(x, z, ext: dict, blockers) -> bool:
+    """A rim feature whose jut zone is centred at island-local (x, z) is clear of keepouts and outside props."""
+    clear = ext.get("feature_clear", 40)
+    for k in ext.get("keepout") or []:
+        if math.hypot(x - k[0], z - k[1]) < k[2] + 16:
+            return False
+    # the nose reaches about 12 past the jut-zone centre, a fragment about 8 round its own: 20 on top of the clearance
+    return all(math.hypot(x - a, z - b) >= clear + 20 for a, b in blockers)
+
+
+def rim_layout(spec, ext: dict, rng, place, features: list | None = None):
+    """Rim cliffs, lips, corners and hangs around the island perimeter, with the silhouette features (headlands,
+    buttresses, corner bastions; BASE "headland" and on). place(kit, x, y, z, yaw, role) adds a piece
+    (island-local). Returns {cell: cliff bottom y} for the lobes; `features` (if given) gets (x, z, r) of every
+    feature's jut zone (fragments keep clear of them)."""
     pick = NoRepeat(rng)
     lip_pick = NoRepeat(rng)
     corner_pick = NoRepeat(rng)
+    feat_pick = NoRepeat(rng)
     bottoms = {}
     hang_n = 0
     done_corners = set()
+    feats = features if features is not None else []
+    blockers = (outside_points(spec) + [(x, z) for x, z in hand_fragments(spec)]) if ext.get("headland") else []
+    plain = 64                      # studs of plain rim since the last feature (start ready for one)
     for cell, e, f in perimeter(spec):
         H = bluff_height(ext, f)
         top = f - 0.5
@@ -256,18 +359,39 @@ def rim_layout(spec, ext: dict, rng, place):
         if kinds[1] in ("convex", "concave", "step"):
             a1 -= 16
         pieces = partition(int(a1 - a0), ext, pick)
+        FH = (ext.get("feature_heights") or {}).get(H)
         a = a0
         for w, v in pieces:
             mid = a + w / 2
             bp = ctr + out * HALF + along * mid           # boundary point at the piece centre
             k = ext["cliff"].format(w=w, h=H, v=v)
             p = bp - out * (BACK - (BACK + JUT) / 2)      # pivot: the plane is 2 studs outward of the grid centre
-            place(k, p[0], top - H, p[1], yaw, "bluff")
+            feat = None
+            # no features within 40 of a convex corner (the bastion's) or a step cap
+            near_end = (mid - a0 < 40 and kinds[-1] in ("convex", "step")) or \
+                       (a1 - mid < 40 and kinds[1] in ("convex", "step"))
+            if ext.get("headland") and FH and not near_end:
+                jz = bp + out * 14
+                want = plain >= 128 or rng.random() < (ext["p_headland"] if w == 64 else ext["p_buttress"])
+                if want and plain >= 32 and w in (64, 32) and feature_ok(jz[0], jz[1], ext, blockers):
+                    feat = "headland" if w == 64 else "buttress"
+            if feat:
+                fv = feat_pick.pick(["A", "B", "C"] if feat == "headland" else ["A", "B"])
+                fk = ext[feat].format(h=FH, v=fv)
+                fw, _, fd = foot(fk)
+                fhgt = grid_h(fk)                          # the grid, not the mesh: the pivot is the grid bottom
+                pp = bp + out * (fd / 2 - BACK)           # the plane is BACK in front of the grid's back
+                place(fk, pp[0], top - fhgt, pp[1], yaw, "bluff")
+                feats.append((float(bp[0] + out[0] * 14), float(bp[1] + out[1] * 14), w / 2 + 6))
+                plain = 0
+            else:
+                place(k, p[0], top - H, p[1], yaw, "bluff")
+                plain += w
             lw, lv = lip_pick.pick([(w, x) for x in ext["variants"]])
             lp = bp - out * 1.0
             place(ext["lip"].format(w=lw, v=lv), lp[0], f - LIP_DROP, lp[1], yaw, "bluff")
             hang_n += 1
-            if ext["rim_hang"] and hang_n % max(1, ext["rim_hang_every"]) == 0:
+            if not feat and ext["rim_hang"] and hang_n % max(1, ext["rim_hang_every"]) == 0:
                 hk = ext["rim_hang"][int(rng.integers(len(ext["rim_hang"])))]
                 hw = foot(hk)[0]
                 off = float(rng.uniform(-(w - hw) / 2, (w - hw) / 2)) if w > hw else 0.0
@@ -288,7 +412,20 @@ def rim_layout(spec, ext: dict, rng, place):
             if kinds[s] in ("convex", "step"):
                 cyaw = yaw_two((0, -1), (-1, 0), (dx, dz), perp)
                 p = corner_pt - out * 4 - np.array(perp, float) * 4
-                place(ext["corner_out"].format(h=H, v=v), p[0], top - H, p[1], cyaw, "bluff")
+                FH = (ext.get("feature_heights") or {}).get(H)
+                bc = corner_pt - (out + np.array(perp, float)) * 14      # the bastion's circle centre (radius 40)
+                if kinds[s] == "convex" and ext.get("bastions") and ext.get("bastion") and FH and \
+                        feature_ok(bc[0], bc[1], dict(ext, feature_clear=ext.get("feature_clear", 40) + 28), blockers):
+                    # the bastion carries the corner's cliff top band itself: no CornerOut under it
+                    bk = ext["bastion"].format(h=FH, v=feat_pick.pick(["A", "B"]))
+                    bw = foot(bk)[0]
+                    cin = bw / 2 - 28                    # the island corner is 28 in from the box's outer sides
+                    bpv = corner_pt - out * cin - np.array(perp, float) * cin
+                    place(bk, bpv[0], top - grid_h(bk), bpv[1], cyaw, "bluff")
+                    c = corner_pt + (out + np.array(perp, float)) * 10
+                    feats.append((float(c[0]), float(c[1]), 44.0))
+                else:
+                    place(ext["corner_out"].format(h=H, v=v), p[0], top - H, p[1], cyaw, "bluff")
                 place(ext["lip_out"].format(v=corner_pick.pick(ext["variants"])), p[0], f - LIP_DROP, p[1], cyaw, "bluff")
             else:
                 # concave: the other face belongs to the diagonal cell, whose outward normal is -perp
@@ -314,6 +451,7 @@ def under_layout(spec, ext: dict, rng, place, bottoms: dict, core_top: float):
     """Lobes under every rim cell edge (corner lobes at convex corners) and the 4 x 4 core masses."""
     pick = NoRepeat(rng)
     done = set()
+    li = float(ext.get("lobe_in", 0))
     for cell, e, f in perimeter(spec):
         H, top = lobe_fit(ext, bottoms[cell], f, core_top)
         dx, dz = EDGES[e]
@@ -330,7 +468,7 @@ def under_layout(spec, ext: dict, rng, place, bottoms: dict, core_top: float):
                 perp = (0, s) if dx else (s, 0)
                 corner_pt = ctr + out * HALF + np.array(perp, float) * HALF
                 bp2 = corner_pt - out * 32
-                p2 = bp2 - np.array(perp, float) * 28
+                p2 = bp2 - np.array(perp, float) * (28 + li)
                 place(ext["under_rim"].format(h=H, v=pick.pick(ext["variants"])), p2[0], top - H + 0.5, p2[1],
                       yaw_for((0, -1), perp), "underside")
             if kind == "convex":
@@ -341,12 +479,12 @@ def under_layout(spec, ext: dict, rng, place, bottoms: dict, core_top: float):
                     continue
                 done.add(key)
                 cyaw = yaw_two((0, -1), (-1, 0), (dx, dz), perp)
-                p = corner_pt - out * 28 - np.array(perp, float) * 28
+                p = corner_pt - (out + np.array(perp, float)) * (28 + li)
                 place(ext["under_rim_out"].format(h=H, v=pick.pick(ext["variants"])), p[0], top - H, p[1], cyaw,
                       "underside")
                 continue
             bp = ctr + out * HALF + along * mid
-            p = bp - out * 28
+            p = bp - out * (28 + li)
             place(ext["under_rim"].format(h=H, v=pick.pick(ext["variants"])), p[0], top - H, p[1], yaw, "underside")
     # core: the island interior inside the 64-stud ring, 4 x 4 cells of 128 around the island centre
     n = int(round(spec.params.get("grid", 5)))
@@ -478,8 +616,12 @@ def extras_layout(spec, ext: dict, rng, place, bottoms: dict, core_top: float, s
             if y < ext["floor"]:
                 continue
         else:
+            # (silhouette3) at least fragment_clear outside the rim art: 50 past the face plane (buttresses and lips
+            # jut up to 10), and clear of the
+            # headlands, buttresses and bastions by as much (review pass 3: a fragment 25 studs off Crystal_05's rim)
             side = int(rng.integers(4))
-            t, d = rng.uniform(-30, 2 * half + 30), rng.uniform(14, 70)
+            fc = ext.get("fragment_clear", 0)
+            t, d = rng.uniform(-30, 2 * half + 30), rng.uniform(max(14, fc + 10 + fw / 2), max(70, fc + fw / 2 + 66))
             x, z = [(t, -d), (2 * half + d, t), (t, 2 * half + d), (-d, t)][side]
             c = (min(max(int(x // CELL), 0), n - 1), min(max(int(z // CELL), 0), n - 1))
             fl = spec.cell_floor(c)
@@ -487,6 +629,9 @@ def extras_layout(spec, ext: dict, rng, place, bottoms: dict, core_top: float, s
                 continue
             y = fl - rng.uniform(18, 110) - fh
         if any(math.hypot(x - a, z - b) < r + fw for a, b, r in keep):
+            continue
+        if not deep and any(math.hypot(x - a, z - b) < r + ext.get("fragment_clear", 0) + fw / 2
+                            for a, b, r in ext.get("_features") or []):
             continue
         if not far_enough(x, z, fw):
             continue
@@ -620,7 +765,7 @@ def drop_buried_lips(pieces: list, spec) -> list:
     straight, corners = riser_lips(spec)
     if not straight and not corners:
         return pieces
-    keep = []
+    keep, dropped = [], []
     for pc in pieces:
         k = pc["kit"]
         if pc.get("role") == "bluff" and k.startswith("T_Rock_LipOut"):
@@ -636,6 +781,200 @@ def drop_buried_lips(pieces: list, spec) -> list:
                 if lo <= reach + 0.5:
                     reach = max(reach, hi)
             if reach >= a0 + w - 0.5:
+                dropped.append((pc["yaw"], perp, a0, a0 + w))
                 continue
         keep.append(pc)
-    return keep
+    # (silhouette3, item 6d) a rim hang under a dropped lip hung on at the old floor, a plate in front of the riser
+    out = []
+    for pc in keep:
+        if pc.get("role") == "bluff" and "_Hang" in pc["kit"]:
+            horiz = pc["yaw"] in (0, 180)
+            perp = pc["p"][2] if horiz else pc["p"][0]
+            a = pc["p"][0] if horiz else pc["p"][2]
+            if any(y == pc["yaw"] and abs(q - perp) <= 4.5 and lo - 1 <= a <= hi + 1 for y, q, lo, hi in dropped):
+                continue
+        out.append(pc)
+    return out
+
+
+def rim_outline(pieces: list) -> np.ndarray:
+    """Plan (x, z) of every vertex of the rim pieces (role bluff), island-local: the rim art's outline."""
+    import os
+    from voxkit import glb, kit
+    pts = []
+    for p in pieces:
+        if p.get("role") != "bluff":
+            continue
+        g = glb.read(os.path.join(kit.REPO, meta(p["kit"])["files"]["glb"]))
+        v = np.concatenate([m["positions"] for m in g["meshes"]])[:, [0, 2]]
+        R = rot(p["yaw"])[np.ix_([0, 2], [0, 2])]
+        pts.append(v @ R.T + np.array([p["p"][0], p["p"][2]]))
+    return np.concatenate(pts) if pts else np.zeros((0, 2))
+
+
+def push_fragments(pieces: list, clear: float, size: float) -> int:
+    """Move rim fragments (T_Rock_Fragment outside the island square) straight out from the square until they are
+    `clear` from the rim art (rim_outline). For a layout whose fragments are kept from an earlier composition
+    (Meadow's rim-only splice); returns how many moved."""
+    P = rim_outline(pieces)
+    n = 0
+    for p in pieces:
+        if not p["kit"].startswith("T_Rock_Fragment") or len(P) == 0:
+            continue
+        x, z = p["p"][0], p["p"][2]
+        if 0 < x < size and 0 < z < size:
+            continue
+        r = foot(p["kit"])[0] / 2
+        nx, nz = min(max(x, 0), size), min(max(z, 0), size)
+        d = np.array([x - nx, z - nz], float)
+        d = d / (np.linalg.norm(d) or 1.0)
+        moved = False
+        for _ in range(40):
+            dm = float(np.min(np.hypot(P[:, 0] - p["p"][0], P[:, 1] - p["p"][2]))) - r
+            if dm >= clear:
+                break
+            p["p"] = [round(p["p"][0] + d[0] * 4), p["p"][1], round(p["p"][2] + d[1] * 4)]
+            moved = True
+        n += moved
+    return n
+
+
+
+# ---- lip support sweep (silhouette3, review pass 3 item 6d) -----------------------------------------------------------
+def _island_pieces(spec) -> list[dict]:
+    """Every stage and shell piece of an island in island-local coordinates (stage pieces offset by their origin)."""
+    import json
+    import os
+    out = []
+    for sid in spec.stage_ids:
+        path = spec.layout_path(sid)
+        if not os.path.exists(path):
+            continue
+        o = spec.stage_origin(sid)
+        for p in json.load(open(path))["pieces"]:
+            q = dict(p, p=[p["p"][0] + o[0], p["p"][1] + o[1], p["p"][2] + o[2]], stage=sid)
+            out.append(q)
+    isl = os.path.join(spec.dir, "_island.json")
+    if os.path.exists(isl):
+        out += json.load(open(isl))["pieces"]
+    return out
+
+
+def lip_gaps(pieces: list[dict], tol: float = 3.0) -> list[tuple]:
+    """Straight turf lips (T_Rock_Lip_<w>) with a stretch longer than `tol` studs that no rock piece holds up: no
+    cliff, headland or buttress on the same face line whose top is within 8 under the lip top, and no corner piece
+    (CornerOut, CornerIn, Bastion) whose plan box holds that stretch. [(kit, island x, y, z, unsupported studs)]."""
+    import re
+    sup_straight, sup_box = [], []
+    for p in pieces:
+        k = p["kit"]
+        if not k.startswith("T_Rock_"):
+            continue
+        m = re.match(r"T_Rock_(Cliff|Headland|Buttress)_(\d+)_H\d+", k)
+        o = rot(p["yaw"]) @ np.array([0.0, 0.0, -1.0])
+        top = p["p"][1] + float(meta(k)["footprintStuds"][1])
+        if m:
+            w = float(m.group(2))
+            fd = float(meta(k)["footprintStuds"][2])
+            plane = np.array([p["p"][0], p["p"][2]]) - np.array([o[0], o[2]]) * (fd / 2 - BACK)
+            sup_straight.append((p["yaw"], plane, w, top))
+        elif k.startswith(("T_Rock_CornerOut", "T_Rock_CornerIn", "T_Rock_Bastion")):
+            fw = float(meta(k)["footprintStuds"][0])
+            sup_box.append((p["p"][0], p["p"][2], fw / 2 + 0.5, top))
+    bad = []
+    for p in pieces:
+        m = re.match(r"T_Rock_Lip_(\d+)_", p["kit"])
+        if not m:
+            continue
+        w = float(m.group(1))
+        o = rot(p["yaw"]) @ np.array([0.0, 0.0, -1.0])
+        out = np.array([o[0], o[2]])
+        along = np.array([-out[1], out[0]])
+        lp = np.array([p["p"][0], p["p"][2]]) + out * 1.0           # the face line under the roll
+        ltop = p["p"][1] + 6.0
+        miss = 0.0
+        for t in np.arange(-w / 2 + 1, w / 2 - 0.5, 2.0):
+            q = lp + along * t
+            ok = False
+            for yaw, plane, sw, top in sup_straight:
+                if yaw != p["yaw"] or not (ltop - 9 <= top <= ltop + 0.5):
+                    continue
+                d = q - plane
+                if abs(d @ out) <= 2.0 and abs(d @ along) <= sw / 2 + 0.5:
+                    ok = True
+                    break
+            if not ok:
+                for x, z, r, top in sup_box:
+                    if ltop - 9 <= top <= ltop + 0.5 and abs(q[0] - x) <= r and abs(q[1] - z) <= r:
+                        ok = True
+                        break
+            miss += 0.0 if ok else 2.0
+        if miss > tol:
+            bad.append((p["kit"], round(p["p"][0], 1), p["p"][1], round(p["p"][2], 1), miss))
+    return bad
+
+
+def step_overruns(spec, pieces: list[dict], step_min: float = 12) -> list[tuple]:
+    """Straight lips and cliffs on an outer face that run into the last 16 studs before a rim step (the rim drops
+    step_min or more to the next cell along the edge; the shell caps the step with a CornerOut and stops its straights
+    16 short): there they stand out past the cap's rounded corner, over the drop (review pass 3 item 6d: pink plates
+    on Candy's cliffs). [(kit, island x, y, z, studs past)]."""
+    import re
+    steps = []
+    for cell, e, f in perimeter(spec):
+        dx, dz = EDGES[e]
+        for s in (-1, 1):
+            if end_kind(spec, cell, e, s, step_min) != "step":
+                continue
+            perp = np.array((0, s) if dx else (s, 0), float)
+            out = np.array([dx, dz], float)
+            ctr = np.array([cell[0] * CELL + HALF, cell[1] * CELL + HALF], float)
+            steps.append((ctr + out * HALF + perp * HALF, out, perp))
+    bad = []
+    for p in pieces:
+        m = re.match(r"T_Rock_(Lip|Cliff)_(\d+)_", p["kit"])
+        if not m:
+            continue
+        w = float(m.group(2))
+        o = rot(p["yaw"]) @ np.array([0.0, 0.0, -1.0])
+        po = np.array([p["p"][0], p["p"][2]])
+        for cpt, out, perp in steps:
+            if abs(o[0] - out[0]) > 0.5 or abs(o[2] - out[1]) > 0.5:
+                continue
+            if abs((po - cpt) @ out) > 4.0:             # not on this face line (lips 1 in, cliffs 2 in)
+                continue
+            a = (po - cpt) @ perp                        # along the face, toward the step is +
+            past = (a + w / 2) - (-16.0)
+            if a - w / 2 < 0 and past > 0.5:
+                bad.append((p["kit"], round(p["p"][0], 1), p["p"][1], round(p["p"][2], 1), round(past, 1)))
+    return bad
+
+
+def orphan_hangs(pieces: list[dict]) -> list[tuple]:
+    """Rim hangs (role bluff, T_Rock_Hang*) with no turf lip over them at their own top (their lip was dropped under a
+    riser, so they hang mid-face: review pass 3 item 6d). [(kit, island x, y, z)]."""
+    import re
+    lips = []
+    for p in pieces:
+        m = re.match(r"T_Rock_Lip_(\d+)_", p["kit"])
+        if m:
+            lips.append((p["yaw"], p["p"], float(m.group(1))))
+    bad = []
+    for p in pieces:
+        if p.get("role") != "bluff" or not p["kit"].startswith("T_Rock_Hang"):
+            continue
+        top = p["p"][1] + grid_h(p["kit"])                    # f - 1
+        horiz = p["yaw"] in (0, 180)
+        ok = False
+        for yaw, q, w in lips:
+            if yaw != p["yaw"] or abs((q[1] + 6.0) - (top + 2.0)) > 1.5:
+                continue
+            if horiz and abs(q[2] - p["p"][2]) <= 4.5 and abs(q[0] - p["p"][0]) <= w / 2 + 1:
+                ok = True
+            if not horiz and abs(q[0] - p["p"][0]) <= 4.5 and abs(q[2] - p["p"][2]) <= w / 2 + 1:
+                ok = True
+            if ok:
+                break
+        if not ok:
+            bad.append((p["kit"], p["p"][0], p["p"][1], p["p"][2]))
+    return bad

@@ -1,0 +1,112 @@
+{
+  "name": "T_Rock_Headland_64_H48_B",
+  "kitId": "T_Rock_Headland_64_H48_B",
+  "def": "tools/voxel/defs/terrain/exterior/T_Rock_Headland_64_H48.py",
+  "variant": "B",
+  "group": "terrain",
+  "category": "cliff",
+  "example": false,
+  "tier": "T",
+  "texture": "shared",
+  "textureReason": "META['texture']",
+  "sharedTris": 1490,
+  "tags": [
+    "terrain",
+    "cliff",
+    "exterior",
+    "floating"
+  ],
+  "solid": false,
+  "island": "any",
+  "palettes": [
+    "meadow",
+    "candy",
+    "crystal",
+    "storm"
+  ],
+  "voxelSize": 1.0,
+  "voxels": [
+    64,
+    72,
+    36
+  ],
+  "span": 72,
+  "footprintStuds": [
+    64.0,
+    72.0,
+    36.0
+  ],
+  "meshSizeStuds": [
+    64.0,
+    72.0,
+    34.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -36.0,
+    -1.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 1490,
+  "budget": 4200,
+  "overBudget": false,
+  "voxelCount": 61214,
+  "roles": [
+    "grass",
+    "leaf.shade",
+    "rock",
+    "rock.dark",
+    "rock.light",
+    "rock.shade",
+    "soil",
+    "stone"
+  ],
+  "atlas": {
+    "width": 1024,
+    "height": 1024,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "T_Rock_Headland_64_H48_B",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 1490,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        64.0,
+        72.0,
+        34.0
+      ],
+      "centre": [
+        0.0,
+        36.0,
+        1.0
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [],
+  "collisionMode": "none",
+  "collisionLimit": 12,
+  "geometryHash": "9c06bf2517627607",
+  "glbHash": "9b697fbb2c04b4f4",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/T_Rock_Headland_64_H48_B.glb",
+    "preview:meadow": "assets/kit/previews/T_Rock_Headland_64_H48_B__meadow.png",
+    "preview:candy": "assets/kit/previews/T_Rock_Headland_64_H48_B__candy.png",
+    "preview:crystal": "assets/kit/previews/T_Rock_Headland_64_H48_B__crystal.png",
+    "preview:storm": "assets/kit/previews/T_Rock_Headland_64_H48_B__storm.png"
+  },
+  "timings": {
+    "build": 0.037,
+    "mesh": 0.051,
+    "bake": 0.016,
+    "render": 3.224
+  }
+}

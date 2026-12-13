@@ -1,0 +1,112 @@
+{
+  "name": "T_Rock_Buttress_32_H48_A",
+  "kitId": "T_Rock_Buttress_32_H48_A",
+  "def": "tools/voxel/defs/terrain/exterior/T_Rock_Buttress_32_H48.py",
+  "variant": "A",
+  "group": "terrain",
+  "category": "cliff",
+  "example": false,
+  "tier": "T",
+  "texture": "shared",
+  "textureReason": "META['texture']",
+  "sharedTris": 938,
+  "tags": [
+    "terrain",
+    "cliff",
+    "exterior",
+    "floating"
+  ],
+  "solid": false,
+  "island": "any",
+  "palettes": [
+    "meadow",
+    "candy",
+    "crystal",
+    "storm"
+  ],
+  "voxelSize": 1.0,
+  "voxels": [
+    32,
+    72,
+    32
+  ],
+  "span": 72,
+  "footprintStuds": [
+    32.0,
+    72.0,
+    32.0
+  ],
+  "meshSizeStuds": [
+    32.0,
+    68.0,
+    32.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -38.0,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 938,
+  "budget": 2600,
+  "overBudget": false,
+  "voxelCount": 29049,
+  "roles": [
+    "grass",
+    "leaf.shade",
+    "rock",
+    "rock.dark",
+    "rock.light",
+    "rock.shade",
+    "soil",
+    "stone"
+  ],
+  "atlas": {
+    "width": 1024,
+    "height": 1024,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "T_Rock_Buttress_32_H48_A",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 938,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        32.0,
+        68.0,
+        32.0
+      ],
+      "centre": [
+        0.0,
+        38.0,
+        0.0
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [],
+  "collisionMode": "none",
+  "collisionLimit": 12,
+  "geometryHash": "007ac0d78529d1bf",
+  "glbHash": "7384407e81bc08e0",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/T_Rock_Buttress_32_H48_A.glb",
+    "preview:meadow": "assets/kit/previews/T_Rock_Buttress_32_H48_A__meadow.png",
+    "preview:candy": "assets/kit/previews/T_Rock_Buttress_32_H48_A__candy.png",
+    "preview:crystal": "assets/kit/previews/T_Rock_Buttress_32_H48_A__crystal.png",
+    "preview:storm": "assets/kit/previews/T_Rock_Buttress_32_H48_A__storm.png"
+  },
+  "timings": {
+    "build": 0.032,
+    "mesh": 0.033,
+    "bake": 0.0,
+    "render": 3.031
+  }
+}

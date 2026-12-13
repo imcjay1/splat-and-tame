@@ -1233,26 +1233,36 @@
   {
    "kit": "T_Rock_Cliff_64_H32_C",
    "p": [
-    66.0,
+    65.95,
     42.0,
-    32.0
+    32.05
    ],
    "yaw": 90,
    "solid": false,
    "class": "border",
-   "palette": "Candy_D"
+   "palette": "Candy_D",
+   "nudge": [
+    -0.05,
+    0.0,
+    0.05
+   ]
   },
   {
    "kit": "T_Rock_Lip_64_C",
    "p": [
-    65.0,
-    70.0,
+    64.95,
+    69.95,
     32.0
    ],
    "yaw": 90,
    "solid": false,
    "class": "border",
-   "palette": "Candy_D"
+   "palette": "Candy_D",
+   "nudge": [
+    -0.05,
+    -0.05,
+    0.0
+   ]
   },
   {
    "kit": "T_Waterfall_Wide_H48_A",

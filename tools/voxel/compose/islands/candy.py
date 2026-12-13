@@ -331,7 +331,12 @@ def rim_risers(self):
                 perp = (0, side) if dx else (side, 0)
                 pe = next(q for q, v in EDGES.items() if v == perp)
                 if pe not in self.outer:
-                    continue
+                    # (silhouette3, review pass 3 item 6d) a rim step down to the next cell: the shell caps it with a
+                    # CornerOut and stops its straights 16 short; a riser run to the cell end hung its cliff and lip
+                    # past the cap over the drop (Candy_16's Lip_64 to x 384). Cap the riser there too, 16 short.
+                    if exterior.end_kind(self.spec, self.cell, e, side, ext.get("step_min")) != "step":
+                        continue
+                    pe = "step%+d" % side
                 if side < 0:
                     lo += 16
                 else:

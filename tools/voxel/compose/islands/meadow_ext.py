@@ -20,6 +20,8 @@ interior exactly as it is on disk and swaps only what the exterior owns:
 Idempotent: run it again after a kit or recipe change.
 
   python3 tools/voxel/compose/islands/meadow_ext.py [--no-validate]
+  python3 tools/voxel/compose/islands/meadow_ext.py --rim-only    # (silhouette3) only the rim footprint in
+                                                                  # _island.json; stages and the rest untouched
 """
 from __future__ import annotations
 
@@ -761,7 +763,67 @@ def south_east(spec, sh, ext):
     return len(add)
 
 
+RIM_KITS = ("T_Rock_Cliff_", "T_Rock_Corner", "T_Rock_Lip", "T_Rock_Hang", "T_Rock_Headland", "T_Rock_Buttress",
+            "T_Rock_Bastion")
+
+
+def rim_owned(p: dict) -> bool:
+    """A shell piece the rim footprint owns: the rim (role bluff: cliffs, corners, lips, hangs, headlands,
+    buttresses, bastions) and the lobes under it. (The committed shell carries no ledge roots: they stay out.)"""
+    k = p["kit"]
+    if p.get("role") == "bluff":
+        return k.startswith(RIM_KITS)
+    return p.get("role") == "underside" and k.startswith("T_Rock_UnderRim")
+
+
+def in_south_east(p: dict) -> bool:
+    """A silhouette feature (headland, buttress, bastion) on the hub-facing south-east rim, which south_east()
+    rebuilds stepped (Meadow pass 3): the south rim from x 384, the east rim from z 512 and the cove. That rim keeps
+    its own design; south_east() already laid its cliffs."""
+    if not p["kit"].startswith(("T_Rock_Headland", "T_Rock_Buttress", "T_Rock_Bastion")):
+        return False
+    x, z = p["p"][0], p["p"][2]
+    return (z > 600 and x >= 384) or (x > 600 and z >= 512)
+
+
+def rim_only(mod, spec) -> dict:
+    """(silhouette3) Rebuild only the outer rim footprint in the committed _island.json: the shell is composed in
+    memory as main() would (finish_shell included), then its rim, lobes and ledge roots replace the committed ones;
+    the core, extras, hero fragments and massif stay exactly as committed, and no stage file is touched."""
+    from compose import shell as shell_mod
+    path = os.path.join(spec.dir, "_island.json")
+    cur = json.load(open(path))
+    got = {}
+    orig = shell_mod.Shell.write
+
+    def grab(self, extra=None):
+        finish_shell(spec, self)
+        got["pieces"] = self.pieces
+        return path
+    shell_mod.Shell.write = grab
+    try:
+        build_shell(mod, spec, getattr(mod, "ISLAND_EXTRA", None))
+    finally:
+        shell_mod.Shell.write = orig
+    keep = [p for p in cur["pieces"] if not rim_owned(p)]
+    new = [p for p in got["pieces"] if rim_owned(p) and not in_south_east(p)]
+    cur["pieces"] = keep + new
+    # the kept fragments clear the new rim art by 40 (review pass 3 item 15)
+    moved = exterior.push_fragments(cur["pieces"], exterior.BASE["fragment_clear"], 5 * CELL)
+    with open(path, "w") as fh:
+        json.dump(cur, fh, indent=1)
+        fh.write("\n")
+    return {"kept": len(keep), "rim": len(new), "fragments moved": moved}
+
+
 def main():
+    if "--rim-only" in sys.argv:
+        mod, spec = load_island("Meadow")
+        print("rim-only:", rim_only(mod, spec))
+        zfight.fix_island(spec.island)
+        if "--no-validate" not in sys.argv:
+            validate([spec.layout_path(sid) for sid in spec.stage_ids])
+        return
     mod, spec = load_island("Meadow")
     assert exterior.ext_of(merged_theme(spec)), "islands/meadow.py PARAMS theme has no exterior"
     paths = []
