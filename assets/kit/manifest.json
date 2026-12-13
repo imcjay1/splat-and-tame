@@ -56320,11 +56320,11 @@
       "solid": false,
       "island": "Candy",
       "texture": "unique",
-      "modelAssetId": "98668794852653",
-      "meshId": "119449606987078",
-      "stale": false,
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": true,
       "textures": {
-        "candy_a": "115625359878568"
+        "candy_a": null
       },
       "variants": [
         "candy_a"
@@ -56332,26 +56332,26 @@
       "voxelSize": 1.0,
       "voxels": [
         637,
-        152,
+        160,
         637
       ],
       "sizeStuds": [
         637.0,
-        152.0,
+        160.0,
         637.0
       ],
       "footprintStuds": [
         637.0,
-        152.0,
+        160.0,
         637.0
       ],
       "pivotOffset": [
         -320.125,
-        -67.85,
+        -71.85,
         -320.125
       ],
       "groundY": null,
-      "tris": 4776,
+      "tris": 17366,
       "parts": [
         {
           "name": "FarLod_Candy",
@@ -56362,15 +56362,15 @@
           "colour": null,
           "size": [
             637.0,
-            152.0,
+            160.0,
             637.0
           ],
           "centre": [
             320.125,
-            67.85,
+            71.85,
             320.125
           ],
-          "meshId": "119449606987078"
+          "meshId": null
         }
       ],
       "collision": [],
@@ -56387,11 +56387,11 @@
       "solid": false,
       "island": "Crystal",
       "texture": "unique",
-      "modelAssetId": "140671835381043",
-      "meshId": "107980272519814",
-      "stale": false,
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": true,
       "textures": {
-        "crystal_b": "103655123720541"
+        "crystal_b": null
       },
       "variants": [
         "crystal_b"
@@ -56399,26 +56399,26 @@
       "voxelSize": 1.0,
       "voxels": [
         637,
-        158,
+        164,
         637
       ],
       "sizeStuds": [
         637.0,
-        158.0,
+        164.0,
         637.0
       ],
       "footprintStuds": [
         637.0,
-        158.0,
+        164.0,
         637.0
       ],
       "pivotOffset": [
         -320.125,
-        -70.85,
+        -73.85,
         -320.125
       ],
       "groundY": null,
-      "tris": 4536,
+      "tris": 17254,
       "parts": [
         {
           "name": "FarLod_Crystal",
@@ -56429,15 +56429,15 @@
           "colour": null,
           "size": [
             637.0,
-            158.0,
+            164.0,
             637.0
           ],
           "centre": [
             320.125,
-            70.85,
+            73.85,
             320.125
           ],
-          "meshId": "107980272519814"
+          "meshId": null
         }
       ],
       "collision": [],
@@ -56454,11 +56454,11 @@
       "solid": false,
       "island": "Meadow",
       "texture": "unique",
-      "modelAssetId": "140391250431633",
-      "meshId": "105574926169711",
-      "stale": false,
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": true,
       "textures": {
-        "meadow_a": "124800849627908"
+        "meadow_a": null
       },
       "variants": [
         "meadow_a"
@@ -56466,26 +56466,26 @@
       "voxelSize": 1.0,
       "voxels": [
         637,
-        176,
+        175,
         637
       ],
       "sizeStuds": [
         637.0,
-        176.0,
+        175.0,
         637.0
       ],
       "footprintStuds": [
         637.0,
-        176.0,
+        175.0,
         637.0
       ],
       "pivotOffset": [
         -320.125,
-        -79.85,
+        -79.35,
         -320.125
       ],
       "groundY": null,
-      "tris": 4980,
+      "tris": 17254,
       "parts": [
         {
           "name": "FarLod_Meadow",
@@ -56496,15 +56496,15 @@
           "colour": null,
           "size": [
             637.0,
-            176.0,
+            175.0,
             637.0
           ],
           "centre": [
             320.125,
-            79.85,
+            79.35,
             320.125
           ],
-          "meshId": "105574926169711"
+          "meshId": null
         }
       ],
       "collision": [],
@@ -56521,11 +56521,11 @@
       "solid": false,
       "island": "Storm",
       "texture": "unique",
-      "modelAssetId": "124249543611919",
-      "meshId": "104057722626464",
-      "stale": false,
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": true,
       "textures": {
-        "storm_c": "130893794336352"
+        "storm_c": null
       },
       "variants": [
         "storm_c"
@@ -56533,26 +56533,26 @@
       "voxelSize": 1.0,
       "voxels": [
         637,
-        148,
+        172,
         637
       ],
       "sizeStuds": [
         637.0,
-        148.0,
+        172.0,
         637.0
       ],
       "footprintStuds": [
         637.0,
-        148.0,
+        172.0,
         637.0
       ],
       "pivotOffset": [
         -320.125,
-        -65.85,
+        -77.85,
         -320.125
       ],
       "groundY": null,
-      "tris": 3952,
+      "tris": 16432,
       "parts": [
         {
           "name": "FarLod_Storm",
@@ -56563,15 +56563,15 @@
           "colour": null,
           "size": [
             637.0,
-            148.0,
+            172.0,
             637.0
           ],
           "centre": [
             320.125,
-            65.85,
+            77.85,
             320.125
           ],
-          "meshId": "104057722626464"
+          "meshId": null
         }
       ],
       "collision": [],

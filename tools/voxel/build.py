@@ -12,7 +12,7 @@
   python3 tools/voxel/build.py --examples               # the toolsmith's reference pieces (tools/voxel/examples/)
   python3 tools/voxel/build.py nature --contact assets/kit/previews/contact_nature.png
   python3 tools/voxel/build.py --manifest-only          # merge entries + uploaded_ids.json into assets/kit/manifest.json
-  python3 tools/voxel/build.py farlod Meadow [--tris 6000] [--skirt 8] [--inset 1.6]  # island far LOD; no island = all
+  python3 tools/voxel/build.py farlod Meadow [--tris 20000] [--skirt 8] [--inset 1.6]  # island far LOD; no island = all
   python3 tools/voxel/build.py --all                    # everything, every group, plus the group drivers' extras:
                                                         # what the uploader runs, since meshes, textures and
                                                         # per-piece previews are not in git (assets/kit/.gitignore);
@@ -111,15 +111,15 @@ def main():
     ap.add_argument("--title", default="Splat and Tame voxel kit")
     ap.add_argument("--manifest-only", action="store_true")
     ap.add_argument("--all", action="store_true", help="every group plus group drivers' extras (landmarks)")
-    ap.add_argument("--tris", type=int, default=6000, help="farlod: triangle target per island")
+    ap.add_argument("--tris", type=int, default=None, help="farlod: triangle target per island (default 20000)")
     ap.add_argument("--skirt", type=float, default=None, help="farlod: outer skirt depth in studs (default 8; 0: none)")
     ap.add_argument("--inset", type=float, default=None, help="farlod: outer edges this far inside the rim (default 1.6)")
     a = ap.parse_args()
     if a.names and a.names[0] == "farlod":
         from voxkit import farlod, layoutfmt
         for isl in a.names[1:] or layoutfmt.islands():
-            kw = {k: v for k, v in (("skirt", a.skirt), ("inset", a.inset)) if v is not None}
-            e = farlod.build(isl, target_tris=a.tris, **kw)
+            kw = {k: v for k, v in (("skirt", a.skirt), ("inset", a.inset), ("target_tris", a.tris)) if v is not None}
+            e = farlod.build(isl, **kw)
             print(f"{e['kitId']}: {e['tris']} tris, {e['spec']['cellStuds']}-stud cells, "
                   f"{e['atlas']['width']}x{e['atlas']['height']} texture -> {e['files'].get('glb')}")
         m = kit.manifest()

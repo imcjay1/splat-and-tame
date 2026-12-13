@@ -6,8 +6,20 @@
 
 local FarLodLogic = {}
 
-FarLodLogic.HIDE_INSIDE = 380 -- studs from the bounds: closer than this, hide the far mesh
-FarLodLogic.SHOW_OUTSIDE = 420 -- studs from the bounds: farther than this, show it
+-- The swap distances follow the streaming radius (World.Streaming.targetRadius): the far mesh hides a little inside
+-- it, where the island's own stages stream in, and shows a little outside it, where they have streamed out. Fixed
+-- numbers drifted from the radius before (380/420 against 448); render3 (13 Dec 2026) derives them instead.
+FarLodLogic.HIDE_MARGIN = 40 -- hide this far inside the streaming radius (the nearest stages are in by then)
+FarLodLogic.SHOW_MARGIN = 10 -- show this far outside it; the 50-stud band between is the hysteresis
+FarLodLogic.DEFAULT_RADIUS = 448 -- World.Streaming.targetRadius when the contract is not readable
+FarLodLogic.HIDE_INSIDE = FarLodLogic.DEFAULT_RADIUS - FarLodLogic.HIDE_MARGIN -- 408: closer than this, hide the far mesh
+FarLodLogic.SHOW_OUTSIDE = FarLodLogic.DEFAULT_RADIUS + FarLodLogic.SHOW_MARGIN -- 458: farther than this, show it
+
+-- (hide, show) distances from the bounds for a streaming target radius: 448 -> 408 / 458, 640 -> 600 / 650.
+function FarLodLogic.thresholds(targetRadius: number?): (number, number)
+	local r = if type(targetRadius) == "number" and targetRadius > FarLodLogic.HIDE_MARGIN then targetRadius else FarLodLogic.DEFAULT_RADIUS
+	return r - FarLodLogic.HIDE_MARGIN, r + FarLodLogic.SHOW_MARGIN
+end
 
 -- Children of Workspace.Islands.<Island> whose parts the far mesh stands in for (build.py farlod rasterises the
 -- stages, the massif interior and the chunks; the Landmark has its own far mesh, LandmarkFar).
@@ -30,12 +42,13 @@ function FarLodLogic.distanceToBounds(p: Vec, b: Bounds): number
 	return math.sqrt(dx * dx + dy * dy + dz * dz)
 end
 
--- shown: whether the far mesh is shown now. Returns whether it should be shown next.
-function FarLodLogic.nextShown(shown: boolean, distance: number): boolean
+-- shown: whether the far mesh is shown now. Returns whether it should be shown next. hide and show default to
+-- HIDE_INSIDE and SHOW_OUTSIDE (FarLodLogic.thresholds gives them for another radius).
+function FarLodLogic.nextShown(shown: boolean, distance: number, hide: number?, show: number?): boolean
 	if shown then
-		return distance > FarLodLogic.HIDE_INSIDE
+		return distance > (hide or FarLodLogic.HIDE_INSIDE)
 	end
-	return distance >= FarLodLogic.SHOW_OUTSIDE
+	return distance >= (show or FarLodLogic.SHOW_OUTSIDE)
 end
 
 -- names: the path from the island Model down to a part ({"Stages", "Meadow_01", "Art", "NW", "T_Ground..", ...}).

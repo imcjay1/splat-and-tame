@@ -242,12 +242,21 @@ It yields every 20 pieces and returns per-stage budget counts.
 
 From the hub most of an island is beyond StreamingTargetRadius (448), so only Persistent models show: the island's
 outside (`Shell.Rim`, `Shell.Underside`), LandmarkFar, and the far LOD. `python3 tools/voxel/build.py farlod
-<Island> [--tris 6000] [--skirt 8] [--inset 1.5]` (no island: all) rasterises what the far mesh stands in for (the
-stages, the massif interior and chunks; not the rim, role `bluff`, which stays drawn) straight down, keeps only the
-island's footprint (128-stud cells at least half covered, so rim waterfalls and jetties outside it are left out),
-averages the height and colour into square cells (4 studs, doubling to 8, 16, 32 until the mesh is within the
-triangle target), merges equal heights into top quads, closes every step between cells, and bakes one texture (top
-colours, plus a shaded copy for the walls). It writes the kit entry `FarLod_<Island>` (island-local, anchor = the
+<Island> [--tris 20000] [--skirt 8] [--inset 1.5]` (no island: all) rasterises what the far mesh stands in for (the
+stages, the massif interior and chunks; not the rim, role `bluff`, which stays drawn) straight down with the real
+textures and area atlases, keeps only the island's footprint (128-stud cells at least half covered, so rim
+waterfalls and jetties outside it are left out), reduces the height into square cells (4 studs, doubling to 8, 16,
+32 until the mesh is within the triangle target; today 8), merges equal heights into top quads, closes every step
+between cells, and bakes one texture.
+
+Detail (render3, 13 Dec 2026, the review's "blocky from spawn" item 1; before: 16-stud cells, one flat colour per
+cell, about 5k triangles): each 4- or 8-stud cell takes the 90th percentile of its heights (1-stud steps), so tree
+crowns, huts, lollipops and crystals keep a stepped silhouette instead of averaging into the ground. The texture's
+left half is the top raster itself at 2 studs per texel (grass, path, icing, ice and rock variation exactly as
+painted), the right half one block per cell whose rows are height bands from the cell's top down to its lowest wall,
+sampled from the side faces of the art in that cell (turf at the lip, rock, bark, wall paint below; a shaded top colour
+where a cell has no side art). It reads whatever the layouts and built meshes hold, so rebuild it after any layout or
+kit change (the orchestrator does after merging). It writes the kit entry `FarLod_<Island>` (island-local, anchor = the
 island origin, unique texture in the island's first palette), so the manifest, `upload.py` (a `--layouts` batch
 includes it) and KitLoader treat it like any piece. Re-run it after layout changes.
 
@@ -256,8 +265,9 @@ turf lips, and drop a skirt `--skirt` studs deep (default 8; 0: none), and alway
 art and 1 below the lowest rim top in that cell, so it tucks behind the rim cliffs (their tops are 0.5 below the
 floor) whatever stands in the edge cell. No far-mesh face can be coplanar with a kit face: every kit face lies on the
 0.25-stud lattice, and the far mesh keeps off it (tops 0.15 below their 2-stud steps, the cell grid shifted 0.125,
-outer edges 1.625 or 1.375 in). `zfight.py` checks both (`far mesh: overlaps, gaps`; validate_layout `far-lod`). Today:
-Meadow 5,252 tris, Candy 5,082, Crystal 4,786, Storm 4,036, all at 16-stud cells.
+outer edges 1.625 or 1.375 in). `zfight.py` checks both (`far mesh: overlaps, gaps`; validate_layout `far-lod`). Today
+(render3): Meadow 17,254 tris, Candy 17,366, Crystal 17,254, Storm 16,432, all at 8-stud cells, 768 x 384 textures
+(at 4-stud cells they would be about 40 to 46k).
 
 Where it lives (13 Dec 2026): `ReplicatedStorage.WorldLod.<Island>`, not Workspace. In Workspace it drew at full
 strength in Edit mode (and in any client before the swap ran) as big flat untextured blocks sitting on the islands,
@@ -267,8 +277,17 @@ built; `buildFarLod` runs it first).
 
 Client swap (World systems, `src/Client/World/FarLodSwap.luau`, rules and tests in `FarLodLogic.luau`): each island's
 far mesh is cloned into `Workspace.ClientWorldLod` (a folder the client makes, so it never replicates) and parented
-in only while the camera is farther than `SHOW_OUTSIDE` (420) studs from `Config.Islands[id].bounds`; it leaves again
-inside `HIDE_INSIDE` (380), the hysteresis band. Checked twice a second. While the far mesh is in, that island's own
+in only while the camera is farther than the show distance from `Config.Islands[id].bounds`; it leaves again inside
+the hide distance, the hysteresis band. Both follow `World.Streaming.targetRadius` (`FarLodLogic.thresholds`: 40
+inside it and 10 outside: 448 gives 408 / 458, 640 would give 600 / 650), so the far mesh and the streamed stages
+hand over where the stages stream in and out; fixed numbers (380 / 420 against 448) had drifted before render3.
+
+Streaming radius (render3): `python3 tools/voxel/streamcost.py --radii 448 640` estimates what a client holds at
+each radius from the layouts (Atomic stage quadrants and massif cells in range, plus the Persistent base) at every
+hub spawn and stage waypoint. 13 Dec 2026: 448 holds about 109 MB (140 worst) and 1.47M triangles; 640 about 147 MB
+(221 worst, Meadow_09) and 1.77M; 512 about 124 MB. 640 is +38 MB on average and +92 MB at worst, +21 MB at the hub
+spawns: too much for phones, so the radius stays 448 and the better far meshes carry the distant view. These are
+estimates from rough engine figures; measure in Studio before changing the radius. Checked twice a second. While the far mesh is in, that island's own
 detail is hidden locally (`LocalTransparencyModifier = 1`) on every part under `Stages`, `Landmark` and the Shell's
 massif cells and chunks (what the far mesh contains); `Shell.Rim` and `Shell.Underside` (the island's outside) stay
 drawn: once on the swap, then on each part that streams in (`DescendantAdded`), so the far mesh and the detail are
