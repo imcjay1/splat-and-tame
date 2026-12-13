@@ -22,6 +22,7 @@ local Motion = require(UI:WaitForChild("Motion"))
 local Notify = require(UI:WaitForChild("Notify"))
 local Theme = require(UI:WaitForChild("Theme"))
 local Toasts = require(UI:WaitForChild("Toasts"))
+local Guide = require(UI:WaitForChild("Guide")) :: any
 
 local R = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("Logic"):WaitForChild("Retention4")) :: any
 local RC = require(script.Parent:WaitForChild("RetentionCopy"))
@@ -417,13 +418,19 @@ onGoalTap = function(g: any)
 		return
 	end
 	Audio.play("toast", 0.5)
+	-- one beam at a time: the old UI Guide beams stand down while the tapped one shows (review #9)
+	Guide.setSuppressed(true)
 	GuidePath.point(target)
 	tapClear += 1
 	local mine = tapClear
 	task.delay(20, function()
-		if tapClear == mine and not OnboardingState.isActive() and GuidePath.current() == target then
+		if tapClear ~= mine or OnboardingState.isActive() then
+			return
+		end
+		if GuidePath.current() == target then
 			GuidePath.clear()
 		end
+		Guide.setSuppressed(false)
 	end)
 end
 
@@ -495,6 +502,31 @@ local function lockStand(model: Instance)
 		task.defer(bindBoard, d)
 	end)
 end
+
+------------------------------------------------------------------------ locks before the first push
+-- Until the server's Unlock_ attribute arrives, derive the lock from the same rule it uses (Config.Unlocks on the
+-- client state); with no state yet, locked. A missing attribute never reads as open (review #5).
+local stageIdByOrder: { [number]: string } = {}
+for _, st in Config.Stages do
+	stageIdByOrder[st.order] = st.id
+end
+Locks.setResolver(function(featureId: string, state: any): (boolean?, any)
+	local f = Config.UnlockById[featureId]
+	if not f then
+		return nil, nil
+	end
+	local stage = if state then state.highestStage or 1 else 0
+	local level = if state then state.level or 1 else 0
+	local tames = if state and state.stats then state.stats.tames or 0 else 0
+	if f.tames ~= nil and tames < f.tames then
+		return true, { kind = "Tames", value = f.tames }
+	elseif f.level ~= nil and level < f.level then
+		return true, { kind = "Level", value = f.level }
+	elseif f.stage ~= nil and stage < f.stage then
+		return true, { kind = "Stage", value = stageIdByOrder[f.stage] }
+	end
+	return state == nil, nil
+end)
 
 ------------------------------------------------------------------------ start
 task.spawn(function()

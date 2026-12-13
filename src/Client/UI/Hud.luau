@@ -1269,22 +1269,6 @@ function Hud.init(root: Instance)
 		local x: any = XpBar
 		x.start() -- idempotent: builds the widget if StatTree.client has not yet
 		x.mount(xpBlk.inner)
-		-- XpBar still re-runs its own layout on screen changes; keep the widget filling this block
-		for _, w in xpBlk.inner:GetChildren() do
-			if w:IsA("GuiObject") then
-				local function hold()
-					if w.Position ~= UDim2.new() then
-						w.Position = UDim2.new()
-					end
-					if w.Size ~= UDim2.fromScale(1, 1) then
-						w.Size = UDim2.fromScale(1, 1)
-					end
-				end
-				w:GetPropertyChangedSignal("Position"):Connect(hold)
-				w:GetPropertyChangedSignal("Size"):Connect(hold)
-				hold()
-			end
-		end
 	end)
 	local buffBlk = newBlock("Buffs", root, 12, 3)
 	els.buffBlock = buffBlk

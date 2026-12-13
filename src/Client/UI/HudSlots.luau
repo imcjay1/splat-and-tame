@@ -142,7 +142,8 @@ function HudSlots.register(spec: SlotSpec): Slot
 		badge = Ui.badge(face), badgeN = 0, lock = nil, pulseLoop = nil, handle = nil :: any,
 	}
 	if spec.featureId then
-		e.lock = Locks.bind(face, spec.featureId, { name = spec.label, compact = true })
+		-- locked until the server's first Unlock_ push (or the retention resolver) says otherwise (review #5)
+		e.lock = Locks.bind(face, spec.featureId, { name = spec.label, compact = true, defaultLocked = true })
 	end
 	local handle: Slot = {
 		button = face,

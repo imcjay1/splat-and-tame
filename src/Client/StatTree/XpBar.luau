@@ -65,17 +65,13 @@ local function target(): (number, number, number, number)
 	return c.level, XpModel.ratio(c.xp, need), c.xp, need
 end
 
+-- The bar's own beat: badge number, pop and flash. The "LEVEL N" text and the chime are retention's level-up
+-- moment (Client/Retention), so a level-up shows one banner and plays one sound (review #7).
 local function levelUpBeat(level: number)
 	setLevelText(level)
-	Audio.play("petLevelUp", 0.45)
 	Motion.pop(badgeFace.Parent, { peak = 1.3 })
 	flashFrame.BackgroundTransparency = 0.1
 	Motion.tween(flashFrame, 0.35, "exit", { BackgroundTransparency = 1 })
-	if Motion.effects().particles > 0 then
-		local at = badgeFace.AbsolutePosition + badgeFace.AbsoluteSize / 2
-		Motion.confetti(at, 10, { C.gold, C.white, C.buttonAlt }, { spread = 0.7 })
-		Motion.floatText(at - Vector2.new(0, 26), TreeCopy.render(TreeCopy.ui.levelUp, { level = level }), C.gold, { size = 22, hud = true })
-	end
 end
 
 -- Plays the fills from what is shown to the current state, one level at a time. A change that lands while a run
