@@ -9,7 +9,7 @@
   "tier": "T",
   "texture": "shared",
   "textureReason": "META['texture']",
-  "sharedTris": 1900,
+  "sharedTris": 1738,
   "tags": [
     "terrain",
     "underside",
@@ -50,14 +50,13 @@
   "closedSides": [
     "+y"
   ],
-  "tris": 1900,
+  "tris": 1738,
   "budget": 7500,
   "overBudget": false,
   "voxelCount": 834454,
   "roles": [
-    "grass.shade",
-    "rock",
     "rock.dark",
+    "rock.dark.dark",
     "rock.shade"
   ],
   "atlas": {
@@ -70,7 +69,7 @@
       "name": "T_Rock_Core_Corner_A",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 1900,
+      "tris": 1738,
       "transparency": 0.0,
       "role": null,
       "size": [
@@ -89,8 +88,8 @@
   "collision": [],
   "collisionMode": "none",
   "collisionLimit": 12,
-  "geometryHash": "bbdc3708f920470c",
-  "glbHash": "9e2029311d54ddbe",
+  "geometryHash": "1970b3dfddbfb6ca",
+  "glbHash": "116162fe158999b7",
   "textureHash": {},
   "spec": {},
   "sockets": null,
@@ -98,8 +97,8 @@
     "glb": "assets/kit/meshes/T_Rock_Core_Corner_A.glb"
   },
   "timings": {
-    "build": 0.081,
-    "mesh": 0.238,
+    "build": 0.28,
+    "mesh": 0.735,
     "bake": 0.0,
     "render": 0.0
   }

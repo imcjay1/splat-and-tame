@@ -9,7 +9,7 @@
   "tier": "T",
   "texture": "shared",
   "textureReason": "META['texture']",
-  "sharedTris": 1070,
+  "sharedTris": 896,
   "tags": [
     "terrain",
     "underside",
@@ -22,8 +22,7 @@
     "meadow",
     "candy",
     "crystal",
-    "storm",
-    "meadow_a"
+    "storm"
   ],
   "voxelSize": 1.0,
   "voxels": [
@@ -39,25 +38,24 @@
   ],
   "meshSizeStuds": [
     72.0,
-    86.0,
+    80.0,
     72.0
   ],
   "pivotOffset": [
     -0.0,
-    -53.0,
+    -56.0,
     -0.0
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 1070,
+  "tris": 896,
   "budget": 4700,
   "overBudget": false,
-  "voxelCount": 81319,
+  "voxelCount": 88432,
   "roles": [
-    "grass",
-    "leaf.shade",
     "rock",
-    "rock.light",
+    "rock.dark",
+    "rock.dark.dark",
     "rock.shade"
   ],
   "atlas": {
@@ -70,17 +68,17 @@
       "name": "T_Rock_UnderRimOut_H96_C",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 1070,
+      "tris": 896,
       "transparency": 0.0,
       "role": null,
       "size": [
         72.0,
-        86.0,
+        80.0,
         72.0
       ],
       "centre": [
         0.0,
-        53.0,
+        56.0,
         0.0
       ],
       "colour": null
@@ -89,8 +87,8 @@
   "collision": [],
   "collisionMode": "none",
   "collisionLimit": 12,
-  "geometryHash": "0c131891c7fd9775",
-  "glbHash": "4c4d3505ac16825b",
+  "geometryHash": "c328f2791c835bbc",
+  "glbHash": "2cbae6707495009f",
   "textureHash": {},
   "spec": {},
   "sockets": null,
@@ -98,8 +96,8 @@
     "glb": "assets/kit/meshes/T_Rock_UnderRimOut_H96_C.glb"
   },
   "timings": {
-    "build": 0.039,
-    "mesh": 0.035,
+    "build": 0.073,
+    "mesh": 0.079,
     "bake": 0.0,
     "render": 0.0
   }

@@ -152,27 +152,42 @@
   "collisionMode": "kit",
   "collisionLimit": 12,
   "geometryHash": "1e87ea013abf9318",
-  "glbHash": "868325ef62fc6ca1",
+  "glbHash": "c9d4581ef2920d25",
   "textureHash": {
-    "meadow": "5c5e09f2232f6cd4",
-    "candy": "c940142f4260bc29"
+    "meadow": "3e6daab2b5765511",
+    "candy": "8656aaedc9c80d40"
   },
   "spec": {},
   "sockets": {
     "gateGapFront": {
       "widthStuds": 8,
       "centreX": 0
+    },
+    "plateFront": {
+      "face": "Front",
+      "sizeStuds": [
+        7,
+        2.2
+      ],
+      "centreStuds": [
+        0,
+        8.25,
+        -14
+      ],
+      "note": "gate lintel sign plate (2.5 studs tall), flush with the front bounding face; the plot sign SurfaceGui (BoardText.SOCKETS.plot)"
     }
   },
   "files": {
     "glb": "assets/kit/meshes/P_PenFence_A_Lite.glb",
     "texture:meadow": "assets/kit/textures/P_PenFence_A_Lite__meadow.png",
-    "texture:candy": "assets/kit/textures/P_PenFence_A_Lite__candy.png"
+    "texture:candy": "assets/kit/textures/P_PenFence_A_Lite__candy.png",
+    "preview:meadow": "assets/kit/previews/P_PenFence_A_Lite__meadow.png",
+    "preview:candy": "assets/kit/previews/P_PenFence_A_Lite__candy.png"
   },
   "timings": {
-    "build": 0.027,
-    "mesh": 0.033,
-    "bake": 0.103,
-    "render": 0.0
+    "build": 0.025,
+    "mesh": 0.028,
+    "bake": 0.085,
+    "render": 0.36
   }
 }

@@ -9,7 +9,7 @@
   "tier": "T",
   "texture": "shared",
   "textureReason": "META['texture']",
-  "sharedTris": 2006,
+  "sharedTris": 1882,
   "tags": [
     "terrain",
     "underside",
@@ -50,13 +50,12 @@
   "closedSides": [
     "+y"
   ],
-  "tris": 2006,
+  "tris": 1882,
   "budget": 2700,
   "overBudget": false,
   "voxelCount": 4031,
   "roles": [
-    "rock.dark",
-    "rock.shade"
+    "rock.dark.dark"
   ],
   "atlas": {
     "width": 1024,
@@ -68,7 +67,7 @@
       "name": "T_Rock_Stalactites_M_B",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 2006,
+      "tris": 1882,
       "transparency": 0.0,
       "role": null,
       "size": [
@@ -87,8 +86,8 @@
   "collision": [],
   "collisionMode": "none",
   "collisionLimit": 12,
-  "geometryHash": "669ed76945cf6830",
-  "glbHash": "27cfcb4eaefbd4dd",
+  "geometryHash": "b2ba3f9d42a7ed2e",
+  "glbHash": "2caf599f088046dc",
   "textureHash": {},
   "spec": {},
   "sockets": null,
@@ -96,8 +95,8 @@
     "glb": "assets/kit/meshes/T_Rock_Stalactites_M_B.glb"
   },
   "timings": {
-    "build": 0.005,
-    "mesh": 0.005,
+    "build": 0.004,
+    "mesh": 0.012,
     "bake": 0.0,
     "render": 0.0
   }

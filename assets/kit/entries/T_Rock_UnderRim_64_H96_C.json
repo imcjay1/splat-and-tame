@@ -55,12 +55,11 @@
   "tris": 1228,
   "budget": 4100,
   "overBudget": false,
-  "voxelCount": 143404,
+  "voxelCount": 149489,
   "roles": [
-    "grass",
-    "leaf.shade",
     "rock",
-    "rock.light",
+    "rock.dark",
+    "rock.dark.dark",
     "rock.shade"
   ],
   "atlas": {
@@ -92,8 +91,8 @@
   "collision": [],
   "collisionMode": "none",
   "collisionLimit": 12,
-  "geometryHash": "ded6a0bf9babffd6",
-  "glbHash": "f2ca20f3873ba061",
+  "geometryHash": "58d016b7cad9c199",
+  "glbHash": "dd849a6b3ccc0a98",
   "textureHash": {},
   "spec": {},
   "sockets": null,
@@ -101,8 +100,8 @@
     "glb": "assets/kit/meshes/T_Rock_UnderRim_64_H96_C.glb"
   },
   "timings": {
-    "build": 0.035,
-    "mesh": 0.035,
+    "build": 0.152,
+    "mesh": 0.142,
     "bake": 0.0,
     "render": 0.0
   }

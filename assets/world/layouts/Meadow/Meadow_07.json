@@ -800,7 +800,7 @@
    "p": [
     65.0,
     0.1,
-    -24.0
+    -23.95
    ],
    "yaw": 90,
    "solid": false,
@@ -809,7 +809,7 @@
    "nudge": [
     0.0,
     0.1,
-    0.0
+    0.05
    ]
   },
   {
@@ -895,7 +895,7 @@
   {
    "kit": "T_Rock_Lip_16_A",
    "p": [
-    65.05,
+    65.0,
     0.1,
     48.05
    ],
@@ -904,7 +904,7 @@
    "class": "border",
    "palette": "Meadow_Bb",
    "nudge": [
-    0.05,
+    0.0,
     0.1,
     0.05
    ]
@@ -924,14 +924,19 @@
   {
    "kit": "T_Rock_Lip_8_A",
    "p": [
-    65.0,
+    65.05,
     0.0,
     60.0
    ],
    "yaw": 90,
    "solid": false,
    "class": "border",
-   "palette": "Meadow_Bb"
+   "palette": "Meadow_Bb",
+   "nudge": [
+    0.05,
+    0.0,
+    0.0
+   ]
   }
  ],
  "collisionSlabs": [

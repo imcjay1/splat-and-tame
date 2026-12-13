@@ -9,7 +9,7 @@
   "tier": "T",
   "texture": "shared",
   "textureReason": "META['texture']",
-  "sharedTris": 572,
+  "sharedTris": 866,
   "tags": [
     "terrain",
     "underside",
@@ -39,24 +39,24 @@
   "meshSizeStuds": [
     32.0,
     44.0,
-    64.0
+    72.0
   ],
   "pivotOffset": [
     -0.0,
     -26.0,
-    -4.0
+    -0.0
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 572,
+  "tris": 866,
   "budget": 2350,
   "overBudget": false,
-  "voxelCount": 35718,
+  "voxelCount": 38659,
   "roles": [
-    "grass",
-    "leaf.shade",
     "rock",
-    "rock.light"
+    "rock.dark",
+    "rock.dark.dark",
+    "rock.shade"
   ],
   "atlas": {
     "width": 1024,
@@ -68,18 +68,18 @@
       "name": "T_Rock_UnderRim_32_H48_C",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 572,
+      "tris": 866,
       "transparency": 0.0,
       "role": null,
       "size": [
         32.0,
         44.0,
-        64.0
+        72.0
       ],
       "centre": [
         0.0,
         26.0,
-        4.0
+        0.0
       ],
       "colour": null
     }
@@ -87,8 +87,8 @@
   "collision": [],
   "collisionMode": "none",
   "collisionLimit": 12,
-  "geometryHash": "dbbafe0d1990fa14",
-  "glbHash": "c3e0c3ac5034daba",
+  "geometryHash": "0f05fbc15e2b33fb",
+  "glbHash": "35a266a2ce28590a",
   "textureHash": {},
   "spec": {},
   "sockets": null,
@@ -96,8 +96,8 @@
     "glb": "assets/kit/meshes/T_Rock_UnderRim_32_H48_C.glb"
   },
   "timings": {
-    "build": 0.009,
-    "mesh": 0.01,
+    "build": 0.036,
+    "mesh": 0.036,
     "bake": 0.0,
     "render": 0.0
   }

@@ -1018,17 +1018,17 @@
   {
    "kit": "T_Rock_Cliff_64_H48_C",
    "p": [
-    -32.05,
+    -32.0,
     -3.95,
-    66.05
+    66.0
    ],
    "yaw": 0,
    "solid": false,
    "class": "border",
    "nudge": [
-    -0.05,
+    0.0,
     0.05,
-    0.05
+    0.0
    ]
   },
   {
@@ -1036,11 +1036,16 @@
    "p": [
     -32.0,
     44.0,
-    66.0
+    66.05
    ],
    "yaw": 0,
    "solid": false,
-   "class": "border"
+   "class": "border",
+   "nudge": [
+    0.0,
+    0.0,
+    0.05
+   ]
   },
   {
    "kit": "T_Rock_Cliff_64_H8_C",
@@ -1056,17 +1061,17 @@
   {
    "kit": "T_Rock_Lip_64_C",
    "p": [
-    -31.95,
+    -32.0,
     80.0,
-    65.0
+    65.05
    ],
    "yaw": 0,
    "solid": false,
    "class": "border",
    "nudge": [
-    0.05,
     0.0,
-    0.0
+    0.0,
+    0.05
    ]
   },
   {
@@ -1115,18 +1120,13 @@
   {
    "kit": "T_Rock_Lip_32_C",
    "p": [
-    15.95,
-    79.95,
-    65.05
+    16.0,
+    80.0,
+    65.0
    ],
    "yaw": 0,
    "solid": false,
-   "class": "border",
-   "nudge": [
-    -0.05,
-    -0.05,
-    0.05
-   ]
+   "class": "border"
   },
   {
    "kit": "T_Rock_Cliff_32_H48_C",

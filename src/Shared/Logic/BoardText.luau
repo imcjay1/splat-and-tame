@@ -12,7 +12,7 @@ BoardText.MAX_NAME = 18 -- longest owner name shown on a plot sign before it is 
 BoardText.SOCKETS = {
 	portal = { size = { 12, 3 }, centre = { 0, 25, -3 } },
 	stage = { size = { 7, 4.5 }, centre = { 0, 6.75, -1.5 } },
-	plot = { size = { 7, 1.5 }, centre = { 0, 8.25, -14 } },
+	plot = { size = { 7, 2.2 }, centre = { 0, 8.25, -14 } }, -- P_PenFence_A plateFront (plate 7 x 2.5 studs)
 }
 
 -- Board colours per island (hex). The panel is dark and the text light so it reads at night on Storm; accent is the
