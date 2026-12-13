@@ -23,6 +23,7 @@ PetsCopy.card = {
 	allStats = "+{percent} all stats",
 	copies = "Copies {have}/{need}",
 	copiesMax = "Copies {have}",
+	copiesReady = "Ready to fuse",
 	equipped = "Equipped",
 	shiny = "Shiny",
 	gold = "Gold",
@@ -117,6 +118,7 @@ PetsCopy.codes = {
 PetsCopy.toast = {
 	-- The collect toast row with Fusion unlocked (design section 7 and 8): "Puff Bun collected. Copies 4/5"
 	collectCopies = "{text}. Copies {have}/{need}",
+	collectReady = "{text}. Ready to fuse",
 }
 
 function PetsCopy.render(template: string, params: { [string]: any }?): string

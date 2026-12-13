@@ -231,11 +231,14 @@ t.test("species need for the toast", function()
 end)
 
 t.test("collect toast copies line", function()
-	local tpl = PetsCopy.toast.collectCopies
-	t.eq(CollectCopies.text(tpl, "Puff Bun collected", true, 4, 5), "Puff Bun collected. Copies 4/5")
-	t.eq(CollectCopies.text(tpl, "Puff Bun collected", false, 4, 5), "Puff Bun collected", "hidden until Fusion")
-	t.eq(CollectCopies.text(tpl, "Puff Bun collected", true, 4, nil), "Puff Bun collected")
-	t.eq(CollectCopies.text(tpl, "100% collected", true, 1, 2), "100% collected. Copies 1/2", "no pattern escapes")
+	local tpl, ready = PetsCopy.toast.collectCopies, PetsCopy.toast.collectReady
+	t.eq(CollectCopies.text(tpl, ready, "Puff Bun collected", true, 4, 5), "Puff Bun collected. Copies 4/5")
+	t.eq(CollectCopies.text(tpl, ready, "Puff Bun collected", false, 4, 5), "Puff Bun collected", "hidden until Fusion")
+	t.eq(CollectCopies.text(tpl, ready, "Puff Bun collected", false, 6, 5), "Puff Bun collected", "hidden until Fusion (QA B9)")
+	t.eq(CollectCopies.text(tpl, ready, "Puff Bun collected", true, 6, 5), "Puff Bun collected. Ready to fuse", "never 6/5")
+	t.eq(CollectCopies.text(tpl, ready, "Puff Bun collected", true, 5, 5), "Puff Bun collected. Ready to fuse")
+	t.eq(CollectCopies.text(tpl, ready, "Puff Bun collected", true, 4, nil), "Puff Bun collected")
+	t.eq(CollectCopies.text(tpl, ready, "100% collected", true, 1, 2), "100% collected. Copies 1/2", "no pattern escapes")
 	t.eq(CollectCopies.have({ copies = 7 }, 3), 7, "server count wins")
 	t.eq(CollectCopies.have({ creatureId = "X" }, 3), 3)
 	t.eq(CollectCopies.have({ copies = 0 / 0 }, nil), nil)
@@ -334,6 +337,32 @@ t.test("parity with the server's Logic/PetMath (power, upgrade plan, fuse plan)"
 			end
 		end
 	end
+end)
+
+t.test("QA pass 4 fixes: slot copy, icon stand-in, pass offer, padlock placement", function()
+	local fs = require("@lune/fs")
+	local NP = require("../src/Client/UI/NotifyPrep") :: any
+	local Copy = require("../src/Client/UI/Copy") :: any
+	local ctx = { islandName = function(_: string): string? return nil end, copy = Copy, hasToast = function(k: string): boolean
+		return Copy.toast(k) ~= nil
+	end }
+	local one = NP.prepare("PetSlotGained", { slots = 1 }, ctx)
+	t.eq(one.key, "PetSlotGainedOne"); t.eq(Copy.render(Copy.toast(one.key).text, one.params), "New pet slot unlocked")
+	local two = NP.prepare("PetSlotGained", { slots = 2 }, ctx)
+	t.eq(Copy.render(Copy.toast(two.key).text, two.params), "2 new pet slots")
+	local Text = require("../src/Client/UI/PetsUi/PetIconText")
+	t.eq(Text.initials("Clovertoe"), "Cl"); t.eq(Text.initials("Puff Bun"), "PB"); t.eq(Text.initials(""), "?"); t.eq(Text.initials(nil), "?")
+	-- every Pets surface draws through PetIcon, which never draws nothing (B11)
+	for _, f in { "PetsUi/PetCard", "PetsUi/DetailCard", "PetsUi/FuseTab", "PetsUi/FuseCeremony", "Panels/Pets" } do
+		local src = fs.readFile("src/Client/UI/" .. f .. ".luau")
+		t.ok(string.find(src, "Ui.creatureIcon(", 1, true) == nil, f .. " uses PetIcon")
+	end
+	local pets = fs.readFile("src/Client/UI/Panels/Pets.luau")
+	t.ok(string.find(pets, "onboardingActive()", 1, true) ~= nil, "pass offer hidden in onboarding (B1)")
+	t.ok(string.find(pets, "equipped < open", 1, true) ~= nil, "pass offer only with full slots (B1)")
+	t.ok(string.find(pets, "AnchorPoint = Vector2.new(1, 0.5)", 1, true) ~= nil, "padlock at the tab edge (B10)")
+	local hook = fs.readFile("src/Client/UI/PetsUi/CollectHook.luau")
+	t.ok(string.find(hook, "PetsDeps.locked(\"Fusion\")", 1, true) ~= nil, "toast reads the Unlock attribute (B9)")
 end)
 
 return t.finish()

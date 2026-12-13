@@ -19,6 +19,7 @@ local Kit = require(script.Parent.Kit)
 local Motion = require(script.Parent.Parent.Motion)
 local Ui: any = require(script.Parent.Parent.UiKit)
 local PetsUi = script.Parent.Parent.PetsUi
+local PetIcon = require(PetsUi.PetIcon)
 local PetsCopy = require(PetsUi.PetsCopy)
 local PetsModel = require(PetsUi.PetsModel)
 local FuseModel = require(PetsUi.FuseModel)
@@ -78,7 +79,7 @@ local function slotTile(parent: Instance, api: any, slot: PetView.Slot, size: nu
 	Ui.stroke(f, if card then Theme.stroke.thick else Theme.stroke.thin, strokeCol).ApplyStrokeMode = Enum.ApplyStrokeMode.Border
 	local hit = Ui.make("TextButton", { Name = "Hit", BackgroundTransparency = 1, Text = "", AutoButtonColor = false, Size = UDim2.fromScale(1, 1), ZIndex = 9 }, f)
 	if card then
-		Ui.creatureIcon(f, api.config.Icons, card.creatureId, true, { Size = UDim2.fromOffset(size - 18, size - 26), Position = UDim2.new(0.5, 0, 0, 3), AnchorPoint = Vector2.new(0.5, 0), ZIndex = 3 })
+		PetIcon.draw(f, api, card.creatureId, { Size = UDim2.fromOffset(size - 18, size - 26), Position = UDim2.new(0.5, 0, 0, 3), AnchorPoint = Vector2.new(0.5, 0), ZIndex = 3 })
 		if card.star > 0 then
 			PetCard.stars(f, card.star, 8, UDim2.new(0.5, 0, 0, 2), Vector2.new(0.5, 0), 6)
 		end
@@ -186,9 +187,30 @@ local function restingCard(content: Instance, count: number, order: number): Gui
 	return Kit.holder(card)
 end
 
+-- The Pet Slots pass offer. Nothing paid shows during the onboarding flow (design 7; QA pass 4, B1), and the offer
+-- only appears once every open slot is in use, when more slots would actually help.
+local function onboardingActive(): boolean
+	local client = script.Parent.Parent.Parent -- Client/UI/Panels -> Client
+	local folder = client and client:FindFirstChild("Onboarding")
+	local mod = folder and folder:FindFirstChild("OnboardingState")
+	if not (mod and mod:IsA("ModuleScript")) then
+		return false
+	end
+	local ok, active = pcall(function(): boolean
+		return (require(mod) :: any).isActive() == true
+	end)
+	return not ok or active -- unreadable onboarding state: stay on the safe side and hide the offer
+end
+
 local function passCard(content: Instance, api: any, order: number): GuiObject?
 	local product = api.config.ProductById[petsCfg.passProductId]
 	if not product or (api.state().passes or {})[product.id] then
+		return nil
+	end
+	local state = api.state()
+	local open = PetView.openSlots(PetView.slots(state, petsCfg, api.config.Stages))
+	local equipped = #((state.pets and state.pets.equipped) or {})
+	if open == 0 or equipped < open or onboardingActive() then
 		return nil
 	end
 	local h = math.max(76, api.minTouch + 20)
@@ -235,13 +257,34 @@ local function bindFuseTab(content: Instance)
 	local tab2 = tabs and tabs:FindFirstChild("Tab2")
 	if tab2 and tab2:IsA("GuiObject") and tab2:GetAttribute("PetsLock") ~= true then
 		tab2:SetAttribute("PetsLock", true)
+		-- The compact padlock sits at the tab's right edge with a light scrim, so "Fuse" stays readable beside it
+		-- (QA pass 4, B10: centred, it covered the label). It is re-placed whenever Locks rebuilds the overlay.
+		local function place(overlay: Instance)
+			if overlay.Name ~= "LockOverlay" or not overlay:IsA("GuiObject") then
+				return
+			end
+			(overlay :: any).BackgroundTransparency = 0.7
+			local icon = overlay:FindFirstChild("Padlock")
+			if icon and icon:IsA("GuiObject") then
+				icon.AnchorPoint = Vector2.new(1, 0.5)
+				icon.Position = UDim2.new(1, -10, 0.5, 0)
+				icon:SetAttribute("RestPosition", icon.Position)
+			end
+		end
+		tab2.ChildAdded:Connect(function(child: Instance)
+			task.defer(place, child)
+		end)
 		Locks.bind(tab2, "Fusion", { compact = true, name = PetsCopy.fuse.title })
+		local existing = tab2:FindFirstChild("LockOverlay")
+		if existing then
+			place(existing)
+		end
 	end
 end
 
 local function openFuse(api: any, uid: string)
 	session.fuseUid = uid
-	if Locks.isLocked("Fusion") then
+	if PetsDeps.locked("Fusion") then
 		return
 	end
 	api.setTab(2) -- the Fuse tab reads session.fuseUid; the panel stays open and the content swaps across
@@ -285,15 +328,15 @@ local function renderPets(content: Instance, api: any, state: any, deps: PetsMod
 	table.insert(items, controls(content, api, 6))
 
 	local coins = api.coins()
-	local upgradeOpen = not Locks.isLocked("PetUpgrade")
-	local fuseOpen = not Locks.isLocked("Fusion")
+	local upgradeOpen = not PetsDeps.locked("PetUpgrade")
+	local fuseOpen = not PetsDeps.locked("Fusion")
 	local function ready(c: PetsModel.Card): boolean
 		if upgradeOpen and not c.atCap and c.xpReady and coins >= c.upgradeCost then
 			return true
 		end
 		if fuseOpen then
 			for _, a in FuseModel.actions(c, state, deps, false, coins) do
-				if a.ready and not Locks.isLocked(a.featureId) then
+				if a.ready and not PetsDeps.locked(a.featureId) then
 					return true
 				end
 			end

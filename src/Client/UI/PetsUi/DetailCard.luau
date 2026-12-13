@@ -10,6 +10,8 @@ local Motion = require(script.Parent.Parent.Motion)
 local Locks = require(script.Parent.Parent.Locks)
 local Kit = require(script.Parent.Parent.Panels.Kit)
 local Ui: any = require(script.Parent.Parent.UiKit)
+local PetIcon = require(script.Parent.PetIcon)
+local PetsDeps = require(script.Parent.PetsDeps)
 local PetsCopy = require(script.Parent.PetsCopy)
 local PetsModel = require(script.Parent.PetsModel)
 local HoldRepeat = require(script.Parent.HoldRepeat)
@@ -59,10 +61,10 @@ function DetailCard.build(content: Instance, api: any, card: PetsModel.Card, dep
 	local disc = Ui.frame({ Name = "Disc", Size = UDim2.fromOffset(118, 118), Position = UDim2.fromOffset(12, 12), BackgroundColor3 = Ui.rgb(Theme.darken(rc, 0.25)), ZIndex = 4 }, face)
 	Ui.pill(disc)
 	Ui.stroke(disc, Theme.stroke.thick, rc)
-	local img = Ui.creatureIcon(disc, api.config.Icons, card.creatureId, true, {
+	local img = PetIcon.draw(disc, api, card.creatureId, {
 		Size = UDim2.fromOffset(100, 100), Position = UDim2.fromScale(0.5, 0.5), AnchorPoint = Vector2.new(0.5, 0.5), ZIndex = 5,
 	})
-	if img and card.look == "Gold" then
+	if img and img:IsA("ImageLabel") and card.look == "Gold" then
 		img.ImageColor3 = Color3.fromRGB(255, 226, 140)
 	end
 	if card.look and Motion.effects().loops then
@@ -191,7 +193,7 @@ function DetailCard.build(content: Instance, api: any, card: PetsModel.Card, dep
 		paint()
 	end
 	local function press()
-		if holding or Locks.isLocked("PetUpgrade") then
+		if holding or PetsDeps.locked("PetUpgrade") then
 			return
 		end
 		if live.atCap or not live.xpReady or api.coins() < live.upgradeCost then

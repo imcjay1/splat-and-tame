@@ -5,7 +5,6 @@
 -- Roblox runtime.
 
 local HudSlots = require(script.Parent.Parent.HudSlots)
-local Locks = require(script.Parent.Parent.Locks)
 local ClientState = require(script.Parent.Parent.ClientState)
 local PetsDeps = require(script.Parent.PetsDeps)
 local PetsModel = require(script.Parent.PetsModel)
@@ -20,13 +19,13 @@ local SLOT_ID = "pets"
 function PetsHud.readyCount(state: any, coins: number): number
 	local deps = PetsDeps.get(state)
 	local n = 0
-	local upgradeOpen = not Locks.isLocked("PetUpgrade")
-	local fuseOpen = not Locks.isLocked("Fusion")
+	local upgradeOpen = not PetsDeps.locked("PetUpgrade")
+	local fuseOpen = not PetsDeps.locked("Fusion")
 	for _, c in PetsModel.cards(state, deps) do
 		local ready = upgradeOpen and not c.atCap and c.xpReady and coins >= c.upgradeCost
 		if not ready and fuseOpen then
 			for _, a in FuseModel.actions(c, state, deps, false, coins) do
-				if a.ready and not Locks.isLocked(a.featureId) then
+				if a.ready and not PetsDeps.locked(a.featureId) then
 					ready = true
 					break
 				end
@@ -60,7 +59,7 @@ function PetsHud.start(openPanel: () -> ())
 		while true do
 			task.wait(1)
 			local state = ClientState.get()
-			if state and state.pen and not Locks.isLocked("Pets") then
+			if state and state.pen and not PetsDeps.locked("Pets") then
 				local ok, n = pcall(PetsHud.readyCount, state, ClientState.coinsNow())
 				if ok and n ~= last and (n > 0 or (last or 0) > 0) then
 					slot.setBadge(if n > 0 then n else nil)
