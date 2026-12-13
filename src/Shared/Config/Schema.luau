@@ -31,10 +31,308 @@ export type Config = {
 	Pets: any,
 	Badges: { any },
 	Quests: any?, -- 12 Dec quests (absent in configs built before it)
+	-- pass 4 (absent in configs built before it; validated together when Combat is present)
+	Combat: any?,
+	RarityTables: any?,
+	PetPower: any?,
+	Progression: any?,
+	StatTree: any?,
+	Retention: any?,
+	Unlocks: { any }?,
+	Onboarding: any?,
+	Rebalance: any?,
 }
 
 local function relClose(a: number, b: number, tol: number): boolean
 	return type(a) == "number" and math.abs(a - b) <= tol * math.max(1, math.abs(b))
+end
+
+-- Pass 4 tables (docs/pass4_design.md). Called from validate when they are present.
+local P4_RARITIES = { "Common", "Uncommon", "Rare", "Epic", "Legendary", "Mythic", "Secret" }
+local P4_SPAWN = { "Common", "Uncommon", "Rare", "Epic", "Legendary" }
+local P4_RANK = { Common = 1, Uncommon = 2, Rare = 3, Epic = 4, Legendary = 5, Mythic = 6, Secret = 7 }
+function Schema.validatePass4(c: Config, err: (string, ...any) -> ())
+	local combat, tables, pet, prog, tree, ret, unlocks, onb, reb =
+		c.Combat :: any, c.RarityTables :: any, c.PetPower :: any, c.Progression :: any, c.StatTree :: any, c.Retention :: any, c.Unlocks :: any, c.Onboarding :: any, c.Rebalance :: any
+	if not (combat and tables and pet and prog and tree and ret and unlocks and onb and reb) then
+		err("Pass 4: Combat, RarityTables, PetPower, Progression, StatTree, Retention, Unlocks, Onboarding and Rebalance must all be present")
+		return
+	end
+	local stageByOrder: { [number]: any } = {}
+	local stageById: { [string]: any } = {}
+	for _, st in c.Stages do
+		stageByOrder[st.order] = st
+		stageById[st.id] = st
+	end
+	local finishIds: { [string]: boolean } = {}
+	for _, f in c.Finishes do
+		finishIds[f.id] = true
+	end
+	-- Combat
+	local lastHp = 0
+	for _, rid in P4_SPAWN do
+		local hp = combat.rarityHp[rid]
+		if type(hp) ~= "number" or hp <= lastHp then
+			err("Combat.rarityHp: %s must be above the rarity below it", rid)
+		end
+		lastHp = hp or lastHp
+		if combat.evasion[rid] == nil then
+			err("Combat.evasion: missing %s", rid)
+		end
+	end
+	if combat.fireRateCap > 12 then
+		err("Combat.fireRateCap: above the FireShot rate limit")
+	end
+	if not (combat.pet.hitShare > 0 and combat.pet.hitShare * combat.pet.maxAttackers / combat.pet.attackSeconds < 1.5) then
+		err("Combat.pet: pets together must stay under 1.5 player hits a second")
+	end
+	-- RarityTables: sums, monotone odds, ceilings
+	local prev: any = nil
+	for _, islandId in tables.islandOrder do
+		local bands = tables.bands[islandId]
+		if type(bands) ~= "table" or #bands ~= 4 then
+			err("RarityTables.bands.%s: needs 4 bands", tostring(islandId))
+			continue
+		end
+		for i, b in bands do
+			local sum = 0
+			for _, rid in P4_SPAWN do
+				sum += b.weights[rid] or 0
+			end
+			if math.abs(sum - 100) > 1e-6 then
+				err("RarityTables %s band %d: weights sum to %s, not 100", islandId, i, tostring(sum))
+			end
+			local ceiling = P4_RANK[b.ceiling]
+			if ceiling == nil then
+				err("RarityTables %s band %d: unknown ceiling", islandId, i)
+				continue
+			end
+			for _, rid in P4_SPAWN do
+				if P4_RANK[rid] > ceiling and b.weights[rid] > 0 then
+					err("RarityTables %s band %d: %s is above the ceiling", islandId, i, rid)
+				end
+			end
+			if b.mythicOneIn > 0 and ceiling < 5 then
+				err("RarityTables %s band %d: Mythic roll under a ceiling below Legendary", islandId, i)
+			end
+			if b.secretOneIn > 0 and ceiling < 7 then
+				err("RarityTables %s band %d: Secret roll under a ceiling below Secret", islandId, i)
+			end
+			if prev ~= nil then
+				if b.weights.Common > prev.weights.Common then
+					err("RarityTables %s band %d: Common share rose", islandId, i)
+				end
+				for _, rid in { "Rare", "Epic", "Legendary" } do
+					if b.weights[rid] < prev.weights[rid] then
+						err("RarityTables %s band %d: %s share fell", islandId, i, rid)
+					end
+				end
+				for _, key in { "mythicOneIn", "secretOneIn" } do
+					if prev[key] > 0 and (b[key] == 0 or b[key] > prev[key]) then
+						err("RarityTables %s band %d: %s got worse", islandId, i, key)
+					end
+				end
+				if P4_RANK[b.ceiling] < P4_RANK[prev.ceiling] then
+					err("RarityTables %s band %d: ceiling fell", islandId, i)
+				end
+			end
+			prev = b
+		end
+		if tables.rareLuckCap[islandId] == nil or tables.pity[islandId] == nil then
+			err("RarityTables: rareLuckCap and pity need %s", islandId)
+		end
+	end
+	local first = tables.bands.Meadow
+	if first and (first[1].mythicOneIn ~= 0 or first[2].mythicOneIn ~= 0 or first[1].weights.Legendary ~= 0 or first[2].weights.Legendary ~= 0) then
+		err("RarityTables: Meadow A and B must never give Legendary or better")
+	end
+	local lastPet, lastIncome = 1, 1
+	for _, v in tables.variants do
+		if not finishIds[v.finishId] then
+			err("RarityTables.variants: %s is not a FinishId", tostring(v.finishId))
+		end
+		if v.petMultiplier <= lastPet or v.incomeMultiplier <= lastIncome then
+			err("RarityTables.variants: %s must beat the variant below it", tostring(v.finishId))
+		end
+		lastPet, lastIncome = v.petMultiplier, v.incomeMultiplier
+		local lastOdds = math.huge
+		for _, islandId in tables.islandOrder do
+			local o = v.oneIn[islandId]
+			if type(o) ~= "number" or (o > 0 and o > lastOdds) then
+				err("RarityTables.variants: %s odds must not get worse on %s", tostring(v.finishId), islandId)
+			end
+			if o and o > 0 then
+				lastOdds = o
+			end
+		end
+	end
+	if tables.variants[1].displayName ~= "Shiny" or tables.variants[2].displayName ~= "Gold" then
+		err("RarityTables.variants: the first two are Shiny and Gold (Cameron, 13 Dec)")
+	end
+	-- PetPower
+	local lastPower = 0
+	for _, rid in P4_RARITIES do
+		for _, key in { "rarityPower", "levelCap", "rarityCost", "shinyCopies", "goldCopies" } do
+			if type(pet[key][rid]) ~= "number" or pet[key][rid] <= 0 then
+				err("PetPower.%s: needs %s > 0", key, rid)
+			end
+		end
+		if (pet.rarityPower[rid] or 0) <= lastPower then
+			err("PetPower.rarityPower: must rise with rarity (%s)", rid)
+		end
+		lastPower = pet.rarityPower[rid] or lastPower
+		local row = pet.starCopies[rid]
+		if type(row) ~= "table" or #row ~= pet.maxStar then
+			err("PetPower.starCopies.%s: needs %d entries", rid, pet.maxStar)
+		end
+	end
+	for s = 1, pet.maxStar do
+		if not (pet.starMultiplier[s] > pet.starMultiplier[s - 1] and pet.starAllTraitShare[s] > pet.starAllTraitShare[s - 1]) then
+			err("PetPower: star %d must beat star %d", s, s - 1)
+		end
+	end
+	local lastIsland = 0
+	for _, islandId in tables.islandOrder do
+		if (pet.islandPower[islandId] or 0) <= lastIsland then
+			err("PetPower.islandPower: %s must beat the island before it", islandId)
+		end
+		lastIsland = pet.islandPower[islandId] or lastIsland
+	end
+	for _, trait in c.Pets.traits do
+		if not (pet.traitScale[trait] and pet.traitExponent[trait] and pet.caps[trait] and pet.traitDisplay[trait]) then
+			err("PetPower: trait %s needs scale, exponent, cap and display name", trait)
+		end
+	end
+	for _, f in c.Finishes do
+		if pet.copiesPerTame[f.id] == nil then
+			err("PetPower.copiesPerTame: missing %s", f.id)
+		end
+	end
+	-- Progression and StatTree
+	if not (prog.levelCap >= 50 and prog.xpBase > 0 and prog.xpExponent > 1) then
+		err("Progression: level curve")
+	end
+	local nodeIds: { [string]: any } = {}
+	local perBranch: { [string]: number } = {}
+	local total = 0
+	for _, n in tree.nodes do
+		if nodeIds[n.id] then
+			err("StatTree: duplicate node %s", n.id)
+		end
+		nodeIds[n.id] = n
+		perBranch[n.branch] = (perBranch[n.branch] or 0) + 1
+		total += n.maxRank * n.cost
+		if not table.find(tree.branches, n.branch) then
+			err("StatTree.%s: unknown branch", n.id)
+		end
+		if not (n.maxRank >= 1 and n.cost >= 1 and n.perRank > 0) then
+			err("StatTree.%s: rank, cost and perRank must be positive", n.id)
+		end
+		if n.stage > 0 and stageByOrder[n.stage] == nil then
+			err("StatTree.%s: unknown stage order", n.id)
+		end
+	end
+	for _, n in tree.nodes do
+		for _, req in n.requires do
+			local r = nodeIds[req]
+			if r == nil or r.branch ~= n.branch or r.row >= n.row then
+				err("StatTree.%s: requires %s, which must be an earlier node of the same branch", n.id, tostring(req))
+			end
+		end
+		if n.row > 1 and #n.requires == 0 then
+			err("StatTree.%s: only row 1 has no requirement", n.id)
+		end
+	end
+	if #tree.nodes < 25 or #tree.nodes > 40 then
+		err("StatTree: 25 to 40 nodes (has %d)", #tree.nodes)
+	end
+	for _, b in tree.branches do
+		if (perBranch[b] or 0) < 6 then
+			err("StatTree: branch %s is too small", b)
+		end
+	end
+	if tree.totalCost ~= total then
+		err("StatTree.totalCost: expected %d", total)
+	end
+	-- Retention
+	if not (ret.offline.rate > 0 and ret.offline.rate <= ret.offline.maxRate and ret.offline.maxRate <= 1 and ret.offline.capHours <= ret.offline.maxCapHours) then
+		err("Retention.offline: rate and cap ranges")
+	end
+	local lastDays = 0
+	for _, tier in ret.streak.tiers do
+		if tier.days <= lastDays then
+			err("Retention.streak.tiers: days must rise")
+		end
+		lastDays = tier.days
+	end
+	for finish in ret.collect.variantMinCinematic do
+		if not finishIds[finish] then
+			err("Retention.collect: %s is not a FinishId", finish)
+		end
+	end
+	-- Unlocks and Onboarding
+	local unlockIds: { [string]: boolean } = {}
+	local lastStage = 0
+	for _, f in unlocks do
+		if unlockIds[f.id] then
+			err("Unlocks: duplicate %s", f.id)
+		end
+		unlockIds[f.id] = true
+		if f.stage == nil and f.level == nil and f.tames == nil then
+			err("Unlocks.%s: needs a rule", f.id)
+		end
+		if f.stage ~= nil then
+			if stageByOrder[f.stage] == nil then
+				err("Unlocks.%s: unknown stage order", f.id)
+			end
+			if f.stage < lastStage then
+				err("Unlocks.%s: list must be in unlock order", f.id)
+			end
+			lastStage = f.stage
+		end
+	end
+	for _, need in { "StatTree", "Pets", "PetUpgrade", "Fusion", "MakeShiny", "MakeGold", "OfflineEarnings", "Quests", "RushQuests", "WeeklyQuests", "Rebirth" } do
+		if not unlockIds[need] then
+			err("Unlocks: missing %s", need)
+		end
+	end
+	local stepIds: { [string]: boolean } = {}
+	local lastMinute = -1
+	for _, step in onb.steps do
+		if stepIds[step.id] then
+			err("Onboarding: duplicate step %s", step.id)
+		end
+		stepIds[step.id] = true
+		if step.targetMinute < lastMinute or step.targetMinute > 10 then
+			err("Onboarding.%s: steps are in time order inside the first 10 minutes", step.id)
+		end
+		lastMinute = step.targetMinute
+		local gateStage = string.match(step.guide, "^Gate:(.+)$")
+		if gateStage and stageById[gateStage] == nil then
+			err("Onboarding.%s: unknown stage in guide", step.id)
+		end
+	end
+	-- Rebalance: one row per gated stage, in order, costs and toughness rising inside an island
+	if #reb.gates ~= #c.Stages - 1 then
+		err("Rebalance.gates: expected %d rows", #c.Stages - 1)
+	end
+	local lastGate: any = nil
+	for i, g in reb.gates do
+		local st = stageByOrder[i + 1]
+		if st == nil or g.order ~= i + 1 or g.stageId ~= st.id then
+			err("Rebalance.gates[%d]: must be stage order %d", i, i + 1)
+			continue
+		end
+		if lastGate ~= nil then
+			if g.toughness <= lastGate.toughness or g.reachMinutes <= lastGate.reachMinutes then
+				err("Rebalance.gates %s: toughness and reachMinutes must rise", g.stageId)
+			end
+			if st.index ~= 1 and g.coins < lastGate.coins then
+				err("Rebalance.gates %s: coins fell inside an island", g.stageId)
+			end
+		end
+		lastGate = g
+	end
 end
 
 function Schema.validate(c: Config): { string }
@@ -831,6 +1129,11 @@ function Schema.validate(c: Config): { string }
 		if q.petXpBonus == nil or q.petXpBonus.easy == nil or q.petXpBonus.medium == nil or q.petXpBonus.hard == nil then
 			err("Quests.petXpBonus needs easy, medium and hard")
 		end
+	end
+
+	-- Pass 4 (absent in configs built before it)
+	if c.Combat ~= nil or c.Rebalance ~= nil or c.StatTree ~= nil then
+		Schema.validatePass4(c, err)
 	end
 
 	return errors

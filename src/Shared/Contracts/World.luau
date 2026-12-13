@@ -91,6 +91,12 @@ World.Tags = {
 	FlockRing = "FlockRing", -- Hub Part, attribute Radius: Golden Flock gathering ring at home
 	AlphaSpot = "AlphaSpot", -- Part, attribute StageId: where a stage Alpha appears
 	FlockNest = "FlockNest", -- Part, attribute StageId: Golden Flock gathering point
+	-- pass 4
+	FusionForge = "FusionForge", -- Hub Model: opens the Pets panel on the Fuse tab (locked until feature Fusion)
+	SkillShrine = "SkillShrine", -- Hub Model: opens the stat tree (locked until feature StatTree)
+	FeatureLock = "FeatureLock", -- any Model or Part with attribute FeatureId: the client draws the padlock and "Reach X to unlock" while that Config.Unlocks feature is locked
+	OnboardingTarget = "OnboardingTarget", -- Part with attribute GuideKey ("Bridge", "Stand:FireRate", "Gate:Meadow_02"...): where the guide beam ends
+	FollowerPet = "FollowerPet", -- client-side pet follower Models (never replicated): VFX and attack lunges find them by this tag
 }
 
 -- Attributes on live creature Models (server sets, client reads; never trusted from the client)
@@ -105,7 +111,11 @@ World.CreatureAttributes = {
 	ReservedFor = "ReservedFor", -- integer userId; 0 = anyone may tag (first-tame and Lucky Lure spawns are reserved)
 	Fleeing = "Fleeing", -- boolean, server sets while the creature is in its flee state (client flee cry, FX)
 	StageId = "StageId", -- string, the stage it spawned on (income scale and toughness come from it)
-	Alpha = "Alpha", -- boolean, a stage Alpha (reserved, x1.6 scale, x3 hits)
+	Alpha = "Alpha", -- boolean, a stage Alpha (reserved, x1.6 scale, hp x Config.Combat.alpha.hpMultiplier)
+	-- pass 4
+	MaxPaint = "MaxPaint", -- number: the creature's hp in paint (Config.Combat); Paint stays the 0..1 fraction
+	Evasion = "Evasion", -- string: the Config.Combat.evasion tier it uses
+	Escaping = "Escaping", -- boolean: giving up (Config.Combat.evasion escapeSeconds); the client plays the leave FX
 }
 
 -- Player attributes (server sets on the Player instance, for quick reads by any script)
@@ -119,7 +129,10 @@ World.PlayerAttributes = {
 	GlideDuration = "GlideDuration", -- number seconds
 	GlideFrom = "GlideFrom", -- Vector3
 	GlideTo = "GlideTo", -- Vector3
-	EquippedPets = "EquippedPets", -- string "creatureId:rarity:finish:level;..." (max 7 entries), for follow rendering
+	EquippedPets = "EquippedPets", -- string "creatureId:rarity:finish:level;..." (max 7 entries), for follow rendering. Pass 4: an optional 5th and 6th field, ":star:uid" (old readers ignore them)
+	-- pass 4
+	Level = "Level", -- integer, PlayerData.level (overhead tag, leaderboards)
+	TeamPower = "TeamPower", -- integer, summed power of the equipped pets
 }
 
 -- Attributes on kit pieces placed by BuildStages (tag KitPiece)

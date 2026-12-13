@@ -42,7 +42,25 @@ Events.Names = {
 	AlphaTamed = "AlphaTamed", -- Economy (12 Dec). { player, stageId, first: boolean } first = the player's first Alpha ever
 	QuestClaimed = "QuestClaimed", -- Economy (12 Dec). { player, questId, kind, coins, totalClaimed }
 
+	-- pass 4, server bus (docs/pass4_design.md section 10 names the emitters)
+	PlayerXpGained = "PlayerXpGained", -- Economy.  { player, amount, reason, level }
+	PlayerLevelUp = "PlayerLevelUp", -- Economy.  { player, level, points }
+	PetUpgraded = "PetUpgraded", -- Pets.     { player, uid, level, cost }
+	PetFused = "PetFused", -- Pets.     { player, uid, action: FuseAction, star, finish }
+	PetHit = "PetHit", -- Creatures. { player, petUid, targetUid, paint } (a pet's attack landed)
+	NodeBought = "NodeBought", -- StatTree. { player, nodeId, rank }
+	TreeRespec = "TreeRespec", -- StatTree. { player, cost }
+	TreeStatsChanged = "TreeStatsChanged", -- StatTree. { player, stats: StatTotals } (every reader re-reads its stat)
+	FeatureUnlocked = "FeatureUnlocked", -- Retention. { player, featureId }
+	OnboardingAdvanced = "OnboardingAdvanced", -- Onboarding. { player, step, id, done: boolean }
+	MilestoneClaimed = "MilestoneClaimed", -- Retention. { player, milestoneId }
+	StreakChanged = "StreakChanged", -- Economy.  { player, streak, grace: boolean }
+	RushFinished = "RushFinished", -- Retention. { player, def, success: boolean }
+	CopiesChanged = "CopiesChanged", -- Economy.  { player, creatureId, copies, delta }
+
 	-- client bus
+	CollectToast = "CollectToast", -- UI (pass 4). { creatureId, rarity, finish, copies } a tame shown as the small toast
+	CelebrationQueued = "CelebrationQueued", -- UI (pass 4). { kind: "LevelUp" | "Unlock" | "Reveal" | "Milestone", id } one big moment at a time
 	StateChanged = "StateChanged", -- client state store. { path: {string}, value }
 	CinematicStarted = "CinematicStarted", -- UI/Blaster. { rarity }
 	CinematicEnded = "CinematicEnded", -- UI/Blaster. { rarity, skipped: boolean }
@@ -67,6 +85,11 @@ Events.CoinReason = {
 	Chest = "Chest", -- source (Paint Chest)
 	StageEgg = "StageEgg", -- sink (altar egg)
 	Quest = "Quest", -- source (a claimed quest, 12 Dec); never counts toward an earn-coins quest
+	PetUpgrade = "PetUpgrade", -- sink (pass 4)
+	Fuse = "Fuse", -- sink (pass 4)
+	Respec = "Respec", -- sink (pass 4)
+	Milestone = "Milestone", -- source (pass 4: milestones, index set steps, weekly)
+	Rush = "Rush", -- source (pass 4); never counts toward an earn-coins quest
 }
 
 -- Announcement kinds for the Announcement remote: data shape per kind.

@@ -55,10 +55,10 @@ local function deepEq(a: any, b: any, path: string)
 	end
 end
 
-t.test("version 2 and the new defaults", function()
-	t.eq(PlayerData.VERSION, 2)
+t.test("version 2 fields and the new defaults (the version itself is 3 since pass 4)", function()
+	t.eq(PlayerData.VERSION, 3)
 	local d = PlayerData.default(NOW)
-	t.eq(d.version, 2)
+	t.eq(d.version, 3)
 	t.ok(d.stages.Meadow_01 == true)
 	t.eq(d.highestStage, 1); t.eq(d.lastStage, "Meadow_01")
 	t.ok(next(d.stageVisited) == nil and next(d.chests) == nil)
@@ -69,7 +69,7 @@ end)
 t.test("v1 -> v2 keeps coins, creatures, pens and everything else", function()
 	local before = v1Save()
 	local m = PlayerData.migrate(v1Save(), NOW) :: any
-	t.eq(m.version, 2)
+	t.eq(m.version, 3)
 	t.eq(m.coins, before.coins); t.eq(m.lifetimeCoins, before.lifetimeCoins); t.eq(m.rebirths, 1)
 	deepEq(m.upgrades, before.upgrades, "upgrades")
 	deepEq(m.islands, before.islands, "islands")
@@ -103,9 +103,9 @@ t.test("an unversioned save is treated as v1 (there was never a v0)", function()
 	local s = v1Save()
 	s.version = nil
 	local m = PlayerData.migrate(s, NOW) :: any
-	t.eq(m.version, 2); t.eq(m.coins, 123456.5); t.eq(#m.pen, 4); t.ok(m.stages.Candy_01)
+	t.eq(m.version, 3); t.eq(m.coins, 123456.5); t.eq(#m.pen, 4); t.ok(m.stages.Candy_01)
 	local bare = PlayerData.migrate({ coins = 7 }, NOW) :: any
-	t.eq(bare.version, 2); t.eq(bare.coins, 7); t.ok(bare.stages.Meadow_01); t.eq(bare.highestStage, 1)
+	t.eq(bare.version, 3); t.eq(bare.coins, 7); t.ok(bare.stages.Meadow_01); t.eq(bare.highestStage, 1)
 end)
 
 t.test("JSON round trip: migrate, save, load, migrate again changes nothing", function()
@@ -143,7 +143,7 @@ t.test("load repairs: Meadow_01 always open, equipped pets must be in the pen on
 	t.ok(m.stages.Meadow_01)
 	t.eq(#m.pets.equipped, 1); t.eq(m.pets.equipped[1], "u1")
 	t.eq(m.pen[1].stageOrder, 1, "missing stageOrder filled"); t.eq(m.pen[1].petXp, 0)
-	t.ok(not pcall(PlayerData.migrate, { version = 3 }, NOW), "newer version still errors")
+	t.ok(not pcall(PlayerData.migrate, { version = 4 }, NOW), "newer version still errors")
 end)
 
 t.test("rebirth resets coins and upgrades only; stages, pets and pen stay", function()
