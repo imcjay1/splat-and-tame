@@ -19,34 +19,49 @@
    "kit": "T_Ground_Flat_32_C",
    "p": [
     -48.0,
-    -4.0,
+    -3.95,
     -48.0
    ],
    "yaw": 0,
    "solid": false,
-   "class": "ground"
+   "class": "ground",
+   "nudge": [
+    0.0,
+    0.05,
+    0.0
+   ]
   },
   {
    "kit": "T_Ground_Flat_32_C",
    "p": [
     -48.0,
-    -4.0,
+    -3.95,
     -16.0
    ],
    "yaw": 180,
    "solid": false,
-   "class": "ground"
+   "class": "ground",
+   "nudge": [
+    0.0,
+    0.05,
+    0.0
+   ]
   },
   {
    "kit": "T_Ground_Flat_32_C",
    "p": [
     -48.0,
-    -4.0,
+    -3.95,
     16.0
    ],
    "yaw": 0,
    "solid": false,
-   "class": "ground"
+   "class": "ground",
+   "nudge": [
+    0.0,
+    0.05,
+    0.0
+   ]
   },
   {
    "kit": "T_Ground_Flat_32_C",
@@ -118,23 +133,33 @@
    "kit": "T_Ground_Flat_32_C",
    "p": [
     -16.0,
-    -4.0,
+    -3.95,
     -16.0
    ],
    "yaw": 0,
    "solid": false,
-   "class": "ground"
+   "class": "ground",
+   "nudge": [
+    0.0,
+    0.05,
+    0.0
+   ]
   },
   {
    "kit": "T_Ground_Flat_32_C",
    "p": [
     -16.0,
-    -4.0,
+    -3.95,
     16.0
    ],
    "yaw": 180,
    "solid": false,
-   "class": "ground"
+   "class": "ground",
+   "nudge": [
+    0.0,
+    0.05,
+    0.0
+   ]
   },
   {
    "kit": "T_Ground_Flat_32_C",
@@ -368,23 +393,33 @@
    "kit": "T_Ground_Flat_32_C",
    "p": [
     16.0,
-    -4.0,
+    -3.95,
     -16.0
    ],
    "yaw": 180,
    "solid": false,
-   "class": "ground"
+   "class": "ground",
+   "nudge": [
+    0.0,
+    0.05,
+    0.0
+   ]
   },
   {
    "kit": "T_Ground_Flat_32_C",
    "p": [
     16.0,
-    -4.0,
+    -3.95,
     16.0
    ],
    "yaw": 0,
    "solid": false,
-   "class": "ground"
+   "class": "ground",
+   "nudge": [
+    0.0,
+    0.05,
+    0.0
+   ]
   },
   {
    "kit": "T_Ground_Flat_32_C",
@@ -1118,12 +1153,17 @@
    "kit": "N_Tree_Blossom_M_B",
    "p": [
     54.0,
-    0.0,
+    -0.05,
     40.0
    ],
    "yaw": 90,
    "solid": false,
-   "class": "L"
+   "class": "L",
+   "nudge": [
+    0.0,
+    -0.05,
+    0.0
+   ]
   },
   {
    "kit": "N_Bush_L_A",
@@ -1316,12 +1356,17 @@
    "kit": "T_Rim_Parapet_16_A",
    "p": [
     -63.0,
-    0.0,
+    0.05,
     -56.0
    ],
    "yaw": 90,
    "solid": false,
-   "class": "border"
+   "class": "border",
+   "nudge": [
+    0.0,
+    0.05,
+    0.0
+   ]
   },
   {
    "kit": "T_Rim_Parapet_16_A",
@@ -1558,23 +1603,33 @@
    "kit": "T_Rim_Parapet_16_A",
    "p": [
     -63.0,
-    0.0,
+    0.05,
     184.0
    ],
    "yaw": 90,
    "solid": false,
-   "class": "border"
+   "class": "border",
+   "nudge": [
+    0.0,
+    0.05,
+    0.0
+   ]
   },
   {
    "kit": "T_Rim_Parapet_16_C",
    "p": [
     63.0,
-    0.0,
+    0.05,
     184.0
    ],
    "yaw": 270,
    "solid": false,
-   "class": "border"
+   "class": "border",
+   "nudge": [
+    0.0,
+    0.05,
+    0.0
+   ]
   }
  ],
  "collisionSlabs": [

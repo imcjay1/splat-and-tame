@@ -225,35 +225,50 @@
   {
    "kit": "T_Cliff_Straight_H16_B",
    "p": [
-    -61.0,
-    -1.0,
-    -16.0
+    -61.05,
+    -0.95,
+    -16.05
    ],
    "yaw": 270,
    "solid": false,
-   "class": "border"
+   "class": "border",
+   "nudge": [
+    -0.05,
+    0.05,
+    -0.05
+   ]
   },
   {
    "kit": "T_Cliff_Straight_H16_A",
    "p": [
-    -61.0,
-    -1.0,
+    -61.05,
+    -0.95,
     16.0
    ],
    "yaw": 270,
    "solid": false,
-   "class": "border"
+   "class": "border",
+   "nudge": [
+    -0.05,
+    0.05,
+    0.0
+   ]
   },
   {
    "kit": "T_Cliff_Straight_H16_B",
    "p": [
-    -61.0,
-    -1.0,
+    -61.1,
+    -0.9,
     24.0
    ],
    "yaw": 270,
    "solid": false,
-   "class": "border"
+   "class": "border",
+   "nudge": [
+    -0.1,
+    0.1,
+    0.0
+   ]
   },
   {
    "kit": "T_Cliff_Straight_H16_A",
@@ -270,12 +285,17 @@
    "kit": "T_Cliff_Straight_H16_B",
    "p": [
     -61.0,
-    -1.0,
+    -1.05,
     56.0
    ],
    "yaw": 270,
    "solid": false,
-   "class": "border"
+   "class": "border",
+   "nudge": [
+    0.0,
+    -0.05,
+    0.0
+   ]
   },
   {
    "kit": "T_Cliff_CornerOut_H16_A",
@@ -415,12 +435,17 @@
    "kit": "T_Rim_Parapet_16_A",
    "p": [
     63.0,
-    0.0,
+    0.05,
     -56.0
    ],
    "yaw": 270,
    "solid": false,
-   "class": "border"
+   "class": "border",
+   "nudge": [
+    0.0,
+    0.05,
+    0.0
+   ]
   },
   {
    "kit": "T_Rim_Parapet_16_C",

@@ -35,6 +35,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from voxkit import kit, layoutfmt  # noqa: E402
 from voxkit import palette as palmod  # noqa: E402
 from voxkit import reach, stagecfg  # noqa: E402
+import zfight  # noqa: E402
 
 LIMITS = {"tris": 40000, "meshParts": 350, "uniqueMeshes": 50, "collision": 120, "neon": 20, "transparent": 30}
 PAD = 112
@@ -131,11 +132,12 @@ def corner_problems(L: dict) -> list[tuple[int, int | None]]:
     return out
 
 
-def merged_collision(pcs) -> tuple[int, int]:
+def merged_collision(pcs, layout_boxes=()) -> tuple[int, int]:
     """(collision Parts after BuildStages merges face-sharing boxes, boxes before). Same rule as BuildStages: a piece
-    placed solid gets its boxes when the kit marks it solid or walkable (walkable includes "stairs"); boxes that share a face exactly and agree on
-    walkable merge along X, then along Z."""
-    boxes = []
+    placed solid gets its boxes when the kit marks it solid or walkable (walkable includes "stairs"); the layout's
+    axis-aligned box colliders join them (13 Dec 2026, layout_boxes: (walkable, lo, hi)); boxes that share a face
+    exactly and agree on walkable merge along X, then along Z."""
+    boxes = [(w, tuple(np.round(lo, 2)), tuple(np.round(hi, 2))) for w, lo, hi in layout_boxes]
     for p in pcs:
         if not p.takes_boxes:
             continue
@@ -199,12 +201,19 @@ def validate(path: str) -> list[tuple[str, bool, str]]:
         res.append((name, bool(ok), msg))
 
     # snapping and rotation
+    # a piece's `nudge` (zfight.py: the anti-z-fight offset, already in p, at most 0.1 per axis) is taken out first
     bad = []
+    nudged = 0
     for p in pcs:
         step = 0.5 if p.tier == "F" else 1.0
-        if any(abs(v / step - round(v / step)) > 1e-6 for v in (p.p[0], p.p[2])) or abs(p.p[1] / 0.5 - round(p.p[1] / 0.5)) > 1e-6:
-            bad.append(f"{p.kid}@{p.pc['p']}")
-    check("snap", not bad, f"{len(bad)} off-grid: " + ", ".join(bad[:4]) if bad else "all on grid")
+        nd = p.pc.get("nudge") or [0.0, 0.0, 0.0]
+        nudged += any(nd)
+        q = [p.p[i] - nd[i] for i in range(3)]
+        if any(abs(v) > zfight.MAX_NUDGE + 1e-9 for v in nd) or \
+                any(abs(v / step - round(v / step)) > 1e-6 for v in (q[0], q[2])) or abs(q[1] / 0.5 - round(q[1] / 0.5)) > 1e-6:
+            bad.append(f"{p.kid}@{p.pc['p']}" + (f" nudge {nd}" if any(nd) else ""))
+    check("snap", not bad, f"{len(bad)} off-grid: " + ", ".join(bad[:4]) if bad else
+          f"all on grid ({nudged} nudged clear of z-fighting)" if nudged else "all on grid")
     badyaw = [p.kid for p in pcs if p.yaw not in (0, 90, 180, 270) or any(k in p.pc for k in ("pitch", "roll", "rot"))]
     check("yaw", not badyaw, f"bad rotation: {badyaw[:4]}" if badyaw else "0/90/180/270 only")
 
@@ -337,15 +346,25 @@ def validate(path: str) -> list[tuple[str, bool, str]]:
     tris = sum(p.tris for p in budget_pcs)
     parts = sum(len(p.parts) for p in budget_pcs)
     uniq = len({(p.kid, q["name"]) for p in budget_pcs for q in p.parts})
-    col, col_raw = merged_collision(budget_pcs)
-    slabs = len(L["collision"]) + len((L.get("functional") or {}).get("fallBarriers") or [])
+    lay_boxes, other = [], 0
+    for c in L["collision"]:
+        if c.get("shape", "box") == "box" and int(round(c.get("yaw") or 0)) % 90 == 0:
+            sz = np.array(c["s"], float)
+            if int(round(c.get("yaw") or 0)) % 180:
+                sz = sz[[2, 1, 0]]
+            lay_boxes.append((c.get("group", "WorldGround") == "WorldGround", np.array(c["c"]) - sz / 2, np.array(c["c"]) + sz / 2))
+        else:
+            other += 1
+    col, col_raw = merged_collision(budget_pcs, lay_boxes)
+    slabs = other + len((L.get("functional") or {}).get("fallBarriers") or [])
     col += slabs
     neon = sum(1 for p in budget_pcs for q in p.parts if q.get("material") == "Neon")
     trans = sum(1 for p in budget_pcs for q in p.parts if q.get("transparency", 0) > 0)
     for k, v in (("tris", tris), ("meshParts", parts), ("uniqueMeshes", uniq), ("collision", col), ("neon", neon),
                  ("transparent", trans)):
         check(f"budget-{k}", v <= LIMITS[k], f"{v} / {LIMITS[k]}"
-              + (f" ({slabs} layout colliders + {col - slabs} piece boxes merged from {col_raw}, as BuildStages builds them)"
+              + (f" ({slabs} wedges, cylinders and fall barriers + {col - slabs} boxes merged from {col_raw} slabs and "
+                 f"piece boxes, as BuildStages builds them)"
                  if k == "collision" else ""))
     world_checks(L, path, index, check)
     if L["landmarkPieces"]:
@@ -583,6 +602,44 @@ def bridge_walk(index: dict):
     return (need, f"hub {pb['from']} -> {to_id} {pb['to']}: " + (f"largest rise {need:g} studs" if need else "blocked"))
 
 
+STUTTER = (0.1, 0.6)  # a rise this small is under any stair step but enough to catch the Humanoid's feet
+
+
+def stutter_steps(F, cols, reached) -> list[str]:
+    """Seams on the walked floor where two neighbouring 1-stud columns differ by STUTTER studs: a walk surface that
+    is not flush (overlapping slabs or kit boxes at slightly different heights). Wedge ramps are slopes, not steps,
+    so columns under one are left out. Returns "x,z dy" per seam, biggest first."""
+    wedge = set()
+    for c in cols:
+        if c.kind == "wedge":
+            for i in range(int(math.floor(c.lo[0] - F.x0)) - 1, int(math.ceil(c.hi[0] - F.x0)) + 1):
+                for j in range(int(math.floor(c.lo[2] - F.z0)) - 1, int(math.ceil(c.hi[2] - F.z0)) + 1):
+                    wedge.add((i, j))
+    out = {}
+    for i, j, h in reached:
+        if (i, j) in wedge:
+            continue
+        for di, dj in ((1, 0), (0, 1)):
+            a, b = i + di, j + dj
+            if (a, b) in wedge:
+                continue
+            for t in (F.surf[a][b] if 0 <= a < F.nx and 0 <= b < F.nz else []):
+                d = abs(t - h)
+                if STUTTER[0] - 1e-6 <= d <= STUTTER[1] + 1e-6 and (a, b, t) in reached:
+                    x, z = F.xz(i, j)
+                    out[(round(x + di / 2, 1), round(z + dj / 2, 1))] = d
+    return [f"{x:g},{z:g} {d:.2f}" for (x, z), d in sorted(out.items(), key=lambda kv: -kv[1])]
+
+
+def zfight_check(island: str, sid: str | None, index: dict, check) -> None:
+    """zfight.py on the whole island (or the hub): coplanar, same-facing, overlapping faces of different pieces."""
+    found = zfight.island_conflicts(island, index)
+    mine = found if sid is None else zfight.by_stage(island, found).get(sid, [])
+    check("zfight", not mine, (f"{len(mine)} coplanar overlaps (python3 tools/voxel/zfight.py {island} --fix): "
+                               + "; ".join(zfight.describe(c) for c in mine[:2])) if mine
+          else "no coplanar overlapping faces with any other piece")
+
+
 def world_checks(L: dict, path: str, index: dict, check) -> None:
     f = L.get("functional") or {}
     sid = str(L.get("stageId"))
@@ -612,6 +669,10 @@ def world_checks(L: dict, path: str, index: dict, check) -> None:
     if wp:
         start = surface_start(F, wp[0], wp[2], wp[1])
         reached = F.flood([start], pads=pad_launches(f, L["pieces"], index)) if start else set()
+        steps = stutter_steps(F, cols, reached)
+        check("walk-steps", not steps, f"{len(steps)} seams with a {STUTTER[0]:g} to {STUTTER[1]:g} stud step on the "
+              f"walked floor (the character hitches): " + "; ".join(steps[:4]) if steps
+              else f"no {STUTTER[0]:g} to {STUTTER[1]:g} stud steps on {len(reached)} walked columns")
         bad = reach_targets(F, reached, f, index)
         n = sum(1 for k in ("chest", "eggAltar") if f.get(k)) + len(f.get("stands") or [])
         check("reach", start is not None and not bad, ("unreachable: " + "; ".join(bad[:4])) if bad else
@@ -637,6 +698,7 @@ def world_checks(L: dict, path: str, index: dict, check) -> None:
     if stands:
         check("stand-spacing", not close, f"stands closer than {STAND_GAP:.0f}: {close[:4]}" if close
               else f"{len(stands)} stands {STAND_GAP:.0f}+ apart")
+    zfight_check(os.path.basename(os.path.dirname(os.path.abspath(path))), sid, index, check)
 
 
 def validate_hub(path: str) -> list[tuple[str, bool, str]]:
@@ -715,6 +777,14 @@ def validate_hub(path: str) -> list[tuple[str, bool, str]]:
     lb = f.get("leaderboard")
     lbp = [pc for pc in H["pieces"] if pc.get("role") == "leaderboard"]
     check("leaderboard", bool(lb) and bool(lbp), f"{lbp[0]['kit']} at {lb['p']}" if lb and lbp else "missing")
+    # walk-steps over the plaza and every plot, walked from the spawn pads and the portals
+    starts = [surface_start(F, pl["spawn"]["p"][0], pl["spawn"]["p"][2], pl["spawn"]["p"][1]) for pl in H["plots"].values()]
+    starts += [surface_start(F, po["p"][0], po["p"][2], po["p"][1]) for po in f.get("portals") or []]
+    walked = F.flood([s0 for s0 in starts if s0])
+    steps = stutter_steps(F, cols, walked)
+    check("walk-steps", not steps, f"{len(steps)} seams with a {STUTTER[0]:g} to {STUTTER[1]:g} stud step: " + "; ".join(steps[:4])
+          if steps else f"no {STUTTER[0]:g} to {STUTTER[1]:g} stud steps on {len(walked)} walked columns")
+    zfight_check("Hub", None, index, check)
     return res
 
 

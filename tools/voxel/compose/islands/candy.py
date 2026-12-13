@@ -633,7 +633,10 @@ def candy_04(spec):
     s.slab([26, 6, -8], [18, 14, 18], "prop", "fountain")
     for n, (x, z) in enumerate(((-4, 22), (8, 14), (20, 14), (34, 8), (40, -10), (38, -26))):
         s.add("C_LemonSliceRaft_" + "AB"[n % 2], x, -1, z, 90 * (n % 4), cls="M", note="lemon-slice raft, walkable")
-        s.slab([x, -1, z], [10, 1.5, 10], "ground", "raft")
+        # a raft whose slab reaches the shore (floor 0) tops out flush with it: a 0.25 lip there made the walk hitch
+        # (validate_layout walk-steps)
+        top = 0.0 if x - 5 < 0 else -0.25
+        s.slab([x, (top - 1.75) / 2, z], [10, top + 1.75, 10], "ground", "raft")
         s.rects.append((x - 6, z - 6, x + 6, z + 6))
     s.chest(38, -26, 270, y=0.5)
     # (v4) two reed beds that stood 18 and 23 studs from the gate eye moved out into the lagoon

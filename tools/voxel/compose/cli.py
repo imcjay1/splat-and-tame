@@ -6,6 +6,10 @@
   python3 tools/voxel/compose/cli.py Meadow --shell               # _island.json only
   python3 tools/voxel/compose/cli.py Meadow --review out.png      # review sheet (island views + every stage)
   python3 tools/voxel/compose/cli.py Meadow --views /tmp/rv       # per-stage review PNGs (top, entry, three-quarter)
+  python3 tools/voxel/compose/cli.py Hub                          # the hub (islands/hub.py build())
+
+After writing, every run settles z-fighting island-wide (zfight.py fix_island: coplanar overlapping faces between
+pieces get a small `nudge`, duplicates are dropped), so the files on disk always pass validate_layout zfight.
 
 An island module lives in tools/voxel/compose/islands/<island>.py and exports PARAMS (IslandSpec params), one
 recipe per stage named after the StageId in lower case (meadow_07(spec) -> Stage), and massif(stage) for massif cells.
@@ -30,6 +34,7 @@ from compose.core import LIMITS  # noqa: E402
 from compose.spec import IslandSpec  # noqa: E402
 from compose.shell import Shell  # noqa: E402
 from compose.theme import merged  # noqa: E402
+import zfight  # noqa: E402
 
 
 def load_island(name: str):
@@ -87,11 +92,20 @@ def main():
     ap.add_argument("--review", default=None)
     ap.add_argument("--views", default=None)
     a = ap.parse_args()
+    if a.island.lower() == "hub":
+        from compose.islands import hub
+        hub.build()
+        zfight.fix_island("Hub")
+        if not a.no_validate:
+            validate([os.path.join(os.path.dirname(HERE), "..", "..", "assets", "world", "layouts", "Hub", "hub.json")])
+        return
     mod, spec = load_island(a.island)
     ids = a.stages if a.stages else ([] if a.shell else spec.stage_ids)
     paths = build_stages(mod, spec, ids) if ids else []
     if a.shell or not a.stages:
         build_shell(mod, spec, getattr(mod, "ISLAND_EXTRA", None))
+    # z-fighting is settled across the whole island (bluffs meet stage rims, pieces cross into the next cell)
+    zfight.fix_island(spec.island)
     if paths and not a.no_validate:
         validate(paths)
     if a.views or a.review:

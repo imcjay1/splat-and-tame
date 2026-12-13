@@ -27,7 +27,8 @@ batch`). Add new sheet families to the `!previews/...` lines there, or they will
 | `validate_kit.py [names]` | world_spec 2.1/2.2/2.4/2.7/6.2 checks per tier, plus mesher and freshness rebuild checks (`--fast` skips those) |
 | `selftest.py [names]` | C vs Python mesher, face coverage, GLB, pivot, seams, budget |
 | `layoutgen.py <StageId>` | stage layout generator (spec 7.3); `--preview`; `--example` prints a sample `_stages.json` |
-| `validate_layout.py <layout.json ...>` | snap, yaw, walkable floor, path corridor and length, set-piece sightline, vista, clearances, open floor, per-stage budgets; world checks: entry-clear, gate-steps, bridge-walk, reach, alpha-spot, egg-id, stand-spacing (below); `hub.json` gets the hub checks |
+| `validate_layout.py <layout.json ...>` | snap, yaw, walkable floor, path corridor and length, set-piece sightline, vista, clearances, open floor, per-stage budgets; world checks: entry-clear, gate-steps, bridge-walk, reach, walk-steps, zfight, alpha-spot, egg-id, stand-spacing (below); `hub.json` gets the hub checks |
+| `zfight.py [islands] [--list N] [--json f] [--fix]` | z-fighting audit (coplanar, same-facing, overlapping faces of different placed pieces, real meshes) per island and stage, and the hub; `--fix` settles them in the layout files with `nudge` offsets ("Z-fighting" below) |
 | `preview.py --stage <layout.json ...>` | overhead and entry-gate views of stages; `preview.py <names> --palette <p>` for piece sheets |
 | `upload.py batch / record-batch / rbxm-batch / record / status` | upload bookkeeping (below) |
 | `rbxm_ids.py <file.rbxm>` | mesh and texture ids inside an uploaded Model |
@@ -211,8 +212,9 @@ SmoothPlastic, `variants` holds only the primary palette, `collision` is a flat 
 `migrateFarLod()` (moves an old `Islands.<I>.FarLod` into `ReplicatedStorage.WorldLod`; `buildFarLod` runs it), `buildAll`, `buildHub`/`clearHub`, `swapPlaceholders()` after an upload batch, `clearStage`/`clearIsland` (only what
 it built, attribute `BuiltBy = "BuildStages"`), `setStreaming()`. Output follows `src/Shared/Contracts/World.luau`:
 - `Islands.<Island>.Stages.<StageId>` (attributes StageId, Order, IslandId, Palette): `Art` (quadrant Models NW,
-  NE, SW, SE, Atomic; a piece outside the cell goes to the quadrant on its side), `Collision` (merged manifest boxes
-  of pieces with `boxes`, the layout's `collision` list, fall barriers) and `Functional` (Persistent: StageZone,
+  NE, SW, SE, Atomic; a piece outside the cell goes to the quadrant on its side), `Collision` (manifest boxes
+  of pieces with `boxes` and the layout's axis-aligned `collision` boxes, merged together where they share a face
+  (13 Dec 2026: the layout boxes used to stay separate, a seam each); wedges, cylinders, turned boxes; fall barriers) and `Functional` (Persistent: StageZone,
   SpawnZone, Waypoint, Gate with the arch, Barrier and Sign + SurfaceGui, Chest and EggAltar (EggId: the layout's, else Config.Stages eggId) with a
   ProximityPrompt, Stands (UpgradeId, Slot, Kit), BouncePad (LaunchVelocity), GliderPad (To), AlphaSpot (Radius),
   FlockNest, Summit (tag Summit, Badge)).
@@ -293,6 +295,7 @@ Stage files `assets/world/layouts/<Island>/<StageId>.json`. Stage-local studs: o
 | `pieces[]` | `{kit, p, yaw, solid, class}` plus optional `role`, `est` [w, h, d], `palette`, `colliderInLayout`, `skipBuild`, `landmarkAssembly`, `assembly`, and free flags (`terrace`, `rim`, `bluff`, `inlay`, `water`, `fringe`, `note`) |
 | `pieces[].palette` | optional PaletteId (Config spelling, e.g. `Meadow_B`) for this piece only, in any file (stage, `_island.json` pieces, shell, chunks, hub): area colours on shell parts, a neighbour's colours on a border. Without it a piece takes its chunk's, stage's, island's or hub's palette. Build bakes every (KitId, palette) pair the layouts place, `upload.py --layouts` sends them, `validate_layout.py` checks them (`palettes`) |
 | `pieces[].solid` | false: the piece takes no manifest collision boxes. Normalised `boxes` = solid and not `colliderInLayout` |
+| `pieces[].nudge` | [dx, dy, dz], each 0, ±0.05 or ±0.1: the anti-z-fight offset `zfight.py --fix` gave the piece, already included in `p` (BuildStages places `p` as it is). `p - nudge` is on the grid (validate_layout `snap`); `build.py farlod` leaves it out. Never hand-edit: re-run `zfight.py --fix` (the composer runs it) |
 | `pieces[].colliderInLayout` | its collider is in the stage `collision` list: no manifest boxes, but it still counts as an obstacle for the validator |
 | `pieces[].skipBuild`, `landmarkAssembly`, `assembly`, role `landmarkAssembly`, or a kit of the island's landmark assembly | preview and validation only: becomes `landmarkPieces`; BuildStages never spawns it (the island Landmark holds it) |
 | `pieces[].role` | `gateIn`, `gateSign`, `waypoint`, `chest`, `eggAltar`, `stand`, `bouncePad`, `gliderPad`, `gliderLanding`, `flockNest`, `setPiece`, `outpost`, `stairs`; functional roles are adopted into their functional model |
@@ -362,9 +365,37 @@ every stage gate was a bare 5 to 15 stud step.
 | `alpha-spot` | Config.Stages gives the stage an Alpha and there is no functional.alphaSpot on its floor |
 | `egg-id` | the egg altar's eggId differs from Config.Stages eggId (or a stage with one has no altar) |
 | `stand-spacing` | two stands are closer than 16 studs |
+| `walk-steps` | two neighbouring 1-stud columns of the walked floor (reached from the waypoint; hub: from the spawn pads and portals) differ by 0.1 to 0.6 studs: a seam the Humanoid hitches on (slabs or walkable kit boxes not flush). Columns under a wedge ramp are slopes and left out |
+| `zfight` | a piece of this stage shares a face plane with another piece (any stage, the shell, massif, chunks or the landmark), both facing the same way and overlapping by 0.05 square studs or more (see "Z-fighting"); shell-against-shell conflicts count for the stage whose cell holds them |
 | hub `stand-kit`, `stand-order`, `stand-view` | a plot stand is not the O_UpgradeStand_<standOrder>, the standOrder does not run left to right then front to back from the spawn pad, or a stand stands in the 90-degree view ahead of a spawn pad |
 
 `voxkit/stagecfg.py` reads Config Stages, Islands and Upgrades straight from the Luau files.
+
+## Z-fighting (zfight.py)
+
+Two faces in the same plane, facing the same way, overlapping: the depth buffer cannot order them, so the surface
+shimmers between the two textures as the camera moves (Cameron, 13 Dec 2026: "majority of blocks are z-clipping").
+`zfight.py` finds them with the real meshes (`assets/kit/meshes/*.glb`, so run `build.py --all` first) placed as
+BuildStages places them: a whole island at once in island space (every stage, massif, chunks, shell and the landmark
+assembly; pieces of the landmark assembly are not checked against each other), and the hub with its plots and shell.
+voxkit meshes are axis-aligned quads, compared as rectangles; planes within 0.02 studs are the same plane.
+
+Audit on 13 Dec 2026 (main 81e2e936), conflicts per island: Candy 4,841, Crystal 3,341, Meadow 3,256, Storm 2,942,
+Hub 191. The bulk: terrace faces lying inside the upper ground tile (tops and fronts coplanar with the tile's), outer
+corner caps over the straights they cap, gate-passage wall segments shifted 8 studs over their neighbours, stacked
+and overlapping H32/H48 bluffs, the 64-stud underside chunks overlapping each other, overlapping scatter decals and
+props, the hub's 64-wide H24 cliffs over its ground.
+
+`zfight.py --fix` (and the composer, after every run) settles them at placement. Every kit face lies on the 0.25-stud
+lattice, so offsets of at most 0.1 can only part faces that already shared a plane, never make new ones. Per axis,
+pieces that share a plane take different offsets (0, ±0.05, ±0.1), in priority order: ground tiles first, then gate
+and functional art, terraces and cliffs (corner caps over straights), props, massif, bluffs, undersides; each takes
+the offset nearest 0 that puts its shared face behind the other's (a top sinks, a side steps back), except an overlay
+(path tile, decal, scatter) on a top, which rises above what it lies on. A piece whose walkable kit boxes are walked on
+keeps its height (walk surfaces stay flush), the landmark never moves, exact duplicates are dropped. An offset can open
+a sliver where two pieces only touched, so it plans again with every conflict seen until none is left. The result is
+written as `nudge` on the piece (Layout format). It is idempotent. Meadow's layouts have drifted from
+`compose/islands/meadow.py`, so they were fixed with `zfight.py --fix Meadow` on the JSON, not by re-composing.
 
 ## Known limits
 

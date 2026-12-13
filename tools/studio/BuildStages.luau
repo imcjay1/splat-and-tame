@@ -436,17 +436,26 @@ local function buildArea(model: Model, areaCF: CFrame, pieces: { any }, collisio
 			task.wait()
 		end
 	end
+	-- the layout's own collision (stage-local boxes, wedges and cylinders: README "Layout format"). Axis-aligned
+	-- boxes join the kit boxes in one merge, so a floor of slabs and walkable kit boxes that share faces becomes
+	-- one Part instead of a row of seams (13 Dec 2026: seams between many small boxes made the walk hitch); wedges,
+	-- cylinders and turned boxes stay as they are.
+	for _, c in collision or {} do
+		local cf = areaCF * CFrame.new(v3(c.c)) * CFrame.Angles(0, math.rad(c.yaw or 0), 0)
+		stats.layoutCollision += 1
+		if (c.shape or "box") == "box" and axisAligned(cf) then
+			local half = cf:VectorToWorldSpace(v3(c.s) / 2)
+			half = Vector3.new(math.abs(half.X), math.abs(half.Y), math.abs(half.Z))
+			table.insert(boxes, { lo = cf.Position - half, hi = cf.Position + half, walkable = (c.group or "WorldGround") == "WorldGround" })
+		else
+			collisionPart(col, stats, if c.shape == "wedge" then "Wedge" else "Slab", c.shape or "box", v3(c.s), cf, c.group or "WorldGround")
+		end
+	end
 	for _, b in mergeAxis(mergeAxis(boxes, "X"), "Z") do
 		collisionPart(col, stats, if b.walkable then "Ground" else "Prop", "box", b.hi - b.lo, CFrame.new((b.lo + b.hi) / 2), if b.walkable then "WorldGround" else "WorldProp")
 	end
 	for _, b in rotated do
 		collisionPart(col, stats, if b.walkable then "Ground" else "Prop", "box", b.size, b.cframe, if b.walkable then "WorldGround" else "WorldProp")
-	end
-	-- the layout's own collision (stage-local boxes, wedges and cylinders: README "Layout format")
-	for _, c in collision or {} do
-		local cf = areaCF * CFrame.new(v3(c.c)) * CFrame.Angles(0, math.rad(c.yaw or 0), 0)
-		collisionPart(col, stats, if c.shape == "wedge" then "Wedge" else "Slab", c.shape or "box", v3(c.s), cf, c.group or "WorldGround")
-		stats.layoutCollision += 1
 	end
 	return placed
 end
