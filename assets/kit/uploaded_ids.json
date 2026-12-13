@@ -6169,26 +6169,26 @@
       }
     },
     "FarLod_Storm": {
-      "modelId": "130856379824409",
-      "geometryHash": "40a37c5627e24a63",
-      "glbHash": "ea75087b549d6d10",
-      "tris": 4132,
-      "operation": "37933740-ce00-411b-852a-dcda03799ca4",
-      "uploadedAt": "2026-12-12T02:33:24Z",
+      "modelId": "124249543611919",
+      "geometryHash": "f1599fce16fdce0e",
+      "glbHash": "4bb6db2946bcfec2",
+      "tris": 3952,
+      "operation": "9e97c01f-db7d-493c-a561-cb5c7eb8ec82",
+      "uploadedAt": "2026-12-13T17:06:57Z",
       "file": "assets/kit/meshes/FarLod_Storm.glb",
       "parts": [
         {
           "name": "FarLod_Storm",
-          "meshId": "130086255778502",
-          "textureId": "115728337136935"
+          "meshId": "104057722626464",
+          "textureId": "130893794336352"
         }
       ],
       "textures": {
         "storm_c": {
-          "imageId": "115728337136935",
-          "textureHash": "9f65c9bff2dc88a3",
+          "imageId": "130893794336352",
+          "textureHash": "8df338261207eae6",
           "source": "model-import",
-          "uploadedAt": "2026-12-12T02:33:24Z"
+          "uploadedAt": "2026-12-13T17:06:58Z"
         }
       }
     },
@@ -15910,6 +15910,13 @@
           "operation": "pack:Storm_008",
           "uploadedAt": "2026-12-11T23:08:18Z",
           "file": "assets/kit/textures/St_Ground_Flags_32_A__storm_bb.png"
+        },
+        "storm_c": {
+          "imageId": "120077566540219",
+          "textureHash": "7e139de0566c7f15",
+          "operation": "pack:R4Storm_001",
+          "uploadedAt": "2026-12-13T17:07:00Z",
+          "file": "assets/kit/textures/St_Ground_Flags_32_A__storm_c.png"
         }
       }
     },
@@ -16637,6 +16644,13 @@
           "operation": "pack:Storm_007",
           "uploadedAt": "2026-12-11T23:08:11Z",
           "file": "assets/kit/textures/St_LightningRod_L_A__storm_bb.png"
+        },
+        "storm_c": {
+          "imageId": "75874477843585",
+          "textureHash": "4ad4083ca427d309",
+          "operation": "pack:R4Storm_001",
+          "uploadedAt": "2026-12-13T17:07:00Z",
+          "file": "assets/kit/textures/St_LightningRod_L_A__storm_c.png"
         }
       }
     },
@@ -23749,6 +23763,22 @@
         }
       ]
     },
+    "T_Rock_CornerOut_H8_A": {
+      "modelId": "124249543611919",
+      "geometryHash": "acf111212e23c94b",
+      "glbHash": "b521948fda45a54d",
+      "tris": 610,
+      "operation": "9e97c01f-db7d-493c-a561-cb5c7eb8ec82",
+      "uploadedAt": "2026-12-13T17:06:58Z",
+      "file": "assets/kit/meshes/T_Rock_CornerOut_H8_A.glb",
+      "parts": [
+        {
+          "name": "T_Rock_CornerOut_H8_A",
+          "meshId": "136347381115097",
+          "textureId": null
+        }
+      ]
+    },
     "T_Rock_CornerOut_H8_B": {
       "modelId": "95088568626695",
       "geometryHash": "c3c279edeadacd60",
@@ -23969,6 +23999,38 @@
         {
           "name": "T_Rock_HangRoots_B",
           "meshId": "133987550558648",
+          "textureId": null
+        }
+      ]
+    },
+    "T_Rock_HangStorm_A": {
+      "modelId": "124249543611919",
+      "geometryHash": "a624e80573abf58c",
+      "glbHash": "35ba10e645767dcf",
+      "tris": 548,
+      "operation": "9e97c01f-db7d-493c-a561-cb5c7eb8ec82",
+      "uploadedAt": "2026-12-13T17:06:59Z",
+      "file": "assets/kit/meshes/T_Rock_HangStorm_A.glb",
+      "parts": [
+        {
+          "name": "T_Rock_HangStorm_A",
+          "meshId": "128732338329847",
+          "textureId": null
+        }
+      ]
+    },
+    "T_Rock_HangStorm_B": {
+      "modelId": "124249543611919",
+      "geometryHash": "fbea422a43fb4c54",
+      "glbHash": "a339a21070ca2857",
+      "tris": 572,
+      "operation": "9e97c01f-db7d-493c-a561-cb5c7eb8ec82",
+      "uploadedAt": "2026-12-13T17:06:59Z",
+      "file": "assets/kit/meshes/T_Rock_HangStorm_B.glb",
+      "parts": [
+        {
+          "name": "T_Rock_HangStorm_B",
+          "meshId": "91197200279588",
           "textureId": null
         }
       ]
@@ -24293,6 +24355,38 @@
         }
       ]
     },
+    "T_Rock_MassifTop_64_C": {
+      "modelId": "124249543611919",
+      "geometryHash": "b5d4676be95be747",
+      "glbHash": "20571cddc64fd653",
+      "tris": 1396,
+      "operation": "9e97c01f-db7d-493c-a561-cb5c7eb8ec82",
+      "uploadedAt": "2026-12-13T17:06:58Z",
+      "file": "assets/kit/meshes/T_Rock_MassifTop_64_C.glb",
+      "parts": [
+        {
+          "name": "T_Rock_MassifTop_64_C",
+          "meshId": "91841276285911",
+          "textureId": null
+        }
+      ]
+    },
+    "T_Rock_MassifTop_64_D": {
+      "modelId": "124249543611919",
+      "geometryHash": "d3649e1c3c85e0d2",
+      "glbHash": "da28f3de0e91ddef",
+      "tris": 986,
+      "operation": "9e97c01f-db7d-493c-a561-cb5c7eb8ec82",
+      "uploadedAt": "2026-12-13T17:06:58Z",
+      "file": "assets/kit/meshes/T_Rock_MassifTop_64_D.glb",
+      "parts": [
+        {
+          "name": "T_Rock_MassifTop_64_D",
+          "meshId": "130654334267087",
+          "textureId": null
+        }
+      ]
+    },
     "T_Rock_Pinnacle_L_B": {
       "modelId": "140391250431633",
       "geometryHash": "842f3fd573600772",
@@ -24559,6 +24653,38 @@
         }
       ]
     },
+    "T_Rock_UnderHangStorm_A": {
+      "modelId": "124249543611919",
+      "geometryHash": "b6d6b29eee72edf0",
+      "glbHash": "a62874a7cf6aacff",
+      "tris": 492,
+      "operation": "9e97c01f-db7d-493c-a561-cb5c7eb8ec82",
+      "uploadedAt": "2026-12-13T17:06:59Z",
+      "file": "assets/kit/meshes/T_Rock_UnderHangStorm_A.glb",
+      "parts": [
+        {
+          "name": "T_Rock_UnderHangStorm_A",
+          "meshId": "115287596259859",
+          "textureId": null
+        }
+      ]
+    },
+    "T_Rock_UnderHangStorm_B": {
+      "modelId": "124249543611919",
+      "geometryHash": "ef4826dbbe30790a",
+      "glbHash": "f58b4998eda6a4bb",
+      "tris": 596,
+      "operation": "9e97c01f-db7d-493c-a561-cb5c7eb8ec82",
+      "uploadedAt": "2026-12-13T17:06:59Z",
+      "file": "assets/kit/meshes/T_Rock_UnderHangStorm_B.glb",
+      "parts": [
+        {
+          "name": "T_Rock_UnderHangStorm_B",
+          "meshId": "130223308068603",
+          "textureId": null
+        }
+      ]
+    },
     "T_Rock_UnderRimOut_H120_B": {
       "modelId": "140671835381043",
       "geometryHash": "e91e540e69ff29f3",
@@ -24587,6 +24713,22 @@
         {
           "name": "T_Rock_UnderRimOut_H48_A",
           "meshId": "81171174379337",
+          "textureId": null
+        }
+      ]
+    },
+    "T_Rock_UnderRimOut_H48_B": {
+      "modelId": "124249543611919",
+      "geometryHash": "5897f55adacef37f",
+      "glbHash": "e8397df2555169e0",
+      "tris": 850,
+      "operation": "9e97c01f-db7d-493c-a561-cb5c7eb8ec82",
+      "uploadedAt": "2026-12-13T17:06:58Z",
+      "file": "assets/kit/meshes/T_Rock_UnderRimOut_H48_B.glb",
+      "parts": [
+        {
+          "name": "T_Rock_UnderRimOut_H48_B",
+          "meshId": "134716595613243",
           "textureId": null
         }
       ]
@@ -31445,83 +31587,83 @@
       "file": "assets/kit/textures/atlas__meadow_eb.png"
     },
     "storm_a": {
-      "imageId": "120558462779264",
-      "atlasHash": "83ef2c3a4d3f48c1",
-      "slots": 166,
-      "operation": "pack:Storm_005",
-      "uploadedAt": "2026-12-11T23:08:02Z",
+      "imageId": "136591148154916",
+      "atlasHash": "2823db794a0b4a1d",
+      "slots": 167,
+      "operation": "pack:R4Storm_001",
+      "uploadedAt": "2026-12-13T17:06:59Z",
       "file": "assets/kit/textures/atlas__storm_a.png"
     },
     "storm_ab": {
-      "imageId": "83137274576663",
-      "atlasHash": "f6e3541e52c1ed25",
-      "slots": 166,
-      "operation": "pack:Storm_005",
-      "uploadedAt": "2026-12-11T23:08:02Z",
+      "imageId": "139001757309167",
+      "atlasHash": "0b305ef17d9572a9",
+      "slots": 167,
+      "operation": "pack:R4Storm_001",
+      "uploadedAt": "2026-12-13T17:06:59Z",
       "file": "assets/kit/textures/atlas__storm_ab.png"
     },
     "storm_b": {
-      "imageId": "135117628325092",
-      "atlasHash": "3045d883fcd246f0",
-      "slots": 166,
-      "operation": "pack:Storm_006",
-      "uploadedAt": "2026-12-11T23:08:04Z",
+      "imageId": "94591642322034",
+      "atlasHash": "cd0466a1f6cad9d0",
+      "slots": 167,
+      "operation": "pack:R4Storm_001",
+      "uploadedAt": "2026-12-13T17:07:00Z",
       "file": "assets/kit/textures/atlas__storm_b.png"
     },
     "storm_bb": {
-      "imageId": "138058250534792",
-      "atlasHash": "7945a3e6799c5a54",
-      "slots": 166,
-      "operation": "pack:Storm_006",
-      "uploadedAt": "2026-12-11T23:08:04Z",
+      "imageId": "120688882588135",
+      "atlasHash": "7c068848ab569064",
+      "slots": 167,
+      "operation": "pack:R4Storm_001",
+      "uploadedAt": "2026-12-13T17:07:00Z",
       "file": "assets/kit/textures/atlas__storm_bb.png"
     },
     "storm_c": {
-      "imageId": "73360505358500",
-      "atlasHash": "60e2b09452b3e2b1",
-      "slots": 166,
-      "operation": "pack:Storm_006",
-      "uploadedAt": "2026-12-11T23:08:04Z",
+      "imageId": "117174109336258",
+      "atlasHash": "facd31cb8345858f",
+      "slots": 167,
+      "operation": "pack:R4Storm_001",
+      "uploadedAt": "2026-12-13T17:07:00Z",
       "file": "assets/kit/textures/atlas__storm_c.png"
     },
     "storm_cb": {
-      "imageId": "126833617058831",
-      "atlasHash": "dda898213bfe3884",
-      "slots": 166,
-      "operation": "pack:Storm_006",
-      "uploadedAt": "2026-12-11T23:08:04Z",
+      "imageId": "119313614405349",
+      "atlasHash": "e608f4a35314599b",
+      "slots": 167,
+      "operation": "pack:R4Storm_001",
+      "uploadedAt": "2026-12-13T17:07:00Z",
       "file": "assets/kit/textures/atlas__storm_cb.png"
     },
     "storm_d": {
-      "imageId": "73519710593270",
-      "atlasHash": "c479f6bc82622f0c",
-      "slots": 166,
-      "operation": "pack:Storm_005",
-      "uploadedAt": "2026-12-11T23:08:02Z",
+      "imageId": "88588142308627",
+      "atlasHash": "96d2012f6eb76555",
+      "slots": 167,
+      "operation": "pack:R4Storm_001",
+      "uploadedAt": "2026-12-13T17:06:59Z",
       "file": "assets/kit/textures/atlas__storm_d.png"
     },
     "storm_db": {
-      "imageId": "98170655136740",
-      "atlasHash": "0532c0791a040468",
-      "slots": 166,
-      "operation": "pack:Storm_005",
-      "uploadedAt": "2026-12-11T23:08:02Z",
+      "imageId": "100477074701739",
+      "atlasHash": "0f7bd852403cf314",
+      "slots": 167,
+      "operation": "pack:R4Storm_001",
+      "uploadedAt": "2026-12-13T17:06:59Z",
       "file": "assets/kit/textures/atlas__storm_db.png"
     },
     "storm_e": {
-      "imageId": "78604930880864",
-      "atlasHash": "ce878cb452bfb8e8",
-      "slots": 166,
-      "operation": "pack:Storm_005",
-      "uploadedAt": "2026-12-11T23:08:02Z",
+      "imageId": "95431112320345",
+      "atlasHash": "e578abbbdf0b667d",
+      "slots": 167,
+      "operation": "pack:R4Storm_001",
+      "uploadedAt": "2026-12-13T17:06:59Z",
       "file": "assets/kit/textures/atlas__storm_e.png"
     },
     "storm_eb": {
-      "imageId": "83351944127745",
-      "atlasHash": "b3f356ee412ca896",
-      "slots": 166,
-      "operation": "pack:Storm_006",
-      "uploadedAt": "2026-12-11T23:08:04Z",
+      "imageId": "138138248252237",
+      "atlasHash": "b638a693a2abe8eb",
+      "slots": 167,
+      "operation": "pack:R4Storm_001",
+      "uploadedAt": "2026-12-13T17:07:00Z",
       "file": "assets/kit/textures/atlas__storm_eb.png"
     }
   },
