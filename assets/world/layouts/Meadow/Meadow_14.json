@@ -455,7 +455,7 @@
   {
    "kit": "T_Waterfall_8x32_C",
    "p": [
-    66.0,
+    73.0,
     -96.0,
     40.0
    ],
@@ -468,12 +468,17 @@
    "kit": "K_Cloud_L_B",
    "p": [
     84.0,
-    -104.0,
+    -104.05,
     40.0
    ],
    "yaw": 0,
    "solid": false,
-   "class": "border"
+   "class": "border",
+   "nudge": [
+    0.0,
+    -0.05,
+    0.0
+   ]
   },
   {
    "kit": "T_Path_Straight_A",
@@ -1221,19 +1226,14 @@
   {
    "kit": "T_Rock_Lip_16_C",
    "p": [
-    -64.95,
+    -65.0,
     20.0,
     40.0
    ],
    "yaw": 270,
    "solid": false,
    "class": "border",
-   "palette": "Meadow_E",
-   "nudge": [
-    0.05,
-    0.0,
-    0.0
-   ]
+   "palette": "Meadow_E"
   }
  ],
  "collisionSlabs": [

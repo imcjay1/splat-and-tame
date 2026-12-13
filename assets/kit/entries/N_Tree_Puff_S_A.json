@@ -26,6 +26,7 @@
     "meadow_ab",
     "meadow_b",
     "meadow_bb",
+    "meadow_db",
     "meadow_e"
   ],
   "voxelSize": 0.5,
@@ -164,6 +165,7 @@
     "meadow_ab": "afb2f29a37c2b085",
     "meadow_b": "d7654a18676ffe90",
     "meadow_bb": "34ae12fb8b43169f",
+    "meadow_db": "64944822e7343bba",
     "meadow_e": "27be96f240363098"
   },
   "spec": {},
@@ -178,12 +180,13 @@
     "texture:meadow_ab": "assets/kit/textures/N_Tree_Puff_S_A__meadow_ab.png",
     "texture:meadow_b": "assets/kit/textures/N_Tree_Puff_S_A__meadow_b.png",
     "texture:meadow_bb": "assets/kit/textures/N_Tree_Puff_S_A__meadow_bb.png",
+    "texture:meadow_db": "assets/kit/textures/N_Tree_Puff_S_A__meadow_db.png",
     "texture:meadow_e": "assets/kit/textures/N_Tree_Puff_S_A__meadow_e.png"
   },
   "timings": {
-    "build": 0.002,
-    "mesh": 0.007,
-    "bake": 0.173,
+    "build": 0.003,
+    "mesh": 0.002,
+    "bake": 0.107,
     "render": 0.0
   },
   "roblox": {

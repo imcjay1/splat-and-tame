@@ -1329,8 +1329,25 @@
   {
    "kit": "T_Rock_Cliff_32_H32_A",
    "p": [
-    -47.9,
+    -47.95,
     -3.95,
+    66.05
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "border",
+   "palette": "Meadow_A",
+   "nudge": [
+    0.05,
+    0.05,
+    0.05
+   ]
+  },
+  {
+   "kit": "T_Rock_Cliff_32_H8_A",
+   "p": [
+    -47.9,
+    27.95,
     66.1
    ],
    "yaw": 0,
@@ -1339,25 +1356,8 @@
    "palette": "Meadow_A",
    "nudge": [
     0.1,
-    0.05,
-    0.1
-   ]
-  },
-  {
-   "kit": "T_Rock_Cliff_32_H8_A",
-   "p": [
-    -48.0,
-    27.95,
-    66.0
-   ],
-   "yaw": 0,
-   "solid": false,
-   "class": "border",
-   "palette": "Meadow_A",
-   "nudge": [
-    0.0,
     -0.05,
-    0.0
+    0.1
    ]
   },
   {
@@ -1397,7 +1397,7 @@
   {
    "kit": "T_Rock_Cliff_64_H8_A",
    "p": [
-    0.05,
+    -0.05,
     28.0,
     66.05
    ],
@@ -1406,7 +1406,7 @@
    "class": "border",
    "palette": "Meadow_A",
    "nudge": [
-    0.05,
+    -0.05,
     0.0,
     0.05
    ]
@@ -1444,8 +1444,8 @@
    "kit": "T_Rock_Cliff_32_H8_A",
    "p": [
     48.0,
-    28.05,
-    66.1
+    28.0,
+    66.05
    ],
    "yaw": 0,
    "solid": false,
@@ -1453,8 +1453,8 @@
    "palette": "Meadow_A",
    "nudge": [
     0.0,
-    0.05,
-    0.1
+    0.0,
+    0.05
    ]
   },
   {
@@ -1520,7 +1520,7 @@
    "p": [
     65.0,
     0.1,
-    -23.95
+    -24.0
    ],
    "yaw": 90,
    "solid": false,
@@ -1529,7 +1529,7 @@
    "nudge": [
     0.0,
     0.1,
-    0.05
+    0.0
    ]
   },
   {
@@ -1615,7 +1615,7 @@
   {
    "kit": "T_Rock_Lip_16_A",
    "p": [
-    65.0,
+    65.05,
     0.1,
     48.05
    ],
@@ -1624,7 +1624,7 @@
    "class": "border",
    "palette": "Meadow_C",
    "nudge": [
-    0.0,
+    0.05,
     0.1,
     0.05
    ]
@@ -1644,19 +1644,14 @@
   {
    "kit": "T_Rock_Lip_8_A",
    "p": [
-    64.95,
+    65.0,
     0.0,
     60.0
    ],
    "yaw": 90,
    "solid": false,
    "class": "border",
-   "palette": "Meadow_C",
-   "nudge": [
-    -0.05,
-    0.0,
-    0.0
-   ]
+   "palette": "Meadow_C"
   }
  ],
  "collisionSlabs": [
