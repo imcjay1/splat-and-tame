@@ -734,18 +734,18 @@
   {
    "kit": "T_Rock_Lip_16_A",
    "p": [
-    -65.0,
-    10.0,
-    -23.95
+    -65.05,
+    9.95,
+    -24.05
    ],
    "yaw": 270,
    "solid": false,
    "class": "border",
    "palette": "Meadow_Eb",
    "nudge": [
-    0.0,
-    0.0,
-    0.05
+    -0.05,
+    -0.05,
+    -0.05
    ]
   },
   {
@@ -763,7 +763,7 @@
   {
    "kit": "T_Rock_Lip_8_A",
    "p": [
-    -65.0,
+    -65.05,
     10.0,
     -11.95
    ],
@@ -772,7 +772,7 @@
    "class": "border",
    "palette": "Meadow_Eb",
    "nudge": [
-    0.0,
+    -0.05,
     0.0,
     0.05
    ]
@@ -821,18 +821,18 @@
   {
    "kit": "T_Rock_Lip_16_A",
    "p": [
-    -65.0,
-    10.0,
-    48.05
+    -65.05,
+    9.95,
+    47.95
    ],
    "yaw": 270,
    "solid": false,
    "class": "border",
    "palette": "Meadow_Eb",
    "nudge": [
-    0.0,
-    0.0,
-    0.05
+    -0.05,
+    -0.05,
+    -0.05
    ]
   },
   {
@@ -850,19 +850,14 @@
   {
    "kit": "T_Rock_Lip_8_A",
    "p": [
-    -65.05,
-    9.95,
+    -65.0,
+    10.0,
     60.0
    ],
    "yaw": 270,
    "solid": false,
    "class": "border",
-   "palette": "Meadow_Eb",
-   "nudge": [
-    -0.05,
-    -0.05,
-    0.0
-   ]
+   "palette": "Meadow_Eb"
   }
  ],
  "collisionSlabs": [
