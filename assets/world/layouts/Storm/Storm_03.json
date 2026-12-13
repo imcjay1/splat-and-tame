@@ -530,165 +530,100 @@
    "class": "ground"
   },
   {
-   "kit": "T_Terrace8_Edge_Straight_A",
+   "kit": "St_BasaltCliff_32_H8_B",
    "p": [
-    -56.0,
-    -3.05,
-    -60.05
+    -48.0,
+    -3.95,
+    -66.05
    ],
    "yaw": 180,
    "solid": false,
    "class": "border",
    "nudge": [
     0.0,
-    -0.05,
-    -0.05
-   ]
-  },
-  {
-   "kit": "T_Terrace8_Edge_Straight_B",
-   "p": [
-    -40.0,
-    -3.05,
-    -60.05
-   ],
-   "yaw": 180,
-   "solid": false,
-   "class": "border",
-   "nudge": [
-    0.0,
-    -0.05,
-    -0.05
-   ]
-  },
-  {
-   "kit": "T_Terrace8_Edge_Straight_A",
-   "p": [
-    -24.0,
-    -3.0,
-    -60.0
-   ],
-   "yaw": 180,
-   "solid": false,
-   "class": "border"
-  },
-  {
-   "kit": "T_Terrace8_Edge_Straight_B",
-   "p": [
-    -16.05,
-    -2.95,
-    -60.05
-   ],
-   "yaw": 180,
-   "solid": false,
-   "class": "border",
-   "nudge": [
-    -0.05,
     0.05,
     -0.05
    ]
   },
   {
-   "kit": "T_Terrace8_Edge_Straight_A",
+   "kit": "St_BasaltCliff_16_H8_B",
    "p": [
-    16.0,
-    -3.05,
-    -60.05
+    -24.0,
+    -3.95,
+    -66.05
    ],
    "yaw": 180,
    "solid": false,
    "class": "border",
    "nudge": [
     0.0,
-    -0.05,
+    0.05,
     -0.05
    ]
   },
   {
-   "kit": "T_Terrace8_Edge_Straight_B",
-   "p": [
-    24.0,
-    -3.1,
-    -60.1
-   ],
-   "yaw": 180,
-   "solid": false,
-   "class": "border",
-   "nudge": [
-    0.0,
-    -0.1,
-    -0.1
-   ]
-  },
-  {
-   "kit": "T_Terrace8_Edge_Straight_A",
-   "p": [
-    40.0,
-    -3.05,
-    -60.0
-   ],
-   "yaw": 180,
-   "solid": false,
-   "class": "border",
-   "nudge": [
-    0.0,
-    -0.05,
-    0.0
-   ]
-  },
-  {
-   "kit": "T_Terrace8_Edge_Straight_B",
-   "p": [
-    56.0,
-    -3.05,
-    -60.0
-   ],
-   "yaw": 180,
-   "solid": false,
-   "class": "border",
-   "nudge": [
-    0.0,
-    -0.05,
-    0.0
-   ]
-  },
-  {
-   "kit": "T_Terrace8_CornerOut_A",
-   "p": [
-    -60.0,
-    -3.0,
-    -60.0
-   ],
-   "yaw": 90,
-   "solid": false,
-   "class": "border"
-  },
-  {
-   "kit": "T_Terrace8_CornerOut_A",
+   "kit": "St_BasaltCliff_8_H8_B",
    "p": [
     -12.0,
-    -3.05,
-    -60.0
+    -3.95,
+    -66.05
    ],
    "yaw": 180,
    "solid": false,
    "class": "border",
    "nudge": [
     0.0,
-    -0.05,
+    0.05,
+    -0.05
+   ]
+  },
+  {
+   "kit": "St_BasaltCliff_32_H8_B",
+   "p": [
+    24.0,
+    -3.95,
+    -66.0
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "border",
+   "nudge": [
+    0.0,
+    0.05,
     0.0
    ]
   },
   {
-   "kit": "T_Terrace8_CornerOut_A",
+   "kit": "St_BasaltCliff_16_H8_B",
    "p": [
-    12.0,
-    -3.0,
-    -60.0
+    48.0,
+    -3.95,
+    -66.05
    ],
-   "yaw": 90,
+   "yaw": 180,
    "solid": false,
-   "class": "border"
+   "class": "border",
+   "nudge": [
+    0.0,
+    0.05,
+    -0.05
+   ]
+  },
+  {
+   "kit": "St_BasaltCliff_8_H8_B",
+   "p": [
+    60.0,
+    -3.95,
+    -66.0
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "border",
+   "nudge": [
+    0.0,
+    0.05,
+    0.0
+   ]
   },
   {
    "kit": "T_Ramp_Stairs_H5_A",
@@ -919,7 +854,7 @@
     0.0,
     30.0
    ],
-   "yaw": 90,
+   "yaw": 180,
    "solid": false,
    "class": "M"
   },
@@ -941,7 +876,7 @@
     0.0,
     24.0
    ],
-   "yaw": 0,
+   "yaw": 180,
    "solid": false,
    "class": "L"
   },
@@ -952,7 +887,7 @@
     0.0,
     40.0
    ],
-   "yaw": 90,
+   "yaw": 0,
    "solid": false,
    "class": "S"
   },
@@ -963,7 +898,7 @@
     0.0,
     32.0
    ],
-   "yaw": 0,
+   "yaw": 270,
    "solid": false,
    "class": "L"
   },
@@ -985,7 +920,7 @@
     0.0,
     46.0
    ],
-   "yaw": 180,
+   "yaw": 270,
    "solid": false,
    "class": "L"
   },
@@ -1007,7 +942,7 @@
     0.0,
     -40.0
    ],
-   "yaw": 0,
+   "yaw": 180,
    "solid": false,
    "class": "M"
   },
@@ -1029,7 +964,7 @@
     0.0,
     -16.0
    ],
-   "yaw": 270,
+   "yaw": 90,
    "solid": false,
    "class": "M"
   },
@@ -1040,7 +975,7 @@
     0.0,
     40.0
    ],
-   "yaw": 180,
+   "yaw": 270,
    "solid": false,
    "class": "L"
   },
@@ -1051,7 +986,7 @@
     0.0,
     44.0
    ],
-   "yaw": 270,
+   "yaw": 180,
    "solid": false,
    "class": "M"
   },
@@ -1062,49 +997,16 @@
     0.0,
     46.0
    ],
-   "yaw": 180,
+   "yaw": 0,
    "solid": false,
    "class": "L"
   },
   {
-   "kit": "St_ChargedRockNF_A",
-   "p": [
-    -13.0,
-    0.0,
-    2.0
-   ],
-   "yaw": 270,
-   "solid": false,
-   "class": "M"
-  },
-  {
    "kit": "St_ChargedRockNF_C",
    "p": [
-    -16.0,
+    -14.0,
     0.0,
-    -19.0
-   ],
-   "yaw": 90,
-   "solid": false,
-   "class": "M"
-  },
-  {
-   "kit": "N_Rock_M_A",
-   "p": [
-    -40.0,
-    0.0,
-    4.0
-   ],
-   "yaw": 0,
-   "solid": false,
-   "class": "M"
-  },
-  {
-   "kit": "N_Rock_M_A",
-   "p": [
-    35.0,
-    0.0,
-    30.0
+    5.0
    ],
    "yaw": 180,
    "solid": false,
@@ -1113,42 +1015,31 @@
   {
    "kit": "N_Rock_M_A",
    "p": [
-    47.0,
+    -41.0,
     0.0,
-    18.0
+    -3.0
    ],
    "yaw": 180,
    "solid": false,
    "class": "M"
   },
   {
-   "kit": "N_GrassTuft_C",
+   "kit": "N_Rock_M_A",
    "p": [
-    50.0,
+    -20.0,
     0.0,
-    40.0
+    -23.0
    ],
    "yaw": 270,
    "solid": false,
    "class": "M"
   },
   {
-   "kit": "N_GrassTuft_C",
+   "kit": "N_Rock_M_A",
    "p": [
-    15.0,
+    -39.0,
     0.0,
-    11.0
-   ],
-   "yaw": 0,
-   "solid": false,
-   "class": "M"
-  },
-  {
-   "kit": "N_GrassTuft_C",
-   "p": [
-    -40.0,
-    0.0,
-    16.0
+    15.0
    ],
    "yaw": 0,
    "solid": false,
@@ -1166,13 +1057,46 @@
    "class": "M"
   },
   {
-   "kit": "N_Rock_M_A",
+   "kit": "N_GrassTuft_C",
+   "p": [
+    43.0,
+    0.0,
+    13.0
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "M"
+  },
+  {
+   "kit": "N_GrassTuft_C",
+   "p": [
+    -6.0,
+    0.0,
+    18.0
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "M"
+  },
+  {
+   "kit": "N_GrassTuft_C",
+   "p": [
+    -31.0,
+    0.0,
+    -10.0
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "M"
+  },
+  {
+   "kit": "St_ChargedRockNF_A",
    "p": [
     19.0,
     0.0,
     -49.0
    ],
-   "yaw": 270,
+   "yaw": 180,
    "solid": false,
    "class": "M"
   },
@@ -1188,6 +1112,17 @@
    "class": "M"
   },
   {
+   "kit": "St_ChargedRockNF_A",
+   "p": [
+    23.0,
+    0.0,
+    11.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "M"
+  },
+  {
    "kit": "St_CloudWisp_A",
    "p": [
     -21.0,
@@ -1199,22 +1134,11 @@
    "class": "M"
   },
   {
-   "kit": "St_ChargedRockNF_A",
+   "kit": "N_Rock_M_A",
    "p": [
-    31.0,
+    49.0,
     0.0,
-    11.0
-   ],
-   "yaw": 90,
-   "solid": false,
-   "class": "M"
-  },
-  {
-   "kit": "N_Reeds_A",
-   "p": [
-    -19.0,
-    -1.5,
-    -49.0
+    29.0
    ],
    "yaw": 270,
    "solid": false,
@@ -1225,56 +1149,28 @@
   {
    "tag": "ground",
    "c": [
-    -40.0,
+    -36.0,
     2.5,
-    -61.0
+    -60.0
    ],
    "s": [
-    48.0,
+    56.0,
     5.0,
-    6.0
+    8.0
    ],
    "note": "wall N"
   },
   {
    "tag": "ground",
    "c": [
-    -16.0,
+    36.0,
     2.5,
-    -61.0
+    -60.0
    ],
    "s": [
-    16.0,
+    56.0,
     5.0,
-    6.0
-   ],
-   "note": "wall N"
-  },
-  {
-   "tag": "ground",
-   "c": [
-    16.0,
-    2.5,
-    -61.0
-   ],
-   "s": [
-    16.0,
-    5.0,
-    6.0
-   ],
-   "note": "wall N"
-  },
-  {
-   "tag": "ground",
-   "c": [
-    40.0,
-    2.5,
-    -61.0
-   ],
-   "s": [
-    48.0,
-    5.0,
-    6.0
+    8.0
    ],
    "note": "wall N"
   },
@@ -1435,9 +1331,23 @@
   {
    "tag": "prop",
    "c": [
-    -40.0,
+    -41.0,
     2.5,
-    4.0
+    -3.0
+   ],
+   "s": [
+    5.6,
+    5.0,
+    5.6
+   ],
+   "note": "N_Rock_M_C"
+  },
+  {
+   "tag": "prop",
+   "c": [
+    -20.0,
+    2.5,
+    -23.0
    ],
    "s": [
     5.6,
@@ -1449,23 +1359,9 @@
   {
    "tag": "prop",
    "c": [
-    35.0,
+    -39.0,
     2.5,
-    30.0
-   ],
-   "s": [
-    5.6,
-    5.0,
-    5.6
-   ],
-   "note": "N_Rock_M_A"
-  },
-  {
-   "tag": "prop",
-   "c": [
-    47.0,
-    2.5,
-    18.0
+    15.0
    ],
    "s": [
     5.6,
