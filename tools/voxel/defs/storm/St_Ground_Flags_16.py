@@ -9,7 +9,7 @@ META = {
     "name": "St_Ground_Flags_16", "category": "tile", "tags": ["terrain", "ground", "walkable", "tileable"], "island": "storm",
     "islands": ["storm_a", "storm_ab", "storm_b", "storm_bb", "storm_c", "storm_cb", "storm_d", "storm_db", "storm_e", "storm_eb"],
     "size": (32, 9, 32), "ground_y": 8, "closed": ["+x", "-x", "+z", "-z"], "preview_tile": (3, 3),
-    "budget": 600, "variants": {"A": {"bumps": 0, "seed": 1}, "B": {"bumps": 2, "seed": 2}, "C": {"bumps": 3, "seed": 3}},
+    "budget": 600, "variants": {"A": {"bumps": 0, "seed": 1}, "B": {"bumps": 2, "seed": 2}, "C": {"bumps": 3, "seed": 3}, "D": {"bumps": 0, "seed": 4}},
 }
 
 

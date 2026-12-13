@@ -9,7 +9,7 @@
   "tier": "S",
   "texture": "unique",
   "textureReason": "area atlas costs over 1.5x the triangles",
-  "sharedTris": 580,
+  "sharedTris": 714,
   "tags": [
     "terrain",
     "ground",
@@ -69,6 +69,8 @@
   "overBudget": false,
   "voxelCount": 32768,
   "roles": [
+    "flower_a",
+    "flower_b",
     "grass",
     "grass.light",
     "grass.shade",
@@ -118,23 +120,23 @@
   "collisionMode": "kit",
   "collisionLimit": 12,
   "geometryHash": "1dee94eb231646fd",
-  "glbHash": "382f57903f865bad",
+  "glbHash": "87cf5270940d4d65",
   "textureHash": {
-    "meadow": "72c7f4e086743015",
-    "candy": "1e267ad970ceafc0",
-    "crystal": "1086bc9c7bcf564c",
-    "storm": "05fbb9230005f235",
-    "hub": "76eeb3c6a731de5a",
-    "meadow_a": "b6cb4a05579c63be",
-    "meadow_ab": "f7ae754560a7c4db",
-    "meadow_b": "8df8f3cc9d55ca76",
-    "meadow_bb": "90d91f377443dcc0",
-    "meadow_c": "33254934a5d07da4",
-    "meadow_cb": "3a48339263b3f65c",
-    "meadow_d": "1e3cda53201dfafe",
-    "meadow_db": "46e3034ad34b9a94",
-    "meadow_e": "237f4968d458c879",
-    "meadow_eb": "a16236c07be0bfbf"
+    "meadow": "9fd7815975022201",
+    "candy": "356c20ebb1738e27",
+    "crystal": "8f473d076b366cb6",
+    "storm": "e0321be1ce281e82",
+    "hub": "32827a66b41da3ce",
+    "meadow_a": "7a3dd5f6fa378c01",
+    "meadow_ab": "786b8c061f690365",
+    "meadow_b": "9dc4b7e6f5038940",
+    "meadow_bb": "be0a5a6b387a63fa",
+    "meadow_c": "3716c8a9649bd88c",
+    "meadow_cb": "911b36079a7db1dd",
+    "meadow_d": "fd1fe1e1442e1e1a",
+    "meadow_db": "384518011b380636",
+    "meadow_e": "2663f262eb1e2892",
+    "meadow_eb": "fd2b16d53d1b5fa0"
   },
   "spec": {},
   "sockets": null,
@@ -157,9 +159,9 @@
     "texture:meadow_eb": "assets/kit/textures/T_Ground_Flat_32_D__meadow_eb.png"
   },
   "timings": {
-    "build": 0.003,
-    "mesh": 0.032,
-    "bake": 1.853,
-    "render": 2.179
+    "build": 0.046,
+    "mesh": 0.057,
+    "bake": 2.787,
+    "render": 2.419
   }
 }

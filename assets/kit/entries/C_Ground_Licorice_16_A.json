@@ -9,7 +9,7 @@
   "tier": "S",
   "texture": "unique",
   "textureReason": "area atlas costs over 1.5x the triangles",
-  "sharedTris": 568,
+  "sharedTris": 580,
   "tags": [
     "candy",
     "ground",
@@ -113,18 +113,18 @@
   "collisionMode": "kit",
   "collisionLimit": 12,
   "geometryHash": "719dc67ffec44ad0",
-  "glbHash": "d984bbfd0ad93104",
+  "glbHash": "8a35c7c4c3af3c7a",
   "textureHash": {
-    "candy_a": "2814777c07063580",
-    "candy_ab": "2932383b9df7af3e",
-    "candy_b": "9eb1fd10321bf94c",
-    "candy_bb": "72b502ef8a547581",
-    "candy_c": "010375589b850eb1",
-    "candy_cb": "0346f72d641fa16a",
-    "candy_d": "481ff8f7529bb44b",
-    "candy_db": "69d647c441302d57",
-    "candy_e": "be5ee3578945c26f",
-    "candy_eb": "e0c532930e31a12c"
+    "candy_a": "42a278e0f15bac63",
+    "candy_ab": "18adb93da2a4d1e5",
+    "candy_b": "f2f37d138c3bc042",
+    "candy_bb": "fd1731cb6e5214cb",
+    "candy_c": "876095b2b1e4fe0e",
+    "candy_cb": "2cff5861e16ad85d",
+    "candy_d": "3425d387cf9d82f0",
+    "candy_db": "b76bc0eed9e874a7",
+    "candy_e": "01d0168f952adbd4",
+    "candy_eb": "a07671a493dcaa43"
   },
   "spec": {},
   "sockets": null,
@@ -142,9 +142,9 @@
     "texture:candy_eb": "assets/kit/textures/C_Ground_Licorice_16_A__candy_eb.png"
   },
   "timings": {
-    "build": 0.005,
-    "mesh": 0.003,
-    "bake": 0.089,
+    "build": 0.042,
+    "mesh": 0.023,
+    "bake": 0.396,
     "render": 0.0
   }
 }
