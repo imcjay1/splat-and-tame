@@ -108,7 +108,8 @@ t.test("combat: Config.Combat is the one source of creature hp, and the design's
 	t.ok(a.attackSeconds > 1 / 2.5, "a pet attacks less often than the starting blaster fires")
 	t.ok(string.find(errorsWith(function(c) c.PetPower.attack.attackSeconds = 1 end), "combat limit", 1, true))
 	-- every combat stat the tree feeds through registerStatProvider is one the pipeline has, or is listed as pending
-	local direct = { PaintDamage = true, FireRate = true, Range = true, CritChance = true, CritDamage = true }
+	local direct = { PaintDamage = true, FireRate = true, Range = true, CritChance = true, CritDamage = true,
+		TamePower = true, AlphaDamage = true, Splash = true } -- the last three are per-target keys since combat/feel4b
 	local pending = {}
 	for _, s in C.StatTree.pendingCombatStats do
 		pending[s] = true
