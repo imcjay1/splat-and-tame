@@ -136,6 +136,10 @@ RetentionCopy.streak = {
 	next = "Next bonus at {days} days: +{coins} coins, +{hours}h away",
 	top = "Top streak bonus: +{coins} coins, +{hours}h away",
 	active = "Streak bonus: +{coins} coins, +{hours}h away",
+	-- moments on a claim (Engine sends StreakChanged on the server; the client sees it in state.daily)
+	kept = "Streak {n} days. Keep it going",
+	keptGrace = "Streak saved. You missed a day, so it used your grace day. {n} days",
+	tier = "{days}-day streak bonus: +{coins} coins, +{hours}h away",
 }
 
 return RetentionCopy

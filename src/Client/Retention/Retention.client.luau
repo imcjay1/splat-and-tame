@@ -503,6 +503,48 @@ local function lockStand(model: Instance)
 	end)
 end
 
+------------------------------------------------------------------------ daily streak moments
+-- Engine emits StreakChanged on the server only; the claim lands in state.daily (streak, graceDay). A rise in the
+-- streak is a kept streak (a toast, and a "grace day used" line when graceDay is today); crossing a
+-- Retention.streak tier adds the tier toast. The Daily button pops and glows either way.
+local lastStreak: number? = nil
+local function checkStreak(s: any)
+	local daily = s.daily
+	if type(daily) ~= "table" then
+		return
+	end
+	local streak = daily.streak or 0
+	local before = lastStreak
+	lastStreak = streak
+	if before == nil or streak <= before then
+		return -- first look this session, or a reset: no moment
+	end
+	local today = math.floor(os.time() / 86400)
+	local grace = (daily.graceDay or 0) == today
+	Audio.play("goalDone", 0.6)
+	Notify.text("streakKept", render(if grace then RC.streak.keptGrace else RC.streak.kept, { n = streak }), "good", 3.5)
+	local beforeTier, afterTier = nil, nil
+	for _, t in Ret.streak.tiers do
+		if before >= t.days then
+			beforeTier = t
+		end
+		if streak >= t.days then
+			afterTier = t
+		end
+	end
+	if afterTier and afterTier ~= beforeTier then
+		task.delay(0.8, function()
+			Audio.play("petLevelUp", 0.6)
+			Notify.text("streakTier", render(RC.streak.tier, { days = afterTier.days, coins = Format.percent(afterTier.coins), hours = afterTier.offlineCapHours }), "good", 4.5)
+			Motion.confetti(screenCentre() - Vector2.new(0, 140), 20, { Theme.grad.gold.top, Theme.colours.coin, Theme.colours.white })
+		end)
+	end
+	local slot = HudSlots.get("daily")
+	if slot then
+		slot.pulse(if afterTier and afterTier ~= beforeTier then 5 else 3)
+	end
+end
+
 ------------------------------------------------------------------------ locks before the first push
 -- Until the server's Unlock_ attribute arrives, derive the lock from the same rule it uses (Config.Unlocks on the
 -- client state); with no state yet, locked. A missing attribute never reads as open (review #5).
@@ -542,6 +584,7 @@ task.spawn(function()
 			return
 		end
 		checkMilestones(s)
+		checkStreak(s)
 		checkAway(s)
 		refreshGoalChip()
 	end
