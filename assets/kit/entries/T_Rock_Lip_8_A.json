@@ -9,7 +9,7 @@
   "tier": "S",
   "texture": "shared",
   "textureReason": "META['texture']",
-  "sharedTris": 118,
+  "sharedTris": 72,
   "tags": [
     "terrain",
     "rim",
@@ -35,7 +35,10 @@
     "meadow_ab",
     "meadow_b",
     "meadow_bb",
+    "meadow_c",
     "meadow_cb",
+    "meadow_d",
+    "meadow_db",
     "meadow_e",
     "meadow_eb"
   ],
@@ -43,30 +46,30 @@
   "voxels": [
     16,
     12,
-    12
+    20
   ],
-  "span": 16,
+  "span": 20,
   "footprintStuds": [
     8.0,
     6.0,
-    6.0
+    10.0
   ],
   "meshSizeStuds": [
     8.0,
     4.0,
-    6.0
+    7.0
   ],
   "pivotOffset": [
     -0.0,
     -4.0,
-    -0.0
+    0.5
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 118,
+  "tris": 72,
   "budget": 600,
   "overBudget": false,
-  "voxelCount": 452,
+  "voxelCount": 596,
   "roles": [
     "grass",
     "grass.shade"
@@ -81,18 +84,18 @@
       "name": "T_Rock_Lip_8_A",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 118,
+      "tris": 72,
       "transparency": 0.0,
       "role": null,
       "size": [
         8.0,
         4.0,
-        6.0
+        7.0
       ],
       "centre": [
         0.0,
         4.0,
-        0.0
+        -0.5
       ],
       "colour": null
     }
@@ -100,8 +103,8 @@
   "collision": [],
   "collisionMode": "none",
   "collisionLimit": 12,
-  "geometryHash": "064233154e6cc2da",
-  "glbHash": "0f5c96a8456f537d",
+  "geometryHash": "dd530368848703b1",
+  "glbHash": "912bdd4ed0d4f57b",
   "textureHash": {},
   "spec": {},
   "sockets": null,

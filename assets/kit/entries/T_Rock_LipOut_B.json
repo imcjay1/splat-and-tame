@@ -9,7 +9,7 @@
   "tier": "S",
   "texture": "shared",
   "textureReason": "META['texture']",
-  "sharedTris": 710,
+  "sharedTris": 736,
   "tags": [
     "terrain",
     "rim",
@@ -46,21 +46,21 @@
     24.0
   ],
   "meshSizeStuds": [
-    22.0,
+    23.0,
     4.0,
-    22.0
+    23.0
   ],
   "pivotOffset": [
-    -1.0,
+    -0.5,
     -4.0,
-    -1.0
+    -0.5
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 710,
+  "tris": 736,
   "budget": 1700,
   "overBudget": false,
-  "voxelCount": 1832,
+  "voxelCount": 2256,
   "roles": [
     "grass",
     "grass.shade"
@@ -75,18 +75,18 @@
       "name": "T_Rock_LipOut_B",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 710,
+      "tris": 736,
       "transparency": 0.0,
       "role": null,
       "size": [
-        22.0,
+        23.0,
         4.0,
-        22.0
+        23.0
       ],
       "centre": [
-        1.0,
+        0.5,
         4.0,
-        1.0
+        0.5
       ],
       "colour": null
     }
@@ -94,8 +94,8 @@
   "collision": [],
   "collisionMode": "none",
   "collisionLimit": 12,
-  "geometryHash": "4318c2ad607f2efb",
-  "glbHash": "0cdc6bd91e592255",
+  "geometryHash": "1ebb7efe79e1f263",
+  "glbHash": "f7163320a517b2fc",
   "textureHash": {},
   "spec": {},
   "sockets": null,

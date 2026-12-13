@@ -9,7 +9,7 @@
   "tier": "T",
   "texture": "shared",
   "textureReason": "META['texture']",
-  "sharedTris": 244,
+  "sharedTris": 192,
   "tags": [
     "terrain",
     "cliff",
@@ -25,8 +25,7 @@
     "candy_e",
     "crystal_db",
     "crystal_e",
-    "meadow_db",
-    "meadow_e"
+    "meadow_a"
   ],
   "voxelSize": 1.0,
   "voxels": [
@@ -52,17 +51,16 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 244,
+  "tris": 192,
   "budget": 1150,
   "overBudget": false,
-  "voxelCount": 1148,
+  "voxelCount": 1172,
   "roles": [
     "grass",
-    "leaf.shade",
     "rock.dark",
+    "rock.light",
     "soil",
-    "stone",
-    "stone.light"
+    "stone"
   ],
   "atlas": {
     "width": 1024,
@@ -74,7 +72,7 @@
       "name": "T_Rock_Cliff_8_H16_B",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 244,
+      "tris": 192,
       "transparency": 0.0,
       "role": null,
       "size": [
@@ -93,8 +91,8 @@
   "collision": [],
   "collisionMode": "none",
   "collisionLimit": 12,
-  "geometryHash": "a9718226e54116b5",
-  "glbHash": "946158be38f4c473",
+  "geometryHash": "19c59313f90bcd4f",
+  "glbHash": "b2dd729f205595f0",
   "textureHash": {},
   "spec": {},
   "sockets": null,
@@ -102,8 +100,8 @@
     "glb": "assets/kit/meshes/T_Rock_Cliff_8_H16_B.glb"
   },
   "timings": {
-    "build": 0.001,
-    "mesh": 0.001,
+    "build": 0.002,
+    "mesh": 0.009,
     "bake": 0.0,
     "render": 0.0
   }

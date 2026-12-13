@@ -990,19 +990,14 @@
   {
    "kit": "T_Rock_LipOut_A",
    "p": [
-    59.95,
+    60.0,
     -1.0,
-    36.05
+    36.0
    ],
    "yaw": 270,
    "solid": false,
    "class": "border",
-   "riser": true,
-   "nudge": [
-    -0.05,
-    0.0,
-    0.05
-   ]
+   "riser": true
   },
   {
    "kit": "T_Rock_Cliff_16_H8_A",
@@ -1024,18 +1019,18 @@
   {
    "kit": "T_Rock_Lip_16_A",
    "p": [
-    63.0,
+    62.95,
     -1.1,
-    56.0
+    55.95
    ],
    "yaw": 270,
    "solid": false,
    "class": "border",
    "riser": true,
    "nudge": [
-    0.0,
+    -0.05,
     -0.1,
-    0.0
+    -0.05
    ]
   },
   {

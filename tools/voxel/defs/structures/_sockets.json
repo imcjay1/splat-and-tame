@@ -166,12 +166,38 @@
   "gateGapFront": {
    "widthStuds": 8,
    "centreX": 0
+  },
+  "plateFront": {
+   "face": "Front",
+   "sizeStuds": [
+    7,
+    2.2
+   ],
+   "centreStuds": [
+    0,
+    8.25,
+    -14
+   ],
+   "note": "gate lintel sign plate (2.5 studs tall), flush with the front bounding face; the plot sign SurfaceGui (BoardText.SOCKETS.plot)"
   }
  },
  "P_PenFence_A_Lite": {
   "gateGapFront": {
    "widthStuds": 8,
    "centreX": 0
+  },
+  "plateFront": {
+   "face": "Front",
+   "sizeStuds": [
+    7,
+    2.2
+   ],
+   "centreStuds": [
+    0,
+    8.25,
+    -14
+   ],
+   "note": "gate lintel sign plate (2.5 studs tall), flush with the front bounding face; the plot sign SurfaceGui (BoardText.SOCKETS.plot)"
   }
  },
  "B_Bridge_16_A": {
