@@ -56485,7 +56485,7 @@
         -320.125
       ],
       "groundY": null,
-      "tris": 17160,
+      "tris": 17106,
       "parts": [
         {
           "name": "FarLod_Meadow",
@@ -68703,6 +68703,8 @@
         "crystal": null,
         "storm": null,
         "meadow_a": "81250991838588",
+        "meadow_c": null,
+        "meadow_cb": null,
         "meadow_db": null,
         "meadow_eb": "84478030021304"
       },
@@ -68713,6 +68715,8 @@
         "crystal",
         "storm",
         "meadow_a",
+        "meadow_c",
+        "meadow_cb",
         "meadow_db",
         "meadow_eb"
       ],
@@ -68834,6 +68838,8 @@
         "crystal": null,
         "storm": null,
         "meadow_a": null,
+        "meadow_c": null,
+        "meadow_cb": null,
         "meadow_db": null
       },
       "variants": [
@@ -68843,6 +68849,8 @@
         "crystal",
         "storm",
         "meadow_a",
+        "meadow_c",
+        "meadow_cb",
         "meadow_db"
       ],
       "voxelSize": 0.5,
@@ -69285,6 +69293,7 @@
         "meadow_a": "99006586432752",
         "meadow_ab": "135446644755393",
         "meadow_b": "88458872526979",
+        "meadow_bb": null,
         "meadow_c": "138933510811694",
         "meadow_cb": "89293798473263",
         "meadow_db": "82153072739019"
@@ -69298,6 +69307,7 @@
         "meadow_a",
         "meadow_ab",
         "meadow_b",
+        "meadow_bb",
         "meadow_c",
         "meadow_cb",
         "meadow_db"
@@ -145243,7 +145253,8 @@
         "meadow_c": null,
         "meadow_d": null,
         "meadow_db": null,
-        "meadow_e": null
+        "meadow_e": null,
+        "meadow_eb": null
       },
       "variants": [
         "meadow",
@@ -145256,7 +145267,8 @@
         "meadow_c",
         "meadow_d",
         "meadow_db",
-        "meadow_e"
+        "meadow_e",
+        "meadow_eb"
       ],
       "voxelSize": 0.5,
       "voxels": [
@@ -161896,6 +161908,7 @@
         "hub",
         "meadow_a",
         "meadow_ab",
+        "meadow_bb",
         "meadow_cb",
         "meadow_d",
         "meadow_e",
