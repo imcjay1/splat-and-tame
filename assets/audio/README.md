@@ -45,6 +45,8 @@ Sound keys for Splat and Tame. `sounds.json` maps each key to `rbxassetid://<id>
 | thunder | 9120018172 | Thunder Distant Boom Thud Rapid Hits 20 (same asset as skyRumble) | ProSoundEffects | 4.5 s | 0.95x speed and trimmed to 0.85; one strike per 4 s at most, so it does not need its own asset. |
 | rainLoop | 9112854469 | Rain On Water 1 (SFX) | ProSoundEffects | 61 s | Outdoor rain on water, loop. Storm island only, volume 0.25. Loaded in Studio. |
 | flockSparkle | 9120750073 | Wind Chimes 3 (SFX) | ProSoundEffects | 41 s | Glass and ceramic clinks, loop under the Golden Flock at 0.2. Loaded in Studio. |
+| chestOpen | 9116421639 | Magic Transformation 8 (SFX) | ProSoundEffects | 1.5 s (measured in Studio) | Cartoon category, short shimmering boinks with a fluttering decay: a sparkly chest reveal. Unheard. |
+| petLevelUp | 9116424101 | Magic Transformation 36 (SFX) | ProSoundEffects | 1.5 s (measured in Studio) | Same family as chestOpen (a different take), bright and bouncy for a level-up. Unheard; if the two sound too alike, swap petLevelUp for another Magic Transformation take. |
 | **Music** | | | | | |
 | musicMeadow | 1839993539 | Happy Daze (b) | APMOfficial | 141 s | Easy, happy-go-lucky folk with acoustic guitar: sunny meadow. |
 | musicCandy | 1842373862 | A Little Mischief | APMOfficial | 194 s | 'Bouncy, playful theme' from a children's album: sweets and mischief. |
@@ -52,6 +54,7 @@ Sound keys for Splat and Tame. `sounds.json` maps each key to `rbxassetid://<id>
 | musicStorm | 9039705206 | Flashing Sparks - No Strings | APMOfficial | 90 s or more (search filter; no listed duration) | Electric title for the Storm island; the no-strings mix should be lighter. |
 
 ## To source
+- **bounceBoing** (still empty; falls back to bubbleLaunch): a cartoon spring boing under 1 s from Roblox, APMOfficial or ProSoundEffects. Nothing suitable found in search_asset. Suggestion from a creator not on the list, not used: RBLXEssentials "SS_rubberduck_variety_spring_02_b3f15606" (111237552536869, free, 1.3 s, too long and creator not accepted).
 Both are loops, so the clip must be seamless (no click or level change at the seam). Roblox-owned, APMOfficial or ProSoundEffects only. Put the id in `Sounds.ids` and `sounds.json` (same change) and add a row above; nothing else needs touching, because `Audio.loop` already handles them and is a silent no-op while the id is "".
 
 - **rainLoop** (Thunderhead rain bed, played at 0.25 with a 1.5 s fade): 10 s or longer, steady medium rain on foliage or a roof with no thunder, no voices, no dog or car in it, soft enough to sit under music. Search: "rain loop", "rain medium steady", "rain ambience", "light rain on leaves", "rain on roof loop". Avoid anything labelled "storm" (it has thunder in it) or "heavy rain" (too loud and harsh at phone speakers).
