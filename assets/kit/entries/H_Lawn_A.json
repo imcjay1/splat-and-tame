@@ -1,0 +1,118 @@
+{
+  "name": "H_Lawn_A",
+  "kitId": "H_Lawn_A",
+  "def": "tools/voxel/defs/hub/H_Lawn.py",
+  "variant": "A",
+  "group": "hub",
+  "category": "terrain",
+  "example": false,
+  "tier": "T",
+  "texture": "unique",
+  "textureReason": "area atlas costs over 1.5x the triangles",
+  "sharedTris": 490,
+  "tags": [
+    "hub",
+    "walkable",
+    "terrain",
+    "tileable"
+  ],
+  "solid": false,
+  "island": "hub",
+  "palettes": [
+    "hub"
+  ],
+  "voxelSize": 1.0,
+  "voxels": [
+    96,
+    4,
+    96
+  ],
+  "span": 96,
+  "footprintStuds": [
+    96.0,
+    4.0,
+    96.0
+  ],
+  "meshSizeStuds": [
+    96.0,
+    4.0,
+    96.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -2.0,
+    -0.0
+  ],
+  "groundY": 4.0,
+  "closedSides": [],
+  "tris": 12,
+  "budget": 1600,
+  "overBudget": false,
+  "voxelCount": 36864,
+  "roles": [
+    "grass",
+    "grass.light",
+    "grass.shade",
+    "soil"
+  ],
+  "atlas": {
+    "width": 1024,
+    "height": 512,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "H_Lawn_A",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 12,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        96.0,
+        4.0,
+        96.0
+      ],
+      "centre": [
+        0.0,
+        2.0,
+        0.0
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [
+    {
+      "c": [
+        0.0,
+        2.0,
+        0.0
+      ],
+      "s": [
+        96.0,
+        4.0,
+        96.0
+      ]
+    }
+  ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
+  "geometryHash": "5758ae8d22acd65f",
+  "glbHash": "4fe8e79159f140ea",
+  "textureHash": {
+    "hub": "f0e615ed1ea96766"
+  },
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/H_Lawn_A.glb",
+    "texture:hub": "assets/kit/textures/H_Lawn_A__hub.png",
+    "preview:hub": "assets/kit/previews/H_Lawn_A__hub.png"
+  },
+  "timings": {
+    "build": 0.05,
+    "mesh": 0.012,
+    "bake": 0.059,
+    "render": 0.39
+  }
+}
