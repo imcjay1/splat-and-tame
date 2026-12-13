@@ -2207,150 +2207,134 @@
    ]
   },
   {
-   "kit": "T_Rock_Core_Corner_A",
-   "p": [
-    127.95,
-    -186.0,
-    127.95
-   ],
-   "yaw": 180,
-   "solid": false,
-   "role": "underside",
-   "nudge": [
-    -0.05,
-    0.0,
-    -0.05
-   ]
-  },
-  {
-   "kit": "T_Rock_Core_EdgeA_C",
-   "p": [
-    128.0,
-    -198.0,
-    255.95
-   ],
-   "yaw": 180,
-   "solid": false,
-   "role": "underside",
-   "nudge": [
-    0.0,
-    0.0,
-    -0.05
-   ]
-  },
-  {
-   "kit": "T_Rock_Core_EdgeB_B",
-   "p": [
-    128.0,
-    -198.0,
-    383.95
-   ],
-   "yaw": 270,
-   "solid": false,
-   "role": "underside",
-   "nudge": [
-    0.0,
-    0.0,
-    -0.05
-   ]
-  },
-  {
-   "kit": "T_Rock_Core_Corner_A",
+   "kit": "T_Rock_Belly_Storm_R0C0",
    "p": [
     128.05,
-    -186.0,
-    511.95
+    -246.0,
+    128.05
    ],
-   "yaw": 270,
+   "yaw": 0,
    "solid": false,
    "role": "underside",
    "nudge": [
     0.05,
     0.0,
-    -0.05
+    0.05
    ]
   },
   {
-   "kit": "T_Rock_Core_EdgeB_C",
+   "kit": "T_Rock_Belly_Storm_R0C1",
    "p": [
-    256,
-    -198.0,
+    256.0,
+    -245.95,
+    128.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "role": "underside",
+   "nudge": [
+    0.0,
+    0.05,
+    0.0
+   ]
+  },
+  {
+   "kit": "T_Rock_Belly_Storm_R0C2",
+   "p": [
+    384,
+    -246.0,
     128
    ],
-   "yaw": 180,
+   "yaw": 0,
    "solid": false,
    "role": "underside"
   },
   {
-   "kit": "T_Rock_Core_Centre_B",
+   "kit": "T_Rock_Belly_Storm_R0C3",
+   "p": [
+    511.95,
+    -245.95,
+    128.05
+   ],
+   "yaw": 0,
+   "solid": false,
+   "role": "underside",
+   "nudge": [
+    -0.05,
+    0.05,
+    0.05
+   ]
+  },
+  {
+   "kit": "T_Rock_Belly_Storm_R1C0",
+   "p": [
+    128.0,
+    -245.95,
+    256.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "role": "underside",
+   "nudge": [
+    0.0,
+    0.05,
+    0.0
+   ]
+  },
+  {
+   "kit": "T_Rock_Belly_Storm_R1C1",
    "p": [
     256,
-    -222.0,
+    -246.0,
     256
    ],
-   "yaw": 180,
+   "yaw": 0,
    "solid": false,
    "role": "underside"
   },
   {
-   "kit": "T_Rock_Core_Centre_A",
+   "kit": "T_Rock_Belly_Storm_R1C2",
+   "p": [
+    384,
+    -246.0,
+    256
+   ],
+   "yaw": 0,
+   "solid": false,
+   "role": "underside"
+  },
+  {
+   "kit": "T_Rock_Belly_Storm_R1C3",
+   "p": [
+    512.0,
+    -245.9,
+    256.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "role": "underside",
+   "nudge": [
+    0.0,
+    0.1,
+    0.0
+   ]
+  },
+  {
+   "kit": "T_Rock_Belly_Storm_R2C0",
+   "p": [
+    128,
+    -246.0,
+    384
+   ],
+   "yaw": 0,
+   "solid": false,
+   "role": "underside"
+  },
+  {
+   "kit": "T_Rock_Belly_Storm_R2C1",
    "p": [
     256,
-    -222.0,
-    384
-   ],
-   "yaw": 270,
-   "solid": false,
-   "role": "underside"
-  },
-  {
-   "kit": "T_Rock_Core_EdgeA_C",
-   "p": [
-    255.95,
-    -197.95,
-    512.0
-   ],
-   "yaw": 270,
-   "solid": false,
-   "role": "underside",
-   "nudge": [
-    -0.05,
-    0.05,
-    0.0
-   ]
-  },
-  {
-   "kit": "T_Rock_Core_EdgeA_B",
-   "p": [
-    383.95,
-    -197.95,
-    127.95
-   ],
-   "yaw": 90,
-   "solid": false,
-   "role": "underside",
-   "nudge": [
-    -0.05,
-    0.05,
-    -0.05
-   ]
-  },
-  {
-   "kit": "T_Rock_Core_Centre_A",
-   "p": [
-    384,
-    -222.0,
-    256
-   ],
-   "yaw": 90,
-   "solid": false,
-   "role": "underside"
-  },
-  {
-   "kit": "T_Rock_Core_Centre_C",
-   "p": [
-    384,
-    -222.0,
+    -246.0,
     384
    ],
    "yaw": 0,
@@ -2358,258 +2342,98 @@
    "role": "underside"
   },
   {
-   "kit": "T_Rock_Core_EdgeB_B",
+   "kit": "T_Rock_Belly_Storm_R2C2",
    "p": [
-    383.95,
-    -198.0,
+    384,
+    -246.0,
+    384
+   ],
+   "yaw": 0,
+   "solid": false,
+   "role": "underside"
+  },
+  {
+   "kit": "T_Rock_Belly_Storm_R2C3",
+   "p": [
+    512,
+    -246.0,
+    384
+   ],
+   "yaw": 0,
+   "solid": false,
+   "role": "underside"
+  },
+  {
+   "kit": "T_Rock_Belly_Storm_R3C0",
+   "p": [
+    128.05,
+    -245.95,
+    511.95
+   ],
+   "yaw": 0,
+   "solid": false,
+   "role": "underside",
+   "nudge": [
+    0.05,
+    0.05,
+    -0.05
+   ]
+  },
+  {
+   "kit": "T_Rock_Belly_Storm_R3C1",
+   "p": [
+    256.0,
+    -245.9,
     512.0
    ],
    "yaw": 0,
    "solid": false,
    "role": "underside",
    "nudge": [
-    -0.05,
     0.0,
+    0.1,
     0.0
    ]
   },
   {
-   "kit": "T_Rock_Core_Corner_A",
+   "kit": "T_Rock_Belly_Storm_R3C2",
    "p": [
-    512.0,
-    -186.0,
-    127.95
-   ],
-   "yaw": 90,
-   "solid": false,
-   "role": "underside",
-   "nudge": [
-    0.0,
-    0.0,
-    -0.05
-   ]
-  },
-  {
-   "kit": "T_Rock_Core_EdgeB_C",
-   "p": [
-    512.0,
-    -198.0,
-    255.95
-   ],
-   "yaw": 90,
-   "solid": false,
-   "role": "underside",
-   "nudge": [
-    0.0,
-    0.0,
-    -0.05
-   ]
-  },
-  {
-   "kit": "T_Rock_Core_EdgeA_B",
-   "p": [
-    512.0,
-    -198.0,
-    384.05
-   ],
-   "yaw": 0,
-   "solid": false,
-   "role": "underside",
-   "nudge": [
-    0.0,
-    0.0,
-    0.05
-   ]
-  },
-  {
-   "kit": "T_Rock_Core_Corner_A",
-   "p": [
-    512.0,
-    -186.0,
-    512.05
-   ],
-   "yaw": 0,
-   "solid": false,
-   "role": "underside",
-   "nudge": [
-    0.0,
-    0.0,
-    0.05
-   ]
-  },
-  {
-   "kit": "T_Rock_Mass_L_A",
-   "p": [
-    182.0,
-    -211.95,
-    230.0
-   ],
-   "yaw": 180,
-   "solid": false,
-   "role": "underside",
-   "nudge": [
-    0.0,
-    0.05,
-    0.0
-   ]
-  },
-  {
-   "kit": "T_Rock_Mass_M_B",
-   "p": [
-    337,
-    -200.5,
-    466
+    384,
+    -246.0,
+    512
    ],
    "yaw": 0,
    "solid": false,
    "role": "underside"
   },
   {
-   "kit": "T_Rock_Pinnacle_XL_A",
+   "kit": "T_Rock_Belly_Storm_R3C3",
    "p": [
-    239,
-    -257.0,
-    349
-   ],
-   "yaw": 90,
-   "solid": false,
-   "role": "underside"
-  },
-  {
-   "kit": "T_Rock_Pinnacle_L_B",
-   "p": [
-    419.05,
-    -214.5,
-    258.05
-   ],
-   "yaw": 180,
-   "solid": false,
-   "role": "underside",
-   "nudge": [
-    0.05,
-    0.0,
-    0.05
-   ]
-  },
-  {
-   "kit": "T_Rock_Pinnacle_L_C",
-   "p": [
-    266.05,
-    -226.5,
-    252.05
-   ],
-   "yaw": 90,
-   "solid": false,
-   "role": "underside",
-   "nudge": [
-    0.05,
-    0.0,
-    0.05
-   ]
-  },
-  {
-   "kit": "T_Rock_Stalactites_S_A",
-   "p": [
-    484.95,
-    -137.5,
-    361.95
+    511.9,
+    -245.95,
+    511.9
    ],
    "yaw": 0,
-   "solid": false,
-   "role": "underside",
-   "nudge": [
-    -0.05,
-    0.0,
-    -0.05
-   ]
-  },
-  {
-   "kit": "T_Rock_Stalactites_S_C",
-   "p": [
-    379.05,
-    -143.5,
-    218.0
-   ],
-   "yaw": 90,
-   "solid": false,
-   "role": "underside",
-   "nudge": [
-    0.05,
-    0.0,
-    0.0
-   ]
-  },
-  {
-   "kit": "T_Rock_Stalactites_S_A",
-   "p": [
-    268.05,
-    -137.5,
-    443.95
-   ],
-   "yaw": 180,
-   "solid": false,
-   "role": "underside",
-   "nudge": [
-    0.05,
-    0.0,
-    -0.05
-   ]
-  },
-  {
-   "kit": "T_Rock_Stalactites_S_A",
-   "p": [
-    127.05,
-    -72.5,
-    112.0
-   ],
-   "yaw": 180,
-   "solid": false,
-   "role": "underside",
-   "nudge": [
-    0.05,
-    0.0,
-    0.0
-   ]
-  },
-  {
-   "kit": "T_Rock_Stalactites_S_A",
-   "p": [
-    562.9,
-    -26.0,
-    619.95
-   ],
-   "yaw": 270,
    "solid": false,
    "role": "underside",
    "nudge": [
     -0.1,
-    0.0,
-    -0.05
+    0.05,
+    -0.1
    ]
-  },
-  {
-   "kit": "T_Rock_Stalactites_S_A",
-   "p": [
-    20,
-    -37.0,
-    300
-   ],
-   "yaw": 0,
-   "solid": false,
-   "role": "underside"
   },
   {
    "kit": "T_Rock_Stalactites_M_C",
    "p": [
-    472.05,
-    -96.0,
-    63.95
+    131.95,
+    -92.0,
+    583.95
    ],
-   "yaw": 180,
+   "yaw": 270,
    "solid": false,
    "role": "underside",
    "nudge": [
-    0.05,
+    -0.05,
     0.0,
     -0.05
    ]
@@ -2617,57 +2441,25 @@
   {
    "kit": "T_Rock_Stalactites_M_A",
    "p": [
-    609.0,
-    -57.0,
-    298.95
-   ],
-   "yaw": 270,
-   "solid": false,
-   "role": "underside",
-   "nudge": [
-    0.0,
-    0.0,
-    -0.05
-   ]
-  },
-  {
-   "kit": "T_Rock_UnderHangStorm_A",
-   "p": [
-    613.9,
-    -20.0,
-    551.0
-   ],
-   "yaw": 270,
-   "solid": false,
-   "role": "underside",
-   "nudge": [
-    -0.1,
-    0.0,
-    0.0
-   ]
-  },
-  {
-   "kit": "T_Rock_UnderHangStorm_A",
-   "p": [
     56.05,
-    -66.9,
-    390.05
+    -82.0,
+    395.05
    ],
    "yaw": 0,
    "solid": false,
    "role": "underside",
    "nudge": [
     0.05,
-    0.1,
+    0.0,
     0.05
    ]
   },
   {
-   "kit": "T_Rock_UnderHangStorm_A",
+   "kit": "T_Rock_Stalactites_M_C",
    "p": [
-    67.95,
-    -60.0,
-    45.1
+    309.95,
+    -77.0,
+    614.95
    ],
    "yaw": 90,
    "solid": false,
@@ -2675,15 +2467,79 @@
    "nudge": [
     -0.05,
     0.0,
-    0.1
+    -0.05
+   ]
+  },
+  {
+   "kit": "T_Rock_Stalactites_S_A",
+   "p": [
+    585.05,
+    -19.0,
+    29.05
+   ],
+   "yaw": 90,
+   "solid": false,
+   "role": "underside",
+   "nudge": [
+    0.05,
+    0.0,
+    0.05
    ]
   },
   {
    "kit": "T_Rock_UnderHangStorm_B",
    "p": [
-    30.0,
+    233.95,
+    -64.95,
+    595.95
+   ],
+   "yaw": 180,
+   "solid": false,
+   "role": "underside",
+   "nudge": [
+    -0.05,
+    0.05,
+    -0.05
+   ]
+  },
+  {
+   "kit": "T_Rock_UnderHangStorm_B",
+   "p": [
+    574.95,
+    -43.95,
+    48.05
+   ],
+   "yaw": 90,
+   "solid": false,
+   "role": "underside",
+   "nudge": [
+    -0.05,
+    0.05,
+    0.05
+   ]
+  },
+  {
+   "kit": "T_Rock_UnderHangStorm_B",
+   "p": [
+    55.05,
+    -60.9,
+    157.0
+   ],
+   "yaw": 90,
+   "solid": false,
+   "role": "underside",
+   "nudge": [
+    0.05,
+    0.1,
+    0.0
+   ]
+  },
+  {
+   "kit": "T_Rock_UnderHangStorm_A",
+   "p": [
+    400.0,
     -45.0,
-    196.05
+    53.05
    ],
    "yaw": 270,
    "solid": false,
@@ -2697,41 +2553,41 @@
   {
    "kit": "T_Rock_UnderHangStorm_B",
    "p": [
-    134.05,
-    -48.95,
-    617.0
-   ],
-   "yaw": 0,
-   "solid": false,
-   "role": "underside",
-   "nudge": [
-    0.05,
-    0.05,
-    0.0
-   ]
-  },
-  {
-   "kit": "T_Rock_UnderHangStorm_A",
-   "p": [
-    614.95,
-    -23.0,
-    188.95
+    575.05,
+    -73.95,
+    323.95
    ],
    "yaw": 180,
    "solid": false,
    "role": "underside",
    "nudge": [
-    -0.05,
-    0.0,
+    0.05,
+    0.05,
     -0.05
    ]
   },
   {
-   "kit": "T_Rock_Fragment_S_A",
+   "kit": "T_Rock_UnderHangStorm_A",
    "p": [
-    170,
-    -46.0,
-    -88
+    563.0,
+    -88.0,
+    576.1
+   ],
+   "yaw": 90,
+   "solid": false,
+   "role": "underside",
+   "nudge": [
+    0.0,
+    0.0,
+    0.1
+   ]
+  },
+  {
+   "kit": "T_Rock_Fragment_S_D",
+   "p": [
+    -91,
+    -60.0,
+    221
    ],
    "yaw": 90,
    "solid": false,
@@ -2740,77 +2596,77 @@
   {
    "kit": "T_Rock_Fragment_M_B",
    "p": [
-    592,
-    -45.5,
-    745
+    720,
+    -36.0,
+    635
    ],
    "yaw": 180,
-   "solid": false,
-   "role": "underside"
-  },
-  {
-   "kit": "T_Rock_Fragment_L_B",
-   "p": [
-    361,
-    -116.0,
-    743
-   ],
-   "yaw": 270,
-   "solid": false,
-   "role": "underside"
-  },
-  {
-   "kit": "T_Rock_Fragment_M_A",
-   "p": [
-    444,
-    -179.5,
-    409
-   ],
-   "yaw": 90,
-   "solid": false,
-   "role": "underside"
-  },
-  {
-   "kit": "T_Rock_Fragment_S_B",
-   "p": [
-    -83,
-    -66.5,
-    334
-   ],
-   "yaw": 180,
-   "solid": false,
-   "role": "underside"
-  },
-  {
-   "kit": "T_Rock_Fragment_M_A",
-   "p": [
-    725,
-    24.5,
-    595
-   ],
-   "yaw": 90,
-   "solid": false,
-   "role": "underside"
-  },
-  {
-   "kit": "T_Rock_Fragment_S_B",
-   "p": [
-    -106,
-    -65.5,
-    319
-   ],
-   "yaw": 0,
    "solid": false,
    "role": "underside"
   },
   {
    "kit": "T_Rock_Fragment_S_A",
    "p": [
-    244,
-    -151.5,
-    145
+    -96,
+    -79.5,
+    55
    ],
-   "yaw": 90,
+   "yaw": 0,
+   "solid": false,
+   "role": "underside"
+  },
+  {
+   "kit": "T_Rock_Fragment_M_A",
+   "p": [
+    431,
+    -191.0,
+    378
+   ],
+   "yaw": 180,
+   "solid": false,
+   "role": "underside"
+  },
+  {
+   "kit": "T_Rock_Fragment_L_D",
+   "p": [
+    400,
+    -23.5,
+    -104
+   ],
+   "yaw": 180,
+   "solid": false,
+   "role": "underside"
+  },
+  {
+   "kit": "T_Rock_Fragment_S_A",
+   "p": [
+    742,
+    4.5,
+    310
+   ],
+   "yaw": 180,
+   "solid": false,
+   "role": "underside"
+  },
+  {
+   "kit": "T_Rock_Fragment_S_D",
+   "p": [
+    155,
+    -79.0,
+    710
+   ],
+   "yaw": 270,
+   "solid": false,
+   "role": "underside"
+  },
+  {
+   "kit": "T_Rock_Fragment_S_D",
+   "p": [
+    434,
+    -216.0,
+    189
+   ],
+   "yaw": 0,
    "solid": false,
    "role": "underside"
   },
@@ -4847,7 +4703,7 @@
     "p": [
      620,
      6,
-     692
+     698
     ],
     "yaw": 0,
     "solid": false,
@@ -4859,7 +4715,7 @@
     "p": [
      620.0,
      23.45,
-     691.95
+     698.0
     ],
     "yaw": 90,
     "solid": false,
@@ -4868,7 +4724,7 @@
     "nudge": [
      0.0,
      -0.05,
-     -0.05
+     0.0
     ]
    }
   ]

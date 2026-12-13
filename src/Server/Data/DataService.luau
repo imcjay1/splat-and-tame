@@ -44,9 +44,13 @@ local Logic = {
 	PetMath = require(LogicFolder:WaitForChild("PetMath")),
 	Progress = require(LogicFolder:WaitForChild("Progress")),
 	Quests = require(LogicFolder:WaitForChild("Quests")),
+	Design4 = require(LogicFolder:WaitForChild("Design4")),
 }
 
-local E = Engine.create({ Config = Config, Logic = Logic, PlayerData = PlayerData, QuestFlow = require(script.Parent.QuestFlow) })
+local E = Engine.create({
+	Config = Config, Logic = Logic, PlayerData = PlayerData, QuestFlow = require(script.Parent.QuestFlow),
+	Pass4 = require(script.Parent.Pass4),
+})
 
 local AUTOSAVE_SECONDS = 60 -- also the session-lock heartbeat (SessionLock.HEARTBEAT_SECONDS)
 assert(AUTOSAVE_SECONDS <= SessionLock.HEARTBEAT_SECONDS, "autosave must refresh the session lock at least every HEARTBEAT_SECONDS")
@@ -150,6 +154,59 @@ local function pushEggShop(player: Player, s: Session)
 	Net.fire("EggShopState", player, wire.slots, wire.restockAt)
 end
 
+-- Pass 4: player XP, level-ups and reward tames queued by the Engine. XpGained is batched to at most one send
+-- per XP_BATCH_SECONDS per player (gains inside the window are summed; the reason of the largest gain wins).
+-- LevelUp and reward TameResults wait for the first snapshot, so a level gained during load is not lost.
+local XP_BATCH_SECONDS = 0.25
+local function sendXp(player: Player, s: Session)
+	local pending = s.xpPending
+	s.xpPending = nil
+	s.xpTimer = nil
+	if pending == nil or sessions[player] ~= s then
+		return
+	end
+	local level, xp, xpToNext = E.level(s)
+	Net.fire("XpGained", player, pending.amount, pending.reason, level, xp, xpToNext)
+end
+
+local function flushProgress(player: Player, s: Session)
+	local q = s.queue
+	if #q.xp > 0 then
+		local list = q.xp
+		q.xp = {}
+		local pending = s.xpPending or { amount = 0, reason = "Tame", biggest = 0 }
+		for _, g in list do
+			pending.amount += g.amount
+			if g.amount > pending.biggest then
+				pending.biggest, pending.reason = g.amount, g.reason
+			end
+		end
+		s.xpPending = pending
+		if not s.xpTimer then
+			s.xpTimer = true
+			task.delay(XP_BATCH_SECONDS, sendXp, player, s)
+		end
+	end
+	if not s.snapshotSent then
+		return
+	end
+	if #q.levelUps > 0 then
+		local ups = q.levelUps
+		q.levelUps = {}
+		for _, up in ups do
+			Net.fire("LevelUp", player, up.level, up.points, up.rewards)
+		end
+	end
+	if #q.tames > 0 then
+		local tames = q.tames
+		q.tames = {}
+		for _, tame in tames do
+			Net.fire("TameResult", player, tame)
+			announceTame(player, tame)
+		end
+	end
+end
+
 -- Emits queued events, notifies and funnel steps. Patches are batched by the Heartbeat loop.
 local function flushQueue(player: Player, s: Session)
 	local q = s.queue
@@ -157,6 +214,7 @@ local function flushQueue(player: Player, s: Session)
 	player:SetAttribute(World.PlayerAttributes.HighestStage, s.data.highestStage)
 	local events, notifies, funnel = q.events, q.notifies, q.funnel
 	q.events, q.notifies, q.funnel = {}, {}, {}
+	flushProgress(player, s)
 	for _, n in notifies do
 		if s.snapshotSent then
 			Net.fire("Notify", player, n.key, n.params)
@@ -479,6 +537,7 @@ function DataService.snapshot(player: Player): { [string]: any }?
 		s.heldNotifies = {}
 		pushEggShop(player, s)
 		startOfflineTimer(player, s)
+		flushProgress(player, s)
 	end
 	return cs
 end
@@ -973,6 +1032,168 @@ function DataService.stageRewardCoins(stageId: string): { firstEntry: number, ch
 end
 
 -- Extra: Engine and context for Handlers and Travel (same role, same folder).
+
+------------------------------------------------------------------------------- pass 4 (design section 10)
+-- The stat tree's totals reach the Engine through session.treeStats. StatTreeService may not exist yet (or
+-- ever, in a stripped test place), so it is looked up lazily and every failure reads as "no tree".
+local statTreeModule: any = nil
+local function statTree(): any
+	if statTreeModule ~= nil then
+		return statTreeModule
+	end
+	local folder = ServerScriptService:FindFirstChild("Server")
+	local treeFolder = folder and folder:FindFirstChild("StatTree")
+	local mod = treeFolder and treeFolder:FindFirstChild("StatTreeService")
+	if mod then
+		local ok, res = pcall(require, mod)
+		if ok and type(res) == "table" then
+			statTreeModule = res
+			return res
+		end
+	end
+	return nil
+end
+
+local function refreshTreeStats(player: Player, stats: any?)
+	local s = loadedSession(player)
+	if not s then
+		return
+	end
+	local totals = stats
+	if totals == nil then
+		local tree = statTree()
+		if tree ~= nil and type(tree.getStats) == "function" then
+			local ok, res = pcall(tree.getStats, player)
+			totals = if ok then res else nil
+		end
+	end
+	if totals ~= nil then
+		DataService.act(player, function(sess)
+			E.setTreeStats(sess, totals)
+		end)
+	end
+end
+
+Events.server:on(Events.Names.TreeStatsChanged, function(p: any)
+	if type(p) == "table" and typeof(p.player) == "Instance" then
+		refreshTreeStats(p.player, p.stats)
+	end
+end)
+Events.server:on(Events.Names.PlayerDataLoaded, function(p: any)
+	-- Deferred: the stat tree builds its own totals from the same event.
+	task.defer(refreshTreeStats, p.player, nil)
+end)
+
+-- Player XP. amount is the source's Config number BEFORE the tree's PlayerXp bonus (applied here, once).
+-- reason: Tame | FirstCatch | Stage | Quest | Rush | Chest | Alpha | Daily | Milestone (the XpGained remote's
+-- list). Sends XpGained (batched) and one LevelUp per level; emits PlayerXpGained and PlayerLevelUp.
+-- Returns { amount, level, xp, levelsGained } (an extra over the contract).
+function DataService.addPlayerXp(player: Player, amount: number, reason: string): { [string]: any }
+	local res = DataService.act(player, function(s, ctx)
+		return E.addPlayerXp(s, ctx, amount, reason)
+	end)
+	return if res ~= nil and res.ok == nil then res else { amount = 0, level = 1, xp = 0, levelsGained = 0 }
+end
+
+-- level, xp into the level, xp needed for the next (0 at the cap). 1, 0, first-level cost when not loaded.
+function DataService.getLevel(player: Player): (number, number, number)
+	local s = loadedSession(player)
+	if not s then
+		return 1, 0, Logic.Design4.xpToNext(Config.Progression, 1)
+	end
+	return E.level(s)
+end
+
+-- Skill points: total earned (levels, rebirths, bonus), spent in the tree, left.
+function DataService.getPoints(player: Player): (number, number, number)
+	local s = loadedSession(player)
+	if not s then
+		return 0, 0, 0
+	end
+	return E.points(s)
+end
+
+-- Stat tree only. Replaces the saved ranks; refuses (false) unknown nodes, ranks over a node's max and a set
+-- that costs more points than the player holds. meta (an extra over the contract) carries a respec's
+-- { respecs, lastRespecAt }.
+function DataService.setTreeRanks(player: Player, ranks: { [string]: number }, meta: { [string]: number }?): boolean
+	return DataService.act(player, function(s)
+		return E.setTreeRanks(s, ranks, meta)
+	end) == true
+end
+
+-- Stat tree only (named in the builder table of section 10): buys one rank of a node by Design4.canBuyNode.
+-- ActionResult: data { nodeId, rank, pointsLeft }; codes Invalid, MaxLevel, NotEnoughPoints, Locked (data.reason).
+function DataService.spendPoints(player: Player, nodeId: string): { [string]: any }
+	return DataService.act(player, function(s)
+		return E.spendPoints(s, nodeId)
+	end)
+end
+
+-- Returns the species' copies after adding n (cap Config.PetPower.copiesCap). Emits CopiesChanged.
+function DataService.addCopies(player: Player, creatureId: string, n: number): number
+	local res = DataService.act(player, function(s)
+		return E.addCopies(s, creatureId, n)
+	end)
+	return if type(res) == "number" then res else 0
+end
+
+-- All or nothing: true when every species held its amount and all were taken.
+function DataService.spendCopies(player: Player, map: { [string]: number }): boolean
+	return DataService.act(player, function(s)
+		return E.spendCopies(s, map)
+	end) == true
+end
+
+-- Pets server only, after its own checks. fields: { petLevel?, star?, finish? }; nothing may go down and the
+-- level may not pass the cap for the pet's (new) stars. true when written.
+function DataService.setPetProgress(player: Player, uid: string, fields: { [string]: any }): boolean
+	return DataService.act(player, function(s)
+		return E.setPetProgress(s, uid, fields)
+	end) == true
+end
+
+-- Takes coins when the player holds them (reason: a CoinReason sink). false = not enough, nothing taken.
+function DataService.trySpend(player: Player, coins: number, reason: string): boolean
+	return DataService.act(player, function(s)
+		return E.trySpend(s, coins, reason)
+	end) == true
+end
+
+-- reward: { coins?, xp?, luckMinutes?, pod?, points? }. pod: "Shiny" | "GoldChance" (banked for the next pod),
+-- "CurrentIsland" or an egg id (a free pod now; its TameResult is sent to the player here). reason is the
+-- CoinReason for the coins and the XpGained reason. Returns what was given.
+function DataService.grantReward(player: Player, reward: { [string]: any }, reason: string): { [string]: any }
+	local got = DataService.act(player, function(s, ctx)
+		return E.grantBundle(s, ctx, reward, reason)
+	end)
+	if got == nil or got.ok ~= nil then
+		return {}
+	end
+	if got.tame ~= nil then
+		Net.fire("TameResult", player, got.tame)
+		announceTame(player, got.tame)
+	end
+	return got
+end
+
+-- true the first time for this milestone id; the caller pays the reward after a true.
+function DataService.markMilestone(player: Player, id: string): boolean
+	return DataService.act(player, function(s)
+		return E.markMilestone(s, id)
+	end) == true
+end
+
+-- A deep COPY of the save plus `derived` { level, xp, xpToNext, points { total, spent, left }, incomePerSecond,
+-- penCapacity, luck, petBuffs, passes, currentStage, treeStats }. Safe to keep; never the live table.
+function DataService.getProfileView(player: Player): { [string]: any }?
+	local s = loadedSession(player)
+	if not s then
+		return nil
+	end
+	return E.profileView(s, makeCtx())
+end
+
 DataService.engine = E
 DataService.makeCtx = makeCtx
 

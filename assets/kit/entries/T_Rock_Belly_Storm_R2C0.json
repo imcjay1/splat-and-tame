@@ -1,0 +1,115 @@
+{
+  "name": "T_Rock_Belly_Storm_R2C0",
+  "kitId": "T_Rock_Belly_Storm_R2C0",
+  "def": "tools/voxel/defs/terrain/exterior/T_Rock_Belly_Storm_R2C0.py",
+  "variant": null,
+  "group": "terrain",
+  "category": "cliff",
+  "example": false,
+  "tier": "T",
+  "texture": "shared",
+  "textureReason": "META['texture']",
+  "sharedTris": 1680,
+  "tags": [
+    "terrain",
+    "underside",
+    "exterior",
+    "floating"
+  ],
+  "solid": false,
+  "island": "storm",
+  "palettes": [
+    "storm_a",
+    "storm_ab",
+    "storm_b",
+    "storm_bb",
+    "storm_c",
+    "storm_cb",
+    "storm_d",
+    "storm_db",
+    "storm_e",
+    "storm_eb"
+  ],
+  "voxelSize": 1.0,
+  "voxels": [
+    128,
+    236,
+    128
+  ],
+  "span": 236,
+  "footprintStuds": [
+    128.0,
+    236.0,
+    128.0
+  ],
+  "meshSizeStuds": [
+    128.0,
+    136.0,
+    128.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -168.0,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [
+    "+y",
+    "+x",
+    "-z",
+    "+z"
+  ],
+  "tris": 1680,
+  "budget": 7500,
+  "overBudget": false,
+  "voxelCount": 1436112,
+  "roles": [
+    "rock.dark",
+    "rock.dark.dark",
+    "rock.shade",
+    "stone.dark"
+  ],
+  "atlas": {
+    "width": 1024,
+    "height": 1024,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "T_Rock_Belly_Storm_R2C0",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 1680,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        128.0,
+        136.0,
+        128.0
+      ],
+      "centre": [
+        0.0,
+        168.0,
+        0.0
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [],
+  "collisionMode": "none",
+  "collisionLimit": 12,
+  "geometryHash": "a4077b1e7a3a81cc",
+  "glbHash": "d724dfe205fb6494",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/T_Rock_Belly_Storm_R2C0.glb"
+  },
+  "timings": {
+    "build": 1.74,
+    "mesh": 2.371,
+    "bake": 0.0,
+    "render": 0.0
+  }
+}

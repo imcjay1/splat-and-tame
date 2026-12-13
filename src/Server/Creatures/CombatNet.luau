@@ -1,49 +1,26 @@
 --!strict
--- Combat remotes that are not in Contracts/Remotes yet (pass 4). Server-to-client only, so there is
--- nothing to validate or rate-limit: the server never listens on them. The orchestrator can move
--- them into Remotes.luau and Net later; the client side (Blaster/CombatLink) looks them up by name.
---
---   ReplicatedStorage.CombatNet.ShotResult  (RemoteEvent, to the shooter only)
---     (uid: string, result: "Hit" | "Crit" | "Dodged" | "Miss" | "Tamed", drops: integer, paint: number, critFlag: boolean)
---   ReplicatedStorage.CombatNet.PetShotFx   (UnreliableRemoteEvent, to all clients)
---     (ownerUserId: integer, fromPos: Vector3, uid: string, drops: integer)
+-- Combat's server-to-client remotes. Since pass 4b they are contracts (Remotes.ShotResult, Remotes.PetShotFx)
+-- sent through Net; this module only keeps the call sites short and drops sends to players who have left.
 
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
+local Net = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("Contracts"):WaitForChild("Net")) :: any
+
 local CombatNet = {}
 
-local folder: Folder? = nil
-local shotResult: RemoteEvent? = nil
-local petShotFx: UnreliableRemoteEvent? = nil
+-- Kept for callers from pass 4; Net creates the remotes itself.
+function CombatNet.start() end
 
-function CombatNet.start()
-	if folder then
-		return
-	end
-	local f = Instance.new("Folder")
-	f.Name = "CombatNet"
-	local r = Instance.new("RemoteEvent")
-	r.Name = "ShotResult"
-	r.Parent = f
-	local p = Instance.new("UnreliableRemoteEvent")
-	p.Name = "PetShotFx"
-	p.Parent = f
-	f.Parent = ReplicatedStorage
-	folder, shotResult, petShotFx = f, r, p
-end
-
+-- To the shooter only. result: Hit | Crit | Dodged | Miss | Tamed. drops is an integer (the Remotes contract).
 function CombatNet.shotResult(player: Player, uid: string, result: string, drops: number, paint: number, crit: boolean)
-	local r = shotResult
-	if r and player.Parent then
-		r:FireClient(player, uid, result, drops, paint, crit)
+	if player.Parent then
+		Net.fire("ShotResult", player, uid, result, math.floor(drops + 0.5), paint, crit)
 	end
 end
 
+-- To every client: a pet's hit landed.
 function CombatNet.petShot(ownerUserId: number, fromPos: Vector3, uid: string, drops: number)
-	local p = petShotFx
-	if p then
-		p:FireAllClients(ownerUserId, fromPos, uid, drops)
-	end
+	Net.fireAll("PetShotFx", ownerUserId, fromPos, uid, math.floor(drops + 0.5))
 end
 
 return CombatNet

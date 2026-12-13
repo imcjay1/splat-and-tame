@@ -148,4 +148,44 @@ t.test("pets: hits are capped and rate gated", function()
 	t.eq(ok, false)
 end)
 
+t.test("per-target stats (4b): summed from providers, clamped, junk ignored", function()
+	local caps = Combat.blaster.targetCaps
+	local ts = CombatMath.combineTargetStats({
+		{ tamePower = { percent = 0.25 }, splash = { flat = 0.1 } },
+		{ tamePower = { percent = 0.4 }, dodgeDown = { percent = 5 }, paintHold = { percent = 0 / 0 } },
+		"junk" :: any,
+		{ damage = { percent = 1 } },
+	}, caps)
+	t.near(ts.tamePower, 0.65, 1e-9)
+	t.near(ts.splash, 0.1, 1e-9)
+	t.eq(ts.dodgeDown, caps.dodgeDown, "capped")
+	t.eq(ts.paintHold, 0, "NaN is nothing")
+	t.eq(ts.alphaDamage, 0)
+	local none = CombatMath.combineTargetStats({}, caps)
+	for _, k in CombatMath.TARGET_KEYS do
+		t.eq((none :: any)[k], 0, k)
+	end
+end)
+
+t.test("per-target stats (4b): Tame Power on Rare and up, Alpha Damage on Alphas, they add", function()
+	local ts = CombatMath.noTargetStats()
+	ts.tamePower, ts.alphaDamage = 0.5, 0.25
+	t.eq(CombatMath.targetDamage(2, ts, 1, false, 3), 2, "Common: no bonus")
+	t.near(CombatMath.targetDamage(2, ts, 3, false, 3), 3, 1e-9, "Rare: +50%")
+	t.near(CombatMath.targetDamage(2, ts, 1, true, 3), 2.5, 1e-9, "Common Alpha: +25%")
+	t.near(CombatMath.targetDamage(2, ts, 5, true, 3), 3.5, 1e-9, "Legendary Alpha: +75%")
+	t.eq(CombatMath.targetDamage(2, nil, 5, true, 3), 2)
+end)
+
+t.test("per-target stats (4b): hold, slow, dodge factors and splash targets", function()
+	t.near(CombatMath.holdRate(0.1, 0.5), 0.05, 1e-9)
+	t.near(CombatMath.slowFactor(0.2), 0.8, 1e-9)
+	t.near(CombatMath.slowFactor(5), 0.05, 1e-9, "never frozen")
+	t.near(CombatMath.dodgeFactor(0.2), 0.8, 1e-9)
+	local pick = CombatMath.splashTargets(0, 0, 0, { { x = 9, y = 0, z = 0 }, { x = 3, y = 0, z = 0 }, { x = 0, y = 1, z = 1 }, { x = 7, y = 0, z = 0 } }, 8, 2)
+	t.eq(#pick, 2)
+	t.eq(pick[1], 3)
+	t.eq(pick[2], 2)
+end)
+
 return t.finish()
