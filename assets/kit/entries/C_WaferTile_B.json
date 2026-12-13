@@ -9,7 +9,7 @@
   "tier": "S",
   "texture": "unique",
   "textureReason": "area atlas costs over 1.5x the triangles",
-  "sharedTris": 350,
+  "sharedTris": 398,
   "tags": [
     "candy",
     "ground",
@@ -112,18 +112,18 @@
   "collisionMode": "kit",
   "collisionLimit": 12,
   "geometryHash": "4cd1562ff313e061",
-  "glbHash": "348df8ed25ef5a8a",
+  "glbHash": "f83b2b7721039b77",
   "textureHash": {
-    "candy_a": "a851907596fe2604",
-    "candy_ab": "a851907596fe2604",
-    "candy_b": "628b744ef3a087de",
-    "candy_bb": "628b744ef3a087de",
-    "candy_c": "a09e5182ac4b64f8",
-    "candy_cb": "a09e5182ac4b64f8",
-    "candy_d": "60f14b4de066958c",
-    "candy_db": "60f14b4de066958c",
-    "candy_e": "a851907596fe2604",
-    "candy_eb": "a851907596fe2604"
+    "candy_a": "079526902a4b140e",
+    "candy_ab": "079526902a4b140e",
+    "candy_b": "564ea4d1e0c07850",
+    "candy_bb": "564ea4d1e0c07850",
+    "candy_c": "be55eaf6067fc467",
+    "candy_cb": "be55eaf6067fc467",
+    "candy_d": "25a5471a214dfd8d",
+    "candy_db": "25a5471a214dfd8d",
+    "candy_e": "079526902a4b140e",
+    "candy_eb": "079526902a4b140e"
   },
   "spec": {},
   "sockets": null,
@@ -138,13 +138,23 @@
     "texture:candy_d": "assets/kit/textures/C_WaferTile_B__candy_d.png",
     "texture:candy_db": "assets/kit/textures/C_WaferTile_B__candy_db.png",
     "texture:candy_e": "assets/kit/textures/C_WaferTile_B__candy_e.png",
-    "texture:candy_eb": "assets/kit/textures/C_WaferTile_B__candy_eb.png"
+    "texture:candy_eb": "assets/kit/textures/C_WaferTile_B__candy_eb.png",
+    "preview:candy_a": "assets/kit/previews/C_WaferTile_B__candy_a.png",
+    "preview:candy_ab": "assets/kit/previews/C_WaferTile_B__candy_ab.png",
+    "preview:candy_b": "assets/kit/previews/C_WaferTile_B__candy_b.png",
+    "preview:candy_bb": "assets/kit/previews/C_WaferTile_B__candy_bb.png",
+    "preview:candy_c": "assets/kit/previews/C_WaferTile_B__candy_c.png",
+    "preview:candy_cb": "assets/kit/previews/C_WaferTile_B__candy_cb.png",
+    "preview:candy_d": "assets/kit/previews/C_WaferTile_B__candy_d.png",
+    "preview:candy_db": "assets/kit/previews/C_WaferTile_B__candy_db.png",
+    "preview:candy_e": "assets/kit/previews/C_WaferTile_B__candy_e.png",
+    "preview:candy_eb": "assets/kit/previews/C_WaferTile_B__candy_eb.png"
   },
   "timings": {
-    "build": 0.001,
-    "mesh": 0.007,
-    "bake": 0.16,
-    "render": 0.128
+    "build": 0.011,
+    "mesh": 0.003,
+    "bake": 0.193,
+    "render": 3.857
   },
   "roblox": {
     "model": null,
