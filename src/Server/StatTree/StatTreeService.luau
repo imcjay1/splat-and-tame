@@ -115,7 +115,8 @@ local function push(player: Player, force: boolean)
 	if not force and c.sentSig == c.sig and c.sentPoints == left then
 		return
 	end
-	local statsChanged = c.sentSig ~= nil and c.sentSig ~= c.sig
+	-- Economy, pets and combat re-read on this event, so it goes out on the first push of a session too
+	local statsChanged = c.sentSig ~= c.sig
 	c.sentSig, c.sentPoints = c.sig, left
 	Net.fire("TreeState", player, table.clone(c.stats), left)
 	if statsChanged then

@@ -1,11 +1,7 @@
 --!strict
--- The stat tree's only door to saved data (Roblox runtime). econ4 lands the DataService additions of
--- docs/pass4_design.md section 10: getPoints(player) -> total, spent, left; setTreeRanks(player, ranks);
--- trySpend(player, coins, reason) -> boolean; getProfileView(player). Until they exist, each call below falls back
--- to a stub built on what DataService has today (get and act), so the tree works on main as it is and switches
--- to the real functions the moment they appear, with no change here.
---
--- STUB, to delete once econ/pass4 is merged: every `else` branch that calls DataService.act.
+-- The stat tree's only door to saved data (Roblox runtime): the DataService calls of docs/pass4_design.md
+-- section 10 (getPoints, setTreeRanks with the respec meta, trySpend), each behind a pcall so a save that is
+-- still loading reads as "not now" and never as an error.
 
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local ServerScriptService = game:GetService("ServerScriptService")
@@ -13,7 +9,6 @@ local ServerScriptService = game:GetService("ServerScriptService")
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Config = require(Shared:WaitForChild("Config")) :: any
 local Logic = Shared:WaitForChild("Logic")
-local Design4 = require(Logic:WaitForChild("Design4")) :: any
 local Progress = require(Logic:WaitForChild("Progress")) :: any
 local DataService = require(
 	ServerScriptService:WaitForChild("Server"):WaitForChild("Data"):WaitForChild("DataService")
@@ -22,18 +17,6 @@ local DataService = require(
 local DataBridge = {}
 
 DataBridge.DataService = DataService
-
-local warned: { [string]: boolean } = {}
-local function has(name: string): boolean
-	if type(DataService[name]) == "function" then
-		return true
-	end
-	if not warned[name] then
-		warned[name] = true
-		warn("StatTree: DataService." .. name .. " is not available yet, using the local stub")
-	end
-	return false
-end
 
 -- Read-only saved data, or nil while the profile is loading. Never mutate the result.
 function DataBridge.data(player: Player): any?
@@ -67,84 +50,24 @@ end
 
 -- total, spent, left
 function DataBridge.getPoints(player: Player): (number, number, number)
-	if has("getPoints") then
-		local ok, total, spent, left = pcall(DataService.getPoints, player)
-		if ok and type(total) == "number" and type(spent) == "number" and type(left) == "number" then
-			return total, spent, left
-		end
+	local ok, total, spent, left = pcall(DataService.getPoints, player)
+	if ok and type(total) == "number" and type(spent) == "number" and type(left) == "number" then
+		return total, spent, left
 	end
-	local p = DataBridge.profile(player)
-	if not p then
-		return 0, 0, 0
-	end
-	local total = Design4.pointsTotal(Config.Progression, p.level, p.rebirths, p.bonusPoints)
-	local spent = Design4.pointsSpent(Config.StatTree, p.ranks)
-	return total, spent, math.max(0, total - spent)
+	return 0, 0, 0
 end
 
--- Writes straight into the session through DataService.act and marks `tree` dirty so a StatePatch goes out.
-local function writeTree(player: Player, ranks: { [string]: number }?, meta: { respecs: number?, lastRespecAt: number? }?): boolean
-	local ok, res = pcall(DataService.act, player, function(s: any, _ctx: any)
-		local tree = s.data.tree
-		if ranks then
-			tree.ranks = table.clone(ranks)
-		end
-		if meta then
-			if meta.respecs ~= nil then
-				tree.respecs = meta.respecs
-			end
-			if meta.lastRespecAt ~= nil then
-				tree.lastRespecAt = meta.lastRespecAt
-			end
-		end
-		s.queue.dirty.tree = true
-		return true
-	end)
-	return ok and res == true
-end
-
--- Saves the ranks (and, on a respec, the respec count and time). Returns false when nothing was saved.
--- Contract request to econ4: setTreeRanks(player, ranks, { respecs?, lastRespecAt? }). If the third argument is
--- not taken, the count and time are written here so a paid respec can never read as free.
+-- Saves the ranks (and, on a respec, the respec count and time). False when DataService refused or is not ready.
 function DataBridge.setTreeRanks(player: Player, ranks: { [string]: number }, meta: { respecs: number?, lastRespecAt: number? }?): boolean
-	if has("setTreeRanks") then
-		local ok, res = pcall(DataService.setTreeRanks, player, table.clone(ranks), meta)
-		if not ok or res == false then
-			return false
-		end
-		if meta then
-			local d = DataBridge.data(player)
-			local t = if d then d.tree else nil
-			if not t then
-				return false
-			end
-			if (meta.respecs ~= nil and t.respecs ~= meta.respecs) or (meta.lastRespecAt ~= nil and t.lastRespecAt ~= meta.lastRespecAt) then
-				return writeTree(player, nil, meta)
-			end
-		end
-		return true
-	end
-	return writeTree(player, ranks, meta)
+	local ok, res = pcall(DataService.setTreeRanks, player, table.clone(ranks), meta)
+	return ok and res == true
 end
 
 function DataBridge.trySpend(player: Player, coins: number, reason: string): boolean
 	if coins <= 0 then
 		return true
 	end
-	if has("trySpend") then
-		local ok, res = pcall(DataService.trySpend, player, coins, reason)
-		return ok and res == true
-	end
-	local ok, res = pcall(DataService.act, player, function(s: any, _ctx: any)
-		local d = s.data
-		if type(d.coins) ~= "number" or d.coins < coins then
-			return false
-		end
-		d.coins -= coins
-		s.queue.dirty.coins = true
-		table.insert(s.queue.events, { name = "CoinsChanged", payload = { coins = d.coins, delta = -coins, reason = reason } })
-		return true
-	end)
+	local ok, res = pcall(DataService.trySpend, player, coins, reason)
 	return ok and res == true
 end
 

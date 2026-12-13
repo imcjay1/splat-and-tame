@@ -160,12 +160,18 @@ function TreeView.mount(content: Instance, api: any)
 	local zoom = TreeModel.fitZoom(viewW, canvasW)
 	local panX, panY = 0, 0
 
+	-- Only the pan's own tween is ever cancelled here: Motion.cancelAll(canvas) would also stop every node and
+	-- connector animation on it.
+	local panHandle: any = nil
 	local function applyPan(animate: boolean?)
 		local goal = UDim2.fromOffset(math.floor(panX + 0.5), math.floor(panY + 0.5))
+		if panHandle and not panHandle.done then
+			panHandle:cancel(false)
+		end
+		panHandle = nil
 		if animate then
-			Motion.tween(canvas, 0.32, "decel", { Position = goal })
+			panHandle = Motion.tween(canvas, 0.32, "decel", { Position = goal })
 		else
-			Motion.cancelAll(canvas)
 			canvas.Position = goal
 		end
 	end
@@ -382,6 +388,9 @@ function TreeView.mount(content: Instance, api: any)
 			return
 		end
 		detailShown = show
+		-- a slide measures from where the card is, so it always starts from rest
+		Motion.cancelAll(detailHolder)
+		detailHolder.Position = UDim2.fromOffset(scr.detail.x, scr.detail.y)
 		if show then
 			detailHolder.Visible = true
 			Motion.slideIn(detailHolder, "bottom", { distance = 40 })
@@ -395,6 +404,7 @@ function TreeView.mount(content: Instance, api: any)
 	end
 
 	---------------------------------------------------------------- nodes
+	local entranceDone = not api.firstRender -- nodes pop in on the first render; glows wait for that
 	local function visualKey(v: TreeModel.View, chip: string?): string
 		return v.state .. "|" .. tostring(v.rank) .. "|" .. tostring(v.reason) .. "|" .. tostring(chip)
 	end
@@ -425,7 +435,16 @@ function TreeView.mount(content: Instance, api: any)
 			Ui.tintIcon(nu.icon, if dim then C.faint else C.white)
 		end
 		nu.label.Text = if v.state == "soon" then "" elseif v.state == "maxed" then (if v.capstone then "" else "MAX") elseif v.capstone then "" else TreeCopy.render(T.rankShort, { rank = v.rank, max = v.maxRank })
-		nu.label.TextColor3 = Ui.rgb(if v.state == "maxed" then C.gold elseif dim then C.faint else C.white)
+		-- Ui.setVariant recolours the label when its cross-fade lands, so the colour is set now and again after it
+		local labelColour = Ui.rgb(if v.state == "maxed" then C.gold elseif dim then C.faint else C.white)
+		nu.label.TextColor3 = labelColour
+		if animate then
+			task.delay(0.24, function()
+				if alive and nu.key == key then
+					nu.label.TextColor3 = labelColour
+				end
+			end)
+		end
 		-- gold rim on a maxed node, a quiet ink rim otherwise
 		local rim = nu.ring
 		rim.Visible = v.state == "maxed"
@@ -435,8 +454,17 @@ function TreeView.mount(content: Instance, api: any)
 			nu.breathe = nil
 			Motion.scaleOf(nu.holder).Scale = 1
 		end
-		if v.canBuy and v.rank == 0 then
-			nu.breathe = Motion.breathe(nu.holder, { peak = 1.05, period = 1.1, glow = grad.top, glowScale = 1.5 })
+		-- (a pop or a hop drives the same scale, so the glow starts once those have finished)
+		local fresh = animate and v.canBuy and v.rank == 0 and was ~= "" and string.sub(was, 1, 9) ~= "available"
+		local function startBreathe()
+			if alive and nu.key == key and not nu.breathe and v.canBuy and v.rank == 0 then
+				nu.breathe = Motion.breathe(nu.holder, { peak = 1.05, period = 1.1, glow = grad.top, glowScale = 1.5 })
+			end
+		end
+		if entranceDone and not fresh then
+			startBreathe()
+		elseif entranceDone then
+			task.delay(0.8, startBreathe)
 		end
 		-- requirement chip under a locked node (the island stage for a capstone)
 		if nu.chip then
@@ -469,7 +497,7 @@ function TreeView.mount(content: Instance, api: any)
 			nu.ribbon = rh
 		end
 		-- a node that has just become learnable hops, so the eye follows the line down to it
-		if animate and v.canBuy and v.rank == 0 and was ~= "" and string.sub(was, 1, 9) ~= "available" then
+		if fresh then
 			task.delay(0.45, function()
 				if alive and nu.key == key then
 					Motion.punch(nu.holder, 0.18)
@@ -547,8 +575,8 @@ function TreeView.mount(content: Instance, api: any)
 		memory[branch] = id :: any
 		errorText = nil
 		placeSelection(animate == true)
-		renderDetail()
 		showDetail(id ~= nil)
+		renderDetail()
 		if id and animate and not scr.side then
 			focusOn(nodeUi[id].node, true)
 		end
@@ -570,7 +598,6 @@ function TreeView.mount(content: Instance, api: any)
 		else
 			text = TreeCopy.render(T.respecCost, { coins = Format.coins(r.cost) })
 		end
-		local w = respecSlot.AbsoluteSize.X
 		Kit.action(respecSlot, api, text, r.can, function()
 			if os.clock() - respecArmedAt < 3 then
 				respecArmedAt = 0
@@ -604,7 +631,7 @@ function TreeView.mount(content: Instance, api: any)
 				end)
 			end
 		end, {
-			variant = if armed then "bad" else "neutral", width = math.max(120, if w > 10 then w / math.max(0.01, holder.AbsoluteSize.X / W) else respecSlot.Size.X.Offset),
+			variant = if armed then "bad" else "neutral", width = math.max(110, respecSlot.Size.X.Offset),
 			height = scr.stripH - 4, AnchorPoint = Vector2.new(1, 0), Position = UDim2.fromScale(1, 0), size = Kit.type("micro") + 1, quiet = true,
 		})
 	end
@@ -626,7 +653,7 @@ function TreeView.mount(content: Instance, api: any)
 			if animate then
 				Motion.countTo(pointsLabel, from, ctx.pointsLeft, 0.28, pointsText)
 				Motion.punch(pillHolder, if ctx.pointsLeft > from then 0.2 else 0.12)
-				Motion.squash(star)
+				Motion.punch(star, 0.3)
 			else
 				pointsLabel.Text = pointsText(ctx.pointsLeft)
 			end
@@ -788,7 +815,11 @@ function TreeView.mount(content: Instance, api: any)
 		end
 		if #touches < 2 then
 			table.insert(touches, { input = input, last = input.Position, start = input.Position })
-			Motion.cancelAll(canvas)
+			if panHandle and not panHandle.done then
+				panHandle:cancel(false) -- a finger down stops a glide where it is
+				local p = canvas.Position
+				panX, panY = p.X.Offset, p.Y.Offset
+			end
 			if #touches == 2 then
 				pinchDist = (touches[1].last - touches[2].last).Magnitude
 				dragMoved = true
@@ -847,6 +878,14 @@ function TreeView.mount(content: Instance, api: any)
 
 	table.insert(conns, UserInputService.InputEnded:Connect(function(input: InputObject)
 		local idx = findTouch(input)
+		if not idx and input.UserInputType == Enum.UserInputType.MouseButton1 then
+			-- a mouse release is not always the object the press was
+			for i, t in touches do
+				if t.input.UserInputType == Enum.UserInputType.MouseButton1 then
+					idx = i
+				end
+			end
+		end
 		if not idx then
 			return
 		end
@@ -893,6 +932,19 @@ function TreeView.mount(content: Instance, api: any)
 			table.insert(order, nodeUi[n.id].holder)
 		end
 		Motion.entrance(order, { step = 0.03, from = 0.5 })
+		task.delay(0.75, function()
+			if not alive then
+				return
+			end
+			entranceDone = true
+			for _, n in nodes do
+				local nu = nodeUi[n.id]
+				local v = views[n.id]
+				if v.canBuy and v.rank == 0 and not nu.breathe then
+					nu.breathe = Motion.breathe(nu.holder, { peak = 1.05, period = 1.1, glow = grad.top, glowScale = 1.5 })
+				end
+			end
+		end)
 		-- the canvas drifts up into place while the nodes pop in
 		local rest = canvas.Position
 		canvas.Position = rest + UDim2.fromOffset(0, 26)
