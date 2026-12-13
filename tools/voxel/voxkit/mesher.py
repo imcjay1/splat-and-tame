@@ -158,6 +158,8 @@ class MeshResult:
     bounds_min: np.ndarray = field(default_factory=lambda: np.zeros(3))
     bounds_max: np.ndarray = field(default_factory=lambda: np.zeros(3))
     mode: str = "unique"  # last, so the original positional constructor still works
+    pad: int = 1  # gutter round every face in the baked atlas, in texels
+    wrap: bool = False  # tileable ground: the gutter of a horizontal face wraps (the tile's own far edge) and unused atlas takes the mean colour
 
     @property
     def tris(self) -> int:
@@ -204,7 +206,7 @@ def _material(pm, role: str) -> dict:
 
 
 def mesh(grid: VoxelGrid, palette, voxel: float, closed: tuple[str, ...] = (), mode: str = "unique",
-         k: int = 4, pad: int = 1, name: str = "Asset") -> MeshResult:
+         k: int = 4, pad: int = 1, name: str = "Asset", wrap: bool = False) -> MeshResult:
     """palette: a Palette (or, as in the original API, its .materials dict). mode: 'unique' (default, per-piece
     baked atlas) or 'shared' (world_spec 2.3 area atlas)."""
     data = grid.data
@@ -290,7 +292,7 @@ def mesh(grid: VoxelGrid, palette, voxel: float, closed: tuple[str, ...] = (), m
     for p in parts:
         _geometry(p, origin, voxel, k, atlas, mode)
     allpos = np.concatenate([p.positions for p in parts]) if parts else np.zeros((1, 3))
-    return MeshResult(parts, k, atlas, voxel, grid.shape, allpos.min(0), allpos.max(0), mode=mode)
+    return MeshResult(parts, k, atlas, voxel, grid.shape, allpos.min(0), allpos.max(0), mode=mode, pad=pad, wrap=wrap)
 
 
 def _geometry(p: Part, origin, voxel, k, atlas, mode="unique"):
@@ -367,7 +369,7 @@ def _ao_corners(opaque: np.ndarray, d: int) -> np.ndarray:
     return out
 
 
-def texture(grid: VoxelGrid, res: MeshResult, palette: Palette, ao: bool = True, pad: int = 1) -> np.ndarray | None:
+def texture(grid: VoxelGrid, res: MeshResult, palette: Palette, ao: bool = True, pad: int | None = None) -> np.ndarray | None:
     """The PNG a piece needs for this palette: the shared area atlas, or the baked per-piece atlas."""
     if res.textured is None:
         return None
@@ -377,14 +379,20 @@ def texture(grid: VoxelGrid, res: MeshResult, palette: Palette, ao: bool = True,
 
 
 def bake(grid: VoxelGrid, res: MeshResult, palette: Palette, ao: bool = True, jitter: float | None = None,
-         pad: int = 1) -> np.ndarray | None:
-    """Unique mode: paint the per-piece atlas for one palette."""
+         pad: int | None = None) -> np.ndarray | None:
+    """Unique mode: paint the per-piece atlas for one palette. A tileable ground piece (res.wrap) gets a wide gutter that
+    continues the tile's own pattern across its edge, and its unused atlas takes the face's mean colour: the mip levels of
+    a far-off tile then blend with the tile itself, not with black or soil brown (that read as a dark grid on the lawn)."""
     p = res.textured
     if p is None:
         return None
+    if pad is None:
+        pad = res.pad
     k = res.k
     AW, AH = res.atlas_size
     img = np.zeros((AH, AW, 3), np.float32)
+    painted = np.zeros((AH, AW), bool)
+    top_mean: list = []
     lut = np.zeros((256, 3), np.float32)
     for i, r in enumerate(grid.roles[1:], start=1):
         lut[i] = palette.rgb(r)
@@ -423,7 +431,14 @@ def bake(grid: VoxelGrid, res: MeshResult, palette: Palette, ao: bool = True, ji
                 block = block * aot[..., None]
             block = np.transpose(block, (1, 0, 2))
             if pad:
-                block = np.pad(block, ((pad, pad), (pad, pad), (0, 0)), mode="edge")
+                block = np.pad(block, ((pad, pad), (pad, pad), (0, 0)),
+                               mode="wrap" if (res.wrap and d // 2 == 1 and du == grid.shape[ua] and dv == grid.shape[va]) else "edge")
             x, y = p.rects[qi]
             img[y - pad:y - pad + block.shape[0], x - pad:x - pad + block.shape[1]] = block
+            if res.wrap:
+                painted[y - pad:y - pad + block.shape[0], x - pad:x - pad + block.shape[1]] = True
+                if d == 2:
+                    top_mean.append(block.reshape(-1, 3).mean(0))
+    if res.wrap and painted.any():
+        img[~painted] = np.mean(top_mean, 0) if top_mean else img[painted].mean(0)
     return (np.clip(img, 0, 1) * 255 + 0.5).astype(np.uint8)

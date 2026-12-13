@@ -74,8 +74,8 @@
     "soil.shade"
   ],
   "atlas": {
-    "width": 256,
-    "height": 256,
+    "width": 512,
+    "height": 512,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -116,19 +116,19 @@
   "collisionMode": "kit",
   "collisionLimit": 12,
   "geometryHash": "af6dda47d560c7d4",
-  "glbHash": "d65c1ef1f873c144",
+  "glbHash": "7d15adc74adcefbe",
   "textureHash": {
-    "meadow": "426ca1805fdb67cb",
-    "candy": "48afc1b11a35b267",
-    "crystal": "eb28f4e59fa1458b",
-    "storm": "861b27dc1b9acfda",
-    "meadow_a": "8ea158d11c69f6e2",
-    "meadow_ab": "c6f76c9e23669cfb",
-    "meadow_b": "6890d56636193b07",
-    "meadow_c": "353656b68cb9b03d",
-    "meadow_d": "d85a0f979df31d19",
-    "meadow_db": "2fa6b2b1c2b720f2",
-    "meadow_e": "77aad8d81336b5c8"
+    "meadow": "99dd02edfa985d60",
+    "candy": "ae208dd1dc74511d",
+    "crystal": "08a4ead814575397",
+    "storm": "883b4e04e5fa581b",
+    "meadow_a": "aa46d62a77a717c8",
+    "meadow_ab": "fe7594ca5b8d019d",
+    "meadow_b": "269c6893f809d5ef",
+    "meadow_c": "b098a8d058279830",
+    "meadow_d": "1b5b579d7c6570cf",
+    "meadow_db": "d836ebb0e290c31b",
+    "meadow_e": "8d8d5d4af5d9aa11"
   },
   "spec": {},
   "sockets": null,
@@ -148,9 +148,9 @@
   },
   "timings": {
     "build": 0.002,
-    "mesh": 0.003,
-    "bake": 0.063,
-    "render": 0.073
+    "mesh": 0.011,
+    "bake": 0.363,
+    "render": 0.45
   },
   "roblox": {
     "model": null,

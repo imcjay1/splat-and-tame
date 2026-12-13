@@ -235,10 +235,18 @@ def texture_mode(kid: str, meta: dict, reason: bool = False):
     return (m, why) if reason else m
 
 
+def is_ground_tile(meta: dict) -> bool:
+    """A flat tileable ground tile: all four sides closed, so tiles abut and far-off mip levels see the neighbour."""
+    tags = meta.get("tags", [])
+    return "ground" in tags and "tileable" in tags and all(c in meta.get("closed", ()) for c in ("+x", "-x", "+z", "-z"))
+
+
 def mesh_piece(g, meta: dict, asset: str, primary, vox: float, budget: int):
     """Mesh a piece in its texture mode. Returns (MeshResult, mode, reason, triangles with the area atlas or None)."""
     mode, why = texture_mode(asset, meta, reason=True)
     kw = dict(closed=tuple(meta.get("closed", ())), k=CONFIG.get("texelsPerVoxel", 4), name=asset)
+    if is_ground_tile(meta):
+        kw.update(pad=CONFIG.get("groundGutter", 16), wrap=True)
     res = mesher.mesh(g, primary, vox, mode=mode, **kw)
     shared_tris = res.tris if mode == "shared" else None
     ratio = CONFIG.get("uniqueWhenTrisRatio")
@@ -348,7 +356,8 @@ def build_asset(d, asset: str, params: dict, voxel: float | None = None, palette
         pres, ptex, poffs = res, texs, None
         if meta.get("preview_tile"):
             nx, nz = meta["preview_tile"]
-            pres = mesher.mesh(g, primary, vox, closed=(), mode=mode, k=CONFIG.get("texelsPerVoxel", 4), name=asset)
+            pres = mesher.mesh(g, primary, vox, closed=(), mode=mode, k=CONFIG.get("texelsPerVoxel", 4), name=asset,
+                               **({"pad": res.pad, "wrap": res.wrap} if res.wrap else {}))
             ptex = {p: mesher.texture(g, pres, palmod.load(p), ao=CONFIG.get("ao", True)) for p in pals}
             poffs = [((i - (nx - 1) / 2) * W * vox, 0, (j - (nz - 1) / 2) * D * vox) for i in range(nx) for j in range(nz)]
         for p in (own_pals if previews == "all" else [] if previews == "none" else pals[:1]):

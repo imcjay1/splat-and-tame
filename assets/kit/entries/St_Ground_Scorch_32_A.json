@@ -114,18 +114,18 @@
   "collisionMode": "kit",
   "collisionLimit": 12,
   "geometryHash": "1dee94eb231646fd",
-  "glbHash": "c02eabf0e010f299",
+  "glbHash": "052ebd8a3296a606",
   "textureHash": {
-    "storm_a": "2464de65ddfda3f0",
-    "storm_ab": "1f1e169e661bea02",
-    "storm_b": "76b5f4bceb1d854c",
-    "storm_bb": "f3fb43d8d62bfd74",
-    "storm_c": "ea7e3e7d1d064b7e",
-    "storm_cb": "f1748ddb7e10162b",
-    "storm_d": "c57424f1067fc927",
-    "storm_db": "d9ad6b5427ada9ce",
-    "storm_e": "c345901101706cd2",
-    "storm_eb": "1d7a7b6f7a716c10"
+    "storm_a": "473fc1650b89c15e",
+    "storm_ab": "190a2e281edee6b3",
+    "storm_b": "c16a98b1965328b0",
+    "storm_bb": "d26aebd4a5c559ec",
+    "storm_c": "8b6503631a68934d",
+    "storm_cb": "19f7f74a9eb282d0",
+    "storm_d": "b683e8f4fb141882",
+    "storm_db": "0455490d2a0ae5c3",
+    "storm_e": "6ee58ec23c4db482",
+    "storm_eb": "243b41088c96ce8a"
   },
   "spec": {},
   "sockets": null,
@@ -143,9 +143,9 @@
     "texture:storm_eb": "assets/kit/textures/St_Ground_Scorch_32_A__storm_eb.png"
   },
   "timings": {
-    "build": 0.003,
-    "mesh": 0.01,
-    "bake": 0.11,
-    "render": 0.141
+    "build": 0.004,
+    "mesh": 0.016,
+    "bake": 0.272,
+    "render": 0.466
   }
 }

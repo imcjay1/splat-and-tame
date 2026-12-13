@@ -119,18 +119,18 @@
   "collisionMode": "kit",
   "collisionLimit": 12,
   "geometryHash": "719dc67ffec44ad0",
-  "glbHash": "840ead8288893737",
+  "glbHash": "ebcee062828bcb43",
   "textureHash": {
-    "candy_a": "1b8439bfdc8cf806",
-    "candy_ab": "751545dd4fcd73cf",
-    "candy_b": "985a115b4110913e",
-    "candy_bb": "0c43f5cf1317171e",
-    "candy_c": "7ad7f56a12c24f38",
-    "candy_cb": "7768e82f453e4924",
-    "candy_d": "252fcc640c309ae7",
-    "candy_db": "980ba204a24d8aba",
-    "candy_e": "0be9627ea70cefe6",
-    "candy_eb": "749da88f2ea82d7a"
+    "candy_a": "ee2058404f4a88a5",
+    "candy_ab": "d6a0d4413c234f2a",
+    "candy_b": "9f3e59b54bd1f670",
+    "candy_bb": "553396a8a3672c4e",
+    "candy_c": "b8326f5d65dabd1b",
+    "candy_cb": "8733fb1050d8d9bc",
+    "candy_d": "ceb9ae84f1a3bff0",
+    "candy_db": "5253d737c8ef9d36",
+    "candy_e": "659dc73a6262dd96",
+    "candy_eb": "85b4dc1e6974e3a6"
   },
   "spec": {},
   "sockets": null,
@@ -148,9 +148,9 @@
     "texture:candy_eb": "assets/kit/textures/C_Ground_Sprinkle_16_A__candy_eb.png"
   },
   "timings": {
-    "build": 0.003,
-    "mesh": 0.003,
-    "bake": 0.024,
+    "build": 0.022,
+    "mesh": 0.141,
+    "bake": 0.112,
     "render": 0.0
   }
 }

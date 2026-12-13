@@ -67,8 +67,8 @@
     "soil.shade"
   ],
   "atlas": {
-    "width": 512,
-    "height": 512,
+    "width": 1024,
+    "height": 1024,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -109,12 +109,12 @@
   "collisionMode": "kit",
   "collisionLimit": 12,
   "geometryHash": "169d95b9a54a5d61",
-  "glbHash": "d8ab56936e749770",
+  "glbHash": "652f0859e3806103",
   "textureHash": {
-    "meadow": "43655386ebd6f33d",
-    "candy": "ab0ef224d2042561",
-    "crystal": "8529d61f42173d57",
-    "storm": "79272c3f287a940e"
+    "meadow": "93d2710bc6c79197",
+    "candy": "f65e5ec23c70f1bc",
+    "crystal": "1e1f9fb062c73004",
+    "storm": "2682ed5a9df85316"
   },
   "spec": {},
   "sockets": null,
@@ -126,9 +126,9 @@
     "texture:storm": "assets/kit/textures/T_Ground_Flat_32_E__storm.png"
   },
   "timings": {
-    "build": 0.011,
-    "mesh": 0.012,
-    "bake": 0.152,
-    "render": 0.237
+    "build": 0.026,
+    "mesh": 0.041,
+    "bake": 0.998,
+    "render": 1.099
   }
 }

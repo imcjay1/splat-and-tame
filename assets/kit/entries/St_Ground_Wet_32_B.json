@@ -71,8 +71,8 @@
     "water"
   ],
   "atlas": {
-    "width": 512,
-    "height": 512,
+    "width": 1024,
+    "height": 1024,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -142,19 +142,19 @@
   ],
   "collisionMode": "kit",
   "collisionLimit": 12,
-  "geometryHash": "8987dd33319b8465",
-  "glbHash": "0d4c7829159fc471",
+  "geometryHash": "59894b77e43e832b",
+  "glbHash": "04b92e0cd337051b",
   "textureHash": {
-    "storm_a": "70d4f1ad9b23da09",
-    "storm_ab": "7d131fb3b55a9991",
-    "storm_b": "9b700eeaf66130a4",
-    "storm_bb": "89652e90ace140bf",
-    "storm_c": "7ebbbd5246619d04",
-    "storm_cb": "f5b8b052cabd03e1",
-    "storm_d": "05b441f4dcac2469",
-    "storm_db": "ad04981964d5c9c9",
-    "storm_e": "937bd23be17317ae",
-    "storm_eb": "d3e7d978677ca582"
+    "storm_a": "a1c94b61d71d4f4c",
+    "storm_ab": "95cb2103e1fefd3f",
+    "storm_b": "51c63c726228e5ce",
+    "storm_bb": "f60c4324fe07c96f",
+    "storm_c": "fb421107ad0614a3",
+    "storm_cb": "f6f5c07b4583a420",
+    "storm_d": "07f7ed9fb0f9437c",
+    "storm_db": "9df1cbdc6739cb2f",
+    "storm_e": "16693825656378fd",
+    "storm_eb": "83739d79c78573e2"
   },
   "spec": {},
   "sockets": null,
@@ -172,9 +172,9 @@
     "texture:storm_eb": "assets/kit/textures/St_Ground_Wet_32_B__storm_eb.png"
   },
   "timings": {
-    "build": 0.004,
-    "mesh": 0.014,
-    "bake": 0.179,
-    "render": 0.188
+    "build": 0.012,
+    "mesh": 0.053,
+    "bake": 1.066,
+    "render": 0.843
   }
 }

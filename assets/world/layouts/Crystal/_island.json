@@ -7,13 +7,18 @@
   {
    "kit": "T_Rock_Cliff_32_H24_B",
    "p": [
-    32,
+    32.0,
     5.5,
-    2
+    2.05
    ],
    "yaw": 0,
    "solid": false,
-   "role": "bluff"
+   "role": "bluff",
+   "nudge": [
+    0.0,
+    0.0,
+    0.05
+   ]
   },
   {
    "kit": "T_Rock_Lip_32_B",

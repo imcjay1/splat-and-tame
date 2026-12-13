@@ -67,9 +67,11 @@ EXT = exterior.preset("storm", lite=True, walls=False, n_pinnacles=3, n_stalacti
 BASE = {
     "exterior": EXT,
     "ground_flat": ["St_Ground_Flags_16_A"],
-    "ground_detail": ["St_Ground_Wet_16_A"],
-    "ground_detail_frac": 0.12,
+    "ground_detail": ["St_Ground_Flags_16_A"],
+    "ground_detail_frac": 0.0,
     "ground_32": ["St_Ground_Flags_32_A", "St_Ground_Flags_32_B"],
+    # wet rock lies in irregular blobs (noise above a threshold), about a quarter of the ground, never cell by cell
+    "ground_wet": {"flat": "St_Ground_Wet_16_A", "big": ["St_Ground_Wet_32_A"], "frac": 0.24, "scale": 44.0},
     "variants": ["A", "B"],
     "rim": ["T_Ground_Edge_Straight_A"],
     "cliffs": CLIFFS,
@@ -95,15 +97,13 @@ SHELL = th(cliffs={**CLIFFS, 32: ("St_BluffWall_H32", "T_Cliff_CornerOut_H32", 8
 PARAMS["theme"] = SHELL
 
 
-WET = th(ground_flat=["St_Ground_Wet_16_A"], ground_32=["St_Ground_Wet_32_A", "St_Ground_Wet_32_B"],
-         ground_detail=["St_Ground_Flags_16_A"])
+WET = th(ground_wet={**BASE["ground_wet"], "frac": 0.30, "salt": 11})
 SCORCH = th(ground_flat=["St_Ground_Scorch_16_A"], ground_32=["St_Ground_Scorch_32_A", "St_Ground_Scorch_32_B"],
-            ground_detail=["St_Ground_Flags_16_A"])
+            ground_detail=["St_Ground_Flags_16_A"], ground_detail_frac=0.12, ground_wet=None)
 # marsh: wet 32-stud tiles (one translucent part each) on flagstone 16s, so the water budget goes on pools and falls
-MARSHY = th(ground_flat=["St_Ground_Flags_16_A"], ground_32=["St_Ground_Wet_32_A", "St_Ground_Wet_32_B"],
-            ground_detail=["St_Ground_Wet_16_A"], ground_detail_frac=0.08)
+MARSHY = th(ground_wet={**BASE["ground_wet"], "frac": 0.21, "salt": 23})
 CLOUD = th(ground_flat=["St_CloudFloor_16_A"], ground_32=["St_CloudFloor_32_A"],
-           ground_detail=["St_CloudFloor_16_C"], rim=["St_CloudFloor_Edge_16_A"],
+           ground_detail=["St_CloudFloor_16_C"], ground_detail_frac=0.12, ground_wet=None, rim=["St_CloudFloor_Edge_16_A"],
            rim_corner="St_CloudFloor_CornerOut_16_A", rim_corner_in="St_CloudFloor_CornerIn_16_A")
 
 ROCKS = ["N_Rock_M_A", "N_Rock_M_B", "N_Rock_M_C"]
@@ -581,7 +581,7 @@ def storm_07(spec):
 
 def storm_08(spec):
     # half the 32-stud marsh tiles dry flagstone: the wider Marsh Falls needs the translucent-part budget
-    s = Stage(spec, "Storm_08", theme=th(**{**MARSHY, "ground_32": ["St_Ground_Wet_32_A", "St_Ground_Flags_32_A", "St_Ground_Flags_32_B"]}))
+    s = Stage(spec, "Storm_08", theme=th(**MARSHY))
     s.notes = ["Static Marsh: Marsh Falls drops 65 studs off the massif into the south pool; streams link it to the north pool",
                "across the marsh; a tall rod on the dry hummock, a line of crackling pylons wading through the reeds."]
     s.pool(1, 6, 2, 7)
@@ -628,7 +628,7 @@ def storm_10(spec):
     for i in range(1, 5):
         for j in range(0, 3):
             if not (j == 0 and "N" in s.outer):
-                s.set_tile(i, j, "St_Ground_Flags_16_A", 90 * ((i + j) % 4), kind="ground")
+                s.set_tile(i, j, "St_Ground_Flags_16_A", s.yaw_at(*s.tile_centre(i, j)), kind="ground")
     base(s, walk((0, 3), (6, 3)), "W", "E", (-34, 34), ("S", 20, 30), (50, 48, 270))
     slate_faces(s)
     hero(s, "St_AnvilForge_A", -10, -22, 0)
@@ -648,7 +648,7 @@ def storm_10(spec):
 def storm_11(spec):
     # (ext) the exterior lays plain tiles to the rim, so more 32-stud wet tiles (one translucent part each) fit: mix
     # in dry flagstone 32s to stay inside the 30-part transparent budget
-    s = Stage(spec, "Storm_11", theme=th(**{**WET, "ground_32": ["St_Ground_Wet_32_A", "St_Ground_Flags_32_A", "St_Ground_Wet_32_B"]}))
+    s = Stage(spec, "Storm_11", theme=th(**WET))
     s.notes = ["Downpour Docks: a river comes in from the east rim and widens into the harbour; piers, the mooring mast, crates",
                "and a gangway. The airship hangs over the water; lamp posts line the quay."]
     s.pool(1, 0, 5, 1)
@@ -816,7 +816,8 @@ def storm_20(spec):
     s.outer = set()
     for i in range(0, 8, 2):
         for j in range(0, 16, 2):
-            s.add(["St_Ground_Flags_32_A", "St_Ground_Flags_32_B"][(i + j) % 2], -48 + 16 * i, -4, -48 + 16 * j, 90 * ((i + j) % 4), cls="ground")
+            s.add(s.pick(["St_Ground_Flags_32_A", "St_Ground_Flags_32_B"], -48 + 16 * i, -48 + 16 * j), -48 + 16 * i, -4, -48 + 16 * j,
+                  s.yaw_at(-48 + 16 * i, -48 + 16 * j), cls="ground")
     s.slab([0, -2, 64], [128, 4, 256], "ground", "floor, both cells")
     s.add("L_ThunderAnvil_Plinth", 0, 0, 0, 0, cls="landmark", role="setPiece", landmarkAssembly=True)
     s.gate_arch("E")
