@@ -27,6 +27,11 @@ PATH_PALETTE = "Meadow"  # T_Path_Straight_B and T_Path_Corner_B both have meado
 # under it and one great hanging mass under the middle, in the hub palette, all in the shell (Persistent, no
 # collision). False keeps the old H24 cliffs and underside chunks.
 HUB_EXTERIOR = True
+# (hub5, review pass 5 item 3) the plaza is a dais 3 studs over the lawn (H_PlazaDais_A: three 1-stud steps round the
+# whole edge, corners notched 8), so the hub has three levels: lawn, plaza and the hero fountain's spire
+PY = 3
+DAIS_LEVELS = ((48, 1), (46, 2), (44, 3))   # (half size, top) per step, as H_PlazaDais
+DAIS_NOTCH = 8
 BRIDGE_WALK = 20   # Puff Bridge walkable width between the rails (bridges4)
 BRIDGE_MOUTH = 16  # between the gate posts at each end: the hub and Meadow rim lip openings, x 40 to 56
 UPGRADES = os.path.join(os.path.dirname(LAYOUTS), "..", "..", "src", "Shared", "Config", "Upgrades.luau")
@@ -143,11 +148,11 @@ class Hub:
         by the egg shop."""
         # garden ring round the fountain basin (x -12..12, z -6..18); the west side is the egg-stand line
         for x, z, yaw in ((0, -11, 0), (0, 23, 0), (17, 6, 90)):
-            self.box_for(self.add("D_Planter_B", x, 0, z, yaw, cls="M", palette="Meadow_A"), 0.9, "fountain planter")
+            self.box_for(self.add("D_Planter_B", x, PY, z, yaw, cls="M", palette="Meadow_A"), 0.9, "fountain planter")
         # benches facing the fountain
         # (hub4) the third bench (25, 30) made way for the Skill Shrine
         for x, z, face in ((-24, -10, (1, 0)), (24, -10, (-1, 0))):
-            self.box_for(self.add("D_Bench_A", x, 0, z, yaw_for((0, -1), face), cls="M"), 0.8, "bench")
+            self.box_for(self.add("D_Bench_A", x, PY, z, yaw_for((0, -1), face), cls="M"), 0.8, "bench")
         # banners in each island's colours (D_Flag_A in that island's A palette): poles a stud outside each portal's
         # passage, 4 studs out from its face, pennants flying outward across the pillars, so the passage and the
         # Plot2 path between the north portals stay open. D_Flag_A flies toward local +X from a pole 3.75 studs left
@@ -159,12 +164,12 @@ class Hub:
             for px, pz, fly in poles[:1]:     # (hub4) one banner a portal, for the triangle budget
                 yaw = yaw_for((1, 0), fly)
                 a = np.array([px, 0, pz], float) - rot(yaw) @ np.array([-3.75, 0, 0])
-                self.add("D_Flag_A", a[0], 0, a[2], yaw, cls="S", palette=f"{isl}_A", note=f"{isl} portal banner")
+                self.add("D_Flag_A", a[0], PY, a[2], yaw, cls="S", palette=f"{isl}_A", note=f"{isl} portal banner")
         # (hub4) the two lane lamps went: their Neon pays for the Skill Shrine's glowing nodes (hub Neon cap 40)
         # market by the egg shop: a stall north of it facing the portals, one south of it facing the lane, crates
-        self.box_for(self.add("D_MarketStall_A", -36, 0, 6, 0, cls="M", palette="Meadow_A"), 0.9, "market stall")
-        self.box_for(self.add("D_MarketStall_A", -30, 0, 44, 180, cls="M", palette="Meadow_A"), 0.9, "market stall")
-        self.box_for(self.add("D_Crates_A", -24, 0, 4, 90, cls="S", palette="Meadow_A"), 0.8, "crates")
+        # (hub5: the south stall stood on the dais steps; it went, and pays toward the hero fountain)
+        self.box_for(self.add("D_MarketStall_A", -36, PY, 6, 0, cls="M", palette="Meadow_A"), 0.9, "market stall")
+        self.box_for(self.add("D_Crates_A", -24, PY, 4, 90, cls="S", palette="Meadow_A"), 0.8, "crates")
 
     def gardens(self):
         """Hedges and flower beds in the gaps between the plots: hedge, hedge, planter and tree from the rim
@@ -211,7 +216,8 @@ class Hub:
         for k, name, role, x, z, yaw, tag, prompt in (
                 ("H_SkillShrine_A", "SkillShrine", "skillShrine", 24, 36, 0, "SkillShrine", [12, 10, 12]),
                 ("H_FusionForge_A", "FusionForge", "fusionForge", 48, 64, 0, "FusionForge", [12, 8, 10])):
-            pc = self.add(k, x, 0, z, yaw, cls="L", role=role)
+            y = PY if name == "SkillShrine" else 0              # (hub5) the shrine stands on the plaza dais
+            pc = self.add(k, x, y, z, yaw, cls="L", role=role)
             self.box_for(pc, 0.85, name)
             out.append({"name": name, "role": role, "p": pc["p"], "yaw": yaw, "promptSize": prompt, "tags": [tag],
                         "attributes": {}})
@@ -282,11 +288,18 @@ class Hub:
                 for a2, w, ft in parts:
                     bp = out * 144 + along * (a2 + w / 2)
                     if ft:
-                        k = ext[ft].format(h=H, v=fpick.pick(["A", "B", "C"] if ft == "headland" else ["A", "B"]))
+                        # (hub5) headland D: its turf shelf 2 under the lawn, so from above the lawn's edge bulges
+                        # out in lobes; boulders on the shelf make the rocky lip (and say "not walkable")
+                        k = ext[ft].format(h=H, v="D" if ft == "headland" else fpick.pick(["A", "B"]))
                         fw, _, fd = foot(k)
                         fh = meta(k)["footprintStuds"][1]   # grid height: the pivot is the grid bottom
                         pp = bp + out * (fd / 2 - X.BACK)
                         put(k, pp[0], top - fh, pp[1], yaw, "bluff")
+                        if ft == "headland":
+                            for off, dd, rk in ((-14, 12, "N_Rock_L_A"), (12, 16, "N_Rock_M_B")):
+                                q = out * (144 + dd) + along * (a2 + w / 2 + off)
+                                self.shell.append({"kit": rk, "p": [round(q[0]), -2.5, round(q[1])], "yaw": int(off * 7) % 4 * 90,
+                                                   "solid": False, "role": "bluff", "palette": "Meadow"})
                     else:
                         p = bp - out * (X.BACK - (X.BACK + X.JUT) / 2)
                         put(ext["cliff"].format(w=w, h=H, v=v), p[0], top - H, p[1], yaw, "bluff")
@@ -301,10 +314,14 @@ class Hub:
             e1, e2 = (0, sz), (sx, 0)
             cyaw = yaw_two((0, -1), (-1, 0), e1, e2)
             cp = np.array([sx * 144.0, sz * 144.0])
-            bk = ext["bastion"].format(h=H, v=fpick.pick(["A", "B"]))
+            bk = ext["bastion"].format(h=H, v="C")          # (hub5) shelf 2 under the lawn: a rounded corner lobe
             cin = foot(bk)[0] / 2 - 28
             bpv = cp - (np.array(e1, float) + np.array(e2, float)) * cin
             put(bk, bpv[0], top - meta(bk)["footprintStuds"][1], bpv[1], cyaw, "bluff")
+            for d1, d2, rk in ((18, 6, "N_Rock_L_B"), (8, 20, "N_Rock_M_A")):
+                q = cp + np.array(e1, float) * d1 + np.array(e2, float) * d2
+                self.shell.append({"kit": rk, "p": [round(q[0]), -2.5, round(q[1])], "yaw": (d1 * 3) % 4 * 90,
+                                   "solid": False, "role": "bluff", "palette": "Meadow"})
             # no LipOut: the bastion's corner cap is turfed, and its 3k triangles pay for the headlands
         # (kit/under3) under the rim: the hub's own belly (T_Rock_Belly_Hub_*, 2 x 2 cells of 152, yaw 0) hangs from
         # the cliffs' bottoms: an irregular rock lip that sweeps in to an off-centre keel and three boulder lobes
@@ -339,17 +356,19 @@ class Hub:
             for j in range(18):
                 x, z = -HALF + 8 + 16 * i, -HALF + 8 + 16 * j
                 if abs(x) < PLAZA and abs(z) < PLAZA:
-                    # hub2: one tile mesh turned four ways (the C variant cost a mesh and 108 tris for no read)
-                    self.add("H_PlazaTile_A", x, -2, z, 90 * ((i * 7 + j * 3) % 4), cls="ground")
+                    pass   # (hub5) the plaza dais replaces the 36 paving tiles
         for i in range(9):
             for j in range(9):
                 x, z = -HALF + 16 + 32 * i, -HALF + 16 + 32 * j
                 if abs(x) < PLAZA and abs(z) < PLAZA:
-                    # under the plaza paving (hub2: 9 big tiles instead of 36 T_Ground_Flat_C)
-                    self.add("T_Ground_Flat_32_D", x, -6, z, 0, cls="detail", note="under the plaza paving")
-                    continue
+                    continue   # under the dais
                 self.add("T_Ground_Flat_32_D", x, -4, z, 90 * ((i * j) % 4), cls="ground")
         self.slab([0, -2, 0], [288, 4, 288], "ground", "hub floor")
+        # the plaza dais: one mesh, and per step two boxes (a cross) that match its notched corners
+        self.add("H_PlazaDais_A", 0, -2, 0, 0, cls="ground", note="plaza dais, top +3")
+        for h, top in DAIS_LEVELS:
+            self.slab([0, top / 2, 0], [2 * (h - DAIS_NOTCH), top, 2 * h], "ground", f"plaza dais step {top}")
+            self.slab([0, top / 2, 0], [2 * h, top, 2 * (h - DAIS_NOTCH)], "ground", f"plaza dais step {top}")
         if HUB_EXTERIOR:
             self.rock_edge()
         else:
@@ -360,26 +379,28 @@ class Hub:
             self.add("T_Path_Straight_B", 48, 0, z, 0, cls="path")
 
         # plaza
-        f = self.add("H_Fountain_A", 0, 0, 6, 0, cls="XL", role="fountain")
-        self.slab([0, 4, 6], [20, 8, 20], "prop", "fountain basin")
+        # (hub5) the hero centrepiece: basin, rock spire with falls, a giant tamed creature on top (40 studs)
+        f = self.add("H_HeroFountain_A", 0, PY, 6, 0, cls="XL", role="fountain")
+        self.slab([0, PY + 1, 6], [23, 2, 23], "prop", "fountain basin")
+        self.slab([0, PY + 15, 6], [10, 26, 10], "prop", "fountain spire")
         portals = [("H_Portal_Meadow", -18, -40, 0, "Meadow"), ("H_Portal_Candy", 18, -40, 0, "Candy"),
                    ("H_Portal_Crystal", -40, -14, 90, "Crystal"), ("H_Portal_Storm", 40, -14, 270, "Storm")]
         pf = []
         for k, x, z, yaw, isl in portals:
-            self.add(k, x, 0, z, yaw, cls="XL", role="portal", islandId=isl)
+            self.add(k, x, PY, z, yaw, cls="XL", role="portal", islandId=isl)
             R = rot(yaw)
             for sx in (-10, 10):
-                c = R @ np.array([sx, 14.5, 0]) + np.array([x, 0, z])
+                c = R @ np.array([sx, 14.5, 0]) + np.array([x, PY, z])
                 self.slab(c, np.abs(R) @ np.array([4, 29, 6]), "prop", "portal pillar")
-            pf.append({"islandId": isl, "p": [x, 0, z], "yaw": yaw, "passage": "10 x 17 studs along local Z"})
-        shop = self.add("H_EggShop_A", -32, 0, 26, 270, cls="XL", role="eggShop")
+            pf.append({"islandId": isl, "p": [x, PY, z], "yaw": yaw, "passage": "10 x 17 studs along local Z"})
+        shop = self.add("H_EggShop_A", -32, PY, 26, 270, cls="XL", role="eggShop")
         self.box_for(shop, 0.9, "egg shop")
         egg = []
-        for n, z in enumerate((8, 16, 36, 44)):
-            pc = self.add("O_EggAltar_A", -14, 0, z, 270, cls="M", role="eggStand", slot=n + 1)
+        for n, z in enumerate((6, 14, 32, 40)):     # (hub5) 2 to 4 studs north, clear of the dais steps
+            pc = self.add("O_EggAltar_A", -14, PY, z, 270, cls="M", role="eggStand", slot=n + 1)
             self.box_for(pc, 0.8, "egg stand")
-            egg.append({"slot": n + 1, "p": [-14, 0, z], "yaw": 270})
-        lb = self.add("H_Leaderboard_A", 40, 0, 22, 90, cls="L", role="leaderboard")
+            egg.append({"slot": n + 1, "p": [-14, PY, z], "yaw": 270})
+        lb = self.add("H_Leaderboard_A", 40, PY, 22, 90, cls="L", role="leaderboard")
         self.box_for(lb, 1.0, "leaderboard")
         self.plaza()
 
@@ -506,7 +527,7 @@ class Hub:
                 "plots": plots, "portals": pf,
                 "eggShop": {"p": shop["p"], "yaw": shop["yaw"], "eggStands": egg},
                 "leaderboard": {"p": lb["p"], "yaw": lb["yaw"]},
-                "flockRing": {"p": [0, 0, 6], "radius": 22},
+                "flockRing": {"p": [0, PY, 6], "radius": 22},
                 "puffBridge": {"from": [48, 0, -144], "to": [48, 0, -240], "toStage": "Meadow_01", "width": BRIDGE_WALK,
                                "mouth": BRIDGE_MOUTH, "note": "flat deck slab, top y 0; bridge-deck check"},
                 "interactables": inter,

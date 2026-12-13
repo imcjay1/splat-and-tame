@@ -1,0 +1,289 @@
+{
+  "name": "H_HeroFountain_A",
+  "kitId": "H_HeroFountain_A",
+  "def": "tools/voxel/defs/hub/H_HeroFountain.py",
+  "variant": "A",
+  "group": "hub",
+  "category": "prop",
+  "example": false,
+  "tier": "S",
+  "texture": "unique",
+  "textureReason": "over budget with the area atlas",
+  "sharedTris": 5738,
+  "tags": [
+    "fountain",
+    "hub",
+    "solid",
+    "landmark"
+  ],
+  "solid": true,
+  "island": "hub",
+  "palettes": [
+    "hub"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    48,
+    80,
+    48
+  ],
+  "span": 80,
+  "footprintStuds": [
+    24.0,
+    40.0,
+    24.0
+  ],
+  "meshSizeStuds": [
+    23.0,
+    40.0,
+    23.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -20.0,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 4676,
+  "budget": 5200,
+  "overBudget": false,
+  "voxelCount": 17756,
+  "roles": [
+    "accent",
+    "accent.light",
+    "accent2",
+    "accent2.light",
+    "cloud.light",
+    "gold",
+    "grass",
+    "ink",
+    "rock",
+    "rock.dark",
+    "rock.light",
+    "stone",
+    "stone.light",
+    "water",
+    "water.dark",
+    "water.light"
+  ],
+  "atlas": {
+    "width": 1024,
+    "height": 512,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "H_HeroFountain_A",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 4250,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        23.0,
+        40.0,
+        23.0
+      ],
+      "centre": [
+        0.0,
+        20.0,
+        0.0
+      ],
+      "colour": null
+    },
+    {
+      "name": "H_HeroFountain_A_Water",
+      "material": "Glass",
+      "textured": false,
+      "tris": 166,
+      "transparency": 0.35,
+      "role": "water",
+      "size": [
+        21.0,
+        0.5,
+        21.0
+      ],
+      "centre": [
+        0.0,
+        1.25,
+        0.0
+      ],
+      "colour": {
+        "hub": "#5FBDEB"
+      }
+    },
+    {
+      "name": "H_HeroFountain_A_WaterDark",
+      "material": "Glass",
+      "textured": false,
+      "tris": 82,
+      "transparency": 0.35,
+      "role": "water.dark",
+      "size": [
+        21.0,
+        0.0,
+        21.0
+      ],
+      "centre": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "colour": {
+        "hub": "#3B7592"
+      }
+    },
+    {
+      "name": "H_HeroFountain_A_WaterLight",
+      "material": "Glass",
+      "textured": false,
+      "tris": 178,
+      "transparency": 0.35,
+      "role": "water.light",
+      "size": [
+        9.0,
+        24.5,
+        8.5
+      ],
+      "centre": [
+        -0.5,
+        13.75,
+        -1.25
+      ],
+      "colour": {
+        "hub": "#AADBF2"
+      }
+    }
+  ],
+  "collision": [
+    {
+      "c": [
+        0.0,
+        2.0,
+        0.0
+      ],
+      "s": [
+        24.0,
+        4.0,
+        8.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        2.0,
+        -6.0
+      ],
+      "s": [
+        16.0,
+        4.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        2.0,
+        6.0
+      ],
+      "s": [
+        16.0,
+        4.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        2.0,
+        -10.0
+      ],
+      "s": [
+        8.0,
+        4.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        2.0,
+        10.0
+      ],
+      "s": [
+        8.0,
+        4.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        12.0,
+        0.0
+      ],
+      "s": [
+        8.0,
+        16.0,
+        8.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        28.0,
+        2.0
+      ],
+      "s": [
+        8.0,
+        16.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        2.0,
+        30.0,
+        -2.0
+      ],
+      "s": [
+        4.0,
+        20.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        -2.0,
+        32.0,
+        -2.0
+      ],
+      "s": [
+        4.0,
+        16.0,
+        4.0
+      ]
+    }
+  ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
+  "geometryHash": "dc3434440ce952e9",
+  "glbHash": "fc2a75a7b316e675",
+  "textureHash": {
+    "hub": "57a35d027d08f351"
+  },
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/H_HeroFountain_A.glb",
+    "texture:hub": "assets/kit/textures/H_HeroFountain_A__hub.png",
+    "preview:hub": "assets/kit/previews/H_HeroFountain_A__hub.png"
+  },
+  "timings": {
+    "build": 0.396,
+    "mesh": 0.453,
+    "bake": 0.762,
+    "render": 0.833
+  }
+}
