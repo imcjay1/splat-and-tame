@@ -127,9 +127,16 @@ class Shell:
         def place(k, x, y, z, yaw, role):
             self.pieces.append(piece(k, x, y, z, yaw, role))
 
-        bottoms = ext_mod.rim_layout(self.spec, ext, rng, place)
+        # the rim draws from its own stream (silhouette3), so its features never shift the underside and extras
+        rim_rng = np.random.default_rng([int(rng.integers(2 ** 31)), 3])
+        feats: list = []
+        bottoms = ext_mod.rim_layout(self.spec, ext, rim_rng, place, feats)
+        ext["_features"] = feats
         # rim lips under the stages' rim risers (Stage.rim_risers) would poke out between the riser's buttresses
         self.pieces[start:] = ext_mod.drop_buried_lips(self.pieces[start:], self.spec)
+        rim = self.pieces[start:]
+        ext_mod.trim_rim(rim, ext.get("rim_budget", ext_mod.RIM_BUDGET.get(self.spec.island)))
+        self.pieces[start:] = rim
         n_rim = len(self.pieces)
         ext_mod.under_layout(self.spec, ext, rng, place, bottoms, self.core_top)
         n_under = len(self.pieces)

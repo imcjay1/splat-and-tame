@@ -1,0 +1,112 @@
+{
+  "name": "T_Rock_Bastion_H48_A",
+  "kitId": "T_Rock_Bastion_H48_A",
+  "def": "tools/voxel/defs/terrain/exterior/T_Rock_Bastion_H48.py",
+  "variant": "A",
+  "group": "terrain",
+  "category": "cliff",
+  "example": false,
+  "tier": "T",
+  "texture": "shared",
+  "textureReason": "META['texture']",
+  "sharedTris": 1716,
+  "tags": [
+    "terrain",
+    "cliff",
+    "exterior",
+    "corner",
+    "floating"
+  ],
+  "solid": false,
+  "island": "any",
+  "palettes": [
+    "meadow",
+    "candy",
+    "crystal",
+    "storm"
+  ],
+  "voxelSize": 1.0,
+  "voxels": [
+    84,
+    72,
+    84
+  ],
+  "span": 84,
+  "footprintStuds": [
+    84.0,
+    72.0,
+    84.0
+  ],
+  "meshSizeStuds": [
+    84.0,
+    72.0,
+    84.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -36.0,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 1716,
+  "budget": 5200,
+  "overBudget": false,
+  "voxelCount": 153541,
+  "roles": [
+    "grass",
+    "leaf.shade",
+    "rock",
+    "rock.light",
+    "soil",
+    "stone",
+    "stone.light"
+  ],
+  "atlas": {
+    "width": 1024,
+    "height": 1024,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "T_Rock_Bastion_H48_A",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 1716,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        84.0,
+        72.0,
+        84.0
+      ],
+      "centre": [
+        0.0,
+        36.0,
+        0.0
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [],
+  "collisionMode": "none",
+  "collisionLimit": 12,
+  "geometryHash": "b348fd354c38387e",
+  "glbHash": "7cde21ef2cb28cbe",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/T_Rock_Bastion_H48_A.glb",
+    "preview:meadow": "assets/kit/previews/T_Rock_Bastion_H48_A__meadow.png",
+    "preview:candy": "assets/kit/previews/T_Rock_Bastion_H48_A__candy.png",
+    "preview:crystal": "assets/kit/previews/T_Rock_Bastion_H48_A__crystal.png",
+    "preview:storm": "assets/kit/previews/T_Rock_Bastion_H48_A__storm.png"
+  },
+  "timings": {
+    "build": 0.098,
+    "mesh": 0.101,
+    "bake": 0.0,
+    "render": 1.542
+  }
+}
