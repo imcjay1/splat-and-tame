@@ -11,9 +11,10 @@ interior exactly as it is on disk and swaps only what the exterior owns:
   with the exterior theme (walls depend only on the cell, the neighbours and the recipe's wall calls);
 - drop-edge parapets go (the lower stage's rock wall carries a lip there), except on the summit (Meadow_20), whose
   parapets are hand placed;
-- _island.json is rebuilt by the shell with the exterior (its only drift was the massif wall courses), then the rim
-  and lobes take the palette of the stage cell they belong to (the turf on a lip matches that stage's grass, the
-  rock its walls; the lobes and core stay in the island palette), and the Puff Bridge gets a clear 16-stud opening in the lip;
+- _island.json is rebuilt by the shell with the exterior (its only drift was the massif wall courses), then the turf
+  lips take the palette of the stage cell they belong to (the lip matches that stage's grass) while every rock piece
+  (rim and wall cliffs, corners, step caps, lobes, core, extras) stays in the island palette Meadow_A, and the Puff
+  Bridge gets a clear 16-stud opening in the lip;
 - z-fighting is settled island-wide (zfight.fix_island), then every stage is validated.
 
 Idempotent: run it again after a kit or recipe change.
@@ -43,6 +44,7 @@ from compose.spec import CELL, EDGES, HALF  # noqa: E402
 import zfight  # noqa: E402
 
 OLD_WALL = ("T_Cliff_", "T_Terrace")      # wall courses and caps from the pre-exterior composer
+TURF = ("T_Rock_Lip",)                    # lips, LipOut and LipIn: the only exterior pieces in per-area palettes
 BRIDGE = (368.0, 640.0)                   # Puff Bridge meets Meadow_01's south rim here (island-local x, z)
 BRIDGE_GAP = (360.0, 376.0)               # lip opening along x (the bridge deck is 10 wide)
 
@@ -128,12 +130,18 @@ def splice_stage(mod, spec, sid: str, widths=None) -> dict:
     rock = [strip_nudge(dict(p)) for p in gen["pieces"] if p["kit"].startswith("T_Rock_")]
     # a wall's turf lip lies on the upper side (its pivot is 1 stud into the higher cell): it takes that cell's
     # palette, or the lip of a lower stage in another area paints the wrong grass on the upper stage's edge
+    # The rock of every wall is in the island rock palette, so walls and the shell's rim read as one rock mass and
+    # only the turf changes colour between areas.
     o = spec.stage_origin(sid)
+    rock_pal = spec.params.get("massif_palette")
     for p in rock:
-        if p["kit"].startswith("T_Rock_Lip"):
+        p.pop("palette", None)
+        if p["kit"].startswith(TURF):
             pal = cell_palette(spec, o[0] + p["p"][0], o[2] + p["p"][2])
             if pal and pal != cur["palette"]:
                 p["palette"] = pal
+        elif rock_pal and rock_pal != cur["palette"]:
+            p["palette"] = rock_pal
     out += rock
     slabs = [s for s in cur.get("collisionSlabs", []) if not str(s.get("note", "")).startswith("wall ")]
     slabs += [s for s in gen["collisionSlabs"] if str(s.get("note", "")).startswith("wall ")]
@@ -193,8 +201,9 @@ def ledge_hangs(sh) -> list[dict]:
 
 
 def finish_shell(spec, sh):
-    """Step caps, ledge roots and hero fragments; per-cell palettes on the rim (lobes, core and extras stay in the island palette,
-    so the underside reads as one rock mass); the Puff Bridge opening in the lip."""
+    """Step caps, ledge roots and hero fragments; per-cell palettes on the turf lips only (all rock, the lobes, core
+    and extras stay in the island palette, Meadow_A, so the rock reads as one island); the Puff Bridge opening in the
+    lip."""
     from compose.shell import piece
     ext = exterior.ext_of(merged_theme(spec))
     sh.pieces += step_caps(spec, ext)
@@ -204,7 +213,10 @@ def finish_shell(spec, sh):
     out = []
     for p in sh.pieces:
         k = p["kit"]
-        rim = p.get("role") == "bluff" and k.startswith("T_Rock_")
+        # only the turf changes colour by area: lips (and their corner lips) take the cell's palette; cliffs, corners,
+        # step caps and hangs stay in the island rock palette (13 Dec review: per-cell rock showed full-height colour
+        # seams at every area border from the hub)
+        rim = p.get("role") == "bluff" and k.startswith(TURF)
         if p.get("role") == "massif" and k.startswith("T_Rock_Lip"):
             # a massif wall's lip lies on the higher neighbour (a stage, or another massif cell)
             pal = cell_palette(spec, p["p"][0], p["p"][2])
