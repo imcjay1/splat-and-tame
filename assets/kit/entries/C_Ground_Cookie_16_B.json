@@ -7,9 +7,9 @@
   "category": "tile",
   "example": false,
   "tier": "S",
-  "texture": "shared",
-  "textureReason": "default",
-  "sharedTris": 1332,
+  "texture": "unique",
+  "textureReason": "META['texture']",
+  "sharedTris": null,
   "tags": [
     "candy",
     "ground",
@@ -59,7 +59,7 @@
     "+z",
     "-z"
   ],
-  "tris": 1332,
+  "tris": 956,
   "budget": 2400,
   "overBudget": false,
   "voxelCount": 7936,
@@ -80,7 +80,7 @@
       "name": "C_Ground_Cookie_16_B",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 1332,
+      "tris": 956,
       "transparency": 0.0,
       "role": null,
       "size": [
@@ -112,18 +112,39 @@
   ],
   "collisionMode": "kit",
   "collisionLimit": 12,
-  "geometryHash": "3aabaec677e8fce1",
-  "glbHash": "b0edaf6ba682e2e1",
-  "textureHash": {},
+  "geometryHash": "7af41c35b1429c00",
+  "glbHash": "0c726dd47a74707b",
+  "textureHash": {
+    "candy_a": "4c1ef0c38b08d7c7",
+    "candy_ab": "989bb20c220617af",
+    "candy_b": "7554c4df298c0901",
+    "candy_bb": "b3582d509b7573cc",
+    "candy_c": "778c094636339f55",
+    "candy_cb": "2881fb1730714c4e",
+    "candy_d": "b17dc323d4a215b3",
+    "candy_db": "0fda709a2aa34370",
+    "candy_e": "f98bb4eecc0f1203",
+    "candy_eb": "6a486a85cb259521"
+  },
   "spec": {},
   "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/C_Ground_Cookie_16_B.glb"
+    "glb": "assets/kit/meshes/C_Ground_Cookie_16_B.glb",
+    "texture:candy_a": "assets/kit/textures/C_Ground_Cookie_16_B__candy_a.png",
+    "texture:candy_ab": "assets/kit/textures/C_Ground_Cookie_16_B__candy_ab.png",
+    "texture:candy_b": "assets/kit/textures/C_Ground_Cookie_16_B__candy_b.png",
+    "texture:candy_bb": "assets/kit/textures/C_Ground_Cookie_16_B__candy_bb.png",
+    "texture:candy_c": "assets/kit/textures/C_Ground_Cookie_16_B__candy_c.png",
+    "texture:candy_cb": "assets/kit/textures/C_Ground_Cookie_16_B__candy_cb.png",
+    "texture:candy_d": "assets/kit/textures/C_Ground_Cookie_16_B__candy_d.png",
+    "texture:candy_db": "assets/kit/textures/C_Ground_Cookie_16_B__candy_db.png",
+    "texture:candy_e": "assets/kit/textures/C_Ground_Cookie_16_B__candy_e.png",
+    "texture:candy_eb": "assets/kit/textures/C_Ground_Cookie_16_B__candy_eb.png"
   },
   "timings": {
-    "build": 0.001,
-    "mesh": 0.004,
-    "bake": 0.0,
+    "build": 0.129,
+    "mesh": 0.026,
+    "bake": 3.358,
     "render": 0.0
   }
 }

@@ -8,8 +8,8 @@
   "example": false,
   "tier": "S",
   "texture": "unique",
-  "textureReason": "over budget with the area atlas",
-  "sharedTris": 2816,
+  "textureReason": "META['texture']",
+  "sharedTris": null,
   "tags": [
     "candy",
     "ground",
@@ -149,9 +149,9 @@
     "texture:candy_eb": "assets/kit/textures/C_Ground_Sprinkle_32_C__candy_eb.png"
   },
   "timings": {
-    "build": 0.072,
-    "mesh": 0.027,
-    "bake": 1.027,
+    "build": 0.073,
+    "mesh": 0.024,
+    "bake": 1.253,
     "render": 0.0
   }
 }

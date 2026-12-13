@@ -8,8 +8,8 @@
   "example": false,
   "tier": "S",
   "texture": "unique",
-  "textureReason": "area atlas costs over 1.5x the triangles",
-  "sharedTris": 2394,
+  "textureReason": "META['texture']",
+  "sharedTris": null,
   "tags": [
     "candy",
     "ground",
@@ -149,9 +149,9 @@
     "texture:candy_eb": "assets/kit/textures/C_Ground_Sprinkle_32_B__candy_eb.png"
   },
   "timings": {
-    "build": 0.034,
-    "mesh": 0.052,
-    "bake": 0.992,
+    "build": 0.085,
+    "mesh": 0.024,
+    "bake": 1.38,
     "render": 0.0
   }
 }

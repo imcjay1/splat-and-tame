@@ -16,6 +16,7 @@ META = {
     "islands": ISLANDS,
     "size": lambda p, tile: (p["n"], 8, p["n"]),
     "ground_y": 8,
+    "texture": "unique",   # (ground5b) never the shared area atlas: its swatches have no gutter, so far-off tile edges bled into the next swatch
     "closed": ["+x", "-x", "+z", "-z"],
     "budget": 2400,
     "variants": {f"{s}_{n // 2}_{v}": {"style": s, "n": n, "v": v} for s in STYLES for n in (32, 64) for v in ("ABC" if s in ("Sprinkle", "Licorice") else "AB")},
