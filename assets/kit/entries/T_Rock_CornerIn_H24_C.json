@@ -7,9 +7,9 @@
   "category": "cliff",
   "example": false,
   "tier": "T",
-  "texture": "unique",
+  "texture": "shared",
   "textureReason": "META['texture']",
-  "sharedTris": null,
+  "sharedTris": 956,
   "tags": [
     "terrain",
     "cliff",
@@ -48,8 +48,8 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 712,
-  "budget": 1325,
+  "tris": 956,
+  "budget": 2000,
   "overBudget": false,
   "voxelCount": 10767,
   "roles": [
@@ -57,15 +57,13 @@
     "grass.shade",
     "leaf.shade",
     "rock.dark",
-    "rock.shade",
     "soil",
-    "soil.light",
     "stone",
     "stone.light"
   ],
   "atlas": {
-    "width": 512,
-    "height": 256,
+    "width": 1024,
+    "height": 1024,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -73,7 +71,7 @@
       "name": "T_Rock_CornerIn_H24_C",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 712,
+      "tris": 956,
       "transparency": 0.0,
       "role": null,
       "size": [
@@ -92,31 +90,18 @@
   "collision": [],
   "collisionMode": "none",
   "collisionLimit": 12,
-  "geometryHash": "bfed72959868c4a4",
-  "glbHash": "c904b8c3f27d6347",
-  "textureHash": {
-    "meadow": "ad92eadb8cf9c47d",
-    "candy": "54c040373b91e71d",
-    "crystal": "a5c557694813e3dc",
-    "storm": "000b5f1c73e0141f"
-  },
+  "geometryHash": "e5794c43e477ecb7",
+  "glbHash": "0f7cefbca85cc2de",
+  "textureHash": {},
   "spec": {},
   "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/T_Rock_CornerIn_H24_C.glb",
-    "texture:meadow": "assets/kit/textures/T_Rock_CornerIn_H24_C__meadow.png",
-    "texture:candy": "assets/kit/textures/T_Rock_CornerIn_H24_C__candy.png",
-    "texture:crystal": "assets/kit/textures/T_Rock_CornerIn_H24_C__crystal.png",
-    "texture:storm": "assets/kit/textures/T_Rock_CornerIn_H24_C__storm.png",
-    "preview:meadow": "assets/kit/previews/T_Rock_CornerIn_H24_C__meadow.png",
-    "preview:candy": "assets/kit/previews/T_Rock_CornerIn_H24_C__candy.png",
-    "preview:crystal": "assets/kit/previews/T_Rock_CornerIn_H24_C__crystal.png",
-    "preview:storm": "assets/kit/previews/T_Rock_CornerIn_H24_C__storm.png"
+    "glb": "assets/kit/meshes/T_Rock_CornerIn_H24_C.glb"
   },
   "timings": {
-    "build": 0.018,
-    "mesh": 0.004,
-    "bake": 0.111,
-    "render": 0.396
+    "build": 0.002,
+    "mesh": 0.003,
+    "bake": 0.0,
+    "render": 0.0
   }
 }

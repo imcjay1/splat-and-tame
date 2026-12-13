@@ -5,8 +5,8 @@ import _exterior as X
 
 META = {
     "name": "T_Rock_MassifTop_64", "category": "cliff", "tags": ["terrain", "massif", "exterior", "solid"], "island": "any", "palettes": X.PAL4,
-    "voxel": 1.0, "size": (64, 40, 64), "variants": {"A": {}, "B": {}, "C": {}, "D": {}}, "budget": 1400,
-    "texture": "unique",
+    "voxel": 1.0, "size": (64, 40, 64), "variants": {"A": {}, "B": {}, "C": {}, "D": {}}, "budget": 2100,
+    "texture": "shared",
     "closed": ["+x", "-x", "+z", "-z"], "max_col_boxes": 24,
 }
 

@@ -7,9 +7,9 @@
   "category": "cliff",
   "example": false,
   "tier": "T",
-  "texture": "unique",
+  "texture": "shared",
   "textureReason": "META['texture']",
-  "sharedTris": null,
+  "sharedTris": 986,
   "tags": [
     "terrain",
     "massif",
@@ -22,7 +22,8 @@
     "meadow",
     "candy",
     "crystal",
-    "storm"
+    "storm",
+    "storm_c"
   ],
   "voxelSize": 1.0,
   "voxels": [
@@ -38,12 +39,12 @@
   ],
   "meshSizeStuds": [
     64.0,
-    39.0,
+    38.0,
     64.0
   ],
   "pivotOffset": [
     -0.0,
-    -19.5,
+    -19.0,
     -0.0
   ],
   "groundY": null,
@@ -53,23 +54,20 @@
     "+z",
     "-z"
   ],
-  "tris": 874,
-  "budget": 1400,
+  "tris": 986,
+  "budget": 2100,
   "overBudget": false,
-  "voxelCount": 123045,
+  "voxelCount": 120804,
   "roles": [
     "grass",
-    "grass.light",
-    "grass.shade",
     "rock.light",
     "soil",
-    "soil.light",
     "stone",
     "stone.light"
   ],
   "atlas": {
-    "width": 512,
-    "height": 512,
+    "width": 1024,
+    "height": 1024,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -77,17 +75,17 @@
       "name": "T_Rock_MassifTop_64_D",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 874,
+      "tris": 986,
       "transparency": 0.0,
       "role": null,
       "size": [
         64.0,
-        39.0,
+        38.0,
         64.0
       ],
       "centre": [
         0.0,
-        19.5,
+        19.0,
         0.0
       ],
       "colour": null
@@ -108,80 +106,80 @@
     },
     {
       "c": [
-        -2.0,
-        30.0,
-        16.0
-      ],
-      "s": [
-        52.0,
-        4.0,
-        16.0
-      ]
-    },
-    {
-      "c": [
         0.0,
-        30.0,
-        4.0
+        29.0,
+        12.0
       ],
       "s": [
-        48.0,
-        4.0,
+        56.0,
+        2.0,
         8.0
       ]
     },
     {
       "c": [
-        -10.0,
-        30.0,
-        26.0
+        -1.0,
+        29.0,
+        21.0
       ],
       "s": [
-        28.0,
-        4.0,
-        4.0
+        54.0,
+        2.0,
+        10.0
       ]
     },
     {
       "c": [
-        4.0,
-        30.0,
-        -22.0
+        -10.0,
+        29.0,
+        27.0
       ],
       "s": [
-        48.0,
-        4.0,
+        36.0,
+        2.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        1.0,
+        29.0,
         4.0
+      ],
+      "s": [
+        54.0,
+        2.0,
+        8.0
       ]
     },
     {
       "c": [
         2.0,
-        30.0,
-        -10.0
+        29.0,
+        -13.0
       ],
       "s": [
-        44.0,
-        4.0,
-        20.0
+        52.0,
+        2.0,
+        26.0
       ]
     },
     {
       "c": [
         6.0,
-        30.0,
-        -26.0
+        29.0,
+        -27.0
       ],
       "s": [
-        36.0,
-        4.0,
-        4.0
+        44.0,
+        2.0,
+        2.0
       ]
     },
     {
       "c": [
         -10.0,
-        34.0,
+        32.0,
         -4.0
       ],
       "s": [
@@ -193,103 +191,174 @@
     {
       "c": [
         -10.0,
-        34.0,
-        -10.0
+        32.0,
+        -9.0
       ],
       "s": [
+        8.0,
         4.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        -10.0,
+        32.0,
+        1.0
+      ],
+      "s": [
+        8.0,
         4.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        11.0,
+        31.0,
+        -9.0
+      ],
+      "s": [
+        14.0,
+        2.0,
+        6.0
+      ]
+    },
+    {
+      "c": [
+        11.0,
+        31.0,
+        -13.0
+      ],
+      "s": [
+        10.0,
+        2.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        11.0,
+        31.0,
+        -5.0
+      ],
+      "s": [
+        10.0,
+        2.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        11.0,
+        31.0,
+        -15.0
+      ],
+      "s": [
+        6.0,
+        2.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        11.0,
+        31.0,
+        -3.0
+      ],
+      "s": [
+        6.0,
+        2.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        11.0,
+        33.0,
+        -9.0
+      ],
+      "s": [
+        10.0,
+        2.0,
+        6.0
+      ]
+    },
+    {
+      "c": [
+        11.0,
+        33.0,
+        -13.0
+      ],
+      "s": [
+        6.0,
+        2.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        11.0,
+        33.0,
+        -5.0
+      ],
+      "s": [
+        6.0,
+        2.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        -11.0,
+        35.0,
+        -4.0
+      ],
+      "s": [
+        10.0,
+        2.0,
         4.0
       ]
     },
     {
       "c": [
         -10.0,
-        34.0,
+        35.0,
+        -7.0
+      ],
+      "s": [
+        8.0,
+        2.0,
         2.0
-      ],
-      "s": [
-        4.0,
-        4.0,
-        4.0
       ]
     },
     {
       "c": [
-        -2.0,
-        34.0,
-        16.0
-      ],
-      "s": [
-        4.0,
-        4.0,
-        8.0
-      ]
-    },
-    {
-      "c": [
-        10.0,
-        34.0,
-        -10.0
-      ],
-      "s": [
-        12.0,
-        4.0,
-        4.0
-      ]
-    },
-    {
-      "c": [
-        12.0,
-        34.0,
-        -14.0
+        -10.0,
+        35.0,
+        -1.0
       ],
       "s": [
         8.0,
-        4.0,
-        4.0
-      ]
-    },
-    {
-      "c": [
-        12.0,
-        34.0,
-        -6.0
-      ],
-      "s": [
-        8.0,
-        4.0,
-        4.0
+        2.0,
+        2.0
       ]
     }
   ],
   "collisionMode": "kit",
   "collisionLimit": 24,
-  "geometryHash": "6b008758b6cffe88",
-  "glbHash": "21df6fbbbd44c219",
-  "textureHash": {
-    "meadow": "e7b8758d2431bd6b",
-    "candy": "07ced7f121802160",
-    "crystal": "8e0e80b1c4042e43",
-    "storm": "52dc1b7c86774f48"
-  },
+  "geometryHash": "d3649e1c3c85e0d2",
+  "glbHash": "da28f3de0e91ddef",
+  "textureHash": {},
   "spec": {},
   "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/T_Rock_MassifTop_64_D.glb",
-    "texture:meadow": "assets/kit/textures/T_Rock_MassifTop_64_D__meadow.png",
-    "texture:candy": "assets/kit/textures/T_Rock_MassifTop_64_D__candy.png",
-    "texture:crystal": "assets/kit/textures/T_Rock_MassifTop_64_D__crystal.png",
-    "texture:storm": "assets/kit/textures/T_Rock_MassifTop_64_D__storm.png",
-    "preview:meadow": "assets/kit/previews/T_Rock_MassifTop_64_D__meadow.png",
-    "preview:candy": "assets/kit/previews/T_Rock_MassifTop_64_D__candy.png",
-    "preview:crystal": "assets/kit/previews/T_Rock_MassifTop_64_D__crystal.png",
-    "preview:storm": "assets/kit/previews/T_Rock_MassifTop_64_D__storm.png"
+    "glb": "assets/kit/meshes/T_Rock_MassifTop_64_D.glb"
   },
   "timings": {
-    "build": 0.07,
-    "mesh": 0.032,
-    "bake": 0.329,
-    "render": 0.824
+    "build": 0.004,
+    "mesh": 0.016,
+    "bake": 0.0,
+    "render": 0.0
   }
 }

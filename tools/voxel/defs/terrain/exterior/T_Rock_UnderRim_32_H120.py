@@ -5,8 +5,8 @@ import _exterior as X
 
 META = {
     "name": "T_Rock_UnderRim_32_H120", "category": "cliff", "tags": ["terrain", "underside", "exterior", "floating"], "island": "any", "palettes": X.PAL4,
-    "voxel": 1.0, "size": (32, 120, 72), "variants": {"A": {}, "B": {}, "C": {}}, "budget": 2310,
-    "texture": "unique", "collision": "none",
+    "voxel": 1.0, "size": (32, 120, 72), "variants": {"A": {}, "B": {}, "C": {}}, "budget": 3450,
+    "texture": "shared", "collision": "none",
 }
 
 

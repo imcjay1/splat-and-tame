@@ -128,6 +128,8 @@ class Shell:
             self.pieces.append(piece(k, x, y, z, yaw, role))
 
         bottoms = ext_mod.rim_layout(self.spec, ext, rng, place)
+        # rim lips under the stages' rim risers (Stage.rim_risers) would poke out between the riser's buttresses
+        self.pieces[start:] = ext_mod.drop_buried_lips(self.pieces[start:], self.spec)
         n_rim = len(self.pieces)
         ext_mod.under_layout(self.spec, ext, rng, place, bottoms, self.core_top)
         n_under = len(self.pieces)

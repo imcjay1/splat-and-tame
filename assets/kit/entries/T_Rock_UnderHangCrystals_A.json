@@ -7,9 +7,9 @@
   "category": "cliff",
   "example": false,
   "tier": "S",
-  "texture": "unique",
+  "texture": "shared",
   "textureReason": "META['texture']",
-  "sharedTris": null,
+  "sharedTris": 606,
   "tags": [
     "terrain",
     "underside",
@@ -57,8 +57,8 @@
   "closedSides": [
     "+y"
   ],
-  "tris": 458,
-  "budget": 1500,
+  "tris": 606,
+  "budget": 2250,
   "overBudget": false,
   "voxelCount": 2538,
   "roles": [
@@ -69,8 +69,8 @@
     "rock.shade"
   ],
   "atlas": {
-    "width": 512,
-    "height": 256,
+    "width": 1024,
+    "height": 1024,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -78,7 +78,7 @@
       "name": "T_Rock_UnderHangCrystals_A",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 430,
+      "tris": 578,
       "transparency": 0.0,
       "role": null,
       "size": [
@@ -127,49 +127,18 @@
   "collision": [],
   "collisionMode": "none",
   "collisionLimit": 12,
-  "geometryHash": "55068189c2e92082",
-  "glbHash": "862f0b8d61ed6193",
-  "textureHash": {
-    "crystal_a": "dbc3750cbefa8108",
-    "crystal_ab": "dbc3750cbefa8108",
-    "crystal_b": "40da11f4b80751cf",
-    "crystal_bb": "40da11f4b80751cf",
-    "crystal_c": "9908a28851dc605f",
-    "crystal_cb": "9908a28851dc605f",
-    "crystal_d": "5b560df55986fb2a",
-    "crystal_db": "5b560df55986fb2a",
-    "crystal_e": "be594c72eedb8869",
-    "crystal_eb": "be594c72eedb8869"
-  },
+  "geometryHash": "2a427990a462fd2a",
+  "glbHash": "5cf6c73fd7c4eea5",
+  "textureHash": {},
   "spec": {},
   "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/T_Rock_UnderHangCrystals_A.glb",
-    "texture:crystal_a": "assets/kit/textures/T_Rock_UnderHangCrystals_A__crystal_a.png",
-    "texture:crystal_ab": "assets/kit/textures/T_Rock_UnderHangCrystals_A__crystal_ab.png",
-    "texture:crystal_b": "assets/kit/textures/T_Rock_UnderHangCrystals_A__crystal_b.png",
-    "texture:crystal_bb": "assets/kit/textures/T_Rock_UnderHangCrystals_A__crystal_bb.png",
-    "texture:crystal_c": "assets/kit/textures/T_Rock_UnderHangCrystals_A__crystal_c.png",
-    "texture:crystal_cb": "assets/kit/textures/T_Rock_UnderHangCrystals_A__crystal_cb.png",
-    "texture:crystal_d": "assets/kit/textures/T_Rock_UnderHangCrystals_A__crystal_d.png",
-    "texture:crystal_db": "assets/kit/textures/T_Rock_UnderHangCrystals_A__crystal_db.png",
-    "texture:crystal_e": "assets/kit/textures/T_Rock_UnderHangCrystals_A__crystal_e.png",
-    "texture:crystal_eb": "assets/kit/textures/T_Rock_UnderHangCrystals_A__crystal_eb.png",
-    "preview:crystal_a": "assets/kit/previews/T_Rock_UnderHangCrystals_A__crystal_a.png",
-    "preview:crystal_ab": "assets/kit/previews/T_Rock_UnderHangCrystals_A__crystal_ab.png",
-    "preview:crystal_b": "assets/kit/previews/T_Rock_UnderHangCrystals_A__crystal_b.png",
-    "preview:crystal_bb": "assets/kit/previews/T_Rock_UnderHangCrystals_A__crystal_bb.png",
-    "preview:crystal_c": "assets/kit/previews/T_Rock_UnderHangCrystals_A__crystal_c.png",
-    "preview:crystal_cb": "assets/kit/previews/T_Rock_UnderHangCrystals_A__crystal_cb.png",
-    "preview:crystal_d": "assets/kit/previews/T_Rock_UnderHangCrystals_A__crystal_d.png",
-    "preview:crystal_db": "assets/kit/previews/T_Rock_UnderHangCrystals_A__crystal_db.png",
-    "preview:crystal_e": "assets/kit/previews/T_Rock_UnderHangCrystals_A__crystal_e.png",
-    "preview:crystal_eb": "assets/kit/previews/T_Rock_UnderHangCrystals_A__crystal_eb.png"
+    "glb": "assets/kit/meshes/T_Rock_UnderHangCrystals_A.glb"
   },
   "timings": {
-    "build": 0.002,
-    "mesh": 0.033,
-    "bake": 0.687,
-    "render": 1.434
+    "build": 0.001,
+    "mesh": 0.009,
+    "bake": 0.0,
+    "render": 0.0
   }
 }

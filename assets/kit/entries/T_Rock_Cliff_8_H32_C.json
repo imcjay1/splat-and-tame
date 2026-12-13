@@ -7,9 +7,9 @@
   "category": "cliff",
   "example": false,
   "tier": "T",
-  "texture": "unique",
+  "texture": "shared",
   "textureReason": "META['texture']",
-  "sharedTris": null,
+  "sharedTris": 450,
   "tags": [
     "terrain",
     "cliff",
@@ -48,8 +48,8 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 302,
-  "budget": 1185,
+  "tris": 450,
+  "budget": 1800,
   "overBudget": false,
   "voxelCount": 2666,
   "roles": [
@@ -58,14 +58,13 @@
     "leaf.shade",
     "rock.dark",
     "rock.light",
-    "rock.shade",
     "soil",
     "stone",
     "stone.light"
   ],
   "atlas": {
-    "width": 512,
-    "height": 256,
+    "width": 1024,
+    "height": 1024,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -73,7 +72,7 @@
       "name": "T_Rock_Cliff_8_H32_C",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 302,
+      "tris": 450,
       "transparency": 0.0,
       "role": null,
       "size": [
@@ -92,33 +91,18 @@
   "collision": [],
   "collisionMode": "none",
   "collisionLimit": 12,
-  "geometryHash": "2152bb93c7cfbea3",
-  "glbHash": "1aa1e1e7701f8791",
-  "textureHash": {
-    "meadow": "23e7b50979fd7f8f",
-    "candy": "1c4acafdf8237606",
-    "crystal": "fcd7ab401f288c3d",
-    "storm": "c18e3f24695be8e9",
-    "hub": "cced4937ca9cda21"
-  },
+  "geometryHash": "1a243a15121985c0",
+  "glbHash": "817cf8aa1f54ec73",
+  "textureHash": {},
   "spec": {},
   "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/T_Rock_Cliff_8_H32_C.glb",
-    "texture:meadow": "assets/kit/textures/T_Rock_Cliff_8_H32_C__meadow.png",
-    "texture:candy": "assets/kit/textures/T_Rock_Cliff_8_H32_C__candy.png",
-    "texture:crystal": "assets/kit/textures/T_Rock_Cliff_8_H32_C__crystal.png",
-    "texture:storm": "assets/kit/textures/T_Rock_Cliff_8_H32_C__storm.png",
-    "texture:hub": "assets/kit/textures/T_Rock_Cliff_8_H32_C__hub.png",
-    "preview:meadow": "assets/kit/previews/T_Rock_Cliff_8_H32_C__meadow.png",
-    "preview:candy": "assets/kit/previews/T_Rock_Cliff_8_H32_C__candy.png",
-    "preview:crystal": "assets/kit/previews/T_Rock_Cliff_8_H32_C__crystal.png",
-    "preview:storm": "assets/kit/previews/T_Rock_Cliff_8_H32_C__storm.png"
+    "glb": "assets/kit/meshes/T_Rock_Cliff_8_H32_C.glb"
   },
   "timings": {
-    "build": 0.003,
+    "build": 0.002,
     "mesh": 0.001,
-    "bake": 0.041,
-    "render": 0.269
+    "bake": 0.0,
+    "render": 0.0
   }
 }

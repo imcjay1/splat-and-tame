@@ -202,12 +202,12 @@ class Hub:
             self.shell.append({"kit": "N_Tree_Puff_S_A", "p": [x, y, z], "yaw": 0, "solid": False, "role": "islet"})
 
     def rock_edge(self):
-        """Exterior kit rim (shell, hub palette): H32 rock cliffs with their face plane on the plaza edge (+-144), top
+        """Exterior kit rim (shell, hub palette): H24 rock cliffs with their face plane on the plaza edge (+-144), top
         0.5 under the lawn, rounded outer corners, turf lips (none across the Puff Bridge exit, x 40 to 56 on the
         north edge, where the deck meets the lawn), lobes under the rim and T_Rock_Mass_XL under the middle."""
         from .. import exterior as X
         ext = X.preset("meadow")
-        H, top, f = 32, -0.5, 0.0
+        H, top, f = 24, -0.5, 0.0
         pick = X.NoRepeat(self.rng)
         def put(k, x, y, z, yaw, role):
             self.shell.append({"kit": k, "p": [round(x), round(y * 2) / 2, round(z)], "yaw": int(yaw) % 360,
@@ -243,7 +243,7 @@ class Hub:
             put(ext["corner_out"].format(h=H, v=v), p[0], top - H, p[1], cyaw, "bluff")
             put(ext["lip_out"].format(v=v), p[0], f - X.LIP_DROP, p[1], cyaw, "bluff")
         # under the rim: corner lobes, then 64 + 64 + 32 along each side; their inner edges meet the mass at +-80
-        LH = 72
+        LH = 48
         ltop = top - H
         for (sx, sz) in ((-1, -1), (1, -1), (1, 1), (-1, 1)):
             e1, e2 = (0, sz), (sx, 0)

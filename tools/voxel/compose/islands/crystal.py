@@ -337,7 +337,10 @@ def step_corner(s):
     The shell's rim runs straight through it (exterior.end_kind sees a stage, not the sky, to the west), so the
     rim cliff's and lobe's ends showed as a flat strip over the arrival stage. Two outer-corner pieces in the
     shell's palette round it off from the lip down to 01's lip: H24 beside the H24 rim cliff, H48 over the lobe."""
-    from ..exterior import LIP_DROP
+    from ..exterior import LIP_DROP, ext_of
+    ext = ext_of(s.theme) or {}
+    if ext.get("step_min") is not None:
+        return  # (v2) the core exterior caps rim steps itself (exterior.end_kind "step": CornerOut, LipOut, step lobe)
     yaw = yaw_two((0, -1), (-1, 0), (0, 1), (-1, 0))     # piece -Z, -X faces -> south, west
     x, z = -64 + 4, 64 - 4                                 # corner point (-64, 64), straights 16 from it
     pal = PARAMS["massif_palette"]

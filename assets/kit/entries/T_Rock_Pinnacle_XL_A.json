@@ -7,9 +7,9 @@
   "category": "cliff",
   "example": false,
   "tier": "T",
-  "texture": "unique",
+  "texture": "shared",
   "textureReason": "META['texture']",
-  "sharedTris": null,
+  "sharedTris": 4464,
   "tags": [
     "terrain",
     "underside",
@@ -24,7 +24,10 @@
     "candy",
     "crystal",
     "storm",
-    "meadow_a"
+    "candy_e",
+    "crystal_b",
+    "meadow_a",
+    "storm_c"
   ],
   "voxelSize": 1.0,
   "voxels": [
@@ -52,21 +55,17 @@
   "closedSides": [
     "+y"
   ],
-  "tris": 3422,
-  "budget": 4600,
+  "tris": 4464,
+  "budget": 6900,
   "overBudget": false,
   "voxelCount": 111899,
   "roles": [
-    "grass.shade",
-    "leaf.shade",
     "rock.dark",
-    "rock.dark.dark",
-    "rock.shade",
-    "stone.light"
+    "rock.dark.dark"
   ],
   "atlas": {
     "width": 1024,
-    "height": 512,
+    "height": 1024,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -74,7 +73,7 @@
       "name": "T_Rock_Pinnacle_XL_A",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 3422,
+      "tris": 4464,
       "transparency": 0.0,
       "role": null,
       "size": [
@@ -93,33 +92,18 @@
   "collision": [],
   "collisionMode": "none",
   "collisionLimit": 12,
-  "geometryHash": "5de4171bf9d04355",
-  "glbHash": "423e668554794d24",
-  "textureHash": {
-    "meadow": "612c24e763a491a7",
-    "candy": "a0001abf6329cdef",
-    "crystal": "33b6e7361a2b7963",
-    "storm": "dcd3432b860ad800",
-    "meadow_a": "0ee9498d6052ebf4"
-  },
+  "geometryHash": "97dc03f25e1961c0",
+  "glbHash": "c9456d8a1e67c3e1",
+  "textureHash": {},
   "spec": {},
   "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/T_Rock_Pinnacle_XL_A.glb",
-    "texture:meadow": "assets/kit/textures/T_Rock_Pinnacle_XL_A__meadow.png",
-    "texture:candy": "assets/kit/textures/T_Rock_Pinnacle_XL_A__candy.png",
-    "texture:crystal": "assets/kit/textures/T_Rock_Pinnacle_XL_A__crystal.png",
-    "texture:storm": "assets/kit/textures/T_Rock_Pinnacle_XL_A__storm.png",
-    "texture:meadow_a": "assets/kit/textures/T_Rock_Pinnacle_XL_A__meadow_a.png",
-    "preview:meadow": "assets/kit/previews/T_Rock_Pinnacle_XL_A__meadow.png",
-    "preview:candy": "assets/kit/previews/T_Rock_Pinnacle_XL_A__candy.png",
-    "preview:crystal": "assets/kit/previews/T_Rock_Pinnacle_XL_A__crystal.png",
-    "preview:storm": "assets/kit/previews/T_Rock_Pinnacle_XL_A__storm.png"
+    "glb": "assets/kit/meshes/T_Rock_Pinnacle_XL_A.glb"
   },
   "timings": {
-    "build": 0.398,
-    "mesh": 0.123,
-    "bake": 2.223,
-    "render": 1.721
+    "build": 0.013,
+    "mesh": 0.036,
+    "bake": 0.0,
+    "render": 0.0
   }
 }

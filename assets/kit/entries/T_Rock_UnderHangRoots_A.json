@@ -7,9 +7,9 @@
   "category": "cliff",
   "example": false,
   "tier": "S",
-  "texture": "unique",
+  "texture": "shared",
   "textureReason": "META['texture']",
-  "sharedTris": null,
+  "sharedTris": 574,
   "tags": [
     "terrain",
     "underside",
@@ -57,8 +57,8 @@
   "closedSides": [
     "+y"
   ],
-  "tris": 422,
-  "budget": 1500,
+  "tris": 574,
+  "budget": 2250,
   "overBudget": false,
   "voxelCount": 2212,
   "roles": [
@@ -68,8 +68,8 @@
     "rock.shade"
   ],
   "atlas": {
-    "width": 256,
-    "height": 256,
+    "width": 1024,
+    "height": 1024,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -77,7 +77,7 @@
       "name": "T_Rock_UnderHangRoots_A",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 422,
+      "tris": 574,
       "transparency": 0.0,
       "role": null,
       "size": [
@@ -96,49 +96,18 @@
   "collision": [],
   "collisionMode": "none",
   "collisionLimit": 12,
-  "geometryHash": "9c72972ddaa274a2",
-  "glbHash": "f37b10e33873f9d5",
-  "textureHash": {
-    "meadow_a": "4d24ca8a2b3b41ca",
-    "meadow_ab": "2462219f067980ca",
-    "meadow_b": "f26c44f710378523",
-    "meadow_bb": "dd9859d4b2f5a421",
-    "meadow_c": "5aef1a5d5e9c2241",
-    "meadow_cb": "2676bb7208422237",
-    "meadow_d": "32baa268a0119bc1",
-    "meadow_db": "d085ce785509934c",
-    "meadow_e": "a7bb791a377b6d34",
-    "meadow_eb": "5020ef0bc75a5ae6"
-  },
+  "geometryHash": "e589e1d41eb81377",
+  "glbHash": "9054f4ba34368d82",
+  "textureHash": {},
   "spec": {},
   "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/T_Rock_UnderHangRoots_A.glb",
-    "texture:meadow_a": "assets/kit/textures/T_Rock_UnderHangRoots_A__meadow_a.png",
-    "texture:meadow_ab": "assets/kit/textures/T_Rock_UnderHangRoots_A__meadow_ab.png",
-    "texture:meadow_b": "assets/kit/textures/T_Rock_UnderHangRoots_A__meadow_b.png",
-    "texture:meadow_bb": "assets/kit/textures/T_Rock_UnderHangRoots_A__meadow_bb.png",
-    "texture:meadow_c": "assets/kit/textures/T_Rock_UnderHangRoots_A__meadow_c.png",
-    "texture:meadow_cb": "assets/kit/textures/T_Rock_UnderHangRoots_A__meadow_cb.png",
-    "texture:meadow_d": "assets/kit/textures/T_Rock_UnderHangRoots_A__meadow_d.png",
-    "texture:meadow_db": "assets/kit/textures/T_Rock_UnderHangRoots_A__meadow_db.png",
-    "texture:meadow_e": "assets/kit/textures/T_Rock_UnderHangRoots_A__meadow_e.png",
-    "texture:meadow_eb": "assets/kit/textures/T_Rock_UnderHangRoots_A__meadow_eb.png",
-    "preview:meadow_a": "assets/kit/previews/T_Rock_UnderHangRoots_A__meadow_a.png",
-    "preview:meadow_ab": "assets/kit/previews/T_Rock_UnderHangRoots_A__meadow_ab.png",
-    "preview:meadow_b": "assets/kit/previews/T_Rock_UnderHangRoots_A__meadow_b.png",
-    "preview:meadow_bb": "assets/kit/previews/T_Rock_UnderHangRoots_A__meadow_bb.png",
-    "preview:meadow_c": "assets/kit/previews/T_Rock_UnderHangRoots_A__meadow_c.png",
-    "preview:meadow_cb": "assets/kit/previews/T_Rock_UnderHangRoots_A__meadow_cb.png",
-    "preview:meadow_d": "assets/kit/previews/T_Rock_UnderHangRoots_A__meadow_d.png",
-    "preview:meadow_db": "assets/kit/previews/T_Rock_UnderHangRoots_A__meadow_db.png",
-    "preview:meadow_e": "assets/kit/previews/T_Rock_UnderHangRoots_A__meadow_e.png",
-    "preview:meadow_eb": "assets/kit/previews/T_Rock_UnderHangRoots_A__meadow_eb.png"
+    "glb": "assets/kit/meshes/T_Rock_UnderHangRoots_A.glb"
   },
   "timings": {
     "build": 0.001,
-    "mesh": 0.011,
-    "bake": 0.456,
-    "render": 1.162
+    "mesh": 0.005,
+    "bake": 0.0,
+    "render": 0.0
   }
 }

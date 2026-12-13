@@ -5,8 +5,8 @@ import _exterior as X
 
 META = {
     "name": "T_Rock_Mass_XL", "category": "cliff", "tags": ["terrain", "underside", "exterior", "floating", "hero"], "island": "any", "palettes": X.PAL4,
-    "voxel": 1.0, "size": (160, 130, 160), "variants": {"A": {}, "B": {}, "C": {}}, "budget": 8800,
-    "texture": "unique", "collision": "none",
+    "voxel": 1.0, "size": (160, 130, 160), "variants": {"A": {}, "B": {}, "C": {}}, "budget": 13200,
+    "texture": "shared", "collision": "none",
     "closed": ["+y"],
 }
 

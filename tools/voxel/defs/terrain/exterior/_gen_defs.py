@@ -15,7 +15,7 @@ import _exterior as X
 META = {{
     "name": "{name}", "category": "cliff", "tags": {tags}, "island": "{island}", "palettes": {pals},
     "voxel": {voxel}, "size": {size}, "variants": {variants}, "budget": {budget},
-    "texture": "unique",{collision}{extra}
+    "texture": "shared",{collision}{extra}
 }}
 
 
@@ -139,8 +139,14 @@ for fam, title in (("Roots", "a root tangle (Meadow)"), ("Crystals", "a crystal 
         budget=1500, extra='\n    "closed": ["+y"],', call=f'X.build_under_hang(g, ctx, "{fam.lower()}")'))
 
 
+# the shared area atlas splits faces at its 16-voxel swatches (README "Textures"): about 1.4x the per-piece-texture
+# triangles, so budgets carry that factor
+ATLAS_FACTOR = 1.5
+
+
 def main():
     for d in DEFS:
+        d["budget"] = int(round(d["budget"] * ATLAS_FACTOR / 50.0) * 50)
         d.setdefault("island", "any")
         d.setdefault("pals", "X.PAL4")
         d.setdefault("collision", ' "collision": "none",')

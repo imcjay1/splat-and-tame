@@ -64,6 +64,8 @@ BASE = {
     "walls": True,                  # Stage.wall() uses the rock cliffs
     "wall_variants": 1,             # variants one stage's walls draw from (unique-mesh budget; widths still alternate)
     "wall_widths": {64: 0.6, 32: 0.4},  # widths stage walls draw from (fillers of 16 and 8 close the runs)
+    "wall_caps": False,             # CornerOut caps where a tall stage wall meets the outer rim (new meshes in the
+                                    # stage: off by default, the shell's step cap and step lobe cover the drop)
     "keepout": [],                  # [(x, z, r)] island-local columns kept clear of fragments (bridges, glide lanes)
     "floor": -255,                  # nothing hangs below this (Config.Islands bounds: 260 below the origin)
 }
@@ -584,3 +586,56 @@ def massif_joins(s, ext: dict) -> int:
                     a += w
                 n += 1
     return n
+
+
+def riser_lips(spec):
+    """Island-local lips of the stages' rim risers (Stage.rim_risers), from the stage files on disk: straight
+    [(yaw, perpendicular coordinate, lo, hi)] and corner [(x, z)]."""
+    import json
+    import os
+    straight, corners = [], []
+    for sid in spec.stage_ids:
+        path = spec.layout_path(sid)
+        if not os.path.exists(path):
+            continue
+        st = json.load(open(path))
+        c = st["cell"]
+        ox, oz = c[0] * CELL + HALF, c[1] * CELL + HALF
+        for pc in st["pieces"]:
+            if not pc.get("riser"):
+                continue
+            x, z = pc["p"][0] + ox, pc["p"][2] + oz
+            if pc["kit"].startswith("T_Rock_LipOut"):
+                corners.append((x, z))
+            elif pc["kit"].startswith("T_Rock_Lip_"):
+                w = foot(pc["kit"])[0]
+                horiz = pc["yaw"] in (0, 180)
+                straight.append((pc["yaw"], z if horiz else x, (x if horiz else z) - w / 2, (x if horiz else z) + w / 2))
+    return straight, corners
+
+
+def drop_buried_lips(pieces: list, spec) -> list:
+    """The rim lips a stage's riser stands on (the riser carries its own lip at the raised floor; the buried one
+    pokes out between its buttresses): returns pieces without them."""
+    straight, corners = riser_lips(spec)
+    if not straight and not corners:
+        return pieces
+    keep = []
+    for pc in pieces:
+        k = pc["kit"]
+        if pc.get("role") == "bluff" and k.startswith("T_Rock_LipOut"):
+            if any(abs(pc["p"][0] - x) < 1.5 and abs(pc["p"][2] - z) < 1.5 for x, z in corners):
+                continue
+        elif pc.get("role") == "bluff" and k.startswith("T_Rock_Lip_"):
+            w = foot(k)[0]
+            horiz = pc["yaw"] in (0, 180)
+            perp = pc["p"][2] if horiz else pc["p"][0]
+            a0 = (pc["p"][0] if horiz else pc["p"][2]) - w / 2
+            reach = a0
+            for lo, hi in sorted((lo, hi) for y, q, lo, hi in straight if y == pc["yaw"] and abs(q - perp) < 1.0):
+                if lo <= reach + 0.5:
+                    reach = max(reach, hi)
+            if reach >= a0 + w - 0.5:
+                continue
+        keep.append(pc)
+    return keep

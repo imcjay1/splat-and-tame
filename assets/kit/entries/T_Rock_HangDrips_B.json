@@ -7,9 +7,9 @@
   "category": "cliff",
   "example": false,
   "tier": "S",
-  "texture": "unique",
+  "texture": "shared",
   "textureReason": "META['texture']",
-  "sharedTris": null,
+  "sharedTris": 464,
   "tags": [
     "terrain",
     "exterior",
@@ -54,8 +54,8 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 174,
-  "budget": 700,
+  "tris": 464,
+  "budget": 1050,
   "overBudget": false,
   "voxelCount": 397,
   "roles": [
@@ -65,8 +65,8 @@
     "grass.light"
   ],
   "atlas": {
-    "width": 256,
-    "height": 256,
+    "width": 1024,
+    "height": 1024,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -74,7 +74,7 @@
       "name": "T_Rock_HangDrips_B",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 174,
+      "tris": 464,
       "transparency": 0.0,
       "role": null,
       "size": [
@@ -93,49 +93,18 @@
   "collision": [],
   "collisionMode": "none",
   "collisionLimit": 12,
-  "geometryHash": "51d6030d84450df5",
-  "glbHash": "8fbc93950d8a42f7",
-  "textureHash": {
-    "candy_a": "3d3f711cad897ae2",
-    "candy_ab": "c9c7aa66dbe6ae67",
-    "candy_b": "30c0b4e9d02a7945",
-    "candy_bb": "3680ddb94d44f9f7",
-    "candy_c": "ea44c18927bd2672",
-    "candy_cb": "eb744d3ca53b9d84",
-    "candy_d": "388a05a53fe91226",
-    "candy_db": "8dfd2df0dd32b940",
-    "candy_e": "7e7a740abcc76b6e",
-    "candy_eb": "54623019c5f2adf2"
-  },
+  "geometryHash": "969f1af973a15d80",
+  "glbHash": "f55610d273f8a183",
+  "textureHash": {},
   "spec": {},
   "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/T_Rock_HangDrips_B.glb",
-    "texture:candy_a": "assets/kit/textures/T_Rock_HangDrips_B__candy_a.png",
-    "texture:candy_ab": "assets/kit/textures/T_Rock_HangDrips_B__candy_ab.png",
-    "texture:candy_b": "assets/kit/textures/T_Rock_HangDrips_B__candy_b.png",
-    "texture:candy_bb": "assets/kit/textures/T_Rock_HangDrips_B__candy_bb.png",
-    "texture:candy_c": "assets/kit/textures/T_Rock_HangDrips_B__candy_c.png",
-    "texture:candy_cb": "assets/kit/textures/T_Rock_HangDrips_B__candy_cb.png",
-    "texture:candy_d": "assets/kit/textures/T_Rock_HangDrips_B__candy_d.png",
-    "texture:candy_db": "assets/kit/textures/T_Rock_HangDrips_B__candy_db.png",
-    "texture:candy_e": "assets/kit/textures/T_Rock_HangDrips_B__candy_e.png",
-    "texture:candy_eb": "assets/kit/textures/T_Rock_HangDrips_B__candy_eb.png",
-    "preview:candy_a": "assets/kit/previews/T_Rock_HangDrips_B__candy_a.png",
-    "preview:candy_ab": "assets/kit/previews/T_Rock_HangDrips_B__candy_ab.png",
-    "preview:candy_b": "assets/kit/previews/T_Rock_HangDrips_B__candy_b.png",
-    "preview:candy_bb": "assets/kit/previews/T_Rock_HangDrips_B__candy_bb.png",
-    "preview:candy_c": "assets/kit/previews/T_Rock_HangDrips_B__candy_c.png",
-    "preview:candy_cb": "assets/kit/previews/T_Rock_HangDrips_B__candy_cb.png",
-    "preview:candy_d": "assets/kit/previews/T_Rock_HangDrips_B__candy_d.png",
-    "preview:candy_db": "assets/kit/previews/T_Rock_HangDrips_B__candy_db.png",
-    "preview:candy_e": "assets/kit/previews/T_Rock_HangDrips_B__candy_e.png",
-    "preview:candy_eb": "assets/kit/previews/T_Rock_HangDrips_B__candy_eb.png"
+    "glb": "assets/kit/meshes/T_Rock_HangDrips_B.glb"
   },
   "timings": {
-    "build": 0.002,
+    "build": 0.001,
     "mesh": 0.001,
-    "bake": 0.24,
-    "render": 1.433
+    "bake": 0.129,
+    "render": 0.0
   }
 }

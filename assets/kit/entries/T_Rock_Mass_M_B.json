@@ -7,9 +7,9 @@
   "category": "cliff",
   "example": false,
   "tier": "T",
-  "texture": "unique",
+  "texture": "shared",
   "textureReason": "META['texture']",
-  "sharedTris": null,
+  "sharedTris": 3338,
   "tags": [
     "terrain",
     "underside",
@@ -24,7 +24,10 @@
     "candy",
     "crystal",
     "storm",
-    "meadow_a"
+    "candy_e",
+    "crystal_b",
+    "meadow_a",
+    "storm_c"
   ],
   "voxelSize": 1.0,
   "voxels": [
@@ -52,19 +55,14 @@
   "closedSides": [
     "+y"
   ],
-  "tris": 2582,
-  "budget": 4000,
+  "tris": 3338,
+  "budget": 6000,
   "overBudget": false,
   "voxelCount": 215771,
   "roles": [
-    "grass.shade",
-    "leaf.shade",
-    "rock",
     "rock.dark",
     "rock.dark.dark",
-    "rock.light",
-    "rock.shade",
-    "stone.light"
+    "rock.shade"
   ],
   "atlas": {
     "width": 1024,
@@ -76,7 +74,7 @@
       "name": "T_Rock_Mass_M_B",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 2582,
+      "tris": 3338,
       "transparency": 0.0,
       "role": null,
       "size": [
@@ -95,33 +93,18 @@
   "collision": [],
   "collisionMode": "none",
   "collisionLimit": 12,
-  "geometryHash": "73f790135237acd9",
-  "glbHash": "b857e2a35f74f333",
-  "textureHash": {
-    "meadow": "d1e415b2525c084e",
-    "candy": "f757ec7a6c4f8398",
-    "crystal": "1f9f483e22c4cd63",
-    "storm": "9aa64a0304de241f",
-    "meadow_a": "1391cb26b68a2f8f"
-  },
+  "geometryHash": "2d8add769fd95464",
+  "glbHash": "1e1230cc30652398",
+  "textureHash": {},
   "spec": {},
   "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/T_Rock_Mass_M_B.glb",
-    "texture:meadow": "assets/kit/textures/T_Rock_Mass_M_B__meadow.png",
-    "texture:candy": "assets/kit/textures/T_Rock_Mass_M_B__candy.png",
-    "texture:crystal": "assets/kit/textures/T_Rock_Mass_M_B__crystal.png",
-    "texture:storm": "assets/kit/textures/T_Rock_Mass_M_B__storm.png",
-    "texture:meadow_a": "assets/kit/textures/T_Rock_Mass_M_B__meadow_a.png",
-    "preview:meadow": "assets/kit/previews/T_Rock_Mass_M_B__meadow.png",
-    "preview:candy": "assets/kit/previews/T_Rock_Mass_M_B__candy.png",
-    "preview:crystal": "assets/kit/previews/T_Rock_Mass_M_B__crystal.png",
-    "preview:storm": "assets/kit/previews/T_Rock_Mass_M_B__storm.png"
+    "glb": "assets/kit/meshes/T_Rock_Mass_M_B.glb"
   },
   "timings": {
-    "build": 0.788,
-    "mesh": 0.196,
-    "bake": 2.613,
-    "render": 1.563
+    "build": 0.098,
+    "mesh": 0.059,
+    "bake": 0.0,
+    "render": 0.0
   }
 }

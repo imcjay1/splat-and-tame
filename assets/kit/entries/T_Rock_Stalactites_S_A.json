@@ -7,9 +7,9 @@
   "category": "cliff",
   "example": false,
   "tier": "T",
-  "texture": "unique",
+  "texture": "shared",
   "textureReason": "META['texture']",
-  "sharedTris": null,
+  "sharedTris": 362,
   "tags": [
     "terrain",
     "underside",
@@ -23,6 +23,8 @@
     "candy",
     "crystal",
     "storm",
+    "candy_e",
+    "crystal_b",
     "meadow_a"
   ],
   "voxelSize": 1.0,
@@ -51,18 +53,16 @@
   "closedSides": [
     "+y"
   ],
-  "tris": 324,
-  "budget": 600,
+  "tris": 362,
+  "budget": 900,
   "overBudget": false,
   "voxelCount": 800,
   "roles": [
-    "rock",
-    "rock.dark",
     "rock.shade"
   ],
   "atlas": {
-    "width": 256,
-    "height": 128,
+    "width": 1024,
+    "height": 1024,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -70,7 +70,7 @@
       "name": "T_Rock_Stalactites_S_A",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 324,
+      "tris": 362,
       "transparency": 0.0,
       "role": null,
       "size": [
@@ -89,33 +89,18 @@
   "collision": [],
   "collisionMode": "none",
   "collisionLimit": 12,
-  "geometryHash": "78d913d4d7d1ee9e",
-  "glbHash": "42b63f2124e176d8",
-  "textureHash": {
-    "meadow": "eb51bcfd0163386a",
-    "candy": "0329e3c2d7f2bd83",
-    "crystal": "73990b894ef190e4",
-    "storm": "a57339fca79e578c",
-    "meadow_a": "7e9e1f2f283491c1"
-  },
+  "geometryHash": "f59bfd89f2b9c4dd",
+  "glbHash": "208706cdea8fa0f6",
+  "textureHash": {},
   "spec": {},
   "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/T_Rock_Stalactites_S_A.glb",
-    "texture:meadow": "assets/kit/textures/T_Rock_Stalactites_S_A__meadow.png",
-    "texture:candy": "assets/kit/textures/T_Rock_Stalactites_S_A__candy.png",
-    "texture:crystal": "assets/kit/textures/T_Rock_Stalactites_S_A__crystal.png",
-    "texture:storm": "assets/kit/textures/T_Rock_Stalactites_S_A__storm.png",
-    "texture:meadow_a": "assets/kit/textures/T_Rock_Stalactites_S_A__meadow_a.png",
-    "preview:meadow": "assets/kit/previews/T_Rock_Stalactites_S_A__meadow.png",
-    "preview:candy": "assets/kit/previews/T_Rock_Stalactites_S_A__candy.png",
-    "preview:crystal": "assets/kit/previews/T_Rock_Stalactites_S_A__crystal.png",
-    "preview:storm": "assets/kit/previews/T_Rock_Stalactites_S_A__storm.png"
+    "glb": "assets/kit/meshes/T_Rock_Stalactites_S_A.glb"
   },
   "timings": {
-    "build": 0.003,
-    "mesh": 0.013,
-    "bake": 0.157,
-    "render": 0.526
+    "build": 0.001,
+    "mesh": 0.001,
+    "bake": 0.0,
+    "render": 0.0
   }
 }

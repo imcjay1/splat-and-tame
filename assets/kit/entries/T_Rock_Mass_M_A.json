@@ -7,9 +7,9 @@
   "category": "cliff",
   "example": false,
   "tier": "T",
-  "texture": "unique",
+  "texture": "shared",
   "textureReason": "META['texture']",
-  "sharedTris": null,
+  "sharedTris": 3574,
   "tags": [
     "terrain",
     "underside",
@@ -51,19 +51,14 @@
   "closedSides": [
     "+y"
   ],
-  "tris": 2826,
-  "budget": 4000,
+  "tris": 3574,
+  "budget": 6000,
   "overBudget": false,
   "voxelCount": 230500,
   "roles": [
-    "grass.shade",
-    "leaf.shade",
-    "rock",
     "rock.dark",
     "rock.dark.dark",
-    "rock.light",
-    "rock.shade",
-    "stone.light"
+    "rock.shade"
   ],
   "atlas": {
     "width": 1024,
@@ -75,7 +70,7 @@
       "name": "T_Rock_Mass_M_A",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 2826,
+      "tris": 3574,
       "transparency": 0.0,
       "role": null,
       "size": [
@@ -94,31 +89,18 @@
   "collision": [],
   "collisionMode": "none",
   "collisionLimit": 12,
-  "geometryHash": "35ac3677d628e4ac",
-  "glbHash": "c0b19300d21bf209",
-  "textureHash": {
-    "meadow": "d83521eb340cc730",
-    "candy": "6c71cd1d3e767adc",
-    "crystal": "321192f02095d747",
-    "storm": "c48df6dd62af80e6"
-  },
+  "geometryHash": "8b9879f8b347b8f3",
+  "glbHash": "8330424ef1608de4",
+  "textureHash": {},
   "spec": {},
   "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/T_Rock_Mass_M_A.glb",
-    "texture:meadow": "assets/kit/textures/T_Rock_Mass_M_A__meadow.png",
-    "texture:candy": "assets/kit/textures/T_Rock_Mass_M_A__candy.png",
-    "texture:crystal": "assets/kit/textures/T_Rock_Mass_M_A__crystal.png",
-    "texture:storm": "assets/kit/textures/T_Rock_Mass_M_A__storm.png",
-    "preview:meadow": "assets/kit/previews/T_Rock_Mass_M_A__meadow.png",
-    "preview:candy": "assets/kit/previews/T_Rock_Mass_M_A__candy.png",
-    "preview:crystal": "assets/kit/previews/T_Rock_Mass_M_A__crystal.png",
-    "preview:storm": "assets/kit/previews/T_Rock_Mass_M_A__storm.png"
+    "glb": "assets/kit/meshes/T_Rock_Mass_M_A.glb"
   },
   "timings": {
-    "build": 1.205,
-    "mesh": 0.264,
-    "bake": 2.7,
-    "render": 1.803
+    "build": 0.121,
+    "mesh": 0.126,
+    "bake": 0.0,
+    "render": 0.0
   }
 }

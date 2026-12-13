@@ -5,8 +5,8 @@ import _exterior as X
 
 META = {
     "name": "T_Rock_UnderHangStorm", "category": "cliff", "tags": ["terrain", "underside", "exterior", "decor", "floating"], "island": "storm", "palettes": X.island_palettes('storm'),
-    "voxel": 0.5, "size": (32, 48, 32), "variants": {"A": {}, "B": {}}, "budget": 1500,
-    "texture": "unique", "collision": "none",
+    "voxel": 0.5, "size": (32, 48, 32), "variants": {"A": {}, "B": {}}, "budget": 2250,
+    "texture": "shared", "collision": "none",
     "closed": ["+y"],
 }
 

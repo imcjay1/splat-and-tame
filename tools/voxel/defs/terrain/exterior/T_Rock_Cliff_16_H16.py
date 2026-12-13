@@ -5,8 +5,8 @@ import _exterior as X
 
 META = {
     "name": "T_Rock_Cliff_16_H16", "category": "cliff", "tags": ["terrain", "cliff", "exterior"], "island": "any", "palettes": X.PAL4,
-    "voxel": 1.0, "size": (16, 16, 20), "variants": {"A": {}, "B": {}, "C": {}}, "budget": 846,
-    "texture": "unique", "collision": "none",
+    "voxel": 1.0, "size": (16, 16, 20), "variants": {"A": {}, "B": {}, "C": {}}, "budget": 1250,
+    "texture": "shared", "collision": "none",
 }
 
 

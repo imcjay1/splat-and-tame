@@ -5,8 +5,8 @@ import _exterior as X
 
 META = {
     "name": "T_Rock_Lip_8", "category": "cliff", "tags": ["terrain", "rim", "exterior", "lip", "floating"], "island": "any", "palettes": X.PAL4,
-    "voxel": 0.5, "size": (16, 12, 12), "variants": {"A": {}, "B": {}, "C": {}}, "budget": 396,
-    "texture": "unique", "collision": "none",
+    "voxel": 0.5, "size": (16, 12, 12), "variants": {"A": {}, "B": {}, "C": {}}, "budget": 600,
+    "texture": "shared", "collision": "none",
 }
 
 

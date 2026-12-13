@@ -292,8 +292,11 @@ def rim_risers(self):
     the boundary, the top 1 under the tiles and a lip; island corners get CornerOut and LipOut. Pieces carry
     `riser`, which shell_post reads to drop the rim lips they bury."""
     ext = exterior.ext_of(self.theme)
-    if not ext or not self.outer:
+    if not ext or not self.outer or getattr(self, "_risers_done", False):
         return
+    # (v2) core.Stage.rim_risers does this for every island now; Stage.borders calls self.rim_risers(), which is this
+    # function on Candy stages (it keeps the candy rock palettes), and the flag stops a second run
+    self._risers_done = True
     from ..core import yaw_two as _y2
     rng = np.random.default_rng(int.from_bytes(self.sid.encode(), "little") % (2 ** 32))
     if hasattr(self, "_rock_ext"):
@@ -611,6 +614,7 @@ class CandyStage(Stage):
         return Stage.prop(self, k, x, z, *a, **kw)
 
     wall = wall_any
+    rim_risers = rim_risers
 
     def borders(self, *a, **kw):
         Stage.borders(self, *a, **kw)
