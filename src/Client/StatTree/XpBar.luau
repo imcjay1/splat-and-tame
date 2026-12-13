@@ -184,9 +184,12 @@ local function build(parent: Instance)
 	end)
 end
 
+-- Once the HUD has adopted the widget (XpBar.mount) its place is the HUD's business: this layout stands down.
+local mountParent: Instance? = nil
+
 local function applyLayout()
 	local g = gui
-	if not g then
+	if not g or mountParent then
 		return
 	end
 	local size = g.AbsoluteSize
@@ -204,7 +207,9 @@ local function applyLayout()
 end
 
 -- Puts the widget inside a frame the caller sizes (for a HUD that wants to own its place).
+-- Works before XpBar.start too: the widget is seated in `parent` as soon as it exists.
 function XpBar.mount(parent: Instance)
+	mountParent = parent
 	if widget then
 		widget.Parent = parent
 		widget.Position = UDim2.new()
@@ -235,6 +240,9 @@ function XpBar.start()
 	xpLabel.Text = xpText(xp, need)
 	refreshPoints()
 	applyLayout()
+	if mountParent then
+		XpBar.mount(mountParent)
+	end
 	g:GetPropertyChangedSignal("AbsoluteSize"):Connect(applyLayout)
 	HudSlots.onChanged(applyLayout)
 	Motion.popIn(widget, { delay = 0.4 })
