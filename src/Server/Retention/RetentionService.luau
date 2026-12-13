@@ -361,18 +361,27 @@ function RetentionService.start()
 	Net.onInvoke("RushQuest", rushQuest)
 	Net.onInvoke("ClaimWeekly", claimWeekly)
 
-	Events.server:on(N.PlayerDataLoaded, function(p: any)
-		local player = p.player
+	local function onLoaded(player: Player, data: any)
 		-- a rush never survives a session (its clock is play time); the next one comes everyMinutes into this one
-		DataBridge.mutate(player, { "rush" }, function(data: any)
-			if type(data.rush) == "table" then
-				rushReset(data, os.time())
+		DataBridge.mutate(player, { "rush" }, function(d: any)
+			if type(d.rush) == "table" then
+				rushReset(d, os.time())
 			end
 			return nil
 		end)
 		weeklyTouch(player, nil)
-		sendOfflineSummary(player, p.data)
+		sendOfflineSummary(player, data)
+	end
+	Events.server:on(N.PlayerDataLoaded, function(p: any)
+		onLoaded(p.player, p.data)
 	end)
+	-- players who loaded before this service started (review #5)
+	for _, player in Players:GetPlayers() do
+		local d = DataBridge.view(player)
+		if d then
+			task.spawn(onLoaded, player, d)
+		end
+	end
 
 	Events.server:on(N.CreatureTamed, function(p: any)
 		local result = p.result or {}
@@ -382,7 +391,7 @@ function RetentionService.start()
 		weeklyTouch(p.player, "Tame", 1)
 	end)
 	Events.server:on(N.CoinsChanged, function(p: any)
-		if (p.delta or 0) > 0 and not R.RUSH_IGNORED_REASONS[p.reason] then
+		if (p.delta or 0) > 0 and R.RUSH_COUNTED_REASONS[p.reason] then
 			rushProgress(p.player, "EarnCoins", p.delta, nil)
 		end
 	end)

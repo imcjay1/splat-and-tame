@@ -122,6 +122,14 @@ t.test("rush: pick rotates, targets, step machine", function()
 	t.eq(R.rushStep(st, 401, true), nil) -- done waits for the claim
 end)
 
+t.test("rush: only pen income and flock tame coins count toward a coin rush", function()
+	t.eq(R.RUSH_COUNTED_REASONS.PenIncome, true)
+	t.eq(R.RUSH_COUNTED_REASONS.Flock, true)
+	for _, r in { "Chest", "StageReward", "Release", "Quest", "Milestone", "Rush", "Offline", "DailyGift", "Purchase" } do
+		t.eq(R.RUSH_COUNTED_REASONS[r], nil, r)
+	end
+end)
+
 t.test("gating: next unlock and newly open", function()
 	local n = R.nextUnlock(Unlocks, 1, 1, 0) :: any
 	t.eq(n.featureId, "StandFireRate")

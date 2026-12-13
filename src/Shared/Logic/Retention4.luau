@@ -296,8 +296,10 @@ function R.rushStep(state: any, now: number, unlocked: boolean): string?
 	return nil
 end
 
--- Coin reasons that never count toward an EarnCoins rush (they are rewards, not earning).
-R.RUSH_IGNORED_REASONS = { Rush = true, Quest = true, Milestone = true, Offline = true, DailyGift = true, Purchase = true, Rebirth = true, IndexReward = true }
+-- The only coin reasons an EarnCoins rush counts: earning while playing (pen income, and coins from tames during
+-- the golden flock). Chests, first-entry rewards, releases and every other one-off payout would let a rush be
+-- finished in one go (review #12).
+R.RUSH_COUNTED_REASONS = { PenIncome = true, Flock = true }
 
 ------------------------------------------------------------------------ gating and the goal chip
 -- The goal chip's second line: { featureId, kind, value } for the next locked feature, or nil when all are open.

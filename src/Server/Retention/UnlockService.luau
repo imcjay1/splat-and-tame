@@ -144,11 +144,18 @@ function UnlockService.start()
 		end)
 	end)
 
+	-- Players whose data loaded before this service started never fire PlayerDataLoaded for us: publish their
+	-- attributes now, and let the poll pick up anyone loaded (not only those seen once) as a safety net.
+	for _, player in Players:GetPlayers() do
+		if DataBridge.view(player) then
+			UnlockService.refresh(player)
+		end
+	end
 	task.spawn(function()
 		while true do
 			task.wait(5)
 			for _, player in Players:GetPlayers() do
-				if last[player] ~= nil then
+				if DataBridge.view(player) then
 					UnlockService.refresh(player)
 				end
 			end
