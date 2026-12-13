@@ -9,7 +9,7 @@
   "tier": "T",
   "texture": "unique",
   "textureReason": "area atlas costs over 1.5x the triangles",
-  "sharedTris": 1178,
+  "sharedTris": 2270,
   "tags": [
     "hub",
     "walkable",
@@ -45,11 +45,14 @@
   "groundY": 7.0,
   "closedSides": [],
   "tris": 132,
-  "budget": 2000,
+  "budget": 4200,
   "overBudget": false,
   "voxelCount": 61520,
   "roles": [
+    "flower_a",
+    "flower_b",
     "grass",
+    "grass.dark",
     "grass.light",
     "grass.shade",
     "soil"
@@ -97,20 +100,21 @@
   "collisionMode": "kit",
   "collisionLimit": 12,
   "geometryHash": "acb3bc6654088bf9",
-  "glbHash": "cad4485a292e92f4",
+  "glbHash": "774fb0991c10a07a",
   "textureHash": {
-    "hub": "b6ea3bc299437f68"
+    "hub": "db801d01e0cf9ba1"
   },
   "spec": {},
   "sockets": null,
   "files": {
     "glb": "assets/kit/meshes/H_LawnTerrace_A.glb",
-    "texture:hub": "assets/kit/textures/H_LawnTerrace_A__hub.png"
+    "texture:hub": "assets/kit/textures/H_LawnTerrace_A__hub.png",
+    "preview:hub": "assets/kit/previews/H_LawnTerrace_A__hub.png"
   },
   "timings": {
-    "build": 0.005,
-    "mesh": 0.049,
-    "bake": 0.092,
-    "render": 0.0
+    "build": 0.047,
+    "mesh": 0.113,
+    "bake": 0.252,
+    "render": 0.561
   }
 }
