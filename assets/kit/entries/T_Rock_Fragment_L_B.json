@@ -22,11 +22,9 @@
     "candy",
     "crystal",
     "storm",
-    "candy_b",
     "crystal_a",
     "crystal_b",
     "crystal_cb",
-    "meadow_a",
     "storm_c"
   ],
   "voxelSize": 1.0,
@@ -102,9 +100,9 @@
     "glb": "assets/kit/meshes/T_Rock_Fragment_L_B.glb"
   },
   "timings": {
-    "build": 0.074,
-    "mesh": 0.011,
-    "bake": 0.334,
+    "build": 0.003,
+    "mesh": 0.002,
+    "bake": 0.0,
     "render": 0.0
   }
 }
