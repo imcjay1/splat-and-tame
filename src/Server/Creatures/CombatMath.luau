@@ -5,6 +5,10 @@
 
 local CombatMath = {}
 
+local function len(x: number, y: number, z: number): number
+	return math.sqrt(x * x + y * y + z * z)
+end
+
 -------------------------------------------------------------------------------- health
 -- Hits to tame at damage 1. base = Rarities.hitsToTame; toughness, alpha and flock as before.
 function CombatMath.maxHp(
@@ -24,16 +28,28 @@ end
 
 -------------------------------------------------------------------------------- stats
 export type StatMods = { flat: number?, percent: number? }
+export type TargetStats = {
+	tamePower: number,
+	alphaDamage: number,
+	splash: number,
+	fleeSlow: number,
+	paintHold: number,
+	dodgeDown: number,
+}
+
 export type Stats = {
 	damage: number,
 	fireRate: number,
 	range: number,
 	critChance: number,
 	critMultiplier: number,
+	target: TargetStats?, -- per-target stats (pass 4b); getStats always fills it
 }
 
 local STAT_KEYS = { "damage", "fireRate", "range", "critChance", "critMultiplier" }
 CombatMath.STAT_KEYS = STAT_KEYS
+local TARGET_KEYS = { "tamePower", "alphaDamage", "splash", "fleeSlow", "paintHold", "dodgeDown" }
+CombatMath.TARGET_KEYS = TARGET_KEYS
 
 local function finite(x: any): number
 	if type(x) ~= "number" or x ~= x or x == math.huge or x == -math.huge then
@@ -65,6 +81,74 @@ function CombatMath.combineStats(base: Stats, mods: { any }, caps: any): Stats
 	out.damage = math.max(0.01, out.damage)
 	out.critMultiplier = math.max(1, out.critMultiplier)
 	return out :: Stats
+end
+
+-- Per-target stats from the same provider mods: value = sum of (flat + percent), clamped to [0, cap].
+function CombatMath.combineTargetStats(mods: { any }, caps: any): TargetStats
+	local out = {} :: any
+	for _, key in TARGET_KEYS do
+		local v = 0
+		for _, m in mods do
+			local e = type(m) == "table" and m[key]
+			if type(e) == "table" then
+				v += finite(e.flat) + finite(e.percent)
+			end
+		end
+		local cap = caps and caps[key]
+		out[key] = math.clamp(v, 0, if type(cap) == "number" then cap else 1)
+	end
+	return out :: TargetStats
+end
+
+function CombatMath.noTargetStats(): TargetStats
+	return { tamePower = 0, alphaDamage = 0, splash = 0, fleeSlow = 0, paintHold = 0, dodgeDown = 0 }
+end
+
+-- Damage after the per-target bonuses: Tame Power on rank >= minRank, Alpha Damage on Alphas. They add.
+function CombatMath.targetDamage(damage: number, ts: TargetStats?, rarityRank: number, isAlpha: boolean, minRank: number): number
+	if not ts then
+		return damage
+	end
+	local bonus = 0
+	if rarityRank >= minRank then
+		bonus += ts.tamePower
+	end
+	if isAlpha then
+		bonus += ts.alphaDamage
+	end
+	return damage * (1 + bonus)
+end
+
+-- Fade rate with Paint Hold, flee speed factor with Flee Slow, dodge chance factor with Dodge Down.
+function CombatMath.holdRate(perSecond: number, paintHold: number): number
+	return perSecond * (1 - math.clamp(paintHold, 0, 1))
+end
+
+function CombatMath.slowFactor(fleeSlow: number): number
+	return 1 - math.clamp(fleeSlow, 0, 0.95)
+end
+
+function CombatMath.dodgeFactor(dodgeDown: number): number
+	return 1 - math.clamp(dodgeDown, 0, 1)
+end
+
+-- Splash: indices of up to `max` other creatures within radius of the hit (nearest first) and the damage each takes.
+function CombatMath.splashTargets(hx: number, hy: number, hz: number, others: { { x: number, y: number, z: number } }, radius: number, max: number): { number }
+	local hits: { { i: number, d: number } } = {}
+	for i, o in others do
+		local d = len(o.x - hx, o.y - hy, o.z - hz)
+		if d <= radius then
+			table.insert(hits, { i = i, d = d })
+		end
+	end
+	table.sort(hits, function(a, b)
+		return a.d < b.d
+	end)
+	local out = {}
+	for k = 1, math.min(max, #hits) do
+		out[k] = hits[k].i
+	end
+	return out
 end
 
 -- One shot's damage. roll in [0, 1): a crit when roll < critChance.
@@ -111,9 +195,6 @@ function CombatMath.arcAt(a: number, h: number): number
 end
 
 -------------------------------------------------------------------------------- validation
-local function len(x: number, y: number, z: number): number
-	return math.sqrt(x * x + y * y + z * z)
-end
 
 -- Angle in degrees between d and the vector o -> t (0 if t is at o).
 function CombatMath.angleDeg(dx: number, dy: number, dz: number, ox: number, oy: number, oz: number, tx: number, ty: number, tz: number): number
