@@ -176,11 +176,9 @@ LEDGE_DRESS = {
     # Meadow_01: the SETBACK ledge over Burrow Green (x 64 to 80, 42 up)
     "Meadow_01": [("N_Bush_L_A", 73, -46, 0), ("N_Tree_Puff_S_A", 72, -20, 90), ("N_Bush_M_B", 71, 2, 180),
                   ("N_Tree_Puff_S_A", 72, 28, 0), ("N_Bush_M_A", 71, 50, 270)],
-    # Meadow_16 and Meadow_15: the stepped south rim's ledge (z 64 to 80, 24 under the floor)
-    "Meadow_16": [("N_Bush_M_A", -10, 72, 0), ("N_Tree_Puff_S_A", 14, 72, 90), ("N_Bush_M_B", 40, 73, 180)],
-    "Meadow_15": [("N_Bush_M_B", -52, 72, 90), ("N_Bush_M_A", -24, 73, 0),
-                  # the cove's north face ledge (z 0 to 16, x 16 to 48) and Meadow_15's east rim ledge
-                  ("N_Bush_M_A", 26, 8, 270), ("N_Bush_M_A", 72, -40, 90)],
+    # (pass 5) the south ledges of Meadow_16 and Meadow_15 are dressed by south_ledge_dress(); the cove's north face
+    # ledge and Meadow_15's east rim ledge keep these
+    "Meadow_15": [("N_Bush_M_A", 26, 8, 270), ("N_Bush_M_A", 72, -40, 90)],
 }
 
 
@@ -231,8 +229,52 @@ def ledge_y(spec, sid, x, z) -> float:
     if sid == "Meadow_01":
         return 42.0
     f = spec.floor(sid)
-    top = f - 0.5
-    return (top - 24 + 0.5) - f
+    o = spec.stage_origin(sid)
+    # (pass 5) the ledge height varies per 32 block of the run: the cove's north face runs along x, the east rim along z
+    a = o[0] + x if abs(z) < 32 else o[2] + z
+    return (f - 0.5 - 48 + low_of(a) + 0.5) - f
+
+
+# trees on the hub-facing ledges (pass 5): per stepped block of the south runs, alternately a tree and a bush, a tree on
+# every block of 24 or more lower course (its ledge is the lower, so the tree reads against the upper course)
+# per stage, only kits the stage already places (its unique-mesh budget is at the limit)
+LEDGE_POOLS = {"Meadow_16": (("N_Tree_Puff_M_A", "N_Tree_Blossom_M_A"), ("N_Bush_S_A",)),
+               "Meadow_15": (("N_Tree_Blossom_M_A", "N_Tree_Puff_M_B"), ("N_Bush_M_A", "N_Bramble_Berry_A"))}
+
+
+def south_ledge_dress(spec):
+    """{stage: [(kit, island x, y, z, yaw)]} on the ledges of the stepped south runs (Meadow_16, Meadow_15)."""
+    out = {}
+    runs = [(384 + SETBACK + 16, 512, spec.floor("Meadow_16")), (512, COVE[0] - 16, spec.floor("Meadow_15"))]
+    n = 0
+    for a0, a1, f in runs:
+        for lo, hi, w, tp, ledge, low in stepped_segments(a0, a1, 640, (0, 1), f, south_drop):
+            n += 1
+            x = (lo + hi) / 2 + ((n * 5) % 7 - 3)
+            sid = "Meadow_16" if x < 512 else "Meadow_15"
+            trees_, bushes_ = LEDGE_POOLS[sid]
+            if w >= 32 and (low <= 24 or n % 2 == 0):
+                k = trees_[n % len(trees_)]
+            else:
+                k = bushes_[n % len(bushes_)]
+            out.setdefault(sid, []).append((k, x, ledge, 640 + STEP / 2, 90 * (n % 4)))
+    return out
+
+
+# Meadow_16's south fall (pass 5): over the upper course of the 16-low block at x 464..480 onto its ledge, then down
+# the lower course and on into the cloud, ending in the tapered end and a mist cloud
+def south_fall(spec):
+    f = spec.floor("Meadow_16")
+    for lo, hi, w, tp, ledge, low in stepped_segments(384 + SETBACK + 16, 512, 640, (0, 1), f, south_drop):
+        if low == 16 and w == 32:
+            x = (lo + hi) / 2
+            pcs = [("T_Waterfall_8x32_A", x, ledge, 640 + 4)]
+            y = ledge - 32
+            for k in ("T_Waterfall_8x32_A", "T_Waterfall_8x32_A", "T_Waterfall_8x32_C"):
+                pcs.append((k, x, y, 640 + STEP + 4))
+                y -= 32
+            return pcs
+    return []
 
 
 def post_stage(spec, sid, cur) -> None:
@@ -252,6 +294,14 @@ def post_stage(spec, sid, cur) -> None:
     for (wsid, e), (mode, S) in WALL_STEPS.items():
         if wsid == sid:
             step_wall(cur["pieces"], cur["collisionSlabs"], 0.0, 0.0, e, mode, S)
+    o = spec.stage_origin(sid)
+    for k, x, y, z, yaw in south_ledge_dress(spec).get(sid, []):
+        cur["pieces"].append({"kit": k, "p": [float(x - o[0]), float(y - o[1]), float(z - o[2])], "yaw": yaw,
+                              "solid": False, "class": "detail", "note": "ledge dressing (pass 3)"})
+    if sid == "Meadow_16":
+        for k, x, y, z in south_fall(spec):
+            cur["pieces"].append({"kit": k, "p": [float(x - o[0]), float(y - o[1]), float(z - o[2])], "yaw": 180,
+                                  "solid": False, "class": "border", "note": "ledge dressing (pass 3)"})
     for k, x, z, yaw in LEDGE_DRESS.get(sid, []):
         cur["pieces"].append({"kit": k, "p": [float(x), ledge_y(spec, sid, x, z), float(z)], "yaw": yaw, "solid": False,
                               "class": "detail", "note": "ledge dressing (pass 3)"})
@@ -533,6 +583,32 @@ def ledge_hangs(sh) -> list[dict]:
     return out
 
 
+LIP_BREAK = 3   # (pass 5, review item 8) every 3rd straight rim lip goes: the rim's turf roll is no longer one band
+
+
+def break_rim_lips(pieces) -> list:
+    """Drop every LIP_BREAK-th straight rim lip (by position, so reruns agree) outside the stepped south-east rim and
+    the Puff Bridge: the turf then ends at the cliff top there, and the raised green border reads as broken turf."""
+    out = []
+    for p in pieces:
+        k = p["kit"]
+        if p.get("role") == "bluff" and k.startswith("T_Rock_Lip_") and not k.startswith(("T_Rock_LipOut", "T_Rock_LipIn")):
+            x, z = p["p"][0], p["p"][2]
+            se = (z > 600 and x >= 384) or (x > 600 and z >= 512)
+            bridge = z > 600 and 320 < x < 420
+            if not se and not bridge and (int(round(x)) * 7 + int(round(z)) * 13) // 8 % LIP_BREAK == 0:
+                continue
+        out.append(p)
+    return out
+
+
+# (pass 5, review item 10) mist clouds round the tapered ends of the falls seen from the hub and Sugar Shelf, island-
+# local; shell pieces (role underside, drawn with the far mesh, not baked into it)
+MISTS = [("K_Cloud_M_A", 588, -62, 616),       # Cloudberry Spring, down the cove (Meadow_15)
+         ("K_Cloud_M_E", 652, -35, 488),       # Meadow_14's east rim fall
+         ("K_Cloud_M_A", 496, -65, 664)]       # Meadow_16's south fall
+
+
 def finish_shell(spec, sh):
     """Step caps, ledge roots and hero fragments; per-cell palettes on the turf lips only (all rock, the lobes, core
     and extras stay in the island palette, Meadow_A, so the rock reads as one island); the Puff Bridge opening in the
@@ -545,6 +621,8 @@ def finish_shell(spec, sh):
     if LEDGE_EVERY:
         sh.pieces += ledge_hangs(sh)
     sh.pieces += [piece(k, x, y, z, yaw, "underside") for k, x, y, z, yaw in HERO]
+    sh.pieces += [piece(k, x, y, z, 0, "underside") for k, x, y, z in MISTS]
+    sh.pieces = break_rim_lips(sh.pieces)
     cx = cz = 2.5 * CELL
     out = []
     for p in sh.pieces:
@@ -656,36 +734,114 @@ def _piece(k, x, y, z, yaw, role, **kw):
     return piece(k, x, y, z, yaw, role, **kw)
 
 
-def rim_run(ext, pick, place, a0, a1, line, along, out, f, stepped, variants=None):
+# ---- pass 5 (14 Dec): the hub-facing side as a slope, not a wall of shelves -------------------------------------------
+# - SOUTH_DROP: the south tile row of Meadow_16 and Meadow_15 sits 4 or 8 under its stage floor (the recipes lower it),
+#   and the rim under it drops with it: the rim line steps down and up along the face instead of one level;
+# - every 32-stud block of a stepped run picks its own lower-course height (16, 24 or 32 of the 48), so the turf ledges
+#   sit at three heights, staggered block to block (no continuous shelf); return faces close the steps between blocks;
+# - ledges carry trees and bushes (stage files, LEDGE_TREES), a fall pours down Meadow_16's face to a mist cloud.
+SOUTH_DROP = [(480, 576, -8)]   # island x ranges, row z 624..640 (one 8-stud band: no new terrace meshes)
+LOWS = (16, 32, 24, 32, 16, 24, 32, 16)                                        # lower-course height per 32 block
+
+
+def south_drop(x) -> float:
+    for a0, a1, d in SOUTH_DROP:
+        if a0 <= x < a1:
+            return float(d)
+    return 0.0
+
+
+def low_of(a) -> int:
+    """Lower-course height (of the 48) for the 32-stud block holding island coordinate a along a run."""
+    return LOWS[int(a // 32) % len(LOWS)]
+
+
+def stepped_segments(a0, a1, line, out, f, drop=None):
+    """[(a0, a1, width, top, ledge)] of a stepped run: pieces of 32 aligned to the island's 32 grid (16 at the ends and
+    where the floor drop changes), each with its rim top (floor + drop - 0.5) and ledge walk level."""
+    cuts = {a0, a1}
+    for k in range(int(a0 // 16) + 1, int(a1 // 16) + 1):
+        c = 16 * k
+        if a0 < c < a1 and (c % 32 == 0 or (drop and drop(c - 1) != drop(c))):
+            cuts.add(c)
+    xs = sorted(cuts)
+    out_ = []
+    for lo, hi in zip(xs, xs[1:]):
+        w = hi - lo
+        mid = (lo + hi) / 2
+        d = drop(mid) if drop else 0.0
+        top = f + d - 0.5
+        low = low_of(lo if w == 32 else mid)
+        out_.append((lo, hi, int(w), top, top - 48 + low + 0.5, low))
+    return out_
+
+
+def rim_run(ext, pick, place, a0, a1, line, along, out, f, stepped, variants=None, drop=None):
     """One straight rim run on the boundary `line` (x = line for an E/W face, z = line for an N/S face) from a0 to a1
     along `along`, facing `out`, for a cell floor f: rock cliff courses and lips as exterior.rim_layout lays them, or,
-    stepped, two H24 courses with the lower one STEP out and a turf ledge between."""
+    stepped (pass 5): per 32-stud block an upper course on the boundary and a lower course STEP out, the split varying
+    block to block (stepped_segments), turf and a lip on each ledge, return faces between unequal neighbours."""
     out, along = _np(out), _np(along)
     yaw = yaw_for((0, -1), tuple(int(v) for v in out))
     H = exterior.bluff_height(ext, f)
     top = f - 0.5
-    e2 = dict(ext, variants=variants or ext["variants"])
-    a = a0
-    for w, v in exterior.partition(int(round(a1 - a0)), e2, pick):
-        mid = a + w / 2
+    vs = variants or ext["variants"]
+    if not (stepped and H == 48):
+        e2 = dict(ext, variants=vs)
+        a = a0
+        for w, v in exterior.partition(int(round(a1 - a0)), e2, pick):
+            mid = a + w / 2
+            bp = (_np([line, mid]) if out[0] else _np([mid, line]))
+            p = bp - out * 2
+            place(ext["cliff"].format(w=w, h=H, v=v), p[0], top - H, p[1], yaw)
+            lp = bp - out * 1.0
+            place(ext["lip"].format(w=w, v=v), lp[0], f - exterior.LIP_DROP, lp[1], yaw)
+            a += w
+        return []
+    segs = stepped_segments(a0, a1, line, out, f, drop)
+    for i, (lo, hi, w, tp, ledge, low) in enumerate(segs):
+        v = vs[(int(lo // 16) * 7) % len(vs)]
+        mid = (lo + hi) / 2
         bp = (_np([line, mid]) if out[0] else _np([mid, line]))
         p = bp - out * 2
-        if stepped and H == 48:
-            place(ext["cliff"].format(w=w, h=24, v=v), p[0], top - 24, p[1], yaw)
-            q = p + out * STEP
-            place(ext["cliff"].format(w=w, h=24, v=v), q[0], top - 48, q[1], yaw)
-            ledge = top - 24 + 0.5            # the ledge's walk level: the lower course top is 0.5 under it
-            for t in range(int(w // 16)):
-                c = bp + along * (a - mid + 8 + 16 * t) + out * (STEP / 2)
-                place(("T_Ground_Flat_C", "T_Ground_Flat_D")[int(abs(c[0] * 3 + c[1])) % 2], c[0], ledge - 4, c[1],
-                      90 * (int(abs(c[0] + c[1] * 7)) % 4))
-            lp = bp + out * (STEP - 1)
-            place(ext["lip"].format(w=w, v=v), lp[0], ledge - exterior.LIP_DROP, lp[1], yaw)
-        else:
-            place(ext["cliff"].format(w=w, h=H, v=v), p[0], top - H, p[1], yaw)
+        place(ext["cliff"].format(w=w, h=48 - low, v=v), p[0], ledge - 0.5, p[1], yaw)
+        q = p + out * STEP
+        place(ext["cliff"].format(w=w, h=low, v=v), q[0], tp - 48, q[1], yaw)
+        for t in range(w // 16):
+            c = bp + along * (lo - mid + 8 + 16 * t) + out * (STEP / 2)
+            place(("T_Ground_Flat_C", "T_Ground_Flat_D")[int(abs(c[0] * 3 + c[1])) % 2], c[0], ledge - 4, c[1],
+                  90 * (int(abs(c[0] + c[1] * 7)) % 4))
+        lp = bp + out * (STEP - 1)
+        place(ext["lip"].format(w=w, v=v), lp[0], ledge - exterior.LIP_DROP, lp[1], yaw)
         lp = bp - out * 1.0
-        place(ext["lip"].format(w=w, v=v), lp[0], f - exterior.LIP_DROP, lp[1], yaw)
-        a += w
+        place(ext["lip"].format(w=w, v=v), lp[0], tp + 0.5 - exterior.LIP_DROP, lp[1], yaw)
+        if i == 0:
+            continue
+        # return faces at the join with the previous block: the taller one's open end faces the shorter one
+        plo, phi, pw, ptp, pledge, plow = segs[i - 1]
+
+        def ret(y_lo, y_hi, sgn, c_out, v=v):
+            """Rock across the join, face toward along*sgn, covering heights y_lo..y_hi, centred c_out out."""
+            d = y_hi - y_lo
+            if d < 0.5:
+                return
+            fdir = along * sgn
+            ryaw = yaw_for((0, -1), tuple(int(x) for x in fdir))
+            jp = (_np([line, lo]) if out[0] else _np([lo, line])) + out * c_out - fdir * 2
+            y = y_hi
+            while y > y_lo + 0.5:
+                h = 16 if y - y_lo > 8 else 8
+                place(ext["cliff"].format(w=32, h=h, v=v), jp[0], y - h, jp[1], ryaw)
+                y -= h
+        # the upper course and its turf: tops differ where the floor drop changes
+        if abs(ptp - tp) > 0.5:
+            hi_first = ptp > tp
+            ret(min(ptp, tp), max(ptp, tp), 1 if hi_first else -1, 4)
+        # the ledges
+        if abs(pledge - ledge) > 0.5:
+            hi_first = pledge > ledge
+            ret(min(pledge, ledge) - 0.5, max(pledge, ledge) - 0.5, 1 if hi_first else -1, STEP / 2 + 4)
+    return segs
 
 
 def corner_out(ext, place, corner, out, perp, f, v):
@@ -739,19 +895,20 @@ def south_east(spec, sh, ext):
     vC = "A"
     rim("T_Rock_CornerOut_H48_" + vC, 388, ledge_top - 48, 636, 90)
     rim(ext["lip_out"].format(v=vC), 388, ledge_top + 0.5 - exterior.LIP_DROP, 636, 90)
-    rim("T_Rock_CornerOut_H32_" + vC, 384 + SETBACK + 4, f16 - 0.5 - 32, 636, 90)
-    rim(ext["lip_out"].format(v=vC), 384 + SETBACK + 4, f16 - exterior.LIP_DROP, 636, 90)
+    rim("T_Rock_CornerOut_H32_" + vC, 384 + SETBACK + 4, f16 + south_drop(404) - 0.5 - 32, 636, 90)
+    rim(ext["lip_out"].format(v=vC), 384 + SETBACK + 4, f16 + south_drop(404) - exterior.LIP_DROP, 636, 90)
     rim(ext["cliff"].format(w=16, h=16, v=vC), 384 + SETBACK + 8, ledge_top + 0.5 - 16, 638, 180)
     # south rims, stepped
-    rim_run(ext, pick, rim, 384 + SETBACK + 16, 512, 640, (1, 0), (0, 1), f16, True)
-    rim_run(ext, pick, rim, 512, x0 - 16, 640, (1, 0), (0, 1), f15, True)
+    rim_run(ext, pick, rim, 384 + SETBACK + 16, 512, 640, (1, 0), (0, 1), f16, True, drop=south_drop)
+    rim_run(ext, pick, rim, 512, x0 - 16, 640, (1, 0), (0, 1), f15, True, drop=south_drop)
     # Meadow_15's east rim down to the cove, stepped
     rim_run(ext, pick, rim, 512, z0 - 16, 640, (0, 1), (1, 0), f15, True)
     # the cove: its west face (facing east, Cloudberry Spring falls down it, so plain) and its north face (facing the
     # hub, stepped), the two outer corners and the inner corner
-    rim_run(ext, pick, rim, z0 + 16, z1 - 16, x0, (0, 1), (1, 0), f15, False)
+    # (pass 5: variant B pinned, as before the stepped runs changed the picker's sequence: its face meets the far mesh)
+    rim_run(ext, pick, rim, z0 + 16, z1 - 16, x0, (0, 1), (1, 0), f15, False, variants=["B"])
     rim_run(ext, pick, rim, x0 + 16, x1 - 16, z0, (1, 0), (0, 1), f15, True)
-    corner_out(ext, rim, (x0, z1), (0, 1), (1, 0), f15, "B")     # south rim meets the cove's west face
+    corner_out(ext, rim, (x0, z1), (0, 1), (1, 0), f15 + south_drop(x0 - 8), "B")  # south rim meets the cove's west face
     corner_out(ext, rim, (x1, z0), (1, 0), (0, 1), f15, "C")     # east rim meets the cove's north face
     corner_in(ext, rim, (x0, z0), (1, 0), (0, 1), f15, "A")
     # lobes under the cove's faces (as under_layout: 64 wide, 28 in from the face, hanging from the cliff bottom)

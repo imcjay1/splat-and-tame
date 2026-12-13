@@ -20,28 +20,28 @@
  "voxelSize": 1.0,
  "voxels": [
   637,
-  175,
+  176,
   637
  ],
  "span": 637,
  "footprintStuds": [
   637.0,
-  175.0,
+  176.35,
   637.0
  ],
  "meshSizeStuds": [
   637.0,
-  175.0,
+  176.35,
   637.0
  ],
  "pivotOffset": [
   -320.125,
-  -79.35,
+  -78.675,
   -320.125
  ],
  "groundY": null,
  "closedSides": [],
- "tris": 17108,
+ "tris": 17158,
  "budget": 20000,
  "overBudget": false,
  "voxelCount": 0,
@@ -57,17 +57,17 @@
    "name": "FarLod_Meadow",
    "material": "SmoothPlastic",
    "textured": true,
-   "tris": 17108,
+   "tris": 17158,
    "transparency": 0,
    "role": null,
    "size": [
     637.0,
-    175.0,
+    176.35,
     637.0
    ],
    "centre": [
     320.125,
-    79.35,
+    78.675,
     320.125
    ],
    "colour": null
@@ -130,9 +130,9 @@
   "glb": "assets/kit/meshes/FarLod_Meadow.glb",
   "texture:meadow_a": "assets/kit/textures/FarLod_Meadow__meadow_a.png"
  },
- "glbHash": "e30887cca21f1275",
- "geometryHash": "b26b70221ca2b0b3",
+ "glbHash": "be41b31e5a1de97c",
+ "geometryHash": "7ec90dda527e96d8",
  "textureHash": {
-  "meadow_a": "b73f8c84a881fb00"
+  "meadow_a": "8c819b13a7af0c57"
  }
 }
