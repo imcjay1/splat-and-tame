@@ -95,12 +95,22 @@ Session-safe, because the live Blender is shared:
 - no session `.blend` copies;
 - each FBX bakes only its own armature's NLA strips.
 
+## Pass 4b fixes (14 Dec 2026, branch art/pets4b)
+
+The re-upload list is `pass4b_reupload.json`.
+
+- **Original pets: animations.** Each of the 8 originals now has one FBX per clip (Idle, Walk, Run, Celebrate, Spawn) plus `clips.json` in `creatures/original/<Id>/anims/`. `clips.json` gives each clip's length, loop and priority. Import each clip with the Animation Editor (From FBX Animation) onto the rig that is already in Studio; the bone names match. Roblox bone animation has no scale track, so Spawn is now a hop, spin and landing.
+- **Halos.** The ring sits just above the creature's highest voxel, centred on the head. Its cubes are sized to the creature (2 to 4 voxels), it uses 14 cubes in saturated gold `FFD84D`, and it is tipped 15 degrees so it reads as a ring. Applies to Gumdragon, Gemwing, Islandback, Stormsail and Tempestacle (add-on JSON only).
+- **Friendly mouths.** The jaw and the lower-front band of the head are painted flat in the part colour, so the protruding pack teeth read as a closed smile. Applies to Clovertoe, Thunderjaw, Thunderbeak, Sparkfrill, Stormsail, Voltjaw and Lumicoil (all three atlases change).
+- **Storm Shiny.** Electric cyan bodies with violet accents, replacing the hue rotation. Applies to every Storm pet: 10 pass-4 pets, Boltcub, Boltking and the 8 live Storm species.
+- **Fuse tier crowns.** About 2.2 times bigger, as a 5-point band with the front point tallest. Tier 3 keeps the same crown.
+- **Puffram and Boltking.** Puffram has big 2x2 curled gold horns. Boltking has a large rolling storm mane with puffs and yellow streaks. Their mesh, atlas and add-on files changed.
+- **Puddlepaw.** The body is deepened to `A8703F` and the head to `D2A070`.
+
 ## Known gaps (honest list)
 
 - Turntables are not yet approved by Cameron. Nothing goes in until he signs off.
-- Several dino and deep-sea templates keep the pack's toothy grins (Thunderbeak, Sparkfrill, Stormsail, Voltjaw, Lumicoil). Eyes are repainted navy, but the teeth stay.
-- Thunderhead Shiny variants all rotate towards pink, because silver bodies have little hue. A per-island Shiny hue table would fix this.
-- Tier 2 crowns are small on some templates.
-- The original mascots are first passes: Boltking's cloud mane and Puffram's horns are subtle.
+- Boltking's yellow mane streaks are sparse. Puffram's horns read as a loop from some angles.
+- The animation FBX imports have not been tested in Studio.
 - R1 readability (the lawn L* gap) was not measured for the new pets. The palette owner's validator needs the new base colours.
 - Not checked in Studio: weld offsets, ScaleTo values and FBX imports.

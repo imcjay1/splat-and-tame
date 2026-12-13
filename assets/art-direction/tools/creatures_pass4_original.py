@@ -143,14 +143,24 @@ def build_original(cid):
     elif tp == "cloud":
         c.ell("Topper", (0, -2, 25.5), (4.0, 3.2, 1.8), lambda X, Y, Z: "#F4F8FC" if Z >= 26 else "#B8C6DA")
     elif tp == "cloudmane":
-        c.ell("Topper", (0, -1, 19), (8.8, 5.0, 7.4), lambda X, Y, Z: "#F4F8FC" if Z >= 22 else "#9CA8BA")
+        # 14 Dec: a big rolling storm mane that frames the face: slate underside, white puffy top, yellow bolt streaks
+        def manec(X, Y, Z):
+            if (X + Z) % 7 == 0 and abs(X) >= 6 and 15 <= Z <= 23: return AC
+            return "#F4F8FC" if Z >= 23 else ("#C8D2E2" if Z >= 19 else "#7F8EA8")
+        c.ell("Topper", (0, 0.5, 18.5), (10.5, 6.0, 9.0), manec)
+        for (x, y, z, r) in ((7, -2, 24, 2.6), (-7, -2, 24, 2.6), (0, 0, 27, 3.0), (9.5, 1, 18, 2.4), (-9.5, 1, 18, 2.4), (4, 3, 26, 2.4), (-4, 3, 26, 2.4)):
+            c.ell("Topper", (x, y, z), (r, r, r * 0.85), lambda X, Y, Z, z0=z: "#FFFFFF" if Z >= z0 else "#DCE3EE")
     # evolved add-ons
     if ev:
         hc = sp.get("horn", "#FFD166")
         if tp == "horns":
+            # 14 Dec: big 2x2 ram horns that curl back, out and down past the cheeks, ridged gold with a darker tip
+            path = ((5, -2, 23), (6, -1, 25), (7, 0, 26), (9, 1, 26), (10, 2, 25), (11, 2, 23), (11, 1, 21), (10, 0, 19), (9, -1, 18), (8, -2, 18))
             for sx in (1, -1):
-                for k, (x, y, z) in enumerate(((5, -1, 23), (6, 0, 24), (7, 1, 23), (7, 1, 22), (7, 0, 21), (6, -1, 20))):
-                    c.box("Topper", sx * x, sx * x, y, y, z, z, hc if k < 5 else _shade(hc, 0.2), )
+                for k, (x, y, z) in enumerate(path):
+                    col = _shade(hc, 0.25) if k >= len(path) - 2 else (hc if k % 2 == 0 else _shade(hc, 0.12))
+                    xs = sorted((sx * x, sx * (x + 1)))
+                    c.box("Topper", xs[0], xs[1], y, y + 1, z, z + 1, col)
         elif tp in ("crown", "gemcrown", "cloudmane"):
             for k, x in enumerate((-3, -1, 1, 3)):
                 h = 2 if x in (-1, 1) else 1
@@ -202,8 +212,16 @@ def anims_original(c):
             d["WingL"] = {"rot": (0, sine(t, 0.25, 0, 35), 0)}; d["WingR"] = {"rot": (0, -sine(t, 0.25, 0, 35), 0)}
         return d
     def spawn(t):
-        L = 0.85; u = ease(t / L); over = 1 + 0.18 * math.sin(math.pi * min(t / L, 1))
-        return {"Root": {"scale": max(0.01, u * over)}, "Body": {"loc": (0, 0, 3 * math.sin(math.pi * u))}}
+        # Roblox bone animation has no scale track, so the pop-in is a hop up from below with a spin and a landing squash
+        L = 0.85; u = min(t / L, 1.0); e = ease(u)
+        hop = 7 * math.sin(math.pi * min(u / 0.75, 1.0)) - 6 * (1 - min(u / 0.35, 1.0))
+        land = math.sin(math.pi * max(0.0, (u - 0.75) / 0.25)) if u > 0.75 else 0.0
+        d = {"Root": {"loc": (0, 0, hop), "rot": (0, 0, 360 * ease(min(u / 0.75, 1.0)))}, "Head": {"rot": (-12 * land, 0, 0)},
+             "Body": {"loc": (0, 0, -0.8 * land)}, "Tail": {"rot": (0, 0, sine(t, 0.2, 0, 25 * (1 - e)))}}
+        for n in legs: d[n] = {"rot": ((25 if "F" in n[3] else -25) * (1 - e), 0, 0)}
+        if ev:
+            d["WingL"] = {"rot": (0, sine(t, 0.2, 0, 35), 0)}; d["WingR"] = {"rot": (0, -sine(t, 0.2, 0, 35), 0)}
+        return d
     # the session already holds pack actions called Idle, Walk...; Blender suffixes ours, so keep the objects themselves
     c.acts = {"Idle": c.action("Idle", 4.8, idle), "Walk": c.action("Walk", 0.8, lambda t: gait(t, 0.8, 28, 0.6)),
               "Run": c.action("Run", 0.4, lambda t: gait(t, 0.4, 40, 1.0)), "Eat": c.action("Eat", 0.9, eat),
@@ -221,7 +239,7 @@ def run_original(cid, size=512, turn=384):
         c.stage(size, 16)
         out = ORIG_OUT + "/" + cid; os.makedirs(out, exist_ok=True)
         base_px = read_px(c.image).copy()
-        save_px(shiny_px(base_px), out + "/" + cid + "_Shiny.png", cid + "_ShinyTmp")
+        save_px((shiny_storm_px if OSPEC[cid]["island"] == "Storm" else shiny_px)(base_px), out + "/" + cid + "_Shiny.png", cid + "_ShinyTmp")
         save_px(gold_px(base_px), out + "/" + cid + "_Gold.png", cid + "_GoldTmp")
         sc = bpy.context.scene; rd = P4_RENDERS + "/" + cid; os.makedirs(rd, exist_ok=True)
         try: sc.eevee.taa_render_samples = 16
@@ -253,7 +271,43 @@ def run_original(cid, size=512, turn=384):
         bpy.ops.export_scene.fbx(filepath=out + "/" + cid + ".fbx", use_selection=True, object_types={"ARMATURE", "MESH"},
                                  axis_forward="Z", axis_up="Y", add_leaf_bones=False, bake_anim=True, bake_anim_use_all_actions=False,
                                  bake_anim_use_nla_strips=True, path_mode="COPY", embed_textures=True, mesh_smooth_type="FACE")
+        export_clips(c, out + "/anims")
         return dict(tris=c.tris, parts=len(c.parts), bones=len(c.bones))
     finally:
         after = _snapshot(); _MINE.clear(); _MINE.update({k: after[k] - before[k] for k in after})
         bpy.context.window.scene = prev
+
+
+ROBLOX_CLIPS = ("Idle", "Walk", "Run", "Celebrate", "Spawn")
+LOOPED = {"Idle": True, "Walk": True, "Run": True, "Celebrate": False, "Spawn": False}
+
+def export_clips(c, outdir):
+    """One FBX per clip (armature + skinned parts + that clip only) for Studio's Animation Editor 'Import from FBX
+    Animation' on the already-imported rig; the bone names match the model FBX. Also writes clips.json (length, loop)."""
+    import bpy
+    os.makedirs(outdir, exist_ok=True)
+    sc = bpy.context.scene; arm = c.arm; ad = arm.animation_data
+    for t in ad.nla_tracks: t.mute = True
+    meta = {}
+    for n in ROBLOX_CLIPS:
+        a = c.acts[n]; ad.action = a
+        f0, f1 = [int(round(x)) for x in a.frame_range]
+        sc.frame_start, sc.frame_end = f0, f1; sc.render.fps = 30
+        for o in sc.objects: o.select_set(False)
+        for o in c.objs: o.select_set(True)
+        arm.select_set(True); bpy.context.view_layer.objects.active = arm
+        fn = "%s/%s_%s.fbx" % (outdir, c.cid, n)
+        bpy.ops.export_scene.fbx(filepath=fn, use_selection=True, object_types={"ARMATURE", "MESH"},
+                                 axis_forward="Z", axis_up="Y", add_leaf_bones=False, bake_anim=True, bake_anim_use_all_actions=False,
+                                 bake_anim_use_nla_strips=False, bake_anim_force_startend_keying=True, path_mode="COPY", embed_textures=False,
+                                 mesh_smooth_type="FACE")
+        meta[n] = dict(file=os.path.basename(fn), seconds=round((f1 - f0) / 30.0, 3), looped=LOOPED[n],
+                       priority=("Movement" if n in ("Walk", "Run") else ("Idle" if n == "Idle" else "Action")))
+    ad.action = None
+    for t in ad.nla_tracks: t.mute = False
+    for pb in arm.pose.bones:
+        pb.location = (0, 0, 0); pb.rotation_euler = (0, 0, 0); pb.scale = (1, 1, 1)
+    with open(outdir + "/clips.json", "w") as f:
+        json.dump(dict(id=c.cid, fps=30, bones=list(c.bones), clips=meta,
+                       note="Import each FBX onto the imported rig with the Animation Editor (Import > From FBX Animation), set Looped and Priority as listed, publish as an Animation."), f, indent=2)
+    return meta
