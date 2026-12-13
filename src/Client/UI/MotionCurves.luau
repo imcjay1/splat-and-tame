@@ -333,6 +333,15 @@ function M.clampToView(x: number, y: number, z: number, w: number, h: number, ma
 	return math.clamp(x, m, math.max(m, w - m)), math.clamp(y, m, math.max(m, h - m))
 end
 
+-- HUD first show after the intro: each block pops from `from` scale, `step` seconds apart by block order.
+M.hudEntrance = { from = 0.7, step = 0.07, dur = 0.36, fade = 0.16 }
+
+-- A UIScale grows from the element's AnchorPoint. For a top-left anchored box of w x h at `scale`, this is the
+-- Position offset that keeps it centred on where it rests; tween it to 0 with the same ease as the scale.
+function M.centrePivot(w: number, h: number, scale: number): (number, number)
+	return w * (1 - scale) / 2, h * (1 - scale) / 2
+end
+
 -- Connected content swap (tab to tab): the old content leaves towards `dir` (-1 left, 1 right), the new arrives from
 -- the other side. Returns the leave offset and the arrive offset in px.
 M.SWAP_DISTANCE = 28
