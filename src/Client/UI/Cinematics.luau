@@ -509,9 +509,11 @@ local function runOne(item: CinematicQueue.Item)
 	local lowEffects = settings.lowEffects == true
 	local reduced = Motion.isReduced()
 	local isFirst = state ~= nil and state.stats ~= nil and (state.stats.tames or 0) <= 1
+	-- pass 4: UI.client marks a first-time reveal with firstKind ("species" | "variant", CollectRule). A new variant
+	-- of a known species is not a repeat: it gets the full reveal for its rarity too.
 	local plan = CinematicTimeline.plan({
 		cinematic = rarity.cinematic, seconds = rarity.cinematicSeconds, rank = rarity.rank,
-		repeatTame = result.isNewToIndex == false, skipSetting = settings.skipCinematics == true,
+		repeatTame = result.firstKind == nil and result.isNewToIndex == false, skipSetting = settings.skipCinematics == true,
 		lowEffects = lowEffects, quick = item.quick, reduced = reduced,
 	})
 	-- celebrations draw below the coins pill and the first toast rows

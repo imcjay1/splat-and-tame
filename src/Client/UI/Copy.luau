@@ -33,6 +33,9 @@ Copy.toasts = {
 	BoostStarted = { text = "{boost} boost started", tone = "good" },
 	Tamed = { text = "{creature} tamed", tone = "good", seconds = 2.4 },
 	TamedMany = { text = "{n} more tamed", tone = "good", seconds = 2.4 },
+	-- pass 4: the small toast for every catch after the first of a species or variant (tinted by rarity)
+	Collected = { text = "{creature} collected", tone = "good", seconds = 2.2 },
+	CollectedVariant = { text = "{variant} {creature} collected", tone = "good", seconds = 2.2 },
 	FlockCaught = { text = "Flock creature tamed", tone = "good" },
 	SettingSaved = { text = "Saved", tone = "info", seconds = 1.2 },
 	PurchaseThanks = { text = "Thank you", tone = "good" },
@@ -489,6 +492,23 @@ Copy.petCodeToKey = { NoSlot = "PetNoSlot", Invalid = "PetInvalid", RateLimited 
 Copy.stageEggCodeToKey = { Locked = "TravelStageLocked", NotEnoughCoins = "NotEnoughCoins", OutOfStock = "OutOfStock", PenFull = "PenFull", TooFar = "StageEggTooFar", Invalid = "StageEggTooFar", Busy = "Busy", RateLimited = "RateLimited" }
 
 -- Fill {placeholders}. fmt(name, value) -> string lets the caller abbreviate numbers per field.
+-- Pass 4: locked features (Locks.luau) and the notification stack (Notify.luau).
+Copy.locks = {
+	locked = "Locked",
+	reach = "Reach {what} to unlock",
+	unlocked = "{feature} unlocked",
+	unlockedPlain = "New feature unlocked",
+	kinds = { Level = "Level {n}", Rebirth = "Rebirth {n}", Tames = "{n} tames", Stage = "stage {n}", Pets = "{n} pets" },
+}
+Copy.notify = {
+	ok = "OK",
+	collect = "Collect",
+	levelUpTitle = "Level {level}",
+	levelUpBody = "You reached level {level}",
+	petLevelUp = "{pet} reached level {level}",
+	offlineOn = "Your pets keep earning while you are away",
+}
+
 function Copy.render(template: string, params: { [string]: any }?, fmt: ((string, any) -> string)?): string
 	if not params then
 		return template

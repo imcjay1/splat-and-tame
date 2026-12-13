@@ -55,6 +55,7 @@ export type TameResult = {
 	oddsOneIn: number, -- shown on the banner, after luck, rounded
 	luckMultiplier: number, -- luck that applied to this roll
 	isNewToIndex: boolean,
+	isNewFinish: boolean?, -- pass 4: first time the player gets this finish (variant) of the creature; false for "None"
 	penFull: boolean, -- true: creature was not added to the pen (see Economy rules)
 	incomePerSecond: number, -- this creature's contribution
 	source: "Tag" | "Egg" | "Flock" | "Lure" | "Pity" | "Alpha", -- chests pay coins only, never a TameResult

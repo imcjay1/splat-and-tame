@@ -1,0 +1,468 @@
+--!strict
+-- The notification stack (pass 4): one door for everything that tells the player something. Roblox runtime; the
+-- queueing is NotifyStack (Lune-tested). API for builders: docs/ui_motion_api.md.
+--
+--   top toasts     Notify.toast / Notify.text   small, merged, rate-limited (Toasts, ToastQueue, NoticeThrottle)
+--   centre popups  Notify.popup                 one at a time, never over a cinematic or an open panel
+--   side notices   Notify.side                  short lines down the right edge
+--
+-- Ready-made: Notify.offlineEarnings() (the welcome-back popup) and Notify.levelUp(...).
+
+local Players = game:GetService("Players")
+
+local Audio = require(script.Parent.Audio)
+local Copy = require(script.Parent.Copy)
+local Format = require(script.Parent.Format)
+local Motion = require(script.Parent.Motion)
+local NotifyStack = require(script.Parent.NotifyStack)
+local Theme = require(script.Parent.Theme)
+local TierStyle = require(script.Parent.TierStyle)
+local Toasts = require(script.Parent.Toasts)
+local ToastQueue = require(script.Parent.ToastQueue)
+local Ui: any = require(script.Parent.UiKit)
+
+local Notify = {}
+
+Notify.priority = NotifyStack.priority
+
+export type Button = { text: string?, variant: string?, onClick: (() -> ())? }
+export type PopupSpec = {
+	id: string, -- one popup per id: pushing it again while it waits replaces its content
+	priority: number?, -- Notify.priority.low | normal | high | urgent
+	-- either an existing panel...
+	panel: string?, panelArgs: any?,
+	-- ...or a card built here:
+	title: string?, body: string?, icon: string?, accent: string?, -- accent: "good" | "info" | "warn" | "bad"
+	amount: { value: number, from: number?, icon: string?, format: ((number) -> string)?, flyTo: GuiObject? }?, -- ticks up with a punch
+	rows: { { icon: string?, text: string } }?, -- reward lines, staggered in
+	button: Button?, secondary: Button?,
+	autoClose: number?, sound: string?, confetti: number?,
+	onShow: (() -> ())?, onClose: (() -> ())?,
+}
+export type SideSpec = { key: string, text: string, tone: string?, icon: string?, seconds: number? }
+
+type Hooks = { openPanel: (string, any?) -> (), isPanelOpen: () -> boolean, isBusy: () -> boolean, coinsTarget: (() -> GuiObject?)? }
+
+local stack = NotifyStack.new()
+local hooks: Hooks? = nil
+local gui: ScreenGui
+local rootFrame: Frame
+local uiScale: UIScale
+local backdrop: TextButton
+local sideColumn: Frame
+local card: { holder: GuiObject, face: GuiObject, closing: boolean, panel: boolean, seenOpen: boolean, openedAt: number, spec: PopupSpec }? = nil
+local sideViews: { [number]: { holder: GuiObject, face: GuiObject, label: TextLabel } } = {}
+local viewW, viewH = 800, 450
+
+------------------------------------------------------------------------ top toasts
+-- A Copy.toasts key with params (what the server's Notify remote sends).
+function Notify.toast(key: string, params: { [string]: any }?)
+	Toasts.show(key, params)
+end
+
+-- Free text. `id` merges repeats ("x3"). tone: "good" | "bad" | "info" | "warn".
+function Notify.text(id: string, text: string, tone: string?, seconds: number?)
+	Toasts.showText(id, text, tone or "info", seconds)
+end
+
+------------------------------------------------------------------------ centre popups
+-- The card's shadows sit beside its CanvasGroup face, so they fade with it by hand (the same trap as the toast rows).
+local function fadeShadows(holder: Instance, shown: boolean, dur: number)
+	for _, name in { "Shadow", "SoftShadow" } do
+		local sh = holder:FindFirstChild(name)
+		if sh and sh:IsA("GuiObject") then
+			local prop = if sh:IsA("ImageLabel") then "ImageTransparency" else "BackgroundTransparency"
+			if sh:GetAttribute("RestAlpha") == nil then
+				sh:SetAttribute("RestAlpha", (sh :: any)[prop])
+			end
+			local rest: number = sh:GetAttribute("RestAlpha")
+			if shown then
+				(sh :: any)[prop] = 1
+			end
+			Motion.tween(sh, dur, if shown then "standard" else "exit", { [prop] = if shown then rest else 1 })
+		end
+	end
+end
+
+local function closeCard(instant: boolean?)
+	local c = card
+	if not c or c.closing then
+		return
+	end
+	c.closing = true
+	local finished = false
+	local function done()
+		if finished then
+			return
+		end
+		finished = true
+		if card == c then
+			card = nil
+		end
+		c.holder:Destroy()
+		backdrop.Visible = false
+		NotifyStack.closePopup(stack, os.clock())
+		if c.spec.onClose then
+			task.spawn(c.spec.onClose)
+		end
+	end
+	if instant then
+		Motion.closeInstant(c.face, { backdrop = backdrop, blur = false })
+		done()
+	else
+		Audio.play("uiClose", 0.5)
+		fadeShadows(c.holder, false, 0.14)
+		Motion.close(c.face, done, { backdrop = backdrop, blur = false })
+		task.delay(0.6, done) -- if the close motion is ever cancelled, the queue must still move on
+	end
+end
+
+local function buildCard(spec: PopupSpec)
+	local accent = (ToastQueue.TONES :: any)[spec.accent or "info"] or ToastQueue.TONES.info
+	local w = math.min(360, viewW - 32)
+	local pad = 18
+	local y = pad
+	local holder, face = Ui.surface({
+		Name = "Popup", AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.fromOffset(w, 100),
+		radius = Theme.radius.large, elevation = 3, fill = "surface", canvas = true, ZIndex = 5,
+	}, rootFrame)
+	local function line(text: string, token: string, colour: number, h: number): TextLabel
+		local l = Ui.text({ text = text, type = token, colour = colour, wrapped = true, scaled = true, Size = UDim2.new(1, -pad * 2, 0, h), Position = UDim2.fromOffset(pad, y), ZIndex = 5 }, face)
+		y += h + 8
+		return l
+	end
+	local staged: { GuiObject } = {}
+	if spec.icon then
+		local ic = Ui.icon(spec.icon, 56, nil, face)
+		ic.AnchorPoint = Vector2.new(0.5, 0)
+		ic.Position = UDim2.new(0.5, 0, 0, y)
+		ic.ZIndex = 5
+		y += 56 + 8
+		table.insert(staged, ic)
+	end
+	if spec.title then
+		table.insert(staged, line(spec.title, "heading", TierStyle.ensureContrast(accent[1], Theme.grad.surface.bottom, 3), 34))
+	end
+	local amountLabel: TextLabel? = nil
+	local am = spec.amount
+	if am then
+		local row = Ui.make("Frame", { Name = "Amount", BackgroundTransparency = 1, AnchorPoint = Vector2.new(0.5, 0), Position = UDim2.new(0.5, 0, 0, y), Size = UDim2.fromOffset(0, 52), AutomaticSize = Enum.AutomaticSize.X, ZIndex = 5 }, face)
+		Ui.make("UIListLayout", { FillDirection = Enum.FillDirection.Horizontal, Padding = UDim.new(0, 8), VerticalAlignment = Enum.VerticalAlignment.Center, SortOrder = Enum.SortOrder.LayoutOrder }, row)
+		local ic = Ui.icon(am.icon or "coin", 44, nil, row)
+		ic.LayoutOrder = 1
+		local fmt: (number) -> string = am.format or (Format.coins :: any)
+		local l = Ui.text({ text = fmt(am.from or 0), type = "display", colour = Theme.colours.coin, Size = UDim2.fromOffset(0, 52), ZIndex = 5 }, row)
+		l.AutomaticSize = Enum.AutomaticSize.X
+		l.LayoutOrder = 2
+		amountLabel = l
+		y += 52 + 8
+	end
+	if spec.body then
+		table.insert(staged, line(spec.body, "body", Theme.colours.text, if #spec.body > 48 then 44 else 26))
+	end
+	for _, r in spec.rows or {} do
+		local row = Ui.make("Frame", { Name = "Row", BackgroundTransparency = 1, Size = UDim2.new(1, -pad * 2, 0, 30), Position = UDim2.fromOffset(pad, y), ZIndex = 5 }, face)
+		local x = 0
+		if r.icon then
+			local ic = Ui.icon(r.icon, 26, nil, row)
+			ic.Position = UDim2.fromOffset(0, 2)
+			ic.ZIndex = 5
+			x = 34
+		end
+		Ui.text({ text = r.text, type = "body", colour = Theme.colours.text, align = Enum.TextXAlignment.Left, scaled = true, Size = UDim2.new(1, -x, 1, 0), Position = UDim2.fromOffset(x, 0), ZIndex = 5 }, row)
+		y += 34
+		table.insert(staged, row)
+	end
+	y += 6
+	local btnH = math.max(52, Ui.minTouch())
+	local buttons: { { def: Button, primary: boolean } } = {}
+	if spec.secondary then
+		table.insert(buttons, { def = spec.secondary, primary = false })
+	end
+	table.insert(buttons, { def = spec.button or {}, primary = true })
+	local bw = (w - pad * 2 - (#buttons - 1) * 10) / #buttons
+	local primaryFace: GuiObject? = nil
+	for i, b in buttons do
+		local def = b.def
+		local btn = Ui.button({
+			label = def.text or Copy.notify.ok, variant = def.variant or (if b.primary then "good" else "button"),
+			width = bw, height = btnH, Position = UDim2.fromOffset(pad + (i - 1) * (bw + 10), y), ZIndex = 6,
+			onClick = function()
+				local c = card
+				if not c or c.closing then
+					return
+				end
+				if b.primary and am and am.flyTo and amountLabel then
+					Motion.flyFrom(amountLabel, am.flyTo, am.icon or "coin", 12, {})
+				end
+				if def.onClick then
+					task.spawn(def.onClick)
+				end
+				closeCard()
+			end,
+		}, face)
+		if b.primary then
+			primaryFace = btn
+		end
+	end
+	y += btnH + pad
+	holder.Size = UDim2.fromOffset(w, y)
+
+	card = { holder = holder, face = face, closing = false, panel = false, seenOpen = true, openedAt = os.clock(), spec = spec }
+	backdrop.Visible = true
+	Audio.play(spec.sound or "uiOpen", 0.7)
+	Motion.open(face, { backdrop = backdrop, blur = false }) -- dim only: a popup is lighter than a panel
+	fadeShadows(holder, true, 0.2)
+	Motion.stagger(staged, nil, { step = 0.05 })
+	if am and amountLabel then
+		task.delay(0.18, function()
+			if card and card.face == face and amountLabel.Parent then
+				Motion.countTo(amountLabel, am.from or 0, am.value, nil, am.format)
+			end
+		end)
+	end
+	if primaryFace then
+		Motion.breathe(primaryFace, {})
+	end
+	if (spec.confetti or 0) > 0 then
+		task.delay(0.2, function()
+			if holder.Parent then
+				Motion.confetti(holder.AbsolutePosition + Vector2.new(holder.AbsoluteSize.X / 2, 20), spec.confetti :: number, { accent[1], Theme.colours.coin, Theme.colours.white })
+			end
+		end)
+	end
+	if spec.autoClose then
+		task.delay(spec.autoClose, function()
+			if card and card.face == face then
+				closeCard()
+			end
+		end)
+	end
+	if spec.onShow then
+		task.spawn(spec.onShow)
+	end
+end
+
+local function openPopup(p: NotifyStack.Popup)
+	local spec: PopupSpec = p.spec
+	local h = hooks
+	if spec.panel then
+		if not h then
+			NotifyStack.closePopup(stack, os.clock())
+			return
+		end
+		-- a panel-backed popup (the offline panel): the panel is the card; it counts as showing until it closes
+		card = { holder = rootFrame, face = rootFrame, closing = false, panel = true, seenOpen = false, openedAt = os.clock(), spec = spec }
+		h.openPanel(spec.panel, spec.panelArgs)
+		if spec.onShow then
+			task.spawn(spec.onShow)
+		end
+		return
+	end
+	local ok, err = pcall(buildCard, spec)
+	if not ok then
+		warn("Notify: popup '" .. tostring(spec.id) .. "' failed: " .. tostring(err))
+		card = nil
+		backdrop.Visible = false
+		NotifyStack.closePopup(stack, os.clock())
+	end
+end
+
+-- Queues a centre popup. Returns "queued", "updated" (same id was waiting: content replaced) or "showing".
+function Notify.popup(spec: PopupSpec): string
+	return NotifyStack.pushPopup(stack, spec.id, spec.priority, spec)
+end
+
+function Notify.cancelPopup(id: string)
+	if not NotifyStack.cancelPopup(stack, id) and card and card.spec.id == id and not card.panel then
+		closeCard()
+	end
+end
+
+-- Popups waiting or showing.
+function Notify.pending(): number
+	return NotifyStack.pending(stack)
+end
+
+------------------------------------------------------------------------ side notices
+local function layoutSide()
+	for i, it in stack.side do
+		local v = sideViews[it.id]
+		if v then
+			Motion.tween(v.holder, Motion.dur.base, "decel", { Position = UDim2.fromOffset(0, NotifyStack.sideY(i)) })
+		end
+	end
+end
+
+local function removeSide(id: number)
+	local v = sideViews[id]
+	sideViews[id] = nil
+	if not v then
+		return
+	end
+	Motion.cancelAll(v.holder)
+	Motion.slideOut(v.face, "right", function()
+		v.holder:Destroy()
+	end, { distance = 24 })
+end
+
+-- A short line on the right edge (a pet levelled up, offline earnings are on). Same key merges; a key repeats at most
+-- every NotifyStack.config.sideInterval seconds. Never takes taps.
+function Notify.side(spec: SideSpec)
+	if not sideColumn then
+		return
+	end
+	local tone = spec.tone or "info"
+	local item, how = NotifyStack.pushSide(stack, spec.key, spec.text, tone, os.clock(), spec.seconds, spec.icon)
+	if not item then
+		return
+	end
+	for id in sideViews do
+		local alive = false
+		for _, it in stack.side do
+			if it.id == id then
+				alive = true
+			end
+		end
+		if not alive then
+			removeSide(id)
+		end
+	end
+	if how == "merged" then
+		local v = sideViews[item.id]
+		if v then
+			v.label.Text = item.text
+			Motion.punch(v.face, 0.06)
+		end
+		return
+	end
+	local cfg = NotifyStack.config
+	local colours = (ToastQueue.TONES :: any)[tone] or ToastQueue.TONES.info
+	local holder, face = Ui.surface({
+		Name = "Side", Size = UDim2.new(1, 0, 0, cfg.sideRowH), Position = UDim2.fromOffset(0, NotifyStack.sideY(#stack.side)),
+		radius = Theme.radius.pill, elevation = 1, fill = colours[2], stroke = Theme.stroke.normal, canvas = true,
+	}, sideColumn)
+	Ui.setCanvasGradient(face, TierStyle.ensureContrast(colours[1], 0xFFFFFF, 4.5), TierStyle.ensureContrast(colours[2], 0xFFFFFF, 4.5), 90)
+	local x = 12
+	if item.icon then
+		local ic = Ui.icon(item.icon, 24, Theme.colours.white, face)
+		ic.Position = UDim2.fromOffset(10, (cfg.sideRowH - 24) / 2)
+		ic.ZIndex = 5
+		x = 40
+	end
+	local label = Ui.text({ text = item.text, type = "label", align = Enum.TextXAlignment.Left, wrapped = true, scaled = true, Size = UDim2.new(1, -(x + 10), 1, -6), Position = UDim2.fromOffset(x, 3), ZIndex = 5 }, face)
+	holder.Active = false
+	holder.Interactable = false
+	for _, d in holder:GetDescendants() do
+		if d:IsA("GuiObject") then
+			d.Active = false
+			d.Interactable = false
+		end
+	end
+	sideViews[item.id] = { holder = holder, face = face, label = label }
+	Motion.slideIn(face, "right", { distance = 28 })
+	Audio.play("toast", 0.4)
+	layoutSide()
+end
+
+------------------------------------------------------------------------ ready-made
+-- The welcome-back popup. With no arguments it queues the existing Offline panel (it reads the pending amount from
+-- state and claims through ClaimOfflineEarnings). Pass coins and onClaim to show a card instead.
+function Notify.offlineEarnings(opts: { coins: number?, body: string?, onClaim: (() -> ())?, priority: number? }?): string
+	local o = opts or {}
+	if o.coins == nil then
+		return Notify.popup({ id = "offline", panel = "offline", priority = o.priority or Notify.priority.high })
+	end
+	local h = hooks
+	return Notify.popup({
+		id = "offline", priority = o.priority or Notify.priority.high, accent = "good", icon = "clock",
+		title = Copy.panels.offlineTitle, body = o.body,
+		amount = { value = o.coins, icon = "coin", flyTo = if h and h.coinsTarget then h.coinsTarget() else nil },
+		button = { text = Copy.notify.collect, variant = "good", onClick = o.onClaim },
+	})
+end
+
+-- A level-up. big = true: a centre popup with the reward rows (player level, a milestone). Otherwise a side notice
+-- ("Puff Bun reached level 3"). `name` is the pet's name for pet level-ups.
+function Notify.levelUp(opts: { level: number, name: string?, big: boolean?, rows: { { icon: string?, text: string } }?, id: string?, onClose: (() -> ())? })
+	if opts.big then
+		Notify.popup({
+			id = opts.id or "levelUp", priority = Notify.priority.normal, accent = "good", icon = "star", sound = "petLevelUp", confetti = 24,
+			title = Copy.render(Copy.notify.levelUpTitle, { level = opts.level }),
+			body = if opts.name then Copy.render(Copy.notify.petLevelUp, { pet = opts.name, level = opts.level }) else Copy.render(Copy.notify.levelUpBody, { level = opts.level }),
+			rows = opts.rows, onClose = opts.onClose,
+		})
+		return
+	end
+	Audio.play("petLevelUp", 0.6)
+	Notify.side({
+		key = "LevelUp:" .. (opts.name or "player"), tone = "good", icon = "star",
+		text = if opts.name then Copy.render(Copy.notify.petLevelUp, { pet = opts.name, level = opts.level }) else Copy.render(Copy.notify.levelUpBody, { level = opts.level }),
+	})
+end
+
+------------------------------------------------------------------------ wiring
+function Notify.applyLayout(info: any)
+	if not gui then
+		return
+	end
+	uiScale.Scale = Ui.scale()
+	rootFrame.Size = UDim2.fromScale(1 / uiScale.Scale, 1 / uiScale.Scale)
+	viewW, viewH = info.viewW, info.viewH
+	local m = info.margin
+	local w = if info.form == "phone" then 190 else 230
+	local cfg = NotifyStack.config
+	sideColumn.Size = UDim2.fromOffset(w, cfg.sideMax * (cfg.sideRowH + cfg.sideGap))
+	sideColumn.Position = UDim2.fromOffset(viewW - m.right - w, math.floor(viewH * 0.36))
+end
+
+function Notify.init(h: Hooks)
+	hooks = h
+	gui = Ui.make("ScreenGui", {
+		Name = "SplatPopups", ResetOnSpawn = false, IgnoreGuiInset = false, ScreenInsets = Enum.ScreenInsets.CoreUISafeInsets,
+		DisplayOrder = 22, ZIndexBehavior = Enum.ZIndexBehavior.Sibling, -- above panels (20), under toasts (25) and reveals (30)
+	}, Players.LocalPlayer:WaitForChild("PlayerGui"))
+	rootFrame = Ui.make("Frame", { Name = "Root", BackgroundTransparency = 1, Size = UDim2.fromScale(1, 1), Active = false }, gui)
+	uiScale = Ui.make("UIScale", { Scale = 1 }, rootFrame)
+	backdrop = Ui.make("TextButton", {
+		Name = "Backdrop", Text = "", AutoButtonColor = false, BorderSizePixel = 0, Visible = false,
+		BackgroundColor3 = Ui.rgb(Theme.colours.scrim), BackgroundTransparency = 1,
+		AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.fromScale(3, 3), ZIndex = 1,
+	}, rootFrame)
+	sideColumn = Ui.make("Frame", { Name = "Side", BackgroundTransparency = 1, Active = false, ZIndex = 3, Size = UDim2.fromOffset(200, 140) }, rootFrame)
+	task.spawn(function()
+		while true do
+			task.wait(0.15)
+			local now = os.clock()
+			local c = card
+			if c and c.panel and not c.closing then
+				-- the panel has been seen open and is now closed (or never opened: a cinematic closed it at once)
+				local open = h.isPanelOpen()
+				if open then
+					c.seenOpen = true
+				elseif c.seenOpen or now - c.openedAt > 0.5 then
+					card = nil
+					NotifyStack.closePopup(stack, now)
+					if c.spec.onClose then
+						task.spawn(c.spec.onClose)
+					end
+				end
+			elseif c and not c.panel and not c.closing and h.isBusy() and not h.isPanelOpen() then
+				closeCard(true) -- a big reveal started under it: step aside at once (it is not re-queued)
+			end
+			local okNext, nextP = pcall(NotifyStack.nextPopup, stack, now, card ~= nil or h.isBusy() or h.isPanelOpen())
+			if okNext and nextP then
+				openPopup(nextP :: NotifyStack.Popup)
+			end
+			local gone = NotifyStack.updateSide(stack, now)
+			for _, it in gone do
+				removeSide(it.id)
+			end
+			if #gone > 0 then
+				layoutSide()
+			end
+		end
+	end)
+end
+
+return Notify
