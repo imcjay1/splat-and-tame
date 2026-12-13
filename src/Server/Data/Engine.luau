@@ -10,7 +10,9 @@
 -- ctx = { now: number, rng: () -> number, nextUid: () -> string, paintStorm: boolean }
 
 type Dict = { [string]: any }
-export type Deps = { Config: any, Logic: any, PlayerData: any, QuestFlow: any? } -- QuestFlow: 12 Dec quests, optional (no hooks without it)
+-- QuestFlow: 12 Dec quests, optional (no hooks without it). Pass4: pass 4 rules (Server/Data/Pass4), optional the
+-- same way so older test set-ups still build an Engine.
+export type Deps = { Config: any, Logic: any, PlayerData: any, QuestFlow: any?, Pass4: any? }
 export type ActionResult = { ok: boolean, code: string, data: any? }
 
 local Engine = {}
@@ -38,19 +40,22 @@ function Engine.newSession(data: Dict, userId: number): Dict
 		data = data,
 		userId = userId,
 		passes = {} :: { [string]: boolean },
-		queue = { dirty = {}, events = {}, notifies = {}, funnel = {} },
+		-- xp, levelUps and tames (pass 4) are drained by the runtime into the XpGained, LevelUp and TameResult remotes.
+		queue = { dirty = {}, events = {}, notifies = {}, funnel = {}, xp = {}, levelUps = {}, tames = {} },
 		sessionSeconds = 0,
 		shopRestockId = -1,
 		-- Transient, never saved: equipped-pet buffs after caps (Pets hands them over; Engine also derives them
 		-- itself on load, equip and level-up) and the StageId the player stands in (World reports it).
 		petBuffs = { Paint = 0, Coins = 0, Luck = 0, Speed = 0, Reach = 0 },
 		currentStage = nil,
+		-- pass 4, transient: the stat tree's summed stats (StatTreeService hands them over; empty = no tree yet).
+		treeStats = {},
 	}
 end
 
 function Engine.create(deps: Deps)
 	local Config, L, PlayerData = deps.Config, deps.Logic, deps.PlayerData
-	local E = {}
+	local E: Dict = {} -- open table: Pass4 and QuestFlow add their functions to it
 	local incomeGrowth: number = Config.Economy.stage.incomeGrowth
 	local stageCount: number = #Config.Stages
 	-- Income scale by stage order, straight from Config.Stages (it carries the island step since 12 Dec).
@@ -543,6 +548,8 @@ function Engine.create(deps: Deps)
 			islandId = input.islandId,
 			stageOrder = tameStageOrder(s, input.stageOrder),
 			petXp = 0,
+			petLevel = 1,
+			star = 0,
 		}
 
 		local entry = d.index[owned.creatureId]
@@ -1390,6 +1397,36 @@ function Engine.create(deps: Deps)
 			r[oldestId] = nil
 		end
 		return true
+	end
+
+	------------------------------------------------------------------ pass 4
+	if deps.Pass4 ~= nil and L.Design4 ~= nil and Config.Progression ~= nil then
+		-- A free pod of an island: eggId, or nil for the island the player has reached (level-up pods).
+		local function rollIslandPod(s: Dict, ctx: Dict, eggId: string?): (string?, Dict?)
+			local id = eggId
+			if id == nil then
+				local here = Config.Stages[math.clamp(s.data.highestStage, 1, stageCount)]
+				for _, egg in Config.Eggs.Eggs do
+					if egg.island == here.island and egg.minRarity == nil then
+						id = egg.id
+						break
+					end
+				end
+			end
+			local egg = if id ~= nil then Config.EggById[id] else nil
+			if egg == nil then
+				return nil, nil
+			end
+			local input = rollEgg(s, ctx, egg.island, egg.luckBonus, egg.minRarity, nil)
+			if input == nil then
+				return nil, nil
+			end
+			return id, E.grantTame(s, ctx, input)
+		end
+		deps.Pass4.install(E, {
+			Config = Config, Logic = L, touch = touch, emit = emit, notify = notify, spend = spend,
+			rollIslandPod = rollIslandPod,
+		})
 	end
 
 	return E
