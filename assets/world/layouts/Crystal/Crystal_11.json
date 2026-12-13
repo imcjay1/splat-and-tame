@@ -970,7 +970,7 @@
   {
    "kit": "T_Rock_Cliff_32_H8_C",
    "p": [
-    -47.95,
+    -48.0,
     -3.95,
     66.0
    ],
@@ -978,7 +978,7 @@
    "solid": false,
    "class": "border",
    "nudge": [
-    0.05,
+    0.0,
     0.05,
     0.0
    ]
@@ -999,16 +999,11 @@
    "p": [
     -24.0,
     -4.0,
-    66.05
+    66.0
    ],
    "yaw": 0,
    "solid": false,
-   "class": "border",
-   "nudge": [
-    0.0,
-    0.0,
-    0.05
-   ]
+   "class": "border"
   },
   {
    "kit": "T_Rock_Lip_16_C",
@@ -1024,18 +1019,13 @@
   {
    "kit": "T_Rock_Cliff_8_H8_C",
    "p": [
-    -11.95,
+    -12.0,
     -4.0,
     66.0
    ],
    "yaw": 0,
    "solid": false,
-   "class": "border",
-   "nudge": [
-    0.05,
-    0.0,
-    0.0
-   ]
+   "class": "border"
   },
   {
    "kit": "T_Rock_Lip_8_C",

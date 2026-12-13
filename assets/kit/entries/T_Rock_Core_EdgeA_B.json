@@ -9,7 +9,7 @@
   "tier": "T",
   "texture": "shared",
   "textureReason": "META['texture']",
-  "sharedTris": 1942,
+  "sharedTris": 1900,
   "tags": [
     "terrain",
     "underside",
@@ -53,14 +53,13 @@
   "closedSides": [
     "+y"
   ],
-  "tris": 1942,
+  "tris": 1900,
   "budget": 7500,
   "overBudget": false,
   "voxelCount": 1303760,
   "roles": [
-    "grass.shade",
-    "rock",
     "rock.dark",
+    "rock.dark.dark",
     "rock.shade"
   ],
   "atlas": {
@@ -73,7 +72,7 @@
       "name": "T_Rock_Core_EdgeA_B",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 1942,
+      "tris": 1900,
       "transparency": 0.0,
       "role": null,
       "size": [
@@ -92,8 +91,8 @@
   "collision": [],
   "collisionMode": "none",
   "collisionLimit": 12,
-  "geometryHash": "f06784779a2a5755",
-  "glbHash": "ec4ab0ea6d0ed488",
+  "geometryHash": "c7981397f977e175",
+  "glbHash": "ceb434c789ca7044",
   "textureHash": {},
   "spec": {},
   "sockets": null,
@@ -101,8 +100,8 @@
     "glb": "assets/kit/meshes/T_Rock_Core_EdgeA_B.glb"
   },
   "timings": {
-    "build": 0.083,
-    "mesh": 0.297,
+    "build": 0.325,
+    "mesh": 0.867,
     "bake": 0.0,
     "render": 0.0
   }

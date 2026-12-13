@@ -16,7 +16,10 @@ META = {
     "size": (56, 22, 56),
     "budget": 600,
     "variants": {"Lite": {}},
-    "sockets": {"gateGapFront": {"widthStuds": 8, "centreX": 0}},
+    "sockets": {"gateGapFront": {"widthStuds": 8, "centreX": 0},
+                "plateFront": {"face": "Front", "sizeStuds": [7, 2.2], "centreStuds": [0, 8.25, -14],
+                               "note": "gate lintel sign plate (2.5 studs tall), flush with the front bounding face; "
+                                       "the plot sign SurfaceGui (BoardText.SOCKETS.plot)"}},
 }
 
 
@@ -47,9 +50,9 @@ def build(g, ctx):
         g.box(p, 0, 0, p + 4, 14, 4, "wood")
     g.paint(region(g, 16, 0, 0, 20, 1, 4) | region(g, 36, 0, 0, 40, 1, 4), "wood.shade")
     g.box(16, 14, 0, 40, 19, 4, "bark")
-    g.box(21, 15, 0, 35, 18, 1, "trim")
-    g.paint(region(g, 20, 14, 0, 36, 19, 1) & ~region(g, 21, 15, 0, 35, 18, 1), "bark.light")
-    for (x, y) in ((21, 15), (34, 15), (21, 17), (34, 17)):
+    g.box(21, 14, 0, 35, 19, 1, "trim")
+    g.paint(region(g, 20, 14, 0, 36, 19, 1) & ~region(g, 21, 14, 0, 35, 19, 1), "bark.light")
+    for (x, y) in ((20, 15), (35, 15), (20, 17), (35, 17)):                 # rivets on the side frame, clear of the text
         g.set(x, y, 0, "gold")
     # planters, painted tops (no extra tris beyond the box)
     for (x0, z0, x1, z1) in ((6, 5, 15, 8), (41, 5, 50, 8), (22, 48, 34, 51), (5, 12, 8, 22)):

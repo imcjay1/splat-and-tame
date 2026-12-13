@@ -1018,7 +1018,7 @@
   {
    "kit": "T_Rock_Lip_16_A",
    "p": [
-    -24.0,
+    -23.95,
     0.1,
     -65.0
    ],
@@ -1027,7 +1027,7 @@
    "class": "border",
    "palette": "Meadow_B",
    "nudge": [
-    0.0,
+    0.05,
     0.1,
     0.0
    ]
@@ -1117,7 +1117,7 @@
    "p": [
     48.05,
     0.1,
-    -65.05
+    -65.0
    ],
    "yaw": 180,
    "solid": false,
@@ -1126,7 +1126,7 @@
    "nudge": [
     0.05,
     0.1,
-    -0.05
+    0.0
    ]
   },
   {
@@ -1146,24 +1146,34 @@
    "p": [
     60.0,
     0.0,
-    -65.0
+    -65.05
    ],
    "yaw": 180,
    "solid": false,
    "class": "border",
-   "palette": "Meadow_B"
+   "palette": "Meadow_B",
+   "nudge": [
+    0.0,
+    0.0,
+    -0.05
+   ]
   },
   {
    "kit": "T_Rock_Cliff_16_H24_A",
    "p": [
     66.0,
     -2.0,
-    -56.0
+    -55.95
    ],
    "yaw": 90,
    "solid": false,
    "class": "border",
-   "palette": "Meadow_A"
+   "palette": "Meadow_A",
+   "nudge": [
+    0.0,
+    0.0,
+    0.05
+   ]
   },
   {
    "kit": "T_Rock_Cliff_16_H24_A",
@@ -1193,25 +1203,35 @@
    "kit": "T_Rock_Cliff_64_H24_A",
    "p": [
     58.0,
-    -2.0,
+    -1.95,
     -16.0
    ],
    "yaw": 90,
    "solid": false,
    "class": "border",
-   "palette": "Meadow_A"
+   "palette": "Meadow_A",
+   "nudge": [
+    0.0,
+    0.05,
+    0.0
+   ]
   },
   {
    "kit": "T_Rock_Cliff_64_H24_A",
    "p": [
-    66.0,
+    66.05,
     22.0,
     -16.0
    ],
    "yaw": 90,
    "solid": false,
    "class": "border",
-   "palette": "Meadow_A"
+   "palette": "Meadow_A",
+   "nudge": [
+    0.05,
+    0.0,
+    0.0
+   ]
   },
   {
    "kit": "T_Rock_Lip_64_A",
@@ -1228,17 +1248,17 @@
   {
    "kit": "T_Rock_Lip_64_A",
    "p": [
-    57.0,
+    57.05,
     18.0,
-    -15.95
+    -16.0
    ],
    "yaw": 90,
    "solid": false,
    "class": "border",
    "nudge": [
+    0.05,
     0.0,
-    0.0,
-    0.05
+    0.0
    ]
   },
   {
@@ -1332,18 +1352,13 @@
   {
    "kit": "T_Rock_Lip_32_A",
    "p": [
-    57.05,
-    17.95,
-    32.05
+    57.0,
+    18.0,
+    32.0
    ],
    "yaw": 90,
    "solid": false,
-   "class": "border",
-   "nudge": [
-    0.05,
-    -0.05,
-    0.05
-   ]
+   "class": "border"
   },
   {
    "kit": "T_Ground_Flat_C",
@@ -1445,8 +1460,8 @@
    "kit": "T_Rock_Cliff_16_H24_A",
    "p": [
     59.95,
-    -1.95,
-    -45.9
+    -1.9,
+    -45.95
    ],
    "yaw": 0,
    "solid": false,
@@ -1454,8 +1469,8 @@
    "palette": "Meadow_A",
    "nudge": [
     -0.05,
-    0.05,
-    0.1
+    0.1,
+    0.05
    ]
   },
   {

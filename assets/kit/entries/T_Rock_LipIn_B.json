@@ -9,7 +9,7 @@
   "tier": "S",
   "texture": "shared",
   "textureReason": "META['texture']",
-  "sharedTris": 442,
+  "sharedTris": 412,
   "tags": [
     "terrain",
     "rim",
@@ -50,10 +50,10 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 442,
+  "tris": 412,
   "budget": 1700,
   "overBudget": false,
-  "voxelCount": 1636,
+  "voxelCount": 2068,
   "roles": [
     "grass",
     "grass.shade"
@@ -68,7 +68,7 @@
       "name": "T_Rock_LipIn_B",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 442,
+      "tris": 412,
       "transparency": 0.0,
       "role": null,
       "size": [
@@ -87,8 +87,8 @@
   "collision": [],
   "collisionMode": "none",
   "collisionLimit": 12,
-  "geometryHash": "6d8c8f4a9b8bb06c",
-  "glbHash": "9d2eb494ce4fc641",
+  "geometryHash": "ecf2865f82b70ee2",
+  "glbHash": "a0657f526b6448ea",
   "textureHash": {},
   "spec": {},
   "sockets": null,
@@ -97,7 +97,7 @@
   },
   "timings": {
     "build": 0.002,
-    "mesh": 0.004,
+    "mesh": 0.024,
     "bake": 0.0,
     "render": 0.0
   }

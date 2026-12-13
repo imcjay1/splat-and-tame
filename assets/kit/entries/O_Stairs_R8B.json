@@ -30,7 +30,6 @@
     "crystal_cb",
     "crystal_db",
     "meadow_c",
-    "meadow_d",
     "meadow_db"
   ],
   "voxelSize": 0.5,
@@ -210,7 +209,6 @@
     "crystal_cb": "47fe5c687f063dd4",
     "crystal_db": "47fe5c687f063dd4",
     "meadow_c": "b3641a80b2ee93bc",
-    "meadow_d": "5ad7752323aa66ec",
     "meadow_db": "5ad7752323aa66ec"
   },
   "spec": {},
@@ -229,13 +227,12 @@
     "texture:crystal_cb": "assets/kit/textures/O_Stairs_R8B__crystal_cb.png",
     "texture:crystal_db": "assets/kit/textures/O_Stairs_R8B__crystal_db.png",
     "texture:meadow_c": "assets/kit/textures/O_Stairs_R8B__meadow_c.png",
-    "texture:meadow_d": "assets/kit/textures/O_Stairs_R8B__meadow_d.png",
     "texture:meadow_db": "assets/kit/textures/O_Stairs_R8B__meadow_db.png"
   },
   "timings": {
-    "build": 0.001,
+    "build": 0.011,
     "mesh": 0.003,
-    "bake": 0.101,
+    "bake": 0.368,
     "render": 0.0
   },
   "roblox": {

@@ -373,8 +373,8 @@ def step_wall(pieces, slabs, ox, oz, e, mode, S, role=None, cls="border"):
     stepped = []
     for lo, hi in runs:
         # a run that ends inside the middle (a fall slot) keeps 16 full-height studs beside the slot
-        m0 = max(lo, -MID) + (16 if lo > -MID else 0)
-        m1 = min(hi, MID) - (16 if hi < MID else 0)
+        m0 = max(lo + 16, -MID) if lo > -HALF + 0.5 else -MID
+        m1 = min(hi - 16, MID) if hi < HALF - 0.5 else MID
         for a0, a1, mid in ((lo, m0, False), (m0, m1, True), (m1, hi, False)):
             if a1 - a0 < 7.9:
                 continue
