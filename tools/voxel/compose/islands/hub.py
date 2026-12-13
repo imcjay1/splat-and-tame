@@ -160,10 +160,7 @@ class Hub:
                 yaw = yaw_for((1, 0), fly)
                 a = np.array([px, 0, pz], float) - rot(yaw) @ np.array([-3.75, 0, 0])
                 self.add("D_Flag_A", a[0], 0, a[2], yaw, cls="S", palette=f"{isl}_A", note=f"{isl} portal banner")
-        # lamps either side of the lane to the Puff Bridge (the two Neon parts the budget leaves)
-        for x in (39, 57):
-            self.add("O_Lantern_Post_B", x, 0, -50, 0, cls="S")
-            self.slab([x, 4, -50], [1.5, 8, 1.5], "prop", "lamp post")
+        # (hub4) the two lane lamps went: their Neon pays for the Skill Shrine's glowing nodes (hub Neon cap 40)
         # market by the egg shop: a stall north of it facing the portals, one south of it facing the lane, crates
         self.box_for(self.add("D_MarketStall_A", -36, 0, 6, 0, cls="M", palette="Meadow_A"), 0.9, "market stall")
         self.box_for(self.add("D_MarketStall_A", -30, 0, 44, 180, cls="M", palette="Meadow_A"), 0.9, "market stall")
