@@ -136,7 +136,9 @@ class Shell:
         self.pieces[start:] = ext_mod.drop_buried_lips(self.pieces[start:], self.spec)
         rim = self.pieces[start:]
         size = int(round(self.spec.params.get("grid", 5))) * 128
-        ext_mod.strata_variants(rim, self.spec.island, size)
+        before = piece_stats(rim)["tris"]
+        if ext_mod.strata_variants(rim, self.spec.island, size):
+            ext_mod.trim_rim(rim, before)          # the strata ramps cost a little: rim hangs pay it back
         ext_mod.trim_rim(rim, ext.get("rim_budget", ext_mod.RIM_BUDGET.get(self.spec.island)))
         self.pieces[start:] = rim
         n_rim = len(self.pieces)

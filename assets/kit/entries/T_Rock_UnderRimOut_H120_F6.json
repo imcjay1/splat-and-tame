@@ -9,7 +9,7 @@
   "tier": "T",
   "texture": "shared",
   "textureReason": "META['texture']",
-  "sharedTris": 1046,
+  "sharedTris": 792,
   "tags": [
     "terrain",
     "underside",
@@ -48,10 +48,10 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 1046,
+  "tris": 792,
   "budget": 5300,
   "overBudget": false,
-  "voxelCount": 130483,
+  "voxelCount": 130183,
   "roles": [
     "cliff",
     "cliff.dark",
@@ -68,7 +68,7 @@
       "name": "T_Rock_UnderRimOut_H120_F6",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 1046,
+      "tris": 792,
       "transparency": 0.0,
       "role": null,
       "size": [
@@ -87,8 +87,8 @@
   "collision": [],
   "collisionMode": "none",
   "collisionLimit": 12,
-  "geometryHash": "ac2296f5bfe182d5",
-  "glbHash": "221b28723b02dc29",
+  "geometryHash": "bac64a4997a7afa8",
+  "glbHash": "cffa98a5833d891a",
   "textureHash": {},
   "spec": {},
   "sockets": null,
@@ -96,8 +96,8 @@
     "glb": "assets/kit/meshes/T_Rock_UnderRimOut_H120_F6.glb"
   },
   "timings": {
-    "build": 0.301,
-    "mesh": 0.343,
+    "build": 0.04,
+    "mesh": 0.044,
     "bake": 0.0,
     "render": 0.0
   }

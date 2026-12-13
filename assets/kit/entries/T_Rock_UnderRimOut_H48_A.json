@@ -9,7 +9,7 @@
   "tier": "T",
   "texture": "shared",
   "textureReason": "META['texture']",
-  "sharedTris": 874,
+  "sharedTris": 750,
   "tags": [
     "terrain",
     "underside",
@@ -22,8 +22,7 @@
     "meadow",
     "candy",
     "crystal",
-    "storm",
-    "meadow_a"
+    "storm"
   ],
   "voxelSize": 1.0,
   "voxels": [
@@ -49,10 +48,10 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 874,
+  "tris": 750,
   "budget": 3550,
   "overBudget": false,
-  "voxelCount": 51948,
+  "voxelCount": 51780,
   "roles": [
     "cliff",
     "cliff.dark",
@@ -69,7 +68,7 @@
       "name": "T_Rock_UnderRimOut_H48_A",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 874,
+      "tris": 750,
       "transparency": 0.0,
       "role": null,
       "size": [
@@ -88,8 +87,8 @@
   "collision": [],
   "collisionMode": "none",
   "collisionLimit": 12,
-  "geometryHash": "11c052f3d3ff80f3",
-  "glbHash": "811ad43b407cf518",
+  "geometryHash": "b7481564f2a58cab",
+  "glbHash": "edcc9aec802bfb84",
   "textureHash": {},
   "spec": {},
   "sockets": null,
@@ -97,8 +96,8 @@
     "glb": "assets/kit/meshes/T_Rock_UnderRimOut_H48_A.glb"
   },
   "timings": {
-    "build": 0.034,
-    "mesh": 0.039,
+    "build": 0.018,
+    "mesh": 0.02,
     "bake": 0.0,
     "render": 0.0
   }
