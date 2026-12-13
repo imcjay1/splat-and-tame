@@ -76,6 +76,8 @@ function BoardText.reqLine(r: any, ctx: Ctx): string
 	elseif kind == "Rebirths" then
 		local n = r.count or 0
 		return string.format("%d %s", n, if n == 1 then "rebirth" else "rebirths")
+	elseif kind == "PlayerLevel" then
+		return string.format("Player level %d", r.level or 1)
 	elseif kind == "Upgrade" then
 		local u = ctx.upgradeName(r.upgradeId or "") or "upgrade"
 		return string.format("%s level %d", u, r.level or 1)

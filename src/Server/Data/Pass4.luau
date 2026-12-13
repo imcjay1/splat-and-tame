@@ -38,25 +38,33 @@ function Pass4.install(E: Dict, host: Dict)
 	end
 
 	------------------------------------------------------------------ tree stats
-	-- A summed Config.StatTree stat for this player (0 when the tree has not reported it).
+	-- The stat tree's totals are DERIVED from the saved ranks (Design4.treeStats on data.tree.ranks), the same
+	-- function StatTreeService uses, so Economy never waits for, or trusts, a hand-over. The result is cached
+	-- on the session and rebuilt whenever the ranks change.
+	function E.refreshTreeStats(s: Dict)
+		s.treeStats = D4.treeStats(Tree, s.data.tree.ranks)
+		s.treeStatsFor = s.data.tree.ranks
+		-- Coins, the pet boost and luck all move with the tree.
+		if E.refreshPetBuffs ~= nil then
+			E.refreshPetBuffs(s)
+		end
+		touch(s, "tree")
+	end
+
+	-- A summed Config.StatTree stat for this player (0 when no rank feeds it).
 	function E.treeStat(s: Dict, stat: string): number
-		local v = s.treeStats and s.treeStats[stat]
+		if s.treeStatsFor ~= s.data.tree.ranks then
+			-- First read of the session, or the ranks table was replaced: rebuild without marking anything dirty.
+			s.treeStats = D4.treeStats(Tree, s.data.tree.ranks)
+			s.treeStatsFor = s.data.tree.ranks
+		end
+		local v = s.treeStats[stat]
 		return if finite(v) and v > 0 then v else 0
 	end
 
-	-- The runtime hands over StatTreeService's totals; anything not a positive finite number is dropped.
-	function E.setTreeStats(s: Dict, stats: any)
-		local clean: { [string]: number } = {}
-		if type(stats) == "table" then
-			for k, v in stats do
-				if type(k) == "string" and finite(v) and v > 0 then
-					clean[k] = v
-				end
-			end
-		end
-		s.treeStats = clean
-		-- Coins and the pet boost feed income; the client's incomePerSecond follows.
-		touch(s, "incomePerSecond")
+	-- Kept for the runtime's TreeStatsChanged listener: the tree changed, re-derive (the payload is not trusted).
+	function E.setTreeStats(s: Dict, _stats: any)
+		E.refreshTreeStats(s)
 	end
 
 	------------------------------------------------------------------ player level and points
@@ -169,6 +177,7 @@ function Pass4.install(E: Dict, host: Dict)
 		end
 		local tree = s.data.tree
 		tree.ranks = clean
+		E.refreshTreeStats(s)
 		if type(meta) == "table" then
 			if finite(meta.respecs) and meta.respecs >= tree.respecs then
 				tree.respecs = math.floor(meta.respecs)
@@ -198,7 +207,7 @@ function Pass4.install(E: Dict, host: Dict)
 		local node = nodeById[nodeId]
 		local rank = (d.tree.ranks[nodeId] or 0) + 1
 		d.tree.ranks[nodeId] = rank
-		touch(s, "tree")
+		E.refreshTreeStats(s)
 		return { ok = true, code = "Ok", data = { nodeId = nodeId, rank = rank, pointsLeft = left - node.cost } }
 	end
 
@@ -296,7 +305,11 @@ function Pass4.install(E: Dict, host: Dict)
 			finish = fields.finish
 		end
 		local finishChanged = finish ~= owned.finish
+		local levelsGained = level - (owned.petLevel or 1)
 		owned.star, owned.petLevel, owned.finish = star, level, finish
+		if levelsGained > 0 and host.onPetLevels ~= nil then
+			host.onPetLevels(s, levelsGained) -- the "level a pet" quest counts bought levels
+		end
 		touch(s, "pen")
 		if finishChanged then
 			-- A fused Shiny or Gold counts as that variant found (Index, the shiny and gold sets).

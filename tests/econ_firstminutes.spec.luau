@@ -7,36 +7,44 @@ local Env = require("./lib/econ_env")
 local Engine, Config, Logic, E, NOW = Env.Engine, Env.Config, Env.Logic, Env.E, Env.NOW
 local PlayerData = require("../src/Shared/Contracts/PlayerData")
 local Prng = require("../src/Shared/Logic/Prng")
+-- Pass 4 targets (design section 7): Clover Steps opens around 2.5 minutes and Mushroom Hollow around 5.
+local HORIZON = 480
 
 local function simulate(seed: number, tameEvery: number)
 	local rng = Prng.new(seed)
 	local n = 0
 	local ctx: any = { now = NOW, rng = rng, paintStorm = false, nextUid = function() n += 1; return "u" .. n end }
 	local s: any = Engine.newSession(PlayerData.default(NOW) :: any, 1)
-	local avail = Logic.Rolls.availableRarities(Config.Rarities, Config.Creatures, "Meadow")
-	local out = { firstTame = 0, firstIncome = 0, thirdTame = 0, firstUpgrade = 0, stage2 = 0, stage3 = 0 }
+	local out = { firstTame = 0, firstIncome = 0, thirdTame = 0, firstUpgrade = 0, stage2 = 0, stage3 = 0, level3 = 0 }
 	local nextTame = 15
-	for sec = 1, 180 do
+	E.markStageVisited(s, ctx, "Meadow_01")
+	for sec = 1, HORIZON do
 		ctx.now = NOW + sec
 		if sec >= nextTame then
-			local rarity = if s.data.stats.tames == 0 then "Common" else Logic.Rolls.pickSpawnRarity(Config.Rarities, avail, 1, rng)
-			local id = Logic.Rolls.pickSpecies(Config.Creatures, "Meadow", rarity, rng)
-			E.grantTame(s, ctx, { creatureId = id, rarity = rarity, finish = "None", islandId = "Meadow", source = "Tag", oddsOneIn = 2, luck = 1 })
+			-- Pass 4: the creatures are the ones of the stage the player has reached (its band's weights).
+			local stage = Config.Stages[s.data.highestStage]
+			local rarity = if s.data.stats.tames == 0 then "Common" else Logic.Rolls.pickStageRarity(Config.Rarities, stage.rarityWeights, 1, rng)
+			local id = Logic.Rolls.pickStageSpecies(Config.Creatures, stage.species, rarity, stage.spotlight, rng)
+			E.grantTame(s, ctx, { creatureId = id, rarity = rarity, finish = "None", islandId = "Meadow", stageOrder = stage.order, source = "Tag", oddsOneIn = 2, luck = 1 })
 			nextTame = sec + tameEvery
 			if s.data.stats.tames == 1 then out.firstTame = sec end
 			if s.data.stats.tames == 3 then out.thirdTame = sec end
 		end
 		E.tick(s, ctx, 1)
 		if out.firstIncome == 0 and s.data.stats.tames > 0 and s.data.coins > 0 then out.firstIncome = sec end
+		if out.level3 == 0 and s.data.level >= 3 then out.level3 = sec end
 		if out.firstUpgrade == 0 then
 			for _, u in { "FireRate", "BlasterRange", "PaintStrength" } do
 				if E.buyUpgrade(s, ctx, u).ok then out.firstUpgrade = sec break end
 			end
 		end
-		-- A player who opens each gate the moment they can afford it (the funnel's Stage3Unlocked step).
+		-- A player who opens each gate the moment they can afford it (the funnel's Stage3Unlocked step), walks
+		-- in and finds the chest.
 		for _, id in { "Meadow_02", "Meadow_03" } do
 			if not s.data.stages[id] and E.unlockStage(s, ctx, id).ok then
 				if id == "Meadow_02" then out.stage2 = sec else out.stage3 = sec end
+				E.markStageVisited(s, ctx, id)
+				E.claimChest(s, ctx, id)
 			end
 		end
 	end
@@ -59,23 +67,32 @@ t.test("first upgrade under 2 minutes for 200 seeded players at a slow 12 s cade
 	t.ok(worst < 120, "slowest first upgrade at " .. worst .. " s")
 end)
 
-t.test("Stage3Unlocked (funnel 10): a 12 s cadence player opens Mushroom Hollow inside 3 minutes", function()
+t.test("pass 4 first session: Clover Steps in 1.5 to 4 minutes, Mushroom Hollow in 3 to 7 (a 12 s cadence player)", function()
 	local o = simulate(3, 12)
 	t.ok(o.stage2 > 0 and o.stage3 > 0, string.format("stage 2 at %d, stage 3 at %d", o.stage2, o.stage3))
-	t.ok(o.stage3 <= 180, "stage 3 at " .. o.stage3)
+	t.ok(o.stage2 >= 90 and o.stage2 <= 240, "stage 2 at " .. o.stage2)
+	t.ok(o.stage3 >= 180 and o.stage3 <= 420, "stage 3 at " .. o.stage3)
 	t.ok(o.stage3 >= 3 * 12, "needs 3 tames first")
 end)
 
-t.test("a quick player: 8 s cadence opens Mushroom Hollow well inside 3 minutes", function()
-	local o = simulate(4, 8)
-	t.ok(o.stage3 > 0 and o.stage3 <= 150, "stage 3 at " .. o.stage3)
+t.test("a quick player (8 s cadence) is faster, but the first gate is never a walkover", function()
+	local quick, slow = simulate(4, 8), simulate(4, 12)
+	t.ok(quick.stage3 > 0 and quick.stage3 <= slow.stage3, "stage 3 at " .. quick.stage3)
+	t.ok(quick.stage2 >= 60, "the first gate takes at least a minute: " .. quick.stage2)
+end)
+
+t.test("level 3 (the skill tree) arrives inside the first 6 minutes", function()
+	local o = simulate(5, 12)
+	t.ok(o.level3 > 0 and o.level3 <= 360, "level 3 at " .. o.level3)
 end)
 
 t.test("progression sanity: Crystal gate, pen space and rebirth costs are in sensible ratio", function()
 	local C = Logic.Costs
 	local rangeTo4 = 0
 	for lv = 2, 4 do rangeTo4 += C.upgradeCost(Config.UpgradeById.BlasterRange, lv) end
-	t.ok(rangeTo4 < 300, "range 4 costs " .. rangeTo4)
+	-- pass 4: stands cost real money (Range 50 x 2.6^n), but the first levels stay inside the first gates
+	t.ok(rangeTo4 < 700, "range 4 costs " .. rangeTo4)
+	t.ok(rangeTo4 < Config.StageById.Meadow_03.gate[1].amount, "three Range levels cost less than Mushroom Hollow's gate")
 	t.ok(C.rebirthCost(Config.Economy, 0) >= 2e8, "rebirth is after Candy_20")
 end)
 

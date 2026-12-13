@@ -70,6 +70,9 @@ local PetPower = {
 		hitShare = 0.25,
 		attackSeconds = 3.1,
 		targetMemorySeconds = 6,
+		-- Studs from the owner to the creature a pet will attack. The tree's Whistle (PetRange, +10% a rank)
+		-- raises it toward Config.Combat.pets.range (40), the hard limit the combat pipeline enforces.
+		range = 28,
 		rarityAttack = { Common = 1, Uncommon = 1.15, Rare = 1.3, Epic = 1.5, Legendary = 1.8, Mythic = 2.2, Secret = 3 },
 		starAttack = 0.10,
 		maxAttackSpeedBonus = 0.25, -- tree PetAttackSpeed tops out here so 7 pets stay under the combat limit

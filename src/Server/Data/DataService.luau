@@ -478,7 +478,6 @@ local function loadProfile(player: Player)
 	local ctx = makeCtx()
 	E.onLoad(s, ctx)
 	s.loaded = true
-	player:SetAttribute(World.PlayerAttributes.DataReady, true)
 	setRespawn(player)
 
 	-- Funnel: Joined belongs to Analytics itself; DataLoaded is ours.
@@ -488,14 +487,15 @@ local function loadProfile(player: Player)
 	if E.dailyStatus(s, ctx.now).claimable then
 		table.insert(s.heldNotifies, { key = "DailyGiftReady" })
 	end
-	if s.data.offline.pendingCoins > 0 then
-		table.insert(s.heldNotifies, {
-			key = "OfflineEarnings",
-			params = { coins = s.data.offline.pendingCoins, seconds = s.data.offline.pendingSeconds },
-		})
-	end
+	-- Pass 4: the welcome-back card is Retention's (OfflineSummary, sent from PlayerDataLoaded). Data no longer
+	-- sends the old "OfflineEarnings" toast as well, which queued the old panel and a second coin shower.
 	flushQueue(player, s)
 	Events.server:emit(Events.Names.PlayerDataLoaded, { player = player, data = s.data })
+	-- DataReady is the client's cue to draw. It is set AFTER PlayerDataLoaded so every listener (the Unlock_
+	-- attributes, pets, the tree) has published its state first and locks do not flicker on join.
+	if player.Parent then
+		player:SetAttribute(World.PlayerAttributes.DataReady, true)
+	end
 end
 
 local function onPlayerAdded(player: Player)
@@ -542,11 +542,36 @@ function DataService.snapshot(player: Player): { [string]: any }?
 	return cs
 end
 
+-- The "Perks" combat stat provider (design section 10): damage percent from the rebirth Paint perk and the
+-- Gold Index sets. CombatService requires DataService, so it is looked up after start, never at require time.
+local function registerPerks()
+	task.spawn(function()
+		local folder = ServerScriptService:WaitForChild("Server", 30)
+		local creatures = folder and folder:WaitForChild("Creatures", 30)
+		local mod = creatures and creatures:WaitForChild("CombatService", 30)
+		if not mod then
+			warn("DataService: CombatService not found, the Perks stat provider is not registered")
+			return
+		end
+		local ok, combat = pcall(require, mod)
+		if not ok or type(combat) ~= "table" or type(combat.registerStatProvider) ~= "function" then
+			warn("DataService: CombatService has no registerStatProvider, the Perks stat provider is not registered")
+			return
+		end
+		combat.registerStatProvider("Perks", function(player: Player): any
+			local s = loadedSession(player)
+			local bonus = if s then E.damageBonus(s) else 0
+			return if bonus > 0 then { damage = { percent = bonus } } else nil
+		end)
+	end)
+end
+
 function DataService.start()
 	if started then
 		return
 	end
 	started = true
+	registerPerks()
 	StoreAdapter.start(PlayerData.DATASTORE_NAME)
 
 	Players.PlayerAdded:Connect(onPlayerAdded)
@@ -680,10 +705,52 @@ function DataService.getIslandStatus(player: Player, islandId: string): { [strin
 	return if s then E.islandStatus(s, islandId) else nil
 end
 
+-- Pass 4: Economy makes the authoritative rolls of every wild tame here (input.rollBand): the island band's
+-- own Mythic and Secret odds, its ceiling, and the island's Shiny and Gold odds, whatever the caller rolled. A
+-- caller that already used the band rolls (Logic/Rolls.rollTameUpgradeAt, rollTameVariant) passes
+-- bandRolled = true and is taken at its word except for the ceiling. When Economy's roll turned the tame into a
+-- Mythic or Secret the server-wide banner is sent from here, because the caller's own plan did not know.
 function DataService.grantTame(player: Player, input: { [string]: any }): { [string]: any }
-	return mustAct(player, function(s, ctx)
-		return E.grantTame(s, ctx, input)
+	local result = mustAct(player, function(s, ctx)
+		local given = table.clone(input)
+		if given.source ~= "Egg" then
+			given.rollBand = given.bandRolled ~= true
+			-- Studio's forceRare dev hook may show a Mythic anywhere; a live server never can.
+			given.allowAboveCeiling = RunService:IsStudio() and (given.rarity == "Mythic" or given.rarity == "Secret")
+		end
+		return E.grantTame(s, ctx, given)
 	end)
+	if result.bandUpgraded then
+		announceTame(player, result)
+	end
+	return result
+end
+
+-- Onboarding only: saves the step machine's place (never back; done never reopens). true when accepted.
+function DataService.setOnboarding(player: Player, step: number, done: boolean): boolean
+	return DataService.act(player, function(s)
+		return E.setOnboarding(s, step, done)
+	end) == true
+end
+
+-- Pets server reads this: the pet Damage boost is NOT inside getUpgradeValue("PaintStrength") any more (it
+-- reaches the blaster only through the "Pets" combat stat provider), so the provider adds all of it.
+DataService.petPaintInUpgradeValue = false
+
+-- "Legendary" when the player's pity is due where they stand (Config.RarityTables.pity: per island and band,
+-- off in early Puffmeadow), else nil. Creatures spawns the reserved creature.
+function DataService.pityDue(player: Player): string?
+	local s = loadedSession(player)
+	return if s then E.pityDue(s) else nil
+end
+
+-- { rate, capSeconds } of the player's offline earnings now (tree and streak included).
+function DataService.getOfflineRules(player: Player): { [string]: number }
+	local s = loadedSession(player)
+	if not s then
+		return { rate = Config.Retention.offline.rate, capSeconds = Config.Retention.offline.capHours * 3600 }
+	end
+	return E.offlineRules(s, os.time())
 end
 
 function DataService.addCoins(player: Player, amount: number, reason: string)
@@ -864,8 +931,8 @@ end
 
 function DataService.markAlphaTamed(player: Player, stageId: string)
 	if loadedSession(player) then
-		DataService.act(player, function(s)
-			E.markAlphaTamed(s, stageId)
+		DataService.act(player, function(s, ctx)
+			E.markAlphaTamed(s, stageId, ctx)
 		end)
 	end
 end

@@ -107,6 +107,80 @@ function EggValue.expectedBase(rarities: { Rarity }, creatures: { Creature }, fi
 	return base * EggValue.finishMean(finishes, luck)
 end
 
+-- Pass 4: expected base income of ONE creature from a pod rolled on a stage (Engine.rollFromStage): the stage's
+-- weights (already floored for a rare slot) with luck on the luckAffected rarities, species uniform inside a
+-- rarity from the stage's own list, that band's Mythic and Secret odds, and the island's variant odds.
+-- tables = Config.RarityTables. Mirrors Logic/Rolls (pure modules never require each other).
+function EggValue.expectedStage(rarities: { Rarity }, creatures: { Creature }, tables: any, stage: any, weights: { [string]: number }, luck: number): number
+	local rarityOf: { [string]: string } = {}
+	local incomeOf: { [string]: number } = {}
+	for _, c in creatures do
+		rarityOf[c.id] = c.rarity
+		incomeOf[c.id] = c.incomePerSecond
+	end
+	local total, weighted = 0, 0
+	for _, r in rarities do
+		local w = weights[r.id]
+		if r.spawnWeight ~= nil and w ~= nil and w > 0 then
+			local sum, n = 0, 0
+			for _, id in stage.species do
+				if rarityOf[id] == r.id then
+					sum += incomeOf[id]
+					n += 1
+				end
+			end
+			if n > 0 then
+				local lw = w * (if r.luckAffected then luck else 1)
+				total += lw
+				weighted += lw * sum / n
+			end
+		end
+	end
+	if total <= 0 then
+		return 0
+	end
+	local species = weighted / total
+	local bands = tables.bands[stage.island]
+	local band = if bands then bands[math.clamp(math.floor((stage.index - 1) / 5) + 1, 1, 4)] else nil
+	local pMythic, pSecret = 0, 0
+	if band ~= nil then
+		local rareLuck = math.max(1, math.min(tables.rareLuckCap[stage.island] or 1, luck))
+		if band.mythicOneIn > 0 then
+			pMythic = math.min(1, rareLuck / band.mythicOneIn)
+		end
+		if band.secretOneIn > 0 then
+			pSecret = math.min(1, rareLuck / band.secretOneIn)
+		end
+	end
+	pMythic = math.min(1 - pSecret, pMythic)
+	local mythic = meanIncome(creatures, function(c)
+		return c.rarity == "Mythic"
+	end)
+	local secret = meanIncome(creatures, function(c)
+		return c.rarity == "Secret"
+	end)
+	local base = (1 - pSecret - pMythic) * species + pMythic * mythic + pSecret * secret
+	-- variant mean: rarest first, first hit wins
+	local variantLuck = math.max(1, math.min(tables.variantLuckCap or 5, luck))
+	local list = {}
+	for _, v in tables.variants do
+		local oneIn = v.oneIn[stage.island] or 0
+		if oneIn > 0 then
+			table.insert(list, { oneIn = oneIn, mult = v.incomeMultiplier })
+		end
+	end
+	table.sort(list, function(a, b)
+		return a.oneIn > b.oneIn
+	end)
+	local mean, miss = 0, 1
+	for _, v in list do
+		local p = math.min(1, variantLuck / v.oneIn)
+		mean += miss * p * v.mult
+		miss *= 1 - p
+	end
+	return base * (mean + miss)
+end
+
 -- Coins per second one creature adds to the pen: base x the stage scale it is tamed at x the island's chest
 -- bonus x the pen-wide multiplier (Income.multiplier). Same order of factors as Income.total.
 function EggValue.scaleIncome(base: number, stageOrder: number, scales: { number }, islandBonus: number?, multiplier: number): number

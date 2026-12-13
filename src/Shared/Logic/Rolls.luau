@@ -299,4 +299,238 @@ function Rolls.oddsOneIn(rarities: { Rarity }, rarity: string, available: { stri
 	return math.max(1, math.floor(1 / p + 0.5))
 end
 
+------------------------------------------------------------------------ pass 4: rarity by island
+-- docs/pass4_design.md section 2. `tables` is Config.RarityTables: every island has 4 bands of 5 stages, each
+-- with its own weights, a ceiling (the best rarity that band can EVER give, from any source) and its own
+-- Mythic and Secret odds. Higher islands and later bands are always better, so a super-rare cannot come from an
+-- early island. Everything below is pure: the tables are passed in.
+
+export type Band = { weights: { [string]: number }, ceiling: string, mythicOneIn: number, secretOneIn: number }
+export type VariantLuck = { variant: number?, rare: number? }
+
+function Rolls.bandOf(stageIndex: number): number
+	local i = if type(stageIndex) == "number" and stageIndex == stageIndex then stageIndex else 1
+	return math.clamp(math.floor((i - 1) / 5) + 1, 1, 4)
+end
+
+-- nil for an island with no table (Home): callers then give nothing above the species roll.
+function Rolls.bandFor(tables: any, islandId: string, stageIndex: number): Band?
+	local bands = tables.bands[islandId]
+	if bands == nil then
+		return nil
+	end
+	return bands[Rolls.bandOf(stageIndex)]
+end
+
+local function rankOf(rarities: { Rarity }, id: string): number
+	local r = rarityById(rarities, id)
+	return if r then r.rank else 0
+end
+Rolls.rankOf = rankOf
+
+-- Rank of the best rarity that stage band can give (0 for an unknown island: nothing is allowed).
+function Rolls.ceilingRank(rarities: { Rarity }, tables: any, islandId: string, stageIndex: number): number
+	local band = Rolls.bandFor(tables, islandId, stageIndex)
+	return if band then rankOf(rarities, band.ceiling) else 0
+end
+
+function Rolls.allowedAt(rarities: { Rarity }, tables: any, islandId: string, stageIndex: number, rarity: string): boolean
+	local rank = rankOf(rarities, rarity)
+	return rank >= 1 and rank <= Rolls.ceilingRank(rarities, tables, islandId, stageIndex)
+end
+
+-- Stage.rarityWeights for a stage: its band's row, keeping only rarities that have a species on the stage and
+-- a weight above 0 (a dropped rarity leaves the others' ratios as they were, because rolls normalise).
+function Rolls.stageWeights(tables: any, creatures: { Creature }, stage: { island: string, index: number, species: { string } }): { [string]: number }
+	local band = Rolls.bandFor(tables, stage.island, stage.index)
+	local out: { [string]: number } = {}
+	if band == nil then
+		return out
+	end
+	local rarityOf: { [string]: string } = {}
+	for _, c in creatures do
+		rarityOf[c.id] = c.rarity
+	end
+	for _, id in stage.species do
+		local r = rarityOf[id]
+		local w = if r ~= nil then band.weights[r] else nil
+		if w ~= nil and w > 0 then
+			out[r] = w
+		end
+	end
+	return out
+end
+
+-- Luck that counts on the Mythic and Secret rolls: capped per island (Meadow 1: luck does nothing there).
+function Rolls.rareLuck(tables: any, islandId: string, luck: number): number
+	local cap = tables.rareLuckCap[islandId] or 1
+	local l = if type(luck) == "number" and luck == luck and luck > 0 then luck else 1
+	return math.max(1, math.min(cap, l))
+end
+
+-- Chance of a Mythic and of a Secret on one tame in that band, after the capped luck. 0 when the band's
+-- ceiling is below that rarity or its oneIn is 0 ("never").
+function Rolls.bandUpgradeChances(rarities: { Rarity }, tables: any, islandId: string, stageIndex: number, luck: number): (number, number)
+	local band = Rolls.bandFor(tables, islandId, stageIndex)
+	if band == nil then
+		return 0, 0
+	end
+	local ceiling = rankOf(rarities, band.ceiling)
+	local l = Rolls.rareLuck(tables, islandId, luck)
+	local pMythic, pSecret = 0, 0
+	if band.mythicOneIn > 0 and ceiling >= rankOf(rarities, "Mythic") then
+		pMythic = math.min(1, l / band.mythicOneIn)
+	end
+	if band.secretOneIn > 0 and ceiling >= rankOf(rarities, "Secret") then
+		pSecret = math.min(1, l / band.secretOneIn)
+	end
+	return pMythic, pSecret
+end
+
+-- The tame-time roll for that band: "Secret", "Mythic" or nil. One draw, Secret first. forceMythic (Mythic
+-- pity) gives a Mythic when the band allows one at all; it never breaks a ceiling.
+function Rolls.rollTameUpgradeAt(rarities: { Rarity }, tables: any, islandId: string, stageIndex: number, luck: number, rng: Rng, forceMythic: boolean?): string?
+	local pMythic, pSecret = Rolls.bandUpgradeChances(rarities, tables, islandId, stageIndex, luck)
+	local x = rng()
+	if x < pSecret then
+		return "Secret"
+	elseif x < pSecret + pMythic then
+		return "Mythic"
+	end
+	if forceMythic and pMythic > 0 then
+		return "Mythic"
+	end
+	return nil
+end
+
+-- "1 in N" for the banner: Common..Legendary from the stage weights, Mythic and Secret from the band.
+function Rolls.bandOddsOneIn(rarities: { Rarity }, tables: any, weights: { [string]: number }, rarity: string, islandId: string, stageIndex: number, luck: number): number
+	local r = rarityById(rarities, rarity)
+	if r == nil then
+		return math.huge
+	end
+	local p = 0
+	if r.spawnWeight == nil then
+		local pMythic, pSecret = Rolls.bandUpgradeChances(rarities, tables, islandId, stageIndex, luck)
+		p = if rarity == "Secret" then pSecret else pMythic
+	else
+		local list, total = stageWeightList(rarities, weights, luck)
+		for _, e in list do
+			if e.id == rarity and total > 0 then
+				p = e.w / total
+			end
+		end
+	end
+	if p <= 0 then
+		return math.huge
+	end
+	return math.max(1, math.floor(1 / p + 0.5))
+end
+
+-- A species of the highest rarity at or under maxRank from a stage's own list (the ceiling backstop: what a
+-- tame above the band's ceiling is turned into). nil when the stage has nothing that low.
+function Rolls.pickAtOrBelow(rarities: { Rarity }, creatures: { Creature }, species: { string }, maxRank: number, rng: Rng): (string?, string?)
+	local rarityOf: { [string]: string } = {}
+	for _, c in creatures do
+		rarityOf[c.id] = c.rarity
+	end
+	local bestRank, pool = 0, {} :: { string }
+	for _, id in species do
+		local rarity = rarityOf[id]
+		local rank = if rarity then rankOf(rarities, rarity) else 0
+		if rank >= 1 and rank <= maxRank then
+			if rank > bestRank then
+				bestRank, pool = rank, { id }
+			elseif rank == bestRank then
+				table.insert(pool, id)
+			end
+		end
+	end
+	if #pool == 0 then
+		return nil, nil
+	end
+	local id = pool[math.min(#pool, math.floor(rng() * #pool) + 1)]
+	return id, rarityOf[id]
+end
+
+------------------------------------------------------------------------ pass 4: Shiny and Gold (variants)
+-- The finish ladder under its pass 4 odds (tables.variants): one roll per tame, rarest first, first hit wins.
+-- oneIn is per island (0 = never there). Variant luck is capped separately (tables.variantLuckCap) so a luck
+-- stack cannot make Gold routine. The saved ids do not change: WetPaint is Shiny, Prism is Gold.
+function Rolls.variantLuck(tables: any, luck: number): number
+	local l = if type(luck) == "number" and luck == luck and luck > 0 then luck else 1
+	return math.max(1, math.min(tables.variantLuckCap or 5, l))
+end
+
+-- Chance of each variant on one roll on that island: { { finishId, p } }, rarest first.
+function Rolls.variantChances(tables: any, islandId: string, luck: number): { { finishId: string, p: number } }
+	local l = Rolls.variantLuck(tables, luck)
+	local out = {}
+	for _, v in tables.variants do
+		local oneIn = v.oneIn[islandId] or 0
+		if oneIn > 0 then
+			table.insert(out, { finishId = v.finishId, p = math.min(1, l / oneIn), oneIn = oneIn })
+		end
+	end
+	table.sort(out, function(a: any, b: any)
+		return a.oneIn > b.oneIn
+	end)
+	return out
+end
+
+function Rolls.rollVariant(tables: any, islandId: string, luck: number, rng: Rng): string
+	for _, v in Rolls.variantChances(tables, islandId, luck) do
+		if rng() < v.p then
+			return v.finishId
+		end
+	end
+	return "None"
+end
+
+-- The better of two variants by pet multiplier ("None" loses to everything); ties keep `a`.
+function Rolls.betterVariant(tables: any, a: string, b: string): string
+	local function value(id: string): number
+		for _, v in tables.variants do
+			if v.finishId == id then
+				return v.petMultiplier
+			end
+		end
+		return 0
+	end
+	return if value(b) > value(a) then b else a
+end
+
+-- All the variant rolls of one tame: the base roll, the late-stage bonus roll (Stage.finishLuck, at
+-- luck x (finishLuck - 1)) and a second full roll for the tree's Master Tamer. The best one is kept.
+function Rolls.rollTameVariant(tables: any, islandId: string, luck: number, finishLuck: number?, secondRoll: boolean, rng: Rng): string
+	local best = Rolls.rollVariant(tables, islandId, luck, rng)
+	if finishLuck ~= nil and finishLuck == finishLuck and finishLuck > 1 then
+		best = Rolls.betterVariant(tables, best, Rolls.rollVariant(tables, islandId, luck * (finishLuck - 1), rng))
+	end
+	if secondRoll then
+		best = Rolls.betterVariant(tables, best, Rolls.rollVariant(tables, islandId, luck, rng))
+	end
+	return best
+end
+
+------------------------------------------------------------------------ pass 4: pity per island
+-- Tames without a Legendary (kind "Legendary") or a Mythic (kind "Mythic") before one is given on that island
+-- band. 0 = pity is off there: before the island's fromBand, where the number is 0, or where the band's
+-- ceiling is below that rarity (pity never breaks a ceiling).
+function Rolls.pityThreshold(rarities: { Rarity }, tables: any, islandId: string, stageIndex: number, kind: string): number
+	local row = tables.pity[islandId]
+	local band = Rolls.bandFor(tables, islandId, stageIndex)
+	if row == nil or band == nil or Rolls.bandOf(stageIndex) < (row.fromBand or 1) then
+		return 0
+	end
+	local every = if kind == "Mythic" then row.mythicEvery else row.legendaryEvery
+	if type(every) ~= "number" or every <= 0 or rankOf(rarities, band.ceiling) < rankOf(rarities, kind) then
+		return 0
+	end
+	if kind == "Mythic" and band.mythicOneIn <= 0 then
+		return 0
+	end
+	return every
+end
+
 return Rolls

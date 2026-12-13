@@ -8,6 +8,7 @@ export type Upgrade = {
 	maxLevel: number,
 	costBase: number,
 	costGrowth: number,
+	valueGrowth: number?, -- pass 4: set = geometric, value = base x valueGrowth ^ (level - 1) (Paint Power)
 }
 export type RebirthConfig = {
 	baseCost: number,
@@ -26,8 +27,15 @@ local function clampLevel(upgrade: Upgrade, level: number): number
 	return math.max(1, math.min(upgrade.maxLevel, math.floor(level)))
 end
 
+-- Linear (base + perLevel x (level - 1)) unless the upgrade has valueGrowth: then it is geometric, so Paint
+-- Power can keep pace with stage toughness for 80 stages (pass 4).
 function Costs.upgradeValue(upgrade: Upgrade, level: number): number
-	return upgrade.base + upgrade.perLevel * (clampLevel(upgrade, level) - 1)
+	local l = clampLevel(upgrade, level)
+	local growth = upgrade.valueGrowth
+	if growth ~= nil and growth == growth and growth > 1 then
+		return upgrade.base * growth ^ (l - 1)
+	end
+	return upgrade.base + upgrade.perLevel * (l - 1)
 end
 
 -- Cost to reach `level` from level - 1. Level 1 is free; levels above max are not purchasable (math.huge).
