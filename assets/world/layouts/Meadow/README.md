@@ -12,12 +12,13 @@ Puffmeadow uses the rock1 floating-island exterior (`tools/voxel/README.md` "Ext
     python3 tools/voxel/compose/islands/meadow_ext.py
 
 which keeps every stage interior as it is on disk and swaps only what the exterior owns: rim tiles become plain tiles,
-the stage walls become rock walls with turf lips (lips in the upper cell's palette), drop-edge parapets go (not on the
+the stage walls become rock walls with turf lips (lips in the upper cell's palette, rock in `Meadow_A`), drop-edge parapets go (not on the
 summit), `_island.json` is rebuilt with the exterior, then z-fighting is settled and every stage validated. Rebuild the
 T_Rock pieces afterwards (`build.py <the exterior defs> --no-preview`) so new palettes are baked. Meadow specifics:
 - `PARAMS["core_top"]` -14 (default -30): shorter lobes under the high east and south cells;
-- rim cliffs, corners and lips take their stage cell's palette (turf matches the stage's grass); lobes, core and
-  extras stay `Meadow_A`, so the underside reads as one rock mass;
+- only the turf changes colour by area: the lips (rim, wall and massif-wall lips, LipOut and LipIn) take the palette of
+  the stage cell they lie on; every rock piece (rim and stage-wall cliffs, corners, the step cap, lobes, core and
+  extras) is `Meadow_A`, so the rock reads as one island with no colour seams at area borders;
 - the Puff Bridge has a 16-stud opening in the lip (island x 360 to 376); fragments keep out of the bridge and the
   glide lane toward Sugar Shelf (`keepout`);
 - a corner stack caps the 75-stud rim step of Meadow_16 over Meadow_01 (the kit has no step cap);

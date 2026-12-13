@@ -23,7 +23,13 @@
     "crystal",
     "storm",
     "candy_b",
-    "candy_c"
+    "candy_c",
+    "crystal_a",
+    "crystal_b",
+    "crystal_bb",
+    "crystal_c",
+    "meadow_a",
+    "storm_c"
   ],
   "voxelSize": 1.0,
   "voxels": [
@@ -102,7 +108,13 @@
     "crystal": "43eb55a5e7ea405c",
     "storm": "a5190af5021649f5",
     "candy_b": "5997929d647e98c1",
-    "candy_c": "a51045f4e3ac529c"
+    "candy_c": "a51045f4e3ac529c",
+    "crystal_a": "002f1a531859d8c4",
+    "crystal_b": "9a93273d652beb0e",
+    "crystal_bb": "6b84ac4356453b5e",
+    "crystal_c": "9591915d2e7299fa",
+    "meadow_a": "a48a078fe4a0f9f1",
+    "storm_c": "09d071f0942d4852"
   },
   "spec": {},
   "sockets": null,
@@ -112,17 +124,19 @@
     "texture:candy": "assets/kit/textures/T_Rock_Cliff_32_H32_C__candy.png",
     "texture:crystal": "assets/kit/textures/T_Rock_Cliff_32_H32_C__crystal.png",
     "texture:storm": "assets/kit/textures/T_Rock_Cliff_32_H32_C__storm.png",
-    "preview:meadow": "assets/kit/previews/T_Rock_Cliff_32_H32_C__meadow.png",
-    "preview:candy": "assets/kit/previews/T_Rock_Cliff_32_H32_C__candy.png",
-    "preview:crystal": "assets/kit/previews/T_Rock_Cliff_32_H32_C__crystal.png",
-    "preview:storm": "assets/kit/previews/T_Rock_Cliff_32_H32_C__storm.png",
     "texture:candy_b": "assets/kit/textures/T_Rock_Cliff_32_H32_C__candy_b.png",
-    "texture:candy_c": "assets/kit/textures/T_Rock_Cliff_32_H32_C__candy_c.png"
+    "texture:candy_c": "assets/kit/textures/T_Rock_Cliff_32_H32_C__candy_c.png",
+    "texture:crystal_a": "assets/kit/textures/T_Rock_Cliff_32_H32_C__crystal_a.png",
+    "texture:crystal_b": "assets/kit/textures/T_Rock_Cliff_32_H32_C__crystal_b.png",
+    "texture:crystal_bb": "assets/kit/textures/T_Rock_Cliff_32_H32_C__crystal_bb.png",
+    "texture:crystal_c": "assets/kit/textures/T_Rock_Cliff_32_H32_C__crystal_c.png",
+    "texture:meadow_a": "assets/kit/textures/T_Rock_Cliff_32_H32_C__meadow_a.png",
+    "texture:storm_c": "assets/kit/textures/T_Rock_Cliff_32_H32_C__storm_c.png"
   },
   "timings": {
-    "build": 0.018,
-    "mesh": 0.015,
-    "bake": 0.556,
+    "build": 0.005,
+    "mesh": 0.003,
+    "bake": 0.211,
     "render": 0.0
   }
 }

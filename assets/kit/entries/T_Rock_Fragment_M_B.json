@@ -24,7 +24,12 @@
     "storm",
     "candy_b",
     "candy_c",
-    "candy_d"
+    "candy_d",
+    "crystal_ab",
+    "crystal_b",
+    "crystal_c",
+    "meadow_a",
+    "storm_c"
   ],
   "voxelSize": 1.0,
   "voxels": [
@@ -105,7 +110,12 @@
     "storm": "58e2d989a67902d5",
     "candy_b": "1adf3710536a6764",
     "candy_c": "9f381c9e1af2d629",
-    "candy_d": "d011425505cfb897"
+    "candy_d": "d011425505cfb897",
+    "crystal_ab": "8df3c28711a149e7",
+    "crystal_b": "9979d17b64511205",
+    "crystal_c": "a2a52406e7e75093",
+    "meadow_a": "ad8fd31babc16a10",
+    "storm_c": "cd00d53474c5ddd6"
   },
   "spec": {},
   "sockets": null,
@@ -115,18 +125,19 @@
     "texture:candy": "assets/kit/textures/T_Rock_Fragment_M_B__candy.png",
     "texture:crystal": "assets/kit/textures/T_Rock_Fragment_M_B__crystal.png",
     "texture:storm": "assets/kit/textures/T_Rock_Fragment_M_B__storm.png",
-    "preview:meadow": "assets/kit/previews/T_Rock_Fragment_M_B__meadow.png",
-    "preview:candy": "assets/kit/previews/T_Rock_Fragment_M_B__candy.png",
-    "preview:crystal": "assets/kit/previews/T_Rock_Fragment_M_B__crystal.png",
-    "preview:storm": "assets/kit/previews/T_Rock_Fragment_M_B__storm.png",
     "texture:candy_b": "assets/kit/textures/T_Rock_Fragment_M_B__candy_b.png",
     "texture:candy_c": "assets/kit/textures/T_Rock_Fragment_M_B__candy_c.png",
-    "texture:candy_d": "assets/kit/textures/T_Rock_Fragment_M_B__candy_d.png"
+    "texture:candy_d": "assets/kit/textures/T_Rock_Fragment_M_B__candy_d.png",
+    "texture:crystal_ab": "assets/kit/textures/T_Rock_Fragment_M_B__crystal_ab.png",
+    "texture:crystal_b": "assets/kit/textures/T_Rock_Fragment_M_B__crystal_b.png",
+    "texture:crystal_c": "assets/kit/textures/T_Rock_Fragment_M_B__crystal_c.png",
+    "texture:meadow_a": "assets/kit/textures/T_Rock_Fragment_M_B__meadow_a.png",
+    "texture:storm_c": "assets/kit/textures/T_Rock_Fragment_M_B__storm_c.png"
   },
   "timings": {
-    "build": 0.002,
-    "mesh": 0.001,
-    "bake": 0.264,
+    "build": 0.003,
+    "mesh": 0.002,
+    "bake": 0.213,
     "render": 0.0
   }
 }

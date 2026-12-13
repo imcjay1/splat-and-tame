@@ -24,7 +24,15 @@
     "storm",
     "candy_b",
     "candy_c",
-    "candy_d"
+    "candy_d",
+    "crystal_a",
+    "crystal_ab",
+    "crystal_b",
+    "crystal_bb",
+    "crystal_c",
+    "crystal_cb",
+    "crystal_d",
+    "meadow_a"
   ],
   "voxelSize": 1.0,
   "voxels": [
@@ -105,7 +113,15 @@
     "storm": "60b609e64abb3f9c",
     "candy_b": "6163abf41b1a1be7",
     "candy_c": "384175836fa9e46b",
-    "candy_d": "6d7ff17303224266"
+    "candy_d": "6d7ff17303224266",
+    "crystal_a": "2a93bfbed34cbdbc",
+    "crystal_ab": "db0ddb6ac853e434",
+    "crystal_b": "38b7be6da0c04405",
+    "crystal_bb": "d65bba8bde7f11e9",
+    "crystal_c": "3d11fa2cfd50fa09",
+    "crystal_cb": "774f4b61ddc7ef04",
+    "crystal_d": "efe65a257a5c5a02",
+    "meadow_a": "bf5e19f3accc9df0"
   },
   "spec": {},
   "sockets": null,
@@ -115,18 +131,22 @@
     "texture:candy": "assets/kit/textures/T_Rock_Cliff_16_H8_C__candy.png",
     "texture:crystal": "assets/kit/textures/T_Rock_Cliff_16_H8_C__crystal.png",
     "texture:storm": "assets/kit/textures/T_Rock_Cliff_16_H8_C__storm.png",
-    "preview:meadow": "assets/kit/previews/T_Rock_Cliff_16_H8_C__meadow.png",
-    "preview:candy": "assets/kit/previews/T_Rock_Cliff_16_H8_C__candy.png",
-    "preview:crystal": "assets/kit/previews/T_Rock_Cliff_16_H8_C__crystal.png",
-    "preview:storm": "assets/kit/previews/T_Rock_Cliff_16_H8_C__storm.png",
     "texture:candy_b": "assets/kit/textures/T_Rock_Cliff_16_H8_C__candy_b.png",
     "texture:candy_c": "assets/kit/textures/T_Rock_Cliff_16_H8_C__candy_c.png",
-    "texture:candy_d": "assets/kit/textures/T_Rock_Cliff_16_H8_C__candy_d.png"
+    "texture:candy_d": "assets/kit/textures/T_Rock_Cliff_16_H8_C__candy_d.png",
+    "texture:crystal_a": "assets/kit/textures/T_Rock_Cliff_16_H8_C__crystal_a.png",
+    "texture:crystal_ab": "assets/kit/textures/T_Rock_Cliff_16_H8_C__crystal_ab.png",
+    "texture:crystal_b": "assets/kit/textures/T_Rock_Cliff_16_H8_C__crystal_b.png",
+    "texture:crystal_bb": "assets/kit/textures/T_Rock_Cliff_16_H8_C__crystal_bb.png",
+    "texture:crystal_c": "assets/kit/textures/T_Rock_Cliff_16_H8_C__crystal_c.png",
+    "texture:crystal_cb": "assets/kit/textures/T_Rock_Cliff_16_H8_C__crystal_cb.png",
+    "texture:crystal_d": "assets/kit/textures/T_Rock_Cliff_16_H8_C__crystal_d.png",
+    "texture:meadow_a": "assets/kit/textures/T_Rock_Cliff_16_H8_C__meadow_a.png"
   },
   "timings": {
     "build": 0.003,
-    "mesh": 0.014,
-    "bake": 0.117,
+    "mesh": 0.001,
+    "bake": 0.06,
     "render": 0.0
   }
 }
