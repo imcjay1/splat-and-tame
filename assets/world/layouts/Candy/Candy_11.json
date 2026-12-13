@@ -16,14 +16,19 @@
   {
    "kit": "T_Ramp_Stairs_H15_A",
    "p": [
-    56.0,
+    55.95,
     -3.0,
     -17.0
    ],
    "yaw": 180,
    "solid": true,
    "class": "border",
-   "steps": true
+   "steps": true,
+   "nudge": [
+    -0.05,
+    0.0,
+    0.0
+   ]
   },
   {
    "kit": "C_Ground_IcingRim_B",
@@ -693,13 +698,18 @@
    "kit": "C_Ground_IcingRim_A",
    "p": [
     56.0,
-    -14.0,
+    -14.05,
     -8.0
    ],
    "yaw": 270,
    "solid": false,
    "class": "ground",
-   "rim": true
+   "rim": true,
+   "nudge": [
+    0.0,
+    -0.05,
+    0.0
+   ]
   },
   {
    "kit": "C_Ground_IcingRim_B",
@@ -753,89 +763,129 @@
    "kit": "T_Terrace8_Edge_Straight_A",
    "p": [
     -56.0,
-    -3.0,
+    -3.05,
     60.0
    ],
    "yaw": 0,
    "solid": false,
-   "class": "border"
+   "class": "border",
+   "nudge": [
+    0.0,
+    -0.05,
+    0.0
+   ]
   },
   {
    "kit": "T_Terrace8_Edge_Straight_B",
    "p": [
     -40.0,
-    -3.0,
+    -3.05,
     60.0
    ],
    "yaw": 0,
    "solid": false,
-   "class": "border"
+   "class": "border",
+   "nudge": [
+    0.0,
+    -0.05,
+    0.0
+   ]
   },
   {
    "kit": "T_Terrace8_Edge_Straight_A",
    "p": [
     -24.0,
-    -3.0,
+    -3.05,
     60.0
    ],
    "yaw": 0,
    "solid": false,
-   "class": "border"
+   "class": "border",
+   "nudge": [
+    0.0,
+    -0.05,
+    0.0
+   ]
   },
   {
    "kit": "T_Terrace8_Edge_Straight_B",
    "p": [
-    -16.0,
-    -3.0,
-    60.0
+    -16.05,
+    -3.1,
+    60.05
    ],
    "yaw": 0,
    "solid": false,
-   "class": "border"
+   "class": "border",
+   "nudge": [
+    -0.05,
+    -0.1,
+    0.05
+   ]
   },
   {
    "kit": "T_Terrace8_Edge_Straight_A",
    "p": [
-    16.0,
-    -3.0,
-    60.0
+    16.05,
+    -3.05,
+    60.05
    ],
    "yaw": 0,
    "solid": false,
-   "class": "border"
+   "class": "border",
+   "nudge": [
+    0.05,
+    -0.05,
+    0.05
+   ]
   },
   {
    "kit": "T_Terrace8_Edge_Straight_B",
    "p": [
-    24.0,
-    -3.0,
-    60.0
+    23.95,
+    -3.1,
+    60.1
    ],
    "yaw": 0,
    "solid": false,
-   "class": "border"
+   "class": "border",
+   "nudge": [
+    -0.05,
+    -0.1,
+    0.1
+   ]
   },
   {
    "kit": "T_Terrace8_Edge_Straight_A",
    "p": [
     40.0,
-    -3.0,
+    -3.05,
     60.0
    ],
    "yaw": 0,
    "solid": false,
-   "class": "border"
+   "class": "border",
+   "nudge": [
+    0.0,
+    -0.05,
+    0.0
+   ]
   },
   {
    "kit": "T_Terrace8_Edge_Straight_B",
    "p": [
     56.0,
-    -3.0,
-    60.0
+    -3.05,
+    60.05
    ],
    "yaw": 0,
    "solid": false,
-   "class": "border"
+   "class": "border",
+   "nudge": [
+    0.0,
+    -0.05,
+    0.05
+   ]
   },
   {
    "kit": "T_Terrace8_CornerOut_A",
@@ -862,13 +912,18 @@
   {
    "kit": "T_Terrace8_CornerOut_A",
    "p": [
-    60.0,
+    59.95,
     -3.0,
     60.0
    ],
    "yaw": 270,
    "solid": false,
-   "class": "border"
+   "class": "border",
+   "nudge": [
+    -0.05,
+    0.0,
+    0.0
+   ]
   },
   {
    "kit": "T_Ramp_Stairs_H5_A",
@@ -898,97 +953,137 @@
    "kit": "C_ChocCanyonWall_C",
    "p": [
     -56.0,
-    -8.0,
+    -8.05,
     -32.0
    ],
    "yaw": 180,
    "solid": false,
    "class": "border",
-   "note": "canyon wall"
+   "note": "canyon wall",
+   "nudge": [
+    0.0,
+    -0.05,
+    0.0
+   ]
   },
   {
    "kit": "C_ChocCanyonWall_A",
    "p": [
-    -40.0,
-    -8.0,
-    -32.0
+    -40.05,
+    -8.1,
+    -32.05
    ],
    "yaw": 180,
    "solid": false,
    "class": "border",
-   "note": "canyon wall"
+   "note": "canyon wall",
+   "nudge": [
+    -0.05,
+    -0.1,
+    -0.05
+   ]
   },
   {
    "kit": "C_ChocCanyonWall_B",
    "p": [
-    -24.0,
+    -23.95,
     -8.0,
-    -32.0
+    -32.05
    ],
    "yaw": 180,
    "solid": false,
    "class": "border",
-   "note": "canyon wall"
+   "note": "canyon wall",
+   "nudge": [
+    0.05,
+    0.0,
+    -0.05
+   ]
   },
   {
    "kit": "C_ChocCanyonWall_C",
    "p": [
     -8.0,
-    -8.0,
-    -32.0
+    -8.05,
+    -31.95
    ],
    "yaw": 180,
    "solid": false,
    "class": "border",
-   "note": "canyon wall"
+   "note": "canyon wall",
+   "nudge": [
+    0.0,
+    -0.05,
+    0.05
+   ]
   },
   {
    "kit": "C_ChocCanyonWall_A",
    "p": [
     8.0,
-    -8.0,
-    -32.0
+    -8.05,
+    -32.05
    ],
    "yaw": 180,
    "solid": false,
    "class": "border",
-   "note": "canyon wall"
+   "note": "canyon wall",
+   "nudge": [
+    0.0,
+    -0.05,
+    -0.05
+   ]
   },
   {
    "kit": "C_ChocCanyonWall_B",
    "p": [
     24.0,
     -8.0,
-    -32.0
+    -32.05
    ],
    "yaw": 180,
    "solid": false,
    "class": "border",
-   "note": "canyon wall"
+   "note": "canyon wall",
+   "nudge": [
+    0.0,
+    0.0,
+    -0.05
+   ]
   },
   {
    "kit": "C_ChocCanyonWall_C",
    "p": [
     40.0,
-    -8.0,
+    -8.05,
     -32.0
    ],
    "yaw": 180,
    "solid": false,
    "class": "border",
-   "note": "canyon wall"
+   "note": "canyon wall",
+   "nudge": [
+    0.0,
+    -0.05,
+    0.0
+   ]
   },
   {
    "kit": "T_Waterfall_Wide_H16_A",
    "p": [
-    24.0,
-    -4.0,
-    -32.0
+    24.05,
+    -4.1,
+    -32.1
    ],
    "yaw": 180,
    "solid": false,
    "class": "border",
-   "note": "canyon fall"
+   "note": "canyon fall",
+   "nudge": [
+    0.05,
+    -0.1,
+    -0.1
+   ]
   },
   {
    "kit": "T_Path_Straight_A",
@@ -1060,12 +1155,17 @@
    "kit": "T_Path_Straight_A",
    "p": [
     0.0,
-    0.0,
+    0.05,
     48.0
    ],
    "yaw": 0,
    "solid": false,
-   "class": "path"
+   "class": "path",
+   "nudge": [
+    0.0,
+    0.05,
+    0.0
+   ]
   },
   {
    "kit": "C_ChocFountain_A",
@@ -1206,12 +1306,17 @@
    "kit": "C_SprinkleScatter_A",
    "p": [
     33.0,
-    0.0,
+    0.05,
     -1.0
    ],
    "yaw": 270,
    "solid": false,
-   "class": "S"
+   "class": "S",
+   "nudge": [
+    0.0,
+    0.05,
+    0.0
+   ]
   },
   {
    "kit": "C_SprinkleScatter_C",
@@ -1227,24 +1332,34 @@
   {
    "kit": "C_SprinkleScatter_A",
    "p": [
-    34.0,
-    0.0,
-    1.0
+    33.95,
+    0.1,
+    1.05
    ],
    "yaw": 90,
    "solid": false,
-   "class": "S"
+   "class": "S",
+   "nudge": [
+    -0.05,
+    0.1,
+    0.05
+   ]
   },
   {
    "kit": "C_SprinkleScatter_A",
    "p": [
-    30.0,
-    0.0,
-    -10.0
+    29.95,
+    0.1,
+    -9.95
    ],
    "yaw": 270,
    "solid": false,
-   "class": "S"
+   "class": "S",
+   "nudge": [
+    -0.05,
+    0.1,
+    0.05
+   ]
   },
   {
    "kit": "C_Lollipop_M_A",
@@ -1261,12 +1376,17 @@
    "kit": "C_LicoriceReeds_C",
    "p": [
     -22.0,
-    -2.0,
-    -31.0
+    -2.05,
+    -30.95
    ],
    "yaw": 0,
    "solid": false,
-   "class": "L"
+   "class": "L",
+   "nudge": [
+    0.0,
+    -0.05,
+    0.05
+   ]
   },
   {
    "kit": "C_WaferCap_A",
@@ -1282,13 +1402,18 @@
   {
    "kit": "C_LicoriceReeds_C",
    "p": [
-    -47.0,
-    -2.0,
+    -47.05,
+    -2.05,
     -22.0
    ],
    "yaw": 180,
    "solid": false,
-   "class": "L"
+   "class": "L",
+   "nudge": [
+    -0.05,
+    -0.05,
+    0.0
+   ]
   },
   {
    "kit": "C_LicoriceReeds_A",
@@ -1338,12 +1463,17 @@
    "kit": "C_LicoriceReeds_C",
    "p": [
     -24.0,
-    -2.0,
+    -2.05,
     -18.0
    ],
    "yaw": 270,
    "solid": false,
-   "class": "L"
+   "class": "L",
+   "nudge": [
+    0.0,
+    -0.05,
+    0.0
+   ]
   },
   {
    "kit": "C_MarshmallowStack_A",
@@ -1371,12 +1501,17 @@
    "kit": "C_WaferCap_A",
    "p": [
     44.0,
-    0.0,
-    40.0
+    0.05,
+    39.95
    ],
    "yaw": 180,
    "solid": false,
-   "class": "M"
+   "class": "M",
+   "nudge": [
+    0.0,
+    0.05,
+    -0.05
+   ]
   },
   {
    "kit": "C_LicoriceReeds_A",

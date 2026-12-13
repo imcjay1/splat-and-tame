@@ -127,12 +127,17 @@
    "kit": "St_Ground_Flags_32_A",
    "p": [
     -16.0,
-    -4.0,
+    -4.05,
     16.0
    ],
    "yaw": 180,
    "solid": false,
-   "class": "ground"
+   "class": "ground",
+   "nudge": [
+    0.0,
+    -0.05,
+    0.0
+   ]
   },
   {
    "kit": "St_Ground_Flags_32_A",
@@ -215,12 +220,17 @@
    "kit": "St_Ground_Flags_32_A",
    "p": [
     16.0,
-    -4.0,
+    -4.05,
     16.0
    ],
    "yaw": 0,
    "solid": false,
-   "class": "ground"
+   "class": "ground",
+   "nudge": [
+    0.0,
+    -0.05,
+    0.0
+   ]
   },
   {
    "kit": "St_Ground_Flags_32_A",
@@ -477,13 +487,18 @@
    "kit": "O_PaintChest_A",
    "p": [
     0.0,
-    0.0,
+    -0.05,
     18.0
    ],
    "yaw": 180,
    "solid": false,
    "class": "M",
-   "role": "chest"
+   "role": "chest",
+   "nudge": [
+    0.0,
+    -0.05,
+    0.0
+   ]
   },
   {
    "kit": "O_WaypointPad_A",
@@ -886,12 +901,17 @@
    "kit": "St_ChargedRockNF_A",
    "p": [
     37.0,
-    0.0,
+    -0.05,
     13.0
    ],
    "yaw": 90,
    "solid": false,
-   "class": "M"
+   "class": "M",
+   "nudge": [
+    0.0,
+    -0.05,
+    0.0
+   ]
   },
   {
    "kit": "N_Rock_M_B",

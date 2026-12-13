@@ -7,7 +7,8 @@
 --   Workspace.Islands.<IslandId>.Shell    Underside (Persistent), one Atomic Model per massif cell, and the island's
 --     chunks (massif cells laid out like stages: Art quadrants and Collision, no StageZone);
 --   Workspace.Islands.<IslandId>.Landmark (Atomic) and LandmarkFar (Persistent) from the landmark assembly;
---   Workspace.Islands.<IslandId>.FarLod   (Persistent) the island's coarse far mesh (build.py farlod <Island>);
+--   ReplicatedStorage.WorldLod.<IslandId> the island's coarse far mesh (build.py farlod <Island>), kept out of
+--     Workspace so Edit mode never draws it over the island; the client clones it in from afar (FarLodSwap);
 --   Workspace.Hub and Workspace.Plots.Plot1..8 from Kit.Layouts.Hub (buildHub; legacy plots are left alone).
 --
 -- Inputs (Rojo, default.project.json): ServerStorage.Kit.Manifest (assets/kit/Manifest.luau), ServerStorage.Kit.
@@ -22,6 +23,7 @@
 --   B.buildShell("Meadow") / B.buildLandmark("Meadow") / B.buildFarLod("Meadow") / B.buildAll()
 --   B.buildHub() / B.clearHub()      -- plaza, portals, egg shop, leaderboard, fountain and the 8 plots
 --   B.swapPlaceholders()             -- after uploads: real meshes for every KitPlaceholder box
+--   B.migrateFarLod()                -- move any old Workspace.Islands.<I>.FarLod into ReplicatedStorage.WorldLod
 --   B.clearStage("Meadow_07") / B.clearIsland("Meadow")
 --   B.setStreaming()                 -- Workspace streaming per World.Streaming and world_spec 3.4
 --
@@ -434,17 +436,26 @@ local function buildArea(model: Model, areaCF: CFrame, pieces: { any }, collisio
 			task.wait()
 		end
 	end
+	-- the layout's own collision (stage-local boxes, wedges and cylinders: README "Layout format"). Axis-aligned
+	-- boxes join the kit boxes in one merge, so a floor of slabs and walkable kit boxes that share faces becomes
+	-- one Part instead of a row of seams (13 Dec 2026: seams between many small boxes made the walk hitch); wedges,
+	-- cylinders and turned boxes stay as they are.
+	for _, c in collision or {} do
+		local cf = areaCF * CFrame.new(v3(c.c)) * CFrame.Angles(0, math.rad(c.yaw or 0), 0)
+		stats.layoutCollision += 1
+		if (c.shape or "box") == "box" and axisAligned(cf) then
+			local half = cf:VectorToWorldSpace(v3(c.s) / 2)
+			half = Vector3.new(math.abs(half.X), math.abs(half.Y), math.abs(half.Z))
+			table.insert(boxes, { lo = cf.Position - half, hi = cf.Position + half, walkable = (c.group or "WorldGround") == "WorldGround" })
+		else
+			collisionPart(col, stats, if c.shape == "wedge" then "Wedge" else "Slab", c.shape or "box", v3(c.s), cf, c.group or "WorldGround")
+		end
+	end
 	for _, b in mergeAxis(mergeAxis(boxes, "X"), "Z") do
 		collisionPart(col, stats, if b.walkable then "Ground" else "Prop", "box", b.hi - b.lo, CFrame.new((b.lo + b.hi) / 2), if b.walkable then "WorldGround" else "WorldProp")
 	end
 	for _, b in rotated do
 		collisionPart(col, stats, if b.walkable then "Ground" else "Prop", "box", b.size, b.cframe, if b.walkable then "WorldGround" else "WorldProp")
-	end
-	-- the layout's own collision (stage-local boxes, wedges and cylinders: README "Layout format")
-	for _, c in collision or {} do
-		local cf = areaCF * CFrame.new(v3(c.c)) * CFrame.Angles(0, math.rad(c.yaw or 0), 0)
-		collisionPart(col, stats, if c.shape == "wedge" then "Wedge" else "Slab", c.shape or "box", v3(c.s), cf, c.group or "WorldGround")
-		stats.layoutCollision += 1
 	end
 	return placed
 end
@@ -938,31 +949,77 @@ function BuildStages.buildLandmark(islandId: string, force: boolean?): (Model?, 
 	return lod, stats
 end
 
--- Islands.<Island>.FarLod: the island's coarse top-surface mesh (build.py farlod <Island>, KitId FarLod_<Island>,
--- authored in island-local studs), Persistent so the whole island shows from the hub. The client shows it only
--- while the island's stages are streamed out (README "Island far LOD": World systems, like the landmark swap).
+local function worldLodFolder(): Instance
+	local name = W().Folders.WorldLod or "WorldLod"
+	local f = ReplicatedStorage:FindFirstChild(name)
+	if not f then
+		f = newFolder(name, ReplicatedStorage)
+	end
+	return f :: Instance
+end
+
+-- Studio-safe migration (13 Dec 2026): far meshes built before the move sat in Workspace.Islands.<I>.FarLod, where
+-- Edit mode drew them at full strength over the islands. Moves each one this tool built into
+-- ReplicatedStorage.WorldLod.<I> (replacing an older copy there); anything not BuiltBy is left alone with a
+-- warning. Idempotent; returns the islands moved.
+function BuildStages.migrateFarLod(): { string }
+	local moved = {}
+	local root = workspace:FindFirstChild(W().Folders.Islands)
+	for _, isl in if root then root:GetChildren() else {} do
+		local old = isl:FindFirstChild("FarLod")
+		if old and old:GetAttribute("BuiltBy") == BUILT_BY then
+			local lod = worldLodFolder()
+			local prev = lod:FindFirstChild(isl.Name)
+			if prev and prev:GetAttribute("BuiltBy") == BUILT_BY then
+				prev:Destroy()
+				prev = nil
+			end
+			if prev then
+				warn("BuildStages: WorldLod." .. isl.Name .. " exists and was not built by this tool; Workspace FarLod left in place")
+			else
+				old.Name = isl.Name
+				old.Parent = lod
+				table.insert(moved, isl.Name)
+			end
+		elseif old then
+			warn("BuildStages: " .. isl.Name .. ".FarLod was not built by this tool; left alone")
+		end
+	end
+	return moved
+end
+
+-- ReplicatedStorage.WorldLod.<Island>: the island's coarse top-surface mesh (build.py farlod <Island>, KitId
+-- FarLod_<Island>, authored in island-local studs, anchored at the island origin). Not in Workspace: in Edit mode
+-- and on the server it would sit over the real stages at full strength and z-fight with them. ReplicatedStorage
+-- replicates whole, so every client has it; FarLodSwap clones it into a client-only folder beyond the hide
+-- distance and hides the island's own detail meanwhile (README "Island far LOD").
 function BuildStages.buildFarLod(islandId: string, force: boolean?): (Model?, any)
 	local kitId = "FarLod_" .. islandId
 	local stats = { farLod = kitId, parts = 0, placeholder = false, warnings = {} }
+	BuildStages.migrateFarLod()
 	if not asset(kitId) then
 		table.insert(stats.warnings, kitId .. " not in the manifest (python3 tools/voxel/build.py farlod " .. islandId .. ")")
 		return nil, stats
 	end
-	local isl = islandModel(islandId)
-	if not replaceable(isl, "FarLod", force) then
+	local lod = worldLodFolder()
+	if not replaceable(lod, islandId, force) then
 		return nil, stats
 	end
 	local anchor = CFrame.new(originOf(islandId))
-	local m = newModel("FarLod", isl, Enum.ModelStreamingMode.Persistent)
+	local m = Instance.new("Model")
+	m.Name = islandId
+	mark(m)
 	stats.placeholder = adoptParts(kitId, nil, anchor, m)
 	for _, c in m:GetChildren() do
 		if c:IsA("BasePart") then
 			c.CastShadow = false
+			c.CanCollide, c.CanQuery, c.CanTouch = false, false, false
 			stats.parts += 1
 		end
 	end
 	m.WorldPivot = anchor
 	tag(m, "IslandFarLod", { IslandId = islandId })
+	m.Parent = lod
 	return m, stats
 end
 
@@ -1330,6 +1387,11 @@ function BuildStages.clearIsland(islandId: string)
 			c:Destroy()
 		end
 	end
+	local lod = ReplicatedStorage:FindFirstChild(W().Folders.WorldLod or "WorldLod")
+	local far = lod and lod:FindFirstChild(islandId)
+	if far and far:GetAttribute("BuiltBy") == BUILT_BY then
+		far:Destroy()
+	end
 	if isl:GetAttribute("BuiltBy") == BUILT_BY and #isl:GetChildren() == 0 then
 		isl:Destroy()
 	end
@@ -1353,8 +1415,13 @@ function BuildStages.swapPlaceholders(): number
 			end
 		elseif m:IsA("BasePart") and m.Parent and m.Parent.Parent then
 			local owner = m.Parent :: Instance
-			rebuild[owner.Name] = rebuild[owner.Name] or {}
-			rebuild[owner.Name][(owner.Parent :: Instance).Name] = true
+			-- far meshes: ReplicatedStorage.WorldLod.<Island>; landmarks: Islands.<Island>.Landmark
+			local kind, islandId = owner.Name, (owner.Parent :: Instance).Name
+			if (owner.Parent :: Instance).Name == (W().Folders.WorldLod or "WorldLod") then
+				kind, islandId = "FarLod", owner.Name
+			end
+			rebuild[kind] = rebuild[kind] or {}
+			rebuild[kind][islandId] = true
 		end
 		if i % YIELD_EVERY == 0 then
 			task.wait()

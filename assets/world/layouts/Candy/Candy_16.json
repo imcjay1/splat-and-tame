@@ -741,96 +741,136 @@
    "kit": "T_Terrace_Edge_Straight_A",
    "p": [
     -56.0,
-    0.0,
+    0.05,
     18.0
    ],
    "yaw": 0,
    "solid": false,
    "class": "border",
-   "terrace": true
+   "terrace": true,
+   "nudge": [
+    0.0,
+    0.05,
+    0.0
+   ]
   },
   {
    "kit": "T_Terrace_Edge_Straight_B",
    "p": [
     -40.0,
-    0.0,
+    0.05,
     18.0
    ],
    "yaw": 0,
    "solid": false,
    "class": "border",
-   "terrace": true
+   "terrace": true,
+   "nudge": [
+    0.0,
+    0.05,
+    0.0
+   ]
   },
   {
    "kit": "T_Terrace_Edge_Straight_A",
    "p": [
     -24.0,
-    0.0,
+    0.05,
     18.0
    ],
    "yaw": 0,
    "solid": false,
    "class": "border",
-   "terrace": true
+   "terrace": true,
+   "nudge": [
+    0.0,
+    0.05,
+    0.0
+   ]
   },
   {
    "kit": "T_Terrace_Edge_Straight_B",
    "p": [
     -8.0,
-    0.0,
-    18.0
+    0.1,
+    18.05
    ],
    "yaw": 0,
    "solid": false,
    "class": "border",
-   "terrace": true
+   "terrace": true,
+   "nudge": [
+    0.0,
+    0.1,
+    0.05
+   ]
   },
   {
    "kit": "T_Terrace_Edge_Straight_B",
    "p": [
-    -2.0,
-    0.0,
+    -2.05,
+    -0.05,
     24.0
    ],
    "yaw": 270,
    "solid": false,
    "class": "border",
-   "terrace": true
+   "terrace": true,
+   "nudge": [
+    -0.05,
+    -0.05,
+    0.0
+   ]
   },
   {
    "kit": "T_Terrace_CornerOut_A",
    "p": [
     -2.0,
-    0.0,
+    0.05,
     18.0
    ],
    "yaw": 270,
    "solid": false,
-   "class": "border"
+   "class": "border",
+   "nudge": [
+    0.0,
+    0.05,
+    0.0
+   ]
   },
   {
    "kit": "T_Terrace_Edge_Straight_B",
    "p": [
     -2.0,
-    0.0,
+    0.05,
     40.0
    ],
    "yaw": 270,
    "solid": false,
    "class": "border",
-   "terrace": true
+   "terrace": true,
+   "nudge": [
+    0.0,
+    0.05,
+    0.0
+   ]
   },
   {
    "kit": "T_Terrace_Edge_Straight_B",
    "p": [
     -2.0,
-    0.0,
+    -0.05,
     56.0
    ],
    "yaw": 270,
    "solid": false,
    "class": "border",
-   "terrace": true
+   "terrace": true,
+   "nudge": [
+    0.0,
+    -0.05,
+    0.0
+   ]
   },
   {
    "kit": "T_Cliff_Straight_H16_A",
@@ -868,35 +908,50 @@
   {
    "kit": "T_Cliff_Straight_H16_B",
    "p": [
-    -16.0,
-    -1.0,
-    -61.0
+    -15.95,
+    -0.95,
+    -61.05
    ],
    "yaw": 180,
    "solid": false,
-   "class": "border"
+   "class": "border",
+   "nudge": [
+    0.05,
+    0.05,
+    -0.05
+   ]
   },
   {
    "kit": "T_Cliff_Straight_H16_A",
    "p": [
     16.0,
-    -1.0,
-    -61.0
+    -0.95,
+    -61.05
    ],
    "yaw": 180,
    "solid": false,
-   "class": "border"
+   "class": "border",
+   "nudge": [
+    0.0,
+    0.05,
+    -0.05
+   ]
   },
   {
    "kit": "T_Cliff_Straight_H16_B",
    "p": [
-    24.0,
-    -1.0,
-    -61.0
+    24.05,
+    -0.9,
+    -61.1
    ],
    "yaw": 180,
    "solid": false,
-   "class": "border"
+   "class": "border",
+   "nudge": [
+    0.05,
+    0.1,
+    -0.1
+   ]
   },
   {
    "kit": "T_Cliff_Straight_H16_A",
@@ -1113,12 +1168,17 @@
    "kit": "T_Path_Straight_A",
    "p": [
     0.0,
-    0.0,
+    0.05,
     -32.0
    ],
    "yaw": 0,
    "solid": false,
-   "class": "path"
+   "class": "path",
+   "nudge": [
+    0.0,
+    0.05,
+    0.0
+   ]
   },
   {
    "kit": "T_Path_Straight_A",
@@ -1203,13 +1263,18 @@
   {
    "kit": "C_BonbonStall_A",
    "p": [
-    -16.0,
-    4.0,
-    56.0
+    -15.95,
+    4.05,
+    55.95
    ],
    "yaw": 90,
    "solid": true,
-   "class": "L"
+   "class": "L",
+   "nudge": [
+    0.05,
+    0.05,
+    -0.05
+   ]
   },
   {
    "kit": "D_MarketStall_A",
@@ -1258,13 +1323,18 @@
   {
    "kit": "C_CottonCandyTree_M_C",
    "p": [
-    -20.0,
+    -20.05,
     0.0,
     -54.0
    ],
    "yaw": 90,
    "solid": false,
-   "class": "L"
+   "class": "L",
+   "nudge": [
+    -0.05,
+    0.0,
+    0.0
+   ]
   },
   {
    "kit": "C_Lollipop_M_A",
@@ -1402,12 +1472,17 @@
    "kit": "C_WaferCap_C",
    "p": [
     44.0,
-    0.0,
+    0.05,
     44.0
    ],
    "yaw": 0,
    "solid": false,
-   "class": "M"
+   "class": "M",
+   "nudge": [
+    0.0,
+    0.05,
+    0.0
+   ]
   },
   {
    "kit": "D_Crates_A",

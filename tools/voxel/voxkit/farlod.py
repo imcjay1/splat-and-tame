@@ -57,6 +57,13 @@ def _gather_island(island: str, index):
     T, UV, C, TX, textures = [], [], [], [], []
 
     def add(layout, offset):
+        # zfight.py nudges (at most 0.1 studs, already in p) are left out: they only part coplanar faces, and at
+        # 16-stud cells they would flip quantised heights and force a re-upload for nothing
+        pcs = []
+        for pc in layout["pieces"]:
+            nd = pc.get("nudge")
+            pcs.append(dict(pc, p=[pc["p"][i] - nd[i] for i in range(3)]) if nd else pc)
+        layout = dict(layout, pieces=pcs)
         t, n, uv, c, tx, texs, _, _, _ = scene.gather(layout, index)
         keep = n[:, 1] > -0.05  # nothing seen from above faces down
         base = len(textures)

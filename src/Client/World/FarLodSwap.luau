@@ -1,9 +1,13 @@
 --!strict
--- Client side of the island far LOD: hides Islands.<Island>.FarLod (tag IslandFarLod, attribute IslandId)
--- near its island and shows it from afar, by LocalTransparencyModifier only (the server copy is untouched).
--- Checked twice a second. Roblox runtime; the rules are in FarLodLogic.
+-- Client side of the island far LOD (tools/voxel/README.md "Island far LOD"). The far meshes live out of the world
+-- in ReplicatedStorage.WorldLod.<IslandId> (BuildStages.buildFarLod), so Edit mode and the server never draw them.
+-- Here each one is cloned into a client-only Workspace folder and parented in only while the camera is beyond the
+-- hide distance. While an island's far mesh is in, that island's own detail (Stages, Shell except Underside,
+-- Landmark) is hidden locally with LocalTransparencyModifier: set once on the swap, and on parts that stream in
+-- afterwards (DescendantAdded), so the far mesh and the detail never draw together and z-fight. When the far mesh
+-- goes, the detail comes back. LandmarkFar is the mirror image: shown with the far mesh, hidden near the island
+-- once the Landmark has streamed in. Checked twice a second. Roblox runtime; the rules are in FarLodLogic.
 
-local CollectionService = game:GetService("CollectionService")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Workspace = game:GetService("Workspace")
 
@@ -15,8 +19,22 @@ local World = require(Shared:WaitForChild("Contracts"):WaitForChild("World")) ::
 
 local FarLodSwap = {}
 
-local TAG = (World.Tags and World.Tags.IslandFarLod) or "IslandFarLod"
-local shown: { [Instance]: boolean } = {}
+local LOD_FOLDER = (World.Folders and World.Folders.WorldLod) or "WorldLod"
+local CLIENT_FOLDER = (World.Folders and World.Folders.ClientWorldLod) or "ClientWorldLod"
+local ISLANDS = (World.Folders and World.Folders.Islands) or "Islands"
+
+type State = {
+	id: string,
+	clone: Model?,
+	shown: boolean?, -- far mesh shown (nil: not decided yet)
+	island: Instance?, -- the island Model the detail state was applied to
+	hidden: boolean, -- detail currently hidden
+	conn: RBXScriptConnection?,
+	landmarkFarHidden: boolean?,
+}
+
+local states: { [string]: State } = {}
+local clientFolder: Folder? = nil
 
 local function boundsFor(id: string): FarLodLogic.Bounds?
 	for _, isl in Config.Islands or {} do
@@ -27,16 +45,96 @@ local function boundsFor(id: string): FarLodLogic.Bounds?
 	return nil
 end
 
-local function apply(model: Instance, show: boolean)
-	local m = if show then 0 else 1
-	for _, d in model:GetDescendants() do
+local function islandModel(id: string): Instance?
+	local root = Workspace:FindFirstChild(ISLANDS)
+	return root and root:FindFirstChild(id)
+end
+
+local function pathFrom(isl: Instance, d: Instance): { string }
+	local names = {}
+	local x: Instance? = d
+	while x and x ~= isl do
+		table.insert(names, 1, x.Name)
+		x = x.Parent
+	end
+	return if x == isl then names else {}
+end
+
+local function setDetail(isl: Instance, modifier: number)
+	for _, d in isl:GetDescendants() do
+		if d:IsA("BasePart") and FarLodLogic.hidesDetail(pathFrom(isl, d)) then
+			d.LocalTransparencyModifier = modifier
+		end
+	end
+end
+
+local function hideDetail(st: State, isl: Instance)
+	setDetail(isl, 1)
+	st.conn = isl.DescendantAdded:Connect(function(d)
+		if d:IsA("BasePart") and FarLodLogic.hidesDetail(pathFrom(isl, d)) then
+			d.LocalTransparencyModifier = 1
+		end
+	end)
+	st.island, st.hidden = isl, true
+end
+
+local function showDetail(st: State)
+	if st.conn then
+		st.conn:Disconnect()
+		st.conn = nil
+	end
+	if st.island and st.island.Parent then
+		setDetail(st.island, 0)
+	end
+	st.island, st.hidden = nil, false
+end
+
+local function setLandmarkFar(isl: Instance?, hidden: boolean)
+	local far = isl and isl:FindFirstChild("LandmarkFar")
+	if not far then
+		return
+	end
+	local m = if hidden then 1 else 0
+	for _, d in far:GetDescendants() do
 		if d:IsA("BasePart") then
 			d.LocalTransparencyModifier = m
 		end
 	end
-	if model:IsA("BasePart") then
-		model.LocalTransparencyModifier = m
+end
+
+local function landmarkStreamed(isl: Instance?): boolean
+	local lm = isl and isl:FindFirstChild("Landmark")
+	return lm ~= nil and lm:FindFirstChildWhichIsA("BasePart", true) ~= nil
+end
+
+local function cloneFor(st: State): Model?
+	if st.clone and st.clone.Parent ~= nil and st.clone.Parent ~= clientFolder then
+		st.clone = nil -- removed by someone else; clone again
 	end
+	if not st.clone then
+		local lod = ReplicatedStorage:FindFirstChild(LOD_FOLDER)
+		local template = lod and lod:FindFirstChild(st.id)
+		if template and template:IsA("Model") then
+			local c = template:Clone()
+			for _, d in c:GetDescendants() do
+				if d:IsA("BasePart") then
+					d.CastShadow = false
+					d.CanCollide, d.CanQuery, d.CanTouch = false, false, false
+				end
+			end
+			st.clone = c
+		end
+	end
+	return st.clone
+end
+
+local function islandIds(): { string }
+	local ids = {}
+	local lod = ReplicatedStorage:FindFirstChild(LOD_FOLDER)
+	for _, c in if lod then lod:GetChildren() else {} do
+		table.insert(ids, c.Name)
+	end
+	return ids
 end
 
 local function step()
@@ -46,27 +144,43 @@ local function step()
 	end
 	local p = cam.CFrame.Position
 	local pos = { x = p.X, y = p.Y, z = p.Z }
-	for _, model in CollectionService:GetTagged(TAG) do
-		local id = model:GetAttribute("IslandId")
-		local b = if type(id) == "string" then boundsFor(id) else nil
+	for _, id in islandIds() do
+		local b = boundsFor(id)
 		if b then
-			local was = shown[model]
+			local st = states[id] or { id = id, hidden = false }
+			states[id] = st
+			local was = st.shown
 			local now = FarLodLogic.nextShown(if was == nil then true else was, FarLodLogic.distanceToBounds(pos, b))
+			local isl = islandModel(id)
+			local vis = FarLodLogic.visibility(now, landmarkStreamed(isl))
 			if now ~= was then
-				shown[model] = now
-				apply(model, now)
+				local c = cloneFor(st)
+				if c then
+					c.Parent = if vis.farMesh then clientFolder else nil
+				end
+				st.shown = now
+			end
+			-- detail: hidden exactly while the far mesh is in (re-applied if the island Model was replaced)
+			if not vis.detail and isl and (not st.hidden or st.island ~= isl) then
+				showDetail(st)
+				hideDetail(st, isl)
+			elseif vis.detail and st.hidden then
+				showDetail(st)
+			end
+			local lfHidden = not vis.landmarkFar
+			if lfHidden ~= st.landmarkFarHidden then
+				setLandmarkFar(isl, lfHidden)
+				st.landmarkFarHidden = lfHidden
 			end
 		end
 	end
 end
 
 function FarLodSwap.start()
-	CollectionService:GetInstanceRemovedSignal(TAG):Connect(function(m)
-		shown[m] = nil
-	end)
-	CollectionService:GetInstanceAddedSignal(TAG):Connect(function(m)
-		shown[m] = nil -- re-evaluated on the next step (parts may stream in later)
-	end)
+	local f = Instance.new("Folder")
+	f.Name = CLIENT_FOLDER -- made on the client, so it never replicates
+	f.Parent = Workspace
+	clientFolder = f
 	task.spawn(function()
 		while true do
 			local ok, err = pcall(step)

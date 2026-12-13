@@ -193,12 +193,17 @@
    "kit": "T_Terrace12_Edge_Straight_A",
    "p": [
     -56.0,
-    -2.0,
+    -2.05,
     -60.0
    ],
    "yaw": 180,
    "solid": false,
-   "class": "border"
+   "class": "border",
+   "nudge": [
+    0.0,
+    -0.05,
+    0.0
+   ]
   },
   {
    "kit": "T_Terrace12_Edge_Straight_B",
@@ -215,56 +220,81 @@
    "kit": "T_Terrace12_Edge_Straight_A",
    "p": [
     -24.0,
-    -2.0,
+    -2.05,
     -60.0
    ],
    "yaw": 180,
    "solid": false,
-   "class": "border"
+   "class": "border",
+   "nudge": [
+    0.0,
+    -0.05,
+    0.0
+   ]
   },
   {
    "kit": "T_Terrace12_Edge_Straight_B",
    "p": [
     -16.0,
-    -2.0,
-    -60.0
+    -1.95,
+    -60.05
    ],
    "yaw": 180,
    "solid": false,
-   "class": "border"
+   "class": "border",
+   "nudge": [
+    0.0,
+    0.05,
+    -0.05
+   ]
   },
   {
    "kit": "T_Terrace12_Edge_Straight_A",
    "p": [
     16.0,
-    -2.0,
-    -60.0
+    -2.05,
+    -60.05
    ],
    "yaw": 180,
    "solid": false,
-   "class": "border"
+   "class": "border",
+   "nudge": [
+    0.0,
+    -0.05,
+    -0.05
+   ]
   },
   {
    "kit": "T_Terrace12_Edge_Straight_B",
    "p": [
     24.0,
-    -2.0,
-    -60.0
+    -1.95,
+    -60.1
    ],
    "yaw": 180,
    "solid": false,
-   "class": "border"
+   "class": "border",
+   "nudge": [
+    0.0,
+    0.05,
+    -0.1
+   ]
   },
   {
    "kit": "T_Terrace12_Edge_Straight_A",
    "p": [
     40.0,
-    -2.0,
+    -2.05,
     -60.0
    ],
    "yaw": 180,
    "solid": false,
-   "class": "border"
+   "class": "border",
+   "nudge": [
+    0.0,
+    -0.05,
+    0.0
+   ]
   },
   {
    "kit": "T_Terrace12_Edge_Straight_B",
@@ -316,11 +346,16 @@
    "p": [
     -60.0,
     -7.0,
-    -56.0
+    -56.05
    ],
    "yaw": 270,
    "solid": false,
-   "class": "border"
+   "class": "border",
+   "nudge": [
+    0.0,
+    0.0,
+    -0.05
+   ]
   },
   {
    "kit": "T_Cliff_Straight_H32_B",
@@ -415,12 +450,17 @@
    "kit": "T_Rim_Parapet_16_A",
    "p": [
     63.0,
-    0.0,
+    -0.05,
     -56.0
    ],
    "yaw": 270,
    "solid": false,
-   "class": "border"
+   "class": "border",
+   "nudge": [
+    0.0,
+    -0.05,
+    0.0
+   ]
   },
   {
    "kit": "T_Rim_Parapet_16_C",

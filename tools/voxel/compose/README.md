@@ -15,6 +15,12 @@ python3 tools/voxel/compose/cli.py Meadow --views /tmp/rv         # per-stage PN
 python3 tools/voxel/compose/cli.py Meadow --review assets/world/layouts/Meadow/_review_v2.png
 ```
 
+Every run ends with `zfight.fix_island` on the whole island (README "Z-fighting" in `tools/voxel/README.md`): pieces
+whose faces share a plane get a small `nudge`, so what is on disk passes validate_layout `zfight`. `cli.py Hub` builds
+the hub (`islands/hub.py`) the same way. Candy, Crystal, Storm and the hub reproduce their committed layouts exactly
+(13 Dec 2026); Meadow does not (8 files have drifted from `islands/meadow.py`), so edit Meadow's JSON (scripted) rather
+than re-composing it.
+
 Rendering needs built meshes and the stage palettes baked. `build.py` bakes every palette the layouts on disk use, so
 after you first write layouts, rebuild the pieces you place.
 
