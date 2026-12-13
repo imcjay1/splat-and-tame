@@ -6051,26 +6051,26 @@
       }
     },
     "FarLod_Meadow": {
-      "modelId": "135620214880174",
-      "geometryHash": "111a46e1cd4e677a",
-      "glbHash": "1aaf76488bccbdd3",
-      "tris": 4724,
-      "operation": "47543111-122a-4b04-a50e-c15acc1c2ea9",
-      "uploadedAt": "2026-12-12T02:33:14Z",
+      "modelId": "140391250431633",
+      "geometryHash": "459fc5f77730ba6b",
+      "glbHash": "7310dd739feb93ec",
+      "tris": 4980,
+      "operation": "5b4d595f-e212-42b5-849f-f00274af7324",
+      "uploadedAt": "2026-12-13T17:03:01Z",
       "file": "assets/kit/meshes/FarLod_Meadow.glb",
       "parts": [
         {
           "name": "FarLod_Meadow",
-          "meshId": "107966134659988",
-          "textureId": "73086898796229"
+          "meshId": "105574926169711",
+          "textureId": "124800849627908"
         }
       ],
       "textures": {
         "meadow_a": {
-          "imageId": "73086898796229",
-          "textureHash": "9e84830d24c5a371",
+          "imageId": "124800849627908",
+          "textureHash": "d8e825310a2c98b9",
           "source": "model-import",
-          "uploadedAt": "2026-12-12T02:33:14Z"
+          "uploadedAt": "2026-12-13T17:03:01Z"
         }
       }
     },
@@ -7997,6 +7997,37 @@
         }
       }
     },
+    "N_Bush_M_C": {
+      "modelId": "95088568626695",
+      "geometryHash": "e14ec6c359393d67",
+      "glbHash": "f829b3f158a90a53",
+      "tris": 320,
+      "operation": "c44a41d0-6fb2-42d3-8f7d-7b9a154a1ab3",
+      "uploadedAt": "2026-12-13T17:03:19Z",
+      "file": "assets/kit/meshes/N_Bush_M_C.glb",
+      "parts": [
+        {
+          "name": "N_Bush_M_C",
+          "meshId": "132718704266804",
+          "textureId": "73655382710315"
+        }
+      ],
+      "textures": {
+        "meadow": {
+          "imageId": "73655382710315",
+          "textureHash": "9038f1782ea8f751",
+          "source": "model-import",
+          "uploadedAt": "2026-12-13T17:03:19Z"
+        },
+        "meadow_ab": {
+          "imageId": "115174150312302",
+          "textureHash": "b5a9a8139d8a45c6",
+          "operation": "pack:R4Meadow_004",
+          "uploadedAt": "2026-12-13T17:03:31Z",
+          "file": "assets/kit/textures/N_Bush_M_C__meadow_ab.png"
+        }
+      }
+    },
     "N_Bush_S_A": {
       "modelId": "107128997125519",
       "geometryHash": "30c8d8ac448b0217",
@@ -8119,6 +8150,20 @@
           "operation": "pack:Meadow_014",
           "uploadedAt": "2026-12-11T22:38:21Z",
           "file": "assets/kit/textures/N_Bush_S_B__meadow_a.png"
+        },
+        "meadow_b": {
+          "imageId": "88458872526979",
+          "textureHash": "80ab91ae166d5075",
+          "operation": "pack:R4Meadow_003",
+          "uploadedAt": "2026-12-13T17:03:29Z",
+          "file": "assets/kit/textures/N_Bush_S_B__meadow_b.png"
+        },
+        "meadow_cb": {
+          "imageId": "89293798473263",
+          "textureHash": "940468fc31f11acb",
+          "operation": "pack:R4Meadow_004",
+          "uploadedAt": "2026-12-13T17:03:30Z",
+          "file": "assets/kit/textures/N_Bush_S_B__meadow_cb.png"
         }
       }
     },
@@ -8469,6 +8514,20 @@
           "operation": "pack:Meadow_017",
           "uploadedAt": "2026-12-11T22:38:35Z",
           "file": "assets/kit/textures/N_Flowers_Patch_B__meadow_bb.png"
+        },
+        "meadow_e": {
+          "imageId": "84034566035215",
+          "textureHash": "c80bc4a20e6ab3af",
+          "operation": "pack:R4Meadow_004",
+          "uploadedAt": "2026-12-13T17:03:31Z",
+          "file": "assets/kit/textures/N_Flowers_Patch_B__meadow_e.png"
+        },
+        "meadow_eb": {
+          "imageId": "118437439768146",
+          "textureHash": "7a0862f7e4a89b85",
+          "operation": "pack:R4Meadow_004",
+          "uploadedAt": "2026-12-13T17:03:31Z",
+          "file": "assets/kit/textures/N_Flowers_Patch_B__meadow_eb.png"
         }
       }
     },
@@ -8549,6 +8608,13 @@
           "operation": "pack:Meadow_017",
           "uploadedAt": "2026-12-11T22:38:35Z",
           "file": "assets/kit/textures/N_Flowers_Patch_C__meadow_a.png"
+        },
+        "meadow_bb": {
+          "imageId": "82898818187237",
+          "textureHash": "ba5b4e0134c58032",
+          "operation": "pack:R4Meadow_004",
+          "uploadedAt": "2026-12-13T17:03:31Z",
+          "file": "assets/kit/textures/N_Flowers_Patch_C__meadow_bb.png"
         }
       }
     },
@@ -10016,6 +10082,13 @@
           "operation": "pack:Storm_013",
           "uploadedAt": "2026-12-11T23:08:46Z",
           "file": "assets/kit/textures/N_Rock_S_A__storm_cb.png"
+        },
+        "meadow_e": {
+          "imageId": "104673639708012",
+          "textureHash": "0fbd6753535f8c92",
+          "operation": "pack:R4Meadow_004",
+          "uploadedAt": "2026-12-13T17:03:31Z",
+          "file": "assets/kit/textures/N_Rock_S_A__meadow_e.png"
         }
       }
     },
@@ -10054,6 +10127,20 @@
           "operation": "pack:Meadow_017",
           "uploadedAt": "2026-12-11T22:38:38Z",
           "file": "assets/kit/textures/N_Stump_A__meadow_cb.png"
+        },
+        "meadow_b": {
+          "imageId": "76433373111610",
+          "textureHash": "e8aeaa7a394164b5",
+          "operation": "pack:R4Meadow_004",
+          "uploadedAt": "2026-12-13T17:03:31Z",
+          "file": "assets/kit/textures/N_Stump_A__meadow_b.png"
+        },
+        "meadow_bb": {
+          "imageId": "76433373111610",
+          "textureHash": "e8aeaa7a394164b5",
+          "operation": "pack:R4Meadow_004",
+          "uploadedAt": "2026-12-13T17:03:31Z",
+          "file": "assets/kit/textures/N_Stump_A__meadow_bb.png"
         }
       }
     },
@@ -22384,6 +22471,1718 @@
         }
       }
     },
+    "T_Rock_Cliff_16_H16_A": {
+      "modelId": "99015554082739",
+      "geometryHash": "bf498fe37e43a25b",
+      "glbHash": "6ad84f48c6b38792",
+      "tris": 360,
+      "operation": "54fed5b5-4bef-4810-9c6d-71bb2bd74c51",
+      "uploadedAt": "2026-12-13T17:03:23Z",
+      "file": "assets/kit/meshes/T_Rock_Cliff_16_H16_A.glb",
+      "parts": [
+        {
+          "name": "T_Rock_Cliff_16_H16_A",
+          "meshId": "80953987046897",
+          "textureId": null
+        }
+      ]
+    },
+    "T_Rock_Cliff_16_H16_B": {
+      "modelId": "99015554082739",
+      "geometryHash": "7770d24b28fb674d",
+      "glbHash": "a3714d68e729787f",
+      "tris": 316,
+      "operation": "54fed5b5-4bef-4810-9c6d-71bb2bd74c51",
+      "uploadedAt": "2026-12-13T17:03:24Z",
+      "file": "assets/kit/meshes/T_Rock_Cliff_16_H16_B.glb",
+      "parts": [
+        {
+          "name": "T_Rock_Cliff_16_H16_B",
+          "meshId": "96922812972949",
+          "textureId": null
+        }
+      ]
+    },
+    "T_Rock_Cliff_16_H24_A": {
+      "modelId": "99015554082739",
+      "geometryHash": "62df656435e0c971",
+      "glbHash": "826acdc0d3f5b7a5",
+      "tris": 352,
+      "operation": "54fed5b5-4bef-4810-9c6d-71bb2bd74c51",
+      "uploadedAt": "2026-12-13T17:03:23Z",
+      "file": "assets/kit/meshes/T_Rock_Cliff_16_H24_A.glb",
+      "parts": [
+        {
+          "name": "T_Rock_Cliff_16_H24_A",
+          "meshId": "138805102201253",
+          "textureId": null
+        }
+      ]
+    },
+    "T_Rock_Cliff_16_H24_B": {
+      "modelId": "99015554082739",
+      "geometryHash": "9d554e227556a997",
+      "glbHash": "f2b55b19ec2e4a79",
+      "tris": 396,
+      "operation": "54fed5b5-4bef-4810-9c6d-71bb2bd74c51",
+      "uploadedAt": "2026-12-13T17:03:23Z",
+      "file": "assets/kit/meshes/T_Rock_Cliff_16_H24_B.glb",
+      "parts": [
+        {
+          "name": "T_Rock_Cliff_16_H24_B",
+          "meshId": "134695448191283",
+          "textureId": null
+        }
+      ]
+    },
+    "T_Rock_Cliff_16_H24_C": {
+      "modelId": "99015554082739",
+      "geometryHash": "ae1bc83dc929e0b9",
+      "glbHash": "12d8b4a9fec63cff",
+      "tris": 412,
+      "operation": "54fed5b5-4bef-4810-9c6d-71bb2bd74c51",
+      "uploadedAt": "2026-12-13T17:03:22Z",
+      "file": "assets/kit/meshes/T_Rock_Cliff_16_H24_C.glb",
+      "parts": [
+        {
+          "name": "T_Rock_Cliff_16_H24_C",
+          "meshId": "73340649189222",
+          "textureId": null
+        }
+      ]
+    },
+    "T_Rock_Cliff_16_H32_A": {
+      "modelId": "95088568626695",
+      "geometryHash": "145f721b2b1cf417",
+      "glbHash": "286aa35c61257a5d",
+      "tris": 428,
+      "operation": "c44a41d0-6fb2-42d3-8f7d-7b9a154a1ab3",
+      "uploadedAt": "2026-12-13T17:03:20Z",
+      "file": "assets/kit/meshes/T_Rock_Cliff_16_H32_A.glb",
+      "parts": [
+        {
+          "name": "T_Rock_Cliff_16_H32_A",
+          "meshId": "77542019237651",
+          "textureId": null
+        }
+      ]
+    },
+    "T_Rock_Cliff_16_H32_B": {
+      "modelId": "95088568626695",
+      "geometryHash": "5fdebb856752b1ff",
+      "glbHash": "35e7d4bfe83dc175",
+      "tris": 460,
+      "operation": "c44a41d0-6fb2-42d3-8f7d-7b9a154a1ab3",
+      "uploadedAt": "2026-12-13T17:03:20Z",
+      "file": "assets/kit/meshes/T_Rock_Cliff_16_H32_B.glb",
+      "parts": [
+        {
+          "name": "T_Rock_Cliff_16_H32_B",
+          "meshId": "85265343164168",
+          "textureId": null
+        }
+      ]
+    },
+    "T_Rock_Cliff_16_H32_C": {
+      "modelId": "95088568626695",
+      "geometryHash": "fc3d9e26f1524fac",
+      "glbHash": "705935764f65c2c6",
+      "tris": 474,
+      "operation": "c44a41d0-6fb2-42d3-8f7d-7b9a154a1ab3",
+      "uploadedAt": "2026-12-13T17:03:20Z",
+      "file": "assets/kit/meshes/T_Rock_Cliff_16_H32_C.glb",
+      "parts": [
+        {
+          "name": "T_Rock_Cliff_16_H32_C",
+          "meshId": "84338730743361",
+          "textureId": null
+        }
+      ]
+    },
+    "T_Rock_Cliff_16_H48_A": {
+      "modelId": "95088568626695",
+      "geometryHash": "d75cfaafb4cef420",
+      "glbHash": "33b66671bacd2721",
+      "tris": 604,
+      "operation": "c44a41d0-6fb2-42d3-8f7d-7b9a154a1ab3",
+      "uploadedAt": "2026-12-13T17:03:16Z",
+      "file": "assets/kit/meshes/T_Rock_Cliff_16_H48_A.glb",
+      "parts": [
+        {
+          "name": "T_Rock_Cliff_16_H48_A",
+          "meshId": "91508890698224",
+          "textureId": null
+        }
+      ]
+    },
+    "T_Rock_Cliff_16_H48_B": {
+      "modelId": "95088568626695",
+      "geometryHash": "4931751bcb9fe037",
+      "glbHash": "c602b65f7dffa73f",
+      "tris": 656,
+      "operation": "c44a41d0-6fb2-42d3-8f7d-7b9a154a1ab3",
+      "uploadedAt": "2026-12-13T17:03:15Z",
+      "file": "assets/kit/meshes/T_Rock_Cliff_16_H48_B.glb",
+      "parts": [
+        {
+          "name": "T_Rock_Cliff_16_H48_B",
+          "meshId": "134606962932733",
+          "textureId": null
+        }
+      ]
+    },
+    "T_Rock_Cliff_16_H48_C": {
+      "modelId": "95088568626695",
+      "geometryHash": "45fb99ee60d15f07",
+      "glbHash": "eb60a0a221ef26c0",
+      "tris": 562,
+      "operation": "c44a41d0-6fb2-42d3-8f7d-7b9a154a1ab3",
+      "uploadedAt": "2026-12-13T17:03:17Z",
+      "file": "assets/kit/meshes/T_Rock_Cliff_16_H48_C.glb",
+      "parts": [
+        {
+          "name": "T_Rock_Cliff_16_H48_C",
+          "meshId": "126931694919116",
+          "textureId": null
+        }
+      ]
+    },
+    "T_Rock_Cliff_16_H8_A": {
+      "modelId": "99015554082739",
+      "geometryHash": "9aee8464c3634bad",
+      "glbHash": "c859758635bc1791",
+      "tris": 174,
+      "operation": "54fed5b5-4bef-4810-9c6d-71bb2bd74c51",
+      "uploadedAt": "2026-12-13T17:03:26Z",
+      "file": "assets/kit/meshes/T_Rock_Cliff_16_H8_A.glb",
+      "parts": [
+        {
+          "name": "T_Rock_Cliff_16_H8_A",
+          "meshId": "102075188505423",
+          "textureId": null
+        }
+      ]
+    },
+    "T_Rock_Cliff_16_H8_B": {
+      "modelId": "99015554082739",
+      "geometryHash": "9c6522ad94fbe9ee",
+      "glbHash": "1570c98198432d0d",
+      "tris": 206,
+      "operation": "54fed5b5-4bef-4810-9c6d-71bb2bd74c51",
+      "uploadedAt": "2026-12-13T17:03:26Z",
+      "file": "assets/kit/meshes/T_Rock_Cliff_16_H8_B.glb",
+      "parts": [
+        {
+          "name": "T_Rock_Cliff_16_H8_B",
+          "meshId": "111171457648726",
+          "textureId": null
+        }
+      ]
+    },
+    "T_Rock_Cliff_16_H8_C": {
+      "modelId": "99015554082739",
+      "geometryHash": "919e7cdad11d564b",
+      "glbHash": "a4b1ea2a3d12c626",
+      "tris": 108,
+      "operation": "54fed5b5-4bef-4810-9c6d-71bb2bd74c51",
+      "uploadedAt": "2026-12-13T17:03:28Z",
+      "file": "assets/kit/meshes/T_Rock_Cliff_16_H8_C.glb",
+      "parts": [
+        {
+          "name": "T_Rock_Cliff_16_H8_C",
+          "meshId": "94846106707561",
+          "textureId": null
+        }
+      ]
+    },
+    "T_Rock_Cliff_32_H16_A": {
+      "modelId": "95088568626695",
+      "geometryHash": "0e859ecb4ff3cba2",
+      "glbHash": "b637542ac241a925",
+      "tris": 502,
+      "operation": "c44a41d0-6fb2-42d3-8f7d-7b9a154a1ab3",
+      "uploadedAt": "2026-12-13T17:03:19Z",
+      "file": "assets/kit/meshes/T_Rock_Cliff_32_H16_A.glb",
+      "parts": [
+        {
+          "name": "T_Rock_Cliff_32_H16_A",
+          "meshId": "107088594610710",
+          "textureId": null
+        }
+      ]
+    },
+    "T_Rock_Cliff_32_H16_B": {
+      "modelId": "95088568626695",
+      "geometryHash": "be27670a6a15aeea",
+      "glbHash": "9e0609cf9f4c718e",
+      "tris": 552,
+      "operation": "c44a41d0-6fb2-42d3-8f7d-7b9a154a1ab3",
+      "uploadedAt": "2026-12-13T17:03:17Z",
+      "file": "assets/kit/meshes/T_Rock_Cliff_32_H16_B.glb",
+      "parts": [
+        {
+          "name": "T_Rock_Cliff_32_H16_B",
+          "meshId": "71044359595469",
+          "textureId": null
+        }
+      ]
+    },
+    "T_Rock_Cliff_32_H16_C": {
+      "modelId": "95088568626695",
+      "geometryHash": "45f6d75b8f3ab821",
+      "glbHash": "67a530b80fc7e47f",
+      "tris": 512,
+      "operation": "c44a41d0-6fb2-42d3-8f7d-7b9a154a1ab3",
+      "uploadedAt": "2026-12-13T17:03:18Z",
+      "file": "assets/kit/meshes/T_Rock_Cliff_32_H16_C.glb",
+      "parts": [
+        {
+          "name": "T_Rock_Cliff_32_H16_C",
+          "meshId": "106510042833911",
+          "textureId": null
+        }
+      ]
+    },
+    "T_Rock_Cliff_32_H24_A": {
+      "modelId": "95088568626695",
+      "geometryHash": "3e02591023a451f8",
+      "glbHash": "b5ba6f4279ee16b6",
+      "tris": 652,
+      "operation": "c44a41d0-6fb2-42d3-8f7d-7b9a154a1ab3",
+      "uploadedAt": "2026-12-13T17:03:16Z",
+      "file": "assets/kit/meshes/T_Rock_Cliff_32_H24_A.glb",
+      "parts": [
+        {
+          "name": "T_Rock_Cliff_32_H24_A",
+          "meshId": "113233391101004",
+          "textureId": null
+        }
+      ]
+    },
+    "T_Rock_Cliff_32_H24_B": {
+      "modelId": "95088568626695",
+      "geometryHash": "79c055c7ae2a74fc",
+      "glbHash": "8987565cf29f00e6",
+      "tris": 498,
+      "operation": "c44a41d0-6fb2-42d3-8f7d-7b9a154a1ab3",
+      "uploadedAt": "2026-12-13T17:03:19Z",
+      "file": "assets/kit/meshes/T_Rock_Cliff_32_H24_B.glb",
+      "parts": [
+        {
+          "name": "T_Rock_Cliff_32_H24_B",
+          "meshId": "138018285495057",
+          "textureId": null
+        }
+      ]
+    },
+    "T_Rock_Cliff_32_H24_C": {
+      "modelId": "95088568626695",
+      "geometryHash": "4671334118728b0c",
+      "glbHash": "f858cf9fc02a14b4",
+      "tris": 646,
+      "operation": "c44a41d0-6fb2-42d3-8f7d-7b9a154a1ab3",
+      "uploadedAt": "2026-12-13T17:03:16Z",
+      "file": "assets/kit/meshes/T_Rock_Cliff_32_H24_C.glb",
+      "parts": [
+        {
+          "name": "T_Rock_Cliff_32_H24_C",
+          "meshId": "102369288606949",
+          "textureId": null
+        }
+      ]
+    },
+    "T_Rock_Cliff_32_H32_A": {
+      "modelId": "95088568626695",
+      "geometryHash": "0f656b5aa76461f4",
+      "glbHash": "9ae0361b4fdbf31d",
+      "tris": 596,
+      "operation": "c44a41d0-6fb2-42d3-8f7d-7b9a154a1ab3",
+      "uploadedAt": "2026-12-13T17:03:16Z",
+      "file": "assets/kit/meshes/T_Rock_Cliff_32_H32_A.glb",
+      "parts": [
+        {
+          "name": "T_Rock_Cliff_32_H32_A",
+          "meshId": "92473948920382",
+          "textureId": null
+        }
+      ]
+    },
+    "T_Rock_Cliff_32_H32_B": {
+      "modelId": "95088568626695",
+      "geometryHash": "833afcff206ac196",
+      "glbHash": "a25259ac9b463c71",
+      "tris": 602,
+      "operation": "c44a41d0-6fb2-42d3-8f7d-7b9a154a1ab3",
+      "uploadedAt": "2026-12-13T17:03:16Z",
+      "file": "assets/kit/meshes/T_Rock_Cliff_32_H32_B.glb",
+      "parts": [
+        {
+          "name": "T_Rock_Cliff_32_H32_B",
+          "meshId": "74909434344322",
+          "textureId": null
+        }
+      ]
+    },
+    "T_Rock_Cliff_32_H32_C": {
+      "modelId": "140391250431633",
+      "geometryHash": "de864be701ad7dcf",
+      "glbHash": "bcd110232ed824fb",
+      "tris": 910,
+      "operation": "5b4d595f-e212-42b5-849f-f00274af7324",
+      "uploadedAt": "2026-12-13T17:03:09Z",
+      "file": "assets/kit/meshes/T_Rock_Cliff_32_H32_C.glb",
+      "parts": [
+        {
+          "name": "T_Rock_Cliff_32_H32_C",
+          "meshId": "139154408916994",
+          "textureId": null
+        }
+      ]
+    },
+    "T_Rock_Cliff_32_H48_A": {
+      "modelId": "95088568626695",
+      "geometryHash": "b076aa822a9f6e4b",
+      "glbHash": "04fcd919509d6e51",
+      "tris": 884,
+      "operation": "c44a41d0-6fb2-42d3-8f7d-7b9a154a1ab3",
+      "uploadedAt": "2026-12-13T17:03:12Z",
+      "file": "assets/kit/meshes/T_Rock_Cliff_32_H48_A.glb",
+      "parts": [
+        {
+          "name": "T_Rock_Cliff_32_H48_A",
+          "meshId": "82740990542043",
+          "textureId": null
+        }
+      ]
+    },
+    "T_Rock_Cliff_32_H48_B": {
+      "modelId": "95088568626695",
+      "geometryHash": "8f14215fc5a1ca4d",
+      "glbHash": "632b2efc76e47d16",
+      "tris": 704,
+      "operation": "c44a41d0-6fb2-42d3-8f7d-7b9a154a1ab3",
+      "uploadedAt": "2026-12-13T17:03:15Z",
+      "file": "assets/kit/meshes/T_Rock_Cliff_32_H48_B.glb",
+      "parts": [
+        {
+          "name": "T_Rock_Cliff_32_H48_B",
+          "meshId": "82872611495622",
+          "textureId": null
+        }
+      ]
+    },
+    "T_Rock_Cliff_32_H48_C": {
+      "modelId": "140391250431633",
+      "geometryHash": "af353f80af5225dd",
+      "glbHash": "30bad64d91e7193e",
+      "tris": 906,
+      "operation": "5b4d595f-e212-42b5-849f-f00274af7324",
+      "uploadedAt": "2026-12-13T17:03:09Z",
+      "file": "assets/kit/meshes/T_Rock_Cliff_32_H48_C.glb",
+      "parts": [
+        {
+          "name": "T_Rock_Cliff_32_H48_C",
+          "meshId": "129416837233721",
+          "textureId": null
+        }
+      ]
+    },
+    "T_Rock_Cliff_32_H8_A": {
+      "modelId": "99015554082739",
+      "geometryHash": "1fc3e728841b8f3f",
+      "glbHash": "28a04e7ead9cbd3a",
+      "tris": 338,
+      "operation": "54fed5b5-4bef-4810-9c6d-71bb2bd74c51",
+      "uploadedAt": "2026-12-13T17:03:24Z",
+      "file": "assets/kit/meshes/T_Rock_Cliff_32_H8_A.glb",
+      "parts": [
+        {
+          "name": "T_Rock_Cliff_32_H8_A",
+          "meshId": "75006273360833",
+          "textureId": null
+        }
+      ]
+    },
+    "T_Rock_Cliff_32_H8_B": {
+      "modelId": "99015554082739",
+      "geometryHash": "e6d9d56042984f3d",
+      "glbHash": "f8ca856ccbafc85d",
+      "tris": 244,
+      "operation": "54fed5b5-4bef-4810-9c6d-71bb2bd74c51",
+      "uploadedAt": "2026-12-13T17:03:25Z",
+      "file": "assets/kit/meshes/T_Rock_Cliff_32_H8_B.glb",
+      "parts": [
+        {
+          "name": "T_Rock_Cliff_32_H8_B",
+          "meshId": "90549036669362",
+          "textureId": null
+        }
+      ]
+    },
+    "T_Rock_Cliff_32_H8_C": {
+      "modelId": "99015554082739",
+      "geometryHash": "0ded8f651bc331c3",
+      "glbHash": "1bb6b490588720fe",
+      "tris": 270,
+      "operation": "54fed5b5-4bef-4810-9c6d-71bb2bd74c51",
+      "uploadedAt": "2026-12-13T17:03:25Z",
+      "file": "assets/kit/meshes/T_Rock_Cliff_32_H8_C.glb",
+      "parts": [
+        {
+          "name": "T_Rock_Cliff_32_H8_C",
+          "meshId": "74024512806681",
+          "textureId": null
+        }
+      ]
+    },
+    "T_Rock_Cliff_64_H16_A": {
+      "modelId": "95088568626695",
+      "geometryHash": "79707e5e9ccab1cd",
+      "glbHash": "09df88783a63906f",
+      "tris": 860,
+      "operation": "c44a41d0-6fb2-42d3-8f7d-7b9a154a1ab3",
+      "uploadedAt": "2026-12-13T17:03:12Z",
+      "file": "assets/kit/meshes/T_Rock_Cliff_64_H16_A.glb",
+      "parts": [
+        {
+          "name": "T_Rock_Cliff_64_H16_A",
+          "meshId": "108405306655104",
+          "textureId": null
+        }
+      ]
+    },
+    "T_Rock_Cliff_64_H16_C": {
+      "modelId": "95088568626695",
+      "geometryHash": "cfdc16e726f76a65",
+      "glbHash": "78df51100964dbf2",
+      "tris": 842,
+      "operation": "c44a41d0-6fb2-42d3-8f7d-7b9a154a1ab3",
+      "uploadedAt": "2026-12-13T17:03:13Z",
+      "file": "assets/kit/meshes/T_Rock_Cliff_64_H16_C.glb",
+      "parts": [
+        {
+          "name": "T_Rock_Cliff_64_H16_C",
+          "meshId": "128863367685176",
+          "textureId": null
+        }
+      ]
+    },
+    "T_Rock_Cliff_64_H24_A": {
+      "modelId": "140391250431633",
+      "geometryHash": "012df98718a91150",
+      "glbHash": "1672bd01d9e530e1",
+      "tris": 930,
+      "operation": "5b4d595f-e212-42b5-849f-f00274af7324",
+      "uploadedAt": "2026-12-13T17:03:08Z",
+      "file": "assets/kit/meshes/T_Rock_Cliff_64_H24_A.glb",
+      "parts": [
+        {
+          "name": "T_Rock_Cliff_64_H24_A",
+          "meshId": "92412068716300",
+          "textureId": null
+        }
+      ]
+    },
+    "T_Rock_Cliff_64_H24_B": {
+      "modelId": "95088568626695",
+      "geometryHash": "6d40c2cfda9e3579",
+      "glbHash": "8d4f86014f9a79d9",
+      "tris": 902,
+      "operation": "c44a41d0-6fb2-42d3-8f7d-7b9a154a1ab3",
+      "uploadedAt": "2026-12-13T17:03:11Z",
+      "file": "assets/kit/meshes/T_Rock_Cliff_64_H24_B.glb",
+      "parts": [
+        {
+          "name": "T_Rock_Cliff_64_H24_B",
+          "meshId": "103068694351217",
+          "textureId": null
+        }
+      ]
+    },
+    "T_Rock_Cliff_64_H24_C": {
+      "modelId": "95088568626695",
+      "geometryHash": "bee6fbaad99fc163",
+      "glbHash": "974046f0d0133790",
+      "tris": 888,
+      "operation": "c44a41d0-6fb2-42d3-8f7d-7b9a154a1ab3",
+      "uploadedAt": "2026-12-13T17:03:12Z",
+      "file": "assets/kit/meshes/T_Rock_Cliff_64_H24_C.glb",
+      "parts": [
+        {
+          "name": "T_Rock_Cliff_64_H24_C",
+          "meshId": "124139155179671",
+          "textureId": null
+        }
+      ]
+    },
+    "T_Rock_Cliff_64_H32_A": {
+      "modelId": "140391250431633",
+      "geometryHash": "2a0903cfa9d71350",
+      "glbHash": "af533e047a2d4558",
+      "tris": 1254,
+      "operation": "5b4d595f-e212-42b5-849f-f00274af7324",
+      "uploadedAt": "2026-12-13T17:03:06Z",
+      "file": "assets/kit/meshes/T_Rock_Cliff_64_H32_A.glb",
+      "parts": [
+        {
+          "name": "T_Rock_Cliff_64_H32_A",
+          "meshId": "85525666363711",
+          "textureId": null
+        }
+      ]
+    },
+    "T_Rock_Cliff_64_H32_B": {
+      "modelId": "140391250431633",
+      "geometryHash": "fbcb704a99e4451c",
+      "glbHash": "14687be76ec8a7e9",
+      "tris": 992,
+      "operation": "5b4d595f-e212-42b5-849f-f00274af7324",
+      "uploadedAt": "2026-12-13T17:03:08Z",
+      "file": "assets/kit/meshes/T_Rock_Cliff_64_H32_B.glb",
+      "parts": [
+        {
+          "name": "T_Rock_Cliff_64_H32_B",
+          "meshId": "113929887015155",
+          "textureId": null
+        }
+      ]
+    },
+    "T_Rock_Cliff_64_H32_C": {
+      "modelId": "140391250431633",
+      "geometryHash": "4409dcd00c879318",
+      "glbHash": "f8fb80584cfe2360",
+      "tris": 1538,
+      "operation": "5b4d595f-e212-42b5-849f-f00274af7324",
+      "uploadedAt": "2026-12-13T17:03:04Z",
+      "file": "assets/kit/meshes/T_Rock_Cliff_64_H32_C.glb",
+      "parts": [
+        {
+          "name": "T_Rock_Cliff_64_H32_C",
+          "meshId": "70825720348167",
+          "textureId": null
+        }
+      ]
+    },
+    "T_Rock_Cliff_64_H48_A": {
+      "modelId": "140391250431633",
+      "geometryHash": "581f45ca9d97e757",
+      "glbHash": "c82207817f5f010e",
+      "tris": 1222,
+      "operation": "5b4d595f-e212-42b5-849f-f00274af7324",
+      "uploadedAt": "2026-12-13T17:03:06Z",
+      "file": "assets/kit/meshes/T_Rock_Cliff_64_H48_A.glb",
+      "parts": [
+        {
+          "name": "T_Rock_Cliff_64_H48_A",
+          "meshId": "127466455459955",
+          "textureId": null
+        }
+      ]
+    },
+    "T_Rock_Cliff_64_H48_B": {
+      "modelId": "140391250431633",
+      "geometryHash": "ab878ceb51de4a3d",
+      "glbHash": "e7a130f1b456ea7b",
+      "tris": 1356,
+      "operation": "5b4d595f-e212-42b5-849f-f00274af7324",
+      "uploadedAt": "2026-12-13T17:03:05Z",
+      "file": "assets/kit/meshes/T_Rock_Cliff_64_H48_B.glb",
+      "parts": [
+        {
+          "name": "T_Rock_Cliff_64_H48_B",
+          "meshId": "137261753339731",
+          "textureId": null
+        }
+      ]
+    },
+    "T_Rock_Cliff_64_H48_C": {
+      "modelId": "140391250431633",
+      "geometryHash": "48e1cd3e6325bb32",
+      "glbHash": "e003570b43956e96",
+      "tris": 1428,
+      "operation": "5b4d595f-e212-42b5-849f-f00274af7324",
+      "uploadedAt": "2026-12-13T17:03:05Z",
+      "file": "assets/kit/meshes/T_Rock_Cliff_64_H48_C.glb",
+      "parts": [
+        {
+          "name": "T_Rock_Cliff_64_H48_C",
+          "meshId": "125727280122547",
+          "textureId": null
+        }
+      ]
+    },
+    "T_Rock_Cliff_64_H8_A": {
+      "modelId": "95088568626695",
+      "geometryHash": "9dcc67811d5cf276",
+      "glbHash": "4f7772ddaf4b06ab",
+      "tris": 548,
+      "operation": "c44a41d0-6fb2-42d3-8f7d-7b9a154a1ab3",
+      "uploadedAt": "2026-12-13T17:03:18Z",
+      "file": "assets/kit/meshes/T_Rock_Cliff_64_H8_A.glb",
+      "parts": [
+        {
+          "name": "T_Rock_Cliff_64_H8_A",
+          "meshId": "100316456834092",
+          "textureId": null
+        }
+      ]
+    },
+    "T_Rock_Cliff_64_H8_B": {
+      "modelId": "95088568626695",
+      "geometryHash": "2ce756eddf77205b",
+      "glbHash": "95f08031a1138e34",
+      "tris": 590,
+      "operation": "c44a41d0-6fb2-42d3-8f7d-7b9a154a1ab3",
+      "uploadedAt": "2026-12-13T17:03:17Z",
+      "file": "assets/kit/meshes/T_Rock_Cliff_64_H8_B.glb",
+      "parts": [
+        {
+          "name": "T_Rock_Cliff_64_H8_B",
+          "meshId": "101577351623771",
+          "textureId": null
+        }
+      ]
+    },
+    "T_Rock_Cliff_64_H8_C": {
+      "modelId": "95088568626695",
+      "geometryHash": "213d5087d78c553c",
+      "glbHash": "37999658f5a97536",
+      "tris": 548,
+      "operation": "c44a41d0-6fb2-42d3-8f7d-7b9a154a1ab3",
+      "uploadedAt": "2026-12-13T17:03:18Z",
+      "file": "assets/kit/meshes/T_Rock_Cliff_64_H8_C.glb",
+      "parts": [
+        {
+          "name": "T_Rock_Cliff_64_H8_C",
+          "meshId": "88439256488092",
+          "textureId": null
+        }
+      ]
+    },
+    "T_Rock_Cliff_8_H16_A": {
+      "modelId": "99015554082739",
+      "geometryHash": "81e2e04eef0a5e6a",
+      "glbHash": "66499fdfecaeff7c",
+      "tris": 298,
+      "operation": "54fed5b5-4bef-4810-9c6d-71bb2bd74c51",
+      "uploadedAt": "2026-12-13T17:03:24Z",
+      "file": "assets/kit/meshes/T_Rock_Cliff_8_H16_A.glb",
+      "parts": [
+        {
+          "name": "T_Rock_Cliff_8_H16_A",
+          "meshId": "74271032216201",
+          "textureId": null
+        }
+      ]
+    },
+    "T_Rock_Cliff_8_H16_B": {
+      "modelId": "99015554082739",
+      "geometryHash": "a9718226e54116b5",
+      "glbHash": "946158be38f4c473",
+      "tris": 244,
+      "operation": "54fed5b5-4bef-4810-9c6d-71bb2bd74c51",
+      "uploadedAt": "2026-12-13T17:03:26Z",
+      "file": "assets/kit/meshes/T_Rock_Cliff_8_H16_B.glb",
+      "parts": [
+        {
+          "name": "T_Rock_Cliff_8_H16_B",
+          "meshId": "76110491289004",
+          "textureId": null
+        }
+      ]
+    },
+    "T_Rock_Cliff_8_H32_A": {
+      "modelId": "99015554082739",
+      "geometryHash": "6f74c9c7e38c10b6",
+      "glbHash": "45b88cfe2780b53c",
+      "tris": 354,
+      "operation": "54fed5b5-4bef-4810-9c6d-71bb2bd74c51",
+      "uploadedAt": "2026-12-13T17:03:23Z",
+      "file": "assets/kit/meshes/T_Rock_Cliff_8_H32_A.glb",
+      "parts": [
+        {
+          "name": "T_Rock_Cliff_8_H32_A",
+          "meshId": "122486034248544",
+          "textureId": null
+        }
+      ]
+    },
+    "T_Rock_Cliff_8_H8_A": {
+      "modelId": "99015554082739",
+      "geometryHash": "546ca237068fdc9a",
+      "glbHash": "cc9bac38b32fcb5c",
+      "tris": 92,
+      "operation": "54fed5b5-4bef-4810-9c6d-71bb2bd74c51",
+      "uploadedAt": "2026-12-13T17:03:28Z",
+      "file": "assets/kit/meshes/T_Rock_Cliff_8_H8_A.glb",
+      "parts": [
+        {
+          "name": "T_Rock_Cliff_8_H8_A",
+          "meshId": "115049595883720",
+          "textureId": null
+        }
+      ]
+    },
+    "T_Rock_Cliff_8_H8_B": {
+      "modelId": "99015554082739",
+      "geometryHash": "6991bfab722a9807",
+      "glbHash": "c38246ba3de173ac",
+      "tris": 160,
+      "operation": "54fed5b5-4bef-4810-9c6d-71bb2bd74c51",
+      "uploadedAt": "2026-12-13T17:03:26Z",
+      "file": "assets/kit/meshes/T_Rock_Cliff_8_H8_B.glb",
+      "parts": [
+        {
+          "name": "T_Rock_Cliff_8_H8_B",
+          "meshId": "82655177798460",
+          "textureId": null
+        }
+      ]
+    },
+    "T_Rock_Cliff_8_H8_C": {
+      "modelId": "99015554082739",
+      "geometryHash": "9fcffc9e5c2f0cce",
+      "glbHash": "7787baf62b1a533f",
+      "tris": 168,
+      "operation": "54fed5b5-4bef-4810-9c6d-71bb2bd74c51",
+      "uploadedAt": "2026-12-13T17:03:26Z",
+      "file": "assets/kit/meshes/T_Rock_Cliff_8_H8_C.glb",
+      "parts": [
+        {
+          "name": "T_Rock_Cliff_8_H8_C",
+          "meshId": "123732916185709",
+          "textureId": null
+        }
+      ]
+    },
+    "T_Rock_Core_Centre_A": {
+      "modelId": "140391250431633",
+      "geometryHash": "fdb4377858a7375d",
+      "glbHash": "64c8a7983af44421",
+      "tris": 2124,
+      "operation": "5b4d595f-e212-42b5-849f-f00274af7324",
+      "uploadedAt": "2026-12-13T17:03:03Z",
+      "file": "assets/kit/meshes/T_Rock_Core_Centre_A.glb",
+      "parts": [
+        {
+          "name": "T_Rock_Core_Centre_A",
+          "meshId": "106267630488045",
+          "textureId": null
+        }
+      ]
+    },
+    "T_Rock_Core_Centre_B": {
+      "modelId": "140391250431633",
+      "geometryHash": "cee6c67293a051d9",
+      "glbHash": "e7acdb82b36809d5",
+      "tris": 2070,
+      "operation": "5b4d595f-e212-42b5-849f-f00274af7324",
+      "uploadedAt": "2026-12-13T17:03:04Z",
+      "file": "assets/kit/meshes/T_Rock_Core_Centre_B.glb",
+      "parts": [
+        {
+          "name": "T_Rock_Core_Centre_B",
+          "meshId": "126610768089852",
+          "textureId": null
+        }
+      ]
+    },
+    "T_Rock_Core_Centre_C": {
+      "modelId": "140391250431633",
+      "geometryHash": "68ab78c385f152b9",
+      "glbHash": "8c3f388cf5e2c829",
+      "tris": 2548,
+      "operation": "5b4d595f-e212-42b5-849f-f00274af7324",
+      "uploadedAt": "2026-12-13T17:03:02Z",
+      "file": "assets/kit/meshes/T_Rock_Core_Centre_C.glb",
+      "parts": [
+        {
+          "name": "T_Rock_Core_Centre_C",
+          "meshId": "114630707571060",
+          "textureId": null
+        }
+      ]
+    },
+    "T_Rock_Core_Corner_C": {
+      "modelId": "140391250431633",
+      "geometryHash": "957ff8175e1cd428",
+      "glbHash": "297fa18ba9c038bf",
+      "tris": 2146,
+      "operation": "5b4d595f-e212-42b5-849f-f00274af7324",
+      "uploadedAt": "2026-12-13T17:03:03Z",
+      "file": "assets/kit/meshes/T_Rock_Core_Corner_C.glb",
+      "parts": [
+        {
+          "name": "T_Rock_Core_Corner_C",
+          "meshId": "119715621513977",
+          "textureId": null
+        }
+      ]
+    },
+    "T_Rock_Core_EdgeA_A": {
+      "modelId": "140391250431633",
+      "geometryHash": "e8483814b6807243",
+      "glbHash": "13726b8f34c0d1b8",
+      "tris": 2210,
+      "operation": "5b4d595f-e212-42b5-849f-f00274af7324",
+      "uploadedAt": "2026-12-13T17:03:03Z",
+      "file": "assets/kit/meshes/T_Rock_Core_EdgeA_A.glb",
+      "parts": [
+        {
+          "name": "T_Rock_Core_EdgeA_A",
+          "meshId": "75461342991674",
+          "textureId": null
+        }
+      ]
+    },
+    "T_Rock_Core_EdgeA_B": {
+      "modelId": "140391250431633",
+      "geometryHash": "f06784779a2a5755",
+      "glbHash": "ec4ab0ea6d0ed488",
+      "tris": 1942,
+      "operation": "5b4d595f-e212-42b5-849f-f00274af7324",
+      "uploadedAt": "2026-12-13T17:03:04Z",
+      "file": "assets/kit/meshes/T_Rock_Core_EdgeA_B.glb",
+      "parts": [
+        {
+          "name": "T_Rock_Core_EdgeA_B",
+          "meshId": "108705145694713",
+          "textureId": null
+        }
+      ]
+    },
+    "T_Rock_Core_EdgeB_A": {
+      "modelId": "140391250431633",
+      "geometryHash": "a81c109bc734e2d8",
+      "glbHash": "41bcf3b0e9c381b8",
+      "tris": 2182,
+      "operation": "5b4d595f-e212-42b5-849f-f00274af7324",
+      "uploadedAt": "2026-12-13T17:03:03Z",
+      "file": "assets/kit/meshes/T_Rock_Core_EdgeB_A.glb",
+      "parts": [
+        {
+          "name": "T_Rock_Core_EdgeB_A",
+          "meshId": "138974967331876",
+          "textureId": null
+        }
+      ]
+    },
+    "T_Rock_Core_EdgeB_B": {
+      "modelId": "140391250431633",
+      "geometryHash": "c9783365b5275e7c",
+      "glbHash": "9459db8a0b7af964",
+      "tris": 2252,
+      "operation": "5b4d595f-e212-42b5-849f-f00274af7324",
+      "uploadedAt": "2026-12-13T17:03:02Z",
+      "file": "assets/kit/meshes/T_Rock_Core_EdgeB_B.glb",
+      "parts": [
+        {
+          "name": "T_Rock_Core_EdgeB_B",
+          "meshId": "118011845558844",
+          "textureId": null
+        }
+      ]
+    },
+    "T_Rock_CornerOut_H24_C": {
+      "modelId": "140391250431633",
+      "geometryHash": "f567d78b5f95dfd2",
+      "glbHash": "d9c7d0aa27fd0486",
+      "tris": 1026,
+      "operation": "5b4d595f-e212-42b5-849f-f00274af7324",
+      "uploadedAt": "2026-12-13T17:03:07Z",
+      "file": "assets/kit/meshes/T_Rock_CornerOut_H24_C.glb",
+      "parts": [
+        {
+          "name": "T_Rock_CornerOut_H24_C",
+          "meshId": "133860651313532",
+          "textureId": null
+        }
+      ]
+    },
+    "T_Rock_CornerOut_H32_B": {
+      "modelId": "140391250431633",
+      "geometryHash": "df9c5721c99cacbd",
+      "glbHash": "a59473600c5d89f4",
+      "tris": 1372,
+      "operation": "5b4d595f-e212-42b5-849f-f00274af7324",
+      "uploadedAt": "2026-12-13T17:03:05Z",
+      "file": "assets/kit/meshes/T_Rock_CornerOut_H32_B.glb",
+      "parts": [
+        {
+          "name": "T_Rock_CornerOut_H32_B",
+          "meshId": "81796015352438",
+          "textureId": null
+        }
+      ]
+    },
+    "T_Rock_CornerOut_H48_A": {
+      "modelId": "140391250431633",
+      "geometryHash": "2ed9596bb890edc7",
+      "glbHash": "2290fcf332e6979c",
+      "tris": 1348,
+      "operation": "5b4d595f-e212-42b5-849f-f00274af7324",
+      "uploadedAt": "2026-12-13T17:03:06Z",
+      "file": "assets/kit/meshes/T_Rock_CornerOut_H48_A.glb",
+      "parts": [
+        {
+          "name": "T_Rock_CornerOut_H48_A",
+          "meshId": "95993957297041",
+          "textureId": null
+        }
+      ]
+    },
+    "T_Rock_CornerOut_H48_C": {
+      "modelId": "140391250431633",
+      "geometryHash": "caefa47d2138b80b",
+      "glbHash": "e884ff4e0e2eb792",
+      "tris": 1586,
+      "operation": "5b4d595f-e212-42b5-849f-f00274af7324",
+      "uploadedAt": "2026-12-13T17:03:04Z",
+      "file": "assets/kit/meshes/T_Rock_CornerOut_H48_C.glb",
+      "parts": [
+        {
+          "name": "T_Rock_CornerOut_H48_C",
+          "meshId": "126524437412153",
+          "textureId": null
+        }
+      ]
+    },
+    "T_Rock_CornerOut_H8_B": {
+      "modelId": "95088568626695",
+      "geometryHash": "c3c279edeadacd60",
+      "glbHash": "21471868040e7548",
+      "tris": 656,
+      "operation": "c44a41d0-6fb2-42d3-8f7d-7b9a154a1ab3",
+      "uploadedAt": "2026-12-13T17:03:15Z",
+      "file": "assets/kit/meshes/T_Rock_CornerOut_H8_B.glb",
+      "parts": [
+        {
+          "name": "T_Rock_CornerOut_H8_B",
+          "meshId": "135378261530735",
+          "textureId": null
+        }
+      ]
+    },
+    "T_Rock_Fragment_M_A": {
+      "modelId": "95088568626695",
+      "geometryHash": "7c768ce31da898f5",
+      "glbHash": "e7ea762ab3e604ec",
+      "tris": 800,
+      "operation": "c44a41d0-6fb2-42d3-8f7d-7b9a154a1ab3",
+      "uploadedAt": "2026-12-13T17:03:13Z",
+      "file": "assets/kit/meshes/T_Rock_Fragment_M_A.glb",
+      "parts": [
+        {
+          "name": "T_Rock_Fragment_M_A",
+          "meshId": "140457197758897",
+          "textureId": null
+        }
+      ]
+    },
+    "T_Rock_Fragment_M_B": {
+      "modelId": "95088568626695",
+      "geometryHash": "3ac5dcb3a435b548",
+      "glbHash": "8827f33e612fa3b7",
+      "tris": 822,
+      "operation": "c44a41d0-6fb2-42d3-8f7d-7b9a154a1ab3",
+      "uploadedAt": "2026-12-13T17:03:13Z",
+      "file": "assets/kit/meshes/T_Rock_Fragment_M_B.glb",
+      "parts": [
+        {
+          "name": "T_Rock_Fragment_M_B",
+          "meshId": "126742864198120",
+          "textureId": null
+        }
+      ]
+    },
+    "T_Rock_Fragment_S_B": {
+      "modelId": "99015554082739",
+      "geometryHash": "4ad3f6464a053664",
+      "glbHash": "febda7a5b5d185af",
+      "tris": 272,
+      "operation": "54fed5b5-4bef-4810-9c6d-71bb2bd74c51",
+      "uploadedAt": "2026-12-13T17:03:25Z",
+      "file": "assets/kit/meshes/T_Rock_Fragment_S_B.glb",
+      "parts": [
+        {
+          "name": "T_Rock_Fragment_S_B",
+          "meshId": "79266856388987",
+          "textureId": null
+        }
+      ]
+    },
+    "T_Rock_HangRoots_A": {
+      "modelId": "99015554082739",
+      "geometryHash": "fd365a61c10c0ffe",
+      "glbHash": "06c743e404d838d8",
+      "tris": 346,
+      "operation": "54fed5b5-4bef-4810-9c6d-71bb2bd74c51",
+      "uploadedAt": "2026-12-13T17:03:24Z",
+      "file": "assets/kit/meshes/T_Rock_HangRoots_A.glb",
+      "parts": [
+        {
+          "name": "T_Rock_HangRoots_A",
+          "meshId": "72714200440899",
+          "textureId": null
+        }
+      ]
+    },
+    "T_Rock_HangRoots_B": {
+      "modelId": "95088568626695",
+      "geometryHash": "31f50c22cfdf7e60",
+      "glbHash": "d609890584d40708",
+      "tris": 476,
+      "operation": "c44a41d0-6fb2-42d3-8f7d-7b9a154a1ab3",
+      "uploadedAt": "2026-12-13T17:03:19Z",
+      "file": "assets/kit/meshes/T_Rock_HangRoots_B.glb",
+      "parts": [
+        {
+          "name": "T_Rock_HangRoots_B",
+          "meshId": "133987550558648",
+          "textureId": null
+        }
+      ]
+    },
+    "T_Rock_LipOut_A": {
+      "modelId": "95088568626695",
+      "geometryHash": "618c33f098344296",
+      "glbHash": "4f6fcfd8d858b21c",
+      "tris": 764,
+      "operation": "c44a41d0-6fb2-42d3-8f7d-7b9a154a1ab3",
+      "uploadedAt": "2026-12-13T17:03:14Z",
+      "file": "assets/kit/meshes/T_Rock_LipOut_A.glb",
+      "parts": [
+        {
+          "name": "T_Rock_LipOut_A",
+          "meshId": "105445187895358",
+          "textureId": null
+        }
+      ]
+    },
+    "T_Rock_LipOut_B": {
+      "modelId": "95088568626695",
+      "geometryHash": "4318c2ad607f2efb",
+      "glbHash": "0cdc6bd91e592255",
+      "tris": 710,
+      "operation": "c44a41d0-6fb2-42d3-8f7d-7b9a154a1ab3",
+      "uploadedAt": "2026-12-13T17:03:15Z",
+      "file": "assets/kit/meshes/T_Rock_LipOut_B.glb",
+      "parts": [
+        {
+          "name": "T_Rock_LipOut_B",
+          "meshId": "102868965078757",
+          "textureId": null
+        }
+      ]
+    },
+    "T_Rock_LipOut_C": {
+      "modelId": "95088568626695",
+      "geometryHash": "7d4029d67ba7b8d1",
+      "glbHash": "47b3ec6f0f81dd95",
+      "tris": 728,
+      "operation": "c44a41d0-6fb2-42d3-8f7d-7b9a154a1ab3",
+      "uploadedAt": "2026-12-13T17:03:14Z",
+      "file": "assets/kit/meshes/T_Rock_LipOut_C.glb",
+      "parts": [
+        {
+          "name": "T_Rock_LipOut_C",
+          "meshId": "93687152472158",
+          "textureId": null
+        }
+      ]
+    },
+    "T_Rock_Lip_16_A": {
+      "modelId": "99015554082739",
+      "geometryHash": "df39d4b4d94117f4",
+      "glbHash": "2f10bc01e8099d4c",
+      "tris": 222,
+      "operation": "54fed5b5-4bef-4810-9c6d-71bb2bd74c51",
+      "uploadedAt": "2026-12-13T17:03:26Z",
+      "file": "assets/kit/meshes/T_Rock_Lip_16_A.glb",
+      "parts": [
+        {
+          "name": "T_Rock_Lip_16_A",
+          "meshId": "98764673647007",
+          "textureId": null
+        }
+      ]
+    },
+    "T_Rock_Lip_16_B": {
+      "modelId": "99015554082739",
+      "geometryHash": "e758dd9bac7be1cf",
+      "glbHash": "d2bb4a7b0870523a",
+      "tris": 140,
+      "operation": "54fed5b5-4bef-4810-9c6d-71bb2bd74c51",
+      "uploadedAt": "2026-12-13T17:03:27Z",
+      "file": "assets/kit/meshes/T_Rock_Lip_16_B.glb",
+      "parts": [
+        {
+          "name": "T_Rock_Lip_16_B",
+          "meshId": "76066893230843",
+          "textureId": null
+        }
+      ]
+    },
+    "T_Rock_Lip_16_C": {
+      "modelId": "99015554082739",
+      "geometryHash": "5eab46d70f03fea2",
+      "glbHash": "98cee969e991dcb3",
+      "tris": 148,
+      "operation": "54fed5b5-4bef-4810-9c6d-71bb2bd74c51",
+      "uploadedAt": "2026-12-13T17:03:27Z",
+      "file": "assets/kit/meshes/T_Rock_Lip_16_C.glb",
+      "parts": [
+        {
+          "name": "T_Rock_Lip_16_C",
+          "meshId": "80914395446290",
+          "textureId": null
+        }
+      ]
+    },
+    "T_Rock_Lip_32_A": {
+      "modelId": "99015554082739",
+      "geometryHash": "a9cb2a537a07f43c",
+      "glbHash": "b84e9fc1b0bd03d9",
+      "tris": 246,
+      "operation": "54fed5b5-4bef-4810-9c6d-71bb2bd74c51",
+      "uploadedAt": "2026-12-13T17:03:25Z",
+      "file": "assets/kit/meshes/T_Rock_Lip_32_A.glb",
+      "parts": [
+        {
+          "name": "T_Rock_Lip_32_A",
+          "meshId": "108356594717418",
+          "textureId": null
+        }
+      ]
+    },
+    "T_Rock_Lip_32_B": {
+      "modelId": "99015554082739",
+      "geometryHash": "50b5e513599657eb",
+      "glbHash": "60c15a14ef234eea",
+      "tris": 290,
+      "operation": "54fed5b5-4bef-4810-9c6d-71bb2bd74c51",
+      "uploadedAt": "2026-12-13T17:03:25Z",
+      "file": "assets/kit/meshes/T_Rock_Lip_32_B.glb",
+      "parts": [
+        {
+          "name": "T_Rock_Lip_32_B",
+          "meshId": "138415289627117",
+          "textureId": null
+        }
+      ]
+    },
+    "T_Rock_Lip_32_C": {
+      "modelId": "99015554082739",
+      "geometryHash": "575328eeb6363fe5",
+      "glbHash": "77c01751104e7fd5",
+      "tris": 316,
+      "operation": "54fed5b5-4bef-4810-9c6d-71bb2bd74c51",
+      "uploadedAt": "2026-12-13T17:03:24Z",
+      "file": "assets/kit/meshes/T_Rock_Lip_32_C.glb",
+      "parts": [
+        {
+          "name": "T_Rock_Lip_32_C",
+          "meshId": "98965676587068",
+          "textureId": null
+        }
+      ]
+    },
+    "T_Rock_Lip_64_A": {
+      "modelId": "95088568626695",
+      "geometryHash": "5ffc37cf640c9408",
+      "glbHash": "0ddd54df506ca155",
+      "tris": 484,
+      "operation": "c44a41d0-6fb2-42d3-8f7d-7b9a154a1ab3",
+      "uploadedAt": "2026-12-13T17:03:19Z",
+      "file": "assets/kit/meshes/T_Rock_Lip_64_A.glb",
+      "parts": [
+        {
+          "name": "T_Rock_Lip_64_A",
+          "meshId": "93185833227858",
+          "textureId": null
+        }
+      ]
+    },
+    "T_Rock_Lip_64_B": {
+      "modelId": "95088568626695",
+      "geometryHash": "8c40a79cf9202305",
+      "glbHash": "843353f9e365561c",
+      "tris": 536,
+      "operation": "c44a41d0-6fb2-42d3-8f7d-7b9a154a1ab3",
+      "uploadedAt": "2026-12-13T17:03:18Z",
+      "file": "assets/kit/meshes/T_Rock_Lip_64_B.glb",
+      "parts": [
+        {
+          "name": "T_Rock_Lip_64_B",
+          "meshId": "83658104145542",
+          "textureId": null
+        }
+      ]
+    },
+    "T_Rock_Lip_64_C": {
+      "modelId": "95088568626695",
+      "geometryHash": "194a844ef38d6baf",
+      "glbHash": "8a5c44f3087c3c23",
+      "tris": 456,
+      "operation": "c44a41d0-6fb2-42d3-8f7d-7b9a154a1ab3",
+      "uploadedAt": "2026-12-13T17:03:20Z",
+      "file": "assets/kit/meshes/T_Rock_Lip_64_C.glb",
+      "parts": [
+        {
+          "name": "T_Rock_Lip_64_C",
+          "meshId": "98709083053490",
+          "textureId": null
+        }
+      ]
+    },
+    "T_Rock_Lip_8_A": {
+      "modelId": "99015554082739",
+      "geometryHash": "064233154e6cc2da",
+      "glbHash": "0f5c96a8456f537d",
+      "tris": 118,
+      "operation": "54fed5b5-4bef-4810-9c6d-71bb2bd74c51",
+      "uploadedAt": "2026-12-13T17:03:27Z",
+      "file": "assets/kit/meshes/T_Rock_Lip_8_A.glb",
+      "parts": [
+        {
+          "name": "T_Rock_Lip_8_A",
+          "meshId": "115682214186033",
+          "textureId": null
+        }
+      ]
+    },
+    "T_Rock_Lip_8_B": {
+      "modelId": "99015554082739",
+      "geometryHash": "a76e66b9eed4f162",
+      "glbHash": "3f8196a2de3b9cb3",
+      "tris": 130,
+      "operation": "54fed5b5-4bef-4810-9c6d-71bb2bd74c51",
+      "uploadedAt": "2026-12-13T17:03:27Z",
+      "file": "assets/kit/meshes/T_Rock_Lip_8_B.glb",
+      "parts": [
+        {
+          "name": "T_Rock_Lip_8_B",
+          "meshId": "85610210284797",
+          "textureId": null
+        }
+      ]
+    },
+    "T_Rock_Lip_8_C": {
+      "modelId": "99015554082739",
+      "geometryHash": "3c6963964ee6aea7",
+      "glbHash": "b1cdbcf173755373",
+      "tris": 128,
+      "operation": "54fed5b5-4bef-4810-9c6d-71bb2bd74c51",
+      "uploadedAt": "2026-12-13T17:03:27Z",
+      "file": "assets/kit/meshes/T_Rock_Lip_8_C.glb",
+      "parts": [
+        {
+          "name": "T_Rock_Lip_8_C",
+          "meshId": "78473706706413",
+          "textureId": null
+        }
+      ]
+    },
+    "T_Rock_Mass_L_A": {
+      "modelId": "140391250431633",
+      "geometryHash": "d7efcf6bef2fb575",
+      "glbHash": "e260df330d792dbc",
+      "tris": 5598,
+      "operation": "5b4d595f-e212-42b5-849f-f00274af7324",
+      "uploadedAt": "2026-12-13T17:03:01Z",
+      "file": "assets/kit/meshes/T_Rock_Mass_L_A.glb",
+      "parts": [
+        {
+          "name": "T_Rock_Mass_L_A",
+          "meshId": "135606268597322",
+          "textureId": null
+        }
+      ]
+    },
+    "T_Rock_Mass_M_B": {
+      "modelId": "140391250431633",
+      "geometryHash": "2d8add769fd95464",
+      "glbHash": "1e1230cc30652398",
+      "tris": 3338,
+      "operation": "5b4d595f-e212-42b5-849f-f00274af7324",
+      "uploadedAt": "2026-12-13T17:03:02Z",
+      "file": "assets/kit/meshes/T_Rock_Mass_M_B.glb",
+      "parts": [
+        {
+          "name": "T_Rock_Mass_M_B",
+          "meshId": "103727376443042",
+          "textureId": null
+        }
+      ]
+    },
+    "T_Rock_Mass_M_C": {
+      "modelId": "140391250431633",
+      "geometryHash": "6bfe162aedf9b823",
+      "glbHash": "15ae6ca71ba76cbf",
+      "tris": 3144,
+      "operation": "5b4d595f-e212-42b5-849f-f00274af7324",
+      "uploadedAt": "2026-12-13T17:03:02Z",
+      "file": "assets/kit/meshes/T_Rock_Mass_M_C.glb",
+      "parts": [
+        {
+          "name": "T_Rock_Mass_M_C",
+          "meshId": "121201224620186",
+          "textureId": null
+        }
+      ]
+    },
+    "T_Rock_MassifTop_64_A": {
+      "modelId": "140391250431633",
+      "geometryHash": "e3d89e05bbdef350",
+      "glbHash": "60729336352cd63f",
+      "tris": 1108,
+      "operation": "5b4d595f-e212-42b5-849f-f00274af7324",
+      "uploadedAt": "2026-12-13T17:03:07Z",
+      "file": "assets/kit/meshes/T_Rock_MassifTop_64_A.glb",
+      "parts": [
+        {
+          "name": "T_Rock_MassifTop_64_A",
+          "meshId": "80407498984558",
+          "textureId": null
+        }
+      ]
+    },
+    "T_Rock_MassifTop_64_B": {
+      "modelId": "140391250431633",
+      "geometryHash": "63f5a4e88c2445b6",
+      "glbHash": "cbceeba0c85c4147",
+      "tris": 1184,
+      "operation": "5b4d595f-e212-42b5-849f-f00274af7324",
+      "uploadedAt": "2026-12-13T17:03:06Z",
+      "file": "assets/kit/meshes/T_Rock_MassifTop_64_B.glb",
+      "parts": [
+        {
+          "name": "T_Rock_MassifTop_64_B",
+          "meshId": "76432112943151",
+          "textureId": null
+        }
+      ]
+    },
+    "T_Rock_Pinnacle_L_B": {
+      "modelId": "140391250431633",
+      "geometryHash": "842f3fd573600772",
+      "glbHash": "6ff0f92d6481b6db",
+      "tris": 2234,
+      "operation": "5b4d595f-e212-42b5-849f-f00274af7324",
+      "uploadedAt": "2026-12-13T17:03:03Z",
+      "file": "assets/kit/meshes/T_Rock_Pinnacle_L_B.glb",
+      "parts": [
+        {
+          "name": "T_Rock_Pinnacle_L_B",
+          "meshId": "91998349898309",
+          "textureId": null
+        }
+      ]
+    },
+    "T_Rock_Pinnacle_L_C": {
+      "modelId": "140391250431633",
+      "geometryHash": "3e56b0145b8c963b",
+      "glbHash": "b32576761ee0778d",
+      "tris": 2310,
+      "operation": "5b4d595f-e212-42b5-849f-f00274af7324",
+      "uploadedAt": "2026-12-13T17:03:02Z",
+      "file": "assets/kit/meshes/T_Rock_Pinnacle_L_C.glb",
+      "parts": [
+        {
+          "name": "T_Rock_Pinnacle_L_C",
+          "meshId": "114029354560105",
+          "textureId": null
+        }
+      ]
+    },
+    "T_Rock_Pinnacle_XL_A": {
+      "modelId": "140391250431633",
+      "geometryHash": "97dc03f25e1961c0",
+      "glbHash": "c9456d8a1e67c3e1",
+      "tris": 4464,
+      "operation": "5b4d595f-e212-42b5-849f-f00274af7324",
+      "uploadedAt": "2026-12-13T17:03:01Z",
+      "file": "assets/kit/meshes/T_Rock_Pinnacle_XL_A.glb",
+      "parts": [
+        {
+          "name": "T_Rock_Pinnacle_XL_A",
+          "meshId": "128484574947787",
+          "textureId": null
+        }
+      ]
+    },
+    "T_Rock_Stalactites_M_A": {
+      "modelId": "140391250431633",
+      "geometryHash": "871b03da8987c449",
+      "glbHash": "dfe2c9fb46361073",
+      "tris": 1524,
+      "operation": "5b4d595f-e212-42b5-849f-f00274af7324",
+      "uploadedAt": "2026-12-13T17:03:04Z",
+      "file": "assets/kit/meshes/T_Rock_Stalactites_M_A.glb",
+      "parts": [
+        {
+          "name": "T_Rock_Stalactites_M_A",
+          "meshId": "120125284039385",
+          "textureId": null
+        }
+      ]
+    },
+    "T_Rock_Stalactites_M_C": {
+      "modelId": "140391250431633",
+      "geometryHash": "cb3f7f110f4d3972",
+      "glbHash": "8da37aa50e0faac7",
+      "tris": 1502,
+      "operation": "5b4d595f-e212-42b5-849f-f00274af7324",
+      "uploadedAt": "2026-12-13T17:03:05Z",
+      "file": "assets/kit/meshes/T_Rock_Stalactites_M_C.glb",
+      "parts": [
+        {
+          "name": "T_Rock_Stalactites_M_C",
+          "meshId": "116759161770924",
+          "textureId": null
+        }
+      ]
+    },
+    "T_Rock_Stalactites_S_A": {
+      "modelId": "99015554082739",
+      "geometryHash": "f59bfd89f2b9c4dd",
+      "glbHash": "208706cdea8fa0f6",
+      "tris": 362,
+      "operation": "54fed5b5-4bef-4810-9c6d-71bb2bd74c51",
+      "uploadedAt": "2026-12-13T17:03:23Z",
+      "file": "assets/kit/meshes/T_Rock_Stalactites_S_A.glb",
+      "parts": [
+        {
+          "name": "T_Rock_Stalactites_S_A",
+          "meshId": "70812167007344",
+          "textureId": null
+        }
+      ]
+    },
+    "T_Rock_UnderHangRoots_A": {
+      "modelId": "95088568626695",
+      "geometryHash": "e589e1d41eb81377",
+      "glbHash": "9054f4ba34368d82",
+      "tris": 574,
+      "operation": "c44a41d0-6fb2-42d3-8f7d-7b9a154a1ab3",
+      "uploadedAt": "2026-12-13T17:03:17Z",
+      "file": "assets/kit/meshes/T_Rock_UnderHangRoots_A.glb",
+      "parts": [
+        {
+          "name": "T_Rock_UnderHangRoots_A",
+          "meshId": "119470577907281",
+          "textureId": null
+        }
+      ]
+    },
+    "T_Rock_UnderHangRoots_B": {
+      "modelId": "95088568626695",
+      "geometryHash": "e17fe554afdfa1db",
+      "glbHash": "29c6262317710483",
+      "tris": 864,
+      "operation": "c44a41d0-6fb2-42d3-8f7d-7b9a154a1ab3",
+      "uploadedAt": "2026-12-13T17:03:12Z",
+      "file": "assets/kit/meshes/T_Rock_UnderHangRoots_B.glb",
+      "parts": [
+        {
+          "name": "T_Rock_UnderHangRoots_B",
+          "meshId": "130354924090744",
+          "textureId": null
+        }
+      ]
+    },
+    "T_Rock_UnderRimOut_H48_A": {
+      "modelId": "140391250431633",
+      "geometryHash": "c4f8f19781dee387",
+      "glbHash": "e24956ba3eada954",
+      "tris": 1030,
+      "operation": "5b4d595f-e212-42b5-849f-f00274af7324",
+      "uploadedAt": "2026-12-13T17:03:07Z",
+      "file": "assets/kit/meshes/T_Rock_UnderRimOut_H48_A.glb",
+      "parts": [
+        {
+          "name": "T_Rock_UnderRimOut_H48_A",
+          "meshId": "81171174379337",
+          "textureId": null
+        }
+      ]
+    },
+    "T_Rock_UnderRimOut_H72_A": {
+      "modelId": "140391250431633",
+      "geometryHash": "933b88c76405ad4a",
+      "glbHash": "c32c3b22b6b514f5",
+      "tris": 902,
+      "operation": "5b4d595f-e212-42b5-849f-f00274af7324",
+      "uploadedAt": "2026-12-13T17:03:09Z",
+      "file": "assets/kit/meshes/T_Rock_UnderRimOut_H72_A.glb",
+      "parts": [
+        {
+          "name": "T_Rock_UnderRimOut_H72_A",
+          "meshId": "140010312434321",
+          "textureId": null
+        }
+      ]
+    },
+    "T_Rock_UnderRimOut_H96_C": {
+      "modelId": "140391250431633",
+      "geometryHash": "0c131891c7fd9775",
+      "glbHash": "4c4d3505ac16825b",
+      "tris": 1070,
+      "operation": "5b4d595f-e212-42b5-849f-f00274af7324",
+      "uploadedAt": "2026-12-13T17:03:07Z",
+      "file": "assets/kit/meshes/T_Rock_UnderRimOut_H96_C.glb",
+      "parts": [
+        {
+          "name": "T_Rock_UnderRimOut_H96_C",
+          "meshId": "102996285129350",
+          "textureId": null
+        }
+      ]
+    },
+    "T_Rock_UnderRim_64_H48_A": {
+      "modelId": "95088568626695",
+      "geometryHash": "54b41159958bd78f",
+      "glbHash": "14729863537f6b02",
+      "tris": 794,
+      "operation": "c44a41d0-6fb2-42d3-8f7d-7b9a154a1ab3",
+      "uploadedAt": "2026-12-13T17:03:13Z",
+      "file": "assets/kit/meshes/T_Rock_UnderRim_64_H48_A.glb",
+      "parts": [
+        {
+          "name": "T_Rock_UnderRim_64_H48_A",
+          "meshId": "106642865679476",
+          "textureId": null
+        }
+      ]
+    },
+    "T_Rock_UnderRim_64_H48_B": {
+      "modelId": "95088568626695",
+      "geometryHash": "74e13234d6979e6b",
+      "glbHash": "e5d893766d3fd7a9",
+      "tris": 606,
+      "operation": "c44a41d0-6fb2-42d3-8f7d-7b9a154a1ab3",
+      "uploadedAt": "2026-12-13T17:03:16Z",
+      "file": "assets/kit/meshes/T_Rock_UnderRim_64_H48_B.glb",
+      "parts": [
+        {
+          "name": "T_Rock_UnderRim_64_H48_B",
+          "meshId": "80592296157611",
+          "textureId": null
+        }
+      ]
+    },
+    "T_Rock_UnderRim_64_H48_C": {
+      "modelId": "95088568626695",
+      "geometryHash": "ea41cbc06b51e856",
+      "glbHash": "be8cb05092ce9471",
+      "tris": 786,
+      "operation": "c44a41d0-6fb2-42d3-8f7d-7b9a154a1ab3",
+      "uploadedAt": "2026-12-13T17:03:14Z",
+      "file": "assets/kit/meshes/T_Rock_UnderRim_64_H48_C.glb",
+      "parts": [
+        {
+          "name": "T_Rock_UnderRim_64_H48_C",
+          "meshId": "84898371658258",
+          "textureId": null
+        }
+      ]
+    },
+    "T_Rock_UnderRim_64_H72_A": {
+      "modelId": "140391250431633",
+      "geometryHash": "0ff99e25ed844fdc",
+      "glbHash": "07aa5da3ce389329",
+      "tris": 1108,
+      "operation": "5b4d595f-e212-42b5-849f-f00274af7324",
+      "uploadedAt": "2026-12-13T17:03:07Z",
+      "file": "assets/kit/meshes/T_Rock_UnderRim_64_H72_A.glb",
+      "parts": [
+        {
+          "name": "T_Rock_UnderRim_64_H72_A",
+          "meshId": "88172160941936",
+          "textureId": null
+        }
+      ]
+    },
+    "T_Rock_UnderRim_64_H72_B": {
+      "modelId": "95088568626695",
+      "geometryHash": "c34e959294803cad",
+      "glbHash": "0f32d50b7d7a82b0",
+      "tris": 734,
+      "operation": "c44a41d0-6fb2-42d3-8f7d-7b9a154a1ab3",
+      "uploadedAt": "2026-12-13T17:03:14Z",
+      "file": "assets/kit/meshes/T_Rock_UnderRim_64_H72_B.glb",
+      "parts": [
+        {
+          "name": "T_Rock_UnderRim_64_H72_B",
+          "meshId": "97864345877924",
+          "textureId": null
+        }
+      ]
+    },
+    "T_Rock_UnderRim_64_H72_C": {
+      "modelId": "140391250431633",
+      "geometryHash": "b1cd41dcf6eaa258",
+      "glbHash": "2a02f9b0450f3828",
+      "tris": 934,
+      "operation": "5b4d595f-e212-42b5-849f-f00274af7324",
+      "uploadedAt": "2026-12-13T17:03:08Z",
+      "file": "assets/kit/meshes/T_Rock_UnderRim_64_H72_C.glb",
+      "parts": [
+        {
+          "name": "T_Rock_UnderRim_64_H72_C",
+          "meshId": "83732137440645",
+          "textureId": null
+        }
+      ]
+    },
+    "T_Rock_UnderRim_64_H96_A": {
+      "modelId": "140391250431633",
+      "geometryHash": "caecbd5e269bdff9",
+      "glbHash": "40571f87645898c7",
+      "tris": 1210,
+      "operation": "5b4d595f-e212-42b5-849f-f00274af7324",
+      "uploadedAt": "2026-12-13T17:03:06Z",
+      "file": "assets/kit/meshes/T_Rock_UnderRim_64_H96_A.glb",
+      "parts": [
+        {
+          "name": "T_Rock_UnderRim_64_H96_A",
+          "meshId": "100249375363217",
+          "textureId": null
+        }
+      ]
+    },
+    "T_Rock_UnderRim_64_H96_B": {
+      "modelId": "140391250431633",
+      "geometryHash": "cf5a355521e6573e",
+      "glbHash": "197ace5b05fd0c26",
+      "tris": 948,
+      "operation": "5b4d595f-e212-42b5-849f-f00274af7324",
+      "uploadedAt": "2026-12-13T17:03:08Z",
+      "file": "assets/kit/meshes/T_Rock_UnderRim_64_H96_B.glb",
+      "parts": [
+        {
+          "name": "T_Rock_UnderRim_64_H96_B",
+          "meshId": "132586934328203",
+          "textureId": null
+        }
+      ]
+    },
+    "T_Rock_UnderRim_64_H96_C": {
+      "modelId": "140391250431633",
+      "geometryHash": "ded6a0bf9babffd6",
+      "glbHash": "f2ca20f3873ba061",
+      "tris": 1228,
+      "operation": "5b4d595f-e212-42b5-849f-f00274af7324",
+      "uploadedAt": "2026-12-13T17:03:06Z",
+      "file": "assets/kit/meshes/T_Rock_UnderRim_64_H96_C.glb",
+      "parts": [
+        {
+          "name": "T_Rock_UnderRim_64_H96_C",
+          "meshId": "136149878138652",
+          "textureId": null
+        }
+      ]
+    },
     "T_Stream_Straight_A": {
       "modelId": "74831870821396",
       "geometryHash": "4819f77f13bc6531",
@@ -28817,83 +30616,83 @@
       "file": "assets/kit/textures/atlas__meadow.png"
     },
     "meadow_a": {
-      "imageId": "86543007477467",
-      "atlasHash": "85e236a0d625ac6f",
-      "slots": 166,
-      "operation": "pack:Meadow_007",
-      "uploadedAt": "2026-12-11T22:37:52Z",
+      "imageId": "102699296994088",
+      "atlasHash": "c253a045ddd38a13",
+      "slots": 167,
+      "operation": "pack:R4Meadow_003",
+      "uploadedAt": "2026-12-13T17:03:28Z",
       "file": "assets/kit/textures/atlas__meadow_a.png"
     },
     "meadow_ab": {
-      "imageId": "83349347148363",
-      "atlasHash": "21fd84e362416f15",
-      "slots": 166,
-      "operation": "pack:Meadow_007",
-      "uploadedAt": "2026-12-11T22:37:52Z",
+      "imageId": "84283613702327",
+      "atlasHash": "68ed6e747e41701a",
+      "slots": 167,
+      "operation": "pack:R4Meadow_003",
+      "uploadedAt": "2026-12-13T17:03:28Z",
       "file": "assets/kit/textures/atlas__meadow_ab.png"
     },
     "meadow_b": {
-      "imageId": "78021968654069",
-      "atlasHash": "a7d6d0b4ac2902a0",
-      "slots": 166,
-      "operation": "pack:Meadow_007",
-      "uploadedAt": "2026-12-11T22:37:52Z",
+      "imageId": "118147871694729",
+      "atlasHash": "dee0e67371674758",
+      "slots": 167,
+      "operation": "pack:R4Meadow_003",
+      "uploadedAt": "2026-12-13T17:03:28Z",
       "file": "assets/kit/textures/atlas__meadow_b.png"
     },
     "meadow_bb": {
-      "imageId": "106246302567597",
-      "atlasHash": "5ac6b23148c170bb",
-      "slots": 166,
-      "operation": "pack:Meadow_007",
-      "uploadedAt": "2026-12-11T22:37:52Z",
+      "imageId": "75402679632709",
+      "atlasHash": "3ce3a891992abc72",
+      "slots": 167,
+      "operation": "pack:R4Meadow_003",
+      "uploadedAt": "2026-12-13T17:03:28Z",
       "file": "assets/kit/textures/atlas__meadow_bb.png"
     },
     "meadow_c": {
-      "imageId": "114526909507136",
-      "atlasHash": "a0da2b5e23a4229e",
-      "slots": 166,
-      "operation": "pack:Meadow_007",
-      "uploadedAt": "2026-12-11T22:37:53Z",
+      "imageId": "109206244157780",
+      "atlasHash": "ba9f2931681e5b20",
+      "slots": 167,
+      "operation": "pack:R4Meadow_003",
+      "uploadedAt": "2026-12-13T17:03:29Z",
       "file": "assets/kit/textures/atlas__meadow_c.png"
     },
     "meadow_cb": {
-      "imageId": "77065895377339",
-      "atlasHash": "a366ecc97c9730b0",
-      "slots": 166,
-      "operation": "pack:Meadow_007",
-      "uploadedAt": "2026-12-11T22:37:52Z",
+      "imageId": "87373338974712",
+      "atlasHash": "5d21aa8ceb94b6ee",
+      "slots": 167,
+      "operation": "pack:R4Meadow_003",
+      "uploadedAt": "2026-12-13T17:03:28Z",
       "file": "assets/kit/textures/atlas__meadow_cb.png"
     },
     "meadow_d": {
-      "imageId": "93017768241851",
-      "atlasHash": "cd4b06e988082a09",
-      "slots": 166,
-      "operation": "pack:Meadow_007",
-      "uploadedAt": "2026-12-11T22:37:52Z",
+      "imageId": "105171762601578",
+      "atlasHash": "deb8e15d62365730",
+      "slots": 167,
+      "operation": "pack:R4Meadow_003",
+      "uploadedAt": "2026-12-13T17:03:28Z",
       "file": "assets/kit/textures/atlas__meadow_d.png"
     },
     "meadow_db": {
-      "imageId": "80456033795821",
-      "atlasHash": "6dede4ada30f9f40",
-      "slots": 166,
-      "operation": "pack:Meadow_007",
-      "uploadedAt": "2026-12-11T22:37:52Z",
+      "imageId": "89979074679478",
+      "atlasHash": "ddd134291b30dc52",
+      "slots": 167,
+      "operation": "pack:R4Meadow_003",
+      "uploadedAt": "2026-12-13T17:03:28Z",
       "file": "assets/kit/textures/atlas__meadow_db.png"
     },
     "meadow_e": {
-      "imageId": "131560745144479",
-      "atlasHash": "0c0b74ab939e88ec",
-      "slots": 166,
-      "operation": "pack:Meadow_007",
-      "uploadedAt": "2026-12-11T22:37:52Z",
+      "imageId": "85921110182997",
+      "atlasHash": "839b85803fd1aa20",
+      "slots": 167,
+      "operation": "pack:R4Meadow_003",
+      "uploadedAt": "2026-12-13T17:03:28Z",
       "file": "assets/kit/textures/atlas__meadow_e.png"
     },
     "meadow_eb": {
-      "imageId": "106535750040601",
-      "atlasHash": "5312129963da2134",
-      "slots": 166,
-      "operation": "pack:Meadow_007",
-      "uploadedAt": "2026-12-11T22:37:52Z",
+      "imageId": "83157927448545",
+      "atlasHash": "dfc24d78891d33a7",
+      "slots": 167,
+      "operation": "pack:R4Meadow_003",
+      "uploadedAt": "2026-12-13T17:03:28Z",
       "file": "assets/kit/textures/atlas__meadow_eb.png"
     },
     "storm_a": {
