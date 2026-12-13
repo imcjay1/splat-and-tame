@@ -577,6 +577,9 @@ def crystal_08(spec):
     vista_edge(s, along=0)
     far_chest(s, -48, 50, 90)
     dress(s, [("X_PrismPillar_B", -44, -34), ("X_PrismPillar_C", 44, -34)], force=False, solid=True)
+    # bridges4: the ice bridge the notes promised, plateau to plateau (+8) over the gully
+    from .candy import stage_bridge
+    stage_bridge(s, "X_GlassBridge_32_A", 0, -26, 8, "glass bridge over the gully")
     clusters(s, [(-36, 40), (40, 40)], mid=CRY_M[:1])
     return finish(s, groves=(3, PINE_M, BUSH + CRY_S), small=FLOWER[:1], n_small=2)
 

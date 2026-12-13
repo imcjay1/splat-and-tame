@@ -9,14 +9,13 @@
   "tier": "S",
   "texture": "unique",
   "textureReason": "area atlas costs over 1.5x the triangles",
-  "sharedTris": 1478,
+  "sharedTris": 1012,
   "tags": [
     "decor",
     "bridge",
-    "walkable",
-    "solid"
+    "deck"
   ],
-  "solid": true,
+  "solid": false,
   "island": "any",
   "palettes": [
     "meadow_a",
@@ -28,44 +27,43 @@
   ],
   "voxelSize": 0.5,
   "voxels": [
+    32,
     16,
-    14,
-    32
+    28
   ],
   "span": 32,
   "footprintStuds": [
+    16.0,
     8.0,
-    7.0,
-    16.0
+    14.0
   ],
   "meshSizeStuds": [
-    8.0,
+    16.0,
     6.0,
-    16.0
+    14.0
   ],
   "pivotOffset": [
     -0.0,
     -3.0,
     -0.0
   ],
-  "groundY": 1.5,
+  "groundY": 2.0,
   "closedSides": [],
-  "tris": 356,
-  "budget": 2000,
+  "tris": 476,
+  "budget": 1200,
   "overBudget": false,
-  "voxelCount": 1140,
+  "voxelCount": 2868,
   "roles": [
     "bark",
     "bark.light",
-    "grass",
-    "soil",
+    "path.shade",
     "trim",
     "wood",
     "wood.light",
     "wood.shade"
   ],
   "atlas": {
-    "width": 256,
+    "width": 512,
     "height": 256,
     "texelsPerVoxel": 4
   },
@@ -74,13 +72,13 @@
       "name": "D_FootBridge_A",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 356,
+      "tris": 476,
       "transparency": 0.0,
       "role": null,
       "size": [
-        8.0,
+        16.0,
         6.0,
-        16.0
+        14.0
       ],
       "centre": [
         0.0,
@@ -90,34 +88,26 @@
       "colour": null
     }
   ],
-  "collision": [
-    {
-      "c": [
-        0.0,
-        0.75,
-        0.0
-      ],
-      "s": [
-        8.0,
-        1.5,
-        16.0
-      ]
-    }
-  ],
-  "collisionMode": "kit",
+  "collision": [],
+  "collisionMode": "layout",
   "collisionLimit": 12,
-  "geometryHash": "f45510c4148657e8",
-  "glbHash": "0b307b60d9a408a4",
+  "geometryHash": "d73577a480adbbda",
+  "glbHash": "a43b29c5ea4156a9",
   "textureHash": {
-    "meadow_a": "ef7c480a8e0bc48e",
-    "candy_a": "e093c76a77a4314a",
-    "crystal_a": "1d3de2b65662d1eb",
-    "storm_a": "7e94322a28d26411",
-    "hub": "db0f0cae9aa32be0",
-    "meadow_ab": "8b6efb0ec7e639e1"
+    "meadow_a": "86f4ddd1adcac7a3",
+    "candy_a": "da94e0d0f6a38be2",
+    "crystal_a": "6f3880c19a1ff12f",
+    "storm_a": "f744e8da14cdd43c",
+    "hub": "1189f1ff3af7194e",
+    "meadow_ab": "86f4ddd1adcac7a3"
   },
   "spec": {},
-  "sockets": null,
+  "sockets": {
+    "deckTopStuds": 2,
+    "lengthStuds": 16,
+    "widthStuds": 14,
+    "walkStuds": 12
+  },
   "files": {
     "glb": "assets/kit/meshes/D_FootBridge_A.glb",
     "texture:meadow_a": "assets/kit/textures/D_FootBridge_A__meadow_a.png",
@@ -128,9 +118,9 @@
     "texture:meadow_ab": "assets/kit/textures/D_FootBridge_A__meadow_ab.png"
   },
   "timings": {
-    "build": 0.001,
-    "mesh": 0.003,
-    "bake": 0.069,
+    "build": 0.08,
+    "mesh": 0.024,
+    "bake": 0.406,
     "render": 0.0
   },
   "roblox": {

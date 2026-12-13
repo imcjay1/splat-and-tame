@@ -1128,9 +1128,9 @@ class Stage:
             dx, dz = EDGES[e]
             b = ({"c": [dx * 64.5, 6, 0], "s": [1, 12, 128], "edge": e} if dx else
                  {"c": [0, 6, dz * 64.5], "s": [128, 12, 1], "edge": e})
-            # the Puff Bridge lands on this rim: a 12-stud opening centred on it (validate_layout entry-clear)
+            # the Puff Bridge lands on this rim: an opening as wide as its 16-stud gate mouth (bridges4), centred on it
             if bl and ((dx and abs(bl[0] - dx * 64) <= 2) or (dz and abs(bl[2] - dz * 64) <= 2)):
-                b["gap"] = {"z": [bl[2] - 6, bl[2] + 6]} if dx else {"x": [bl[0] - 6, bl[0] + 6]}
+                b["gap"] = {"z": [bl[2] - 8, bl[2] + 8]} if dx else {"x": [bl[0] - 8, bl[0] + 8]}
             fb.append(b)
         self.func["fallBarriers"] = fb
         self.func["spawnZones"] = spawn or [{"p": [0, 0, 0], "size": [96, 12, 96]}]

@@ -707,14 +707,19 @@
   {
    "kit": "D_FootBridge_A",
    "p": [
-    -56.0,
-    0.0,
-    -24.0
+    -55.92,
+    -4.04,
+    -23.97
    ],
-   "yaw": 90,
+   "yaw": 0,
    "solid": false,
    "class": "detail",
-   "note": "over the brook outlet"
+   "note": "over the brook outlet; bridges4: 12 walkable, deck flush with the walk (art only)",
+   "nudge": [
+    0.08,
+    -0.04,
+    0.03
+   ]
   },
   {
    "kit": "T_Waterfall_8x32_C",
@@ -1622,6 +1627,48 @@
     128.0
    ],
    "note": "wall E"
+  },
+  {
+   "tag": "ground",
+   "c": [
+    -56.0,
+    -3,
+    -24.0
+   ],
+   "s": [
+    16,
+    2,
+    12
+   ],
+   "note": "footbridge deck (bridges4)"
+  },
+  {
+   "tag": "prop",
+   "c": [
+    -56.0,
+    0.5,
+    -30.75
+   ],
+   "s": [
+    16,
+    5,
+    1.5
+   ],
+   "note": "footbridge rail (bridges4)"
+  },
+  {
+   "tag": "prop",
+   "c": [
+    -56.0,
+    0.5,
+    -17.25
+   ],
+   "s": [
+    16,
+    5,
+    1.5
+   ],
+   "note": "footbridge rail (bridges4)"
   }
  ],
  "functional": {
@@ -1709,6 +1756,22 @@
      12,
      28
     ]
+   }
+  ],
+  "bridges": [
+   {
+    "from": [
+     -64.0,
+     -2,
+     -24.0
+    ],
+    "to": [
+     -48.0,
+     -2,
+     -24.0
+    ],
+    "width": 12,
+    "kit": "D_FootBridge_A"
    }
   ]
  }

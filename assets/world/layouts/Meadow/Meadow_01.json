@@ -732,16 +732,21 @@
    ]
   },
   {
-   "kit": "G_WelcomeArch_A",
+   "kit": "G_GateArch_Meadow",
    "p": [
-    48.0,
+    47.97,
     0.0,
-    60.0
+    60.03
    ],
    "yaw": 0,
    "solid": true,
    "class": "gate",
-   "role": "gateIn"
+   "role": "gateIn",
+   "nudge": [
+    -0.03,
+    0.0,
+    0.03
+   ]
   },
   {
    "kit": "T_Path_Straight_A",
@@ -2487,8 +2492,8 @@
     "edge": "S",
     "gap": {
      "x": [
-      42,
-      54
+      40,
+      56
      ]
     }
    }

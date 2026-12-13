@@ -538,13 +538,19 @@
   {
    "kit": "D_FootBridge_B",
    "p": [
-    0.0,
-    0.0,
-    40.0
+    0.03,
+    -2.08,
+    40.03
    ],
-   "yaw": 0,
+   "yaw": 90,
    "solid": false,
-   "class": "detail"
+   "class": "detail",
+   "note": "bridges4: 12 walkable, deck flush with the walk (art only)",
+   "nudge": [
+    0.03,
+    -0.08,
+    0.03
+   ]
   },
   {
    "kit": "O_ViewPlatform_A",
@@ -1507,6 +1513,48 @@
     112.0
    ],
    "note": "wall W"
+  },
+  {
+   "tag": "ground",
+   "c": [
+    0.0,
+    -1,
+    40.0
+   ],
+   "s": [
+    12,
+    2,
+    16
+   ],
+   "note": "footbridge deck (bridges4)"
+  },
+  {
+   "tag": "prop",
+   "c": [
+    -6.75,
+    2.5,
+    40.0
+   ],
+   "s": [
+    1.5,
+    5,
+    16
+   ],
+   "note": "footbridge rail (bridges4)"
+  },
+  {
+   "tag": "prop",
+   "c": [
+    6.75,
+    2.5,
+    40.0
+   ],
+   "s": [
+    1.5,
+    5,
+    16
+   ],
+   "note": "footbridge rail (bridges4)"
   }
  ],
  "functional": {
@@ -1582,6 +1630,22 @@
      12,
      64
     ]
+   }
+  ],
+  "bridges": [
+   {
+    "from": [
+     0.0,
+     0,
+     32.0
+    ],
+    "to": [
+     0.0,
+     0,
+     48.0
+    ],
+    "width": 12,
+    "kit": "D_FootBridge_B"
    }
   ]
  }

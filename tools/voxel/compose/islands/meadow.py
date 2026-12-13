@@ -80,6 +80,22 @@ def finish(s: Stage, groves=None, patches=PATCHES, n_patches=3, small=DAISIES, n
 
 
 # ---------------------------------------------------------------------------------------------------------------------
+def footbridge_slabs(s, x, z, deck, axis, ln=16, walk=12):
+    """bridges4 (13 Dec 2026): one flat deck slab and a rail box each side for a D_FootBridge (12 walkable, 16 long)
+    whose deck top is `deck`; functional.bridges feeds validate_layout bridge-deck."""
+    if axis == "z":
+        s.slab([x, deck - 1, z], [walk, 2, ln], "ground", "footbridge deck (bridges4)")
+        for sx in (-1, 1):
+            s.slab([x + sx * (walk / 2 + 0.75), deck + 2.5, z], [1.5, 5, ln], "prop", "footbridge rail (bridges4)")
+        fr, to = [x, deck, z - ln / 2], [x, deck, z + ln / 2]
+    else:
+        s.slab([x, deck - 1, z], [ln, 2, walk], "ground", "footbridge deck (bridges4)")
+        for sz in (-1, 1):
+            s.slab([x, deck + 2.5, z + sz * (walk / 2 + 0.75)], [ln, 5, 1.5], "prop", "footbridge rail (bridges4)")
+        fr, to = [x - ln / 2, deck, z], [x + ln / 2, deck, z]
+    s.func.setdefault("bridges", []).append({"from": fr, "to": to, "width": walk, "kit": "D_FootBridge"})
+
+
 def meadow_01(spec):
     s = Stage(spec, "Meadow_01")
     s.notes = ["Burrow Green: the Puff Bridge lands on the south rim at x = +48. Massif Falls (a double fall) pours off the massif "
@@ -96,7 +112,8 @@ def meadow_01(spec):
     s.wall("E", 75)
     s.falls(-16, 40, -60, 180, 48, wide=True, cls="XL", first_role="setPiece", note="Massif Falls into Burrow Pool")
     s.keep.append((-16, -48, 18))
-    s.add(s.theme["welcome_arch"], 48, 0, 60, 0, solid=True, cls="gate", role="gateIn")
+    # bridges4: the Puff Bridge mouth is 16 studs (x 40 to 56); G_WelcomeArch_A left 8, G_GateArch_Meadow leaves 16
+    s.add("G_GateArch_Meadow", 48, 0, 60, 0, solid=True, cls="gate", role="gateIn")
     s.keep.append((48, 58, 14))
     s.lay_path([(6, 6), (6, 5), (6, 4), (5, 4), (4, 4), (3, 4), (2, 4), (1, 4), (0, 4), (0, 3)], "A", "S", "W")
     s.waypoint(28, 44)
@@ -191,7 +208,9 @@ def meadow_04(spec):
         x, z = s.node_xz(c)
         s.add("T_Path_Straight_B", x, 0, z, 0, cls="path")
         s.rects.append((x - 8, z - 8, x + 8, z + 8))
-    s.add("D_FootBridge_A", -56, 0, -24, 90, cls="detail", note="over the brook outlet")
+    # bridges4: the footbridge runs along X now, 12 walkable, deck flush with the -2 floor, one flat deck slab
+    s.add("D_FootBridge_A", -56, -4, -24, 0, cls="detail", note="over the brook outlet")
+    footbridge_slabs(s, -56, -24, -2, "x")
     s.add("T_Waterfall_8x32_A", -66, -30, -24, 90, cls="border", note="the brook spilling off the west rim")
     s.waypoint(24, 40)
     s.vista("W", along=36, width=32)
@@ -490,7 +509,9 @@ def meadow_14(spec):
         x, z = s.node_xz(c)
         s.add("T_Path_Straight_A", x, 0, z, 0, cls="path")
         s.rects.append((x - 8, z - 8, x + 8, z + 8))
-    s.add("D_FootBridge_B", 0, 0, 40, 0, cls="detail")
+    # bridges4: deck flush with the banks (y 0) across the stream bed (-2), so the walk no longer dips under it
+    s.add("D_FootBridge_B", 0, -2, 40, 90, cls="detail")
+    footbridge_slabs(s, 0, 40, 0, "z")
     s.add("O_ViewPlatform_A", 52, 0, 8, 270, cls="S", note="rim lookout")
     s.waypoint(-36, -40)
     s.vista("E", along=-24, width=36)
