@@ -14,6 +14,8 @@ World.Folders = {
 	PenCreatures = "PenCreatures", -- Workspace.PenCreatures.<userId>: owned creatures shown in pens
 	Stages = "Stages", -- Workspace.Islands.<IslandId>.Stages.<StageId> (Model)
 	Hub = "Hub", -- Workspace.Hub: plaza art, collision, Underside and Functional (portals, egg shop, leaderboard, fountain)
+	WorldLod = "WorldLod", -- ReplicatedStorage.WorldLod.<IslandId> (Model, tag IslandFarLod): island far meshes, kept out of Workspace so Edit mode and the server never draw them (13 Dec 2026)
+	ClientWorldLod = "ClientWorldLod", -- Workspace.ClientWorldLod (Folder, made by the client, never replicated): the far-mesh clones FarLodSwap shows from afar
 }
 
 -- Parts inside each island model
@@ -83,7 +85,7 @@ World.Tags = {
 	SpawnZone = "SpawnZone", -- stage spawn Parts, attribute StageId (WorldService.getStageSpawnZones)
 	GliderPad = "GliderPad", -- attributes StageId, To (StageId it glides to)
 	Summit = "Summit", -- Part on each island summit, attribute Badge (badge key)
-	IslandFarLod = "IslandFarLod", -- Model Islands.<IslandId>.FarLod (Persistent), attribute IslandId; client hides it near the island
+	IslandFarLod = "IslandFarLod", -- Model ReplicatedStorage.WorldLod.<IslandId> (was Islands.<IslandId>.FarLod until 13 Dec 2026), attribute IslandId; the client shows a clone only beyond the hide distance and hides the island's Stages, Shell (not Underside) and Landmark parts locally meanwhile
 	Leaderboard = "Leaderboard", -- Hub model, attribute Board (e.g. "HighestStage")
 	FlockRing = "FlockRing", -- Hub Part, attribute Radius: Golden Flock gathering ring at home
 	AlphaSpot = "AlphaSpot", -- Part, attribute StageId: where a stage Alpha appears

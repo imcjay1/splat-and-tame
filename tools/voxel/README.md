@@ -208,7 +208,7 @@ SmoothPlastic, `variants` holds only the primary palette, `collision` is a flat 
 
 `BuildStages` (Edit mode command tool; header comment lists the calls): `buildStage(id)` rebuilds one stage,
 `buildIsland(island)` every stage plus Shell, Landmark and FarLod, `buildShell`, `buildLandmark`, `buildFarLod`,
-`buildAll`, `buildHub`/`clearHub`, `swapPlaceholders()` after an upload batch, `clearStage`/`clearIsland` (only what
+`migrateFarLod()` (moves an old `Islands.<I>.FarLod` into `ReplicatedStorage.WorldLod`; `buildFarLod` runs it), `buildAll`, `buildHub`/`clearHub`, `swapPlaceholders()` after an upload batch, `clearStage`/`clearIsland` (only what
 it built, attribute `BuiltBy = "BuildStages"`), `setStreaming()`. Output follows `src/Shared/Contracts/World.luau`:
 - `Islands.<Island>.Stages.<StageId>` (attributes StageId, Order, IslandId, Palette): `Art` (quadrant Models NW,
   NE, SW, SE, Atomic; a piece outside the cell goes to the quadrant on its side), `Collision` (merged manifest boxes
@@ -220,7 +220,7 @@ it built, attribute `BuiltBy = "BuildStages"`), `setStreaming()`. Output follows
   `Massif_<col>_<row>` per cell for massif pieces (merged WorldGround collision), and the island's chunks, each built
   like a stage without a StageZone.
 - `Islands.<Island>.Landmark` (Atomic) and `LandmarkFar` (Persistent) from the landmark assembly.
-- `Islands.<Island>.FarLod` (Persistent, tag IslandFarLod, attribute IslandId): see "Island far LOD".
+- `ReplicatedStorage.WorldLod.<Island>` (tag IslandFarLod, attribute IslandId; never in Workspace): see "Island far LOD".
 - `Workspace.Hub` (`buildHub`, from `Kit.Layouts.Hub`; hub-local = world): `Art` quadrants (Atomic), `Collision`
   (collisionSlabs, fall barriers split at the Puff Bridge gap), `Underside` (Persistent) and `Functional`
   (Persistent): `Portals.Portal_<Island>` (arch + `Pad` 10 x 17 x 2 in the passage, tag IslandGate, IslandId: the
@@ -247,11 +247,21 @@ in the island's first palette), so the manifest, `upload.py` (a `--layouts` batc
 like any piece. Re-run it after layout changes. Today: Candy 5,676 tris, Crystal 3,498, Meadow 4,776, Storm 3,960, all
 at 16-stud cells.
 
-Client swap (World systems, `src/Client/World`; the same shape as the landmark far swap): for each island, show
-`FarLod` (`LocalTransparencyModifier = 0` on its parts) while the camera is farther than about 400 studs from the
-island's bounds (`Config.Islands[id].bounds`), and hide it (`= 1`) inside that, where the island's own stages stream
-in. Use a few studs of hysteresis and check about twice a second. Never change `Transparency`: the server copy stays
-untouched. Inside the radius, stages beyond it on the same island are simply not drawn, as now.
+Where it lives (13 Dec 2026): `ReplicatedStorage.WorldLod.<Island>`, not Workspace. In Workspace it drew at full
+strength in Edit mode (and in any client before the swap ran) as big flat untextured blocks sitting on the islands,
+coplanar with the real ground and z-fighting with it. ReplicatedStorage replicates whole, so every client has it;
+nothing draws it there. `BuildStages.migrateFarLod()` moves an old `Islands.<I>.FarLod` across (only what BuildStages
+built; `buildFarLod` runs it first).
+
+Client swap (World systems, `src/Client/World/FarLodSwap.luau`, rules and tests in `FarLodLogic.luau`): each island's
+far mesh is cloned into `Workspace.ClientWorldLod` (a folder the client makes, so it never replicates) and parented
+in only while the camera is farther than `SHOW_OUTSIDE` (420) studs from `Config.Islands[id].bounds`; it leaves again
+inside `HIDE_INSIDE` (380), the hysteresis band. Checked twice a second. While the far mesh is in, that island's own
+detail is hidden locally (`LocalTransparencyModifier = 1`) on every part under `Stages`, `Shell` (except
+`Shell.Underside`, which the far mesh does not contain) and `Landmark`: once on the swap, then on each part that
+streams in (`DescendantAdded`), so the far mesh and the detail are never drawn together. When the far mesh leaves,
+the detail is restored to 0. `LandmarkFar` is shown with the far mesh and hidden near the island once the `Landmark`
+has parts on the client. `Transparency` is never changed.
 
 ## Layouts
 

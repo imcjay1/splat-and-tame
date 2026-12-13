@@ -87,4 +87,44 @@ t.test("far LOD: hysteresis between hide and show distances", function()
 	t.eq(FarLodLogic.nextShown(false, 430), true)
 end)
 
+t.test("far LOD: the far mesh stands in for Stages, Shell and Landmark, never Underside or LandmarkFar", function()
+	t.eq(FarLodLogic.hidesDetail({ "Stages", "Meadow_01", "Art", "NW", "T_Ground_Flat_A", "T_Ground_Flat_A" }), true)
+	t.eq(FarLodLogic.hidesDetail({ "Stages", "Meadow_01", "Collision", "Ground" }), true)
+	t.eq(FarLodLogic.hidesDetail({ "Shell", "Massif_1_2", "T_Massif_A" }), true)
+	t.eq(FarLodLogic.hidesDetail({ "Shell", "Chunk_0_0", "Art", "NE", "X" }), true)
+	t.eq(FarLodLogic.hidesDetail({ "Landmark", "L_Tree_Part1" }), true)
+	t.eq(FarLodLogic.hidesDetail({ "Shell", "Underside", "T_Underside_A", "T_Underside_A" }), false, "underside is not in the far mesh")
+	t.eq(FarLodLogic.hidesDetail({ "LandmarkFar", "L_Tree_Far" }), false)
+	t.eq(FarLodLogic.hidesDetail({ "FarLod", "FarLod_Meadow" }), false, "an old in-Workspace far mesh is not detail")
+	t.eq(FarLodLogic.hidesDetail({}), false, "not under the island")
+end)
+
+t.test("far LOD: far mesh and detail never draw together", function()
+	for _, far in { true, false } do
+		for _, lm in { true, false } do
+			local v = FarLodLogic.visibility(far, lm)
+			t.eq(v.farMesh, far)
+			t.ok(v.farMesh ~= v.detail, "exactly one of far mesh and detail")
+		end
+	end
+	t.eq(FarLodLogic.visibility(true, true).landmarkFar, true, "from afar the landmark's far mesh stands in")
+	t.eq(FarLodLogic.visibility(false, true).landmarkFar, false, "near, with the Landmark streamed in, LandmarkFar hides")
+	t.eq(FarLodLogic.visibility(false, false).landmarkFar, true, "near but not streamed yet: keep LandmarkFar")
+end)
+
+t.test("far LOD: walking out and back swaps once each way", function()
+	local shown = true
+	local swaps = 0
+	local path = { 600, 450, 410, 390, 379, 300, 0, 300, 400, 419, 421, 600 }
+	for _, d in path do
+		local now = FarLodLogic.nextShown(shown, d)
+		if now ~= shown then
+			swaps += 1
+		end
+		shown = now
+	end
+	t.eq(swaps, 2)
+	t.eq(shown, true)
+end)
+
 return t.finish()
