@@ -32,9 +32,7 @@
     "crystal_c",
     "crystal_cb",
     "crystal_d",
-    "meadow_ab",
-    "meadow_c",
-    "meadow_db"
+    "meadow_a"
   ],
   "voxelSize": 1.0,
   "voxels": [
@@ -110,8 +108,8 @@
   },
   "timings": {
     "build": 0.002,
-    "mesh": 0.005,
-    "bake": 0.139,
+    "mesh": 0.001,
+    "bake": 0.135,
     "render": 0.0
   }
 }

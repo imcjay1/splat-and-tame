@@ -38,7 +38,9 @@ PARAMS = {
     # them (rim tiles to plain tiles, old walls to rock walls) and rebuilds _island.json. Run that, not cli.py Meadow.
     "theme": {"exterior": exterior.preset(
         "meadow",
-        n_pinnacles=3, n_fragments=6, n_stalactites=6, n_under_hang=6, rim_hang_every=3,
+        # (pass 3) two pinnacles, four stalactite clusters, four dressings, four fragments, a hang every 4th lip: pays for
+        # the stepped hub-facing rim and the cove (Shell.Rim + Underside may not rise)
+        n_pinnacles=2, n_fragments=4, n_stalactites=4, n_under_hang=4, rim_hang_every=4,
         # fragments stay out of the Puff Bridge (lands at island (368, 640) from the south) and the glide lane from
         # the summit glider pad (364, 360) toward Sugar Shelf (east, slightly north; leaves the rim near z 264)
         keepout=[(368, 660, 36), (368, 720, 36), (368, 790, 40),
@@ -502,43 +504,63 @@ def meadow_14(spec):
 
 def meadow_15(spec):
     s = Stage(spec, "Meadow_15")
-    s.notes = ["Cloudberry Bluffs: outpost on an +8 bluff over the sea of cloud; a floating bluff rock hangs off the south rim in the",
-               "entry cone and Cloudberry Spring falls off the bluff below it."]
-    s.raise_rect(5, 4, 7, 6, 8)
-    s.steps(4, 5, (1, 0)); s.steps(6, 3, (0, 1))
+    s.notes = ["Cloudberry Cove: a cove bitten out of the island's south-east corner (the SE quadrant, 64 x 64, is open sky down",
+               "through the whole island), the outpost on the lawn above it, Cloudberry Spring falling down the cove's west face; a",
+               "floating bluff rock hangs off the south rim in the entry cone.",
+               "(pass 3, 14 Dec) The cove opens the view from hub plots 3 and 4 past Meadow to Sugar Shelf; the outpost moved from",
+               "the SE bluff to the NE lawn. The cove's rim, corners and lobes are built by islands/meadow_ext.py (COVE)."]
+    # the cove: no ground, no props, no floor slabs; meadow_ext.py builds its rock faces in _island.json
+    cove = {(i, j) for i in range(4, 8) for j in range(4, 8)}
+    s.no_ground |= cove
+    s.rects.append((0, 0, 64, 64))
     s.ground()
     s.borders()
     s.lay_path([(3, 0), (3, 1), (3, 2), (2, 2), (1, 2), (1, 3), (0, 3)], "B", "N", "W")
     s.add("K_SkyRock_M_A", 14, -14, 92, 0, cls="XL", role="setPiece", note="floats beyond the south rim")
     s.add("K_Cloud_L_D", 40, -30, 88, 0, cls="border")
-    s.add("K_Cloud_M_A", 86, -24, 20, 0, cls="border")
-    # stands on the bluff top with the hut, 16 apart, boards facing the steps up (12 Dec: below the bluff they faced its wall)
-    s.outpost((38, 26), 270, [(28, 16), (44, 16), (28, 40), (52, 40)], altar_xz=(16, 30), altar_yaw=270, stand_yaw=180)
-    for p in s.pieces:
-        if p.get("role") in ("outpost", "stand", "eggAltar"):
-            p["p"][1] = s.h_at(p["p"][0], p["p"][2])
-    for st in s.func["stands"]:
-        st["p"][1] = s.h_at(st["p"][0], st["p"][2])
+    # (pass 3) lifted 30: at y -24 it sat in the sight line from plots 3 and 4 to Sugar Shelf
+    s.add("K_Cloud_M_A", 86, 6, 20, 0, cls="border")
+    # outpost on the NE lawn: stands 16 apart facing the path (west), the hut in the corner, the altar between them
+    s.outpost((52, -50), 270, [(20, -48), (20, -32), (36, -18), (52, -18)], altar_xz=(40, -38), altar_yaw=90,
+              stand_yaw=90)
     s.waypoint(-34, -40)
-    s.vista("S", along=-16, width=40)
+    s.vista("S", along=-24, width=40)
     s.chest(-52, 52, 90)
-    dress(s, [("N_Bramble_Berry_A", -30, 6), ("N_Bramble_Berry_A", -44, 24), ("N_Bramble_Berry_A", 20, -30),
-              ("N_Bramble_Berry_A", 42, -44)], force=False)
-    trees(s, ["N_Tree_Blossom_M_A", "N_Tree_Puff_M_B"], [(-50, -14), (46, -16), (-20, 46)])
-    return finish(s, groves=(7, ["N_Tree_Blossom_M_A", "N_Tree_Puff_M_B"], ["N_Bramble_Berry_A", "N_Bush_M_A"]),
-                  fill=("N_Bush_M_A", "N_Bramble_Berry_A", "N_Rock_M_A"), n_patches=2)
+    # Cloudberry Spring: down the cove's west face from the lawn edge, into the cloud
+    # (in front of the face plane; the lower half steps out 6 more, clear of the lobe's bulge under the cliff)
+    s.falls(2, 0, 40, 270, 48, cls="border", note="Cloudberry Spring, down the cove's west face")
+    s.falls(8, -64, 40, 270, 64, cls="border", note="Cloudberry Spring, lower fall")
+    s.pieces[-1]["kit"] = "T_Waterfall_8x32_C"  # the tapered fall end (spray) at the bottom
+    dress(s, [("N_Bramble_Berry_A", -30, 6), ("N_Bramble_Berry_A", -44, 24), ("N_Bramble_Berry_A", 10, -4),
+              ("N_Bramble_Berry_A", 58, -40)], force=False)
+    trees(s, ["N_Tree_Blossom_M_A", "N_Tree_Puff_M_B", "N_Tree_Blossom_M_A"], [(-50, -14), (-20, 46), (56, -4)])
+    s = finish(s, groves=(5, ["N_Tree_Blossom_M_A", "N_Tree_Puff_M_B"], ["N_Bramble_Berry_A", "N_Bush_M_A"]),
+               fill=("N_Bush_M_A", "N_Bramble_Berry_A", "N_Rock_M_A"), n_patches=2,
+               spawn=[{"p": [-32, 0, 0], "size": [56, 12, 112]}, {"p": [32, 0, -40], "size": [48, 12, 40]}])
+    # fall barriers: the outer rim minus the cove, and the cove's two faces
+    s.func["fallBarriers"] = [{"c": [64.5, 6, -32], "s": [1, 12, 64], "edge": "E"},
+                              {"c": [-32, 6, 64.5], "s": [64, 12, 1], "edge": "S"},
+                              {"c": [0.5, 6, 32], "s": [1, 12, 64], "edge": "E"},
+                              {"c": [32, 6, 0.5], "s": [64, 12, 1], "edge": "S"}]
+    return s
 
 
 def meadow_16(spec):
     s = Stage(spec, "Meadow_16")
     s.notes = ["Kite Hill: an +8 hill with the kite tower, kites, and bounce pads up three floating sky ledges; the chest is on the top ledge.",
-               "The west edge looks 75 studs straight down onto Burrow Green (fenced)."]
+               "The west edge looks down onto Burrow Green (fenced).",
+               "(pass 3, 14 Dec) The west tile column is gone: the 75-stud wall over Burrow Green steps back 16 here (Meadow_01's",
+               "wall: H48 course at the cell edge, a turf ledge, the H32 course 16 in, built by islands/meadow_ext.py SETBACK)."]
+    # (pass 3) the wall over Meadow_01 steps back: no ground in the west tile column, the fence 1 stud in from the new edge
+    s.no_ground |= {(0, j) for j in range(8)}
+    s.rects.append((-64, -64, -47, 64))
     # (v4) the hill is pulled back a tile from the east gate and the path: its corner stood 11 studs from the gate eye
     # and filled half the first view
     s.raise_rect(3, 5, 5, 6, 8)
     s.steps(2, 5, (1, 0)); s.steps(4, 4, (0, 1)); s.steps(6, 5, (-1, 0))
     s.ground()
-    s.borders(drop="fence")
+    s.borders(drop=None)
+    s.fence_run(-47, -56, -47, 56)
     s.lay_path([(6, 3), (5, 3), (4, 3), (3, 3), (3, 2)], "A", "E", None)
     s.add("O_KiteTower_A", 0, 8, 30, 90, cls="XL", role="setPiece")
     s.slab([0, 19.5, 30], [10, 23, 10], "prop", "kite tower")
@@ -558,7 +580,7 @@ def meadow_16(spec):
     s.vista("S", along=36, width=36)
     for k, x, y, z in (("K_Cloud_L_B", 20, -110, 82), ("K_Cloud_M_E", -30, -80, 76)):
         s.add(k, x, y, z, 0, cls="border")
-    trees(s, ["N_Tree_Puff_M_A", "N_Tree_Blossom_M_A"], [(-50, 50), (52, -48), (-20, -48), (10, -40)])
+    trees(s, ["N_Tree_Puff_M_A", "N_Tree_Blossom_M_A"], [(-38, 52), (52, -48), (-20, -48), (10, -40)])
     # patches B and C only: A has no meadow_db texture (a new palette would be a new upload)
     return finish(s, groves=(4, ["N_Tree_Puff_M_A", "N_Tree_Blossom_M_A"], ["N_Bush_M_A", "N_Bush_S_A"]),
                   patches=PATCHES[1:])

@@ -23,6 +23,7 @@
     "crystal",
     "storm",
     "meadow_ab",
+    "meadow_d",
     "meadow_db"
   ],
   "voxelSize": 0.5,
@@ -113,6 +114,7 @@
         "crystal": "#6EC8F0",
         "storm": "#6EC8F0",
         "meadow_ab": "#5FBDEB",
+        "meadow_d": "#5FBDEB",
         "meadow_db": "#5FBDEB"
       }
     }
@@ -201,6 +203,7 @@
     "crystal": "b1c1b7689e184b3a",
     "storm": "53cf002bebcb801f",
     "meadow_ab": "9692684d9186e23c",
+    "meadow_d": "b108debe57a5d9a5",
     "meadow_db": "482b5c0221663f9e"
   },
   "spec": {},
@@ -212,12 +215,13 @@
     "texture:crystal": "assets/kit/textures/T_Waterfall_8x32_C__crystal.png",
     "texture:storm": "assets/kit/textures/T_Waterfall_8x32_C__storm.png",
     "texture:meadow_ab": "assets/kit/textures/T_Waterfall_8x32_C__meadow_ab.png",
+    "texture:meadow_d": "assets/kit/textures/T_Waterfall_8x32_C__meadow_d.png",
     "texture:meadow_db": "assets/kit/textures/T_Waterfall_8x32_C__meadow_db.png"
   },
   "timings": {
-    "build": 0.018,
-    "mesh": 0.007,
-    "bake": 0.107,
-    "render": 0.04
+    "build": 0.001,
+    "mesh": 0.004,
+    "bake": 0.036,
+    "render": 0.051
   }
 }
