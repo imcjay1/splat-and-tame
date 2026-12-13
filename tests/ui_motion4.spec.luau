@@ -580,4 +580,71 @@ t.test("counts pick their word: 1 tame, 2 tames (B12)", function()
 	end
 end)
 
+t.test("a squash Size is never one the button shim may forward to the holder (B2)", function()
+	-- every frame of every squash tween: rest <-> pressed, pressed <-> stretched, stretched <-> rest, and the extremes
+	local states = { { 1, 1 } }
+	for _, a in { M.press.downSquash, M.press.releaseStretch, 0.04, 0.05, 0.08, 0.3, -0.3 } do
+		local sx, sy = M.squash(a)
+		table.insert(states, { sx, sy })
+	end
+	for _, from in states do
+		for _, to in states do
+			if math.abs(from[1] - to[1]) < 0.45 then -- one tween never spans both extremes
+				for i = 0, 20 do
+					local k = i / 20
+					local x, y = from[1] + (to[1] - from[1]) * k, from[2] + (to[2] - from[2]) * k
+					t.ok(M.isSquashSize(x, 0, y, 0), string.format("squash frame %.3f x %.3f", x, y))
+				end
+			end
+		end
+	end
+	-- the exact Size QA saw on the skill node's holder
+	t.ok(M.isSquashSize(1.06, 0, 0.943, 0))
+	-- real layout sizes still reach the holder
+	t.ok(not M.isSquashSize(0, 120, 0, 56), "fromOffset")
+	t.ok(not M.isSquashSize(1, -16, 1, -8), "scale with insets")
+	t.ok(not M.isSquashSize(1, 0, 0, 56), "full width, fixed height")
+	t.ok(not M.isSquashSize(0.5, 0, 1, 0), "half width")
+	t.ok(not M.isSquashSize(0.9, 0, 0.9, 0), "uniform 90 percent")
+	t.ok(not M.isSquashSize(2, 0, 0.5, 0), "outside the squash range")
+end)
+
+t.test("a feature is locked until the server says otherwise, bound or not", function()
+	local function r(attr: any, manual: any, resolved: any, default: boolean?): (boolean, any, boolean)
+		return LockModel.resolve(attr, manual, resolved, default)
+	end
+	-- nothing pushed yet: locked, and not an explicit statement
+	local locked, req, explicit = r(nil, nil, nil, nil)
+	t.eq(locked, true); t.eq(req, nil); t.eq(explicit, false)
+	-- the attribute decides, whatever else is set
+	locked, req, explicit = r(true, { locked = true }, { locked = true }, true)
+	t.eq(locked, false); t.eq(explicit, true)
+	locked, req, explicit = r("Stage:Meadow_08", { locked = false }, nil, false)
+	t.eq(locked, true); t.eq(req.kind, "Stage"); t.eq(req.value, "Meadow_08"); t.eq(explicit, true)
+	-- then client code, then the resolver
+	locked = r(nil, { locked = false }, { locked = true }, nil)
+	t.eq(locked, false)
+	locked, req = r(nil, nil, { locked = true, req = { kind = "Level", value = 3 } }, false)
+	t.eq(locked, true); t.eq(req.value, 3)
+	-- a client-only feature can opt out of the default
+	locked, req, explicit = r(nil, nil, nil, false)
+	t.eq(locked, false); t.eq(explicit, false)
+	t.eq((r("", nil, nil, nil)), true, "an empty attribute says nothing")
+end)
+
+t.test("a default lock opens quietly; only a stated lock celebrates", function()
+	local m = LockModel.new()
+	-- join: nothing pushed, locked by default; ten seconds later the server says it is open
+	t.eq(LockModel.set(m, "Shop", true, nil, 0, false), "lock")
+	t.eq(LockModel.set(m, "Shop", false, nil, 10, true), "open")
+	-- join: default lock, then the server states the lock, then it opens for real
+	t.eq(LockModel.set(m, "Fusion", true, nil, 0, false), "lock")
+	t.eq(LockModel.set(m, "Fusion", true, { kind = "Stage", value = "Meadow_08" }, 8, true), "none")
+	t.eq((LockModel.requirement(m, "Fusion") :: any).kind, "Stage")
+	t.eq(LockModel.set(m, "Fusion", false, nil, 9, true), "open", "stated only a second ago")
+	t.eq(LockModel.set(m, "Pets", true, nil, 0, false), "lock")
+	t.eq(LockModel.set(m, "Pets", true, { kind = "Level", value = 3 }, 8, true), "none")
+	t.eq(LockModel.set(m, "Pets", false, nil, 60, true), "celebrate")
+end)
+
 return t.finish()

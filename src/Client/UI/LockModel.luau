@@ -15,7 +15,7 @@ LockModel.config = {
 }
 
 export type Requirement = { kind: string, value: any?, label: string? }
-export type Entry = { locked: boolean, req: Requirement?, since: number }
+export type Entry = { locked: boolean, req: Requirement?, since: number, explicit: boolean }
 export type Model = { entries: { [string]: Entry }, lastToast: { [string]: number }, celebrateAt: number }
 
 function LockModel.new(): Model
@@ -55,22 +55,47 @@ end
 --   "celebrate" it was locked on screen and has just opened: play the unlock
 --   "open"      it is open and nothing needs celebrating (first sighting, or it opened too soon after joining)
 --   "none"      no change
-function LockModel.set(m: Model, featureId: string, locked: boolean, req: Requirement?, now: number): string
+-- `explicit` (default true): the state was stated by the server attribute, Locks.set or the resolver. false: nothing
+-- has said yet and the feature is only locked by default; a lock like that opens quietly, so attributes arriving a
+-- few seconds after join never set off a celebration.
+function LockModel.set(m: Model, featureId: string, locked: boolean, req: Requirement?, now: number, explicit: boolean?): string
+	local stated = explicit ~= false
 	local e = m.entries[featureId]
 	if e == nil then
-		m.entries[featureId] = { locked = locked, req = req, since = now }
+		m.entries[featureId] = { locked = locked, req = req, since = now, explicit = stated }
 		return if locked then "lock" else "open"
 	end
 	if e.locked == locked then
 		e.req = if locked then req else nil
+		if stated and not e.explicit then
+			e.explicit, e.since = true, now -- the lock is real from now: the celebration clock starts here
+		end
 		return "none"
 	end
-	local wasSince = e.since
-	e.locked, e.req, e.since = locked, if locked then req else nil, now
+	local wasSince, wasExplicit = e.since, e.explicit
+	e.locked, e.req, e.since, e.explicit = locked, if locked then req else nil, now, stated
 	if locked then
 		return "lock"
 	end
-	return if now - wasSince >= LockModel.config.celebrateAfter then "celebrate" else "open"
+	return if wasExplicit and now - wasSince >= LockModel.config.celebrateAfter then "celebrate" else "open"
+end
+
+-- The one rule for "is it locked", bound or not (QA pass 4: a feature nothing had bound yet read as open, and the
+-- Fusion copies leaked). First match wins: the server attribute, what client code set, what the resolver said, then
+-- the default. With no default given a feature is LOCKED: the server pushes Unlock_<featureId> for every feature, so
+-- a missing attribute means "not pushed yet", never "open". Returns locked, requirement, explicit.
+function LockModel.resolve(attribute: any, manual: { locked: boolean, req: Requirement? }?, resolved: { locked: boolean, req: Requirement? }?, default: boolean?): (boolean, Requirement?, boolean)
+	local locked, req = LockModel.parse(attribute)
+	if locked ~= nil then
+		return locked, req, true
+	end
+	if manual ~= nil then
+		return manual.locked, manual.req, true
+	end
+	if resolved ~= nil then
+		return resolved.locked, resolved.req, true
+	end
+	return default ~= false, nil, false
 end
 
 function LockModel.isLocked(m: Model, featureId: string, default: boolean?): boolean

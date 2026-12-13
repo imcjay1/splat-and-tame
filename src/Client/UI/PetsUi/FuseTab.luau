@@ -9,6 +9,8 @@ local Motion = require(script.Parent.Parent.Motion)
 local Locks = require(script.Parent.Parent.Locks)
 local Kit = require(script.Parent.Parent.Panels.Kit)
 local Ui: any = require(script.Parent.Parent.UiKit)
+local PetIcon = require(script.Parent.PetIcon)
+local PetsDeps = require(script.Parent.PetsDeps)
 local PetsCopy = require(script.Parent.PetsCopy)
 local PetsModel = require(script.Parent.PetsModel)
 local FuseModel = require(script.Parent.FuseModel)
@@ -47,7 +49,7 @@ local function picker(content: Instance, api: any, cards: { PetsModel.Card }, st
 		local f = Ui.frame({ Name = "Face", Size = UDim2.fromScale(1, 1), BackgroundColor3 = Ui.rgb(if sel then C.cardTop else C.panelLight) }, holder)
 		Ui.corner(f, Theme.radius.normal)
 		Ui.stroke(f, if sel then Theme.stroke.thick else Theme.stroke.thin, if sel then C.white else rc).ApplyStrokeMode = Enum.ApplyStrokeMode.Border
-		Ui.creatureIcon(f, api.config.Icons, c.creatureId, true, { Size = UDim2.fromOffset(52, 52), Position = UDim2.new(0.5, 0, 0, 6), AnchorPoint = Vector2.new(0.5, 0), ZIndex = 4 })
+		PetIcon.draw(f, api, c.creatureId, { Size = UDim2.fromOffset(52, 52), Position = UDim2.new(0.5, 0, 0, 6), AnchorPoint = Vector2.new(0.5, 0), ZIndex = 4 })
 		PetCard.stars(f, c.star, 9, UDim2.new(0.5, 0, 0, 58), Vector2.new(0.5, 0), 5)
 		local p = FuseModel.primary(c, state, deps)
 		if p and p.need > 0 then
@@ -142,7 +144,7 @@ end
 -- Renders the tab. `session` is PetsDeps.session (fuseUid and substitute persist); `refresh` re-renders the panel.
 function FuseTab.render(content: Instance, api: any, state: any, deps: any, cards: { PetsModel.Card }, session: any, refresh: () -> ()): { GuiObject }
 	local items: { GuiObject } = {}
-	if Locks.isLocked("Fusion") then
+	if PetsDeps.locked("Fusion") then
 		table.insert(items, lockedCard(content, api, 1))
 		return items
 	end
@@ -163,7 +165,7 @@ function FuseTab.render(content: Instance, api: any, state: any, deps: any, card
 		-- default: the strongest pet with something ready, else the strongest
 		for _, c in sorted do
 			for _, a in FuseModel.actions(c, state, deps, session.substitute, coins) do
-				if a.ready and not Locks.isLocked(a.featureId) then
+				if a.ready and not PetsDeps.locked(a.featureId) then
 					selected = c
 					break
 				end
@@ -186,7 +188,7 @@ function FuseTab.render(content: Instance, api: any, state: any, deps: any, card
 	-- the chosen pet + substitute toggle
 	local head = Kit.card(content, 84, nil, 3)
 	local rc = PetCard.rarityColour(card.rarity)
-	Ui.creatureIcon(head, api.config.Icons, card.creatureId, true, { Size = UDim2.fromOffset(64, 64), Position = UDim2.fromOffset(10, 10), ZIndex = 5 })
+	PetIcon.draw(head, api, card.creatureId, { Size = UDim2.fromOffset(64, 64), Position = UDim2.fromOffset(10, 10), ZIndex = 5 })
 	Kit.fit(head, card.name, Kit.type("heading"), C.white, Enum.TextXAlignment.Left, UDim2.fromOffset(api.contentW - 180, 24), UDim2.fromOffset(84, 8)).ZIndex = 6
 	PetCard.stars(head, card.star, 14, UDim2.fromOffset(84, 34), nil, 6)
 	Kit.fit(head, PetsModel.short(card.power), Kit.type("label"), PetCard.GOLD, Enum.TextXAlignment.Left, UDim2.fromOffset(120, 18), UDim2.fromOffset(84, 54)).ZIndex = 6
@@ -207,7 +209,7 @@ function FuseTab.render(content: Instance, api: any, state: any, deps: any, card
 
 	for i, a in FuseModel.actions(card, state, deps, session.substitute == true, coins) do
 		table.insert(items, actionCard(content, api, card, a, deps, 3 + i, function(act: FuseModel.Action)
-			if FuseCeremony.isRunning() or Locks.isLocked(act.featureId) then
+			if FuseCeremony.isRunning() or PetsDeps.locked(act.featureId) then
 				return
 			end
 			FuseCeremony.play(api, card, act.action, session.substitute == true, act.need, act.result, function(_ok: boolean)

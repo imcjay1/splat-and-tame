@@ -7,7 +7,7 @@ local NotifyPrep = {}
 -- Every Copy.toasts key this module can return; DevChecks and the tests assert they exist.
 NotifyPrep.toastKeys = {
 	"Tamed", "IslandUnlocked", "IslandLocked", "Locked", "PenFull", "DailyGiftReady",
-	"StageUnlocked", "StageFirstEntry", "ChestFound", "PetSlotGained", "PetLevelUp", "AlphaAppeared", "IslandOpensSoon", "GateStuckOffer",
+	"StageUnlocked", "StageFirstEntry", "ChestFound", "PetSlotGained", "PetSlotGainedOne", "PetLevelUp", "AlphaAppeared", "IslandOpensSoon", "GateStuckOffer",
 	"InviteFriendJoined", "InviteWelcome", "IndexMilestone", "QuestComplete", "QuestClaimed", "QuestsRefreshed",
 }
 
@@ -82,6 +82,10 @@ function NotifyPrep.prepare(key: string, params: { [string]: any }?, ctx: Ctx): 
 		end
 		p.reward = text
 		return { kind = "toast", key = key, params = p }
+	end
+
+	if key == "PetSlotGained" and p.slots == 1 then
+		key = "PetSlotGainedOne" -- "New pet slot unlocked", not "1 new pet slots" (QA pass 4, B12)
 	end
 
 	if key == "StageFirstEntry" and type(stageId) == "string" then

@@ -2,9 +2,12 @@
 -- Runtime glue: builds the PetsModel/FuseModel Deps from the live Config, Shared/Logic/Design4 and the player's tree
 -- ranks, and holds the panel's small session state (sort, filter, selection, substitute). Roblox runtime.
 
+local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local Deps = require(script.Parent.Parent.Deps)
+local LockModel = require(script.Parent.Parent.LockModel)
+local Locks = require(script.Parent.Parent.Locks)
 local PetsModel = require(script.Parent.PetsModel)
 local FuseModel = require(script.Parent.FuseModel)
 
@@ -52,6 +55,22 @@ function PetsDeps.get(state: any): PetsModel.Deps
 		xpStep = Config.Pets.xpStep,
 		tree = treeFor(state),
 	}
+end
+
+-- Locked, read straight from the server's Unlock_<featureId> attribute. Locks.isLocked only knows features that
+-- something has bound or evaluated, and reads "open" before that (QA pass 4, B9: copies on the toast at 3 min).
+-- No attribute yet counts as locked here: the Pets surfaces must not show a feature early.
+function PetsDeps.locked(featureId: string): boolean
+	local player = Players.LocalPlayer
+	local value = if player then player:GetAttribute(LockModel.attributeName(featureId)) else nil
+	if value == nil then
+		return true
+	end
+	local locked = LockModel.parse(value)
+	if locked == nil then
+		return Locks.isLocked(featureId)
+	end
+	return locked
 end
 
 PetsDeps.D4 = D4

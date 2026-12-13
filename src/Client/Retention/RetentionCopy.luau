@@ -36,6 +36,7 @@ RetentionCopy.nextUnlock = {
 	Stage = "{feature} unlocks at {stage}",
 	Level = "{feature} unlocks at level {n}",
 	Tames = "{feature} unlocks after {n} {n|tame|tames}",
+	Tames1 = "{feature} unlocks after your first tame",
 }
 
 -- Goal chip lines from the retention layer (section 5.6).

@@ -10,6 +10,7 @@ local Theme = require(script.Parent.Parent.Theme)
 local Motion = require(script.Parent.Parent.Motion)
 local Kit = require(script.Parent.Parent.Panels.Kit)
 local Ui: any = require(script.Parent.Parent.UiKit)
+local PetIcon = require(script.Parent.PetIcon)
 local PetsCopy = require(script.Parent.PetsCopy)
 local PetsModel = require(script.Parent.PetsModel)
 local PetCard = require(script.Parent.PetCard)
@@ -31,7 +32,7 @@ local function tile(parent: Instance, api: any, creatureId: string, size: number
 	local f = Ui.frame({ Name = "Copy", Size = UDim2.fromOffset(size, size), AnchorPoint = Vector2.new(0.5, 0.5), BackgroundColor3 = Ui.rgb(C.panelLight), ZIndex = z }, parent)
 	Ui.corner(f, Theme.radius.normal)
 	Ui.stroke(f, Theme.stroke.normal, rc)
-	Ui.creatureIcon(f, api.config.Icons, creatureId, true, { Size = UDim2.fromScale(0.82, 0.82), Position = UDim2.fromScale(0.5, 0.5), AnchorPoint = Vector2.new(0.5, 0.5), ZIndex = z + 1 })
+	PetIcon.draw(f, api, creatureId, { Size = UDim2.fromScale(0.82, 0.82), Position = UDim2.fromScale(0.5, 0.5), AnchorPoint = Vector2.new(0.5, 0.5), ZIndex = z + 1 })
 	return f
 end
 
@@ -61,7 +62,7 @@ function FuseCeremony.play(api: any, card: PetsModel.Card, action: string, subst
 		BackgroundColor3 = Ui.rgb(Theme.darken(rc, 0.2)), ZIndex = 44 }, overlay)
 	Ui.pill(hero)
 	local heroStroke = Ui.stroke(hero, Theme.stroke.thick, rc)
-	local heroImg = Ui.creatureIcon(hero, api.config.Icons, card.creatureId, true, { Size = UDim2.fromScale(0.8, 0.8), Position = UDim2.fromScale(0.5, 0.5), AnchorPoint = Vector2.new(0.5, 0.5), ZIndex = 45 })
+	local heroImg = PetIcon.draw(hero, api, card.creatureId, { Size = UDim2.fromScale(0.8, 0.8), Position = UDim2.fromScale(0.5, 0.5), AnchorPoint = Vector2.new(0.5, 0.5), ZIndex = 45 })
 	Motion.popIn(hero, { from = 0.7 })
 	api.audio.play("riser", 0.55)
 	FxHook.play("fuse", { rarity = card.rarity, action = action })
@@ -143,8 +144,8 @@ function FuseCeremony.play(api: any, card: PetsModel.Card, action: string, subst
 		-- reveal
 		task.wait(0.12)
 		heroStroke.Color = Ui.rgb(if look == "Gold" then PetCard.GOLD elseif look == "Shiny" then PetCard.SHINY else accent)
-		if heroImg and look == "Gold" then
-			heroImg.ImageColor3 = Color3.fromRGB(255, 226, 140)
+		if heroImg:IsA("ImageLabel") and look == "Gold" then
+			(heroImg :: ImageLabel).ImageColor3 = Color3.fromRGB(255, 226, 140)
 		end
 		hero.Size = UDim2.fromOffset(170, 170)
 		Motion.popIn(hero, { from = 0.5 })

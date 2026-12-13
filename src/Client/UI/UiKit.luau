@@ -11,6 +11,7 @@ local TweenService = game:GetService("TweenService")
 
 local Assets = require(script.Parent.Assets)
 local TapModel = require(script.Parent.TapModel)
+local Curves = require(script.Parent.MotionCurves)
 local Motion = require(script.Parent.Motion)
 local Theme = require(script.Parent.Theme)
 local CreatureIcon = require(script.Parent.CreatureIcon)
@@ -877,7 +878,9 @@ function Ui.button(props: { [string]: any }, parent: Instance?): any
 	local FILL, CENTRE = UDim2.fromScale(1, 1), Vector2.new(0.5, 0.5)
 	face:GetPropertyChangedSignal("Size"):Connect(function()
 		local s = face.Size
-		if s ~= FILL and not Motion.isSquashing(face) then
+		-- A squash is Motion's own write to the face and must never reach the holder (QA pass 4 B2). Two guards: the
+		-- flag Motion holds while it squashes, and the value itself (Curves.isSquashSize), which no timing can defeat.
+		if s ~= FILL and not Motion.isSquashing(face) and not Curves.isSquashSize(s.X.Scale, s.X.Offset, s.Y.Scale, s.Y.Offset) then
 			holder.Size = s
 			face.Size = FILL
 		end

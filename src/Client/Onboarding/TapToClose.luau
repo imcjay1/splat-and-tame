@@ -18,6 +18,7 @@ local ATTR = "OnboardingTapClose"
 local current: string? = nil
 local shownAt = 0.0
 local hooked: Instance? = nil
+local onTap: (() -> ())? = nil
 
 local function popupRoot(): Instance?
 	local pg = Players.LocalPlayer:FindFirstChild("PlayerGui")
@@ -49,13 +50,20 @@ local function hook()
 		local id = current
 		if id and os.clock() - shownAt >= GRACE and cardFor(id) then
 			current = nil
+			local fn = onTap
+			onTap = nil
+			if fn then
+				fn()
+			end
 			Notify.cancelPopup(id)
 		end
 	end)
 end
 
 -- Call from the popup's onShow: marks the card (the newest "Popup" in the root) and adds the landing bounce.
-function TapToClose.attach(id: string)
+-- `tapped` runs when a tap around the card closes it (before its onClose), so the caller can tell a player's close
+-- from Notify stepping the card aside for a reveal.
+function TapToClose.attach(id: string, tapped: (() -> ())?)
 	hook()
 	local root = popupRoot()
 	if not root then
@@ -72,6 +80,7 @@ function TapToClose.attach(id: string)
 	end
 	newest:SetAttribute(ATTR, id)
 	current = id
+	onTap = tapped
 	shownAt = os.clock()
 	-- the icon hops in after the card's spring, a beat later: the "premium" second bounce
 	local face = newest:FindFirstChildWhichIsA("CanvasGroup") or newest:FindFirstChildWhichIsA("Frame")

@@ -515,30 +515,38 @@ function TreeView.mount(content: Instance, api: any)
 		local x, y = TreeModel.nodePos(n)
 		local nc = nodeCopy(n.id)
 		local cap = TreeModel.isCapstone(n)
-		local face: any
-		face = Ui.button({
-			Name = "Node_" .. n.id, variant = "disabled", icon = nc.icon, iconSize = math.floor(size * (if cap then 0.5 else 0.42)), layout = "stack",
-			label = "", labelSize = 13, width = size, height = size, minSize = size, radius = if cap then Theme.radius.large else size / 2,
-			elevation = 2, sound = false, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromOffset(x, y), ZIndex = 5,
-			onClick = function()
-				if dragMoved then
-					return -- that was a drag that happened to end on a node
-				end
-				nodeTapAt = os.clock()
-				if selected == n.id and views[n.id].canBuy then
-					buy(n) -- a second tap on the picked node learns it
-				else
-					Audio.play("uiClick", 0.5)
-					select(n.id, true)
-				end
-			end,
+		-- A node is a plain surface with a clear hit button over it, NOT Ui.button: that helper forwards any Size
+		-- written to its face on to the holder, and a press squash (scale 1.06 x 0.943) could land on the holder and
+		-- blow the node up to the size of the canvas (QA pass 4, B2). Here nothing can write the holder's Size.
+		local nodeHolder, face = Ui.surface({
+			Name = "Node_" .. n.id, Size = UDim2.fromOffset(size, size), AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromOffset(x, y),
+			fill = "disabled", radius = if cap then Theme.radius.large else size / 2, elevation = 2, stroke = Theme.stroke.thick, ZIndex = 5,
 		}, canvas)
-		local nodeHolder = face.Parent
-		local icon = face:FindFirstChild("Icon")
-		if cap and icon then
-			icon.Position = UDim2.fromScale(0.5, 0.5)
-		end
-		local label = face:FindFirstChild("Label")
+		local icon = Ui.icon(nc.icon, math.floor(size * (if cap then 0.5 else 0.42)), C.white, face)
+		icon.AnchorPoint = Vector2.new(0.5, 0.5)
+		icon.Position = if cap then UDim2.fromScale(0.5, 0.5) else UDim2.fromScale(0.5, 0.4)
+		icon.ZIndex = 5
+		local label = Ui.text({
+			Name = "Label", text = "", font = "heavy", size = 13, Size = UDim2.new(1, -8, 0.3, 0), Position = UDim2.fromScale(0.5, 0.8),
+			AnchorPoint = Vector2.new(0.5, 0.5), fit = true, ZIndex = 5,
+		}, face)
+		local hit: TextButton = Ui.make("TextButton", { Name = "Hit", Size = UDim2.fromScale(1, 1), BackgroundTransparency = 1, Text = "", AutoButtonColor = false, ZIndex = 9 }, face)
+		Motion.press(hit, { face = face, sound = "" })
+		hit.Activated:Connect(function()
+			if dragMoved then
+				return -- that was a drag that happened to end on a node
+			end
+			nodeTapAt = os.clock()
+			-- the canvas may slide the node out from under the finger before the release reaches it, which would
+			-- leave the press squash held: one small squash of our own always ends back at rest
+			Motion.squash(face, 0.04)
+			if selected == n.id and views[n.id].canBuy then
+				buy(n) -- a second tap on the picked node learns it
+			else
+				Audio.play("uiClick", 0.5)
+				select(n.id, true)
+			end
+		end)
 		-- gold rim for a maxed node
 		local ring = Ui.make("Frame", { Name = "MaxRing", AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.new(1, 8, 1, 8), BackgroundTransparency = 1, ZIndex = 1, Visible = false, Active = false }, nodeHolder)
 		Ui.corner(ring, if cap then Theme.radius.large + 4 else (size + 8) / 2)
@@ -743,7 +751,6 @@ function TreeView.mount(content: Instance, api: any)
 		end
 		buying = true
 		errorText = nil
-		Motion.squash(nodeUi[n.id].face)
 		task.spawn(function()
 			local res = TreeController.buy(n.id)
 			buying = false

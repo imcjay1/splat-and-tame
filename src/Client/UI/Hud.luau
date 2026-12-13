@@ -17,6 +17,7 @@ local Format = require(script.Parent.Format)
 local Goals = require(script.Parent.Goals)
 local HudModel = require(script.Parent.HudModel)
 local HudSlots = require(script.Parent.HudSlots)
+local Retention4 = require(game:GetService("ReplicatedStorage"):WaitForChild("Shared"):WaitForChild("Logic"):WaitForChild("Retention4")) :: any
 local Layout = require(script.Parent.Layout)
 local Curves = require(script.Parent.MotionCurves)
 local Motion = require(script.Parent.Motion)
@@ -1269,6 +1270,19 @@ function Hud.init(root: Instance)
 		local x: any = XpBar
 		x.start() -- idempotent: builds the widget if StatTree.client has not yet
 		x.mount(xpBlk.inner)
+	end)
+	-- QA B5: the quest chip (progress and "Claim reward") stays out of sight until Quests has had its unlock moment
+	task.spawn(function()
+		while true do
+			local on = Retention4.announced(Config.Unlocks, "Quests", ClientState.get())
+			if questBlk.inner.Visible ~= on then
+				questBlk.inner.Visible = on
+				if on then
+					Motion.popIn(questBlk.inner)
+				end
+			end
+			task.wait(0.5)
+		end
 	end)
 	local buffBlk = newBlock("Buffs", root, 12, 3)
 	els.buffBlock = buffBlk

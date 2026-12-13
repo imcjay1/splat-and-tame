@@ -354,6 +354,14 @@ local function sendOfflineSummary(player: Player, data: any)
 	Net.fire("OfflineSummary", player, o.pendingCoins, away, capSeconds, rate, away > capSeconds + 1)
 end
 
+-- Studio test hook (DevCommands "offline"): the welcome-back card for the profile as it stands.
+function RetentionService.devOfflineSummary(player: Player)
+	local d = DataBridge.view(player)
+	if d then
+		sendOfflineSummary(player, d)
+	end
+end
+
 ------------------------------------------------------------------------ start
 function RetentionService.start()
 	Net.onInvoke("ClaimMilestone", claimMilestone)

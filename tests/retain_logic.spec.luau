@@ -130,6 +130,19 @@ t.test("rush: only pen income and flock tame coins count toward a coin rush", fu
 	end
 end)
 
+t.test("gating: announced only after the unlock moment or under the baseline", function()
+	local d = { highestStage = 1, level = 1, stats = { tames = 5 }, unlockSeen = {}, unlockBaseline = { stage = 0, level = 0, tames = 0 } }
+	t.eq(R.announced(Unlocks, "DailyGift", d), false) -- locked
+	d.highestStage = 4
+	t.eq(R.announced(Unlocks, "DailyGift", d), false) -- open, card not seen yet
+	d.unlockSeen.DailyGift = true
+	t.eq(R.announced(Unlocks, "DailyGift", d), true)
+	local old = { highestStage = 6, level = 4, stats = { tames = 40 }, unlockSeen = {}, unlockBaseline = { stage = 6, level = 4, tames = 40 } }
+	t.eq(R.announced(Unlocks, "Quests", old), true) -- open before pass 4
+	t.eq(R.announced(Unlocks, "NotAFeature", old), true)
+	t.eq(R.announced(Unlocks, "Quests", nil), false)
+end)
+
 t.test("gating: next unlock and newly open", function()
 	local n = R.nextUnlock(Unlocks, 1, 1, 0) :: any
 	t.eq(n.featureId, "StandFireRate")

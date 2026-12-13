@@ -207,6 +207,23 @@ local function flushProgress(player: Player, s: Session)
 	end
 end
 
+-- Notify gate (pass 4, retention4): a player never hears about a feature before its unlock moment. The gate
+-- returns true to send now; false means it has taken the notice and will send it after the unlock.
+local notifyGate: ((Player, string, any) -> boolean)? = nil
+function DataService.setNotifyGate(fn: (Player, string, any) -> boolean)
+	notifyGate = fn
+end
+local function sendNotify(player: Player, key: string, params: any)
+	local gate = notifyGate
+	if gate then
+		local ok, send = pcall(gate, player, key, params)
+		if ok and send == false then
+			return
+		end
+	end
+	Net.fire("Notify", player, key, params)
+end
+
 -- Emits queued events, notifies and funnel steps. Patches are batched by the Heartbeat loop.
 local function flushQueue(player: Player, s: Session)
 	local q = s.queue
@@ -217,7 +234,7 @@ local function flushQueue(player: Player, s: Session)
 	flushProgress(player, s)
 	for _, n in notifies do
 		if s.snapshotSent then
-			Net.fire("Notify", player, n.key, n.params)
+			sendNotify(player, n.key, n.params)
 		else
 			table.insert(s.heldNotifies, n)
 		end
@@ -532,7 +549,7 @@ function DataService.snapshot(player: Player): { [string]: any }?
 	if not s.snapshotSent then
 		s.snapshotSent = true
 		for _, n in s.heldNotifies do
-			Net.fire("Notify", player, n.key, n.params)
+			sendNotify(player, n.key, n.params)
 		end
 		s.heldNotifies = {}
 		pushEggShop(player, s)
@@ -614,7 +631,7 @@ function DataService.start()
 						if day ~= s.lastDailyDay then
 							s.lastDailyDay = day
 							if E.dailyStatus(s, ctx.now).claimable then
-								Net.fire("Notify", player, "DailyGiftReady")
+								sendNotify(player, "DailyGiftReady", nil)
 							end
 						end
 					end

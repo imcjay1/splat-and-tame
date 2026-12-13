@@ -47,6 +47,7 @@ Copy.toasts = {
 	StageFirstEntry = { text = "Welcome to {stage}", tone = "good", seconds = 2.5 },
 	ChestFound = { text = "Chest found: {coins} coins", tone = "good", seconds = 3 },
 	PetSlotGained = { text = "{slots} new pet {slots|slot|slots}", tone = "good", seconds = 3.5 },
+	PetSlotGainedOne = { text = "New pet slot unlocked", tone = "good", seconds = 3.5 }, -- NotifyPrep picks this for slots = 1
 	PetSlotEarned = { text = "New pet slot", tone = "good", seconds = 3.5 },
 	PetLevelUp = { text = "{pet} is level {level}", tone = "good", seconds = 2.5 },
 	AlphaAppeared = { text = "An Alpha {creature} appeared in {stage}", tone = "warn", seconds = 4 },
