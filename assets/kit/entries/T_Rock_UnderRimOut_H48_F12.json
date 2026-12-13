@@ -1,0 +1,103 @@
+{
+  "name": "T_Rock_UnderRimOut_H48_F12",
+  "kitId": "T_Rock_UnderRimOut_H48_F12",
+  "def": "tools/voxel/defs/terrain/exterior/T_Rock_UnderRimOut_H48.py",
+  "variant": "F12",
+  "group": "terrain",
+  "category": "cliff",
+  "example": false,
+  "tier": "T",
+  "texture": "shared",
+  "textureReason": "META['texture']",
+  "sharedTris": 610,
+  "tags": [
+    "terrain",
+    "underside",
+    "exterior",
+    "floating"
+  ],
+  "solid": false,
+  "island": "any",
+  "palettes": [
+    "meadow",
+    "candy",
+    "crystal",
+    "storm"
+  ],
+  "voxelSize": 1.0,
+  "voxels": [
+    72,
+    48,
+    72
+  ],
+  "span": 72,
+  "footprintStuds": [
+    72.0,
+    48.0,
+    72.0
+  ],
+  "meshSizeStuds": [
+    72.0,
+    44.0,
+    72.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -26.0,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 610,
+  "budget": 3550,
+  "overBudget": false,
+  "voxelCount": 58286,
+  "roles": [
+    "cliff.dark",
+    "cliff.dark.dark",
+    "cliff.shade"
+  ],
+  "atlas": {
+    "width": 1024,
+    "height": 1024,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "T_Rock_UnderRimOut_H48_F12",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 610,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        72.0,
+        44.0,
+        72.0
+      ],
+      "centre": [
+        0.0,
+        26.0,
+        0.0
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [],
+  "collisionMode": "none",
+  "collisionLimit": 12,
+  "geometryHash": "d5d5b104119bf75d",
+  "glbHash": "c510007cd68ac18b",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/T_Rock_UnderRimOut_H48_F12.glb"
+  },
+  "timings": {
+    "build": 0.171,
+    "mesh": 0.137,
+    "bake": 0.0,
+    "render": 0.0
+  }
+}

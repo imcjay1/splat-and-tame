@@ -634,7 +634,7 @@ def hang_depth_to_solid(t: np.ndarray, H: int) -> np.ndarray:
     return Y >= (H - t)[:, None, :]
 
 
-LOBE_P = dict(q=8, step=4, tips=(3, 2, 4))
+LOBE_P = dict(q=8, step=4, tips=(2, 1, 3))
 
 
 def build_under_rim(g: VoxelGrid, ctx, kind: str):

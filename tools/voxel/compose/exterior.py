@@ -334,56 +334,58 @@ def feature_ok(x, z, ext: dict, blockers) -> bool:
 
 
 # ---- strata dip and warp (pass 5) ---------------------------------------------------------------------------------------
-# The rim pieces are instanced, so their strata cannot follow world XZ inside a mesh. Instead each rim cliff and lobe comes
-# in level variants (_exterior.band_levels: A/B/C at 0, F6 and F12 flat, U0/U6/D6/D12 ramps of 6 studs over 64, about
-# 5 degrees) and the composer picks them from one island-wide field: a dipping plane plus a slow warp, quantised to 0/6/12
-# at every cell-boundary point, so neighbours share a level at each joint and the bands step and tilt across the island.
-# Per island: dip direction (degrees), rise across the island (studs), warp amplitude and wavelength.
+# The rim pieces are instanced, so their strata cannot follow world XZ inside a mesh. Instead the rim cliffs, corners and
+# lobes come in level variants (_exterior.band_levels: A/B/C at 0, F6 and F12 flat, U0/U6/D6/D12 ramps of 6 studs over 64,
+# about 5 degrees) and strata_variants() picks them from one island-wide field: a dipping plane plus a slow warp,
+# quantised to 0/6/12 at each piece's ends. Neighbours share their joint point, so they share its level, and the bands
+# step and tilt across the island instead of lining up. Per island: dip direction (degrees), rise across the island
+# (studs), warp amplitude (studs) and wavelength.
 STRATA = {"meadow": dict(dir=25.0, rise=13.0, warp=5.0, wave=300.0, ph=0.3),
           "candy": dict(dir=140.0, rise=11.0, warp=6.0, wave=220.0, ph=1.1),
           "crystal": dict(dir=70.0, rise=14.0, warp=4.0, wave=340.0, ph=2.0),
           "storm": dict(dir=205.0, rise=12.0, warp=7.0, wave=200.0, ph=2.7)}
 LEVEL_STEP = 6
 LEVEL_NAMES = {(6, 6): "F6", (12, 12): "F12", (0, 6): "U0", (6, 12): "U6", (6, 0): "D6", (12, 6): "D12"}
-_MID_LEVELS: dict = {}
+STRATA_KITS = ("T_Rock_Cliff_", "T_Rock_CornerOut_", "T_Rock_CornerIn_", "T_Rock_UnderRim_", "T_Rock_UnderRimOut_")
 
 
-def strata_level(spec, x: float, z: float) -> int:
-    """Strata level (0, 6 or 12 studs) of the island's field at island-local (x, z)."""
-    st = STRATA.get(spec.island.lower())
+def strata_level(island: str, n: float, x: float, z: float) -> int:
+    """Strata level (0, 6 or 12 studs) of the island's field at island-local (x, z); n = island size in studs."""
+    st = STRATA.get(island.lower())
     if not st:
         return 0
-    n = int(round(spec.params.get("grid", 5))) * CELL
     th = math.radians(st["dir"])
     u = ((x - n / 2) * math.cos(th) + (z - n / 2) * math.sin(th)) / n + 0.5          # 0..1 across the island
     w = math.sin(2 * math.pi * x / st["wave"] + st["ph"]) * math.cos(2 * math.pi * z / (st["wave"] * 1.3) - st["ph"])
-    t = st["rise"] * u + st["warp"] * w
-    return int(min(12, max(0, round(t / LEVEL_STEP) * LEVEL_STEP)))
+    return int(min(12, max(0, round((st["rise"] * u + st["warp"] * w) / LEVEL_STEP) * LEVEL_STEP)))
 
 
-def level_variant(v: str, a: int, b: int, yaw: float, along) -> str:
-    """The variant for a piece whose strata run from level a to b in the `along` direction (A/B/C stay at level 0)."""
-    lx = rot(yaw) @ np.array([1.0, 0.0, 0.0])
-    if lx[0] * along[0] + lx[2] * along[1] < 0:          # the piece's local +x runs against `along`
-        a, b = b, a
-    return LEVEL_NAMES.get((a, b), v) if (a, b) != (0, 0) else v
-
-
-def run_levels(widths: list, la: int, lb: int) -> list[tuple[int, int]]:
-    """(start, end) level of each piece of a run from la to lb: flat, with 6-stud ramps on 64-wide pieces nearest the
-    run's middle (a run without enough 64s leaves the rest of the step at its far joint)."""
-    steps = (lb - la) // LEVEL_STEP
-    order = sorted([i for i, w in enumerate(widths) if w == 64], key=lambda i: abs(i - (len(widths) - 1) / 2))
-    ramps = set(order[:abs(steps)])
-    out, cur = [], la
-    for i, w in enumerate(widths):
-        if i in ramps:
-            nxt = cur + LEVEL_STEP * (1 if steps > 0 else -1)
-            out.append((cur, nxt))
-            cur = nxt
+def strata_variants(pieces: list, island: str, n: float) -> int:
+    """Rename the level-0 A/B/C rim cliffs, corners and lobes in `pieces` (island-local, role bluff or underside) to the
+    variant of their strata levels: a straight's start and end come from the field at its two joint points (64-wide
+    pieces ramp by 6; narrower ones stay flat at their start level), corners and corner lobes take the level at their
+    pivot. Returns how many changed. Placement is untouched."""
+    changed = 0
+    for p in pieces:
+        k = p["kit"]
+        if p.get("role") not in ("bluff", "underside") or not k.startswith(STRATA_KITS) or k[-2:] not in ("_A", "_B", "_C"):
+            continue
+        stem, v = k[:-2], k[-1]
+        x, _, z = p["p"]
+        if k.startswith(("T_Rock_Cliff_", "T_Rock_UnderRim_")):
+            w = foot(k)[0]
+            lx = rot(p["yaw"]) @ np.array([1.0, 0.0, 0.0])
+            a = strata_level(island, n, x - lx[0] * w / 2, z - lx[2] * w / 2)
+            b = strata_level(island, n, x + lx[0] * w / 2, z + lx[2] * w / 2)
+            if w != 64 or abs(b - a) != LEVEL_STEP:
+                b = a
         else:
-            out.append((cur, cur))
-    return out
+            a = b = strata_level(island, n, x, z)
+        nv = LEVEL_NAMES.get((a, b))
+        if nv:
+            p["kit"] = f"{stem}_{nv}"
+            changed += 1
+    return changed
 
 
 def rim_layout(spec, ext: dict, rng, place, features: list | None = None):
@@ -418,23 +420,17 @@ def rim_layout(spec, ext: dict, rng, place, features: list | None = None):
             a1 -= 16
         pieces = partition(int(a1 - a0), ext, pick)
         FH = (ext.get("feature_heights") or {}).get(H)
-        ends = [ctr + out * HALF + along * q for q in (-HALF, HALF)]
-        la, lb = (strata_level(spec, *pt) for pt in ends)
-        lvls = run_levels([w for w, _ in pieces], la, lb)
         a = a0
-        mid_level = la
-        for (w, v), (sa, sb) in zip(pieces, lvls):
+        for w, v in pieces:
             mid = a + w / 2
-            if a <= 0 < a + w:
-                mid_level = int(round(sa + (sb - sa) * (0 - a) / w / LEVEL_STEP)) * LEVEL_STEP
             bp = ctr + out * HALF + along * mid           # boundary point at the piece centre
-            k = ext["cliff"].format(w=w, h=H, v=level_variant(v, sa, sb, yaw, along))
+            k = ext["cliff"].format(w=w, h=H, v=v)
             p = bp - out * (BACK - (BACK + JUT) / 2)      # pivot: the plane is 2 studs outward of the grid centre
             feat = None
             # no features within 40 of a convex corner (the bastion's) or a step cap
             near_end = (mid - a0 < 40 and kinds[-1] in ("convex", "step")) or \
                        (a1 - mid < 40 and kinds[1] in ("convex", "step"))
-            if ext.get("headland") and FH and not near_end and sa == sb:      # a ramp piece never turns feature
+            if ext.get("headland") and FH and not near_end:
                 jz = bp + out * 14
                 want = plain >= 128 or rng.random() < (ext["p_headland"] if w == 64 else ext["p_buttress"])
                 if want and plain >= 32 and w in (64, 32) and feature_ok(jz[0], jz[1], ext, blockers):
@@ -462,7 +458,6 @@ def rim_layout(spec, ext: dict, rng, place, features: list | None = None):
                 hp = bp + along * off + out * 2.0
                 place(hk, hp[0], f - 1.0 - grid_h(hk), hp[1], yaw, "bluff")
             a += w
-        _MID_LEVELS[(spec.island, cell, e)] = (la, mid_level, lb)
         # corners, each once
         for s in (-1, 1):
             if kinds[s] not in ("convex", "concave", "step"):
@@ -474,8 +469,6 @@ def rim_layout(spec, ext: dict, rng, place, features: list | None = None):
                 continue
             done_corners.add(key)
             v = corner_pick.pick(ext["variants"])
-            cl = strata_level(spec, *corner_pt)
-            v = LEVEL_NAMES.get((cl, cl), v) if cl else v
             if kinds[s] in ("convex", "step"):
                 cyaw = yaw_two((0, -1), (-1, 0), (dx, dz), perp)
                 p = corner_pt - out * 4 - np.array(perp, float) * 4
@@ -526,15 +519,9 @@ def under_layout(spec, ext: dict, rng, place, bottoms: dict, core_top: float):
         along = np.array([0.0, 1.0]) if dx else np.array([1.0, 0.0])
         ctr = np.array([cell[0] * CELL + HALF, cell[1] * CELL + HALF], float)
         yaw = yaw_for((0, -1), (dx, dz))
-        la, lm, lb = _MID_LEVELS.get((spec.island, cell, e), (0, 0, 0))
         for k, mid in enumerate((-32.0, 32.0)):
             s = -1 if k == 0 else 1
             kind = end_kind(spec, cell, e, s, ext.get("step_min"))
-            ea, eb = (la, lm) if k == 0 else (lm, lb)
-            if abs(eb - ea) > LEVEL_STEP:
-                eb = ea + LEVEL_STEP * (1 if eb > ea else -1)
-            cl = la if k == 0 else lb                      # the corner point's level (corner and step lobes)
-            cv = lambda v: (LEVEL_NAMES.get((cl, cl), v) if cl else v)  # noqa: E731
             if kind == "step":
                 # a step down to the neighbour along the rim: a second lobe turned to face the lower cell, hanging
                 # from this cell's cliff bottom, so the drop shows rock tapering in, not a flat end face or a gap
@@ -542,7 +529,7 @@ def under_layout(spec, ext: dict, rng, place, bottoms: dict, core_top: float):
                 corner_pt = ctr + out * HALF + np.array(perp, float) * HALF
                 bp2 = corner_pt - out * 32
                 p2 = bp2 - np.array(perp, float) * (28 + li)
-                place(ext["under_rim"].format(h=H, v=cv(pick.pick(ext["variants"]))), p2[0], top - H + 0.5, p2[1],
+                place(ext["under_rim"].format(h=H, v=pick.pick(ext["variants"])), p2[0], top - H + 0.5, p2[1],
                       yaw_for((0, -1), perp), "underside")
             if kind == "convex":
                 perp = (0, s) if dx else (s, 0)
@@ -553,13 +540,12 @@ def under_layout(spec, ext: dict, rng, place, bottoms: dict, core_top: float):
                 done.add(key)
                 cyaw = yaw_two((0, -1), (-1, 0), (dx, dz), perp)
                 p = corner_pt - (out + np.array(perp, float)) * (28 + li)
-                place(ext["under_rim_out"].format(h=H, v=cv(pick.pick(ext["variants"]))), p[0], top - H, p[1], cyaw,
+                place(ext["under_rim_out"].format(h=H, v=pick.pick(ext["variants"])), p[0], top - H, p[1], cyaw,
                       "underside")
                 continue
             bp = ctr + out * HALF + along * mid
             p = bp - out * (28 + li)
-            place(ext["under_rim"].format(h=H, v=level_variant(pick.pick(ext["variants"]), ea, eb, yaw, along)),
-                  p[0], top - H, p[1], yaw, "underside")
+            place(ext["under_rim"].format(h=H, v=pick.pick(ext["variants"])), p[0], top - H, p[1], yaw, "underside")
     # core: the island interior inside the 64-stud ring, 4 x 4 cells of 128 around the island centre
     n = int(round(spec.params.get("grid", 5)))
     half = n * CELL / 2

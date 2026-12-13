@@ -9,7 +9,7 @@
   "tier": "S",
   "texture": "unique",
   "textureReason": "area atlas costs over 1.5x the triangles",
-  "sharedTris": 1064,
+  "sharedTris": 1100,
   "tags": [
     "exempt-span",
     "terrain",
@@ -55,10 +55,9 @@
   "groundY": 48.0,
   "closedSides": [
     "+x",
-    "-x",
-    "+z"
+    "-x"
   ],
-  "tris": 694,
+  "tris": 696,
   "budget": 2200,
   "overBudget": false,
   "voxelCount": 30826,
@@ -74,7 +73,7 @@
     "stone.shade"
   ],
   "atlas": {
-    "width": 512,
+    "width": 1024,
     "height": 512,
     "texelsPerVoxel": 4
   },
@@ -83,7 +82,7 @@
       "name": "St_CliffWall_H48_C",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 694,
+      "tris": 696,
       "transparency": 0.0,
       "role": null,
       "size": [
@@ -247,19 +246,19 @@
   ],
   "collisionMode": "kit",
   "collisionLimit": 12,
-  "geometryHash": "b2f9598a74f33aaf",
-  "glbHash": "ca2f78ef937a2fce",
+  "geometryHash": "e2cf1195c326082d",
+  "glbHash": "40f265f9b36477c2",
   "textureHash": {
-    "storm_a": "f12b96475bd863e0",
-    "storm_ab": "a55395939dc72515",
-    "storm_b": "50f903a4fe87acb0",
-    "storm_bb": "225d959118f0f1bb",
-    "storm_c": "058c65a44658835f",
-    "storm_cb": "89ac31652093304e",
-    "storm_d": "0231e8a2c8d07a9c",
-    "storm_db": "3d02136919aa9236",
-    "storm_e": "f45baaa315690136",
-    "storm_eb": "03b18e36e056ca28"
+    "storm_a": "8a6d58d381f92bee",
+    "storm_ab": "0754257576c47ee3",
+    "storm_b": "012e583184150902",
+    "storm_bb": "b4603c8ea1faa84b",
+    "storm_c": "4dbe7be9473cb527",
+    "storm_cb": "fafecd55cbe15a9c",
+    "storm_d": "5f0cbb860f3189bc",
+    "storm_db": "7db13f96416c4ec4",
+    "storm_e": "776201a6f7fa33a9",
+    "storm_eb": "e41c158688b6a617"
   },
   "spec": {},
   "sockets": null,
@@ -277,9 +276,9 @@
     "texture:storm_eb": "assets/kit/textures/St_CliffWall_H48_C__storm_eb.png"
   },
   "timings": {
-    "build": 0.003,
-    "mesh": 0.009,
-    "bake": 0.244,
-    "render": 0.361
+    "build": 0.013,
+    "mesh": 0.033,
+    "bake": 1.235,
+    "render": 1.564
   }
 }

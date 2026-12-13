@@ -9,7 +9,7 @@
   "tier": "S",
   "texture": "unique",
   "textureReason": "area atlas costs over 1.5x the triangles",
-  "sharedTris": 792,
+  "sharedTris": 820,
   "tags": [
     "terrain",
     "cliff",
@@ -54,10 +54,9 @@
   "groundY": 32.0,
   "closedSides": [
     "+x",
-    "-x",
-    "+z"
+    "-x"
   ],
-  "tris": 488,
+  "tris": 490,
   "budget": 1500,
   "overBudget": false,
   "voxelCount": 21106,
@@ -65,6 +64,7 @@
     "grass",
     "grass.shade",
     "rock",
+    "rock.dark",
     "rock.light",
     "rock.shade",
     "stone",
@@ -73,7 +73,7 @@
   ],
   "atlas": {
     "width": 512,
-    "height": 256,
+    "height": 512,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -81,7 +81,7 @@
       "name": "St_CliffWall_H32_A",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 488,
+      "tris": 490,
       "transparency": 0.0,
       "role": null,
       "size": [
@@ -113,19 +113,19 @@
   ],
   "collisionMode": "kit",
   "collisionLimit": 12,
-  "geometryHash": "c477ba03f9e36d0e",
-  "glbHash": "76c7c38a3cebba50",
+  "geometryHash": "7f07987f42f72600",
+  "glbHash": "4da7783b0a86be7e",
   "textureHash": {
-    "storm_a": "6ad29cc3a4a367c7",
-    "storm_ab": "7e79e8cd0b7aad7f",
-    "storm_b": "3a70cb50c3638f13",
-    "storm_bb": "19e690db09377f66",
-    "storm_c": "e911a404fbb29171",
-    "storm_cb": "ea7c490ff5c43569",
-    "storm_d": "cc4c4cf348544a50",
-    "storm_db": "56458c0b961ba0ff",
-    "storm_e": "08de4ccb7b2389bc",
-    "storm_eb": "24241e7b22a4ca53"
+    "storm_a": "ef1f1a3f753b3eba",
+    "storm_ab": "8d0d0af92da162f7",
+    "storm_b": "894cba30235cb512",
+    "storm_bb": "a8c2cf0bfdf49dae",
+    "storm_c": "d6a5b45fe2c8ab40",
+    "storm_cb": "97d980deb8e382f1",
+    "storm_d": "6785b815ec2b65ad",
+    "storm_db": "0917c548de7c7af9",
+    "storm_e": "e601cf8b6773ab7e",
+    "storm_eb": "ecb8f83e4af66c03"
   },
   "spec": {},
   "sockets": null,
@@ -144,8 +144,8 @@
   },
   "timings": {
     "build": 0.002,
-    "mesh": 0.008,
-    "bake": 0.167,
-    "render": 0.217
+    "mesh": 0.024,
+    "bake": 0.987,
+    "render": 1.124
   }
 }

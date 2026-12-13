@@ -1,0 +1,104 @@
+{
+  "name": "T_Rock_Cliff_64_H8_U0",
+  "kitId": "T_Rock_Cliff_64_H8_U0",
+  "def": "tools/voxel/defs/terrain/exterior/T_Rock_Cliff_64_H8.py",
+  "variant": "U0",
+  "group": "terrain",
+  "category": "cliff",
+  "example": false,
+  "tier": "T",
+  "texture": "shared",
+  "textureReason": "META['texture']",
+  "sharedTris": 516,
+  "tags": [
+    "terrain",
+    "cliff",
+    "exterior"
+  ],
+  "solid": false,
+  "island": "any",
+  "palettes": [
+    "meadow",
+    "candy",
+    "crystal",
+    "storm"
+  ],
+  "voxelSize": 1.0,
+  "voxels": [
+    64,
+    8,
+    20
+  ],
+  "span": 64,
+  "footprintStuds": [
+    64.0,
+    8.0,
+    20.0
+  ],
+  "meshSizeStuds": [
+    64.0,
+    8.0,
+    20.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -4.0,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 516,
+  "budget": 1350,
+  "overBudget": false,
+  "voxelCount": 2904,
+  "roles": [
+    "cliff.dark",
+    "cliff.light",
+    "grass",
+    "soil",
+    "stone"
+  ],
+  "atlas": {
+    "width": 1024,
+    "height": 1024,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "T_Rock_Cliff_64_H8_U0",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 516,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        64.0,
+        8.0,
+        20.0
+      ],
+      "centre": [
+        0.0,
+        4.0,
+        0.0
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [],
+  "collisionMode": "none",
+  "collisionLimit": 12,
+  "geometryHash": "71d141284442f4fb",
+  "glbHash": "53c5c51e594a626a",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/T_Rock_Cliff_64_H8_U0.glb"
+  },
+  "timings": {
+    "build": 0.003,
+    "mesh": 0.026,
+    "bake": 0.0,
+    "render": 0.0
+  }
+}

@@ -22,15 +22,13 @@
     "candy",
     "crystal",
     "storm",
-    "candy_b",
     "candy_c",
     "candy_d",
     "crystal_a",
     "crystal_b",
     "crystal_bb",
     "crystal_c",
-    "meadow_a",
-    "storm_c"
+    "meadow_a"
   ],
   "voxelSize": 1.0,
   "voxels": [
@@ -108,8 +106,8 @@
     "glb": "assets/kit/meshes/T_Rock_Cliff_64_H32_C.glb"
   },
   "timings": {
-    "build": 0.027,
-    "mesh": 0.035,
+    "build": 0.004,
+    "mesh": 0.005,
     "bake": 0.0,
     "render": 0.0
   }
