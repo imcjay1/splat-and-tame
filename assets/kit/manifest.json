@@ -59249,6 +59249,208 @@
       "sockets": null,
       "glb": "assets/kit/meshes/H_Fountain_A.glb"
     },
+    "H_FusionForge_A": {
+      "category": "prop",
+      "group": "hub",
+      "tier": "S",
+      "tags": [
+        "forge",
+        "hub",
+        "solid"
+      ],
+      "solid": true,
+      "island": "hub",
+      "texture": "unique",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": {
+        "hub": null
+      },
+      "variants": [
+        "hub"
+      ],
+      "voxelSize": 0.5,
+      "voxels": [
+        24,
+        30,
+        20
+      ],
+      "sizeStuds": [
+        12.0,
+        14.0,
+        10.0
+      ],
+      "footprintStuds": [
+        12.0,
+        15.0,
+        10.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -7.0,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 694,
+      "parts": [
+        {
+          "name": "H_FusionForge_A",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            12.0,
+            14.0,
+            10.0
+          ],
+          "centre": [
+            0.0,
+            7.0,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [
+        {
+          "c": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "s": [
+            12.0,
+            2.0,
+            10.0
+          ]
+        },
+        {
+          "c": [
+            0.0,
+            3.0,
+            -2.0
+          ],
+          "s": [
+            12.0,
+            2.0,
+            2.0
+          ]
+        },
+        {
+          "c": [
+            -1.0,
+            3.0,
+            0.0
+          ],
+          "s": [
+            10.0,
+            2.0,
+            2.0
+          ]
+        },
+        {
+          "c": [
+            -3.0,
+            3.0,
+            -4.0
+          ],
+          "s": [
+            2.0,
+            2.0,
+            2.0
+          ]
+        },
+        {
+          "c": [
+            0.0,
+            3.0,
+            2.0
+          ],
+          "s": [
+            8.0,
+            2.0,
+            2.0
+          ]
+        },
+        {
+          "c": [
+            0.0,
+            3.0,
+            4.0
+          ],
+          "s": [
+            4.0,
+            2.0,
+            2.0
+          ]
+        },
+        {
+          "c": [
+            3.0,
+            3.0,
+            -4.0
+          ],
+          "s": [
+            2.0,
+            2.0,
+            2.0
+          ]
+        },
+        {
+          "c": [
+            0.0,
+            5.0,
+            0.0
+          ],
+          "s": [
+            8.0,
+            2.0,
+            2.0
+          ]
+        },
+        {
+          "c": [
+            0.0,
+            5.0,
+            -2.0
+          ],
+          "s": [
+            4.0,
+            2.0,
+            2.0
+          ]
+        },
+        {
+          "c": [
+            0.0,
+            5.0,
+            2.0
+          ],
+          "s": [
+            4.0,
+            2.0,
+            2.0
+          ]
+        },
+        {
+          "c": [
+            0.0,
+            13.0,
+            0.0
+          ],
+          "s": [
+            4.0,
+            2.0,
+            2.0
+          ]
+        }
+      ],
+      "sockets": null,
+      "glb": "assets/kit/meshes/H_FusionForge_A.glb"
+    },
     "H_House_A": {
       "category": "building",
       "group": "hub",
@@ -61593,6 +61795,163 @@
         "glowParts": "H_Portal_<Island>_Glow: tiny studs and gem; dim or recolour when locked"
       },
       "glb": "assets/kit/meshes/H_Portal_Storm.glb"
+    },
+    "H_SkillShrine_A": {
+      "category": "prop",
+      "group": "hub",
+      "tier": "S",
+      "tags": [
+        "shrine",
+        "hub",
+        "solid"
+      ],
+      "solid": true,
+      "island": "meadow",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "meadow",
+        "candy",
+        "crystal",
+        "storm",
+        "hub"
+      ],
+      "voxelSize": 0.5,
+      "voxels": [
+        24,
+        56,
+        24
+      ],
+      "sizeStuds": [
+        12.0,
+        27.5,
+        12.0
+      ],
+      "footprintStuds": [
+        12.0,
+        28.0,
+        12.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -13.75,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 2064,
+      "parts": [
+        {
+          "name": "H_SkillShrine_A",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            12.0,
+            27.5,
+            12.0
+          ],
+          "centre": [
+            0.0,
+            13.75,
+            0.0
+          ],
+          "meshId": null
+        },
+        {
+          "name": "H_SkillShrine_A_Glow",
+          "material": "Neon",
+          "textured": false,
+          "role": "glow",
+          "transparency": 0.0,
+          "colour": {
+            "meadow": "#FFE9A0",
+            "candy": "#8FF0D0",
+            "crystal": "#9AD8FF",
+            "storm": "#3FE0D0",
+            "hub": "#FFE9A0"
+          },
+          "size": [
+            8.5,
+            22.5,
+            8.5
+          ],
+          "centre": [
+            -0.25,
+            12.25,
+            -0.25
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [
+        {
+          "c": [
+            0.0,
+            2.0,
+            0.0
+          ],
+          "s": [
+            12.0,
+            4.0,
+            4.0
+          ]
+        },
+        {
+          "c": [
+            0.0,
+            2.0,
+            -4.0
+          ],
+          "s": [
+            4.0,
+            4.0,
+            4.0
+          ]
+        },
+        {
+          "c": [
+            0.0,
+            2.0,
+            4.0
+          ],
+          "s": [
+            4.0,
+            4.0,
+            4.0
+          ]
+        },
+        {
+          "c": [
+            0.0,
+            8.0,
+            0.0
+          ],
+          "s": [
+            4.0,
+            8.0,
+            4.0
+          ]
+        },
+        {
+          "c": [
+            0.0,
+            20.0,
+            0.0
+          ],
+          "s": [
+            4.0,
+            8.0,
+            4.0
+          ]
+        }
+      ],
+      "sockets": null,
+      "glb": "assets/kit/meshes/H_SkillShrine_A.glb"
     },
     "K_Cloud_L_A": {
       "category": "prop",

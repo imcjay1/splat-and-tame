@@ -98,7 +98,8 @@ class Hub:
         rim's turf lip is the edge now, the fall barriers (functional.fallBarriers, 12 high on all four sides) keep it
         fall-safe, and short hedge runs stand behind the pens on the south, west and east rims. The north rim stays
         open: it is the view from the plot 1 to 3 spawn pads to the islands."""
-        runs = [("S", x) for x in (-100, -4, 92)] + [("W", 0), ("E", 0)]
+        # (hub4: the west and east runs went to pay for the Skill Shrine and Fusion Forge)
+        runs = [("S", x) for x in (-100, -4, 92)]
         for e, c in runs:
             dx, dz = {"S": (0, 1), "W": (-1, 0), "E": (1, 0)}[e]
             for o in (-4, 4):
@@ -144,7 +145,8 @@ class Hub:
         for x, z, yaw in ((0, -11, 0), (0, 23, 0), (17, 6, 90)):
             self.box_for(self.add("D_Planter_B", x, 0, z, yaw, cls="M", palette="Meadow_A"), 0.9, "fountain planter")
         # benches facing the fountain
-        for x, z, face in ((-24, -10, (1, 0)), (24, -10, (-1, 0)), (25, 30, (-1, 0))):
+        # (hub4) the third bench (25, 30) made way for the Skill Shrine
+        for x, z, face in ((-24, -10, (1, 0)), (24, -10, (-1, 0))):
             self.box_for(self.add("D_Bench_A", x, 0, z, yaw_for((0, -1), face), cls="M"), 0.8, "bench")
         # banners in each island's colours (D_Flag_A in that island's A palette): poles a stud outside each portal's
         # passage, 4 studs out from its face, pennants flying outward across the pillars, so the passage and the
@@ -154,14 +156,11 @@ class Hub:
                            ("Candy", ((12, -33, (-1, 0)), (24, -33, (1, 0)))),
                            ("Crystal", ((-34, -20, (0, -1)), (-34, -8, (0, 1)))),
                            ("Storm", ((34, -20, (0, -1)), (34, -8, (0, 1))))):
-            for px, pz, fly in poles:
+            for px, pz, fly in poles[:1]:     # (hub4) one banner a portal, for the triangle budget
                 yaw = yaw_for((1, 0), fly)
                 a = np.array([px, 0, pz], float) - rot(yaw) @ np.array([-3.75, 0, 0])
                 self.add("D_Flag_A", a[0], 0, a[2], yaw, cls="S", palette=f"{isl}_A", note=f"{isl} portal banner")
-        # lamps either side of the lane to the Puff Bridge (the two Neon parts the budget leaves)
-        for x in (39, 57):
-            self.add("O_Lantern_Post_B", x, 0, -50, 0, cls="S")
-            self.slab([x, 4, -50], [1.5, 8, 1.5], "prop", "lamp post")
+        # (hub4) the two lane lamps went: their Neon pays for the Skill Shrine's glowing nodes (hub Neon cap 40)
         # market by the egg shop: a stall north of it facing the portals, one south of it facing the lane, crates
         self.box_for(self.add("D_MarketStall_A", -36, 0, 6, 0, cls="M", palette="Meadow_A"), 0.9, "market stall")
         self.box_for(self.add("D_MarketStall_A", -30, 0, 44, 180, cls="M", palette="Meadow_A"), 0.9, "market stall")
@@ -180,13 +179,7 @@ class Hub:
                     self.slab([gx, 4, sz * az], [2, 8, 2], "prop", "garden tree trunk")
                 else:
                     self.box_for(pc, 0.9, "garden " + k)
-        for x, z, k in ((38, -100, "D_Planter_B"), (58, -100, "D_Planter_B"), (37, -82, "N_Tree_Puff_S_A"),
-                        (59, -118, "N_Tree_Puff_S_A")):
-            pc = self.add(k, x, 0, z, 90, cls="M", **({"palette": "Meadow_A"} if k == "D_Planter_B" else {}))
-            if k == "N_Tree_Puff_S_A":
-                self.slab([x, 4, z], [2, 8, 2], "prop", "avenue tree trunk")
-            else:
-                self.box_for(pc, 0.9, "avenue planter")
+        # (hub4) the Puff Bridge lane's planters and trees went to pay for the Skill Shrine and Fusion Forge
 
     def islets(self):
         """Mini-islets and low clouds beyond the edge, in the shell (Persistent, no collision): south, east and west,
@@ -208,6 +201,40 @@ class Hub:
         # a small tree on two of the islets (islet M top = 10 studs above its anchor)
         for x, y, z in ((30, 2, 190), (-190, 4, 40)):
             self.shell.append({"kit": "N_Tree_Puff_S_A", "p": [x, y, z], "yaw": 0, "solid": False, "role": "islet"})
+
+    def interactables(self) -> list[dict]:
+        """(hub4, pass 4) Skill Shrine on the plaza's south-east, in view of the south plots' spawn pads and the
+        fountain; Fusion Forge on the lawn by the south-east pens (between Plot6 and Plot5, south of the Plot5 path).
+        BuildStages adopts each piece into Functional.<name>, adds an invisible Prompt part as PrimaryPart and tags the
+        Model (SkillShrine: stattree4's client adds the ProximityPrompt; FusionForge: pets4-ui opens the Fuse tab)."""
+        out = []
+        for k, name, role, x, z, yaw, tag, prompt in (
+                ("H_SkillShrine_A", "SkillShrine", "skillShrine", 24, 36, 0, "SkillShrine", [12, 10, 12]),
+                ("H_FusionForge_A", "FusionForge", "fusionForge", 48, 64, 0, "FusionForge", [12, 8, 10])):
+            pc = self.add(k, x, 0, z, yaw, cls="L", role=role)
+            self.box_for(pc, 0.85, name)
+            out.append({"name": name, "role": role, "p": pc["p"], "yaw": yaw, "promptSize": prompt, "tags": [tag],
+                        "attributes": {}})
+        return out
+
+    def guide_markers(self) -> list[dict]:
+        """(hub4) world onboarding targets (OnboardingTarget, GuideKey): the far end of the Puff Bridge on Meadow_01's
+        rim, and the entry gates of Meadow_02 to Meadow_04 (their gateIn, read from the Meadow layouts; the markers live
+        in the hub's Persistent Functional, so the Meadow files are untouched)."""
+        import json
+        out = [{"name": "Guide_Bridge", "p": [48, 3, -240], "size": [8, 6, 4], "tags": ["OnboardingTarget"],
+                "attributes": {"GuideKey": "Bridge"}}]
+        org = ISLAND_ORIGINS["Meadow"]
+        for sid in ("Meadow_02", "Meadow_03", "Meadow_04"):
+            L = json.load(open(os.path.join(LAYOUTS, "Meadow", f"{sid}.json")))
+            c = L["cell"]
+            g = L["functional"]["gateIn"]["p"]
+            x = org[0] + c[0] * 128 + 64 + g[0]
+            z = org[2] + c[1] * 128 + 64 + g[2]
+            y = org[1] + L["floorY"] + 3
+            out.append({"name": f"Guide_Gate_{sid}", "p": [x, y, z], "size": [8, 6, 8], "tags": ["OnboardingTarget"],
+                        "attributes": {"GuideKey": f"Gate:{sid}"}})
+        return out
 
     def rock_edge(self):
         """Exterior kit rim (shell, hub palette), silhouette3 (13 Dec 2026, art review pass 3 item 13): H32 rock cliffs
@@ -422,8 +449,18 @@ class Hub:
             # stone paths now mark the plots
             self.plot_path(pid, o, R, front, m)
             t = R @ np.array([24, 0, 24.0 * m]) + o
-            self.add("N_Tree_Puff_S_A", t[0], 0, t[2], 90 * (pid % 4), cls="L", plot=f"Plot{pid}")
-            self.slab([t[0], 4, t[2]], [2, 8, 2], "prop", f"Plot{pid} tree trunk")
+            if pid % 2:                      # (hub4) corner plots keep their tree; the middle plots' went for budget
+                self.add("N_Tree_Puff_S_A", t[0], 0, t[2], 90 * (pid % 4), cls="L", plot=f"Plot{pid}")
+                self.slab([t[0], 4, t[2]], [2, 8, 2], "prop", f"Plot{pid} tree trunk")
+            # (hub4) onboarding targets on the plot (OnboardingTarget, GuideKey, PlotIndex): the first-upgrade stand
+            # and the pen, built as invisible parts under the plot (BuildStages buildMarkers)
+            fr = next((st for st in stands if st.get("upgradeId") == "FireRate"), None)
+            info["markers"] = [m for m in (
+                {"name": "Guide_StandFireRate", "p": [fr["p"][0], 3, fr["p"][2]], "size": [4, 6, 4],
+                 "tags": ["OnboardingTarget"], "attributes": {"GuideKey": "Stand:FireRate", "PlotIndex": pid}}
+                if fr else None,
+                {"name": "Guide_Pen", "p": [info["pen"]["p"][0], 3, info["pen"]["p"][2]], "size": [6, 6, 6],
+                 "tags": ["OnboardingTarget"], "attributes": {"GuideKey": "Pen", "PlotIndex": pid}}) if m]
             plots[f"Plot{pid}"] = info
 
         self.puff_bridge()
@@ -436,6 +473,7 @@ class Hub:
 
         self.gardens()
         self.rim()
+        inter = self.interactables()
 
         # underside (Persistent): 3 x 3 of 96-stud chunks under the plaza ring, keel under the centre (rock_edge() does
         # the exterior kit's instead)
@@ -471,6 +509,8 @@ class Hub:
                 "flockRing": {"p": [0, 0, 6], "radius": 22},
                 "puffBridge": {"from": [48, 0, -144], "to": [48, 0, -240], "toStage": "Meadow_01", "width": BRIDGE_WALK,
                                "mouth": BRIDGE_MOUTH, "note": "flat deck slab, top y 0; bridge-deck check"},
+                "interactables": inter,
+                "markers": self.guide_markers(),
                 "fallBarriers": [{"c": [0, 6, -144.5], "s": [288, 12, 1], "gap": {"x": [40, 56]}},
                                  {"c": [0, 6, 144.5], "s": [288, 12, 1]}, {"c": [-144.5, 6, 0], "s": [1, 12, 288]},
                                  {"c": [144.5, 6, 0], "s": [1, 12, 288]}],

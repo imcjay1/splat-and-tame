@@ -1061,6 +1061,30 @@ local function promptOn(model: Model, at: CFrame, size: Vector3)
 	return part
 end
 
+-- tags (list) and attributes (map) a layout entry carries onto a built instance (hub4: functional.markers and
+-- functional.interactables; values are strings, numbers or booleans)
+local function tagAll(inst: Instance, entry: any)
+	for _, t in entry.tags or {} do
+		CollectionService:AddTag(inst, t)
+	end
+	for k, v in entry.attributes or {} do
+		inst:SetAttribute(k, v)
+	end
+end
+
+-- functional.markers: invisible, non-colliding, non-querying Parts (onboarding targets and the like) named, sized and
+-- tagged as the layout says, under `parent`
+local function buildMarkers(list: { any }?, parent: Instance)
+	if not list or #list == 0 then
+		return
+	end
+	local folder = newFolder("Markers", parent)
+	for _, mk in list do
+		local part = invisiblePart(mk.name or "Marker", v3(mk.size or { 4, 4, 4 }), CFrame.new(v3(mk.p)), folder)
+		tagAll(part, mk)
+	end
+end
+
 -- Workspace.Plots.PlotN (World.PlotParts): Art (one Atomic Model), Spawn (SpawnLocation on the pad top), Pen,
 -- StartSpawnZone, Stands (UpgradeStand Models carrying their kit piece), DailyGift, Rebirth, Index.
 local function buildPlot(plotsFolder: Instance, pl: any, pal: string?, stats: any): Model?
@@ -1101,6 +1125,8 @@ local function buildPlot(plotsFolder: Instance, pl: any, pal: string?, stats: an
 			task.wait()
 		end
 	end
+
+	buildMarkers(pl.markers, plot)
 
 	-- Spawn: SpawnLocation whose top is the spawn pad top
 	if pl.spawn then
@@ -1298,6 +1324,15 @@ function BuildStages.buildHub(force: boolean?): (Model?, any)
 			tag(ring, "FlockRing", { Radius = f.flockRing.radius })
 		end
 	end
+	-- interactables (hub4): the role piece in its own Model under Functional, an invisible Prompt part as PrimaryPart,
+	-- the Model tagged (SkillShrine, FusionForge) for the systems that add their ProximityPrompts
+	for _, it in f.interactables or {} do
+		local m = newModel(it.name, func)
+		adopt(placed, it.role, it.p, m)
+		promptOn(m, at(it.p, it.yaw), v3(it.promptSize or { 8, 8, 8 }))
+		tagAll(m, it)
+	end
+	buildMarkers(f.markers, func)
 	if f.puffBridge then
 		local e = invisiblePart("PuffBridge", Vector3.new(4, 1, 4), at(f.puffBridge.to) * CFrame.new(0, 0.5, 0), func)
 		e:SetAttribute("ToStage", f.puffBridge.toStage)
