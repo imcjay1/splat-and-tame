@@ -9,7 +9,7 @@
   "tier": "T",
   "texture": "shared",
   "textureReason": "META['texture']",
-  "sharedTris": 1042,
+  "sharedTris": 810,
   "tags": [
     "terrain",
     "underside",
@@ -23,10 +23,7 @@
     "candy",
     "crystal",
     "storm",
-    "candy_c",
-    "crystal_b",
-    "meadow_a",
-    "storm_c"
+    "meadow_a"
   ],
   "voxelSize": 1.0,
   "voxels": [
@@ -52,10 +49,10 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 1042,
+  "tris": 810,
   "budget": 4100,
   "overBudget": false,
-  "voxelCount": 178352,
+  "voxelCount": 178230,
   "roles": [
     "cliff",
     "cliff.dark",
@@ -72,7 +69,7 @@
       "name": "T_Rock_UnderRim_64_H96_B",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 1042,
+      "tris": 810,
       "transparency": 0.0,
       "role": null,
       "size": [
@@ -91,8 +88,8 @@
   "collision": [],
   "collisionMode": "none",
   "collisionLimit": 12,
-  "geometryHash": "3df496063b1b6c77",
-  "glbHash": "3a4ea8e91cbe7fe0",
+  "geometryHash": "3381df829d9fa4a2",
+  "glbHash": "c365b94bf02133f8",
   "textureHash": {},
   "spec": {},
   "sockets": null,
@@ -100,8 +97,8 @@
     "glb": "assets/kit/meshes/T_Rock_UnderRim_64_H96_B.glb"
   },
   "timings": {
-    "build": 0.167,
-    "mesh": 0.244,
+    "build": 0.028,
+    "mesh": 0.038,
     "bake": 0.0,
     "render": 0.0
   }

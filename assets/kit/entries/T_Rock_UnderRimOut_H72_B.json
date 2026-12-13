@@ -9,7 +9,7 @@
   "tier": "T",
   "texture": "shared",
   "textureReason": "META['texture']",
-  "sharedTris": 812,
+  "sharedTris": 692,
   "tags": [
     "terrain",
     "underside",
@@ -22,8 +22,7 @@
     "meadow",
     "candy",
     "crystal",
-    "storm",
-    "storm_c"
+    "storm"
   ],
   "voxelSize": 1.0,
   "voxels": [
@@ -49,10 +48,10 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 812,
+  "tris": 692,
   "budget": 4150,
   "overBudget": false,
-  "voxelCount": 88564,
+  "voxelCount": 88467,
   "roles": [
     "cliff",
     "cliff.dark",
@@ -69,7 +68,7 @@
       "name": "T_Rock_UnderRimOut_H72_B",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 812,
+      "tris": 692,
       "transparency": 0.0,
       "role": null,
       "size": [
@@ -88,8 +87,8 @@
   "collision": [],
   "collisionMode": "none",
   "collisionLimit": 12,
-  "geometryHash": "e5df6588fc1003f9",
-  "glbHash": "8d4d4043e72e135f",
+  "geometryHash": "f22e20fb7ba1fabc",
+  "glbHash": "271189fc7e16a301",
   "textureHash": {},
   "spec": {},
   "sockets": null,

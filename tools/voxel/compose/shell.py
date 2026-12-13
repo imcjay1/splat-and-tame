@@ -135,10 +135,15 @@ class Shell:
         # rim lips under the stages' rim risers (Stage.rim_risers) would poke out between the riser's buttresses
         self.pieces[start:] = ext_mod.drop_buried_lips(self.pieces[start:], self.spec)
         rim = self.pieces[start:]
+        size = int(round(self.spec.params.get("grid", 5))) * 128
+        before = piece_stats(rim)["tris"]
+        if ext_mod.strata_variants(rim, self.spec.island, size):
+            ext_mod.trim_rim(rim, before)          # the strata ramps cost a little: rim hangs pay it back
         ext_mod.trim_rim(rim, ext.get("rim_budget", ext_mod.RIM_BUDGET.get(self.spec.island)))
         self.pieces[start:] = rim
         n_rim = len(self.pieces)
         ext_mod.under_layout(self.spec, ext, rng, place, bottoms, self.core_top)
+        ext_mod.strata_variants(self.pieces[n_rim:], self.spec.island, size)
         n_under = len(self.pieces)
         surface = ext_mod.make_surface(self.pieces[start:])
         ext_mod.extras_layout(self.spec, ext, rng, place, bottoms, self.core_top, surface)

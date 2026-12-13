@@ -9,7 +9,7 @@
   "tier": "S",
   "texture": "unique",
   "textureReason": "area atlas costs over 1.5x the triangles",
-  "sharedTris": 386,
+  "sharedTris": 422,
   "tags": [
     "terrain",
     "cliff",
@@ -54,10 +54,9 @@
   "groundY": 48.0,
   "closedSides": [
     "+x",
-    "-x",
-    "+z"
+    "-x"
   ],
-  "tris": 96,
+  "tris": 98,
   "budget": 800,
   "overBudget": false,
   "voxelCount": 31424,
@@ -65,6 +64,7 @@
     "grass",
     "grass.shade",
     "rock",
+    "rock.dark",
     "rock.light",
     "rock.shade",
     "stone",
@@ -72,8 +72,8 @@
     "stone.shade"
   ],
   "atlas": {
-    "width": 512,
-    "height": 256,
+    "width": 1024,
+    "height": 512,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -81,7 +81,7 @@
       "name": "St_BluffWall_H48_A",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 96,
+      "tris": 98,
       "transparency": 0.0,
       "role": null,
       "size": [
@@ -221,19 +221,19 @@
   ],
   "collisionMode": "kit",
   "collisionLimit": 12,
-  "geometryHash": "e1fdce6bf455f9e4",
-  "glbHash": "745427002f09c958",
+  "geometryHash": "4e9be6cd2f35caaf",
+  "glbHash": "14d54cd69ffa9646",
   "textureHash": {
-    "storm_a": "b37946f8e848e56f",
-    "storm_ab": "d1c57fcca1ea475d",
-    "storm_b": "c4cc00ae61f2df9b",
-    "storm_bb": "fbe042843747b803",
-    "storm_c": "cc02ccc682b0677f",
-    "storm_cb": "baf89ac58940d845",
-    "storm_d": "4296f4c93e4e7de8",
-    "storm_db": "8865e283f0c25f3a",
-    "storm_e": "4aaa3ea197cf7d2a",
-    "storm_eb": "1e8ecedeb90a366d"
+    "storm_a": "186b869ae555c0d4",
+    "storm_ab": "943e00581d432eb1",
+    "storm_b": "a23cebad986dd334",
+    "storm_bb": "18c2db88e761538b",
+    "storm_c": "8fdd30151e815a2a",
+    "storm_cb": "7f6e5ce7b2db32fc",
+    "storm_d": "eafdf6cc3436ee7f",
+    "storm_db": "ccbce3633c691fbd",
+    "storm_e": "3d87f30874e94f00",
+    "storm_eb": "06f76094957ddfa9"
   },
   "spec": {},
   "sockets": null,
@@ -251,9 +251,9 @@
     "texture:storm_eb": "assets/kit/textures/St_BluffWall_H48_A__storm_eb.png"
   },
   "timings": {
-    "build": 0.002,
-    "mesh": 0.009,
-    "bake": 0.099,
-    "render": 0.209
+    "build": 0.016,
+    "mesh": 0.041,
+    "bake": 0.863,
+    "render": 0.785
   }
 }

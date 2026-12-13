@@ -9,7 +9,7 @@
   "tier": "S",
   "texture": "unique",
   "textureReason": "area atlas costs over 1.5x the triangles",
-  "sharedTris": 420,
+  "sharedTris": 456,
   "tags": [
     "terrain",
     "cliff",
@@ -54,10 +54,9 @@
   "groundY": 48.0,
   "closedSides": [
     "+x",
-    "-x",
-    "+z"
+    "-x"
   ],
-  "tris": 128,
+  "tris": 130,
   "budget": 800,
   "overBudget": false,
   "voxelCount": 30072,
@@ -65,6 +64,7 @@
     "grass",
     "grass.shade",
     "rock",
+    "rock.dark",
     "rock.light",
     "rock.shade",
     "stone",
@@ -72,7 +72,7 @@
     "stone.shade"
   ],
   "atlas": {
-    "width": 512,
+    "width": 1024,
     "height": 512,
     "texelsPerVoxel": 4
   },
@@ -81,7 +81,7 @@
       "name": "St_BluffWall_H48_B",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 128,
+      "tris": 130,
       "transparency": 0.0,
       "role": null,
       "size": [
@@ -113,19 +113,19 @@
   ],
   "collisionMode": "kit",
   "collisionLimit": 12,
-  "geometryHash": "6b76f0b26f4891de",
-  "glbHash": "2be2862cd7db4bef",
+  "geometryHash": "d9f666407f4989e5",
+  "glbHash": "adaf03dc5c2616f9",
   "textureHash": {
-    "storm_a": "71d9cecf6f5e3f74",
-    "storm_ab": "5155010d328edbb6",
-    "storm_b": "581828cd96dff357",
-    "storm_bb": "2a35b192453b1566",
-    "storm_c": "4f622d6afe2a73cf",
-    "storm_cb": "8b6f7871a79deb20",
-    "storm_d": "cfa882fc61f42886",
-    "storm_db": "cd7511200d7dd225",
-    "storm_e": "93dae80f8b311f26",
-    "storm_eb": "5fdae15983b45551"
+    "storm_a": "b5ab833f5c2c9289",
+    "storm_ab": "f93b719f95b1b8be",
+    "storm_b": "d98c8778c09081c1",
+    "storm_bb": "0ccae2a469af634f",
+    "storm_c": "84b128b2d3884c92",
+    "storm_cb": "c54f60d93e7ac078",
+    "storm_d": "f4c11b9ed04faebb",
+    "storm_db": "b571ed5128a2ead1",
+    "storm_e": "032672f87e2873f3",
+    "storm_eb": "96bd5e6cdb16acac"
   },
   "spec": {},
   "sockets": null,
@@ -143,9 +143,9 @@
     "texture:storm_eb": "assets/kit/textures/St_BluffWall_H48_B__storm_eb.png"
   },
   "timings": {
-    "build": 0.002,
-    "mesh": 0.009,
-    "bake": 0.125,
-    "render": 0.253
+    "build": 0.003,
+    "mesh": 0.057,
+    "bake": 0.923,
+    "render": 0.845
   }
 }

@@ -222,6 +222,15 @@ def _band_role(dep):
 SHARED = True
 
 
+def band_levels(ctx, L: int, sl: np.ndarray) -> np.ndarray:
+    """Strata level offset (studs) along a face of length L, from the variant's "lvl" (start, end): 0 at both ends for
+    A, B and C; F6/F12 a flat 6 or 12; U0/U6/D6/D12 a 6-stud ramp across a 64-stud piece (about 5 degrees). The
+    composer picks them from an island-wide dip-and-warp field so the strata tilt and wander across joints (pass 5)."""
+    a, b = ctx.params.get("lvl", (0, 0))
+    t = (np.arange(L) + 0.5) / L
+    return (a + (b - a) * t)[sl]
+
+
 def face_wander(L: int, seed: int, amp: float = 11.0, hold_run: int = 8, quant: int = 1) -> np.ndarray:
     """Depth offset (studs) of the grade bands along a face of length L: a broad swell or sag across the piece plus a
     smaller second harmonic, zero at both ends. Pieces are instanced meshes (one mesh, many placements), so the bands
@@ -466,7 +475,7 @@ def solid_from_plan(H: int, s: np.ndarray, n: np.ndarray, F: np.ndarray, inside:
 
 # ---- 1. rim cliffs -------------------------------------------------------------------------------------------------
 def build_rim_cliff(g: VoxelGrid, ctx, kind: str):
-    var = ctx.params.get("variant", "A")
+    var = ctx.params.get("shape", ctx.params.get("variant", "A"))
     W, H, D = g.shape
     if kind == "straight":
         s, n = plan_straight(W, D, JUT)
@@ -489,7 +498,7 @@ def build_rim_cliff(g: VoxelGrid, ctx, kind: str):
     led = np.transpose(ledge2[si], (0, 2, 1)) & (n[:, None, :] > 0)
     deep = np.transpose((F[si] <= -2), (0, 2, 1)) & (n[:, None, :] > -4)
     wide = np.transpose((F[si] >= 4), (0, 2, 1))  # ledges 4 studs or more proud: the only ones that spill turf
-    wander = face_wander(L, ctx.seed, quant=CLIFF_P["yrun"])[si]
+    wander = face_wander(L, ctx.seed, quant=CLIFF_P["yrun"])[si] + band_levels(ctx, L, si)
     paint_rock(g, H, ctx.seed, ledge_cells=led, spill={"A": 3, "B": 4, "C": 2}[var], crack_n=2 + W // 16, deep=deep,
                depth0=0.0, moss_top=6, snap=CLIFF_P["yrun"], wander=wander, ledge_wide=wide)
     # the top band: soil under the turf, a grass edge where no lip covers it
@@ -625,13 +634,13 @@ def hang_depth_to_solid(t: np.ndarray, H: int) -> np.ndarray:
     return Y >= (H - t)[:, None, :]
 
 
-LOBE_P = dict(q=8, step=4, tips=(3, 2, 4))
+LOBE_P = dict(q=8, step=4, tips=(2, 1, 3))
 
 
 def build_under_rim(g: VoxelGrid, ctx, kind: str):
     """Lobe under a rim cliff: the face continues the cliff (2 studs behind its plane, bulging out in places), then
     curves in under the island, reaching full depth at the core (n = -64). Plan in 4-stud blocks, strata ledges every 6 studs, stalactites."""
-    var = ctx.params.get("variant", "A")
+    var = ctx.params.get("shape", ctx.params.get("variant", "A"))
     W, H, D = g.shape
     rng = np.random.default_rng(ctx.seed)
     if kind == "straight":
@@ -685,7 +694,7 @@ def build_under_rim(g: VoxelGrid, ctx, kind: str):
     # pinned band wander as the cliffs
     paint_rock(g, H, ctx.seed, ledge_cells=None, crack_n=5, stain=0.03, streak=18, depth0=30.0, soil=False,
                moss_top=0, snap=LOBE_P["step"], wander=(face_wander(L, ctx.seed + 5, hold_run=16, quant=LOBE_P["step"])[sl]
-                                                           if kind == "straight" else None),
+                                                           if kind == "straight" else 0.0 * sl) + band_levels(ctx, L, sl),
                streaks=0.18, streak_block=8, streak_axis_z=D if kind == "straight" else 8)
     if not SHARED:
         g.fill(g.solid & ~np.concatenate([np.zeros_like(g.solid[:, :1, :]), g.solid[:, :-1, :]], axis=1)

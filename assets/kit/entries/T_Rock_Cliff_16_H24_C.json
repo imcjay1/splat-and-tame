@@ -22,10 +22,8 @@
     "candy",
     "crystal",
     "storm",
-    "candy_c",
     "crystal_b",
-    "meadow_a",
-    "storm_c"
+    "meadow_a"
   ],
   "voxelSize": 1.0,
   "voxels": [
@@ -102,8 +100,8 @@
   },
   "timings": {
     "build": 0.002,
-    "mesh": 0.002,
-    "bake": 0.0,
+    "mesh": 0.001,
+    "bake": 0.025,
     "render": 0.0
   }
 }
