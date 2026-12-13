@@ -5,9 +5,11 @@
 -- DataService offers three separate writes (spendCopies, trySpend, setPetProgress). A fuse needs all
 -- three or none, so PetOps.commit:
 --   1. snapshots what it is about to touch (coins, the copies it will spend, the pet's fields);
---   2. takes the copies, then the coins, then writes the pet, checking after EACH step that the store
---      really did what it reported (a store that says "ok" without spending would be a free upgrade);
---   3. on any failure, error or mismatch puts every touched value back to the snapshot.
+--   2. takes the copies, then the coins, then writes the pet LAST, checking after EACH step that the
+--      store really did what it reported (a store that says "ok" without spending would be a free upgrade);
+--   3. if the copies or coins step fails, gives back what was taken; if the pet write does not land,
+--      refunds both. The pet itself never needs undoing: it is one field, written last, so it either
+--      landed (the commit stands, fully paid) or it did not change.
 -- Payment comes before the pet changes, so no failure can leave an upgrade that was not paid for.
 -- Nothing here yields. PetService also holds a per-player lock around the call, so two requests for
 -- the same player can never interleave.
@@ -45,25 +47,12 @@ local function isNumber(v: any): boolean
 	return type(v) == "number" and v == v and v ~= math.huge and v ~= -math.huge
 end
 
--- Puts coins, copies and the pet back to the snapshot. Each part is independent, so one failing
--- restore never stops the others. Returns false if anything could not be restored.
+-- Gives back the copies and coins taken so far. The pet is never part of an undo: it is written LAST
+-- and as ONE field, so a failed commit has by definition not changed it (DataService.setPetProgress
+-- refuses decreases, so there would be no way to put a star or level back anyway). Each refund is
+-- independent, so one failing never stops the other. Returns false if a refund itself failed.
 local function rollback(store: Store, tx: Tx, snap: any): boolean
 	local clean = true
-	local okPet, pet = call(store.getPet, tx.uid)
-	if okPet and type(pet) == "table" then
-		local back: { [string]: any } = {}
-		local changed = false
-		for _, field in FIELDS do
-			if tx.patch[field] ~= nil and pet[field] ~= snap.pet[field] then
-				back[field] = snap.pet[field]
-				changed = true
-			end
-		end
-		if changed then
-			local ok = call(store.setProgress, tx.uid, back)
-			clean = clean and ok
-		end
-	end
 	for id, before in snap.copies do
 		local okNow, now = call(store.getCopies, id)
 		if okNow and isNumber(now) and now < before then
@@ -85,6 +74,10 @@ end
 
 local function validTx(tx: Tx): boolean
 	if type(tx.uid) ~= "string" or tx.uid == "" or type(tx.patch) ~= "table" or next(tx.patch) == nil then
+		return false
+	end
+	-- Exactly one field: a single write cannot half-land, which is what lets the pet stay out of the undo.
+	if next(tx.patch, (next(tx.patch))) ~= nil then
 		return false
 	end
 	if not isNumber(tx.coins) or tx.coins < 0 then
@@ -139,8 +132,8 @@ function PetOps.commit(store: Store, tx: Tx): Result
 
 	local function undo(code: string, step: string): Result
 		if not rollback(store, tx, snap) then
-			-- Reported so PetService can log it; the answer to the player is still a failure.
-			return { ok = false, code = code, step = step .. ":rollback" }
+			-- A refund call itself failed (DataService threw). Reported so PetService can log it.
+			return { ok = false, code = code, step = step .. ":refund" }
 		end
 		return { ok = false, code = code, step = step }
 	end

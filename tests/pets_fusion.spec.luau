@@ -243,7 +243,7 @@ for _, step in STEPS do
 				else
 					t.ok(not r.ok, case[2] .. " reported success")
 					t.eq(snapshot(w), before, case[2] .. " on " .. case[1])
-					t.ok(r.step == nil or not string.find(r.step, "rollback"), "the undo itself was clean")
+					t.ok(r.step == nil or not string.find(r.step, "refund"), "the undo itself was clean")
 				end
 			end
 		end)
@@ -274,6 +274,7 @@ t.test("pre-checks refuse before anything is touched: unknown pet, short copies,
 		{ uid = "p1", coins = 1, reason = "Fuse", spend = { PuffBun = -3 }, patch = { star = 1 } },
 		{ uid = "p1", coins = 1, reason = "Fuse", spend = { PuffBun = 1.5 }, patch = { star = 1 } },
 		{ uid = "", coins = 1, reason = "Fuse", patch = { star = 1 } },
+		{ uid = "p1", coins = 1, reason = "Fuse", patch = { star = 1, finish = "WetPaint" } }, -- one field only
 	} do
 		t.eq(PetOps.commit(store, bad :: any).code, "Invalid")
 	end
@@ -290,8 +291,38 @@ end)
 t.test("when even the undo fails the commit still reports failure and says so", function()
 	local w = newWorld()
 	local r = fuse(w, { setProgress = "refuse", addCopies = "throw" }, "p1", "Star", false)
-	t.ok(not r.ok); t.ok(string.find(r.step :: string, "rollback") ~= nil); t.eq(w.pen[1].star, 0, "never a free star")
+	t.ok(not r.ok); t.ok(string.find(r.step :: string, "refund") ~= nil); t.eq(w.pen[1].star, 0, "never a free star")
 	t.eq(w.coins, 1e9, "coins still came back")
+end)
+
+t.test("the pet is written last and never rolled back: no undo ever asks the store to lower it", function()
+	for _, step in STEPS do
+		for _, kind in KINDS do
+			local w = newWorld()
+			local store = storeFor(w, { [step] = kind })
+			local order: { string } = {}
+			local writes = 0
+			local spend, pay, set = store.spendCopies, store.trySpend, store.setProgress
+			store.spendCopies = function(m)
+				table.insert(order, "copies")
+				return spend(m)
+			end
+			store.trySpend = function(c, r)
+				table.insert(order, "coins")
+				return pay(c, r)
+			end
+			store.setProgress = function(uid, patch)
+				table.insert(order, "pet")
+				writes += 1
+				return set(uid, patch)
+			end
+			PetOps.commit(store, { uid = "p1", coins = 100, reason = "Fuse", spend = { PuffBun = 5 }, patch = { star = 1 } })
+			t.ok(writes <= 1, step .. "/" .. kind .. ": the pet was written more than once")
+			if writes == 1 then
+				t.eq(table.concat(order, ","), "copies,coins,pet", "the pet write is the last step")
+			end
+		end
+	end
 end)
 
 ------------------------------------------------------------------------ random faults
