@@ -23,7 +23,11 @@
     "candy",
     "crystal",
     "storm",
-    "crystal_b"
+    "candy_b",
+    "candy_c",
+    "crystal_b",
+    "meadow_a",
+    "storm_c"
   ],
   "voxelSize": 1.0,
   "voxels": [
@@ -106,9 +110,9 @@
     "preview:storm": "assets/kit/previews/T_Rock_Buttress_32_H32_A__storm.png"
   },
   "timings": {
-    "build": 0.018,
-    "mesh": 0.01,
-    "bake": 0.0,
-    "render": 1.231
+    "build": 0.015,
+    "mesh": 0.008,
+    "bake": 0.058,
+    "render": 1.181
   }
 }

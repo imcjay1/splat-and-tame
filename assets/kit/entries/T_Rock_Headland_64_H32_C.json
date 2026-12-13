@@ -23,7 +23,12 @@
     "candy",
     "crystal",
     "storm",
-    "crystal_b"
+    "candy_b",
+    "candy_c",
+    "crystal_b",
+    "hub",
+    "meadow_a",
+    "storm_c"
   ],
   "voxelSize": 1.0,
   "voxels": [
@@ -105,9 +110,9 @@
     "preview:storm": "assets/kit/previews/T_Rock_Headland_64_H32_C__storm.png"
   },
   "timings": {
-    "build": 0.033,
-    "mesh": 0.036,
+    "build": 0.018,
+    "mesh": 0.023,
     "bake": 0.0,
-    "render": 1.612
+    "render": 1.403
   }
 }

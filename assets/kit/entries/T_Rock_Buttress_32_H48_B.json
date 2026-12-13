@@ -22,7 +22,8 @@
     "meadow",
     "candy",
     "crystal",
-    "storm"
+    "storm",
+    "storm_c"
   ],
   "voxelSize": 1.0,
   "voxels": [
@@ -105,9 +106,9 @@
     "preview:storm": "assets/kit/previews/T_Rock_Buttress_32_H48_B__storm.png"
   },
   "timings": {
-    "build": 0.015,
+    "build": 0.011,
     "mesh": 0.015,
     "bake": 0.0,
-    "render": 0.966
+    "render": 1.125
   }
 }

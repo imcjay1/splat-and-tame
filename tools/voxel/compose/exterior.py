@@ -276,9 +276,9 @@ def outside_points(spec) -> list[tuple[float, float]]:
     return out
 
 
-# Shell.Rim triangle ceilings (always loaded): the rims on main c46decd7 before the silhouette pass. Shell.exterior()
+# Shell.Rim triangle ceilings (always loaded): the rims on main 5dffef12 before the silhouette pass. Shell.exterior()
 # drops rim hangs, last first, until the rim fits (phones: the rim must never cost more than it did).
-RIM_BUDGET = {"Meadow": 89020, "Candy": 84460, "Crystal": 76382, "Storm": 86184}
+RIM_BUDGET = {"Meadow": 93422, "Candy": 84460, "Crystal": 76382, "Storm": 86184}
 
 
 def trim_rim(pieces: list, budget: int | None) -> int:
@@ -378,7 +378,8 @@ def rim_layout(spec, ext: dict, rng, place, features: list | None = None):
             if feat:
                 fv = feat_pick.pick(["A", "B", "C"] if feat == "headland" else ["A", "B"])
                 fk = ext[feat].format(h=FH, v=fv)
-                fw, fhgt, fd = foot(fk)
+                fw, _, fd = foot(fk)
+                fhgt = grid_h(fk)                          # the grid, not the mesh: the pivot is the grid bottom
                 pp = bp + out * (fd / 2 - BACK)           # the plane is BACK in front of the grid's back
                 place(fk, pp[0], top - fhgt, pp[1], yaw, "bluff")
                 feats.append((float(bp[0] + out[0] * 14), float(bp[1] + out[1] * 14), w / 2 + 6))

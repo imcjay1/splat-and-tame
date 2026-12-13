@@ -23,7 +23,8 @@
     "meadow",
     "candy",
     "crystal",
-    "storm"
+    "storm",
+    "candy_d"
   ],
   "voxelSize": 1.0,
   "voxels": [
@@ -104,9 +105,9 @@
     "preview:storm": "assets/kit/previews/T_Rock_Bastion_H48_A__storm.png"
   },
   "timings": {
-    "build": 0.098,
-    "mesh": 0.101,
-    "bake": 0.0,
-    "render": 1.542
+    "build": 0.075,
+    "mesh": 0.087,
+    "bake": 0.056,
+    "render": 1.333
   }
 }

@@ -254,7 +254,8 @@ class Hub:
                     bp = out * 144 + along * (a2 + w / 2)
                     if ft:
                         k = ext[ft].format(h=H, v=fpick.pick(["A", "B", "C"] if ft == "headland" else ["A", "B"]))
-                        fw, fh, fd = foot(k)
+                        fw, _, fd = foot(k)
+                        fh = meta(k)["footprintStuds"][1]   # grid height: the pivot is the grid bottom
                         pp = bp + out * (fd / 2 - X.BACK)
                         put(k, pp[0], top - fh, pp[1], yaw, "bluff")
                     else:
