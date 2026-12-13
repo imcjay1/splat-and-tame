@@ -72,7 +72,8 @@ end
 
 -- position nil = plain (not positional). pitchVariation is the fallback jitter for keys with no profile in
 -- UI.Sounds.profiles; a profile (jitter, combo climb, trim, instance cap) takes over when there is one.
-function Sfx.play(key: string, position: Vector3?, volume: number?, pitchVariation: number?)
+-- pitchMul (pass 4) multiplies the final pitch, so one asset can voice two distinct cues (hit vs crit).
+function Sfx.play(key: string, position: Vector3?, volume: number?, pitchVariation: number?, pitchMul: number?)
 	local id = idFor(key)
 	local now = os.clock()
 	if not id or not SfxLogic.allow(limiter, key, now, PER_SECOND) then
@@ -96,7 +97,7 @@ function Sfx.play(key: string, position: Vector3?, volume: number?, pitchVariati
 	s.SoundId = id
 	s.Volume = (volume or 0.7) * volMul * (if profile and profile.trim then profile.trim else 1)
 	s.SoundGroup = group()
-	s.PlaybackSpeed = speed
+	s.PlaybackSpeed = speed * (if pitchMul and pitchMul > 0 then pitchMul else 1)
 	if profile and active then
 		local released = false
 		local function release()
@@ -139,6 +140,13 @@ function Sfx.loop(key: string, volume: number?, fadeIn: number?): any
 		return audio.loop(key, volume, fadeIn)
 	end
 	return { stop = function() end, setVolume = function() end, isPlaying = function() return false end }
+end
+
+-- A Config.Combat.sounds cue: { key, volume, pitch }.
+function Sfx.cue(cue: any, position: Vector3?)
+	if type(cue) == "table" and type(cue.key) == "string" then
+		Sfx.play(cue.key, position, cue.volume, 0.05, cue.pitch)
+	end
 end
 
 return Sfx
