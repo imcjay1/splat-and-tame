@@ -102,7 +102,7 @@ Lighting.presets = {
 	Hub = {
 		clockTime = 15.3, brightness = 2.6, exposure = 0.1,
 		ambient = 0x7A7E96, outdoorAmbient = 0x8C8FA8, shiftTop = 0xFFE2B8, shiftBottom = 0x9FB4D8,
-		atmoDensity = 0.2, atmoOffset = 0.3, atmoColor = 0xCFE6FF, atmoDecay = 0x9FC4FF, atmoGlare = 0.1, atmoHaze = 0.6, -- spec: density 0.28; render3: offset 0.15 -> 0.3, haze 1.2 -> 0.6
+		atmoDensity = 0.2, atmoOffset = 0.3, atmoColor = 0xCFE6FF, atmoDecay = 0x9FC4FF, atmoGlare = 0.1, atmoHaze = 0.8, -- spec: density 0.28; render3: offset 0.15 -> 0.3, haze 1.2 -> 0.6; render5: haze 0.8 (softer horizon)
 		ccSaturation = 0.12, ccContrast = 0.14, ccBrightness = 0.02, ccTint = 0xFFF7EC, -- render3: contrast 0.08 -> 0.14
 		bloomIntensity = 0.35, bloomSize = 22, bloomThreshold = 1.6,
 		raysIntensity = 0.08, raysSpread = 0.7,
@@ -113,7 +113,7 @@ Lighting.presets = {
 	Meadow = {
 		clockTime = 15.3, brightness = 2.6, exposure = 0.1,
 		ambient = 0x7A7E96, outdoorAmbient = 0x8C8FA8, shiftTop = 0xFFE2B8, shiftBottom = 0x9FB4D8,
-		atmoDensity = 0.2, atmoOffset = 0.3, atmoColor = 0xCFE6FF, atmoDecay = 0x9FC4FF, atmoGlare = 0.1, atmoHaze = 0.6, -- spec: density 0.28; render3: offset 0.15 -> 0.3, haze 1.2 -> 0.6
+		atmoDensity = 0.2, atmoOffset = 0.3, atmoColor = 0xCFE6FF, atmoDecay = 0x9FC4FF, atmoGlare = 0.1, atmoHaze = 0.8, -- spec: density 0.28; render3: offset 0.15 -> 0.3, haze 1.2 -> 0.6; render5: haze 0.8 (softer horizon)
 		ccSaturation = 0.12, ccContrast = 0.14, ccBrightness = 0.02, ccTint = 0xFFF7EC, -- render3: contrast 0.08 -> 0.14
 		bloomIntensity = 0.35, bloomSize = 22, bloomThreshold = 1.6,
 		raysIntensity = 0.08, raysSpread = 0.7,
@@ -137,7 +137,7 @@ Lighting.presets = {
 	Crystal = {
 		clockTime = 10.5, brightness = 3.0, exposure = 0,
 		ambient = 0x8894B4, outdoorAmbient = 0x9AA8C8, shiftTop = 0xE6F2FF, shiftBottom = 0xB4C8F0,
-		atmoDensity = 0.22, atmoOffset = 0.3, atmoColor = 0xDDF0FF, atmoDecay = 0xA9C8FF, atmoGlare = 0.3, atmoHaze = 0.45, -- spec: density 0.30; render3: haze 0.8 -> 0.45
+		atmoDensity = 0.22, atmoOffset = 0.3, atmoColor = 0xDDF0FF, atmoDecay = 0xA9C8FF, atmoGlare = 0.3, atmoHaze = 0.6, -- spec: density 0.30; render3: haze 0.8 -> 0.45; render5: 0.6 (softer horizon)
 		ccSaturation = 0.05, ccContrast = 0.16, ccBrightness = 0, ccTint = 0xF2F8FF,
 		bloomIntensity = 0.5, bloomSize = 20, bloomThreshold = 1.4,
 		raysIntensity = 0.12, raysSpread = 0.6,
@@ -225,6 +225,26 @@ Lighting.cloudSea = {
 		{ transparency = 0.55 }, -- the puff colour over it, widening the opaque middle
 	},
 	lowEffectsLayers = 1, -- lowEffects keeps only the first layer
+}
+
+-- Cloud bank (render5, 13 Dec 2026; the review of v112, item 7): the disc alone read as an empty blue void with a
+-- white blob and a crisp horizon line. Three layers of soft cloud billboards between y -300 and -600 now fill the
+-- view down there: each cloud is one BillboardGui (the cartoon puff, plus a soft glow halo behind it) scattered over a
+-- tile that wraps round the camera, drifting slowly, fading out with horizontal distance so nothing pops at the wrap.
+-- The deepest layer is the widest and biggest: far away it sits on the horizon and blurs the line. Cost: 35 billboards
+-- (lowEffects: the first two layers, 21), no particles, no textures beyond two already uploaded images.
+Lighting.cloudBank = {
+	enabled = true,
+	image = "vfx_smoke_puff", -- FxAssets key: a flat-bottomed cartoon cloud
+	halo = "glow_soft", -- FxAssets key: drawn behind it, 1.5 times the size, so the edge reads soft
+	haloTransparency = 0.72,
+	updateHz = 15,
+	layers = {
+		{ y = -300, count = 9, size = 240, tile = 1800, fadeStart = 0.45, transparency = 0.1, drift = { 3.0, 1.2 } },
+		{ y = -450, count = 12, size = 380, tile = 2800, fadeStart = 0.5, transparency = 0.2, drift = { 2.0, -0.8 } },
+		{ y = -600, count = 14, size = 760, tile = 4800, fadeStart = 0.55, transparency = 0.3, drift = { 1.2, 0.5 } },
+	},
+	lowEffectsLayers = 2,
 }
 
 -- Stage extras Stages.luau leaves to Ambient (its closing note): particle rate multipliers per emitter group

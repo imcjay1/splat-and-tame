@@ -311,6 +311,338 @@ def _top_texture(rgb, height, colc, k, tex_px, ni, nj):
     return r.reshape(nj * tex_px, f, ni * tex_px, f, 3).mean((1, 3))
 
 
+# ---------------------------------------------------------------- v4 (render5, 13 Dec 2026)
+# The review of v112 found the far meshes still blocky and smeared: 8-stud boxes, walls one colour per band (so a tall
+# massif face read as one plain pink block), tops at 2 studs a texel stretched across them. Now:
+#   - a 4-stud grid everywhere; cells within FACING_BAND studs of the hub-facing edge keep their own height (the
+#     silhouette the hub sees), the rest take their 8-stud block's height (they merge into 8-stud tops);
+#   - one 1024 x 1024 texture: the tops at 1 stud a texel from the real top-down render, and every wall gets its own
+#     atlas rectangle filled from a side render of the art right behind it (cliff strata, trunks, wall paint) at
+#     WALL_STUDS a texel; walls along a line that share their height range are merged first.
+FACING_BANDS = (160, 128, 96, 64, 0)  # studs of full 4-stud detail at the hub-facing side, widest that fits
+WALL_WINDOW = 8.0   # side faces within this many studs behind a wall plane paint it
+ATLAS = 1024
+
+
+def _hub_direction(island: str) -> np.ndarray:
+    """Unit xz vector (island-local) from the island centre toward the hub at the world origin."""
+    try:
+        from . import stagecfg
+        o = stagecfg.island_origins().get(island)
+    except Exception:  # noqa: BLE001 - a missing config only loses the facing detail
+        o = None
+    if not o:
+        return np.array([0.0, 1.0])
+    d = -np.array([o[0] + ISLAND / 2, o[2] + ISLAND / 2], float)
+    n = np.linalg.norm(d)
+    return d / n if n > 1e-6 else np.array([0.0, 1.0])
+
+
+def _heights(height, rgb, rim_h, foot, x0, z0, px, quant, band, hub_dir):
+    """4-stud cell heights (silhouette percentile, 1-stud steps), with every cell outside the facing band set to its
+    8-stud block's height; plus mean colours, the lowest art per cell (for skirts) and the grid size."""
+    cell = 4
+    k = int(cell / px)
+    H, W = height.shape
+    ni, nj = W // k, H // k
+    hb = height[:nj * k, :ni * k].reshape(nj, k, ni, k).transpose(2, 0, 3, 1).reshape(ni, nj, k * k)
+    cb = rgb[:nj * k, :ni * k].reshape(nj, k, ni, k, 3).transpose(2, 0, 3, 1, 4).reshape(ni, nj, k * k, 3)
+    cover = np.isfinite(hb).mean(2)
+    q = quant or FINE_QUANT
+    with np.errstate(all="ignore"):
+        h4 = np.nanpercentile(np.where(np.isfinite(hb), hb, np.nan), SILHOUETTE, axis=2)
+        # 8-stud blocks: the same percentile over the block's 64 pixels, shared by its four cells
+        hb8 = height[:nj * k, :ni * k].reshape(nj // 2, 2 * k, ni // 2, 2 * k).transpose(2, 0, 3, 1).reshape(
+            ni // 2, nj // 2, 4 * k * k)
+        h8 = np.nanpercentile(np.where(np.isfinite(hb8), hb8, np.nan), SILHOUETTE, axis=2)
+    h8 = np.repeat(np.repeat(h8, 2, 0), 2, 1)
+    cxs = x0 + (np.arange(ni) + 0.5) * cell
+    czs = z0 + (np.arange(nj) + 0.5) * cell
+    X, Z = np.meshgrid(cxs, czs, indexing="ij")
+    proj = (X - ISLAND / 2) * hub_dir[0] + (Z - ISLAND / 2) * hub_dir[1]
+    ci, cj = (X // 128).astype(int), (Z // 128).astype(int)
+    inside = (ci >= 0) & (ci < foot.shape[0]) & (cj >= 0) & (cj < foot.shape[1])
+    inside[inside] = foot[ci[inside], cj[inside]]
+    present = inside & (cover >= 0.25)
+    smax = proj[present].max() if present.any() else 0.0
+    facing = proj >= smax - band if band > 0 else np.zeros_like(present)
+    hc = np.where(facing, h4, np.where(np.isfinite(h8), h8, h4))
+    hc = np.where(present, np.round(hc / q) * q - OFF_LATTICE, np.nan)
+    # holes inside the footprint (a landmark's base, a pool or a gap between props at 4 studs) would open the far
+    # mesh onto the sky with no rim under them: fill them from their lowest filled neighbour, inward
+    # only holes the rim does not reach: empty cells connected to the outside (coves, notches the rim follows) stay
+    # open, so the far mesh still stops where the rim turns in
+    empty = ~np.isfinite(hc)
+    reach = empty & ~inside
+    while True:
+        pad = np.pad(reach, 1, constant_values=True)
+        grown = empty & (pad[:-2, 1:-1] | pad[2:, 1:-1] | pad[1:-1, :-2] | pad[1:-1, 2:] | reach)
+        if (grown == reach).all():
+            break
+        reach = grown
+    enclosed = inside & empty & ~reach
+    for _ in range(64):
+        hole = enclosed & ~np.isfinite(hc)
+        if not hole.any():
+            break
+        pad = np.pad(hc, 1, constant_values=np.nan)
+        with np.errstate(all="ignore"):
+            nb = np.nanmin(np.stack([pad[:-2, 1:-1], pad[2:, 1:-1], pad[1:-1, :-2], pad[1:-1, 2:]]), axis=0)
+        grow = hole & np.isfinite(nb)
+        if not grow.any():
+            break
+        hc = np.where(grow, nb, hc)
+    # slivers: a cell with fewer than two filled neighbours (a stray stub in a rim notch) is dropped, so every far-mesh
+    # edge has the rim under it
+    for _ in range(4):
+        f = np.isfinite(hc)
+        pad = np.pad(f, 1, constant_values=False)
+        nbs = pad[:-2, 1:-1].astype(int) + pad[2:, 1:-1] + pad[1:-1, :-2] + pad[1:-1, 2:]
+        stub = f & (nbs < 2)
+        if not stub.any():
+            break
+        hc = np.where(stub, np.nan, hc)
+    w = np.isfinite(hb)[..., None]
+    colc = (cb * w).sum(2) / np.maximum(w.sum(2), 1)
+    with np.errstate(all="ignore"):
+        low = np.nanmin(np.where(np.isfinite(hb), hb, np.nan), axis=2)
+        if rim_h is not None:  # the skirt also reaches 1 below the lowest rim top in the cell
+            rb = rim_h[:nj * k, :ni * k].reshape(nj, k, ni, k).transpose(2, 0, 3, 1).reshape(ni, nj, k * k)
+            rl = np.nanmin(np.where(np.isfinite(rb), rb, np.nan), axis=2) + 1.0
+            low = np.where(np.isfinite(rl), np.fmin(low, rl), low)
+    return hc, colc, low, cell, k, ni, nj
+
+
+_PACK: dict = {}
+
+
+def _packed(textures):
+    """Textures packed once per build (the rasteriser wants one byte buffer); keyed by the list's identity."""
+    k = id(textures)
+    if _PACK.get("key") != k:
+        textures = textures or [np.full((1, 1, 3), 255, np.uint8)]
+        packed = np.ascontiguousarray(np.concatenate([np.ascontiguousarray(t, dtype=np.uint8).reshape(-1) for t in textures]))
+        sizes = [t.shape[0] * t.shape[1] * 3 for t in textures]
+        toff = np.ascontiguousarray(np.array([0] + list(np.cumsum(sizes)[:-1]), dtype=np.int64))
+        tws = np.ascontiguousarray(np.array([t.shape[1] for t in textures], dtype=np.int32))
+        ths = np.ascontiguousarray(np.array([t.shape[0] for t in textures], dtype=np.int32))
+        _PACK.clear()
+        _PACK.update(key=k, val=(packed, toff, tws, ths), ref=textures)
+    return _PACK["val"]
+
+
+def _raster_side(tris, uvs, cols, tex, textures, axis, sign, a0, y_top, A, Hy):
+    """Side render looking along -sign*axis (the camera on the + side for sign +1): image over (along, height),
+    along = z for axis 0, x for axis 2, from a0 at 1 px a stud; rows from y_top downward. (rgb, hit mask)."""
+    lib = clib.load("raster")
+    lib.raster.restype = None
+    out = np.zeros((Hy, A, 3), np.float32)
+    zbuf = np.full((Hy, A), np.inf, np.float32)
+    if len(tris) == 0:
+        return out, np.zeros((Hy, A), bool)
+    along = 2 if axis == 0 else 0
+    sx = tris[..., along] - a0
+    sy = y_top - tris[..., 1]
+    xy = np.stack([sx, sy], -1).astype(np.float32)
+    z = (-sign * tris[..., axis]).astype(np.float32)  # nearer to the camera = smaller
+    packed, toff, tws, ths = _packed(textures)
+    a = [np.ascontiguousarray(v) for v in (xy, z, uvs.astype(np.float32), cols.astype(np.float32),
+                                           tex.astype(np.int32))] + [packed, toff, tws, ths]
+    lib.raster(ctypes.c_int(len(z)), *[ctypes.c_void_p(v.ctypes.data) for v in a],
+               ctypes.c_void_p(out.ctypes.data), ctypes.c_void_p(zbuf.ctypes.data), ctypes.c_int(A), ctypes.c_int(Hy))
+    return out, np.isfinite(zbuf)
+
+
+class _Shelf:
+    """Shelf packer over a list of free rectangles (x, y, w, h)."""
+
+    def __init__(self, regions):
+        self.regions = [list(r) + [0, 0, 0] for r in regions]  # x, y, w, h, shelf y, shelf x, shelf h
+
+    def place(self, w, h):
+        for r in self.regions:
+            x, y, W, H, sy, sx, sh = r
+            if w > W or h > H:
+                continue
+            if sx + w > W:  # new shelf
+                sy, sx, sh = sy + sh, 0, 0
+            if sy + h > H:
+                continue
+            r[4], r[5], r[6] = sy, sx + w, max(sh, h)
+            return x + sx, y + sy
+        return None
+
+
+def _mesh_v4(hc, colc, cell, x0, z0, skirt, inset, low, rgb, height, px, art):
+    """Top quads (greedy, as _mesh) and merged walls, with a 1024 x 1024 texture: tops at 1 stud a texel from the
+    top-down render, walls each in their own atlas rectangle painted from a side render of the art behind them."""
+    tris, uvs, cols, tex, textures = art
+    ni, nj = hc.shape
+    present = np.isfinite(hc)
+
+    def outer(i, j, di, dj):
+        ii, jj = i + di, j + dj
+        return not (0 <= ii < ni and 0 <= jj < nj and present[ii, jj])
+    flags = np.zeros((ni, nj), np.int64)
+    for i in range(ni):
+        for j in range(nj):
+            if present[i, j]:
+                flags[i, j] = sum(b << kk for kk, b in enumerate(
+                    (outer(i, j, -1, 0), outer(i, j, 1, 0), outer(i, j, 0, -1), outer(i, j, 0, 1))))
+    key = np.where(present, hc * 16 + flags, -1e12)
+
+    def span(i, j):
+        f = flags[i, j]
+        xa, xb = x0 + i * cell + (inset if f & 1 else 0), x0 + (i + 1) * cell - (inset if f & 2 else 0)
+        za, zb = z0 + j * cell + (inset if f & 4 else 0), z0 + (j + 1) * cell - (inset if f & 8 else 0)
+        return xa, xb, za, zb
+
+    # tops texture region: the footprint's bounding box at 1 stud a texel
+    ii, jj = np.nonzero(present)
+    bx0, bz0 = x0 + ii.min() * cell, z0 + jj.min() * cell
+    tw = int(np.ceil((ii.max() + 1 - ii.min()) * cell))
+    th = int(np.ceil((jj.max() + 1 - jj.min()) * cell))
+    if tw > ATLAS or th > ATLAS:
+        raise SystemExit("farlod: footprint wider than the atlas")
+    img = np.zeros((ATLAS, ATLAS, 3), np.float32)
+    # raster pixel (column c, row r) covers x0 + c*px .. ; the tops region starts at (bx0, bz0)
+    c0, r0 = int(round((bx0 - x0) / px)), int(round((bz0 - z0) / px))
+    sub = rgb[r0:r0 + th, c0:c0 + tw].copy()
+    hgt = height[r0:r0 + th, c0:c0 + tw]
+    fill = np.repeat(np.repeat(colc.transpose(1, 0, 2), cell, 0), cell, 1)[r0:r0 + th, c0:c0 + tw]
+    empty = ~np.isfinite(hgt)
+    sub[empty] = fill[empty]
+    # everything outside the tops and the wall rectangles takes the island's mean colour, so the mip levels the far
+    # view samples never pull black into the edges
+    img[:] = sub.reshape(-1, 3).mean(0)
+    img[:th, :tw] = sub
+    P, N, UV, I = [], [], [], []
+
+    def quad(v, n, uv):
+        b = len(P)
+        P.extend(v)
+        N.extend([n] * 4)
+        UV.extend(uv)
+        I.extend([b, b + 1, b + 2, b, b + 2, b + 3])
+
+    for i0, j0, i1, j1 in _greedy(present, key):
+        y = float(hc[i0, j0])
+        xa, _, za, _ = span(i0, j0)
+        _, xb, _, zb = span(i1 - 1, j1 - 1)
+        ua, ub = (xa - bx0) / ATLAS, (xb - bx0) / ATLAS
+        va, vb = (za - bz0) / ATLAS, (zb - bz0) / ATLAS
+        quad([(xa, y, za), (xa, y, zb), (xb, y, zb), (xb, y, za)], (0, 1, 0), [(ua, va), (ua, vb), (ub, vb), (ub, va)])
+
+    # walls: per cell edge (as _mesh), then merged along their plane where neighbours share the height range
+    segs = {}  # (axis, sign, plane, lo, hi) -> [(a, b, i, j)]
+    for i in range(ni):
+        for j in range(nj):
+            if not present[i, j]:
+                continue
+            y = float(hc[i, j])
+            xa, xb, za, zb = span(i, j)
+            for di, dj in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                if outer(i, j, di, dj):
+                    lo = y - skirt
+                    if low is not None and skirt > 0 and np.isfinite(low[i, j]):
+                        lo = min(lo, float(low[i, j]) - 2.0)
+                else:
+                    lo = float(hc[i + di, j + dj])
+                if lo >= y - 0.01:
+                    continue
+                if di:
+                    k_ = (0, di, round(xb if di > 0 else xa, 4), round(lo, 4), round(y, 4))
+                    segs.setdefault(k_, []).append((za, zb))
+                else:
+                    k_ = (2, dj, round(zb if dj > 0 else za, 4), round(lo, 4), round(y, 4))
+                    segs.setdefault(k_, []).append((xa, xb))
+    walls = []
+    for (axis, sg, plane, lo, hi), runs in segs.items():
+        runs.sort()
+        cur = None
+        for a, b in runs:
+            if cur and abs(cur[1] - a) < 1e-4:
+                cur[1] = b
+            else:
+                if cur:
+                    walls.append((axis, sg, plane, lo, hi, cur[0], cur[1]))
+                cur = [a, b]
+        walls.append((axis, sg, plane, lo, hi, cur[0], cur[1]))
+
+    # atlas rectangles: try 1 stud a texel, coarser until every wall fits beside and under the tops
+    regions = [(tw + 2, 0, ATLAS - tw - 2, th + 2), (0, th + 2, ATLAS, ATLAS - th - 2)]
+    order = sorted(range(len(walls)), key=lambda n: -(walls[n][4] - walls[n][3]))
+    for ws in (1.0, 1.5, 2.0, 3.0, 4.0):
+        sh = _Shelf(regions)
+        rects = {}
+        ok = True
+        for n in order:
+            axis, sg, plane, lo, hi, a, b = walls[n]
+            w = int(np.ceil((b - a) / ws)) + 2
+            h = int(np.ceil((hi - lo) / ws)) + 2
+            at = sh.place(w, h)
+            if at is None:
+                ok = False
+                break
+            rects[n] = (at[0], at[1], w, h)
+        if ok:
+            break
+    else:
+        raise SystemExit("farlod: walls do not fit the atlas")
+
+    # paint each wall from a side render of the art within WALL_WINDOW behind its plane
+    ally = tris[..., 1]
+    y_top = float(np.ceil(np.nanmax(ally))) + 2
+    Hy = int(np.ceil(y_top - np.floor(np.nanmin(ally)))) + 4
+    A = int(round((ISLAND + 2 * MARGIN) / px)) + 2
+    nrm = np.cross(tris[:, 1] - tris[:, 0], tris[:, 2] - tris[:, 0])
+    nl = np.linalg.norm(nrm, axis=1) + 1e-12
+    cen = tris.mean(1)
+    by_plane = {}
+    for n, wdef in enumerate(walls):
+        by_plane.setdefault(wdef[:3], []).append(n)
+    for (axis, sg, plane), ns in by_plane.items():
+        facing = (nrm[:, axis] * sg / nl) > 0.5
+        behind = (cen[:, axis] - plane) * sg
+        m = facing & (behind <= 1.5) & (behind >= -WALL_WINDOW)
+        a0 = (z0 if axis == 0 else x0) - 1
+        side, hit = _raster_side(tris[m], uvs[m], cols[m], tex[m], textures, axis, sg, a0, y_top, A, Hy)
+        for n in ns:
+            _, _, _, lo, hi, a, b = walls[n]
+            rx, ry, w, h = rects[n]
+            us = a + (np.arange(w) - 0.5) * ws  # texel centres, one texel of border either side
+            ys = hi - (np.arange(h) - 0.5) * ws
+            ci = np.clip(np.floor(us - a0).astype(int), 0, A - 1)
+            ri = np.clip(np.floor(y_top - ys).astype(int), 0, Hy - 1)
+            block = side[ri][:, ci]
+            got = hit[ri][:, ci]
+            # where nothing stands behind the plane: the shaded top colour of the cell above the wall
+            cells_i = np.clip(np.floor(((us if axis == 2 else np.full_like(us, plane - sg * 1.0)) - x0) / cell).astype(int), 0, ni - 1)
+            cells_j = np.clip(np.floor(((us if axis == 0 else np.full_like(us, plane - sg * 1.0)) - z0) / cell).astype(int), 0, nj - 1)
+            fb = colc[cells_i, cells_j] * 0.72
+            block = np.where(got[..., None], block, fb[None, :, :])
+            img[ry:ry + h, rx:rx + w] = block
+            ua, ub = (rx + 1) / ATLAS, (rx + 1 + (b - a) / ws) / ATLAS
+            vt, vb = (ry + 1) / ATLAS, (ry + 1 + (hi - lo) / ws) / ATLAS
+            if axis == 0:
+                v = [(plane, lo, a), (plane, hi, a), (plane, hi, b), (plane, lo, b)]
+                if sg < 0:
+                    v = [(plane, lo, b), (plane, hi, b), (plane, hi, a), (plane, lo, a)]
+                    uv = [(ub, vb), (ub, vt), (ua, vt), (ua, vb)]
+                else:
+                    uv = [(ua, vb), (ua, vt), (ub, vt), (ub, vb)]
+                quad(v, (float(sg), 0.0, 0.0), uv)
+            else:
+                v = [(b, lo, plane), (b, hi, plane), (a, hi, plane), (a, lo, plane)]
+                uv = [(ub, vb), (ub, vt), (ua, vt), (ua, vb)]
+                if sg < 0:
+                    v = [(a, lo, plane), (a, hi, plane), (b, hi, plane), (b, lo, plane)]
+                    uv = [(ua, vb), (ua, vt), (ub, vt), (ub, vb)]
+                quad(v, (0.0, 0.0, float(sg)), uv)
+    return (np.array(P, np.float32), np.array(N, np.float32), np.array(UV, np.float32), np.array(I, np.uint32),
+            (np.clip(img, 0, 1) * 255 + 0.5).astype(np.uint8))
+
+
 def build(island: str, target_tris: int = TARGET_TRIS, px: float = 1.0, quant: float | None = None,
           skirt: float = SKIRT, inset: float = INSET, write: bool = True) -> dict:
     index = scene.piece_index()
@@ -329,41 +661,16 @@ def build(island: str, target_tris: int = TARGET_TRIS, px: float = 1.0, quant: f
         for r in range(foot.shape[1]):
             blk = height[m0 + r * k128:m0 + (r + 1) * k128, m0 + c * k128:m0 + (c + 1) * k128]
             foot[c, r] = np.isfinite(blk).mean() >= FOOTPRINT
-    for cell in (4, 8, 16, 32):
-        k = int(cell / px)
-        ni, nj = W // k, H // k
-        hb = height[:nj * k, :ni * k].reshape(nj, k, ni, k).transpose(2, 0, 3, 1).reshape(ni, nj, k * k)
-        cb = rgb[:nj * k, :ni * k].reshape(nj, k, ni, k, 3).transpose(2, 0, 3, 1, 4).reshape(ni, nj, k * k, 3)
-        cover = np.isfinite(hb).mean(2)
-        q = quant if quant is not None else (FINE_QUANT if cell <= 8 else 2.0)
-        with np.errstate(all="ignore"):
-            hc = np.nanpercentile(np.where(np.isfinite(hb), hb, np.nan), SILHOUETTE if cell <= 8 else 75, axis=2)
-        hc = np.where(cover >= 0.25, np.round(hc / q) * q - OFF_LATTICE, np.nan)
-        cx = (x0 + (np.arange(ni) + 0.5) * cell) // 128
-        cz = (z0 + (np.arange(nj) + 0.5) * cell) // 128
-        inside = np.zeros((ni, nj), bool)
-        for a in range(ni):
-            for b in range(nj):
-                c, r = int(cx[a]), int(cz[b])
-                inside[a, b] = 0 <= c < foot.shape[0] and 0 <= r < foot.shape[1] and foot[c, r]
-        hc = np.where(inside, hc, np.nan)
-        w = np.isfinite(hb)[..., None]
-        colc = (cb * w).sum(2) / np.maximum(w.sum(2), 1)
-        with np.errstate(all="ignore"):
-            low = np.nanmin(np.where(np.isfinite(hb), hb, np.nan), axis=2)
-            if rim_h is not None:  # the skirt also reaches 1 below the lowest rim top in the cell
-                rb = rim_h[:nj * k, :ni * k].reshape(nj, k, ni, k).transpose(2, 0, 3, 1).reshape(ni, nj, k * k)
-                rl = np.nanmin(np.where(np.isfinite(rb), rb, np.nan), axis=2) + 1.0
-                low = np.where(np.isfinite(rl), np.fmin(low, rl), low)
-        tex_px = max(1, int(cell // TEX_STUDS))
-        top_img = _top_texture(rgb, height, colc, k, tex_px, ni, nj) if k % tex_px == 0 else None
-        wlo, whi = _wall_extent(hc, skirt, low)
-        sidec = _side_colours(tris, uvs, cols, tex, textures, x0, z0, cell, ni, nj, wlo, whi, tex_px)
-        wallc = np.where(np.isfinite(sidec), sidec, (colc * 0.72)[:, :, None, :])
-        P, N, UV, I, img = _mesh(hc, colc, cell, x0, z0, skirt, tex_px=tex_px, inset=inset, low=low,
-                                 top_img=top_img, wallc=wallc)
+    hub_dir = _hub_direction(island)
+    best = None
+    for band in FACING_BANDS:
+        hc, colc, low, cell, k, ni, nj = _heights(height, rgb, rim_h, foot, x0, z0, px, quant, band, hub_dir)
+        P, N, UV, I, img = _mesh_v4(hc, colc, cell, x0, z0, skirt, inset, low, rgb, height, px,
+                                    (tris, uvs, cols, tex, textures))
+        best = (P, N, UV, I, img, band)
         if len(I) // 3 <= target_tris:
             break
+    P, N, UV, I, img, band = best
     ntri = len(I) // 3
     name = f"FarLod_{island}"
     pal = str(isl.get("palette") or f"{island}_a").lower()
@@ -380,13 +687,14 @@ def build(island: str, target_tris: int = TARGET_TRIS, px: float = 1.0, quant: f
         # authored island-local: the anchor is the island origin, so centre and pivot are island-local too
         "pivotOffset": [round(float(-c), 4) for c in (lo + hi) / 2], "groundY": None, "closedSides": [],
         "tris": ntri, "budget": target_tris, "overBudget": ntri > target_tris, "voxelCount": 0, "roles": [],
-        "atlas": {"width": img.shape[1], "height": img.shape[0], "texelsPerVoxel": 0, "cellStuds": cell},
+        "atlas": {"width": img.shape[1], "height": img.shape[0], "texelsPerVoxel": 0, "cellStuds": cell,
+                  "facingBand": band},
         "parts": [{"name": name, "material": "SmoothPlastic", "textured": True, "tris": ntri, "transparency": 0,
                    "role": None, "size": [round(float(v), 4) for v in (hi - lo)],
                    "centre": [round(float(v), 4) for v in (lo + hi) / 2], "colour": None}],
         "collision": [], "collisionMode": "none", "collisionLimit": 0,
-        "spec": {"cellStuds": cell, "pxStuds": px, "heightStep": q, "silhouette": SILHOUETTE if cell <= 8 else 75,
-                 "texStuds": TEX_STUDS, "skirt": skirt, "inset": inset,
+        "spec": {"cellStuds": cell, "facingBand": band, "pxStuds": px, "heightStep": FINE_QUANT,
+                 "silhouette": SILHOUETTE, "texStuds": 1, "skirt": skirt, "inset": inset,
                  "offLattice": OFF_LATTICE, "gridShift": GRID_SHIFT, "footprint": foot.T.astype(int).tolist(),
                  "targetTris": target_tris},
         "sockets": None, "files": {},
