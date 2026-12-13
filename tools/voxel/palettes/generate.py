@@ -41,6 +41,7 @@ def base_roles(island, a):
     r["_soft"] = island in ("candy", "storm")
     r["_mat"] = a.get("materials", {})
     r["_cool"] = island in specs.COOL_SHADES
+    r["_cliff"] = dict(specs.ISLAND_CLIFF.get(island, {}), **a.get("cliff", {}))
     return {k: (pk.clamp_light(v) if isinstance(v, str) else v) for k, v in r.items()}
 
 
@@ -50,6 +51,7 @@ def with_ramps(roles):
     warm = not roles.pop("_cool", False)
     soft = roles.pop("_soft", False)
     mat = roles.pop("_mat", {})
+    cliff = roles.pop("_cliff", {})
     out = dict(roles)
     for k in RAMPED:
         out[k + ".shade"] = pk.shade(roles[k], warm)
@@ -66,7 +68,13 @@ def with_ramps(roles):
         overrides = dict(overrides, **{"grass.shade": out["grass.shade"], "grass.light": out["grass.light"]})
     for k, v in overrides.items():   # identity ramps: e.g. russet canopy tops (the Tree paints tops with leaf.light)
         out[k] = pk.clamp_light(v)
-    out["_overrides"] = sorted(overrides)
+    # exterior rock (T_Rock_* rim, lobes, underside): its own ramp so it can be darker than the island's prop rock;
+    # by default a copy of the final rock ramp
+    for sfx in ("", ".light", ".shade", ".dark"):
+        out["cliff" + sfx] = cliff.get(sfx.lstrip(".") or "base", out["rock" + sfx])
+    cl_over = {"cliff" + ("" if k == "base" else "." + k) for k in cliff}
+    cl_over |= {"cliff" + k[len("rock"):] for k in overrides if k in ("rock.light", "rock.shade", "rock.dark")}
+    out["_overrides"] = sorted(set(overrides) | cl_over)
     out["_mat"] = mat
     return out
 

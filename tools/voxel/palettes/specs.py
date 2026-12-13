@@ -59,6 +59,11 @@ ISLAND_RAMPS = {
 }
 COOL_SHADES = {"crystal", "storm"}
 
+# Exterior rock ramps (roles cliff, cliff.light, cliff.shade, cliff.dark; painted only by the T_Rock exterior kit, so
+# the island's prop rock keeps its colours). Unset = a copy of the rock ramp. Per area: dict(cliff=dict(base=, light=,
+# shade=, dark=)). Puffmeadow: cliff.light between stone and rock (the old rock.light band read near-white from the hub).
+ISLAND_CLIFF = {}
+
 # ---- areas -------------------------------------------------------------------------------------------------------
 # Keys: name, grass, soil, rock, leaf, path, accent (Accent1, also flower_a), accent2 (also leaf_alt, flower_b), plus
 # optional overrides for any role. lighting: clock/density/sat deltas (caps: 2.5 / 0.1 / 0.1), sky colours.
@@ -75,22 +80,27 @@ AREAS = {
  # L* 63-69 band (creature readability) and only moves in hue and chroma.
  "meadow": [
   dict(key="a", name="Spring Green", stages="1-4", grass=L(66, 56, 136), soil="#A06A44", rock="#C4A98C", stone="#D6C7AE",
+       cliff=dict(light="#CBB59A"),  # paint3b: rim band under the stone cap, mid-value
        leaf=L(54, 54, 140), path="#EFE0B8", wood="#B9824A", bark="#7A5233", roof="#E0764A",
        accent="#FF9F6B", accent2="#FFD166", flower_a="#FF9F6B", flower_b="#FFF1D6", b=(-5, -0.02),
        light=dict(clock=0.0, density=0.0, sat=0.0, sky_top="#5DB4FF", sky_horizon="#D3ECFF")),
   dict(key="b", name="Sunflower", stages="5-8", grass=L(66.5, 60, 122), soil="#9C683C", rock="#A9AAA6", stone="#CFCFC8",
+       cliff=dict(light="#B8B9B4"),  # paint3b: rim band under the stone cap, mid-value
        leaf=L(58, 58, 104), ramps={"leaf.light": "#E2CC4E"}, path="#EBB68A", wood="#C9A055", bark="#86582E", roof="#D9A441",
        accent="#FFD13A", accent2="#E58A2E", flower_a="#FFD13A", flower_b="#FFF0A0", b=(5, -0.01),
        light=dict(clock=0.4, density=-0.02, sat=0.03, sky_top="#62B2F5", sky_horizon="#FFE3B0")),
   dict(key="c", name="Old Oak", stages="9-12", grass=L(64.5, 40, 142), soil="#80573A", rock="#8FA27C", stone="#A9B59A",
+       cliff=dict(light="#99AA88"),  # paint3b: rim band under the stone cap, mid-value
        leaf=L(47, 42, 100), ramps={"leaf.light": "#C8703A", "leaf.shade": "#5C5A22"}, path="#C4C2B8", wood="#8C6A45", bark="#5C3D26",
        roof="#A8472F", accent="#E8743A", accent2="#FFE9A0", flower_a="#D9552B", flower_b="#F0C070", b=(3, 0.02),
        light=dict(clock=-0.6, density=0.05, sat=-0.03, sky_top="#5A8FD0", sky_horizon="#BCCBDA")),
   dict(key="d", name="Blossom", stages="13-16", grass=L(66, 46, 154), soil="#A06A5A", rock="#C9A8A8", stone="#DCC4C4",
+       cliff=dict(light="#D1B3B3"),  # paint3b: rim band under the stone cap, mid-value
        leaf=L(80, 34, 355), ramps={"leaf.light": "#FFE4EC", "leaf.shade": "#E0758F"}, path="#F2C6CC", wood="#C9A08A", bark="#7A5A4A",
        roof="#D9667A", accent="#FF9DB8", accent2="#FFF1A0", flower_a="#FF8FB4", flower_b="#FFF4F6", b=(-6, -0.02),
        light=dict(clock=0.7, density=0.02, sat=0.05, sky_top="#8CB6F0", sky_horizon="#FFD3E2")),
   dict(key="e", name="Golden Crown", stages="17-20", grass=L(67.2, 56, 112), soil="#A5703F", rock="#D6B97A", stone="#E6D2A0",
+       cliff=dict(light="#DCC389"),  # paint3b: rim band under the stone cap, mid-value
        leaf=L(58, 62, 80), ramps={"leaf.light": "#F6C84A"}, path="#FFDC8C", wood="#D9A85E", bark="#7A5030", roof="#C98A2E",
        accent="#FFC93C", accent2="#FFF3B0", glow="#FFE18A", flower_a="#FFC93C", flower_b="#FFF3B0", leaf_alt="#FFF3B0", b=(-5, -0.02),
        light=dict(clock=1.5, density=0.03, sat=0.06, sky_top="#9AAEE0", sky_horizon="#FFD99A")),
@@ -103,6 +113,7 @@ AREAS = {
        accent="#8FF0D0", accent2="#9AD8FF", flower_a="#8FF0D0", flower_b="#FFF1A8", b=(-5, 0.02),
        light=dict(clock=0.0, density=0.0, sat=0.0, sky_top="#FFB5D8", sky_horizon="#FFE7F1")),
   dict(key="b", name="Mint Garden", stages="5-8", grass=L(57, 42, 168), soil="#EBC08C", rock="#FFD9B8", stone="#FFE9D2",
+       cliff=dict(base="#B9824F", light="#CF9E6A", shade="#8E5B36", dark="#5C3A24"),  # paint3b: caramel sponge rim strata
        leaf=L(90, 26, 165), ramps={"leaf.shade": "#5FD1AE"}, path="#D8FFF0", roof="#6FD9B8", wood="#E8C59A",
        accent="#FF8FC7", accent2="#FFF1A8", flower_a="#FF8FC7", flower_b="#FFF1A8", leaf_alt="#FF8FC7", b=(5, -0.02),
        light=dict(clock=-0.3, density=-0.02, sat=0.02, sky_top="#9FE3D8", sky_horizon="#E4FFF4")),
@@ -111,10 +122,12 @@ AREAS = {
        roof="#8A5A44", accent="#8FF0D0", accent2="#FFF1A8", flower_a="#FF9FCB", flower_b="#FFF1A8", leaf_alt="#FF9FCB", b=(-5, -0.02),
        light=dict(clock=0.6, density=0.03, sat=0.0, sky_top="#E6A4C2", sky_horizon="#FFDFC4")),
   dict(key="d", name="Lemon Fizz", water="#FFF08A", stages="13-16", grass=L(56, 52, 128), soil="#F0C27E", rock="#FFE9A0", stone="#FFF0C8",
+       cliff=dict(base="#BC8740", light="#D3A45E", shade="#8F612A", dark="#5C3E1B"),  # paint3b: honey caramel rim strata
        leaf=L(86, 52, 105), ramps={"leaf.shade": "#CFE070"}, path="#FFF2B0", roof="#FFD36E", wood="#EACB78",
        accent="#FF8FC7", accent2="#9AD8FF", flower_a="#FF8FC7", flower_b="#9AD8FF", leaf_alt="#FF8FC7", b=(-5, -0.02),
        light=dict(clock=0.8, density=0.0, sat=0.06, sky_top="#FFE08A", sky_horizon="#FFF6D2")),
   dict(key="e", name="Sugarloaf", stages="17-20", grass=L(55, 52, 314), soil="#D9A47A", rock="#FFF1D6", stone="#F6E8F0",
+       cliff=dict(base="#9E5E58", light="#BD7F77", shade="#78443F", dark="#4C2A27"),  # paint3b: strawberry chocolate rim strata
        leaf=L(84, 28, 305), ramps={"leaf.light": "#F1E2FF", "leaf.shade": "#C49BE0"}, path="#FBE9F5", roof="#C9A0E8",
        accent="#FFF1A8", accent2="#FFFFFF", glow="#C4FFEC", flower_a="#FFF1A8", flower_b="#9AD8FF", leaf_alt="#FFF1A8", b=(-5, -0.02),
        light=dict(clock=-0.6, density=0.05, sat=0.08, sky_top="#D9A8F0", sky_horizon="#FFD3EC")),
