@@ -297,7 +297,7 @@ function FxPets.petShot(fromPos: Vector3, target: any, rarity: string?, opts: an
 	end)
 end
 
--- Handler for CombatNet.PetShotFx (ownerUserId, fromPos, uid, drops).
+-- Handler for Remotes.PetShotFx (via Net) (ownerUserId, fromPos, uid, drops).
 function FxPets.onPetShotFx(ownerUserId: number, fromPos: Vector3, uid: string, _drops: number)
 	local target: Model? = nil
 	for _, inst in CollectionService:GetTagged("LiveCreature") do

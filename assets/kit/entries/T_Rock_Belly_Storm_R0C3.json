@@ -1,0 +1,114 @@
+{
+  "name": "T_Rock_Belly_Storm_R0C3",
+  "kitId": "T_Rock_Belly_Storm_R0C3",
+  "def": "tools/voxel/defs/terrain/exterior/T_Rock_Belly_Storm_R0C3.py",
+  "variant": null,
+  "group": "terrain",
+  "category": "cliff",
+  "example": false,
+  "tier": "T",
+  "texture": "shared",
+  "textureReason": "META['texture']",
+  "sharedTris": 1034,
+  "tags": [
+    "terrain",
+    "underside",
+    "exterior",
+    "floating"
+  ],
+  "solid": false,
+  "island": "storm",
+  "palettes": [
+    "storm_a",
+    "storm_ab",
+    "storm_b",
+    "storm_bb",
+    "storm_c",
+    "storm_cb",
+    "storm_d",
+    "storm_db",
+    "storm_e",
+    "storm_eb"
+  ],
+  "voxelSize": 1.0,
+  "voxels": [
+    128,
+    236,
+    128
+  ],
+  "span": 236,
+  "footprintStuds": [
+    128.0,
+    236.0,
+    128.0
+  ],
+  "meshSizeStuds": [
+    128.0,
+    160.0,
+    128.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -156.0,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [
+    "+y",
+    "-x",
+    "+z"
+  ],
+  "tris": 1034,
+  "budget": 7500,
+  "overBudget": false,
+  "voxelCount": 1233984,
+  "roles": [
+    "rock.dark",
+    "rock.dark.dark",
+    "rock.shade",
+    "stone.dark"
+  ],
+  "atlas": {
+    "width": 1024,
+    "height": 1024,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "T_Rock_Belly_Storm_R0C3",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 1034,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        128.0,
+        160.0,
+        128.0
+      ],
+      "centre": [
+        0.0,
+        156.0,
+        0.0
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [],
+  "collisionMode": "none",
+  "collisionLimit": 12,
+  "geometryHash": "e09c6c97fa0f55fc",
+  "glbHash": "3328a25cdd9e5bbc",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/T_Rock_Belly_Storm_R0C3.glb"
+  },
+  "timings": {
+    "build": 1.969,
+    "mesh": 2.302,
+    "bake": 0.0,
+    "render": 0.0
+  }
+}

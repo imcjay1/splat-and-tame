@@ -9,7 +9,7 @@
   "tier": "T",
   "texture": "shared",
   "textureReason": "META['texture']",
-  "sharedTris": 258,
+  "sharedTris": 348,
   "tags": [
     "terrain",
     "exterior",
@@ -52,14 +52,16 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 258,
+  "tris": 348,
   "budget": 600,
   "overBudget": false,
-  "voxelCount": 224,
+  "voxelCount": 212,
   "roles": [
-    "cliff.light",
     "grass",
-    "stone"
+    "rock",
+    "rock.dark",
+    "rock.shade",
+    "soil"
   ],
   "atlas": {
     "width": 1024,
@@ -71,7 +73,7 @@
       "name": "T_Rock_Fragment_S_A",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 258,
+      "tris": 348,
       "transparency": 0.0,
       "role": null,
       "size": [
@@ -90,8 +92,8 @@
   "collision": [],
   "collisionMode": "none",
   "collisionLimit": 12,
-  "geometryHash": "81babeebf08ecbf2",
-  "glbHash": "fdc183fb665f2e9b",
+  "geometryHash": "4714093a6240c228",
+  "glbHash": "9c94008a37cce37b",
   "textureHash": {},
   "spec": {},
   "sockets": null,
@@ -101,7 +103,7 @@
   "timings": {
     "build": 0.001,
     "mesh": 0.001,
-    "bake": 0.0,
+    "bake": 0.025,
     "render": 0.0
   }
 }

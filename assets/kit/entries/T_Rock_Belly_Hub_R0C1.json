@@ -1,0 +1,105 @@
+{
+  "name": "T_Rock_Belly_Hub_R0C1",
+  "kitId": "T_Rock_Belly_Hub_R0C1",
+  "def": "tools/voxel/defs/terrain/exterior/T_Rock_Belly_Hub_R0C1.py",
+  "variant": null,
+  "group": "terrain",
+  "category": "cliff",
+  "example": false,
+  "tier": "T",
+  "texture": "shared",
+  "textureReason": "META['texture']",
+  "sharedTris": 3628,
+  "tags": [
+    "terrain",
+    "underside",
+    "exterior",
+    "floating"
+  ],
+  "solid": false,
+  "island": "any",
+  "palettes": [
+    "hub"
+  ],
+  "voxelSize": 1.0,
+  "voxels": [
+    152,
+    132,
+    152
+  ],
+  "span": 152,
+  "footprintStuds": [
+    152.0,
+    132.0,
+    152.0
+  ],
+  "meshSizeStuds": [
+    139.0,
+    126.0,
+    138.0
+  ],
+  "pivotOffset": [
+    6.5,
+    -69.0,
+    -7.0
+  ],
+  "groundY": null,
+  "closedSides": [
+    "+y",
+    "-x",
+    "+z"
+  ],
+  "tris": 3628,
+  "budget": 7500,
+  "overBudget": false,
+  "voxelCount": 696110,
+  "roles": [
+    "rock.dark",
+    "rock.dark.dark",
+    "rock.shade",
+    "stone.dark"
+  ],
+  "atlas": {
+    "width": 1024,
+    "height": 1024,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "T_Rock_Belly_Hub_R0C1",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 3628,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        139.0,
+        126.0,
+        138.0
+      ],
+      "centre": [
+        -6.5,
+        69.0,
+        7.0
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [],
+  "collisionMode": "none",
+  "collisionLimit": 12,
+  "geometryHash": "dbbb1079174c4103",
+  "glbHash": "75978738d28ccad9",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/T_Rock_Belly_Hub_R0C1.glb"
+  },
+  "timings": {
+    "build": 0.369,
+    "mesh": 0.27,
+    "bake": 0.026,
+    "render": 0.0
+  }
+}

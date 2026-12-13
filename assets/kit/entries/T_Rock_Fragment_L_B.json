@@ -9,7 +9,7 @@
   "tier": "T",
   "texture": "shared",
   "textureReason": "META['texture']",
-  "sharedTris": 1986,
+  "sharedTris": 1810,
   "tags": [
     "terrain",
     "exterior",
@@ -43,26 +43,26 @@
   ],
   "meshSizeStuds": [
     23.0,
-    28.0,
+    26.0,
     24.0
   ],
   "pivotOffset": [
     0.5,
-    -14.0,
+    -15.0,
     -0.0
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 1986,
+  "tris": 1810,
   "budget": 3000,
   "overBudget": false,
-  "voxelCount": 5623,
+  "voxelCount": 4669,
   "roles": [
-    "cliff",
-    "cliff.light",
     "grass",
-    "leaf.shade",
-    "stone"
+    "rock",
+    "rock.dark",
+    "rock.shade",
+    "soil"
   ],
   "atlas": {
     "width": 1024,
@@ -74,17 +74,17 @@
       "name": "T_Rock_Fragment_L_B",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 1986,
+      "tris": 1810,
       "transparency": 0.0,
       "role": null,
       "size": [
         23.0,
-        28.0,
+        26.0,
         24.0
       ],
       "centre": [
         -0.5,
-        14.0,
+        15.0,
         0.0
       ],
       "colour": null
@@ -93,8 +93,8 @@
   "collision": [],
   "collisionMode": "none",
   "collisionLimit": 12,
-  "geometryHash": "77e2de517758f2ec",
-  "glbHash": "7ef4c83fe365472e",
+  "geometryHash": "83070b00514b1821",
+  "glbHash": "22ae1c59ad375809",
   "textureHash": {},
   "spec": {},
   "sockets": null,
@@ -102,9 +102,9 @@
     "glb": "assets/kit/meshes/T_Rock_Fragment_L_B.glb"
   },
   "timings": {
-    "build": 0.002,
-    "mesh": 0.002,
-    "bake": 0.0,
+    "build": 0.074,
+    "mesh": 0.011,
+    "bake": 0.334,
     "render": 0.0
   }
 }
