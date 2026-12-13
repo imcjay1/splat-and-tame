@@ -21,7 +21,11 @@
     "meadow",
     "candy",
     "crystal",
-    "storm"
+    "storm",
+    "crystal_a",
+    "crystal_b",
+    "crystal_c",
+    "crystal_cb"
   ],
   "voxelSize": 1.0,
   "voxels": [
@@ -100,7 +104,11 @@
     "meadow": "30d215ecfde01cc1",
     "candy": "36f3ca62eae25b55",
     "crystal": "482f37222b64fe17",
-    "storm": "067df90c26839374"
+    "storm": "067df90c26839374",
+    "crystal_a": "f3313413af71dea8",
+    "crystal_b": "e0ded5cc3849678d",
+    "crystal_c": "96622eb3f15e2f33",
+    "crystal_cb": "737aab9cd317e36a"
   },
   "spec": {},
   "sockets": null,
@@ -110,15 +118,15 @@
     "texture:candy": "assets/kit/textures/T_Rock_Cliff_64_H48_C__candy.png",
     "texture:crystal": "assets/kit/textures/T_Rock_Cliff_64_H48_C__crystal.png",
     "texture:storm": "assets/kit/textures/T_Rock_Cliff_64_H48_C__storm.png",
-    "preview:meadow": "assets/kit/previews/T_Rock_Cliff_64_H48_C__meadow.png",
-    "preview:candy": "assets/kit/previews/T_Rock_Cliff_64_H48_C__candy.png",
-    "preview:crystal": "assets/kit/previews/T_Rock_Cliff_64_H48_C__crystal.png",
-    "preview:storm": "assets/kit/previews/T_Rock_Cliff_64_H48_C__storm.png"
+    "texture:crystal_a": "assets/kit/textures/T_Rock_Cliff_64_H48_C__crystal_a.png",
+    "texture:crystal_b": "assets/kit/textures/T_Rock_Cliff_64_H48_C__crystal_b.png",
+    "texture:crystal_c": "assets/kit/textures/T_Rock_Cliff_64_H48_C__crystal_c.png",
+    "texture:crystal_cb": "assets/kit/textures/T_Rock_Cliff_64_H48_C__crystal_cb.png"
   },
   "timings": {
-    "build": 0.013,
-    "mesh": 0.007,
-    "bake": 0.159,
-    "render": 0.528
+    "build": 0.045,
+    "mesh": 0.034,
+    "bake": 1.416,
+    "render": 0.0
   }
 }

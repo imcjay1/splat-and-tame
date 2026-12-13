@@ -21,7 +21,14 @@
     "meadow",
     "candy",
     "crystal",
-    "storm"
+    "storm",
+    "crystal_a",
+    "crystal_ab",
+    "crystal_b",
+    "crystal_bb",
+    "crystal_c",
+    "crystal_cb",
+    "crystal_d"
   ],
   "voxelSize": 1.0,
   "voxels": [
@@ -99,7 +106,14 @@
     "meadow": "60eabc2f853e84e8",
     "candy": "56f90468d3bff7cd",
     "crystal": "4e47c27d4d9e0367",
-    "storm": "a66fd3ad135eb562"
+    "storm": "a66fd3ad135eb562",
+    "crystal_a": "8c3f3b033df3717e",
+    "crystal_ab": "54b435ddcf6fa298",
+    "crystal_b": "8adac8ff9f7f426c",
+    "crystal_bb": "7c5f1864ebe5d14a",
+    "crystal_c": "7cbc599f957b358b",
+    "crystal_cb": "9ae3559d268434c0",
+    "crystal_d": "f37fd0320ab9c9e1"
   },
   "spec": {},
   "sockets": null,
@@ -109,15 +123,18 @@
     "texture:candy": "assets/kit/textures/T_Rock_Cliff_32_H8_C__candy.png",
     "texture:crystal": "assets/kit/textures/T_Rock_Cliff_32_H8_C__crystal.png",
     "texture:storm": "assets/kit/textures/T_Rock_Cliff_32_H8_C__storm.png",
-    "preview:meadow": "assets/kit/previews/T_Rock_Cliff_32_H8_C__meadow.png",
-    "preview:candy": "assets/kit/previews/T_Rock_Cliff_32_H8_C__candy.png",
-    "preview:crystal": "assets/kit/previews/T_Rock_Cliff_32_H8_C__crystal.png",
-    "preview:storm": "assets/kit/previews/T_Rock_Cliff_32_H8_C__storm.png"
+    "texture:crystal_a": "assets/kit/textures/T_Rock_Cliff_32_H8_C__crystal_a.png",
+    "texture:crystal_ab": "assets/kit/textures/T_Rock_Cliff_32_H8_C__crystal_ab.png",
+    "texture:crystal_b": "assets/kit/textures/T_Rock_Cliff_32_H8_C__crystal_b.png",
+    "texture:crystal_bb": "assets/kit/textures/T_Rock_Cliff_32_H8_C__crystal_bb.png",
+    "texture:crystal_c": "assets/kit/textures/T_Rock_Cliff_32_H8_C__crystal_c.png",
+    "texture:crystal_cb": "assets/kit/textures/T_Rock_Cliff_32_H8_C__crystal_cb.png",
+    "texture:crystal_d": "assets/kit/textures/T_Rock_Cliff_32_H8_C__crystal_d.png"
   },
   "timings": {
-    "build": 0.004,
+    "build": 0.003,
     "mesh": 0.001,
-    "bake": 0.033,
-    "render": 0.199
+    "bake": 0.306,
+    "render": 0.0
   }
 }

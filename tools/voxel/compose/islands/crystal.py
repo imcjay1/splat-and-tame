@@ -16,6 +16,7 @@ import os
 
 from ..core import Stage, foot, EDGES, surface_y, yaw_for, yaw_two, meta  # noqa: F401
 from ..spec import bands, REPO  # noqa: F401
+from .. import exterior
 
 
 def quarters(nw, ne, sw, se):
@@ -51,6 +52,22 @@ PARAMS = {
         "bluff_vine": "X_IcicleRow_A",
         "bluff_ledge": "X_Crystal_S_A",
         "fence": ("X_ShardFence_Run_A", "X_ShardFence_Post_A"),
+        # rock1 floating-island exterior (tools/voxel/README.md "Exterior kit"); every stage uses this theme. Knobs:
+        # - bluff_height 24 everywhere: from the hub only the far LOD (24-stud edge skirt) and the Persistent
+        #   underside draw, and the lobes hang from the cliff bottom, so H32/H48 rims left an 8 to 24-stud band of sky
+        #   between them; the lobes, not the cliffs, carry the height;
+        # - 5 pinnacles (XL first) for a floating-island silhouette from the hub and the glide;
+        # - icicle hangs under every third lip and 8 crystal clusters under the island (the family dressing is what
+        #   reads as Glassreach), 10 fragments;
+        # - keepouts for the glide in from Sugar Shelf (east, onto Crystal_01's south rim) and out to Thunderhead.
+        "exterior": exterior.preset(
+            "crystal", rim_hang_every=3, n_under_hang=8, n_fragments=10, bluff_height=[(-1e9, 24)], n_pinnacles=5,
+            pinnacles=["T_Rock_Pinnacle_XL_A", "T_Rock_Pinnacle_L_B", "T_Rock_Pinnacle_XL_C", "T_Rock_Pinnacle_L_C",
+                       "T_Rock_Pinnacle_XL_B"],
+            fragments=["T_Rock_Fragment_M_A", "T_Rock_Fragment_S_A", "T_Rock_Fragment_S_B", "T_Rock_Fragment_M_B",
+                       "T_Rock_Fragment_L_B", "T_Rock_Fragment_S_A"],
+            keepout=[(320, 700, 70), (470, 660, 60), (600, 600, 70), (700, 540, 70), (660, 300, 50),
+                     (700, 160, 60)]),
     },
     "landmark_palette": "crystal_e",
 }
@@ -223,7 +240,7 @@ def lamps(s, spots, kit="X_CrystalLamp_A"):
 
 
 def finish(s, groves=None, small=None, n_small=10, patches=None, tufts=0, fill=None, spawn=None, budget=37500,
-           target=0.10):
+           target=0.10, target2=0.17):
     fringe(s)
     if groves:
         s.groves(groves[0], groves[1], groves[2], budget=budget - 4000)
@@ -232,7 +249,8 @@ def finish(s, groves=None, small=None, n_small=10, patches=None, tufts=0, fill=N
     s.scatter(DRIFT + CRY_S, 4, spacing=3, budget=budget)
     s.fill_open(list(fill or LOWFILL), target=target, budget=budget + 1000,
                 low=("X_Crystal_S_A", "X_IceBoulder_A", "X_CrystalBush_A"), water=("X_SnowDrift_A",))
-    fill2(s)
+    fill2(s, target=target2)
+    fill_greedy(s, target=target2)
     return s.finish(spawn)
 
 
@@ -255,6 +273,77 @@ def fill2(s, target=0.17, budget=39700):
                 continue
             if s.prop(k, x, z, solid=False, force=True):
                 break
+
+
+def fill_greedy(s, target=0.17, budget=39700, n_max=8):
+    """Last fill: one low prop at a time on the 2-stud grid where it covers the most open floor. fill2's spacing pad
+    finds nothing on stages whose open floor is the band the exterior opened up along the cell edge (no rim tiles)."""
+    import math
+    import numpy as np
+    pool = [k for k in (CRY_S + BUSH) if s.kit_ok(k)]
+    for n in range(n_max):
+        frac, pts, d = s.open_fraction()
+        if frac <= target or s.stats()["tris"] > budget or not pool:
+            return
+        k = pool[n % len(pool)]
+        w, hh, dd = foot(k)
+        r = max(w, dd) / 2
+        best = None
+        for x in range(-56, 57, 2):
+            for z in range(-56, 57, 2):
+                if s.in_vista(x, z, r) or not s.level_ok(x, z, 3) or s.near_functional(x, z, r):
+                    continue
+                if any(math.hypot(x - a, z - b) < r + c for a, b, c in s.occ + s.keep):
+                    continue
+                if any(x + r > x0 and x - r < x1 and z + r > z0 and z - r < z1 for x0, z0, x1, z1 in s.rects):
+                    continue
+                gain = int(((d > 12) & (np.hypot(pts[:, 0] - x, pts[:, 1] - z) - r <= 12)).sum())
+                if best is None or gain > best[0]:
+                    best = (gain, x, z)
+        if not best or best[0] == 0:
+            return
+        s.prop(k, float(best[1]), float(best[2]), solid=False, force=True)
+
+
+_TOP: dict = {}
+
+
+def art_top(k):
+    """Height of a piece's art above its pivot at the middle of its footprint (the flat crown of a fragment)."""
+    if k not in _TOP:
+        import numpy as np
+        from voxkit import glb, kit
+        g = glb.read(os.path.join(kit.REPO, meta(k)["files"]["glb"]))
+        V = np.concatenate([m["positions"] for m in g["meshes"]])
+        mid = (np.abs(V[:, 0] - V[:, 0].mean()) < 4) & (np.abs(V[:, 2] - V[:, 2].mean()) < 4)
+        _TOP[k] = float(V[mid, 1].max() - V[:, 1].min())
+    return _TOP[k]
+
+
+def islets(s, items):
+    """Floating crystal islets off this stage's outer edges: a rock fragment with a crystal growing from its crown.
+    items: (fragment, crystal or None, x, dy, z, yaw), stage-local, dy relative to the floor. They sit at least 12
+    studs outside the cell (the rim cliffs jut 8), never in a glide lane, take no collision, and count toward the
+    stage's triangle and Neon budgets like any piece."""
+    for frag, cry, x, dy, z, yaw in items:
+        assert max(abs(x), abs(z)) - foot(frag)[0] / 2 >= 76, (s.sid, frag, x, z)
+        s.add(frag, x, dy, z, yaw, cls="detail", note="floating islet")
+        if cry and neon_ok(s, cry):
+            s.add(cry, x, dy + art_top(frag) - 2.0, z, (yaw + 90) % 360, cls="detail", note="islet crystal")
+
+
+def step_corner(s):
+    """Crystal_16 stands 75 studs over Crystal_01, its south-west corner a convex corner of rock above 01's floor.
+    The shell's rim runs straight through it (exterior.end_kind sees a stage, not the sky, to the west), so the
+    rim cliff's and lobe's ends showed as a flat strip over the arrival stage. Two outer-corner pieces in the
+    shell's palette round it off from the lip down to 01's lip: H24 beside the H24 rim cliff, H48 over the lobe."""
+    from ..exterior import LIP_DROP
+    yaw = yaw_two((0, -1), (-1, 0), (0, 1), (-1, 0))     # piece -Z, -X faces -> south, west
+    x, z = -64 + 4, 64 - 4                                 # corner point (-64, 64), straights 16 from it
+    pal = PARAMS["massif_palette"]
+    s.add("T_Rock_CornerOut_H24_B", x, -0.5 - 24, z, yaw, cls="border", palette=pal, note="step corner over Crystal_01")
+    s.add("T_Rock_CornerOut_H48_C", x, -0.5 - 24 - 48, z, yaw, cls="border", palette=pal, note="step corner, lower")
+    s.add("T_Rock_LipOut_A", x, -LIP_DROP, z, yaw, cls="border", palette=pal, note="step corner lip")
 
 
 def outpost_c(s, hut, hyaw, stands, altar, syaw=0, ayaw=0):
@@ -355,6 +444,7 @@ def crystal_02(spec):
     for x in (-40, -8, 24, 48):
         s.prop(ICICLE[(x // 8) % 2], x, -30, 0, solid=False, y=12, force=True)
     clusters(s, [(-40, 38), (40, 42)], mid=CRY_M[:2])
+    islets(s, [("T_Rock_Fragment_M_B", "D_CrystalShards_A", -24, -46, 94, 90)])
     return finish(s, groves=(4, PINE_M, BUSH + CRY_S), small=FLOWER[:1], n_small=3)
 
 
@@ -376,6 +466,7 @@ def crystal_03(spec):
     far_chest(s, -50, -50, 90)
     dress(s, [("X_Sledge_A", 30, -8, 90), ("X_Sledge_B", -30, 22, 0), ("X_Sledge_C", 20, -40, 180)], force=False)
     clusters(s, [(-36, -30), (-40, 40)], mid=CRY_M[:1])
+    islets(s, [("T_Rock_Fragment_L_B", "X_Crystal_L_A", -96, -38, -14, 0), ("T_Rock_Fragment_S_A", "D_CrystalShards_C", -40, -62, 86, 180)])
     return finish(s, groves=(5, PINE_M, BUSH + CRY_S), small=DRIFT, n_small=8)
 
 
@@ -417,6 +508,7 @@ def crystal_05(spec):
     far_chest(s, -48, -48, 90)
     outpost_c(s, (40, 40), 270, [(26, 9), (42, 9), (26, 25), (42, 25)], (24, 40), ayaw=270)
     clusters(s, [(-36, 20), (-44, -2), (28, -30), (-44, 44)], big=CRY_L, mid=CRY_M[:1], small=CRY_S)
+    islets(s, [("T_Rock_Fragment_M_A", "X_Crystal_M_B", -90, 3, 34, 270)])  # in the west vista, at eye level
     return finish(s, groves=(2, PINE_M, BUSH + CRY_S), small=FLOWER[:1], n_small=2)
 
 
@@ -439,6 +531,7 @@ def crystal_06(spec):
     vista_edge(s, along=0)
     far_chest(s, 48, 50, 180)
     clusters(s, [(-30, -34), (-44, 40), (30, 40)], mid=CRY_M[:1])
+    islets(s, [("T_Rock_Fragment_S_B", "D_CrystalShards_B", -86, -30, -36, 90)])
     return finish(s, groves=(3, PINE_M, BUSH + CRY_S), small=ICICLE[:1], n_small=3)
 
 
@@ -459,6 +552,7 @@ def crystal_07(spec):
     s.func["flockNest"] = {"p": [-40, 0, -44]}
     dress(s, [("X_Geode_Split_A", -40, -40), ("X_Geode_Split_B", -24, -40, 90), ("X_Geode_Split_C", 40, -30, 180)], force=False, solid=True)
     clusters(s, [(40, 40), (-40, 44)], mid=CRY_M[:1])
+    islets(s, [("T_Rock_Fragment_L_A", "X_Crystal_L_B", 18, -58, -98, 90), ("T_Rock_Fragment_S_A", "D_CrystalShards_A", -86, -22, -10, 0)])
     return finish(s, groves=(3, PINE_M, BUSH + CRY_S), small=FLOWER[:1], n_small=2)
 
 
@@ -505,7 +599,9 @@ def crystal_09(spec):
     s.bounce_pad(30, -30, (30, 0, -30))
     s.func["bouncePads"] = s.func.get("bouncePads", [])
     clusters(s, [(-44, -40), (44, 40), (0, 44), (44, -40), (-44, 40)], mid=CRY_M[:1])
-    return finish(s, groves=(2, PINE_M, BUSH + CRY_S), small=FLOWER[:1], n_small=2)
+    islets(s, [("T_Rock_Fragment_M_B", "X_Crystal_M_A", -42, 4, -90, 0)])  # framed by the north vista
+    # target2 0.12: with the exterior the ice field runs to the cell edge (no rim tiles), so more open floor to fill
+    return finish(s, groves=(2, PINE_M, BUSH + CRY_S), small=FLOWER[:1], n_small=2, target2=0.12)
 
 
 def crystal_10(spec):
@@ -524,6 +620,7 @@ def crystal_10(spec):
     # The outpost clearing is on the north lawn with its stands fanned away from the path: the fourth stand stood
     # 15 studs from the gate eye and filled the first view.
     outpost_c(s, (-40, -40), 90, [(-50, -29), (-34, -29), (-18, -29), (-2, -29)], (-24, -44))
+    islets(s, [("T_Rock_Fragment_L_B", "X_Crystal_L_A", 34, -44, -96, 180)])
     s.func["alphaSpot"] = {"p": [30, 0, -30], "ring": 14}
     return finish(s, groves=(6, ["X_GlassTree_M_A", "X_GlassTree_M_B", "X_GlassTree_M_C"], BUSH + CRY_S), small=FLOWER[:1], n_small=2)
 
@@ -562,6 +659,7 @@ def crystal_12(spec):
     hero(s, "X_CavernArch_A", -26, 14, 0)
     wpoint(s, 1)
     vista_edge(s, along=0)
+    s.keep.append((48, 0, 26))  # the east vista sits on the +8 shelf: keep drifts and pines off it
     far_chest(s, 48, -48, 270, y=8)
     s.func["flockNest"] = {"p": [-44, 8, -30]}
     for x, z in ((20, -4), (20, 36), (-20, 40), (-30, -30)):
@@ -585,6 +683,7 @@ def crystal_13(spec):
     s.vista("W", along=40, width=32)
     far_chest(s, -50, -50, 90)
     clusters(s, [(-40, -40), (-44, 36)], mid=CRY_M[:1])
+    islets(s, [("T_Rock_Fragment_L_A", "X_Crystal_L_B", 96, -34, -18, 270), ("T_Rock_Fragment_S_B", "D_CrystalShards_C", 84, -64, 40, 90)])
     return finish(s, groves=(2, PINE_M, BUSH + CRY_S), small=FLOWER[:1], n_small=2)
 
 
@@ -615,7 +714,8 @@ def crystal_15(spec):
     s.ground()
     s.borders()
     lay(s, nodes)
-    at_cone(s, "X_QuarryCrane_A", 46, 14)
+    # 15 off the axis, not 14: the exterior's zfight nudges can shift a path tile 0.05 into the crane's base box
+    at_cone(s, "X_QuarryCrane_A", 46, 15)
     wpoint(s, -1)
     vista_edge(s, along=0)
     far_chest(s, -50, -48, 90)
@@ -642,6 +742,7 @@ def crystal_16(spec):
     far_chest(s, -50, 48, 90)
     dress(s, [("X_FrostBell_A", -30, 30), ("X_FrostBell_B", 30, 30), ("X_FrostBell_C", 0, 36)], force=False, solid=True)
     clusters(s, [(-40, 36), (42, 40)], mid=CRY_M[:1])
+    step_corner(s)
     return finish(s, groves=(3, PINE_M, BUSH + CRY_S), small=FLOWER[:1], n_small=2)
 
 
