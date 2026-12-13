@@ -57441,11 +57441,11 @@
       "solid": false,
       "island": "Meadow",
       "texture": "unique",
-      "modelAssetId": "71780258471680",
-      "meshId": "105169103356996",
-      "stale": false,
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": true,
       "textures": {
-        "meadow_a": "115840851984828"
+        "meadow_a": null
       },
       "variants": [
         "meadow_a"
@@ -57491,7 +57491,7 @@
             78.675,
             320.125
           ],
-          "meshId": "105169103356996"
+          "meshId": null
         }
       ],
       "collision": [],
@@ -192459,7 +192459,8 @@
         "meadow",
         "candy",
         "crystal",
-        "storm"
+        "storm",
+        "meadow_a"
       ],
       "voxelSize": 1.0,
       "voxels": [
@@ -192601,7 +192602,8 @@
         "meadow",
         "candy",
         "crystal",
-        "storm"
+        "storm",
+        "meadow_a"
       ],
       "voxelSize": 1.0,
       "voxels": [
