@@ -9,7 +9,7 @@
   "tier": "T",
   "texture": "shared",
   "textureReason": "META['texture']",
-  "sharedTris": 930,
+  "sharedTris": 938,
   "tags": [
     "terrain",
     "cliff",
@@ -22,8 +22,7 @@
     "meadow",
     "candy",
     "crystal",
-    "storm",
-    "candy_d"
+    "storm"
   ],
   "voxelSize": 1.0,
   "voxels": [
@@ -49,20 +48,19 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 930,
+  "tris": 938,
   "budget": 2600,
   "overBudget": false,
-  "voxelCount": 29103,
+  "voxelCount": 29049,
   "roles": [
     "grass",
-    "grass.shade",
     "leaf.shade",
     "rock",
     "rock.dark",
     "rock.light",
+    "rock.shade",
     "soil",
-    "stone",
-    "stone.light"
+    "stone"
   ],
   "atlas": {
     "width": 1024,
@@ -74,7 +72,7 @@
       "name": "T_Rock_Buttress_32_H48_A",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 930,
+      "tris": 938,
       "transparency": 0.0,
       "role": null,
       "size": [
@@ -93,8 +91,8 @@
   "collision": [],
   "collisionMode": "none",
   "collisionLimit": 12,
-  "geometryHash": "6b93d1a9674fd25e",
-  "glbHash": "2bd371cc650e9539",
+  "geometryHash": "007ac0d78529d1bf",
+  "glbHash": "7384407e81bc08e0",
   "textureHash": {},
   "spec": {},
   "sockets": null,
@@ -106,9 +104,9 @@
     "preview:storm": "assets/kit/previews/T_Rock_Buttress_32_H48_A__storm.png"
   },
   "timings": {
-    "build": 0.015,
-    "mesh": 0.011,
+    "build": 0.032,
+    "mesh": 0.033,
     "bake": 0.0,
-    "render": 0.988
+    "render": 3.031
   }
 }

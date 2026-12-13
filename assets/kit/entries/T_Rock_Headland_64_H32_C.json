@@ -9,7 +9,7 @@
   "tier": "T",
   "texture": "shared",
   "textureReason": "META['texture']",
-  "sharedTris": 1192,
+  "sharedTris": 1084,
   "tags": [
     "terrain",
     "cliff",
@@ -22,13 +22,7 @@
     "meadow",
     "candy",
     "crystal",
-    "storm",
-    "candy_b",
-    "candy_c",
-    "crystal_b",
-    "hub",
-    "meadow_a",
-    "storm_c"
+    "storm"
   ],
   "voxelSize": 1.0,
   "voxels": [
@@ -54,19 +48,19 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 1192,
+  "tris": 1084,
   "budget": 4200,
   "overBudget": false,
-  "voxelCount": 49537,
+  "voxelCount": 49507,
   "roles": [
     "grass",
-    "grass.shade",
     "leaf.shade",
+    "rock",
     "rock.dark",
     "rock.light",
+    "rock.shade",
     "soil",
-    "stone",
-    "stone.light"
+    "stone"
   ],
   "atlas": {
     "width": 1024,
@@ -78,7 +72,7 @@
       "name": "T_Rock_Headland_64_H32_C",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 1192,
+      "tris": 1084,
       "transparency": 0.0,
       "role": null,
       "size": [
@@ -97,8 +91,8 @@
   "collision": [],
   "collisionMode": "none",
   "collisionLimit": 12,
-  "geometryHash": "bae3b6bb62320e9f",
-  "glbHash": "e15ea57297dd09fc",
+  "geometryHash": "3b8d4e03d6e9ee5d",
+  "glbHash": "5b9125e2c633f461",
   "textureHash": {},
   "spec": {},
   "sockets": null,
@@ -110,9 +104,9 @@
     "preview:storm": "assets/kit/previews/T_Rock_Headland_64_H32_C__storm.png"
   },
   "timings": {
-    "build": 0.018,
-    "mesh": 0.023,
+    "build": 0.014,
+    "mesh": 0.03,
     "bake": 0.0,
-    "render": 1.403
+    "render": 2.596
   }
 }

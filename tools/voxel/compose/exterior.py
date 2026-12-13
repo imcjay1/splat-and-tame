@@ -276,9 +276,9 @@ def outside_points(spec) -> list[tuple[float, float]]:
     return out
 
 
-# Shell.Rim triangle ceilings (always loaded): the rims on main 5dffef12 before the silhouette pass. Shell.exterior()
+# Shell.Rim triangle ceilings (always loaded): the rims on main 4fa96fbc before the silhouette pass. Shell.exterior()
 # drops rim hangs, last first, until the rim fits (phones: the rim must never cost more than it did).
-RIM_BUDGET = {"Meadow": 93422, "Candy": 84460, "Crystal": 76382, "Storm": 86184}
+RIM_BUDGET = {"Meadow": 89502, "Candy": 80846, "Crystal": 73300, "Storm": 82670}
 
 
 def trim_rim(pieces: list, budget: int | None) -> int:
@@ -765,7 +765,7 @@ def drop_buried_lips(pieces: list, spec) -> list:
     straight, corners = riser_lips(spec)
     if not straight and not corners:
         return pieces
-    keep = []
+    keep, dropped = [], []
     for pc in pieces:
         k = pc["kit"]
         if pc.get("role") == "bluff" and k.startswith("T_Rock_LipOut"):
@@ -781,9 +781,20 @@ def drop_buried_lips(pieces: list, spec) -> list:
                 if lo <= reach + 0.5:
                     reach = max(reach, hi)
             if reach >= a0 + w - 0.5:
+                dropped.append((pc["yaw"], perp, a0, a0 + w))
                 continue
         keep.append(pc)
-    return keep
+    # (silhouette3, item 6d) a rim hang under a dropped lip hung on at the old floor, a plate in front of the riser
+    out = []
+    for pc in keep:
+        if pc.get("role") == "bluff" and "_Hang" in pc["kit"]:
+            horiz = pc["yaw"] in (0, 180)
+            perp = pc["p"][2] if horiz else pc["p"][0]
+            a = pc["p"][0] if horiz else pc["p"][2]
+            if any(y == pc["yaw"] and abs(q - perp) <= 4.5 and lo - 1 <= a <= hi + 1 for y, q, lo, hi in dropped):
+                continue
+        out.append(pc)
+    return out
 
 
 def rim_outline(pieces: list) -> np.ndarray:
@@ -827,3 +838,143 @@ def push_fragments(pieces: list, clear: float, size: float) -> int:
         n += moved
     return n
 
+
+
+# ---- lip support sweep (silhouette3, review pass 3 item 6d) -----------------------------------------------------------
+def _island_pieces(spec) -> list[dict]:
+    """Every stage and shell piece of an island in island-local coordinates (stage pieces offset by their origin)."""
+    import json
+    import os
+    out = []
+    for sid in spec.stage_ids:
+        path = spec.layout_path(sid)
+        if not os.path.exists(path):
+            continue
+        o = spec.stage_origin(sid)
+        for p in json.load(open(path))["pieces"]:
+            q = dict(p, p=[p["p"][0] + o[0], p["p"][1] + o[1], p["p"][2] + o[2]], stage=sid)
+            out.append(q)
+    isl = os.path.join(spec.dir, "_island.json")
+    if os.path.exists(isl):
+        out += json.load(open(isl))["pieces"]
+    return out
+
+
+def lip_gaps(pieces: list[dict], tol: float = 3.0) -> list[tuple]:
+    """Straight turf lips (T_Rock_Lip_<w>) with a stretch longer than `tol` studs that no rock piece holds up: no
+    cliff, headland or buttress on the same face line whose top is within 8 under the lip top, and no corner piece
+    (CornerOut, CornerIn, Bastion) whose plan box holds that stretch. [(kit, island x, y, z, unsupported studs)]."""
+    import re
+    sup_straight, sup_box = [], []
+    for p in pieces:
+        k = p["kit"]
+        if not k.startswith("T_Rock_"):
+            continue
+        m = re.match(r"T_Rock_(Cliff|Headland|Buttress)_(\d+)_H\d+", k)
+        o = rot(p["yaw"]) @ np.array([0.0, 0.0, -1.0])
+        top = p["p"][1] + float(meta(k)["footprintStuds"][1])
+        if m:
+            w = float(m.group(2))
+            fd = float(meta(k)["footprintStuds"][2])
+            plane = np.array([p["p"][0], p["p"][2]]) - np.array([o[0], o[2]]) * (fd / 2 - BACK)
+            sup_straight.append((p["yaw"], plane, w, top))
+        elif k.startswith(("T_Rock_CornerOut", "T_Rock_CornerIn", "T_Rock_Bastion")):
+            fw = float(meta(k)["footprintStuds"][0])
+            sup_box.append((p["p"][0], p["p"][2], fw / 2 + 0.5, top))
+    bad = []
+    for p in pieces:
+        m = re.match(r"T_Rock_Lip_(\d+)_", p["kit"])
+        if not m:
+            continue
+        w = float(m.group(1))
+        o = rot(p["yaw"]) @ np.array([0.0, 0.0, -1.0])
+        out = np.array([o[0], o[2]])
+        along = np.array([-out[1], out[0]])
+        lp = np.array([p["p"][0], p["p"][2]]) + out * 1.0           # the face line under the roll
+        ltop = p["p"][1] + 6.0
+        miss = 0.0
+        for t in np.arange(-w / 2 + 1, w / 2 - 0.5, 2.0):
+            q = lp + along * t
+            ok = False
+            for yaw, plane, sw, top in sup_straight:
+                if yaw != p["yaw"] or not (ltop - 9 <= top <= ltop + 0.5):
+                    continue
+                d = q - plane
+                if abs(d @ out) <= 2.0 and abs(d @ along) <= sw / 2 + 0.5:
+                    ok = True
+                    break
+            if not ok:
+                for x, z, r, top in sup_box:
+                    if ltop - 9 <= top <= ltop + 0.5 and abs(q[0] - x) <= r and abs(q[1] - z) <= r:
+                        ok = True
+                        break
+            miss += 0.0 if ok else 2.0
+        if miss > tol:
+            bad.append((p["kit"], round(p["p"][0], 1), p["p"][1], round(p["p"][2], 1), miss))
+    return bad
+
+
+def step_overruns(spec, pieces: list[dict], step_min: float = 12) -> list[tuple]:
+    """Straight lips and cliffs on an outer face that run into the last 16 studs before a rim step (the rim drops
+    step_min or more to the next cell along the edge; the shell caps the step with a CornerOut and stops its straights
+    16 short): there they stand out past the cap's rounded corner, over the drop (review pass 3 item 6d: pink plates
+    on Candy's cliffs). [(kit, island x, y, z, studs past)]."""
+    import re
+    steps = []
+    for cell, e, f in perimeter(spec):
+        dx, dz = EDGES[e]
+        for s in (-1, 1):
+            if end_kind(spec, cell, e, s, step_min) != "step":
+                continue
+            perp = np.array((0, s) if dx else (s, 0), float)
+            out = np.array([dx, dz], float)
+            ctr = np.array([cell[0] * CELL + HALF, cell[1] * CELL + HALF], float)
+            steps.append((ctr + out * HALF + perp * HALF, out, perp))
+    bad = []
+    for p in pieces:
+        m = re.match(r"T_Rock_(Lip|Cliff)_(\d+)_", p["kit"])
+        if not m:
+            continue
+        w = float(m.group(2))
+        o = rot(p["yaw"]) @ np.array([0.0, 0.0, -1.0])
+        po = np.array([p["p"][0], p["p"][2]])
+        for cpt, out, perp in steps:
+            if abs(o[0] - out[0]) > 0.5 or abs(o[2] - out[1]) > 0.5:
+                continue
+            if abs((po - cpt) @ out) > 4.0:             # not on this face line (lips 1 in, cliffs 2 in)
+                continue
+            a = (po - cpt) @ perp                        # along the face, toward the step is +
+            past = (a + w / 2) - (-16.0)
+            if a - w / 2 < 0 and past > 0.5:
+                bad.append((p["kit"], round(p["p"][0], 1), p["p"][1], round(p["p"][2], 1), round(past, 1)))
+    return bad
+
+
+def orphan_hangs(pieces: list[dict]) -> list[tuple]:
+    """Rim hangs (role bluff, T_Rock_Hang*) with no turf lip over them at their own top (their lip was dropped under a
+    riser, so they hang mid-face: review pass 3 item 6d). [(kit, island x, y, z)]."""
+    import re
+    lips = []
+    for p in pieces:
+        m = re.match(r"T_Rock_Lip_(\d+)_", p["kit"])
+        if m:
+            lips.append((p["yaw"], p["p"], float(m.group(1))))
+    bad = []
+    for p in pieces:
+        if p.get("role") != "bluff" or not p["kit"].startswith("T_Rock_Hang"):
+            continue
+        top = p["p"][1] + grid_h(p["kit"])                    # f - 1
+        horiz = p["yaw"] in (0, 180)
+        ok = False
+        for yaw, q, w in lips:
+            if yaw != p["yaw"] or abs((q[1] + 6.0) - (top + 2.0)) > 1.5:
+                continue
+            if horiz and abs(q[2] - p["p"][2]) <= 4.5 and abs(q[0] - p["p"][0]) <= w / 2 + 1:
+                ok = True
+            if not horiz and abs(q[0] - p["p"][0]) <= 4.5 and abs(q[2] - p["p"][2]) <= w / 2 + 1:
+                ok = True
+            if ok:
+                break
+        if not ok:
+            bad.append((p["kit"], p["p"][0], p["p"][1], p["p"][2]))
+    return bad
