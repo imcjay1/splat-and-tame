@@ -66,8 +66,19 @@ local function legacyRunning(): boolean
 	return Workspace:FindFirstChild("AmbientBox") ~= nil
 end
 
+-- The island the CAMERA is on (shared rule with the older Ambient layer: Ambient/IslandResolve.particleIsland),
+-- never a stale CurrentStage: nothing from an island leaks onto another, the hub gets none of these layers
+-- and open sky between islands gets none.
+local AmbientFolder = script.Parent.Parent:WaitForChild("Ambient")
+local IslandResolve = require(AmbientFolder:WaitForChild("IslandResolve")) :: any
+local AmbientZone = require(AmbientFolder:WaitForChild("AmbientZone")) :: any
+
 local function islandNow(): string?
-	return FxAmbientModel.islandOf(player:GetAttribute("CurrentStage"), A.islands)
+	local cam = Workspace.CurrentCamera
+	local p = if cam then cam.CFrame.Position else Vector3.zero
+	local id = IslandResolve.particleIsland(player:GetAttribute("CurrentStage"), p.X, p.Y, p.Z, AmbientZone.islands,
+		AmbientZone.stagesById)
+	return if id and A.islands[id] then id else nil
 end
 
 ---------------------------------------------------------------- distant lightning
@@ -152,7 +163,8 @@ local function updateRates(dt: number)
 	local dusk = FxAmbientModel.duskWeight(Lighting.ClockTime, A.dusk)
 	local legacy = legacyRunning()
 	for _, l in layers do
-		l.weight = FxAmbientModel.fade(l.weight, if l.island == now then 1 else 0, dt, A.crossfade)
+		-- leaving islands stop at once (the box already hangs over the new place); arriving ones fade in
+		l.weight = if l.island == now then FxAmbientModel.fade(l.weight, 1, dt, A.crossfade) else 0
 		local rate = FxAmbientModel.layerRate(A, l.spec, form, low, 1, dusk, legacy, l.weight)
 		-- FxKit.stream applies the Low-effects ambient scale itself, so pass lowAmbient = 1 above
 		l.stream.setRate(rate)

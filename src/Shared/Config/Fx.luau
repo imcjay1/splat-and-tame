@@ -215,7 +215,7 @@ Fx.ambient = {
 	box = { x = 70, y = 26, z = 56, ahead = 26, up = 8 },
 	follow = 0.1,
 	deviceScale = { desktop = 1, tablet = 0.7, phone = 0.45 },
-	crossfade = 2,
+	crossfade = 1, -- short, so a switch never shows two islands at once for long (Studio review 3)
 	islands = {
 		Meadow = {
 			{ id = "pollen", tex = "glow_soft", colour = { 0xFFF3B0, 0xFFE38A }, size = { 0.12, 0.22 }, life = { 5, 8 },
