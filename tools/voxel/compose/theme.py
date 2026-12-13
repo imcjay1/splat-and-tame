@@ -66,6 +66,9 @@ DEFAULT_THEME = {
     "keel": ["T_Underside_Keel_A", "T_Underside_Keel_B", "T_Underside_Keel_C"],
     "massif_mass": {"low": ["T_Massif_Mass_64_A", "T_Massif_Mass_64_B"], "high": ["T_Massif_Mass_64_C", "T_Massif_Mass_64_D"]},
     "massif_border": {"low": 16, "high": 28},
+    # floating-island exterior kit (rock1): None keeps the classic rim tiles, bluffs and underside chunks. Set it to
+    # compose.exterior.preset("<family>") (or a family name) to opt in: see compose/exterior.py and README "Exterior".
+    "exterior": None,
 }
 
 

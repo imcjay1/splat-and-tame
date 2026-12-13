@@ -274,10 +274,15 @@ class Stage:
         """Ground tiles: 32-stud tiles on flat 2 x 2 blocks of plain ground, 16-stud tiles elsewhere, rim tiles on
         outer edges (corner rims where two meet), then terrace edges between tile levels."""
         th = self.theme
+        from .exterior import ext_of
+        rock_rim = ext_of(th) is not None  # exterior kit: plain tiles to the edge, the shell's cliffs and lips do the rim
         drops = {}
         for i in range(8):
             for j in range(8):
                 d = []
+                if rock_rim:
+                    drops[(i, j)] = d
+                    continue
                 if i == 0 and "W" in self.outer:
                     d.append((-1, 0))
                 if i == 7 and "E" in self.outer:
@@ -427,6 +432,10 @@ class Stage:
                 a = waterfall_at - 16 if a < waterfall_at else waterfall_at + 16
             segs.append((a, r, mine))
         segs = sorted(set(segs))
+        from .exterior import ext_of
+        ext = ext_of(self.theme)
+        if ext and ext.get("walls", True):
+            return self._rock_wall(e, segs, ext)
         cl = self.theme["cliffs"]
         vs = self.theme["variants"]
         for n, (a, r, b) in enumerate(segs):
@@ -475,6 +484,50 @@ class Stage:
                 self.slab([dx * 61, y0 + r / 2, c_al], [6, r, l_al], "ground", f"wall {e}")
             else:
                 self.slab([c_al, y0 + r / 2, dz * 61], [l_al, r, 6], "ground", f"wall {e}")
+        if segs:
+            if dx:
+                self.rects.append((min(dx * 64, dx * 54), -64, max(dx * 64, dx * 54), 64))
+            else:
+                self.rects.append((-64, min(dz * 64, dz * 54), 64, max(dz * 64, dz * 54)))
+        return segs
+
+    def _rock_wall(self, e, segs, ext):
+        """wall() with the exterior kit: runs of equal 16-stud segments become rock cliffs of 64, 32 and 16 (seeded,
+        no neighbour repeats), stacked in courses with the top 0.5 under the upper floor, face plane on the cell
+        boundary (buttresses jut up to 8 studs into this stage), and a turf lip on the upper edge. One slab per run,
+        8 deep, so the jut zone is solid."""
+        from .exterior import NoRepeat, partition, wall_courses, JUT, BACK
+        dx, dz = EDGES[e]
+        yaw = yaw_for((0, -1), (-dx, -dz))
+        if not hasattr(self, "_rock_pick"):
+            self._rock_pick = NoRepeat(self.rng)
+            self._lip_pick = NoRepeat(self.rng)
+        runs = []
+        for a, r, b in segs:
+            if runs and abs(runs[-1][1] - (a - 8)) < 0.5 and runs[-1][2] == r and runs[-1][3] == b:
+                runs[-1][1] = a + 8
+            else:
+                runs.append([a - 8, a + 8, r, b])
+        inward = np.array([dx, dz], float)        # from this (lower) stage toward the higher neighbour
+        for lo, hi, r, b in runs:
+            courses = wall_courses(r, ext["heights"], self.theme["max_sink"])
+            a = lo
+            for w, v in partition(int(round(hi - lo)), ext, self._rock_pick):
+                mid = a + w / 2
+                bp = np.array([dx * HALF, mid]) if dx else np.array([mid, dz * HALF])
+                p = bp + inward * (BACK - (BACK + JUT) / 2)
+                for hgt, ly in courses:
+                    self.add(ext["cliff"].format(w=w, h=hgt, v=v), p[0], b - self.floor + ly, p[1], yaw, cls="border")
+                lw, lv = self._lip_pick.pick([(w, x) for x in ext["variants"]])
+                lp = bp + inward * 1.0
+                self.add(ext["lip"].format(w=lw, v=lv), lp[0], b + r - 5.5 - self.floor, lp[1], yaw, cls="border")
+                a += w
+            c_al, l_al = (lo + hi) / 2, hi - lo
+            y0 = b - self.floor
+            if dx:
+                self.slab([dx * 60, y0 + r / 2, c_al], [8, r, l_al], "ground", f"wall {e}")
+            else:
+                self.slab([c_al, y0 + r / 2, dz * 60], [l_al, r, 8], "ground", f"wall {e}")
         if segs:
             if dx:
                 self.rects.append((min(dx * 64, dx * 54), -64, max(dx * 64, dx * 54), 64))

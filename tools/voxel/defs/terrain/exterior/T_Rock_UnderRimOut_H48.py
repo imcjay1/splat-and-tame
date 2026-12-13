@@ -1,0 +1,14 @@
+"""Under-rim lobe for an outer corner, 48 deep (72 x 72; island corner 8 in from -X and -Z)."""
+import os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import _exterior as X
+
+META = {
+    "name": "T_Rock_UnderRimOut_H48", "category": "cliff", "tags": ["terrain", "underside", "exterior", "floating"], "island": "any", "palettes": X.PAL4,
+    "voxel": 1.0, "size": (72, 48, 72), "variants": {"A": {}, "B": {}, "C": {}}, "budget": 2368,
+    "texture": "unique", "collision": "none",
+}
+
+
+def build(g, ctx):
+    X.build_under_rim(g, ctx, "out")

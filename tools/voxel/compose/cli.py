@@ -59,8 +59,12 @@ def build_stages(mod, spec, ids):
 
 def build_shell(mod, spec, extra=None):
     sh = Shell(spec, merged(spec.params.get("theme")), core_top=spec.params.get("core_top", -30.0))
-    sh.bluffs()
-    sh.underside(**({"keels": spec.params["keels"]} if spec.params.get("keels") else {}))
+    if sh.theme.get("exterior"):  # rock1 exterior kit (compose/exterior.py): rim, underside and extras
+        for k, v in sh.exterior().items():
+            print(f"_island exterior {k}: {v}")
+    else:
+        sh.bluffs()
+        sh.underside(**({"keels": spec.params["keels"]} if spec.params.get("keels") else {}))
     if spec.massif_levels and hasattr(mod, "massif"):
         sh.massif(mod.massif)
     st = sh.stats()

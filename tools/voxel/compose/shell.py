@@ -9,6 +9,9 @@
   the middle. Every piece carries the palette of the cell above it.
 - Massif (role "massif"): each massif cell is a 2 x 2 of 64-stud masses at its level map, cliffs up to higher
   neighbours, and woods and boulders, from a recipe function.
+- Exterior (opt-in, theme["exterior"], compose/exterior.py): exterior() replaces bluffs() and underside() with the
+  rock1 kit: rim cliffs, lips and corners round the whole perimeter (role "bluff"), lobes under the rim, the 4 x 4
+  core dome, hero pinnacles, stalactites, dressing and fragments (role "underside").
 """
 from __future__ import annotations
 
@@ -18,6 +21,7 @@ import os
 
 import numpy as np
 
+from . import exterior as ext_mod
 from .core import meta, foot, yaw_for, yaw_two, piece_stats
 from .spec import CELL, EDGES, HALF, IslandSpec
 
@@ -108,6 +112,30 @@ class Shell:
                                 self.pieces.append(piece(cstem + "_A", ox + dx * cd + perp[0] * cd, f - 14 - B,
                                                          oz + dz * cd + perp[1] * cd,
                                                          yaw_two((0, -1), (-1, 0), (dx, dz), perp), "bluff", pal))
+
+    # ---- exterior (rock1 kit) --------------------------------------------------------------------------------
+    def exterior(self, seed: int | None = None) -> dict:
+        """Rim, underside and extras from theme["exterior"] (compose/exterior.py). Deterministic per island (seed
+        defaults to the island name). Returns per-part triangle counts."""
+        ext = ext_mod.ext_of(self.theme)
+        if not ext:
+            raise ValueError("theme has no 'exterior': use bluffs() and underside()")
+        rng = np.random.default_rng(seed if seed is not None else
+                                    int.from_bytes(self.spec.island.encode(), "little") % (2 ** 32))
+        start = len(self.pieces)
+
+        def place(k, x, y, z, yaw, role):
+            self.pieces.append(piece(k, x, y, z, yaw, role))
+
+        bottoms = ext_mod.rim_layout(self.spec, ext, rng, place)
+        n_rim = len(self.pieces)
+        ext_mod.under_layout(self.spec, ext, rng, place, bottoms, self.core_top)
+        n_under = len(self.pieces)
+        surface = ext_mod.make_surface(self.pieces[start:])
+        ext_mod.extras_layout(self.spec, ext, rng, place, bottoms, self.core_top, surface)
+        parts = {"rim": self.pieces[start:n_rim], "underside": self.pieces[n_rim:n_under],
+                 "extras": self.pieces[n_under:]}
+        return {k: {"pieces": len(v), **piece_stats(v)} for k, v in parts.items()}
 
     # ---- underside -------------------------------------------------------------------------------------------
     def underside(self, keels=((288, 288), (352, 352), (288, 352), (352, 288))):
