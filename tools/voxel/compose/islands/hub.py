@@ -306,14 +306,17 @@ class Hub:
             bpv = cp - (np.array(e1, float) + np.array(e2, float)) * cin
             put(bk, bpv[0], top - meta(bk)["footprintStuds"][1], bpv[1], cyaw, "bluff")
             # no LipOut: the bastion's corner cap is turfed, and its 3k triangles pay for the headlands
-        # (kit/under3) under the rim: the hub's own belly (T_Rock_Belly_Hub_*, 2 x 2 cells of 152, yaw 0) hangs from
-        # the cliffs' bottoms: an irregular rock lip that sweeps in to an off-centre keel and three boulder lobes
-        # (replaces the ring of rim lobes and the hanging masses: the lobes' square stepped rings read as a ziggurat)
-        ltop = top - H
-        for j in range(2):
-            for i in range(2):
-                k = f"T_Rock_Belly_Hub_R{j}C{i}"
-                put(k, -76 + 152 * i, ltop - meta(k)["footprintStuds"][1], -76 + 152 * j, 0, "underside")
+        # (kit/under5) under the rim: the hub's own deep body (T_Rock_Body_Hub_*, 2 x 2 cells of 160, yaw 0) from the
+        # cliffs' bottoms (-32.5) down to two points about 250 below: a grounded rock mass, not a plate
+        import os
+        import sys
+        d = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "defs",
+                         "terrain", "exterior")
+        if d not in sys.path:
+            sys.path.insert(0, d)
+        import _underside_body as UB
+        for k, x, y, z in UB.body_layout("Hub"):
+            put(k, x, y, z, 0, "underside")
 
     # ---- Puff Bridge (world/bridges4, 13 Dec 2026; owned by the bridge builder) ----
     def puff_bridge(self):

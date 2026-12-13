@@ -1,0 +1,113 @@
+{
+  "name": "T_Rock_Body_Crystal_R2C2",
+  "kitId": "T_Rock_Body_Crystal_R2C2",
+  "def": "tools/voxel/defs/terrain/exterior/T_Rock_Body_Crystal_R2C2.py",
+  "variant": null,
+  "group": "terrain",
+  "category": "cliff",
+  "example": false,
+  "tier": "T",
+  "texture": "shared",
+  "textureReason": "META['texture']",
+  "sharedTris": 4522,
+  "tags": [
+    "terrain",
+    "underside",
+    "exterior",
+    "floating"
+  ],
+  "solid": false,
+  "island": "crystal",
+  "palettes": [
+    "crystal_a",
+    "crystal_ab",
+    "crystal_b",
+    "crystal_bb",
+    "crystal_c",
+    "crystal_cb",
+    "crystal_d",
+    "crystal_db",
+    "crystal_e",
+    "crystal_eb"
+  ],
+  "voxelSize": 1.0,
+  "voxels": [
+    224,
+    392,
+    224
+  ],
+  "span": 392,
+  "footprintStuds": [
+    224.0,
+    392.0,
+    224.0
+  ],
+  "meshSizeStuds": [
+    205.0,
+    304.0,
+    205.0
+  ],
+  "pivotOffset": [
+    9.5,
+    -239.0,
+    9.5
+  ],
+  "groundY": null,
+  "closedSides": [
+    "+y",
+    "-x",
+    "-z"
+  ],
+  "tris": 4522,
+  "budget": 10000,
+  "overBudget": false,
+  "voxelCount": 3294424,
+  "roles": [
+    "rock.dark",
+    "rock.dark.dark",
+    "rock.shade"
+  ],
+  "atlas": {
+    "width": 1024,
+    "height": 1024,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "T_Rock_Body_Crystal_R2C2",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 4522,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        205.0,
+        304.0,
+        205.0
+      ],
+      "centre": [
+        -9.5,
+        239.0,
+        -9.5
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [],
+  "collisionMode": "none",
+  "collisionLimit": 12,
+  "geometryHash": "3fac916fb73faefb",
+  "glbHash": "ca41e724e8519e13",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/T_Rock_Body_Crystal_R2C2.glb"
+  },
+  "timings": {
+    "build": 0.662,
+    "mesh": 8.729,
+    "bake": 0.0,
+    "render": 0.0
+  }
+}

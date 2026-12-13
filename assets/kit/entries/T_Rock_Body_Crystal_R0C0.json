@@ -1,0 +1,113 @@
+{
+  "name": "T_Rock_Body_Crystal_R0C0",
+  "kitId": "T_Rock_Body_Crystal_R0C0",
+  "def": "tools/voxel/defs/terrain/exterior/T_Rock_Body_Crystal_R0C0.py",
+  "variant": null,
+  "group": "terrain",
+  "category": "cliff",
+  "example": false,
+  "tier": "T",
+  "texture": "shared",
+  "textureReason": "META['texture']",
+  "sharedTris": 3906,
+  "tags": [
+    "terrain",
+    "underside",
+    "exterior",
+    "floating"
+  ],
+  "solid": false,
+  "island": "crystal",
+  "palettes": [
+    "crystal_a",
+    "crystal_ab",
+    "crystal_b",
+    "crystal_bb",
+    "crystal_c",
+    "crystal_cb",
+    "crystal_d",
+    "crystal_db",
+    "crystal_e",
+    "crystal_eb"
+  ],
+  "voxelSize": 1.0,
+  "voxels": [
+    224,
+    392,
+    224
+  ],
+  "span": 392,
+  "footprintStuds": [
+    224.0,
+    392.0,
+    224.0
+  ],
+  "meshSizeStuds": [
+    205.0,
+    228.0,
+    205.0
+  ],
+  "pivotOffset": [
+    -9.5,
+    -237.0,
+    -9.5
+  ],
+  "groundY": null,
+  "closedSides": [
+    "+y",
+    "+x",
+    "+z"
+  ],
+  "tris": 3906,
+  "budget": 10000,
+  "overBudget": false,
+  "voxelCount": 3328460,
+  "roles": [
+    "rock.dark",
+    "rock.dark.dark",
+    "rock.shade"
+  ],
+  "atlas": {
+    "width": 1024,
+    "height": 1024,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "T_Rock_Body_Crystal_R0C0",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 3906,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        205.0,
+        228.0,
+        205.0
+      ],
+      "centre": [
+        9.5,
+        237.0,
+        9.5
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [],
+  "collisionMode": "none",
+  "collisionLimit": 12,
+  "geometryHash": "e7f3d9d5c5504dc9",
+  "glbHash": "d015ef452ae08450",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/T_Rock_Body_Crystal_R0C0.glb"
+  },
+  "timings": {
+    "build": 2.364,
+    "mesh": 10.036,
+    "bake": 0.646,
+    "render": 0.0
+  }
+}

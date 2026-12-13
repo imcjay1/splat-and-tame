@@ -1,0 +1,115 @@
+{
+  "name": "T_Rock_Body_Storm_R2C3",
+  "kitId": "T_Rock_Body_Storm_R2C3",
+  "def": "tools/voxel/defs/terrain/exterior/T_Rock_Body_Storm_R2C3.py",
+  "variant": null,
+  "group": "terrain",
+  "category": "cliff",
+  "example": false,
+  "tier": "T",
+  "texture": "shared",
+  "textureReason": "META['texture']",
+  "sharedTris": 2806,
+  "tags": [
+    "terrain",
+    "underside",
+    "exterior",
+    "floating"
+  ],
+  "solid": false,
+  "island": "storm",
+  "palettes": [
+    "storm_a",
+    "storm_ab",
+    "storm_b",
+    "storm_bb",
+    "storm_c",
+    "storm_cb",
+    "storm_d",
+    "storm_db",
+    "storm_e",
+    "storm_eb"
+  ],
+  "voxelSize": 1.0,
+  "voxels": [
+    168,
+    364,
+    168
+  ],
+  "span": 364,
+  "footprintStuds": [
+    168.0,
+    364.0,
+    168.0
+  ],
+  "meshSizeStuds": [
+    149.0,
+    226.0,
+    168.0
+  ],
+  "pivotOffset": [
+    9.5,
+    -240.0,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [
+    "+y",
+    "-x",
+    "-z",
+    "+z"
+  ],
+  "tris": 2806,
+  "budget": 10000,
+  "overBudget": false,
+  "voxelCount": 2351092,
+  "roles": [
+    "rock.dark",
+    "rock.dark.dark",
+    "rock.shade",
+    "stone.dark"
+  ],
+  "atlas": {
+    "width": 1024,
+    "height": 1024,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "T_Rock_Body_Storm_R2C3",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 2806,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        149.0,
+        226.0,
+        168.0
+      ],
+      "centre": [
+        -9.5,
+        240.0,
+        0.0
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [],
+  "collisionMode": "none",
+  "collisionLimit": 12,
+  "geometryHash": "c685c98a97fc86b3",
+  "glbHash": "d2956bae55eff2ca",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/T_Rock_Body_Storm_R2C3.glb"
+  },
+  "timings": {
+    "build": 0.51,
+    "mesh": 3.483,
+    "bake": 0.0,
+    "render": 0.0
+  }
+}
