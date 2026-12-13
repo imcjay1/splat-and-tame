@@ -35,7 +35,7 @@ RetentionCopy.unlockedSide = "{feature} unlocked"
 RetentionCopy.nextUnlock = {
 	Stage = "{feature} unlocks at {stage}",
 	Level = "{feature} unlocks at level {n}",
-	Tames = "{feature} unlocks after {n} tames",
+	Tames = "{feature} unlocks after {n} {n|tame|tames}",
 }
 
 -- Goal chip lines from the retention layer (section 5.6).
@@ -72,7 +72,7 @@ RetentionCopy.level = {
 	point = "+1 skill point",
 	points = "+{n} skill points",
 	pod = "A free pod",
-	luck = "{minutes} minutes of luck",
+	luck = "{minutes} {minutes|minute|minutes} of luck",
 	body = "You reached level {level}",
 }
 

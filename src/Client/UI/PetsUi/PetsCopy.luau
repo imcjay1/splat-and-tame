@@ -85,11 +85,11 @@ PetsCopy.fuse = {
 	alreadyShiny = "Already Shiny",
 	alreadyGold = "Already Gold",
 	needShiny = "Make it Shiny first",
-	needStars = "Needs {n} stars",
+	needStars = "Needs {n} {n|star|stars}",
 	notFusable = "Cannot be fused",
 	done = "{name} fused",
 	reveal = "{name}",
-	revealStar = "{star} stars",
+	revealStar = "{star} {star|star|stars}",
 	revealShiny = "Shiny!",
 	revealGold = "Gold!",
 	continue = "Nice",
@@ -123,6 +123,10 @@ function PetsCopy.render(template: string, params: { [string]: any }?): string
 	if not params then
 		return template
 	end
+	-- "{n|star|stars}": the word for a count (the same rule as UI Copy.plural; this module requires nothing)
+	template = string.gsub(template, "{(%w+)|([^|{}]*)|([^|{}]*)}", function(name: string, one: string, many: string): string
+		return if tonumber(params[name]) == 1 then one else many
+	end)
 	return (string.gsub(template, "{(%w+)}", function(k: string): string?
 		local v = params[k]
 		if v == nil then

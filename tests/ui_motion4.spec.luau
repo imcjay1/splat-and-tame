@@ -495,4 +495,89 @@ t.test("a counted row keeps counting when its wording changes (collect copies)",
 	t.eq(#q.items, 2)
 end)
 
+------------------------------------------------------------------------ QA pass 4 fixes
+t.test("popup titles read on the card for every accent (B3)", function()
+	local TierStyle = require("../src/Client/UI/TierStyle")
+	local Theme = require("../src/Client/UI/Theme")
+	local surface = Theme.grad.surface
+	for name, tone in ToastQueue.TONES :: any do
+		local c = TierStyle.readableOn(tone[1], { surface.top, surface.bottom }, NotifyStack.TITLE_CONTRAST)
+		t.ok(TierStyle.contrast(c, surface.top) >= 4.5, name .. " on the top of the card")
+		t.ok(TierStyle.contrast(c, surface.bottom) >= 4.5, name .. " on the bottom of the card")
+	end
+	-- a colour that already reads is left alone; a hopeless one ends at white
+	t.eq(TierStyle.readableOn(0xFFFFFF, { 0x000000 }, 4.5), 0xFFFFFF)
+	t.eq(TierStyle.readableOn(0x86EE92, { 0x101010 }, 4.5), 0x86EE92)
+	t.eq(TierStyle.readableOn(0x000000, { 0x202020 }, 15), 0xFFFFFF)
+end)
+
+t.test("the close X counts one tap from either signal, once (B4)", function()
+	local TapModel = require("../src/Client/UI/TapModel")
+	-- Activated never arrives: the press and release still close
+	local s = TapModel.new()
+	TapModel.down(s, 0)
+	t.ok(TapModel.up(s, 0.08))
+	-- both arrive, in either order: one close
+	TapModel.down(s, 1)
+	t.ok(TapModel.up(s, 1.05)); t.ok(not TapModel.activated(s, 1.06))
+	TapModel.down(s, 2)
+	t.ok(TapModel.activated(s, 2.05)); t.ok(not TapModel.up(s, 2.06))
+	-- Activated alone (gamepad select) closes
+	t.ok(TapModel.activated(s, 3))
+	-- a release with no press, a press dragged off, and a long hold are not taps
+	t.ok(not TapModel.up(s, 4))
+	TapModel.down(s, 5); TapModel.cancel(s)
+	t.ok(not TapModel.up(s, 5.1))
+	TapModel.down(s, 6)
+	t.ok(not TapModel.up(s, 6 + TapModel.MAX_HOLD + 0.1))
+	-- two quick separate taps past the dedupe window both count
+	TapModel.down(s, 8); t.ok(TapModel.up(s, 8.05))
+	TapModel.down(s, 8.5); t.ok(TapModel.up(s, 8.55))
+end)
+
+t.test("a popup body gets as many lines as its text needs (B7)", function()
+	local body = "Your pen earned 4.3K coins in 3 hours. The Night Shift and your streak make it longer."
+	local h, lines = NotifyStack.textHeight(#body, 324, 16)
+	t.ok(lines >= 3, "three lines for the welcome-back body, got " .. lines)
+	t.ok(h >= 3 * 20)
+	local _, one = NotifyStack.textHeight(12, 324, 16)
+	t.eq(one, 1)
+	local _, capped = NotifyStack.textHeight(5000, 324, 16)
+	t.eq(capped, 6)
+	local _, narrow = NotifyStack.textHeight(#body, 200, 16)
+	t.ok(narrow > lines, "a narrower card needs more lines")
+end)
+
+t.test("counts pick their word: 1 tame, 2 tames (B12)", function()
+	local Copy = require("../src/Client/UI/Copy")
+	local PetsCopy = require("../src/Client/UI/PetsUi/PetsCopy")
+	local RC = require("../src/Client/Retention/RetentionCopy")
+	t.eq(Copy.plural("{n} {n|tame|tames}", { n = 1 }), "{n} tame")
+	t.eq(Copy.render("{n} {n|tame|tames}", { n = 1 }), "1 tame")
+	t.eq(Copy.render("{n} {n|tame|tames}", { n = 2 }), "2 tames")
+	t.eq(Copy.render("{n} {n|tame|tames}", { n = 0 }), "0 tames")
+	t.eq(Copy.render("{n|tame|tames}", nil), "tames")
+	t.eq(Copy.render(RC.nextUnlock.Tames, { feature = "Fire Rate", n = 1 }), "Fire Rate unlocks after 1 tame")
+	t.eq(Copy.render(RC.nextUnlock.Tames, { feature = "Fire Rate", n = 6 }), "Fire Rate unlocks after 6 tames")
+	t.eq(Copy.render(Copy.toasts.PetSlotGained.text, { slots = 1 }), "1 new pet slot")
+	t.eq(Copy.render(Copy.toasts.PetSlotGained.text, { slots = 2 }), "2 new pet slots")
+	t.eq(Copy.render(Copy.stage.needTames, { n = 1 }), "1 tame")
+	t.eq(LockModel.text({ kind = "Tames", value = 1 }, Copy.locks), "Reach 1 tame to unlock")
+	t.eq(LockModel.text({ kind = "Tames", value = 20 }, Copy.locks), "Reach 20 tames to unlock")
+	t.eq(LockModel.text({ kind = "Level", value = 3 }, Copy.locks), "Reach level 3 to unlock")
+	t.eq(PetsCopy.render(PetsCopy.fuse.needStars, { n = 1 }), "Needs 1 star")
+	t.eq(PetsCopy.render(PetsCopy.fuse.revealStar, { star = 3 }), "3 stars")
+	-- no template shows a raw token after rendering with a count
+	for _, text in Copy.all() do
+		if string.find(text, "|", 1, true) then
+			local out = Copy.render(text, { n = 1, slots = 1, minutes = 1 })
+			t.ok(not string.find(out, "|", 1, true), "token left in: " .. out)
+		end
+	end
+	-- Copy.quests is rendered by QuestModel, which has its own singular table: no plural tokens there
+	for _, text in Copy.quests.defs :: any do
+		t.ok(not string.find(text, "|", 1, true), "plural token in a quest line: " .. text)
+	end
+end)
+
 return t.finish()

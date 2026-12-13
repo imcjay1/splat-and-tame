@@ -117,7 +117,11 @@ function LockModel.what(req: Requirement?, copy: any, names: ((string, any) -> s
 	end
 	local template = copy.kinds[req.kind]
 	if type(template) == "string" then
-		return (string.gsub(template, "{n}", tostring(req.value)))
+		-- "{n|tame|tames}" picks the word for the count (the same rule as Copy.plural; this module requires nothing)
+		local word = string.gsub(template, "{(%w+)|([^|{}]*)|([^|{}]*)}", function(_name: string, one: string, many: string): string
+			return if tonumber(req.value) == 1 then one else many
+		end)
+		return (string.gsub(word, "{n}", tostring(req.value)))
 	end
 	return if req.value ~= nil then tostring(req.value) else nil
 end
