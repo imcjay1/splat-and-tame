@@ -7,7 +7,7 @@ import _silhouette as S
 META = {
     "name": "T_Rock_Headland_64_H32", "category": "cliff", "tags": ["terrain", "cliff", "exterior", "floating"], "island": "any",
     "palettes": X.PAL4, "voxel": 1.0, "size": (64, 52, 36),
-    "variants": {"A": {"cliff": 32, "jut": 24}, "B": {"cliff": 32, "jut": 20}, "C": {"cliff": 32, "jut": 26}},
+    "variants": {"A": {"cliff": 32, "jut": 24}, "B": {"cliff": 32, "jut": 20}, "C": {"cliff": 32, "jut": 26}, "D": {"cliff": 32, "jut": 24, "shelf": 2}},
     "budget": 4200, "texture": "shared", "collision": "none",
 }
 
