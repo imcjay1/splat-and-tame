@@ -1,0 +1,286 @@
+--!strict
+-- Dresses a follower pet by its PetVariant and FuseTier attributes (pass 4, PASS4_VARIANTS.md). Roblox runtime; the
+-- numbers are VariantSpec (mirrored from assets/creatures/pass4_variants.json).
+--
+--   surface   Shiny / Gold atlas swap when VariantSpec.atlasIds has the species; otherwise the no-upload fallback:
+--             Shiny keeps the Base texture and gets a tinted Highlight (own equipped pets only, 31-Highlight limit),
+--             Gold clears TextureID and goes Colour E6AE2E, Material Metal. Neon add-ons follow the variant.
+--   tier      FuseTier 2 and 3: x1.15 / x1.3 scale, then a crown on the head, shards on the back, and at tier 3 wings
+--             and a halo, coloured per pet (VariantSpec.tierLooks) or by the island accent.
+--   sparkle   Only when the Client/Fx library is missing: one Attachment, one ParticleEmitter and one PointLight.
+--             When Client/Fx (vfx4) is there it owns the shimmer, read from the same PetVariant attribute.
+--
+-- Re-dressing is safe: the first dress records every part's original look, and each call restores it before
+-- applying the new one, so a pet that is fused while equipped just changes in place.
+
+local VariantSpec = require(script.Parent.VariantSpec)
+
+local PetDress = {}
+
+local DRESS_FOLDER = "PetDressing"
+local HIGHLIGHT = "VariantHighlight"
+local FX_ATTACHMENT = "VariantFX"
+
+type Orig = { textureId: string?, colour: Color3, material: Enum.Material, reflectance: number }
+local originals: { [Model]: { [BasePart]: Orig } } = setmetatable({}, { __mode = "k" }) :: any
+local baseScale: { [Model]: number } = setmetatable({}, { __mode = "k" }) :: any
+
+local function c3(hex: number): Color3
+	local r, g, b = VariantSpec.hex(hex)
+	return Color3.fromRGB(r, g, b)
+end
+
+local function record(model: Model)
+	if originals[model] then
+		return
+	end
+	local map: { [BasePart]: Orig } = {}
+	for _, d in model:GetDescendants() do
+		if d:IsA("BasePart") and not (d.Parent and d.Parent.Name == DRESS_FOLDER) then
+			local part = d :: BasePart
+			map[part] = {
+				textureId = if part:IsA("MeshPart") then (part :: MeshPart).TextureID else nil,
+				colour = part.Color, material = part.Material, reflectance = part.Reflectance,
+			}
+		end
+	end
+	originals[model] = map
+	baseScale[model] = model:GetScale()
+end
+
+local function restore(model: Model)
+	local map = originals[model]
+	if map then
+		for part, o in map do
+			if part.Parent then
+				if o.textureId ~= nil and part:IsA("MeshPart") then
+					(part :: MeshPart).TextureID = o.textureId
+				end
+				part.Color = o.colour
+				part.Material = o.material
+				part.Reflectance = o.reflectance
+			end
+		end
+	end
+	for _, name in { DRESS_FOLDER, HIGHLIGHT } do
+		local old = model:FindFirstChild(name)
+		if old then
+			old:Destroy()
+		end
+	end
+	local root = model.PrimaryPart
+	local fx = root and root:FindFirstChild(FX_ATTACHMENT)
+	if fx and fx:GetAttribute("PetDress") == true then
+		fx:Destroy()
+	end
+end
+
+local function hasFxLibrary(): boolean
+	local client = script.Parent.Parent
+	local fx = client:FindFirstChild("Fx")
+	return fx ~= nil and fx:FindFirstChild("Fx") ~= nil
+end
+
+------------------------------------------------------------------------ surface
+local function applySurface(model: Model, creatureId: string, variant: string, islandId: string, highlight: boolean)
+	local atlas = VariantSpec.atlas(creatureId, variant)
+	local map: { [BasePart]: Orig } = originals[model] or {}
+	for part, o in pairs(map) do
+		if not part.Parent then
+			continue
+		end
+		if part.Material == Enum.Material.Neon then
+			if variant == "Gold" then
+				part.Color = c3(VariantSpec.gold.neon)
+			else
+				local h, s, v = o.colour:ToHSV()
+				part.Color = Color3.fromHSV(VariantSpec.shiftHue(h, VariantSpec.shiny.neonHueShift), math.max(s, 0.18), v)
+			end
+		elseif part:IsA("MeshPart") and atlas then
+			(part :: MeshPart).TextureID = atlas
+			if variant == "Gold" then
+				part.Reflectance = VariantSpec.gold.reflectance
+			end
+		elseif variant == "Gold" then
+			-- documented no-upload fallback: flat metal gold, loses the per-voxel jitter until the atlas is uploaded
+			if part:IsA("MeshPart") then
+				(part :: MeshPart).TextureID = ""
+			end
+			part.Color = c3(VariantSpec.gold.metal)
+			part.Material = Enum.Material.Metal
+		end
+	end
+	if variant == "Shiny" and not atlas and highlight then
+		local hs = VariantSpec.shiny.highlight
+		local hl = Instance.new("Highlight")
+		hl.Name = HIGHLIGHT
+		hl.DepthMode = Enum.HighlightDepthMode.Occluded
+		hl.FillColor = c3(VariantSpec.shiny.shinyTint[islandId] or VariantSpec.shiny.shinyTint.Meadow)
+		hl.FillTransparency = hs.fillTransparency
+		hl.OutlineColor = c3(hs.outline)
+		hl.OutlineTransparency = hs.outlineTransparency
+		hl.Adornee = model
+		hl.Parent = model
+	end
+end
+
+local function applySparkle(model: Model, variant: string, phone: boolean, low: boolean)
+	local root = model.PrimaryPart
+	if not root then
+		return
+	end
+	local ok, cf, size = pcall(function()
+		return model:GetBoundingBox()
+	end)
+	if not ok then
+		return
+	end
+	local att = Instance.new("Attachment")
+	att.Name = FX_ATTACHMENT
+	att:SetAttribute("PetDress", true)
+	att.WorldPosition = cf.Position + Vector3.new(0, size.Y * 0.25, 0)
+	local spec: any = if variant == "Gold" then VariantSpec.gold.shine else VariantSpec.shiny.sparkle
+	local light: any = if variant == "Gold" then VariantSpec.gold.light else VariantSpec.shiny.light
+	local pe = Instance.new("ParticleEmitter")
+	pe.Texture = spec.texture
+	pe.Color = ColorSequence.new(c3(spec.colours[1]), c3(spec.colours[2]))
+	pe.LightEmission = spec.lightEmission
+	local kp = {}
+	for _, k in spec.size do
+		table.insert(kp, NumberSequenceKeypoint.new(k[1], k[2]))
+	end
+	pe.Size = NumberSequence.new(kp)
+	pe.Lifetime = NumberRange.new(spec.lifetime[1], spec.lifetime[2])
+	pe.Speed = NumberRange.new(spec.speed[1], spec.speed[2])
+	if spec.spread then
+		pe.SpreadAngle = Vector2.new(spec.spread[1], spec.spread[2])
+	end
+	pe.Shape = Enum.ParticleEmitterShape.Box
+	pe.Rate = VariantSpec.rate(spec, phone, low)
+	pe.Parent = att
+	local pl = Instance.new("PointLight")
+	pl.Color = c3(light.colour)
+	pl.Brightness = light.brightness
+	pl.Range = light.range
+	pl.Shadows = false
+	pl.Parent = att
+	att.Parent = root
+end
+
+------------------------------------------------------------------------ fuse tier add-ons
+local function addPart(folder: Folder, root: BasePart, name: string, size: Vector3, cf: CFrame, colour: Color3, material: Enum.Material, shape: Enum.PartType?): Part
+	local p = Instance.new("Part")
+	p.Name = name
+	p.Size = size
+	p.CFrame = cf
+	p.Color = colour
+	p.Material = material
+	if shape then
+		p.Shape = shape
+	end
+	p.CanCollide = false
+	p.CanTouch = false
+	p.CanQuery = false
+	p.CastShadow = false
+	p.Massless = true
+	p.Anchored = false
+	p.TopSurface = Enum.SurfaceType.Smooth
+	p.BottomSurface = Enum.SurfaceType.Smooth
+	local w = Instance.new("WeldConstraint")
+	w.Part0 = root
+	w.Part1 = p
+	w.Parent = p
+	p.Parent = folder
+	return p
+end
+
+local function applyTier(model: Model, creatureId: string, tier: number, variant: string, islandId: string)
+	local spec = VariantSpec.tiers[tier]
+	if not spec or tier <= 1 then
+		return
+	end
+	local root = model.PrimaryPart
+	if not root then
+		return
+	end
+	local okBox, cf, size = pcall(function()
+		return model:GetBoundingBox()
+	end)
+	if not okBox then
+		return
+	end
+	local look = VariantSpec.tierLooks[creatureId]
+	local accentHex = if look then look.accent else (VariantSpec.islandAccent[islandId] or VariantSpec.genericCrown)
+	local crownHex = if look then look.crown else VariantSpec.genericCrown
+	local wingsHex = if look then look.wings else 0xF4F8FF
+	if variant == "Gold" then
+		crownHex, accentHex = VariantSpec.gold.neon, VariantSpec.gold.neon
+	end
+	local folder = Instance.new("Folder")
+	folder.Name = DRESS_FOLDER
+	-- add-ons are laid out on the model's own frame (its pivot faces where it walks)
+	local pivot = model:GetPivot()
+	local up, look3, right = pivot.UpVector, pivot.LookVector, pivot.RightVector
+	local top = cf.Position + up * (size.Y * 0.5)
+	local unit = math.max(0.25, math.min(size.X, size.Z) * 0.18)
+	if spec.crown then
+		local base = top + look3 * (size.Z * 0.12)
+		addPart(folder, root, "CrownBand", Vector3.new(unit * 2.2, unit * 0.5, unit * 2.2), CFrame.fromMatrix(base + up * unit * 0.25, right, up),
+			Color3.fromRGB(VariantSpec.hex(crownHex)), Enum.Material.Metal)
+		for i = 0, 2 do
+			local a = (i - 1) * 0.9
+			local spike = base + up * unit * 0.8 + right * math.sin(a) * unit * 0.8 + look3 * math.cos(a) * unit * 0.4
+			addPart(folder, root, "CrownSpike", Vector3.new(unit * 0.4, unit * 0.9, unit * 0.4), CFrame.fromMatrix(spike, right, up),
+				Color3.fromRGB(VariantSpec.hex(crownHex)), Enum.Material.Neon)
+		end
+	end
+	if spec.shards then
+		for i = 1, 3 do
+			local along = (i - 2) * size.Z * 0.22
+			local at = top - up * unit * 0.4 - look3 * along - look3 * size.Z * 0.1
+			addPart(folder, root, "Shard", Vector3.new(unit * 0.5, unit * (1.1 - math.abs(i - 2) * 0.25), unit * 0.5),
+				CFrame.fromMatrix(at, right, up) * CFrame.Angles(0, math.rad(45), 0), Color3.fromRGB(VariantSpec.hex(accentHex)), Enum.Material.Neon)
+		end
+	end
+	if spec.wings then
+		for _, side in { -1, 1 } do
+			local at = cf.Position + up * size.Y * 0.18 - look3 * size.Z * 0.15 + right * side * (size.X * 0.5 + unit * 0.9)
+			addPart(folder, root, "Wing", Vector3.new(unit * 2.2, unit * 0.18, unit * 1.4),
+				CFrame.fromMatrix(at, right, up) * CFrame.Angles(0, 0, side * math.rad(25)), Color3.fromRGB(VariantSpec.hex(wingsHex)), Enum.Material.SmoothPlastic)
+		end
+	end
+	if spec.halo then
+		addPart(folder, root, "Halo", Vector3.new(unit * 0.12, unit * 1.9, unit * 1.9),
+			CFrame.fromMatrix(top + up * unit * 1.6, up, right) , Color3.fromRGB(VariantSpec.hex(VariantSpec.haloColour)), Enum.Material.Neon, Enum.PartType.Cylinder).Transparency = 0.25
+	end
+	folder.Parent = model
+end
+
+------------------------------------------------------------------------ public
+export type Opts = { highlight: boolean, phone: boolean, low: boolean }
+
+-- Dress a pet model by its current PetVariant and FuseTier attributes. Returns the scale factor applied relative to
+-- the undressed model (1 for tier 1), so the caller can re-measure its offsets.
+function PetDress.apply(model: Model, creatureId: string, islandId: string, opts: Opts): number
+	record(model)
+	restore(model)
+	local v = VariantSpec.lookOf(model:GetAttribute("PetVariant"))
+	local tierAttr = model:GetAttribute("FuseTier")
+	local tier = if type(tierAttr) == "number" then math.clamp(math.floor(tierAttr), 1, 3) else 1
+	local scaleAttr = model:GetAttribute("FuseScale")
+	local factor = if type(scaleAttr) == "number" and scaleAttr >= 1 and scaleAttr <= 2 then scaleAttr else (VariantSpec.tiers[tier] or VariantSpec.tiers[1]).scale
+	local base = baseScale[model] or model:GetScale()
+	pcall(function()
+		model:ScaleTo(base * factor)
+	end)
+	if v == "Shiny" or v == "Gold" then
+		applySurface(model, creatureId, v, islandId, opts.highlight)
+		if not hasFxLibrary() then
+			applySparkle(model, v, opts.phone, opts.low)
+		end
+	end
+	applyTier(model, creatureId, tier, v, islandId)
+	return factor
+end
+
+return PetDress
