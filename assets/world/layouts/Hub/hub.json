@@ -6688,48 +6688,68 @@
     "palette": "Meadow"
    },
    {
-    "kit": "T_Rock_Belly_Hub_R0C0",
+    "kit": "T_Rock_Body_Hub_R0C0",
     "p": [
-     -76,
-     -164.5,
-     -76
+     -79.95,
+     -259.45,
+     -79.95
     ],
     "yaw": 0,
     "solid": false,
-    "role": "underside"
+    "role": "underside",
+    "nudge": [
+     0.05,
+     0.05,
+     0.05
+    ]
    },
    {
-    "kit": "T_Rock_Belly_Hub_R0C1",
+    "kit": "T_Rock_Body_Hub_R0C1",
     "p": [
-     76,
-     -164.5,
-     -76
+     79.95,
+     -259.4,
+     -79.9
     ],
     "yaw": 0,
     "solid": false,
-    "role": "underside"
+    "role": "underside",
+    "nudge": [
+     -0.05,
+     0.1,
+     0.1
+    ]
    },
    {
-    "kit": "T_Rock_Belly_Hub_R1C0",
+    "kit": "T_Rock_Body_Hub_R1C0",
     "p": [
-     -76,
-     -164.5,
-     76
+     -79.9,
+     -259.4,
+     79.95
     ],
     "yaw": 0,
     "solid": false,
-    "role": "underside"
+    "role": "underside",
+    "nudge": [
+     0.1,
+     0.1,
+     -0.05
+    ]
    },
    {
-    "kit": "T_Rock_Belly_Hub_R1C1",
+    "kit": "T_Rock_Body_Hub_R1C1",
     "p": [
-     76,
-     -164.5,
-     76
+     79.9,
+     -259.45,
+     79.9
     ],
     "yaw": 0,
     "solid": false,
-    "role": "underside"
+    "role": "underside",
+    "nudge": [
+     -0.1,
+     0.05,
+     -0.1
+    ]
    },
    {
     "kit": "K_SkyRock_M_A",
