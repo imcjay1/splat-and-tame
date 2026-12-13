@@ -357,43 +357,74 @@ local function startGuidance(view: Model.View, my: number)
 	end
 end
 
-local function showCard(view: Model.View, step: any, my: number)
+local MAX_CARD_TRIES = 3
+
+-- The card for a step. Notify steps a card aside at once when a reveal starts under it (the 6th tame can be a new
+-- species, whose reveal lands just after the step changes: that is how FirstUpgrade's card went missing, QA B8).
+-- So a card closed by anything other than the player or its own timer is queued again once the screen is free, and
+-- every card waits a beat before queueing so a reveal that is about to start goes first.
+local function showCard(view: Model.View, step: any, my: number, tries: number?)
 	local card = view.card :: Model.Card
 	local id = "onboard_" .. view.id
-	Notify.popup({
-		id = id,
-		priority = Notify.priority.high,
-		title = card.title,
-		body = card.body,
-		icon = CARD_ICONS[view.id],
-		accent = if view.id == "GoalChip" then "good" else "info",
-		button = {
-			text = card.button,
-			onClick = function()
-				if card.openPanel then
-					task.delay(0.15, openPanel, card.openPanel)
+	local attempt = (tries or 0) + 1
+	local autoClose = if view.id == "Welcome" then Model.welcomeAutoClose else Model.cardAutoClose
+	local byPlayer = false
+	local shownAt: number? = nil
+	local function queue()
+		if token ~= my then
+			return
+		end
+		Notify.popup({
+			id = id,
+			priority = Notify.priority.high,
+			title = card.title,
+			body = card.body,
+			icon = CARD_ICONS[view.id],
+			accent = if view.id == "GoalChip" then "good" else "info",
+			button = {
+				text = card.button,
+				onClick = function()
+					byPlayer = true
+					if card.openPanel then
+						task.delay(0.15, openPanel, card.openPanel)
+					end
+				end,
+			},
+			autoClose = autoClose,
+			confetti = if view.id == "Welcome" or view.id == "GoalChip" then 30 else nil,
+			sound = "uiOpen",
+			onShow = function()
+				shownAt = os.clock()
+				cardShown[view.id] = true
+				TapToClose.attach(id, function()
+					byPlayer = true
+				end)
+			end,
+			onClose = function()
+				if token ~= my then
+					return
+				end
+				local seenFor = if shownAt then os.clock() - (shownAt :: number) else 0
+				local timedOut = seenFor >= autoClose - 0.25
+				if not byPlayer and not timedOut and attempt < MAX_CARD_TRIES then
+					cardShown[view.id] = nil
+					task.delay(0.5, showCard, view, step, my, attempt)
+					return
+				end
+				if step.done == "PopupClosed" then
+					Net.send("OnboardingEvent", "PopupClosed")
+				else
+					startGuidance(view, my)
 				end
 			end,
-		},
-		-- the welcome card goes quickly: the first tame must land inside 20 s even for a player who never taps it
-		autoClose = if view.id == "Welcome" then 6 else Model.cardAutoClose,
-		confetti = if view.id == "Welcome" or view.id == "GoalChip" then 30 else nil,
-		sound = "uiOpen",
-		onShow = function()
-			cardShown[view.id] = true
-			TapToClose.attach(id)
-		end,
-		onClose = function()
-			if token ~= my then
-				return
-			end
-			if step.done == "PopupClosed" then
-				Net.send("OnboardingEvent", "PopupClosed")
-			else
-				startGuidance(view, my)
-			end
-		end,
-	})
+		})
+	end
+	-- the Welcome card follows the intro at once (the first tame has a 20 s budget); the rest wait a beat
+	if view.id == "Welcome" or attempt > 1 then
+		queue()
+	else
+		task.delay(Model.cardDelay, queue)
+	end
 	table.insert(cleanup, function()
 		Notify.cancelPopup(id)
 	end)
@@ -437,6 +468,13 @@ end
 
 local function apply(step: number, id: string, done: boolean)
 	local prev = table.clone(cur)
+	-- the flow went back (a DevHooks reset, or a new profile): forget what this session already showed
+	if (prev.done and not done) or (not done and not prev.done and step < prev.step and prev.step > 0) then
+		cardShown = {}
+		calloutShown = false
+		tipShown = false
+		liveStep = false
+	end
 	cur = { step = step, id = id, done = done }
 	publish()
 	if released and (prev.step ~= step or prev.id ~= id or prev.done ~= done) then

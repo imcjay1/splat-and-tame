@@ -79,17 +79,26 @@ function GuideMath.bounce(t: number, period: number, height: number): (number, n
 	return y, squash, stretch -- squash scales Y, stretch scales X
 end
 
+export type Insets = { left: number, top: number, right: number, bottom: number }
+
 -- The screen-edge arrow. sx, sy: the target projected to the screen; inFront: Camera:WorldToViewportPoint's Z > 0.
--- Returns shown, x, y, rotation (degrees, 0 = pointing up). Hidden when the target is on screen.
-function GuideMath.edgeArrow(sx: number, sy: number, inFront: boolean, viewW: number, viewH: number, margin: number?): (boolean, number, number, number)
+-- `insets` keeps the arrow inside the safe play area (clear of the HUD side rail, the top bar and the XP bar); a
+-- target on screen hides it wherever it is. Returns shown, x, y, rotation (degrees, 0 = pointing up).
+function GuideMath.edgeArrow(sx: number, sy: number, inFront: boolean, viewW: number, viewH: number, margin: number?, insets: Insets?): (boolean, number, number, number)
 	local m = margin or GuideMath.look.edgeMargin
 	if inFront and sx >= m and sx <= viewW - m and sy >= m and sy <= viewH - m then
 		return false, 0, 0, 0
 	end
-	local cx, cy = viewW / 2, viewH / 2
+	local ins = insets or { left = 0, top = 0, right = 0, bottom = 0 }
+	-- the safe box the arrow centre may use; it never collapses below a sliver in the middle of the screen
+	local x0 = math.min(ins.left + m, viewW / 2 - 1)
+	local x1 = math.max(viewW - ins.right - m, viewW / 2 + 1)
+	local y0 = math.min(ins.top + m, viewH / 2 - 1)
+	local y1 = math.max(viewH - ins.bottom - m, viewH / 2 + 1)
+	local cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
 	local dx, dy = sx - cx, sy - cy
 	if not inFront then
-		-- behind the camera the projection is mirrored: point the other way, and never at the top or bottom centre
+		-- behind the camera the projection is mirrored: point the other way
 		dx, dy = -dx, -dy
 		if math.abs(dx) < 1e-3 and math.abs(dy) < 1e-3 then
 			dx = 1
@@ -98,11 +107,37 @@ function GuideMath.edgeArrow(sx: number, sy: number, inFront: boolean, viewW: nu
 	if math.abs(dx) < 1e-6 and math.abs(dy) < 1e-6 then
 		dy = -1
 	end
-	local hw, hh = cx - m, cy - m
+	local hw, hh = (x1 - x0) / 2, (y1 - y0) / 2
 	local scale = math.min(if dx ~= 0 then hw / math.abs(dx) else math.huge, if dy ~= 0 then hh / math.abs(dy) else math.huge)
 	local x, y = cx + dx * scale, cy + dy * scale
 	local rot = math.deg(math.atan2(dx, -dy)) -- 0 = up, 90 = right
 	return true, x, y, rot
+end
+
+-- Insets from HUD rects (screen pixels): a rect hugging the left or right edge pushes that side in, one at the top
+-- pushes the top down, one at the bottom pushes the bottom up. Rects in the middle of the screen are ignored.
+function GuideMath.insetsFrom(rects: { { x: number, y: number, w: number, h: number } }, viewW: number, viewH: number, gap: number?): Insets
+	local g = gap or 8
+	local ins: Insets = { left = 0, top = 0, right = 0, bottom = 0 }
+	for _, r in rects do
+		if r.w > 0 and r.h > 0 then
+			local cx, cy = r.x + r.w / 2, r.y + r.h / 2
+			if cx < viewW * 0.2 then
+				ins.left = math.max(ins.left, r.x + r.w + g)
+			elseif cx > viewW * 0.8 then
+				ins.right = math.max(ins.right, viewW - r.x + g)
+			elseif cy < viewH * 0.25 then
+				ins.top = math.max(ins.top, r.y + r.h + g)
+			elseif cy > viewH * 0.75 then
+				ins.bottom = math.max(ins.bottom, viewH - r.y + g)
+			end
+		end
+	end
+	ins.left = math.min(ins.left, viewW * 0.35)
+	ins.right = math.min(ins.right, viewW * 0.35)
+	ins.top = math.min(ins.top, viewH * 0.35)
+	ins.bottom = math.min(ins.bottom, viewH * 0.35)
+	return ins
 end
 
 -- The nearest few of a list of candidate positions (for the "Creatures" guide): indices sorted by distance.
