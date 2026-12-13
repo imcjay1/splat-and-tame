@@ -15,7 +15,8 @@ local Music = require(UI.Music)
 local Banners = require(UI.Banners)
 local ClientState = require(UI.ClientState)
 local Cinematics = require(UI.Cinematics)
-local RevealPolicy = require(UI.RevealPolicy)
+local CollectRule = require(UI.CollectRule)
+local Notify = require(UI.Notify)
 local Copy = require(UI.Copy)
 local Deps = require(UI.Deps)
 local FeedbackFx = require(UI.FeedbackFx)
@@ -101,6 +102,13 @@ Panels.init(root, {
 	end,
 	coinsTarget = Hud.coinsTarget,
 })
+-- Pass 4: one notification stack. Centre popups queue one at a time and wait for cinematics and open panels.
+Notify.init({
+	openPanel = Panels.open,
+	isPanelOpen = Panels.isOpen,
+	isBusy = Cinematics.isPlaying,
+	coinsTarget = Hud.coinsTarget,
+})
 Stands.init()
 GateSigns.init()
 -- World owns the gate prompt; its UnlockStage replies come here for the toast, celebration and sign shake.
@@ -141,6 +149,7 @@ local function applyLayout()
 	Toasts.applyLayout(rects.toasts, rects.toastRows)
 	Banners.applyLayout(info)
 	Panels.applyLayout(info)
+	Notify.applyLayout(info)
 	Offers.applyLayout(info, rects.side)
 end
 gui:GetPropertyChangedSignal("AbsoluteSize"):Connect(applyLayout)
@@ -311,26 +320,43 @@ Net.onEvent("Notify", function(key: string, params: any)
 	if action.kind == "toast" then
 		Toasts.show(action.key :: string, action.params)
 	elseif action.kind == "panel" then
-		Panels.open(action.panel :: string, action.args)
+		-- through the popup queue: it waits for a cinematic or an open panel instead of landing on top of it
+		Notify.popup({ id = "panel:" .. (action.panel :: string), panel = action.panel :: string, panelArgs = action.args,
+			priority = if action.panel == "offline" then Notify.priority.high else Notify.priority.normal })
 	elseif action.kind == "stageEntry" then
 		StageBanner.firstEntry((action.params :: any).stageId)
 	end
 end)
 
--- Tame reveals (RevealPolicy): an open panel or a run of Commons no longer gets a card and a toast per tame.
-local reveals = RevealPolicy.new()
-local deferred: { any } = {}
+-- Collect presentation (pass 4, CollectRule). The first time a player gets a species, and separately a variant of
+-- it, the reveal plays scaled to rarity. Every later catch is one small toast at the top, tinted by rarity, merging
+-- repeats ("x3"). A first-time reveal waits for an open panel to close instead of covering it.
+local collect = CollectRule.new()
+local deferred: { { result: any, verdict: CollectRule.Verdict } } = {}
 
 Cinematics.setUiOwnsReveals(true)
-local function playReveal(result: any)
-	Cinematics.play(result, true)
-	local toast = NotifyPrep.tameToast(result, function(id: string): string?
-		local c = Deps.Config.CreatureById[id]
-		return if c then c.displayName else nil
-	end)
-	if toast then
-		Toasts.show(toast.key :: string, toast.params)
+local function playReveal(result: any, verdict: CollectRule.Verdict)
+	local r = table.clone(result)
+	r.firstKind = verdict.kind
+	r.revealScale = verdict.scale
+	Cinematics.play(r, true)
+end
+
+local function collectToast(result: any)
+	local creature = Deps.Config.CreatureById[result.creatureId]
+	local variant = CollectRule.variantOf(result)
+	local finishById = Deps.Config.FinishById
+	local finish = if variant and finishById then finishById[variant] else nil
+	local t = CollectRule.toast(result, if creature then creature.displayName else nil, if finish then finish.displayName else variant)
+	local entry = if t then Copy.toast(t.copyKey) else nil
+	if not t or not entry then
+		return
 	end
+	local c = CollectRule.config
+	-- Secret's base colour is near black (Theme.rarity): its glow reads as the tier on a small row
+	local look = (Theme.rarity :: any)[result.rarity]
+	local tint = if look then (if result.rarity == "Secret" then look.glow else look.base) else Deps.rarityColour(result.rarity)
+	Toasts.showCollect(t.key, Copy.render(entry.text, t.params), tint, result.creatureId, c.toastSeconds, c.toastRows)
 end
 
 Net.onEvent("TameResult", function(result: any)
@@ -338,21 +364,20 @@ Net.onEvent("TameResult", function(result: any)
 		return
 	end
 	local rarity = Deps.Config.RarityById[result.rarity]
-	local rank = if rarity then rarity.rank else 1
-	local verdict = RevealPolicy.decide(reveals, rank, Panels.isOpen(), os.clock(), RevealPolicy.isPlain(result))
-	if verdict == "play" then
-		playReveal(result)
-	elseif verdict == "defer" then
-		local pushed = RevealPolicy.defer(deferred, result)
+	local verdict = CollectRule.decide(collect, result, if rarity then rarity.rank else 1, Panels.isOpen())
+	if verdict.action == "reveal" then
+		playReveal(result, verdict)
+	elseif verdict.action == "defer" then
+		local pushed = CollectRule.defer(deferred, { result = result, verdict = verdict })
 		if pushed then
-			RevealPolicy.addCount(reveals, os.clock())
+			collectToast(pushed.result)
 		end
 	else
-		RevealPolicy.addCount(reveals, os.clock())
+		collectToast(result)
 	end
 end)
 
--- Counter toast and the queue behind a closed panel; also re-seats the toast stack away from a panel's header.
+-- The reveals queued behind a closed panel; also re-seats the toast stack away from a panel's header.
 local toastsOverPanel = false
 local function seatToasts()
 	local size = gui.AbsoluteSize
@@ -380,20 +405,12 @@ task.spawn(function()
 		end
 		if not open then
 			while #deferred > 0 do
-				local ok, err = pcall(playReveal, table.remove(deferred, 1))
+				local d = table.remove(deferred, 1) :: any
+				local ok, err = pcall(playReveal, d.result, d.verdict)
 				if not ok then
 					warn("UI: reveal failed: " .. tostring(err))
 				end
 			end
-		end
-		local ok, err = pcall(function()
-			local n = RevealPolicy.flush(reveals, os.clock())
-			if n > 0 then
-				Toasts.show("TamedMany", { n = n })
-			end
-		end)
-		if not ok then
-			warn("UI: tame counter failed: " .. tostring(err))
 		end
 	end
 end)
@@ -432,6 +449,7 @@ end)
 task.spawn(function()
 	local state = ClientState.waitForReady()
 	require(UI.Parent.Intro.IntroSignal).waitDone(30) -- music and the offline popup wait for the intro
+	Hud.playEntrance() -- the HUD pops in block by block as the world is revealed
 	Audio.applySettings(state.settings or {})
 	local function applyMotionSettings(st: any)
 		Motion.setReduced(type(st) == "table" and st.reducedMotion == true)
@@ -473,10 +491,11 @@ task.spawn(function()
 	end)
 
 	-- welcome-back popup (pending offline coins are held until claimed)
+	CollectRule.seed(collect, state.index) -- what the player already has, for the first-time rule's fallback
 	local off = PanelModels.offline(state, Deps.Config.Economy.offlineMinSeconds)
 	if off.show then
 		task.wait(1.5)
-		Panels.open("offline")
+		Notify.popup({ id = "panel:offline", panel = "offline", priority = Notify.priority.high })
 	end
 end)
 

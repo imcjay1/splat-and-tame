@@ -83,6 +83,49 @@ function LeaderboardLogic.rowText(row: Row, name: string?, stageWord: string): (
 	return string.format("%d  %s", row.rank, name or "Player"), string.format("%s %d", stageWord, row.stage)
 end
 
+export type Live = { userId: number, stage: number, rebirths: number }
+
+-- Rows for the board when the store has nothing to show (empty store, Studio offline, read failed): the players in this
+-- server, best first. Merged over the stored rows so a fresh server never shows a blank board.
+-- Same-user entries keep the higher score; ranks are renumbered 1..n.
+function LeaderboardLogic.mergeRows(stored: { Row }?, live: { Live }?, limit: number?): { Row }
+	local best: { [number]: Row } = {}
+	local function take(userId: number, stage: number, rebirths: number)
+		local score = LeaderboardLogic.encode(stage, rebirths)
+		local cur = best[userId]
+		if score > 0 and (cur == nil or score > LeaderboardLogic.encode(cur.stage, cur.rebirths)) then
+			best[userId] = { rank = 0, userId = userId, stage = whole(stage), rebirths = whole(rebirths) }
+		end
+	end
+	for _, r in stored or {} do
+		take(r.userId, r.stage, r.rebirths)
+	end
+	for _, l in live or {} do
+		take(l.userId, l.stage, l.rebirths)
+	end
+	local out: { Row } = {}
+	for _, r in best do
+		table.insert(out, r)
+	end
+	table.sort(out, function(a: Row, b: Row)
+		local sa, sb = LeaderboardLogic.encode(a.stage, a.rebirths), LeaderboardLogic.encode(b.stage, b.rebirths)
+		if sa ~= sb then
+			return sa > sb
+		end
+		return a.userId < b.userId
+	end)
+	local cap = limit or LeaderboardLogic.ROWS
+	while #out > cap do
+		table.remove(out)
+	end
+	for i, r in out do
+		r.rank = i
+	end
+	return out
+end
+
+LeaderboardLogic.EMPTY_NOTE = "No scores yet. Reach a new stage to appear here."
+
 -- Leaderstats values for a player from their saved data: nil-safe, clamped to the same range as the board.
 function LeaderboardLogic.stats(data: any): (number, number)
 	if type(data) ~= "table" then

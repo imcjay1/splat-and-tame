@@ -1,0 +1,227 @@
+{
+  "name": "T_Waterfall_8x32_C",
+  "kitId": "T_Waterfall_8x32_C",
+  "def": "tools/voxel/defs/terrain/T_Waterfall_8x32.py",
+  "variant": "C",
+  "group": "terrain",
+  "category": "tile",
+  "example": false,
+  "tier": "S",
+  "texture": "unique",
+  "textureReason": "area atlas costs over 1.5x the triangles",
+  "sharedTris": 750,
+  "tags": [
+    "terrain",
+    "water",
+    "waterfall"
+  ],
+  "solid": false,
+  "island": "any",
+  "palettes": [
+    "meadow",
+    "candy",
+    "crystal",
+    "storm",
+    "meadow_ab",
+    "meadow_d",
+    "meadow_db"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    16,
+    64,
+    8
+  ],
+  "span": 64,
+  "footprintStuds": [
+    8.0,
+    32.0,
+    4.0
+  ],
+  "meshSizeStuds": [
+    8.0,
+    31.5,
+    3.5
+  ],
+  "pivotOffset": [
+    -0.0,
+    -16.25,
+    -0.25
+  ],
+  "groundY": 0.0,
+  "closedSides": [
+    "+y"
+  ],
+  "tris": 294,
+  "budget": 1500,
+  "overBudget": false,
+  "voxelCount": 3813,
+  "roles": [
+    "grass",
+    "grass.shade",
+    "rock",
+    "rock.shade",
+    "snow",
+    "stone",
+    "stone.light",
+    "water"
+  ],
+  "atlas": {
+    "width": 256,
+    "height": 256,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "T_Waterfall_8x32_C",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 138,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        8.0,
+        31.5,
+        3.5
+      ],
+      "centre": [
+        0.0,
+        16.25,
+        0.25
+      ],
+      "colour": null
+    },
+    {
+      "name": "T_Waterfall_8x32_C_Water",
+      "material": "Glass",
+      "textured": false,
+      "tris": 156,
+      "transparency": 0.35,
+      "role": "water",
+      "size": [
+        6.0,
+        31.5,
+        2.0
+      ],
+      "centre": [
+        0.0,
+        16.25,
+        -0.5
+      ],
+      "colour": {
+        "meadow": "#6EC8F0",
+        "candy": "#6EC8F0",
+        "crystal": "#6EC8F0",
+        "storm": "#6EC8F0",
+        "meadow_ab": "#5FBDEB",
+        "meadow_d": "#5FBDEB",
+        "meadow_db": "#5FBDEB"
+      }
+    }
+  ],
+  "collision": [
+    {
+      "c": [
+        0.0,
+        19.0,
+        1.0
+      ],
+      "s": [
+        4.0,
+        26.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        -3.0,
+        21.0,
+        1.0
+      ],
+      "s": [
+        2.0,
+        22.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        3.0,
+        21.0,
+        1.0
+      ],
+      "s": [
+        2.0,
+        22.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        15.0,
+        -1.0
+      ],
+      "s": [
+        4.0,
+        6.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        -3.0,
+        21.0,
+        -1.0
+      ],
+      "s": [
+        2.0,
+        10.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        3.0,
+        21.0,
+        -1.0
+      ],
+      "s": [
+        2.0,
+        10.0,
+        2.0
+      ]
+    }
+  ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
+  "geometryHash": "327ce02a2993873a",
+  "glbHash": "575891d7a653afc0",
+  "textureHash": {
+    "meadow": "04fef21aa7885c15",
+    "candy": "8635bb457706fbfa",
+    "crystal": "b1c1b7689e184b3a",
+    "storm": "53cf002bebcb801f",
+    "meadow_ab": "9692684d9186e23c",
+    "meadow_d": "b108debe57a5d9a5",
+    "meadow_db": "482b5c0221663f9e"
+  },
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/T_Waterfall_8x32_C.glb",
+    "texture:meadow": "assets/kit/textures/T_Waterfall_8x32_C__meadow.png",
+    "texture:candy": "assets/kit/textures/T_Waterfall_8x32_C__candy.png",
+    "texture:crystal": "assets/kit/textures/T_Waterfall_8x32_C__crystal.png",
+    "texture:storm": "assets/kit/textures/T_Waterfall_8x32_C__storm.png",
+    "texture:meadow_ab": "assets/kit/textures/T_Waterfall_8x32_C__meadow_ab.png",
+    "texture:meadow_d": "assets/kit/textures/T_Waterfall_8x32_C__meadow_d.png",
+    "texture:meadow_db": "assets/kit/textures/T_Waterfall_8x32_C__meadow_db.png"
+  },
+  "timings": {
+    "build": 0.001,
+    "mesh": 0.004,
+    "bake": 0.036,
+    "render": 0.051
+  }
+}

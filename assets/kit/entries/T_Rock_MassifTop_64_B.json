@@ -61,10 +61,11 @@
   "overBudget": false,
   "voxelCount": 70140,
   "roles": [
+    "cliff",
+    "cliff.light",
     "grass",
     "soil",
-    "stone",
-    "stone.light"
+    "stone"
   ],
   "atlas": {
     "width": 1024,
@@ -216,8 +217,8 @@
   ],
   "collisionMode": "kit",
   "collisionLimit": 24,
-  "geometryHash": "63f5a4e88c2445b6",
-  "glbHash": "cbceeba0c85c4147",
+  "geometryHash": "81d111545f56d908",
+  "glbHash": "b02b7352c4be073c",
   "textureHash": {},
   "spec": {},
   "sockets": null,
@@ -225,8 +226,8 @@
     "glb": "assets/kit/meshes/T_Rock_MassifTop_64_B.glb"
   },
   "timings": {
-    "build": 0.006,
-    "mesh": 0.016,
+    "build": 0.029,
+    "mesh": 0.08,
     "bake": 0.0,
     "render": 0.0
   }

@@ -20,54 +20,54 @@
  "voxelSize": 1.0,
  "voxels": [
   637,
-  176,
+  175,
   637
  ],
  "span": 637,
  "footprintStuds": [
   637.0,
-  176.0,
+  175.0,
   637.0
  ],
  "meshSizeStuds": [
   637.0,
-  176.0,
+  175.0,
   637.0
  ],
  "pivotOffset": [
   -320.125,
-  -79.85,
+  -79.35,
   -320.125
  ],
  "groundY": null,
  "closedSides": [],
- "tris": 4980,
- "budget": 6000,
+ "tris": 17106,
+ "budget": 20000,
  "overBudget": false,
  "voxelCount": 0,
  "roles": [],
  "atlas": {
-  "width": 192,
-  "height": 96,
+  "width": 768,
+  "height": 384,
   "texelsPerVoxel": 0,
-  "cellStuds": 16
+  "cellStuds": 8
  },
  "parts": [
   {
    "name": "FarLod_Meadow",
    "material": "SmoothPlastic",
    "textured": true,
-   "tris": 4980,
+   "tris": 17106,
    "transparency": 0,
    "role": null,
    "size": [
     637.0,
-    176.0,
+    175.0,
     637.0
    ],
    "centre": [
     320.125,
-    79.85,
+    79.35,
     320.125
    ],
    "colour": null
@@ -77,9 +77,11 @@
  "collisionMode": "none",
  "collisionLimit": 0,
  "spec": {
-  "cellStuds": 16,
+  "cellStuds": 8,
   "pxStuds": 1.0,
-  "heightStep": 2.0,
+  "heightStep": 1.0,
+  "silhouette": 90,
+  "texStuds": 2,
   "skirt": 8.0,
   "inset": 1.5,
   "offLattice": 0.15,
@@ -121,16 +123,16 @@
     1
    ]
   ],
-  "targetTris": 6000
+  "targetTris": 20000
  },
  "sockets": null,
  "files": {
   "glb": "assets/kit/meshes/FarLod_Meadow.glb",
   "texture:meadow_a": "assets/kit/textures/FarLod_Meadow__meadow_a.png"
  },
- "glbHash": "7310dd739feb93ec",
- "geometryHash": "459fc5f77730ba6b",
+ "glbHash": "e4e10495bd07c93f",
+ "geometryHash": "57a15a91cf7be0a4",
  "textureHash": {
-  "meadow_a": "d8e825310a2c98b9"
+  "meadow_a": "436277059ed0cfd7"
  }
 }

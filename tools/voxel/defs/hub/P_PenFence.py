@@ -18,7 +18,10 @@ META = {
     "size": (56, 22, 56),
     "budget": 1500,
     "variants": {"A": {}},
-    "sockets": {"gateGapFront": {"widthStuds": 8, "centreX": 0}},
+    "sockets": {"gateGapFront": {"widthStuds": 8, "centreX": 0},
+                "plateFront": {"face": "Front", "sizeStuds": [7, 2.2], "centreStuds": [0, 8.25, -14],
+                               "note": "gate lintel sign plate (2.5 studs tall), flush with the front bounding face; "
+                                       "the plot sign SurfaceGui (BoardText.SOCKETS.plot)"}},
 }
 
 
@@ -47,15 +50,15 @@ def build(g, ctx):
     for (a, b) in ((4, 17), (21, 35), (39, 52)):
         _fence.rails(g, a, b, 1, along="z")
         _fence.rails(g, a, b, S - 3, along="z")
-    # gate: tall gateposts with a lintel carrying a blank sign plate (flush with the front face, SurfaceGui Front)
+    # gate: tall gateposts with a lintel carrying a sign plate 7 x 2.5 studs (flush with the front face, SurfaceGui Front)
     for p in (16, 36):
         g.box(p, 0, 0, p + 4, 14, 4, "wood")
         g.box(p - 1, 13, 0, p + 5, 14, 4, "wood.light") if False else None
     boards_y(g, g.is_("wood") & (g.X >= 16) & (g.X < 40) & (g.Y >= 8) & (g.Z < 4), width=1, seed=9, grain=0.0)
     g.box(16, 14, 0, 40, 19, 4, "bark")                                     # lintel
-    g.box(21, 15, 0, 35, 18, 1, "trim")                                     # blank plate, flush z = 0
-    g.paint(region(g, 20, 14, 0, 36, 19, 1) & ~region(g, 21, 15, 0, 35, 18, 1), "bark.light")
-    for (x, y) in ((21, 15), (34, 15), (21, 17), (34, 17)):
+    g.box(21, 14, 0, 35, 19, 1, "trim")                                     # sign plate, the lintel's full height, flush z = 0
+    g.paint(region(g, 20, 14, 0, 36, 19, 1) & ~region(g, 21, 14, 0, 35, 19, 1), "bark.light")
+    for (x, y) in ((20, 15), (35, 15), (20, 17), (35, 17)):                 # rivets on the side frame, clear of the text
         g.set(x, y, 0, "gold")
     for p in (16, 38):
         lantern(g, p, 19, 1, size=2)

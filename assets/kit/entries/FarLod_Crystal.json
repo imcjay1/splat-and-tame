@@ -20,54 +20,54 @@
  "voxelSize": 1.0,
  "voxels": [
   637,
-  158,
+  164,
   637
  ],
  "span": 637,
  "footprintStuds": [
   637.0,
-  158.0,
+  164.0,
   637.0
  ],
  "meshSizeStuds": [
   637.0,
-  158.0,
+  164.0,
   637.0
  ],
  "pivotOffset": [
   -320.125,
-  -70.85,
+  -73.85,
   -320.125
  ],
  "groundY": null,
  "closedSides": [],
- "tris": 4536,
- "budget": 6000,
+ "tris": 17244,
+ "budget": 20000,
  "overBudget": false,
  "voxelCount": 0,
  "roles": [],
  "atlas": {
-  "width": 192,
-  "height": 96,
+  "width": 768,
+  "height": 384,
   "texelsPerVoxel": 0,
-  "cellStuds": 16
+  "cellStuds": 8
  },
  "parts": [
   {
    "name": "FarLod_Crystal",
    "material": "SmoothPlastic",
    "textured": true,
-   "tris": 4536,
+   "tris": 17244,
    "transparency": 0,
    "role": null,
    "size": [
     637.0,
-    158.0,
+    164.0,
     637.0
    ],
    "centre": [
     320.125,
-    70.85,
+    73.85,
     320.125
    ],
    "colour": null
@@ -77,9 +77,11 @@
  "collisionMode": "none",
  "collisionLimit": 0,
  "spec": {
-  "cellStuds": 16,
+  "cellStuds": 8,
   "pxStuds": 1.0,
-  "heightStep": 2.0,
+  "heightStep": 1.0,
+  "silhouette": 90,
+  "texStuds": 2,
   "skirt": 8.0,
   "inset": 1.5,
   "offLattice": 0.15,
@@ -121,16 +123,16 @@
     1
    ]
   ],
-  "targetTris": 6000
+  "targetTris": 20000
  },
  "sockets": null,
  "files": {
   "glb": "assets/kit/meshes/FarLod_Crystal.glb",
   "texture:crystal_b": "assets/kit/textures/FarLod_Crystal__crystal_b.png"
  },
- "glbHash": "78e1484bc01880a7",
- "geometryHash": "c422c7dfe3aae161",
+ "glbHash": "bd8877515d1b37a7",
+ "geometryHash": "72bc9425aadbf267",
  "textureHash": {
-  "crystal_b": "7f003c6d1ceb9b54"
+  "crystal_b": "0d6cfe8c4a93138b"
  }
 }

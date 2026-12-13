@@ -55,9 +55,9 @@ for H in (8, 16, 24, 32, 48):
 for W in (8, 16, 32, 64):
     DEFS.append(dict(
         name=f"T_Rock_Lip_{W}",
-        doc=f"Turf lip, {W} wide (0.5-stud tier): a mat over the ground edge and a roll overhanging the cliff by 1.5 to 3 "
+        doc=f"Turf lip, {W} wide (0.5-stud tier): a mat over the ground edge and a roll overhanging the cliff by 1 to 4.5 "
             f"studs with drips. Top 6 above the pivot: place at floor - 5.5.",
-        tags='["terrain", "rim", "exterior", "lip", "floating"]', voxel=0.5, size=(2 * W, 12, 12), variants=ABC,
+        tags='["terrain", "rim", "exterior", "lip", "floating"]', voxel=0.5, size=(2 * W, 12, 20), variants=ABC,
         budget=300 + 12 * W, extra="", call='X.build_lip(g, ctx, "straight")'))
 DEFS.append(dict(name="T_Rock_LipOut", doc="Turf lip for T_Rock_CornerOut_*: follows its rounded bulge.",
                  tags='["terrain", "rim", "exterior", "lip", "corner", "floating"]', voxel=0.5, size=(48, 12, 48), variants=ABC,

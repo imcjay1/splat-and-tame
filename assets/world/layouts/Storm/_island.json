@@ -5,11 +5,38 @@
  "generator": "tools/voxel/compose/shell.py",
  "pieces": [
   {
-   "kit": "T_Rock_Cliff_32_H32_A",
+   "kit": "T_Rock_Cliff_64_H32_A",
    "p": [
-    32,
+    48,
     -2.5,
     2
+   ],
+   "yaw": 0,
+   "solid": false,
+   "role": "bluff"
+  },
+  {
+   "kit": "T_Rock_Lip_64_A",
+   "p": [
+    48.0,
+    25.0,
+    1.05
+   ],
+   "yaw": 0,
+   "solid": false,
+   "role": "bluff",
+   "nudge": [
+    0.0,
+    0.0,
+    0.05
+   ]
+  },
+  {
+   "kit": "T_Rock_Buttress_32_H32_B",
+   "p": [
+    96,
+    -22.5,
+    -4
    ],
    "yaw": 0,
    "solid": false,
@@ -18,7 +45,7 @@
   {
    "kit": "T_Rock_Lip_32_A",
    "p": [
-    32,
+    96,
     25.0,
     1
    ],
@@ -27,34 +54,7 @@
    "role": "bluff"
   },
   {
-   "kit": "T_Rock_Cliff_64_H32_C",
-   "p": [
-    80,
-    -2.5,
-    2
-   ],
-   "yaw": 0,
-   "solid": false,
-   "role": "bluff"
-  },
-  {
-   "kit": "T_Rock_Lip_64_B",
-   "p": [
-    79.95,
-    24.95,
-    1.05
-   ],
-   "yaw": 0,
-   "solid": false,
-   "role": "bluff",
-   "nudge": [
-    -0.05,
-    -0.05,
-    0.05
-   ]
-  },
-  {
-   "kit": "T_Rock_Cliff_16_H32_A",
+   "kit": "T_Rock_Cliff_16_H32_C",
    "p": [
     120.0,
     -2.5,
@@ -86,22 +86,27 @@
    ]
   },
   {
-   "kit": "T_Rock_CornerOut_H32_C",
+   "kit": "T_Rock_Bastion_H32_A",
    "p": [
-    4,
-    -2.5,
-    4
+    14.0,
+    -22.55,
+    13.95
    ],
    "yaw": 0,
    "solid": false,
-   "role": "bluff"
+   "role": "bluff",
+   "nudge": [
+    0.0,
+    -0.05,
+    -0.05
+   ]
   },
   {
-   "kit": "T_Rock_LipOut_B",
+   "kit": "T_Rock_LipOut_A",
    "p": [
     4.05,
     24.95,
-    4.05
+    3.9
    ],
    "yaw": 0,
    "solid": false,
@@ -109,63 +114,63 @@
    "nudge": [
     0.05,
     -0.05,
-    0.05
+    -0.1
    ]
   },
   {
-   "kit": "T_Rock_Cliff_64_H32_B",
+   "kit": "T_Rock_Cliff_64_H32_C",
    "p": [
-    2.05,
-    -2.5,
+    1.95,
+    -2.6,
+    47.95
+   ],
+   "yaw": 90,
+   "solid": false,
+   "role": "bluff",
+   "nudge": [
+    -0.05,
+    -0.1,
+    -0.05
+   ]
+  },
+  {
+   "kit": "T_Rock_Lip_64_A",
+   "p": [
+    0.95,
+    24.95,
     48.0
    ],
    "yaw": 90,
    "solid": false,
    "role": "bluff",
    "nudge": [
-    0.05,
-    0.0,
+    -0.05,
+    -0.05,
     0.0
    ]
   },
   {
-   "kit": "T_Rock_Lip_64_A",
-   "p": [
-    1.0,
-    24.9,
-    48.05
-   ],
-   "yaw": 90,
-   "solid": false,
-   "role": "bluff",
-   "nudge": [
-    0.0,
-    -0.1,
-    0.05
-   ]
-  },
-  {
-   "kit": "T_Rock_Cliff_16_H32_C",
+   "kit": "T_Rock_Cliff_32_H32_B",
    "p": [
     1.95,
-    -2.45,
-    87.95
+    -2.5,
+    96.05
    ],
    "yaw": 90,
    "solid": false,
    "role": "bluff",
    "nudge": [
     -0.05,
-    0.05,
-    -0.05
+    0.0,
+    0.05
    ]
   },
   {
-   "kit": "T_Rock_Lip_16_B",
+   "kit": "T_Rock_Lip_32_C",
    "p": [
     0.9,
     24.95,
-    88.1
+    96.1
    ],
    "yaw": 90,
    "solid": false,
@@ -177,11 +182,11 @@
    ]
   },
   {
-   "kit": "T_Rock_HangStorm_A",
+   "kit": "T_Rock_HangStorm_B",
    "p": [
     -1.95,
     15.05,
-    88.05
+    99.95
    ],
    "yaw": 90,
    "solid": false,
@@ -189,15 +194,31 @@
    "nudge": [
     0.05,
     0.05,
-    0.05
+    -0.05
    ]
   },
   {
-   "kit": "T_Rock_Cliff_32_H32_B",
+   "kit": "T_Rock_Cliff_16_H32_B",
    "p": [
-    1.95,
-    -2.5,
-    112.05
+    2.05,
+    -2.45,
+    119.95
+   ],
+   "yaw": 90,
+   "solid": false,
+   "role": "bluff",
+   "nudge": [
+    0.05,
+    0.05,
+    -0.05
+   ]
+  },
+  {
+   "kit": "T_Rock_Headland_64_H32_C",
+   "p": [
+    -6.05,
+    -27.5,
+    160.0
    ],
    "yaw": 90,
    "solid": false,
@@ -205,29 +226,13 @@
    "nudge": [
     -0.05,
     0.0,
-    0.05
-   ]
-  },
-  {
-   "kit": "T_Rock_Cliff_64_H32_C",
-   "p": [
-    2.05,
-    -7.5,
-    160.0
-   ],
-   "yaw": 90,
-   "solid": false,
-   "role": "bluff",
-   "nudge": [
-    0.05,
-    0.0,
     0.0
    ]
   },
   {
-   "kit": "T_Rock_Lip_64_A",
+   "kit": "T_Rock_Lip_64_B",
    "p": [
-    0.95,
+    1.05,
     19.9,
     160.05
    ],
@@ -235,243 +240,17 @@
    "solid": false,
    "role": "bluff",
    "nudge": [
-    -0.05,
+    0.05,
     -0.1,
     0.05
    ]
   },
   {
-   "kit": "T_Rock_Cliff_32_H32_A",
+   "kit": "T_Rock_Cliff_64_H32_C",
    "p": [
     2,
     -7.5,
-    208
-   ],
-   "yaw": 90,
-   "solid": false,
-   "role": "bluff"
-  },
-  {
-   "kit": "T_Rock_Lip_32_C",
-   "p": [
-    1,
-    20.0,
-    208
-   ],
-   "yaw": 90,
-   "solid": false,
-   "role": "bluff"
-  },
-  {
-   "kit": "T_Rock_Cliff_16_H32_C",
-   "p": [
-    2,
-    -7.5,
-    232
-   ],
-   "yaw": 90,
-   "solid": false,
-   "role": "bluff"
-  },
-  {
-   "kit": "T_Rock_Lip_16_A",
-   "p": [
-    1.0,
-    20.0,
-    232.05
-   ],
-   "yaw": 90,
-   "solid": false,
-   "role": "bluff",
-   "nudge": [
-    0.0,
-    0.0,
-    0.05
-   ]
-  },
-  {
-   "kit": "T_Rock_Cliff_16_H32_B",
-   "p": [
-    2,
-    -7.5,
-    248
-   ],
-   "yaw": 90,
-   "solid": false,
-   "role": "bluff"
-  },
-  {
-   "kit": "T_Rock_Lip_16_B",
-   "p": [
-    1.05,
-    19.95,
-    248.05
-   ],
-   "yaw": 90,
-   "solid": false,
-   "role": "bluff",
-   "nudge": [
-    0.05,
-    -0.05,
-    0.05
-   ]
-  },
-  {
-   "kit": "T_Rock_HangStorm_A",
-   "p": [
-    -1.9,
-    10.05,
-    248.1
-   ],
-   "yaw": 90,
-   "solid": false,
-   "role": "bluff",
-   "nudge": [
-    0.1,
-    0.05,
-    0.1
-   ]
-  },
-  {
-   "kit": "T_Rock_Cliff_16_H32_A",
-   "p": [
-    2.05,
-    -12.5,
-    264.05
-   ],
-   "yaw": 90,
-   "solid": false,
-   "role": "bluff",
-   "nudge": [
-    0.05,
-    0.0,
-    0.05
-   ]
-  },
-  {
-   "kit": "T_Rock_Cliff_64_H32_B",
-   "p": [
-    2.1,
-    -12.45,
-    303.95
-   ],
-   "yaw": 90,
-   "solid": false,
-   "role": "bluff",
-   "nudge": [
-    0.1,
-    0.05,
-    -0.05
-   ]
-  },
-  {
-   "kit": "T_Rock_Cliff_32_H32_A",
-   "p": [
-    2.05,
-    -12.5,
-    352.0
-   ],
-   "yaw": 90,
-   "solid": false,
-   "role": "bluff",
-   "nudge": [
-    0.05,
-    0.0,
-    0.0
-   ]
-  },
-  {
-   "kit": "T_Rock_Cliff_16_H32_B",
-   "p": [
-    2.1,
-    -12.45,
-    375.95
-   ],
-   "yaw": 90,
-   "solid": false,
-   "role": "bluff",
-   "nudge": [
-    0.1,
-    0.05,
-    -0.05
-   ]
-  },
-  {
-   "kit": "T_Rock_Cliff_32_H24_C",
-   "p": [
-    1.95,
-    -9.5,
-    400.0
-   ],
-   "yaw": 90,
-   "solid": false,
-   "role": "bluff",
-   "nudge": [
-    -0.05,
-    0.0,
-    0.0
-   ]
-  },
-  {
-   "kit": "T_Rock_Lip_32_B",
-   "p": [
-    0.9,
-    9.9,
-    400.05
-   ],
-   "yaw": 90,
-   "solid": false,
-   "role": "bluff",
-   "nudge": [
-    -0.1,
-    -0.1,
-    0.05
-   ]
-  },
-  {
-   "kit": "T_Rock_HangStorm_B",
-   "p": [
-    -2.0,
-    0.05,
-    398.0
-   ],
-   "yaw": 90,
-   "solid": false,
-   "role": "bluff",
-   "nudge": [
-    0.0,
-    0.05,
-    0.0
-   ]
-  },
-  {
-   "kit": "T_Rock_Cliff_32_H24_B",
-   "p": [
-    2,
-    -9.5,
-    432
-   ],
-   "yaw": 90,
-   "solid": false,
-   "role": "bluff"
-  },
-  {
-   "kit": "T_Rock_Lip_32_A",
-   "p": [
-    1,
-    10.0,
-    432
-   ],
-   "yaw": 90,
-   "solid": false,
-   "role": "bluff"
-  },
-  {
-   "kit": "T_Rock_Cliff_64_H24_B",
-   "p": [
-    2,
-    -9.5,
-    480
+    224
    ],
    "yaw": 90,
    "solid": false,
@@ -480,7 +259,109 @@
   {
    "kit": "T_Rock_Lip_64_A",
    "p": [
+    1,
+    20.0,
+    224
+   ],
+   "yaw": 90,
+   "solid": false,
+   "role": "bluff"
+  },
+  {
+   "kit": "T_Rock_Headland_64_H32_B",
+   "p": [
+    -5.95,
+    -32.5,
+    288.05
+   ],
+   "yaw": 90,
+   "solid": false,
+   "role": "bluff",
+   "nudge": [
+    0.05,
+    0.0,
+    0.05
+   ]
+  },
+  {
+   "kit": "T_Rock_Cliff_32_H32_B",
+   "p": [
+    2.05,
+    -12.5,
+    336.05
+   ],
+   "yaw": 90,
+   "solid": false,
+   "role": "bluff",
+   "nudge": [
+    0.05,
+    0.0,
+    0.05
+   ]
+  },
+  {
+   "kit": "T_Rock_Buttress_32_H32_A",
+   "p": [
+    -3.95,
+    -32.5,
+    368.05
+   ],
+   "yaw": 90,
+   "solid": false,
+   "role": "bluff",
+   "nudge": [
+    0.05,
+    0.0,
+    0.05
+   ]
+  },
+  {
+   "kit": "T_Rock_Cliff_64_H24_C",
+   "p": [
+    1.95,
+    -9.5,
+    416.0
+   ],
+   "yaw": 90,
+   "solid": false,
+   "role": "bluff",
+   "nudge": [
+    -0.05,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "kit": "T_Rock_Lip_64_B",
+   "p": [
     1.05,
+    9.9,
+    416.05
+   ],
+   "yaw": 90,
+   "solid": false,
+   "role": "bluff",
+   "nudge": [
+    0.05,
+    -0.1,
+    0.05
+   ]
+  },
+  {
+   "kit": "T_Rock_Headland_64_H32_C",
+   "p": [
+    -6,
+    -37.5,
+    480
+   ],
+   "yaw": 90,
+   "solid": false,
+   "role": "bluff"
+  },
+  {
+   "kit": "T_Rock_Lip_64_C",
+   "p": [
+    1.0,
     10.0,
     480.05
    ],
@@ -488,15 +369,15 @@
    "solid": false,
    "role": "bluff",
    "nudge": [
-    0.05,
+    0.0,
     0.0,
     0.05
    ]
   },
   {
-   "kit": "T_Rock_Cliff_32_H24_C",
+   "kit": "T_Rock_Cliff_64_H24_A",
    "p": [
-    32,
+    48,
     -14.5,
     638
    ],
@@ -505,131 +386,103 @@
    "role": "bluff"
   },
   {
-   "kit": "T_Rock_Lip_32_C",
+   "kit": "T_Rock_Lip_64_A",
    "p": [
-    32,
+    48.0,
     5.0,
-    639
-   ],
-   "yaw": 180,
-   "solid": false,
-   "role": "bluff"
-  },
-  {
-   "kit": "T_Rock_Cliff_32_H24_B",
-   "p": [
-    64,
-    -14.5,
-    638
-   ],
-   "yaw": 180,
-   "solid": false,
-   "role": "bluff"
-  },
-  {
-   "kit": "T_Rock_Lip_32_B",
-   "p": [
-    64,
-    5.0,
-    639
-   ],
-   "yaw": 180,
-   "solid": false,
-   "role": "bluff"
-  },
-  {
-   "kit": "T_Rock_Cliff_32_H24_A",
-   "p": [
-    96,
-    -14.5,
-    638
-   ],
-   "yaw": 180,
-   "solid": false,
-   "role": "bluff"
-  },
-  {
-   "kit": "T_Rock_Lip_32_A",
-   "p": [
-    96,
-    5.0,
-    639
-   ],
-   "yaw": 180,
-   "solid": false,
-   "role": "bluff"
-  },
-  {
-   "kit": "T_Rock_HangStorm_B",
-   "p": [
-    91.0,
-    -4.95,
-    642.0
+    638.95
    ],
    "yaw": 180,
    "solid": false,
    "role": "bluff",
    "nudge": [
     0.0,
-    0.05,
-    0.0
-   ]
-  },
-  {
-   "kit": "T_Rock_Cliff_16_H24_B",
-   "p": [
-    120,
-    -14.5,
-    638
-   ],
-   "yaw": 180,
-   "solid": false,
-   "role": "bluff"
-  },
-  {
-   "kit": "T_Rock_Lip_16_A",
-   "p": [
-    120,
-    5.0,
-    639
-   ],
-   "yaw": 180,
-   "solid": false,
-   "role": "bluff"
-  },
-  {
-   "kit": "T_Rock_CornerOut_H24_A",
-   "p": [
-    4,
-    -14.5,
-    636
-   ],
-   "yaw": 90,
-   "solid": false,
-   "role": "bluff"
-  },
-  {
-   "kit": "T_Rock_LipOut_C",
-   "p": [
-    4.05,
-    4.95,
-    635.95
-   ],
-   "yaw": 90,
-   "solid": false,
-   "role": "bluff",
-   "nudge": [
-    0.05,
-    -0.05,
+    0.0,
     -0.05
    ]
   },
   {
-   "kit": "T_Rock_Cliff_32_H24_B",
+   "kit": "T_Rock_Buttress_32_H32_B",
+   "p": [
+    96,
+    -42.5,
+    644
+   ],
+   "yaw": 180,
+   "solid": false,
+   "role": "bluff"
+  },
+  {
+   "kit": "T_Rock_Lip_32_C",
+   "p": [
+    96,
+    5.0,
+    639
+   ],
+   "yaw": 180,
+   "solid": false,
+   "role": "bluff"
+  },
+  {
+   "kit": "T_Rock_Cliff_16_H24_C",
+   "p": [
+    120,
+    -14.5,
+    638
+   ],
+   "yaw": 180,
+   "solid": false,
+   "role": "bluff"
+  },
+  {
+   "kit": "T_Rock_Lip_16_C",
+   "p": [
+    120,
+    5.0,
+    639
+   ],
+   "yaw": 180,
+   "solid": false,
+   "role": "bluff"
+  },
+  {
+   "kit": "T_Rock_Bastion_H32_A",
+   "p": [
+    13.95,
+    -42.55,
+    626.05
+   ],
+   "yaw": 90,
+   "solid": false,
+   "role": "bluff",
+   "nudge": [
+    -0.05,
+    -0.05,
+    0.05
+   ]
+  },
+  {
+   "kit": "T_Rock_LipOut_B",
+   "p": [
+    3.9,
+    5.0,
+    636.1
+   ],
+   "yaw": 90,
+   "solid": false,
+   "role": "bluff",
+   "nudge": [
+    -0.1,
+    0.0,
+    0.1
+   ]
+  },
+  {
+   "kit": "T_Rock_Cliff_64_H24_B",
    "p": [
     2.05,
     -14.5,
-    528.0
+    544.0
    ],
    "yaw": 90,
    "solid": false,
@@ -641,11 +494,11 @@
    ]
   },
   {
-   "kit": "T_Rock_Lip_32_C",
+   "kit": "T_Rock_Lip_64_B",
    "p": [
     0.95,
     4.9,
-    528.05
+    544.05
    ],
    "yaw": 90,
    "solid": false,
@@ -660,108 +513,92 @@
    "kit": "T_Rock_Cliff_32_H24_A",
    "p": [
     2.05,
-    -14.5,
-    560.0
+    -14.6,
+    592.1
    ],
    "yaw": 90,
    "solid": false,
    "role": "bluff",
    "nudge": [
     0.05,
-    0.0,
-    0.0
-   ]
-  },
-  {
-   "kit": "T_Rock_Lip_32_B",
-   "p": [
-    1.0,
-    5.0,
-    559.95
-   ],
-   "yaw": 90,
-   "solid": false,
-   "role": "bluff",
-   "nudge": [
-    0.0,
-    0.0,
-    -0.05
-   ]
-  },
-  {
-   "kit": "T_Rock_Cliff_32_H24_C",
-   "p": [
-    2.05,
-    -14.5,
-    592.0
-   ],
-   "yaw": 90,
-   "solid": false,
-   "role": "bluff",
-   "nudge": [
-    0.05,
-    0.0,
-    0.0
+    -0.1,
+    0.1
    ]
   },
   {
    "kit": "T_Rock_Lip_32_A",
    "p": [
-    1,
+    0.9,
     5.0,
-    592
+    592.1
    ],
    "yaw": 90,
    "solid": false,
-   "role": "bluff"
+   "role": "bluff",
+   "nudge": [
+    -0.1,
+    0.0,
+    0.1
+   ]
   },
   {
    "kit": "T_Rock_Cliff_16_H24_B",
    "p": [
-    2,
+    1.9,
     -14.5,
-    616
+    616.0
    ],
    "yaw": 90,
    "solid": false,
-   "role": "bluff"
+   "role": "bluff",
+   "nudge": [
+    -0.1,
+    0.0,
+    0.0
+   ]
   },
   {
-   "kit": "T_Rock_Lip_16_B",
+   "kit": "T_Rock_Lip_16_C",
    "p": [
-    0.95,
-    4.9,
+    1.0,
+    4.95,
     616.05
    ],
    "yaw": 90,
    "solid": false,
    "role": "bluff",
    "nudge": [
+    0.0,
     -0.05,
-    -0.1,
     0.05
    ]
   },
   {
-   "kit": "T_Rock_HangStorm_A",
+   "kit": "T_Rock_Buttress_32_H32_B",
    "p": [
-    -1.95,
-    -4.95,
-    616.1
+    144,
+    -17.5,
+    -4
    ],
-   "yaw": 90,
+   "yaw": 0,
    "solid": false,
-   "role": "bluff",
-   "nudge": [
-    0.05,
-    0.05,
-    0.1
-   ]
+   "role": "bluff"
+  },
+  {
+   "kit": "T_Rock_Lip_32_C",
+   "p": [
+    144,
+    30.0,
+    1
+   ],
+   "yaw": 0,
+   "solid": false,
+   "role": "bluff"
   },
   {
    "kit": "T_Rock_Cliff_64_H32_B",
    "p": [
-    160,
+    192,
     2.5,
     2
    ],
@@ -770,9 +607,9 @@
    "role": "bluff"
   },
   {
-   "kit": "T_Rock_Lip_64_B",
+   "kit": "T_Rock_Lip_64_C",
    "p": [
-    160,
+    192,
     30.0,
     1
    ],
@@ -781,33 +618,11 @@
    "role": "bluff"
   },
   {
-   "kit": "T_Rock_Cliff_32_H32_B",
-   "p": [
-    208,
-    2.5,
-    2
-   ],
-   "yaw": 0,
-   "solid": false,
-   "role": "bluff"
-  },
-  {
-   "kit": "T_Rock_Lip_32_B",
-   "p": [
-    208,
-    30.0,
-    1
-   ],
-   "yaw": 0,
-   "solid": false,
-   "role": "bluff"
-  },
-  {
-   "kit": "T_Rock_Cliff_32_H32_C",
+   "kit": "T_Rock_Buttress_32_H32_A",
    "p": [
     240.0,
-    2.5,
-    2.05
+    -17.5,
+    -4.05
    ],
    "yaw": 0,
    "solid": false,
@@ -815,11 +630,11 @@
    "nudge": [
     0.0,
     0.0,
-    0.05
+    -0.05
    ]
   },
   {
-   "kit": "T_Rock_Lip_32_C",
+   "kit": "T_Rock_Lip_32_A",
    "p": [
     240.05,
     29.9,
@@ -835,7 +650,7 @@
    ]
   },
   {
-   "kit": "T_Rock_Cliff_64_H24_B",
+   "kit": "T_Rock_Cliff_64_H24_C",
    "p": [
     160.0,
     -19.5,
@@ -851,7 +666,7 @@
    ]
   },
   {
-   "kit": "T_Rock_Lip_64_C",
+   "kit": "T_Rock_Lip_64_B",
    "p": [
     160.05,
     -0.1,
@@ -867,7 +682,7 @@
    ]
   },
   {
-   "kit": "T_Rock_Cliff_64_H24_C",
+   "kit": "T_Rock_Cliff_64_H24_A",
    "p": [
     224,
     -19.5,
@@ -878,107 +693,52 @@
    "role": "bluff"
   },
   {
-   "kit": "T_Rock_Lip_64_B",
+   "kit": "T_Rock_Lip_64_A",
    "p": [
-    224,
+    224.0,
     0.0,
-    639
-   ],
-   "yaw": 180,
-   "solid": false,
-   "role": "bluff"
-  },
-  {
-   "kit": "T_Rock_HangStorm_B",
-   "p": [
-    218.0,
-    -9.95,
-    641.95
+    638.95
    ],
    "yaw": 180,
    "solid": false,
    "role": "bluff",
    "nudge": [
     0.0,
-    0.05,
+    0.0,
     -0.05
    ]
   },
   {
-   "kit": "T_Rock_Cliff_16_H32_B",
-   "p": [
-    264,
-    7.5,
-    2
-   ],
-   "yaw": 0,
-   "solid": false,
-   "role": "bluff"
-  },
-  {
-   "kit": "T_Rock_Lip_16_C",
-   "p": [
-    264,
-    35.0,
-    1
-   ],
-   "yaw": 0,
-   "solid": false,
-   "role": "bluff"
-  },
-  {
-   "kit": "T_Rock_Cliff_32_H32_C",
+   "kit": "T_Rock_Headland_64_H32_C",
    "p": [
     288,
-    7.5,
-    2
+    -12.5,
+    -6
    ],
    "yaw": 0,
    "solid": false,
    "role": "bluff"
   },
   {
-   "kit": "T_Rock_Lip_32_B",
+   "kit": "T_Rock_Lip_64_C",
    "p": [
-    288,
+    287.95,
     35.0,
-    1
-   ],
-   "yaw": 0,
-   "solid": false,
-   "role": "bluff"
-  },
-  {
-   "kit": "T_Rock_Cliff_64_H32_C",
-   "p": [
-    336,
-    7.5,
-    2
-   ],
-   "yaw": 0,
-   "solid": false,
-   "role": "bluff"
-  },
-  {
-   "kit": "T_Rock_Lip_64_A",
-   "p": [
-    335.95,
-    34.95,
-    1.05
+    1.0
    ],
    "yaw": 0,
    "solid": false,
    "role": "bluff",
    "nudge": [
     -0.05,
-    -0.05,
-    0.05
+    0.0,
+    0.0
    ]
   },
   {
-   "kit": "T_Rock_Cliff_16_H32_B",
+   "kit": "T_Rock_Cliff_64_H32_C",
    "p": [
-    376.0,
+    352.0,
     7.5,
     1.95
    ],
@@ -992,9 +752,9 @@
    ]
   },
   {
-   "kit": "T_Rock_Lip_16_A",
+   "kit": "T_Rock_Lip_64_B",
    "p": [
-    376.05,
+    352.05,
     34.9,
     0.9
    ],
@@ -1008,11 +768,11 @@
    ]
   },
   {
-   "kit": "T_Rock_Cliff_64_H24_B",
+   "kit": "T_Rock_Headland_64_H32_B",
    "p": [
     288.0,
-    -24.5,
-    637.95
+    -52.5,
+    645.95
    ],
    "yaw": 180,
    "solid": false,
@@ -1024,7 +784,7 @@
    ]
   },
   {
-   "kit": "T_Rock_Lip_64_B",
+   "kit": "T_Rock_Lip_64_A",
    "p": [
     288.05,
     -5.1,
@@ -1040,52 +800,9 @@
    ]
   },
   {
-   "kit": "T_Rock_HangStorm_A",
+   "kit": "T_Rock_Cliff_64_H24_B",
    "p": [
-    283.0,
-    -14.95,
-    642.1
-   ],
-   "yaw": 180,
-   "solid": false,
-   "role": "bluff",
-   "nudge": [
-    0.0,
-    0.05,
-    0.1
-   ]
-  },
-  {
-   "kit": "T_Rock_Cliff_32_H24_B",
-   "p": [
-    336,
-    -24.5,
-    638
-   ],
-   "yaw": 180,
-   "solid": false,
-   "role": "bluff"
-  },
-  {
-   "kit": "T_Rock_Lip_32_C",
-   "p": [
-    335.95,
-    -5.0,
-    639.0
-   ],
-   "yaw": 180,
-   "solid": false,
-   "role": "bluff",
-   "nudge": [
-    -0.05,
-    0.0,
-    0.0
-   ]
-  },
-  {
-   "kit": "T_Rock_Cliff_32_H24_C",
-   "p": [
-    368.0,
+    352.0,
     -24.5,
     637.95
    ],
@@ -1099,25 +816,25 @@
    ]
   },
   {
-   "kit": "T_Rock_Lip_32_A",
+   "kit": "T_Rock_Lip_64_C",
    "p": [
-    368.0,
-    -4.95,
+    351.95,
+    -4.9,
     639.0
    ],
    "yaw": 180,
    "solid": false,
    "role": "bluff",
    "nudge": [
-    0.0,
-    0.05,
+    -0.05,
+    0.1,
     0.0
    ]
   },
   {
-   "kit": "T_Rock_Cliff_64_H32_A",
+   "kit": "T_Rock_Cliff_32_H32_C",
    "p": [
-    415.95,
+    399.95,
     12.4,
     2.05
    ],
@@ -1131,25 +848,25 @@
    ]
   },
   {
-   "kit": "T_Rock_Lip_64_B",
+   "kit": "T_Rock_Lip_32_B",
    "p": [
-    416.05,
+    399.95,
     40.05,
-    1.1
+    1.0
    ],
    "yaw": 0,
    "solid": false,
    "role": "bluff",
    "nudge": [
+    -0.05,
     0.05,
-    0.05,
-    0.1
+    0.0
    ]
   },
   {
-   "kit": "T_Rock_Cliff_64_H32_B",
+   "kit": "T_Rock_Cliff_64_H32_C",
    "p": [
-    480.05,
+    448.05,
     12.4,
     2.05
    ],
@@ -1163,9 +880,9 @@
    ]
   },
   {
-   "kit": "T_Rock_Lip_64_C",
+   "kit": "T_Rock_Lip_64_B",
    "p": [
-    480.05,
+    448.05,
     40.05,
     1.05
    ],
@@ -1179,7 +896,55 @@
    ]
   },
   {
-   "kit": "T_Rock_Cliff_64_H48_C",
+   "kit": "T_Rock_HangStorm_A",
+   "p": [
+    426.1,
+    30.0,
+    -1.9
+   ],
+   "yaw": 0,
+   "solid": false,
+   "role": "bluff",
+   "nudge": [
+    0.1,
+    0.0,
+    0.1
+   ]
+  },
+  {
+   "kit": "T_Rock_Buttress_32_H32_A",
+   "p": [
+    496.0,
+    -7.55,
+    -4.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "role": "bluff",
+   "nudge": [
+    0.0,
+    -0.05,
+    0.0
+   ]
+  },
+  {
+   "kit": "T_Rock_Lip_32_C",
+   "p": [
+    496.0,
+    40.0,
+    0.95
+   ],
+   "yaw": 0,
+   "solid": false,
+   "role": "bluff",
+   "nudge": [
+    0.0,
+    0.0,
+    -0.05
+   ]
+  },
+  {
+   "kit": "T_Rock_Cliff_64_H48_B",
    "p": [
     432,
     26.5,
@@ -1190,9 +955,53 @@
    "role": "bluff"
   },
   {
-   "kit": "T_Rock_Lip_64_A",
+   "kit": "T_Rock_Lip_64_C",
    "p": [
-    432.05,
+    432,
+    70.0,
+    639
+   ],
+   "yaw": 180,
+   "solid": false,
+   "role": "bluff"
+  },
+  {
+   "kit": "T_Rock_Buttress_32_H48_B",
+   "p": [
+    480,
+    2.5,
+    644
+   ],
+   "yaw": 180,
+   "solid": false,
+   "role": "bluff"
+  },
+  {
+   "kit": "T_Rock_Lip_32_A",
+   "p": [
+    480,
+    70.0,
+    639
+   ],
+   "yaw": 180,
+   "solid": false,
+   "role": "bluff"
+  },
+  {
+   "kit": "T_Rock_Cliff_16_H48_B",
+   "p": [
+    504,
+    26.5,
+    638
+   ],
+   "yaw": 180,
+   "solid": false,
+   "role": "bluff"
+  },
+  {
+   "kit": "T_Rock_Lip_16_A",
+   "p": [
+    504.05,
     70.0,
     639.0
    ],
@@ -1206,168 +1015,114 @@
    ]
   },
   {
-   "kit": "T_Rock_HangStorm_B",
+   "kit": "T_Rock_CornerOut_H48_A",
    "p": [
-    411.0,
-    60.05,
-    642.0
-   ],
-   "yaw": 180,
-   "solid": false,
-   "role": "bluff",
-   "nudge": [
-    0.0,
-    0.05,
-    0.0
-   ]
-  },
-  {
-   "kit": "T_Rock_Cliff_16_H48_A",
-   "p": [
-    472,
+    387.95,
     26.5,
-    638
+    636.05
    ],
-   "yaw": 180,
-   "solid": false,
-   "role": "bluff"
-  },
-  {
-   "kit": "T_Rock_Lip_16_A",
-   "p": [
-    472.05,
-    69.95,
-    638.95
-   ],
-   "yaw": 180,
+   "yaw": 90,
    "solid": false,
    "role": "bluff",
    "nudge": [
-    0.05,
     -0.05,
-    -0.05
+    0.0,
+    0.05
    ]
   },
   {
-   "kit": "T_Rock_Cliff_32_H48_B",
+   "kit": "T_Rock_LipOut_C",
    "p": [
-    496,
-    26.5,
-    638
-   ],
-   "yaw": 180,
-   "solid": false,
-   "role": "bluff"
-  },
-  {
-   "kit": "T_Rock_Lip_32_C",
-   "p": [
-    496,
-    70.0,
-    639
-   ],
-   "yaw": 180,
-   "solid": false,
-   "role": "bluff"
-  },
-  {
-   "kit": "T_Rock_CornerOut_H48_B",
-   "p": [
-    388.1,
-    26.55,
+    388.05,
+    69.95,
     635.95
    ],
    "yaw": 90,
    "solid": false,
    "role": "bluff",
    "nudge": [
-    0.1,
     0.05,
+    -0.05,
     -0.05
    ]
   },
   {
-   "kit": "T_Rock_LipOut_A",
+   "kit": "T_Rock_Cliff_32_H32_B",
    "p": [
-    387.95,
-    70.1,
-    635.9
-   ],
-   "yaw": 90,
-   "solid": false,
-   "role": "bluff",
-   "nudge": [
-    -0.05,
-    0.1,
-    -0.1
-   ]
-  },
-  {
-   "kit": "T_Rock_Cliff_64_H32_A",
-   "p": [
-    544.0,
+    528.0,
     17.5,
-    2.1
-   ],
-   "yaw": 0,
-   "solid": false,
-   "role": "bluff",
-   "nudge": [
-    0.0,
-    0.0,
-    0.1
-   ]
-  },
-  {
-   "kit": "T_Rock_Lip_64_B",
-   "p": [
-    544.05,
-    45.0,
-    1.05
-   ],
-   "yaw": 0,
-   "solid": false,
-   "role": "bluff",
-   "nudge": [
-    0.05,
-    0.0,
-    0.05
-   ]
-  },
-  {
-   "kit": "T_Rock_Cliff_32_H32_C",
-   "p": [
-    591.95,
-    17.55,
     2.05
    ],
    "yaw": 0,
    "solid": false,
    "role": "bluff",
    "nudge": [
-    -0.05,
-    0.05,
+    0.0,
+    0.0,
     0.05
    ]
   },
   {
-   "kit": "T_Rock_Lip_32_B",
+   "kit": "T_Rock_Lip_32_C",
    "p": [
-    592.05,
-    44.95,
-    1.0
+    528,
+    45.0,
+    1
+   ],
+   "yaw": 0,
+   "solid": false,
+   "role": "bluff"
+  },
+  {
+   "kit": "T_Rock_HangStorm_B",
+   "p": [
+    535.0,
+    35.05,
+    -1.95
    ],
    "yaw": 0,
    "solid": false,
    "role": "bluff",
    "nudge": [
+    0.0,
     0.05,
-    -0.05,
-    0.0
+    0.05
    ]
   },
   {
-   "kit": "T_Rock_Cliff_16_H32_A",
+   "kit": "T_Rock_Headland_64_H32_C",
+   "p": [
+    575.95,
+    -2.45,
+    -5.9
+   ],
+   "yaw": 0,
+   "solid": false,
+   "role": "bluff",
+   "nudge": [
+    -0.05,
+    0.05,
+    0.1
+   ]
+  },
+  {
+   "kit": "T_Rock_Lip_64_A",
+   "p": [
+    575.9,
+    44.95,
+    1.05
+   ],
+   "yaw": 0,
+   "solid": false,
+   "role": "bluff",
+   "nudge": [
+    -0.1,
+    -0.05,
+    0.05
+   ]
+  },
+  {
+   "kit": "T_Rock_Cliff_16_H32_B",
    "p": [
     616,
     17.5,
@@ -1380,118 +1135,102 @@
   {
    "kit": "T_Rock_Lip_16_A",
    "p": [
-    616.0,
+    616,
     45.0,
-    1.05
+    1
    ],
    "yaw": 0,
-   "solid": false,
-   "role": "bluff",
-   "nudge": [
-    0.0,
-    0.0,
-    0.05
-   ]
-  },
-  {
-   "kit": "T_Rock_HangStorm_A",
-   "p": [
-    616.05,
-    35.05,
-    -2.05
-   ],
-   "yaw": 0,
-   "solid": false,
-   "role": "bluff",
-   "nudge": [
-    0.05,
-    0.05,
-    -0.05
-   ]
-  },
-  {
-   "kit": "T_Rock_CornerOut_H32_C",
-   "p": [
-    636,
-    17.5,
-    4
-   ],
-   "yaw": 270,
    "solid": false,
    "role": "bluff"
   },
   {
-   "kit": "T_Rock_LipOut_B",
+   "kit": "T_Rock_Bastion_H32_A",
    "p": [
-    635.95,
-    44.95,
+    626.0,
+    -2.55,
+    13.95
+   ],
+   "yaw": 270,
+   "solid": false,
+   "role": "bluff",
+   "nudge": [
+    0.0,
+    -0.05,
+    -0.05
+   ]
+  },
+  {
+   "kit": "T_Rock_LipOut_A",
+   "p": [
+    636.05,
+    45.0,
     4.05
    ],
    "yaw": 270,
    "solid": false,
    "role": "bluff",
    "nudge": [
-    -0.05,
-    -0.05,
+    0.05,
+    0.0,
     0.05
    ]
   },
   {
-   "kit": "T_Rock_Cliff_32_H32_A",
+   "kit": "T_Rock_Cliff_64_H32_A",
    "p": [
     638.05,
-    17.55,
-    31.95
+    17.4,
+    48.0
    ],
    "yaw": 270,
    "solid": false,
    "role": "bluff",
    "nudge": [
     0.05,
-    0.05,
-    -0.05
-   ]
-  },
-  {
-   "kit": "T_Rock_Lip_32_C",
-   "p": [
-    639.0,
-    44.9,
-    31.9
-   ],
-   "yaw": 270,
-   "solid": false,
-   "role": "bluff",
-   "nudge": [
-    0.0,
     -0.1,
-    -0.1
+    0.0
    ]
   },
   {
-   "kit": "T_Rock_Cliff_64_H32_B",
+   "kit": "T_Rock_Lip_64_C",
    "p": [
-    638,
-    17.5,
-    80
+    638.95,
+    44.95,
+    48.0
+   ],
+   "yaw": 270,
+   "solid": false,
+   "role": "bluff",
+   "nudge": [
+    -0.05,
+    -0.05,
+    0.0
+   ]
+  },
+  {
+   "kit": "T_Rock_Buttress_32_H32_B",
+   "p": [
+    644,
+    -2.5,
+    96
    ],
    "yaw": 270,
    "solid": false,
    "role": "bluff"
   },
   {
-   "kit": "T_Rock_Lip_64_B",
+   "kit": "T_Rock_Lip_32_A",
    "p": [
     639,
     45.0,
-    80
+    96
    ],
    "yaw": 270,
    "solid": false,
    "role": "bluff"
   },
   {
-   "kit": "T_Rock_Cliff_16_H32_A",
+   "kit": "T_Rock_Cliff_16_H32_C",
    "p": [
     637.95,
     17.5,
@@ -1523,7 +1262,23 @@
    ]
   },
   {
-   "kit": "T_Rock_Cliff_64_H32_C",
+   "kit": "T_Rock_HangStorm_B",
+   "p": [
+    641.95,
+    35.05,
+    120.1
+   ],
+   "yaw": 270,
+   "solid": false,
+   "role": "bluff",
+   "nudge": [
+    -0.05,
+    0.05,
+    0.1
+   ]
+  },
+  {
+   "kit": "T_Rock_Cliff_64_H32_B",
    "p": [
     638.05,
     22.5,
@@ -1539,42 +1294,42 @@
    ]
   },
   {
-   "kit": "T_Rock_Cliff_64_H32_B",
+   "kit": "T_Rock_Buttress_32_H32_B",
    "p": [
-    638.1,
-    22.55,
-    223.95
+    644.05,
+    2.5,
+    208.05
    ],
    "yaw": 270,
    "solid": false,
    "role": "bluff",
    "nudge": [
-    0.1,
     0.05,
-    -0.05
+    0.0,
+    0.05
    ]
   },
   {
-   "kit": "T_Rock_HangStorm_B",
+   "kit": "T_Rock_Cliff_32_H32_A",
    "p": [
-    641.95,
-    40.05,
-    205.95
+    638.05,
+    22.5,
+    240.05
    ],
    "yaw": 270,
    "solid": false,
    "role": "bluff",
    "nudge": [
-    -0.05,
     0.05,
-    -0.05
+    0.0,
+    0.05
    ]
   },
   {
-   "kit": "T_Rock_Cliff_64_H48_A",
+   "kit": "T_Rock_Headland_64_H48_A",
    "p": [
-    638,
-    11.5,
+    646,
+    -12.5,
     288
    ],
    "yaw": 270,
@@ -1586,45 +1341,7 @@
    "p": [
     638.95,
     55.0,
-    287.95
-   ],
-   "yaw": 270,
-   "solid": false,
-   "role": "bluff",
-   "nudge": [
-    -0.05,
-    0.0,
-    -0.05
-   ]
-  },
-  {
-   "kit": "T_Rock_Cliff_32_H48_B",
-   "p": [
-    638,
-    11.5,
-    336
-   ],
-   "yaw": 270,
-   "solid": false,
-   "role": "bluff"
-  },
-  {
-   "kit": "T_Rock_Lip_32_C",
-   "p": [
-    639,
-    55.0,
-    336
-   ],
-   "yaw": 270,
-   "solid": false,
-   "role": "bluff"
-  },
-  {
-   "kit": "T_Rock_Cliff_32_H48_A",
-   "p": [
-    637.95,
-    11.5,
-    368.0
+    288.0
    ],
    "yaw": 270,
    "solid": false,
@@ -1636,11 +1353,27 @@
    ]
   },
   {
-   "kit": "T_Rock_Lip_32_A",
+   "kit": "T_Rock_Cliff_64_H48_B",
+   "p": [
+    637.95,
+    11.5,
+    352.0
+   ],
+   "yaw": 270,
+   "solid": false,
+   "role": "bluff",
+   "nudge": [
+    -0.05,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "kit": "T_Rock_Lip_64_C",
    "p": [
     639.05,
     54.9,
-    368.05
+    352.05
    ],
    "yaw": 270,
    "solid": false,
@@ -1652,10 +1385,26 @@
    ]
   },
   {
-   "kit": "T_Rock_Cliff_64_H48_B",
+   "kit": "T_Rock_HangStorm_A",
    "p": [
-    638,
-    16.5,
+    641.95,
+    45.0,
+    333.0
+   ],
+   "yaw": 270,
+   "solid": false,
+   "role": "bluff",
+   "nudge": [
+    -0.05,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "kit": "T_Rock_Headland_64_H48_C",
+   "p": [
+    646,
+    -7.5,
     416
    ],
    "yaw": 270,
@@ -1663,7 +1412,7 @@
    "role": "bluff"
   },
   {
-   "kit": "T_Rock_Lip_64_C",
+   "kit": "T_Rock_Lip_64_A",
    "p": [
     638.95,
     60.0,
@@ -1679,11 +1428,54 @@
    ]
   },
   {
-   "kit": "T_Rock_Cliff_32_H48_B",
+   "kit": "T_Rock_Cliff_64_H48_A",
    "p": [
-    637.95,
-    16.5,
-    464.0
+    638.05,
+    16.45,
+    479.95
+   ],
+   "yaw": 270,
+   "solid": false,
+   "role": "bluff",
+   "nudge": [
+    0.05,
+    -0.05,
+    -0.05
+   ]
+  },
+  {
+   "kit": "T_Rock_Lip_64_B",
+   "p": [
+    638.9,
+    59.9,
+    480.05
+   ],
+   "yaw": 270,
+   "solid": false,
+   "role": "bluff",
+   "nudge": [
+    -0.1,
+    -0.1,
+    0.05
+   ]
+  },
+  {
+   "kit": "T_Rock_Headland_64_H48_B",
+   "p": [
+    646,
+    -2.5,
+    544
+   ],
+   "yaw": 270,
+   "solid": false,
+   "role": "bluff"
+  },
+  {
+   "kit": "T_Rock_Lip_64_C",
+   "p": [
+    638.95,
+    65.0,
+    544.0
    ],
    "yaw": 270,
    "solid": false,
@@ -1695,119 +1487,11 @@
    ]
   },
   {
-   "kit": "T_Rock_Lip_32_C",
-   "p": [
-    638.9,
-    59.95,
-    464.05
-   ],
-   "yaw": 270,
-   "solid": false,
-   "role": "bluff",
-   "nudge": [
-    -0.1,
-    -0.05,
-    0.05
-   ]
-  },
-  {
-   "kit": "T_Rock_HangStorm_B",
-   "p": [
-    641.95,
-    50.05,
-    471.95
-   ],
-   "yaw": 270,
-   "solid": false,
-   "role": "bluff",
-   "nudge": [
-    -0.05,
-    0.05,
-    -0.05
-   ]
-  },
-  {
-   "kit": "T_Rock_Cliff_32_H48_C",
-   "p": [
-    638.05,
-    16.55,
-    495.95
-   ],
-   "yaw": 270,
-   "solid": false,
-   "role": "bluff",
-   "nudge": [
-    0.05,
-    0.05,
-    -0.05
-   ]
-  },
-  {
-   "kit": "T_Rock_Lip_32_B",
-   "p": [
-    639.1,
-    59.9,
-    496.05
-   ],
-   "yaw": 270,
-   "solid": false,
-   "role": "bluff",
-   "nudge": [
-    0.1,
-    -0.1,
-    0.05
-   ]
-  },
-  {
-   "kit": "T_Rock_Cliff_16_H48_A",
-   "p": [
-    638,
-    21.5,
-    520
-   ],
-   "yaw": 270,
-   "solid": false,
-   "role": "bluff"
-  },
-  {
-   "kit": "T_Rock_Lip_16_B",
-   "p": [
-    639,
-    65.0,
-    520
-   ],
-   "yaw": 270,
-   "solid": false,
-   "role": "bluff"
-  },
-  {
    "kit": "T_Rock_Cliff_32_H48_B",
    "p": [
     638,
     21.5,
-    544
-   ],
-   "yaw": 270,
-   "solid": false,
-   "role": "bluff"
-  },
-  {
-   "kit": "T_Rock_Lip_32_C",
-   "p": [
-    639,
-    65.0,
-    544
-   ],
-   "yaw": 270,
-   "solid": false,
-   "role": "bluff"
-  },
-  {
-   "kit": "T_Rock_Cliff_32_H48_C",
-   "p": [
-    638,
-    21.5,
-    576
+    592
    ],
    "yaw": 270,
    "solid": false,
@@ -1818,7 +1502,7 @@
    "p": [
     639,
     65.0,
-    576
+    592
    ],
    "yaw": 270,
    "solid": false,
@@ -1826,44 +1510,6 @@
   },
   {
    "kit": "T_Rock_Cliff_16_H48_C",
-   "p": [
-    638,
-    21.5,
-    600
-   ],
-   "yaw": 270,
-   "solid": false,
-   "role": "bluff"
-  },
-  {
-   "kit": "T_Rock_Lip_16_B",
-   "p": [
-    639,
-    65.0,
-    600
-   ],
-   "yaw": 270,
-   "solid": false,
-   "role": "bluff"
-  },
-  {
-   "kit": "T_Rock_HangStorm_A",
-   "p": [
-    642.05,
-    55.05,
-    600.05
-   ],
-   "yaw": 270,
-   "solid": false,
-   "role": "bluff",
-   "nudge": [
-    0.05,
-    0.05,
-    0.05
-   ]
-  },
-  {
-   "kit": "T_Rock_Cliff_16_H48_B",
    "p": [
     638,
     21.5,
@@ -1885,7 +1531,23 @@
    "role": "bluff"
   },
   {
-   "kit": "T_Rock_CornerOut_H48_A",
+   "kit": "T_Rock_HangStorm_B",
+   "p": [
+    641.95,
+    55.05,
+    616.05
+   ],
+   "yaw": 270,
+   "solid": false,
+   "role": "bluff",
+   "nudge": [
+    -0.05,
+    0.05,
+    0.05
+   ]
+  },
+  {
+   "kit": "T_Rock_CornerOut_H48_C",
    "p": [
     636,
     21.5,
@@ -1896,27 +1558,27 @@
    "role": "bluff"
   },
   {
-   "kit": "T_Rock_LipOut_C",
+   "kit": "T_Rock_LipOut_B",
    "p": [
     635.95,
-    64.95,
-    635.95
+    65.0,
+    636.05
    ],
    "yaw": 180,
    "solid": false,
    "role": "bluff",
    "nudge": [
     -0.05,
-    -0.05,
-    -0.05
+    0.0,
+    0.05
    ]
   },
   {
-   "kit": "T_Rock_Cliff_64_H48_A",
+   "kit": "T_Rock_Headland_64_H48_A",
    "p": [
     544.05,
-    21.5,
-    637.9
+    -2.5,
+    645.9
    ],
    "yaw": 180,
    "solid": false,
@@ -1928,7 +1590,7 @@
    ]
   },
   {
-   "kit": "T_Rock_Lip_64_A",
+   "kit": "T_Rock_Lip_64_B",
    "p": [
     543.9,
     64.9,
@@ -1960,7 +1622,7 @@
    ]
   },
   {
-   "kit": "T_Rock_Lip_32_B",
+   "kit": "T_Rock_Lip_32_C",
    "p": [
     592.0,
     65.0,
@@ -1976,7 +1638,7 @@
    ]
   },
   {
-   "kit": "T_Rock_Cliff_16_H48_C",
+   "kit": "T_Rock_Cliff_16_H48_B",
    "p": [
     616,
     21.5,
@@ -1987,269 +1649,75 @@
    "role": "bluff"
   },
   {
-   "kit": "T_Rock_Lip_16_B",
+   "kit": "T_Rock_Lip_16_C",
    "p": [
     616.05,
-    64.9,
-    639.05
+    64.95,
+    638.95
    ],
    "yaw": 180,
    "solid": false,
    "role": "bluff",
    "nudge": [
     0.05,
-    -0.1,
-    0.05
+    -0.05,
+    -0.05
    ]
   },
   {
    "kit": "T_Rock_UnderRimOut_H72_B",
    "p": [
-    28,
-    -74.5,
-    28
+    34.0,
+    -74.45,
+    34.05
    ],
    "yaw": 0,
    "solid": false,
-   "role": "underside"
-  },
-  {
-   "kit": "T_Rock_UnderRim_64_H72_C",
-   "p": [
-    96,
-    -74.5,
-    28
-   ],
-   "yaw": 0,
-   "solid": false,
-   "role": "underside"
+   "role": "underside",
+   "nudge": [
+    0.0,
+    0.05,
+    0.05
+   ]
   },
   {
    "kit": "T_Rock_UnderRim_64_H72_A",
    "p": [
-    28,
+    96.0,
+    -74.55,
+    33.95
+   ],
+   "yaw": 0,
+   "solid": false,
+   "role": "underside",
+   "nudge": [
+    0.0,
+    -0.05,
+    -0.05
+   ]
+  },
+  {
+   "kit": "T_Rock_UnderRim_64_H72_C",
+   "p": [
+    33.95,
     -74.5,
-    96
+    96.0
    ],
    "yaw": 90,
    "solid": false,
-   "role": "underside"
+   "role": "underside",
+   "nudge": [
+    -0.05,
+    0.0,
+    0.0
+   ]
   },
   {
    "kit": "T_Rock_UnderRim_64_H48_B",
    "p": [
-    28,
-    -55.5,
-    160
-   ],
-   "yaw": 90,
-   "solid": false,
-   "role": "underside"
-  },
-  {
-   "kit": "T_Rock_UnderRim_64_H48_C",
-   "p": [
-    28,
-    -55.5,
-    224
-   ],
-   "yaw": 90,
-   "solid": false,
-   "role": "underside"
-  },
-  {
-   "kit": "T_Rock_UnderRim_64_H48_A",
-   "p": [
-    28,
-    -60.5,
-    288
-   ],
-   "yaw": 90,
-   "solid": false,
-   "role": "underside"
-  },
-  {
-   "kit": "T_Rock_UnderRim_64_H48_B",
-   "p": [
-    28,
-    -60.5,
-    352
-   ],
-   "yaw": 90,
-   "solid": false,
-   "role": "underside"
-  },
-  {
-   "kit": "T_Rock_UnderRim_64_H48_C",
-   "p": [
-    28,
-    -57.5,
-    416
-   ],
-   "yaw": 90,
-   "solid": false,
-   "role": "underside"
-  },
-  {
-   "kit": "T_Rock_UnderRim_64_H48_A",
-   "p": [
-    28,
-    -57.5,
-    480
-   ],
-   "yaw": 90,
-   "solid": false,
-   "role": "underside"
-  },
-  {
-   "kit": "T_Rock_UnderRimOut_H48_B",
-   "p": [
-    28,
-    -62.5,
-    612
-   ],
-   "yaw": 90,
-   "solid": false,
-   "role": "underside"
-  },
-  {
-   "kit": "T_Rock_UnderRim_64_H48_C",
-   "p": [
-    96,
-    -62.5,
-    612
-   ],
-   "yaw": 180,
-   "solid": false,
-   "role": "underside"
-  },
-  {
-   "kit": "T_Rock_UnderRim_64_H48_A",
-   "p": [
-    28,
-    -62.5,
-    544
-   ],
-   "yaw": 90,
-   "solid": false,
-   "role": "underside"
-  },
-  {
-   "kit": "T_Rock_UnderRim_64_H72_B",
-   "p": [
-    160,
-    -69.5,
-    28
-   ],
-   "yaw": 0,
-   "solid": false,
-   "role": "underside"
-  },
-  {
-   "kit": "T_Rock_UnderRim_64_H72_C",
-   "p": [
-    224,
-    -69.5,
-    28
-   ],
-   "yaw": 0,
-   "solid": false,
-   "role": "underside"
-  },
-  {
-   "kit": "T_Rock_UnderRim_64_H48_A",
-   "p": [
-    160,
-    -67.5,
-    612
-   ],
-   "yaw": 180,
-   "solid": false,
-   "role": "underside"
-  },
-  {
-   "kit": "T_Rock_UnderRim_64_H48_B",
-   "p": [
-    224,
-    -67.5,
-    612
-   ],
-   "yaw": 180,
-   "solid": false,
-   "role": "underside"
-  },
-  {
-   "kit": "T_Rock_UnderRim_64_H72_C",
-   "p": [
-    288,
-    -64.5,
-    28
-   ],
-   "yaw": 0,
-   "solid": false,
-   "role": "underside"
-  },
-  {
-   "kit": "T_Rock_UnderRim_64_H72_A",
-   "p": [
-    352,
-    -64.5,
-    28
-   ],
-   "yaw": 0,
-   "solid": false,
-   "role": "underside"
-  },
-  {
-   "kit": "T_Rock_UnderRim_64_H48_B",
-   "p": [
-    288,
-    -72.5,
-    612
-   ],
-   "yaw": 180,
-   "solid": false,
-   "role": "underside"
-  },
-  {
-   "kit": "T_Rock_UnderRim_64_H48_C",
-   "p": [
-    352,
-    -72.5,
-    612
-   ],
-   "yaw": 180,
-   "solid": false,
-   "role": "underside"
-  },
-  {
-   "kit": "T_Rock_UnderRim_64_H72_A",
-   "p": [
-    416,
-    -59.5,
-    28
-   ],
-   "yaw": 0,
-   "solid": false,
-   "role": "underside"
-  },
-  {
-   "kit": "T_Rock_UnderRim_64_H72_B",
-   "p": [
-    480,
-    -59.5,
-    28
-   ],
-   "yaw": 0,
-   "solid": false,
-   "role": "underside"
-  },
-  {
-   "kit": "T_Rock_UnderRim_64_H96_C",
-   "p": [
-    412.0,
-    -68.95,
-    607.9
+    34.0,
+    -55.45,
+    160.05
    ],
    "yaw": 90,
    "solid": false,
@@ -2257,31 +1725,230 @@
    "nudge": [
     0.0,
     0.05,
-    -0.1
+    0.05
    ]
   },
   {
-   "kit": "T_Rock_UnderRim_64_H96_A",
+   "kit": "T_Rock_UnderRim_64_H48_A",
    "p": [
-    415.95,
-    -69.5,
-    612.05
+    33.95,
+    -55.55,
+    224.0
+   ],
+   "yaw": 90,
+   "solid": false,
+   "role": "underside",
+   "nudge": [
+    -0.05,
+    -0.05,
+    0.0
+   ]
+  },
+  {
+   "kit": "T_Rock_UnderRim_64_H48_C",
+   "p": [
+    34.1,
+    -60.45,
+    288.0
+   ],
+   "yaw": 90,
+   "solid": false,
+   "role": "underside",
+   "nudge": [
+    0.1,
+    0.05,
+    0.0
+   ]
+  },
+  {
+   "kit": "T_Rock_UnderRim_64_H48_B",
+   "p": [
+    34.1,
+    -60.45,
+    352.0
+   ],
+   "yaw": 90,
+   "solid": false,
+   "role": "underside",
+   "nudge": [
+    0.1,
+    0.05,
+    0.0
+   ]
+  },
+  {
+   "kit": "T_Rock_UnderRim_64_H48_A",
+   "p": [
+    34,
+    -57.5,
+    416
+   ],
+   "yaw": 90,
+   "solid": false,
+   "role": "underside"
+  },
+  {
+   "kit": "T_Rock_UnderRim_64_H48_C",
+   "p": [
+    34.0,
+    -57.45,
+    480.05
+   ],
+   "yaw": 90,
+   "solid": false,
+   "role": "underside",
+   "nudge": [
+    0.0,
+    0.05,
+    0.05
+   ]
+  },
+  {
+   "kit": "T_Rock_UnderRimOut_H48_B",
+   "p": [
+    34,
+    -62.5,
+    606
+   ],
+   "yaw": 90,
+   "solid": false,
+   "role": "underside"
+  },
+  {
+   "kit": "T_Rock_UnderRim_64_H48_A",
+   "p": [
+    95.95,
+    -62.55,
+    606.05
    ],
    "yaw": 180,
    "solid": false,
    "role": "underside",
    "nudge": [
     -0.05,
+    -0.05,
+    0.05
+   ]
+  },
+  {
+   "kit": "T_Rock_UnderRim_64_H48_C",
+   "p": [
+    33.95,
+    -62.6,
+    544.0
+   ],
+   "yaw": 90,
+   "solid": false,
+   "role": "underside",
+   "nudge": [
+    -0.05,
+    -0.1,
+    0.0
+   ]
+  },
+  {
+   "kit": "T_Rock_UnderRim_64_H72_B",
+   "p": [
+    160.0,
+    -69.5,
+    34.05
+   ],
+   "yaw": 0,
+   "solid": false,
+   "role": "underside",
+   "nudge": [
+    0.0,
     0.0,
     0.05
    ]
   },
   {
-   "kit": "T_Rock_UnderRim_64_H96_B",
+   "kit": "T_Rock_UnderRim_64_H72_A",
    "p": [
-    480,
-    -69.5,
-    612
+    223.95,
+    -69.45,
+    34.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "role": "underside",
+   "nudge": [
+    -0.05,
+    0.05,
+    0.0
+   ]
+  },
+  {
+   "kit": "T_Rock_UnderRim_64_H48_C",
+   "p": [
+    160,
+    -67.5,
+    606
+   ],
+   "yaw": 180,
+   "solid": false,
+   "role": "underside"
+  },
+  {
+   "kit": "T_Rock_UnderRim_64_H48_B",
+   "p": [
+    224,
+    -67.5,
+    606
+   ],
+   "yaw": 180,
+   "solid": false,
+   "role": "underside"
+  },
+  {
+   "kit": "T_Rock_UnderRim_64_H72_A",
+   "p": [
+    288.05,
+    -64.45,
+    34.05
+   ],
+   "yaw": 0,
+   "solid": false,
+   "role": "underside",
+   "nudge": [
+    0.05,
+    0.05,
+    0.05
+   ]
+  },
+  {
+   "kit": "T_Rock_UnderRim_64_H72_C",
+   "p": [
+    352,
+    -64.5,
+    34
+   ],
+   "yaw": 0,
+   "solid": false,
+   "role": "underside"
+  },
+  {
+   "kit": "T_Rock_UnderRim_64_H48_B",
+   "p": [
+    288.05,
+    -72.45,
+    605.9
+   ],
+   "yaw": 180,
+   "solid": false,
+   "role": "underside",
+   "nudge": [
+    0.05,
+    0.05,
+    -0.1
+   ]
+  },
+  {
+   "kit": "T_Rock_UnderRim_64_H48_A",
+   "p": [
+    352,
+    -72.5,
+    606
    ],
    "yaw": 180,
    "solid": false,
@@ -2290,40 +1957,130 @@
   {
    "kit": "T_Rock_UnderRim_64_H72_C",
    "p": [
-    544,
-    -54.5,
-    28
+    416,
+    -59.5,
+    34
    ],
    "yaw": 0,
    "solid": false,
    "role": "underside"
   },
   {
-   "kit": "T_Rock_UnderRimOut_H72_A",
-   "p": [
-    612,
-    -54.5,
-    28
-   ],
-   "yaw": 270,
-   "solid": false,
-   "role": "underside"
-  },
-  {
    "kit": "T_Rock_UnderRim_64_H72_B",
    "p": [
-    612,
-    -54.5,
-    96
+    479.95,
+    -59.45,
+    34.1
    ],
-   "yaw": 270,
+   "yaw": 0,
    "solid": false,
-   "role": "underside"
+   "role": "underside",
+   "nudge": [
+    -0.05,
+    0.05,
+    0.1
+   ]
+  },
+  {
+   "kit": "T_Rock_UnderRim_64_H96_A",
+   "p": [
+    418.0,
+    -69.0,
+    607.95
+   ],
+   "yaw": 90,
+   "solid": false,
+   "role": "underside",
+   "nudge": [
+    0.0,
+    0.0,
+    -0.05
+   ]
   },
   {
    "kit": "T_Rock_UnderRim_64_H96_C",
    "p": [
-    612,
+    416.05,
+    -69.5,
+    606.0
+   ],
+   "yaw": 180,
+   "solid": false,
+   "role": "underside",
+   "nudge": [
+    0.05,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "kit": "T_Rock_UnderRim_64_H96_B",
+   "p": [
+    480.05,
+    -69.5,
+    605.95
+   ],
+   "yaw": 180,
+   "solid": false,
+   "role": "underside",
+   "nudge": [
+    0.05,
+    0.0,
+    -0.05
+   ]
+  },
+  {
+   "kit": "T_Rock_UnderRim_64_H72_A",
+   "p": [
+    544.05,
+    -54.4,
+    34.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "role": "underside",
+   "nudge": [
+    0.05,
+    0.1,
+    0.0
+   ]
+  },
+  {
+   "kit": "T_Rock_UnderRimOut_H72_C",
+   "p": [
+    606.0,
+    -54.5,
+    33.95
+   ],
+   "yaw": 270,
+   "solid": false,
+   "role": "underside",
+   "nudge": [
+    0.0,
+    0.0,
+    -0.05
+   ]
+  },
+  {
+   "kit": "T_Rock_UnderRim_64_H72_B",
+   "p": [
+    605.95,
+    -54.55,
+    96.0
+   ],
+   "yaw": 270,
+   "solid": false,
+   "role": "underside",
+   "nudge": [
+    -0.05,
+    -0.05,
+    0.0
+   ]
+  },
+  {
+   "kit": "T_Rock_UnderRim_64_H96_A",
+   "p": [
+    606,
     -73.5,
     160
    ],
@@ -2332,31 +2089,41 @@
    "role": "underside"
   },
   {
-   "kit": "T_Rock_UnderRim_64_H96_A",
+   "kit": "T_Rock_UnderRim_64_H96_C",
    "p": [
-    612,
+    605.95,
     -73.5,
-    224
+    224.0
    ],
    "yaw": 270,
    "solid": false,
-   "role": "underside"
+   "role": "underside",
+   "nudge": [
+    -0.05,
+    0.0,
+    0.0
+   ]
   },
   {
    "kit": "T_Rock_UnderRim_64_H72_B",
    "p": [
-    612,
-    -60.5,
-    288
+    605.95,
+    -60.45,
+    288.05
    ],
    "yaw": 270,
    "solid": false,
-   "role": "underside"
+   "role": "underside",
+   "nudge": [
+    -0.05,
+    0.05,
+    0.05
+   ]
   },
   {
-   "kit": "T_Rock_UnderRim_64_H72_C",
+   "kit": "T_Rock_UnderRim_64_H72_A",
    "p": [
-    612,
+    606,
     -60.5,
     352
    ],
@@ -2365,20 +2132,25 @@
    "role": "underside"
   },
   {
-   "kit": "T_Rock_UnderRim_64_H72_A",
+   "kit": "T_Rock_UnderRim_64_H72_C",
    "p": [
-    612,
-    -55.5,
-    416
+    606.05,
+    -55.45,
+    415.95
    ],
    "yaw": 270,
    "solid": false,
-   "role": "underside"
+   "role": "underside",
+   "nudge": [
+    0.05,
+    0.05,
+    -0.05
+   ]
   },
   {
    "kit": "T_Rock_UnderRim_64_H72_B",
    "p": [
-    612,
+    606,
     -55.5,
     480
    ],
@@ -2387,59 +2159,84 @@
    "role": "underside"
   },
   {
-   "kit": "T_Rock_UnderRim_64_H96_C",
+   "kit": "T_Rock_UnderRim_64_H96_A",
    "p": [
-    612,
-    -74.5,
-    544
+    605.95,
+    -74.45,
+    543.95
    ],
    "yaw": 270,
    "solid": false,
-   "role": "underside"
+   "role": "underside",
+   "nudge": [
+    -0.05,
+    0.05,
+    -0.05
+   ]
   },
   {
-   "kit": "T_Rock_UnderRimOut_H96_A",
+   "kit": "T_Rock_UnderRimOut_H96_C",
    "p": [
-    612,
-    -74.5,
-    612
+    606.05,
+    -74.55,
+    606.0
    ],
    "yaw": 180,
    "solid": false,
-   "role": "underside"
+   "role": "underside",
+   "nudge": [
+    0.05,
+    -0.05,
+    0.0
+   ]
   },
   {
    "kit": "T_Rock_UnderRim_64_H96_B",
    "p": [
-    544,
-    -74.5,
-    612
+    543.95,
+    -74.4,
+    606.05
    ],
    "yaw": 180,
    "solid": false,
-   "role": "underside"
+   "role": "underside",
+   "nudge": [
+    -0.05,
+    0.1,
+    0.05
+   ]
   },
   {
    "kit": "T_Rock_Belly_Storm_R0C0",
    "p": [
-    128,
+    128.05,
     -246.0,
-    128
+    128.05
    ],
    "yaw": 0,
    "solid": false,
-   "role": "underside"
+   "role": "underside",
+   "nudge": [
+    0.05,
+    0.0,
+    0.05
+   ]
   },
   {
    "kit": "T_Rock_Belly_Storm_R0C1",
    "p": [
-    256,
-    -246.0,
-    128
+    256.0,
+    -245.95,
+    128.0
    ],
    "yaw": 0,
    "solid": false,
-   "role": "underside"
+   "role": "underside",
+   "nudge": [
+    0.0,
+    0.05,
+    0.0
+   ]
   },
   {
    "kit": "T_Rock_Belly_Storm_R0C2",
@@ -2455,24 +2252,34 @@
   {
    "kit": "T_Rock_Belly_Storm_R0C3",
    "p": [
-    512,
-    -246.0,
-    128
+    511.95,
+    -245.95,
+    128.05
    ],
    "yaw": 0,
    "solid": false,
-   "role": "underside"
+   "role": "underside",
+   "nudge": [
+    -0.05,
+    0.05,
+    0.05
+   ]
   },
   {
    "kit": "T_Rock_Belly_Storm_R1C0",
    "p": [
-    128,
-    -246.0,
-    256
+    128.0,
+    -245.95,
+    256.0
    ],
    "yaw": 0,
    "solid": false,
-   "role": "underside"
+   "role": "underside",
+   "nudge": [
+    0.0,
+    0.05,
+    0.0
+   ]
   },
   {
    "kit": "T_Rock_Belly_Storm_R1C1",
@@ -2499,13 +2306,18 @@
   {
    "kit": "T_Rock_Belly_Storm_R1C3",
    "p": [
-    512,
-    -246.0,
-    256
+    512.0,
+    -245.9,
+    256.0
    ],
    "yaw": 0,
    "solid": false,
-   "role": "underside"
+   "role": "underside",
+   "nudge": [
+    0.0,
+    0.1,
+    0.0
+   ]
   },
   {
    "kit": "T_Rock_Belly_Storm_R2C0",
@@ -2554,24 +2366,34 @@
   {
    "kit": "T_Rock_Belly_Storm_R3C0",
    "p": [
-    128,
-    -246.0,
-    512
+    128.05,
+    -245.95,
+    511.95
    ],
    "yaw": 0,
    "solid": false,
-   "role": "underside"
+   "role": "underside",
+   "nudge": [
+    0.05,
+    0.05,
+    -0.05
+   ]
   },
   {
    "kit": "T_Rock_Belly_Storm_R3C1",
    "p": [
-    256,
-    -246.0,
-    512
+    256.0,
+    -245.9,
+    512.0
    ],
    "yaw": 0,
    "solid": false,
-   "role": "underside"
+   "role": "underside",
+   "nudge": [
+    0.0,
+    0.1,
+    0.0
+   ]
   },
   {
    "kit": "T_Rock_Belly_Storm_R3C2",
@@ -2587,36 +2409,73 @@
   {
    "kit": "T_Rock_Belly_Storm_R3C3",
    "p": [
-    512,
-    -246.0,
-    512
+    511.9,
+    -245.95,
+    511.9
    ],
    "yaw": 0,
    "solid": false,
-   "role": "underside"
+   "role": "underside",
+   "nudge": [
+    -0.1,
+    0.05,
+    -0.1
+   ]
   },
   {
    "kit": "T_Rock_Stalactites_M_C",
    "p": [
-    587.05,
-    -76.0,
-    392.05
+    131.95,
+    -92.0,
+    583.95
    ],
-   "yaw": 180,
+   "yaw": 270,
+   "solid": false,
+   "role": "underside",
+   "nudge": [
+    -0.05,
+    0.0,
+    -0.05
+   ]
+  },
+  {
+   "kit": "T_Rock_Stalactites_M_A",
+   "p": [
+    56.05,
+    -82.0,
+    395.05
+   ],
+   "yaw": 0,
    "solid": false,
    "role": "underside",
    "nudge": [
     0.05,
     0.0,
     0.05
+   ]
+  },
+  {
+   "kit": "T_Rock_Stalactites_M_C",
+   "p": [
+    309.95,
+    -77.0,
+    614.95
+   ],
+   "yaw": 90,
+   "solid": false,
+   "role": "underside",
+   "nudge": [
+    -0.05,
+    0.0,
+    -0.05
    ]
   },
   {
    "kit": "T_Rock_Stalactites_S_A",
    "p": [
-    44.05,
-    -54.0,
-    466.0
+    585.05,
+    -19.0,
+    29.05
    ],
    "yaw": 90,
    "solid": false,
@@ -2624,160 +2483,122 @@
    "nudge": [
     0.05,
     0.0,
-    0.0
+    0.05
    ]
   },
   {
-   "kit": "T_Rock_Stalactites_M_C",
+   "kit": "T_Rock_UnderHangStorm_B",
    "p": [
-    357.95,
-    -97.0,
-    59.05
+    233.95,
+    -64.95,
+    595.95
+   ],
+   "yaw": 180,
+   "solid": false,
+   "role": "underside",
+   "nudge": [
+    -0.05,
+    0.05,
+    -0.05
+   ]
+  },
+  {
+   "kit": "T_Rock_UnderHangStorm_B",
+   "p": [
+    574.95,
+    -43.95,
+    48.05
    ],
    "yaw": 90,
    "solid": false,
    "role": "underside",
    "nudge": [
     -0.05,
-    0.0,
+    0.05,
     0.05
    ]
   },
   {
-   "kit": "T_Rock_Stalactites_S_B",
+   "kit": "T_Rock_UnderHangStorm_B",
    "p": [
-    283,
-    -57.0,
-    610
+    55.05,
+    -60.9,
+    157.0
    ],
-   "yaw": 0,
+   "yaw": 90,
    "solid": false,
-   "role": "underside"
+   "role": "underside",
+   "nudge": [
+    0.05,
+    0.1,
+    0.0
+   ]
   },
   {
    "kit": "T_Rock_UnderHangStorm_A",
    "p": [
-    45.05,
-    -64.0,
-    92.0
+    400.0,
+    -45.0,
+    53.05
    ],
    "yaw": 270,
    "solid": false,
    "role": "underside",
    "nudge": [
-    0.05,
     0.0,
-    0.0
-   ]
-  },
-  {
-   "kit": "T_Rock_UnderHangStorm_B",
-   "p": [
-    49.05,
-    -67.95,
-    530.0
-   ],
-   "yaw": 180,
-   "solid": false,
-   "role": "underside",
-   "nudge": [
-    0.05,
-    0.05,
-    0.0
-   ]
-  },
-  {
-   "kit": "T_Rock_UnderHangStorm_B",
-   "p": [
-    602.95,
-    -30.95,
-    164.0
-   ],
-   "yaw": 180,
-   "solid": false,
-   "role": "underside",
-   "nudge": [
-    -0.05,
-    0.05,
-    0.0
-   ]
-  },
-  {
-   "kit": "T_Rock_UnderHangStorm_B",
-   "p": [
-    559.05,
-    -87.45,
-    70.05
-   ],
-   "yaw": 180,
-   "solid": false,
-   "role": "underside",
-   "nudge": [
-    0.05,
-    0.05,
+    0.0,
     0.05
+   ]
+  },
+  {
+   "kit": "T_Rock_UnderHangStorm_B",
+   "p": [
+    575.05,
+    -73.95,
+    323.95
+   ],
+   "yaw": 180,
+   "solid": false,
+   "role": "underside",
+   "nudge": [
+    0.05,
+    0.05,
+    -0.05
    ]
   },
   {
    "kit": "T_Rock_UnderHangStorm_A",
    "p": [
-    141.05,
-    -83.0,
-    61.05
+    563.0,
+    -88.0,
+    576.1
    ],
    "yaw": 90,
    "solid": false,
    "role": "underside",
    "nudge": [
-    0.05,
     0.0,
-    0.05
+    0.0,
+    0.1
    ]
   },
   {
-   "kit": "T_Rock_UnderHangStorm_B",
+   "kit": "T_Rock_Fragment_S_D",
    "p": [
-    46.05,
-    -59.95,
-    584.0
+    -91,
+    -60.0,
+    221
    ],
-   "yaw": 180,
-   "solid": false,
-   "role": "underside",
-   "nudge": [
-    0.05,
-    0.05,
-    0.0
-   ]
-  },
-  {
-   "kit": "T_Rock_Fragment_L_D",
-   "p": [
-    717,
-    -8.0,
-    652
-   ],
-   "yaw": 180,
+   "yaw": 90,
    "solid": false,
    "role": "underside"
   },
   {
-   "kit": "T_Rock_Fragment_M_A",
+   "kit": "T_Rock_Fragment_M_B",
    "p": [
-    284,
-    -60.5,
-    -116
-   ],
-   "yaw": 180,
-   "solid": false,
-   "role": "underside"
-  },
-  {
-   "kit": "T_Rock_Fragment_M_A",
-   "p": [
-    -76,
-    -56.5,
-    33
+    720,
+    -36.0,
+    635
    ],
    "yaw": 180,
    "solid": false,
@@ -2786,20 +2607,9 @@
   {
    "kit": "T_Rock_Fragment_S_A",
    "p": [
-    302,
-    -137.0,
-    463
-   ],
-   "yaw": 90,
-   "solid": false,
-   "role": "underside"
-  },
-  {
-   "kit": "T_Rock_Fragment_L_D",
-   "p": [
-    527,
-    0.5,
-    -100
+    -96,
+    -79.5,
+    55
    ],
    "yaw": 0,
    "solid": false,
@@ -2808,9 +2618,20 @@
   {
    "kit": "T_Rock_Fragment_M_A",
    "p": [
-    238,
-    -24.0,
-    -82
+    431,
+    -191.0,
+    378
+   ],
+   "yaw": 180,
+   "solid": false,
+   "role": "underside"
+  },
+  {
+   "kit": "T_Rock_Fragment_L_D",
+   "p": [
+    400,
+    -23.5,
+    -104
    ],
    "yaw": 180,
    "solid": false,
@@ -2819,22 +2640,33 @@
   {
    "kit": "T_Rock_Fragment_S_A",
    "p": [
-    711,
-    31.0,
-    334
+    742,
+    4.5,
+    310
+   ],
+   "yaw": 180,
+   "solid": false,
+   "role": "underside"
+  },
+  {
+   "kit": "T_Rock_Fragment_S_D",
+   "p": [
+    155,
+    -79.0,
+    710
    ],
    "yaw": 270,
    "solid": false,
    "role": "underside"
   },
   {
-   "kit": "T_Rock_Fragment_M_C",
+   "kit": "T_Rock_Fragment_S_D",
    "p": [
-    230,
-    -196.5,
-    373
+    434,
+    -216.0,
+    189
    ],
-   "yaw": 180,
+   "yaw": 0,
    "solid": false,
    "role": "underside"
   },
@@ -4871,7 +4703,7 @@
     "p": [
      620,
      6,
-     692
+     698
     ],
     "yaw": 0,
     "solid": false,
@@ -4883,7 +4715,7 @@
     "p": [
      620.0,
      23.45,
-     692.0
+     698.0
     ],
     "yaw": 90,
     "solid": false,

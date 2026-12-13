@@ -566,7 +566,7 @@ RAMP = {
     "candy": [(16, "soil"), (32, "choc.light"), (72, "choc"), (1e9, "choc.shade")],
     "crystal": [(24, "rock"), (56, "rock.shade"), (104, "rock.dark"), (1e9, "rock.dark.dark")],
     "storm": [(24, "rock.shade"), (64, "rock.dark"), (120, "stone.dark"), (1e9, "rock.dark.dark")],
-    "hub": [(8, "soil.shade"), (24, "rock.shade"), (60, "rock.dark"), (1e9, "rock.dark.dark")],
+    "hub": [(24, "rock.shade"), (60, "rock.dark"), (1e9, "rock.dark.dark")],   # no soil band: it read as a brown stripe under the H32 rim
 }
 # fine features (kind 2 / 3 / 5): body role, tip role
 FEATURE = {

@@ -9,7 +9,7 @@
   "tier": "T",
   "texture": "shared",
   "textureReason": "META['texture']",
-  "sharedTris": 2234,
+  "sharedTris": 2208,
   "tags": [
     "terrain",
     "underside",
@@ -55,13 +55,12 @@
   "closedSides": [
     "+y"
   ],
-  "tris": 2234,
+  "tris": 2208,
   "budget": 6000,
   "overBudget": false,
   "voxelCount": 38626,
   "roles": [
-    "rock.dark",
-    "rock.dark.dark"
+    "cliff.dark.dark"
   ],
   "atlas": {
     "width": 1024,
@@ -73,7 +72,7 @@
       "name": "T_Rock_Pinnacle_L_B",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 2234,
+      "tris": 2208,
       "transparency": 0.0,
       "role": null,
       "size": [
@@ -92,8 +91,8 @@
   "collision": [],
   "collisionMode": "none",
   "collisionLimit": 12,
-  "geometryHash": "842f3fd573600772",
-  "glbHash": "6ff0f92d6481b6db",
+  "geometryHash": "3c980f67be8849f8",
+  "glbHash": "0969b79a0781ea32",
   "textureHash": {},
   "spec": {},
   "sockets": null,
@@ -101,8 +100,8 @@
     "glb": "assets/kit/meshes/T_Rock_Pinnacle_L_B.glb"
   },
   "timings": {
-    "build": 0.005,
-    "mesh": 0.013,
+    "build": 0.033,
+    "mesh": 0.08,
     "bake": 0.0,
     "render": 0.0
   }

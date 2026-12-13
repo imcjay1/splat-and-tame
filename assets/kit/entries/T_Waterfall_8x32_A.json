@@ -23,8 +23,8 @@
     "crystal",
     "storm",
     "meadow_a",
-    "meadow_ab",
     "meadow_c",
+    "meadow_d",
     "meadow_db"
   ],
   "voxelSize": 0.5,
@@ -115,8 +115,8 @@
         "crystal": "#6EC8F0",
         "storm": "#6EC8F0",
         "meadow_a": "#5FBDEB",
-        "meadow_ab": "#5FBDEB",
         "meadow_c": "#5FBDEB",
+        "meadow_d": "#5FBDEB",
         "meadow_db": "#5FBDEB"
       }
     }
@@ -229,8 +229,8 @@
     "crystal": "4186e888c6be4696",
     "storm": "043e52cc65805d81",
     "meadow_a": "345cfa26693db48b",
-    "meadow_ab": "4065dfa3909833b8",
     "meadow_c": "b5007cb4a62b5502",
+    "meadow_d": "415e25f29ddc26c5",
     "meadow_db": "d37207ff97022d4a"
   },
   "spec": {},
@@ -242,15 +242,15 @@
     "texture:crystal": "assets/kit/textures/T_Waterfall_8x32_A__crystal.png",
     "texture:storm": "assets/kit/textures/T_Waterfall_8x32_A__storm.png",
     "texture:meadow_a": "assets/kit/textures/T_Waterfall_8x32_A__meadow_a.png",
-    "texture:meadow_ab": "assets/kit/textures/T_Waterfall_8x32_A__meadow_ab.png",
     "texture:meadow_c": "assets/kit/textures/T_Waterfall_8x32_A__meadow_c.png",
+    "texture:meadow_d": "assets/kit/textures/T_Waterfall_8x32_A__meadow_d.png",
     "texture:meadow_db": "assets/kit/textures/T_Waterfall_8x32_A__meadow_db.png"
   },
   "timings": {
     "build": 0.001,
     "mesh": 0.005,
-    "bake": 0.062,
-    "render": 0.076
+    "bake": 0.079,
+    "render": 0.098
   },
   "roblox": {
     "model": null,

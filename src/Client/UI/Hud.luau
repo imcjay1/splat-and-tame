@@ -17,6 +17,7 @@ local Format = require(script.Parent.Format)
 local Goals = require(script.Parent.Goals)
 local HudModel = require(script.Parent.HudModel)
 local Layout = require(script.Parent.Layout)
+local Curves = require(script.Parent.MotionCurves)
 local Motion = require(script.Parent.Motion)
 local PanelModels = require(script.Parent.PanelModels)
 local PenRest = require(script.Parent.PenRest)
@@ -540,6 +541,7 @@ function Hud.coinsTarget(): GuiObject?
 	return els.coinIcon
 end
 
+local entrancePlayed = false
 ------------------------------------------------------------------------ hide and show
 -- Fades every HUD block out (cinematics) or back in staggered 40 ms: coins, goal, chips, side buttons. The paint
 -- meter simply stays hidden while the HUD is hidden. Side buttons also slide 24 px to the left.
@@ -558,6 +560,9 @@ function Hud.setHidden(hidden: boolean, instant: boolean?)
 			local isSide = blk == els.sideBlock
 			local away = UDim2.new(blk.base.X.Scale, blk.base.X.Offset - 24, blk.base.Y.Scale, blk.base.Y.Offset)
 			Motion.cancelAll(g)
+			if entrancePlayed then
+				Motion.scaleOf(g).Scale = 1 -- an entrance cut short must not leave a block part-scaled
+			end
 			if hidden then
 				if instant then
 					g.GroupTransparency = 1
@@ -584,7 +589,7 @@ function Hud.setHidden(hidden: boolean, instant: boolean?)
 				else
 					if isSide then
 						g.Position = away
-						Motion.tween(g, 0.24, "decel", { Position = blk.base }, delay)
+						Motion.tween(g, 0.28, "back", { Position = blk.base }, delay) -- pass 4: lands with a small overshoot
 					end
 					Motion.tween(g, 0.2, "standard", { GroupTransparency = 0 }, delay)
 				end
@@ -594,6 +599,34 @@ function Hud.setHidden(hidden: boolean, instant: boolean?)
 	if hidden then
 		els.meterBlock.group.Visible = false
 		els.meterShown = false
+	end
+end
+
+-- First show after the intro (pass 4): the coin counter, goal card, chips, strip and buttons pop in one after
+-- another. Each block scales about its own centre (the Position tween keeps the pivot there) and fades in.
+-- Once per session; does nothing while a cinematic has the HUD hidden. Reduced motion: a staggered fade.
+function Hud.playEntrance()
+	if entrancePlayed or hudHidden or not els.coinsBlock then
+		return
+	end
+	entrancePlayed = true
+	local E = Curves.hudEntrance
+	local reduced = Motion.isReduced()
+	for _, blk in blocks do
+		if blk ~= els.meterBlock and blk.group.Visible then
+			local g = blk.group
+			local delay = (blk.order - 1) * E.step
+			g.GroupTransparency = 1
+			Motion.tween(g, E.fade, "standard", { GroupTransparency = 0 }, delay)
+			if not reduced then
+				local sc = Motion.scaleOf(g)
+				local dx, dy = Curves.centrePivot(g.Size.X.Offset, g.Size.Y.Offset, E.from)
+				sc.Scale = E.from
+				g.Position = UDim2.new(blk.base.X.Scale, blk.base.X.Offset + dx, blk.base.Y.Scale, blk.base.Y.Offset + dy)
+				Motion.tween(sc, E.dur, "back", { Scale = 1 }, delay)
+				Motion.tween(g, E.dur, "back", { Position = blk.base }, delay)
+			end
+		end
 	end
 end
 
@@ -1021,6 +1054,7 @@ local function showMeter(on: boolean)
 	end
 end
 
+-- Pass 4: combat draws the paint ring on the creature itself (Blaster/HealthRing), so this stays off.
 -- The creature's head billboard shows paint progress, so the HUD bar (which sat across the avatar's torso, QA 10 Dec
 -- issue 6) is retired. The block stays built, hidden, so the layout and tests keep their shape.
 Hud.PAINT_METER = false
@@ -1061,7 +1095,9 @@ local function updateMeter(dt: number)
 			Ui.setVariant(els.meterChipFace, "rarityDeep:" .. rid)
 			els.meterTier.TextColor3 = Ui.rgb(Theme.rarityText(rid)) -- setVariant recolours the label for contrast: put the tier colour back
 			els.meterBar.setVariant("rarity:" .. rid)
-			els.meterSegments = HudModel.segments(if rdef then rdef.hitsToTame else 1)
+			-- combat pass 4: a creature's toughness is its MaxHp attribute (stage-scaled), not the rarity's hitsToTame
+			local maxHp = target:GetAttribute("MaxHp")
+			els.meterSegments = HudModel.segments(if type(maxHp) == "number" then maxHp elseif rdef then rdef.hitsToTame else 1)
 			els.meterBar.setSegments(els.meterSegments)
 			els.meterFilled = HudModel.filledSegments(meter.fill, els.meterSegments)
 		end

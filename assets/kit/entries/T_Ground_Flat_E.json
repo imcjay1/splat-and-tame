@@ -67,8 +67,8 @@
     "soil.shade"
   ],
   "atlas": {
-    "width": 256,
-    "height": 256,
+    "width": 512,
+    "height": 512,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -109,12 +109,12 @@
   "collisionMode": "kit",
   "collisionLimit": 12,
   "geometryHash": "9899b2c7e8fa7c00",
-  "glbHash": "4012867a9e6ed402",
+  "glbHash": "e90e2d7169457f6a",
   "textureHash": {
-    "meadow": "4e1765965adc0afd",
-    "candy": "39fc387343092fa3",
-    "crystal": "85856004033a0e27",
-    "storm": "5c1b4bb8b9eb7c99"
+    "meadow": "e4dae134180a0abd",
+    "candy": "29210819ebf15369",
+    "crystal": "5a551dc6f6569ddf",
+    "storm": "961627fda36ca4fa"
   },
   "spec": {},
   "sockets": null,
@@ -127,9 +127,9 @@
   },
   "timings": {
     "build": 0.002,
-    "mesh": 0.004,
-    "bake": 0.046,
-    "render": 0.044
+    "mesh": 0.012,
+    "bake": 0.142,
+    "render": 0.39
   },
   "roblox": {
     "model": null,

@@ -10,6 +10,7 @@ local Glider = require(script.Parent.Glider)
 local WalkSpeed = require(script.Parent.WalkSpeed)
 local Summit = require(script.Parent.Summit)
 local WorldLookup = require(script.Parent.WorldLookup)
+local BoardService = require(script.Parent.BoardService)
 
 local WorldService = {}
 
@@ -49,6 +50,7 @@ function WorldService.start()
 	safeStart("Glider", Glider.start)
 	safeStart("WalkSpeed", WalkSpeed.start)
 	safeStart("Summit", Summit.start)
+	safeStart("Boards", BoardService.start)
 end
 
 return WorldService

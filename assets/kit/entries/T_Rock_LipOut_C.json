@@ -9,7 +9,7 @@
   "tier": "S",
   "texture": "shared",
   "textureReason": "META['texture']",
-  "sharedTris": 728,
+  "sharedTris": 758,
   "tags": [
     "terrain",
     "rim",
@@ -30,8 +30,8 @@
     "crystal_b",
     "crystal_bb",
     "crystal_cb",
-    "hub",
     "meadow_a",
+    "meadow_d",
     "storm_c"
   ],
   "voxelSize": 0.5,
@@ -47,21 +47,21 @@
     24.0
   ],
   "meshSizeStuds": [
-    22.0,
+    23.0,
     5.0,
     22.0
   ],
   "pivotOffset": [
-    -1.0,
+    -0.5,
     -3.5,
     -1.0
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 728,
+  "tris": 758,
   "budget": 1700,
   "overBudget": false,
-  "voxelCount": 2104,
+  "voxelCount": 2244,
   "roles": [
     "grass",
     "grass.shade"
@@ -76,16 +76,16 @@
       "name": "T_Rock_LipOut_C",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 728,
+      "tris": 758,
       "transparency": 0.0,
       "role": null,
       "size": [
-        22.0,
+        23.0,
         5.0,
         22.0
       ],
       "centre": [
-        1.0,
+        0.5,
         3.5,
         1.0
       ],
@@ -95,8 +95,8 @@
   "collision": [],
   "collisionMode": "none",
   "collisionLimit": 12,
-  "geometryHash": "7d4029d67ba7b8d1",
-  "glbHash": "47b3ec6f0f81dd95",
+  "geometryHash": "bf3085e15ba54097",
+  "glbHash": "a9e9306813068a73",
   "textureHash": {},
   "spec": {},
   "sockets": null,
@@ -104,7 +104,7 @@
     "glb": "assets/kit/meshes/T_Rock_LipOut_C.glb"
   },
   "timings": {
-    "build": 0.001,
+    "build": 0.002,
     "mesh": 0.003,
     "bake": 0.0,
     "render": 0.0

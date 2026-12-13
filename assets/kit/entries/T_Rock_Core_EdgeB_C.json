@@ -9,7 +9,7 @@
   "tier": "T",
   "texture": "shared",
   "textureReason": "META['texture']",
-  "sharedTris": 2244,
+  "sharedTris": 2308,
   "tags": [
     "terrain",
     "underside",
@@ -23,7 +23,8 @@
     "candy",
     "crystal",
     "storm",
-    "candy_e"
+    "candy_e",
+    "storm_c"
   ],
   "voxelSize": 1.0,
   "voxels": [
@@ -51,15 +52,14 @@
   "closedSides": [
     "+y"
   ],
-  "tris": 2244,
+  "tris": 2308,
   "budget": 7500,
   "overBudget": false,
   "voxelCount": 1266017,
   "roles": [
-    "grass.shade",
-    "rock",
-    "rock.dark",
-    "rock.shade"
+    "cliff.dark",
+    "cliff.dark.dark",
+    "cliff.shade"
   ],
   "atlas": {
     "width": 1024,
@@ -71,7 +71,7 @@
       "name": "T_Rock_Core_EdgeB_C",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 2244,
+      "tris": 2308,
       "transparency": 0.0,
       "role": null,
       "size": [
@@ -90,8 +90,8 @@
   "collision": [],
   "collisionMode": "none",
   "collisionLimit": 12,
-  "geometryHash": "ab80af9d310153b4",
-  "glbHash": "2a8e2762dddd392a",
+  "geometryHash": "bbed97bf08f2b2f1",
+  "glbHash": "65e7cfaac88eacfe",
   "textureHash": {},
   "spec": {},
   "sockets": null,
@@ -99,8 +99,8 @@
     "glb": "assets/kit/meshes/T_Rock_Core_EdgeB_C.glb"
   },
   "timings": {
-    "build": 0.086,
-    "mesh": 0.275,
+    "build": 0.091,
+    "mesh": 0.288,
     "bake": 0.0,
     "render": 0.0
   }

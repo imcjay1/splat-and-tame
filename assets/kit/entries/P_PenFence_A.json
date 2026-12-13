@@ -237,16 +237,29 @@
   "collisionMode": "kit",
   "collisionLimit": 12,
   "geometryHash": "7adaef2ef2a79180",
-  "glbHash": "372d9e73acd8dc26",
+  "glbHash": "bb42f581806be580",
   "textureHash": {
-    "meadow": "373ca4e564ced048",
-    "candy": "f25d02d17daa7e88"
+    "meadow": "76e869ac6dd59d1e",
+    "candy": "c9981db7a70d1387"
   },
   "spec": {},
   "sockets": {
     "gateGapFront": {
       "widthStuds": 8,
       "centreX": 0
+    },
+    "plateFront": {
+      "face": "Front",
+      "sizeStuds": [
+        7,
+        2.2
+      ],
+      "centreStuds": [
+        0,
+        8.25,
+        -14
+      ],
+      "note": "gate lintel sign plate (2.5 studs tall), flush with the front bounding face; the plot sign SurfaceGui (BoardText.SOCKETS.plot)"
     }
   },
   "files": {
@@ -255,9 +268,9 @@
     "texture:candy": "assets/kit/textures/P_PenFence_A__candy.png"
   },
   "timings": {
-    "build": 0.765,
-    "mesh": 0.056,
-    "bake": 0.173,
+    "build": 1.462,
+    "mesh": 0.103,
+    "bake": 0.304,
     "render": 0.0
   },
   "roblox": {

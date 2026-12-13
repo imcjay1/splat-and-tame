@@ -113,18 +113,18 @@
   "collisionMode": "kit",
   "collisionLimit": 12,
   "geometryHash": "8882e0f6f48c5071",
-  "glbHash": "92c87353b6e28067",
+  "glbHash": "aed35f3b8750d2f6",
   "textureHash": {
-    "crystal_a": "2c83f2d1c6a94d43",
-    "crystal_ab": "2c83f2d1c6a94d43",
-    "crystal_b": "b15a9083676955cf",
-    "crystal_bb": "b15a9083676955cf",
-    "crystal_c": "5ca1ad1c23f4c8a1",
-    "crystal_cb": "5ca1ad1c23f4c8a1",
-    "crystal_d": "0ef718c8d72bba57",
-    "crystal_db": "0ef718c8d72bba57",
-    "crystal_e": "b3914a2286ac64ef",
-    "crystal_eb": "b3914a2286ac64ef"
+    "crystal_a": "adb9c6ef70d7d0de",
+    "crystal_ab": "adb9c6ef70d7d0de",
+    "crystal_b": "44105b1cf5a9fe0f",
+    "crystal_bb": "44105b1cf5a9fe0f",
+    "crystal_c": "3b6401d45f02b31e",
+    "crystal_cb": "3b6401d45f02b31e",
+    "crystal_d": "2a046f341580988a",
+    "crystal_db": "2a046f341580988a",
+    "crystal_e": "f3fc441ac3b4722e",
+    "crystal_eb": "f3fc441ac3b4722e"
   },
   "spec": {},
   "sockets": null,
@@ -143,8 +143,8 @@
   },
   "timings": {
     "build": 0.002,
-    "mesh": 0.003,
-    "bake": 0.023,
-    "render": 0.039
+    "mesh": 0.011,
+    "bake": 0.172,
+    "render": 0.198
   }
 }

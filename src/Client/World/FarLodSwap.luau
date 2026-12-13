@@ -21,6 +21,8 @@ local World = require(Shared:WaitForChild("Contracts"):WaitForChild("World")) ::
 local FarLodSwap = {}
 
 local LOD_FOLDER = (World.Folders and World.Folders.WorldLod) or "WorldLod"
+-- swap distances from the streaming radius, so the far mesh and the streamed stages hand over at the same place
+local HIDE, SHOW = FarLodLogic.thresholds(World.Streaming and World.Streaming.targetRadius)
 local CLIENT_FOLDER = (World.Folders and World.Folders.ClientWorldLod) or "ClientWorldLod"
 local ISLANDS = (World.Folders and World.Folders.Islands) or "Islands"
 
@@ -151,7 +153,7 @@ local function step()
 			local st = states[id] or { id = id, hidden = false }
 			states[id] = st
 			local was = st.shown
-			local now = FarLodLogic.nextShown(if was == nil then true else was, FarLodLogic.distanceToBounds(pos, b))
+			local now = FarLodLogic.nextShown(if was == nil then true else was, FarLodLogic.distanceToBounds(pos, b), HIDE, SHOW)
 			local isl = islandModel(id)
 			local vis = FarLodLogic.visibility(now, landmarkStreamed(isl))
 			if now ~= was then

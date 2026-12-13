@@ -9,7 +9,7 @@
   "tier": "T",
   "texture": "shared",
   "textureReason": "META['texture']",
-  "sharedTris": 2310,
+  "sharedTris": 2280,
   "tags": [
     "terrain",
     "underside",
@@ -25,7 +25,6 @@
     "crystal",
     "storm",
     "crystal_b",
-    "meadow_a",
     "storm_c"
   ],
   "voxelSize": 1.0,
@@ -54,13 +53,12 @@
   "closedSides": [
     "+y"
   ],
-  "tris": 2310,
+  "tris": 2280,
   "budget": 6000,
   "overBudget": false,
   "voxelCount": 38798,
   "roles": [
-    "rock.dark",
-    "rock.dark.dark"
+    "cliff.dark.dark"
   ],
   "atlas": {
     "width": 1024,
@@ -72,7 +70,7 @@
       "name": "T_Rock_Pinnacle_L_C",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 2310,
+      "tris": 2280,
       "transparency": 0.0,
       "role": null,
       "size": [
@@ -91,8 +89,8 @@
   "collision": [],
   "collisionMode": "none",
   "collisionLimit": 12,
-  "geometryHash": "3e56b0145b8c963b",
-  "glbHash": "b32576761ee0778d",
+  "geometryHash": "c8f85475dfdca905",
+  "glbHash": "b3a48b4ae4159e17",
   "textureHash": {},
   "spec": {},
   "sockets": null,
@@ -100,8 +98,8 @@
     "glb": "assets/kit/meshes/T_Rock_Pinnacle_L_C.glb"
   },
   "timings": {
-    "build": 0.005,
-    "mesh": 0.015,
+    "build": 0.04,
+    "mesh": 0.069,
     "bake": 0.0,
     "render": 0.0
   }

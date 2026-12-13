@@ -9,7 +9,7 @@
   "tier": "T",
   "texture": "shared",
   "textureReason": "META['texture']",
-  "sharedTris": 914,
+  "sharedTris": 1050,
   "tags": [
     "terrain",
     "cliff",
@@ -23,9 +23,7 @@
     "candy",
     "crystal",
     "storm",
-    "crystal_b",
-    "hub",
-    "storm_c"
+    "crystal_b"
   ],
   "voxelSize": 1.0,
   "voxels": [
@@ -51,17 +49,18 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 914,
+  "tris": 1050,
   "budget": 2000,
   "overBudget": false,
-  "voxelCount": 9009,
+  "voxelCount": 9114,
   "roles": [
+    "cliff",
+    "cliff.dark",
+    "cliff.light",
     "grass",
     "leaf.shade",
-    "rock.dark",
     "soil",
-    "stone",
-    "stone.light"
+    "stone"
   ],
   "atlas": {
     "width": 1024,
@@ -73,7 +72,7 @@
       "name": "T_Rock_CornerOut_H24_A",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 914,
+      "tris": 1050,
       "transparency": 0.0,
       "role": null,
       "size": [
@@ -92,8 +91,8 @@
   "collision": [],
   "collisionMode": "none",
   "collisionLimit": 12,
-  "geometryHash": "2d5b74e123474e7f",
-  "glbHash": "254048e9bb44361c",
+  "geometryHash": "dc74ff9ec91f55ec",
+  "glbHash": "3b10ee28c03ddc21",
   "textureHash": {},
   "spec": {},
   "sockets": null,

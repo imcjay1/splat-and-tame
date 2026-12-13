@@ -71,8 +71,8 @@
     "water"
   ],
   "atlas": {
-    "width": 256,
-    "height": 256,
+    "width": 512,
+    "height": 512,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -142,19 +142,19 @@
   ],
   "collisionMode": "kit",
   "collisionLimit": 12,
-  "geometryHash": "570c4743026af467",
-  "glbHash": "ec3b0bc0aa38b877",
+  "geometryHash": "86448720b3c8b05d",
+  "glbHash": "c3228d565792429b",
   "textureHash": {
-    "storm_a": "78b9fb5e2812a7ae",
-    "storm_ab": "8f6ff2dfecc65e71",
-    "storm_b": "f47096a4bf1bd497",
-    "storm_bb": "004f24e9846bad4c",
-    "storm_c": "059a2e4783948709",
-    "storm_cb": "068c11c3d39a71b1",
-    "storm_d": "129d2f014d1c1880",
-    "storm_db": "5158fafd031f1c81",
-    "storm_e": "92a3d90de7199dd9",
-    "storm_eb": "5efbbac0e910847f"
+    "storm_a": "3f7e3b9841196101",
+    "storm_ab": "cb1c45524cee5a6f",
+    "storm_b": "1dab50624cec0988",
+    "storm_bb": "e33ed931df5f6420",
+    "storm_c": "48644b7b90b08d92",
+    "storm_cb": "0135bd2c2742d033",
+    "storm_d": "6ae4619d1d8d3b60",
+    "storm_db": "c82141e7968e0537",
+    "storm_e": "34e5a859c3fe657d",
+    "storm_eb": "cd798f87b80c650e"
   },
   "spec": {},
   "sockets": null,
@@ -173,8 +173,8 @@
   },
   "timings": {
     "build": 0.002,
-    "mesh": 0.005,
-    "bake": 0.061,
-    "render": 0.072
+    "mesh": 0.006,
+    "bake": 0.276,
+    "render": 0.257
   }
 }

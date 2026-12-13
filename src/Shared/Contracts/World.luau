@@ -86,10 +86,17 @@ World.Tags = {
 	GliderPad = "GliderPad", -- attributes StageId, To (StageId it glides to)
 	Summit = "Summit", -- Part on each island summit, attribute Badge (badge key)
 	IslandFarLod = "IslandFarLod", -- Model ReplicatedStorage.WorldLod.<IslandId> (was Islands.<IslandId>.FarLod until 13 Dec 2026), attribute IslandId; the client shows a clone only beyond the hide distance and hides the island's Stages, Landmark and Shell massif cells and chunks locally meanwhile; Shell.Rim and Shell.Underside (Persistent, the island's outside) stay drawn (13 Dec 2026)
+	Board = "Board", -- Part: a world sign plate painted by Shared/Boards/BoardPainter (attributes BoardKind "portal"|"stage"|"plot", Key)
 	Leaderboard = "Leaderboard", -- Hub model, attribute Board (e.g. "HighestStage")
 	FlockRing = "FlockRing", -- Hub Part, attribute Radius: Golden Flock gathering ring at home
 	AlphaSpot = "AlphaSpot", -- Part, attribute StageId: where a stage Alpha appears
 	FlockNest = "FlockNest", -- Part, attribute StageId: Golden Flock gathering point
+	-- pass 4
+	FusionForge = "FusionForge", -- Hub Model: opens the Pets panel on the Fuse tab (locked until feature Fusion)
+	SkillShrine = "SkillShrine", -- Hub Model: opens the stat tree (locked until feature StatTree)
+	FeatureLock = "FeatureLock", -- any Model or Part with attribute FeatureId: the client draws the padlock and "Reach X to unlock" while that Config.Unlocks feature is locked
+	OnboardingTarget = "OnboardingTarget", -- Part with attribute GuideKey ("Bridge", "Stand:FireRate", "Gate:Meadow_02"...): where the guide beam ends
+	FollowerPet = "FollowerPet", -- client-side pet follower Models (never replicated): VFX and attack lunges find them by this tag
 }
 
 -- Attributes on live creature Models (server sets, client reads; never trusted from the client)
@@ -104,7 +111,12 @@ World.CreatureAttributes = {
 	ReservedFor = "ReservedFor", -- integer userId; 0 = anyone may tag (first-tame and Lucky Lure spawns are reserved)
 	Fleeing = "Fleeing", -- boolean, server sets while the creature is in its flee state (client flee cry, FX)
 	StageId = "StageId", -- string, the stage it spawned on (income scale and toughness come from it)
-	Alpha = "Alpha", -- boolean, a stage Alpha (reserved, x1.6 scale, x3 hits)
+	Alpha = "Alpha", -- boolean, a stage Alpha (reserved, x1.6 scale, hp x Config.Combat.alpha.hpMultiplier)
+	-- pass 4
+	MaxHp = "MaxHp", -- number: full bar in hp units (hits at damage 1; Config.Combat.hp); Paint stays the 0..1 fraction
+	EvasionTier = "EvasionTier", -- integer 0..Config.Combat.evasion.maxTier
+	Evade = "Evade", -- string "None" | the current evasion move (dash, burst): client FX, written only on change
+	DodgeAt = "DodgeAt", -- number: workspace:GetServerTimeNow() of the last dodge (client plays the puff once per change)
 }
 
 -- Player attributes (server sets on the Player instance, for quick reads by any script)
@@ -118,8 +130,15 @@ World.PlayerAttributes = {
 	GlideDuration = "GlideDuration", -- number seconds
 	GlideFrom = "GlideFrom", -- Vector3
 	GlideTo = "GlideTo", -- Vector3
-	EquippedPets = "EquippedPets", -- string "creatureId:rarity:finish:level;..." (max 7 entries), for follow rendering
+	EquippedPets = "EquippedPets", -- string "creatureId:rarity:finish:level;..." (max 7 entries), for follow rendering. Pass 4: an optional 5th and 6th field, ":star:uid" (old readers ignore them)
+	-- pass 4
+	Level = "Level", -- integer, PlayerData.level (overhead tag, leaderboards)
+	TeamPower = "TeamPower", -- integer, summed power of the equipped pets
 }
+-- Feature locks (ui/motion4 Locks): the server sets one player attribute per Config.Unlocks feature, named
+-- UnlockAttributePrefix .. featureId, to true (open) or the requirement text Logic/Design4.unlockAttribute builds
+-- ("Stage:Meadow_08", "Level:3", "Tames:1"). Set them all before DataReady so no lock flickers on join.
+World.UnlockAttributePrefix = "Unlock_"
 
 -- Attributes on kit pieces placed by BuildStages (tag KitPiece)
 World.KitAttributes = {

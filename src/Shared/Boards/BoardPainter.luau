@@ -1,0 +1,229 @@
+--!strict
+-- Draws the world boards: hub plot signs, portal name plates and stage gate signs. Roblox runtime, works on the server
+-- at play time and in Edit mode (from the command bar: require(game.ReplicatedStorage.Shared.Boards.BoardPainter).scan()).
+-- The words come from Logic/BoardText (pure, tested). Every plate is an invisible Part tagged "Board" with one SurfaceGui
+-- called BoardGui, so painting twice replaces the first drawing instead of stacking.
+
+local CollectionService = game:GetService("CollectionService")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+
+local Shared = ReplicatedStorage:WaitForChild("Shared")
+local World = require(Shared:WaitForChild("Contracts"):WaitForChild("World")) :: any
+local Config = require(Shared:WaitForChild("Config")) :: any
+local BoardText = require(Shared:WaitForChild("Logic"):WaitForChild("BoardText"))
+
+local BoardPainter = {}
+
+local PIXELS_PER_STUD = 60
+local BRIGHTNESS = 1.6 -- the panel is dark, so it is lifted; LightInfluence stays low so night does not dim the text
+local GUI_NAME = "BoardGui"
+local FONT_HEAVY = Enum.Font.FredokaOne
+
+local ctx: BoardText.Ctx = {
+	islandName = function(id: string): string?
+		local isl = Config.IslandById[id]
+		return if isl then isl.displayName else nil
+	end,
+	upgradeName = function(id: string): string?
+		local u = Config.UpgradeById[id]
+		return if u then u.displayName else nil
+	end,
+}
+BoardPainter.ctx = ctx
+
+local function rgb(hex: number): Color3
+	return Color3.fromRGB(bit32.rshift(hex, 16) % 256, bit32.rshift(hex, 8) % 256, hex % 256)
+end
+
+local function label(parent: Instance, name: string, text: string, colour: number, font: Enum.Font, pos: UDim2, size: UDim2): TextLabel
+	local l = Instance.new("TextLabel")
+	l.Name = name
+	l.BackgroundTransparency = 1
+	l.Position = pos
+	l.Size = size
+	l.Font = font
+	l.Text = text
+	l.TextColor3 = rgb(colour)
+	l.TextScaled = true
+	l.TextStrokeColor3 = Color3.new(0, 0, 0)
+	l.TextStrokeTransparency = 0.55
+	l.TextXAlignment = Enum.TextXAlignment.Center
+	l.Parent = parent
+	return l
+end
+
+-- A fresh BoardGui on `part` with a dark rounded panel, an accent border and a content Frame inset by the border.
+local function newGui(part: BasePart, islandId: string?): Frame
+	local old = part:FindFirstChild(GUI_NAME)
+	if old then
+		old:Destroy()
+	end
+	local pal = BoardText.palette(islandId)
+	local gui = Instance.new("SurfaceGui")
+	gui.Name = GUI_NAME
+	gui.Face = Enum.NormalId.Front
+	gui.SizingMode = Enum.SurfaceGuiSizingMode.PixelsPerStud
+	gui.PixelsPerStud = PIXELS_PER_STUD
+	gui.LightInfluence = 0.05
+	gui.Brightness = BRIGHTNESS
+	gui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
+	gui.AlwaysOnTop = false
+	gui.MaxDistance = 220
+	gui.ClipsDescendants = true
+	gui.Parent = part
+
+	local panel = Instance.new("Frame")
+	panel.Name = "Panel"
+	panel.Size = UDim2.fromScale(1, 1)
+	panel.BackgroundColor3 = rgb(pal.panel)
+	panel.BorderSizePixel = 0
+	panel.Parent = gui
+	local corner = Instance.new("UICorner")
+	corner.CornerRadius = UDim.new(0, 10)
+	corner.Parent = panel
+	local stroke = Instance.new("UIStroke")
+	stroke.Color = rgb(pal.accent)
+	stroke.Thickness = 4
+	stroke.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+	stroke.Parent = panel
+	local pad = Instance.new("UIPadding")
+	pad.PaddingLeft = UDim.new(0.04, 0)
+	pad.PaddingRight = UDim.new(0.04, 0)
+	pad.PaddingTop = UDim.new(0.08, 0)
+	pad.PaddingBottom = UDim.new(0.08, 0)
+	pad.Parent = panel
+	return panel
+end
+
+-- The plate Part for a socket on `pivot` (CFrame of the piece), made once and reused. A hair proud of the art.
+local function plateFor(parent: Instance, name: string, pivot: CFrame, socket: { size: { number }, centre: { number } }, kind: string, key: string): Part
+	local part = parent:FindFirstChild(name)
+	if not part or not part:IsA("Part") then
+		local p = Instance.new("Part")
+		p.Name = name
+		p.Anchored = true
+		p.CanCollide = false
+		p.CanQuery = false
+		p.CanTouch = false
+		p.CastShadow = false
+		p.Transparency = 1
+		p.Size = Vector3.new(socket.size[1], socket.size[2], 0.2)
+		p.CFrame = pivot * CFrame.new(socket.centre[1], socket.centre[2], socket.centre[3] + 0.05)
+		p.Parent = parent
+		CollectionService:AddTag(p, World.Tags.Board)
+		part = p
+	end
+	part:SetAttribute("BoardKind", kind)
+	part:SetAttribute("Key", key)
+	return part :: Part
+end
+
+-- Portal: the island's display name, big, with the island accent under it.
+function BoardPainter.paintPortal(model: Model, islandId: string): Part?
+	local isl = Config.IslandById[islandId]
+	if not isl then
+		return nil
+	end
+	local part = plateFor(model, "NamePlate", model:GetPivot(), BoardText.SOCKETS.portal, "portal", islandId)
+	local panel = newGui(part, islandId)
+	local pal = BoardText.palette(islandId)
+	label(panel, "Name", isl.displayName, pal.text, FONT_HEAVY, UDim2.fromScale(0, 0), UDim2.fromScale(1, 1))
+	return part
+end
+
+-- Stage sign: "Stage N", the stage name, and what it needs if gated. `sign` is the Gate's existing Sign part (or nil,
+-- then a plate is made on the gate model's pivot).
+function BoardPainter.paintStage(gate: Model, stageId: string, sign: BasePart?): BasePart?
+	local stage = nil
+	for _, s in Config.Stages do
+		if s.id == stageId then
+			stage = s
+			break
+		end
+	end
+	if not stage then
+		return nil
+	end
+	local part = sign or plateFor(gate, "Sign", gate:GetPivot(), BoardText.SOCKETS.stage, "stage", stageId)
+	part:SetAttribute("BoardKind", "stage")
+	part:SetAttribute("Key", stageId)
+	if not CollectionService:HasTag(part, World.Tags.Board) then
+		CollectionService:AddTag(part, World.Tags.Board)
+	end
+	local info = BoardText.stageSign(stage, ctx)
+	local panel = newGui(part, stage.island)
+	local pal = BoardText.palette(stage.island)
+	label(panel, "Heading", info.heading, pal.accent, FONT_HEAVY, UDim2.fromScale(0, 0), UDim2.fromScale(1, 0.22))
+	label(panel, "Name", info.name, pal.text, FONT_HEAVY, UDim2.fromScale(0, 0.24), UDim2.fromScale(1, if info.gated then 0.4 else 0.6))
+	if info.gated then
+		label(panel, "Needs", BoardText.needsLine(info.reqs), pal.accent, Enum.Font.GothamBold, UDim2.fromScale(0, 0.68), UDim2.fromScale(1, 0.3))
+	end
+	return part
+end
+
+-- Plot sign: the owner's name, or "Plot N - Free". Cheap to call again when ownership changes.
+function BoardPainter.paintPlot(piece: Model, plotIndex: number, owner: string?): Part
+	local part = plateFor(piece, "PlotSign", piece:GetPivot(), BoardText.SOCKETS.plot, "plot", tostring(plotIndex))
+	local panel = part:FindFirstChild(GUI_NAME) and (part :: any)[GUI_NAME]:FindFirstChild("Panel")
+	local text = BoardText.plotLabel(plotIndex, owner)
+	if panel then
+		local l = panel:FindFirstChild("Name")
+		if l and l:IsA("TextLabel") then
+			l.Text = text
+			return part
+		end
+	end
+	local p = newGui(part, nil)
+	label(p, "Name", text, BoardText.palette(nil).text, FONT_HEAVY, UDim2.fromScale(0, 0), UDim2.fromScale(1, 1))
+	return part
+end
+
+local function plotIndexOf(inst: Instance): number?
+	local cur: Instance? = inst
+	while cur do
+		local n = cur:GetAttribute(World.PlayerAttributes.PlotIndex)
+		if type(n) == "number" then
+			return n
+		end
+		cur = cur.Parent
+	end
+	return nil
+end
+BoardPainter.plotIndexOf = plotIndexOf
+
+-- Paint every board under `root` once (default Workspace). For Edit mode and for tests of the whole map: plots read
+-- as free. At play time BoardService does this and keeps the plot owners live.
+function BoardPainter.scan(root: Instance?): number
+	local n = 0
+	for _, inst in (root or workspace):GetDescendants() do
+		if inst:IsA("Model") then
+			local kitId = inst:GetAttribute("KitId")
+			local kind = BoardText.kindOf(if type(kitId) == "string" then kitId else nil)
+			if kind == "portal" then
+				local island = BoardText.portalIsland(kitId :: string)
+				local holder = inst.Parent
+				if island and holder and holder:IsA("Model") then
+					BoardPainter.paintPortal(holder, island)
+					n += 1
+				end
+			elseif kind == "plot" then
+				local idx = plotIndexOf(inst)
+				if idx then
+					BoardPainter.paintPlot(inst, idx, nil)
+					n += 1
+				end
+			end
+		end
+	end
+	for _, gate in CollectionService:GetTagged(World.Tags.StageGate) do
+		local stageId = gate:GetAttribute(World.StageAttributes.StageId)
+		if gate:IsA("Model") and type(stageId) == "string" and (not root or gate:IsDescendantOf(root)) then
+			local sign = gate:FindFirstChild(World.StageParts.GateSign)
+			BoardPainter.paintStage(gate, stageId, if sign and sign:IsA("BasePart") then sign else nil)
+			n += 1
+		end
+	end
+	return n
+end
+
+return BoardPainter

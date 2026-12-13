@@ -9,7 +9,7 @@
   "tier": "T",
   "texture": "shared",
   "textureReason": "META['texture']",
-  "sharedTris": 2548,
+  "sharedTris": 2716,
   "tags": [
     "terrain",
     "underside",
@@ -54,16 +54,14 @@
   "closedSides": [
     "+y"
   ],
-  "tris": 2548,
+  "tris": 2716,
   "budget": 7500,
   "overBudget": false,
   "voxelCount": 1973170,
   "roles": [
-    "grass.shade",
-    "rock",
-    "rock.dark",
-    "rock.dark.dark",
-    "rock.shade"
+    "cliff.dark",
+    "cliff.dark.dark",
+    "cliff.shade"
   ],
   "atlas": {
     "width": 1024,
@@ -75,7 +73,7 @@
       "name": "T_Rock_Core_Centre_C",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 2548,
+      "tris": 2716,
       "transparency": 0.0,
       "role": null,
       "size": [
@@ -94,8 +92,8 @@
   "collision": [],
   "collisionMode": "none",
   "collisionLimit": 12,
-  "geometryHash": "68ab78c385f152b9",
-  "glbHash": "8c3f388cf5e2c829",
+  "geometryHash": "e0f35a3676836045",
+  "glbHash": "8445ad04a95be7a1",
   "textureHash": {},
   "spec": {},
   "sockets": null,
@@ -103,8 +101,8 @@
     "glb": "assets/kit/meshes/T_Rock_Core_Centre_C.glb"
   },
   "timings": {
-    "build": 0.106,
-    "mesh": 0.332,
+    "build": 0.733,
+    "mesh": 2.043,
     "bake": 0.0,
     "render": 0.0
   }

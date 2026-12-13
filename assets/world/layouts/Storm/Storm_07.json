@@ -20,7 +20,7 @@
     -4.0,
     -48.0
    ],
-   "yaw": 180,
+   "yaw": 90,
    "solid": false,
    "class": "ground"
   },
@@ -31,7 +31,7 @@
     -4.0,
     -16.0
    ],
-   "yaw": 180,
+   "yaw": 0,
    "solid": false,
    "class": "ground"
   },
@@ -42,17 +42,6 @@
     0.0,
     48.0
    ],
-   "yaw": 0,
-   "solid": false,
-   "class": "ground"
-  },
-  {
-   "kit": "St_CloudFloor_32_A",
-   "p": [
-    -16.0,
-    -4.0,
-    -48.0
-   ],
    "yaw": 180,
    "solid": false,
    "class": "ground"
@@ -62,6 +51,17 @@
    "p": [
     -16.0,
     -4.0,
+    -48.0
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "ground"
+  },
+  {
+   "kit": "St_CloudFloor_32_A",
+   "p": [
+    -16.0,
+    -4.0,
     -16.0
    ],
    "yaw": 180,
@@ -74,85 +74,85 @@
     16.0,
     -4.0,
     -48.0
-   ],
-   "yaw": 0,
-   "solid": false,
-   "class": "ground"
-  },
-  {
-   "kit": "St_CloudFloor_32_A",
-   "p": [
-    16.0,
-    -4.0,
-    -16.0
-   ],
-   "yaw": 180,
-   "solid": false,
-   "class": "ground"
-  },
-  {
-   "kit": "St_CloudFloor_32_A",
-   "p": [
-    16.0,
-    -4.0,
-    16.0
-   ],
-   "yaw": 0,
-   "solid": false,
-   "class": "ground"
-  },
-  {
-   "kit": "St_CloudFloor_32_A",
-   "p": [
-    16.0,
-    -4.0,
-    48.0
-   ],
-   "yaw": 270,
-   "solid": false,
-   "class": "ground"
-  },
-  {
-   "kit": "St_CloudFloor_32_A",
-   "p": [
-    48.0,
-    -4.0,
-    -48.0
-   ],
-   "yaw": 180,
-   "solid": false,
-   "class": "ground"
-  },
-  {
-   "kit": "St_CloudFloor_32_A",
-   "p": [
-    48.0,
-    -4.0,
-    -16.0
-   ],
-   "yaw": 270,
-   "solid": false,
-   "class": "ground"
-  },
-  {
-   "kit": "St_CloudFloor_32_A",
-   "p": [
-    48.0,
-    -4.0,
-    16.0
-   ],
-   "yaw": 270,
-   "solid": false,
-   "class": "ground"
-  },
-  {
-   "kit": "St_CloudFloor_32_A",
-   "p": [
-    48.0,
-    -4.0,
-    48.0
    ],
    "yaw": 90,
+   "solid": false,
+   "class": "ground"
+  },
+  {
+   "kit": "St_CloudFloor_32_A",
+   "p": [
+    16.0,
+    -4.0,
+    -16.0
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "ground"
+  },
+  {
+   "kit": "St_CloudFloor_32_A",
+   "p": [
+    16.0,
+    -4.0,
+    16.0
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "ground"
+  },
+  {
+   "kit": "St_CloudFloor_32_A",
+   "p": [
+    16.0,
+    -4.0,
+    48.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "ground"
+  },
+  {
+   "kit": "St_CloudFloor_32_A",
+   "p": [
+    48.0,
+    -4.0,
+    -48.0
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "ground"
+  },
+  {
+   "kit": "St_CloudFloor_32_A",
+   "p": [
+    48.0,
+    -4.0,
+    -16.0
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "ground"
+  },
+  {
+   "kit": "St_CloudFloor_32_A",
+   "p": [
+    48.0,
+    -4.0,
+    16.0
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "ground"
+  },
+  {
+   "kit": "St_CloudFloor_32_A",
+   "p": [
+    48.0,
+    -4.0,
+    48.0
+   ],
+   "yaw": 0,
    "solid": false,
    "class": "ground"
   },
@@ -168,9 +168,31 @@
    "class": "ground"
   },
   {
-   "kit": "St_CloudFloor_16_A",
+   "kit": "St_CloudFloor_16_C",
    "p": [
     -56.0,
+    0.0,
+    24.0
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "ground"
+  },
+  {
+   "kit": "St_CloudFloor_16_A",
+   "p": [
+    -40.0,
+    -4.0,
+    8.0
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "ground"
+  },
+  {
+   "kit": "St_CloudFloor_16_A",
+   "p": [
+    -40.0,
     0.0,
     24.0
    ],
@@ -181,9 +203,20 @@
   {
    "kit": "St_CloudFloor_16_A",
    "p": [
-    -40.0,
+    -24.0,
     -4.0,
     8.0
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "ground"
+  },
+  {
+   "kit": "St_CloudFloor_16_A",
+   "p": [
+    -24.0,
+    0.0,
+    24.0
    ],
    "yaw": 270,
    "solid": false,
@@ -192,44 +225,11 @@
   {
    "kit": "St_CloudFloor_16_A",
    "p": [
-    -40.0,
-    0.0,
-    24.0
-   ],
-   "yaw": 90,
-   "solid": false,
-   "class": "ground"
-  },
-  {
-   "kit": "St_CloudFloor_16_A",
-   "p": [
-    -24.0,
-    -4.0,
-    8.0
-   ],
-   "yaw": 180,
-   "solid": false,
-   "class": "ground"
-  },
-  {
-   "kit": "St_CloudFloor_16_A",
-   "p": [
-    -24.0,
-    0.0,
-    24.0
-   ],
-   "yaw": 90,
-   "solid": false,
-   "class": "ground"
-  },
-  {
-   "kit": "St_CloudFloor_16_A",
-   "p": [
     -24.0,
     0.0,
     40.0
    ],
-   "yaw": 90,
+   "yaw": 0,
    "solid": false,
    "class": "ground"
   },
@@ -240,12 +240,12 @@
     0.0,
     56.0
    ],
-   "yaw": 90,
+   "yaw": 270,
    "solid": false,
    "class": "ground"
   },
   {
-   "kit": "St_CloudFloor_16_C",
+   "kit": "St_CloudFloor_16_A",
    "p": [
     -8.0,
     -4.0,
@@ -262,18 +262,18 @@
     -4.0,
     24.0
    ],
-   "yaw": 180,
+   "yaw": 90,
    "solid": false,
    "class": "ground"
   },
   {
-   "kit": "St_CloudFloor_16_C",
+   "kit": "St_CloudFloor_16_A",
    "p": [
     -8.0,
     -4.0,
     40.0
    ],
-   "yaw": 90,
+   "yaw": 270,
    "solid": false,
    "class": "ground"
   },
@@ -284,7 +284,7 @@
     -4.0,
     56.0
    ],
-   "yaw": 180,
+   "yaw": 270,
    "solid": false,
    "class": "ground"
   },
@@ -606,19 +606,14 @@
   {
    "kit": "T_Rock_LipOut_A",
    "p": [
-    -59.95,
+    -60.0,
     -1.0,
-    20.05
+    20.0
    ],
    "yaw": 0,
    "solid": false,
    "class": "border",
-   "riser": true,
-   "nudge": [
-    0.05,
-    0.0,
-    0.05
-   ]
+   "riser": true
   },
   {
    "kit": "T_Rock_Cliff_32_H8_A",
@@ -636,50 +631,35 @@
    "kit": "T_Rock_Lip_32_A",
    "p": [
     -63.0,
-    -1.05,
+    -1.0,
     48.0
    ],
    "yaw": 90,
    "solid": false,
    "class": "border",
-   "riser": true,
-   "nudge": [
-    0.0,
-    -0.05,
-    0.0
-   ]
+   "riser": true
   },
   {
    "kit": "T_Path_Straight_A",
    "p": [
     0.0,
-    0.05,
+    0.0,
     48.0
    ],
    "yaw": 0,
    "solid": false,
-   "class": "path",
-   "nudge": [
-    0.0,
-    0.05,
-    0.0
-   ]
+   "class": "path"
   },
   {
    "kit": "T_Path_Straight_A",
    "p": [
-    0.05,
-    0.05,
+    0.0,
+    0.0,
     32.0
    ],
    "yaw": 0,
    "solid": false,
-   "class": "path",
-   "nudge": [
-    0.05,
-    0.05,
-    0.0
-   ]
+   "class": "path"
   },
   {
    "kit": "T_Path_Straight_A",

@@ -1,0 +1,113 @@
+{
+  "name": "T_Rock_Bastion_H32_A",
+  "kitId": "T_Rock_Bastion_H32_A",
+  "def": "tools/voxel/defs/terrain/exterior/T_Rock_Bastion_H32.py",
+  "variant": "A",
+  "group": "terrain",
+  "category": "cliff",
+  "example": false,
+  "tier": "T",
+  "texture": "shared",
+  "textureReason": "META['texture']",
+  "sharedTris": 1258,
+  "tags": [
+    "terrain",
+    "cliff",
+    "exterior",
+    "corner",
+    "floating"
+  ],
+  "solid": false,
+  "island": "any",
+  "palettes": [
+    "meadow",
+    "candy",
+    "crystal",
+    "storm",
+    "candy_b",
+    "candy_c",
+    "hub",
+    "meadow_a",
+    "storm_c"
+  ],
+  "voxelSize": 1.0,
+  "voxels": [
+    84,
+    52,
+    84
+  ],
+  "span": 84,
+  "footprintStuds": [
+    84.0,
+    52.0,
+    84.0
+  ],
+  "meshSizeStuds": [
+    84.0,
+    52.0,
+    80.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -26.0,
+    -2.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 1258,
+  "budget": 5200,
+  "overBudget": false,
+  "voxelCount": 92229,
+  "roles": [
+    "cliff",
+    "cliff.light",
+    "cliff.shade",
+    "grass",
+    "leaf.shade",
+    "soil",
+    "stone"
+  ],
+  "atlas": {
+    "width": 1024,
+    "height": 1024,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "T_Rock_Bastion_H32_A",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 1258,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        84.0,
+        52.0,
+        80.0
+      ],
+      "centre": [
+        0.0,
+        26.0,
+        2.0
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [],
+  "collisionMode": "none",
+  "collisionLimit": 12,
+  "geometryHash": "e7e37ad853de8430",
+  "glbHash": "14091638da9164a6",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/T_Rock_Bastion_H32_A.glb"
+  },
+  "timings": {
+    "build": 0.015,
+    "mesh": 0.03,
+    "bake": 0.0,
+    "render": 0.0
+  }
+}

@@ -1,0 +1,133 @@
+{
+  "version": 1,
+  "date": "2026-12-13",
+  "note": "Runtime spec for Shiny and Gold pet variants (pass 4). Applies to every species: the 42 pass-4 pets, the 8 originals and the 36 live species. Prose and order of preference in PASS4_VARIANTS.md. Colours are hex RGB; times are seconds; sizes are studs at the pet's final scale.",
+  "variants": {
+    "Shiny": {
+      "texture": {
+        "preferred": "<Id>_Shiny.png (baked: hue rotated +0.42 turn, saturation x1.15 with a 0.18 floor, value x1.06; navy eyes and white glints kept)",
+        "fallbackNoUpload": "Keep the Base TextureID and add a Highlight to the pet model: FillColor from shinyTint (by island), FillTransparency 0.72, OutlineColor FFFFFF, OutlineTransparency 0.55, DepthMode Occluded."
+      },
+      "shinyTint": {
+        "Meadow": "9AF0FF",
+        "Candy": "B8A6FF",
+        "Crystal": "FFB8E8",
+        "Storm": "FFD6F0",
+        "Hub": "9AF0FF"
+      },
+      "neonParts": "Add-on parts whose Material is Neon (trim, shards, halo, crown, paint dab) take the hue-rotated colour: rotate their Color3 hue by +0.42 at spawn.",
+      "glow": {
+        "PointLight": {
+          "Color": "FFFFFF",
+          "Brightness": 0.6,
+          "Range": 7,
+          "Shadows": false
+        }
+      },
+      "sparkle": {
+        "ParticleEmitter": {
+          "attachTo": "Attachment 'VariantFX' at the pet's bounding-box centre, raised 25% of its height",
+          "Texture": "rbxasset://textures/particles/sparkles_main.dds",
+          "Color": [
+            "FFFFFF",
+            "BFF6FF"
+          ],
+          "LightEmission": 1,
+          "Size": [
+            [
+              0,
+              0
+            ],
+            [
+              0.15,
+              0.35
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          "Lifetime": [
+            0.6,
+            1.0
+          ],
+          "Rate": 6,
+          "Speed": [
+            0.4,
+            0.8
+          ],
+          "SpreadAngle": [
+            180,
+            180
+          ],
+          "Shape": "Box sized to the pet bounding box",
+          "lowEffectsRate": 2,
+          "phoneRate": 4
+        }
+      },
+      "pulse": "Every 3.5 s tween the PointLight Brightness 0.6 to 1.2 and back over 0.5 s (one tween per pet, paused when the pet is off screen or farther than Pets.renderRadius).",
+      "label": "Shiny"
+    },
+    "Gold": {
+      "texture": {
+        "preferred": "<Id>_Gold.png (baked: luminance mapped onto a 5-stop gold ramp 5A3A0C, A8701A, E6AE2E, FFD86A, FFF4C4, so per-voxel jitter and the pack's baked shading become metal shading; navy eyes and glints kept)",
+        "materialWithTexture": "SmoothPlastic MeshParts with the gold atlas; Reflectance 0.15 on every MeshPart for a slight sky reflection.",
+        "fallbackNoUpload": "Clear TextureID on every MeshPart, set Color E6AE2E and Material Metal (Foil on Hub display stands). Loses the per-voxel jitter; use only until the gold atlases are uploaded."
+      },
+      "neonParts": "Neon add-on parts become Color FFD86A Material Neon; non-Neon add-ons become E6AE2E Metal.",
+      "shine": {
+        "ParticleEmitter": {
+          "attachTo": "Attachment 'VariantFX' as for Shiny",
+          "Texture": "rbxasset://textures/particles/sparkles_main.dds",
+          "Color": [
+            "FFF4C4",
+            "FFD86A"
+          ],
+          "LightEmission": 0.8,
+          "Size": [
+            [
+              0,
+              0
+            ],
+            [
+              0.2,
+              0.45
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          "Lifetime": [
+            0.4,
+            0.7
+          ],
+          "Rate": 3,
+          "Speed": [
+            0,
+            0.2
+          ],
+          "Shape": "Box sized to the pet bounding box",
+          "lowEffectsRate": 1,
+          "phoneRate": 2
+        },
+        "sweep": "Every 4 s a glint sweeps over the pet: a thin Neon part (0.15 x height x 0.15 studs, Color FFFFFF, Transparency 0.35) tweened across the bounding box front in 0.35 s, then hidden. Skip when lowEffects is on."
+      },
+      "glow": {
+        "PointLight": {
+          "Color": "FFD86A",
+          "Brightness": 0.8,
+          "Range": 8,
+          "Shadows": false
+        }
+      },
+      "label": "Gold"
+    }
+  },
+  "budget": {
+    "perVariantInstances": "1 Attachment, 1 ParticleEmitter, 1 PointLight (+1 sweep part for Gold, +1 Highlight for the Shiny fallback)",
+    "highlightLimit": "Roblox renders at most 31 Highlights at once: use the Shiny fallback only for equipped pets, never for pen creatures.",
+    "particleCap": "Count variant emitters inside the client's shared particle cap; lowEffects uses lowEffectsRate."
+  },
+  "naming": "Player-facing names 'Shiny <Name>' and 'Gold <Name>' (Cameron, 13 Dec 2026, overrides the earlier finish-name rule). Suggestion for design/pass4: variants stack with Finishes (the finish FX layer over the variant FX); final rules are the design director's."
+}

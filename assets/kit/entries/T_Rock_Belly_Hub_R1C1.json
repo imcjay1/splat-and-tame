@@ -57,7 +57,6 @@
     "rock.dark",
     "rock.dark.dark",
     "rock.shade",
-    "soil.shade",
     "stone.dark"
   ],
   "atlas": {
@@ -89,8 +88,8 @@
   "collision": [],
   "collisionMode": "none",
   "collisionLimit": 12,
-  "geometryHash": "4c4e90afaaf424bf",
-  "glbHash": "127b025814cd2dde",
+  "geometryHash": "b151f3cf20a162b6",
+  "glbHash": "fd6b200e9ab2da48",
   "textureHash": {},
   "spec": {},
   "sockets": null,
@@ -98,9 +97,9 @@
     "glb": "assets/kit/meshes/T_Rock_Belly_Hub_R1C1.glb"
   },
   "timings": {
-    "build": 1.115,
-    "mesh": 1.89,
-    "bake": 0.001,
+    "build": 0.154,
+    "mesh": 0.271,
+    "bake": 0.0,
     "render": 0.0
   }
 }

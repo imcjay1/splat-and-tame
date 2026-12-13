@@ -9,7 +9,7 @@
   "tier": "T",
   "texture": "shared",
   "textureReason": "META['texture']",
-  "sharedTris": 3144,
+  "sharedTris": 3084,
   "tags": [
     "terrain",
     "underside",
@@ -26,6 +26,7 @@
     "storm",
     "candy_e",
     "crystal_b",
+    "hub",
     "meadow_a"
   ],
   "voxelSize": 1.0,
@@ -54,14 +55,13 @@
   "closedSides": [
     "+y"
   ],
-  "tris": 3144,
+  "tris": 3084,
   "budget": 6000,
   "overBudget": false,
   "voxelCount": 231660,
   "roles": [
-    "rock.dark",
-    "rock.dark.dark",
-    "rock.shade"
+    "cliff.dark",
+    "cliff.dark.dark"
   ],
   "atlas": {
     "width": 1024,
@@ -73,7 +73,7 @@
       "name": "T_Rock_Mass_M_C",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 3144,
+      "tris": 3084,
       "transparency": 0.0,
       "role": null,
       "size": [
@@ -92,8 +92,8 @@
   "collision": [],
   "collisionMode": "none",
   "collisionLimit": 12,
-  "geometryHash": "6bfe162aedf9b823",
-  "glbHash": "15ae6ca71ba76cbf",
+  "geometryHash": "059a7331c030dbb9",
+  "glbHash": "0a149e297841f5ed",
   "textureHash": {},
   "spec": {},
   "sockets": null,
@@ -101,8 +101,8 @@
     "glb": "assets/kit/meshes/T_Rock_Mass_M_C.glb"
   },
   "timings": {
-    "build": 0.073,
-    "mesh": 0.061,
+    "build": 0.052,
+    "mesh": 0.057,
     "bake": 0.0,
     "render": 0.0
   }

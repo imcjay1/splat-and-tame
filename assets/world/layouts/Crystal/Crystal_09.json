@@ -44,7 +44,7 @@
     -4.0,
     -56.0
    ],
-   "yaw": 270,
+   "yaw": 180,
    "solid": false,
    "class": "ground"
   },
@@ -126,7 +126,7 @@
    "class": "ground"
   },
   {
-   "kit": "X_Ground_Frost_16_B",
+   "kit": "X_Ground_Cracked_16_A",
    "p": [
     -40.0,
     -4.0,
@@ -214,13 +214,13 @@
    "class": "ground"
   },
   {
-   "kit": "X_Ground_Frost_16_C",
+   "kit": "X_Ground_Ice_16_A",
    "p": [
     -24.0,
     -4.0,
     -56.0
    ],
-   "yaw": 0,
+   "yaw": 90,
    "solid": false,
    "class": "ground"
   },
@@ -298,192 +298,192 @@
     56.0
    ],
    "yaw": 0,
-   "solid": false,
-   "class": "ground"
-  },
-  {
-   "kit": "X_Ground_Frost_16_C",
-   "p": [
-    -8.0,
-    -4.0,
-    -56.0
-   ],
-   "yaw": 0,
-   "solid": false,
-   "class": "ground"
-  },
-  {
-   "kit": "X_IcePool_CornerA",
-   "p": [
-    -8.0,
-    -4.0,
-    -40.0
-   ],
-   "yaw": 0,
-   "solid": false,
-   "class": "ground",
-   "water": true
-  },
-  {
-   "kit": "X_IcePool_CornerA",
-   "p": [
-    -8.0,
-    -4.0,
-    -24.0
-   ],
-   "yaw": 90,
-   "solid": false,
-   "class": "ground",
-   "water": true
-  },
-  {
-   "kit": "X_Ground_Ice_16_C",
-   "p": [
-    -8.0,
-    -4.0,
-    -8.0
-   ],
-   "yaw": 90,
-   "solid": false,
-   "class": "ground"
-  },
-  {
-   "kit": "X_Ground_Ice_16_C",
-   "p": [
-    -8.0,
-    -4.0,
-    8.0
-   ],
-   "yaw": 270,
-   "solid": false,
-   "class": "ground"
-  },
-  {
-   "kit": "X_Ground_Ice_16_C",
-   "p": [
-    -8.0,
-    4.0,
-    24.0
-   ],
-   "yaw": 90,
-   "solid": false,
-   "class": "ground"
-  },
-  {
-   "kit": "X_Ground_Ice_16_C",
-   "p": [
-    -8.0,
-    4.0,
-    40.0
-   ],
-   "yaw": 270,
-   "solid": false,
-   "class": "ground"
-  },
-  {
-   "kit": "X_Ground_Ice_16_C",
-   "p": [
-    -8.0,
-    -4.0,
-    56.0
-   ],
-   "yaw": 90,
-   "solid": false,
-   "class": "ground"
-  },
-  {
-   "kit": "X_Ground_Frost_16_C",
-   "p": [
-    8.0,
-    -4.0,
-    -56.0
-   ],
-   "yaw": 0,
-   "solid": false,
-   "class": "ground"
-  },
-  {
-   "kit": "X_IcePool_EdgeA",
-   "p": [
-    8.0,
-    -4.0,
-    -40.0
-   ],
-   "yaw": 0,
-   "solid": false,
-   "class": "ground",
-   "water": true
-  },
-  {
-   "kit": "X_IcePool_EdgeA",
-   "p": [
-    8.0,
-    -4.0,
-    -24.0
-   ],
-   "yaw": 180,
-   "solid": false,
-   "class": "ground",
-   "water": true
-  },
-  {
-   "kit": "X_Ground_Ice_16_A",
-   "p": [
-    8.0,
-    -4.0,
-    -8.0
-   ],
-   "yaw": 180,
-   "solid": false,
-   "class": "ground"
-  },
-  {
-   "kit": "X_Ground_Ice_16_A",
-   "p": [
-    8.0,
-    -4.0,
-    8.0
-   ],
-   "yaw": 0,
-   "solid": false,
-   "class": "ground"
-  },
-  {
-   "kit": "X_Ground_Ice_16_A",
-   "p": [
-    8.0,
-    4.0,
-    24.0
-   ],
-   "yaw": 180,
-   "solid": false,
-   "class": "ground"
-  },
-  {
-   "kit": "X_Ground_Ice_16_A",
-   "p": [
-    8.0,
-    4.0,
-    40.0
-   ],
-   "yaw": 0,
-   "solid": false,
-   "class": "ground"
-  },
-  {
-   "kit": "X_Ground_Ice_16_A",
-   "p": [
-    8.0,
-    -4.0,
-    56.0
-   ],
-   "yaw": 180,
    "solid": false,
    "class": "ground"
   },
   {
    "kit": "X_Ground_Frost_16_A",
    "p": [
+    -8.0,
+    -4.0,
+    -56.0
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "ground"
+  },
+  {
+   "kit": "X_IcePool_CornerA",
+   "p": [
+    -8.0,
+    -4.0,
+    -40.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "ground",
+   "water": true
+  },
+  {
+   "kit": "X_IcePool_CornerA",
+   "p": [
+    -8.0,
+    -4.0,
+    -24.0
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "ground",
+   "water": true
+  },
+  {
+   "kit": "X_Ground_Ice_16_C",
+   "p": [
+    -8.0,
+    -4.0,
+    -8.0
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "ground"
+  },
+  {
+   "kit": "X_Ground_Ice_16_C",
+   "p": [
+    -8.0,
+    -4.0,
+    8.0
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "ground"
+  },
+  {
+   "kit": "X_Ground_Ice_16_C",
+   "p": [
+    -8.0,
+    4.0,
+    24.0
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "ground"
+  },
+  {
+   "kit": "X_Ground_Ice_16_C",
+   "p": [
+    -8.0,
+    4.0,
+    40.0
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "ground"
+  },
+  {
+   "kit": "X_Ground_Ice_16_C",
+   "p": [
+    -8.0,
+    -4.0,
+    56.0
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "ground"
+  },
+  {
+   "kit": "X_Ground_Frost_16_B",
+   "p": [
+    8.0,
+    -4.0,
+    -56.0
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "ground"
+  },
+  {
+   "kit": "X_IcePool_EdgeA",
+   "p": [
+    8.0,
+    -4.0,
+    -40.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "ground",
+   "water": true
+  },
+  {
+   "kit": "X_IcePool_EdgeA",
+   "p": [
+    8.0,
+    -4.0,
+    -24.0
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "ground",
+   "water": true
+  },
+  {
+   "kit": "X_Ground_Ice_16_A",
+   "p": [
+    8.0,
+    -4.0,
+    -8.0
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "ground"
+  },
+  {
+   "kit": "X_Ground_Ice_16_A",
+   "p": [
+    8.0,
+    -4.0,
+    8.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "ground"
+  },
+  {
+   "kit": "X_Ground_Ice_16_A",
+   "p": [
+    8.0,
+    4.0,
+    24.0
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "ground"
+  },
+  {
+   "kit": "X_Ground_Ice_16_A",
+   "p": [
+    8.0,
+    4.0,
+    40.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "ground"
+  },
+  {
+   "kit": "X_Ground_Ice_16_A",
+   "p": [
+    8.0,
+    -4.0,
+    56.0
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "ground"
+  },
+  {
+   "kit": "X_Ground_Cracked_16_A",
+   "p": [
     24.0,
     -4.0,
     -56.0
@@ -578,7 +578,7 @@
     -4.0,
     -56.0
    ],
-   "yaw": 0,
+   "yaw": 180,
    "solid": false,
    "class": "ground"
   },
@@ -660,13 +660,13 @@
    "class": "ground"
   },
   {
-   "kit": "X_Ground_Frost_16_C",
+   "kit": "X_Ground_Frost_16_B",
    "p": [
     56.0,
     -4.0,
     -56.0
    ],
-   "yaw": 270,
+   "yaw": 90,
    "solid": false,
    "class": "ground"
   },
@@ -1018,17 +1018,17 @@
   {
    "kit": "T_Rock_Cliff_64_H48_C",
    "p": [
-    -32.05,
+    -32.0,
     -3.95,
-    66.05
+    66.0
    ],
    "yaw": 0,
    "solid": false,
    "class": "border",
    "nudge": [
-    -0.05,
+    0.0,
     0.05,
-    0.05
+    0.0
    ]
   },
   {
@@ -1036,11 +1036,16 @@
    "p": [
     -32.0,
     44.0,
-    66.0
+    66.05
    ],
    "yaw": 0,
    "solid": false,
-   "class": "border"
+   "class": "border",
+   "nudge": [
+    0.0,
+    0.0,
+    0.05
+   ]
   },
   {
    "kit": "T_Rock_Cliff_64_H8_C",
@@ -1056,17 +1061,17 @@
   {
    "kit": "T_Rock_Lip_64_C",
    "p": [
-    -31.95,
+    -32.0,
     80.0,
-    65.0
+    65.05
    ],
    "yaw": 0,
    "solid": false,
    "class": "border",
    "nudge": [
-    0.05,
     0.0,
-    0.0
+    0.0,
+    0.05
    ]
   },
   {
@@ -1115,18 +1120,13 @@
   {
    "kit": "T_Rock_Lip_32_C",
    "p": [
-    15.95,
-    79.95,
-    65.05
+    16.0,
+    80.0,
+    65.0
    ],
    "yaw": 0,
    "solid": false,
-   "class": "border",
-   "nudge": [
-    -0.05,
-    -0.05,
-    0.05
-   ]
+   "class": "border"
   },
   {
    "kit": "T_Rock_Cliff_32_H48_C",
@@ -1590,18 +1590,13 @@
    "kit": "X_Crystal_M_A",
    "p": [
     -42.0,
-    19.95,
+    19.0,
     -90.0
    ],
    "yaw": 90,
    "solid": false,
    "class": "detail",
-   "note": "islet crystal",
-   "nudge": [
-    0.0,
-    -0.05,
-    0.0
-   ]
+   "note": "islet crystal"
   },
   {
    "kit": "X_Crystal_S_B",
@@ -1728,16 +1723,11 @@
    "p": [
     -23.0,
     0.0,
-    -55.05
+    -55.0
    ],
    "yaw": 270,
    "solid": false,
-   "class": "L",
-   "nudge": [
-    0.0,
-    0.0,
-    -0.05
-   ]
+   "class": "L"
   },
   {
    "kit": "X_Crystal_S_A",

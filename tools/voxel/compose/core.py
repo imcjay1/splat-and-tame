@@ -16,7 +16,7 @@ import sys
 import numpy as np
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from voxkit import kit  # noqa: E402
+from voxkit import kit, noise  # noqa: E402
 
 from .spec import CELL, EDGES, HALF, TILE, IslandSpec  # noqa: E402
 from .theme import merged  # noqa: E402
@@ -270,9 +270,67 @@ class Stage:
     def set_tile(self, i, j, k, yaw=0, y=None, kind="special"):
         self.tiles[(i, j)] = (k, yaw, y, kind)
 
+    # ---- ground variation: every choice below is a hash of the island-world position, so a tile looks the same
+    # whichever order the stage places things in (and a re-compose never reshuffles the lawn) ----------------------
+    def world_xz(self, x, z):
+        o = self.spec.stage_origin(self.sid)
+        return o[0] + x, o[2] + z
+
+    def pos_hash(self, x, z, salt=0):
+        """Deterministic [0,1) value for the island-world position of (x, z) (stage-local studs)."""
+        wx, wz = self.world_xz(x, z)
+        return float(noise.hash3(int(round(wx * 2)), salt, int(round(wz * 2)), 7919))
+
+    def pos_noise(self, x, z, scale, salt=0, octaves=2):
+        """Smooth island-world value noise in [0,1] at (x, z): continuous across tiles and across stage cells."""
+        wx, wz = self.world_xz(x, z)
+        tot, amp, norm, sc = 0.0, 1.0, 0.0, float(scale)
+        for o in range(octaves):
+            fx, fz = wx / sc + 37.1 * o, wz / sc + 11.7 * o
+            x0, z0 = math.floor(fx), math.floor(fz)
+            tx, tz = fx - x0, fz - z0
+            tx, tz = tx * tx * (3 - 2 * tx), tz * tz * (3 - 2 * tz)
+            c = [float(noise.hash3(x0 + a, salt + o, z0 + b, 4177)) for b in (0, 1) for a in (0, 1)]
+            v = (c[0] * (1 - tx) + c[1] * tx) * (1 - tz) + (c[2] * (1 - tx) + c[3] * tx) * tz
+            tot += v * amp
+            norm += amp
+            amp *= 0.5
+            sc *= 0.5
+        return tot / norm
+
+    def pick(self, pool, x, z, salt=0):
+        return pool[min(len(pool) - 1, int(self.pos_hash(x, z, salt) * len(pool)))]
+
+    def yaw_at(self, x, z, salt=1):
+        """A ground tile's turn (0/90/180/270), hashed from its position: no run of tiles shares a grain."""
+        return 90 * min(3, int(self.pos_hash(x, z, salt) * 4))
+
+    def wet_tiles(self, plain):
+        """Tiles of `plain` that take the wet ground: irregular blobs where a low-frequency noise is above a threshold
+        picked so the blobs cover theme["ground_wet"]["frac"] of the stage's plain ground. Lone tiles are dropped."""
+        gw = self.theme.get("ground_wet")
+        if not gw or not plain:
+            return set()
+        sc = gw.get("scale", 44.0)
+        score = {}
+        for (i, j) in plain:
+            x, z = self.tile_centre(i, j)
+            score[(i, j)] = self.pos_noise(x, z, sc, salt=gw.get("salt", 3))
+        order = sorted(score.values())
+        n_wet = int(round(gw["frac"] * len(order)))
+        if n_wet <= 0:
+            return set()
+        thr = order[len(order) - n_wet]
+        wet = {q for q, v in score.items() if v >= thr}
+        wet = {(i, j) for (i, j) in wet if any((i + a, j + b) in wet for a, b in ((1, 0), (-1, 0), (0, 1), (0, -1)))}
+        return wet
+
     def ground(self, use_32=True):
         """Ground tiles: 32-stud tiles on flat 2 x 2 blocks of plain ground, 16-stud tiles elsewhere, rim tiles on
-        outer edges (corner rims where two meet), then terrace edges between tile levels."""
+        outer edges (corner rims where two meet), then terrace edges between tile levels. Variant and turn of every
+        plain tile come from the position hash (pos_hash), not from the stage rng stream; the rng is still stepped at
+        the old places so nothing placed after the ground moves. A theme "ground_wet" ({"flat": kit, "big": [kits],
+        "frac": share, "scale": studs}) lays that tile in noise blobs instead of cell by cell."""
         th = self.theme
         from .exterior import ext_of
         rock_rim = ext_of(th) is not None  # exterior kit: plain tiles to the edge, the shell's cliffs and lips do the rim
@@ -294,16 +352,18 @@ class Stage:
                 drops[(i, j)] = d
         plain = {(i, j) for i in range(8) for j in range(8)
                  if (i, j) not in self.tiles and (i, j) not in self.no_ground and not drops[(i, j)]}
+        wet = self.wet_tiles(plain)
+        gw = th.get("ground_wet") or {}
         done = set()
         if use_32 and th.get("ground_32"):
             for i in range(0, 8, 2):
                 for j in range(0, 8, 2):
                     blk = {(i, j), (i + 1, j), (i, j + 1), (i + 1, j + 1)}
-                    if blk <= plain and len({self.h[q] for q in blk}) == 1:
+                    if blk <= plain and len({self.h[q] for q in blk}) == 1 and (blk <= wet or not (blk & wet)):
                         x, z = -HALF + 32 * (i // 2) + 16, -HALF + 32 * (j // 2) + 16
-                        pool = th["ground_32"]
-                        k = pool[int(self.rng.integers(len(pool)))]
-                        self.add(k, x, self.h[i, j] - 4, z, 90 * int(self.rng.integers(4)), cls="ground")
+                        pool = gw["big"] if blk <= wet and wet else th["ground_32"]
+                        self.rng.integers(len(pool)), self.rng.integers(4)
+                        self.add(self.pick(pool, x, z), x, self.h[i, j] - 4, z, self.yaw_at(x, z), cls="ground")
                         done |= blk
         for i in range(8):
             for j in range(8):
@@ -324,9 +384,11 @@ class Stage:
                     self.add(th["rim"][int(self.rng.integers(len(th["rim"])))], x, h - 14, z, yaw_for((0, -1), d[0]),
                              cls="ground", rim=True)
                 else:
-                    pool = th["ground_detail"] if self.rng.random() < th["ground_detail_frac"] else th["ground_flat"]
-                    k = pool[int(self.rng.integers(len(pool)))]
-                    self.add(k, x, h - 4, z, 90 * int(self.rng.integers(4)), cls="ground")
+                    self.rng.random()
+                    pool = th["ground_detail"] if self.pos_hash(x, z, 4) < th["ground_detail_frac"] else th["ground_flat"]
+                    self.rng.integers(len(pool)), self.rng.integers(4)
+                    k = gw["flat"] if (i, j) in wet else self.pick(pool, x, z, salt=2)
+                    self.add(k, x, h - 4, z, self.yaw_at(x, z), cls="ground")
         self.terrace_edges()
 
     def terrace_edges(self):
@@ -582,7 +644,7 @@ class Stage:
         boundary, top 1 under the tiles) and a lip; island corners get CornerOut and LipOut; where a run ends mid-edge
         a CornerOut turns the face in along the drop, closing the notch beside the terrace face. Pieces carry `riser`
         (Shell.exterior drops the rim lips they bury). Runs once per stage (an island module may call it again)."""
-        from .exterior import ext_of, NoRepeat, partition, wall_courses, JUT, BACK, LIP_DROP
+        from .exterior import ext_of, NoRepeat, partition, wall_courses, end_kind, JUT, BACK, LIP_DROP
         ext = ext_of(self.theme)
         if not ext or not self.outer or getattr(self, "_risers_done", False):
             return
@@ -621,8 +683,14 @@ class Stage:
                     if abs(end) >= HALF - 0.5:
                         pe = next(q for q, v in EDGES.items() if v == perp)
                         if pe not in self.outer:
-                            continue
-                        key = tuple(sorted((e, pe)))
+                            # (silhouette3, review pass 3 item 6d) the rim steps down to the next cell here: the
+                            # shell caps the step with a CornerOut and its straights stop 16 short, so a riser run
+                            # to the cell end left its cliff and lip hanging past the cap's rounded corner (Candy_16's
+                            # Lip_64 to x 384). Cap the riser the same way, 16 short.
+                            if end_kind(self.spec, self.cell, e, side, ext.get("step_min")) != "step":
+                                continue
+                            pe = ("step", side)
+                        key = tuple(sorted((e, str(pe))))
                         if key in done_corner:
                             if side < 0:
                                 lo += 16
@@ -803,9 +871,17 @@ class Stage:
             x, z = self.tile_centre(*c)
             self.rects.append((x - 8, z - 8, x + 8, z + 8))
 
-    def falls(self, x, y_top, z, yaw, drop, wide=False, cls="border", first_role=None, note=None):
-        """Stacked 32-stud falls from y_top down `drop` studs, face toward yaw's -Z. wide: two side by side."""
+    def falls(self, x, y_top, z, yaw, drop, wide=False, cls="border", first_role=None, note=None, end=False):
+        """Stacked 32-stud falls from y_top down `drop` studs, face toward yaw's -Z. wide: two side by side. end: the
+        fall runs off the island into open air, so its lowest piece is theme["waterfall_end"] (a taper and a spray
+        ending that fades out) instead of one with a plunge ledge."""
         ks = self.theme["waterfall"]
+        end_k = self.theme.get("waterfall_end") if end else None
+        n_total = 0
+        yy = y_top - 32
+        while yy + 32 > y_top - drop + 0.1:
+            n_total += 1
+            yy -= 32
         R = rot(yaw)
         offs = [(-4, 0), (4, 0)] if wide else [(0, 0)]
         y = y_top - 32
@@ -813,7 +889,7 @@ class Stage:
         while y + 32 > y_top - drop + 0.1:
             for o in offs:
                 v = R @ np.array([o[0], 0, 0.0])
-                self.add(ks[(n + len(offs)) % len(ks)], x + v[0], y, z + v[2], yaw, cls=cls,
+                self.add(end_k if (end_k and n == n_total - 1) else ks[(n + len(offs)) % len(ks)], x + v[0], y, z + v[2], yaw, cls=cls,
                          role=first_role if (n == 0 and first_role) else None, **({"note": note} if note else {}))
                 first_role = None if n == 0 else first_role
             y -= 32

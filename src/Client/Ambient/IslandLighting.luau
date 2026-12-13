@@ -35,7 +35,7 @@ type Fx = {
 	rays: SunRaysEffect,
 	clouds: Clouds?,
 	sea: Part?,
-	seaLayers: { Texture },
+	seaLayers: { Decal },
 }
 
 local fx: Fx
@@ -44,7 +44,7 @@ local presetNow: string? = nil
 local skyNow: string? = nil
 local placeSkyFaces: { [string]: string } = {}
 local started = false
-local seaClock = 0
+local seaTransparency = 0 -- the look's seaTransparency, applied on top of each layer's own
 
 local function c3(c: LightingModel.RGB): Color3
 	return Color3.new(c.r, c.g, c.b)
@@ -103,6 +103,11 @@ local function applySky(key: string)
 	sky.CelestialBodiesShown = s.celestialBodiesShown
 end
 
+-- Cloud sea (render3, 13 Dec 2026): a soft disc, not a tile. The part itself is invisible (Transparency 1); its top
+-- face carries Decals of the radial soft-glow image, stretched over the whole face, so the sea fades out to nothing
+-- well inside the part's square: no edges, no corners. Decals stretch the image over the face, so a radially
+-- symmetric image needs no UV orientation; stacking two layers broadens the opaque middle. It follows the camera in
+-- x and z (a disc has no pattern to slide) at Cfg.cloudSea.y, far under the islands.
 local function buildSea()
 	local sc = Cfg.cloudSea
 	if not sc.enabled then
@@ -115,22 +120,21 @@ local function buildSea()
 	p.CanQuery = false
 	p.CanTouch = false
 	p.CastShadow = false
+	p.Transparency = 1
 	p.Material = Enum.Material.SmoothPlastic
-	p.TopSurface = Enum.SurfaceType.Smooth
-	p.BottomSurface = Enum.SurfaceType.Smooth
-	p.Size = Vector3.new(sc.size, 2, sc.size)
+	p.Size = Vector3.new(sc.size, 1, sc.size)
 	p.Position = Vector3.new(0, sc.y, 0)
 	local layers = {}
+	local image = (FxAssets :: any)[sc.image] or FxAssets.glow_soft
 	for i, l in sc.layers do
-		local t = Instance.new("Texture")
-		t.Name = "Puff" .. i
-		t.Face = Enum.NormalId.Top
-		t.Texture = FxAssets.glow_soft
-		t.StudsPerTileU = l.studsPerTile
-		t.StudsPerTileV = l.studsPerTile
-		t.Transparency = l.transparency
-		t.Parent = p
-		table.insert(layers, t)
+		local d = Instance.new("Decal")
+		d.Name = "SeaLayer" .. i
+		d.Face = Enum.NormalId.Top
+		d.Texture = image
+		d.Transparency = l.transparency
+		d.ZIndex = i
+		d.Parent = p
+		table.insert(layers, d)
 	end
 	p.Parent = Workspace
 	fx.sea = p
@@ -205,39 +209,34 @@ local function write(look: LightingModel.Look)
 		clouds.Enabled = not low
 	end
 
-	local sea = fx.sea
-	if sea then
-		sea.Color = c3(look.seaColor)
-		sea.Transparency = look.seaTransparency
-		local puff = c3(look.seaPuff)
-		for _, t in fx.seaLayers do
-			t.Color3 = puff
+	if fx.sea then
+		-- layer 1 is the sea colour, the layers over it the lighter puff colour
+		local sea, puff = c3(look.seaColor), c3(look.seaPuff)
+		for i, d in fx.seaLayers do
+			d.Color3 = if i == 1 then sea else puff
 		end
+		seaTransparency = look.seaTransparency
 	end
 
 	applySky(look.sky)
 end
 
-local function stepSea(dt: number)
+local function stepSea(_dt: number)
 	local sea = fx.sea
 	local cam = Workspace.CurrentCamera
 	if not sea or not cam then
 		return
 	end
 	local sc = Cfg.cloudSea
-	local low, reduced = FxSettings.low(), FxSettings.reduced()
-	seaClock += if reduced then dt * 0.4 else dt
+	local low = FxSettings.low()
 	local p = cam.CFrame.Position
 	local x, z = LightingModel.seaCentre(p.X, p.Z, sc.tile)
 	if sea.Position.X ~= x or sea.Position.Z ~= z then
 		sea.Position = Vector3.new(x, sc.y, z)
 	end
-	for i, t in fx.seaLayers do
-		local l = sc.layers[i]
+	for i, d in fx.seaLayers do
 		local on = not low or i <= sc.lowEffectsLayers
-		t.Transparency = if on then l.transparency else 1
-		t.OffsetStudsU = LightingModel.seaOffset(seaClock, l.speedU, l.studsPerTile)
-		t.OffsetStudsV = LightingModel.seaOffset(seaClock, l.speedV, l.studsPerTile)
+		d.Transparency = if on then LightingModel.seaLayerTransparency(sc.layers[i].transparency, seaTransparency) else 1
 	end
 end
 

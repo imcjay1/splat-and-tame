@@ -21,6 +21,16 @@ local Config = {
 	Pets = require(script.Pets),
 	Badges = require(script.Badges),
 	Quests = require(script.Quests),
+	-- pass 4 (docs/pass4_design.md)
+	Combat = require(script.Combat),
+	RarityTables = require(script.RarityTables),
+	PetPower = require(script.PetPower),
+	Progression = require(script.Progression),
+	StatTree = require(script.StatTree),
+	Retention = require(script.Retention),
+	Unlocks = require(script.Unlocks),
+	Onboarding = require(script.Onboarding),
+	Rebalance = require(script.Rebalance),
 }
 
 -- Lookups by id (built once)
@@ -42,6 +52,8 @@ Config.StageEggById = byId(EggsModule.StageEggs)
 Config.ProductById = byId(Config.Products)
 Config.StageById = byId(Config.Stages)
 Config.BadgeById = byId(Config.Badges)
+Config.NodeById = byId(Config.StatTree.nodes)
+Config.UnlockById = byId(Config.Unlocks)
 -- Config.Stages[order] is the stage with that order (Schema checks the list is sorted).
 -- First stage of each island, e.g. IslandFirstStage.Candy = Candy_01's Stage.
 Config.IslandFirstStage = {} :: { [string]: any }

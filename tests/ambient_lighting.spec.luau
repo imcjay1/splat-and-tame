@@ -73,9 +73,11 @@ t.test("presets and areas match the palette lighting brief (source of truth)", f
 	end
 end)
 
-t.test("island densities and saturations are the spec 2.6 values", function()
+t.test("island densities and saturations: spec 2.6 saturations, render3 densities", function()
+	-- densities are deliberate departures since render3 (13 Dec 2026, review item 9; spec 2.6: Meadow and Hub 0.28,
+	-- Candy 0.32, Crystal 0.30, Storm 0.42), marked "spec:" in Config/Lighting.luau; their order is kept
 	local spec = {
-		Meadow = { 0.28, 0.12 }, Hub = { 0.28, 0.12 }, Candy = { 0.32, 0.18 }, Crystal = { 0.30, 0.05 }, Storm = { 0.42, -0.05 },
+		Meadow = { 0.2, 0.12 }, Hub = { 0.2, 0.12 }, Candy = { 0.24, 0.18 }, Crystal = { 0.22, 0.05 }, Storm = { 0.32, -0.05 },
 	}
 	for k, v in spec do
 		t.near(Cfg.presets[k].atmoDensity, v[1], 1e-9, k .. " density")
@@ -254,27 +256,49 @@ t.test("colour helpers round-trip", function()
 end)
 
 ---------------------------------------------------------------- cloud sea
-t.test("cloud sea steps by whole tiles and wraps its scroll", function()
-	local x, z = LM.seaCentre(300, -1000, 256)
+t.test("cloud sea: a disc that follows the camera, layer transparency on top of the look's", function()
+	local x, z = LM.seaCentre(300.5, -1000.25, 0)
+	t.eq(x, 300.5, "tile 0: centred under the camera")
+	t.eq(z, -1000.25)
+	x, z = LM.seaCentre(300, -1000, 256)
 	t.eq(x, 256)
 	t.eq(z, -1024)
-	t.near(LM.seaOffset(10, 2, 256), 20, 1e-9)
-	t.near(LM.seaOffset(200, 2, 256), 144, 1e-9)
-	t.ok(LM.seaOffset(5, -1.2, 128) >= 0, "negative speed wraps into the tile")
-	t.eq(LM.seaOffset(5, 1, 0), 0)
+	t.near(LM.seaLayerTransparency(0, 0.15), 0.15, 1e-9)
+	t.near(LM.seaLayerTransparency(0.55, 0.15), 1 - 0.45 * 0.85, 1e-9)
+	t.eq(LM.seaLayerTransparency(1, 0), 1, "a hidden layer stays hidden")
+	t.eq(LM.seaLayerTransparency(-1, 2), 1, "clamped")
 end)
 
-t.test("cloud sea config is safe: under every island, layers divide the step, one part", function()
+t.test("cloud sea config is safe: well under every island, one part, a known image, no edge", function()
 	local sc = Cfg.cloudSea
 	for _, isl in Islands do
-		t.ok(sc.y < isl.bounds.min.y, "under " .. isl.id .. "'s bounds")
+		t.ok(sc.y < isl.bounds.min.y - 100, "well under " .. isl.id .. "'s bounds")
 	end
+	t.ok(sc.y <= -550 and sc.y >= -700, "about y -600 (review item 2)")
 	t.ok(sc.size <= 2048, "a Part can be this big")
+	t.eq(sc.tile, 0, "follows the camera: a disc has no pattern to keep fixed")
+	t.eq(sc.image, "glow_soft", "the radial soft-glow image: the fade is in the image, so no square edge shows")
+	t.ok(#sc.layers >= 1 and sc.lowEffectsLayers <= #sc.layers)
 	for _, l in sc.layers do
-		t.eq(sc.tile % l.studsPerTile, 0, "layer tile divides the step")
+		t.ok(l.transparency >= 0 and l.transparency < 1)
+		t.eq(l.studsPerTile, nil, "no tiled textures (their square ends would show)")
 	end
-	t.eq(sc.size % sc.tile, 0, "plane edge stays on the tile grid")
-	t.ok(sc.lowEffectsLayers <= #sc.layers)
+	for name, p in Cfg.presets do
+		t.ok(p.seaTransparency > 0 and p.seaTransparency <= 0.3, name .. ": slightly see-through sea")
+	end
+end)
+
+t.test("haze: every preset lets distant islands keep their silhouette (review item 9)", function()
+	for name, p in Cfg.presets do
+		t.ok(p.atmoHaze <= 1.0, name .. " haze at most 1.0")
+		t.ok(p.atmoDensity <= 0.32, name .. " density at most 0.32")
+		t.ok(p.atmoOffset >= 0.2, name .. " offset at least 0.2")
+		t.ok(p.ccContrast >= 0.12, name .. " contrast at least 0.12")
+	end
+	t.near(Cfg.presets.Hub.atmoHaze, 0.6, 1e-9)
+	t.near(Cfg.presets.Hub.atmoDensity, 0.2, 1e-9)
+	t.ok(Cfg.presets.Storm.atmoDensity > Cfg.presets.Crystal.atmoDensity, "Storm stays the densest")
+	t.ok(Cfg.presets.Crystal.atmoHaze < Cfg.presets.Candy.atmoHaze, "Crystal stays the clearest")
 end)
 
 ---------------------------------------------------------------- where am I

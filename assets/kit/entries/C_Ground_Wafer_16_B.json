@@ -71,8 +71,8 @@
     "soil.shade"
   ],
   "atlas": {
-    "width": 256,
-    "height": 256,
+    "width": 1024,
+    "height": 512,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -113,18 +113,18 @@
   "collisionMode": "kit",
   "collisionLimit": 12,
   "geometryHash": "8ea260dbbf51cf28",
-  "glbHash": "037f98517a513796",
+  "glbHash": "2403633e657753ae",
   "textureHash": {
-    "candy_a": "dae217cf1a76c8b3",
-    "candy_ab": "7ee013209218cda5",
-    "candy_b": "b83f2b81c5cd14e7",
-    "candy_bb": "3a02bce9bcb231e0",
-    "candy_c": "4664c9263f68b180",
-    "candy_cb": "aa0a43baab4bcc97",
-    "candy_d": "df6d05a97829443a",
-    "candy_db": "b8a488fc5e56ee97",
-    "candy_e": "2fd7a65f9d46e8b4",
-    "candy_eb": "c41e40981ddb2604"
+    "candy_a": "e3a81d0181a42419",
+    "candy_ab": "1be16b7418587940",
+    "candy_b": "b043cf34b9779140",
+    "candy_bb": "61133823a82cbf8b",
+    "candy_c": "612223dc47e34a31",
+    "candy_cb": "9400ed96fab13e2b",
+    "candy_d": "8f64abd3229c6073",
+    "candy_db": "204ef20034a56d7c",
+    "candy_e": "696b30604e0ebe14",
+    "candy_eb": "79f098dfa63693eb"
   },
   "spec": {},
   "sockets": null,
@@ -142,9 +142,9 @@
     "texture:candy_eb": "assets/kit/textures/C_Ground_Wafer_16_B__candy_eb.png"
   },
   "timings": {
-    "build": 0.001,
-    "mesh": 0.003,
-    "bake": 0.065,
+    "build": 0.094,
+    "mesh": 0.018,
+    "bake": 0.74,
     "render": 0.0
   }
 }

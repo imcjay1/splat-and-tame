@@ -24,7 +24,6 @@
     "candy",
     "crystal",
     "storm",
-    "candy_b",
     "candy_c",
     "candy_d",
     "candy_e",
@@ -37,7 +36,10 @@
     "meadow_ab",
     "meadow_b",
     "meadow_bb",
+    "meadow_c",
     "meadow_cb",
+    "meadow_d",
+    "meadow_db",
     "meadow_e",
     "meadow_eb",
     "storm_b",
@@ -49,30 +51,30 @@
   "voxels": [
     64,
     12,
-    12
+    20
   ],
   "span": 64,
   "footprintStuds": [
     32.0,
     6.0,
-    6.0
+    10.0
   ],
   "meshSizeStuds": [
     32.0,
     5.0,
-    5.5
+    7.5
   ],
   "pivotOffset": [
     -0.0,
     -3.5,
-    0.25
+    1.25
   ],
   "groundY": null,
   "closedSides": [],
   "tris": 246,
   "budget": 1050,
   "overBudget": false,
-  "voxelCount": 1726,
+  "voxelCount": 2424,
   "roles": [
     "grass",
     "grass.shade"
@@ -93,12 +95,12 @@
       "size": [
         32.0,
         5.0,
-        5.5
+        7.5
       ],
       "centre": [
         0.0,
         3.5,
-        -0.25
+        -1.25
       ],
       "colour": null
     }
@@ -106,8 +108,8 @@
   "collision": [],
   "collisionMode": "none",
   "collisionLimit": 12,
-  "geometryHash": "a9cb2a537a07f43c",
-  "glbHash": "b84e9fc1b0bd03d9",
+  "geometryHash": "451c96b5b83edb59",
+  "glbHash": "7d857e404f7c6ccd",
   "textureHash": {},
   "spec": {},
   "sockets": null,
@@ -115,9 +117,9 @@
     "glb": "assets/kit/meshes/T_Rock_Lip_32_A.glb"
   },
   "timings": {
-    "build": 0.002,
+    "build": 0.001,
     "mesh": 0.002,
-    "bake": 0.001,
+    "bake": 0.0,
     "render": 0.0
   }
 }

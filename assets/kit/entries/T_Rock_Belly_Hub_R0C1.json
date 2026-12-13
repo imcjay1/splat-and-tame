@@ -9,7 +9,7 @@
   "tier": "T",
   "texture": "shared",
   "textureReason": "META['texture']",
-  "sharedTris": 3634,
+  "sharedTris": 3628,
   "tags": [
     "terrain",
     "underside",
@@ -49,7 +49,7 @@
     "-x",
     "+z"
   ],
-  "tris": 3634,
+  "tris": 3628,
   "budget": 7500,
   "overBudget": false,
   "voxelCount": 696110,
@@ -57,7 +57,6 @@
     "rock.dark",
     "rock.dark.dark",
     "rock.shade",
-    "soil.shade",
     "stone.dark"
   ],
   "atlas": {
@@ -70,7 +69,7 @@
       "name": "T_Rock_Belly_Hub_R0C1",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 3634,
+      "tris": 3628,
       "transparency": 0.0,
       "role": null,
       "size": [
@@ -89,8 +88,8 @@
   "collision": [],
   "collisionMode": "none",
   "collisionLimit": 12,
-  "geometryHash": "7f880e514d45602b",
-  "glbHash": "4e69921421ae32df",
+  "geometryHash": "dbbb1079174c4103",
+  "glbHash": "75978738d28ccad9",
   "textureHash": {},
   "spec": {},
   "sockets": null,
@@ -98,9 +97,9 @@
     "glb": "assets/kit/meshes/T_Rock_Belly_Hub_R0C1.glb"
   },
   "timings": {
-    "build": 2.54,
-    "mesh": 1.738,
-    "bake": 0.13,
+    "build": 0.369,
+    "mesh": 0.27,
+    "bake": 0.026,
     "render": 0.0
   }
 }

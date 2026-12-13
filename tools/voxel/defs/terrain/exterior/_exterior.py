@@ -93,7 +93,16 @@ def end_window(L: int, soft: float = 4.0) -> np.ndarray:
     return smoothstep(np.minimum(s, L - 1 - s) / soft)
 
 
-CLIFF_P = dict(fine=0.0, macro_oct=1, run=2, wob_run=4, yrun=3)
+CLIFF_P = dict(fine=0.0, macro_oct=1, run=3, wob_run=4, yrun=3)
+
+
+def hold_off(a: np.ndarray, run: int, off: int) -> np.ndarray:
+    """hold() along axis 0 with the run breaks shifted by `off` cells."""
+    if run <= 1:
+        return a
+    idx = np.arange(a.shape[0])
+    idx = np.clip(idx - (idx - off) % run, 0, a.shape[0] - 1)
+    return a[idx]
 
 
 def hold(a: np.ndarray, run: int, axis: int = 0) -> np.ndarray:
@@ -186,11 +195,17 @@ CLIFF_ROLES = ["soil", "stone", "rock", "rock.light", "rock", "stone", "rock.sha
 UNDER_ROLES = ["soil", "rock", "stone", "rock", "rock.shade", "rock", "rock.light", "rock", "rock.shade", "rock"]
 
 
-# Value grade by depth below the island rim (studs): a warm, light top band under the turf, the island's stone through
-# the cliffs, darkening down the underside so the island reads against the sky. Bands are wide (fewer, larger strata)
-# with a calm wandering edge; thin broken accent lines give the strata without the old stripe.
-GRADE = [(3, "soil"), (12, "stone.light"), (28, "stone"), (48, "rock.light"), (84, "rock"), (128, "rock.shade"),
-         (185, "rock.dark"), (1e9, "rock.dark.dark")]
+# Value grade by depth below the island rim (studs): soil under the turf, the island's stone for a short band, then
+# rock through the cliffs, darkening down the underside so the island reads as mid-to-dark rock against the sky
+# (pass 3: the old stone.light / stone bands made the cliffs near-white). No stone.light on rock pieces. Bands widen
+# below the rim (fewer, larger strata where the island tapers away).
+# Exterior rock uses its own roles (cliff.*, palettes: a copy of the rock ramp unless the area sets darker cake-rock or
+# mid-value strata), so rim colours never move the island's prop rock (paint3b).
+GRADE = [(3, "soil"), (8, "stone"), (18, "cliff.light"), (36, "cliff"), (64, "cliff.shade"), (110, "cliff.dark"),
+         (1e9, "cliff.dark.dark")]
+ROCK_TO_CLIFF = (("rock.dark.dark", "cliff.dark.dark"), ("rock.dark", "cliff.dark"), ("rock.shade", "cliff.shade"),
+                 ("rock.light", "cliff.light"), ("rock", "cliff"))
+GRADE_ROLES = [r for _, r in GRADE]
 
 
 def _band_role(dep):
@@ -207,27 +222,71 @@ def _band_role(dep):
 SHARED = True
 
 
+def face_wander(L: int, seed: int, amp: float = 11.0, hold_run: int = 8, quant: int = 1) -> np.ndarray:
+    """Depth offset (studs) of the grade bands along a face of length L: a broad swell or sag across the piece plus a
+    smaller second harmonic, zero at both ends. Pieces are instanced meshes (one mesh, many placements), so the bands
+    cannot be keyed on world XZ; pinning the wander to 0 at the piece ends makes neighbours agree at every joint, and
+    a run of pieces with alternating swells reads as a 100-odd stud wave instead of island-wide straight stripes.
+    Held in `hold_run`-stud steps (the atlas splits faces on its lattice anyway; fewer extra triangles)."""
+    rng = np.random.default_rng(seed + 4242)
+    s = (np.arange(L) + 0.5) / L
+    a1 = rng.uniform(0.55, 1.0) * rng.choice((-1, 1)) * amp * min(1.0, L / 48.0)
+    a2 = rng.uniform(-0.35, 0.35) * amp * min(1.0, L / 64.0)
+    w = a1 * np.sin(np.pi * s) + a2 * np.sin(2 * np.pi * s)
+    w = hold(w, hold_run)
+    w[: min(2, L)] = 0
+    w[max(0, L - 2):] = 0
+    return np.round(w / quant) * quant  # whole strata steps: band edges stay on the piece's ledges
+
+
 def paint_shared(g: VoxelGrid, top: int, seed: int, ledge_cells=None, deep=None, depth0: float = 0.0,
-                 soil: bool = True, moss_top: int = 0, snap: int = 3, spill: int = 1, run: int = 4):
-    """Atlas painting: GRADE bands by depth below the rim, snapped to `snap` rows (the piece's own strata step, so the
-    band edges sit on its ledges and add almost no faces); turf on ledge tops with a one-row spill; moss and vines
-    hanging under the lip in blocks `run` columns wide; dark hollows with mossy floors."""
+                 soil: bool = True, moss_top: int = 0, snap: int = 3, spill: int = 1, run: int = 4,
+                 wander=None, ledge_wide=None, streaks: float = 0.0, streak_block: int = 4, streak_axis_z: int = 4):
+    """Atlas painting: GRADE bands by depth below the rim (plus `wander`[x, z] studs, see face_wander), snapped to
+    `snap` rows (the piece's own strata step, so band edges sit on its ledges and add few faces); turf on ledge tops,
+    spilling one row only off ledges in `ledge_wide` (4 studs or more; narrow ledges spill nothing); moss only as
+    curtains in the top `moss_top` rows under the lip, in clustered runs 8 to 12 columns wide; slots and hollows
+    rock.dark; optional vertical streaks (one grade darker) down the lobes."""
     W, H, D = g.shape
     s = g.solid
     excl = g.is_any(*GRASS)
-    dep = depth0 + np.floor((top - 1 - g.Y) / snap) * snap
+    raw = (top - 1 - g.Y).astype(float)
+    if wander is not None:
+        # full wander from 12 studs down; the soil and stone cap under the lip stays put
+        raw = raw + np.asarray(wander, float)[:, None, :] * np.clip((depth0 + raw) / 12.0, 0.0, 1.0)
+    dep = depth0 + np.floor(raw / snap) * snap
     lo = -1e9
-    for end, role in GRADE:
+    band = np.full(g.shape, -1, np.int8)
+    for i, (end, role) in enumerate(GRADE):
         if not soil and role == "soil":
             lo = end
             continue
-        g.fill(s & ~excl & (dep >= lo) & (dep < end), role)
+        m = s & ~excl & (dep >= lo) & (dep < end)
+        g.fill(m, role)
+        band[m] = i
         lo = end
-    if deep is not None:
-        g.fill(s & deep, "rock.dark")
     side = g.exposed_side()
+    if streaks > 0:
+        # vertical streaks: strips streak_block wide along x and streak_axis_z deep (a lobe's whole sweep under the
+        # island, so from the side a streak runs unbroken down every terrace), one grade darker from a band edge
+        # down to the bottom (rain-dark gullies; starting on a band edge adds no new faces)
+        cx = (np.arange(W) // streak_block)[:, None, None] + 0 * g.Y
+        cz = (np.arange(D) // streak_axis_z)[None, None, :] + 0 * g.Y
+        on = noise.hash3(cx, 0 * g.Y, cz, seed + 131) < streaks
+        b0 = 1 + np.floor(noise.hash3(cx, 1 + 0 * g.Y, cz, seed + 133) * (len(GRADE) - 3))
+        m = on & s & (band >= b0) & ~excl
+        for i in range(len(GRADE) - 2, -1, -1):
+            if GRADE[i][1] == "soil":
+                continue
+            g.fill(m & (band == i), GRADE[i + 1][1])
+    if deep is not None:
+        g.fill(s & deep, "cliff.dark")
+    for r, c in ROCK_TO_CLIFF:  # rock left unpainted (rows above a piece's grade start, pre-paint fills) joins the ramp
+        g.fill(g.is_(r), c)
     if ledge_cells is not None:
         tops = g.exposed_top() & ledge_cells
+        if ledge_wide is not None:  # narrow ledges stay rock: a 1 to 3 stud turf strip reads as a green speck
+            tops &= ledge_wide
         cap = tops.copy()
         cur = tops
         for i in range(1, spill + 1):
@@ -237,27 +296,31 @@ def paint_shared(g: VoxelGrid, top: int, seed: int, ledge_cells=None, deep=None,
             cap |= cur
         g.fill(cap, "grass")
     if moss_top > 0:
-        cx = (np.arange(W) // run)[:, None, None]
-        cz = (np.arange(D) // run)[None, None, :]
-        r = noise.hash3(cx + 0 * g.Y, 0 * g.Y, cz + 0 * g.Y, seed + 111)
-        ln = 2 + np.floor(noise.hash3(cx + 0 * g.Y, 1 + 0 * g.Y, cz + 0 * g.Y, seed + 113) * (moss_top + 6) / 2) * 2
-        m = side & ~g.is_any(*GRASS) & (r < 0.35) & ((top - 1 - g.Y) < ln)
+        # curtains: blocks of 4 columns, kept where a broad noise (28 studs) is high, so the blocks join into runs of
+        # 8 to 12 and cluster; each run hangs 4 or 6 rows (one length per 8-column run: a clean hem, few faces)
+        bx, bz = np.arange(W) // 4, np.arange(D) // 4
+        cl = vnoise((bx[:, None] * 4 + 2.0), (bz[None, :] * 4 + 2.0), 28.0, seed + 117, 2)
+        on = cl > 0.6
+        hx, hz = np.arange(W) // 8, np.arange(D) // 8
+        ln = np.where(noise.hash3(hx[:, None] + 0 * hz[None, :], 0 * hx[:, None] + 0 * hz[None, :],
+                                  hz[None, :] + 0 * hx[:, None], seed + 119) < 0.5, 4, 6)
+        ln = np.minimum(ln, moss_top)
+        m = side & ~g.is_any(*GRASS) & on[:, None, :] & ((top - 1 - g.Y) < ln[:, None, :])
         g.fill(m, "leaf.shade")
-    if deep is not None:
-        g.fill(g.exposed_top() & deep & s, "grass.shade")
 
 
 def paint_rock(g: VoxelGrid, top: int, seed: int, ledge_cells: np.ndarray | None = None, spill: int = 3,
                crack_n: int = 5, stain: float = 0.02, deep: np.ndarray | None = None, bands=None, roles=None,
                streak: int = 12, depth0: float = 0.0, soil: bool = True, moss_top: int = 0, glint: float = 0.004,
-               snap: int = 3):
+               snap: int = 3, wander=None, ledge_wide=None, streaks: float = 0.0, streak_block: int = 4, streak_axis_z: int = 4):
     """Grade, strata lines, cracks, rain stains, ledge turf, moss under the lip and in hollows, and glints on a rock
     mass whose top row is top-1 and whose top sits depth0 studs below the island rim. Colour only: on unique-texture
     pieces none of it costs triangles. (bands and roles are kept for old callers and ignored.) With SHARED, the
     atlas painting (paint_shared) instead."""
     if SHARED:
         return paint_shared(g, top, seed, ledge_cells=ledge_cells, deep=deep, depth0=depth0, soil=soil,
-                            moss_top=moss_top, snap=snap, spill=min(spill, 1))
+                            moss_top=moss_top, snap=snap, spill=min(spill, 1), wander=wander, ledge_wide=ledge_wide,
+                            streaks=streaks, streak_block=streak_block, streak_axis_z=streak_axis_z)
     W, H, D = g.shape
     s = g.solid
     rng = np.random.default_rng(seed + 7)
@@ -425,8 +488,10 @@ def build_rim_cliff(g: VoxelGrid, ctx, kind: str):
     si = np.clip(np.floor(s).astype(int), 0, L - 1)
     led = np.transpose(ledge2[si], (0, 2, 1)) & (n[:, None, :] > 0)
     deep = np.transpose((F[si] <= -2), (0, 2, 1)) & (n[:, None, :] > -4)
+    wide = np.transpose((F[si] >= 4), (0, 2, 1))  # ledges 4 studs or more proud: the only ones that spill turf
+    wander = face_wander(L, ctx.seed, quant=CLIFF_P["yrun"])[si]
     paint_rock(g, H, ctx.seed, ledge_cells=led, spill={"A": 3, "B": 4, "C": 2}[var], crack_n=2 + W // 16, deep=deep,
-               depth0=0.0, moss_top=6, snap=CLIFF_P["yrun"])
+               depth0=0.0, moss_top=6, snap=CLIFF_P["yrun"], wander=wander, ledge_wide=wide)
     # the top band: soil under the turf, a grass edge where no lip covers it
     t = g.exposed_top() & (g.Y == H - 1)
     g.fill(t, "grass")
@@ -438,7 +503,7 @@ def build_rim_cliff(g: VoxelGrid, ctx, kind: str):
 # studs: height, face plane from the front, mat depth behind it. The top sits 1 stud above the floor (pivot y =
 # floor - 5): the half-stud hummocks of the ground tiles meet the mat's underside face to face (opposite facing,
 # no z-fight), and nothing standing on the floor shares a plane with the mat.
-LIP_H, LIP_PLANE, LIP_BACK = 6.0, 2.0, 4.0
+LIP_H, LIP_PLANE, LIP_BACK = 6.0, 4.0, 4.0  # pass 3: straights 10 deep (room for a 4.5-stud overhang), pivot unchanged
 LIP_P = dict(run=8, drip_run=4, corner_block=2)  # outline runs in voxels (fewer triangles on the atlas)
 
 
@@ -466,8 +531,13 @@ def build_lip(g: VoxelGrid, ctx, kind: str):
     n = n * v  # studs
     sl = np.clip(np.floor(s).astype(int), 0, L - 1)
     run = LIP_P["run"]
-    over = 1.5 + 1.5 * hold(noise.value2d(L, 1, 6.0 / v, ctx.seed + 3, octaves=2)[:, 0], run)
-    over = over * end_window(L, 3.0 / v) + 1.5 * (1 - end_window(L, 3.0 / v))
+    # overhang 1.5, 3 or 4.5 studs, changing in 8-stud runs whose breaks sit 2 studs off the piece's ends; at both
+    # ends the roll eases to a set 3-stud overhang, so the joint (which is on the cliff joint) shows no step or
+    # pinch and the visible breaks fall between the cliff joints (pass 3: was a ruler-straight 1.75-stud kerb)
+    win = end_window(L, 3.0 / v) > 0.5
+    over = 1.5 + 1.5 * np.floor(2.999 * hold_off(noise.value2d(L, 1, 9.0 / v, ctx.seed + 3, octaves=2)[:, 0],
+                                                  2 * run, run // 2))
+    over = np.where(win, over, 3.0)
     back = LIP_BACK - 1.5 * hold(noise.value2d(L, 1, 5.0 / v, ctx.seed + 5)[:, 0], 2 * run)
     e = over[sl]
     bk = back[sl]
@@ -577,8 +647,17 @@ def build_under_rim(g: VoxelGrid, ctx, kind: str):
         s = np.clip(th, 0, np.pi / 2) * 64
         L = int(64 * np.pi / 2) + 1
     reach = 64.0 + JUT - 2.0
-    # the top edge bulges out past the cliff and tucks back under it in broad lobes, so the rim's foot is not a line
-    n0 = -2.0 + (noise.value2d(L, 1, 22.0, ctx.seed + 1, octaves=2)[:, 0] - 0.45) * {"A": 16, "B": 12, "C": 18}[var]
+    # the top edge, per 16-stud stretch: bulges 0 to 10 studs out past the cliff foot (n0), and in front of the cliff
+    # plane drops 0 to 12 below it (a shadowed notch under the foot), so the rim's foot is not one continuous ledge.
+    # The first and last 8 studs keep a set bulge and no drop, so neighbouring lobes meet the same way at every joint.
+    seg_rng = np.random.default_rng(ctx.seed + 77)
+    nseg = L // 16 + 1
+    bulge = seg_rng.uniform(0.0, 10.0, nseg)[np.arange(L) // 16]
+    drop = seg_rng.choice((0, 0, 4, 8, 12), nseg)[np.arange(L) // 16].astype(float)
+    bulge[:8], bulge[-8:], drop[:8], drop[-8:] = 4.0, 4.0, 0.0, 0.0
+    if kind != "straight":  # corner lobes: one set bulge (radial wedges cost far more faces than they show)
+        bulge[:], drop[:] = 4.0, 0.0
+    n0 = -2.0 + bulge
     sl = np.clip(np.floor(s).astype(int), 0, L - 1)
     u = np.clip((n0[sl] - n) / (n0[sl] + 64.0), 0, 1)
     # profile: a short drop under the cliff, then the underside sweeps in under the island, steepening toward the core
@@ -595,14 +674,19 @@ def build_under_rim(g: VoxelGrid, ctx, kind: str):
     t = coarse_plan(t, LOBE_P["q"])
     st = LOBE_P["step"]
     t = np.where(t > 0, np.clip(np.round(t / st) * st, st, H), 0).astype(int)
+    dtop = np.where((n > -2.0) & (t > 0), drop[sl], 0.0).astype(int)
+    t = np.where(dtop > 0, np.maximum(t, dtop + st), t)
     sol = hang_depth_to_solid(t, H)
+    sol &= np.arange(H)[None, :, None] < (H - dtop)[:, None, :]
     nt = LOBE_P["tips"]["ABC".index(var)] * max(1, W // 64)
     add_tips(sol, t, H, rng, nt, (6, 6 + H // 4), (1.5, 4.0), 3, where=(u > 0.15) & (u < 0.85), band=3)
     g.fill(sol, "rock")
-    paint_rock(g, H, ctx.seed, ledge_cells=None, crack_n=5, stain=0.03, streak=18, depth0=30.0, soil=False, moss_top=5, snap=LOBE_P["step"])
-    # the lobe's top in front of the cliff (where it bulges past it): a mossy ledge
-    lt = g.exposed_top() & (g.Y == H - 1) & (n[:, None, :] > -1.0)
-    g.fill(lt, "grass")
+    # no moss or turf on the lobes (pass 3: moss only as curtains under the lips); vertical streaks and the same
+    # pinned band wander as the cliffs
+    paint_rock(g, H, ctx.seed, ledge_cells=None, crack_n=5, stain=0.03, streak=18, depth0=30.0, soil=False,
+               moss_top=0, snap=LOBE_P["step"], wander=(face_wander(L, ctx.seed + 5, hold_run=16, quant=LOBE_P["step"])[sl]
+                                                           if kind == "straight" else None),
+               streaks=0.18, streak_block=8, streak_axis_z=D if kind == "straight" else 8)
     if not SHARED:
         g.fill(g.solid & ~np.concatenate([np.zeros_like(g.solid[:, :1, :]), g.solid[:, :-1, :]], axis=1)
                & g.is_any("rock", "stone", "rock.light", "stone.light"), "rock.shade")
