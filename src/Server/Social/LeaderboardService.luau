@@ -137,6 +137,10 @@ local function maybeWrite(player: Player, force: boolean)
 end
 
 ------------------------------------------------------------------------ board drawing
+local INK = Color3.fromRGB(32, 26, 22) -- panel behind the text: the face never depends on the colour of the part under it
+local CREAM = Color3.fromRGB(255, 243, 214)
+local GOLD = Color3.fromRGB(242, 184, 75)
+
 local function textLabel(parent: Instance, name: string, size: UDim2, pos: UDim2, align: Enum.TextXAlignment, bold: boolean): TextLabel
 	local l = Instance.new("TextLabel")
 	l.Name = name
@@ -145,7 +149,9 @@ local function textLabel(parent: Instance, name: string, size: UDim2, pos: UDim2
 	l.Position = pos
 	l.TextXAlignment = align
 	l.Font = if bold then Enum.Font.FredokaOne else Enum.Font.GothamBold
-	l.TextColor3 = Color3.fromRGB(58, 38, 26)
+	l.TextColor3 = if bold then GOLD else CREAM
+	l.TextStrokeColor3 = Color3.new(0, 0, 0)
+	l.TextStrokeTransparency = 0.6
 	l.TextScaled = true
 	l.Text = ""
 	l.Parent = parent
@@ -178,6 +184,7 @@ local function screenPart(model: Instance): BasePart?
 end
 
 local nameOf: (number) -> string -- defined below; buildBoard uses it for the saved rows
+local drawBoard: (any, { Logic.Row }, string) -> () -- defined below, after nameOf
 
 local function buildBoard(model: Instance)
 	if boards[model] then
@@ -192,42 +199,47 @@ local function buildBoard(model: Instance)
 	gui.Name = "BoardGui"
 	gui.Face = Enum.NormalId.Front
 	gui.SizingMode = Enum.SurfaceGuiSizingMode.PixelsPerStud
-	gui.PixelsPerStud = 50
-	gui.LightInfluence = 0
-	gui.Brightness = 1.2
+	gui.PixelsPerStud = 100 -- 11 x 6.5 studs: 1100 x 650 px, so ten rows stay about 50 px tall
+	gui.LightInfluence = 0.05
+	gui.Brightness = 1.6
+	gui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
+	gui.MaxDistance = 250
 	gui.Parent = part
-	local title = textLabel(gui, "Title", UDim2.fromScale(0.9, 0.14), UDim2.fromScale(0.05, 0.02), Enum.TextXAlignment.Center, true)
-	title.Text = "Highest stage"
+	local backing = Instance.new("Frame")
+	backing.Name = "Panel"
+	backing.Size = UDim2.fromScale(1, 1)
+	backing.BackgroundColor3 = INK
+	backing.BorderSizePixel = 0
+	backing.Parent = gui
+	local stroke = Instance.new("UIStroke")
+	stroke.Color = GOLD
+	stroke.Thickness = 6
+	stroke.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+	stroke.Parent = backing
+	local title = textLabel(backing, "Title", UDim2.fromScale(0.9, 0.14), UDim2.fromScale(0.05, 0.02), Enum.TextXAlignment.Center, true)
+	title.Text = "Highest Stage"
 	local rows: { { left: TextLabel, right: TextLabel } } = {}
-	local rowH = 0.075
+	local rowH = 0.068
 	for i = 1, Logic.ROWS do
-		local y = 0.18 + (i - 1) * (rowH + 0.005)
+		local y = 0.18 + (i - 1) * (rowH + 0.004)
 		rows[i] = {
-			left = textLabel(gui, "Name" .. i, UDim2.fromScale(0.58, rowH), UDim2.fromScale(0.06, y), Enum.TextXAlignment.Left, false),
-			right = textLabel(gui, "Stage" .. i, UDim2.fromScale(0.3, rowH), UDim2.fromScale(0.64, y), Enum.TextXAlignment.Right, false),
+			left = textLabel(backing, "Name" .. i, UDim2.fromScale(0.58, rowH), UDim2.fromScale(0.06, y), Enum.TextXAlignment.Left, false),
+			right = textLabel(backing, "Stage" .. i, UDim2.fromScale(0.3, rowH), UDim2.fromScale(0.64, y), Enum.TextXAlignment.Right, false),
 		}
 	end
-	local status = textLabel(gui, "Status", UDim2.fromScale(0.9, 0.06), UDim2.fromScale(0.05, 0.93), Enum.TextXAlignment.Center, false)
+	local status = textLabel(backing, "Status", UDim2.fromScale(0.9, 0.06), UDim2.fromScale(0.05, 0.915), Enum.TextXAlignment.Center, false)
 	status.TextTransparency = 0.35
 	boards[model] = { gui = gui, rows = rows, status = status }
 	model.Destroying:Once(function()
 		boards[model] = nil
 	end)
 	status.Text = "Loading..."
-	if lastGood then
-		task.spawn(function()
-			local b = boards[model]
-			if b then
-				for i, line in b.rows do
-					local r = (lastGood :: { Logic.Row })[i]
-					if r then
-						line.left.Text, line.right.Text = Logic.rowText(r, nameOf(r.userId), STAGE_WORD)
-					end
-				end
-				b.status.Text = ""
-			end
-		end)
-	end
+	task.spawn(function()
+		local b = boards[model]
+		if b then
+			drawBoard(b, lastGood or {}, if lastGood then "" else "Loading...")
+		end
+	end)
 end
 
 function nameOf(userId: number): string
@@ -247,17 +259,39 @@ function nameOf(userId: number): string
 	return names[userId]
 end
 
-local function paint(rows: { Logic.Row }, status: string)
-	for _, b in boards do
-		for i, line in b.rows do
-			local r = rows[i]
-			if r then
-				line.left.Text, line.right.Text = Logic.rowText(r, nameOf(r.userId), STAGE_WORD)
-			else
-				line.left.Text, line.right.Text = "", ""
-			end
+-- The players in this server, from their leaderstats (kept fresh every 2 s by onPlayer): the board shows them even when the
+-- store is empty, offline or failing, so it is never a blank face.
+local function liveRows(): { Logic.Live }
+	local out: { Logic.Live } = {}
+	for _, p in Players:GetPlayers() do
+		local ls = p:FindFirstChild("leaderstats")
+		local st = ls and ls:FindFirstChild("Stage")
+		local rb = ls and ls:FindFirstChild("Rebirths")
+		if st and st:IsA("IntValue") and st.Value > 0 then
+			table.insert(out, { userId = p.UserId, stage = st.Value, rebirths = if rb and rb:IsA("IntValue") then rb.Value else 0 })
 		end
-		b.status.Text = status
+	end
+	return out
+end
+
+function drawBoard(b: any, rows: { Logic.Row }, status: string)
+	local merged = Logic.mergeRows(rows, liveRows(), Logic.ROWS)
+	for i, line in b.rows do
+		local r = merged[i]
+		if r then
+			line.left.Text, line.right.Text = Logic.rowText(r, nameOf(r.userId), STAGE_WORD)
+		else
+			line.left.Text, line.right.Text = "", ""
+		end
+	end
+	b.status.Text = if #merged == 0 and status == "" then Logic.EMPTY_NOTE else status
+end
+
+local lastStatus = ""
+local function paint(rows: { Logic.Row }, status: string)
+	lastStatus = status
+	for _, b in boards do
+		drawBoard(b, rows, status)
 	end
 end
 
@@ -355,6 +389,13 @@ function LeaderboardService.start()
 		hook(m)
 	end
 	CollectionService:GetInstanceAddedSignal(World.Tags.Leaderboard):Connect(hook)
+
+	task.spawn(function()
+		while true do
+			task.wait(10) -- joins and stage ups show without a store read
+			paint(lastGood or {}, lastStatus)
+		end
+	end)
 
 	task.spawn(function()
 		task.wait(5) -- let the world and the boards appear

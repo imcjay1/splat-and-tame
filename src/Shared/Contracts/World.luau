@@ -86,6 +86,7 @@ World.Tags = {
 	GliderPad = "GliderPad", -- attributes StageId, To (StageId it glides to)
 	Summit = "Summit", -- Part on each island summit, attribute Badge (badge key)
 	IslandFarLod = "IslandFarLod", -- Model ReplicatedStorage.WorldLod.<IslandId> (was Islands.<IslandId>.FarLod until 13 Dec 2026), attribute IslandId; the client shows a clone only beyond the hide distance and hides the island's Stages, Landmark and Shell massif cells and chunks locally meanwhile; Shell.Rim and Shell.Underside (Persistent, the island's outside) stay drawn (13 Dec 2026)
+	Board = "Board", -- Part: a world sign plate painted by Shared/Boards/BoardPainter (attributes BoardKind "portal"|"stage"|"plot", Key)
 	Leaderboard = "Leaderboard", -- Hub model, attribute Board (e.g. "HighestStage")
 	FlockRing = "FlockRing", -- Hub Part, attribute Radius: Golden Flock gathering ring at home
 	AlphaSpot = "AlphaSpot", -- Part, attribute StageId: where a stage Alpha appears
