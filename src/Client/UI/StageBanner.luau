@@ -11,7 +11,7 @@ local ClientState = require(script.Parent.ClientState)
 local Copy = require(script.Parent.Copy)
 local Deps = require(script.Parent.Deps)
 local FxScreen = require(script.Parent.FxScreen)
-local Hud = require(script.Parent.Hud)
+local HudFrame = require(script.Parent.HudFrame)
 local Layout = require(script.Parent.Layout)
 local Motion = require(script.Parent.Motion)
 local RewardAdapter = require(script.Parent.RewardAdapter)
@@ -95,7 +95,7 @@ local function build(stage: any, first: boolean)
 	local rewards = if first then rewardLines(stage) else {}
 	local width = math.min(vw - 24, if first then 560 else 440)
 	local height = if first then 118 + (if #rewards > 0 then 36 else 0) else 76
-	local safeTop = Layout.celebrationTop(Layout.hud(info, Hud.buttonCount()), 0)
+	local safeTop = HudFrame.safeTop(g.AbsoluteSize, 0, info.scale)
 	local centreY = math.max(safeTop + height / 2 + 6, (if first then 0.3 else 0.22) * vh)
 	local holder, face = Ui.surface({
 		Name = if first then "FirstStageBanner" else "StageBanner", Size = UDim2.fromOffset(width, height), AnchorPoint = Vector2.new(0.5, 0.5),

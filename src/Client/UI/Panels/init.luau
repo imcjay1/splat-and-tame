@@ -6,7 +6,9 @@
 -- { title, accent, icon, watch = {state paths}, tabs?, render(content, api, args), onClose? }; the host re-renders an
 -- open panel when a watched path changes. Layout maths is PanelModels (Lune-tested). Roblox runtime.
 
+local ContextActionService = game:GetService("ContextActionService")
 local GuiService = game:GetService("GuiService")
+local ProximityPromptService = game:GetService("ProximityPromptService")
 local Players = game:GetService("Players")
 local UserInputService = game:GetService("UserInputService")
 
@@ -16,6 +18,7 @@ local ClientEvents = require(script.Parent.ClientEvents)
 local ClientState = require(script.Parent.ClientState)
 local Deps = require(script.Parent.Deps)
 local Layout = require(script.Parent.Layout)
+local PanelClose = require(script.Parent.PanelClose)
 local PanelModels = require(script.Parent.PanelModels)
 local Theme = require(script.Parent.Theme)
 local Toasts = require(script.Parent.Toasts)
@@ -301,6 +304,7 @@ function Panels.close(instant: boolean?)
 		pcall(mod.onClose, api)
 	end
 	openName = nil
+	ProximityPromptService.Enabled = PanelClose.promptsEnabled(false)
 	closeToken += 1
 	overlay:ClearAllChildren()
 	local token = closeToken
@@ -321,6 +325,15 @@ function Panels.close(instant: boolean?)
 	end, { backdrop = backdrop, blur = true })
 end
 
+-- The one way to ask for a close: X, backdrop tap, Escape, the Roblox menu and gamepad B all land here.
+function Panels.requestClose(source: string): boolean
+	if PanelClose.decide(openName ~= nil, source) ~= "close" then
+		return false
+	end
+	Panels.close()
+	return true
+end
+
 function Panels.open(name: string, args: any?)
 	local mod = modules[name]
 	if not mod then
@@ -339,6 +352,7 @@ function Panels.open(name: string, args: any?)
 	end
 	openName = name
 	openArgs = args
+	ProximityPromptService.Enabled = PanelClose.promptsEnabled(true)
 	closeToken += 1
 	tabToken += 1
 	overlay:ClearAllChildren()
@@ -478,7 +492,7 @@ function Panels.init(_root: Instance, hooks: { playTame: (any) -> (), coinBurst:
 		if id and modules[id] and id ~= openName then
 			Panels.open(id)
 		else
-			Panels.close()
+			Panels.requestClose("backdrop")
 		end
 	end)
 
@@ -525,7 +539,9 @@ function Panels.init(_root: Instance, hooks: { playTame: (any) -> (), coinBurst:
 	content:GetPropertyChangedSignal("AbsoluteCanvasSize"):Connect(updateFades)
 
 	-- close button hangs over the top-right corner (the window group is padded so it is not clipped)
-	closeHolder = Ui.closeButton(face, Panels.close).Parent :: GuiObject
+	closeHolder = Ui.closeButton(face, function()
+		Panels.requestClose("x")
+	end).Parent :: GuiObject
 	if closeHolder == face then
 		closeHolder = face -- fallback for a real UiKit that returns the holder itself
 	end
@@ -561,7 +577,9 @@ function Panels.init(_root: Instance, hooks: { playTame: (any) -> (), coinBurst:
 		eggShop = function(): any
 			return eggShop
 		end,
-		close = Panels.close,
+		close = function()
+			Panels.close()
+		end,
 		open = function(name: string, args: any?)
 			Panels.open(name, args)
 		end,
@@ -581,6 +599,22 @@ function Panels.init(_root: Instance, hooks: { playTame: (any) -> (), coinBurst:
 		Panels.applyLayout(nil)
 	end)
 	Panels.applyLayout(nil)
+
+	-- Escape and gamepad B close the open panel through the same path as the X. Escape also opens Roblox's own menu and
+	-- cannot always be sunk, so the menu opening closes the panel too (it only ever closes, never reopens).
+	ContextActionService:BindActionAtPriority("SplatPanelClose", function(_, state, input)
+		if state ~= Enum.UserInputState.Begin then
+			return Enum.ContextActionResult.Pass
+		end
+		local source = if input.KeyCode == Enum.KeyCode.Escape then "escape" else "pad_b"
+		if Panels.requestClose(source) then
+			return Enum.ContextActionResult.Sink
+		end
+		return Enum.ContextActionResult.Pass
+	end, false, Enum.ContextActionPriority.High.Value, Enum.KeyCode.Escape, Enum.KeyCode.ButtonB)
+	GuiService.MenuOpened:Connect(function()
+		Panels.requestClose("menu")
+	end)
 
 	-- Reduced motion and low effects drive Motion; the server value is the source of truth once state arrives.
 	applySettingsToMotion()

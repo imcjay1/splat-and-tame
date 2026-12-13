@@ -175,7 +175,7 @@ function Layout.hud(info: Info, buttonCount: number, opts: { quest: boolean? }?)
 		pen = { x = W - m.right - chipW, y = m.top + chipH + gap, w = chipW, h = chipH }
 		-- the strip sits under the chips, right-aligned, clear of the centred toast column and the fire zone
 		local stripW = math.min(z.stripW, W - m.left - m.right)
-		strip = { x = W - m.right - stripW, y = pen.y + pen.h + gap, w = stripW, h = stripH }
+		strip = Layout.clampX({ x = W - m.right - stripW, y = pen.y + pen.h + gap, w = stripW, h = stripH }, W, m)
 		quest = { x = goal.x, y = goal.y + goal.h + gap, w = goal.w, h = questH }
 		sideTop = goal.y + goal.h + gap + (if questH > 0 then questH + gap else 0)
 	else
@@ -193,7 +193,7 @@ function Layout.hud(info: Info, buttonCount: number, opts: { quest: boolean? }?)
 			pen = { x = (W - chipW) / 2, y = flock.y + chipH + gap, w = chipW, h = chipH }
 		end
 		local stripW = math.min(z.stripW, W - m.left - m.right)
-		strip = { x = (W - stripW) / 2, y = pen.y + pen.h + gap, w = stripW, h = stripH }
+		strip = Layout.clampX({ x = (W - stripW) / 2, y = pen.y + pen.h + gap, w = stripW, h = stripH }, W, m)
 		sideTop = strip.y + strip.h + gap
 	end
 
@@ -236,7 +236,8 @@ function Layout.hud(info: Info, buttonCount: number, opts: { quest: boolean? }?)
 	end
 	-- Toast rows are 52 px with 6 px gaps (two lines of text); fewer rows on short screens so the stack stops above the fire zone.
 	local toastX = if info.landscape then (W - toastW) / 2 else (W - toastW) / 2 + (side.w + gap) / 2
-	local toastRows = 3 -- not `rows`: that name used to shadow the side-button row count
+	-- QA round 3: phones show two rows at most; a third pushed the reveal card down onto the coin header
+	local toastRows = if info.form == "phone" then 2 else 3 -- not `rows`: that name used to shadow the side-button row count
 	if toastX + toastW > fireZone.x then
 		toastRows = math.clamp(math.floor((fireZone.y - toastTop - gap + 6) / 58), 1, 3)
 	end
@@ -275,6 +276,20 @@ function Layout.celebrationTop(h: Hud, toastRows: number?): number
 	return math.max(h.coins.y + h.coins.h + 10, if rows > 0 then toastsBottom + 8 else 0)
 end
 
+-- A y in the HUD gui's design px, as design px of another gui. The HUD gui sits below the core top bar and the notch
+-- (CoreUISafeInsets) while the celebration, banner and cinematic guis cover the whole screen (IgnoreGuiInset), so a
+-- safe-top worked out in HUD space landed `insetPx` too high there and the reveal card covered the coin header (QA
+-- round 3 issue 1). `insetPx` is the HUD gui's top offset in SCREEN px; the scales are each gui's UIScale. Pure.
+function Layout.guiY(y: number, fromScale: number, insetPx: number, toScale: number): number
+	return (insetPx + y * fromScale) / toScale
+end
+
+-- Same as celebrationTop, expressed in the design px of a full-screen gui. This is what Cinematics, Celebrations and
+-- StageBanner use.
+function Layout.celebrationTopOn(h: Hud, toastRows: number?, hudScale: number, insetPx: number, toScale: number): number
+	return Layout.guiY(Layout.celebrationTop(h, toastRows), hudScale, insetPx, toScale)
+end
+
 -- Billboard size factor for upgrade stands by camera distance (studs). Screen size shrinks slowly with
 -- distance (square-root falloff) so a board is still readable at 30 studs on a phone. Pure.
 -- Grid cell of side button i (1-based). One column: straight down. Several columns: fill row by row, and push the
@@ -297,6 +312,26 @@ function Layout.standBoardScale(distance: number, touch: boolean): number
 	local d = math.max(distance, 1)
 	local f = math.clamp((12 / d) ^ 0.5, 0.6, 1.15)
 	return f * (if touch then 1.15 else 1)
+end
+
+-- Slide a rect horizontally (and, if it still does not fit, narrow it) so it sits inside the safe area. The stage strip
+-- goes through this: QA round 3 saw its card run past the right edge at 1199 and clip at 1482. Pure.
+function Layout.clampX(r: Rect, w: number, m: Insets): Rect
+	local maxW = math.max(0, w - m.left - m.right)
+	local rw = math.min(r.w, maxW)
+	local x = math.clamp(r.x, m.left, math.max(m.left, w - m.right - rw))
+	return { x = x, y = r.y, w = rw, h = r.h }
+end
+
+-- How far (design px, positive = left) a block whose screen-px right edge is `rightPx` must move to end at `limitPx`;
+-- and the same on the left edge. Used by the runtime clamp once the real AbsolutePosition is known. Pure.
+function Layout.overshoot(leftPx: number, rightPx: number, minPx: number, maxPx: number, scale: number): number
+	if rightPx > maxPx then
+		return -(rightPx - maxPx) / scale
+	elseif leftPx < minPx then
+		return (minPx - leftPx) / scale
+	end
+	return 0
 end
 
 function Layout.overlaps(a: Rect, b: Rect): boolean
