@@ -17,7 +17,12 @@
 -- opens it. `id` is also the panel name the panel backdrop opens when the slot is tapped over another panel.
 -- `register` works before the HUD exists: the button is made at once and seated when Hud attaches the side block.
 
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+
+local ClientState = require(script.Parent.ClientState)
+local Deps = require(script.Parent.Deps)
 local Locks = require(script.Parent.Locks)
+local R = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("Logic"):WaitForChild("Retention4")) :: any
 local HudModel = require(script.Parent.HudModel)
 local Motion = require(script.Parent.Motion)
 local Theme = require(script.Parent.Theme)
@@ -51,7 +56,8 @@ type Entry = {
 	face: any,
 	holder: any,
 	badge: any,
-	badgeN: number,
+	badgeN: number, -- shown
+	wantN: number, -- asked for (setBadge or the badge function); hidden until the feature is announced
 	lock: any,
 	pulseLoop: any,
 	handle: Slot,
@@ -78,8 +84,18 @@ local function fireChanged()
 	end)
 end
 
+-- A slot's feature has had its unlock moment (QA B5: no red dot on a feature the player has not been told about).
+local function announced(e: Entry): boolean
+	local id = e.spec.featureId
+	if not id then
+		return true
+	end
+	return R.announced(Deps.Config.Unlocks, id, ClientState.get())
+end
+
 local function applyBadge(e: Entry, n: number?)
-	local v = math.max(0, math.floor(n or 0))
+	e.wantN = math.max(0, math.floor(n or 0))
+	local v = if announced(e) then e.wantN else 0
 	if v == e.badgeN then
 		return
 	end
@@ -106,6 +122,8 @@ local function startPoll()
 					if ok then
 						applyBadge(e, n)
 					end
+				elseif e.spec.featureId then
+					applyBadge(e, e.wantN) -- re-check: the dot appears once the unlock moment has played
 				end
 			end
 		end
@@ -139,7 +157,7 @@ function HudSlots.register(spec: SlotSpec): Slot
 	end
 	local e: Entry = {
 		id = spec.id, order = order, seq = seq, spec = spec, face = face, holder = holder,
-		badge = Ui.badge(face), badgeN = 0, lock = nil, pulseLoop = nil, handle = nil :: any,
+		badge = Ui.badge(face), badgeN = 0, wantN = 0, lock = nil, pulseLoop = nil, handle = nil :: any,
 	}
 	if spec.featureId then
 		-- locked until the server's first Unlock_ push (or the retention resolver) says otherwise (review #5)
@@ -182,7 +200,7 @@ function HudSlots.register(spec: SlotSpec): Slot
 	}
 	e.handle = handle
 	entries[spec.id] = e
-	if spec.badge then
+	if spec.badge or spec.featureId then
 		startPoll()
 	end
 	fireChanged()

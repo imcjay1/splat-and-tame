@@ -327,7 +327,8 @@ local function refreshGoalChip()
 			local st = Deps.stages.byOrder[n.value]
 			line = render(RC.nextUnlock.Stage, { feature = feature, stage = if st then st.displayName else tostring(n.value) })
 		else
-			line = render((RC.nextUnlock :: any)[n.kind], { feature = feature, n = n.value })
+			local key = if n.kind == "Tames" and n.value == 1 then "Tames1" else n.kind
+			line = render((RC.nextUnlock :: any)[key], { feature = feature, n = n.value })
 		end
 	end
 	Hud.setNextUnlockLine(line)
@@ -442,20 +443,27 @@ end
 
 local lastIncome: number? = nil
 local remindedThisSession = false
+local firstEarnPending = false -- the pen earned before Away earnings was announced: tell them once it is
 local function checkAway(s: any)
 	local hours = awayHours(s)
-	Hud.setPenHint(if not Locks.isLocked("OfflineEarnings") then render(RC.away.chip, { hours = hours }) else nil)
+	Hud.setPenHint(if R.announced(Config.Unlocks, "OfflineEarnings", s) then render(RC.away.chip, { hours = hours }) else nil)
 	local firstSession = (s.stats and s.stats.sessions or 1) <= 1
 	local income = s.incomePerSecond or 0
 	-- Cameron asked for a notifier: the first time the pen earns, a new player is told it keeps earning while away
 	if firstSession and lastIncome ~= nil and lastIncome <= 0 and income > 0 then
+		firstEarnPending = true
+	end
+	lastIncome = income
+	-- QA B5: nothing about away earnings until its unlock moment has played; the notice waits for it
+	local announced = R.announced(Config.Unlocks, "OfflineEarnings", s)
+	if firstEarnPending and announced then
+		firstEarnPending = false
 		task.delay(2.5, function()
 			Audio.play("toast", 0.6)
 			Notify.side({ key = "offlineOn", tone = "good", icon = "clock", seconds = 7, text = render(RC.away.firstEarn, { hours = hours }) })
 		end)
 	end
-	lastIncome = income
-	if firstSession and not remindedThisSession and os.clock() - sessionStart >= Ret.offline.leaveReminderMinutes * 60 then
+	if firstSession and announced and not remindedThisSession and os.clock() - sessionStart >= Ret.offline.leaveReminderMinutes * 60 then
 		remindedThisSession = true
 		Notify.side({ key = "offlineReminder", tone = "info", icon = "clock", seconds = 7, text = render(RC.away.reminder, { hours = hours }) })
 	end

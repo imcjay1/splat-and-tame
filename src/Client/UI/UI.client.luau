@@ -468,6 +468,7 @@ task.spawn(function()
 	end)
 
 	-- daily gift dot on the button, re-checked every 30 s (the UTC day can roll over mid-session)
+	local Retention4 = require(game:GetService("ReplicatedStorage"):WaitForChild("Shared"):WaitForChild("Logic"):WaitForChild("Retention4")) :: any
 	local toldAboutGift = false
 	local function checkDaily()
 		local s = ClientState.get()
@@ -475,7 +476,8 @@ task.spawn(function()
 			return
 		end
 		local m = PanelModels.daily(s, Deps.Config.Economy.dailyGift, os.time(), s.incomePerSecond or 0)
-		local ready = m.claimable and (s.stats.tames or 0) >= 1
+		-- QA B5 (retention4): no dot or toast for the gift before its unlock moment has played
+		local ready = m.claimable and (s.stats.tames or 0) >= 1 and Retention4.announced(Deps.Config.Unlocks, "DailyGift", s)
 		Hud.setBadge("daily", ready)
 		if ready and not toldAboutGift and (s.stats.tames or 0) >= 3 then
 			toldAboutGift = true
