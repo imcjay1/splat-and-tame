@@ -254,15 +254,17 @@ function Fx.start()
 	end
 	if FxKit.cfg.pet.listenPetShotFx then
 		task.spawn(function()
-			local folder = ReplicatedStorage:WaitForChild("CombatNet", 60)
-			local ev = folder and folder:WaitForChild("PetShotFx", 10)
-			if ev and ev:IsA("UnreliableRemoteEvent") then
-				ev.OnClientEvent:Connect(function(owner: any, fromPos: any, uid: any, drops: any)
-					if type(owner) == "number" and typeof(fromPos) == "Vector3" and type(uid) == "string" then
-						pcall(FxPets.onPetShotFx, owner, fromPos, uid, if type(drops) == "number" then drops else 0)
-					end
-				end)
+			local ok, Net = pcall(function()
+				return require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("Contracts"):WaitForChild("Net")) :: any
+			end)
+			if not ok then
+				return
 			end
+			Net.onEvent("PetShotFx", function(owner: any, fromPos: any, uid: any, drops: any)
+				if type(owner) == "number" and typeof(fromPos) == "Vector3" and type(uid) == "string" then
+					pcall(FxPets.onPetShotFx, owner, fromPos, uid, if type(drops) == "number" then drops else 0)
+				end
+			end)
 		end)
 	end
 end
