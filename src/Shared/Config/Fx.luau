@@ -26,12 +26,12 @@ Fx.textures = {
 	amb_rain_streak = "rbxassetid://102906577146913",
 	amb_lightning_bolt = "rbxassetid://112644777216484",
 	coin = "rbxassetid://97640140219326", -- the HUD coin icon, used on coin billboards
-	-- new in pass 4 (assets/fx/*.png, upload pending)
-	fx_confetti = "",
-	fx_sky_beam = "",
-	fx_rain_sheet = "",
-	fx_wind_streak = "",
-	fx_guide_chevrons = "",
+	-- new in pass 4 (assets/fx/*.png, uploaded as Images 13 Dec 2026)
+	fx_confetti = "rbxassetid://137023336689465",
+	fx_sky_beam = "rbxassetid://132084941750482",
+	fx_rain_sheet = "rbxassetid://132004004620541",
+	fx_wind_streak = "rbxassetid://120920243487165",
+	fx_guide_chevrons = "rbxassetid://139928571339459",
 }
 
 -- When a pass-4 texture has no id yet, draw with this one instead.
