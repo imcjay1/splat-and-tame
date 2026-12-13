@@ -180,15 +180,6 @@ local function onNotify(Net: any)
 			Fx.play("stageGate", { stageId = p.stageId })
 		elseif key == "ChestFound" then
 			Fx.play("chestFound", { stageId = p.stageId, coins = p.coins })
-		elseif key == "OfflineEarnings" then
-			-- on join: wait for the character and the first frames before the shower
-			task.spawn(function()
-				if not me.Character then
-					me.CharacterAdded:Wait()
-				end
-				task.wait(FxKit.cfg.offline.joinDelay)
-				Fx.play("offlineShower", { coins = p.coins })
-			end)
 		elseif key == "PetLevelUp" or key == "PetUpgraded" then
 			local slot = if type(p.uid) == "string" then FxRarity.slotOfUid(me:GetAttribute("EquippedPets"), p.uid) else nil
 			Fx.play("petLevelUp", { model = FxPets.findPet(me.UserId, slot) })
@@ -207,7 +198,7 @@ local function onNotify(Net: any)
 end
 
 -- Wires the automatic triggers: tame bubbles, TameResult, PetShotFx, Notify keys (StageUnlocked,
--- ChestFound, OfflineEarnings, PetLevelUp, PetUpgraded, PetFused), and the pass-4 LevelUp and TreeState
+-- ChestFound, PetLevelUp, PetUpgraded, PetFused), the offline claim (StatePatch), and the pass-4 LevelUp and TreeState
 -- remotes when they exist. Called once by Fx.client.luau.
 function Fx.start()
 	if started then
@@ -229,6 +220,31 @@ function Fx.start()
 
 	Net.onEvent("TameResult", FxTame.noteResult)
 	onNotify(Net)
+	-- Offline coin shower: only when the welcome-back earnings are actually collected (offline.pendingCoins
+	-- falls from above 0 to 0 in a StatePatch), never on join.
+	local lastPending: number? = nil
+	Net.onEvent("StatePatch", function(patches: any)
+		if type(patches) ~= "table" then
+			return
+		end
+		for _, pt in patches do
+			local path = if type(pt) == "table" then pt.path else nil
+			if type(path) == "table" and path[1] == "offline" then
+				local v: any = nil
+				if path[2] == "pendingCoins" then
+					v = pt.value
+				elseif path[2] == nil and type(pt.value) == "table" then
+					v = pt.value.pendingCoins
+				end
+				if type(v) == "number" then
+					if lastPending and lastPending > 0 and v <= 0 then
+						Fx.play("offlineShower", { coins = lastPending })
+					end
+					lastPending = v
+				end
+			end
+		end
+	end)
 	if remoteExists("LevelUp") then
 		Net.onEvent("LevelUp", function()
 			Fx.play("levelUp")
