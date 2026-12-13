@@ -91,64 +91,70 @@ Lighting.caps = { clock = 2.5, saturation = 0.1, density = 0.1 }
 -- 15 degrees. min is a plain floor. Set Lighting.readableClock = nil to render the palette clocks raw.
 Lighting.readableClock = { min = 7.0, knee = 16.0, slope = 0.3, max = 17.0 }
 
+-- Haze (render3, 13 Dec 2026; the review's item 9): from the hub the haze washed the other islands to pale blocks.
+-- Every preset now has less density and haze, a higher atmosphere offset (distant islands keep their colour
+-- against the sky) and a little more contrast, each island keeping its own character: Candy still the pinkest and
+-- softest, Crystal the clearest, Storm still the densest and darkest. Was (density, offset, haze, contrast):
+-- Hub and Meadow 0.28, 0.15, 1.2, 0.08; Candy 0.32, 0.2, 1.4, 0.06; Crystal 0.30, 0.1, 0.8, 0.12; Storm 0.42, 0.05,
+-- 1.7, 0.1. Sea colours are a little bluer (their island's tint) with seaTransparency 0.15 (the disc sea).
 Lighting.presets = {
 	-- Hub and Puffmeadow share the spec row. Warm sun, cool sky, gentle grade.
 	Hub = {
 		clockTime = 15.3, brightness = 2.6, exposure = 0.1,
 		ambient = 0x7A7E96, outdoorAmbient = 0x8C8FA8, shiftTop = 0xFFE2B8, shiftBottom = 0x9FB4D8,
-		atmoDensity = 0.28, atmoOffset = 0.15, atmoColor = 0xCFE6FF, atmoDecay = 0x9FC4FF, atmoGlare = 0.1, atmoHaze = 1.2,
-		ccSaturation = 0.12, ccContrast = 0.08, ccBrightness = 0.02, ccTint = 0xFFF7EC,
+		atmoDensity = 0.2, atmoOffset = 0.3, atmoColor = 0xCFE6FF, atmoDecay = 0x9FC4FF, atmoGlare = 0.1, atmoHaze = 0.6, -- spec: density 0.28; render3: offset 0.15 -> 0.3, haze 1.2 -> 0.6
+		ccSaturation = 0.12, ccContrast = 0.14, ccBrightness = 0.02, ccTint = 0xFFF7EC, -- render3: contrast 0.08 -> 0.14
 		bloomIntensity = 0.35, bloomSize = 22, bloomThreshold = 1.6,
 		raysIntensity = 0.08, raysSpread = 0.7,
 		cloudCover = 0.55, cloudDensity = 0.3, cloudColor = 0xFFFFFF,
-		seaColor = 0xEAF4FF, seaPuff = 0xFFFFFF, seaTransparency = 0,
+		seaColor = 0xCFE6FF, seaPuff = 0xEAF4FF, seaTransparency = 0.15,
 		sky = "Day",
 	},
 	Meadow = {
 		clockTime = 15.3, brightness = 2.6, exposure = 0.1,
 		ambient = 0x7A7E96, outdoorAmbient = 0x8C8FA8, shiftTop = 0xFFE2B8, shiftBottom = 0x9FB4D8,
-		atmoDensity = 0.28, atmoOffset = 0.15, atmoColor = 0xCFE6FF, atmoDecay = 0x9FC4FF, atmoGlare = 0.1, atmoHaze = 1.2,
-		ccSaturation = 0.12, ccContrast = 0.08, ccBrightness = 0.02, ccTint = 0xFFF7EC,
+		atmoDensity = 0.2, atmoOffset = 0.3, atmoColor = 0xCFE6FF, atmoDecay = 0x9FC4FF, atmoGlare = 0.1, atmoHaze = 0.6, -- spec: density 0.28; render3: offset 0.15 -> 0.3, haze 1.2 -> 0.6
+		ccSaturation = 0.12, ccContrast = 0.14, ccBrightness = 0.02, ccTint = 0xFFF7EC, -- render3: contrast 0.08 -> 0.14
 		bloomIntensity = 0.35, bloomSize = 22, bloomThreshold = 1.6,
 		raysIntensity = 0.08, raysSpread = 0.7,
 		cloudCover = 0.55, cloudDensity = 0.3, cloudColor = 0xFFFFFF,
-		seaColor = 0xEAF4FF, seaPuff = 0xFFFFFF, seaTransparency = 0,
+		seaColor = 0xCFE6FF, seaPuff = 0xEAF4FF, seaTransparency = 0.15,
 		sky = "Day",
 	},
 	-- Sugar Shelf: late-afternoon pink.
 	Candy = {
 		clockTime = 17.2, brightness = 2.4, exposure = 0.15, -- spec: brightness 2.3
 		ambient = 0x8E7A96, outdoorAmbient = 0xA48CA8, shiftTop = 0xFFD0E4, shiftBottom = 0xC8A8E0,
-		atmoDensity = 0.32, atmoOffset = 0.2, atmoColor = 0xFFD3E8, atmoDecay = 0xFF9CC8, atmoGlare = 0.15, atmoHaze = 1.4, -- spec: haze 1.6
-		ccSaturation = 0.18, ccContrast = 0.06, ccBrightness = 0.02, ccTint = 0xFFF0F6,
+		atmoDensity = 0.24, atmoOffset = 0.3, atmoColor = 0xFFD3E8, atmoDecay = 0xFF9CC8, atmoGlare = 0.15, atmoHaze = 0.8, -- spec: density 0.32, haze 1.6; render3: haze 1.4 -> 0.8
+		ccSaturation = 0.18, ccContrast = 0.12, ccBrightness = 0.02, ccTint = 0xFFF0F6,
 		bloomIntensity = 0.4, bloomSize = 24, bloomThreshold = 1.5,
 		raysIntensity = 0.1, raysSpread = 0.75,
 		cloudCover = 0.5, cloudDensity = 0.3, cloudColor = 0xFFE4F0,
-		seaColor = 0xFFE6F2, seaPuff = 0xFFF6FA, seaTransparency = 0,
+		seaColor = 0xF4D8EC, seaPuff = 0xFFEAF4, seaTransparency = 0.15,
 		sky = "Dusk",
 	},
 	-- Glassreach: crisp, high, cold morning light.
 	Crystal = {
 		clockTime = 10.5, brightness = 3.0, exposure = 0,
 		ambient = 0x8894B4, outdoorAmbient = 0x9AA8C8, shiftTop = 0xE6F2FF, shiftBottom = 0xB4C8F0,
-		atmoDensity = 0.30, atmoOffset = 0.1, atmoColor = 0xDDF0FF, atmoDecay = 0xA9C8FF, atmoGlare = 0.3, atmoHaze = 0.8,
-		ccSaturation = 0.05, ccContrast = 0.12, ccBrightness = 0, ccTint = 0xF2F8FF,
+		atmoDensity = 0.22, atmoOffset = 0.3, atmoColor = 0xDDF0FF, atmoDecay = 0xA9C8FF, atmoGlare = 0.3, atmoHaze = 0.45, -- spec: density 0.30; render3: haze 0.8 -> 0.45
+		ccSaturation = 0.05, ccContrast = 0.16, ccBrightness = 0, ccTint = 0xF2F8FF,
 		bloomIntensity = 0.5, bloomSize = 20, bloomThreshold = 1.4,
 		raysIntensity = 0.12, raysSpread = 0.6,
 		cloudCover = 0.4, cloudDensity = 0.25, cloudColor = 0xF4F8FF,
-		seaColor = 0xE4F0FF, seaPuff = 0xFFFFFF, seaTransparency = 0,
+		seaColor = 0xC8E2FF, seaPuff = 0xE8F4FF, seaTransparency = 0.15,
 		sky = "Day",
 	},
 	-- Thunderhead: moody slate, but lifted so slate creatures still read (the spec row is darker; see "spec:").
 	Storm = {
 		clockTime = 18.6, brightness = 2.1, exposure = 0.3, -- spec: brightness 1.6, no exposure lift
 		ambient = 0x58627E, outdoorAmbient = 0x56627E, shiftTop = 0xB8C8E6, shiftBottom = 0x6A7894,
-		atmoDensity = 0.42, atmoOffset = 0.05, atmoColor = 0x8A9AB4, atmoDecay = 0x3C4A5C, atmoGlare = 0, atmoHaze = 1.7, -- spec: haze 2.4
-		ccSaturation = -0.05, ccContrast = 0.1, ccBrightness = 0.04, ccTint = 0xE6F0FF, -- spec: contrast 0.15
+		atmoDensity = 0.32, atmoOffset = 0.2, atmoColor = 0x8A9AB4, atmoDecay = 0x3C4A5C, atmoGlare = 0, atmoHaze = 1.0, -- spec: density 0.42, haze 2.4; render3: haze 1.7 -> 1.0
+		ccSaturation = -0.05, ccContrast = 0.15, ccBrightness = 0.04, ccTint = 0xE6F0FF, -- spec: contrast 0.15
 		bloomIntensity = 0.6, bloomSize = 18, bloomThreshold = 1.2,
 		raysIntensity = 0.02, raysSpread = 0.5,
 		cloudCover = 0.85, cloudDensity = 0.65, cloudColor = 0x8E9AB0,
-		seaColor = 0x7C889E, seaPuff = 0x9AA6BC, seaTransparency = 0,
+		seaColor = 0x6E7C96, seaPuff = 0x8C98B0, seaTransparency = 0.15,
 		sky = "Storm",
 	},
 } :: { [string]: Preset }
@@ -202,19 +208,23 @@ Lighting.skies = {
 	Storm = { faces = NO_FACES, starCount = 0, sunAngularSize = 14, moonAngularSize = 9, celestialBodiesShown = false },
 } :: { [string]: Sky }
 
--- Cloud sea: one large plane that follows the camera in tile-sized steps (so its texture looks fixed to the
--- world) with two soft puff layers scrolling slowly over it. Cheap on every device: 1 part, 2 textures,
--- no particles. y sits under the deepest island underside (Meadow: floor 0 minus 260).
+-- Cloud sea (render3, 13 Dec 2026; the review's item 2): a soft disc, not a tile. The old sea was one opaque
+-- 2048-stud square at y -340 whose edges and corners showed from the hub and the island rims. Now an invisible
+-- part carries Decals of the radial soft-glow image over its top face: opaque in the middle, faded to nothing well
+-- inside the square, so no edge or corner ever shows. It follows the camera (tile 0: no snapping, a disc has no
+-- pattern), 600 under the island origins, below every island's bounds. 2048 is the largest a Part may be; the fade
+-- does the rest. Cost: 1 part, 2 decals, no textures scrolling, no particles.
 Lighting.cloudSea = {
 	enabled = true,
-	y = -340,
-	size = 2048, -- the largest a Part may be
-	tile = 256, -- studs per puff tile; the plane steps by whole tiles
+	y = -600,
+	size = 2048,
+	tile = 0, -- follow the camera exactly
+	image = "glow_soft", -- FxAssets key: white, alpha 1 in the middle falling to 0 at the edge
 	layers = {
-		{ studsPerTile = 256, transparency = 0.25, speedU = 2.0, speedV = 0.8 },
-		{ studsPerTile = 128, transparency = 0.5, speedU = -1.2, speedV = 1.5 }, -- divides tile, so the step stays invisible
+		{ transparency = 0 }, -- the sea colour (the preset's seaTransparency, about 0.15, applies on top)
+		{ transparency = 0.55 }, -- the puff colour over it, widening the opaque middle
 	},
-	lowEffectsLayers = 1, -- lowEffects keeps only the first puff layer
+	lowEffectsLayers = 1, -- lowEffects keeps only the first layer
 }
 
 -- Stage extras Stages.luau leaves to Ambient (its closing note): particle rate multipliers per emitter group
