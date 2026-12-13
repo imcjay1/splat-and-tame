@@ -27,6 +27,17 @@ Combat.blaster = {
 		range = 160, -- studs
 		damage = 1e7,
 	},
+	-- Per-target stats (pass 4b, stat tree Taming and Blaster nodes). Providers return them like the others,
+	-- { flat?, percent? } under these lowercase keys; the value used is flat + percent (fractions), summed over
+	-- providers and clamped here. tamePower: extra damage to Rare and above. alphaDamage: extra damage to Alphas.
+	-- splash: share of a blaster hit that also paints other creatures within splashRadius. fleeSlow: creatures
+	-- this player hits run slower for slowSeconds. paintHold: their paint fades slower. dodgeDown: they dodge
+	-- this player's shots less often.
+	targetCaps = { tamePower = 2, alphaDamage = 2, splash = 0.5, fleeSlow = 0.5, paintHold = 0.9, dodgeDown = 0.8 },
+	splashRadius = 8, -- studs (StatTree.splashRadius)
+	splashMax = 4, -- creatures painted by one splash
+	slowSeconds = 3,
+	tamePowerMinRank = 3, -- Rare
 	projectileSpeed = 190, -- studs per second; the server lands the hit after the same travel time
 	maxTravelSeconds = 0.6, -- longest flight the server waits for (very long shots land at this)
 	arcPerStud = 0.03, -- visual lob: arc height per stud of distance (0 = dead straight)

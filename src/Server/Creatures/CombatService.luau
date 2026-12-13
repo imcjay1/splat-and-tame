@@ -16,6 +16,9 @@
 --     The blaster's live stats: upgrades + Reach pet buff + every registered provider, clamped to caps.
 --   CombatService.registerStatProvider(name: string, fn: (player) -> { [stat]: { flat: number?, percent: number? } }?)
 --     Hook for the stat tree, pets and blaster skins. Re-registering a name replaces it; fn errors count as nothing.
+--     Per-target keys (pass 4b): tamePower, alphaDamage, splash, fleeSlow, paintHold, dodgeDown, each
+--     { flat?, percent? } whose flat + percent (fractions) add over providers; caps in Combat.blaster.targetCaps.
+--     getStats(player).target holds the totals.
 --   CombatService.onDamaged(fn: (info) -> ()) -> disconnect
 --     info = { player, uid, creatureId, rarity, kind, damage, crit, paint, tamed }. For quests, pet XP, analytics.
 
@@ -75,7 +78,9 @@ function CombatService.getStats(player: Player): CombatMath.Stats
 			table.insert(mods, m)
 		end
 	end
-	return CombatMath.combineStats(base, mods, Combat.blaster.caps)
+	local stats = CombatMath.combineStats(base, mods, Combat.blaster.caps)
+	stats.target = CombatMath.combineTargetStats(mods, Combat.blaster.targetCaps)
+	return stats
 end
 
 -- CreatureService installs the real implementation at start (it owns the live creature list).
