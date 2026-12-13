@@ -1,0 +1,70 @@
+--!strict
+-- Player-facing text for the onboarding flow and the unlock cards (docs/pass4_design.md section 7). Pure data.
+-- UK English, plain words, no emojis. {placeholders} are filled by OnboardingModel.fill.
+
+local Copy = {}
+
+-- Centre cards (Notify.popup). Keys are Config.Onboarding step ids.
+Copy.cards = {
+	Welcome = { title = "Welcome to Splat and Tame", body = "Paint sky creatures to tame them. Tamed creatures live in your pen and earn coins.", button = "Let's go" },
+	PenIntro = { title = "Your first creature", body = "{name} earns coins every second, even while you explore.", button = "Nice" },
+	FirstUpgrade = { title = "Get stronger", body = "Spend coins at stands to upgrade your blaster.", button = "Show me" },
+	AwayEarnings = { title = "Earn while you are away", body = "Your pen keeps earning for 2 hours after you leave. Come back to collect.", button = "Got it" },
+	QuestsIntro = { title = "Quests unlocked", body = "Finish quests for coins and XP. New ones every day.", button = "Open quests" },
+	SkillsIntro = { title = "Skill tree unlocked", body = "Every level gives you a skill point. Spend it to build your own style.", button = "Spend a point" },
+	PetsIntro = { title = "Pets unlocked", body = "Equip a creature from your pen. It follows you, boosts you and helps you paint.", button = "Choose a pet" },
+	PetUpgradeIntro = { title = "Level up your pet", body = "Pets earn XP when you tame. Spend coins to turn XP into levels.", button = "Upgrade" },
+	GoalChip = { title = "You are on your own now", body = "Your next goal is always shown here. Fusion unlocks at {fusionStage}.", button = "Play" },
+} :: { [string]: { title: string, body: string, button: string } }
+
+-- One line in the coach pill while a step is active.
+Copy.hints = {
+	FirstShotTouch = "Hold the paint button to fire",
+	FirstShotMouse = "Hold click to fire",
+	FirstShotPad = "Hold the right trigger to fire",
+	FirstTame = "Keep painting until the ring is full",
+	CrossBridge = "Cross the bridge to Puffmeadow",
+	TameFive = "Tame 5 more creatures ({have}/5)",
+	FirstUpgrade = "Buy Fire Rate at the stand",
+	OpenGate = "Open the gate to {stage}",
+	QuestsIntro = "Tap Quests to see today's quests",
+	SkillsIntro = "Pick your first skill",
+	PetsIntro = "Equip your first pet",
+	PetHelps = "Paint a creature and watch your pet join in",
+	PetUpgradeIntro = "Upgrade your pet",
+	WaitLevel = "Keep taming to reach level {level}",
+	WaitStage = "Open the next gate to keep going",
+} :: { [string]: string }
+
+-- One-off lines.
+Copy.tipCopies = "Caught one before? You keep a copy. Copies power up pets later."
+Copy.petCallout = "Your pet helps!"
+Copy.stepDone = "Nice!"
+Copy.ready = { title = "You're ready!", sub = "Go and tame the sky" }
+Copy.firstCreatureName = "Puff Bun"
+
+-- Unlock cards for the features that open after the flow (section 7, second table). Shown by UnlockCards.show,
+-- which retention4's FeatureUnlocked moment calls; keys are Config.Unlocks ids.
+Copy.unlockCards = {
+	DailyGift = { title = "Daily gift", body = "Open the chest at home once a day. Keep your streak for bigger bonuses." },
+	EggShop = { title = "Pods unlocked", body = "Buy pods for a chance at creatures you have not found yet." },
+	TravelMap = { title = "Map unlocked", body = "Jump to any stage you have opened." },
+	RushQuests = { title = "Rush quests", body = "A timed challenge appears as you play. Beat the clock for a big reward." },
+	Fusion = { title = "Fusion unlocked", body = "Spend copies to add stars to a pet. Stars boost every stat." },
+	WeeklyQuests = { title = "Weekly quests", body = "Five goals a week. Finish them all for a special pod." },
+	MakeShiny = { title = "Make Shiny", body = "Enough copies turn a pet Shiny. Shiny pets are much stronger." },
+	MakeGold = { title = "Make Gold", body = "A Shiny pet with 2 stars can become Gold." },
+	Rebirth = { title = "Rebirth unlocked", body = "Start your coins again for double income and a permanent perk." },
+} :: { [string]: { title: string, body: string } }
+Copy.unlockButton = "Nice"
+
+-- Lock lines (Locks draws these; kept here so the copy of section 7 lives in one table).
+Copy.locks = {
+	Stage = "Reach {stage} to unlock",
+	Level = "Reach level {n} to unlock",
+	Tames = "Tame {n} creatures to unlock",
+}
+
+Copy.skip = "Skip tutorial"
+
+return Copy
