@@ -61,3 +61,26 @@ and counts only props of 2 studs or more. Rebuilt kit entries and the manifest a
 - Gate views: the Candy_07 and Candy_16 Marshmallow Gates stand free past the path's turn, facing the entry, 80 to 88
   studs out and whole in the first view (astride the path near the gate only their legs showed); Candy_04's front
   reed beds moved into the lagoon. Review sheet: `_review_v4.png`.
+
+## v5 exterior (13 Dec 2026, rock1 kit)
+- Opted in: `PARAMS["theme"]["exterior"] = exterior.preset("candy", keepout=..., rim_hang_every=3, n_fragments=6)`
+  (full settings, not lite). Every stage theme is a copy of PARAMS' (`T()`, Candy_20, massif cells), so all 20 stages
+  lay plain tiles to the rim and the shell builds rim cliffs, lips, corners, lobes, the core dome and extras.
+  Keepouts: the glide lane from the Meadow summit pad to the Candy_01 beach and Candy_20's lane to Crystal.
+- Walls: `CandyStage.wall` and the massif recipe use the rock-cliff walls with lips (`wall_any`; `wall64` stays for a
+  theme without the exterior). A wall takes the colours of its higher side, whose floor its lip edges.
+- Colours (`ROCK_PAL`, `shell_post`): rim pieces take the area palette of the cell above them, so the rim runs
+  caramel, peach, lemon and vanilla round the island with the areas; Candy_A/Ab (rose rock under rose icing, one pink
+  mass) take Candy_C, and b variants take their main palette (4 rock palettes, not 8). Under the rim the cake stays
+  Neapolitan: Candy_C chocolate lobes, Candy_E vanilla core, pinnacles and stalactites.
+- Rim risers (`rim_risers`): seven stages have raised tiles on an outer edge (Candy_03 ziggurat, 07 mounds, 08 and 11
+  banks, 12 terrace, 14 slopes, 16 dais). The shell's rim tops out at the floor, so those tiles floated over an open
+  side; each run now gets outward rock courses (top 1 under the tiles), a lip and CornerOut/LipOut at island
+  corners. `shell_post` drops the rim lips they bury.
+- Extras (`candy_extras`): six iced fragment islets carrying a lollipop, cane or gumdrop round the rim, and twelve
+  stalactite clusters and toffee drips on the core's shallow rim ring, whose flat underside showed between the lobes
+  and the dome from below.
+- `cli.build_shell` calls an island's `shell_post(sh)` if it has one (two lines, generic).
+- Budgets: shell 218.8k (rim 61.6k, underside 87.2k = lobes 30.4k + core 28.7k + extras, massif 70.0k), stages
+  505.6k (max Candy_05 34.4k), island 724.5k (main: 160.9k + 464.7k = 625.6k). All 20 pass validate_layout
+  (zfight 0, walk-steps 0, entry-clear, reach). FarLod_Candy rebuilt (5,594 tris).

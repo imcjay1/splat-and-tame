@@ -19,20 +19,20 @@
  ],
  "voxelSize": 1.0,
  "voxels": [
-  640,
+  672,
   170,
-  640
+  672
  ],
- "span": 640,
+ "span": 672,
  "footprintStuds": [
-  640.0,
+  672.0,
   170.0,
-  640.0
+  672.0
  ],
  "meshSizeStuds": [
-  640.0,
+  672.0,
   170.0,
-  640.0
+  672.0
  ],
  "pivotOffset": [
   -320.0,
@@ -41,7 +41,7 @@
  ],
  "groundY": null,
  "closedSides": [],
- "tris": 4434,
+ "tris": 5594,
  "budget": 6000,
  "overBudget": false,
  "voxelCount": 0,
@@ -57,13 +57,13 @@
    "name": "FarLod_Candy",
    "material": "SmoothPlastic",
    "textured": true,
-   "tris": 4434,
+   "tris": 5594,
    "transparency": 0,
    "role": null,
    "size": [
-    640.0,
+    672.0,
     170.0,
-    640.0
+    672.0
    ],
    "centre": [
     320.0,
@@ -88,9 +88,9 @@
   "glb": "assets/kit/meshes/FarLod_Candy.glb",
   "texture:candy_a": "assets/kit/textures/FarLod_Candy__candy_a.png"
  },
- "glbHash": "78600cd0572950ea",
- "geometryHash": "45a38fc04d716643",
+ "glbHash": "e2ca5a0111b1fadc",
+ "geometryHash": "ceae15a22d2c4f85",
  "textureHash": {
-  "candy_a": "f8a8a60e64036e60"
+  "candy_a": "045174ab38806dd5"
  }
 }

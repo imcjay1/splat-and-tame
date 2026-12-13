@@ -67,6 +67,8 @@ def build_shell(mod, spec, extra=None):
         sh.underside(**({"keels": spec.params["keels"]} if spec.params.get("keels") else {}))
     if spec.massif_levels and hasattr(mod, "massif"):
         sh.massif(mod.massif)
+    if hasattr(mod, "shell_post"):  # island hook over the finished shell (e.g. per-piece exterior palettes)
+        mod.shell_post(sh)
     st = sh.stats()
     for k, v in st.items():
         print(f"_island {k}: {v}")
