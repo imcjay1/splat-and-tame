@@ -25,6 +25,43 @@ local function amountText(d: any, api: any): string
 	return if egg then PanelModels.podShort(egg.displayName) else "Pod"
 end
 
+-- "Streak 8 days. Streak bonus: +10% coins, +2h away. Next bonus at 14 days: ..." from Config.Retention.streak.
+local streakCopy: any = nil
+do
+	local client = script.Parent.Parent.Parent -- Daily -> Panels -> UI -> Client
+	local ret = client:FindFirstChild("Retention")
+	local mod = ret and ret:FindFirstChild("RetentionCopy")
+	if mod then
+		local ok, c = pcall(require, mod)
+		if ok then
+			streakCopy = (c :: any).streak
+		end
+	end
+end
+local function streakLines(state: any, api: any): string?
+	local ret = api.config.Retention
+	local streak = state.daily and state.daily.streak or 0
+	if not ret or not streakCopy or streak <= 0 then
+		return nil
+	end
+	local cur, nxt = nil, nil
+	for _, t in ret.streak.tiers do
+		if streak >= t.days then
+			cur = t
+		elseif not nxt then
+			nxt = t
+		end
+	end
+	local parts = { Copy.render(streakCopy.line, { n = streak }) }
+	if cur then
+		table.insert(parts, Copy.render(streakCopy.active, { coins = Format.percent(cur.coins), hours = cur.offlineCapHours }))
+	end
+	if nxt then
+		table.insert(parts, Copy.render(streakCopy.next, { days = nxt.days, coins = Format.percent(nxt.coins), hours = nxt.offlineCapHours }))
+	end
+	return table.concat(parts, ". ")
+end
+
 local function iconKey(d: any): string
 	if d.day == 7 then
 		return "chest_daily"
@@ -199,7 +236,16 @@ return {
 		end
 		Kit.enter(items, api)
 
-		local btnRow = Kit.row(content, math.max(64, api.minTouch + 8), 2)
+		-- pass 4 streak line (design 5.2): the streak, its standing bonus and the next tier to reach
+		local streakText = streakLines(state, api)
+		if streakText then
+			local sc = Kit.card(content, 58, nil, 2)
+			local lbl = Kit.fit(sc, streakText, Kit.type("body"), Theme.grad.gold.top, Enum.TextXAlignment.Center, UDim2.new(1, -20, 1, -8), UDim2.fromOffset(10, 4))
+			lbl.ZIndex = 5
+			Motion.popIn(Kit.holder(sc), { delay = 0.15 })
+		end
+
+		local btnRow = Kit.row(content, math.max(64, api.minTouch + 8), 3)
 		local today = m.days[m.day]
 		local label: string
 		if m.claimable then

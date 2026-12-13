@@ -182,6 +182,9 @@ HudModel.goalStyles = {
 	SaveFor = { icon = "coin_outline", accent = "buttonAlt" },
 	UnlockReady = { icon = "lock", accent = "buttonAlt" },
 	Rebirth = { icon = "rebirth", accent = "gold" },
+	-- pass 4 retention layer (Client/Retention)
+	Claim = { icon = "trophy", accent = "gold" },
+	SpendPoints = { icon = "star", accent = "good" },
 	Explore = { icon = "star", accent = "good" },
 } :: { [string]: { icon: string, accent: string } }
 
