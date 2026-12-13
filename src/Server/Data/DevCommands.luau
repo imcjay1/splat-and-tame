@@ -4,7 +4,10 @@
 --   ServerStorage.DevHooks.Call (BindableFunction): (userId, action, arg) -> plain table
 --     actions: "grant" (arg = coins), "reset", "unlock" (arg = IslandId or StageId), "flock" (arg = seconds until a Golden Flock), "forceRare" (arg = Mythic/Secret
 --     CreatureId; the next tame rolls it, nil clears), "passes" (arg = "none" | "all" | comma list such as "AutoTag,VIP": sets pass
---     ownership for that player to exactly that set, so a free-player run is possible; Studio only), "state"
+--     ownership for that player to exactly that set, so a free-player run is possible; Studio only), "state",
+--     "offline" (arg = seconds away: adds what the pen would have earned under the player's offline rules as pending
+--     coins and sends OfflineSummary, so the welcome-back card can be tested without leaving; Studio only),
+--     "copies" (arg = "<CreatureId> <n>" or { creatureId, n }: adds n copies of that species; Studio only)
 -- The hook exists because command-bar code gets its own copy of every module, so it cannot require
 -- DataService and see the live profiles.
 
@@ -86,6 +89,48 @@ local function run(player: Player, action: string, arg: any): { [string]: any }
 				pcall(PetService.recompute, player)
 			end
 		end
+	elseif action == "offline" then
+		-- pass 4 (retention4): a simulated stay away, through the same rules a real join uses
+		if not RunService:IsStudio() then
+			return { ok = false, error = "offline is Studio only" }
+		end
+		local seconds = tonumber(arg)
+		if not seconds or seconds < 1 or seconds > 7 * 86400 then
+			return { ok = false, error = "offline needs seconds from 1 to 604800" }
+		end
+		local E = DataService.engine
+		local done = DataService.act(player, function(s: any, ctx: any)
+			local rules = E.offlineRules(s, ctx.now)
+			local counted = math.min(seconds, rules.capSeconds)
+			local coins = math.floor(math.max(0, E.incomePerSecond(s, ctx.now)) * counted * rules.rate)
+			s.data.offline.pendingCoins += coins
+			s.data.offline.pendingSeconds = math.min(s.data.offline.pendingSeconds + counted, rules.capSeconds)
+			s.data.lastOnlineAt = ctx.now - seconds
+			s.queue.dirty.offline = true
+			return coins
+		end)
+		if type(done) ~= "number" then
+			return { ok = false, error = "profile not loaded" }
+		end
+		local okR, Retention = pcall(require, script.Parent.Parent.Retention.RetentionService)
+		if okR and type(Retention) == "table" and (Retention :: any).devOfflineSummary then
+			(Retention :: any).devOfflineSummary(player)
+		end
+	elseif action == "copies" then
+		if not RunService:IsStudio() then
+			return { ok = false, error = "copies is Studio only" }
+		end
+		local creatureId, n: any
+		if type(arg) == "table" then
+			creatureId, n = arg.creatureId or arg[1], tonumber(arg.n or arg[2])
+		elseif type(arg) == "string" then
+			local a, b = string.match(arg, "^(%S+)%s+(%-?%d+)$")
+			creatureId, n = a, tonumber(b)
+		end
+		if type(creatureId) ~= "string" or Config.CreatureById[creatureId] == nil or not n or n == 0 or math.abs(n) > 9999 then
+			return { ok = false, error = "copies needs \"<CreatureId> <n>\" with a real creature and n from 1 to 9999" }
+		end
+		DataService.addCopies(player, creatureId, n)
 	elseif action == "flock" then
 		local CreatureService = require(script.Parent.Parent.Creatures.CreatureService) :: any
 		CreatureService.devFlockIn(tonumber(arg) or 15)

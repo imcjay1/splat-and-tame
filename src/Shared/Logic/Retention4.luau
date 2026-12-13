@@ -333,6 +333,35 @@ function R.newlyOpen(unlocks: { any }, before: any, now: any, seen: { [string]: 
 	return out
 end
 
+-- Has the player been told about this feature yet? Open AND (its unlock moment was seen, or it was open before
+-- pass 4 under unlockBaseline). Until then nothing about it shows: no badge, chip or toast (QA B5). Works on the
+-- server profile and the client state alike. A feature id not in the list is always announced (never gated).
+function R.announced(unlocks: { any }, featureId: string, data: any): boolean
+	local f: any = nil
+	for _, u in unlocks do
+		if u.id == featureId then
+			f = u
+		end
+	end
+	if not f then
+		return true
+	end
+	if type(data) ~= "table" then
+		return false
+	end
+	local function open(stage: number, level: number, tames: number): boolean
+		return (f.stage == nil or stage >= f.stage) and (f.level == nil or level >= f.level) and (f.tames == nil or tames >= f.tames)
+	end
+	if not open(num(data.highestStage, 1), num(data.level, 1), num(data.stats and data.stats.tames, 0)) then
+		return false
+	end
+	if type(data.unlockSeen) == "table" and data.unlockSeen[featureId] == true then
+		return true
+	end
+	local b = data.unlockBaseline
+	return type(b) == "table" and open(num(b.stage, 0), num(b.level, 0), num(b.tames, 0))
+end
+
 -- The claim the goal chip names first (section 5.6 rule "Claim"), or nil. Order: offline, milestone, weekly, rush,
 -- index set. n is how many of that kind are ready.
 function R.firstClaim(c: { offline: boolean?, milestones: number?, weekly: number?, rush: boolean?, sets: number? }): (string?, number)

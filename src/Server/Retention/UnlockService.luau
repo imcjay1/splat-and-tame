@@ -29,6 +29,17 @@ for _, st in Config.Stages do
 end
 
 local last: { [Player]: Progress } = {}
+-- Notify keys that talk about a gated feature (QA B5): they wait until that feature's unlock moment has played.
+local NOTIFY_FEATURE: { [string]: string } = {
+	DailyGiftReady = "DailyGift", DailyGiftClaimed = "DailyGift",
+	QuestComplete = "Quests", QuestsRefreshed = "Quests", QuestClaimed = "Quests",
+	OfflineEarnings = "OfflineEarnings",
+	PetSlotGained = "Pets", PetLevelUp = "Pets", PetUpgraded = "PetUpgrade", PetFused = "Fusion",
+	IndexMilestone = "Index",
+}
+UnlockService.NOTIFY_FEATURE = NOTIFY_FEATURE
+local held: { [Player]: { { featureId: string, key: string, params: any } } } = {}
+local HELD_CAP = 20
 local sentThisSession: { [Player]: { [string]: boolean } } = {}
 local listeners: { (Player, string) -> () } = {}
 
@@ -42,6 +53,66 @@ local function progressOf(player: Player): Progress?
 		level = DataBridge.getLevel(player),
 		tames = (d.stats and d.stats.tames) or 0,
 	}
+end
+
+-- Open AND its unlock moment has played (seen), or it was open before pass 4 (the baseline). Until then the
+-- player hears nothing about it.
+function UnlockService.isAnnounced(player: Player, featureId: string): boolean
+	if not UnlockService.isUnlocked(player, featureId) then
+		return false
+	end
+	local d = DataBridge.view(player)
+	if not d then
+		return false
+	end
+	if type(d.unlockSeen) == "table" and d.unlockSeen[featureId] then
+		return true
+	end
+	local f = Config.UnlockById[featureId]
+	local b = d.unlockBaseline
+	if f and type(b) == "table" then
+		return (f.stage == nil or (b.stage or 0) >= f.stage) and (f.level == nil or (b.level or 0) >= f.level) and (f.tames == nil or (b.tames or 0) >= f.tames)
+	end
+	return false
+end
+
+-- DataService's notify gate: true = send now; false = held until the feature's unlock moment (one per key).
+function UnlockService.gateNotify(player: Player, key: string, params: any): boolean
+	local featureId = NOTIFY_FEATURE[key]
+	if not featureId or UnlockService.isAnnounced(player, featureId) then
+		return true
+	end
+	local list = held[player]
+	if not list then
+		list = {}
+		held[player] = list
+	end
+	for i, h in list do
+		if h.key == key then
+			table.remove(list, i)
+			break
+		end
+	end
+	if #list < HELD_CAP then
+		table.insert(list, { featureId = featureId, key = key, params = params })
+	end
+	return false
+end
+
+local function releaseHeld(player: Player)
+	local list = held[player]
+	if not list then
+		return
+	end
+	local keep = {}
+	for _, h in list do
+		if UnlockService.isAnnounced(player, h.featureId) then
+			Net.fire("Notify", player, h.key, h.params)
+		else
+			table.insert(keep, h)
+		end
+	end
+	held[player] = if #keep > 0 then keep else nil
 end
 
 function UnlockService.isUnlocked(player: Player, featureId: string): boolean
@@ -110,6 +181,7 @@ function UnlockService.start()
 		sentThisSession[player] = sentThisSession[player] or {}
 	end
 	Players.PlayerRemoving:Connect(function(player)
+		held[player] = nil
 		last[player] = nil
 		sentThisSession[player] = nil
 	end)
@@ -142,7 +214,13 @@ function UnlockService.start()
 			data.unlockSeen[featureId] = true
 			return nil
 		end)
+		-- the unlock card has played: what was held about this feature can be told now
+		releaseHeld(player)
 	end)
+	local ds = DataBridge.DataService
+	if type(ds.setNotifyGate) == "function" then
+		ds.setNotifyGate(UnlockService.gateNotify)
+	end
 
 	-- Players whose data loaded before this service started never fire PlayerDataLoaded for us: publish their
 	-- attributes now, and let the poll pick up anyone loaded (not only those seen once) as a safety net.
