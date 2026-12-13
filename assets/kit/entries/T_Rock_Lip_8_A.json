@@ -38,8 +38,7 @@
     "meadow_cb",
     "meadow_d",
     "meadow_db",
-    "meadow_e",
-    "meadow_eb"
+    "meadow_e"
   ],
   "voxelSize": 0.5,
   "voxels": [
@@ -111,9 +110,9 @@
     "glb": "assets/kit/meshes/T_Rock_Lip_8_A.glb"
   },
   "timings": {
-    "build": 0.002,
+    "build": 0.001,
     "mesh": 0.001,
-    "bake": 0.0,
+    "bake": 0.008,
     "render": 0.0
   }
 }
