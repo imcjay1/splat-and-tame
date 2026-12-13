@@ -1,0 +1,227 @@
+--!strict
+-- Pass 4 follower-pet dressing data, mirrored from assets/creatures/pass4_variants.json and PASS4_VARIANTS.md (the
+-- client cannot read JSON at runtime). tests/ui_pets4_variants.spec.luau reads the JSON and fails if a number here
+-- drifts from it. Pure: no requires, no Roblox globals (colours are 0xRRGGBB numbers; PetDress turns them into
+-- Color3).
+--
+-- Attributes on a follower Model: PetController stamps Shared/Logic/PetMath.lookAttributes (PetUid, PetVariant,
+-- FuseTier, FuseScale, Star, PetPower), so the client, the server and Client/Fx agree. PetDress reads
+--   PetVariant  "None" | "Shiny" | "Gold" | "Aurora" | "Stormglass"  (lookOf: Shiny, or the Gold look)
+--   FuseTier    1 | 2 | 3   (tier 2 from 2 stars, tier 3 from 4 stars; fuseTier below is the same rule)
+--   FuseScale   the tier's model scale (falls back to tiers[n].scale)
+--
+-- Atlas swap: atlasIds[<CreatureId>] = { Shiny = "rbxassetid://...", Gold = "rbxassetid://..." } once the upload
+-- agent has uploaded <Id>_Shiny.png and <Id>_Gold.png. Until an id is there, the documented no-upload fallback runs:
+-- Shiny = the Base texture plus a tinted Highlight (equipped pets only: Roblox draws at most 31 Highlights), Gold =
+-- TextureID cleared, Colour E6AE2E, Material Metal.
+
+local VariantSpec = {}
+
+VariantSpec.version = 1 -- pass4_variants.json "version"
+
+VariantSpec.shiny = {
+	shinyTint = { Meadow = 0x9AF0FF, Candy = 0xB8A6FF, Crystal = 0xFFB8E8, Storm = 0xFFD6F0, Hub = 0x9AF0FF },
+	highlight = { fillTransparency = 0.72, outline = 0xFFFFFF, outlineTransparency = 0.55 }, -- DepthMode Occluded
+	neonHueShift = 0.42, -- Neon add-on parts rotate hue by this much of a turn
+	light = { colour = 0xFFFFFF, brightness = 0.6, range = 7, pulseTo = 1.2, pulseEvery = 3.5, pulseSeconds = 0.5 },
+	sparkle = {
+		texture = "rbxasset://textures/particles/sparkles_main.dds",
+		colours = { 0xFFFFFF, 0xBFF6FF },
+		lightEmission = 1,
+		size = { { 0, 0 }, { 0.15, 0.35 }, { 1, 0 } },
+		lifetime = { 0.6, 1.0 },
+		rate = 6, phoneRate = 4, lowEffectsRate = 2,
+		speed = { 0.4, 0.8 },
+		spread = { 180, 180 },
+	},
+}
+
+VariantSpec.gold = {
+	metal = 0xE6AE2E, -- fallback body colour, Material Metal
+	neon = 0xFFD86A, -- Neon add-ons
+	reflectance = 0.15, -- MeshParts wearing the gold atlas
+	light = { colour = 0xFFD86A, brightness = 0.8, range = 8 },
+	shine = {
+		texture = "rbxasset://textures/particles/sparkles_main.dds",
+		colours = { 0xFFF4C4, 0xFFD86A },
+		lightEmission = 0.8,
+		size = { { 0, 0 }, { 0.2, 0.45 }, { 1, 0 } },
+		lifetime = { 0.4, 0.7 },
+		rate = 3, phoneRate = 2, lowEffectsRate = 1,
+		speed = { 0, 0.2 },
+	},
+	sweep = { every = 4, seconds = 0.35, width = 0.15, colour = 0xFFFFFF, transparency = 0.35 },
+}
+
+-- Uploaded atlas ids per species, mirrored from assets/creatures/pass4_assets.json ("live", "original", "pass4"; the
+-- test pins the copy). A species missing here, or an id that is not rbxassetid://<digits>, gets the fallback.
+VariantSpec.atlasIds = {
+	AuroraRay = { Shiny = "rbxassetid://101411369790864", Gold = "rbxassetid://83064209034278" },
+	Bloomnewt = { Shiny = "rbxassetid://113075113761434", Gold = "rbxassetid://72231522598001" },
+	Bloomtrunk = { Shiny = "rbxassetid://83603175172894", Gold = "rbxassetid://102456396215647" },
+	Boltclub = { Shiny = "rbxassetid://111835922281543", Gold = "rbxassetid://79503130464984" },
+	Boltcub = { Shiny = "rbxassetid://134689061508216", Gold = "rbxassetid://126760868353057" },
+	Boltking = { Shiny = "rbxassetid://128901177573123", Gold = "rbxassetid://85679972973568" },
+	Bonkle = { Shiny = "rbxassetid://76507642287534", Gold = "rbxassetid://117811811738805" },
+	Burrowpup = { Shiny = "rbxassetid://90048320477872", Gold = "rbxassetid://108195274343864" },
+	BurrowpupT2 = { Shiny = "rbxassetid://132411444429979", Gold = "rbxassetid://71578184566673" },
+	BurrowpupT3 = { Shiny = "rbxassetid://120517050313639", Gold = "rbxassetid://113331715872436" },
+	Clovertoe = { Shiny = "rbxassetid://111328946557910", Gold = "rbxassetid://99490035254305" },
+	Cupcrab = { Shiny = "rbxassetid://95477663017832", Gold = "rbxassetid://133181318836518" },
+	Dandywing = { Shiny = "rbxassetid://91137995706497", Gold = "rbxassetid://134826780569134" },
+	Duskfin = { Shiny = "rbxassetid://81541016711920", Gold = "rbxassetid://91308910315733" },
+	Emberbrush = { Shiny = "rbxassetid://138872213335108", Gold = "rbxassetid://74965093107558" },
+	Facetfox = { Shiny = "rbxassetid://132428655396448", Gold = "rbxassetid://132535526245805" },
+	Facetkit = { Shiny = "rbxassetid://90259898699418", Gold = "rbxassetid://91720181019016" },
+	Floeneck = { Shiny = "rbxassetid://96962369744858", Gold = "rbxassetid://115097218714735" },
+	Fortunepaw = { Shiny = "rbxassetid://138213554261742", Gold = "rbxassetid://138457481661197" },
+	Frillbud = { Shiny = "rbxassetid://109058051782434", Gold = "rbxassetid://124949946239214" },
+	Frostfang = { Shiny = "rbxassetid://138621306870727", Gold = "rbxassetid://106635572435750" },
+	Frostflit = { Shiny = "rbxassetid://138098098383998", Gold = "rbxassetid://78703401181188" },
+	Frostnip = { Shiny = "rbxassetid://101199364169706", Gold = "rbxassetid://103090346326287" },
+	Gemcloak = { Shiny = "rbxassetid://79954336099352", Gold = "rbxassetid://99378134625605" },
+	Gemwing = { Shiny = "rbxassetid://127543975539827", Gold = "rbxassetid://106954519372572" },
+	Geodeback = { Shiny = "rbxassetid://91874024509125", Gold = "rbxassetid://82949338094073" },
+	Glaciblade = { Shiny = "rbxassetid://80281563385121", Gold = "rbxassetid://84130135096058" },
+	Glacier = { Shiny = "rbxassetid://100937096233860", Gold = "rbxassetid://140635069693164" },
+	Glimmerhorn = { Shiny = "rbxassetid://72178244064598", Gold = "rbxassetid://120037177236445" },
+	Glintclaw = { Shiny = "rbxassetid://78342468253144", Gold = "rbxassetid://76906459272271" },
+	Glintpip = { Shiny = "rbxassetid://122189213151206", Gold = "rbxassetid://120789728973671" },
+	Gumdragon = { Shiny = "rbxassetid://94858598562959", Gold = "rbxassetid://71328016668227" },
+	Gumdrop = { Shiny = "rbxassetid://126201861682301", Gold = "rbxassetid://111884253544380" },
+	Gumguppy = { Shiny = "rbxassetid://122329811036073", Gold = "rbxassetid://97074463909240" },
+	Gummiboo = { Shiny = "rbxassetid://87274312470635", Gold = "rbxassetid://104863705147399" },
+	Gummigrizz = { Shiny = "rbxassetid://81466932696626", Gold = "rbxassetid://139101838291893" },
+	Gustfin = { Shiny = "rbxassetid://134429328232507", Gold = "rbxassetid://72016073683824" },
+	HaloRam = { Shiny = "rbxassetid://99771822958481", Gold = "rbxassetid://84386359393381" },
+	Hedgeback = { Shiny = "rbxassetid://81750205423941", Gold = "rbxassetid://75758671335714" },
+	Hopsprout = { Shiny = "rbxassetid://97597064730775", Gold = "rbxassetid://123007530693271" },
+	Islandback = { Shiny = "rbxassetid://129488174262964", Gold = "rbxassetid://108180756399920" },
+	Jamclaw = { Shiny = "rbxassetid://106716976020279", Gold = "rbxassetid://74467469537931" },
+	Jellybob = { Shiny = "rbxassetid://117952689612206", Gold = "rbxassetid://115982245496672" },
+	Lanternfin = { Shiny = "rbxassetid://79457352807934", Gold = "rbxassetid://87773313166134" },
+	Lanterngator = { Shiny = "rbxassetid://111812774630490", Gold = "rbxassetid://86905918351836" },
+	Lumicoil = { Shiny = "rbxassetid://88750426418068", Gold = "rbxassetid://87053999460640" },
+	Mallowseal = { Shiny = "rbxassetid://122744235097319", Gold = "rbxassetid://70919362197347" },
+	Mochipig = { Shiny = "rbxassetid://80435998595713", Gold = "rbxassetid://104955178379712" },
+	Mossloth = { Shiny = "rbxassetid://126469818312752", Gold = "rbxassetid://129508162723499" },
+	Mudlet = { Shiny = "rbxassetid://108740548246166", Gold = "rbxassetid://108851054962915" },
+	Mushbelly = { Shiny = "rbxassetid://77646606684393", Gold = "rbxassetid://100249313681818" },
+	Nimbusneck = { Shiny = "rbxassetid://91051685965794", Gold = "rbxassetid://130596401902716" },
+	Pebblit = { Shiny = "rbxassetid://90526322587670", Gold = "rbxassetid://107982590812932" },
+	Puddlepaw = { Shiny = "rbxassetid://91726906796178", Gold = "rbxassetid://125748795655669" },
+	PuffBun = { Shiny = "rbxassetid://130098467393570", Gold = "rbxassetid://130097052474259" },
+	Puffling = { Shiny = "rbxassetid://89400822535723", Gold = "rbxassetid://91169694499311" },
+	Puffram = { Shiny = "rbxassetid://103646027490607", Gold = "rbxassetid://121103176181528" },
+	RibbonKite = { Shiny = "rbxassetid://80683514274180", Gold = "rbxassetid://118762464313617" },
+	Rimewolf = { Shiny = "rbxassetid://118354139448053", Gold = "rbxassetid://103702527254578" },
+	Rumblecrab = { Shiny = "rbxassetid://117368578208850", Gold = "rbxassetid://126725507515660" },
+	Shardhorn = { Shiny = "rbxassetid://75481413822172", Gold = "rbxassetid://70433825019841" },
+	Shellcake = { Shiny = "rbxassetid://80483262466227", Gold = "rbxassetid://96731952439501" },
+	Sherbet = { Shiny = "rbxassetid://107665830493393", Gold = "rbxassetid://139154612174251" },
+	Sparkfrill = { Shiny = "rbxassetid://120201603313904", Gold = "rbxassetid://92790461335524" },
+	Spiralshell = { Shiny = "rbxassetid://129361303044153", Gold = "rbxassetid://90872837461745" },
+	Sprinkletops = { Shiny = "rbxassetid://132227876163600", Gold = "rbxassetid://82003164313458" },
+	Squallwing = { Shiny = "rbxassetid://77306626408720", Gold = "rbxassetid://116695176091422" },
+	Stormmane = { Shiny = "rbxassetid://132140419595593", Gold = "rbxassetid://107321013638831" },
+	Stormsail = { Shiny = "rbxassetid://74950867258896", Gold = "rbxassetid://107578451460778" },
+	Sugarflick = { Shiny = "rbxassetid://126762897441935", Gold = "rbxassetid://128403250164464" },
+	Sugarneck = { Shiny = "rbxassetid://117642630498555", Gold = "rbxassetid://133495159254194" },
+	Sugarsphinx = { Shiny = "rbxassetid://76889711272721", Gold = "rbxassetid://103120791134198" },
+	Swirlpus = { Shiny = "rbxassetid://89488439211943", Gold = "rbxassetid://121004325314362" },
+	Taffycat = { Shiny = "rbxassetid://106096941125814", Gold = "rbxassetid://132230180799847" },
+	Taffyhorse = { Shiny = "rbxassetid://118223682176130", Gold = "rbxassetid://100148043042037" },
+	TempestWhale = { Shiny = "rbxassetid://135621926164427", Gold = "rbxassetid://128737861800694" },
+	Tempestacle = { Shiny = "rbxassetid://100297895428106", Gold = "rbxassetid://137817880064229" },
+	Thistledome = { Shiny = "rbxassetid://82232392824240", Gold = "rbxassetid://82889253146342" },
+	Thunderback = { Shiny = "rbxassetid://83668838468449", Gold = "rbxassetid://129431765451258" },
+	Thunderbeak = { Shiny = "rbxassetid://103073944896757", Gold = "rbxassetid://74629674796935" },
+	Thunderhammer = { Shiny = "rbxassetid://87081223255927", Gold = "rbxassetid://111864467267220" },
+	Thunderjaw = { Shiny = "rbxassetid://122494546910756", Gold = "rbxassetid://75293813983693" },
+	Thunderpaw = { Shiny = "rbxassetid://91687083914756", Gold = "rbxassetid://85656970121135" },
+	Tundrabell = { Shiny = "rbxassetid://96726718726337", Gold = "rbxassetid://137940725660683" },
+	Voltjaw = { Shiny = "rbxassetid://83262989081353", Gold = "rbxassetid://101694087914273" },
+	Voltstripe = { Shiny = "rbxassetid://72245724657691", Gold = "rbxassetid://116974726766986" },
+	Zapwing = { Shiny = "rbxassetid://138305119563788", Gold = "rbxassetid://127091135302343" },
+} :: { [string]: { Shiny: string?, Gold: string? } }
+
+-- Fuse tiers (PASS4_VARIANTS.md "Fuse and evolution tiers"): runtime add-ons on the live model, no new mesh.
+VariantSpec.tiers = {
+	[1] = { scale = 1, crown = false, shards = false, wings = false, halo = false, aura = false },
+	[2] = { scale = 1.15, crown = true, shards = true, wings = false, halo = false, aura = false },
+	[3] = { scale = 1.3, crown = true, shards = true, wings = true, halo = true, aura = true },
+}
+
+-- The six live pets with their own tier set (colours from the table in PASS4_VARIANTS.md). Everyone else uses the
+-- generic recipe with the island's accent.
+VariantSpec.tierLooks = {
+	PuffBun = { crown = 0xFFD86A, accent = 0xFFFFFF, wings = 0xF4F8FF, aura = "Meadow" },
+	Emberbrush = { crown = 0xFF7A2E, accent = 0xFFB23D, wings = 0xFF8A3D, aura = "Meadow" },
+	Glintpip = { crown = 0xBFF0FF, accent = 0x8FE3FF, wings = 0xDDF6FF, aura = "Crystal" },
+	Sugarflick = { crown = 0xFFF08A, accent = 0xFF8AD1, wings = 0xFFC2E8, aura = "Candy" },
+	Thunderpaw = { crown = 0xFFE14A, accent = 0x7FD3FF, wings = 0xE8EEF8, aura = "Storm" },
+	Glimmerhorn = { crown = 0xFFB8D8, accent = 0xFFD86A, wings = 0xFFF4DC, aura = "Meadow" },
+}
+
+VariantSpec.islandAccent = { Meadow = 0x9BE36B, Candy = 0xFF8AD1, Crystal = 0x8FE3FF, Storm = 0xFFE14A, Hub = 0xFFD86A }
+VariantSpec.genericCrown = 0xFFD86A
+VariantSpec.haloColour = 0xFFF4C4
+
+function VariantSpec.variantOf(finish: string?): string
+	if finish == "WetPaint" then
+		return "Shiny"
+	elseif finish == "Prism" or finish == "Aurora" or finish == "Stormglass" then
+		return "Gold"
+	end
+	return "None"
+end
+
+-- Dressing look for a PetVariant attribute value (PetMath.lookAttributes writes the variant's display name):
+-- Shiny, or Gold for Gold and the rarer roll-only variants, which have no look of their own yet.
+function VariantSpec.lookOf(variant: any): string
+	if variant == "Shiny" then
+		return "Shiny"
+	elseif variant == "Gold" or variant == "Aurora" or variant == "Stormglass" then
+		return "Gold"
+	end
+	return "None"
+end
+
+function VariantSpec.fuseTier(star: number?): number
+	local s = if type(star) == "number" and star == star then math.floor(star) else 0
+	if s >= 4 then
+		return 3
+	elseif s >= 2 then
+		return 2
+	end
+	return 1
+end
+
+-- "Shiny" or "Gold" atlas id for a species, or nil when it has not been uploaded (use the fallback).
+function VariantSpec.atlas(creatureId: string, variant: string): string?
+	local row = VariantSpec.atlasIds[creatureId]
+	if not row then
+		return nil
+	end
+	local id = (row :: any)[variant]
+	return if type(id) == "string" and string.match(id, "^rbxassetid://%d+$") then id else nil
+end
+
+-- Emitter rate for this device and setting.
+function VariantSpec.rate(spec: { rate: number, phoneRate: number, lowEffectsRate: number }, phone: boolean, low: boolean): number
+	if low then
+		return spec.lowEffectsRate
+	end
+	return if phone then spec.phoneRate else spec.rate
+end
+
+-- Hue shift for Neon add-ons on a Shiny pet: h, s, v in 0..1, returns the rotated hue.
+function VariantSpec.shiftHue(h: number, shift: number): number
+	return (h + shift) % 1
+end
+
+function VariantSpec.hex(n: number): (number, number, number)
+	return bit32.extract(n, 16, 8), bit32.extract(n, 8, 8), bit32.extract(n, 0, 8)
+end
+
+return VariantSpec

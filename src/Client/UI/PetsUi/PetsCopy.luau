@@ -1,0 +1,135 @@
+--!strict
+-- Player-facing text for the Pets panel v2 (pets4-ui owns this table; Copy.luau keeps the older pets strings).
+-- UK English, plain words, no emojis. {placeholders} are filled by PetsCopy.render. Pure.
+
+local PetsCopy = {}
+
+PetsCopy.tabs = { pets = "Pets", fuse = "Fuse" }
+
+PetsCopy.team = {
+	title = "Team power",
+	none = "Equip a pet to boost your stats",
+	capped = "Max",
+}
+
+PetsCopy.traits = { Paint = "Damage", Coins = "Coins", Luck = "Luck", Speed = "Speed", Reach = "Range" }
+
+PetsCopy.card = {
+	power = "{power}",
+	powerLabel = "Power",
+	level = "Lv {level}/{cap}",
+	levelMax = "Lv {level} MAX",
+	boost = "+{percent} {trait}",
+	allStats = "+{percent} all stats",
+	copies = "Copies {have}/{need}",
+	copiesMax = "Copies {have}",
+	equipped = "Equipped",
+	shiny = "Shiny",
+	gold = "Gold",
+	xpReady = "XP ready",
+	xpNeeds = "Needs {xp} XP",
+	new = "New",
+}
+
+PetsCopy.detail = {
+	upgrade = "Upgrade",
+	upgradeHold = "Hold to buy more",
+	equip = "Equip",
+	unequip = "Unequip",
+	fuse = "Fuse",
+	maxLevel = "Max level",
+	levelUp = "+{n} Lv",
+	powerUp = "+{n}",
+	stats = "Boosts",
+}
+
+PetsCopy.sort = {
+	label = "Sort: {mode}",
+	Power = "Power",
+	Rarity = "Rarity",
+	Level = "Level",
+	Copies = "Copies",
+	Newest = "Newest",
+}
+
+PetsCopy.filter = {
+	label = "Show: {mode}",
+	All = "All",
+	Equipped = "Equipped",
+	Ready = "Ready",
+	Variant = "Shiny and Gold",
+}
+
+PetsCopy.slots = {
+	title = "Slots {used}/{open}",
+	equipBest = "Equip Best",
+	bestDone = "Best pets equipped",
+	empty = "Empty",
+}
+
+PetsCopy.fuse = {
+	title = "Fuse",
+	pick = "Pick a pet to fuse",
+	pickHint = "Copies come from catching the same creature again.",
+	substitute = "Use other {rarity} copies (3 for 1)",
+	substituteShort = "Substitutes",
+	Star = "Add star",
+	Shiny = "Make Shiny",
+	Gold = "Make Gold",
+	StarBody = "Star {star}: power x{mult}, +5 level cap, boosts every stat",
+	ShinyBody = "Shiny: power x{mult}, earns x{income} in the pen",
+	GoldBody = "Gold: power x{mult}, earns x{income} in the pen",
+	needCopies = "{have}/{need} copies",
+	needCoins = "{coins} coins",
+	maxStars = "All 5 stars",
+	alreadyShiny = "Already Shiny",
+	alreadyGold = "Already Gold",
+	needShiny = "Make it Shiny first",
+	needStars = "Needs {n} stars",
+	notFusable = "Cannot be fused",
+	done = "{name} fused",
+	reveal = "{name}",
+	revealStar = "{star} stars",
+	revealShiny = "Shiny!",
+	revealGold = "Gold!",
+	continue = "Nice",
+}
+
+PetsCopy.forge = { action = "Fuse pets", object = "Fusion Forge" }
+
+PetsCopy.lock = {
+	fuseLocked = "Fusion unlocks at {stage}",
+}
+
+-- Server codes for UpgradePet and FusePet -> one toast line.
+PetsCopy.codes = {
+	Locked = "Not unlocked yet",
+	Invalid = "That pet is not available",
+	MaxLevel = "Already at the max",
+	NotEnoughXp = "Tame more creatures to earn pet XP",
+	NotEnoughCoins = "Not enough coins",
+	NotEnoughCopies = "Not enough copies",
+	NoSlot = "All pet slots are full",
+	RateLimited = "Slow down a little",
+	Busy = "Try again in a moment",
+}
+
+PetsCopy.toast = {
+	-- The collect toast row with Fusion unlocked (design section 7 and 8): "Puff Bun collected. Copies 4/5"
+	collectCopies = "{text}. Copies {have}/{need}",
+}
+
+function PetsCopy.render(template: string, params: { [string]: any }?): string
+	if not params then
+		return template
+	end
+	return (string.gsub(template, "{(%w+)}", function(k: string): string?
+		local v = params[k]
+		if v == nil then
+			return nil
+		end
+		return tostring(v)
+	end))
+end
+
+return PetsCopy
