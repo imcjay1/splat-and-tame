@@ -1,0 +1,137 @@
+--!strict
+-- Points at a HUD button (or a button inside an open panel): a ring that breathes around it, a ping ring that
+-- grows and fades, and a bouncing arrow beside it pointing in. Roblox runtime; all motion through Motion.
+-- The rect is read again ten times a second, so the pointer follows layout changes and hides while the button does.
+
+local UI = script.Parent.Parent:WaitForChild("UI")
+local Motion = require(UI:WaitForChild("Motion"))
+local Ui: any = require(UI:WaitForChild("UiKit"))
+
+local Layers = require(script.Parent.Layers)
+local Targets = require(script.Parent.Targets)
+
+local HudPointer = {}
+
+local GOLD = 0xFFC93C
+local PAD = 6
+local ARROW = 46
+
+type View = { ring: Frame, ping: Frame, pingStroke: UIStroke, arrowHolder: Frame, bob: Frame, side: string?, loops: { any } }
+
+local view: View? = nil
+local getRect: (() -> Targets.Rect?)? = nil
+local token = 0
+
+local function build(): View
+	local root = Layers.pointer()
+	local ring = Ui.make("Frame", { Name = "Ring", BackgroundTransparency = 1, AnchorPoint = Vector2.new(0.5, 0.5), Active = false, Visible = false }, root)
+	Ui.corner(ring, 18)
+	Ui.stroke(ring, 4, GOLD, 0)
+	local ping = Ui.make("Frame", { Name = "Ping", BackgroundTransparency = 1, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.fromScale(1, 1), Active = false }, ring)
+	Ui.corner(ping, 20)
+	local pingStroke = Ui.stroke(ping, 3, 0xFFFFFF, 0.2)
+	local arrowHolder = Ui.make("Frame", { Name = "Pointer", BackgroundTransparency = 1, AnchorPoint = Vector2.new(0.5, 0.5), Size = UDim2.fromOffset(ARROW, ARROW), Active = false, Visible = false }, root)
+	local bob = Ui.make("Frame", { Name = "Bob", BackgroundTransparency = 1, Size = UDim2.fromScale(1, 1), Active = false }, arrowHolder)
+	local icon = Ui.icon("arrowDown", ARROW, GOLD, bob)
+	icon.AnchorPoint = Vector2.new(0.5, 0.5)
+	icon.Position = UDim2.fromScale(0.5, 0.5)
+	return { ring = ring, ping = ping, pingStroke = pingStroke, arrowHolder = arrowHolder, bob = bob, side = nil, loops = {} }
+end
+
+local function stopLoops(v: View)
+	for _, h in v.loops do
+		h:cancel()
+	end
+	v.loops = {}
+end
+
+-- Which side of the button the arrow sits on: toward the middle of the screen.
+local function sideFor(r: Targets.Rect, vw: number, vh: number): string
+	local cx, cy = r.x + r.w / 2, r.y + r.h / 2
+	if cy < vh * 0.22 then
+		return "below"
+	end
+	if cx > vw * 0.62 then
+		return "left"
+	elseif cx < vw * 0.38 then
+		return "right"
+	end
+	return "above"
+end
+
+local ROT = { above = 0, below = 180, left = -90, right = 90 } :: { [string]: number }
+local AXIS = { above = Vector2.new(0, -1), below = Vector2.new(0, 1), left = Vector2.new(-1, 0), right = Vector2.new(1, 0) } :: { [string]: Vector2 }
+
+local function place(v: View, r: Targets.Rect)
+	local root = Layers.pointer()
+	local vw, vh = root.AbsoluteSize.X, root.AbsoluteSize.Y
+	local cx, cy = r.x + r.w / 2, r.y + r.h / 2
+	v.ring.Position = UDim2.fromOffset(cx, cy)
+	v.ring.Size = UDim2.fromOffset(r.w + PAD * 2, r.h + PAD * 2)
+	local side = sideFor(r, vw, vh)
+	local axis = AXIS[side]
+	local gap = (if axis.X ~= 0 then r.w / 2 else r.h / 2) + PAD + ARROW / 2 + 6
+	v.arrowHolder.Position = UDim2.fromOffset(cx + axis.X * gap, cy + axis.Y * gap)
+	v.arrowHolder.Rotation = ROT[side]
+	if side ~= v.side then
+		v.side = side
+		stopLoops(v)
+		v.bob.Position = UDim2.fromOffset(0, 0)
+		-- the arrow bounces toward the button (in its own rotated frame "down" is always toward it)
+		table.insert(v.loops, Motion.loop(v.bob, 0.42, "sine", { Position = UDim2.fromOffset(0, 10) }, true))
+		table.insert(v.loops, Motion.breathe(v.ring, { peak = 1.06, period = 1.1 }))
+		v.ping.Size = UDim2.fromScale(1, 1)
+		v.pingStroke.Transparency = 0.2
+		table.insert(v.loops, Motion.loop(v.ping, 1.2, "decel", { Size = UDim2.new(1, 26, 1, 26) }, false))
+		table.insert(v.loops, Motion.loop(v.pingStroke, 1.2, "decel", { Transparency = 1 }, false))
+	end
+end
+
+function HudPointer.show(rectFn: () -> Targets.Rect?)
+	HudPointer.hide()
+	token += 1
+	local my = token
+	getRect = rectFn
+	local v = view or build()
+	view = v
+	v.side = nil
+	local shown = false
+	task.spawn(function()
+		while token == my do
+			local r = getRect and getRect() or nil
+			if r then
+				place(v, r)
+				if not shown then
+					shown = true
+					v.ring.Visible = true
+					v.arrowHolder.Visible = true
+					Motion.popIn(v.ring, { from = 0.5, spring = "bouncy" })
+					Motion.popIn(v.arrowHolder, { from = 0.2, spring = "bouncy", delay = 0.08 })
+				end
+			elseif shown then
+				shown = false
+				v.ring.Visible = false
+				v.arrowHolder.Visible = false
+				v.side = nil
+				stopLoops(v)
+			end
+			task.wait(0.1)
+		end
+	end)
+end
+
+function HudPointer.hide()
+	token += 1
+	getRect = nil
+	local v = view
+	if v then
+		stopLoops(v)
+		Motion.cancelAll(v.ring)
+		Motion.cancelAll(v.arrowHolder)
+		v.ring.Visible = false
+		v.arrowHolder.Visible = false
+		v.side = nil
+	end
+end
+
+return HudPointer

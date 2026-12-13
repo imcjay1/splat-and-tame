@@ -154,6 +154,7 @@ local function applyLayout()
 end
 gui:GetPropertyChangedSignal("AbsoluteSize"):Connect(applyLayout)
 UserInputService:GetPropertyChangedSignal("TouchEnabled"):Connect(applyLayout)
+require(script.Parent.HudSlots).onChanged(applyLayout)
 applyLayout()
 
 ------------------------------------------------------------------------ buttons and goal
@@ -490,12 +491,7 @@ task.spawn(function()
 		end
 	end)
 
-	-- welcome-back popup (pending offline coins are held until claimed)
 	CollectRule.seed(collect, state.index) -- what the player already has, for the first-time rule's fallback
-	local off = PanelModels.offline(state, Deps.Config.Economy.offlineMinSeconds)
-	if off.show then
-		task.wait(1.5)
-		Notify.popup({ id = "panel:offline", panel = "offline", priority = Notify.priority.high })
-	end
+	-- The welcome-back card now comes from Retention (OfflineSummary), pass 4.
 end)
 

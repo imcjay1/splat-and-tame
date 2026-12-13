@@ -56418,7 +56418,7 @@
         -320.125
       ],
       "groundY": null,
-      "tris": 17226,
+      "tris": 17244,
       "parts": [
         {
           "name": "FarLod_Crystal",
@@ -152552,6 +152552,5206 @@
       "sockets": null,
       "glb": "assets/kit/meshes/T_Rock_Bastion_H48_B.glb"
     },
+    "T_Rock_Belly_Candy_R0C0": {
+      "category": "cliff",
+      "group": "terrain",
+      "tier": "T",
+      "tags": [
+        "terrain",
+        "underside",
+        "exterior",
+        "floating"
+      ],
+      "solid": false,
+      "island": "candy",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "candy_a",
+        "candy_ab",
+        "candy_b",
+        "candy_bb",
+        "candy_c",
+        "candy_cb",
+        "candy_d",
+        "candy_db",
+        "candy_e",
+        "candy_eb"
+      ],
+      "voxelSize": 1.0,
+      "voxels": [
+        128,
+        220,
+        128
+      ],
+      "sizeStuds": [
+        128.0,
+        84.0,
+        128.0
+      ],
+      "footprintStuds": [
+        128.0,
+        220.0,
+        128.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -178.0,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 1262,
+      "parts": [
+        {
+          "name": "T_Rock_Belly_Candy_R0C0",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            128.0,
+            84.0,
+            128.0
+          ],
+          "centre": [
+            0.0,
+            178.0,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/T_Rock_Belly_Candy_R0C0.glb"
+    },
+    "T_Rock_Belly_Candy_R0C1": {
+      "category": "cliff",
+      "group": "terrain",
+      "tier": "T",
+      "tags": [
+        "terrain",
+        "underside",
+        "exterior",
+        "floating"
+      ],
+      "solid": false,
+      "island": "candy",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "candy_a",
+        "candy_ab",
+        "candy_b",
+        "candy_bb",
+        "candy_c",
+        "candy_cb",
+        "candy_d",
+        "candy_db",
+        "candy_e",
+        "candy_eb"
+      ],
+      "voxelSize": 1.0,
+      "voxels": [
+        128,
+        220,
+        128
+      ],
+      "sizeStuds": [
+        128.0,
+        144.0,
+        128.0
+      ],
+      "footprintStuds": [
+        128.0,
+        220.0,
+        128.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -148.0,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 2772,
+      "parts": [
+        {
+          "name": "T_Rock_Belly_Candy_R0C1",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            128.0,
+            144.0,
+            128.0
+          ],
+          "centre": [
+            0.0,
+            148.0,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/T_Rock_Belly_Candy_R0C1.glb"
+    },
+    "T_Rock_Belly_Candy_R0C2": {
+      "category": "cliff",
+      "group": "terrain",
+      "tier": "T",
+      "tags": [
+        "terrain",
+        "underside",
+        "exterior",
+        "floating"
+      ],
+      "solid": false,
+      "island": "candy",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "candy_a",
+        "candy_ab",
+        "candy_b",
+        "candy_bb",
+        "candy_c",
+        "candy_cb",
+        "candy_d",
+        "candy_db",
+        "candy_e",
+        "candy_eb"
+      ],
+      "voxelSize": 1.0,
+      "voxels": [
+        128,
+        220,
+        128
+      ],
+      "sizeStuds": [
+        128.0,
+        132.0,
+        128.0
+      ],
+      "footprintStuds": [
+        128.0,
+        220.0,
+        128.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -154.0,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 1708,
+      "parts": [
+        {
+          "name": "T_Rock_Belly_Candy_R0C2",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            128.0,
+            132.0,
+            128.0
+          ],
+          "centre": [
+            0.0,
+            154.0,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/T_Rock_Belly_Candy_R0C2.glb"
+    },
+    "T_Rock_Belly_Candy_R0C3": {
+      "category": "cliff",
+      "group": "terrain",
+      "tier": "T",
+      "tags": [
+        "terrain",
+        "underside",
+        "exterior",
+        "floating"
+      ],
+      "solid": false,
+      "island": "candy",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "candy_a",
+        "candy_ab",
+        "candy_b",
+        "candy_bb",
+        "candy_c",
+        "candy_cb",
+        "candy_d",
+        "candy_db",
+        "candy_e",
+        "candy_eb"
+      ],
+      "voxelSize": 1.0,
+      "voxels": [
+        128,
+        220,
+        128
+      ],
+      "sizeStuds": [
+        128.0,
+        88.0,
+        128.0
+      ],
+      "footprintStuds": [
+        128.0,
+        220.0,
+        128.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -176.0,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 1418,
+      "parts": [
+        {
+          "name": "T_Rock_Belly_Candy_R0C3",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            128.0,
+            88.0,
+            128.0
+          ],
+          "centre": [
+            0.0,
+            176.0,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/T_Rock_Belly_Candy_R0C3.glb"
+    },
+    "T_Rock_Belly_Candy_R1C0": {
+      "category": "cliff",
+      "group": "terrain",
+      "tier": "T",
+      "tags": [
+        "terrain",
+        "underside",
+        "exterior",
+        "floating"
+      ],
+      "solid": false,
+      "island": "candy",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "candy_a",
+        "candy_ab",
+        "candy_b",
+        "candy_bb",
+        "candy_c",
+        "candy_cb",
+        "candy_d",
+        "candy_db",
+        "candy_e",
+        "candy_eb"
+      ],
+      "voxelSize": 1.0,
+      "voxels": [
+        128,
+        220,
+        128
+      ],
+      "sizeStuds": [
+        128.0,
+        195.0,
+        128.0
+      ],
+      "footprintStuds": [
+        128.0,
+        220.0,
+        128.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -122.5,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 4116,
+      "parts": [
+        {
+          "name": "T_Rock_Belly_Candy_R1C0",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            128.0,
+            195.0,
+            128.0
+          ],
+          "centre": [
+            0.0,
+            122.5,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/T_Rock_Belly_Candy_R1C0.glb"
+    },
+    "T_Rock_Belly_Candy_R1C1": {
+      "category": "cliff",
+      "group": "terrain",
+      "tier": "T",
+      "tags": [
+        "terrain",
+        "underside",
+        "exterior",
+        "floating"
+      ],
+      "solid": false,
+      "island": "candy",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "candy_a",
+        "candy_ab",
+        "candy_b",
+        "candy_bb",
+        "candy_c",
+        "candy_cb",
+        "candy_d",
+        "candy_db",
+        "candy_e",
+        "candy_eb"
+      ],
+      "voxelSize": 1.0,
+      "voxels": [
+        128,
+        220,
+        128
+      ],
+      "sizeStuds": [
+        128.0,
+        117.0,
+        128.0
+      ],
+      "footprintStuds": [
+        128.0,
+        220.0,
+        128.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -89.5,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 4844,
+      "parts": [
+        {
+          "name": "T_Rock_Belly_Candy_R1C1",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            128.0,
+            117.0,
+            128.0
+          ],
+          "centre": [
+            0.0,
+            89.5,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/T_Rock_Belly_Candy_R1C1.glb"
+    },
+    "T_Rock_Belly_Candy_R1C2": {
+      "category": "cliff",
+      "group": "terrain",
+      "tier": "T",
+      "tags": [
+        "terrain",
+        "underside",
+        "exterior",
+        "floating"
+      ],
+      "solid": false,
+      "island": "candy",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "candy_a",
+        "candy_ab",
+        "candy_b",
+        "candy_bb",
+        "candy_c",
+        "candy_cb",
+        "candy_d",
+        "candy_db",
+        "candy_e",
+        "candy_eb"
+      ],
+      "voxelSize": 1.0,
+      "voxels": [
+        128,
+        220,
+        128
+      ],
+      "sizeStuds": [
+        128.0,
+        104.0,
+        128.0
+      ],
+      "footprintStuds": [
+        128.0,
+        220.0,
+        128.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -96.0,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 3016,
+      "parts": [
+        {
+          "name": "T_Rock_Belly_Candy_R1C2",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            128.0,
+            104.0,
+            128.0
+          ],
+          "centre": [
+            0.0,
+            96.0,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/T_Rock_Belly_Candy_R1C2.glb"
+    },
+    "T_Rock_Belly_Candy_R1C3": {
+      "category": "cliff",
+      "group": "terrain",
+      "tier": "T",
+      "tags": [
+        "terrain",
+        "underside",
+        "exterior",
+        "floating"
+      ],
+      "solid": false,
+      "island": "candy",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "candy_a",
+        "candy_ab",
+        "candy_b",
+        "candy_bb",
+        "candy_c",
+        "candy_cb",
+        "candy_d",
+        "candy_db",
+        "candy_e",
+        "candy_eb"
+      ],
+      "voxelSize": 1.0,
+      "voxels": [
+        128,
+        220,
+        128
+      ],
+      "sizeStuds": [
+        128.0,
+        128.0,
+        128.0
+      ],
+      "footprintStuds": [
+        128.0,
+        220.0,
+        128.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -156.0,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 2396,
+      "parts": [
+        {
+          "name": "T_Rock_Belly_Candy_R1C3",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            128.0,
+            128.0,
+            128.0
+          ],
+          "centre": [
+            0.0,
+            156.0,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/T_Rock_Belly_Candy_R1C3.glb"
+    },
+    "T_Rock_Belly_Candy_R2C0": {
+      "category": "cliff",
+      "group": "terrain",
+      "tier": "T",
+      "tags": [
+        "terrain",
+        "underside",
+        "exterior",
+        "floating"
+      ],
+      "solid": false,
+      "island": "candy",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "candy_a",
+        "candy_ab",
+        "candy_b",
+        "candy_bb",
+        "candy_c",
+        "candy_cb",
+        "candy_d",
+        "candy_db",
+        "candy_e",
+        "candy_eb"
+      ],
+      "voxelSize": 1.0,
+      "voxels": [
+        128,
+        220,
+        128
+      ],
+      "sizeStuds": [
+        128.0,
+        171.0,
+        128.0
+      ],
+      "footprintStuds": [
+        128.0,
+        220.0,
+        128.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -134.5,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 3596,
+      "parts": [
+        {
+          "name": "T_Rock_Belly_Candy_R2C0",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            128.0,
+            171.0,
+            128.0
+          ],
+          "centre": [
+            0.0,
+            134.5,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/T_Rock_Belly_Candy_R2C0.glb"
+    },
+    "T_Rock_Belly_Candy_R2C1": {
+      "category": "cliff",
+      "group": "terrain",
+      "tier": "T",
+      "tags": [
+        "terrain",
+        "underside",
+        "exterior",
+        "floating"
+      ],
+      "solid": false,
+      "island": "candy",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "candy_a",
+        "candy_ab",
+        "candy_b",
+        "candy_bb",
+        "candy_c",
+        "candy_cb",
+        "candy_d",
+        "candy_db",
+        "candy_e",
+        "candy_eb"
+      ],
+      "voxelSize": 1.0,
+      "voxels": [
+        128,
+        220,
+        128
+      ],
+      "sizeStuds": [
+        128.0,
+        116.0,
+        128.0
+      ],
+      "footprintStuds": [
+        128.0,
+        220.0,
+        128.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -66.0,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 6762,
+      "parts": [
+        {
+          "name": "T_Rock_Belly_Candy_R2C1",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            128.0,
+            116.0,
+            128.0
+          ],
+          "centre": [
+            0.0,
+            66.0,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/T_Rock_Belly_Candy_R2C1.glb"
+    },
+    "T_Rock_Belly_Candy_R2C2": {
+      "category": "cliff",
+      "group": "terrain",
+      "tier": "T",
+      "tags": [
+        "terrain",
+        "underside",
+        "exterior",
+        "floating"
+      ],
+      "solid": false,
+      "island": "candy",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "candy_a",
+        "candy_ab",
+        "candy_b",
+        "candy_bb",
+        "candy_c",
+        "candy_cb",
+        "candy_d",
+        "candy_db",
+        "candy_e",
+        "candy_eb"
+      ],
+      "voxelSize": 1.0,
+      "voxels": [
+        128,
+        220,
+        128
+      ],
+      "sizeStuds": [
+        128.0,
+        122.0,
+        128.0
+      ],
+      "footprintStuds": [
+        128.0,
+        220.0,
+        128.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -63.0,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 7012,
+      "parts": [
+        {
+          "name": "T_Rock_Belly_Candy_R2C2",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            128.0,
+            122.0,
+            128.0
+          ],
+          "centre": [
+            0.0,
+            63.0,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/T_Rock_Belly_Candy_R2C2.glb"
+    },
+    "T_Rock_Belly_Candy_R2C3": {
+      "category": "cliff",
+      "group": "terrain",
+      "tier": "T",
+      "tags": [
+        "terrain",
+        "underside",
+        "exterior",
+        "floating"
+      ],
+      "solid": false,
+      "island": "candy",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "candy_a",
+        "candy_ab",
+        "candy_b",
+        "candy_bb",
+        "candy_c",
+        "candy_cb",
+        "candy_d",
+        "candy_db",
+        "candy_e",
+        "candy_eb"
+      ],
+      "voxelSize": 1.0,
+      "voxels": [
+        128,
+        220,
+        128
+      ],
+      "sizeStuds": [
+        128.0,
+        162.0,
+        128.0
+      ],
+      "footprintStuds": [
+        128.0,
+        220.0,
+        128.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -139.0,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 2722,
+      "parts": [
+        {
+          "name": "T_Rock_Belly_Candy_R2C3",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            128.0,
+            162.0,
+            128.0
+          ],
+          "centre": [
+            0.0,
+            139.0,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/T_Rock_Belly_Candy_R2C3.glb"
+    },
+    "T_Rock_Belly_Candy_R3C0": {
+      "category": "cliff",
+      "group": "terrain",
+      "tier": "T",
+      "tags": [
+        "terrain",
+        "underside",
+        "exterior",
+        "floating"
+      ],
+      "solid": false,
+      "island": "candy",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "candy_a",
+        "candy_ab",
+        "candy_b",
+        "candy_bb",
+        "candy_c",
+        "candy_cb",
+        "candy_d",
+        "candy_db",
+        "candy_e",
+        "candy_eb"
+      ],
+      "voxelSize": 1.0,
+      "voxels": [
+        128,
+        220,
+        128
+      ],
+      "sizeStuds": [
+        128.0,
+        96.0,
+        128.0
+      ],
+      "footprintStuds": [
+        128.0,
+        220.0,
+        128.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -172.0,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 1852,
+      "parts": [
+        {
+          "name": "T_Rock_Belly_Candy_R3C0",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            128.0,
+            96.0,
+            128.0
+          ],
+          "centre": [
+            0.0,
+            172.0,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/T_Rock_Belly_Candy_R3C0.glb"
+    },
+    "T_Rock_Belly_Candy_R3C1": {
+      "category": "cliff",
+      "group": "terrain",
+      "tier": "T",
+      "tags": [
+        "terrain",
+        "underside",
+        "exterior",
+        "floating"
+      ],
+      "solid": false,
+      "island": "candy",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "candy_a",
+        "candy_ab",
+        "candy_b",
+        "candy_bb",
+        "candy_c",
+        "candy_cb",
+        "candy_d",
+        "candy_db",
+        "candy_e",
+        "candy_eb"
+      ],
+      "voxelSize": 1.0,
+      "voxels": [
+        128,
+        220,
+        128
+      ],
+      "sizeStuds": [
+        128.0,
+        152.0,
+        128.0
+      ],
+      "footprintStuds": [
+        128.0,
+        220.0,
+        128.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -144.0,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 3034,
+      "parts": [
+        {
+          "name": "T_Rock_Belly_Candy_R3C1",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            128.0,
+            152.0,
+            128.0
+          ],
+          "centre": [
+            0.0,
+            144.0,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/T_Rock_Belly_Candy_R3C1.glb"
+    },
+    "T_Rock_Belly_Candy_R3C2": {
+      "category": "cliff",
+      "group": "terrain",
+      "tier": "T",
+      "tags": [
+        "terrain",
+        "underside",
+        "exterior",
+        "floating"
+      ],
+      "solid": false,
+      "island": "candy",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "candy_a",
+        "candy_ab",
+        "candy_b",
+        "candy_bb",
+        "candy_c",
+        "candy_cb",
+        "candy_d",
+        "candy_db",
+        "candy_e",
+        "candy_eb"
+      ],
+      "voxelSize": 1.0,
+      "voxels": [
+        128,
+        220,
+        128
+      ],
+      "sizeStuds": [
+        128.0,
+        120.0,
+        128.0
+      ],
+      "footprintStuds": [
+        128.0,
+        220.0,
+        128.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -160.0,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 1676,
+      "parts": [
+        {
+          "name": "T_Rock_Belly_Candy_R3C2",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            128.0,
+            120.0,
+            128.0
+          ],
+          "centre": [
+            0.0,
+            160.0,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/T_Rock_Belly_Candy_R3C2.glb"
+    },
+    "T_Rock_Belly_Candy_R3C3": {
+      "category": "cliff",
+      "group": "terrain",
+      "tier": "T",
+      "tags": [
+        "terrain",
+        "underside",
+        "exterior",
+        "floating"
+      ],
+      "solid": false,
+      "island": "candy",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "candy_a",
+        "candy_ab",
+        "candy_b",
+        "candy_bb",
+        "candy_c",
+        "candy_cb",
+        "candy_d",
+        "candy_db",
+        "candy_e",
+        "candy_eb"
+      ],
+      "voxelSize": 1.0,
+      "voxels": [
+        128,
+        220,
+        128
+      ],
+      "sizeStuds": [
+        128.0,
+        112.0,
+        128.0
+      ],
+      "footprintStuds": [
+        128.0,
+        220.0,
+        128.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -164.0,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 1894,
+      "parts": [
+        {
+          "name": "T_Rock_Belly_Candy_R3C3",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            128.0,
+            112.0,
+            128.0
+          ],
+          "centre": [
+            0.0,
+            164.0,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/T_Rock_Belly_Candy_R3C3.glb"
+    },
+    "T_Rock_Belly_Crystal_R0C0": {
+      "category": "cliff",
+      "group": "terrain",
+      "tier": "T",
+      "tags": [
+        "terrain",
+        "underside",
+        "exterior",
+        "floating"
+      ],
+      "solid": false,
+      "island": "crystal",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "crystal_a",
+        "crystal_ab",
+        "crystal_b",
+        "crystal_bb",
+        "crystal_c",
+        "crystal_cb",
+        "crystal_d",
+        "crystal_db",
+        "crystal_e",
+        "crystal_eb"
+      ],
+      "voxelSize": 1.0,
+      "voxels": [
+        128,
+        220,
+        128
+      ],
+      "sizeStuds": [
+        128.0,
+        112.0,
+        128.0
+      ],
+      "footprintStuds": [
+        128.0,
+        220.0,
+        128.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -164.0,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 1288,
+      "parts": [
+        {
+          "name": "T_Rock_Belly_Crystal_R0C0",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            128.0,
+            112.0,
+            128.0
+          ],
+          "centre": [
+            0.0,
+            164.0,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/T_Rock_Belly_Crystal_R0C0.glb"
+    },
+    "T_Rock_Belly_Crystal_R0C1": {
+      "category": "cliff",
+      "group": "terrain",
+      "tier": "T",
+      "tags": [
+        "terrain",
+        "underside",
+        "exterior",
+        "floating"
+      ],
+      "solid": false,
+      "island": "crystal",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "crystal_a",
+        "crystal_ab",
+        "crystal_b",
+        "crystal_bb",
+        "crystal_c",
+        "crystal_cb",
+        "crystal_d",
+        "crystal_db",
+        "crystal_e",
+        "crystal_eb"
+      ],
+      "voxelSize": 1.0,
+      "voxels": [
+        128,
+        220,
+        128
+      ],
+      "sizeStuds": [
+        128.0,
+        144.0,
+        128.0
+      ],
+      "footprintStuds": [
+        128.0,
+        220.0,
+        128.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -148.0,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 1998,
+      "parts": [
+        {
+          "name": "T_Rock_Belly_Crystal_R0C1",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            128.0,
+            144.0,
+            128.0
+          ],
+          "centre": [
+            0.0,
+            148.0,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/T_Rock_Belly_Crystal_R0C1.glb"
+    },
+    "T_Rock_Belly_Crystal_R0C2": {
+      "category": "cliff",
+      "group": "terrain",
+      "tier": "T",
+      "tags": [
+        "terrain",
+        "underside",
+        "exterior",
+        "floating"
+      ],
+      "solid": false,
+      "island": "crystal",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "crystal_a",
+        "crystal_ab",
+        "crystal_b",
+        "crystal_bb",
+        "crystal_c",
+        "crystal_cb",
+        "crystal_d",
+        "crystal_db",
+        "crystal_e",
+        "crystal_eb"
+      ],
+      "voxelSize": 1.0,
+      "voxels": [
+        128,
+        220,
+        128
+      ],
+      "sizeStuds": [
+        128.0,
+        144.0,
+        128.0
+      ],
+      "footprintStuds": [
+        128.0,
+        220.0,
+        128.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -148.0,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 1704,
+      "parts": [
+        {
+          "name": "T_Rock_Belly_Crystal_R0C2",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            128.0,
+            144.0,
+            128.0
+          ],
+          "centre": [
+            0.0,
+            148.0,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/T_Rock_Belly_Crystal_R0C2.glb"
+    },
+    "T_Rock_Belly_Crystal_R0C3": {
+      "category": "cliff",
+      "group": "terrain",
+      "tier": "T",
+      "tags": [
+        "terrain",
+        "underside",
+        "exterior",
+        "floating"
+      ],
+      "solid": false,
+      "island": "crystal",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "crystal_a",
+        "crystal_ab",
+        "crystal_b",
+        "crystal_bb",
+        "crystal_c",
+        "crystal_cb",
+        "crystal_d",
+        "crystal_db",
+        "crystal_e",
+        "crystal_eb"
+      ],
+      "voxelSize": 1.0,
+      "voxels": [
+        128,
+        220,
+        128
+      ],
+      "sizeStuds": [
+        128.0,
+        120.0,
+        128.0
+      ],
+      "footprintStuds": [
+        128.0,
+        220.0,
+        128.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -160.0,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 1404,
+      "parts": [
+        {
+          "name": "T_Rock_Belly_Crystal_R0C3",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            128.0,
+            120.0,
+            128.0
+          ],
+          "centre": [
+            0.0,
+            160.0,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/T_Rock_Belly_Crystal_R0C3.glb"
+    },
+    "T_Rock_Belly_Crystal_R1C0": {
+      "category": "cliff",
+      "group": "terrain",
+      "tier": "T",
+      "tags": [
+        "terrain",
+        "underside",
+        "exterior",
+        "floating"
+      ],
+      "solid": false,
+      "island": "crystal",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "crystal_a",
+        "crystal_ab",
+        "crystal_b",
+        "crystal_bb",
+        "crystal_c",
+        "crystal_cb",
+        "crystal_d",
+        "crystal_db",
+        "crystal_e",
+        "crystal_eb"
+      ],
+      "voxelSize": 1.0,
+      "voxels": [
+        128,
+        220,
+        128
+      ],
+      "sizeStuds": [
+        128.0,
+        174.0,
+        128.0
+      ],
+      "footprintStuds": [
+        128.0,
+        220.0,
+        128.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -133.0,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 2810,
+      "parts": [
+        {
+          "name": "T_Rock_Belly_Crystal_R1C0",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            128.0,
+            174.0,
+            128.0
+          ],
+          "centre": [
+            0.0,
+            133.0,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/T_Rock_Belly_Crystal_R1C0.glb"
+    },
+    "T_Rock_Belly_Crystal_R1C1": {
+      "category": "cliff",
+      "group": "terrain",
+      "tier": "T",
+      "tags": [
+        "terrain",
+        "underside",
+        "exterior",
+        "floating"
+      ],
+      "solid": false,
+      "island": "crystal",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "crystal_a",
+        "crystal_ab",
+        "crystal_b",
+        "crystal_bb",
+        "crystal_c",
+        "crystal_cb",
+        "crystal_d",
+        "crystal_db",
+        "crystal_e",
+        "crystal_eb"
+      ],
+      "voxelSize": 1.0,
+      "voxels": [
+        128,
+        220,
+        128
+      ],
+      "sizeStuds": [
+        128.0,
+        114.0,
+        128.0
+      ],
+      "footprintStuds": [
+        128.0,
+        220.0,
+        128.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -67.0,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 2556,
+      "parts": [
+        {
+          "name": "T_Rock_Belly_Crystal_R1C1",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            128.0,
+            114.0,
+            128.0
+          ],
+          "centre": [
+            0.0,
+            67.0,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/T_Rock_Belly_Crystal_R1C1.glb"
+    },
+    "T_Rock_Belly_Crystal_R1C2": {
+      "category": "cliff",
+      "group": "terrain",
+      "tier": "T",
+      "tags": [
+        "terrain",
+        "underside",
+        "exterior",
+        "floating"
+      ],
+      "solid": false,
+      "island": "crystal",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "crystal_a",
+        "crystal_ab",
+        "crystal_b",
+        "crystal_bb",
+        "crystal_c",
+        "crystal_cb",
+        "crystal_d",
+        "crystal_db",
+        "crystal_e",
+        "crystal_eb"
+      ],
+      "voxelSize": 1.0,
+      "voxels": [
+        128,
+        220,
+        128
+      ],
+      "sizeStuds": [
+        128.0,
+        136.0,
+        128.0
+      ],
+      "footprintStuds": [
+        128.0,
+        220.0,
+        128.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -72.0,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 6270,
+      "parts": [
+        {
+          "name": "T_Rock_Belly_Crystal_R1C2",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            128.0,
+            136.0,
+            128.0
+          ],
+          "centre": [
+            0.0,
+            72.0,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/T_Rock_Belly_Crystal_R1C2.glb"
+    },
+    "T_Rock_Belly_Crystal_R1C3": {
+      "category": "cliff",
+      "group": "terrain",
+      "tier": "T",
+      "tags": [
+        "terrain",
+        "underside",
+        "exterior",
+        "floating"
+      ],
+      "solid": false,
+      "island": "crystal",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "crystal_a",
+        "crystal_ab",
+        "crystal_b",
+        "crystal_bb",
+        "crystal_c",
+        "crystal_cb",
+        "crystal_d",
+        "crystal_db",
+        "crystal_e",
+        "crystal_eb"
+      ],
+      "voxelSize": 1.0,
+      "voxels": [
+        128,
+        220,
+        128
+      ],
+      "sizeStuds": [
+        128.0,
+        120.0,
+        128.0
+      ],
+      "footprintStuds": [
+        128.0,
+        220.0,
+        128.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -160.0,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 1776,
+      "parts": [
+        {
+          "name": "T_Rock_Belly_Crystal_R1C3",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            128.0,
+            120.0,
+            128.0
+          ],
+          "centre": [
+            0.0,
+            160.0,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/T_Rock_Belly_Crystal_R1C3.glb"
+    },
+    "T_Rock_Belly_Crystal_R2C0": {
+      "category": "cliff",
+      "group": "terrain",
+      "tier": "T",
+      "tags": [
+        "terrain",
+        "underside",
+        "exterior",
+        "floating"
+      ],
+      "solid": false,
+      "island": "crystal",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "crystal_a",
+        "crystal_ab",
+        "crystal_b",
+        "crystal_bb",
+        "crystal_c",
+        "crystal_cb",
+        "crystal_d",
+        "crystal_db",
+        "crystal_e",
+        "crystal_eb"
+      ],
+      "voxelSize": 1.0,
+      "voxels": [
+        128,
+        220,
+        128
+      ],
+      "sizeStuds": [
+        128.0,
+        108.0,
+        128.0
+      ],
+      "footprintStuds": [
+        128.0,
+        220.0,
+        128.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -166.0,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 1658,
+      "parts": [
+        {
+          "name": "T_Rock_Belly_Crystal_R2C0",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            128.0,
+            108.0,
+            128.0
+          ],
+          "centre": [
+            0.0,
+            166.0,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/T_Rock_Belly_Crystal_R2C0.glb"
+    },
+    "T_Rock_Belly_Crystal_R2C1": {
+      "category": "cliff",
+      "group": "terrain",
+      "tier": "T",
+      "tags": [
+        "terrain",
+        "underside",
+        "exterior",
+        "floating"
+      ],
+      "solid": false,
+      "island": "crystal",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "crystal_a",
+        "crystal_ab",
+        "crystal_b",
+        "crystal_bb",
+        "crystal_c",
+        "crystal_cb",
+        "crystal_d",
+        "crystal_db",
+        "crystal_e",
+        "crystal_eb"
+      ],
+      "voxelSize": 1.0,
+      "voxels": [
+        128,
+        220,
+        128
+      ],
+      "sizeStuds": [
+        128.0,
+        114.0,
+        128.0
+      ],
+      "footprintStuds": [
+        128.0,
+        220.0,
+        128.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -91.0,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 2950,
+      "parts": [
+        {
+          "name": "T_Rock_Belly_Crystal_R2C1",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            128.0,
+            114.0,
+            128.0
+          ],
+          "centre": [
+            0.0,
+            91.0,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/T_Rock_Belly_Crystal_R2C1.glb"
+    },
+    "T_Rock_Belly_Crystal_R2C2": {
+      "category": "cliff",
+      "group": "terrain",
+      "tier": "T",
+      "tags": [
+        "terrain",
+        "underside",
+        "exterior",
+        "floating"
+      ],
+      "solid": false,
+      "island": "crystal",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "crystal_a",
+        "crystal_ab",
+        "crystal_b",
+        "crystal_bb",
+        "crystal_c",
+        "crystal_cb",
+        "crystal_d",
+        "crystal_db",
+        "crystal_e",
+        "crystal_eb"
+      ],
+      "voxelSize": 1.0,
+      "voxels": [
+        128,
+        220,
+        128
+      ],
+      "sizeStuds": [
+        128.0,
+        86.0,
+        128.0
+      ],
+      "footprintStuds": [
+        128.0,
+        220.0,
+        128.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -65.0,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 2992,
+      "parts": [
+        {
+          "name": "T_Rock_Belly_Crystal_R2C2",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            128.0,
+            86.0,
+            128.0
+          ],
+          "centre": [
+            0.0,
+            65.0,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/T_Rock_Belly_Crystal_R2C2.glb"
+    },
+    "T_Rock_Belly_Crystal_R2C3": {
+      "category": "cliff",
+      "group": "terrain",
+      "tier": "T",
+      "tags": [
+        "terrain",
+        "underside",
+        "exterior",
+        "floating"
+      ],
+      "solid": false,
+      "island": "crystal",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "crystal_a",
+        "crystal_ab",
+        "crystal_b",
+        "crystal_bb",
+        "crystal_c",
+        "crystal_cb",
+        "crystal_d",
+        "crystal_db",
+        "crystal_e",
+        "crystal_eb"
+      ],
+      "voxelSize": 1.0,
+      "voxels": [
+        128,
+        220,
+        128
+      ],
+      "sizeStuds": [
+        128.0,
+        144.0,
+        128.0
+      ],
+      "footprintStuds": [
+        128.0,
+        220.0,
+        128.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -148.0,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 1662,
+      "parts": [
+        {
+          "name": "T_Rock_Belly_Crystal_R2C3",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            128.0,
+            144.0,
+            128.0
+          ],
+          "centre": [
+            0.0,
+            148.0,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/T_Rock_Belly_Crystal_R2C3.glb"
+    },
+    "T_Rock_Belly_Crystal_R3C0": {
+      "category": "cliff",
+      "group": "terrain",
+      "tier": "T",
+      "tags": [
+        "terrain",
+        "underside",
+        "exterior",
+        "floating"
+      ],
+      "solid": false,
+      "island": "crystal",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "crystal_a",
+        "crystal_ab",
+        "crystal_b",
+        "crystal_bb",
+        "crystal_c",
+        "crystal_cb",
+        "crystal_d",
+        "crystal_db",
+        "crystal_e",
+        "crystal_eb"
+      ],
+      "voxelSize": 1.0,
+      "voxels": [
+        128,
+        220,
+        128
+      ],
+      "sizeStuds": [
+        128.0,
+        90.0,
+        128.0
+      ],
+      "footprintStuds": [
+        128.0,
+        220.0,
+        128.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -175.0,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 1390,
+      "parts": [
+        {
+          "name": "T_Rock_Belly_Crystal_R3C0",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            128.0,
+            90.0,
+            128.0
+          ],
+          "centre": [
+            0.0,
+            175.0,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/T_Rock_Belly_Crystal_R3C0.glb"
+    },
+    "T_Rock_Belly_Crystal_R3C1": {
+      "category": "cliff",
+      "group": "terrain",
+      "tier": "T",
+      "tags": [
+        "terrain",
+        "underside",
+        "exterior",
+        "floating"
+      ],
+      "solid": false,
+      "island": "crystal",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "crystal_a",
+        "crystal_ab",
+        "crystal_b",
+        "crystal_bb",
+        "crystal_c",
+        "crystal_cb",
+        "crystal_d",
+        "crystal_db",
+        "crystal_e",
+        "crystal_eb"
+      ],
+      "voxelSize": 1.0,
+      "voxels": [
+        128,
+        220,
+        128
+      ],
+      "sizeStuds": [
+        128.0,
+        112.0,
+        128.0
+      ],
+      "footprintStuds": [
+        128.0,
+        220.0,
+        128.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -164.0,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 1344,
+      "parts": [
+        {
+          "name": "T_Rock_Belly_Crystal_R3C1",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            128.0,
+            112.0,
+            128.0
+          ],
+          "centre": [
+            0.0,
+            164.0,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/T_Rock_Belly_Crystal_R3C1.glb"
+    },
+    "T_Rock_Belly_Crystal_R3C2": {
+      "category": "cliff",
+      "group": "terrain",
+      "tier": "T",
+      "tags": [
+        "terrain",
+        "underside",
+        "exterior",
+        "floating"
+      ],
+      "solid": false,
+      "island": "crystal",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "crystal_a",
+        "crystal_ab",
+        "crystal_b",
+        "crystal_bb",
+        "crystal_c",
+        "crystal_cb",
+        "crystal_d",
+        "crystal_db",
+        "crystal_e",
+        "crystal_eb"
+      ],
+      "voxelSize": 1.0,
+      "voxels": [
+        128,
+        220,
+        128
+      ],
+      "sizeStuds": [
+        128.0,
+        136.0,
+        128.0
+      ],
+      "footprintStuds": [
+        128.0,
+        220.0,
+        128.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -152.0,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 1288,
+      "parts": [
+        {
+          "name": "T_Rock_Belly_Crystal_R3C2",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            128.0,
+            136.0,
+            128.0
+          ],
+          "centre": [
+            0.0,
+            152.0,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/T_Rock_Belly_Crystal_R3C2.glb"
+    },
+    "T_Rock_Belly_Crystal_R3C3": {
+      "category": "cliff",
+      "group": "terrain",
+      "tier": "T",
+      "tags": [
+        "terrain",
+        "underside",
+        "exterior",
+        "floating"
+      ],
+      "solid": false,
+      "island": "crystal",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "crystal_a",
+        "crystal_ab",
+        "crystal_b",
+        "crystal_bb",
+        "crystal_c",
+        "crystal_cb",
+        "crystal_d",
+        "crystal_db",
+        "crystal_e",
+        "crystal_eb"
+      ],
+      "voxelSize": 1.0,
+      "voxels": [
+        128,
+        220,
+        128
+      ],
+      "sizeStuds": [
+        128.0,
+        112.0,
+        128.0
+      ],
+      "footprintStuds": [
+        128.0,
+        220.0,
+        128.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -164.0,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 1286,
+      "parts": [
+        {
+          "name": "T_Rock_Belly_Crystal_R3C3",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            128.0,
+            112.0,
+            128.0
+          ],
+          "centre": [
+            0.0,
+            164.0,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/T_Rock_Belly_Crystal_R3C3.glb"
+    },
+    "T_Rock_Belly_Hub_R0C0": {
+      "category": "cliff",
+      "group": "terrain",
+      "tier": "T",
+      "tags": [
+        "terrain",
+        "underside",
+        "exterior",
+        "floating"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "hub"
+      ],
+      "voxelSize": 1.0,
+      "voxels": [
+        152,
+        132,
+        152
+      ],
+      "sizeStuds": [
+        138.0,
+        130.0,
+        137.0
+      ],
+      "footprintStuds": [
+        152.0,
+        132.0,
+        152.0
+      ],
+      "pivotOffset": [
+        -7.0,
+        -67.0,
+        -7.5
+      ],
+      "groundY": null,
+      "tris": 4780,
+      "parts": [
+        {
+          "name": "T_Rock_Belly_Hub_R0C0",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            138.0,
+            130.0,
+            137.0
+          ],
+          "centre": [
+            7.0,
+            67.0,
+            7.5
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/T_Rock_Belly_Hub_R0C0.glb"
+    },
+    "T_Rock_Belly_Hub_R0C1": {
+      "category": "cliff",
+      "group": "terrain",
+      "tier": "T",
+      "tags": [
+        "terrain",
+        "underside",
+        "exterior",
+        "floating"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "hub"
+      ],
+      "voxelSize": 1.0,
+      "voxels": [
+        152,
+        132,
+        152
+      ],
+      "sizeStuds": [
+        139.0,
+        126.0,
+        138.0
+      ],
+      "footprintStuds": [
+        152.0,
+        132.0,
+        152.0
+      ],
+      "pivotOffset": [
+        6.5,
+        -69.0,
+        -7.0
+      ],
+      "groundY": null,
+      "tris": 3628,
+      "parts": [
+        {
+          "name": "T_Rock_Belly_Hub_R0C1",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            139.0,
+            126.0,
+            138.0
+          ],
+          "centre": [
+            -6.5,
+            69.0,
+            7.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/T_Rock_Belly_Hub_R0C1.glb"
+    },
+    "T_Rock_Belly_Hub_R1C0": {
+      "category": "cliff",
+      "group": "terrain",
+      "tier": "T",
+      "tags": [
+        "terrain",
+        "underside",
+        "exterior",
+        "floating"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "hub"
+      ],
+      "voxelSize": 1.0,
+      "voxels": [
+        152,
+        132,
+        152
+      ],
+      "sizeStuds": [
+        137.0,
+        128.0,
+        137.0
+      ],
+      "footprintStuds": [
+        152.0,
+        132.0,
+        152.0
+      ],
+      "pivotOffset": [
+        -7.5,
+        -68.0,
+        7.5
+      ],
+      "groundY": null,
+      "tris": 4068,
+      "parts": [
+        {
+          "name": "T_Rock_Belly_Hub_R1C0",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            137.0,
+            128.0,
+            137.0
+          ],
+          "centre": [
+            7.5,
+            68.0,
+            -7.5
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/T_Rock_Belly_Hub_R1C0.glb"
+    },
+    "T_Rock_Belly_Hub_R1C1": {
+      "category": "cliff",
+      "group": "terrain",
+      "tier": "T",
+      "tags": [
+        "terrain",
+        "underside",
+        "exterior",
+        "floating"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "hub"
+      ],
+      "voxelSize": 1.0,
+      "voxels": [
+        152,
+        132,
+        152
+      ],
+      "sizeStuds": [
+        139.0,
+        96.0,
+        137.0
+      ],
+      "footprintStuds": [
+        152.0,
+        132.0,
+        152.0
+      ],
+      "pivotOffset": [
+        6.5,
+        -84.0,
+        7.5
+      ],
+      "groundY": null,
+      "tris": 2816,
+      "parts": [
+        {
+          "name": "T_Rock_Belly_Hub_R1C1",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            139.0,
+            96.0,
+            137.0
+          ],
+          "centre": [
+            -6.5,
+            84.0,
+            -7.5
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/T_Rock_Belly_Hub_R1C1.glb"
+    },
+    "T_Rock_Belly_Meadow_R0C0": {
+      "category": "cliff",
+      "group": "terrain",
+      "tier": "T",
+      "tags": [
+        "terrain",
+        "underside",
+        "exterior",
+        "floating"
+      ],
+      "solid": false,
+      "island": "meadow",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "meadow_a",
+        "meadow_ab",
+        "meadow_b",
+        "meadow_bb",
+        "meadow_c",
+        "meadow_cb",
+        "meadow_d",
+        "meadow_db",
+        "meadow_e",
+        "meadow_eb"
+      ],
+      "voxelSize": 1.0,
+      "voxels": [
+        128,
+        236,
+        128
+      ],
+      "sizeStuds": [
+        128.0,
+        88.0,
+        128.0
+      ],
+      "footprintStuds": [
+        128.0,
+        236.0,
+        128.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -192.0,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 1146,
+      "parts": [
+        {
+          "name": "T_Rock_Belly_Meadow_R0C0",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            128.0,
+            88.0,
+            128.0
+          ],
+          "centre": [
+            0.0,
+            192.0,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/T_Rock_Belly_Meadow_R0C0.glb"
+    },
+    "T_Rock_Belly_Meadow_R0C1": {
+      "category": "cliff",
+      "group": "terrain",
+      "tier": "T",
+      "tags": [
+        "terrain",
+        "underside",
+        "exterior",
+        "floating"
+      ],
+      "solid": false,
+      "island": "meadow",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "meadow_a",
+        "meadow_ab",
+        "meadow_b",
+        "meadow_bb",
+        "meadow_c",
+        "meadow_cb",
+        "meadow_d",
+        "meadow_db",
+        "meadow_e",
+        "meadow_eb"
+      ],
+      "voxelSize": 1.0,
+      "voxels": [
+        128,
+        236,
+        128
+      ],
+      "sizeStuds": [
+        128.0,
+        106.0,
+        128.0
+      ],
+      "footprintStuds": [
+        128.0,
+        236.0,
+        128.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -183.0,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 1324,
+      "parts": [
+        {
+          "name": "T_Rock_Belly_Meadow_R0C1",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            128.0,
+            106.0,
+            128.0
+          ],
+          "centre": [
+            0.0,
+            183.0,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/T_Rock_Belly_Meadow_R0C1.glb"
+    },
+    "T_Rock_Belly_Meadow_R0C2": {
+      "category": "cliff",
+      "group": "terrain",
+      "tier": "T",
+      "tags": [
+        "terrain",
+        "underside",
+        "exterior",
+        "floating"
+      ],
+      "solid": false,
+      "island": "meadow",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "meadow_a",
+        "meadow_ab",
+        "meadow_b",
+        "meadow_bb",
+        "meadow_c",
+        "meadow_cb",
+        "meadow_d",
+        "meadow_db",
+        "meadow_e",
+        "meadow_eb"
+      ],
+      "voxelSize": 1.0,
+      "voxels": [
+        128,
+        236,
+        128
+      ],
+      "sizeStuds": [
+        128.0,
+        136.0,
+        128.0
+      ],
+      "footprintStuds": [
+        128.0,
+        236.0,
+        128.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -168.0,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 1336,
+      "parts": [
+        {
+          "name": "T_Rock_Belly_Meadow_R0C2",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            128.0,
+            136.0,
+            128.0
+          ],
+          "centre": [
+            0.0,
+            168.0,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/T_Rock_Belly_Meadow_R0C2.glb"
+    },
+    "T_Rock_Belly_Meadow_R0C3": {
+      "category": "cliff",
+      "group": "terrain",
+      "tier": "T",
+      "tags": [
+        "terrain",
+        "underside",
+        "exterior",
+        "floating"
+      ],
+      "solid": false,
+      "island": "meadow",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "meadow_a",
+        "meadow_ab",
+        "meadow_b",
+        "meadow_bb",
+        "meadow_c",
+        "meadow_cb",
+        "meadow_d",
+        "meadow_db",
+        "meadow_e",
+        "meadow_eb"
+      ],
+      "voxelSize": 1.0,
+      "voxels": [
+        128,
+        236,
+        128
+      ],
+      "sizeStuds": [
+        128.0,
+        163.0,
+        128.0
+      ],
+      "footprintStuds": [
+        128.0,
+        236.0,
+        128.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -154.5,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 2342,
+      "parts": [
+        {
+          "name": "T_Rock_Belly_Meadow_R0C3",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            128.0,
+            163.0,
+            128.0
+          ],
+          "centre": [
+            0.0,
+            154.5,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/T_Rock_Belly_Meadow_R0C3.glb"
+    },
+    "T_Rock_Belly_Meadow_R1C0": {
+      "category": "cliff",
+      "group": "terrain",
+      "tier": "T",
+      "tags": [
+        "terrain",
+        "underside",
+        "exterior",
+        "floating"
+      ],
+      "solid": false,
+      "island": "meadow",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "meadow_a",
+        "meadow_ab",
+        "meadow_b",
+        "meadow_bb",
+        "meadow_c",
+        "meadow_cb",
+        "meadow_d",
+        "meadow_db",
+        "meadow_e",
+        "meadow_eb"
+      ],
+      "voxelSize": 1.0,
+      "voxels": [
+        128,
+        236,
+        128
+      ],
+      "sizeStuds": [
+        128.0,
+        175.0,
+        128.0
+      ],
+      "footprintStuds": [
+        128.0,
+        236.0,
+        128.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -148.5,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 2332,
+      "parts": [
+        {
+          "name": "T_Rock_Belly_Meadow_R1C0",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            128.0,
+            175.0,
+            128.0
+          ],
+          "centre": [
+            0.0,
+            148.5,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/T_Rock_Belly_Meadow_R1C0.glb"
+    },
+    "T_Rock_Belly_Meadow_R1C1": {
+      "category": "cliff",
+      "group": "terrain",
+      "tier": "T",
+      "tags": [
+        "terrain",
+        "underside",
+        "exterior",
+        "floating"
+      ],
+      "solid": false,
+      "island": "meadow",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "meadow_a",
+        "meadow_ab",
+        "meadow_b",
+        "meadow_bb",
+        "meadow_c",
+        "meadow_cb",
+        "meadow_d",
+        "meadow_db",
+        "meadow_e",
+        "meadow_eb"
+      ],
+      "voxelSize": 1.0,
+      "voxels": [
+        128,
+        236,
+        128
+      ],
+      "sizeStuds": [
+        128.0,
+        105.0,
+        128.0
+      ],
+      "footprintStuds": [
+        128.0,
+        236.0,
+        128.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -103.5,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 2796,
+      "parts": [
+        {
+          "name": "T_Rock_Belly_Meadow_R1C1",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            128.0,
+            105.0,
+            128.0
+          ],
+          "centre": [
+            0.0,
+            103.5,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/T_Rock_Belly_Meadow_R1C1.glb"
+    },
+    "T_Rock_Belly_Meadow_R1C2": {
+      "category": "cliff",
+      "group": "terrain",
+      "tier": "T",
+      "tags": [
+        "terrain",
+        "underside",
+        "exterior",
+        "floating"
+      ],
+      "solid": false,
+      "island": "meadow",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "meadow_a",
+        "meadow_ab",
+        "meadow_b",
+        "meadow_bb",
+        "meadow_c",
+        "meadow_cb",
+        "meadow_d",
+        "meadow_db",
+        "meadow_e",
+        "meadow_eb"
+      ],
+      "voxelSize": 1.0,
+      "voxels": [
+        128,
+        236,
+        128
+      ],
+      "sizeStuds": [
+        128.0,
+        107.0,
+        128.0
+      ],
+      "footprintStuds": [
+        128.0,
+        236.0,
+        128.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -86.5,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 2540,
+      "parts": [
+        {
+          "name": "T_Rock_Belly_Meadow_R1C2",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            128.0,
+            107.0,
+            128.0
+          ],
+          "centre": [
+            0.0,
+            86.5,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/T_Rock_Belly_Meadow_R1C2.glb"
+    },
+    "T_Rock_Belly_Meadow_R1C3": {
+      "category": "cliff",
+      "group": "terrain",
+      "tier": "T",
+      "tags": [
+        "terrain",
+        "underside",
+        "exterior",
+        "floating"
+      ],
+      "solid": false,
+      "island": "meadow",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "meadow_a",
+        "meadow_ab",
+        "meadow_b",
+        "meadow_bb",
+        "meadow_c",
+        "meadow_cb",
+        "meadow_d",
+        "meadow_db",
+        "meadow_e",
+        "meadow_eb"
+      ],
+      "voxelSize": 1.0,
+      "voxels": [
+        128,
+        236,
+        128
+      ],
+      "sizeStuds": [
+        128.0,
+        208.0,
+        128.0
+      ],
+      "footprintStuds": [
+        128.0,
+        236.0,
+        128.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -132.0,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 3360,
+      "parts": [
+        {
+          "name": "T_Rock_Belly_Meadow_R1C3",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            128.0,
+            208.0,
+            128.0
+          ],
+          "centre": [
+            0.0,
+            132.0,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/T_Rock_Belly_Meadow_R1C3.glb"
+    },
+    "T_Rock_Belly_Meadow_R2C0": {
+      "category": "cliff",
+      "group": "terrain",
+      "tier": "T",
+      "tags": [
+        "terrain",
+        "underside",
+        "exterior",
+        "floating"
+      ],
+      "solid": false,
+      "island": "meadow",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "meadow_a",
+        "meadow_ab",
+        "meadow_b",
+        "meadow_bb",
+        "meadow_c",
+        "meadow_cb",
+        "meadow_d",
+        "meadow_db",
+        "meadow_e",
+        "meadow_eb"
+      ],
+      "voxelSize": 1.0,
+      "voxels": [
+        128,
+        236,
+        128
+      ],
+      "sizeStuds": [
+        128.0,
+        194.0,
+        128.0
+      ],
+      "footprintStuds": [
+        128.0,
+        236.0,
+        128.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -139.0,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 3934,
+      "parts": [
+        {
+          "name": "T_Rock_Belly_Meadow_R2C0",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            128.0,
+            194.0,
+            128.0
+          ],
+          "centre": [
+            0.0,
+            139.0,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/T_Rock_Belly_Meadow_R2C0.glb"
+    },
+    "T_Rock_Belly_Meadow_R2C1": {
+      "category": "cliff",
+      "group": "terrain",
+      "tier": "T",
+      "tags": [
+        "terrain",
+        "underside",
+        "exterior",
+        "floating"
+      ],
+      "solid": false,
+      "island": "meadow",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "meadow_a",
+        "meadow_ab",
+        "meadow_b",
+        "meadow_bb",
+        "meadow_c",
+        "meadow_cb",
+        "meadow_d",
+        "meadow_db",
+        "meadow_e",
+        "meadow_eb"
+      ],
+      "voxelSize": 1.0,
+      "voxels": [
+        128,
+        236,
+        128
+      ],
+      "sizeStuds": [
+        128.0,
+        141.0,
+        128.0
+      ],
+      "footprintStuds": [
+        128.0,
+        236.0,
+        128.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -77.5,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 4004,
+      "parts": [
+        {
+          "name": "T_Rock_Belly_Meadow_R2C1",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            128.0,
+            141.0,
+            128.0
+          ],
+          "centre": [
+            0.0,
+            77.5,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/T_Rock_Belly_Meadow_R2C1.glb"
+    },
+    "T_Rock_Belly_Meadow_R2C2": {
+      "category": "cliff",
+      "group": "terrain",
+      "tier": "T",
+      "tags": [
+        "terrain",
+        "underside",
+        "exterior",
+        "floating"
+      ],
+      "solid": false,
+      "island": "meadow",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "meadow_a",
+        "meadow_ab",
+        "meadow_b",
+        "meadow_bb",
+        "meadow_c",
+        "meadow_cb",
+        "meadow_d",
+        "meadow_db",
+        "meadow_e",
+        "meadow_eb"
+      ],
+      "voxelSize": 1.0,
+      "voxels": [
+        128,
+        236,
+        128
+      ],
+      "sizeStuds": [
+        128.0,
+        122.0,
+        128.0
+      ],
+      "footprintStuds": [
+        128.0,
+        236.0,
+        128.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -63.0,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 4234,
+      "parts": [
+        {
+          "name": "T_Rock_Belly_Meadow_R2C2",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            128.0,
+            122.0,
+            128.0
+          ],
+          "centre": [
+            0.0,
+            63.0,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/T_Rock_Belly_Meadow_R2C2.glb"
+    },
+    "T_Rock_Belly_Meadow_R2C3": {
+      "category": "cliff",
+      "group": "terrain",
+      "tier": "T",
+      "tags": [
+        "terrain",
+        "underside",
+        "exterior",
+        "floating"
+      ],
+      "solid": false,
+      "island": "meadow",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "meadow_a",
+        "meadow_ab",
+        "meadow_b",
+        "meadow_bb",
+        "meadow_c",
+        "meadow_cb",
+        "meadow_d",
+        "meadow_db",
+        "meadow_e",
+        "meadow_eb"
+      ],
+      "voxelSize": 1.0,
+      "voxels": [
+        128,
+        236,
+        128
+      ],
+      "sizeStuds": [
+        128.0,
+        234.0,
+        128.0
+      ],
+      "footprintStuds": [
+        128.0,
+        236.0,
+        128.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -119.0,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 4026,
+      "parts": [
+        {
+          "name": "T_Rock_Belly_Meadow_R2C3",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            128.0,
+            234.0,
+            128.0
+          ],
+          "centre": [
+            0.0,
+            119.0,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/T_Rock_Belly_Meadow_R2C3.glb"
+    },
+    "T_Rock_Belly_Meadow_R3C0": {
+      "category": "cliff",
+      "group": "terrain",
+      "tier": "T",
+      "tags": [
+        "terrain",
+        "underside",
+        "exterior",
+        "floating"
+      ],
+      "solid": false,
+      "island": "meadow",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "meadow_a",
+        "meadow_ab",
+        "meadow_b",
+        "meadow_bb",
+        "meadow_c",
+        "meadow_cb",
+        "meadow_d",
+        "meadow_db",
+        "meadow_e",
+        "meadow_eb"
+      ],
+      "voxelSize": 1.0,
+      "voxels": [
+        128,
+        236,
+        128
+      ],
+      "sizeStuds": [
+        128.0,
+        96.0,
+        128.0
+      ],
+      "footprintStuds": [
+        128.0,
+        236.0,
+        128.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -188.0,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 1214,
+      "parts": [
+        {
+          "name": "T_Rock_Belly_Meadow_R3C0",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            128.0,
+            96.0,
+            128.0
+          ],
+          "centre": [
+            0.0,
+            188.0,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/T_Rock_Belly_Meadow_R3C0.glb"
+    },
+    "T_Rock_Belly_Meadow_R3C1": {
+      "category": "cliff",
+      "group": "terrain",
+      "tier": "T",
+      "tags": [
+        "terrain",
+        "underside",
+        "exterior",
+        "floating"
+      ],
+      "solid": false,
+      "island": "meadow",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "meadow_a",
+        "meadow_ab",
+        "meadow_b",
+        "meadow_bb",
+        "meadow_c",
+        "meadow_cb",
+        "meadow_d",
+        "meadow_db",
+        "meadow_e",
+        "meadow_eb"
+      ],
+      "voxelSize": 1.0,
+      "voxels": [
+        128,
+        236,
+        128
+      ],
+      "sizeStuds": [
+        128.0,
+        163.0,
+        128.0
+      ],
+      "footprintStuds": [
+        128.0,
+        236.0,
+        128.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -154.5,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 1868,
+      "parts": [
+        {
+          "name": "T_Rock_Belly_Meadow_R3C1",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            128.0,
+            163.0,
+            128.0
+          ],
+          "centre": [
+            0.0,
+            154.5,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/T_Rock_Belly_Meadow_R3C1.glb"
+    },
+    "T_Rock_Belly_Meadow_R3C2": {
+      "category": "cliff",
+      "group": "terrain",
+      "tier": "T",
+      "tags": [
+        "terrain",
+        "underside",
+        "exterior",
+        "floating"
+      ],
+      "solid": false,
+      "island": "meadow",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "meadow_a",
+        "meadow_ab",
+        "meadow_b",
+        "meadow_bb",
+        "meadow_c",
+        "meadow_cb",
+        "meadow_d",
+        "meadow_db",
+        "meadow_e",
+        "meadow_eb"
+      ],
+      "voxelSize": 1.0,
+      "voxels": [
+        128,
+        236,
+        128
+      ],
+      "sizeStuds": [
+        128.0,
+        173.0,
+        128.0
+      ],
+      "footprintStuds": [
+        128.0,
+        236.0,
+        128.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -149.5,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 2406,
+      "parts": [
+        {
+          "name": "T_Rock_Belly_Meadow_R3C2",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            128.0,
+            173.0,
+            128.0
+          ],
+          "centre": [
+            0.0,
+            149.5,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/T_Rock_Belly_Meadow_R3C2.glb"
+    },
+    "T_Rock_Belly_Meadow_R3C3": {
+      "category": "cliff",
+      "group": "terrain",
+      "tier": "T",
+      "tags": [
+        "terrain",
+        "underside",
+        "exterior",
+        "floating"
+      ],
+      "solid": false,
+      "island": "meadow",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "meadow_a",
+        "meadow_ab",
+        "meadow_b",
+        "meadow_bb",
+        "meadow_c",
+        "meadow_cb",
+        "meadow_d",
+        "meadow_db",
+        "meadow_e",
+        "meadow_eb"
+      ],
+      "voxelSize": 1.0,
+      "voxels": [
+        128,
+        236,
+        128
+      ],
+      "sizeStuds": [
+        128.0,
+        196.0,
+        128.0
+      ],
+      "footprintStuds": [
+        128.0,
+        236.0,
+        128.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -138.0,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 4464,
+      "parts": [
+        {
+          "name": "T_Rock_Belly_Meadow_R3C3",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            128.0,
+            196.0,
+            128.0
+          ],
+          "centre": [
+            0.0,
+            138.0,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/T_Rock_Belly_Meadow_R3C3.glb"
+    },
+    "T_Rock_Belly_Storm_R0C0": {
+      "category": "cliff",
+      "group": "terrain",
+      "tier": "T",
+      "tags": [
+        "terrain",
+        "underside",
+        "exterior",
+        "floating"
+      ],
+      "solid": false,
+      "island": "storm",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "storm_a",
+        "storm_ab",
+        "storm_b",
+        "storm_bb",
+        "storm_c",
+        "storm_cb",
+        "storm_d",
+        "storm_db",
+        "storm_e",
+        "storm_eb"
+      ],
+      "voxelSize": 1.0,
+      "voxels": [
+        128,
+        236,
+        128
+      ],
+      "sizeStuds": [
+        128.0,
+        184.0,
+        128.0
+      ],
+      "footprintStuds": [
+        128.0,
+        236.0,
+        128.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -144.0,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 2742,
+      "parts": [
+        {
+          "name": "T_Rock_Belly_Storm_R0C0",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            128.0,
+            184.0,
+            128.0
+          ],
+          "centre": [
+            0.0,
+            144.0,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/T_Rock_Belly_Storm_R0C0.glb"
+    },
+    "T_Rock_Belly_Storm_R0C1": {
+      "category": "cliff",
+      "group": "terrain",
+      "tier": "T",
+      "tags": [
+        "terrain",
+        "underside",
+        "exterior",
+        "floating"
+      ],
+      "solid": false,
+      "island": "storm",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "storm_a",
+        "storm_ab",
+        "storm_b",
+        "storm_bb",
+        "storm_c",
+        "storm_cb",
+        "storm_d",
+        "storm_db",
+        "storm_e",
+        "storm_eb"
+      ],
+      "voxelSize": 1.0,
+      "voxels": [
+        128,
+        236,
+        128
+      ],
+      "sizeStuds": [
+        128.0,
+        184.0,
+        128.0
+      ],
+      "footprintStuds": [
+        128.0,
+        236.0,
+        128.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -144.0,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 2034,
+      "parts": [
+        {
+          "name": "T_Rock_Belly_Storm_R0C1",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            128.0,
+            184.0,
+            128.0
+          ],
+          "centre": [
+            0.0,
+            144.0,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/T_Rock_Belly_Storm_R0C1.glb"
+    },
+    "T_Rock_Belly_Storm_R0C2": {
+      "category": "cliff",
+      "group": "terrain",
+      "tier": "T",
+      "tags": [
+        "terrain",
+        "underside",
+        "exterior",
+        "floating"
+      ],
+      "solid": false,
+      "island": "storm",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "storm_a",
+        "storm_ab",
+        "storm_b",
+        "storm_bb",
+        "storm_c",
+        "storm_cb",
+        "storm_d",
+        "storm_db",
+        "storm_e",
+        "storm_eb"
+      ],
+      "voxelSize": 1.0,
+      "voxels": [
+        128,
+        236,
+        128
+      ],
+      "sizeStuds": [
+        128.0,
+        176.0,
+        128.0
+      ],
+      "footprintStuds": [
+        128.0,
+        236.0,
+        128.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -148.0,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 1706,
+      "parts": [
+        {
+          "name": "T_Rock_Belly_Storm_R0C2",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            128.0,
+            176.0,
+            128.0
+          ],
+          "centre": [
+            0.0,
+            148.0,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/T_Rock_Belly_Storm_R0C2.glb"
+    },
+    "T_Rock_Belly_Storm_R0C3": {
+      "category": "cliff",
+      "group": "terrain",
+      "tier": "T",
+      "tags": [
+        "terrain",
+        "underside",
+        "exterior",
+        "floating"
+      ],
+      "solid": false,
+      "island": "storm",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "storm_a",
+        "storm_ab",
+        "storm_b",
+        "storm_bb",
+        "storm_c",
+        "storm_cb",
+        "storm_d",
+        "storm_db",
+        "storm_e",
+        "storm_eb"
+      ],
+      "voxelSize": 1.0,
+      "voxels": [
+        128,
+        236,
+        128
+      ],
+      "sizeStuds": [
+        128.0,
+        160.0,
+        128.0
+      ],
+      "footprintStuds": [
+        128.0,
+        236.0,
+        128.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -156.0,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 1034,
+      "parts": [
+        {
+          "name": "T_Rock_Belly_Storm_R0C3",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            128.0,
+            160.0,
+            128.0
+          ],
+          "centre": [
+            0.0,
+            156.0,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/T_Rock_Belly_Storm_R0C3.glb"
+    },
+    "T_Rock_Belly_Storm_R1C0": {
+      "category": "cliff",
+      "group": "terrain",
+      "tier": "T",
+      "tags": [
+        "terrain",
+        "underside",
+        "exterior",
+        "floating"
+      ],
+      "solid": false,
+      "island": "storm",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "storm_a",
+        "storm_ab",
+        "storm_b",
+        "storm_bb",
+        "storm_c",
+        "storm_cb",
+        "storm_d",
+        "storm_db",
+        "storm_e",
+        "storm_eb"
+      ],
+      "voxelSize": 1.0,
+      "voxels": [
+        128,
+        236,
+        128
+      ],
+      "sizeStuds": [
+        128.0,
+        162.0,
+        128.0
+      ],
+      "footprintStuds": [
+        128.0,
+        236.0,
+        128.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -155.0,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 1978,
+      "parts": [
+        {
+          "name": "T_Rock_Belly_Storm_R1C0",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            128.0,
+            162.0,
+            128.0
+          ],
+          "centre": [
+            0.0,
+            155.0,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/T_Rock_Belly_Storm_R1C0.glb"
+    },
+    "T_Rock_Belly_Storm_R1C1": {
+      "category": "cliff",
+      "group": "terrain",
+      "tier": "T",
+      "tags": [
+        "terrain",
+        "underside",
+        "exterior",
+        "floating"
+      ],
+      "solid": false,
+      "island": "storm",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "storm_a",
+        "storm_ab",
+        "storm_b",
+        "storm_bb",
+        "storm_c",
+        "storm_cb",
+        "storm_d",
+        "storm_db",
+        "storm_e",
+        "storm_eb"
+      ],
+      "voxelSize": 1.0,
+      "voxels": [
+        128,
+        236,
+        128
+      ],
+      "sizeStuds": [
+        128.0,
+        96.0,
+        128.0
+      ],
+      "footprintStuds": [
+        128.0,
+        236.0,
+        128.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -60.0,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 1942,
+      "parts": [
+        {
+          "name": "T_Rock_Belly_Storm_R1C1",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            128.0,
+            96.0,
+            128.0
+          ],
+          "centre": [
+            0.0,
+            60.0,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/T_Rock_Belly_Storm_R1C1.glb"
+    },
+    "T_Rock_Belly_Storm_R1C2": {
+      "category": "cliff",
+      "group": "terrain",
+      "tier": "T",
+      "tags": [
+        "terrain",
+        "underside",
+        "exterior",
+        "floating"
+      ],
+      "solid": false,
+      "island": "storm",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "storm_a",
+        "storm_ab",
+        "storm_b",
+        "storm_bb",
+        "storm_c",
+        "storm_cb",
+        "storm_d",
+        "storm_db",
+        "storm_e",
+        "storm_eb"
+      ],
+      "voxelSize": 1.0,
+      "voxels": [
+        128,
+        236,
+        128
+      ],
+      "sizeStuds": [
+        128.0,
+        104.0,
+        128.0
+      ],
+      "footprintStuds": [
+        128.0,
+        236.0,
+        128.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -72.0,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 1788,
+      "parts": [
+        {
+          "name": "T_Rock_Belly_Storm_R1C2",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            128.0,
+            104.0,
+            128.0
+          ],
+          "centre": [
+            0.0,
+            72.0,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/T_Rock_Belly_Storm_R1C2.glb"
+    },
+    "T_Rock_Belly_Storm_R1C3": {
+      "category": "cliff",
+      "group": "terrain",
+      "tier": "T",
+      "tags": [
+        "terrain",
+        "underside",
+        "exterior",
+        "floating"
+      ],
+      "solid": false,
+      "island": "storm",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "storm_a",
+        "storm_ab",
+        "storm_b",
+        "storm_bb",
+        "storm_c",
+        "storm_cb",
+        "storm_d",
+        "storm_db",
+        "storm_e",
+        "storm_eb"
+      ],
+      "voxelSize": 1.0,
+      "voxels": [
+        128,
+        236,
+        128
+      ],
+      "sizeStuds": [
+        128.0,
+        160.0,
+        128.0
+      ],
+      "footprintStuds": [
+        128.0,
+        236.0,
+        128.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -156.0,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 1210,
+      "parts": [
+        {
+          "name": "T_Rock_Belly_Storm_R1C3",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            128.0,
+            160.0,
+            128.0
+          ],
+          "centre": [
+            0.0,
+            156.0,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/T_Rock_Belly_Storm_R1C3.glb"
+    },
+    "T_Rock_Belly_Storm_R2C0": {
+      "category": "cliff",
+      "group": "terrain",
+      "tier": "T",
+      "tags": [
+        "terrain",
+        "underside",
+        "exterior",
+        "floating"
+      ],
+      "solid": false,
+      "island": "storm",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "storm_a",
+        "storm_ab",
+        "storm_b",
+        "storm_bb",
+        "storm_c",
+        "storm_cb",
+        "storm_d",
+        "storm_db",
+        "storm_e",
+        "storm_eb"
+      ],
+      "voxelSize": 1.0,
+      "voxels": [
+        128,
+        236,
+        128
+      ],
+      "sizeStuds": [
+        128.0,
+        136.0,
+        128.0
+      ],
+      "footprintStuds": [
+        128.0,
+        236.0,
+        128.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -168.0,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 1680,
+      "parts": [
+        {
+          "name": "T_Rock_Belly_Storm_R2C0",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            128.0,
+            136.0,
+            128.0
+          ],
+          "centre": [
+            0.0,
+            168.0,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/T_Rock_Belly_Storm_R2C0.glb"
+    },
+    "T_Rock_Belly_Storm_R2C1": {
+      "category": "cliff",
+      "group": "terrain",
+      "tier": "T",
+      "tags": [
+        "terrain",
+        "underside",
+        "exterior",
+        "floating"
+      ],
+      "solid": false,
+      "island": "storm",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "storm_a",
+        "storm_ab",
+        "storm_b",
+        "storm_bb",
+        "storm_c",
+        "storm_cb",
+        "storm_d",
+        "storm_db",
+        "storm_e",
+        "storm_eb"
+      ],
+      "voxelSize": 1.0,
+      "voxels": [
+        128,
+        236,
+        128
+      ],
+      "sizeStuds": [
+        128.0,
+        160.0,
+        128.0
+      ],
+      "footprintStuds": [
+        128.0,
+        236.0,
+        128.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -84.0,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 2480,
+      "parts": [
+        {
+          "name": "T_Rock_Belly_Storm_R2C1",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            128.0,
+            160.0,
+            128.0
+          ],
+          "centre": [
+            0.0,
+            84.0,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/T_Rock_Belly_Storm_R2C1.glb"
+    },
+    "T_Rock_Belly_Storm_R2C2": {
+      "category": "cliff",
+      "group": "terrain",
+      "tier": "T",
+      "tags": [
+        "terrain",
+        "underside",
+        "exterior",
+        "floating"
+      ],
+      "solid": false,
+      "island": "storm",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "storm_a",
+        "storm_ab",
+        "storm_b",
+        "storm_bb",
+        "storm_c",
+        "storm_cb",
+        "storm_d",
+        "storm_db",
+        "storm_e",
+        "storm_eb"
+      ],
+      "voxelSize": 1.0,
+      "voxels": [
+        128,
+        236,
+        128
+      ],
+      "sizeStuds": [
+        128.0,
+        152.0,
+        128.0
+      ],
+      "footprintStuds": [
+        128.0,
+        236.0,
+        128.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -88.0,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 2156,
+      "parts": [
+        {
+          "name": "T_Rock_Belly_Storm_R2C2",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            128.0,
+            152.0,
+            128.0
+          ],
+          "centre": [
+            0.0,
+            88.0,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/T_Rock_Belly_Storm_R2C2.glb"
+    },
+    "T_Rock_Belly_Storm_R2C3": {
+      "category": "cliff",
+      "group": "terrain",
+      "tier": "T",
+      "tags": [
+        "terrain",
+        "underside",
+        "exterior",
+        "floating"
+      ],
+      "solid": false,
+      "island": "storm",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "storm_a",
+        "storm_ab",
+        "storm_b",
+        "storm_bb",
+        "storm_c",
+        "storm_cb",
+        "storm_d",
+        "storm_db",
+        "storm_e",
+        "storm_eb"
+      ],
+      "voxelSize": 1.0,
+      "voxels": [
+        128,
+        236,
+        128
+      ],
+      "sizeStuds": [
+        128.0,
+        120.0,
+        128.0
+      ],
+      "footprintStuds": [
+        128.0,
+        236.0,
+        128.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -176.0,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 1092,
+      "parts": [
+        {
+          "name": "T_Rock_Belly_Storm_R2C3",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            128.0,
+            120.0,
+            128.0
+          ],
+          "centre": [
+            0.0,
+            176.0,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/T_Rock_Belly_Storm_R2C3.glb"
+    },
+    "T_Rock_Belly_Storm_R3C0": {
+      "category": "cliff",
+      "group": "terrain",
+      "tier": "T",
+      "tags": [
+        "terrain",
+        "underside",
+        "exterior",
+        "floating"
+      ],
+      "solid": false,
+      "island": "storm",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "storm_a",
+        "storm_ab",
+        "storm_b",
+        "storm_bb",
+        "storm_c",
+        "storm_cb",
+        "storm_d",
+        "storm_db",
+        "storm_e",
+        "storm_eb"
+      ],
+      "voxelSize": 1.0,
+      "voxels": [
+        128,
+        236,
+        128
+      ],
+      "sizeStuds": [
+        128.0,
+        102.0,
+        128.0
+      ],
+      "footprintStuds": [
+        128.0,
+        236.0,
+        128.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -185.0,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 1486,
+      "parts": [
+        {
+          "name": "T_Rock_Belly_Storm_R3C0",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            128.0,
+            102.0,
+            128.0
+          ],
+          "centre": [
+            0.0,
+            185.0,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/T_Rock_Belly_Storm_R3C0.glb"
+    },
+    "T_Rock_Belly_Storm_R3C1": {
+      "category": "cliff",
+      "group": "terrain",
+      "tier": "T",
+      "tags": [
+        "terrain",
+        "underside",
+        "exterior",
+        "floating"
+      ],
+      "solid": false,
+      "island": "storm",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "storm_a",
+        "storm_ab",
+        "storm_b",
+        "storm_bb",
+        "storm_c",
+        "storm_cb",
+        "storm_d",
+        "storm_db",
+        "storm_e",
+        "storm_eb"
+      ],
+      "voxelSize": 1.0,
+      "voxels": [
+        128,
+        236,
+        128
+      ],
+      "sizeStuds": [
+        128.0,
+        104.0,
+        128.0
+      ],
+      "footprintStuds": [
+        128.0,
+        236.0,
+        128.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -184.0,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 1106,
+      "parts": [
+        {
+          "name": "T_Rock_Belly_Storm_R3C1",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            128.0,
+            104.0,
+            128.0
+          ],
+          "centre": [
+            0.0,
+            184.0,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/T_Rock_Belly_Storm_R3C1.glb"
+    },
+    "T_Rock_Belly_Storm_R3C2": {
+      "category": "cliff",
+      "group": "terrain",
+      "tier": "T",
+      "tags": [
+        "terrain",
+        "underside",
+        "exterior",
+        "floating"
+      ],
+      "solid": false,
+      "island": "storm",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "storm_a",
+        "storm_ab",
+        "storm_b",
+        "storm_bb",
+        "storm_c",
+        "storm_cb",
+        "storm_d",
+        "storm_db",
+        "storm_e",
+        "storm_eb"
+      ],
+      "voxelSize": 1.0,
+      "voxels": [
+        128,
+        236,
+        128
+      ],
+      "sizeStuds": [
+        128.0,
+        104.0,
+        128.0
+      ],
+      "footprintStuds": [
+        128.0,
+        236.0,
+        128.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -184.0,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 1130,
+      "parts": [
+        {
+          "name": "T_Rock_Belly_Storm_R3C2",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            128.0,
+            104.0,
+            128.0
+          ],
+          "centre": [
+            0.0,
+            184.0,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/T_Rock_Belly_Storm_R3C2.glb"
+    },
+    "T_Rock_Belly_Storm_R3C3": {
+      "category": "cliff",
+      "group": "terrain",
+      "tier": "T",
+      "tags": [
+        "terrain",
+        "underside",
+        "exterior",
+        "floating"
+      ],
+      "solid": false,
+      "island": "storm",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "storm_a",
+        "storm_ab",
+        "storm_b",
+        "storm_bb",
+        "storm_c",
+        "storm_cb",
+        "storm_d",
+        "storm_db",
+        "storm_e",
+        "storm_eb"
+      ],
+      "voxelSize": 1.0,
+      "voxels": [
+        128,
+        236,
+        128
+      ],
+      "sizeStuds": [
+        128.0,
+        96.0,
+        128.0
+      ],
+      "footprintStuds": [
+        128.0,
+        236.0,
+        128.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -188.0,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 1068,
+      "parts": [
+        {
+          "name": "T_Rock_Belly_Storm_R3C3",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            128.0,
+            96.0,
+            128.0
+          ],
+          "centre": [
+            0.0,
+            188.0,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/T_Rock_Belly_Storm_R3C3.glb"
+    },
     "T_Rock_Buttress_32_H32_A": {
       "category": "cliff",
       "group": "terrain",
@@ -157333,11 +162533,7 @@
         "meadow",
         "candy",
         "crystal",
-        "storm",
-        "candy_e",
-        "crystal_b",
-        "meadow_a",
-        "storm_c"
+        "storm"
       ],
       "voxelSize": 1.0,
       "voxels": [
@@ -157408,11 +162604,7 @@
         "meadow",
         "candy",
         "crystal",
-        "storm",
-        "candy_e",
-        "crystal_b",
-        "meadow_a",
-        "storm_c"
+        "storm"
       ],
       "voxelSize": 1.0,
       "voxels": [
@@ -157483,11 +162675,7 @@
         "meadow",
         "candy",
         "crystal",
-        "storm",
-        "candy_e",
-        "crystal_b",
-        "meadow_a",
-        "storm_c"
+        "storm"
       ],
       "voxelSize": 1.0,
       "voxels": [
@@ -157558,8 +162746,7 @@
         "meadow",
         "candy",
         "crystal",
-        "storm",
-        "storm_c"
+        "storm"
       ],
       "voxelSize": 1.0,
       "voxels": [
@@ -157630,8 +162817,7 @@
         "meadow",
         "candy",
         "crystal",
-        "storm",
-        "candy_e"
+        "storm"
       ],
       "voxelSize": 1.0,
       "voxels": [
@@ -157702,9 +162888,7 @@
         "meadow",
         "candy",
         "crystal",
-        "storm",
-        "crystal_b",
-        "meadow_a"
+        "storm"
       ],
       "voxelSize": 1.0,
       "voxels": [
@@ -157775,10 +162959,7 @@
         "meadow",
         "candy",
         "crystal",
-        "storm",
-        "candy_e",
-        "crystal_b",
-        "meadow_a"
+        "storm"
       ],
       "voxelSize": 1.0,
       "voxels": [
@@ -157849,10 +163030,7 @@
         "meadow",
         "candy",
         "crystal",
-        "storm",
-        "crystal_b",
-        "meadow_a",
-        "storm_c"
+        "storm"
       ],
       "voxelSize": 1.0,
       "voxels": [
@@ -157923,9 +163101,7 @@
         "meadow",
         "candy",
         "crystal",
-        "storm",
-        "candy_e",
-        "storm_c"
+        "storm"
       ],
       "voxelSize": 1.0,
       "voxels": [
@@ -157996,10 +163172,7 @@
         "meadow",
         "candy",
         "crystal",
-        "storm",
-        "candy_e",
-        "crystal_b",
-        "meadow_a"
+        "storm"
       ],
       "voxelSize": 1.0,
       "voxels": [
@@ -158070,10 +163243,7 @@
         "meadow",
         "candy",
         "crystal",
-        "storm",
-        "crystal_b",
-        "meadow_a",
-        "storm_c"
+        "storm"
       ],
       "voxelSize": 1.0,
       "voxels": [
@@ -158144,9 +163314,7 @@
         "meadow",
         "candy",
         "crystal",
-        "storm",
-        "candy_e",
-        "storm_c"
+        "storm"
       ],
       "voxelSize": 1.0,
       "voxels": [
@@ -160378,7 +165546,7 @@
         24
       ],
       "sizeStuds": [
-        23.0,
+        22.0,
         28.0,
         24.0
       ],
@@ -160388,12 +165556,12 @@
         24.0
       ],
       "pivotOffset": [
-        0.5,
+        1.0,
         -14.0,
         -0.0
       ],
       "groundY": null,
-      "tris": 1966,
+      "tris": 1704,
       "parts": [
         {
           "name": "T_Rock_Fragment_L_A",
@@ -160403,12 +165571,12 @@
           "transparency": 0.0,
           "colour": null,
           "size": [
-            23.0,
+            22.0,
             28.0,
             24.0
           ],
           "centre": [
-            -0.5,
+            -1.0,
             14.0,
             0.0
           ],
@@ -160440,11 +165608,9 @@
         "candy",
         "crystal",
         "storm",
-        "candy_b",
         "crystal_a",
         "crystal_b",
         "crystal_cb",
-        "meadow_a",
         "storm_c"
       ],
       "voxelSize": 1.0,
@@ -160455,7 +165621,7 @@
       ],
       "sizeStuds": [
         23.0,
-        28.0,
+        26.0,
         24.0
       ],
       "footprintStuds": [
@@ -160465,11 +165631,11 @@
       ],
       "pivotOffset": [
         0.5,
-        -14.0,
+        -15.0,
         -0.0
       ],
       "groundY": null,
-      "tris": 1986,
+      "tris": 1810,
       "parts": [
         {
           "name": "T_Rock_Fragment_L_B",
@@ -160480,12 +165646,12 @@
           "colour": null,
           "size": [
             23.0,
-            28.0,
+            26.0,
             24.0
           ],
           "centre": [
             -0.5,
-            14.0,
+            15.0,
             0.0
           ],
           "meshId": null
@@ -160494,6 +165660,150 @@
       "collision": [],
       "sockets": null,
       "glb": "assets/kit/meshes/T_Rock_Fragment_L_B.glb"
+    },
+    "T_Rock_Fragment_L_C": {
+      "category": "cliff",
+      "group": "terrain",
+      "tier": "T",
+      "tags": [
+        "terrain",
+        "exterior",
+        "floating"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "meadow",
+        "candy",
+        "crystal",
+        "storm",
+        "candy_c",
+        "meadow_a"
+      ],
+      "voxelSize": 1.0,
+      "voxels": [
+        24,
+        28,
+        24
+      ],
+      "sizeStuds": [
+        22.0,
+        24.0,
+        21.0
+      ],
+      "footprintStuds": [
+        24.0,
+        28.0,
+        24.0
+      ],
+      "pivotOffset": [
+        1.0,
+        -16.0,
+        0.5
+      ],
+      "groundY": null,
+      "tris": 1130,
+      "parts": [
+        {
+          "name": "T_Rock_Fragment_L_C",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            22.0,
+            24.0,
+            21.0
+          ],
+          "centre": [
+            -1.0,
+            16.0,
+            -0.5
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/T_Rock_Fragment_L_C.glb"
+    },
+    "T_Rock_Fragment_L_D": {
+      "category": "cliff",
+      "group": "terrain",
+      "tier": "T",
+      "tags": [
+        "terrain",
+        "exterior",
+        "floating"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "meadow",
+        "candy",
+        "crystal",
+        "storm",
+        "candy_e",
+        "storm_c"
+      ],
+      "voxelSize": 1.0,
+      "voxels": [
+        24,
+        28,
+        24
+      ],
+      "sizeStuds": [
+        15.0,
+        26.0,
+        11.0
+      ],
+      "footprintStuds": [
+        24.0,
+        28.0,
+        24.0
+      ],
+      "pivotOffset": [
+        -1.5,
+        -15.0,
+        -0.5
+      ],
+      "groundY": null,
+      "tris": 628,
+      "parts": [
+        {
+          "name": "T_Rock_Fragment_L_D",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            15.0,
+            26.0,
+            11.0
+          ],
+          "centre": [
+            1.5,
+            15.0,
+            0.5
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/T_Rock_Fragment_L_D.glb"
     },
     "T_Rock_Fragment_M_A": {
       "category": "cliff",
@@ -160518,7 +165828,6 @@
         "storm",
         "candy_c",
         "candy_d",
-        "candy_e",
         "crystal_b",
         "meadow_a",
         "storm_c"
@@ -160545,7 +165854,7 @@
         -0.5
       ],
       "groundY": null,
-      "tris": 808,
+      "tris": 828,
       "parts": [
         {
           "name": "T_Rock_Fragment_M_A",
@@ -160608,7 +165917,7 @@
       ],
       "sizeStuds": [
         15.0,
-        18.0,
+        17.0,
         16.0
       ],
       "footprintStuds": [
@@ -160618,11 +165927,11 @@
       ],
       "pivotOffset": [
         0.5,
-        -9.0,
+        -9.5,
         -0.0
       ],
       "groundY": null,
-      "tris": 798,
+      "tris": 832,
       "parts": [
         {
           "name": "T_Rock_Fragment_M_B",
@@ -160633,12 +165942,12 @@
           "colour": null,
           "size": [
             15.0,
-            18.0,
+            17.0,
             16.0
           ],
           "centre": [
             -0.5,
-            9.0,
+            9.5,
             0.0
           ],
           "meshId": null
@@ -160647,6 +165956,147 @@
       "collision": [],
       "sockets": null,
       "glb": "assets/kit/meshes/T_Rock_Fragment_M_B.glb"
+    },
+    "T_Rock_Fragment_M_C": {
+      "category": "cliff",
+      "group": "terrain",
+      "tier": "T",
+      "tags": [
+        "terrain",
+        "exterior",
+        "floating"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "meadow",
+        "candy",
+        "crystal",
+        "storm",
+        "meadow_a"
+      ],
+      "voxelSize": 1.0,
+      "voxels": [
+        16,
+        18,
+        16
+      ],
+      "sizeStuds": [
+        15.0,
+        15.0,
+        15.0
+      ],
+      "footprintStuds": [
+        16.0,
+        18.0,
+        16.0
+      ],
+      "pivotOffset": [
+        0.5,
+        -10.5,
+        0.5
+      ],
+      "groundY": null,
+      "tris": 764,
+      "parts": [
+        {
+          "name": "T_Rock_Fragment_M_C",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            15.0,
+            15.0,
+            15.0
+          ],
+          "centre": [
+            -0.5,
+            10.5,
+            -0.5
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/T_Rock_Fragment_M_C.glb"
+    },
+    "T_Rock_Fragment_M_D": {
+      "category": "cliff",
+      "group": "terrain",
+      "tier": "T",
+      "tags": [
+        "terrain",
+        "exterior",
+        "floating"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "meadow",
+        "candy",
+        "crystal",
+        "storm"
+      ],
+      "voxelSize": 1.0,
+      "voxels": [
+        16,
+        18,
+        16
+      ],
+      "sizeStuds": [
+        9.0,
+        17.0,
+        8.0
+      ],
+      "footprintStuds": [
+        16.0,
+        18.0,
+        16.0
+      ],
+      "pivotOffset": [
+        0.5,
+        -9.5,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 362,
+      "parts": [
+        {
+          "name": "T_Rock_Fragment_M_D",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            9.0,
+            17.0,
+            8.0
+          ],
+          "centre": [
+            -0.5,
+            9.5,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/T_Rock_Fragment_M_D.glb"
     },
     "T_Rock_Fragment_S_A": {
       "category": "cliff",
@@ -160669,10 +166119,8 @@
         "candy",
         "crystal",
         "storm",
-        "candy_c",
         "crystal_a",
         "crystal_b",
-        "meadow_a",
         "storm_c"
       ],
       "voxelSize": 1.0,
@@ -160697,7 +166145,7 @@
         -0.0
       ],
       "groundY": null,
-      "tris": 258,
+      "tris": 348,
       "parts": [
         {
           "name": "T_Rock_Fragment_S_A",
@@ -160744,11 +166192,9 @@
         "candy",
         "crystal",
         "storm",
-        "candy_c",
         "crystal_b",
         "crystal_bb",
-        "crystal_d",
-        "storm_c"
+        "crystal_d"
       ],
       "voxelSize": 1.0,
       "voxels": [
@@ -160758,7 +166204,7 @@
       ],
       "sizeStuds": [
         8.0,
-        10.0,
+        9.0,
         8.0
       ],
       "footprintStuds": [
@@ -160768,11 +166214,11 @@
       ],
       "pivotOffset": [
         -0.0,
-        -5.0,
+        -5.5,
         -0.0
       ],
       "groundY": null,
-      "tris": 276,
+      "tris": 318,
       "parts": [
         {
           "name": "T_Rock_Fragment_S_B",
@@ -160783,12 +166229,12 @@
           "colour": null,
           "size": [
             8.0,
-            10.0,
+            9.0,
             8.0
           ],
           "centre": [
             0.0,
-            5.0,
+            5.5,
             0.0
           ],
           "meshId": null
@@ -160797,6 +166243,150 @@
       "collision": [],
       "sockets": null,
       "glb": "assets/kit/meshes/T_Rock_Fragment_S_B.glb"
+    },
+    "T_Rock_Fragment_S_C": {
+      "category": "cliff",
+      "group": "terrain",
+      "tier": "T",
+      "tags": [
+        "terrain",
+        "exterior",
+        "floating"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "meadow",
+        "candy",
+        "crystal",
+        "storm"
+      ],
+      "voxelSize": 1.0,
+      "voxels": [
+        8,
+        10,
+        8
+      ],
+      "sizeStuds": [
+        7.0,
+        6.0,
+        6.0
+      ],
+      "footprintStuds": [
+        8.0,
+        10.0,
+        8.0
+      ],
+      "pivotOffset": [
+        0.5,
+        -7.0,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 170,
+      "parts": [
+        {
+          "name": "T_Rock_Fragment_S_C",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            7.0,
+            6.0,
+            6.0
+          ],
+          "centre": [
+            -0.5,
+            7.0,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/T_Rock_Fragment_S_C.glb"
+    },
+    "T_Rock_Fragment_S_D": {
+      "category": "cliff",
+      "group": "terrain",
+      "tier": "T",
+      "tags": [
+        "terrain",
+        "exterior",
+        "floating"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "meadow",
+        "candy",
+        "crystal",
+        "storm",
+        "candy_c",
+        "candy_d",
+        "meadow_a",
+        "storm_c"
+      ],
+      "voxelSize": 1.0,
+      "voxels": [
+        8,
+        10,
+        8
+      ],
+      "sizeStuds": [
+        5.0,
+        10.0,
+        4.0
+      ],
+      "footprintStuds": [
+        8.0,
+        10.0,
+        8.0
+      ],
+      "pivotOffset": [
+        -0.5,
+        -5.0,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 128,
+      "parts": [
+        {
+          "name": "T_Rock_Fragment_S_D",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            5.0,
+            10.0,
+            4.0
+          ],
+          "centre": [
+            0.5,
+            5.0,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/T_Rock_Fragment_S_D.glb"
     },
     "T_Rock_HangDrips_A": {
       "category": "cliff",
@@ -163420,11 +169010,7 @@
         "meadow",
         "candy",
         "crystal",
-        "storm",
-        "candy_e",
-        "crystal_b",
-        "meadow_a",
-        "storm_c"
+        "storm"
       ],
       "voxelSize": 1.0,
       "voxels": [
@@ -163496,8 +169082,7 @@
         "meadow",
         "candy",
         "crystal",
-        "storm",
-        "hub"
+        "storm"
       ],
       "voxelSize": 1.0,
       "voxels": [
@@ -163713,11 +169298,7 @@
         "meadow",
         "candy",
         "crystal",
-        "storm",
-        "candy_e",
-        "crystal_b",
-        "meadow_a",
-        "storm_c"
+        "storm"
       ],
       "voxelSize": 1.0,
       "voxels": [
@@ -163789,11 +169370,7 @@
         "meadow",
         "candy",
         "crystal",
-        "storm",
-        "candy_e",
-        "crystal_b",
-        "hub",
-        "meadow_a"
+        "storm"
       ],
       "voxelSize": 1.0,
       "voxels": [
@@ -165205,11 +170782,7 @@
         "meadow",
         "candy",
         "crystal",
-        "storm",
-        "candy_e",
-        "crystal_b",
-        "meadow_a",
-        "storm_c"
+        "storm"
       ],
       "voxelSize": 1.0,
       "voxels": [
@@ -165281,9 +170854,7 @@
         "meadow",
         "candy",
         "crystal",
-        "storm",
-        "crystal_b",
-        "storm_c"
+        "storm"
       ],
       "voxelSize": 1.0,
       "voxels": [
@@ -165355,11 +170926,7 @@
         "meadow",
         "candy",
         "crystal",
-        "storm",
-        "candy_e",
-        "crystal_b",
-        "meadow_a",
-        "storm_c"
+        "storm"
       ],
       "voxelSize": 1.0,
       "voxels": [
@@ -165431,8 +170998,7 @@
         "meadow",
         "candy",
         "crystal",
-        "storm",
-        "crystal_b"
+        "storm"
       ],
       "voxelSize": 1.0,
       "voxels": [
@@ -165504,8 +171070,7 @@
         "meadow",
         "candy",
         "crystal",
-        "storm",
-        "crystal_b"
+        "storm"
       ],
       "voxelSize": 1.0,
       "voxels": [
@@ -165577,7 +171142,7 @@
         "candy",
         "crystal",
         "storm",
-        "meadow_a",
+        "candy_e",
         "storm_c"
       ],
       "voxelSize": 1.0,
@@ -165721,9 +171286,6 @@
         "candy",
         "crystal",
         "storm",
-        "candy_e",
-        "crystal_b",
-        "meadow_a",
         "storm_c"
       ],
       "voxelSize": 1.0,
@@ -165797,6 +171359,7 @@
         "crystal",
         "storm",
         "candy_e",
+        "crystal_b",
         "meadow_a",
         "storm_c"
       ],
@@ -165943,9 +171506,7 @@
         "crystal",
         "storm",
         "candy_e",
-        "crystal_b",
-        "meadow_a",
-        "storm_c"
+        "meadow_a"
       ],
       "voxelSize": 1.0,
       "voxels": [
@@ -166381,9 +171942,9 @@
       "solid": false,
       "island": "meadow",
       "texture": "shared",
-      "modelAssetId": "95088568626695",
-      "meshId": "119470577907281",
-      "stale": false,
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": true,
       "textures": null,
       "variants": [
         "meadow_a",
@@ -166419,7 +171980,7 @@
         -0.0
       ],
       "groundY": null,
-      "tris": 574,
+      "tris": 1344,
       "parts": [
         {
           "name": "T_Rock_UnderHangRoots_A",
@@ -166438,7 +171999,7 @@
             14.25,
             0.0
           ],
-          "meshId": "119470577907281"
+          "meshId": null
         }
       ],
       "collision": [],
@@ -166459,9 +172020,9 @@
       "solid": false,
       "island": "meadow",
       "texture": "shared",
-      "modelAssetId": "95088568626695",
-      "meshId": "130354924090744",
-      "stale": false,
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": true,
       "textures": null,
       "variants": [
         "meadow_a",
@@ -166483,7 +172044,7 @@
       ],
       "sizeStuds": [
         14.0,
-        22.5,
+        21.0,
         14.0
       ],
       "footprintStuds": [
@@ -166493,11 +172054,11 @@
       ],
       "pivotOffset": [
         -0.0,
-        -12.75,
+        -13.5,
         -0.0
       ],
       "groundY": null,
-      "tris": 864,
+      "tris": 1420,
       "parts": [
         {
           "name": "T_Rock_UnderHangRoots_B",
@@ -166508,15 +172069,15 @@
           "colour": null,
           "size": [
             14.0,
-            22.5,
+            21.0,
             14.0
           ],
           "centre": [
             0.0,
-            12.75,
+            13.5,
             0.0
           ],
-          "meshId": "130354924090744"
+          "meshId": null
         }
       ],
       "collision": [],
@@ -166915,7 +172476,6 @@
         "candy",
         "crystal",
         "storm",
-        "hub",
         "meadow_a"
       ],
       "voxelSize": 1.0,
@@ -166988,7 +172548,6 @@
         "candy",
         "crystal",
         "storm",
-        "hub",
         "storm_c"
       ],
       "voxelSize": 1.0,
@@ -167060,8 +172619,7 @@
         "meadow",
         "candy",
         "crystal",
-        "storm",
-        "hub"
+        "storm"
       ],
       "voxelSize": 1.0,
       "voxels": [
@@ -167851,8 +173409,7 @@
         "meadow",
         "candy",
         "crystal",
-        "storm",
-        "hub"
+        "storm"
       ],
       "voxelSize": 1.0,
       "voxels": [
@@ -168640,7 +174197,6 @@
         "candy",
         "crystal",
         "storm",
-        "hub",
         "meadow_a",
         "storm_c"
       ],
@@ -168787,7 +174343,6 @@
         "candy",
         "crystal",
         "storm",
-        "hub",
         "meadow_a",
         "storm_c"
       ],

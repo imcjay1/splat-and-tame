@@ -1,0 +1,105 @@
+{
+  "name": "T_Rock_Fragment_M_C",
+  "kitId": "T_Rock_Fragment_M_C",
+  "def": "tools/voxel/defs/terrain/exterior/T_Rock_Fragment_M.py",
+  "variant": "C",
+  "group": "terrain",
+  "category": "cliff",
+  "example": false,
+  "tier": "T",
+  "texture": "shared",
+  "textureReason": "META['texture']",
+  "sharedTris": 764,
+  "tags": [
+    "terrain",
+    "exterior",
+    "floating"
+  ],
+  "solid": false,
+  "island": "any",
+  "palettes": [
+    "meadow",
+    "candy",
+    "crystal",
+    "storm",
+    "meadow_a"
+  ],
+  "voxelSize": 1.0,
+  "voxels": [
+    16,
+    18,
+    16
+  ],
+  "span": 18,
+  "footprintStuds": [
+    16.0,
+    18.0,
+    16.0
+  ],
+  "meshSizeStuds": [
+    15.0,
+    15.0,
+    15.0
+  ],
+  "pivotOffset": [
+    0.5,
+    -10.5,
+    0.5
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 764,
+  "budget": 1350,
+  "overBudget": false,
+  "voxelCount": 1118,
+  "roles": [
+    "grass",
+    "rock",
+    "rock.dark",
+    "rock.shade",
+    "soil"
+  ],
+  "atlas": {
+    "width": 1024,
+    "height": 1024,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "T_Rock_Fragment_M_C",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 764,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        15.0,
+        15.0,
+        15.0
+      ],
+      "centre": [
+        -0.5,
+        10.5,
+        -0.5
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [],
+  "collisionMode": "none",
+  "collisionLimit": 12,
+  "geometryHash": "a66179cf5dc79753",
+  "glbHash": "9b3273fe5042da41",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/T_Rock_Fragment_M_C.glb"
+  },
+  "timings": {
+    "build": 0.001,
+    "mesh": 0.001,
+    "bake": 0.0,
+    "render": 0.0
+  }
+}

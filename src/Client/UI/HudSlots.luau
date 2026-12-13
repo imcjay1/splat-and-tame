@@ -1,0 +1,246 @@
+--!strict
+-- HUD slot API (pass 4, design section 10). One registration point for side buttons, so features that live in their
+-- own folders (Skills, Pets v2, retention panels) add a button without editing Hud.luau. Roblox runtime; the order
+-- rule is HudModel.sortSlots (Lune-tested).
+--
+--   local slot = HudSlots.register({
+--       id = "skills", featureId = "StatTree", icon = "star", label = "Skills", order = 30,
+--       onActivated = function() Panels.open("skills") end,
+--       badge = function(): number? return pointsLeft() end, -- optional; polled twice a second, 0 or nil hides it
+--   })
+--   slot.setBadge(3)  -- manual badge (overrides `badge` until the next poll changes the value)
+--   slot.pulse()      -- a pop and a few seconds of glow: "look here"
+--   slot.destroy()
+--
+-- Slots: Quests 10, Pets 20, Skills 30, Index 40, Map 50 (HudModel.slotOrder). A slot with a `featureId` is bound
+-- with Locks.bind, so it shows the padlock and "Reach X to unlock" until the server's Unlock_<featureId> attribute
+-- opens it. `id` is also the panel name the panel backdrop opens when the slot is tapped over another panel.
+-- `register` works before the HUD exists: the button is made at once and seated when Hud attaches the side block.
+
+local Locks = require(script.Parent.Locks)
+local HudModel = require(script.Parent.HudModel)
+local Motion = require(script.Parent.Motion)
+local Theme = require(script.Parent.Theme)
+local Ui: any = require(script.Parent.UiKit)
+
+local HudSlots = {}
+
+export type SlotSpec = {
+	id: string,
+	featureId: string?,
+	icon: string,
+	label: string,
+	order: number?,
+	variant: string?, -- UiKit fill key; default "button"
+	onActivated: (() -> ())?,
+	badge: (() -> number?)?,
+}
+
+export type Slot = {
+	button: GuiObject, -- the UiKit button face (Motion, Locks and badges target it)
+	setBadge: (n: number?) -> (),
+	pulse: (seconds: number?) -> (),
+	destroy: () -> (),
+}
+
+type Entry = {
+	id: string,
+	order: number,
+	seq: number,
+	spec: SlotSpec,
+	face: any,
+	holder: any,
+	badge: any,
+	badgeN: number,
+	lock: any,
+	pulseLoop: any,
+	handle: Slot,
+}
+
+local entries: { [string]: Entry } = {}
+local seq = 0
+local container: Instance? = nil
+local listeners: { () -> () } = {}
+local changePending = false
+local pollStarted = false
+
+local function fireChanged()
+	-- coalesce a burst of registrations (Hud registers several at init) into one relayout
+	if changePending then
+		return
+	end
+	changePending = true
+	task.defer(function()
+		changePending = false
+		for _, fn in listeners do
+			task.spawn(fn)
+		end
+	end)
+end
+
+local function applyBadge(e: Entry, n: number?)
+	local v = math.max(0, math.floor(n or 0))
+	if v == e.badgeN then
+		return
+	end
+	e.badgeN = v
+	if v == 0 then
+		e.badge.show(false)
+	else
+		e.badge.set(if v > 1 then v else nil)
+	end
+end
+
+local function startPoll()
+	if pollStarted then
+		return
+	end
+	pollStarted = true
+	task.spawn(function()
+		while true do
+			task.wait(0.5)
+			for _, e in entries do
+				local fn = e.spec.badge
+				if fn then
+					local ok, n = pcall(fn)
+					if ok then
+						applyBadge(e, n)
+					end
+				end
+			end
+		end
+	end)
+end
+
+-- Adds a side button. Registering an id twice replaces the old slot (hot reload, a feature re-registering).
+function HudSlots.register(spec: SlotSpec): Slot
+	assert(type(spec.id) == "string" and spec.id ~= "", "HudSlots.register needs an id")
+	local old = entries[spec.id]
+	if old then
+		old.handle.destroy()
+	end
+	seq += 1
+	local order = spec.order or (HudModel.slotOrder :: any)[spec.id] or 100
+	local face = Ui.button({
+		Name = spec.id, label = spec.label, variant = spec.variant or "button", icon = spec.icon, layout = "stack",
+		width = 60, height = 60, minSize = 56, radius = Theme.radius.normal, elevation = 2,
+		onClick = function()
+			local fn = spec.onActivated
+			if fn then
+				fn()
+			end
+		end,
+	}, nil)
+	local holder = face.Parent
+	holder.AnchorPoint = Vector2.new(0.5, 0.5)
+	holder.Name = "Slot_" .. spec.id
+	if container then
+		holder.Parent = container
+	end
+	local e: Entry = {
+		id = spec.id, order = order, seq = seq, spec = spec, face = face, holder = holder,
+		badge = Ui.badge(face), badgeN = 0, lock = nil, pulseLoop = nil, handle = nil :: any,
+	}
+	if spec.featureId then
+		e.lock = Locks.bind(face, spec.featureId, { name = spec.label, compact = true })
+	end
+	local handle: Slot = {
+		button = face,
+		setBadge = function(n: number?)
+			applyBadge(e, n)
+		end,
+		pulse = function(seconds: number?)
+			if e.pulseLoop then
+				e.pulseLoop:cancel(false)
+			end
+			Motion.pop(face, { peak = 1.18 })
+			local loop = Motion.breathe(face, { peak = 1.08, period = 0.6, glow = Theme.colours.gold })
+			e.pulseLoop = loop
+			task.delay(seconds or 3.6, function()
+				if e.pulseLoop == loop then
+					loop:cancel(false)
+					e.pulseLoop = nil
+				end
+			end)
+		end,
+		destroy = function()
+			if entries[spec.id] ~= e then
+				return
+			end
+			entries[spec.id] = nil
+			if e.pulseLoop then
+				e.pulseLoop:cancel(false)
+			end
+			if e.lock then
+				e.lock.unbind()
+			end
+			Motion.cancelAll(face)
+			holder:Destroy()
+			fireChanged()
+		end,
+	}
+	e.handle = handle
+	entries[spec.id] = e
+	if spec.badge then
+		startPoll()
+	end
+	fireChanged()
+	return handle
+end
+
+-- Slots in display order: { id, order, button, holder, badge, featureId }.
+function HudSlots.list(): { { id: string, order: number, button: any, holder: any, badge: any, featureId: string? } }
+	local raw = {}
+	for _, e in entries do
+		table.insert(raw, e)
+	end
+	local out = {}
+	for _, e in HudModel.sortSlots(raw) do
+		table.insert(out, { id = e.id, order = e.order, button = e.face, holder = e.holder, badge = e.badge, featureId = e.spec.featureId })
+	end
+	return out
+end
+
+function HudSlots.get(id: string): Slot?
+	local e = entries[id]
+	return if e then e.handle else nil
+end
+
+function HudSlots.count(): number
+	local n = 0
+	for _ in entries do
+		n += 1
+	end
+	return n
+end
+
+-- Whether a slot can be tapped right now (registered and not behind a lock).
+function HudSlots.isOpen(id: string): boolean
+	local e = entries[id]
+	if not e then
+		return false
+	end
+	return e.spec.featureId == nil or not Locks.isLocked(e.spec.featureId)
+end
+
+-- Fires (deferred, coalesced) after slots are added or removed. Returns a disconnect.
+function HudSlots.onChanged(fn: () -> ()): () -> ()
+	table.insert(listeners, fn)
+	return function()
+		local at = table.find(listeners, fn)
+		if at then
+			table.remove(listeners, at)
+		end
+	end
+end
+
+-- Hud only: where the slot holders live (the side button block). Seats every slot made before the HUD existed.
+function HudSlots.attach(parent: Instance)
+	container = parent
+	for _, e in entries do
+		e.holder.Parent = parent
+	end
+	fireChanged()
+end
+
+return HudSlots

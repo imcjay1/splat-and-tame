@@ -46,6 +46,7 @@ local modules: { [string]: any } = {
 	pets = require(script.Pets),
 	stageEgg = require(script.StageEgg),
 	quests = require(script.Quests),
+	skills = require(script.Skills),
 }
 
 local gui: ScreenGui
@@ -254,6 +255,10 @@ end
 
 function Panels.isOpen(): boolean
 	return openName ~= nil
+end
+
+function Panels.current(): string?
+	return openName
 end
 
 -- Bottom edge of the open window's header and tab bands in design px (toasts stay below it), or nil while closed.

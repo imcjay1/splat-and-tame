@@ -1,0 +1,117 @@
+{
+  "name": "T_Rock_Belly_Meadow_R3C2",
+  "kitId": "T_Rock_Belly_Meadow_R3C2",
+  "def": "tools/voxel/defs/terrain/exterior/T_Rock_Belly_Meadow_R3C2.py",
+  "variant": null,
+  "group": "terrain",
+  "category": "cliff",
+  "example": false,
+  "tier": "T",
+  "texture": "shared",
+  "textureReason": "META['texture']",
+  "sharedTris": 2406,
+  "tags": [
+    "terrain",
+    "underside",
+    "exterior",
+    "floating"
+  ],
+  "solid": false,
+  "island": "meadow",
+  "palettes": [
+    "meadow_a",
+    "meadow_ab",
+    "meadow_b",
+    "meadow_bb",
+    "meadow_c",
+    "meadow_cb",
+    "meadow_d",
+    "meadow_db",
+    "meadow_e",
+    "meadow_eb"
+  ],
+  "voxelSize": 1.0,
+  "voxels": [
+    128,
+    236,
+    128
+  ],
+  "span": 236,
+  "footprintStuds": [
+    128.0,
+    236.0,
+    128.0
+  ],
+  "meshSizeStuds": [
+    128.0,
+    173.0,
+    128.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -149.5,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [
+    "+y",
+    "-x",
+    "+x",
+    "-z"
+  ],
+  "tris": 2406,
+  "budget": 7500,
+  "overBudget": false,
+  "voxelCount": 1461111,
+  "roles": [
+    "bark",
+    "bark.dark",
+    "bark.light",
+    "soil",
+    "soil.dark",
+    "soil.shade"
+  ],
+  "atlas": {
+    "width": 1024,
+    "height": 1024,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "T_Rock_Belly_Meadow_R3C2",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 2406,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        128.0,
+        173.0,
+        128.0
+      ],
+      "centre": [
+        0.0,
+        149.5,
+        0.0
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [],
+  "collisionMode": "none",
+  "collisionLimit": 12,
+  "geometryHash": "61a0d686387791a9",
+  "glbHash": "2c44644b7cfdf5a8",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/T_Rock_Belly_Meadow_R3C2.glb"
+  },
+  "timings": {
+    "build": 5.233,
+    "mesh": 1.883,
+    "bake": 0.0,
+    "render": 0.0
+  }
+}

@@ -23,9 +23,7 @@
     "meadow",
     "candy",
     "crystal",
-    "storm",
-    "crystal_b",
-    "storm_c"
+    "storm"
   ],
   "voxelSize": 1.0,
   "voxels": [
@@ -98,8 +96,8 @@
     "glb": "assets/kit/meshes/T_Rock_Pinnacle_L_C.glb"
   },
   "timings": {
-    "build": 0.04,
-    "mesh": 0.069,
+    "build": 0.006,
+    "mesh": 0.012,
     "bake": 0.0,
     "render": 0.0
   }

@@ -6,6 +6,25 @@ local HudModel = {}
 -- Side button order, top to bottom on PC. Rebirth is last: it is the quietest until the player can afford it.
 HudModel.sideOrder = { "index", "daily", "shop", "pets", "settings", "rebirth" }
 
+-- Pass 4 HUD slots (design section 10): every side button has an `order`; lower is higher up (first on a row).
+-- Feature slots (Quests 10, Pets 20, Skills 30, Index 40, Map 50) come first, then the always-open buttons, with
+-- Rebirth last so Layout.sideCell keeps it bottom-right. Third-party slots pick their own order.
+HudModel.slotOrder = {
+	quests = 10, pets = 20, skills = 30, index = 40, map = 50, daily = 60, shop = 70, settings = 80, rebirth = 90,
+}
+
+-- Stable sort of registered slots by order; equal orders keep registration order (`seq`). Pure.
+function HudModel.sortSlots(entries: { any }): { any }
+	local out = table.clone(entries)
+	table.sort(out, function(a, b)
+		if a.order ~= b.order then
+			return a.order < b.order
+		end
+		return a.seq < b.seq
+	end)
+	return out
+end
+
 ------------------------------------------------------------------------ smoothing
 -- Exponential approach; snaps when within `snap` so counters land exactly.
 function HudModel.approach(current: number, target: number, dt: number, rate: number, snap: number?): number
@@ -163,6 +182,9 @@ HudModel.goalStyles = {
 	SaveFor = { icon = "coin_outline", accent = "buttonAlt" },
 	UnlockReady = { icon = "lock", accent = "buttonAlt" },
 	Rebirth = { icon = "rebirth", accent = "gold" },
+	-- pass 4 retention layer (Client/Retention)
+	Claim = { icon = "trophy", accent = "gold" },
+	SpendPoints = { icon = "star", accent = "good" },
 	Explore = { icon = "star", accent = "good" },
 } :: { [string]: { icon: string, accent: string } }
 

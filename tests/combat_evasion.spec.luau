@@ -52,6 +52,13 @@ t.test("dodge: failed roll, point-blank, Calm and Skittish never dodge", functio
 	t.eq(EvasionLogic.onShotIncoming(EvasionLogic.newState(1), EV.tiers[1], 0, 0.3, 0, 0, 1, 0, seq({ 0 })), false)
 end)
 
+t.test("dodge (4b): Dodge Down scales the chance", function()
+	local cfg = EV.tiers[4]
+	-- a roll of 0.3 dodges at 38% but not at 38% x 0.5
+	t.eq(EvasionLogic.onShotIncoming(EvasionLogic.newState(4), cfg, 0, 0.3, 0, 0, 1, 0, seq({ 0.3, 0 })), true)
+	t.eq(EvasionLogic.onShotIncoming(EvasionLogic.newState(4), cfg, 0, 0.3, 0, 0, 1, 0, seq({ 0.3, 0 }), 0.5), false)
+end)
+
 t.test("burst: once, when the bar crosses the threshold", function()
 	local cfg = EV.tiers[2]
 	local st = EvasionLogic.newState(2)
