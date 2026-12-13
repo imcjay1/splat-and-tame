@@ -275,7 +275,11 @@ t.test("egg shop: deterministic, stock, restock reset, rare slot price", functio
 	local later = ctxAt(NOW + 901)
 	t.eq(E.eggShopState(s, later).slots[4].stock, 1, "restock resets")
 	local w = E.eggShopWire(E.eggShopState(s, later))
-	t.eq(w.slots[1].poolIsland, nil)
+	-- the wire form is additive: poolIsland and incomeEach ride along (Remotes EggShopState), nothing internal does
+	t.eq(w.slots[1].poolIsland, "Meadow")
+	t.ok(type(w.slots[1].incomeEach) == "number" and w.slots[1].incomeEach > 0)
+	t.eq(w.slots[1].luckBonus, nil)
+	t.eq(w.slots[1].stageOrder, nil)
 end)
 
 t.test("egg shop: unlocked islands change the pool, rare slot scales", function()

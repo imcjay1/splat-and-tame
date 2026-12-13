@@ -38,6 +38,7 @@ local Logic = {
 	Daily = require(LogicFolder:WaitForChild("Daily")),
 	IndexSets = require(LogicFolder:WaitForChild("IndexSets")),
 	EggShop = require(LogicFolder:WaitForChild("EggShop")),
+	EggValue = require(LogicFolder:WaitForChild("EggValue")),
 	Prng = require(LogicFolder:WaitForChild("Prng")),
 	Gates = require(LogicFolder:WaitForChild("Gates")),
 	PetMath = require(LogicFolder:WaitForChild("PetMath")),

@@ -284,6 +284,142 @@ function PanelModels.eggs(slots: any, eggById: { [string]: any }, coins: number,
 	return { rows = rows, restockIn = math.max(0, restockAt - serverNow) }
 end
 
+------------------------------------------------------------------------ pod value (Eggs panel labels)
+export type PodCopy = {
+	best: string, earlierLow: string, locked: string, income: string, payback: string, noIncome: string,
+	confirmWallet: string, confirmPayback: string,
+}
+export type PodRow = {
+	slot: number, eggId: string, name: string, poolIsland: string, islandName: string, price: number, stock: number,
+	soldOut: boolean, canAfford: boolean, locked: boolean, best: boolean,
+	marker: string?, -- "best" | "earlier" | "later" (nil: a plain current-island pod)
+	markerText: string?,
+	valueText: string?, -- "About 12/s each, pays back in about 2 h" (nil from an old server that sends no income)
+	confirm: { string }, -- the reasons to ask for a second tap, already worded (empty: buy straight away)
+}
+
+-- The island of the player's highest stage (nil before any stage is known).
+function PanelModels.currentIsland(stages: { any }, highestStage: number): string?
+	local want = math.max(1, math.floor(highestStage))
+	for _, st in stages do
+		if st.order == want then
+			return st.island
+		end
+	end
+	return nil
+end
+
+-- Pod rows for the Eggs panel. slots: the EggShopState list { eggId, stock, price, poolIsland?, incomeEach? }; `ev` is
+-- Logic/EggValue and `fmt` = { rate = (n) -> string, render = (template, params) -> string }. The income comes from the
+-- server (same maths as Income.total), never worked out here. Sorted: "Best for you" first, then the player's island,
+-- earlier islands (nearest first), later islands. A server that sends no incomeEach gets plain rows in shop order.
+function PanelModels.podRows(slots: any, eggById: { [string]: any }, islandById: { [string]: any }, stages: { any }, highestStage: number,
+	coins: number, ev: any, copy: PodCopy, fmt: { rate: (number) -> string, render: (string, { [string]: any }) -> string }): { PodRow }
+	local out: { PodRow } = {}
+	if type(slots) ~= "table" then
+		return out
+	end
+	local islandName = function(id: string): string
+		local isl = islandById[id]
+		return if isl then isl.displayName else id
+	end
+	local order: { [string]: number } = {}
+	for id, isl in islandById do
+		order[id] = isl.order
+	end
+	local current = PanelModels.currentIsland(stages, highestStage)
+	local valued = current ~= nil
+	local list: { any } = {}
+	for i, s in slots do
+		local egg = if type(s) == "table" then eggById[s.eggId] else nil
+		if egg then
+			local pool = if type(s.poolIsland) == "string" then s.poolIsland else egg.island
+			if type(s.incomeEach) ~= "number" or s.incomeEach ~= s.incomeEach then
+				valued = false
+			end
+			table.insert(list, { slot = i, poolIsland = pool, price = s.price, stock = s.stock, incomeEach = s.incomeEach, egg = egg })
+		end
+	end
+	local function base(it: any): PodRow
+		return {
+			slot = it.slot, eggId = it.egg.id, name = it.egg.displayName, poolIsland = it.poolIsland, islandName = islandName(it.poolIsland),
+			price = it.price, stock = it.stock, soldOut = it.stock <= 0, canAfford = coins >= it.price and it.stock > 0,
+			locked = false, best = false, marker = nil, markerText = nil, valueText = nil, confirm = {},
+		}
+	end
+	if not valued then
+		for _, it in list do
+			table.insert(out, base(it))
+		end
+		return out
+	end
+	local rows = ev.classify(list, current, order)
+	local quickest = ev.quickestPayback(rows)
+	local byIt: { [number]: any } = {}
+	for _, it in list do
+		byIt[it.slot] = it
+	end
+	for _, r in rows do
+		local row = base(byIt[r.slot])
+		row.locked = r.locked
+		row.best = r.best
+		row.canAfford = row.canAfford and not r.locked
+		if r.best then
+			row.marker, row.markerText = "best", copy.best
+		elseif r.relation == "earlier" then
+			row.marker, row.markerText = "earlier", copy.earlierLow -- a pen slot is scarce: an earlier island's creature earns far less per slot
+		elseif r.relation == "later" then
+			row.marker, row.markerText = "later", fmt.render(copy.locked, { island = row.islandName })
+		end
+		if r.incomeEach > 0 then
+			row.valueText = fmt.render(copy.income, { rate = fmt.rate(r.incomeEach) }) .. ", " .. fmt.render(copy.payback, { time = ev.durationText(r.payback) })
+		else
+			row.valueText = copy.noIncome
+		end
+		for _, why in ev.confirmReasons(r, coins, quickest) do
+			if why == "Wallet" then
+				table.insert(row.confirm, copy.confirmWallet)
+			elseif why == "Payback" then
+				table.insert(row.confirm, fmt.render(copy.confirmPayback, { time = ev.durationText(r.payback), best = ev.durationText(quickest :: number) }))
+			end
+		end
+		table.insert(out, row)
+	end
+	return out
+end
+
+-- Card geometry for one pod row (design px inside a card of width `w`): icon and name on top, island chip and marker
+-- under the name, the value line, then the price and Buy row. Pure so Lune checks it at every test viewport.
+export type PodRect = { x: number, y: number, w: number, h: number }
+export type PodCard = { h: number, icon: PodRect, name: PodRect, chip: PodRect, marker: PodRect?, value: PodRect?, price: PodRect, buy: PodRect }
+function PanelModels.podCard(w: number, minTouch: number, chipW: number, hasMarker: boolean, hasValue: boolean): PodCard
+	local pad = 12
+	local iconS = 44
+	local textX = pad + iconS + 10
+	local textW = w - textX - pad
+	local buyW = math.min(130, math.max(96, math.floor(w * 0.34)))
+	local y = 8
+	local card: any = {}
+	card.icon = { x = pad, y = y, w = iconS, h = iconS }
+	card.name = { x = textX, y = y, w = textW, h = 24 }
+	local chipH = 22
+	card.chip = { x = textX, y = y + 26, w = math.min(chipW, textW), h = chipH }
+	if hasMarker then
+		local mx = textX + card.chip.w + 6
+		card.marker = { x = mx, y = y + 26, w = math.max(0, w - pad - mx), h = chipH }
+	end
+	y += iconS + 6
+	if hasValue then
+		card.value = { x = pad, y = y, w = w - 2 * pad, h = 20 }
+		y += 24
+	end
+	local rowH = math.max(minTouch, 40)
+	card.buy = { x = w - pad - buyW, y = y, w = buyW, h = rowH }
+	card.price = { x = pad, y = y, w = w - 3 * pad - buyW, h = rowH }
+	card.h = y + rowH + 10
+	return card
+end
+
 ------------------------------------------------------------------------ shared frame
 export type Margin = { top: number, left: number, bottom: number, right: number }
 PanelModels.OVERHANG = 12 -- the close button sticks out of the window's top-right corner by this much

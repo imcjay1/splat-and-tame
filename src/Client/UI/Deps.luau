@@ -42,6 +42,7 @@ end
 Deps.Progress = require(shared:WaitForChild("Logic"):WaitForChild("Progress")) :: any
 Deps.Quests = require(shared:WaitForChild("Logic"):WaitForChild("Quests")) :: any -- 12 Dec rotating quests
 Deps.Pen = require(shared:WaitForChild("Logic"):WaitForChild("Pen")) :: any
+Deps.EggValue = require(shared:WaitForChild("Logic"):WaitForChild("EggValue")) :: any -- hub pod value labels (Eggs panel)
 Deps.Income = require(shared:WaitForChild("Logic"):WaitForChild("Income")) :: any
 Deps.costs = costs :: StandInfo.Costs
 Deps.rebirthCosts = rebirthCosts :: PanelModels.CostFns
