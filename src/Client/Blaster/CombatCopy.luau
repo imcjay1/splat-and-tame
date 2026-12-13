@@ -1,8 +1,10 @@
 --!strict
--- Player-facing words the blaster shows in the world (pass 4). Kept here until the orchestrator moves
--- them into the UI copy tables (AGENTS.md: strings the player sees live in src/Client/UI). Plain English.
+-- Player-facing words the blaster shows in the world. The text itself lives in the UI copy tables
+-- (AGENTS.md: strings the player sees live in src/Client/UI); this only hands it to the blaster.
+
+local Copy = require(script.Parent.Parent.UI.Copy)
 
 return {
-	dodged = "Dodged",
-	crit = "Crit",
+	dodged = Copy.combat.dodged,
+	crit = Copy.combat.crit,
 }
