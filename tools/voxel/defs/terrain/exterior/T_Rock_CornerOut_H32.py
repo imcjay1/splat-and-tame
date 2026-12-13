@@ -1,0 +1,14 @@
+"""Rim cliff outer corner, 32 high: a rounded bulge that covers the square island corner (24 x 24 box, corner point 8 in from -X and -Z; straights attach 16 studs from it)."""
+import os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import _exterior as X
+
+META = {
+    "name": "T_Rock_CornerOut_H32", "category": "cliff", "tags": ["terrain", "cliff", "exterior", "corner"], "island": "any", "palettes": X.PAL4,
+    "voxel": 1.0, "size": (24, 32, 24), "variants": {"A": {}, "B": {}, "C": {}}, "budget": 1625,
+    "texture": "unique", "collision": "none",
+}
+
+
+def build(g, ctx):
+    X.build_rim_cliff(g, ctx, "out")

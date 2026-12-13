@@ -1,0 +1,124 @@
+{
+  "name": "T_Rock_UnderRim_64_H120_B",
+  "kitId": "T_Rock_UnderRim_64_H120_B",
+  "def": "tools/voxel/defs/terrain/exterior/T_Rock_UnderRim_64_H120.py",
+  "variant": "B",
+  "group": "terrain",
+  "category": "cliff",
+  "example": false,
+  "tier": "T",
+  "texture": "unique",
+  "textureReason": "META['texture']",
+  "sharedTris": null,
+  "tags": [
+    "terrain",
+    "underside",
+    "exterior",
+    "floating"
+  ],
+  "solid": false,
+  "island": "any",
+  "palettes": [
+    "meadow",
+    "candy",
+    "crystal",
+    "storm"
+  ],
+  "voxelSize": 1.0,
+  "voxels": [
+    64,
+    120,
+    72
+  ],
+  "span": 120,
+  "footprintStuds": [
+    64.0,
+    120.0,
+    72.0
+  ],
+  "meshSizeStuds": [
+    64.0,
+    114.0,
+    68.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -63.0,
+    -2.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 1008,
+  "budget": 3080,
+  "overBudget": false,
+  "voxelCount": 216691,
+  "roles": [
+    "grass",
+    "grass.shade",
+    "rock",
+    "rock.dark",
+    "rock.light",
+    "rock.shade",
+    "soil",
+    "soil.light",
+    "soil.shade",
+    "stone",
+    "stone.light"
+  ],
+  "atlas": {
+    "width": 1024,
+    "height": 1024,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "T_Rock_UnderRim_64_H120_B",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 1008,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        64.0,
+        114.0,
+        68.0
+      ],
+      "centre": [
+        0.0,
+        63.0,
+        2.0
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [],
+  "collisionMode": "none",
+  "collisionLimit": 12,
+  "geometryHash": "04e8d62899c8ff73",
+  "glbHash": "3d8246fe43f3270c",
+  "textureHash": {
+    "meadow": "8bbfc7de1dda294a",
+    "candy": "331b00f6306edc88",
+    "crystal": "12a4a66f1e8464ab",
+    "storm": "1dd04e36a989263d"
+  },
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/T_Rock_UnderRim_64_H120_B.glb",
+    "texture:meadow": "assets/kit/textures/T_Rock_UnderRim_64_H120_B__meadow.png",
+    "texture:candy": "assets/kit/textures/T_Rock_UnderRim_64_H120_B__candy.png",
+    "texture:crystal": "assets/kit/textures/T_Rock_UnderRim_64_H120_B__crystal.png",
+    "texture:storm": "assets/kit/textures/T_Rock_UnderRim_64_H120_B__storm.png",
+    "preview:meadow": "assets/kit/previews/T_Rock_UnderRim_64_H120_B__meadow.png",
+    "preview:candy": "assets/kit/previews/T_Rock_UnderRim_64_H120_B__candy.png",
+    "preview:crystal": "assets/kit/previews/T_Rock_UnderRim_64_H120_B__crystal.png",
+    "preview:storm": "assets/kit/previews/T_Rock_UnderRim_64_H120_B__storm.png"
+  },
+  "timings": {
+    "build": 0.109,
+    "mesh": 0.043,
+    "bake": 0.368,
+    "render": 0.297
+  }
+}

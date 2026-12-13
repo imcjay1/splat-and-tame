@@ -1,0 +1,117 @@
+{
+  "name": "T_Rock_Lip_8_A",
+  "kitId": "T_Rock_Lip_8_A",
+  "def": "tools/voxel/defs/terrain/exterior/T_Rock_Lip_8.py",
+  "variant": "A",
+  "group": "terrain",
+  "category": "cliff",
+  "example": false,
+  "tier": "S",
+  "texture": "unique",
+  "textureReason": "META['texture']",
+  "sharedTris": null,
+  "tags": [
+    "terrain",
+    "rim",
+    "exterior",
+    "lip",
+    "floating"
+  ],
+  "solid": false,
+  "island": "any",
+  "palettes": [
+    "meadow",
+    "candy",
+    "crystal",
+    "storm"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    16,
+    12,
+    12
+  ],
+  "span": 16,
+  "footprintStuds": [
+    8.0,
+    6.0,
+    6.0
+  ],
+  "meshSizeStuds": [
+    8.0,
+    4.0,
+    6.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -4.0,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 78,
+  "budget": 396,
+  "overBudget": false,
+  "voxelCount": 432,
+  "roles": [
+    "grass",
+    "grass.light",
+    "grass.shade"
+  ],
+  "atlas": {
+    "width": 256,
+    "height": 128,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "T_Rock_Lip_8_A",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 78,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        8.0,
+        4.0,
+        6.0
+      ],
+      "centre": [
+        0.0,
+        4.0,
+        0.0
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [],
+  "collisionMode": "none",
+  "collisionLimit": 12,
+  "geometryHash": "42b5d4dc78e7ffaf",
+  "glbHash": "635ad917a3fd9ac9",
+  "textureHash": {
+    "meadow": "930d69ee1642bd8f",
+    "candy": "8efe761b1bccfdad",
+    "crystal": "ecabc64308906f4e",
+    "storm": "e74e0e5ab0883919"
+  },
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/T_Rock_Lip_8_A.glb",
+    "texture:meadow": "assets/kit/textures/T_Rock_Lip_8_A__meadow.png",
+    "texture:candy": "assets/kit/textures/T_Rock_Lip_8_A__candy.png",
+    "texture:crystal": "assets/kit/textures/T_Rock_Lip_8_A__crystal.png",
+    "texture:storm": "assets/kit/textures/T_Rock_Lip_8_A__storm.png",
+    "preview:meadow": "assets/kit/previews/T_Rock_Lip_8_A__meadow.png",
+    "preview:candy": "assets/kit/previews/T_Rock_Lip_8_A__candy.png",
+    "preview:crystal": "assets/kit/previews/T_Rock_Lip_8_A__crystal.png",
+    "preview:storm": "assets/kit/previews/T_Rock_Lip_8_A__storm.png"
+  },
+  "timings": {
+    "build": 0.002,
+    "mesh": 0.001,
+    "bake": 0.013,
+    "render": 0.158
+  }
+}

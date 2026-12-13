@@ -1,0 +1,125 @@
+{
+  "name": "T_Rock_Core_Centre_A",
+  "kitId": "T_Rock_Core_Centre_A",
+  "def": "tools/voxel/defs/terrain/exterior/T_Rock_Core_Centre.py",
+  "variant": "A",
+  "group": "terrain",
+  "category": "cliff",
+  "example": false,
+  "tier": "T",
+  "texture": "unique",
+  "textureReason": "META['texture']",
+  "sharedTris": null,
+  "tags": [
+    "terrain",
+    "underside",
+    "exterior",
+    "floating"
+  ],
+  "solid": false,
+  "island": "any",
+  "palettes": [
+    "meadow",
+    "candy",
+    "crystal",
+    "storm"
+  ],
+  "voxelSize": 1.0,
+  "voxels": [
+    128,
+    212,
+    128
+  ],
+  "span": 212,
+  "footprintStuds": [
+    128.0,
+    212.0,
+    128.0
+  ],
+  "meshSizeStuds": [
+    128.0,
+    152.0,
+    128.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -136.0,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [
+    "+y"
+  ],
+  "tris": 1800,
+  "budget": 5000,
+  "overBudget": false,
+  "voxelCount": 1987812,
+  "roles": [
+    "grass.shade",
+    "rock",
+    "rock.dark",
+    "rock.light",
+    "rock.shade",
+    "soil",
+    "soil.light",
+    "soil.shade",
+    "stone",
+    "stone.light"
+  ],
+  "atlas": {
+    "width": 1024,
+    "height": 1024,
+    "texelsPerVoxel": 2
+  },
+  "parts": [
+    {
+      "name": "T_Rock_Core_Centre_A",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 1800,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        128.0,
+        152.0,
+        128.0
+      ],
+      "centre": [
+        0.0,
+        136.0,
+        0.0
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [],
+  "collisionMode": "none",
+  "collisionLimit": 12,
+  "geometryHash": "a2bd7baca02dd3d2",
+  "glbHash": "94d7e3b3ef17a894",
+  "textureHash": {
+    "meadow": "651b1a7d4ac2d8d7",
+    "candy": "e2528be350982071",
+    "crystal": "89754ddcec0cbfee",
+    "storm": "eed565b246117d5b"
+  },
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/T_Rock_Core_Centre_A.glb",
+    "texture:meadow": "assets/kit/textures/T_Rock_Core_Centre_A__meadow.png",
+    "texture:candy": "assets/kit/textures/T_Rock_Core_Centre_A__candy.png",
+    "texture:crystal": "assets/kit/textures/T_Rock_Core_Centre_A__crystal.png",
+    "texture:storm": "assets/kit/textures/T_Rock_Core_Centre_A__storm.png",
+    "preview:meadow": "assets/kit/previews/T_Rock_Core_Centre_A__meadow.png",
+    "preview:candy": "assets/kit/previews/T_Rock_Core_Centre_A__candy.png",
+    "preview:crystal": "assets/kit/previews/T_Rock_Core_Centre_A__crystal.png",
+    "preview:storm": "assets/kit/previews/T_Rock_Core_Centre_A__storm.png"
+  },
+  "timings": {
+    "build": 0.857,
+    "mesh": 0.311,
+    "bake": 1.825,
+    "render": 0.286
+  }
+}

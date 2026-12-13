@@ -1,0 +1,126 @@
+{
+  "name": "T_Rock_Pinnacle_XL_C",
+  "kitId": "T_Rock_Pinnacle_XL_C",
+  "def": "tools/voxel/defs/terrain/exterior/T_Rock_Pinnacle_XL.py",
+  "variant": "C",
+  "group": "terrain",
+  "category": "cliff",
+  "example": false,
+  "tier": "T",
+  "texture": "unique",
+  "textureReason": "META['texture']",
+  "sharedTris": null,
+  "tags": [
+    "terrain",
+    "underside",
+    "exterior",
+    "floating",
+    "hero"
+  ],
+  "solid": false,
+  "island": "any",
+  "palettes": [
+    "meadow",
+    "candy",
+    "crystal",
+    "storm"
+  ],
+  "voxelSize": 1.0,
+  "voxels": [
+    56,
+    140,
+    56
+  ],
+  "span": 140,
+  "footprintStuds": [
+    56.0,
+    140.0,
+    56.0
+  ],
+  "meshSizeStuds": [
+    54.0,
+    138.0,
+    56.0
+  ],
+  "pivotOffset": [
+    -1.0,
+    -71.0,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [
+    "+y"
+  ],
+  "tris": 4268,
+  "budget": 4600,
+  "overBudget": false,
+  "voxelCount": 114438,
+  "roles": [
+    "grass.shade",
+    "rock",
+    "rock.dark",
+    "rock.light",
+    "rock.shade",
+    "soil",
+    "soil.light",
+    "soil.shade",
+    "stone",
+    "stone.light"
+  ],
+  "atlas": {
+    "width": 1024,
+    "height": 1024,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "T_Rock_Pinnacle_XL_C",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 4268,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        54.0,
+        138.0,
+        56.0
+      ],
+      "centre": [
+        1.0,
+        71.0,
+        0.0
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [],
+  "collisionMode": "none",
+  "collisionLimit": 12,
+  "geometryHash": "e896b87cb5f3bc1c",
+  "glbHash": "9ec34c1641f338d3",
+  "textureHash": {
+    "meadow": "83abb06732efbcb5",
+    "candy": "b5b0c0193c631ad0",
+    "crystal": "0f637abac52b186e",
+    "storm": "38e8d9bbfba8e94d"
+  },
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/T_Rock_Pinnacle_XL_C.glb",
+    "texture:meadow": "assets/kit/textures/T_Rock_Pinnacle_XL_C__meadow.png",
+    "texture:candy": "assets/kit/textures/T_Rock_Pinnacle_XL_C__candy.png",
+    "texture:crystal": "assets/kit/textures/T_Rock_Pinnacle_XL_C__crystal.png",
+    "texture:storm": "assets/kit/textures/T_Rock_Pinnacle_XL_C__storm.png",
+    "preview:meadow": "assets/kit/previews/T_Rock_Pinnacle_XL_C__meadow.png",
+    "preview:candy": "assets/kit/previews/T_Rock_Pinnacle_XL_C__candy.png",
+    "preview:crystal": "assets/kit/previews/T_Rock_Pinnacle_XL_C__crystal.png",
+    "preview:storm": "assets/kit/previews/T_Rock_Pinnacle_XL_C__storm.png"
+  },
+  "timings": {
+    "build": 0.087,
+    "mesh": 0.038,
+    "bake": 0.584,
+    "render": 0.516
+  }
+}

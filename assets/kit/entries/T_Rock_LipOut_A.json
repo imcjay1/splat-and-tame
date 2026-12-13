@@ -1,0 +1,118 @@
+{
+  "name": "T_Rock_LipOut_A",
+  "kitId": "T_Rock_LipOut_A",
+  "def": "tools/voxel/defs/terrain/exterior/T_Rock_LipOut.py",
+  "variant": "A",
+  "group": "terrain",
+  "category": "cliff",
+  "example": false,
+  "tier": "S",
+  "texture": "unique",
+  "textureReason": "META['texture']",
+  "sharedTris": null,
+  "tags": [
+    "terrain",
+    "rim",
+    "exterior",
+    "lip",
+    "corner",
+    "floating"
+  ],
+  "solid": false,
+  "island": "any",
+  "palettes": [
+    "meadow",
+    "candy",
+    "crystal",
+    "storm"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    48,
+    12,
+    48
+  ],
+  "span": 48,
+  "footprintStuds": [
+    24.0,
+    6.0,
+    24.0
+  ],
+  "meshSizeStuds": [
+    22.0,
+    5.0,
+    23.0
+  ],
+  "pivotOffset": [
+    -1.0,
+    -3.5,
+    -0.5
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 1030,
+  "budget": 1150,
+  "overBudget": false,
+  "voxelCount": 2124,
+  "roles": [
+    "grass",
+    "grass.light",
+    "grass.shade"
+  ],
+  "atlas": {
+    "width": 512,
+    "height": 256,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "T_Rock_LipOut_A",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 1030,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        22.0,
+        5.0,
+        23.0
+      ],
+      "centre": [
+        1.0,
+        3.5,
+        0.5
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [],
+  "collisionMode": "none",
+  "collisionLimit": 12,
+  "geometryHash": "22d685c77ad28285",
+  "glbHash": "9a390aa54dfb135a",
+  "textureHash": {
+    "meadow": "75e60a17387b2ccb",
+    "candy": "4d7a15cc7ca1ed87",
+    "crystal": "4b5fc03ac54b9093",
+    "storm": "e10cae9f9ea2c117"
+  },
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/T_Rock_LipOut_A.glb",
+    "texture:meadow": "assets/kit/textures/T_Rock_LipOut_A__meadow.png",
+    "texture:candy": "assets/kit/textures/T_Rock_LipOut_A__candy.png",
+    "texture:crystal": "assets/kit/textures/T_Rock_LipOut_A__crystal.png",
+    "texture:storm": "assets/kit/textures/T_Rock_LipOut_A__storm.png",
+    "preview:meadow": "assets/kit/previews/T_Rock_LipOut_A__meadow.png",
+    "preview:candy": "assets/kit/previews/T_Rock_LipOut_A__candy.png",
+    "preview:crystal": "assets/kit/previews/T_Rock_LipOut_A__crystal.png",
+    "preview:storm": "assets/kit/previews/T_Rock_LipOut_A__storm.png"
+  },
+  "timings": {
+    "build": 0.002,
+    "mesh": 0.003,
+    "bake": 0.1,
+    "render": 0.367
+  }
+}
