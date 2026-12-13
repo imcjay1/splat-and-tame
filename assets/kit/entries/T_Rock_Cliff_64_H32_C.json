@@ -24,7 +24,13 @@
     "storm",
     "candy_b",
     "candy_c",
-    "candy_d"
+    "candy_d",
+    "crystal_a",
+    "crystal_b",
+    "crystal_bb",
+    "crystal_c",
+    "meadow_a",
+    "storm_c"
   ],
   "voxelSize": 1.0,
   "voxels": [
@@ -106,7 +112,13 @@
     "storm": "b9be20e4ca205407",
     "candy_b": "25559876e9fd1bba",
     "candy_c": "1ebac738dc3850ed",
-    "candy_d": "f247da10eaea79bf"
+    "candy_d": "f247da10eaea79bf",
+    "crystal_a": "09dc8db51ba4be3c",
+    "crystal_b": "071b1fbc13b3a732",
+    "crystal_bb": "42f157c7dda723d3",
+    "crystal_c": "f6a5fad910d7b4b3",
+    "meadow_a": "7f761a6da50932a3",
+    "storm_c": "348cb6fca39b681c"
   },
   "spec": {},
   "sockets": null,
@@ -116,18 +128,20 @@
     "texture:candy": "assets/kit/textures/T_Rock_Cliff_64_H32_C__candy.png",
     "texture:crystal": "assets/kit/textures/T_Rock_Cliff_64_H32_C__crystal.png",
     "texture:storm": "assets/kit/textures/T_Rock_Cliff_64_H32_C__storm.png",
-    "preview:meadow": "assets/kit/previews/T_Rock_Cliff_64_H32_C__meadow.png",
-    "preview:candy": "assets/kit/previews/T_Rock_Cliff_64_H32_C__candy.png",
-    "preview:crystal": "assets/kit/previews/T_Rock_Cliff_64_H32_C__crystal.png",
-    "preview:storm": "assets/kit/previews/T_Rock_Cliff_64_H32_C__storm.png",
     "texture:candy_b": "assets/kit/textures/T_Rock_Cliff_64_H32_C__candy_b.png",
     "texture:candy_c": "assets/kit/textures/T_Rock_Cliff_64_H32_C__candy_c.png",
-    "texture:candy_d": "assets/kit/textures/T_Rock_Cliff_64_H32_C__candy_d.png"
+    "texture:candy_d": "assets/kit/textures/T_Rock_Cliff_64_H32_C__candy_d.png",
+    "texture:crystal_a": "assets/kit/textures/T_Rock_Cliff_64_H32_C__crystal_a.png",
+    "texture:crystal_b": "assets/kit/textures/T_Rock_Cliff_64_H32_C__crystal_b.png",
+    "texture:crystal_bb": "assets/kit/textures/T_Rock_Cliff_64_H32_C__crystal_bb.png",
+    "texture:crystal_c": "assets/kit/textures/T_Rock_Cliff_64_H32_C__crystal_c.png",
+    "texture:meadow_a": "assets/kit/textures/T_Rock_Cliff_64_H32_C__meadow_a.png",
+    "texture:storm_c": "assets/kit/textures/T_Rock_Cliff_64_H32_C__storm_c.png"
   },
   "timings": {
-    "build": 0.035,
-    "mesh": 0.03,
-    "bake": 1.174,
+    "build": 0.01,
+    "mesh": 0.006,
+    "bake": 0.459,
     "render": 0.0
   }
 }
