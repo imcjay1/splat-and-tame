@@ -9,6 +9,10 @@ export type IslandId = "Home" | "Meadow" | "Candy" | "Crystal" | "Storm"
 export type CreatureId = string -- key into Config.Creatures
 export type CreatureUid = string -- unique per owned or live creature, "c_<serverJobShort>_<counter>"
 export type StageId = string -- "<IslandId>_<NN>", NN = 01..20, e.g. "Meadow_07"; "Home" = hub (travel target only)
+-- Pass 4. Variants are finishes by another name: Shiny = "WetPaint", Gold = "Prism" (Config.RarityTables.variants).
+export type FuseAction = "Star" | "Shiny" | "Gold"
+export type StatTotals = { [string]: number } -- Config.StatTree stat -> summed value (Logic/Design4.treeStats)
+export type FeatureId = string -- Config.Unlocks id
 export type PetTrait = "Paint" | "Coins" | "Luck" | "Speed" | "Reach"
 export type StageMechanic = "Outpost" | "Alpha" | "Chest" | "FlockNest" | "BouncePads" | "Spotlight" | "Weather" | "Summit"
 
@@ -19,6 +23,7 @@ export type GateRequirement =
 	| { kind: "IndexSpecies", islandId: IslandId, count: number } -- distinct Common..Legendary species of that island in the index
 	| { kind: "Rebirths", count: number }
 	| { kind: "Upgrade", upgradeId: UpgradeId, level: number }
+	| { kind: "PlayerLevel", level: number } -- pass 4: PlayerData.level (Config.Rebalance.gates[].playerLevel)
 -- The previous stage (order - 1) must always be unlocked; it is implicit, never listed.
 
 -- What the first entry into a stage grants, once (Config.Stages[i].firstEntry; PlayerData.stageVisited).
@@ -40,7 +45,9 @@ export type OwnedCreature = {
 	tamedAt: number, -- os.time()
 	islandId: IslandId, -- where it was tamed
 	stageOrder: number, -- Stage.order where tamed (stage eggs: the altar's stage; hub eggs: max(1, highestStage - 2))
-	petXp: number, -- lifetime pet XP; level derives from Config.Pets
+	petXp: number, -- lifetime pet XP banked from tames
+	petLevel: number, -- pass 4: the pet's level (coins + XP), see Config.PetPower
+	star: number, -- pass 4: fusion stars 0..5
 }
 
 -- Summed pet buffs after Config.Pets.caps (0.25 = +25%). In ClientState.petBuffs.
@@ -59,6 +66,12 @@ export type TameResult = {
 	penFull: boolean, -- true: creature was not added to the pen (see Economy rules)
 	incomePerSecond: number, -- this creature's contribution
 	source: "Tag" | "Egg" | "Flock" | "Lure" | "Pity" | "Alpha", -- chests pay coins only, never a TameResult
+	-- pass 4 (optional so older senders still type-check; Economy fills all of them):
+	isNewVariant: boolean?, -- same value as isNewFinish, under the name UI/CollectRule prefers; Economy sends both
+	copies: number?, -- the species' copies after this tame
+	copiesGained: number?,
+	playerXp: number?, -- player XP this tame paid
+	petHits: number?, -- how many of the hits were pet hits (for the "your pets helped" line)
 }
 
 export type ResultCode =
@@ -75,6 +88,9 @@ export type ResultCode =
 	| "Busy"
 	| "NoSlot" -- EquipPet: every pet slot is in use
 	| "TooFar" -- UnlockStage / BuyStageEgg: not close enough to the gate or altar
+	| "NotEnoughXp" -- UpgradePet: the pet has not banked the XP for the next level
+	| "NotEnoughCopies" -- FusePet
+	| "NotEnoughPoints" -- BuyNode
 
 export type ActionResult = {
 	ok: boolean,

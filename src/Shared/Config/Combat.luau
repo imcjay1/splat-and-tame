@@ -41,14 +41,16 @@ Combat.blaster = {
 -- Hits to tame at damage 1 = Rarities.hitsToTame x hpMultiplier[rarity] x speciesMultiplier x stage
 -- toughness (x3 Alpha, x0.5 flock member, from Economy). Before pass 4 a Common took ONE hit.
 Combat.hp = {
+	-- Design pass (13 Dec, docs/pass4_design.md section 1): hits at damage 1 on Meadow_01 are Common 4,
+	-- Uncommon 7, Rare 14, Epic 24, Legendary 45, so a Legendary is a boss fight, not three Commons.
 	hpMultiplier = {
-		Common = 3, -- 3 hits
-		Uncommon = 2, -- 4 hits
-		Rare = 5 / 3, -- 5 hits
-		Epic = 1.5, -- 6 hits
-		Legendary = 1.5, -- 9 hits
-		Mythic = 1.5,
-		Secret = 1.5,
+		Common = 4, -- 4 hits
+		Uncommon = 3.5, -- 7 hits
+		Rare = 14 / 3, -- 14 hits
+		Epic = 6, -- 24 hits
+		Legendary = 7.5, -- 45 hits
+		Mythic = 45 / 8, -- 45 hits (rolled at tame time, so only seen on forced spawns)
+		Secret = 45 / 8,
 	},
 	speciesMultiplier = {} :: { [string]: number }, -- [creatureId] = extra multiplier (tankier species)
 	firstTameHits = 2, -- the reserved first-ever tame: quick, but teaches "hold to keep painting"

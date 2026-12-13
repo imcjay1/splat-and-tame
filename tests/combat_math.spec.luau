@@ -7,12 +7,12 @@ local Combat = require("../src/Shared/Config/Combat")
 local HP = Combat.hp
 
 t.test("hp: rarity and species multipliers, stage toughness, Alpha and flock", function()
-	t.near(CombatMath.maxHp(1, "Common", "PuffBun", 1, 1, 1, HP), 3, 1e-9, "a Common takes 3 hits at level 1")
-	t.near(CombatMath.maxHp(6, "Legendary", nil, 1, 1, 1, HP), 9, 1e-9)
-	t.near(CombatMath.maxHp(1, "Common", nil, 2, 3, 1, HP), 18, 1e-9, "toughness x Alpha")
-	t.near(CombatMath.maxHp(1, "Common", nil, 0.5, 1, 0.5, HP), 1.5, 1e-9, "toughness never below 1, flock halves")
+	t.near(CombatMath.maxHp(1, "Common", "PuffBun", 1, 1, 1, HP), 4, 1e-9, "a Common takes 4 hits at level 1 (design pass, 13 Dec)")
+	t.near(CombatMath.maxHp(6, "Legendary", nil, 1, 1, 1, HP), 45, 1e-9)
+	t.near(CombatMath.maxHp(1, "Common", nil, 2, 3, 1, HP), 24, 1e-9, "toughness x Alpha")
+	t.near(CombatMath.maxHp(1, "Common", nil, 0.5, 1, 0.5, HP), 2, 1e-9, "toughness never below 1, flock halves")
 	local withSpecies = { hpMultiplier = HP.hpMultiplier, speciesMultiplier = { Tank = 2 } }
-	t.near(CombatMath.maxHp(1, "Common", "Tank", 1, 1, 1, withSpecies), 6, 1e-9)
+	t.near(CombatMath.maxHp(1, "Common", "Tank", 1, 1, 1, withSpecies), 8, 1e-9)
 	t.near(CombatMath.maxHp(1, "Unknown", nil, 1, 1, 1, HP), 1, 1e-9, "an unknown rarity falls back to x1")
 end)
 
