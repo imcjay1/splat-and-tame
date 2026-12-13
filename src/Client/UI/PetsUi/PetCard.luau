@@ -8,6 +8,7 @@ local Theme = require(script.Parent.Parent.Theme)
 local Motion = require(script.Parent.Parent.Motion)
 local Kit = require(script.Parent.Parent.Panels.Kit)
 local Ui: any = require(script.Parent.Parent.UiKit)
+local PetIcon = require(script.Parent.PetIcon)
 local PetsCopy = require(script.Parent.PetsCopy)
 local PetsModel = require(script.Parent.PetsModel)
 
@@ -113,10 +114,10 @@ function PetCard.build(parent: Instance, api: any, card: PetsModel.Card, o: Card
 
 	-- creature
 	local icon = math.floor(math.min(w * 0.56, h * 0.34))
-	local img = Ui.creatureIcon(face, api.config.Icons, card.creatureId, true, {
+	local img = PetIcon.draw(face, api, card.creatureId, {
 		Size = UDim2.fromOffset(icon, icon), Position = UDim2.new(0.5, 0, 0, pad + 10), AnchorPoint = Vector2.new(0.5, 0), ZIndex = 4,
 	})
-	if img and card.look == "Gold" then
+	if img and img:IsA("ImageLabel") and card.look == "Gold" then
 		img.ImageColor3 = Color3.fromRGB(255, 226, 140)
 	end
 	local y = pad + 10 + icon - 4
@@ -160,7 +161,7 @@ function PetCard.build(parent: Instance, api: any, card: PetsModel.Card, o: Card
 		meter.frame.Position = UDim2.new(0, 8, 1, -7)
 		meter.frame.Size = UDim2.new(1, -16, 0, 12)
 		meter.frame.ZIndex = 6
-		local mt = Kit.fit(meter.frame, PetsCopy.render(PetsCopy.card.copies, { have = have, need = need }), Kit.type("micro") - 2, C.white,
+		local mt = Kit.fit(meter.frame, if have >= need then PetsCopy.card.copiesReady else PetsCopy.render(PetsCopy.card.copies, { have = have, need = need }), Kit.type("micro") - 2, C.white,
 			Enum.TextXAlignment.Center, UDim2.fromScale(1, 1), UDim2.new())
 		mt.ZIndex = 9
 	else

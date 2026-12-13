@@ -23,11 +23,15 @@ function CollectCopies.have(result: any, stateCopies: number?): number?
 	return nil
 end
 
--- template = PetsCopy.toast.collectCopies ("{text}. Copies {have}/{need}"). need nil (nothing left to fuse) keeps
--- the plain line.
-function CollectCopies.text(template: string, baseText: string, fusionOpen: boolean, have: number?, need: number?): string
+-- template = PetsCopy.toast.collectCopies ("{text}. Copies {have}/{need}"); ready = PetsCopy.toast.collectReady
+-- ("{text}. Ready to fuse"), used once the copies reach the need, so the row never reads "Copies 6/5" (QA pass 4,
+-- B9). need nil (nothing left to fuse) keeps the plain line.
+function CollectCopies.text(template: string, ready: string, baseText: string, fusionOpen: boolean, have: number?, need: number?): string
 	if not fusionOpen or have == nil or need == nil or need <= 0 then
 		return baseText
+	end
+	if have >= need then
+		template = ready
 	end
 	local out = string.gsub(template, "{text}", function()
 		return baseText
