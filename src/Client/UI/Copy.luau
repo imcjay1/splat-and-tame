@@ -505,7 +505,7 @@ Copy.locks = {
 	reach = "Reach {what} to unlock",
 	unlocked = "{feature} unlocked",
 	unlockedPlain = "New feature unlocked",
-	kinds = { Level = "Level {n}", Rebirth = "Rebirth {n}", Tames = "{n} tames", Stage = "stage {n}", Pets = "{n} pets" },
+	kinds = { Level = "level {n}", Rebirth = "rebirth {n}", Tames = "{n} tames", Stage = "stage {n}", Pets = "{n} pets" },
 }
 Copy.notify = {
 	ok = "OK",

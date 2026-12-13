@@ -207,4 +207,16 @@ t.test("XP bar sits on screen, clear of the fire thumb and the side buttons, on 
 	end
 end)
 
+t.test("the tree view never builds a node with Ui.button, and the lock line reads 'Reach level 3'", function()
+	-- QA pass 4 B2: Ui.button forwards a face's Size to its holder, so a press squash could resize a node to the
+	-- whole canvas. Nodes are surfaces with their own hit button.
+	local fs = require("@lune/fs")
+	local src = fs.readFile("src/Client/StatTree/TreeView.luau")
+	t.eq(string.find(src, "Ui.button(", 1, true), nil)
+	t.ok(string.find(src, 'Name = "Node_" .. n.id, Size = UDim2.fromOffset(size, size)', 1, true), "node holders are sized in offset px")
+	local LockModel = require("../src/Client/UI/LockModel")
+	local UiCopy = require("../src/Client/UI/Copy") :: any
+	t.eq(LockModel.text({ kind = "Level", value = 3 }, UiCopy.locks), "Reach level 3 to unlock")
+end)
+
 return t.finish()
