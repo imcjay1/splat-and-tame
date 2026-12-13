@@ -23,7 +23,10 @@ local Config = Deps.Config
 local Model = Deps.StageModel
 local idx = Deps.stages
 local SIGN_W = 260
-local SHOW_WITHIN = 90 -- studs
+-- 13 Dec: the board on the gate (server BoardService) now names the stage and what it needs for everyone, so the billboard
+-- only adds the live per-player part (cost bar, ticks, what lies beyond). It is ON, but only for a closed gate and only
+-- when close enough to read it; it was reading as a floating poster from 90 studs.
+local SHOW_WITHIN = 60 -- studs
 
 type Sign = { stageId: string, anchor: Part, gui: BillboardGui, face: any, holder: any, key: string, ready: boolean, loop: any }
 local signs: { Sign } = {}
@@ -173,6 +176,7 @@ local function refresh(s: Sign, force: boolean?)
 	end
 	local gate = Model.gateView(state, stage, ClientState.coinsNow(), { creatures = Config.Creatures, rarityById = Config.RarityById })
 	local open = Model.isUnlocked(state, stage.id)
+	s.gui.Enabled = not open
 	local key = keyFor(state, stage, gate)
 	if key == s.key and not force then
 		return
@@ -201,7 +205,7 @@ function GateSigns.attach(anchor: Part, stageId: string)
 	end
 	local bb = Ui.make("BillboardGui", {
 		Name = "GateSign", Adornee = anchor, Size = UDim2.fromOffset(SIGN_W, 200), StudsOffset = Vector3.new(0, 9, 0),
-		AlwaysOnTop = false, MaxDistance = SHOW_WITHIN, LightInfluence = 0, ResetOnSpawn = false, Active = false,
+		AlwaysOnTop = false, MaxDistance = SHOW_WITHIN, LightInfluence = 0, ResetOnSpawn = false, Active = false, Enabled = true,
 	}, Players.LocalPlayer:WaitForChild("PlayerGui"))
 	local holder, face = Ui.surface({ Name = "Sign", radius = Theme.radius.large, elevation = 2, fill = "surface", stroke = Theme.stroke.thick, ZIndex = 2 }, bb)
 	holder.Size = UDim2.new(1, -8, 1, -8)
