@@ -695,7 +695,18 @@ local function spawnCreature(o: SpawnOpts): Live?
 end
 
 local function spawnWild(isl: IslandState)
-	local rarity = Rolls.pickSpawnRarity(Config.Rarities, isl.available, 1, rand)
+	-- legacy island mode (no stage zones yet): capped at the island's first band, the safe side of the ceiling
+	local first = Config.IslandFirstStage[isl.id]
+	local capped: { string } = {}
+	for _, r in isl.available do
+		if first and Rolls.allowedAt(Config.Rarities, Config.RarityTables, first.island, first.index, r) then
+			table.insert(capped, r)
+		end
+	end
+	if #capped == 0 then
+		return
+	end
+	local rarity = Rolls.pickSpawnRarity(Config.Rarities, capped, 1, rand)
 	local id = Rolls.pickSpecies(readyCreatures, isl.id, rarity, rand)
 	local def = Config.CreatureById[id]
 	if not def then
@@ -773,6 +784,29 @@ local function currentStageOf(player: Player): string?
 		end
 	end
 	return nil
+end
+
+-- Rarity ceilings (pass 4, Config.RarityTables): the band a player is in decides the best rarity any path may
+-- give them. A player's band is their current stage, else their highest.
+local function highestStageOf(p: Player): number
+	local attr = p:GetAttribute(World.PlayerAttributes.HighestStage)
+	if type(attr) == "number" then
+		return attr
+	end
+	local data = DataService.get(p)
+	return if data and type((data :: any).highestStage) == "number" then (data :: any).highestStage else 1
+end
+
+local function ceilingStageOf(p: Player): any
+	local id = currentStageOf(p)
+	local st = if id then Config.StageById[id] else nil
+	return st or Config.Stages[math.clamp(highestStageOf(p), 1, #Config.Stages)]
+end
+
+local function allowedAtStage(stage: any): (string) -> boolean
+	return function(rarity: string): boolean
+		return stage ~= nil and Rolls.allowedAt(Config.Rarities, Config.RarityTables, stage.island, stage.index, rarity)
+	end
 end
 
 local function loadStageZones(st: StageState, now: number)
@@ -1165,6 +1199,8 @@ function CreatureService.spawnReservedNear(player: Player, rarityWeights: { [str
 		stage = nil
 	end
 	local stageTbl = if stage then rollsFor(stage) else nil
+	-- the player's band ceiling: a lure or pity spawn never brings a rarity their band cannot give
+	rarityWeights = SpawnLogic.capWeights(rarityWeights, allowedAtStage(ceilingStageOf(player)))
 
 	-- drop rarities no island has, then pick
 	local allowed: { [string]: boolean } = {}
@@ -1419,7 +1455,9 @@ local function tame(player: Player, live: Live)
 		luck = luck,
 		finishLuckMultiplier = if live.isFlock then FLOCK.finishLuckMultiplier else 1,
 		rng = rand,
-		noUpgrade = live.alpha, -- an Alpha tame is guaranteed to be the Alpha, never swapped for a Mythic
+		-- pass 4: Economy (DataService.grantTame) makes the Mythic/Secret and Shiny/Gold rolls with the island
+		-- band's odds and ceiling, so Creatures no longer rolls an upgrade of its own (that would double the odds)
+		noUpgrade = true,
 	})
 	if not ok then
 		warn("CreatureService: tame roll failed: " .. tostring(planOrErr))
@@ -1437,7 +1475,9 @@ local function tame(player: Player, live: Live)
 		rarity = plan.rarity,
 		finish = plan.finish,
 		islandId = live.islandId,
-		stageOrder = live.stageOrder, -- Economy scales income by Stages[stageOrder]; nil = its own default
+		-- Economy scales income and applies the band ceiling by this stage: never above the tamer's own
+		-- highest stage (a hub flock member drawn for a veteran stays within a newcomer's band)
+		stageOrder = SpawnLogic.tameStageOrder(live.stageOrder, highestStageOf(player)),
 		source = source,
 		oddsOneIn = plan.oddsOneIn,
 		luck = luck,
@@ -1450,26 +1490,36 @@ local function tame(player: Player, live: Live)
 	end
 
 	Net.fire("TameResult", player, result)
-	local rarityDef = Config.RarityById[plan.rarity]
-	if rarityDef.announce == "Server" then
+	-- Everything below follows Economy's result (it may have rolled a Mythic or Secret, a Shiny or Gold, or
+	-- clamped the creature to the band ceiling), never the spawn plan.
+	local rolled: TameLogic.Plan = {
+		creatureId = result.creatureId,
+		rarity = result.rarity,
+		finish = result.finish,
+		oddsOneIn = if type(result.oddsOneIn) == "number" then result.oddsOneIn else plan.oddsOneIn,
+		upgraded = result.creatureId ~= live.def.id,
+	}
+	local rarityDef = Config.RarityById[rolled.rarity] or Config.RarityById[live.speciesRarity]
+	-- Economy sends the banner itself when its own roll upgraded the tame (result.bandUpgraded); Creatures sends
+	-- it only for a creature that was already that rare when shot, so there is never a second banner
+	if rarityDef.announce == "Server" and result.bandUpgraded ~= true then
 		Net.fireAll("Announcement", Events.Announcements.RareTame, {
 			userId = player.UserId,
 			displayName = player.DisplayName,
-			creatureId = plan.creatureId,
-			rarity = plan.rarity,
-			finish = plan.finish,
-			oddsOneIn = plan.oddsOneIn,
+			creatureId = rolled.creatureId,
+			rarity = rolled.rarity,
+			finish = rolled.finish,
+			oddsOneIn = rolled.oddsOneIn,
 		})
-	end
-	if plan.rarity == "Secret" then
-		local islandsCfg = Config.IslandById.Storm
-		Net.fireAll("Announcement", Events.Announcements.SkyTakeover, {
-			userId = player.UserId,
-			displayName = player.DisplayName,
-			creatureId = plan.creatureId,
-			palette = SECRET_PALETTES[plan.creatureId] or islandsCfg.palette,
-			duration = rarityDef.cinematicSeconds + 1,
-		})
+		if rolled.rarity == "Secret" then
+			Net.fireAll("Announcement", Events.Announcements.SkyTakeover, {
+				userId = player.UserId,
+				displayName = player.DisplayName,
+				creatureId = rolled.creatureId,
+				palette = SECRET_PALETTES[rolled.creatureId] or Config.IslandById.Storm.palette,
+				duration = rarityDef.cinematicSeconds + 1,
+			})
+		end
 	end
 	if live.alpha then
 		alphaTamed(player, live)
@@ -1483,13 +1533,22 @@ local function tame(player: Player, live: Live)
 	end
 
 	removeLive(live, false)
+	-- dress the world model as what was actually granted: another species when Economy swapped it (falls back
+	-- to the shot model if there is no template), and the Shiny/Gold finish for the client aura
+	if rolled.upgraded and rarityDef.rank < 6 then
+		swapToRolled(live, rolled, rarityDef)
+	end
+	live.speciesRarity = rolled.rarity
+	live.model:SetAttribute("Finish", rolled.finish)
+	live.model:SetAttribute(A.Rarity, rolled.rarity)
 	-- a short Celebrate clip, then the bubble; without the kit the bubble goes straight away
 	if rarityDef.rank >= 6 then
 		-- Mythic and Secret: the pack Spawn clip plays as the Reveal while the client cinematic runs
 		-- (5 to 10 s); the client reads RevealAt to flash the eyes on the tier beat. The server-wide
 		-- banner is the Announcement above and is not repeated here.
 		local window = MotionLogic.revealWindow(rarityDef.cinematicSeconds)
-		swapToRolled(live, plan, rarityDef)
+		swapToRolled(live, rolled, rarityDef)
+		live.model:SetAttribute("Finish", rolled.finish)
 		live.model:SetAttribute("RevealSeconds", window)
 		live.model:SetAttribute("Revealed", true)
 		live.model:SetAttribute(A.Paint, 0)
@@ -2226,7 +2285,8 @@ local function spawnStageFlock(): number
 		local st = if isHome then Config.Stages[math.clamp(homeOrder, 1, #Config.Stages)] else nil
 		local state: StageState? = if isHome then (if st then stageStates[st.id] else nil) else stageStates[key]
 		if state then
-			local tbl = StageRolls.build(state.cfg, Config.CreatureById, readyIds, rarityRank, FLOCK.rarityWeights)
+			local tbl = StageRolls.build(state.cfg, Config.CreatureById, readyIds, rarityRank,
+				SpawnLogic.capWeights(FLOCK.rarityWeights, allowedAtStage(state.cfg)))
 			if StageRolls.isEmpty(tbl) then
 				tbl = rollsFor(state) -- no Rare+ species on this stage: the flock draws any
 			end
@@ -2298,8 +2358,17 @@ local function spawnFlock(): number
 	local count = SpawnLogic.flockCount(#Players:GetPlayers(), FLOCK.perPlayer, FLOCK.minCount, FLOCK.maxCount)
 	local spawned = 0
 	local hMinX, hMaxX, hMinZ, hMaxZ, hRefY = hubBounds()
+	-- the flock crosses the hub where everyone can reach it: cap it by the lowest band among the players here
+	local lowest: any = nil
+	for _, p in Players:GetPlayers() do
+		local st = ceilingStageOf(p)
+		if st and (lowest == nil or st.order < lowest.order) then
+			lowest = st
+		end
+	end
+	local flockWeights = SpawnLogic.capWeights(FLOCK.rarityWeights, allowedAtStage(lowest or Config.Stages[1]))
 	for _ = 1, count do
-		local weights = table.clone(FLOCK.rarityWeights)
+		local weights = table.clone(flockWeights)
 		local chosen: IslandState? = nil
 		local rarity: string? = nil
 		for _ = 1, 4 do
@@ -2518,15 +2587,16 @@ local function maintainPlayers(now: number)
 			flushLure(p)
 		end
 	end
-	local every = ECON.pity.legendaryEvery
 	for _, p in Players:GetPlayers() do
 		local data = DataService.get(p)
 		if data and p:GetAttribute(World.PlayerAttributes.PlotIndex) ~= nil and rootOf(p) then
 			if data.stats.tames == 0 and not hasReserved(p.UserId, "FirstTame") then
 				CreatureService.spawnReservedNear(p, { Common = 1 }, "FirstTame")
 			end
-			if data.pity.sinceLegendary >= every and not hasReserved(p.UserId, "Pity") then
-				CreatureService.spawnReservedNear(p, { Legendary = 1 }, "Pity")
+			-- Economy decides when pity is due and in which bands (never in early Puffmeadow)
+			local due = DataService.pityDue(p)
+			if type(due) == "string" and not hasReserved(p.UserId, "Pity") then
+				CreatureService.spawnReservedNear(p, { [due] = 1 }, "Pity")
 			end
 			PenDisplay.sync(p, data.pen, getPlotPart(p, World.PlotParts.Pen))
 		end
