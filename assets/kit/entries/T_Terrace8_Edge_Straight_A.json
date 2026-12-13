@@ -42,14 +42,7 @@
     "meadow_d",
     "meadow_db",
     "meadow_e",
-    "storm_a",
-    "storm_ab",
-    "storm_b",
-    "storm_bb",
     "storm_c",
-    "storm_cb",
-    "storm_d",
-    "storm_db",
     "storm_e"
   ],
   "voxelSize": 1.0,
@@ -163,14 +156,7 @@
     "meadow_d": "04613fafba390b3b",
     "meadow_db": "bde8f2469531dd2d",
     "meadow_e": "cfac82e614a4861f",
-    "storm_a": "9df94a59f010f100",
-    "storm_ab": "bd47051eda8ab500",
-    "storm_b": "3647fedf6f23d8fc",
-    "storm_bb": "1e22245f56fc1ef8",
     "storm_c": "82603379d18228d9",
-    "storm_cb": "f7ee2e77aa252e3f",
-    "storm_d": "594f359e6744b42a",
-    "storm_db": "5097bf83246658ed",
     "storm_e": "09cdf22e95808b93"
   },
   "spec": {},
@@ -200,20 +186,13 @@
     "texture:meadow_d": "assets/kit/textures/T_Terrace8_Edge_Straight_A__meadow_d.png",
     "texture:meadow_db": "assets/kit/textures/T_Terrace8_Edge_Straight_A__meadow_db.png",
     "texture:meadow_e": "assets/kit/textures/T_Terrace8_Edge_Straight_A__meadow_e.png",
-    "texture:storm_a": "assets/kit/textures/T_Terrace8_Edge_Straight_A__storm_a.png",
-    "texture:storm_ab": "assets/kit/textures/T_Terrace8_Edge_Straight_A__storm_ab.png",
-    "texture:storm_b": "assets/kit/textures/T_Terrace8_Edge_Straight_A__storm_b.png",
-    "texture:storm_bb": "assets/kit/textures/T_Terrace8_Edge_Straight_A__storm_bb.png",
     "texture:storm_c": "assets/kit/textures/T_Terrace8_Edge_Straight_A__storm_c.png",
-    "texture:storm_cb": "assets/kit/textures/T_Terrace8_Edge_Straight_A__storm_cb.png",
-    "texture:storm_d": "assets/kit/textures/T_Terrace8_Edge_Straight_A__storm_d.png",
-    "texture:storm_db": "assets/kit/textures/T_Terrace8_Edge_Straight_A__storm_db.png",
     "texture:storm_e": "assets/kit/textures/T_Terrace8_Edge_Straight_A__storm_e.png"
   },
   "timings": {
     "build": 0.002,
-    "mesh": 0.002,
-    "bake": 0.589,
+    "mesh": 0.001,
+    "bake": 0.077,
     "render": 0.0
   }
 }

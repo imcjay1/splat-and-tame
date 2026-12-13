@@ -20,8 +20,7 @@
   "island": "meadow",
   "palettes": [
     "meadow",
-    "candy",
-    "hub"
+    "candy"
   ],
   "voxelSize": 0.5,
   "voxels": [
@@ -110,8 +109,7 @@
       ],
       "colour": {
         "meadow": "#6EC8F0",
-        "candy": "#6EC8F0",
-        "hub": "#5FBDEB"
+        "candy": "#6EC8F0"
       }
     },
     {
@@ -133,8 +131,7 @@
       ],
       "colour": {
         "meadow": "#FFE9A0",
-        "candy": "#8FF0D0",
-        "hub": "#FFE9A0"
+        "candy": "#8FF0D0"
       }
     }
   ],
@@ -158,21 +155,19 @@
   "glbHash": "07c6e6ff312c8fd3",
   "textureHash": {
     "meadow": "eba677278062d412",
-    "candy": "56896879183b5b1d",
-    "hub": "cc41342f5fb33c31"
+    "candy": "56896879183b5b1d"
   },
   "spec": {},
   "sockets": null,
   "files": {
     "glb": "assets/kit/meshes/H_Fountain_A.glb",
     "texture:meadow": "assets/kit/textures/H_Fountain_A__meadow.png",
-    "texture:candy": "assets/kit/textures/H_Fountain_A__candy.png",
-    "texture:hub": "assets/kit/textures/H_Fountain_A__hub.png"
+    "texture:candy": "assets/kit/textures/H_Fountain_A__candy.png"
   },
   "timings": {
-    "build": 0.052,
-    "mesh": 0.08,
-    "bake": 0.296,
+    "build": 0.04,
+    "mesh": 0.065,
+    "bake": 0.176,
     "render": 0.0
   },
   "roblox": {

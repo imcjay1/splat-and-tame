@@ -22,7 +22,6 @@
     "candy",
     "crystal",
     "storm",
-    "hub",
     "storm_cb"
   ],
   "voxelSize": 0.5,
@@ -107,7 +106,6 @@
         "candy": "#8FF0D0",
         "crystal": "#9AD8FF",
         "storm": "#3FE0D0",
-        "hub": "#FFE9A0",
         "storm_cb": "#3FE0D0"
       }
     }
@@ -197,7 +195,7 @@
     "glb": "assets/kit/meshes/O_Lantern_Post_B.glb"
   },
   "timings": {
-    "build": 0.001,
+    "build": 0.004,
     "mesh": 0.002,
     "bake": 0.0,
     "render": 0.0

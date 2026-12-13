@@ -106,13 +106,12 @@
   "sockets": null,
   "files": {
     "glb": "assets/kit/meshes/H_PlazaDais_A.glb",
-    "texture:hub": "assets/kit/textures/H_PlazaDais_A__hub.png",
-    "preview:hub": "assets/kit/previews/H_PlazaDais_A__hub.png"
+    "texture:hub": "assets/kit/textures/H_PlazaDais_A__hub.png"
   },
   "timings": {
-    "build": 0.062,
-    "mesh": 0.031,
-    "bake": 0.118,
-    "render": 0.687
+    "build": 0.006,
+    "mesh": 0.015,
+    "bake": 0.047,
+    "render": 0.0
   }
 }

@@ -277,13 +277,12 @@
   "sockets": null,
   "files": {
     "glb": "assets/kit/meshes/H_HeroFountain_A.glb",
-    "texture:hub": "assets/kit/textures/H_HeroFountain_A__hub.png",
-    "preview:hub": "assets/kit/previews/H_HeroFountain_A__hub.png"
+    "texture:hub": "assets/kit/textures/H_HeroFountain_A__hub.png"
   },
   "timings": {
-    "build": 0.396,
-    "mesh": 0.453,
-    "bake": 0.762,
-    "render": 0.833
+    "build": 0.057,
+    "mesh": 0.164,
+    "bake": 0.219,
+    "render": 0.0
   }
 }

@@ -105,13 +105,12 @@
   "sockets": null,
   "files": {
     "glb": "assets/kit/meshes/H_LawnTerrace_A.glb",
-    "texture:hub": "assets/kit/textures/H_LawnTerrace_A__hub.png",
-    "preview:hub": "assets/kit/previews/H_LawnTerrace_A__hub.png"
+    "texture:hub": "assets/kit/textures/H_LawnTerrace_A__hub.png"
   },
   "timings": {
-    "build": 0.075,
-    "mesh": 0.062,
-    "bake": 0.196,
-    "render": 0.223
+    "build": 0.005,
+    "mesh": 0.049,
+    "bake": 0.092,
+    "render": 0.0
   }
 }

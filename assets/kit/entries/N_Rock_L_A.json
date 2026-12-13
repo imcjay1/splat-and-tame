@@ -25,8 +25,7 @@
     "storm",
     "storm_c",
     "storm_db",
-    "storm_e",
-    "storm_eb"
+    "storm_e"
   ],
   "voxelSize": 0.5,
   "voxels": [
@@ -176,8 +175,7 @@
     "storm": "5b88e5ba4d10585f",
     "storm_c": "0e32c7418a3d9ae8",
     "storm_db": "94071965b248213d",
-    "storm_e": "73ce461b8306903f",
-    "storm_eb": "bd81ecec13dd5d4f"
+    "storm_e": "73ce461b8306903f"
   },
   "spec": {},
   "sockets": null,
@@ -190,13 +188,12 @@
     "texture:storm": "assets/kit/textures/N_Rock_L_A__storm.png",
     "texture:storm_c": "assets/kit/textures/N_Rock_L_A__storm_c.png",
     "texture:storm_db": "assets/kit/textures/N_Rock_L_A__storm_db.png",
-    "texture:storm_e": "assets/kit/textures/N_Rock_L_A__storm_e.png",
-    "texture:storm_eb": "assets/kit/textures/N_Rock_L_A__storm_eb.png"
+    "texture:storm_e": "assets/kit/textures/N_Rock_L_A__storm_e.png"
   },
   "timings": {
     "build": 0.003,
-    "mesh": 0.005,
-    "bake": 0.08,
+    "mesh": 0.007,
+    "bake": 0.113,
     "render": 0.0
   },
   "roblox": {

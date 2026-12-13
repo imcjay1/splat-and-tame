@@ -23,7 +23,8 @@
     "meadow",
     "candy",
     "crystal",
-    "storm"
+    "storm",
+    "hub"
   ],
   "voxelSize": 1.0,
   "voxels": [
@@ -97,16 +98,12 @@
   "spec": {},
   "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/T_Rock_Bastion_H32_C.glb",
-    "preview:meadow": "assets/kit/previews/T_Rock_Bastion_H32_C__meadow.png",
-    "preview:candy": "assets/kit/previews/T_Rock_Bastion_H32_C__candy.png",
-    "preview:crystal": "assets/kit/previews/T_Rock_Bastion_H32_C__crystal.png",
-    "preview:storm": "assets/kit/previews/T_Rock_Bastion_H32_C__storm.png"
+    "glb": "assets/kit/meshes/T_Rock_Bastion_H32_C.glb"
   },
   "timings": {
-    "build": 0.115,
-    "mesh": 0.256,
+    "build": 0.028,
+    "mesh": 0.058,
     "bake": 0.0,
-    "render": 6.601
+    "render": 0.0
   }
 }

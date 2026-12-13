@@ -21,10 +21,7 @@
     "meadow",
     "candy",
     "crystal",
-    "storm",
-    "storm_ab",
-    "storm_db",
-    "storm_e"
+    "storm"
   ],
   "voxelSize": 0.5,
   "voxels": [
@@ -199,10 +196,7 @@
     "meadow": "a13f714cbeea4cbb",
     "candy": "6962af013a47a370",
     "crystal": "b21b163940b12f01",
-    "storm": "e3bb3dc6ad2015b1",
-    "storm_ab": "ab2aa5381a67e2f7",
-    "storm_db": "3e42fa221121f181",
-    "storm_e": "325bc6cb8a56bf79"
+    "storm": "e3bb3dc6ad2015b1"
   },
   "spec": {},
   "sockets": null,
@@ -211,15 +205,12 @@
     "texture:meadow": "assets/kit/textures/T_Cliff_CornerOut_H16_A__meadow.png",
     "texture:candy": "assets/kit/textures/T_Cliff_CornerOut_H16_A__candy.png",
     "texture:crystal": "assets/kit/textures/T_Cliff_CornerOut_H16_A__crystal.png",
-    "texture:storm": "assets/kit/textures/T_Cliff_CornerOut_H16_A__storm.png",
-    "texture:storm_ab": "assets/kit/textures/T_Cliff_CornerOut_H16_A__storm_ab.png",
-    "texture:storm_db": "assets/kit/textures/T_Cliff_CornerOut_H16_A__storm_db.png",
-    "texture:storm_e": "assets/kit/textures/T_Cliff_CornerOut_H16_A__storm_e.png"
+    "texture:storm": "assets/kit/textures/T_Cliff_CornerOut_H16_A__storm.png"
   },
   "timings": {
-    "build": 0.002,
+    "build": 0.003,
     "mesh": 0.002,
-    "bake": 0.043,
+    "bake": 0.034,
     "render": 0.0
   },
   "roblox": {
