@@ -6,6 +6,13 @@ import os
 HERE = os.path.dirname(os.path.abspath(__file__))
 ABC = '{"A": {}, "B": {}, "C": {}}'
 AB = '{"A": {}, "B": {}}'
+# pass 5 strata levels (_exterior.band_levels): flats at 6 and 12 for every rim cliff, corner and lobe, and 6-stud
+# ramps for the 64-wide straights; each reuses an A/B/C shape
+FLATS = '"F6": {"shape": "A", "lvl": (6, 6)}, "F12": {"shape": "B", "lvl": (12, 12)}'
+RAMPS = ('"U0": {"shape": "C", "lvl": (0, 6)}, "U6": {"shape": "A", "lvl": (6, 12)}, '
+         '"D6": {"shape": "B", "lvl": (6, 0)}, "D12": {"shape": "C", "lvl": (12, 6)}')
+ABC_LV = '{"A": {}, "B": {}, "C": {}, ' + FLATS + '}'
+ABC_LVR = '{"A": {}, "B": {}, "C": {}, ' + FLATS + ', ' + RAMPS + '}'
 
 HEAD = '''"""{doc}"""
 import os, sys
@@ -37,20 +44,20 @@ for H in (8, 16, 24, 32, 48):
             name=f"T_Rock_Cliff_{W}_H{H}",
             doc=f"Rim cliff, {W} wide, {H} high (exterior kit, see _exterior.py): an irregular face with buttresses, "
                 f"overhanging strata, caves and turfed broken ledges; face plane 8 studs behind the front, rock 12 back.",
-            tags='["terrain", "cliff", "exterior"]', voxel=1.0, size=(W, H, 20), variants=ABC,
+            tags='["terrain", "cliff", "exterior"]', voxel=1.0, size=(W, H, 20), variants=(ABC_LVR if W == 64 else ABC_LV),
             budget=int(CLIFF_TRIS[H] * (0.45 + 0.55 * W / 64) + 200), extra="",
             call='X.build_rim_cliff(g, ctx, "straight")'))
     DEFS.append(dict(
         name=f"T_Rock_CornerOut_H{H}",
         doc=f"Rim cliff outer corner, {H} high: a rounded bulge that covers the square island corner (24 x 24 box, corner "
             f"point 8 in from -X and -Z; straights attach 16 studs from it).",
-        tags='["terrain", "cliff", "exterior", "corner"]', voxel=1.0, size=(24, H, 24), variants=ABC,
+        tags='["terrain", "cliff", "exterior", "corner"]', voxel=1.0, size=(24, H, 24), variants=ABC_LV,
         budget=int(CLIFF_TRIS[H] * 0.75) + 200, extra="", call='X.build_rim_cliff(g, ctx, "out")'))
     DEFS.append(dict(
         name=f"T_Rock_CornerIn_H{H}",
         doc=f"Rim cliff inner corner, {H} high: a filleted cove (28 x 28 box, inside corner 16 in from -X and -Z; "
             f"straights attach 16 studs from it).",
-        tags='["terrain", "cliff", "exterior", "corner"]', voxel=1.0, size=(28, H, 28), variants=ABC,
+        tags='["terrain", "cliff", "exterior", "corner"]', voxel=1.0, size=(28, H, 28), variants=ABC_LV,
         budget=int(CLIFF_TRIS[H] * 0.75) + 200, extra="", call='X.build_rim_cliff(g, ctx, "in")'))
 for W in (8, 16, 32, 64):
     DEFS.append(dict(
@@ -71,12 +78,12 @@ for H in (48, 72, 96, 120):
             name=f"T_Rock_UnderRim_{W}_H{H}",
             doc=f"Under-rim lobe, {W} wide, {H} deep: hangs from a rim cliff's bottom, its face 2 studs behind the cliff "
                 f"plane, curving in under the island to full depth 64 studs in; strata ledges and stalactites.",
-            tags='["terrain", "underside", "exterior", "floating"]', voxel=1.0, size=(W, H, 72), variants=ABC,
+            tags='["terrain", "underside", "exterior", "floating"]', voxel=1.0, size=(W, H, 72), variants=(ABC_LVR if W == 64 else ABC_LV),
             budget=int((1400 + 14 * H) * (0.5 + 0.5 * W / 64)), extra="", call='X.build_under_rim(g, ctx, "straight")'))
     DEFS.append(dict(
         name=f"T_Rock_UnderRimOut_H{H}",
         doc=f"Under-rim lobe for an outer corner, {H} deep (72 x 72; island corner 8 in from -X and -Z).",
-        tags='["terrain", "underside", "exterior", "floating"]', voxel=1.0, size=(72, H, 72), variants=ABC,
+        tags='["terrain", "underside", "exterior", "floating"]', voxel=1.0, size=(72, H, 72), variants=ABC_LV,
         budget=1600 + 16 * H, extra="", call='X.build_under_rim(g, ctx, "out")'))
 for kind, H in (("Centre", 212), ("EdgeA", 188), ("EdgeB", 188), ("Corner", 176)):
     DEFS.append(dict(

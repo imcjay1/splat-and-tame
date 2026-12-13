@@ -53,3 +53,6 @@ def storm_cliff(g, H2, s, lite=False):
     lip = (g.Y == H2 - 1) & (g.Z >= 2) & (g.Z < 5) & (noise.hash3(g.X // 2, g.Y, g.Z, s + 5) < 0.5)
     g.paint(lip, "grass")
     g.paint((g.Y == H2 - 2) & (g.Z == 0) & (noise.hash3(g.X, g.Y, g.Z, s + 6) < 0.3), "grass.shade")
+    # solid back (pass 5): the +Z side is meshed (no longer "closed"), one flat dark face, so a camera that clips into
+    # or behind the wall sees dark rock, not the hollow grid of column sides
+    g.paint((g.Z == g.D - 1) & (g.Y < H2 - 4), "rock.dark")

@@ -11,7 +11,7 @@ from _storm_cliff import storm_cliff  # noqa: E402
 
 META = {
     "name": "St_BluffWall_H48", "category": "cliff", "tags": ["terrain", "cliff", "solid"], "island": "storm",
-    "islands": ["storm_a", "storm_ab", "storm_b", "storm_bb", "storm_c", "storm_cb", "storm_d", "storm_db", "storm_e", "storm_eb"], "size": (32, 96, 12), "budget": 800, "ground_y": 96, "closed": ["+x", "-x", "+z"], "preview_tile": (3, 1),
+    "islands": ["storm_a", "storm_ab", "storm_b", "storm_bb", "storm_c", "storm_cb", "storm_d", "storm_db", "storm_e", "storm_eb"], "size": (32, 96, 12), "budget": 800, "ground_y": 96, "closed": ["+x", "-x"], "preview_tile": (3, 1),
     "variants": {"A": {"s": 1}, "B": {"s": 2}},
 }
 
