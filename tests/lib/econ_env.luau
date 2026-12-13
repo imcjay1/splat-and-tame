@@ -48,6 +48,7 @@ local Logic: any = {
 	Daily = require("../../src/Shared/Logic/Daily"),
 	IndexSets = require("../../src/Shared/Logic/IndexSets"),
 	EggShop = require("../../src/Shared/Logic/EggShop"),
+	EggValue = require("../../src/Shared/Logic/EggValue"),
 	Prng = Prng,
 	Gates = require("../../src/Shared/Logic/Gates"),
 	PetMath = require("../../src/Shared/Logic/PetMath"),

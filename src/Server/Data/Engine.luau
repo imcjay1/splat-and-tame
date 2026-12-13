@@ -653,8 +653,16 @@ function Engine.create(deps: Deps)
 		local slots = L.EggShop.build(shop, Config.Eggs.Eggs, Config.Islands, d.islands, rng)
 		-- 12 Dec: prices follow progress and each pod's tame stays inside its island (Logic/EggShop).
 		L.EggShop.applyProgress(slots, d.highestStage, Config.Economy.stage.hubEggStageOffset, islandRange, nextGate, shop)
+		-- Expected coins per second of one creature from each pod (Logic/EggValue: the rollEgg odds, then the same
+		-- stage scale, island bonus and multipliers as Income.total). Steady-state luck: a Paint Storm is not counted.
+		local steady = { now = ctx.now, paintStorm = false }
+		local mult = L.Income.multiplier(E.multipliers(s, ctx.now))
+		local bonus = islandBonuses(s)
 		for _, slot in slots do
 			slot.stock = math.max(0, slot.stock - (d.eggShop.bought[tostring(slot.slot)] or 0))
+			local minRank = if slot.minRarity then Config.RarityById[slot.minRarity].rank else 1
+			local base = L.EggValue.expectedBase(Config.Rarities, Config.Creatures, Config.Finishes, slot.poolIsland, minRank, E.luck(s, steady, slot.luckBonus))
+			slot.incomeEach = L.EggValue.scaleIncome(base, slot.stageOrder or 1, scales, bonus[slot.poolIsland], mult)
 		end
 		return { slots = slots, restockAt = (rid + 1) * shop.restockSeconds }
 	end
@@ -663,7 +671,7 @@ function Engine.create(deps: Deps)
 	function E.eggShopWire(state: Dict): Dict
 		local out = {}
 		for _, slot in state.slots do
-			table.insert(out, { eggId = slot.eggId, stock = slot.stock, price = slot.price })
+			table.insert(out, { eggId = slot.eggId, stock = slot.stock, price = slot.price, poolIsland = slot.poolIsland, incomeEach = slot.incomeEach })
 		end
 		return { slots = out, restockAt = state.restockAt }
 	end

@@ -25,6 +25,7 @@ export type Slot = {
 	luckBonus: number,
 	minRarity: string?,
 	stageOrder: number?, -- set by applyProgress: the stage the tame counts for (income scale)
+	incomeEach: number?, -- set by Engine.eggShopState: expected coins per second of one creature from this pod (Logic/EggValue)
 }
 
 local EggShop = {}

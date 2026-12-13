@@ -66,6 +66,11 @@ Services.Logic = {
 		"podStageOrder(poolIsland, highestStage, offset, ranges) -> number",
 		"applyProgress(slots, highestStage, offset, ranges, nextGate, shop) -- hub prices follow progress",
 	},
+	EggValue = {
+		"expectedBase(rarities, creatures, finishes, poolIsland, minRank, luck) -> number -- mean base coins/s of one pod creature",
+		"scaleIncome(base, stageOrder, scales, islandBonus, multiplier) -> number -- the same factors as Income.total",
+		"paybackSeconds(price, incomeEach) / durationText(seconds) / classify(slots, currentIsland, order) / confirmReasons(row, coins, quickest) -- Eggs panel labels",
+	},
 }
 
 -------------------------------------------------------------------------- server modules
