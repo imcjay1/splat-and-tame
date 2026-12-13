@@ -59451,6 +59451,248 @@
       "sockets": null,
       "glb": "assets/kit/meshes/H_FusionForge_A.glb"
     },
+    "H_HeroFountain_A": {
+      "category": "prop",
+      "group": "hub",
+      "tier": "S",
+      "tags": [
+        "fountain",
+        "hub",
+        "solid",
+        "landmark"
+      ],
+      "solid": true,
+      "island": "hub",
+      "texture": "unique",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": {
+        "hub": null
+      },
+      "variants": [
+        "hub"
+      ],
+      "voxelSize": 0.5,
+      "voxels": [
+        48,
+        80,
+        48
+      ],
+      "sizeStuds": [
+        23.0,
+        40.0,
+        23.0
+      ],
+      "footprintStuds": [
+        24.0,
+        40.0,
+        24.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -20.0,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 4676,
+      "parts": [
+        {
+          "name": "H_HeroFountain_A",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            23.0,
+            40.0,
+            23.0
+          ],
+          "centre": [
+            0.0,
+            20.0,
+            0.0
+          ],
+          "meshId": null
+        },
+        {
+          "name": "H_HeroFountain_A_Water",
+          "material": "Glass",
+          "textured": false,
+          "role": "water",
+          "transparency": 0.35,
+          "colour": {
+            "hub": "#5FBDEB"
+          },
+          "size": [
+            21.0,
+            0.5,
+            21.0
+          ],
+          "centre": [
+            0.0,
+            1.25,
+            0.0
+          ],
+          "meshId": null
+        },
+        {
+          "name": "H_HeroFountain_A_WaterDark",
+          "material": "Glass",
+          "textured": false,
+          "role": "water.dark",
+          "transparency": 0.35,
+          "colour": {
+            "hub": "#3B7592"
+          },
+          "size": [
+            21.0,
+            0.0,
+            21.0
+          ],
+          "centre": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "meshId": null
+        },
+        {
+          "name": "H_HeroFountain_A_WaterLight",
+          "material": "Glass",
+          "textured": false,
+          "role": "water.light",
+          "transparency": 0.35,
+          "colour": {
+            "hub": "#AADBF2"
+          },
+          "size": [
+            9.0,
+            24.5,
+            8.5
+          ],
+          "centre": [
+            -0.5,
+            13.75,
+            -1.25
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [
+        {
+          "c": [
+            0.0,
+            2.0,
+            0.0
+          ],
+          "s": [
+            24.0,
+            4.0,
+            8.0
+          ]
+        },
+        {
+          "c": [
+            0.0,
+            2.0,
+            -6.0
+          ],
+          "s": [
+            16.0,
+            4.0,
+            4.0
+          ]
+        },
+        {
+          "c": [
+            0.0,
+            2.0,
+            6.0
+          ],
+          "s": [
+            16.0,
+            4.0,
+            4.0
+          ]
+        },
+        {
+          "c": [
+            0.0,
+            2.0,
+            -10.0
+          ],
+          "s": [
+            8.0,
+            4.0,
+            4.0
+          ]
+        },
+        {
+          "c": [
+            0.0,
+            2.0,
+            10.0
+          ],
+          "s": [
+            8.0,
+            4.0,
+            4.0
+          ]
+        },
+        {
+          "c": [
+            0.0,
+            12.0,
+            0.0
+          ],
+          "s": [
+            8.0,
+            16.0,
+            8.0
+          ]
+        },
+        {
+          "c": [
+            0.0,
+            28.0,
+            2.0
+          ],
+          "s": [
+            8.0,
+            16.0,
+            4.0
+          ]
+        },
+        {
+          "c": [
+            2.0,
+            30.0,
+            -2.0
+          ],
+          "s": [
+            4.0,
+            20.0,
+            4.0
+          ]
+        },
+        {
+          "c": [
+            -2.0,
+            32.0,
+            -2.0
+          ],
+          "s": [
+            4.0,
+            16.0,
+            4.0
+          ]
+        }
+      ],
+      "sockets": null,
+      "glb": "assets/kit/meshes/H_HeroFountain_A.glb"
+    },
     "H_House_A": {
       "category": "building",
       "group": "hub",
@@ -60524,6 +60766,88 @@
         }
       },
       "glb": "assets/kit/meshes/H_NoticeBoard_B.glb"
+    },
+    "H_PlazaDais_A": {
+      "category": "terrain",
+      "group": "hub",
+      "tier": "T",
+      "tags": [
+        "hub",
+        "walkable",
+        "terrain"
+      ],
+      "solid": false,
+      "island": "hub",
+      "texture": "unique",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": {
+        "hub": null
+      },
+      "variants": [
+        "hub"
+      ],
+      "voxelSize": 1.0,
+      "voxels": [
+        96,
+        5,
+        96
+      ],
+      "sizeStuds": [
+        96.0,
+        5.0,
+        96.0
+      ],
+      "footprintStuds": [
+        96.0,
+        5.0,
+        96.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -2.5,
+        -0.0
+      ],
+      "groundY": 5.0,
+      "tris": 132,
+      "parts": [
+        {
+          "name": "H_PlazaDais_A",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            96.0,
+            5.0,
+            96.0
+          ],
+          "centre": [
+            0.0,
+            2.5,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [
+        {
+          "c": [
+            0.0,
+            2.5,
+            0.0
+          ],
+          "s": [
+            96.0,
+            5.0,
+            96.0
+          ]
+        }
+      ],
+      "sockets": null,
+      "glb": "assets/kit/meshes/H_PlazaDais_A.glb"
     },
     "H_PlazaTile_A": {
       "category": "tile",
@@ -152993,6 +153317,78 @@
       "sockets": null,
       "glb": "assets/kit/meshes/T_Rock_Bastion_H32_B.glb"
     },
+    "T_Rock_Bastion_H32_C": {
+      "category": "cliff",
+      "group": "terrain",
+      "tier": "T",
+      "tags": [
+        "terrain",
+        "cliff",
+        "exterior",
+        "corner",
+        "floating"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "meadow",
+        "candy",
+        "crystal",
+        "storm"
+      ],
+      "voxelSize": 1.0,
+      "voxels": [
+        84,
+        52,
+        84
+      ],
+      "sizeStuds": [
+        84.0,
+        52.0,
+        84.0
+      ],
+      "footprintStuds": [
+        84.0,
+        52.0,
+        84.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -26.0,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 1402,
+      "parts": [
+        {
+          "name": "T_Rock_Bastion_H32_C",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            84.0,
+            52.0,
+            84.0
+          ],
+          "centre": [
+            0.0,
+            26.0,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/T_Rock_Bastion_H32_C.glb"
+    },
     "T_Rock_Bastion_H48_A": {
       "category": "cliff",
       "group": "terrain",
@@ -167816,6 +168212,77 @@
       "collision": [],
       "sockets": null,
       "glb": "assets/kit/meshes/T_Rock_Headland_64_H32_C.glb"
+    },
+    "T_Rock_Headland_64_H32_D": {
+      "category": "cliff",
+      "group": "terrain",
+      "tier": "T",
+      "tags": [
+        "terrain",
+        "cliff",
+        "exterior",
+        "floating"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "meadow",
+        "candy",
+        "crystal",
+        "storm"
+      ],
+      "voxelSize": 1.0,
+      "voxels": [
+        64,
+        52,
+        36
+      ],
+      "sizeStuds": [
+        64.0,
+        52.0,
+        36.0
+      ],
+      "footprintStuds": [
+        64.0,
+        52.0,
+        36.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -26.0,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 1216,
+      "parts": [
+        {
+          "name": "T_Rock_Headland_64_H32_D",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            64.0,
+            52.0,
+            36.0
+          ],
+          "centre": [
+            0.0,
+            26.0,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/T_Rock_Headland_64_H32_D.glb"
     },
     "T_Rock_Headland_64_H48_A": {
       "category": "cliff",
