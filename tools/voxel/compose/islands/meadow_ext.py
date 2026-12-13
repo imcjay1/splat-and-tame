@@ -623,10 +623,10 @@ def finish_shell(spec, sh):
     sh.pieces += [piece(k, x, y, z, yaw, "underside") for k, x, y, z, yaw in HERO]
     sh.pieces += [piece(k, x, y, z, 0, "underside") for k, x, y, z in MISTS]
     sh.pieces = break_rim_lips(sh.pieces)
-    # (meadow5b) two of every three rim root hangs go, paying for the bridgehead plinth (Rim + Underside may not rise)
+    # (meadow5b) the rim root hangs go (the lips' moss curtains dress the rim now), paying for the bridgehead plinth (Rim + Underside may not rise)
     hangs = sorted((p for p in sh.pieces if p.get("role") == "bluff" and p["kit"].startswith("T_Rock_Hang")),
                    key=lambda p: (p["p"][0], p["p"][2]))
-    drop = {id(p) for i, p in enumerate(hangs) if i % 3}
+    drop = {id(p) for p in hangs}
     sh.pieces = [p for p in sh.pieces if id(p) not in drop]
     cx = cz = 2.5 * CELL
     out = []
@@ -908,8 +908,9 @@ def south_east(spec, sh, ext):
     # face down to Meadow_01's cliff foot and a corner turns it, so the bridgehead sits in solid rock
     foot01 = spec.floor("Meadow_01") - 0.5 - exterior.bluff_height(ext, spec.floor("Meadow_01"))
     y = ledge_top - 48
-    h = 24 if y - foot01 > 16 else 16    # one course, its foot sunk into Meadow_01's lobe below the cliff foot
-    rim(ext["corner_out"].format(h=h, v=vC), 388, y - h, 636, 90)
+    h = 16    # one course down to 2.5 above Meadow_01's cliff foot, where its lobe's bulge takes over
+    # straights only: Meadow_01's rim on the same plane closes the west side (x 384), no corner needed
+    rim(ext["cliff"].format(w=16, h=h, v=vC), 392, y - h, 638, 180)
     rim(ext["cliff"].format(w=32, h=h, v=vC), 416, y - h, 638, 180)
     # south rims, stepped
     rim_run(ext, pick, rim, 384 + SETBACK + 16, 512, 640, (1, 0), (0, 1), f16, True, drop=south_drop)
