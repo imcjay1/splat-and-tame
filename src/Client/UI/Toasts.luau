@@ -20,7 +20,6 @@ local Deps = require(script.Parent.Deps)
 
 local Toasts = {}
 
-local ROW_H = ToastQueue.ROW_H
 local ICON_GLYPH: { [string]: string } = { good = "check", bad = "close", info = "info", warn = "warning" }
 
 local queue = ToastQueue.new(3)
@@ -48,7 +47,8 @@ local function layoutRows()
 	for i, it in queue.items do
 		local v = views[it.id]
 		if v then
-			Motion.tween(v.holder, Motion.dur.base, "decel", { Position = UDim2.fromOffset(0, ToastQueue.slotY(i)) })
+			-- keep X: a compact row is inset, a full row is not
+			Motion.tween(v.holder, Motion.dur.base, "decel", { Position = UDim2.new(v.holder.Position.X.Scale, 0, 0, ToastQueue.yOf(queue, i)) })
 		end
 	end
 end
@@ -84,8 +84,23 @@ local iconFor: { [number]: string } = {}
 
 local function build(item: ToastQueue.Item)
 	local tone = ToastQueue.TONES[item.tone] or ToastQueue.TONES.info
+	local style: ToastQueue.Style = item.style or {}
+	if style.tint then
+		-- rarity tint: the colour on top, a deeper shade of it underneath (ensureContrast below keeps the text readable)
+		tone = { style.tint, TierStyle.lerp(style.tint, 0x000000, 0.35) }
+	end
+	local compact = style.compact == true
+	local ROW_H = item.h
+	local slot = #queue.items
+	for i, it in queue.items do
+		if it == item then
+			slot = i
+		end
+	end
+	local restY = ToastQueue.yOf(queue, slot)
 	local holder, face = Ui.surface({
-		Name = "Toast", Size = UDim2.new(1, 0, 0, ROW_H), Position = UDim2.fromOffset(0, ToastQueue.slotY(#queue.items) - 16),
+		Name = "Toast", Size = if compact then UDim2.new(0.82, 0, 0, ROW_H) else UDim2.new(1, 0, 0, ROW_H),
+		Position = if compact then UDim2.new(0.09, 0, 0, restY - 16) else UDim2.fromOffset(0, restY - 16),
 		radius = Theme.radius.pill, elevation = 1, fill = tone[2], stroke = Theme.stroke.normal, canvas = true,
 	}, container)
 	-- on the background frame, not the CanvasGroup: a group gradient would tint the text and icon too
@@ -93,14 +108,15 @@ local function build(item: ToastQueue.Item)
 	face.GroupTransparency = 1
 	local creatureIcon = Ui.creatureIcon(face, Deps.Config.Icons, iconFor[item.id], true, { Size = UDim2.fromOffset(ROW_H - 10, ROW_H - 10), Position = UDim2.fromOffset(8, 5), ZIndex = 5 })
 	if not creatureIcon then
-		local glyph = Ui.icon(ICON_GLYPH[item.tone] or "info", 32, Theme.colours.white, face)
-		glyph.Position = UDim2.fromOffset(12, (ROW_H - 32) / 2)
+		local gs = math.min(32, ROW_H - 12)
+		local glyph = Ui.icon(ICON_GLYPH[item.tone] or "info", gs, Theme.colours.white, face)
+		glyph.Position = UDim2.fromOffset(12, (ROW_H - gs) / 2)
 		glyph.ZIndex = 5
 	end
 	iconFor[item.id] = nil
 	local textX = ROW_H + 6
 	local label = Ui.text({
-		text = item.text, type = "bodyL", Size = UDim2.new(1, -(textX + 58), 1, -6), Position = UDim2.fromOffset(textX, 3),
+		text = item.text, type = if compact then "body" else "bodyL", Size = UDim2.new(1, -(textX + 58), 1, -6), Position = UDim2.fromOffset(textX, 3),
 		align = Enum.TextXAlignment.Left, wrapped = true, scaled = true, ZIndex = 5,
 	}, face)
 	label.Name = "Label"
@@ -124,7 +140,7 @@ local function build(item: ToastQueue.Item)
 	holder.Interactable = false
 	views[item.id] = { holder = holder, face = face, shadows = shadows, count = count, countPill = pill, label = label }
 	-- slide in from 16 px above with a little overshoot
-	Motion.tween(holder, 0.24, "back", { Position = UDim2.fromOffset(0, ToastQueue.slotY(#queue.items)) })
+	Motion.tween(holder, 0.24, "back", { Position = UDim2.new(holder.Position.X.Scale, 0, 0, restY) })
 	Motion.tween(face, 0.2, "standard", { GroupTransparency = 0 })
 	for _, s in shadows do
 		Motion.tween(s, 0.2, "standard", { BackgroundTransparency = 0 })
@@ -148,8 +164,8 @@ local function remove(item: ToastQueue.Item)
 	end)
 end
 
-local function reallyShow(key: string, text: string, tone: string, seconds: number?, creatureId: string?, bump: number)
-	local item, isNew = ToastQueue.push(queue, key, text, tone, os.clock(), seconds)
+local function reallyShow(key: string, text: string, tone: string, seconds: number?, creatureId: string?, bump: number, style: ToastQueue.Style?)
+	local item, isNew = ToastQueue.push(queue, key, text, tone, os.clock(), seconds, style)
 	if isNew then
 		if creatureId then
 			iconFor[item.id] = creatureId
@@ -170,7 +186,7 @@ local function reallyShow(key: string, text: string, tone: string, seconds: numb
 			end
 		end
 		build(item)
-		Audio.play(if tone == "bad" then "denied" else "toast", 0.6)
+		Audio.play(if tone == "bad" then "denied" else "toast", if style and style.compact then 0.35 else 0.6)
 	else
 		local v = views[item.id]
 		if v then
@@ -181,7 +197,7 @@ local function reallyShow(key: string, text: string, tone: string, seconds: numb
 		end
 	end
 	for _ = 2, bump do
-		local it = ToastQueue.push(queue, key, text, tone, os.clock(), seconds)
+		local it = ToastQueue.push(queue, key, text, tone, os.clock(), seconds, style)
 		local v = views[it.id]
 		if v then
 			v.count.Text = "x" .. it.count
@@ -191,16 +207,24 @@ local function reallyShow(key: string, text: string, tone: string, seconds: numb
 	layoutRows()
 end
 
-function Toasts.showText(key: string, text: string, tone: string, seconds: number?, creatureId: string?)
+-- `style` (ToastQueue.Style): tint, compact, group. `count` > 1 shows the row already counted up ("x3").
+function Toasts.showText(key: string, text: string, tone: string, seconds: number?, creatureId: string?, style: ToastQueue.Style?, count: number?)
+	local n = math.max(1, count or 1)
 	if panelOpen and not NoticeThrottle.isCritical(tone) then
-		ToastQueue.hold(panelHeld, { key = key, text = text, tone = tone, seconds = seconds, creatureId = creatureId, count = 1 }, 6)
+		ToastQueue.hold(panelHeld, { key = key, text = text, tone = tone, seconds = seconds, creatureId = creatureId, count = n, style = style }, 6)
 		return
 	end
 	if ToastQueue.isPaused(pause) then
-		ToastQueue.hold(held, { key = key, text = text, tone = tone, seconds = seconds, creatureId = creatureId, count = 1 }, 6)
+		ToastQueue.hold(held, { key = key, text = text, tone = tone, seconds = seconds, creatureId = creatureId, count = n, style = style }, 6)
 		return
 	end
-	reallyShow(key, text, tone, seconds, creatureId, 1)
+	reallyShow(key, text, tone, seconds, creatureId, n, style)
+end
+
+-- The small collect toast (pass 4): "<Pet name> collected", tinted by rarity, one line. Repeats of the same species
+-- and variant merge into "x3"; at most CollectRule.config.toastRows collect rows show at once.
+function Toasts.showCollect(key: string, text: string, tint: number?, creatureId: string?, seconds: number?, maxRows: number?)
+	Toasts.showText(key, text, "good", seconds or 2.2, creatureId, { tint = tint, compact = true, group = "collect", groupMax = maxRows or 2 })
 end
 
 -- Big reveals and the rebirth stack pause the toasts. New ones wait in `held`; rows already on screen fade out so
@@ -226,7 +250,7 @@ function Toasts.setPaused(on: boolean, owner: string?)
 	local list = held
 	held = {}
 	for _, h in list do
-		reallyShow(h.key, h.text, h.tone, h.seconds, h.creatureId, h.count)
+		reallyShow(h.key, h.text, h.tone, h.seconds, h.creatureId, h.count, h.style)
 	end
 end
 
@@ -243,7 +267,7 @@ function Toasts.setPanelOpen(on: boolean)
 	local list = panelHeld
 	panelHeld = {}
 	for _, h in list do
-		Toasts.showText(h.key, h.text, h.tone, h.seconds, h.creatureId)
+		Toasts.showText(h.key, h.text, h.tone, h.seconds, h.creatureId, h.style, h.count)
 	end
 end
 

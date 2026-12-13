@@ -584,7 +584,7 @@ function Hud.setHidden(hidden: boolean, instant: boolean?)
 				else
 					if isSide then
 						g.Position = away
-						Motion.tween(g, 0.24, "decel", { Position = blk.base }, delay)
+						Motion.tween(g, 0.28, "back", { Position = blk.base }, delay) -- pass 4: lands with a small overshoot
 					end
 					Motion.tween(g, 0.2, "standard", { GroupTransparency = 0 }, delay)
 				end
