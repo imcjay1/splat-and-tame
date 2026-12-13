@@ -1,0 +1,118 @@
+{
+  "name": "T_Rock_Belly_Meadow_R1C1",
+  "kitId": "T_Rock_Belly_Meadow_R1C1",
+  "def": "tools/voxel/defs/terrain/exterior/T_Rock_Belly_Meadow_R1C1.py",
+  "variant": null,
+  "group": "terrain",
+  "category": "cliff",
+  "example": false,
+  "tier": "T",
+  "texture": "shared",
+  "textureReason": "META['texture']",
+  "sharedTris": 2796,
+  "tags": [
+    "terrain",
+    "underside",
+    "exterior",
+    "floating"
+  ],
+  "solid": false,
+  "island": "meadow",
+  "palettes": [
+    "meadow_a",
+    "meadow_ab",
+    "meadow_b",
+    "meadow_bb",
+    "meadow_c",
+    "meadow_cb",
+    "meadow_d",
+    "meadow_db",
+    "meadow_e",
+    "meadow_eb"
+  ],
+  "voxelSize": 1.0,
+  "voxels": [
+    128,
+    236,
+    128
+  ],
+  "span": 236,
+  "footprintStuds": [
+    128.0,
+    236.0,
+    128.0
+  ],
+  "meshSizeStuds": [
+    128.0,
+    105.0,
+    128.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -103.5,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [
+    "+y",
+    "-x",
+    "+x",
+    "-z",
+    "+z"
+  ],
+  "tris": 2796,
+  "budget": 7500,
+  "overBudget": false,
+  "voxelCount": 2042313,
+  "roles": [
+    "bark",
+    "bark.dark",
+    "bark.light",
+    "soil",
+    "soil.dark",
+    "soil.shade"
+  ],
+  "atlas": {
+    "width": 1024,
+    "height": 1024,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "T_Rock_Belly_Meadow_R1C1",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 2796,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        128.0,
+        105.0,
+        128.0
+      ],
+      "centre": [
+        0.0,
+        103.5,
+        0.0
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [],
+  "collisionMode": "none",
+  "collisionLimit": 12,
+  "geometryHash": "578cf750295d2e30",
+  "glbHash": "07bdd513bfb7160b",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/T_Rock_Belly_Meadow_R1C1.glb"
+  },
+  "timings": {
+    "build": 4.319,
+    "mesh": 1.457,
+    "bake": 0.001,
+    "render": 0.0
+  }
+}

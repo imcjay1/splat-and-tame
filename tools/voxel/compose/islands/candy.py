@@ -435,10 +435,11 @@ def shell_post(sh):
 # floating candy islets (island-local x, z; prop on top): a rock fragment iced in the area's colours carrying one
 # candy prop, round the rim where the glide from Puffmeadow, the hub and the gate views see them; clear of the
 # glide keepouts
-ISLETS = [(560, 704, "T_Rock_Fragment_M_A", "C_Lollipop_L_A"), (424, 692, "T_Rock_Fragment_M_B", "C_GumdropBush_M_B"),
-          (-46, 296, "T_Rock_Fragment_M_B", "C_CandyCane_L_A"), (-64, 488, "T_Rock_Fragment_M_A", "C_Lollipop_M_B"),
-          (702, 296, "T_Rock_Fragment_M_A", "C_Lollipop_L_B"), (296, -52, "T_Rock_Fragment_M_B", "C_GumdropBush_M_A")]
+ISLETS = [(560, 704, "T_Rock_Fragment_M_A", "C_Lollipop_L_A"), (424, 698, "T_Rock_Fragment_M_B", "C_GumdropBush_M_B"),
+          (-66, 296, "T_Rock_Fragment_M_B", "C_CandyCane_L_A"), (-64, 488, "T_Rock_Fragment_M_A", "C_Lollipop_M_B"),
+          (702, 296, "T_Rock_Fragment_M_A", "C_Lollipop_L_B"), (296, -60, "T_Rock_Fragment_M_B", "C_GumdropBush_M_A")]
 ISLET_DROP = (34, 26, 30, 22, 38, 28)      # below the nearest cell's floor
+# (pass 3) three islets moved out (424, 692 -> 698; -46 -> -66, 296; 296, -52 -> -60): 40 clear of the rim art
 # stalactite clusters and toffee drips on the core's shallow rim ring (64 to 110 studs in from the edge), whose
 # flat underside showed between the lobes and the dome from below
 RING_PICKS = ["T_Rock_Stalactites_S_A", "T_Rock_UnderHangDrips_A", "T_Rock_Stalactites_S_C", "T_Rock_UnderHangDrips_B",

@@ -9,7 +9,7 @@
   "tier": "S",
   "texture": "shared",
   "textureReason": "META['texture']",
-  "sharedTris": 864,
+  "sharedTris": 1420,
   "tags": [
     "terrain",
     "underside",
@@ -45,27 +45,30 @@
   ],
   "meshSizeStuds": [
     14.0,
-    22.5,
+    21.0,
     14.0
   ],
   "pivotOffset": [
     -0.0,
-    -12.75,
+    -13.5,
     -0.0
   ],
   "groundY": null,
   "closedSides": [
     "+y"
   ],
-  "tris": 864,
+  "tris": 1420,
   "budget": 2250,
   "overBudget": false,
-  "voxelCount": 2384,
+  "voxelCount": 4737,
   "roles": [
     "bark",
     "bark.dark",
+    "bark.light",
     "leaf",
-    "rock.shade"
+    "leaf.shade",
+    "soil",
+    "soil.shade"
   ],
   "atlas": {
     "width": 1024,
@@ -77,17 +80,17 @@
       "name": "T_Rock_UnderHangRoots_B",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 864,
+      "tris": 1420,
       "transparency": 0.0,
       "role": null,
       "size": [
         14.0,
-        22.5,
+        21.0,
         14.0
       ],
       "centre": [
         0.0,
-        12.75,
+        13.5,
         0.0
       ],
       "colour": null
@@ -96,8 +99,8 @@
   "collision": [],
   "collisionMode": "none",
   "collisionLimit": 12,
-  "geometryHash": "e17fe554afdfa1db",
-  "glbHash": "29c6262317710483",
+  "geometryHash": "0070defda4d6245c",
+  "glbHash": "bc1f4d87398b4d02",
   "textureHash": {},
   "spec": {},
   "sockets": null,
@@ -105,9 +108,9 @@
     "glb": "assets/kit/meshes/T_Rock_UnderHangRoots_B.glb"
   },
   "timings": {
-    "build": 0.002,
+    "build": 0.003,
     "mesh": 0.005,
-    "bake": 0.0,
+    "bake": 0.256,
     "render": 0.0
   }
 }

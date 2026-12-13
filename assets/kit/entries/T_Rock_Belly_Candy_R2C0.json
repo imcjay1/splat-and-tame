@@ -1,0 +1,118 @@
+{
+  "name": "T_Rock_Belly_Candy_R2C0",
+  "kitId": "T_Rock_Belly_Candy_R2C0",
+  "def": "tools/voxel/defs/terrain/exterior/T_Rock_Belly_Candy_R2C0.py",
+  "variant": null,
+  "group": "terrain",
+  "category": "cliff",
+  "example": false,
+  "tier": "T",
+  "texture": "shared",
+  "textureReason": "META['texture']",
+  "sharedTris": 3596,
+  "tags": [
+    "terrain",
+    "underside",
+    "exterior",
+    "floating"
+  ],
+  "solid": false,
+  "island": "candy",
+  "palettes": [
+    "candy_a",
+    "candy_ab",
+    "candy_b",
+    "candy_bb",
+    "candy_c",
+    "candy_cb",
+    "candy_d",
+    "candy_db",
+    "candy_e",
+    "candy_eb"
+  ],
+  "voxelSize": 1.0,
+  "voxels": [
+    128,
+    220,
+    128
+  ],
+  "span": 220,
+  "footprintStuds": [
+    128.0,
+    220.0,
+    128.0
+  ],
+  "meshSizeStuds": [
+    128.0,
+    171.0,
+    128.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -134.5,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [
+    "+y",
+    "+x",
+    "-z",
+    "+z"
+  ],
+  "tris": 3596,
+  "budget": 7500,
+  "overBudget": false,
+  "voxelCount": 1340568,
+  "roles": [
+    "choc",
+    "choc.dark",
+    "choc.light",
+    "choc.shade",
+    "grass",
+    "grass.light",
+    "soil"
+  ],
+  "atlas": {
+    "width": 1024,
+    "height": 1024,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "T_Rock_Belly_Candy_R2C0",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 3596,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        128.0,
+        171.0,
+        128.0
+      ],
+      "centre": [
+        0.0,
+        134.5,
+        0.0
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [],
+  "collisionMode": "none",
+  "collisionLimit": 12,
+  "geometryHash": "81ab17a9aa2e5f7b",
+  "glbHash": "22f535ced5f570f5",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/T_Rock_Belly_Candy_R2C0.glb"
+  },
+  "timings": {
+    "build": 1.706,
+    "mesh": 1.586,
+    "bake": 0.0,
+    "render": 0.0
+  }
+}

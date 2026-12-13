@@ -1,0 +1,113 @@
+{
+  "name": "T_Rock_Belly_Meadow_R0C0",
+  "kitId": "T_Rock_Belly_Meadow_R0C0",
+  "def": "tools/voxel/defs/terrain/exterior/T_Rock_Belly_Meadow_R0C0.py",
+  "variant": null,
+  "group": "terrain",
+  "category": "cliff",
+  "example": false,
+  "tier": "T",
+  "texture": "shared",
+  "textureReason": "META['texture']",
+  "sharedTris": 1146,
+  "tags": [
+    "terrain",
+    "underside",
+    "exterior",
+    "floating"
+  ],
+  "solid": false,
+  "island": "meadow",
+  "palettes": [
+    "meadow_a",
+    "meadow_ab",
+    "meadow_b",
+    "meadow_bb",
+    "meadow_c",
+    "meadow_cb",
+    "meadow_d",
+    "meadow_db",
+    "meadow_e",
+    "meadow_eb"
+  ],
+  "voxelSize": 1.0,
+  "voxels": [
+    128,
+    236,
+    128
+  ],
+  "span": 236,
+  "footprintStuds": [
+    128.0,
+    236.0,
+    128.0
+  ],
+  "meshSizeStuds": [
+    128.0,
+    88.0,
+    128.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -192.0,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [
+    "+y",
+    "+x",
+    "+z"
+  ],
+  "tris": 1146,
+  "budget": 7500,
+  "overBudget": false,
+  "voxelCount": 1197216,
+  "roles": [
+    "soil",
+    "soil.dark",
+    "soil.shade"
+  ],
+  "atlas": {
+    "width": 1024,
+    "height": 1024,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "T_Rock_Belly_Meadow_R0C0",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 1146,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        128.0,
+        88.0,
+        128.0
+      ],
+      "centre": [
+        0.0,
+        192.0,
+        0.0
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [],
+  "collisionMode": "none",
+  "collisionLimit": 12,
+  "geometryHash": "c5b2cf5cbd741d56",
+  "glbHash": "2d2a8102c7d7074f",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/T_Rock_Belly_Meadow_R0C0.glb"
+  },
+  "timings": {
+    "build": 4.633,
+    "mesh": 1.814,
+    "bake": 2.153,
+    "render": 0.0
+  }
+}

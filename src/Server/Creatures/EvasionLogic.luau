@@ -121,7 +121,8 @@ function EvasionLogic.onShotIncoming(
 	pz: number,
 	shotDX: number,
 	shotDZ: number,
-	rng: () -> number
+	rng: () -> number,
+	chanceMul: number? -- Dodge Down: the shooter's factor on dodgeChance (1 = none)
 ): boolean
 	local function covered(): boolean
 		return st.dashEnd > fireTime and st.dashStart < impactAt
@@ -129,7 +130,7 @@ function EvasionLogic.onShotIncoming(
 	if covered() then
 		return true
 	end
-	local chance = cfg.dodgeChance or 0
+	local chance = (cfg.dodgeChance or 0) * math.clamp(if chanceMul then chanceMul else 1, 0, 1)
 	if chance <= 0 or (cfg.dashSpeed or 0) <= 0 or fireTime < st.nextDodgeAt or st.tier <= 0 then
 		return false
 	end

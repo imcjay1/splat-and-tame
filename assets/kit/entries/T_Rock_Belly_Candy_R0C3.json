@@ -1,0 +1,117 @@
+{
+  "name": "T_Rock_Belly_Candy_R0C3",
+  "kitId": "T_Rock_Belly_Candy_R0C3",
+  "def": "tools/voxel/defs/terrain/exterior/T_Rock_Belly_Candy_R0C3.py",
+  "variant": null,
+  "group": "terrain",
+  "category": "cliff",
+  "example": false,
+  "tier": "T",
+  "texture": "shared",
+  "textureReason": "META['texture']",
+  "sharedTris": 1418,
+  "tags": [
+    "terrain",
+    "underside",
+    "exterior",
+    "floating"
+  ],
+  "solid": false,
+  "island": "candy",
+  "palettes": [
+    "candy_a",
+    "candy_ab",
+    "candy_b",
+    "candy_bb",
+    "candy_c",
+    "candy_cb",
+    "candy_d",
+    "candy_db",
+    "candy_e",
+    "candy_eb"
+  ],
+  "voxelSize": 1.0,
+  "voxels": [
+    128,
+    220,
+    128
+  ],
+  "span": 220,
+  "footprintStuds": [
+    128.0,
+    220.0,
+    128.0
+  ],
+  "meshSizeStuds": [
+    128.0,
+    88.0,
+    128.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -176.0,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [
+    "+y",
+    "-x",
+    "+z"
+  ],
+  "tris": 1418,
+  "budget": 7500,
+  "overBudget": false,
+  "voxelCount": 1092476,
+  "roles": [
+    "choc",
+    "choc.dark",
+    "choc.light",
+    "choc.shade",
+    "grass",
+    "grass.light",
+    "soil"
+  ],
+  "atlas": {
+    "width": 1024,
+    "height": 1024,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "T_Rock_Belly_Candy_R0C3",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 1418,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        128.0,
+        88.0,
+        128.0
+      ],
+      "centre": [
+        0.0,
+        176.0,
+        0.0
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [],
+  "collisionMode": "none",
+  "collisionLimit": 12,
+  "geometryHash": "53abd582517ee02f",
+  "glbHash": "a32f6249cd42325d",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/T_Rock_Belly_Candy_R0C3.glb"
+  },
+  "timings": {
+    "build": 1.75,
+    "mesh": 1.844,
+    "bake": 0.0,
+    "render": 0.0
+  }
+}

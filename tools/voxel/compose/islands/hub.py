@@ -277,29 +277,14 @@ class Hub:
             bpv = cp - (np.array(e1, float) + np.array(e2, float)) * cin
             put(bk, bpv[0], top - meta(bk)["footprintStuds"][1], bpv[1], cyaw, "bluff")
             # no LipOut: the bastion's corner cap is turfed, and its 3k triangles pay for the headlands
-        # under the rim: corner lobes, then 64 + 32 + 64 along each side, all 6 in from the plane
-        LH, LI = 48, float(ext["lobe_in"])
+        # (kit/under3) under the rim: the hub's own belly (T_Rock_Belly_Hub_*, 2 x 2 cells of 152, yaw 0) hangs from
+        # the cliffs' bottoms: an irregular rock lip that sweeps in to an off-centre keel and three boulder lobes
+        # (replaces the ring of rim lobes and the hanging masses: the lobes' square stepped rings read as a ziggurat)
         ltop = top - H
-        for (sx, sz) in ((-1, -1), (1, -1), (1, 1), (-1, 1)):
-            e1, e2 = (0, sz), (sx, 0)
-            cyaw = yaw_two((0, -1), (-1, 0), e1, e2)
-            cp = np.array([sx * 144.0, sz * 144.0])
-            p = cp - (np.array(e1, float) + np.array(e2, float)) * (28 + LI)
-            put(f"T_Rock_UnderRimOut_H{LH}_{pick.pick(ext['variants'])}", p[0], ltop - LH, p[1], cyaw, "underside")
-        for e, (dx, dz) in (("N", (0, -1)), ("S", (0, 1)), ("W", (-1, 0)), ("E", (1, 0))):
-            out = np.array([dx, dz], float)
-            along = np.array([0.0, 1.0]) if dx else np.array([1.0, 0.0])
-            yaw = yaw_for((0, -1), (dx, dz))
-            a = -80
-            for w in (64, 32, 64):
-                bp = out * 144 + along * (a + w / 2)
-                p = bp - out * (28 + LI)
-                put(f"T_Rock_UnderRim_{w}_H{LH}_{pick.pick(ext['variants'])}", p[0], ltop - LH, p[1], yaw, "underside")
-                a += w
-        # two masses under the middle, off-centre and at different depths (the old single T_Rock_Mass_XL read as one
-        # slab): the large one under the north-west, toward the islands, the medium one under the south-east, lower
-        for mk, x, z, sink, yaw in (("T_Rock_Mass_L_B", -20, -14, 0, 90), ("T_Rock_Mass_M_C", 38, 36, 16, 180)):
-            put(mk, x, ltop + 0.5 - meta(mk)["footprintStuds"][1] - sink, z, yaw, "underside")
+        for j in range(2):
+            for i in range(2):
+                k = f"T_Rock_Belly_Hub_R{j}C{i}"
+                put(k, -76 + 152 * i, ltop - meta(k)["footprintStuds"][1], -76 + 152 * j, 0, "underside")
 
     def build(self):
         HALF, PLAZA = 144, 48
