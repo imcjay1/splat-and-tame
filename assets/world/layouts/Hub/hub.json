@@ -6,7 +6,7 @@
  "notes": [
   "Plaza: fountain (Golden Flock ring), four island portals (Meadow and Candy on the north side, Crystal west, Storm east), egg shop with four egg stands on the west, the Highest-stage leaderboard on the east.",
   "Plots: spawn pad at the front, P_PenFence_A_Lite pen behind it (gate gap toward the spawn), four O_UpgradeStand_<n>_Lite pieces in two columns either side of the spawn pad (boards facing inward), gift chest and rebirth shrine beside the pen, Index board beside the pen, border posts.",
-  "The Puff Bridge (rope spans) leaves the north edge between Plot2 and Plot3 (x = +48) and lands on Meadow_01's south rim.",
+  "The Puff Bridge (bridges4: two B_BridgeGrand_32 spans between B_BridgeGrand_End heads, 20 studs walkable, 16-stud gate mouths, one flat deck slab) leaves the north edge between Plot2 and Plot3 (x = +48) and lands on Meadow_01's south rim.",
   "Dressing (hub2): stone paths from every spawn pad to the plaza (corner plots turn along the gap beside the side plot), hedges, planters and trees in the gaps between plots, a planter ring round the fountain, benches, island-colour banners at each portal, two lamps at the Puff Bridge lane, market stalls by the egg shop, H24 rim cliffs with a low parapet, and mini-islets and clouds beyond the south, east and west edges (shell).",
   "Pieces are art (solid false); collisionSlabs hold the floor, the bridge deck and one box per prop.",
   "BuildStages has no hub builder yet: plots map to Workspace.Plots.PlotN with World.PlotParts names (functional.plots)."
@@ -1366,18 +1366,13 @@
   {
    "kit": "T_Path_Straight_B",
    "p": [
-    48.05,
+    48.0,
     0.0,
     -136.0
    ],
    "yaw": 0,
    "solid": false,
-   "class": "path",
-   "nudge": [
-    0.05,
-    0.0,
-    0.0
-   ]
+   "class": "path"
   },
   {
    "kit": "H_Fountain_A",
@@ -1583,17 +1578,6 @@
    "class": "M"
   },
   {
-   "kit": "D_Bench_A",
-   "p": [
-    25.0,
-    0.0,
-    30.0
-   ],
-   "yaw": 90,
-   "solid": false,
-   "class": "M"
-  },
-  {
    "kit": "D_Flag_A",
    "p": [
     -28.0,
@@ -1601,19 +1585,6 @@
     -33.0
    ],
    "yaw": 180,
-   "solid": false,
-   "class": "S",
-   "palette": "Meadow_A",
-   "note": "Meadow portal banner"
-  },
-  {
-   "kit": "D_Flag_A",
-   "p": [
-    -8.0,
-    0.0,
-    -33.0
-   ],
-   "yaw": 0,
    "solid": false,
    "class": "S",
    "palette": "Meadow_A",
@@ -1635,37 +1606,11 @@
   {
    "kit": "D_Flag_A",
    "p": [
-    28.0,
-    0.0,
-    -33.0
-   ],
-   "yaw": 0,
-   "solid": false,
-   "class": "S",
-   "palette": "Candy_A",
-   "note": "Candy portal banner"
-  },
-  {
-   "kit": "D_Flag_A",
-   "p": [
     -34.0,
     0.0,
     -24.0
    ],
    "yaw": 90,
-   "solid": false,
-   "class": "S",
-   "palette": "Crystal_A",
-   "note": "Crystal portal banner"
-  },
-  {
-   "kit": "D_Flag_A",
-   "p": [
-    -34.0,
-    0.0,
-    -4.0
-   ],
-   "yaw": 270,
    "solid": false,
    "class": "S",
    "palette": "Crystal_A",
@@ -1683,41 +1628,6 @@
    "class": "S",
    "palette": "Storm_A",
    "note": "Storm portal banner"
-  },
-  {
-   "kit": "D_Flag_A",
-   "p": [
-    34.0,
-    0.0,
-    -4.0
-   ],
-   "yaw": 270,
-   "solid": false,
-   "class": "S",
-   "palette": "Storm_A",
-   "note": "Storm portal banner"
-  },
-  {
-   "kit": "O_Lantern_Post_B",
-   "p": [
-    39.0,
-    0.0,
-    -50.0
-   ],
-   "yaw": 0,
-   "solid": false,
-   "class": "S"
-  },
-  {
-   "kit": "O_Lantern_Post_B",
-   "p": [
-    57.0,
-    0.0,
-    -50.0
-   ],
-   "yaw": 0,
-   "solid": false,
-   "class": "S"
   },
   {
    "kit": "D_MarketStall_A",
@@ -2096,18 +2006,6 @@
    "palette": "Meadow"
   },
   {
-   "kit": "N_Tree_Puff_S_A",
-   "p": [
-    24.0,
-    0.0,
-    -120.0
-   ],
-   "yaw": 180,
-   "solid": false,
-   "class": "L",
-   "plot": "Plot2"
-  },
-  {
    "kit": "P_SpawnPad_A",
    "p": [
     96.0,
@@ -2448,18 +2346,6 @@
    "palette": "Meadow"
   },
   {
-   "kit": "N_Tree_Puff_S_A",
-   "p": [
-    120.0,
-    0.0,
-    -24.0
-   ],
-   "yaw": 0,
-   "solid": false,
-   "class": "L",
-   "plot": "Plot4"
-  },
-  {
    "kit": "P_SpawnPad_A",
    "p": [
     96.0,
@@ -2798,18 +2684,6 @@
    "solid": false,
    "class": "path",
    "palette": "Meadow"
-  },
-  {
-   "kit": "N_Tree_Puff_S_A",
-   "p": [
-    24.0,
-    0.0,
-    120.0
-   ],
-   "yaw": 180,
-   "solid": false,
-   "class": "L",
-   "plot": "Plot6"
   },
   {
    "kit": "P_SpawnPad_A",
@@ -3157,40 +3031,11 @@
    ]
   },
   {
-   "kit": "N_Tree_Puff_S_A",
-   "p": [
-    -120.0,
-    0.0,
-    24.0
-   ],
-   "yaw": 0,
-   "solid": false,
-   "class": "L",
-   "plot": "Plot8"
-  },
-  {
-   "kit": "B_Bridge_End_A",
+   "kit": "B_BridgeGrand_End_A",
    "p": [
     48.0,
-    -2.05,
-    -148.0
-   ],
-   "yaw": 90,
-   "solid": false,
-   "class": "detail",
-   "role": "bridge",
-   "nudge": [
-    0.0,
-    -0.05,
-    0.0
-   ]
-  },
-  {
-   "kit": "T_Bridge_Rope_32_A",
-   "p": [
-    48.0,
-    -7.0,
-    -168.0
+    -10.0,
+    -152.0
    ],
    "yaw": 90,
    "solid": false,
@@ -3198,11 +3043,11 @@
    "role": "bridge"
   },
   {
-   "kit": "T_Bridge_Rope_32_A",
+   "kit": "B_BridgeGrand_32_A",
    "p": [
     48.0,
-    -7.0,
-    -200.0
+    -10.0,
+    -176.0
    ],
    "yaw": 90,
    "solid": false,
@@ -3210,28 +3055,28 @@
    "role": "bridge"
   },
   {
-   "kit": "T_Bridge_Rope_32_A",
+   "kit": "B_BridgeGrand_32_A",
    "p": [
     48.0,
-    -7.0,
+    -10.0,
+    -208.0
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "detail",
+   "role": "bridge"
+  },
+  {
+   "kit": "B_BridgeGrand_End_A",
+   "p": [
+    48.0,
+    -10.0,
     -232.0
    ],
-   "yaw": 90,
+   "yaw": 270,
    "solid": false,
    "class": "detail",
    "role": "bridge"
-  },
-  {
-   "kit": "G_WelcomeArch_A",
-   "p": [
-    48.0,
-    0.0,
-    -134.0
-   ],
-   "yaw": 0,
-   "solid": false,
-   "class": "gate",
-   "note": "hub side of the Puff Bridge"
   },
   {
    "kit": "H_House_A",
@@ -3408,52 +3253,6 @@
    "class": "M"
   },
   {
-   "kit": "D_Planter_B",
-   "p": [
-    38.0,
-    0.0,
-    -100.0
-   ],
-   "yaw": 90,
-   "solid": false,
-   "class": "M",
-   "palette": "Meadow_A"
-  },
-  {
-   "kit": "D_Planter_B",
-   "p": [
-    58.0,
-    0.0,
-    -100.0
-   ],
-   "yaw": 90,
-   "solid": false,
-   "class": "M",
-   "palette": "Meadow_A"
-  },
-  {
-   "kit": "N_Tree_Puff_S_A",
-   "p": [
-    37.0,
-    0.0,
-    -82.0
-   ],
-   "yaw": 90,
-   "solid": false,
-   "class": "M"
-  },
-  {
-   "kit": "N_Tree_Puff_S_A",
-   "p": [
-    59.0,
-    0.0,
-    -118.0
-   ],
-   "yaw": 90,
-   "solid": false,
-   "class": "M"
-  },
-  {
    "kit": "N_Hedge_Wall_8_A",
    "p": [
     -104.0,
@@ -3532,56 +3331,28 @@
    "note": "rim hedge"
   },
   {
-   "kit": "N_Hedge_Wall_8_A",
+   "kit": "H_SkillShrine_A",
    "p": [
-    -138.0,
+    24.0,
     0.0,
-    -4.0
+    36.0
    ],
-   "yaw": 90,
+   "yaw": 0,
    "solid": false,
-   "class": "M",
-   "palette": "Meadow",
-   "note": "rim hedge"
+   "class": "L",
+   "role": "skillShrine"
   },
   {
-   "kit": "N_Hedge_Wall_8_A",
+   "kit": "H_FusionForge_A",
    "p": [
-    -138.0,
+    48.0,
     0.0,
-    4.0
+    64.0
    ],
-   "yaw": 90,
+   "yaw": 0,
    "solid": false,
-   "class": "M",
-   "palette": "Meadow",
-   "note": "rim hedge"
-  },
-  {
-   "kit": "N_Hedge_Wall_8_A",
-   "p": [
-    138.0,
-    0.0,
-    -4.0
-   ],
-   "yaw": 90,
-   "solid": false,
-   "class": "M",
-   "palette": "Meadow",
-   "note": "rim hedge"
-  },
-  {
-   "kit": "N_Hedge_Wall_8_A",
-   "p": [
-    138.0,
-    0.0,
-    4.0
-   ],
-   "yaw": 90,
-   "solid": false,
-   "class": "M",
-   "palette": "Meadow",
-   "note": "rim hedge"
+   "class": "L",
+   "role": "fusionForge"
   }
  ],
  "collisionSlabs": [
@@ -3878,48 +3649,6 @@
     8.0
    ],
    "note": "bench"
-  },
-  {
-   "tag": "prop",
-   "c": [
-    25.0,
-    4.0,
-    30.0
-   ],
-   "s": [
-    3.2,
-    8.0,
-    8.0
-   ],
-   "note": "bench"
-  },
-  {
-   "tag": "prop",
-   "c": [
-    39.0,
-    4.0,
-    -50.0
-   ],
-   "s": [
-    1.5,
-    8.0,
-    1.5
-   ],
-   "note": "lamp post"
-  },
-  {
-   "tag": "prop",
-   "c": [
-    57.0,
-    4.0,
-    -50.0
-   ],
-   "s": [
-    1.5,
-    8.0,
-    1.5
-   ],
-   "note": "lamp post"
   },
   {
    "tag": "prop",
@@ -4316,20 +4045,6 @@
   {
    "tag": "prop",
    "c": [
-    24.0,
-    4.0,
-    -120.0
-   ],
-   "s": [
-    2.0,
-    8.0,
-    2.0
-   ],
-   "note": "Plot2 tree trunk"
-  },
-  {
-   "tag": "prop",
-   "c": [
     70.0,
     5.75,
     -88.0
@@ -4676,20 +4391,6 @@
     1.0
    ],
    "note": "Plot4 pen fence"
-  },
-  {
-   "tag": "prop",
-   "c": [
-    120.0,
-    4.0,
-    -24.0
-   ],
-   "s": [
-    2.0,
-    8.0,
-    2.0
-   ],
-   "note": "Plot4 tree trunk"
   },
   {
    "tag": "prop",
@@ -5044,20 +4745,6 @@
   {
    "tag": "prop",
    "c": [
-    24.0,
-    4.0,
-    120.0
-   ],
-   "s": [
-    2.0,
-    8.0,
-    2.0
-   ],
-   "note": "Plot6 tree trunk"
-  },
-  {
-   "tag": "prop",
-   "c": [
     -122.0,
     5.75,
     72.0
@@ -5406,20 +5093,6 @@
    "note": "Plot8 pen fence"
   },
   {
-   "tag": "prop",
-   "c": [
-    -120.0,
-    4.0,
-    24.0
-   ],
-   "s": [
-    2.0,
-    8.0,
-    2.0
-   ],
-   "note": "Plot8 tree trunk"
-  },
-  {
    "tag": "ground",
    "c": [
     48.0,
@@ -5427,7 +5100,7 @@
     -192.0
    ],
    "s": [
-    8.0,
+    20.0,
     2.0,
     96.0
    ],
@@ -5436,58 +5109,86 @@
   {
    "tag": "prop",
    "c": [
-    43.5,
-    2.0,
+    37.0,
+    2.5,
     -192.0
    ],
    "s": [
-    1.0,
-    4.0,
+    2.0,
+    5.0,
     96.0
    ],
-   "note": "bridge rope rail"
+   "note": "Puff Bridge rail"
   },
   {
    "tag": "prop",
    "c": [
-    52.5,
-    2.0,
+    38.0,
+    6.0,
+    -146.0
+   ],
+   "s": [
+    4.0,
+    12.0,
+    4.0
+   ],
+   "note": "Puff Bridge gate post"
+  },
+  {
+   "tag": "prop",
+   "c": [
+    38.0,
+    6.0,
+    -238.0
+   ],
+   "s": [
+    4.0,
+    12.0,
+    4.0
+   ],
+   "note": "Puff Bridge gate post"
+  },
+  {
+   "tag": "prop",
+   "c": [
+    59.0,
+    2.5,
     -192.0
    ],
    "s": [
-    1.0,
-    4.0,
+    2.0,
+    5.0,
     96.0
    ],
-   "note": "bridge rope rail"
+   "note": "Puff Bridge rail"
   },
   {
    "tag": "prop",
    "c": [
-    40.0,
-    9.0,
-    -134.0
+    58.0,
+    6.0,
+    -146.0
    ],
    "s": [
-    3.0,
-    18.0,
-    3.0
+    4.0,
+    12.0,
+    4.0
    ],
-   "note": "arch post"
+   "note": "Puff Bridge gate post"
   },
   {
    "tag": "prop",
    "c": [
-    56.0,
-    9.0,
-    -134.0
+    58.0,
+    6.0,
+    -238.0
    ],
    "s": [
-    3.0,
-    18.0,
-    3.0
+    4.0,
+    12.0,
+    4.0
    ],
-   "note": "arch post"
+   "note": "Puff Bridge gate post"
   },
   {
    "tag": "prop",
@@ -5702,62 +5403,6 @@
   {
    "tag": "prop",
    "c": [
-    38.0,
-    3.0,
-    -100.0
-   ],
-   "s": [
-    3.6,
-    6.0,
-    10.8
-   ],
-   "note": "avenue planter"
-  },
-  {
-   "tag": "prop",
-   "c": [
-    58.0,
-    3.0,
-    -100.0
-   ],
-   "s": [
-    3.6,
-    6.0,
-    10.8
-   ],
-   "note": "avenue planter"
-  },
-  {
-   "tag": "prop",
-   "c": [
-    37.0,
-    4.0,
-    -82.0
-   ],
-   "s": [
-    2.0,
-    8.0,
-    2.0
-   ],
-   "note": "avenue tree trunk"
-  },
-  {
-   "tag": "prop",
-   "c": [
-    59.0,
-    4.0,
-    -118.0
-   ],
-   "s": [
-    2.0,
-    8.0,
-    2.0
-   ],
-   "note": "avenue tree trunk"
-  },
-  {
-   "tag": "prop",
-   "c": [
     -100.0,
     2.5,
     137.5
@@ -5800,30 +5445,30 @@
   {
    "tag": "prop",
    "c": [
-    -137.5,
-    2.5,
-    0.0
+    24.0,
+    13.75,
+    36.0
    ],
    "s": [
-    3.0,
-    5.0,
-    16.0
+    10.2,
+    27.5,
+    10.2
    ],
-   "note": "rim hedge"
+   "note": "SkillShrine"
   },
   {
    "tag": "prop",
    "c": [
-    137.5,
-    2.5,
-    0.0
+    48.0,
+    7.0,
+    64.0
    ],
    "s": [
-    3.0,
-    5.0,
-    16.0
+    10.2,
+    14.0,
+    8.5
    ],
-   "note": "rim hedge"
+   "note": "FusionForge"
   }
  ],
  "functional": {
@@ -5948,7 +5593,49 @@
      ],
      "yaw": 0,
      "note": "15 studs from the spawn pad, axis-aligned (spec 3.3)"
-    }
+    },
+    "markers": [
+     {
+      "name": "Guide_StandFireRate",
+      "p": [
+       -122.0,
+       3,
+       -88.0
+      ],
+      "size": [
+       4,
+       6,
+       4
+      ],
+      "tags": [
+       "OnboardingTarget"
+      ],
+      "attributes": {
+       "GuideKey": "Stand:FireRate",
+       "PlotIndex": 1
+      }
+     },
+     {
+      "name": "Guide_Pen",
+      "p": [
+       -96,
+       3,
+       -108
+      ],
+      "size": [
+       6,
+       6,
+       6
+      ],
+      "tags": [
+       "OnboardingTarget"
+      ],
+      "attributes": {
+       "GuideKey": "Pen",
+       "PlotIndex": 1
+      }
+     }
+    ]
    },
    "Plot2": {
     "plotId": "Plot2",
@@ -6070,7 +5757,49 @@
      ],
      "yaw": 0,
      "note": "15 studs from the spawn pad, axis-aligned (spec 3.3)"
-    }
+    },
+    "markers": [
+     {
+      "name": "Guide_StandFireRate",
+      "p": [
+       -26.0,
+       3,
+       -88.0
+      ],
+      "size": [
+       4,
+       6,
+       4
+      ],
+      "tags": [
+       "OnboardingTarget"
+      ],
+      "attributes": {
+       "GuideKey": "Stand:FireRate",
+       "PlotIndex": 2
+      }
+     },
+     {
+      "name": "Guide_Pen",
+      "p": [
+       0,
+       3,
+       -108
+      ],
+      "size": [
+       6,
+       6,
+       6
+      ],
+      "tags": [
+       "OnboardingTarget"
+      ],
+      "attributes": {
+       "GuideKey": "Pen",
+       "PlotIndex": 2
+      }
+     }
+    ]
    },
    "Plot3": {
     "plotId": "Plot3",
@@ -6192,7 +5921,49 @@
      ],
      "yaw": 0,
      "note": "15 studs from the spawn pad, axis-aligned (spec 3.3)"
-    }
+    },
+    "markers": [
+     {
+      "name": "Guide_StandFireRate",
+      "p": [
+       70.0,
+       3,
+       -88.0
+      ],
+      "size": [
+       4,
+       6,
+       4
+      ],
+      "tags": [
+       "OnboardingTarget"
+      ],
+      "attributes": {
+       "GuideKey": "Stand:FireRate",
+       "PlotIndex": 3
+      }
+     },
+     {
+      "name": "Guide_Pen",
+      "p": [
+       96,
+       3,
+       -108
+      ],
+      "size": [
+       6,
+       6,
+       6
+      ],
+      "tags": [
+       "OnboardingTarget"
+      ],
+      "attributes": {
+       "GuideKey": "Pen",
+       "PlotIndex": 3
+      }
+     }
+    ]
    },
    "Plot4": {
     "plotId": "Plot4",
@@ -6314,7 +6085,49 @@
      ],
      "yaw": 0,
      "note": "15 studs from the spawn pad, axis-aligned (spec 3.3)"
-    }
+    },
+    "markers": [
+     {
+      "name": "Guide_StandFireRate",
+      "p": [
+       72.0,
+       3,
+       26.0
+      ],
+      "size": [
+       4,
+       6,
+       4
+      ],
+      "tags": [
+       "OnboardingTarget"
+      ],
+      "attributes": {
+       "GuideKey": "Stand:FireRate",
+       "PlotIndex": 4
+      }
+     },
+     {
+      "name": "Guide_Pen",
+      "p": [
+       108,
+       3,
+       0
+      ],
+      "size": [
+       6,
+       6,
+       6
+      ],
+      "tags": [
+       "OnboardingTarget"
+      ],
+      "attributes": {
+       "GuideKey": "Pen",
+       "PlotIndex": 4
+      }
+     }
+    ]
    },
    "Plot5": {
     "plotId": "Plot5",
@@ -6436,7 +6249,49 @@
      ],
      "yaw": 0,
      "note": "15 studs from the spawn pad, axis-aligned (spec 3.3)"
-    }
+    },
+    "markers": [
+     {
+      "name": "Guide_StandFireRate",
+      "p": [
+       70.0,
+       3,
+       72.0
+      ],
+      "size": [
+       4,
+       6,
+       4
+      ],
+      "tags": [
+       "OnboardingTarget"
+      ],
+      "attributes": {
+       "GuideKey": "Stand:FireRate",
+       "PlotIndex": 5
+      }
+     },
+     {
+      "name": "Guide_Pen",
+      "p": [
+       96,
+       3,
+       108
+      ],
+      "size": [
+       6,
+       6,
+       6
+      ],
+      "tags": [
+       "OnboardingTarget"
+      ],
+      "attributes": {
+       "GuideKey": "Pen",
+       "PlotIndex": 5
+      }
+     }
+    ]
    },
    "Plot6": {
     "plotId": "Plot6",
@@ -6558,7 +6413,49 @@
      ],
      "yaw": 0,
      "note": "15 studs from the spawn pad, axis-aligned (spec 3.3)"
-    }
+    },
+    "markers": [
+     {
+      "name": "Guide_StandFireRate",
+      "p": [
+       -26.0,
+       3,
+       72.0
+      ],
+      "size": [
+       4,
+       6,
+       4
+      ],
+      "tags": [
+       "OnboardingTarget"
+      ],
+      "attributes": {
+       "GuideKey": "Stand:FireRate",
+       "PlotIndex": 6
+      }
+     },
+     {
+      "name": "Guide_Pen",
+      "p": [
+       0,
+       3,
+       108
+      ],
+      "size": [
+       6,
+       6,
+       6
+      ],
+      "tags": [
+       "OnboardingTarget"
+      ],
+      "attributes": {
+       "GuideKey": "Pen",
+       "PlotIndex": 6
+      }
+     }
+    ]
    },
    "Plot7": {
     "plotId": "Plot7",
@@ -6680,7 +6577,49 @@
      ],
      "yaw": 0,
      "note": "15 studs from the spawn pad, axis-aligned (spec 3.3)"
-    }
+    },
+    "markers": [
+     {
+      "name": "Guide_StandFireRate",
+      "p": [
+       -122.0,
+       3,
+       72.0
+      ],
+      "size": [
+       4,
+       6,
+       4
+      ],
+      "tags": [
+       "OnboardingTarget"
+      ],
+      "attributes": {
+       "GuideKey": "Stand:FireRate",
+       "PlotIndex": 7
+      }
+     },
+     {
+      "name": "Guide_Pen",
+      "p": [
+       -96,
+       3,
+       108
+      ],
+      "size": [
+       6,
+       6,
+       6
+      ],
+      "tags": [
+       "OnboardingTarget"
+      ],
+      "attributes": {
+       "GuideKey": "Pen",
+       "PlotIndex": 7
+      }
+     }
+    ]
    },
    "Plot8": {
     "plotId": "Plot8",
@@ -6802,7 +6741,49 @@
      ],
      "yaw": 0,
      "note": "15 studs from the spawn pad, axis-aligned (spec 3.3)"
-    }
+    },
+    "markers": [
+     {
+      "name": "Guide_StandFireRate",
+      "p": [
+       -72.0,
+       3,
+       -26.0
+      ],
+      "size": [
+       4,
+       6,
+       4
+      ],
+      "tags": [
+       "OnboardingTarget"
+      ],
+      "attributes": {
+       "GuideKey": "Stand:FireRate",
+       "PlotIndex": 8
+      }
+     },
+     {
+      "name": "Guide_Pen",
+      "p": [
+       -108,
+       3,
+       0
+      ],
+      "size": [
+       6,
+       6,
+       6
+      ],
+      "tags": [
+       "OnboardingTarget"
+      ],
+      "attributes": {
+       "GuideKey": "Pen",
+       "PlotIndex": 8
+      }
+     }
+    ]
    }
   },
   "portals": [
@@ -6920,8 +6901,129 @@
     0,
     -240
    ],
-   "toStage": "Meadow_01"
+   "toStage": "Meadow_01",
+   "width": 20,
+   "mouth": 16,
+   "note": "flat deck slab, top y 0; bridge-deck check"
   },
+  "interactables": [
+   {
+    "name": "SkillShrine",
+    "role": "skillShrine",
+    "p": [
+     24.0,
+     0.0,
+     36.0
+    ],
+    "yaw": 0,
+    "promptSize": [
+     12,
+     10,
+     12
+    ],
+    "tags": [
+     "SkillShrine"
+    ],
+    "attributes": {}
+   },
+   {
+    "name": "FusionForge",
+    "role": "fusionForge",
+    "p": [
+     48.0,
+     0.0,
+     64.0
+    ],
+    "yaw": 0,
+    "promptSize": [
+     12,
+     8,
+     10
+    ],
+    "tags": [
+     "FusionForge"
+    ],
+    "attributes": {}
+   }
+  ],
+  "markers": [
+   {
+    "name": "Guide_Bridge",
+    "p": [
+     48,
+     3,
+     -240
+    ],
+    "size": [
+     8,
+     6,
+     4
+    ],
+    "tags": [
+     "OnboardingTarget"
+    ],
+    "attributes": {
+     "GuideKey": "Bridge"
+    }
+   },
+   {
+    "name": "Guide_Gate_Meadow_02",
+    "p": [
+     -68,
+     8.0,
+     -304
+    ],
+    "size": [
+     8,
+     6,
+     8
+    ],
+    "tags": [
+     "OnboardingTarget"
+    ],
+    "attributes": {
+     "GuideKey": "Gate:Meadow_02"
+    }
+   },
+   {
+    "name": "Guide_Gate_Meadow_03",
+    "p": [
+     -196,
+     13.0,
+     -304
+    ],
+    "size": [
+     8,
+     6,
+     8
+    ],
+    "tags": [
+     "OnboardingTarget"
+    ],
+    "attributes": {
+     "GuideKey": "Gate:Meadow_03"
+    }
+   },
+   {
+    "name": "Guide_Gate_Meadow_04",
+    "p": [
+     -256,
+     18.0,
+     -372
+    ],
+    "size": [
+     8,
+     6,
+     8
+    ],
+    "tags": [
+     "OnboardingTarget"
+    ],
+    "attributes": {
+     "GuideKey": "Gate:Meadow_04"
+    }
+   }
+  ],
   "fallBarriers": [
    {
     "c": [
@@ -6936,8 +7038,8 @@
     ],
     "gap": {
      "x": [
-      44,
-      52
+      40,
+      56
      ]
     }
    },
@@ -7056,24 +7158,34 @@
    {
     "kit": "T_Rock_Lip_8_C",
     "p": [
-     36,
-     -5.0,
-     -143
+     35.95,
+     -5.05,
+     -143.05
     ],
     "yaw": 0,
     "solid": false,
-    "role": "bluff"
+    "role": "bluff",
+    "nudge": [
+     -0.05,
+     -0.05,
+     -0.05
+    ]
    },
    {
     "kit": "T_Rock_Lip_8_C",
     "p": [
-     60,
-     -5.0,
-     -143
+     60.05,
+     -4.95,
+     -143.05
     ],
     "yaw": 0,
     "solid": false,
-    "role": "bluff"
+    "role": "bluff",
+    "nudge": [
+     0.05,
+     0.05,
+     -0.05
+    ]
    },
    {
     "kit": "T_Rock_Cliff_64_H32_A",

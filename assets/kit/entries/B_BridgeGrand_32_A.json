@@ -1,0 +1,120 @@
+{
+  "name": "B_BridgeGrand_32_A",
+  "kitId": "B_BridgeGrand_32_A",
+  "def": "tools/voxel/defs/structures/B_BridgeGrand_32.py",
+  "variant": "A",
+  "group": "structures",
+  "category": "prop",
+  "example": false,
+  "tier": "S",
+  "texture": "unique",
+  "textureReason": "over budget with the area atlas",
+  "sharedTris": 3656,
+  "tags": [
+    "bridge",
+    "deck"
+  ],
+  "solid": false,
+  "island": "meadow",
+  "palettes": [
+    "meadow",
+    "hub"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    64,
+    32,
+    48
+  ],
+  "span": 64,
+  "footprintStuds": [
+    32.0,
+    16.0,
+    24.0
+  ],
+  "meshSizeStuds": [
+    32.0,
+    15.5,
+    24.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -7.75,
+    -0.0
+  ],
+  "groundY": 10.0,
+  "closedSides": [],
+  "tris": 1796,
+  "budget": 2200,
+  "overBudget": false,
+  "voxelCount": 16150,
+  "roles": [
+    "bark",
+    "bark.dark",
+    "bark.light",
+    "bark.shade",
+    "metal",
+    "path",
+    "path.shade",
+    "stone",
+    "stone.light",
+    "wood",
+    "wood.dark",
+    "wood.light",
+    "wood.shade"
+  ],
+  "atlas": {
+    "width": 1024,
+    "height": 512,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "B_BridgeGrand_32_A",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 1796,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        32.0,
+        15.5,
+        24.0
+      ],
+      "centre": [
+        0.0,
+        7.75,
+        0.0
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [],
+  "collisionMode": "layout",
+  "collisionLimit": 12,
+  "geometryHash": "9d5f2a5922562d9b",
+  "glbHash": "2b842afa5f3fff0d",
+  "textureHash": {
+    "meadow": "18166f77f3e2f9b5",
+    "hub": "7b8e2e0e3312d363"
+  },
+  "spec": {},
+  "sockets": {
+    "deckTopStuds": 10,
+    "lengthStuds": 32,
+    "widthStuds": 24,
+    "walkStuds": 20,
+    "joint": "x faces, half pier and half post"
+  },
+  "files": {
+    "glb": "assets/kit/meshes/B_BridgeGrand_32_A.glb",
+    "texture:meadow": "assets/kit/textures/B_BridgeGrand_32_A__meadow.png",
+    "texture:hub": "assets/kit/textures/B_BridgeGrand_32_A__hub.png"
+  },
+  "timings": {
+    "build": 0.042,
+    "mesh": 0.054,
+    "bake": 0.306,
+    "render": 0.0
+  }
+}

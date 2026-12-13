@@ -13,6 +13,35 @@ HudModel.slotOrder = {
 	quests = 10, pets = 20, skills = 30, index = 40, map = 50, daily = 60, shop = 70, settings = 80, rebirth = 90,
 }
 
+-- Where the stat tree's XP bar sits in the HUD (pass 4). Desktop: bottom centre. Touch: the bottom band between
+-- the side buttons and the fire zone, but never in the left `thumbFraction` of the screen where Roblox's dynamic
+-- thumbstick lives. If that band is too narrow (portrait phones) it moves to the top, under the coins block.
+-- r: { viewW, viewH, margin = { left, right, bottom }, touch, side = Rect, fireX, coins = Rect }. Pure.
+HudModel.XP_H = 34
+HudModel.XP_THUMB_FRACTION = 0.4
+function HudModel.xpRect(r: any): { x: number, y: number, w: number, h: number }
+	local h = HudModel.XP_H
+	local W, H, m = r.viewW, r.viewH, r.margin
+	if not r.touch then
+		local w = math.min(380, W - m.left - m.right)
+		return { x = math.floor((W - w) / 2), y = math.floor(H - m.bottom - h), w = math.floor(w), h = h }
+	end
+	local left = math.max(m.left, W * HudModel.XP_THUMB_FRACTION)
+	if r.side then
+		left = math.max(left, r.side.x + r.side.w + 8)
+	end
+	left = math.ceil(left)
+	local right = math.floor(math.min(W - m.right, (r.fireX or W * 0.62) - 8))
+	local avail = right - left
+	if avail >= 150 then
+		local w = math.min(300, avail)
+		return { x = math.floor(left + (avail - w) / 2), y = math.floor(H - m.bottom - h), w = math.floor(w), h = h }
+	end
+	local c = r.coins or { x = (W - 220) / 2, y = m.left, w = 220, h = 60 }
+	local w = math.min(300, W - m.left - m.right)
+	return { x = math.floor((W - w) / 2), y = math.floor(c.y + c.h + 6), w = math.floor(w), h = h }
+end
+
 -- Stable sort of registered slots by order; equal orders keep registration order (`seq`). Pure.
 function HudModel.sortSlots(entries: { any }): { any }
 	local out = table.clone(entries)
@@ -185,6 +214,7 @@ HudModel.goalStyles = {
 	-- pass 4 retention layer (Client/Retention)
 	Claim = { icon = "trophy", accent = "gold" },
 	SpendPoints = { icon = "star", accent = "good" },
+	Onboarding = { icon = "star", accent = "good" },
 	Explore = { icon = "star", accent = "good" },
 } :: { [string]: { icon: string, accent: string } }
 

@@ -28,21 +28,8 @@ RetentionCopy.features = {
 	Rebirth = "Rebirth",
 }
 
--- Unlock cards (section 7). Features without a card get a side notice; the onboarding flow covers Quests,
--- Skills and Pets with its own steps.
-RetentionCopy.unlockCards = {
-	DailyGift = { title = "Daily gift", body = "Open the chest at home once a day. Keep your streak for bigger bonuses." },
-	EggShop = { title = "Pods unlocked", body = "Buy pods for a chance at creatures you have not found yet." },
-	TravelMap = { title = "Map unlocked", body = "Jump to any stage you have opened." },
-	RushQuests = { title = "Rush quests", body = "A timed challenge appears as you play. Beat the clock for a big reward." },
-	Fusion = { title = "Fusion unlocked", body = "Spend copies to add stars to a pet. Stars boost every stat." },
-	WeeklyQuests = { title = "Weekly quests", body = "Five goals a week. Finish them all for a special pod." },
-	MakeShiny = { title = "Make Shiny", body = "Enough copies turn a pet Shiny. Shiny pets are much stronger." },
-	MakeGold = { title = "Make Gold", body = "A Shiny pet with 2 stars can become Gold." },
-	Rebirth = { title = "Rebirth unlocked", body = "Start your coins again for double income and a permanent perk." },
-}
+-- Unlock cards live in Onboarding/OnboardingCopy (UnlockCards.show); retention only triggers them.
 RetentionCopy.unlockedSide = "{feature} unlocked"
-RetentionCopy.unlockButton = "Nice"
 
 -- The goal chip's second line.
 RetentionCopy.nextUnlock = {
@@ -53,6 +40,7 @@ RetentionCopy.nextUnlock = {
 
 -- Goal chip lines from the retention layer (section 5.6).
 RetentionCopy.goals = {
+	Onboarding = "Follow the arrow",
 	Offline = "Collect your away earnings",
 	Milestone = "Claim your milestone reward",
 	MilestoneMany = "Claim {n} milestone rewards",

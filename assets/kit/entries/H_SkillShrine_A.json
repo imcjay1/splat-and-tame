@@ -1,0 +1,195 @@
+{
+  "name": "H_SkillShrine_A",
+  "kitId": "H_SkillShrine_A",
+  "def": "tools/voxel/defs/hub/H_SkillShrine.py",
+  "variant": "A",
+  "group": "hub",
+  "category": "prop",
+  "example": false,
+  "tier": "S",
+  "texture": "shared",
+  "textureReason": "default",
+  "sharedTris": 2064,
+  "tags": [
+    "shrine",
+    "hub",
+    "solid"
+  ],
+  "solid": true,
+  "island": "meadow",
+  "palettes": [
+    "meadow",
+    "candy",
+    "crystal",
+    "storm",
+    "hub"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    24,
+    56,
+    24
+  ],
+  "span": 56,
+  "footprintStuds": [
+    12.0,
+    28.0,
+    12.0
+  ],
+  "meshSizeStuds": [
+    12.0,
+    27.5,
+    12.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -13.75,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 2064,
+  "budget": 3200,
+  "overBudget": false,
+  "voxelCount": 4021,
+  "roles": [
+    "glow",
+    "gold",
+    "gold.light",
+    "gold.shade",
+    "ice",
+    "ice.light",
+    "ice.shade",
+    "stone",
+    "stone.light"
+  ],
+  "atlas": {
+    "width": 1024,
+    "height": 1024,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "H_SkillShrine_A",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 1884,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        12.0,
+        27.5,
+        12.0
+      ],
+      "centre": [
+        0.0,
+        13.75,
+        0.0
+      ],
+      "colour": null
+    },
+    {
+      "name": "H_SkillShrine_A_Glow",
+      "material": "Neon",
+      "textured": false,
+      "tris": 180,
+      "transparency": 0.0,
+      "role": "glow",
+      "size": [
+        8.5,
+        22.5,
+        8.5
+      ],
+      "centre": [
+        -0.25,
+        12.25,
+        -0.25
+      ],
+      "colour": {
+        "meadow": "#FFE9A0",
+        "candy": "#8FF0D0",
+        "crystal": "#9AD8FF",
+        "storm": "#3FE0D0",
+        "hub": "#FFE9A0"
+      }
+    }
+  ],
+  "collision": [
+    {
+      "c": [
+        0.0,
+        2.0,
+        0.0
+      ],
+      "s": [
+        12.0,
+        4.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        2.0,
+        -4.0
+      ],
+      "s": [
+        4.0,
+        4.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        2.0,
+        4.0
+      ],
+      "s": [
+        4.0,
+        4.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        8.0,
+        0.0
+      ],
+      "s": [
+        4.0,
+        8.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        20.0,
+        0.0
+      ],
+      "s": [
+        4.0,
+        8.0,
+        4.0
+      ]
+    }
+  ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
+  "geometryHash": "e7f392f1c582213f",
+  "glbHash": "d42851673ad97bc0",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/H_SkillShrine_A.glb"
+  },
+  "timings": {
+    "build": 0.036,
+    "mesh": 0.015,
+    "bake": 0.175,
+    "render": 0.0
+  }
+}

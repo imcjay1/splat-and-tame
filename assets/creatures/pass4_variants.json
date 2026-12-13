@@ -6,13 +6,14 @@
     "Shiny": {
       "texture": {
         "preferred": "<Id>_Shiny.png (baked: hue rotated +0.42 turn, saturation x1.15 with a 0.18 floor, value x1.06; navy eyes and white glints kept)",
-        "fallbackNoUpload": "Keep the Base TextureID and add a Highlight to the pet model: FillColor from shinyTint (by island), FillTransparency 0.72, OutlineColor FFFFFF, OutlineTransparency 0.55, DepthMode Occluded."
+        "fallbackNoUpload": "Keep the Base TextureID and add a Highlight to the pet model: FillColor from shinyTint (by island), FillTransparency 0.72, OutlineColor FFFFFF, OutlineTransparency 0.55, DepthMode Occluded.",
+        "storm": "Thunderhead pets (island Storm): <Id>_Shiny.png is baked electric cyan (hue 0.515) on low-saturation texels with violet (hue 0.765) accents, not a hue rotation (silver bodies rotated to pink)."
       },
       "shinyTint": {
         "Meadow": "9AF0FF",
         "Candy": "B8A6FF",
         "Crystal": "FFB8E8",
-        "Storm": "FFD6F0",
+        "Storm": "7FF4FF",
         "Hub": "9AF0FF"
       },
       "neonParts": "Add-on parts whose Material is Neon (trim, shards, halo, crown, paint dab) take the hue-rotated colour: rotate their Color3 hue by +0.42 at spawn.",

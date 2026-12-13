@@ -480,4 +480,19 @@ t.test("combat words live in the UI copy tables", function()
 	t.eq(Copy.combat.dodged, "Dodged"); t.eq(Copy.combat.crit, "Crit")
 end)
 
+t.test("a counted row keeps counting when its wording changes (collect copies)", function()
+	local q = ToastQueue.new(3)
+	local a = ToastQueue.push(q, "Collected:PuffBun", "Puff Bun collected. Copies 3/5", "good", 0, 2.2, COLLECT)
+	local b, isNew = ToastQueue.push(q, "Collected:PuffBun", "Puff Bun collected. Copies 4/5", "good", 1, 2.2, COLLECT)
+	t.ok(not isNew); t.eq(b.id, a.id); t.eq(#q.items, 1)
+	t.eq(a.count, 2); t.eq(a.text, "Puff Bun collected. Copies 4/5")
+	local held: { ToastQueue.Held } = {}
+	ToastQueue.hold(held, { key = "Collected:A", text = "A collected. Copies 1/5", tone = "good", count = 1 }, 6)
+	ToastQueue.hold(held, { key = "Collected:A", text = "A collected. Copies 2/5", tone = "good", count = 1 }, 6)
+	t.eq(#held, 1); t.eq(held[1].count, 2); t.eq(held[1].text, "A collected. Copies 2/5")
+	-- different keys never merge, whatever the text
+	ToastQueue.push(q, "Collected:Zap", "Puff Bun collected. Copies 4/5", "good", 1, 2.2, COLLECT)
+	t.eq(#q.items, 2)
+end)
+
 return t.finish()

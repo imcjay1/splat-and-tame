@@ -16,6 +16,7 @@
 -- pets beyond 35 studs update at 10 Hz. A pet further than FormationMath.TELEPORT_DISTANCE from its
 -- slot jumps to it.
 
+local CollectionService = game:GetService("CollectionService")
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
@@ -24,6 +25,9 @@ local Workspace = game:GetService("Workspace")
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local World = require(Shared:WaitForChild("Contracts"):WaitForChild("World")) :: any
 local Config = require(Shared:WaitForChild("Config")) :: any
+local Logic = Shared:WaitForChild("Logic")
+local PetMath = require(Logic:WaitForChild("PetMath")) :: any
+local Design4 = require(Logic:WaitForChild("Design4")) :: any
 
 local ClientRoot = script.Parent.Parent
 local FxSettings = require(ClientRoot:WaitForChild("Blaster"):WaitForChild("FxSettings")) :: any
@@ -33,12 +37,16 @@ local PenPose = require(ClientRoot:WaitForChild("Pen"):WaitForChild("PenPose")) 
 local FormationMath = require(script.Parent.FormationMath)
 local RenderBudget = require(script.Parent.RenderBudget)
 local PetAttr = require(script.Parent.PetAttr)
+local PetDress = require(script.Parent.PetDress)
+local PetLunge = require(script.Parent.PetLunge)
+local VariantSpec = require(script.Parent.VariantSpec)
 local PetModel = require(script.Parent.PetModel)
 local PetKit = require(script.Parent.PetKit)
 
 local PetController = {}
 
 local PETS = Config.Pets
+local PET_CTX = PetMath.context(Design4, Config)
 local localPlayer = Players.LocalPlayer
 local rng = Random.new()
 
@@ -89,6 +97,12 @@ type Pet = {
 	travelled: number,
 	phase: number,
 	level: number,
+	star: number,
+	islandId: string,
+	dressScale: number, -- FuseTier scale currently applied (offsets in `built` are measured at this scale)
+	lungeAt: number?, -- os.clock() the current lunge started
+	lungeTarget: Vector3?,
+	lastLunge: number,
 	lod: string,
 	slowAcc: number,
 	placed: boolean, -- false until the first update snaps it to its slot
@@ -187,6 +201,57 @@ local function stepRings(dt: number)
 	end
 end
 
+-- Pass 4: PetMath.lookAttributes on the model (PetUid, PetVariant, FuseTier, FuseScale, Star, PetPower), then PetDress swaps the atlas or applies the
+-- fallback, adds the tier add-ons and scales. Offsets measured by PetModel scale with it.
+local function stamp(p: Pet)
+	local model = p.built.model
+	-- the server's look attributes (PetMath.lookAttributes): the Fx library and PetDress read the same names
+	local okLook, attrs = pcall(PetMath.lookAttributes, PET_CTX, {
+		uid = p.look.uid or "", creatureId = p.look.creatureId, rarity = p.look.rarity, finish = p.look.finish,
+		islandId = p.islandId, petLevel = p.level, star = p.star,
+	})
+	if okLook and type(attrs) == "table" then
+		for name, value in attrs do
+			model:SetAttribute(name, value)
+		end
+	else
+		model:SetAttribute("PetVariant", if VariantSpec.variantOf(p.look.finish) == "Shiny" then "Shiny" else (if p.look.finish == "None" then "None" else "Gold"))
+		model:SetAttribute("FuseTier", VariantSpec.fuseTier(p.star))
+	end
+end
+
+local function dress(p: Pet)
+	local model = p.built.model
+	stamp(p)
+	local ok, factor = pcall(PetDress.apply, model, p.look.creatureId, p.islandId, {
+		highlight = p.owner.mine, -- the Shiny fallback Highlight: own pets only (31-Highlight limit)
+		phone = FxSettings.form() == "phone",
+		low = FxSettings.low(),
+	})
+	if not ok then
+		warn("PetDress failed: " .. tostring(factor))
+		return
+	end
+	if not p.placed then
+		-- new add-on parts stay hidden until the first placement, like the rest of the model
+		for _, d in model:GetDescendants() do
+			if d:IsA("BasePart") then
+				d.LocalTransparencyModifier = 1
+			end
+		end
+	end
+	local ratio = (factor :: number) / p.dressScale
+	if math.abs(ratio - 1) > 1e-6 then
+		local b = p.built
+		b.footOffset *= ratio
+		b.restHoverLift *= ratio
+		b.height *= ratio
+		b.radius *= ratio
+		b.pivotToRoot = CFrame.new(b.pivotToRoot.Position * ratio) * b.pivotToRoot.Rotation
+		p.dressScale = factor :: number
+	end
+end
+
 local function buildPet(owner: Owner, order: number, look: PetAttr.Pet): Pet?
 	local def = Config.CreatureById[look.creatureId]
 	local rarity = Config.RarityById[look.rarity]
@@ -206,6 +271,10 @@ local function buildPet(owner: Owner, order: number, look: PetAttr.Pet): Pet?
 	model:SetAttribute("InPen", true) -- a display copy: footprint and aura are budgeted like a pen copy
 	model:SetAttribute("AuraStrength", if owner.mine then OWN_AURA else OTHER_AURA)
 	model:SetAttribute("PetClone", true)
+	-- pass 4: who owns it and which pen entry it is, for VFX and the attack lunge (World.Tags.FollowerPet)
+	model:SetAttribute("OwnerUserId", owner.userId)
+	model:SetAttribute("Slot", order)
+	CollectionService:AddTag(model, World.Tags.FollowerPet or "FollowerPet")
 	-- Hidden until its first placement so it never shows for a frame at the origin.
 	for _, d in model:GetDescendants() do
 		if d:IsA("BasePart") then
@@ -234,11 +303,18 @@ local function buildPet(owner: Owner, order: number, look: PetAttr.Pet): Pet?
 		travelled = rng:NextNumber() * STRIDE,
 		phase = rng:NextNumber() * 6.28,
 		level = look.level,
+		star = look.star or 0,
+		islandId = def.island or "Meadow",
+		dressScale = 1,
+		lungeAt = nil,
+		lungeTarget = nil,
+		lastLunge = 0,
 		lod = "full",
 		slowAcc = 0,
 		placed = false,
 	}
 	pets[key] = p
+	dress(p)
 	PetKit.setMotion(model, "idle", 0)
 	return p
 end
@@ -259,6 +335,16 @@ local function readOwner(owner: Owner)
 				end
 				p.level = look.level
 				p.look = look
+				stamp(p) -- PetPower follows the level
+			end
+			if look and PetAttr.sameLook(look, p.look) and (look.star or 0) ~= p.star then
+				-- fused while equipped: re-dress in place (new tier add-ons and scale), with the level ring as a cue
+				if owner.mine and (look.star or 0) > p.star then
+					spawnRing(p)
+				end
+				p.star = look.star or 0
+				p.look = look
+				dress(p)
 			end
 		end
 	end
@@ -423,7 +509,24 @@ local function updatePet(p: Pet, dt: number, now: number, full: boolean, offset:
 		roll = wob
 	end
 
-	local pivot = CFrame.new(p.x, p.y + p.built.footOffset + lift, p.z) * CFrame.Angles(0, p.yaw, 0) * CFrame.Angles(0, 0, roll)
+	-- attack lunge (PetShotFx): an offset towards the target on top of the follow position, never a new position
+	local ox, oz, pitch = 0, 0, 0
+	local lungeStart = p.lungeAt
+	local target = p.lungeTarget
+	if lungeStart and target then
+		local tdx, tdz = target.X - p.x, target.Z - p.z
+		local dist = math.sqrt(tdx * tdx + tdz * tdz)
+		local fwd, hop, tilt, done = PetLunge.sample(now - lungeStart, dist)
+		if done or reduced then
+			p.lungeAt, p.lungeTarget = nil, nil
+		elseif dist > 1e-3 then
+			ox, oz = tdx / dist * fwd, tdz / dist * fwd
+			lift += hop
+			pitch = tilt
+			p.yaw = FormationMath.turnToward(p.yaw, FormationMath.yawTo(tdx, tdz), TURN_RATE * 3 * dt)
+		end
+	end
+	local pivot = CFrame.new(p.x + ox, p.y + p.built.footOffset + lift, p.z + oz) * CFrame.Angles(0, p.yaw, 0) * CFrame.Angles(-pitch, 0, roll)
 	p.built.root.CFrame = pivot * p.built.pivotToRoot
 
 	if not p.placed then
@@ -523,6 +626,78 @@ local function step(dt: number)
 	stepRings(dt)
 end
 
+------------------------------------------------------------------------ attack lunge
+local function creatureByUid(uid: string): Model?
+	for _, inst in CollectionService:GetTagged(World.Tags.LiveCreature) do
+		if inst:IsA("Model") and inst:GetAttribute(World.CreatureAttributes.Uid) == uid then
+			return inst
+		end
+	end
+	return nil
+end
+
+-- PetShotFx(ownerUserId, fromPos, uid, drops): the owner's pet nearest fromPos that is not mid-lunge jumps at the
+-- creature. Fed by the Contracts remote PetShotFx (Net); the per-pet cooldown keeps it to one lunge per hit window.
+function PetController.onPetShot(ownerUserId: number, fromPos: Vector3, uid: string)
+	local owner = owners[ownerUserId]
+	if not owner or not owner.pos then
+		return
+	end
+	local creature = creatureByUid(uid)
+	local targetPos: Vector3? = nil
+	if creature then
+		local ok, pivot = pcall(function()
+			return creature:GetPivot()
+		end)
+		targetPos = if ok then pivot.Position else nil
+	end
+	if not targetPos then
+		return
+	end
+	local now = os.clock()
+	local best: Pet? = nil
+	local bestD = math.huge
+	for _, p in pets do
+		if p.owner == owner and p.placed and now - p.lastLunge >= PetLunge.config.cooldown then
+			local d = (Vector3.new(p.x, p.y, p.z) - fromPos).Magnitude
+			if d < bestD then
+				best, bestD = p, d
+			end
+		end
+	end
+	if best then
+		best.lungeAt = now
+		best.lastLunge = now
+		best.lungeTarget = targetPos
+	end
+end
+
+function PetController.findPet(ownerUserId: number, uid: string): Model?
+	for _, p in pets do
+		if p.owner.userId == ownerUserId and uid ~= "" and p.look.uid == uid then
+			return p.built.model
+		end
+	end
+	return nil
+end
+
+local function listenPetShots()
+	local function handler(owner: any, fromPos: any, uid: any)
+		if type(owner) == "number" and typeof(fromPos) == "Vector3" and type(uid) == "string" then
+			PetController.onPetShot(owner, fromPos, uid)
+		end
+	end
+	task.spawn(function()
+		local ok, err = pcall(function()
+			local Net = require(Shared:WaitForChild("Contracts"):WaitForChild("Net")) :: any
+			Net.onEvent("PetShotFx", handler)
+		end)
+		if not ok then
+			warn("PetController: PetShotFx via Net unavailable: " .. tostring(err))
+		end
+	end)
+end
+
 ------------------------------------------------------------------------ API for other client modules
 function PetController.start()
 	if started then
@@ -540,6 +715,7 @@ function PetController.start()
 		ensureContainer()
 	end)
 	RunService:BindToRenderStep("PetFollow", RENDER_PRIORITY, step)
+	listenPetShots()
 end
 
 return PetController

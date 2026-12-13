@@ -1,0 +1,145 @@
+{
+  "name": "C_WaferBridge_32_A",
+  "kitId": "C_WaferBridge_32_A",
+  "def": "tools/voxel/defs/candy/C_WaferBridge_32.py",
+  "variant": "A",
+  "group": "candy",
+  "category": "prop",
+  "example": false,
+  "tier": "S",
+  "texture": "unique",
+  "textureReason": "over budget with the area atlas",
+  "sharedTris": 2860,
+  "tags": [
+    "candy",
+    "bridge",
+    "deck"
+  ],
+  "solid": false,
+  "island": "candy",
+  "palettes": [
+    "candy_a",
+    "candy_ab",
+    "candy_b",
+    "candy_bb",
+    "candy_c",
+    "candy_cb",
+    "candy_d",
+    "candy_db",
+    "candy_e",
+    "candy_eb"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    64,
+    20,
+    30
+  ],
+  "span": 64,
+  "footprintStuds": [
+    32.0,
+    10.0,
+    15.0
+  ],
+  "meshSizeStuds": [
+    32.0,
+    9.5,
+    15.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -5.25,
+    -0.0
+  ],
+  "groundY": 5.0,
+  "closedSides": [],
+  "tris": 1016,
+  "budget": 1800,
+  "overBudget": false,
+  "voxelCount": 6848,
+  "roles": [
+    "choc",
+    "choc.light",
+    "cloth.shade",
+    "ink",
+    "leaf",
+    "leaf.light",
+    "leaf_alt",
+    "orange",
+    "roof",
+    "sky",
+    "trim",
+    "wood",
+    "wood.light",
+    "wood.shade"
+  ],
+  "atlas": {
+    "width": 512,
+    "height": 512,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "C_WaferBridge_32_A",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 1016,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        32.0,
+        9.5,
+        15.0
+      ],
+      "centre": [
+        0.0,
+        5.25,
+        0.0
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [],
+  "collisionMode": "layout",
+  "collisionLimit": 12,
+  "geometryHash": "f90ea90608f0518b",
+  "glbHash": "c3cf58f338ee11ad",
+  "textureHash": {
+    "candy_a": "ad20e500f831c5e0",
+    "candy_ab": "10fe09744087647c",
+    "candy_b": "e4161d46c51fb99e",
+    "candy_bb": "341176c484a177bb",
+    "candy_c": "02cf472baae716a7",
+    "candy_cb": "47e60d803d647fa5",
+    "candy_d": "35046ac9e17adcda",
+    "candy_db": "3cd5dc073e5f5411",
+    "candy_e": "9ae4423a5d3f23e3",
+    "candy_eb": "f2517d22421295c0"
+  },
+  "spec": {},
+  "sockets": {
+    "deckTopStuds": 5,
+    "lengthStuds": 32,
+    "widthStuds": 15,
+    "walkStuds": 12
+  },
+  "files": {
+    "glb": "assets/kit/meshes/C_WaferBridge_32_A.glb",
+    "texture:candy_a": "assets/kit/textures/C_WaferBridge_32_A__candy_a.png",
+    "texture:candy_ab": "assets/kit/textures/C_WaferBridge_32_A__candy_ab.png",
+    "texture:candy_b": "assets/kit/textures/C_WaferBridge_32_A__candy_b.png",
+    "texture:candy_bb": "assets/kit/textures/C_WaferBridge_32_A__candy_bb.png",
+    "texture:candy_c": "assets/kit/textures/C_WaferBridge_32_A__candy_c.png",
+    "texture:candy_cb": "assets/kit/textures/C_WaferBridge_32_A__candy_cb.png",
+    "texture:candy_d": "assets/kit/textures/C_WaferBridge_32_A__candy_d.png",
+    "texture:candy_db": "assets/kit/textures/C_WaferBridge_32_A__candy_db.png",
+    "texture:candy_e": "assets/kit/textures/C_WaferBridge_32_A__candy_e.png",
+    "texture:candy_eb": "assets/kit/textures/C_WaferBridge_32_A__candy_eb.png"
+  },
+  "timings": {
+    "build": 0.018,
+    "mesh": 0.023,
+    "bake": 0.401,
+    "render": 0.0
+  }
+}

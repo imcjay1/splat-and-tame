@@ -107,15 +107,15 @@ def recolour_pixels(rgb, ramp_hex, accent_hex=None, protect_lo=0.14, protect_hi=
 S4 = {}
 
 def sp(cid, name, src, rarity, island, body, parts=None, accent="#E8A0B0", dab="#FFD166", recipe=None, brief="",
-       movement="Walk", trait="Coins", eyes=True, contrast=0.8, flat=None, white_ok=False, remove=None):
+       movement="Walk", trait="Coins", eyes=True, contrast=0.8, flat=None, white_ok=False, remove=None, soften=False):
     S4[cid] = dict(id=cid, name=name, src=src, rarity=rarity, island=island, body=body, parts=parts or {}, accent=accent,
                    dab=dab, recipe=recipe or {}, brief=brief, movement=movement, trait=trait, eyes=eyes,
-                   contrast=contrast, flat=flat or {}, white_ok=white_ok, remove=remove or [])
+                   contrast=contrast, flat=flat or {}, white_ok=white_ok, remove=remove or [], soften=soften)
 
 # ---- Puffmeadow (pastoral: leaf greens, cream, butter, clover, blossom). Commons to Epic, one Legendary.
 sp("Clovertoe", "Clovertoe", "Compy", "Common", "Meadow", "#BFE67A",
-   parts={"Crest": "#FF9DB8", "Jaw": "#F6F0C8"}, dab="#FF9DB8",
-   brief="Tiny spring-green dino with a pink blossom crest; scampers in the grass.", trait="Speed")
+   parts={"Crest": "#FF9DB8", "Jaw": "#D6F09A"}, dab="#FF9DB8",
+   soften=True, brief="Tiny spring-green dino with a pink blossom crest; scampers in the grass.", trait="Speed")
 sp("Dandywing", "Dandywing", "Archaeopteryx", "Common", "Meadow", "#FFE08A",
    parts={"WingL": "#FFF3C8", "WingR": "#FFF3C8", "Tail1": "#FFF3C8", "Tail2": "#FFF3C8", "GlowL": "#FFFFFF", "GlowR": "#FFFFFF", "Glow": "#FFFFFF"},
    dab="#7BC96F", brief="Butter-yellow dino bird with dandelion-fluff wings.", movement="Hover", trait="Luck")
@@ -131,8 +131,8 @@ sp("Frillbud", "Frillbud", "Protoceratops", "Uncommon", "Meadow", "#C8E89A",
 sp("Thistledome", "Thistledome", "Glyptodon", "Uncommon", "Meadow", "#E8C890",
    parts={"Head": "#F6E2C0", "Tail2": "#B890E0"}, dab="#B890E0", recipe={"spots": ("#B890E0", ["Body"])},
    brief="Honey-shelled armadillo dome dotted with thistle-purple tufts (Uncommon pattern).", trait="Coins")
-sp("Puddlepaw", "Puddlepaw", "SeaOtter", "Rare", "Meadow", "#C8A078",
-   parts={"Head": "#E8D0B0", "Urchin": "#FFF3A0", "Bubble": "#CFE8FF"}, dab="#7BC96F",
+sp("Puddlepaw", "Puddlepaw", "SeaOtter", "Rare", "Meadow", "#A8703F",
+   parts={"Head": "#D2A070", "Urchin": "#FFF3A0", "Bubble": "#CFE8FF"}, dab="#7BC96F",
    recipe={"trim": [("Tail2", 1, -1, "#FFE06A")], "flowercrown": "Head"},
    brief="Hazel otter floating on its back hugging a dandelion; daisy crown and glowing tail tip (Rare trim).",
    movement="Hover", trait="Coins", remove=["Bubble"])
@@ -220,7 +220,7 @@ sp("Frostfang", "Frostfang", "Sabertooth", "Epic", "Crystal", "#E6F0FA",
 sp("Lumicoil", "Lumicoil", "SeaSerpent", "Epic", "Crystal", "#7FD8E8",
    parts={"Gem": "#E98AE0", "FinL": "#C9B6FF", "FinR": "#C9B6FF"}, dab="#C9B6FF",
    recipe={"shards": ("Seg2", "#BFF6FF")},
-   brief="Aqua sky serpent with a pink gem brow and glowing ice spines along its coils (Epic).", movement="Fly", trait="Reach")
+   soften=True, brief="Aqua sky serpent with a pink gem brow and glowing ice spines along its coils (Epic).", movement="Fly", trait="Reach")
 sp("Gemwing", "Gemwing", "Quetzalcoatlus", "Legendary", "Crystal", "#B8C8F8",
    parts={"CrystalsL": "#E98AE0", "CrystalsR": "#E98AE0", "WingTipL": "#7FE6FF", "WingTipR": "#7FE6FF"}, dab="#7FE6FF",
    recipe={"halo": "Head", "crown": ("Head", "#BFF6FF"), "aura": "crystal"},
@@ -243,11 +243,11 @@ sp("Squallwing", "Squallwing", "Pteranodon", "Rare", "Storm", "#C0CDE0",
 sp("Thunderbeak", "Thunderbeak", "TerrorBird", "Epic", "Storm", "#AFC0D8",
    parts={"Crest": "#FFE14D", "WingL": "#7A8EAE", "WingR": "#7A8EAE"}, dab="#3FE0D0",
    recipe={"shards": ("Body", "#FFE14D")},
-   brief="Storm-silver runner bird with a bolt crest; lightning flickers along its back (Epic).", trait="Speed")
+   soften=True, brief="Storm-silver runner bird with a bolt crest; lightning flickers along its back (Epic).", trait="Speed")
 sp("Sparkfrill", "Sparkfrill", "Dilophosaurus", "Epic", "Storm", "#B8D0E0",
    parts={"Crests": "#3FE0D0", "Insects": "#FFE14D", "Spikes": "#7A8EAE"}, dab="#FFE14D",
    recipe={"shards": ("Body", "#3FE0D0"), "trim": [("Crests", 2, 1, "#FFE14D")]},
-   brief="Pale teal crested dino ringed by spark fireflies; its crests glow and the spine pulses (Epic).", trait="Paint")
+   soften=True, brief="Pale teal crested dino ringed by spark fireflies; its crests glow and the spine pulses (Epic).", trait="Paint")
 sp("Boltclub", "Boltclub", "Ankylosaurus", "Epic", "Storm", "#A8B8D0",
    parts={"Lava": "#FFE14D", "ClubLava": "#FFE14D", "Head": "#C0CDE0"}, dab="#3FE0D0",
    recipe={"shards": ("Body", "#FFE14D")},
@@ -259,11 +259,11 @@ sp("Thunderhammer", "Thunderhammer", "Hammerhead", "Epic", "Storm", "#9FB4D0",
 sp("Stormsail", "Stormsail", "Spinosaurus", "Legendary", "Storm", "#B4C5DA",
    parts={"Sail": "#3FE0D0", "TailLava": "#FFE14D"}, dab="#FFE14D",
    recipe={"trim": [("Sail", 2, 1, "#FFE14D")], "halo": "Head", "aura": "storm"},
-   brief="Silver spinosaur with a teal storm sail edged in lightning, a thunder halo and storm aura (Legendary).", trait="Paint")
+   soften=True, brief="Silver spinosaur with a teal storm sail edged in lightning, a thunder halo and storm aura (Legendary).", trait="Paint")
 sp("Thunderjaw", "Thunderjaw", "TRex", "Legendary", "Storm", "#C0CDE0",
    parts={"Lava": "#FFE14D", "Magma": "#3FE0D0"}, dab="#3FE0D0",
    recipe={"crown": ("Head", "#FFE14D"), "wings": ("Body", "#E6ECF5"), "aura": "storm"},
-   brief="Chunky storm-silver T-rex with cloud wings and a lightning crown; storm aura (Legendary).", trait="Coins")
+   soften=True, brief="Chunky storm-silver T-rex with cloud wings and a lightning crown; storm aura (Legendary).", trait="Coins")
 sp("Tempestacle", "Tempestacle", "Mosasaurus", "Legendary", "Storm", "#9FB4D0",
    parts={"Throat": "#E6ECF5"}, dab="#FFE14D",
    recipe={"stripes": ("#FFE14D", ["Body", "Tail1"]), "halo": "Head", "aura": "storm"},
@@ -271,7 +271,7 @@ sp("Tempestacle", "Tempestacle", "Mosasaurus", "Legendary", "Storm", "#9FB4D0",
 sp("Voltjaw", "Voltjaw", "Megalodon", "Legendary", "Storm", "#A8B8D0",
    parts={"Crown": "#FFE14D", "Glow": "#3FE0D0"}, dab="#FFE14D",
    recipe={"wings": ("Body", "#E6ECF5"), "aura": "storm"},
-   brief="Storm-cloud megalodon with a lightning crown and cloud wings, flies in a storm aura (Legendary).", movement="Fly", trait="Paint")
+   soften=True, brief="Storm-cloud megalodon with a lightning crown and cloud wings, flies in a storm aura (Legendary).", movement="Fly", trait="Paint")
 
 # ---- Hub / event special (coin pet; showcases the Gold finish)
 sp("Fortunepaw", "Fortune Paw", "LuckyCat", "Epic", "Hub", "#FFF2E4",
@@ -314,12 +314,22 @@ def _recipe_addons(c, info, v, o):
             out.append(dict(name="Shard", kind="free", parent=g, centres=cs, size=[(1.6, 1.6, 2.6 + (k % 2)) for k in range(n)], colour=col, material="Neon",
                             motion="Epic animated part: each shard pulses Neon brightness 1 to 1.7 and scale 1 to 1.15 over 1.8 s, staggered 0.25 s front to back, loop."))
     if "crown" in r:
-        g, col = r["crown"]
+        g, col = r["crown"][:2]
+        k = r["crown"][2] if len(r["crown"]) > 2 else 1.0     # fuse tiers pass 2.2 (14 Dec: tier crowns were too small)
         if g in info:
-            lo, hi = _vox_bounds(info, g, v, o); cx, cy = (lo[0] + hi[0]) / 2, (lo[1] + hi[1]) / 2; z = hi[2] + 0.6
-            cs = [(cx - 2, cy, z), (cx, cy - 1.2, z + 0.5), (cx + 2, cy, z), (cx, cy + 1.2, z)]
-            out.append(dict(name="Crown", kind="free", parent=g, centres=cs, size=[(1.2, 1.2, 1.6), (1.2, 1.2, 2.6), (1.2, 1.2, 1.6), (1.2, 1.2, 1.6)],
-                            colour=col, material="Neon", note="crown points"))
+            lo, hi = _vox_bounds(info, g, v, o); cx, cy = (lo[0] + hi[0]) / 2, (lo[1] + hi[1]) / 2
+            if k == 1.0:
+                z = hi[2] + 0.6
+                cs = [(cx - 2, cy, z), (cx, cy - 1.2, z + 0.5), (cx + 2, cy, z), (cx, cy + 1.2, z)]
+                sz = [(1.2, 1.2, 1.6), (1.2, 1.2, 2.6), (1.2, 1.2, 1.6), (1.2, 1.2, 1.6)]
+            else:
+                # a band of 5 points around the crown of the head, the front one tallest, sitting on the head top
+                rad = float(np.clip(min(hi[0] - lo[0], hi[1] - lo[1]) * 0.28, 2.0, 5.0)) * (k / 2.2) ** 0.5
+                z = hi[2] + 0.4 * k
+                angs = [-90, -18, 54, 126, 198]
+                cs = [(cx + rad * math.cos(math.radians(a)), cy + rad * math.sin(math.radians(a)), z + (0.5 * k if a == -90 else 0)) for a in angs]
+                sz = [(1.2 * k, 1.2 * k, (2.6 if a == -90 else 1.8) * k) for a in angs]
+            out.append(dict(name="Crown", kind="free", parent=g, centres=cs, size=sz, colour=col, material="Neon", note="crown points"))
     if "flowercrown" in r:
         g = r["flowercrown"]
         if g in info:
@@ -328,12 +338,19 @@ def _recipe_addons(c, info, v, o):
             out.append(dict(name="Daisy", kind="free", parent=g, centres=cs, size=(1.3, 1.3, 1.0), colour="#FFFFFF", material="SmoothPlastic",
                             colours=["#FFFFFF", "#FFF06A"] * 3, note="Rare themed feature: daisy crown"))
     if "halo" in r:
+        # 14 Dec: the ring sits 3 voxels above the creature's highest voxel (islands, crowns and spines included),
+        # centred over the head, with chunkier saturated-gold cubes so it reads against pale skies and pale bodies
         g = r["halo"]
-        if g in info:
-            lo, hi = _vox_bounds(info, g, v, o); cx, cy = (lo[0] + hi[0]) / 2, (lo[1] + hi[1]) / 2
-            rad = max(3.0, min(hi[0] - lo[0], hi[1] - lo[1]) * 0.32); z = hi[2] + 3.0
-            cs = [(cx + rad * math.cos(a), cy + rad * math.sin(a), z) for a in np.linspace(0, 2 * math.pi, 10, endpoint=False)]
-            out.append(dict(name="Halo", kind="free", parent=g, centres=cs, size=(1.3, 1.3, 0.8), colour="#FFF3B0", material="Neon",
+        hg = "Head" if "Head" in info else g
+        if hg in info:
+            lo, hi = _vox_bounds(info, hg, v, o); cx, cy = (lo[0] + hi[0]) / 2, (lo[1] + hi[1]) / 2
+            top = max(float((info[k][1][2] - o[2]) / v) for k in info)
+            bot = min(float((info[k][0][2] - o[2]) / v) for k in info)
+            cs_ = float(np.clip((top - bot) * 0.05, 2.0, 4.0))          # cube size follows the creature's voxel height
+            rad = float(np.clip(min(hi[0] - lo[0], hi[1] - lo[1]) * 0.45, 4.0, 10.0)) + cs_; z = top + 1.0 + cs_
+            # tipped 15 degrees towards the front so it reads as a ring, not a line, from the low pen camera
+            cs = [(cx + rad * math.cos(a), cy + rad * math.sin(a), z + rad * math.sin(a) * 0.27) for a in np.linspace(0, 2 * math.pi, 14, endpoint=False)]
+            out.append(dict(name="Halo", kind="free", parent=hg, centres=cs, size=(cs_, cs_, cs_ * 0.75), colour="#FFD84D", material="Neon",
                             motion="Legendary halo: rotates once per 6 s about the vertical axis, bobs 0.3 studs over 3 s."))
     if "wings" in r:
         g, col = r["wings"]
@@ -383,7 +400,46 @@ def _eye_fix(mesh, img):
         px[y0:y1, x0:x1] = sub
     write_px(img, px)
 
+def _soften_grin(mesh, img, cfg):
+    """14 Dec: friendly faces on the toothy dino and shark templates. Tooth texels (near-white, unsaturated) on the
+    head, jaw, neck and fangs parts take that part's own colour (light end), so the mouth reads as a closed smile;
+    the darkest mouth-interior texels lift to the part's shade so no gaping black maw is left."""
+    rects = part_pixel_rects(mesh); px = read_px(img)
+    for g in ("Head", "Jaw", "Neck", "Fangs", "FangsJaw", "Throat"):
+        if g not in rects:
+            continue
+        ramp = cfg["parts"].get(g, cfg["default"]); light = hex_to_rgb(ramp[2]); base = hex_to_rgb(ramp[0]); shade = hex_to_rgb(ramp[1])
+        for x0, y0, x1, y1 in rects[g]:
+            sub = px[y0:y1, x0:x1]
+            if not sub.size:
+                continue
+            rgb = sub[..., :3]; hsv = rgb_to_hsv(rgb); l = lum(rgb)
+            # tooth faces are whole white rectangles, so no "mostly white = body" guard here (only listed species run this)
+            tooth = (hsv[..., 1] < 0.12) & (l > 0.84) & (sub[..., 3] > 0.5)
+            j = 0.97 + 0.06 * ((np.arange(tooth.size).reshape(tooth.shape) * 7919) % 13) / 13.0
+            sub[..., :3] = np.where(tooth[..., None], np.clip((base * 0.5 + light * 0.5)[None, None, :] * j[..., None], 0, 1), rgb)
+            maw = (l < 0.10) & (sub[..., 3] > 0.5) & ~((rgb[..., 2] > rgb[..., 0] * 1.4) & (rgb[..., 2] > rgb[..., 1] * 1.3))
+            sub[..., :3] = np.where(maw[..., None], shade[None, None, :] * 0.8, sub[..., :3])
+            px[y0:y1, x0:x1] = sub
+    write_px(img, px)
+
 # ---------------------------------------------------------------------------------- Shiny and Gold atlases
+STORM_IDS = set()   # filled below; Storm Shiny goes electric cyan and violet instead of a hue rotation
+
+def shiny_storm_px(px):
+    """Thunderhead Shiny (14 Dec): silver bodies have almost no hue, so a rotation turned them all pink. Low-saturation
+    texels become electric cyan, saturated accents (yellow bolts, teal) become violet; values lift a little."""
+    rgb = px[..., :3]; hsv = rgb_to_hsv(rgb); l = lum(rgb)
+    keep = (px[..., 3] < 0.5) | (l < 0.12) | ((hsv[..., 1] < 0.04) & (l > 0.93))
+    keep |= (rgb[..., 2] > rgb[..., 0] * 1.4) & (hsv[..., 2] < 0.32)
+    h2 = hsv.copy()
+    lowsat = hsv[..., 1] < 0.28
+    h2[..., 0] = np.where(lowsat, 0.515, 0.765)
+    h2[..., 1] = np.where(lowsat, np.clip(0.42 + hsv[..., 1], 0, 0.75), np.clip(hsv[..., 1] * 1.1 + 0.15, 0, 0.9))
+    h2[..., 2] = np.clip(hsv[..., 2] * 1.05, 0, 1)
+    out = px.copy(); out[..., :3] = np.where(keep[..., None], rgb, hsv_to_rgb(h2))
+    return out
+
 def shiny_px(px, hue_shift=0.42, sat_mul=1.15, val_mul=1.06):
     """Hue-rotated palette: navy eyes and white glints stay, everything else rotates hue and lifts a little."""
     rgb = px[..., :3]; hsv = rgb_to_hsv(rgb)
@@ -461,14 +517,27 @@ def build4(cid, quick=True):
                     lo = np.min([(info[g][0] - o) / v for g in gs_], 0); hi = np.max([(info[g][1] - o) / v for g in gs_], 0)
                     rr = max(1.2, float(np.min(hi - lo)) * 0.12)
                     p["fn"] = blobs(speckles(((lo[0], hi[0]), (lo[1], hi[1]), (lo[2], hi[2])), 26, rr, hash(cid) % 1000))
+        if c.get("soften"):
+            # friendly faces (14 Dec): the pack's teeth are protruding voxels, recoloured to the ramp's light end they
+            # still read as fangs. Paint the jaw and the lower-front band of the head flat in the part colour (as Gustfin
+            # and Lanternfin did), so the mouth reads as a closed smile line.
+            for g in ("Jaw", "Fangs", "FangsJaw"):
+                if g in info:
+                    pats.append(flatten([g], cfg["parts"].get(g, cfg["default"]), contrast=6.0))
+            if "Head" in info:
+                lo_, hi_ = _vox_bounds(info, "Head", v, o)
+                zc = lo_[2] + (hi_[2] - lo_[2]) * 0.42; yc = lo_[1] + (hi_[1] - lo_[1]) * 0.45
+                pats.append(region(["Head"], (lambda P, zc=zc, yc=yc: (P[:, 2] < zc) & (P[:, 1] < yc)), cfg["parts"].get("Head", cfg["default"]), 6.0))
         pats = [p for p in pats if p["groups"] and p["fn"] is not None]
         img = recolour_with_pattern(mesh, cfg["parts"], cfg["default"], cfg["accent"], cfg["contrast"], pats, cfg["dark_groups"], cfg["glint_groups"], cfg["white_ok"])
         if c["eyes"]:
             _eye_fix(mesh, img)
+        if c.get("soften"):
+            _soften_grin(mesh, img, cfg)
         img.name = cid + "_Base"
         base_px = read_px(img).copy()
         img.filepath_raw = out + "/" + cid + "_Base.png"; img.file_format = "PNG"; img.save()
-        save_px(shiny_px(base_px), out + "/" + cid + "_Shiny.png", cid + "_ShinyTmp")
+        save_px((shiny_storm_px if c["island"] == "Storm" else shiny_px)(base_px), out + "/" + cid + "_Shiny.png", cid + "_ShinyTmp")
         save_px(gold_px(base_px), out + "/" + cid + "_Gold.png", cid + "_GoldTmp")
         arm.data.pose_position = "REST"
         jparts = []; extra = []
@@ -616,18 +685,18 @@ PACK4.update({"Bunny": ("Wild Lands", "Sunny Meadow", 3.22, 2.0), "Fox": ("Wild 
               "ShadowPanther": ("Wild Lands", "Misty Jungle", 5.99, 1.71), "Stag": ("Wild Lands", "Sunny Meadow", 5.12, 1.6)})
 # live pet id -> (pack template, atlas under creatures/ours, tier-2 recipe, tier-3 recipe)
 FUSE = {
-    "PuffBun": ("Bunny", "PuffBun/PuffBun_Base.png", {"crown": ("Head", "#FFD166"), "trim": [("EarL", 2, 1, "#FFE06A"), ("EarR", 2, 1, "#FFE06A")]},
-                {"crown": ("Head", "#FFD166"), "wings": ("Body", "#E3EEFB"), "halo": "Head", "aura": "meadow"}),
-    "Emberbrush": ("Fox", "Emberbrush/v2/Emberbrush_Base.png", {"crown": ("Head", "#FFAA00"), "shards": ("Body", "#FF8A1E")},
-                   {"crown": ("Head", "#FFAA00"), "wings": ("Body", "#FFC08A"), "halo": "Head", "aura": "meadow"}),
-    "Glintpip": ("Penguin", "Glintpip/Glintpip_Base.png", {"crown": ("Head", "#7FE6FF"), "shards": ("Body", "#BFF6FF")},
-                 {"crown": ("Head", "#7FE6FF"), "wings": ("Body", "#D8F4FF"), "halo": "Head", "aura": "crystal"}),
-    "Sugarflick": ("FennecFox", "Sugarflick/Sugarflick_Base.png", {"crown": ("Head", "#FFF3A0"), "shards": ("Body", "#FF8FC7")},
-                   {"crown": ("Head", "#FFF3A0"), "wings": ("Body", "#FFC6D9"), "halo": "Head", "aura": "candy"}),
-    "Thunderpaw": ("ShadowPanther", "Thunderpaw/v2/Thunderpaw_Base.png", {"crown": ("Head", "#FFE14D"), "shards": ("Body", "#FFE14D")},
-                   {"crown": ("Head", "#FFE14D"), "wings": ("Body", "#E6ECF5"), "halo": "Head", "aura": "storm"}),
-    "Glimmerhorn": ("Stag", "Glimmerhorn/Glimmerhorn_Base.png", {"crown": ("Head", "#FFF1A0"), "shards": ("Body", "#FFE06A")},
-                    {"crown": ("Head", "#FFF1A0"), "wings": ("Body", "#FFF6D8"), "halo": "Head", "aura": "meadow"}),
+    "PuffBun": ("Bunny", "PuffBun/PuffBun_Base.png", {"crown": ("Head", "#FFD166", 2.2), "trim": [("EarL", 2, 1, "#FFE06A"), ("EarR", 2, 1, "#FFE06A")]},
+                {"crown": ("Head", "#FFD166", 2.2), "wings": ("Body", "#E3EEFB"), "halo": "Head", "aura": "meadow"}),
+    "Emberbrush": ("Fox", "Emberbrush/v2/Emberbrush_Base.png", {"crown": ("Head", "#FFAA00", 2.2), "shards": ("Body", "#FF8A1E")},
+                   {"crown": ("Head", "#FFAA00", 2.2), "wings": ("Body", "#FFC08A"), "halo": "Head", "aura": "meadow"}),
+    "Glintpip": ("Penguin", "Glintpip/Glintpip_Base.png", {"crown": ("Head", "#7FE6FF", 2.2), "shards": ("Body", "#BFF6FF")},
+                 {"crown": ("Head", "#7FE6FF", 2.2), "wings": ("Body", "#D8F4FF"), "halo": "Head", "aura": "crystal"}),
+    "Sugarflick": ("FennecFox", "Sugarflick/Sugarflick_Base.png", {"crown": ("Head", "#FFF3A0", 2.2), "shards": ("Body", "#FF8FC7")},
+                   {"crown": ("Head", "#FFF3A0", 2.2), "wings": ("Body", "#FFC6D9"), "halo": "Head", "aura": "candy"}),
+    "Thunderpaw": ("ShadowPanther", "Thunderpaw/v2/Thunderpaw_Base.png", {"crown": ("Head", "#FFE14D", 2.2), "shards": ("Body", "#FFE14D")},
+                   {"crown": ("Head", "#FFE14D", 2.2), "wings": ("Body", "#E6ECF5"), "halo": "Head", "aura": "storm"}),
+    "Glimmerhorn": ("Stag", "Glimmerhorn/Glimmerhorn_Base.png", {"crown": ("Head", "#FFF1A0", 2.2), "shards": ("Body", "#FFE06A")},
+                    {"crown": ("Head", "#FFF1A0", 2.2), "wings": ("Body", "#FFF6D8"), "halo": "Head", "aura": "meadow"}),
 }
 FUSE_SCALE = {2: 1.15, 3: 1.3}
 

@@ -51,6 +51,179 @@
     "storm_eb": null
   },
   "assets": {
+    "B_BridgeGrand_32_A": {
+      "category": "prop",
+      "group": "structures",
+      "tier": "S",
+      "tags": [
+        "bridge",
+        "deck"
+      ],
+      "solid": false,
+      "island": "meadow",
+      "texture": "unique",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": {
+        "meadow": null,
+        "hub": null
+      },
+      "variants": [
+        "meadow",
+        "hub"
+      ],
+      "voxelSize": 0.5,
+      "voxels": [
+        64,
+        32,
+        48
+      ],
+      "sizeStuds": [
+        32.0,
+        15.5,
+        24.0
+      ],
+      "footprintStuds": [
+        32.0,
+        16.0,
+        24.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -7.75,
+        -0.0
+      ],
+      "groundY": 10.0,
+      "tris": 1796,
+      "parts": [
+        {
+          "name": "B_BridgeGrand_32_A",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            32.0,
+            15.5,
+            24.0
+          ],
+          "centre": [
+            0.0,
+            7.75,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": {
+        "deckTopStuds": 10,
+        "lengthStuds": 32,
+        "widthStuds": 24,
+        "walkStuds": 20,
+        "joint": "x faces, half pier and half post"
+      },
+      "glb": "assets/kit/meshes/B_BridgeGrand_32_A.glb"
+    },
+    "B_BridgeGrand_End_A": {
+      "category": "prop",
+      "group": "structures",
+      "tier": "S",
+      "tags": [
+        "bridge",
+        "deck"
+      ],
+      "solid": false,
+      "island": "meadow",
+      "texture": "unique",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": {
+        "meadow": null,
+        "hub": null
+      },
+      "variants": [
+        "meadow",
+        "hub"
+      ],
+      "voxelSize": 0.5,
+      "voxels": [
+        32,
+        46,
+        48
+      ],
+      "sizeStuds": [
+        16.0,
+        22.0,
+        24.0
+      ],
+      "footprintStuds": [
+        16.0,
+        23.0,
+        24.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -11.0,
+        -0.0
+      ],
+      "groundY": 10.0,
+      "tris": 1566,
+      "parts": [
+        {
+          "name": "B_BridgeGrand_End_A",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            16.0,
+            22.0,
+            24.0
+          ],
+          "centre": [
+            0.0,
+            11.0,
+            0.0
+          ],
+          "meshId": null
+        },
+        {
+          "name": "B_BridgeGrand_End_A_Glow",
+          "material": "Neon",
+          "textured": false,
+          "role": "glow",
+          "transparency": 0.0,
+          "colour": {
+            "meadow": "#FFE9A0",
+            "hub": "#FFE9A0"
+          },
+          "size": [
+            1.0,
+            1.0,
+            21.0
+          ],
+          "centre": [
+            -6.0,
+            20.5,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": {
+        "deckTopStuds": 10,
+        "mouthStuds": 16,
+        "landFace": "-X",
+        "jointFace": "+X"
+      },
+      "glb": "assets/kit/meshes/B_BridgeGrand_End_A.glb"
+    },
     "B_Bridge_16_A": {
       "category": "prop",
       "group": "structures",
@@ -331,13 +504,11 @@
       "stale": false,
       "textures": {
         "meadow": "123461695460893",
-        "candy": null,
-        "hub": "119075362150848"
+        "candy": null
       },
       "variants": [
         "meadow",
-        "candy",
-        "hub"
+        "candy"
       ],
       "voxelSize": 0.5,
       "voxels": [
@@ -390,8 +561,7 @@
           "transparency": 0.0,
           "colour": {
             "meadow": "#FFE9A0",
-            "candy": "#8FF0D0",
-            "hub": "#FFE9A0"
+            "candy": "#8FF0D0"
           },
           "size": [
             1.0,
@@ -28479,6 +28649,98 @@
       "sockets": null,
       "glb": "assets/kit/meshes/C_WaferBlock_C.glb"
     },
+    "C_WaferBridge_32_A": {
+      "category": "prop",
+      "group": "candy",
+      "tier": "S",
+      "tags": [
+        "candy",
+        "bridge",
+        "deck"
+      ],
+      "solid": false,
+      "island": "candy",
+      "texture": "unique",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": {
+        "candy_a": null,
+        "candy_ab": null,
+        "candy_b": null,
+        "candy_bb": null,
+        "candy_c": null,
+        "candy_cb": null,
+        "candy_d": null,
+        "candy_db": null,
+        "candy_e": null,
+        "candy_eb": null
+      },
+      "variants": [
+        "candy_a",
+        "candy_ab",
+        "candy_b",
+        "candy_bb",
+        "candy_c",
+        "candy_cb",
+        "candy_d",
+        "candy_db",
+        "candy_e",
+        "candy_eb"
+      ],
+      "voxelSize": 0.5,
+      "voxels": [
+        64,
+        20,
+        30
+      ],
+      "sizeStuds": [
+        32.0,
+        9.5,
+        15.0
+      ],
+      "footprintStuds": [
+        32.0,
+        10.0,
+        15.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -5.25,
+        -0.0
+      ],
+      "groundY": 5.0,
+      "tris": 1016,
+      "parts": [
+        {
+          "name": "C_WaferBridge_32_A",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            32.0,
+            9.5,
+            15.0
+          ],
+          "centre": [
+            0.0,
+            5.25,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": {
+        "deckTopStuds": 5,
+        "lengthStuds": 32,
+        "widthStuds": 15,
+        "walkStuds": 12
+      },
+      "glb": "assets/kit/meshes/C_WaferBridge_32_A.glb"
+    },
     "C_WaferCap_A": {
       "category": "tile",
       "group": "candy",
@@ -38652,22 +38914,21 @@
       "tags": [
         "decor",
         "bridge",
-        "walkable",
-        "solid"
+        "deck"
       ],
-      "solid": true,
+      "solid": false,
       "island": "any",
       "texture": "unique",
-      "modelAssetId": "107128997125519",
-      "meshId": "130307149703191",
-      "stale": false,
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": true,
       "textures": {
-        "meadow_a": "98400214899840",
+        "meadow_a": null,
         "candy_a": null,
         "crystal_a": null,
         "storm_a": null,
         "hub": null,
-        "meadow_ab": "127509733944980"
+        "meadow_ab": null
       },
       "variants": [
         "meadow_a",
@@ -38679,27 +38940,27 @@
       ],
       "voxelSize": 0.5,
       "voxels": [
+        32,
         16,
-        14,
-        32
+        28
       ],
       "sizeStuds": [
-        8.0,
+        16.0,
         6.0,
-        16.0
+        14.0
       ],
       "footprintStuds": [
+        16.0,
         8.0,
-        7.0,
-        16.0
+        14.0
       ],
       "pivotOffset": [
         -0.0,
         -3.0,
         -0.0
       ],
-      "groundY": 1.5,
-      "tris": 356,
+      "groundY": 2.0,
+      "tris": 476,
       "parts": [
         {
           "name": "D_FootBridge_A",
@@ -38709,33 +38970,25 @@
           "transparency": 0.0,
           "colour": null,
           "size": [
-            8.0,
+            16.0,
             6.0,
-            16.0
+            14.0
           ],
           "centre": [
             0.0,
             3.0,
             0.0
           ],
-          "meshId": "130307149703191"
+          "meshId": null
         }
       ],
-      "collision": [
-        {
-          "c": [
-            0.0,
-            0.75,
-            0.0
-          ],
-          "s": [
-            8.0,
-            1.5,
-            16.0
-          ]
-        }
-      ],
-      "sockets": null,
+      "collision": [],
+      "sockets": {
+        "deckTopStuds": 2,
+        "lengthStuds": 16,
+        "widthStuds": 14,
+        "walkStuds": 12
+      },
       "glb": "assets/kit/meshes/D_FootBridge_A.glb"
     },
     "D_FootBridge_B": {
@@ -38745,22 +38998,21 @@
       "tags": [
         "decor",
         "bridge",
-        "walkable",
-        "solid"
+        "deck"
       ],
-      "solid": true,
+      "solid": false,
       "island": "any",
       "texture": "unique",
-      "modelAssetId": "74831870821396",
-      "meshId": "127013591837791",
-      "stale": false,
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": true,
       "textures": {
-        "meadow_a": "117983958019044",
+        "meadow_a": null,
         "candy_a": null,
         "crystal_a": null,
         "storm_a": null,
         "hub": null,
-        "meadow_db": "103517243256718"
+        "meadow_db": null
       },
       "variants": [
         "meadow_a",
@@ -38772,27 +39024,27 @@
       ],
       "voxelSize": 0.5,
       "voxels": [
+        32,
         16,
-        14,
-        32
+        28
       ],
       "sizeStuds": [
-        8.0,
-        3.5,
-        16.0
+        16.0,
+        5.0,
+        14.0
       ],
       "footprintStuds": [
+        16.0,
         8.0,
-        7.0,
-        16.0
+        14.0
       ],
       "pivotOffset": [
         -0.0,
-        -2.25,
+        -2.5,
         -0.0
       ],
-      "groundY": 1.5,
-      "tris": 162,
+      "groundY": 2.0,
+      "tris": 284,
       "parts": [
         {
           "name": "D_FootBridge_B",
@@ -38802,33 +39054,25 @@
           "transparency": 0.0,
           "colour": null,
           "size": [
-            8.0,
-            3.5,
-            16.0
+            16.0,
+            5.0,
+            14.0
           ],
           "centre": [
             0.0,
-            2.25,
+            2.5,
             0.0
           ],
-          "meshId": "127013591837791"
+          "meshId": null
         }
       ],
-      "collision": [
-        {
-          "c": [
-            0.0,
-            0.75,
-            0.0
-          ],
-          "s": [
-            8.0,
-            1.5,
-            16.0
-          ]
-        }
-      ],
-      "sockets": null,
+      "collision": [],
+      "sockets": {
+        "deckTopStuds": 2,
+        "lengthStuds": 16,
+        "widthStuds": 14,
+        "walkStuds": 12
+      },
       "glb": "assets/kit/meshes/D_FootBridge_B.glb"
     },
     "D_FootBridge_C": {
@@ -38838,10 +39082,9 @@
       "tags": [
         "decor",
         "bridge",
-        "walkable",
-        "solid"
+        "deck"
       ],
-      "solid": true,
+      "solid": false,
       "island": "any",
       "texture": "unique",
       "modelAssetId": null,
@@ -38863,27 +39106,27 @@
       ],
       "voxelSize": 0.5,
       "voxels": [
+        32,
         16,
-        14,
-        32
+        28
       ],
       "sizeStuds": [
+        16.0,
         8.0,
-        7.0,
-        16.0
+        14.0
       ],
       "footprintStuds": [
+        16.0,
         8.0,
-        7.0,
-        16.0
+        14.0
       ],
       "pivotOffset": [
         -0.0,
-        -3.5,
+        -4.0,
         -0.0
       ],
-      "groundY": 1.5,
-      "tris": 340,
+      "groundY": 2.0,
+      "tris": 604,
       "parts": [
         {
           "name": "D_FootBridge_C",
@@ -38893,13 +39136,13 @@
           "transparency": 0.0,
           "colour": null,
           "size": [
+            16.0,
             8.0,
-            6.5,
-            16.0
+            14.0
           ],
           "centre": [
             0.0,
-            3.25,
+            4.0,
             0.0
           ],
           "meshId": null
@@ -38918,33 +39161,25 @@
             "hub": "#FFE9A0"
           },
           "size": [
-            7.0,
-            0.5,
-            13.5
+            16.0,
+            1.0,
+            14.0
           ],
           "centre": [
             0.0,
-            6.75,
-            -0.25
+            7.0,
+            0.0
           ],
           "meshId": null
         }
       ],
-      "collision": [
-        {
-          "c": [
-            0.0,
-            0.75,
-            0.0
-          ],
-          "s": [
-            8.0,
-            1.5,
-            16.0
-          ]
-        }
-      ],
-      "sockets": null,
+      "collision": [],
+      "sockets": {
+        "deckTopStuds": 2,
+        "lengthStuds": 16,
+        "widthStuds": 14,
+        "walkStuds": 12
+      },
       "glb": "assets/kit/meshes/D_FootBridge_C.glb"
     },
     "D_Fountain_A": {
@@ -56351,7 +56586,7 @@
         -320.125
       ],
       "groundY": null,
-      "tris": 17372,
+      "tris": 17354,
       "parts": [
         {
           "name": "FarLod_Candy",
@@ -56418,7 +56653,7 @@
         -320.125
       ],
       "groundY": null,
-      "tris": 17244,
+      "tris": 17268,
       "parts": [
         {
           "name": "FarLod_Crystal",
@@ -56485,7 +56720,7 @@
         -320.125
       ],
       "groundY": null,
-      "tris": 17106,
+      "tris": 17108,
       "parts": [
         {
           "name": "FarLod_Meadow",
@@ -58312,18 +58547,14 @@
         "candy": null,
         "crystal": null,
         "storm": null,
-        "candy_a": "107566353119865",
-        "hub": "78364396759864",
-        "meadow_a": "76959881248098"
+        "candy_a": "107566353119865"
       },
       "variants": [
         "meadow",
         "candy",
         "crystal",
         "storm",
-        "candy_a",
-        "hub",
-        "meadow_a"
+        "candy_a"
       ],
       "voxelSize": 0.5,
       "voxels": [
@@ -59017,6 +59248,208 @@
       ],
       "sockets": null,
       "glb": "assets/kit/meshes/H_Fountain_A.glb"
+    },
+    "H_FusionForge_A": {
+      "category": "prop",
+      "group": "hub",
+      "tier": "S",
+      "tags": [
+        "forge",
+        "hub",
+        "solid"
+      ],
+      "solid": true,
+      "island": "hub",
+      "texture": "unique",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": {
+        "hub": null
+      },
+      "variants": [
+        "hub"
+      ],
+      "voxelSize": 0.5,
+      "voxels": [
+        24,
+        30,
+        20
+      ],
+      "sizeStuds": [
+        12.0,
+        14.0,
+        10.0
+      ],
+      "footprintStuds": [
+        12.0,
+        15.0,
+        10.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -7.0,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 694,
+      "parts": [
+        {
+          "name": "H_FusionForge_A",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            12.0,
+            14.0,
+            10.0
+          ],
+          "centre": [
+            0.0,
+            7.0,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [
+        {
+          "c": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "s": [
+            12.0,
+            2.0,
+            10.0
+          ]
+        },
+        {
+          "c": [
+            0.0,
+            3.0,
+            -2.0
+          ],
+          "s": [
+            12.0,
+            2.0,
+            2.0
+          ]
+        },
+        {
+          "c": [
+            -1.0,
+            3.0,
+            0.0
+          ],
+          "s": [
+            10.0,
+            2.0,
+            2.0
+          ]
+        },
+        {
+          "c": [
+            -3.0,
+            3.0,
+            -4.0
+          ],
+          "s": [
+            2.0,
+            2.0,
+            2.0
+          ]
+        },
+        {
+          "c": [
+            0.0,
+            3.0,
+            2.0
+          ],
+          "s": [
+            8.0,
+            2.0,
+            2.0
+          ]
+        },
+        {
+          "c": [
+            0.0,
+            3.0,
+            4.0
+          ],
+          "s": [
+            4.0,
+            2.0,
+            2.0
+          ]
+        },
+        {
+          "c": [
+            3.0,
+            3.0,
+            -4.0
+          ],
+          "s": [
+            2.0,
+            2.0,
+            2.0
+          ]
+        },
+        {
+          "c": [
+            0.0,
+            5.0,
+            0.0
+          ],
+          "s": [
+            8.0,
+            2.0,
+            2.0
+          ]
+        },
+        {
+          "c": [
+            0.0,
+            5.0,
+            -2.0
+          ],
+          "s": [
+            4.0,
+            2.0,
+            2.0
+          ]
+        },
+        {
+          "c": [
+            0.0,
+            5.0,
+            2.0
+          ],
+          "s": [
+            4.0,
+            2.0,
+            2.0
+          ]
+        },
+        {
+          "c": [
+            0.0,
+            13.0,
+            0.0
+          ],
+          "s": [
+            4.0,
+            2.0,
+            2.0
+          ]
+        }
+      ],
+      "sockets": null,
+      "glb": "assets/kit/meshes/H_FusionForge_A.glb"
     },
     "H_House_A": {
       "category": "building",
@@ -61362,6 +61795,163 @@
         "glowParts": "H_Portal_<Island>_Glow: tiny studs and gem; dim or recolour when locked"
       },
       "glb": "assets/kit/meshes/H_Portal_Storm.glb"
+    },
+    "H_SkillShrine_A": {
+      "category": "prop",
+      "group": "hub",
+      "tier": "S",
+      "tags": [
+        "shrine",
+        "hub",
+        "solid"
+      ],
+      "solid": true,
+      "island": "meadow",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "meadow",
+        "candy",
+        "crystal",
+        "storm",
+        "hub"
+      ],
+      "voxelSize": 0.5,
+      "voxels": [
+        24,
+        56,
+        24
+      ],
+      "sizeStuds": [
+        12.0,
+        27.5,
+        12.0
+      ],
+      "footprintStuds": [
+        12.0,
+        28.0,
+        12.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -13.75,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 2064,
+      "parts": [
+        {
+          "name": "H_SkillShrine_A",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            12.0,
+            27.5,
+            12.0
+          ],
+          "centre": [
+            0.0,
+            13.75,
+            0.0
+          ],
+          "meshId": null
+        },
+        {
+          "name": "H_SkillShrine_A_Glow",
+          "material": "Neon",
+          "textured": false,
+          "role": "glow",
+          "transparency": 0.0,
+          "colour": {
+            "meadow": "#FFE9A0",
+            "candy": "#8FF0D0",
+            "crystal": "#9AD8FF",
+            "storm": "#3FE0D0",
+            "hub": "#FFE9A0"
+          },
+          "size": [
+            8.5,
+            22.5,
+            8.5
+          ],
+          "centre": [
+            -0.25,
+            12.25,
+            -0.25
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [
+        {
+          "c": [
+            0.0,
+            2.0,
+            0.0
+          ],
+          "s": [
+            12.0,
+            4.0,
+            4.0
+          ]
+        },
+        {
+          "c": [
+            0.0,
+            2.0,
+            -4.0
+          ],
+          "s": [
+            4.0,
+            4.0,
+            4.0
+          ]
+        },
+        {
+          "c": [
+            0.0,
+            2.0,
+            4.0
+          ],
+          "s": [
+            4.0,
+            4.0,
+            4.0
+          ]
+        },
+        {
+          "c": [
+            0.0,
+            8.0,
+            0.0
+          ],
+          "s": [
+            4.0,
+            8.0,
+            4.0
+          ]
+        },
+        {
+          "c": [
+            0.0,
+            20.0,
+            0.0
+          ],
+          "s": [
+            4.0,
+            8.0,
+            4.0
+          ]
+        }
+      ],
+      "sockets": null,
+      "glb": "assets/kit/meshes/H_SkillShrine_A.glb"
     },
     "K_Cloud_L_A": {
       "category": "prop",
@@ -135831,17 +136421,13 @@
         "meadow": "110126368007233",
         "candy": null,
         "crystal": null,
-        "storm": null,
-        "candy_eb": "111320555983799",
-        "hub": "79510275112178"
+        "storm": null
       },
       "variants": [
         "meadow",
         "candy",
         "crystal",
-        "storm",
-        "candy_eb",
-        "hub"
+        "storm"
       ],
       "voxelSize": 0.5,
       "voxels": [
@@ -197787,6 +198373,98 @@
       ],
       "sockets": null,
       "glb": "assets/kit/meshes/X_GlacierStep_B.glb"
+    },
+    "X_GlassBridge_32_A": {
+      "category": "prop",
+      "group": "crystal",
+      "tier": "S",
+      "tags": [
+        "crystal",
+        "bridge",
+        "deck"
+      ],
+      "solid": false,
+      "island": "crystal",
+      "texture": "unique",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": {
+        "crystal_a": null,
+        "crystal_ab": null,
+        "crystal_b": null,
+        "crystal_bb": null,
+        "crystal_c": null,
+        "crystal_cb": null,
+        "crystal_d": null,
+        "crystal_db": null,
+        "crystal_e": null,
+        "crystal_eb": null
+      },
+      "variants": [
+        "crystal_a",
+        "crystal_ab",
+        "crystal_b",
+        "crystal_bb",
+        "crystal_c",
+        "crystal_cb",
+        "crystal_d",
+        "crystal_db",
+        "crystal_e",
+        "crystal_eb"
+      ],
+      "voxelSize": 0.5,
+      "voxels": [
+        64,
+        24,
+        30
+      ],
+      "sizeStuds": [
+        32.0,
+        10.5,
+        15.0
+      ],
+      "footprintStuds": [
+        32.0,
+        12.0,
+        15.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -5.75,
+        -0.0
+      ],
+      "groundY": 5.0,
+      "tris": 606,
+      "parts": [
+        {
+          "name": "X_GlassBridge_32_A",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            32.0,
+            10.5,
+            15.0
+          ],
+          "centre": [
+            0.0,
+            5.75,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": {
+        "deckTopStuds": 5,
+        "lengthStuds": 32,
+        "widthStuds": 15,
+        "walkStuds": 12
+      },
+      "glb": "assets/kit/meshes/X_GlassBridge_32_A.glb"
     },
     "X_GlassTree_L_A": {
       "category": "foliage",

@@ -262,7 +262,6 @@
     "Idle",
     "Walk",
     "Run",
-    "Eat",
     "Celebrate",
     "Spawn"
    ],
@@ -274,7 +273,15 @@
     "atlasBase": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/original/Puffling/Puffling_Base.png",
     "atlasShiny": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/original/Puffling/Puffling_Shiny.png",
     "atlasGold": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/original/Puffling/Puffling_Gold.png",
-    "addonsJson": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/original/Puffling/Puffling_roblox.json"
+    "addonsJson": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/original/Puffling/Puffling_roblox.json",
+    "anims": {
+     "Idle": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/original/Puffling/anims/Puffling_Idle.fbx",
+     "Walk": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/original/Puffling/anims/Puffling_Walk.fbx",
+     "Run": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/original/Puffling/anims/Puffling_Run.fbx",
+     "Celebrate": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/original/Puffling/anims/Puffling_Celebrate.fbx",
+     "Spawn": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/original/Puffling/anims/Puffling_Spawn.fbx"
+    },
+    "animsMeta": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/original/Puffling/anims/clips.json"
    },
    "route": "fbx"
   },
@@ -407,7 +414,6 @@
     "Idle",
     "Walk",
     "Run",
-    "Eat",
     "Celebrate",
     "Spawn"
    ],
@@ -419,7 +425,15 @@
     "atlasBase": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/original/Puffram/Puffram_Base.png",
     "atlasShiny": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/original/Puffram/Puffram_Shiny.png",
     "atlasGold": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/original/Puffram/Puffram_Gold.png",
-    "addonsJson": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/original/Puffram/Puffram_roblox.json"
+    "addonsJson": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/original/Puffram/Puffram_roblox.json",
+    "anims": {
+     "Idle": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/original/Puffram/anims/Puffram_Idle.fbx",
+     "Walk": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/original/Puffram/anims/Puffram_Walk.fbx",
+     "Run": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/original/Puffram/anims/Puffram_Run.fbx",
+     "Celebrate": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/original/Puffram/anims/Puffram_Celebrate.fbx",
+     "Spawn": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/original/Puffram/anims/Puffram_Spawn.fbx"
+    },
+    "animsMeta": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/original/Puffram/anims/clips.json"
    },
    "route": "fbx"
   },
@@ -522,7 +536,6 @@
     "Idle",
     "Walk",
     "Run",
-    "Eat",
     "Celebrate",
     "Spawn"
    ],
@@ -534,7 +547,15 @@
     "atlasBase": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/original/Gummiboo/Gummiboo_Base.png",
     "atlasShiny": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/original/Gummiboo/Gummiboo_Shiny.png",
     "atlasGold": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/original/Gummiboo/Gummiboo_Gold.png",
-    "addonsJson": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/original/Gummiboo/Gummiboo_roblox.json"
+    "addonsJson": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/original/Gummiboo/Gummiboo_roblox.json",
+    "anims": {
+     "Idle": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/original/Gummiboo/anims/Gummiboo_Idle.fbx",
+     "Walk": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/original/Gummiboo/anims/Gummiboo_Walk.fbx",
+     "Run": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/original/Gummiboo/anims/Gummiboo_Run.fbx",
+     "Celebrate": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/original/Gummiboo/anims/Gummiboo_Celebrate.fbx",
+     "Spawn": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/original/Gummiboo/anims/Gummiboo_Spawn.fbx"
+    },
+    "animsMeta": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/original/Gummiboo/anims/clips.json"
    },
    "route": "fbx"
   },
@@ -726,7 +747,6 @@
     "Idle",
     "Walk",
     "Run",
-    "Eat",
     "Celebrate",
     "Spawn"
    ],
@@ -738,7 +758,15 @@
     "atlasBase": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/original/Gummigrizz/Gummigrizz_Base.png",
     "atlasShiny": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/original/Gummigrizz/Gummigrizz_Shiny.png",
     "atlasGold": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/original/Gummigrizz/Gummigrizz_Gold.png",
-    "addonsJson": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/original/Gummigrizz/Gummigrizz_roblox.json"
+    "addonsJson": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/original/Gummigrizz/Gummigrizz_roblox.json",
+    "anims": {
+     "Idle": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/original/Gummigrizz/anims/Gummigrizz_Idle.fbx",
+     "Walk": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/original/Gummigrizz/anims/Gummigrizz_Walk.fbx",
+     "Run": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/original/Gummigrizz/anims/Gummigrizz_Run.fbx",
+     "Celebrate": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/original/Gummigrizz/anims/Gummigrizz_Celebrate.fbx",
+     "Spawn": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/original/Gummigrizz/anims/Gummigrizz_Spawn.fbx"
+    },
+    "animsMeta": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/original/Gummigrizz/anims/clips.json"
    },
    "route": "fbx"
   },
@@ -812,7 +840,6 @@
     "Idle",
     "Walk",
     "Run",
-    "Eat",
     "Celebrate",
     "Spawn"
    ],
@@ -824,7 +851,15 @@
     "atlasBase": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/original/Facetkit/Facetkit_Base.png",
     "atlasShiny": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/original/Facetkit/Facetkit_Shiny.png",
     "atlasGold": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/original/Facetkit/Facetkit_Gold.png",
-    "addonsJson": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/original/Facetkit/Facetkit_roblox.json"
+    "addonsJson": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/original/Facetkit/Facetkit_roblox.json",
+    "anims": {
+     "Idle": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/original/Facetkit/anims/Facetkit_Idle.fbx",
+     "Walk": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/original/Facetkit/anims/Facetkit_Walk.fbx",
+     "Run": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/original/Facetkit/anims/Facetkit_Run.fbx",
+     "Celebrate": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/original/Facetkit/anims/Facetkit_Celebrate.fbx",
+     "Spawn": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/original/Facetkit/anims/Facetkit_Spawn.fbx"
+    },
+    "animsMeta": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/original/Facetkit/anims/clips.json"
    },
    "route": "fbx"
   },
@@ -1074,7 +1109,6 @@
     "Idle",
     "Walk",
     "Run",
-    "Eat",
     "Celebrate",
     "Spawn"
    ],
@@ -1086,7 +1120,15 @@
     "atlasBase": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/original/Facetfox/Facetfox_Base.png",
     "atlasShiny": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/original/Facetfox/Facetfox_Shiny.png",
     "atlasGold": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/original/Facetfox/Facetfox_Gold.png",
-    "addonsJson": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/original/Facetfox/Facetfox_roblox.json"
+    "addonsJson": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/original/Facetfox/Facetfox_roblox.json",
+    "anims": {
+     "Idle": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/original/Facetfox/anims/Facetfox_Idle.fbx",
+     "Walk": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/original/Facetfox/anims/Facetfox_Walk.fbx",
+     "Run": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/original/Facetfox/anims/Facetfox_Run.fbx",
+     "Celebrate": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/original/Facetfox/anims/Facetfox_Celebrate.fbx",
+     "Spawn": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/original/Facetfox/anims/Facetfox_Spawn.fbx"
+    },
+    "animsMeta": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/original/Facetfox/anims/clips.json"
    },
    "route": "fbx"
   },
@@ -1102,7 +1144,6 @@
     "Idle",
     "Walk",
     "Run",
-    "Eat",
     "Celebrate",
     "Spawn"
    ],
@@ -1114,7 +1155,15 @@
     "atlasBase": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/original/Boltcub/Boltcub_Base.png",
     "atlasShiny": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/original/Boltcub/Boltcub_Shiny.png",
     "atlasGold": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/original/Boltcub/Boltcub_Gold.png",
-    "addonsJson": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/original/Boltcub/Boltcub_roblox.json"
+    "addonsJson": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/original/Boltcub/Boltcub_roblox.json",
+    "anims": {
+     "Idle": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/original/Boltcub/anims/Boltcub_Idle.fbx",
+     "Walk": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/original/Boltcub/anims/Boltcub_Walk.fbx",
+     "Run": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/original/Boltcub/anims/Boltcub_Run.fbx",
+     "Celebrate": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/original/Boltcub/anims/Boltcub_Celebrate.fbx",
+     "Spawn": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/original/Boltcub/anims/Boltcub_Spawn.fbx"
+    },
+    "animsMeta": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/original/Boltcub/anims/clips.json"
    },
    "route": "fbx"
   },
@@ -1424,7 +1473,6 @@
     "Idle",
     "Walk",
     "Run",
-    "Eat",
     "Celebrate",
     "Spawn"
    ],
@@ -1436,7 +1484,15 @@
     "atlasBase": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/original/Boltking/Boltking_Base.png",
     "atlasShiny": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/original/Boltking/Boltking_Shiny.png",
     "atlasGold": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/original/Boltking/Boltking_Gold.png",
-    "addonsJson": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/original/Boltking/Boltking_roblox.json"
+    "addonsJson": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/original/Boltking/Boltking_roblox.json",
+    "anims": {
+     "Idle": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/original/Boltking/anims/Boltking_Idle.fbx",
+     "Walk": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/original/Boltking/anims/Boltking_Walk.fbx",
+     "Run": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/original/Boltking/anims/Boltking_Run.fbx",
+     "Celebrate": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/original/Boltking/anims/Boltking_Celebrate.fbx",
+     "Spawn": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/original/Boltking/anims/Boltking_Spawn.fbx"
+    },
+    "animsMeta": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/original/Boltking/anims/clips.json"
    },
    "route": "fbx"
   },
@@ -1579,5 +1635,6 @@
    "aura": true,
    "addonsJson": "/Users/cam77/Documents/Roblox/SplatAndTame/assets/creatures/pass4/fuse/ThunderpawT3_roblox.json"
   }
- ]
+ ],
+ "pass4b": "14 Dec: originals got per-clip animation FBX (anims/), halos re-placed (Gumdragon, Gemwing, Islandback, Stormsail, Tempestacle), friendly mouths on 7 toothy templates, Storm Shiny now electric cyan with violet accents (pass-4 Storm pets, Boltcub, Boltking, 8 live Storm species), bigger fuse crowns, stronger Puffram horns and Boltking mane, Puddlepaw deepened. Re-upload list: pass4b_reupload.json."
 }

@@ -117,6 +117,74 @@ function PetAttack.nearest(cands: { Candidate }, ox: number, oy: number, oz: num
 	return best
 end
 
+------------------------------------------------------------------------ one pass over the creatures
+-- The loop reads every live creature ONCE per tick into plain rows, bucketed by stage, and only on ticks
+-- where some pet is actually due. Every player's target then comes from these tables.
+export type Creature = { uid: string, stageId: string?, x: number, y: number, z: number, reservedFor: number, paint: number, ref: any }
+export type Index = { byUid: { [string]: Creature }, byStage: { [string]: { Creature } }, count: number }
+
+function PetAttack.index(rows: { Creature }): Index
+	local out: Index = { byUid = {}, byStage = {}, count = #rows }
+	for _, c in rows do
+		out.byUid[c.uid] = c
+		local key = c.stageId or ""
+		local bucket = out.byStage[key]
+		if not bucket then
+			bucket = {}
+			out.byStage[key] = bucket
+		end
+		table.insert(bucket, c)
+	end
+	return out
+end
+
+-- Reserved creatures (the first tame, lures, Alphas) belong to one player; a full bar is already tamed.
+function PetAttack.canAttack(c: Creature, userId: number): boolean
+	return (c.reservedFor == 0 or c.reservedFor == userId) and c.paint < 1
+end
+
+local function nearestIn(bucket: { Creature }?, userId: number, ox: number, oy: number, oz: number, bestD: number, best: Creature?): (Creature?, number)
+	if bucket then
+		for _, c in bucket do
+			if PetAttack.canAttack(c, userId) then
+				local dx, dy, dz = c.x - ox, c.y - oy, c.z - oz
+				local d = dx * dx + dy * dy + dz * dz
+				if d < bestD or (d == bestD and (best == nil or c.uid < best.uid)) then
+					best, bestD = c, d
+				end
+			end
+		end
+	end
+	return best, bestD
+end
+
+-- The creature this owner's pets should paint: the remembered target while it is alive and in range,
+-- else the nearest one on the owner's stage (plus creatures with no stage). An owner with no known stage
+-- looks at every bucket. Updates state.targetUid.
+function PetAttack.target(state: State, index: Index, userId: number, stageId: string?, ox: number, oy: number, oz: number, range: number): Creature?
+	if state.targetUid then
+		local c = index.byUid[state.targetUid]
+		if c and PetAttack.canAttack(c, userId) and PetAttack.inRange(ox, oy, oz, c.x, c.y, c.z, range) then
+			return c
+		end
+		state.targetUid = nil
+	end
+	local best: Creature? = nil
+	local bestD = range * range
+	if stageId ~= nil then
+		best, bestD = nearestIn(index.byStage[stageId], userId, ox, oy, oz, bestD, best)
+		if stageId ~= "" then
+			best, bestD = nearestIn(index.byStage[""], userId, ox, oy, oz, bestD, best)
+		end
+	else
+		for _, bucket in index.byStage do
+			best, bestD = nearestIn(bucket, userId, ox, oy, oz, bestD, best)
+		end
+	end
+	state.targetUid = if best then best.uid else nil
+	return best
+end
+
 -- One hit never takes more than `fraction` of the creature's full bar (Combat applies the same clamp;
 -- this keeps the number we ask for honest). maxHp unknown: the amount is passed through.
 function PetAttack.clampDamage(amount: number, maxHp: any, fraction: number): number
