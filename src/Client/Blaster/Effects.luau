@@ -14,10 +14,12 @@ local FxAssets = require(script.Parent.FxAssets)
 local FxSettings = require(script.Parent.FxSettings)
 local Stickers = require(script.Parent.Stickers)
 local VfxMath = require(script.Parent.VfxMath)
+local FeelMath = require(script.Parent.FeelMath)
+local Combat = require(Shared:WaitForChild("Config"):WaitForChild("Combat")) :: any
 
 local Effects = {}
 
-local PROJECTILE_SPEED = 260 -- studs per second (hit-scan timing stays)
+local BL = Combat.blaster -- projectile speed, travel cap and lob (the server waits the same travel time)
 local MAX_ACTIVE = 40
 local POOL_CAP = 40
 local BURST_LIFE = 0.8
@@ -33,6 +35,11 @@ type Projectile = {
 	dur: number,
 	colour: Color3,
 	hit: boolean,
+	id: number,
+	target: Model?, -- a predicted hit homes onto the creature as it moves
+	dist: number,
+	small: boolean,
+	callbacks: { (Vector3?) -> () },
 }
 type Burst = {
 	part: Part,
@@ -99,7 +106,7 @@ local function newProjectile(): Projectile
 		tr.Texture = FxAssets.vfx_paint_streak
 	end
 	tr.Parent = p
-	return { part = p, trail = tr, from = Vector3.zero, to = Vector3.zero, dir = Vector3.zAxis, right = Vector3.xAxis, t0 = 0, dur = 0, colour = Color3.new(1, 1, 1), hit = false }
+	return { part = p, trail = tr, from = Vector3.zero, to = Vector3.zero, dir = Vector3.zAxis, right = Vector3.xAxis, t0 = 0, dur = 0, colour = Color3.new(1, 1, 1), hit = false, id = 0, target = nil, dist = 0, small = false, callbacks = {} }
 end
 
 local function emitter(parent: Instance, tex: string): ParticleEmitter
@@ -309,10 +316,23 @@ local function trailsLive(): number
 	return n
 end
 
--- Fired locally at once (prediction) and from ShotFx for other players. hit: the shot painted a creature.
-function Effects.shoot(origin: Vector3, hitPos: Vector3, colourHex: number, hit: boolean?)
+local nextId = 0
+local targetPoint: (Model) -> Vector3? = function(m: Model)
+	local pp = m.PrimaryPart
+	return if pp then pp.Position else nil
+end
+
+-- Where a homing glob aims on a creature (BlasterController passes its aim-point function).
+function Effects.setTargetResolver(fn: (Model) -> Vector3?)
+	targetPoint = fn
+end
+
+-- Fired locally at once (prediction) and from ShotFx for other players. hit: the shot is expected to
+-- paint a creature; target: that creature (the glob homes onto it); small: a pet's glob. Returns an id
+-- for setMiss and onImpact (0 when the effect was skipped for budget).
+function Effects.shoot(origin: Vector3, hitPos: Vector3, colourHex: number, hit: boolean?, target: Model?, small: boolean?): number
 	if #projectiles >= MAX_ACTIVE then
-		return
+		return 0
 	end
 	local proj = table.remove(projectilePool) or newProjectile()
 	local colour = colour3(colourHex)
@@ -328,9 +348,44 @@ function Effects.shoot(origin: Vector3, hitPos: Vector3, colourHex: number, hit:
 	proj.trail:Clear()
 	proj.part.Parent = folder
 	proj.from, proj.to, proj.dir, proj.right = origin, hitPos, dir, right
-	proj.t0, proj.dur, proj.colour, proj.hit = os.clock(), math.max(0.04, dist / PROJECTILE_SPEED), colour, hit == true
+	proj.t0, proj.dur, proj.colour, proj.hit = os.clock(), FeelMath.travelTime(dist, BL.projectileSpeed, BL.maxTravelSeconds), colour, hit == true
+	nextId += 1
+	proj.id, proj.target, proj.dist, proj.small = nextId, if hit then target else nil, dist, small == true
+	table.clear(proj.callbacks)
+	proj.part.Size = Vector3.one * (if small then 0.35 else 0.55)
 	table.insert(projectiles, proj)
-	Effects.muzzle(origin, dir, colourHex)
+	if not small then
+		Effects.muzzle(origin, dir, colourHex)
+	end
+	return nextId
+end
+
+local function find(id: number): Projectile?
+	for _, p in projectiles do
+		if p.id == id then
+			return p
+		end
+	end
+	return nil
+end
+
+-- The server said this shot missed (dodged, or the creature was taken): stop homing and splat on the world.
+function Effects.setMiss(id: number)
+	local p = find(id)
+	if p then
+		p.hit = false
+		p.target = nil
+	end
+end
+
+-- fn(pos) runs when the glob lands (pos = where); straight away with nil if it already landed or was skipped.
+function Effects.onImpact(id: number, fn: (Vector3?) -> ())
+	local p = if id ~= 0 then find(id) else nil
+	if p then
+		table.insert(p.callbacks, fn)
+	else
+		task.spawn(fn, nil)
+	end
 end
 
 -- Finds what the shot ended on. A creature part when `hit`, else the world surface.
@@ -426,11 +481,27 @@ local function step()
 		local p = projectiles[i]
 		local age = now - p.t0
 		local a = age / p.dur
+		local tgt = p.target
+		if tgt then
+			if tgt.Parent then
+				local tp = targetPoint(tgt)
+				if tp then
+					p.to = tp
+				end
+			else
+				p.target = nil
+			end
+		end
 		if a >= 1 then
 			local ok, err = pcall(impact, p)
 			if not ok then
 				warn("Effects.impact failed: " .. tostring(err))
 			end
+			for _, cb in p.callbacks do
+				task.spawn(cb, p.to)
+			end
+			table.clear(p.callbacks)
+			p.target = nil
 			p.part.Parent = nil
 			p.trail.Enabled = false
 			if #projectilePool < POOL_CAP then
@@ -443,7 +514,9 @@ local function step()
 		else
 			-- the core wobbles sideways so the paint reads as liquid
 			local w = if FxSettings.reduced() then 0 else VfxMath.projectileWobble(age)
-			p.part.Position = p.from:Lerp(p.to, a) + p.right * w
+			-- a gentle lob: the glob arcs up and drops onto the point it was aimed at
+			local lift = FeelMath.arcOffset(a, p.dist, BL.arcPerStud, BL.arcMax)
+			p.part.Position = p.from:Lerp(p.to, a) + p.right * w + Vector3.new(0, lift, 0)
 			i += 1
 		end
 	end
