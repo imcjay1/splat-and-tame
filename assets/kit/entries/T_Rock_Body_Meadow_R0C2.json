@@ -1,0 +1,116 @@
+{
+  "name": "T_Rock_Body_Meadow_R0C2",
+  "kitId": "T_Rock_Body_Meadow_R0C2",
+  "def": "tools/voxel/defs/terrain/exterior/T_Rock_Body_Meadow_R0C2.py",
+  "variant": null,
+  "group": "terrain",
+  "category": "cliff",
+  "example": false,
+  "tier": "T",
+  "texture": "shared",
+  "textureReason": "META['texture']",
+  "sharedTris": 7278,
+  "tags": [
+    "terrain",
+    "underside",
+    "exterior",
+    "floating"
+  ],
+  "solid": false,
+  "island": "meadow",
+  "palettes": [
+    "meadow_a",
+    "meadow_ab",
+    "meadow_b",
+    "meadow_bb",
+    "meadow_c",
+    "meadow_cb",
+    "meadow_d",
+    "meadow_db",
+    "meadow_e",
+    "meadow_eb"
+  ],
+  "voxelSize": 1.0,
+  "voxels": [
+    224,
+    424,
+    224
+  ],
+  "span": 424,
+  "footprintStuds": [
+    224.0,
+    424.0,
+    224.0
+  ],
+  "meshSizeStuds": [
+    205.0,
+    260.0,
+    205.0
+  ],
+  "pivotOffset": [
+    9.5,
+    -289.0,
+    -9.5
+  ],
+  "groundY": null,
+  "closedSides": [
+    "+y",
+    "-x",
+    "+z"
+  ],
+  "tris": 7278,
+  "budget": 10000,
+  "overBudget": false,
+  "voxelCount": 3402450,
+  "roles": [
+    "bark",
+    "bark.dark",
+    "bark.light",
+    "soil",
+    "soil.dark",
+    "soil.shade"
+  ],
+  "atlas": {
+    "width": 1024,
+    "height": 1024,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "T_Rock_Body_Meadow_R0C2",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 7278,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        205.0,
+        260.0,
+        205.0
+      ],
+      "centre": [
+        -9.5,
+        289.0,
+        9.5
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [],
+  "collisionMode": "none",
+  "collisionLimit": 12,
+  "geometryHash": "336b55951664d000",
+  "glbHash": "7154f907af7d494a",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/T_Rock_Body_Meadow_R0C2.glb"
+  },
+  "timings": {
+    "build": 1.48,
+    "mesh": 16.371,
+    "bake": 0.0,
+    "render": 0.0
+  }
+}

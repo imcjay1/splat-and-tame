@@ -1,0 +1,104 @@
+{
+  "name": "T_Rock_Body_Hub_R0C0",
+  "kitId": "T_Rock_Body_Hub_R0C0",
+  "def": "tools/voxel/defs/terrain/exterior/T_Rock_Body_Hub_R0C0.py",
+  "variant": null,
+  "group": "terrain",
+  "category": "cliff",
+  "example": false,
+  "tier": "T",
+  "texture": "shared",
+  "textureReason": "META['texture']",
+  "sharedTris": 2590,
+  "tags": [
+    "terrain",
+    "underside",
+    "exterior",
+    "floating"
+  ],
+  "solid": false,
+  "island": "any",
+  "palettes": [
+    "hub"
+  ],
+  "voxelSize": 1.0,
+  "voxels": [
+    160,
+    228,
+    160
+  ],
+  "span": 228,
+  "footprintStuds": [
+    160.0,
+    228.0,
+    160.0
+  ],
+  "meshSizeStuds": [
+    141.0,
+    224.0,
+    141.0
+  ],
+  "pivotOffset": [
+    -9.5,
+    -115.0,
+    -9.5
+  ],
+  "groundY": null,
+  "closedSides": [
+    "+y",
+    "+x",
+    "+z"
+  ],
+  "tris": 2590,
+  "budget": 10000,
+  "overBudget": false,
+  "voxelCount": 1305200,
+  "roles": [
+    "rock.dark",
+    "rock.dark.dark",
+    "rock.shade"
+  ],
+  "atlas": {
+    "width": 1024,
+    "height": 1024,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "T_Rock_Body_Hub_R0C0",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 2590,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        141.0,
+        224.0,
+        141.0
+      ],
+      "centre": [
+        9.5,
+        115.0,
+        9.5
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [],
+  "collisionMode": "none",
+  "collisionLimit": 12,
+  "geometryHash": "f7c1ca3d81052516",
+  "glbHash": "6faa1d87000d43e0",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/T_Rock_Body_Hub_R0C0.glb"
+  },
+  "timings": {
+    "build": 0.185,
+    "mesh": 0.652,
+    "bake": 0.038,
+    "render": 0.0
+  }
+}

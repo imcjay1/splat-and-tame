@@ -1,0 +1,115 @@
+{
+  "name": "T_Rock_Body_Storm_R0C1",
+  "kitId": "T_Rock_Body_Storm_R0C1",
+  "def": "tools/voxel/defs/terrain/exterior/T_Rock_Body_Storm_R0C1.py",
+  "variant": null,
+  "group": "terrain",
+  "category": "cliff",
+  "example": false,
+  "tier": "T",
+  "texture": "shared",
+  "textureReason": "META['texture']",
+  "sharedTris": 3802,
+  "tags": [
+    "terrain",
+    "underside",
+    "exterior",
+    "floating"
+  ],
+  "solid": false,
+  "island": "storm",
+  "palettes": [
+    "storm_a",
+    "storm_ab",
+    "storm_b",
+    "storm_bb",
+    "storm_c",
+    "storm_cb",
+    "storm_d",
+    "storm_db",
+    "storm_e",
+    "storm_eb"
+  ],
+  "voxelSize": 1.0,
+  "voxels": [
+    168,
+    364,
+    168
+  ],
+  "span": 364,
+  "footprintStuds": [
+    168.0,
+    364.0,
+    168.0
+  ],
+  "meshSizeStuds": [
+    168.0,
+    263.0,
+    149.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -212.5,
+    -9.5
+  ],
+  "groundY": null,
+  "closedSides": [
+    "+y",
+    "-x",
+    "+x",
+    "+z"
+  ],
+  "tris": 3802,
+  "budget": 10000,
+  "overBudget": false,
+  "voxelCount": 2341572,
+  "roles": [
+    "rock.dark",
+    "rock.dark.dark",
+    "rock.shade",
+    "stone.dark"
+  ],
+  "atlas": {
+    "width": 1024,
+    "height": 1024,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "T_Rock_Body_Storm_R0C1",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 3802,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        168.0,
+        263.0,
+        149.0
+      ],
+      "centre": [
+        0.0,
+        212.5,
+        9.5
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [],
+  "collisionMode": "none",
+  "collisionLimit": 12,
+  "geometryHash": "ad703ee0cbfb8ebd",
+  "glbHash": "725419bd82405a05",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/T_Rock_Body_Storm_R0C1.glb"
+  },
+  "timings": {
+    "build": 0.389,
+    "mesh": 2.589,
+    "bake": 0.0,
+    "render": 0.0
+  }
+}

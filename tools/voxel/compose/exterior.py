@@ -57,13 +57,16 @@ BASE = {
                     "T_Rock_Stalactites_S_C", "T_Rock_Stalactites_M_C", "T_Rock_Stalactites_S_A"],
     "n_stalactites": 3,
     # (kit/under3) four shapes (cone, twin point, broken slab, leaning shard) in three sizes
-    "fragments": ["T_Rock_Fragment_S_A", "T_Rock_Fragment_S_C", "T_Rock_Fragment_M_B", "T_Rock_Fragment_M_D",
-                  "T_Rock_Fragment_L_C", "T_Rock_Fragment_S_D", "T_Rock_Fragment_M_A", "T_Rock_Fragment_L_D",
-                  "T_Rock_Fragment_M_C", "T_Rock_Fragment_S_B"],
+    # (kit/under5) no C (broken slab): thin and dark, it read as loose plates in Storm's sky
+    "fragments": ["T_Rock_Fragment_S_A", "T_Rock_Fragment_M_B", "T_Rock_Fragment_M_D", "T_Rock_Fragment_S_D",
+                  "T_Rock_Fragment_M_A", "T_Rock_Fragment_L_D", "T_Rock_Fragment_S_B", "T_Rock_Fragment_L_B"],
     "n_fragments": 8,
     # (kit/under3) the island's own belly (T_Rock_Belly_<Island>_*: family shape, its own seed) replaces the core dome,
     # the hanging masses, the pinnacles and the inner stalactites, when it is built; False keeps the old recipe
     "belly": True,
+    # (kit/under5) one deep body per island (T_Rock_Body_<Island>_*, _underside_body.py) from the cliff foot to 2 or 3
+    # points about the island's width down; replaces the lobes, belly, stalactites and under-hangs when built
+    "body": True,
     "rim_hang": [],                 # family dressing under the lips (preset fills it)
     "rim_hang_every": 6,            # about one hang per this many rim pieces
     "under_hang": [],
@@ -457,6 +460,12 @@ def under_layout(spec, ext: dict, rng, place, bottoms: dict, core_top: float):
     pick = NoRepeat(rng)
     done = set()
     li = float(ext.get("lobe_in", 0))
+    body = body_cells(spec, ext)
+    if body:
+        # (kit/under5) one deep rock body from the cliff foot down replaces the lobes, the core and the belly
+        for k, x, y, z in body:
+            place(k, x, y, z, 0, "underside")
+        return
     for cell, e, f in perimeter(spec):
         H, top = lobe_fit(ext, bottoms[cell], f, core_top)
         dx, dz = EDGES[e]
@@ -519,6 +528,26 @@ def under_layout(spec, ext: dict, rng, place, bottoms: dict, core_top: float):
             place(k, cx + half, core_top - H, cz + half, y, "underside")
 
 
+def body_cells(spec, ext: dict) -> list[tuple[str, float, float, float]]:
+    """(kit/under5) [(KitId, x, y, z)] of the island's deep body cells (island-local pivots, yaw 0), or [] when the
+    theme turns it off ("body": False) or the island has none built (then the lobes and the belly or core)."""
+    if not ext.get("body", True):
+        return []
+    import os
+    import sys
+    from .core import index
+    d = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "defs", "terrain", "exterior")
+    if d not in sys.path:
+        sys.path.insert(0, d)
+    import _underside_body as UB
+    if spec.island not in UB.BODIES:
+        return []
+    out = UB.body_layout(spec.island)
+    if not all(k in index() for k, *_ in out):
+        return []
+    return out
+
+
 BELLY_CELLS = 4    # the belly's cells per side (128 studs; _underside_families.ISLANDS)
 
 
@@ -556,6 +585,8 @@ def extras_layout(spec, ext: dict, rng, place, bottoms: dict, core_top: float, s
         return all(math.hypot(x - a, z - b) > r + c for a, b, c in placed)
 
     belly = bool(belly_cells(spec, ext))   # the belly carries its own masses, spikes, drips and roots
+    body = bool(body_cells(spec, ext))     # (kit/under5) so does the body, and nothing may hang loose under it
+    belly = belly or body
 
     # major hanging masses first: different sizes, spread round the core, each hung a different depth into it
     tries, got = 0, 0
@@ -625,8 +656,9 @@ def extras_layout(spec, ext: dict, rng, place, bottoms: dict, core_top: float, s
 
     if not belly:
         scatter(ext["stalactites"], ext["n_stalactites"] // 2, True, 3.5)
-    scatter(ext["stalactites"], ext["n_stalactites"] - ext["n_stalactites"] // 2, False, 3.5)
-    if ext["under_hang"]:
+    if not body:
+        scatter(ext["stalactites"], ext["n_stalactites"] - ext["n_stalactites"] // 2, False, 3.5)
+    if ext["under_hang"] and not body:
         scatter(ext["under_hang"], ext["n_under_hang"], False, 2.5)
     # fragments: round the rim, at least fragment_clear (40) studs out from the outermost rock (the face plane
     # plus the cliff jut and lip, 10), below the cliff tops; a few deep under the island
@@ -649,7 +681,7 @@ def extras_layout(spec, ext: dict, rng, place, bottoms: dict, core_top: float, s
         k = frag[int(rng.integers(len(frag)))]
         fw, _, _ = foot(k)
         fh = grid_h(k)
-        deep = got % 4 == 3
+        deep = got % 4 == 3 and not body   # (kit/under5) no chunks floating under the body (review 2 item 11)
         if deep:
             a, r = rng.uniform(0, 2 * np.pi), rng.uniform(60, 200)
             x, z = half + r * math.cos(a), half + r * math.sin(a)
