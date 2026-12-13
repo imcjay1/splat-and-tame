@@ -122,22 +122,27 @@ AREAS = {
  # Glassreach (draft): near-white lawns (creature readability needs L* 94+) tinted per area, identity from canopy and rock
  "crystal": [
   dict(key="a", roof="#7FA6D9", ice="#86C8F6", cloth2="#6FD3E6", name="Frostgate", stages="1-4", grass=L(96, 4, 250), soil="#8FB3D9", rock="#7F9FC8", leaf=L(70, 35, 215), path="#9DBCE8",
+       ramps={"rock.shade": "#396092", "rock.dark": "#274163"},  # pass 3: rim value contrast (L* 40 / 27)
        accent="#C9B6FF", accent2="#FFFFFF",
        b=(-5, 0.0, 1.6),
        light=dict(clock=0.0, density=0.0, sat=0.0, sky_top="#8CCBFF", sky_horizon="#E4F4FF")),
   dict(key="b", roof="#4FB0C4", ice="#7FDCE0", cloth2="#4FD0C8", name="Glint Pools", stages="5-8", grass=L(95, 8, 222), soil="#7FB5D0", rock="#6FA3B8", leaf=L(66, 42, 198), path="#8FCBD8",
+       ramps={"rock.shade": "#366477", "rock.dark": "#254450"},  # pass 3: rim value contrast (L* 40 / 27)
        accent="#9AD8FF", accent2="#C9B6FF",
        b=(5, 0.0, 1.6),
        light=dict(clock=0.3, density=0.0, sat=0.02, sky_top="#86C8FF", sky_horizon="#D6F2F8")),
   dict(key="c", roof="#B196EC", ice="#B4A8F4", cloth2="#9FB0F6", name="Lilac Ice", stages="9-12", grass=L(94.5, 9, 305), soil="#A89AD8", rock="#8E80C0", leaf=L(70, 38, 300), path="#B9ACE8",
+       ramps={"rock.shade": "#634FAC", "rock.dark": "#433675"},  # pass 3: rim value contrast (L* 40 / 27)
        accent="#9AD8FF", accent2="#FFFFFF",
        b=(-5, 0.0, 1.6),
        light=dict(clock=0.6, density=0.02, sat=0.04, sky_top="#B7B8FF", sky_horizon="#EEE6FF")),
   dict(key="d", roof="#4F6FA8", ice="#7FB2F0", cloth2="#5FA8F0", name="Mirror Deep", stages="13-16", grass=L(94, 9, 245), soil="#6F9ED4", rock="#5D7FA6", leaf=L(52, 40, 252), path="#95B6E4",
+       ramps={"rock.shade": "#436082", "rock.dark": "#2D4158"},  # pass 3: rim value contrast (L* 40 / 27)
        accent="#A98FF5", accent2="#9AD8FF",
        b=(5, 0.0, 1.6),
        light=dict(clock=-0.8, density=0.03, sat=0.0, sky_top="#74B4F0", sky_horizon="#D2E8FA")),
   dict(key="e", roof="#D898C8", ice="#D3B8F2", cloth2="#E6B0DC", name="Glass Crown", stages="17-20", grass=L(96.5, 5, 85), soil="#9CC4EA", rock="#8CA3C8", leaf=L(72, 38, 330), path="#C0B0E2",
+       ramps={"rock.shade": "#405F90", "rock.dark": "#2B4062"},  # pass 3: rim value contrast (L* 40 / 27)
        accent="#9AD8FF", accent2="#FFFFFF", glow="#C9E8FF",
        b=(-5, 0.0, 1.6),
        light=dict(clock=1.0, density=0.0, sat=0.05, sky_top="#A9D4FF", sky_horizon="#FFF0F4")),
