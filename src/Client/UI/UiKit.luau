@@ -876,7 +876,7 @@ function Ui.button(props: { [string]: any }, parent: Instance?): any
 	local FILL, CENTRE = UDim2.fromScale(1, 1), Vector2.new(0.5, 0.5)
 	face:GetPropertyChangedSignal("Size"):Connect(function()
 		local s = face.Size
-		if s ~= FILL then
+		if s ~= FILL and not Motion.isSquashing(face) then
 			holder.Size = s
 			face.Size = FILL
 		end

@@ -551,6 +551,9 @@ function Engine.create(deps: Deps)
 			entry = { count = 0, firstAt = now, finishes = {} }
 			d.index[owned.creatureId] = entry
 		end
+		-- pass 4 (ui/motion4): first time this player gets this finish of the creature. The UI plays the full reveal
+		-- once per species and once per variant, and a small toast for every other catch. Read before the write below.
+		local isNewFinish = owned.finish ~= "None" and entry.finishes[owned.finish] ~= true
 		entry.count += 1
 		entry.finishes[owned.finish] = true
 		touch(s, "index")
@@ -598,6 +601,7 @@ function Engine.create(deps: Deps)
 			oddsOneIn = input.oddsOneIn,
 			luckMultiplier = input.luck,
 			isNewToIndex = isNew,
+			isNewFinish = isNewFinish,
 			penFull = res.penFull,
 			incomePerSecond = if res.added then contribution(s, owned, now) else 0,
 			source = input.source,
