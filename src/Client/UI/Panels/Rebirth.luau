@@ -55,18 +55,36 @@ local function perkTile(row: Instance, api: any, p: PanelModels.PerkRow, on: boo
 		edge = T.component.button.edge, edgeColour = if on then T.accent.blue.edge else nil, className = "TextButton",
 		Size = UDim2.fromOffset(w, h + T.component.button.edge), Position = UDim2.fromOffset(x, y), ZIndex = 3, Name = "Perk_" .. p.id,
 	})
-	local iconS = math.floor(math.min(h * 0.55, w * 0.42))
+	-- QA ui7 m8: the icon is about 40 percent of the tile. A wide tile (PC) puts it on the left at most of the tile's
+	-- height with the name beside it; a narrow one (phone) stacks the icon over the name.
+	local wide = w >= h * 2
+	local iconS = if wide then math.floor(math.min(h - 10, w * 0.4)) else math.floor(math.min(h * 0.6, w * 0.5))
 	local ic = Blocks7.icon(PERK_ICON[p.id] or "rebirth", iconS, face)
-	ic.AnchorPoint = Vector2.new(0.5, 0)
-	ic.Position = UDim2.new(0.5, 0, 0, 3)
+	if wide then
+		ic.AnchorPoint = Vector2.new(0, 0.5)
+		ic.Position = UDim2.new(0, 10, 0.5, 0)
+	else
+		ic.AnchorPoint = Vector2.new(0.5, 0)
+		ic.Position = UDim2.new(0.5, 0, 0, 3)
+	end
 	ic.ZIndex = 5
 	if p.maxed and ic:IsA("ImageLabel") then
 		ic.ImageTransparency = 0.35
 	end
 	local name = (Copy.panels :: any).rebirthPerkNames[p.id] or p.id
-	Blocks7.text(face, { text = if p.maxed then Copy.panels.rebirthPerkMaxed else name, token = "label", form = api.form,
-		colour = if p.maxed then T.colours.white elseif on then T.accent.blue.onLight else INK, onColour = p.maxed,
-		Size = UDim2.new(1, -8, 0, h - iconS - 6), Position = UDim2.fromOffset(4, iconS + 3), ZIndex = 5, fit = true })
+	local nameColour = if p.maxed then T.colours.white elseif on then T.accent.blue.onLight else INK
+	if wide then
+		local tx = iconS + 18
+		Blocks7.text(face, { text = if p.maxed then Copy.panels.rebirthPerkMaxed else name, token = "heading", form = api.form, colour = nameColour,
+			onColour = p.maxed, align = Enum.TextXAlignment.Left, Size = UDim2.new(1, -tx - 8, 0.5, -4), Position = UDim2.new(0, tx, 0, 6), ZIndex = 5, fit = true })
+		Blocks7.text(face, { text = Copy.render(Copy.panels.rebirthPerkLevel, { level = p.level, max = p.maxLevel }), token = "label", form = api.form,
+			colour = if p.maxed then T.colours.white else INK_SOFT, onColour = p.maxed, align = Enum.TextXAlignment.Left,
+			Size = UDim2.new(1, -tx - 8, 0.5, -8), Position = UDim2.new(0, tx, 0.5, 2), ZIndex = 5, fit = true })
+	else
+		Blocks7.text(face, { text = if p.maxed then Copy.panels.rebirthPerkMaxed else name, token = "label", form = api.form,
+			colour = nameColour, onColour = p.maxed,
+			Size = UDim2.new(1, -8, 0, math.max(14, h - iconS - 6)), Position = UDim2.fromOffset(4, iconS + 3), ZIndex = 5, fit = true })
+	end
 	if on then
 		local badge = Blocks7.icon("check", 22, holder)
 		badge.AnchorPoint = Vector2.new(0.5, 0.5)
@@ -160,7 +178,7 @@ local function heroCard(parent: Instance, x: number, w: number, h: number, title
 end
 
 -- Keep and reset as two icon lists (QA ui7 N12, not a sentence): each a paper card with a green check or red cross
--- title, then one 3D icon per item with a short caption under it (icons only on the smallest phones).
+-- title, then one 3D icon per item with a short caption under it (always captioned, QA ui7 m8).
 local KEEP_ICONS = { "pets", "index", "map", "pen" }
 local LOSE_ICONS = { "coin", "upgrade" }
 
@@ -174,33 +192,28 @@ local function iconList(parent: Instance, api: any, x: number, w: number, h: num
 	local words: { string } = if good then (Copy.panels :: any).rebirthKeepShort else (Copy.panels :: any).rebirthLoseShort
 	local title = if good then Copy.panels.rebirthKeepTitle else Copy.panels.rebirthLoseTitle
 	local faceH = h - 4
-	local tight = tier == "tight"
-	-- title: a check or cross and the word, across the top (to the left on the tight row)
-	local titleW = if tight then math.min(96, math.floor(w * 0.4)) else w - 12
-	local titleH = if tight then faceH else (if tier == "compact" then 20 else 24)
-	local mark = Blocks7.icon(if good then "check" else "close", math.min(20, titleH - 2), face)
+	-- title: a check or cross and the word, across the top; then one icon per item with its caption under it (QA ui7
+	-- m8: every icon is labelled, on every screen)
+	local titleH = if tier == "compact" then 20 else 26
+	local mark = Blocks7.icon(if good then "check" else "close", math.min(22, titleH), face)
 	mark.AnchorPoint = Vector2.new(0, 0.5)
-	mark.Position = UDim2.fromOffset(6, if tight then math.floor(faceH / 2) else math.floor(titleH / 2) + 2)
+	mark.Position = UDim2.fromOffset(6, math.floor(titleH / 2) + 2)
 	mark.ZIndex = 5
 	Blocks7.text(face, { text = title, token = if tier == "full" then "heading" else "body", form = api.form, colour = colour, align = Enum.TextXAlignment.Left,
-		Size = UDim2.fromOffset(titleW - 28, titleH), Position = UDim2.fromOffset(30, if tight then 0 else 2), ZIndex = 5, fit = true })
-	-- the items: equal slots across the rest of the card
-	local x0 = if tight then titleW else 4
-	local y0 = if tight then 0 else titleH + 2
+		Size = UDim2.fromOffset(w - 40, titleH), Position = UDim2.fromOffset(32, 2), ZIndex = 5, fit = true })
+	local x0, y0 = 4, titleH + 4
 	local slotW = math.floor((w - x0 - 4) / #icons)
 	local slotH = faceH - y0
-	local capH = if tight then 0 else math.max(14, math.min(18, math.floor(slotH * 0.32)))
-	local iconS = math.max(16, math.min(slotH - capH - 4, slotW - 8, 40))
+	local capH = math.max(14, math.min(20, math.floor(slotH * 0.3)))
+	local iconS = math.max(18, math.min(slotH - capH - 4, slotW - 8, 64))
 	for i, key in icons do
 		local sx = x0 + (i - 1) * slotW
 		local ic = Blocks7.icon(key, iconS, face)
 		ic.AnchorPoint = Vector2.new(0.5, 0)
-		ic.Position = UDim2.fromOffset(sx + math.floor(slotW / 2), y0 + if tight then math.floor((slotH - iconS) / 2) else 1)
+		ic.Position = UDim2.fromOffset(sx + math.floor(slotW / 2), y0 + 1)
 		ic.ZIndex = 5
-		if capH > 0 then
-			Blocks7.text(face, { text = words[i] or "", size = math.max(12, capH - 2), colour = INK, Size = UDim2.fromOffset(slotW - 2, capH),
-				Position = UDim2.fromOffset(sx + 1, y0 + iconS + 2), ZIndex = 5, fit = true })
-		end
+		Blocks7.text(face, { text = words[i] or "", size = math.max(12, capH - 2), colour = INK, Size = UDim2.fromOffset(slotW - 2, capH),
+			Position = UDim2.fromOffset(sx + 1, y0 + iconS + 2), ZIndex = 5, fit = true })
 	end
 	return holder
 end
