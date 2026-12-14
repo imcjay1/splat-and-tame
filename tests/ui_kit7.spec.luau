@@ -644,7 +644,8 @@ t.test("fix2: scroll bars, padlocks and the pen-full throttle (N24, N20, N18)", 
 	t.ok(Throttle.allow(s, "repeat:DailyGiftReady", "Your daily gift is ready", 10, Throttle.REPEAT_SECONDS))
 	t.ok(not Throttle.allow(s, "repeat:DailyGiftReady", "Your daily gift is ready", 14, Throttle.REPEAT_SECONDS), "back to back: dropped")
 	t.ok(Throttle.allow(s, "repeat:DailyGiftReady", "Your daily gift is ready", 40, Throttle.REPEAT_SECONDS))
-	t.ok(#(Copy.toast("DailyGiftClaimed") :: any).text <= 24 and #RC.firstEarn <= 40, "the two wrapped toasts are short now")
+	t.ok(#(Copy.toast("DailyGiftClaimed") :: any).text <= 24, "the daily toast is short now")
+	t.ok(string.find(fs.readFile("src/Client/Retention/RetentionCopy.luau"), 'firstEarn = "Your pen earns for {hours}h while away"', 1, true) ~= nil, "and the pen one")
 end)
 
 t.test("fix2: a locked quest tab fills the body (N22)", function()
