@@ -44,6 +44,9 @@ Deps.Quests = require(shared:WaitForChild("Logic"):WaitForChild("Quests")) :: an
 Deps.Pen = require(shared:WaitForChild("Logic"):WaitForChild("Pen")) :: any
 Deps.EggValue = require(shared:WaitForChild("Logic"):WaitForChild("EggValue")) :: any -- hub pod value labels (Eggs panel)
 Deps.Income = require(shared:WaitForChild("Logic"):WaitForChild("Income")) :: any
+-- pass 9: Stage Stamps (the same sets and hints the server claims) and the pity thresholds for the Legendary meter
+Deps.StageStamps = require(shared:WaitForChild("Logic"):WaitForChild("StageStamps")) :: any
+Deps.Rolls = require(shared:WaitForChild("Logic"):WaitForChild("Rolls")) :: any
 Deps.costs = costs :: StandInfo.Costs
 Deps.rebirthCosts = rebirthCosts :: PanelModels.CostFns
 

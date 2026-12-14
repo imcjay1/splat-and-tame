@@ -65,6 +65,7 @@ local Logic: any = {
 	Progress = require("../../src/Shared/Logic/Progress"),
 	Quests = require("../../src/Shared/Logic/Quests"),
 	Design4 = require("../../src/Shared/Logic/Design4"),
+	StageStamps = require("../../src/Shared/Logic/StageStamps"),
 }
 
 local Env = {}

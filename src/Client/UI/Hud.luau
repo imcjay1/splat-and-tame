@@ -1699,6 +1699,11 @@ function Hud.setFlock(phase: string, phaseEndsAt: number, nextFlockAt: number)
 	flock.phase, flock.phaseEndsAt, flock.nextFlockAt = phase, phaseEndsAt, nextFlockAt
 end
 
+-- Pass 9: the Golden Flock's clock for the event line's "Golden Flock in 2:10" (Retention's Sessions client).
+function Hud.flockInfo(): (string?, number, number)
+	return flock.phase, flock.phaseEndsAt, flock.nextFlockAt
+end
+
 local function setFlockMode(mode: string)
 	if mode == flockMode then
 		return

@@ -46,6 +46,7 @@ local Logic = {
 	Progress = require(LogicFolder:WaitForChild("Progress")),
 	Quests = require(LogicFolder:WaitForChild("Quests")),
 	Design4 = require(LogicFolder:WaitForChild("Design4")),
+	StageStamps = require(LogicFolder:WaitForChild("StageStamps")), -- pass 9, R5
 }
 
 local E = Engine.create({
@@ -73,6 +74,8 @@ local plotTaken: { [number]: Player } = {}
 local colourTaken: { [number]: Player } = {}
 local uidCounter = 0
 local paintStormActive = false
+-- pass 9 server events (Retention's SessionService): luck and live pen income multipliers while one runs
+local eventLuck, eventCoins = 1, 1
 local started = false
 
 local funnelNames: { [number]: string } = {}
@@ -104,6 +107,8 @@ local function makeCtx(): { [string]: any }
 		now = os.time(),
 		rng = math.random,
 		paintStorm = paintStormActive,
+		eventLuck = eventLuck,
+		eventCoins = eventCoins,
 		nextUid = function(): string
 			uidCounter += 1
 			return string.format("c_%s_%d", JOB_SHORT, uidCounter)
@@ -628,7 +633,7 @@ function DataService.start()
 				if s.loaded and not s.leaving then
 					E.tick(s, ctx, dt)
 					flushQueue(player, s)
-					Net.fire("CoinsSync", player, s.data.coins, E.incomePerSecond(s, ctx.now), Workspace:GetServerTimeNow())
+					Net.fire("CoinsSync", player, s.data.coins, E.incomePerSecond(s, ctx.now) * (ctx.eventCoins or 1), Workspace:GetServerTimeNow())
 					if s.snapshotSent then
 						if Logic.EggShop.restockId(ctx.now, Config.Eggs.Shop) ~= s.shopRestockId then
 							pushEggShop(player, s)
@@ -765,6 +770,18 @@ DataService.petPaintInUpgradeValue = false
 function DataService.pityDue(player: Player): string?
 	local s = loadedSession(player)
 	return if s then E.pityDue(s) else nil
+end
+
+-- Stage Stamps (pass 9, R5): the stamp hint for a stage, for the gate approach card and anything server-side that
+-- wants to say "catch 2 species here for a stamp". { stageId, need, have, total, missing: { CreatureId }, stamped }
+-- or nil (no profile, unknown stage, or a stage with no stamp set). The client has the same answer in
+-- UI/StageStamps.nextHint (it reads the patched index and stamps).
+function DataService.stampHint(player: Player, stageId: string): { [string]: any }?
+	local s = loadedSession(player)
+	if not s or type(stageId) ~= "string" then
+		return nil
+	end
+	return E.stampHint(s, stageId)
 end
 
 -- { rate, capSeconds } of the player's offline earnings now (tree and streak included).
@@ -1025,6 +1042,13 @@ end
 -- Extra (not in the contract): Paint Storm is a server-wide luck event owned by whoever runs it.
 function DataService.setPaintStorm(active: boolean)
 	paintStormActive = active
+end
+
+-- Pass 9 (Retention's server events): luck and live pen income multipliers for everyone on this server while an
+-- event runs (1, 1 = none). Pen income only: offline earnings, quest and stage rewards are never multiplied.
+function DataService.setEventMultipliers(luck: number, coins: number)
+	eventLuck = if type(luck) == "number" and luck >= 1 and luck <= 3 then luck else 1
+	eventCoins = if type(coins) == "number" and coins >= 1 and coins <= 3 then coins else 1
 end
 
 -- Dev only (Studio). Both refuse to run on a live server.
