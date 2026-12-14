@@ -87,6 +87,13 @@ Analytics.Custom = {
 	PenFull = { value = "minutesPlayed", fields = { "capacity" }, clientReported = false },
 	StageUnlocked = { value = "stageOrder", fields = { "stageId", "minutesPlayed" }, clientReported = false,
 		notes = "Every stage unlock. minutesPlayed = stats.playSeconds / 60, rounded to 0.1, compared with Stage.reachMinutes to re-tune pacing." },
+	-- Pass 9 (long-term goals and social)
+	AchievementDone = { value = "minutesPlayed", fields = { "achievementId", "tier" }, clientReported = false },
+	AchievementClaimed = { value = "coins", fields = { "achievementId", "tier" }, clientReported = false },
+	TitleEquipped = { value = "rebirths", fields = { "titleId" }, clientReported = false },
+	ProfileViewed = { value = "minutesPlayed", fields = { "source" }, clientReported = true,
+		notes = "source = prompt (walked up to a player), list (player list) or board (hub leaderboard)." },
+	AchievementsOpened = { value = "ready", fields = { "source" }, clientReported = true },
 	GateStuck = { value = "coinsShortFraction", fields = { "stageId" }, clientReported = false,
 		notes = "Logged when the GateStuck offer condition fires (Economy.offers.gateStuck), whether or not the offer is shown. value = 1 - coins / gate coins." },
 }
