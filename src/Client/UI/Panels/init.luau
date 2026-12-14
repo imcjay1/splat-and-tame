@@ -64,6 +64,7 @@ local headerLayer: CanvasGroup?
 local closeHolder: GuiObject
 local tabsRow: Frame
 local content: ScrollingFrame
+local staticList: Frame -- a noScroll module's list (same layout as `content`, but not a scroller)
 local body: Frame -- the fixed (non-scrolling) body a `fixed` module draws into
 local sideFrame: Frame -- the right-hand column a module may ask for (module.side): api.side
 local applyBandsNow: () -> () = function() end
@@ -163,8 +164,8 @@ end
 ------------------------------------------------------------------------ rendering
 local function updateFades()
 	local pos, canvas, view = content.CanvasPosition.Y, content.AbsoluteCanvasSize.Y, content.AbsoluteSize.Y
-	fadeTop.Visible = pos > 2
-	fadeBottom.Visible = canvas - view - pos > 2
+	fadeTop.Visible = content.Visible and pos > 2
+	fadeBottom.Visible = content.Visible and canvas - view - pos > 2
 end
 
 local function render()
@@ -188,15 +189,18 @@ local function render()
 	-- and nothing scrolls unless it builds a well that does (brand book 4.2: at most one scrolling well, and the
 	-- detail card and the action buttons never scroll away). Everything else renders into the scrolling list.
 	local fixed = mod.fixed == true or (type(mod.fixed) == "function" and mod.fixed(tabIndex) == true)
-	content.Visible = not fixed
+	-- noScroll: a compact card that budgets its rows to the body (welcome back) is not in a scroller at all. It
+	-- renders into a plain list frame, so nothing clips its button and no scroll track can show (QA round 2, N9:
+	-- a 227.4 px canvas in a 225.6 px scroller drew a track line and cut Collect's right end).
+	local static = mod.noScroll == true and not fixed
+	Kit.clear(staticList)
+	content.Visible = not fixed and not static
+	staticList.Visible = static
 	body.Visible = fixed
-	-- noScroll: a compact card that budgets its rows to the body (welcome back) never shows a scroll bar
-	content.ScrollingEnabled = mod.noScroll ~= true
-	content.ScrollBarThickness = if mod.noScroll == true then 0 else 5
 	api.firstRender = first
 	api.tab = tabIndex
 	api.contentW = if fixed then bandsNow(tabsApi ~= nil).contentW else bandsNow(tabsApi ~= nil).contentW - 8
-	local ok, err = pcall(mod.render, if fixed then body else content, api, openArgs)
+	local ok, err = pcall(mod.render, if fixed then body elseif static then staticList else content, api, openArgs)
 	api.firstRender = false
 	if not ok then
 		warn("Panels: " .. tostring(openName) .. " render failed: " .. tostring(err))
@@ -306,6 +310,85 @@ function Panels.refresh()
 	if openName then
 		render()
 	end
+end
+
+-- A refusal while a panel is open ("Not enough coins", "Pen full") shows IN the panel: a red notice along the bottom
+-- of the window for a few seconds (QA ui7 round 2, N8: the toast used to draw over the panel from its own gui).
+-- One at a time; the newest replaces the last. Returns false when no panel is open, so the toast shows as usual.
+function Panels.notice(text: string, tone: string?): boolean
+	if openName == nil or not face or not face.Parent then
+		return false
+	end
+	local old = face:FindFirstChild("Notice")
+	if old then
+		old:Destroy()
+	end
+	local bad = tone == nil or tone == "bad"
+	local h = 40
+	local holder, plate = Ui.surface({
+		Name = "Notice", AnchorPoint = Vector2.new(0.5, 1), Position = UDim2.new(0.5, 0, 1, -(shell.padding + 4)), Size = UDim2.new(1, -shell.padding * 4, 0, h),
+		fill = if bad then "red" else "plate", radius = Theme7.radius.button, elevation = 2, stroke = Theme7.outline.normal, canvas = true, ZIndex = 60,
+	}, face)
+	holder.Name = "Notice"
+	local ic = Ui.icon(if bad then "close" else "info", 24, nil, plate)
+	ic.AnchorPoint = Vector2.new(0, 0.5)
+	ic.Position = UDim2.new(0, 10, 0.5, 0)
+	ic.ZIndex = 61
+	local label = Ui.text({ Name = "Label", text = text, type = "bodyL", colour = Theme7.colours.white, align = Enum.TextXAlignment.Left, scaled = true,
+		Size = UDim2.new(1, -52, 1, -8), Position = UDim2.fromOffset(42, 4), ZIndex = 61 }, plate)
+	label.TextWrapped = false
+	for _, d in holder:GetDescendants() do
+		if d:IsA("GuiObject") then
+			d.Active = false -- it never takes a tap from the button under it
+		end
+	end
+	holder.Active = false
+	Motion.popIn(holder, { from = 0.9 })
+	task.delay(2.8, function()
+		if holder.Parent then
+			holder:Destroy()
+		end
+	end)
+	return true
+end
+
+-- A panel that lives outside Panels/ (Goals, in Client/Retention) joins the same shell: same window, same HUD hide,
+-- same coin plate, same toast hold (QA ui7 round 2, N1: Goals was its own gui and left the whole HUD up). Safe before
+-- or after init; the module has the usual shape ({ title, feature, watch, tabs?, render }).
+local watched: { [string]: boolean } = {}
+local function watchModule(name: string, mod: any)
+	if watched[name] then
+		return
+	end
+	watched[name] = true
+	for _, path in mod.watch or {} do
+		ClientState.onChanged(path, function()
+			if openName == name and not dirty then
+				dirty = true
+				task.delay(math.max(0.25, holdUntil - os.clock()), function()
+					dirty = false
+					if openName == name and os.clock() >= holdUntil then
+						render()
+					end
+				end)
+			end
+		end)
+	end
+end
+
+local started = false
+function Panels.register(name: string, mod: any)
+	mod.watch = mod.watch or {}
+	modules[name] = mod
+	if started then
+		watchModule(name, mod)
+	end
+end
+
+-- Is the open panel a compact card (module popup = true)? The phone coin plate does not ride in a popup's header.
+function Panels.isPopup(): boolean
+	local mod = if openName then modules[openName] else nil
+	return mod ~= nil and mod.popup == true
 end
 
 function Panels.isOpen(): boolean
@@ -653,6 +736,9 @@ function Panels.init(_root: Instance, hooks: { playTame: (any) -> (), coinBurst:
 	}, contentGroup)
 	Ui.make("UIListLayout", { Padding = UDim.new(0, 10), SortOrder = Enum.SortOrder.LayoutOrder, HorizontalAlignment = Enum.HorizontalAlignment.Center }, content)
 	body = Ui.make("Frame", { Name = "Body", BackgroundTransparency = 1, Size = UDim2.fromScale(1, 1), Visible = false, ZIndex = 3 }, contentGroup)
+	staticList = Ui.make("Frame", { Name = "Static", BackgroundTransparency = 1, Size = UDim2.fromScale(1, 1), Visible = false, ZIndex = 3 }, contentGroup)
+	Ui.make("UIListLayout", { Padding = UDim.new(0, 10), SortOrder = Enum.SortOrder.LayoutOrder, HorizontalAlignment = Enum.HorizontalAlignment.Center }, staticList)
+	Ui.make("UIPadding", { PaddingRight = UDim.new(0, 8), PaddingTop = UDim.new(0, 4) }, staticList)
 	sideFrame = Ui.make("Frame", { Name = "Side", BackgroundTransparency = 1, Visible = false, ZIndex = 3 }, face)
 	Ui.make("UIPadding", { PaddingBottom = UDim.new(0, 20), PaddingRight = UDim.new(0, 8), PaddingTop = UDim.new(0, 4) }, content)
 
@@ -757,20 +843,10 @@ function Panels.init(_root: Instance, hooks: { playTame: (any) -> (), coinBurst:
 	ClientState.onChanged("settings", applySettingsToMotion)
 
 	-- re-render an open panel when something it watches changes (debounced to one render per 0.25 s)
+	started = true
+	Toasts.setInlineSink(Panels.notice)
 	for name, mod in modules do
-		for _, path in mod.watch do
-			ClientState.onChanged(path, function()
-				if openName == name and not dirty then
-					dirty = true
-					task.delay(math.max(0.25, holdUntil - os.clock()), function()
-						dirty = false
-						if openName == name and os.clock() >= holdUntil then
-							render()
-						end
-					end)
-				end
-			end)
-		end
+		watchModule(name, mod)
 	end
 end
 
