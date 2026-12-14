@@ -412,6 +412,16 @@ local function subscribe()
 		end
 	end)
 
+	-- Pass 9: Stage Stamps (R5). A tame logs one StampEarned per stamp; a load that claims old stamps logs one
+	-- StampsBackfilled for the lot.
+	bus(N.StageStampEarned, function(p)
+		if p.source == "Backfill" then
+			AnalyticsService.custom(p.player, "StampsBackfilled", tonumber(p.count) or 0, { tostring(p.points), tostring(p.total) })
+		else
+			AnalyticsService.custom(p.player, "StampEarned", tonumber(p.total) or 0, { tostring(p.stageId), tostring(p.points) })
+		end
+	end)
+
 	bus(N.Rebirth, function(p)
 		AnalyticsService.first(p.player, "FirstRebirth")
 		rawProgression(p.player, Contract.Progression.Rebirth, p.rebirths, "Rebirth" .. tostring(p.rebirths))
@@ -440,6 +450,23 @@ local function subscribe()
 			local player = playerFromUserId(userId)
 			if player and type(tames) == "number" and tames >= 1 then
 				AnalyticsService.custom(player, "FlockJoined", tames, nil)
+			end
+		end
+	end)
+
+	-- pass 9 Team Tame: the finisher's TeamTame, one AssistTame per helper, one AssistDenied per turned-down player
+	bus(N.TeamTame, function(p)
+		local rarity, source = tostring(p.rarity), tostring(p.source)
+		if #p.helpers > 0 then
+			AnalyticsService.custom(p.finisher, "TeamTame", #p.helpers + 1, { rarity, source })
+		end
+		for _, h in p.helpers do
+			AnalyticsService.custom(h.player, "AssistTame", math.floor(h.share * 100 + 0.5), { rarity, source })
+		end
+		for _, d in p.denied do
+			local player = playerFromUserId(d.userId)
+			if player then
+				AnalyticsService.custom(player, "AssistDenied", math.floor(d.share * 100 + 0.5), { tostring(d.reason), rarity })
 			end
 		end
 	end)

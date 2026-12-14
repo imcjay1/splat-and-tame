@@ -31,7 +31,7 @@ Events.Names = {
 	FlockStarted = "FlockStarted", -- Creatures. { endsAt, count }
 	FlockEnded = "FlockEnded", -- Creatures. { tamedBy: { [userId]: number } }
 	PurchaseGranted = "PurchaseGranted", -- Commerce.  { player, productId, robux, kind: "Pass" | "Product" }
-	BoostStarted = "BoostStarted", -- Economy/Commerce. { player, boost: "Luck" | "DoubleCoins" | "Invite", untilTime }
+	BoostStarted = "BoostStarted", -- Economy/Commerce. { player, boost: "Luck" | "DoubleCoins" | "Invite" | "Comeback" (pass 9), untilTime }
 	LureRequested = "LureRequested", -- Commerce.  { player } -> Creatures spawns a Rare+ creature near them
 	StageUnlocked = "StageUnlocked", -- Economy.  { player, stageId, order, cost }
 	StageEntered = "StageEntered", -- World.    { player, stageId, first: boolean }
@@ -57,6 +57,13 @@ Events.Names = {
 	StreakChanged = "StreakChanged", -- Economy.  { player, streak, grace: boolean }
 	RushFinished = "RushFinished", -- Retention. { player, def, success: boolean }
 	CopiesChanged = "CopiesChanged", -- Economy.  { player, creatureId, copies, delta }
+	-- pass 9 Team Tame (R7). Emitted after the helpers' tames are granted, only when someone else had at least
+	-- Combat.assist.share of the paint. helpers: { { player, share, creatureId, rarity } } (granted);
+	-- denied: { { userId, share, reason: "Hits" | "Paint" | "Idle" | "Away" | "Cap" } } (turned down).
+	TeamTame = "TeamTame", -- Creatures. { finisher, uid, creatureId, rarity, source, isFlock, helpers, denied }
+
+	-- pass 9, server bus
+	StageStampEarned = "StageStampEarned", -- Economy (R5). { player, stageId, total, points, count, source: "Tame" | "Backfill" }: one per stamp on a tame (count 1); one for all the stamps a load claimed (Backfill: count stamps, points summed, stageId = the last)
 
 	-- client bus
 	CollectToast = "CollectToast", -- UI (pass 4). { creatureId, rarity, finish, copies } a tame shown as the small toast
@@ -65,6 +72,9 @@ Events.Names = {
 	CinematicStarted = "CinematicStarted", -- UI/Blaster. { rarity }
 	CinematicEnded = "CinematicEnded", -- UI/Blaster. { rarity, skipped: boolean }
 	AimTargetChanged = "AimTargetChanged", -- Blaster. { uid: string? }
+	-- pass 9, client bus (World VFX: cues for the audio layer; cosmetic, never a reward signal)
+	RareSpawnSeen = "RareSpawnSeen", -- Fx. { uid, creatureId, rarity, position: Vector3, distance } first sight of a Rare+ wild creature
+	GateFxBeat = "GateFxBeat", -- Fx. { stageId, beat: "shatter" | "path" | "confetti" } a beat of the gate-opening sequence
 }
 
 -- CoinReason values for CoinsChanged and analytics economy events.
@@ -90,11 +100,12 @@ Events.CoinReason = {
 	Respec = "Respec", -- sink (pass 4)
 	Milestone = "Milestone", -- source (pass 4: milestones, index set steps, weekly)
 	Rush = "Rush", -- source (pass 4); never counts toward an earn-coins quest
+	Code = "Code", -- source (pass 9: a redeemed code); never counts toward an earn-coins quest
 }
 
 -- Announcement kinds for the Announcement remote: data shape per kind.
 Events.Announcements = {
-	RareTame = "RareTame", -- { userId, displayName, creatureId, rarity, finish, oddsOneIn } for Legendary+
+	RareTame = "RareTame", -- { userId, displayName, creatureId, rarity, finish, oddsOneIn, helpers: { { userId, displayName } }? } for Legendary+ (helpers: pass 9 Team Tame)
 	SkyTakeover = "SkyTakeover", -- { userId, displayName, creatureId, palette: {number}, duration } for Secret
 	FlockWarning = "FlockWarning", -- { startsAt }
 	FlockStarted = "FlockStarted", -- { endsAt }

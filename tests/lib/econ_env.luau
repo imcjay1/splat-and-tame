@@ -57,12 +57,14 @@ local Logic: any = {
 	IndexSets = require("../../src/Shared/Logic/IndexSets"),
 	EggShop = require("../../src/Shared/Logic/EggShop"),
 	EggValue = require("../../src/Shared/Logic/EggValue"),
+	PodOdds = require("../../src/Shared/Logic/PodOdds"),
 	Prng = Prng,
 	Gates = require("../../src/Shared/Logic/Gates"),
 	PetMath = require("../../src/Shared/Logic/PetMath"),
 	Progress = require("../../src/Shared/Logic/Progress"),
 	Quests = require("../../src/Shared/Logic/Quests"),
 	Design4 = require("../../src/Shared/Logic/Design4"),
+	StageStamps = require("../../src/Shared/Logic/StageStamps"),
 }
 
 local Env = {}

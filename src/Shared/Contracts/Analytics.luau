@@ -91,6 +91,32 @@ Analytics.Custom = {
 		notes = "Every stage unlock. minutesPlayed = stats.playSeconds / 60, rounded to 0.1, compared with Stage.reachMinutes to re-tune pacing." },
 	PlotDecorTier = { value = "tier", fields = { "source" }, clientReported = false,
 		notes = "Pass 9 hub. An owner's plot decoration tier went up during the session (Config.PlotDecor). source = pen (Pen Space level) or rebirth." },
+	-- pass 9 retention boosts (docs/retention9.md R2, R4, R6, R8)
+	FriendsBonusActive = { value = "friends", fields = {}, clientReported = false,
+		notes = "Pass 9. Logged when a player's friends-in-server count changes to a non-zero value (at most once a minute per player). value = friends counted (capped at Config.Boosts.friends.maxFriends)." },
+	GroupJoined = { value = "podGranted", fields = { "source" }, clientReported = false,
+		notes = "Pass 9. First time the server sees the player in the Kaizen Games group. value = 1 when the one-time pod was granted; source = join | check." },
+	FavouritePrompted = { value = "accepted", fields = {}, clientReported = false,
+		notes = "Pass 9. The one favourite prompt was shown (logged by the server from the BoostSeen remote, key Favourite). value = 1 when the player favourited." },
+	ComebackGranted = { value = "daysAway", fields = {}, clientReported = false,
+		notes = "Pass 9. The welcome-back boost was granted. value = whole days away." },
+	CodeRedeemed = { value = "gateFraction", fields = { "code", "kind" }, clientReported = false,
+		notes = "Pass 9. A code was redeemed. value = the Coins gateFraction (0 for other kinds); kind = Coins | LuckBoost | Egg." },
+	-- Pass 9 (prompts): the gate approach card. Shown once per gate per session; Tapped when the not-ready action is
+	-- pressed (a player trying to open a gate they cannot yet).
+	GateCardShown = { value = "coinPercent", fields = { "stageId", "state" }, clientReported = true,
+		notes = "Pass 9. The full gate approach card opened (once per gate per session). value = coins / gate coins in percent; state = ready | coins | blocked." },
+	GateCardTapped = { value = "coinPercent", fields = { "stageId", "state" }, clientReported = true,
+		notes = "Pass 9. The not-ready action on the gate card was pressed. Same fields as GateCardShown." },
+	-- pass 9: Stage Stamps (docs/retention9.md R5) and the Legendary pity meter (R3)
+	StampEarned = { value = "total", fields = { "stageId", "points" }, clientReported = false,
+		notes = "Pass 9. A Stage Stamp claimed on a tame. value = stamps owned after it; points = skill points it gave (0 or 1)." },
+	StampsBackfilled = { value = "count", fields = { "points", "total" }, clientReported = false,
+		notes = "Pass 9. Logged once on a load that claimed stamps the save already qualified for (older saves). value = stamps claimed, points = skill points given, total = stamps owned after." },
+	StampBookOpened = { value = "stamps", fields = { "source" }, clientReported = true,
+		notes = "Pass 9. The stamp book opened from the Index. value = stamps owned; source = header (the Stamps button) or card (the stage stamp card)." },
+	PityMeterSeen = { value = "left", fields = { "island" }, clientReported = true,
+		notes = "Pass 9. Once per session, the first time the Legendary pity meter shows (Index header). value = tames left to the Legendary." },
 	-- Pass 9 (long-term goals and social)
 	AchievementDone = { value = "minutesPlayed", fields = { "achievementId", "tier" }, clientReported = false },
 	AchievementClaimed = { value = "coins", fields = { "achievementId", "tier" }, clientReported = false },
@@ -100,6 +126,24 @@ Analytics.Custom = {
 	AchievementsOpened = { value = "ready", fields = { "source" }, clientReported = true },
 	GateStuck = { value = "coinsShortFraction", fields = { "stageId" }, clientReported = false,
 		notes = "Logged when the GateStuck offer condition fires (Economy.offers.gateStuck), whether or not the offer is shown. value = 1 - coins / gate coins." },
+	-- pass 9 Team Tame (R7), from the Events TeamTame bus event
+	TeamTame = { value = "teamSize", fields = { "rarity", "source" }, clientReported = false,
+		notes = "Logged for the finisher of a tame that also gave at least one assist. teamSize = finisher + helpers." },
+	AssistTame = { value = "sharePercent", fields = { "rarity", "source" }, clientReported = false,
+		notes = "Logged for each helper who got an assist tame. sharePercent = their share of the paint at the tame, 0..100." },
+	AssistDenied = { value = "sharePercent", fields = { "reason", "rarity" }, clientReported = false,
+		notes = "A player had at least Combat.assist.share of the paint but did not qualify. reason: Hits | Paint | Idle | Away | Cap. For tuning the anti-AFK rules." },
+	-- Pass 9 egg hatch (client-reported through ClientEvent)
+	HatchShown = { value = "seconds", fields = { "rarity", "mode", "count" }, clientReported = true,
+		notes = "One per hatch presentation. rarity = the best result; mode = one, three, all, auto, nest; count = pods opened; seconds = time on screen." },
+	HatchSkipped = { value = "secondsWatched", fields = { "rarity", "mode" }, clientReported = true,
+		notes = "The player tapped through a hatch before it ended." },
+	AutoOpenStopped = { value = "hatches", fields = { "reason" }, clientReported = true,
+		notes = "Auto open ended. reason = Rare (Legendary or better), NewSpecies, Coins, Stock, PenFull, Player, Error; hatches = pods opened in the run." },
+	PodOddsOpened = { value = "bestRank", fields = { "eggId" }, clientReported = true,
+		notes = "The pod's drop table was opened from the shelf. bestRank = rank of the best rarity it can give." },
+	EquipBestUsed = { value = "changed", fields = { "source" }, clientReported = true,
+		notes = "Equip best on the Pets team strip. changed = 1 when the team changed, else 0." },
 }
 
 -- Progression: island reached (index = island order), stage reached (index = Stage.order, logged on

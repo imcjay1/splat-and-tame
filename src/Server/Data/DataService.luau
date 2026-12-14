@@ -39,12 +39,14 @@ local Logic = {
 	IndexSets = require(LogicFolder:WaitForChild("IndexSets")),
 	EggShop = require(LogicFolder:WaitForChild("EggShop")),
 	EggValue = require(LogicFolder:WaitForChild("EggValue")),
+	PodOdds = require(LogicFolder:WaitForChild("PodOdds")),
 	Prng = require(LogicFolder:WaitForChild("Prng")),
 	Gates = require(LogicFolder:WaitForChild("Gates")),
 	PetMath = require(LogicFolder:WaitForChild("PetMath")),
 	Progress = require(LogicFolder:WaitForChild("Progress")),
 	Quests = require(LogicFolder:WaitForChild("Quests")),
 	Design4 = require(LogicFolder:WaitForChild("Design4")),
+	StageStamps = require(LogicFolder:WaitForChild("StageStamps")), -- pass 9, R5
 }
 
 local E = Engine.create({
@@ -766,6 +768,18 @@ function DataService.pityDue(player: Player): string?
 	return if s then E.pityDue(s) else nil
 end
 
+-- Stage Stamps (pass 9, R5): the stamp hint for a stage, for the gate approach card and anything server-side that
+-- wants to say "catch 2 species here for a stamp". { stageId, need, have, total, missing: { CreatureId }, stamped }
+-- or nil (no profile, unknown stage, or a stage with no stamp set). The client has the same answer in
+-- UI/StageStamps.nextHint (it reads the patched index and stamps).
+function DataService.stampHint(player: Player, stageId: string): { [string]: any }?
+	local s = loadedSession(player)
+	if not s or type(stageId) ~= "string" then
+		return nil
+	end
+	return E.stampHint(s, stageId)
+end
+
 -- { rate, capSeconds } of the player's offline earnings now (tree and streak included).
 function DataService.getOfflineRules(player: Player): { [string]: number }
 	local s = loadedSession(player)
@@ -969,6 +983,15 @@ function DataService.setPetBuffs(player: Player, buffs: { [string]: number })
 	if s then
 		DataService.act(player, function(sess)
 			E.setPetBuffs(sess, buffs)
+		end)
+	end
+end
+
+-- Pass 9: a standing bonus from another service (transient, never saved); 0, 0 removes it. See Contracts/Services.
+function DataService.setBonusSource(player: Player, name: string, coins: number, luck: number)
+	if loadedSession(player) then
+		DataService.act(player, function(sess)
+			E.setBonusSource(sess, name, coins, luck)
 		end)
 	end
 end
