@@ -76,4 +76,11 @@ local Shop = {
 	rareGateFraction = 1.0,
 }
 
-return { Eggs = Eggs, Shop = Shop, StageEggs = StageEggs, StageShop = StageShop }
+-- Pass 9 egg hatch: one BuyEggs call opens up to maxPerBuy pods of one kind (the server stops early when stock or
+-- coins run out). multiCount is the "Open 3" button; "Open all" asks for maxPerBuy.
+local Hatch = {
+	multiCount = 3,
+	maxPerBuy = 10,
+}
+
+return { Eggs = Eggs, Shop = Shop, StageEggs = StageEggs, StageShop = StageShop, Hatch = Hatch }
