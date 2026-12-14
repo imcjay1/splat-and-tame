@@ -7,7 +7,27 @@ local T = require("../src/Client/UI/Theme7")
 local K = require("../src/Client/UI/Kit7")
 local L = require("../src/Client/UI/Layout")
 local PL = require("../src/Client/UI/PetsUi/PageLayout")
+local Spacing = require("./lib/spacing") -- the shared drawn-edge walker (Kit7.drawn / drawnGap): one rule for every panel
 K.use(T)
+
+-- Walks the page's rect tree with the shared walker: every group of siblings as Spacing items (bleed = the outline
+-- drawn outside the rect; the rects already hold their block edges), 8 pt apart, cards 12, two lines of copy 4.
+-- Containment (a child inside its parent or its scroller's content) comes from PageLayout.violations.
+local function walk(where: string, node: any)
+	local kids = node.children or {}
+	local items = {}
+	for _, k in kids do
+		local line = k.line or PL.LINE[k.kind] or 0
+		table.insert(items, { name = k.name, rect = k.rect, bleed = K.bleedOf(line, 0),
+			group = if k.kind == "card" then "card" elseif k.kind == "text" then "text" else nil })
+	end
+	if #items > 1 then
+		Spacing.check(t, where .. " / " .. node.name, items, 8, { card = 12, text = 4 })
+	end
+	for _, k in kids do
+		walk(where, k)
+	end
+end
 
 local DEVICES = {
 	{ name = "phone landscape", w = 844, h = 390, touch = true },
@@ -39,7 +59,9 @@ t.test("no two sibling cards, buttons, chips or text blocks closer than 8 pt, at
 		for _, pets in { 0, 3, 11, 40 } do
 			for _, slots in { 1, 3, 5 } do
 				local p = pageFor(v, pets, slots)
-				local bad = PL.violations(PL.tree(p, T.edge.button, T.edge.card, pets), PL.GAP)
+				local tree = PL.tree(p, T.edge.button, T.edge.card, pets)
+				walk(string.format("%s, %d pets, %d slots", v.name, pets, slots), tree)
+				local bad = PL.violations(tree, PL.GAP) -- the same drawn rule, plus containment
 				t.eq(#bad, 0, string.format("%s, %d pets, %d slots: %s", v.name, pets, slots, table.concat(bad, "; ")))
 			end
 		end
@@ -113,7 +135,14 @@ t.test("everything at once: PC and tablet get three columns that never scroll; p
 			t.ok(d.equip.y == d.levelUp.y and d.levelUp.y == d.release.y, v.name .. ": the three actions in one row")
 			-- the strip heads the grid column only, so the detail column has the full height
 			t.ok(p.strip.rect.w <= p.gridCol.w and p.detailCol.y == 0, v.name)
-			t.eq(#p.strip.chips, 2, v.name .. ": Sort and Show in the strip")
+			-- QA ui8: Sort and Show left the strip for one filter button, so the team slots are touch targets
+			t.eq(#p.strip.chips, 0, v.name .. ": no chips in the strip")
+			t.ok(p.filter ~= nil and (p.filter :: any).w >= 48 and (p.filter :: any).h >= 48, v.name .. ": one 48 pt filter button")
+			t.ok((p.filter :: any).x >= p.strip.rect.w and (p.filter :: any).y < p.gridCol.y, v.name .. ": beside the strip, at the top of the grid column")
+			for _, n in { 1, 2, 3, 4, 5 } do
+				local q = pageFor(v, 11, n)
+				t.ok(q.strip.slotSize >= PL.MIN_SLOT_PHONE, string.format("%s: %d team slots of %d pt", v.name, n, q.strip.slotSize))
+			end
 		else
 			t.eq(p.mode, "three", v.name)
 			local total = p.gridCol.w + p.detailCol.w + (p.upgradeCol :: any).w

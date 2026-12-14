@@ -6,7 +6,7 @@
 --             columns: the grid (about 44 percent; it scrolls, it is a collection, and "Get more pets" is its first
 --             tile so it is always in view), the selected pet's detail card (about 28) and the Upgrade card with the
 --             fuse ladder (about 28). The strip, the detail card and the Upgrade card never scroll.
---   "phone"   landscape phones: two columns. The team strip (with compact Sort and Show) heads the grid column;
+--   "phone"   landscape phones: two columns. The team strip (44 pt slots) and one filter button head the grid column;
 --             the detail column runs the full height with a compact card: a 64 pt render with name, level, rarity
 --             and power beside it, Equip / Level up / Release in one row, then the ladder strip (three steps and
 --             the fuse button). All of that is on the first screen; the result line, Substitutes and the boosts
@@ -54,32 +54,25 @@ export type Strip = {
 	slotSize: number,
 }
 
--- slotCount: open slots plus the one locked slot shown. phone: the compact sizes. withChips: the strip also carries
--- the Sort and Show chips (landscape phones).
-function PageLayout.strip(w: number, h: number, slotCount: number, phone: boolean, withChips: boolean?): Strip
-	local pad = if phone then 12 else PageLayout.PAD
-	local labelW = if phone then 56 else 96
+-- slotCount: open slots plus the one locked slot shown. phone: the compact sizes. A phone's slots are touch targets
+-- of at least MIN_SLOT_PHONE (44 pt): the boost line gives up its room first when they would be smaller.
+PageLayout.MIN_SLOT_PHONE = 44
+function PageLayout.strip(w: number, h: number, slotCount: number, phone: boolean): Strip
+	local pad = if phone then 8 else PageLayout.PAD
+	local labelW = if phone then 44 else 96
 	local boostW = if phone then 112 else 160
-	local chipW = if phone then 72 else 96 -- phones: the mode alone ("Power", "All")
-	local chips: { Rect } = {}
 	local right = w - pad
-	if withChips then
-		local cy = math.floor((h - PageLayout.CHIP_H) / 2)
-		chips[2] = r(right - chipW, cy, chipW, PageLayout.CHIP_H)
-		chips[1] = r(right - chipW * 2 - CTRL_GAP, cy, chipW, PageLayout.CHIP_H)
-		right = chips[1].x - 16 -- a slot's 5 pt frame | a chip's 3 pt outline: 8 + 5 + 3
-	end
 	local boost = r(right - boostW, 8, boostW, h - 16)
 	local label = r(pad, 8, labelW, h - 16)
-	-- the slots between the label and the boost, square. When they would be smaller than 28 the boost line gives up
-	-- its room (portrait phones): the slots matter more, and the detail card says each pet's boost.
 	local x0 = label.x + labelW + TEXT_GAP
 	local n = math.max(1, slotCount)
 	local function sizeFor(room: number): number
 		return math.floor(math.min(h - 20, (room - (n - 1) * TILE_GAP) / n))
 	end
+	local minSlot = if phone then PageLayout.MIN_SLOT_PHONE else 28
 	local size = sizeFor(boost.x - TEXT_GAP - x0)
-	if size < 28 then
+	if size < minSlot then
+		-- the slots matter more than the boost line (the detail card says each pet's boost)
 		boost = r(right, 8, 0, h - 16)
 		size = sizeFor(right - x0)
 	end
@@ -89,7 +82,7 @@ function PageLayout.strip(w: number, h: number, slotCount: number, phone: boolea
 	for i = 1, n do
 		slots[i] = r(x0 + (i - 1) * (size + TILE_GAP), sy, size, size)
 	end
-	return { rect = r(0, 0, w, h), label = label, slots = slots, boost = boost, chips = chips, slotSize = size }
+	return { rect = r(0, 0, w, h), label = label, slots = slots, boost = boost, chips = {}, slotSize = size }
 end
 
 ------------------------------------------------------------------------ grid
@@ -361,7 +354,8 @@ end
 ------------------------------------------------------------------------ the page
 export type Page = {
 	mode: string, stacked: boolean, phone: boolean,
-	strip: Strip, chips: { Rect }, -- Sort and Show above the grid (empty when the strip has them)
+	strip: Strip, chips: { Rect }, -- Sort and Show above the grid (tablet, PC, portrait phones)
+	filter: Rect?, -- landscape phones: ONE compact filter button beside the strip, opening the Sort / Show menu
 	gridCol: Rect, grid: Grid,
 	detailCol: Rect, detail: Detail, upgradeCol: Rect?, upgrade: Upgrade?, detailContentH: number,
 }
@@ -384,20 +378,24 @@ function PageLayout.page(w: number, h: number, form: string?, minTouch: number, 
 		return col.y + PageLayout.CHIP_H + CTRL_GAP
 	end
 	if mode == "phone" then
-		local stripH = 56
-		local gw = math.floor((w - G) * 0.6)
-		local strip = PageLayout.strip(gw, stripH, slotCount, true, true)
+		-- the top of the grid column: the team strip, then one 48 pt filter button (QA ui8: Sort and Show in the strip
+		-- squeezed the team slots to 20 pt; they are at least 44 now)
+		local stripH = 64
+		local gw = math.floor((w - G) * 0.61) -- room for five 44 pt team slots and the filter button
+		local fb = 48
+		local strip = PageLayout.strip(gw - CTRL_GAP - fb, stripH, slotCount, true)
+		local filter = r(gw - fb, math.floor((stripH - fb) / 2), fb, fb)
 		local gridCol = r(0, stripH + G, gw, h - stripH - G)
 		local detailCol = r(gw + G, 0, w - gw - G, h)
 		local grid = PageLayout.grid(gridCol, tiles, true, cEdge)
 		local detail = PageLayout.compact(detailCol.w - 8, minTouch, bEdge, form)
 		return {
-			mode = mode, stacked = false, phone = true, strip = strip, chips = chips, gridCol = gridCol, grid = grid,
+			mode = mode, stacked = false, phone = true, strip = strip, chips = chips, filter = filter, gridCol = gridCol, grid = grid,
 			detailCol = detailCol, detail = detail, upgradeCol = nil, upgrade = nil, detailContentH = detail.h + cEdge,
 		}
 	end
 	local stripH = if phone then 56 else 64
-	local strip = PageLayout.strip(w, stripH, slotCount, phone, false)
+	local strip = PageLayout.strip(w, stripH, slotCount, phone)
 	local top = stripH + G
 	local colH = h - top
 	if mode == "three" then
@@ -496,9 +494,6 @@ function PageLayout.tree(p: Page, buttonEdge: number?, cardEdge: number?, pets: 
 	for i, sl in s.slots do
 		table.insert(stripKids, node("Slot" .. i, "tile", sl))
 	end
-	for i, c in s.chips do
-		table.insert(stripKids, node(if i == 1 then "Sort" else "Show", "button", c))
-	end
 	local gridKids: { Node } = {}
 	local n = math.min((pets or 11) + 1, 24)
 	for i = 1, n do
@@ -547,6 +542,9 @@ function PageLayout.tree(p: Page, buttonEdge: number?, cardEdge: number?, pets: 
 	end
 	for i, c in p.chips do
 		table.insert(pageKids, node(if i == 1 then "Sort" else "Show", "button", c))
+	end
+	if p.filter then
+		table.insert(pageKids, node("Filter", "button", p.filter))
 	end
 	local right = dcol.x + dcol.w
 	if p.upgradeCol then

@@ -324,6 +324,10 @@ def render(m, out, fonts, bg, creatures, name):
         return v if isinstance(v, list) else []
     for i, c in enumerate(lst(st["chips"])):
         button(cv, rr(c, ox, oy), "paper", "Power" if i == 0 else "All", size=14, edge=4, radius=12)
+    if isinstance(page.get("filter"), dict):
+        fb = rr(page["filter"], ox, oy)
+        button(cv, fb, "paper", "", edge=4, radius=12)
+        cv.icon("leaderboard", (fb[0] + 10, fb[1] + 8, fb[2] - 10, fb[3] - 12))
     for i, c in enumerate(lst(page["chips"])):
         button(cv, rr(c, ox, oy), "paper", "Sort: Power" if i == 0 else "Show: All", size=14, edge=4, radius=12)
     # grid well, clipped to the well
