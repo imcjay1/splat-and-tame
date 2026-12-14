@@ -9,6 +9,12 @@ NoticeThrottle.PEN_FULL_SECONDS = 180 -- QA ui7 round 2, N18: once per 3 minutes
 -- A plain toast that has just been shown is not shown again with the same words inside this window (N18: "Your
 -- daily gift is ready" twice, back to back). Rows still on screen merge instead; collect rows are never dropped.
 NoticeThrottle.REPEAT_SECONDS = 20
+-- Held toasts come back only when nothing modal has been up for this long (QA ui7 round 4: "Upgrade unlocked"
+-- flickered for 0.2 to 0.4 s in the gap between two unlock cards). The card queue's own gap is 0.35 s.
+NoticeThrottle.SETTLE_SECONDS = 0.9
+function NoticeThrottle.settled(lastModalAt: number, now: number): boolean
+	return now - lastModalAt >= NoticeThrottle.SETTLE_SECONDS
+end
 
 export type State = { [string]: { at: number, sig: string } }
 

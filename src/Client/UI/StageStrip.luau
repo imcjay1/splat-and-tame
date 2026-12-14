@@ -161,8 +161,8 @@ end
 
 -- rect: the whole strip block (card plus overhang), design px. Compact phones pass opts: the card's and the gate
 -- detail's rects inside the block (the block spans both so the detail is never clipped by its CanvasGroup).
-function StageStrip.applyLayout(info: Layout.Info, rect: Layout.Rect, cardH: number, opts: { card: Layout.Rect, chip: Layout.Rect }?)
-	compact = opts ~= nil
+function StageStrip.applyLayout(info: Layout.Info, rect: Layout.Rect, cardH: number, opts: { card: Layout.Rect, chip: Layout.Rect, compact: boolean? }?)
+	compact = opts ~= nil and opts.compact == true
 	local cardX, cardY, cardW = 0, 0, rect.w
 	if opts then
 		cardX, cardY, cardW = opts.card.x, opts.card.y, opts.card.w

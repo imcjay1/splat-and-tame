@@ -70,10 +70,16 @@ local function check(name: string, w: number, h: number, centreChecks: boolean)
 	local z = L.phoneZones(info)
 	local W, H = info.viewW, info.viewH
 
-	-- coverage
+	-- coverage: what is drawn, so the rail counts tile by tile (the 8 pt gaps between tiles show the map, owner 15 Dec)
 	local list = {}
-	for _, r in standing(hud) do
-		table.insert(list, r)
+	for n, r in standing(hud) do
+		if n ~= "rail" then
+			table.insert(list, r)
+		end
+	end
+	for i = 1, hud.sideCols * hud.sideRows do
+		local c, rr = L.gridCell(i, hud.sideCols)
+		table.insert(list, { x = hud.rail.x + c * (hud.sideSize + hud.sideGap), y = hud.rail.y + rr * (hud.sideSize + hud.sideGapV), w = hud.sideSize, h = hud.sideSize })
 	end
 	local share = unionArea(list) / (W * H)
 	t.ok(share <= 0.15 + 1e-9, string.format("%s: standing HUD covers %.1f %% of the view", name, share * 100))
@@ -170,9 +176,7 @@ t.test("compact only for landscape phones up to a 450 px short side; tablets and
 	t.ok(not hud.compact and hud.more.w == 0 and hud.xpScale == 1)
 end)
 
-t.test("compact objective: under the coin plate where it fits above the centre box, beside it otherwise", function()
-	local tall = L.hud(L.compute(932, 450, true, nil), 6, OPTS)
-	t.ok(tall.goal.y >= tall.coins.y + tall.coins.h, "932x450: under the plate")
+t.test("compact objective: beside the coin plate, between the rail and the plate", function()
 	local frame = L.hud(L.compute(750, 330, true, nil), 6, OPTS)
 	t.ok(frame.goal.x + frame.goal.w <= frame.coins.x, "750x330: left of the plate")
 	t.ok(frame.goal.x >= frame.rail.x + frame.rail.w, "750x330: right of the rail")

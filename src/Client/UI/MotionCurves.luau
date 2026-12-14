@@ -292,7 +292,9 @@ end
 
 -- Button press: squashed while held, a quick stretch on release, then back to rest.
 -- releaseKick is the starting velocity (scale units per second) of the release spring: about +0.04 of overshoot past rest.
-M.press = { downScale = 0.93, downSquash = 0.06, releaseStretch = -0.05, releaseKick = 6, hoverScale = 1.05, hoverLift = 2, sink = 3 }
+-- Polish 8 (A4, A8): scale 0.96 on the way down; hover is a 2 px lift and one shine sweep, not a swell; `sink` is
+-- only the fallback now, since a kit button carries its own depth (its edge less 2) in the PressDepth attribute.
+M.press = { downScale = 0.96, downSquash = 0.06, releaseStretch = -0.05, releaseKick = 6, hoverScale = 1, hoverLift = 2, sink = 3, idleShine = 3.5 }
 
 -- Pop-in: scale starts here and springs to 1 ("bouncy" overshoots about 20 percent of the gap).
 M.popIn = { from = 0.6, staggerFrom = 0.86, rise = 14, fade = 0.14 }

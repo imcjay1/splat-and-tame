@@ -150,6 +150,10 @@ StageBanner.setCoinHooks(Hud.coinsTarget, function(n: number)
 end)
 AlphaPlates.init()
 Banners.setCinematicProbe(Cinematics.isPlaying)
+-- polish 8: the Golden Flock is a normal toast (tone "flock": the flock icon), so it waits for panels like the rest
+Banners.setFlockToast(function(text: string, seconds: number)
+	Toasts.showText("flock", text, "flock", seconds)
+end)
 
 ------------------------------------------------------------------------ layout
 local function applyLayout()
@@ -176,7 +180,7 @@ local function applyLayout()
 		if info.form == "phone" then
 			return nil
 		end
-		return Layout.coinPlateBottomPx(rects, info.scale, inset, 6)
+		return Layout.panelClearPx(rects, info.scale, inset)
 	end)
 	Panels.applyLayout(info)
 	Notify.applyLayout(info, rects)
