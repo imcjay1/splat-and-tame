@@ -23,7 +23,7 @@ local INSET = { top = 58, left = 0, bottom = 0, right = 0 }
 -- form and touch size
 local function bodyFor(v: any): (number, number, any)
 	local info = L.compute(v.w, v.h, v.touch, INSET)
-	local s = K.shell(info.form, info.viewW, info.viewH, info.scale, info.margin, nil, false, true)
+	local s = K.shell(info.form, info.viewW, info.viewH, info.scale, info.margin, nil, false, nil, true)
 	local b = K.bands(s, false, false, 0)
 	return b.contentW, b.contentH, info
 end
@@ -105,7 +105,7 @@ t.test("everything at once: PC and tablet get three columns that never scroll; p
 	end
 	-- the large window: about 80 x 80 percent on PC, the normal one 70 x 72
 	local info = L.compute(1280, 720, false, INSET)
-	local big = K.shell(info.form, info.viewW, info.viewH, info.scale, info.margin, nil, false, true)
+	local big = K.shell(info.form, info.viewW, info.viewH, info.scale, info.margin, nil, false, nil, true)
 	local normal = K.shell(info.form, info.viewW, info.viewH, info.scale, info.margin)
 	t.ok(big.w / info.viewW >= 0.78 and big.h / info.viewH >= 0.78, "PC large window about 80 x 80 percent")
 	t.ok(normal.w < big.w and normal.h < big.h)

@@ -59,6 +59,7 @@ export type Screen7 = {
 TreeModel.screen7Config = {
 	-- The brand book drew a 62 px rail, which cut "Companion" short (QA N10): the rail is as wide as the longest
 	-- branch name at the smallest readable text (TreeModel.railWidth), never under railW.
+	resetSmall = 44,
 	railW = 62, railGap = 4, railTile = 48, resetH = 40, railText = 12, railPad = 3,
 	detail = { phone = { 168, 206 }, wide = { 200, 256 } }, -- the card gives way before the board does
 	stackBelow = 520, -- narrower than this and the card cannot sit beside the board
@@ -69,21 +70,26 @@ TreeModel.screen7Config = {
 -- right from the board's left edge. The name is never cut short: the text steps down a size until the whole row
 -- fits the board with `clear` px to spare, so a hovered or pressed tab cannot reach the detail card beside it.
 -- Widths come from an average glyph width (the row is laid out before any text exists to measure), kept generous.
+-- `spent` (points spent per branch) decides who gets a chip: only a branch with points in it (polish pass 8: an
+-- untouched branch's tab is its icon and name and nothing else). Without `spent` every tab keeps room for one.
 export type TabRow7 = { text: number, icon: number, count: number, -- count 0: no chip, the row is too tight for one
+	chips: { number }, -- the chip's width on each tab: `count`, or 0 for a branch with nothing spent
 	 pad: number, inner: number, nameW: { number }, widths: { number }, total: number }
 TreeModel.tabRow7Config = { glyph = 0.62, maxText = 18, minText = 11, count = 22, pad = 8, inner = 5, clear = 8 }
-function TreeModel.tabRow7(names: { string }, available: number, tabsH: number, gap: number): TabRow7
+function TreeModel.tabRow7(names: { string }, available: number, tabsH: number, gap: number, spent: { number }?): TabRow7
 	local cfg = TreeModel.tabRow7Config
 	local n = math.max(1, #names)
 	local room = available - cfg.clear - (n - 1) * gap
 	local icon = math.max(16, tabsH - 22)
-	local out: TabRow7 = { text = cfg.minText, icon = icon, count = cfg.count, pad = cfg.pad, inner = cfg.inner, nameW = {}, widths = {}, total = 0 }
+	local out: TabRow7 = { text = cfg.minText, icon = icon, count = cfg.count, chips = {}, pad = cfg.pad, inner = cfg.inner, nameW = {}, widths = {}, total = 0 }
 	local function build(text: number, ic: number, pad: number, count: number): number
 		local sum = 0
 		for i, name in names do
 			local nameW = math.ceil(#name * text * cfg.glyph) + 2
 			out.nameW[i] = nameW
-			out.widths[i] = pad + ic + cfg.inner + nameW + (if count > 0 then cfg.inner + count else 0) + pad
+			local chip = if spent and (spent[i] or 0) <= 0 then 0 else count
+			out.chips[i] = chip
+			out.widths[i] = pad + ic + cfg.inner + nameW + (if chip > 0 then cfg.inner + chip else 0) + pad
 			sum += out.widths[i]
 		end
 		out.text, out.icon, out.pad, out.count = text, ic, pad, count
@@ -126,7 +132,7 @@ function TreeModel.railWidth(names: { string }?): number
 	return math.max(cfg.railW, math.ceil(need / 2) * 2)
 end
 
-function TreeModel.screen7(T7: any, w: number, h: number, form: string, branchCount: number, tabNames: { string }?): Screen7
+function TreeModel.screen7(T7: any, w: number, h: number, form: string, branchCount: number, tabNames: { string }?, tabSpent: { number }?): Screen7
 	local cfg = TreeModel.screen7Config
 	local node: number = pick(T7.component.treeNode.size, form)
 	local n = math.max(1, branchCount)
@@ -168,7 +174,8 @@ function TreeModel.screen7(T7: any, w: number, h: number, form: string, branchCo
 	end
 	local gap = T7.space.m
 	local tabsH: number = pick(T7.component.panel.tabs.height, form)
-	local btnH: number = pick(T7.component.button.height.medium, form)
+	-- Reset is a quiet small button under the card (polish pass 8 A4: 44 px with its edge), not a full slab
+	local btnH: number = math.max(TreeModel.screen7Config.resetSmall, pick(T7.component.button.height.small, form))
 	local boardMin = TreeModel.TIERS * (node + 12) + 24
 	local detailW = math.clamp(w - gap - boardMin, cfg.detail.wide[1], cfg.detail.wide[2])
 	local boardW = w - gap - detailW
@@ -176,7 +183,7 @@ function TreeModel.screen7(T7: any, w: number, h: number, form: string, branchCo
 	local row: TabRow7? = nil
 	if tabNames and #tabNames == n then
 		-- sized to their content, inside the board's width, never under the detail card
-		local r = TreeModel.tabRow7(tabNames, boardW, tabsH, tabGap)
+		local r = TreeModel.tabRow7(tabNames, boardW, tabsH, tabGap, tabSpent)
 		local x = 0
 		for i = 1, n do
 			tabs[i] = { x = x, y = 0, w = r.widths[i], h = tabsH }
@@ -317,7 +324,9 @@ end
 
 -- The short gate under a locked node. Stage gates (capstones) win over level gates; a node whose only missing
 -- piece is the skill before it names that skill's tier. nil when nothing is missing but points.
-export type Gate = { kind: string, value: number } -- kind: "Stage" | "Level" | "Tier" | "Feature"
+-- "Needs": the skill before it has no rank yet; `id` names that skill and `value` is its tier. The chip shows an
+-- arrow back along the path (never "Tier N": polish pass 8) and the detail card says "Needs Heavy Paint".
+export type Gate = { kind: string, value: number, id: string? } -- kind: "Stage" | "Level" | "Needs" | "Feature"
 function TreeModel.gate(tree: any, node: Node, ranks: { [string]: number }, level: number, highestStage: number, featureOpen: boolean, unlockLevel: number?): Gate?
 	if not featureOpen then
 		return { kind = "Feature", value = unlockLevel or 0 }
@@ -331,7 +340,7 @@ function TreeModel.gate(tree: any, node: Node, ranks: { [string]: number }, leve
 		if type(r) ~= "number" or r < 1 then
 			for _, other in tree.nodes do
 				if other.id == req then
-					return { kind = "Tier", value = other.row }
+					return { kind = "Needs", value = other.row, id = req }
 				end
 			end
 		end
@@ -570,12 +579,12 @@ end
 -- The whole stat row for a column of colW: the values at their usual sizes if the name then fits beside them;
 -- otherwise the values step down (never under 12 and 14 px) to give the name room. The name always wins.
 export type StatRow7 = { valuesW: number, nowSize: number, nextSize: number, label: StatLabel7 }
-function TreeModel.statRow7(label: string, from: string?, to: string, colW: number, nowSize: number, nextSize: number): StatRow7
+function TreeModel.statRow7(label: string, from: string?, to: string, colW: number, nowSize: number, nextSize: number, labelSize: number?): StatRow7
 	local out: StatRow7? = nil
 	for _, step in { { 0, 0 }, { 1, 2 }, { 2, 2 }, { 2, 4 } } do
 		local ns, xs = math.max(12, nowSize - step[1]), math.max(14, nextSize - step[2])
 		local valuesW = TreeModel.valuesWidth7(from, to, ns, xs, colW)
-		local fit = TreeModel.statLabel7(label, colW - valuesW - 4, nowSize)
+		local fit = TreeModel.statLabel7(label, colW - valuesW - 4, labelSize or nowSize)
 		out = { valuesW = valuesW, nowSize = ns, nextSize = xs, label = fit }
 		if fit.fits then
 			break

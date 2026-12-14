@@ -217,7 +217,8 @@ function PlayerData.default(now: number): Data
 			secrets = 0,
 			robuxSpent = 0,
 		},
-		-- v4 (14 Dec movement): alwaysSprint is the sprint toggle (touch tile and Settings), autoRun the auto-run toggle
+		-- v4 (14 Dec movement): alwaysSprint is the sprint toggle (touch tile and Settings); autoRun means the player uses
+		-- auto-run (the tile is highlighted). It never starts a run on join: running starts with a tap or R each session.
 		settings = { lowEffects = false, music = true, sfx = true, skipCinematics = false, reducedMotion = false, alwaysSprint = false, autoRun = false },
 		copies = {},
 		level = 1,

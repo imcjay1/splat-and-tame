@@ -12,7 +12,7 @@ K.use(T)
 local out = {}
 for name, v in { pc = { 1280, 720, false }, phone = { 844, 390, true } } do
 	local info = L.compute(v[1], v[2], v[3], { top = 58, left = 0, bottom = 0, right = 0 })
-	local s = K.shell(info.form, info.viewW, info.viewH, info.scale, info.margin, nil, false, true) -- Pets: the large window
+	local s = K.shell(info.form, info.viewW, info.viewH, info.scale, info.margin, nil, false, nil, true) -- Pets: the large window
 	local b = K.bands(s, false, false, 0)
 	local p = PL.page(b.contentW, b.contentH, info.form, info.minTouch, 12, 4, T.edge.button, T.edge.card)
 	local cells = {}

@@ -8,7 +8,8 @@
 -- server writes WalkSpeed (SetSprint). Firing never cancels sprint. While sprinting on the ground the camera widens by
 -- sprintFovKick (eased, skipped with Reduce motion) and a light dust puff trails the feet (skipped with Low effects).
 --
--- Auto-run: the touch tile, R on a keyboard, or the Settings row. The character runs along the camera's flat forward
+-- Auto-run: a tap on the touch tile or R (never a join; the Settings row only remembers the feature and lights the
+-- tile, and turning it off stops a run). The character runs along the camera's flat forward
 -- while the stick is released; any stick or key input steers; jump works as normal. A panel, popup, centre moment or
 -- cinematic pauses it; being blocked on the ground for over wallSeconds stops it; dying stops it.
 
@@ -46,7 +47,8 @@ local controls: any = nil
 local fovApplied = 0
 local dust: ParticleEmitter? = nil
 local lastButtons = -10
--- PlayerData v4: the toggles are saved in settings.alwaysSprint and settings.autoRun and restored on join
+-- PlayerData v4: settings.alwaysSprint (the sprint toggle) and settings.autoRun ("uses auto-run": a highlighted tile,
+-- never a run on join) are restored on join and saved on change
 local SAVE_INTERVAL = 0.6 -- SetSetting allows 2/s (burst 4), shared with the other settings
 local sync: SettingSync.State? = nil -- nil until the saved values have been restored
 local ClientState: any = nil
@@ -60,9 +62,14 @@ do
 	end
 end
 
+-- A tap on the tile or R: the only ways a run starts. Starting one also remembers that the player uses auto-run.
 local function toggleAutoRun()
 	AutoRunLogic.toggle(auto)
-	MovementSettings.set("autoRun", AutoRunLogic.isOn(auto))
+	local on = AutoRunLogic.isOn(auto)
+	MovementSettings.set("autoRun", on)
+	if on then
+		MovementSettings.set("autoRunUsed", true)
+	end
 end
 
 -- Roblox's shift lock listens to a BoundKeys StringValue under its MouseLockController; moving it off LeftShift
@@ -205,7 +212,9 @@ local function step(dt: number)
 
 	local sy = sync
 	if sy then
-		local key, value = SettingSync.next(sy, { alwaysSprint = MovementSettings.get("sprintToggle"), autoRun = MovementSettings.get("autoRun") }, now, SAVE_INTERVAL)
+		local key, value = SettingSync.next(sy, SettingSync.saveable({
+			sprintToggle = MovementSettings.get("sprintToggle"), autoRunUsed = MovementSettings.get("autoRunUsed"),
+		}), now, SAVE_INTERVAL)
 		if key ~= nil and value ~= nil then
 			Net.send("SetSetting", key, value)
 			pcall(ClientState.setLocal, "settings." .. key, value)
@@ -218,8 +227,9 @@ local function step(dt: number)
 	end
 end
 
--- On join: wait for the first snapshot and the first character (whose spawn stops auto-run), then turn the saved
--- toggles back on. Auto-run restored this way starts paused under the intro and any centre card.
+-- On join: wait for the first snapshot and the first character, then bring back Always sprint and the auto-run
+-- highlight. A run is never restored (coordinator, 14 Dec: it would run new sessions off ledges or onto the tutorial
+-- bridge before the player has looked around); it starts only with a tap or R.
 local function restoreSaved()
 	if not ClientState then
 		return
@@ -232,11 +242,10 @@ local function restoreSaved()
 		player.CharacterAdded:Wait()
 	end
 	task.wait() -- let onCharacter's stop run first
-	local saved = if type(state.settings) == "table" then state.settings else {}
-	local alwaysSprint, autoRun = saved.alwaysSprint == true, saved.autoRun == true
-	MovementSettings.set("sprintToggle", alwaysSprint)
-	MovementSettings.set("autoRun", autoRun)
-	sync = SettingSync.new({ alwaysSprint = alwaysSprint, autoRun = autoRun })
+	local flags = SettingSync.restore(state.settings)
+	MovementSettings.set("sprintToggle", flags.sprintToggle)
+	MovementSettings.set("autoRunUsed", flags.autoRunUsed)
+	sync = SettingSync.new(SettingSync.saveable(flags))
 end
 
 local function onCharacter(char: Model)
@@ -285,8 +294,12 @@ function MovementController.start()
 		MovementSettings.set("sprintToggle", not MovementSettings.get("sprintToggle"))
 	end, toggleAutoRun)
 	MovementSettings.onChanged(function(key: string, on: boolean)
-		if key == "autoRun" and on ~= AutoRunLogic.isOn(auto) then
-			AutoRunLogic.toggle(auto) -- the Settings row (the controller writes the flag back from the state every frame)
+		if key == "autoRunUsed" then
+			if not on then
+				AutoRunLogic.stop(auto, "Toggle") -- the Settings row off also ends a run; on never starts one
+			end
+			TouchButtons.setHighlight("autoRun", on)
+			return
 		end
 		TouchButtons.setState(if key == "sprintToggle" then "sprint" else key, on)
 	end)

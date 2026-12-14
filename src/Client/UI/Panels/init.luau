@@ -544,7 +544,13 @@ local function sizeWindow()
 	shellLarge = mod ~= nil and mod.large == true
 	-- the coin plate stays on screen while a panel is open: the shell's top clears it (screen px -> design px)
 	local clearPx = topClear and topClear() or nil
-	shell = Kit7.shell(info.form, info.viewW, info.viewH, info.scale, info.margin, if clearPx then clearPx / info.scale else nil, shellPopup, shellLarge)
+	-- a popup module may say how much body its rows need (module.popupBody(form)); the card is then that tall
+	local wantBody: number? = nil
+	if mod and shellPopup and type(mod.popupBody) == "function" then
+		local ok, v = pcall(mod.popupBody, info.form)
+		wantBody = if ok and type(v) == "number" then v else nil
+	end
+	shell = Kit7.shell(info.form, info.viewW, info.viewH, info.scale, info.margin, if clearPx then clearPx / info.scale else nil, shellPopup, wantBody, shellLarge)
 	winW, winH = shell.w, shell.h
 	window.Size = UDim2.fromOffset(winW + 2 * PAD, winH + 2 * PAD)
 	window.Position = UDim2.fromOffset(shell.x + winW / 2, shell.y + winH / 2)
