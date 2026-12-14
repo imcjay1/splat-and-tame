@@ -2,7 +2,7 @@
 -- Pass 9: sounds for the moments no other module voiced, wired from the server remotes and the client bus so no
 -- feature file needs to know about audio. Each line names its trigger; the keys are in Config.Sounds.
 --   tame jingle by rarity   CinematicStarted (lands on the reveal phase; climbs one note per rarity rank, stings 4+)
---   egg hatch               TameResult source "Egg": cracks that climb now, then hatchReveal (Rare+) on the reveal
+--   (the egg hatch is UI/Hatch's own sequence: it plays the hatch* keys from Config.Sounds by name)
 --   fuse success            Notify PetFused
 --   coin pickup             Notify ChestFound (the coins magnet in after the chest bursts)
 --   pet attack              PetShotFx from one of your own pets (3D, at the pet)
@@ -22,7 +22,6 @@ local Moments = {}
 
 local cfg: any = SoundService.config
 local started = false
-local lastEggAt = -math.huge
 
 local function rankOf(config: any, rarity: any): number?
 	local r = if type(rarity) == "string" then config.RarityById[rarity] else nil
@@ -60,22 +59,7 @@ function Moments.start()
 		if not rank then
 			return
 		end
-		local at = SoundLogic.revealAt(p.phases, cfg.jingle.revealPhases)
-		SoundService.jingle(rank, at)
-		local egg = cfg.eggHatch
-		if os.clock() - lastEggAt <= egg.window and rank >= egg.revealMinRank then
-			SoundService.play(egg.revealKey, { delay = at })
-		end
-		lastEggAt = -math.huge
-	end)
-
-	-- egg hatch build-up: the server answers a pod or altar buy with the egg's TameResult
-	Net.onEvent("TameResult", function(result: any)
-		if type(result) == "table" and result.source == "Egg" then
-			local rank = rankOf(Config, result.rarity) or 1
-			lastEggAt = os.clock()
-			SoundService.eggBuildUp(rank)
-		end
+		SoundService.jingle(rank, SoundLogic.revealAt(p.phases, cfg.jingle.revealPhases))
 	end)
 
 	Net.onEvent("Notify", function(key: any, params: any)

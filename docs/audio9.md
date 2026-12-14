@@ -8,7 +8,7 @@ One sound system for the whole client. Every sound is a key in `src/Shared/Confi
 local SoundService = require(<Client>.Audio.SoundService)
 SoundService.play("coinPickup")                                   -- config volume, variation, combo, cooldown
 SoundService.play("rareSpawn", { position = part.Position })      -- 3D at a point (pooled attachment)
-SoundService.play("eggCrack", { volume = 0.5, pitch = 1.2, delay = 0.3 })
+SoundService.play("hatchCrack", { volume = 0.5, pitch = 1.2, delay = 0.3 })
 SoundService.play("petAttack", { parent = somePart })             -- 3D on a part (dies with it)
 local bed = SoundService.loop("bedMeadow", 0.35)                  -- handle.stop(fade?), handle.setVolume(v, fade?), handle.isPlaying()
 SoundService.duck(2)                                              -- hold the music down for a centre moment
@@ -38,7 +38,7 @@ Four SoundGroups under SoundService: `SplatMusic` (Music), `SplatSfx` (SFX), `Sp
 - Levels (new, PlayerData settings, additive, no version bump per the pass 9 rule): `settings.volMusic`, `volSfx`, `volUi`, `volAmbient`, 0 to 1 in quarters, default 1. Saved with the `SetVolume` remote.
 - Settings panel: four full-width tiles under the switch tiles (Music volume, Effects volume, Menu sounds, World sounds), each with a 44 pt "-" button, a four-block meter (lit blocks, unlit outlines) and a 44 pt "+" button. Narrow tiles (portrait phone) drop the icon tile. Layout: `src/Client/Audio/VolumeRows.luau`, walked by `tests/audio9_volume_rows.spec.luau` at every screen size. No first-time card: they are settings rows.
 
-## Key list (65)
+## Key list (76)
 
 | key | group | asset id | asset | creator | used for |
 | --- | --- | --- | --- | --- | --- |
@@ -59,8 +59,17 @@ Four SoundGroups under SoundService: `SplatMusic` (Music), `SplatSfx` (SFX), `Sp
 | jingleNote | SFX | 9119802009 | Synth Chime Single Synth Tone 3 | ProSoundEffects | **new**: tame jingle notes |
 | jingleEpic | SFX | 9045119921 | Mascot Party - Mnemonic1, 3 s | APMOfficial | **new**: Epic tame sting |
 | jingleLegendary | SFX | 1846147732 | Hot Fanfare C (brass), 5 s | APMOfficial | **new**: Legendary, Mythic, Secret sting |
-| eggCrack | SFX | 9113959343 | Crack Egg Crunchy 11, 1.1 s | ProSoundEffects | **new**: egg hatch build-up |
-| hatchReveal | SFX | 9116420738 | Magic Transformation 1 (shimmering bursts), 2.4 s | ProSoundEffects | **new**: Rare+ egg reveal |
+| hatchDrop | SFX | 15675028888 | Roblox_UI_Whoosh_02 at 1.1x | Roblox | **new**: egg pod drops in (UI/Hatch) |
+| hatchWobble | SFX | 15675032796 | Roblox_UI_Small_Click at 0.75x | Roblox | **new**: pod wobble tock |
+| hatchCrack | SFX | 9113959343 | Crack Egg Crunchy 11, 1.1 s, 1.15x, climbs 2 semitones per crack | ProSoundEffects | **new**: hatch cracks |
+| hatchRiser | SFX | 9119816710 | Synth Power Up Wind Ups Rise 2 (riser's asset) | ProSoundEffects | **new**: Legendary+ / Shiny / Gold pause |
+| hatchBurst | SFX | 9116420738 | Magic Transformation 1 (shimmering bursts), 2.4 s | ProSoundEffects | **new**: the pod bursts |
+| hatchNew | SFX | 15675016548 | Roblox_UI_Piano_Hello | Roblox | **new**: NEW species tag |
+| hatchRevealCommon / Uncommon | SFX | 15675055424 | Roblox_UI_Cute_Pop (1x / 1.12x) | Roblox | **new**: hatch reveal by rarity |
+| hatchRevealRare | SFX | 9116422765 | Magic Transformation 23 | ProSoundEffects | **new** |
+| hatchRevealEpic | SFX | 9045119921 | Mascot Party - Mnemonic1 | APMOfficial | **new** (ducks 3 s) |
+| hatchRevealLegendary | SFX | 1846147732 | Hot Fanfare C | APMOfficial | **new** (ducks 5 s) |
+| hatchRevealMythic / Secret | SFX | 9038514384 | Halfway to Rio (sting b) (Secret at 0.9x) | APMOfficial | **new** (ducks 4 to 5 s) |
 | fuseSuccess | SFX | 9116426727 | Magic Transformation Oscillating Flutter 2, 3.2 s | ProSoundEffects | **new**: fuse success |
 | rebirthSwell | SFX | 9116426815 | Magic Transformation Oscillating Flutter 3, 4.2 s | ProSoundEffects | **new**: rebirth |
 | rareSpawn | SFX | 9116422765 | Magic Transformation 23, 1.5 s | ProSoundEffects | **new**: Rare+ creature appears near you (3D) |
@@ -103,7 +112,7 @@ All new ids (marked **new**) came from read-only `search_asset` Creator Store se
 | moment | key(s) | trigger |
 | --- | --- | --- |
 | tame success by rarity | jingleNote x rank (major arpeggio), jingleEpic / jingleLegendary | `CinematicStarted` (now carries `plan` and `phases`); lands on the Flash, Card or Pop phase |
-| egg hatch build-up and reveal | eggCrack (2 to 5 climbing cracks), hatchReveal (Rare+), then the jingle | `TameResult` with `source = "Egg"`, then its cinematic |
+| egg hatch build-up and reveal | hatchDrop, hatchWobble, hatchCrack (climbing), hatchRiser, hatchBurst, hatchReveal<Rarity>, hatchNew | UI/Hatch's own sequence (ui9/hatch) plays these by name; pass 9 audio gives them real assets (before, each fell back to an older key) |
 | fuse success | fuseSuccess | Notify `PetFused` |
 | coin pickup | coinPickup cascade (3 to 8, climbing) | Notify `ChestFound`, 0.55 s after the chest burst |
 | pet attack | petAttack (3D) | `PetShotFx` from your own pets |

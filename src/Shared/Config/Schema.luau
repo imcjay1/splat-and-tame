@@ -1510,9 +1510,11 @@ function Schema.validateSounds(s: any, err: (string, ...any) -> ())
 	else
 		err("Sounds.jingle: missing")
 	end
-	if type(s.eggHatch) == "table" then
-		named("eggHatch.crackKey", s.eggHatch.crackKey)
-		named("eggHatch.revealKey", s.eggHatch.revealKey)
+	-- the egg hatch reveal is played by name, hatchReveal<Rarity> (UI/HatchModel.revealSound)
+	for _, rid in RARITY_IDS do
+		if s.keys["hatchReveal" .. rid] == nil then
+			err("Sounds.keys.hatchReveal%s: missing (the egg hatch reveal for %s)", rid, rid)
+		end
 	end
 	if type(s.beds) == "table" then
 		for island, k in s.beds.byIsland do

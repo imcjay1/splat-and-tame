@@ -59,8 +59,17 @@ Sound keys for Splat and Tame. `sounds.json` maps each key to `rbxassetid://<id>
 | jingleNote | 9119802009 | Synth Chime Single Synth Tone 3 | ProSoundEffects | 1.6 s | One clean tone, pitched up a major arpeggio: one note per rarity rank. |
 | jingleEpic | 9045119921 | Mascot Party - Mnemonic1 | APMOfficial | 3 s | Quirky kitsch brass and synth mnemonic to finish an Epic tame. |
 | jingleLegendary | 1846147732 | Hot Fanfare C | APMOfficial | 5 s | "Brass bridge" fanfare to finish Legendary, Mythic and Secret tames. |
-| eggCrack | 9113959343 | Crack Egg Crunchy 11 (SFX) | ProSoundEffects | 1.1 s | Real egg crack, played 1.15x and climbing for the hatch build-up. |
-| hatchReveal | 9116420738 | Magic Transformation 1 (SFX) | ProSoundEffects | 2.4 s | Shimmering bursts with small impacts: the Rare+ egg reveal. |
+| hatchCrack | 9113959343 | Crack Egg Crunchy 11 (SFX) | ProSoundEffects | 1.1 s | Real egg crack, played 1.15x and climbing 2 semitones a crack (UI/Hatch). |
+| hatchBurst | 9116420738 | Magic Transformation 1 (SFX) | ProSoundEffects | 2.4 s | Shimmering bursts with small impacts: the pod bursting. |
+| hatchDrop | 15675028888 | Roblox_UI_Whoosh_02 | Roblox | about 1 s | The pod dropping in, 1.1x. |
+| hatchWobble | 15675032796 | Roblox_UI_Small_Click (uiClick's asset) | Roblox | under 1 s | A soft tock per wobble at 0.75x. |
+| hatchRiser | 9119816710 | Synth Power Up Multi Tone Wind Ups Rise 2 (riser's asset) | ProSoundEffects | 2.9 s | The Legendary+ / Shiny / Gold pause. |
+| hatchNew | 15675016548 | Roblox_UI_Piano_Hello | Roblox | about 1 s | A friendly piano phrase for the NEW tag. |
+| hatchRevealCommon, hatchRevealUncommon | 15675055424 | Roblox_UI_Cute_Pop | Roblox | about 1 s | Small reveal (Uncommon 1.12x). |
+| hatchRevealRare | 9116422765 | Magic Transformation 23 (SFX) | ProSoundEffects | 1.5 s | Shimmering boinks. |
+| hatchRevealEpic | 9045119921 | Mascot Party - Mnemonic1 | APMOfficial | 3 s | Quirky brass mnemonic. |
+| hatchRevealLegendary | 1846147732 | Hot Fanfare C | APMOfficial | 5 s | Brass fanfare. |
+| hatchRevealMythic, hatchRevealSecret | 9038514384 | Halfway to Rio (sting b) | APMOfficial | 4 s | Celebratory sting (Secret 0.9x). |
 | fuseSuccess | 9116426727 | Magic Transformation Oscillating Flutter 2 (SFX) | ProSoundEffects | 3.2 s | Big airy gusty burst for a fuse. |
 | rebirthSwell | 9116426815 | Magic Transformation Oscillating Flutter 3 (SFX) | ProSoundEffects | 4.2 s | Longer take of the same family under the rebirth stack. |
 | rareSpawn | 9116422765 | Magic Transformation 23 (SFX) | ProSoundEffects | 1.5 s | Cartoon shimmering boinks at a Rare+ creature (3D). |

@@ -4,7 +4,7 @@
 --   local SoundService = require(<Client>.Audio.SoundService)
 --   SoundService.play("coinPickup")                                  -- config volume, variation, combo, cooldown
 --   SoundService.play("rareSpawn", { position = part.Position })     -- positional (3D) at a point
---   SoundService.play("eggCrack", { volume = 0.5, pitch = 1.2, delay = 0.3 })
+--   SoundService.play("hatchCrack", { volume = 0.5, pitch = 1.2, delay = 0.3 })
 --   local bed = SoundService.loop("bedMeadow", 0.35)                 -- handle: stop(fade?), setVolume(v, fade?), isPlaying()
 --   SoundService.duck(2)                                             -- hold the music down for a centre moment
 --
@@ -453,11 +453,6 @@ end
 -- The rarity jingle (Config.Sounds.jingle) starting `at` seconds from now.
 function SoundService.jingle(rank: number, at: number?)
 	SoundService.sequence(SoundLogic.jingle(cfg.jingle, rank), at)
-end
-
--- The egg hatch build-up (Config.Sounds.eggHatch) starting now.
-function SoundService.eggBuildUp(rank: number)
-	SoundService.sequence(SoundLogic.eggBuildUp(cfg.eggHatch, rank), 0)
 end
 
 ------------------------------------------------------------------------ loops

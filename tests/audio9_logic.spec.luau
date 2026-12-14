@@ -46,7 +46,7 @@ t.test("every asset is a Creator Store id or a built-in sound; every key has a g
 		t.ok(e.id == "" or L.isAssetId(e.id), key .. " id")
 		t.ok(cfg.groupInstance[e.group] ~= nil, key .. " group")
 	end
-	t.eq(n, 65)
+	t.eq(n, 76)
 	for _, g in cfg.groups do
 		t.ok(cfg.volumeSetting[g] ~= nil and cfg.switchSetting[g] ~= nil, g)
 	end
@@ -72,7 +72,7 @@ t.test("cooldown: a key waits its cooldown, keys are independent, 0 always plays
 	local cd = L.newCooldowns()
 	t.ok(L.cooldownOk(cd, "rareSpawn", 10, 3))
 	t.ok(not L.cooldownOk(cd, "rareSpawn", 11, 3), "inside the cooldown")
-	t.ok(L.cooldownOk(cd, "eggCrack", 11, 0.1), "another key is free")
+	t.ok(L.cooldownOk(cd, "hatchCrack", 11, 0.1), "another key is free")
 	t.ok(not L.cooldownOk(cd, "rareSpawn", 12.99, 3))
 	t.ok(L.cooldownOk(cd, "rareSpawn", 13, 3), "exactly the cooldown later")
 	t.ok(L.cooldownOk(cd, "uiOpen", 13, nil) and L.cooldownOk(cd, "uiOpen", 13, nil), "no cooldown: every play")
@@ -146,15 +146,20 @@ t.test("tame jingle: one more note per rarity, always climbing, Epic and up end 
 	t.eq(#L.jingle(cfg.jingle, 99), #L.jingle(cfg.jingle, 7), "out-of-range ranks clamp")
 end)
 
-t.test("egg hatch build-up: cracks climb and grow with rarity; the reveal is a real key", function()
-	local common = L.eggBuildUp(cfg.eggHatch, 1)
-	local secret = L.eggBuildUp(cfg.eggHatch, 7)
-	t.ok(#secret > #common)
-	for i = 2, #secret do
-		t.ok(secret[i].pitch > secret[i - 1].pitch and secret[i].t > secret[i - 1].t)
+t.test("egg hatch: every key UI/Hatch plays is declared, cracks climb, the reveal grows with rarity", function()
+	local HM = require("../src/Client/UI/HatchModel") :: any
+	for name, c in HM.SOUNDS do
+		t.ok(L.isKey(cfg.keys, c.key), name .. " -> " .. c.key)
 	end
-	t.ok(secret[#secret].t < 1.2, "the build-up is over before the cinematic's reveal")
-	t.ok(L.isKey(cfg.keys, cfg.eggHatch.revealKey) and L.isKey(cfg.keys, cfg.eggHatch.crackKey))
+	local stingDuck = 0
+	for _, r in Rarities do
+		local key = HM.revealSound(r.id, r.rank)
+		t.ok(L.isKey(cfg.keys, key) and L.resolveKey(cfg.keys, key) ~= nil, key)
+		t.ok((cfg.keys[key].duck or 0) >= stingDuck or r.rank >= 6, key .. " is at least as big a moment as the rarity below")
+		stingDuck = math.max(stingDuck, cfg.keys[key].duck or 0)
+	end
+	local crack = cfg.keys.hatchCrack
+	t.ok((crack.comboStep or 0) > 0, "cracks climb")
 end)
 
 t.test("reveal time: the jingle lands on the Flash, else the Card or Pop phase", function()

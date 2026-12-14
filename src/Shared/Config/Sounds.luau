@@ -115,9 +115,21 @@ Sounds.keys = {
 	petAttack = { id = "rbxassetid://15674975792", group = "SFX", volume = 0.35, pitch = 1.4, pitchVar = 0.1, volVar = 0.2, trim = 0.8, maxActive = 3, cooldown = 0.12 },
 	-- pass 9: a Rare or better creature spawns near you (positional, from the creature)
 	rareSpawn = { id = "rbxassetid://9116422765", group = "SFX", volume = 0.8, pitchVar = 0.04, maxActive = 2, cooldown = 3 },
-	-- pass 9: egg hatch build-up (cracks climb, see Sounds.eggHatch) and the Rare+ reveal burst
-	eggCrack = { id = "rbxassetid://9113959343", group = "SFX", volume = 0.6, pitch = 1.15, pitchVar = 0.04, trim = 0.85, maxActive = 3, cooldown = 0.1 },
-	hatchReveal = { id = "rbxassetid://9116420738", group = "SFX", volume = 0.8, trim = 0.85, maxActive = 1, duck = 2.5 },
+	-- pass 9: the egg hatch (UI/Hatch plays these by name from HatchModel.SOUNDS; each falls back to an older key if
+	-- removed). Cracks climb while they keep coming; the reveal escalates by rarity (hatchReveal<Rarity>).
+	hatchDrop = { id = "rbxassetid://15675028888", group = "SFX", volume = 0.6, pitch = 1.1, pitchVar = 0.04, maxActive = 3 },
+	hatchWobble = { id = "rbxassetid://15675032796", group = "SFX", volume = 0.4, pitch = 0.75, pitchVar = 0.08, maxActive = 3, cooldown = 0.05 },
+	hatchCrack = { id = "rbxassetid://9113959343", group = "SFX", volume = 0.7, pitch = 1.15, pitchVar = 0.04, trim = 0.85, comboStep = 2, comboMax = 3, comboWindow = 1.2, maxActive = 3 },
+	hatchRiser = { id = "rbxassetid://9119816710", group = "SFX", volume = 0.7, trim = 0.85, maxActive = 1, duck = 3 },
+	hatchBurst = { id = "rbxassetid://9116420738", group = "SFX", volume = 0.8, trim = 0.85, maxActive = 3, duck = 2.5 },
+	hatchNew = { id = "rbxassetid://15675016548", group = "SFX", volume = 0.7, maxActive = 1 },
+	hatchRevealCommon = { id = "rbxassetid://15675055424", group = "SFX", volume = 0.8, maxActive = 3 },
+	hatchRevealUncommon = { id = "rbxassetid://15675055424", group = "SFX", volume = 0.8, pitch = 1.12, maxActive = 3 },
+	hatchRevealRare = { id = "rbxassetid://9116422765", group = "SFX", volume = 0.8, maxActive = 3 },
+	hatchRevealEpic = { id = "rbxassetid://9045119921", group = "SFX", volume = 0.8, trim = 0.85, maxActive = 1, duck = 3 },
+	hatchRevealLegendary = { id = "rbxassetid://1846147732", group = "SFX", volume = 0.85, trim = 0.85, maxActive = 1, duck = 5 },
+	hatchRevealMythic = { id = "rbxassetid://9038514384", group = "SFX", volume = 0.85, trim = 0.9, maxActive = 1, duck = 4 },
+	hatchRevealSecret = { id = "rbxassetid://9038514384", group = "SFX", volume = 0.9, pitch = 0.9, trim = 0.9, maxActive = 1, duck = 5 },
 	-- pass 9: fuse success (Notify PetFused) and rebirth (the rebirths count going up)
 	fuseSuccess = { id = "rbxassetid://9116426727", group = "SFX", volume = 0.8, trim = 0.85, maxActive = 1, cooldown = 0.5, duck = 3 },
 	rebirthSwell = { id = "rbxassetid://9116426815", group = "SFX", volume = 0.85, trim = 0.85, maxActive = 1, cooldown = 2, duck = 4 },
@@ -170,19 +182,6 @@ Sounds.jingle = {
 	stings = { [4] = "jingleEpic", [5] = "jingleLegendary", [6] = "jingleLegendary", [7] = "jingleLegendary" } :: { [number]: string },
 	stingGap = 0.12, -- after the last note
 	revealPhases = { "Flash", "Card", "Pop" },
-}
-
--- Egg hatch build-up (pass 9): a TameResult from an egg cracks `cracks[rank]` times, `gap` apart, each crack
--- `pitchStep` semitones higher; Rare and up then burst with `revealKey` at the reveal, under the jingle.
-Sounds.eggHatch = {
-	crackKey = "eggCrack",
-	cracks = { 2, 2, 3, 3, 4, 4, 5 },
-	gap = 0.2,
-	pitchStep = 2,
-	volume = 0.6,
-	revealKey = "hatchReveal",
-	revealMinRank = 3,
-	window = 3, -- seconds after the TameResult within which the cinematic still counts as the hatch's reveal
 }
 
 -- Ambient beds by island (AmbientZone ids; "Home" is the hub). Crossfaded over `fade` seconds at `volume`.

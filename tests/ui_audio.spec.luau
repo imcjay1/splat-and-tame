@@ -85,13 +85,13 @@ t.test("Sounds holds every key from sounds.json, with README volumes", function(
 		t.eq((Sounds.ids :: any)[key], id, key)
 		t.ok(id == "" or string.match(id, "^rbxassetid://%d+$") ~= nil, key .. " is an asset id or empty")
 	end
-	t.eq(n, 65) -- pass 9 added 23 keys (docs/audio9.md)
+	t.eq(n, 76) -- pass 9 added 34 keys (docs/audio9.md)
 	local inSounds = 0
 	for key in Sounds.ids do
 		inSounds += 1
 		t.ok(seen[key], key .. " is in Sounds.ids but not sounds.json")
 	end
-	t.eq(inSounds, 65)
+	t.eq(inSounds, 76)
 	t.eq(Sounds.volumes.music, 0.3)
 	t.eq(Sounds.volumes.coinTick, 0.35)
 end)

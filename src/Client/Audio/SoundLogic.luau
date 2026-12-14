@@ -1,6 +1,6 @@
 --!strict
 -- Pure rules for the sound system (pass 9): key validation and fallback, per-key cooldowns, pitch and volume
--- variation with combo climbs, group volumes from Settings, the rarity jingle, the egg hatch build-up, the reveal
+-- variation with combo climbs, group volumes from Settings, the rarity jingle, the reveal
 -- time inside a cinematic, ambient bed and waterfall picks. No requires, no Roblox globals: Lune tests it
 -- (tests/audio9_logic.spec.luau); SoundService does the Roblox wiring. `cfg` is always Config.Sounds.
 
@@ -178,16 +178,6 @@ function SoundLogic.jingle(j: any, rank: number): { Note }
 	local sting = j.stings[r]
 	if sting then
 		table.insert(out, { t = (n - 1) * j.gap + j.stingGap, key = sting, pitch = 1, volume = 1 })
-	end
-	return out
-end
-
--- Egg hatch build-up: cracks that climb, before the reveal. Ends before the cinematic's own reveal sounds.
-function SoundLogic.eggBuildUp(e: any, rank: number): { Note }
-	local out: { Note } = {}
-	local r = math.clamp(math.floor(rank), 1, #e.cracks)
-	for i = 1, e.cracks[r] do
-		table.insert(out, { t = (i - 1) * e.gap, key = e.crackKey, pitch = SoundLogic.semitones((i - 1) * e.pitchStep), volume = e.volume })
 	end
 	return out
 end
