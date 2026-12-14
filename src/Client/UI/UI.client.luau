@@ -130,6 +130,8 @@ Notify.init({
 -- rebirth stack and tame reveals). Nothing new starts while a panel is open, and while anything is in the centre the
 -- top toasts are held back, so a toast never sits on a card. They show, merged, when the centre is clear.
 Present.setBlockedProbe(Panels.isOpen)
+-- R1 Quiet first minute: the first-session pop-up budget sits in front of Present
+require(UI.FirstSession).start()
 Present.onBusyChanged(function(busy: boolean)
 	Toasts.setPaused(busy, "present")
 	Hud.setCentreBusy(busy) -- pass 7: only the coin plate stays while a centre moment plays

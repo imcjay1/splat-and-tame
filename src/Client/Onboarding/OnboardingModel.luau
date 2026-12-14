@@ -70,7 +70,8 @@ end
 
 local function hintFor(copy: any, step: any, ctx: Ctx): string?
 	local id = step.id
-	if id == "FirstShot" then
+	-- R1: the Welcome step is the same "how to fire" chip (no card before the first tame)
+	if id == "FirstShot" or id == "Welcome" then
 		return if ctx.input == "Touch" then copy.hints.FirstShotTouch elseif ctx.input == "Pad" then copy.hints.FirstShotPad else copy.hints.FirstShotMouse
 	end
 	if id == "TameFive" then
@@ -85,6 +86,9 @@ local function hintFor(copy: any, step: any, ctx: Ctx): string?
 	end
 	return copy.hints[id]
 end
+
+-- R1: how long a chip that replaced a card (and ends on PopupClosed) stays up before its step closes.
+Model.chipReadSeconds = 6
 
 function Model.view(copy: any, step: any, ctx: Ctx): View
 	local id: string = step.id

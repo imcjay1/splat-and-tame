@@ -285,6 +285,10 @@ function StampMoment.play(params: any)
 			onDropped = function()
 				Toasts.show("StageStamp", { stage = stage.displayName })
 			end,
+			-- R1 first-session budget: in a first session's first ten minutes the stamp is its toast
+			downgrade = function()
+				Toasts.show("StageStamp", { stage = stage.displayName })
+			end,
 		})
 	end)
 end

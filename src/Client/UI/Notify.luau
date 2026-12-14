@@ -46,6 +46,7 @@ export type PopupSpec = {
 	stage: { level: number }?, -- the player's level-up: a staged celebration (LevelUpStage) instead of the generic card
 	rowsTitle: string?, -- a small heading over the reward lines
 	onShow: (() -> ())?, onClose: (() -> ())?,
+	downgrade: (() -> ())?, -- R1 first-session budget: the toast form shown instead of the card (FirstSession)
 }
 export type SideSpec = { key: string, text: string, tone: string?, icon: string?, seconds: number? }
 
@@ -355,7 +356,7 @@ function Notify.popup(spec: PopupSpec): string
 	-- Pass 7: every centre card goes through the one presentation queue (Present), with stage cards, island
 	-- ribbons and tame reveals, so no two things are ever in the centre together.
 	return Present.enqueue({
-		id = spec.id, priority = spec.priority,
+		id = spec.id, priority = spec.priority, downgrade = spec.downgrade,
 		show = function(done: () -> ())
 			openPopup(spec, done)
 		end,
@@ -443,6 +444,14 @@ function Notify.levelUp(opts: { level: number, name: string?, big: boolean?, row
 			Notify.popup({
 				id = opts.id or "levelUp", priority = Notify.priority.normal, sound = "petLevelUp",
 				stage = { level = opts.level }, rows = rows, onClose = opts.onClose,
+				-- R1 first-session budget: in the first ten minutes a level-up is the short line, not the celebration
+				downgrade = function()
+					Audio.play("petLevelUp", 0.6)
+					Notify.side({ key = "LevelUp:player", tone = "good", icon = "level_up", text = Copy.render(Copy.notify.levelUpBody, { level = opts.level }) })
+					if opts.onClose then
+						task.spawn(opts.onClose)
+					end
+				end,
 			})
 			if milestone then
 				Audio.play("goalDone", 0.5)
@@ -457,6 +466,14 @@ function Notify.levelUp(opts: { level: number, name: string?, big: boolean?, row
 			title = Copy.render(Copy.notify.levelUpTitle, { level = opts.level }),
 			body = if opts.name then Copy.render(Copy.notify.petLevelUp, { pet = opts.name, level = opts.level }) else Copy.render(Copy.notify.levelUpBody, { level = opts.level }),
 			rows = rows, onClose = opts.onClose,
+			downgrade = function()
+				Audio.play("petLevelUp", 0.6)
+				Notify.side({ key = "LevelUp:" .. (opts.name or "player"), tone = "good", icon = "level_up",
+					text = if opts.name then Copy.render(Copy.notify.petLevelUp, { pet = opts.name, level = opts.level }) else Copy.render(Copy.notify.levelUpBody, { level = opts.level }) })
+				if opts.onClose then
+					task.spawn(opts.onClose)
+				end
+			end,
 		})
 		if milestone then
 			Audio.play("goalDone", 0.5)

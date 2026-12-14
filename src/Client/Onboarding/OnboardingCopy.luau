@@ -32,6 +32,9 @@ Copy.hints = {
 	PetsIntro = "Equip your first pet",
 	PetHelps = "Paint a creature and watch your pet join in",
 	PetUpgradeIntro = "Upgrade your pet",
+	-- R1 Quiet first minute: these were cards; now one line each
+	AwayEarnings = "Your pen keeps earning for 2 hours while you are away",
+	GoalChip = "Your next goal is always shown at the top",
 	WaitLevel = "Keep taming to reach level {level}",
 	WaitStage = "Open the next gate to keep going",
 } :: { [string]: string }
