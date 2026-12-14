@@ -6,7 +6,7 @@ import _underside_body as U
 
 META = {
     "name": "T_Rock_Body_Meadow_R0C1", "category": "cliff", "tags": ["terrain", "underside", "exterior", "floating"], "island": "meadow",
-    "palettes": U.EX.island_palettes('meadow'), "voxel": 1.0, "size": (224, 424, 224), "budget": 10000,
+    "palettes": U.EX.island_palettes('meadow'), "voxel": 1.0, "size": (226, 454, 226), "budget": 10000,
     "texture": "shared", "collision": "none",
     "closed": ['+y', '-x', '+x', '+z'],
 }

@@ -6,7 +6,7 @@ import _underside_body as U
 
 META = {
     "name": "T_Rock_Body_Hub_R0C1", "category": "cliff", "tags": ["terrain", "underside", "exterior", "floating"], "island": "any",
-    "palettes": ["hub"], "voxel": 1.0, "size": (160, 228, 160), "budget": 10000,
+    "palettes": ["hub"], "voxel": 1.0, "size": (160, 212, 162), "budget": 10000,
     "texture": "shared", "collision": "none",
     "closed": ['+y', '-x', '+z'],
 }

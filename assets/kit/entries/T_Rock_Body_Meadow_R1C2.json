@@ -9,7 +9,7 @@
   "tier": "T",
   "texture": "shared",
   "textureReason": "META['texture']",
-  "sharedTris": 7236,
+  "sharedTris": 6968,
   "tags": [
     "terrain",
     "underside",
@@ -33,23 +33,23 @@
   "voxelSize": 1.0,
   "voxels": [
     224,
-    424,
-    224
+    454,
+    226
   ],
-  "span": 424,
+  "span": 454,
   "footprintStuds": [
     224.0,
-    424.0,
-    224.0
+    454.0,
+    226.0
   ],
   "meshSizeStuds": [
     206.0,
-    301.0,
-    224.0
+    297.0,
+    226.0
   ],
   "pivotOffset": [
     9.0,
-    -268.5,
+    -300.5,
     -0.0
   ],
   "groundY": null,
@@ -59,17 +59,22 @@
     "-z",
     "+z"
   ],
-  "tris": 7236,
+  "tris": 6968,
   "budget": 10000,
   "overBudget": false,
-  "voxelCount": 5960431,
+  "voxelCount": 5996542,
   "roles": [
     "bark",
     "bark.dark",
     "bark.light",
+    "leaf.shade",
+    "rock",
+    "rock.dark",
+    "rock.shade",
     "soil",
     "soil.dark",
-    "soil.shade"
+    "soil.shade",
+    "stone.dark"
   ],
   "atlas": {
     "width": 1024,
@@ -81,17 +86,17 @@
       "name": "T_Rock_Body_Meadow_R1C2",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 7236,
+      "tris": 6968,
       "transparency": 0.0,
       "role": null,
       "size": [
         206.0,
-        301.0,
-        224.0
+        297.0,
+        226.0
       ],
       "centre": [
         -9.0,
-        268.5,
+        300.5,
         0.0
       ],
       "colour": null
@@ -100,8 +105,8 @@
   "collision": [],
   "collisionMode": "none",
   "collisionLimit": 12,
-  "geometryHash": "237b50d78751ca15",
-  "glbHash": "daa76b28acc28410",
+  "geometryHash": "f23845cf0406b107",
+  "glbHash": "5b004b0dc84700c7",
   "textureHash": {},
   "spec": {},
   "sockets": null,
@@ -109,8 +114,8 @@
     "glb": "assets/kit/meshes/T_Rock_Body_Meadow_R1C2.glb"
   },
   "timings": {
-    "build": 1.394,
-    "mesh": 16.645,
+    "build": 1.969,
+    "mesh": 6.192,
     "bake": 0.0,
     "render": 0.0
   }

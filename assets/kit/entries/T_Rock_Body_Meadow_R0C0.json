@@ -9,7 +9,7 @@
   "tier": "T",
   "texture": "shared",
   "textureReason": "META['texture']",
-  "sharedTris": 9224,
+  "sharedTris": 7744,
   "tags": [
     "terrain",
     "underside",
@@ -32,24 +32,24 @@
   ],
   "voxelSize": 1.0,
   "voxels": [
-    224,
-    424,
-    224
+    226,
+    454,
+    226
   ],
-  "span": 424,
+  "span": 454,
   "footprintStuds": [
-    224.0,
-    424.0,
-    224.0
+    226.0,
+    454.0,
+    226.0
   ],
   "meshSizeStuds": [
-    205.0,
-    340.0,
-    206.0
+    207.0,
+    324.0,
+    208.0
   ],
   "pivotOffset": [
     -9.5,
-    -229.0,
+    -267.0,
     -9.0
   ],
   "groundY": null,
@@ -58,17 +58,22 @@
     "+x",
     "+z"
   ],
-  "tris": 9224,
+  "tris": 7744,
   "budget": 10000,
   "overBudget": false,
-  "voxelCount": 5360642,
+  "voxelCount": 5550802,
   "roles": [
     "bark",
     "bark.dark",
     "bark.light",
+    "leaf.shade",
+    "rock",
+    "rock.dark",
+    "rock.shade",
     "soil",
     "soil.dark",
-    "soil.shade"
+    "soil.shade",
+    "stone.dark"
   ],
   "atlas": {
     "width": 1024,
@@ -80,17 +85,17 @@
       "name": "T_Rock_Body_Meadow_R0C0",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 9224,
+      "tris": 7744,
       "transparency": 0.0,
       "role": null,
       "size": [
-        205.0,
-        340.0,
-        206.0
+        207.0,
+        324.0,
+        208.0
       ],
       "centre": [
         9.5,
-        229.0,
+        267.0,
         9.0
       ],
       "colour": null
@@ -99,8 +104,8 @@
   "collision": [],
   "collisionMode": "none",
   "collisionLimit": 12,
-  "geometryHash": "83c763ed75557bf9",
-  "glbHash": "16a52d318cc5d241",
+  "geometryHash": "5bba0bd34a938844",
+  "glbHash": "15e62f9a7a12db70",
   "textureHash": {},
   "spec": {},
   "sockets": null,
@@ -108,9 +113,9 @@
     "glb": "assets/kit/meshes/T_Rock_Body_Meadow_R0C0.glb"
   },
   "timings": {
-    "build": 3.337,
-    "mesh": 14.473,
-    "bake": 0.815,
+    "build": 2.337,
+    "mesh": 5.677,
+    "bake": 0.265,
     "render": 0.0
   }
 }
