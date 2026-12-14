@@ -297,7 +297,9 @@ function stepGlint(_dt: number, age: number): boolean
 		return true
 	end
 	shown = true
-	local a = FxEdgeModel.alpha(now - g.armedAt, E)
+	local reduced = FxKit.reduced()
+	-- reduced motion: a steady glint (no breathing, no spin), still fading in and out
+	local a = if reduced then FxEdgeModel.steadyAlpha(now - g.armedAt, E) else FxEdgeModel.alpha(now - g.armedAt, E)
 	local deg = math.deg(edge.angle)
 	gl.Size = UDim2.fromOffset(size, size)
 	gl.Position = UDim2.fromOffset(edge.x, edge.y)
@@ -311,7 +313,7 @@ function stepGlint(_dt: number, age: number): boolean
 	st.ImageTransparency = 1 - (1 - a) * 0.8
 	sp.Size = UDim2.fromOffset(size * 0.55, size * 0.55)
 	sp.Position = gl.Position
-	sp.Rotation = if FxKit.reduced() then 0 else (age * 40) % 360
+	sp.Rotation = if reduced then 0 else (age * 40) % 360
 	sp.ImageColor3 = Color3.new(1, 1, 1)
 	sp.ImageTransparency = a
 	return true

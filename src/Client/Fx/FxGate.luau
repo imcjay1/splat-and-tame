@@ -168,7 +168,9 @@ local function shatter(barrier: Part, stageId: string, dirX: number, dirZ: numbe
 		local side = if math.random() < 0.7 then 1 else -0.6
 		local v = fwd * rand(G.shardSpeed) * side + right * ((math.random() - 0.5) * 12) + Vector3.new(0, rand(G.shardUp), 0)
 		local groundY = groundBelow(start, size.Y + 30, rp)
-		local spin = Vector3.new(math.random() - 0.5, math.random() - 0.5, math.random() - 0.5) * 18
+		-- reduced motion: shards fly and land but do not tumble
+		local spin = if FxKit.reduced() then Vector3.zero
+			else Vector3.new(math.random() - 0.5, math.random() - 0.5, math.random() - 0.5) * 18
 		FxKit.every(function(_dt, age)
 			local x, y, z, landed = FxGateModel.shardAt(start.X, start.Y, start.Z, v.X, v.Y, v.Z, G.gravity, age, groundY)
 			local here = Vector3.new(x, y, z)
@@ -284,6 +286,13 @@ function FxGate.recentlyOpened(stageId: string, within: number): boolean
 	return at ~= nil and os.clock() - at <= within
 end
 
+local running = false
+
+-- True once the gate sequence is hooked to World/Gates: UI/FeedbackFx then keeps only its sounds.
+function FxGate.isRunning(): boolean
+	return running
+end
+
 function FxGate.start()
 	local worldFolder = script.Parent.Parent:WaitForChild("World", 30)
 	local mod = worldFolder and worldFolder:WaitForChild("Gates", 30)
@@ -293,6 +302,7 @@ function FxGate.start()
 	end
 	local ok, Gates = pcall(require, mod)
 	if ok and type(Gates) == "table" and Gates.onBarrierOpening then
+		running = true
 		Gates.onBarrierOpening(function(part: Part, stageId: string, secs: number)
 			local ok2, err = pcall(FxGate.onBarrierOpening, part, stageId, secs)
 			if not ok2 then
