@@ -103,6 +103,7 @@ Events.CoinReason = {
 	Rush = "Rush", -- source (pass 4); never counts toward an earn-coins quest
 	Gift = "Gift", -- source (pass 9: playtime gifts); never counts toward an earn-coins quest
 	Spin = "Spin", -- source (pass 9: the daily spin wheel); never counts toward an earn-coins quest
+	Combo = "Combo", -- source (pass 9): the tame combo bonus (Config.Combat.combo), paid by Feel/ComboService
 	Code = "Code", -- source (pass 9: a redeemed code); never counts toward an earn-coins quest
 }
 

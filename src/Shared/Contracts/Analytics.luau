@@ -98,6 +98,8 @@ Analytics.Custom = {
 		notes = "A player was in the server when an event started (source: Global | Mini), or joined during one." },
 	SessionIntroShown = { value = "one", fields = { "feature" }, clientReported = true,
 		notes = "The first-time intro of a pass 9 feature (Gifts | Spin | Events) was shown." },
+	ComboReached = { value = "combo", fields = { "rarity", "source" }, clientReported = false,
+		notes = "Pass 9. A tame combo first reaching one of Config.Combat.combo.analyticsSteps (3, 5, 10) within one combo; rarity and source of the tame that reached it." },
 	-- pass 9 retention boosts (docs/retention9.md R2, R4, R6, R8)
 	FriendsBonusActive = { value = "friends", fields = {}, clientReported = false,
 		notes = "Pass 9. Logged when a player's friends-in-server count changes to a non-zero value (at most once a minute per player). value = friends counted (capped at Config.Boosts.friends.maxFriends)." },
