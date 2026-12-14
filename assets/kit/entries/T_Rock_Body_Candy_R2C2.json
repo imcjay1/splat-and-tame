@@ -9,7 +9,7 @@
   "tier": "T",
   "texture": "shared",
   "textureReason": "META['texture']",
-  "sharedTris": 8894,
+  "sharedTris": 8898,
   "tags": [
     "terrain",
     "underside",
@@ -58,7 +58,7 @@
     "-x",
     "-z"
   ],
-  "tris": 8894,
+  "tris": 8898,
   "budget": 10000,
   "overBudget": false,
   "voxelCount": 3445592,
@@ -80,7 +80,7 @@
       "name": "T_Rock_Body_Candy_R2C2",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 8894,
+      "tris": 8898,
       "transparency": 0.0,
       "role": null,
       "size": [
@@ -99,8 +99,8 @@
   "collision": [],
   "collisionMode": "none",
   "collisionLimit": 12,
-  "geometryHash": "fe82acc04255e4f5",
-  "glbHash": "23d57f3f40c147a2",
+  "geometryHash": "c979b5efdb84ecde",
+  "glbHash": "26df95e2b881ee03",
   "textureHash": {},
   "spec": {},
   "sockets": null,
@@ -108,8 +108,8 @@
     "glb": "assets/kit/meshes/T_Rock_Body_Candy_R2C2.glb"
   },
   "timings": {
-    "build": 2.297,
-    "mesh": 3.036,
+    "build": 2.289,
+    "mesh": 2.93,
     "bake": 0.0,
     "render": 0.0
   }

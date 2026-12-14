@@ -554,7 +554,9 @@ def paint(g, island, tb, bb, kc, gc, wx, wz, ybase):
     # agree), so no band runs dead straight
     bx = np.floor(wx / 16)[:, None] * 16
     bz = np.floor(wz / 16)[None, :] * 16
-    wave = np.clip(np.round((EX.vnoise(bx + 0 * bz, bz + 0 * bx, 30.0, BODIES[island]["seed"] + 51) - 0.5) * 6), -2, 2)
+    amp = 4 if fam in ("candy", "crystal") else 2   # (pass 6) the review's straight bands were Candy's and Crystal's
+    wave = np.clip(np.round((EX.vnoise(bx + 0 * bz, bz + 0 * bx, 30.0, BODIES[island]["seed"] + 51) - 0.5) * 3 * amp),
+                   -amp, amp)
     dep = (core_top - yrow)[None, :, None] + wave[:, None, :]          # depth below the core top, waved
     dep2 = np.clip(dep, 0, None)
     up = (yrow[None, :, None] - np.nan_to_num(bb, nan=0)[:, None, :])   # rows above the column's bottom
