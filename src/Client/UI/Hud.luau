@@ -1172,6 +1172,41 @@ function Hud.setPlateHidden(on: boolean)
 	end
 end
 
+-- QA ui8 (phone coverage): on a compact phone the coach's tip pill has the XP bar's lane (Layout.hudCompact tip),
+-- under the centre box. While it shows, the XP bar and the objective pill step aside (the tip is the instruction of
+-- the moment), so the tip adds no coverage. Onboarding/Coach calls this a few times a second; only a change acts.
+local tipShowing = false
+function Hud.setTipShowing(on: boolean)
+	on = on and compactNow()
+	if tipShowing == on then
+		return
+	end
+	tipShowing = on
+	for _, blk in { els.goalBlock, els.xpBlock } do
+		if blk then
+			blk.off = on
+			blk.movedAt = os.clock()
+			local g = blk.group
+			if on then
+				Motion.tween(g, Motion.dur.fast, "exit", { GroupTransparency = 1 }):onDone(function()
+					if tipShowing then
+						g.Visible = false
+					end
+				end)
+			elseif not hudHidden and not centreBusy then
+				g.Visible = true
+				g.Position = blk.base
+				Motion.tween(g, Motion.dur.base, "standard", { GroupTransparency = 0 })
+			end
+		end
+	end
+end
+
+-- The HUD's current layout rects (design px of the HUD frame), for the coach and the edge arrow.
+function Hud.rects(): Layout.Hud?
+	return hudRects
+end
+
 function Hud.setCentreBusy(on: boolean)
 	Hud.setCoinsOnly("present", on)
 end

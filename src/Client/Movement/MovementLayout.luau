@@ -23,6 +23,16 @@ export type Tokens = {
 }
 export type Placed = { sprint: Rect, autoRun: Rect, size: number, arrangement: string, fits: boolean }
 
+-- The tokens for one HUD frame. `tb` is Config.Movement.touchButton, `S` Layout.SPACING. QA ui8 (phone coverage
+-- 16.7 %): a compact phone's tiles are the 44 pt touch minimum, not 56.
+function MovementLayout.tokensFor(info: any, tb: any, S: any): Tokens
+	local compact = info.compact == true
+	return {
+		tilePt = if compact then 44 else tb.tilePt, minPt = if compact then 44 else tb.minPt, jumpGapPt = tb.jumpGapPt,
+		tileGapPt = S.tileGap, hudGapPt = S.hudGap[info.form] or 12, bleed = S.hudBleed,
+	}
+end
+
 function MovementLayout.drawn(r: Rect, b: Bleed): Rect
 	return { x = r.x - b.side, y = r.y - b.top, w = r.w + 2 * b.side, h = r.h + b.top + b.bottom }
 end

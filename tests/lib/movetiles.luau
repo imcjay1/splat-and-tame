@@ -11,9 +11,7 @@ local M = {}
 M.TOP = 58 -- Roblox's top bar row, screen px (the HUD frame starts under it)
 
 function M.tokens(info: any): any
-	local S = L.SPACING
-	local tb = Movement.touchButton
-	return { tilePt = tb.tilePt, minPt = tb.minPt, jumpGapPt = tb.jumpGapPt, tileGapPt = S.tileGap, hudGapPt = S.hudGap[info.form] or 12, bleed = S.hudBleed }
+	return ML.tokensFor(info, Movement.touchButton, L.SPACING)
 end
 
 -- Roblox's jump button for this HUD frame, in its design px: the frame is the screen under the top bar.
