@@ -10,6 +10,11 @@ local Retention = {
 	--   coins = income per second x min(seconds away, cap) x rate
 	offline = {
 		rate = 0.30, -- pass 9: was 0.40; a welcome-back claim of 2 h x 40% opened four cheap gates in one minute
+		-- pass 9 length: past Candy_10 the base rate falls in a straight line to lateRate at lateToStage (the tree
+		-- and the ceilings still apply on top). Design4.offlineCoins(..., highestStage).
+		lateRate = 0.20,
+		lateFromStage = 30,
+		lateToStage = 40,
 		capHours = 2,
 		maxRate = 0.60,
 		maxCapHours = 12,

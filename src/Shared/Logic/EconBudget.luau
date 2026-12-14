@@ -103,6 +103,17 @@ function EconBudget.progressRate(cfg: any, stages: { any }, economy: any, order:
 	return EconBudget.nextGate(stages, economy, order) / (EconBudget.gapMinutes(cfg, stages, order) * 60)
 end
 
+-- Share of a session reward's coins (gifts, spin, quests) the player keeps at this highest stage: 1 up to
+-- cfg.sessionDecay.fromStage, then x perStage a stage, never below floor. 1 when the config has no decay.
+function EconBudget.sessionShare(cfg: any, highestStage: number): number
+	local d = cfg and cfg.sessionDecay
+	if d == nil then
+		return 1
+	end
+	local over = math.max(0, math.floor(num(highestStage, 1)) - d.fromStage)
+	return math.max(d.floor, d.perStage ^ over)
+end
+
 -- Coins for one grant of `sourceId`. config: the whole Config (EconBudget, Stages, Economy).
 function EconBudget.rewardFor(config: any, sourceId: string, ctx: Ctx): number
 	local cfg = config.EconBudget

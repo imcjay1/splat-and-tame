@@ -111,6 +111,27 @@ def daily_table(data):
     return rows
 
 
+def later_days(data, first_day=8, last_day=30):
+    """Days first_day..last_day for the typical player (first sitting 60 min, then one 30-minute session a day)."""
+    runs = data["typical"]
+    rows = []
+    for day in range(first_day, last_day + 1):
+        lo, hi = 60 + (day - 2) * 30, 60 + (day - 1) * 30
+        acc = {k: [] for k in ("Gate", "Stamp", "Species", "Pod", "Quest", "Level", "Gift")}
+        stage, zero = [], 0
+        for r in runs:
+            for k in acc:
+                acc[k].append(sum(1 for e in r["events"] if e["kind"] == k and lo * 60 <= e["t"] < hi * 60))
+            reached = [a for a in r["arrivals"] if a["t"] < hi * 60]
+            stage.append(reached[-1]["id"] if reached else "-")
+            if acc["Gate"][-1] == 0:
+                zero += 1
+        if not any(a["t"] >= lo * 60 for r in runs for a in r["arrivals"]) and stage[0] == runs[0]["arrivals"][-1]["id"]:
+            pass
+        rows.append((day, max(set(stage), key=stage.count), {k: statistics.mean(v) for k, v in acc.items()}, zero))
+    return rows
+
+
 def fmt(m):
     if m is None:
         return "-"
@@ -159,6 +180,11 @@ def report(after, before=None):
         print(f"  {'day':>3} {'stage at end':>13} {'gates':>6} {'stamps':>6} {'species':>7} {'pods':>5} {'quests':>6} {'levels':>6} {'min g+s':>7}")
         for day, stage, m, mgs in daily_table(data):
             print(f"  {day:3d} {stage:>13} {m['Gate']:6.1f} {m['Stamp']:6.1f} {m['Species']:7.1f} {m['Pod']:5.1f} {m['Quest']:6.1f} {m['Level']:6.1f} {mgs:7d}")
+    print()
+    print("Days 8 to 30, one 30-minute session a day (typical, mean of seeds; 'no gate' = seeds with no gate that day)")
+    print(f"  {'day':>3} {'stage at end':>13} {'gates':>6} {'stamps':>6} {'species':>7} {'pods':>5} {'quests':>6} {'levels':>6} {'no gate':>7}")
+    for day, stage, m, zero in later_days(after):
+        print(f"  {day:3d} {stage:>13} {m['Gate']:6.1f} {m['Stamp']:6.1f} {m['Species']:7.1f} {m['Pod']:5.1f} {m['Quest']:6.1f} {m['Level']:6.1f} {zero:7d}")
     print()
     print("Hours 1 to 10 (typical, mean of seeds): gate gap median / longest, beats an hour, longest quiet spell")
     for name, data in (("before", before), ("after", after)):

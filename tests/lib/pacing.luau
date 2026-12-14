@@ -94,14 +94,15 @@ end
 -- First-session seconds the onboarding takes on top of play (cards read, the bridge walked), by trigger. A card is
 -- about 5 s on a phone; the bridge from the plot to Meadow_01 is 262 studs (Movement.luau: 13.1 s at walk speed).
 local ONBOARDING: { [string]: number } = {
-	tame0 = 4, -- Welcome card, then the 15-stud walk to the reserved creature
+	-- R1 quiet first minute (Config.Onboarding, flow9): four cards in ten minutes, the rest are hint chips
+	tame0 = 1, -- the "Tap to paint it" chip and the 15-stud walk to the reserved creature
 	tame1 = 5, -- PenIntro card
 	bridge = 262, -- studs, walked once after the first tame
-	stage2 = 8, -- AwayEarnings and QuestsIntro
-	level3 = 10, -- SkillsIntro: open the tree, buy a node
-	stage3 = 10, -- PetsIntro: open Pets, equip
-	stage4 = 8, -- PetUpgradeIntro
-	stage5 = 4, -- GoalChip
+	stage2 = 2, -- AwayEarnings and QuestsIntro chips
+	level3 = 10, -- SkillsIntro card: open the tree, buy a node
+	stage3 = 10, -- PetsIntro card: open Pets, equip
+	stage4 = 3, -- PetUpgradeIntro chip
+	stage5 = 1, -- GoalChip chip
 }
 Pacing.ONBOARDING = ONBOARDING
 
@@ -609,6 +610,7 @@ local function questCtx(state: any, stages: { any }): any
 		hasUnopenedChest = state.s >= 1, canEquip = false, hasIncome = #state.pen > 0,
 		canVisit = state.s < #stages and state.bank >= gate * 0.8, hasNewSpecies = hasNew,
 		hasLevelablePet = slotCount(state) > 0, hasAlpha = state.alphas > 0, rng = rngFn(state),
+		coinShare = EconBudget.sessionShare(BudgetCfg, state.s),
 	}
 end
 
@@ -684,7 +686,7 @@ end
 local function offlineClaim(state: any, stages: { any })
 	local tier = Design4.streakTier(Retention, state.day)
 	local away = 24 * 3600 / state.p.sessionsPerDay - state.p.sessionMinutes * 60
-	local _, seconds, _, rate = Design4.offlineCoins(Retention, 1, math.max(0, away), 0, 0, if tier then tier.offlineCapHours else 0)
+	local _, seconds, _, rate = Design4.offlineCoins(Retention, 1, math.max(0, away), 0, 0, if tier then tier.offlineCapHours else 0, state.s)
 	local coins = income(state, stages) * seconds * rate
 	if coins > 0 then
 		earn(state, coins)
@@ -756,7 +758,9 @@ end
 -- Config.Sessions: a gift or spin-wheel reward (Logic/Sessions9.bundle; coins on the next gate).
 local function sessionReward(state: any, stages: { any }, r: any, source: string)
 	if r.gateFraction then
-		reward(state, math.floor(r.gateFraction * nextGateCoins(state, stages)), source)
+		-- Server/Data/Pass4.grantBundle: gift and spin coins x EconBudget.sessionShare past Candy_10
+		local share = EconBudget.sessionShare(BudgetCfg, state.s)
+		reward(state, math.max(1, math.floor(math.floor(r.gateFraction * nextGateCoins(state, stages)) * share)), source)
 	end
 	if r.luckMinutes then
 		state.luckUntil = math.max(state.luckUntil, state.tm) + r.luckMinutes * 60

@@ -86,6 +86,8 @@ function QuestFlow.create(host: Dict)
 			hasLevelablePet = levelable,
 			hasAlpha = hasAlpha,
 			rng = ctx.rng,
+			-- pass 9 length: quests are session rewards, so past Candy_10 they pay a falling share of the gate
+			coinShare = if L.EconBudget ~= nil and Config.EconBudget ~= nil then L.EconBudget.sessionShare(Config.EconBudget, highest) else nil,
 		}
 	end
 

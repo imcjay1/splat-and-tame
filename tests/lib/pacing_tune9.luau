@@ -60,7 +60,9 @@ local function ratioAt(order: number): number
 		-- a ramp from the first hour's gates (about 7 minutes of income) up to the cap
 		return math.min(plan.ratioCap, plan.ratioRampStart + plan.ratioRampStep * (order - plan.ratioRampFrom))
 	end
-	return plan.ratioCap * plan.ratioGrowth ^ (order - plan.ratioCapUntil)
+	-- geometric growth plus a straight-line part (ratioSlope a stage): flatter late gaps than growth alone
+	local k = order - plan.ratioCapUntil
+	return plan.ratioCap * plan.ratioGrowth ^ k + (plan.ratioSlope or 0) * k
 end
 
 -- Average minutes to enter stage s from `states` (each just before the rewards of stage s - 1), the states after,

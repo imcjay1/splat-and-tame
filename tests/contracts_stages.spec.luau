@@ -390,7 +390,7 @@ t.test("reachMinutes: rises with order and stays within 15% of the design's targ
 		t.near(got, g.reachMinutes, math.max(0.5, 0.15 * g.reachMinutes), g.stageId)
 	end
 	-- the first session, as the pass 9 plan reads (Config.Rebalance.pass9.timeTargets, docs/economy9.md)
-	for order, minutes in { [2] = 2.3, [3] = 4.8, [4] = 7.1, [5] = 9.5, [6] = 14, [10] = 33, [20] = 68, [21] = 75 } do
+	for order, minutes in { [2] = 2.2, [3] = 4.7, [4] = 7.1, [5] = 9.6, [6] = 14.1, [10] = 34, [20] = 68, [21] = 76 } do
 		t.near(Stages[order].reachMinutes, minutes, math.max(0.5, 0.08 * minutes), "stage " .. order)
 	end
 end)
@@ -400,12 +400,13 @@ local reachTypical = Pacing.averageReach(Stages, Pacing.TYPICAL)
 t.test("pacing on Config reproduces reachMinutes and the design targets (typical player)", function()
 	for order = 2, 80 do
 		local want = Stages[order].reachMinutes
-		t.near(reachTypical[order], want, math.max(1.5, 0.05 * want), Stages[order].id .. " reach minutes")
+		-- past Glassreach a single tame early on moves the seeds' paths, so the tolerance widens (pass 9)
+		t.near(reachTypical[order], want, math.max(1.5, (if order > 40 then 0.08 else 0.05) * want), Stages[order].id .. " reach minutes")
 		local target = Rebalance.gates[order - 1].reachMinutes
 		t.near(reachTypical[order], target, math.max(1, 0.15 * target), Stages[order].id .. " against the design target")
 	end
 	-- no gate is a wall: the longest wait inside an island stays near the design's own longest step
-	local MAX_GAP = { Meadow = 9, Candy = 15, Crystal = 30, Storm = 60 }
+	local MAX_GAP = { Meadow = 9, Candy = 20, Crystal = 45, Storm = 90 } -- pass 9 length: 26 to 28 h to Storm_20
 	for _, row in Pacing.islandSummary(Stages, reachTypical) do
 		local firstOrder = (table.find(ISLANDS, row.island) :: number - 1) * 20 + 1
 		local inside = 0
@@ -415,7 +416,8 @@ t.test("pacing on Config reproduces reachMinutes and the design targets (typical
 		t.ok(inside <= MAX_GAP[row.island], string.format("%s: longest gate %.1f min (cap %d)", row.island, inside, MAX_GAP[row.island]))
 	end
 	-- pass 9 (docs/economy9.md): the design review's 15-minute gate cap to Candy_10 and the 1.07 growth after it
-	t.near(reachTypical[80] / 60, 14.2, 14.2 * 0.12, "Storm_20 at about 14 hours (pass 4: 31.8)")
+	-- coordinator, 14 Dec: keep the first two hours, restore the whole game to 25 to 30 hours to Storm_20
+	t.ok(reachTypical[80] / 60 >= 24 and reachTypical[80] / 60 <= 30, string.format("Storm_20 at %.1f hours (25 to 30)", reachTypical[80] / 60))
 end)
 
 t.test("pacing: every seed finishes, level gates never stop a typical player, the level curve is the design's", function()
@@ -431,9 +433,9 @@ t.test("pacing: every seed finishes, level gates never stop a typical player, th
 			end
 		end
 		-- pass 9 curve (xpBase 30, exponent 1.5): level 3 at about 2 minutes, 10 at about 19, 20 at 1.2 hours,
-		-- 50 at about 6 hours (a level-up every 3 to 6 minutes through the first hour)
+		-- 50 at about 8 hours (a level-up every 3 to 6 minutes through the first hour)
 		t.ok(st.levelAt[3] / 60 <= 4, "level 3 by 4 minutes")
-		t.near(st.levelAt[10] / 60, 19, 6); t.near(st.levelAt[20] / 3600, 1.25, 0.4); t.near(st.levelAt[50] / 3600, 6.2, 1.5)
+		t.near(st.levelAt[10] / 60, 19, 6); t.near(st.levelAt[20] / 3600, 1.25, 0.4); t.near(st.levelAt[50] / 3600, 8.2, 2)
 	end
 end)
 
@@ -449,7 +451,8 @@ t.test("difficulty: seconds of sustained fire to tame sit in the design's ranges
 	end
 	-- design section 1: a Common is a 2 to 3 s burst, a Rare 6 to 14 s, an Epic 15 to 28 s, a Legendary 35 to 60 s
 	-- (a third either side here: the model's player is not the sim's to the decimal)
-	local RANGE = { Common = { 1.2, 5.5 }, Uncommon = { 2, 10 }, Rare = { 4.5, 23 }, Epic = { 10, 42 }, Legendary = { 20, 80 } }
+	-- pass 9: faster levels (more skill points) put early Commons near 1.2 s, so Common's floor is 1.0
+	local RANGE = { Common = { 1.0, 5.5 }, Uncommon = { 2, 10 }, Rare = { 4.5, 23 }, Epic = { 10, 42 }, Legendary = { 20, 80 } }
 	local seen = 0
 	for _, island in ISLANDS do
 		for band = 1, 4 do

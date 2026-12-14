@@ -37,6 +37,10 @@ local EconBudget = {
 	extraShareCap = 0.15, -- every pass 9 source together: at most 15% of an hour's progress (9 minutes an hour)
 	maxSingleGateShare = 0.25, -- no single grant pays more than a quarter of the next gate
 	minCoins = 10, -- and never less than this
+	-- Session rewards (playtime gifts, the spin, quests) are paid per session, not per minute of progress, so past
+	-- Candy_10 their share of the gate falls: x perStage a stage from fromStage, never below floor (econ9 length
+	-- pass, coordinator 14 Dec: Storm_20 at 25 to 30 hours). EconBudget.sessionShare.
+	sessionDecay = { fromStage = 30, perStage = 0.93, floor = 0.15 },
 	podsPerHourCap = 3, -- all sources together: free pods an hour (things, not coins: design review 3.1)
 	luckMinutesPerHourCap = 25, -- all sources together: luck-boost minutes an hour
 	sources = {
@@ -52,7 +56,7 @@ local EconBudget = {
 		{ id = "ServerEvent", minutes = 0.75, perHour = 2, maxMinutes = 1.5, xpLevelShare = 0.05, podsPerHour = 0, luckMinutesPerHour = 5, live = true },
 		-- Config.Achievements (live since ui9/social): about 25 in the first 10 hours, Bronze 3%, Silver 5%, Gold 8% of
 		-- the next gate, which is 0.2 to 0.6 minutes of progress there.
-		{ id = "Achievement", minutes = 0.3, perHour = 2.5, maxMinutes = 3, xpLevelShare = 0.15, podsPerHour = 0.25, luckMinutesPerHour = 5, live = true },
+		{ id = "Achievement", minutes = 0.3, perHour = 2.5, maxMinutes = 4, xpLevelShare = 0.15, podsPerHour = 0.25, luckMinutesPerHour = 5, live = true },
 		-- Combat.combo (live since feel/juice9): every tame at step k pays the creature's income for 1.5 x (k - 1)
 		-- seconds, at most 12, banked (a break never costs). About 0.2 s of pen income a tame, 1 minute of progress
 		-- an hour. Reward the peak, never punish the drop (design review 3.7).

@@ -33,6 +33,7 @@ export type Ctx = {
 	hasUnopenedChest: boolean, canEquip: boolean, hasIncome: boolean, canVisit: boolean,
 	hasNewSpecies: boolean, hasLevelablePet: boolean, hasAlpha: boolean,
 	rng: () -> number,
+	coinShare: number?, -- pass 9: share of the tier's coins paid at this stage (EconBudget.sessionShare); 1 when nil
 }
 
 local Quests = {}
@@ -143,7 +144,7 @@ function Quests.draw(cfg: any, ctx: Ctx, active: { Quest }, drawn: { [string]: n
 	-- over from the quest that held the slot, and `fresh` re-asserts it for any caller that builds one by hand.
 	local quest: Quest = {
 		id = "", def = chosen.id, kind = chosen.kind, tier = chosen.tier, target = Quests.targetFor(chosen, ctx), progress = 0,
-		fraction = tier.fraction, coins = Quests.rewardFor(tier.fraction, ctx.nextGate, cfg.minCoins),
+		fraction = tier.fraction, coins = Quests.rewardFor(tier.fraction * math.clamp(ctx.coinShare or 1, 0, 1), ctx.nextGate, cfg.minCoins),
 		island = if chosen.scope == "island" then ctx.island else nil, bonus = nil,
 	}
 	if ctx.rng() < cfg.bonusChance then

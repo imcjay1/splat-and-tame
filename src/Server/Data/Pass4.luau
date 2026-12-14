@@ -358,6 +358,11 @@ function Pass4.install(E: Dict, host: Dict)
 		local why = if type(reason) == "string" and #reason > 0 then reason else "Milestone"
 		if finite(reward.coins) and reward.coins > 0 then
 			local coins = math.floor(reward.coins)
+			-- Pass 9 length (docs/economy9.md): gifts and spin slices are session rewards, so past Candy_10 they pay
+			-- a falling share of the gate they were priced on (EconBudget.sessionShare). Never below 1 coin.
+			if (why == "Gift" or why == "Spin") and L.EconBudget ~= nil and Config.EconBudget ~= nil then
+				coins = math.max(1, math.floor(coins * L.EconBudget.sessionShare(Config.EconBudget, s.data.highestStage)))
+			end
 			E.addCoins(s, ctx, coins, why)
 			got.coins = coins
 		end
