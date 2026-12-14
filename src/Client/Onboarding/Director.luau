@@ -454,6 +454,9 @@ local function render(prev: Cur)
 		end
 		return
 	end
+	if view.card and feature then
+		UnlockCards.markAnnounced(feature) -- this intro card is the feature's one announcement
+	end
 	if view.card and not cardShown[step.id] then
 		-- the coach line steps aside while the card is up; the guide follows the card
 		setHint(nil)
@@ -573,6 +576,7 @@ function Director.start()
 			if released and not cur.done and cur.step > 0 then
 				-- QA ui7 M7: the tip and the edge arrow stayed up during the gate moment and cards. A centre moment is
 				-- anything the presentation queue is showing, not only a tame reveal.
+				-- a reveal, or any centre moment (gate card, level-up): the coach and the guide step aside with the HUD
 				local busy = cinematicPlaying() or Present.isBusy()
 				Coach.setHidden(busy or panelOpen())
 				GuidePath.setHidden(busy)

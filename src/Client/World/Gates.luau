@@ -22,6 +22,7 @@ local Net = require(Contracts:WaitForChild("Net")) :: any
 local Config = require(Shared:WaitForChild("Config")) :: any
 
 local BarrierLogic = require(script.Parent.BarrierLogic)
+local PaintLayout = require(script.Parent.Parent:WaitForChild("Onboarding"):WaitForChild("PaintLayout"))
 local WorldCopy = require(script.Parent.WorldCopy)
 
 local Gates = {}
@@ -103,7 +104,13 @@ local function buildPrompt(entry: Entry, parent: Part)
 	prompt.HoldDuration = 0
 	prompt.RequiresLineOfSight = false
 	prompt.KeyboardKeyCode = Enum.KeyCode.E
-	prompt.Parent = parent
+	-- UI pass 7 (QA ui7c B2): the prompt hangs from a low attachment about 4 studs above the barrier's base, not the
+	-- barrier centre, so its card shows in the lower middle of the screen at the gate (it sat under the coin plate)
+	local anchor = Instance.new("Attachment")
+	anchor.Name = "PromptAnchor"
+	anchor.Position = Vector3.new(0, PaintLayout.promptLift(parent.Size.Y), 0)
+	anchor.Parent = parent
+	prompt.Parent = anchor
 	if PromptUi then
 		pcall(function()
 			PromptUi.style(prompt)

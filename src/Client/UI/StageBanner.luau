@@ -380,10 +380,20 @@ local function runMoment(stage: any, opts: { gate: boolean, coinsPaid: boolean }
 		ic.ZIndex = 8
 		Motion.pop(ic, { peak = 1.2 })
 		local tx = artW + 32
-		Ui.text({ Name = "Kicker", text = Copy.ui7Hud.unlocked, type = "micro", colour = C7.white, align = Enum.TextXAlignment.Left, Size = UDim2.new(1, -tx - 16, 0, 18), Position = UDim2.fromOffset(tx, 18), fit = true, ZIndex = 8 }, beatHost)
-		Ui.text({ Name = "Title", text = u.title, type = "hero", colour = C7.white, align = Enum.TextXAlignment.Left, Size = UDim2.new(1, -tx - 16, 0, 52), Position = UDim2.fromOffset(tx, 36), fit = true, minSize = 16, ZIndex = 8 }, beatHost)
+		-- three rows that never overlap (QA ui7c M2): the eyebrow, the title (fitted to its row, never cut: QA ui7c M1
+		-- "AWAY EARNIN..."), the line. The title row is as tall as the hero face so its glyphs stay inside it.
+		local colW = cardW - tx - 16
+		local kickH = Theme7.type("micro", Ui.form(), Ui.scale()) + 6
+		local heroPx = Theme7.type("hero", Ui.form(), Ui.scale())
+		local titleH = heroPx + 10
+		local y0 = 16
+		Ui.text({ Name = "Kicker", text = Copy.ui7Hud.unlocked, type = "micro", colour = C7.white, align = Enum.TextXAlignment.Left, Size = UDim2.fromOffset(colW, kickH), Position = UDim2.fromOffset(tx, y0), fit = true, ZIndex = 8 }, beatHost)
+		local titleY = y0 + kickH + 4
+		local title = Ui.text({ Name = "Title", text = u.title, type = "hero", colour = C7.white, align = Enum.TextXAlignment.Left, Size = UDim2.fromOffset(colW, titleH), Position = UDim2.fromOffset(tx, titleY), fit = true, minSize = 12, ZIndex = 8 }, beatHost)
+		title.TextTruncate = Enum.TextTruncate.None
 		if u.body then
-			Ui.text({ Name = "Body", text = u.body, type = "bodyL", colour = C7.white, align = Enum.TextXAlignment.Left, wrapped = true, Size = UDim2.new(1, -tx - 16, 0, math.max(48, cardH - 36 - 52 - 16 - 48 - 24)), Position = UDim2.fromOffset(tx, 90), ZIndex = 8 }, beatHost)
+			local bodyY = titleY + titleH + 6
+			Ui.text({ Name = "Body", text = u.body, type = "bodyL", colour = C7.white, align = Enum.TextXAlignment.Left, wrapped = true, Size = UDim2.fromOffset(colW, math.max(40, cardH - bodyY - 16 - 48 - 10)), Position = UDim2.fromOffset(tx, bodyY), ZIndex = 8 }, beatHost)
 		end
 		local bw = math.floor((cardW - tx - 16 - 8) / 2)
 		local by = cardH - 16 - 48
@@ -597,6 +607,18 @@ end
 function StageBanner.recentGate(stageId: string, seconds: number?): boolean
 	local at = gateAt[stageId]
 	return at ~= nil and os.clock() - at < (seconds or 120)
+end
+
+-- Did any gate open in the last `seconds`? Its card already showed the reward tiles (a new pet slot), so the
+-- separate toast for the same reward is dropped (QA ui7c M4).
+function StageBanner.anyRecentGate(seconds: number): boolean
+	local now = os.clock()
+	for _, at in gateAt do
+		if now - at < seconds then
+			return true
+		end
+	end
+	return false
 end
 
 local function enqueueMoment(stage: any, gate: boolean, coinsPaid: boolean)

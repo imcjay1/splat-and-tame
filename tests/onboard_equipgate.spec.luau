@@ -20,6 +20,12 @@ t.test("all slots used: says so with the count", function()
 	t.eq(v.reason, "All 2 pet slots are in use. Unequip a pet first")
 end)
 
+t.test("one slot in use reads as one slot", function()
+	local v = G.verdict(1, 1, false, nil, copy)
+	t.eq(v.reason, "Your pet slot is in use. Unequip your pet first")
+	t.ok(not string.find(v.reason :: string, "All 1"))
+end)
+
 t.test("a free slot, or unequipping, works", function()
 	t.eq(G.verdict(1, 0, false, nil, copy).enabled, true)
 	t.eq(G.verdict(0, 0, true, nil, copy).enabled, true)
