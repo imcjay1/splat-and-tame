@@ -47,11 +47,12 @@ t.test("a budget over its cap, a jackpot over 10 minutes or a repeated id is ref
 	t.ok(schemaErrs >= 3)
 end)
 
-t.test("progressRate: the next gate over the minutes between the two stages, gaps floored", function()
+t.test("progressRate: the next gate over the minutes a stage takes there (3-gap window), gaps floored", function()
 	local o = 10
-	local gap = math.max(Cfg.minGapMinutes, Stages[o + 1].reachMinutes - Stages[o].reachMinutes)
+	local gap = math.max(Cfg.minGapMinutes, (Stages[o + 2].reachMinutes - Stages[o - 1].reachMinutes) / 3)
+	t.near(EconBudget.gapMinutes(Cfg, Stages, o), gap, 1e-9)
 	t.near(EconBudget.progressRate(Cfg, Stages, Economy, o), gateOf(Stages[o + 1]) / (gap * 60), 1e-6)
-	t.eq(EconBudget.gapMinutes(Cfg, Stages, 1), math.max(Cfg.minGapMinutes, Stages[2].reachMinutes))
+	t.eq(EconBudget.gapMinutes(Cfg, Stages, 1), math.max(Cfg.minGapMinutes, Stages[3].reachMinutes / 2))
 	-- past the last stage: the last gate x lastStageGrowth over the last gap
 	t.ok(EconBudget.progressRate(Cfg, Stages, Economy, 80) > EconBudget.progressRate(Cfg, Stages, Economy, 79))
 	t.eq(EconBudget.nextGate(Stages, Economy, 999), gateOf(Stages[80]) * Economy.rewards.lastStageGrowth)

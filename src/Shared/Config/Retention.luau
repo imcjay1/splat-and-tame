@@ -63,7 +63,7 @@ local Retention = {
 	-- skill point (PlayerData.bonusPoints). Stamps a save already qualifies for are claimed on load (points only).
 	stamps = {
 		maxRarity = "Epic",
-		gateFraction = 0.05,
+		gateFraction = 0.015, -- pass 9 economy: was 0.05; 5 to 8 stamps a session early (Config.EconBudget StageStamp)
 		xp = 60,
 		pointEvery = 5,
 	},

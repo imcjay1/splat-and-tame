@@ -84,15 +84,18 @@ function EconBudget.nextGate(stages: { any }, economy: any, order: number): numb
 	return gateCoins(stages[#stages]) * growth
 end
 
--- Minutes of play between first entry to `order` and to the next stage (Stage.reachMinutes), floored at
--- cfg.minGapMinutes. Past the last stage: the last gap.
+-- Minutes of play per stage around `order` (Stage.reachMinutes): the average of the gap before, the gap after and
+-- the one after that, so one short gap (a welcome-back claim that opens two gates) never spikes a reward. Floored
+-- at cfg.minGapMinutes; at the ends of the list the window shrinks.
 function EconBudget.gapMinutes(cfg: any, stages: { any }, order: number): number
-	local o = math.clamp(math.floor(num(order, 1)), 1, #stages)
-	local a, b = stages[o], stages[o + 1]
-	if b == nil then
-		a, b = stages[#stages - 1], stages[#stages]
+	local n = #stages
+	local o = math.clamp(math.floor(num(order, 1)), 1, n)
+	local lo, hi = math.max(1, o - 1), math.min(n, o + 2)
+	if hi - lo < 1 then
+		lo, hi = n - 1, n
 	end
-	return math.max(cfg.minGapMinutes or 1, (b.reachMinutes or 0) - (a.reachMinutes or 0))
+	local span = (stages[hi].reachMinutes or 0) - (stages[lo].reachMinutes or 0)
+	return math.max(cfg.minGapMinutes or 1, span / (hi - lo))
 end
 
 -- Coins a second of progress toward the next gate for a typical player whose highest stage is `order`.

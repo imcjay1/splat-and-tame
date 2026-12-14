@@ -44,6 +44,7 @@ local QuestLogic = require("../../src/Shared/Logic/Quests")
 local BudgetCfg = require("../../src/Shared/Config/EconBudget") :: any
 local EconBudget = require("../../src/Shared/Logic/EconBudget")
 local UnlocksCfg = require("../../src/Shared/Config/Unlocks") :: { any }
+local SessionsCfg = require("../../src/Shared/Config/Sessions") :: any
 
 local Pacing = {}
 Pacing.SEEDS = 6
@@ -187,7 +188,8 @@ function Pacing.newState(seed: number, profile: Profile?): any
 		milestoneDone = { tames = 0, species = 0 } :: { [string]: number },
 		nextFlock = Economy.flock.intervalSeconds, nextRush = Retention.rush.everyMinutes * 60, rushLeft = 0, rushAt = 0,
 		stamps = {} :: { [string]: boolean }, stampCount = 0, alphas = 0, onb = {} :: { [string]: boolean },
-		firstFuse = false, sourceCoins = {} :: { [string]: number },
+		firstFuse = false, sourceCoins = {} :: { [string]: number }, bonusPoints = 0,
+		sessionStart = 0, giftIdx = 1, spunToday = false,
 		log = nil :: { any }?, samples = nil :: { any }?, nextSample = 0,
 	}
 end
@@ -254,7 +256,7 @@ local function perk(state: any, id: string): number
 	return Costs.perkBonus(Economy.rebirth.perks, state.perks, id)
 end
 local function points(state: any): number
-	return Design4.pointsTotal(Progression, state.level, state.reb, 0)
+	return Design4.pointsTotal(Progression, state.level, state.reb, state.bonusPoints or 0)
 end
 local function treeDamage(state: any): number
 	return math.min(TREE_CAP, POINT_VALUE * points(state) * state.p.damagePoints)
@@ -461,9 +463,12 @@ local function checkStamps(state: any, stages: { any })
 	for o = 1, state.s do
 		local st = stages[o]
 		if not state.stamps[st.id] then
+			-- the stamp set (Logic/StageStamps): species that spawn there without luck, no rarer than maxRarity
+			local maxRank = RANK[(Retention.stamps and Retention.stamps.maxRarity) or "Epic"] or 4
 			local all = true
 			for _, id in st.species do
-				if state.index[id] == nil then
+				local r = creatureById[id] and creatureById[id].rarity
+				if r and RANK[r] <= maxRank and (st.rarityWeights[r] or 0) > 0 and state.index[id] == nil then
 					all = false
 					break
 				end
@@ -474,8 +479,12 @@ local function checkStamps(state: any, stages: { any })
 				logEvent(state, "Stamp", st.id)
 				local cfg = Retention.stamps
 				if cfg then
-					reward(state, math.floor((cfg.gateFraction or 0) * nextGateCoins(state, stages)), "Stamp")
-					addXp(state, (cfg.xp or 0) * (Progression.islandXp[stages[state.s].island] or 1), stages)
+					-- priced on the current gate, as Engine does (Progress.indexRewardBase)
+					reward(state, math.floor((cfg.gateFraction or 0) * Progress.indexRewardBase(stages, state.s, Economy)), "Stamp")
+					addXp(state, cfg.xp or 0, stages)
+					if cfg.pointEvery and state.stampCount % cfg.pointEvery == 0 then
+						state.bonusPoints = (state.bonusPoints or 0) + 1
+					end
 				end
 			end
 		end
@@ -687,8 +696,10 @@ end
 local function newSession(state: any, stages: { any })
 	state.sessionLeft = state.p.sessionMinutes * 60
 	state.session += 1
+	state.sessionStart, state.giftIdx = state.tm, 1
 	if (state.session - 1) % state.p.sessionsPerDay == 0 then
 		state.day += 1
+		state.spunToday = false
 		QuestLogic.rotate(state.q, state.day * QuestLogic.SECONDS_PER_DAY)
 		fillQuests(state, stages)
 		logEvent(state, "Daily", state.day)
@@ -699,8 +710,12 @@ end
 
 -- Extra reward sources still being built (Config.EconBudget, `live` ones only): their budgeted minutes of
 -- progress per hour, paid as a steady stream so the tuner prices gates with them in.
+local EXPLICIT: { [string]: boolean } = { PlaytimeGift = true, DailySpin = true, StageStamp = true } -- paid where they fall
 local function budgetStream(state: any, stages: { any }, wall: number)
 	for _, src in EconBudget.liveSources(BudgetCfg) do
+		if EXPLICIT[src.id] then
+			continue
+		end
 		local rate = EconBudget.progressRate(BudgetCfg, stages, Economy, state.s)
 		reward(state, src.minutesPerHour * rate * wall / 60, src.id)
 	end
@@ -738,6 +753,61 @@ local function flockTames(state: any, stages: { any })
 	logEvent(state, "Flock")
 end
 
+-- Config.Sessions: a gift or spin-wheel reward (Logic/Sessions9.bundle; coins on the next gate).
+local function sessionReward(state: any, stages: { any }, r: any, source: string)
+	if r.gateFraction then
+		reward(state, math.floor(r.gateFraction * nextGateCoins(state, stages)), source)
+	end
+	if r.luckMinutes then
+		state.luckUntil = math.max(state.luckUntil, state.tm) + r.luckMinutes * 60
+	end
+	if r.points then
+		state.bonusPoints += r.points
+	end
+	if r.pod == "CurrentIsland" then
+		local here = stages[state.s]
+		local pod = podOfIsland[here.island]
+		if pod then
+			eggTame(state, stages, pod, here)
+			logEvent(state, "Pod", source)
+		end
+	end
+	logEvent(state, source, r.gateFraction or r.luckMinutes or r.points or r.pod)
+end
+
+local function spin(state: any, stages: { any })
+	local total = 0
+	for _, seg in SessionsCfg.spin.segments do
+		total += seg.weight
+	end
+	local x = rand(state) * total
+	for _, seg in SessionsCfg.spin.segments do
+		x -= seg.weight
+		if x < 0 then
+			sessionReward(state, stages, seg.reward, "Spin")
+			return
+		end
+	end
+end
+
+-- Playtime gifts at their minute of the session (the ladder stops at 30 minutes), the daily spin once a day from
+-- the DailyGift unlock, and the spin the last gift gives.
+local function sessionGifts(state: any, stages: { any })
+	local gifts = SessionsCfg.gifts
+	while state.giftIdx <= #gifts and state.tm - state.sessionStart >= gifts[state.giftIdx].minute * 60 do
+		local r = gifts[state.giftIdx].reward
+		state.giftIdx += 1
+		sessionReward(state, stages, r, "Gift")
+		for _ = 1, r.spins or 0 do
+			spin(state, stages)
+		end
+	end
+	if not state.spunToday and Design4.featureUnlocked(UnlocksCfg, "DailyGift", state.s, state.level, state.tames) then
+		state.spunToday = true
+		spin(state, stages)
+	end
+end
+
 local function passTime(state: any, stages: { any }, dt: number, direct: boolean?)
 	local wall = if direct then dt else dt / state.p.active
 	local inc = income(state, stages) * wall
@@ -766,6 +836,7 @@ local function passTime(state: any, stages: { any }, dt: number, direct: boolean
 		end
 	end
 	settleClaims(state, stages)
+	sessionGifts(state, stages)
 	if state.sessionLeft <= 0 then
 		newSession(state, stages)
 	end

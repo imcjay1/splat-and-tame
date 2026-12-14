@@ -54,9 +54,8 @@ slot, a flock, a rush, a chest or a rebirth. Stand purchases are spending, so th
   - The ratio ramps from 7 at Meadow_15 up to 11.5.
   - It holds at 11.5 to Candy_10. With the spread between seeds, the average lands at 12 to 15 minutes, which
     meets the review's 15-minute cap.
-  - After Candy_10 it rises by 1.07 a stage. This is smooth across island gates and has no cliff.
-  - `ratioGrowth` sets how long the game is past Candy_10: 1.065 ends near 15 hours, 1.07 near 16.5,
-    1.075 near 20.
+  - After Candy_10 it rises by 1.075 a stage (`ratioGrowth`). This is smooth across island gates and has no
+    cliff.
 - **Rebirth 1** opens at Candy_16 (`Economy.rebirth.minHighestStage = 36`, with `Unlocks.Rebirth` set to match)
   and costs 10 minutes of the income there. That is less than the next gate, so players take it at once.
 - **Rebirth 2** (Thunderhead needs it) costs 20 minutes of income on arrival at Crystal_20.
@@ -75,176 +74,180 @@ slot, a flock, a rush, a chest or a rebirth. Stand purchases are spending, so th
 
 ## 4. Before and after (typical player, mean of 6 seeds)
 
-"Before" is the pass 4 Config on the pass 9 model, with the new movement speeds.
+"Before" is the pass 4 Config on the pass 9 model, with the new movement speeds. "After" includes the reward
+sources that landed in pass 9 (gifts, spin, events, combos, stamps, achievements), tuned as in section 5.
 
 | Milestone | Pass 4 design target | Before | After |
 | --- | --- | --- | --- |
 | First tame | - | 12 s | 12 s |
 | First level-up | - | 1.1 min | 12 s |
-| First gate (Meadow_02) | 2.5 min | 2.4 min | 2.4 min |
-| Gates by minute 10 | - | 3.3 | 3.7 |
-| First pet (Meadow_03) | 5 min | 5.0 min | 5.1 min |
-| First fuse ready (Meadow_08) | 23 min | 19.6 min | 23.6 min |
-| Meadow_10 | 32 min | 30.2 min | 34.0 min |
-| Gates by minute 60 | - | 12.2 | 12.8 |
-| Candy_01 | 102 min | 94 min | 82 min |
-| Candy_10 | 4.0 h | 3.4 h | 1.9 h |
-| First rebirth | 7.9 h | 6.0 h | 2.5 h |
-| Crystal_01 | 8.3 h | 6.8 h | 3.0 h |
-| Storm_01 | 19.3 h | 15.6 h | 7.2 h |
-| Storm_20 | 31.8 h | 25.0 h | 16.6 h |
+| First gate (Meadow_02) | 2.5 min | 2.4 min | 2.3 min |
+| Gates by minute 10 | - | 3.3 | 3.8 |
+| First pet (Meadow_03) | 5 min | 5.0 min | 4.8 min |
+| First fuse ready (Meadow_08) | 23 min | 19.6 min | 23.2 min |
+| Meadow_10 | 32 min | 30.2 min | 33.9 min |
+| Gates by minute 60 | - | 12.2 | 13.0 |
+| Candy_01 | 102 min | 94 min | 76 min |
+| Candy_10 | 4.0 h | 3.4 h | 1.7 h |
+| First rebirth | 7.9 h | 6.0 h | 2.2 h |
+| Crystal_01 | 8.3 h | 6.8 h | 2.7 h |
+| Storm_01 | 19.3 h | 15.6 h | 6.4 h |
+| Storm_20 | 31.8 h | 25.0 h | 13.9 h (engaged player: 11.7 h) |
 
 ### First hour
 
 | | Before | After |
 | --- | --- | --- |
-| Quiet spells over 3 minutes, per seed | 3 to 7 | 1 to 6 (2.8 on average) |
-| Longest quiet spell | 10.5 min | 6.2 min |
-| Walls (gate gaps over 8 minutes) | 1 to 3 per seed | 0 to 1 (9.4 minutes) |
+| Quiet spells over 3 minutes, per seed | 3 to 7 | 1 to 4 (2.2 on average, all after minute 15) |
+| Longest quiet spell | 10.5 min | 4.9 min |
+| Walls (gate gaps over 8 minutes) | 1 to 3 per seed | 0 to 1 (9.1 minutes) |
 
-The median gap between beats is 6 to 9 seconds. Every gap between two gates from minute 10 to 60 has a quest,
-level-up, milestone or species beat in it.
+The median gap between beats is 4 to 8 seconds. Every gap between two gates from minute 10 to 60 has a quest,
+level-up, gift, milestone or species beat in it.
 
 ### Hours 1 to 10
 
 | | Before | After |
 | --- | --- | --- |
-| Median gate gap | 13.6 min | 7.3 min |
-| Longest gate gap | 44.5 min | 30.6 min |
-| Beats an hour | 39 | 50 |
+| Median gate gap | 13.6 min | 6.8 min |
+| Longest gate gap | 44.5 min | 31.4 min |
+| Beats an hour | 39 | 77 |
+| Longest quiet spell | 19.3 min | 5.4 min |
 
 ### Rebirth 1
 
-The player gives up 26 minutes of income (it was 236), income goes up 2.7 times, and the next gate opens 6.6
-minutes later.
+| | Before | After |
+| --- | --- | --- |
+| When | 6.0 h | 2.2 h |
+| Coins given up | 236 min of income | 13 min of income |
+| Income afterwards | x2.6 | x2.7 |
+| Next gate | 44 min later | 6.9 min later |
 
-### Gate cost in minutes of pen income, average (worst seed)
+### Gate cost in minutes of pen income on arrival, average (worst seed)
 
 | Stage | Before | After |
 | --- | --- | --- |
-| Meadow_10 | 11 | 9 |
-| Meadow_16 | 26 | 9 |
-| Meadow_20 | 43 | 12 |
-| Candy_02 | 45 | 13 (23) |
-| Candy_10 | 60 | 13 (20) |
-| Candy_16 | 113 | 19 |
-| Crystal_02 | 171 | 30 |
+| Meadow_10 | 11 | 9 (9) |
+| Meadow_16 | 26 | 9 (12) |
+| Meadow_20 | 43 | 12 (15) |
+| Candy_02 | 45 | 12 (14) |
+| Candy_10 | 60 | 13 (16) |
+| Candy_16 | 113 | 19 (22) |
+| Candy_20 | 695 | 29 (35) |
+| Crystal_02 | 171 | 26 (32) |
 
 ### Day 1 to 7, one 20-minute session a day (design review target: at least one gate or stamp a session)
 
 | Day | Stage at end | Gates | Stamps | Species | Pods | Quests | Levels | Fewest gates + stamps on any seed |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | Meadow_07 | 6.0 | 5.8 | 8.2 | 3.0 | 11.8 | 9.0 | 10 |
-| 2 | Meadow_13 | 5.8 | 5.0 | 8.3 | 1.7 | 10.7 | 5.0 | 8 |
-| 3 | Candy_02 | 7.8 | 2.8 | 8.2 | 3.5 | 8.5 | 5.3 | 7 |
-| 4 | Candy_08 | 5.8 | 2.7 | 6.3 | 2.2 | 8.3 | 4.2 | 5 |
-| 5 | Candy_13 | 5.5 | 3.2 | 5.5 | 1.7 | 6.5 | 3.8 | 5 |
-| 6 | Candy_17 | 4.2 | 1.8 | 3.2 | 1.7 | 5.8 | 2.5 | 4 |
-| 7 | Candy_17 | 2.8 | 2.3 | 1.8 | 1.0 | 6.7 | 2.2 | 1 |
+| 1 | Meadow_07 | 6.0 | 5.5 | 8.3 | 4.2 | 13.0 | 9.5 | 10 |
+| 2 | Meadow_13 | 5.8 | 6.0 | 7.7 | 3.0 | 12.5 | 5.3 | 8 |
+| 3 | Candy_01 | 8.0 | 7.5 | 8.8 | 4.8 | 11.2 | 5.0 | 11 |
+| 4 | Candy_07 | 6.3 | 6.7 | 7.2 | 3.3 | 8.8 | 4.8 | 12 |
+| 5 | Candy_13 | 5.7 | 5.7 | 5.3 | 2.7 | 7.2 | 3.7 | 9 |
+| 6 | Candy_18 | 4.8 | 4.3 | 3.3 | 3.0 | 7.5 | 3.2 | 7 |
+| 7 | Crystal_02 | 4.0 | 4.3 | 4.5 | 3.8 | 5.5 | 3.0 | 3 |
 
-Before (pass 4 config), days 4 to 7 opened only 1.8 to 3.2 gates a session.
+Before (the pass 4 Config), days 4 to 7 opened 1.8 to 3.2 gates a session, with 0 to 2.8 pods.
 
-**Beats as things** (design review 3.1). Species, stamps, pods (level and first-entry), pets and flock creatures
-come 10 to 20 times a session early and 4 to 6 times by day 7. Coin toasts were not added.
+**Beats as things** (design review 3.1). Species, stamps, pods and pets come 15 to 20 times a session in the
+first week and about 12 times by day 7. The landed gifts carry a pod, a skill point and luck. Their coin gifts
+were cut to a tenth of a gate a session.
 
 ## 5. The reward budget (for every pass 9 reward source)
 
 The unit is the minute of progress: what the typical player at that stage climbs toward the next gate in one
 minute of play.
 
-    progressRate(order) = next gate / (minutes between the two stages' reachMinutes x 60)
+    progressRate(order) = next gate / (average minutes per stage around it x 60)
 
-A reward of 0.5 minutes means half a minute of the player's own climb, at any stage.
+The average is taken over 3 gaps, so one short gap never spikes a reward. A reward of 0.5 minutes is half a
+minute of the player's own climb, at any stage.
 
-**Where coins come from in the first 10 hours (typical player):**
+**Where coins come from in the first 10 hours (typical player, after):**
 
 | Source | Share |
 | --- | --- |
-| Pen income | 41% |
-| Away coins | 29% |
-| First entries | 9% |
-| Chests | 8% |
-| Quests | 6% |
+| Pen income | 29% |
+| Away coins | 21% |
+| First entries | 10% |
+| Chests | 10% |
+| Quests | 9% |
+| Playtime gifts | 6% |
+| Rush | 5% |
+| Spin | 4% |
 | Index | 3% |
-| Rush | 2% |
+| Server events | 2% |
+| Combos | 1% |
 | Achievements | 1% |
+| Stamps | 1% |
 
-The pass 4 sources already pay about a third of every gate.
+The pass 9 sources (gifts, spin, events, combos, achievements, stamps) together are 14%, inside the 15% cap.
 
 **Rules (`Config.EconBudget`, checked by `Schema.validateEconBudget` and `EconBudget.check`):**
 
 1. All pass 9 sources together pay at most 15% of an hour's progress (`extraShareCap`), which is 9 minutes an hour.
 2. No single grant pays more than 10 minutes of progress, and none pays more than a quarter of the next gate.
-3. Free pods from all of them: at most 2 an hour. Luck-boost minutes: at most 20 an hour.
-4. Server events are the same for everyone at a stage: `rewardFor` prices by stage, never by the player's own
-   income, so passes and pets do not inflate them.
-5. A source is `live = true` in the same change that lands it, so the pacing model and the gate tuner price it in.
-   The pins in `tests/econ9_pacing.spec.luau` fail if a live source pushes the curve out.
+3. Free pods from all of them: at most 3 an hour, since things are the point. Luck-boost minutes: at most 25 an
+   hour.
+4. Prices follow the stage, never the player's own income, so passes and pets do not inflate gifts or events.
+5. A source is `live = true` in the same change that lands it. The pacing model then pays it and the gate tuner
+   prices it in. Gifts, spins and stamps are paid where they fall; the rest are paid as a stream. The pins in
+   `tests/econ9_pacing.spec.luau` fail if a source pushes the curve out.
 
-**Budget by source** (typical player, 30-minute sessions; a once-a-day source counts 2 an hour):
+**Budget by source** (typical player, 30-minute sessions; a once-a-session source counts 2 an hour):
 
 | Source | Minutes per grant | Grants an hour | Biggest grant (min) | Minutes an hour | Pods an hour | Luck min an hour | Live |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| PlaytimeGift | 0.5 | 4 | 1.5 | 2.0 | 1 | 5 | no |
-| DailySpin | 1.0 | 2 | 5 | 2.0 | 0.5 | 5 | no |
-| ServerEvent | 0.75 | 2 | 1.5 | 1.5 | 0 | 5 | no |
+| PlaytimeGift | 0.25 | 8 | 1.5 | 2.0 | 2 | 10 | yes |
+| DailySpin | 1.0 | 2 | 5 | 2.0 | 0.5 | 5 | yes |
+| ServerEvent | 0.75 | 2 | 1.5 | 1.5 | 0 | 5 | yes |
 | Achievement | 0.3 | 2.5 | 3 | 0.75 | 0.25 | 5 | yes |
-| ComboStreak | 0.04 | 30 | 0.2 | 1.2 | 0 | 0 | no |
+| ComboStreak | 0.04 | 25 | 0.2 | 1.0 | 0 | 0 | yes |
 | Mastery | 1.0 | 0.5 | 2 | 0.5 | 0.25 | 0 | no |
-| StageStamp | 0.25 | 4 | 0.5 | 1.0 | 0 | 0 | no |
-| **Total** | | | | **8.95 (14.9%)** | **2.0** | **20** | |
+| StageStamp | 0.15 | 8 | 0.5 | 1.2 | 0 | 0 | yes |
+| **Total** | | | | **8.95 (14.9%)** | **3.0** | **25** | |
 
 **API (`src/Shared/Logic/EconBudget.luau`, pure, Config passed in):**
 
-    local coins = EconBudget.rewardFor(Config, "PlaytimeGift", { highestStage = data.highestStage })
+    local coins = EconBudget.rewardFor(Config, "Mastery", { highestStage = data.highestStage })
     local jackpot = EconBudget.rewardFor(Config, "DailySpin", { highestStage = data.highestStage, multiplier = 5 })
     local xp = EconBudget.xpFor(Config, "Achievement", data.level)
     local Budget = EconBudget.bind(Config); Budget.rewardFor("Mastery", data.highestStage)
 
 `multiplier` is clamped to `maxMinutes / minutes`. Unknown sources pay 0. Bad input never errors.
 
-### Applied to what landed
+### Tuned against the budget (everything landed on main during this pass)
 
-- **Achievements (ui9/social).** The tiers paid 4%, 8% and 15% of the next gate. With about 25 achievements in
-  the first 10 hours, that was 2 to 3 times their budget. They now pay Bronze 3%, Silver 5% and Gold 8%, which
-  is 0.2 to 0.6 minutes of progress. The Achievement source is live.
-- **Team Tame (creatures/teamtame9).** At a 15% assist rate the first hour opens fewer than 25% more gates. That
-  is pinned.
-- **Boosts (retention/boosts9: friends, comeback, codes).** Not modelled: the friends bonus is for multiplayer
-  only, the comeback boost is for lapsed players only, and code rewards are one-off.
+| Source | Before | After |
+| --- | --- | --- |
+| Achievements (`Config.Achievements.rewards`, ui9/social) | Bronze 4%, Silver 8%, Gold 15% of the next gate: 2 to 3 times the budget | Bronze 3%, Silver 5%, Gold 8% |
+| Playtime gifts (`Config.Sessions.gifts`, retention/sessions9) | G1 3%, G2 5%, G4 8%, G7 12%: 28% of a gate a session | G1 1%, G2 2%, G4 3%, G7 4% |
+| G8 gift | 10 luck minutes | 5 luck minutes |
+| Spin jackpot (`Config.Sessions.spin`) | Half a gate, a wall-skip | A quarter of a gate (the single-grant cap). The other slices average 5.7% of a gate and are within budget. |
+| Coin Rush (`Config.Sessions.events`) | x2 coins for 5 minutes an hour, double the ServerEvent budget | x1.5 |
+| Stage Stamps (`Config.Retention.stamps`, progression/stamps9) | 5% of the current gate per stamp, at 5 to 8 stamps a session early | 1.5%. The stamp and the skill point every 5 are the reward. |
+| Combos (`Config.Combat.combo`, feel/juice9) | | Unchanged. About 1 minute of progress an hour, within budget; a break never costs anything. |
 
-### For the branches still in flight
+Team Tame (creatures/teamtame9) is pinned: at a 15% assist rate the first hour opens fewer than 25% more gates.
 
-Use `rewardFor`; do not use gate fractions.
+Boosts (retention/boosts9) are not modelled. The friends bonus is for multiplayer only, the comeback boost is
+for lapsed players only, and code rewards are one-off.
 
-- **retention/sessions9.**
-  - Gifts. The current values total 28% of a gate per session plus a pod, a skill point and 15 luck minutes,
-    which is about 2 times the PlaytimeGift budget. Suggested values:
-    - G1 0.3 minutes, G2 0.4, G4 0.6, G7 0.8 (`multiplier = minutes / 0.5`)
-    - Keep G5 (pod) and G3 or G8 (luck 5).
-    - Drop either the skill point or the second luck.
-  - Spin.
-    - The coin slices average 5.7% of a gate. Use multipliers 0.5, 1, 2 and 5 for CoinsSmall, CoinsMid,
-      CoinsBig and Jackpot.
-    - The 0.5-gate jackpot is a 3 to 5 minute wall-skip and over the cap.
-  - Events.
-    - CoinRush (2x coins for 5 minutes every hour) is 5 minutes of income an hour, about 3 minutes of progress:
-      double the ServerEvent budget. Make it every 2 hours, or 1.5x.
-    - LuckyHour is within budget.
-  - Flip PlaytimeGift, DailySpin and ServerEvent to `live = true` when the branch lands, then re-tune.
-- **progression/stamps9.** `Retention.stamps.gateFraction = 0.05` per stamp, at 5 to 8 stamps a session early,
-  pays 25 to 40% of a gate a session. Use `rewardFor(Config, "StageStamp", ...)` (about 2% of a gate). The stamp
-  and a skill point every 5 are the reward.
-- **feel/juice9 combos.** Pay `rewardFor(Config, "ComboStreak", { multiplier = tier })` at each tier reached
-  (tier at most 5). Never take coins away when a combo breaks.
+The landed code still multiplies `gateFraction` by the gate. The fractions above are the budgeted values. When
+those files are next touched, `EconBudget.rewardFor` is the cleaner call.
 
 ## 6. Open points
 
-- **The game is shorter.** Storm_20 now comes at about 16.6 hours of play for the typical player (pass 4
-  intended 31.8). The 15-minute cap to Candy_10 is the main cause, because away coins and quests pay half of
-  every gate. Raising `ratioGrowth` to 1.075 brings it to about 20 hours. Higher values make late gate pop-ups
-  read 5 to 7 hours of pen income. Cameron's call.
-- **The first hour still has about 3 quiet spells of 3 to 6 minutes per seed, late in the sitting.** They close
-  when stamps pay and when the playtime gifts land.
+- **The game is shorter.** Storm_20 now comes at about 14 hours of play for the typical player, about 4 weeks
+  at 30 minutes a day. Pass 4 intended 31.8 hours.
+  - The causes are the review's 15-minute cap to Candy_10, and the fact that per-session income (away coins,
+    gifts, spin, quests) pays more than half of every gate.
+  - `ratioGrowth` barely moves the length (1.07: 13.4 hours, 1.075: 14.2), because per-session sources keep
+    pace. The real levers are `Retention.offline.rate` and the gift ladder.
+  - Late gate pop-ups read up to about 7 hours of pen income at Storm_20.
+  - Cameron's call.
+- **Quiet spells.** The first hour still has about 2 quiet spells of 3 to 5 minutes per seed. They come after
+  the gift ladder stops at minute 30 and through the end of the first sitting.
 - **Model only.** Nothing here has been played in Studio. The model assumes a player who claims quests within
-  20 seconds and joins half the flocks.
+  20 seconds, joins half the flocks and takes 60% of rush offers.

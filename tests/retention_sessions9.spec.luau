@@ -147,7 +147,11 @@ t.test("events: the global schedule is the same on every server (UTC), with a co
 	t.eq(coins, 1)
 	local l2, c2 = S.effects(Cfg, { "LuckyHour", "CoinRush" })
 	t.eq(l2, 2)
-	t.eq(c2, 2)
+	local rush = 0
+	for _, d in Cfg.events.defs do
+		if d.id == "CoinRush" then rush = d.coins end
+	end
+	t.eq(c2, rush) -- Coin Rush's coins (econ9 tuned it to 1.5 against Config.EconBudget)
 end)
 
 t.test("events: a server's mini event never overlaps the global schedule", function()

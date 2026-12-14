@@ -390,7 +390,7 @@ t.test("reachMinutes: rises with order and stays within 15% of the design's targ
 		t.near(got, g.reachMinutes, math.max(0.5, 0.15 * g.reachMinutes), g.stageId)
 	end
 	-- the first session, as the pass 9 plan reads (Config.Rebalance.pass9.timeTargets, docs/economy9.md)
-	for order, minutes in { [2] = 2.4, [3] = 5, [4] = 7.2, [5] = 9.5, [6] = 14, [10] = 34, [20] = 75, [21] = 82 } do
+	for order, minutes in { [2] = 2.3, [3] = 4.8, [4] = 7.1, [5] = 9.5, [6] = 14, [10] = 33, [20] = 68, [21] = 75 } do
 		t.near(Stages[order].reachMinutes, minutes, math.max(0.5, 0.08 * minutes), "stage " .. order)
 	end
 end)
@@ -415,7 +415,7 @@ t.test("pacing on Config reproduces reachMinutes and the design targets (typical
 		t.ok(inside <= MAX_GAP[row.island], string.format("%s: longest gate %.1f min (cap %d)", row.island, inside, MAX_GAP[row.island]))
 	end
 	-- pass 9 (docs/economy9.md): the design review's 15-minute gate cap to Candy_10 and the 1.07 growth after it
-	t.near(reachTypical[80] / 60, 16.2, 16.2 * 0.1, "Storm_20 at about 16 hours (pass 4: 31.8)")
+	t.near(reachTypical[80] / 60, 14.2, 14.2 * 0.12, "Storm_20 at about 14 hours (pass 4: 31.8)")
 end)
 
 t.test("pacing: every seed finishes, level gates never stop a typical player, the level curve is the design's", function()

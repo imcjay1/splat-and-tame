@@ -37,25 +37,32 @@ local EconBudget = {
 	extraShareCap = 0.15, -- every pass 9 source together: at most 15% of an hour's progress (9 minutes an hour)
 	maxSingleGateShare = 0.25, -- no single grant pays more than a quarter of the next gate
 	minCoins = 10, -- and never less than this
-	podsPerHourCap = 2, -- all sources together: free pods an hour
-	luckMinutesPerHourCap = 20, -- all sources together: luck-boost minutes an hour
+	podsPerHourCap = 3, -- all sources together: free pods an hour (things, not coins: design review 3.1)
+	luckMinutesPerHourCap = 25, -- all sources together: luck-boost minutes an hour
 	sources = {
-		-- One Gift HUD entry (design review 3.2): gifts at fixed play minutes, stopping at about 30 minutes a day.
-		{ id = "PlaytimeGift", minutes = 0.5, perHour = 4, maxMinutes = 1.5, xpLevelShare = 0.05, podsPerHour = 1, luckMinutesPerHour = 5, live = false },
-		-- Free, once a day, odds shown. Average slice 1 minute; the jackpot slice at most 5.
-		{ id = "DailySpin", minutes = 1.0, perHour = 2, maxMinutes = 5, xpLevelShare = 0.10, podsPerHour = 0.5, luckMinutesPerHour = 5, live = false },
-		-- Golden Flock and friends: a server-wide moment about twice an hour, the same for everyone at a stage.
-		{ id = "ServerEvent", minutes = 0.75, perHour = 2, maxMinutes = 1.5, xpLevelShare = 0.05, podsPerHour = 0, luckMinutesPerHour = 5, live = false },
+		-- Config.Sessions gifts (live since retention/sessions9): G1, G2, G4, G7 pay 1, 2, 3, 4% of the next gate
+		-- (about a minute of progress a session, 2 an hour of 30-minute sessions), G5 a pod, G3 and G8 5 luck minutes.
+		-- The pacing model pays them where they fall (tests/lib/pacing.luau), so it never streams this source.
+		{ id = "PlaytimeGift", minutes = 0.25, perHour = 8, maxMinutes = 1.5, xpLevelShare = 0.05, podsPerHour = 2, luckMinutesPerHour = 10, live = true },
+		-- Config.Sessions spin (live): free, once a day plus one from G9, odds shown. The coin slices average 5.7% of
+		-- a gate (about 0.5 minutes); the jackpot slice is a quarter of a gate (maxSingleGateShare).
+		{ id = "DailySpin", minutes = 1.0, perHour = 2, maxMinutes = 5, xpLevelShare = 0.10, podsPerHour = 0.5, luckMinutesPerHour = 5, live = true },
+		-- Config.Sessions events (live): Coin Rush x1.5 coins for 5 minutes an hour is 2.5 minutes of income, about
+		-- 1.5 minutes of progress; Lucky Hour and Rare Rain are luck. The same for everyone at a stage.
+		{ id = "ServerEvent", minutes = 0.75, perHour = 2, maxMinutes = 1.5, xpLevelShare = 0.05, podsPerHour = 0, luckMinutesPerHour = 5, live = true },
 		-- Config.Achievements (live since ui9/social): about 25 in the first 10 hours, Bronze 3%, Silver 5%, Gold 8% of
 		-- the next gate, which is 0.2 to 0.6 minutes of progress there.
 		{ id = "Achievement", minutes = 0.3, perHour = 2.5, maxMinutes = 3, xpLevelShare = 0.15, podsPerHour = 0.25, luckMinutesPerHour = 5, live = true },
-		-- Reward the peak, never punish the drop (design review 3.7): a small payout at each streak tier.
-		{ id = "ComboStreak", minutes = 0.04, perHour = 30, maxMinutes = 0.2, xpLevelShare = 0, podsPerHour = 0, luckMinutesPerHour = 0, live = false },
+		-- Combat.combo (live since feel/juice9): every tame at step k pays the creature's income for 1.5 x (k - 1)
+		-- seconds, at most 12, banked (a break never costs). About 0.2 s of pen income a tame, 1 minute of progress
+		-- an hour. Reward the peak, never punish the drop (design review 3.7).
+		{ id = "ComboStreak", minutes = 0.04, perHour = 25, maxMinutes = 0.2, xpLevelShare = 0, podsPerHour = 0, luckMinutesPerHour = 0, live = true },
 		-- Species or stage mastery levels.
 		{ id = "Mastery", minutes = 1.0, perHour = 0.5, maxMinutes = 2, xpLevelShare = 0.10, podsPerHour = 0.25, luckMinutesPerHour = 0, live = false },
-		-- Stage Stamps (docs/retention9.md R5): frequent early (5 to 8 a session on Puffmeadow), so each is small; the
-		-- thing (the stamp, a skill point every 5) is the reward, the coins only a nod.
-		{ id = "StageStamp", minutes = 0.25, perHour = 4, maxMinutes = 0.5, xpLevelShare = 0.05, podsPerHour = 0, luckMinutesPerHour = 0, live = false },
+		-- Retention.stamps (live since progression/stamps9): frequent early (5 to 8 a session on Puffmeadow), so each
+		-- pays 1.5% of the current gate; the thing (the stamp, a skill point every 5) is the reward. The pacing model
+		-- pays stamps where they happen, so it never streams this source.
+		{ id = "StageStamp", minutes = 0.15, perHour = 8, maxMinutes = 0.5, xpLevelShare = 0.05, podsPerHour = 0, luckMinutesPerHour = 0, live = true },
 	} :: { Source },
 }
 

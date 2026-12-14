@@ -401,45 +401,6 @@ function Schema.validatePass4(c: Config, err: (string, ...any) -> ())
 	end
 end
 
--- Pass 9 reward budget (Config.EconBudget, Logic/EconBudget.check has the same rules for tests): every source
--- priced in minutes of progress, a single grant at most 10 minutes, and all sources together under the caps.
-function Schema.validateEconBudget(b: any, err: (string, ...any) -> ())
-	local function n(v: any): number
-		return if type(v) == "number" and v == v and v ~= math.huge then v else -1
-	end
-	if type(b.sources) ~= "table" then
-		err("EconBudget.sources must be a list")
-		return
-	end
-	local seen: { [string]: boolean } = {}
-	local minutes, pods, luck = 0, 0, 0
-	for _, src in b.sources do
-		local id = tostring(src.id)
-		if type(src.id) ~= "string" or seen[id] then
-			err("EconBudget: source id missing or repeated: %s", id)
-		end
-		seen[id] = true
-		if not (n(src.minutes) > 0 and n(src.perHour) > 0 and n(src.maxMinutes) >= n(src.minutes) and n(src.maxMinutes) <= 10) then
-			err("EconBudget.%s: minutes and perHour > 0, minutes <= maxMinutes <= 10", id)
-		end
-		if not (n(src.xpLevelShare) >= 0 and n(src.xpLevelShare) <= 0.25) then
-			err("EconBudget.%s: xpLevelShare must be 0..0.25", id)
-		end
-		if type(src.live) ~= "boolean" then
-			err("EconBudget.%s: live must be true or false", id)
-		end
-		minutes += math.max(0, n(src.minutes)) * math.max(0, n(src.perHour))
-		pods += math.max(0, n(src.podsPerHour))
-		luck += math.max(0, n(src.luckMinutesPerHour))
-	end
-	if minutes / 60 > n(b.extraShareCap) + 1e-9 then
-		err("EconBudget: sources pay %.1f%% of an hour's progress, over extraShareCap", minutes / 60 * 100)
-	end
-	if pods > n(b.podsPerHourCap) + 1e-9 or luck > n(b.luckMinutesPerHourCap) + 1e-9 then
-		err("EconBudget: pods or luck minutes an hour over their caps")
-	end
-	if not (n(b.maxSingleGateShare) > 0 and n(b.maxSingleGateShare) <= 0.5 and n(b.minGapMinutes) > 0 and n(b.minCoins) >= 0) then
-		err("EconBudget: maxSingleGateShare 0..0.5, minGapMinutes > 0, minCoins >= 0")
 -- Sessions (pass 9): playtime gifts rise in time, the wheel never has an empty slice, events have sane effects.
 local SESSION_PODS = { CurrentIsland = true, Shiny = true, GoldChance = true }
 local function validReward(r: any, where: string, err: (string, ...any) -> ())
@@ -530,6 +491,48 @@ function Schema.validateSessions(s: any, products: { any }, err: (string, ...any
 				err("Sessions.events.mini: unknown %s", tostring(id))
 			end
 		end
+	end
+end
+
+-- Pass 9 reward budget (Config.EconBudget, Logic/EconBudget.check has the same rules for tests): every source
+-- priced in minutes of progress, a single grant at most 10 minutes, and all sources together under the caps.
+function Schema.validateEconBudget(b: any, err: (string, ...any) -> ())
+	local function n(v: any): number
+		return if type(v) == "number" and v == v and v ~= math.huge then v else -1
+	end
+	if type(b.sources) ~= "table" then
+		err("EconBudget.sources must be a list")
+		return
+	end
+	local seen: { [string]: boolean } = {}
+	local minutes, pods, luck = 0, 0, 0
+	for _, src in b.sources do
+		local id = tostring(src.id)
+		if type(src.id) ~= "string" or seen[id] then
+			err("EconBudget: source id missing or repeated: %s", id)
+		end
+		seen[id] = true
+		if not (n(src.minutes) > 0 and n(src.perHour) > 0 and n(src.maxMinutes) >= n(src.minutes) and n(src.maxMinutes) <= 10) then
+			err("EconBudget.%s: minutes and perHour > 0, minutes <= maxMinutes <= 10", id)
+		end
+		if not (n(src.xpLevelShare) >= 0 and n(src.xpLevelShare) <= 0.25) then
+			err("EconBudget.%s: xpLevelShare must be 0..0.25", id)
+		end
+		if type(src.live) ~= "boolean" then
+			err("EconBudget.%s: live must be true or false", id)
+		end
+		minutes += math.max(0, n(src.minutes)) * math.max(0, n(src.perHour))
+		pods += math.max(0, n(src.podsPerHour))
+		luck += math.max(0, n(src.luckMinutesPerHour))
+	end
+	if minutes / 60 > n(b.extraShareCap) + 1e-9 then
+		err("EconBudget: sources pay %.1f%% of an hour's progress, over extraShareCap", minutes / 60 * 100)
+	end
+	if pods > n(b.podsPerHourCap) + 1e-9 or luck > n(b.luckMinutesPerHourCap) + 1e-9 then
+		err("EconBudget: pods or luck minutes an hour over their caps")
+	end
+	if not (n(b.maxSingleGateShare) > 0 and n(b.maxSingleGateShare) <= 0.5 and n(b.minGapMinutes) > 0 and n(b.minCoins) >= 0) then
+		err("EconBudget: maxSingleGateShare 0..0.5, minGapMinutes > 0, minCoins >= 0")
 	end
 end
 

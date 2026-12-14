@@ -15,10 +15,10 @@ import sys
 
 # Beats: anything new the player gets. Stand purchases are spending, not a beat.
 THINGS = {"Species", "Stamp", "Pod", "FirstPet", "PetSlot", "Flock", "Alpha", "FirstFuse", "FirstTame"}
-COINS = {"Quest", "Milestone", "IndexMilestone", "Rush", "Chest"}
+COINS = {"Quest", "Milestone", "IndexMilestone", "Rush", "Chest", "Gift", "Spin"}
 PROGRESS = {"Gate", "Level", "Rebirth"}
 BEATS = THINGS | COINS | PROGRESS
-BETWEEN = {"Quest", "Level", "IndexMilestone", "Milestone", "Species", "Stamp", "Pod", "Flock", "Rush"}
+BETWEEN = {"Quest", "Level", "IndexMilestone", "Milestone", "Species", "Stamp", "Pod", "Flock", "Rush", "Gift"}
 
 
 def load(path):
