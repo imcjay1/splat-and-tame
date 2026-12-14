@@ -516,6 +516,74 @@ function TreeModel.tip(tree: any, ranks: { [string]: number }, node: Node): Tip
 	}
 end
 
+-- The detail card's stat row: "Paint damage   0% -> +4%". The values take the width they need and the stat's name
+-- gets the rest, whole: on one line at the biggest size that fits, else on two lines at a smaller size, broken
+-- between words here (never by the engine, which clipped "Paint damage" to "Paint" on phones: QA round 3).
+-- Widths use an average glyph width, kept generous, because the card is laid out before any text can be measured.
+TreeModel.statRow7Config = { glyph = 0.58, valueGlyph = 0.62, line = 1.2, minSize = 11, twoLineMax = 12, arrow = 12, gap = 4 }
+
+function TreeModel.valuesWidth7(from: string?, to: string, nowSize: number, nextSize: number, colW: number): number
+	local cfg = TreeModel.statRow7Config
+	local w = #to * nextSize * cfg.valueGlyph + cfg.arrow + cfg.gap
+	if from then
+		w += #from * nowSize * cfg.valueGlyph + cfg.gap
+	end
+	return math.min(math.ceil(w) + 4, math.floor(colW * 0.6))
+end
+
+export type StatLabel7 = { size: number, lines: { string }, height: number, fits: boolean }
+function TreeModel.statLabel7(label: string, boxW: number, maxSize: number): StatLabel7
+	local cfg = TreeModel.statRow7Config
+	local function width(text: string, size: number): number
+		return #text * size * cfg.glyph
+	end
+	for size = maxSize, cfg.minSize, -1 do
+		if width(label, size) <= boxW then
+			return { size = size, lines = { label }, height = math.ceil(size * cfg.line), fits = true }
+		end
+	end
+	local words: { string } = string.split(label, " ")
+	local best: StatLabel7? = nil
+	for size = math.min(maxSize, cfg.twoLineMax), cfg.minSize, -1 do
+		-- the most even break between two words
+		local pick: { string }? = nil
+		local pickW = math.huge
+		for cut = 1, #words - 1 do
+			local a = table.concat(words, " ", 1, cut)
+			local b = table.concat(words, " ", cut + 1, #words)
+			local widest = math.max(width(a, size), width(b, size))
+			if widest < pickW then
+				pick, pickW = { a, b }, widest
+			end
+		end
+		if pick then
+			best = { size = size, lines = pick, height = math.ceil(2 * size * cfg.line), fits = pickW <= boxW }
+			if pickW <= boxW then
+				return best :: StatLabel7
+			end
+		end
+	end
+	-- one long word, or still too wide at the smallest size: smallest text, shown whole rather than cut
+	return best or { size = cfg.minSize, lines = { label }, height = math.ceil(cfg.minSize * cfg.line), fits = false }
+end
+
+-- The whole stat row for a column of colW: the values at their usual sizes if the name then fits beside them;
+-- otherwise the values step down (never under 12 and 14 px) to give the name room. The name always wins.
+export type StatRow7 = { valuesW: number, nowSize: number, nextSize: number, label: StatLabel7 }
+function TreeModel.statRow7(label: string, from: string?, to: string, colW: number, nowSize: number, nextSize: number): StatRow7
+	local out: StatRow7? = nil
+	for _, step in { { 0, 0 }, { 1, 2 }, { 2, 2 }, { 2, 4 } } do
+		local ns, xs = math.max(12, nowSize - step[1]), math.max(14, nextSize - step[2])
+		local valuesW = TreeModel.valuesWidth7(from, to, ns, xs, colW)
+		local fit = TreeModel.statLabel7(label, colW - valuesW - 4, nowSize)
+		out = { valuesW = valuesW, nowSize = ns, nextSize = xs, label = fit }
+		if fit.fits then
+			break
+		end
+	end
+	return out :: StatRow7
+end
+
 -- A stat's value with no gain yet reads "0%", not "+0%" (the detail card's "now" column).
 function TreeModel.nowText(kind: string, value: number, onText: string?, offText: string?): string
 	if kind ~= "flag" and value == 0 then
