@@ -173,6 +173,41 @@ t.test("gate state and the one hint that unblocks it", function()
 	t.eq(PM.gateVariant(seen, "Meadow_04"), "full")
 end)
 
+t.test("long waits lead with the faster route and show the time small", function()
+	local CP = { needMore = "Need {need} more: {eta} of income", orAlt = "{base}, or {alt}", needAlt = "Need {need} more: {alt}", orTime = "or {eta} of income", time = TIME }
+	-- under 30 min: the time leads, the stamp is the alternative
+	local lead, small = PM.gateNext("7.6K", 180, { stamp = "Catch 2 more species here for a stamp" }, CP)
+	t.eq(lead, "Need 7.6K more: about 3 min of income, or catch 2 more species here for a stamp"); t.eq(small, nil)
+	-- a Storm gate: about 6.5 h. The routes lead in order; the time is the small line
+	local sixHalf = 6.5 * 3600
+	local all = { stamp = "Catch 2 more species here for a stamp", task = "Claim your quest reward for coins", upgrade = "Upgrade Pen Space to earn more", rebirth = "Rebirth for x2 income" }
+	lead, small = PM.gateNext("1.2B", sixHalf, all, CP)
+	t.eq(lead, all.stamp); t.eq(small, "or about 7 h of income")
+	lead = PM.gateNext("1.2B", sixHalf, { task = all.task, upgrade = all.upgrade, rebirth = all.rebirth }, CP)
+	t.eq(lead, all.task)
+	lead = PM.gateNext("1.2B", sixHalf, { upgrade = all.upgrade, rebirth = all.rebirth }, CP)
+	t.eq(lead, all.upgrade)
+	lead, small = PM.gateNext("1.2B", sixHalf, { rebirth = all.rebirth }, CP)
+	t.eq(lead, all.rebirth); t.eq(small, "or about 7 h of income")
+	-- no faster route: the time still says it plainly
+	lead, small = PM.gateNext("1.2B", sixHalf, {}, CP)
+	t.eq(lead, "Need 1.2B more: about 7 h of income"); t.eq(small, nil)
+	-- no income at all: a route leads with no time line
+	lead, small = PM.gateNext("50", nil, { task = all.task }, CP)
+	t.eq(lead, all.task); t.eq(small, nil)
+	t.eq(PM.LONG_ETA, 1800)
+end)
+
+t.test("rebirth is offered only when it gets there sooner", function()
+	-- 0 coins, 1M cost, 100/s: 10 000 s now; at x2 after rebirth 5 000 s
+	t.eq(PM.rebirthShortens(0, 1e6, 100, 1, 2), true)
+	-- 900K of 1M saved: 1 000 s left beats 5 000 s from zero
+	t.eq(PM.rebirthShortens(9e5, 1e6, 100, 1, 2), false)
+	t.eq(PM.rebirthShortens(0, 1e6, 0, 1, 2), false, "no income")
+	t.eq(PM.rebirthShortens(0, 1e6, 100, 2, 2), false, "no gain")
+	t.eq(PM.multText(2), "2"); t.eq(PM.multText(1.5), "1.5"); t.eq(PM.multText(4 / 3), "1.3")
+end)
+
 t.test("the reward strip keeps room for the features and the pet slot", function()
 	local creatures = {}
 	for i = 1, 8 do

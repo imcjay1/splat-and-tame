@@ -260,6 +260,15 @@ Copy.promptUi = {
 	needMore = "Need {need} more: {eta} of income",
 	orAlt = "{base}, or {alt}",
 	needAlt = "Need {need} more: {alt}",
+	orTime = "or {eta} of income", -- the small line under a faster route on a long wait
+	route = {
+		claimQuest = "Claim your quest reward for coins",
+		finishQuest = "Finish a quest for coins",
+		claimAchievement = "Claim an achievement reward",
+		penSpace = "Upgrade Pen Space to earn more",
+		skillPoint = "Spend your skill point on a coin skill",
+		rebirth = "Rebirth for x{mult} income",
+	},
 	gateAction = "Open gate",
 	ready = "You can open it now",
 	hint = {
