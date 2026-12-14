@@ -56,6 +56,20 @@ do
 	end
 end
 
+-- Movement's session toggles (src/Client/Movement/MovementSettings, 14 Dec), optional the same way.
+local MovementSettings: any = nil
+do
+	local client = script.Parent.Parent.Parent
+	local mv = client:FindFirstChild("Movement")
+	local mod = mv and mv:FindFirstChild("MovementSettings")
+	if mod then
+		local ok, m = pcall(require, mod)
+		if ok then
+			MovementSettings = m
+		end
+	end
+end
+
 -- ui7 3D icons (Icons7.setting in the manifest).
 local ICONS = { lowEffects = "lightning", reducedMotion = "clock", music = "music", sfx = "sound", skipCinematics = "skip" }
 local LABELS: { [string]: string } = {
@@ -99,23 +113,30 @@ return {
 		end, { variant = "green", width = btnW, height = api.minTouch, size = Kit.type("label"), AnchorPoint = Vector2.new(1, 0.5), Position = UDim2.new(1, -12, 0.5, 0), breathe = true }) -- the screen's primary; gold is money (N14)
 		invBtn.ZIndex = 8
 
-		for i, def in rows do
-			local card = Kit.card(content, h, nil, i)
+		-- one toggle row; onToggle(on) runs after the switch flips
+		local function toggleRow(order: number, iconKey: string, label: string, startOn: boolean, onToggle: (boolean) -> ())
+			local card = Kit.card(content, h, nil, order)
 			table.insert(items, Kit.holder(card))
-			local ic = Ui.icon(ICONS[def.key] or "star", 28, INK_SOFT, card)
+			local ic = Ui.icon(iconKey, 28, INK_SOFT, card)
 			ic.AnchorPoint = Vector2.new(0, 0.5)
 			ic.Position = UDim2.new(0, 14, 0.5, 0)
 			ic.ZIndex = 5
-			Blocks7.text(card, { text = labelFor(def.copy), token = "bodyL", form = api.form, colour = INK, align = Enum.TextXAlignment.Left,
+			Blocks7.text(card, { text = label, token = "bodyL", form = api.form, colour = INK, align = Enum.TextXAlignment.Left,
 				Size = UDim2.new(1, -(PanelModels.TOGGLE.w + 14 + 80), 1, 0), Position = UDim2.fromOffset(54, 0), ZIndex = 5, fit = true })
-			local setSwitch = switch(card, def.on, api.form)
-			local on = def.on
+			local setSwitch = switch(card, startOn, api.form)
+			local on = startOn
 			-- the hit area is the whole row: an invisible button above the toggle takes the tap
 			local hit = Ui.make("TextButton", { Name = "RowHit", BackgroundTransparency = 1, Text = "", AutoButtonColor = false, Size = UDim2.fromScale(1, 1), ZIndex = 20 }, card)
 			hit.Activated:Connect(function()
 				on = not on
 				setSwitch(on, true)
 				api.audio.play("uiClick", 0.6)
+				onToggle(on)
+			end)
+		end
+
+		for i, def in rows do
+			toggleRow(i, ICONS[def.key] or "star", labelFor(def.copy), def.on, function(on: boolean)
 				api.net.send("SetSetting", def.key, on)
 				api.clientState.setLocal("settings." .. def.key, on)
 				api.audio.applySettings(api.state().settings)
@@ -126,9 +147,19 @@ return {
 				end
 			end)
 		end
+		-- movement rows (session only until the save carries them): Always sprint
+		local extra = 0
+		if MovementSettings then
+			for _, mrow in MovementSettings.rows() do
+				extra += 1
+				toggleRow(#rows + extra, mrow.icon, mrow.label, MovementSettings.get(mrow.key), function(on: boolean)
+					MovementSettings.set(mrow.key, on)
+				end)
+			end
+		end
 		-- pass 4: "Skip tutorial" while the onboarding flow runs (ends it on the server; grants and unlocks nothing)
 		if OnboardingState and OnboardingState.isActive() then
-			local skipRow = Kit.row(content, math.max(64, api.minTouch + 8), #rows + 1)
+			local skipRow = Kit.row(content, math.max(64, api.minTouch + 8), #rows + extra + 1)
 			local skipBtn = Kit.action(skipRow, api, Copy.panels.settingsSkipTutorial, true, function()
 				OnboardingState.skip()
 				api.refresh()
@@ -137,7 +168,7 @@ return {
 		end
 		local version = game.PlaceVersion
 		if version > 0 then
-			local foot = Kit.row(content, 22, #rows + 2)
+			local foot = Kit.row(content, 22, #rows + extra + 2)
 			Blocks7.text(foot, { text = Copy.render(Copy.panels.settingsBuild, { version = Format.withCommas(version) }), token = "micro", form = api.form, colour = INK_FAINT })
 		end
 		Kit.enter(items, api)
