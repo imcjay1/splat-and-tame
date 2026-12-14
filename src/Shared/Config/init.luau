@@ -35,6 +35,8 @@ local Config = {
 	Movement = require(script.Movement),
 	-- 14 Dec pass 9: achievements, titles and the hub leaderboards (src/Server/Social, Logic/Achievements)
 	Achievements = require(script.Achievements),
+	-- pass 9 performance budgets (docs/perf9.md): patch batching, creature update rate by distance
+	Perf = require(script.Perf),
 }
 
 -- Lookups by id (built once)

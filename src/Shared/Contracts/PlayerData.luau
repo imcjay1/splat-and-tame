@@ -53,6 +53,9 @@ local PlayerData = {}
 -- title (the equipped title id, "" for none), weekBoard (the weekly hub board's baseline) and stats.bestCombo are
 -- filled by fillMissing on load and checked by normaliseSocial. Every achievement is worked out from what was
 -- already saved, so an old save shows what it has earned as ready to claim.
+-- Pass 9 devices (no version bump: additive, filled by fillMissing on every load): settings.uiSmall and
+--    settings.uiLarge (both off = Normal), the Settings "UI size" option. Two booleans, so they travel through the
+--    existing SetSetting remote; the server keeps them from both being on.
 PlayerData.VERSION = 4
 -- The DataStore name stays "PlayerData_v1": profiles carry their own version and migrate on load.
 PlayerData.DATASTORE_NAME = "PlayerData_v1" -- Economy: one key per player, "u_<userId>"
@@ -136,7 +139,7 @@ export type Data = {
 	title: string, -- equipped Config.Achievements.titles id, "" = none
 	weekBoard: { week: number, tamesAt: number }, -- the weekly hub board: stats.tames when this week (Retention4.weekOf) was first seen; this week's tames = stats.tames - tamesAt
 
-	settings: { lowEffects: boolean, music: boolean, sfx: boolean, skipCinematics: boolean, reducedMotion: boolean, alwaysSprint: boolean, autoRun: boolean },
+	settings: { lowEffects: boolean, music: boolean, sfx: boolean, skipCinematics: boolean, reducedMotion: boolean, alwaysSprint: boolean, autoRun: boolean, uiSmall: boolean, uiLarge: boolean },
 
 	-- pass 4 (v3)
 	copies: { [string]: number }, -- CreatureId -> unspent copies (Config.PetPower: what fusion spends)
@@ -233,7 +236,7 @@ function PlayerData.default(now: number): Data
 		weekBoard = { week = 0, tamesAt = 0 },
 		-- v4 (14 Dec movement): alwaysSprint is the sprint toggle (touch tile and Settings); autoRun means the player uses
 		-- auto-run (the tile is highlighted). It never starts a run on join: running starts with a tap or R each session.
-		settings = { lowEffects = false, music = true, sfx = true, skipCinematics = false, reducedMotion = false, alwaysSprint = false, autoRun = false },
+		settings = { lowEffects = false, music = true, sfx = true, skipCinematics = false, reducedMotion = false, alwaysSprint = false, autoRun = false, uiSmall = false, uiLarge = false },
 		copies = {},
 		level = 1,
 		xp = 0,
@@ -656,7 +659,7 @@ export type ClientState = {
 	boosts: { luckUntil: number, doubleCoinsUntil: number, inviteUntil: number },
 	offline: { pendingCoins: number, pendingSeconds: number },
 	stats: { tames: number, mythics: number, secrets: number, playSeconds: number, bestCombo: number }, -- pass 9: the last two, for achievement bars
-	settings: { lowEffects: boolean, music: boolean, sfx: boolean, skipCinematics: boolean, reducedMotion: boolean, alwaysSprint: boolean, autoRun: boolean },
+	settings: { lowEffects: boolean, music: boolean, sfx: boolean, skipCinematics: boolean, reducedMotion: boolean, alwaysSprint: boolean, autoRun: boolean, uiSmall: boolean, uiLarge: boolean },
 	-- pass 9: achievements claimed, the equipped title, and the alphas tamed (an achievement counts them)
 	achievements: { claimed: { [string]: boolean } },
 	title: string,
