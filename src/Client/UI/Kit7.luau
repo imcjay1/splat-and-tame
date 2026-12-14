@@ -121,6 +121,18 @@ export type Shell = {
 -- (Cameron, 14 Dec: only "18" of the count showed under the Quests header). The shell stays centred when it already
 -- clears it; otherwise it starts there and gives back height before it would run off the bottom.
 -- A phone panel has no flat shadow (the shell hides it): every pixel of height there is worth more than a shadow.
+-- Does a scroller with this canvas and this view (same units) need its bar? Layout rounding is not a scroll.
+function Kit7.needsScrollBar(canvas: number, view: number): boolean
+	return view > 0 and canvas - view > 2
+end
+
+-- Corner padlock size in design px for a tile `side` px across under UIScale `scale`: 24 to 28 px on screen.
+function Kit7.padlock(side: number, scale: number?): number
+	local s = math.clamp(scale or 1, 0.4, 1)
+	local want = math.clamp(math.floor(side * 0.42), 24, 28) / s
+	return math.max(12, math.floor(math.min(want, side * 0.6)))
+end
+
 function Kit7.shellUnder(form: string?): number
 	local block = T.edge.panel + T.component.panel.outline
 	return if form == "phone" then block else block + T.shadow.offsetY

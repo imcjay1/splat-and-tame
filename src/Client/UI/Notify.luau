@@ -40,6 +40,8 @@ export type PopupSpec = {
 	rows: { { icon: string?, text: string } }?, -- reward lines, staggered in
 	button: Button?, secondary: Button?,
 	autoClose: number?, sound: string?, confetti: number?,
+	burst: number?, -- a ray burst turning behind the card, this many times its size (the level-up card)
+	rowsTitle: string?, -- a small heading over the reward lines
 	onShow: (() -> ())?, onClose: (() -> ())?,
 }
 export type SideSpec = { key: string, text: string, tone: string?, icon: string?, seconds: number? }
@@ -137,6 +139,24 @@ local function buildCard(spec: PopupSpec)
 		radius = Theme7.radius.panel, elevation = 3, fill = "paper", stroke = Theme7.outline.panel, canvas = true, ZIndex = 5,
 	}, rootFrame)
 	local hdr = Ui.header(face, "unlock", spec.title or "", spec.icon, { variant = ramp, closeSpace = 0 })
+	if spec.burst and not Motion.isReduced() then
+		-- behind the card (the holder is not clipped): slow rays in the card's colour, gone with the card
+		local rays = Ui.burst(holder)
+		rays.Size = UDim2.fromScale(spec.burst, spec.burst)
+		rays.ZIndex = 0
+		local tint = Ui.rgb(Theme7.ramp(ramp).top)
+		for _, d in rays:GetDescendants() do
+			if d:IsA("ImageLabel") then
+				d.ImageColor3 = tint
+				d.ImageTransparency = 0.25
+			elseif d:IsA("Frame") then
+				d.BackgroundColor3 = tint
+				d.BackgroundTransparency = 0.45
+			end
+		end
+		Motion.popIn(rays, { from = 0.4, delay = 0.05 })
+		Motion.loop(rays, 18, "linear", { Rotation = 360 }, false)
+	end
 	local y = hdr.frame.Size.Y.Offset + 12
 	local function line(text: string, token: string, _colour: number, h: number): TextLabel
 		local l = Ui.text({ text = text, type = token, ink = true, wrapped = true, scaled = true, Size = UDim2.new(1, -pad * 2, 0, h), Position = UDim2.fromOffset(pad, y), ZIndex = 5 }, face)
@@ -167,6 +187,14 @@ local function buildCard(spec: PopupSpec)
 		local bodySize = Theme.type("body", Ui.form(), Ui.scale())
 		local bodyH = NotifyStack.textHeight(#spec.body, w - pad * 2, bodySize)
 		table.insert(staged, line(spec.body, "body", Theme7.colours.ink, bodyH))
+	end
+	if spec.rowsTitle and spec.rows and #spec.rows > 0 then
+		local heading = Ui.text({
+			Name = "RowsTitle", text = spec.rowsTitle, type = "micro", colour = Theme7.ramp(ramp).onLight, outline = false, align = Enum.TextXAlignment.Left,
+			Size = UDim2.new(1, -pad * 2, 0, 18), Position = UDim2.fromOffset(pad, y), ZIndex = 5,
+		}, face)
+		y += 22
+		table.insert(staged, heading)
 	end
 	for _, r in spec.rows or {} do
 		local row = Ui.make("Frame", { Name = "Row", BackgroundTransparency = 1, Size = UDim2.new(1, -pad * 2, 0, 30), Position = UDim2.fromOffset(pad, y), ZIndex = 5 }, face)
@@ -237,7 +265,9 @@ local function buildCard(spec: PopupSpec)
 	if (spec.confetti or 0) > 0 then
 		task.delay(0.2, function()
 			if holder.Parent then
-				Motion.confetti(holder.AbsolutePosition + Vector2.new(holder.AbsoluteSize.X / 2, 20), spec.confetti :: number, { accent[1], Theme.colours.coin, Theme.colours.white })
+				-- a card in a Paintbox ramp (the violet level-up) throws its own colour; tone cards keep theirs
+				local own: number = if Theme7.accent[spec.accent or ""] then Theme7.ramp(ramp).base else accent[1]
+				Motion.confetti(holder.AbsolutePosition + Vector2.new(holder.AbsoluteSize.X / 2, 20), spec.confetti :: number, { own, Theme.colours.coin, Theme.colours.white })
 			end
 		end)
 	end
@@ -356,12 +386,30 @@ end
 -- ("Puff Bun reached level 3"). `name` is the pet's name for pet level-ups.
 function Notify.levelUp(opts: { level: number, name: string?, big: boolean?, rows: { { icon: string?, text: string } }?, id: string?, onClose: (() -> ())? })
 	if opts.big then
+		-- QA N17: level and skill moments are violet (Theme7.role.skill), the point is the skill point token, and a
+		-- player's every-5th level is the bigger moment: rays behind the card, more confetti and a named reward list.
+		local player = opts.name == nil
+		local milestone = player and opts.level % 5 == 0
+		local rows = opts.rows
+		if player and rows then
+			rows = table.clone(rows)
+			for i, r in rows do
+				if r.icon == "star" then
+					rows[i] = { icon = "skillpoint", text = r.text } -- callers still name the old glyph for the point
+				end
+			end
+		end
 		Notify.popup({
-			id = opts.id or "levelUp", priority = Notify.priority.normal, accent = "good", icon = "level_up", sound = "petLevelUp", confetti = 24,
+			id = opts.id or "levelUp", priority = Notify.priority.normal, accent = Theme7.role.skill, icon = "level_up", sound = "petLevelUp",
+			confetti = if milestone then 60 else 24, burst = if milestone then 2.6 else nil,
+			rowsTitle = if milestone then Copy.render(Copy.ui7skills.levelReward, { level = opts.level }) else nil,
 			title = Copy.render(Copy.notify.levelUpTitle, { level = opts.level }),
 			body = if opts.name then Copy.render(Copy.notify.petLevelUp, { pet = opts.name, level = opts.level }) else Copy.render(Copy.notify.levelUpBody, { level = opts.level }),
-			rows = opts.rows, onClose = opts.onClose,
+			rows = rows, onClose = opts.onClose,
 		})
+		if milestone then
+			Audio.play("goalDone", 0.5)
+		end
 		return
 	end
 	Audio.play("petLevelUp", 0.6)

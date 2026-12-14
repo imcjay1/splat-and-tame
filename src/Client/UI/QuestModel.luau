@@ -152,6 +152,21 @@ end
 -- All rects are design px inside the card face.
 export type Rect = { x: number, y: number, w: number, h: number }
 export type CardRects = { h: number, tile: Rect, title: Rect, bar: Rect, reward: Rect }
+-- The locked state of a quest tab, filling a body of w by h: a big square tile, the tab's name and the
+-- requirement, stacked and centred. The card takes the whole body less the list's padding.
+function QuestModel.lockedRects(w: number, h: number): { h: number, tile: { x: number, y: number, w: number, h: number }, title: { x: number, y: number, w: number, h: number }, text: { x: number, y: number, w: number, h: number } }
+	local cardH = math.max(150, math.floor(h - 34))
+	local titleH, textH, gap = 30, 24, 8
+	local tile = math.floor(math.clamp(cardH - titleH - textH - gap * 2 - 32, 56, 128))
+	local top = math.max(12, math.floor((cardH - (tile + gap + titleH + gap + textH)) / 2) - 3)
+	return {
+		h = cardH,
+		tile = { x = math.floor((w - tile) / 2), y = top, w = tile, h = tile },
+		title = { x = 12, y = top + tile + gap, w = w - 24, h = titleH },
+		text = { x = 12, y = top + tile + gap + titleH + gap, w = w - 24, h = textH },
+	}
+end
+
 QuestModel.REWARD_GAP = 20 -- clear space between the bar or Claim button and the reward chip
 
 function QuestModel.cardRects(contentW: number, form: string?, minTouch: number?): CardRects

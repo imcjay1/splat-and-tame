@@ -5,7 +5,10 @@
 
 local NoticeThrottle = {}
 
-NoticeThrottle.PEN_FULL_SECONDS = 30
+NoticeThrottle.PEN_FULL_SECONDS = 180 -- QA ui7 round 2, N18: once per 3 minutes at most (it was every 30 s)
+-- A plain toast that has just been shown is not shown again with the same words inside this window (N18: "Your
+-- daily gift is ready" twice, back to back). Rows still on screen merge instead; collect rows are never dropped.
+NoticeThrottle.REPEAT_SECONDS = 20
 
 export type State = { [string]: { at: number, sig: string } }
 

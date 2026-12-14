@@ -84,20 +84,47 @@ t.test("screen split: tabs, board, detail and reset sit inside the content area 
 	end
 end)
 
-t.test("phone at 844 x 390: a 62 px rail of 48 px tiles, the card on the right, the board in between", function()
+t.test("phone at 844 x 390: a rail of full touch tiles wide enough for every branch name, the card on the right", function()
 	local w, h, form, scale = shell7(844, 390, true)
 	t.eq(form, "phone"); t.eq(scale, 1)
-	local scr = M.screen7(T7, w, h, form, 4)
+	local names: { string } = {}
+	for i, b in Tree.branches do
+		names[i] = Copy.branches[b].name
+	end
+	local cfg = M.screen7Config
+	-- QA N10: "Companion" was cut to "Compa..." on the 62 px rail. The rail now fits the longest name on one line.
+	local railW = M.railWidth(names)
+	t.eq(M.railWidth(nil), cfg.railW); t.eq(M.railWidth({ "Ab" }), cfg.railW)
+	t.ok(railW <= 80, "the rail stays a rail: " .. railW)
+	t.ok(cfg.railText >= T7.READABLE_FLOOR_PX, "rail names are readable")
+	for _, nm in names do
+		t.ok(railW - 2 * cfg.railPad >= #nm * cfg.railText * M.tabRow7Config.glyph, nm .. " fits the rail tile whole")
+	end
+	local scr = M.screen7(T7, w, h, form, 4, names)
 	t.eq(scr.mode, "rail")
 	for i, r in scr.tabs do
-		t.eq(r.w, 62); t.eq(r.x, 0)
+		t.eq(r.w, railW); t.eq(r.x, 0)
 		t.ok(r.h * scale >= T7.touch.min, "rail tile " .. i .. " is a full touch target")
+		t.ok(r.h - T7.edge.card >= 40, "room for the icon over its label")
 	end
+	t.eq(scr.board.x, railW + scr.gap)
 	t.eq(scr.detail.w, 206); t.eq(scr.detail.x + scr.detail.w, w)
 	t.ok(scr.tabs[4].y + scr.tabs[4].h <= h, "the rail fits")
 	t.ok(scr.reset.h >= 40 and scr.reset.w >= 48, "reset is tappable")
 	t.ok(scr.board.w >= 420, "board width " .. scr.board.w)
 	t.eq(scr.board.h, h)
+	-- the wider rail costs the board nothing that matters: nodes are still full size and nothing overlaps
+	for _, b in Tree.branches do
+		local board = M.board7(T7, Tree, b, scr.board.w, scr.board.h, form)
+		t.eq(board.node, 48); t.eq(board.cap, 60)
+		for id, p in board.nodes do
+			t.ok(p.x - p.size / 2 >= 0 and p.x + p.size / 2 <= board.w, id .. " on the board")
+		end
+		local rb = { x = scr.reset.x - scr.board.x, y = scr.reset.y - scr.board.y, w = scr.reset.w, h = scr.reset.h }
+		for id, p in board.nodes do
+			t.ok(not overlap(rb, { x = p.x - p.size / 2, y = p.y - p.size / 2, w = p.size, h = p.size + board.under }), "reset clear of " .. id)
+		end
+	end
 end)
 
 t.test("PC: four tabs across the board, the card 256 wide with Reset under it", function()

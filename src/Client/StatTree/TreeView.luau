@@ -101,6 +101,15 @@ function TreeView.mount(content: Instance, api: any, args: any?)
 	memory.branch = branch
 
 	local holder: Frame = Ui.make("Frame", { Name = "SkillTree", BackgroundTransparency = 1, Size = UDim2.fromOffset(W, H), LayoutOrder = 1 }, content)
+	-- This screen fits its window and never scrolls, so the host's scroll area must not draw a track beside the
+	-- detail card or take a drag (QA N24). Put back when the screen goes, for whichever panel renders next.
+	local scroller: ScrollingFrame? = if content:IsA("ScrollingFrame") then content else nil
+	local scrollWas = if scroller then { thickness = scroller.ScrollBarThickness, enabled = scroller.ScrollingEnabled } else nil
+	if scroller then
+		scroller.ScrollBarThickness = 0
+		scroller.ScrollingEnabled = false
+		scroller.CanvasPosition = Vector2.zero
+	end
 
 	local ctx = TreeController.ctx()
 	local views = TreeModel.views(D, TREE, branch, ctx)
@@ -177,13 +186,16 @@ function TreeView.mount(content: Instance, api: any, args: any?)
 		local label: TextLabel
 		local count: TextLabel? = nil
 		if small then
-			local labelH = if faceH >= 40 then 12 else 0
-			local iconSize = math.floor(math.min(r.w - 16, faceH - labelH - 4))
+			-- icon over the whole name: the rail was made wide enough for it (TreeModel.railWidth), so the label is a
+			-- fixed readable size with no shrink-to-fit and nothing to truncate
+			local cfg = TreeModel.screen7Config
+			local labelH = if faceH >= 40 then cfg.railText + 2 else 0
+			local iconSize = math.floor(math.min(r.w - 16, faceH - labelH - 3))
 			local ic = Draw.icon(f, Draw.id("branch", id), TreeCopy.branchFallback[id] or "star", iconSize, C.inkSoft)
 			ic.AnchorPoint, ic.Position, ic.ZIndex = Vector2.new(0.5, 0), UDim2.new(0.5, 0, 0, 2), 3
 			label = Draw.text(f, {
-				Name = "Name", text = name, size = Draw.size("micro"), font = "display", fit = 9, colour = C.inkSoft,
-				Size = UDim2.new(1, -6, 0, math.max(labelH, 1)), Position = UDim2.new(0, 3, 1, -labelH - 2),
+				Name = "Name", text = name, size = cfg.railText, font = "display", colour = C.inkSoft,
+				Size = UDim2.new(1, -2 * cfg.railPad, 0, math.max(labelH, 1)), Position = UDim2.new(0, cfg.railPad, 1, -labelH - 1),
 			})
 			label.Visible = labelH > 0
 		else
@@ -1099,6 +1111,10 @@ function TreeView.mount(content: Instance, api: any, args: any?)
 	end))
 	holder.Destroying:Once(function()
 		alive = false
+		if scroller and scrollWas then
+			scroller.ScrollBarThickness = scrollWas.thickness
+			scroller.ScrollingEnabled = scrollWas.enabled
+		end
 		for _, d in disconnects do
 			d()
 		end

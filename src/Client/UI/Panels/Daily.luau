@@ -211,7 +211,11 @@ return {
 		local gap = api.gap or 8
 		local btnH = math.max(T7.pick(T7.component.button.height.large, api.form), api.minTouch)
 		local streakText = streakLines(state, api)
-		local streakH = if streakText then 44 else 0
+		local ret = api.config.Retention
+		local streakN = state.daily and state.daily.streak or 0
+		local hasCard = ret ~= nil and streakCopy ~= nil and ret.streak ~= nil
+		-- the streak card needs at least 64 px; it grows into whatever the row of seven leaves (see below)
+		local streakH = if hasCard then 64 + gap else 0
 		-- one row of seven, sized so the row, the streak line and the button all show without scrolling
 		local roomH = api.contentH - btnH - T7.edge.button - gap * 3 - streakH - 14
 		local tiles, rowH = PanelModels.dailyRow(api.contentW, roomH, PanelModels.DAILY7_GAP)
@@ -230,6 +234,7 @@ return {
 
 		local todayRef: TileRef? = nil
 		local claim: () -> ()
+		local claimButton: any = nil
 		for i, t in tiles do
 			local d = m.days[i]
 			if d then
@@ -244,9 +249,31 @@ return {
 		end
 		Kit.enter(items, api)
 
-		if streakText then
-			local row = Kit.row(content, streakH - gap, 2)
-			Kit.fit(row, streakText, Kit.type("label"), T7.accent.gold.onLight, Enum.TextXAlignment.Center, UDim2.fromScale(1, 1), UDim2.new())
+		if hasCard then
+			-- N19: a streak card in the room the row leaves, instead of one thin line over an empty third of the panel
+			local cur, nxt, ratio = PanelModels.dailyStreak(streakN, ret.streak.tiers)
+			local cardH = PanelModels.dailyStreakCardH(api.contentH, rowH + T7.edge.button + 4, btnH + T7.edge.button, gap)
+			local card = Kit.card(content, cardH, "card", 2)
+			local iconSize = math.min(48, cardH - 20)
+			local ic = Ui.icon("streak", iconSize, nil, card)
+			ic.AnchorPoint = Vector2.new(0, 0.5)
+			ic.Position = UDim2.new(0, 12, 0.5, 0)
+			ic.ZIndex = 6
+			local x = 12 + iconSize + 12
+			local tw = api.contentW - x - 14
+			local title = if streakN > 0 then Copy.render(streakCopy.line, { n = streakN }) else Copy.panels.dailyStreakStart
+			Kit.fit(card, title, Kit.type("heading"), T7.colours.ink, Enum.TextXAlignment.Left, UDim2.fromOffset(tw, 24), UDim2.fromOffset(x, 6)).ZIndex = 6
+			local line = if nxt then Copy.render(streakCopy.next, { days = nxt.days, coins = Format.percent(nxt.coins), hours = nxt.offlineCapHours })
+				elseif cur then Copy.render(streakCopy.top, { coins = Format.percent(cur.coins), hours = cur.offlineCapHours }) else ""
+			Kit.fit(card, line, Kit.type("label"), T7.accent.gold.onLight, Enum.TextXAlignment.Left, UDim2.fromOffset(tw, 18), UDim2.fromOffset(x, 30)).ZIndex = 6
+			if cardH >= 84 then
+				local barH = 14
+				local bar = Ui.progress(card, { ratio = ratio, variant = "gold", height = barH, stripes = ratio < 1 })
+				bar.frame.Position = UDim2.fromOffset(x, cardH - barH - 16)
+				bar.frame.Size = UDim2.fromOffset(tw, barH)
+				bar.frame.ZIndex = 6
+			end
+			local _ = streakText
 		end
 
 		local btnRow = Kit.row(content, btnH + T7.edge.button, 3)
@@ -267,6 +294,14 @@ return {
 				return
 			end
 			api.toasts.show("DailyGiftClaimed")
+			-- N19: the button kept "Claim day 1" for about 2 s (the panel re-renders after the celebration). It
+			-- turns into the grey countdown the moment the server says yes.
+			m.claimable = false
+			if claimButton and claimButton.Parent then
+				Motion.cancelAll(claimButton.Parent)
+				Ui.setVariant(claimButton, "disabled")
+				claimButton.Text = Copy.render(Copy.panels.dailyNext, { time = Format.clock(PanelModels.dailyCountdown(os.time())) })
+			end
 			if todayRef then
 				runCelebration(api, m, todayRef, {}, today)
 			end
@@ -274,6 +309,7 @@ return {
 		local bw = math.min(320, api.contentW)
 		-- the one primary action of the screen: green Claim; while waiting it is the grey countdown
 		local b = Kit.action(btnRow, api, label, m.claimable, claim, { variant = "green", width = bw, height = btnH, AnchorPoint = Vector2.new(0.5, 0), Position = UDim2.fromScale(0.5, 0), breathe = true, size = Kit.type("button") })
+		claimButton = b
 		if not m.claimable then
 			-- countdown to the next UTC day, once a second; at zero the panel re-reads state and offers the next gift
 			task.spawn(function()
