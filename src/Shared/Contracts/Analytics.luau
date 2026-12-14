@@ -89,10 +89,6 @@ Analytics.Custom = {
 	PenFull = { value = "minutesPlayed", fields = { "capacity" }, clientReported = false },
 	StageUnlocked = { value = "stageOrder", fields = { "stageId", "minutesPlayed" }, clientReported = false,
 		notes = "Every stage unlock. minutesPlayed = stats.playSeconds / 60, rounded to 0.1, compared with Stage.reachMinutes to re-tune pacing." },
-	GroupBoardUsed = { value = "wasMember", fields = {}, clientReported = true,
-		notes = "Pass 9 hub. The plaza Kaizen Games board's prompt was used (it opens Roblox's group join prompt, then CheckGroup). value = 1 when already a member." },
-	PlotDecorTier = { value = "tier", fields = { "source" }, clientReported = false,
-		notes = "Pass 9 hub. An owner's plot decoration tier went up during the session (Config.PlotDecor). source = pen (Pen Space level) or rebirth." },
 	-- pass 9 session retention (Retention)
 	GiftClaimed = { value = "sessionMinutes", fields = { "giftId", "rewardKind" }, clientReported = false,
 		notes = "A playtime gift paid itself when it came due (one per gift). value = minutes into the session." },
@@ -137,6 +133,10 @@ Analytics.Custom = {
 	ProfileViewed = { value = "minutesPlayed", fields = { "source" }, clientReported = true,
 		notes = "source = prompt (walked up to a player), list (player list) or board (hub leaderboard)." },
 	AchievementsOpened = { value = "ready", fields = { "source" }, clientReported = true },
+	GroupBoardUsed = { value = "wasMember", fields = {}, clientReported = true,
+		notes = "Pass 9 hub. The plaza Kaizen Games board's prompt was used (it opens Roblox's group join prompt, then CheckGroup). value = 1 when already a member." },
+	PlotDecorTier = { value = "tier", fields = { "source" }, clientReported = false,
+		notes = "Pass 9 hub. An owner's plot decoration tier went up during the session (Config.PlotDecor). source = pen (Pen Space level) or rebirth." },
 	GateStuck = { value = "coinsShortFraction", fields = { "stageId" }, clientReported = false,
 		notes = "Logged when the GateStuck offer condition fires (Economy.offers.gateStuck), whether or not the offer is shown. value = 1 - coins / gate coins." },
 	-- pass 9 Team Tame (R7), from the Events TeamTame bus event
@@ -155,6 +155,10 @@ Analytics.Custom = {
 		notes = "Auto open ended. reason = Rare (Legendary or better), NewSpecies, Coins, Stock, PenFull, Player, Error; hatches = pods opened in the run." },
 	PodOddsOpened = { value = "bestRank", fields = { "eggId" }, clientReported = true,
 		notes = "The pod's drop table was opened from the shelf. bestRank = rank of the best rarity it can give." },
+	NestStarted = { value = "minutes", fields = { "tier", "eggId" }, clientReported = true,
+		notes = "Pass 9 R9: a pod was nested. value = the tier's minutes." },
+	NestCollected = { value = "rarityRank", fields = { "tier", "rarity" }, clientReported = true,
+		notes = "Pass 9 R9: a nested pod was opened." },
 	EquipBestUsed = { value = "changed", fields = { "source" }, clientReported = true,
 		notes = "Equip best on the Pets team strip. changed = 1 when the team changed, else 0." },
 }
