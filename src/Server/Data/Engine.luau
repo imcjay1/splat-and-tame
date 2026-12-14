@@ -25,7 +25,8 @@ Engine.Funnel = {
 local STAGE3_ORDER = 3
 
 -- SetSetting keys (anything else is ignored). alwaysSprint and autoRun: 14 Dec movement, PlayerData v4.
-local SETTINGS: { [string]: boolean } = { lowEffects = true, music = true, sfx = true, skipCinematics = true, reducedMotion = true, alwaysSprint = true, autoRun = true }
+-- uiSmall and uiLarge: pass 9 devices, additive settings (the "UI size" option: both off is Normal, never both on).
+local SETTINGS: { [string]: boolean } = { lowEffects = true, music = true, sfx = true, skipCinematics = true, reducedMotion = true, alwaysSprint = true, autoRun = true, uiSmall = true, uiLarge = true }
 local BOOST_FIELD: { [string]: string } = { Luck = "luckUntil", DoubleCoins = "doubleCoinsUntil", Invite = "inviteUntil" }
 local LEGENDARY_RANK = 5
 -- Config.Unlocks feature that opens each walk-up stand.
@@ -1724,6 +1725,12 @@ function Engine.create(deps: Deps)
 	function E.setSetting(s: Dict, key: string, value: boolean)
 		if SETTINGS[key] == true and type(value) == "boolean" then
 			s.data.settings[key] = value
+			-- UI size is one choice of three: turning one flag on turns the other off
+			if value and key == "uiSmall" then
+				s.data.settings.uiLarge = false
+			elseif value and key == "uiLarge" then
+				s.data.settings.uiSmall = false
+			end
 			touch(s, "settings")
 		end
 	end

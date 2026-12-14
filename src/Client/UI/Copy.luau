@@ -293,6 +293,10 @@ Copy.panels = {
 	offlineClaim = "Collect",
 	settingsTitle = "Settings",
 	settingsLowEffects = "Low effects",
+	settingsUiSize = "UI size",
+	settingsUiSmall = "Small",
+	settingsUiNormal = "Normal",
+	settingsUiLarge = "Large",
 	settingsMusic = "Music",
 	settingsSfx = "Sound effects",
 	-- pass 9 audio: the volume rows (Settings) and their stepper buttons

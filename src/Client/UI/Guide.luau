@@ -24,6 +24,8 @@ local MAX_DRAWN = 260 -- studs of route drawn ahead of the player
 type Entry = {
 	target: Instance, anchor: Part, host: Part, atts: { Attachment }, beams: { Beam }, glows: { Beam },
 	arrow: GuiObject, hideWithin: number, glowBase: number, style: string, route: Route.Tracker,
+	-- pass 9 perf: what was last written, so a still player or a settled pulse costs no property writes
+	enabled: boolean?, glowShown: number?, points: { Vector3 },
 }
 local entries: { [string]: Entry } = {}
 local folder: Folder
@@ -104,10 +106,15 @@ function Guide.set(key: string, target: Instance, colour: number, hideWithin: nu
 	entries[key] = {
 		target = target, anchor = anchor, host = host, atts = atts, beams = beams, glows = glows, arrow = arrow,
 		hideWithin = hideWithin or 8, glowBase = look.glow, style = style or "bright", route = Route.new(),
+		enabled = false, glowShown = nil, points = {},
 	}
 end
 
 local function setEnabled(e: Entry, on: boolean)
+	if e.enabled == on then
+		return
+	end
+	e.enabled = on
 	for i = 1, SEGMENTS do
 		e.beams[i].Enabled = on
 		e.glows[i].Enabled = on
@@ -126,11 +133,22 @@ local function layRoute(e: Entry, root: BasePart, pos: Vector3, glowAlpha: numbe
 	end
 	for i = 1, SEGMENTS + 1 do
 		local p = RouteMath.at(line, cum, length * (i - 1) / SEGMENTS)
-		e.atts[i].WorldPosition = Vector3.new(p.x, p.y + LIFT, p.z)
+		local v = Vector3.new(p.x, p.y + LIFT, p.z)
+		local was = e.points[i]
+		-- a still player gives the same line: skip the write (each one re-dirties the beam)
+		if was == nil or (was - v).Magnitude > 0.02 then
+			e.points[i] = v
+			e.atts[i].WorldPosition = v
+		end
 	end
-	local glowSeq = NumberSequence.new(glowAlpha)
-	for i = 1, SEGMENTS do
-		e.glows[i].Transparency = glowSeq
+	-- the glow breathes in 0.02 steps: about one write in four frames instead of every frame
+	local glow = math.floor(glowAlpha * 50 + 0.5) / 50
+	if glow ~= e.glowShown then
+		e.glowShown = glow
+		local glowSeq = NumberSequence.new(glow)
+		for i = 1, SEGMENTS do
+			e.glows[i].Transparency = glowSeq
+		end
 	end
 	setEnabled(e, true)
 end

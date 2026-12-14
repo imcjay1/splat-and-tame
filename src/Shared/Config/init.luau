@@ -35,6 +35,8 @@ local Config = {
 	Movement = require(script.Movement),
 	-- pass 9 audio: every sound key, group, mix and moment table (src/Client/Audio)
 	Sounds = require(script.Sounds),
+	-- pass 9 performance budgets (docs/perf9.md): patch batching, creature update rate by distance
+	Perf = require(script.Perf),
 }
 
 -- Lookups by id (built once)
