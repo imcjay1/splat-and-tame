@@ -155,6 +155,7 @@ local REGISTRY: { [string]: { n: number, why: string } } = {
 	["UI/Hud.luau"] = { n = 1, why = "coins roll; the rest at 4 Hz" },
 	["UI/Motion.luau"] = { n = 1, why = "the single UI motion loop" },
 	["UI/Music.luau"] = { n = 1, why = "music crossfades" },
+	["UI/PadNav.luau"] = { n = 1, why = "gamepad focus ring breathe; writes only while something is selected" },
 	["UI/PetsUi/DetailCard.luau"] = { n = 1, why = "transient: pet detail card spin" },
 	["UI/Stands.luau"] = { n = 2, why = "stand focus at 6.7 Hz, affordability at 4 Hz (writes only on change)" },
 	["UI/Toasts.luau"] = { n = 1, why = "toast queue" },

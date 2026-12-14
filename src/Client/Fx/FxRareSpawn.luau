@@ -112,6 +112,11 @@ function FxRareSpawn.flare(opts: any)
 end
 
 ---------------------------------------------------------------- spotting
+-- the edge glint's frame step (below) and its state, declared here because spotting starts it
+local stepGlint: (number, number) -> boolean
+local shown = false
+local looping = false
+
 local function consider(model: Model)
 	if not model.Parent or model:GetAttribute("Revealed") == true then
 		return
@@ -155,6 +160,10 @@ local function consider(model: Model)
 	if d <= E.range then
 		local p = FxRarity.profile(Cfg, rarity)
 		glints[model] = { model = model, rank = rank, colour = FxKit.c3(p.colours[2]), armedAt = os.clock() }
+		if not looping then
+			looping = true
+			FxKit.every(stepGlint)
+		end
 	end
 end
 
@@ -228,6 +237,10 @@ local function ensureGui(): (ScreenGui?, ImageLabel, ImageLabel, ImageLabel)
 end
 
 local function hideGlint()
+	if not shown then
+		return
+	end
+	shown = false
 	if glow and streak and spark then
 		glow.ImageTransparency = 1
 		streak.ImageTransparency = 1
@@ -235,7 +248,13 @@ local function hideGlint()
 	end
 end
 
-local function stepGlint(_dt: number, age: number): boolean
+-- Runs on FxKit's frame loop only while a glint is armed (transient: nothing per frame at rest).
+function stepGlint(_dt: number, age: number): boolean
+	if next(glints) == nil then
+		hideGlint()
+		looping = false
+		return false
+	end
 	local cam = Workspace.CurrentCamera
 	if not cam then
 		return true
@@ -277,6 +296,7 @@ local function stepGlint(_dt: number, age: number): boolean
 		hideGlint()
 		return true
 	end
+	shown = true
 	local a = FxEdgeModel.alpha(now - g.armedAt, E)
 	local deg = math.deg(edge.angle)
 	gl.Size = UDim2.fromOffset(size, size)
@@ -309,7 +329,6 @@ function FxRareSpawn.start()
 			glints[inst] = nil
 		end
 	end)
-	FxKit.every(stepGlint)
 	-- creatures that were out of range when they appeared: re-check twice a second as the player moves
 	task.spawn(function()
 		while true do
