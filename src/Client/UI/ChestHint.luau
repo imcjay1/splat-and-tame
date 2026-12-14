@@ -14,6 +14,7 @@ local GuideModel = require(script.Parent.GuideModel)
 local Theme7 = require(script.Parent.Theme7)
 local Paint = require(script.Parent.Parent:WaitForChild("Onboarding"):WaitForChild("Paint"))
 local Ui = require(script.Parent.UiKit)
+local WorldArrow = require(script.Parent.WorldArrow)
 
 local ChestHint = {}
 
@@ -23,6 +24,7 @@ local CHECK_EVERY = 0.25
 local marker: Part? = nil
 local emitter: ParticleEmitter? = nil
 local arrow: GuiObject? = nil
+local worldArrow: WorldArrow.Arrow? = nil
 local shownFor: Instance? = nil
 local lowEffects = false
 
@@ -67,7 +69,12 @@ local function ensureMarker()
 	e.Enabled = false
 	e.Parent = p
 	-- Paintbox chest hint: the 3D chest on an ink plate disc, with the gold voxel arrow under it pointing down
-	local gui = Ui.make("BillboardGui", { Size = UDim2.fromOffset(60, 96), StudsOffset = Vector3.new(0, 4.5, 0), AlwaysOnTop = true, MaxDistance = 80, LightInfluence = 0, Enabled = false }, p)
+	-- the 3D gold arrow points at the chest (UI/WorldArrow); the chest disc rides just above the arrow's shaft, so it
+	-- grows and bobs with it
+	local wa = WorldArrow.new("Chest")
+	worldArrow = wa
+	local gui = Ui.make("BillboardGui", { Size = UDim2.fromOffset(60, 60), Adornee = wa.model.PrimaryPart, ExtentsOffsetWorldSpace = Vector3.new(0, 1.6, 0),
+		AlwaysOnTop = true, MaxDistance = 80, LightInfluence = 0, Enabled = false }, p)
 	local a = Paint.make("Frame", { Name = "Hint", BackgroundTransparency = 1, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.fromScale(1, 1), Active = false }, gui)
 	local disc = Paint.block(a, {
 		name = "Disc", ramp = "plate", size = UDim2.fromOffset(56, 56), position = UDim2.new(0.5, 0, 0, 0), anchor = Vector2.new(0.5, 0),
@@ -76,9 +83,6 @@ local function ensureMarker()
 	local chest = Paint.icon(disc.face, "chest", 40, 4)
 	chest.AnchorPoint = Vector2.new(0.5, 0.5)
 	chest.Position = UDim2.fromScale(0.5, 0.5)
-	local pointer = Paint.arrow(a, 32, 3)
-	pointer.AnchorPoint = Vector2.new(0.5, 1)
-	pointer.Position = UDim2.fromScale(0.5, 1)
 	marker, emitter, arrow = p, e, a
 end
 
@@ -86,6 +90,9 @@ local function hide()
 	shownFor = nil
 	if emitter then
 		emitter.Enabled = false
+	end
+	if worldArrow then
+		worldArrow.setVisible(false)
 	end
 	if marker then
 		local gui = marker:FindFirstChildOfClass("BillboardGui")
@@ -125,6 +132,10 @@ local function step()
 	ensureMarker()
 	local m = marker :: Part
 	m.Position = Vector3.new(best.x, best.y + 2, best.z)
+	if worldArrow then
+		worldArrow.setAt(Vector3.new(best.x, best.y + 1.5, best.z))
+		worldArrow.setVisible(true)
+	end
 	if shownFor ~= inst then
 		shownFor = inst
 		local gui = m:FindFirstChildOfClass("BillboardGui")

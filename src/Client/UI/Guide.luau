@@ -9,11 +9,11 @@ local Workspace = game:GetService("Workspace")
 
 local GuideModel = require(script.Parent.GuideModel)
 local Ui = require(script.Parent.UiKit)
+local WorldArrow = require(script.Parent.WorldArrow)
 -- The walkable route is shared with the onboarding guide (pass 7): both draw the way the player has to walk.
 local Onboarding = script.Parent.Parent:WaitForChild("Onboarding")
 local Route = require(Onboarding:WaitForChild("Route"))
 local RouteMath = require(Onboarding:WaitForChild("RouteMath"))
-local Paint = require(Onboarding:WaitForChild("Paint"))
 
 local Guide = {}
 
@@ -23,7 +23,8 @@ local MAX_DRAWN = 260 -- studs of route drawn ahead of the player
 
 type Entry = {
 	target: Instance, anchor: Part, host: Part, atts: { Attachment }, beams: { Beam }, glows: { Beam },
-	arrow: GuiObject, hideWithin: number, glowBase: number, style: string, route: Route.Tracker,
+	arrow: WorldArrow.Arrow, hideWithin: number, glowBase: number, style: string, route: Route.Tracker,
+	topAt: number, top: number, -- the target's top (bounding box), re-read every 2 s
 	-- pass 9 perf: what was last written, so a still player or a settled pulse costs no property writes
 	enabled: boolean?, glowShown: number?, points: { Vector3 },
 }
@@ -42,6 +43,20 @@ local function pivotOf(inst: Instance): Vector3?
 	return nil
 end
 
+-- The top of a target (its bounding box), where the arrow's tip points.
+local function topOf(inst: Instance, fallback: Vector3): number
+	local ok, top = pcall(function(): number
+		if inst:IsA("Model") then
+			local cf, size = inst:GetBoundingBox()
+			return cf.Position.Y + size.Y / 2
+		elseif inst:IsA("BasePart") then
+			return inst.Position.Y + inst.Size.Y / 2
+		end
+		return fallback.Y + 2
+	end)
+	return if ok then top else fallback.Y + 2
+end
+
 local function rootPart(): BasePart?
 	local char = Players.LocalPlayer.Character
 	local root = if char then char:FindFirstChild("HumanoidRootPart") else nil
@@ -52,6 +67,7 @@ function Guide.clear(key: string)
 	local e = entries[key]
 	if e then
 		e.route:reset()
+		e.arrow.destroy()
 		e.anchor:Destroy()
 		e.host:Destroy()
 		entries[key] = nil
@@ -95,18 +111,14 @@ function Guide.set(key: string, target: Instance, colour: number, hideWithin: nu
 			Segments = 1, Transparency = NumberSequence.new(look.glow), Enabled = false,
 		}, host)
 	end
-	local gui = Ui.make("BillboardGui", { Size = UDim2.fromOffset(64, 64), StudsOffset = Vector3.new(0, 5, 0), AlwaysOnTop = true, MaxDistance = 400, LightInfluence = 0 }, anchor)
-	-- the Paintbox gold voxel arrow (the same as the HUD pointer and the onboarding guide); a dim guide is smaller and
-	-- fainter. The bob runs from Heartbeat so it follows the anchor.
-	local size = math.floor(56 * look.arrowScale)
-	local arrow = Ui.make("CanvasGroup", { Name = "ArrowGroup", BackgroundTransparency = 1, Size = UDim2.fromOffset(size, size), GroupTransparency = look.arrowAlpha }, gui)
-	Paint.arrow(arrow, size, 2)
-	arrow.AnchorPoint = Vector2.new(0.5, 0.5)
-	arrow.Position = UDim2.fromScale(0.5, 0.5)
+	-- owner, 15 Dec: the 3D gold arrow pointing down at the target (UI/WorldArrow), the same as the onboarding guide's;
+	-- a dim guide is smaller and fainter. WorldArrow bobs, turns and sizes it.
+	local arrow = WorldArrow.new("Guide_" .. key)
+	arrow.setLook(look.arrowScale, look.arrowAlpha)
 	entries[key] = {
 		target = target, anchor = anchor, host = host, atts = atts, beams = beams, glows = glows, arrow = arrow,
 		hideWithin = hideWithin or 8, glowBase = look.glow, style = style or "bright", route = Route.new(),
-		enabled = false, glowShown = nil, points = {},
+		enabled = false, glowShown = nil, points = {}, topAt = -math.huge, top = pos.Y,
 	}
 end
 
@@ -181,10 +193,14 @@ function Guide.init()
 				if pos then
 					e.anchor.Position = pos + Vector3.new(0, 2, 0)
 					local near = root ~= nil and (root.Position - pos).Magnitude < e.hideWithin
-					-- 0.6 s sine bob, 8 px; the glow breathes in step
+					-- the arrow stands on the target's top; the glow breathes
+					if t - e.topAt > 2 then
+						e.topAt = t
+						e.top = topOf(e.target, pos)
+					end
+					e.arrow.setAt(Vector3.new(pos.X, e.top, pos.Z))
+					e.arrow.setVisible(not suppressed)
 					local ph = math.sin(t * (2 * math.pi / 1.2))
-					e.arrow.Position = UDim2.new(0.5, 0, 0.5, ph * 8)
-					e.arrow.Visible = not suppressed
 					if root and not near and not suppressed then
 						local ok, err = pcall(layRoute, e, root, pos, math.min(1, e.glowBase + ph * 0.08))
 						if not ok then
