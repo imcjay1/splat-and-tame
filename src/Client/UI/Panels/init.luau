@@ -435,6 +435,7 @@ local function openOrigin(name: string): Vector2?
 	return nil
 end
 
+local topClear: (() -> number?)? = nil -- set by Panels.setTopClear (UI.client: the coin plate's bottom edge, screen px)
 -- Size and place the window for the open module: a full panel, or a compact card for a module with popup = true.
 local shellPopup = false
 local function sizeWindow()
@@ -444,7 +445,9 @@ local function sizeWindow()
 	end
 	local mod = if openName then modules[openName] else nil
 	shellPopup = mod ~= nil and mod.popup == true
-	shell = Kit7.shell(info.form, info.viewW, info.viewH, info.scale, info.margin, shellPopup)
+	-- the coin plate stays on screen while a panel is open: the shell's top clears it (screen px -> design px)
+	local clearPx = topClear and topClear() or nil
+	shell = Kit7.shell(info.form, info.viewW, info.viewH, info.scale, info.margin, if clearPx then clearPx / info.scale else nil, shellPopup)
 	winW, winH = shell.w, shell.h
 	window.Size = UDim2.fromOffset(winW + 2 * PAD, winH + 2 * PAD)
 	window.Position = UDim2.fromOffset(shell.x + winW / 2, shell.y + winH / 2)
@@ -527,6 +530,11 @@ end
 
 -- The host reads its own view size: the panels gui ignores the GUI inset (the backdrop dims the whole screen), so
 -- the HUD's Info is only a trigger. The window still sits inside the safe area, using the real insets as margins.
+-- UI.client hands over the coin plate's bottom edge in screen px (the panel's top stays below it).
+function Panels.setTopClear(fn: () -> number?)
+	topClear = fn
+end
+
 function Panels.applyLayout(_hudInfo: Layout.Info?)
 	local size = gui.AbsoluteSize
 	if size.X < 10 or size.Y < 10 then

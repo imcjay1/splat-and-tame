@@ -476,7 +476,7 @@ t.test("fix: a popup shell is a compact centred card, smaller than the panel", f
 	for _, s in FIX_SCREENS do
 		local info = L.compute(s[1], s[2], s[3], nil)
 		local full = K.shell(info.form, info.viewW, info.viewH, info.scale, info.margin)
-		local pop = K.shell(info.form, info.viewW, info.viewH, info.scale, info.margin, true)
+		local pop = K.shell(info.form, info.viewW, info.viewH, info.scale, info.margin, nil, true)
 		t.ok(pop.w < full.w, s[1] .. " popup narrower: " .. pop.w .. " < " .. full.w)
 		t.ok(pop.h <= full.h, "popup no taller")
 		t.ok(pop.y + pop.h + K.shellUnder(info.form) <= info.viewH + 0.01, "popup on screen")

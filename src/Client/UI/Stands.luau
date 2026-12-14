@@ -84,7 +84,9 @@ local function buildGui(anchor: Part, standHeight: number, upgradeId: string): (
 		radius = T7.component.hudPlate.radius, outline = T7.outline.thick, edge = T7.edge.hud, zindex = 2, bevel = false,
 	})
 	local holder, card = block.holder, block.face
-	local stroke = holder:FindFirstChildOfClass("UIStroke") :: UIStroke
+	-- the ink outline lives on the kit's block frame ("Shadow"), not on the holder (QA ui7: 102 errors at refresh)
+	local block7 = holder:FindFirstChild("Shadow")
+	local stroke: UIStroke? = if block7 then block7:FindFirstChildOfClass("UIStroke") else nil
 	local scale = Motion.scaleOf(holder)
 	local rows = StandBoard.ROWS
 	local icon = Paint.icon(gui, STAND_ICON[upgradeId] or "coin", 64, 9)
@@ -253,7 +255,9 @@ local function refresh(e: Entry)
 		r.pulse:cancel(false)
 		r.pulse = nil
 	end
-	r.stroke.Color = Paint.rgb(if e.highlight then T7.accent.gold.base else T7.colours.ink)
+	if r.stroke then
+		r.stroke.Color = Paint.rgb(if e.highlight then T7.accent.gold.base else T7.colours.ink)
+	end
 	e.prompt.Enabled = not v.isMax
 	e.prompt.ActionText = Copy.prompts.stand.action
 	e.prompt.ObjectText = Copy.render(Copy.prompts.stand.object, { upgrade = v.name, level = v.level })
@@ -361,7 +365,9 @@ local function updateHighlight(e: Entry, on: boolean)
 			e.refs.bob = nil
 		end
 	end
-	e.refs.stroke.Color = Paint.rgb(if on then T7.accent.gold.base else T7.colours.ink)
+	if e.refs.stroke then
+		e.refs.stroke.Color = Paint.rgb(if on then T7.accent.gold.base else T7.colours.ink)
+	end
 end
 
 local watching: { [Instance]: boolean } = {}

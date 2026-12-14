@@ -116,6 +116,10 @@ export type Shell = {
 --
 -- `popup` (a module with popup = true, e.g. welcome back): a compact centred card at Theme7.popupCoverage rather
 -- than a full panel, never smaller than POPUP_MIN where the screen allows.
+-- clearTop (design px in the panel's own frame): the panel's top never rises above it. UI.client passes the coin
+-- plate's bottom edge, so the plate (the one HUD piece that stays while a panel is open) is never under the header
+-- (Cameron, 14 Dec: only "18" of the count showed under the Quests header). The shell stays centred when it already
+-- clears it; otherwise it starts there and gives back height before it would run off the bottom.
 -- A phone panel has no flat shadow (the shell hides it): every pixel of height there is worth more than a shadow.
 function Kit7.shellUnder(form: string?): number
 	local block = T.edge.panel + T.component.panel.outline
@@ -124,7 +128,7 @@ end
 Kit7.POPUP_MIN = { w = 380, h = 300 }
 Kit7.PHONE_LIFT = 4
 
-function Kit7.shell(form: string, viewW: number, viewH: number, scale: number?, margins: { top: number, bottom: number }?, popup: boolean?): Shell
+function Kit7.shell(form: string, viewW: number, viewH: number, scale: number?, margins: { top: number, bottom: number }?, clearTop: number?, popup: boolean?): Shell
 	local p = T.component.panel
 	local w, h = T.panelSize(form, viewW, viewH)
 	local m = margins or { top = 0, bottom = 0 }
@@ -155,6 +159,13 @@ function Kit7.shell(form: string, viewW: number, viewH: number, scale: number?, 
 	else
 		anchor = "centre"
 		y = math.max(m.top, math.floor((viewH - h) / 2))
+	end
+	if clearTop and y < clearTop then
+		y = math.ceil(clearTop)
+		local roomH = viewH - math.max(m.bottom, under) - y -- the block's edge stays on screen here too
+		if h > roomH then
+			h = math.floor(roomH / T.grid) * T.grid
+		end
 	end
 	local s = math.max(scale or 1, 0.01)
 	local close = math.max(T.pick(p.close.size, form), math.ceil(T.touch.min / s))
