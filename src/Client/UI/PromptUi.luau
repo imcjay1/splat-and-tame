@@ -303,18 +303,113 @@ gateAlternative = function(_stageId: string): string?
 	if type(hint) ~= "table" or hint.stamped or (hint.need or 0) <= 0 then
 		return nil
 	end
-	return PromptModel.lowerFirst((SS :: any).hintText(hint))
+	return (SS :: any).hintText(hint)
 end
 
-local function hintFor(d: any): string
+-- The other faster routes for a long wait (PromptModel.gateNext): a quest or achievement reward, an income upgrade, a
+-- rebirth. Each is a ready sentence or nil. Optional modules are looked up lazily so the card never breaks without them.
+local function optional(parent: Instance?, name: string): any
+	local mod = parent and parent:FindFirstChild(name)
+	if not mod then
+		return nil
+	end
+	local ok, m = pcall(require, mod)
+	return if ok and type(m) == "table" then m else nil
+end
+
+local function taskRoute(state: any): string?
+	local QA = optional(script.Parent, "QuestAdapter")
+	if QA then
+		local ok, view = pcall(QA.view)
+		if ok and type(view) == "table" then
+			for _, r in view.rows or {} do
+				if r.done and not r.expired then
+					return CP.route.claimQuest
+				end
+			end
+			for _, r in view.rows or {} do
+				if not r.expired and (r.ratio or 0) >= 0.75 then
+					return CP.route.finishQuest
+				end
+			end
+		end
+	end
+	local shared = game:GetService("ReplicatedStorage"):FindFirstChild("Shared")
+	local AL = optional(shared and shared:FindFirstChild("Logic"), "Achievements")
+	local list = Config.Achievements and Config.Achievements.list
+	if AL and list then
+		local claimed = if type(state.achievements) == "table" and type(state.achievements.claimed) == "table" then state.achievements.claimed else {}
+		local ok, all = pcall(function()
+			return AL.all(list, AL.metrics(state, nil), claimed)
+		end)
+		if ok and type(all) == "table" then
+			for _, st in all do
+				if st.state == "ready" then
+					return CP.route.claimAchievement
+				end
+			end
+		end
+	end
+	return nil
+end
+
+local function upgradeRoute(state: any): string?
+	-- Pen Space raises income only while the pen is full
+	local pen = if type(state.pen) == "table" then #state.pen else 0
+	local cap = state.penCapacity or math.huge
+	if pen >= cap then
+		local lvl = (state.upgrades and state.upgrades.PenSpace) or 1
+		local u = Config.UpgradeById and Config.UpgradeById.PenSpace
+		local max = if u then u.maxLevel else nil
+		if max == nil or lvl < max then
+			return CP.route.penSpace
+		end
+	end
+	local TC = optional(script.Parent.Parent:FindFirstChild("StatTree"), "TreeController")
+	if TC and TC.pointsLeft then
+		local ok, n = pcall(TC.pointsLeft)
+		if ok and type(n) == "number" and n > 0 then
+			return CP.route.skillPoint
+		end
+	end
+	return nil
+end
+
+local function rebirthRoute(state: any, d: any): string?
+	local Locks = optional(script.Parent, "Locks")
+	if Locks and Locks.isLocked and Locks.isLocked("Rebirth") then
+		return nil
+	end
+	local PM2 = optional(script.Parent, "PanelModels")
+	if not PM2 then
+		return nil
+	end
+	local ok, rb = pcall(PM2.rebirth, state, Config.Economy, Deps.rebirthCosts)
+	if not ok or type(rb) ~= "table" or not rb.canAfford then
+		return nil
+	end
+	if not PromptModel.rebirthShortens(d.gate.coins, d.gate.cost, d.rate, rb.multiplier, rb.nextMultiplier) then
+		return nil
+	end
+	return Copy.render(CP.route.rebirth, { mult = PromptModel.multText(rb.nextMultiplier / rb.multiplier) })
+end
+
+-- The hint, and the small line under it (the income time when a faster route leads; see PromptModel.gateNext).
+local function hintFor(d: any): (string, string?)
 	if d.state == "coins" then
 		local alt: string? = nil
 		if gateAlternative then
 			local ok, res = pcall(gateAlternative :: any, d.stage.id)
 			alt = if ok and type(res) == "string" then res else nil
 		end
-		local eta = if d.seconds == nil then nil else PromptModel.affordText(d.seconds, CP.time)
-		return PromptModel.coinsAction(Format.coins(math.max(0, d.gate.cost - d.gate.coins)), eta, alt, CP)
+		local routes: { [string]: string? } = { stamp = alt }
+		if d.seconds == nil or d.seconds > PromptModel.LONG_ETA then
+			local state = ClientState.get() or {}
+			routes.task = taskRoute(state)
+			routes.upgrade = upgradeRoute(state)
+			routes.rebirth = rebirthRoute(state, d)
+		end
+		return PromptModel.gateNext(Format.coins(math.max(0, d.gate.cost - d.gate.coins)), d.seconds, routes, CP)
 	end
 	if d.state == "ready" then
 		return CP.ready
@@ -437,6 +532,12 @@ local function buildGate(parent: Frame, prompt: ProximityPrompt, stageId: string
 	local actionHost = Paint.make("Frame", { Name = "Action", BackgroundTransparency = 1, Size = UDim2.fromOffset(R.button.w, R.button.h), Position = UDim2.fromOffset(R.button.x, R.button.y), ZIndex = 6 }, face)
 	local hint = Paint.text(face, { name = "Hint", text = "", token = "label", colour = C.inkSoft, align = Enum.TextXAlignment.Left, wrapped = true,
 		size = UDim2.fromOffset(R.hint.w, R.hint.h), position = UDim2.fromOffset(R.hint.x, R.hint.y), zindex = 6 })
+	-- the small line under a faster route: the income time, never the headline on a long wait
+	local smallH = math.floor(R.hint.h * 0.38)
+	local small = Paint.text(face, { name = "Small", text = "", token = "label", colour = C.inkFaint, align = Enum.TextXAlignment.Left,
+		size = UDim2.fromOffset(R.hint.w, smallH), position = UDim2.fromOffset(R.hint.x, R.hint.y + R.hint.h - smallH), zindex = 6 })
+	small.TextSize = math.max(12, small.TextSize - 2)
+	small.Visible = false
 	local holdFill: Frame? = nil
 	local lastState = ""
 	local stateBtn: any = nil
@@ -491,7 +592,11 @@ local function buildGate(parent: Frame, prompt: ProximityPrompt, stageId: string
 			return
 		end
 		paintAction(dd)
-		hint.Text = hintFor(dd)
+		local lead, sub = hintFor(dd)
+		hint.Text = lead
+		small.Text = sub or ""
+		small.Visible = sub ~= nil
+		hint.Size = UDim2.fromOffset(R.hint.w, if sub then R.hint.h - smallH else R.hint.h)
 		if timeLabel then
 			timeLabel.Text = PromptModel.affordText(dd.seconds, CP.time)
 		end
