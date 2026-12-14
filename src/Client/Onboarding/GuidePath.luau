@@ -1,6 +1,6 @@
 --!strict
 -- The onboarding guide in the world (Roblox runtime; the maths is GuideMath):
---   * a soft glowing strip on the ground from the player to the target, in the player's paint colour, that hugs
+--   * a soft glowing strip on the ground from the player to the target, a white paper ribbon with gold chevrons (Paintbox), that hugs
 --     the ground and fades out as the player arrives;
 --   * chevrons flowing along it toward the target;
 --   * a ring pulsing at the target's feet and a bouncing arrow over it (squash on landing);
@@ -17,10 +17,12 @@ local Workspace = game:GetService("Workspace")
 local UI = script.Parent.Parent:WaitForChild("UI")
 local Motion = require(UI:WaitForChild("Motion"))
 local Ui: any = require(UI:WaitForChild("UiKit"))
+local Theme7 = require(UI:WaitForChild("Theme7"))
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Config = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("Config")) :: any
 
 local GuideMath = require(script.Parent.GuideMath)
+local Paint = require(script.Parent.Paint)
 local Route = require(script.Parent.Route)
 local RouteMath = require(script.Parent.RouteMath)
 
@@ -28,7 +30,10 @@ local GuidePath = {}
 
 local BEAM = Config.Onboarding.beam -- width, bobStuds, bobSeconds, arrowHeight, fadeDistance
 local LOOK = GuideMath.look
-local GOLD = 0xFFC93C
+-- Paintbox (pass 7): the guide is gold on white, the same voxel arrow as the HUD pointer, so "follow the gold" means
+-- the same thing on the HUD and in the world. The strip is a white paper ribbon; chevrons and the ring are gold.
+local GOLD = Theme7.ramp("gold").base
+local STRIP = Theme7.colours.white
 
 type Marker = { target: Instance, anchor: Part, gui: BillboardGui, holder: Frame, icon: GuiObject, phase: number }
 
@@ -90,7 +95,7 @@ local function makeMarker(t: Instance, size: number): Marker
 		StudsOffsetWorldSpace = Vector3.new(0, BEAM.arrowHeight, 0),
 	}, anchor) :: BillboardGui
 	local holder = make("Frame", { BackgroundTransparency = 1, AnchorPoint = Vector2.new(0.5, 1), Position = UDim2.fromScale(0.5, 1), Size = UDim2.fromScale(1, 1) }, gui) :: Frame
-	local icon = Ui.icon("arrowDown", size, colour, holder)
+	local icon = Paint.arrow(holder, size, 2)
 	icon.AnchorPoint = Vector2.new(0.5, 1)
 	icon.Position = UDim2.fromScale(0.5, 1)
 	icon.Size = UDim2.fromScale(1, 1)
@@ -127,7 +132,9 @@ local function ensureParts()
 		table.insert(chevrons, { left = neon("ChevronL", arm), right = neon("ChevronR", arm) })
 	end
 	while #strip < LOOK.segments do
-		table.insert(strip, neon("Strip", Vector3.new(BEAM.width, 0.06, 1)))
+		local piece = neon("Strip", Vector3.new(BEAM.width, 0.06, 1))
+		piece.Material = Enum.Material.SmoothPlastic -- paper, not light: the gold chevrons on it are what glow
+		table.insert(strip, piece)
 	end
 	if not ring then
 		local r = neon("Ring", Vector3.new(0.12, 6, 6))
@@ -143,16 +150,10 @@ local function recolour()
 		ch.right.Color = c
 	end
 	for _, s in strip do
-		s.Color = c
+		s.Color = Ui.rgb(STRIP)
 	end
 	if ring then
 		ring.Color = c
-	end
-	if main then
-		Ui.tintIcon(main.icon, colour)
-	end
-	for _, m in extras do
-		Ui.tintIcon(m.icon, colour)
 	end
 end
 
@@ -423,24 +424,16 @@ function GuidePath.init()
 		ZIndexBehavior = Enum.ZIndexBehavior.Sibling,
 	}, Players.LocalPlayer:WaitForChild("PlayerGui")) :: ScreenGui
 	local holder = make("Frame", { Name = "EdgeArrow", BackgroundTransparency = 1, AnchorPoint = Vector2.new(0.5, 0.5), Size = UDim2.fromOffset(56, 56), Visible = false, Active = false }, gui) :: Frame
-	local disc = make("Frame", { Name = "Disc", BackgroundColor3 = Ui.rgb(0x1B1B2F), BackgroundTransparency = 0.35, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.fromScale(0.9, 0.9) }, holder)
-	Ui.pill(disc)
-	Ui.stroke(disc, 2, 0xFFFFFF, 0.4)
-	local ic = Ui.icon("arrowUp", 36, colour, holder)
+	-- an ink HUD plate disc (the one dark surface: it sits on the moving world) with the gold voxel arrow
+	local disc = Paint.block(holder, {
+		name = "Disc", ramp = "plate", size = UDim2.fromScale(1, 1), radius = Theme7.radius.pill, outline = Theme7.outline.normal,
+		edge = Theme7.edge.chip, zindex = 2, bevel = false,
+	})
+	local spin = make("Frame", { Name = "Spin", BackgroundTransparency = 1, Size = UDim2.fromScale(1, 1), Rotation = 180, Active = false, ZIndex = 4 }, disc.face)
+	local ic = Paint.arrow(spin, 34, 4)
 	ic.AnchorPoint = Vector2.new(0.5, 0.5)
 	ic.Position = UDim2.fromScale(0.5, 0.5)
 	edgeHolder = holder
-	local pc = Players.LocalPlayer:GetAttribute("PaintColour")
-	if type(pc) == "number" then
-		colour = pc
-	end
-	Players.LocalPlayer:GetAttributeChangedSignal("PaintColour"):Connect(function()
-		local v = Players.LocalPlayer:GetAttribute("PaintColour")
-		if type(v) == "number" then
-			colour = v
-			recolour()
-		end
-	end)
 	RunService.Heartbeat:Connect(function()
 		if (target or #extras > 0) and not hiddenAll then
 			local ok, err = pcall(step)

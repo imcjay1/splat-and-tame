@@ -13,12 +13,15 @@ local Format = require(script.Parent.Format)
 local Motion = require(script.Parent.Motion)
 local RewardAdapter = require(script.Parent.RewardAdapter)
 local StageActions = require(script.Parent.StageActions)
-local Theme = require(script.Parent.Theme)
 local Ui = require(script.Parent.UiKit)
+local Theme7 = require(script.Parent.Theme7)
+local Onboarding = script.Parent.Parent:WaitForChild("Onboarding")
+local Paint = require(Onboarding:WaitForChild("Paint"))
+local PaintLayout = require(Onboarding:WaitForChild("PaintLayout"))
 
 local GateSigns = {}
 
-local C = Theme.colours
+local T7 = Theme7
 local Config = Deps.Config
 local Model = Deps.StageModel
 local idx = Deps.stages
@@ -68,50 +71,53 @@ local function paint(s: Sign, state: any, stage: any, gate: any)
 		return inst
 	end
 	local open = Model.isUnlocked(state, stage.id)
-	local isl = Config.IslandById[stage.island]
-	local accent = if isl then isl.palette[1] else C.button
+	local isl = T7.island[stage.island] or T7.island.Home
+	local white, soft = T7.colours.white, T7.accent.grey.top
 
-	local title = Ui.text({ Name = "Title", text = stage.displayName, font = "display", size = 24, fit = true, minSize = 14, Size = UDim2.new(1, -20, 0, 28), Position = UDim2.fromOffset(10, 6), ZIndex = 6 }, face)
+	-- Paintbox gate sign (brand section 6): ink plate, the stage name in white with the ink stroke, the stage number in
+	-- an island-coloured chip, the price in a gold chip (red on the plate while short), a gold bar in an ink well.
+	local title = Paint.text(face, { name = "Title", text = stage.displayName, token = "heading", onColour = true, align = Enum.TextXAlignment.Left, size = UDim2.new(1, -96, 0, 28), position = UDim2.fromOffset(12, 6), zindex = 6 })
 	part(title)
-	local sub = Ui.text({ Name = "Sub", text = Copy.render(Copy.stage.bannerStage, { n = stage.index }), font = "heavy", size = 13, colour = Theme.lerpHex(accent, 0xFFFFFF, 0.5), fit = true, minSize = 11, Size = UDim2.new(1, -20, 0, 16), Position = UDim2.fromOffset(10, 34), ZIndex = 6 }, face)
-	part(sub)
+	local badge = Paint.block(face, {
+		name = "Badge", ramp = "blue", size = UDim2.fromOffset(72, 26), position = UDim2.new(1, -12, 0, 8), anchor = Vector2.new(1, 0),
+		radius = T7.radius.chip, outline = T7.outline.thin, edge = T7.edge.chip, zindex = 6, bevel = false, flat = true,
+	})
+	badge.holder.BackgroundColor3 = Paint.rgb(isl.deep)
+	badge.face.BackgroundColor3 = Paint.rgb(isl.primary)
+	Paint.text(badge.face, { text = Copy.render(Copy.stage.bannerStage, { n = stage.index }), token = "label", onColour = isl.label ~= "ink", colour = if isl.label == "ink" then T7.colours.ink else nil, size = UDim2.new(1, -8, 1, 0), position = UDim2.fromOffset(4, 0), zindex = 8 })
+	part(badge.holder)
 	if open then
-		local ok = Ui.chip({ text = Copy.stage.signOpened, icon = "check", variant = "good", width = 130, height = 30 }, face)
-		ok.AnchorPoint = Vector2.new(0.5, 0)
-		ok.Position = UDim2.new(0.5, 0, 0, 62)
-		ok.ZIndex = 6
-		part(ok)
+		local ok = Paint.chip(face, Copy.stage.signOpened, "green", { icon = "check", position = UDim2.new(0.5, 0, 0, 62), anchor = Vector2.new(0.5, 0), zindex = 6 })
+		part(ok.holder)
 		s.gui.Size = UDim2.fromOffset(SIGN_W, 108)
 		return
 	end
 
-	-- cost row: coin icon, amount, bar
-	local y = 56
-	local coin = Ui.coin(30, face)
-	coin.Position = UDim2.fromOffset(12, y)
-	coin.ZIndex = 6
-	part(coin)
-	local cost = Ui.text({ Name = "Cost", text = Format.coins(gate.cost), font = "display", size = 30, fit = true, minSize = 16, align = Enum.TextXAlignment.Left, Size = UDim2.new(0.5, -50, 0, 32), Position = UDim2.fromOffset(48, y - 1), ZIndex = 6 }, face)
-	Ui.textGradient(cost, "coin")
-	part(cost)
-	local bar = Ui.progress(face, { height = 12, variant = if gate.affordable then "gold" else "good", ratio = Model.coinRatio(gate.coins, gate.cost), stroke = Theme.stroke.thin })
-	bar.frame.AnchorPoint = Vector2.new(1, 0.5)
-	bar.frame.Position = UDim2.new(1, -12, 0, y + 15)
-	bar.frame.Size = UDim2.new(0.5, -22, 0, 12)
-	bar.frame.ZIndex = 6
-	part(bar.frame)
+	-- cost row: the price chip and the bar
+	local y = 44
+	local chip = Paint.chip(face, Format.coins(gate.cost), if gate.affordable then "gold" else "plate", {
+		icon = "coin", position = UDim2.fromOffset(12, y), zindex = 6, textColour = if gate.affordable then nil else PaintLayout.RED_ON_DARK,
+	})
+	part(chip.holder)
+	local wellW = SIGN_W - 24 - chip.holder.Size.X.Offset - 12
+	local well = Paint.make("Frame", { Name = "Bar", BackgroundColor3 = Paint.rgb(T7.colours.plateEdge), BorderSizePixel = 0, Size = UDim2.fromOffset(math.max(40, wellW), 14), Position = UDim2.new(1, -12, 0, y + 8), AnchorPoint = Vector2.new(1, 0), ZIndex = 6, Active = false }, face)
+	Paint.corner(well, 999)
+	Paint.stroke(well, T7.outline.thin)
+	local fill = Paint.make("Frame", { Name = "Fill", BackgroundColor3 = Paint.rgb(T7.accent.gold.base), BorderSizePixel = 0, Size = UDim2.fromScale(math.clamp(Model.coinRatio(gate.coins, gate.cost), 0, 1), 1), ZIndex = 7, Active = false }, well)
+	Paint.corner(fill, 999)
+	Paint.make("UIGradient", { Color = ColorSequence.new(Paint.rgb(T7.accent.gold.top), Paint.rgb(T7.accent.gold.bottom)), Rotation = 90 }, fill)
+	part(well)
 	y += 40
 
 	-- other requirements with ticks
 	for _, r in gate.reqs do
 		if r.kind ~= "Coins" then
-			local row = Ui.make("Frame", { Name = "Req", BackgroundTransparency = 1, Size = UDim2.new(1, -24, 0, 20), Position = UDim2.fromOffset(12, y), ZIndex = 6, Active = false }, face)
+			local row = Paint.make("Frame", { Name = "Req", BackgroundTransparency = 1, Size = UDim2.new(1, -24, 0, 22), Position = UDim2.fromOffset(12, y), ZIndex = 6, Active = false }, face)
 			part(row)
-			local ic = Ui.icon(if r.ok then "check" else "lock", 18, if r.ok then Theme.grad.good.top else C.faint, row)
+			local ic = Paint.icon(row, if r.ok then "check" else "lock", 20, 7)
 			ic.Position = UDim2.fromOffset(0, 1)
-			ic.ZIndex = 7
-			Ui.text({ text = reqLine(r), font = "heavy", size = 14, fit = true, minSize = 11, align = Enum.TextXAlignment.Left, colour = if r.ok then Theme.grad.good.top else C.white, Size = UDim2.new(1, -26, 1, 0), Position = UDim2.fromOffset(24, 0), ZIndex = 7 }, row)
-			y += 22
+			Paint.text(row, { text = reqLine(r), token = "label", colour = if r.ok then T7.accent.green.top else white, align = Enum.TextXAlignment.Left, size = UDim2.new(1, -28, 1, 0), position = UDim2.fromOffset(26, 0), zindex = 7 })
+			y += 24
 		end
 	end
 
@@ -120,10 +126,7 @@ local function paint(s: Sign, state: any, stage: any, gate: any)
 	local nextLocked = Model.nextLocked(state, idx)
 	local countdown = if nextLocked and nextLocked.id == stage.id then RewardAdapter.slotCountdown() else nil
 	for _, line in { gives, countdown } do
-		local row = Ui.text({
-			Name = "Gives", text = line, font = "heavy", size = 14, fit = true, minSize = 11, colour = Theme.grad.gold.top,
-			Size = UDim2.new(1, -24, 0, 18), Position = UDim2.fromOffset(12, y + 2), ZIndex = 6,
-		}, face)
+		local row = Paint.text(face, { name = "Gives", text = line, token = "label", colour = T7.accent.gold.top, size = UDim2.new(1, -24, 0, 18), position = UDim2.fromOffset(12, y + 2), zindex = 6 })
 		part(row)
 		y += 20
 	end
@@ -131,25 +134,26 @@ local function paint(s: Sign, state: any, stage: any, gate: any)
 	-- beyond the gate: silhouettes, rarest first, and the best rarity
 	local list, topRarity = Model.preview(stage, Config.CreatureById, Config.RarityById)
 	if #list > 0 then
-		local lab = Ui.text({ Name = "Beyond", text = Copy.stage.signBeyond, font = "heavy", size = 12, colour = C.muted, outline = false, fit = true, minSize = 11, align = Enum.TextXAlignment.Left, Size = UDim2.new(0.5, -12, 0, 14), Position = UDim2.fromOffset(12, y + 2), ZIndex = 6 }, face)
+		local lab = Paint.text(face, { name = "Beyond", text = Copy.stage.signBeyond, token = "micro", colour = soft, align = Enum.TextXAlignment.Left, size = UDim2.new(0.5, -12, 0, 14), position = UDim2.fromOffset(12, y + 2), zindex = 6 })
 		part(lab)
 		if topRarity then
 			local rar = Config.RarityById[topRarity]
-			local top = Ui.text({ Name = "Top", text = Copy.render(Copy.stage.signTopRarity, { rarity = if rar then rar.displayName else topRarity }), font = "heavy", size = 13, colour = Theme.rarityText(topRarity), fit = true, minSize = 11, align = Enum.TextXAlignment.Right, Size = UDim2.new(0.5, -12, 0, 14), Position = UDim2.new(0.5, 0, 0, y + 2), ZIndex = 6 }, face)
+			local tr = T7.rarity[topRarity]
+			local top = Paint.text(face, { name = "Top", text = Copy.render(Copy.stage.signTopRarity, { rarity = if rar then rar.displayName else topRarity }), token = "label", colour = if tr then tr.onDark else white, align = Enum.TextXAlignment.Right, size = UDim2.new(0.5, -12, 0, 14), position = UDim2.new(0.5, 0, 0, y + 2), zindex = 6 })
 			part(top)
 		end
 		y += 20
 		local shown = math.min(#list, 5)
 		local cell = math.min(40, math.floor((SIGN_W - 24 - (shown - 1) * 6) / shown))
-		local row = Ui.make("Frame", { Name = "Species", BackgroundTransparency = 1, Size = UDim2.new(1, -24, 0, cell), Position = UDim2.fromOffset(12, y), ZIndex = 6, Active = false }, face)
+		local row = Paint.make("Frame", { Name = "Species", BackgroundTransparency = 1, Size = UDim2.new(1, -24, 0, cell), Position = UDim2.fromOffset(12, y), ZIndex = 6, Active = false }, face)
 		part(row)
-		Ui.make("UIListLayout", { FillDirection = Enum.FillDirection.Horizontal, HorizontalAlignment = Enum.HorizontalAlignment.Center, Padding = UDim.new(0, 6), SortOrder = Enum.SortOrder.LayoutOrder }, row)
+		Paint.make("UIListLayout", { FillDirection = Enum.FillDirection.Horizontal, HorizontalAlignment = Enum.HorizontalAlignment.Center, Padding = UDim.new(0, 6), SortOrder = Enum.SortOrder.LayoutOrder }, row)
 		for i = 1, shown do
 			local sp = list[i]
-			local tile = Ui.frame({ Name = "Tile", Size = UDim2.fromOffset(cell, cell), BackgroundColor3 = Ui.rgb(C.sunkDeep), LayoutOrder = i, ZIndex = 7 }, row)
-			Ui.corner(tile, 8)
-			local st = Ui.stroke(tile, 2, Theme.rarityText(sp.rarity))
-			st.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+			local tile = Paint.make("Frame", { Name = "Tile", Size = UDim2.fromOffset(cell, cell), BackgroundColor3 = Paint.rgb(T7.colours.plateEdge), BorderSizePixel = 0, LayoutOrder = i, ZIndex = 7 }, row)
+			Paint.corner(tile, T7.radius.chip)
+			local tr = T7.rarity[sp.rarity]
+			Paint.stroke(tile, T7.outline.thin, if tr then tr.base else T7.colours.white)
 			local ic = Ui.creatureIcon(tile, Config.Icons, sp.id, false, { Size = UDim2.fromScale(0.86, 0.86), Position = UDim2.fromScale(0.5, 0.5), AnchorPoint = Vector2.new(0.5, 0.5), ZIndex = 8 })
 			if ic then
 				ic.ImageTransparency = 0.15
@@ -159,13 +163,13 @@ local function paint(s: Sign, state: any, stage: any, gate: any)
 	end
 
 	-- footer: the call to action
-	local foot = Ui.text({
-		Name = "Foot", text = if gate.ready then Copy.stage.signReady else Copy.stage.signOpen, font = "heavy", size = 14, fit = true, minSize = 11,
-		colour = if gate.ready then Theme.grad.gold.top else C.muted, Size = UDim2.new(1, -20, 0, 18), Position = UDim2.fromOffset(10, y), ZIndex = 6,
-	}, face)
+	local foot = Paint.text(face, {
+		name = "Foot", text = if gate.ready then Copy.stage.signReady else Copy.stage.signOpen, token = "label",
+		colour = if gate.ready then T7.accent.gold.top else soft, size = UDim2.new(1, -20, 0, 18), position = UDim2.fromOffset(10, y), zindex = 6,
+	})
 	part(foot)
 	y += 22
-	s.gui.Size = UDim2.fromOffset(SIGN_W, y + 8)
+	s.gui.Size = UDim2.fromOffset(SIGN_W, y + 8 + T7.edge.hud)
 end
 
 local function refresh(s: Sign, force: boolean?)
@@ -192,7 +196,7 @@ local function refresh(s: Sign, force: boolean?)
 		end
 		if ready then
 			Motion.pop(s.holder)
-			s.loop = Motion.breathe(s.holder, { peak = 1.04, glow = C.gold })
+			s.loop = Motion.breathe(s.holder, { peak = 1.04, glow = T7.accent.gold.base })
 		end
 	end
 end
@@ -207,9 +211,11 @@ function GateSigns.attach(anchor: Part, stageId: string)
 		Name = "GateSign", Adornee = anchor, Size = UDim2.fromOffset(SIGN_W, 200), StudsOffset = Vector3.new(0, 9, 0),
 		AlwaysOnTop = false, MaxDistance = SHOW_WITHIN, LightInfluence = 0, ResetOnSpawn = false, Active = false, Enabled = true,
 	}, Players.LocalPlayer:WaitForChild("PlayerGui"))
-	local holder, face = Ui.surface({ Name = "Sign", radius = Theme.radius.large, elevation = 2, fill = "surface", stroke = Theme.stroke.thick, ZIndex = 2 }, bb)
-	holder.Size = UDim2.new(1, -8, 1, -8)
-	holder.Position = UDim2.fromOffset(4, 2)
+	local block = Paint.block(bb, {
+		name = "Sign", ramp = "plate", size = UDim2.new(1, -8, 1, -8), position = UDim2.fromOffset(4, 2),
+		radius = T7.component.hudPlate.radius, outline = T7.outline.thick, edge = T7.edge.hud, zindex = 2, bevel = false,
+	})
+	local holder, face = block.holder, block.face
 	local s: Sign = { stageId = stageId, anchor = anchor, gui = bb, face = face, holder = holder, key = "", ready = false, loop = nil }
 	table.insert(signs, s)
 	anchor.Destroying:Once(function()
