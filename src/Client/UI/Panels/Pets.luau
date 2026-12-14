@@ -42,6 +42,8 @@ local petsCfg = Deps.Config.Pets
 local session = PetsDeps.session
 local TRAITS = { "Paint", "Coins", "Luck", "Speed", "Reach" }
 local slotTiles: { GuiObject } = {}
+local sortFloats = false -- the tab row has no room for Sort: it floats on the grid well
+local sortButtonFn: ((Instance, number, boolean, number) -> any)? = nil
 
 ------------------------------------------------------------------------ team
 local function deps(): PetsModel.Deps
@@ -228,30 +230,44 @@ local function tabChips(api: any, state: any, cards: { PetsModel.Card })
 	end
 	Ui.make("UIListLayout", { FillDirection = Enum.FillDirection.Horizontal, HorizontalAlignment = Enum.HorizontalAlignment.Right, VerticalAlignment = Enum.VerticalAlignment.Center, Padding = UDim.new(0, 8), SortOrder = Enum.SortOrder.LayoutOrder }, right)
 	local chipH = T7.pick(T7.component.chip.height, api.form)
-	if api.form == "phone" then
-		local slots = PetView.slots(state, petsCfg, api.config.Stages)
-		local used, open = 0, PetView.openSlots(slots)
-		for _, s in slots do
-			if s.status == "equipped" then
-				used += 1
-			end
-		end
-		local team = Ui.chip({ Name = "TeamChip", text = PetsCopy.render(PetsCopy.ui7.teamChip, { n = used, max = open }), variant = "pink", width = 116, height = chipH, LayoutOrder = 1 }, right)
-		team.Name = "TeamChip"
-	else
-		local sort = Ui.button({
-			Name = "Sort", label = PetsCopy.render(PetsCopy.ui7.sort, { mode = (PetsCopy.sort :: any)[session.sort] }), variant = "paper", width = 132,
-			height = math.max(chipH, 32), minSize = 1, size = Kit.type("label"), elevation = 1, LayoutOrder = 1,
+	local rightW = if right:IsA("GuiObject") then math.max(0, (right :: GuiObject).AbsoluteSize.X / math.max(Ui.scale(), 0.01)) else 0
+	local chips, sortInGrid = PetsModel.tabChips(rightW, api.form, 8)
+	sortFloats = sortInGrid
+	local function sortButton(parent: Instance, w: number, compact: boolean, order: number): any
+		local mode: string = (PetsCopy.sort :: any)[session.sort]
+		local btn = Ui.button({
+			Name = "Sort", label = if compact then mode else PetsCopy.render(PetsCopy.ui7.sort, { mode = mode }), variant = "paper", width = w,
+			height = math.max(chipH, 32), minSize = 1, size = Kit.type("label"), elevation = 1, LayoutOrder = order,
 			onClick = function()
 				session.sort = PetsModel.cycle(PetsModel.SORTS, session.sort)
 				api.refresh()
 			end,
-		}, right)
-		sort.Name = "Sort"
+		}, parent)
+		btn.Name = "Sort"
+		return btn
 	end
-	local cap = state.penCapacity or #cards
-	local count = Ui.chip({ Name = "Count", text = PetsCopy.render(PetsCopy.ui7.count, { n = #cards, max = cap }), variant = "paper", width = 84, height = chipH, LayoutOrder = 2 }, right)
-	count.Name = "Count"
+	sortButtonFn = sortButton
+	for i, c in chips do
+		if c.id == "sort" then
+			sortButton(right, c.w, c.compact, i)
+		elseif c.id == "team" then
+			local slots = PetView.slots(state, petsCfg, api.config.Stages)
+			local used, open = 0, PetView.openSlots(slots)
+			for _, sl in slots do
+				if sl.status == "equipped" then
+					used += 1
+				end
+			end
+			local team = Ui.chip({ Name = "TeamChip", text = PetsCopy.render(PetsCopy.ui7.count, { n = used, max = open }), variant = "pink", width = c.w, height = chipH, LayoutOrder = i })
+			team.Name = "TeamChip"
+			team.Parent = right
+		else
+			local cap = state.penCapacity or #cards
+			local count = Ui.chip({ Name = "Count", text = PetsCopy.render(PetsCopy.ui7.count, { n = #cards, max = cap }), variant = "paper", width = c.w, height = chipH, LayoutOrder = i })
+			count.Name = "Count"
+			count.Parent = right
+		end
+	end
 end
 
 ------------------------------------------------------------------------ tabs
@@ -315,6 +331,16 @@ local function renderPets(body: Instance, api: any, state: any, depsNow: PetsMod
 		Size = UDim2.new(1, -L.wellPad * 2 + 4, 1, -L.wellPad * 2), AutomaticCanvasSize = Enum.AutomaticSize.Y, CanvasSize = UDim2.new(),
 		ScrollBarThickness = 6, ScrollBarImageColor3 = Ui.rgb(T7.colours.inkFaint), ScrollingDirection = Enum.ScrollingDirection.Y, ZIndex = 4,
 	}, well)
+	-- no room for Sort in the tab row (a narrow phone): it floats on the well's bottom-right corner instead
+	if sortFloats and sortButtonFn then
+		local btn = sortButtonFn(well, 76, true, 0)
+		local holder = btn.Parent
+		if holder and holder:IsA("GuiObject") then
+			holder.AnchorPoint = Vector2.new(1, 1)
+			holder.Position = UDim2.new(1, -10, 1, -10)
+			holder.ZIndex = 9
+		end
+	end
 	-- room for the level chips and ticks that hang off the top corners of the first row
 	Ui.make("UIPadding", { PaddingTop = UDim.new(0, 12), PaddingLeft = UDim.new(0, 8), PaddingRight = UDim.new(0, 12), PaddingBottom = UDim.new(0, 8) }, scroll)
 	if #cards == 0 then

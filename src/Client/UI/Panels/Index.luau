@@ -204,7 +204,7 @@ local function openDetail(api: any, e: PanelModels.IndexEntry)
 	local rdef = cfg.RarityById[rid]
 
 	local backdrop = Ui.make("TextButton", {
-		Name = "DetailBackdrop", Size = UDim2.fromScale(1, 1), BackgroundColor3 = Ui.rgb(C.scrim), BackgroundTransparency = 1,
+		Name = "DetailBackdrop", Size = UDim2.fromScale(1, 1), BackgroundColor3 = Ui.rgb(T7.colours.scrim), BackgroundTransparency = 1,
 		Text = "", AutoButtonColor = false, BorderSizePixel = 0, ZIndex = 1,
 	}, overlay)
 	Motion.tween(backdrop, 0.15, "standard", { BackgroundTransparency = 0.45 })
@@ -216,7 +216,7 @@ local function openDetail(api: any, e: PanelModels.IndexEntry)
 	local H = math.min(api.windowH - 24, 28 + iconSize + (if d.found then rowsH + 16 else 64))
 	local holder, face = Ui.surface({
 		Name = "Detail", Size = UDim2.fromOffset(W, H), AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5),
-		fill = "card", radius = Theme.radius.large, elevation = 3, stroke = Theme.stroke.heavy, ZIndex = 2,
+		fill = "card", radius = T7.component.card.radius, elevation = 3, edge = T7.edge.card, stroke = T7.outline.thick, gloss = false, ZIndex = 2,
 	}, backdrop)
 	-- a tap on the card closes too (the card must not let the tap fall through to the content below)
 	local sink = Ui.make("TextButton", { Name = "Sink", Size = UDim2.fromScale(1, 1), BackgroundTransparency = 1, Text = "", AutoButtonColor = false, ZIndex = 20 }, face)
@@ -227,39 +227,21 @@ local function openDetail(api: any, e: PanelModels.IndexEntry)
 		closeDetail(api, backdrop, holder)
 	end)
 
-	-- icon tile with a rarity glow (or a dark well for an undiscovered creature)
-	local tile = Ui.frame({
-		Name = "Tile", Position = UDim2.fromOffset(14, 14), Size = UDim2.fromOffset(iconSize, iconSize),
-		BackgroundColor3 = Ui.rgb(if d.found then T7.colours.paperWell else T7.accent.grey.top), ZIndex = 3,
-	}, face)
-	Ui.corner(tile, Theme.radius.large)
-	Ui.stroke(tile, T7.outline.normal, T7.colours.ink).ApplyStrokeMode = Enum.ApplyStrokeMode.Border
-	if d.found then
-		local glow = Ui.slice("cell_bg_radial", {
-			AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.fromScale(1, 1),
-			ImageColor3 = Ui.rgb((Theme.rarity :: any)[rid].glow), ImageTransparency = 0.45, ZIndex = 3,
-		}, tile)
-		if not glow then
-			local disc = Ui.frame({ AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.fromScale(0.8, 0.8), BackgroundColor3 = Ui.rgb((Theme.rarity :: any)[rid].glow), BackgroundTransparency = 0.8, ZIndex = 3 }, tile)
-			Ui.pill(disc)
-		end
-	end
-	local ic = Ui.creatureIcon(tile, cfg.Icons, e.id, d.found, {
-		Size = UDim2.fromScale(0.86, 0.86), Position = UDim2.fromScale(0.5, 0.5), AnchorPoint = Vector2.new(0.5, 0.5), ZIndex = 4,
-	})
-	if ic and not d.found then
-		ic.ImageTransparency = 0.2
-	end
+	-- the creature as the shared rarity block (the grey lock tile with "?" while undiscovered)
+	local tile = Ui.make("Frame", { Name = "Tile", BackgroundTransparency = 1, Position = UDim2.fromOffset(14, 14), Size = UDim2.fromOffset(iconSize, iconSize), ZIndex = 3 }, face)
+	PetCard.block(tile, api, { creatureId = e.id, rarity = rid, name = "", found = d.found, z = 3 })
 
 	-- tier word (rarity gradient) and name beside the icon
 	local textX = 14 + iconSize + 12
 	local textW = W - textX - 12
 	if d.found then
-		local tier = Ui.text({
-			text = if rdef then rdef.displayName else rid, size = Kit.type("heading"), font = "display", colour = C.white, fit = true,
-			align = Enum.TextXAlignment.Left, Size = UDim2.fromOffset(textW, 30), Position = UDim2.fromOffset(textX, 18), ZIndex = 6,
+		-- the tier as a rarity chip: a rarity gradient as text does not read on a white card
+		local tierName: string = if rdef then rdef.displayName else rid
+		local tier = Ui.chip({
+			Name = "Tier", text = tierName, variant = "rarity:" .. rid, width = math.min(textW, math.max(84, #tierName * 11 + 24)),
+			height = T7.pick(T7.component.chip.height, api.form), Position = UDim2.fromOffset(textX, 18), ZIndex = 6,
 		}, face)
-		Ui.textGradient(tier, "rarity:" .. rid)
+		tier.Name = "Tier"
 	end
 	Kit.fit(face, d.title, Kit.type("title"), C.white, Enum.TextXAlignment.Left, UDim2.fromOffset(textW, 34), UDim2.fromOffset(textX, if d.found then 52 else 18)).ZIndex = 6
 	if d.hint then

@@ -397,4 +397,64 @@ t.test("Daily: seven tiles in one row, no scrolling, on every device", function(
 	end
 end)
 
+------------------------------------------------------------------------ ui7/kit2
+t.test("Pets tab chips: Sort always has a place, and nothing is drawn wider than the room there is", function()
+	for _, form in { "phone", "tablet", "desktop" } do
+		for _, room in { 0, 60, 76, 100, 148, 160, 228, 240, 600 } do
+			local chips, sortInGrid = PetsModel.tabChips(room, form, 8)
+			local used, hasSort = 0, false
+			for i, c in chips do
+				used += c.w + (if i > 1 then 8 else 0)
+				hasSort = hasSort or c.id == "sort"
+			end
+			t.ok(used <= room, form .. " " .. room .. ": chips fit (" .. used .. ")")
+			t.eq(sortInGrid, not hasSort, form .. " " .. room .. ": Sort is in the row or floats on the grid")
+			if hasSort then
+				t.eq(chips[1].id, "sort", form .. ": Sort is the first chip in the row")
+			end
+		end
+	end
+	local phone = PetsModel.tabChips(240, "phone", 8)
+	t.eq(#phone, 3); t.ok(phone[1].compact, "phones get the compact Sort chip")
+	local tight = PetsModel.tabChips(130, "phone", 8)
+	t.eq(tight[1].id, "sort"); t.eq(#tight, 1, "130 px: Sort alone (76), the team chip would not fit beside it")
+	local pc = PetsModel.tabChips(400, "desktop", 8)
+	t.eq(pc[1].w, 132); t.eq(pc[2].id, "count")
+end)
+
+t.test("Release confirm: covers the three buttons only, Keep larger than Release, both tappable", function()
+	for _, v in DEVICES do
+		local w, h, sideW, sideH, info = petsFor(v)
+		local lay = PetsModel.panelLayout(w, h, info.form, 8, sideW > 0)
+		local dw, dh = if sideW > 0 then sideW else lay.detail.w, if sideW > 0 then sideH else lay.detail.h
+		local cardH = dh - PetsModel.EDGE
+		local D = PetsModel.detailLayout(dw, cardH, info.minTouch, 6)
+		local C = PetsModel.releaseConfirm(D, info.minTouch, 6)
+		t.ok(inside(C.box, dw, cardH + 0.5), v.name .. ": the confirm stays on the card")
+		for _, b in { D.equip, D.levelUp, D.release } do
+			t.ok(b.x >= C.box.x and b.y >= C.box.y and b.x + b.w <= C.box.x + C.box.w and b.y + b.h <= C.box.y + C.box.h, v.name .. ": every action is covered")
+		end
+		t.ok(C.box.y > D.xp.y + D.xp.h - 0.5 or not D.tall, v.name .. ": the pet and its bar stay visible")
+		for name, r in { text = C.text, keep = C.keep, release = C.release } :: any do
+			t.ok(inside(r, C.box.w, C.box.h), v.name .. ": " .. name .. " inside the confirm")
+		end
+		t.ok(not overlap(C.keep, C.release) and not overlap(C.text, C.keep) and not overlap(C.text, C.release), v.name)
+		t.ok(C.keep.w > C.release.w, v.name .. ": Keep is the larger button")
+		t.ok(C.keep.h * info.scale >= 39.5 and C.release.w * info.scale >= 47.5, v.name .. ": both are tappable")
+		t.ok(C.text.h >= 16, v.name .. ": room for the question (" .. C.text.h .. ")")
+	end
+end)
+
+t.test("no old dark fills are left in the fuse ceremony or the Index panel", function()
+	for _, path in { "src/Client/UI/PetsUi/FuseCeremony.luau", "src/Client/UI/Panels/Index.luau", "src/Client/UI/PetsUi/DetailCard.luau" } do
+		local src = fs.readFile(path)
+		for _, old in { "C%.sunk", "C%.sunkDeep", "C%.panelLight", "C%.cardTop", "C%.panel%f[%W]", "C%.scrim", "Theme%.darken", "Theme%.grad%." } do
+			t.ok(string.find(src, old) == nil, path .. " still uses " .. old)
+		end
+	end
+	local ceremony = fs.readFile("src/Client/UI/PetsUi/FuseCeremony.luau")
+	t.ok(string.find(ceremony, "require%(script%.Parent%.Parent%.Theme%)") == nil, "the ceremony reads Theme7 only")
+	t.ok(string.find(ceremony, "0x%x%x%x%x%x%x") == nil, "no hex literal in the ceremony")
+end)
+
 return t.finish()
