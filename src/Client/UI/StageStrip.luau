@@ -153,6 +153,7 @@ function StageStrip.build(parent: Instance, h: Hooks)
 	Ui.fitLine(label, 10, 16, "bodyBold") -- QA ui7 B5: a long gate line shrinks to the chip, never runs off the screen
 	els.chipFace = chip:FindFirstChild("Face")
 	els.chipIcon = els.chipFace and els.chipFace:FindFirstChild("Icon")
+	els.chipIconKey = "gate"
 	chip.AnchorPoint = Vector2.new(0, 0)
 	chip.ZIndex = 6
 	label.TextColor3 = Ui.rgb(Theme7.colours.ink)
@@ -179,7 +180,10 @@ function StageStrip.applyLayout(info: Layout.Info, rect: Layout.Rect, cardH: num
 	local titleH = if compact then math.floor(cardH * 0.5) else 22
 	els.title.Position = UDim2.fromOffset(textX, if compact then 3 else 5)
 	els.title.Size = UDim2.fromOffset(textW, titleH)
-	els.title:SetAttribute("FitMin", if compact then 9 else 12)
+	-- QA ui7c M1: the compact pill showed "Mushro...". There the name shrinks until it fits whole (no truncation; a
+	-- truncated line also under-reports its width to the fit); the strip keeps its floor
+	els.title:SetAttribute("FitMin", if compact then 6 else 12)
+	els.title.TextTruncate = if compact then Enum.TextTruncate.None else Enum.TextTruncate.AtEnd
 	els.sub.Position = UDim2.fromOffset(textX, 28)
 	els.sub.Size = UDim2.fromOffset(textW, 16)
 	Ui.setFitMax(els.title, if compact then math.floor(titleH * 0.9) elseif info.form == "phone" then 19 else 21)
@@ -234,8 +238,9 @@ function StageStrip.applyLayout(info: Layout.Info, rect: Layout.Rect, cardH: num
 	els.chip.Size = UDim2.fromOffset(chipW, chipH)
 	els.chip.Position = UDim2.fromOffset(chipX, chipY)
 	-- QA ui7b N20: the gate icon is at least 20 pt on screen (it measured 14)
+	els.chipIconSize = math.min(math.ceil(21 / info.scale), chipH - 4)
 	if els.chipIcon then
-		local is = math.min(math.ceil(21 / info.scale), chipH - 4)
+		local is = els.chipIconSize
 		els.chipIcon.Size = UDim2.fromOffset(is, is)
 		local label = els.chipLabel
 		label.Position = UDim2.fromOffset(10 + is + 6, 0)
@@ -331,6 +336,22 @@ function StageStrip.refresh()
 	if flockText then
 		chipText = flockText
 		ready = false
+	end
+	-- QA ui7c m9: the golden flock wears the flock icon, the gate its own
+	local wantIcon = if flockText then "flock" else "gate"
+	if els.chipIconKey ~= wantIcon and els.chipFace then
+		els.chipIconKey = wantIcon
+		local old = els.chipIcon
+		local is: number = els.chipIconSize or 18
+		local icon = Ui.icon(wantIcon, is, nil, els.chipFace)
+		icon.Name = "Icon"
+		icon.AnchorPoint = Vector2.new(0, 0.5)
+		icon.Position = UDim2.new(0, 10, 0.5, 0)
+		icon.ZIndex = 5
+		els.chipIcon = icon
+		if old then
+			old:Destroy()
+		end
 	end
 	if els.chipLabel.Text ~= chipText then
 		els.chipLabel.Text = chipText

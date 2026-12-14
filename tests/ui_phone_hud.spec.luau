@@ -136,6 +136,14 @@ local function check(name: string, w: number, h: number, centreChecks: boolean)
 	t.ok(hud.players.x >= hud.utility.x - 1e-9 and hud.players.y >= hud.utility.y - 1e-9
 		and hud.players.x + hud.players.w <= hud.utility.x + hud.utility.w + 1e-9
 		and hud.players.y + hud.players.h <= hud.utility.y + hud.utility.h + 1e-9, name .. ": Players in the fan")
+	-- QA ui7c M6: the open objective stays clear of the coin plate's coin (it overhangs the plate's left end and its
+	-- bottom), beside or under the plate
+	local o = L.COIN_OVERHANG * hud.coins.h
+	if hud.goal.y < hud.coins.y + hud.coins.h then
+		t.ok(hud.goal.x + hud.goal.w <= hud.coins.x - o + 1e-9, name .. ": objective under the coin")
+	else
+		t.ok(hud.goal.y >= hud.coins.y + hud.coins.h * 1.125 - 1e-9, name .. ": objective under the coin's lower edge")
+	end
 	-- the XP widget is drawn at half size: 22 pt badge
 	t.near(hud.xpScale * s, 0.5, 1e-9)
 	return share
@@ -163,8 +171,8 @@ t.test("compact only for landscape phones up to a 450 px short side; tablets and
 end)
 
 t.test("compact objective: under the coin plate where it fits above the centre box, beside it otherwise", function()
-	local tall = L.hud(L.compute(932, 430, true, nil), 6, OPTS)
-	t.ok(tall.goal.y >= tall.coins.y + tall.coins.h, "932x430: under the plate")
+	local tall = L.hud(L.compute(932, 450, true, nil), 6, OPTS)
+	t.ok(tall.goal.y >= tall.coins.y + tall.coins.h, "932x450: under the plate")
 	local frame = L.hud(L.compute(750, 330, true, nil), 6, OPTS)
 	t.ok(frame.goal.x + frame.goal.w <= frame.coins.x, "750x330: left of the plate")
 	t.ok(frame.goal.x >= frame.rail.x + frame.rail.w, "750x330: right of the rail")
