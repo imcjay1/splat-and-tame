@@ -128,7 +128,8 @@ def cliff_field(L: int, H: int, seed: int, var: str) -> tuple[np.ndarray, np.nda
         h = int(rng.integers(max(3, int(4 * sc)), max(5, int(10 * sc)) + 1))
         bounds.append((max(0, y - h), y))
         y -= h
-    P = CLIFF_P
+    # pass 6: the waved bands (H24 and up) cost faces; those faces hold their outline in coarser runs to pay for them
+    P = dict(CLIFF_P, run=4, wob_run=12) if H >= 24 else CLIFF_P
     wob = hold(np.round((field(L, 1, 9.0, 1.0, seed + 11, 1)[:, 0] - 0.5) * 3).astype(int), P["wob_run"])
     prof = {"A": (-1, 0, 1), "B": (-2, -1, 0, 1, 2), "C": (-2, -1, 0, 1)}[var]
     prev = 0
@@ -220,6 +221,31 @@ def _band_role(dep):
 # so painting is coarse and geometry-aligned: grade bands snap to the piece's strata step, moss runs in column blocks,
 # no speckle, cracks or streaks. SHARED = False brings back the per-piece painting for unique textures.
 SHARED = True
+
+
+def band_wave(L: int, seed: int, step: int, amp: int = 2, run=(8, 16), pin: int = 4, breaks=None) -> np.ndarray:
+    """In-piece waviness of the strata (pass 6): the band edges step up or down by 1 to `amp` strata steps in runs of
+    8 to 16 studs (cut short at `breaks` edges: outcrops), with 0 over the first and last `pin` studs, so a piece meets its neighbours on the same level and
+    the joints stay straight while everything between wanders."""
+    rng = np.random.default_rng(seed + 6060)
+    out = np.zeros(L)
+    if L < 32:  # narrow fillers and corner arcs stay flat (their joints are close; the waves cost faces for little)
+        return out
+    a, prev = pin, 0
+    edges = set()
+    if breaks is not None:  # outcrops: a run starts at each edge of a buttress or ledge, so the band breaks there
+        b = np.asarray(breaks, bool)
+        edges = {i for i in range(1, L) if b[i] != b[i - 1]}
+    while a < L - pin:
+        n = int(rng.integers(run[0], run[1] + 1))
+        nxt = [e for e in edges if a + 4 <= e < a + n]
+        if nxt:
+            n = min(nxt) - a
+        choices = [v for v in range(-amp, amp + 1) if v != prev]
+        prev = int(rng.choice(choices))
+        out[a:min(a + n, L - pin)] = prev * step
+        a += n
+    return out
 
 
 def band_levels(ctx, L: int, sl: np.ndarray) -> np.ndarray:
@@ -498,7 +524,10 @@ def build_rim_cliff(g: VoxelGrid, ctx, kind: str):
     led = np.transpose(ledge2[si], (0, 2, 1)) & (n[:, None, :] > 0)
     deep = np.transpose((F[si] <= -2), (0, 2, 1)) & (n[:, None, :] > -4)
     wide = np.transpose((F[si] >= 4), (0, 2, 1))  # ledges 4 studs or more proud: the only ones that spill turf
-    wander = face_wander(L, ctx.seed, quant=CLIFF_P["yrun"])[si] + band_levels(ctx, L, si)
+    # pass 6: bands wave inside the piece, and step once more where a buttress or outcrop juts (breaks the line there)
+    jut = F.max(axis=1) >= 3
+    wave = band_wave(L, ctx.seed, CLIFF_P["yrun"], run=(12, 16), breaks=jut) if H >= 24 else np.zeros(L)
+    wander = face_wander(L, ctx.seed, quant=CLIFF_P["yrun"])[si] + band_levels(ctx, L, si) + wave[si]
     paint_rock(g, H, ctx.seed, ledge_cells=led, spill={"A": 3, "B": 4, "C": 2}[var], crack_n=2 + W // 16, deep=deep,
                depth0=0.0, moss_top=6, snap=CLIFF_P["yrun"], wander=wander, ledge_wide=wide)
     # the top band: soil under the turf, a grass edge where no lip covers it

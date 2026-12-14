@@ -1020,22 +1020,6 @@
    "p": [
     -32.0,
     -3.95,
-    66.0
-   ],
-   "yaw": 0,
-   "solid": false,
-   "class": "border",
-   "nudge": [
-    0.0,
-    0.05,
-    0.0
-   ]
-  },
-  {
-   "kit": "T_Rock_Cliff_64_H32_C",
-   "p": [
-    -32.0,
-    44.0,
     66.05
    ],
    "yaw": 0,
@@ -1043,9 +1027,20 @@
    "class": "border",
    "nudge": [
     0.0,
-    0.0,
+    0.05,
     0.05
    ]
+  },
+  {
+   "kit": "T_Rock_Cliff_64_H32_C",
+   "p": [
+    -32.0,
+    44.0,
+    66.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "border"
   },
   {
    "kit": "T_Rock_Cliff_64_H8_C",
@@ -1331,13 +1326,18 @@
   {
    "kit": "T_Rock_Lip_8_C",
    "p": [
-    65.0,
+    65.05,
     0.0,
     60.0
    ],
    "yaw": 90,
    "solid": false,
-   "class": "border"
+   "class": "border",
+   "nudge": [
+    0.05,
+    0.0,
+    0.0
+   ]
   },
   {
    "kit": "T_Ramp_Stairs_H5_A",

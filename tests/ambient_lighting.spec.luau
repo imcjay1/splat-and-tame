@@ -309,8 +309,14 @@ t.test("cloud bank: clouds scatter, wrap round the camera and fade out before th
 	for li, l in cb.layers do
 		n += l.count
 		t.ok(l.y <= -300 and l.y >= -600, "layer " .. li .. " between y -300 and -600")
+		-- the tallest voxel cloud (a large kit cloud is 12 studs tall, centred on the layer) stays under every island
+		local top = l.y + 6 * l.scale[2]
 		for _, isl in Islands do
-			t.ok(l.y < isl.bounds.min.y, "layer " .. li .. " under " .. isl.id)
+			t.ok(top < isl.bounds.min.y, "layer " .. li .. " clouds under " .. isl.id)
+		end
+		t.ok(l.scale[1] > 0 and l.scale[1] <= l.scale[2], "layer " .. li .. " scale range")
+		if li > 1 then
+			t.ok(l.y < cb.layers[li - 1].y and l.scale[2] >= cb.layers[li - 1].scale[2], "deeper layers lie lower and bigger")
 		end
 		t.ok(l.fadeStart > 0 and l.fadeStart < 1)
 		local seen = {}
@@ -323,7 +329,7 @@ t.test("cloud bank: clouds scatter, wrap round the camera and fade out before th
 			table.insert(seen, { x, z })
 		end
 	end
-	t.ok(n <= 40, "cheap: at most 40 billboards")
+	t.ok(n <= 24, "cheap: at most 24 voxel clouds")
 	local low = 0
 	for li = 1, cb.lowEffectsLayers do
 		low += cb.layers[li].count
@@ -346,6 +352,48 @@ t.test("cloud bank: clouds scatter, wrap round the camera and fade out before th
 		t.ok(v >= prev - 1e-9, "fades monotonically")
 		prev = v
 	end
+end)
+
+t.test("voxel clouds (render6): 3-4 kit cloud variants, a fixed varied look per cloud, a soft fog plane", function()
+	local cb = Cfg.cloudBank
+	t.ok(#cb.variants >= 3 and #cb.variants <= 4, "3 or 4 variants (review item 6)")
+	for _, id in cb.variants do
+		t.ok(string.sub(id, 1, 8) == "K_Cloud_", id .. " is a kit cloud")
+	end
+	t.ok(cb.big >= 1 and cb.big <= #cb.variants)
+	t.ok(type(cb.folder) == "string" and type(cb.clientFolder) == "string" and cb.folder ~= cb.clientFolder)
+	for li, l in cb.layers do
+		local used, scales, yaws = {}, {}, {}
+		for i = 1, l.count do
+			local v, sc, yaw = LM.cloudLook(li, i, #cb.variants, cb.big, l.bigOnly, l.scale[1], l.scale[2])
+			t.ok(v >= 1 and v <= (if l.bigOnly then cb.big else #cb.variants), "variant in the layer's pool")
+			t.ok(sc >= l.scale[1] and sc <= l.scale[2], "scale in range")
+			t.ok(yaw >= 0 and yaw < 360, "yaw in degrees")
+			local v2, sc2, yaw2 = LM.cloudLook(li, i, #cb.variants, cb.big, l.bigOnly, l.scale[1], l.scale[2])
+			t.ok(v == v2 and sc == sc2 and yaw == yaw2, "fixed per cloud")
+			used[v] = true
+			scales[math.floor(sc)] = true
+			yaws[math.floor(yaw / 45)] = true
+		end
+		local nv, ns, ny = 0, 0, 0
+		for _ in used do
+			nv += 1
+		end
+		for _ in scales do
+			ns += 1
+		end
+		for _ in yaws do
+			ny += 1
+		end
+		t.ok(nv >= 2, "layer " .. li .. " mixes variants")
+		t.ok(ns >= 2 and ny >= 3, "layer " .. li .. " mixes scales and turns")
+	end
+	local fc = cb.fog
+	t.ok(fc and fc.enabled, "a soft fog plane")
+	t.ok(fc.size <= 2048, "a legal part size")
+	t.ok(fc.transparency > 0 and fc.transparency < 1)
+	t.ok(fc.y < cb.layers[1].y and fc.y > cb.layers[#cb.layers].y, "between the near and deep layers")
+	t.ok(fc.y > Cfg.cloudSea.y, "over the cloud sea")
 end)
 
 ---------------------------------------------------------------- where am I

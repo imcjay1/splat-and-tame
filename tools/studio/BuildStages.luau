@@ -25,6 +25,7 @@
 --   B.buildHub() / B.clearHub()      -- plaza, portals, egg shop, leaderboard, fountain and the 8 plots
 --   B.swapPlaceholders()             -- after uploads: real meshes for every KitPlaceholder box
 --   B.migrateFarLod()                -- move any old Workspace.Islands.<I>.FarLod into ReplicatedStorage.WorldLod
+--   B.buildSkyClouds()               -- ReplicatedStorage.SkyClouds: the voxel cloud templates for the sky under the islands
 --   B.clearStage("Meadow_07") / B.clearIsland("Meadow")
 --   B.setStreaming()                 -- Workspace streaming per World.Streaming and world_spec 3.4
 --
@@ -1034,6 +1035,59 @@ function BuildStages.buildFarLod(islandId: string, force: boolean?): (Model?, an
 	return m, stats
 end
 
+-- ReplicatedStorage.SkyClouds (render6, 14 Dec 2026): one template MeshPart per voxel cloud variant in
+-- Config.Lighting.cloudBank (kit clouds K_Cloud_*), for the client's cloud bank under the islands (IslandLighting
+-- clones them into Workspace.ClientSkyClouds). RenderFidelity Performance (it cannot be set at run time), no
+-- collision, no shadow. Replaces only a folder this tool built.
+function BuildStages.buildSkyClouds(force: boolean?): (Folder?, any)
+	local stats = { clouds = {}, placeholder = {}, warnings = {} }
+	local shared = ReplicatedStorage:FindFirstChild("Shared")
+	local config = shared and shared:FindFirstChild("Config")
+	local ok, lighting = pcall(requireIf, config and config:FindFirstChild("Lighting"))
+	local cb = ok and lighting and lighting.cloudBank
+	if not cb or not cb.variants then
+		table.insert(stats.warnings, "Config.Lighting.cloudBank.variants missing")
+		return nil, stats
+	end
+	local name = cb.folder or "SkyClouds"
+	if not replaceable(ReplicatedStorage, name, force) then
+		return nil, stats
+	end
+	local folder = newFolder(name, ReplicatedStorage)
+	for _, kitId in cb.variants do
+		if not asset(kitId) then
+			table.insert(stats.warnings, kitId .. " not in the manifest")
+			continue
+		end
+		local m = Instance.new("Model")
+		local placeholder = adoptParts(kitId, cb.palette, CFrame.new(), m)
+		local part: BasePart? = nil
+		for _, c in m:GetChildren() do
+			if c:IsA("BasePart") and not part then
+				part = c
+			end
+		end
+		if part then
+			part.Name = kitId
+			part.Anchored = true
+			part.CanCollide, part.CanQuery, part.CanTouch, part.CastShadow = false, false, false, false
+			if part:IsA("MeshPart") then
+				pcall(function()
+					(part :: MeshPart).RenderFidelity = Enum.RenderFidelity.Performance
+				end)
+			end
+			part.CFrame = CFrame.new()
+			part.Parent = folder
+			table.insert(stats.clouds, kitId)
+			if placeholder then
+				table.insert(stats.placeholder, kitId)
+			end
+		end
+		m:Destroy()
+	end
+	return folder, stats
+end
+
 -- ---------------------------------------------------------------- hub and plots
 
 local function PP(): any
@@ -1418,6 +1472,8 @@ function BuildStages.buildAll(): { any }
 			table.insert(all, st)
 		end
 	end
+	local _, sky = BuildStages.buildSkyClouds()
+	table.insert(all, sky)
 	return all
 end
 
