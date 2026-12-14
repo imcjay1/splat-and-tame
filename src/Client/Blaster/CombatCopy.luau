@@ -7,4 +7,9 @@ local Copy = require(script.Parent.Parent.UI.Copy)
 return {
 	dodged = Copy.combat.dodged,
 	crit = Copy.combat.crit,
+	newSpecies = Copy.combat.newSpecies,
+	comboStep = Copy.combat.comboStep,
+	comboLabel = Copy.combat.comboLabel,
+	comboCoins = Copy.combat.comboCoins,
+	render = Copy.render,
 }
