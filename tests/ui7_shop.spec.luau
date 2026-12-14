@@ -160,10 +160,74 @@ t.test("QA ui7 M6: the rebirth hold button is above the fold", function()
 		end
 	end
 	local big = Fit.fit(PanelModels.rebirthLayout(500, 48, true), 500, 48, 10, 6, true)
-	t.ok(big.perkInfo and big.cost > 0, "room to spare keeps the perk line and the cost")
+	t.ok(big.perkInfo and big.bar >= Fit.BAR, "room to spare keeps the perk line and the full labelled bar")
 	local src = fs.readFile("src/Client/UI/Panels/Rebirth.luau")
-	-- decision rows come first (hero 1, perks 2, cost 3, bar 4, button 5), reading rows after
+	-- decision rows come first (hero 1, perks 2, bar 4, button 5), reading rows after
 	t.ok(string.find(src, "Kit.row(content, r.button, 5)", 1, true) ~= nil and string.find(src, "Kit.row(content, r.lists, 6)", 1, true) ~= nil)
+end)
+
+t.test("QA ui7 N12: rebirth perks are tiles with icons, picked in blue; the bar is filled and labelled; keep/reset are icon lists", function()
+	local PanelModels = require("../src/Client/UI/PanelModels") :: any
+	local Fit = require("../src/Client/UI/RebirthFit")
+	local src = fs.readFile("src/Client/UI/Panels/Rebirth.luau")
+	t.ok(string.find(src, 'if on then "gold"', 1, true) == nil, "the picked perk is not gold (gold is money)")
+	t.ok(string.find(src, "T.accent.blue", 1, true) ~= nil and string.find(src, "SelectRing", 1, true) ~= nil, "blue selection ring")
+	for _, k in { "stat_coins", "stat_luck", "stat_paint", "pen", "pets", "index", "map", "coin", "upgrade" } do
+		t.ok(string.find(src, '"' .. k .. '"', 1, true) ~= nil, "icon " .. k)
+		t.ok(string.find(Icons7.get(k), "^rbxassetid://%d+$") ~= nil, k .. " is uploaded ui7 art")
+	end
+	t.ok(string.find(src, "rebirthProgress", 1, true) ~= nil and string.find(src, "UIGradient", 1, true) ~= nil, "labelled, filled bar")
+	t.ok(string.find(src, "TIGHT", 1, true) == nil, "no keep/reset sentence")
+	local copy = require("../src/Client/UI/Copy") :: any
+	t.eq(#copy.panels.rebirthKeepShort, 4)
+	t.eq(#copy.panels.rebirthLoseShort, 2)
+	-- the tiles, their ring and the line under them fit their row on every screen
+	for _, avail in { 230, 300, 500 } do
+		local f = Fit.fit(PanelModels.rebirthLayout(avail, 48, true), avail, 48, 10, 6, true)
+		t.ok(f.chip >= 48, "tiles keep the touch size")
+		t.ok(Fit.tileY() >= Fit.RING, "room for the ring above the tiles")
+		t.ok(Fit.perkLineY(f, 6) >= Fit.tileY() + f.chip + 6 + Fit.RING, "line under the ring")
+		t.ok(f.bar >= 20, "the bar still holds its label")
+	end
+end)
+
+t.test("QA ui7 m5 / m4: every pod and egg has its own art; every island tab has its own icon", function()
+	local Eggs = require("../src/Shared/Config/Eggs") :: any
+	local seen: { [string]: string } = {}
+	local function check(id: string)
+		local k = ShopModel.eggArt(id, Icons7)
+		t.ok(k ~= "shop_egg", id .. " has its own art")
+		t.ok(seen[k] == nil, id .. " art not shared with " .. tostring(seen[k]))
+		seen[k] = id
+		t.ok(string.find(Icons7.get(k), "^rbxassetid://%d+$") ~= nil, k .. " uploaded")
+	end
+	for _, e in Eggs.Eggs or Eggs.eggs or {} do
+		check(e.id)
+	end
+	for _, e in Eggs.StageEggs or Eggs.stageEggs or {} do
+		check(e.id)
+	end
+	t.ok(next(seen) ~= nil, "eggs found")
+	t.eq(ShopModel.eggArt("NoSuchEgg", Icons7), "shop_egg", "fallback")
+	t.eq(ShopModel.eggArt("MeadowPod"), "shop_egg", "no Icons7: the generic egg")
+	local Islands = require("../src/Shared/Config/Islands") :: any
+	local icons: { [string]: boolean } = {}
+	for _, isl in Islands.list or Islands.Islands or Islands do
+		if type(isl) == "table" and isl.id and isl.id ~= "Home" then
+			local k = ShopModel.islandIcon(isl.id, Icons7)
+			t.ok(k ~= "island" and not icons[k], isl.id .. " has its own icon")
+			icons[k] = true
+		end
+	end
+	t.ok(icons.island_meadow and icons.island_candy and icons.island_crystal and icons.island_storm, "four islands")
+	local map = fs.readFile("src/Client/UI/Panels/Map.luau")
+	local index = fs.readFile("src/Client/UI/Panels/Index.luau")
+	t.ok(string.find(map, 'Icons7.key("island", isl.id', 1, true) ~= nil, "map tabs per island")
+	t.ok(string.find(index, 'Icons7.key("island", t.id', 1, true) ~= nil, "index tabs per island")
+	for _, f in { "Eggs", "Shop", "Pets" } do
+		t.ok(string.find(fs.readFile("src/Client/UI/Panels/" .. f .. ".luau"), "ShopModel.eggs(podRows, ", 1, true) ~= nil, f .. " passes Icons7")
+	end
+	t.ok(string.find(fs.readFile("src/Client/UI/Panels/StageEgg.luau"), "ShopModel.eggArt(egg.id", 1, true) ~= nil, "stage egg art")
 end)
 
 return t.finish()

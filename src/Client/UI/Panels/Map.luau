@@ -59,7 +59,7 @@ return {
 	tabs = function(api: any): { any }
 		local labels = {}
 		for _, isl in islands(api) do
-			table.insert(labels, { label = isl.displayName, icon = "island" })
+			table.insert(labels, { label = isl.displayName, icon = Blocks7.Icons7.key("island", isl.id, "island") }) -- QA ui7 m4: an icon per island
 		end
 		return labels
 	end,
@@ -78,7 +78,7 @@ return {
 			if StageActions.travel("Home") then
 				api.close()
 			end
-		end, { variant = "neutral", width = half, height = api.minTouch, icon = "island", Position = UDim2.fromOffset(0, 0), size = Kit.type("heading") })
+		end, { variant = "neutral", width = half, height = api.minTouch, icon = "island_hub", Position = UDim2.fromOffset(0, 0), size = Kit.type("heading") })
 		Kit.action(top, api, Copy.buttons.continue, true, function()
 			if StageActions.continue() then
 				api.close()
@@ -98,7 +98,7 @@ return {
 			Size = UDim2.new(1, 0, 0, headH), LayoutOrder = 2, ZIndex = 3, Name = "IslandTile",
 		})
 		local onTile = if locked or islT.label ~= "ink" then T.colours.white else INK
-		Blocks7.art(head, if locked then "lock" else "island", headH - 12, { Position = UDim2.new(0, 8 + (headH - 12) / 2, 1, -6), ZIndex = 5 })
+		Blocks7.art(head, if locked then "lock" else Blocks7.Icons7.key("island", isl.id, "island"), headH - 12, { Position = UDim2.new(0, 8 + (headH - 12) / 2, 1, -6), ZIndex = 5 })
 		Blocks7.text(head, { text = isl.displayName, token = "heading", form = api.form, colour = onTile, onColour = onTile ~= INK, align = Enum.TextXAlignment.Left,
 			Size = UDim2.new(0.55, -headH, 0, 30), Position = UDim2.fromOffset(headH + 4, 8), ZIndex = 5, fit = true })
 		Blocks7.chip(head, { text = if locked and first then Copy.render(P.mapLockedGate, { stage = first.displayName }) else Copy.render(P.mapStages, { n = open }),

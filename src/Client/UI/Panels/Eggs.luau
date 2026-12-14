@@ -33,7 +33,7 @@ return {
 		local form = api.form
 		local shop = api.eggShop()
 		local podRows = PodBuy.rows(api)
-		local rows = ShopModel.capRibbons(ShopModel.eggs(podRows))
+		local rows = ShopModel.capRibbons(ShopModel.eggs(podRows, Blocks7.Icons7))
 		local pods: { [number]: any } = {}
 		for i, p in podRows do
 			pods[i] = p

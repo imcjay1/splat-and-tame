@@ -1,6 +1,7 @@
 --!strict
--- Rebirth: before and after hero, what you keep and what resets, cost and progress, and a hold-to-confirm button
--- (1.2 s, PanelModels.holdProgress). Row heights come from PanelModels.rebirthLayout.
+-- Rebirth: before and after hero, the perk tiles, a labelled coins bar, a hold-to-confirm button (1.2 s,
+-- PanelModels.holdProgress), then what you keep and what resets as two icon lists. Row heights come from
+-- PanelModels.rebirthLayout fitted by RebirthFit.
 local UserInputService = game:GetService("UserInputService")
 
 local Copy = require(script.Parent.Parent.Copy)
@@ -22,10 +23,8 @@ local T = Theme7
 local INK, INK_SOFT = T.colours.ink, T.colours.inkSoft
 
 -- What the server really does (Engine.rebirth, 12 Dec): coins and upgrade levels reset, except the upgrades in
--- Economy.rebirth.keepUpgrades (Pen Space); stages, creatures, pets and the Index stay. The words live in Copy.
-local KEEP = Copy.panels.rebirthKeep
-local LOSE = Copy.panels.rebirthLose
-local TIGHT = Copy.panels.rebirthTight
+-- Economy.rebirth.keepUpgrades (Pen Space); stages, creatures, pets and the Index stay. The words live in Copy
+-- (rebirthKeepShort / rebirthLoseShort under the icons; rebirthKeep / rebirthLose are the long forms).
 
 -- The perk the player tapped; kept between renders (a coin tick rebuilds the panel). Reset when the panel opens fresh.
 local picked: string? = nil
@@ -35,26 +34,76 @@ local function perkEffect(row: PanelModels.PerkRow, amountOf: number): string
 	return Copy.render((Copy.panels :: any).rebirthPerkEffect[row.id] or "+{amount}", { amount = amount })
 end
 
--- The perk picker: one chip per perk (gold when it is the one the next rebirth levels, disabled when maxed) and a
--- line under them for the picked perk: its level and what the next level adds.
+-- 3D icon per perk (assets/ui7/icons): what each perk grows.
+local PERK_ICON = { Income = "stat_coins", Luck = "stat_luck", Paint = "stat_paint", Pen = "pen" } :: { [string]: string }
+
+-- One perk tile (QA ui7 N12: Paintbox tiles with icons, not form buttons). Picked: white face inside a 4 px blue ring
+-- with a white gap and a blue check badge (brand book 2.3: blue is selection, gold is money). Maxed: grey, no tap.
+local function perkTile(row: Instance, api: any, p: PanelModels.PerkRow, on: boolean, x: number, w: number, h: number)
+	local y = RebirthFit.tileY()
+	if on then
+		-- the halo's white fill shows as a 2 px gap outside the tile's ink outline; its 4 px blue stroke is drawn outside it
+		local gap = T.outline.normal + 2
+		local stroke = RebirthFit.RING - gap
+		local halo = Ui.make("Frame", { Name = "SelectRing", BackgroundColor3 = Ui.rgb(T.colours.white), BorderSizePixel = 0,
+			Position = UDim2.fromOffset(x - gap, y - gap), Size = UDim2.fromOffset(w + gap * 2, h + T.component.button.edge + gap * 2), ZIndex = 2 }, row)
+		Ui.corner(halo, T.radius.button + gap)
+		Ui.make("UIStroke", { Color = Ui.rgb(T.accent.blue.base), Thickness = stroke, ApplyStrokeMode = Enum.ApplyStrokeMode.Border }, halo)
+	end
+	local holder, face = Blocks7.block(row, {
+		ramp = if p.maxed then "grey" else "paper", radius = T.radius.button, outline = T.outline.normal,
+		edge = T.component.button.edge, edgeColour = if on then T.accent.blue.edge else nil, className = "TextButton",
+		Size = UDim2.fromOffset(w, h + T.component.button.edge), Position = UDim2.fromOffset(x, y), ZIndex = 3, Name = "Perk_" .. p.id,
+	})
+	local iconS = math.floor(math.min(h * 0.55, w * 0.42))
+	local ic = Blocks7.icon(PERK_ICON[p.id] or "rebirth", iconS, face)
+	ic.AnchorPoint = Vector2.new(0.5, 0)
+	ic.Position = UDim2.new(0.5, 0, 0, 3)
+	ic.ZIndex = 5
+	if p.maxed and ic:IsA("ImageLabel") then
+		ic.ImageTransparency = 0.35
+	end
+	local name = (Copy.panels :: any).rebirthPerkNames[p.id] or p.id
+	Blocks7.text(face, { text = if p.maxed then Copy.panels.rebirthPerkMaxed else name, token = "label", form = api.form,
+		colour = if p.maxed then T.colours.white elseif on then T.accent.blue.onLight else INK, onColour = p.maxed,
+		Size = UDim2.new(1, -8, 0, h - iconS - 6), Position = UDim2.fromOffset(4, iconS + 3), ZIndex = 5, fit = true })
+	if on then
+		local badge = Blocks7.icon("check", 22, holder)
+		badge.AnchorPoint = Vector2.new(0.5, 0.5)
+		badge.Position = UDim2.new(1, -4, 0, 4)
+		badge.ZIndex = 8
+	end
+	local btn = face :: any
+	if not p.maxed then
+		Blocks7.pressable(btn, face)
+		btn.Activated:Connect(function()
+			if picked ~= p.id then
+				picked = p.id
+				api.audio.play("uiClick", 0.6)
+				api.refresh()
+			end
+		end)
+	else
+		btn.Active = false
+		btn.AutoButtonColor = false
+	end
+end
+
+-- The perk picker: one tile per perk and a line under them for the picked perk: its level and what the next adds.
 local function perkRow(content: Instance, api: any, rows: { PanelModels.PerkRow }, chosen: string?, r: RebirthFit.Fit, order: number): GuiObject
 	local row = Kit.row(content, r.perks, order)
 	if #rows == 0 then
 		return row
 	end
-	local W = api.contentW
-	local gap = 6
+	local ring = RebirthFit.RING
+	local W = api.contentW - ring * 2
+	local gap = 4 + ring
 	local cw = math.floor((W - gap * (#rows - 1)) / #rows)
-	local chipH = r.chip
 	for i, p in rows do
-		local on = p.id == chosen
-		Kit.action(row, api, (Copy.panels :: any).rebirthPerkNames[p.id] or p.id, not p.maxed, function()
-			picked = p.id
-			api.refresh()
-		end, {
-			variant = if on then "gold" elseif p.maxed then "disabled" else "buttonAlt", width = cw, height = chipH,
-			Position = UDim2.fromOffset((i - 1) * (cw + gap), 0), size = Kit.type("label"), quiet = false,
-		})
+		perkTile(row, api, p, p.id == chosen, ring + (i - 1) * (cw + gap), cw, r.chip)
+	end
+	if not r.perkInfo then
+		return row
 	end
 	local info: string
 	local sel: PanelModels.PerkRow? = nil
@@ -64,17 +113,37 @@ local function perkRow(content: Instance, api: any, rows: { PanelModels.PerkRow 
 		end
 	end
 	if sel then
-		info = Copy.render(Copy.panels.rebirthPerkLevel, { level = sel.level, max = sel.maxLevel }) .. ". " .. Copy.render(Copy.panels.rebirthPerkNext, { effect = perkEffect(sel, sel.next) })
+		info = ((Copy.panels :: any).rebirthPerkNames[sel.id] or sel.id) .. ": " .. Copy.render(Copy.panels.rebirthPerkLevel, { level = sel.level, max = sel.maxLevel })
+			.. ". " .. Copy.render(Copy.panels.rebirthPerkNext, { effect = perkEffect(sel, sel.next) })
 	else
 		info = Copy.panels.rebirthAllMaxed
 	end
-	-- under the buttons' faces AND their block edge (QA ui7 M6: it overlapped the buttons); dropped when there is no room
-	if not r.perkInfo then
-		return row
-	end
-	Blocks7.text(row, { text = info, token = "label", form = api.form, colour = INK_SOFT, Size = UDim2.new(1, 0, 0, 20),
+	-- under the tiles' faces, their block edge AND the selection ring (QA ui7 M6: it overlapped the buttons)
+	Blocks7.text(row, { text = info, token = "label", form = api.form, colour = INK_SOFT, Size = UDim2.new(1, 0, 0, RebirthFit.LINE),
 		Position = UDim2.fromOffset(0, RebirthFit.perkLineY(r, T.component.button.edge)), fit = true })
 	return row
+end
+
+-- The coins progress bar (QA ui7 N12: a visible fill and a label): a sunk track, a teal fill (green once you can
+-- afford it) that never shrinks below a sliver, the coin icon and "have / cost" on the bar itself.
+local function progressBar(parent: Instance, api: any, v: any, coins: number, h: number)
+	local track = Blocks7.well(parent, { Size = UDim2.new(1, -8, 0, h), Position = UDim2.fromOffset(4, 0), ZIndex = 3, Name = "Progress", radius = 999 })
+	local ratio = math.clamp(v.ratio or 0, 0, 1)
+	local ramp = if v.canAfford then T.accent.green else T.accent.teal
+	local fill = Ui.make("Frame", { Name = "Fill", BorderSizePixel = 0, BackgroundColor3 = Color3.new(1, 1, 1), ZIndex = 4,
+		Size = UDim2.new(ratio, 0, 1, 0) }, track)
+	Ui.make("UISizeConstraint", { MinSize = Vector2.new(if ratio > 0 then h else 0, 0) }, fill)
+	Ui.corner(fill, 999)
+	Ui.make("UIGradient", { Rotation = 90, Color = ColorSequence.new(Ui.rgb(ramp.top), Ui.rgb(ramp.bottom)) }, fill)
+	Ui.make("UIStroke", { Color = Ui.rgb(ramp.edge), Thickness = 2, ApplyStrokeMode = Enum.ApplyStrokeMode.Border }, fill)
+	local coin = Blocks7.icon("coin", h + 6, track)
+	coin.AnchorPoint = Vector2.new(0.5, 0.5)
+	coin.Position = UDim2.new(0, 4, 0.5, 0)
+	coin.ZIndex = 6
+	local text = if v.canAfford then Copy.panels.rebirthReady .. "  " .. Copy.render(Copy.panels.rebirthProgress, { have = Format.coins(coins), cost = Format.coins(v.cost) })
+		else Copy.render(Copy.panels.rebirthProgress, { have = Format.coins(coins), cost = Format.coins(v.cost) })
+	Blocks7.text(track, { text = text, size = math.max(12, math.min(T.type("body", api.form), h - 6)), colour = INK,
+		Size = UDim2.new(1, -(h + 12), 1, 0), Position = UDim2.fromOffset(h + 4, 0), ZIndex = 6, fit = true })
 end
 
 -- Now (paper block) and after rebirth (teal block): a now-to-next pair, brand book 5 (Rebirth is teal).
@@ -90,20 +159,50 @@ local function heroCard(parent: Instance, x: number, w: number, h: number, title
 	return holder
 end
 
-local function listColumn(parent: Instance, x: number, w: number, h: number, title: string, items: { string }, good: boolean, compact: boolean)
-	local col = Ui.make("Frame", { Name = if good then "Keep" else "Lose", BackgroundTransparency = 1, Position = UDim2.fromOffset(x, 0), Size = UDim2.fromOffset(w, h) }, parent)
+-- Keep and reset as two icon lists (QA ui7 N12, not a sentence): each a paper card with a green check or red cross
+-- title, then one 3D icon per item with a short caption under it (icons only on the smallest phones).
+local KEEP_ICONS = { "pets", "index", "map", "pen" }
+local LOSE_ICONS = { "coin", "upgrade" }
+
+local function iconList(parent: Instance, api: any, x: number, w: number, h: number, good: boolean, tier: string)
+	local holder, face = Blocks7.block(parent, {
+		ramp = "paper", radius = T.radius.card, outline = T.outline.normal, edge = 4, bevel = false,
+		Size = UDim2.fromOffset(w, h), Position = UDim2.fromOffset(x, 0), ZIndex = 3, Name = if good then "Keep" else "Lose",
+	})
 	local colour = if good then T.accent.green.onLight else T.accent.red.onLight
-	local titleH = if compact then 20 else 24
-	Blocks7.text(col, { text = title, token = if compact then "body" else "heading", colour = colour, align = Enum.TextXAlignment.Left,
-		Size = UDim2.new(1, 0, 0, titleH), ZIndex = 4, fit = true })
-	local rowH = math.floor((h - titleH) / #items)
-	for i, text in items do
-		local y = titleH + (i - 1) * rowH
-		local ic = Blocks7.icon(if good then "check" else "close", math.min(18, rowH - 2), col)
-		ic.Position = UDim2.fromOffset(0, y + math.floor((rowH - math.min(16, rowH - 2)) / 2))
-		Blocks7.text(col, { text = text, size = math.max(12, math.min(T.type("body"), rowH - 2)), colour = INK, align = Enum.TextXAlignment.Left,
-			Size = UDim2.new(1, -22, 0, rowH), Position = UDim2.fromOffset(22, y), ZIndex = 4, fit = true })
+	local icons = if good then KEEP_ICONS else LOSE_ICONS
+	local words: { string } = if good then (Copy.panels :: any).rebirthKeepShort else (Copy.panels :: any).rebirthLoseShort
+	local title = if good then Copy.panels.rebirthKeepTitle else Copy.panels.rebirthLoseTitle
+	local faceH = h - 4
+	local tight = tier == "tight"
+	-- title: a check or cross and the word, across the top (to the left on the tight row)
+	local titleW = if tight then math.min(96, math.floor(w * 0.4)) else w - 12
+	local titleH = if tight then faceH else (if tier == "compact" then 20 else 24)
+	local mark = Blocks7.icon(if good then "check" else "close", math.min(20, titleH - 2), face)
+	mark.AnchorPoint = Vector2.new(0, 0.5)
+	mark.Position = UDim2.fromOffset(6, if tight then math.floor(faceH / 2) else math.floor(titleH / 2) + 2)
+	mark.ZIndex = 5
+	Blocks7.text(face, { text = title, token = if tier == "full" then "heading" else "body", form = api.form, colour = colour, align = Enum.TextXAlignment.Left,
+		Size = UDim2.fromOffset(titleW - 28, titleH), Position = UDim2.fromOffset(30, if tight then 0 else 2), ZIndex = 5, fit = true })
+	-- the items: equal slots across the rest of the card
+	local x0 = if tight then titleW else 4
+	local y0 = if tight then 0 else titleH + 2
+	local slotW = math.floor((w - x0 - 4) / #icons)
+	local slotH = faceH - y0
+	local capH = if tight then 0 else math.max(14, math.min(18, math.floor(slotH * 0.32)))
+	local iconS = math.max(16, math.min(slotH - capH - 4, slotW - 8, 40))
+	for i, key in icons do
+		local sx = x0 + (i - 1) * slotW
+		local ic = Blocks7.icon(key, iconS, face)
+		ic.AnchorPoint = Vector2.new(0.5, 0)
+		ic.Position = UDim2.fromOffset(sx + math.floor(slotW / 2), y0 + if tight then math.floor((slotH - iconS) / 2) else 1)
+		ic.ZIndex = 5
+		if capH > 0 then
+			Blocks7.text(face, { text = words[i] or "", size = math.max(12, capH - 2), colour = INK, Size = UDim2.fromOffset(slotW - 2, capH),
+				Position = UDim2.fromOffset(sx + 1, y0 + iconS + 2), ZIndex = 5, fit = true })
+		end
 	end
+	return holder
 end
 
 return {
@@ -168,15 +267,11 @@ return {
 			table.insert(items, count)
 		end
 
-		-- what you keep and what resets
+		-- what you keep and what resets: two icon lists, the keep card wider (it has twice the items)
 		local lists = Kit.row(content, r.lists, 6)
-		if r.tier == "tight" then
-			Blocks7.text(lists, { text = TIGHT, token = "body", form = api.form, colour = INK_SOFT, wrap = true })
-		else
-			local colW = math.floor((W - 16) / 2)
-			listColumn(lists, 4, colW, r.lists, Copy.panels.rebirthKeepTitle, KEEP, true, r.tier == "compact")
-			listColumn(lists, colW + 16, colW, r.lists, Copy.panels.rebirthLoseTitle, LOSE, false, r.tier == "compact")
-		end
+		local keepW = math.floor((W - 12) * 0.62)
+		iconList(lists, api, 0, keepW, r.lists, true, r.tier)
+		iconList(lists, api, keepW + 12, W - keepW - 12, r.lists, false, r.tier)
 		table.insert(items, lists)
 
 		-- perk picker: which perk this rebirth levels
@@ -184,22 +279,9 @@ return {
 			table.insert(items, perkRow(content, api, perkRows, chosen, r, 2))
 		end
 
-		-- cost row: coin icon plus the cost, green when affordable and red when not
-		if r.cost > 0 then
-			local costRow = Kit.row(content, r.cost, 3)
-			local inner = Ui.make("Frame", { Name = "Inner", BackgroundTransparency = 1, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.fromOffset(0, r.cost), AutomaticSize = Enum.AutomaticSize.X }, costRow)
-			Ui.make("UIListLayout", { FillDirection = Enum.FillDirection.Horizontal, Padding = UDim.new(0, 6), VerticalAlignment = Enum.VerticalAlignment.Center, HorizontalAlignment = Enum.HorizontalAlignment.Center, SortOrder = Enum.SortOrder.LayoutOrder }, inner)
-			local coin = Blocks7.icon("coin", math.min(28, r.cost - 2), inner)
-			coin.LayoutOrder = 1
-			local ct = Blocks7.text(inner, { text = Copy.render(Copy.panels.rebirthCost, { cost = Format.coins(v.cost) }), size = math.min(T.type("heading", api.form), r.cost - 2),
-				token = "heading", colour = if v.canAfford then T.accent.green.onLight else T.accent.red.onLight, Size = UDim2.fromOffset(0, r.cost) })
-			ct.AutomaticSize = Enum.AutomaticSize.X
-			ct.LayoutOrder = 2
-			table.insert(items, costRow)
-		end
-
+		-- the cost lives on the progress bar: fill and "have / cost" (QA ui7 N12)
 		local barRow = Kit.row(content, r.bar, 4)
-		Kit.bar(barRow, v.ratio, if v.canAfford then "good" else "gold", r.bar - 4)
+		progressBar(barRow, api, v, state.coins or 0, r.bar)
 		table.insert(items, barRow)
 
 		-- confirm

@@ -336,6 +336,11 @@ Copy.panels = {
 	rebirthKeep = { "Creatures and pets", "Index and stages", "Pen Space" },
 	rebirthLose = { "Coins", "Other upgrades" },
 	rebirthTight = "Keeps creatures, pets, Index, stages and Pen Space. Resets coins and upgrades.",
+	-- QA ui7 N12: keep and reset as two icon lists (short captions under the icons; Rebirth.luau pairs the icons)
+	rebirthKeepShort = { "Pets", "Index", "Stages", "Pen Space" },
+	rebirthLoseShort = { "Coins", "Upgrades" },
+	rebirthProgress = "{have} / {cost}",
+	rebirthReady = "Ready!",
 	rebirthPerkTitle = "Pick a perk",
 	rebirthPerkLevel = "Level {level}/{max}",
 	rebirthPerkMaxed = "Maxed",
