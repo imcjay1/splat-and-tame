@@ -9,6 +9,7 @@ NotifyPrep.toastKeys = {
 	"Tamed", "IslandUnlocked", "IslandLocked", "Locked", "PenFull", "DailyGiftReady",
 	"StageUnlocked", "StageFirstEntry", "ChestFound", "PetSlotGained", "PetSlotGainedOne", "PetLevelUp", "AlphaAppeared", "IslandOpensSoon", "GateStuckOffer",
 	"InviteFriendJoined", "InviteWelcome", "IndexMilestone", "QuestComplete", "QuestClaimed", "QuestsRefreshed",
+	"TeamTame", "TeamTameAssist",
 }
 
 export type Action = { kind: string, key: string?, params: { [string]: any }?, panel: string?, args: any? }
@@ -53,6 +54,17 @@ function NotifyPrep.rewardText(reward: any, copy: any, fmt: ((number) -> string)
 	return ""
 end
 
+-- "Sam", "Sam and Alex", "Sam, Alex and Jo". words = Copy.teamTame (sep, andWord).
+function NotifyPrep.joinNames(names: { string }, words: any): string
+	local n = #names
+	if n == 0 then
+		return ""
+	elseif n == 1 then
+		return names[1]
+	end
+	return table.concat(names, words.sep, 1, n - 1) .. words.andWord .. names[n]
+end
+
 function NotifyPrep.prepare(key: string, params: { [string]: any }?, ctx: Ctx): Action
 	local p: { [string]: any } = if params then table.clone(params) else {}
 	local islandId = p.islandId
@@ -82,6 +94,23 @@ function NotifyPrep.prepare(key: string, params: { [string]: any }?, ctx: Ctx): 
 		end
 		p.reward = text
 		return { kind = "toast", key = key, params = p }
+	end
+
+	if key == "TeamTame" then
+		-- pass 9: names arrive as a list of display names; the joining words are UI copy
+		local names: { string } = {}
+		if type(p.names) == "table" then
+			for _, n in p.names do
+				if type(n) == "string" and n ~= "" then
+					table.insert(names, n)
+				end
+			end
+		end
+		if #names == 0 then
+			return { kind = "none" }
+		end
+		p.names = NotifyPrep.joinNames(names, ctx.copy.teamTame)
+		return { kind = "toast", key = if p.assist == true then "TeamTameAssist" else "TeamTame", params = p }
 	end
 
 	if key == "PetSlotGained" and p.slots == 1 then
