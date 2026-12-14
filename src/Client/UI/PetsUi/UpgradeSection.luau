@@ -234,8 +234,8 @@ local function drawLadder(face: Instance, api: any, state: any, deps: any, card:
 	tog.frame.ZIndex = 6
 	local rarity = api.config.RarityById[card.rarity]
 	Blocks7.text(face, { text = PetsCopy.render(PetsCopy.fuse.substitute, { rarity = if rarity then rarity.displayName or card.rarity else card.rarity }),
-		token = "label", form = api.form, colour = INK_SOFT, align = Enum.TextXAlignment.Left,
-		Size = UDim2.fromOffset(R.switchLabel.w, R.switchLabel.h), Position = UDim2.fromOffset(R.switchLabel.x, R.switchLabel.y), ZIndex = 5, fit = true })
+		token = "label", form = api.form, colour = INK_SOFT, align = Enum.TextXAlignment.Left, wrap = true, -- up to two lines (QA ui8: it was cut)
+		Size = UDim2.fromOffset(R.switchLabel.w, R.switchLabel.h), Position = UDim2.fromOffset(R.switchLabel.x, R.switchLabel.y), ZIndex = 5 })
 end
 
 -- The Upgrade card (modes "three", "two", "stacked") into `parent` at (x, y), width w (U = PageLayout.upgrade for w).

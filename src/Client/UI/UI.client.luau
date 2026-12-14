@@ -44,6 +44,8 @@ local StageActions = require(UI.StageActions)
 local StageBanner = require(UI.StageBanner)
 local Stands = require(UI.Stands)
 local Toasts = require(UI.Toasts)
+local UnlockAnnounce = require(UI.UnlockAnnounce)
+local UnlockAnnounceModel = require(UI.UnlockAnnounceModel)
 local ToastQueue = require(script.Parent.ToastQueue)
 local Theme = require(UI.Theme)
 local Ui = require(UI.UiKit)
@@ -368,8 +370,20 @@ Net.onEvent("Notify", function(key: string, params: any)
 		return
 	end
 	if action.kind == "toast" then
-		-- QA ui7c M4: a gate card that just opened already showed its pet slot tile; no second announcement
-		if (action.key == "PetSlotGained" or action.key == "PetSlotGainedOne") and StageBanner.anyRecentGate(12) then
+		-- Pet slots go through the unlock registry keyed by slot number (QA ui8 #21: the same "New pet slot unlocked"
+		-- toasted three times between the cards of a run). A gate card that just opened showed the slot as a tile, so it
+		-- owns that announcement (QA ui7c M4); otherwise the toast plays once, after the registry's short hold.
+		if action.key == "PetSlotGained" or action.key == "PetSlotGainedOne" then
+			local p: any = action.params
+			local n = if type(p) == "table" and type(p.slots) == "number" then p.slots else 0
+			local key = UnlockAnnounceModel.slotKey(n)
+			if StageBanner.anyRecentGate(12) then
+				UnlockAnnounce.strong(key, "beat")
+				return
+			end
+			UnlockAnnounce.weak(key, "toast", function()
+				Toasts.show(action.key :: string, action.params)
+			end)
 			return
 		end
 		Toasts.show(action.key :: string, action.params)

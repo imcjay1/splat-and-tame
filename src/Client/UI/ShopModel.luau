@@ -233,7 +233,7 @@ export type Layout = {
 }
 
 ShopModel.PHONE_CARD_W = 158 -- design px (brand book 10)
-ShopModel.GAP = 12
+ShopModel.GAP = 12 + 3 + 3 -- 12 px between DRAWN cards: each draws a 3 px outline outside its box (owner's spacing rule)
 ShopModel.PAD = 12
 ShopModel.MIN_CARD_W = 140
 

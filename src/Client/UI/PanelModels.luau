@@ -295,7 +295,8 @@ function PanelModels.streakPips(streak: number, cur: any?, nxt: any?): (number, 
 end
 
 function PanelModels.dailyStreakCardH(bodyH: number, rowH: number, buttonH: number, gap: number): number
-	return math.floor(math.clamp(bodyH - rowH - buttonH - gap * 3 - 28, 64, 120))
+	-- 2 list gaps, the card's own outline and edge (11), the list's top padding (4) and 13 px of air at the bottom
+	return math.floor(math.clamp(bodyH - rowH - buttonH - gap * 2 - 28, 64, 120))
 end
 
 -- Welcome back is a compact card with no scroll (QA ui7 M9): its rows are budgeted to the body height `h`. The
@@ -570,11 +571,17 @@ function PanelModels.indexGrid(w: number, form: string): { cols: number, cellW: 
 	return { cols = cols, cellW = math.floor((w - (cols - 1) * m.pad) / cols), pad = m.pad }
 end
 
+-- Cell padding of a tile grid: 8 px between DRAWN tiles, and each tile draws a 3 px outline outside its cell
+-- (QA round 8: Index tiles were 2 px apart). Mirrors Kit7.pad(space.sibling, tile, tile).
+PanelModels.GRID_PAD = 8 + 3 + 3
+
 function PanelModels.indexCell(form: string): { w: number, h: number, icon: number, strip: number, pad: number }
 	if form == "phone" then
-		return { w = 92, h = 112, icon = 74, strip = 24, pad = 10 }
+		return { w = 92, h = 112, icon = 74, strip = 24, pad = PanelModels.GRID_PAD }
 	end
-	return { w = 104, h = 124, icon = 84, strip = 24, pad = 10 }
+	-- 116 tall (it was 124): with every gap now measured on drawn edges, the header card and two full rows of
+	-- tiles only fit a 720p PC body (340 px) at this height
+	return { w = 104, h = 116, icon = 84, strip = 24, pad = PanelModels.GRID_PAD }
 end
 
 function PanelModels.gridColumns(innerW: number, cellW: number, pad: number): number
@@ -730,7 +737,7 @@ end
 -- UI pass 7: the seven day tiles in ONE row, scroll-free on every device (brand book: Daily). Tiles share the
 -- width evenly, are never taller than 1.4 times their width, and the row is centred in the space it is given.
 -- Today's tile is the same size as the rest; it reads as raised through its colour and block edge, not by growing.
-PanelModels.DAILY7_GAP = 8
+PanelModels.DAILY7_GAP = 8 + 3 + 3 -- 8 px between drawn day tiles (each draws a 3 px outline outside its box)
 function PanelModels.dailyRow(innerW: number, maxH: number, gapIn: number?): ({ DailyTile }, number)
 	local gap = gapIn or PanelModels.DAILY7_GAP
 	local w = math.floor((innerW - 6 * gap) / 7)

@@ -22,6 +22,7 @@ PetsCopy.ui7 = {
 	ownBoost = "{trait} boost",
 	traitLine = "Trait: {trait}",
 	levelUp = "Level up",
+	levelUpShort = "Lv up {cost}", -- the compact phone button, beside the up-arrow icon
 	release = "Release",
 	releaseAsk = "Release {name}? It leaves your pen for good and pays you coins.",
 	releaseKeep = "Keep",
@@ -31,6 +32,8 @@ PetsCopy.ui7 = {
 	eggsOpen = "Open pods",
 	-- the one-page panel (14 Dec 2026)
 	getMore = "Get more pets",
+	sortTitle = "Sort by",
+	showTitle = "Show",
 	slotHint = "Pick a pet, then tap Equip",
 	slotLocked = "Reach {stage} to open this slot",
 }
@@ -106,7 +109,7 @@ PetsCopy.fuse = {
 	title = "Fuse",
 	pick = "Pick a pet to fuse",
 	pickHint = "Copies come from catching the same creature again.",
-	substitute = "Use other {rarity} copies (3 for 1)",
+	substitute = "Use other {rarity} copies, 3 for 1",
 	substituteShort = "Substitutes",
 	Star = "Add star",
 	Shiny = "Make Shiny",

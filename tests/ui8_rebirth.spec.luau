@@ -8,7 +8,25 @@ local K = require("../src/Client/UI/Kit7")
 local L = require("../src/Client/UI/Layout")
 local RF = require("../src/Client/UI/RebirthFit")
 local PL = require("../src/Client/UI/PetsUi/PageLayout")
+local Spacing = require("./lib/spacing") -- the shared drawn-edge walker: one rule for every panel
 K.use(T)
+
+-- every group of siblings through the shared walker: 8 pt on drawn edges, cards 12, two lines of copy 4
+local function walk(where: string, node: any)
+	local kids = node.children or {}
+	local items = {}
+	for _, k in kids do
+		local line = k.line or PL.LINE[k.kind] or 0
+		table.insert(items, { name = k.name, rect = k.rect, bleed = K.bleedOf(line, 0),
+			group = if k.kind == "card" then "card" elseif k.kind == "text" then "text" else nil })
+	end
+	if #items > 1 then
+		Spacing.check(t, where .. " / " .. node.name, items, 8, { card = 12, text = 4 })
+	end
+	for _, k in kids do
+		walk(where, k)
+	end
+end
 
 local DEVICES = {
 	{ name = "phone landscape", w = 844, h = 390, touch = true },
@@ -30,7 +48,8 @@ end
 t.test("nothing closer than 8 pt at every size", function()
 	for _, v in DEVICES do
 		local lay = layoutFor(v)
-		local bad = PL.violations(RF.tree(lay) :: any, PL.GAP)
+		walk(v.name, RF.tree(lay))
+		local bad = PL.violations(RF.tree(lay) :: any, PL.GAP) -- the same rule, plus containment
 		t.eq(#bad, 0, v.name .. ": " .. table.concat(bad, "; "))
 	end
 end)
@@ -41,7 +60,7 @@ t.test("the deal is the hero and the decision is on the first screen", function(
 		local d = lay.deal
 		-- the multiplier is the largest text on the panel: bigger than the title token and every other line
 		t.ok(d.dealSize >= T.type("title", info.form), v.name .. ": the deal " .. d.dealSize .. " outranks the titles")
-		t.ok(d.dealSize >= 64 or info.form == "phone", v.name .. ": a big number on tablet and PC")
+		t.ok(d.dealSize >= T.type("hero", info.form) or info.form == "phone", v.name .. ": at least the hero size on tablet and PC")
 		-- one progress button: a large button, never a runaway bar (A4 width, A6)
 		local b = lay.button
 		t.ok(b.h >= RF.LARGE[info.form] and b.h >= info.minTouch, v.name .. ": a large button")

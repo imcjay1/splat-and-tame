@@ -74,6 +74,21 @@ local function collect(): { Rect }
 	if xp and xp:IsA("GuiObject") and shown(xp) then
 		table.insert(out, rectOf(xp))
 	end
+	-- QA ui8: the centre of the view is a keep-out for the coach too (its tip pill had risen into it). The HUD's
+	-- centre box (Layout: x 25 to 75 %, y 22 to 85 % on phones) in this same screen space.
+	local root = hud and hud:FindFirstChild("Root")
+	local hudMod = UI:FindFirstChild("Hud")
+	if root and root:IsA("GuiObject") and hudMod and hudMod:IsA("ModuleScript") then
+		local ok, Hud = pcall(require, hudMod)
+		local rects = if ok and type(Hud) == "table" and type((Hud :: any).rects) == "function" then (Hud :: any).rects() else nil
+		local sc = root:FindFirstChildOfClass("UIScale")
+		local k = if sc then sc.Scale else 1
+		if type(rects) == "table" and rects.centre then
+			local c = rects.centre
+			local o = root.AbsolutePosition
+			table.insert(out, { x = o.X + c.x * k, y = o.Y + c.y * k, w = c.w * k, h = c.h * k, centre = true } :: any)
+		end
+	end
 	return out
 end
 

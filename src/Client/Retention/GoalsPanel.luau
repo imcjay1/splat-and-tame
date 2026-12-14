@@ -114,7 +114,9 @@ GoalsPanel.ROW_ICON = {
 local function makeRow(parent: Instance, order: number, spec: { title: string, have: number, need: number, reward: string, rewards: { { icon: string, text: string } }?, ready: boolean, claimed: boolean, locked: boolean?, icon: string?, onClaim: ((btn: GuiObject, row: GuiObject) -> ())? }): GuiObject
 	local form = Ui.form()
 	local h = if form == "phone" then 76 else 88
-	local holder, face = Ui.surface({ Name = "Row" .. order, Size = UDim2.new(1, -8, 0, h), radius = T7.radius.card, elevation = 2, fill = "card", stroke = T7.outline.normal, LayoutOrder = order }, parent)
+	-- a list slot as tall as the row DRAWS (owner's spacing rule): rows are 12 px apart on their outlines
+	local slot = Ui.slot(parent, h, Kit7.bleed("card"), order, "RowSlot")
+	local holder, face = Ui.surface({ Name = "Row" .. order, Size = UDim2.new(1, 0, 0, h), radius = T7.radius.card, elevation = 2, edge = T7.component.card.edge, fill = "card", stroke = T7.outline.normal }, slot)
 	-- icon tile
 	local tileSize = h - 20
 	local _, tile = Ui.surface({ Name = "Tile", Size = UDim2.fromOffset(tileSize, tileSize), Position = UDim2.fromOffset(10, 8), radius = T7.radius.button, elevation = 1, fill = if spec.claimed then "well" else "teal", ZIndex = 4 }, face)

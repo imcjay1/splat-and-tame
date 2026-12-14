@@ -64,6 +64,10 @@ local headerLayer: CanvasGroup?
 local closeHolder: GuiObject
 local tabsRow: Frame
 local content: ScrollingFrame
+-- The list's own padding. left: a full-width card draws its 3 px outline outside its box, and the content group
+-- clips, so the list starts 4 px in (the card is then also 12 px or more from the panel's edge on a phone, where
+-- the panel padding is 12). right: the same, plus the scroll bar. top: the card's top outline is in its slot.
+local LIST_PAD = { left = 4, right = 8, top = 4 }
 local staticList: Frame -- a noScroll module's list (same layout as `content`, but not a scroller)
 local body: Frame -- the fixed (non-scrolling) body a `fixed` module draws into
 local sideFrame: Frame -- the right-hand column a module may ask for (module.side): api.side
@@ -199,7 +203,7 @@ local function render()
 	body.Visible = fixed
 	api.firstRender = first
 	api.tab = tabIndex
-	api.contentW = if fixed then bandsNow(tabsApi ~= nil).contentW else bandsNow(tabsApi ~= nil).contentW - 8
+	api.contentW = if fixed then bandsNow(tabsApi ~= nil).contentW else bandsNow(tabsApi ~= nil).contentW - (if static then 2 * LIST_PAD.left else LIST_PAD.left + LIST_PAD.right)
 	local ok, err = pcall(mod.render, if fixed then body elseif static then staticList else content, api, openArgs)
 	api.firstRender = false
 	if not ok then
@@ -240,7 +244,7 @@ local function applyBands(hasTabs: boolean)
 	fadeBottom.Size = UDim2.fromOffset(b.contentW - 6, 40)
 	api.minTouch = layoutInfo.minTouch
 	api.contentH = b.contentH
-	api.contentW = b.contentW - 8 -- the list's width: scroll area minus its right padding (the 5 px bar floats inside it)
+	api.contentW = b.contentW - LIST_PAD.left - LIST_PAD.right -- the list's width: the scroll area less its side padding
 	api.windowW, api.windowH = winW, winH
 	api.form, api.landscape = layoutInfo.form, layoutInfo.landscape
 	api.shell = shell
@@ -534,6 +538,7 @@ local topClear: (() -> number?)? = nil -- set by Panels.setTopClear (UI.client: 
 -- Size and place the window for the open module: a full panel, or a compact card for a module with popup = true.
 local shellPopup = false
 local shellLarge = false -- module.large = true: the larger window (Theme7.largeCoverage)
+local shellDocks = false -- the window was sized without clearing the coin plate (module.large or module.dockCoins)
 local function sizeWindow()
 	local info = layoutInfo
 	if not info then
@@ -542,8 +547,12 @@ local function sizeWindow()
 	local mod = if openName then modules[openName] else nil
 	shellPopup = mod ~= nil and mod.popup == true
 	shellLarge = mod ~= nil and mod.large == true
-	-- the coin plate stays on screen while a panel is open: the shell's top clears it (screen px -> design px)
-	local clearPx = topClear and topClear() or nil
+	-- the coin plate stays on screen while a panel is open: the shell's top clears it (screen px -> design px). A panel
+	-- that docks the plate in its own header (module.large or module.dockCoins: Pets, Rebirth; UI.client COIN_DOCK)
+	-- has no plate above it to clear, so it keeps the full window (QA ui8: Pets lost 134 pt of body to it on PC)
+	local docks = mod ~= nil and (mod.large == true or mod.dockCoins == true)
+	shellDocks = docks
+	local clearPx = if docks then nil else (topClear and topClear() or nil)
 	-- a popup module may say how much body its rows need (module.popupBody(form)); the card is then that tall
 	local wantBody: number? = nil
 	if mod and shellPopup and type(mod.popupBody) == "function" then
@@ -581,7 +590,7 @@ function Panels.open(name: string, args: any?)
 	end
 	openName = name
 	openArgs = args
-	if (mod.popup == true) ~= shellPopup or (mod.large == true) ~= shellLarge then
+	if (mod.popup == true) ~= shellPopup or (mod.large == true) ~= shellLarge or (mod.large == true or mod.dockCoins == true) ~= shellDocks then
 		sizeWindow() -- a compact card, a full panel and a large panel are different windows
 	end
 	ProximityPromptService.Enabled = PanelClose.promptsEnabled(true)
@@ -749,15 +758,16 @@ function Panels.init(_root: Instance, hooks: { playTame: (any) -> (), coinBurst:
 		CanvasSize = UDim2.new(), ScrollBarThickness = 5, ScrollBarImageColor3 = Ui.rgb(Theme7.colours.inkFaint),
 		ScrollingDirection = Enum.ScrollingDirection.Y, ZIndex = 3,
 	}, contentGroup)
-	Ui.make("UIListLayout", { Padding = UDim.new(0, 10), SortOrder = Enum.SortOrder.LayoutOrder, HorizontalAlignment = Enum.HorizontalAlignment.Center }, content)
+	-- 12 px between cards, measured on what is drawn: every item reserves its own outline and edge (Ui.slot, Kit.row)
+	Ui.make("UIListLayout", { Padding = UDim.new(0, Kit7.space("card")), SortOrder = Enum.SortOrder.LayoutOrder, HorizontalAlignment = Enum.HorizontalAlignment.Center }, content)
 	body = Ui.make("Frame", { Name = "Body", BackgroundTransparency = 1, Size = UDim2.fromScale(1, 1), Visible = false, ZIndex = 3 }, contentGroup)
 	staticList = Ui.make("Frame", { Name = "Static", BackgroundTransparency = 1, Size = UDim2.fromScale(1, 1), Visible = false, ZIndex = 3 }, contentGroup)
-	Ui.make("UIListLayout", { Padding = UDim.new(0, 10), SortOrder = Enum.SortOrder.LayoutOrder, HorizontalAlignment = Enum.HorizontalAlignment.Center }, staticList)
+	Ui.make("UIListLayout", { Padding = UDim.new(0, Kit7.space("card")), SortOrder = Enum.SortOrder.LayoutOrder, HorizontalAlignment = Enum.HorizontalAlignment.Center }, staticList)
 	-- 6 px each side: a full-width button's outline and edge draw outside its face, and the content group clips
 	-- (QA ui7 round 3, m6: Collect's left outline was cut flat by about 2 px on phones)
-	Ui.make("UIPadding", { PaddingLeft = UDim.new(0, 6), PaddingRight = UDim.new(0, 6), PaddingTop = UDim.new(0, 4) }, staticList)
+	Ui.make("UIPadding", { PaddingLeft = UDim.new(0, LIST_PAD.left), PaddingRight = UDim.new(0, LIST_PAD.left), PaddingTop = UDim.new(0, LIST_PAD.top) }, staticList)
 	sideFrame = Ui.make("Frame", { Name = "Side", BackgroundTransparency = 1, Visible = false, ZIndex = 3 }, face)
-	Ui.make("UIPadding", { PaddingBottom = UDim.new(0, 20), PaddingRight = UDim.new(0, 8), PaddingTop = UDim.new(0, 4) }, content)
+	Ui.make("UIPadding", { PaddingBottom = UDim.new(0, 20), PaddingLeft = UDim.new(0, LIST_PAD.left), PaddingRight = UDim.new(0, LIST_PAD.right), PaddingTop = UDim.new(0, LIST_PAD.top) }, content)
 
 	-- edge fades hint at more content above or below
 	local mid = Theme7.colours.paper

@@ -261,7 +261,15 @@ function PetCard.tile(parent: Instance, api: any, card: PetsModel.Card, o: TileO
 	local PageLayout = require(script.Parent.PageLayout)
 	local L = PageLayout.tile(o.width, o.height, T7.edge.card)
 	local holder = Ui.make("Frame", { Name = "Pet_" .. card.uid, BackgroundTransparency = 1, LayoutOrder = o.order, Size = UDim2.fromOffset(o.width, o.height) }, parent)
-	local b = PetCard.block(holder, api, { creatureId = card.creatureId, rarity = card.rarity, name = "", look = card.look, variant = card.variant, selected = o.selected, z = 2 })
+	local b = PetCard.block(holder, api, { creatureId = card.creatureId, rarity = card.rarity, name = "", look = card.look, variant = card.variant, selected = false, z = 2 })
+	if o.selected then
+		-- the selection is the tile's own outline in blue (QA ui8: the ring outside reached the next tile)
+		local st = b.block:FindFirstChildOfClass("UIStroke")
+		if st then
+			st.Color = Ui.rgb(T7.accent.blue.base)
+			st.Thickness = math.max(st.Thickness, T7.outline.thick)
+		end
+	end
 	local function at(rr: any): (UDim2, UDim2)
 		return UDim2.fromOffset(rr.x, rr.y), UDim2.fromOffset(rr.w, rr.h)
 	end

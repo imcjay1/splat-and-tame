@@ -19,6 +19,7 @@ local Present = require(script.Parent.Present)
 local LevelUpStage = require(script.Parent.LevelUpStage)
 local Cursor = require(script.Parent.Cursor)
 local Theme = require(script.Parent.Theme)
+local Kit7 = require(script.Parent.Kit7)
 local Theme7 = require(script.Parent.Theme7)
 local TierStyle = require(script.Parent.TierStyle)
 local Toasts = require(script.Parent.Toasts)
@@ -208,7 +209,7 @@ local function buildCard(spec: PopupSpec)
 	local am = spec.amount
 	if am then
 		local row = Ui.make("Frame", { Name = "Amount", BackgroundTransparency = 1, AnchorPoint = Vector2.new(0.5, 0), Position = UDim2.new(0.5, 0, 0, y), Size = UDim2.fromOffset(0, 52), AutomaticSize = Enum.AutomaticSize.X, ZIndex = 5 }, face)
-		Ui.make("UIListLayout", { FillDirection = Enum.FillDirection.Horizontal, Padding = UDim.new(0, 8), VerticalAlignment = Enum.VerticalAlignment.Center, SortOrder = Enum.SortOrder.LayoutOrder }, row)
+		Ui.make("UIListLayout", { FillDirection = Enum.FillDirection.Horizontal, Padding = UDim.new(0, Theme7.spacing.panel.sibling), VerticalAlignment = Enum.VerticalAlignment.Center, SortOrder = Enum.SortOrder.LayoutOrder }, row)
 		local ic = Ui.icon(am.icon or "coin", 44, nil, row)
 		ic.LayoutOrder = 1
 		local fmt: (number) -> string = am.format or (Format.coins :: any)
@@ -252,13 +253,16 @@ local function buildCard(spec: PopupSpec)
 	end
 	table.insert(buttons, { def = spec.button or {}, primary = true })
 	-- buttons always fit inside the card (QA ui7 M5: the OK button ran off the right edge)
-	local bw = math.floor((w - pad * 2 - (#buttons - 1) * 10) / #buttons)
+	-- 8 px between the two DRAWN buttons: each draws a 3 px outline outside its box (owner's spacing rule; the
+	-- boxes were 10 px apart, so the buttons were 4 px apart on screen)
+	local btnGap = Kit7.pad(Kit7.space("sibling"), Kit7.bleed("button"), Kit7.bleed("button"), "x")
+	local bw = math.floor((w - pad * 2 - (#buttons - 1) * btnGap) / #buttons)
 	local primaryFace: GuiObject? = nil
 	for i, b in buttons do
 		local def = b.def
 		local btn = Ui.button({
 			label = def.text or Copy.notify.ok, variant = def.variant or (if b.primary then "green" else "paper"),
-			width = bw, height = btnH, minSize = math.min(48, bw), Position = UDim2.fromOffset(pad + (i - 1) * (bw + 10), y), ZIndex = 6,
+			width = bw, height = btnH, minSize = math.min(48, bw), Position = UDim2.fromOffset(pad + (i - 1) * (bw + btnGap), y), ZIndex = 6,
 			onClick = function()
 				local c = card
 				if not c or c.closing then

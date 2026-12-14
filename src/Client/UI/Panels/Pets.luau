@@ -7,7 +7,8 @@
 --          pets", which opens Shop > Eggs), the selected pet's DetailCard (render, name, level, rarity, power, XP,
 --          Equip, Level up, Release) and the Upgrade card (UpgradeSection: Fuse as a three-step ladder with its
 --          progress button and the Substitutes switch).
---   phones: the strip heads the grid column; the detail column is a compact card with the render, Equip / Level up /
+--   phones: the strip (44 pt slots) and ONE filter button (Sort / Show menu) head the grid column; the detail column
+--          is a compact card with the render, Equip / Level up /
 --          Release in one row and the ladder strip all on its first screen.
 -- Rules and prices come from Shared/Logic/Design4 through PetsModel and FuseModel; the server (EquipPet, UpgradePet,
 -- FusePet, ReleaseCreature) decides. Refusals are said in the panel (Panels.notice). Roblox runtime.
@@ -152,7 +153,7 @@ local function slotCell(parent: Instance, api: any, slot: PetView.Slot, r: PageL
 	return holder
 end
 
--- compact: the phone strip's chips say the mode alone ("Power", "All")
+-- compact: the mode alone ("Power", "All")
 local function sortChip(parent: Instance, api: any, r: PageLayout.Rect, isSort: boolean, compact: boolean?): GuiObject
 	local mode = if isSort then (PetsCopy.sort :: any)[session.sort] or session.sort else (PetsCopy.filter :: any)[session.filter] or session.filter
 	local text = if compact then mode elseif isSort then PetsCopy.render(PetsCopy.sort.label, { mode = mode }) else PetsCopy.render(PetsCopy.filter.label, { mode = mode })
@@ -222,9 +223,6 @@ local function teamStrip(parent: Instance, api: any, P: PageLayout.Page, shown: 
 		v.AnchorPoint = Vector2.new(1, 0.5)
 		v.Position = UDim2.new(1, 0, 0.72, 0)
 	end
-	for i, r in S.chips do
-		sortChip(face, api, r, i == 1, true)
-	end
 	return holder
 end
 
@@ -236,6 +234,82 @@ local function slotTarget(): GuiObject?
 		end
 	end
 	return slotTiles[1]
+end
+
+------------------------------------------------------------------------ the filter button (landscape phones)
+-- One option chip in the menu: blue when it is the current one (blue is selection).
+local function optionChip(parent: Instance, api: any, text: string, on: boolean, x: number, y: number, w: number, h: number, pick: () -> ())
+	Blocks7.button(parent, {
+		variant = if on then "secondary" else "quiet", text = text, token = "label", form = api.form, Name = "Option_" .. text,
+		Size = UDim2.fromOffset(w, h), Position = UDim2.fromOffset(x, y), ZIndex = 24, audio = api.audio, onClick = pick,
+	})
+end
+
+-- The small Sort / Show menu: a paper card over a light scrim in the panel overlay; a tap on an option sets it and
+-- closes the menu, a tap outside closes it.
+local function openFilterMenu(api: any)
+	local overlay: Frame = api.overlay()
+	api.clearOverlay()
+	local dim = Instance.new("TextButton")
+	dim.Name = "FilterDim"
+	dim.Text = ""
+	dim.AutoButtonColor = false
+	dim.BorderSizePixel = 0
+	dim.Size = UDim2.fromScale(1, 1)
+	dim.BackgroundColor3 = Ui.rgb(T7.colours.scrim)
+	dim.BackgroundTransparency = 0.6
+	dim.ZIndex = 20
+	dim.Parent = overlay
+	dim.Activated:Connect(function()
+		api.clearOverlay()
+	end)
+	local pad, gap, chipH, cols = 16, 14, 40, 3
+	local W = math.min(380, (api.windowW or 400) - 32)
+	local cw = math.floor((W - pad * 2 - gap * (cols - 1)) / cols)
+	local function rowsOf(n: number): number
+		return math.ceil(n / cols)
+	end
+	local headH = 24
+	local sortH = rowsOf(#PetsModel.SORTS) * (chipH + gap) - gap
+	local showH = rowsOf(#PetsModel.FILTERS) * (chipH + gap) - gap
+	local H = pad + headH + 8 + sortH + 16 + headH + 8 + showH + pad
+	local _, card = Blocks7.block(dim, { ramp = "paper", radius = T7.radius.card, outline = T7.outline.normal, edge = T7.edge.card, bevel = false,
+		className = "TextButton", Size = UDim2.fromOffset(W, H + T7.edge.card), Position = UDim2.fromScale(0.5, 0.5), AnchorPoint = Vector2.new(0.5, 0.5),
+		ZIndex = 22, Name = "FilterMenu" })
+	local y = pad
+	local function section(title: string, list: { string }, copy: any, current: string, set: (string) -> ())
+		Blocks7.text(card, { text = title, token = "label", form = api.form, colour = INK_SOFT, align = Enum.TextXAlignment.Left,
+			Size = UDim2.fromOffset(W - pad * 2, headH), Position = UDim2.fromOffset(pad, y), ZIndex = 24, fit = true })
+		y += headH + 8
+		for i, mode in list do
+			local col = (i - 1) % cols
+			local row = math.floor((i - 1) / cols)
+			optionChip(card, api, copy[mode] or mode, mode == current, pad + col * (cw + gap), y + row * (chipH + gap), cw, chipH, function()
+				set(mode)
+				api.clearOverlay()
+				api.refresh()
+			end)
+		end
+		y += rowsOf(#list) * (chipH + gap) - gap + 16
+	end
+	section(PetsCopy.ui7.sortTitle, PetsModel.SORTS, PetsCopy.sort, session.sort, function(m: string)
+		session.sort = m
+	end)
+	section(PetsCopy.ui7.showTitle, PetsModel.FILTERS, PetsCopy.filter, session.filter, function(m: string)
+		session.filter = m
+	end)
+	Motion.pop(card, { peak = 1.04 })
+end
+
+local function filterButton(parent: Instance, api: any, r: PageLayout.Rect): GuiObject
+	local holder = Blocks7.button(parent, {
+		variant = "quiet", text = "", icon = "leaderboard", form = api.form, Name = "Filter",
+		Size = UDim2.fromOffset(r.w, r.h), Position = UDim2.fromOffset(r.x, r.y), ZIndex = 6, audio = api.audio,
+		onClick = function()
+			openFilterMenu(api)
+		end,
+	})
+	return holder
 end
 
 ------------------------------------------------------------------------ the grid
@@ -296,11 +370,14 @@ local function renderGrid(parent: Instance, api: any, P: PageLayout.Page, state:
 		return actionFor(c) ~= nil
 	end)
 	local cells: { GuiObject } = {}
+	-- "Get more pets" is the FIRST tile, so it is in view however far the collection scrolls (QA ui8)
+	local more = PageLayout.cell(g, 1)
+	table.insert(cells, getMoreTile(scroll, api, more, #cards, state.penCapacity or #cards, 1))
 	for i, r in list do
 		local c = r
-		local rect = PageLayout.cell(g, i)
+		local rect = PageLayout.cell(g, i + 1)
 		local cell = PetCard.tile(scroll, api, c, {
-			width = rect.w, height = rect.h, order = i, selected = c.uid == session.selected, action = actionFor(c),
+			width = rect.w, height = rect.h, order = i + 1, selected = c.uid == session.selected, action = actionFor(c),
 			-- over pen capacity: it earns nothing until there is room (it still works as a pet)
 			resting = rest.set[r.uid] == true, restingText = Copy.panels.restingTag, audio = api.audio,
 			onTap = function()
@@ -314,17 +391,13 @@ local function renderGrid(parent: Instance, api: any, P: PageLayout.Page, state:
 			end,
 		})
 		cell.Position = UDim2.fromOffset(rect.x, rect.y)
-		if i <= 12 then
+		if i <= 11 then
 			table.insert(cells, cell)
 		end
 	end
-	local more = PageLayout.cell(g, #list + 1)
-	scroll.CanvasSize = UDim2.fromOffset(0, more.y + more.h + g.pad)
-	table.insert(cells, getMoreTile(scroll, api, more, #cards, state.penCapacity or #cards, #list + 1))
-	if #cards == 0 then
-		Blocks7.text(scroll, { text = Copy.pets.empty, token = "body", form = api.form, colour = INK_SOFT, wrap = true, align = Enum.TextXAlignment.Left,
-			Size = UDim2.fromOffset(g.well.w - more.w - g.pad * 3, more.h), Position = UDim2.fromOffset(more.x + more.w + g.gap, more.y), ZIndex = 5 })
-	end
+	local last = PageLayout.cell(g, #list + 1)
+	scroll.CanvasSize = UDim2.fromOffset(0, last.y + last.h + g.pad)
+	scroll.ScrollBarThickness = if last.y + last.h + g.pad > g.well.h then 6 else 0
 	if api.firstRender and #cells > 0 then
 		Motion.entrance(cells, { step = 0.035, cap = 12 })
 	end
@@ -449,6 +522,9 @@ return {
 		local items: { GuiObject } = { teamStrip(body, api, P, shown, cards, depsNow) }
 		for i, r in P.chips do
 			table.insert(items, sortChip(body, api, r, i == 1))
+		end
+		if P.filter then
+			table.insert(items, filterButton(body, api, P.filter))
 		end
 		table.insert(items, renderGrid(body, api, P, state, depsNow, cards))
 		table.insert(items, renderDetail(body, api, P, state, depsNow, selected))

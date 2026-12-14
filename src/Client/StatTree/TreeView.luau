@@ -205,7 +205,7 @@ function TreeView.mount(content: Instance, api: any, args: any?)
 				-- icon over the whole name: the rail was made wide enough for it (TreeModel.railWidth), so the label is a
 				-- fixed readable size with no shrink-to-fit and nothing to truncate
 				local cfg = TreeModel.screen7Config
-				local labelH = if faceH >= 40 then cfg.railText + 2 else 0
+				local labelH = if faceH >= 32 then cfg.railText + 2 else 0 -- the icon shrinks before the name goes
 				local iconSize = math.floor(math.min(r.w - 16, faceH - labelH - 3))
 				local ic = Draw.icon(f, Draw.id("branch", id), TreeCopy.branchFallback[id] or "star", iconSize, C.inkSoft)
 				ic.AnchorPoint, ic.Position, ic.ZIndex = Vector2.new(0.5, 0), UDim2.new(0.5, 0, 0, 2), 3
@@ -238,12 +238,21 @@ function TreeView.mount(content: Instance, api: any, args: any?)
 					count = Draw.text(pill, { Name = "Count", text = "0", size = Draw.size("micro"), font = "display", fit = 9, Size = UDim2.new(1, -2, 1, 0), Position = UDim2.fromOffset(1, 0) })
 				end
 			end
-			h.Activated:Connect(function()
+			local function pickTab()
 				if id ~= branch then
 					Audio.play("uiClick", 0.5)
 					setBranch(id)
 				end
-			end)
+			end
+			h.Activated:Connect(pickTab)
+			if scr.tabHit > 0 then
+				-- a rail tile kept short for its gaps still takes a thumb: a clear pad a few px into the gap each way
+				local pad: TextButton = Ui.make("TextButton", {
+					Name = "Tap", BackgroundTransparency = 1, Text = "", AutoButtonColor = false, ZIndex = 0,
+					Position = UDim2.fromOffset(0, -scr.tabHit), Size = UDim2.new(1, 0, 1, 2 * scr.tabHit),
+				}, h)
+				pad.Activated:Connect(pickTab)
+			end
 			tabUi[i] = { id = id, holder = h, label = label, count = count }
 		end
 	end
