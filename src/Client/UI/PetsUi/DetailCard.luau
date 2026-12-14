@@ -129,7 +129,11 @@ function DetailCard.build(parent: Instance, api: any, card: PetsModel.Card, deps
 		if upBtn then
 			local can = not live.atCap and live.xpReady and api.coins() >= live.upgradeCost
 			Ui.setButtonText(upBtn, if live.atCap then PetsCopy.detail.maxLevel else PetsCopy.ui7.levelUp .. "  " .. PetsModel.short(live.upgradeCost))
-			Ui.setVariant(upBtn, if can then "blue" else "grey")
+			-- grey is for locked only (brand 2.3, QA ui7b N14): an unlocked Level up keeps its action colour whether or not
+			-- it can be bought this second (the press says why when it cannot); at max level it goes quiet; while the
+			-- feature is locked, Locks draws the grey padlock state over it
+			local _ = can
+			Ui.setVariant(upBtn, if live.atCap then "paper" else "blue")
 		end
 	end
 
@@ -266,7 +270,20 @@ function DetailCard.build(parent: Instance, api: any, card: PetsModel.Card, deps
 	Kit.action(face, api, if card.equipped then PetsCopy.detail.unequip else PetsCopy.detail.equip, true, function()
 		if not gate.enabled then
 			api.audio.play("denied", 0.5)
-			api.toasts.showText("PetEquip", gate.reason or PetsCopy.codes.NoSlot, "info", 2.5)
+			-- inside the panel, never a toast over it (QA ui7b N8): Panels.notice from the kit, a toast only without it
+			local reason = gate.reason or PetsCopy.codes.NoSlot
+			local shown = false
+			local panelsMod = script.Parent.Parent:FindFirstChild("Panels")
+			if panelsMod then
+				local ok, Panels = pcall(require, panelsMod)
+				if ok and type(Panels) == "table" and type((Panels :: any).notice) == "function" then
+					local okN, res = pcall((Panels :: any).notice, reason, "info")
+					shown = okN and res == true
+				end
+			end
+			if not shown then
+				api.toasts.showText("PetEquip", reason, "info", 2.5)
+			end
 			return
 		end
 		local res = PetsNet.equip(api, card.uid, not card.equipped)
