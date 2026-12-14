@@ -22,87 +22,91 @@ local DetailCard = {}
 
 local C = Theme.colours :: any
 local GOLD = PetCard.GOLD
+local T7 = require(script.Parent.Parent.Theme7)
+local P = T7.colours
 local TRAITS = { "Paint", "Coins", "Luck", "Speed", "Reach" }
 
 export type Hooks = {
-	onFuse: (uid: string) -> (),
 	slotTarget: () -> GuiObject?, -- where an equipped pet flies to
+	onReleased: (uid: string) -> (), -- the pet is gone: pick another
 }
 
-local function boostRow(parent: Instance, card: PetsModel.Card, w: number, y: number): Frame
-	local row = Ui.make("Frame", { Name = "Boosts", BackgroundTransparency = 1, Size = UDim2.fromOffset(w, 34), Position = UDim2.fromOffset(0, y), ZIndex = 6, Active = false }, parent)
-	local colW = math.floor(w / #TRAITS)
-	for i, t in TRAITS do
-		local v = card.boosts[t] or 0
-		local own = t == card.trait
-		local col = if own then Theme.grad.good.top elseif v > 0 then C.white else C.faint
-		local ic = Ui.icon(PetCard.TRAIT_ICON[t] or "star", 14, col, row)
-		ic.AnchorPoint = Vector2.new(0.5, 0)
-		ic.Position = UDim2.fromOffset((i - 0.5) * colW, 0)
-		ic.ZIndex = 7
-		Kit.fit(row, if v > 0 then "+" .. PetsModel.percent(v) else "-", Kit.type("micro"), col, Enum.TextXAlignment.Center,
-			UDim2.fromOffset(colW - 2, 16), UDim2.fromOffset((i - 1) * colW + 1, 16)).ZIndex = 7
+-- UI pass 7 detail card (Paintbox). It never scrolls: PetsModel.detailLayout places everything for the card's size.
+-- Tall (PC, tablet): the creature on a wide rarity block with its rarity tag, then name and level, the XP bar and
+-- three stat rows. Compact (phones): a rarity tile beside the name, the bar, one line of stat chips. Then the three
+-- actions in the brand's order of weight: Equip (green, the one primary action of the screen), Level up with its
+-- coin cost (blue; hold to buy more), Release (red, the smallest; a second tap confirms).
+-- `rect` is the card's place inside `parent` (design px).
+function DetailCard.build(parent: Instance, api: any, card: PetsModel.Card, deps: PetsModel.Deps, rect: PetsModel.Rect, hooks: Hooks): GuiObject
+	local touch = math.max(api.minTouch, 40)
+	local edge = T7.edge.button
+	local L = PetsModel.detailLayout(rect.w, rect.h - T7.edge.card, touch, edge)
+	local holder, face = Ui.surface({
+		Name = "Detail", Position = UDim2.fromOffset(rect.x, rect.y), Size = UDim2.fromOffset(rect.w, rect.h - T7.edge.card),
+		fill = "card", radius = T7.component.card.radius, elevation = 2, edge = T7.edge.card, stroke = T7.outline.thick, gloss = false, ZIndex = 3,
+	}, parent)
+	local function at(r: PetsModel.Rect): (UDim2, UDim2)
+		return UDim2.fromOffset(r.x, r.y), UDim2.fromOffset(r.w, r.h)
 	end
-	return row
-end
-
-function DetailCard.build(content: Instance, api: any, card: PetsModel.Card, deps: PetsModel.Deps, order: number, hooks: Hooks): GuiObject
-	local W = api.contentW
-	local touch = math.max(api.minTouch, 44)
-	local h = 206 + touch
-	local face = Kit.card(content, h, nil, order, Theme.stroke.thick)
-	local rc = PetCard.rarityColour(card.rarity)
-	local strokeObj = face:FindFirstChildOfClass("UIStroke")
-	if strokeObj then
-		strokeObj.Color = Ui.rgb(if card.look == "Gold" then GOLD elseif card.look == "Shiny" then PetCard.SHINY else rc)
-	end
-
-	-- left: the creature on a rarity disc
-	local disc = Ui.frame({ Name = "Disc", Size = UDim2.fromOffset(118, 118), Position = UDim2.fromOffset(12, 12), BackgroundColor3 = Ui.rgb(Theme.darken(rc, 0.25)), ZIndex = 4 }, face)
-	Ui.pill(disc)
-	Ui.stroke(disc, Theme.stroke.thick, rc)
-	local img = PetIcon.draw(disc, api, card.creatureId, {
-		Size = UDim2.fromOffset(100, 100), Position = UDim2.fromScale(0.5, 0.5), AnchorPoint = Vector2.new(0.5, 0.5), ZIndex = 5,
-	})
-	if img and img:IsA("ImageLabel") and card.look == "Gold" then
-		img.ImageColor3 = Color3.fromRGB(255, 226, 140)
-	end
-	if card.look and Motion.effects().loops then
-		Motion.rays(disc, if card.look == "Gold" then GOLD else PetCard.SHINY)
-	end
-	PetCard.badge(face, card.look, card.variant, 9, UDim2.fromOffset(14, 10))
-	PetCard.stars(face, card.star, 16, UDim2.fromOffset(71, 134), Vector2.new(0.5, 0), 7)
-
-	-- right: name, power, boosts
-	local x = 142
-	local rw = W - x - 12
 	local rarity = api.config.RarityById[card.rarity]
-	Kit.fit(face, card.name, Kit.type("heading"), C.white, Enum.TextXAlignment.Left, UDim2.fromOffset(rw, 26), UDim2.fromOffset(x, 10)).ZIndex = 6
-	Kit.fit(face, (if card.variant then card.variant .. " " else "") .. (if rarity then rarity.displayName or card.rarity else card.rarity),
-		Kit.type("micro"), rc, Enum.TextXAlignment.Left, UDim2.fromOffset(rw, 16), UDim2.fromOffset(x, 36)).ZIndex = 6
-	local bolt = Ui.icon("lightning", 26, GOLD, face)
-	bolt.Position = UDim2.fromOffset(x - 2, 56)
-	bolt.ZIndex = 7
-	local powerLabel = Kit.fit(face, PetsModel.short(card.power), Kit.type("title"), GOLD, Enum.TextXAlignment.Left, UDim2.fromOffset(rw - 30, 34), UDim2.fromOffset(x + 26, 52))
-	powerLabel.ZIndex = 7
-	Kit.fit(face, PetsCopy.card.powerLabel, Kit.type("micro"), C.muted, Enum.TextXAlignment.Right, UDim2.fromOffset(80, 16), UDim2.new(0, x + rw - 80, 0, 62)).ZIndex = 6
-	local boosts = Ui.make("Frame", { Name = "BoostHost", BackgroundTransparency = 1, Size = UDim2.fromOffset(rw, 34), Position = UDim2.fromOffset(x, 92), ZIndex = 6 }, face)
-	boostRow(boosts, card, rw, 0)
-	if card.allShare > 0 then
-		Kit.fit(face, PetsCopy.render(PetsCopy.card.allStats, { percent = PetsModel.percent(card.allShare) }), Kit.type("micro"), GOLD,
-			Enum.TextXAlignment.Left, UDim2.fromOffset(rw, 14), UDim2.fromOffset(x, 126)).ZIndex = 6
-	end
+	local rarityName = (if card.variant then card.variant .. " " else "") .. (if rarity then rarity.displayName or card.rarity else card.rarity)
 
-	-- level and XP
-	local ly = 158
-	local levelLabel = Kit.fit(face, "", Kit.type("label"), C.white, Enum.TextXAlignment.Left, UDim2.fromOffset(W * 0.45, 18), UDim2.fromOffset(12, ly))
+	-- the creature: the shared rarity block (no name on it here: the name is beside or under it)
+	local artPos, artSize = at(L.art)
+	local artHolder = Ui.make("Frame", { Name = "Art", BackgroundTransparency = 1, Position = artPos, Size = artSize, ZIndex = 4 }, face)
+	local art = PetCard.block(artHolder, api, { creatureId = card.creatureId, rarity = card.rarity, name = "", look = card.look, variant = card.variant, z = 4 })
+	local img = art.icon
+	local rarityChip = Ui.chip({
+		Name = "Rarity", text = rarityName, variant = "rarity:" .. card.rarity, width = L.rarity.w, height = L.rarity.h - T7.edge.chip,
+		size = Kit.type("label"), Position = UDim2.fromOffset(L.rarity.x, L.rarity.y), ZIndex = 9,
+	}, face)
+	rarityChip.Name = "Rarity"
+	local namePos, nameSize = at(L.name)
+	Kit.fit(face, card.name, Kit.type("heading"), P.ink, Enum.TextXAlignment.Left, nameSize, namePos).ZIndex = 6
+	local levelPos, levelSize = at(L.level)
+	local levelLabel = Kit.fit(face, "", Kit.type("bodyL"), P.inkSoft, if L.tall then Enum.TextXAlignment.Right else Enum.TextXAlignment.Left, levelSize, levelPos)
 	levelLabel.ZIndex = 6
-	local xpLabel = Kit.fit(face, "", Kit.type("micro"), C.muted, Enum.TextXAlignment.Right, UDim2.fromOffset(W * 0.5, 18), UDim2.new(1, -12 - W * 0.5, 0, ly))
-	xpLabel.ZIndex = 6
-	local xpBar = Ui.progress(face, { height = 12, variant = "buttonAlt", ratio = card.xpRatio, stroke = 0 })
-	xpBar.frame.Position = UDim2.fromOffset(12, ly + 22)
-	xpBar.frame.Size = UDim2.new(1, -24, 0, 12)
+	-- XP: a pink striped bar with the numbers on it
+	local xpBar = Ui.progress(face, { height = L.xp.h, variant = "pink", ratio = card.xpRatio, stripes = true })
+	xpBar.frame.Position = UDim2.fromOffset(L.xp.x, L.xp.y)
+	xpBar.frame.Size = UDim2.fromOffset(L.xp.w, L.xp.h)
 	xpBar.frame.ZIndex = 6
+	local xpLabel = Kit.fit(xpBar.frame, "", Kit.type("label"), P.ink, Enum.TextXAlignment.Center, UDim2.fromScale(1, 1), UDim2.new())
+	xpLabel.ZIndex = 9
+
+	-- three facts: power, the pet's own boost, its trait share
+	local powerLabel: TextLabel? = nil
+	local facts = {
+		{ icon = "stat_petpower", label = PetsCopy.ui7.power, value = PetsModel.short(card.power), power = true },
+		{ icon = "stat_coins", label = PetsCopy.render(PetsCopy.ui7.ownBoost, { trait = PetCard.traitName(card.trait) }), value = "+" .. PetsModel.percent(card.ownBoost) },
+		{ icon = "stat_luck", label = PetsCopy.render(PetsCopy.ui7.traitLine, { trait = PetCard.traitName(card.trait) }),
+			value = if card.allShare > 0 then "+" .. PetsModel.percent(card.allShare) else "-" },
+	}
+	for i, r in L.stats do
+		local f = facts[i]
+		if L.statRows then
+			local row = Ui.make("Frame", { Name = "Stat" .. i, BackgroundTransparency = 1, Position = UDim2.fromOffset(r.x, r.y), Size = UDim2.fromOffset(r.w, r.h), ZIndex = 6 }, face)
+			local ic = Ui.icon(f.icon, math.min(r.h - 2, 26), nil, row)
+			ic.AnchorPoint = Vector2.new(0, 0.5)
+			ic.Position = UDim2.fromScale(0, 0.5)
+			ic.ZIndex = 7
+			Kit.fit(row, f.label, Kit.type("body"), P.inkSoft, Enum.TextXAlignment.Left, UDim2.new(0.62, -34, 1, 0), UDim2.fromOffset(34, 0)).ZIndex = 7
+			local v = Kit.fit(row, f.value, Kit.type("bodyL"), P.ink, Enum.TextXAlignment.Right, UDim2.new(0.38, 0, 1, 0), UDim2.fromScale(0.62, 0))
+			v.ZIndex = 7
+			if f.power then
+				powerLabel = v
+			end
+		else
+			local chipHolder, label = Ui.chip({
+				Name = "Stat" .. i, text = f.value, variant = "paper", icon = f.icon, width = r.w, height = r.h, size = Kit.type("label"),
+				Position = UDim2.fromOffset(r.x, r.y), ZIndex = 6,
+			}, face)
+			chipHolder.Name = "Stat" .. i
+			if f.power then
+				powerLabel = label
+			end
+		end
+	end
 
 	-- the live card: patched locally while a hold buys levels (the panel does not re-render under a held finger)
 	local live = card
@@ -113,31 +117,25 @@ function DetailCard.build(content: Instance, api: any, card: PetsModel.Card, dep
 		end
 	end
 
-	-- buttons
-	local by = h - touch - 12
-	local gap = 8
-	local bw = math.floor((W - 24 - gap * 2) / 3)
+	-- actions
 	local upBtn: any
 	local function paint()
-		levelLabel.Text = if live.atCap then PetsCopy.render(PetsCopy.card.levelMax, { level = live.level })
-			else PetsCopy.render(PetsCopy.card.level, { level = live.level, cap = live.levelCap })
-		xpLabel.Text = if live.atCap then "" elseif live.xpReady then PetsCopy.card.xpReady else PetsCopy.render(PetsCopy.card.xpNeeds, { xp = math.ceil(live.xpShort) })
-		xpLabel.TextColor3 = Ui.rgb(if live.xpReady then Theme.grad.good.top else C.muted)
-		xpBar.setVariant(if live.atCap then "gold" elseif live.xpReady then "good" else "buttonAlt")
-		xpBar.set(live.xpRatio, true)
+		levelLabel.Text = PetsCopy.render(PetsCopy.ui7.level, { n = live.level })
+		xpLabel.Text = if live.atCap then PetsCopy.ui7.xpMax else PetsCopy.render(PetsCopy.ui7.xp, { have = PetsModel.short(live.xpInto), need = PetsModel.short(live.xpNeed) })
+		xpBar.setVariant(if live.atCap then "gold" elseif live.xpReady then "green" else "pink")
+		xpBar.set(if live.atCap then 1 else live.xpRatio, true)
 		if upBtn then
 			local can = not live.atCap and live.xpReady and api.coins() >= live.upgradeCost
-			Ui.setButtonText(upBtn, if live.atCap then PetsCopy.detail.maxLevel else PetsModel.short(live.upgradeCost))
-			Ui.setVariant(upBtn, if can then "good" else "disabled")
+			Ui.setButtonText(upBtn, if live.atCap then PetsCopy.detail.maxLevel else PetsCopy.ui7.levelUp .. "  " .. PetsModel.short(live.upgradeCost))
+			Ui.setVariant(upBtn, if can then "blue" else "grey")
 		end
 	end
 
 	upBtn = Ui.button({
-		text = if card.atCap then PetsCopy.detail.maxLevel else PetsModel.short(card.upgradeCost), label = PetsCopy.detail.upgrade,
-		icon = if card.atCap then nil else "coin", width = bw, height = touch, minSize = api.minTouch, size = Kit.type("label") + 2,
-		variant = "good", Position = UDim2.fromOffset(12, by), ZIndex = 8, sound = false,
+		text = PetsCopy.ui7.levelUp, label = PetsCopy.ui7.levelUp, icon = if card.atCap then nil else "coin", iconSize = math.min(26, L.levelUp.h - 12),
+		width = L.levelUp.w, height = L.levelUp.h, minSize = 1, size = Kit.type("label") + 2,
+		variant = "blue", Position = UDim2.fromOffset(L.levelUp.x, L.levelUp.y), ZIndex = 8, sound = false,
 	}, face)
-	Kit.fit(face, PetsCopy.detail.upgrade, Kit.type("micro"), C.muted, Enum.TextXAlignment.Center, UDim2.fromOffset(bw, 14), UDim2.fromOffset(12, by - 15)).ZIndex = 6
 	upBtn:SetAttribute("OnboardingKey", "PetUpgrade") -- onboarding4 points its guide at this
 	paint()
 	Locks.bind(upBtn, "PetUpgrade", { compact = true, name = PetsCopy.detail.upgrade })
@@ -185,10 +183,12 @@ function DetailCard.build(content: Instance, api: any, card: PetsModel.Card, dep
 			live = nc
 		end
 		local gained = live.level - before.level
-		Motion.countTo(powerLabel, before.power, live.power, 0.35, PetsModel.short)
-		Motion.punch(powerLabel, 0.18 + math.min(0.2, gained * 0.03))
-		local at = Kit.centre(powerLabel)
-		Motion.floatText(at, PetsCopy.render(PetsCopy.detail.levelUp, { n = gained }), Theme.grad.good.top, { size = 26 })
+		local pl = powerLabel
+		if pl then
+			Motion.countTo(pl, before.power, live.power, 0.35, PetsModel.short)
+			Motion.punch(pl, 0.18 + math.min(0.2, gained * 0.03))
+		end
+		Motion.floatText(Kit.centre(upBtn), PetsCopy.render(PetsCopy.detail.levelUp, { n = gained }), T7.accent.green.base, { size = 26 })
 		api.audio.play(if gained > 1 then "petLevelUp" else "upgradeBuy", 0.6)
 		paint()
 	end
@@ -238,29 +238,42 @@ function DetailCard.build(content: Instance, api: any, card: PetsModel.Card, dep
 		end
 	end)
 
-	-- equip / unequip
-	local eqBtn: any
-	eqBtn = Kit.action(face, api, if card.equipped then PetsCopy.detail.unequip else PetsCopy.detail.equip, true, function()
+	-- equip / unequip: the one primary (green) action of the screen
+	Kit.action(face, api, if card.equipped then PetsCopy.detail.unequip else PetsCopy.detail.equip, true, function()
 		local res = PetsNet.equip(api, card.uid, not card.equipped)
 		if res.ok and not card.equipped then
 			local target = hooks.slotTarget()
 			if target and img then
 				local iconId = api.config.Icons and api.config.Icons[card.creatureId]
-				Motion.flyFrom(img, target, if type(iconId) == "string" then iconId else "heart", 1, { size = 64 })
+				Motion.flyFrom(img, target, if type(iconId) == "string" then iconId else "pets", 1, { size = 64 })
 			end
 			api.audio.play("goalDone", 0.5)
 		end
-	end, { variant = if card.equipped then "neutral" else "button", width = bw, height = touch, size = Kit.type("label") + 2,
-		Position = UDim2.fromOffset(12 + bw + gap, by), ZIndex = 8 })
+	end, { variant = if card.equipped then "paper" else "green", width = L.equip.w, height = L.equip.h, size = Kit.type("button"),
+		Position = UDim2.fromOffset(L.equip.x, L.equip.y), ZIndex = 8 })
 
-	-- fuse
-	local fuseBtn = Kit.action(face, api, PetsCopy.detail.fuse, true, function()
-		hooks.onFuse(card.uid)
-	end, { variant = "pink", width = bw, height = touch, size = Kit.type("label") + 2, icon = "sparkle",
-		Position = UDim2.fromOffset(12 + (bw + gap) * 2, by), ZIndex = 8 })
-	Locks.bind(fuseBtn, "Fusion", { compact = true, name = PetsCopy.fuse.title })
-	local _ = eqBtn
-	return Kit.holder(face)
+	-- release: red and the smallest; a second tap within three seconds confirms (it cannot be undone)
+	local armedAt = -math.huge
+	local relBtn: any
+	relBtn = Kit.action(face, api, PetsCopy.ui7.release, not card.equipped, function()
+		if os.clock() - armedAt > 3 then
+			armedAt = os.clock()
+			api.toasts.showText("PetRelease", PetsCopy.ui7.releaseConfirm, "warn", 2.4)
+			Motion.shake(relBtn.Parent or relBtn, { flash = false, amplitude = 5 })
+			return
+		end
+		armedAt = -math.huge
+		local ok, res = pcall(api.net.invoke, "ReleaseCreature", card.uid)
+		if ok and type(res) == "table" and res.ok then
+			local gained = if type(res.data) == "table" and type(res.data.coinsGained) == "number" then res.data.coinsGained else 0
+			api.toasts.showText("PetReleased", PetsCopy.render(PetsCopy.ui7.released, { coins = PetsModel.short(gained) }), "good", 2.2)
+			hooks.onReleased(card.uid)
+		else
+			api.audio.play("denied", 0.5)
+		end
+	end, { variant = "red", width = L.release.w, height = L.release.h, size = Kit.type("label"),
+		Position = UDim2.fromOffset(L.release.x, L.release.y), ZIndex = 8 })
+	return holder
 end
 
 return DetailCard

@@ -603,6 +603,25 @@ Copy.ui7Hud = {
 	flockSoon = "Golden Flock in {time}",
 }
 
+-- ui7: kit and panels (brief 1)
+Copy.panels.dailyStreakChip = "{n}-day streak"
+Copy.ui7 = {
+	teamTitle = "Team",
+	teamOut = "{n} of {max} out",
+	teamChip = "Team {n} / {max}",
+	teamBoost = "Team boost",
+	owned = "{n} / {max}",
+	levelShort = "Lv {n}",
+	level = "Level {n}",
+	unknown = "?",
+	found = "Found {n} / {max}",
+	claim = "Claim",
+	lockedAt = "Opens at {what}",
+	questTabs = { today = "Today", rush = "Rush", weekly = "Weekly" },
+	questsInGoals = "These quests are in your Goals.",
+	openGoals = "Open Goals",
+}
+
 -- ui7: shop and remaining panels (brief 4). Shop card lines follow the mock (ui7_mock_shop_*): one benefit line on
 -- PC (two at most), a shorter one on phones.
 Copy.ui7shop = {

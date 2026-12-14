@@ -4,7 +4,31 @@
 
 local PetsCopy = {}
 
-PetsCopy.tabs = { pets = "Pets", fuse = "Fuse" }
+PetsCopy.tabs = { pets = "All pets", fuse = "Fuse", eggs = "Eggs" }
+
+-- ui7 (Paintbox) Pets panel
+PetsCopy.ui7 = {
+	teamTitle = "Team",
+	teamOut = "{n} of {max} out",
+	teamChip = "Team {n} / {max}",
+	teamBoost = "Team boost",
+	teamBoostNone = "Equip a pet",
+	count = "{n} / {max}",
+	sort = "Sort: {mode}",
+	level = "Level {n}",
+	xp = "{have} / {need} XP",
+	xpMax = "Max level",
+	power = "Pet power",
+	ownBoost = "{trait} boost",
+	traitLine = "Trait: {trait}",
+	levelUp = "Level up",
+	release = "Release",
+	releaseConfirm = "Tap again to release",
+	released = "Released for {coins} coins",
+	slotLevel = "Lv {n}",
+	eggsBody = "Hatch new pets from pods.",
+	eggsOpen = "Open pods",
+}
 
 PetsCopy.team = {
 	title = "Team power",

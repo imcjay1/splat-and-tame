@@ -101,3 +101,14 @@ Nothing in the centre of the screen may overlap anything else. Everything centre
 Modal UI must free the pointer on PC: `Cursor.hold("name")` when it opens and `Cursor.release("name")` when it closes (`Panels`, Notify cards and the Goals panel already do). It turns the blaster and its crosshair off and keeps the mouse unlocked and visible.
 
 Roblox's PlayerList is switched off; `Leaderboard` shows a compact list on Tab under the stage strip.
+
+## 6. Paintbox kit (UI pass 7)
+
+`UiKit` draws the brand book's block from `Theme7` through the pure rules in `Kit7.luau`. Function names and arguments are unchanged.
+
+- Variant keys: `green blue pink gold orange red violet teal grey paper plate card well`, `feature:<id>`, `island:<Id>`, `rarity:<Id>`. Old keys (`good`, `button`, `sunk`...) still map (`Kit7.LEGACY`).
+- Text: `Ui.text({ ink = true | "soft" | "faint" })` for ink on paper (no outline); the default is white with the ink outline. In panels, `Kit.label` and `Kit.fit` default to ink.
+- New pieces: `Ui.well`, `Ui.plate`, `Ui.tag`, `Ui.header`, `Ui.lockTile`, `Ui.burst`, `Ui.robux`; `Ui.tabs(parent, rows, onSelect, { accent, rail })` with rows as a string or `{ label, icon, accent }`.
+- Panel modules: `feature` (header colour), `icon7` (3D icon), `rail` (phone tab rail), `noClose`, `fixed` (a body that does not scroll; `true` or `function(tab)`), `side = function(tab, fullW, form)` (width of a right-hand column that never scrolls: `api.side`, `api.sideW`, `api.sideH`). Also `api.headerRight`, `api.tabsRight`, `api.shell`, `api.gap`, `api.padding`.
+- A creature anywhere is `PetCard.block(parent, api, spec)` (the rarity block; `found = false` gives the lock tile).
+- Icons: `Ui.icon("<ui7 key>", size)`; ids come from `Shared.Ui.Icons7` into `Assets.ui7`.
