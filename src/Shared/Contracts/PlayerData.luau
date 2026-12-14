@@ -49,6 +49,9 @@ local PlayerData = {}
 -- v3 (pass 4, 13 Dec): pet levels and stars on pen entries, copies, player level and XP, the stat tree, streak
 -- grace, milestones, rush and weekly quests, onboarding, unlock baseline, pods. Nothing is removed.
 -- v4 (14 Dec movement): settings.alwaysSprint and settings.autoRun (both off). Nothing is removed.
+-- Pass 9 devices (no version bump: additive, filled by fillMissing on every load): settings.uiSmall and
+--    settings.uiLarge (both off = Normal), the Settings "UI size" option. Two booleans, so they travel through the
+--    existing SetSetting remote; the server keeps them from both being on.
 PlayerData.VERSION = 4
 -- The DataStore name stays "PlayerData_v1": profiles carry their own version and migrate on load.
 PlayerData.DATASTORE_NAME = "PlayerData_v1" -- Economy: one key per player, "u_<userId>"
@@ -126,7 +129,7 @@ export type Data = {
 		robuxSpent: number,
 	},
 
-	settings: { lowEffects: boolean, music: boolean, sfx: boolean, skipCinematics: boolean, reducedMotion: boolean, alwaysSprint: boolean, autoRun: boolean },
+	settings: { lowEffects: boolean, music: boolean, sfx: boolean, skipCinematics: boolean, reducedMotion: boolean, alwaysSprint: boolean, autoRun: boolean, uiSmall: boolean, uiLarge: boolean },
 
 	-- pass 4 (v3)
 	copies: { [string]: number }, -- CreatureId -> unspent copies (Config.PetPower: what fusion spends)
@@ -219,7 +222,7 @@ function PlayerData.default(now: number): Data
 		},
 		-- v4 (14 Dec movement): alwaysSprint is the sprint toggle (touch tile and Settings); autoRun means the player uses
 		-- auto-run (the tile is highlighted). It never starts a run on join: running starts with a tap or R each session.
-		settings = { lowEffects = false, music = true, sfx = true, skipCinematics = false, reducedMotion = false, alwaysSprint = false, autoRun = false },
+		settings = { lowEffects = false, music = true, sfx = true, skipCinematics = false, reducedMotion = false, alwaysSprint = false, autoRun = false, uiSmall = false, uiLarge = false },
 		copies = {},
 		level = 1,
 		xp = 0,
@@ -611,7 +614,7 @@ export type ClientState = {
 	boosts: { luckUntil: number, doubleCoinsUntil: number, inviteUntil: number },
 	offline: { pendingCoins: number, pendingSeconds: number },
 	stats: { tames: number, mythics: number, secrets: number },
-	settings: { lowEffects: boolean, music: boolean, sfx: boolean, skipCinematics: boolean, reducedMotion: boolean, alwaysSprint: boolean, autoRun: boolean },
+	settings: { lowEffects: boolean, music: boolean, sfx: boolean, skipCinematics: boolean, reducedMotion: boolean, alwaysSprint: boolean, autoRun: boolean, uiSmall: boolean, uiLarge: boolean },
 	-- derived by Economy, not saved:
 	incomePerSecond: number,
 	penCapacity: number,
