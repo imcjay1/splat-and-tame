@@ -219,6 +219,38 @@ local function goalShape(collapsed: boolean): (number, number, number, number)
 	return 0, 0, r.w, r.h
 end
 
+-- ui8 HUD phone 4: the compact phone's "+" (more) and the folded objective tab carry no caption. The first time each
+-- shows in a session a small ink caption chip names it under the button for a few seconds. The chips live on a plain
+-- layer over the HUD (a block's CanvasGroup would clip them).
+local CAPTION_SECONDS = 5
+local captionShown: { [string]: boolean } = {}
+local function showCaption(key: string, r: Rect, text: string)
+	local layer = els.captionLayer
+	if captionShown[key] or not layer or not layoutInfo then
+		return
+	end
+	captionShown[key] = true
+	local s = layoutInfo.scale
+	local size = math.ceil(13 / s)
+	local w = math.ceil(#text * size * 0.62) + 20
+	local h = math.ceil(size * 1.9)
+	local holder, face = Ui.surface({ Name = "Caption_" .. key, radius = Theme7.radius.chip, elevation = 1, fill = "plate", stroke = Theme7.outline.thin, ZIndex = 8 }, layer)
+	holder.AnchorPoint = Vector2.new(0.5, 0)
+	holder.Size = UDim2.fromOffset(w, h)
+	holder.Position = UDim2.fromOffset(r.x + r.w / 2, r.y + r.h + Layout.SPACING.hudBleed.bottom + math.ceil(6 / s))
+	local label = Ui.text({ Name = "Label", text = text, font = "bodyBold", size = size, outline = false, Size = UDim2.fromScale(1, 1), ZIndex = 9 }, face)
+	label.Active = false
+	Motion.popIn(holder)
+	task.delay(CAPTION_SECONDS, function()
+		if holder.Parent then
+			Motion.fade(holder, 1, Motion.dur.base)
+			task.delay(Motion.dur.base + 0.05, function()
+				holder:Destroy()
+			end)
+		end
+	end)
+end
+
 local function applyGoalFold(collapsed: boolean, instant: boolean?)
 	if not hudRects or not els.goalHolder then
 		return
@@ -241,6 +273,9 @@ local function applyGoalFold(collapsed: boolean, instant: boolean?)
 			els.goalContent.Visible = true
 		end
 	end)
+	if goalCollapsed and not hudHidden and not centreBusy then
+		showCaption("goal", hudRects.goalTab, Copy.ui7Hud.goalCaption)
+	end
 end
 
 -- Open the objective pill for `seconds` (a new objective, a tap, a pulse). Elsewhere it never folds.
@@ -322,7 +357,43 @@ local function applyXpScale()
 		pcall(function()
 			(widget :: any).Interactable = k == 1
 		end)
+		-- ui8 HUD phone 5: the "203 / 788 XP" line would draw under the 12 pt floor at this size: hidden (the level
+		-- badge carries the number)
+		local label = widget:FindFirstChild("Xp", true)
+		if label and label:IsA("TextLabel") then
+			label.Visible = k == 1
+		end
 	end
+end
+
+-- ui8 HUD PC 5 (A9): the coin plate's width follows its content: the coin, the count, 8 px, then the +n/s chip, with
+-- 12 px padding and a minimum of 220 (the layout rect is the maximum). The 0-coin spawn plate is no longer a wide empty
+-- slab. Compact phones keep their fixed small plate. The count is measured at its cap size by a hidden twin label.
+local function hugPlate()
+	local r, info = hudRects, layoutInfo
+	if not r or not info or not els.pill then
+		return
+	end
+	local fullW, h = r.pill.w, r.pill.h
+	local w = fullW
+	local incW = r.income.w
+	local incomeOn = els.incomeHolder.Visible
+	local coinSize = math.floor(h * 1.25)
+	local amountX = math.floor(coinSize * 0.75)
+	if not r.compact then
+		local m = els.amountMeasure
+		m.TextSize = els.amount:GetAttribute("FitMax") or els.amount.TextSize
+		m.Text = els.amount.Text
+		local textW = m.TextBounds.X / math.max(info.scale, 0.01)
+		if textW > 0 then
+			w = amountX + textW + (if incomeOn then 8 + incW + 10 else 12)
+			w = math.clamp(w, math.min(220, fullW), fullW)
+		end
+	end
+	centre(els.pill, (fullW - w) / 2, 0, w, h)
+	local incX = (fullW + w) / 2 - incW - (if r.compact then (r.coins.x + r.coins.w - r.income.x - incW) else 10)
+	centre(els.incomeHolder, incX, r.income.y - r.coins.y, incW, r.income.h)
+	els.amount.Size = UDim2.new(0, math.max(40, w - amountX - (if incomeOn then incW + 16 else 12)), 1, 0)
 end
 
 ------------------------------------------------------------------------ build
@@ -353,6 +424,15 @@ local function buildCoins(root: Instance)
 	}, face)
 	amount.TextXAlignment = Enum.TextXAlignment.Left
 	els.amount = amount
+	-- the count's twin at its cap size, invisible, so the plate can hug the number (hugPlate)
+	local measure = Ui.make("TextLabel", {
+		Name = "AmountMeasure", BackgroundTransparency = 1, TextTransparency = 1, FontFace = amount.FontFace, TextSize = amount.TextSize,
+		Text = "", Size = UDim2.fromOffset(2000, 10), Position = UDim2.fromOffset(-4000, 0), Active = false,
+	}, face)
+	els.amountMeasure = measure
+	amount:GetPropertyChangedSignal("Text"):Connect(function()
+		hugPlate()
+	end)
 	-- QA ui7c m1: the count-up's closing punch (Motion.countTo, up to 1.26 x) grew the number over the +n/s chip for
 	-- half a second. The punch scales from the label's left edge, so it is capped where the text would leave its
 	-- own box (which ends short of the chip): TextBounds and AbsoluteSize scale together, so their ratio holds.
@@ -527,13 +607,25 @@ local relayoutSlots: () -> () = function() end
 local function fitTile(face: any, size: number, captioned: boolean)
 	local icon = face:FindFirstChild("Icon")
 	if icon and icon:IsA("GuiObject") then
-		local k = if captioned then 0.6 else Theme7.component.hudButton.iconScale
+		-- ui8 HUD PC 4: a captioned rail tile keeps its icon in the upper 72 % (sized 66 % so it never meets the
+		-- caption); icon-only tiles use the book's utility scale
+		local k = if captioned then 0.66 else Theme7.component.hudButton.iconScale
 		icon.Size = UDim2.fromOffset(math.floor(size * k), math.floor(size * k))
-		icon.Position = UDim2.fromScale(0.5, if captioned then 0.4 else 0.48)
+		icon.Position = UDim2.fromScale(0.5, if captioned then 0.37 else 0.48)
 	end
 	local label = face:FindFirstChild("Label")
 	if label and label:IsA("GuiObject") then
 		label.Visible = captioned
+		if captioned and label:IsA("TextLabel") then
+			-- the caption in `label` (16 on PC), inside the face's lower 28 %, never below the readable floor
+			label.AnchorPoint = Vector2.new(0.5, 0.5)
+			label.Position = UDim2.fromScale(0.5, 0.86)
+			label.Size = UDim2.new(1, -6, 0.28, 0)
+			local info = layoutInfo
+			local cap = Theme7.type("label", form(), if info then info.scale else 1)
+			label:SetAttribute("FitMin", math.ceil(12 / (if info then info.scale else 1)))
+			Ui.setFitMax(label, math.min(cap, math.floor(size * 0.26)))
+		end
 	end
 end
 
@@ -628,6 +720,7 @@ function Hud.applyLayout(info: Layout.Info, rects: Layout.Hud)
 	setLabelCap(els.amount, math.min(Theme7.type("hero", info.form, info.scale), rects.pill.h - 6))
 	centre(els.incomeHolder, rects.income.x - rects.coins.x, rects.income.y - rects.coins.y, rects.income.w, rects.income.h)
 	setLabelCap(els.income, if rects.compact then math.max(10, math.floor(rects.income.h * 0.7)) elseif info.form == "phone" then (if info.landscape then 14 else 15) else 16)
+	hugPlate()
 
 	-- goal card
 	setBlock(els.goalBlock, rects.goal)
@@ -1831,6 +1924,9 @@ local function settleBlocks()
 		end
 	end
 	if compactNow() then
+		if entrancePlayed and not hudHidden and not centreBusy and els.moreBlock and not els.moreBlock.off then
+			showCaption("more", hudRects.more, Copy.ui7Hud.moreCaption)
+		end
 		if not goalCollapsed and not goalAnimating and now > goalExpandUntil then
 			applyGoalFold(true)
 		end
@@ -1884,6 +1980,7 @@ local function frame(dt: number)
 end
 
 function Hud.init(root: Instance)
+	els.captionLayer = Ui.make("Frame", { Name = "Captions", BackgroundTransparency = 1, Size = UDim2.fromScale(1, 1), ZIndex = 8, Active = false }, root)
 	buildCoins(root)
 	buildGoal(root)
 	buildChips(root)
@@ -1970,7 +2067,10 @@ function Hud.init(root: Instance)
 			return
 		end
 		local rate = state.incomePerSecond or 0
-		els.incomeHolder.Visible = rate > 0
+		if els.incomeHolder.Visible ~= (rate > 0) then
+			els.incomeHolder.Visible = rate > 0
+			hugPlate()
+		end
 		if rate > 0 then
 			els.income.Text = Copy.render(Copy.hud.incomeShort, { rate = Format.rate(rate) })
 		end

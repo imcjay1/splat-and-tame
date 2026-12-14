@@ -169,7 +169,7 @@ function HudSlots.register(spec: SlotSpec): Slot
 	}
 	if spec.featureId then
 		-- locked until the server's first Unlock_ push (or the retention resolver) says otherwise (review #5)
-		e.lock = Locks.bind(face, spec.featureId, { name = spec.label, compact = true, defaultLocked = true, padlockPt = 24 })
+		e.lock = Locks.bind(face, spec.featureId, { name = spec.label, compact = true, defaultLocked = true, padlockPt = 24, variant = variant })
 	end
 	local handle: Slot = {
 		button = face,

@@ -35,6 +35,7 @@ export type BindOpts = {
 	name: string?, -- display name for the "<name> unlocked" toast
 	defaultLocked: boolean?,
 	compact: boolean?, -- padlock only, no label (small buttons)
+	variant: string?, -- the fill to restore on unlock when the face did not record one (ui8 HUD PC 1)
 	padlockPt: number?, -- the padlock's size on SCREEN (pt), whatever the UI scale: HUD tiles ask for the book's 24 to 28
 	onLockedTap: (() -> ())?,
 }
@@ -79,6 +80,17 @@ end
 function Locks.text(featureId: string): string
 	local _, req = current(featureId)
 	return LockModel.text(req, Copy.locks, reqName)
+end
+
+-- The fill a locked face goes back to: what it recorded, else the caller's, else its feature's colour.
+local FEATURE_ALIAS: { [string]: string } = { travelmap = "map", dailygift = "daily", stattree = "skills" }
+function Locks.restoreVariant(featureId: string, given: string?): string?
+	if given and given ~= "" then
+		return given
+	end
+	local id = string.lower(featureId)
+	id = FEATURE_ALIAS[id] or id
+	return if Theme7.feature[id] then "feature:" .. id else nil
 end
 
 function Locks.isLocked(featureId: string): boolean
@@ -265,8 +277,23 @@ local function buildOverlay(featureId: string, b: Bound)
 		corner:Clone().Parent = overlay
 	end
 	if kitFace then
-		overlay:SetAttribute("WasVariant", LockModel.restoreVariant({ button:GetAttribute("Variant"), button:GetAttribute("WasVariant"), button:GetAttribute("BuiltVariant") }) or "")
+		-- the colour to restore: what the face recorded (Polish 8 item 1, LockModel.restoreVariant), else the caller's
+		-- or the feature's own colour
+		local was = LockModel.restoreVariant({ button:GetAttribute("Variant"), button:GetAttribute("WasVariant"), button:GetAttribute("BuiltVariant") })
+			or Locks.restoreVariant(featureId, b.opts.variant)
+		overlay:SetAttribute("WasVariant", was or "")
 		Ui.setVariant(button, "grey")
+		-- ui8 HUD PC 6: a locked tile keeps a hint of its feature, its block edge in the feature's colour, so a row of
+		-- locked tiles is not a row of identical grey squares
+		local fillKey = was
+		local holder = button.Parent
+		local shadow = if holder then holder:FindFirstChild("Shadow") else nil
+		if type(fillKey) == "string" and fillKey ~= "" and shadow and shadow:IsA("Frame") then
+			local ok, f = pcall(Ui.resolveFill, fillKey)
+			if ok and f then
+				shadow.BackgroundColor3 = Ui.rgb(f.shadow)
+			end
+		end
 	end
 	-- mute the button's own art while it is locked
 	for _, d in button:GetDescendants() do
