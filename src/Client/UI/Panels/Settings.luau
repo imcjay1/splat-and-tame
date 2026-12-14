@@ -96,7 +96,7 @@ return {
 			if not Invite.prompt(Copy.panels.inviteMessage) then
 				api.toasts.show("InviteUnavailable")
 			end
-		end, { variant = "gold", width = btnW, height = api.minTouch, size = Kit.type("label"), AnchorPoint = Vector2.new(1, 0.5), Position = UDim2.new(1, -12, 0.5, 0), breathe = true })
+		end, { variant = "green", width = btnW, height = api.minTouch, size = Kit.type("label"), AnchorPoint = Vector2.new(1, 0.5), Position = UDim2.new(1, -12, 0.5, 0), breathe = true }) -- the screen's primary; gold is money (N14)
 		invBtn.ZIndex = 8
 
 		for i, def in rows do

@@ -22,6 +22,8 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Config = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("Config")) :: any
 
 local GuideMath = require(script.Parent.GuideMath)
+local Coach = require(script.Parent.Coach)
+local HudRects = require(script.Parent.HudRects)
 local Paint = require(script.Parent.Paint)
 local Route = require(script.Parent.Route)
 local RouteMath = require(script.Parent.RouteMath)
@@ -285,6 +287,20 @@ local function updateEdge(pos: Vector3?)
 			pcall(refreshInsets, vp.X, vp.Y)
 		end
 		shown, x, y, rot = GuideMath.edgeArrow(v.X, v.Y, v.Z > 0, vp.X, vp.Y, nil, insets)
+		if shown then
+			-- then slide along the edge off every HUD button and the coach bubble, read live (QA ui7b N7: the disc
+			-- sat on the rail tiles and peeked over the tip pill). HUD rects are in the inset space; this gui is not.
+			local dy = GuiService:GetGuiInset().Y
+			local avoid = {}
+			for _, r in HudRects.list() do
+				table.insert(avoid, { x = r.x, y = r.y + dy, w = r.w, h = r.h })
+			end
+			local okC, cr = pcall(Coach.rect)
+			if okC and cr then
+				table.insert(avoid, { x = cr.x, y = cr.y + dy, w = cr.w, h = cr.h })
+			end
+			x, y = GuideMath.clearAlongEdge(x, y, holder.AbsoluteSize.X, avoid, vp.X, vp.Y)
+		end
 	end
 	if shown then
 		holder.Position = UDim2.fromOffset(x, y)

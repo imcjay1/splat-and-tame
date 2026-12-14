@@ -40,6 +40,26 @@ function UnlockCards.point(featureId: string)
 	task.delay(POINT_SECONDS, HudPointer.hide)
 end
 
+-- StageBanner (lazily: it lives in UI and must not be required before it is ready).
+local function stageBanner(): any
+	local mod = UI:FindFirstChild("StageBanner")
+	if not mod or not mod:IsA("ModuleScript") then
+		return nil
+	end
+	local ok, SB = pcall(require, mod)
+	return if ok and type(SB) == "table" then SB else nil
+end
+
+-- Did a gate's unlock beat already show this feature? Then nothing announces it again (QA ui7b N5).
+function UnlockCards.shownByGate(featureId: string): boolean
+	local SB = stageBanner()
+	if SB and type(SB.shown) == "function" then
+		local ok, res = pcall(SB.shown, featureId)
+		return ok and res == true
+	end
+	return false
+end
+
 local function gateBusy(): boolean
 	local cur = Present.current()
 	return cur ~= nil and string.sub(cur, 1, 5) == "gate:"

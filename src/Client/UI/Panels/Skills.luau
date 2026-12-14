@@ -16,6 +16,7 @@ return {
 	feature = "skills",
 	icon = "star",
 	icon7 = "skills",
+	coinPlate = false, -- the header carries the skill point plate; on phones the coin plate stands down (QA N10)
 	watch = {} :: { string },
 	render = function(content: Instance, api: any, args: any)
 		TreeView.mount(content, api, args)

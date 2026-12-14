@@ -36,6 +36,7 @@ local Layers = require(script.Parent.Layers)
 local Model = require(script.Parent.OnboardingModel)
 local OnboardingState = require(script.Parent.OnboardingState)
 local Card = require(script.Parent.Card)
+local UnlockCards = require(script.Parent.UnlockCards)
 local PaintLayout = require(script.Parent.PaintLayout)
 local Targets = require(script.Parent.Targets)
 
@@ -441,6 +442,18 @@ local function render(prev: Cur)
 		Coach.done()
 	end
 	local view = Model.view(Copy, step, ctx(step.id))
+	-- a gate's unlock beat already introduced this feature (Quests, Pets, Skills, pet upgrades): no second card, the
+	-- guidance starts at once (QA ui7b N5)
+	local feature = Model.waitFeature[step.id]
+	if view.card and feature and UnlockCards.shownByGate(feature) then
+		cardShown[step.id] = true
+		if step.done == "PopupClosed" then
+			Net.send("OnboardingEvent", "PopupClosed")
+		else
+			startGuidance(view, my)
+		end
+		return
+	end
 	if view.card and not cardShown[step.id] then
 		-- the coach line steps aside while the card is up; the guide follows the card
 		setHint(nil)

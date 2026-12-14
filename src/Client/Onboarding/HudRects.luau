@@ -1,0 +1,101 @@
+--!strict
+-- Where the HUD's buttons are right now, so the coach bubble and the edge arrow keep clear of every one of them
+-- (QA ui7b N7). Roblox runtime. Read live from the HUD (the phone HUD is re-laid out per device, so nothing here is
+-- hard-coded): every visible button in the HUD ScreenGui, the HudSlots tiles and the XP bar. Screen px in the
+-- CoreUISafeInsets space (the HUD's own AbsolutePosition space). Refreshed at most twice a second.
+
+local Players = game:GetService("Players")
+
+local UI = script.Parent.Parent:WaitForChild("UI")
+
+local HudRects = {}
+
+export type Rect = { x: number, y: number, w: number, h: number }
+
+local cache: { Rect } = {}
+local cachedAt = -math.huge
+local HUD_GUI = "SplatUI"
+
+local function shown(g: GuiObject): boolean
+	local node: Instance? = g
+	while node and node:IsA("GuiObject") do
+		if not (node :: GuiObject).Visible then
+			return false
+		end
+		node = node.Parent
+	end
+	if node and node:IsA("ScreenGui") and not node.Enabled then
+		return false
+	end
+	return g.AbsoluteSize.X > 12 and g.AbsoluteSize.Y > 12
+end
+
+local function rectOf(g: GuiObject): Rect
+	local p, s = g.AbsolutePosition, g.AbsoluteSize
+	return { x = p.X, y = p.Y, w = s.X, h = s.Y }
+end
+
+local function collect(): { Rect }
+	local out: { Rect } = {}
+	local pg = Players.LocalPlayer:FindFirstChild("PlayerGui")
+	if not pg then
+		return out
+	end
+	local vp = workspace.CurrentCamera and workspace.CurrentCamera.ViewportSize or Vector2.new(1280, 720)
+	local hud = pg:FindFirstChild(HUD_GUI)
+	if hud then
+		for _, d in hud:GetDescendants() do
+			if d:IsA("GuiButton") and shown(d) then
+				local r = rectOf(d)
+				-- full-screen tap catchers and backdrops are not buttons a bubble must avoid
+				if r.w < vp.X * 0.5 and r.h < vp.Y * 0.5 then
+					table.insert(out, r)
+				end
+			end
+		end
+	end
+	-- HudSlots tiles (their holders are a little larger than the button faces)
+	local mod = UI:FindFirstChild("HudSlots")
+	if mod and mod:IsA("ModuleScript") then
+		local ok, slots = pcall(require, mod)
+		if ok and type(slots) == "table" and type((slots :: any).list) == "function" then
+			local okL, list = pcall((slots :: any).list)
+			if okL and type(list) == "table" then
+				for _, e in list do
+					local h = e.holder or e.button
+					if typeof(h) == "Instance" and h:IsA("GuiObject") and shown(h) then
+						table.insert(out, rectOf(h))
+					end
+				end
+			end
+		end
+	end
+	local xp = pg:FindFirstChild("XpBar", true)
+	if xp and xp:IsA("GuiObject") and shown(xp) then
+		table.insert(out, rectOf(xp))
+	end
+	return out
+end
+
+-- HUD rects in screen px (CoreUISafeInsets space).
+function HudRects.list(): { Rect }
+	local now = os.clock()
+	if now - cachedAt > 0.5 then
+		cachedAt = now
+		local ok, res = pcall(collect)
+		cache = if ok then res else {}
+	end
+	return cache
+end
+
+-- The same rects divided by the UI scale (design px, for the scaled coach layer).
+function HudRects.design(scale: number): { Rect }
+	local s = math.max(scale, 0.01)
+	local out: { Rect } = {}
+	for i, r in HudRects.list() do
+		out[i] = { x = r.x / s, y = r.y / s, w = r.w / s, h = r.h / s }
+	end
+	return out
+end
+
+return HudRects

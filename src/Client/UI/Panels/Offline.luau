@@ -57,7 +57,7 @@ return {
 		local chipH = T.pick(T.component.chip.height, form)
 		local amountH = T.type("hero", form) + 12
 		local bodyH = T.type("bodyL", form) + 8
-		local sceneH, showBody = PanelModels.offlineBudget(H, bodyH, amountH, chipH + 4, btnH + 4 + T.edge.button)
+		local sceneH, showBody = PanelModels.offlineBudget(H, bodyH, amountH, chipH + 4, btnH + 4 + T.edge.button, 10, 8)
 		local items: { GuiObject } = {}
 		if sceneH > 0 then
 			table.insert(items, scene(content, api, sceneH))

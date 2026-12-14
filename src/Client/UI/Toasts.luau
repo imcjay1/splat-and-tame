@@ -144,6 +144,12 @@ local function build(item: ToastQueue.Item)
 		align = Enum.TextXAlignment.Left, wrapped = true, scaled = true, ZIndex = 5,
 	}, face)
 	label.Name = "Label"
+	-- one line, always (brand book 4.7; QA ui7 round 2, N18 found two-line toasts): the text shrinks to fit the
+	-- pill, down to 11 px, and never wraps
+	label.TextWrapped = false
+	local fitC = label:FindFirstChildOfClass("UITextSizeConstraint") or Instance.new("UITextSizeConstraint")
+	fitC.MinTextSize = 11
+	fitC.Parent = label
 	if style.tint or item.tone ~= "info" then
 		-- the key colour on the dark plate: lifted until it reads (4.5:1 on the plate)
 		label.TextColor3 = Ui.rgb(TierStyle.ensureContrast(tone[1], Theme7.colours.plate, 4.5))
@@ -263,14 +269,40 @@ local function reallyShow(key: string, text: string, tone: string, seconds: numb
 end
 
 -- `style` (ToastQueue.Style): tint, compact, group. `count` > 1 shows the row already counted up ("x3").
+-- The panel host's inline notice: (text, tone) -> shown? While a panel is open a refusal is shown there.
+local inlineSink: ((string, string) -> boolean)? = nil
+function Toasts.setInlineSink(fn: ((string, string) -> boolean)?)
+	inlineSink = fn
+end
+
 function Toasts.showText(key: string, text: string, tone: string, seconds: number?, creatureId: string?, style: ToastQueue.Style?, count: number?)
 	local n = math.max(1, count or 1)
 	-- QA ui7 M7: toasts started while a panel was open. The flag from UI.client is polled (up to 0.25 s late) and
 	-- only knows Panels; Cursor knows every modal surface (panels, the Goals panel, cards, offers) the moment it
 	-- opens. Only an action the player just took and was refused (tone "bad") still shows at once.
-	if (panelOpen or Cursor.isFree()) and not NoticeThrottle.isCritical(tone) then
+	local modal = panelOpen or Cursor.isFree()
+	if modal and NoticeThrottle.isCritical(tone) then
+		-- QA ui7 round 2, N8: a refused action's toast was drawn over the open panel. With a panel open it goes
+		-- INTO the panel (the inline notice the panel host registered); over a centre card it waits like the rest.
+		if panelOpen and inlineSink and inlineSink(text, tone) then
+			return
+		end
 		ToastQueue.hold(panelHeld, { key = key, text = text, tone = tone, seconds = seconds, creatureId = creatureId, count = n, style = style }, 6)
 		return
+	end
+	if modal then
+		ToastQueue.hold(panelHeld, { key = key, text = text, tone = tone, seconds = seconds, creatureId = creatureId, count = n, style = style }, 6)
+		return
+	end
+	-- the same plain words again, right after they were shown: once is enough (a live row merges instead)
+	if style == nil and not NoticeThrottle.isCritical(tone) then
+		local live = false
+		for _, it in queue.items do
+			live = live or it.key == key
+		end
+		if not live and not NoticeThrottle.allow(throttle, "repeat:" .. key, text, os.clock(), NoticeThrottle.REPEAT_SECONDS) then
+			return
+		end
 	end
 	if ToastQueue.isPaused(pause) then
 		ToastQueue.hold(held, { key = key, text = text, tone = tone, seconds = seconds, creatureId = creatureId, count = n, style = style }, 6)
@@ -415,7 +447,7 @@ function Toasts.init(_root: Instance)
 			local pulled = false
 			for i = #queue.items, 1, -1 do
 				local it = queue.items[i]
-				if not NoticeThrottle.isCritical(it.tone) then
+				do
 					table.remove(queue.items, i)
 					table.insert(panelHeld, 1, { key = it.key, text = it.text, tone = it.tone, seconds = it.seconds, count = it.count, style = it.style })
 					remove(it)

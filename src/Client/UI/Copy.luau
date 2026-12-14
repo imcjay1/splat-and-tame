@@ -19,7 +19,7 @@ Copy.toasts = {
 	Busy = { text = "Busy, try again in a moment", tone = "info" },
 	OutOfStock = { text = "Sold out until the next restock", tone = "bad" },
 	EggBought = { text = "Pod bought", tone = "good" },
-	DailyGiftClaimed = { text = "Daily gift claimed. Come back tomorrow.", tone = "good", seconds = 3.5 },
+	DailyGiftClaimed = { text = "Daily gift claimed", tone = "good", seconds = 3.5 },
 	DailyGiftReady = { text = "Your daily gift is ready", tone = "info", seconds = 3.5 },
 	AlreadyClaimed = { text = "Already claimed", tone = "info" },
 	NotReady = { text = "Not ready yet", tone = "info" },
@@ -325,6 +325,7 @@ Copy.panels = {
 	indexSetFound = "{found} / {total} found",
 	dailyClaimDay = "Claim day {day}",
 	dailyNext = "Next gift in {time}",
+	dailyStreakStart = "Claim every day to build a streak",
 	dailyLuckShort = "{minutes}m", -- tile text: short so it fits one line on the 60 px tiles
 	eggsSoldOut = "Sold out",
 	offlineAway = "You were away for {away}",
@@ -688,6 +689,11 @@ Copy.ui7panels = {
 	settingsOff = "Off",
 	unlockGate = "Open the gate",
 	eggOdds = "Odds",
+}
+
+-- ui7: skills (brief 3)
+Copy.ui7skills = {
+	levelReward = "Level {level} reward",
 }
 
 return Copy

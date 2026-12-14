@@ -458,7 +458,11 @@ local function phonePlateSpot(): { x: number, y: number, scale: number }?
 	if okI and tl and br then
 		insets = { top = (tl :: Vector2).Y, left = (tl :: Vector2).X, bottom = (br :: Vector2).Y, right = (br :: Vector2).X }
 	end
-	-- the shell Panels is actually drawing (a popup panel such as Welcome back is smaller than a full one)
+	-- QA ui7 round 2, N9: on a popup (Welcome back) the plate sat on the header over the title. A popup has no room
+	-- for it, so the plate stays where the HUD has it.
+	if Panels.isPopup() then
+		return nil
+	end
 	local shell, pscale = Panels.shell()
 	local rects = Layout.hud(info, Hud.buttonCount(), Hud.layoutOpts())
 	local spot = Layout.plateInHeader(shell, pscale, info.scale, insets.top, rects.coins)
@@ -477,6 +481,10 @@ task.spawn(function()
 			Hud.setCoinsOnly("panel", open) -- QA ui7 B6: behind a panel only the coin plate stays
 			Hud.setPlateSpot(if open then phonePlateSpot() else nil) -- phones: the plate rides in the panel header
 		end
+		-- per panel (QA N10): Skills puts the skill point plate in its header, so on a phone the coin plate, which
+		-- would sit on top of it, is taken away for as long as that panel is open
+		local info = currentInfo
+		Hud.setPlateHidden(open and info ~= nil and info.form == "phone" and not Panels.wantsCoinPlate())
 		-- one panel replaced by another (a popup-sized one has a different header): re-seat the plate
 		local cur = if open then Panels.current() else nil
 		if open and cur ~= platePanel then
