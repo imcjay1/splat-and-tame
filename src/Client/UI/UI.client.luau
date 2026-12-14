@@ -143,6 +143,9 @@ end)
 Interact.init(Panels.open)
 StageBanner.init()
 StageBanner.setBusyProbe(Cinematics.isPlaying)
+StageBanner.setCoinHooks(Hud.coinsTarget, function(n: number)
+	Hud.coinBurst(n)
+end)
 AlphaPlates.init()
 Banners.setCinematicProbe(Cinematics.isPlaying)
 
@@ -334,6 +337,11 @@ Net.onEvent("Notify", function(key: string, params: any)
 		return
 	end
 	local action = NotifyPrep.prepare(key, if type(params) == "table" then params else nil, notifyCtx)
+	-- pass 7: a gate opening is the gate moment (one Present item), never a toast
+	if key == "StageUnlocked" and type(params) == "table" and type(params.stageId) == "string" then
+		StageBanner.gateOpened(params.stageId)
+		return
+	end
 	if action.kind == "toast" then
 		Toasts.show(action.key :: string, action.params)
 	elseif action.kind == "panel" then
