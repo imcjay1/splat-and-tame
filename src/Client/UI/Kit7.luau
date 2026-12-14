@@ -122,8 +122,12 @@ export type Shell = {
 -- clears it; otherwise it starts there and gives back height before it would run off the bottom.
 -- A phone panel has no flat shadow (the shell hides it): every pixel of height there is worth more than a shadow.
 -- Does a scroller with this canvas and this view (same units) need its bar? Layout rounding is not a scroll.
+-- QA ui7 round 3, m3: Skills on PC ran 9 px over its window and showed a bar for it. A bar earns its place only when
+-- there is a real amount to scroll to, so the slack is 16 px (the content still scrolls under that, without a bar).
+Kit7.SCROLL_SLACK = 16
+
 function Kit7.needsScrollBar(canvas: number, view: number): boolean
-	return view > 0 and canvas - view > 2
+	return view > 0 and canvas - view > Kit7.SCROLL_SLACK
 end
 
 -- Corner padlock size in design px for a tile `side` px across under UIScale `scale`: 24 to 28 px on screen.
