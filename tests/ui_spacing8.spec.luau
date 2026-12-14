@@ -55,4 +55,22 @@ for _, name in Panels.ALL do
 	end)
 end
 
+-- Pass 9: the same walk on phones and tablets held upright and on large screens.
+for _, name in Panels.ALL do
+	t.test("no two elements touch: " .. name .. " upright and on large screens", function()
+		for _, size in Spacing.MORE_SIZES do
+			local where = name .. " @ " .. size.name
+			local m = (Panels :: any)[name](size, Panels.NOW)
+			if name == "skills" and m.mode ~= "row" then
+				continue
+			end
+			local min = if name == "map" then S.header elseif name == "skills" or name == "shop" then S.card else S.sibling
+			Spacing.check(t, where, m.items, min, { cards = S.card, tiles = S.sibling, tabs = S.sibling })
+			if #m.cards > 0 then
+				Spacing.inside(t, where, m.cards, m.frame, S.edge, { "left", "right" })
+			end
+		end
+	end)
+end
+
 return t.finish()
