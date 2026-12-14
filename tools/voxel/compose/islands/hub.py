@@ -56,7 +56,7 @@ PEN_KIT = "P_PenFence_Duo_A"
 PEN_RING = 28
 PEN_Z = -4           # pen centre, local: ring z -18 to +10, gates on both z sides
 SPAWN_Z = 22
-NEST_SPOT = (10, 22)        # R9 Paint Nest: beside the pad (10 studs)
+NEST_SPOT = (10, 22)        # R9 Paint Nest: the P_NestPedestal_A beside the pad (10 studs), marker tagged PaintNest
 SHOWCASE_SPOT = (-9, 14)    # R10 showcase plinth: beside the near pen gate (12.7 studs)
 # (kit, local x, local z, local yaw, role). Local -x is the player's left looking along the view. Stands: slot 1 left
 # front, 2 left back, 3 right front, 4 right back (validate_layout stand-order), boards facing the pad lane, and out of
@@ -672,13 +672,17 @@ class Hub:
             # PlotShowcaseSpot for the R9 Paint Nest and R10 showcase builders: an invisible part on the ground)
             fr = next((st for st in stands if st.get("upgradeId") == "FireRate"), None)
             nest, show = w(*NEST_SPOT), w(*SHOWCASE_SPOT)
+            # the Paint Nest pedestal (R9) beside the pad
+            self.box_for(self.add("P_NestPedestal_A", nest[0], 0, nest[2], yaw, cls="S", plot=P, role="nest"), 0.85,
+                         f"{P} nest pedestal")
             info["markers"] = [mk for mk in (
                 {"name": "Guide_StandFireRate", "p": [fr["p"][0], 3, fr["p"][2]], "size": [4, 6, 4],
                  "tags": ["OnboardingTarget"], "attributes": {"GuideKey": "Stand:FireRate", "PlotIndex": pid}}
                 if fr else None,
                 {"name": "Guide_Pen", "p": [info["pen"]["p"][0], 3, info["pen"]["p"][2]], "size": [6, 6, 6],
                  "tags": ["OnboardingTarget"], "attributes": {"GuideKey": "Pen", "PlotIndex": pid}},
-                {"name": "NestSpot", "p": [nest[0], 0.5, nest[2]], "size": [5, 1, 5], "tags": ["PlotNestSpot"],
+                # the Paint Nest pedestal's top: tag PaintNest is what ui9/nest's NestSpot looks for in each plot
+                {"name": "NestSpot", "p": [nest[0], 3, nest[2]], "size": [3, 0.5, 3], "tags": ["PlotNestSpot", "PaintNest"],
                  "attributes": {"PlotIndex": pid, "FaceYaw": (yaw + 180) % 360}},
                 {"name": "ShowcaseSpot", "p": [show[0], 0.5, show[2]], "size": [5, 1, 5], "tags": ["PlotShowcaseSpot"],
                  "attributes": {"PlotIndex": pid, "FaceYaw": (yaw + 180) % 360}}) if mk]

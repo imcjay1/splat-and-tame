@@ -136,6 +136,13 @@ t.test("hub layout: every plot has decor tiers 0..3, the reserved spots near the
 			end
 		end
 		t.ok(found.PlotNestSpot and found.PlotShowcaseSpot, pid .. " nest and showcase spots within 20 studs")
+		local paintNest = false
+		for _, mk in pl.markers do
+			if table.find(mk.tags or {}, World.Tags.PaintNest or "PaintNest") then
+				paintNest = true
+			end
+		end
+		t.ok(paintNest, pid .. " has a PaintNest-tagged pedestal spot")
 	end
 	local mounts = 0
 	for _, mk in hub.functional.markers do
