@@ -155,6 +155,8 @@ Sounds.keys = {
 	newSpeciesStamp = { id = "rbxassetid://9119909107", group = "SFX", pitchVar = 0.03, maxActive = 1, cooldown = 0.3 },
 	comboStep = { id = "rbxassetid://9119802009", group = "SFX", volVar = 0.08, maxActive = 3, cooldown = 0.04 },
 	comboCoins = { id = "", group = "SFX", maxActive = 2, fallback = "coinBurst" },
+	-- feel/juice9b: the TEAM TAME stamp; the same wood smack as the other stamps, a touch brighter
+	teamTameStamp = { id = "rbxassetid://9119909107", group = "SFX", pitch = 1.1, pitchVar = 0.03, maxActive = 1, cooldown = 0.3, fallback = "flockSparkle" },
 	comboBreak = { id = "", group = "SFX", maxActive = 1, fallback = "uiClose" },
 
 	------------------------------------------------------------------ world FX and feedback moments

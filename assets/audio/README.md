@@ -92,6 +92,7 @@ Sound keys for Splat and Tame. `sounds.json` maps each key to `rbxassetid://<id>
 | spinWin, eventStart | (none) | fall back to jingleEpic / gateFanfare | | | Reserved for retention9. |
 | tameBurstBig | 9116420738 | Magic Transformation 1 (SFX) (hatchBurst's asset) | ProSoundEffects | 2.4 s | Rare+ tame burst (Combat.feelSounds). |
 | newSpeciesStamp | 9119909107 | Table Hit Hand Smacks On Wood Table 10 (SFX) (stampThud's asset) | ProSoundEffects | 0.8 s | NEW SPECIES stamp slam. |
+| teamTameStamp | 9119909107 | Table Hit Hand Smacks On Wood Table 10 (SFX) (stampThud's asset) | ProSoundEffects | 0.8 s | TEAM TAME stamp slam at 1.1x. |
 | comboStep | 9119802009 | Synth Chime Single Synth Tone 3 (toast's asset) | ProSoundEffects | 1.6 s | Combo step; the caller climbs its pitch. |
 | critStop, tameSpin, tameBurst, comboCoins, comboBreak | (none) | fall back to impact, orbitWhoosh, splatPop, coinBurst, uiClose | | | Feel moments kept on their chosen sounds. |
 | gateShatter | 9114592102 | Glass Breaks 11 (SFX) | ProSoundEffects | 2.2 s | Glass breaks with debris shards, 1.15x and trimmed: the gate barrier shattering. |
