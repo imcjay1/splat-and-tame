@@ -814,7 +814,7 @@ def massif(s: Stage):
     pines = ["N_Tree_Pine_L_A", "N_Tree_Pine_M_A", "N_Tree_Pine_M_B", "N_Tree_Pine_M_C", "N_Tree_Puff_M_B"]
     n = 0
     for _ in range(80):
-        if n >= 5:  # (pass 3b: 9 -> 6, pass 5: 5; pays for the stepped walls, ledge trees and falls)
+        if n >= 4:  # (pass 3b: 9 -> 6, pass 5: 5, pass 6: 4; pays for the stepped walls, ledge trees and falls)
             break
         x, z = [round(float(v)) for v in s.rng.uniform(-50, 50, 2)]
         qi, qj = int(x > 0), int(z > 0)
