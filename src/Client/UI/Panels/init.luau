@@ -207,6 +207,9 @@ end
 
 local function applyBands(hasTabs: boolean)
 	local b = bandsNow(hasTabs)
+	-- a module with noClose = true has no close button (welcome back: Collect is the only way out)
+	local openMod = if openName then modules[openName] else nil
+	closeHolder.Visible = not (openMod and openMod.noClose == true)
 	closeHolder.Position = UDim2.fromOffset(b.closeX, b.closeY)
 	closeHolder.Size = UDim2.fromOffset(shell.close, shell.close - Theme7.edge.button)
 	tabsRow.Visible = hasTabs
@@ -395,6 +398,12 @@ end
 
 -- The one way to ask for a close: X, backdrop tap, Escape, the Roblox menu and gamepad B all land here.
 function Panels.requestClose(source: string): boolean
+	-- noClose: the X is hidden and the backdrop, Escape, the Roblox menu and gamepad B do not close it either; the
+	-- panel closes itself (api.close) when its one action is taken
+	local openMod = if openName then modules[openName] else nil
+	if openMod and openMod.noClose == true then
+		return false
+	end
 	if PanelClose.decide(openName ~= nil, source) ~= "close" then
 		return false
 	end

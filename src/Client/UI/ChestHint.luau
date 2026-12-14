@@ -11,7 +11,8 @@ local Workspace = game:GetService("Workspace")
 local ClientState = require(script.Parent.ClientState)
 local Deps = require(script.Parent.Deps)
 local GuideModel = require(script.Parent.GuideModel)
-local Theme = require(script.Parent.Theme)
+local Theme7 = require(script.Parent.Theme7)
+local Paint = require(script.Parent.Parent:WaitForChild("Onboarding"):WaitForChild("Paint"))
 local Ui = require(script.Parent.UiKit)
 
 local ChestHint = {}
@@ -55,7 +56,7 @@ local function ensureMarker()
 	p.Parent = folder
 	local e = Instance.new("ParticleEmitter")
 	e.Texture = "rbxasset://textures/particles/sparkles_main.dmp"
-	e.Color = ColorSequence.new(Ui.rgb(Theme.grad.gold.top))
+	e.Color = ColorSequence.new(Paint.rgb(Theme7.accent.gold.top))
 	e.LightEmission = 1
 	e.Rate = 6
 	e.Lifetime = NumberRange.new(0.9, 1.4)
@@ -65,10 +66,19 @@ local function ensureMarker()
 	e.Transparency = NumberSequence.new({ NumberSequenceKeypoint.new(0, 0.2), NumberSequenceKeypoint.new(1, 1) })
 	e.Enabled = false
 	e.Parent = p
-	local gui = Ui.make("BillboardGui", { Size = UDim2.fromOffset(40, 40), StudsOffset = Vector3.new(0, 3.5, 0), AlwaysOnTop = true, MaxDistance = 80, LightInfluence = 0, Enabled = false }, p)
-	local a = Ui.icon("arrowDown", 32, Theme.grad.gold.top, gui)
-	a.AnchorPoint = Vector2.new(0.5, 0.5)
-	a.Position = UDim2.fromScale(0.5, 0.5)
+	-- Paintbox chest hint: the 3D chest on an ink plate disc, with the gold voxel arrow under it pointing down
+	local gui = Ui.make("BillboardGui", { Size = UDim2.fromOffset(60, 96), StudsOffset = Vector3.new(0, 4.5, 0), AlwaysOnTop = true, MaxDistance = 80, LightInfluence = 0, Enabled = false }, p)
+	local a = Paint.make("Frame", { Name = "Hint", BackgroundTransparency = 1, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.fromScale(1, 1), Active = false }, gui)
+	local disc = Paint.block(a, {
+		name = "Disc", ramp = "plate", size = UDim2.fromOffset(56, 56), position = UDim2.new(0.5, 0, 0, 0), anchor = Vector2.new(0.5, 0),
+		radius = Theme7.radius.pill, outline = Theme7.outline.normal, edge = Theme7.edge.chip, zindex = 2, bevel = false,
+	})
+	local chest = Paint.icon(disc.face, "chest", 40, 4)
+	chest.AnchorPoint = Vector2.new(0.5, 0.5)
+	chest.Position = UDim2.fromScale(0.5, 0.5)
+	local pointer = Paint.arrow(a, 32, 3)
+	pointer.AnchorPoint = Vector2.new(0.5, 1)
+	pointer.Position = UDim2.fromScale(0.5, 1)
 	marker, emitter, arrow = p, e, a
 end
 

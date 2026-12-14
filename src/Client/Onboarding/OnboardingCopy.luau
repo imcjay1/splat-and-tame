@@ -56,7 +56,8 @@ Copy.unlockCards = {
 	MakeGold = { title = "Make Gold", body = "A Shiny pet with 2 stars can become Gold." },
 	Rebirth = { title = "Rebirth unlocked", body = "Start your coins again for double income and a permanent perk." },
 } :: { [string]: { title: string, body: string } }
-Copy.unlockButton = "Nice"
+Copy.unlockButton = "Got it"
+Copy.showMe = "Show me"
 
 -- Lock lines (Locks draws these; kept here so the copy of section 7 lives in one table).
 Copy.locks = {

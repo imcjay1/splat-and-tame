@@ -6,16 +6,19 @@ local UserInputService = game:GetService("UserInputService")
 local Copy = require(script.Parent.Parent.Copy)
 local Format = require(script.Parent.Parent.Format)
 local PanelModels = require(script.Parent.Parent.PanelModels)
-local Theme = require(script.Parent.Parent.Theme)
 local Kit = require(script.Parent.Kit)
 local Motion = require(script.Parent.Parent.Motion)
 local Ui: any = require(script.Parent.Parent.UiKit)
+local Blocks7 = require(script.Parent.Parent.Blocks7)
+local Theme7 = require(script.Parent.Parent.Theme7)
 -- Required lazily: Celebrations pulls in the HUD, which pulls in the panels.
 local function celebrations(): any
 	return require(script.Parent.Parent.Celebrations)
 end
 
-local C = Theme.colours :: any
+local T = Theme7
+-- pass 7 Paintbox: text on the paper body is ink; keep and reset use the green and red onLight tones
+local INK, INK_SOFT = T.colours.ink, T.colours.inkSoft
 
 -- What the server really does (Engine.rebirth, 12 Dec): coins and upgrade levels reset, except the upgrades in
 -- Economy.rebirth.keepUpgrades (Pen Space); stages, creatures, pets and the Index stay. The words live in Copy.
@@ -64,40 +67,43 @@ local function perkRow(content: Instance, api: any, rows: { PanelModels.PerkRow 
 	else
 		info = Copy.panels.rebirthAllMaxed
 	end
-	Kit.fit(row, info, Kit.type("micro"), C.muted, Enum.TextXAlignment.Center, UDim2.new(1, 0, 0, 20), UDim2.fromOffset(0, chipH + 4))
+	Blocks7.text(row, { text = info, token = "label", form = api.form, colour = INK_SOFT, Size = UDim2.new(1, 0, 0, 20), Position = UDim2.fromOffset(0, chipH + 4), fit = true })
 	return row
 end
 
+-- Now (paper block) and after rebirth (teal block): a now-to-next pair, brand book 5 (Rebirth is teal).
 local function heroCard(parent: Instance, x: number, w: number, h: number, title: string, value: string, after: boolean, api: any): GuiObject
-	local holder, face = Ui.surface({
-		Name = if after then "After" else "Now", Size = UDim2.fromOffset(w, h), Position = UDim2.fromOffset(x, 0),
-		fill = if after then "gold" else "surface", radius = Theme.radius.large, elevation = 1, stroke = Theme.stroke.normal, ZIndex = 3,
-	}, parent)
-	local ink = after
-	local t = Kit.fit(face, title, Kit.type("label"), if ink then C.ink else C.muted, Enum.TextXAlignment.Center, UDim2.new(1, -12, 0, 18), UDim2.fromOffset(6, 8))
-	t.ZIndex = 6
-	local big = Kit.fit(face, value, Kit.type("hero"), if ink then C.ink else C.white, Enum.TextXAlignment.Center, UDim2.new(1, -12, 1, -36), UDim2.fromOffset(6, 30))
-	big.ZIndex = 6
+	local holder, face = Blocks7.block(parent, {
+		ramp = if after then "teal" else "paper", radius = T.radius.card, outline = T.outline.thick, edge = T.edge.card,
+		Size = UDim2.fromOffset(w, h), Position = UDim2.fromOffset(x, 0), ZIndex = 3, Name = if after then "After" else "Now",
+	})
+	Blocks7.text(face, { text = title, token = "label", form = api.form, colour = if after then T.colours.white else INK_SOFT, onColour = after,
+		Size = UDim2.new(1, -12, 0, 20), Position = UDim2.fromOffset(6, 8), ZIndex = 6, fit = true })
+	Blocks7.text(face, { text = value, token = "hero", form = api.form, colour = if after then T.accent.gold.top else INK, onColour = after,
+		Size = UDim2.new(1, -12, 1, -36), Position = UDim2.fromOffset(6, 30), ZIndex = 6, fit = true })
 	return holder
 end
 
 local function listColumn(parent: Instance, x: number, w: number, h: number, title: string, items: { string }, good: boolean, compact: boolean)
 	local col = Ui.make("Frame", { Name = if good then "Keep" else "Lose", BackgroundTransparency = 1, Position = UDim2.fromOffset(x, 0), Size = UDim2.fromOffset(w, h) }, parent)
-	local colour = Kit.grad(if good then "good" else "bad").top
+	local colour = if good then T.accent.green.onLight else T.accent.red.onLight
 	local titleH = if compact then 20 else 24
-	Kit.fit(col, title, if compact then Kit.type("body") else Kit.type("heading"), colour, Enum.TextXAlignment.Left, UDim2.new(1, 0, 0, titleH), UDim2.new())
+	Blocks7.text(col, { text = title, token = if compact then "body" else "heading", colour = colour, align = Enum.TextXAlignment.Left,
+		Size = UDim2.new(1, 0, 0, titleH), ZIndex = 4, fit = true })
 	local rowH = math.floor((h - titleH) / #items)
 	for i, text in items do
 		local y = titleH + (i - 1) * rowH
-		local ic = Ui.icon(if good then "check" else "close", math.min(16, rowH - 2), colour, col)
+		local ic = Blocks7.icon(if good then "check" else "close", math.min(18, rowH - 2), col)
 		ic.Position = UDim2.fromOffset(0, y + math.floor((rowH - math.min(16, rowH - 2)) / 2))
-		Kit.fit(col, text, math.max(12, math.min(Kit.type("body"), rowH - 2)), C.text, Enum.TextXAlignment.Left, UDim2.new(1, -22, 0, rowH), UDim2.fromOffset(22, y)).ZIndex = 4
+		Blocks7.text(col, { text = text, size = math.max(12, math.min(T.type("body"), rowH - 2)), colour = INK, align = Enum.TextXAlignment.Left,
+			Size = UDim2.new(1, -22, 0, rowH), Position = UDim2.fromOffset(22, y), ZIndex = 4, fit = true })
 	end
 end
 
 return {
 	title = Copy.panels.rebirthTitle,
-	accent = "gold",
+	accent = "buttonAlt",
+	feature = "rebirth",
 	icon = "rebirth",
 	watch = { "coins", "rebirths", "rebirthPerks" },
 	onClose = function()
@@ -121,10 +127,10 @@ return {
 		-- rays sit on the card face inside a clipping frame, so they never spill past the card or the panel (QA 10 Dec issue 13)
 		local afterFace = after:FindFirstChild("Face") or after
 		local rayClip = Ui.make("Frame", { Name = "RayClip", BackgroundTransparency = 1, ClipsDescendants = true, Size = UDim2.fromScale(1, 1), ZIndex = 3, Active = false }, afterFace)
-		Ui.corner(rayClip, Theme.radius.large)
-		Motion.rays(rayClip, C.coin)
+		Ui.corner(rayClip, T.radius.card)
+		Motion.rays(rayClip, T.accent.gold.top)
 		Motion.shine(after, { period = 3 })
-		local arrow = Ui.icon("arrowRight", 40, 0xFFFFFF, heroRow)
+		local arrow = Ui.icon("arrow_right", 40, T.colours.ink, heroRow)
 		arrow.AnchorPoint = Vector2.new(0.5, 0.5)
 		arrow.Position = UDim2.fromOffset(cw + gapW / 2 - 3, r.hero / 2)
 		arrow.ZIndex = 5
@@ -147,14 +153,14 @@ return {
 
 		if r.count > 0 then
 			local count = Kit.row(content, r.count, 2)
-			Kit.fit(count, Copy.render(Copy.panels.rebirthCount, { count = v.count }), Kit.type("body"), C.muted, Enum.TextXAlignment.Center, UDim2.fromScale(1, 1), UDim2.new())
+			Blocks7.text(count, { text = Copy.render(Copy.panels.rebirthCount, { count = v.count }), token = "body", form = api.form, colour = INK_SOFT, fit = true })
 			table.insert(items, count)
 		end
 
 		-- what you keep and what resets
 		local lists = Kit.row(content, r.lists, 3)
 		if r.tier == "tight" then
-			Kit.label(lists, TIGHT, Kit.type("body"), C.muted, Enum.TextXAlignment.Center, true)
+			Blocks7.text(lists, { text = TIGHT, token = "body", form = api.form, colour = INK_SOFT, wrap = true })
 		else
 			local colW = math.floor((W - 16) / 2)
 			listColumn(lists, 4, colW, r.lists, Copy.panels.rebirthKeepTitle, KEEP, true, r.tier == "compact")
@@ -171,9 +177,10 @@ return {
 		local costRow = Kit.row(content, r.cost, 5)
 		local inner = Ui.make("Frame", { Name = "Inner", BackgroundTransparency = 1, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.fromOffset(0, r.cost), AutomaticSize = Enum.AutomaticSize.X }, costRow)
 		Ui.make("UIListLayout", { FillDirection = Enum.FillDirection.Horizontal, Padding = UDim.new(0, 6), VerticalAlignment = Enum.VerticalAlignment.Center, HorizontalAlignment = Enum.HorizontalAlignment.Center, SortOrder = Enum.SortOrder.LayoutOrder }, inner)
-		local coin = Ui.coin(math.min(26, r.cost - 2), inner)
+		local coin = Blocks7.icon("coin", math.min(28, r.cost - 2), inner)
 		coin.LayoutOrder = 1
-		local ct = Ui.text({ text = Copy.render(Copy.panels.rebirthCost, { cost = Format.coins(v.cost) }), size = math.min(Kit.type("heading"), r.cost - 2), colour = if v.canAfford then Kit.grad("good").top else Kit.grad("bad").top, Size = UDim2.fromOffset(0, r.cost), strokeThickness = Theme.stroke.normal }, inner)
+		local ct = Blocks7.text(inner, { text = Copy.render(Copy.panels.rebirthCost, { cost = Format.coins(v.cost) }), size = math.min(T.type("heading", api.form), r.cost - 2),
+			token = "heading", colour = if v.canAfford then T.accent.green.onLight else T.accent.red.onLight, Size = UDim2.fromOffset(0, r.cost) })
 		ct.AutomaticSize = Enum.AutomaticSize.X
 		ct.LayoutOrder = 2
 		table.insert(items, costRow)
@@ -197,8 +204,8 @@ return {
 				glowScale = PanelModels.ringScale(r.button, 10, 6, 1.06),
 			})
 			-- white fill that sweeps left to right while held; drains in 0.2 s on an early release
-			local overlay = Ui.frame({ Name = "HoldFill", Size = UDim2.fromScale(0, 1), BackgroundColor3 = Ui.rgb(0xFFFFFF), BackgroundTransparency = 0.45, ZIndex = 12, Active = false }, btn)
-			Ui.corner(overlay, Theme.radius.normal)
+			local overlay = Ui.frame({ Name = "HoldFill", Size = UDim2.fromScale(0, 1), BackgroundColor3 = Ui.rgb(T.colours.white), BackgroundTransparency = 0.45, ZIndex = 12, Active = false }, btn)
+			Ui.corner(overlay, T.radius.button)
 			local startedAt: number? = nil
 			local holdId = 0
 			local finished = false
