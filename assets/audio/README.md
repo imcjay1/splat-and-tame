@@ -52,6 +52,52 @@ Sound keys for Splat and Tame. `sounds.json` maps each key to `rbxassetid://<id>
 | musicCandy | 1842373862 | A Little Mischief | APMOfficial | 194 s | 'Bouncy, playful theme' from a children's album: sweets and mischief. |
 | musicCrystal | 9046743045 | Dancing Snowflakes | APMOfficial | 90 s or more (search filter; no listed duration) | Light winter title; fits the ice island. |
 | musicStorm | 9039705206 | Flashing Sparks - No Strings | APMOfficial | 90 s or more (search filter; no listed duration) | Electric title for the Storm island; the no-strings mix should be lighter. |
+| **Pass 9** (14 Dec; data now in `src/Shared/Config/Sounds.luau`, see `docs/audio9.md`) | | | | | |
+| uiTab | 15675085146 | Roblox_UI_Indicator | Roblox | under 1 s | Small tick for a tab change, distinct from a button press. |
+| uiToggle | 15675059323 | Roblox_UI_Bright_Click | Roblox | under 1 s | Switch click; played at 1.12x for on and 0.9x for off. |
+| levelUpFanfare | 9039637427 | Full of Wonder (sting a) | APMOfficial | 6 s | "Uplifting jazz pop sting with horn section melody": the player's level-up. |
+| jingleNote | 9119802009 | Synth Chime Single Synth Tone 3 | ProSoundEffects | 1.6 s | One clean tone, pitched up a major arpeggio: one note per rarity rank. |
+| jingleEpic | 9045119921 | Mascot Party - Mnemonic1 | APMOfficial | 3 s | Quirky kitsch brass and synth mnemonic to finish an Epic tame. |
+| jingleLegendary | 1846147732 | Hot Fanfare C | APMOfficial | 5 s | "Brass bridge" fanfare to finish Legendary, Mythic and Secret tames. |
+| hatchCrack | 9113959343 | Crack Egg Crunchy 11 (SFX) | ProSoundEffects | 1.1 s | Real egg crack, played 1.15x and climbing 2 semitones a crack (UI/Hatch). |
+| hatchBurst | 9116420738 | Magic Transformation 1 (SFX) | ProSoundEffects | 2.4 s | Shimmering bursts with small impacts: the pod bursting. |
+| hatchDrop | 15675028888 | Roblox_UI_Whoosh_02 | Roblox | about 1 s | The pod dropping in, 1.1x. |
+| hatchWobble | 15675032796 | Roblox_UI_Small_Click (uiClick's asset) | Roblox | under 1 s | A soft tock per wobble at 0.75x. |
+| hatchRiser | 9119816710 | Synth Power Up Multi Tone Wind Ups Rise 2 (riser's asset) | ProSoundEffects | 2.9 s | The Legendary+ / Shiny / Gold pause. |
+| hatchNew | 15675016548 | Roblox_UI_Piano_Hello | Roblox | about 1 s | A friendly piano phrase for the NEW tag. |
+| hatchRevealCommon, hatchRevealUncommon | 15675055424 | Roblox_UI_Cute_Pop | Roblox | about 1 s | Small reveal (Uncommon 1.12x). |
+| hatchRevealRare | 9116422765 | Magic Transformation 23 (SFX) | ProSoundEffects | 1.5 s | Shimmering boinks. |
+| hatchRevealEpic | 9045119921 | Mascot Party - Mnemonic1 | APMOfficial | 3 s | Quirky brass mnemonic. |
+| hatchRevealLegendary | 1846147732 | Hot Fanfare C | APMOfficial | 5 s | Brass fanfare. |
+| hatchRevealMythic, hatchRevealSecret | 9038514384 | Halfway to Rio (sting b) | APMOfficial | 4 s | Celebratory sting (Secret 0.9x). |
+| fuseSuccess | 9116426727 | Magic Transformation Oscillating Flutter 2 (SFX) | ProSoundEffects | 3.2 s | Big airy gusty burst for a fuse. |
+| rebirthSwell | 9116426815 | Magic Transformation Oscillating Flutter 3 (SFX) | ProSoundEffects | 4.2 s | Longer take of the same family under the rebirth stack. |
+| rareSpawn | 9116422765 | Magic Transformation 23 (SFX) | ProSoundEffects | 1.5 s | Cartoon shimmering boinks at a Rare+ creature (3D). |
+| petAttack | 15674975792 | Roblox_UI_Whoosh_03 | Roblox | under 1 s | Airy flick at 1.4x and low volume for your pet's hits (3D). |
+| coinPickup | 9126073064 | Synth Sparkle Tone High Pitch Bell Tone Ding 3 (coinTick's asset) | ProSoundEffects | 1.1 s | 1.2x and climbing for chest coins landing on you. |
+| bedHub | 9112832288 | Mountain Birds 1 (SFX) | ProSoundEffects | 31.5 s loop | Light, distant birds: the calm hub. |
+| bedMeadow | 9112779471 | Field Birds Tweeting 1 (SFX) | ProSoundEffects | 36 s loop | Field, cicadas and birds: Puffmeadow. |
+| bedCandy | 9112832297 | Mountain Birds 2 (SFX) | ProSoundEffects | 40.2 s loop | Light birds, a different take: Sugar Shelf. |
+| bedCrystal | 9112761455 | Convict Lake 1 (SFX) | ProSoundEffects | 36 s loop | Quiet winter air, light birds: Glassreach. The description mentions a very distant snow plough; check it is inaudible. |
+| bedStorm | 9125443744 | Clouds Swirl Swirling Steamy Rumble Churning (SFX) | ProSoundEffects | 36 s | Churning cloud rumble under the rain: Thunderhead. |
+| waterfallLoop | 9120552418 | Waterfall Small 1 (SFX) | ProSoundEffects | 27 s | Small, distant, airy waterfall for the 3D emitters (toffee falls at 0.8x). |
+| musicHub | 9038622067 | Lakefront Days (Ukulele Version) | APMOfficial | 138 s | Calm hub track (moved here from Ambient/AmbientAudio.extraIds). |
+| reward | 9116422179 | Magic Transformation 15 (SFX) | ProSoundEffects | 1.6 s | Cartoon shimmer for a redeemed code. |
+| achievementDone | 9043507891 | Clock Tower (sting) | APMOfficial | 5 s | "Playful clarinet and twinkly celeste sting": an achievement completes. |
+| teamTame | 9045808250 | High Five Happy (sting) (goalDone's asset) | APMOfficial | 3 s | 1.08x and quieter for the Team Tame toast. |
+| stampThud | 9119909107 | Table Hit Hand Smacks On Wood Table 10 (SFX) | ProSoundEffects | 0.8 s | Open-palm smack on wood at 0.9x: the Stage Stamp slam. |
+| gateHold | 9119816710 | Synth Power Up Multi Tone Wind Ups Rise 2 (riser's asset) | ProSoundEffects | 2.9 s | Sped up so it peaks as "Hold to open" completes; stopped if the hold is let go. |
+| giftOpen | 9116422213 | Magic Transformation 17 (SFX) | ProSoundEffects | 1.7 s | Reserved for retention9's gift. |
+| spinTick | 15675032796 | Roblox_UI_Small_Click (uiClick's asset) | Roblox | under 1 s | Reserved for retention9's spin ticks, 1.3x. |
+| spinWin, eventStart | (none) | fall back to jingleEpic / gateFanfare | | | Reserved for retention9. |
+| tameBurstBig | 9116420738 | Magic Transformation 1 (SFX) (hatchBurst's asset) | ProSoundEffects | 2.4 s | Rare+ tame burst (Combat.feelSounds). |
+| newSpeciesStamp | 9119909107 | Table Hit Hand Smacks On Wood Table 10 (SFX) (stampThud's asset) | ProSoundEffects | 0.8 s | NEW SPECIES stamp slam. |
+| teamTameStamp | 9119909107 | Table Hit Hand Smacks On Wood Table 10 (SFX) (stampThud's asset) | ProSoundEffects | 0.8 s | TEAM TAME stamp slam at 1.1x. |
+| comboStep | 9119802009 | Synth Chime Single Synth Tone 3 (toast's asset) | ProSoundEffects | 1.6 s | Combo step; the caller climbs its pitch. |
+| critStop, tameSpin, tameBurst, comboCoins, comboBreak | (none) | fall back to impact, orbitWhoosh, splatPop, coinBurst, uiClose | | | Feel moments kept on their chosen sounds. |
+| gateShatter | 9114592102 | Glass Breaks 11 (SFX) | ProSoundEffects | 2.2 s | Glass breaks with debris shards, 1.15x and trimmed: the gate barrier shattering. |
+| gatePath | 15675046931 | Roblox_UI_Sweep | Roblox | about 1 s | Sweep as the path opens. |
+| gateConfetti | 15675055424 | Roblox_UI_Cute_Pop (tameCommon's asset) | Roblox | about 1 s | 1.25x pop under the confetti. |
 
 ## To source
 - **bounceBoing** (still empty; falls back to bubbleLaunch): a cartoon spring boing under 1 s from Roblox, APMOfficial or ProSoundEffects. Nothing suitable found in search_asset. Suggestion from a creator not on the list, not used: RBLXEssentials "SS_rubberduck_variety_spring_02_b3f15606" (111237552536869, free, 1.3 s, too long and creator not accepted).

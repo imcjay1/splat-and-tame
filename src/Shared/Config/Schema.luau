@@ -43,6 +43,8 @@ export type Config = {
 	Rebalance: any?,
 	Movement: any?, -- 14 Dec movement (absent in configs built before it)
 	EconBudget: any?, -- pass 9 reward budget (absent in configs built before it)
+	Sounds: any?, -- pass 9 audio (absent in configs built before it)
+	PlotDecor: any?, -- pass 9 hub plot decoration tiers (absent in configs built before it)
 	Sessions: any?, -- pass 9 session retention (absent in configs built before it)
 	Boosts: any?, -- pass 9 retention boosts (absent in configs built before it)
 	Codes: { any }?, -- pass 9 codes (validated with Boosts)
@@ -422,6 +424,35 @@ function Schema.validatePass4(c: Config, err: (string, ...any) -> ())
 			end
 		end
 		lastGate = g
+	end
+end
+
+-- PlotDecor (pass 9): tiers 1..n, both thresholds whole, non-decreasing, Pen Space levels within the upgrade's range.
+function Schema.validatePlotDecor(d: any, penMax: number?, err: (string, ...any) -> ())
+	if type(d) ~= "table" or type(d.penLevel) ~= "table" or type(d.rebirths) ~= "table" then
+		err("PlotDecor: needs penLevel and rebirths lists")
+		return
+	end
+	if #d.penLevel == 0 or #d.penLevel ~= #d.rebirths then
+		err("PlotDecor: penLevel and rebirths need the same number of tiers (at least 1)")
+	end
+	for _, key in { "penLevel", "rebirths" } do
+		local prev = 0
+		for i, v in d[key] do
+			if type(v) ~= "number" or v ~= math.floor(v) or v < 1 then
+				err("PlotDecor.%s[%d]: needs a whole number >= 1", key, i)
+			elseif v < prev then
+				err("PlotDecor.%s: must not decrease (tier %d)", key, i)
+			else
+				prev = v
+			end
+			if key == "penLevel" and penMax and type(v) == "number" and v > penMax then
+				err("PlotDecor.penLevel[%d]: %s is above Pen Space's max level %s", i, tostring(v), tostring(penMax))
+			end
+		end
+	end
+	if type(d.incomeRefreshSeconds) ~= "number" or d.incomeRefreshSeconds < 0.5 or d.incomeRefreshSeconds > 30 then
+		err("PlotDecor.incomeRefreshSeconds: 0.5 to 30")
 	end
 end
 
@@ -1745,12 +1776,26 @@ function Schema.validate(c: Config): { string }
 	end
 
 	-- Movement (absent in configs built before it)
+	if c.PlotDecor ~= nil then
+		local penMax: number? = nil
+		for _, u in c.Upgrades or {} do
+			if u.id == "PenSpace" then
+				penMax = u.maxLevel
+			end
+		end
+		Schema.validatePlotDecor(c.PlotDecor, penMax, err)
+	end
 	if c.Movement ~= nil then
 		Schema.validateMovement(c.Movement, if c.Pets and c.Pets.caps then c.Pets.caps.Speed else nil, err)
 	end
 	-- Perf (absent in configs built before it)
 	if c.Perf ~= nil then
 		Schema.validatePerf(c.Perf, err)
+	end
+
+	-- Sounds (pass 9; absent in configs built before it)
+	if c.Sounds ~= nil then
+		Schema.validateSounds(c.Sounds, err)
 	end
 
 	-- Pass 9 boosts and codes (absent in configs built before them)
@@ -1763,6 +1808,109 @@ function Schema.validate(c: Config): { string }
 	end
 
 	return errors
+end
+
+-- Sounds (pass 9): every key has a playable id or a fallback that has one, a known group, sane mix numbers, and
+-- every key the moment tables name exists. A typo here would otherwise be a silent moment in game.
+local SOUND_GROUPS = { Music = true, SFX = true, UI = true, Ambient = true }
+local function soundId(id: any): boolean
+	return type(id) == "string" and (string.match(id, "^rbxassetid://%d+$") ~= nil or string.match(id, "^rbxasset://.+") ~= nil)
+end
+function Schema.validateSounds(s: any, err: (string, ...any) -> ())
+	if type(s) ~= "table" or type(s.keys) ~= "table" then
+		err("Sounds.keys: missing")
+		return
+	end
+	for key, e in s.keys do
+		if type(e) ~= "table" then
+			err("Sounds.keys.%s: not a table", tostring(key))
+			continue
+		end
+		if type(e.id) ~= "string" or (e.id ~= "" and not soundId(e.id)) then
+			err("Sounds.keys.%s.id: rbxassetid://<n>, rbxasset://... or \"\"", key)
+		end
+		if e.id == "" and not (type(e.fallback) == "string" and s.keys[e.fallback] and soundId(s.keys[e.fallback].id)) then
+			err("Sounds.keys.%s: no id and no playable fallback", key)
+		end
+		if not SOUND_GROUPS[e.group] then
+			err("Sounds.keys.%s.group: Music, SFX, UI or Ambient", key)
+		end
+		for _, f in { "volume", "trim" } do
+			local v = e[f]
+			if v ~= nil and (type(v) ~= "number" or v < 0 or v > 1) then
+				err("Sounds.keys.%s.%s: 0..1", key, f)
+			end
+		end
+		if e.trim ~= nil and e.trim <= 0 then
+			err("Sounds.keys.%s.trim: above 0", key)
+		end
+		if e.pitch ~= nil and (type(e.pitch) ~= "number" or e.pitch < 0.25 or e.pitch > 3) then
+			err("Sounds.keys.%s.pitch: 0.25..3", key)
+		end
+		if (e.pitchVar or 0) > 0.15 or (e.volVar or 0) > 0.25 then
+			err("Sounds.keys.%s: variation stays subtle (pitchVar <= 0.15, volVar <= 0.25)", key)
+		end
+		if (e.comboStep or 0) * (e.comboMax or 0) > 6 then
+			err("Sounds.keys.%s: a combo climbs at most half an octave", key)
+		end
+		if e.maxActive ~= nil and (type(e.maxActive) ~= "number" or e.maxActive < 1) then
+			err("Sounds.keys.%s.maxActive: 1 or more", key)
+		end
+		if e.cooldown ~= nil and (type(e.cooldown) ~= "number" or e.cooldown < 0 or e.cooldown > 10) then
+			err("Sounds.keys.%s.cooldown: 0..10 s", key)
+		end
+	end
+	local function named(where: string, key: any)
+		if type(key) ~= "string" or s.keys[key] == nil then
+			err("Sounds.%s: unknown key %s", where, tostring(key))
+		end
+	end
+	if type(s.jingle) == "table" then
+		named("jingle.key", s.jingle.key)
+		for rank, k in s.jingle.stings do
+			named("jingle.stings[" .. tostring(rank) .. "]", k)
+		end
+		if #s.jingle.notes ~= #RARITY_IDS then
+			err("Sounds.jingle.notes: one entry per rarity (%d)", #RARITY_IDS)
+		end
+		for i = 2, #s.jingle.notes do
+			if s.jingle.notes[i] < s.jingle.notes[i - 1] then
+				err("Sounds.jingle.notes: must not fall as rarity rises")
+			end
+		end
+	else
+		err("Sounds.jingle: missing")
+	end
+	-- the egg hatch reveal is played by name, hatchReveal<Rarity> (UI/HatchModel.revealSound)
+	for _, rid in RARITY_IDS do
+		if s.keys["hatchReveal" .. rid] == nil then
+			err("Sounds.keys.hatchReveal%s: missing (the egg hatch reveal for %s)", rid, rid)
+		end
+	end
+	if type(s.beds) == "table" then
+		for island, k in s.beds.byIsland do
+			named("beds.byIsland." .. island, k)
+		end
+	end
+	if type(s.waterfall) == "table" then
+		named("waterfall.key", s.waterfall.key)
+	end
+	if type(s.rareSpawn) == "table" then
+		named("rareSpawn.key", s.rareSpawn.key)
+	end
+	for beat, k in s.gateBeats or {} do
+		named("gateBeats." .. beat, k)
+	end
+	for cin, list in s.cues or {} do
+		for _, cue in list do
+			named("cues." .. cin, cue[2])
+		end
+	end
+	for _, g in s.groups or {} do
+		if not SOUND_GROUPS[g] or not s.volumeSetting[g] or not s.groupInstance[g] then
+			err("Sounds.groups: %s needs a volumeSetting and a groupInstance", tostring(g))
+		end
+	end
 end
 
 return Schema

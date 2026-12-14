@@ -89,6 +89,9 @@ Analytics.Custom = {
 	PenFull = { value = "minutesPlayed", fields = { "capacity" }, clientReported = false },
 	StageUnlocked = { value = "stageOrder", fields = { "stageId", "minutesPlayed" }, clientReported = false,
 		notes = "Every stage unlock. minutesPlayed = stats.playSeconds / 60, rounded to 0.1, compared with Stage.reachMinutes to re-tune pacing." },
+	-- Pass 9 audio
+	VolumeChanged = { value = "level", fields = { "group" }, clientReported = true,
+		notes = "Pass 9. A Settings volume step: value = the new level (0, 0.25 .. 1), group = Music | SFX | UI | Ambient. Shows which sounds players turn down." },
 	-- pass 9 session retention (Retention)
 	GiftClaimed = { value = "sessionMinutes", fields = { "giftId", "rewardKind" }, clientReported = false,
 		notes = "A playtime gift paid itself when it came due (one per gift). value = minutes into the session." },
@@ -133,6 +136,10 @@ Analytics.Custom = {
 	ProfileViewed = { value = "minutesPlayed", fields = { "source" }, clientReported = true,
 		notes = "source = prompt (walked up to a player), list (player list) or board (hub leaderboard)." },
 	AchievementsOpened = { value = "ready", fields = { "source" }, clientReported = true },
+	GroupBoardUsed = { value = "wasMember", fields = {}, clientReported = true,
+		notes = "Pass 9 hub. The plaza Kaizen Games board's prompt was used (it opens Roblox's group join prompt, then CheckGroup). value = 1 when already a member." },
+	PlotDecorTier = { value = "tier", fields = { "source" }, clientReported = false,
+		notes = "Pass 9 hub. An owner's plot decoration tier went up during the session (Config.PlotDecor). source = pen (Pen Space level) or rebirth." },
 	GateStuck = { value = "coinsShortFraction", fields = { "stageId" }, clientReported = false,
 		notes = "Logged when the GateStuck offer condition fires (Economy.offers.gateStuck), whether or not the offer is shown. value = 1 - coins / gate coins." },
 	-- pass 9 Team Tame (R7), from the Events TeamTame bus event

@@ -5,7 +5,7 @@ local t = require("./lib/t")
 local fs = require("@lune/fs")
 local Combat = require("../src/Shared/Config/Combat")
 local Copy = require("../src/Client/UI/Copy")
-local Sounds = require("../src/Client/UI/Sounds")
+local Sounds = require("./lib/sounds") -- pass 9 audio: UI.Sounds is built from Config.Sounds (needs Roblox); this is the same table
 local CollectRule = require("../src/Client/UI/CollectRule")
 
 t.test("team tame: no Collected toast (the TeamTame toast is the one toast); solo tames unchanged", function()

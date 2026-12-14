@@ -157,7 +157,12 @@ t.test("gate state and the one hint that unblocks it", function()
 	t.eq(PM.hint({ { kind = "Coins", ok = false, have = 0, need = 9 }, { kind = "Upgrade", ok = false, have = 2, need = 4, upgradeId = "FireRate" } }, HINT, NAMES), "Upgrade Fire Rate to Lv 4")
 	t.eq(PM.hint({ { kind = "Rebirths", ok = false, have = 0, need = 1 } }, HINT, NAMES), "Rebirth once more")
 	t.eq(PM.hint({ { kind = "Tames", ok = true, have = 5, need = 5 } }, HINT, NAMES), nil)
-	local C = { needMore = "Need {need} more: {eta} of income", orAlt = "{base}, or {alt}" }
+	local C = { needMore = "Need {need} more: {eta} of income", orAlt = "{base}, or {alt}", needAlt = "Need {need} more: {alt}", time = TIME }
+	-- no income yet: the stamp route is the action, or the never line
+	t.eq(PM.coinsAction("7.6K", nil, "catch 2 more species here for a stamp", C), "Need 7.6K more: catch 2 more species here for a stamp")
+	t.eq(PM.coinsAction("7.6K", nil, nil, C), TIME.never)
+	t.eq(PM.lowerFirst("Catch 2 more species here for a stamp"), "catch 2 more species here for a stamp")
+	t.eq(PM.lowerFirst(nil), nil)
 	t.eq(PM.coinsAction("7.6K", "about 3 min", nil, C), "Need 7.6K more: about 3 min of income")
 	t.eq(PM.coinsAction("7.6K", "about 3 min", "catch 2 species here for a stamp", C), "Need 7.6K more: about 3 min of income, or catch 2 species here for a stamp")
 	-- the full card once per gate per session

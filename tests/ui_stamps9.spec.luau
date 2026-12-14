@@ -48,15 +48,7 @@ t.test("header fold: stamp row and meter pill 8 px clear of everything, and two 
 				if r.goal then
 					table.insert(items, { name = "goal", rect = r.goal, bleed = K.bleed("button") })
 				end
-				-- the new pieces (the first three and the meter) against everything; the pass 8 pieces keep their own test
-				local mine = { [1] = true, [2] = true, [3] = true, [5] = true }
-				for i = 1, #items do
-					for j = i + 1, #items do
-						if mine[i] or mine[j] then
-							Spacing.check(t, where, { items[i], items[j] }, 8)
-						end
-					end
-				end
+				Spacing.check(t, where, items, 8)
 				Spacing.inside(t, where, items, { x = 0, y = 0, w = w, h = r.h }, 8, { "left", "right" })
 				t.ok(st.pip >= 6 and st.pip <= 12, where .. ": pip " .. st.pip)
 				t.ok(st.text.w >= 90, where .. ": words keep 90 px (" .. st.text.w .. ")")
@@ -65,6 +57,18 @@ t.test("header fold: stamp row and meter pill 8 px clear of everything, and two 
 				t.ok(st.text.x + st.text.w <= r.name.x + r.name.w and st.meter.x + st.meter.w <= r.name.x + r.name.w + 0.01, where .. ": inside the left column")
 			end
 		end
+	end
+	-- the plain header too: name, bar, next chip and the gold Claim button, every pair 8 px apart on drawn edges
+	for _, size in SIZES do
+		local info, _, b = bandsFor(size)
+		local w = b.contentW - 12
+		local r = IndexLook.header(w, info.form, true)
+		Spacing.check(t, "Index header @ " .. size.name, {
+			{ name = "name", rect = r.name },
+			{ name = "bar", rect = r.bar, bleed = K.bleedOf(T.outline.normal, 0) },
+			{ name = "next chip", rect = r.next, bleed = K.bleedOf(T.outline.thin, 0) },
+			{ name = "Claim button", rect = r.goal :: any, bleed = K.bleed("button") },
+		}, 8)
 	end
 	-- the coordinator's rule: a 720p (and 1080p) PC still shows the header and two full rows of cells on the focus tab
 	for _, s in { { 1280, 720 }, { 1199, 655 }, { 1920, 1080 } } do

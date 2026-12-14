@@ -1,0 +1,181 @@
+{
+  "name": "H_BoardMount_A",
+  "kitId": "H_BoardMount_A",
+  "def": "tools/voxel/defs/hub/H_BoardMount.py",
+  "variant": "A",
+  "group": "hub",
+  "category": "prop",
+  "example": false,
+  "tier": "S",
+  "texture": "unique",
+  "textureReason": "area atlas costs over 1.5x the triangles",
+  "sharedTris": 448,
+  "tags": [
+    "hub",
+    "board"
+  ],
+  "solid": false,
+  "island": "hub",
+  "palettes": [
+    "hub"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    32,
+    30,
+    6
+  ],
+  "span": 32,
+  "footprintStuds": [
+    16.0,
+    15.0,
+    3.0
+  ],
+  "meshSizeStuds": [
+    16.0,
+    15.0,
+    3.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -7.5,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 126,
+  "budget": 500,
+  "overBudget": false,
+  "voxelCount": 1548,
+  "roles": [
+    "accent",
+    "accent2",
+    "cloth2",
+    "grass.shade",
+    "stone",
+    "stone.light",
+    "stone.shade"
+  ],
+  "atlas": {
+    "width": 256,
+    "height": 256,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "H_BoardMount_A",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 126,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        16.0,
+        15.0,
+        3.0
+      ],
+      "centre": [
+        0.0,
+        7.5,
+        0.0
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [
+    {
+      "c": [
+        0.0,
+        0.5,
+        0.0
+      ],
+      "s": [
+        16.0,
+        1.0,
+        3.0
+      ]
+    },
+    {
+      "c": [
+        -7.0,
+        7.5,
+        0.0
+      ],
+      "s": [
+        2.0,
+        13.0,
+        3.0
+      ]
+    },
+    {
+      "c": [
+        7.0,
+        7.5,
+        0.0
+      ],
+      "s": [
+        2.0,
+        13.0,
+        3.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        13.5,
+        0.0
+      ],
+      "s": [
+        12.0,
+        1.0,
+        3.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        14.5,
+        0.0
+      ],
+      "s": [
+        14.0,
+        1.0,
+        1.0
+      ]
+    }
+  ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
+  "geometryHash": "49e6205883a722aa",
+  "glbHash": "ebad20d921037366",
+  "textureHash": {
+    "hub": "117e6578a23259d7"
+  },
+  "spec": {},
+  "sockets": {
+    "boardFront": {
+      "face": "Front",
+      "sizeStuds": [
+        12,
+        10
+      ],
+      "centreStuds": [
+        0,
+        7.5,
+        0
+      ],
+      "note": "the open frame between the pillars, plinth top 1 to header 14"
+    }
+  },
+  "files": {
+    "glb": "assets/kit/meshes/H_BoardMount_A.glb",
+    "texture:hub": "assets/kit/textures/H_BoardMount_A__hub.png",
+    "preview:hub": "assets/kit/previews/H_BoardMount_A__hub.png"
+  },
+  "timings": {
+    "build": 0.08,
+    "mesh": 0.011,
+    "bake": 0.014,
+    "render": 0.479
+  }
+}

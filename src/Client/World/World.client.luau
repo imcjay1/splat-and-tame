@@ -15,3 +15,6 @@ task.spawn(safeStart, "ChestPrompts", script.Parent.ChestPrompts)
 task.spawn(safeStart, "GliderClient", script.Parent.GliderClient)
 task.spawn(safeStart, "BounceClient", script.Parent.BounceClient)
 task.spawn(safeStart, "FarLodSwap", script.Parent.FarLodSwap)
+task.spawn(safeStart, "HubSigns", script.Parent.HubSigns) -- pass 9: signpost words
+task.spawn(safeStart, "PlotSigns", script.Parent.PlotSigns) -- pass 9: pen sign and coin stream
+task.spawn(safeStart, "GroupBoard", script.Parent.GroupBoard) -- pass 9: the Kaizen Games group board

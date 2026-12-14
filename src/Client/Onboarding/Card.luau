@@ -29,7 +29,7 @@ local C = T.colours
 -- creatures dismissed cards unread after 0.6 s (QA ui7b N25). A card's spec may set its own.
 local TAP_GUARD = 1.2
 
-export type How = "button" | "secondary" | "tap" | "timeout" | "hidden" | "cancelled"
+export type How = "button" | "secondary" | "tap" | "timeout" | "hidden" | "cancelled" | "downgraded"
 export type Spec = {
 	id: string,
 	accent: string, -- Theme7.accent key: the feature's colour
@@ -45,6 +45,7 @@ export type Spec = {
 	confetti: boolean?,
 	onShow: (() -> ())?,
 	onClose: ((how: How) -> ())?,
+	downgrade: (() -> ())?, -- R1 first-session budget: its toast form (FirstSession), instead of the card
 }
 
 local gui: ScreenGui? = nil
@@ -294,6 +295,10 @@ function Card.show(spec: Spec)
 		onDropped = function()
 			report("cancelled")
 		end,
+		downgrade = if spec.downgrade then function()
+			(spec.downgrade :: () -> ())()
+			report("downgraded")
+		end else nil,
 	})
 end
 

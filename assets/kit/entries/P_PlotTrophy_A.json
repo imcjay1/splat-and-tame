@@ -1,0 +1,203 @@
+{
+  "name": "P_PlotTrophy_A",
+  "kitId": "P_PlotTrophy_A",
+  "def": "tools/voxel/defs/hub/P_PlotTrophy.py",
+  "variant": "A",
+  "group": "hub",
+  "category": "prop",
+  "example": false,
+  "tier": "S",
+  "texture": "unique",
+  "textureReason": "area atlas costs over 1.5x the triangles",
+  "sharedTris": 258,
+  "tags": [
+    "plot",
+    "decor"
+  ],
+  "solid": false,
+  "island": "hub",
+  "palettes": [
+    "hub"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    10,
+    18,
+    10
+  ],
+  "span": 18,
+  "footprintStuds": [
+    5.0,
+    9.0,
+    5.0
+  ],
+  "meshSizeStuds": [
+    5.0,
+    8.0,
+    5.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -4.0,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 148,
+  "budget": 450,
+  "overBudget": false,
+  "voxelCount": 808,
+  "roles": [
+    "accent",
+    "gold",
+    "gold.dark",
+    "gold.light",
+    "stone",
+    "stone.light",
+    "trim"
+  ],
+  "atlas": {
+    "width": 256,
+    "height": 128,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "P_PlotTrophy_A",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 148,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        5.0,
+        8.0,
+        5.0
+      ],
+      "centre": [
+        0.0,
+        4.0,
+        0.0
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [
+    {
+      "c": [
+        0.0,
+        1.5,
+        0.0
+      ],
+      "s": [
+        5.0,
+        3.0,
+        5.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        5.5,
+        0.0
+      ],
+      "s": [
+        1.0,
+        5.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        6.0,
+        -1.0
+      ],
+      "s": [
+        3.0,
+        4.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        -1.0,
+        6.0,
+        0.5
+      ],
+      "s": [
+        1.0,
+        4.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        0.5,
+        6.0,
+        1.0
+      ],
+      "s": [
+        2.0,
+        4.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        1.0,
+        6.0,
+        0.0
+      ],
+      "s": [
+        1.0,
+        4.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        -2.0,
+        6.5,
+        0.0
+      ],
+      "s": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        2.0,
+        6.5,
+        0.0
+      ],
+      "s": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    }
+  ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
+  "geometryHash": "b2881d387ac88cd5",
+  "glbHash": "0757a1295a587c36",
+  "textureHash": {
+    "hub": "40003f59dd025aa8"
+  },
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/P_PlotTrophy_A.glb",
+    "texture:hub": "assets/kit/textures/P_PlotTrophy_A__hub.png",
+    "preview:hub": "assets/kit/previews/P_PlotTrophy_A__hub.png"
+  },
+  "timings": {
+    "build": 0.048,
+    "mesh": 0.006,
+    "bake": 0.01,
+    "render": 0.283
+  }
+}

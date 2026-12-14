@@ -18,7 +18,9 @@ export type Step = {
 
 local Onboarding = {
 	steps = {
-		{ id = "Welcome", guide = "None", popup = true, hint = false, done = "PopupClosed", skipIf = "tames>=1", targetMinute = 0 },
+		-- R1 Quiet first minute (docs/retention9.md): no card before the first tame. Welcome is the "Tap to paint it" chip
+		-- and finishes on the first paint, with FirstShot (the machine remembers the paint for both).
+		{ id = "Welcome", guide = "FirstCreature", popup = false, hint = true, done = "CreaturePainted", skipIf = "tames>=1", targetMinute = 0 },
 		{ id = "FirstShot", guide = "FirstCreature", popup = false, hint = true, done = "CreaturePainted", skipIf = "tames>=1", targetMinute = 0.2 },
 		{ id = "FirstTame", guide = "FirstCreature", popup = false, hint = true, done = "CreatureTamed", skipIf = "tames>=1", targetMinute = 0.4 },
 		{ id = "PenIntro", guide = "None", popup = true, hint = false, done = "PopupClosed", skipIf = "tames>=2", targetMinute = 0.6 },
@@ -26,15 +28,17 @@ local Onboarding = {
 		{ id = "TameFive", guide = "Creatures", popup = false, hint = true, done = "Tames:6", skipIf = "tames>=6", targetMinute = 1.2 },
 		{ id = "FirstUpgrade", guide = "Stand:FireRate", popup = true, hint = true, done = "UpgradeBought", skipIf = "upgrade:FireRate>=2", targetMinute = 2.0 },
 		{ id = "OpenGate", guide = "Gate:Meadow_02", popup = false, hint = true, done = "StageUnlocked:Meadow_02", skipIf = "stage>=2", targetMinute = 2.5 },
-		{ id = "AwayEarnings", guide = "None", popup = true, hint = false, done = "PopupClosed", skipIf = "stage>=3", targetMinute = 2.7 },
-		{ id = "QuestsIntro", guide = "Hud:Quests", popup = true, hint = true, done = "PanelOpened:Quests", skipIf = "stage>=3", targetMinute = 3.0 },
+		-- R1: four cards in the first ten minutes (PenIntro, FirstUpgrade, SkillsIntro, PetsIntro); the rest are chips. A
+		-- chip step that ends on PopupClosed is closed by the client once its line has been read.
+		{ id = "AwayEarnings", guide = "None", popup = false, hint = true, done = "PopupClosed", skipIf = "stage>=3", targetMinute = 2.7 },
+		{ id = "QuestsIntro", guide = "Hud:Quests", popup = false, hint = true, done = "PanelOpened:Quests", skipIf = "stage>=3", targetMinute = 3.0 },
 		{ id = "SkillsIntro", guide = "Hud:Skills", popup = true, hint = true, done = "NodeBought", skipIf = "nodes>=1", targetMinute = 4.5 },
 		{ id = "OpenGate3", guide = "Gate:Meadow_03", popup = false, hint = true, done = "StageUnlocked:Meadow_03", skipIf = "stage>=3", targetMinute = 5.0 },
 		{ id = "PetsIntro", guide = "Hud:Pets", popup = true, hint = true, done = "PetEquipped", skipIf = "equipped>=1", targetMinute = 5.3 },
 		{ id = "PetHelps", guide = "Creatures", popup = false, hint = true, done = "PetHit", skipIf = "stage>=4", targetMinute = 5.8 },
 		{ id = "OpenGate4", guide = "Gate:Meadow_04", popup = false, hint = true, done = "StageUnlocked:Meadow_04", skipIf = "stage>=4", targetMinute = 8.0 },
-		{ id = "PetUpgradeIntro", guide = "Hud:Pets", popup = true, hint = true, done = "PetUpgraded", skipIf = "stage>=5", targetMinute = 8.3 },
-		{ id = "GoalChip", guide = "None", popup = true, hint = false, done = "PopupClosed", skipIf = "stage>=5", targetMinute = 9.5 },
+		{ id = "PetUpgradeIntro", guide = "Hud:Pets", popup = false, hint = true, done = "PetUpgraded", skipIf = "stage>=5", targetMinute = 8.3 },
+		{ id = "GoalChip", guide = "None", popup = false, hint = true, done = "PopupClosed", skipIf = "stage>=5", targetMinute = 9.5 },
 	} :: { Step },
 	-- Guide visuals (the VFX builder draws them; numbers so they stay consistent).
 	beam = { width = 1.6, bobStuds = 1.2, bobSeconds = 0.9, arrowHeight = 7, fadeDistance = 10 },
