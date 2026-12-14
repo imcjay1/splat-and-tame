@@ -6864,50 +6864,50 @@
       }
     },
     "H_FlowerBed_A": {
-      "modelId": "92975959061766",
-      "geometryHash": "c1497fc85f9318ec",
-      "glbHash": "2886ffdcf8db924a",
-      "tris": 312,
-      "operation": "5baeee2c-7ba1-4737-9058-c7798d54ffeb",
-      "uploadedAt": "2026-12-14T22:13:15Z",
+      "modelId": "104080504862326",
+      "geometryHash": "d9552f74cb0b9d31",
+      "glbHash": "9194dd54ec22e7d5",
+      "tris": 140,
+      "operation": "3cdf14cb-dd91-40eb-8607-08d1b633d95e",
+      "uploadedAt": "2026-12-14T22:43:13Z",
       "file": "assets/kit/meshes/H_FlowerBed_A.glb",
       "parts": [
         {
           "name": "H_FlowerBed_A",
-          "meshId": "93603954922621",
-          "textureId": "88645992002003"
+          "meshId": "104744609762076",
+          "textureId": "123113703616251"
         }
       ],
       "textures": {
         "hub": {
-          "imageId": "88645992002003",
-          "textureHash": "6b571d2f16f1113f",
+          "imageId": "123113703616251",
+          "textureHash": "975a2b6b148322e0",
           "source": "model-import",
-          "uploadedAt": "2026-12-14T22:13:15Z"
+          "uploadedAt": "2026-12-14T22:43:13Z"
         }
       }
     },
     "H_FlowerBed_B": {
-      "modelId": "92975959061766",
-      "geometryHash": "3c57079bda1ae7a0",
-      "glbHash": "f8d541e2e314efd8",
-      "tris": 292,
-      "operation": "5baeee2c-7ba1-4737-9058-c7798d54ffeb",
-      "uploadedAt": "2026-12-14T22:13:15Z",
+      "modelId": "104080504862326",
+      "geometryHash": "d9552f74cb0b9d31",
+      "glbHash": "61d548a932d75565",
+      "tris": 140,
+      "operation": "3cdf14cb-dd91-40eb-8607-08d1b633d95e",
+      "uploadedAt": "2026-12-14T22:43:12Z",
       "file": "assets/kit/meshes/H_FlowerBed_B.glb",
       "parts": [
         {
           "name": "H_FlowerBed_B",
-          "meshId": "102659101966219",
-          "textureId": "105831080362212"
+          "meshId": "77273091821489",
+          "textureId": "81621429109422"
         }
       ],
       "textures": {
         "hub": {
-          "imageId": "105831080362212",
-          "textureHash": "aa7771084dd32f26",
+          "imageId": "81621429109422",
+          "textureHash": "c6b7407dd62f8815",
           "source": "model-import",
-          "uploadedAt": "2026-12-14T22:13:15Z"
+          "uploadedAt": "2026-12-14T22:43:13Z"
         }
       }
     },
@@ -7233,6 +7233,30 @@
         }
       }
     },
+    "H_Lookout_A": {
+      "modelId": "104080504862326",
+      "geometryHash": "11dff5511e04075e",
+      "glbHash": "76187091e72eca30",
+      "tris": 384,
+      "operation": "3cdf14cb-dd91-40eb-8607-08d1b633d95e",
+      "uploadedAt": "2026-12-14T22:43:12Z",
+      "file": "assets/kit/meshes/H_Lookout_A.glb",
+      "parts": [
+        {
+          "name": "H_Lookout_A",
+          "meshId": "71338067477063",
+          "textureId": "77071723228258"
+        }
+      ],
+      "textures": {
+        "hub": {
+          "imageId": "77071723228258",
+          "textureHash": "5765159d90ce7485",
+          "source": "model-import",
+          "uploadedAt": "2026-12-14T22:43:12Z"
+        }
+      }
+    },
     "H_PlazaDais_A": {
       "modelId": "84271406063287",
       "geometryHash": "1106cd5a425be633",
@@ -7330,6 +7354,102 @@
           "operation": "pack:Meadow_013",
           "uploadedAt": "2026-12-11T22:38:18Z",
           "file": "assets/kit/textures/H_PlazaTile_C__meadow_eb.png"
+        }
+      }
+    },
+    "H_PlotHedge_24_A": {
+      "modelId": "104080504862326",
+      "geometryHash": "81c614d13bd0910d",
+      "glbHash": "89e69f133da01e88",
+      "tris": 12,
+      "operation": "3cdf14cb-dd91-40eb-8607-08d1b633d95e",
+      "uploadedAt": "2026-12-14T22:43:13Z",
+      "file": "assets/kit/meshes/H_PlotHedge_24_A.glb",
+      "parts": [
+        {
+          "name": "H_PlotHedge_24_A",
+          "meshId": "108663731425670",
+          "textureId": "107186209865519"
+        }
+      ],
+      "textures": {
+        "hub": {
+          "imageId": "107186209865519",
+          "textureHash": "d327f42709677fbf",
+          "source": "model-import",
+          "uploadedAt": "2026-12-14T22:43:13Z"
+        }
+      }
+    },
+    "H_PlotPath_A": {
+      "modelId": "104080504862326",
+      "geometryHash": "26ff4f46c3e0c415",
+      "glbHash": "4e143df245ee75ea",
+      "tris": 10,
+      "operation": "3cdf14cb-dd91-40eb-8607-08d1b633d95e",
+      "uploadedAt": "2026-12-14T22:43:14Z",
+      "file": "assets/kit/meshes/H_PlotPath_A.glb",
+      "parts": [
+        {
+          "name": "H_PlotPath_A",
+          "meshId": "74745739967714",
+          "textureId": "79447111143819"
+        }
+      ],
+      "textures": {
+        "hub": {
+          "imageId": "79447111143819",
+          "textureHash": "1f0212012dc9b5d7",
+          "source": "model-import",
+          "uploadedAt": "2026-12-14T22:43:14Z"
+        }
+      }
+    },
+    "H_PlotTerrace_A": {
+      "modelId": "104080504862326",
+      "geometryHash": "d864ff59dc6092dc",
+      "glbHash": "a11da9f686ca90af",
+      "tris": 124,
+      "operation": "3cdf14cb-dd91-40eb-8607-08d1b633d95e",
+      "uploadedAt": "2026-12-14T22:43:12Z",
+      "file": "assets/kit/meshes/H_PlotTerrace_A.glb",
+      "parts": [
+        {
+          "name": "H_PlotTerrace_A",
+          "meshId": "120397603934522",
+          "textureId": "93580326529452"
+        }
+      ],
+      "textures": {
+        "hub": {
+          "imageId": "93580326529452",
+          "textureHash": "122de3f63b99fa3a",
+          "source": "model-import",
+          "uploadedAt": "2026-12-14T22:43:12Z"
+        }
+      }
+    },
+    "H_PlotTerrace_B": {
+      "modelId": "104080504862326",
+      "geometryHash": "8450c6584a03a73c",
+      "glbHash": "8bc9cd8656d65f16",
+      "tris": 84,
+      "operation": "3cdf14cb-dd91-40eb-8607-08d1b633d95e",
+      "uploadedAt": "2026-12-14T22:43:12Z",
+      "file": "assets/kit/meshes/H_PlotTerrace_B.glb",
+      "parts": [
+        {
+          "name": "H_PlotTerrace_B",
+          "meshId": "72327835165025",
+          "textureId": "114605947286315"
+        }
+      ],
+      "textures": {
+        "hub": {
+          "imageId": "114605947286315",
+          "textureHash": "9eecda9774ff988f",
+          "source": "model-import",
+          "uploadedAt": "2026-12-14T22:43:12Z"
         }
       }
     },
@@ -7546,6 +7666,30 @@
           "textureId": null
         }
       ]
+    },
+    "H_Verge_16_A": {
+      "modelId": "104080504862326",
+      "geometryHash": "2652302197bae01f",
+      "glbHash": "6b69a698606d8367",
+      "tris": 12,
+      "operation": "3cdf14cb-dd91-40eb-8607-08d1b633d95e",
+      "uploadedAt": "2026-12-14T22:43:14Z",
+      "file": "assets/kit/meshes/H_Verge_16_A.glb",
+      "parts": [
+        {
+          "name": "H_Verge_16_A",
+          "meshId": "132974590167715",
+          "textureId": "127419142097916"
+        }
+      ],
+      "textures": {
+        "hub": {
+          "imageId": "127419142097916",
+          "textureHash": "5abacc44c6907a17",
+          "source": "model-import",
+          "uploadedAt": "2026-12-14T22:43:14Z"
+        }
+      }
     },
     "H_WayPost_A": {
       "modelId": "92975959061766",
@@ -15091,26 +15235,26 @@
       }
     },
     "P_NestPedestal_A": {
-      "modelId": "92975959061766",
-      "geometryHash": "c0af2f576bb95b53",
-      "glbHash": "0f404622e15da7aa",
-      "tris": 252,
-      "operation": "5baeee2c-7ba1-4737-9058-c7798d54ffeb",
-      "uploadedAt": "2026-12-14T22:13:15Z",
+      "modelId": "104080504862326",
+      "geometryHash": "1016850f71510e1f",
+      "glbHash": "85bbf5e666f760d5",
+      "tris": 92,
+      "operation": "3cdf14cb-dd91-40eb-8607-08d1b633d95e",
+      "uploadedAt": "2026-12-14T22:43:13Z",
       "file": "assets/kit/meshes/P_NestPedestal_A.glb",
       "parts": [
         {
           "name": "P_NestPedestal_A",
-          "meshId": "129201168881781",
-          "textureId": "91783388731201"
+          "meshId": "89770090549825",
+          "textureId": "104184274839898"
         }
       ],
       "textures": {
         "hub": {
-          "imageId": "91783388731201",
-          "textureHash": "f9a4206c49ca1e92",
+          "imageId": "104184274839898",
+          "textureHash": "9ee967f60979a526",
           "source": "model-import",
-          "uploadedAt": "2026-12-14T22:13:16Z"
+          "uploadedAt": "2026-12-14T22:43:13Z"
         }
       }
     },
