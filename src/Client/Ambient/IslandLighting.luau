@@ -141,12 +141,80 @@ local function buildSea()
 	fx.seaLayers = layers
 end
 
--- Cloud bank (render5): see Config.Lighting.cloudBank. One anchored invisible holder part; each cloud is an
--- Attachment carrying a BillboardGui (halo and puff ImageLabels), moved every 1/updateHz seconds.
+-- Cloud bank: see Config.Lighting.cloudBank. render6: voxel clouds, clones of the kit cloud templates in
+-- ReplicatedStorage.<folder>, in a client-only folder, moved together by one BulkMoveTo every 1/updateHz seconds; a
+-- soft fog plane between the layers. The render5 billboards (one anchored invisible holder part; each cloud an
+-- Attachment carrying a BillboardGui with halo and puff ImageLabels) stand in when the templates are missing.
 type Cloud = { att: Attachment, puff: ImageLabel, halo: ImageLabel, layer: number, bx: number, bz: number }
 local clouds: { Cloud } = {}
 local cloudClock, cloudAcc = 0, 0
 local cloudTint = Color3.new(1, 1, 1)
+
+type VCloud = { part: BasePart, layer: number, bx: number, bz: number, rot: CFrame, tr: number }
+local vclouds: { VCloud } = {}
+local vparts: { BasePart } = {}
+local vframes: { CFrame } = {}
+local fogPart: Part? = nil
+local fogDecal: Decal? = nil
+
+-- the soft fog plane: one invisible part, its top face one glow_soft Decal (a disc that fades to nothing, like the sea)
+local function buildFog()
+	local fc = Cfg.cloudBank.fog
+	if not fc or not fc.enabled then
+		return
+	end
+	local p = Instance.new("Part")
+	p.Name = "SplatCloudFog"
+	p.Anchored = true
+	p.CanCollide, p.CanQuery, p.CanTouch, p.CastShadow = false, false, false, false
+	p.Transparency = 1
+	p.Material = Enum.Material.SmoothPlastic
+	p.Size = Vector3.new(fc.size, 1, fc.size)
+	p.Position = Vector3.new(0, fc.y, 0)
+	local d = Instance.new("Decal")
+	d.Name = "Fog"
+	d.Face = Enum.NormalId.Top
+	d.Texture = (FxAssets :: any)[fc.image] or FxAssets.glow_soft
+	d.Transparency = fc.transparency
+	d.Parent = p
+	p.Parent = Workspace
+	fogPart, fogDecal = p, d
+end
+
+-- clone the templates into the client folder; false (and nothing made) when any variant is missing
+local function buildVoxelClouds(templates: Instance): boolean
+	local cb = Cfg.cloudBank
+	local kinds: { BasePart } = {}
+	for _, id in cb.variants do
+		local t = templates:WaitForChild(id, 5)
+		if not (t and t:IsA("BasePart")) then
+			return false
+		end
+		table.insert(kinds, t :: BasePart)
+	end
+	local folder = Instance.new("Folder")
+	folder.Name = cb.clientFolder
+	for li, l in cb.layers do
+		for i = 1, l.count do
+			local bx, bz = LightingModel.cloudBase(li, i, l.count, l.tile)
+			local v, scale, yaw = LightingModel.cloudLook(li, i, #kinds, cb.big, l.bigOnly, l.scale[1], l.scale[2])
+			local p = kinds[v]:Clone()
+			p.Name = "Cloud" .. li .. "_" .. i
+			p.Anchored = true
+			p.CanCollide, p.CanQuery, p.CanTouch, p.CastShadow = false, false, false, false
+			p.Size = p.Size * scale
+			p.Transparency = 1
+			p.CFrame = CFrame.new(bx, l.y, bz)
+			p.Parent = folder
+			table.insert(vclouds, { part = p, layer = li, bx = bx, bz = bz, rot = CFrame.Angles(0, math.rad(yaw), 0), tr = 1 })
+			table.insert(vparts, p)
+			table.insert(vframes, p.CFrame)
+		end
+	end
+	folder.Parent = Workspace
+	buildFog()
+	return true
+end
 
 local function buildClouds()
 	local cb = Cfg.cloudBank
@@ -205,7 +273,7 @@ end
 local function stepClouds(dt: number)
 	local cb = Cfg.cloudBank
 	local cam = Workspace.CurrentCamera
-	if #clouds == 0 or not cam then
+	if (#clouds == 0 and #vclouds == 0) or not cam then
 		return
 	end
 	local reduced = FxSettings.reduced()
@@ -217,6 +285,30 @@ local function stepClouds(dt: number)
 	cloudAcc = 0
 	local low = FxSettings.low()
 	local p = cam.CFrame.Position
+	if #vclouds > 0 then
+		for k, c in vclouds do
+			local l = cb.layers[c.layer]
+			local on = not low or c.layer <= cb.lowEffectsLayers
+			local x = LightingModel.cloudWrap(c.bx + l.drift[1] * cloudClock, p.X, l.tile)
+			local z = LightingModel.cloudWrap(c.bz + l.drift[2] * cloudClock, p.Z, l.tile)
+			vframes[k] = CFrame.new(x, l.y, z) * c.rot
+			local tr = if on then LightingModel.cloudFade(math.sqrt((x - p.X) ^ 2 + (z - p.Z) ^ 2), l.tile, l.fadeStart, l.transparency) else 1
+			tr = math.floor(tr * 20 + 0.5) / 20 -- 5% steps: a transparency write only when it shows
+			if tr ~= c.tr then
+				c.tr = tr
+				c.part.Transparency = tr
+			end
+		end
+		Workspace:BulkMoveTo(vparts, vframes, Enum.BulkMoveMode.FireCFrameChanged)
+		local fp, fd = fogPart, fogDecal
+		if fp and fd then
+			local fc = cb.fog
+			fp.Position = Vector3.new(p.X, fc.y, p.Z)
+			fd.Transparency = if low then 1 else fc.transparency
+			fd.Color3 = cloudTint
+		end
+		return
+	end
 	for _, c in clouds do
 		local l = cb.layers[c.layer]
 		local on = not low or c.layer <= cb.lowEffectsLayers
@@ -254,7 +346,18 @@ local function build()
 		end
 	end
 	buildSea()
-	buildClouds()
+	-- voxel clouds once the templates have replicated (a moment at most); the billboards if the place has none
+	task.spawn(function()
+		local cb = Cfg.cloudBank
+		if not cb or not cb.enabled then
+			return
+		end
+		local templates = ReplicatedStorage:WaitForChild(cb.folder, 10)
+		if templates and buildVoxelClouds(templates) then
+			return
+		end
+		buildClouds()
+	end)
 end
 
 local function write(look: LightingModel.Look)

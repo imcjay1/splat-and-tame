@@ -251,6 +251,21 @@ function LightingModel.cloudBase(layer: number, i: number, count: number, tile: 
 	return (u - 0.5) * tile, (v - 0.5) * tile
 end
 
+-- Voxel clouds (render6): cloud i of a layer keeps one look: which of the `n` variants (the first `big` only when the
+-- layer is bigOnly), a scale in [scaleMin, scaleMax] and a yaw in degrees. A fixed hash of (layer, i), so every
+-- client sees the same sky and neighbours differ.
+function LightingModel.cloudLook(layer: number, i: number, n: number, big: number, bigOnly: boolean?, scaleMin: number, scaleMax: number): (number, number, number)
+	local function h(k: number): number
+		local x = math.sin(layer * 127.1 + i * 311.7 + k * 74.7) * 43758.5453
+		return x - math.floor(x)
+	end
+	local pool = if bigOnly then math.clamp(big, 1, n) else n
+	local v = math.min(pool, 1 + math.floor(h(1) * pool))
+	local scale = scaleMin + (scaleMax - scaleMin) * h(2)
+	local yaw = math.floor(h(3) * 360)
+	return v, scale, yaw
+end
+
 -- Where a drifting point (base + drift) shows for a camera at cam: wrapped into the tile centred on the camera.
 function LightingModel.cloudWrap(p: number, cam: number, tile: number): number
 	if tile <= 0 then

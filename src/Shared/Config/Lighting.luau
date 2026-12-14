@@ -228,23 +228,40 @@ Lighting.cloudSea = {
 }
 
 -- Cloud bank (render5, 13 Dec 2026; the review of v112, item 7): the disc alone read as an empty blue void with a
--- white blob and a crisp horizon line. Three layers of soft cloud billboards between y -300 and -600 now fill the
--- view down there: each cloud is one BillboardGui (the cartoon puff, plus a soft glow halo behind it) scattered over a
--- tile that wraps round the camera, drifting slowly, fading out with horizontal distance so nothing pops at the wrap.
--- The deepest layer is the widest and biggest: far away it sits on the horizon and blurs the line. Cost: 35 billboards
--- (lowEffects: the first two layers, 21), no particles, no textures beyond two already uploaded images.
+-- white blob and a crisp horizon line, so layers of clouds between y -320 and -580 fill the view down there, scattered
+-- over a tile that wraps round the camera, drifting slowly, fading out with horizontal distance so nothing pops at
+-- the wrap. The deepest layer is the widest and biggest: far away it sits on the horizon and blurs the line.
+--
+-- render6 (14 Dec 2026; the review of v118, item 6): the billboard puffs were flat 2D cut-outs that clashed with the
+-- voxel style. The clouds are now the kit's own voxel clouds (tools/voxel/defs/sky/K_Cloud_*.py): `variants` lists
+-- four of them, BuildStages.buildSkyClouds() puts one template MeshPart each (RenderFidelity Performance, no
+-- collision, no shadow) in ReplicatedStorage.<folder>, and the client clones them into a client-only folder. Each
+-- cloud keeps a variant, a scale between the layer's scale[1] and scale[2] and a yaw (LightingModel.cloudLook). A soft
+-- fog plane (`fog`: one glow_soft disc like the cloud sea) lies between the middle and deep layers, so the deep
+-- clouds read as further away. Cost: 22 MeshParts (lowEffects: the first two layers, 14, and no fog plane), each a
+-- 1,000 to 1,900 triangle kit mesh that Roblox thins out with distance, moved by one BulkMoveTo 15 times a second.
+-- Until the templates exist (an older place file) the billboard puffs stand in, with the same layers.
 Lighting.cloudBank = {
 	enabled = true,
-	image = "vfx_smoke_puff", -- FxAssets key: a flat-bottomed cartoon cloud
-	halo = "glow_soft", -- FxAssets key: drawn behind it, 1.5 times the size, so the edge reads soft
+	folder = "SkyClouds", -- ReplicatedStorage.SkyClouds: one MeshPart per variant (BuildStages.buildSkyClouds)
+	clientFolder = "ClientSkyClouds", -- Workspace.ClientSkyClouds: the clones (made by the client, never replicated)
+	variants = { "K_Cloud_L_B", "K_Cloud_L_D", "K_Cloud_M_B", "K_Cloud_M_D" }, -- all uploaded; the first `big` are large
+	big = 2,
+	palette = "meadow_a",
+	image = "vfx_smoke_puff", -- billboard fallback: FxAssets key of a flat-bottomed cartoon cloud
+	halo = "glow_soft", -- billboard fallback: drawn behind it, 1.5 times the size, so the edge reads soft
 	haloTransparency = 0.72,
 	updateHz = 15,
+	-- size: the billboard fallback's width in studs. scale: the voxel cloud's scale range (a large kit cloud is 44
+	-- studs long, so 5 to 8 makes it 220 to 350). bigOnly: the layer uses only the first `big` variants.
 	layers = {
-		{ y = -300, count = 9, size = 240, tile = 1800, fadeStart = 0.45, transparency = 0.1, drift = { 3.0, 1.2 } },
-		{ y = -450, count = 12, size = 380, tile = 2800, fadeStart = 0.5, transparency = 0.2, drift = { 2.0, -0.8 } },
-		{ y = -600, count = 14, size = 760, tile = 4800, fadeStart = 0.55, transparency = 0.3, drift = { 1.2, 0.5 } },
+		{ y = -320, count = 6, size = 240, scale = { 5, 8 }, tile = 1800, fadeStart = 0.45, transparency = 0, drift = { 3.0, 1.2 } },
+		{ y = -440, count = 8, size = 380, scale = { 8, 12 }, tile = 2800, fadeStart = 0.5, transparency = 0, drift = { 2.0, -0.8 } },
+		{ y = -580, count = 8, size = 760, scale = { 13, 20 }, tile = 4800, fadeStart = 0.55, transparency = 0.1, drift = { 1.2, 0.5 }, bigOnly = true },
 	},
 	lowEffectsLayers = 2,
+	-- the soft fog plane: 2048 is the largest a Part may be; the glow_soft image fades it to nothing inside the square
+	fog = { enabled = true, y = -500, size = 2048, transparency = 0.55, image = "glow_soft" },
 }
 
 -- Stage extras Stages.luau leaves to Ambient (its closing note): particle rate multipliers per emitter group
