@@ -295,6 +295,13 @@ Copy.panels = {
 	settingsLowEffects = "Low effects",
 	settingsMusic = "Music",
 	settingsSfx = "Sound effects",
+	-- pass 9 audio: the volume rows (Settings) and their stepper buttons
+	volumeMusic = "Music volume",
+	volumeSfx = "Effects volume",
+	volumeUi = "Menu sounds",
+	volumeAmbient = "World sounds",
+	volumeDown = "-",
+	volumeUp = "+",
 	settingsSkip = "Skip tame cinematics",
 	settingsOn = "On",
 	settingsOff = "Off",

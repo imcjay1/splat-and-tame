@@ -441,7 +441,7 @@ function Notify.levelUp(opts: { level: number, name: string?, big: boolean?, row
 		if player then
 			-- pass 8: the staged celebration. No "You reached level N" and no reward caption: the badge says it.
 			Notify.popup({
-				id = opts.id or "levelUp", priority = Notify.priority.normal, sound = "petLevelUp",
+				id = opts.id or "levelUp", priority = Notify.priority.normal, sound = "levelUpFanfare", -- pass 9: the player's own fanfare (ducks the music)
 				stage = { level = opts.level }, rows = rows, onClose = opts.onClose,
 			})
 			if milestone then

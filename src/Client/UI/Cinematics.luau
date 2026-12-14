@@ -544,7 +544,7 @@ local function runOne(item: CinematicQueue.Item)
 
 	setCard(result, rarity, plan, preset)
 	g.Enabled = true
-	Events.client:emit(Events.Names.CinematicStarted, { rarity = result.rarity })
+	Events.client:emit(Events.Names.CinematicStarted, { rarity = result.rarity, plan = plan.id, phases = plan.phases }) -- plan and phases: audio lands the tame jingle on the reveal
 
 	local camera = Workspace.CurrentCamera
 	local prevType, prevFov, prevCf = camera.CameraType, camera.FieldOfView, camera.CFrame

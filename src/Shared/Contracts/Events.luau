@@ -62,9 +62,10 @@ Events.Names = {
 	CollectToast = "CollectToast", -- UI (pass 4). { creatureId, rarity, finish, copies } a tame shown as the small toast
 	CelebrationQueued = "CelebrationQueued", -- UI (pass 4). { kind: "LevelUp" | "Unlock" | "Reveal" | "Milestone", id } one big moment at a time
 	StateChanged = "StateChanged", -- client state store. { path: {string}, value }
-	CinematicStarted = "CinematicStarted", -- UI/Blaster. { rarity }
+	CinematicStarted = "CinematicStarted", -- UI/Blaster. { rarity, plan: string?, phases: { { name, t0, t1 } }? } (pass 9: plan id and phases so audio can land the jingle on the reveal)
 	CinematicEnded = "CinematicEnded", -- UI/Blaster. { rarity, skipped: boolean }
 	AimTargetChanged = "AimTargetChanged", -- Blaster. { uid: string? }
+	PlaySound = "PlaySound", -- any client role (pass 9). { key: string (Config.Sounds.keys), volume: number?, pitch: number?, position: Vector3? } -> Client/Audio/SoundService.play
 }
 
 -- CoinReason values for CoinsChanged and analytics economy events.

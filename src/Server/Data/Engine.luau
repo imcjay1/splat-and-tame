@@ -1728,6 +1728,17 @@ function Engine.create(deps: Deps)
 		end
 	end
 
+	-- Pass 9 audio (PlayerData v5): one of the four volume levels, snapped to quarters.
+	function E.setVolume(s: Dict, key: string, value: number)
+		if table.find(PlayerData.VOLUME_KEYS, key) and type(value) == "number" then
+			local v = PlayerData.cleanVolume(value)
+			if s.data.settings[key] ~= v then
+				s.data.settings[key] = v
+				touch(s, "settings")
+			end
+		end
+	end
+
 	------------------------------------------------------------------ dev (Studio only, gated by the runtime)
 	-- Resets a profile in place to a brand-new one (keeps the table identity other roles may hold).
 	function E.devReset(s: Dict, now: number)

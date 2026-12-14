@@ -49,7 +49,11 @@ local PlayerData = {}
 -- v3 (pass 4, 13 Dec): pet levels and stars on pen entries, copies, player level and XP, the stat tree, streak
 -- grace, milestones, rush and weekly quests, onboarding, unlock baseline, pods. Nothing is removed.
 -- v4 (14 Dec movement): settings.alwaysSprint and settings.autoRun (both off). Nothing is removed.
-PlayerData.VERSION = 4
+-- v5 (pass 9 audio): settings.volMusic, volSfx, volUi, volAmbient (0..1, default 1), the Settings volume rows.
+-- The music and sfx switches stay as the mutes. Nothing is removed.
+PlayerData.VERSION = 5
+-- Volume settings (v5), set with the SetVolume remote; values are snapped to quarters.
+PlayerData.VOLUME_KEYS = { "volMusic", "volSfx", "volUi", "volAmbient" }
 -- The DataStore name stays "PlayerData_v1": profiles carry their own version and migrate on load.
 PlayerData.DATASTORE_NAME = "PlayerData_v1" -- Economy: one key per player, "u_<userId>"
 
@@ -126,7 +130,7 @@ export type Data = {
 		robuxSpent: number,
 	},
 
-	settings: { lowEffects: boolean, music: boolean, sfx: boolean, skipCinematics: boolean, reducedMotion: boolean, alwaysSprint: boolean, autoRun: boolean },
+	settings: { lowEffects: boolean, music: boolean, sfx: boolean, skipCinematics: boolean, reducedMotion: boolean, alwaysSprint: boolean, autoRun: boolean, volMusic: number, volSfx: number, volUi: number, volAmbient: number },
 
 	-- pass 4 (v3)
 	copies: { [string]: number }, -- CreatureId -> unspent copies (Config.PetPower: what fusion spends)
@@ -219,7 +223,7 @@ function PlayerData.default(now: number): Data
 		},
 		-- v4 (14 Dec movement): alwaysSprint is the sprint toggle (touch tile and Settings); autoRun means the player uses
 		-- auto-run (the tile is highlighted). It never starts a run on join: running starts with a tap or R each session.
-		settings = { lowEffects = false, music = true, sfx = true, skipCinematics = false, reducedMotion = false, alwaysSprint = false, autoRun = false },
+		settings = { lowEffects = false, music = true, sfx = true, skipCinematics = false, reducedMotion = false, alwaysSprint = false, autoRun = false, volMusic = 1, volSfx = 1, volUi = 1, volAmbient = 1 },
 		copies = {},
 		level = 1,
 		xp = 0,
@@ -326,6 +330,9 @@ local MIGRATIONS: { [number]: (any, number) -> () } = {
 			end
 		end
 	end,
+	-- v4 -> v5 (pass 9 audio). Additive: the four volume levels start at full; fillMissing adds them, and normalise
+	-- keeps every later load in range, so this step has nothing else to do.
+	[4] = function(_data, _now) end,
 }
 
 
@@ -480,7 +487,20 @@ function PlayerData.normalisePass4(data: any)
 end
 
 -- Invariants that hold after every load, whatever the stored data looked like.
+-- A stored volume level: a number in 0..1 snapped to quarters, else full (1). Shared with Server/Data's SetVolume.
+function PlayerData.cleanVolume(v: any): number
+	if type(v) ~= "number" or v ~= v then
+		return 1
+	end
+	return math.floor(math.clamp(v, 0, 1) * 4 + 0.5) / 4
+end
+
 local function normalise(data: any)
+	if type(data.settings) == "table" then
+		for _, k in PlayerData.VOLUME_KEYS do
+			data.settings[k] = PlayerData.cleanVolume(data.settings[k])
+		end
+	end
 	if type(data.stages) ~= "table" then
 		data.stages = {}
 	end
@@ -611,7 +631,7 @@ export type ClientState = {
 	boosts: { luckUntil: number, doubleCoinsUntil: number, inviteUntil: number },
 	offline: { pendingCoins: number, pendingSeconds: number },
 	stats: { tames: number, mythics: number, secrets: number },
-	settings: { lowEffects: boolean, music: boolean, sfx: boolean, skipCinematics: boolean, reducedMotion: boolean, alwaysSprint: boolean, autoRun: boolean },
+	settings: { lowEffects: boolean, music: boolean, sfx: boolean, skipCinematics: boolean, reducedMotion: boolean, alwaysSprint: boolean, autoRun: boolean, volMusic: number, volSfx: number, volUi: number, volAmbient: number },
 	-- derived by Economy, not saved:
 	incomePerSecond: number,
 	penCapacity: number,

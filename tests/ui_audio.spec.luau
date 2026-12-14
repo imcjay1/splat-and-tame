@@ -3,7 +3,7 @@ local t = require("./lib/t")
 local SL = require("../src/Client/UI/SoundLimit")
 local IP = require("../src/Client/UI/IslandPick")
 local MC = require("../src/Client/UI/MusicCurve")
-local Sounds = require("../src/Client/UI/Sounds")
+local Sounds = require("./lib/sounds") -- pass 9: UI.Sounds is built from Config.Sounds
 local Islands = require("../src/Shared/Config/Islands")
 
 local function readFile(path: string): string
@@ -85,13 +85,13 @@ t.test("Sounds holds every key from sounds.json, with README volumes", function(
 		t.eq((Sounds.ids :: any)[key], id, key)
 		t.ok(id == "" or string.match(id, "^rbxassetid://%d+$") ~= nil, key .. " is an asset id or empty")
 	end
-	t.eq(n, 42)
+	t.eq(n, 62) -- pass 9 added 20 keys (docs/audio9.md)
 	local inSounds = 0
 	for key in Sounds.ids do
 		inSounds += 1
 		t.ok(seen[key], key .. " is in Sounds.ids but not sounds.json")
 	end
-	t.eq(inSounds, 42)
+	t.eq(inSounds, 62)
 	t.eq(Sounds.volumes.music, 0.3)
 	t.eq(Sounds.volumes.coinTick, 0.35)
 end)

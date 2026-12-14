@@ -33,6 +33,8 @@ local Config = {
 	Rebalance = require(script.Rebalance),
 	-- 14 Dec movement: walk speed, sprint, auto-run (src/Server/World/WalkSpeed, src/Client/Movement)
 	Movement = require(script.Movement),
+	-- pass 9 audio: every sound key, group, mix and moment table (src/Client/Audio)
+	Sounds = require(script.Sounds),
 }
 
 -- Lookups by id (built once)
