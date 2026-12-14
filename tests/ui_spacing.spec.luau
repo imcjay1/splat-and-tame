@@ -103,8 +103,9 @@ local function exclusive(compact: boolean, a: string, b: string): boolean
 			return true
 		end
 	end
-	-- the tip and a toast share one lane on every form only on compact phones; elsewhere they have their own places
-	if compact and pair("toasts", "tip") then
+	-- the tip and a toast share one lane on every form only on compact phones; elsewhere they have their own places.
+	-- A compact phone's tip takes the XP bar's lane and the XP bar steps aside while it shows (QA ui8)
+	if compact and (pair("toasts", "tip") or pair("tip", "xp")) then
 		return true
 	end
 	return false
