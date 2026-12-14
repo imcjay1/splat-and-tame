@@ -109,4 +109,24 @@ t.test("shop panel keeps the purchase plumbing and uses Theme7 only", function()
 	t.ok(string.find(blocks, "0x%x%x%x%x%x%x") == nil, "Blocks7: no hex literals")
 end)
 
+t.test("brief 4 screens read Theme7 only and keep their plumbing", function()
+	for _, f in { "Panels/Shop", "Panels/Eggs", "Panels/StageEgg", "Panels/Map", "Panels/Rebirth", "Panels/Settings", "Panels/Offline", "Panels/Unlock", "Offers", "ShopShelf", "PodBuy", "Blocks7" } do
+		local src = fs.readFile("src/Client/UI/" .. f .. ".luau")
+		t.ok(string.find(src, "require(script.Parent.Parent.Theme)", 1, true) == nil and string.find(src, "require(script.Parent.Theme)\n", 1, true) == nil, f .. ": no old Theme")
+		t.ok(string.find(src, "Theme.colours", 1, true) == nil, f .. ": no old colours")
+	end
+	local off = fs.readFile("src/Client/UI/Panels/Offline.luau")
+	t.ok(string.find(off, "ClaimOfflineEarnings", 1, true) ~= nil and string.find(off, "noClose = true", 1, true) ~= nil, "welcome back: Collect is the way out")
+	t.ok(string.find(off, "Motion.countTo", 1, true) ~= nil, "the amount ticks up")
+	local reb = fs.readFile("src/Client/UI/Panels/Rebirth.luau")
+	t.ok(string.find(reb, "api.net.invoke(\"Rebirth\"", 1, true) ~= nil and string.find(reb, "holdProgress", 1, true) ~= nil, "rebirth hold-to-confirm kept")
+	local offers = fs.readFile("src/Client/UI/Offers.luau")
+	t.ok(string.find(offers, "robloxId <= 0", 1, true) ~= nil and string.find(offers, "PromptProductPurchase", 1, true) ~= nil, "offers never prompt unsold items")
+	local copy = require("../src/Client/UI/Copy") :: any
+	for _, p in Products do
+		t.ok(copy.ui7shop.blurbs[p.id] ~= nil and copy.ui7shop.short[p.id] ~= nil, "copy for " .. p.id)
+		t.ok(#copy.ui7shop.short[p.id] <= 24, "phone line fits one line: " .. p.id)
+	end
+end)
+
 return t.finish()
