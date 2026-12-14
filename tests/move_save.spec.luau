@@ -1,6 +1,7 @@
 --!strict
 -- PlayerData v4 (14 Dec movement): settings.alwaysSprint and settings.autoRun are saved, migrate keeps every old save,
--- SetSetting accepts the two keys (booleans only), the client sees them, and SettingSync paces the saves.
+-- SetSetting accepts the two keys (booleans only), the client sees them, and SettingSync paces the saves. settings.autoRun
+-- means "the player uses auto-run" (a highlighted tile); a join never starts a run (coordinator, 14 Dec).
 local t = require("./lib/t")
 local PlayerData = require("../src/Shared/Contracts/PlayerData")
 local Remotes = require("../src/Shared/Contracts/Remotes")
@@ -112,6 +113,25 @@ t.test("SettingSync: sends only changes, one key per interval, and the last valu
 	t.ok(sent <= 10 * (Remotes.SetSetting.limit :: any).perSecond, "sent " .. sent)
 	k = SettingSync.next(st, { alwaysSprint = true, autoRun = false }, 100, 0.6)
 	t.ok(k == "alwaysSprint" or st.saved.alwaysSprint == true, "the final value is saved")
+end)
+
+t.test("join restore: Always sprint comes back, a saved auto-run only highlights and never runs", function()
+	local f = SettingSync.restore({ alwaysSprint = true, autoRun = true, music = false })
+	t.eq(f.sprintToggle, true)
+	t.eq(f.autoRunUsed, true, "the tile stays highlighted")
+	t.eq(f.autoRun, false, "a join never starts a run")
+	local none = SettingSync.restore(nil)
+	t.eq(none.sprintToggle, false); t.eq(none.autoRunUsed, false); t.eq(none.autoRun, false)
+	local junk = SettingSync.restore({ alwaysSprint = "yes", autoRun = 1 })
+	t.eq(junk.sprintToggle, false); t.eq(junk.autoRunUsed, false)
+	-- what gets saved: the use flag, never the running state
+	local saved = SettingSync.saveable({ sprintToggle = false, autoRunUsed = true, autoRun = false })
+	t.eq(saved.autoRun, true)
+	t.eq(SettingSync.saveable({ sprintToggle = true, autoRunUsed = false, autoRun = true }).autoRun, false, "running alone is not saved")
+	t.eq(saved.alwaysSprint, false)
+	-- a round trip keeps the use flag and still restores no run
+	local back = SettingSync.restore(saved)
+	t.eq(back.autoRunUsed, true); t.eq(back.autoRun, false)
 end)
 
 return t.finish()

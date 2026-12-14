@@ -1,8 +1,9 @@
 --!strict
 -- The touch sprint and auto-run tiles (14 Dec movement; design note docs/ui_polish8.md). Square Paintbox HUD tiles
 -- with the rail tiles' anatomy: ink plate, 3 px outline, 5 px block edge, radius 16, 3D icon, a micro caption. "On" is
--- the orange ramp face with a slow breathe and nothing else; "off" is the ink plate. Never circles (the fire button's
--- translucent disc breaks "everything is a block"). Touch only: on PC there are no on-screen movement buttons.
+-- the orange ramp face with a slow breathe and nothing else; "off" is the ink plate; a remembered auto-run (the player
+-- uses it, saved) adds an orange outline to the ink plate. Never circles (the fire button's translucent disc breaks
+-- "everything is a block"). Touch only: on PC there are no on-screen movement buttons.
 --
 -- The gui copies the HUD's frame (CoreUISafeInsets and the HUD's UIScale, like XpBar), so MovementLayout.place works
 -- in the HUD's design px next to Layout.hud. Shown while Roblox's touch jump button is on screen; hidden while a
@@ -28,7 +29,7 @@ local TouchButtons = {}
 local T = Theme7
 local player = Players.LocalPlayer
 
-type Button = { frame: Frame, icon: string, caption: string, on: boolean, onTap: () -> (), breathe: any }
+type Button = { frame: Frame, icon: string, caption: string, on: boolean, lit: boolean, onTap: () -> (), breathe: any }
 
 local gui: ScreenGui
 local root: Frame
@@ -49,6 +50,13 @@ local function draw(b: Button)
 		ramp = if b.on then "orange" else "plate", radius = T.radius.card, outline = T.outline.normal, edge = T.edge.hud,
 		Size = UDim2.fromScale(1, 1), Position = UDim2.fromScale(0.5, 0.5), AnchorPoint = Vector2.new(0.5, 0.5), ZIndex = 2,
 	})
+	if b.lit and not b.on then
+		-- remembered but not running (the player uses auto-run): the ink plate keeps its face, the outline turns orange
+		local outline = holder:FindFirstChildOfClass("UIStroke")
+		if outline then
+			outline.Color = Blocks7.rgb(T.ramp("orange").base)
+		end
+	end
 	local icon = Blocks7.icon(b.icon, math.floor(size * 0.6), face)
 	icon.AnchorPoint = Vector2.new(0.5, 0.5)
 	icon.Position = UDim2.fromScale(0.5, 0.42)
@@ -81,7 +89,7 @@ local function make(name: string, icon: string, caption: string, onTap: () -> ()
 	f.Size = UDim2.fromOffset(56, 56)
 	f.Visible = false
 	f.Parent = root
-	local b: Button = { frame = f, icon = icon, caption = caption, on = false, onTap = onTap, breathe = nil }
+	local b: Button = { frame = f, icon = icon, caption = caption, on = false, lit = false, onTap = onTap, breathe = nil }
 	draw(b)
 	return b
 end
@@ -143,6 +151,15 @@ function TouchButtons.setState(key: string, on: boolean)
 	local b = buttons[key]
 	if b and b.on ~= on then
 		b.on = on
+		draw(b)
+	end
+end
+
+-- "Highlighted": the feature is in use this account (saved), shown as an orange outline while not running.
+function TouchButtons.setHighlight(key: string, lit: boolean)
+	local b = buttons[key]
+	if b and b.lit ~= lit then
+		b.lit = lit
 		draw(b)
 	end
 end

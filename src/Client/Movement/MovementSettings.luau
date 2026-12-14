@@ -3,9 +3,11 @@
 -- settings.alwaysSprint and settings.autoRun: MovementController restores them on join and sends changes through
 -- SetSetting (SettingSync). Roblox runtime.
 --
---   sprintToggle  the touch sprint button and the "Always sprint" setting row (one flag, so they always agree)
---   autoRun       the auto-run state, for the touch tile and the Settings row (the controller owns the state machine
---                 and follows a change made here)
+--   sprintToggle  the touch sprint tile and the "Always sprint" Settings row (one flag, so they always agree); saved
+--   autoRunUsed   the player uses auto-run: the tile is highlighted and the "Auto-run" Settings row is on; saved as
+--                 settings.autoRun. Turning the row off also stops a run; turning it on never starts one.
+--   autoRun       running right now (session only, owned by the controller's state machine): only a tap on the tile
+--                 or R starts it, never a join
 
 local UserInputService = game:GetService("UserInputService")
 
@@ -13,7 +15,7 @@ local MovementCopy = require(script.Parent.MovementCopy)
 
 local MovementSettings = {}
 
-local flags: { [string]: boolean } = { sprintToggle = false, autoRun = false }
+local flags: { [string]: boolean } = { sprintToggle = false, autoRunUsed = false, autoRun = false }
 local listeners: { (string, boolean) -> () } = {}
 
 function MovementSettings.get(key: string): boolean
@@ -38,7 +40,7 @@ end
 function MovementSettings.rows(): { { key: string, label: string, icon: string } }
 	return {
 		{ key = "sprintToggle", label = MovementCopy.alwaysSprint, icon = "lightning" },
-		{ key = "autoRun", label = if UserInputService.KeyboardEnabled then MovementCopy.autoRunSettingKey else MovementCopy.autoRunSetting, icon = "stat_speed" },
+		{ key = "autoRunUsed", label = if UserInputService.KeyboardEnabled then MovementCopy.autoRunSettingKey else MovementCopy.autoRunSetting, icon = "stat_speed" },
 	}
 end
 
