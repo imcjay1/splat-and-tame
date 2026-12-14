@@ -682,7 +682,11 @@ t.test("fix2: Daily streak card and colour roles (N19, N14)", function()
 	t.eq(PanelModels.dailyStreakCardH(520, 180, 62, 12), 120)
 	t.ok(T.feature.settings ~= "grey", "grey is for locked, never a header")
 	local map = fs.readFile("src/Client/UI/Panels/Map.luau")
-	t.ok(string.find(map, 'variant = "green", width = half', 1, true) ~= nil and string.find(map, 'variant = "blue", width = half', 1, true) ~= nil, "Continue green, Home blue")
+	-- polish pass 8 (Map 4) replaced the half-width blue Home slab: Home is a quiet paper action in the header and the
+	-- card's one action is the panel's only green button
+	t.ok(string.find(map, 'variant = "quiet", text = Copy.buttons.home', 1, true) ~= nil, "Home is a quiet header action")
+	t.eq(string.find(map, 'variant = "blue"', 1, true), nil, "no blue Home slab")
+	t.ok(string.find(map, 'variant = "primary", text = M.travel', 1, true) ~= nil, "Travel here is the primary")
 end)
 
 ------------------------------------------------------------------------ QA round 3 (qa/ui7_report3.md)
@@ -710,6 +714,197 @@ t.test("fix3: the Index grid starts at the left edge and fills the row (m7)", fu
 	local sil = fs.readFile("src/Client/UI/Silhouette.luau")
 	t.ok(string.find(sil, "0.15", 1, true) == nil or string.find(sil, "p.transparency or 0.15", 1, true) == nil, "silhouettes are opaque")
 	t.ok(string.find(sil, "Color3.new(0, 0, 0)", 1, true) ~= nil, "and one flat colour")
+end)
+
+------------------------------------------------------------------------ polish pass 8 (docs/ui_polish8.md)
+local LockModel = require("../src/Client/UI/LockModel")
+local Curves = require("../src/Client/UI/MotionCurves")
+
+t.test("polish8 #1: unlocking restores the colour the button was built with", function()
+	-- the bug: Locks saved "" (the face had no Variant) and restored nothing, so the HUD rail stayed grey
+	t.eq(LockModel.restoreVariant({ "", nil, nil, "grey", "feature:quests" }), "feature:quests", "nothing saved: the built colour comes back")
+	t.eq(LockModel.restoreVariant({ "feature:pets", nil, nil, "grey", "feature:pets" }), "feature:pets")
+	t.eq(LockModel.restoreVariant({ "grey", "feature:map" }), "feature:map", "a saved grey is never restored; Ui.lockTile's record is used")
+	t.eq(LockModel.restoreVariant({ "", "grey", "disabled", "locked" }), nil, "no real colour known: leave it")
+	for _, v in { "grey", "disabled", "locked", "neutral" } do
+		t.ok(LockModel.isLockedLook(v), v .. " is a locked look")
+	end
+	t.ok(not LockModel.isLockedLook("feature:skills") and not LockModel.isLockedLook("green"))
+	local kit = fs.readFile("src/Client/UI/UiKit.luau")
+	local a = string.find(kit, "local function buildSurface", 1, true) :: number
+	local b = string.find(kit, "\nend\n", a, true) :: number
+	local body = string.sub(kit, a, b)
+	t.ok(string.find(body, 'face:SetAttribute("Variant", built)', 1, true) ~= nil, "buildSurface records the Variant it built")
+	t.ok(string.find(body, 'face:SetAttribute("BuiltVariant", built)', 1, true) ~= nil, "and a copy nothing overwrites")
+	local locks = fs.readFile("src/Client/UI/Locks.luau")
+	t.ok(string.find(locks, "LockModel.restoreVariant({", 1, true) ~= nil, "Locks restores through the model")
+	t.ok(string.find(locks, 'b.button:GetAttribute("BuiltVariant")', 1, true) ~= nil, "with the built colour as the last resort")
+end)
+
+t.test("polish8 #2: toast text is the plate's label colour; the flock is a toast", function()
+	local plate = K.fill("plate") :: any
+	t.eq(plate.label, T.colours.white, "white on the ink plate")
+	t.ok(T.contrast(plate.label, T.colours.plate) >= 7, "and it passes 7:1")
+	local toasts = fs.readFile("src/Client/UI/Toasts.luau")
+	t.ok(string.find(toasts, 'Kit7.fill("plate")', 1, true) ~= nil)
+	t.ok(string.find(toasts, "ensureContrast", 1, true) == nil, "no tone-coloured text any more")
+	t.ok(string.find(fs.readFile("src/Client/UI/Banners.luau"), "flockToast(text, seconds)", 1, true) ~= nil, "the flock banner goes to the toast stack")
+	t.ok(string.find(fs.readFile("src/Client/UI/UI.client.luau"), "Banners.setFlockToast(", 1, true) ~= nil)
+	t.eq(K.strokeAllowed(true, "green"), false, "ink text never has a stroke")
+	t.eq(K.strokeAllowed(false, "paper"), false)
+	t.eq(K.strokeAllowed(false, "card"), false)
+	t.eq(K.strokeAllowed(false, "plate"), false, "text on the ink plate has no stroke")
+	t.eq(K.strokeAllowed(false, "green"), true, "white on a colour face does")
+end)
+
+t.test("polish8 #6 and #15: button anatomy, press depth and the progress state (A4)", function()
+	for _, c in { { "large", "phone", 56, 7, 5 }, { "large", "desktop", 64, 7, 5 }, { "medium", "tablet", 52, 6, 4 }, { "small", "phone", 40, 4, 2 } } do
+		local b = K.buttonSpec(c[1], c[2])
+		t.eq(b.height, c[3], c[1] .. " " .. c[2] .. " height")
+		t.eq(b.edge, c[4])
+		t.eq(b.sink, c[5], c[1] .. ": the face drops by the edge less 2")
+		t.ok(b.edge - b.sink == 2, "2 px of edge always shows")
+	end
+	t.eq(Curves.press.downScale, 0.96)
+	t.eq(Curves.press.hoverLift, 2)
+	t.eq(Curves.press.idleShine, 3.5)
+	local s = K.progressState(0, 10, 200, 44)
+	t.eq(s.fillW, 0, "0 percent: an empty face, not a stub")
+	t.eq(s.complete, false)
+	s = K.progressState(1, 100, 200, 44)
+	t.eq(s.fillW, 44, "never thinner than the face is tall")
+	s = K.progressState(7, 10, 200, 44)
+	t.eq(s.fillW, 140)
+	t.near(s.ratio, 0.7, 0.0001)
+	s = K.progressState(12, 10, 200, 44)
+	t.eq(s.complete, true)
+	t.eq(s.fillW, 200)
+	t.ok(T.type("value", "desktop") == 24 and T.type("value", "phone") == 20, "the value token (A2)")
+	local kit = fs.readFile("src/Client/UI/UiKit.luau")
+	t.ok(string.find(kit, "function Ui.stateButton(", 1, true) ~= nil)
+	local goals = fs.readFile("src/Client/Retention/GoalsPanel.luau")
+	t.ok(string.find(goals, 'state = "progress"', 1, true) ~= nil, "Goals uses the progress state")
+	t.ok(string.find(goals, '"locked"', 1, true) == nil, "and has no locked Claim button")
+	local daily = fs.readFile("src/Client/UI/Panels/Daily.luau")
+	t.ok(string.find(daily, 'state = "waiting"', 1, true) ~= nil, "Daily's timer is the waiting state")
+	t.ok(string.find(daily, '"disabled"', 1, true) == nil, "no grey slab on Daily")
+end)
+
+t.test("polish8: goals sort claimable first, then nearest to done", function()
+	local rows = K.sortGoals({
+		{ id = "a", have = 0, need = 1 }, { id = "b", have = 7, need = 10 }, { id = "c", have = 5, need = 5, ready = true },
+		{ id = "d", have = 3, need = 3, claimed = true }, { id = "e", have = 7, need = 10 },
+	})
+	local order = {}
+	for i, r in rows do
+		order[i] = r.id
+	end
+	t.eq(table.concat(order, ""), "cbead")
+end)
+
+t.test("polish8 #9 and #11: Settings tiles and Daily's prize row", function()
+	local rects, h = K.settingsGrid(700, 5, "desktop")
+	t.eq(#rects, 5)
+	t.eq(rects[1].h, 96)
+	t.ok(rects[2].x >= rects[1].x + rects[1].w + 8 and rects[2].y == rects[1].y, "two across, at least 8 apart")
+	t.eq(rects[3].y, 96 + 12)
+	t.eq(h, 3 * 96 + 2 * 12)
+	t.ok(rects[2].x + rects[2].w <= 700)
+	local phone = K.settingsGrid(380, 5, "phone")
+	t.ok(phone[2].x == 0 and phone[2].y > phone[1].y, "phones: one column")
+	local settings = fs.readFile("src/Client/UI/Panels/Settings.luau")
+	t.ok(string.find(settings, "settingsOff", 1, true) == nil and string.find(settings, '"grey"', 1, true) == nil, "no Off button, no grey face")
+	t.ok(string.find(settings, "Ui.toggle(", 1, true) ~= nil)
+	for _, w in { 420, 560, 760, 1000 } do
+		local tiles, th = K.dailyPrizeRow(w, 200, 8)
+		t.eq(#tiles, 7)
+		t.near(tiles[7].w / tiles[1].w, 1.4, 0.12, "day 7 is about 1.4 times as wide at " .. w)
+		t.ok(tiles[7].x + tiles[7].w <= w, "inside the row")
+		for i = 2, 7 do
+			t.eq(tiles[i].x - (tiles[i - 1].x + tiles[i - 1].w), 8, "8 px apart")
+		end
+		t.ok(th >= 72)
+	end
+end)
+
+------------------------------------------------------------------------ QA round 4 (qa/ui7_report4.md)
+local TierStyle = require("../src/Client/UI/TierStyle")
+local ToastQueue = require("../src/Client/UI/ToastQueue")
+
+t.test("qa4: every toast tone reads at 4.5:1 on the ink plate, and contrast works both ways", function()
+	local plate = T.colours.plate
+	local label = (K.fill("plate") :: any).label
+	for tone in ToastQueue.TONES do
+		-- the text of every tone is the plate's label colour
+		t.ok(T.contrast(label, plate) >= 4.5, tone .. " text on the plate: " .. T.contrast(label, plate))
+	end
+	for tone, pair in ToastQueue.TONES do
+		-- and a tone colour used ON the plate (a key word, an accent) is lifted until it reads, never darkened
+		local c = TierStyle.ensureContrast(pair[1], plate, 4.5)
+		t.ok(TierStyle.contrast(plate, c) >= 4.5, tone .. " on the plate: " .. TierStyle.contrast(plate, c))
+		local deep = TierStyle.ensureContrast(pair[2], plate, 4.5)
+		t.ok(TierStyle.contrast(plate, deep) >= 4.5, tone .. " (deep) on the plate")
+	end
+	-- the old direction still holds: a light fill is darkened until white text reads on it
+	local fill = TierStyle.ensureContrast(0xFFE23A, 0xFFFFFF, 4.5)
+	t.ok(TierStyle.contrast(0xFFFFFF, fill) >= 4.5, "white on a darkened yellow")
+	t.eq(TierStyle.ensureContrast(0x1B1D42, 0xFFFFFF, 4.5), 0x1B1D42, "already fine: untouched")
+end)
+
+t.test("qa4: the toast pill hugs its text and never clips; held toasts wait out a card run", function()
+	local w, fits = ToastQueue.pillWidth(90, 50, false, 600)
+	t.eq(w, 220, "a short toast is the minimum pill")
+	t.ok(fits)
+	w, fits = ToastQueue.pillWidth(260, 50, false, 600)
+	t.eq(w, 326, "icon block + text + 16")
+	t.ok(w <= 600 and fits)
+	w = ToastQueue.pillWidth(260, 50, true, 600)
+	t.eq(w, 326 + ToastQueue.COUNT_W, "room for the count pill")
+	w, fits = ToastQueue.pillWidth(700, 50, false, 420)
+	t.eq(w, 420, "never wider than the room")
+	t.eq(fits, false, "the text shrinks then")
+	t.eq(ToastQueue.pillWidth(40, 44, false, 180), 180, "a narrow phone stack: the room wins over the minimum")
+	t.eq(Throttle.settled(10, 10.3), false, "the 0.35 s gap between two cards is not settled")
+	t.eq(Throttle.settled(10, 10.5), false)
+	t.eq(Throttle.settled(10, 11), true)
+	local toasts = fs.readFile("src/Client/UI/Toasts.luau")
+	t.ok(string.find(toasts, "NoticeThrottle.settled(lastModalAt, os.clock())", 1, true) ~= nil)
+	t.ok(string.find(toasts, "fitRow(views[item.id], item)", 1, true) ~= nil)
+	t.ok(string.find(toasts, 'flock = "flock"', 1, true) ~= nil, "the flock toast has the flock icon")
+end)
+
+------------------------------------------------------------------------ polish 8 leftovers (ui8/kit2)
+t.test("kit2: toasts sit 8 px under the coin plate and never overlap it", function()
+	for _, c in { { 12, 12, 260, 60, 1280 }, { 8, 8, 220, 48, 844 }, { 300, 10, 340, 56, 700 } } do
+		local coins = { x = c[1], y = c[2], w = c[3], h = c[4] }
+		local r = ToastQueue.underPlate({ x = 400, y = 200, w = 420, h = 52 }, coins, c[5], 8)
+		t.eq(r.y, coins.y + coins.h + 8)
+		t.ok(r.x >= 8 and r.x + r.w <= c[5] - 8 + 0.5, "inside the view at " .. c[5])
+		t.ok(r.y >= coins.y + coins.h, "below the plate, so no overlap")
+	end
+	local narrow = ToastQueue.underPlate({ x = 0, y = 0, w = 500, h = 52 }, { x = 8, y = 8, w = 200, h = 48 }, 390, 8)
+	t.eq(narrow.w, 374, "never wider than the view")
+end)
+
+t.test("kit2: hover lightens 8 percent, streak pips, goal rewards without sentences", function()
+	local r, g, b = Curves.lighten(0.5, 0, 1, Curves.press.hoverLighten)
+	t.near(r, 0.54, 0.0001)
+	t.near(g, 0.08, 0.0001)
+	t.near(b, 1, 0.0001)
+	local total, filled = PanelModels.streakPips(1, nil, { days = 3 })
+	t.eq(total, 3)
+	t.eq(filled, 1)
+	total, filled = PanelModels.streakPips(5, { days = 3 }, { days = 7 })
+	t.eq(total, 4)
+	t.eq(filled, 2)
+	total, filled = PanelModels.streakPips(20, { days = 7 }, { days = 30 })
+	t.eq(total, 7, "a long stretch is scaled to 7 pips")
+	t.ok(filled >= 1 and filled <= 6, "and never looks finished early")
+	total = PanelModels.streakPips(40, { days = 30 }, nil)
+	t.eq(total, 0, "top tier: no pips")
+	local goals = fs.readFile("src/Client/Retention/GoalsPanel.luau")
+	t.ok(string.find(goals, "RC.panel.reward,", 1, true) == nil and string.find(goals, "RC.panel.chestBody", 1, true) == nil, "no reward sentence with 'and'")
+	t.ok(string.find(goals, 'icon = "stat_xp"', 1, true) ~= nil and (Icons7.ids :: any).stat_xp ~= nil)
 end)
 
 return t.finish()

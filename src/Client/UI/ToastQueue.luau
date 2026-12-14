@@ -66,6 +66,26 @@ function ToastQueue.new(maxVisible: number, defaultSeconds: number?): Queue
 end
 
 -- Same key already showing -> bump its count and restart its timer (returns that item, isNew = false).
+-- The pill hugs its text (polish 8, Toasts 2; QA ui7 round 4: toasts were clipped). Width = the icon block, the
+-- text, 16 px of padding and the count pill's 58 px when the row is counted, never under `minW` (220) and never
+-- over the room there is. Returns the width and whether the text fits at full size (it shrinks when it does not).
+-- Where the stack sits (polish 8, Toasts 4): 8 px under the coin plate on every form, centred on the plate and
+-- kept inside the view. `rect` is the layout's toast rect (its width and height are kept).
+function ToastQueue.underPlate(rect: { x: number, y: number, w: number, h: number }, coins: { x: number, y: number, w: number, h: number }, viewW: number, margin: number?): { x: number, y: number, w: number, h: number }
+	local m = margin or 8
+	local w = math.min(rect.w, viewW - 2 * m)
+	local x = math.clamp(coins.x + coins.w / 2 - w / 2, m, math.max(m, viewW - m - w))
+	return { x = math.floor(x), y = coins.y + coins.h + 8, w = w, h = rect.h }
+end
+
+ToastQueue.PILL_MIN = 220
+ToastQueue.COUNT_W = 58
+function ToastQueue.pillWidth(textW: number, iconBlock: number, counted: boolean, roomW: number): (number, boolean)
+	local want = math.ceil(iconBlock + textW + 16 + (if counted then ToastQueue.COUNT_W else 0))
+	local room = math.max(1, math.floor(roomW))
+	return math.clamp(want, math.min(ToastQueue.PILL_MIN, room), room), want <= room
+end
+
 function ToastQueue.push(q: Queue, key: string, text: string, tone: string, now: number, seconds: number?, style: Style?): (Item, boolean)
 	for _, it in q.items do
 		-- merge on the key alone: the text of a counted row may change ("Copies 3/5" then "Copies 4/5"), and the

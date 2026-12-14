@@ -140,11 +140,24 @@ function TierStyle.ensureContrast(fill: number, text: number, minRatio: number):
 	local out = fill
 	for i = 1, 20 do
 		if TierStyle.contrast(text, out) >= minRatio then
-			break
+			return out
 		end
 		out = TierStyle.lerp(fill, 0x000000, i * 0.04)
 	end
-	return out
+	if TierStyle.contrast(text, out) >= minRatio then
+		return out
+	end
+	-- QA ui7 round 4: it only ever darkened. Against a DARK partner (a tone on the ink plate) darkening can never
+	-- reach the ratio and made things worse: refusal toasts came out dark red on ink. So it works both ways: when
+	-- darkening fails, lighten towards white instead, and return whichever gets there (white always does on ink).
+	local light = fill
+	for i = 1, 25 do
+		if TierStyle.contrast(text, light) >= minRatio then
+			return light
+		end
+		light = TierStyle.lerp(fill, 0xFFFFFF, i * 0.04)
+	end
+	return if TierStyle.contrast(text, light) >= TierStyle.contrast(text, out) then light else out
 end
 
 -- Rich face for a rarity banner (top, bottom). The gradient now sits on a background Frame under the text, so it no

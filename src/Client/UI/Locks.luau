@@ -100,9 +100,22 @@ local function removeOverlay(b: Bound, celebrate: boolean)
 	local overlay = b.overlay
 	-- the colour floods back: the face returns to the variant it had, and its art to full strength
 	if overlay and b.button.Parent then
-		local was = overlay:GetAttribute("WasVariant")
-		if type(was) == "string" and was ~= "" then
+		-- LockModel.restoreVariant: the saved colour, else the one Ui.lockTile saved, the caller's, or the one the
+		-- face was built with. Polish 8 item 1: the saved value used to be "" and nothing came back.
+		local was = LockModel.restoreVariant({
+			overlay:GetAttribute("WasVariant"), b.button:GetAttribute("WasVariant"), (b.opts :: any).variant,
+			b.button:GetAttribute("Variant"), b.button:GetAttribute("BuiltVariant"),
+		})
+		if was then
 			Ui.setVariant(b.button, was, if celebrate then 0.3 else nil)
+			b.button:SetAttribute("WasVariant", nil)
+			-- Ui.lockTile's own dressing goes with the lock
+			for _, name in { "LockedIcon", "Padlock" } do
+				local d = b.button:FindFirstChild(name)
+				if d and d ~= b.icon and name == "Padlock" then
+					d:Destroy()
+				end
+			end
 		end
 		for _, d in b.button:GetDescendants() do
 			local muted = if d:IsA("ImageLabel") then d:GetAttribute("LockMuted") else nil
@@ -263,10 +276,10 @@ local function buildOverlay(featureId: string, b: Bound)
 		corner:Clone().Parent = overlay
 	end
 	if kitFace then
-		local was = button:GetAttribute("Variant")
-		if type(was) ~= "string" or was == "" or was == "grey" then
-			was = Locks.restoreVariant(featureId, b.opts.variant)
-		end
+		-- the colour to restore: what the face recorded (Polish 8 item 1, LockModel.restoreVariant), else the caller's
+		-- or the feature's own colour
+		local was = LockModel.restoreVariant({ button:GetAttribute("Variant"), button:GetAttribute("WasVariant"), button:GetAttribute("BuiltVariant") })
+			or Locks.restoreVariant(featureId, b.opts.variant)
 		overlay:SetAttribute("WasVariant", was or "")
 		Ui.setVariant(button, "grey")
 		-- ui8 HUD PC 6: a locked tile keeps a hint of its feature, its block edge in the feature's colour, so a row of

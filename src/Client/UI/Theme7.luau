@@ -141,6 +141,7 @@ Theme7.typeScale = {
 	title = { 28, 32, 36, "display", "title" }, -- panel titles
 	heading = { 22, 24, 26, "display", "title" }, -- card titles, section heads, button labels (large)
 	button = { 20, 22, 24, "display", "title" }, -- button labels
+	value = { 20, 22, 24, "hero", "upper" }, -- polish 8 A2: numbers in chips, rewards, costs and timers
 	bodyL = { 18, 19, 20, "bodyBold", "sentence" }, -- card copy, popup body
 	body = { 16, 17, 18, "body", "sentence" }, -- descriptions
 	label = { 14, 15, 16, "bodyBold", "sentence" }, -- chips, stats, tab labels (small)

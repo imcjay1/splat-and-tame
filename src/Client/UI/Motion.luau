@@ -1660,7 +1660,10 @@ function Motion.press(btn: GuiButton, opts: { face: GuiObject?, sound: string? }
 			baseY = face.Position.Y.Offset
 		end
 		local p = face.Position
-		local lift = if on then P.sink elseif hovering and mouseOnly and not Motion.isReduced() then -P.hoverLift else 0
+		-- per-size depth (A4): the face's own PressDepth (edge less 2), so 2 px of edge always shows
+		local own = face:GetAttribute("PressDepth")
+		local depth = if type(own) == "number" and own > 0 then own else P.sink
+		local lift = if on then depth elseif hovering and mouseOnly and not Motion.isReduced() then -P.hoverLift else 0
 		local y = (baseY :: number) + lift
 		if Motion.isReduced() then
 			face.Position = UDim2.new(p.X.Scale, p.X.Offset, p.Y.Scale, y)
@@ -1697,6 +1700,33 @@ function Motion.press(btn: GuiButton, opts: { face: GuiObject?, sound: string? }
 			end)
 		end
 	end
+	-- Hover (A4): the top stop of the face's gradient 8 percent lighter. The lightened sequence is remembered, and
+	-- on leave the original goes back only if nobody re-coloured the face meanwhile (Ui.setVariant, a lock).
+	local hoverOrig: ColorSequence? = nil
+	local hoverLit: ColorSequence? = nil
+	local function lightenTop(on: boolean)
+		local grad = face:FindFirstChild("FaceGradient")
+		if not (grad and grad:IsA("UIGradient")) then
+			return
+		end
+		if on then
+			if hoverOrig or btn.Active == false then
+				return
+			end
+			local keys = grad.Color.Keypoints
+			local c = keys[1].Value
+			local r, g, b = Curves.lighten(c.R, c.G, c.B, P.hoverLighten)
+			local lit = table.clone(keys)
+			lit[1] = ColorSequenceKeypoint.new(keys[1].Time, Color3.new(r, g, b))
+			hoverOrig, hoverLit = grad.Color, ColorSequence.new(lit)
+			grad.Color = hoverLit :: ColorSequence
+		elseif hoverOrig then
+			if grad.Color == hoverLit then
+				grad.Color = hoverOrig
+			end
+			hoverOrig, hoverLit = nil, nil
+		end
+	end
 	btn.InputBegan:Connect(function(input: InputObject)
 		local t = input.UserInputType
 		if t == Enum.UserInputType.MouseButton1 or t == Enum.UserInputType.Touch then
@@ -1722,9 +1752,14 @@ function Motion.press(btn: GuiButton, opts: { face: GuiObject?, sound: string? }
 			return
 		end
 		hovering = true
+		lightenTop(true)
 		if not held then
 			scaleTo(P.hoverScale, 0.12, "standard")
 			sink(false)
+			-- one shine sweep per hover entry (A4); Motion.shine skips it under reduced motion
+			if btn.Active ~= false and Motion.effects().loops ~= false then
+				pcall(Motion.shine, face, { once = true })
+			end
 		end
 	end)
 	btn.MouseLeave:Connect(function()
@@ -1732,6 +1767,7 @@ function Motion.press(btn: GuiButton, opts: { face: GuiObject?, sound: string? }
 			return
 		end
 		hovering = false
+		lightenTop(false)
 		if held then
 			release()
 		else

@@ -15,6 +15,7 @@ local Curves = require(script.Parent.MotionCurves)
 local Motion = require(script.Parent.Motion)
 local Theme = require(script.Parent.Theme)
 local Theme7 = require(script.Parent.Theme7)
+local LockModel = require(script.Parent.LockModel)
 local Kit7 = require(script.Parent.Kit7)
 local CreatureIcon = require(script.Parent.CreatureIcon)
 local IconShapes = require(script.Parent.IconShapes)
@@ -847,13 +848,17 @@ local function buildSurface(props: { [string]: any }, faceClass: string, parent:
 		Ui.gloss(face, radius)
 	end
 	face:SetAttribute("UiFace", true)
-	-- ui8 HUD PC 1: record the fill the face was built with, so a lock (Locks.luau) can put it back on unlock. Without
-	-- it every rail tile that started locked stayed grey after it opened.
-	if type(props.fill) == "string" then
-		face:SetAttribute("Variant", props.fill)
-	end
 	face:SetAttribute("RestPosition", UDim2.fromScale(0.5, 0.5))
-	face:SetAttribute("PressDepth", e.press)
+	-- A4: a button's face drops by its edge less 2; anything else keeps the block's own press travel
+	face:SetAttribute("PressDepth", if faceClass == "TextButton" and props.press == nil and e.shadowY > 0 then Kit7.pressSink(e.shadowY) else e.press)
+	-- Polish 8, item 1 (the real bug): a face never recorded the colour it was BUILT with. Only Ui.setVariant wrote
+	-- "Variant", so a HUD tile that had never been re-coloured had none, Locks saved "" when it greyed the tile,
+	-- and on unlock there was nothing to put back: Quests, Pets, Skills, Index and Map stayed grey for good.
+	local built = if type(props.fill) == "string" then props.fill else fill.key
+	if built then
+		face:SetAttribute("Variant", built)
+		face:SetAttribute("BuiltVariant", built) -- never overwritten: the last resort for an unlock
+	end
 	return holder, face
 end
 
@@ -1252,9 +1257,11 @@ end
 ------------------------------------------------------------------------ toggle, tabs
 export type ToggleApi = { frame: TextButton, set: (on: boolean, animate: boolean?) -> () }
 
+-- Polish 8 (A10): "off" is a switch, never an "Off" button and never grey. Track 64 x 36; off track paperWell with
+-- the ink outline, on track green; knob 28, white with its own outline, on the left when off and the right when on.
 function Ui.toggle(parent: Instance, props: { on: boolean, onChange: (boolean) -> () }): ToggleApi
 	local track = Ui.make("TextButton", {
-		Name = "Toggle", Size = UDim2.fromOffset(64, 34), BackgroundColor3 = Ui.rgb(Theme7.accent.grey.base), BorderSizePixel = 0,
+		Name = "Toggle", Size = UDim2.fromOffset(64, 36), BackgroundColor3 = Ui.rgb(P.paperWell), BorderSizePixel = 0,
 		AutoButtonColor = false, Text = "",
 	}, parent)
 	Ui.pill(track)
@@ -1263,16 +1270,17 @@ function Ui.toggle(parent: Instance, props: { on: boolean, onChange: (boolean) -
 	Ui.pill(onLayer)
 	Ui.gradientFor(onLayer, "green")
 	local knob = Ui.make("Frame", {
-		Name = "Knob", Size = UDim2.fromOffset(28, 28), AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.new(0, 17, 0.5, 0),
+		Name = "Knob", Size = UDim2.fromOffset(28, 28), AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.new(0, 18, 0.5, 0),
 		BackgroundColor3 = Color3.new(1, 1, 1), BorderSizePixel = 0, ZIndex = 3, Active = false,
 	}, track)
 	Ui.pill(knob)
-	borderStroke(knob, Theme.stroke.thin)
+	borderStroke(knob, Theme7.outline.normal, P.ink)
 	local state = props.on
 	local function apply(on: boolean, animate: boolean?)
 		state = on
-		local pos = UDim2.new(0, if on then 47 else 17, 0.5, 0)
+		local pos = UDim2.new(0, if on then 46 else 18, 0.5, 0)
 		local alpha = if on then 0 else 1
+		track:SetAttribute("On", on)
 		if animate then
 			Motion.tween(knob, 0.16, "decel", { Position = pos })
 			Motion.tween(onLayer, 0.16, "standard", { BackgroundTransparency = alpha })
@@ -1294,6 +1302,95 @@ function Ui.toggle(parent: Instance, props: { on: boolean, onChange: (boolean) -
 		props.onChange(state)
 	end)
 	return { frame = track, set = apply }
+end
+
+-- Polish 8 (A4): the two button states that replace every grey "not yet" slab.
+--   state = "waiting": paper face, ink label, the clock, the timer in `value`. For timers and "come back later".
+--   state = "progress": a grey face that fills from the left in `ramp` as the requirement fills, a padlock on the
+--     left and the count as its label ("3.1M / 10B"). At 100 percent it becomes the primary button and shines.
+-- props: state, width, height, text, ratio (progress), ramp (progress; default "green"), icon (waiting; default
+-- "clock"), onClick (called when tapped; a progress button passes whether it is complete), Position, AnchorPoint,
+-- ZIndex, LayoutOrder, Name. Returns { holder, face, set(ratio, text?), setText(text), complete() }.
+export type StateButton = { holder: GuiObject, face: GuiObject, set: (ratio: number, text: string?) -> (), setText: (text: string) -> (), complete: () -> boolean }
+
+function Ui.stateButton(parent: Instance, props: { [string]: any }): StateButton
+	local waiting = props.state == "waiting"
+	local form = Ui.form()
+	local spec = Kit7.buttonSpec(props.size or "medium", form)
+	local w: number = props.width or 200
+	local h: number = (props.height or spec.height) - spec.edge
+	local holder, face = buildSurface({
+		Name = props.Name or (if waiting then "Waiting" else "Progress"), Size = UDim2.fromOffset(w, h), Position = props.Position,
+		AnchorPoint = props.AnchorPoint, ZIndex = props.ZIndex or 5, LayoutOrder = props.LayoutOrder,
+		fill = if waiting then "paper" else "grey", radius = spec.radius, elevation = 2, edge = spec.edge, stroke = spec.outline,
+		gloss = not waiting, press = if waiting then 0 else nil,
+	}, "TextButton", parent)
+	face.AutoButtonColor = false
+	face.Text = ""
+	face.ClipsDescendants = true
+	local z = (props.ZIndex or 5) + 1
+	local iconSize = math.floor(math.min(h - 14, 30))
+	local fillFrame: Frame? = nil
+	if not waiting then
+		local f = Ui.make("Frame", { Name = "Fill", BackgroundColor3 = Color3.new(1, 1, 1), BorderSizePixel = 0, Size = UDim2.fromOffset(0, h), ZIndex = z, Active = false, Visible = false }, face)
+		Ui.corner(f, spec.radius)
+		Ui.gradientFor(f, props.ramp or "green")
+		fillFrame = f
+	end
+	local icon = Ui.icon(if waiting then (props.icon or "clock") else "lock", iconSize, if waiting then nil else P.white, face)
+	icon.Name = "StateIcon"
+	icon.AnchorPoint = Vector2.new(0, 0.5)
+	icon.Position = UDim2.new(0, 10, 0.5, 0)
+	icon.ZIndex = z + 1
+	local label = Ui.text({
+		Name = "Label", text = props.text or "", type = "value", colour = if waiting then P.ink else P.white, ink = waiting or nil,
+		align = Enum.TextXAlignment.Center, Size = UDim2.new(1, -(iconSize + 26), 1, -4), Position = UDim2.fromOffset(iconSize + 16, 2), fit = true, ZIndex = z + 1,
+	}, face)
+	local st = label:FindFirstChildOfClass("UIStroke")
+	if waiting and st then
+		st.Enabled = false -- A3: ink text on paper never has a stroke
+	end
+	local done = false
+	local api = {} :: any
+	api.holder, api.face = holder, face
+	function api.setText(text: string)
+		label.Text = text
+	end
+	function api.complete(): boolean
+		return done
+	end
+	function api.set(ratio: number, text: string?)
+		if text then
+			label.Text = text
+		end
+		if waiting or not fillFrame then
+			return
+		end
+		local s = Kit7.progressState(ratio, 1, w, h)
+		if s.complete and not done then
+			-- 100 percent: it IS the primary button now
+			done = true
+			fillFrame.Visible = false
+			icon.Visible = false
+			label.Position = UDim2.fromOffset(8, 2)
+			label.Size = UDim2.new(1, -16, 1, -4)
+			Ui.setVariant(face, "green")
+			pcall(Motion.shine, face, { once = true })
+			return
+		end
+		fillFrame.Visible = s.fillW > 0
+		Motion.tween(fillFrame, 0.28, "decel", { Size = UDim2.fromOffset(s.fillW, h) })
+	end
+	if not waiting then
+		api.set(props.ratio or 0)
+		Motion.press(face, { face = face, sound = "" })
+	end
+	face.Activated:Connect(function()
+		if props.onClick then
+			props.onClick(done)
+		end
+	end)
+	return api :: StateButton
 end
 
 -- Width in design px of one line of `text` in the display face at `size`: measured with TextService, with a
@@ -1525,6 +1622,11 @@ function Ui.lockTile(face: GuiObject, iconKey: string): { icon: GuiObject, lock:
 	-- brand book: a locked tile is GREY (never its feature colour, never darkened), with its icon muted and a small
 	-- padlock on the corner
 	if face:GetAttribute("UiFace") == true and face:FindFirstChild("FaceGradient") then
+		-- remember what it was, so whoever unlocks it (Locks) can bring the colour back
+		local was = face:GetAttribute("Variant")
+		if type(was) == "string" and was ~= "" and not LockModel.isLockedLook(was) then
+			face:SetAttribute("WasVariant", was)
+		end
 		Ui.setVariant(face, "grey")
 	end
 	local side = math.max(24, math.min(face.Size.X.Offset, face.Size.Y.Offset))
