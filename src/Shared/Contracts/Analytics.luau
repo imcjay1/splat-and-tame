@@ -87,6 +87,12 @@ Analytics.Custom = {
 	PenFull = { value = "minutesPlayed", fields = { "capacity" }, clientReported = false },
 	StageUnlocked = { value = "stageOrder", fields = { "stageId", "minutesPlayed" }, clientReported = false,
 		notes = "Every stage unlock. minutesPlayed = stats.playSeconds / 60, rounded to 0.1, compared with Stage.reachMinutes to re-tune pacing." },
+	-- Pass 9 (prompts): the gate approach card. Shown once per gate per session; Tapped when the not-ready action is
+	-- pressed (a player trying to open a gate they cannot yet).
+	GateCardShown = { value = "coinPercent", fields = { "stageId", "state" }, clientReported = true,
+		notes = "Pass 9. The full gate approach card opened (once per gate per session). value = coins / gate coins in percent; state = ready | coins | blocked." },
+	GateCardTapped = { value = "coinPercent", fields = { "stageId", "state" }, clientReported = true,
+		notes = "Pass 9. The not-ready action on the gate card was pressed. Same fields as GateCardShown." },
 	GateStuck = { value = "coinsShortFraction", fields = { "stageId" }, clientReported = false,
 		notes = "Logged when the GateStuck offer condition fires (Economy.offers.gateStuck), whether or not the offer is shown. value = 1 - coins / gate coins." },
 }

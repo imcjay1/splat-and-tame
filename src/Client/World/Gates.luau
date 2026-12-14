@@ -101,9 +101,14 @@ local function buildPrompt(entry: Entry, parent: Part)
 	prompt.ObjectText = if stage then stage.displayName else ""
 	-- Same distance the server enforces for UnlockStage (Economy.stage.gateRadius).
 	prompt.MaxActivationDistance = Config.Economy.stage.gateRadius
-	prompt.HoldDuration = 0
+	prompt.HoldDuration = 0 -- PromptUi sets 0.6 ("Hold to open") once the gate is ready
 	prompt.RequiresLineOfSight = false
 	prompt.KeyboardKeyCode = Enum.KeyCode.E
+	prompt.GamepadKeyCode = Enum.KeyCode.ButtonX
+	-- pass 9: the gate approach card (PromptUi) reads these; it is screen UI, the attachment stays the world anchor
+	prompt:SetAttribute("PromptKind", "Gate")
+	prompt:SetAttribute("PromptIcon", "gate")
+	prompt:SetAttribute("StageId", entry.stageId)
 	-- UI pass 7 (QA ui7c B2): the prompt hangs from a low attachment about 4 studs above the barrier's base, not the
 	-- barrier centre, so its card shows in the lower middle of the screen at the gate (it sat under the coin plate)
 	local anchor = Instance.new("Attachment")
@@ -118,6 +123,13 @@ local function buildPrompt(entry: Entry, parent: Part)
 	end
 	prompt.Triggered:Connect(function()
 		if entry.busy then
+			return
+		end
+		-- not ready (PromptUi worked it out from the same state the server checks): say so on the card, no round trip
+		if prompt:GetAttribute("PromptReady") == false then
+			if PromptUi and PromptUi.deny then
+				pcall(PromptUi.deny, prompt)
+			end
 			return
 		end
 		entry.busy = true

@@ -28,4 +28,9 @@ function ClientEvents.indexOpened(entries: number): string
 	return string.format("%d", math.floor(entries))
 end
 
+-- Pass 9: the gate approach card. value = coin progress in percent; state = ready | coins | blocked.
+function ClientEvents.gateCard(percent: number, stageId: string, state: string): string
+	return string.format("%d|%s|%s", math.clamp(math.floor(percent), 0, 100), clean(stageId), clean(state))
+end
+
 return ClientEvents

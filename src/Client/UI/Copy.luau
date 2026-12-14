@@ -234,6 +234,29 @@ Copy.prompts = {
 	stand = { action = "Buy", object = "{upgrade} Lv {level}" },
 }
 
+-- Pass 9: the walk-up prompt card and the gate approach card (PromptUi, PromptModel).
+Copy.promptUi = {
+	tap = "Tap", -- the key block on touch: the whole card is the button
+	gateKicker = "{island}, stage {n}",
+	holdToOpen = "Hold to open",
+	needCoins = "{have} / {need}",
+	needReq = "{have} / {need}",
+	time = { now = "Ready now", seconds = "about {n} s", minutes = "about {n} min", hours = "about {n} h", never = "Tame creatures to earn coins" },
+	rate = "Your pen earns {rate}/s",
+	needMore = "Need {need} more: {eta} of income",
+	orAlt = "{base}, or {alt}",
+	gateAction = "Open gate",
+	ready = "You can open it now",
+	hint = {
+		tames = "Tame {n} more creatures", tamesOne = "Tame 1 more creature",
+		index = "Find {n} more {island} species",
+		upgrade = "Upgrade {upgrade} to Lv {level}",
+		rebirths = "Rebirth {n} more times", rebirthsOne = "Rebirth once more",
+	},
+	petSlot = "+1",
+	signReady = "Ready!",
+}
+
 Copy.cinematic = {
 	newEntry = "NEW",
 	penFull = "Pen full, released for coins",
