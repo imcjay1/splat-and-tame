@@ -158,6 +158,48 @@ function Sessions9.oddsPercent(segments: { any }): { number }
 	return out
 end
 
+------------------------------------------------------------------------ shown = paid (display9)
+-- Coins of the next gate for a player whose highest stage is `highest`: the gate every goal reward is priced on
+-- (gifts, the spin, milestones, weekly, rush). stagesByOrder: Stage.order -> stage. The server pays with it and the
+-- client shows it, so the two can never disagree. A stage with no coin gate prices at 100.
+function Sessions9.gateCoins(stagesByOrder: { [number]: any }, lastOrder: number, highest: number): number
+	local order = math.min(math.max(1, math.floor(tonumber(highest) or 1)) + 1, lastOrder)
+	local st = stagesByOrder[order]
+	if not st then
+		return 100
+	end
+	for _, g in st.gate or {} do
+		if g.kind == "Coins" and type(g.amount) == "number" and g.amount > 0 then
+			return g.amount
+		end
+	end
+	return 100
+end
+
+-- The coins a gift or wheel slice pays (nil when it pays none): the bundle's coins at `gateCoins`, then the session
+-- share past Candy_10 (EconBudget.sessionShare, applied by Data's grantBundle for the Gift and Spin reasons).
+function Sessions9.paidCoins(reward: any, gateCoins: number, share: number): number?
+	local b = Sessions9.bundle(reward, gateCoins)
+	if b.coins == nil then
+		return nil
+	end
+	return math.max(1, math.floor(math.floor(b.coins) * share))
+end
+
+-- What a gift or wheel slice pays a player whose highest stage is `highest`, as the panel shows it: the bundle at
+-- gateCoins with the coins after the session share, plus the extra spins that still fit the bank (spinRoom =
+-- maxExtra - banked; a full bank takes none, as addSpins does). share = EconBudget.sessionShare(...).
+function Sessions9.preview(reward: any, stagesByOrder: { [number]: any }, lastOrder: number, highest: number, share: number, spinRoom: number?): any
+	local gate = Sessions9.gateCoins(stagesByOrder, lastOrder, highest)
+	local b: any = Sessions9.bundle(reward, gate)
+	b.coins = Sessions9.paidCoins(reward, gate, share)
+	if type(reward.spins) == "number" and reward.spins > 0 then
+		local n = math.min(math.floor(reward.spins), math.max(0, math.floor(spinRoom or math.huge)))
+		b.spins = if n > 0 then n else nil
+	end
+	return b
+end
+
 -- Wheel angle (degrees, clockwise) that puts segment `i` of `n` under the pointer at the top, after `turns` full
 -- turns from `from`. Segment i's centre sits at (i - 0.5) * 360 / n on the unturned wheel.
 function Sessions9.landingRotation(from: number, i: number, n: number, turns: number): number

@@ -286,6 +286,17 @@ function Quests.rewardCoins(q: Quest, nextGate: number, minCoins: number): numbe
 	return Quests.rewardFor(q.fraction, nextGate, minCoins)
 end
 
+-- display9: what a claim pays and the chip shows: the locked reward, then the tree's Treasure Nose (RewardCoins,
+-- the player's tree stat; 0 without it). QuestFlow claims with it and QuestModel shows it.
+function Quests.paidCoins(q: Quest, nextGate: number, minCoins: number, rewardBonus: number?): number
+	local coins = Quests.rewardCoins(q, nextGate, minCoins)
+	local b = rewardBonus or 0
+	if type(b) ~= "number" or b ~= b or b <= 0 or b == math.huge then
+		return coins
+	end
+	return math.floor(coins * (1 + b))
+end
+
 -- Locks an old quest (saved before rewards were stored). Priced at the current gate, but when the draw-time gate is
 -- recoverable it is capped there: an earn-coins quest's target is coinsFraction x the gate it was drawn at, so
 -- gate at draw = target / coinsFraction. Returns the locked amount (also written to q.coins).

@@ -6,15 +6,14 @@
 
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
-local ServerScriptService = game:GetService("ServerScriptService")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Contracts = Shared:WaitForChild("Contracts")
 local Net = require(Contracts:WaitForChild("Net")) :: any
 local Events = require(Contracts:WaitForChild("Events")) :: any
 local Config = require(Shared:WaitForChild("Config")) :: any
-local Design4 = require(Shared:WaitForChild("Logic"):WaitForChild("Design4")) :: any
 local R = require(Shared:WaitForChild("Logic"):WaitForChild("Retention4")) :: any
+local Sessions9 = require(Shared:WaitForChild("Logic"):WaitForChild("Sessions9")) :: any
 
 local DataBridge = require(script.Parent.DataBridge)
 local ComebackService = require(script.Parent.ComebackService)
@@ -43,28 +42,14 @@ local function ok(data: any): any
 	return { ok = true, code = "Ok", data = data }
 end
 
+-- display9: the pure Sessions9.gateCoins, the same function the Goals panel and the rush card show amounts with
 local function gateCoins(player: Player): number
-	return DataBridge.nextGateCoins(player, stagesByOrder, lastOrder)
+	local d = DataBridge.view(player)
+	return Sessions9.gateCoins(stagesByOrder, lastOrder, if d then d.highestStage or 1 else 1)
 end
 
 local function rewardCoins(player: Player, fraction: number): number
 	return math.floor(gateCoins(player) * math.max(0, fraction))
-end
-
--- StatTreeService is optional until stattree4 merges.
-local function treeStat(player: Player, stat: string): number
-	local folder = ServerScriptService:FindFirstChild("Server")
-	local tree = folder and folder:FindFirstChild("StatTree")
-	local mod = tree and tree:FindFirstChild("StatTreeService")
-	if not mod then
-		return 0
-	end
-	local okReq, svc = pcall(require, mod)
-	if not okReq or type(svc) ~= "table" or type((svc :: any).getStat) ~= "function" then
-		return 0
-	end
-	local okGet, v = pcall((svc :: any).getStat, player, stat)
-	return if okGet and type(v) == "number" then v else 0
 end
 
 ------------------------------------------------------------------------ milestones
@@ -345,8 +330,9 @@ local function sendOfflineSummary(player: Player, data: any): boolean
 		return false
 	end
 	local away = if (data.lastOnlineAt or 0) > 0 then math.max(o.pendingSeconds, os.time() - data.lastOnlineAt) else o.pendingSeconds
-	local _, streakHours = R.streakBonus(Ret, data.daily and data.daily.streak or 0)
-	local _, _, capSeconds, rate = Design4.offlineCoins(Ret, 0, 0, treeStat(player, "OfflineRate"), treeStat(player, "OfflineHours"), streakHours)
+	-- display9: the rules Data paid this stay with (E.offlineRules: the late fall past Candy_10, tree and streak)
+	local rules = DataBridge.DataService.getOfflineRules(player)
+	local capSeconds, rate = rules.capSeconds, rules.rate
 	-- Until econ4 folds the new cap into Data the old, longer cap may still be paying: never show a cap shorter
 	-- than the time actually paid for.
 	if o.pendingSeconds > capSeconds + 1 then
