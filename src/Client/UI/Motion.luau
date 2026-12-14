@@ -1700,6 +1700,33 @@ function Motion.press(btn: GuiButton, opts: { face: GuiObject?, sound: string? }
 			end)
 		end
 	end
+	-- Hover (A4): the top stop of the face's gradient 8 percent lighter. The lightened sequence is remembered, and
+	-- on leave the original goes back only if nobody re-coloured the face meanwhile (Ui.setVariant, a lock).
+	local hoverOrig: ColorSequence? = nil
+	local hoverLit: ColorSequence? = nil
+	local function lightenTop(on: boolean)
+		local grad = face:FindFirstChild("FaceGradient")
+		if not (grad and grad:IsA("UIGradient")) then
+			return
+		end
+		if on then
+			if hoverOrig or btn.Active == false then
+				return
+			end
+			local keys = grad.Color.Keypoints
+			local c = keys[1].Value
+			local r, g, b = Curves.lighten(c.R, c.G, c.B, P.hoverLighten)
+			local lit = table.clone(keys)
+			lit[1] = ColorSequenceKeypoint.new(keys[1].Time, Color3.new(r, g, b))
+			hoverOrig, hoverLit = grad.Color, ColorSequence.new(lit)
+			grad.Color = hoverLit :: ColorSequence
+		elseif hoverOrig then
+			if grad.Color == hoverLit then
+				grad.Color = hoverOrig
+			end
+			hoverOrig, hoverLit = nil, nil
+		end
+	end
 	btn.InputBegan:Connect(function(input: InputObject)
 		local t = input.UserInputType
 		if t == Enum.UserInputType.MouseButton1 or t == Enum.UserInputType.Touch then
@@ -1725,6 +1752,7 @@ function Motion.press(btn: GuiButton, opts: { face: GuiObject?, sound: string? }
 			return
 		end
 		hovering = true
+		lightenTop(true)
 		if not held then
 			scaleTo(P.hoverScale, 0.12, "standard")
 			sink(false)
@@ -1739,6 +1767,7 @@ function Motion.press(btn: GuiButton, opts: { face: GuiObject?, sound: string? }
 			return
 		end
 		hovering = false
+		lightenTop(false)
 		if held then
 			release()
 		else

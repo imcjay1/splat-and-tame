@@ -111,7 +111,7 @@ GoalsPanel.ROW_ICON = {
 	Starter = "island", Shiny = "shiny", Gold = "golden",
 } :: { [string]: string }
 
-local function makeRow(parent: Instance, order: number, spec: { title: string, have: number, need: number, reward: string, ready: boolean, claimed: boolean, locked: boolean?, icon: string?, onClaim: ((btn: GuiObject, row: GuiObject) -> ())? }): GuiObject
+local function makeRow(parent: Instance, order: number, spec: { title: string, have: number, need: number, reward: string, rewards: { { icon: string, text: string } }?, ready: boolean, claimed: boolean, locked: boolean?, icon: string?, onClaim: ((btn: GuiObject, row: GuiObject) -> ())? }): GuiObject
 	local form = Ui.form()
 	local h = if form == "phone" then 76 else 88
 	local holder, face = Ui.surface({ Name = "Row" .. order, Size = UDim2.new(1, -8, 0, h), radius = T7.radius.card, elevation = 2, fill = "card", stroke = T7.outline.normal, LayoutOrder = order }, parent)
@@ -129,10 +129,15 @@ local function makeRow(parent: Instance, order: number, spec: { title: string, h
 	-- button state (a face that fills in teal, the count as its label), which becomes the green Claim when the goal
 	-- is done. The reward chip sits under the title. A claimed row shows a quiet "Done" with a tick.
 	local chipH = T7.pick(T7.component.chip.height, form)
-	local chipHolder = Ui.chip({ Name = "Reward", text = spec.reward, variant = "gold", icon = "coin", width = 92, height = chipH }, face)
-	chipHolder.Position = UDim2.fromOffset(textX, 36)
-	chipHolder.Size = UDim2.fromOffset(math.min(200, math.max(92, #spec.reward * 7 + 40)), chipH)
-	chipHolder.ZIndex = 5
+	-- rewards as an icon and a number each ("[coin] 360  [xp] 100"), never a sentence (polish 8, Goals 2; A2)
+	local cx = textX
+	for i, r in spec.rewards or { { icon = "coin", text = spec.reward } } do
+		local cw = math.min(200, math.max(64, #r.text * 9 + 44))
+		local chipHolder = Ui.chip({ Name = "Reward" .. i, text = r.text, variant = "gold", icon = r.icon, width = cw, height = chipH }, face)
+		chipHolder.Position = UDim2.fromOffset(cx, 36)
+		chipHolder.ZIndex = 5
+		cx += cw + 8
+	end
 	local slotH = math.max(48, h - 28)
 	local count = Format.coins(math.min(spec.have, spec.need)) .. " / " .. Format.coins(spec.need)
 	local btn: any
@@ -218,7 +223,7 @@ local function milestoneRows(state: any, parent: Instance)
 		local coins = math.floor(gate * m.gateFraction)
 		table.insert(out, makeRow(parent, order, {
 			title = Copy.render((RC.milestones :: any)[m.track], { n = m.need }, fmt), have = m.have, need = m.need,
-			reward = Copy.render(RC.panel.reward, { coins = coins, xp = m.xp }, fmt), ready = m.ready, claimed = m.claimed, icon = GoalsPanel.ROW_ICON[m.track],
+			reward = "", rewards = { { icon = "coin", text = Format.coins(coins) }, { icon = "stat_xp", text = Format.coins(m.xp) } }, ready = m.ready, claimed = m.claimed, icon = GoalsPanel.ROW_ICON[m.track],
 			onClaim = function(btn, row)
 				claim("m:" .. m.id, "ClaimMilestone", { m.id }, btn, row)
 			end,
@@ -242,7 +247,7 @@ local function weeklyRows(state: any, parent: Instance)
 		order += 1
 		table.insert(out, makeRow(parent, order, {
 			title = Copy.render((RC.weekly :: any)[row.id] or row.id, { n = row.target }, fmt), have = row.progress, need = row.target,
-			reward = Copy.render(RC.panel.reward, { coins = math.floor(gate * each.gateFraction), xp = each.xp }, fmt),
+			reward = "", rewards = { { icon = "coin", text = Format.coins(math.floor(gate * each.gateFraction)) }, { icon = "stat_xp", text = Format.coins(each.xp) } },
 			ready = row.ready, claimed = row.claimed, icon = GoalsPanel.ROW_ICON[row.id],
 			onClaim = function(btn, r)
 				claim("w:" .. row.id, "ClaimWeekly", { row.id }, btn, r)
@@ -258,7 +263,7 @@ local function weeklyRows(state: any, parent: Instance)
 	order += 1
 	table.insert(out, makeRow(parent, order, {
 		title = RC.panel.chest, have = done, need = #Ret.weekly.objectives,
-		reward = Copy.render(RC.panel.chestBody, { n = Ret.weekly.chest.goldOneIn }), ready = R.weeklyChestReady(Ret, w), claimed = w.claimed.Chest == true, icon = GoalsPanel.ROW_ICON.Chest,
+		reward = "", rewards = { { icon = "skillpoint", text = "+1" }, { icon = "egg", text = Copy.render(RC.panel.chestOdds, { n = Ret.weekly.chest.goldOneIn }) } }, ready = R.weeklyChestReady(Ret, w), claimed = w.claimed.Chest == true, icon = GoalsPanel.ROW_ICON.Chest,
 		onClaim = function(btn, r)
 			claim("w:Chest", "ClaimWeekly", { "Chest" }, btn, r)
 		end,
@@ -281,12 +286,10 @@ local function setRows(state: any, parent: Instance)
 		for _, s in steps do
 			if not s.claimed then
 				order += 1
-				local reward = if s.bonus.coins then Copy.render(RC.panel.setReward, { percent = Format.percent(s.bonus.coins) })
-					elseif s.bonus.luck then Copy.render(RC.panel.setLuck, { percent = Format.percent(s.bonus.luck) })
-					else Copy.render(RC.panel.setDamage, { percent = Format.percent(s.bonus.paintDamage or 0) })
+				local reward = "+" .. Format.percent(s.bonus.coins or s.bonus.luck or s.bonus.paintDamage or 0)
 				table.insert(out, makeRow(parent, order, {
 					title = Copy.render((RC.sets :: any)[s.step], { island = isl.displayName }), have = s.have, need = s.need,
-					reward = reward, ready = s.ready, claimed = false, icon = GoalsPanel.ROW_ICON[s.step] or "index",
+					reward = "", rewards = { { icon = if s.bonus.coins then "coin" elseif s.bonus.luck then "stat_luck" else "stat_paint", text = reward } }, ready = s.ready, claimed = false, icon = GoalsPanel.ROW_ICON[s.step] or "index",
 					onClaim = function(btn, r)
 						claim("s:" .. isl.id .. s.step, "ClaimIndexSet", { isl.id, s.step }, btn, r)
 					end,

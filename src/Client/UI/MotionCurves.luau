@@ -294,7 +294,12 @@ end
 -- releaseKick is the starting velocity (scale units per second) of the release spring: about +0.04 of overshoot past rest.
 -- Polish 8 (A4, A8): scale 0.96 on the way down; hover is a 2 px lift and one shine sweep, not a swell; `sink` is
 -- only the fallback now, since a kit button carries its own depth (its edge less 2) in the PressDepth attribute.
-M.press = { downScale = 0.96, downSquash = 0.06, releaseStretch = -0.05, releaseKick = 6, hoverScale = 1, hoverLift = 2, sink = 3, idleShine = 3.5 }
+-- Hover (A4): the face's top gradient stop goes 8 percent towards white. Channels are 0 to 1.
+function M.lighten(r: number, g: number, b: number, amount: number): (number, number, number)
+	return r + (1 - r) * amount, g + (1 - g) * amount, b + (1 - b) * amount
+end
+
+M.press = { hoverLighten = 0.08, downScale = 0.96, downSquash = 0.06, releaseStretch = -0.05, releaseKick = 6, hoverScale = 1, hoverLift = 2, sink = 3, idleShine = 3.5 }
 
 -- Pop-in: scale starts here and springs to 1 ("bouncy" overshoots about 20 percent of the gap).
 M.popIn = { from = 0.6, staggerFrom = 0.86, rise = 14, fade = 0.14 }
