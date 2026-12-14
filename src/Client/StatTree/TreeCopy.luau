@@ -85,6 +85,56 @@ TreeCopy.nodes = {
 	AlphaPack = { name = "Alpha Pack", line = "Capstone. A huge jump in every pet boost.", icon = "crown" },
 } :: { [string]: { name: string, line: string, icon: string } }
 
+-- The pass 7 voxel icon for each node: a key of assets/ui7/icons/manifest.json (its `node` map; the test pins the two
+-- together). The view draws it through the Assets table and falls back to `icon` above until the id is uploaded.
+TreeCopy.icons7 = {
+	HeavyPaint = "node_heavypaint",
+	QuickTrigger = "node_quicktrigger",
+	LongBarrel = "node_longbarrel",
+	SplatCrit = "node_splatcrit",
+	ThickPaint = "node_thickpaint",
+	BigSplat = "node_bigsplat",
+	Splash = "node_splash",
+	RapidFire = "node_rapidfire",
+	Overcharge = "node_overcharge",
+	FirmGrip = "node_firmgrip",
+	Lasso = "branch_taming",
+	StickyPaint = "node_stickypaint",
+	QuickStudy = "stat_xp",
+	AlphaHunter = "node_alphahunter",
+	Tracker = "node_tracker",
+	Patience = "node_patience",
+	Scholar = "node_scholar",
+	MasterTamer = "node_mastertamer",
+	CoinSense = "node_coinsense",
+	LuckyStreak = "node_luckystreak",
+	NightShift = "node_nightshift",
+	DeepPockets = "node_deeppockets",
+	LongNap = "node_longnap",
+	Glint = "node_glint",
+	TreasureNose = "node_treasurenose",
+	Fortune = "stat_luck",
+	GoldenTouch = "node_goldentouch",
+	PackBond = "node_packbond",
+	Fetch = "node_fetch",
+	Trainer = "node_trainer",
+	Frenzy = "node_frenzy",
+	Thrifty = "node_thrifty",
+	Whistle = "node_whistle",
+	Forgemaster = "node_forgemaster",
+	PackHunter = "stat_petpower",
+	AlphaPack = "node_alphapack",
+} :: { [string]: string }
+
+-- Branch tab icons and the skill point token, by the same manifest; `fallback` is the old atlas glyph.
+TreeCopy.branchIcons = {
+	Blaster = { key = "branch_blaster", fallback = "blaster" },
+	Taming = { key = "branch_taming", fallback = "rebirth" },
+	Fortune = { key = "branch_fortune", fallback = "coin" },
+	Companion = { key = "branch_companion", fallback = "heart" },
+} :: { [string]: { key: string, fallback: string } }
+TreeCopy.pointIcon = { key = "skillpoint", fallback = "star" }
+
 TreeCopy.ui = {
 	points = "Skill points",
 	pointsShort = "pts",
@@ -105,11 +155,10 @@ TreeCopy.ui = {
 	off = "Off",
 	total = "Total from skills",
 	pick = "Tap a skill to see what it does",
-	pickLine = "Drag to move around. Pinch or scroll to zoom.",
 	capstone = "Capstone",
 	respec = "Reset",
-	respecFree = "Reset skills  (free)",
-	respecCost = "Reset skills  ({coins})",
+	respecFree = "Reset skills (free)",
+	respecCost = "Reset skills ({coins})",
 	respecHold = "Tap again to reset",
 	respecWait = "Reset again in {time}",
 	respecNothing = "Nothing to reset yet",
@@ -120,6 +169,25 @@ TreeCopy.ui = {
 	levelUp = "Level {level}",
 	xpGain = "+{amount} XP",
 	maxLevel = "Max level",
+	-- pass 7 (Paintbox): the left-to-right board and its detail card
+	upgrade = "Upgrade",
+	upgrading = "Upgrading...",
+	rankOf = "Rank {rank} of {max}",
+	atMax = "At max rank",
+	cost = "Cost",
+	costOne = "1 skill point",
+	costMany = "{cost} skill points",
+	pointsOne = "point",
+	pointsMany = "points",
+	tier = "Tier {n}",
+	gateLevel = "Lv {n}",
+	gateStage = "Stage {n}",
+	gateTier = "Tier {n}",
+	lockLevel = "Level {n}",
+	lockStage = "Stage {n}",
+	respecShort = "Reset",
+	respecSure = "Sure?",
+	respecWaitShort = "{time}",
 }
 
 -- Why a skill cannot be learned yet. {what} is filled by the view.
