@@ -49,6 +49,12 @@ t.test("gate tiles: coins first, one per unlock, the last becomes +N more", func
 	t.eq(tl[3].more, 2)
 	tl = G.tiles(0, { u("A") }, 3)
 	t.eq(tl[1].kind, "unlock")
+	-- no coins: the stage's other reward fills the first tile (gate 3 gives a pet slot)
+	tl = G.tiles(0, {}, 3, { "1 new pet slot" })
+	t.eq(#tl, 1)
+	t.eq(tl[1].kind, "line")
+	t.eq(tl[1].text, "1 new pet slot")
+	t.ok(G.COLLECT_AFTER < G.autoSeconds(cfg, { kind = "stage" }), "collection ends before the stage beat would")
 end)
 
 t.test("gate: next title under the card", function()

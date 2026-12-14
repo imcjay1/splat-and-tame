@@ -226,7 +226,8 @@ function Layout.hud(info: Info, buttonCount: number, opts: { quest: boolean?, ut
 	local players = o.players == true and touch
 	local keep = Layout.keepOuts(info, touch)
 	local box = Layout.centreBox(info)
-	local rail = math.max(z.rail, math.ceil(56 / info.scale)) -- used in play: 56 screen px (brand book 5)
+	-- used in play: 56 screen px on phones; the tablet and PC rail is 64 screen px (brand book 5)
+	local rail = math.max(z.rail, math.ceil((if info.form == "phone" then 56 else 64) / info.scale))
 	local util = math.max(z.util, math.ceil(48 / info.scale))
 	local gap = z.gap
 
@@ -350,6 +351,22 @@ function Layout.hud(info: Info, buttonCount: number, opts: { quest: boolean?, ut
 		paint = paint, toasts = toasts, toastRows = 1, fireZone = fireZone,
 		keepOuts = keep, centre = box,
 	}
+end
+
+-- A HUD block's CanvasGroup bounds: the rect plus `pad` on each side (room for punches and shadows), the pad clamped
+-- at every screen edge so the bounds never leave the screen (QA ui7 B5). Returns the bounds and the inner offset.
+function Layout.blockBounds(r: Rect, pad: number, W: number, H: number): (Rect, number, number)
+	local pl = math.max(0, math.min(pad, r.x))
+	local pt = math.max(0, math.min(pad, r.y))
+	local pr = math.max(0, math.min(pad, W - (r.x + r.w)))
+	local pb = math.max(0, math.min(pad, H - (r.y + r.h)))
+	return { x = r.x - pl, y = r.y - pt, w = r.w + pl + pr, h = r.h + pt + pb }, pl, pt
+end
+
+-- Where the coin plate ends on screen (px from the top of the screen): the HUD gui sits under Roblox's top bar
+-- (insetTopPx), its rects are design px at hudScale. A panel's top stays below this plus `gapPx`.
+function Layout.coinPlateBottomPx(h: Hud, hudScale: number, insetTopPx: number, gapPx: number): number
+	return insetTopPx + (h.coins.y + h.coins.h) * hudScale + gapPx
 end
 
 -- Cell (column, row) of tile i in a grid of `cols` columns, row-first. Pure.

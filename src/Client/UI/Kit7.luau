@@ -110,7 +110,11 @@ export type Shell = {
 -- px); `topInset` is the engine's own inset above our gui in design px (0 when the gui already starts under it).
 -- Phones: 90 percent wide, 82 percent tall, starting right under the top bar row so the close button can never sit
 -- on Roblox's buttons. Tablet and PC: centred.
-function Kit7.shell(form: string, viewW: number, viewH: number, scale: number?, margins: { top: number, bottom: number }?): Shell
+-- clearTop (design px in the panel's own frame): the panel's top never rises above it. UI.client passes the coin
+-- plate's bottom edge, so the plate (the one HUD piece that stays while a panel is open) is never under the header
+-- (Cameron, 14 Dec: only "18" of the count showed under the Quests header). The shell stays centred when it already
+-- clears it; otherwise it starts there and gives back height before it would run off the bottom.
+function Kit7.shell(form: string, viewW: number, viewH: number, scale: number?, margins: { top: number, bottom: number }?, clearTop: number?): Shell
 	local p = T.component.panel
 	local w, h = T.panelSize(form, viewW, viewH)
 	local m = margins or { top = 0, bottom = 0 }
@@ -128,6 +132,13 @@ function Kit7.shell(form: string, viewW: number, viewH: number, scale: number?, 
 	else
 		anchor = "centre"
 		y = math.max(m.top, math.floor((viewH - h) / 2))
+	end
+	if clearTop and y < clearTop then
+		y = math.ceil(clearTop)
+		local maxH = viewH - m.bottom - y
+		if h > maxH then
+			h = math.floor(maxH / T.grid) * T.grid
+		end
 	end
 	local s = math.max(scale or 1, 0.01)
 	local close = math.max(T.pick(p.close.size, form), math.ceil(T.touch.min / s))
