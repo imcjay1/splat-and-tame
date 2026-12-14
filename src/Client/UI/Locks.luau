@@ -16,6 +16,7 @@
 
 local Players = game:GetService("Players")
 
+local Announce = require(script.Parent.UnlockAnnounce)
 local Audio = require(script.Parent.Audio)
 local ClientState = require(script.Parent.ClientState)
 local Copy = require(script.Parent.Copy)
@@ -34,6 +35,7 @@ export type BindOpts = {
 	name: string?, -- display name for the "<name> unlocked" toast
 	defaultLocked: boolean?,
 	compact: boolean?, -- padlock only, no label (small buttons)
+	variant: string?, -- the fill to restore on unlock when the face did not record one (ui8 HUD PC 1)
 	padlockPt: number?, -- the padlock's size on SCREEN (pt), whatever the UI scale: HUD tiles ask for the book's 24 to 28
 	onLockedTap: (() -> ())?,
 }
@@ -78,6 +80,17 @@ end
 function Locks.text(featureId: string): string
 	local _, req = current(featureId)
 	return LockModel.text(req, Copy.locks, reqName)
+end
+
+-- The fill a locked face goes back to: what it recorded, else the caller's, else its feature's colour.
+local FEATURE_ALIAS: { [string]: string } = { travelmap = "map", dailygift = "daily", stattree = "skills" }
+function Locks.restoreVariant(featureId: string, given: string?): string?
+	if given and given ~= "" then
+		return given
+	end
+	local id = string.lower(featureId)
+	id = FEATURE_ALIAS[id] or id
+	return if Theme7.feature[id] then "feature:" .. id else nil
 end
 
 function Locks.isLocked(featureId: string): boolean
@@ -264,8 +277,23 @@ local function buildOverlay(featureId: string, b: Bound)
 		corner:Clone().Parent = overlay
 	end
 	if kitFace then
-		overlay:SetAttribute("WasVariant", LockModel.restoreVariant({ button:GetAttribute("Variant"), button:GetAttribute("WasVariant"), button:GetAttribute("BuiltVariant") }) or "")
+		-- the colour to restore: what the face recorded (Polish 8 item 1, LockModel.restoreVariant), else the caller's
+		-- or the feature's own colour
+		local was = LockModel.restoreVariant({ button:GetAttribute("Variant"), button:GetAttribute("WasVariant"), button:GetAttribute("BuiltVariant") })
+			or Locks.restoreVariant(featureId, b.opts.variant)
+		overlay:SetAttribute("WasVariant", was or "")
 		Ui.setVariant(button, "grey")
+		-- ui8 HUD PC 6: a locked tile keeps a hint of its feature, its block edge in the feature's colour, so a row of
+		-- locked tiles is not a row of identical grey squares
+		local fillKey = was
+		local holder = button.Parent
+		local shadow = if holder then holder:FindFirstChild("Shadow") else nil
+		if type(fillKey) == "string" and fillKey ~= "" and shadow and shadow:IsA("Frame") then
+			local ok, f = pcall(Ui.resolveFill, fillKey)
+			if ok and f then
+				shadow.BackgroundColor3 = Ui.rgb(f.shadow)
+			end
+		end
 	end
 	-- mute the button's own art while it is locked
 	for _, d in button:GetDescendants() do
@@ -348,8 +376,9 @@ local function evaluate(featureId: string)
 			if okSB and type(SB) == "table" and (SB :: any).covers and (SB :: any).covers(featureId) then
 				return
 			end
-			-- QA ui7c M4: one announcement per unlock, always named. A card, a gate beat or an onboarding intro card that
-			-- already said it wins; a feature with no name gets the chime and the padlock pop, never a nameless toast.
+			-- One announcement per unlock for the whole session (QA ui7c M4, ui7d M2), always named. A feature with its
+			-- own card (an unlock card or an onboarding intro) is announced by that card, never by a toast. Anything
+			-- else goes through Announce: the toast waits a moment for a card or beat and plays only if none came.
 			local name = names[featureId]
 			local UC: any = nil
 			local client = script.Parent.Parent
@@ -361,19 +390,21 @@ local function evaluate(featureId: string)
 					UC = mod
 				end
 			end
-			if UC and type(UC.announced) == "function" and UC.announced(featureId) then
+			if UC and type(UC.hasAnnouncer) == "function" and UC.hasAnnouncer(featureId) then
 				return
 			end
 			if not name and UC and type(UC.nameOf) == "function" then
 				name = UC.nameOf(featureId)
 			end
-			Audio.play(LockModel.config.sound, 0.8)
-			if name then
-				Toasts.showText("Unlocked:" .. featureId, Copy.render(Copy.locks.unlocked, { feature = name }), "good", 3)
-				if UC and type(UC.markAnnounced) == "function" then
-					UC.markAnnounced(featureId)
+			Announce.weak(featureId, "toast", function()
+				if okSB and type(SB) == "table" and (SB :: any).covers and (SB :: any).covers(featureId) then
+					return
 				end
-			end
+				Audio.play(LockModel.config.sound, 0.8)
+				if name then
+					Toasts.showText("Unlocked:" .. featureId, Copy.render(Copy.locks.unlocked, { feature = name }), "good", 3)
+				end
+			end)
 		end)
 	else
 		for _, b in list do

@@ -93,7 +93,7 @@ return {
 
 		-- Polish 8 (Settings 1, 2; A10): a grid of tiles, two across on tablet and PC, each with a 44 px icon tile,
 		-- the setting's name and a real switch. No "Off" buttons and no grey faces: off is the switch's left side.
-		-- One tile per saved setting, then movement's session toggles (Always sprint, Auto-run) when that folder exists.
+		-- One tile per saved setting, then the movement toggles (Always sprint, Auto-run; saved by Movement) when that folder exists.
 		type TileDef = { key: string, icon: string, label: string, on: boolean, apply: (boolean) -> () }
 		local tiles: { TileDef } = {}
 		for _, def in rows do
@@ -111,7 +111,7 @@ return {
 		if MovementSettings then
 			for _, mrow in MovementSettings.rows() do
 				table.insert(tiles, { key = mrow.key, icon = mrow.icon, label = mrow.label, on = MovementSettings.get(mrow.key), apply = function(on: boolean)
-					MovementSettings.set(mrow.key, on) -- session only until the save carries it
+					MovementSettings.set(mrow.key, on) -- Movement saves it (PlayerData v4 settings)
 				end })
 			end
 		end

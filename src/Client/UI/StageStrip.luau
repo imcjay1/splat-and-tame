@@ -48,6 +48,31 @@ local function currentStageId(): string?
 	return if type(v) == "string" and v ~= "Home" and idx.byId[v] then v else nil
 end
 
+-- ui8 HUD phone 2: on the compact pill the name shrinks to 14 pt at most; a name that still will not fit shows its
+-- short form from Copy (never an ellipsis). Re-checked when the label is resized.
+local titleFull = ""
+local function fitTitle()
+	local label = els.title
+	if not label then
+		return
+	end
+	if label.Text ~= titleFull then
+		label.Text = titleFull
+	end
+	if not compact or titleFull == "" then
+		return
+	end
+	local w = label.AbsoluteSize.X
+	if w > 1 and label.TextBounds.X > w + 1 then
+		label.Text = Copy.shortStageName(titleFull)
+	end
+end
+
+local function setTitle(name: string)
+	titleFull = name
+	fitTitle()
+end
+
 local function detailShowing(): boolean
 	return compact and os.clock() < detailUntil
 end
@@ -118,6 +143,7 @@ function StageStrip.build(parent: Instance, h: Hooks)
 
 	els.title = Ui.text({ Name = "Title", text = "", font = "display", size = 20, fit = true, minSize = 12, align = Enum.TextXAlignment.Left, ZIndex = 6,
 		Size = UDim2.fromOffset(100, 22), Position = UDim2.fromOffset(54, 5) }, card)
+	els.title:GetPropertyChangedSignal("AbsoluteSize"):Connect(fitTitle)
 	els.sub = Ui.text({ Name = "Sub", text = "", font = "heavy", size = 13, fit = true, minSize = 11, colour = Theme7.accent.grey.top, align = Enum.TextXAlignment.Left, outline = false, ZIndex = 6,
 		Size = UDim2.fromOffset(100, 16), Position = UDim2.fromOffset(54, 28) }, card)
 
@@ -180,9 +206,9 @@ function StageStrip.applyLayout(info: Layout.Info, rect: Layout.Rect, cardH: num
 	local titleH = if compact then math.floor(cardH * 0.5) else 22
 	els.title.Position = UDim2.fromOffset(textX, if compact then 3 else 5)
 	els.title.Size = UDim2.fromOffset(textW, titleH)
-	-- QA ui7c M1: the compact pill showed "Mushro...". There the name shrinks until it fits whole (no truncation; a
-	-- truncated line also under-reports its width to the fit); the strip keeps its floor
-	els.title:SetAttribute("FitMin", if compact then 6 else 12)
+	-- QA ui7c M1 / ui8 HUD phone 2: the compact pill's name shrinks to 14 pt, then shows its short form (fitTitle);
+	-- never truncated (a truncated line also under-reports its width to the fit). The strip keeps its floor
+	els.title:SetAttribute("FitMin", if compact then math.ceil(14 / info.scale) else 12)
 	els.title.TextTruncate = if compact then Enum.TextTruncate.None else Enum.TextTruncate.AtEnd
 	els.sub.Position = UDim2.fromOffset(textX, 28)
 	els.sub.Size = UDim2.fromOffset(textW, 16)
@@ -403,7 +429,7 @@ function StageStrip.refresh()
 	end
 	Motion.cancelAll(els.contHolder)
 	local st = stage :: any
-	els.title.Text = st.displayName
+	setTitle(st.displayName)
 	els.badgeNum.Text = tostring(st.index)
 	local col = islandColour(st.island)
 	Ui.setVariant(els.badgeFace, "island:" .. tostring(st.island))

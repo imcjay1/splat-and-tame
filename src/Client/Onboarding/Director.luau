@@ -445,7 +445,9 @@ local function render(prev: Cur)
 	-- a gate's unlock beat already introduced this feature (Quests, Pets, Skills, pet upgrades): no second card, the
 	-- guidance starts at once (QA ui7b N5)
 	local feature = Model.waitFeature[step.id]
-	if view.card and feature and UnlockCards.shownByGate(feature) then
+	-- one announcement per unlock (QA ui7d M2): a gate beat, an unlock card or a toast that already said it wins; the
+	-- intro card claims the announcement the first time it is about to show
+	if view.card and feature and not cardShown[step.id] and not UnlockCards.claim(feature, "intro") then
 		cardShown[step.id] = true
 		if step.done == "PopupClosed" then
 			Net.send("OnboardingEvent", "PopupClosed")
@@ -453,9 +455,6 @@ local function render(prev: Cur)
 			startGuidance(view, my)
 		end
 		return
-	end
-	if view.card and feature then
-		UnlockCards.markAnnounced(feature) -- this intro card is the feature's one announcement
 	end
 	if view.card and not cardShown[step.id] then
 		-- the coach line steps aside while the card is up; the guide follows the card
@@ -579,7 +578,8 @@ function Director.start()
 				-- a reveal, or any centre moment (gate card, level-up): the coach and the guide step aside with the HUD
 				local busy = cinematicPlaying() or Present.isBusy()
 				Coach.setHidden(busy or panelOpen())
-				GuidePath.setHidden(busy)
+				-- ui8 plan #3: the floor guide and its edge arrow also stand down while a panel is open
+				GuidePath.setHidden(busy or panelOpen())
 				if hintNow and not busy and Model.shouldNudge(os.clock() - lastProgress, HINT_IDLE) then
 					lastProgress = os.clock()
 					Coach.nudge()

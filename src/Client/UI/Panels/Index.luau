@@ -4,6 +4,9 @@
 local Assets = require(script.Parent.Parent.Assets)
 local CreatureIcon = require(script.Parent.Parent.CreatureIcon)
 local Copy = require(script.Parent.Parent.Copy)
+local Deps = require(script.Parent.Parent.Deps)
+local IndexLook = require(script.Parent.Parent.IndexLook)
+local QuestModel = require(script.Parent.Parent.QuestModel)
 local Format = require(script.Parent.Parent.Format)
 local PanelModels = require(script.Parent.Parent.PanelModels)
 local Theme = require(script.Parent.Parent.Theme)
@@ -38,12 +41,46 @@ local function paletteBar(parent: Instance, ratio: number, islandId: string, siz
 	return bar.frame
 end
 
-local function lockLabel(parent: Instance, text: string, size: UDim2, pos: UDim2, minTouch: number)
-	local tag = Ui.make("Frame", { Name = "LockedLabel", BackgroundTransparency = 1, Size = size, Position = pos }, parent)
-	local ic = Ui.icon("lock", 22, T7.colours.inkFaint, tag)
-	ic.AnchorPoint = Vector2.new(0, 0.5)
-	ic.Position = UDim2.new(0, 4, 0.5, 0)
-	Kit.fit(tag, text, 16, C.faint, Enum.TextXAlignment.Left, UDim2.new(1, -34, 1, 0), UDim2.fromOffset(32, 0))
+-- The collection header (polish pass 8, Index item 2): why to collect, above the grid and never scrolled away. The
+-- set's name over a short bar ("2 / 23 found" inside it); on the right the next Index milestone as an icon and a
+-- number ("Find 6 [coin] 380"), and the set bonus as a goal chip ("+10% income", padlocked until the set is full),
+-- which becomes its gold Claim button once the set is complete. Rects are IndexLook.header (Lune-tested).
+local function nextMilestonePart(api: any): (number?, { icon: string, text: string }?)
+	local m = IndexLook.nextMilestone(RewardAdapter.milestones())
+	if not m then
+		return nil, nil
+	end
+	local state = api.state() or {}
+	local Progress = Deps.Progress
+	local coins = 0
+	if m.kind == "Coins" and m.reward then
+		local base = Progress.indexRewardBase(api.config.Stages, state.highestStage or 1, api.config.Economy)
+		coins = Progress.milestoneCoins(m.reward, base)
+	end
+	return m.need, IndexLook.rewardPart(m.kind, m.reward, coins, Format.coins, Copy.panels.dailyLuckShort)
+end
+
+local function chipFrame(parent: Instance, name: string, r: { x: number, y: number, w: number, h: number }, colour: number): Frame
+	-- paper chips inside a card: a 2 px line and no block edge (an edge means "tap me", A3 and Quests item 2)
+	local f = Ui.make("Frame", {
+		Name = name, Position = UDim2.fromOffset(r.x, r.y), Size = UDim2.fromOffset(r.w, r.h), BackgroundColor3 = Ui.rgb(colour),
+		BorderSizePixel = 0, ZIndex = 5, Active = false,
+	}, parent)
+	Ui.corner(f, T7.radius.button)
+	Ui.stroke(f, T7.outline.thin, T7.colours.ink)
+	Ui.make("UIListLayout", {
+		FillDirection = Enum.FillDirection.Horizontal, HorizontalAlignment = Enum.HorizontalAlignment.Center,
+		VerticalAlignment = Enum.VerticalAlignment.Center, Padding = UDim.new(0, 6), SortOrder = Enum.SortOrder.LayoutOrder,
+	}, f)
+	return f
+end
+
+local function autoText(parent: Instance, text: string, font: string, size: number, colour: number, order: number, keepCase: boolean?): TextLabel
+	local l = Ui.text({ text = text, font = font, size = size, colour = colour, outline = false, keepCase = keepCase, ZIndex = 7 }, parent)
+	l.Size = UDim2.new(0, 0, 1, 0)
+	l.AutomaticSize = Enum.AutomaticSize.X
+	l.LayoutOrder = order
+	return l
 end
 
 local function setCard(content: Instance, api: any, g: PanelModels.IndexGroup, order: number): GuiObject
@@ -53,28 +90,48 @@ local function setCard(content: Instance, api: any, g: PanelModels.IndexGroup, o
 	local prog = PanelModels.setProgress(g)
 	local each = api.config.Economy.indexSetBoost or 0
 	local W = api.contentW
-	local cardH = math.max(88, 32 + api.minTouch + 8)
-	local card = Kit.card(content, cardH, nil, order)
-	local rightW = if prog.state == "none" then 0 else math.min(170, math.floor(W * 0.44))
-	local leftW, rx = PanelModels.setCardColumns(W, rightW)
+	local hasGoal = prog.state ~= "none"
+	local r = IndexLook.header(W, api.form, hasGoal)
+	local card = Kit.card(content, r.h, nil, order)
+	local ink = T7.colours.ink
+	local valueSize = Kit.type("button")
 
-	Kit.fit(card, g.name, Kit.type("heading"), C.white, Enum.TextXAlignment.Left, UDim2.fromOffset(leftW, 28), UDim2.fromOffset(14, 8))
+	Kit.fit(card, g.name, Kit.type("heading"), ink, Enum.TextXAlignment.Left, UDim2.fromOffset(r.name.w, r.name.h), UDim2.fromOffset(r.name.x, r.name.y)).ZIndex = 5
+	local bar = paletteBar(card, prog.ratio, g.id, UDim2.fromOffset(r.bar.w, r.bar.h), UDim2.fromOffset(r.bar.x, r.bar.y))
 	local found = Copy.render(Copy.panels.indexSetFound, { found = prog.found, total = prog.total })
-	Kit.fit(card, found, Kit.type("body"), C.muted, Enum.TextXAlignment.Left, UDim2.fromOffset(leftW, 22), UDim2.fromOffset(14, 38))
-	local barH = T7.pick(T7.component.progress.height, api.form)
-	paletteBar(card, prog.ratio, g.id, UDim2.fromOffset(leftW, barH), UDim2.fromOffset(14, cardH - barH - 12))
+	Kit.fit(bar, found, Kit.type("label"), ink, Enum.TextXAlignment.Center, UDim2.fromScale(1, 1), UDim2.new()).ZIndex = 8
 
-	if prog.state == "none" then
+	-- the next milestone: "Find 6 [coin] 380"
+	local need, part = nextMilestonePart(api)
+	if need and part then
+		local chip = chipFrame(card, "NextReward", r.next, QuestModel.wash(T7.accent.gold.base, 0.25))
+		autoText(chip, Copy.render(Copy.panels.indexFindNext, { n = need }), "display", Kit.type("label"), ink, 1)
+		local ic = Ui.icon(part.icon, math.floor(r.next.h * 0.7), nil, chip)
+		ic.LayoutOrder = 2
+		ic.ZIndex = 7
+		autoText(chip, part.text, "hero", valueSize, ink, 3, part.icon == "stat_luck")
+	else
+		local chip = chipFrame(card, "NextReward", r.next, T7.colours.paperWell)
+		autoText(chip, Copy.panels.indexMilestoneAll, "bodyBold", Kit.type("label"), T7.accent.green.onLight, 1)
+	end
+
+	local goal = r.goal
+	if not goal then
 		return Kit.holder(card)
 	end
-	local pill = Ui.chip({ text = Copy.render(Copy.panels.indexBoostEach, { percent = Format.percent(each) }), variant = "green", width = rightW, height = 24 }, card)
-	pill.Position = UDim2.fromOffset(rx, 6)
-	local by = 34
+	local boost = Copy.render(Copy.panels.indexBoostEach, { percent = Format.percent(each) })
+	local function goalChip(done: boolean): Frame
+		local chip = chipFrame(card, "Goal", goal :: any, if done then QuestModel.wash(T7.accent.green.base, 0.25) else T7.colours.paperWell)
+		local ic = Ui.icon(if done then "check" else "lock", math.floor((goal :: any).h * 0.55), T7.colours.inkFaint, chip)
+		ic.LayoutOrder = 1
+		ic.ZIndex = 7
+		autoText(chip, boost, "display", Kit.type("label"), if done then T7.accent.green.onLight else ink, 2)
+		return chip
+	end
 	if prog.state == "locked" then
-		lockLabel(card, Copy.render(Copy.panels.indexFindAll, { n = prog.needed }), UDim2.fromOffset(rightW, api.minTouch), UDim2.fromOffset(rx, by), api.minTouch)
+		goalChip(false)
 	elseif prog.state == "claimed" then
-		local chip = Ui.chip({ text = Copy.panels.indexClaimed, icon = "check", variant = "green", width = rightW, height = 36 }, card)
-		chip.Position = UDim2.fromOffset(rx, by + math.floor((api.minTouch - 36) / 2))
+		goalChip(true)
 	else
 		local busy = false
 		local btn: any
@@ -89,19 +146,16 @@ local function setCard(content: Instance, api: any, g: PanelModels.IndexGroup, o
 				api.toasts.showCode(res.code)
 				return
 			end
-			-- celebration: the button becomes the claimed chip, confetti in the island palette, a float text
+			-- celebration: the button becomes the claimed goal chip, confetti in the island palette, a float text
 			api.pauseRender(1.4)
-			pill.Visible = false -- the float below says the same thing and would draw over it
 			local holder = Kit.holder(btn)
 			local at = Kit.centre(holder)
 			holder:Destroy()
-			local chip = Ui.chip({ text = Copy.panels.indexClaimed, icon = "check", variant = "green", width = rightW, height = 36 }, card)
-			chip.Position = UDim2.fromOffset(rx, by + math.floor((api.minTouch - 36) / 2))
-			Motion.pop(chip)
+			Motion.pop(goalChip(true))
 			Motion.confetti(at, 30, { p1 or 0xFFC93C, p2 or 0xFFFFFF, 0xFFFFFF, C.coin }, {})
-			Motion.floatText(at, Copy.render(Copy.panels.indexBoostEach, { percent = Format.percent(each) }), C.good, {})
+			Motion.floatText(at, boost, C.good, {})
 			api.toasts.show("IndexRewardClaimed")
-		end, { variant = "gold", width = rightW, height = api.minTouch, size = Kit.type("label"), Position = UDim2.fromOffset(rx, by), breathe = true, shine = true })
+		end, { variant = "gold", width = goal.w, height = goal.h - T7.edge.button, size = Kit.type("label"), Position = UDim2.fromOffset(goal.x, goal.y), breathe = true, shine = true })
 	end
 	return Kit.holder(card)
 end
@@ -175,26 +229,72 @@ local function rewardsCard(content: Instance, api: any, g: PanelModels.IndexGrou
 	return Kit.holder(card)
 end
 
--- A species as the shared rarity block (PetCard.block); an undiscovered one is the grey lock tile with "?".
+-- A species as the shared rarity block (PetCard.block) with a 6 px rarity band along the bottom. Undiscovered is not
+-- locked (polish pass 8, Index item 1): its ink silhouette on a paper well with a "?" chip and a paperEdge band. The
+-- padlock is only for species on an island the player has not opened. IndexLook decides which.
+local function band(face: GuiObject, colour: number, z: number)
+	Ui.make("Frame", {
+		Name = "RarityBand", AnchorPoint = Vector2.new(0, 1), Position = UDim2.fromScale(0, 1), Size = UDim2.new(1, 0, 0, IndexLook.BAND),
+		BackgroundColor3 = Ui.rgb(colour), BorderSizePixel = 0, ZIndex = z, Active = false,
+	}, face)
+end
+
+local function unknownCell(holder: Instance, api: any, e: PanelModels.IndexEntry, look: IndexLook.CellLook)
+	local P = T7.colours
+	local block = Ui.make("Frame", {
+		Name = "Block", BorderSizePixel = 0, Size = UDim2.fromScale(1, 1), ZIndex = 2, Active = false, BackgroundColor3 = Ui.rgb(P.paperEdge),
+	}, holder)
+	Ui.corner(block, T7.component.card.radius)
+	Ui.stroke(block, T7.outline.normal, P.ink).ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+	local face = Ui.make("Frame", {
+		Name = "Face", BorderSizePixel = 0, Size = UDim2.new(1, 0, 1, -T7.edge.card), BackgroundColor3 = Ui.rgb(P.paperWell), ZIndex = 3,
+		ClipsDescendants = true, Active = false,
+	}, block)
+	Ui.corner(face, T7.component.card.radius)
+	band(face, P.paperEdge, 4)
+	local def = api.config.CreatureById[e.id]
+	local sil = Silhouette.draw(face, api.config.Icons, def, {
+		Size = UDim2.fromScale(0.82, 0.74), Position = UDim2.fromScale(0.5, 0.08), AnchorPoint = Vector2.new(0.5, 0), ZIndex = 5,
+		transparency = IndexLook.SILHOUETTE_TRANSPARENCY,
+	})
+	if not sil then
+		-- no art to silhouette: a big ink "?" in its place (never the grey padlock tile)
+		Ui.text({ Name = "Unknown", text = Copy.panels.indexUnknownChip, font = "hero", size = 44, colour = P.inkFaint, outline = false,
+			Size = UDim2.fromScale(1, 0.8), ZIndex = 5 }, face)
+	end
+	-- the "?" number chip on the top-right corner, like the found cells' "x3"
+	local chip = Ui.chip({
+		text = look.chip or Copy.panels.indexUnknownChip, variant = "paper", width = 32, height = 20, size = Kit.type("micro"), pad = 4,
+		AnchorPoint = Vector2.new(1, 0), Position = UDim2.new(1, 6, 0, -8), ZIndex = 8,
+	}, block)
+	chip.Name = "Corner"
+	if look.padlock then
+		local side = math.max(22, Ui.padlockSize(40))
+		local lock = Ui.icon("lock", side, P.inkSoft, face)
+		lock.Name = "Padlock"
+		lock.AnchorPoint = Vector2.new(1, 1)
+		lock.Position = UDim2.new(1, -4, 1, -IndexLook.BAND - 2)
+		lock.ZIndex = 7
+	end
+end
+
 local function buildCell(grid: Instance, api: any, e: PanelModels.IndexEntry, i: number, _metrics: any, isNew: boolean, rank: number): GuiObject
 	local holder = Ui.make("Frame", { Name = "Cell", BackgroundTransparency = 1, LayoutOrder = i }, grid)
-	local b = PetCard.block(holder, api, {
-		creatureId = e.id, rarity = e.rarity, name = CreatureIcon.tileName(e.found, e.name, Copy.panels.indexUnknown), found = e.found,
-		corner = if e.found then Copy.render(Copy.panels.indexSeen, { count = e.count }) else nil, isNew = isNew, z = 2,
-	})
-	if e.found and rank >= 5 and api.firstRender then
-		Motion.shine(b.face, { once = true })
+	local state = api.state() or {}
+	local seenText = if e.found then Copy.render(Copy.panels.indexSeen, { count = e.count }) else nil
+	local look = IndexLook.cell(e.found, IndexLook.islandOpen(state.islands, e.island), seenText, Copy.panels.indexUnknownChip)
+	if not look.found then
+		unknownCell(holder, api, e, look)
+		return holder
 	end
-	if not e.found then
-		-- the real creature as a dark silhouette on the grey lock tile, not a "?" (QA ui7 N23: locked is a promise)
-		local def = api.config.CreatureById[e.id]
-		local sil = Silhouette.draw(b.face, api.config.Icons, def, {
-			Size = UDim2.fromScale(0.82, 0.72), Position = UDim2.fromScale(0.5, 0.06), AnchorPoint = Vector2.new(0.5, 0), ZIndex = 5,
-		})
-		local q = b.face:FindFirstChild("Unknown")
-		if sil and q and q:IsA("GuiObject") then
-			q.Visible = false
-		end
+	local b = PetCard.block(holder, api, {
+		creatureId = e.id, rarity = e.rarity, name = CreatureIcon.tileName(e.found, e.name, Copy.panels.indexUnknown), found = true,
+		corner = look.chip, isNew = isNew, z = 2,
+	})
+	local rl = (T7.rarity :: any)[e.rarity] or T7.rarity.Common
+	band(b.face, rl.edge, 3)
+	if rank >= 5 and api.firstRender then
+		Motion.shine(b.face, { once = true })
 	end
 	return holder
 end
@@ -320,17 +420,14 @@ return {
 		local groups = groupsFor(api)
 		local g = groups[math.clamp(api.tab or 1, 1, #groups)]
 		local items: { GuiObject } = {}
-		-- Owner's Studio capture: the creature grid, which is what the panel is for, sat below three cards with only
-		-- its top edge showing. The grid is first now (two full rows on a PC), then the island's progress card, then
-		-- the rewards row.
-		-- Rares (QA ui7 round 3, m7): that tab has no island progress to show and a long grid, so its rewards row sat
-		-- below the fold. There the rewards row leads and the grid follows.
-		local rares = g.id == "Special"
-		table.insert(items, setCard(content, api, g, if rares then 3 else 2))
-		table.insert(items, rewardsCard(content, api, g, if rares then 1 else 3))
+		-- Polish pass 8 (Index item 2): a one-band collection header leads on every tab (76 to 92 px, so the grid's
+		-- first row still shows), then the grid, then the rewards row. The header carries the next milestone, which
+		-- is why Rares (QA ui7 round 3, m7) no longer needs its rewards row first.
+		table.insert(items, setCard(content, api, g, 1))
+		table.insert(items, rewardsCard(content, api, g, 3))
 		local metrics = table.clone(PanelModels.indexCell(api.form))
 		metrics.w = PanelModels.indexGrid(api.contentW - 4, api.form).cellW -- left-aligned and filling the row
-		local grid = Ui.make("Frame", { Name = "Grid", BackgroundTransparency = 1, Size = UDim2.new(1, 0, 0, 0), AutomaticSize = Enum.AutomaticSize.Y, LayoutOrder = if rares then 2 else 1 }, content)
+		local grid = Ui.make("Frame", { Name = "Grid", BackgroundTransparency = 1, Size = UDim2.new(1, 0, 0, 0), AutomaticSize = Enum.AutomaticSize.Y, LayoutOrder = 2 }, content)
 		Ui.make("UIGridLayout", {
 			CellSize = UDim2.fromOffset(metrics.w, metrics.h), CellPadding = UDim2.fromOffset(metrics.pad, metrics.pad),
 			SortOrder = Enum.SortOrder.LayoutOrder, HorizontalAlignment = Enum.HorizontalAlignment.Left,

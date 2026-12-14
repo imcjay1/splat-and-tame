@@ -1,6 +1,7 @@
 --!strict
--- Movement toggles shared by the touch buttons, the keys and the Settings panel (14 Dec). Session only: the save has
--- no field for them yet (contract request: PlayerData.settings.alwaysSprint through SetSetting). Roblox runtime.
+-- Movement toggles shared by the touch tiles, the keys and the Settings panel (14 Dec). Saved as PlayerData v4
+-- settings.alwaysSprint and settings.autoRun: MovementController restores them on join and sends changes through
+-- SetSetting (SettingSync). Roblox runtime.
 --
 --   sprintToggle  the touch sprint button and the "Always sprint" setting row (one flag, so they always agree)
 --   autoRun       the auto-run state, for the touch tile and the Settings row (the controller owns the state machine

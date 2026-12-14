@@ -10,6 +10,7 @@
 
 local UI = script.Parent.Parent:WaitForChild("UI")
 local Present = require(UI:WaitForChild("Present"))
+local Announce = require(UI:WaitForChild("UnlockAnnounce"))
 
 local Card = require(script.Parent.Card)
 local Copy = require(script.Parent.OnboardingCopy)
@@ -25,6 +26,17 @@ local POINT_SECONDS = 6 -- how long "Show me" keeps the pointer on the button
 -- Whether a feature has a card (the rest unlock with the button burst alone).
 function UnlockCards.has(featureId: string): boolean
 	return Model.unlockCard(Copy, featureId) ~= nil
+end
+
+-- Whether something other than a toast announces this feature: its unlock card, or an onboarding intro card (the
+-- waitFeature steps). Locks never toasts such a feature (QA ui7d M2): the card is its one announcement, even when it
+-- has to queue behind other cards for longer than a toast would wait.
+local introFeatures: { [string]: boolean } = {}
+for _, f in Model.waitFeature do
+	introFeatures[f] = true
+end
+function UnlockCards.hasAnnouncer(featureId: string): boolean
+	return introFeatures[featureId] == true or UnlockCards.has(featureId)
 end
 
 -- "Show me": the pointer lands on the feature's HUD button for a few seconds.
@@ -60,15 +72,23 @@ function UnlockCards.shownByGate(featureId: string): boolean
 	return false
 end
 
--- One announcement per unlock (QA ui7c M4): every feature a card, a gate beat or an onboarding intro card has
--- announced this session. Locks asks before its own "<feature> unlocked" toast.
-local announcedSet: { [string]: boolean } = {}
+-- One announcement per unlock for the whole session (QA ui7c M4, ui7d M2): the UI's Announce registry, which every
+-- card, gate beat, intro card and unlock toast asks. A gate beat that showed the feature counts too.
 function UnlockCards.markAnnounced(featureId: string)
-	announcedSet[featureId] = true
+	Announce.strong(featureId, "intro")
+end
+
+-- Claim the announcement for a card about to show: true = show it, false = already announced this session.
+function UnlockCards.claim(featureId: string, kind: string): boolean
+	if UnlockCards.shownByGate(featureId) then
+		Announce.strong(featureId, "beat")
+		return false
+	end
+	return Announce.strong(featureId, kind)
 end
 
 function UnlockCards.announced(featureId: string): boolean
-	return announcedSet[featureId] == true or UnlockCards.shownByGate(featureId)
+	return Announce.announced(featureId) or UnlockCards.shownByGate(featureId)
 end
 
 -- The feature's player-facing name (its card or beat title), for anyone that announces it.
@@ -82,10 +102,14 @@ local function gateBusy(): boolean
 	return cur ~= nil and string.sub(cur, 1, 5) == "gate:"
 end
 
--- Queues the card (or the gate beat). Returns false when the feature has no card (call onClose yourself then).
+-- Queues the card (or the gate beat). Returns false when the feature has no card, or when it was already announced
+-- this session (a gate beat, an intro card or a toast said it): call onClose yourself then.
 function UnlockCards.show(featureId: string, onClose: (() -> ())?): boolean
 	local c = Model.unlockCard(Copy, featureId)
 	if not c then
+		return false
+	end
+	if not UnlockCards.claim(featureId, "card") then
 		return false
 	end
 	local look = PaintLayout.unlockCards[featureId] or { accent = "blue", icon = "unlock", hud = nil }

@@ -1,7 +1,9 @@
 --!strict
 -- HUD spacing (owner, 15 Dec: "UI elements should not be touching ... UI needs to be made much better"). An 8 pt grid:
--- separate HUD elements stay at least 8 pt apart on phones and 12 pt on tablet and PC, tiles of the rail, the utility
--- row and the fan at least 8 pt, and the coin plate at least 12 pt clear of an open panel window. Gaps are measured
+-- elements of one group (the stage plate and its gate chip; the "more" button and its fan) stay at least 8 pt apart on
+-- phones and 12 pt on tablet and PC; separate groups (objective, quest tracker, rail, stage strip, utility row, coin
+-- plate, XP bar, toasts) 16 pt on tablet and PC and 8 to 12 pt on phones (ui8 A1); tiles of the rail, the utility
+-- row and the fan at least 8 pt; and the coin plate at least 12 pt clear of an open panel window. Gaps are measured
 -- between what is DRAWN (Layout.drawn: the rect plus its ink outline and block edge, and the coin overhanging the coin
 -- plate), at every test size.
 local t = require("./lib/t")
@@ -100,17 +102,27 @@ local function exclusive(compact: boolean, a: string, b: string): boolean
 		if pair("move", "gateChip") or pair("move", "utility") or pair("move", "players") then
 			return true
 		end
-		if pair("toasts", "objective") or pair("tip", "objective") or pair("toasts", "tip") then
-			return true
-		end
+	end
+	-- the tip and a toast share one lane on every form only on compact phones; elsewhere they have their own places
+	if compact and pair("toasts", "tip") then
+		return true
 	end
 	return false
 end
 
-local function minGaps(info: any, hud: any, touch: boolean?): (number, number, string)
+-- The group an element belongs to (ui8 A1): the stage plate and its gate chip are one strip; the utility tiles, the
+-- Players tile and the "more" button are one utility group.
+local CLUSTER: { [string]: string } = { stage = "strip", gateChip = "strip", utility = "util", players = "util", more = "util" }
+-- (The touch movement tiles are held to the element gap here; tests/lib/movetiles holds their own rules.)
+local function cluster(g: string): string
+	return CLUSTER[g] or g
+end
+
+-- Smallest gaps in pt: between groups, inside a group, between tiles; and the worst pairs.
+local function minGaps(info: any, hud: any, touch: boolean?): (number, number, number, string, string)
 	local items = collect(info, hud, touch)
 	local s = info.scale
-	local minEl, minTile, worst = math.huge, math.huge, ""
+	local minGroup, minEl, minTile, worstG, worstE = math.huge, math.huge, math.huge, "", ""
 	for i = 1, #items do
 		for j = i + 1, #items do
 			local a, b = items[i], items[j]
@@ -118,13 +130,17 @@ local function minGaps(info: any, hud: any, touch: boolean?): (number, number, s
 				local d = gap(a.rect, b.rect) * s -- pt
 				if a.group == b.group then
 					minTile = math.min(minTile, d)
-				elseif d < minEl then
-					minEl, worst = d, a.name .. " / " .. b.name
+				elseif cluster(a.group) == cluster(b.group) or a.group == "move" or b.group == "move" then
+					if d < minEl then
+						minEl, worstE = d, a.name .. " / " .. b.name
+					end
+				elseif d < minGroup then
+					minGroup, worstG = d, a.name .. " / " .. b.name
 				end
 			end
 		end
 	end
-	return minEl, minTile, worst
+	return minGroup, minEl, minTile, worstG, worstE
 end
 
 t.test("spacing tokens: Layout mirrors Theme7.spacing on an 8 pt grid", function()
@@ -139,6 +155,14 @@ t.test("spacing tokens: Layout mirrors Theme7.spacing on an 8 pt grid", function
 	t.eq(S.hudGap.tablet, 12)
 	t.eq(S.hudGap.desktop, 12)
 	t.eq(S.tileGap, T.tileGap)
+	for _, f in { "phone", "tablet", "desktop" } do
+		t.eq(S.groupGap[f], T.groupGap[f])
+		t.eq(S.edge[f], T.edge[f])
+		t.ok(S.groupGap[f] >= S.hudGap[f], "a group gap is never smaller than an element gap")
+	end
+	t.ok(S.groupGap.tablet >= 16 and S.groupGap.tablet <= 24)
+	t.ok(S.groupGap.desktop >= 16 and S.groupGap.desktop <= 24)
+	t.ok(S.groupGap.phone >= 8 and S.groupGap.phone <= 12)
 	t.ok(S.tileGap >= 8)
 	t.eq(S.panelGap, T.panelGap)
 	t.ok(S.panelGap >= 12)
@@ -157,9 +181,12 @@ for _, v in SIZES do
 	t.test("spacing " .. name .. ": no two HUD elements closer than the token, tiles 8 pt apart", function()
 		local info = L.compute(w, h, touch, nil)
 		local hud = L.hud(info, MAIN, OPTS)
-		local minEl, minTile, worst = minGaps(info, hud, touch)
+		local minGroup, minEl, minTile, worstG, worstE = minGaps(info, hud, touch)
 		local token = L.SPACING.hudGap[info.form]
-		t.ok(minEl >= token - 1e-6, string.format("%s: %s only %.1f pt apart (token %d)", name, worst, minEl, token))
+		-- groups: the full token on tablet and PC; a phone may fall back to the element gap where a row has no room
+		local groupMin = if info.form == "phone" then token else L.SPACING.groupGap[info.form]
+		t.ok(minGroup >= groupMin - 1e-6, string.format("%s: groups %s only %.1f pt apart (token %d)", name, worstG, minGroup, groupMin))
+		t.ok(minEl >= token - 1e-6, string.format("%s: %s only %.1f pt apart (token %d)", name, worstE, minEl, token))
 		t.ok(minTile >= L.SPACING.tileGap - 1e-6, string.format("%s: tiles only %.1f pt apart", name, minTile))
 	end)
 end
@@ -187,12 +214,24 @@ t.test("spacing with a panel open: the coin plate floats at least 12 pt clear of
 	end
 end)
 
-t.test("PC 1280x720: the objective, the quest tracker and the rail are three groups, 12 pt apart", function()
+t.test("PC 1280x720: the objective, the quest tracker and the rail are one column of three groups, 16 pt apart", function()
 	local info = L.compute(1280, 720, false, nil)
 	local hud = L.hud(info, MAIN, OPTS)
 	local obj, quest, rail = L.drawn(hud.goal), L.drawn(hud.quest), L.drawn(hud.rail)
-	t.ok(gap(obj, quest) >= 12 - 1e-6, "objective to tracker")
-	t.ok(gap(quest, rail) >= 12 - 1e-6, "tracker to rail")
+	t.ok(gap(obj, quest) >= 16 - 1e-6, "objective to tracker")
+	t.ok(gap(quest, rail) >= 16 - 1e-6, "tracker to rail")
+	t.eq(hud.quest.w, hud.goal.w) -- ui8 A9: the tracker is exactly as wide as the objective
+	t.eq(hud.goal.x, hud.rail.x)
+	t.ok(hud.goal.x * info.scale >= 12 - 1e-6, "12 pt from the safe edge")
+end)
+
+t.test("phones: groups 12 pt apart where the row has room (844x390 compact top row)", function()
+	local info = L.compute(844, 390, true, nil)
+	local hud = L.hud(info, MAIN, OPTS)
+	local s = info.scale
+	t.ok(gap(L.drawn(hud.rail), L.drawn(hud.goal)) * s >= 12 - 1e-6, "rail to objective")
+	t.ok(gap(L.drawn(hud.goal), L.drawn(hud.coins, true)) * s >= 12 - 1e-6, "objective to coin plate")
+	t.ok(gap(L.drawn(hud.more), L.drawn(hud.stage)) * s >= 12 - 1e-6, "more to the stage pill")
 end)
 
 return t.finish()

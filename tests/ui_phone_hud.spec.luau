@@ -99,7 +99,8 @@ local function check(name: string, w: number, h: number, centreChecks: boolean)
 		t.ok(not L.overlaps(r, z.stick), name .. ": " .. n .. " in the thumbstick zone")
 		t.ok(not L.overlaps(r, z.jump), name .. ": " .. n .. " in the jump and fire zone")
 		-- centre box: the XP bar may (and the crosshair, which is not HUD)
-		if n ~= "xp" and centreChecks then
+		-- the toast and tip lane (transient notices) sits under the top row by the ui8 plan (HUD phone 3)
+		if n ~= "xp" and n ~= "toasts" and n ~= "tip" and centreChecks then
 			t.ok(not L.overlaps(r, z.centre), name .. ": " .. n .. " in the centre box")
 		end
 	end
@@ -133,10 +134,10 @@ local function check(name: string, w: number, h: number, centreChecks: boolean)
 	-- the shape the brief asks for
 	t.eq(hud.sideCols, 2)
 	t.ok(hud.sideCols * hud.sideRows >= 6, name .. ": the rail holds six")
-	t.ok(hud.rail.x <= info.margin.left + 1e-9 and hud.rail.y <= info.margin.top + 1e-9, name .. ": rail top-left")
+	t.ok(hud.rail.x <= L.hudMargins(info).left + 1e-9 and hud.rail.y <= info.margin.top + 1e-9, name .. ": rail top-left")
 	t.ok(hud.goal.w <= W * 0.4 + 1e-9, name .. ": objective at most 40 % of the width")
 	t.ok(math.abs(hud.coins.h * s - 30) <= 2, name .. ": coin plate about 30 pt tall")
-	t.ok(hud.xp.h * s <= 24, name .. ": thin XP bar")
+	t.ok(hud.xp.h * s <= 32 + 1e-6, name .. ": slim XP bar (a 32 pt level badge, ui8 HUD phone 5)")
 	t.near(hud.xp.x + hud.xp.w / 2, W / 2, 1e-6)
 	t.ok(hud.utility.w * hud.utility.h > 0 and hud.utilCols * hud.utilRows >= 5, name .. ": fan holds Daily, Goals, Rebirth, Settings, Players")
 	-- the Players tile sits in the fan
@@ -151,8 +152,8 @@ local function check(name: string, w: number, h: number, centreChecks: boolean)
 	else
 		t.ok(hud.goal.y >= hud.coins.y + hud.coins.h * 1.125 - 1e-9, name .. ": objective under the coin's lower edge")
 	end
-	-- the XP widget is drawn at half size: 22 pt badge
-	t.near(hud.xpScale * s, 0.5, 1e-9)
+	-- the XP widget is drawn so its 44 px level badge is 32 pt
+	t.near(hud.xpScale * s * 44, 32, 1e-6)
 	return share
 end
 
@@ -189,13 +190,30 @@ t.test("compact gate detail and fan drop under the stage pill, right-aligned", f
 	for _, v in BRIEF do
 		local info = L.compute(v[2], v[3], true, nil)
 		local hud = L.hud(info, 6, OPTS)
-		local right = info.viewW - info.margin.right
+		local right = info.viewW - L.hudMargins(info).right
 		t.near(hud.gateChip.x + hud.gateChip.w, right, 1e-6)
 		t.near(hud.utility.x + hud.utility.w, right, 1e-6)
 		t.ok(hud.gateChip.y >= hud.stage.y + hud.stage.h, v[1] .. ": detail under the pill")
 		t.ok(hud.utility.y >= hud.stage.y + hud.stage.h, v[1] .. ": fan under the pill")
 		t.ok(hud.more.x + hud.more.w <= hud.stage.x, v[1] .. ": more left of the stage pill")
 	end
+end)
+
+t.test("ui8 HUD phone 2: every stage name fits the compact pill whole or by its short form, never an ellipsis", function()
+	local Stages = require("../src/Shared/Config/Stages")
+	local Copy = require("../src/Client/UI/Copy")
+	local n = 0
+	for _, st in (Stages :: any).list or Stages do
+		if type(st) == "table" and st.displayName then
+			n += 1
+			local name = st.displayName
+			-- about ten letters fit the pill's name line at 14 pt (148 pt pill, display face)
+			local shown = if #name <= 10 then name else Copy.shortStageName(name)
+			t.ok(#shown <= 10, name .. " -> " .. shown)
+			t.ok(not string.find(shown, "...", 1, true), name)
+		end
+	end
+	t.eq(n, 80)
 end)
 
 -- 14 Dec movement: the touch sprint and auto-run tiles sit above the jump keep-out, 44 pt or more, square, at least

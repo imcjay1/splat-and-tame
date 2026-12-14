@@ -57,7 +57,7 @@ end
 
 t.test("v2 -> v3: nothing the player owns changes", function()
 	local m = PlayerData.migrate(v2Save(), NOW) :: any
-	t.eq(m.version, 3)
+	t.eq(m.version, PlayerData.VERSION)
 	t.eq(m.coins, 987654321.5); t.eq(m.lifetimeCoins, 5e9); t.eq(m.highestStage, 28); t.eq(m.lastStage, "Candy_08")
 	t.eq(m.upgrades.PaintStrength, 22); t.eq(m.pets.slots, 4); t.eq(#m.pets.equipped, 2)
 	t.eq(#m.pen, 3); t.eq(m.pen[2].finish, "WetPaint", "Shiny keeps its saved finish id"); t.eq(m.pen[3].finish, "Prism", "Gold keeps its saved finish id")
@@ -115,15 +115,15 @@ t.test("v1 and unversioned saves reach v3 through both steps", function()
 	local m = PlayerData.migrate({ version = 1, coins = 50, islands = { Home = true, Meadow = true, Candy = true },
 		pen = { { uid = "c_1", creatureId = "PuffBun", rarity = "Common", finish = "None", tamedAt = 1, islandId = "Meadow" } },
 		index = { PuffBun = { count = 7, firstAt = 1, finishes = {} } } }, NOW) :: any
-	t.eq(m.version, 3); t.eq(m.coins, 50); t.ok(m.stages.Candy_01); t.eq(m.highestStage, 21)
+	t.eq(m.version, PlayerData.VERSION); t.eq(m.coins, 50); t.ok(m.stages.Candy_01); t.eq(m.highestStage, 21)
 	t.eq(m.pen[1].petLevel, 1); t.eq(m.pen[1].star, 0); t.eq(m.copies.PuffBun, 6); t.eq(m.level, PlayerData.seedLevel(21))
 	local bare = PlayerData.migrate({ coins = 7 }, NOW) :: any
-	t.eq(bare.version, 3); t.eq(bare.coins, 7); t.eq(bare.level, 1); t.eq(bare.onboarding.done, false)
+	t.eq(bare.version, PlayerData.VERSION); t.eq(bare.coins, 7); t.eq(bare.level, 1); t.eq(bare.onboarding.done, false)
 end)
 
 t.test("new player defaults and a v3 round trip", function()
 	local d = PlayerData.default(NOW) :: any
-	t.eq(d.version, 3); t.eq(d.level, 1); t.eq(d.xp, 0); t.eq(d.onboarding.step, 1); t.eq(d.onboarding.done, false)
+	t.eq(d.version, PlayerData.VERSION); t.eq(d.level, 1); t.eq(d.xp, 0); t.eq(d.onboarding.step, 1); t.eq(d.onboarding.done, false)
 	t.eq(d.unlockBaseline.stage, 0)
 	local once = PlayerData.migrate(v2Save(), NOW) :: any
 	once.tree.ranks.HeavyPaint = 3; once.copies.Taffycat = 9; once.pen[2].petLevel = 12; once.pen[2].star = 2; once.xp = 55.5; once.milestones["tames:100"] = true

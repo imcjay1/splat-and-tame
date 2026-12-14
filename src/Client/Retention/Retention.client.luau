@@ -10,6 +10,7 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local Client = script.Parent.Parent
 local UI = Client:WaitForChild("UI")
+local Announce = require(UI:WaitForChild("UnlockAnnounce"))
 local Audio = require(UI:WaitForChild("Audio"))
 local ClientState = require(UI:WaitForChild("ClientState"))
 local Copy = require(UI:WaitForChild("Copy"))
@@ -441,7 +442,9 @@ local function checkAway(s: any)
 	local announced = R.announced(Config.Unlocks, "OfflineEarnings", s)
 	if firstEarnPending and announced then
 		firstEarnPending = false
-		task.delay(2.5, function()
+		-- it restates the away-earnings unlock, so it is that unlock's toast: it plays only when no card or gate beat
+		-- has announced away earnings this session (QA ui7d M2: "Your pen earns for 2h while away" after the card)
+		Announce.weak("OfflineEarnings", "side", function()
 			Audio.play("toast", 0.6)
 			Notify.side({ key = "offlineOn", tone = "good", icon = "clock", seconds = 7, text = render(RC.away.firstEarn, { hours = hours }) })
 		end)
