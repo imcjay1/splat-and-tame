@@ -38,7 +38,8 @@ local LOOK = GuideMath.look
 local GOLD = Theme7.ramp("gold").base
 local STRIP = Theme7.colours.white
 
--- owner, 15 Dec: the marker is the 3D world arrow (UI/WorldArrow), the same one every world target gets
+-- the marker is the world guide arrow (UI/WorldArrow: a billboard drawn over the world), the same one every world
+-- target gets; GuidePath draws its own ring
 type Marker = { target: Instance, arrow: WorldArrow.Arrow }
 
 local folder: Folder? = nil
@@ -323,7 +324,7 @@ local function step()
 		GuidePath.clear()
 		return
 	end
-	-- the arrows stand over their targets (WorldArrow bobs, turns and sizes them)
+	-- the arrows stand over their targets (WorldArrow bobs and sizes them)
 	if main and foot then
 		main.arrow.setAt(foot + Vector3.new(0, tall, 0))
 	end

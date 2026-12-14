@@ -41,6 +41,7 @@ Icons7.ids = {
 	["gate"] = "rbxassetid://89763003233035",
 	["goals"] = "rbxassetid://71639853214660",
 	["golden"] = "rbxassetid://115018201196949",
+	["guide_arrow"] = "rbxassetid://103049885337325",
 	["heart"] = "rbxassetid://76217331567353",
 	["index"] = "rbxassetid://80684615543254",
 	["info"] = "rbxassetid://88355030260431",

@@ -188,4 +188,19 @@ function NestModel.panel(W: number, H: number, n: number, sz: Sizes): { SlotCard
 	return out
 end
 
+-- Whether a nest pedestal is the local player's (NestSpot draws its board and "Open nest" prompt only on theirs).
+-- spotPlot: the pedestal's own PlotIndex attribute (hub.json markers carry it); inPlots / inMyPlot: where it sits in
+-- Workspace.Plots; myPlot: the player's PlotIndex attribute. The pedestal's own index wins: every plot has a nest, and
+-- another plot's must never offer its prompt (owner, v140: "Open nest" on the Puff Bridge). A pedestal with no index
+-- outside every plot is a shared hub one: everyone's.
+function NestModel.spotIsMine(spotPlot: any, inPlots: boolean, inMyPlot: boolean, myPlot: any): boolean
+	if type(spotPlot) == "number" then
+		return type(myPlot) == "number" and spotPlot == myPlot
+	end
+	if inPlots then
+		return inMyPlot
+	end
+	return true
+end
+
 return NestModel

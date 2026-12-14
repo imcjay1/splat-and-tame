@@ -5,7 +5,6 @@
 
 local CollectionService = game:GetService("CollectionService")
 local Players = game:GetService("Players")
-local RunService = game:GetService("RunService")
 local Workspace = game:GetService("Workspace")
 
 local ClientState = require(script.Parent.ClientState)
@@ -13,7 +12,6 @@ local Deps = require(script.Parent.Deps)
 local GuideModel = require(script.Parent.GuideModel)
 local Theme7 = require(script.Parent.Theme7)
 local Paint = require(script.Parent.Parent:WaitForChild("Onboarding"):WaitForChild("Paint"))
-local Ui = require(script.Parent.UiKit)
 local WorldArrow = require(script.Parent.WorldArrow)
 
 local ChestHint = {}
@@ -23,7 +21,6 @@ local CHECK_EVERY = 0.25
 
 local marker: Part? = nil
 local emitter: ParticleEmitter? = nil
-local arrow: GuiObject? = nil
 local worldArrow: WorldArrow.Arrow? = nil
 local shownFor: Instance? = nil
 local lowEffects = false
@@ -68,14 +65,11 @@ local function ensureMarker()
 	e.Transparency = NumberSequence.new({ NumberSequenceKeypoint.new(0, 0.2), NumberSequenceKeypoint.new(1, 1) })
 	e.Enabled = false
 	e.Parent = p
-	-- Paintbox chest hint: the 3D chest on an ink plate disc, with the gold voxel arrow under it pointing down
-	-- the 3D gold arrow points at the chest (UI/WorldArrow); the chest disc rides just above the arrow's shaft, so it
-	-- grows and bobs with it
+	-- Paintbox chest hint: the 3D chest on an ink plate disc riding just above the gold guide arrow (UI/WorldArrow, the
+	-- same arrow as every guide), in the arrow's own billboard, so it bobs and sizes with it and nothing hides it
 	local wa = WorldArrow.new("Chest")
 	worldArrow = wa
-	local gui = Ui.make("BillboardGui", { Size = UDim2.fromOffset(60, 60), Adornee = wa.model.PrimaryPart, ExtentsOffsetWorldSpace = Vector3.new(0, 1.6, 0),
-		AlwaysOnTop = true, MaxDistance = 80, LightInfluence = 0, Enabled = false }, p)
-	local a = Paint.make("Frame", { Name = "Hint", BackgroundTransparency = 1, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.fromScale(1, 1), Active = false }, gui)
+	local a = wa.badge(60)
 	local disc = Paint.block(a, {
 		name = "Disc", ramp = "plate", size = UDim2.fromOffset(56, 56), position = UDim2.new(0.5, 0, 0, 0), anchor = Vector2.new(0.5, 0),
 		radius = Theme7.radius.pill, outline = Theme7.outline.normal, edge = Theme7.edge.chip, zindex = 2, bevel = false,
@@ -83,7 +77,7 @@ local function ensureMarker()
 	local chest = Paint.icon(disc.face, "chest", 40, 4)
 	chest.AnchorPoint = Vector2.new(0.5, 0.5)
 	chest.Position = UDim2.fromScale(0.5, 0.5)
-	marker, emitter, arrow = p, e, a
+	marker, emitter = p, e
 end
 
 local function hide()
@@ -93,12 +87,6 @@ local function hide()
 	end
 	if worldArrow then
 		worldArrow.setVisible(false)
-	end
-	if marker then
-		local gui = marker:FindFirstChildOfClass("BillboardGui")
-		if gui then
-			gui.Enabled = false
-		end
 	end
 end
 
@@ -136,13 +124,7 @@ local function step()
 		worldArrow.setAt(Vector3.new(best.x, best.y + 1.5, best.z))
 		worldArrow.setVisible(true)
 	end
-	if shownFor ~= inst then
-		shownFor = inst
-		local gui = m:FindFirstChildOfClass("BillboardGui")
-		if gui then
-			gui.Enabled = true
-		end
-	end
+	shownFor = inst
 	;(emitter :: ParticleEmitter).Enabled = not lowEffects
 end
 
@@ -151,16 +133,14 @@ function ChestHint.setLowEffects(on: boolean)
 end
 
 function ChestHint.init()
-	local acc = 0
-	local t0 = os.clock()
-	RunService.Heartbeat:Connect(function(dt)
-		acc += dt
-		if acc >= CHECK_EVERY then
-			acc = 0
-			step()
-		end
-		if arrow and shownFor then
-			arrow.Position = UDim2.new(0.5, 0, 0.5, math.sin((os.clock() - t0) * 5) * 5)
+	-- a quarter-second check, not a per-frame handler: WorldArrow bobs the arrow and its chest disc
+	task.spawn(function()
+		while true do
+			task.wait(CHECK_EVERY)
+			local ok, err = pcall(step)
+			if not ok then
+				warn("ChestHint: " .. tostring(err))
+			end
 		end
 	end)
 end
