@@ -71,6 +71,7 @@ Theme7.feature = {
 	-- settings is blue (QA ui7 round 2, N14): grey is reserved for locked and disabled, so it cannot be a header
 	daily = "red", shop = "gold", settings = "blue", rebirth = "teal", eggs = "pink", offline = "teal",
 	stage = "green", unlock = "blue",
+	gifts = "violet", -- pass 9: the one Gift entry (playtime gifts and the daily spin)
 } :: { [string]: string }
 
 ------------------------------------------------------------------------ island accents

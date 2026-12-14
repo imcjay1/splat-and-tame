@@ -87,6 +87,15 @@ Analytics.Custom = {
 	PenFull = { value = "minutesPlayed", fields = { "capacity" }, clientReported = false },
 	StageUnlocked = { value = "stageOrder", fields = { "stageId", "minutesPlayed" }, clientReported = false,
 		notes = "Every stage unlock. minutesPlayed = stats.playSeconds / 60, rounded to 0.1, compared with Stage.reachMinutes to re-tune pacing." },
+	-- pass 9 session retention (Retention)
+	GiftClaimed = { value = "sessionMinutes", fields = { "giftId", "rewardKind" }, clientReported = false,
+		notes = "A playtime gift paid itself when it came due (one per gift). value = minutes into the session." },
+	SpinUsed = { value = "spinsTotal", fields = { "kind", "segmentId" }, clientReported = false,
+		notes = "One wheel spin. kind: Free | Extra. value = the player's lifetime spins." },
+	ServerEventSeen = { value = "minutesLeft", fields = { "eventId", "source" }, clientReported = false,
+		notes = "A player was in the server when an event started (source: Global | Mini), or joined during one." },
+	SessionIntroShown = { value = "one", fields = { "feature" }, clientReported = true,
+		notes = "The first-time intro of a pass 9 feature (Gifts | Spin | Events) was shown." },
 	GateStuck = { value = "coinsShortFraction", fields = { "stageId" }, clientReported = false,
 		notes = "Logged when the GateStuck offer condition fires (Economy.offers.gateStuck), whether or not the offer is shown. value = 1 - coins / gate coins." },
 }

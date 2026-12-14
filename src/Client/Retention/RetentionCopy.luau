@@ -144,4 +144,71 @@ RetentionCopy.streak = {
 	tier = "{days}-day streak bonus: +{coins} coins, +{hours}h away",
 }
 
+-- Pass 9: playtime gifts, the daily spin and server events (one Gift entry, design review docs/retention9.md 3.2
+-- and 3.3). Plain words for a young player; the odds are shown as they are.
+RetentionCopy.sessions = {
+	slot = "Gifts",
+	title = "Gifts",
+	tabs = { "Spin", "Playtime" },
+	-- the first-time intro (one toast, never a card): with the first playtime gift
+	intro = "Free gifts while you play, and a free spin every day. Tap Gifts to spin.",
+	-- the spin tab
+	spin = "Spin",
+	spinning = "Spinning",
+	spinFree = "Free spin ready",
+	spinExtra = "{n} extra {n|spin|spins} saved",
+	spinNext = "Next free spin in {time}",
+	chances = "Chances",
+	chanceRow = "{pct}%",
+	won = "You won {what}",
+	-- the playtime tab
+	giftAt = "{minute} min",
+	giftIn = "in {time}",
+	giftGot = "Got it",
+	giftToast = "Playtime gift: {what}",
+	giftsDone = "All gifts collected. They start again next time you play.",
+	giftsNext = "Next gift in {time}",
+	-- what a reward is, in a toast or a row
+	what = {
+		coins = "{coins} coins",
+		luck = "{minutes} min luck boost",
+		point = "{n} skill {n|point|points}",
+		spins = "{n} extra {n|spin|spins}",
+		pod = {
+			CurrentIsland = "a free pod",
+			Shiny = "a Shiny on your next pod",
+			GoldChance = "a Gold chance on your next pod",
+		},
+		podOther = "a free pod",
+		["and"] = "{a} and {b}",
+	},
+	-- wheel slice names (Config.Sessions.spin.segments ids), for the odds list
+	segments = {
+		CoinsSmall = "Coins",
+		Luck = "Luck boost",
+		CoinsMid = "More coins",
+		Pod = "Free pod",
+		CoinsBig = "Big coins",
+		Point = "Skill point",
+		ShinyPod = "Shiny pod",
+		Jackpot = "Coin jackpot",
+	},
+	-- come back next time (the welcome back toast and the bottom of the Gifts panel)
+	comeBack = {
+		spinReady = "Your free spin is ready. Tap Gifts to spin.",
+		spinLater = "Next time: a free spin in {time}, and your playtime gifts start again.",
+		event = "Next event: {name} in {time}",
+	},
+	-- server events (Config.Sessions.events ids) and the Golden Flock, for the HUD line, the banner and toasts
+	events = {
+		names = { LuckyHour = "Lucky Hour", CoinRush = "Coin Rush", RareRain = "Rare Rain", GoldenFlock = "Golden Flock" },
+		does = { LuckyHour = "Double luck", CoinRush = "Double pen coins", RareRain = "Rare creatures more likely" },
+		soon = "{name} in {time}",
+		active = "{name} {time}",
+		banner = "{name}!",
+		started = "{name}: {does} for {minutes} min",
+		ended = "{name} is over",
+	},
+}
+
 return RetentionCopy

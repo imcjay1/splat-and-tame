@@ -72,6 +72,8 @@ local plotTaken: { [number]: Player } = {}
 local colourTaken: { [number]: Player } = {}
 local uidCounter = 0
 local paintStormActive = false
+-- pass 9 server events (Retention's SessionService): luck and live pen income multipliers while one runs
+local eventLuck, eventCoins = 1, 1
 local started = false
 
 local funnelNames: { [number]: string } = {}
@@ -103,6 +105,8 @@ local function makeCtx(): { [string]: any }
 		now = os.time(),
 		rng = math.random,
 		paintStorm = paintStormActive,
+		eventLuck = eventLuck,
+		eventCoins = eventCoins,
 		nextUid = function(): string
 			uidCounter += 1
 			return string.format("c_%s_%d", JOB_SHORT, uidCounter)
@@ -622,7 +626,7 @@ function DataService.start()
 				if s.loaded and not s.leaving then
 					E.tick(s, ctx, dt)
 					flushQueue(player, s)
-					Net.fire("CoinsSync", player, s.data.coins, E.incomePerSecond(s, ctx.now), Workspace:GetServerTimeNow())
+					Net.fire("CoinsSync", player, s.data.coins, E.incomePerSecond(s, ctx.now) * (ctx.eventCoins or 1), Workspace:GetServerTimeNow())
 					if s.snapshotSent then
 						if Logic.EggShop.restockId(ctx.now, Config.Eggs.Shop) ~= s.shopRestockId then
 							pushEggShop(player, s)
@@ -1010,6 +1014,13 @@ end
 -- Extra (not in the contract): Paint Storm is a server-wide luck event owned by whoever runs it.
 function DataService.setPaintStorm(active: boolean)
 	paintStormActive = active
+end
+
+-- Pass 9 (Retention's server events): luck and live pen income multipliers for everyone on this server while an
+-- event runs (1, 1 = none). Pen income only: offline earnings, quest and stage rewards are never multiplied.
+function DataService.setEventMultipliers(luck: number, coins: number)
+	eventLuck = if type(luck) == "number" and luck >= 1 and luck <= 3 then luck else 1
+	eventCoins = if type(coins) == "number" and coins >= 1 and coins <= 3 then coins else 1
 end
 
 -- Dev only (Studio). Both refuse to run on a live server.

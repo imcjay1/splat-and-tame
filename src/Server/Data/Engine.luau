@@ -272,7 +272,8 @@ function Engine.create(deps: Deps)
 			paintStorm = ctx.paintStorm == true,
 			-- The Luck rebirth perk multiplies like any other source (the global cap still applies).
 			-- Pass 4: the tree's Luck and the Shiny set bonus add together, then multiply in.
-			extra = (extra or 1) * (1 + perkBonus(s, "Luck")) * (1 + tree(s, "Luck") + E.setBonus(s).luck),
+			-- pass 9: a server luck event (ctx.eventLuck) multiplies too; the global cap still applies
+			extra = (extra or 1) * (ctx.eventLuck or 1) * (1 + perkBonus(s, "Luck")) * (1 + tree(s, "Luck") + E.setBonus(s).luck),
 			pet = s.petBuffs.Luck,
 		}, Config.Economy)
 	end
@@ -357,7 +358,8 @@ function Engine.create(deps: Deps)
 		local d = s.data
 		d.stats.playSeconds += dt
 		s.sessionSeconds += dt
-		local income = E.incomePerSecond(s, ctx.now)
+		-- pass 9: a server Coin Rush multiplies the live pen income (ctx.eventCoins, DataService.setEventMultipliers)
+		local income = E.incomePerSecond(s, ctx.now) * (ctx.eventCoins or 1)
 		local gained = income * dt
 		if gained > 0 then
 			E.addCoins(s, ctx, gained, "PenIncome", true)

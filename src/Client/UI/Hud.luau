@@ -877,6 +877,9 @@ function Hud.applyLayout(info: Layout.Info, rects: Layout.Hud)
 			if rects.utilDir == "grid" then
 				local col, row = Layout.gridCell(utilI, rects.utilCols)
 				dx, dy = col * step, row * stepV
+			elseif rects.utilDir == "gridRight" then
+				local col, row = Layout.gridCellRight(utilI, rects.utilCount or utilI, rects.utilCols)
+				dx, dy = col * step, row * stepV
 			end
 			centre(holder, dx, dy, rects.utilSize, rects.utilSize)
 			fitTile(sl.button, rects.utilSize, false)
@@ -1673,6 +1676,11 @@ end
 
 function Hud.setFlock(phase: string, phaseEndsAt: number, nextFlockAt: number)
 	flock.phase, flock.phaseEndsAt, flock.nextFlockAt = phase, phaseEndsAt, nextFlockAt
+end
+
+-- Pass 9: the Golden Flock's clock for the event line's "Golden Flock in 2:10" (Retention's Sessions client).
+function Hud.flockInfo(): (string?, number, number)
+	return flock.phase, flock.phaseEndsAt, flock.nextFlockAt
 end
 
 local function setFlockMode(mode: string)
