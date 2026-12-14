@@ -188,6 +188,25 @@ t.test("edge glint: fades in, breathes inside its range, gone after its seconds;
 	t.eq(FxEdgeModel.pick({}), nil)
 end)
 
+t.test("edge glint under reduced motion: steady between its fades, never brighter than the breathing peak", function()
+	local E = Cfg.rareSpawn.edge
+	t.eq(FxEdgeModel.steadyAlpha(0, E), 1)
+	t.eq(FxEdgeModel.steadyAlpha(E.seconds, E), 1)
+	local a1, a2 = FxEdgeModel.steadyAlpha(2, E), FxEdgeModel.steadyAlpha(4, E)
+	t.eq(a1, a2, "no breathing")
+	t.ok(a1 >= E.alpha, "no brighter than the normal peak")
+end)
+
+t.test("reduced motion: FX flashes are skipped and the old gate spray steps aside for FxGate", function()
+	local fs = require("@lune/fs")
+	local kit = fs.readFile("src/Client/Fx/FxKit.luau")
+	t.ok(string.find(kit, "FxKit.low() or FxKit.reduced() or lightsOn >= cap", 1, true) ~= nil, "flash skips on reduced motion")
+	t.ok(string.find(kit, "Motion.isReduced", 1, true) ~= nil, "reads the UI's Motion toggle")
+	local fb = fs.readFile("src/Client/UI/FeedbackFx.luau")
+	t.ok(string.find(fb, "lowEffects() or fxGateRunning()", 1, true) ~= nil, "spray retired when FxGate runs")
+	t.ok(string.find(fb, 'Audio.play("gateFanfare"', 1, true) ~= nil, "the sound hook stays")
+end)
+
 ---------------------------------------------------------------- gate opening
 t.test("gate path: runs away from the player into the stage, markers step out in order", function()
 	local dx, dz = FxGateModel.pathDir(0, 2, 0, 0, 0, -10) -- player on the -z side

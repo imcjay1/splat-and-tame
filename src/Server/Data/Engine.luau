@@ -299,8 +299,9 @@ function Engine.create(deps: Deps)
 			paintStorm = ctx.paintStorm == true,
 			-- The Luck rebirth perk multiplies like any other source (the global cap still applies).
 			-- Pass 4: the tree's Luck and the Shiny set bonus add together, then multiply in.
+			-- pass 9: a server luck event (ctx.eventLuck) multiplies too; the global cap still applies.
 			-- Pass 9: friends in the server and the group perk multiply in as one (1 + sum) factor.
-			extra = (extra or 1) * (1 + perkBonus(s, "Luck")) * (1 + tree(s, "Luck") + E.setBonus(s).luck) * (1 + select(2, E.sourceBonus(s))),
+			extra = (extra or 1) * (ctx.eventLuck or 1) * (1 + perkBonus(s, "Luck")) * (1 + tree(s, "Luck") + E.setBonus(s).luck) * (1 + select(2, E.sourceBonus(s))),
 			pet = s.petBuffs.Luck,
 		}, Config.Economy)
 	end
@@ -385,7 +386,8 @@ function Engine.create(deps: Deps)
 		local d = s.data
 		d.stats.playSeconds += dt
 		s.sessionSeconds += dt
-		local income = E.incomePerSecond(s, ctx.now)
+		-- pass 9: a server Coin Rush multiplies the live pen income (ctx.eventCoins, DataService.setEventMultipliers)
+		local income = E.incomePerSecond(s, ctx.now) * (ctx.eventCoins or 1)
 		local gained = income * dt
 		if gained > 0 then
 			E.addCoins(s, ctx, gained, "PenIncome", true)
@@ -935,6 +937,7 @@ function Engine.create(deps: Deps)
 	local flooredWeights: (weights: { [string]: number }, minRank: number) -> { [string]: number }
 	local podValue: (stage: Dict, minRank: number, luck: number) -> number
 	local podOdds: (stage: Dict, minRank: number, luck: number) -> { Dict }?
+	local hatched: (s: Dict, result: Dict) -> Dict
 
 	function E.eggShopState(s: Dict, ctx: Dict): Dict
 		local shop = Config.Eggs.Shop
@@ -1128,6 +1131,51 @@ function Engine.create(deps: Deps)
 		return rollFromStage(s, ctx, stage, luckBonus, minRank, false, false)
 	end
 
+	-- Pass 9 egg hatch: every opened pod counts (the Faster option unlocks after 10) and a pet that reached the pen
+	-- wears NEW until the player looks at it (HatchSeen). The list keeps the newest PlayerData.HATCH_NEW_MAX.
+	hatched = function(s: Dict, result: Dict): Dict
+		local h = s.data.hatch
+		if type(h) ~= "table" then
+			return result
+		end
+		h.opened = (h.opened or 0) + 1
+		if not result.penFull and type(result.uid) == "string" then
+			table.insert(h.newUids, result.uid)
+			local max = PlayerData.HATCH_NEW_MAX or 60
+			while #h.newUids > max do
+				table.remove(h.newUids, 1)
+			end
+		end
+		touch(s, "hatch")
+		return result
+	end
+
+	-- HatchSeen (pass 9): "pet" = the player looked at a NEW pet; "intro" = a one-time hatch intro was shown.
+	E.HATCH_INTROS = { podOdds = true, autoOpen = true, nest = true } :: { [string]: boolean }
+	function E.hatchSeen(s: Dict, kind: string, id: string): ActionResult
+		local h = s.data.hatch
+		if type(h) ~= "table" or type(id) ~= "string" then
+			return fail("Invalid")
+		end
+		if kind == "pet" then
+			for i, u in h.newUids do
+				if u == id then
+					table.remove(h.newUids, i)
+					touch(s, "hatch")
+					return ok({})
+				end
+			end
+			return ok({})
+		elseif kind == "intro" and E.HATCH_INTROS[id] then
+			if h.intros[id] ~= true then
+				h.intros[id] = true
+				touch(s, "hatch")
+			end
+			return ok({})
+		end
+		return fail("Invalid")
+	end
+
 	function E.buyEgg(s: Dict, ctx: Dict, slotIndex: number): ActionResult
 		local state = E.eggShopState(s, ctx)
 		local slot = state.slots[slotIndex]
@@ -1148,7 +1196,7 @@ function Engine.create(deps: Deps)
 		local key = tostring(slot.slot)
 		s.data.eggShop.bought[key] = (s.data.eggShop.bought[key] or 0) + 1
 		emit(s, "EggBought", { eggId = slot.eggId, price = slot.price })
-		return ok(E.grantTame(s, ctx, input))
+		return ok(hatched(s, E.grantTame(s, ctx, input)))
 	end
 
 	-- Pass 9 multi-open (BuyEggs): up to `count` pods of the kind in `slotIndex` (Eggs.Hatch.maxPerBuy at most), each
@@ -1195,6 +1243,99 @@ function Engine.create(deps: Deps)
 			return fail(stopped or "Invalid")
 		end
 		return ok({ tames = tames, stopped = stopped })
+	end
+
+	------------------------------------------------------------------ Paint Nest (pass 9, R9)
+	-- A pod bought at the pod shop can be nested instead of opened: Quick, Nap or Overnight (Retention.nest.tiers).
+	-- The pod's roll inputs are saved with it; CollectNest rolls it then, with the tier's luck multiplied in (the
+	-- global luck cap still applies, Logic/Luck) and the tier's rarity floor. Nothing can be paid to skip the wait.
+	local function nestTier(tierId: string): Dict?
+		local nest = Retention and Retention.nest
+		for _, t in (if nest then nest.tiers else nil) or {} do
+			if t.id == tierId then
+				return t
+			end
+		end
+		return nil
+	end
+
+	-- Slots open by progress: slotStages[i] is the Stage.order that opens slot i.
+	function E.nestSlots(s: Dict): number
+		local nest = Retention and Retention.nest
+		local n = 0
+		for _, order in (if nest then nest.slotStages else nil) or {} do
+			if s.data.highestStage >= order then
+				n += 1
+			end
+		end
+		return n
+	end
+
+	function E.nestPod(s: Dict, ctx: Dict, shopSlot: number, tierId: string): ActionResult
+		local tier = nestTier(tierId)
+		if tier == nil or type(s.data.nest) ~= "table" then
+			return fail("Invalid")
+		end
+		local state = E.eggShopState(s, ctx)
+		local slot = state.slots[shopSlot]
+		if not slot or shopSlot ~= math.floor(shopSlot) then
+			return fail("Invalid")
+		end
+		local free: string? = nil
+		for i = 1, E.nestSlots(s) do
+			if s.data.nest.slots[tostring(i)] == nil then
+				free = tostring(i)
+				break
+			end
+		end
+		if free == nil then
+			return fail("NoSlot")
+		end
+		if slot.stock <= 0 then
+			return fail("OutOfStock")
+		end
+		if s.data.coins < slot.price then
+			return fail("NotEnoughCoins")
+		end
+		spend(s, slot.price, "Egg")
+		local key = tostring(slot.slot)
+		s.data.eggShop.bought[key] = (s.data.eggShop.bought[key] or 0) + 1
+		s.data.nest.slots[free] = {
+			eggId = slot.eggId, poolIsland = slot.poolIsland, stageOrder = slot.stageOrder or 1, luckBonus = slot.luckBonus or 1,
+			minRarity = slot.minRarity, tierId = tier.id, startedAt = ctx.now,
+		}
+		touch(s, "nest")
+		emit(s, "EggBought", { eggId = slot.eggId, price = slot.price })
+		return ok({ slot = tonumber(free), readyAt = ctx.now + tier.minutes * 60, tierId = tier.id })
+	end
+
+	function E.collectNest(s: Dict, ctx: Dict, nestSlot: number): ActionResult
+		local key = tostring(nestSlot)
+		local pod = if type(s.data.nest) == "table" then s.data.nest.slots[key] else nil
+		if pod == nil then
+			return fail("Invalid")
+		end
+		local tier = nestTier(pod.tierId)
+		if tier == nil then
+			return fail("Invalid")
+		end
+		if ctx.now < pod.startedAt + tier.minutes * 60 then
+			return fail("NotReady")
+		end
+		-- the tier's floor and the pod's own (the rare slot's), whichever is higher
+		local floor = pod.minRarity
+		if tier.minRarity ~= nil and (floor == nil or Config.RarityById[tier.minRarity].rank > Config.RarityById[floor].rank) then
+			floor = tier.minRarity
+		end
+		local input = rollEgg(s, ctx, pod.poolIsland, pod.luckBonus * tier.luck, floor, pod.stageOrder)
+		if not input then
+			return fail("Invalid")
+		end
+		s.data.nest.slots[key] = nil
+		touch(s, "nest")
+		local result = hatched(s, E.grantTame(s, ctx, input))
+		result.nestTier = tier.id
+		return ok(result)
 	end
 
 	-- Altar eggs and first-entry pods: the stage's own list, with its spotlight and late-stage variant bonus.
@@ -1254,7 +1395,7 @@ function Engine.create(deps: Deps)
 		spend(s, price, "StageEgg")
 		s.data.eggShop.bought[key] = bought + 1
 		emit(s, "EggBought", { eggId = eggId, price = price })
-		return ok(E.grantTame(s, ctx, input))
+		return ok(hatched(s, E.grantTame(s, ctx, input)))
 	end
 
 	-- Every equipped pet banks `amount` XP (no per-call cap: rewards are Config numbers, not hand-overs).

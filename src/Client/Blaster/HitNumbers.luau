@@ -11,6 +11,7 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Combat = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("Config"):WaitForChild("Combat")) :: any
 local FeelMath = require(script.Parent.FeelMath)
 local FxSettings = require(script.Parent.FxSettings)
+local JuiceMath = require(script.Parent.JuiceMath)
 
 local HitNumbers = {}
 
@@ -78,8 +79,9 @@ local function make(): Item
 	return { gui = gui, label = label, att = att, t0 = 0, base = Vector3.zero, crit = false, size = 28, life = 0.7 }
 end
 
+-- Pass 9: phones keep fewer numbers alive (maxNumbersPhone); low effects halves either cap.
 local function cap(): number
-	return if FxSettings.low() then math.max(3, math.floor(FB.maxNumbers / 2)) else FB.maxNumbers
+	return JuiceMath.numberCap(FxSettings.form(), FxSettings.low(), FB)
 end
 
 local function acquire(): Item
