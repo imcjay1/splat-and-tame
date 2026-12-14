@@ -89,6 +89,9 @@ Analytics.Custom = {
 	PenFull = { value = "minutesPlayed", fields = { "capacity" }, clientReported = false },
 	StageUnlocked = { value = "stageOrder", fields = { "stageId", "minutesPlayed" }, clientReported = false,
 		notes = "Every stage unlock. minutesPlayed = stats.playSeconds / 60, rounded to 0.1, compared with Stage.reachMinutes to re-tune pacing." },
+	-- Pass 9 audio
+	VolumeChanged = { value = "level", fields = { "group" }, clientReported = true,
+		notes = "Pass 9. A Settings volume step: value = the new level (0, 0.25 .. 1), group = Music | SFX | UI | Ambient. Shows which sounds players turn down." },
 	-- pass 9 session retention (Retention)
 	GiftClaimed = { value = "sessionMinutes", fields = { "giftId", "rewardKind" }, clientReported = false,
 		notes = "A playtime gift paid itself when it came due (one per gift). value = minutes into the session." },

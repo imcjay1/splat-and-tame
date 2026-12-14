@@ -248,6 +248,14 @@ local Remotes: { [string]: RemoteSpec } = {
 		owner = "Economy",
 		notes = "Keys: lowEffects, music, sfx, skipCinematics, reducedMotion, uiSmall, uiLarge (pass 9, additive: the UI size option; both off is Normal and the server never leaves both on), alwaysSprint, autoRun (v4, 14 Dec movement: the sprint toggle, and whether the player uses auto-run, which highlights its tile; a join never starts a run). The value must be a boolean (Net checks it); unknown keys are ignored.",
 	},
+	SetVolume = {
+		kind = "Event",
+		dir = "C2S",
+		args = { { name = "key", type = "string" }, { name = "value", type = "number" } },
+		limit = { perSecond = 4, burst = 8 },
+		owner = "Economy",
+		notes = "Pass 9 audio (PlayerData pass 9, additive). Keys: volMusic, volSfx, volUi, volAmbient. value 0..1, snapped to quarters (PlayerData.cleanVolume); unknown keys are ignored. The client applies it locally at once (ClientState.setLocal) and SoundService sets the group volume.",
+	},
 	TutorialStep = {
 		kind = "Event",
 		dir = "C2S",
