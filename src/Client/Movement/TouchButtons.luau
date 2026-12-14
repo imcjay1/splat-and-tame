@@ -164,6 +164,27 @@ function TouchButtons.setHighlight(key: string, lit: boolean)
 	end
 end
 
+-- QA ui8 (phone coverage 16.7 %): AUTO only appears once the player has walked for a few seconds this session (or
+-- already uses auto-run: the remembered, highlighted state). A new player at spawn sees SPRINT alone.
+local AUTO_AFTER = 5
+local walked = 0
+local autoPopped = false
+local lastTick = os.clock()
+local function autoAvailable(): boolean
+	local now = os.clock()
+	local dt = math.min(now - lastTick, 1)
+	lastTick = now
+	local b = buttons.autoRun
+	if walked < AUTO_AFTER then
+		local ch = player.Character
+		local hum = ch and ch:FindFirstChildOfClass("Humanoid")
+		if hum and hum.MoveDirection.Magnitude > 0.1 then
+			walked += dt
+		end
+	end
+	return walked >= AUTO_AFTER or (b ~= nil and (b.lit or b.on))
+end
+
 -- Called a few times a second: place above the jump keep-out, or hide.
 function TouchButtons.update(allowed: boolean)
 	if not gui then
@@ -191,15 +212,19 @@ function TouchButtons.update(allowed: boolean)
 	-- the live jump button in this gui's design px (on tablets it reaches above the 180 pt keep-out)
 	local jp, js, rp = jump.AbsolutePosition, jump.AbsoluteSize, root.AbsolutePosition
 	local jumpRect = { x = (jp.X - rp.X) / info.scale, y = (jp.Y - rp.Y) / info.scale, w = js.X / info.scale, h = js.Y / info.scale }
-	local placed = MovementLayout.place(info, Layout.keepOuts(info, true)[2], MovementLayout.avoidFrom(hud), {
-		tilePt = tb.tilePt, minPt = tb.minPt, jumpGapPt = tb.jumpGapPt, tileGapPt = S.tileGap, hudGapPt = S.hudGap[info.form] or 12, bleed = S.hudBleed,
-	}, jumpRect)
+	local placed = MovementLayout.place(info, Layout.keepOuts(info, true)[2], MovementLayout.avoidFrom(hud), MovementLayout.tokensFor(info, tb, S), jumpRect)
+	local autoOn = autoAvailable()
 	for key, r in { sprint = placed.sprint, autoRun = placed.autoRun } :: { [string]: MovementLayout.Rect } do
 		local b = buttons[key]
 		local resized = math.abs(b.frame.Size.X.Offset - r.w) > 0.5
 		b.frame.Position = UDim2.fromOffset(r.x, r.y)
 		b.frame.Size = UDim2.fromOffset(r.w, r.h)
-		b.frame.Visible = true
+		local want = key ~= "autoRun" or autoOn
+		if want and key == "autoRun" and not autoPopped then
+			autoPopped = true -- its first appearance pops in; later shows are plain
+			Motion.popIn(b.frame)
+		end
+		b.frame.Visible = want
 		if resized then
 			draw(b)
 		end

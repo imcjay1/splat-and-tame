@@ -63,7 +63,37 @@ local function onTap(hud: any): { [string]: any }
 	return { gateDetail = hud.gateChip, fan = hud.utility, players = hud.players, toasts = hud.toasts, tip = hud.tip, objectiveTab = hud.goalTab }
 end
 
-local function check(name: string, w: number, h: number, centreChecks: boolean)
+-- QA ui8 (16.7 % at spawn, centre 4.6 %): coverage counts everything drawn in each state a player meets, the touch
+-- movement tiles (tests/lib/movetiles, as TouchButtons places them) and the coach tip pill included:
+--   spawn    the objective open, SPRINT (AUTO waits until the player has walked 5 s)
+--   tip      the coach tip in its lane; the objective and the XP bar step aside (Hud.setTipShowing)
+--   play     the objective folded to its tab, SPRINT and AUTO
+--   newGoal  a new objective opens the pill again for a few seconds, SPRINT and AUTO
+-- The share is of the view: the frame itself at the brief's sizes, and for the real frames under the top bar the
+-- game viewport (frame plus the 58 pt top bar row), the measure QA uses.
+local function coverage(info: any, hud: any, viewArea: number): { [string]: number }
+	local p = MoveTiles.place(info, hud)
+	local rail = {}
+	for i = 1, hud.sideCols * hud.sideRows do
+		local c, rr = L.gridCell(i, hud.sideCols)
+		table.insert(rail, { x = hud.rail.x + c * (hud.sideSize + hud.sideGap), y = hud.rail.y + rr * (hud.sideSize + hud.sideGapV), w = hud.sideSize, h = hud.sideSize })
+	end
+	local function share(extra: { any }): number
+		local list = table.clone(rail)
+		for _, r in extra do
+			table.insert(list, r)
+		end
+		return unionArea(list) / viewArea
+	end
+	return {
+		spawn = share({ hud.coins, hud.goal, hud.stage, hud.more, hud.xp, p.sprint }),
+		tip = share({ hud.coins, hud.stage, hud.more, hud.tip, p.sprint }),
+		play = share({ hud.coins, hud.goalTab, hud.stage, hud.more, hud.xp, p.sprint, p.autoRun }),
+		newGoal = share({ hud.coins, hud.goal, hud.stage, hud.more, hud.xp, p.sprint, p.autoRun }),
+	}
+end
+
+local function check(name: string, w: number, h: number, centreChecks: boolean, underTopBar: boolean?)
 	local info = L.compute(w, h, true, nil)
 	t.ok(info.compact == true, name .. ": compact")
 	local hud = L.hud(info, 6, OPTS)
@@ -71,19 +101,21 @@ local function check(name: string, w: number, h: number, centreChecks: boolean)
 	local z = L.phoneZones(info)
 	local W, H = info.viewW, info.viewH
 
-	-- coverage: what is drawn, so the rail counts tile by tile (the 8 pt gaps between tiles show the map, owner 15 Dec)
-	local list = {}
-	for n, r in standing(hud) do
-		if n ~= "rail" then
-			table.insert(list, r)
-		end
+	local s0 = info.scale
+	local viewArea = if underTopBar then W * (H + MoveTiles.TOP / s0) else W * H
+	local cov = coverage(info, hud, viewArea)
+	for state, share in cov do
+		t.ok(share <= 0.15 + 1e-9, string.format("%s: %s covers %.1f %% of the view", name, state, share * 100))
 	end
-	for i = 1, hud.sideCols * hud.sideRows do
-		local c, rr = L.gridCell(i, hud.sideCols)
-		table.insert(list, { x = hud.rail.x + c * (hud.sideSize + hud.sideGap), y = hud.rail.y + rr * (hud.sideSize + hud.sideGapV), w = hud.sideSize, h = hud.sideSize })
+	local share = cov.spawn
+	-- the movement tiles and the tip pill keep out of the centre box too
+	local p = MoveTiles.place(info, hud)
+	for n, r in { sprint = p.sprint, autoRun = p.autoRun, tip = hud.tip } :: any do
+		t.ok(not L.overlaps(r, z.centre), name .. ": " .. n .. " in the centre box")
+		t.ok(not L.overlaps(r, z.stick), name .. ": " .. n .. " in the thumbstick zone")
 	end
-	local share = unionArea(list) / (W * H)
-	t.ok(share <= 0.15 + 1e-9, string.format("%s: standing HUD covers %.1f %% of the view", name, share * 100))
+	t.ok(not L.overlaps(hud.tip, z.jump), name .. ": the tip in the jump and fire zone")
+	t.ok(hud.tip.h * s0 >= 32 - 1e-6, name .. ": the tip lane holds a line")
 
 	local all: { [string]: any } = {}
 	for n, r in standing(hud) do
@@ -98,9 +130,9 @@ local function check(name: string, w: number, h: number, centreChecks: boolean)
 		-- touch zones
 		t.ok(not L.overlaps(r, z.stick), name .. ": " .. n .. " in the thumbstick zone")
 		t.ok(not L.overlaps(r, z.jump), name .. ": " .. n .. " in the jump and fire zone")
-		-- centre box: the XP bar may (and the crosshair, which is not HUD)
-		-- the toast and tip lane (transient notices) sits under the top row by the ui8 plan (HUD phone 3)
-		if n ~= "xp" and n ~= "toasts" and n ~= "tip" and centreChecks then
+		-- centre box: the XP bar may (and the crosshair, which is not HUD); the toast lane (transient notices) sits
+		-- under the top row by the ui8 plan (HUD phone 3); the tip lane is under the centre box (QA ui8)
+		if n ~= "xp" and n ~= "toasts" and centreChecks then
 			t.ok(not L.overlaps(r, z.centre), name .. ": " .. n .. " in the centre box")
 		end
 	end
@@ -164,7 +196,7 @@ for _, v in BRIEF do
 end
 for _, v in FRAMES do
 	t.test("compact phone HUD in the real frame " .. v[1], function()
-		check(v[1], v[2], v[3], true)
+		check(v[1], v[2], v[3], true, true)
 	end)
 end
 
@@ -240,6 +272,20 @@ end)
 t.test("movement tiles clear Roblox's jump button and the fire button on phone screens", function()
 	for _, v in BRIEF do
 		MoveTiles.checkScreen(t, v[1], v[2], v[3])
+	end
+end)
+
+t.test("QA ui8: the coach tip never enters the centre box on tablet and PC either (the centre is a coach keep-out)", function()
+	local PaintLayout = require("../src/Client/Onboarding/PaintLayout")
+	local Theme7 = require("../src/Client/UI/Theme7")
+	for _, v in { { 1180, 820, true }, { 1024, 768, true }, { 1280, 720, false }, { 1199, 597, false }, { 1920, 1080, false } } do
+		local info = L.compute(v[1], v[2], v[3], nil)
+		local hud = L.hud(info, 6, OPTS)
+		local view = { w = info.viewW, h = info.viewH, form = info.form, touch = v[3], topClear = L.TOP_CLEAR, xpTop = hud.xp.y }
+		for _, want in { 200, 420, 560 } do
+			local r = PaintLayout.tip(view, want, 52, Theme7.keepOut, info.scale, { hud.centre, hud.xp })
+			t.ok(not L.overlaps(r, hud.centre), string.format("%dx%d: a %d px tip in the centre box", v[1], v[2], want))
+		end
 	end
 end)
 

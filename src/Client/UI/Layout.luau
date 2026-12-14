@@ -312,8 +312,9 @@ Layout.COMPACT = {
 	stageW = 148, -- the stage pill (touch tall): room for a ten-letter name at 14 pt (ui8 HUD phone 2)
 	gateW = 230, gateH = 28, -- the gate detail under the stage pill
 	toastW = 300, toastFrac = 0.4,
+	tipW = 300, tipH = 40, -- the coach tip lane (bottom band, under the centre box)
 	-- the XP widget drawn at 32/44 of its size: the level badge 32 pt (ui8 HUD phone 5); its small label is hidden
-	xpW = 150, xpH = 32, xpDrawn = 32 / 44,
+	xpW = 120, xpH = 32, xpDrawn = 32 / 44, -- 120: QA ui8 coverage (the badge carries the number)
 	railCols = 2, fanCols = 3,
 }
 
@@ -404,7 +405,15 @@ function Layout.hudCompact(info: Info, buttonCount: number, opts: { quest: boole
 	local half = math.min(W / 2 - (side.x + side.w + ghg), (utility.x - ghg) - W / 2)
 	local tw = math.max(T, math.min(W * 0.62, p(K.toastW), 2 * half))
 	local toasts = { x = (W - tw) / 2, y = laneY, w = tw, h = T }
-	local tip = { x = toasts.x, y = toasts.y, w = toasts.w, h = toasts.h }
+	-- QA ui8 (phone coverage, centre 4.6 %): the coach's tip pill rose into the centre box. On a compact phone it has
+	-- its own lane: the bottom band under the centre box, between the thumbstick and the jump zones, where the XP bar
+	-- is. While the tip shows, the XP bar and the objective pill step aside (Hud.setTipShowing), so the tip costs no
+	-- extra coverage and the centre stays clear.
+	local cBottom = zones.centre.y + zones.centre.h
+	local tipY = math.max(cBottom, H - m.bottom - p(K.tipH))
+	local tipHalf = math.min(W / 2 - (zones.stick.x + zones.stick.w) - gp, zones.jump.x - gp - W / 2)
+	local tipW = math.max(T, math.min(2 * tipHalf, p(K.tipW)))
+	local tip = { x = (W - tipW) / 2, y = tipY, w = tipW, h = H - m.bottom - tipY }
 
 	local fireZone: Rect = { x = W * 0.62, y = H * 0.50, w = W * 0.38, h = H * 0.50 }
 	local freeL, freeR = side.x + side.w + 8, fireZone.x - 8
