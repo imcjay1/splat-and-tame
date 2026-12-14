@@ -51,6 +51,23 @@ do
 	end
 end
 
+-- Pass 9 audio: the volume rows' model and layout, and the step rule (src/Client/Audio), optional the same way.
+local VolumeRows: any = nil
+local SoundLogic: any = nil
+do
+	local client = script.Parent.Parent.Parent
+	local au = client:FindFirstChild("Audio")
+	local vr = au and au:FindFirstChild("VolumeRows")
+	local sl = au and au:FindFirstChild("SoundLogic")
+	if vr and sl then
+		local ok1, m1 = pcall(require, vr)
+		local ok2, m2 = pcall(require, sl)
+		if ok1 and ok2 then
+			VolumeRows, SoundLogic = m1, m2
+		end
+	end
+end
+
 -- ui7 3D icons (Icons7.setting in the manifest).
 local ICONS = { lowEffects = "lightning", reducedMotion = "clock", music = "music", sfx = "sound", skipCinematics = "skip" }
 local LABELS: { [string]: string } = {
@@ -175,7 +192,7 @@ return {
 			local on = def.on
 			local function changed(now: boolean)
 				on = now
-				api.audio.play("uiClick", 0.6)
+				api.audio.play("uiToggle", 0.6) -- pass 9: switches have their own click
 				def.apply(on)
 			end
 			local tog = Ui.toggle(card, { on = on, onChange = changed })
@@ -188,6 +205,62 @@ return {
 				tog.set(not on, true)
 				changed(not on)
 			end)
+		end
+		-- Pass 9 audio: one full-width tile per mix group (Music, Effects, Menu sounds, World sounds) with a stepper:
+		-- "-", a four-block meter, "+". Saved with SetVolume (PlayerData pass 9, additive); the switches above stay the mutes.
+		local soundsCfg = api.config.Sounds
+		if VolumeRows and SoundLogic and soundsCfg then
+			local vrows = VolumeRows.rows(api.state().settings, soundsCfg)
+			local vrects, vH = Kit7.settingsGrid(api.contentW - 8, #vrows, "phone") -- one column: the stepper needs the width
+			local vgrid = Kit.row(content, vH + T.edge.card + 2, 2)
+			vgrid.Name = "Volumes"
+			for i, vr in vrows do
+				local r = vrects[i]
+				local faceH = r.h - T.edge.card
+				local holder, card = Ui.surface({
+					Name = "Volume_" .. vr.group, Position = UDim2.fromOffset(r.x + 2, r.y), Size = UDim2.fromOffset(r.w, faceH),
+					fill = "card", radius = T.radius.card, elevation = 2, edge = T.edge.card, stroke = T.outline.normal, gloss = false, ZIndex = 3,
+				}, vgrid)
+				table.insert(items, holder)
+				local L = VolumeRows.layout(r.w, faceH, api.minTouch)
+				if not L.compact then
+					local _, tile = Ui.surface({ Name = "IconTile", Position = UDim2.fromOffset(L.icon.x, L.icon.y), Size = UDim2.fromOffset(L.icon.w, L.icon.h), fill = "well", radius = T.radius.button, elevation = 0, stroke = T.outline.thin, ZIndex = 4 }, card)
+					local ic = Ui.icon(vr.icon, 32, nil, tile)
+					ic.AnchorPoint = Vector2.new(0.5, 0.5)
+					ic.Position = UDim2.fromScale(0.5, 0.5)
+					ic.ZIndex = 5
+				end
+				Blocks7.text(card, { text = (Copy.panels :: any)[vr.copy] or vr.group, token = "heading", form = api.form, colour = INK, align = Enum.TextXAlignment.Left,
+					Size = UDim2.fromOffset(L.label.w, L.label.h), Position = UDim2.fromOffset(L.label.x, L.label.y), ZIndex = 5, fit = true })
+				-- the meter: lit blocks are the level, unlit blocks stay as outlines, so it never relies on colour alone
+				local _, well = Ui.surface({ Name = "Meter", Position = UDim2.fromOffset(L.meter.x, L.meter.y), Size = UDim2.fromOffset(L.meter.w, L.meter.h), fill = "well", radius = 8, elevation = 0, stroke = T.outline.normal, ZIndex = 4 }, card)
+				for si, sr in L.segments do
+					local lit = si <= vr.filled
+					local block = Ui.make("Frame", { Name = "Block" .. si, Position = UDim2.fromOffset(sr.x, sr.y), Size = UDim2.fromOffset(sr.w, sr.h),
+						BackgroundColor3 = Ui.rgb(if lit then T.accent.green.base else T.colours.paperWell), BackgroundTransparency = 0, BorderSizePixel = 0, ZIndex = 5 }, well)
+					Ui.make("UICorner", { CornerRadius = UDim.new(0, 4) }, block)
+					Ui.make("UIStroke", { Color = Ui.rgb(INK), Thickness = if lit then 0 else 1, Transparency = if lit then 1 else 0.5 }, block)
+				end
+				local function step(dir: number)
+					local nextLevel = SoundLogic.stepVolume(soundsCfg.volumeSteps, vr.level, dir)
+					if nextLevel == vr.level then
+						api.audio.play("denied", 0.5)
+						return
+					end
+					api.net.send("SetVolume", vr.key, nextLevel)
+					api.net.send("ClientEvent", "VolumeChanged", string.format("%.2f|%s", nextLevel, vr.group))
+					api.clientState.setLocal("settings." .. vr.key, nextLevel)
+					api.audio.applySettings(api.state().settings)
+				end
+				local minus = Kit.action(card, api, Copy.panels.volumeDown, true, function()
+					step(-1)
+				end, { variant = "neutral", width = L.minus.w, height = L.minus.h, size = Kit.type("heading"), Position = UDim2.fromOffset(L.minus.x, L.minus.y) })
+				minus.ZIndex = 8
+				local plus = Kit.action(card, api, Copy.panels.volumeUp, true, function()
+					step(1)
+				end, { variant = "neutral", width = L.plus.w, height = L.plus.h, size = Kit.type("heading"), Position = UDim2.fromOffset(L.plus.x, L.plus.y) })
+				plus.ZIndex = 8
+			end
 		end
 		-- pass 4: "Skip tutorial" while the onboarding flow runs (ends it on the server; grants and unlocks nothing)
 		if OnboardingState and OnboardingState.isActive() then

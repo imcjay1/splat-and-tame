@@ -1,7 +1,6 @@
 --!strict
--- Plays blaster and creature sounds. Ids come from UI.Sounds.ids (an empty or missing id is skipped),
--- sounds go through the shared SoundService group "SplatSfx" so the sfx setting applies, each key is limited
--- to 8 plays a second and to its profile's concurrent instances, with pitch and volume variation from the profile.
+-- Plays blaster and creature sounds. Pass 9: a thin wrapper over Client/Audio/SoundService (ids, groups, variation,
+-- cooldowns and caps from Shared/Config/Sounds). Without that module it falls back to plain playback in "SplatSfx".
 
 local SoundService = game:GetService("SoundService")
 local Debris = game:GetService("Debris")
@@ -16,36 +15,35 @@ local limiter = SfxLogic.newLimiter()
 local rng = Random.new()
 local sounds: any = nil
 local sfxGroup: SoundGroup? = nil
-local mix: any = nil -- UI.AudioMix, pure variation maths
-local soundLimit: any = nil -- UI.SoundLimit, concurrent-instance cap
-local audio: any = nil -- UI.Audio, the one looping implementation
-local active: any = nil
-local combo: any = nil
+local svcModule: any = nil
+local svcTried = false
 
--- The UI modules own the sound data and rules; they are found by path (Blaster never edits them) and a missing
--- one just means plain playback.
-local function uiModule(name: string): any
-	local ui = script.Parent.Parent:FindFirstChild("UI")
-	local mod = ui and ui:FindFirstChild(name)
-	if mod and mod:IsA("ModuleScript") then
-		local ok, m = pcall(require, mod)
-		if ok then
-			return m
+-- Client/Audio/SoundService (pass 9) plays everything; found by path so Blaster never edits it. The plain
+-- playback below is only a safety net for a place without it.
+local function soundService(): any
+	if not svcTried then
+		svcTried = true
+		local folder = script.Parent.Parent:FindFirstChild("Audio")
+		local mod = folder and folder:FindFirstChild("SoundService")
+		if mod and mod:IsA("ModuleScript") then
+			local ok, m = pcall(require, mod)
+			if ok then
+				svcModule = m
+			end
 		end
 	end
-	return nil
+	return svcModule
 end
 
 local function idFor(key: string): string?
 	if not sounds then
-		sounds = uiModule("Sounds")
-		mix = uiModule("AudioMix")
-		soundLimit = uiModule("SoundLimit")
-		if mix then
-			combo = mix.newCombo()
-		end
-		if soundLimit then
-			active = soundLimit.newActive()
+		local ui = script.Parent.Parent:FindFirstChild("UI")
+		local mod = ui and ui:FindFirstChild("Sounds")
+		if mod and mod:IsA("ModuleScript") then
+			local ok, m = pcall(require, mod)
+			if ok then
+				sounds = m
+			end
 		end
 	end
 	local ids = sounds and sounds.ids
@@ -70,45 +68,27 @@ local function group(): SoundGroup
 	return sfxGroup :: SoundGroup
 end
 
--- position nil = plain (not positional). pitchVariation is the fallback jitter for keys with no profile in
--- UI.Sounds.profiles; a profile (jitter, combo climb, trim, instance cap) takes over when there is one.
+-- position nil = plain (not positional). pitchVariation is the fallback jitter for keys with no variation of their
+-- own in Config.Sounds; the key's config (variation, combo climb, trim, cooldown, cap) takes over when it has one.
 -- pitchMul (pass 4) multiplies the final pitch, so one asset can voice two distinct cues (hit vs crit).
+-- Pass 9: plays through Client/Audio/SoundService (shared pool and limits, the SFX group and its volume).
 function Sfx.play(key: string, position: Vector3?, volume: number?, pitchVariation: number?, pitchMul: number?)
+	local svc = soundService()
+	if svc then
+		svc.play(key, { position = position, volume = volume or 0.7, pitchVar = pitchVariation, pitch = pitchMul })
+		return
+	end
 	local id = idFor(key)
 	local now = os.clock()
 	if not id or not SfxLogic.allow(limiter, key, now, PER_SECOND) then
 		return
 	end
-	local profile = sounds and sounds.profiles and sounds.profiles[key]
-	if profile and active and not soundLimit.acquire(active, key, now, profile.maxActive or PER_SECOND) then
-		return
-	end
-	local speed, volMul = 1, 1
-	if profile and mix then
-		local step = 0
-		if profile.comboStep then
-			step = mix.comboStep(combo, key, now, profile.comboWindow or 0.5)
-		end
-		speed, volMul = mix.resolve(profile, rng:NextNumber(), rng:NextNumber(), step)
-	elseif pitchVariation and pitchVariation > 0 then
-		speed = SfxLogic.pitch(rng:NextNumber(), pitchVariation) -- speed change is the pitch change
-	end
+	local speed = if pitchVariation and pitchVariation > 0 then SfxLogic.pitch(rng:NextNumber(), pitchVariation) else 1
 	local s = Instance.new("Sound")
 	s.SoundId = id
-	s.Volume = (volume or 0.7) * volMul * (if profile and profile.trim then profile.trim else 1)
+	s.Volume = volume or 0.7
 	s.SoundGroup = group()
 	s.PlaybackSpeed = speed * (if pitchMul and pitchMul > 0 then pitchMul else 1)
-	if profile and active then
-		local released = false
-		local function release()
-			if not released then
-				released = true
-				soundLimit.release(active, key)
-			end
-		end
-		s.Ended:Once(release)
-		s.Destroying:Once(release)
-	end
 	if position then
 		local anchor = Instance.new("Part")
 		anchor.Name = "SfxEmitter"
@@ -135,9 +115,9 @@ end
 -- Looping bed (rain, flock sparkle) with fades; the same handle as UI.Audio.loop: stop(fadeTime?),
 -- setVolume(volume, fadeTime?), isPlaying(). Never nil; a missing asset gives a handle that does nothing.
 function Sfx.loop(key: string, volume: number?, fadeIn: number?): any
-	audio = audio or uiModule("Audio")
-	if audio then
-		return audio.loop(key, volume, fadeIn)
+	local svc = soundService()
+	if svc then
+		return svc.loop(key, volume, fadeIn)
 	end
 	return { stop = function() end, setVolume = function() end, isPlaying = function() return false end }
 end

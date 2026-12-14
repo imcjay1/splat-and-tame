@@ -4,7 +4,7 @@
 -- phone caps and aim profile, and the feel sound keys.
 local t = require("./lib/t")
 local Combat = require("../src/Shared/Config/Combat")
-local Sounds = require("../src/Client/UI/Sounds")
+local Sounds = require("./lib/sounds") -- pass 9 audio: UI.Sounds is built from Config.Sounds (needs Roblox); this is the same table
 local J = require("../src/Client/Blaster/JuiceMath")
 local L = require("../src/Client/UI/Layout")
 local ML = require("../src/Client/Movement/MovementLayout")

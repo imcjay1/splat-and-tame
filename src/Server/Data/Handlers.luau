@@ -312,6 +312,12 @@ function Handlers.start()
 			E.setSetting(s, key, value)
 		end)
 	end)
+
+	Net.onEvent("SetVolume", function(player: Player, key: string, value: number)
+		DataService.act(player, function(s)
+			E.setVolume(s, key, value)
+		end)
+	end)
 end
 
 return Handlers

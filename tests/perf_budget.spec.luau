@@ -144,7 +144,7 @@ local REGISTRY: { [string]: { n: number, why: string } } = {
 	["Onboarding/GuidePath.luau"] = { n = 1, why = "onboarding route line" },
 	["Pen/PenController.luau"] = { n = 1, why = "pen life, 8 full-rate creatures, 10 Hz for the rest, 120-stud gate" },
 	["Pets/PetController.luau"] = { n = 1, why = "pet follow, render cap 12/20/32" },
-	["UI/Audio.luau"] = { n = 1, why = "music duck and sound loops" },
+	["Audio/SoundService.luau"] = { n = 1, why = "music duck and sound loops (pass 9: moved from UI/Audio)" },
 	["UI/Banners.luau"] = { n = 1, why = "banner queue" },
 	["UI/ChestHint.luau"] = { n = 1, why = "chest arrow bob, checks at CHECK_EVERY" },
 	["UI/Cinematics.luau"] = { n = 3, why = "aim snapshot at 10 Hz; render binds are transient (a cinematic)" },
