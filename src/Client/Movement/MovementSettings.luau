@@ -6,6 +6,8 @@
 --   autoRun       the auto-run state, for the touch tile and the Settings row (the controller owns the state machine
 --                 and follows a change made here)
 
+local UserInputService = game:GetService("UserInputService")
+
 local MovementCopy = require(script.Parent.MovementCopy)
 
 local MovementSettings = {}
@@ -35,7 +37,7 @@ end
 function MovementSettings.rows(): { { key: string, label: string, icon: string } }
 	return {
 		{ key = "sprintToggle", label = MovementCopy.alwaysSprint, icon = "lightning" },
-		{ key = "autoRun", label = MovementCopy.autoRunSetting, icon = "stat_speed" },
+		{ key = "autoRun", label = if UserInputService.KeyboardEnabled then MovementCopy.autoRunSettingKey else MovementCopy.autoRunSetting, icon = "stat_speed" },
 	}
 end
 

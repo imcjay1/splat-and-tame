@@ -10,6 +10,7 @@ local ClientState = require(script.Parent.ClientState)
 local Copy = require(script.Parent.Copy)
 local Format = require(script.Parent.Format)
 local Cursor = require(script.Parent.Cursor)
+local Kit7 = require(script.Parent.Kit7)
 local Motion = require(script.Parent.Motion)
 local Theme = require(script.Parent.Theme)
 local Theme7 = require(script.Parent.Theme7)
@@ -23,7 +24,7 @@ local Deps = require(script.Parent.Deps)
 local Toasts = {}
 
 -- ui7 3D icons per tone (Icons7.toast in the manifest): tick, cross, the blue info badge, the warning triangle.
-local ICON_GLYPH: { [string]: string } = { good = "check", bad = "close", info = "info", warn = "warning" }
+local ICON_GLYPH: { [string]: string } = { good = "check", bad = "close", info = "info", warn = "warning", flock = "flock" }
 
 local queue = ToastQueue.new(Theme7.flow.toastRows, Theme7.flow.toastSeconds)
 local gui: ScreenGui
@@ -36,6 +37,7 @@ local pause = ToastQueue.newPause()
 local pausedAt = 0
 local held: { ToastQueue.Held } = {}
 local throttle = NoticeThrottle.new()
+local lastModalAt = 0 -- os.clock() when a panel or centre card was last up (NoticeThrottle.settled)
 local panelOpen = false -- a panel is open: one compact row, and only critical toasts; the rest wait in `panelHeld`
 local panelHeld: { ToastQueue.Held } = {}
 -- Pass 7: one toast row (Theme7.flow.toastRows). A different toast waits here for the row instead of pushing the
@@ -105,11 +107,33 @@ end
 -- Creature id for a toast that is about one creature (a tame); the icon is drawn on the left of the row.
 local iconFor: { [number]: string } = {}
 
+-- Sizes a row to its text (ToastQueue.pillWidth): the pill is as wide as the icon, the words and the count pill
+-- need, inside the room the layout gives the stack. The label keeps shrinking as the last resort, so nothing is
+-- ever clipped.
+local function fitRow(v: View, item: ToastQueue.Item)
+	local rowH = item.h
+	local textX = rowH + 6
+	local size = v.label:GetAttribute("DesignSize")
+	local px: number = if type(size) == "number" then size else Theme7.type(if (item.style and item.style.compact) then "body" else "bodyL", Ui.form(), 1)
+	local ok, bounds = pcall(function()
+		return game:GetService("TextService"):GetTextSize(item.text, px, Enum.Font.GothamBold, Vector2.new(4000, 200))
+	end)
+	local textW = if ok and bounds and bounds.X > 0 then bounds.X * 1.06 + 4 else #item.text * px * 0.58 + 4
+	local room = container.AbsoluteSize.X / math.max(uiScale.Scale, 0.01)
+	if room < 40 then
+		room = 300
+	end
+	local counted = item.count > 1
+	local w = ToastQueue.pillWidth(textW, textX, counted, room)
+	v.holder.Size = UDim2.fromOffset(w, rowH)
+	v.label.Size = UDim2.new(1, -(textX + (if counted then ToastQueue.COUNT_W else 16)), 1, -6)
+end
+
 local function build(item: ToastQueue.Item)
 	local tone = ToastQueue.TONES[item.tone] or ToastQueue.TONES.info
 	local style: ToastQueue.Style = item.style or {}
 	if style.tint then
-		-- rarity tint: the colour on top, a deeper shade of it underneath (ensureContrast below keeps the text readable)
+		-- rarity tint: the colour on top, a deeper shade of it underneath (kept for the row's accents; the text itself is always the plate's label colour)
 		tone = { style.tint, TierStyle.lerp(style.tint, 0x000000, 0.35) }
 	end
 	local compact = style.compact == true
@@ -125,8 +149,8 @@ local function build(item: ToastQueue.Item)
 	-- the whole line takes the tone's colour when it is a rarity or a warning), a gold count chip when repeats merge
 	local t7 = Theme7.component.toast
 	local holder, face = Ui.plate({
-		Name = "Toast", Size = if compact then UDim2.new(0.82, 0, 0, ROW_H) else UDim2.new(1, 0, 0, ROW_H),
-		Position = if compact then UDim2.new(0.09, 0, 0, restY - 16) else UDim2.fromOffset(0, restY - 16),
+		Name = "Toast", Size = UDim2.new(1, 0, 0, ROW_H), AnchorPoint = Vector2.new(0.5, 0),
+		Position = UDim2.new(0.5, 0, 0, restY - 16), -- centred; its width is set by fitRow (the pill hugs its text)
 		radius = t7.radius, edge = t7.edge, stroke = t7.outline, canvas = true,
 	}, container)
 	face.GroupTransparency = 1
@@ -140,7 +164,7 @@ local function build(item: ToastQueue.Item)
 	iconFor[item.id] = nil
 	local textX = ROW_H + 6
 	local label = Ui.text({
-		text = item.text, type = if compact then "body" else "bodyL", Size = UDim2.new(1, -(textX + 58), 1, -6), Position = UDim2.fromOffset(textX, 3),
+		text = item.text, type = if compact then "body" else "bodyL", Size = UDim2.new(1, -(textX + 16), 1, -6), Position = UDim2.fromOffset(textX, 3),
 		align = Enum.TextXAlignment.Left, wrapped = true, scaled = true, ZIndex = 5,
 	}, face)
 	label.Name = "Label"
@@ -150,9 +174,14 @@ local function build(item: ToastQueue.Item)
 	local fitC = label:FindFirstChildOfClass("UITextSizeConstraint") or Instance.new("UITextSizeConstraint")
 	fitC.MinTextSize = 11
 	fitC.Parent = label
-	if style.tint or item.tone ~= "info" then
-		-- the key colour on the dark plate: lifted until it reads (4.5:1 on the plate)
-		label.TextColor3 = Ui.rgb(TierStyle.ensureContrast(tone[1], Theme7.colours.plate, 4.5))
+	-- Polish 8 item 2 (brand A3, "never ink on ink"): the text colour comes from the plate fill and nothing else.
+	-- It used to be the tone or rarity colour pushed towards contrast, and "Not unlocked yet" came out dark on the
+	-- dark plate. One toast style: white on ink, no stroke; the tone lives in the icon.
+	local plateFill = Kit7.fill("plate")
+	label.TextColor3 = Ui.rgb(if plateFill then plateFill.label else Theme7.colours.white)
+	local labelStroke = label:FindFirstChildOfClass("UIStroke")
+	if labelStroke then
+		labelStroke.Enabled = false
 	end
 	local pillHolder, pill = Ui.surface({ Name = "CountPill", Size = UDim2.fromOffset(46, 28), Position = UDim2.new(1, -54, 0.5, -14), radius = Theme7.radius.chip, elevation = 1, fill = "gold", stroke = Theme7.outline.thin, ZIndex = 5 }, face)
 	pillHolder.Visible = item.count > 1
@@ -174,6 +203,7 @@ local function build(item: ToastQueue.Item)
 	end
 	holder.Interactable = false
 	views[item.id] = { holder = holder, face = face, shadows = shadows, count = count, countPill = pill, label = label }
+	fitRow(views[item.id], item)
 	-- slides down 16 px and fades in (brand book 7)
 	local v = views[item.id]
 	for _, st in rowStrokes(v) do
@@ -253,6 +283,7 @@ local function reallyShow(key: string, text: string, tone: string, seconds: numb
 			v.label.Text = item.text -- the wording can change between repeats (collect copies)
 			v.count.Text = "x" .. item.count
 			v.countPill.Visible = true
+			fitRow(v, item)
 			Motion.punch(v.countPill, 0.3)
 			Motion.punch(v.holder, 0.04)
 		end
@@ -263,6 +294,7 @@ local function reallyShow(key: string, text: string, tone: string, seconds: numb
 		if v then
 			v.count.Text = "x" .. it.count
 			v.countPill.Visible = true
+			fitRow(v, it)
 		end
 	end
 	layoutRows()
@@ -280,7 +312,12 @@ function Toasts.showText(key: string, text: string, tone: string, seconds: numbe
 	-- QA ui7 M7: toasts started while a panel was open. The flag from UI.client is polled (up to 0.25 s late) and
 	-- only knows Panels; Cursor knows every modal surface (panels, the Goals panel, cards, offers) the moment it
 	-- opens. Only an action the player just took and was refused (tone "bad") still shows at once.
-	local modal = panelOpen or Cursor.isFree()
+	-- a card run counts as modal through its gaps (QA ui7 round 4: a toast flickered in between two unlock cards)
+	local modalNow = panelOpen or Cursor.isFree()
+	if modalNow then
+		lastModalAt = os.clock()
+	end
+	local modal = modalNow or (lastModalAt > 0 and not NoticeThrottle.settled(lastModalAt, os.clock()) and not NoticeThrottle.isCritical(tone))
 	if modal and NoticeThrottle.isCritical(tone) then
 		-- QA ui7 round 2, N8: a refused action's toast was drawn over the open panel. With a panel open it goes
 		-- INTO the panel (the inline notice the panel host registered); over a centre card it waits like the rest.
@@ -444,6 +481,9 @@ function Toasts.init(_root: Instance)
 		-- with the rest; it shows again, in full, once the panel or card is gone.
 		local modal = panelOpen or Cursor.isFree()
 		if modal then
+			lastModalAt = os.clock()
+		end
+		if modal then
 			local pulled = false
 			for i = #queue.items, 1, -1 do
 				local it = queue.items[i]
@@ -459,7 +499,8 @@ function Toasts.init(_root: Instance)
 			end
 		end
 		-- nothing modal is up any more: the toasts held for it show now, oldest first
-		if not modal and #panelHeld > 0 then
+		-- ...but only once things have settled: the gap between two unlock cards is not "nothing modal"
+		if not modal and #panelHeld > 0 and NoticeThrottle.settled(lastModalAt, os.clock()) then
 			local list = panelHeld
 			panelHeld = {}
 			for _, h in list do

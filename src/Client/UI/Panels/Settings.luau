@@ -6,6 +6,7 @@ local Format = require(script.Parent.Parent.Format)
 local PanelModels = require(script.Parent.Parent.PanelModels)
 local Blocks7 = require(script.Parent.Parent.Blocks7)
 local Theme7 = require(script.Parent.Parent.Theme7)
+local Kit7 = require(script.Parent.Parent.Kit7)
 local Kit = require(script.Parent.Kit)
 local Motion = require(script.Parent.Parent.Motion)
 local Ui: any = require(script.Parent.Parent.UiKit)
@@ -18,29 +19,6 @@ local INK, INK_SOFT, INK_FAINT = T.colours.ink, T.colours.inkSoft, T.colours.ink
 
 -- A toggle as a block (brand book 5: green on, grey off), with its state written on it so it never relies on
 -- colour alone. Returns set(on, animate).
-local function switch(parent: Instance, on: boolean, form: string): (boolean, boolean?) -> ()
-	local h = T.pick(T.component.button.height.small, form)
-	local w = math.floor(h * 2.1)
-	local host = Instance.new("Frame")
-	host.Name = "Switch"
-	host.BackgroundTransparency = 1
-	host.AnchorPoint = Vector2.new(1, 0.5)
-	host.Position = UDim2.new(1, -14, 0.5, 0)
-	host.Size = UDim2.fromOffset(w, h)
-	host.ZIndex = 6
-	host.Parent = parent
-	local function draw(state: boolean, animate: boolean?)
-		host:ClearAllChildren()
-		local holder, face = Blocks7.block(host, { ramp = if state then "green" else "grey", radius = T.radius.button, outline = T.outline.normal,
-			edge = if state then T.edge.chip + 1 else T.edge.chip, Size = UDim2.fromScale(1, 1), ZIndex = 6 })
-		Blocks7.text(face, { text = if state then P.settingsOn else P.settingsOff, token = "button", form = form, colour = T.colours.white, onColour = true, ZIndex = 7 })
-		if animate then
-			Motion.punch(holder, 0.08)
-		end
-	end
-	draw(on, false)
-	return draw
-end
 
 -- Onboarding's client state (src/Client/Onboarding/OnboardingState), optional so Settings never breaks without it.
 local OnboardingState: any = nil
@@ -110,33 +88,16 @@ return {
 			if not Invite.prompt(Copy.panels.inviteMessage) then
 				api.toasts.show("InviteUnavailable")
 			end
-		end, { variant = "green", width = btnW, height = api.minTouch, size = Kit.type("label"), AnchorPoint = Vector2.new(1, 0.5), Position = UDim2.new(1, -12, 0.5, 0), breathe = true }) -- the screen's primary; gold is money (N14)
+		end, { variant = "green", width = btnW, height = api.minTouch, size = Kit.type("label"), AnchorPoint = Vector2.new(1, 0.5), Position = UDim2.new(1, -12, 0.5, 0) }) -- the screen's primary; gold is money (N14). No breathe: its glow leaked past the button (polish 8, Settings 3)
 		invBtn.ZIndex = 8
 
-		-- one toggle row; onToggle(on) runs after the switch flips
-		local function toggleRow(order: number, iconKey: string, label: string, startOn: boolean, onToggle: (boolean) -> ())
-			local card = Kit.card(content, h, nil, order)
-			table.insert(items, Kit.holder(card))
-			local ic = Ui.icon(iconKey, 28, INK_SOFT, card)
-			ic.AnchorPoint = Vector2.new(0, 0.5)
-			ic.Position = UDim2.new(0, 14, 0.5, 0)
-			ic.ZIndex = 5
-			Blocks7.text(card, { text = label, token = "bodyL", form = api.form, colour = INK, align = Enum.TextXAlignment.Left,
-				Size = UDim2.new(1, -(PanelModels.TOGGLE.w + 14 + 80), 1, 0), Position = UDim2.fromOffset(54, 0), ZIndex = 5, fit = true })
-			local setSwitch = switch(card, startOn, api.form)
-			local on = startOn
-			-- the hit area is the whole row: an invisible button above the toggle takes the tap
-			local hit = Ui.make("TextButton", { Name = "RowHit", BackgroundTransparency = 1, Text = "", AutoButtonColor = false, Size = UDim2.fromScale(1, 1), ZIndex = 20 }, card)
-			hit.Activated:Connect(function()
-				on = not on
-				setSwitch(on, true)
-				api.audio.play("uiClick", 0.6)
-				onToggle(on)
-			end)
-		end
-
-		for i, def in rows do
-			toggleRow(i, ICONS[def.key] or "star", labelFor(def.copy), def.on, function(on: boolean)
+		-- Polish 8 (Settings 1, 2; A10): a grid of tiles, two across on tablet and PC, each with a 44 px icon tile,
+		-- the setting's name and a real switch. No "Off" buttons and no grey faces: off is the switch's left side.
+		-- One tile per saved setting, then movement's session toggles (Always sprint, Auto-run) when that folder exists.
+		type TileDef = { key: string, icon: string, label: string, on: boolean, apply: (boolean) -> () }
+		local tiles: { TileDef } = {}
+		for _, def in rows do
+			table.insert(tiles, { key = def.key, icon = ICONS[def.key] or "settings", label = labelFor(def.copy), on = def.on, apply = function(on: boolean)
 				api.net.send("SetSetting", def.key, on)
 				api.clientState.setLocal("settings." .. def.key, on)
 				api.audio.applySettings(api.state().settings)
@@ -145,21 +106,52 @@ return {
 				elseif def.key == "lowEffects" then
 					Motion.setLowEffects(on)
 				end
-			end)
+			end })
 		end
-		-- movement rows (session only until the save carries them): Always sprint
-		local extra = 0
 		if MovementSettings then
 			for _, mrow in MovementSettings.rows() do
-				extra += 1
-				toggleRow(#rows + extra, mrow.icon, mrow.label, MovementSettings.get(mrow.key), function(on: boolean)
-					MovementSettings.set(mrow.key, on)
-				end)
+				table.insert(tiles, { key = mrow.key, icon = mrow.icon, label = mrow.label, on = MovementSettings.get(mrow.key), apply = function(on: boolean)
+					MovementSettings.set(mrow.key, on) -- session only until the save carries it
+				end })
 			end
+		end
+		local rects, gridH = Kit7.settingsGrid(api.contentW - 8, #tiles, api.form)
+		local grid = Kit.row(content, gridH + T.edge.card + 2, 1)
+		grid.Name = "Tiles"
+		for i, def in tiles do
+			local r = rects[i]
+			local holder, card = Ui.surface({
+				Name = "Setting_" .. def.key, Position = UDim2.fromOffset(r.x + 2, r.y), Size = UDim2.fromOffset(r.w, r.h - T.edge.card),
+				fill = "card", radius = T.radius.card, elevation = 2, edge = T.edge.card, stroke = T.outline.normal, gloss = false, ZIndex = 3,
+			}, grid)
+			table.insert(items, holder)
+			local _, tile = Ui.surface({ Name = "IconTile", Position = UDim2.new(0, 12, 0.5, -22), Size = UDim2.fromOffset(44, 44), fill = "well", radius = T.radius.button, elevation = 0, stroke = T.outline.thin, ZIndex = 4 }, card)
+			local ic = Ui.icon(def.icon, 32, nil, tile)
+			ic.AnchorPoint = Vector2.new(0.5, 0.5)
+			ic.Position = UDim2.fromScale(0.5, 0.5)
+			ic.ZIndex = 5
+			Blocks7.text(card, { text = def.label, token = "heading", form = api.form, colour = INK, align = Enum.TextXAlignment.Left,
+				Size = UDim2.new(1, -(68 + 64 + 24), 1, 0), Position = UDim2.fromOffset(68, 0), ZIndex = 5, fit = true })
+			local on = def.on
+			local function changed(now: boolean)
+				on = now
+				api.audio.play("uiClick", 0.6)
+				def.apply(on)
+			end
+			local tog = Ui.toggle(card, { on = on, onChange = changed })
+			tog.frame.AnchorPoint = Vector2.new(1, 0.5)
+			tog.frame.Position = UDim2.new(1, -14, 0.5, 0)
+			tog.frame.ZIndex = 21
+			-- the whole tile is the hit area: a tap anywhere on it flips the switch
+			local hit = Ui.make("TextButton", { Name = "RowHit", BackgroundTransparency = 1, Text = "", AutoButtonColor = false, Size = UDim2.fromScale(1, 1), ZIndex = 20 }, card)
+			hit.Activated:Connect(function()
+				tog.set(not on, true)
+				changed(not on)
+			end)
 		end
 		-- pass 4: "Skip tutorial" while the onboarding flow runs (ends it on the server; grants and unlocks nothing)
 		if OnboardingState and OnboardingState.isActive() then
-			local skipRow = Kit.row(content, math.max(64, api.minTouch + 8), #rows + extra + 1)
+			local skipRow = Kit.row(content, math.max(64, api.minTouch + 8), #rows + 1)
 			local skipBtn = Kit.action(skipRow, api, Copy.panels.settingsSkipTutorial, true, function()
 				OnboardingState.skip()
 				api.refresh()
@@ -168,7 +160,7 @@ return {
 		end
 		local version = game.PlaceVersion
 		if version > 0 then
-			local foot = Kit.row(content, 22, #rows + extra + 2)
+			local foot = Kit.row(content, 22, #rows + 2)
 			Blocks7.text(foot, { text = Copy.render(Copy.panels.settingsBuild, { version = Format.withCommas(version) }), token = "micro", form = api.form, colour = INK_FAINT })
 		end
 		Kit.enter(items, api)

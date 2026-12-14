@@ -16,6 +16,7 @@ local Format = require(script.Parent.Format)
 local Motion = require(script.Parent.Motion)
 local NotifyStack = require(script.Parent.NotifyStack)
 local Present = require(script.Parent.Present)
+local LevelUpStage = require(script.Parent.LevelUpStage)
 local Cursor = require(script.Parent.Cursor)
 local Theme = require(script.Parent.Theme)
 local Theme7 = require(script.Parent.Theme7)
@@ -41,6 +42,7 @@ export type PopupSpec = {
 	button: Button?, secondary: Button?,
 	autoClose: number?, sound: string?, confetti: number?,
 	burst: number?, -- a ray burst turning behind the card, this many times its size (the level-up card)
+	stage: { level: number }?, -- the player's level-up: a staged celebration (LevelUpStage) instead of the generic card
 	rowsTitle: string?, -- a small heading over the reward lines
 	onShow: (() -> ())?, onClose: (() -> ())?,
 }
@@ -128,7 +130,40 @@ end
 -- Pass 7 (QA ui7 M5): every generic card is a Paintbox popup: a paper body with the ink outline, a header slab in the
 -- card's colour carrying its 3D icon and title, ink text on paper, the amount in hero gold, buttons sized to fit.
 local ACCENT7: { [string]: string } = { good = "green", info = "blue", warn = "orange", bad = "red" }
+
+-- Polish pass 8 (#8): the player's level-up is a celebration, not a dialog. LevelUpStage draws it (violet slab, the
+-- level badge in mega, LEVEL UP in hero, reward tiles, rays, one "Nice!" button); the queue, the scrim, the cursor
+-- and the close are the same as every other card's.
+local function buildLevelStage(spec: PopupSpec)
+	local st: any
+	st = LevelUpStage.build(rootFrame, {
+		level = (spec.stage :: any).level, rows = spec.rows, viewW = viewW, viewH = viewH, form = Ui.form(),
+		heroText = Copy.ui7skills.levelUpHero, buttonText = Copy.ui7skills.nice,
+		onPrimary = function()
+			local c = card
+			if not c or c.closing or c.holder ~= st.holder then
+				return
+			end
+			st.leave() -- rays off, the skill point token flies to the Skills tile
+			closeCard()
+		end,
+	})
+	card = { holder = st.holder, face = st.face, closing = false, panel = false, seenOpen = true, openedAt = os.clock(), spec = spec, done = pendingDone or function() end }
+	backdrop.Visible = true
+	Cursor.hold("popup")
+	Audio.play(spec.sound or "uiOpen", 0.7)
+	Motion.open(st.face, { backdrop = backdrop, blur = false })
+	st.play()
+	if spec.onShow then
+		task.spawn(spec.onShow)
+	end
+end
+
 local function buildCard(spec: PopupSpec)
+	if spec.stage then
+		buildLevelStage(spec)
+		return
+	end
 	local accent = (ToastQueue.TONES :: any)[spec.accent or "info"] or ToastQueue.TONES.info
 	local ramp = ACCENT7[spec.accent or "info"] or (if Theme7.accent[spec.accent or ""] then spec.accent :: string else "blue")
 	local cov = Theme7.popupCoverage[Ui.form()] or Theme7.popupCoverage.phone
@@ -399,8 +434,20 @@ function Notify.levelUp(opts: { level: number, name: string?, big: boolean?, row
 				end
 			end
 		end
+		if player then
+			-- pass 8: the staged celebration. No "You reached level N" and no reward caption: the badge says it.
+			Notify.popup({
+				id = opts.id or "levelUp", priority = Notify.priority.normal, sound = "petLevelUp",
+				stage = { level = opts.level }, rows = rows, onClose = opts.onClose,
+			})
+			if milestone then
+				Audio.play("goalDone", 0.5)
+			end
+			return
+		end
+		-- a pet's big level-up keeps the card; its violet header carries the gold star (the green arrow fought it)
 		Notify.popup({
-			id = opts.id or "levelUp", priority = Notify.priority.normal, accent = Theme7.role.skill, icon = "level_up", sound = "petLevelUp",
+			id = opts.id or "levelUp", priority = Notify.priority.normal, accent = Theme7.role.skill, icon = "star", sound = "petLevelUp",
 			confetti = if milestone then 60 else 24, burst = if milestone then 2.6 else nil,
 			rowsTitle = if milestone then Copy.render(Copy.ui7skills.levelReward, { level = opts.level }) else nil,
 			title = Copy.render(Copy.notify.levelUpTitle, { level = opts.level }),

@@ -18,6 +18,24 @@ export type Requirement = { kind: string, value: any?, label: string? }
 export type Entry = { locked: boolean, req: Requirement?, since: number, explicit: boolean }
 export type Model = { entries: { [string]: Entry }, lastToast: { [string]: number }, celebrateAt: number }
 
+-- The colour a face returns to when it unlocks (polish 8, item 1). Candidates in order of trust: what Locks saved
+-- when it greyed the face, what Ui.lockTile saved, an explicit variant from the caller, the face's current colour
+-- and the colour it was built with. The first one that is a real colour wins: never "" and never a locked look,
+-- because "restoring" grey is exactly the bug (the HUD rail stayed grey after unlocking).
+function LockModel.isLockedLook(variant: any): boolean
+	return variant == "grey" or variant == "disabled" or variant == "locked" or variant == "neutral"
+end
+
+function LockModel.restoreVariant(candidates: { any }): string?
+	for i = 1, #candidates do
+		local v = candidates[i]
+		if type(v) == "string" and v ~= "" and not LockModel.isLockedLook(v) then
+			return v
+		end
+	end
+	return nil
+end
+
 function LockModel.new(): Model
 	return { entries = {}, lastToast = {}, celebrateAt = -math.huge }
 end

@@ -326,6 +326,7 @@ Copy.panels = {
 	dailyClaimDay = "Claim day {day}",
 	dailyNext = "Next gift in {time}",
 	dailyStreakStart = "Claim every day to build a streak",
+	dailyToday = "Today",
 	dailyLuckShort = "{minutes}m", -- tile text: short so it fits one line on the 60 px tiles
 	eggsSoldOut = "Sold out",
 	offlineAway = "You were away for {away}",
@@ -695,6 +696,29 @@ Copy.ui7panels = {
 -- ui7: skills (brief 3)
 Copy.ui7skills = {
 	levelReward = "Level {level} reward",
+	levelUpHero = "Level up",
+	nice = "Nice!",
+}
+
+-- ui8: map (screens-b)
+Copy.ui8map = {
+	travel = "Travel here",
+	stageOf = "{island}, stage {n} of {total}",
+	stages = "{n} / {total} stages",
+	gateOpen = "Gate open",
+	gateNext = "Next gate",
+	locked = "Locked",
+	visited = "Visited",
+	notVisited = "Not visited yet",
+	here = "You are here",
+	you = "YOU",
+	pod = "Pod altar",
+	summit = "Summit",
+	nextGate = "Next gate: {stage}",
+	allOpen = "Every gate is open",
+	opensAt = "Opens at {stage}",
+	opensAfter = "Open {stage} first",
+	walk = "Walk there",
 }
 
 return Copy
