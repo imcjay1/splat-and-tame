@@ -33,10 +33,14 @@ local function comebackMinutes(state: any): number?
 	return math.max(1, math.ceil((untilT - at) / 60))
 end
 
-local function capHours(api: any): string
-	local cfg = api.config.Retention
-	local hours = if cfg and cfg.offline then cfg.offline.capHours else 2
-	return tostring(hours) .. "h"
+-- display9: the rate and hours the pen earns while away, summed the way Data pays them (Logic/AwayRules: the late
+-- fall past Candy_10, Night Shift, Long Nap and the streak), so the chip never promises more than the claim.
+local Logic = game:GetService("ReplicatedStorage"):WaitForChild("Shared"):WaitForChild("Logic")
+local AwayRules = require(Logic:WaitForChild("AwayRules")) :: any
+local AWAY_L = { Design4 = require(Logic:WaitForChild("Design4")), Daily = require(Logic:WaitForChild("Daily")) }
+local function awayChip(api: any): string
+	local r = AwayRules.rules(AWAY_L, api.config, api.state(), os.time())
+	return Copy.render(P.earnsFor, { rate = Format.percent(r.rate), hours = Format.away(r.capSeconds) })
 end
 
 -- The scene: a pet, the pen and a stack of coins, on a pale teal wash with the burst behind (the mock's pen scene).
@@ -144,7 +148,7 @@ return {
 		cl.SortOrder = Enum.SortOrder.LayoutOrder
 		cl.Parent = chips
 		Blocks7.chip(chips, { text = Copy.render(P.away, { away = Format.away(m.seconds) }), ramp = "teal", icon = "clock", form = form, LayoutOrder = 1 })
-		Blocks7.chip(chips, { text = Copy.render(P.earnsFor, { hours = capHours(api) }), ramp = "paper", form = form, LayoutOrder = 2 })
+		Blocks7.chip(chips, { text = awayChip(api), ramp = "paper", form = form, LayoutOrder = 2 })
 		table.insert(items, chips)
 
 		-- pass 9: the welcome-back boost row (double coins and a free pod), under the chips

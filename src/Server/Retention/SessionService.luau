@@ -56,8 +56,10 @@ local function logCustom(player: Player, name: string, value: number, fields: { 
 	end
 end
 
+-- display9: the pure Sessions9.gateCoins, the same function the Gifts panel shows its previews with
 local function gateCoins(player: Player): number
-	return DataBridge.nextGateCoins(player, stagesByOrder, lastOrder)
+	local d = DataBridge.view(player)
+	return S.gateCoins(stagesByOrder, lastOrder, if d then d.highestStage or 1 else 1)
 end
 
 local function rewardKind(r: any): string

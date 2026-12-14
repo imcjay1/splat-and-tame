@@ -18,8 +18,8 @@ local Ui: any = require(UI:WaitForChild("UiKit"))
 local Kit = require(UI:WaitForChild("Panels"):WaitForChild("Kit")) :: any
 
 local S = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("Logic"):WaitForChild("Sessions9")) :: any
+local EconBudget = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("Logic"):WaitForChild("EconBudget")) :: any
 local RC = require(script.Parent.RetentionCopy)
-local GoalsPanel = require(script.Parent.GoalsPanel)
 
 local GiftsPanel = {}
 
@@ -73,14 +73,17 @@ function GiftsPanel.what(given: any): string
 end
 
 -- A config reward as it would pay now (coins from the next gate, like the server's bundle).
+-- display9: what a gift or slice pays, worked out with the server's own functions (Sessions9.gateCoins, the
+-- bundle, EconBudget.sessionShare), so what a row shows is what the player gets.
+function GiftsPanel.preview(reward: any, state: any): any
+	local highest = if state then state.highestStage or 1 else 1
+	local banked = if state and type(state.spin) == "table" then state.spin.extra or 0 else 0
+	return S.preview(reward, Deps.stages.byOrder, #Deps.Config.Stages, highest, EconBudget.sessionShare(Deps.Config.EconBudget, highest),
+		Cfg.spin.maxExtra - banked)
+end
+
 local function rewardWhat(reward: any): string
-	local state = ClientState.get()
-	local gate = if state then GoalsPanel.gateCoins(state) else 100
-	local b: any = S.bundle(reward, gate)
-	if type(reward.spins) == "number" then
-		b.spins = reward.spins
-	end
-	return GiftsPanel.what(b)
+	return GiftsPanel.what(GiftsPanel.preview(reward, ClientState.get()))
 end
 
 function GiftsPanel.setGifts(startedAt: number, claimed: { [string]: boolean })
@@ -291,7 +294,13 @@ local function spinTab(content: Instance, api: any): { GuiObject }
 		local icon = Kit.icon(r, seg.icon, 26)
 		icon.AnchorPoint = Vector2.new(0, 0.5)
 		icon.Position = UDim2.new(0, 4, 0.5, 0)
-		Kit.fit(r, (SC.segments :: any)[seg.id] or seg.id, Kit.type("body"), P.ink, Enum.TextXAlignment.Left,
+		-- the slice's name and what it pays now (coins: the amount the server will pay at this stage)
+		local label = (SC.segments :: any)[seg.id] or seg.id
+		local paid = GiftsPanel.preview(seg.reward, api.state())
+		if paid.coins then
+			label = Copy.render(SC.sliceCoins, { name = label, coins = Format.coins(paid.coins) })
+		end
+		Kit.fit(r, label, Kit.type("body"), P.ink, Enum.TextXAlignment.Left,
 			UDim2.new(0.7, -40, 1, 0), UDim2.fromOffset(38, 0))
 		Kit.fit(r, Copy.render(SC.chanceRow, { pct = odds[i] }), Kit.type("label"), P.inkSoft, Enum.TextXAlignment.Right,
 			UDim2.new(0.3, -4, 1, 0), UDim2.fromScale(0.7, 0))

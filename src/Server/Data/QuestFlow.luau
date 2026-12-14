@@ -243,10 +243,8 @@ function QuestFlow.create(host: Dict)
 		table.remove(st.active, i)
 		st.claimedToday += 1
 		st.totalClaimed += 1
-		local coins = LQ.rewardCoins(q, host.nextGate(s.data.highestStage), cfg.minCoins) -- q.coins, locked at draw
-		if host.rewardBonus ~= nil then
-			coins = math.floor(coins * (1 + host.rewardBonus(s))) -- pass 4: the tree's Treasure Nose
-		end
+		-- q.coins (locked at draw) and pass 4's Treasure Nose: Logic/Quests.paidCoins, the sum the quest chip shows
+		local coins = LQ.paidCoins(q, host.nextGate(s.data.highestStage), cfg.minCoins, if host.rewardBonus ~= nil then host.rewardBonus(s) else 0)
 		E.addCoins(s, ctx, coins, "Quest")
 		local bonus = q.bonus
 		local paid: Dict? = nil
